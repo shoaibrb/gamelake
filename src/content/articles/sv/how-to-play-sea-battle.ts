@@ -30,7 +30,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "När du spelar online slipper du hålla reda på allt själv. På GameLake spelar du mot **sköldpaddan Hops**: din sjö visas med dina skepp, Hops sjö är dold, och varje träff och miss markeras automatiskt.",
+          text: "När du spelar online slipper du hålla reda på allt själv. På GameLake spelar du mot **sköldpaddan Hops**: ditt hav visas med dina skepp, Hops hav är dolt, och varje träff och miss markeras automatiskt.",
         },
       ],
     },
@@ -94,7 +94,7 @@ const article: TranslatedArticle = {
             "När det är din tur **ropar du upp en ruta** på motståndarens rutnät (på GameLake trycker du på den).",
             "Motståndaren svarar **miss** om det är vatten eller **träff** om en del av ett skepp ligger där. Markera resultatet: GameLake visar en träff som en orange markering och en miss som en vit ring.",
             "När alla rutor i ett skepp har blivit träffade säger försvararen **sänkt**. GameLake avslöjar det sänkta skeppet på rutnätet.",
-            "På GameLake ger en **träff eller ett sänkt skepp ett skott till**. Efter en miss är det Hops tur att skjuta mot din sjö.",
+            "På GameLake ger en **träff eller ett sänkt skepp ett skott till**. Efter en miss är det Hops tur att skjuta mot ditt hav.",
             "Du skjuter först. Spelet fortsätter tills en flotta är helt borta.",
           ],
         },
@@ -117,7 +117,7 @@ const article: TranslatedArticle = {
             ],
             boats: [{ r: 4, c: 1, len: 3, sunk: true }],
           },
-          alt: "Hops sjö en bit in i ett spel. Ett sänkt skepp på 3 rutor ligger vågrätt från B5 till D5, och rutorna runt det är överkryssade som tomma. Två träffar står i rad vid I5 och I6, och rutorna ovanför och under, I4 och I7, är ringade som nästa skott. Vita ringar markerar missar på andra ställen.",
+          alt: "Hops hav en bit in i ett spel. Ett sänkt skepp på 3 rutor ligger vågrätt från B5 till D5, och rutorna runt det är överkryssade som tomma. Två träffar står i rad vid I5 och I6, och rutorna ovanför och under, I4 och I7, är ringade som nästa skott. Vita ringar markerar missar på andra ställen.",
           caption:
             "Mitt i spelet: ett skepp är sänkt (de överkryssade rutorna runt det måste vara vatten) och två träffar ligger i en kolumn. Skjut på I4 eller I7 härnäst.",
         },
@@ -239,7 +239,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Är Sänka skepp samma sak som Battleship?",
-      "Det är samma klassiska sjökrigsspel som många känner under brädspelets engelska namn, här spelat på en sjö med träbåtar. Rutnätet, flottan och idén är desamma, men några små regler skiljer sig.",
+      "Det är samma klassiska sjökrigsspel som många känner under brädspelets engelska namn, här spelat på ett sjökort med träbåtar. Rutnätet, flottan och idén är desamma, men några små regler skiljer sig.",
     ],
     [
       "Vem börjar i Sänka skepp?",

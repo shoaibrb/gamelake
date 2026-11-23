@@ -71,18 +71,18 @@ const article: TranslatedArticle = {
           items: [
             {
               diagram: C4_CENTRE,
-              alt: "Un tablero de 4 en raya vacío salvo por una ficha verde abajo del todo en la columna central, con una flecha encima de esa columna.",
+              alt: "Un tablero de 4 en raya vacío salvo por una ficha roja abajo del todo en la columna central, con una flecha encima de esa columna.",
               caption: "1. Empieza por el centro. La columna central forma parte de más líneas de cuatro que ninguna otra.",
             },
             {
               diagram: C4_BLOCK,
-              alt: "Las naranjas tienen tres fichas seguidas en la fila de abajo, de la cuarta a la sexta columna, y el hueco del final de esa fila, en la séptima columna, sigue vacío. Una flecha sobre la séptima columna indica dónde tiene que soltar ficha el verde.",
-              caption: "2. Busca amenazas antes de cada jugada. Al naranja le falta una ficha: tápale el hueco ya.",
+              alt: "Las amarillas tienen tres fichas seguidas en la fila de abajo, de la cuarta a la sexta columna, y el hueco del final de esa fila, en la séptima columna, sigue vacío. Una flecha sobre la séptima columna indica dónde tiene que soltar ficha el rojo.",
+              caption: "2. Busca amenazas antes de cada jugada. Al amarillo le falta una ficha: tápale el hueco ya.",
             },
             {
               diagram: C4_DOUBLE,
-              alt: "Las verdes tienen tres fichas seguidas en la fila de abajo con un hueco libre en cada extremo, los dos marcados como huecos ganadores, y flechas sobre la primera y la quinta columna.",
-              caption: "3. Crea dos amenazas a la vez. El verde gana por cualquiera de los dos extremos y el naranja solo puede tapar uno.",
+              alt: "Las rojas tienen tres fichas seguidas en la fila de abajo con un hueco libre en cada extremo, los dos marcados como huecos ganadores, y flechas sobre la primera y la quinta columna.",
+              caption: "3. Crea dos amenazas a la vez. El rojo gana por cualquiera de los dos extremos y el amarillo solo puede tapar uno.",
             },
           ],
         },

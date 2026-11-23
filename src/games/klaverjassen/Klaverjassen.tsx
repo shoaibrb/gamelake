@@ -1,5 +1,7 @@
 "use client";
 
+import { gameName } from "@/lib/gameNames";
+import { ROOM_STRINGS } from "../shared/cardroom/strings";
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as RPointerEvent } from "react";
 import type { Locale } from "@/lib/i18n";
 import { RANKS, isRed, mulberry32, suitOf, type Card } from "../cards/cards";
@@ -292,6 +294,12 @@ export function Klaverjassen({ locale, amsterdam }: { locale: Locale; amsterdam?
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  const setRule = (r: Rules) => {
+    setRules(r);
+    store(RULES, r);
+    sfx.tap();
+  };
+
   const begin = (md: Mode, r: Rules = rules) => {
     unlock();
     clearTimers();
@@ -356,7 +364,7 @@ export function Klaverjassen({ locale, amsterdam }: { locale: Locale; amsterdam?
     const x = b.left - st.left + b.width / 2;
     const y = b.top - st.top + b.height / 2;
     if (burst) particles.current?.burst(x, y);
-    else particles.current?.ripple(x, y, 26, "#C8F53B");
+    else particles.current?.ripple(x, y, 26, "#E2B464");
   };
   const call = (seat: number, text: string) => {
     setCallout({ seat, text, key: Date.now() + seat });
@@ -931,6 +939,23 @@ export function Klaverjassen({ locale, amsterdam }: { locale: Locale; amsterdam?
       <GameShell
         locale={locale}
         scene="klaverjassen"
+        room={{
+          id: "klaverjassen",
+          title: gameName("klaverjassen", locale),
+          options: online ? undefined : [
+              { label: ROOM_STRINGS[locale].length, items: ([16, 8] as const).map((x) => ({ id: String(x), label: t.deals(x) })), value: String(rules.deals), onPick: (id) => setRule({ ...rules, deals: id === "8" ? 8 : 16 }) },
+              { label: t.rulesTitle, items: [{ id: "rotterdam", label: t.rotterdam }, { id: "amsterdam", label: t.amsterdam }], value: rules.variant, onPick: (id) => setRule({ ...rules, variant: id === "amsterdam" ? "amsterdam" : "rotterdam" }) },
+              { label: t.chooseTitle, items: [{ id: "draw", label: t.drawOpt }, { id: "forced", label: t.forcedOpt }], value: rules.choose, onPick: (id) => setRule({ ...rules, choose: id === "forced" ? "forced" : "draw" }) },
+            ],
+          onPlay: online
+            ? undefined
+            : (md) => {
+                setMode(md as Mode);
+                begin(md as Mode);
+              },
+          inPlay: !!m && !setup,
+          ask: setup && !online,
+        }}
         edge
         modes={modes}
         mode={mode}
@@ -960,7 +985,10 @@ export function Klaverjassen({ locale, amsterdam }: { locale: Locale; amsterdam?
             </Stat>
             {mode !== "online" && (
               <Stat label={`${v.wins} / ${v.losses}`}>
-                <span className="sr-only">{`${tally.w}–${tally.l}`}</span>
+                <span className={s.trumpStat}>
+                  <small>{`${v.wins} / ${v.losses}`}</small>
+                  <b>{`${tally.w}–${tally.l}`}</b>
+                </span>
               </Stat>
             )}
           </>
@@ -1008,74 +1036,6 @@ export function Klaverjassen({ locale, amsterdam }: { locale: Locale; amsterdam?
             end ? null : (
               <OnlineOverlay table={table} locale={locale} game="klaverjassen" />
             )
-          ) : setup ? (
-            <div className={s.layer}>
-              <div className={`${s.panel} ${s.setup}`} role="dialog" aria-label={t.setupTitle}>
-                <h2>{t.setupTitle}</h2>
-                <p>{t.setupBody}</p>
-                <div className={s.lengths} role="group" aria-label={t.deals(16)}>
-                  {([16, 8] as const).map((x) => (
-                    <button
-                      key={x}
-                      type="button"
-                      aria-pressed={rules.deals === x}
-                      className={s.lenBtn}
-                      onClick={() => {
-                        const r = { ...rules, deals: x };
-                        setRules(r);
-                        store(RULES, r);
-                        sfx.tap();
-                      }}
-                    >
-                      {t.deals(x)}
-                    </button>
-                  ))}
-                </div>
-                <p className={s.optHead}>{t.rulesTitle}</p>
-                <div className={s.opts} role="group" aria-label={t.rulesTitle}>
-                  {(["rotterdam", "amsterdam"] as const).map((x) => (
-                    <button
-                      key={x}
-                      type="button"
-                      aria-pressed={rules.variant === x}
-                      className={s.optBtn}
-                      onClick={() => {
-                        const r = { ...rules, variant: x };
-                        setRules(r);
-                        store(RULES, r);
-                        sfx.tap();
-                      }}
-                    >
-                      <b>{x === "rotterdam" ? t.rotterdam : t.amsterdam}</b>
-                      <small>{x === "rotterdam" ? t.rotterdamBody : t.amsterdamBody}</small>
-                    </button>
-                  ))}
-                </div>
-                <p className={s.optHead}>{t.chooseTitle}</p>
-                <div className={s.opts} role="group" aria-label={t.chooseTitle}>
-                  {(["draw", "forced"] as const).map((x) => (
-                    <button
-                      key={x}
-                      type="button"
-                      aria-pressed={rules.choose === x}
-                      className={s.optBtn}
-                      onClick={() => {
-                        const r = { ...rules, choose: x };
-                        setRules(r);
-                        store(RULES, r);
-                        sfx.tap();
-                      }}
-                    >
-                      <b>{x === "draw" ? t.drawOpt : t.forcedOpt}</b>
-                      <small>{x === "draw" ? t.drawBody : t.forcedBody}</small>
-                    </button>
-                  ))}
-                </div>
-                <button type="button" className={s.go} onClick={() => begin(modeRef.current)} autoFocus>
-                  {t.start}
-                </button>
-              </div>
-            </div>
           ) : null
         }
       >

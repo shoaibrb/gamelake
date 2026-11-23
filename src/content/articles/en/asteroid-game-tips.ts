@@ -37,7 +37,7 @@ const article: Article = {
             ],
             shots: [[560, 465]],
           },
-          alt: "Hops' ship in the middle of the sky. A medium rock up and to the right is ringed in orange, its arrow pointing at the ship. The other rocks are moving away.",
+          alt: "The ship in the middle of the sky. A medium rock up and to the right is ringed in orange, its arrow pointing at the ship. The other rocks are moving away.",
           caption:
             "From the middle you can see everything coming. Deal with the ringed rock first: it's the only one heading your way.",
         },

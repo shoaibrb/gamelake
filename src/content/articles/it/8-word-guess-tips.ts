@@ -38,7 +38,7 @@ const article: TranslatedArticle = {
               "FUNGE"
             ]
           },
-          "alt": "Aperture sulla griglia FORTE: O, R e T verde acqua da SPORT, CLIMA tutta scura, F ed E arancioni da FUNGE.",
+          "alt": "Aperture sulla griglia FORTE: O, R e T gialle da SPORT, CLIMA tutta scura, F ed E verdi da FUNGE.",
           "caption": "In FORTE le tre aperture trovano la F al posto 1 e la E al posto 5 e mostrano O, R e T da qualche altra parte."
         }
       ]
@@ -57,7 +57,7 @@ const article: TranslatedArticle = {
       "blocks": [
         {
           "type": "p",
-          "text": "Sulla tastiera a 8 parole ogni tasto ha otto piccole macchie, una per griglia, in due file da quattro. Guarda un tasto prima di usarlo: una lettera scura sulla maggior parte delle griglie vale la pena di scriverla solo dove è arancione o verde acqua."
+          "text": "Sulla tastiera a 8 parole ogni tasto ha otto piccole macchie, una per griglia, in due file da quattro. Guarda un tasto prima di usarlo: una lettera scura sulla maggior parte delle griglie vale la pena di scriverla solo dove è verde o gialla."
         }
       ]
     },
@@ -91,7 +91,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Come scelgo quale griglia risolvere dopo?",
-      "Scegli quella con meno parole possibili rimaste, di solito quella con più tessere arancioni."
+      "Scegli quella con meno parole possibili rimaste, di solito quella con più tessere verdi."
     ],
     [
       "Con 8 parole è più difficile che con 4?",

@@ -1,7 +1,10 @@
 "use client";
 
+import { a11yStrings } from "@/games/shared/a11yStrings";
+import { keyEventJamo } from "../shared/hangul";
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import type { Locale } from "@/lib/i18n";
+import { gameName } from "@/lib/gameNames";
 import { useTableSize } from "../cards/useTableSize";
 import { dailyNumber, todayKey } from "../minesweeper/engine";
 import { GameShell, Stat, type EndCard } from "../shared/GameShell";
@@ -12,7 +15,7 @@ import { loadProfile, recordGame, type Profile } from "../shared/profile";
 import { haptic, sfx, unlock } from "../shared/sfx";
 import { takeDailyLink } from "../shared/dailies";
 import sh from "../shared/shell.module.css";
-import { LEN, fits, isWin, keyStates, keyboards, knowledge, letters, normalizeKey, score, suggest, type Mark, type Row } from "../wordguess/engine";
+import { LEN, fits, isWin, keyStates, keyboards, knowledge, letters, normalizeKey, score, suggest, type Mark, type Row, wordText } from "../wordguess/engine";
 import KanaPad, { kanaMark, type KanaMod } from "../shared/KanaPad";
 import { flushRomaji, romaji } from "../shared/kana";
 import { wgStrings } from "../wordguess/strings";
@@ -48,6 +51,7 @@ const loadAnswers: Record<Locale, () => Promise<{ default: string[] }>> = {
   nl: () => import("../wordguess/words/nl.answers.json"),
   sv: () => import("../wordguess/words/sv.answers.json"),
   ja: () => import("../wordguess/words/ja.answers.json"),
+  ko: () => import("../wordguess/words/ko.answers.json"),
 };
 const loadValid: Record<Locale, () => Promise<{ default: string[] }>> = {
   en: () => import("../wordguess/words/en.valid.json"),
@@ -61,6 +65,7 @@ const loadValid: Record<Locale, () => Promise<{ default: string[] }>> = {
   nl: () => import("../wordguess/words/nl.valid.json"),
   sv: () => import("../wordguess/words/sv.valid.json"),
   ja: () => import("../wordguess/words/ja.valid.json"),
+  ko: () => import("../wordguess/words/ko.valid.json"),
 };
 
 function store<T>(k: string, v?: T | null): T | null {
@@ -206,7 +211,7 @@ export function WordQuad({ locale }: { locale: Locale }) {
         stars: won ? (n <= ws.length + 2 ? 3 : n <= triesOf(ws.length) - 1 ? 2 : 1) : undefined,
         cells: [
           { label: w.guesses, value: won ? `${n}/${triesOf(ws.length)}` : `X/${triesOf(ws.length)}` },
-          { label: t.words, value: ws.join(" · ") },
+          { label: t.words, value: ws.map((x) => wordText(x, locale)).join(" · ") },
           m === "daily" ? { label: w.streak, value: String(p?.dailyStreak ?? 0) } : { label: c.streak, value: String(p?.streak ?? 0) },
         ],
         share: shareGrid(gs, ws, won),
@@ -388,6 +393,15 @@ export function WordQuad({ locale }: { locale: Locale }) {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       const tag = (e.target as HTMLElement)?.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA") return;
+      if (locale === "ko") {
+        // 두벌식 keys type jamo (with or without the Korean input method)
+        const j = keyEventJamo(e);
+        if (j) {
+          e.preventDefault();
+          Array.from(j).forEach((ch) => keyRef.current.type(ch));
+          return;
+        }
+      }
       if (locale === "ja" && /^[a-zA-Z-]$/.test(e.key)) {
         // romaji on a physical keyboard: ka → か
         e.preventDefault();
@@ -451,7 +465,7 @@ export function WordQuad({ locale }: { locale: Locale }) {
     say("think", text);
   };
 
-  if (!answers || !words.length) return <div style={{ minHeight: 640 }} />;
+  if (!answers || !words.length) return <div data-gl-wait="" style={{ minHeight: 640 }} />;
 
   // ---- layout ----------------------------------------------------------------------------------------
   const W = Math.max(280, size.w);
@@ -484,6 +498,7 @@ export function WordQuad({ locale }: { locale: Locale }) {
   return (
     <GameShell
       locale={locale}
+      room={{ id: "wordquad", title: gameName("wordquad", locale), board: true }}
       scene="wordquad"
       modes={modes}
       mode={mode}
@@ -521,7 +536,7 @@ export function WordQuad({ locale }: { locale: Locale }) {
       lesson={lesson?.text ?? null}
       teach={{ onClick: teach, disabled: !playing || flipping }}
       below={
-        <div className={wg.below}>
+        <div className={`${wg.below} ${s.type}`}>
           {locale === "ja" ? (
             <KanaPad
               keyClass={`${wg.key} ${s.key}`}
@@ -546,7 +561,7 @@ export function WordQuad({ locale }: { locale: Locale }) {
               )}
             />
           ) : (
-          <div className={wg.kb} role="group" aria-label="Keyboard">
+          <div className={wg.kb} role="group" aria-label={a11yStrings[locale].keyboard}>
             {kb.map((row, r) => {
               const last = r === kb.length - 1;
               return (
@@ -586,14 +601,14 @@ export function WordQuad({ locale }: { locale: Locale }) {
           </div>
           )}
           <div className={sh.controls}>
-            <button data-newgame type="button" className={sh.btn} onClick={() => begin(mode === "daily" ? "four" : mode, true)}>
+            <button data-newgame type="button" className={`${sh.btn} ${s.tool}`} onClick={() => begin(mode === "daily" ? "four" : mode, true)}>
               {mode === "daily" ? w.practice : c.newGame}
             </button>
           </div>
         </div>
       }
     >
-      <div ref={wrap} className={s.wrap}>
+      <div ref={wrap} className={`${s.wrap} ${s.type}`}>
         {size.w > 0 && (
           <div ref={scroller} className={s.scroll} style={scrolls ? { maxHeight: `${Math.round(boardsH - 20)}px` } : undefined}>
             <div className={s.boards} style={{ "--cols": cols, "--bgap": `${boardGap}px` } as CSSProperties}>

@@ -9,7 +9,7 @@ const article: Article = {
   published: "2026-11-06",
   updated: "2026-11-06",
   answer:
-    "To win at the memory game, **turn over a new card first** on every turn, so you always learn something, and only then go for a card you've seen. **Work through the board in order** (row by row), **say each picture to yourself with its place** (\"owl, top left\"), and **watch every turn your opponent takes**: their cards are free information for you.",
+    "To win at the memory game, **turn over a new card first** on every turn, so you always learn something, and only then go for a card you've seen. **Work through the board in order** (row by row), **say each picture to yourself with its place** (\"palm tree, top left\"), and **watch every turn your opponent takes**: their cards are free information for you.",
   sections: [
     {
       heading: "1. New card first, then a known one",
@@ -21,8 +21,8 @@ const article: Article = {
         {
           type: "diagram",
           diagram: { kind: "memory", cells: [["?", "?", "?", "?"], ["3", "?", "?", "?"], ["?", "?", "3", "?"]], ring: ["2,2"], warn: [] },
-          alt: "A memory board of 12 cards. A koi card in the middle-left was seen earlier, and the new card just turned in the bottom row is also a koi, ringed in lime.",
-          caption: "The new card is a koi, and you remember the other koi from an earlier turn: go and take the pair.",
+          alt: "A memory board of 12 cards. A fig card in the middle-left was seen earlier, and the new card just turned in the bottom row is also a fig, ringed in gold.",
+          caption: "The new card is a fig, and you remember the other fig from an earlier turn: go and take the pair.",
         },
         {
           type: "p",
@@ -48,7 +48,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "Saying it, even silently, uses a second kind of memory. Give each card a **picture and a place**: \"duck, corner\", \"owl, second row\". Funny links stick best: \"the ladybug is sitting on the owl's head\".",
+          text: "Saying it, even silently, uses a second kind of memory. Give each card a **picture and a place**: \"teapot, corner\", \"palm tree, second row\". Funny links stick best: \"the lantern is hanging from the palm tree\".",
         },
       ],
     },

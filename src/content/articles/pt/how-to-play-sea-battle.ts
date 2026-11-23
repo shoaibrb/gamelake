@@ -30,7 +30,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Jogando online, o jogo faz as anotações por você. No GameLake você joga contra o **Hops**: o seu lago aparece com os seus barcos, o lago do Hops fica escondido, e cada acerto e cada água são marcados automaticamente.",
+          text: "Jogando online, o jogo faz as anotações por você. No GameLake você joga contra o **Hops**: as suas águas aparecem com os seus barcos, as águas do Hops ficam escondidas, e cada acerto e cada água são marcados automaticamente.",
         },
       ],
     },
@@ -94,7 +94,7 @@ const article: TranslatedArticle = {
             "Na sua vez, **diga uma casa** da grade do adversário (no GameLake, toque nela).",
             "O adversário responde **água** se ali só houver água ou **acertou** se houver parte de um barco. Anote o resultado: o GameLake mostra um acerto com um marcador laranja e a água com um anel branco.",
             "Quando todas as casas de um barco forem atingidas, quem defende diz **afundou**. O GameLake revela o barco afundado na grade.",
-            "No GameLake, **um acerto ou um afundamento dá direito a outro tiro**. Depois de uma água, é a vez do Hops atirar no seu lago.",
+            "No GameLake, **um acerto ou um afundamento dá direito a outro tiro**. Depois de uma água, é a vez do Hops atirar nas suas águas.",
             "Você atira primeiro. O jogo continua até uma das frotas acabar.",
           ],
         },
@@ -117,7 +117,7 @@ const article: TranslatedArticle = {
             ],
             boats: [{ r: 4, c: 1, len: 3, sunk: true }],
           },
-          alt: "O lago do Hops no meio de uma partida. Um barco de 3 casas afundado vai de B5 a D5, e as casas em volta dele estão riscadas como vazias. Dois acertos estão empilhados em I5 e I6, com as casas de cima e de baixo, I4 e I7, marcadas como os próximos tiros. Anéis brancos marcam águas em outros lugares.",
+          alt: "As águas do Hops no meio de uma partida. Um barco de 3 casas afundado vai de B5 a D5, e as casas em volta dele estão riscadas como vazias. Dois acertos estão empilhados em I5 e I6, com as casas de cima e de baixo, I4 e I7, marcadas como os próximos tiros. Anéis brancos marcam águas em outros lugares.",
           caption:
             "No meio da partida: um barco afundado (as casas riscadas em volta dele só podem ser água) e dois acertos numa coluna. Atire em I4 ou I7 em seguida.",
         },
@@ -239,7 +239,7 @@ const article: TranslatedArticle = {
     ],
     [
       "A Batalha Naval do GameLake é o jogo clássico?",
-      "É o mesmo jogo naval clássico de adivinhação que todo mundo conhece, só que num lago e com barquinhos de madeira. A grade, a frota e a ideia são as mesmas; algumas regrinhas mudam.",
+      "É o mesmo jogo naval clássico de adivinhação que todo mundo conhece, só que numa carta náutica e com barquinhos de madeira. A grade, a frota e a ideia são as mesmas; algumas regrinhas mudam.",
     ],
     [
       "Quem começa na Batalha Naval?",

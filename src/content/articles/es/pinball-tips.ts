@@ -57,12 +57,12 @@ const article: TranslatedArticle = {
               "inlanes",
             ],
           },
-          alt: "La parte de abajo de la mesa de pinball. Una línea de puntos lima sigue la bola por el carril interior izquierdo hasta el flipper izquierdo levantado, donde la bola descansa en la esquina entre el flipper y el carril interior.",
+          alt: "La parte de abajo de la mesa de pinball. Una línea de puntos dorada sigue la bola por el carril interior izquierdo hasta el flipper izquierdo levantado, donde la bola descansa en la esquina entre el flipper y el carril interior.",
           caption: "Mantén el flipper arriba cuando llega la bola: rueda hasta la esquina y se para.",
         },
         {
           type: "tip",
-          text: "Pulsa **Enséñame** debajo de la mesa y Hops apunta contigo: rodea el próximo tiro que merece la pena, pone un punto lima en el flipper donde debe estar la bola y muestra **¡YA!** en el momento justo. Además, la mesa va un poco más lenta. Las partidas con ayuda son práctica, así que no cuentan para el récord.",
+          text: "Pulsa **Enséñame** debajo de la mesa y Hops apunta contigo: rodea el próximo tiro que merece la pena, pone un punto dorado en el flipper donde debe estar la bola y muestra **¡YA!** en el momento justo. Además, la mesa va un poco más lenta. Las partidas con ayuda son práctica, así que no cuentan para el récord.",
         },
         {
           type: "p",
@@ -80,9 +80,9 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "**De la base al medio:** casi recta hacia arriba, contra las tres dianas abatibles. Cuando están tumbadas, el mismo tiro sigue hasta el Remolino.",
+            "**De la base al medio:** casi recta hacia arriba, contra las tres dianas abatibles. Cuando están tumbadas, el mismo tiro sigue hasta el Remolino Estelar.",
             "**Justo pasado el medio:** arriba y a la derecha, contra las dianas M-O-O-N.",
-            "**Cerca de la punta:** más plana y cruzando la mesa, hasta el hoyo lanzador al pie del carril del faro, que la dispara carril arriba y le hace dar la vuelta por arriba.",
+            "**Cerca de la punta:** más plana y cruzando la mesa, hasta el hoyo lanzador al pie del carril del telescopio, que la dispara carril arriba y le hace dar la vuelta por arriba.",
           ],
         },
         {
@@ -122,12 +122,12 @@ const article: TranslatedArticle = {
             ],
             labels: ["drops", "whirlpool", "light"],
           },
-          alt: "La mesa de pinball completa con tres bolas sobre el flipper izquierdo en reposo: junto al eje, en el medio y cerca de la punta. Desde la bola del eje, una flecha lima apunta casi recta hacia las dianas abatibles, con el Remolino detrás; desde la del medio, una flecha va arriba y a la derecha hasta las dianas M-O-O-N; desde la de la punta, una flecha más plana cruza la mesa, cae en el hoyo lanzador al pie del carril del faro, a la derecha, y sube recta por el carril.",
+          alt: "La mesa de pinball completa con tres bolas sobre el flipper izquierdo en reposo: junto al eje, en el medio y cerca de la punta. Desde la bola del eje, una flecha dorada apunta casi recta hacia las dianas abatibles, con el Remolino Estelar detrás; desde la del medio, una flecha va arriba y a la derecha hasta las dianas M-O-O-N; desde la de la punta, una flecha más plana cruza la mesa, cae en el hoyo lanzador al pie del carril del telescopio, a la derecha, y sube recta por el carril.",
           caption: "Tres tiros desde el flipper izquierdo, trazados con la propia física del juego.",
         },
         {
           type: "p",
-          text: "El flipper derecho es el reflejo: de la base al medio manda la bola arriba y a la izquierda, a la **Bahía de Juncos**, cuya boca mira hacia él (el medio del flipper da el tiro más limpio), y cerca de la punta cruza la mesa hasta el hoyo lanzador al pie de la **órbita izquierda**. Como una bola atrapada rueda de la base a la punta cuando bajas el flipper, golpear **antes** te da el tiro recto y golpear **más tarde**, el tiro cruzado. Aprende el momento de las dos órbitas y las misiones llegarán mucho antes.",
+          text: "El flipper derecho es el reflejo: de la base al medio manda la bola arriba y a la izquierda, a la **Bahía del Cometa**, cuya boca mira hacia él (el medio del flipper da el tiro más limpio), y cerca de la punta cruza la mesa hasta el hoyo lanzador al pie de la **órbita izquierda**. Como una bola atrapada rueda de la base a la punta cuando bajas el flipper, golpear **antes** te da el tiro recto y golpear **más tarde**, el tiro cruzado. Aprende el momento de las dos órbitas y las misiones llegarán mucho antes.",
         },
       ],
     },
@@ -136,7 +136,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "La órbita izquierda y el carril del faro son los tiros más difíciles de la mesa, y de los que más pagan (1.000 y 2.000; 3.000 y 4.000 en el multibola). Son **tiros cruzados**: el carril del faro, a la derecha, se hace con el flipper **izquierdo**, y la órbita izquierda con el flipper **derecho**. Los dos piden un tiro plano, así que salen de la parte exterior del flipper, hacia la punta. Los golpes cerca de la base salen empinados: con el flipper derecho, a la Bahía de Juncos; con el izquierdo, a las dianas abatibles, el Remolino y M-O-O-N.",
+          text: "La órbita izquierda y el carril del telescopio son los tiros más difíciles de la mesa, y de los que más pagan (1.000 y 2.000; 3.000 y 4.000 en el multibola). Son **tiros cruzados**: el carril del telescopio, a la derecha, se hace con el flipper **izquierdo**, y la órbita izquierda con el flipper **derecho**. Los dos piden un tiro plano, así que salen de la parte exterior del flipper, hacia la punta. Los golpes cerca de la base salen empinados: con el flipper derecho, a la Bahía del Cometa; con el izquierdo, a las dianas abatibles, el Remolino Estelar y M-O-O-N.",
         },
         {
           type: "diagram",
@@ -169,7 +169,7 @@ const article: TranslatedArticle = {
             ],
             labels: ["scoops", "light", "orbits"],
           },
-          alt: "La mesa de pinball completa con dos tiros cruzados. Desde una bola en la parte exterior del flipper izquierdo, una flecha lima cruza la mesa hasta la placa discontinua al pie del carril del faro, a la derecha, y sube recta por el carril. Desde una bola en la parte exterior del flipper derecho, una flecha simétrica cruza hasta la placa al pie de la órbita izquierda y sube por ese carril. Las etiquetas marcan los dos hoyos lanzadores, el carril del faro y la órbita.",
+          alt: "La mesa de pinball completa con dos tiros cruzados. Desde una bola en la parte exterior del flipper izquierdo, una flecha dorada cruza la mesa hasta la placa discontinua al pie del carril del telescopio, a la derecha, y sube recta por el carril. Desde una bola en la parte exterior del flipper derecho, una flecha simétrica cruza hasta la placa al pie de la órbita izquierda y sube por ese carril. Las etiquetas marcan los dos hoyos lanzadores, el carril del telescopio y la órbita.",
           caption: "Los dos tiros cruzados, trazados con la propia física del juego: cada uno acaba en un hoyo lanzador que dispara la bola carril arriba.",
         },
         {
@@ -179,15 +179,15 @@ const article: TranslatedArticle = {
         {
           type: "ol",
           items: [
-            "**Atrapa la bola** con el flipper que hace el tiro: el izquierdo para el carril del faro, el derecho para la órbita izquierda. Mantenlo arriba hasta que la bola descanse en la esquina junto al carril interior.",
+            "**Atrapa la bola** con el flipper que hace el tiro: el izquierdo para el carril del telescopio, el derecho para la órbita izquierda. Mantenlo arriba hasta que la bola descanse en la esquina junto al carril interior.",
             "**Suelta.** El flipper baja y la bola empieza a rodar hacia la punta.",
-            "**Golpea cuando la bola lleve unos dos tercios del flipper**, justo antes de la punta. Un instante antes y darás en M-O-O-N (flipper izquierdo) o en la Bahía de Juncos (flipper derecho); demasiado tarde y fallarás.",
+            "**Golpea cuando la bola lleve unos dos tercios del flipper**, justo antes de la punta. Un instante antes y darás en M-O-O-N (flipper izquierdo) o en la Bahía del Cometa (flipper derecho); demasiado tarde y fallarás.",
             "**Apunta a la placa discontinua**, no a lo alto del carril: el hoyo lanzador hace el resto.",
           ],
         },
         {
           type: "tip",
-          text: "El momento justo dura muy poco, e incluso un buen golpe a una bola en movimiento solo entra en un carril lateral más o menos una vez de cada cuatro, así que atrapa la bola primero siempre que puedas y practica en Fácil. Pulsa **Enséñame** y Hops pone un punto lima en el flipper, en el sitio desde el que golpear.",
+          text: "El momento justo dura muy poco, e incluso un buen golpe a una bola en movimiento solo entra en un carril lateral más o menos una vez de cada cuatro, así que atrapa la bola primero siempre que puedas y practica en Fácil. Pulsa **Enséñame** y Hops pone un punto dorado en el flipper, en el sitio desde el que golpear.",
         },
       ],
     },
@@ -196,7 +196,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Cada punto de la mesa se multiplica por el multiplicador, de ×1 a ×5, y vuelve a ×1 cuando pierdes la bola. Por eso los cuatro **carriles L-A-K-E** de arriba son el mejor objetivo al empezar cada bola: enciende los cuatro para subir un punto.",
+          text: "Cada punto de la mesa se multiplica por el multiplicador, de ×1 a ×5, y vuelve a ×1 cuando pierdes la bola. Por eso los cuatro **carriles S-T-A-R** de arriba son el mejor objetivo al empezar cada bola: enciende los cuatro para subir un punto.",
         },
         {
           type: "tip",
@@ -279,7 +279,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Tumba las tres dianas abatibles para encender la captura del Remolino y mete una bola en el Remolino para retenerla. Hazlo tres veces y el multibola empieza con el jackpot encendido. Mete la bola en el Remolino para ganar el **jackpot**; tras cada uno, haz una **órbita** o un tiro a la **Bahía de Juncos** para volver a encenderlo y vuelve al Remolino.",
+          text: "Tumba las tres dianas abatibles para encender la captura del Remolino Estelar y mete una bola en el Remolino Estelar para retenerla. Hazlo tres veces y el multibola empieza con el jackpot encendido. Mete la bola en el Remolino Estelar para ganar el **jackpot**; tras cada uno, haz una **órbita** o un tiro a la **Bahía del Cometa** para volver a encenderlo y vuelve al Remolino Estelar.",
         },
         {
           type: "p",
@@ -292,11 +292,11 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "La barra de encima de la mesa muestra tu misión actual, y cada una paga un bonus de 5.000 a 50.000. Las misiones te llevan a los tiros que importan en un orden lógico: primero los carriles, luego la Bahía de Juncos, el Remolino, el carril del faro, M-O-O-N y por último el **Lago de medianoche**, donde cada órbita o tiro a la Bahía de Juncos o al Remolino vale 10.000 durante 40 segundos. El progreso no se pierde al caer una bola, así que sigue sumando.",
+          text: "La barra de encima de la mesa muestra tu misión actual, y cada una paga un bonus de 5.000 a 50.000. Las misiones te llevan a los tiros que importan en un orden lógico: primero los carriles, luego la Bahía del Cometa, el Remolino Estelar, el carril del telescopio, M-O-O-N y por último el **Cielo de medianoche**, donde cada órbita o tiro a la Bahía del Cometa o al Remolino Estelar vale 10.000 durante 40 segundos. El progreso no se pierde al caer una bola, así que sigue sumando.",
         },
         {
           type: "p",
-          text: "Las órbitas, la Bahía de Juncos, el Remolino, M-O-O-N y la fila de dianas abatibles cuentan como **tiros grandes**. Haz dos en menos de 4 segundos y ganas un combo de 500 × el número del combo, que sigue subiendo mientras no rompas la cadena. El Remolino es un buen comienzo: retiene la bola un momento y luego la manda al flipper izquierdo, lista para el siguiente tiro.",
+          text: "Las órbitas, la Bahía del Cometa, el Remolino Estelar, M-O-O-N y la fila de dianas abatibles cuentan como **tiros grandes**. Haz dos en menos de 4 segundos y ganas un combo de 500 × el número del combo, que sigue subiendo mientras no rompas la cadena. El Remolino Estelar es un buen comienzo: retiene la bola un momento y luego la manda al flipper izquierdo, lista para el siguiente tiro.",
         },
       ],
     },
@@ -316,7 +316,7 @@ const article: TranslatedArticle = {
     ],
     [
       "¿Cómo subo la bola por los carriles laterales?",
-      "Con el tiro cruzado: el flipper izquierdo para el carril del faro, a la derecha, y el derecho para la órbita izquierda. Atrapa la bola, deja que ruede por el flipper y golpea cuando lleve unos dos tercios del camino hacia la punta. La bola solo tiene que llegar a la placa discontinua al pie del carril: el hoyo lanzador la atrapa y la dispara carril arriba hasta dar la vuelta por arriba.",
+      "Con el tiro cruzado: el flipper izquierdo para el carril del telescopio, a la derecha, y el derecho para la órbita izquierda. Atrapa la bola, deja que ruede por el flipper y golpea cuando lleve unos dos tercios del camino hacia la punta. La bola solo tiene que llegar a la placa discontinua al pie del carril: el hoyo lanzador la atrapa y la dispara carril arriba hasta dar la vuelta por arriba.",
     ],
     [
       "¿Qué es atrapar la bola (cradle) en el pinball?",

@@ -74,7 +74,7 @@ const article: TranslatedArticle = {
                 rows: [".......", ".......", ".......", ".......", ".......", "...G..."],
                 arrows: [3],
               },
-              alt: "Una griglia di Forza 4 vuota, a parte un disco verde in fondo alla colonna centrale, con una freccia sopra la colonna centrale.",
+              alt: "Una griglia di Forza 4 vuota, a parte un disco rosso in fondo alla colonna centrale, con una freccia sopra la colonna centrale.",
               caption: "1. Parti dal centro. La colonna centrale fa parte di più linee da quattro di qualsiasi altra.",
             },
             {
@@ -84,8 +84,8 @@ const article: TranslatedArticle = {
                 arrows: [6],
                 highlight: ["5,6"],
               },
-              alt: "L'arancione ha tre dischi in fila lungo il fondo, dalla quarta alla sesta colonna, e la casella alla fine di quella fila, nella settima colonna, è ancora vuota. Una freccia sopra la settima colonna indica dove deve lasciar cadere il disco il verde.",
-              caption: "2. Controlla le minacce prima di ogni mossa. All'arancione ne manca solo uno: bloccalo subito.",
+              alt: "Il giallo ha tre dischi in fila lungo il fondo, dalla quarta alla sesta colonna, e la casella alla fine di quella fila, nella settima colonna, è ancora vuota. Una freccia sopra la settima colonna indica dove deve lasciar cadere il disco il rosso.",
+              caption: "2. Controlla le minacce prima di ogni mossa. Al giallo ne manca solo uno: bloccalo subito.",
             },
             {
               diagram: {
@@ -93,8 +93,8 @@ const article: TranslatedArticle = {
                 rows: [".......", ".......", ".......", ".......", "...O...", "gGGGgOO"],
                 arrows: [0, 4],
               },
-              alt: "Il verde ha tre dischi in fila lungo il fondo, con una casella vuota a ciascuna estremità, entrambe segnate come caselle vincenti, e frecce sopra la prima e la quinta colonna.",
-              caption: "3. Crea due minacce insieme. Il verde può vincere da una parte o dall'altra; l'arancione ne può bloccare solo una.",
+              alt: "Il rosso ha tre dischi in fila lungo il fondo, con una casella vuota a ciascuna estremità, entrambe segnate come caselle vincenti, e frecce sopra la prima e la quinta colonna.",
+              caption: "3. Crea due minacce insieme. Il rosso può vincere da una parte o dall'altra; il giallo ne può bloccare solo una.",
             },
           ],
         },

@@ -1,4 +1,5 @@
-import { games, gamesSegment, type Game } from "./games";
+import { games, type Game } from "@/lib/games";
+import { gamesSegment } from "@/lib/gameRoute";
 import { localePath, locales, type Locale } from "./i18n";
 import { isTableGame, metaOf } from "../games/shared/tableProtocol";
 
@@ -22,6 +23,7 @@ export const friendsSegment: Record<Locale, string> = {
   nl: "online-spelletjes-met-vrienden",
   sv: "spel-att-spela-med-vanner-online",
   ja: "tomodachi-to-asobu-online-game",
+  ko: "games-to-play-with-friends-online",
 };
 export const friendsPath = (l: Locale) => localePath(l, `${friendsSegment[l]}/`);
 export const friendsAlternates = Object.fromEntries(locales.map((l) => [l, friendsPath(l)])) as Record<Locale, string>;
@@ -390,5 +392,34 @@ export const friendsWords: Record<Locale, Words> = {
       ["ゲームは無料ですか？", "はい、すべてのゲームを無料で遊べます。"],
     ],
     breadcrumb: "パンくずリスト",
+  },
+  ko: {
+    nav: "친구와 함께 하는 게임",
+    title: "친구와 함께 하는 온라인 게임: 무료, 다운로드 없음",
+    description: "친구와 함께 하는 무료 온라인 게임: 링크를 보내고 휴대폰이나 컴퓨터에서 함께 플레이하세요. 최대 8명 파티 게임, 카드 게임, 1대1 게임. 가입 필요 없음.",
+    kicker: "무료 · 다운로드 없음 · 가입 없음",
+    h1: "친구와 함께 하는 온라인 게임",
+    intro: (n) => `친구와 온라인으로 즐기는 무료 게임 ${n}개: 하나 고르고 링크를 보내면 모두 자기 휴대폰이나 컴퓨터로 참여해요.`,
+    stepsH2: "친구와 플레이하는 방법",
+    steps: [
+      ["게임 고르기", "아래에서 하나 골라 누르세요. 바로 초대할 수 있게 열려요."],
+      ["링크 보내기", "아무 채팅방에나 초대 링크를 공유하거나 6자리 코드를 불러 주세요."],
+      ["함께 플레이하기", "친구가 링크를 열고 자리에 앉으면 돼요. 빈자리는 홉스가 채우니까 둘만 있어도 충분해요."],
+    ],
+    partyH2: "여럿이 하는 파티 게임 (최대 8명)",
+    partyText: "모두가 한꺼번에 즐기는 레이스, 그림, 퀴즈 게임이에요.",
+    smallH2: "3~4명이 하는 게임",
+    smallText: "같은 가상 테이블에 둘러앉아 소규모로 즐기는 카드 게임과 보드게임이에요.",
+    duelH2: "2인용 게임 (1대1)",
+    duelText: "친구 한 명과 온라인으로 겨루는 클래식 대결이에요.",
+    players: (a, b) => `${range(a, b)}명`,
+    faqH2: "친구와 온라인으로 플레이하기: 질문",
+    faq: [
+      ["친구와 온라인으로 어떻게 플레이하나요?", "게임을 열고 친구와 플레이를 누른 뒤 링크나 코드를 공유하세요. 친구가 브라우저에서 열면 내 테이블에 참여해요."],
+      ["친구도 계정이나 앱이 있어야 하나요?", "아니요. 모든 게임이 휴대폰과 컴퓨터 브라우저에서 실행되고, 다운로드도 가입도 필요 없어요."],
+      ["인원이 부족하면 어떻게 해요?", "GameLake의 봇 홉스가 빈자리를 채워 줘서 두 명만 있어도 파티 게임을 시작할 수 있어요."],
+      ["이 게임들은 무료인가요?", "네, 모든 게임을 무료로 즐길 수 있어요."],
+    ],
+    breadcrumb: "이동 경로",
   },
 };

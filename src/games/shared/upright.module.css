@@ -1,0 +1,43 @@
+/* "Turn your phone upright": over the whole page while a touch screen is on its side */
+.turn {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px;
+  text-align: center;
+  background: radial-gradient(ellipse at 50% 40%, #1c2a44, #0b0f18 70%);
+  color: #eef3ff;
+}
+.turn b {
+  font-size: 24px;
+  line-height: 1.15;
+}
+.turn span {
+  font-size: 15px;
+  opacity: 0.75;
+}
+.icon {
+  width: 56px;
+  height: 56px;
+  animation: up-tilt 1.8s ease-in-out infinite;
+}
+@keyframes up-tilt {
+  0%,
+  30% {
+    transform: rotate(-90deg);
+  }
+  60%,
+  100% {
+    transform: rotate(0deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .icon {
+    animation: none;
+  }
+}

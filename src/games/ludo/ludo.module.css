@@ -1,4 +1,4 @@
-/* Ludo on the lake: a painted board, toy tokens that hop pad to pad, and a chunky 3D die. */
+/* Ludo "Garden Party": a painted board, flat tokens and a chunky 3D die. */
 .wrap {
   position: relative;
   z-index: 1;
@@ -433,5 +433,18 @@
   .dieLive,
   .target {
     animation: none;
+  }
+}
+
+/* Full screen: the board takes the room the frame actually has (--room-w / --room-h, measured by RoomFrame on the table). */
+:global(html.gl-full) [data-room-table] .wrap {
+  width: min(calc(var(--room-w, 600px) - 16px), calc(var(--room-h, 700px) - 150px));
+}
+@media (min-width: 700px) {
+  :global(html.gl-full) [data-room-table] .wrap {
+    width: 100%;
+  }
+  :global(html.gl-full) [data-room-table] .board {
+    width: min(calc(var(--room-w, 900px) - 220px), calc(var(--room-h, 700px) - 36px));
   }
 }

@@ -412,6 +412,58 @@ const it: MdStrings = {
   hopsMeh: "Abbastanza vicino. Avanti!",
 };
 
+const ko: MdStrings = {
+  same: "한 기기로",
+  setupTitle: "서로의 마음을 읽을 수 있을까요?",
+  setupBody: "한 사람이 다이얼의 비밀 위치를 보고 한 단어나 한 줄로 힌트를 줘요. 나머지는 그 위치라고 생각하는 곳으로 바늘을 돌려요. 가까울수록 팀 전체 점수가 올라가요.",
+  players: "플레이어",
+  add: "플레이어 추가",
+  remove: (n) => `${n} 빼기`,
+  namePh: (n) => `플레이어 ${n}`,
+  length: "게임 길이",
+  cards: (n) => `카드 ${n}장`,
+  start: "시작",
+  passTo: (n) => `${n}에게 넘기기`,
+  passBody: (n) => `다른 사람은 모두 눈을 돌려 주세요! ${n}만 목표를 볼 수 있어요.`,
+  showMe: (n) => `제가 ${n}이에요, 보여 주세요`,
+  secret: "나의 비밀 목표",
+  giverHint: "목표에 딱 맞는 힌트를 생각해 보세요. 소리 내어 말하거나 입력하세요.",
+  cluePh: "힌트를 입력하세요",
+  clueNeeded: "보낼 힌트를 입력하세요",
+  handOver: "가리고 넘기기",
+  sendClue: "힌트 보내기",
+  turnNeedle: "바늘을 돌려요",
+  clueOf: (n) => `${n}의 힌트`,
+  listen: (n) => `${n}의 힌트를 들어 보세요`,
+  dragHint: "바늘을 끌어서 돌리세요(화살표 키도 돼요).",
+  lockIn: "확정",
+  hits: ["정중앙!", "아깝다!", "나쁘지 않아요!", "이번엔 많이 빗나갔어요"],
+  pts: (n) => `+${n}`,
+  team: (n) => `팀 ${n}점`,
+  card: (i, n) => `카드 ${i} / ${n}`,
+  legend: ["정중앙", "가까움", "근처"],
+  next: "다음 카드",
+  seeEnd: "결과 보기",
+  bands: {
+    minds: ["독심술사", "거의 매번 같은 생각을 했어요."],
+    close: ["찰떡 호흡", "힌트 대부분이 딱 맞는 곳에 꽂혔어요."],
+    warm: ["점점 가까워져요", "정중앙도 몇 번, 엉뚱한 추측도 몇 번. 한 판 더 할까요?"],
+    fresh: ["아름답게 달라요", "서로 생각하는 방식이 정말 달라요. 그래서 힌트가 더 재미있죠."],
+  },
+  endPts: (p, m) => `${m}점 중 ${p}점`,
+  again: "다시 하기",
+  share: "공유",
+  shareText: (p, m) => `GameLake 마음 다이얼에서 ${p}/${m}점을 받았어요. 당신은 마음을 더 잘 읽을 수 있나요?`,
+  copied: "복사했어요!",
+  waitClue: (n) => `${n}이(가) 힌트를 생각하는 중…`,
+  waitGuess: "모두 확정하기를 기다리는 중…",
+  waitNext: "다른 사람을 기다리는 중…",
+  youGive: "이번엔 내가 힌트를 줄 차례예요",
+  hopsStart: "힌트 하나, 바늘 하나. 마음이 통하는지 보자!",
+  hopsGood: "와, 완전 독심술사네!",
+  hopsMeh: "이 정도면 인정! 다음 거 가자!",
+};
+
 const ja: MdStrings = {
   same: "1台で遊ぶ",
   setupTitle: "おたがいの心を読めるかな？",
@@ -620,5 +672,5 @@ const pl: MdStrings = {
   hopsMeh: "Wystarczająco blisko. Następna!",
 };
 
-const ALL: Record<Locale, MdStrings> = { en, es, pt, tr, fr, de, it, pl, nl, sv, ja };
+const ALL: Record<Locale, MdStrings> = { en, es, pt, tr, fr, de, it, pl, nl, sv, ja, ko };
 export const mdStrings = (l: Locale) => ALL[l] ?? en;

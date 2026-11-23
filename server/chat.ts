@@ -3,10 +3,15 @@
  * signed-up players (13+) who have finished 3 online games; strangers get the preset emotes only. Used by the table server
  * (tables/src/index.ts), the API (functions/api: Admin › Moderation, a player's appeal) and the cron (clean-up).
  *
- * chat_log      every typed message for 30 days, the ones the filter stopped too (`flag` = why, `shown` = 0).
+ * chat_log      every typed message for 30 days, the ones the filter stopped too (`flag` = why, `shown` = 0). The lines of a
+ *               player who was reported or had a step against them stay a year with their case (evidence).
  * chat_reports  a player's report, with a copy of the table's last messages (kept with the case, a year).
  * chat_actions  every moderation step (auto or by staff): warn, mute, ban, lift, dismiss, held; with the player's appeal. A year.
  * chat_mutes    who can't chat right now (one row per account), for the table server's quick check.
+ * chat_ips      ban-evasion check (21 Nov 2026): a keyed hash of the network each account typed from (HMAC-SHA-256 with the
+ *               Pages secret IP_KEY, worked out in functions/rt; the address itself is never stored or sent on). 30 days.
+ * chat_ban_ips  the networks of a banned account, for as long as the ban runs but never more than 30 days: a NEW account
+ *               (made after the ban) typing from one is held until a moderator looks (`auto:network`).
  */
 export const CHAT_SCHEMA = [
   `CREATE TABLE IF NOT EXISTS chat_log (
@@ -32,11 +37,18 @@ export const CHAT_SCHEMA = [
   `CREATE INDEX IF NOT EXISTS chat_actions_at ON chat_actions (at)`,
   `CREATE INDEX IF NOT EXISTS chat_actions_appeal ON chat_actions (appeal_status, appeal_at)`,
   `CREATE TABLE IF NOT EXISTS chat_mutes (uid TEXT PRIMARY KEY, until INTEGER NOT NULL, kind TEXT NOT NULL, reason TEXT NOT NULL, action_id INTEGER NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS chat_ips (uid TEXT NOT NULL, ih TEXT NOT NULL, at INTEGER NOT NULL, PRIMARY KEY (uid, ih))`,
+  `CREATE INDEX IF NOT EXISTS chat_ips_at ON chat_ips (at)`,
+  `CREATE TABLE IF NOT EXISTS chat_ban_ips (ih TEXT NOT NULL, uid TEXT NOT NULL, at INTEGER NOT NULL, until INTEGER NOT NULL, PRIMARY KEY (ih, uid))`,
+  `CREATE INDEX IF NOT EXISTS chat_ban_ips_uid ON chat_ban_ips (uid)`,
+  `CREATE INDEX IF NOT EXISTS chat_ban_ips_until ON chat_ban_ips (until)`,
 ];
 
-/** Messages are kept 30 days; reports and moderation steps a year (the evidence file). */
+/** Messages are kept 30 days (a year for a player with a report or a step against them); reports and steps a year. */
 export const LOG_DAYS = 30;
 export const CASE_DAYS = 365;
+/** A banned account's networks are remembered for the ban's length, at most this long. */
+export const NET_DAYS = 30;
 /** Online games finished before a new account may type. */
 export const CHAT_MIN_GAMES = 3;
 /** "Banned from chat" lasts this long (100 years): lifted only by a moderator. */
@@ -49,6 +61,7 @@ export type ReportReason = (typeof REPORT_REASONS)[number];
 /** Reason codes the system writes (shown to the player in their own language); a moderator's own words are kept as written. */
 export const AUTO_FILTER = "auto:filter";
 export const AUTO_REPORTS = "auto:reports";
+export const AUTO_NETWORK = "auto:network";
 
 export type Mute = { until: number; kind: string; reason: string; action: number };
 
@@ -95,19 +108,57 @@ export async function addAction(
         )
         .bind(a.uid, a.until ?? t, a.kind, a.reason.slice(0, 500), id),
     );
-  if (a.kind === "lift") stmts.push(db.prepare("DELETE FROM chat_mutes WHERE uid = ?").bind(a.uid));
+  if (a.kind === "lift") stmts.push(db.prepare("DELETE FROM chat_mutes WHERE uid = ?").bind(a.uid), db.prepare("DELETE FROM chat_ban_ips WHERE uid = ?").bind(a.uid));
+  if (a.kind === "ban") {
+    // the networks this account typed from lately ride with the ban, for its length but never past NET_DAYS
+    const until = Math.min(a.until ?? t, t + NET_DAYS * 86400);
+    stmts.push(
+      db
+        .prepare(
+          "INSERT INTO chat_ban_ips (ih, uid, at, until) SELECT ih, uid, ?, ? FROM chat_ips WHERE uid = ? ON CONFLICT(ih, uid) DO UPDATE SET at = excluded.at, until = excluded.until",
+        )
+        .bind(t, until, a.uid),
+    );
+  }
   if (a.reports?.length)
     for (const rid of a.reports.slice(0, 50)) stmts.push(db.prepare("UPDATE chat_reports SET status = 'closed', action_id = ? WHERE id = ? AND uid = ?").bind(id, rid, a.uid));
   if (stmts.length) await db.batch(stmts);
   return id;
 }
 
-/** The cron's clean-up: messages after 30 days, reports and steps after a year, mutes that ran out. */
+/** Remembers the (hashed) network an account typed from: one row per account and network, its time moved on. */
+export function noteNetwork(db: D1Database, uid: string, ih: string, at: number): D1PreparedStatement {
+  return db.prepare("INSERT INTO chat_ips (uid, ih, at) VALUES (?, ?, ?) ON CONFLICT(uid, ih) DO UPDATE SET at = excluded.at").bind(uid, ih, at);
+}
+
+/** A ban on this network for some other account, if `uid` was made after it (so families and shared networks keep the
+ *  accounts they already had) and a moderator hasn't already cleared `uid` since. Returns the banned account's id. */
+export async function bannedNetwork(db: D1Database, uid: string, ih: string): Promise<string | null> {
+  const r = await db
+    .prepare(
+      `SELECT b.uid FROM chat_ban_ips b JOIN users u ON u.id = ? WHERE b.ih = ? AND b.until > ? AND b.uid != ? AND u.created_at > b.at
+        AND NOT EXISTS (SELECT 1 FROM chat_actions a WHERE a.uid = ? AND a.kind IN ('lift', 'dismiss') AND a.at >= b.at) LIMIT 1`,
+    )
+    .bind(uid, ih, now(), uid, uid)
+    .first<{ uid: string }>();
+  return r?.uid ?? null;
+}
+
+/** The cron's clean-up: messages after 30 days (a reported or warned player's stay with their case for a year), reports and
+ *  steps after a year, mutes and network bans that ran out, network hashes after 30 days. */
 export async function cleanChat(db: D1Database) {
   const t = now();
   await ensureChat(db);
+  const year = t - CASE_DAYS * 86400;
   await db.batch([
-    db.prepare("DELETE FROM chat_log WHERE at < ?").bind(t - LOG_DAYS * 86400),
+    db
+      .prepare(
+        `DELETE FROM chat_log WHERE at < ? AND (at < ? OR uid NOT IN (
+          SELECT uid FROM chat_reports WHERE at >= ? UNION SELECT uid FROM chat_actions WHERE at >= ? AND kind IN ('warn', 'mute', 'ban', 'held')))`,
+      )
+      .bind(t - LOG_DAYS * 86400, year, year, year),
+    db.prepare("DELETE FROM chat_ips WHERE at < ?").bind(t - LOG_DAYS * 86400),
+    db.prepare("DELETE FROM chat_ban_ips WHERE until < ?").bind(t),
     db.prepare("DELETE FROM chat_reports WHERE at < ?").bind(t - CASE_DAYS * 86400),
     db.prepare("DELETE FROM chat_actions WHERE at < ?").bind(t - CASE_DAYS * 86400),
     db.prepare("DELETE FROM chat_mutes WHERE until < ?").bind(t),

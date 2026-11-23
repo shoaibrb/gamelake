@@ -1,6 +1,6 @@
 import type { TranslatedArticle } from "../types";
 
-const pond = (seat: number) => [-1, -1, -1, -1].map((p) => ({ seat, p }));
+const yard = (seat: number) => [-1, -1, -1, -1].map((p) => ({ seat, p }));
 
 const article: TranslatedArticle = {
   source: "how-to-play-ludo",
@@ -20,7 +20,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Het bord is een kruisvormige baan van **52 vakjes** rond vier gekleurde basissen (bij GameLake zijn dat vier vijvers). Elke speler heeft vier pionnen die in de basis wachten. Naast elke basis ligt het **startvak** van die kleur. Vanaf de rand van het bord loopt een **thuisstrook** van vijf vakjes in jouw kleur naar de driehoek in het midden.",
+          text: "Het bord is een kruisvormige baan van **52 vakjes** rond vier gekleurde basissen. Elke speler heeft vier pionnen die in de basis wachten. Naast elke basis ligt het **startvak** van die kleur. Vanaf de rand van het bord loopt een **thuisstrook** van vijf vakjes in jouw kleur naar de driehoek in het midden.",
         },
         {
           type: "p",
@@ -35,15 +35,15 @@ const article: TranslatedArticle = {
               { seat: 0, p: -1 },
               { seat: 0, p: -1 },
               { seat: 0, p: -1 },
-              ...pond(1),
-              ...pond(2),
-              ...pond(3),
+              ...yard(1),
+              ...yard(2),
+              ...yard(3),
             ],
             route: { seat: 0, from: 0, to: 55 },
           },
-          alt: "Een Ludo-bord met vier gekleurde vijvers. Een roze pion staat op het roze startvak onder het midden. Limoengroene stippen laten zijn route zien: omhoog, met de klok mee rond de hele baan en dan de roze thuisstrook op richting het midden.",
+          alt: "Een Ludo-bord met vier gekleurde basissen. Een rode pion staat op het rode startvak onder het midden. Limoengroene stippen laten zijn route zien: omhoog, met de klok mee rond de hele baan en dan de rode thuisstrook op richting het midden.",
           caption:
-            "De reis van roze: vanaf het startvak met de klok mee helemaal rond en dan over de roze strook naar het midden.",
+            "De reis van rood: vanaf het startvak met de klok mee helemaal rond en dan over de rode strook naar het midden.",
         },
       ],
     },
@@ -70,13 +70,13 @@ const article: TranslatedArticle = {
               { seat: 0, p: 8 },
               { seat: 2, p: 34 },
               { seat: 1, p: 4 },
-              ...pond(3),
+              ...yard(3),
             ],
             showSafe: true,
           },
-          alt: "Het Ludo-bord met acht vakjes omcirkeld in limoengroen: de vier gekleurde startvakken en de vier sterren. Een roze en een gele pion delen de ster in de linkerarm van het bord.",
+          alt: "Het Ludo-bord met acht vakjes omcirkeld in limoengroen: de vier gekleurde startvakken en de vier sterren. Een rode en een gele pion delen de ster in de linkerarm van het bord.",
           caption:
-            "De acht veilige vakjes: vier startvakken en vier sterren. Roze en geel mogen de ster delen en geen van beide kan daar geslagen worden.",
+            "De acht veilige vakjes: vier startvakken en vier sterren. Rood en geel mogen de ster delen en geen van beide kan daar geslagen worden.",
         },
       ],
     },
@@ -124,9 +124,9 @@ const article: TranslatedArticle = {
             route: { seat: 0, from: 7, to: 8 },
             window: { c: 0, r: 5, w: 9, h: 7 },
           },
-          alt: "Een deel van het Ludo-bord. Een blauwe pion staat op de baan en de vijf gewone vakjes voor hem zijn oranje omcirkeld. Een roze pion staat op een van die vakjes en een limoengroene cirkel markeert de ster net daarvoor.",
+          alt: "Een deel van het Ludo-bord. Een blauwe pion staat op de baan en de vijf gewone vakjes voor hem zijn oranje omcirkeld. Een rode pion staat op een van die vakjes en een limoengroene cirkel markeert de ster net daarvoor.",
           caption:
-            "De blauwe pion kan de oranje vakjes met één worp bereiken, dus roze is in gevaar. Met een 1 gaat roze naar de ster (limoengroene cirkel), waar blauw hem niet kan raken.",
+            "De blauwe pion kan de oranje vakjes met één worp bereiken, dus rood is in gevaar. Met een 1 gaat rood naar de ster (limoengroene cirkel), waar blauw hem niet kan raken.",
         },
         {
           type: "h3",
@@ -163,7 +163,7 @@ const article: TranslatedArticle = {
             route: { seat: 0, from: 53, to: 56 },
             window: { c: 3, r: 6, w: 9, h: 9 },
           },
-          alt: "De onderkant van het Ludo-bord. Een roze pion staat twee vakjes op de roze thuisstrook, met limoengroene stippen en een cirkel die de laatste drie stappen naar het midden markeren.",
+          alt: "De onderkant van het Ludo-bord. Een rode pion staat twee vakjes op de rode thuisstrook, met limoengroene stippen en een cirkel die de laatste drie stappen naar het midden markeren.",
           caption:
             "Deze pion heeft precies een 3 nodig om thuis te komen. Elke andere worp kun je beter gebruiken voor een pion die nog op de baan staat.",
         },

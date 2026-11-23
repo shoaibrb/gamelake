@@ -11,6 +11,7 @@ import {
   type PointerEvent as RPointerEvent,
 } from "react";
 import type { Locale } from "@/lib/i18n";
+import { gameName } from "@/lib/gameNames";
 import { PeekBar, SeeBoardButton, useEndPeek } from "../shared/EndPeek";
 import { GameShell, Stat, type EndCard } from "../shared/GameShell";
 import { chrome, vsStrings } from "../shared/gameStrings";
@@ -834,6 +835,7 @@ export function Dominoes({ locale }: { locale: Locale }) {
   return (
     <GameShell
       locale={locale}
+      room={{ id: "dominoes", title: gameName("dominoes", locale), board: true }}
       scene="mahjong"
       modes={modes}
       mode={online ? "online" : mode}

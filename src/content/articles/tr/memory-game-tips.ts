@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   description: "Çocuklar ve yetişkinler için hafıza oyunu ipuçları: kartların yerini nasıl hatırlarsın, önce hangi kartı çevirmeli ve eşleştirmede kazandıran taktikler.",
   published: "2026-11-06",
   updated: "2026-11-06",
-  answer: "Hafıza oyununda kazanmak için her turda **önce yeni bir kart çevir**, böylece her zaman bir şey öğrenirsin; ancak sonra daha önce gördüğün bir karta git. **Tahtayı sırayla tara** (sıra sıra), **her resmi yeriyle birlikte kendine söyle** (\"baykuş, sol üst\") ve **rakibinin her turunu izle**: onun çevirdiği kartlar sana bedava bilgidir.",
+  answer: "Hafıza oyununda kazanmak için her turda **önce yeni bir kart çevir**, böylece her zaman bir şey öğrenirsin; ancak sonra daha önce gördüğün bir karta git. **Tahtayı sırayla tara** (sıra sıra), **her resmi yeriyle birlikte kendine söyle** (\"palmiye, sol üst\") ve **rakibinin her turunu izle**: onun çevirdiği kartlar sana bedava bilgidir.",
   sections: [
     {
       heading: "1. Önce yeni kart, sonra bildiğin",
@@ -18,8 +18,8 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: { kind: "memory", cells: [["?", "?", "?", "?"], ["3", "?", "?", "?"], ["?", "?", "3", "?"]], ring: ["2,2"], warn: [] },
-          alt: "12 kartlık bir hafıza oyunu tahtası. Orta sıranın solundaki koi balığı kartı daha önce görülmüş; alt sırada yeni çevrilen kart da bir koi ve yeşille işaretli.",
-          caption: "Yeni kart bir koi ve öteki koiyi önceki bir turdan hatırlıyorsun: git çifti al.",
+          alt: "12 kartlık bir hafıza oyunu tahtası. Orta sıranın solundaki incir kartı daha önce görülmüş; alt sırada yeni çevrilen kart da bir incir ve altın sarısıyla işaretli.",
+          caption: "Yeni kart bir incir ve öteki inciri önceki bir turdan hatırlıyorsun: git çifti al.",
         },
         { type: "p", text: "Neden tersi değil? Önce bildiğin bir kartı çevirip sonra tahmin edersen, tahmin tutmadığında neredeyse hiçbir şey öğrenmezsin." },
       ],
@@ -39,7 +39,7 @@ const article: TranslatedArticle = {
     },
     {
       heading: "3. Gördüğüne isim ver",
-      blocks: [{ type: "p", text: "İçinden bile olsa söylemek ikinci bir hafıza türünü devreye sokar. Her karta **bir resim ve bir yer** ver: \"ördek, köşe\", \"baykuş, ikinci sıra\". En iyi komik bağlantılar akılda kalır: \"uğur böceği baykuşun başına oturmuş\"." }],
+      blocks: [{ type: "p", text: "İçinden bile olsa söylemek ikinci bir hafıza türünü devreye sokar. Her karta **bir resim ve bir yer** ver: \"çaydanlık, köşe\", \"palmiye, ikinci sıra\". En iyi komik bağlantılar akılda kalır: \"fener palmiyeye asılmış\"." }],
     },
     {
       heading: "4. Rakibinin turlarından yararlan",

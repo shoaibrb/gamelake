@@ -77,7 +77,7 @@ const article: TranslatedArticle = {
             focus: ["11,2"],
             found: [["11,4", "11,0"]],
           },
-          alt: "Eine Wortsuche mit 12 mal 12 Buchstaben. Im ganzen Gitter gibt es nur ein Ö, es ist hellgrün eingekreist. Das Wort KRÖTE ist markiert und läuft in der untersten Zeile von rechts nach links.",
+          alt: "Eine Wortsuche mit 12 mal 12 Buchstaben. Im ganzen Gitter gibt es nur ein Ö, es ist golden eingekreist. Das Wort KRÖTE ist markiert und läuft in der untersten Zeile von rechts nach links.",
           caption:
             "Du suchst KRÖTE? Im ganzen Gitter gibt es nur ein Ö, also muss KRÖTE dort durchlaufen. Das Wort steht rückwärts in der untersten Zeile.",
         },

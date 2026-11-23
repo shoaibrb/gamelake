@@ -1,0 +1,154 @@
+/* The game page's loading card (GameLoading.tsx). Its wrapper is `display: contents`, so the game keeps its own place. */
+.wrap {
+  display: contents;
+}
+/* the game is on the page: the card goes (the component also removes itself, for browsers without :has) */
+.wrap:has(> :not([data-game-loading]):not([data-gl-wait]):not(script):not(template)) > [data-game-loading] {
+  display: none;
+}
+/* a game still waiting for the browser to deal it: its empty placeholder gives way to the card */
+.wrap:has(> [data-game-loading]) > [data-gl-wait] {
+  display: none;
+}
+
+.load {
+  position: relative;
+  height: min(80svh, 720px);
+  min-height: 380px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #06090f;
+  isolation: isolate;
+}
+@media (max-width: 640px) {
+  .load {
+    height: calc(100svh - 205px);
+    min-height: 420px;
+    border-radius: 12px;
+  }
+}
+:global(html.gl-full) .load,
+:global(html[data-app]) .load {
+  height: 100%;
+  min-height: 100svh;
+  border-radius: 0;
+}
+
+/* the skeleton's light: a soft diagonal band sweeping across the box, from the first paint until the game is in */
+.sweep {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.07) 45%, rgba(255, 255, 255, 0.13) 50%, rgba(255, 255, 255, 0.07) 55%, transparent 70%);
+  background-size: 250% 100%;
+  background-repeat: no-repeat;
+  animation: sweep 1.6s ease-in-out infinite;
+}
+@keyframes sweep {
+  from {
+    background-position: 130% 0;
+  }
+  to {
+    background-position: -30% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sweep {
+    animation: none;
+    background: rgba(255, 255, 255, 0.04);
+  }
+}
+.bg {
+  position: absolute;
+  inset: -24px;
+  background: center / cover no-repeat;
+  filter: blur(22px) brightness(0.42) saturate(1.2);
+  transform: scale(1.06);
+  z-index: -1;
+}
+
+/* the card fades in after a moment: a game that comes quickly never flashes it */
+.card,
+.tip {
+  opacity: 0;
+  animation: show 0.3s ease-out 0.3s forwards;
+}
+@keyframes show {
+  to {
+    opacity: 1;
+  }
+}
+.card {
+  position: absolute;
+  inset: 0 0 48px;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+  text-align: center;
+  padding: 0 16px;
+}
+.tile {
+  width: 120px;
+  height: 120px;
+  border-radius: 22px;
+  object-fit: cover;
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.55), 0 0 0 2px rgb(255 255 255 / 0.14);
+}
+.name {
+  font-weight: 800;
+  font-size: 19px;
+  color: #f4f6fb;
+  text-shadow: 0 2px 10px rgb(0 0 0 / 0.5);
+}
+.bar {
+  width: min(240px, 70vw);
+  height: 8px;
+  border-radius: 6px;
+  background: rgb(255 255 255 / 0.14);
+  overflow: hidden;
+}
+.bar i {
+  display: block;
+  height: 100%;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #f7d54a, #ffb02e);
+  transition: width 0.25s ease-out;
+}
+/* before the real share is known: a sliding stripe */
+.bar:not([data-known]) i {
+  width: 35%;
+  animation: slide 1.2s ease-in-out infinite;
+}
+@keyframes slide {
+  from {
+    transform: translateX(-110%);
+  }
+  to {
+    transform: translateX(320%);
+  }
+}
+.st {
+  font-size: 13px;
+  color: #d6deea;
+  font-variant-numeric: tabular-nums;
+}
+.tip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 16px;
+  margin: 0;
+  padding: 0 18px;
+  text-align: center;
+  font-size: 13px;
+  color: rgb(214 222 234 / 0.78);
+}
+@media (prefers-reduced-motion: reduce) {
+  .bar:not([data-known]) i {
+    animation: none;
+    width: 100%;
+    opacity: 0.4;
+  }
+}

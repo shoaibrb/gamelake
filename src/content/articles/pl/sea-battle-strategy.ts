@@ -41,7 +41,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Statki to klasyczna gra w zgadywanie na morzu, znana też jako Bitwa morska (po angielsku Battleship). W GameLake ty i Hops ukrywacie po pięć okrętów na jeziorze 10×10: wiersze od A do J, kolumny od 1 do 10:",
+          text: "Statki to klasyczna gra w zgadywanie na morzu, znana też jako Bitwa morska (po angielsku Battleship). W GameLake ty i Hops ukrywacie po pięć okrętów na mapie morskiej 10×10: wiersze od A do J, kolumny od 1 do 10:",
         },
         {
           type: "table",
@@ -66,14 +66,14 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Wyobraź sobie jezioro jak szachownicę. Okręt o długości dwóch lub więcej pól, ułożony poziomo albo pionowo, zawsze zajmuje co najmniej jedno ciemne **i** jedno jasne pole. Jeśli więc strzelasz tylko w ciemne pola, na pewno trafisz każdy okręt przynajmniej raz, i to najwyżej w **50 strzałach zamiast 100**.",
+          text: "Wyobraź sobie mapę morską jak szachownicę. Okręt o długości dwóch lub więcej pól, ułożony poziomo albo pionowo, zawsze zajmuje co najmniej jedno ciemne **i** jedno jasne pole. Jeśli więc strzelasz tylko w ciemne pola, na pewno trafisz każdy okręt przynajmniej raz, i to najwyżej w **50 strzałach zamiast 100**.",
         },
         {
           type: "diagram",
           diagram: { kind: "seagrid", rows: CHECKER },
           alt: "Siatka 10 na 10, w której co drugie pole jest zabarwione na morski kolor w szachownicę, razem 50 pól.",
           caption:
-            "50 morskich pól: każdy okręt na jeziorze musi dotykać co najmniej jednego z nich.",
+            "50 morskich pól: każdy okręt na mapie musi dotykać co najmniej jednego z nich.",
         },
         {
           type: "p",
@@ -103,9 +103,9 @@ const article: TranslatedArticle = {
             heat: true,
             numbers: true,
           },
-          alt: "Mapa cieplna pustego jeziora 10 na 10. Każde pole pokazuje, na ile sposobów mogłoby je zająć pięć okrętów: od 10 w rogach do 34 na czterech środkowych polach.",
+          alt: "Mapa cieplna pustej mapy morskiej 10 na 10. Każde pole pokazuje, na ile sposobów mogłoby je zająć pięć okrętów: od 10 w rogach do 34 na czterech środkowych polach.",
           caption:
-            "Na pustym jeziorze: na ile sposobów pięć okrętów może leżeć na każdym polu. Ciemniejszy pomarańcz oznacza większe prawdopodobieństwo.",
+            "Na pustej mapie: na ile sposobów pięć okrętów może leżeć na każdym polu. Ciemniejszy pomarańcz oznacza większe prawdopodobieństwo.",
         },
         {
           type: "p",

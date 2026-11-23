@@ -32,8 +32,8 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: { kind: "memory", cells: [["?", "17", "?", "-"], ["0", "?", "?", "-"], ["?", "?", "17", "?"]], ring: ["0,1", "2,2"] },
-          alt: "Ein Spielfeld mit 12 Plätzen. Zwei Eulenkarten liegen offen und sind hellgrün als Paar markiert, eine Marienkäferkarte liegt offen, zwei Plätze sind leer, weil dort schon ein Paar genommen wurde, die übrigen Karten liegen verdeckt.",
-          caption: "Zwei Eulen: ein Paar! Nimm sie und deck zwei weitere auf. Der Zwilling des Marienkäfers ist noch versteckt.",
+          alt: "Ein Spielfeld mit 12 Plätzen. Zwei Palmenkarten liegen offen und sind golden als Paar markiert, eine Laternenkarte liegt offen, zwei Plätze sind leer, weil dort schon ein Paar genommen wurde, die übrigen Karten liegen verdeckt.",
+          caption: "Zwei Palmen: ein Paar! Nimm sie und deck zwei weitere auf. Der Zwilling der Laterne ist noch versteckt.",
         },
       ],
     },

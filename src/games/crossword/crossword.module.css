@@ -1,110 +1,128 @@
-/* Cream and navy ceramic tiles on the golden-hour lake (as on the cover). */
-.board {
+/* "Morning Paper" (Shoaib approved the "Word games: own frame" canvas, 21 Nov 2026): the grid printed on a newspaper page on a
+   breakfast table, black squares and thin ink lines, the word you're on in pale yellow and the square in marigold; the clue
+   bar is a strip of paper, the keys are paper with a red-pencil backspace; on wide screens the clue lists sit beside the paper. */
+.desk {
+  --paper: #f4f0e6;
+  --paper-b: #ebe5d6;
+  --ink: #1d1b18;
+  --pencil: #c8402e;
+  --hi: #fff1a8;
+  --cur: #f6c94c;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min(100%, 1120px);
+  margin: 0 auto;
+}
+.paper {
   position: relative;
   z-index: 1;
-  display: grid;
-  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
-  gap: clamp(3px, 0.8vw, 5px);
-  width: min(
-    100%,
-    calc(var(--cols) * min(58px, max(44px, (100dvh - 520px) / var(--rows))))
-  );
-  min-width: min(100%, calc(var(--cols) * 30px));
-  margin: 6px auto;
-  padding: clamp(6px, 1.6vw, 10px);
-  border-radius: 16px;
-  background: rgba(6, 21, 30, 0.35);
+  padding: 10px 14px 16px;
+  background: linear-gradient(180deg, var(--paper), var(--paper-b));
+  box-shadow: 0 14px 30px rgba(30, 18, 8, 0.4);
+
+}
+.mast {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 6px;
+  margin-bottom: 10px;
+  border-bottom: 3px double rgba(29, 27, 24, 0.35);
+  color: var(--ink);
+}
+.mast b {
+  font: 800 clamp(19px, 5vw, 28px) / 1.1 "Playfair Display", Georgia, serif;
+}
+.mast small {
+  font: 700 10px var(--font-sans);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #6a6458;
 }
 .wrap {
   display: flex;
   flex-direction: column;
   justify-content: center;
   width: 100%;
-  min-height: 470px;
+}
+.board {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  gap: 1px;
+  width: min(100%, calc(var(--cols) * min(58px, max(40px, (100dvh - 560px) / var(--rows)))));
+  min-width: min(100%, calc(var(--cols) * 30px));
+  margin: 0 auto;
+  padding: 1px;
+  background: var(--ink);
+  box-shadow: 0 0 0 2px var(--ink);
 }
 .block {
   aspect-ratio: 1;
-  border-radius: 6px;
-  background: transparent;
+  background: var(--ink);
 }
 .cell {
   position: relative;
   aspect-ratio: 1;
-  border-radius: clamp(5px, 1.2vw, 8px);
-  background:
-    radial-gradient(
-      circle at 30% 22%,
-      rgba(255, 255, 255, 0.85),
-      rgba(255, 255, 255, 0) 50%
-    ),
-    linear-gradient(160deg, #fffbf0 0%, #ece2c8 100%);
-  box-shadow:
-    0 3px 0 #b9a77c,
-    0 5px 8px rgba(2, 20, 26, 0.35);
+  background: #fbfaf5;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
 }
 .inWord {
-  background:
-    radial-gradient(
-      circle at 30% 22%,
-      rgba(255, 255, 255, 0.7),
-      rgba(255, 255, 255, 0) 50%
-    ),
-    linear-gradient(160deg, #eaf8c6 0%, #d3eaa0 100%);
+  background: var(--hi);
 }
 .cursor {
-  background: linear-gradient(160deg, #2a4a8a 0%, #1a2f5e 100%);
-  box-shadow:
-    0 3px 0 #0d1a38,
-    0 0 0 3px #c8f53b,
-    0 0 14px rgba(200, 245, 59, 0.5);
-}
-.cursor .letter,
-.cursor .num {
-  color: #ffffff;
+  background: var(--cur);
 }
 .num {
   position: absolute;
   top: 2px;
-  left: 4px;
-  font: 800 clamp(8px, 1.9vw, 11px) / 1 var(--font-sans);
-  color: #4a5a6a;
+  left: 3px;
+  font: 700 clamp(8px, 1.9vw, 11px) / 1 var(--font-sans);
+  color: var(--ink);
 }
 .letter {
   position: absolute;
   inset: 0;
   display: grid;
   place-items: center;
-  padding-top: 8%;
-  font: 800 clamp(16px, 4.6vw, 28px) / 1 var(--font-display);
-  color: #1a2f5e;
+  padding-top: 10%;
+  font: 700 clamp(16px, 4.6vw, 28px) / 1 "Playfair Display", Georgia, serif;
+  color: var(--ink);
 }
 .wrong .letter {
-  color: #d93d12;
+  color: var(--pencil);
   text-decoration: line-through;
 }
 .revealed .letter {
-  color: #0e8a7f;
+  color: #2f6f8a;
 }
 
-.below {
+.side {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  min-width: 0;
 }
 .clueBar {
   display: flex;
   align-items: stretch;
   gap: 6px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--paper);
+  box-shadow: 0 6px 14px rgba(30, 18, 8, 0.3);
 }
 .arrow {
-  width: 44px;
+  width: 40px;
   border: 0;
-  border-radius: 14px;
-  background: var(--surface-sunken);
-  color: var(--ink);
+  border-radius: 9px;
+  background: transparent;
+  color: var(--pencil);
   font: 800 26px/1 var(--font-sans);
   cursor: pointer;
 }
@@ -113,23 +131,30 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  min-height: 52px;
-  padding: 6px 14px;
+  min-height: 46px;
+  padding: 4px 6px;
   border: 0;
-  border-radius: 14px;
-  background: #1a2f5e;
-  color: #fffbf0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--ink);
   text-align: left;
-  font: 600 15px/1.3 var(--font-sans);
+  font: italic 600 16px/1.3 "Playfair Display", Georgia, serif;
   cursor: pointer;
 }
 .clue b {
   flex: none;
   padding: 4px 8px;
-  border-radius: 8px;
-  background: var(--splash);
-  color: var(--on-splash);
-  font: 800 13px/1 var(--font-sans);
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--paper);
+  font: normal 700 13px/1 var(--font-sans);
+}
+.arrow:focus-visible,
+.clue:focus-visible,
+.key:focus-visible,
+.lists button:focus-visible {
+  outline: 3px solid var(--pencil);
+  outline-offset: 1px;
 }
 
 .kb {
@@ -149,81 +174,89 @@
   padding: 0;
   border: 0;
   border-radius: 8px;
-  background: var(--surface-raised);
+  background: var(--paper);
   color: var(--ink);
-  box-shadow: 0 3px 0 var(--surface-sunken);
-  font: 800 17px/1 var(--font-sans);
+  box-shadow: 0 3px 0 #9d9380;
+  font: 700 17px/1 var(--font-sans);
   cursor: pointer;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
 .key:active {
   transform: translateY(2px);
-  box-shadow: 0 1px 0 var(--surface-sunken);
+  box-shadow: 0 1px 0 #9d9380;
 }
 .back {
   flex-basis: calc((100% - (var(--n) - 1) * 4px) / var(--n) * 1.6);
   max-width: 76px;
+  background: var(--pencil);
+  color: #fff8ec;
+}
+/* Check, Reveal, New game: paper buttons */
+.tool {
+  background: var(--paper) !important;
+  color: var(--ink) !important;
+  box-shadow: 0 3px 0 #9d9380 !important;
 }
 
 .lists {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 16px;
-  padding: 4px 4px 0;
+  gap: 12px;
+}
+.lists > div {
+  padding: 12px 12px 8px;
+  background: var(--paper);
+  box-shadow: 0 8px 18px rgba(30, 18, 8, 0.3);
 }
 .lists h3 {
   margin: 0 0 6px;
-  font: 800 15px var(--font-display);
-  color: var(--splash-text);
+  font: 700 11px var(--font-sans);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--pencil);
 }
 .lists ol {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 2px;
+  gap: 1px;
 }
 .lists button {
   width: 100%;
-  padding: 6px 8px;
+  padding: 4px 6px;
   border: 0;
-  border-radius: 8px;
+  border-radius: 4px;
   background: transparent;
   color: var(--ink);
   text-align: left;
-  font: 500 14px/1.35 var(--font-sans);
+  font: 500 14.5px/1.4 "Playfair Display", Georgia, serif;
   cursor: pointer;
 }
 .lists button b {
   margin-right: 6px;
+  font-family: var(--font-sans);
+  font-size: 12px;
 }
 .liOn button {
-  background: var(--surface-raised);
+  background: var(--hi);
 }
 .liDone button {
-  color: var(--ink-muted);
+  color: #8a8475;
   text-decoration: line-through;
 }
-/* "Teach me": a gold ring round each square of the clue Hops picked */
+/* "Teach me": a red-pencil ring round each square of the clue Hops picked */
 .teach {
-  box-shadow:
-    0 3px 0 rgba(0, 0, 0, 0.18),
-    inset 0 0 0 3px #ffc93c;
+  box-shadow: inset 0 0 0 3px var(--pencil);
   animation: teachGlow 1.1s ease-in-out infinite;
 }
-.teach.cursor {
-  box-shadow:
-    0 3px 0 #0d1a38,
-    0 0 0 3px #ffc93c,
-    0 0 14px rgba(255, 201, 60, 0.6);
-}
 .liTeach button {
-  box-shadow: inset 3px 0 0 #ffc93c;
+  box-shadow: inset 3px 0 0 var(--pencil);
 }
 @keyframes teachGlow {
   50% {
-    filter: brightness(1.12);
+    filter: brightness(1.08);
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -232,30 +265,54 @@
   }
 }
 
+/* wide: the paper on the left, the clue bar, tools and clue lists on the right (a media query: .desk is the container, and a
+   container can't query its own width, so this never applied before 22 Nov 2026) */
+@media (min-width: 1024px) {
+  .desk {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 24px;
+  }
+  .paper {
+    flex: 1.15;
+    padding: 14px 24px 26px;
+  }
+  .side {
+    flex: 1;
+    gap: 12px;
+  }
+  .lists {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 640px) {
   .lists {
     display: none;
   }
   .board {
-    width: min(
-      100%,
-      calc(var(--cols) * max(34px, min(50px, (100dvh - 610px) / var(--rows))))
-    );
+    width: min(100%, calc(var(--cols) * max(32px, min(50px, (100dvh - 640px) / var(--rows)))));
     min-width: 0;
   }
-  .wrap {
-    min-height: 0;
+  .paper {
+    padding: 8px 10px 12px;
   }
   .key {
     height: 42px;
     font-size: 15px;
   }
   .clue {
-    font-size: 14px;
-    min-height: 46px;
+    font-size: 15px;
+    min-height: 42px;
   }
 }
-/* a computer with a real keyboard doesn't need the on-screen one; touch screens (phones on their side, tablets) keep it */
+/* full screen on a computer: the grid grows with the room the frame measured (--room-h) */
+@media (min-width: 641px) {
+  :global(html.gl-full) [data-room-table] .board {
+    width: min(100%, calc(var(--cols) * min(84px, (var(--room-h, 700px) - 150px) / var(--rows))));
+  }
+}
+/* a computer with a real keyboard doesn't need the on-screen one; touch screens keep it */
 @media (min-width: 641px) and (pointer: fine) {
   .kb {
     display: none;
@@ -268,92 +325,83 @@
   }
 }
 
-/* Christmas Crossword: the word you're on glows candy-cane red, the cursor is a deep red bauble with a gold ring */
-.xmas .inWord {
-  background:
-    radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 50%),
-    linear-gradient(160deg, #ffe1dc 0%, #f6b9b1 100%);
+/* ---------- the paper straight on the table (Shoaib, 22 Nov 2026: no container inside the game's container) ----------
+   The masthead, the grid and the clue lists lie on the breakfast table itself: no newspaper sheet or clue panels round them.
+   The Valentine page keeps its love letter. */
+.desk:not(.val) .paper {
+  background: none;
+  box-shadow: none;
+  padding: 0;
 }
-.xmas .cursor {
-  background: linear-gradient(160deg, #c8323f 0%, #8a1f2c 100%);
+.desk:not(.val) .mast {
+  color: #f4f0e6;
+  border-bottom-color: rgba(244, 240, 230, 0.35);
 }
-.xmas .cursor:not(.teach) {
-  box-shadow:
-    0 3px 0 #4f0f17,
-    0 0 0 3px #ffd36b,
-    0 0 14px rgba(255, 211, 107, 0.5);
+.desk:not(.val) .mast small {
+  color: #d8ccb4;
 }
-.xmas .num {
-  color: #b0435a;
+.desk:not(.val) .lists > div {
+  padding: 4px 0 0;
+  background: none;
+  box-shadow: none;
 }
+.desk:not(.val) .lists h3 {
+  color: #ffb3a3;
+}
+.desk:not(.val) .lists button {
+  color: #f4f0e6;
+}
+.desk:not(.val) .liOn button {
+  color: var(--ink);
+}
+.desk:not(.val) .liDone button {
+  color: #b9ad97;
+}
+/* the grid takes the room the page gives it (it used to stop at 58 px a square, small in a big table) */
+@media (min-width: 641px) {
+  :global(html:not(.gl-full)) .desk:not(.val) .board {
+    width: min(100%, calc(var(--cols) * min(76px, max(40px, (100dvh - 330px) / var(--rows)))));
+  }
+}
+
+/* Christmas Crossword (festive frame): the word you're on candy-cane pink, the square holly red with white letters */
+.xmas {
+  --hi: #ffd9d3;
+  --cur: #c8323f;
+  --pencil: #b0283a;
+}
+.xmas .cursor .letter,
 .xmas .cursor .num {
   color: #ffffff;
 }
 
-/* Valentine's crossword (Love Letter): the grid is a letter on a lace doily, ink-red letters, the cursor a wax seal */
-.val .board {
+/* Valentine's crossword (Love Letter): the page is a letter on lace, ink-red letters, the cursor a wax seal */
+.val {
+  --paper: #fff8f1;
+  --paper-b: #fbe9e0;
+  --ink: #8c1238;
+  --pencil: #c4466e;
+  --hi: #ffe3ec;
+  --cur: #f8c2d3;
+}
+.val .paper {
   border: 12px solid transparent;
-  border-radius: 22px;
   background:
-    linear-gradient(160deg, #fff8f1 0%, #fbe9e0 100%) padding-box,
+    linear-gradient(180deg, var(--paper), var(--paper-b)) padding-box,
     radial-gradient(circle, #fff4f6 0 46%, transparent 50%) border-box 0 0 / 12px 12px,
     linear-gradient(#f3c6d4, #f3c6d4) border-box;
-  box-shadow:
-    0 10px 24px rgba(40, 4, 20, 0.45),
-    inset 0 0 0 2px rgba(196, 70, 110, 0.25);
+}
+.val .board {
+  background: #e6b3c3;
+  box-shadow: 0 0 0 2px #e6b3c3;
 }
 .val .block {
-  background:
-    repeating-linear-gradient(45deg, rgba(196, 70, 110, 0.08) 0 4px, transparent 4px 8px);
-}
-.val .cell {
-  background:
-    radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0) 50%),
-    linear-gradient(160deg, #ffffff 0%, #fdf1ea 100%);
-  box-shadow:
-    0 2px 0 #e6c3c6,
-    0 3px 6px rgba(120, 30, 60, 0.18);
-}
-.val .letter {
-  color: #8c1238;
-}
-.val .num {
-  color: #c4466e;
-}
-.val .inWord {
-  background:
-    radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 50%),
-    linear-gradient(160deg, #ffe3ec 0%, #f8c2d3 100%);
+  background: repeating-linear-gradient(45deg, rgba(196, 70, 110, 0.15) 0 4px, #fdf1ea 4px 8px);
 }
 .val .cursor {
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 34% 28%, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0) 40%),
-    radial-gradient(circle, #c8203f 0 58%, #9e1430 60% 100%);
-}
-.val .cursor:not(.teach) {
-  box-shadow:
-    0 3px 0 #5e0b1d,
-    0 0 0 3px #f4d27a,
-    0 0 14px rgba(244, 210, 122, 0.45);
+  background: radial-gradient(circle, #c8203f 0 58%, #9e1430 60% 100%);
 }
 .val .cursor .letter,
 .val .cursor .num {
   color: #fff3e0;
-}
-.val .clue {
-  background: linear-gradient(160deg, #8c1238 0%, #6a0d2b 100%);
-  color: #fff4f6;
-}
-.val .clue b {
-  background: #f4d27a;
-  color: #6a0d2b;
-}
-.val .key {
-  background: #fff8f1;
-  color: #8c1238;
-  box-shadow: 0 3px 0 #d9a7b5;
-}
-.val .key:active {
-  box-shadow: 0 1px 0 #d9a7b5;
 }

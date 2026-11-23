@@ -1,17 +1,17 @@
 import type { Article, LudoDiagram } from "../types";
 
-const pond = (seat: number) => [-1, -1, -1, -1].map((p) => ({ seat, p }));
+const yard = (seat: number) => [-1, -1, -1, -1].map((p) => ({ seat, p }));
 
-/** Four players at one table: everyone starts in their pond. */
+/** Four players at one table: everyone starts in their yard. */
 export const LUDO_FOUR: LudoDiagram = {
   kind: "ludo",
-  tokens: [...pond(0), ...pond(1), ...pond(2), ...pond(3)],
+  tokens: [...yard(0), ...yard(1), ...yard(2), ...yard(3)],
 };
 
 /** Safe squares: stars and start squares. */
 export const LUDO_SAFE: LudoDiagram = {
   kind: "ludo",
-  tokens: [{ seat: 0, p: 8 }, { seat: 2, p: 34 }, { seat: 1, p: 4 }, ...pond(3)],
+  tokens: [{ seat: 0, p: 8 }, { seat: 2, p: 34 }, { seat: 1, p: 4 }, ...yard(3)],
   showSafe: true,
 };
 
@@ -43,7 +43,7 @@ const article: Article = {
         {
           type: "diagram",
           diagram: LUDO_FOUR,
-          alt: "A Ludo board with four coloured ponds in the corners, each holding four tokens: pink bottom left, lime top left, yellow top right and blue bottom right.",
+          alt: "A Ludo board with four coloured yards in the corners, each holding four tokens: red bottom left, green top left, yellow top right and blue bottom right.",
           caption: "Up to four players at one online table, one colour each.",
         },
         {
@@ -57,7 +57,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "The rules are the classic ones you already know from the board: you need a **6** to leave your pond, a 6 rolls again but **three 6s in a row** lose the turn, landing on a rival sends it home, stars and start squares are safe, and you need the **exact number** to reach home. Online, the die is rolled on GameLake's server, so nobody can fiddle the roll.",
+          text: "The rules are the classic ones you already know from the board: you need a **6** to leave your yard, a 6 rolls again but **three 6s in a row** lose the turn, landing on a rival sends it home, stars and start squares are safe, and you need the **exact number** to reach home. Online, the die is rolled on GameLake's server, so nobody can fiddle the roll.",
         },
         {
           type: "table",
@@ -75,7 +75,7 @@ const article: Article = {
         {
           type: "diagram",
           diagram: LUDO_SAFE,
-          alt: "The Ludo board with eight squares ringed in lime: the four coloured start squares and the four stars. A pink and a yellow token share one star.",
+          alt: "The Ludo board with eight squares ringed in lime: the four coloured start squares and the four stars. A red and a yellow token share one star.",
           caption: "Safe squares (ringed): four start squares and four stars. Nobody can be captured there.",
         },
       ],

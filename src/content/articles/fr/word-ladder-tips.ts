@@ -22,9 +22,9 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "letters", tiles: "GARE", slots: "PORT", highlight: [0, 1, 3] },
-          alt: "Le mot de départ GARE sur des tuiles crème avec le G, le A et le E allumés en vert citron, et dessous le mot d'arrivée PORT sur des tuiles turquoise. Seul le R est identique dans les deux mots.",
-          caption: "GARE et PORT diffèrent par trois lettres (en vert citron) : l'échelle demande au moins trois étapes. Le R reste en place.",
+          diagram: { kind: "letters", look: "ladder", tiles: "GARE", slots: "PORT", highlight: [0, 1, 3] },
+          alt: "Le mot de départ GARE sur des tuiles crème avec le G, le A et le E allumés en doré, et dessous le mot d'arrivée PORT sur des tuiles vertes. Seul le R est identique dans les deux mots.",
+          caption: "GARE et PORT diffèrent par trois lettres (en doré) : l'échelle demande au moins trois étapes. Le R reste en place.",
         },
         {
           type: "p",
@@ -42,7 +42,7 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: {
-            kind: "wordsearch",
+            kind: "wordsearch", ladder: true,
             rows: ["GARE", "PARE", "PART", "PORT"],
             focus: ["1,0", "2,3", "3,1"],
             found: [["0,0", "0,3"], ["3,0", "3,3"]],
@@ -102,7 +102,7 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: {
-            kind: "wordsearch",
+            kind: "wordsearch", ladder: true,
             rows: ["CHAT", "CHAR", "CHER", "CHEF"],
             focus: ["1,3", "2,2", "3,3"],
             found: [["0,0", "0,3"], ["3,0", "3,3"]],

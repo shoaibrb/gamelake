@@ -7,11 +7,11 @@ const article: TranslatedArticle = {
   title: "Dicas do jogo da toupeira: como fazer mais pontos",
   seoTitle: "Dicas do jogo da toupeira: mais pontos | GameLake",
   description:
-    "Como fazer muitos pontos no jogo da toupeira: faça combos, pegue as douradas primeiro, acerte a toupeira mais antiga, descanse no meio e poupe a tartaruga.",
+    "Como fazer muitos pontos no jogo da toupeira: faça combos, pegue as douradas primeiro, acerte a toupeira mais antiga, descanse no meio e poupe a toupeirinha.",
   published: "2026-11-01",
   updated: "2026-11-01",
   answer:
-    "Para fazer muitos pontos no jogo da toupeira (whack a mole), **mantenha o combo vivo**: não deixar nenhuma toupeira escapar vale mais do que ser rápido. Pegue **as douradas primeiro**, acerte **a toupeira que saiu antes** quando houver duas de fora, deixe a mão **no meio** do campo e **nunca acerte a tartaruga**, que tira pontos e zera o combo.",
+    "Para fazer muitos pontos no jogo da toupeira (whack a mole), **mantenha o combo vivo**: não deixar nenhuma toupeira escapar vale mais do que ser rápido. Pegue **as douradas primeiro**, acerte **a toupeira que saiu antes** quando houver duas de fora, deixe a mão **no meio** do campo e **nunca acerte a toupeirinha**, que tira pontos e zera o combo.",
   sections: [
     {
       heading: "1. Saiba quanto vale cada coisa que aparece",
@@ -31,7 +31,7 @@ const article: TranslatedArticle = {
               "Soma 1 ao combo e se esconde antes de uma toupeira marrom",
             ],
             [
-              "Tartaruga dorminhoca (touca azul)",
+              "Toupeirinha dorminhoca (touca azul)",
               "−25",
               "Zera o combo",
             ],
@@ -42,7 +42,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Duas coisas chamam a atenção. Uma toupeira dourada vale tanto quanto **cinco** marrons, então é sempre o primeiro alvo. E tocar num buraco vazio não custa nada, então tudo bem bater antes quando você tem certeza de que um buraco vai abrir. O único toque que faz mal é o da tartaruga.",
+          text: "Duas coisas chamam a atenção. Uma toupeira dourada vale tanto quanto **cinco** marrons, então é sempre o primeiro alvo. E tocar num buraco vazio não custa nada, então tudo bem bater antes quando você tem certeza de que um buraco vai abrir. O único toque que faz mal é o da toupeirinha.",
         },
         {
           type: "diagram",
@@ -55,9 +55,9 @@ const article: TranslatedArticle = {
               { hole: 8, kind: "turtle", ring: "orange" },
             ],
           },
-          alt: "Um campo de nove buracos. Uma toupeira dourada no buraco do meio à esquerda tem um anel verde-limão e o número 1. Uma toupeira marrom está de fora no fundo. A tartaruga de touca, embaixo à direita, tem um anel laranja.",
+          alt: "Um campo de nove buracos. Uma toupeira dourada no buraco do meio à esquerda tem um anel verde-limão e o número 1. Uma toupeira marrom está de fora no fundo. A toupeirinha de touca, embaixo à direita, tem um anel laranja.",
           caption:
-            "Primeiro a dourada (anel verde-limão), depois a marrom. O anel laranja quer dizer não toque: é a tartaruga.",
+            "Primeiro a dourada (anel verde-limão), depois a marrom. O anel laranja quer dizer não toque: é a toupeirinha.",
         },
       ],
     },
@@ -85,7 +85,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "O combo acaba quando **uma toupeira marrom ou dourada se esconde sem ser acertada**, ou quando você acerta a tartaruga. Errar um buraco vazio não quebra o combo. Isso muda o jeito de jogar: vinte toupeiras marrons acertadas numa sequência só fazem **480 pontos**, enquanto as mesmas vinte acertadas em sequências curtas de quatro fazem só 200. Deixar uma toupeira escapar no meio de uma sequência longa custa muito mais do que os 10 pontos que ela valia.",
+          text: "O combo acaba quando **uma toupeira marrom ou dourada se esconde sem ser acertada**, ou quando você acerta a toupeirinha. Errar um buraco vazio não quebra o combo. Isso muda o jeito de jogar: vinte toupeiras marrons acertadas numa sequência só fazem **480 pontos**, enquanto as mesmas vinte acertadas em sequências curtas de quatro fazem só 200. Deixar uma toupeira escapar no meio de uma sequência longa custa muito mais do que os 10 pontos que ela valia.",
         },
         {
           type: "tip",
@@ -147,18 +147,18 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "5. Nunca acerte a tartaruga",
+      heading: "5. Nunca acerte a toupeirinha",
       blocks: [
         {
           type: "p",
-          text: "A tartaruga dorminhoca é a única coisa do jogo que castiga a pressa. Acertar ela tira 25 pontos e apaga o seu combo, então um toque descuidado numa sequência de ×4 pode custar centenas de pontos. As tartarugas também ficam mais tempo de fora do que as toupeiras e aparecem mais no fim da rodada, justamente quando você está tocando mais rápido.",
+          text: "A toupeirinha dorminhoca é a única coisa do jogo que castiga a pressa. Acertar ela tira 25 pontos e apaga o seu combo, então um toque descuidado numa sequência de ×4 pode custar centenas de pontos. As toupeirinhas também ficam mais tempo de fora do que as toupeiras e aparecem mais no fim da rodada, justamente quando você está tocando mais rápido.",
         },
         {
           type: "ul",
           items: [
-            "**Aprenda o formato dela.** A tartaruga é mais larga que uma toupeira, verde, tem casco e uma touca azul. As toupeiras são altas e marrons (ou douradas).",
-            "**Olhe, depois toque.** Algo verde aparecendo no canto do olho é o seu sinal para ir mais devagar por uma fração de segundo.",
-            "**Deixe ela em paz.** Você nunca precisa fazer nada com a tartaruga. Ela desce sozinha, e deixá-la ir não custa nada.",
+            "**Aprenda a reconhecer.** A toupeirinha é menor e mais clara que as outras, está de olhos fechados e usa uma touca azul. As toupeiras para acertar estão bem acordadas e são marrons (ou douradas).",
+            "**Olhe, depois toque.** Uma touca azul aparecendo no canto do olho é o seu sinal para ir mais devagar por uma fração de segundo.",
+            "**Deixe ela em paz.** Você nunca precisa fazer nada com a toupeirinha. Ela desce sozinha, e deixá-la ir não custa nada.",
           ],
         },
       ],
@@ -168,11 +168,11 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Cada nível muda o campo e o ritmo. No **Fácil** há 6 buracos e, no começo, as toupeiras ficam de fora quase dois segundos. O **Médio** tem 9 buracos e até três toupeiras ao mesmo tempo. O **Difícil** tem 9 buracos e, no fim da rodada, toupeiras que se escondem em cerca de meio segundo, além de mais tartarugas. Você ganha estrelas pela pontuação em cada nível, então uma rodada de três estrelas no Fácil é uma ótima meta antes de subir.",
+          text: "Cada nível muda o campo e o ritmo. No **Fácil** há 6 buracos e, no começo, as toupeiras ficam de fora quase dois segundos. O **Médio** tem 9 buracos e até três toupeiras ao mesmo tempo. O **Difícil** tem 9 buracos e, no fim da rodada, toupeiras que se escondem em cerca de meio segundo, além de mais toupeirinhas. Você ganha estrelas pela pontuação em cada nível, então uma rodada de três estrelas no Fácil é uma ótima meta antes de subir.",
         },
         {
           type: "p",
-          text: "Ligue o **Me ensina** para treinar com o Hops: ele aponta o próximo buraco de onde uma toupeira vai sair antes de acontecer, avisa quando a tartaruga aparece e deixa a rodada um pouco mais lenta. Rodadas com ajuda não contam como recorde, então você pode experimentar à vontade. Quando estiver pronto, o **Diário** dá a todo mundo as mesmas toupeiras nos mesmos buracos, o jeito mais justo de comparar pontuações com os amigos, e a aba **Corrida** deixa você jogar a mesma rodada contra outra pessoa ao mesmo tempo, vendo a pontuação um do outro ao vivo.",
+          text: "Ligue o **Me ensina** para treinar com o Hops: ele aponta o próximo buraco de onde uma toupeira vai sair antes de acontecer, avisa quando a toupeirinha aparece e deixa a rodada um pouco mais lenta. Rodadas com ajuda não contam como recorde, então você pode experimentar à vontade. Quando estiver pronto, o **Diário** dá a todo mundo as mesmas toupeiras nos mesmos buracos, o jeito mais justo de comparar pontuações com os amigos, e a aba **Corrida** deixa você jogar a mesma rodada contra outra pessoa ao mesmo tempo, vendo a pontuação um do outro ao vivo.",
         },
         {
           type: "p",
@@ -184,11 +184,11 @@ const article: TranslatedArticle = {
   faq: [
     [
       "Qual é a melhor estratégia no jogo da toupeira?",
-      "Mantenha o combo vivo: acerte toda toupeira antes que ela se esconda, as douradas primeiro, a mais antiga primeiro quando houver duas de fora, e nunca a tartaruga. Um combo longo multiplica seus pontos por até quatro.",
+      "Mantenha o combo vivo: acerte toda toupeira antes que ela se esconda, as douradas primeiro, a mais antiga primeiro quando houver duas de fora, e nunca a toupeirinha. Um combo longo multiplica seus pontos por até quatro.",
     ],
     [
       "Errar tira pontos?",
-      "Não. Tocar num buraco vazio não custa nada e não quebra o combo. Só faz mal deixar uma toupeira escapar (o combo acaba) ou acertar a tartaruga (−25 pontos e o combo acaba).",
+      "Não. Tocar num buraco vazio não custa nada e não quebra o combo. Só faz mal deixar uma toupeira escapar (o combo acaba) ou acertar a toupeirinha (−25 pontos e o combo acaba).",
     ],
     [
       "Quantos pontos vale uma toupeira dourada?",
@@ -200,7 +200,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Por que eu sempre perco o combo perto do fim?",
-      "As toupeiras aparecem com mais frequência e se escondem mais cedo conforme os 60 segundos passam, então duas ou três ficam de fora ao mesmo tempo. Acerte a que saiu primeiro, porque ela se esconde primeiro, e não caia na tentação da tartaruga.",
+      "As toupeiras aparecem com mais frequência e se escondem mais cedo conforme os 60 segundos passam, então duas ou três ficam de fora ao mesmo tempo. Acerte a que saiu primeiro, porque ela se esconde primeiro, e não caia na tentação da toupeirinha.",
     ],
   ],
   related: [

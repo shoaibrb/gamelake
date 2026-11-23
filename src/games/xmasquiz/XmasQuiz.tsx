@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n";
+import { gameName } from "@/lib/gameNames";
 import { GameShell, type EndCard } from "../shared/GameShell";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
@@ -58,6 +59,7 @@ const loaders: Record<Locale, () => Promise<{ items: QuizItem[] }>> = {
   nl: () => import("./q/nl"),
   sv: () => import("./q/sv"),
   ja: () => import("./q/ja"),
+  ko: () => import("./q/ko"),
 };
 
 /** Today's five: a shuffled walk through every question, a new shuffle each lap, the same for everyone. */
@@ -242,7 +244,7 @@ export function XmasQuiz({ locale, pack: fixedPack }: { locale: Locale; pack?: P
           sfx.win();
           haptic(15);
           const b = stage.current?.getBoundingClientRect();
-          particles.current?.ripple((b?.width ?? 300) / 2, (b?.height ?? 300) / 3, 90, "#c8f53b");
+          particles.current?.ripple((b?.width ?? 300) / 2, (b?.height ?? 300) / 3, 90, "#f2c14e");
         } else {
           sfx.pop(2);
           haptic([10, 30, 10]);
@@ -535,17 +537,10 @@ export function XmasQuiz({ locale, pack: fixedPack }: { locale: Locale; pack?: P
           </div>
         ) : (
           <div className={s.panel}>
-            <h2>{ny ? t.kicker.newyear : t.packTitle}</h2>
+            <h2>{ny ? t.kicker.newyear : t.party}</h2>
             {ny && <NyClock t={nyStrings[locale]} />}
             <p>{mode === "party" ? t.introParty : t.introSolo}</p>
-            {!ny && <div className={s.packs}>
-              {(["mix", ...PACKS] as PackChoice[]).map((p) => (
-                <button key={p} type="button" className={`${s.pack} ${pack === p ? s.on : ""}`} aria-pressed={pack === p} onClick={() => setPack(p)}>
-                  <b>{t.packs[p].name}</b>
-                  <small>{t.packs[p].eg}</small>
-                </button>
-              ))}
-            </div>}
+
             {mode === "party" ? (
               <>
                 <span className={s.group}>{t.playersTitle}</span>
@@ -558,14 +553,6 @@ export function XmasQuiz({ locale, pack: fixedPack }: { locale: Locale; pack?: P
                 </div>
               </>
             ) : null}
-            <span className={s.group}>{t.countTitle}</span>
-            <div className={s.row}>
-              {[10, 15, 20].map((n) => (
-                <button key={n} type="button" className={`${s.chip} ${count === n ? s.on : ""}`} aria-pressed={count === n} onClick={() => setCount(n)}>
-                  {n}
-                </button>
-              ))}
-            </div>
             <button type="button" className={s.go} onClick={() => start(mode)}>
               {t.start}
             </button>
@@ -681,6 +668,26 @@ export function XmasQuiz({ locale, pack: fixedPack }: { locale: Locale; pack?: P
   return (
     <GameShell
       locale={locale}
+      room={{
+        id: ny ? "xmasquizNy" : "xmasquiz",
+        title: ny ? t.kicker.newyear : gameName("xmasquiz", locale),
+        board: true,
+        modesLabel: t.playersTitle,
+        icon: ny ? "/covers/xmasquiz-newyear.webp" : undefined,
+        // pack and length live on the start card, so Solo's Play goes straight to the first question (21 Nov 2026: most visitors
+        // left on the second setup screen the old Play opened)
+        options: [
+          ...(ny ? [] : [{ label: t.packTitle, items: (["mix", ...PACKS] as PackChoice[]).map((id) => ({ id, label: t.packs[id].name })), value: pack, onPick: (id: string) => setPack(id as PackChoice) }]),
+          { label: t.countTitle, items: [10, 15, 20].map((n) => ({ id: String(n), label: String(n) })), value: String(count), onPick: (id: string) => setCount(Number(id)) },
+        ],
+        onPlay: (m) => {
+          if (m === "solo") {
+            setMode("solo");
+            start("solo");
+          } else toMode(m as Mode);
+        },
+        inPlay: !!g && !end,
+      }}
       scene={ny ? "newyear" : "xmasquiz"}
       sceneGame={ny ? "newyear" : undefined}
       modes={modes}
@@ -704,7 +711,7 @@ export function XmasQuiz({ locale, pack: fixedPack }: { locale: Locale; pack?: P
       lesson={lesson}
       teach={teachControl}
       overlay={online && !end ? <OnlineOverlay table={table} locale={locale} game="xmasquiz" intro={t.onlineIntro} preset={ny ? { pack: "newyear" } : undefined} /> : undefined}
-      below={online ? <OnlineBar table={table} locale={locale} colors={["#e94b4b", "#c8f53b", "#ffd36b", "#2EC4B6", "#9b8cff", "#ff9f43", "#5ec8ff", "#ff7aa2"]} /> : undefined}
+      below={online ? <OnlineBar table={table} locale={locale} colors={["#e94b4b", "#3fb36b", "#ffd36b", "#2EC4B6", "#9b8cff", "#ff9f43", "#5ec8ff", "#ff7aa2"]} /> : undefined}
     >
       <div className={`${s.wrap} ${ny ? s.ny : ""}`}>{body}</div>
       {online && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}

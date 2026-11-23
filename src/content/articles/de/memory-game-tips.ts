@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   description: "Tipps fürs Gedächtnisspiel für Kinder und Erwachsene: wie du dir die Karten merkst, welche Karte du zuerst aufdeckst und Tricks, mit denen du gewinnst.",
   published: "2026-11-06",
   updated: "2026-11-06",
-  answer: "Um beim Paare finden zu gewinnen, **deckst du in jedem Zug zuerst eine neue Karte auf**, damit du immer etwas lernst, und erst dann eine, die du schon gesehen hast. **Geh das Spielfeld der Reihe nach durch** (Reihe für Reihe), **sag dir jedes Bild mit seinem Platz** („Eule, oben links“) und **schau bei jedem Zug deines Gegners genau hin**: Seine Karten sind kostenlose Informationen für dich.",
+  answer: "Um beim Paare finden zu gewinnen, **deckst du in jedem Zug zuerst eine neue Karte auf**, damit du immer etwas lernst, und erst dann eine, die du schon gesehen hast. **Geh das Spielfeld der Reihe nach durch** (Reihe für Reihe), **sag dir jedes Bild mit seinem Platz** („Palme, oben links“) und **schau bei jedem Zug deines Gegners genau hin**: Seine Karten sind kostenlose Informationen für dich.",
   sections: [
     {
       heading: "1. Erst eine neue Karte, dann eine bekannte",
@@ -18,8 +18,8 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: { kind: "memory", cells: [["?", "?", "?", "?"], ["3", "?", "?", "?"], ["?", "?", "3", "?"]], ring: ["2,2"], warn: [] },
-          alt: "Ein Spielfeld mit 12 Karten. Eine Koi-Karte links in der mittleren Reihe wurde vorher gesehen, und die neue Karte, die gerade in der unteren Reihe aufgedeckt wurde, ist ebenfalls ein Koi, hellgrün markiert.",
-          caption: "Die neue Karte ist ein Koi, und du erinnerst dich an den anderen Koi aus einem früheren Zug: Hol dir das Paar.",
+          alt: "Ein Spielfeld mit 12 Karten. Eine Feigenkarte links in der mittleren Reihe wurde vorher gesehen, und die neue Karte, die gerade in der unteren Reihe aufgedeckt wurde, ist ebenfalls eine Feige, golden markiert.",
+          caption: "Die neue Karte ist eine Feige, und du erinnerst dich an die andere Feige aus einem früheren Zug: Hol dir das Paar.",
         },
         { type: "p", text: "Warum nicht andersherum? Deckst du zuerst eine bekannte Karte auf und rätst dann, lernst du bei einem Fehlversuch fast nichts." },
       ],
@@ -39,7 +39,7 @@ const article: TranslatedArticle = {
     },
     {
       heading: "3. Benenne, was du siehst",
-      blocks: [{ type: "p", text: "Es auszusprechen, auch nur in Gedanken, nutzt eine zweite Art von Gedächtnis. Gib jeder Karte **ein Bild und einen Platz**: „Ente, Ecke“, „Eule, zweite Reihe“. Lustige Verbindungen bleiben am besten hängen: „Der Marienkäfer sitzt auf dem Kopf der Eule.“" }],
+      blocks: [{ type: "p", text: "Es auszusprechen, auch nur in Gedanken, nutzt eine zweite Art von Gedächtnis. Gib jeder Karte **ein Bild und einen Platz**: „Teekanne, Ecke“, „Palme, zweite Reihe“. Lustige Verbindungen bleiben am besten hängen: „Die Laterne hängt an der Palme.“" }],
     },
     {
       heading: "4. Nutze die Züge deines Gegners",

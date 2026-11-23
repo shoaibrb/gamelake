@@ -10,7 +10,7 @@ const article: TranslatedArticle = {
   published: "2026-11-08",
   updated: "2026-11-08",
   answer:
-    "Per vincere a Memory, **gira sempre per prima una carta nuova**, così a ogni turno impari qualcosa, e solo dopo vai a prendere una carta che hai già visto. **Scorri il tavolo con ordine** (riga dopo riga), **dì a mente ogni immagine insieme al suo posto** (\"gufo, in alto a sinistra\") e **osserva ogni turno del tuo avversario**: le sue carte sono informazioni gratis per te.",
+    "Per vincere a Memory, **gira sempre per prima una carta nuova**, così a ogni turno impari qualcosa, e solo dopo vai a prendere una carta che hai già visto. **Scorri il tavolo con ordine** (riga dopo riga), **dì a mente ogni immagine insieme al suo posto** (\"palma, in alto a sinistra\") e **osserva ogni turno del tuo avversario**: le sue carte sono informazioni gratis per te.",
   sections: [
     {
       heading: "1. Prima una carta nuova, poi una già vista",
@@ -22,8 +22,8 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: { kind: "memory", cells: [["?", "?", "?", "?"], ["3", "?", "?", "?"], ["?", "?", "3", "?"]], ring: ["2,2"], warn: [] },
-          alt: "Un tavolo di Memory con 12 carte. Una carta carpa al centro a sinistra è stata vista in precedenza, e la nuova carta appena girata nell'ultima riga è anch'essa una carpa, cerchiata di lime.",
-          caption: "La nuova carta è una carpa, e ti ricordi dov'era l'altra carpa da un turno precedente: vai a prendere la coppia.",
+          alt: "Un tavolo di Memory con 12 carte. Una carta fico al centro a sinistra è stata vista in precedenza, e la nuova carta appena girata nell'ultima riga è anch'essa un fico, cerchiata d'oro.",
+          caption: "La nuova carta è un fico, e ti ricordi dov'era l'altro fico da un turno precedente: vai a prendere la coppia.",
         },
         {
           type: "p",
@@ -49,7 +49,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Dirlo, anche solo a mente, attiva un secondo tipo di memoria. Dai a ogni carta **un'immagine e un posto**: \"papera, nell'angolo\", \"gufo, seconda riga\". I collegamenti buffi restano di più: \"la coccinella è seduta sulla testa del gufo\".",
+          text: "Dirlo, anche solo a mente, attiva un secondo tipo di memoria. Dai a ogni carta **un'immagine e un posto**: \"teiera, nell'angolo\", \"palma, seconda riga\". I collegamenti buffi restano di più: \"la lanterna è appesa alla palma\".",
         },
       ],
     },

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { IntentLink as Link } from "@/components/IntentLink";
 import { countLine } from "@/lib/countLine";
 import type { Category } from "@/lib/games";
 import {
@@ -30,6 +30,7 @@ export function categoryMetadata(locale: Locale, cat: Category) {
     title: c.title,
     description: c.description,
     alternates: categoryAlternates(cat),
+    share: `cat-${cat}`,
   });
 }
 

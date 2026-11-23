@@ -40,7 +40,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "Sea Battle is the classic naval guessing game, the one many people know from the board game Battleship. On GameLake you and Hops each hide five boats on a 10×10 lake, rows A to J and columns 1 to 10:",
+          text: "Sea Battle is the classic naval guessing game, the one many people know from the board game Battleship. On GameLake you and Hops each hide five boats on a 10×10 sea chart, rows A to J and columns 1 to 10:",
         },
         {
           type: "table",
@@ -65,14 +65,14 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "Picture the lake as a chessboard. A boat two or more squares long, lying across or down, always covers at least one dark square **and** one light square. So if you only fire at the dark squares you are guaranteed to hit every boat at least once, using at most **50 shots instead of 100**.",
+          text: "Picture the sea chart as a chessboard. A boat two or more squares long, lying across or down, always covers at least one dark square **and** one light square. So if you only fire at the dark squares you are guaranteed to hit every boat at least once, using at most **50 shots instead of 100**.",
         },
         {
           type: "diagram",
           diagram: { kind: "seagrid", rows: CHECKER },
           alt: "A 10 by 10 grid with every other square tinted teal in a checkerboard pattern, 50 squares in all.",
           caption:
-            "The 50 teal squares: every boat on the lake must touch at least one of them.",
+            "The 50 teal squares: every boat on the chart must touch at least one of them.",
         },
         {
           type: "p",
@@ -102,9 +102,9 @@ const article: Article = {
             heat: true,
             numbers: true,
           },
-          alt: "A heat map of the empty 10 by 10 lake. Each square shows how many ways the five boats could cover it: 10 in the corners rising to 34 in the four centre squares.",
+          alt: "A heat map of the empty 10 by 10 sea chart. Each square shows how many ways the five boats could cover it: 10 in the corners rising to 34 in the four centre squares.",
           caption:
-            "On an empty lake: how many ways the five boats could lie across each square. Darker orange means more likely.",
+            "On an empty chart: how many ways the five boats could lie across each square. Darker orange means more likely.",
         },
         {
           type: "p",

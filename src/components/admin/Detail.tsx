@@ -5,12 +5,15 @@
  * one game (Games › a game), every country (Players and returns › Countries) and one country.
  * Data from server/insights.ts (`insights/game`, `insights/countries`, `insights/country`), real people only.
  */
+import { locales } from "@/lib/i18n";
 import { Fragment, useEffect, useMemo, useState, type ReactNode } from "react";
 import { api } from "@/lib/account";
-import { categoryNames, coverUrl, games } from "@/lib/games";
+import { categoryNames, games } from "@/lib/games";
+import { coverUrl } from "@/lib/gameCovers";
 import { isTableGame } from "@/games/shared/tableProtocol";
 import { assess, type SiteError } from "./Health";
 import { useReport, type CsvRow } from "./Report";
+import { useCan } from "./exportAccess";
 import { CHANNELS, CHANNEL_COLOR, classify, pageName, type Channel } from "./sources";
 import { Flag, Kpi, ago, change, countryName, dur, fmt, gameName, gameOf, knownCountry, n0, pct, sourceName, type N } from "./Insights";
 import s from "./insights.module.css";
@@ -212,7 +215,7 @@ const langName = (code: string) => {
 };
 const deviceName = (d: string) => (d === "desktop" ? "Computer" : d ? d[0].toUpperCase() + d.slice(1) : "Unknown");
 const modeName = (m: string) => (!m ? "Standard" : m === "race" ? "Challenge" : m[0].toUpperCase() + m.slice(1));
-const SITE_LOCALES = new Set(["en", "es", "pt", "tr", "fr", "de", "pl", "it", "nl", "sv"]);
+const SITE_LOCALES = new Set<string>(locales);
 /** A country's main language, for "no GameLake page in … yet" (only where it isn't one of the site's 10). */
 const MAIN_LANG: Record<string, string> = {
   PK: "ur",
@@ -361,11 +364,13 @@ export function GameDetail({
   const [err, setErr] = useState(false);
   const [deal, setDeal] = useState<{ name: string; to?: string } | null | undefined>(undefined);
   const [off, setOff] = useState<boolean | null>(null);
+  const seesHealth = useCan("health");
   useEffect(() => {
+    if (!seesHealth) return;
     api<{ off: string[] }>("admin/health")
       .then((h) => setOff(h.off.includes(id)))
       .catch(() => setOff(null));
-  }, [id]);
+  }, [id, seesHealth]);
   useEffect(() => {
     let live = true;
     setD(null);
@@ -486,9 +491,11 @@ export function GameDetail({
             <a className={s.outline} href={`/games/${g?.slug.en ?? ""}/`} target="_blank" rel="noopener">
               Open game page
             </a>
-            <button type="button" className={`${s.outline} ${s.warnOutline}`} onClick={health}>
-              {off ? "Switched off: open Health" : "Switch off for repairs"}
-            </button>
+            {seesHealth && (
+              <button type="button" className={`${s.outline} ${s.warnOutline}`} onClick={health}>
+                {off ? "Switched off: open Health" : "Switch off for repairs"}
+              </button>
+            )}
           </>
         }
       />

@@ -1,10 +1,14 @@
 "use client";
 
+import { ROOM_STRINGS } from "../shared/cardroom/strings";
+import { gameName } from "@/lib/gameNames";
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as RPointerEvent } from "react";
 import type { Locale } from "@/lib/i18n";
 import { mulberry32, suitOf, type Card } from "../cards/cards";
 import { celebrate } from "../cards/Cascade";
 import { useTableSize } from "../cards/useTableSize";
+import { useBox } from "../cards/meldLayout";
+import { fitTrick } from "../cards/trickLayout";
 import { useWornBack } from "../shared/SponsorContext";
 import { TokenArt } from "../ludo/Board";
 import { useEmbed } from "../shared/EmbedContext";
@@ -185,6 +189,10 @@ export function Pinochle({ locale }: { locale: Locale }) {
   const [m, setMState] = useState<Match | null>(null);
   const [rules, setRules] = useState<Rules>({ target: TARGET });
   const [setup, setSetup] = useState(false);
+  const setRule = (r: Rules) => {
+    setRules(r);
+    store(RULES, r);
+  };
   const [sel, setSel] = useState<Card | null>(null);
   const [sweep, setSweep] = useState<"show" | "sweeping" | "gone">("gone");
   const [bidVal, setBidVal] = useState(MIN_BID);
@@ -212,6 +220,7 @@ export function Pinochle({ locale }: { locale: Locale }) {
   const center = useRef<HTMLDivElement>(null);
   const seatEls = useRef<(HTMLDivElement | null)[]>([null, null, null, null]);
   const size = useTableSize(wrap, true);
+  const box = useBox(wrap);
 
   /** A pause, shorter in the page checks. */
   const ms = (x: number) => Math.round(fast.current ? x * 0.15 : x);
@@ -372,7 +381,7 @@ export function Pinochle({ locale }: { locale: Locale }) {
     const st = stage.current?.getBoundingClientRect();
     const b = el?.getBoundingClientRect();
     if (!st || !b) return;
-    particles.current?.ripple(b.left - st.left + b.width / 2, b.top - st.top + b.height / 2, 26, "#C8F53B");
+    particles.current?.ripple(b.left - st.left + b.width / 2, b.top - st.top + b.height / 2, 26, "#E2B464");
   };
 
   /** One event just happened (offline, or revealed from the table's log). */
@@ -790,12 +799,7 @@ export function Pinochle({ locale }: { locale: Locale }) {
 
   // ---- geometry ------------------------------------------------------------------------------------
   const W = Math.max(280, size.w || 340);
-  const geo = useMemo(() => {
-    const phone = W < 520;
-    const cw = Math.round(Math.max(50, Math.min(84, W / 5.5)));
-    const tw = Math.round(Math.max(46, Math.min(70, W / 7)));
-    return { phone, cw, ch: Math.round(cw * 1.4), tw, th: Math.round(tw * 1.4) };
-  }, [W]);
+  const geo = useMemo(() => fitTrick(W, box.h), [W, box.h]);
   const n = hand.length;
   const step = n > 1 ? Math.min(geo.cw * 0.62, (W - 8 - geo.cw) / (n - 1)) : 0;
   const x0 = (W - (geo.cw + step * Math.max(0, n - 1))) / 2;
@@ -1032,6 +1036,19 @@ export function Pinochle({ locale }: { locale: Locale }) {
   return (
     <GameShell
       locale={locale}
+      room={{
+        id: "pinochle",
+        title: gameName("pinochle", locale),
+        options: online ? undefined : [{ label: ROOM_STRINGS[locale].length, items: TARGETS.map((x) => ({ id: String(x), label: x === TARGET ? t.full : t.quick })), value: String(rules.target), onPick: (id) => setRule({ target: TARGETS.find((x) => String(x) === id) ?? TARGET }) }],
+        onPlay: online
+          ? undefined
+          : (md) => {
+              setMode(md as Mode);
+              begin(md as Mode);
+            },
+        inPlay: !!m && !setup,
+        ask: setup && !online,
+      }}
       scene="solitaire"
       modes={modes}
       mode={mode}
@@ -1107,41 +1124,6 @@ export function Pinochle({ locale }: { locale: Locale }) {
           end ? null : (
             <OnlineOverlay table={table} locale={locale} game="pinochle" />
           )
-        ) : setup ? (
-          <div className={s.layer}>
-            <div className={`${s.panel} ${s.setup}`} role="dialog" aria-label={t.setupTitle}>
-              <h2>{t.setupTitle}</h2>
-              <p>{t.setupBody}</p>
-              <div className={s.lengths} role="group" aria-label={t.setupTitle}>
-                {TARGETS.map((x) => (
-                  <button
-                    key={x}
-                    type="button"
-                    aria-pressed={rules.target === x}
-                    className={s.lenBtn}
-                    onClick={() => {
-                      const r = { target: x };
-                      setRules(r);
-                      store(RULES, r);
-                      sfx.tap();
-                    }}
-                  >
-                    {x === TARGET ? t.full : t.quick}
-                  </button>
-                ))}
-              </div>
-              <span className={s.team} aria-hidden="true">
-                {[0, 2, 1, 3].map((k) => (
-                  <span key={k} className={s.teamFace}>
-                    <TokenArt char={CHAR[k]} />
-                  </span>
-                ))}
-              </span>
-              <button type="button" className={s.go} onClick={() => begin(modeRef.current)} autoFocus>
-                {t.deal}
-              </button>
-            </div>
-          </div>
         ) : null
       }
     >

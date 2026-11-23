@@ -1,6 +1,6 @@
-import Link from "next/link";
+import { IntentLink } from "@/components/IntentLink";
 import type { Category, Game } from "@/lib/games";
-import { coverAlt, coverUrl } from "@/lib/games";
+import { coverAlt, coverUrl } from "@/lib/gameCovers";
 import { hasPopular } from "@/lib/popular";
 import type { Locale } from "@/lib/i18n";
 import { GameArt } from "./GameArt";
@@ -175,11 +175,11 @@ export function CategoryHero({
           {first && (
             <div className={x.card}>
               {hasPopular && <p className={x.cardHead}>{mostPlayed}</p>}
-              <Link href={gameHref(locale, first)} className={x.feature}>
+              <IntentLink href={gameHref(locale, first)} className={x.feature} data-game={first.id}>
                 <Cover game={first} locale={locale} className={x.featureImg} />
                 {hasPopular && <span className={x.rank}>1</span>}
-              </Link>
-              <Link href={gameHref(locale, first)} className={x.cta}>
+              </IntentLink>
+              <IntentLink href={gameHref(locale, first)} className={x.cta} data-game={first.id}>
                 <svg
                   width="18"
                   height="18"
@@ -190,16 +190,16 @@ export function CategoryHero({
                   <path d="M7 4.5v15l12.5-7.5z" />
                 </svg>
                 {play(first.name[locale])}
-              </Link>
+              </IntentLink>
               {next.length > 0 && (
                 <ol className={x.next} start={2}>
                   {next.map((gm, i) => (
                     <li key={gm.id}>
-                      <Link href={gameHref(locale, gm)} className={x.nextRow}>
+                      <IntentLink href={gameHref(locale, gm)} className={x.nextRow} data-game={gm.id}>
                         <span className={x.nextRank}>{i + 2}</span>
                         <Cover game={gm} locale={locale} className={x.thumb} />
                         <span className={x.nextName}>{gm.name[locale]}</span>
-                      </Link>
+                      </IntentLink>
                     </li>
                   ))}
                 </ol>

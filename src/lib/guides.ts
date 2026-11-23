@@ -20,12 +20,14 @@ import { translations as it } from "@/content/articles/it";
 import { translations as nl } from "@/content/articles/nl";
 import { translations as sv } from "@/content/articles/sv";
 import { translations as ja } from "@/content/articles/ja";
+import { translations as ko } from "@/content/articles/ko";
 import { translations as es } from "@/content/articles/es";
 import { translations as fr } from "@/content/articles/fr";
 import { translations as pt } from "@/content/articles/pt";
 import { translations as tr } from "@/content/articles/tr";
 import type { Article, TranslatedArticle } from "@/content/articles/types";
-import { games, gamesSegment, type Game } from "./games";
+import { games, type Game } from "@/lib/games";
+import { gamesSegment } from "@/lib/gameRoute";
 import { variants } from "./variants";
 import { locales, localePath, type Locale } from "./i18n";
 
@@ -42,12 +44,13 @@ export const guidesSegment: Record<Locale, string> = {
   nl: "uitleg",
   sv: "guider",
   ja: "guides",
+  ko: "guides",
 };
 
 /** A guide in one language. `source` is the English slug (equal to `slug` for English). */
 export type LocalizedArticle = Article & { locale: Locale; source: string };
 
-const registry: Record<Exclude<Locale, "en">, TranslatedArticle[]> = { es, pt, tr, fr, de, pl, it, nl, sv, ja };
+const registry: Record<Exclude<Locale, "en">, TranslatedArticle[]> = { es, pt, tr, fr, de, pl, it, nl, sv, ja, ko };
 
 const englishOrder = new Map(articles.map((a, i) => [a.slug, i]));
 
@@ -55,7 +58,7 @@ const byLocale: Record<Locale, LocalizedArticle[]> = Object.fromEntries(
   locales.map((l) => [
     l,
     l === "en"
-      ? articles.map((a) => ({ ...a, locale: l, source: a.slug }))
+      ? articles.filter((a) => !a.noEn).map((a) => ({ ...a, locale: l, source: a.slug }))
       : [...registry[l]]
           .filter((t) => englishOrder.has(t.source))
           .sort((a, b) => englishOrder.get(a.source)! - englishOrder.get(b.source)!)

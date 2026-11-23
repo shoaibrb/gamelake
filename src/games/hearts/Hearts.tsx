@@ -1,5 +1,6 @@
 "use client";
 
+import { gameName } from "@/lib/gameNames";
 import {
   useCallback,
   useEffect,
@@ -26,6 +27,7 @@ import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
 import { takeDailyLink, todayKey } from "../shared/dailies";
 import { dailyNumber } from "../minesweeper/engine";
 import { useTableSize } from "../cards/useTableSize";
+import { useTableHeight } from "../cards/meldLayout";
 import { useWornBack } from "../shared/SponsorContext";
 import { celebrate } from "../cards/Cascade";
 import { cardName } from "../cards/CardBoard";
@@ -135,32 +137,25 @@ function store<V>(k: string, v?: V | null): V | null {
 }
 const pick = <V,>(l: readonly V[]) => l[Math.floor(Math.random() * l.length)];
 
-/** Layout of the table for a given width. */
-function geometry(W: number, avail: number, phone: boolean) {
-  const cw = Math.round(
-    phone
-      ? Math.min(66, Math.max(50, W / 6.2))
-      : Math.min(84, Math.max(60, W / 10.4)),
-  );
+/** Layout of the table for its width and the height it may fill (approved table layout, 23 Nov 2026: full screen
+ *  makes the cards bigger, never more empty felt). */
+function geometry(W: number, availH: number, phone: boolean) {
+  const topH = phone ? 54 : 84;
+  // one row: top seats + the trick (about two table cards) + your hand; the hand's cards set the rest
+  const byH = (availH - topH - 30) / (phone ? 4.3 : 3.7) / 1.4;
+  const cw = Math.round(phone ? Math.min(72, Math.max(50, W / 6.2, Math.min(byH, W / 5.6))) : Math.min(150, Math.max(60, Math.min(W / 9.6, byH))));
   const ch = Math.round(cw * 1.4);
   const usable = W - 16;
   const twoRows = (usable - cw) / 12 < cw * 0.46;
   const perRow = twoRows ? 7 : 13;
   // on a phone, two rows of 6–7: every card shows at least ~44 × 44 px to tap, and its corner index
-  const step = Math.min(
-    cw * (twoRows ? 0.82 : 0.72),
-    (usable - cw) / (perRow - 1),
-  );
+  const step = Math.min(cw * (twoRows ? 0.82 : 0.72), (usable - cw) / (perRow - 1));
   const rowGap = Math.round(ch * (twoRows ? 0.58 : 0.5));
   const handH = (twoRows ? ch + rowGap : ch) + 22;
   const tw = Math.round(cw * (phone ? 0.94 : 0.9));
   const th = Math.round(tw * 1.4);
-  const topH = phone ? 54 : 78;
-  const midH = Math.round(th * (phone ? 1.85 : 2.0));
-  const H = Math.max(
-    topH + midH + handH + 4,
-    Math.min(avail - (phone ? 400 : 380), topH + midH + handH + 40),
-  );
+  const H = Math.max(topH + Math.round(th * 1.85) + handH + 4, availH - 14);
+  const midH = H - topH - handH;
   return { W, H, cw, ch, tw, th, step, twoRows, rowGap, topH, midH, handH };
 }
 type Geo = ReturnType<typeof geometry>;
@@ -1039,9 +1034,10 @@ export function Hearts({ locale }: { locale: Locale }) {
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [size.w, phone]);
+  const availH = useTableHeight(stage);
   const geo = useMemo(
-    () => geometry(Math.max(280, (size.w || 372) - padX), size.avail, phone),
-    [size.w, size.avail, phone, padX],
+    () => geometry(Math.max(280, (size.w || 372) - padX), availH, phone),
+    [size.w, availH, phone, padX],
   );
   const geoRef = useRef(geo);
   geoRef.current = geo;
@@ -1203,6 +1199,7 @@ export function Hearts({ locale }: { locale: Locale }) {
   return (
     <GameShell
       locale={locale}
+      room={{ id: "hearts", title: gameName("hearts", locale) }}
       scene="solitaire"
       modes={modes}
       mode={mode}

@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "GameLake'te bu oyunun adı [Uzay Kayaları](/tr/oyunlar/uzay-oyunu/). Kaplumbağa Hops yıldızlı bir gece göğünde nilüfer yaprağından bir uzay gemisi uçurur; kayalar lavanta, gri ve kum renginde sevimli taş parçalarıdır, uçan dairelerin de küçük gülen yüzleri vardır. Kurallar ise klasik atari salonu kurallarıdır.",
+          text: "GameLake'te bu oyunun adı [Uzay Kayaları](/tr/oyunlar/uzay-oyunu/). Yıldızlı derin uzay göğünde neon ışıklı bir uzay gemisi uçurursun; kayalar macenta, camgöbeği ve altın rengi parlayan hatlardır, uçan daireler de küçük ışıklarla yanıp söner. Kurallar ise klasik atari salonu kurallarıdır.",
         },
       ],
     },
@@ -110,7 +110,7 @@ const article: TranslatedArticle = {
               ],
             ],
           },
-          alt: "Kesikli çerçeveli gece göğü. Hops'un gemisi sağ kenara yakın, sağı gösteriyor; bir ok sağ kenardan çıkıyor, bir başkası aynı yükseklikte soldan giriyor. Sağ taraftan çıkan bir atış, sol kenara yakın ortanca bir kayaya çarpmak üzere.",
+          alt: "Kesikli çerçeveli gece göğü. Gemi sağ kenara yakın, sağı gösteriyor; bir ok sağ kenardan çıkıyor, bir başkası aynı yükseklikte soldan giriyor. Sağ taraftan çıkan bir atış, sol kenara yakın ortanca bir kayaya çarpmak üzere.",
           caption:
             "Bir kenardan çıkan karşı kenardan geri gelir. Atışlar da geçer, yani soldaki kaya sağdan vurulabilir.",
         },
@@ -142,7 +142,7 @@ const article: TranslatedArticle = {
               { from: [560, 190], to: [700, 190], color: "cream" },
             ],
           },
-          alt: "20 puanlık büyük lavanta rengi bir kaya, 50 puanlık iki ortanca gri kayaya giden bir ok ve 100 puanlık dört küçük kum rengi kayaya giden bir ok.",
+          alt: "20 puanlık büyük macenta bir kaya, 50 puanlık iki ortanca camgöbeği kayaya giden bir ok ve 100 puanlık dört küçük altın rengi kayaya giden bir ok.",
           caption:
             "Bir büyük kaya önce iki ortanca, sonra dört küçük kayaya dönüşür: toplam 20 + 2 × 50 + 4 × 100 = 520 puan.",
         },

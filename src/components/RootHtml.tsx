@@ -2,6 +2,7 @@ import { splashLinks } from "@/lib/splash";
 import type { ReactNode } from "react";
 import { hreflang, type Locale } from "@/lib/i18n";
 import { appModeScript } from "@/lib/appModeScript";
+import { earlyTapScript, loadScript, thumbScript } from "@/lib/earlyTap";
 import { seasonScript } from "@/lib/christmas";
 import { rewardsScript } from "@/lib/rewards";
 import "@/styles/globals.css";
@@ -25,6 +26,9 @@ export function RootHtml({
         <link rel="preload" href="/fonts/files/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <link rel="stylesheet" href={fontsHref} />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        {/* AdSense site ownership (same publisher as public/ads.txt). Only a tag: Google's ad script still loads
+            nowhere but guide pages, and only when Admin › Ads turns guide ads on (src/components/GuideAd.tsx). */}
+        <meta name="google-adsense-account" content="ca-pub-9795946633198707" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         {splashLinks.map((l) => (
           <link key={l.href} rel="apple-touch-startup-image" href={l.href} media={l.media} />
@@ -32,6 +36,7 @@ export function RootHtml({
         <meta name="mobile-web-app-capable" content="yes" />
         {/* The Android app: mark <html data-app> before anything paints (src/lib/appMode.ts). */}
         <script dangerouslySetInnerHTML={{ __html: appModeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: earlyTapScript + thumbScript + loadScript }} />
         {/* Christmas header link from 1 Dec (src/lib/christmas.ts) */}
         <script dangerouslySetInnerHTML={{ __html: seasonScript }} />
         {/* Your card back (Me → Rewards), before the cards paint (src/lib/rewards.ts) */}

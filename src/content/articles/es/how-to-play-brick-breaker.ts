@@ -1,6 +1,6 @@
 import type { TranslatedArticle } from "../types";
 
-/** An example level from later on: colour bricks, steel, crystal, coin bricks, TNT, two cages and a moving brick. */
+/** An example level from later on: colour bricks, steel, crystal, coin bricks, TNT, two baskets and a moving brick. */
 const level = [
   "............",
   "SSIaaaaaaISS",
@@ -34,7 +34,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "En GameLake el juego tiene un aire retro de **salón recreativo al atardecer**: un sol de neón, un suelo de cuadrícula luminosa, una **bola brillante**, una **pala cromada** y **ladrillos de cromo relucientes**. Cada nivel tiene un objetivo: **limpiar el tablero**, **liberar a las tortugas**, **recoger las monedas**, **vencer al jefe** o **llegar a una puntuación**. Si lo cumples, ganas de 1 a 3 estrellas y abres el nivel siguiente.",
+          text: "En GameLake el juego tiene un aire tranquilo de **cafetería de esquina**: una pared crema con azulejos, un mostrador de madera, una **bola color crema**, una **bandeja de madera** como pala y **ladrillos en tonos pastel**, cada color con su propia figurita. Cada nivel tiene un objetivo: **limpiar el tablero**, **liberar a los gatitos**, **recoger las monedas**, **vencer al jefe** o **llegar a una puntuación**. Si lo cumples, ganas de 1 a 3 estrellas y abres el nivel siguiente.",
         },
         {
           type: "diagram",
@@ -44,9 +44,9 @@ const article: TranslatedArticle = {
             ball: [128, 250],
             maxWidth: 320,
           },
-          alt: "Un tablero de Brick Breaker: ladrillos de acero en las esquinas de arriba con dos ladrillos de cristal, filas de ladrillos de color con dos ladrillos dorados de moneda, dos jaulas con una tortuga dentro, dos ladrillos rojos de TNT en el centro, dos muros oscuros irrompibles en los extremos de una fila y, más abajo, dos ladrillos móviles con flechas a cada lado, además de la bola y la pala.",
+          alt: "Un tablero de Brick Breaker: ladrillos de acero en las esquinas de arriba con dos ladrillos de cristal, filas de ladrillos de color con dos ladrillos dorados de moneda, dos cestas con un gatito dormido dentro, dos ladrillos rojos de TNT en el centro, dos muros oscuros irrompibles en los extremos de una fila y, más abajo, dos ladrillos móviles con flechas a cada lado, además de la bola y la pala.",
           caption:
-            "Un nivel de ejemplo más avanzado: acero, cristal, ladrillos de moneda, jaulas, TNT, muros y dos ladrillos móviles.",
+            "Un nivel de ejemplo más avanzado: acero, cristal, ladrillos de moneda, cestas, TNT, muros y dos ladrillos móviles.",
         },
       ],
     },
@@ -59,7 +59,7 @@ const article: TranslatedArticle = {
             "**Mueve la pala.** Arrastra en cualquier parte para deslizarla. En el móvil también hay una franja bajo el tablero para mover el pulgar, así nunca tapas la bola. En el ordenador, mueve el ratón (la pala lo sigue directamente) o usa las flechas o A y D.",
             "**Lanza la bola.** La bola empieza apoyada en la pala. Toca, haz clic o pulsa Espacio para lanzarla.",
             "**Mantenla rebotando.** Pon la pala debajo de la bola cada vez que baje. El punto de la pala donde cae decide adónde va después (mira más abajo).",
-            "**Cumple el objetivo.** Limpia el tablero, libera a las tortugas, recoge las monedas, vence al jefe o llega a la puntuación, lo que pida el nivel. Entonces se abre el siguiente.",
+            "**Cumple el objetivo.** Limpia el tablero, libera a los gatitos, recoge las monedas, vence al jefe o llega a la puntuación, lo que pida el nivel. Entonces se abre el siguiente.",
             "**No te quedes sin vidas.** Una bola que cae por abajo te cuesta una vida. Cada nivel te da 5 vidas en Fácil y 3 en Medio y Difícil. Pulsa P o Esc para pausar y usa la pantalla completa para tener un tablero más grande.",
           ],
         },
@@ -109,9 +109,9 @@ const article: TranslatedArticle = {
               "Hace estallar los ladrillos de alrededor. Si hay más TNT en la explosión, también estalla, en cadena.",
             ],
             [
-              "Jaula",
+              "Cesta",
               "2",
-              "Al romperla liberas a una tortuguita. Algunos niveles te piden liberarlas todas.",
+              "Al romperla liberas a un gatito. Algunos niveles te piden liberarlos todos.",
             ],
             ["Ladrillo móvil", "Depende", "Se desliza de lado a lado, así que calcula bien el tiro."],
             ["Muro", "No se rompe nunca", "Apunta a su alrededor."],
@@ -215,7 +215,7 @@ const article: TranslatedArticle = {
   faq: [
     [
       "¿Cuál es el objetivo de Brick Breaker?",
-      "Hacer rebotar la bola en tu pala para romper ladrillos sin dejar que caiga por abajo. Cada nivel tiene un objetivo: limpiar el tablero, liberar a las tortugas, recoger las monedas, vencer al jefe o llegar a una puntuación.",
+      "Hacer rebotar la bola en tu pala para romper ladrillos sin dejar que caiga por abajo. Cada nivel tiene un objetivo: limpiar el tablero, liberar a los gatitos, recoger las monedas, vencer al jefe o llegar a una puntuación.",
     ],
     [
       "¿Cómo se mueve la pala en el móvil?",

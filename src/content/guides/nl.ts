@@ -22,6 +22,7 @@ const nl: GuideSet = {
         ["Is dit hetzelfde als het koninginnenspel?", "Het volgt dezelfde regels als de bekende koninginnenpuzzels: één per rij, kolom en vlak, zonder elkaar te raken. Hier heet het zoals het origineel: Star Battle."],
         ["Moet je gokken?", "Nee. Elke puzzel heeft één oplossing, gecontroleerd door een oplosser die alleen logica gebruikt."],
         ["Is er een puzzel van de dag?", "Ja. Elke dag om middernacht komt er een nieuwe 8×8, voor iedereen dezelfde."],
+        ["Waarvoor zijn de puntjes?", "Een puntje markeert een vak waar geen ster mag. Uitgesloten vakken markeren is de snelste manier om te zien waar de volgende ster moet."],
       ],
     },
     wordhive: {
@@ -44,6 +45,7 @@ const nl: GuideSet = {
         ["Is het zoals Spelling Bee in het Nederlands?", "Ja, het volgt hetzelfde idee als de bekende spelling bee-woordspellen: zeven letters, één verplichte letter in het midden en rangen voor je score."],
         ["Welke woorden tellen?", "Gewone woorden uit het woordenboek. Namen, afkortingen en scheldwoorden tellen niet."],
         ["Is het gratis?", "Ja. Speel gratis in je browser, met elke dag een nieuwe korf."],
+        ["Wat is een pangram?", "Een woord dat alle zeven letters van de korf minstens één keer gebruikt. Elke korf heeft er minstens één, en het levert 7 bonuspunten op."],
       ],
     },
     tangram: {
@@ -66,6 +68,301 @@ const nl: GuideSet = {
         ["Moet je alle zeven stukken gebruiken?", "Ja. Elke vorm gebruikt alle zeven stukken, zonder overlap."],
         ["Is er maar één oplossing?", "Soms meer. Elke indeling die de vorm precies vult, telt."],
         ["Is tangram goed voor kinderen?", "Ja. Het traint vormgevoel en ruimtelijk inzicht, en op Makkelijk helpen lijnen in de vorm."],
+        ["Wat is een tangram?", "Een Chinese legpuzzel: een vierkant in zeven platte stukken geknipt, die je zonder overlap legt om een vorm te vullen. GameLake heeft meer dan 500 vormen en een tangram van de dag die voor iedereen hetzelfde is."],
+        ["Wat verandert er tussen Makkelijk, Gemiddeld en Moeilijk?", "Makkelijk toont de naden in de vorm, Gemiddeld verbergt ze, en Moeilijk draait ook de stukken in de bak, zodat je de hoek van elk stuk zelf zoekt."],
+      ],
+    },
+    spotdiff: {
+      intro:
+        "Speel gratis Zoek de verschillen online: twee plaatjes lijken hetzelfde, maar er is iets veranderd. Tik elk verschil aan op een van de twee om het level te halen. Levels herhalen zich nooit en spelen in de stijl die je draagt: Stripboek, Aquarelatelier of Kleidiorama.",
+      howTo: [
+        "Kijk van het ene plaatje naar het andere. Er kan iets ontbreken, een andere kleur of vorm hebben, groter of kleiner zijn, verschoven, de andere kant op gedraaid, of er kan meer of minder van iets zijn.",
+        "Tik het verschil aan op een van de plaatjes. Een cirkel markeert het op allebei en de stipjes eronder tellen wat er nog over is.",
+        "Een verkeerde tik kost 5 seconden, dus eerst kijken, dan tikken. Vind ze allemaal om het level af te maken.",
+        "Makkelijk heeft 5 grotere verschillen, Normaal 7 en Moeilijk 9 kleinere en fijnere. De dagpuzzel is één Normaal plaatje voor iedereen, één poging per dag.",
+      ],
+      tips: [
+        "Werk in stroken: vergelijk eerst de bovenkant, dan het midden, dan de onderkant, één ding tegelijk.",
+        "Kijk eerst naar kleuren, tel dan dingen (boeken, bloemen, kaarsen) en kijk daarna welke kant iets op kijkt.",
+        "Zoek op Moeilijk naar kleine veranderingen: een kleur die erop lijkt, iets dat wat kleiner is, één boek minder.",
+        "Vast? Tik op Hops: hij omcirkelt waar een verschil zit. Dat potje telt niet mee voor de ranglijst.",
+      ],
+      faq: [
+        ["Hoe speel je zoek de verschillen?", "Vergelijk twee bijna gelijke plaatjes en tik elke plek aan waar ze verschillen. Vind ze allemaal; een verkeerde tik kost 5 seconden."],
+        ["Hoeveel verschillen zijn er?", "Makkelijk heeft er 5, Normaal 7 en Moeilijk 9. Het plaatje van de dag heeft er 7."],
+        ["Herhalen de levels zich?", "Nee. Elk level heeft een eigen tafereel en eigen verschillen: level 12 is voor iedereen hetzelfde, maar nooit hetzelfde als level 13."],
+        ["Hoe speel ik de andere stijlen vrij?", "Stripboek is gratis. Het Aquarelatelier gaat open op level 10 en het Kleidiorama op level 20; kies ze op de startkaart of in Ik › Beloningen."],
+        ["Kan ik met vrienden spelen?", "Ja. Online delen 2 tot 4 spelers één plaatje: wie een verschil het eerst aantikt, krijgt het, en een verkeerde tik bevriest je 2 seconden. Wie de meeste vindt, wint."],
+      ],
+    },
+    hidden: {"intro": "Speel gratis verborgen voorwerpen online: een drukke plaat en een lijstje met wat je moet vinden. Zoom in, kijk op de planken en onder de tafels en tik alles aan zodra je het ziet. Geen level komt terug, en je speelt in drie looks die je vrijspeelt.", "howTo": ["Kies hoe moeilijk: Makkelijk verstopt 6 dingen, Normaal 8 en Moeilijk 10, kleiner en beter verstopt.", "Kijk naar het lijstje en zoek in de plaat. Knijp of scroll om in te zoomen en sleep om rond te kijken; het kaartje laat zien waar je bent.", "Tik een ding aan zodra je het ziet. Het wordt afgevinkt en omcirkeld.", "Een foute tik telt 5 seconden op. Vind alles om het level te halen."], "tips": ["Loop elke plank, toonbank en vloer van links naar rechts af in plaats van overal tegelijk te kijken.", "Let op de vorm, niet op de kleur: dingen kunnen elke kleur hebben.", "Iets kan achter iets anders staan: is het half bedekt, dan steekt de bovenkant meestal uit.", "Kom je vast te zitten? Tik op Hops: hij omcirkelt het stuk waar een ding zit, en het level telt als oefening."], "faq": [["Is dit spel gratis?", "Ja. Alle levels, de plaat van de dag en online spelen zijn gratis, zonder downloaden."], ["Komen de levels terug?", "Nee. Elk level wordt gemaakt in een van 30 plekken, met andere rommel en andere dingen om te vinden."], ["Kan ik met vrienden spelen?", "Ja. Online zoeken 2 tot 4 mensen in dezelfde plaat; wie een ding het eerst aantikt, krijgt het, en een foute tik bevriest je 2 seconden."], ["Hoe speel ik de andere looks vrij?", "De Stickermarkt is gratis; de Rariteitenwinkel opent op level 10 en de Potloodtekeningen op level 20."]]},
+    applegame: {
+      intro:
+        "Speel gratis het Appelspel: trek een kader over appels waarvan de getallen samen precies 10 zijn en ze vallen uit de kist. Je hebt 2 minuten om zoveel mogelijk appels te plukken uit een kist van 170.",
+      howTo: [
+        "Druk op de kist en sleep om een kader te trekken. Elke appel waarvan het midden in het kader ligt, telt mee.",
+        "Zijn de getallen in het kader samen precies 10, dan vallen de appels eruit en is elke appel een punt. Elk ander totaal doet niets.",
+        "Een kader kan twee appels of tien bevatten: 1 + 9, 2 + 3 + 5 en 1 + 1 + 2 + 2 + 4 werken allemaal. Lege plekken tellen niet.",
+        "Klassiek geeft je 2 minuten. Rustig heeft geen klok en eindigt als geen kader meer 10 is. De dagpuzzel is voor iedereen dezelfde kist, met gouden appels die dubbel tellen.",
+      ],
+      tips: [
+        "Grote kaders met veel kleine getallen leveren het meest op: pak ze terwijl de kleine getallen nog naast elkaar liggen.",
+        "Bewaar de makkelijke paren (9 + 1, 8 + 2) voor later; ze zitten zelden in de weg.",
+        "Geplukte appels laten gaten achter, en een kader kan over een gat heen appels verbinden die ver uit elkaar lagen.",
+        "Tik op Hops voor Leer het me: hij tekent een kader dat 10 is en leest de som voor.",
+      ],
+      faq: [
+        ["Hoe speel je het appelspel?", "Trek een kader over appels zodat hun getallen samen precies 10 zijn. Die appels verdwijnen en elke appel is een punt. Haal er zoveel mogelijk in 2 minuten."],
+        ["Wat is een goede score?", "60 appels geven één ster, 90 twee en 120 drie. De hele kist leeg krijgen is heel zeldzaam."],
+        ["Mag een kader over lege plekken gaan?", "Ja. Alleen de appels die nog in het kader liggen tellen mee, dus een kader mag over gaten heen."],
+        ["Kan ik tegen een vriend spelen?", "Ja. Daag iemand online uit: jullie krijgen dezelfde kist en wie in 2 minuten de meeste appels plukt, wint."],
+      ],
+    },
+    reaction: {
+      intro:
+        "Test je reactietijd gratis: wacht tot het scherm van rood naar groen springt en tik dan zo snel je kunt. Na vijf pogingen zie je je gemiddelde reactietijd in milliseconden. De meeste mensen zitten tussen 200 en 300 ms.",
+      howTo: [
+        "Tik om te beginnen. Het scherm wordt rood: blijf stil en wacht.",
+        "Na een willekeurige wachttijd wordt het groen. Tik (of druk op een toets) zodra je het ziet.",
+        "Tik je terwijl het nog rood is, dan telt die poging als te vroeg. Vijf pogingen vormen één test en je gemiddelde is de uitslag.",
+        "Kies de test op de startkaart: Zien (rood naar groen), Horen (tik als je een piep hoort) of Mikken (tik op een doel dat ergens op het scherm verschijnt).",
+      ],
+      tips: [
+        "Kijk naar het midden van het scherm, niet naar je vinger, en houd je vinger net boven het glas.",
+        "Probeer het moment niet te raden: de wachttijd is elke keer anders en te vroeg tikken kost de poging.",
+        "Een computer met muis of toetsenbord is meestal een paar milliseconden sneller dan een touchscreen.",
+        "De meeste mensen reageren sneller op geluid dan op beeld. Probeer beide en vergelijk.",
+      ],
+      faq: [
+        ["Wat is een goede reactietijd?", "Bij Zien is onder 200 ms heel snel, 200 tot 250 ms snel, en de meeste mensen halen gemiddeld tussen 250 en 300 ms."],
+        ["Waarom verandert mijn tijd per poging?", "Aandacht, vermoeidheid en het apparaat spelen mee. Daarom neemt de test het gemiddelde van vijf pogingen en niet de beste."],
+        ["Maakt mijn telefoon uit?", "Een beetje. Schermen en aanraakpanelen voegen een paar milliseconden toe. Vergelijk je tijden op hetzelfde apparaat."],
+        ["Kan ik het tegen een vriend opnemen?", "Ja. Daag online een vriend uit: jullie krijgen allebei dezelfde vijf signalen op hetzelfde moment, en de snelste tikken winnen."],
+      ],
+    },
+    wordchain: {
+      intro:
+        "Speel gratis woordketting: zeg een woord dat begint met de laatste letter van het vorige woord, zonder herhalen en binnen 15 seconden. Speel tegen Hops op Makkelijk, Normaal of Moeilijk, geef één telefoon door aan 2 tot 4 spelers of probeer de dagopdracht: hetzelfde startwoord voor iedereen en 60 seconden voor de langste ketting.",
+      howTo: [
+        "Kies het niveau van Hops of het aantal spelers op één apparaat en druk op Spelen.",
+        "Typ een woord dat begint met de rode letter aan het eind van het laatste woord en druk op Enter.",
+        "Hops (of de volgende speler) antwoordt met een woord dat met jouw laatste letter begint, enzovoort.",
+        "Is de tijd op, geef je op of zit de ander zonder woord, dan is de ketting klaar. Lange woorden krijgen grotere zegels.",
+      ],
+      tips: [
+        "Eindig op letters waar weinig woorden mee beginnen, zoals x of q. Ook Hops heeft maar 15 seconden.",
+        "Houd een paar veilige woorden klaar voor veelvoorkomende letters als e en n, zodat je nooit vastloopt.",
+        "Lange woorden scoren meer, maar een kort woord met een lastige eindletter kan het spel winnen.",
+        "Op Moeilijk mag Hops killerwoorden spelen waar bijna niets op volgt. Denk na waar jouw woord hem laat.",
+      ],
+      faq: [
+        ["Welke woorden tellen?", "Woorden uit het woordenboek van het spel met minstens drie letters. Namen en herhalingen tellen niet."],
+        ["Tellen accenten?", "Nee. é telt als e, dus na \"café\" mag een woord met e."],
+        ["Wat is een killerwoord?", "Een woord waar geen enkel woord uit het woordenboek op kan volgen. Op Makkelijk en Normaal wordt het geweigerd zodat het eerlijk blijft; op Moeilijk mag het."],
+        ["Is er een dagopdracht?", "Ja. Elke dag krijgt iedereen hetzelfde startwoord en maak je 60 seconden lang alleen een ketting. Je punten gaan naar de dagranglijst."],
+        ["Kan ik woordketting online spelen met vrienden?", "Ja. Tik op Online op de startkaart om een tafel te openen en je vrienden de link te sturen, of gebruik Snel spelen om iemand te treffen die in jouw taal speelt. 2 tot 4 mensen zijn om de beurt; is je tijd op of geef je op, dan lig je eruit, en wie als laatste over is wint. Hops neemt lege plekken in."],
+      ],
+    },
+    colorlines: {
+      intro:
+        "Speel Kleurballen gratis online: schuif glazen ballen over een bord van 9 × 9 en zet vijf of meer van één kleur op een rij, in een kolom of diagonaal om ze weg te spelen en punten te scoren. Elke zet die niets wegspeelt, laat drie nieuwe ballen binnen, dus het bord loopt langzaam vol. Kies Makkelijk, Normaal of Moeilijk, speel het dagbord dat voor iedereen gelijk is of daag een vriend uit voor 75 zetten met dezelfde ballen.",
+      howTo: [
+        "Tik op een bal om hem op te tillen en dan op een leeg vak. Hij rolt er alleen heen als lege vakken een weg vormen (omhoog, omlaag, links of rechts).",
+        "Zet vijf of meer ballen van dezelfde kleur op een rij, in een kolom of diagonaal: ze verdwijnen en leveren punten op.",
+        "Speelt je zet niets weg, dan vallen de drie volgende ballen op willekeurige lege vakken.",
+        "Het spel is uit als het bord vol is. Makkelijk heeft vijf kleuren, Normaal zes en Moeilijk zeven.",
+      ],
+      tips: [
+        "Houd het midden vrij: ballen in de hoeken zijn lastig te verplaatsen.",
+        "Bouw twee of drie rijen tegelijk, elk één of twee ballen van af.",
+        "Kijk voor je zet naar de volgende drie en laat ruimte voor de kleur die eraan komt.",
+        "Vast? Tik op het gezicht van Hops: hij wijst een goede zet aan, maar het spel telt dan als oefening.",
+      ],
+      faq: [
+        ["Hoe speel je Kleurballen?", "Je verplaatst elke beurt één bal naar een leeg vak dat hij kan bereiken. Vijf of meer van één kleur op een lijn verdwijnen en leveren punten op. Speel je niets weg, dan komen er drie ballen bij; het spel stopt als het bord vol is."],
+        ["Hoeveel punten levert een rij op?", "Vijf ballen geven 10 punten, zes 12, zeven 16, acht 22 en negen 30."],
+        ["Is het gratis?", "Ja, gratis op telefoon en computer, zonder account en zonder download."],
+        ["Hoe werkt de uitdaging?", "Jij en een vriend krijgen dezelfde ballen op dezelfde plekken. Ieder speelt 75 zetten en de hoogste score wint."],
+      ],
+    },
+    colorbynumber: {
+      intro:
+        "Speel gratis kleuren op nummer online: kies een kleur, kleur elk vakje met dat nummer en zie de plaat verschijnen. 25 platen getekend voor GameLake in drie maten, elke dag een nieuwe plaat en een modus waarin tot vier vrienden samen dezelfde plaat kleuren.",
+      howTo: [
+        "Kies op de startkaart een maat (20, 32 of 48 vakjes per kant) en een plaat uit de galerij, of druk op Begin met kleuren.",
+        "Tik op een kleur. De vakjes ervan lichten zacht op zodat je ze vindt.",
+        "Tik op een vakje met dat nummer om het te kleuren, of sleep over een heel stuk. Alleen vakjes met het juiste nummer krijgen de kleur.",
+        "Is een kleur af, dan wordt de volgende voor je gekozen. Kleur alle vakjes om de plaat af te maken.",
+      ],
+      tips: [
+        "Sleep langs de rijen: één veeg kleurt alle juiste vakjes onder je vinger en slaat de rest over.",
+        "Knijp, gebruik het scrollwiel of de toetsen + en - om in te zoomen op de grote platen van 48 × 48; de toetsen 1 tot 9 kiezen kleuren.",
+        "Mis je nog een paar vakjes? Tik op Hops: hij wijst het dichtstbijzijnde aan en brengt het in beeld.",
+        "Je voortgang wordt bij elke plaat bewaard, dus je kunt er een half af laten en later verdergaan.",
+      ],
+      faq: [
+        ["Hoe werkt kleuren op nummer?", "Elk vakje van de plaat heeft een nummer en elk nummer is een kleur in de lijst. Kies een kleur, kleur alle vakjes met dat nummer en de plaat verschijnt terwijl de kleuren zich vullen."],
+        ["Is het gratis?", "Ja. Alle platen en maten zijn gratis, zonder account en zonder download, op telefoon of computer."],
+        ["Kan ik samen met vrienden kleuren?", "Ja. Kies Samen kleuren, stuur de link en tot vier mensen kleuren tegelijk dezelfde plaat, ieder met een penseel en een cursor die de anderen zien. Op lege plekken kleurt Hops mee."],
+        ["Is er een plaat van de dag?", "Ja. Iedereen krijgt elke dag dezelfde plaat in de maat Normaal. Maak hem af om je dagelijkse reeks vast te houden."],
+      ],
+    },
+    stop: {
+      intro:
+        "Speel het categorieënspel gratis online: één letter, acht categorieën en een race om ze allemaal te vullen. Schrijf een land, een stad, een dier en meer met die beginletter en druk op STOP voor iemand anders dat doet. Tegen Hops op Makkelijk, Normaal of Moeilijk, met de letter van vandaag of online met 2 tot 8 vrienden.",
+      howTo: [
+        "Kies het niveau van Hops en druk op Spelen. Op de gouden tegel verschijnt een letter.",
+        "Schrijf bij elke categorie een antwoord dat met die letter begint. Het groene vinkje betekent dat de beginletter klopt.",
+        "Zijn alle acht gevuld, druk dan op STOP. De anderen hebben nog drie seconden voor hun woord.",
+        "Daarna vergelijken we: een antwoord dat niemand anders heeft is 10 punten, een gedeeld antwoord 5, leeg of fout 0. Een spel heeft vijf letters.",
+      ],
+      tips: [
+        "Vul eerst de makkelijke categorieën (voornamen, landen, dieren) en kom dan terug voor de lastige.",
+        "Bijzondere antwoorden tellen dubbel: Malta wint van Marokko als iedereen Marokko schrijft.",
+        "Let op de anderen: is iemand bijna klaar, schrijf dan liever iets in elke regel dan het perfecte woord.",
+        "Kleuren en dingen in huis zijn bij sommige letters schaars. Tinten tellen mee: mint, mosterd, magenta.",
+      ],
+      faq: [
+        ["Hoe speel je het categorieënspel?", "Er wordt een letter getrokken en iedereen schrijft bij elke categorie een woord met die beginletter: land, stad, dier, naam enzovoort. Wie als eerste alles heeft, roept STOP, en unieke antwoorden leveren het meest op."],
+        ["Is dit hetzelfde als Pim Pam Pet of Stad Land Rivier?", "Het lijkt er sterk op: het is het klassieke spel met pen en papier. Hier speel je het gratis en zonder kaartjes."],
+        ["Wat als mijn antwoord niet wordt goedgekeurd?", "Hops controleert de antwoorden met zijn boekje. Staat het jouwe er niet in terwijl het klopt, tik dan op Telt mee: het telt, en dat spel wordt een oefenspel zodat de ranglijst eerlijk blijft."],
+        ["Kan ik online met vrienden spelen?", "Ja. Tik op Online op de startkaart en stuur de link. 2 tot 8 mensen krijgen dezelfde letter, niemand ziet de woorden van de anderen voor het einde en iedereen kan een twijfelachtig antwoord doorstrepen. Hops neemt lege plekken."],
+        ["Is er een dagopdracht?", "Ja. Elke dag krijgt iedereen dezelfde letter en categorieën, met 90 seconden om ze te vullen. Je punten komen op de dagranglijst."],
+      ],
+    },
+    yutnori: {
+      intro:
+        "Speel Yut Nori gratis online, het Koreaanse bordspel van het maannieuwjaar (Seollal). Gooi vier houten stokjes, zet je vier pionnen over het bord met 29 plekken en breng ze allemaal eerder thuis dan de rest. Speel tegen Hops op Makkelijk, Normaal of Moeilijk, om de beurt met 2 tot 4 spelers op één apparaat of online met vrienden.",
+      howTo: [
+        "Druk op Gooi de stokjes. De platte kanten die boven liggen bepalen de zet: Do 1, Gae 2, Geol 3, Yut 4 (alle vier) en Mo 5 (geen). Ligt alleen het gemerkte stokje plat boven, dan is het Back-do: één vak terug.",
+        "Yut en Mo gooien nog een keer, dus een beurt kan meerdere worpen sparen. Gebruik ze in elke volgorde: kies een worp en tik de pion aan. Op een telefoon toont de eerste tik waar hij landt, de tweede zet hem.",
+        "Land op een pion van een ander om hem terug naar de start te sturen en gooi opnieuw. Land op je eigen pion om ze te stapelen: daarna lopen ze samen.",
+        "Stop precies op een hoek en die pion neemt de volgende keer de kortere weg door het midden. Ga voorbij de starthoek en de pion is thuis. Wie eerst alle vier pionnen thuis heeft, wint.",
+      ],
+      tips: [
+        "Stoppen op de eerste hoek (5 plekken) is de beste worp: de diagonaal door het midden maakt de reis 11 plekken in plaats van 20.",
+        "Stapels zijn snel maar riskant: één keer geslagen en alle pionnen van de stapel moeten terug.",
+        "Bewaar Back-do voor een pion net voorbij de start: één vak terug zet hem op de starthoek, één stap van thuis.",
+        "Met meerdere worpen gespaard: gebruik de grote om een hoek te halen en de kleine om te slaan.",
+      ],
+      faq: [
+        ["Hoeveel pionnen heeft elke speler?", "Vier. Ze wachten naast het bord tot een worp ze binnenhaalt."],
+        ["Wat is Back-do?", "Als alleen het gemerkte stokje plat boven ligt: één pion gaat één vak terug. Zonder pion op het bord gebeurt er niets."],
+        ["Kan ik met vrienden spelen?", "Ja. Tot vier spelers om de beurt op één apparaat, of online: nodig vrienden uit of gebruik snel spel, Hops vult lege plekken."],
+        ["Is het eerlijk?", "Elke worp is toeval. Online gooit de tafel de stokjes, dus niemand kan een worp kiezen."],
+      ],
+    },
+    shogi: {
+      intro:
+        "Speel shogi gratis online: Japans schaken. Elke kant heeft een koning, twee gouden en twee zilveren generaals, twee paarden, twee lansen, een toren, een loper en negen pionnen op een bord van 9 bij 9. Het bijzondere: stukken die je slaat wisselen van kant en kun je terug op het bord plaatsen. Speel tegen Hops op Makkelijk, Normaal of Moeilijk, met z'n tweeën op één apparaat of online met een vriend.",
+      howTo: [
+        "Kies het niveau van Hops en druk op Spelen. Jij bent sente (▲) en zet als eerste vanaf onderen.",
+        "Tik een van je stukken aan: groene velden tonen waar het heen kan. Tik er een aan om te zetten.",
+        "Geslagen stukken gaan naar je standaard (komadai). Tik er in je beurt een aan en dan een leeg veld om het te plaatsen.",
+        "Komt een stuk in de laatste drie rijen, zet het daarbinnen of gaat het eruit, dan mag het promoveren: het bord vraagt het. Pionnen, lansen en paarden die anders geen zet meer hebben, moeten promoveren.",
+        "Zet de koning mat om te winnen. Je mag je koning niet schaak laten staan, geen twee ongepromoveerde pionnen op één lijn hebben en niet matzetten door een pion te plaatsen.",
+      ],
+      tips: [
+        "Bouw een kasteel: zet je koning opzij achter goud en zilver voordat je aanvalt.",
+        "Toren en loper zijn je sterkste stukken; gepromoveerd worden ze draak en drakenpaard, die ook één veld in elke richting gaan.",
+        "Een stuk in de hand is vaak meer waard dan een op het bord: je plaatst het precies waar het pijn doet.",
+        "Gebruik Hint als je leert: Hops laat een goede zet zien en zegt waarom. Terugnemen draait je laatste zet terug.",
+      ],
+      faq: [
+        ["Hoe verschilt shogi van schaken?", "Geslagen stukken komen terug als die van jou, de meeste promoveren in de laatste drie rijen en er is geen rokade of pat: wie geen geldige zet heeft, verliest."],
+        ["Wat doet promoveren?", "Pion, lans, paard en zilver gaan gepromoveerd als goud. De toren krijgt een stap schuin (draak), de loper een stap recht (drakenpaard). Goud en koning promoveren nooit."],
+        ["Wat is nifu?", "Je mag geen twee eigen ongepromoveerde pionnen op dezelfde lijn hebben, dus je plaatst geen pion waar je er al een hebt."],
+        ["En als de stelling zich herhaalt?", "Vier keer dezelfde stelling is sennichite, remise, tenzij één kant elke zet schaak gaf: dan verliest die kant."],
+      ],
+    },
+    go: {
+      intro:
+        "Speel gratis Go online, het eeuwenoude bordspel om gebied. Twee spelers leggen om de beurt zwarte en witte stenen op de snijpunten; stenen bewegen nooit, maar een groep zonder leeg punt ernaast wordt geslagen. Wie meer van het bord omsluit, wint. Speel op 9×9, 13×13 of 19×19 tegen Hops op Makkelijk, Normaal of Moeilijk, met z'n tweeën op één apparaat of online met een vriend.",
+      howTo: [
+        "Kies de bordgrootte en het niveau van Hops en druk op Spelen. Jij bent Zwart en begint.",
+        "Tik op een punt om een steen te leggen (op een telefoon toont de eerste tik de steen en legt de tweede hem neer).",
+        "De lege punten naast een groep zijn haar vrijheden. Bezet je de laatste, dan wordt de groep geslagen en gaan de stenen als gevangenen in je kom.",
+        "Je mag geen steen leggen die geen vrijheden heeft, tenzij hij slaat, en een losse steen niet meteen terugslaan (ko): speel eerst ergens anders.",
+        "Is er niets groots meer over, pas dan. Twee keer achter elkaar passen beëindigt het spel: gebied en gevangenen tellen, en Wit krijgt 6,5 punt komi omdat het als tweede speelt.",
+      ],
+      tips: [
+        "Begin in de hoeken en daarna langs de randen: daar maken stenen het goedkoopst gebied.",
+        "Houd je groepen verbonden en geef elke groep ruimte voor twee losse ogen: een groep met twee ogen kan nooit geslagen worden.",
+        "Tel de vrijheden voor je aanvalt. Wie er meer heeft, wint meestal de race.",
+        "Gebruik de tip terwijl je leert: Hops wijst een goed punt aan en zegt waarom. Terugnemen draait je laatste zet terug. Begin op 9×9.",
+      ],
+      faq: [
+        ["Hoe win je bij Go?", "Met de meeste punten aan het eind: de lege punten die je stenen omsluiten (gebied) plus de geslagen stenen. Wit telt 6,5 punt komi mee, dus gelijkspel bestaat niet."],
+        ["Wat is ko?", "Als een losse steen één steen slaat en meteen teruggeslagen kan worden, moet de ander eerst ergens anders spelen. Zo herhaalt het spel zich niet eindeloos."],
+        ["Met welk bord begin ik?", "9×9 duurt ongeveer tien minuten en leert je snel de regels. 13×13 is de volgende stap en 19×19 is het volle toernooibord."],
+        ["Hoe worden dode stenen geteld?", "Als jullie allebei passen, telt GameLake het bord: stenen die niet kunnen ontsnappen gaan eraf als gevangenen en hun punten tellen als gebied. Het eindscherm laat het gebied van beide kanten zien."],
+      ],
+    },
+    janggi: {
+      intro:
+        "Speel Janggi gratis online, het Koreaanse schaken. Elke kant heeft een generaal in een paleis, twee wachters, twee olifanten, twee paarden, twee wagens, twee kanonnen en vijf soldaten op een bord van 9 bij 10 punten. Zet de andere generaal klem voordat de jouwe valt. Speel tegen Hops op Makkelijk, Normaal of Moeilijk, met z'n tweeën op één apparaat of online met een vriend.",
+      howTo: [
+        "Kies het niveau van Hops en je opstelling (aan welke kant paarden en olifanten beginnen) en druk op Spelen. Groen (Cho) begint.",
+        "Tik een van je stukken aan: stippen tonen waar het heen kan, een ring markeert wat je kunt slaan. Tik een stip om te zetten.",
+        "De generaal en de wachters blijven in het paleis en gaan één punt langs de lijnen, ook diagonaal. De wagen gaat in een rechte lijn zo ver hij wil. Het kanon moet precies één stuk overspringen, nooit een ander kanon.",
+        "Paarden gaan één punt recht en één schuin, olifanten één recht en twee schuin. Een stuk op de weg blokkeert ze. Soldaten gaan vooruit of opzij.",
+        "Schaakmat wint. Sta je niet schaak, dan mag je passen. Staan de generaals tegenover elkaar op een open lijn, dan moet de volgende zet dat breken, anders beslissen de punten.",
+      ],
+      tips: [
+        "De wagens zijn je sterkste stukken: open hun lijnen vroeg en breng ze naar het midden.",
+        "Het kanon heeft een scherm nodig. Houd een stuk ervoor om aan te vallen, en haal het scherm weg als een kanon van de ander op jou mikt.",
+        "Let op de diagonalen van het paleis: wagens, kanonnen en soldaten breken daar binnen.",
+        "Ruil stukken als je op punten voor staat; rood (Han) begint met 1,5 punt voorsprong omdat het als tweede zet.",
+      ],
+      faq: [
+        ["Is Janggi hetzelfde als Chinees schaken?", "Ze hebben een gezamenlijke voorouder en bijna dezelfde stukken, maar Janggi heeft geen rivier, het kanon springt altijd, olifanten gaan verder en de generaal begint in het midden van het paleis."],
+        ["Hoeveel zijn de stukken waard?", "Wagen 13, kanon 7, paard 5, olifant 3, wachter 3, soldaat 2. Rood telt er 1,5 bij omdat het als tweede zet, dus gelijkspel bestaat niet."],
+        ["Mag ik passen?", "Ja, als je niet schaak staat. Passen beide kanten na elkaar, dan beslissen de punten."],
+        ["Wat is bikjang?", "Als de twee generaals tegenover elkaar staan op een lijn zonder iets ertussen. De andere kant moet dat met de volgende zet breken, anders beslissen de punten."],
+      ],
+    },
+    maze: {
+      intro:
+        "Speel gratis een doolhof online: breng de lantaarn 's nachts door een heggendoolhof, van de stenen lantaarn in de ene hoek naar de lichtende maanpoort in de andere. Elk doolhof heeft precies één weg naar buiten. Kies Makkelijk, Normaal of Moeilijk (een donkere nacht waarin alleen je lantaarn licht geeft), probeer het doolhof van de dag of speel tegen een vriend in hetzelfde doolhof.",
+      howTo: [
+        "Kies een grootte op de startkaart en druk op Spelen.",
+        "Sleep je vinger of muis langs de paden. De lantaarn volgt het pad onder je vinger en gaat nooit door een heg. Met het toetsenbord glijdt een pijltjestoets je naar de volgende afslag.",
+        "Vind de maanpoort in de andere hoek. De klok start bij je eerste stap en stopt bij de poort.",
+        "In sommige doodlopende paden wachten vuurvliegjes. Vang de helft voor een tweede ster en ze allemaal voor de derde.",
+      ],
+      tips: [
+        "Kijk voor je loopt: volg een pad met je ogen en kijk of het bij de poort komt.",
+        "Loop je vast, ga dan terug naar de laatste splitsing. Het lichtspoor wordt korter als je teruggaat, dus je ziet altijd waar je vandaan kwam.",
+        "Op Moeilijk is de nacht donker. Loop in korte stappen en let op de rand van het lantaarnlicht voor openingen.",
+        "Vast? Leer het me verlicht de volgende stappen naar de uitgang, maar die ronde telt niet mee voor de ranglijst.",
+      ],
+      faq: [
+        ["Is er altijd een uitgang?", "Ja. Elk doolhof is zo gemaakt dat er tussen twee plekken precies één weg is, dus er is altijd een weg van de start naar de poort."],
+        ["Is het doolhof van de dag voor iedereen hetzelfde?", "Ja. Iedereen krijgt elke dag hetzelfde Normale doolhof en één poging. Je tijd gaat naar de dagranglijst."],
+        ["Waar zijn de vuurvliegjes voor?", "Ze zijn niet verplicht. Eruit komen geeft één ster, de helft van de vuurvliegjes een tweede en allemaal een derde. De ranglijsten tellen alleen je tijd."],
+        ["Kan ik tegen een vriend spelen?", "Ja. Daag een vriend online uit: jullie krijgen op hetzelfde moment hetzelfde doolhof, en wie het eerst bij de maanpoort is, wint."],
+      ],
+    },
+    typing: {
+      intro:
+        "Oefen typen gratis: typ de regel op het papier zo snel en precies als je kunt en zie je snelheid in woorden per minuut en je nauwkeurigheid. Kies toetsposities, veelgebruikte woorden, korte zinnen of lange teksten, en probeer de dagopdracht: vijf zinnen, voor iedereen hetzelfde.",
+      howTo: [
+        "Kies een soort oefening op de startkaart en druk op Spelen.",
+        "Typ de regel van het papier in het vak eronder. De tijd loopt vanaf je eerste toets.",
+        "Goede letters worden groen, foute rood. Met Backspace kun je verbeteren, maar de fout telt mee voor je nauwkeurigheid.",
+        "Is een regel klaar, dan komt de volgende. Aan het eind zie je je snelheid, nauwkeurigheid, tijd en de letters die je het vaakst miste.",
+      ],
+      tips: [
+        "Leg je wijsvingers op de F en de J; de bobbeltjes op die toetsen helpen je ze te vinden zonder te kijken.",
+        "Kijk naar het scherm, niet naar het toetsenbord. Op de computer licht de kaart onder het papier de volgende toets op en de vinger die hem indrukt.",
+        "Ga langzamer tot je bijna geen fouten meer maakt. Nauwkeurigheid bouwt de gewoontes op die je snel maken.",
+        "Kijk je naar het toetsenbord tijdens het typen, begin dan met Toetsposities.",
+      ],
+      faq: [
+        ["Wat is een goede typsnelheid?", "Zo'n 40 woorden per minuut is gemiddeld. 60 of meer is snel, en veel professionals halen 70 tot 90."],
+        ["Hoe wordt de snelheid geteld?", "Elke goede aanslag telt, en 5 aanslagen zijn één woord. Fouten die in een regel blijven tellen niet mee voor je snelheid."],
+        ["Werkt het op een telefoon?", "Ja. Het toetsenbord van je telefoon typt in het vak. De toetsenbordkaart zie je alleen op een computer, en Toetsposities heeft een echt toetsenbord nodig."],
+        ["Kan ik het tegen een vriend opnemen?", "Ja. Daag online een vriend uit: jullie typen dezelfde drie zinnen en wie het eerst klaar is, wint."],
       ],
     },
     fruitmerge: {
@@ -88,6 +385,8 @@ const nl: GuideSet = {
         ["Is dit het watermeloen spel?", "Ja, het speelt als het bekende fruit-samensmeltspel: laten vallen, samensmelten en de watermeloen halen."],
         ["Wanneer is het spel afgelopen?", "Als een vrucht twee seconden boven de rode lijn blijft."],
         ["Is er een spel van de dag?", "Ja. De kist van de dag geeft iedereen hetzelfde fruit in dezelfde volgorde, met één poging per dag."],
+        ["Wat betekent suika?", "Suika is Japans voor watermeloen; daarom heet het oorspronkelijke fruitspel Suika Game. Het Watermeloen Spel speel je hetzelfde: samenvoegen tot de watermeloen."],
+        ["Kiest het spel fruit zodat ik verlies?", "Nee. Het fruit komt in een vaste willekeurige volgorde die nooit naar je kist kijkt: een goed potje hangt af van waar je laat vallen."],
       ],
     },
     wordguess: {
@@ -116,12 +415,12 @@ const nl: GuideSet = {
     },
     battleship: {
       intro:
-        "Speel Zeeslag gratis online tegen Hops de schildpad: verstop je houten bootjes op het meer en schiet om de beurt tot een vloot is gezonken. Het klassieke spel van schepen raden, gemaakt voor je telefoon. Je kunt Zeeslag ook online spelen met een vriend: stuur een link en je vriend doet mee vanaf elke telefoon of computer.",
+        "Speel Zeeslag gratis online tegen Hops de schildpad: verstop je houten bootjes op de zeekaart en schiet om de beurt tot een vloot is gezonken. Het klassieke spel van schepen raden, gemaakt voor je telefoon. Je kunt Zeeslag ook online spelen met een vriend: stuur een link en je vriend doet mee vanaf elke telefoon of computer.",
       howTo: [
-        "Jij en Hops verstoppen elk vijf bootjes op een meer van 10×10: met een lengte van 5, 4, 3, 3 en 2. Bootjes raken elkaar nooit.",
+        "Jij en Hops verstoppen elk vijf bootjes op een zeekaart van 10×10: met een lengte van 5, 4, 3, 3 en 2. Bootjes raken elkaar nooit.",
         "Schud je bootjes door elkaar tot je tevreden bent over de opstelling en druk dan op Start het gevecht.",
-        "Tik op een vakje op het meer van Hops om te schieten. Een oranje markering is een treffer, een witte ring is mis.",
-        "Na een treffer (of als je een bootje laat zinken) mag je nog een keer schieten. Na een misser is Hops aan de beurt om op jouw meer te schieten.",
+        "Tik op een vakje in de wateren van Hops om te schieten. Een oranje markering is een treffer, een witte ring is mis.",
+        "Na een treffer (of als je een bootje laat zinken) mag je nog een keer schieten. Na een misser is Hops aan de beurt om op jouw wateren te schieten.",
         "Laat alle bootjes van Hops zinken voordat hij de jouwe laat zinken en je wint. Makkelijk, Gemiddeld en Moeilijk bepalen hoe slim Hops mikt.",
       ],
       tips: [
@@ -134,7 +433,7 @@ const nl: GuideSet = {
       faq: [
         ["Is Zeeslag gratis te spelen?", "Ja. Speel gratis in je browser op je telefoon, tablet of computer, zonder download en zonder account."],
         ["Hoe slim is Hops?", "Bij Makkelijk schiet Hops willekeurig, maar maakt hij bootjes af die hij raakt. Bij Gemiddeld zoekt hij volgens een patroon. Bij Moeilijk berekent hij waar jouw bootjes het meest waarschijnlijk liggen."],
-        ["Is dit hetzelfde als Battleship?", "Het is het klassieke Zeeslag-spel, dat veel mensen ook kennen als Battleship, gespeeld op een gezellig meer met speelgoedbootjes."],
+        ["Is dit hetzelfde als Battleship?", "Het is het klassieke Zeeslag-spel, dat veel mensen ook kennen als Battleship, gespeeld op een zeekaart met speelgoedbootjes."],
         ["Kan ik Zeeslag online spelen met een vriend?", "Ja. Kies Online, dan Speel tegen een vriend, en stuur de link per bericht of chat. Je vriend tikt erop en het spel begint op zijn of haar telefoon of computer. Met Snel spelen krijg je juist een willekeurige tegenstander, en je winst tegen anderen komt op de online ranglijst."],
         ["Heb ik een account nodig om online te spelen?", "Nee. Het is gratis en je hoeft je nergens voor aan te melden: GameLake geeft elke speler automatisch een gastnaam. Er is geen open chat, alleen een paar vriendelijke emoticons. Later kun je een account maken om je voortgang op een ander apparaat te bewaren."],
       ],
@@ -190,7 +489,7 @@ const nl: GuideSet = {
     },
     blockpuzzle: {
       intro:
-        "Speel Blokpuzzel gratis online: sleep houten blokken op een 9×9-bord vol waterlelies, vul rijen, kolommen en 3×3-vakken om ze te wissen en maak combo’s voor een hoge score. Geen download, gemaakt voor je telefoon en elke dag een nieuwe Dagelijkse puzzel. Ken je Block Blast? Dit is hetzelfde vul-en-wis-plezier, gratis in je browser.",
+        "Speel Blokpuzzel gratis online: sleep blokken van gekleurd glas in een 9×9-glas-in-loodraam, vul rijen, kolommen en 3×3-vakken om ze te wissen en maak combo’s voor een hoge score. Geen download, gemaakt voor je telefoon en elke dag een nieuwe Dagelijkse puzzel. Ken je Block Blast? Dit is hetzelfde vul-en-wis-plezier, gratis in je browser.",
       howTo: [
         "Je krijgt steeds drie stukken. Sleep er een naar het bord en laat los waar de schaduw laat zien dat hij komt te liggen.",
         "Vul een hele rij, een hele kolom of een van de negen 3×3-vakken, dan verdwijnen die blokken en is er weer ruimte.",
@@ -211,6 +510,7 @@ const nl: GuideSet = {
         ["Wanneer is het spel afgelopen?", "Als geen van de drie stukken in je vak ergens op het bord past. Ruimte overhouden voor grote stukken is de sleutel tot lange spellen."],
         ["Kun je de blokken draaien?", "Nee. Net als bij de klassieke blokpuzzel behouden de stukken hun vorm, dus je moet vooruitdenken over waar ze passen."],
         ["Is er een dagelijkse Blokpuzzel?", "Ja. In het Dagelijks spel krijgt iedereen dezelfde stukken in dezelfde volgorde, dus je kunt scores eerlijk vergelijken. Haal de doelscore om je dagelijkse reeks vast te houden."],
+        ["Geeft het spel expres slechte stukken?", "Nee. De stukken komen alleen uit de startwaarde en de vaste mix van de moeilijkheid, voor iedereen hetzelfde. Het spel kijkt nooit hoe je speelt om het moeilijker te maken; het controleert het bord alleen zodat je nooit een rij stukken krijgt waarvan niets past. Alleen je vaardigheid telt."],
       ],
     },
     mahjong: {
@@ -234,6 +534,8 @@ const nl: GuideSet = {
         ["Welke stenen kan ik koppelen?", "Gelijke stenen, zoals twee cirkels-5. De vier bloemen passen allemaal bij elkaar, en de vier seizoenen ook."],
         ["Is dit Mahjong-spel gratis?", "Ja. Speel gratis in je browser op je telefoon, tablet of computer, zonder download en zonder account."],
         ["Is er een dagelijkse Mahjong?", "Ja. Het Dagelijkse bord is die dag voor elke speler hetzelfde en heeft een eigen ranglijst."],
+        ["Wat is het verschil tussen Mahjong en Mahjong Solitaire?", "Klassiek Mahjong speel je met vier: je pakt en gooit stenen weg om een hand te vormen. Mahjong Solitaire gebruikt dezelfde stenen voor een puzzel alleen: paren vrije stenen wegspelen tot het bord leeg is."],
+        ["Is Mahjong moeilijk om te leren?", "Mahjong Solitaire leer je in een minuut: tik twee gelijke vrije stenen aan (niets erop, één kant open). Bloemen passen bij bloemen, seizoenen bij seizoenen, en op Makkelijk zijn geblokkeerde stenen donkerder."],
       ],
     },
     solitaire: {
@@ -279,6 +581,8 @@ const nl: GuideSet = {
         ["Met hoeveel kleuren kan ik het best spelen?", "Begin met 1 kleur (Makkelijk) om het spel te leren, ga daarna naar 2 kleuren (Gemiddeld) en probeer 4 kleuren (Moeilijk) als je een echte uitdaging wilt."],
         ["Waarom kan ik geen nieuwe kaarten delen?", "Elke kolom moet minstens één kaart hebben voordat je een nieuwe rij deelt. Verplaats eerst een kaart naar de lege kolom."],
         ["Is Spider Solitaire gratis?", "Ja, je speelt gratis in je browser op elk apparaat, zonder te downloaden."],
+        ["Wat is Spider Solitaire?", "Een patience met twee kaartspellen en tien kolommen. Je bouwt reeksen van Heer tot Aas, en elke complete reeks in één kleur verlaat de tafel."],
+        ["Is er een dagelijkse Spider Solitaire?", "Ja. Het spel van de dag heeft twee kleuren, is die dag voor iedereen hetzelfde en heeft een eigen ranglijst."],
       ],
     },
     freecell: {
@@ -301,29 +605,33 @@ const nl: GuideSet = {
         ["Kun je elk FreeCell-spel winnen?", "Bijna. Van de klassieke genummerde spellen staat alleen nummer 11982 bekend als onoplosbaar, en dat gebruiken we hier niet."],
         ["Wat betekenen de spelnummers?", "Het zijn de klassieke FreeCell-nummers, zodat je hetzelfde spel met vrienden kunt vergelijken."],
         ["Is FreeCell gratis?", "Ja. Speel gratis in je browser op telefoon of computer, zonder te downloaden."],
+        ["Wat is FreeCell?", "Een patience met één spel waarbij alle 52 kaarten open in acht kolommen liggen, met vier vrije vakken om kaarten neer te leggen. Niets is verborgen en er is geen stapel: plannen wint, geen geluk."],
+        ["Is er een dagelijkse FreeCell?", "Ja. Het spel van de dag is die dag voor iedereen hetzelfde en heeft een eigen ranglijst."],
       ],
     },
     minesweeper: {
       intro:
-        "Mijnenveger is gratis in je browser te spelen. Dit is de klassieker, opnieuw gebouwd voor telefoons: ruim het meer op zonder de kogelvissen onder de vakjes wakker te maken. Elk veld is met logica op te lossen, dus gokken hoeft nooit.",
+        "Klassiek Mijnenveger, opnieuw gebouwd voor je telefoon: ruim de wei op zonder de mijnen onder de vakjes op te graven. Elk bord is met logica alleen op te lossen, dus je hoeft nooit te gokken.",
       howTo: [
-        "Tik op een vakje om te graven. Je eerste tik is altijd veilig en opent meestal een groot stuk water.",
-        "Een cijfer geeft aan hoeveel kogelvissen dat vakje raken, ook schuin.",
-        "Weet je zeker dat er een kogelvis onder een vakje zit? Druk lang op het vakje (of schakel naar de Vlagmodus) om het te markeren.",
-        "Open alle veilige vakjes om het meer schoon te krijgen. Tik je op een kogelvis, dan is het spel afgelopen.",
-        "Kies Makkelijk (9×9, 10 kogelvissen), Gemiddeld (14×10, 21) of Moeilijk (18×12, 36), of speel het dagelijkse meer dat voor iedereen hetzelfde is.",
+        "Tik op een vakje om te graven. Je eerste tik is altijd veilig en opent meestal een flink stuk van het veld.",
+        "Een getal laat zien hoeveel mijnen dat vakje raken, schuin meegeteld.",
+        "Weet je zeker dat er onder een vakje een mijn ligt, houd het dan ingedrukt (of kies de Vlag-modus) om een vlag te zetten.",
+        "Open alle veilige vakjes om het veld te ruimen. Graaf je een mijn op, dan is het spel voorbij.",
+        "Kies Makkelijk (9×9, 10 mijnen), Gemiddeld (14×10, 21) of Moeilijk (18×12, 36), of speel het Dagveld, voor iedereen hetzelfde.",
       ],
       tips: [
-        "Begin bij de randen van het open water: een 1 die maar één dicht vakje raakt, betekent dat dat vakje een kogelvis is.",
-        "Als bij een cijfer al alle kogelvissen een vlag hebben, zijn alle andere vakjes eromheen veilig.",
-        "Zoek naar de patronen 1-2-1 en 1-2-2-1 langs muren; die los je altijd op dezelfde manier op.",
-        "Zit je vast? Tik op Leer het me: Hops laat zien welke cijfers je moet lezen en welke vakjes die bepalen, en legt uit waarom. Per spel redt de reddingsboei je één keer.",
+        "Begin aan de randen van het open zand: een 1 die maar één dicht vakje raakt, betekent dat dat vakje een mijn is.",
+        "Heeft een getal al al zijn mijnen gemarkeerd, dan zijn alle andere vakjes eromheen veilig.",
+        "Let langs de randen op de patronen 1-2-1 en 1-2-2-1; die lossen altijd op dezelfde manier op.",
+        "Vast? Tik op Leer het me: Hops licht de getallen op die je moet lezen en de vakjes die ze bepalen, legt uit waarom, en het klavertje vier redt je één keer per spel.",
       ],
       faq: [
         ["Is deze Mijnenveger gratis?", "Ja. Mijnenveger op GameLake is gratis in je browser op telefoon, tablet en computer, zonder download en zonder account."],
-        ["Moet ik ooit gokken?", "Nee. Elk veld is zo gemaakt dat je het met logica kunt oplossen, vanaf je eerste tik."],
-        ["Hoe plaats ik een vlag op een telefoon?", "Druk lang op een vakje, of zet de modusknop op Vlag en tik."],
-        ["Wat is het dagelijkse meer?", "Eén veld per dag, hetzelfde voor alle spelers. Je tijd en score komen op de ranglijst van vandaag, en als je het elke dag oplost, bouw je een reeks op."],
+        ["Moet ik ooit gokken?", "Nee. Elk bord is zo gemaakt dat het vanaf je eerste tik met logica op te lossen is."],
+        ["Hoe zet ik een vlag op mijn telefoon?", "Houd een vakje ingedrukt, of zet de modusknop op Vlag en tik."],
+        ["Wat is het Dagveld?", "Eén bord per dag, voor iedereen hetzelfde. Je tijd en score komen op de ranglijst van vandaag, en elke dag oplossen bouwt je reeks op."],
+        ["Wat betekenen de cijfers bij Mijnenveger?", "Elk cijfer zegt hoeveel mijnen dat vak raken, geteld over alle acht buren, schuin inbegrepen. Een 1 naast maar één dicht vak betekent dat daar een mijn ligt."],
+        ["Hoe speel je Mijnenveger?", "Tik op een vak om te graven; het eerste is altijd veilig. Leid uit de cijfers af waar de mijnen liggen, markeer ze met vlaggen en open alle veilige vakken om te winnen."],
       ],
     },
     sudoku: {
@@ -345,6 +653,8 @@ const nl: GuideSet = {
         ["Hoeveel sudoku’s zijn er?", "Onbeperkt. Er wordt elke keer een nieuwe puzzel gemaakt als je op Nieuw spel drukt, plus één dagelijkse puzzel die iedereen deelt."],
         ["Wat is het verschil tussen de niveaus?", "Makkelijk los je op door singles te vinden, Gemiddeld heeft paren nodig en Moeilijk vraagt lastigere paar- en blok-rijtechnieken."],
         ["Kan ik een puzzel later afmaken?", "Ja. Je spel wordt op je apparaat bewaard en je gaat verder waar je gebleven was."],
+        ["Hoe speel je sudoku?", "Vul het 9×9-rooster zo dat elke rij, elke kolom en elk 3×3-vak de cijfers 1 tot en met 9 precies één keer bevat. Begin bij de volste rijen en vakken: daar zijn de minste mogelijkheden."],
+        ["Is sudoku goed voor je hersenen?", "Het is een goede dagelijkse training voor logica, concentratie en werkgeheugen, vooral als je het oplost door te redeneren in plaats van te gokken. Een leuke gewoonte, geen behandeling."],
       ],
     },
     wordsearch: {
@@ -394,7 +704,7 @@ const nl: GuideSet = {
     },
     memory: {
       intro:
-        "Memory is gratis online te spelen in je browser: draai twee kaarten tegelijk om en vind elk paar. Kies een bord van 6 tot 18 paren met vijverdiertjes of plaatjes van de waterkant, verbeter je record in Solo, neem het op tegen Hops op Makkelijk, Gemiddeld of Moeilijk, speel met vrienden op één apparaat of online, en probeer hetzelfde dagelijkse bord als alle anderen.",
+        "Memory is gratis online te spelen in je browser: draai twee kaarten tegelijk om en vind elk paar. Kies een bord van 6 tot 18 paren met bazaarschatten (de kaarten Kosmische ansichtkaarten en Eilandverkenner speel je vrij door levels te halen), verbeter je record in Solo, neem het op tegen Hops op Makkelijk, Gemiddeld of Moeilijk, speel met vrienden op één apparaat of online, en probeer hetzelfde dagelijkse bord als alle anderen.",
       howTo: [
         "Alle kaarten liggen met de achterkant naar boven. Tik op een kaart om hem om te draaien en tik daarna op een tweede kaart.",
         "Passen de twee plaatjes bij elkaar, dan is het paar van jou en mag je nog een keer. Zo niet, dan draaien beide kaarten weer om, dus onthoud waar ze lagen!",
@@ -412,7 +722,7 @@ const nl: GuideSet = {
       faq: [
         ["Hoe speel je memory?", "Leg alle kaarten met de achterkant naar boven. Draai elke beurt twee kaarten om. Een passend paar is van jou en je mag nog een keer; twee verschillende plaatjes gaan weer met de achterkant naar boven. Als alle paren gevonden zijn, wint de speler met de meeste paren."],
         ["Hoeveel kaarten zitten er in een memoryspel?", "Hier kies je zelf: 12 kaarten (6 paren), 16 (8 paren), 20 (10 paren), 24 (12 paren) of 36 kaarten (18 paren). Kleine borden passen bij jonge kinderen; 36 kaarten is een echte geheugentraining."],
-        ["Is memory goed voor kinderen?", "Ja. Paren zoeken traint het korte-termijngeheugen, de concentratie en de aandacht, en voor de vijverplaatjes hoef je niet te kunnen lezen. Begin met 6 paren en ga naar een groter bord als het te makkelijk wordt."],
+        ["Is memory goed voor kinderen?", "Ja. Paren zoeken traint het korte-termijngeheugen, de concentratie en de aandacht, en voor de plaatjes hoef je niet te kunnen lezen. Begin met 6 paren en ga naar een groter bord als het te makkelijk wordt."],
         ["Wat is de beste strategie bij memory?", "Draai nieuwe kaarten om als je geen paar weet, en pak eerst de paren die je al hebt gezien. Onthoud ook de kaarten die je tegenstanders omdraaien."],
         ["Kan ik memory met vrienden spelen?", "Ja. Kies Vrienden voor 2 tot 4 spelers die om de beurt op één apparaat spelen, of Online om overal met vrienden te spelen via een link of een code, of met snel spelen."],
       ],
@@ -459,12 +769,12 @@ const nl: GuideSet = {
       faq: [
         ["Hoe werkt de Love Tester?", "Hij meet timing, geen namen. Bij elke beat tikken jullie allebei, en hoe dichter jullie tikken bij elkaar en bij de beat liggen, hoe hoger jullie liefdesscore."],
         ["Kunnen we op twee telefoons spelen?", "Ja. Kies Online en stuur je partner de link. Jullie drukken allebei op Klaar en de machine telt jullie op hetzelfde moment af."],
-        ["Kunnen we op twee telefoons spelen?", "Ja. Kies Online, maak een tafel en stuur je maatje de link: ieder speelt op zijn eigen telefoon."],
+        ["Hoe haal je 100% bij de Love Tester?", "Tik de hele ronde precies tegelijk met je partner, op de maat. Hoe dichter jullie tikken bij elkaar vallen, hoe heter de meter; blijf tot het eind in de maat en de machine zegt Zielsverwanten."],
       ],
     },
     escaperoom: {
       intro:
-        "Speel gratis een online escape room voor twee in je browser: Het huis van de klokkenmaker. Jij zit opgesloten in de studeerkamer, je vriend in de werkplaats ernaast, en elke kamer heeft de aanwijzingen voor de sloten van de andere. Lees je klokken voor, laat je vriend zijn potten voorlezen, geef een tandwiel en een sleutel door het luikje en draai samen aan de klinken om eruit te komen. Ongeveer 20 minuten, zonder download, elke kamer in echt 3D. Er zijn drie zaken: Het huis van de klokkenmaker, De Nachttrein (twee coupés van een nachttrein) en Suite 214 (twee suites van een grand hotel uit de jaren twintig).",
+        "Speel gratis een online escape room voor twee in je browser: Het huis van de klokkenmaker. Jij zit opgesloten in de studeerkamer, je vriend in de werkplaats ernaast, en elke kamer heeft de aanwijzingen voor de sloten van de andere. Lees je klokken voor, laat je vriend zijn potten voorlezen, geef een tandwiel en een sleutel door het luikje en draai samen aan de klinken om eruit te komen. Ongeveer 20 minuten, zonder download, elke kamer in echt 3D. Er zijn vier zaken: Het huis van de klokkenmaker, De Nachttrein (twee coupés van een nachttrein), Suite 214 (twee suites van een grand hotel uit de jaren twintig) en de moeilijke, De Nachtgalerie: een museum na sluitingstijd, drie zalen en veertien sloten.",
       howTo: [
         "Kies een zaak, tik op Speel met een vriend en stuur de uitnodigingslink. Jullie krijgen ieder een van de twee kamers.",
         "Sleep om de hele kamer rond te kijken en tik op alles wat opvalt voor een close-up. Sloten open je vanuit de close-ups.",
@@ -479,8 +789,10 @@ const nl: GuideSet = {
       faq: [
         ["Hoe speel je een online escape room met z'n tweeën?", "Ieder opent de eigen kamer op het eigen apparaat. De aanwijzingen voor de sloten van de ene kamer zitten in de andere, dus jullie vertellen elkaar wat je ziet en geven spullen door een luikje tot beide deuren open zijn."],
         ["Is deze online escape room gratis?", "Ja. Hij is gratis, werkt in de browser op telefoon en computer en heeft geen download of account nodig."],
+        ["Kan ik de escape room alleen spelen?", "Ja. Tik bij een zaak op Alleen spelen en je speelt beide kamers zelf: met de kamerknop bovenaan wissel je, en wat je door het luik geeft, komt meteen in je andere kamer. Een slot dat jullie allebei nodig heeft, geeft je 15 seconden om van de ene deur naar de andere te gaan. Solo-ontsnappingen tellen op hetzelfde scorebord als die met z'n tweeën."],
         ["Hoe lang duurt het?", "De meeste duo's ontsnappen in 15 tot 30 minuten uit het huis van de klokkenmaker. Binnen 18 minuten met weinig hints levert drie sterren op."],
-        ["Hoeveel zaken zijn er?", "Drie: Het huis van de klokkenmaker, De Nachttrein en Suite 214. Elke zaak heeft twee eigen kamers, eigen puzzels en een eigen manier om spullen door te geven: een luikje, de kier onder een deur of een etenslift."],
+        ["Hoeveel zaken zijn er?", "Vier: Het huis van de klokkenmaker, De Nachttrein, Suite 214 en De Nachtgalerie. Elke zaak heeft eigen kamers, eigen puzzels en een eigen manier om spullen door te geven: een luikje, de kier onder een deur, een etenslift of de gleuf van gevonden voorwerpen."],
+        ["Waarom is De Nachtgalerie moeilijk?", "Elke aanwijzing is over de twee zalen verdeeld, dus niemand opent een slot alleen. Drie foute codes op rij zetten dat slot 20 seconden vast, hints gaan na drie minuten open en elke hint kost twee minuten. Aan het eind zien jullie elkaar in de kluis en trekken jullie binnen twee seconden aan beide hendels."],
       ],
     },
     twotruths: {
@@ -539,6 +851,8 @@ const nl: GuideSet = {
       faq: [
         ["Waar staat MASH voor?", "Mansion, Apartment, Shack en House: de vier plekken waar je later kunt wonen. De andere regels bepaal je zelf."],
         ["Hoe werkt het tellen?", "Je magische getal uit de spiraal telt rond langs alle opties die nog meedoen en streept elke optie door waar het op uitkomt, tot er op elke regel nog één over is."],
+        ["Wat is het spel MASH?", "Een waarzeggerijspel op papier van het schoolplein: je schrijft keuzes op voor je huis, baan, huisdier en meer, tekent een spiraal voor een tovergetal en telt af tot één toekomst. Gewoon voor de lol."],
+        ["Hoe speel je MASH op papier?", "Schrijf MASH bovenaan, vier keuzes per lijst en teken een spiraal tot iemand stop zegt; tel de rondjes. Tel met dat getal de keuzes af en streep door waar je uitkomt, tot er in elke lijst één over is."],
       ],
     },
     fortune: {
@@ -559,6 +873,8 @@ const nl: GuideSet = {
         ["Hoe werkt een papieren happertje?", "Kies een kleur en het happertje gaat open voor elke letter, kies een getal en het gaat zo vaak open, kies dan een laatste getal en til het flapje op om de voorspelling te lezen."],
         ["Kan ik zelf voorspellingen schrijven?", "Ja. Kies Maak je eigen, schrijf acht voorspellingen en speel ze zelf of stuur de link naar je partner."],
         ["Is het gratis?", "Ja. Je speelt gratis in je browser op je telefoon of computer, zonder iets te downloaden."],
+        ["Hoe vouw je een happertje?", "Neem een vierkant papier, vouw de vier hoeken naar het midden, draai het om en vouw de hoeken weer naar het midden. Vouw het dubbel in beide richtingen en steek je vingers in de vier zakjes. Schrijf kleuren buiten, cijfers binnen en onder elk flapje een boodschap."],
+        ["Wat schrijf je in een happertje?", "Kleuren op de vier buitenkanten, acht cijfers aan de binnenkant en acht boodschappen onder de flapjes: vragen, opdrachten of plannen. Hier kies je een pakket of schrijf je je eigen acht boodschappen."],
       ],
     },
     coupleshow: {
@@ -579,6 +895,7 @@ const nl: GuideSet = {
         ["Hoe speel je een koppelquiz thuis?", "De een beantwoordt stiekem een vraag over zichzelf, de ander raadt, en goed geraden levert punten op. De Koppelquiz regelt vragen, beurten en punten op één telefoon."],
         ["Scoren we allebei?", "Ja. Wie goed raadt, krijgt de punten, dus jullie scoren allebei."],
         ["Is het gratis?", "Ja. Het is gratis in je browser, zonder download en zonder account."],
+        ["Hoeveel vragen zijn er?", "Elke show heeft drie rondes van vier vragen uit een grotere verzameling, dus de volgende vraagt andere dingen."],
       ],
     },
     duet: {
@@ -599,6 +916,28 @@ const nl: GuideSet = {
         ["Kunnen we op twee telefoons spelen?", "Ja. Kies Online, maak een tafel en stuur je partner de link: ieder speelt zijn eigen partij op zijn eigen telefoon, en het nummer start op beide tegelijk."],
         ["Kan ik alleen spelen?", "Nee, Duet Ritme is voor twee gemaakt: de één speelt de melodie, de ander de drums. Online speel je met iemand die niet naast je zit."],
         ["Hoe halen we een S?", "Raak samen zo'n 94% van de noten. Perfecte tikken tellen het zwaarst, en een volle Harmonie verdubbelt je score."],
+      ],
+    },
+    penalty: {
+      intro:
+        "Penaltyserie is een gratis 3D-penaltyspel in je browser. Vijf penalty's per kant tegen Hops, dan sudden death: je schiet en je keept. Veeg door de bal om je schot te plaatsen, buig je veeg om hem met effect in de kruising te krullen, of stift hem over een keeper die te vroeg duikt. In het doel lees je de aanloop van de nemer en duik je bij het schot. Speel tegen Hops op Makkelijk, Normaal of Moeilijk, of online tegen een vriend met een link. Geen download, geen account en geen geld: gewoon voetbal.",
+      howTo: [
+        "Om te schieten veeg je van de bal naar de plek in het doel die je wilt raken. Hoe sneller je veegt, hoe harder het schot; alleen de laatste beweging telt, dus laat los terwijl je vinger nog beweegt.",
+        "Buig je veeg voor effect: een boog naar links krult de bal naar links, naar rechts naar rechts. Een rechte veeg gaat recht.",
+        "Druk op Stiftje (of houd Shift ingedrukt op de computer) voor een lobje dat onder de lat valt, ideaal tegen een keeper die vroeg gaat.",
+        "In het doel veeg je naar waar je wilt duiken. Duik precies bij het schot: te vroeg, en een goede nemer ziet het en kiest de andere hoek.",
+        "Elke kant neemt vijf penalty's. Staat het gelijk, dan volgt sudden death: om de beurt één penalty tot de een scoort en de ander mist.",
+      ],
+      tips: [
+        "Laag en hard in de hoek verslaat de keeper vaker dan een slap schot in de kruising. Bewaar de kruising voor echt harde schoten.",
+        "Wissel van hoek. Op Normaal en Moeilijk onthoudt Hops waar je schiet en gaat hij goed gokken.",
+        "Let op de aanloop: een brede aanloop van één kant gaat meestal schuin. Tik op het gezicht van Hops voor een tip.",
+      ],
+      faq: [
+        ["Kan ik penalty's nemen tegen een vriend?", "Ja. Kies Online spelen en stuur je vriend de link. Jullie kiezen tegelijk, schot en duik, en dan volgt de penalty op beide schermen."],
+        ["Is dit een gokspel?", "Nee. Penaltyserie is een gratis voetbalspel zonder geld, zonder weddenschappen en zonder prijzen. Je speelt voor de score en je plek op de ranglijst."],
+        ["Kan ik op mijn telefoon spelen?", "Ja. Houd je telefoon rechtop en veeg met je duim. Op de computer speel je met de muis."],
+        ["Hoe geef ik de bal effect?", "Maak je veeg gebogen. Hoe sterker de boog, hoe meer de bal draait; je ziet het op de effectmeter terwijl je veegt."],
       ],
     },
     pool: {
@@ -641,6 +980,150 @@ const nl: GuideSet = {
         ["Kunnen we op twee telefoons spelen?", "Ja. Kies Online, maak een tafel en stuur je maatje de link: ieder speelt op zijn eigen telefoon."],
         ["Kunnen twee mensen op één telefoon spelen?", "Ja. Bij Twee spelers heeft ieder knoppen aan zijn eigen kant van het scherm: links, rechts, springen en stampen."],
         ["Hoe krijg ik drie sterren?", "Pak alle lekkernijen snel. Elk level heeft een doeltijd: versla die voor drie sterren, iets langer geeft er twee."],
+      ],
+    },
+    threelegged: {
+      intro:
+        "Driebeenrace is een gratis driebeenrace-spel voor duo's, gewoon in je browser. Jij en je partner hebben de binnenste benen vastgebonden met een rood lint, en jullie rennen alleen goed als jullie als één bewegen: allebei tik je op elke tel van de muziek op Stap en bij elke horde druk je samen op Spring. Race tegen de teams van Hops in de Sportdagbeker van drie races, op één toetsenbord (een of twee duo's), op één telefoon op z'n kant of online met tot vier duo's, ieder op een eigen apparaat. Zonder download.",
+      howTo: [
+        "Tik op elke tel op Stap. De tellen wisselen elkaar af: bij VAST stappen de vastgebonden benen naar voren, bij BUITEN de buitenste. Volg de vakjes op het stappenspoor en tik als er een bij de gele lijn komt.",
+        "Jullie tikken allebei op elke tel. Precies op de tel en samen zet je een hele pas; net ernaast wiebel je en ga je langzamer; een gemiste tel (of twee keer tikken) is struikelen, en twee keer achter elkaar en jullie liggen allebei.",
+        "Als „Samen springen!” verschijnt, drukken jullie allebei binnen een kwart seconde op Spring, vlak voor de horde. Te laat en je loopt erop en valt.",
+        "Op één toetsenbord stapt speler 1 met A en springt met W, speler 2 stapt met L en springt met I; een tweede duo gebruikt V en F, N en J. Op een telefoon op z'n kant heeft ieder een grote Stap-knop en een Spring-knop in de eigen hoek.",
+        "Een beker is drie races: Opwarmen, Horden en De finale, elke keer iets sneller. Elke race geeft 4, 3, 2 of 1 punt per plek, en het duo met de meeste punten wint de beker.",
+      ],
+      tips: [
+        "Tik op de tel, niet zo snel als je kunt: een tik te veel telt als struikelen.",
+        "Tel hardop mee: „vast, buiten, vast, buiten”. Duo's die praten blijven in de maat.",
+        "Een lange reeks passen op de tel maakt jullie elke keer een beetje sneller: een nette race verslaat een hectische.",
+      ],
+      faq: [
+        ["Met hoeveel kun je het spelen?", "Twee spelers vormen een duo. Speel één duo op een telefoon, een of twee op één toetsenbord, of met 2 tot 8 mensen online, twee per duo. Hops rent in lege banen en vormt een duo met wie alleen komt."],
+        ["Hoe win je een driebeenrace?", "Door in de maat te blijven: jullie bewegen eerst samen de vastgebonden benen en dan samen de buitenste, op een vaste telling. Korte, gelijke passen winnen van lange, gehaaste, en praten („vast, buiten”) houdt jullie bij elkaar."],
+        ["Is het gratis?", "Ja. Het is gratis in de browser op telefoon en computer, zonder download en zonder account."],
+        ["Kan ik online met vrienden spelen?", "Ja. Kies Online en nodig vrienden uit met een link of code, of gebruik snel spelen. Ieder bestuurt één been van een duo op een eigen apparaat."],
+      ],
+    },
+    fireflychoir: {
+      intro:
+        "Firefly Choir is een gratis ritme-io-game voor 16 spelers, gewoon in je browser. Je leidt een koor van vuurvliegjes door een ommuurde tuin om middernacht, en de hele tuin houdt één maat. Knipper op de maat en je koor zingt: een ring van licht verspreidt zich en alle wilde vuurvliegjes erin sluiten zich bij je aan. Blijf op de maat knipperen voor een reeks, want hoe langer die is, hoe sterker je lied, en een sterker lied vlak bij een ander koor neemt een paar van zijn vuurvliegjes over. Knipper je naast de maat, dan breekt je reeks en verlies je een tel: timing wint, niet snelheid. Speel en je komt in een tuin die al bezig is, of open een feestkamer en nodig vrienden uit. Geen tijdslimiet, geen download, geen account nodig.",
+      howTo: [
+        "Stuur je voorste vuurvliegje met de muis, de pijltjestoetsen of WASD. Op je telefoon sleep je ergens in de tuin en je koor draait die kant op.",
+        "Luister naar de maat of kijk naar de gestippelde ring om je koor: die sluit zich bij elke tel om je heen, en de stippen onderaan tellen de tellen van elke frase.",
+        "Knipper op de maat met de spatiebalk, een klik of de ronde Knipper-knop op je telefoon. Je koor zingt en alle wilde vuurvliegjes in de lichtring komen erbij.",
+        "Knipper tel na tel voor een reeks. Elke knipper op de maat speelt een hogere noot, je ring reikt verder en je lied wordt sterker.",
+        "Zing bij een ander koor met een sterker lied en een paar van zijn vuurvliegjes stappen over. Een knipper naast de maat breekt je reeks en maakt je één tel stil, en een koor dat stopt met zingen valt langzaam uit elkaar.",
+        "Word je overstemd terwijl je koor bijna leeg is, dan valt het uiteen en zie je je overzicht: je grootste koor, hoeveel tuin je verlichtte, je beste reeks en je tijd.",
+      ],
+      tips: [
+        "Tel mee: een, twee, drie, vier. Rustig knipperen op elke tel is veel meer waard dan snel tikken, dat maakt je alleen stil.",
+        "Ga alleen op een ander koor af als jouw reeks langer is dan die van hen. Kijk voordat je dichterbij komt.",
+        "Hele grote koren vliegen langzamer en zijn makkelijk in te halen. Een klein koor met een lange reeks kan een reus vuurvliegjes afpakken.",
+        "Blijf knipperen, ook als er niets in de buurt is. Je reeks blijft klaar voor het volgende gevecht en je koor valt niet uit elkaar.",
+        "Zet het geluid aan: de maat tikt zachtjes en de noten die je zingt klimmen mee met je reeks, zo hoor je of je op de maat zit.",
+      ],
+      faq: [
+        ["Wat is Firefly Choir?", "Firefly Choir is een io-game in de browser die je op de maat speelt. Iedereen leidt een koor van vuurvliegjes, en op de maat knipperen is hoe je er meer verzamelt en ze van andere koren afpakt."],
+        ["Helpt snel tikken?", "Nee. Een knipper naast de maat breekt je reeks en maakt je stil tot de volgende tel voorbij is, dus gelijkmatige timing wint altijd."],
+        ["Hoeveel mensen spelen in één tuin?", "Zestien koren. Mensen komen erbij wanneer ze willen en Hops leidt elk vrij koor, dus de tuin is altijd vol."],
+        ["Hoe speel ik met vrienden?", "Kies Feestkamer, nodig vrienden uit met de link of code en kies hoeveel plekken voor mensen zijn. Iedereen leidt een eigen koor."],
+        ["Is Firefly Choir gratis?", "Ja. Het is gratis in de browser op telefoon, tablet en computer, zonder download en zonder account. Log in om je grootste koor op het scorebord te zetten."],
+      ],
+    },
+    kitefight: {
+      intro:
+        "Kite Fight is een gratis io-game met vliegergevechten voor 16 spelers in teams van twee, gewoon in je browser. Je vlieger vliegt boven een gouden wolkenzee en trekt zijn touw achter zich aan. Pak klosjes om dat touw langer te maken en snijd dan andere vliegers los door over hun touw te vliegen. Het gouden stuk van elk touw, vlak bij de vlieger, is de nek: kruis je die, dan vliegt die vlieger voorgoed weg. Kruis je een touw verder naar achteren, dan valt alleen het oude eind eraf, als klosjes die iedereen kan pakken. Speel nu en je komt meteen in een lucht waar al gevlogen wordt, of open een feestkamer en nodig vrienden uit. Geen tijdslimiet, geen download, geen account nodig.",
+      howTo: [
+        "Stuur met de muis, de pijltjestoetsen of WASD. Op je telefoon sleep je ergens over de lucht en je vlieger draait die kant op.",
+        "Je vlieger staat nooit stil. Overal waar hij vliegt laat hij zijn touw achter, en het touw is zo lang als het getal bovenaan het scherm.",
+        "Vlieg over de klosjes op de wolken om ze te pakken: elk klosje geeft een meter touw. Gouden klosjes komen van doorgesneden touwen en verdwijnen na een halve minuut.",
+        "Vlieg over het touw van een andere vlieger om het door te snijden. Bij de glinsterende gouden nek vlak bij de vlieger vliegt hij weg; verder naar achteren snijd je het oude eind eraf en valt het als klosjes.",
+        "Houd Trekken ingedrukt (spatie, de linkermuisknop of de ronde knop op je telefoon) om sneller te vliegen. Trekken kost touw, dus bewaar het om te ontsnappen en aan te vallen.",
+        "Het touw van je maatje is altijd veilig voor jou, en het jouwe voor hem. Wordt je nek doorgesneden, dan zie je je eindkaart: je langste touw, losgesneden vliegers, je tijd in de lucht en je beste plek.",
+      ],
+      tips: [
+        "Let op waar andere vliegers heen gaan, niet alleen waar ze zijn. Draait er een naar je gouden nek, draai dan scherp weg of trek.",
+        "Een lang touw levert veel op, maar is ook een lang doelwit. Houd het opgerold in de buurt van je maatje.",
+        "Snijd de oude einden van anderen eraf als ze dichtbij zijn: de klosjes vallen recht voor je neer.",
+        "Val een nek van opzij aan, niet van voren, zodat je eigen nek achter je blijft.",
+        "Gebruik Trekken in korte stoten. Twee seconden op het goede moment zijn beter dan tien seconden verspild touw.",
+      ],
+      faq: [
+        ["Wat is Kite Fight?", "Kite Fight is een io-game in je browser, gebaseerd op het oude vliegervechten, waarbij iedereen elkaars touw probeert door te snijden. Hier is het touw van elke vlieger de weg die hij gevlogen heeft, en als je het met je vlieger kruist, is het door."],
+        ["Wat is het gouden stuk van het touw?", "Dat is de nek: de laatste 15 meter touw vlak bij elke vlieger. Kruis de nek van een ander en zijn vlieger vliegt weg; houd die van jou weg bij andere vliegers."],
+        ["Met hoeveel mensen speel je in één lucht?", "Zestien vliegers in acht teams van twee. Mensen komen erbij wanneer ze willen en Hops vliegt elke lege plek, dus de lucht is altijd vol."],
+        ["Hoe speel ik met vrienden?", "Kies Feestkamer, nodig vrienden uit met de link of code en kies hoeveel plekken voor mensen zijn. Vrienden op plekken naast elkaar vliegen in hetzelfde team."],
+        ["Is Kite Fight gratis?", "Ja. Het is gratis in de browser op telefoon, tablet en computer, zonder download en zonder account. Log in om je langste touw op de ranglijst te zetten."],
+      ],
+    },
+    goosquad: {
+      intro:
+        "Goo Squad is een gratis io-game voor 16 spelers in teams van twee, gewoon in je browser. Elke blob is een glanzende druppel slijm op een groene snijmat: verlaat het gebied van je team, trek een lijn en kom terug om alles te veroveren wat die lijn insluit. Plet rivalen door hun lijnen te raken, red je partner als die geplet wordt en naai jullie rondjes aan elkaar voor enorme veroveringen. Als je speelt, kom je in een kamer die al bezig is, of je opent een feestkamer en nodigt vrienden uit. Geen timer, geen download, geen account nodig.",
+      howTo: [
+        "Stuur met de muis, de pijltjestoetsen of WASD. Op je telefoon sleep je ergens op de mat en je blob gaat die kant op.",
+        "Op het gebied van je team ben je veilig. Zodra je het verlaat, trekt je blob een slijmlijn achter zich aan.",
+        "Kom terug op je gebied: de lijn, en alles wat die van de rand van de mat afsluit, wordt slijm van je team. Het gestreepte vlak laat zien wat je nu zou veroveren.",
+        "Raak de lijn van een ander team om die blob te pletten. Raakt iemand jouw lijn, of kruis je je eigen lijn, dan word jij geplet.",
+        "Raakt de lijn van je partner de jouwe, dan veroveren jullie samen in één keer: een naad. Een geplette blob laat 5 seconden een spookje achter; je partner redt het door het aan te raken, een tegenstander laat het knappen. Redden kan maar één keer per 45 seconden.",
+        "Is je spookje weg, dan zie je je kaart: je grootste deel van de mat, hoeveel je er pletste en hoe lang je het volhield. Nog een keer zet je terug naast je partner.",
+      ],
+      tips: [
+        "Begin met korte rondjes die dicht bij elkaar vertrekken en terugkomen: veel kleine, veilige veroveringen tellen snel op.",
+        "Kijk wie er in de buurt van je lijn komt, niet alleen waar je heen gaat. Ga naar huis zodra een rivaal jouw kant op draait.",
+        "Plan rondjes samen: de een trekt de linkerkant, de ander de rechterkant, en in het midden maken jullie een naad.",
+        "Rivalen zijn het kwetsbaarst ver van hun gebied, met een lange lijn achter zich. Dan snijd je die door.",
+        "Blijf dicht genoeg bij je partner om te kunnen redden; een geredde blob houdt het gebied en krijgt 3 seconden een schild.",
+      ],
+      faq: [
+        ["Wat is een io-game?", "Een io-game is een snel multiplayerspel in de browser waarin veel spelers één kaart delen en je op elk moment kunt instappen. Goo Squad is een io-game over gebied: je groeit door rondjes te trekken en verliest als iemand je lijn doorsnijdt."],
+        ["Hoeveel mensen spelen in een kamer?", "Zestien: acht teams van twee. In een feestkamer nemen je vrienden plekken in en vult Hops elke lege plek, zodat de kamer altijd vol is."],
+        ["Hoe speel ik met vrienden?", "Kies Feestkamer, nodig vrienden uit met de link of code en kies hoeveel plekken voor mensen zijn. Vrienden op plekken naast elkaar spelen in hetzelfde team."],
+        ["Heeft het spel een timer?", "Nee. Zoals andere io-games gaat het maar door: je speelt tot je geplet wordt en stapt dan weer in."],
+        ["Is Goo Squad gratis?", "Ja. Het is gratis in de browser op telefoon, tablet en computer, zonder download en zonder account. Log in om je grootste gebied op het scorebord te zetten."],
+      ],
+    },
+    huddleup: {
+      intro:
+        "Huddle Up is een gratis online partyspel voor 2 tot 8 vrienden, gewoon in je browser. Iedereen speelt een rond vriendje van klei, en een level is pas klaar als jullie allemaal door de deur zijn. Zware kisten hebben meerdere vrienden nodig die tegelijk duwen, hoge randen haal je alleen via iemands hoofd, en platen houden hekken alleen open zolang er iemand op wacht. Speel met z'n vieren op één toetsenbord, met z'n tweeën op één liggende telefoon of met 2 tot 8 online, ieder op een eigen apparaat. Tien zelfgemaakte levels in de Zonsondergangheuvels, zonder download.",
+      howTo: [
+        "Loop naar links en rechts en spring. Op één toetsenbord gebruikt speler 1 A, D en W, speler 2 de pijltjes, speler 3 J, L en I en speler 4 F, H en T. Op een liggende telefoon heeft elke vriend knoppen aan zijn eigen kant.",
+        "Pak de sleutel en breng hem naar de deur. Is die open, dan moet iedereen naar binnen: het level is klaar als de laatste vriend erdoor is.",
+        "Een kist laat zien hoeveel vrienden hem tegelijk moeten duwen (nooit meer dan er meespelen). In een put wordt hij een brug, tegen een rand een opstapje.",
+        "Is een rand te hoog, dan blijft één vriend stilstaan en springt een ander op zijn hoofd en omhoog.",
+        "Platen houden hun hek open, of hun brug op zijn plek, alleen zolang er genoeg vrienden of een kist op staan. Stekels sturen wie ze raakt terug naar het begin.",
+      ],
+      tips: [
+        "Overleg voordat je gaat lopen: bijna elk level vraagt iemand die op een plaat wacht of de opstap voor de rest is.",
+        "Ga niet op een vriend staan die net wil springen: jouw gewicht blokkeert zijn sprong.",
+        "Drie sterren: iedereen binnen, niemand valt en jullie verslaan de tijd van het level.",
+      ],
+      faq: [
+        ["Met hoeveel kun je Huddle Up spelen?", "Met 2 tot 8. Tot vier op één toetsenbord, twee op één telefoon of 2 tot 8 online, ieder op een eigen apparaat."],
+        ["Hoe spelen we online?", "Kies Online en nodig vrienden uit met een link of code, of zoek met Snel spelen een groep. Ieder stuurt zijn eigen vriendje."],
+        ["Is Huddle Up gratis?", "Ja. Het is gratis in de browser op telefoon en computer, zonder download en zonder account."],
+        ["Wat als iemand halverwege weggaat?", "Het level gaat door met wie er nog is, en kisten en platen vragen om minder vrienden."],
+      ],
+    },
+    cindercove: {
+      intro:
+        "Cinder Cove is een gratis vuur-en-waterspel voor twee, gewoon in je browser. Wick is van vuur en Drip van water: Wick loopt door lava, Drip door de zee, en elk eiland kom je alleen over door elkaar te helpen. Speel op één toetsenbord (WASD en de pijltjes), op één dwars gehouden telefoon met ieder een eigen knoppenset, of online op twee apparaten, met de link van een vriend of via snel spelen. Tien handgemaakte levels op de Vuurtoreneilanden, zonder download.",
+      howTo: [
+        "Wick loopt met A en D en springt met W. Drip gebruikt de pijltjestoetsen. Op een dwars gehouden telefoon zitten Wicks knoppen links en die van Drip rechts.",
+        "Lava doet Wick niets en de zee doet Drip niets. Stapt iemand in de poel van de ander, dan gaan jullie allebei terug naar het begin. Paarse teer stuurt iedereen terug.",
+        "Wick pakt de oranje vonken, Drip de blauwe parels.",
+        "Ga op een plaat staan om het hek te openen of de lichtbrug aan te zetten. Vaak houdt de een de plaat vast terwijl de ander erdoor gaat.",
+        "Staat Wick op een stoomgat, dan stijgt er stoom op die Drip omhoog draagt. Je bent klaar als ieder in de eigen deur staat: de zondeur voor Wick, de golvendeur voor Drip.",
+      ],
+      tips: [
+        "Overleg: bijna elk level vraagt dat de een op een plaat of stoomgat wacht terwijl de ander loopt.",
+        "De poel van de ander is nooit breder dan één sprong: neem een aanloop.",
+        "Drie sterren: thuiskomen, alle vonken en parels pakken en de tijd van het level verslaan.",
+      ],
+      faq: [
+        ["Is Cinder Cove een vuur-en-waterspel?", "Ja. Het is een eigen coöpspel met vuur en water, gemaakt voor GameLake: de een is vuur, de ander water, en ieder kan alleen door de eigen poelen."],
+        ["Kunnen we op twee apparaten spelen?", "Ja. Kies Online en stuur je vriend de link, of gebruik snel spelen om met iemand nieuws te spelen. Ieder speelt het eigen figuurtje op het eigen apparaat."],
+        ["Kunnen twee mensen op één telefoon spelen?", "Ja. Houd de telefoon dwars: Wicks knoppen zitten links, die van Drip rechts."],
+        ["Lijkt Cinder Cove op Fireboy and Watergirl?", "Hou je van vuur-en-waterpuzzels zoals Fireboy and Watergirl, dan speelt Cinder Cove in dezelfde sfeer: twee vrienden, een van vuur en een van water, elk met eigen poelen, edelstenen en deur. Het is een eigen spel met eigen figuren en levels en hoort niet bij die reeks."],
       ],
     },
     heartstring: {
@@ -812,14 +1295,14 @@ const nl: GuideSet = {
         "Bekijk de zestien woorden en zoek vier woorden die iets gemeen hebben: een soort ding, een woord dat in een open plek past, of een verborgen patroon.",
         "Tik op de vier woorden en dan op Indienen. Een goede gok verandert ze in een gekleurde balk met de naam van de groep.",
         "Een foute gok kost je een van je vier lelieblaadjes. Had je er drie van de vier goed, dan laat Hops je weten dat je er één naast zit.",
-        "Groepen hebben vier niveaus, gekleurd limoengroen (het makkelijkst), blauwgroen, oranje en paars (woordspel). Makkelijke borden gebruiken de eerste twee; Gemiddeld heeft van elk één; Moeilijk leunt op de lastigste.",
+        "Groepen hebben vier niveaus, gekleurd geel (het makkelijkst), groen, blauw en roze (woordspel). Makkelijke borden gebruiken de eerste twee; Gemiddeld heeft van elk één; Moeilijk leunt op de lastigste.",
         "Husselen schudt de woorden door elkaar, wat je vaak een gemiste link laat zien. Bij Leer het me noemt Hops de makkelijkste groep die nog over is en geeft hij je één van de woorden.",
       ],
       tips: [
         "Zoek eerst een woord dat maar in één groep kan, en bouw die groep eromheen.",
         "Pas op voor afleiders: lijken er vijf woorden bij één groep te passen, dan hoort er één ergens anders thuis.",
         "Zeg de woorden met een open plek ervoor of erachter, zoals ___VIS of VUUR___. Groepen met een open plek zijn eerst lastig te zien.",
-        "Zoek in lange woorden naar verborgen dieren, getallen of andere woorden. De paarse groep is meestal woordspel.",
+        "Zoek in lange woorden naar verborgen dieren, getallen of andere woorden. De roze groep is meestal woordspel.",
       ],
       faq: [
         ["Hoe speel je een spel waarbij je woorden moet verbinden?", "Zoek vier groepen van vier woorden die iets gemeen hebben. Kies vier woorden en dien ze in; je mag vier fouten maken voordat de ronde eindigt."],
@@ -847,15 +1330,17 @@ const nl: GuideSet = {
         ["Is er elke dag een nieuwe kruiswoordpuzzel?", "Ja. De dagelijkse kruiswoordpuzzel verandert om middernacht en is voor elke speler hetzelfde, met een eigen ranglijst."],
         ["Is de kruiswoordpuzzel gratis?", "Ja, helemaal gratis in je browser, zonder download of account."],
         ["In welke talen zijn de omschrijvingen?", "Engels, Spaans, Portugees, Turks, Frans en Duits. Elke versie heeft eigen woorden en omschrijvingen, geen vertalingen."],
+        ["Hoe begin je aan een kruiswoordpuzzel?", "Lees alle omschrijvingen één keer en vul eerst in wat je zeker weet, te beginnen met korte woorden. Elk antwoord geeft letters aan de woorden die het kruisen, dus de rest wordt makkelijker."],
+        ["Hoe word je beter in kruiswoordpuzzels?", "Speel elke dag een beetje: de puzzel van de dag duurt een paar minuten. Gebruik Controleer voor Onthul zodat je het antwoord zelf vindt, en ga van Makkelijk naar Moeilijk als Makkelijk snel gaat."],
       ],
     },
     bubbleshooter: {
       intro:
-        "Speel Bubble Shooter gratis online in je browser: richt de gloeiende kanonnier, laat je schoten van de muren afketsen en combineer drie bubbels van dezelfde kleur om ze te laten knappen. Speel eindeloos veel levels op een rustig middernachtbord, elk met een eigen doel en een beperkt aantal schoten: maak het bord leeg, bevrijd de gevangen babyschildpadjes, laat bubbels vallen of haal een score. Met speciale bubbels, verdiende boosters en tot drie sterren per level. Geen download, gemaakt voor je telefoon.",
+        "Speel Bubble Shooter gratis online in je browser: richt de gloeiende kanonnier, laat je schoten van de muren afketsen en combineer drie bubbels van dezelfde kleur om ze te laten knappen. Speel eindeloos veel levels op een rustig middernachtbord, elk met een eigen doel en een beperkt aantal schoten: maak het bord leeg, bevrijd de gevangen lantaarns, laat bubbels vallen of haal een score. Met speciale bubbels, verdiende boosters en tot drie sterren per level. Geen download, gemaakt voor je telefoon.",
       howTo: [
         "Sleep ergens boven de kanonnier om te richten en laat los om te schieten. Op een touchscreen kun je ook zijwaarts schuiven over de strook onderaan (waar de vakjes zitten) en daar loslaten, zodat je duim de richtlijn nooit bedekt. Op een computer richt je met de pijltjestoetsen en schiet je met de spatiebalk.",
         "Je bubbel blijft plakken waar hij een andere bubbel of het plafond raakt. Verbind er drie of meer van dezelfde kleur en ze knappen. Bubbels die nergens meer aan vastzitten, vallen in de vijf scorevakjes onderaan, die 100, 250, 500, 250 en 100 punten waard zijn.",
-        "Bovenaan zie je per level het doel en hoeveel schoten je nog hebt: Maak het bord leeg, Bevrijd de gevangen babyschildpadjes (laat hun bubbels vallen), Laat een aantal bubbels vallen of Haal een score. Schoten die je overhoudt als je wint, leveren een bonus op.",
+        "Bovenaan zie je per level het doel en hoeveel schoten je nog hebt: Maak het bord leeg, Bevrijd de gevangen lantaarns (laat hun bubbels vallen), Laat een aantal bubbels vallen of Haal een score. Schoten die je overhoudt als je wint, leveren een bonus op.",
         "Tik op de kanonnier (of druk op S) om te wisselen met de volgende bubbel. Je krijgt alleen kleuren die nog op het bord staan.",
         "Gaandeweg doen er speciale bubbels mee: Bom, Regenboog, Ster, IJs en Geketend. Je boosters (Vuurbal, Bomschot, Regenboogschot en Lang richten) staan onder het bord: tik op een booster, of druk op 1 tot en met 4, om hem te laden.",
         "In latere levels zakt het plafond om de paar schoten een rij (bij Moeilijk al vanaf het allereerste level). Komt er een bubbel over de lijn onderaan, of zijn je schoten op voordat je het doel haalt? Probeer het level dan gewoon opnieuw.",
@@ -872,7 +1357,7 @@ const nl: GuideSet = {
       faq: [
         ["Hoe win je bij Bubble Shooter?", "Haal het doel van het level voordat je schoten op zijn en voordat een bubbel de lijn onderaan raakt. Het hele bord leegmaken is altijd winst, wat het doel ook is. Mik op bubbels die grote groepen omhooghouden: alles eronder valt in één keer."],
         ["Hoeveel levels zijn er?", "Er komt geen einde aan. Makkelijk, Gemiddeld en Moeilijk zijn elk een eigen reeks levels 1, 2, 3 enzovoort, en je voortgang en sterren worden voor elk apart bewaard. Elk level is opgebouwd uit een vorm (rijen, hart, ruit, boog, kolommen, zigzag, trechter, ringen of vleugels) en is voor alle spelers hetzelfde. Het wordt stap voor stap moeilijker en elk 10e level is een lastiger Bosslevel."],
-        ["Hoe bevrijd ik de schildpadjes?", "Babyschildpadjes zitten gevangen in bubbels die nooit bij een kleur horen. Om er een te bevrijden, moet je zijn bubbel laten vallen: laat de bubbels knappen of knip ze weg die hem aan het plafond vasthouden, dan valt hij los en zwemt hij weg. Kijk dus naar wat het schildpadje omhooghoudt, niet naar het schildpadje zelf."],
+        ["Hoe bevrijd ik de lantaarns?", "Lantaarns zitten gevangen in bubbels die nooit bij een kleur horen. Om er een te bevrijden, moet je zijn bubbel laten vallen: laat de bubbels knappen of knip ze weg die hem aan het plafond vasthouden, dan valt hij los en zweeft hij weg. Kijk dus naar wat de lantaarn omhooghoudt, niet naar de lantaarn zelf."],
         ["Wat doen de speciale bubbels?", "Bom laat twee ringen bubbels eromheen ontploffen als je schot hem raakt of er iets naast knapt. Regenboog sluit aan bij elke kleurgroep. Ster laat alle bubbels knappen in de kleur waarmee je hem raakt. IJs doet niet mee totdat een bubbel ernaast knapt en hem ontdooit. Geketend blijft hangen, zelfs als alles eromheen losgeknipt is, totdat een bubbel ernaast knapt."],
         ["Hoe krijg ik boosters?", "Je begint met een paar en verdient er meer door te spelen, nooit door te betalen: haal voor het eerst 3 sterren in een level, speel elk 5e level uit en win de Dagelijkse. Vuurbal brandt dwars door elke bubbel op zijn pad en kaatst van de muren; Bomschot laat de plek waar hij landt ontploffen; Regenboogschot laat elke kleurgroep knappen die hij raakt; Lang richten laat 4 schoten lang de volledige richtlijn zien en waar de bubbel landt."],
         ["Hoe werken de sterren?", "Een level winnen levert één ster op. De sterrenbalk bovenaan toont de scores voor de tweede en derde ster. Grote vallers, het middelste vakje, combo's en overgebleven schoten (elk levert een bonus op) zorgen voor drie sterren."],
@@ -911,7 +1396,7 @@ const nl: GuideSet = {
       intro:
         "Speel Rivier oversteken gratis online: roei vossen en kippen in een klein bootje over de rivier zonder dat iemand wordt opgegeten. Een rustige logicapuzzel met zeven levels, van de boer en de vos tot zes paar, met sterren voor zo min mogelijk overtochten, een Dagelijkse rivier en een Leer het me-knop die de volgende overtocht laat zien. Zonder download en gemaakt voor je telefoon.",
       howTo: [
-        "Iedereen begint aan de startoever links. Tik op een dier om het in de boot te zetten, of tik er in de boot nog eens op om het eruit te halen.",
+        "Iedereen begint aan de startoever (links op een computer, onderaan op een telefoon). Tik op een dier om het in de boot te zetten, of tik er in de boot nog eens op om het eruit te halen.",
         "Tik op “Steek over”. De boot vaart naar de andere oever en de dieren stappen uit.",
         "Laat aan geen enkele oever meer vossen dan kippen achter, anders worden de kippen opgegeten. Hops waarschuwt je en de overtocht telt niet mee.",
         "In de boot passen maar een paar dieren (er staat hoeveel) en hij kan niet varen zonder iemand aan boord. In het eerste level roeit de boer, dus de boot mag leeg varen en de vos mag nooit alleen zijn met de kip, of de kip met het graan.",
@@ -934,10 +1419,10 @@ const nl: GuideSet = {
     },
     snake: {
       intro:
-        "Snake is het klassieke slangenspel, gratis online te spelen in je browser, op een geschilderd meer. Stuur de slang, eet appels, bessen en gouden lotusbloemen en word zo lang mogelijk zonder in je eigen staart te bijten.",
+        "Snake is het klassieke slangenspel, gratis online te spelen in je browser, op een zacht tuingazon. Stuur de slang, eet appels, bessen en gouden peren en word zo lang mogelijk zonder in je eigen staart te bijten.",
       howTo: [
         "Veeg over het speelveld, gebruik de pijltjestoetsen of WASD, of tik op de pijltjes op het scherm om te draaien.",
-        "Appels en bessen leveren 10 punten op en maken je één stukje langer. Een gouden lotus is 50 punten waard en laat je met drie groeien.",
+        "Appels en bessen leveren 10 punten op en maken je één stukje langer. Een gouden peer is 50 punten waard en laat je met drie groeien.",
         "Eet snel achter elkaar om een combo-multiplier tot ×5 op te bouwen.",
         "Bij Makkelijk en Gemiddeld kom je aan de andere kant van het veld weer binnen. Bij Moeilijk zijn de randen muren en gaat de slang het snelst.",
         "Het spel is afgelopen als de slang in zichzelf bijt (of bij Moeilijk tegen een muur botst). Haal lengte 10 en het telt als winst.",
@@ -945,19 +1430,21 @@ const nl: GuideSet = {
       tips: [
         "Blijf aan de buitenkant van het veld zolang je lang bent en laat het midden vrij.",
         "Plan je bocht vóór het eten, niet erbij; een scherpe bocht op hoge snelheid is waar de meeste rondes op eindigen.",
-        "Gouden lotusbloemen blijven niet lang staan. Ga ervoor als de weg vrij is, niet door een smalle opening.",
+        "Gouden peren blijven niet lang staan. Ga ervoor als de weg vrij is, niet door een smalle opening.",
       ],
       faq: [
         ["Kan ik Snake op mijn telefoon spelen?", "Ja. Veeg ergens over het speelveld om te draaien, of gebruik de pijltjes op het scherm."],
         ["Is Snake gratis?", "Ja. Je speelt gratis in je browser, zonder iets te downloaden. Je record wordt per snelheid bewaard."],
         ["Wat is het verschil tussen de snelheden?", "Makkelijk is langzaam met randen waar je doorheen kunt, Gemiddeld is sneller, en Moeilijk is het snelst met vaste muren en meer punten."],
+        ["Hoe win je bij Snake?", "Snake heeft geen laatste level: je speelt voor de hoogste score, en een lengte van 10 telt als winst. Wil je ver komen, blijf dan langs de randen als je lang bent en draai vóór het eten, niet erop."],
+        ["Hoe werkt de combo?", "Eet je het volgende hapje kort na het vorige, dan stijgt de vermenigvuldiger tot ×5. Wacht je te lang, dan valt hij terug naar ×1."],
       ],
     },
     tictactoe: {
       intro:
         "Boter, kaas en eieren is gratis online te spelen in je browser, op een zacht kleibord: speel tegen Hops de schildpad op drie niveaus, of geef de telefoon door en speel tegen een vriend op hetzelfde scherm. Je kunt ook online boter, kaas en eieren spelen met een vriend: stuur een link en je vriend doet mee vanaf elke telefoon of computer.",
       howTo: [
-        "Jij bent de koraalrode X en Hops speelt de blauwgroene O. Om en om zet je één teken in een leeg vakje.",
+        "Jij bent de witte krijt-X en Hops speelt de gele krijt-O. Om en om zet je één teken in een leeg vakje.",
         "Zet drie van je tekens op een rij (horizontaal, verticaal of diagonaal) om te winnen.",
         "Zijn alle negen vakjes gevuld zonder rij van drie, dan is het gelijkspel.",
         "Kies Makkelijk, Gemiddeld of Moeilijk tegen Hops, of 2 spelers om tegen een vriend te spelen op één apparaat.",
@@ -975,6 +1462,70 @@ const nl: GuideSet = {
         ["Is boter, kaas en eieren gratis?", "Ja, het is gratis in je browser, zonder download."],
         ["Kan ik online boter, kaas en eieren spelen met een vriend?", "Ja. Kies Online, dan Speel tegen een vriend, en stuur de link per bericht of chat. Je vriend tikt erop en het spel start op zijn of haar telefoon of computer. Met Snel spelen krijg je juist een willekeurige tegenstander, en je winst tegen echte spelers komt op de online ranglijst."],
         ["Heb ik een account nodig om online te spelen?", "Nee. Het is gratis en je hoeft je nergens voor aan te melden: GameLake geeft elke speler automatisch een gastnaam. Er is geen open chat, alleen een paar vriendelijke emoji-reacties. Later kun je een account maken om je voortgang op een ander apparaat te bewaren."],
+      ],
+    },
+    karuta: {
+      intro:
+        "Speel gratis Hyakunin Isshu-karuta: het Japanse kaartspel rond een verzameling van 100 klassieke gedichten. De voorlezer leest een gedicht en jij probeert vóór Hops de kaart met de tweede helft aan te tikken. Met romaji aan kun je spelen zonder Japans te lezen.",
+      howTo: [
+        "Elke kant legt zijn kaarten neer (8, 12 of 15, afhankelijk van het niveau). Een kaart toont alleen de tweede helft van een gedicht, in kana.",
+        "De voorlezer leest een gedicht: eerst de eerste, dan de tweede helft. Sommige gedichten horen bij kaarten die niet op tafel liggen: dode kaarten.",
+        "Tik de juiste kaart aan vóór Hops. Ligt hij aan jouw kant, dan gaat hij van tafel; pak je hem van de kant van Hops, dan stuur je hem een van de jouwe.",
+        "Een verkeerde kaart aantikken, of welke kaart dan ook bij een dode kaart, is een fout: Hops stuurt je een kaart en dat gedicht kun je niet meer pakken.",
+        "Wie als eerste zijn kant leeg heeft, wint.",
+      ],
+      tips: [
+        "Elk gedicht ligt vast na de eerste klanken, de beslissende lettergrepen (kimariji). Zet de optie aan om ze te leren.",
+        "Zeven gedichten liggen al vast na de eerste klank: mu, su, me, fu, sa, ho, se. Leer die eerst.",
+        "Op Makkelijk kun je op de tweede helft wachten; op Moeilijk pakt Hops vlak na de beslissende lettergrepen.",
+      ],
+      faq: [
+        ["Wat is de Hyakunin Isshu?", "Een verzameling van 100 gedichten van 100 dichters uit de 13e eeuw. Het kaartspel karuta is in Japan geliefd, vooral rond Nieuwjaar."],
+        ["Moet ik Japans kunnen lezen?", "Nee. Zet romaji aan en de voorlezer en de kaarten tonen de gedichten in Latijnse letters."],
+        ["Wat zijn dode kaarten?", "Gedichten waarvan de kaart niet op tafel ligt. Ze worden ook voorgelezen: raak niets aan tot er een komt die je ziet."],
+      ],
+    },
+    daifugo: {
+      intro:
+        "Speel gratis Presidenten, het kaartspel dat in Japan Daifugō (大富豪) heet. Ben je kaarten eerder kwijt dan de anderen door elke zet te overtroeven, veeg de tafel schoon met een 8 en draai de volgorde om met een revolutie. Speel tegen drie tegenstanders op Makkelijk, Gemiddeld of Moeilijk, over 3 of 5 potjes.",
+      howTo: [
+        "53 kaarten worden verdeeld over vier spelers: de 52 en een joker. Wie ruiten 3 heeft, begint het eerste potje.",
+        "Je komt uit met een losse kaart, een groep van dezelfde waarde (2 tot 4) of een reeks van 3 of meer in één kleur. De volgenden moeten dezelfde vorm hoger leggen of passen.",
+        "3 is de laagste kaart en 2 de hoogste; de joker telt als elke kaart. Passen alle anderen, dan wordt de tafel leeg en komt wie het laatst speelde weer uit.",
+        "Elke zet met een 8 veegt de tafel meteen schoon. Vier gelijke starten een revolutie: tot de volgende winnen lage kaarten van hoge.",
+        "Wie het eerst klaar is, wordt President, dan Vicepresident, Arme en Bedelaar. In het volgende potje geeft de Bedelaar zijn 2 beste kaarten aan de President en krijgt er 2 terug; de Arme en de Vicepresident ruilen er 1.",
+      ],
+      tips: [
+        "Speel losse lage kaarten vroeg weg, zolang de anderen nog laag spelen.",
+        "Houd een 2 of de joker achter de hand om de tafel terug te pakken.",
+        "Tel de gespeelde jokers en tweeën: zijn ze op, dan heersen je azen.",
+      ],
+      faq: [
+        ["Is Presidenten hetzelfde als Daifugō?", "Ja. Daifugō (大富豪) is de Japanse naam; elders heet het President."],
+        ["Wat doet een 8?", "Elke zet met een 8 maakt de ronde meteen af en jij komt weer uit."],
+        ["Wat is een revolutie?", "Vier gelijke kaarten draaien de volgorde om: 3 wordt de sterkste en 2 de zwakste, tot de volgende revolutie."],
+      ],
+    },
+    koikoi: {
+      intro:
+        "Speel gratis Koi-Koi, de klassieker voor twee met hanafuda (Japanse bloemenkaarten). Combineer kaarten van dezelfde maand, verzamel combinaties die yaku heten en kies bij elke nieuwe: stoppen en scoren, of koi-koi roepen en doorspelen voor meer. Speel tegen Hops op Makkelijk, Gemiddeld of Moeilijk over 3, 6 of 12 maanden.",
+      howTo: [
+        "De 48 kaarten tonen bloemen van 12 maanden, vier kaarten per maand. Iedereen krijgt 8 kaarten en er liggen er 8 open op tafel.",
+        "Speel in je beurt een kaart. Ligt dezelfde bloem (maand) op tafel, dan pak je ze allebei; passen er twee, dan kies je er één; passen er drie, dan pak je alle vier. Anders blijft je kaart op tafel liggen.",
+        "Daarna wordt de bovenste kaart van de stapel omgedraaid en doet hetzelfde.",
+        "Gepakte kaarten vormen combinaties (yaku): Drie lichten, Klaver-hert-vlinders, de rode gedichtlinten, de blauwe linten, 5 dieren, 5 linten, 10 gewone en meer.",
+        "Bij een nieuwe combinatie kies je: Stoppen en nu scoren, of Koi-koi en doorspelen. Scoort Hops na jouw koi-koi eerst, dan krijg je niets. Vanaf 7 punten telt het dubbel.",
+      ],
+      tips: [
+        "Lichten en de sakekom zijn het meest waard: pak ze als het kan.",
+        "Let op de kaarten van Hops: mist Hops één kaart voor een combinatie, pak die dan of leg hem niet op tafel.",
+        "Roep vroeg koi-koi met een kleine score; stop als Hops bijna een combinatie heeft of je hand bijna leeg is.",
+      ],
+      faq: [
+        ["Hoe speel je Koi-Koi?", "Speel een kaart om een tafelkaart van dezelfde maand te pakken, draai dan de stapel om en doe hetzelfde. Verzamel yaku en stop of roep koi-koi als je er een maakt."],
+        ["Wat betekent koi-koi?", "Zoiets als „kom op”: je speelt door om meer te scoren. Scoort de ander eerst, dan krijg je die maand niets."],
+        ["Welke yaku zijn het best?", "Vijf lichten (10 punten), Vier lichten (8), Vier lichten in de regen (7), dan Drie lichten, Klaver-hert-vlinders en de linten (elk 5)."],
+        ["Speel je om geld?", "Nee. Hier speel je Koi-Koi alleen om punten tegen Hops. Er wordt niets ingezet of gekocht."],
       ],
     },
     gomoku: {
@@ -1007,7 +1558,7 @@ const nl: GuideSet = {
         "Vier op een rij is gratis online te spelen in je browser, tegen Hops de schildpad of een vriend. Laat je schijven vallen, blokkeer je tegenstander en zet als eerste vier op een rij. Het is het klassieke spel dat veel mensen kennen als Connect 4. Je kunt ook online vier op een rij spelen met een vriend: stuur een link en je vriend doet mee vanaf elke telefoon of computer.",
       howTo: [
         "Tik op een kolom om een schijf te laten vallen. Die zakt naar de onderste lege plek.",
-        "Jij speelt met de groene schijven en Hops met oranje. Om en om zet je één schijf.",
+        "Jij speelt met de rode schijven en Hops met gele. Om en om zet je één schijf.",
         "Zet vier van je schijven op een rij, horizontaal, verticaal of diagonaal, om te winnen.",
         "Is het bord vol zonder vier op een rij, dan is het gelijkspel. Kies Makkelijk, Gemiddeld of Moeilijk, of 2 spelers op één apparaat.",
       ],
@@ -1140,16 +1691,16 @@ const nl: GuideSet = {
     },
     ludo: {
       intro:
-        "Speel gratis Ludo online in je browser tegen Hops de schildpad en zijn vijvervrienden, of geef de telefoon door met 2 tot 4 spelers. Gooi de dobbelsteen, laat je vier pionnen over het meer vol waterlelies springen en breng ze als eerste thuis, net als bij Mens erger je niet. Je kunt ook online Ludo spelen met vrienden, met 2 tot 4 spelers: stuur een link en ze doen mee vanaf elke telefoon of computer.",
+        "Speel gratis Ludo online in je browser tegen Hops de schildpad en zijn vrienden, of geef de telefoon door met 2 tot 4 spelers. Gooi de dobbelsteen, laat je vier pionnen over het bord laten lopen en breng ze als eerste thuis, net als bij Mens erger je niet. Je kunt ook online Ludo spelen met vrienden, met 2 tot 4 spelers: stuur een link en ze doen mee vanaf elke telefoon of computer.",
       howTo: [
         "Kies Makkelijk, Gemiddeld of Moeilijk om tegen 1 tot 3 bots te spelen, of Vrienden om met 2 tot 4 mensen op één apparaat te spelen. Kies het aantal spelers en tik op Start.",
-        "Tik op de dobbelsteen om te gooien. Je hebt een 6 nodig om een pion uit je vijver op je startvak te zetten.",
+        "Tik op de dobbelsteen om te gooien. Je hebt een 6 nodig om een pion uit je basis op je startvak te zetten.",
         "Tik op een oplichtende pion om hem vooruit te zetten met het aantal ogen dat je gooide. Is er maar één zet mogelijk, dan gaat die vanzelf.",
-        "Met een 6 mag je nog een keer gooien, maar na drie keer 6 achter elkaar verlies je je beurt. Kom je op de pion van een tegenstander terecht, dan gaat die terug naar zijn vijver. Sterren en startvakken zijn veilig.",
-        "Ga één keer rond het meer en loop daarna de gekleurde thuisbaan op. Je moet precies het juiste aantal gooien om thuis te komen. Wie als eerste alle vier de pionnen thuis heeft, wint.",
+        "Met een 6 mag je nog een keer gooien, maar na drie keer 6 achter elkaar verlies je je beurt. Kom je op de pion van een tegenstander terecht, dan gaat die terug naar zijn basis. Sterren en startvakken zijn veilig.",
+        "Ga één keer rond het bord en loop daarna de gekleurde thuisbaan op. Je moet precies het juiste aantal gooien om thuis te komen. Wie als eerste alle vier de pionnen thuis heeft, wint.",
       ],
       tips: [
-        "Gebruik een 6 om vroeg een nieuwe pion binnen te halen: meer pionnen op het meer betekent meer keuzes bij elke worp.",
+        "Gebruik een 6 om vroeg een nieuwe pion binnen te halen: meer pionnen op het bord betekent meer keuzes bij elke worp.",
         "Blijf niet één tot zes vakken voor een tegenstander staan, want precies daar kan hij je slaan. Sterren en startvakken zijn veilige plekken.",
         "Een pion slaan die al een flink stuk heeft afgelegd, doet je tegenstander het meeste pijn.",
         "Zodra een pion op je thuisbaan staat, kan niemand hem meer aanraken. Haast je dus met pionnen die in gevaar zijn en laat veilige pionnen even wachten.",
@@ -1201,9 +1752,9 @@ const nl: GuideSet = {
     },
     spacerocks: {
       intro:
-        "Space Rocks is een gratis asteroidenspel in je browser: vlieg met het kleine lelieblad-ruimteschip van Hops door een sterrenhemel boven het meer en schiet de ruimtestenen kapot voordat ze je raken. Grote stenen breken in middelgrote, middelgrote in kleine, en vliegende schotels duiken op om terug te schieten. Speel op je telefoon of computer, ga de dagelijkse wave aan of race online tegen een vriend.",
+        "Space Rocks is een gratis asteroidenspel in je browser: vlieg met een neonlichtgevend ruimteschip door een sterrenhemel in de diepe ruimte en schiet de ruimtestenen kapot voordat ze je raken. Grote stenen breken in middelgrote, middelgrote in kleine, en vliegende schotels duiken op om terug te schieten. Speel op je telefoon of computer, ga de dagelijkse wave aan of race online tegen een vriend.",
       howTo: [
-        "Draai met de pijltjes links en rechts (of A en D), vlieg met het pijltje omhoog (of W) en schiet met de spatiebalk. Op een telefoon kies je Aim (tik op de lucht waar je wilt schieten en Hops draait en schiet zelf) of Pad (knoppen voor draaien en vliegen links, Vuur rechts).",
+        "Draai met de pijltjes links en rechts (of A en D), vlieg met het pijltje omhoog (of W) en schiet met de spatiebalk. Op een telefoon kies je Aim (tik op de lucht waar je wilt schieten en je schip draait en schiet zelf) of Pad (knoppen voor draaien en vliegen links, Vuur rechts).",
         "Je schip blijft doordrijven als je Vlieg loslaat, net zoals in de ruimte. Draai om en vlieg de andere kant op om af te remmen.",
         "Alles loopt door aan de randen: vlieg je links het scherm uit, dan kom je rechts weer binnen. Stenen en schoten doen hetzelfde.",
         "Grote stenen leveren 20 punten op en splitsen in tweeën, middelgrote 50, kleine 100. Een grote schotel is 200 punten waard en een kleine 1.000.",
@@ -1251,7 +1802,7 @@ const nl: GuideSet = {
         ["Wat doen de ?-blokken?", "Rol erdoorheen om een item te winnen. In je tas passen er drie: een Ghost ball (gaat één putt lang dwars door bumpers, windmolens en bewegende dingen), een Magnet cup (het gat trekt de bal van verder weg naar binnen), een Sticky ball (blijft sneller liggen) en een Mulligan (je laatste putt overdoen)."],
         ["Kan ik minigolf met vrienden spelen?", "Ja. Kies Online en deel de link: maximaal 8 spelers putten tegelijk op dezelfde hole, op elke baan, met een timer per hole, en Hops vult lege plekken op. De ballen duwen elkaar weg en uit ?-blokken komen ook sabotage-items: Freeze, Gust, Fog, Swap, Mud en Tiny Cup. Party tegen Hops is hetzelfde spel offline tegen drie Hops-spelers."],
         ["Wat is het verschil tussen Makkelijk, Gemiddeld en Moeilijk?", "Op alle drie speel je alle 9 holes. Makkelijk toont stippen waar je bal heen rolt, inclusief kaatsen, en de gaten trekken de bal van verder weg naar binnen. Gemiddeld heeft alleen de richtingspijl (groen zacht, geel gemiddeld, rood vol). Moeilijk heeft een gewone witte pijl en snellere windmolens en bewegende obstakels, en de bal wordt na 6 slagen opgepakt in plaats van na 8."],
-        ["Zijn er nog andere minigolfbanen?", "Ja, vier banen van 9 holes, die je wisselt met de knop Banen onder het spel: Hedgerow Park, tuingazons met heggenlabyrinten, grasmaaiers, sproeiers, windmolens en bloembedden; Neon City, doolhoven boven een stad bij nacht met draaiende balken, schuivende laserbalken, speedpads, afdalingen en trage paarse smurrie; Canyon Mesas, puzzelholes die trapsgewijs langs rode rotsplateaus naar beneden gaan, met afdalingen, springschansen, kuilen, plankenbruggen, spinners, mijnkarretjes en rollende rotsblokken; en Frost Peak, heuvelachtige winterholes op en neer over besneeuwde hellingen met rollende sneeuwballen, wandelende sneeuwpoppen, bumpers, ijsbanen en sneeuwhopen. Elke baan houdt zijn eigen ronde en records bij, en bij online tafels kun je elke baan kiezen. De dagelijkse ronde speel je op Hedgerow Park."],
+        ["Zijn er nog andere minigolfbanen?", "Ja, vier banen van 9 holes, die je kiest op de baankaart die voor een ronde opent (en via de knop Menu): Hedgerow Park, tuingazons met heggenlabyrinten, grasmaaiers, sproeiers, windmolens en bloembedden; Neon City, doolhoven boven een stad bij nacht met draaiende balken, schuivende laserbalken, speedpads, afdalingen en trage paarse smurrie; Canyon Mesas, puzzelholes die trapsgewijs langs rode rotsplateaus naar beneden gaan, met afdalingen, springschansen, kuilen, plankenbruggen, spinners, mijnkarretjes en rollende rotsblokken; en Frost Peak, heuvelachtige winterholes op en neer over besneeuwde hellingen met rollende sneeuwballen, wandelende sneeuwpoppen, bumpers, ijsbanen en sneeuwhopen. Elke baan houdt zijn eigen ronde en records bij, en bij online tafels kun je elke baan kiezen. De dagelijkse ronde speel je op Hedgerow Park."],
         ["Hoe werken de sprongen en kloven op Canyon Mesas?", "Een springschans laat een snelle bal over een afgrond of muur vliegen; een langzame bal rolt er gewoon overheen. Kloven hebben geen rand: een bal die erin rolt of landt valt naar beneden, kost een slag en gaat terug naar waar je putte, net als bij water. Steek over via de touwbruggen, of waag de sprong."],
         ["Kan ik rondkijken op de grote holes?", "Ja. Sleep over de baan om de camera te draaien, knijp of scroll om uit te zoomen over de hele hole en schuif met twee vingers (of sleep met de rechtermuisknop of Shift) om over de baan te bewegen. Met de knop ⟲ zet je de camera terug op je bal."],
         ["Is er een dagelijkse minigolfbaan?", "Ja. De dagelijkse ronde bestaat uit zes holes van Hedgerow Park, voor alle spelers die dag hetzelfde, zodat je scores met vrienden kunt vergelijken."],
@@ -1260,11 +1811,11 @@ const nl: GuideSet = {
     },
     brickbreaker: {
       intro:
-        "Speel Brick Breaker gratis online in je browser: schuif het chromen batje heen en weer, laat de gloeiende bal stuiteren en sloop alle stenen onder een neonzonsondergang. Eindeloze levels op Makkelijk, Gemiddeld en Moeilijk met elke 10e level een eindbaas, acht power-ups, TNT-kettingen, combo’s tot ×5, elke dag een nieuw dagelijks level en online scoreraces met vrienden. Zonder download en gemaakt voor je telefoon.",
+        "Speel Brick Breaker gratis online in je browser: schuif het houten dienblad heen en weer, laat de crèmekleurige bal stuiteren en sloop alle stenen in een knus hoekcafé. Eindeloze levels op Makkelijk, Gemiddeld en Moeilijk met elke 10e level een eindbaas, acht power-ups, TNT-kettingen, combo’s tot ×5, elke dag een nieuw dagelijks level en online scoreraces met vrienden. Zonder download en gemaakt voor je telefoon.",
       howTo: [
         "Sleep ergens op het scherm om het batje naar links en rechts te schuiven. Op een telefoon kun je ook met je duim over de strook onder het speelveld schuiven, zodat je de bal niet afdekt. Op een computer gebruik je de muis, de pijltjestoetsen of A en D.",
         "Tik, klik of druk op de spatiebalk om de bal te lanceren. Waar de bal het batje raakt, bepaalt de hoek: het midden stuurt hem recht omhoog, de uiteinden sturen hem schuin naar de zijkant.",
-        "Haal het doel van het level: ruim het veld leeg, bevrijd de schildpadden, verzamel de munten, versla de eindbaas of haal een bepaalde score. Gekleurde stenen breken in één klap, stalen in twee en kristallen in drie. Muren breken nooit, dus mik eromheen.",
+        "Haal het doel van het level: ruim het veld leeg, bevrijd de kittens, verzamel de munten, versla de eindbaas of haal een bepaalde score. Gekleurde stenen breken in één klap, stalen in twee en kristallen in drie. Muren breken nooit, dus mik eromheen.",
         "Vang de capsules die uit gebroken stenen vallen: Breed batje, Drie ballen, Trage bal, Plakbatje, Laser, Vuurbal, Schild en Magneet. Ontwijk de twee slechte: Krimp en Snelle bal.",
         "Valt de bal onderaan weg, dan verlies je een leven: je hebt er 5 per level op Makkelijk en 3 op Gemiddeld en Moeilijk. Haal een level om 1–3 sterren te verdienen en het volgende te openen. Druk op P of Esc om te pauzeren.",
       ],
@@ -1289,19 +1840,19 @@ const nl: GuideSet = {
     },
     pinball: {
       intro:
-        "Flipperkast is een gratis flipperspel in je browser, gemaakt voor telefoon en computer, met een maanverlicht meer als decor. Schiet de bal de Lighthouse-baan en de linkerorbit op, naar Reed Bay en de Whirlpool, vang drie ballen voor multiball, werk zes missies af en ga voor een hoge score. Je kiest uit drie moeilijkheidsniveaus, er is een dagelijkse tafel die voor iedereen hetzelfde is en een online scorerace van 3 minuten.",
+        "Flipperkast is een gratis flipperspel in je browser, gemaakt voor telefoon en computer, onder een sterrenhemel. Schiet de bal de telescoopbaan en de linkerorbit op, naar de Komeetbaai en de Sterrennevel, vang drie ballen voor multiball, werk zes missies af en ga voor een hoge score. Je kiest uit drie moeilijkheidsniveaus, er is een dagelijkse tafel die voor iedereen hetzelfde is en een online scorerace van 3 minuten.",
       howTo: [
         "Lanceer de bal met de plunger: sleep omlaag op de tafel en laat los (of houd Spatie ingedrukt en laat los). Hoe verder je trekt, hoe harder de bal gaat.",
         "Tik op de linker- of rechterhelft van de tafel om die flipper omhoog te brengen. Houd vast om hem omhoog te houden. Op een toetsenbord gebruik je ← en → (of Z en M).",
-        "Scoor door de bumpers, doelen, orbits en Reed Bay te raken. Rol door alle vier de L-A-K-E-banen bovenaan om je scoremultiplier te verhogen, tot ×5.",
-        "Schakel de drie drop targets uit om het slot van de Whirlpool te laten oplichten en schiet dan een bal in de Whirlpool om hem vast te zetten. Zet je er drie vast, dan start multiball: er komen twee ballen bij en de Whirlpool geeft een jackpot.",
+        "Scoor door de bumpers, doelen, orbits en de Komeetbaai te raken. Rol door alle vier de S-T-A-R-banen bovenaan om je scoremultiplier te verhogen, tot ×5.",
+        "Schakel de drie drop targets uit om het slot van de Sterrennevel te laten oplichten en schiet dan een bal in de Sterrennevel om hem vast te zetten. Zet je er drie vast, dan start multiball: er komen twee ballen bij en de Sterrennevel geeft een jackpot.",
         "Als de bal tussen de flippers door valt of via een outlane aan de zijkant verdwijnt, ben je hem kwijt. Je hebt 3 ballen (5 op Makkelijk). Het spel is afgelopen als de laatste bal weg is.",
       ],
       tips: [
-        "Nieuw met flipperen? Tik op Leer het me: Hops omcirkelt de volgende schot om voor te gaan, zet een limoengroene stip op de flipper en roept wanneer je moet flipperen. Spellen met coaching tellen als oefening en niet mee voor je records.",
+        "Nieuw met flipperen? Tik op Leer het me: Hops omcirkelt de volgende schot om voor te gaan, zet een gouden stip op de flipper en roept wanneer je moet flipperen. Spellen met coaching tellen als oefening en niet mee voor je records.",
         "Houd een flipper omhoog om de bal op te vangen en stil te leggen. Dan kun je rustig mikken in plaats van wild te slaan.",
         "Waar de bal op de flipper ligt, bepaalt het schot: dicht bij de basis gaat hij bijna recht omhoog, bij de punt gaat hij dwars over de tafel.",
-        "De zijbanen zijn gekruiste schoten: de linkerflipper voor de Lighthouse-baan, de rechterflipper voor de linkerorbit, telkens dicht bij de punt. Haal gewoon de gestippelde plaat onderaan: de scoop schiet de bal de baan op.",
+        "De zijbanen zijn gekruiste schoten: de linkerflipper voor de telescoopbaan, de rechterflipper voor de linkerorbit, telkens dicht bij de punt. Haal gewoon de gestippelde plaat onderaan: de scoop schiet de bal de baan op.",
         "Volg de missiebalk boven de tafel: elke missie wijst je de volgende schoten die het proberen waard zijn en geeft een flinke bonus als je klaar bent.",
         "Flipper niet uit gewoonte met beide flippers tegelijk: dan blijft er een gat in het midden en heb je minder controle over de bal.",
         "Lanceer met precies de juiste trek om door de knipperende baan bovenaan te rollen: dat is een skill shot van 5.000 punten.",
@@ -1311,7 +1862,7 @@ const nl: GuideSet = {
       faq: [
         ["Hoe speel je flipperkast?", "Lanceer de bal met de plunger en houd hem in het spel met de twee flippers onderaan. Elke bumper, elk doel en elke baan die de bal raakt levert punten op. Valt de bal langs de flippers, dan ben je hem kwijt. Is je laatste bal weg, dan is het spel afgelopen. Het doel is de hoogste score."],
         ["Hoe bedien ik de flippers op een telefoon?", "Tik en houd de linkerhelft van de tafel ingedrukt voor de linkerflipper en de rechterhelft voor de rechterflipper. Je kunt beide duimen tegelijk gebruiken. Om te lanceren sleep je ergens op de tafel omlaag en laat je los, of tik je gewoon op de schietbaan rechts."],
-        ["Wat is multiball?", "Schakel de drie drop targets in het midden uit om het slot van de Whirlpool te laten oplichten en schiet dan de bal in de Whirlpool om hem vast te zetten. Zet je drie ballen vast, dan worden er twee extra ballen gelanceerd. Zolang je meer dan één bal hebt, geeft de Whirlpool een jackpot van 7.500 punten (keer je multiplier). Een orbit of een schot in Reed Bay laat hem weer oplichten."],
+        ["Wat is multiball?", "Schakel de drie drop targets in het midden uit om het slot van de Sterrennevel te laten oplichten en schiet dan de bal in de Sterrennevel om hem vast te zetten. Zet je drie ballen vast, dan worden er twee extra ballen gelanceerd. Zolang je meer dan één bal hebt, geeft de Sterrennevel een jackpot van 7.500 punten (keer je multiplier). Een orbit of een schot in de Komeetbaai laat hem weer oplichten."],
         ["Wat is een skill shot?", "Terwijl de bal op de plunger ligt, knippert één baan bovenaan. Lanceer met precies de juiste trek, zodat de bal door die baan valt en je een bonus van 5.000 punten krijgt."],
         ["Heeft deze flipperkast een tilt?", "Nee. Je kunt hier niet tegen de tafel stoten en er is geen tilt, dus je raakt geen bal kwijt door te schudden. Op Makkelijk heb je ook een altijd actieve kickback en een langere ballenredding."],
         ["Is deze flipperkast gratis?", "Ja. Speel gratis in je browser op telefoon, tablet of computer, zonder download en zonder account. Je record wordt per level bewaard."],
@@ -1320,11 +1871,11 @@ const nl: GuideSet = {
     },
     whackamole: {
       intro:
-        "Mollen meppen is het klassieke tikspel waarin je mollen raakt, gratis te spelen in je browser. Het speelt zich af op een zonnige oever van het meer: de mollen steken hun kop uit hun modderhol en jij mept ze met een zachte speelgoedhamer voordat ze weer wegduiken. Gouden mollen leveren extra punten op, de slaperige schildpad kost je punten en elke ronde duurt 60 seconden. Speel gratis op je telefoon of computer, doe de Dagelijkse ronde of race online tegen een vriend.",
+        "Mollen meppen is het klassieke tikspel waarin je mollen raakt, gratis te spelen in je browser. Het speelt zich af in een kermiskraam bij avond: de mollen steken hun kop uit de gaten in de toonbank en jij mept ze met een zachte speelgoedhamer voordat ze weer wegduiken. Gouden mollen leveren extra punten op, het slapende molletje kost je punten en elke ronde duurt 60 seconden. Speel gratis op je telefoon of computer, doe de Dagelijkse ronde of race online tegen een vriend.",
       howTo: [
         "Tik op een mol (of klik erop) zolang hij uit zijn hol steekt. Op een computer kun je ook de toetsen Q W E, A S D en Z X C gebruiken, één toets per hol, in dezelfde indeling als de holen.",
         "Een bruine mol is 10 punten waard en een gouden mol met een kroon 50. Gouden mollen verdwijnen sneller, dus pak die als eerste.",
-        "Mep de slaperige schildpad met de slaapmuts niet: dat kost 25 punten en breekt je combo af. Laat hem gewoon weer wegzakken.",
+        "Mep het slapende molletje met de slaapmuts niet: dat kost 25 punten en breekt je combo af. Laat het gewoon weer wegzakken.",
         "Raak mollen achter elkaar voor een combo: 5 op een rij verdubbelt je punten, 10 verdrievoudigt ze en bij 20 krijg je vier keer zoveel. Als er een mol ontsnapt, begint je combo opnieuw. Tikken op een leeg hol kost niets.",
         "Naarmate de 60 seconden verstrijken, komen de mollen sneller op en duiken ze eerder weg. Als de tijd om is, krijg je sterren voor je score. Makkelijk heeft 6 holen, Gemiddeld en Moeilijk hebben er 9.",
       ],
@@ -1332,15 +1883,15 @@ const nl: GuideSet = {
         "Houd je vinger of hamer in het midden van het veld: dan is elk hol maar een kleine beweging weg.",
         "Zijn er twee mollen tegelijk boven, raak dan eerst de mol die als eerste opkwam. Die duikt ook als eerste weg.",
         "Pak altijd eerst de gouden mol: één gouden mol is evenveel waard als vijf bruine, en met een combo nog meer.",
-        "Kijk goed voordat je tikt als er iets groens opduikt. De schildpad is breder dan een mol en draagt een blauwe slaapmuts.",
+        "Kijk goed voordat je tikt als er een slaapmuts opduikt. Het molletje is kleiner en lichter dan een mol, heeft de ogen dicht en draagt een blauwe slaapmuts.",
         "Je combo is belangrijker dan één enkele mol: bij een combo van 20 is elke mol 40 punten waard.",
-        "Kom je er niet uit? Zet Leer het me aan: Hops wijst de volgende mol aan voordat hij opkomt, waarschuwt je voor de schildpad en vertraagt de ronde een beetje. Ronden met hulp zijn oefenrondes en tellen niet mee voor je record.",
+        "Kom je er niet uit? Zet Leer het me aan: Hops wijst de volgende mol aan voordat hij opkomt, waarschuwt je voor het molletje en vertraagt de ronde een beetje. Ronden met hulp zijn oefenrondes en tellen niet mee voor je record.",
       ],
       faq: [
-        ["Hoe speel je mollen meppen?", "Mollen steken heel even hun kop uit een hol en jij raakt ze voordat ze weer wegduiken. Elke mol die je raakt levert punten op. Op GameLake duurt een ronde 60 seconden, een gouden mol is 50 punten waard, een bruine mol 10, en de slaperige schildpad raken kost 25 punten."],
+        ["Hoe speel je mollen meppen?", "Mollen steken heel even hun kop uit een hol en jij raakt ze voordat ze weer wegduiken. Elke mol die je raakt levert punten op. Op GameLake duurt een ronde 60 seconden, een gouden mol is 50 punten waard, een bruine mol 10, en het slapende molletje raken kost 25 punten."],
         ["Is dit mollen meppen spel gratis?", "Ja. Je speelt gratis in je browser op je telefoon, tablet of computer, zonder download en zonder account."],
-        ["Hoe haal je een hoge score bij mollen meppen?", "Bouw combo's op. Vijf treffers achter elkaar verdubbelen je punten en twintig op een rij maken ze vier keer zo groot, dus geen enkele mol laten ontsnappen is meer waard dan alleen snelheid. Pak elke gouden mol en raak nooit de schildpad."],
-        ["Wat is het verschil tussen Makkelijk, Gemiddeld en Moeilijk?", "Makkelijk heeft 6 holen en trage mollen die bijna twee seconden blijven staan. Gemiddeld heeft 9 holen en maximaal drie mollen tegelijk. Moeilijk heeft 9 holen, mollen die tegen het einde al na ongeveer een halve seconde wegduiken en meer schildpadden."],
+        ["Hoe haal je een hoge score bij mollen meppen?", "Bouw combo's op. Vijf treffers achter elkaar verdubbelen je punten en twintig op een rij maken ze vier keer zo groot, dus geen enkele mol laten ontsnappen is meer waard dan alleen snelheid. Pak elke gouden mol en raak nooit het molletje."],
+        ["Wat is het verschil tussen Makkelijk, Gemiddeld en Moeilijk?", "Makkelijk heeft 6 holen en trage mollen die bijna twee seconden blijven staan. Gemiddeld heeft 9 holen en maximaal drie mollen tegelijk. Moeilijk heeft 9 holen, mollen die tegen het einde al na ongeveer een halve seconde wegduiken en meer molletjes."],
         ["Kan ik mollen meppen met een vriend spelen?", "Ja. Open het tabblad Race en stuur je vriend de link, of wacht op een snelle wedstrijd. Jullie krijgen 60 seconden lang precies dezelfde mollen op dezelfde momenten, je ziet elkaars score live en wie de meeste punten heeft, wint."],
         ["Wat is de Dagelijkse ronde?", "Elke dag krijgt iedereen dezelfde ronde op Gemiddeld, met dezelfde mollen die in dezelfde holen opkomen. Speel hem om je dagelijkse reeks vol te houden en je score met vrienden te vergelijken."],
       ],
@@ -1351,7 +1902,7 @@ const nl: GuideSet = {
       howTo: [
         "Sleep je mallet (de limegroene) over jouw helft van de tafel: op een telefoon de onderste helft, op een computer de linkerhelft. Met een muis beweeg je hem gewoon; je kunt ook sturen met W A S D of de pijltjestoetsen. Op een telefoon wordt de tafel groter in volledig scherm.",
         "Sla de parel (de puck) in het doel van Hops, de opening aan de andere kant van de tafel. Hops speelt met de roze mallet. Je mag de middenlijn niet over, dus wacht tot de parel naar jouw kant komt.",
-        "Zwaai door de parel heen in plaats van hem alleen aan te raken: de snelheid van je mallet gaat mee in de parel. Een echt harde slag is een krachtschot: de parel gloeit amberkleurig, trekt een spoor en de snelheid verschijnt in km/u. De meter op de rechterrand laat zien hoe hard je sloeg; de score staat op de linkerrand.",
+        "Zwaai door de parel heen in plaats van hem alleen aan te raken: de snelheid van je mallet gaat mee in de parel. Een echt harde slag is een krachtschot: de parel gloeit amberkleurig, trekt een spoor en de snelheid verschijnt in km/u. De meter op de rechterrand laat zien hoe hard je sloeg; de score licht op de spelersborden naast de tafel.",
         "Veeg opzij terwijl je slaat om de parel effect te geven, dan buigt hij onderweg af. Het effect neemt af naarmate de parel verder gaat, en de rand haalt er het meeste van weg.",
         "Bewaak je eigen doel tussen de schoten door. Ga op de lijn staan tussen de parel en het midden van je doel, een stukje naar voren.",
         "Elk doelpunt is een punt, en de speler tegen wie gescoord is, begint met de volgende. Wie als eerste 7 doelpunten heeft, wint de wedstrijd, en het winnende doelpunt zie je nog eens in slow motion (tik om over te slaan).",
@@ -1380,9 +1931,9 @@ const nl: GuideSet = {
     },
     dinorun: {
       intro:
-        "Speel Dino Run gratis online in je browser: een endless runner waarin een schattige dino langs de oever van het meer rent. Spring over riet, stenen en boomstammen, buk onder de libellen door en kijk hoe ver je komt terwijl het tempo oploopt en de dag overgaat in nacht. Werkt op telefoon en computer.",
+        "Speel Dino Run gratis online in je browser: een endless runner waarin een schattige dino over een vulkaanpad rent. Spring over riet, stenen en boomstammen, buk onder de libellen door en kijk hoe ver je komt terwijl het tempo oploopt en de dag overgaat in nacht. Werkt op telefoon en computer.",
       howTo: [
-        "Tik op de oever (of druk op spatie of ↑) om te springen. Houd ingedrukt voor een hogere, langere sprong: die heb je nodig voor lange boomstammen en voor twee obstakels achter elkaar.",
+        "Tik op het pad (of druk op spatie of ↑) om te springen. Houd ingedrukt voor een hogere, langere sprong: die heb je nodig voor lange boomstammen en voor twee obstakels achter elkaar.",
         "Veeg omlaag (of druk op ↓, of op de bukknop op telefoons) om te bukken. Buk onder libellen door die op hoofdhoogte vliegen; lage libellen spring je over, hoge vliegen gewoon over je heen.",
         "Bukken in de lucht laat de dino snel zakken, handig als je te vroeg sprong.",
         "Je score is het aantal meters dat je rent plus 10 punten voor elke bes die je pakt. Sommige bessen zweven hoog, dus daar moet je voor springen.",
@@ -1405,7 +1956,7 @@ const nl: GuideSet = {
     },
     pingpong: {
       intro:
-        "Speel Pingpong gratis online in je browser: snelle arcade-rally’s op een blauwe wedstrijdtafel onder de lichten van de arena, van bovenaf gezien. Schuif je batje heen en weer, speel de bal onder een hoek van de rand, geef hem effect met een veeg en scoor als de bal langs het batje van de ander komt. Speel tegen Hops de schildpad op Makkelijk, Gemiddeld of Moeilijk, tegen een vriend op hetzelfde apparaat, of tegen iemand online. Wil je de echte sport, met stuiters op de tafel en spin? Probeer dan Tafeltennis 3D.",
+        "Speel Pingpong gratis online in je browser: snelle arcade-rally’s op een blauwe wedstrijdtafel in een clubsporthal, van bovenaf gezien. Schuif je batje heen en weer, speel de bal onder een hoek van de rand, geef hem effect met een veeg en scoor als de bal langs het batje van de ander komt. Speel tegen Hops de schildpad op Makkelijk, Gemiddeld of Moeilijk, tegen een vriend op hetzelfde apparaat, of tegen iemand online. Wil je de echte sport, met stuiters op de tafel en spin? Probeer dan Tafeltennis 3D.",
       howTo: [
         "Schuif je batje langs jouw kant van de tafel: sleep ergens op het scherm op een telefoon, of gebruik de muis (of W/S, ↑/↓) op een computer. Tik, klik of druk op spatie om op te slaan.",
         "Raak de bal met je batje. Het midden stuurt hem recht terug; hoe dichter bij de rand je raakt, hoe groter de hoek.",
@@ -1508,7 +2059,7 @@ const nl: GuideSet = {
         "Beweeg je batje opzij en naar voren of achteren: schuif omhoog om een stap naar voren te zetten, omlaag om een stap terug te doen (op een telefoon sleep je ergens op het scherm, op een computer gebruik je de muis of de pijltjestoetsen). Je batje raakt de bal waar die het na de stuit tegenkomt, dus stap naar voren om hem vroeg te nemen. Tik, klik of druk op spatie om op te slaan.",
         "Sla de bal zo dat hij aan de andere kant van het net stuitert. Het midden van je batje is een veilige terugslag; met de rand gaat de bal wijd, en kan hij naast de tafel belanden.",
         "Spin komt uit je zwaai: duw je batje naar voren tegen de bal (schuif omhoog, of houd ↑ ingedrukt) voor topspin, die sneller, lager en dieper gaat, en trek terug (↓) voor backspin, die langzamer, hoger en korter is. Veeg naar rechts of links terwijl je slaat en de bal gaat die kant op met zijspin en maakt een bocht in de lucht. Zelfs een klein beetje terugtrekken geeft al backspin.",
-        "Je verliest het punt als je bal het net raakt, uit gaat of naast de tafel valt, of als de bal twee keer stuitert aan jouw kant. Zwaai hard tegen een hoge bal om te smashen; elke terugslag in een rally vult ook de krachtmeter: als die vol is, tik je op SMASH (of druk je op S) en is je volgende slag een snelle, diepe smash.",
+        "Je verliest het punt als je bal het net raakt, uit gaat of naast de tafel valt, of als de bal twee keer stuitert aan jouw kant. Veeg bij het slaan schuin (naar voren en opzij) om te smashen; elke terugslag in een rally vult ook de krachtmeter: als die vol is, tik je op SMASH (of druk je op S) en is je volgende slag een snelle, diepe smash.",
         "Een set gaat tot 11 punten en je moet met 2 punten verschil winnen. De opslag wisselt om de 2 punten, en na elk punt vanaf 10–10. Kies de Tour, of Makkelijk, Gemiddeld of Moeilijk tegen Hops.",
       ],
       tips: [
@@ -1530,7 +2081,7 @@ const nl: GuideSet = {
     },
     mancala: {
       intro:
-        "Speel Mancala (ook bekend als kalaha) gratis online in je browser, op een uitgesneden houten bord dat op het meer drijft. Pak de parels uit een van je kuiltjes en verdeel ze over het bord, één per kuiltje. Eindig met de laatste in je opslagkuil voor een extra beurt, of in een leeg kuiltje van jezelf om te slaan. Speel tegen Hops de schildpad op Makkelijk, Gemiddeld of Moeilijk, tegen een vriend op één scherm of online, of los de Dagelijkse puzzel op.",
+        "Speel Mancala (ook bekend als kalaha) gratis online in je browser, op een uitgesneden houten bord. Pak de glazen steentjes uit een van je kuiltjes en verdeel ze over het bord, één per kuiltje. Eindig met de laatste in je opslagkuil voor een extra beurt, of in een leeg kuiltje van jezelf om te slaan. Speel tegen Hops de schildpad op Makkelijk, Gemiddeld of Moeilijk, tegen een vriend op één scherm of online, of los de Dagelijkse puzzel op.",
       howTo: [
         "Het bord heeft twee rijen van zes kuiltjes met elk vier stenen, en aan elk uiteinde een opslagkuil. Jouw kuiltjes zijn de onderste rij en jouw opslagkuil is die aan de rechterkant.",
         "Tik op een van je kuiltjes om alle stenen eruit te pakken. Ze worden één voor één in de volgende kuiltjes gelegd: naar rechts langs jouw rij, in je opslagkuil en verder over de bovenste rij. De opslagkuil van je tegenstander sla je over.",
@@ -1676,9 +2227,9 @@ const nl: GuideSet = {
     },
     chinesecheckers: {
       intro:
-        "Speel Chinees dammen gratis online in je browser tegen Hops de schildpad en zijn vrienden uit de vijver, of geef de telefoon door met 2, 3, 4 of 6 spelers. Laat je tien knikkers over de zespuntige ster springen en vul als eerste de driehoek aan de overkant. Je kunt Chinees dammen ook online met vrienden spelen: stuur een link en ze doen mee vanaf elke telefoon of computer.",
+        "Speel Chinees dammen gratis online in je browser tegen Hops de schildpad en zijn vrienden, of geef de telefoon door met 2, 3, 4 of 6 spelers. Laat je tien knikkers over de zespuntige ster springen en vul als eerste de driehoek aan de overkant. Je kunt Chinees dammen ook online met vrienden spelen: stuur een link en ze doen mee vanaf elke telefoon of computer.",
       howTo: [
-        "Kies Makkelijk, Gemiddeld of Moeilijk om tegen Hops te spelen (en tegen zijn vrienden uit de vijver aan een grotere tafel), of Vrienden om op één apparaat te spelen. Kies 2, 3, 4 of 6 spelers en druk op Start.",
+        "Kies Makkelijk, Gemiddeld of Moeilijk om tegen Hops te spelen (en tegen zijn vrienden aan een grotere tafel), of Vrienden om op één apparaat te spelen. Kies 2, 3, 4 of 6 spelers en druk op Start.",
         "Verplaats in je beurt één knikker: tik erop (of sleep hem) en tik dan op een oplichtend gaatje. Een klein stipje is een stap, een ring is een sprong.",
         "Bij een stap schuift een knikker naar een leeg gaatje er direct naast. Bij een sprong spring je over één knikker, van welke kleur ook, naar het lege gaatje er recht achter.",
         "Na een sprong mag je vanaf je landingsplek blijven springen, zo vaak als je kunt en in elke richting. Overgesprongen knikkers blijven gewoon liggen: er wordt niets geslagen.",
@@ -1691,7 +2242,7 @@ const nl: GuideSet = {
         "Vul eerst de verste punt van je doel, zodat de knikkers die erachter aankomen nog ruimte hebben.",
         "Haal je knikkers op tijd uit je startdriehoek: volgens de moderne regel kunnen knikkers die thuis blijven staan een tegenstander helpen te winnen.",
         "Zit je vast? Druk op Leer het me en Hops laat een goede zet zien en legt uit waarom, bijvoorbeeld hoeveel rijen een reeks sprongen oplevert.",
-        "Wil je online tegen vrienden spelen? Open het tabblad Online, kies Speel tegen een vriend, kies 2, 3, 4 of 6 spelers en stuur de link. Zodra een vriend meedoet kun je meteen op Start drukken en de vrienden van Hops uit de vijver vullen de lege plekken. Elke beurt heeft een klok van 30 seconden.",
+        "Wil je online tegen vrienden spelen? Open het tabblad Online, kies Speel tegen een vriend, kies 2, 3, 4 of 6 spelers en stuur de link. Zodra een vriend meedoet kun je meteen op Start drukken en de vrienden van Hops vullen de lege plekken. Elke beurt heeft een klok van 30 seconden.",
       ],
       faq: [
         ["Hoe speel je Chinees dammen?", "Elke speler heeft 10 knikkers in één punt van de ster. Om de beurt verplaats je één knikker: een stap naar een aangrenzend gaatje, of sprongen over losse knikkers naar de lege gaatjes erachter, zoveel achter elkaar als je kunt. Wie als eerste het tegenoverliggende punt vult, wint."],
@@ -1739,7 +2290,7 @@ const nl: GuideSet = {
     },
     farkle: {
       intro:
-        "Speel Farkle gratis online in je browser, het klassieke dobbelspel waarbij je je geluk op de proef stelt, ook bekend als Zilch of 10.000. Gooi zes dobbelstenen, leg de stenen die punten opleveren apart en kies: nog een keer gooien voor meer punten, of je punten veiligstellen voordat een Farkle je hele beurt wegvaagt. Race tegen schildpad Hops en zijn vijvervrienden naar 10.000, geef de telefoon door met 2 tot 4 spelers, of speel Farkle online met vrienden.",
+        "Speel Farkle gratis online in je browser, het klassieke dobbelspel waarbij je je geluk op de proef stelt, ook bekend als Zilch of 10.000. Gooi zes dobbelstenen, leg de stenen die punten opleveren apart en kies: nog een keer gooien voor meer punten, of je punten veiligstellen voordat een Farkle je hele beurt wegvaagt. Race tegen schildpad Hops en zijn vrienden naar 10.000, geef de telefoon door met 2 tot 4 spelers, of speel Farkle online met vrienden.",
       howTo: [
         "Kies Makkelijk, Gemiddeld of Moeilijk om tegen 1 tot 3 bots te spelen, of Vrienden om één apparaat door te geven met 2 tot 4 spelers. Kies het aantal spelers en druk op Start.",
         "Druk op Gooi om zes dobbelstenen te werpen en tik dan op de stenen die punten opleveren om ze apart te leggen: elke 1 is 100, elke 5 is 50 en drie gelijke is het aantal ogen × 100 (drie keer 1 is 1.000). Tik op één steen van een drietal en alle drie worden gekozen.",
@@ -1906,6 +2457,38 @@ const nl: GuideSet = {
         ["Is dit 101 Okey?", "Nee. Dit is gewone Okey, waarbij je uitgaat met een complete hand. 101 Okey, waarbij je opent met sets ter waarde van 101 punten, is een ander spel."],
       ],
     },
+    okey101: {
+      intro:
+        "Speel 101 Okey gratis online, het Turkse stenenspel waarbij je je hand op tafel opent: 106 stenen, vier spelers en een race om alles kwijt te raken. Je speelt met Hops de schildpad en zijn vrienden Pip en Shelly, alleen of als koppel (eşli), en na de laatste ronde wint het laagste totaal. Open met reeksen en groepen van 101 punten, of vijf paren, en leg daarna aan op tafel tot je rek leeg is. Kies Makkelijk, Gemiddeld of Moeilijk, of speel online met vrienden, tot vier aan een tafel.",
+      howTo: [
+        "Er zijn 106 stenen: 1 tot en met 13 in rood, geel, blauw en zwart, twee van elk, plus twee nepjokers. Eén steen wordt open gelegd als aanwijzer; de volgende in zijn kleur is de okey, en beide okeys zijn jokers. De nepjokers tellen als de okey-steen zelf.",
+        "Wie begint krijgt 22 stenen en speelt zonder te pakken; de rest heeft er 21. In je beurt pak je uit het midden, of neem je de steen die de speler links van je net weggooide, maar alleen als je hem die beurt op tafel legt.",
+        "Combinaties zijn reeksen (minstens drie stenen van één kleur op volgorde; de 1 telt alleen laag, dus 12-13-1 telt niet), groepen (drie of vier van hetzelfde getal in verschillende kleuren) en paren (twee dezelfde stenen).",
+        "Om te openen leg je in één beurt reeksen en groepen van samen 101 of meer (tel de getallen op; een joker telt als de steen die hij vervangt), of vijf paren. Tik stenen aan, tik Leggen om elke combinatie in je bakje te zetten en tik Openen als het 101 toont.",
+        "Na het openen mag je meer combinaties van jouw soort leggen en stenen aanleggen bij elke reeks of groep op tafel: tik een steen, dan de oplichtende combinatie. Bij paren legt niemand aan, en een joker op tafel blijft liggen.",
+        "Elke beurt eindigt met één weggegooide steen. Een joker weggooien, of een steen die op tafel past, kost 101 punten. Leg alles op één na en gooi de laatste weg om de ronde te winnen: −101 voor jou, de rest telt wat ze nog hebben (202 wie niet opende). Uitgaan met de okey of na een opening met paren telt dubbel; alles in één beurt (elden) is −202.",
+      ],
+      tips: [
+        "Tel voor je opent: de knop Combi's legt je beste reeksen en groepen klaar, zo zie je hoeveel er nog aan 101 ontbreekt.",
+        "Hoge stenen openen sneller: een groep van 13'en is alleen al 39 waard. Maar hoge stenen die je overhoudt kosten het meest als iemand uitgaat.",
+        "Bewaar de okey voor je opening: hij maakt van twee halve reeksen één, en een joker die in je hand blijft kost 101.",
+        "Kijk voor je weggooit naar de tafel: een steen die bij een reeks of groep past is een fout van 101 punten. Het spel waarschuwt en vraagt het nog eens.",
+        "Let op de steen links van je. Je mag hem alleen pakken als je hem meteen gebruikt, het best als hij je opening rond maakt.",
+        "Openen met paren is een gok: ga je uit, dan betaalt iedereen dubbel, maar wat in jouw hand blijft telt ook dubbel.",
+        "Als koppel help je je team: gooi de tegenstander rechts van je niet toe wat zijn combinaties nodig hebben.",
+        "Aan het leren? Tik Leer het me: Hops wijst de steen om te pakken, de combinatie om te leggen of de steen om weg te gooien aan, en vult je bakje als je kunt openen.",
+      ],
+      faq: [
+        ["Hoe speel je 101 Okey?", "Iedereen heeft 21 stenen (wie begint 22). In je beurt pak je, leg je combinaties als je kunt en gooi je een steen weg. Je opent door in één beurt reeksen en groepen van minstens 101 punten, of vijf paren, te leggen; daarna mag je aanleggen op tafel. Wie alles legt behalve de steen die hij weggooit wint de ronde, en het laagste totaal wint het spel."],
+        ["Hoeveel punten heb je nodig om te openen?", "101 punten uit reeksen en groepen die je in dezelfde beurt legt, geteld met het getal op elke steen; een joker telt als de steen die hij vervangt. Je kunt ook openen met vijf paren."],
+        ["Hoe werkt de telling bij 101 Okey?", "De winnaar van de ronde schrijft −101. De rest schrijft de getallen die ze overhouden, of 202 als ze niet openden. Uitgaan met de okey of na een opening met paren verdubbelt de punten, beide tegelijk is vier keer. Een joker of een passende steen weggooien kost 101 strafpunten."],
+        ["Wat gebeurt er als het midden op is?", "De ronde eindigt zonder winnaar: iedereen telt zijn stenen (dubbel na een opening met paren), en 202 wie niet opende."],
+        ["Mogen 13 en 1 samen in een reeks?", "Nee. Bij 101 Okey telt de 1 alleen laag: 1-2-3 is een reeks, 12-13-1 niet."],
+        ["Wat is 101 als koppel (eşli)?", "Jij en Pip spelen tegen Hops en Shelly, tegenover elkaar. Iedereen wordt gewoon geteld, de maat van de winnaar schrijft die ronde 0, en het koppel met het laagste totaal wint."],
+        ["Kan ik 101 Okey online met vrienden spelen?", "Ja. Kies Online en dan Speel met een vriend, 2 tot 4 spelers, solo of als koppel en 3, 5 of 11 rondes, en stuur de link. Hops' vrienden spelen de lege plekken, dus er zijn altijd vier rekken."],
+        ["Is dit hetzelfde als Okey?", "Nee. Bij gewoon Okey ga je uit door 14 stenen op je rek te ordenen. Bij 101 leg je je combinaties op tafel, heb je 101 punten nodig om te openen en tel je wat overblijft: het laagste totaal wint."],
+      ],
+    },
     golf: {
       intro:
         "Speel Golf patience gratis online in je browser: 35 kaarten liggen open in zeven kolommen en je ruimt ze op door kaarten op de stapel te leggen die één hoger of lager zijn, ongeacht de kleur. Het spel gaat over negen holes, net als echt golf: elke hole telt de kaarten die je overhoudt, dus hoe lager, hoe beter. Elke deal is hier met een solver gecontroleerd en is uit te spelen. Kies Makkelijk, Gemiddeld of Moeilijk, of speel de dagelijkse hole.",
@@ -1964,7 +2547,7 @@ const nl: GuideSet = {
     },
     backgammon: {
       intro:
-        "Speel backgammon gratis online in je browser, op een houten bord dat op het meer drijft. Gooi de dobbelstenen, race met je 15 stenen over het bord, sla de losse stenen van je tegenstander en speel als eerste al je stenen uit. Speel een match tot 1, 3 of 5 punten tegen Hops de schildpad op Makkelijk, Gemiddeld of Moeilijk, met of zonder dubbelkubus. Of speel tegen een vriend op hetzelfde scherm of online.",
+        "Speel backgammon gratis online in je browser, op een houten bord. Gooi de dobbelstenen, race met je 15 stenen over het bord, sla de losse stenen van je tegenstander en speel als eerste al je stenen uit. Speel een match tot 1, 3 of 5 punten tegen Hops de schildpad op Makkelijk, Gemiddeld of Moeilijk, met of zonder dubbelkubus. Of speel tegen een vriend op hetzelfde scherm of online.",
       howTo: [
         "Jij speelt met de groene stenen en beweegt ze naar je thuisbord rechtsonder, van punt 24 naar punt 1. Hops speelt met de houten stenen de andere kant op.",
         "Om te beginnen gooit elke speler met één dobbelsteen. De hoogste worp mag beginnen en speelt beide getallen. Daarna worden je dobbelstenen aan het begin van elke beurt automatisch voor je gegooid.",
@@ -1999,7 +2582,7 @@ const nl: GuideSet = {
       intro:
         "Speel Kamertje verhuren gratis online in je browser tegen Hops de schildpad, of geef de telefoon door met 2 tot 4 spelers. Teken om de beurt lijntjes tussen stippen, sluit de vierde zijde van een vakje om het te pakken en ga meteen nog een keer. Kies een klein, gemiddeld of groot speelveld, of speel Kamertje verhuren online met vrienden: stuur een link en ze doen mee vanaf elke telefoon of computer.",
       howTo: [
-        "Kies Makkelijk, Gemiddeld of Moeilijk om tegen Hops te spelen (bij 3 of 4 spelers doen zijn vijvervrienden mee), of Vrienden om op één apparaat te spelen. Kies een speelveld van 3×3, 5×5 of 7×7 vakjes en druk op Start.",
+        "Kies Makkelijk, Gemiddeld of Moeilijk om tegen Hops te spelen (bij 3 of 4 spelers doen zijn vrienden mee), of Vrienden om op één apparaat te spelen. Kies een speelveld van 3×3, 5×5 of 7×7 vakjes en druk op Start.",
         "Teken als je aan de beurt bent één lijn tussen twee stippen die naast elkaar liggen: tik op de ruimte ertussen, of sleep van de ene stip naar de volgende.",
         "Teken je de vierde zijde van een vakje, dan is het van jou: het vakje krijgt jouw kleur en je mag nog een lijn tekenen.",
         "Je beurt is voorbij zodra je een lijn tekent die geen vakje sluit. Geef je met een lijn een vakje de derde zijde, dan krijgt de volgende speler dat vakje cadeau.",
@@ -2023,7 +2606,7 @@ const nl: GuideSet = {
         ["Wat is een double-cross bij Kamertje verhuren?", "Pak je alle vakjes van een keten behalve de laatste twee en laat je die achter met één lijn ertussen, dan kan je tegenstander ze allebei met één lijn pakken: dat is de double-cross. Daarna moet hij weer een zet doen, meestal door een nieuwe keten voor jou te openen."],
         ["Hoe heet Kamertje verhuren in andere talen?", "In het Spaans heet het Timbiriche (of puntos y cajas), in het Portugees Jogo dos Pontinhos, in het Turks Kutu Kapmaca, in het Frans Pipopipette en in het Duits Käsekästchen. De Franse wiskundige Édouard Lucas beschreef het spel voor het eerst in 1889."],
         ["Hoe slim is Hops?", "Makkelijk speelt ontspannen en geeft soms vakjes weg. Gemiddeld pakt elk gratis vakje en vermijdt derde zijden. Moeilijk telt ketens en lussen, vecht om de controle met de lange-ketenregel en pakt je in het eindspel af met een double-cross."],
-        ["Kan ik Kamertje verhuren online met vrienden spelen?", "Ja. Kies Online, dan Speel tegen een vriend, kies 2, 3 of 4 spelers en stuur de link. Hops en zijn vijvervrienden vullen lege plekken. Met Snel spelen vind je juist een andere speler. Je hebt geen account nodig."],
+        ["Kan ik Kamertje verhuren online met vrienden spelen?", "Ja. Kies Online, dan Speel tegen een vriend, kies 2, 3 of 4 spelers en stuur de link. Hops en zijn vrienden vullen lege plekken. Met Snel spelen vind je juist een andere speler. Je hebt geen account nodig."],
         ["Is Kamertje verhuren gratis?", "Ja. Speel gratis in je browser op je telefoon, tablet of computer, zonder download en zonder account. Je spel wordt bewaard als je halverwege weggaat."],
       ],
     },
@@ -2171,7 +2754,7 @@ const nl: GuideSet = {
       "intro": "Speel Vier woorden raden gratis online: vier verborgen woorden van 5 letters tegelijk, met één toetsenbord en 9 pogingen. Elk woord dat je typt komt op alle vier de borden te staan en elk bord kleurt het voor zijn eigen antwoord, dus één goede gok kan meerdere woorden verraden. Kies 8 woorden voor de grote uitdaging met 13 pogingen, kom terug voor de Dagelijkse puzzel (elke dag dezelfde vier woorden voor iedereen) en druk op Leer het me als je vastzit: Hops kiest het bord dat het dichtst bij de oplossing is en laat een woord zien dat past.",
       "howTo": [
         "Typ een bestaand woord van 5 letters en druk op Enter. Het komt op alle vier de borden tegelijk.",
-        "Elk bord kleurt je gok voor zijn eigen verborgen woord: oranje = juiste letter op de juiste plek, blauwgroen (met een stipje) = zit in dat woord maar op een andere plek, donker = zit niet in dat woord.",
+        "Elk bord kleurt je gok voor zijn eigen verborgen woord: groen = juiste letter op de juiste plek, geel (met een stipje) = zit in dat woord maar op een andere plek, donker = zit niet in dat woord.",
         "Een bord is opgelost als je het woord typt. Dat bord stopt dan en de andere borden gaan door.",
         "Los alle vier de borden op binnen 9 pogingen om te winnen. In de modus met 8 woorden heb je 13 pogingen voor acht borden.",
         "Het toetsenbord toont per bord een klein vlakje, zodat je in één oogopslag ziet wat elke letter op elk bord deed."
@@ -2180,7 +2763,7 @@ const nl: GuideSet = {
         "Open met twee of drie woorden met verschillende veelvoorkomende letters, zoals KRANT en PLUIS: samen testen ze tien letters op elk bord.",
         "Maak na de openers eerst het bord af waar de minste mogelijke woorden over zijn en gebruik wat je daar leerde voor de rest.",
         "Verspil je laatste pogingen niet aan borden die je nog niet kunt oplossen: richt elke gok op een bord waar hij het antwoord kan zijn.",
-        "Let op de vlakjes op het toetsenbord: een letter die op drie borden donker is en op één oranje, vertelt precies waar hij hoort.",
+        "Let op de vlakjes op het toetsenbord: een letter die op drie borden donker is en op één groen, vertelt precies waar hij hoort.",
         "Aan het leren? Druk op Leer het me: Hops zegt aan welk bord je moet werken en geeft een woord dat bij alle aanwijzingen past. Spellen met uitleg tellen gewoon mee als winst."
       ],
       "faq": [
@@ -2198,7 +2781,7 @@ const nl: GuideSet = {
         ],
         [
           "Wat laat het toetsenbord zien?",
-          "Elke toets heeft per bord een klein vlakje: oranje, blauwgroen of donker voor wat die letter op dat bord deed, en een leeg vlakje zodra een bord is opgelost."
+          "Elke toets heeft per bord een klein vlakje: groen, geel of donker voor wat die letter op dat bord deed, en een leeg vlakje zodra een bord is opgelost."
         ],
         [
           "Lijkt het op Quordle en Octordle?",

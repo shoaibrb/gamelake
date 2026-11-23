@@ -1,5 +1,6 @@
-import Link from "next/link";
-import { embeddableGames, coverAlt } from "@/lib/games";
+import { IntentLink as Link } from "@/components/IntentLink";
+import { embeddableGames } from "@/lib/games";
+import { coverAlt } from "@/lib/gameCovers";
 import { LISTED_CATEGORIES, genreOf, genresIn } from "@/lib/categories";
 import { ListFilter } from "./ListFilter";
 import { getDictionary, locales, type Locale } from "@/lib/i18n";
@@ -22,7 +23,7 @@ export function developersMetadata(locale: Locale) {
 }
 
 const PARAMS: { key: "lang" | "theme" | "accent" | "bg" | "radius" | "mode"; values: string }[] = [
-  { key: "lang", values: "en, es, pt, tr, fr, de" },
+  { key: "lang", values: locales.join(", ") },
   { key: "theme", values: "auto, dark, light" },
   { key: "accent", values: "ff6b2c" },
   { key: "bg", values: "transparent, ffffff" },
@@ -43,6 +44,7 @@ const PICK: Record<Locale, { placeholder: string; all: string; empty: string; co
   nl: { placeholder: "Zoek een spel om in te sluiten", all: "Alle", empty: "Geen spellen gevonden", count: { one: "1 spel", many: "{n} spellen" }, more: { all: "Toon alle {n} spellen", less: "Toon minder" } },
   sv: { placeholder: "Hitta ett spel att bädda in", all: "Alla", empty: "Inga spel hittades", count: { one: "1 spel", many: "{n} spel" }, more: { all: "Visa alla {n} spel", less: "Visa färre" } },
   ja: { placeholder: "埋め込むゲームを探す", all: "すべて", empty: "ゲームが見つかりません", count: { one: "1ゲーム", many: "${n}ゲーム" }, more: { all: "全{n}ゲームを表示", less: "表示を減らす" } },
+  ko: { placeholder: "퍼가기할 게임 찾기", all: "전체", empty: "게임을 찾지 못했어요", count: { one: "게임 1개", many: "게임 {n}개" }, more: { all: "게임 {n}개 모두 보기", less: "접기" } },
 };
 
 /** "For developers": embed our games, and send us yours. */

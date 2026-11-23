@@ -11,7 +11,7 @@ const article: TranslatedArticle = {
   published: "2026-11-08",
   updated: "2026-11-08",
   answer:
-    "In Bubble Shooter mira con il lanciatore in basso e spara bolle colorate verso il campo. Una bolla si attacca dove tocca, e quando forma un gruppo di **tre o più dello stesso colore**, scoppia. Le bolle rimaste senza niente che le regga **cadono** nelle buche dei punti e ti danno punti bonus. Ogni livello ti dà **colpi limitati** e un **obiettivo**: svuotare il campo, liberare le tartarughine intrappolate, far cadere un certo numero di bolle o arrivare a un punteggio.",
+    "In Bubble Shooter mira con il lanciatore in basso e spara bolle colorate verso il campo. Una bolla si attacca dove tocca, e quando forma un gruppo di **tre o più dello stesso colore**, scoppia. Le bolle rimaste senza niente che le regga **cadono** nelle buche dei punti e ti danno punti bonus. Ogni livello ti dà **colpi limitati** e un **obiettivo**: svuotare il campo, liberare le lanterne intrappolate, far cadere un certo numero di bolle o arrivare a un punteggio.",
   sections: [
     {
       heading: "L'obiettivo",
@@ -24,7 +24,7 @@ const article: TranslatedArticle = {
           type: "ul",
           items: [
             "**Svuota il campo:** fai scoppiare o cadere tutte le bolle.",
-            "**Libera le tartarughe:** delle tartarughine sono intrappolate nelle bolle. Falle cadere una per una tagliando quello che le regge.",
+            "**Libera le lanterne:** delle lanterne sono intrappolate nelle bolle. Falle cadere una per una tagliando quello che le regge.",
             "**Fai cadere bolle:** stacca un certo numero di bolle.",
             "**Fai punti:** arriva al punteggio indicato prima di finire i colpi.",
           ],
@@ -77,7 +77,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Su GameLake le bolle brillano piano sul campo notturno, e ogni colore ha il suo simbolo: un cuore rosa, una stella color miele, una foglia verde lime, una goccia azzurra, una luna lilla e un fiore color pesca. Puoi quindi abbinare per forma oltre che per colore.",
+          text: "Su GameLake le bolle sembrano biglie di vetro sul campo notturno, e ogni colore ha il suo simbolo: un cuore corallo, una stella dorata, una foglia verde, una goccia blu, una luna viola e un fiore arancione. Puoi quindi abbinare per forma oltre che per colore.",
         },
       ],
     },
@@ -191,7 +191,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Non esiste un ultimo livello. Facile, Medio e Difficile sono ognuno un percorso di livelli 1, 2, 3 e così via, e progressi e stelle vengono salvati separatamente per ciascuno. Ogni livello nasce da una forma (file, cuore, rombo, arco, colonne, zigzag, imbuto, anelli o ali) ed è uguale per tutti i giocatori, così puoi confrontare i punteggi con gli amici. La difficoltà sale passo dopo passo: più colori, più file, più bolle speciali e, più avanti, un soffitto che scende. **Ogni 10° livello è un livello Boss**, con un colore in più, una fila in più, un soffitto più veloce e tartarughine da liberare.",
+          text: "Non esiste un ultimo livello. Facile, Medio e Difficile sono ognuno un percorso di livelli 1, 2, 3 e così via, e progressi e stelle vengono salvati separatamente per ciascuno. Ogni livello nasce da una forma (file, cuore, rombo, arco, colonne, zigzag, imbuto, anelli o ali) ed è uguale per tutti i giocatori, così puoi confrontare i punteggi con gli amici. La difficoltà sale passo dopo passo: più colori, più file, più bolle speciali e, più avanti, un soffitto che scende. **Ogni 10° livello è un livello Boss**, con un colore in più, una fila in più, un soffitto più veloce e lanterne da liberare.",
         },
         {
           type: "table",
@@ -216,7 +216,7 @@ const article: TranslatedArticle = {
           rows: [
             ["Ogni bolla che scoppia", "50"],
             ["Ogni bolla che cade", "80, più la sua buca (da 100 a 500)"],
-            ["Ogni tartaruga liberata", "500"],
+            ["Ogni lanterna liberata", "500"],
             ["Ogni colpo avanzato quando vinci", "150"],
             ["Svuotare tutto il campo", "1.000 di bonus"],
           ],
@@ -239,11 +239,11 @@ const article: TranslatedArticle = {
         {
           type: "ol",
           items: [
-            "**Leggi prima l'obiettivo.** In un livello con le tartarughe contano davvero solo le bolle che le reggono.",
+            "**Leggi prima l'obiettivo.** In un livello con le lanterne contano davvero solo le bolle che le reggono.",
             "**Mira a quello che regge il resto.** Far scoppiare tre bolle vicino al soffitto può far cadere un grappolo intero, per molti più punti che farne scoppiare tre in basso.",
             "**Usa le pareti.** Un tiro di sponda porta la bolla dietro gli ostacoli e sotto le sporgenze.",
             "**Guarda la bolla successiva prima di sparare.** Se quella attuale non ha un buon posto, scambiala.",
-            "**Bloccato? Tocca Insegnami.** Hops, la tartaruga seduta accanto al lanciatore, ti mostra il colpo migliore e ti spiega perché.",
+            "**Bloccato? Tocca Insegnami.** Hops ti mostra il colpo migliore e ti spiega perché.",
           ],
         },
         {
@@ -267,8 +267,8 @@ const article: TranslatedArticle = {
       "Non finiscono mai. Facile, Medio e Difficile hanno ognuno la sua serie infinita di livelli, nati da forme e uguali per tutti, con un livello Boss ogni 10 livelli.",
     ],
     [
-      "Come libero le tartarughe?",
-      "Fai cadere le loro bolle. Le bolle con le tartarughe non si abbinano a nessun colore, quindi fai scoppiare o taglia le bolle che collegano ogni tartaruga al soffitto e cadrà libera.",
+      "Come libero le lanterne?",
+      "Fai cadere le loro bolle. Le bolle con le lanterne non si abbinano a nessun colore, quindi fai scoppiare o taglia le bolle che collegano ogni lanterna al soffitto e cadrà libera.",
     ],
     [
       "Come ottengo i potenziamenti?",

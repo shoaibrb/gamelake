@@ -560,7 +560,7 @@ export function Heartstring({ locale }: { locale: Locale }) {
           const open = unlocked(i);
           const got = best[l.id];
           return (
-            <button key={l.id} type="button" className={s.card} disabled={!open} onClick={() => start(i)} title={open ? undefined : x.locked}>
+            <button key={l.id} type="button" className={s.card} disabled={!open} onClick={() => start(i)} title={open ? undefined : x.locked} data-v-leave>
               <Thumb lv={l} />
               <span className={s.cardNum}>{j + 1}</span>
               <span className={s.cardName}>{x.names[i]}</span>
@@ -592,7 +592,7 @@ export function Heartstring({ locale }: { locale: Locale }) {
     <div className={s.play}>
       <div className={s.hud}>
         {!online && (
-        <button type="button" className={s.hudBtn} onClick={() => setScreen("levels")} aria-label={x.levels}>
+        <button type="button" className={s.hudBtn} onClick={() => window.dispatchEvent(new Event("gl-menu-peek"))} aria-label={x.levels}>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <rect x="4" y="4" width="6" height="6" rx="1.5" />
             <rect x="14" y="4" width="6" height="6" rx="1.5" />
@@ -759,6 +759,7 @@ export function Heartstring({ locale }: { locale: Locale }) {
       noCoach
       look={vel.look}
       lookStyle={vel.style}
+      velvet={{ onMenu: () => setScreen("levels"), peek: screen === "play" && !online ? levelsScreen : null }}
     >
       <div className={s.root} data-screen={screen} data-coarse={coarse ? "1" : undefined}>
         {screen === "levels" && !online ? levelsScreen : playScreen}

@@ -4,8 +4,10 @@ import dynamic from "next/dynamic";
 import { useCallback, useEffect, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import type { TableNote } from "@/games/shared/useTable";
+import { withSlices } from "@/lib/localeSlices";
 
-const TableNoticeCards = dynamic(() => import("./TableNoticeCards").then((m) => m.TableNoticeCards), { ssr: false });
+// the online strings come in the page's language only (withSlices, src/lib/localeSlices.ts)
+const TableNoticeCards = dynamic(() => withSlices(import("./TableNoticeCards")).then((m) => m.TableNoticeCards), { ssr: false });
 
 /**
  * "Uh oh, Sam has left the table" (and "Sam is back!") over whatever game is open: `useTable` fires `gl-table-note`,

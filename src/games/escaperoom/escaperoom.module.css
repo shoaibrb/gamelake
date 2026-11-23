@@ -9,6 +9,48 @@
   --paperInk: #1c140a;
   --deep: #0b1d15;
   --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  /* the sound card (AudioMenu) in the game's own colours */
+  --am-bg: #efe2c2;
+  --am-ink: #1c140a;
+  --am-muted: #5d4a2a;
+  --am-line: rgba(184, 134, 47, 0.6);
+  --am-accent: #b8862f;
+  --am-on: #fffaf0;
+}
+/* the game's own bar on the case files, the online card and the end card (Hops, title, sound, full screen) */
+.head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  align-self: stretch;
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(214, 169, 78, 0.22);
+  background: rgba(8, 16, 12, 0.72);
+}
+.headTitle {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+.headTitle strong {
+  font: 700 22px/1.1 var(--serif);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.headTitle small {
+  font: 800 10px var(--font-sans, Figtree, sans-serif);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+.hop {
+  flex: none;
+}
+.helpBtn {
+  font: 800 18px var(--font-sans, Figtree, sans-serif);
 }
 .root {
   position: relative;
@@ -172,6 +214,7 @@
   min-height: 320px;
 }
 .stage {
+  container: erstage / inline-size;
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
   grid-template-areas: "top" "main" "side";
@@ -219,10 +262,7 @@
   .stage {
     grid-template-columns: minmax(0, 1fr) clamp(250px, 28vw, 340px);
     grid-template-rows: auto minmax(0, 1fr);
-    grid-template-areas: "main top" "main side";
-  }
-  .stage .top {
-    padding: 10px 12px 4px;
+    grid-template-areas: "top top" "main side";
   }
   .side {
     overflow-y: auto;
@@ -266,8 +306,8 @@
   flex: none;
   display: grid;
   place-items: center;
-  width: 38px;
-  height: 38px;
+  width: 44px;
+  height: 44px;
   border: 0;
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.08);
@@ -288,8 +328,54 @@
 .top {
   display: flex;
   align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-bottom: 1px solid rgba(214, 169, 78, 0.22);
+  background: rgba(8, 16, 12, 0.55);
+}
+/* the Night Gallery plays in navy, gold and cream (its approved look) */
+.stage[data-case="gallery"] {
+  --am-bg: #f1ead8;
+  --am-ink: #0f1420;
+  --am-muted: #4d5568;
+  --am-line: rgba(224, 184, 100, 0.6);
+  --am-accent: #c79a3f;
+  background: #0f1420;
+}
+.stage[data-case="gallery"] .top {
+  background: #121a2b;
+  border-bottom-color: rgba(224, 184, 100, 0.25);
+}
+/* the clock and the room's name: side by side, stacked on a narrow phone so the bar keeps one row */
+.where {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
   gap: 10px;
-  padding: 10px 12px;
+}
+@media (max-width: 520px) {
+  .where {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+  .where .timer {
+    padding: 0;
+    background: none;
+    color: var(--ink);
+    font-size: 19px;
+  }
+  .where .room small {
+    display: none;
+  }
+  .where .room strong {
+    font: 600 13px/1.2 var(--font-sans, Figtree, sans-serif);
+    max-width: 100%;
+  }
+  .top {
+    gap: 6px;
+  }
 }
 .timer {
   padding: 4px 10px;
@@ -544,7 +630,7 @@
 }
 .inv {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 8px;
 }
 .slot {
@@ -1384,5 +1470,271 @@ button.slot {
   /* the open case stays short on a phone: no steps list (the online card still says how it starts) */
   .folder .steps {
     display: none;
+  }
+}
+/* ---------------- hard cases (Case 4, The Night Gallery: approved mockup "Option A") ---------------- */
+/* the Hard badge on the case file and its shelf tile */
+.hard {
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: #c2362b;
+  color: #fff;
+  font: 600 12px/1.2 var(--font-sans, Figtree, sans-serif);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.hardTile {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  padding: 2px 7px;
+  font-size: 10px;
+}
+/* quiet hotspots: the tap target stays, the glow goes */
+.glintQuiet {
+  display: none;
+}
+/* a lock resting after too many wrong codes */
+.rest {
+  margin: 0;
+  color: #e07a6e;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.hint .small {
+  margin-left: 8px;
+}
+
+/* The Night Gallery: a cream admission ticket (approved mockup, Option A): the printed line, a perforated stub on the
+   right with a red "closed for the night" stamp and the ticket number. Fonts: the game's serif, the system monospace. */
+.end_gallery {
+  --paper: #f4ecd6;
+  --paperInk: #2a2116;
+  position: relative;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #f6efdc, #efe4c8);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5), inset 0 0 0 1.5px rgba(181, 154, 106, 0.6);
+}
+.end_gallery::after {
+  content: "";
+  position: absolute;
+  top: 12px;
+  right: 118px;
+  height: 128px;
+  border-left: 2px dashed #b59a6a;
+}
+.end_gallery::before {
+  content: "No. 0417";
+  position: absolute;
+  top: 116px;
+  right: 22px;
+  width: 78px;
+  text-align: center;
+  font: 500 11px/1 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  color: #2a2116;
+}
+.end_gallery .stamp {
+  position: absolute;
+  top: 24px;
+  right: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 78px;
+  height: 78px;
+  padding: 6px;
+  border: 3px solid #a8322a;
+  border-radius: 50%;
+  color: #a8322a;
+  font-size: 10px;
+  line-height: 1.15;
+  letter-spacing: 0.06em;
+  text-align: center;
+  transform: rotate(-12deg);
+}
+.end_gallery .h2,
+.end_gallery .admit,
+.end_gallery .lead {
+  align-self: flex-start;
+  margin-right: 120px;
+  text-align: left;
+}
+.end_gallery .h2 {
+  font-weight: 700;
+}
+.admit {
+  margin: -6px 0 0;
+  font: 500 11px/1.3 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  letter-spacing: 0.16em;
+}
+.end_gallery .lead {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-weight: 500;
+}
+.end_gallery .stats {
+  padding-top: 14px;
+  border-top: 2px dashed #b59a6a;
+}
+.end_gallery .starOn {
+  color: #a8322a;
+}
+
+/* full screen is edge to edge (Shoaib, 19 Nov 2026: "cover the phone, not inside the navy container"): the full-screen frame
+   loses its navy padding, the stage its rounded corners, and the case files / lobby fill the height left under the bar.
+   (While a case is played the stage is portalled over everything anyway: `.cover`.) */
+/* the frame's own row (with its exit button) goes away: the game's bar has sound, Hops and exit, and the row sat over it */
+:global(html.gl-full) .look > :first-child,
+:global(html.gl-full) .look [data-hop-row] {
+  display: none;
+}
+:global(html.gl-full) :global([data-player]):has(.look) {
+  padding: 0;
+  background: #0e1a14;
+}
+/* .look.look: one class more than the shell's own `html.gl-full .root`, which loads after this file */
+:global(html.gl-full) .look.look {
+  height: 100%;
+  max-height: none;
+  gap: 0;
+}
+:global(html.gl-full) .look.look :global([data-gl-stage]) {
+  flex: 1 1 auto;
+  border-radius: 0;
+}
+:global(html.gl-full) .root[data-gl-whole] {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+:global(html.gl-full) .root {
+  min-height: var(--gl-avail-h, 100dvh);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* solo (21 Nov 2026): one person plays both rooms */
+.soloGo {
+  flex: none;
+  min-height: 48px;
+  margin-top: 8px;
+  padding: 0 22px;
+  color: var(--paperInk);
+  box-shadow: inset 0 0 0 1.5px var(--brass2);
+}
+.plays {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.folderBody .soloNote {
+  margin: -2px 0 0;
+  font-size: 13px;
+}
+@media (max-width: 620px) {
+  .folderBody > * {
+    order: 2;
+  }
+  .folderBody > .stamp,
+  .folderBody > .hard,
+  .folderBody > .h2 {
+    order: 0;
+  }
+  .folderBody > .plays {
+    order: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .plays > button {
+    min-width: 0;
+    margin: 0;
+    padding: 0 10px;
+  }
+  .folderBody > .soloNote {
+    order: 1;
+  }
+}
+.switchRoom {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 34%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 44px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 10px;
+  background: rgba(214, 169, 78, 0.18);
+  box-shadow: inset 0 0 0 1.5px var(--brass2);
+  color: var(--ink);
+  font: 700 13px var(--font-sans, Figtree, sans-serif);
+  cursor: pointer;
+}
+.switchRoom svg {
+  flex: none;
+}
+.switchRoom span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.boardNote {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  opacity: 0.85;
+}
+/* laid over the case files while the table for one opens (as a plain sibling it sat beside them and pushed them off the screen) */
+.opening {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+  padding: 24px;
+  background: rgba(6, 14, 10, 0.88);
+  color: var(--ink);
+  font: 600 16px var(--font-sans, Figtree, sans-serif);
+  text-align: center;
+}
+/* a narrow stage (a phone, and above all the game inside the page, ~330 px): the bar must keep every button, the full-screen one
+   included, so it tightens and the room switch shows only its icon (its label stays for screen readers) */
+@container erstage (max-width: 440px) {
+  .top {
+    gap: 6px;
+    padding: 8px;
+  }
+  .top .fsBtn {
+    width: 38px;
+  }
+  .switchRoom {
+    max-width: 112px;
+    padding: 0 8px;
+    font-size: 12px;
+  }
+}
+@container erstage (max-width: 360px) {
+  .top {
+    gap: 4px;
+    padding: 6px;
+  }
+  .top .fsBtn {
+    width: 36px;
+    height: 40px;
+  }
+  .switchRoom {
+    width: 44px;
+    height: 40px;
+    padding: 0;
+    justify-content: center;
+  }
+  .switchRoom span {
+    display: none;
+  }
+  .inv {
+    gap: 6px;
   }
 }

@@ -207,7 +207,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Su GameLake non devi mai tirare a indovinare. Ogni campo è generato in modo da poter essere risolto con la logica fin dal primo tocco, quindi se sei bloccato c'è sempre una deduzione da trovare. Tocca **Insegnami** e la tartaruga Hops evidenzia i numeri da leggere e le caselle che decidono, spiegandoti il perché in parole semplici. In più hai un salvagente che ti salva una volta per partita.",
+          text: "Su GameLake non devi mai tirare a indovinare. Ogni campo è generato in modo da poter essere risolto con la logica fin dal primo tocco, quindi se sei bloccato c'è sempre una deduzione da trovare. Tocca **Insegnami** e la tartaruga Hops evidenzia i numeri da leggere e le caselle che decidono, spiegandoti il perché in parole semplici. In più hai un quadrifoglio che ti salva una volta per partita.",
         },
       ],
     },

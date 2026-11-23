@@ -27,7 +27,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "Every brick breaker game lets you steer the ball through the paddle. On GameLake, the spot where the ball lands on the chrome paddle decides its new direction: the middle sends it almost straight up, halfway out gives a gentle lean, and the very end gives the steepest angle.",
+          text: "Every brick breaker game lets you steer the ball through the paddle. On GameLake, the spot where the ball lands on the wooden tray decides its new direction: the middle sends it almost straight up, halfway out gives a gentle lean, and the very end gives the steepest angle.",
         },
         {
           type: "diagram",
@@ -163,7 +163,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "Check the level's goal, too. On a \"free the turtles\" level you only need to break the cages (2 hits each), and on a \"reach a score\" level you can stop worrying about the last brick once the score is there.",
+          text: "Check the level's goal, too. On a \"free the kittens\" level you only need to break the baskets (2 hits each), and on a \"reach a score\" level you can stop worrying about the last brick once the score is there.",
         },
       ],
     },

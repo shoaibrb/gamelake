@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "letters", theme: "Thanksgiving", tiles: "RISÜBK", slots: "KÜ____" },
+          diagram: { kind: "letters", look: "fridge", theme: "Thanksgiving", tiles: "RISÜBK", slots: "KÜ____" },
           alt: "Die durcheinandergewürfelten Buchstaben R I S Ü B K auf cremefarbenen Kacheln und darunter die begonnene Lösungszeile: K Ü leer leer leer leer.",
           caption: "Auf halbem Weg: Stehen die ersten Buchstaben, ist der Rest des Wortes viel leichter zu sehen.",
         },

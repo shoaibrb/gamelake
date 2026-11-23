@@ -57,6 +57,9 @@ export interface TurnPlugin<S = unknown, M = unknown> {
   /** Games with their own clocks (Chess): when the seat to move runs out of time (epoch ms), or null
    * for the table's normal turn limit. */
   deadline?(s: S): number | null;
+  /** Seconds the current step may take, instead of the game's `turnS` (doubled while everyone acts at once): Toepen's
+   *  "Next hand", which used to hold the whole table for a minute when one person didn't tap it. */
+  waitS?(s: S): number | null;
 }
 
 export type RaceAct<P> = {
@@ -117,6 +120,14 @@ export interface LivePlugin<S = unknown> {
   result(s: S): { winner: number | "draw" } | null;
   /** What goes into the table view (score etc.), sent with the normal state messages. */
   view(s: S, seat: number): unknown;
+  /** Games whose board the table writes itself, never the browser (Escape Room's fastest escapes): once a round has a
+   *  result for it, its board (`mode`) and `score`; null before that and after `boarded`. The table writes it only when
+   *  nobody at the table has a row on that board yet (a first try), then calls `boarded` with what happened. `key` names the round (a new round = a new key). */
+  board?(s: S): { mode: string; score: number; key: number } | null;
+  boarded?(s: S, how: "on" | "again" | "guest"): void;
+  /** Drop-in games (GameMeta.dropIn): a person just sat down in `seat` of the running round, taking it from Hops (a newcomer,
+   *  or someone coming back). The seat is no longer in `ctx.bots` from now on. */
+  seated?(s: S, seat: number): void;
 }
 
 export type Plugin = TurnPlugin<any, any> | RacePlugin<any, any> | LivePlugin<any>; // eslint-disable-line @typescript-eslint/no-explicit-any

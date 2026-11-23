@@ -1,5 +1,6 @@
 "use client";
 
+import { setPlayLink } from "../shared/playLink";
 import { useCallback, useEffect, useRef, useState, type PointerEvent as RPointerEvent } from "react";
 import type { Locale } from "@/lib/i18n";
 import { GameShell, type EndCard } from "../shared/GameShell";
@@ -35,7 +36,7 @@ import {
 } from "./engine";
 import { basePicture, drawSample, exportPicture, Painting, PAPER_BG, type Pt } from "./paint";
 import { loadLocal, saveLocal, type Saved } from "./store";
-import { COLOURS, dtStrings, type TipTarget } from "./strings";
+import { COLOURS, COLOUR_NAMES, dtStrings, type TipTarget } from "./strings";
 import s from "./drawtogether.module.css";
 import { useVelvet, VelvetRoot, VelvetTitle, velvetEnd, velvetCss } from "../shared/velvet/Velvet";
 import { DRAW_TITLE, VSTEPS } from "../shared/velvet/steps";
@@ -129,6 +130,8 @@ export function DrawTogether({ locale }: { locale: Locale }) {
   const vel = useVelvet("drawtogether");
   // the title card over the canvas when the game opens (not when joining a table from a link)
   const [intro, setIntro] = useState(true);
+  // the title card opened again from Menu: the drawing is still there, so it gets a ✕ back to it
+  const [introBack, setIntroBack] = useState(false);
   useEffect(() => {
     if (new URLSearchParams(window.location.search).get("table") || new URLSearchParams(window.location.search).get("play")) setIntro(false);
   }, []);
@@ -962,8 +965,8 @@ export function DrawTogether({ locale }: { locale: Locale }) {
   );
   const colours = (
     <div className={s.colours} role="group" aria-label={t.sheets.colours}>
-      {COLOURS.map((c) => (
-        <button key={c} type="button" className={`${s.dot} ${c === color ? s.dotOn : ""}`} style={{ background: c }} aria-label={c} aria-pressed={c === color} onClick={() => setColor(c)} />
+      {COLOURS.map((c, i) => (
+        <button key={c} type="button" className={`${s.dot} ${c === color ? s.dotOn : ""}`} style={{ background: c }} aria-label={COLOUR_NAMES[locale][i] ?? c} aria-pressed={c === color} onClick={() => setColor(c)} />
       ))}
       {partnerColour && !COLOURS.includes(partnerColour) && (
         <button type="button" className={`${s.dot} ${s.partner} ${partnerColour === color ? s.dotOn : ""}`} style={{ background: partnerColour }} aria-label={t.partnerColour(them)} title={t.partnerColour(them)} onClick={() => setColor(partnerColour)} />
@@ -1156,6 +1159,7 @@ export function DrawTogether({ locale }: { locale: Locale }) {
       endSkin={velvetEnd(locale)}
       look={vel.look}
       lookStyle={vel.style}
+      velvet={{ onMenu: () => (setIntro(true), setIntroBack(true)) }}
       noCoach
       help={t.help}
       lesson={lesson}
@@ -1167,8 +1171,10 @@ export function DrawTogether({ locale }: { locale: Locale }) {
             <VelvetRoot theme={vel.theme}>
               <VelvetTitle
                 locale={locale}
+                onClose={introBack ? () => setIntro(false) : undefined}
                 title={DRAW_TITLE[locale].name}
                 steps={VSTEPS.drawtogether[locale]}
+                alone={modes.some((m) => m.id === "online") ? () => { setPlayLink({ kind: "invite" }); toMode("online"); } : undefined}
                 play={{
                   label: DRAW_TITLE[locale].go,
                   onClick: () => {

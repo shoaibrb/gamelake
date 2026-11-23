@@ -38,7 +38,7 @@ const article: Article = {
         {
           type: "diagram",
           diagram: { kind: "snake", ...scene },
-          alt: "A small lake-coloured board. A green snake six squares long curls from the lower left with its head pointing right toward a red apple. A cluster of orange berries sits in the top left.",
+          alt: "A small sage-green board. A green snake six squares long curls from the lower left with its head pointing right toward a red apple. A cluster of blueberries sits in the top left.",
           caption:
             "GameLake's Snake: steer the head to the apple, and keep clear of your own tail.",
         },
@@ -145,7 +145,7 @@ const article: Article = {
           type: "ul",
           items: [
             "**Board:** 15×15 squares. The snake starts 3 squares long and speeds up a little as it grows.",
-            "**Food:** apples and berries are worth 10 points and add one square. A golden lotus is worth 50, adds three squares and fades after about seven seconds.",
+            "**Food:** apples and berries are worth 10 points and add one square. A golden pear is worth 50, adds three squares and fades after about seven seconds.",
             "**Combos:** eat again within 3.5 seconds to raise your multiplier, up to ×5.",
             "**Controls:** swipe, use the arrow keys or W, A, S, D, or tap the on-screen pad. Space pauses.",
             "**Stars:** reach a length of 10 for one star (a win), 18 for two and 30 for three.",

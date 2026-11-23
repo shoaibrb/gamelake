@@ -45,12 +45,12 @@ const en: LegalSet = {
   privacy: {
     title: "Privacy Policy",
     description: "What GameLake stores on your device and our servers, why, how long we keep it, your choices and rights, and how to delete it.",
-    updated: "2026-11-18",
+    updated: "2026-11-21",
     sections: [
       {
         heading: "The short version",
         body: [
-          "GameLake collects as little as possible. You don't need to give us your name or email to play. We don't sell your data, we don't use advertising or tracking cookies, and you can delete your account and scores at any time.",
+          "GameLake collects as little as possible. You don't need to give us your name or email to play. We don't sell your data, and you can delete your account and scores at any time. Games never show ads; our guide pages may show ads from Google, which use cookies only with your consent where the law requires it.",
         ],
       },
       {
@@ -61,6 +61,7 @@ const en: LegalSet = {
         heading: "What is stored on your device",
         body: [
           "To make the games work, we keep a few things in your browser's local storage: your game progress and saved games, settings such as sound, your level, XP and the rewards you use, and, once you've finished a game, a random session key that links this device to your guest player or account.",
+          "While a tab is open, it also keeps a short marker of the newest data it has received from our database, so the pages you open next show your latest scores and settings. It holds nothing about you and is removed when you close the tab.",
           "This stays on your device. You can remove it at any time by clearing this site's data in your browser.",
         ],
       },
@@ -68,7 +69,7 @@ const en: LegalSet = {
         heading: "What is stored on our servers",
         body: [
           "Player profile: a random player ID, your nickname (a random one like \"Ripple902\" until you change it), your level, the rewards you use and game progress, so it can be restored on another device. We also keep an approximate country (a two-letter code from Cloudflare, never your IP address or city), shown to our team next to your profile.",
-          "Account (only if you create one): your username and a securely hashed password. We never store your password itself, and we don't ask for an email address.",
+          "Account (only if you create one): your username and a securely hashed password. We never store your password itself, and we don't ask for an email address. If you can't get into your account, our team can make a one-time link (it works once, for 24 hours) for you to choose a new password; we never see it. We keep a note of changes our team makes to an account, such as a corrected score or a reward given, until the account is deleted.",
           "Scores: the game, mode, score, whether you won and when you played, so leaderboards and your history work. Your nickname, level, frame and title are shown publicly on leaderboards.",
           "Anonymous usage counts: each day we count how many times pages are opened and games are started and finished, by language and type of device (phone, tablet or desktop). These counts are not linked to you, your device or your IP address. To tell visitors apart from page views, each visit also gets a daily visitor code: a one-way code made from your IP address and browser type mixed with a random key that changes every day and is then deleted. We never store the IP address; the code can't be traced back to you, is different every day and is deleted after 35 days.",
           "Visit and game activity: during a visit we record which games you open, start, finish or leave, how long you actively play (only while the page is open and you are using it), and whether you share a game, invite a friend or ask for a rematch, with your country code, type of device, language and where you came from (for example a search engine, the app that opened the link, or a link's campaign tags) and the page you arrived on. If you have an account or a guest profile, this is linked to it so our team can see a player's activity. To count returning visitors we set a cookie, gl_v, holding a random code. It is only sent to our counting address, lasts 13 months and is renewed when you come back. Where the law requires consent (the EU/EEA, the UK, Switzerland, Türkiye and Brazil) it is only set after you accept in the cookie notice, and never if your browser sends Global Privacy Control; if you decline later, it is deleted on your next visit. To leave out bots we also check whether a visit comes from a data-centre network. These records are deleted after 13 months. We also count when a sponsor's logo or button is shown or tapped, and when a sponsored reward is earned or worn, so we can tell sponsors totals; sponsors never learn who you are.",
@@ -80,8 +81,9 @@ const en: LegalSet = {
         heading: "Chat at private tables",
         body: [
           "At tables you open with a friend's link, players with an account who have finished 3 online games can type messages; quick-match tables only have preset emotes. Chat is for people aged 13 and over.",
-          "Every typed message is kept with your player ID, username, the table code, the game and the time, including messages our automatic filter stopped (never shown to anyone). We keep them for 30 days so we can check reports and keep players safe, then delete them.",
+          "Every typed message is kept with your player ID, username, the table code, the game and the time, including messages our automatic filter stopped (never shown to anyone). We keep them for 30 days so we can check reports and keep players safe, then delete them. If a player is reported, warned, muted or banned, their messages are kept with that case for up to 1 year instead.",
           "If someone reports a player, the report keeps a copy of the table's recent messages. Reports, mutes and bans, and any appeal you send, are kept for 1 year, as a record of how we handled them, and may be shared with the authorities if the law requires it. Hiding someone's messages only changes your own screen and isn't stored.",
+          "So that banned players can't just make a new account, we also keep a coded fingerprint of the network you type from: a one-way, keyed hash of your IP address (the address itself is never stored). It is deleted after 30 days. If an account is banned, the fingerprints of its networks are kept while the ban lasts, at most 30 days, and a new account made after the ban that types from one of them is held until we have looked. Accounts made before the ban are never affected.",
           "The filter and the automatic mutes run on our servers; a person on our team reviews reports and appeals. You can appeal a mute or ban from the chat box once.",
         ],
       },
@@ -108,13 +110,21 @@ const en: LegalSet = {
       {
         heading: "Cookies",
         body: [
-          "GameLake does not use cookies for playing. We set one security cookie for site administrators. We also use Google Analytics (Google Ireland Limited and Google LLC), which sets the cookies _ga and _ga_ followed by a code. They last up to 2 years and help us see which pages and games people use, with your IP address anonymised. Where the law requires your consent (the EU/EEA, the UK, Switzerland, Türkiye and Brazil) we ask once, with a small notice, and nothing from Google loads unless you accept; \"Decline\" works as well as \"Accept\". Elsewhere, including the United States, Google Analytics runs unless you opt out. Everywhere you can change your choice at any time with \"Cookie settings\" in the footer (declining deletes the cookies), and we honour the Global Privacy Control signal from your browser. If we add advertising in the future, we will ask for your consent where the law requires it and update this policy first. Our own visit counter also sets one cookie, gl_v (a random code for counting returning visitors, 13 months), under the same consent rules.",
+          "GameLake does not use cookies for playing. We set one security cookie for site administrators. We also use Google Analytics (Google Ireland Limited and Google LLC), which sets the cookies _ga and _ga_ followed by a code. They last up to 2 years and help us see which pages and games people use, with your IP address anonymised. Where the law requires your consent (the EU/EEA, the UK, Switzerland, Türkiye and Brazil) we ask once, with a small notice, and nothing from Google loads unless you accept; \"Decline\" works as well as \"Accept\". Elsewhere, including the United States, Google Analytics runs unless you opt out. Everywhere you can change your choice at any time with \"Cookie settings\" in the footer (declining deletes the cookies), and we honour the Global Privacy Control signal from your browser. In the EU/EEA, the UK and Switzerland, this notice may be Google's consent message, which also asks about ads on our guide pages (see \"Ads on guide pages\"). Our own visit counter also sets one cookie, gl_v (a random code for counting returning visitors, 13 months), under the same consent rules.",
+        ],
+      },
+      {
+        heading: "Ads on guide pages",
+        body: [
+          "Our strategy guides may show ads from Google AdSense (Google Ireland Limited and Google LLC). Games, game pages and the home page never show ads. On guide pages, Google and its ad partners may use cookies and similar technologies to show ads, limit how often you see them, measure them and prevent fraud, and, if you allow it, to choose ads based on your interests. Google acts as a separate controller for this; you can read how Google uses data at [policies.google.com/technologies/partner-sites](https://policies.google.com/technologies/partner-sites).",
+          "In the EU/EEA, the UK and Switzerland we ask for your consent with Google's consent message, which lists the purposes and ad partners; you can accept, refuse or choose, and change your mind at any time with \"Cookie settings\" in the footer. If you refuse, guide pages may still show basic ads that don't use cookies to profile you. In the United States you can turn off personalised ads with the privacy link Google shows on guide pages, or at any time at [myadcenter.google.com](https://myadcenter.google.com).",
         ],
       },
       {
         heading: "Who else processes data",
         body: [
           "The site is hosted by Cloudflare, which delivers the pages and stores the database. Like any web host, Cloudflare processes your IP address to deliver the site and protect it from attacks. If you accept analytics cookies, Google (Google Analytics) also receives your page views and an anonymised IP address, and acts as our processor; data may be transferred outside your country under Google's standard safeguards. Otherwise we don't share your data with anyone else.",
+          "On guide pages, Google (AdSense) and the ad partners listed in Google's consent message receive data such as your IP address and device information to show and measure ads, as described in \"Ads on guide pages\".",
         ],
       },
       {
@@ -144,7 +154,7 @@ const en: LegalSet = {
   terms: {
     title: "Terms of Use",
     description: "The simple rules for using GameLake: accounts and nicknames, playing fair, our content, embedding our games, game submissions and changes.",
-    updated: "2026-11-18",
+    updated: "2026-11-21",
     sections: [
       {
         heading: "Using GameLake",
@@ -168,7 +178,7 @@ const en: LegalSet = {
         heading: "Chat",
         body: [
           "Be kind. No insults, hate, sexual talk, threats, spam or ads, and never ask for or share personal details (real names, addresses, phone numbers, social media or other apps). Don't try to get around the filter.",
-          "Messages that break these rules are stopped automatically, and repeating them mutes you: 2 in 10 minutes for an hour, a third in a day for 24 hours. Reports from 2 people mute you until we have looked. We may warn, mute or ban anyone from chat, or close their account; 3 confirmed warnings or mutes in a year mean a 7-day chat ban. You can appeal once from the chat box.",
+          "Messages that break these rules are stopped automatically, and repeating them mutes you: 2 in 10 minutes for an hour, a third in a day for 24 hours. Reports from 2 people mute you until we have looked. We may warn, mute or ban anyone from chat, or close their account; 3 confirmed warnings or mutes in a year mean a 7-day chat ban. You can appeal once from the chat box. Making a new account to get around a ban isn't allowed: new accounts that chat from a banned player's network are held until we have looked.",
         ],
       },
       {

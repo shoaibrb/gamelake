@@ -42,8 +42,6 @@ export type MorrisStrings = {
   safeInMill: string;
   /** The "no flying" rule switch. */
   noFly: string;
-  noFlyNext: (on: boolean) => string;
-  noFlyNow: (on: boolean) => string;
   /** Online: which colour you have this round. */
   onlineWhite: string;
   onlineBlack: string;
@@ -86,8 +84,6 @@ export const morrisStrings: Record<Locale, MorrisStrings> = {
     stuck: "That piece has no free point next to it.",
     safeInMill: "That one sits in a mill, so it's safe. Pick a glowing piece.",
     noFly: "No flying",
-    noFlyNext: (on) => (on ? "No flying from the next game on." : "Flying is back from the next game on."),
-    noFlyNow: (on) => (on ? "No flying: with three pieces you still move one step." : "Flying is on: with three pieces left you may fly."),
     onlineWhite: "You're White this round, so you go first.",
     onlineBlack: "You're Black this round. White goes first, then you.",
     reason: {
@@ -159,8 +155,6 @@ export const morrisStrings: Record<Locale, MorrisStrings> = {
     stuck: "Esa ficha no tiene ningún punto libre al lado.",
     safeInMill: "Esa está en un molino y no se puede quitar. Elige una ficha brillante.",
     noFly: "Sin volar",
-    noFlyNext: (on) => (on ? "Sin volar a partir de la próxima partida." : "Se vuelve a volar a partir de la próxima partida."),
-    noFlyNow: (on) => (on ? "Sin volar: con tres fichas sigues moviendo un paso." : "Se puede volar: con tres fichas vuelas a cualquier punto."),
     onlineWhite: "Esta ronda llevas las blancas: empiezas tú.",
     onlineBlack: "Esta ronda llevas las negras: empiezan las blancas.",
     reason: {
@@ -232,8 +226,6 @@ export const morrisStrings: Record<Locale, MorrisStrings> = {
     stuck: "Essa peça não tem nenhum ponto livre do lado.",
     safeInMill: "Essa está numa trilha e não pode sair. Escolha uma peça brilhante.",
     noFly: "Sem voar",
-    noFlyNext: (on) => (on ? "Sem voar a partir da próxima partida." : "Voar volta a valer a partir da próxima partida."),
-    noFlyNow: (on) => (on ? "Sem voar: com três peças você continua andando um passo." : "Voar vale: com três peças você voa para qualquer ponto."),
     onlineWhite: "Nesta rodada você está com as brancas e começa.",
     onlineBlack: "Nesta rodada você está com as pretas. As brancas começam.",
     reason: {
@@ -305,8 +297,6 @@ export const morrisStrings: Record<Locale, MorrisStrings> = {
     stuck: "O taşın yanında boş nokta yok.",
     safeInMill: "O taş üçlemede, alınamaz. Parlayan bir taş seç.",
     noFly: "Uçmak yok",
-    noFlyNext: (on) => (on ? "Bir sonraki oyundan itibaren uçmak yok." : "Bir sonraki oyundan itibaren uçmak serbest."),
-    noFlyNow: (on) => (on ? "Uçmak yok: üç taşla da bir adım ilerlersin." : "Uçmak serbest: üç taş kalınca istediğin noktaya uçarsın."),
     onlineWhite: "Bu turda Beyaz sensin, ilk hamle senin.",
     onlineBlack: "Bu turda Siyah sensin. Önce Beyaz oynar, sonra sen.",
     reason: {
@@ -378,8 +368,6 @@ export const morrisStrings: Record<Locale, MorrisStrings> = {
     stuck: "Ce pion n'a aucun point libre à côté.",
     safeInMill: "Celui-là est dans un moulin, il est protégé. Choisissez un pion lumineux.",
     noFly: "Sans vol",
-    noFlyNext: (on) => (on ? "Sans vol à partir de la prochaine partie." : "Le vol revient à partir de la prochaine partie."),
-    noFlyNow: (on) => (on ? "Sans vol : à trois pions, vous avancez toujours d'un pas." : "Vol autorisé : à trois pions, vous volez où vous voulez."),
     onlineWhite: "Vous avez les Blancs cette manche : vous commencez.",
     onlineBlack: "Vous avez les Noirs cette manche. Les Blancs commencent.",
     reason: {
@@ -451,8 +439,6 @@ export const morrisStrings: Record<Locale, MorrisStrings> = {
     stuck: "Dieser Stein hat keinen freien Punkt neben sich.",
     safeInMill: "Der steht in einer Mühle und ist geschützt. Nimm einen leuchtenden Stein.",
     noFly: "Ohne Springen",
-    noFlyNext: (on) => (on ? "Ab dem nächsten Spiel ohne Springen." : "Ab dem nächsten Spiel wird wieder gesprungen."),
-    noFlyNow: (on) => (on ? "Ohne Springen: Auch mit drei Steinen ziehst du nur einen Schritt." : "Springen erlaubt: Mit drei Steinen springst du auf jeden freien Punkt."),
     onlineWhite: "Du spielst diese Runde Weiß und fängst an.",
     onlineBlack: "Du spielst diese Runde Schwarz. Weiß fängt an.",
     reason: {
@@ -524,8 +510,6 @@ export const morrisStrings: Record<Locale, MorrisStrings> = {
     stuck: "Quella pedina non ha punti liberi accanto.",
     safeInMill: "Quella è in un mulino, quindi è al sicuro. Scegli una pedina illuminata.",
     noFly: "Senza volo",
-    noFlyNext: (on) => (on ? "Dalla prossima partita non si vola." : "Dalla prossima partita si torna a volare."),
-    noFlyNow: (on) => (on ? "Senza volo: con tre pedine ti muovi comunque di un passo." : "Volo attivo: con tre pedine puoi volare."),
     onlineWhite: "In questo turno sei il Bianco, quindi parti per primo.",
     onlineBlack: "In questo turno sei il Nero. Parte il Bianco, poi tu.",
     reason: {
@@ -597,8 +581,6 @@ export const morrisStrings: Record<Locale, MorrisStrings> = {
     stuck: "Ten pionek nie ma obok wolnego pola.",
     safeInMill: "Ten stoi w młynku, więc jest bezpieczny. Wybierz świecący pionek.",
     noFly: "Bez latania",
-    noFlyNext: (on) => (on ? "Od następnej gry bez latania." : "Od następnej gry latanie wraca."),
-    noFlyNow: (on) => (on ? "Bez latania: z trzema pionkami nadal ruszasz się o jedno pole." : "Latanie włączone: gdy zostaną ci trzy pionki, możesz latać."),
     onlineWhite: "W tej rundzie grasz białymi, więc zaczynasz.",
     onlineBlack: "W tej rundzie grasz czarnymi. Najpierw ruch białych, potem twój.",
     reason: {
@@ -670,8 +652,6 @@ export const morrisStrings: Record<Locale, MorrisStrings> = {
     stuck: "Naast die steen is geen vrij punt.",
     safeInMill: "Die staat in een molen, dus die is veilig. Kies een oplichtende steen.",
     noFly: "Niet vliegen",
-    noFlyNext: (on) => (on ? "Vanaf het volgende spel geen vliegen." : "Vanaf het volgende spel mag je weer vliegen."),
-    noFlyNow: (on) => (on ? "Niet vliegen: met drie stenen schuif je nog steeds één stap." : "Vliegen staat aan: met nog drie stenen mag je vliegen."),
     onlineWhite: "Je bent deze ronde Wit, dus jij begint.",
     onlineBlack: "Je bent deze ronde Zwart. Wit begint, daarna jij.",
     reason: {
@@ -743,8 +723,6 @@ export const morrisStrings: Record<Locale, MorrisStrings> = {
     stuck: "Den brickan har ingen ledig punkt bredvid sig.",
     safeInMill: "Den ingår i en kvarn, så den är säker. Välj en lysande bricka.",
     noFly: "Ingen flygning",
-    noFlyNext: (on) => (on ? "Ingen flygning från nästa spel." : "Flygning är tillbaka från nästa spel."),
-    noFlyNow: (on) => (on ? "Ingen flygning: med tre brickor flyttar du fortfarande ett steg." : "Flygning är på: med tre brickor kvar får du flyga."),
     onlineWhite: "Du är Vit den här omgången, så du börjar.",
     onlineBlack: "Du är Svart den här omgången. Vit börjar, sedan du.",
     reason: {
@@ -816,8 +794,6 @@ export const morrisStrings: Record<Locale, MorrisStrings> = {
     stuck: "そのコマは隣に空き点がありません。",
     safeInMill: "それはミルの中なので取れません。光っているコマを選んでください。",
     noFly: "飛ぶ禁止",
-    noFlyNext: (on) => (on ? "次のゲームから、飛ぶのは禁止になります。" : "次のゲームから、飛べるようになります。"),
-    noFlyNow: (on) => (on ? "飛ぶ禁止：コマが3つでも1歩ずつ動かします。" : "飛べるルール：コマが3つになったら好きな空き点へ飛べます。"),
     onlineWhite: "今回はあなたが白で、先手です。",
     onlineBlack: "今回はあなたが黒です。先手は白、そのあとがあなたの番です。",
     reason: {
@@ -858,6 +834,77 @@ export const morrisStrings: Record<Locale, MorrisStrings> = {
       happy: ["うまくいった！", "1つもらいました。"],
       win: ["いい勝負でした。今回は私の勝ち！", "今回は先に決めました。"],
       lost: ["お見事。やられました。", "いい勝負でした。もう一度？"],
+    },
+  },
+  ko: {
+    board: "나인 멘스 모리스 판",
+    help: "말 9개를 놓은 다음, 선을 따라 옮기세요. 세 개가 한 줄이 되면 밀이에요: 상대 말 하나를 없애요. 3개만 남으면 날 수 있어요.",
+    white: "백",
+    black: "흑",
+    whiteTurn: "백의 차례",
+    blackTurn: "흑의 차례",
+    whiteWins: "백 승리!",
+    blackWins: "흑 승리!",
+    you: "나",
+    empty: "빈 자리",
+    toPlace: (n) => `놓을 말 ${n}개`,
+    onBoard: (n) => `판 위 ${n}개`,
+    flyingTag: "날기",
+    yourPlace: "내 차례: 빈 점 아무 데나 말을 놓으세요.",
+    yourMove: "내 차례: 말을 옆의 빈 점으로 옮기세요.",
+    yourFly: "말이 3개 남았어요: 하나를 아무 빈 점으로 날릴 수 있어요.",
+    yourTake: (o) => `밀이에요! ${o.of} 빛나는 말 하나를 탭해서 없애세요.`,
+    sidePrompt: (side, what) => {
+      const w = side === 1 ? "백" : "흑";
+      if (what === "take") return `${w}이 밀을 만들었어요: ${side === 1 ? "흑" : "백"} 말 하나를 없애세요.`;
+      return what === "place" ? `${w}: 말을 놓으세요.` : what === "move" ? `${w}: 말을 옮기세요.` : `${w}: 3개 남았어요, 말을 날리세요.`;
+    },
+    hopMill: "밀이다. 네 말 하나 가져갈게.",
+    millBy: (n) => `${n}이(가) 밀을 만들었어요.`,
+    hopFlies: "말이 3개만 남아서 이제 날 수 있어.",
+    stuck: "그 말 옆에는 빈 점이 없어요.",
+    safeInMill: "그 말은 밀 안에 있어서 안전해요. 빛나는 말을 고르세요.",
+    noFly: "날기 없음",
+    onlineWhite: "이번 판은 백이라서 먼저 해요.",
+    onlineBlack: "이번 판은 흑이에요. 백이 먼저 하고, 그다음 내 차례예요.",
+    reason: {
+      stones: "말이 2개만 남음",
+      blocked: "움직일 수 없음",
+      repeat: "같은 배치가 세 번 나옴",
+      quiet: "50수 동안 밀이 없음",
+    },
+    winBody: "잘했어요. 한 판 더 할까요?",
+    loseBody: "홉스가 먼저 해냈어요. 다시 해 볼까요?",
+    drawBody: "아무도 뚫지 못했어요. 한 판 더?",
+    opp: { hop: { who: "홉스", of: "홉스의" }, friend: { who: "상대", of: "상대의" } },
+    teach: {
+      placeMill: (o) => `여기에 놓아 밀을 만들고, ${o.of} 말 하나를 없애세요.`,
+      placeBlock: (o) => `이 점을 막으세요: ${o.who}이(가) 여기에 두 개를 이어 놓아서 밀을 만들 수 있어요.`,
+      placeFork: (o) => `여기에 놓으면 두 줄에 두 개씩이 한 번에 생겨요. ${o.who}은(는) 하나만 막을 수 있어요.`,
+      placeTwo: () => "여기에 놓으면 세 번째 점이 빈 채로 두 개가 이어져요: 밀 위협이에요.",
+      placeCross: () => "이 교차점을 차지하세요: 네 줄이 만나서 나중에도 말을 자유롭게 옮길 수 있어요.",
+      place: () => "여기에 놓으세요: 말이 흩어져 있어서 막기 어려워요.",
+      moveMill: (o) => `여기로 옮겨 밀을 만들고 ${o.of} 말 하나를 없애세요.`,
+      moveDouble: () => "여기서 밀을 만드세요. 다음 차례에 되돌아가면 처음 밀이 다시 만들어져요: 더블 밀이에요.",
+      moveBlock: (o) => `여기로 옮겨 막으세요: ${o.who}이(가) 다음 차례에 이 점에서 밀을 만들 수 있어요.`,
+      moveOpen: (o) => `밀을 여세요. ${o.who}은(는) 빈자리에 닿을 수 없어서, 다음 차례에 다시 밀을 만들 수 있어요.`,
+      moveTrap: (o) => `여기로 옮겨 ${o.of} 말을 가두세요. 움직일 수 없는 쪽이 져요.`,
+      move: () => "이 수는 말을 안전하고 자유롭게 지켜 줘요.",
+      flyMill: (o) => `여기로 날아가 밀을 만들고 ${o.of} 말 하나를 없애세요.`,
+      flyBlock: (o) => `여기로 날아가 ${o.who}이(가) 만들려는 밀을 막으세요.`,
+      fly: () => "여기로 날아가세요: 말 3개를 위험에서 지켜 줘요.",
+      takeThreat: () => "이 말을 없애세요: 밀을 만드는 데 도움이 되려던 참이에요.",
+      takeBlock: () => "이 말을 없애세요: 내 두 개짜리 줄을 막고 있어요.",
+      takeMill: (o) => `${o.of} 말이 모두 밀 안에 있어서 밀에서 하나를 가져갈 수 있어요. 이 말이 가장 아파요.`,
+      take: () => "이 말을 없애세요: 상대 쪽에서 가장 쓸모 있는 말이에요.",
+    },
+    hop: {
+      idle: ["네 차례야.", "준비되면 해."],
+      think: ["생각 좀 해 볼게…", "이번엔 어느 점으로…"],
+      nervous: ["멋진 밀이네.", "그건 못 봤다."],
+      happy: ["잘 풀렸다.", "하나 잡았다."],
+      win: ["좋은 게임이었어. 이번 판은 내 거야.", "이번엔 내가 먼저 해냈어."],
+      lost: ["잘했어. 내가 졌다.", "좋은 게임이었어. 한 판 더?"],
     },
   },
 };

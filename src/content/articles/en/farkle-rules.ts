@@ -52,7 +52,7 @@ const article: Article = {
               { label: "Bank", dice: [], pts: "650" },
             ],
           },
-          alt: "Dice rows. Roll 1: 1, 4, 5, 2, 6, 6 with the 1 and the 5 ringed in lime, plus 150. Roll 2, with four dice: 5, 5, 5, 2 with the three 5s ringed, plus 500. Then Bank: 650.",
+          alt: "Dice rows. Roll 1: 1, 4, 5, 2, 6, 6 with the 1 and the 5 ringed in amber, plus 150. Roll 2, with four dice: 5, 5, 5, 2 with the three 5s ringed, plus 500. Then Bank: 650.",
           caption: "Keep the 1 and the 5 (150), roll four dice, get three 5s (500), then bank 650 rather than risk one last die.",
         },
       ],

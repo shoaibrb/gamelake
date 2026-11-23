@@ -1,9 +1,11 @@
 "use client";
 
+import { gameName } from "@/lib/gameNames";
 import { UndoIcon } from "../shared/UndoIcon";
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import type { Locale } from "@/lib/i18n";
 import { useTableSize } from "../cards/useTableSize";
+import { useTableHeight } from "../cards/meldLayout";
 import { celebrate } from "../cards/Cascade";
 import { CardBoard, type BoardPile, type CardMark } from "../cards/CardBoard";
 import { label, mulberry32, rankOf, type Card } from "../cards/cards";
@@ -154,6 +156,8 @@ export function Golf({ locale }: { locale: Locale }) {
   }, [state]);
   const wrap = useRef<HTMLDivElement>(null);
   const size = useTableSize(wrap, !!state);
+  // the table's own height (approved table layout, 23 Nov 2026): full screen grows the cards
+  const tableH = useTableHeight(wrap);
   const stage = useRef<HTMLDivElement>(null);
   const particles = useRef<ParticlesHandle>(null);
   const day = useRef<string | null>(null);
@@ -505,10 +509,10 @@ export function Golf({ locale }: { locale: Locale }) {
     const gap = phone ? 4 : Math.max(6, Math.round(W * 0.012));
     const pad = phone ? 2 : 8;
     let cw = (W - pad * 2 - gap * (COLS - 1)) / COLS;
-    const availH = Math.max(360, size.avail - (phone ? 350 : 380));
+    const availH = Math.max(360, tableH - (phone ? 20 : 40));
     const stepK = 0.4;
     const gapK = 0.3;
-    cw = Math.min(cw, availH / (1.4 * (2 + (DEPTH - 1) * stepK + gapK)), 96);
+    cw = Math.min(cw, availH / (1.4 * (2 + (DEPTH - 1) * stepK + gapK)), 140);
     const ch = Math.round(cw * 1.4);
     cw = Math.round(cw);
     const step = Math.round(ch * stepK);
@@ -517,7 +521,7 @@ export function Golf({ locale }: { locale: Locale }) {
     const width = cw * COLS + gap * (COLS - 1) + pad * 2;
     const height = rowY + ch + pad;
     return { cw, ch, gap, pad, step, colsH, rowY, width, height };
-  }, [size]);
+  }, [size, tableH]);
 
   const stockX = geo.pad;
   const wasteX = geo.pad + Math.round((geo.cw + geo.gap) * 1.25);
@@ -567,7 +571,7 @@ export function Golf({ locale }: { locale: Locale }) {
     return m;
   }, [state, mode, playing]);
 
-  if (!state || !round) return <div style={{ minHeight: 520 }} />;
+  if (!state || !round) return <div data-gl-wait="" style={{ minHeight: 520 }} />;
 
   const modes = [
     { id: "easy", label: c.easy },
@@ -584,6 +588,7 @@ export function Golf({ locale }: { locale: Locale }) {
   return (
     <GameShell
       locale={locale}
+      room={{ id: "golf", title: gameName("golf", locale), barBelow: true }}
       scene="solitaire"
       modes={modes}
       mode={mode}

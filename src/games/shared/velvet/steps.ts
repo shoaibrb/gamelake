@@ -14,6 +14,7 @@ export const VSTEPS: Record<string, Record<Locale, readonly [string, string, str
     nl: ["Kies de kaart die je het leukst vindt. Alleen jij ziet hem.", "Raad dan welke kaart je partner koos.", "Bekijk je matches, je verrassingen en wat je elkaar kunt vragen."],
     sv: ["Välj det kort du gillar mest. Bara du ser det.", "Gissa sedan vilket kort din partner valde.", "Se era matchningar, överraskningar och vad ni kan fråga varandra."],
     ja: ["好きなほうのカードを選びます。選んだカードはあなただけに見えます。", "次に、パートナーが選んだカードを予想します。", "ふたりの一致、意外な答え、聞いてみたいことがわかります。"],
+    ko: ["더 마음에 드는 카드를 고르세요. 나만 볼 수 있어요.", "그다음 상대가 어떤 카드를 골랐을지 맞혀 보세요.", "통한 것, 의외인 것, 서로 물어볼 거리를 확인해요."],
   },
   drawtogether: {
     en: ["Pick a tool and a colour, then draw with your finger, mouse or pen.", "Online, you both paint the same canvas and see each other's lines live.", "Tap Save to keep the picture on your device."],
@@ -27,6 +28,7 @@ export const VSTEPS: Record<string, Record<Locale, readonly [string, string, str
     nl: ["Kies een gereedschap en een kleur en teken met je vinger, muis of pen.", "Online schilder je samen op hetzelfde canvas en zie je elkaars lijnen live.", "Tik op Opslaan om de tekening op je apparaat te bewaren."],
     sv: ["Välj verktyg och färg och rita sedan med fingret, musen eller pennan.", "Online målar ni på samma duk och ser varandras streck live.", "Tryck på Spara för att behålla bilden på din enhet."],
     ja: ["ツールと色を選んで、指やマウス、ペンで描きましょう。", "オンラインなら、ふたりで同じキャンバスに描いて、相手の線がリアルタイムで見えます。", "「保存」をタップすると、絵を端末に残せます。"],
+    ko: ["도구와 색을 고르고 손가락, 마우스, 펜으로 그리세요.", "온라인에서는 둘이 같은 캔버스에 그리고 서로의 선이 바로 보여요.", "저장을 누르면 그림이 기기에 남아요."],
   },
 };
 
@@ -43,4 +45,5 @@ export const DRAW_TITLE: Record<Locale, { name: string; go: string }> = {
   nl: { name: "Samen tekenen", go: "Begin met tekenen" },
   sv: { name: "Rita tillsammans", go: "Börja rita" },
   ja: { name: "いっしょにお絵かき", go: "描きはじめる" },
+  ko: { name: "함께 그리기", go: "그리기 시작" },
 };

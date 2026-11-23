@@ -178,7 +178,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Al principio es mucho que contar, y por eso el [Mancala de GameLake](/es/juegos/mancala/) muestra el número de piedras de cada hoyo y, mientras siembras, una cuenta en verde lima de las piedras que te quedan en la mano. Juega contra Hops en Fácil para practicar la cuenta, usa **Enséñame** cuando tengas dudas y después sube a Difícil: ahí Hops calcula unas once jugadas por adelantado. Cuando domines lo básico, el puzle diario te propone cada día un final de partida nuevo que ganar.",
+          text: "Al principio es mucho que contar, y por eso el [Mancala de GameLake](/es/juegos/mancala/) muestra el número de piedras de cada hoyo y, mientras siembras, una cuenta dorada de las piedras que te quedan en la mano. Juega contra Hops en Fácil para practicar la cuenta, usa **Enséñame** cuando tengas dudas y después sube a Difícil: ahí Hops calcula unas once jugadas por adelantado. Cuando domines lo básico, el puzle diario te propone cada día un final de partida nuevo que ganar.",
         },
       ],
     },

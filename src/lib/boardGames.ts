@@ -25,6 +25,16 @@ export const scoreGames = [
   "wordhive",
   "tangram",
   "fruitmerge",
+  "applegame",
+  "spotdiff",
+  "hidden",
+  "reaction",
+  "typing",
+  "maze",
+  "wordchain",
+  "stop",
+  "colorbynumber",
+  "colorlines",
   "spacerocks",
   "minigolf",
   "brickbreaker",
@@ -41,13 +51,30 @@ export const scoreGames = [
   "golf",
   "tripeaks",
   "hangman",
+  // Goo Squad: the most of the mat a squad held while you were in it (cells)
+  "goosquad",
+  // Kite Fight: the longest string you held in a run (metres)
+  "kitefight",
+  // Firefly Choir: the biggest choir you led in a run (fireflies)
+  "fireflychoir",
   // co-op games for two (17 Nov 2026): Duet's song score, Heartstring's and Seesaw's stars, Escape Room's fastest escape
   "duet",
   "heartstring",
+  "cindercove",
+  "huddleup",
   "seesaw",
   "escaperoom",
 ] as const;
-export const vsGames = ["tictactoe", "connect4", "gomoku", "chess", "battleship", "checkers", "reversi", "ludo", "dominoes", "airhockey", "pingpong", "tabletennis", "pool", "stickragdoll", "mancala", "hearts", "crazyeights", "spades", "belote", "klaverjassen", "toepen", "plump", "chinesecheckers", "batak", "farkle", "okey", "backgammon", "yatzy", "dotsandboxes", "cribbage", "memory", "pinochle", "shutthebox", "morris", "truco", "burraco", "scala40", "machiavelli", "briscola", "scopa", "tressette", "hopsketch", "xmasquiz", "bingo"] as const;
+export const vsGames = ["threelegged", "tictactoe", "connect4", "gomoku", "chess", "battleship", "checkers", "reversi", "ludo", "yutnori", "janggi", "shogi", "go", "dominoes", "airhockey", "pingpong", "tabletennis", "pool", "penalty", "stickragdoll", "mancala", "hearts", "crazyeights", "spades", "belote", "klaverjassen", "toepen", "plump", "chinesecheckers", "batak", "farkle", "okey", "okey101", "backgammon", "yatzy", "dotsandboxes", "cribbage", "memory", "pinochle", "shutthebox", "morris", "truco", "burraco", "scala40", "machiavelli", "briscola", "scopa", "koikoi", "daifugo", "karuta", "tressette", "hopsketch", "xmasquiz", "bingo"] as const;
 export const boardGames = new Set<string>([...scoreGames, ...vsGames]);
 /** Does this game have leaderboards at all? Games that never send a score show none (no empty Easy/Medium/Hard boards). */
 export const hasBoards = (game: string) => boardGames.has(game);
+
+/**
+ * Boards the table server writes itself, never the browser (functions/api refuses posts for these games): Escape Room keeps one
+ * board per case (mode = the case id, fastest escape in seconds with the hint costs), and only a first escape counts, so a
+ * replay or a run guided by someone who knows the answers stays off it (tables/src/index.ts `writeBoard`).
+ */
+export const serverBoards: Record<string, readonly string[]> = {
+  escaperoom: ["clockmaker", "sleeper", "suite", "gallery"],
+};

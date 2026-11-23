@@ -43,7 +43,7 @@ const article: TranslatedArticle = {
       "blocks": [
         {
           "type": "p",
-          "text": "Después de las aperturas, busca el tablero con más naranja: aquel en el que solo encajan una o dos palabras. Resuélvelo, y las letras que confirmes ahí suelen ayudar en los demás."
+          "text": "Después de las aperturas, busca el tablero con más verde: aquel en el que solo encajan una o dos palabras. Resuélvelo, y las letras que confirmes ahí suelen ayudar en los demás."
         },
         {
           "type": "diagram",
@@ -57,7 +57,7 @@ const article: TranslatedArticle = {
               "PANEL"
             ]
           },
-          "alt": "El cuarto intento, PANEL, resuelve ese tablero: las cinco casillas en naranja.",
+          "alt": "El cuarto intento, PANEL, resuelve ese tablero: las cinco casillas en verde.",
           "caption": "Un tablero resuelto en cuatro intentos; quedan cinco intentos para tres tableros."
         }
       ]
@@ -76,7 +76,7 @@ const article: TranslatedArticle = {
       "blocks": [
         {
           "type": "p",
-          "text": "Cada tecla tiene un parche por tablero. Una letra oscura en tres tableros y turquesa en uno te dice exactamente qué tablero la necesita. Antes de cada intento, revisa los parches de las letras que piensas usar."
+          "text": "Cada tecla tiene un parche por tablero. Una letra oscura en tres tableros y amarilla en uno te dice exactamente qué tablero la necesita. Antes de cada intento, revisa los parches de las letras que piensas usar."
         }
       ]
     },
@@ -110,7 +110,7 @@ const article: TranslatedArticle = {
     ],
     [
       "¿Qué tablero debo resolver primero?",
-      "El que tenga menos palabras posibles, normalmente el que tiene más casillas naranjas."
+      "El que tenga menos palabras posibles, normalmente el que tiene más casillas verdes."
     ],
     [
       "¿Cómo evito quedarme sin intentos?",

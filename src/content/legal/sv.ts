@@ -45,12 +45,12 @@ const sv: LegalSet = {
   privacy: {
     title: "Integritetspolicy",
     description: "Vad GameLake sparar på din enhet och på våra servrar, varför, hur länge, vilka val och rättigheter du har och hur du raderar det.",
-    updated: "2026-11-18",
+    updated: "2026-11-21",
     sections: [
       {
         heading: "Kort version",
         body: [
-          "GameLake samlar in så lite som möjligt. Du behöver inte uppge ditt namn eller din e-postadress för att spela. Vi säljer inte dina uppgifter, vi använder varken reklam- eller spårningscookies, och du kan när som helst radera ditt konto och dina poäng.",
+          "GameLake samlar in så lite som möjligt. Du behöver inte ge oss ditt namn eller din e-postadress för att spela. Vi säljer inte dina uppgifter, och du kan radera ditt konto och dina poäng när du vill. Spelen visar aldrig reklam; våra guider kan visa annonser från Google, som bara använder kakor med ditt samtycke där lagen kräver det.",
         ],
       },
       {
@@ -61,6 +61,7 @@ const sv: LegalSet = {
         heading: "Vad som sparas på din enhet",
         body: [
           "För att spelen ska fungera sparar vi några saker i webbläsarens lokala lagring: dina framsteg och sparade spel, inställningar som ljud, din nivå, din XP och de belöningar du använder. När du har spelat klart ett spel sparas även en slumpmässig sessionsnyckel som kopplar den här enheten till din gästspelare eller ditt konto.",
+          "Medan en flik är öppen sparar den också en kort markör för de senaste uppgifterna den har fått från vår databas, så att sidorna du öppnar sedan visar dina senaste poäng och inställningar. Den innehåller inget om dig och tas bort när du stänger fliken.",
           "Det här stannar på din enhet. Du kan när som helst ta bort det genom att rensa webbplatsens data i webbläsaren.",
         ],
       },
@@ -68,7 +69,7 @@ const sv: LegalSet = {
         heading: "Vad som sparas på våra servrar",
         body: [
           "Spelarprofil: ett slumpmässigt spelar-ID, ditt smeknamn (ett slumpmässigt som ”Ripple902” tills du byter), din nivå, de belöningar du använder och dina framsteg, så att allt kan återställas på en annan enhet. Vi sparar också ett ungefärligt land (en tvåbokstavskod från Cloudflare, aldrig din IP-adress eller stad), som visas för vårt team bredvid din profil.",
-          "Konto (bara om du skapar ett): ditt användarnamn och ett lösenord som sparas säkert som hash. Vi lagrar aldrig själva lösenordet och vi frågar inte efter någon e-postadress.",
+          "Konto (bara om du skapar ett): ditt användarnamn och ett lösenord som sparas säkert som hash. Vi lagrar aldrig själva lösenordet och vi frågar inte efter någon e-postadress. Kommer du inte in på ditt konto kan vårt team skapa en engångslänk (fungerar en gång, i 24 timmar) där du väljer ett nytt lösenord; vi ser det aldrig. Vi antecknar ändringar som vårt team gör på ett konto, till exempel ett rättat resultat eller en given belöning, tills kontot raderas.",
           "Poäng: spelet, läget, poängen, om du vann och när du spelade, så att topplistorna och din historik fungerar. Ditt smeknamn, din nivå, din ram och din titel visas öppet på topplistorna.",
           "Anonym användningsstatistik: varje dag räknar vi hur många gånger sidor öppnas och spel startas och avslutas, fördelat på språk och typ av enhet (mobil, surfplatta eller dator). Statistiken är inte kopplad till dig, din enhet eller din IP-adress. För att kunna skilja besökare från sidvisningar får varje besök också en daglig besökskod: en enkelriktad kod som skapas av din IP-adress och webbläsartyp blandat med en slumpmässig nyckel som byts varje dag och sedan raderas. Vi sparar aldrig IP-adressen. Koden kan inte spåras tillbaka till dig, är olika varje dag och raderas efter 35 dagar.",
           "Besöks- och spelaktivitet: under ett besök sparar vi vilka spel du öppnar, startar, spelar klart eller lämnar, hur länge du spelar aktivt (bara medan sidan är öppen och du använder den) och om du delar ett spel, bjuder in någon eller ber om returmatch, tillsammans med landskod, typ av enhet, språk och varifrån du kom (till exempel en sökmotor, appen som öppnade länken eller länkens kampanjtaggar) och sidan du kom in på. Om du har ett konto eller en gästprofil kopplas detta till den, så att vårt team kan se en spelares aktivitet. För att räkna återkommande besökare sätter vi en cookie, gl_v, med en slumpmässig kod. Den skickas bara till vår räkneadress, gäller i 13 månader och förnyas när du kommer tillbaka. Där lagen kräver samtycke (EU/EES, Storbritannien, Schweiz, Turkiet och Brasilien) sätts den först när du godkänner i cookiemeddelandet, och aldrig om din webbläsare skickar signalen Global Privacy Control; om du senare tackar nej raderas den vid ditt nästa besök. För att hålla bottar utanför kontrollerar vi också om ett besök kommer från ett datacenters nätverk. Uppgifterna raderas efter 13 månader. Vi räknar också när en sponsors logotyp eller knapp visas eller trycks på, och när en sponsrad belöning tjänas in eller används, så att vi kan ge sponsorer totalsiffror; sponsorer får aldrig veta vem du är.",
@@ -80,8 +81,9 @@ const sv: LegalSet = {
         heading: "Chatt vid privata bord",
         body: [
           "Vid bord som öppnas med en väns länk kan spelare med konto som har spelat klart 3 onlinespel skriva meddelanden; vid snabbmatchningsbord finns bara färdiga emotes. Chatten är för dig som är 13 år eller äldre.",
-          "Varje skrivet meddelande sparas med ditt spelar-id, ditt användarnamn, bordets kod, spelet och tiden, även meddelanden som vårt automatiska filter stoppade (de visas aldrig för någon). Vi sparar dem i 30 dagar så att vi kan granska anmälningar och skydda spelarna, och raderar dem sedan.",
+          "Varje skrivet meddelande sparas med ditt spelar-id, ditt användarnamn, bordets kod, spelet och tiden, även meddelanden som vårt automatiska filter stoppade (de visas aldrig för någon). Vi sparar dem i 30 dagar så att vi kan granska anmälningar och skydda spelarna, och raderar dem sedan. Om en spelare anmäls, varnas, tystas eller stängs av sparas spelarens meddelanden med det ärendet i upp till 1 år.",
           "Om någon anmäler en spelare sparas en kopia av bordets senaste meddelanden med anmälan. Anmälningar, tystningar och avstängningar, och överklaganden du skickar, sparas i 1 år som underlag för hur vi hanterade dem och kan lämnas till myndigheter om lagen kräver det. Att dölja någons meddelanden ändrar bara din egen skärm och sparas inte.",
+          "För att avstängda spelare inte bara ska kunna skapa ett nytt konto sparar vi också ett kodat fingeravtryck av nätverket du skriver från: en envägs-hash med nyckel av din IP-adress (själva adressen sparas aldrig). Det raderas efter 30 dagar. Om ett konto stängs av sparas fingeravtrycken av dess nätverk så länge avstängningen pågår, högst 30 dagar, och ett nytt konto som skapats efter avstängningen och skriver från något av dem hålls kvar tills vi har tittat. Konton som skapades före avstängningen påverkas aldrig.",
           "Filtret och de automatiska tystningarna körs på våra servrar; en person i vårt team granskar anmälningar och överklaganden. Du kan överklaga en tystning eller avstängning en gång från chatten.",
         ],
       },
@@ -108,13 +110,21 @@ const sv: LegalSet = {
       {
         heading: "Cookies",
         body: [
-          "GameLake använder inga cookies för att du ska kunna spela. Vi sätter en säkerhetscookie för sajtens administratörer. Vi använder också Google Analytics (Google Ireland Limited och Google LLC), som sätter cookies med namnen _ga och _ga_ följt av en kod. De gäller i upp till 2 år och hjälper oss att se vilka sidor och spel folk använder, med anonymiserad IP-adress. Där lagen kräver ditt samtycke (EU/EES, Storbritannien, Schweiz, Turkiet och Brasilien) frågar vi en gång med en liten ruta, och inget från Google laddas om du inte godkänner. ”Neka” fungerar lika bra som ”Godkänn”. På andra håll, bland annat i USA, körs Google Analytics om du inte väljer bort det. Överallt kan du ändra ditt val när som helst med ”Cookieinställningar” i sidfoten (om du nekar raderas cookiesen), och vi respekterar signalen Global Privacy Control från din webbläsare. Om vi i framtiden lägger till reklam frågar vi efter ditt samtycke där lagen kräver det och uppdaterar den här policyn först. Vår egen besöksräknare sätter också en cookie, gl_v (en slumpmässig kod för att räkna återkommande besökare, 13 månader), med samma regler för samtycke.",
+          "GameLake använder inga cookies för att du ska kunna spela. Vi sätter en säkerhetscookie för sajtens administratörer. Vi använder också Google Analytics (Google Ireland Limited och Google LLC), som sätter cookies med namnen _ga och _ga_ följt av en kod. De gäller i upp till 2 år och hjälper oss att se vilka sidor och spel folk använder, med anonymiserad IP-adress. Där lagen kräver ditt samtycke (EU/EES, Storbritannien, Schweiz, Turkiet och Brasilien) frågar vi en gång med en liten ruta, och inget från Google laddas om du inte godkänner. ”Neka” fungerar lika bra som ”Godkänn”. På andra håll, bland annat i USA, körs Google Analytics om du inte väljer bort det. Överallt kan du ändra ditt val när som helst med ”Cookieinställningar” i sidfoten (om du nekar raderas cookiesen), och vi respekterar signalen Global Privacy Control från din webbläsare. I EU/EES, Storbritannien och Schweiz kan den här rutan vara Googles samtyckesmeddelande, som också frågar om annonserna i våra guider (se \"Annonser i guider\"). Vår egen besöksräknare sätter också en cookie, gl_v (en slumpmässig kod för att räkna återkommande besökare, 13 månader), med samma regler för samtycke.",
+        ],
+      },
+      {
+        heading: "Annonser i guider",
+        body: [
+          "Våra strategiguider kan visa annonser från Google AdSense (Google Ireland Limited och Google LLC). Spel, spelsidor och startsidan visar aldrig reklam. I guiderna kan Google och dess annonspartner använda kakor och liknande tekniker för att visa annonser, begränsa hur ofta du ser dem, mäta dem och förhindra bedrägerier, och om du tillåter det välja annonser efter dina intressen. Google är självständigt personuppgiftsansvarigt för detta; hur Google använder uppgifter kan du läsa på [policies.google.com/technologies/partner-sites](https://policies.google.com/technologies/partner-sites).",
+          "I EU/EES, Storbritannien och Schweiz ber vi om ditt samtycke med Googles meddelande, som listar ändamålen och annonspartnerna; du kan godkänna, avvisa eller välja, och ändra dig när som helst via \"Cookie-inställningar\" längst ner på sidan. Om du avvisar kan guiderna fortfarande visa enkla annonser som inte använder kakor för att skapa en profil av dig. I USA kan du stänga av anpassade annonser via integritetslänken som Google visar i guiderna, eller när som helst på [myadcenter.google.com](https://myadcenter.google.com).",
         ],
       },
       {
         heading: "Vilka andra som behandlar uppgifter",
         body: [
           "Sajten hostas av Cloudflare, som levererar sidorna och lagrar databasen. Precis som alla webbhotell behandlar Cloudflare din IP-adress för att leverera sajten och skydda den mot attacker. Om du godkänner analyscookies får även Google (Google Analytics) dina sidvisningar och en anonymiserad IP-adress, och fungerar som vårt personuppgiftsbiträde. Uppgifter kan föras över till länder utanför ditt eget enligt Googles standardskydd. I övrigt delar vi inte dina uppgifter med någon annan.",
+          "I guiderna får Google (AdSense) och annonspartnerna i Googles samtyckesmeddelande uppgifter som din IP-adress och information om din enhet för att visa och mäta annonser, enligt \"Annonser i guider\".",
         ],
       },
       {
@@ -144,7 +154,7 @@ const sv: LegalSet = {
   terms: {
     title: "Användarvillkor",
     description: "De enkla reglerna för GameLake: konton och smeknamn, fair play, vårt innehåll, inbäddning av våra spel, spelinskick och ändringar.",
-    updated: "2026-11-18",
+    updated: "2026-11-21",
     sections: [
       {
         heading: "Så använder du GameLake",
@@ -168,7 +178,7 @@ const sv: LegalSet = {
         heading: "Chatt",
         body: [
           "Var snäll. Inga förolämpningar, inget hat, inget sexuellt prat, inga hot, ingen spam eller reklam, och fråga aldrig efter eller dela personuppgifter (riktiga namn, adresser, telefonnummer, sociala medier eller andra appar). Försök inte ta dig runt filtret.",
-          "Meddelanden som bryter mot reglerna stoppas automatiskt, och upprepar du dem blir du tystad: 2 på 10 minuter i en timme, ett tredje samma dag i 24 timmar. Anmälningar från 2 personer tystar dig tills vi har tittat. Vi kan varna, tysta eller stänga av vem som helst från chatten, eller stänga kontot; 3 bekräftade varningar eller tystningar på ett år ger 7 dagars avstängning från chatten. Du kan överklaga en gång från chatten.",
+          "Meddelanden som bryter mot reglerna stoppas automatiskt, och upprepar du dem blir du tystad: 2 på 10 minuter i en timme, ett tredje samma dag i 24 timmar. Anmälningar från 2 personer tystar dig tills vi har tittat. Vi kan varna, tysta eller stänga av vem som helst från chatten, eller stänga kontot; 3 bekräftade varningar eller tystningar på ett år ger 7 dagars avstängning från chatten. Du kan överklaga en gång från chatten. Det är inte tillåtet att skapa ett nytt konto för att komma runt en avstängning: nya konton som chattar från en avstängd spelares nätverk hålls kvar tills vi har tittat.",
         ],
       },
       {

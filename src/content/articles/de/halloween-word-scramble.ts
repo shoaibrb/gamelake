@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "letters", theme: "Halloween", tiles: "KELETST", slots: "SKE____" },
+          diagram: { kind: "letters", look: "fridge", theme: "Halloween", tiles: "KELETST", slots: "SKE____" },
           alt: "Die durcheinandergewürfelten Buchstaben K E L E T S T auf cremefarbenen Kacheln und darunter die begonnene Lösungszeile: S K E leer leer leer leer.",
           caption: "Auf halbem Weg: Stehen die ersten Buchstaben, ist der Rest des Wortes viel leichter zu sehen.",
         },

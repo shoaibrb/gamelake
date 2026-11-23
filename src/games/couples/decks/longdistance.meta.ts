@@ -15,6 +15,7 @@ export const longdistance: DeckMeta = {
     nl: "Vragen voor een latrelatie",
     sv: "Frågor för distansförhållanden",
     ja: "遠距離恋愛の質問",
+    ko: "장거리 연애 질문",
   },
   slug: {
     en: "long-distance-relationship-questions",
@@ -28,6 +29,7 @@ export const longdistance: DeckMeta = {
     nl: "latrelatie-vragen",
     sv: "distansforhallande-fragor",
     ja: "enkyori-shitsumon",
+    ko: "long-distance-relationship-questions",
   },
   blurb: {
     en: "100 cards for couples who are apart: share your day, say what you feel, plan your future and play on the call.",
@@ -41,6 +43,7 @@ export const longdistance: DeckMeta = {
     nl: "100 kaarten voor koppels die ver van elkaar zijn: deel je dag, zeg wat je voelt, plan jullie toekomst en speel mee tijdens het bellen.",
     sv: "100 kort för par som är isär: dela din dag, säg vad du känner, planera framtiden och lek under samtalet.",
     ja: "離れて暮らすふたりのための100枚のカード。今日のことを話して、気持ちを伝えて、未来を語って、通話で遊べます。",
+    ko: "떨어져 있는 커플을 위한 카드 100장: 하루를 나누고, 마음을 말하고, 미래를 계획하고, 통화하며 놀아요.",
   },
   quickstart: {
     en: ["Open the same table on both phones and start a call.", "Read each card out loud, then both of you answer.", "Do the little call activities, then talk about what you learned."],
@@ -54,6 +57,7 @@ export const longdistance: DeckMeta = {
     nl: ["Open op allebei de telefoons dezelfde tafel en start een gesprek.", "Lees elke kaart hardop voor en beantwoord hem dan allebei.", "Doe de kleine opdrachtjes tijdens het gesprek en praat daarna over wat je hebt geleerd."],
     sv: ["Öppna samma bord på båda telefonerna och starta ett samtal.", "Läs varje kort högt, sedan svarar ni båda.", "Gör de små samtalsövningarna och prata sedan om vad ni lärde er."],
     ja: ["ふたりのスマホで同じテーブルを開いて、通話を始めます。", "カードを声に出して読み、ふたりとも答えます。", "通話でできる小さなアクティビティを楽しんで、気づいたことを話してみましょう。"],
+    ko: ["두 폰에서 같은 테이블을 열고 통화를 시작하세요.", "카드를 소리 내어 읽고 둘 다 답하세요.", "통화 중 작은 활동을 하고, 알게 된 것을 이야기해요."],
   },
   intro: {
     en: "Play together online from different places: send your partner the link, start a video or voice call and read the cards aloud. Some are questions, some are tiny things to do on the call.",
@@ -67,6 +71,7 @@ export const longdistance: DeckMeta = {
     nl: "Speel samen online vanaf verschillende plekken: stuur je partner de link, start een video- of spraakgesprek en lees de kaarten hardop voor. Sommige kaarten zijn vragen, andere zijn kleine opdrachtjes voor tijdens het gesprek.",
     sv: "Spela tillsammans online från olika platser: skicka länken till din partner, starta ett video- eller röstsamtal och läs korten högt. Vissa är frågor, andra är små saker att göra under samtalet.",
     ja: "離れた場所からオンラインでいっしょに遊べます。相手にリンクを送り、ビデオ通話か音声通話を始めて、カードを声に出して読みましょう。質問のカードもあれば、通話でできるちょっとしたミッションもあります。",
+    ko: "서로 다른 곳에서 온라인으로 함께해요: 상대에게 링크를 보내고 영상이나 음성 통화를 시작한 뒤 카드를 소리 내어 읽으세요. 질문도 있고, 통화하며 하는 작은 활동도 있어요.",
   },
   hint: {
     en: "Read it out loud on your call, then both answer.",
@@ -80,27 +85,28 @@ export const longdistance: DeckMeta = {
     nl: "Lees hem hardop voor tijdens je gesprek en beantwoord hem dan allebei.",
     sv: "Läs högt i samtalet, sedan svarar ni båda.",
     ja: "通話で声に出して読んで、ふたりとも答えよう。",
+    ko: "통화하며 소리 내어 읽고 둘 다 답하세요.",
   },
   packs: [
     {
       id: "ld_daily",
-      name: { en: "Daily life", es: "Día a día", pt: "Dia a dia", tr: "Günlük hayat", fr: "Au quotidien", de: "Alltag", it: "Vita quotidiana", pl: "Codzienność", nl: "Dagelijks leven", sv: "Vardagsliv", ja: "毎日の暮らし" },
-      eg: { en: "Show me your view", es: "Enséñame tu vista", pt: "Me mostre a sua vista", tr: "Manzaranı göster", fr: "Montre-moi ta vue", de: "Zeig mir deine Aussicht", it: "Mostrami la tua vista", pl: "Pokaż mi swój widok", nl: "Laat me jouw uitzicht zien", sv: "Visa mig din utsikt", ja: "そっちの景色を見せて" },
+      name: { en: "Daily life", es: "Día a día", pt: "Dia a dia", tr: "Günlük hayat", fr: "Au quotidien", de: "Alltag", it: "Vita quotidiana", pl: "Codzienność", nl: "Dagelijks leven", sv: "Vardagsliv", ja: "毎日の暮らし", ko: "일상" },
+      eg: { en: "Show me your view", es: "Enséñame tu vista", pt: "Me mostre a sua vista", tr: "Manzaranı göster", fr: "Montre-moi ta vue", de: "Zeig mir deine Aussicht", it: "Mostrami la tua vista", pl: "Pokaż mi swój widok", nl: "Laat me jouw uitzicht zien", sv: "Visa mig din utsikt", ja: "そっちの景色を見せて", ko: "지금 보이는 걸 보여 줘" },
     },
     {
       id: "ld_feelings",
-      name: { en: "Feelings", es: "Sentimientos", pt: "Sentimentos", tr: "Duygular", fr: "Ressentis", de: "Gefühle", it: "Emozioni", pl: "Uczucia", nl: "Gevoelens", sv: "Känslor", ja: "気持ち" },
-      eg: { en: "Missing, trust, calls", es: "Echar de menos, confianza", pt: "Saudade, confiança", tr: "Özlem, güven", fr: "Manque, confiance", de: "Vermissen, Vertrauen", it: "Mancanza, fiducia, chiamate", pl: "Tęsknota, zaufanie, rozmowy", nl: "Missen, vertrouwen, bellen", sv: "Saknad, tillit, samtal", ja: "会いたい気持ち、信頼、通話" },
+      name: { en: "Feelings", es: "Sentimientos", pt: "Sentimentos", tr: "Duygular", fr: "Ressentis", de: "Gefühle", it: "Emozioni", pl: "Uczucia", nl: "Gevoelens", sv: "Känslor", ja: "気持ち", ko: "마음" },
+      eg: { en: "Missing, trust, calls", es: "Echar de menos, confianza", pt: "Saudade, confiança", tr: "Özlem, güven", fr: "Manque, confiance", de: "Vermissen, Vertrauen", it: "Mancanza, fiducia, chiamate", pl: "Tęsknota, zaufanie, rozmowy", nl: "Missen, vertrouwen, bellen", sv: "Saknad, tillit, samtal", ja: "会いたい気持ち、信頼、通話", ko: "그리움, 믿음, 통화" },
     },
     {
       id: "ld_future",
-      name: { en: "Our future", es: "Nuestro futuro", pt: "Nosso futuro", tr: "Geleceğimiz", fr: "Notre avenir", de: "Unsere Zukunft", it: "Il nostro futuro", pl: "Nasza przyszłość", nl: "Onze toekomst", sv: "Vår framtid", ja: "ふたりの未来" },
-      eg: { en: "When we're together", es: "Cuando estemos juntos", pt: "Quando estivermos juntos", tr: "Birlikte olunca", fr: "Quand on sera ensemble", de: "Wenn wir zusammen sind", it: "Quando saremo insieme", pl: "Kiedy już będziemy razem", nl: "Als we samen zijn", sv: "När vi är tillsammans", ja: "いっしょにいられる日" },
+      name: { en: "Our future", es: "Nuestro futuro", pt: "Nosso futuro", tr: "Geleceğimiz", fr: "Notre avenir", de: "Unsere Zukunft", it: "Il nostro futuro", pl: "Nasza przyszłość", nl: "Onze toekomst", sv: "Vår framtid", ja: "ふたりの未来", ko: "우리의 미래" },
+      eg: { en: "When we're together", es: "Cuando estemos juntos", pt: "Quando estivermos juntos", tr: "Birlikte olunca", fr: "Quand on sera ensemble", de: "Wenn wir zusammen sind", it: "Quando saremo insieme", pl: "Kiedy już będziemy razem", nl: "Als we samen zijn", sv: "När vi är tillsammans", ja: "いっしょにいられる日", ko: "함께하게 되면" },
     },
     {
       id: "ld_fun",
-      name: { en: "Video-call fun", es: "Diversión en la llamada", pt: "Diversão na chamada", tr: "Görüşmede eğlence", fr: "Jeux en appel", de: "Spaß im Call", it: "Giochi in videochiamata", pl: "Zabawa na wideo", nl: "Videobelplezier", sv: "Videosamtalsskoj", ja: "ビデオ通話あそび" },
-      eg: { en: "Games and challenges", es: "Juegos y retos", pt: "Jogos e desafios", tr: "Oyunlar ve küçük görevler", fr: "Jeux et défis", de: "Spiele und Challenges", it: "Giochi e sfide", pl: "Gry i wyzwania", nl: "Spelletjes en uitdagingen", sv: "Lekar och utmaningar", ja: "ゲームとチャレンジ" },
+      name: { en: "Video-call fun", es: "Diversión en la llamada", pt: "Diversão na chamada", tr: "Görüşmede eğlence", fr: "Jeux en appel", de: "Spaß im Call", it: "Giochi in videochiamata", pl: "Zabawa na wideo", nl: "Videobelplezier", sv: "Videosamtalsskoj", ja: "ビデオ通話あそび", ko: "영상통화 놀이" },
+      eg: { en: "Games and challenges", es: "Juegos y retos", pt: "Jogos e desafios", tr: "Oyunlar ve küçük görevler", fr: "Jeux et défis", de: "Spiele und Challenges", it: "Giochi e sfide", pl: "Gry i wyzwania", nl: "Spelletjes en uitdagingen", sv: "Lekar och utmaningar", ja: "ゲームとチャレンジ", ko: "게임과 도전" },
     },
   ],
   rounds: [10, 20],

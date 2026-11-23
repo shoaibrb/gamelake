@@ -1,9 +1,11 @@
 "use client";
 
+import { gameName } from "@/lib/gameNames";
 import { UndoIcon } from "../shared/UndoIcon";
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import type { Locale } from "@/lib/i18n";
 import { useTableSize } from "../cards/useTableSize";
+import { useTableHeight } from "../cards/meldLayout";
 import { celebrate } from "../cards/Cascade";
 import { CardBoard, type BoardPile, type CardMark } from "../cards/CardBoard";
 import { label, mulberry32, type Card } from "../cards/cards";
@@ -161,6 +163,8 @@ export function TriPeaks({ locale }: { locale: Locale }) {
   }, [state]);
   const wrap = useRef<HTMLDivElement>(null);
   const size = useTableSize(wrap, !!state);
+  // the table's own height (approved table layout, 23 Nov 2026): full screen grows the cards
+  const tableH = useTableHeight(wrap);
   const stage = useRef<HTMLDivElement>(null);
   const particles = useRef<ParticlesHandle>(null);
   const day = useRef<string | null>(null);
@@ -484,11 +488,11 @@ export function TriPeaks({ locale }: { locale: Locale }) {
     const gap = phone ? 3 : Math.max(5, Math.round(W * 0.008));
     const pad = phone ? 2 : 8;
     let cw = (W - pad * 2 - gap * 9) / 10;
-    const availH = Math.max(320, size.avail - (phone ? 300 : 330));
+    const availH = Math.max(320, tableH - (phone ? 20 : 40));
     // peaks: one card + 3 steps; a gap; the stock row
     const stepK = phone ? 0.6 : 0.52;
     const gapK = phone ? 0.5 : 0.36;
-    cw = Math.min(cw, availH / (1.4 * (2 + 3 * stepK + gapK)), 92);
+    cw = Math.min(cw, availH / (1.4 * (2 + 3 * stepK + gapK)), 136);
     const ch = Math.round(cw * 1.4);
     cw = Math.round(cw);
     const step = Math.round(ch * stepK);
@@ -497,7 +501,7 @@ export function TriPeaks({ locale }: { locale: Locale }) {
     const width = cw * 10 + gap * 9 + pad * 2;
     const height = rowY + ch + pad;
     return { cw, ch, gap, pad, step, peaksH, rowY, width, height };
-  }, [size]);
+  }, [size, tableH]);
 
   const piles: BoardPile[] = useMemo(() => {
     if (!state) return [];
@@ -547,7 +551,7 @@ export function TriPeaks({ locale }: { locale: Locale }) {
     return m;
   }, [state, mode, status]);
 
-  if (!state) return <div style={{ minHeight: 520 }} />;
+  if (!state) return <div data-gl-wait="" style={{ minHeight: 520 }} />;
 
   const modes = [
     { id: "easy", label: c.easy },
@@ -562,6 +566,7 @@ export function TriPeaks({ locale }: { locale: Locale }) {
   return (
     <GameShell
       locale={locale}
+      room={{ id: "tripeaks", title: gameName("tripeaks", locale), barBelow: true }}
       scene="solitaire"
       modes={modes}
       mode={mode}

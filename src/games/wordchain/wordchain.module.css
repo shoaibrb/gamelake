@@ -1,0 +1,321 @@
+/* Hanji Scroll (Shoaib approved the Korean set-2 mockup, 21 Nov 2026): warm hanji paper, ink words on paper cards tied with red
+   string, red seal stamps for points, an incense stick for the clock. */
+.look {
+  --cz-ink: #2b2118;
+  --cz-sub: #7a5d3b;
+  --cz-card: #fffbf2;
+  --cz-line: rgba(122, 93, 59, 0.2);
+  --cz-tool: #fffaf0;
+  --cz-btn: #b3261e;
+  --cz-btn-ink: #fff4e6;
+  --cz-btn-shadow: 0 5px 0 #7a1712;
+  --cz-on: #2b2118;
+  --cz-on-ink: #fffbf2;
+  --cz-accent: #b3261e;
+  --cz-card-a: #b3261e;
+  --cz-card-b: #2b2118;
+  --cz-title: var(--font-display);
+  --cz-num: var(--font-display);
+  --cz-full-bg: #ead9b6;
+  --cz-end: linear-gradient(180deg, #fffbf2, #f4ead6);
+  --cz-end-shadow: 0 8px 0 #c7ad7f, 0 24px 60px rgba(90, 62, 26, 0.35);
+  --cz-star: #b3261e;
+  --cz-star-off: rgba(43, 33, 24, 0.14);
+  --cz-go-radius: 14px;
+  /* site tokens, so the online seats under the chain read on hanji like the rest of the game */
+  --surface-raised: #fffbf2;
+  --ink: #2b2118;
+  --ink-muted: #7a5d3b;
+  background: radial-gradient(120% 80% at 50% 0%, #f8efdc, #ead9b6 70%, #dcc69b);
+  color: #2b2118;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+}
+
+/* the incense stick burns from the right */
+.stick {
+  position: relative;
+  flex: none;
+  height: 8px;
+  margin: 2px 6px 0;
+  border-radius: 999px;
+  background: rgba(122, 93, 59, 0.18);
+  overflow: visible;
+}
+.stick i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #8a5a2b, #b07a42);
+  transition: width 0.1s linear;
+}
+.stick i::after {
+  content: "";
+  position: absolute;
+  right: -3px;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  transform: translateY(-50%);
+  background: radial-gradient(circle, #ffd27a, #ff6a2a 55%, transparent 70%);
+  box-shadow: 0 0 10px 3px rgba(255, 120, 40, 0.5);
+}
+.stick i[data-low] {
+  background: linear-gradient(90deg, #a1261c, #d0453a);
+}
+
+/* the chain: a column of cards on phones, a row that runs left to right on wide screens */
+.chain {
+  flex: 1 1 auto;
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 10px 8px 18px;
+  overflow: auto;
+  scrollbar-width: none;
+}
+@media (min-width: 760px) {
+  .chain {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    justify-content: center;
+  }
+}
+.card {
+  position: relative;
+  flex: none;
+  min-width: 132px;
+  padding: 10px 18px 12px;
+  border-radius: 10px;
+  background: #fffbf2;
+  box-shadow: 0 5px 0 #c7ad7f, 0 14px 22px -12px rgba(90, 62, 26, 0.45);
+  text-align: center;
+  transform: rotate(var(--tilt, 0deg));
+  animation: card-in 0.32s cubic-bezier(0.2, 1.4, 0.5, 1);
+}
+/* the red string to the card before */
+.chain .card + .card::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -18px;
+  width: 2px;
+  height: 18px;
+  background: #b3261e;
+}
+@media (min-width: 760px) {
+  .chain .card + .card::before {
+    left: -18px;
+    top: 50%;
+    width: 18px;
+    height: 2px;
+  }
+}
+.card small {
+  display: block;
+  color: #7a5d3b;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.card b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 26px;
+  line-height: 1.2;
+  color: #2b2118;
+}
+.card[data-hops] {
+  background: #f4ead6;
+}
+.card[data-start] {
+  background: #2b2118;
+}
+.card[data-start] b {
+  color: #fffbf2;
+}
+.card [data-end] {
+  color: #b3261e;
+}
+.seal {
+  position: absolute;
+  right: -10px;
+  top: -10px;
+  display: grid;
+  place-items: center;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 4px;
+  border-radius: 6px;
+  background: #b3261e;
+  color: #fff4e6;
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 800;
+  transform: rotate(8deg);
+  box-shadow: 0 2px 0 #7a1712;
+}
+.empty {
+  margin: auto;
+  color: #7a5d3b;
+}
+
+.form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: min(100%, 560px);
+  margin-inline: auto;
+  padding: 6px;
+  border-radius: 16px;
+  background: #fffbf2;
+  box-shadow: 0 5px 0 #c7ad7f;
+}
+.form[data-shake] {
+  animation: shake 0.3s;
+}
+.who {
+  flex: none;
+  max-width: 30%;
+  padding: 0 6px;
+  color: #b3261e;
+  font-weight: 800;
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 10px;
+  background: #f4ead6;
+  color: #2b2118;
+  font: inherit;
+  font-size: 18px;
+  outline: none;
+}
+.input:focus-visible {
+  box-shadow: 0 0 0 2px #b3261e;
+}
+.send {
+  flex: none;
+  height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 10px;
+  background: #b3261e;
+  color: #fff4e6;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+.send:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.under {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: min(100%, 560px);
+  margin-inline: auto;
+  color: #7a5d3b;
+  font-size: 12px;
+}
+.give {
+  border: 0;
+  background: none;
+  color: #7a5d3b;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.hero {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+}
+.hero .card {
+  min-width: 0;
+  animation: none;
+}
+.hero .card b {
+  font-size: 18px;
+}
+
+.localRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-weight: 700;
+  font-size: 13px;
+}
+.seat {
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: #f4ead6;
+  color: #2b2118;
+  font: inherit;
+  cursor: pointer;
+}
+.seat[data-on] {
+  background: #2b2118;
+  color: #fffbf2;
+}
+
+.endChain {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 6px;
+  margin: 4px 0 8px;
+  font-size: 13px;
+}
+.endChain span {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #fffbf2;
+  box-shadow: 0 2px 0 #c7ad7f;
+}
+.endChain span[data-hops] {
+  background: #f4ead6;
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.92) rotate(var(--tilt, 0deg));
+  }
+}
+@keyframes shake {
+  25% {
+    transform: translateX(-6px);
+  }
+  75% {
+    transform: translateX(6px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .form[data-shake] {
+    animation: none;
+  }
+}

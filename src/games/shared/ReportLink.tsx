@@ -17,6 +17,7 @@ const LABEL: Record<Locale, string> = {
   nl: "Meld een probleem",
   sv: "Rapportera ett problem",
   ja: "問題を報告",
+  ko: "문제 신고",
 };
 
 /**

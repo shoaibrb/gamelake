@@ -21,6 +21,7 @@ const T: Record<Locale, [string, string]> = {
   nl: ["Zo terug", "We repareren dit spel nu. Probeer in de tussentijd een van deze."],
   sv: ["Snart tillbaka", "Vi lagar det här spelet just nu. Testa något av de här så länge."],
   ja: ["まもなく復旧します", "ただいまこのゲームを修正しています。しばらくのあいだ、こちらのゲームをどうぞ。"],
+  ko: ["곧 돌아올게요", "지금 이 게임을 고치는 중이에요. 그동안 이 게임들을 해 보세요."],
 };
 
 /**

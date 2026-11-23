@@ -1,0 +1,259 @@
+/* Minesweeper "Spring Meadow" (Shoaib approved the puzzle canvas, 21 Nov 2026): a two-tone grass board in a wooden
+   frame, dug squares are warm sand with coloured numbers, flags are red pennants, mines are dark iron. The room frame
+   (cardroom) draws the bar, start card and end card; this file is only the board and its dock. */
+
+.field {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 6px 0 4px;
+}
+
+/* the wooden frame round the grass */
+.frame {
+  position: relative;
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: clamp(8px, 1.6vw, 14px);
+  border-radius: 16px;
+  background: linear-gradient(180deg, #7a5230, #5e3d22);
+  box-shadow:
+    0 16px 34px rgba(30, 40, 10, 0.45),
+    inset 0 2px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.25);
+}
+
+.board {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  gap: 0;
+  /* squares grow up to 46px, but the whole field always fits under the bar */
+  width: min(calc(100vw - 56px), calc(var(--cols) * min(46px, max(24px, (100dvh - 280px) / var(--rows)))));
+  border-radius: 6px;
+  overflow: hidden;
+  outline: none;
+}
+:global(html.gl-full) [data-room-table] .board {
+  width: min(calc(var(--room-w, 100vw) - 48px), calc(var(--cols) * min(56px, (var(--room-h, 100dvh) - 150px) / var(--rows))));
+}
+
+.tile {
+  position: relative;
+  aspect-ratio: 1;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: #9bd36a;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+}
+.tile[data-alt] {
+  background: #8cc95c;
+}
+.tile:focus-visible {
+  z-index: 3;
+  outline: 3px solid #f2c94c;
+  outline-offset: -3px;
+}
+/* grass: a light top edge, and a daisy on some squares (drawn by data-daisy) */
+.tile[data-state="pad"]::before,
+.tile[data-state="flag"]::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 16%;
+  background: rgba(255, 255, 255, 0.13);
+  pointer-events: none;
+}
+.tile[data-daisy][data-state="pad"]::after {
+  content: "";
+  position: absolute;
+  left: var(--dx, 60%);
+  top: var(--dy, 55%);
+  width: 22%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #f2c94c 0 22%, transparent 24%),
+    radial-gradient(circle at 50% 12%, #fff 0 18%, transparent 20%),
+    radial-gradient(circle at 88% 40%, #fff 0 18%, transparent 20%),
+    radial-gradient(circle at 74% 86%, #fff 0 18%, transparent 20%),
+    radial-gradient(circle at 26% 86%, #fff 0 18%, transparent 20%),
+    radial-gradient(circle at 12% 40%, #fff 0 18%, transparent 20%);
+  opacity: 0.9;
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .tile[data-state="pad"]:hover {
+    filter: brightness(1.07);
+  }
+}
+.tile[data-state="pad"]:active {
+  filter: brightness(0.94);
+}
+
+/* dug: warm sand, a shade apart on alternate squares */
+.tile[data-state="open"],
+.tile[data-state="mine"],
+.tile[data-state="boom"] {
+  cursor: default;
+  background: #efd9a8;
+  animation: dig 0.22s ease-out both;
+  animation-delay: var(--delay);
+}
+.tile[data-state="open"][data-alt],
+.tile[data-state="mine"][data-alt] {
+  background: #e6cc96;
+}
+.tile[data-state="boom"] {
+  z-index: 2;
+  background: radial-gradient(circle at 50% 50%, #ffd27a 0%, #f08a3c 55%, #c8442a 100%);
+  animation: boom 0.5s ease-out both;
+}
+.tile[data-state="mine"] {
+  animation-delay: var(--mine-delay);
+}
+
+.num {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font: 800 clamp(14px, 3.6vw, 26px) / 1 "Baloo 2", var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+.tile[data-n="1"] .num { color: #2f6fd6; }
+.tile[data-n="2"] .num { color: #2e8b3e; }
+.tile[data-n="3"] .num { color: #d23c2f; }
+.tile[data-n="4"] .num { color: #7b3fb8; }
+.tile[data-n="5"] .num { color: #b5651d; }
+.tile[data-n="6"] .num { color: #1f8a8a; }
+.tile[data-n="7"] .num { color: #3a3a3a; }
+.tile[data-n="8"] .num { color: #7a7266; }
+
+/* the red pennant on its pole */
+.flag {
+  position: absolute;
+  inset: 14%;
+  z-index: 2;
+  animation: plant 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.flag svg,
+.mine svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* after a loss, a flag that stood on a safe square gets a cross */
+.wrongFlag {
+  position: absolute;
+  inset: 16%;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    linear-gradient(45deg, transparent 44%, #b02a2a 44%, #b02a2a 56%, transparent 56%),
+    linear-gradient(-45deg, transparent 44%, #b02a2a 44%, #b02a2a 56%, transparent 56%);
+}
+.mine {
+  position: absolute;
+  inset: 12%;
+  animation: pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation-delay: var(--mine-delay);
+}
+.tile[data-state="boom"] .mine {
+  inset: 4%;
+}
+
+/* ---------- the dock under the field: Dig / Flag and the lucky clover ---------- */
+.dock {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+}
+.switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  width: min(320px, 100%);
+}
+.switch button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  border: 1px solid rgba(242, 201, 76, 0.35);
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.18);
+  color: #f4f7e8;
+  font: 700 16px var(--font-sans);
+  cursor: pointer;
+}
+.switch button[aria-pressed="true"] {
+  background: #f2c94c;
+  border-color: #f2c94c;
+  color: #243b18;
+}
+.clover {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.18);
+  border: 1px solid rgba(242, 201, 76, 0.35);
+  transition:
+    opacity 0.3s,
+    filter 0.3s;
+}
+.clover[data-gone] {
+  opacity: 0.3;
+  filter: grayscale(1);
+}
+
+@keyframes dig {
+  from {
+    transform: scale(0.86);
+    opacity: 0.4;
+  }
+}
+@keyframes boom {
+  0% {
+    transform: scale(0.8);
+  }
+  40% {
+    transform: scale(1.18);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes plant {
+  from {
+    transform: translateY(-30%) scale(0.6);
+    opacity: 0;
+  }
+}
+@keyframes pop {
+  from {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tile,
+  .flag,
+  .mine {
+    animation: none !important;
+  }
+}

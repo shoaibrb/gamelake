@@ -14,7 +14,7 @@ export const ONLINE_FLEET: SeaBattleDiagram = {
   ],
 };
 
-/** Mid-game on the other player's lake: one boat sunk, two hits in a column. */
+/** Mid-game on the other player's waters: one boat sunk, two hits in a column. */
 export const ONLINE_MIDGAME: SeaBattleDiagram = {
   kind: "seabattle",
   coords: true,

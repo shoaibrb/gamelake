@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Zum Lernen brauchst du gar kein Brett: [Vier in einer Reihe auf GameLake](/de/spiele/vier-in-einer-reihe/) nutzt dasselbe 7×6-Gitter, mit grünen Steinen für dich und orangen für Hops, die Schildkröte, oder einen Freund.",
+          text: "Zum Lernen brauchst du gar kein Brett: [Vier in einer Reihe auf GameLake](/de/spiele/vier-in-einer-reihe/) nutzt dasselbe 7×6-Gitter, mit roten Steinen für dich und gelben für Hops, die Schildkröte, oder einen Freund.",
         },
       ],
     },
@@ -55,9 +55,9 @@ const article: TranslatedArticle = {
             arrows: [3],
             highlight: ["3,3"],
           },
-          alt: "Ein Vier-in-einer-Reihe-Gitter mit fünf Steinen unten. Ein Pfeil zeigt nach unten in die mittlere Spalte, und ein Ring markiert den freien Platz direkt über dem orangen Stein in dieser Spalte.",
+          alt: "Ein Vier-in-einer-Reihe-Gitter mit fünf Steinen unten. Ein Pfeil zeigt nach unten in die mittlere Spalte, und ein Ring markiert den freien Platz direkt über dem gelben Stein in dieser Spalte.",
           caption:
-            "Grün wirft einen Stein in die mittlere Spalte. Er fällt an den freien Plätzen vorbei und bleibt auf dem orangen Stein liegen (umrandet).",
+            "Rot wirft einen Stein in die mittlere Spalte. Er fällt an den freien Plätzen vorbei und bleibt auf dem gelben Stein liegen (umrandet).",
         },
         {
           type: "p",
@@ -88,7 +88,7 @@ const article: TranslatedArticle = {
                 ],
                 highlight: ["5,1", "5,2", "5,3", "5,4"],
               },
-              alt: "Vier grüne Steine nebeneinander in der untersten Reihe, umrandet, mit drei orangen Steinen darauf.",
+              alt: "Vier rote Steine nebeneinander in der untersten Reihe, umrandet, mit drei gelben Steinen darauf.",
               caption: "Waagerecht in einer Reihe.",
             },
             {
@@ -104,7 +104,7 @@ const article: TranslatedArticle = {
                 ],
                 highlight: ["2,2", "3,2", "4,2", "5,2"],
               },
-              alt: "Vier grüne Steine übereinander in einer Spalte, umrandet, neben drei orangen Steinen in der Spalte daneben.",
+              alt: "Vier rote Steine übereinander in einer Spalte, umrandet, neben drei gelben Steinen in der Spalte daneben.",
               caption: "Senkrecht in einer Spalte.",
             },
             {
@@ -120,7 +120,7 @@ const article: TranslatedArticle = {
                 ],
                 highlight: ["5,1", "4,2", "3,3", "2,4"],
               },
-              alt: "Vier grüne Steine, die diagonal von unten links nach oben rechts steigen, umrandet, auf anderen Steinen liegend.",
+              alt: "Vier rote Steine, die diagonal von unten links nach oben rechts steigen, umrandet, auf anderen Steinen liegend.",
               caption: "Diagonal, nach rechts ansteigend.",
             },
             {
@@ -136,7 +136,7 @@ const article: TranslatedArticle = {
                 ],
                 highlight: ["2,2", "3,3", "4,4", "5,5"],
               },
-              alt: "Vier grüne Steine, die diagonal von oben links nach unten rechts verlaufen, umrandet, auf anderen Steinen liegend.",
+              alt: "Vier rote Steine, die diagonal von oben links nach unten rechts verlaufen, umrandet, auf anderen Steinen liegend.",
               caption: "Diagonal, nach rechts abfallend.",
             },
           ],
@@ -206,7 +206,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Tippe (oder klicke) auf eine Spalte, um deinen grünen Stein einzuwerfen. Spiel gegen **Hops, die Schildkröte**, auf Leicht, Mittel oder Schwer: Auf Leicht schaut er ein paar Züge voraus, auf Mittel vier und auf Schwer sechs, Schwer ist also eine echte Prüfung. Wähle **2 Spieler**, um am selben Handy oder Computer gegen einen Freund zu spielen und das Gerät nach jedem Zug weiterzugeben. Es ist kostenlos, läuft im Browser und braucht keinen Download.",
+          text: "Tippe (oder klicke) auf eine Spalte, um deinen roten Stein einzuwerfen. Spiel gegen **Hops, die Schildkröte**, auf Leicht, Mittel oder Schwer: Auf Leicht schaut er ein paar Züge voraus, auf Mittel vier und auf Schwer sechs, Schwer ist also eine echte Prüfung. Wähle **2 Spieler**, um am selben Handy oder Computer gegen einen Freund zu spielen und das Gerät nach jedem Zug weiterzugeben. Es ist kostenlos, läuft im Browser und braucht keinen Download.",
         },
       ],
     },

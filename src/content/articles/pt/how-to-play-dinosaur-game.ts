@@ -18,7 +18,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "O jogo do dinossauro é um **jogo de corrida infinita**. Não há fases nem linha de chegada: a margem não para de chegar, e a única pergunta é até onde você vai. Na versão do GameLake, o [Jogo do Dinossauro](/pt/jogos/jogo-do-dinossauro/), um dino coral fofo corre pela margem de um lago, passando por juncos, pedras, troncos e libélulas. Ele é inspirado no famoso jogo do dinossauro sem internet que aparece nos navegadores quando a conexão cai, e funciona do mesmo jeito, então tudo o que está aqui vale lá também.",
+          text: "O jogo do dinossauro é um **jogo de corrida infinita**. Não há fases nem linha de chegada: a trilha não para de chegar, e a única pergunta é até onde você vai. Na versão do GameLake, o [Jogo do Dinossauro](/pt/jogos/jogo-do-dinossauro/), um dino verde fofo corre por uma trilha vulcânica, passando por juncos, pedras, troncos e libélulas. Ele é inspirado no famoso jogo do dinossauro sem internet que aparece nos navegadores quando a conexão cai, e funciona do mesmo jeito, então tudo o que está aqui vale lá também.",
         },
         {
           type: "p",
@@ -33,14 +33,14 @@ const article: TranslatedArticle = {
           type: "table",
           head: ["Para…", "No celular ou tablet", "No teclado"],
           rows: [
-            ["Começar a correr", "Toque na margem", "Espaço"],
+            ["Começar a correr", "Toque na trilha", "Espaço"],
             ["Pular", "Toque", "Espaço, ↑ ou W"],
             ["Pular mais alto", "Mantenha o dedo na tela", "Segure o Espaço"],
             ["Abaixar", "Deslize para baixo ou segure o botão ↓", "Segure ↓ ou S"],
             ["Descer rápido de um pulo", "Deslize para baixo no ar", "↓ no ar"],
             ["Pausar", "O botão de pausa", "P ou Esc"],
           ],
-          caption: "Quem joga com mouse pode clicar na margem para pular.",
+          caption: "Quem joga com mouse pode clicar na trilha para pular.",
         },
         {
           type: "p",
@@ -69,7 +69,7 @@ const article: TranslatedArticle = {
             ],
             dino: { x: 135, h: 87, pose: "air" },
           },
-          alt: "Uma vista de lado da margem. O dino pula um pouco antes de um grupo de dois juncos, segue um arco pontilhado por cima deles e pousa bem depois.",
+          alt: "Uma vista de lado da trilha. O dino pula um pouco antes de um grupo de dois juncos, segue um arco pontilhado por cima deles e pousa bem depois.",
           caption:
             "Um pulo com toque sobre dois juncos. A linha pontilhada é o caminho dos pés do dino, calculado com a física de pulo real do jogo.",
         },
@@ -104,7 +104,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Depois do primeiro trecho de margem, as **libélulas** começam a passar voando, um pouco mais rápido que o chão. Elas voam em três alturas, e cada uma pede uma coisa diferente:",
+          text: "Depois do primeiro trecho de trilha, as **libélulas** começam a passar voando, um pouco mais rápido que o chão. Elas voam em três alturas, e cada uma pede uma coisa diferente:",
         },
         {
           type: "diagrams",
@@ -149,7 +149,7 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "Tudo o que aparece na margem, e o que fazer",
+      heading: "Tudo o que aparece na trilha, e o que fazer",
       blocks: [
         {
           type: "table",
@@ -188,7 +188,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "A cada **700 metros** cai a tarde e a margem fica noturna por um tempo, com estrelas, lua e cores mais escuras; depois o sol volta. Nada mais muda à noite, mas é um momento clássico para perder a concentração.",
+          text: "A cada **700 metros** cai a tarde e a trilha fica noturna por um tempo, com estrelas, lua e cores mais escuras; depois o sol volta. Nada mais muda à noite, mas é um momento clássico para perder a concentração.",
         },
         {
           type: "p",

@@ -62,7 +62,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Poziomy w GameLake dopasowaliśmy do ekranów telefonów: **Łatwy** to 9×9 z 10 rozdymkami (jeziorną wersją min), **Średni** to 14×10 z 21, a **Trudny** to 18×12 z 36. Jest też Jezioro dnia, czyli ta sama plansza dla wszystkich graczy.",
+          text: "Poziomy w GameLake dopasowaliśmy do ekranów telefonów: **Łatwy** to 9×9 z 10 minami, **Średni** to 14×10 z 21, a **Trudny** to 18×12 z 36. Jest też Pole dnia, czyli ta sama plansza dla wszystkich graczy.",
         },
       ],
     },

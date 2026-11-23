@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
-import type { Locale } from "@/lib/i18n";
+import { locales, type Locale } from "@/lib/i18n";
+import { gameName } from "@/lib/gameNames";
 import { useTableSize } from "../cards/useTableSize";
 import { dailyNumber, todayKey } from "../minesweeper/engine";
 import { GameShell, Stat, type EndCard } from "../shared/GameShell";
@@ -68,7 +69,7 @@ export type Kind = "flags" | "capitals" | "capitals-eu";
 /** A capital's names per language (without the aliases). */
 function pickLocales(c?: Record<string, unknown>): Partial<Record<Locale, string>> {
   const o: Partial<Record<Locale, string>> = {};
-  if (c) for (const l of ["en", "es", "pt", "tr", "fr", "de", "it", "pl"] as Locale[]) if (typeof c[l] === "string") o[l] = c[l] as string;
+  if (c) for (const l of locales) if (typeof c[l] === "string") o[l] = c[l] as string;
   return o;
 }
 const levelKey = (l: Level, k: Kind = "flags") => (k === "flags" ? `gl-flags-level-${l}` : `gl-${k}-level-${l}`);
@@ -434,9 +435,13 @@ export function Flags({ locale, kind: fixedKind }: { locale: Locale; kind?: Kind
   // room for the picture in the typing view: what the keyboard leaves minus the box, suggestions and answer line
   const room = vv ? vv.h - 24 - 50 - 108 - (picked ? 34 : 0) - 44 : 0;
   const filled = daily ? guesses.length : 0;
+  // computers: the stamp grows with the room the table has (Shoaib, 22 Nov 2026: the quiz floated small in a big table); the
+  // question, the four tags and the frame's bar and dock take the rest of the window's height
+  const fullNow = typeof document !== "undefined" && document.documentElement.classList.contains("gl-full");
+  const bigFlag = Math.round(Math.max(420, Math.min(660, (size.avail - (fullNow ? 150 : 280) - 230) / 0.75)));
   const flagW = compact
     ? Math.max(90, Math.min(W - 24, 340, Math.floor((room - 30) * 1.45)))
-    : Math.min(W - 24, kind !== "flags" ? (phone ? 200 : 260) : phone ? 340 : 420);
+    : Math.min(W - 24, kind !== "flags" ? (phone ? 200 : 320) : phone ? 340 : bigFlag);
   // the Daily while typing: the outline on the left, the latest guesses beside it, so it keeps a good size
   const shapeW = compact ? Math.max(84, Math.min(200, room - 24, Math.floor(((typeof window === "undefined" ? W : window.innerWidth) - 36) * 0.48))) : undefined;
   const typing = daily || level === "hard";
@@ -452,6 +457,29 @@ export function Flags({ locale, kind: fixedKind }: { locale: Locale; kind?: Kind
   return (
     <GameShell
       locale={locale}
+      room={{
+        id: "flags",
+        title: gameName("flags", locale),
+        board: true,
+        options: fixedKind
+          ? undefined
+          : [
+              {
+                label: t.kindLabel,
+                items: (["flags", "capitals", "capitals-eu"] as Kind[]).map((k) => ({
+                  id: k,
+                  label: k === "flags" ? t.kinds.flags : k === "capitals" ? t.kinds.capitals : t.kinds.capitalsEu,
+                })),
+                value: kind,
+                onPick: (id) => {
+                  if (id === kind) return;
+                  kindRef.current = id as Kind;
+                  setKind(id as Kind);
+                  if (mode !== "daily") begin(mode);
+                },
+              },
+            ],
+      }}
       scene="flags"
       modes={modes}
       mode={mode}
@@ -499,26 +527,6 @@ export function Flags({ locale, kind: fixedKind }: { locale: Locale; kind?: Kind
       teach={{ onClick: teach, disabled: !playingNow || (daily && hints >= 3) }}
     >
       <div ref={wrap} className={s.wrap}>
-        {!daily && !fixedKind && (
-          <div className={s.kinds} role="group">
-            {(["flags", "capitals", "capitals-eu"] as Kind[]).map((k) => (
-              <button
-                key={k}
-                type="button"
-                className={s.kind}
-                aria-pressed={k === kind}
-                onClick={() => {
-                  if (k === kind) return;
-                  kindRef.current = k;
-                  setKind(k);
-                  begin(mode);
-                }}
-              >
-                {k === "flags" ? t.kinds.flags : k === "capitals" ? t.kinds.capitals : t.kinds.capitalsEu}
-              </button>
-            ))}
-          </div>
-        )}
         {answer && (
           <div
             ref={cardRef}

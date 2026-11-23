@@ -47,7 +47,7 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: ONLINE_FLEET,
-          alt: "Un lac de 10 cases sur 10, lettres A à J et chiffres 1 à 10, avec cinq bateaux en bois de 5, 4, 3, 3 et 2 cases. Aucun bateau n'en touche un autre, même par un coin.",
+          alt: "Une carte marine de 10 cases sur 10, lettres A à J et chiffres 1 à 10, avec cinq bateaux en bois de 5, 4, 3, 3 et 2 cases. Aucun bateau n'en touche un autre, même par un coin.",
           caption: "Une flotte valide : cinq bateaux droits qui ne se touchent jamais. Mélangez jusqu'à en avoir une qui vous plaît, puis touchez Prêt !",
         },
         {
@@ -71,7 +71,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Pas d'ami sous la main ? Choisissez **Partie rapide**. GameLake vous associe à la prochaine personne qui cherche une partie de bataille navale. Si personne n'arrive en **20 secondes**, Hops prend la place et vous jouez contre lui : vous ne restez jamais devant un lac vide.",
+          text: "Pas d'ami sous la main ? Choisissez **Partie rapide**. GameLake vous associe à la prochaine personne qui cherche une partie de bataille navale. Si personne n'arrive en **20 secondes**, Hops prend la place et vous jouez contre lui : vous ne restez jamais devant une mer vide.",
         },
         {
           type: "p",
@@ -95,7 +95,7 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: ONLINE_MIDGAME,
-          alt: "Le lac de l'adversaire en cours de partie. Un bateau de 3 cases coulé de B5 à D5, avec les cases autour barrées. Deux touches superposées en I5 et I6, avec I4 et I7 entourées comme prochains tirs.",
+          alt: "Les eaux de l'adversaire en cours de partie. Un bateau de 3 cases coulé de B5 à D5, avec les cases autour barrées. Deux touches superposées en I5 et I6, avec I4 et I7 entourées comme prochains tirs.",
           caption: "Un bateau coulé (les cases barrées sont forcément de l'eau) et deux touches dans une colonne : tirez en I4 ou en I7.",
         },
         {

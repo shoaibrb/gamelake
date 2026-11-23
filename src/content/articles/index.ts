@@ -12,6 +12,29 @@ import chessPieces from "./en/how-chess-pieces-move";
 import connect4Win from "./en/how-to-win-connect-4";
 import gomokuHowToPlay from "./en/how-to-play-gomoku";
 import gomokuWin from "./en/how-to-win-gomoku";
+import hanafudaRules from "./en/hanafuda-rules";
+import hanafudaYaku from "./en/hanafuda-yaku";
+import hanafudaCards from "./en/hanafuda-cards";
+import presidentRules from "./en/president-card-game-rules";
+import hyakuninList from "./en/hyakunin-isshu-list";
+import hyakuninMemorize from "./en/how-to-memorize-hyakunin-isshu";
+import shogiHowToPlay from "./en/how-to-play-shogi";
+import shogiPieces from "./en/shogi-pieces";
+import tsumeShogi from "./en/what-is-tsume-shogi";
+import goHowToPlay from "./en/how-to-play-go";
+import huddleUpHowToPlay from "./en/how-to-play-huddle-up";
+import gooSquadHowToPlay from "./en/how-to-play-goo-squad";
+import kiteFightHowToPlay from "./en/how-to-play-kite-fight";
+import fireflyChoirHowToPlay from "./en/how-to-play-firefly-choir";
+import spotDiffHowToPlay from "./en/how-to-play-spot-the-difference";
+import hiddenHowToPlay from "./en/how-to-play-hidden-objects";
+import stopHowToPlay from "./en/how-to-play-categories-game";
+import stopIdeas from "./en/categories-game-ideas";
+import stopAnswers from "./en/categories-game-answers";
+import cbnHowToPlay from "./en/how-to-play-color-by-number";
+import linesHowToPlay from "./en/how-to-play-color-lines";
+import okey101HowToPlay from "./en/how-to-play-101-okey";
+import dashHowToPlay from "./en/how-to-play-three-legged-dash";
 import starBattleSolve from "./en/how-to-solve-star-battle";
 import logicPuzzlesAdults from "./en/logic-puzzles-for-adults";
 import tangramWhat from "./en/what-is-a-tangram";
@@ -22,6 +45,7 @@ import watermelonTips from "./en/watermelon-game-tips";
 import fruitOrder from "./en/fruit-merge-fruit-order";
 import poolHowToPlay from "./en/how-to-play-pool";
 import poolRack from "./en/how-to-rack-pool-balls";
+import penaltyHowToPlay from "./en/how-to-play-penalty-shootout";
 import dominoesHowToPlay from "./en/how-to-play-dominoes";
 import jigsawBeginners from "./en/how-to-do-a-jigsaw-puzzle";
 import jigsawFaster from "./en/how-to-do-a-jigsaw-puzzle-faster";
@@ -274,6 +298,29 @@ export const articles: Article[] = [
   connect4Win,
   gomokuHowToPlay,
   gomokuWin,
+  hanafudaRules,
+  hanafudaYaku,
+  hanafudaCards,
+  presidentRules,
+  hyakuninList,
+  hyakuninMemorize,
+  shogiHowToPlay,
+  shogiPieces,
+  goHowToPlay,
+  huddleUpHowToPlay,
+  gooSquadHowToPlay,
+  kiteFightHowToPlay,
+  fireflyChoirHowToPlay,
+  spotDiffHowToPlay,
+  hiddenHowToPlay,
+  stopHowToPlay,
+  stopIdeas,
+  stopAnswers,
+  cbnHowToPlay,
+  linesHowToPlay,
+  okey101HowToPlay,
+  dashHowToPlay,
+  tsumeShogi,
   starBattleSolve,
   logicPuzzlesAdults,
   tangramWhat,
@@ -284,6 +331,7 @@ export const articles: Article[] = [
   fruitOrder,
   poolHowToPlay,
   poolRack,
+  penaltyHowToPlay,
   fourInARowOnline,
   seaBattleStrategy,
   seaBattleOnline,
@@ -504,8 +552,9 @@ export function findArticle(slug: string): Article | undefined {
   return articles.find((a) => a.slug === slug);
 }
 
+/** English guides published for a game (sources marked `noEn` are left out). */
 export function articlesForGame(gameId: string): Article[] {
-  return articles.filter((a) => a.game === gameId);
+  return articles.filter((a) => a.game === gameId && !a.noEn);
 }
 
 export function gameOf(a: Article): Game {
@@ -516,5 +565,5 @@ export function gameOf(a: Article): Game {
 
 /** Games that have guides, in the site's game order. */
 export function gamesWithGuides(): Game[] {
-  return games.filter((g) => articles.some((a) => a.game === g.id));
+  return games.filter((g) => articles.some((a) => a.game === g.id && !a.noEn));
 }

@@ -11,8 +11,10 @@ import { createPortal } from "react-dom";
 import { ApiError, api } from "@/lib/account";
 import { games } from "@/lib/games";
 import { Kpi } from "./Insights";
+import { useCanExport } from "./exportAccess";
 import s from "./insights.module.css";
 import m from "./moderation.module.css";
+import { DrawerBack } from "./DrawerBack";
 
 type Report = { id: number; at: number; tbl: string; game: string; by_uid: string; by_name: string; uid: string; name: string; reason: string; reporters?: number; status?: string; action_id?: number | null };
 type Line = { id: number; at: number; tbl: string; game: string; uid?: string; name: string; text: string; flag: string; shown: number };
@@ -50,7 +52,7 @@ const short = (t: number) => {
 const untilText = (u: number | null) => (!u ? "" : u - Date.now() / 1000 > FOREVER ? "until lifted" : `until ${stamp(u)}`);
 const REASON: Record<string, string> = { rude: "Rude or hateful", sexual: "Sexual", personal: "Personal info", spam: "Spam or ads", other: "Something else" };
 const FLAG: Record<string, string> = { words: "Swearing", insult: "Insult", rule: "Content rule", link: "Link", contact: "Contact app", number: "Phone number", personal: "Personal info" };
-const reasonText = (r: string) => (r === "auto:filter" ? "Filter: stopped lines" : r === "auto:reports" ? "Reports from 2 people (waiting for review)" : r);
+const reasonText = (r: string) => (r === "auto:filter" ? "Filter: stopped lines" : r === "auto:reports" ? "Reports from 2 people (waiting for review)" : r === "auto:network" ? "New account on a banned player's network (waiting for review)" : r);
 const KIND: Record<string, string> = { auto: "Auto-mute", held: "Held for review", warn: "Warning", mute: "Mute", ban: "Chat ban", lift: "Lifted", dismiss: "Reports dismissed" };
 
 type View = "reports" | "stopped" | "appeals" | "muted" | "search";
@@ -140,7 +142,7 @@ export function ModerationPanel() {
           <p className={s.muted} style={{ margin: "0 0 0 18px", paddingTop: 4 }}>
             Never shown to anyone. Two in 10 minutes mute for an hour, a third in a day for 24 hours, automatically.
           </p>
-          <LineTable lines={q?.flagged ?? []} onWho={setOpen} empty="Nothing stopped in the last 7 days." />
+          <LineTable lines={q?.flagged ?? []} onWho={setOpen} empty="Nothing stopped in the last 30 days." />
         </section>
       )}
 
@@ -194,7 +196,8 @@ export function ModerationPanel() {
           <li>The filter stops swearing, insults, the content rules, links, contact apps, phone numbers and requests for personal details in all 11 languages.</li>
           <li>2 stopped lines in 10 minutes: 1-hour mute. A 3rd in a day: 24 hours. 2 people reporting the same player in a week: muted until you look.</li>
           <li>3 confirmed steps (warnings or mutes) in a year: an automatic 7-day chat ban.</li>
-          <li>Lines are kept 30 days; reports, their chat copies and every step 1 year. Open a player and use Download case file for legal requests.</li>
+          <li>Lines are kept 30 days, or a year for a player with a report or a step against them; reports, their chat copies and every step 1 year. Open a player and use Download case file for legal requests.</li>
+          <li>A ban also covers the player&apos;s network (kept as a keyed hash, for the ban&apos;s length, at most 30 days): a NEW account typing from it is held until you look. Accounts made before the ban are never touched.</li>
         </ul>
       </section>
 
@@ -270,7 +273,7 @@ function Search({ onWho }: { onWho: (uid: string) => void }) {
         </button>
       </form>
       <p className={s.muted} style={{ margin: "0 18px 8px" }}>
-        Empty search: the last 24 hours. Lines are kept 30 days.
+        Empty search: the last 7 days. Lines are kept 30 days (a year for players with a report or a step against them).
       </p>
       <LineTable lines={lines ?? []} onWho={onWho} empty={lines ? "No lines found." : "Loading…"} />
     </section>
@@ -316,6 +319,7 @@ function AppealRow({ a, onDone, onWho }: { a: Action; onDone: () => void; onWho:
 
 /** One player: everything kept about their chat, the steps to take, and the case file to print. */
 function CaseFile({ uid, onClose }: { uid: string; onClose: () => void }) {
+  const canExport = useCanExport();
   const [c, setC] = useState<Case | null>(null);
   const [snap, setSnap] = useState<{ id: number; s: Snapshot | null } | null>(null);
   const [reason, setReason] = useState("");
@@ -368,6 +372,7 @@ function CaseFile({ uid, onClose }: { uid: string; onClose: () => void }) {
   return createPortal(
     <div className={`${s.scrim} ${m.caseScrim}`} onClick={onClose}>
       <div className={`${s.drawer} ${m.case}`} role="dialog" aria-label="Case file" onClick={(e) => e.stopPropagation()}>
+        <DrawerBack onClose={onClose} title={u?.name} />
         <button type="button" className={`${s.close} ${m.noPrint}`} aria-label="Close" onClick={onClose}>
           ×
         </button>
@@ -424,9 +429,11 @@ function CaseFile({ uid, onClose }: { uid: string; onClose: () => void }) {
                 Dismiss {openReports.length} report{openReports.length > 1 ? "s" : ""}
               </button>
             )}
-            <button type="button" className={s.outline} onClick={printCase}>
-              Download case file (PDF)
-            </button>
+            {canExport && (
+              <button type="button" className={s.outline} onClick={printCase}>
+                Download case file (PDF)
+              </button>
+            )}
           </div>
           {err && <p className={m.err}>{err}</p>}
         </div>

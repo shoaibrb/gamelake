@@ -1,6 +1,8 @@
 "use client";
 
+import { MenuLayer, useOwnPeek } from "../shared/MenuClose";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { fromJamo, keyEventJamo } from "../shared/hangul";
 import { createPortal } from "react-dom";
 import type { Locale } from "@/lib/i18n";
 import { GameShell, type EndCard, type EndParts } from "../shared/GameShell";
@@ -160,7 +162,9 @@ export function WordHive({ locale }: { locale: Locale }) {
     setEnd(null);
     setPhase("menu");
     setDailyDone(!!store<Save>(KEY(locale, "daily", todayKey()))?.done);
-  };
+  };  // Menu lays the menu over the game (Shoaib, 22 Nov 2026): ✕ / Escape go back to it untouched
+  const peek = useOwnPeek(phase === "play");
+
 
   const flash = (text: string, kind: "good" | "bad" | "gold") => {
     toastN.current++;
@@ -271,6 +275,13 @@ export function WordHive({ locale }: { locale: Locale }) {
       } else if (e.key === " ") {
         e.preventDefault();
         shuffle();
+      } else if (locale === "ko") {
+        // 두벌식 keys type jamo; a key that types two (ㅐ = ㅏㅣ) adds both if the hive has them
+        const j = keyEventJamo(e);
+        if (j && Array.from(j).every((c) => hive.letters.includes(c))) {
+          e.preventDefault();
+          Array.from(j).forEach(add);
+        }
       } else if (locale === "ja") {
         const r = romaji(kbuf.current, e.key);
         kbuf.current = r.buf;
@@ -393,7 +404,7 @@ export function WordHive({ locale }: { locale: Locale }) {
 
   const bar = (
     <div className={s.bar}>
-      <button type="button" className={s.iconBtn} onClick={phase === "play" ? toMenu : undefined} aria-label={t.menu} disabled={phase !== "play"}>
+      <button type="button" className={s.iconBtn} onClick={phase === "play" ? peek.open : undefined} aria-label={t.menu} disabled={phase !== "play"}>
         {icon(<path d="M4 7h16M4 12h16M4 17h16" />)}
       </button>
       <HopChip className={s.hop} quiet />
@@ -479,6 +490,11 @@ export function WordHive({ locale }: { locale: Locale }) {
           <rect width="100%" height="100%" fill="url(#whBg)" />
         </svg>
         {bar}
+        {peek.on && (
+          <MenuLayer locale={locale} onClose={peek.close} onLeave={toMenu} className={s.peekLayer} belowPrev>
+            {menu}
+          </MenuLayer>
+        )}
         {phase === "menu" || !hive ? (
           menu
         ) : (
@@ -499,7 +515,7 @@ export function WordHive({ locale }: { locale: Locale }) {
               <div className={s.chips}>
                 {shownWords.map((w) => (
                   <span key={w} className={s.chip} data-pan={isPangram(hive, w) || undefined}>
-                    {w}
+                    {locale === "ko" ? fromJamo(w) : w}
                   </span>
                 ))}
               </div>

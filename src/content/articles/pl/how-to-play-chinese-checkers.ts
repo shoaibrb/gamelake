@@ -44,8 +44,8 @@ const article: TranslatedArticle = {
               { camp: 0, color: 1 },
             ],
           },
-          alt: "Sześcioramienna plansza w kształcie gwiazdy: dziesięć różowych kulek w dolnym ramieniu i dziesięć limonkowych w górnym. Ramię docelowe każdego gracza jest podświetlone jego kolorem: różowe u góry, limonkowe na dole.",
-          caption: "Gra dla dwóch osób: różowy startuje na dole i ściga się na górę, limonkowy robi odwrotnie.",
+          alt: "Sześcioramienna plansza w kształcie gwiazdy: dziesięć czerwonych kulek w dolnym ramieniu i dziesięć niebieskich w górnym. Ramię docelowe każdego gracza jest podświetlone jego kolorem: czerwone u góry, niebieskie na dole.",
+          caption: "Gra dla dwóch osób: czerwony startuje na dole i ściga się na górę, niebieski robi odwrotnie.",
         },
       ],
     },
@@ -78,7 +78,7 @@ const article: TranslatedArticle = {
             marbles: ["-3,4:0", "-2,2:1"],
             path: ["-3,5", "-3,3", "-1,1"],
           },
-          alt: "Plansza w kształcie gwiazdy. Różowa kulka z przedniego rzędu dolnego ramienia skacze nad różową kulką tuż przed nią, a potem nad limonkową, lądując dwa pola dalej. Pokazuje to przerywana linia kończąca się limonkowym kółkiem.",
+          alt: "Plansza w kształcie gwiazdy. Czerwona kulka z przedniego rzędu dolnego ramienia skacze nad czerwoną kulką tuż przed nią, a potem nad niebieską, lądując dwa pola dalej. Pokazuje to przerywana linia kończąca się limonkowym kółkiem.",
           caption: "Dwa skoki w jednej kolejce: nad własną kulką, potem nad kulką rywala. Nic się nie zbija, obie zostają na miejscu.",
         },
       ],
@@ -111,7 +111,7 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "Zagraj w [chińskie warcaby](/pl/gry/chinskie-warcaby/) z żółwiem Hopsem na poziomie **łatwym, średnim lub trudnym**, a przy większych stołach także z jego przyjaciółmi ze stawu.",
+            "Zagraj w [chińskie warcaby](/pl/gry/chinskie-warcaby/) z żółwiem Hopsem na poziomie **łatwym, średnim lub trudnym**, a przy większych stołach także z jego przyjaciółmi.",
             "Wybierz **Znajomi**, żeby podawać sobie jedno urządzenie, albo **Online** i wyślij link: 2, 3, 4 lub 6 graczy.",
             "Stuknij kulkę (albo ją przeciągnij), potem świecący dołek: mała kropka to krok, kółko to skok.",
             "Utknąłeś? **Naucz mnie** pokaże dobry ruch i wyjaśni dlaczego.",

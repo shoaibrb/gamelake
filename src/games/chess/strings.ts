@@ -53,6 +53,10 @@ export const chessOnline: Record<Locale, ChessOnlineStrings> = {
     youWhite: "今回はあなたが白です。先手でスタートしましょう。",
     youBlack: "今回はあなたが黒です。まず白が動いて、そのあとがあなたの番です。",
   },
+  ko: {
+    youWhite: "이번 판은 흰색이라 먼저 시작해요.",
+    youBlack: "이번 판은 검은색이에요. 흰색이 먼저 두고 그다음 내 차례예요.",
+  },
 };
 
 /** Board controls and labels. */
@@ -313,6 +317,26 @@ export const chessUi: Record<Locale, ChessUi> = {
     better: (m) => `おすすめは${m}でした。`,
     first: "最初の手", prev: "前の手", next: "次の手", last: "最後の手", done: "完了",
   },
+  ko: {
+    you: "나", flip: "판 뒤집기", moves: "기보", evalBar: (v) => `형세: ${v} (플러스면 흰색 유리)`,
+    offerDraw: "무승부 제안", drawOffered: "무승부 제안함", resign: "기권", sure: "정말요? 한 번 더 누르세요", accept: "수락", decline: "거절",
+    drawOfferFrom: (n) => `${n}님이 무승부를 제안했어요`,
+    hopAccepts: "무승부? 좋아, 악수하자!", hopDeclines: "고맙지만 아직 이길 수 있을 것 같아!", hopTooEarly: "벌써 무승부? 이제 막 시작했잖아. 계속하자!",
+    youResigned: "기권했어요", resigned: (n) => `${n}님이 기권했어요`, drawAgreed: "합의 무승부",
+    youOutOfTime: "시간이 다 됐어요", outOfTime: (n) => `${n}님의 시간이 다 됐어요`, wins: (n) => `${n} 승리!`,
+    noClock: "시간제한 없음", clock: (m, i) => (i ? `${m} + ${i}` : `${m}분`),
+    review: "대국 리뷰", reviewing: (p) => `홉스가 대국을 살펴보는 중… ${p}%`, accuracy: "정확도",
+    kinds: { best: "최선", good: "좋음", inaccuracy: "부정확", mistake: "실수", blunder: "대실수" },
+    said: {
+      best: (m) => `${m}은(는) 최선의 수였어요!`,
+      good: (m) => `${m}은(는) 좋은 수였어요.`,
+      inaccuracy: (m) => `${m}은(는) 조금 부정확했어요.`,
+      mistake: (m) => `${m}은(는) 실수였어요.`,
+      blunder: (m) => `${m}은(는) 대실수였어요!`,
+    },
+    better: (m) => `${m}이(가) 더 좋았어요.`,
+    first: "처음 수", prev: "이전 수", next: "다음 수", last: "마지막 수", done: "완료",
+  },
 };
 
 /** "Teach me": the explanation for a suggested move. Pieces come as lowercase letters (p n b r q k). */
@@ -389,6 +413,12 @@ export const chessWhy: Record<Locale, ChessWhy> = {
     allowed: (n) => (n === 1 ? "次の手でチェックメイトされてしまいます。" : `相手に${n}手でチェックメイトされてしまいます。`),
     wins: (p) => `${p}ポイント分の駒得です。`,
     loses: (p) => `${p}ポイント分の駒損です。`,
+  },
+  ko: {
+    mate: (n) => (n === 1 ? "체크메이트예요." : `${n}수 만에 체크메이트를 강제해요.`),
+    allowed: (n) => (n === 1 ? "다음 수에 체크메이트를 당하게 돼요." : `상대가 ${n}수 만에 체크메이트를 강제할 수 있게 돼요.`),
+    wins: (p) => `기물 ${p}점을 얻어요.`,
+    loses: (p) => `기물 ${p}점을 잃어요.`,
   },
 };
 
@@ -744,6 +774,33 @@ export const chessTeach: Record<Locale, (l: Lesson) => string> = {
       case "passed": return "このポーンを止められる相手のポーンはいません。進めましょう。一歩ごとにクイーンへ近づきます。";
       case "check": return `${p}で王手！Hopsは対応が必要で、そのマスにいるあなたの${p}は取られません。`;
       case "safe": return `今は狙える手がないので、堅実に指しましょう。あなたの${p}はここのほうが働きやすく、安全です。`;
+    }
+  },
+  ko: (l) => {
+    const N: Record<string, string> = { p: "폰", n: "나이트", b: "비숍", r: "룩", q: "퀸", k: "킹" };
+    const p = N[l.piece];
+    const t = N[l.target ?? "p"];
+    const [a, b] = (l.targets ?? ["p", "p"]).map((x) => N[x]);
+    switch (l.kind) {
+      case "mate": return `체크메이트! 이 수 다음에 ${p}이(가) 홉스의 킹을 공격하고, 킹은 더 갈 곳이 없어요.`;
+      case "escapeKing": return "체크예요! 킹을 아무것도 공격하지 못하는 이 칸으로 옮기세요.";
+      case "escapeTake": return `체크예요! 가장 좋은 방법은 ${p}(으)로 그 ${t}을(를) 잡는 거예요.`;
+      case "escapeBlock": return `체크예요! ${p}(으)로 길을 막아 킹에 대한 공격을 막으세요.`;
+      case "promote": return "이 폰을 마지막 줄까지 밀면 가장 강한 말인 퀸이 돼요!";
+      case "free": return `공짜 ${t}! 지키는 말이 없어서 ${p}(으)로 잡고 안전하게 있을 수 있어요.`;
+      case "trade": return `좋은 교환: ${p}(으)로 홉스의 ${t}을(를) 잡아요. 홉스가 되잡아도 ${t}이(가) ${p}보다 가치가 커요.`;
+      case "swap": return `공정한 교환: ${p}(으)로 홉스의 ${t}을(를) 잡아요. 더 좋은 수가 없을 땐 맞교환도 괜찮아요.`;
+      case "fork": return l.targets?.[0] === "k"
+        ? `포크! ${p}이(가) 킹에 체크를 걸면서 ${b}도 공격해요. 킹이 피하면 ${b}은(는) 내 거예요.`
+        : `포크! 여기서 ${p}이(가) ${a}와(과) ${b}을(를) 동시에 공격해요. 홉스는 하나만 구할 수 있어요.`;
+      case "attack": return `${p}이(가) 안전한 칸에 서서 홉스의 ${t}을(를) 공격해요. 홉스는 대응해야 해요.`;
+      case "rescue": return `${p}이(가) 공격받고 있었어요. 안전한 여기로 옮기세요.`;
+      case "castle": return "지금 캐슬링하세요! 킹은 폰 뒤로 안전하게 숨고 룩이 싸움에 합류해요.";
+      case "develop": return `${p}을(를) 꺼내세요. 오프닝에서는 나이트와 비숍을 일찍 뒷줄에서 꺼내요.`;
+      case "centre": return "이 폰으로 중앙을 차지하세요. 가운데 폰은 내 말들이 움직일 공간을 만들어 줘요.";
+      case "passed": return "어떤 상대 폰도 이 폰을 막을 수 없어요. 밀어요: 한 칸 갈 때마다 퀸에 가까워져요.";
+      case "check": return `${p}(으)로 체크! 홉스는 대응해야 하고, 그 칸의 ${p}은(는) 아무것도 잡을 수 없어요.`;
+      case "safe": return `지금은 노릴 수가 없으니 탄탄한 수를 두세요. ${p}은(는) 여기가 더 좋고 안전해요.`;
     }
   },
 };

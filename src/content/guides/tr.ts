@@ -23,6 +23,7 @@ const tr: GuideSet = {
         ["Kraliçe oyunuyla aynı mı?", "Popüler kraliçe bulmacalarıyla aynı kuralları izler: her satır, sütun ve bölgede bir tane, birbirine değmeden. Burada asıl adıyla Star Battle diye geçer."],
         ["Tahmin etmem gerekir mi?", "Hayır. Her bulmacanın tek bir çözümü var ve yalnızca mantık adımları kullanan bir çözücüyle kontrol edildi."],
         ["Günlük bulmaca var mı?", "Evet. Her gün gece yarısı herkes için aynı olan yeni bir 8×8 bulmaca gelir."],
+        ["Noktalar ne işe yarar?", "Nokta, yıldız konamayacak bir kareyi işaretler. Elediğin kareleri noktalamak, sonraki yıldızın nereye gideceğini görmenin en hızlı yoludur."],
       ],
     },
     wordhive: {
@@ -45,6 +46,7 @@ const tr: GuideSet = {
         ["Hangi kelimeler geçerli?", "Sözlükteki yaygın kelimeler. Özel adlar, kısaltmalar ve kaba sözler sayılmaz."],
         ["Ç, Ğ, I, İ, Ö, Ş, Ü ayrı harf mi?", "Evet. Türkçede bunlar kendi başına harflerdir ve kovanda ayrı görünürler."],
         ["Ücretsiz mi?", "Evet. Tarayıcında ücretsiz oyna; her gün yeni bir kovan var."],
+        ["Pangram nedir?", "Kovandaki yedi harfin hepsini en az bir kez kullanan kelime. Her kovanda en az bir tane vardır ve 7 ek puan kazandırır."],
       ],
     },
     tangram: {
@@ -67,6 +69,301 @@ const tr: GuideSet = {
         ["Yedi parçanın hepsini kullanmak şart mı?", "Evet. Her şekil yedi parçanın hepsini, üst üste bindirmeden kullanır."],
         ["Tek bir çözüm mü var?", "Bazen birden fazla vardır. Şekli tam dolduran her dizilim geçerlidir."],
         ["Tangram çocuklar için iyi mi?", "Evet. Şekil ve uzam algısını geliştirir; Kolay seviyede yardımcı çizgiler de görünür."],
+        ["Tangram nedir?", "Bir Çin bulmacası: yedi düz parçaya kesilmiş bir kare. Parçaları üst üste bindirmeden bir şekli dolduracak gibi yerleştirirsin. GameLake'te 500'den fazla şekil ve herkes için aynı bir Günlük tangram var."],
+        ["Kolay, Orta ve Zor arasında ne değişir?", "Kolay şeklin içindeki birleşim çizgilerini gösterir, Orta gizler, Zor ise ayrıca tepsideki parçaları döndürür; her parçanın açısını kendin bulursun."],
+      ],
+    },
+    spotdiff: {
+      intro:
+        "Farkı Bul'u ücretsiz oyna: iki resim aynı görünüyor ama birkaç şey değişmiş. Seviyeyi geçmek için her farka iki resimden birinde dokun. Seviyeler hiç tekrarlanmaz ve taktığın tarzda oynanır: Gazete Karikatürü, Suluboya Atölyesi ya da Kil Diorama.",
+      howTo: [
+        "Bir resimden diğerine bak. Bir şey eksik, rengi ya da şekli farklı, daha büyük ya da küçük, yeri değişmiş, öbür yöne dönmüş olabilir ya da bir şeyden daha az veya daha çok olabilir.",
+        "Farka iki resimden birinde dokun. Bir halka iki resimde de işaretler, alttaki noktalar kalanları sayar.",
+        "Yanlış dokunuş süreye 5 saniye ekler; dokunmadan önce bak. Seviyeyi bitirmek için hepsini bul.",
+        "Kolay'da 5 büyük, Normal'de 7, Zor'da 9 küçük ve ince fark var. Günlük oyun herkes için aynı Normal resim, günde bir deneme.",
+      ],
+      tips: [
+        "Şerit şerit çalış: önce üst kısmı, sonra ortayı, sonra altı karşılaştır, her seferinde bir nesne.",
+        "Önce renklere bak, sonra şeyleri say (kitaplar, çiçekler, mumlar), sonra hangi yöne baktıklarına bak.",
+        "Zor'da küçük değişiklikleri ara: yakın bir renk, biraz küçülmüş bir şey, bir eksik kitap.",
+        "Takıldın mı? Hops'a dokun: farkın saklandığı yeri çember içine alır. O oyun sıralamaya girmez.",
+      ],
+      faq: [
+        ["Farkı Bul nasıl oynanır?", "Neredeyse aynı iki resmi karşılaştır ve farklı olan her yere dokun. Bitirmek için hepsini bul; yanlış dokunuş 5 saniye ekler."],
+        ["Kaç fark var?", "Kolay'da 5, Normal'de 7, Zor'da 9. Günlük resimde 7 fark var."],
+        ["Seviyeler tekrarlanır mı?", "Hayır. Her seviyenin kendi sahnesi ve kendi farkları var: 12. seviye herkes için aynıdır ama 13. seviyeyle asla aynı değildir."],
+        ["Diğer tarzları nasıl açarım?", "Gazete Karikatürü ücretsiz. Suluboya Atölyesi 10. seviyede, Kil Diorama 20. seviyede açılır; başlangıç kartından ya da Profil › Ödüller'den seç."],
+        ["Arkadaşlarla oynayabilir miyim?", "Evet. Çevrimiçi 2–4 oyuncu tek resmi paylaşır: bir farka ilk dokunan onu alır, yanlış dokunuş seni 2 saniye dondurur. En çok bulan kazanır."],
+      ],
+    },
+    hidden: {"intro": "Gizli nesneler oyununu ücretsiz online oyna: kalabalık bir resim ve bulunacaklar listesi. Yakınlaştır, rafların üstüne ve masaların altına bak, gördüğün her şeye dokun. Seviyeler hiç tekrar etmez ve açtığın üç görünümde oynanır.", "howTo": ["Zorluğu seç: Kolay 6 nesne saklar, Normal 8, Zor 10 ve daha küçük, daha gizli.", "Listeye bak, sonra resimde ara. Yakınlaştırmak için iki parmakla aç ya da tekerleği çevir, etrafa bakmak için sürükle; küçük harita nerede olduğunu gösterir.", "Gördüğün nesneye dokun. Listeden düşülür ve resimde işaretlenir.", "Yanlış dokunuş süreye 5 saniye ekler. Seviyeyi bitirmek için hepsini bul."], "tips": ["Her yere birden bakmak yerine her rafı, tezgâhı ve zemini soldan sağa tara.", "Rengine değil şekline bak: nesneler her renkte olabilir.", "Bir şey başka bir şeyin arkasında olabilir: yarısı örtülüyse üst kısmı genelde görünür.", "Takıldın mı? Hops'a dokun: bir nesnenin olduğu bölgeyi çember içine alır ve seviye alıştırmaya döner."], "faq": [["Bu gizli nesne oyunu ücretsiz mi?", "Evet. Tüm seviyeler, günün resmi ve online oyun ücretsiz, indirme yok."], ["Seviyeler tekrar eder mi?", "Hayır. Her seviye 30 sahneden birinde, başka eşyalar ve başka aranacaklarla kurulur."], ["Arkadaşlarımla oynayabilir miyim?", "Evet. Online 2–4 kişi aynı resimde arar; bir nesneye ilk dokunan alır, yanlış dokunuş seni 2 saniye dondurur."], ["Diğer görünümleri nasıl açarım?", "Çıkartma Pazarı ücretsiz; Antikacı Dükkânı 10. seviyede, Kurşun Kalem Çizimler 20. seviyede açılır."]]},
+    applegame: {
+      intro:
+        "Elma Oyunu'nu ücretsiz oyna: sayılarının toplamı tam 10 olan elmaların üzerine kutu çiz, kasadan çıksınlar. 170 elmalık kasadan toplayabildiğin kadar elma toplamak için 2 dakikan var.",
+      howTo: [
+        "Kasaya bas ve sürükleyerek bir kutu çiz. Ortası kutunun içinde kalan her elma sayılır.",
+        "Kutudaki sayıların toplamı tam 10 ise elmalar çıkar ve her biri bir puan olur. Başka bir toplam hiçbir şey yapmaz.",
+        "Bir kutuda iki elma da olabilir on elma da: 1 + 9, 2 + 3 + 5 ve 1 + 1 + 2 + 2 + 4 olur. Boş yerler sayılmaz.",
+        "Klasik modda 2 dakikan var. Rahat modda süre yoktur, hiçbir kutu 10 etmeyince biter. Günlük oyun herkese aynı kasadır, altın elmalar çift sayılır.",
+      ],
+      tips: [
+        "İçinde çok küçük sayı olan büyük kutular en çok puanı getirir: küçük sayılar hâlâ yan yanayken onları al.",
+        "Kolay ikilileri (9 + 1, 8 + 2) sona bırak; nadiren bir şeyi engellerler.",
+        "Elma aldıkça boşluklar açılır; bir kutu boşluğun üzerinden geçip uzaktaki elmaları eşleştirebilir.",
+        "Öğret için Hops'a dokun: 10 eden bir kutuyu çizer ve toplamı söyler.",
+      ],
+      faq: [
+        ["Elma oyunu nasıl oynanır?", "Elmaların üzerine, içindeki sayıların toplamı tam 10 olacak şekilde bir kutu çiz. O elmalar kaybolur ve her biri bir puan kazandırır. 2 dakikada olabildiğince çok topla."],
+        ["İyi bir skor kaç?", "60 elma bir yıldız, 90 iki, 120 üç yıldız. Bütün kasayı boşaltmak çok nadirdir."],
+        ["Kutu boş yerlerin üzerinden geçebilir mi?", "Evet. Sadece kutuda kalan elmalar toplanır, yani kutu boşlukların üzerinden geçebilir."],
+        ["Bir arkadaşıma karşı oynayabilir miyim?", "Evet. Arkadaşına çevrim içi meydan oku: ikiniz de aynı kasayı alırsınız, 2 dakikada daha çok elma toplayan kazanır."],
+      ],
+    },
+    reaction: {
+      intro:
+        "Reaksiyon süreni ücretsiz ölç: ekranın kırmızıdan yeşile dönmesini bekle, sonra olabildiğince hızlı dokun. Beş denemeden sonra ortalama tepki süreni milisaniye cinsinden görürsün. Çoğu kişi 200 ile 300 ms arasındadır.",
+      howTo: [
+        "Başlamak için dokun. Ekran kırmızı olur: kıpırdama ve bekle.",
+        "Rastgele bir beklemeden sonra yeşile döner. Gördüğün an dokun (ya da bir tuşa bas).",
+        "Ekran hâlâ kırmızıyken dokunursan o deneme erken sayılır. Beş deneme bir test eder, sonucun ortalamandır.",
+        "Başlangıç kartında testi seç: Görme (kırmızıdan yeşile), Ses (bip sesini duyunca dokun) ya da Nişan (ekranda bir yerde çıkan hedefe dokun).",
+      ],
+      tips: [
+        "Parmağına değil ekranın ortasına bak ve parmağını camın hemen üstünde tut.",
+        "Anı tahmin etmeye çalışma: bekleme her seferinde değişir ve erken dokunmak denemeyi yakar.",
+        "Kablolu fare ya da klavyeli bir bilgisayar genelde dokunmatik ekrandan birkaç milisaniye hızlıdır.",
+        "Çoğu insan sese görüntüden daha hızlı tepki verir. İkisini de dene ve karşılaştır.",
+      ],
+      faq: [
+        ["İyi bir reaksiyon süresi kaç ms?", "Görme testinde 200 ms altı çok hızlı, 200–250 ms hızlıdır; çoğu kişinin ortalaması 250 ile 300 ms arasındadır."],
+        ["Sürem neden her denemede değişiyor?", "Dikkat, yorgunluk ve cihaz etkiler. Bu yüzden test en iyi denemeyi değil, beş denemenin ortalamasını alır."],
+        ["Telefonum sonucu etkiler mi?", "Biraz. Ekranlar ve dokunmatik paneller birkaç milisaniye ekler. Sürelerini aynı cihazda karşılaştır."],
+        ["Bir arkadaşımla yarışabilir miyim?", "Evet. Arkadaşına çevrim içi meydan oku: ikiniz de aynı beş sinyali aynı anda alırsınız, daha hızlı dokunuşlar kazanır."],
+      ],
+    },
+    wordchain: {
+      intro:
+        "Ücretsiz kelime zinciri oyna: bir önceki kelimenin son harfiyle başlayan bir kelime söyle, tekrar etme ve 15 saniye içinde cevap ver. Hops'a karşı Kolay, Normal ya da Zor oyna, telefonu 2–4 oyuncu arasında dolaştır ya da günün meydan okumasını dene: herkese aynı başlangıç kelimesi ve en uzun zincir için 60 saniye.",
+      howTo: [
+        "Hops'un seviyesini ya da aynı cihazdaki oyuncu sayısını seç ve Oyna'ya bas.",
+        "Son kelimenin sonundaki kırmızı harfle başlayan bir kelime yaz ve Enter'a bas.",
+        "Hops (ya da sıradaki oyuncu) senin son harfinle başlayan bir kelimeyle cevap verir ve böyle devam eder.",
+        "Süre biterse, pes edersen ya da karşı tarafı kelimesiz bırakırsan zincir biter. Uzun kelimeler daha büyük mühür kazanır.",
+      ],
+      tips: [
+        "Kelimelerini az kelimenin başladığı harflerle bitir, örneğin ğ ya da j. Hops'un da sadece 15 saniyesi var.",
+        "Sık gelen harfler için birkaç güvenli kelime aklında olsun, böylece donup kalmazsın.",
+        "Uzun kelimeler daha çok puan getirir, ama zor bir harfle biten kısa bir kelime oyunu kazandırabilir.",
+        "Zor'da Hops neredeyse hiçbir kelimenin devam edemediği bitirici kelimeler oynayabilir. Kelimenin onu nerede bıraktığını düşün.",
+      ],
+      faq: [
+        ["Hangi kelimeler geçerli?", "Oyunun sözlüğündeki en az üç harfli kelimeler. Özel isimler ve tekrarlar sayılmaz."],
+        ["ğ ile biten kelimeler ne olur?", "ğ ile başlayan kelime olmadığı için ondan önceki harf geçerlidir: dağ'dan sonra a ile başlayan bir kelime söylenir."],
+        ["Bitirici kelime nedir?", "Sözlükte hiçbir kelimenin devam ettiremediği kelime. Oyun adil kalsın diye Kolay ve Normal'de kabul edilmez; Zor'da oynanabilir."],
+        ["Günlük bir meydan okuma var mı?", "Evet. Her gün herkes aynı başlangıç kelimesini alır ve 60 saniye boyunca tek başına zincir kurarsın. Puanların günlük sıralamaya girer."],
+        ["Kelime zincirini arkadaşlarımla online oynayabilir miyim?", "Evet. Başlangıç kartında Çevrimiçi'ne bas, bir masa aç ve bağlantıyı arkadaşlarına gönder ya da kendi dilinde oynayan biriyle eşleşmek için Hızlı eşleşme'yi kullan. 2–4 kişi sırayla oynar; süren biter ya da pes edersen oyun dışı kalırsın, son kalan kazanır. Boş koltuklara Hops oturur."],
+      ],
+    },
+    colorlines: {
+      intro:
+        "Renkli Toplar'ı ücretsiz oyna: 9 × 9 tahtada cam topları kaydır, aynı renkten beş veya daha fazlasını satır, sütun ya da çaprazda yan yana getirip sil ve puan topla. Hiçbir şey silmeyen her hamlede üç yeni top gelir ve tahta yavaş yavaş dolar. Kolay, Normal ya da Zor seç, herkes için aynı olan günlük tahtayı oyna veya bir arkadaşınla aynı toplarla 75 hamlede kapış.",
+      howTo: [
+        "Bir topa dokunup kaldır, sonra boş bir kareye dokun. Top, ancak arada boş karelerden bir yol varsa gider (yukarı, aşağı, sola, sağa).",
+        "Aynı renkten beş veya daha fazla topu satır, sütun ya da çaprazda yan yana getir: silinir ve puan getirir.",
+        "Hamlen hiçbir şey silmezse Sıradaki üç top rastgele boş karelere düşer.",
+        "Tahta dolunca oyun biter. Kolay beş, Normal altı, Zor yedi renk kullanır.",
+      ],
+      tips: [
+        "Tahtanın ortasını açık tut: köşelere sıkışan toplar zor hareket eder.",
+        "Aynı anda iki üç sıra hazırla, her biri bir iki top eksik olsun.",
+        "Hamle yapmadan önce sıradaki üç topa bak ve gelen renge yer bırak.",
+        "Takıldın mı? Hops'un yüzüne dokun: iyi bir hamle gösterir ama oyun alıştırma sayılır.",
+      ],
+      faq: [
+        ["Renkli Toplar nasıl oynanır?", "Her turda bir topu ulaşabileceği boş bir kareye taşırsın. Aynı renkten beş veya daha fazlası yan yana gelince silinir ve puan verir. Hiçbir şey silinmezse üç top gelir; tahta dolunca oyun biter."],
+        ["Bir sıra kaç puan?", "Beş top 10, altı 12, yedi 16, sekiz 22, dokuz 30 puan."],
+        ["Ücretsiz mi?", "Evet, telefonda ve bilgisayarda ücretsiz; hesap ya da indirme gerekmez."],
+        ["Kapışma nasıl işler?", "Sen ve arkadaşın aynı yerlere gelen aynı topları alırsınız. Herkes 75 hamle oynar, puanı yüksek olan kazanır."],
+      ],
+    },
+    colorbynumber: {
+      intro:
+        "Sayılarla boyamayı ücretsiz oyna: bir renk seç, numarası o renk olan her kareyi boya ve resmin ortaya çıkışını izle. GameLake için çizilmiş üç boyutta 25 resim, her gün yeni bir resim ve en çok dört arkadaşla aynı resmi birlikte boyama modu.",
+      howTo: [
+        "Başlangıç kartında bir boyut (kenarı 20, 32 ya da 48 kare) ve galeriden bir resim seç ya da Boyamaya başla'ya bas.",
+        "Bir renge dokun. O rengin kareleri kolayca bulman için açık bir tonla parlar.",
+        "O numaralı bir kareye dokunarak boya ya da bütün bir bölgenin üzerinde sürükle. Yalnızca doğru numaralı kareler boyanır.",
+        "Bir renk bitince sıradaki seçilir. Resmi bitirmek için bütün kareleri boya.",
+      ],
+      tips: [
+        "Satır satır sürükle: tek hareket parmağının altındaki doğru kareleri boyar, gerisini atlar.",
+        "48 × 48 büyük resimlerde yakınlaştırmak için iki parmakla aç, tekerleği ya da + ve - tuşlarını kullan; 1-9 tuşları renk seçer.",
+        "Son birkaç karede mi takıldın? Hops'a dokun: en yakın kareyi gösterip ekrana getirir.",
+        "İlerlemen her resimde kaydedilir; bir resmi yarıda bırakıp sonra dönebilirsin.",
+      ],
+      faq: [
+        ["Sayılarla boyama nasıl oynanır?", "Resmin her karesinin bir numarası vardır ve her numara listedeki bir renktir. Bir renk seç, o rengin bütün karelerini boya; renkler doldukça resim ortaya çıkar."],
+        ["Ücretsiz mi?", "Evet. Bütün resimler ve boyutlar ücretsiz; hesap ya da indirme yok, telefonda da bilgisayarda da oynanır."],
+        ["Arkadaşlarımla boyayabilir miyim?", "Evet. Birlikte boya'yı seç, bağlantıyı gönder; en çok dört kişi aynı resmi aynı anda boyar, herkesin bir fırçası ve diğerlerinin gördüğü bir imleci olur. Boş yerlerde Hops boyar."],
+        ["Günün resmi var mı?", "Evet. Herkes her gün Normal boyutta aynı resmi alır. Günlük serini sürdürmek için onu bitir."],
+      ],
+    },
+    stop: {
+      intro:
+        "İsim Şehir oyununu ücretsiz online oyna: bir harf, sekiz kategori ve hepsini doldurma yarışı. O harfle başlayan bir ülke, şehir, hayvan ve dahasını yaz, herkesten önce STOP'a bas. Hops'a karşı Kolay, Normal ya da Zor oyna, günün harfini dene ya da 2–8 arkadaşınla online oyna.",
+      howTo: [
+        "Hops'un seviyesini seç ve Oyna'ya bas. Altın taşın üstünde bir harf belirir.",
+        "Her kategoriye o harfle başlayan bir cevap yaz. Yeşil işaret doğru harfle başladığını gösterir.",
+        "Sekizi de dolunca STOP'a bas. Diğerlerinin kelimesini bitirmek için üç saniyesi kalır.",
+        "Sonra cevaplar karşılaştırılır: kimsenin yazmadığı cevap 10, aynı cevap 5, boş ya da yanlış cevap 0 puan. Bir oyun beş harften oluşur.",
+      ],
+      tips: [
+        "Önce kolayları doldur (isim, ülke, hayvan), zorlara sonra dön.",
+        "Farklı cevaplar iki kat değerli: herkes Mısır yazarken Moğolistan yaz.",
+        "Diğerlerini izle: biri yediye geldiyse mükemmel kelimeyi arama, her satıra bir şey yaz.",
+        "Renk ve eşya bazı harflerde zor. Tonlar da sayılır: mor, mürdüm, menekşe.",
+      ],
+      faq: [
+        ["İsim Şehir nasıl oynanır?", "Bir harf seçilir, herkes her kategoriye o harfle başlayan bir kelime yazar: isim, şehir, hayvan, bitki, eşya… Hepsini ilk dolduran STOP der, tek kalan cevaplar en çok puanı alır."],
+        ["Kategoriler hangileri?", "Her harfte on kategoriden sekizi gelir: ülke, şehir, hayvan, meyve-sebze, isim, meslek, yemek, giysi, eşya ve renk."],
+        ["Cevabım kabul edilmezse?", "Hops cevapları defterine bakarak kontrol eder. Cevabın doğru ama defterde yoksa Sayılsın'a dokun: puan alır, o oyun alıştırma sayılır ve sıralama adil kalır."],
+        ["Arkadaşlarla online oynanır mı?", "Evet. Başlangıç kartında Online'a dokun ve bağlantıyı gönder. 2–8 kişi aynı harfi alır, kalemler bırakılana kadar kimse diğerlerinin kelimelerini görmez ve herkes şüpheli bir cevaba itiraz edebilir. Boş koltuklara Hops oturur."],
+        ["Günlük oyun var mı?", "Evet. Her gün herkese aynı harf ve kategoriler, doldurmak için 90 saniye. Puanın günlük sıralamaya girer."],
+      ],
+    },
+    yutnori: {
+      intro:
+        "Kore'nin Ay Yılı (Seollal) tahta oyunu Yut Nori'yi ücretsiz online oyna. Dört tahta çubuğu at, dört taşını 29 noktalı tahtada dolaştır ve hepsini diğerlerinden önce eve götür. Hops'a karşı Kolay, Normal ya da Zor oyna, aynı cihazda 2–4 kişi sırayla oyna ya da arkadaşlarınla online oyna.",
+      howTo: [
+        "Çubukları at'a bas. Yukarı bakan düz yüzler hamleyi verir: Do 1, Gae 2, Geol 3, Yut 4 (dördü de) ve Mo 5 (hiçbiri). Sadece işaretli çubuk düz düşerse Back-do: bir adım geri.",
+        "Yut ve Mo yeniden attırır, yani bir turda birkaç atış birikebilir. İstediğin sırayla kullan: atışı seç, sonra taşa dokun. Telefonda ilk dokunuş nereye gideceğini gösterir, ikincisi oynatır.",
+        "Rakip taşın üstüne gel ve onu başa gönder, sonra yeniden at. Kendi taşının üstüne gelirsen üst üste binerler: artık birlikte giderler.",
+        "Tam bir köşede durursan o taş bir dahaki sefere ortadan kısa yoldan gider. Başlangıç köşesini geçen taş evdedir. Dört taşını ilk eve götüren kazanır.",
+      ],
+      tips: [
+        "İlk köşede (5 nokta) durmak oyunun en iyi atışıdır: ortadan geçen çapraz yolu 20 noktadan 11'e indirir.",
+        "Yığınlar hızlıdır ama risklidir: tek bir yakalanma yığındaki tüm taşları başa gönderir.",
+        "Back-do'yu başlangıcı yeni geçmiş bir taşa sakla: bir adım geri onu başlangıç köşesine, evden bir adım uzağa koyar.",
+        "Birkaç atış biriktiğinde büyüğünü köşeye ulaşan taşla, küçükleri yakalamak için kullan.",
+      ],
+      faq: [
+        ["Her oyuncunun kaç taşı var?", "Dört. Bir atış onları sokana kadar tahtanın yanında beklerler."],
+        ["Back-do nedir?", "Sadece işaretli çubuk düz yüzü üste düşerse: bir taşı bir adım geri götür. Tahtada taşın yoksa hiçbir şey olmaz."],
+        ["Arkadaşlarla oynayabilir miyim?", "Evet. Bir cihazda dört kişiye kadar sırayla ya da online: arkadaşlarını davet et veya hızlı eşleşme kullan, boş yerlere Hops oturur."],
+        ["Adil mi?", "Her atış rastgeledir. Online çubukları masa atar, yani kimse atışını seçemez."],
+      ],
+    },
+    shogi: {
+      intro:
+        "Shogi'yi ücretsiz online oyna: Japon satrancı. Her tarafın 9'a 9 tahtada bir şahı, iki altını, iki gümüşü, iki atı, iki mızrağı, bir kalesi, bir fili ve dokuz piyonu var. Onu farklı kılan: aldığın taşlar tarafını değiştirir ve tahtaya geri konabilir. Hops'a karşı Kolay, Normal ya da Zor seviyede, tek cihazda iki kişi ya da bir arkadaşınla online oyna.",
+      howTo: [
+        "Hops'un seviyesini seç ve Oyna'ya bas. Sen sente'sin (▲) ve aşağıdan ilk sen oynarsın.",
+        "Taşlarından birine dokun: yeşil kareler gidebileceği yerleri gösterir. Birine dokunarak oynat.",
+        "Aldığın taşlar taş rafına (komadai) gider. Sıran geldiğinde birine, sonra boş bir kareye dokunarak koy.",
+        "Bir taş son üç sıraya girer, orada oynar ya da çıkarsa terfi edebilir: tahta sorar. Hamlesi kalmayacak piyon, mızrak ve atlar terfi etmek zorundadır.",
+        "Kazanmak için şahı mat et. Şahını şahta bırakamaz, aynı sütunda terfi etmemiş iki piyon tutamaz ve piyon koyarak mat edemezsin.",
+      ],
+      tips: [
+        "Bir kale kur: saldırmadan önce şahını altın ve gümüşlerin arkasına, bir kenara çek.",
+        "Kale ve fil en güçlü taşlarındır; terfi edince ejder ve ejder at olurlar ve her yöne bir kare de giderler.",
+        "Eldeki bir taş çoğu zaman tahtadakinden değerlidir: tam acıtacağı yere koyabilirsin.",
+        "Öğrenirken İpucu'nu kullan: Hops iyi bir hamle gösterir ve nedenini söyler. Geri al son hamleni geri alır.",
+      ],
+      faq: [
+        ["Shogi satrançtan nasıl farklı?", "Alınan taşlar senin taşın olarak geri gelir, çoğu taş son üç sırada terfi eder; rok ve pat yoktur: yasal hamlesi kalmayan kaybeder."],
+        ["Terfi ne işe yarar?", "Piyon, mızrak, at ve gümüş terfi edince altın gibi hareket eder. Kale bir çapraz adım (ejder), fil bir düz adım (ejder at) kazanır. Altın ve şah terfi etmez."],
+        ["Nifu nedir?", "Aynı sütunda terfi etmemiş iki piyonun olamaz; zaten piyonun olan bir sütuna piyon koyamazsın."],
+        ["Aynı pozisyon tekrar ederse?", "Aynı pozisyon dört kez gelirse sennichite olur, berabere; ancak bir taraf her hamlede şah çektiyse o taraf kaybeder."],
+      ],
+    },
+    go: {
+      intro:
+        "Go'yu ücretsiz online oyna: kadim bölge oyunu. İki oyuncu sırayla ızgaranın noktalarına siyah ve beyaz taş koyar; taşlar hiç hareket etmez ama yanında boş nokta kalmayan grup alınır. Rakibinden daha çok yeri çeviren kazanır. 9×9, 13×13 ya da 19×19 tahtada Kolay, Normal ya da Zor Hops'a karşı, tek cihazda iki kişi ya da bir arkadaşınla online oyna.",
+      howTo: [
+        "Tahta boyutunu ve Hops'un seviyesini seç, Oyna'ya bas. Sen Siyahsın ve ilk sen oynarsın.",
+        "Taş koymak için bir noktaya dokun (telefonda ilk dokunuş taşı gösterir, ikincisi koyar).",
+        "Bir grubun yanındaki boş noktalar onun nefesleridir. Son nefesi doldurursan grup alınır ve taşlar esir olarak kâsene gider.",
+        "Bir şey almadıkça nefessiz kalacak bir taş koyamazsın, tek bir taşı da hemen geri alamazsın (ko): önce başka bir yere oyna.",
+        "Büyük bir şey kalmayınca pas geç. Art arda iki pas oyunu bitirir: bölge ve esirler sayılır, Beyaz ikinci oynadığı için 6,5 puan komi alır.",
+      ],
+      tips: [
+        "Köşelerden başla, sonra kenarlara geç: orada taşlar en az çabayla bölge yapar.",
+        "Gruplarını bağlı tut ve her birine iki ayrı göz için yer bırak: iki gözü olan grup asla alınamaz.",
+        "Saldırmadan önce nefesleri say. Nefesi çok olan taraf genelde alma yarışını kazanır.",
+        "Öğrenirken İpucu'nu kullan: Hops iyi bir noktayı işaretler ve nedenini söyler. Geri al son hamleni geri alır. 9×9 ile başla.",
+      ],
+      faq: [
+        ["Go nasıl kazanılır?", "Sonunda daha çok puana sahip olarak: taşlarının çevirdiği boş noktalar (bölge) artı aldığın taşlar. Beyaz 6,5 komi ekler, bu yüzden beraberlik olmaz."],
+        ["Ko nedir?", "Tek bir taş tek bir taşı alıp hemen geri alınabilecekse, rakip önce başka bir yere oynamak zorundadır. Böylece oyun sonsuza kadar tekrarlanmaz."],
+        ["Hangi tahtayla başlamalıyım?", "9×9 yaklaşık on dakika sürer ve kuralları hızlı öğretir. 13×13 sonraki adım, 19×19 ise turnuvalarda kullanılan tam tahtadır."],
+        ["Ölü taşlar nasıl sayılır?", "İkiniz de pas geçince GameLake tahtayı senin için sayar: kaçamayacak taşlar esir olarak kaldırılır ve yerleri bölge sayılır. Son ekran iki tarafın bölgesini gösterir."],
+      ],
+    },
+    janggi: {
+      intro:
+        "Kore satrancı Janggi'yi ücretsiz online oyna. Her tarafın 9'a 10 noktalı tahtada sarayında bir generali, iki muhafızı, iki fili, iki atı, iki arabası, iki topu ve beş askeri var. Seninki yakalanmadan rakip generali sıkıştır. Hops'a karşı Kolay, Normal ya da Zor oyna, aynı cihazda iki kişi ya da online bir arkadaşla.",
+      howTo: [
+        "Hops'un seviyesini ve dizilişini (at ve fillerin hangi tarafta başladığı) seç, sonra Oyna'ya bas. Yeşil (Cho) başlar.",
+        "Taşlarından birine dokun: noktalar gidebileceği yerleri, halka alabileceğin taşı gösterir. Oynamak için bir noktaya dokun.",
+        "General ve muhafızlar saraydan çıkmaz, çizgileri boyunca (çaprazlar dahil) bir nokta gider. Araba düz çizgide istediği kadar gider. Top tam bir taşın üstünden atlamalıdır, başka bir topun üstünden asla.",
+        "At bir düz bir çapraz, fil bir düz iki çapraz gider. Yoldaki bir taş onları engeller. Askerler ileri ya da yana gider.",
+        "Mat kazandırır. Şahta değilsen pas geçebilirsin. Generaller açık bir sütunda karşı karşıya gelirse sonraki hamle bunu bozmalı, yoksa oyun puanla biter.",
+      ],
+      tips: [
+        "Arabalar en güçlü taşlarındır: sütunlarını erken aç ve ortaya getir.",
+        "Topa bir perde gerekir. Saldırmak için önüne bir taş koy, rakip top sana nişan alınca perdeyi kaldır.",
+        "Saray çaprazlarına dikkat et: araba, top ve askerler oradan içeri girer.",
+        "Puanda öndeyken taş değiş; kırmızı (Han) ikinci oynadığı için 1,5 puan önde başlar.",
+      ],
+      faq: [
+        ["Janggi Çin satrancıyla aynı mı?", "Ortak bir atadan gelirler ve taşların çoğu aynıdır, ama Janggi'de nehir yoktur, top her zaman atlayarak gider, filler daha uzağa gider ve general sarayın ortasında başlar."],
+        ["Taşların puanı ne?", "Araba 13, top 7, at 5, fil 3, muhafız 3, asker 2. Kırmızı ikinci oynadığı için 1,5 ekler, beraberlik olmaz."],
+        ["Pas geçebilir miyim?", "Evet, şahta değilken. İki taraf art arda pas geçerse oyun puanla biter."],
+        ["Bikjang nedir?", "İki generalin arada hiçbir şey olmadan aynı sütunda karşı karşıya gelmesi. Diğer taraf sonraki hamlede bunu bozmalı; bozmazsa oyun puanla biter."],
+      ],
+    },
+    maze: {
+      intro:
+        "Ücretsiz online labirent oyna: feneri gece çit labirentinde, bir köşedeki taş fenerden diğer köşedeki parlayan ay kapısına götür. Her labirentin tek bir çıkış yolu vardır. Kolay, Normal ya da Zor seç (sadece fenerinin aydınlattığı karanlık bir gece), günün labirentini dene ya da aynı labirentte bir arkadaşınla yarış.",
+      howTo: [
+        "Başlangıç kartında bir boyut seç ve Oyna'ya bas.",
+        "Parmağını ya da fareni yollar boyunca sürükle. Fener parmağının altındaki yolu izler, asla çitin içinden geçmez. Klavyede bir ok tuşu seni bir sonraki dönemece kadar götürür.",
+        "Karşı köşedeki ay kapısını bul. Süre ilk hamlende başlar, kapıda durur.",
+        "Bazı çıkmaz sokaklarda ateş böcekleri bekler. Yarısını yakala, ikinci yıldızı al; hepsini yakala, üçüncüyü al.",
+      ],
+      tips: [
+        "Yürümeden önce bak: bir yolu gözünle takip et ve kapıya varıp varmadığını gör.",
+        "Çıkmaz sokağa girersen son ayrıma geri dön. Geri döndükçe ışıklı iz kısalır, böylece geldiğin yolu hep görürsün.",
+        "Zor'da gece karanlıktır. Kısa adımlarla ilerle ve açıklıklar için fenerin ışığının kenarına bak.",
+        "Takıldın mı? Öğret bana çıkışa giden sonraki adımları aydınlatır, ama o oyun sıralamaya girmez.",
+      ],
+      faq: [
+        ["Her zaman bir çıkış var mı?", "Evet. Her labirent, iki nokta arasında tam bir yol olacak şekilde yapılır; yani başlangıçtan kapıya her zaman bir yol vardır."],
+        ["Günün labirenti herkes için aynı mı?", "Evet. Herkes her gün aynı Normal labirenti alır ve tek deneme hakkı vardır. Süren günlük sıralamaya girer."],
+        ["Ateş böcekleri ne işe yarar?", "İsteğe bağlıdır. Çıkmak bir yıldız, ateş böceklerinin yarısı ikinci, hepsi üçüncü yıldızı verir. Sıralamalar yalnızca süreni sayar."],
+        ["Bir arkadaşıma karşı oynayabilir miyim?", "Evet. Bir arkadaşına online meydan oku: ikiniz aynı anda aynı labirenti alırsınız, ay kapısına ilk ulaşan kazanır."],
+      ],
+    },
+    typing: {
+      intro:
+        "Klavye hız testini ücretsiz yap: kâğıttaki satırı olabildiğince hızlı ve doğru yaz, dakikadaki kelime hızını ve doğruluğunu gör. Tuş yerleri, sık kelimeler, kısa cümleler ya da uzun metinler arasından seç ve günlük testi dene: herkes için aynı beş cümle.",
+      howTo: [
+        "Başlangıç kartında bir çalışma türü seç ve Oyna'ya bas.",
+        "Kâğıttaki satırı altındaki kutuya yaz. Süre ilk tuşla başlar.",
+        "Doğru harfler yeşil, yanlışlar kırmızı olur. Hatayı geri tuşuyla düzeltebilirsin ama doğruluğuna sayılır.",
+        "Bir satır bitince sıradaki gelir. Sonunda hızını, doğruluğunu, süreni ve en çok yanlış yaptığın harfleri görürsün.",
+      ],
+      tips: [
+        "İşaret parmaklarını F ve J'ye koy; bu tuşlardaki küçük çıkıntılar bakmadan bulmanı sağlar.",
+        "Klavyeye değil ekrana bak. Bilgisayarda kâğıdın altındaki klavye haritası sıradaki tuşu ve hangi parmağın basacağını gösterir.",
+        "Neredeyse hiç hata yapmayana kadar yavaşla. Doğruluk, seni hızlandıran alışkanlıkları kurar.",
+        "Yazarken klavyeye bakıyorsan Tuş yerleri ile başla.",
+      ],
+      faq: [
+        ["İyi bir yazma hızı kaç?", "Dakikada 40 kelime ortalamadır. 60 ve üstü hızlıdır, birçok profesyonel 70 ile 90 arasına ulaşır."],
+        ["Hız nasıl hesaplanıyor?", "Her doğru tuş sayılır ve 5 tuş bir kelime eder. Satırda bıraktığın hatalar hıza eklenmez."],
+        ["Telefonda çalışır mı?", "Evet. Telefonun kendi klavyesi kutuya yazar. Klavye haritası yalnızca bilgisayarda görünür, Tuş yerleri gerçek bir klavyeyle anlamlıdır."],
+        ["Bir arkadaşımla yarışabilir miyim?", "Evet. Arkadaşına çevrim içi meydan oku: ikiniz de aynı üç cümleyi yazarsınız, ilk bitiren kazanır."],
       ],
     },
     fruitmerge: {
@@ -89,6 +386,8 @@ const tr: GuideSet = {
         ["Bu karpuz oyunu mu?", "Evet, ünlü meyve birleştirme oyunu gibi oynanır: bırak, birleştir ve karpuza ulaş."],
         ["Oyun ne zaman biter?", "Bir meyve iki saniye boyunca kırmızı çizginin üstünde kalınca."],
         ["Günlük oyun var mı?", "Evet. Günün kasası herkese aynı meyveleri aynı sırayla verir; günde bir hakkın var."],
+        ["Suika ne demek?", "Suika Japoncada karpuz demektir; meyve birleştirme oyununun aslının adı bu yüzden Suika Game'dir. Karpuz Oyunu da aynı oynanır: karpuza ulaşana kadar birleştir."],
+        ["Oyun kaybedeyim diye meyve mi seçiyor?", "Hayır. Meyveler kasana hiç bakmayan sabit, rastgele bir sırayla gelir; iyi bir oyun nereye bıraktığına bağlıdır."],
       ],
     },
     wordguess: {
@@ -117,12 +416,12 @@ const tr: GuideSet = {
     },
     battleship: {
       intro:
-        "Amiral Battı'yı Hops'a karşı ücretsiz online oyna: tahta gemilerini göle sakla, sonra filolardan biri batana kadar sırayla ateş edin. Telefon için tasarlanmış klasik deniz savaşı tahmin oyunu. Amiral Battı'yı arkadaşınla online da oynayabilirsin: bir bağlantı gönder, telefondan ya da bilgisayardan katılsın.",
+        "Amiral Battı'yı Hops'a karşı ücretsiz online oyna: tahta gemilerini deniz haritasına sakla, sonra filolardan biri batana kadar sırayla ateş edin. Telefon için tasarlanmış klasik deniz savaşı tahmin oyunu. Amiral Battı'yı arkadaşınla online da oynayabilirsin: bir bağlantı gönder, telefondan ya da bilgisayardan katılsın.",
       howTo: [
-        "Sen ve Hops, 10×10'luk bir göle beşer gemi saklarsınız; gemilerin uzunlukları 5, 4, 3, 3 ve 2. Gemiler asla birbirine değmez.",
+        "Sen ve Hops, 10×10'luk bir deniz haritasına beşer gemi saklarsınız; gemilerin uzunlukları 5, 4, 3, 3 ve 2. Gemiler asla birbirine değmez.",
         "Dizilişi beğenene kadar Gemileri karıştır'a dokun, ardından Savaşı başlat'a bas.",
-        "Ateş etmek için Hops'un gölünde bir kareye dokun. Turuncu işaret isabet, beyaz halka ıska demektir.",
-        "İsabet ettirirsen (ya da bir gemi batırırsan) bir atış daha yaparsın. Iskaladığında sıra Hops'a geçer ve o senin gölüne ateş eder.",
+        "Ateş etmek için Hops'un denizinde bir kareye dokun. Turuncu işaret isabet, beyaz halka ıska demektir.",
+        "İsabet ettirirsen (ya da bir gemi batırırsan) bir atış daha yaparsın. Iskaladığında sıra Hops'a geçer ve o senin denizine ateş eder.",
         "Kazanmak için Hops senin gemilerini batırmadan önce onun bütün gemilerini batır. Kolay, Orta ve Zor, Hops'un ne kadar akıllıca nişan aldığını belirler.",
       ],
       tips: [
@@ -135,7 +434,7 @@ const tr: GuideSet = {
       faq: [
         ["Amiral Battı ücretsiz mi?", "Evet. Telefonda, tablette ya da bilgisayarda tarayıcından ücretsiz oyna; indirme yok, hesap yok."],
         ["Hops ne kadar akıllı?", "Kolay'da Hops rastgele ateş eder ama isabet ettirdiği gemileri batırmadan bırakmaz. Orta'da gemilerini belli bir düzenle avlar. Zor'da ise gemilerinin en büyük ihtimalle hangi karelerde olduğunu hesaplar."],
-        ["Bu, klasik gemi batırma oyunu mu?", "Evet. Birçok kişinin bildiği klasik deniz savaşı tahmin oyunu; sadece sevimli bir gölde, oyuncak teknelerle oynanıyor."],
+        ["Bu, klasik gemi batırma oyunu mu?", "Evet. Birçok kişinin bildiği klasik deniz savaşı tahmin oyunu; sadece bir deniz haritasında, oyuncak teknelerle oynanıyor."],
         ["Amiral Battı'yı arkadaşımla online oynayabilir miyim?", "Evet. Çevrimiçi'yi, ardından Arkadaşınla oyna'yı seç ve bağlantıyı mesajla gönder. Arkadaşın bağlantıya dokunur ve oyun telefonunda ya da bilgisayarında başlar. Hızlı eşleşme sana rastgele bir rakip bulur; insanlara karşı kazandığın oyunlar Çevrimiçi sıralamasına yazılır."],
         ["Online oynamak için hesap gerekiyor mu?", "Hayır. Ücretsiz ve üyelik yok: GameLake her oyuncuya otomatik olarak bir misafir adı verir. Açık sohbet yok, sadece birkaç sevimli emoji var. İstersen ilerlemeni başka bir cihazda sürdürmek için sonradan hesap açabilirsin."],
       ],
@@ -191,7 +490,7 @@ const tr: GuideSet = {
     },
     blockpuzzle: {
       intro:
-        "Blok oyunu ücretsiz: tahta blokları 9×9'luk nilüferli bir gölete sürükle, satırları, sütunları ve 3×3 kutuları doldurup temizle, kombolarla yüksek puan topla. İndirme yok, telefona göre yapıldı ve her gün yeni bir günlük bulmaca var. Block Blast seviyorsan, satır doldurup temizlemenin aynı keyfini burada tarayıcında ücretsiz yaşarsın.",
+        "Blok oyunu ücretsiz: renkli cam blokları 9×9'luk bir vitraya sürükle, satırları, sütunları ve 3×3 kutuları doldurup temizle, kombolarla yüksek puan topla. İndirme yok, telefona göre yapıldı ve her gün yeni bir günlük bulmaca var. Block Blast seviyorsan, satır doldurup temizlemenin aynı keyfini burada tarayıcında ücretsiz yaşarsın.",
       howTo: [
         "Her seferinde üç parça alırsın. Birini tahtaya sürükle ve gölgenin gösterdiği yere bırak.",
         "Bir satırı, bir sütunu ya da dokuz 3×3 kutudan birini tamamen doldur; o bloklar temizlenir ve yine yer açılır.",
@@ -212,6 +511,7 @@ const tr: GuideSet = {
         ["Oyun ne zaman biter?", "Elindeki üç parçadan hiçbiri tahtaya sığmadığında. Uzun oyunların sırrı büyük parçalara yer bırakmaktır."],
         ["Parçalar döndürülebilir mi?", "Hayır. Klasik block puzzle'daki gibi parçalar şeklini korur, her birinin nereye sığacağını planlamalısın."],
         ["Günlük blok oyunu var mı?", "Evet. Günlük modda herkes aynı parçaları aynı sırayla alır, böylece puanlar adilce karşılaştırılır. Günlük serini sürdürmek için hedef puana ulaş."],
+        ["Oyun bilerek kötü parça mı veriyor?", "Hayır. Parçalar yalnızca tohumdan ve zorluk seviyesinin sabit karışımından gelir, herkes için aynıdır. Oyun seni zorlamak için nasıl oynadığına asla bakmaz; tahtayı yalnızca hiçbir parçanın sığmadığı bir tepsi vermemek için kontrol eder. Her şeyi becerin belirler."],
       ],
     },
     mahjong: {
@@ -235,6 +535,8 @@ const tr: GuideSet = {
         ["Hangi taşları eşleştirebilirim?", "Aynı taşları; örneğin iki daire 5'i. Dört çiçek kendi aralarında eşleşir, dört mevsim de öyle."],
         ["Bu Mahjong oyunu ücretsiz mi?", "Evet. Telefonda, tablette ya da bilgisayarda tarayıcından indirmeden ve hesap açmadan ücretsiz mahjong oyna."],
         ["Günlük Mahjong var mı?", "Var. Günlük tahta o gün herkes için aynıdır ve kendine ait bir liderlik tablosu vardır."],
+        ["Mahjong ile Mahjong Solitaire arasındaki fark nedir?", "Klasik Mahjong dört oyuncuyla, taş çekip atarak el kurmaya dayanır. Mahjong Solitaire aynı taşlarla tek kişilik bir bulmacadır: tahta boşalana kadar serbest taşları eşleştirirsin."],
+        ["Mahjong nasıl oynanır?", "Serbest olan (üstünde taş olmayan ve bir yanı açık) iki aynı taşa dokun, ikisi de kaybolur. Her çiçek başka bir çiçekle, her mevsim başka bir mevsimle eşleşir. Kolay seviyede henüz alamayacağın taşlar soluk görünür."],
       ],
     },
     solitaire: {
@@ -280,6 +582,8 @@ const tr: GuideSet = {
         ["Kaç türle oynamalıyım?", "Oyunu öğrenmek için 1 türle (Kolay) başla, sonra 2 türe (Orta) geç; gerçek bir meydan okuma istediğinde 4 türü (Zor) dene."],
         ["Neden yeni kart dağıtamıyorum?", "Yeni sıra dağıtmadan önce her sütunda en az bir kart olmalı. Önce boş sütuna bir kart taşı."],
         ["Spider Solitaire ücretsiz mi?", "Evet, her cihazda tarayıcından indirmeden ücretsiz oynayabilirsin."],
+        ["Spider Solitaire nedir?", "İki deste ve on sütunla oynanan bir kart oyunu. Papazdan Asa diziler kurarsın; tek renkten tamamlanan her dizi masadan çıkar."],
+        ["Günlük Spider Solitaire var mı?", "Evet. Günlük oyun iki renkle oynanır, o gün herkes için aynıdır ve kendi sıralaması vardır."],
       ],
     },
     freecell: {
@@ -302,29 +606,33 @@ const tr: GuideSet = {
         ["Her FreeCell oyunu kazanılabilir mi?", "Neredeyse. Klasik numaralı dağıtımlardan yalnızca birinin (#11982) çözülemediği biliniyor ve o burada kullanılmıyor."],
         ["Dağıtım numaraları ne anlama geliyor?", "Bunlar klasik FreeCell dağıtım numaraları; böylece aynı oyunu arkadaşlarınla karşılaştırabilirsin."],
         ["FreeCell ücretsiz mi?", "Evet. Telefonda ya da bilgisayarda tarayıcından indirmeden ücretsiz oyna."],
+        ["FreeCell nedir?", "Tek desteyle oynanan bir kart oyunu: 52 kartın hepsi sekiz sütuna açık dağıtılır, kartları park etmek için dört boş hücre vardır. Gizli kart ve deste olmadığından şans değil plan kazandırır."],
+        ["Günlük FreeCell var mı?", "Evet. Günlük oyun o gün herkes için aynıdır ve kendi sıralaması vardır."],
       ],
     },
     minesweeper: {
       intro:
-        "Bildiğin klasik Mayın Tarlası, bu kez telefona göre yeniden tasarlandı: karelerin altında saklanan balon balıklarını uyandırmadan gölü temizle. Her tahta sadece mantıkla çözülebilir, yani asla tahmin yürütmek zorunda kalmazsın.",
+        "Klasik Mayın Tarlası, telefon için yeniden yapıldı: karelerin altına gizlenmiş mayınları kazmadan çayırı temizle. Her tahta yalnızca mantıkla çözülür, yani asla tahmin etmen gerekmez.",
       howTo: [
-        "Kazmak için herhangi bir kareye dokun. İlk dokunuşun her zaman güvenlidir ve genelde geniş bir su alanı açar.",
-        "Bir karedeki sayı, çaprazlar da dahil o kareye değen balon balığı sayısını gösterir.",
-        "Bir karenin altında balon balığı olduğundan eminsen basılı tut (ya da Bayrak moduna geç) ve işaretle.",
-        "Güvenli karelerin hepsini açınca göl temizlenir. Bir balon balığına dokunursan oyun biter.",
-        "Kolay (9×9, 10 balon balığı), Orta (14×10, 21) veya Zor (18×12, 36) seç ya da herkes için aynı olan Günlük gölü oyna.",
+        "Kazmak için herhangi bir kareye dokun. İlk dokunuş her zaman güvenlidir ve genellikle tarlanın büyük bir kısmını açar.",
+        "Bir sayı, köşegenler dahil o kareye değen mayın sayısını gösterir.",
+        "Bir karenin altında mayın olduğundan eminsen, bayrak dikmek için basılı tut (ya da Bayrak moduna geç).",
+        "Tarlayı temizlemek için bütün güvenli kareleri aç. Bir mayın kazarsan oyun biter.",
+        "Kolay (9×9, 10 mayın), Orta (14×10, 21) ya da Zor (18×12, 36) seç veya herkes için aynı olan Günlük tarlayı oyna.",
       ],
       tips: [
-        "Açık suyun kenarlarından başla: yalnızca tek bir kapalı kareye değen 1, o karenin balon balığı olduğunu gösterir.",
-        "Bir sayının etrafındaki balon balıklarının hepsi zaten bayraklıysa, çevresindeki diğer karelerin hepsi güvenlidir.",
-        "Duvar boyunca 1-2-1 ve 1-2-2-1 dizilimlerine dikkat et; bunlar her zaman aynı şekilde çözülür.",
-        "Takıldın mı? Öğret'e dokun: Hops bakman gereken sayıları ve karar verdikleri kareleri gösterip nedenini anlatır, can simidi de oyun başına bir kez seni kurtarır.",
+        "Açık kumun kenarlarından başla: yalnızca bir kapalı kareye değen bir 1, o karenin mayın olduğu anlamına gelir.",
+        "Bir sayının bütün mayınları zaten işaretliyse, çevresindeki diğer bütün kareler güvenlidir.",
+        "Kenarlardaki 1-2-1 ve 1-2-2-1 desenlerine bak; her zaman aynı şekilde çözülürler.",
+        "Takıldın mı? Bana öğret'e dokun: Hops okunacak sayıları ve onların belirlediği kareleri yakar, nedenini anlatır; şans yoncası da oyun başına bir kez seni kurtarır.",
       ],
       faq: [
-        ["Mayın Tarlası ücretsiz mi?", "Evet. GameLake Mayın Tarlası'nı telefonda, tablette ve bilgisayarda tarayıcından ücretsiz oynayabilirsin; indirme ya da üyelik gerekmez."],
-        ["Hiç tahmin yapmam gerekir mi?", "Hayır. Her tahta, ilk dokunuşundan itibaren mantıkla çözülebilecek şekilde oluşturulur."],
-        ["Telefonda nasıl bayrak koyarım?", "Kareye basılı tut ya da mod düğmesini Bayrak'a alıp dokun."],
-        ["Günlük göl nedir?", "Her gün tek bir tahta, bütün oyuncular için aynı. Süren ve puanın günün liderlik tablosuna girer; her gün çözersen serin büyür."],
+        ["Bu Mayın Tarlası ücretsiz mi?", "Evet. GameLake Mayın Tarlası telefonda, tablette ve bilgisayarda tarayıcıda ücretsizdir; indirme ve kayıt yok."],
+        ["Hiç tahmin etmem gerekir mi?", "Hayır. Her tahta, ilk dokunuştan itibaren mantıkla çözülebilecek şekilde oluşturulur."],
+        ["Telefonda nasıl bayrak koyarım?", "Bir kareye basılı tut ya da mod düğmesini Bayrak'a getirip dokun."],
+        ["Günlük tarla nedir?", "Her gün bir tahta, herkes için aynı. Süren ve puanın bugünün sıralamasına girer; her gün çözersen serin uzar."],
+        ["Mayın Tarlası'ndaki sayılar ne demek?", "Her sayı, o kareye değen mayın sayısını gösterir; çaprazlar dahil sekiz komşunun hepsi sayılır. Tek bir kapalı kareye değen 1, o karede mayın olduğunu söyler."],
+        ["Mayın Tarlası nasıl oynanır?", "Kazmak için bir kareye dokun; ilk dokunuş hep güvenlidir. Sayılardan mayınların yerini çıkar, onları bayrakla işaretle ve kazanmak için tüm güvenli kareleri aç."],
       ],
     },
     sudoku: {
@@ -346,6 +654,8 @@ const tr: GuideSet = {
         ["Kaç tane Sudoku bulmacası var?", "Sınırsız. Yeni oyun'a her bastığında yeni bir bulmaca oluşturulur; ayrıca herkesin ortak oynadığı bir Günlük bulmaca da var."],
         ["Seviyeler arasındaki fark ne?", "Kolay'ı tekleri bularak çözebilirsin, Orta ikilileri gerektirir, Zor ise daha zorlu ikili ve kutu-satır teknikleri ister."],
         ["Bulmacaya sonra devam edebilir miyim?", "Evet. Oyunun cihazına kaydedilir ve kaldığın yerden devam eder."],
+        ["Sudoku nasıl oynanır?", "9×9'luk tabloyu her satırda, her sütunda ve her 3×3 kutuda 1'den 9'a kadar sayılar birer kez olacak şekilde doldur. En dolu satır ve kutulardan başla: orada seçenek az."],
+        ["Sudoku nasıl çözülür?", "Önce her sayıyı kutular boyunca tara ve tek bir yere sığanları yerleştir. Zor bulmacalarda notları aç: bir satırda iki kare yalnızca aynı iki sayıyı alabiliyorsa, o sayıları satırın geri kalanından sil."],
       ],
     },
     wordsearch: {
@@ -395,7 +705,7 @@ const tr: GuideSet = {
     },
     memory: {
       intro:
-        "Hafıza oyununu ücretsiz oyna: her seferinde iki kart çevir ve bütün eşleri bul. Göl hayvanları ya da göl kıyısı resimleriyle 6 ila 18 çiftlik bir tahta seç, tek başına rekorunu geç, Hops'a Kolay, Orta ya da Zor seviyede meydan oku, arkadaşlarınla aynı cihazda ya da çevrimiçi oyna ve herkes için aynı olan günlük tahtayı dene.",
+        "Hafıza oyununu ücretsiz oyna: her seferinde iki kart çevir ve bütün eşleri bul. Çarşı hazineleriyle 6 ila 18 çiftlik (Kozmik Kartpostallar ve Ada Kâşifi kartları seviye atladıkça açılır) bir tahta seç, tek başına rekorunu geç, Hops'a Kolay, Orta ya da Zor seviyede meydan oku, arkadaşlarınla aynı cihazda ya da çevrimiçi oyna ve herkes için aynı olan günlük tahtayı dene.",
       howTo: [
         "Bütün kartlar kapalı başlar. Bir kartı çevirmek için ona dokun, sonra ikinci bir karta dokun.",
         "İki resim aynıysa çift senindir ve yeniden oynarsın. Aynı değilse iki kart geri kapanır: yerlerini aklında tut!",
@@ -460,12 +770,12 @@ const tr: GuideSet = {
       faq: [
         ["Love Tester nasıl çalışır?", "İsimleri değil zamanlamayı ölçer. Her vuruşta ikiniz de dokunursunuz; dokunuşlar birbirine ve ritme ne kadar yakınsa aşk puanı o kadar yüksek olur."],
         ["İki telefonda oynayabilir miyiz?", "Evet. Çevrimiçi'yi seçin ve partnerinize bağlantıyı gönderin. İkiniz de Hazır'a basınca makine sizi aynı anda saydırır."],
-        ["İki telefonda oynayabilir miyiz?", "Evet. Çevrim içi'yi seçin, bir masa açın ve bağlantıyı partnerinize gönderin: herkes kendi telefonunda oynar."],
+        ["Aşk Testi'nde nasıl %100 alınır?", "Bütün tur boyunca partnerinle aynı anda, tam ritimde dokun. Dokunuşlarınız birbirine ne kadar yakın düşerse ölçer o kadar ısınır; sonuna kadar uyumlu kalırsanız makine Ruh eşi der."],
       ],
     },
     escaperoom: {
       intro:
-        "İki kişilik online kaçış odasını tarayıcında ücretsiz oyna: Saatçinin Evi. Sen çalışma odasında, arkadaşın yan taraftaki atölyede kilitli ve her oda diğerinin kilitlerinin ipuçlarını tutuyor. Saatlerini ona oku, o da kavanozlarını sana okusun, kapakçıktan bir dişli ve bir anahtar geçirin, çıkmak için kapı kollarını birlikte çevirin. Yaklaşık 20 dakika, indirme yok, her oda gerçek 3D. Çözülecek üç vaka var: Saatçinin Evi, Gece Treni (bir gece treninin iki kompartımanı) ve Süit 214 (1920'lerden büyük bir otelin iki süiti).",
+        "İki kişilik online kaçış odasını tarayıcında ücretsiz oyna: Saatçinin Evi. Sen çalışma odasında, arkadaşın yan taraftaki atölyede kilitli ve her oda diğerinin kilitlerinin ipuçlarını tutuyor. Saatlerini ona oku, o da kavanozlarını sana okusun, kapakçıktan bir dişli ve bir anahtar geçirin, çıkmak için kapı kollarını birlikte çevirin. Yaklaşık 20 dakika, indirme yok, her oda gerçek 3D. Çözülecek dört vaka var: Saatçinin Evi, Gece Treni (bir gece treninin iki kompartımanı), Süit 214 (1920'lerden büyük bir otelin iki süiti) ve zor olanı, Gece Galerisi: kapanıştan sonra bir müze, üç oda ve on dört kilit.",
       howTo: [
         "Bir vaka seç, Bir arkadaşla oyna'ya bas ve davet linkini gönder. Her birinize iki odadan biri düşer.",
         "Odanın her yanına bakmak için sürükle, dikkatini çeken her şeye dokunup yakından bak. Kilitler yakın çekimlerde açılır.",
@@ -480,8 +790,10 @@ const tr: GuideSet = {
       faq: [
         ["İki kişilik online kaçış odası nasıl oynanır?", "Her oyuncu kendi odasını kendi cihazında açar. Bir odanın kilitlerinin ipuçları diğer odadadır; gördüklerinizi birbirinize anlatır, iki kapı da açılana kadar kapakçıktan eşya geçirirsiniz."],
         ["Bu online kaçış odası ücretsiz mi?", "Evet. Ücretsiz, telefon ve bilgisayarda tarayıcıda çalışır, indirme ya da hesap gerekmez."],
+        ["Kaçış odasını tek başıma oynayabilir miyim?", "Evet. Herhangi bir dosyada Tek başına oyna'ya bas, iki odayı da sen oynarsın: geçmek için üstteki oda düğmesine dokun; kapaktan geçirdiğin eşyalar doğrudan öbür odana gider. İkinizi de isteyen bir kilit, bir kapıdan öbürüne gitmen için 15 saniye verir. Tek başına kaçışlar, çiftlerinkiyle aynı sıralamada sayılır."],
         ["Ne kadar sürer?", "Çoğu ikili Saatçinin Evi'nden 15-30 dakikada kaçar. Üç yıldız için 18 dakikanın altında ve az ipucuyla bitirin."],
-        ["Kaç vaka var?", "Üç: Saatçinin Evi, Gece Treni ve Süit 214. Her birinin kendi iki odası, kendi bulmacaları ve eşya geçirmenin kendi yolu var: bir kapak, kapının altındaki aralık ya da bir yemek asansörü."],
+        ["Kaç vaka var?", "Dört: Saatçinin Evi, Gece Treni, Süit 214 ve Gece Galerisi. Her birinin kendi odaları, kendi bulmacaları ve eşya geçirmenin kendi yolu var: bir kapak, kapının altındaki aralık, bir yemek asansörü ya da kayıp eşya yuvası."],
+        ["Gece Galerisi neden zor?", "Her ipucu iki oda arasında bölünmüştür, yani kimse bir kilidi tek başına açamaz. Arka arkaya üç yanlış kod o kilidi 20 saniye kilitler, ipuçları üç dakika sonra açılır ve her biri sürenize iki dakika ekler. Sonunda kasa odasında buluşur ve iki kolu iki saniye içinde çekersiniz."],
       ],
     },
     twotruths: {
@@ -540,6 +852,8 @@ const tr: GuideSet = {
       faq: [
         ["MASH ne demek?", "İngilizce Mansion, Apartment, Shack ve House kelimelerinin baş harfleri: yaşayabileceğin dört yer. Diğer satırları sen seçersin."],
         ["Sayma nasıl işliyor?", "Sihirli sayın kalan tüm seçenekleri sayar ve denk geldiğini çizer; her satırda bir seçenek kalana kadar."],
+        ["MASH oyunu nedir?", "Okul yıllarından bir kağıt falı oyunu: ev, iş, evcil hayvan gibi listelere seçenekler yazarsın, sihirli sayı için bir spiral çizersin ve sayarak tek bir geleceğe varırsın. Sadece eğlence için."],
+        ["MASH kağıtta nasıl oynanır?", "En üste MASH yaz, her listeye dört seçenek ekle ve biri dur diyene kadar spiral çiz; halkalarını say. Bu sayıyla seçenekleri say, denk geleni çiz; her listede bir tane kalana kadar devam et."],
       ],
     },
     fortune: {
@@ -560,6 +874,8 @@ const tr: GuideSet = {
         ["Kağıt falı nasıl oynanır?", "Bir renk seçersin, her harfte bir açılır; bir sayı seçersin, o kadar açılır; sonra son bir sayı seçip kapağını kaldırır ve falı okursun."],
         ["Kendi fallarımı yazabilir miyim?", "Evet. Kendin yap'ı seç, sekiz fal yaz ve onlarla oyna ya da bağlantıyı partnerine gönder."],
         ["Ücretsiz mi?", "Evet. Telefonda ya da bilgisayarda tarayıcıda ücretsiz, indirme yok."],
+        ["Kağıt falı nasıl yapılır?", "Kare bir kağıdın dört köşesini ortaya katla, ters çevir ve köşeleri yine ortaya katla. İki yönde ikiye katla, parmaklarını dört cebe geçir. Dışa renkler, içe sayılar, her kapağın altına bir mesaj yaz."],
+        ["Kağıt falına ne yazılır?", "Dıştaki dört yüze renkler, içteki yüzlere sekiz sayı, kapakların altına sekiz mesaj: soru, cesaret görevi ya da plan. Burada bir paket seçebilir ya da kendi sekiz mesajını yazabilirsin."],
       ],
     },
     coupleshow: {
@@ -580,6 +896,7 @@ const tr: GuideSet = {
         ["Evde çift yarışması nasıl oynanır?", "Biri kendisiyle ilgili bir soruyu gizlice cevaplar, diğeri tahmin eder; tutarsa puan alır. Çift Şov soruları, sırayı ve puanları tek telefonda halleder."],
         ["İkimiz de puan alıyor muyuz?", "Evet. Doğru tahmin eden puanı alır, yani ikiniz de toplarsınız."],
         ["Ücretsiz mi?", "Evet. Tarayıcıda ücretsiz, indirme ya da üyelik yok."],
+        ["Kaç soru var?", "Her şov, daha büyük bir havuzdan seçilen dört soruluk üç turdan oluşur; bir sonraki şov başka şeyler sorar."],
       ],
     },
     duet: {
@@ -600,6 +917,28 @@ const tr: GuideSet = {
         ["İki telefonda oynayabilir miyiz?", "Evet. Çevrimiçi'yi seç, bir masa aç ve bağlantıyı arkadaşına gönder: her biriniz kendi telefonunda kendi partisini çalar, şarkı ikisinde aynı anda başlar."],
         ["Tek başıma oynayabilir miyim?", "Hayır, Düet Ritmi iki kişi için: biri melodiyi, diğeri davulu çalar. Çevrimiçi modda yanınızda olmayan biriyle oynayabilirsiniz."],
         ["S nasıl alınır?", "Notaların yaklaşık %94'ünü birlikte vurun. Mükemmel vuruşlar daha çok sayılır, Uyum'u dolu tutmak puanı ikiye katlar."],
+      ],
+    },
+    penalty: {
+      intro:
+        "Penaltı Atışları, tarayıcında ücretsiz oynanan 3D bir penaltı oyunu. Hops'a karşı beşer atış, sonra ani ölüm: hem vurursun hem kaleyi korursun. Topun içinden kaydırarak şutunu yerleştir, hareketi kıvırarak doksana falsolu gönder ya da erken atlayan kaleciye aşırtma yap. Kalede vurucunun koşusunu oku ve vuruş anında atla. Hops'a karşı Kolay, Normal ya da Zor oyna, ya da bir bağlantıyla arkadaşına karşı çevrim içi oyna. İndirme yok, üyelik yok, para yok: sadece futbol.",
+      howTo: [
+        "Vurmak için toptan kalede istediğin noktaya doğru kaydır. Ne kadar hızlı kaydırırsan şut o kadar sert olur; sadece son hareket sayılır, parmağın hâlâ hareket ederken bırak.",
+        "Falso için hareketi kıvır: sola kavis yapan hareket topu sola, sağa kavis yapan sağa döndürür. Düz hareket düz gider.",
+        "Aşırtma'ya bas (bilgisayarda Shift'e basılı tut): top üst direğin altına düşer, erken atlayan kaleciye karşı birebir.",
+        "Kalede atlamak istediğin yere kaydır. Vuruş anında atla: erken atlarsan iyi bir vurucu bunu görür ve öbür köşeye vurur.",
+        "Her taraf beş penaltı atar. Eşitlikte ani ölüm başlar: biri atıp öbürü kaçırana kadar birer atış.",
+      ],
+      tips: [
+        "Köşeye yerden ve sert vuruş, doksana yavaş bir şuttan daha sık gol olur. Doksanları gerçekten sert vurduğunda dene.",
+        "Köşeleri değiştir. Normal ve Zor'da Hops nereye vurduğunu hatırlar ve doğru tahmin etmeye başlar.",
+        "Koşuyu izle: bir taraftan geniş koşu genelde topu çaprazına gönderir. İpucu için Hops'un yüzüne dokun.",
+      ],
+      faq: [
+        ["Arkadaşımla penaltı atabilir miyim?", "Evet. Çevrim içi oyna'yı seç ve bağlantıyı gönder. İkiniz aynı anda seçersiniz, şutu ve atlayışı, sonra penaltı iki ekranda da oynanır."],
+        ["Bu bir bahis oyunu mu?", "Hayır. Parasız, bahissiz ve ödülsüz ücretsiz bir futbol oyunu. Skor ve sıralamadaki yerin için oynarsın."],
+        ["Telefonda oynayabilir miyim?", "Evet. Telefonu dik tut ve başparmağınla kaydır. Bilgisayarda fareyle de oynanır."],
+        ["Topa nasıl falso veririm?", "Hareketini kıvır. Ne kadar kavis yaparsa o kadar falso alır; kaydırırken falso göstergesinde görürsün."],
       ],
     },
     pool: {
@@ -642,6 +981,150 @@ const tr: GuideSet = {
         ["İki telefonda oynayabilir miyiz?", "Evet. Çevrim içi'yi seçin, bir masa açın ve bağlantıyı partnerinize gönderin: herkes kendi telefonunda oynar."],
         ["İki kişi tek telefonda oynayabilir mi?", "Evet. İki oyuncu modunda herkesin ekranın kendi yanında düğmeleri var: sol, sağ, zıpla ve sert iniş."],
         ["Üç yıldızı nasıl alırım?", "Bütün ödülleri hızlıca topla. Her bölümün bir hedef süresi var: onu geçersen üç, biraz uzun sürerse iki yıldız alırsın."],
+      ],
+    },
+    threelegged: {
+      intro:
+        "Üç Ayaklı Koşu, tarayıcıda oynanan çiftler için ücretsiz bir üç ayaklı koşu oyunudur. Sen ve eşinin iç bacakları kırmızı bir kurdeleyle bağlı; ancak tek vücut gibi hareket ederseniz iyi koşarsınız: ikiniz de müziğin her vuruşunda Adım'a basar, her engelde birlikte Zıpla'ya basarsınız. Üç yarışlık Spor Şenliği Kupası'nda Hops'un takımlarına karşı tek klavyede (bir ya da iki çift), yan tutulan tek telefonda ya da herkes kendi cihazında en çok dört çiftle çevrimiçi yarışın. İndirme yok.",
+      howTo: [
+        "Her vuruşta Adım'a bas. Vuruşlar sırayla gelir: BAĞ vuruşunda bağlı iç bacaklar, DIŞ vuruşunda dış bacaklar adım atar. Adım şeridindeki karelere bak ve her biri sarı çizgiye geldiğinde bas.",
+        "İkiniz de her vuruşa basarsınız. Tam vuruşta ve birlikte tam bir adım atarsınız; biraz kayınca sendeleyip yavaşlarsınız; bir vuruşu kaçırırsanız (ya da iki kez basarsanız) tökezlersiniz, art arda iki tökezleme ikinizi de yere düşürür.",
+        "\"Birlikte zıplayın!\" çıkınca ikiniz de çeyrek saniye içinde, engelden hemen önce Zıpla'ya basın. Geç zıplarsanız engele çarpıp düşersiniz.",
+        "Tek klavyede 1. oyuncu A ile adım atar, W ile zıplar; 2. oyuncu L ile adım atar, I ile zıplar; ikinci çift V ve F, N ve J'yi kullanır. Yan tutulan telefonda herkesin kendi köşesinde büyük bir Adım ve bir Zıpla düğmesi vardır.",
+        "Bir kupa üç yarıştır: Isınma, Engeller ve Final; her biri biraz daha hızlı. Her yarış sıraya göre 4, 3, 2 ya da 1 puan verir, en çok puanı alan çift kupayı kazanır.",
+      ],
+      tips: [
+        "Olabildiğince hızlı değil, vuruşta bas: fazladan dokunuş tökezleme sayılır.",
+        "Birlikte yüksek sesle sayın: \"bağ, dış, bağ, dış\". Konuşan çiftler uyumlu kalır.",
+        "Vuruşta uzun bir adım serisi sizi her seferinde biraz hızlandırır: temiz bir koşu telaşlı bir koşuyu yener.",
+      ],
+      faq: [
+        ["Üç Ayaklı Koşu'yu kaç kişi oynayabilir?", "İki oyuncu bir çift olur. Telefonda bir çift, tek klavyede bir ya da iki çift, ya da çevrimiçi ikişerli 2 ila 8 kişi oynayın. Hops boş kulvarlarda koşar ve yalnız gelenle eş olur."],
+        ["Üç ayaklı koşu nasıl kazanılır?", "Uyumlu kalarak: ikiniz önce bağlı bacakları, sonra dış bacakları birlikte, sabit bir sayıyla hareket ettirirsiniz. Kısa ve eşit adımlar uzun ve aceleci adımları yener, konuşmak (\"bağ, dış\") sizi bir arada tutar."],
+        ["Ücretsiz mi?", "Evet. Telefonda ve bilgisayarda tarayıcıdan ücretsiz, indirme ve kayıt yok."],
+        ["Arkadaşlarımla çevrimiçi oynayabilir miyim?", "Evet. Çevrimiçi'yi seç, arkadaşlarını bağlantı ya da kodla davet et veya hızlı eşleşmeyi kullan. Herkes kendi cihazında bir çiftin bir bacağını yönetir."],
+      ],
+    },
+    fireflychoir: {
+      intro:
+        "Firefly Choir, tarayıcında 16 oyuncu için ücretsiz bir io ritim oyunu. Gece yarısı duvarlarla çevrili bir bahçede ateşböceklerinden oluşan bir koroyu yönetiyorsun ve bütün bahçe tek bir ritmi izliyor. Vuruşta yanıp sön, koron şarkı söylesin: bir ışık halkası yayılır ve içindeki tüm yabani ateşböcekleri sana katılır. Seri yapmak için ritimde yanıp sönmeye devam et, çünkü seri uzadıkça şarkın güçlenir ve başka bir koronun yanında daha güçlü bir şarkı onun ateşböceklerinden bazılarını alır. Vuruş dışında yanıp sönersen serin bozulur ve bir vuruş kaybedersin: kazanan hız değil, zamanlamadır. Oyna ve hâlihazırda süren bir bahçeye katıl ya da bir parti odası açıp arkadaşlarını davet et. Süre sınırı yok, indirme yok, kayıt yok.",
+      howTo: [
+        "Öndeki ateşböceğini fare, ok tuşları veya WASD ile yönlendir. Telefonda bahçenin herhangi bir yerinde sürükle, koron o yöne döner.",
+        "Ritmi dinle ya da koronun çevresindeki noktalı halkayı izle: her vuruşta senin üstüne kapanır, alttaki noktalar da her cümlenin vuruşlarını sayar.",
+        "Vuruşta Boşluk, tıklama veya telefondaki yuvarlak Yanıp sön düğmesiyle yanıp sön. Koron şarkı söyler ve ışık halkasının içindeki tüm yabani ateşböcekleri katılır.",
+        "Seri yapmak için vuruş üstüne vuruş yanıp sön. Ritimdeki her yanıp sönme daha yüksek bir nota çalar, halkan uzağa uzanır ve şarkın güçlenir.",
+        "Başka bir koronun yanında daha güçlü bir şarkı söylersen ateşböceklerinden bazıları sana geçer. Vuruş dışı bir yanıp sönme serini bozar ve seni bir vuruş susturur; şarkıyı bırakan koro yavaş yavaş dağılır.",
+        "Korondan neredeyse kimse kalmamışken yenilirsen koron dağılır ve özetini görürsün: en büyük koron, bahçenin ne kadarını aydınlattığın, en iyi serin ve süren.",
+      ],
+      tips: [
+        "Sayarak söyle: bir, iki, üç, dört. Her vuruşta düzenli yanıp sönmek hızlı basmaktan çok daha değerlidir, hızlı basmak sadece seni susturur.",
+        "Başka bir koronun üstüne ancak senin serin onunkinden uzunsa git. Yaklaşmadan önce bak.",
+        "Çok büyük korolar daha yavaş uçar ve kolay yakalanır. Uzun serili küçük bir koro bir devden ateşböceği alabilir.",
+        "Yakında bir şey olmasa da yanıp sönmeye devam et. Serin bir sonraki çatışmaya hazır kalır ve koron dağılmaz.",
+        "Sesi aç: ritim hafifçe tıklar ve söylediğin notalar seri uzadıkça yükselir, böylece ritimde olup olmadığını duyarsın.",
+      ],
+      faq: [
+        ["Firefly Choir nedir?", "Firefly Choir, ritimle oynanan bir tarayıcı io oyunudur. Her oyuncu bir ateşböceği korosunu yönetir; ritimde yanıp sönmek daha fazlasını toplamanın ve diğer korolardan almanın yoludur."],
+        ["Hızlı basmak işe yarar mı?", "Hayır. Vuruş dışı bir yanıp sönme serini bozar ve bir sonraki vuruş geçene kadar seni susturur, yani düzenli zamanlama her zaman kazanır."],
+        ["Bir bahçede kaç kişi oynar?", "On altı koro. İnsanlar istediği an katılır ve boştaki her koroyu Hops yönetir, bu yüzden bahçe hep doludur."],
+        ["Arkadaşlarımla nasıl oynarım?", "Parti odası'nı seç, arkadaşlarını bağlantı veya kodla davet et ve kaç yerin insanlara ait olacağını seç. Herkes kendi korosunu yönetir."],
+        ["Firefly Choir ücretsiz mi?", "Evet. Telefon, tablet ve bilgisayarda tarayıcıda ücretsizdir; indirme ve kayıt gerekmez. En büyük koronu sıralamaya koymak için giriş yap."],
+      ],
+    },
+    kitefight: {
+      intro:
+        "Kite Fight, tarayıcında oynanan, 2 kişilik takımlarla 16 oyunculu ücretsiz bir io uçurtma savaşıdır. Uçurtman altın renkli bir bulut denizinin üstünde uçar ve ipini arkasında bırakır. İpini uzatmak için makaraları topla, sonra rakiplerin ipinden geçerek onları kes. Her ipin uçurtmanın hemen yanındaki altın kısmı boyundur: oradan geçersen o uçurtma tamamen uçup gider. İpi daha geriden keserek geçersen yalnızca eski ucu düşer ve herkesin toplayabileceği makaralara dönüşür. Hemen oyna ve zaten başlamış bir gökyüzüne katıl ya da parti odası açıp arkadaşlarını davet et. Süre yok, indirme yok, üyelik yok.",
+      howTo: [
+        "Fare, ok tuşları ya da WASD ile yönlendir. Telefonda gökyüzünün herhangi bir yerinde sürükle, uçurtman o yöne döner.",
+        "Uçurtman hiç durmaz. Uçtuğu her yerde ipini bırakır ve ipin uzunluğu ekranın üstündeki sayı kadardır.",
+        "Bulutların üstündeki makaraların üzerinden geçerek onları topla: her biri ipine bir metre ekler. Altın makaralar kesilen iplerden düşer ve yarım dakika sonra kaybolur.",
+        "Başka bir uçurtmanın ipinden geçerek onu kes. Uçurtmanın yanındaki parıldayan altın boyundan geçersen o uçurtma uçup gider; daha geriden geçersen eski ucu kesilir ve makara olarak düşer.",
+        "Daha hızlı uçmak için Çek'i basılı tut (Boşluk, farenin sol tuşu ya da telefondaki yuvarlak düğme). Çek ip harcar, bu yüzden kaçmak ve saldırmak için kullan.",
+        "Ortağının ipi senin için, seninki de onun için her zaman güvendedir. Boynun kesildiğinde sonuç kartını görürsün: en uzun ipin, kestiğin uçurtmalar, havada kalma süren ve en iyi sıran.",
+      ],
+      tips: [
+        "Rakip uçurtmaların nerede olduğuna değil, nereye gittiğine bak. Biri altın boynuna dönerse sert dön ya da Çek.",
+        "Uzun ip çok puan getirir ama uzun da bir hedeftir. İpini ortağının yakınında kıvrık tut.",
+        "Uzunken ve rakipler yakınken onların eski uçlarını kes: makaralar tam önüne düşer.",
+        "Boyna önden değil yandan saldır, böylece kendi boynun arkanda kalır.",
+        "Çek'i kısa kısa kullan. Doğru anda iki saniye, boşa giden on saniyelik ipten iyidir.",
+      ],
+      faq: [
+        ["Kite Fight nedir?", "Kite Fight, herkesin birbirinin ipini kesmeye çalıştığı eski uçurtma savaşından esinlenen bir tarayıcı io oyunudur. Burada her uçurtmanın ipi uçtuğu yoldur ve kendi uçurtmanla bir rakibin ipinden geçmek onu keser."],
+        ["İpin altın kısmı nedir?", "Boyundur: her uçurtmanın yanındaki son 15 metrelik ip. Bir rakibin boynundan geçersen uçurtması uçup gider; kendi boynunu diğer uçurtmalardan uzak tut."],
+        ["Bir gökyüzünde kaç kişi oynar?", "On altı uçurtma, sekiz ikili takım halinde. İnsanlar istedikleri an katılır, boş yerleri Hops uçurur, böylece gökyüzü hep doludur."],
+        ["Arkadaşlarımla nasıl oynarım?", "Parti odası'nı seç, arkadaşlarını bağlantı ya da kodla davet et ve kaç yerin insanlara ait olacağını seç. Yan yana oturan arkadaşlar aynı takımda uçar."],
+        ["Kite Fight ücretsiz mi?", "Evet. Telefon, tablet ve bilgisayarda tarayıcıdan ücretsiz oynanır; indirme ve üyelik gerekmez. En uzun ipini sıralamaya koymak için giriş yap."],
+      ],
+    },
+    goosquad: {
+      intro:
+        "Goo Squad, tarayıcıda oynanan, 2 kişilik takımlarla 16 oyuncu için ücretsiz bir io oyunudur. Her blob, yeşil bir kesim matının üstünde parlak bir jöle damlasıdır: takımının bölgesinden çık, bir çizgi çiz ve çizginin kapattığı her yeri almak için eve dön. Rakiplerin çizgilerine dokunarak onları ez, ezilen ortağını canlandır ve turlarınızı birleştirip dev alanlar kazanın. Oyna'ya bastığında zaten süren bir odaya girersin; istersen bir parti odası açıp arkadaşlarını çağır. Süre yok, indirme yok, üyelik yok.",
+      howTo: [
+        "Fare, ok tuşları ya da WASD ile yönlendir. Telefonda matın herhangi bir yerini sürükle, blob o yöne gider.",
+        "Takımının bölgesindeyken güvendesin. Bölgeden çıktığın anda blob arkasında bir jöle çizgisi bırakır.",
+        "Bölgene dön; çizgi ve onun matın kenarından ayırdığı her yer takımının jölesi olur. Çizgili alan, şimdi dönersen alacağın yeri gösterir.",
+        "Başka bir takımın çizgisine dokunursan o blobu ezersin. Biri senin çizgine dokunursa ya da kendi çizgini kesersen ezilen sen olursun.",
+        "Ortağının çizgisi seninkine değerse ikiniz birden alan kazanırsınız: dikiş. Ezilen blob 5 saniyelik bir hayalet bırakır; ortağı dokunursa canlanır, rakip dokunursa patlar. Canlandırma 45 saniyede bir yapılabilir.",
+        "Hayaletin kaybolunca kartın çıkar: matın en büyük payın, ezdiklerin ve ne kadar dayandığın. Yeniden oyna seni ortağının yanına bırakır.",
+      ],
+      tips: [
+        "Bölgene yakın çıkıp dönen kısa turlarla başla: küçük ve güvenli alanlar hızla birikir.",
+        "Sadece nereye gittiğine değil, çizgine kimin yakın olduğuna da bak. Bir rakip sana döndüğü anda eve dön.",
+        "Turları ortağınla planlayın: biri bir yanı, diğeri öbür yanı çizsin, ortada buluşup dikin.",
+        "Rakipler, bölgelerinden uzakta ve arkalarında uzun bir çizgi varken en savunmasızdır. O an çizgiyi kes.",
+        "Ortağını canlandırabilecek kadar yakın kal; canlanan blob bölgeyi korur ve 3 saniyelik bir kalkan alır.",
+      ],
+      faq: [
+        ["io oyunu nedir?", "io oyunu, birçok oyuncunun tek bir haritayı paylaştığı ve istediğin an katılabildiğin hızlı bir tarayıcı oyunudur. Goo Squad bir alan kapma io oyunudur: tur çizerek büyürsün, biri çizgini keserse kaybedersin."],
+        ["Bir odada kaç kişi oynar?", "On altı: ikişerli sekiz takım. Parti odasında arkadaşların yerlere oturur, boşlukları Hops doldurur; oda hep doludur."],
+        ["Arkadaşlarımla nasıl oynarım?", "Parti odası'nı seç, arkadaşlarını bağlantı ya da kodla davet et ve kaç yerin insanlara ait olacağını belirle. Yan yana oturan arkadaşlar aynı takımda olur."],
+        ["Oyunun süresi var mı?", "Hayır. Diğer io oyunları gibi bitmez: ezilene kadar oynar, sonra yeniden girersin."],
+        ["Goo Squad ücretsiz mi?", "Evet. Telefon, tablet ve bilgisayarda tarayıcıda ücretsizdir; indirme ve üyelik gerekmez. En büyük alanını sıralamaya yazdırmak için giriş yap."],
+      ],
+    },
+    huddleup: {
+      intro:
+        "Huddle Up, tarayıcıda oynanan 2 ila 8 arkadaş için ücretsiz çevrimiçi bir parti oyunudur. Herkes yuvarlak, kilden küçük bir arkadaşı oynar ve bir bölüm ancak hepiniz kapıdan geçince biter. Ağır kasaları birkaç kişi aynı anda itmeli, yüksek çıkıntılar için birinin başına çıkmalı, plakalar da kapıları yalnızca üstünde biri beklerken açık tutar. Tek klavyede dört kişiye kadar, yan tutulan tek telefonda iki kişi ya da herkes kendi cihazında 2 ila 8 kişi çevrimiçi oynayın. Gün Batımı Tepeleri'nde elle yapılmış on bölüm, indirme yok.",
+      howTo: [
+        "Sağa sola yürü ve zıpla. Tek klavyede 1. oyuncu A, D ve W'yi; 2. oyuncu ok tuşlarını; 3. oyuncu J, L ve I'yı; 4. oyuncu F, H ve T'yi kullanır. Yan tutulan telefonda her arkadaşın düğmeleri kendi tarafındadır.",
+        "Anahtarı alıp kapıya götür. Kapı açılınca herkes içeri girmeli: son arkadaş da geçince bölüm biter.",
+        "Kasa, aynı anda kaç kişinin itmesi gerektiğini gösterir (oynayanlardan fazlası asla değil). Çukura itilirse köprü, çıkıntıya dayanırsa basamak olur.",
+        "Bir çıkıntı çok yüksekse bir arkadaş kıpırdamadan durur, diğeri onun başına zıplayıp yukarı çıkar.",
+        "Plakalar kapılarını ya da köprülerini yalnızca üstlerinde yeterince arkadaş ya da bir kasa varken açık tutar. Dikenler dokunanı başa gönderir.",
+      ],
+      tips: [
+        "Hareket etmeden önce konuşun: çoğu bölümde birinin plakada beklemesi ya da diğerlerine basamak olması gerekir.",
+        "Zıplamak üzere olan bir arkadaşın başına çıkma: ağırlığın onun zıplamasını engeller.",
+        "Üç yıldız: herkes içeride, kimse düşmüyor ve bölümün süresini geçiyorsunuz.",
+      ],
+      faq: [
+        ["Huddle Up'ı kaç kişi oynayabilir?", "2 ila 8. Tek klavyede dört kişiye kadar, tek telefonda iki kişi ya da çevrimiçi 2 ila 8 kişi, herkes kendi cihazında."],
+        ["Çevrimiçi nasıl oynanır?", "Çevrimiçi'yi seç, sonra arkadaşlarını bağlantı ya da kodla davet et veya hızlı eşleşmeyle bir grup bul. Herkes kendi karakterini yönetir."],
+        ["Huddle Up ücretsiz mi?", "Evet. Telefonda ve bilgisayarda tarayıcıdan ücretsiz, indirme ve kayıt yok."],
+        ["Biri bölümün ortasında ayrılırsa ne olur?", "Bölüm kalanlarla devam eder; kasalar ve plakalar daha az kişi ister."],
+      ],
+    },
+    cindercove: {
+      intro:
+        "Cinder Cove, tarayıcıda ücretsiz oynanan iki kişilik bir ateş ve su oyunu. Wick ateşten, Drip sudan: Wick lavdan, Drip denizden geçer ve her adayı ancak birbirinize yardım ederek geçersiniz. Tek klavyede (WASD ve ok tuşları), yan tutulan tek telefonda herkese bir tuş takımıyla ya da iki cihazda online, arkadaşının bağlantısıyla veya hızlı eşleşmeyle oynayın. Fener Adaları'nda elle yapılmış on bölüm, indirme yok.",
+      howTo: [
+        "Wick A ve D ile yürür, W ile zıplar. Drip ok tuşlarını kullanır. Yan tutulan telefonda Wick'in tuşları solda, Drip'inkiler sağda.",
+        "Lav Wick'e, deniz Drip'e zarar vermez. Biri öbürünün havuzuna basarsa ikiniz de başa dönersiniz. Mor katran ikinizi de geri gönderir.",
+        "Wick turuncu kıvılcımları, Drip mavi incileri toplar.",
+        "Kapısını açmak ya da ışık köprüsünü yakmak için bir düğmeye basın. Çoğu zaman biri düğmede beklerken öbürü geçer.",
+        "Wick bir buhar deliğinin üstünde durunca buhar yükselir ve Drip'i yukarı taşır. Bölümü bitirmek için herkes kendi kapısına girsin: Wick güneşli kapıya, Drip dalgalı kapıya.",
+      ],
+      tips: [
+        "Konuşun: çoğu bölümde biriniz düğmede ya da buhar deliğinde beklerken öbürü ilerler.",
+        "Öbürünün havuzu hiçbir zaman bir zıplamadan geniş değil: biraz koşup atlayın.",
+        "Üç yıldız: eve varın, bütün kıvılcım ve incileri toplayın, bölümün süresini geçin.",
+      ],
+      faq: [
+        ["Cinder Cove bir ateş ve su oyunu mu?", "Evet. GameLake için yapılmış özgün bir ateş ve su ortak oyunu: biriniz ateş, öbürü su ve herkes sadece kendi havuzlarından geçebilir."],
+        ["İki cihazda oynayabilir miyiz?", "Evet. Online'ı seçip bağlantıyı arkadaşına gönder ya da yeni biriyle oynamak için hızlı eşleşmeyi kullan. Herkes kendi karakterini kendi cihazında oynar."],
+        ["Tek telefonda iki kişi oynanır mı?", "Evet. Telefonu yan çevirin: Wick'in tuşları solda, Drip'inkiler sağda."],
+        ["Cinder Cove, Fireboy and Watergirl'e benziyor mu?", "Fireboy and Watergirl gibi ateş ve su bulmacalarını seviyorsan Cinder Cove aynı havada: biri ateş biri su iki arkadaş, her birinin kendi havuzları, mücevherleri ve kapısı var. Kendi karakterleri ve bölümleri olan özgün bir oyun; o serinin parçası değil."],
       ],
     },
     heartstring: {
@@ -812,15 +1295,15 @@ const tr: GuideSet = {
       howTo: [
         "On altı kelimeye bak ve ortak bir yanı olan dördünü bul: bir şeyin türleri, bir boşluğu dolduran kelimeler ya da saklı bir desen.",
         "Dört kelimeye dokun, sonra Kontrol et'e bas. Doğruysa grup adıyla renkli bir şerit olurlar.",
-        "Her yanlış tahmin dört nilüferinden birine mal olur. Dördünden üçü doğruysa Hops bir tane kaldığını söyler.",
-        "Grupların dört seviyesi var: açık yeşil (en kolay), turkuaz, turuncu ve mor (kelime oyunu). Kolay ilk ikisini kullanır; Orta her birinden birini; Zor en çetrefillileri.",
+        "Her yanlış tahmin dört kırmızı raptiyenden birine mal olur. Dördünden üçü doğruysa Hops bir tane kaldığını söyler.",
+        "Grupların dört seviyesi var: sarı (en kolay), yeşil, mavi ve pembe (kelime oyunu). Kolay ilk ikisini kullanır; Orta her birinden birini; Zor en çetrefillileri.",
         "Karıştır kelimelerin yerini değiştirir, çoğu zaman gözden kaçan bir bağı gösterir. Öğret ile Hops kalan en kolay grubu ve onun bir kelimesini söyler.",
       ],
       tips: [
         "Önce yalnızca tek bir gruba girebilecek bir kelime bul, grubu onun etrafında kur.",
         "Tuzaklara dikkat: beş kelime aynı gruba uyuyor gibiyse, biri başka bir gruptandır.",
         "Kelimeleri önüne ya da arkasına bir boşlukla söyle, örneğin ___ BALIĞI ya da BAŞ___.",
-        "Uzun kelimelerin içine bak: hayvan, sayı ya da başka kelimeler saklıyor olabilirler. Mor grup genellikle kelime oyunudur.",
+        "Uzun kelimelerin içine bak: hayvan, sayı ya da başka kelimeler saklıyor olabilirler. Pembe grup genellikle kelime oyunudur.",
       ],
       faq: [
         ["Kelime Grupları nasıl oynanır?", "Ortak bir yanı olan dörder kelimelik dört grup bulman gerekir. Dört kelime seçip kontrol edersin; tur bitmeden dört kez hata yapabilirsin."],
@@ -848,15 +1331,17 @@ const tr: GuideSet = {
         ["Her gün yeni bir bulmaca var mı?", "Evet. Günlük bulmaca gece yarısı yenilenir, bütün oyuncular için aynıdır ve kendi liderlik tablosu vardır."],
         ["Bulmaca ücretsiz mi?", "Evet, tamamen ücretsiz; tarayıcında indirme ya da hesap gerekmeden oynayabilirsin."],
         ["İpuçları hangi dillerde?", "İngilizce, İspanyolca, Portekizce, Türkçe, Fransızca ve Almanca. Her sürümün kendi kelimeleri ve ipuçları var; çeviri değil."],
+        ["Bulmacaya nasıl başlanır?", "Tüm ipuçlarını bir kez oku, önce emin olduklarını doldur ve kısa kelimelerden başla. Her cevap kesişen kelimelere harf verir, böylece geri kalanı kolaylaşır."],
+        ["Bulmacada nasıl daha iyi olunur?", "Her gün biraz çöz: Günlük bulmaca birkaç dakika sürer. Cevabı kendin bulmaya devam etmek için Göster'den önce Kontrol Et'i kullan, Kolay hızlı gelmeye başlayınca Zor'a geç."],
       ],
     },
     bubbleshooter: {
       intro:
-        "Balon Patlatma oyununu ücretsiz oyna: parlayan fırlatıcıyla nişan al, duvardan sektir ve aynı renkten üç balonu birleştirip patlat. Sakin bir gece tahtasında sonsuz bölüm var; her bölümün kendi hedefi ve sınırlı sayıda atışı var: tahtayı temizle, mahsur kalan yavru kaplumbağaları kurtar, balon düşür ya da puan topla. Özel balonlar, oynayarak kazandığın güçlendiriciler ve bölüm başına üç yıldıza kadar. İndirme yok, telefona göre tasarlandı.",
+        "Balon Patlatma oyununu ücretsiz oyna: parlayan fırlatıcıyla nişan al, duvardan sektir ve aynı renkten üç balonu birleştirip patlat. Sakin bir gece tahtasında sonsuz bölüm var; her bölümün kendi hedefi ve sınırlı sayıda atışı var: tahtayı temizle, mahsur kalan fenerleri kurtar, balon düşür ya da puan topla. Özel balonlar, oynayarak kazandığın güçlendiriciler ve bölüm başına üç yıldıza kadar. İndirme yok, telefona göre tasarlandı.",
       howTo: [
         "Nişan almak için fırlatıcının üstünde herhangi bir yere sürükle, atmak için bırak. Dokunmatik ekranda alttaki şeritte (ceplerin olduğu yerde) parmağını sağa sola kaydırıp orada da bırakabilirsin; böylece başparmağın nişan çizgisini hiç kapatmaz. Bilgisayarda ok tuşları nişan alır, boşluk tuşu atar.",
         "Balonun başka bir balona ya da tavana değdiği yere yapışır. Aynı renkten üç ya da daha fazlasını birleştir, patlasınlar. Tutunacak yeri kalmayan balonlar alttaki beş puan cebine düşer: 100, 250, 500, 250 ve 100 puan.",
-        "Her bölüm üstte hedefini ve kalan atışlarını gösterir: tahtayı temizle, mahsur kalan yavru kaplumbağaları kurtar (balonlarını düşürerek), belli sayıda balon düşür ya da bir puana ulaş. Kazandığında elinde kalan atışlar bonus kazandırır.",
+        "Her bölüm üstte hedefini ve kalan atışlarını gösterir: tahtayı temizle, mahsur kalan fenerleri kurtar (balonlarını düşürerek), belli sayıda balon düşür ya da bir puana ulaş. Kazandığında elinde kalan atışlar bonus kazandırır.",
         "Sıradaki balonla değiştirmek için fırlatıcıya dokun (ya da S'ye bas). Yalnızca tahtada hâlâ olan renkler gelir.",
         "Özel balonlar yavaş yavaş gelir: bomba, gökkuşağı, yıldız, buz ve zincirli. Güçlendiricilerin (Ateş topu, Bomba, Gökkuşağı ve Uzun nişan) tahtanın altında durur: yüklemek için birine dokun ya da 1 ile 4 arasına bas.",
         "İleriki bölümlerde tavan birkaç atışta bir sıra iner (Zor'da ilk bölümden itibaren). Bir balon alttaki çizgiyi geçerse ya da hedefe ulaşmadan atışların biterse bölümü yeniden dene.",
@@ -873,7 +1358,7 @@ const tr: GuideSet = {
       faq: [
         ["Balon Patlatma nasıl kazanılır?", "Atışların bitmeden ve hiçbir balon alttaki çizgiyi geçmeden bölümün hedefine ulaş. Hedef ne olursa olsun bütün tahtayı temizlemek her zaman kazandırır. Büyük grupları tutan balonlara nişan al: onlara asılı olan her şey bir anda düşer."],
         ["Kaç bölüm var?", "Sonu yok. Kolay, Orta ve Zor'un her biri 1, 2, 3 diye giden kendi bölüm yolculuğudur; ilerlemen ve yıldızların her biri için ayrı kaydedilir. Her bölüm bir şekilden (sıralar, kalp, elmas, kemer, sütunlar, zikzak, huni, halkalar ya da kanatlar) üretilir ve her oyuncu için aynıdır. Zorluk adım adım artar ve her 10. bölüm daha zorlu bir Patron bölümüdür."],
-        ["Kaplumbağaları nasıl kurtarırım?", "Yavru kaplumbağalar hiçbir renkle eşleşmeyen balonların içinde mahsur kalmıştır. Birini kurtarmak için balonunu düşür: onu tavana bağlayan balonları patlat ya da kes, serbest kalsın. Kaplumbağanın kendisine değil, onu tutan şeye bak."],
+        ["Fenerleri nasıl kurtarırım?", "Fenerler hiçbir renkle eşleşmeyen balonların içinde mahsur kalmıştır. Birini kurtarmak için balonunu düşür: onu tavana bağlayan balonları patlat ya da kes, serbest kalsın. Fenerin kendisine değil, onu tutan şeye bak."],
         ["Özel balonlar ne yapar?", "Bomba, atışın ona değdiğinde ya da yanında bir şey patladığında çevresindeki iki halka balonu havaya uçurur. Gökkuşağı her renk grubuna katılır. Yıldız, ona hangi renkle vurursan o renkteki bütün balonları patlatır. Buz, yanında bir balon patlayıp onu çözene kadar eşleşmez. Zincirli, çevresindeki her şey kopsa bile yanında bir balon patlayana kadar tutunur."],
         ["Güçlendiricileri nasıl kazanırım?", "Birkaç tane ile başlarsın, fazlasını para ödeyerek değil oynayarak kazanırsın: bir bölümü ilk kez 3 yıldızla bitirince, her 5. bölümü bitirince ve Günlük'ü kazanınca. Ateş topu duvarlardan sekerek yolundaki bütün balonları yakıp geçer; Bomba düştüğü yerde patlar; Gökkuşağı dokunduğu bütün renk gruplarını patlatır; Uzun nişan 4 atış boyunca tam nişan çizgisini ve balonun düşeceği yeri gösterir."],
         ["Yıldızlar nasıl verilir?", "Bölümü kazanmak bir yıldız verir. Üstteki yıldız çubuğu ikinci ve üçüncü yıldız için gereken puanları gösterir. Büyük düşüşler, ortadaki cep, kombolar ve elinde kalan atışlar (her biri bonus getirir) üç yıldızı kazandırır."],
@@ -912,7 +1397,7 @@ const tr: GuideSet = {
       intro:
         "Nehri Geç oyununu ücretsiz online oyna: Tilkileri ve tavukları küçük bir tekneyle nehrin karşısına geçir, kimse yenmesin. Çiftçiyle tilkiden altı çifte uzanan yedi seviye, en az geçişe göre yıldız puanı, Günlük nehir ve sıradaki geçişi gösteren Öğret düğmesiyle sakin bir mantık bulmacası. İndirme yok, telefona göre yapıldı.",
       howTo: [
-        "Herkes solda, başlangıç kıyısında başlar. Bir hayvanı tekneye bindirmek için ona dokun, teknedeyken tekrar dokunursan iner.",
+        "Herkes başlangıç kıyısında başlar (bilgisayarda solda, telefonda altta). Bir hayvanı tekneye bindirmek için ona dokun, teknedeyken tekrar dokunursan iner.",
         "Nehri geç'e bas. Tekne karşı kıyıya yüzer ve hayvanlar iner.",
         "Hiçbir kıyıda tilki sayısı tavuk sayısından fazla kalmasın, yoksa tavuklar yenir. Hops seni uyarır ve o geçiş sayılmaz.",
         "Tekne yalnızca birkaç hayvan taşır (kaç tane olduğu yazar) ve içinde kimse yokken yüzemez. İlk seviyede çiftçi kürek çeker, yani tekne boş da gidebilir; tilki tavukla, tavuk da mısırla yalnız kalmamalı.",
@@ -935,10 +1420,10 @@ const tr: GuideSet = {
     },
     snake: {
       intro:
-        "Rengârenk bir gölde klasik yılan oyunu. Yılanı yönlendir, elma, böğürtlen ve altın nilüfer çiçeklerini ye; kendi kuyruğunu ısırmadan olabildiğince uza.",
+        "Yumuşak bir bahçe çiminde klasik yılan oyunu. Yılanı yönlendir, elma, böğürtlen ve altın armutları ye; kendi kuyruğunu ısırmadan olabildiğince uza.",
       howTo: [
         "Dönmek için tahtada parmağını kaydır, ok tuşlarını ya da WASD'yi kullan veya ekrandaki yön tuşlarına dokun.",
-        "Elma ve böğürtlenler 10 puan değerindedir ve seni bir birim uzatır. Altın nilüfer 50 puan değerindedir ve seni üç birim uzatır.",
+        "Elma ve böğürtlenler 10 puan değerindedir ve seni bir birim uzatır. Altın armut 50 puan değerindedir ve seni üç birim uzatır.",
         "Yemleri art arda hızlıca yiyerek ×5'e kadar çıkan bir kombo çarpanı topla.",
         "Kolay ve Orta'da kenarlardan geçip öbür taraftan çıkabilirsin. Zor'da kenarlar duvardır ve yılan en hızlı hâlindedir.",
         "Yılan kendini ısırdığında (ya da Zor'da duvara çarptığında) oyun biter. 10 uzunluğa ulaşırsan oyun galibiyet sayılır.",
@@ -946,19 +1431,21 @@ const tr: GuideSet = {
       tips: [
         "Uzadıkça tahtanın dış kenarlarında dolaş, ortayı boş bırak.",
         "Dönüşünü yeme gelince değil, gelmeden önce planla; çoğu oyun hızlıyken yapılan keskin bir dönüşle biter.",
-        "Altın nilüferler uzun süre kalmaz. Onlara dar bir aralıktan değil, yol açıkken git.",
+        "Altın armutlar uzun süre kalmaz. Onlara dar bir aralıktan değil, yol açıkken git.",
       ],
       faq: [
         ["Yılan oyununu telefonda oynayabilir miyim?", "Evet. Dönmek için tahtanın herhangi bir yerinde parmağını kaydır ya da ekrandaki yön tuşlarını kullan."],
         ["Yılan oyunu ücretsiz mi?", "Evet. İndirmeden tarayıcında ücretsiz oyna. En iyi skorun her hız için ayrı kaydedilir."],
         ["Hızlar arasındaki fark ne?", "Kolay yavaştır ve kenarlardan geçilebilir, Orta daha hızlıdır, Zor ise en hızlısıdır; kenarlar duvardır ve daha çok puan kazandırır."],
+        ["Yılan Oyunu nasıl bitirilir?", "Yılan oyununun son bölümü yoktur: en yüksek puan için oynarsın, 10 uzunluğa ulaşmak galibiyet sayılır. Uzaklara gitmek için uzunken kenarlarda kal ve yemeğe gelmeden önce dön."],
+        ["Kombo nasıl çalışır?", "Bir sonraki yemi öncekinden hemen sonra yersen çarpan ×5'e kadar çıkar. Çok beklersen ×1'e döner."],
       ],
     },
     tictactoe: {
       intro:
         "Yumuşak kil tahtada XOX: Hops'a karşı üç seviyede oyna ya da telefonu arkadaşına uzatıp aynı ekranda birlikte oynayın. XOX'u arkadaşınla online da oynayabilirsin: bir bağlantı gönder, telefondan ya da bilgisayardan katılsın.",
       howTo: [
-        "Sen mercan rengi X'sin, Hops ise turkuaz O ile oynar. Sırayla boş bir kareye birer işaret koyun.",
+        "Sen beyaz tebeşir X'sin, Hops ise sarı tebeşir O ile oynar. Sırayla boş bir kareye birer işaret koyun.",
         "Kazanmak için üç işaretini yan yana, alt alta ya da çapraz olarak diz.",
         "Dokuz karenin hepsi dolar ve kimse üçlü yapamazsa oyun berabere biter.",
         "Hops'a karşı Kolay, Orta veya Zor'u seç ya da aynı cihazda arkadaşınla oynamak için 2 oyuncu'yu seç.",
@@ -976,6 +1463,70 @@ const tr: GuideSet = {
         ["XOX ücretsiz mi?", "Evet, indirmeden tarayıcında ücretsiz oynayabilirsin."],
         ["XOX'u arkadaşımla online oynayabilir miyim?", "Evet. Çevrimiçi'yi, ardından Arkadaşınla oyna'yı seç ve bağlantıyı mesajla gönder. Arkadaşın bağlantıya dokunur ve oyun telefonunda ya da bilgisayarında başlar. Hızlı eşleşme sana rastgele bir rakip bulur; insanlara karşı kazandığın oyunlar Çevrimiçi sıralamasına yazılır."],
         ["Online oynamak için hesap gerekiyor mu?", "Hayır. Ücretsiz ve üyelik yok: GameLake her oyuncuya otomatik olarak bir misafir adı verir. Açık sohbet yok, sadece birkaç sevimli emoji var. İstersen ilerlemeni başka bir cihazda sürdürmek için sonradan hesap açabilirsin."],
+      ],
+    },
+    karuta: {
+      intro:
+        "Hyakunin Isshu karutayı ücretsiz oyna: 100 klasik şiirden oluşan bir derlemeye dayanan Japon kart oyunu. Okuyucu bir şiir okur, sen de ikinci yarısını taşıyan karta Hops'tan önce dokunmaya çalışırsın. Romaji açıkken Japonca bilmesen de oynayabilirsin.",
+      howTo: [
+        "Her taraf kartlarını dizer (zorluğa göre 8, 12 ya da 15). Her kartta şiirin yalnızca ikinci yarısı kana ile yazılıdır.",
+        "Okuyucu şiiri önce ilk, sonra ikinci yarısıyla okur. Bazı şiirlerin kartı masada yoktur: bunlar ölü kartlardır.",
+        "Doğru karta Hops'tan önce dokun. Kart senin tarafındaysa masadan çıkar; Hops'un tarafından alırsan ona kendi kartlarından birini gönderirsin.",
+        "Yanlış karta ya da ölü kart okunurken herhangi bir karta dokunmak hatadır: Hops sana bir kart gönderir ve o şiiri artık alamazsın.",
+        "Kendi tarafını ilk boşaltan kazanır.",
+      ],
+      tips: [
+        "Her şiir ilk birkaç sesinden sonra belli olur: bunlar belirleyici hecelerdir (kimariji). Öğrenmek için seçeneği aç.",
+        "Yedi şiir daha ilk sesinde belli olur: mu, su, me, fu, sa, ho, se. Önce bunları öğren.",
+        "Kolay'da ikinci yarıyı bekleyebilirsin; Zor'da Hops belirleyici hecelerin hemen ardından dokunur.",
+      ],
+      faq: [
+        ["Hyakunin Isshu nedir?", "13. yüzyılda derlenen, 100 şairden birer şiir içeren bir derlemedir. Kart oyunu karuta, Japonya'da özellikle yılbaşında çok sevilir."],
+        ["Japonca bilmem gerekir mi?", "Hayır. Romaji'yi aç; okuyucu da kartlar da şiirleri Latin harfleriyle gösterir."],
+        ["Ölü kart nedir?", "Kartı masada olmayan şiirdir. Bunlar da okunur: görebildiğin bir şiir çıkana kadar hiçbir şeye dokunma."],
+      ],
+    },
+    daifugo: {
+      intro:
+        "Japonya'da Daifugō (大富豪) diye bilinen kart oyunu Başkan'ı ücretsiz oyna. Her hamleyi daha güçlüsüyle geçerek kartlarını herkesten önce bitir, masayı 8 ile temizle ve devrimle sıralamayı tersine çevir. Üç rakibe karşı Kolay, Orta ya da Zor seviyede 3 veya 5 el oyna.",
+      howTo: [
+        "53 kart dört oyuncuya dağıtılır: 52 kart ve bir joker. İlk eli karo 3'ü olan başlatır.",
+        "Açan oyuncu tek kart, aynı değerden bir grup (2-4 kart) ya da aynı renkten 3 veya daha fazla kartlık seri atar. Sonrakiler aynı şekli daha yüksek atmalı ya da pas geçmeli.",
+        "3 en düşük, 2 en yüksek karttır; joker her kartın yerine geçer. Diğer herkes pas geçince masa temizlenir ve son atan yeniden açar.",
+        "İçinde 8 olan her hamle masayı hemen temizler. Dörtlü bir devrim başlatır: bir sonrakine kadar düşük kartlar yüksekleri yener.",
+        "İlk bitiren Başkan olur, ardından Başkan yardımcısı, Yoksul ve Dilenci. Sonraki elde Dilenci en iyi 2 kartını Başkan'a verip 2 kart alır; Yoksul ile Başkan yardımcısı 1 kart değişir.",
+      ],
+      tips: [
+        "Tek düşük kartlarını, diğerleri hâlâ düşük oynarken erkenden at.",
+        "Masayı geri almak için bir 2 ya da jokeri sakla.",
+        "Oynanan jokerleri ve 2'leri say: bitince asların masaya hükmeder.",
+      ],
+      faq: [
+        ["Başkan ile Daifugō aynı mı?", "Evet. Daifugō (大富豪) Japonca adıdır; başka yerlerde Başkan (President) diye bilinir."],
+        ["8 ne yapar?", "İçinde 8 olan her hamle turu hemen bitirir ve yeniden sen açarsın."],
+        ["Devrim nedir?", "Dörtlü atmak sıralamayı tersine çevirir: 3 en güçlü, 2 en zayıf kart olur, ta ki yeni bir devrime kadar."],
+      ],
+    },
+    koikoi: {
+      intro:
+        "Hanafuda'nın (Japon çiçek kartları) iki kişilik klasiği Koi-Koi'yi ücretsiz oyna. Aynı ayın kartlarını eşleştir, yaku denen setleri topla ve bir set yaptığında karar ver: durup puanı al ya da koi-koi deyip daha fazlası için devam et. Hops'a karşı Kolay, Orta ya da Zor seviyede 3, 6 veya 12 ay oyna.",
+      howTo: [
+        "48 kart 12 ayın çiçeklerini gösterir, her aydan dört kart. Her oyuncu 8 kart alır, 8 kart da masaya açık konur.",
+        "Sıran gelince elinden bir kart oyna. Masada aynı çiçekten (aydan) bir kart varsa ikisini de alırsın; iki kart eşleşirse birini seçersin; üç kart eşleşirse dördünü alırsın. Yoksa kartın masada kalır.",
+        "Sonra destenin üstündeki kart açılır ve aynısını yapar.",
+        "Aldığın kartlar setleri (yaku) oluşturur: Üç Işık, Yonca-Geyik-Kelebek, kırmızı şiir kurdeleleri, mavi kurdeleler, 5 hayvan, 5 kurdele, 10 sade ve daha fazlası.",
+        "Yeni bir set yaptığında seçersin: Dur ve puanı şimdi al ya da Koi-koi deyip devam et. Koi-koi'den sonra Hops önce puan alırsa sana hiçbir şey kalmaz. 7 puan ve üstü iki kat sayılır.",
+      ],
+      tips: [
+        "Işıklar ve sake kâsesi en değerli kartlardır: alabildiğin her an al.",
+        "Hops'un kartlarına bak: bir set için bir kartı eksikse o kartı al ya da masaya bırakma.",
+        "Puanın azken erken koi-koi de; Hops bir sete yakınsa ya da elin bitiyorsa dur.",
+      ],
+      faq: [
+        ["Koi-Koi nasıl oynanır?", "Masadan aynı aydan bir kart almak için kart oyna, sonra desteden kart aç ve aynısını yap. Yaku topla ve bir tane yaptığında dur ya da koi-koi de."],
+        ["Koi-koi ne demek?", "«Gel gel» demektir: daha fazla puan için devam edersin. Rakip senden önce puan alırsa o ay hiçbir şey alamazsın."],
+        ["En iyi yaku hangileri?", "Beş Işık (10 puan), Dört Işık (8), Yağmurlu Dört Işık (7), ardından Üç Işık, Yonca-Geyik-Kelebek ve kurdele setleri (her biri 5)."],
+        ["Para ile mi oynanır?", "Hayır. Burada Koi-Koi yalnızca puan için Hops'a karşı oynanır. Hiçbir şey yatırılmaz ya da satın alınmaz."],
       ],
     },
     gomoku: {
@@ -1008,7 +1559,7 @@ const tr: GuideSet = {
         "Kaplumbağa Hops'a ya da bir arkadaşına karşı ücretsiz online 4 Taş. Pullarını bırak, rakibini engelle ve dördü yan yana getiren ilk kişi sen ol. Birçok kişinin Connect 4 olarak bildiği klasik oyun. 4 Taş'ı arkadaşınla online da oynayabilirsin: bir bağlantı gönder, telefondan ya da bilgisayardan katılsın.",
       howTo: [
         "Pul bırakmak için bir sütuna dokun. Pul, en alttaki boş yere düşer.",
-        "Sen yeşil pullarla, Hops turuncu pullarla oynar. Sırayla birer pul bırakın.",
+        "Sen kırmızı pullarla, Hops sarı pullarla oynar. Sırayla birer pul bırakın.",
         "Kazanmak için dört pulunu yatay, dikey ya da çapraz olarak yan yana getir.",
         "Tahta dolar ve kimse dörtlü yapamazsa oyun berabere biter. Kolay, Orta veya Zor'u seç ya da aynı cihazda 2 oyuncu oyna.",
       ],
@@ -1142,13 +1693,13 @@ const tr: GuideSet = {
     },
     ludo: {
       intro:
-        "Kızma Birader'i ücretsiz online oyna: kaplumbağa Hops ve göldeki arkadaşlarına karşı ya da telefonu elden ele vererek 2-4 kişi. Zarı at, dört taşını nilüfer yolunda ilerlet ve herkesten önce eve sok. Kızma Birader'i arkadaşlarınla online da oynayabilirsin, 2 ile 4 kişi: bir bağlantı gönder, telefondan ya da bilgisayardan katılsınlar.",
+        "Kızma Birader'i ücretsiz online oyna: kaplumbağa Hops ve arkadaşlarına karşı ya da telefonu elden ele vererek 2-4 kişi. Zarı at, dört taşını tahtada ilerlet ve herkesten önce eve sok. Kızma Birader'i arkadaşlarınla online da oynayabilirsin, 2 ile 4 kişi: bir bağlantı gönder, telefondan ya da bilgisayardan katılsınlar.",
       howTo: [
         "1-3 bota karşı oynamak için Kolay, Orta ya da Zor'u, aynı cihazda 2-4 kişi oynamak için Arkadaşlar'ı seç. Oyuncu sayısını seçip Başla'ya dokun.",
-        "Zar atmak için zara dokun. Bir taşı gölünden başlangıç karesine çıkarmak için 6 atman gerekir.",
+        "Zar atmak için zara dokun. Bir taşı başlangıç alanından başlangıç karesine çıkarmak için 6 atman gerekir.",
         "Parlayan bir taşa dokun, zar kadar ilerlesin. Tek bir hamle varsa taş kendiliğinden gider.",
-        "6 atarsan tekrar atarsın, ama üst üste üç 6 sıranı kaybettirir. Rakip taşın üstüne gelirsen onu gölüne geri yollarsın. Yıldızlar ve başlangıç kareleri güvenlidir.",
-        "Gölün etrafını bir kez dolaş, sonra kendi renkli ev yoluna gir. Eve girmek için tam sayı gerekir. Dört taşını ilk eve sokan kazanır.",
+        "6 atarsan tekrar atarsın, ama üst üste üç 6 sıranı kaybettirir. Rakip taşın üstüne gelirsen onu başlangıç alanına geri yollarsın. Yıldızlar ve başlangıç kareleri güvenlidir.",
+        "Tahtanın etrafını bir kez dolaş, sonra kendi renkli ev yoluna gir. Eve girmek için tam sayı gerekir. Dört taşını ilk eve sokan kazanır.",
       ],
       tips: [
         "6'ları erken taş çıkarmak için kullan: oyunda ne kadar taşın varsa her zarda o kadar seçeneğin olur.",
@@ -1203,9 +1754,9 @@ const tr: GuideSet = {
     },
     spacerocks: {
       intro:
-        "Uzay Kayaları ücretsiz bir uzay oyunu: Hops'un küçük nilüfer uzay gemisini göl üzerindeki yıldızlı gece göğünde uçur ve kayalar sana çarpmadan onları parçala. Büyük kayalar ortanca parçalara, ortancalar küçüklere bölünür; uçan daireler de gelip sana ateş eder. Telefonda ya da bilgisayarda oyna, günlük dalgayı dene ya da bir arkadaşınla online yarış.",
+        "Uzay Kayaları ücretsiz bir uzay oyunu: Neon ışıklı bir uzay gemisini derin uzayın yıldızlı göğünde uçur ve kayalar sana çarpmadan onları parçala. Büyük kayalar ortanca parçalara, ortancalar küçüklere bölünür; uçan daireler de gelip sana ateş eder. Telefonda ya da bilgisayarda oyna, günlük dalgayı dene ya da bir arkadaşınla online yarış.",
       howTo: [
-        "Sol ve sağ oklarla (ya da A ve D) dön, yukarı okla (ya da W) uç, Boşluk ile ateş et. Telefonda Nişan (ateş etmek istediğin yere gökyüzünde dokun, Hops kendisi döner ve ateş eder) ya da Kumanda (solda dönme ve uçma, sağda Ateş) seç.",
+        "Sol ve sağ oklarla (ya da A ve D) dön, yukarı okla (ya da W) uç, Boşluk ile ateş et. Telefonda Nişan (ateş etmek istediğin yere gökyüzünde dokun, geminiz kendisi döner ve ateş eder) ya da Kumanda (solda dönme ve uçma, sağda Ateş) seç.",
         "Uç'u bıraktığında gemin uzaydaki gibi kaymaya devam eder. Yavaşlamak için arkanı dön ve ters yöne uç.",
         "Her şey kenarlardan geçer: bir kenardan çıkınca karşı kenardan girersin. Kayalar ve atışlar da öyle.",
         "Büyük kayalar 20 puan ve ikiye bölünür, ortancalar 50, küçükler 100 puan. Büyük uçan daire 200, küçüğü 1.000 puan.",
@@ -1253,7 +1804,7 @@ const tr: GuideSet = {
         ["? kutuları ne işe yarar?", "Eşya kazanmak için içinden geç. Çantan üç tane alır: Hayalet top (bir vuruş boyunca tamponların, yel değirmenlerinin ve hareket eden engellerin içinden geçer), Mıknatıs delik (delik topu daha uzaktan çeker), Yapışkan top (daha erken durur) ve Mulligan (son vuruşunu tekrarla)."],
         ["Arkadaşlarımla mini golf oynayabilir miyim?", "Evet. Online'ı seç ve bağlantıyı paylaş: her parkurda 8 oyuncuya kadar aynı deliğe aynı anda vurur, her delikte süre vardır ve boş koltukları Hops doldurur. Toplar birbirine çarpar, ? kutuları da sabotaj eşyaları verir: Dondur, Rüzgâr, Sis, Takas, Çamur ve Minik Delik. Hops'a Karşı Parti aynı oyunun üç Hops'a karşı çevrimdışı hâlidir."],
         ["Kolay, Orta ve Zor arasındaki fark ne?", "Üçü de 9 deliğin hepsini oynar. Kolay, topun nereye yuvarlanacağını sekmeler dahil noktalarla gösterir ve delikler topu daha uzaktan çeker. Orta'da yalnızca nişan oku vardır (yeşil hafif, sarı orta, kırmızı tam güç). Zor'da ok renksiz beyazdır, yel değirmenleri ve hareketli engeller daha hızlıdır ve top 8 yerine 6 vuruştan sonra alınır."],
-        ["Başka mini golf parkurları var mı?", "Evet, oyunun altındaki Parkurlar düğmesiyle değiştirilen 9 delikli dört parkur var: Çit Parkı, çit labirentleri, çim biçme makineleri, fıskiyeler, yel değirmenleri ve çiçek tarhlarıyla bahçe çimenleri; Neon Şehir, gece bir şehrin üstünde süzülen, dönen çubuklar, kayan lazer çubuklar, hız pedleri, düşüşler ve topu yavaşlatan mor yapışkanla dolu labirentler; Kanyon Tepeleri, kızıl kaya tepelerden aşağı inen, düşüşler, atlama rampaları, çukurlar, tahta köprüler, pervaneler, maden vagonları ve yuvarlanan kayalarla dolu bulmaca delikleri; ve Buzlu Zirve, karlı yokuşlarda inip çıkan, yuvarlanan kartopları, yürüyen kardan adamlar, tamponlar, buz pistleri ve kar yığınlarıyla kış delikleri. Her parkur kendi turunu ve en iyi skorlarını ayrı tutar, online masalar da istedikleri parkuru seçebilir. Günlük Çit Parkı'nda oynanır."],
+        ["Başka mini golf parkurları var mı?", "Evet, turdan önce açılan parkur haritasından (ve Menü düğmesinden) seçilen 9 delikli dört parkur var: Çit Parkı, çit labirentleri, çim biçme makineleri, fıskiyeler, yel değirmenleri ve çiçek tarhlarıyla bahçe çimenleri; Neon Şehir, gece bir şehrin üstünde süzülen, dönen çubuklar, kayan lazer çubuklar, hız pedleri, düşüşler ve topu yavaşlatan mor yapışkanla dolu labirentler; Kanyon Tepeleri, kızıl kaya tepelerden aşağı inen, düşüşler, atlama rampaları, çukurlar, tahta köprüler, pervaneler, maden vagonları ve yuvarlanan kayalarla dolu bulmaca delikleri; ve Buzlu Zirve, karlı yokuşlarda inip çıkan, yuvarlanan kartopları, yürüyen kardan adamlar, tamponlar, buz pistleri ve kar yığınlarıyla kış delikleri. Her parkur kendi turunu ve en iyi skorlarını ayrı tutar, online masalar da istedikleri parkuru seçebilir. Günlük Çit Parkı'nda oynanır."],
         ["Kanyon Tepeleri'ndeki atlamalar ve uçurumlar nasıl işler?", "Atlama rampası hızlı bir topu bir uçurumun ya da duvarın üstünden uçurur; yavaş bir top rampanın üstünden yuvarlanıp geçer. Uçurumların korkuluğu yoktur: içine yuvarlanan ya da düşen top kaybolur, bir vuruşa mal olur ve su gibi vurduğun yere geri döner. Halat köprülerden geç ya da atlamayı dene."],
         ["Büyük deliklerin tamamına bakabilir miyim?", "Evet. Kamerayı döndürmek için parkuru sürükle, deliğin tamamını görmek için iki parmakla sıkıştır ya da tekerleği çevir, parkurda gezinmek için de iki parmakla kaydır (fareyle sağ tuşla ya da Shift ile sürükle). ⟲ düğmesi kamerayı topuna geri getirir."],
         ["Günlük bir mini golf parkuru var mı?", "Evet. Günlük, Çit Parkı'ndan altı deliktir ve o gün tüm oyuncular için aynıdır, böylece skorlarını arkadaşlarınla karşılaştırabilirsin."],
@@ -1262,11 +1813,11 @@ const tr: GuideSet = {
     },
     brickbreaker: {
       intro:
-        "Blok Kırma oyununu ücretsiz oyna: krom raketi kaydır, parlayan topu sektir ve neon gün batımının altında bütün blokları kır. Kolay, Orta ve Zor'da bitmeyen bölümler, her 10 bölümde bir boss, sekiz güçlendirme, TNT zincirleri, ×5'e kadar kombolar, her gün yeni bir Günlük bölüm ve arkadaşlarınla çevrimiçi puan yarışları. İndirme yok, telefona göre tasarlandı.",
+        "Blok Kırma oyununu ücretsiz oyna: ahşap tepsiyi kaydır, krem topu sektir ve şirin bir köşe kafede bütün blokları kır. Kolay, Orta ve Zor'da bitmeyen bölümler, her 10 bölümde bir boss, sekiz güçlendirme, TNT zincirleri, ×5'e kadar kombolar, her gün yeni bir Günlük bölüm ve arkadaşlarınla çevrimiçi puan yarışları. İndirme yok, telefona göre tasarlandı.",
       howTo: [
         "Raketi sağa sola kaydırmak için herhangi bir yerde sürükle. Telefonda tahtanın altındaki şeritte de başparmağını kaydırabilirsin; böylece parmağın topu hiç kapatmaz. Bilgisayarda fareyi oynat ya da ok tuşlarını veya A ile D'yi kullan.",
         "Topu atmak için dokun, tıkla ya da Boşluk'a bas. Topun rakete çarptığı yer açısını belirler: orta düz yukarı, uçlar yana gönderir.",
-        "Bölümün hedefine ulaş: tahtayı temizle, kaplumbağaları kurtar, altınları topla, boss'u yen ya da bir puana ulaş. Renkli bloklar bir vuruşta, çelik bloklar iki, kristal bloklar üç vuruşta kırılır. Duvarlar hiç kırılmaz, etraflarından nişan al.",
+        "Bölümün hedefine ulaş: tahtayı temizle, kedi yavrularını kurtar, altınları topla, boss'u yen ya da bir puana ulaş. Renkli bloklar bir vuruşta, çelik bloklar iki, kristal bloklar üç vuruşta kırılır. Duvarlar hiç kırılmaz, etraflarından nişan al.",
         "Kırılan bloklardan düşen kapsülleri yakala: Geniş raket, Üç top, Yavaş top, Yapışkan raket, Lazer, Ateş topu, Kalkan ve Mıknatıs. İki kötü kapsülden kaç: Küçültme ve Hızlı top.",
         "Top aşağıdan düşerse bir can gider: Kolay'da her bölümde 5, Orta ve Zor'da 3 canın var. Bölümü geçince 1–3 yıldız kazanır ve sonrakini açarsın. Durdurmak için P ya da Esc'ye bas.",
       ],
@@ -1291,19 +1842,19 @@ const tr: GuideSet = {
     },
     pinball: {
       intro:
-        "Ay ışığındaki bir gölün üstünde ücretsiz pinball oyunu; telefon ve bilgisayar için. Topu fener şeridine ve sol yörüngeye, Sazlık Koyu'na ve Girdap'a at, çoklu top için üç top kilitle, altı görevi tamamla ve en yüksek puanı kovala. Üç zorluk seviyesi, herkese aynı Günün masası ve 3 dakikalık çevrim içi puan yarışı.",
+        "Yıldızlı bir gece göğünün altında ücretsiz pinball oyunu; telefon ve bilgisayar için. Topu teleskop şeridine ve sol yörüngeye, Kuyruklu Yıldız Koyu'na ve Girdap'a at, çoklu top için üç top kilitle, altı görevi tamamla ve en yüksek puanı kovala. Üç zorluk seviyesi, herkese aynı Günün masası ve 3 dakikalık çevrim içi puan yarışı.",
       howTo: [
         "Topu fırlatıcıyla at: masada aşağı sürükleyip bırak (ya da Boşluk'a basılı tutup bırak). Ne kadar çekersen o kadar sert gider.",
         "O paleti kaldırmak için masanın sol ya da sağ yarısına dokun; yukarıda tutmak için basılı tut. Klavyede ← ve → (ya da Z ve M) kullan.",
-        "Tamponlar, hedefler, yörüngeler ve Sazlık Koyu'yla puan topla. Çarpanı ×5'e kadar artırmak için üstteki dört L-A-K-E şeridinden de geç.",
+        "Tamponlar, hedefler, yörüngeler ve Kuyruklu Yıldız Koyu'yla puan topla. Çarpanı ×5'e kadar artırmak için üstteki dört S-T-A-R şeridinden de geç.",
         "Girdap kilidini yakmak için üç düşen hedefi devir, sonra bir topu Girdap'a sokup kilitle. Üç top kilitleyince çoklu top başlar: iki top daha gelir ve Girdap jackpot verir.",
         "Top paletlerin arasından ya da iki yandaki dış şeritlerden birinden düşerse kaybolur. 3 topun var (Kolay'da 5); son top düşünce oyun biter.",
       ],
       tips: [
-        "Pinball'a yeni misin? Öğret'e bas: Hops sıradaki atışı işaretler, palete yeşil bir nokta koyar ve ne zaman vuracağını söyler. Yardımlı oyunlar pratiktir, rekora sayılmaz.",
+        "Pinball'a yeni misin? Öğret'e bas: Hops sıradaki atışı işaretler, palete altın rengi bir nokta koyar ve ne zaman vuracağını söyler. Yardımlı oyunlar pratiktir, rekora sayılmaz.",
         "Topu yakalayıp durdurmak için bir paleti yukarıda tut. Sonra sakin bir atışla nişan alabilirsin.",
         "Topun paletteki yeri atışı belirler: tabana yakınsa top neredeyse dik çıkar, uca yakınsa masanın karşısına gider.",
-        "Yan şeritler çapraz atıştır: fener şeridi için sol palet, sol yörünge için sağ palet; uca yakın vur. Dipteki kesikli plakaya ulaşmak yeter: fırlatma deliği topu şeritten yukarı fırlatır.",
+        "Yan şeritler çapraz atıştır: teleskop şeridi için sol palet, sol yörünge için sağ palet; uca yakın vur. Dipteki kesikli plakaya ulaşmak yeter: fırlatma deliği topu şeritten yukarı fırlatır.",
         "Masanın üstündeki görev çubuğunu takip et: her görev sıradaki değerli atışları gösterir ve bitince büyük bir bonus verir.",
         "Alışkanlıkla iki paleti birden kaldırma: ortada boşluk bırakır.",
         "Topu yanıp sönen üst şeritten geçirecek güçte fırlat: 5.000 puanlık ustalık atışı.",
@@ -1313,7 +1864,7 @@ const tr: GuideSet = {
       faq: [
         ["Pinball nasıl oynanır?", "Topu fırlatıcıyla at ve alttaki iki paletle oyunda tut. Topun dokunduğu her tampon, hedef ve şerit puan getirir. Top paletleri geçerse kaybolur; son top da düşünce oyun biter. Amaç en yüksek puan."],
         ["Telefonda paletleri nasıl kullanırım?", "Sol palet için masanın sol yarısına, sağ palet için sağ yarısına dokunup basılı tut. İki başparmağını birden kullanabilirsin. Fırlatmak için aşağı sürükleyip bırak ya da sağdaki atış şeridine dokun."],
-        ["Çoklu top nedir?", "Ortadaki üç düşen hedefi devirerek Girdap kilidini yak, sonra topu Girdap'a sokup kilitle. Üç top kilitleyince iki top daha fırlar. Birden fazla topun varken Girdap 7.500 puanlık jackpot verir (çarpanla birlikte); bir yörünge ya da Sazlık Koyu'na bir atış onu yeniden yakar."],
+        ["Çoklu top nedir?", "Ortadaki üç düşen hedefi devirerek Girdap kilidini yak, sonra topu Girdap'a sokup kilitle. Üç top kilitleyince iki top daha fırlar. Birden fazla topun varken Girdap 7.500 puanlık jackpot verir (çarpanla birlikte); bir yörünge ya da Kuyruklu Yıldız Koyu'na bir atış onu yeniden yakar."],
         ["Ustalık atışı nedir?", "Top fırlatıcıdayken üst şeritlerden biri yanıp söner. Topu tam o şeritten geçecek güçte fırlatırsan 5.000 puan kazanırsın."],
         ["Bu pinball oyununda tilt var mı?", "Hayır. Burada masayı itmek ya da sarsmak yok, yani bu yüzden asla top kaybetmezsin. Ayrıca Kolay'da geri tepme hep açıktır ve fırlattıktan sonra kaybettiğin top daha uzun süre geri verilir."],
         ["Bu pinball oyunu ücretsiz mi?", "Evet. Telefon, tablet ya da bilgisayarda tarayıcıda ücretsiz oyna; indirme ve hesap yok."],
@@ -1322,11 +1873,11 @@ const tr: GuideSet = {
     },
     whackamole: {
       intro:
-        "Köstebek Vurma, güneşli bir göl kıyısında oynanan klasik köstebek oyunu: köstebekler çamur deliklerinden çıkar, sen de onlar saklanmadan oyuncak tokmağınla vurursun. Altın köstebekler daha çok puan verir, uykucu kaplumbağa puan kaybettirir ve her tur 60 saniye sürer. Telefonda ya da bilgisayarda ücretsiz oyna, günlük turu dene ya da bir arkadaşınla online yarış.",
+        "Köstebek Vurma, gece bir lunapark tezgâhında oynanan klasik köstebek oyunu: köstebekler tezgâhtaki deliklerden çıkar, sen de onlar saklanmadan oyuncak tokmağınla vurursun. Altın köstebekler daha çok puan verir, uykucu yavru köstebek puan kaybettirir ve her tur 60 saniye sürer. Telefonda ya da bilgisayarda ücretsiz oyna, günlük turu dene ya da bir arkadaşınla online yarış.",
       howTo: [
         "Köstebek deliğinin dışındayken ona dokun (ya da tıkla). Bilgisayarda Q W E, A S D ve Z X C tuşlarını da kullanabilirsin: her delik için bir tuş, delikler gibi dizili.",
         "Kahverengi köstebek 10 puan, taçlı altın köstebek 50 puan. Altın köstebekler daha çabuk saklanır, önce onlara vur.",
-        "Takkeli uykucu kaplumbağaya vurma: 25 puan kaybettirir ve komboyu bitirir. Bırak geri insin.",
+        "Takkeli uykucu yavru köstebeğe vurma: 25 puan kaybettirir ve komboyu bitirir. Bırak geri insin.",
         "Arka arkaya vurarak kombo yap: 5 vuruş puanını ikiye, 10 vuruş üçe, 20 vuruş dörde katlar. Bir köstebek kaçarsa kombo sıfırlanır. Boş deliğe vurmak puan kaybettirmez.",
         "60 saniye ilerledikçe köstebekler daha hızlı çıkar ve daha erken saklanır. Süre bitince puanına göre yıldız kazanırsın: Kolay'da 6, Orta ve Zor'da 9 delik var.",
       ],
@@ -1334,15 +1885,15 @@ const tr: GuideSet = {
         "Parmağını ya da tokmağı alanın ortasına yakın tut: böylece her delik kısa bir hareket uzakta olur.",
         "İki köstebek dışarıdaysa önce çıkana vur. İlk o saklanacak.",
         "Altın köstebeği her zaman önce kap: beş kahverengi köstebeğe bedel, komboyla daha da fazla.",
-        "Yeşil bir şey çıkınca vurmadan önce bak. Kaplumbağa köstebekten geniştir ve mavi bir takke takar.",
+        "Takkeli biri çıkınca vurmadan önce bak. Yavru köstebek ötekilerden küçük ve daha açık renklidir, gözleri kapalıdır ve mavi bir takke takar.",
         "Kombo tek bir köstebekten daha değerlidir: 20'lik komboda her köstebek 40 puan eder.",
-        "Zorlanıyor musun? Öğret düğmesini aç: Hops sıradaki köstebeği çıkmadan gösterir, kaplumbağa için uyarır ve turu biraz yavaşlatır. Yardımlı turlar antrenmandır, rekor sayılmaz.",
+        "Zorlanıyor musun? Öğret düğmesini aç: Hops sıradaki köstebeği çıkmadan gösterir, yavru köstebek için uyarır ve turu biraz yavaşlatır. Yardımlı turlar antrenmandır, rekor sayılmaz.",
       ],
       faq: [
-        ["Köstebek oyunu nasıl oynanır?", "Köstebekler bir an için deliklerinden çıkar, sen de saklanmadan önce onlara vurursun. Vurduğun her köstebek puan getirir. GameLake'te bir tur 60 saniye sürer, altın köstebek 50, kahverengi köstebek 10 puan verir, kaplumbağaya vurmak 25 puan kaybettirir."],
+        ["Köstebek oyunu nasıl oynanır?", "Köstebekler bir an için deliklerinden çıkar, sen de saklanmadan önce onlara vurursun. Vurduğun her köstebek puan getirir. GameLake'te bir tur 60 saniye sürer, altın köstebek 50, kahverengi köstebek 10 puan verir, yavru köstebeğe vurmak 25 puan kaybettirir."],
         ["Köstebek vurma oyunu ücretsiz mi?", "Evet. Telefonda, tablette ya da bilgisayarda tarayıcıdan ücretsiz oynanır; indirme ve üyelik gerekmez."],
-        ["Yüksek puan nasıl yapılır?", "Kombo yap. Arka arkaya beş vuruş puanı ikiye, yirmi vuruş dörde katlar; yani hiçbir köstebeği kaçırmamak tek başına hızdan daha değerlidir. Bütün altın köstebekleri kap ve kaplumbağaya asla vurma."],
-        ["Kolay, Orta ve Zor arasındaki fark ne?", "Kolay'da 6 delik ve neredeyse iki saniye dışarıda kalan yavaş köstebekler var. Orta'da 9 delik ve aynı anda üç köstebeğe kadar çıkar. Zor'da 9 delik var, köstebekler sona doğru yarım saniyede saklanır ve daha çok kaplumbağa çıkar."],
+        ["Yüksek puan nasıl yapılır?", "Kombo yap. Arka arkaya beş vuruş puanı ikiye, yirmi vuruş dörde katlar; yani hiçbir köstebeği kaçırmamak tek başına hızdan daha değerlidir. Bütün altın köstebekleri kap ve yavru köstebeğe asla vurma."],
+        ["Kolay, Orta ve Zor arasındaki fark ne?", "Kolay'da 6 delik ve neredeyse iki saniye dışarıda kalan yavaş köstebekler var. Orta'da 9 delik ve aynı anda üç köstebeğe kadar çıkar. Zor'da 9 delik var, köstebekler sona doğru yarım saniyede saklanır ve daha çok yavru köstebek çıkar."],
         ["Arkadaşımla oynayabilir miyim?", "Evet. Yarış sekmesini aç ve arkadaşına bağlantıyı gönder ya da hızlı eşleşmeyi bekle. 60 saniye boyunca ikiniz de aynı anda aynı köstebekleri görürsünüz, birbirinizin puanını canlı izlersiniz ve en çok puanı yapan kazanır."],
         ["Günlük tur nedir?", "Her gün herkes aynı Orta turu oynar; aynı köstebekler aynı deliklerden çıkar. Günlük serini sürdürmek ve puanları karşılaştırmak için oyna."],
       ],
@@ -1353,7 +1904,7 @@ const tr: GuideSet = {
       howTo: [
         "Raketini (açık yeşil olanı) masanın kendi yarında sürükle: telefonda alt yarı, bilgisayarda sol yarı. Fareyle sadece oynatman yeter; W A S D ya da ok tuşlarıyla da yönetebilirsin. Telefonda tam ekran masayı büyütür.",
         "İnciyi (diski) masanın öbür ucundaki boşluğa, Hops'un kalesine at. Hops pembe raketle oynar. Orta çizgiyi geçemezsin, o yüzden incinin senin tarafına gelmesini bekle.",
-        "İnciye sadece dokunma, içinden geçerek vur: raketinin hızı inciye geçer. Çok sert bir vuruş güçlü şut olur: inci kehribar rengi parlar, arkasında iz bırakır ve hızı km/sa olarak görünür. Sağ banttaki gösterge vuruşunun gücünü, sol banttaki ışıklı tabela skoru gösterir.",
+        "İnciye sadece dokunma, içinden geçerek vur: raketinin hızı inciye geçer. Çok sert bir vuruş güçlü şut olur: inci kehribar rengi parlar, arkasında iz bırakır ve hızı km/sa olarak görünür. Sağ banttaki gösterge vuruşunun gücünü, masanın yanındaki oyuncu panoları da skoru gösterir.",
         "Vururken raketi yana doğru kaydırırsan inciye falso verirsin ve inci yolda kavis çizer. Falso yol boyunca azalır, banda çarpınca da neredeyse tamamen gider.",
         "Şutların arasında kaleni koru. İnciyle kalenin ortası arasındaki çizgide, biraz önde dur.",
         "Her gol bir sayıdır ve golü yiyen oyuncu sıradaki servisi yapar. 7 gole ilk ulaşan maçı kazanır; maçı bitiren gol ağır çekimde yeniden oynatılır (geçmek için dokun).",
@@ -1382,9 +1933,9 @@ const tr: GuideSet = {
     },
     dinorun: {
       intro:
-        "Dinozor oyununu ücretsiz oyna: Dino Run'da sevimli küçük bir dinozor göl kıyısında durmadan koşar. Sazların, kayaların ve kütüklerin üstünden atla, yusufçukların altından eğilerek geç; hız arttıkça ve gündüz geceye dönerken olabildiğince uzağa git. Telefonda ve bilgisayarda çalışır.",
+        "Dinozor oyununu ücretsiz oyna: Dino Run'da sevimli küçük bir dinozor volkanik bir patikada durmadan koşar. Sazların, kayaların ve kütüklerin üstünden atla, yusufçukların altından eğilerek geç; hız arttıkça ve gündüz geceye dönerken olabildiğince uzağa git. Telefonda ve bilgisayarda çalışır.",
       howTo: [
-        "Zıplamak için kıyıya dokun (ya da Boşluk veya ↑ tuşuna bas). Daha yüksek ve uzun bir zıplama için basılı tut: uzun kütüklerde ve arka arkaya iki engelde buna ihtiyacın olacak.",
+        "Zıplamak için patikaya dokun (ya da Boşluk veya ↑ tuşuna bas). Daha yüksek ve uzun bir zıplama için basılı tut: uzun kütüklerde ve arka arkaya iki engelde buna ihtiyacın olacak.",
         "Eğilmek için aşağı kaydır (ya da ↓ tuşuna veya telefondaki eğil düğmesine bas). Baş hizasındaki yusufçukların altından eğilerek geç; alçaktakilerin üstünden atla, yüksektekiler zaten üstünden geçer.",
         "Havadayken eğilirsen dinozor hızla iner; erken zıpladığında çok işe yarar.",
         "Puanın koştuğun metre artı her böğürtlen için 10 puandır. Bazı böğürtlenler yukarıda durur, onları almak için zıplaman gerekir.",
@@ -1407,7 +1958,7 @@ const tr: GuideSet = {
     },
     pingpong: {
       intro:
-        "Ücretsiz online ping pong oyna: spot ışıkları altındaki mavi turnuva masasında, yukarıdan görünen hızlı arcade ralliler. Raketini kaydır, kenarıyla topa açı ver, vururken kavis çizdir ve top rakibin raketini geçince sayıyı al. Kaplumbağa Hops'a karşı Kolay, Orta ya da Zor seviyede, aynı cihazda bir arkadaşınla ya da çevrim içi oyna. Masada seken top ve falsolarla gerçek sporu mu istiyorsun? Masa Tenisi 3D'yi dene.",
+        "Ücretsiz online ping pong oyna: kulüp spor salonundaki mavi turnuva masasında, yukarıdan görünen hızlı arcade ralliler. Raketini kaydır, kenarıyla topa açı ver, vururken kavis çizdir ve top rakibin raketini geçince sayıyı al. Kaplumbağa Hops'a karşı Kolay, Orta ya da Zor seviyede, aynı cihazda bir arkadaşınla ya da çevrim içi oyna. Masada seken top ve falsolarla gerçek sporu mu istiyorsun? Masa Tenisi 3D'yi dene.",
       howTo: [
         "Raketini masanın kendi tarafında kaydır: telefonda herhangi bir yerde sürükle, bilgisayarda fareyi (ya da W/S, ↑/↓) kullan. Servis için dokun, tıkla ya da Boşluk'a bas.",
         "Topu raketinle karşıla. Orta topu düz geri yollar; top kenara ne kadar yakın değerse açı o kadar geniş olur.",
@@ -1510,7 +2061,7 @@ const tr: GuideSet = {
         "Raketini sağa sola ve ileri geri oynat: öne çıkmak için yukarı, geri çekilmek için aşağı kaydır (telefonda ekranın herhangi bir yerinde sürükle; bilgisayarda fareyle ya da ok tuşlarıyla). Raket, sekmeden sonra topla nerede buluşursa orada vurur; topu erken karşılamak için öne çık. Servis için dokun, tıkla ya da Boşluk'a bas.",
         "Topa, filenin öbür tarafında sekecek şekilde vur. Raketin ortası güvenli bir dönüştür; kenarı topu açığa gönderir ve masayı ıskalatabilir.",
         "Falso vuruş hareketinden gelir: topspin için raketi topa doğru ileri it (yukarı kaydır ya da ↑'yi basılı tut), top daha hızlı, alçak ve derin gider; backspin için geri çek (↓), top daha yavaş, yüksek ve kısa gider. Vururken sağa ya da sola kaydırırsan top yan falsoyla o tarafa gider ve havada kavis çizer; biraz geri çekmek bile backspin verir.",
-        "Vuruşun fileye takılır, dışarı çıkar ya da masaya düşmezse veya top senin tarafında iki kez sekerse sayıyı kaybedersin. Yüksek bir topa sert vurarak smaç atabilirsin; bir rallideki dönüşlerin ayrıca güç göstergesini doldurur: dolunca SMAÇ'a dokun (ya da S'ye bas), sıradaki vuruşun hızlı ve derin bir smaç olur.",
+        "Vuruşun fileye takılır, dışarı çıkar ya da masaya düşmezse veya top senin tarafında iki kez sekerse sayıyı kaybedersin. Vururken çapraz (ileri ve bir yana) kaydırarak smaç atabilirsin; bir rallideki dönüşlerin ayrıca güç göstergesini doldurur: dolunca SMAÇ'a dokun (ya da S'ye bas), sıradaki vuruşun hızlı ve derin bir smaç olur.",
         "Setler 11 sayıya kadar oynanır ve 2 farkla kazanmak gerekir. Servis her 2 sayıda bir, 10–10'dan sonra her sayıda el değiştirir. Tur'u ya da Hops'a karşı Kolay, Orta veya Zor'u seç.",
       ],
       tips: [
@@ -1532,7 +2083,7 @@ const tr: GuideSet = {
     },
     mancala: {
       intro:
-        "Mangala oyununu gölde yüzen oymalı ahşap bir tahtada ücretsiz oyna. Kuyularından birindeki inci taşları al ve tahtanın etrafına, her kuyuya birer tane olacak şekilde dağıt. Son taş hazinene düşerse bir daha oynarsın; kendi boş kuyuna düşerse karşıdaki taşları alırsın. Kaplumbağa Hops'a karşı kolay, orta ya da zor seviyede, aynı ekranda ya da online bir arkadaşınla oyna veya günlük bulmacayı çöz.",
+        "Mangala oyununu oymalı ahşap bir tahtada ücretsiz oyna. Kuyularından birindeki cam taşları al ve tahtanın etrafına, her kuyuya birer tane olacak şekilde dağıt. Son taş hazinene düşerse bir daha oynarsın; kendi boş kuyuna düşerse karşıdaki taşları alırsın. Kaplumbağa Hops'a karşı kolay, orta ya da zor seviyede, aynı ekranda ya da online bir arkadaşınla oyna veya günlük bulmacayı çöz.",
       howTo: [
         "Tahtada her biri dört taşlı altışar kuyudan oluşan iki sıra ve iki uçta birer hazine var. Senin kuyuların alt sıra, hazinen de sağdaki.",
         "Kuyularından birine dokunup içindeki bütün taşları al. Taşlar sonraki kuyulara birer birer dağıtılır: kendi sıranda sağa doğru, hazinene ve sonra üst sıra boyunca. Rakibin hazinesi atlanır.",
@@ -1678,9 +2229,9 @@ const tr: GuideSet = {
     },
     chinesecheckers: {
       intro:
-        "Çin damasını Hops kaplumbağaya ve göldeki arkadaşlarına karşı ücretsiz oyna ya da telefonu 2, 3, 4 veya 6 oyuncu arasında dolaştır. On bilyenle altı köşeli yıldızın üzerinden atla ve karşıdaki üçgeni ilk dolduran sen ol. Çin damasını arkadaşlarınla online da oynayabilirsin: bir bağlantı gönder, herhangi bir telefon ya da bilgisayardan katılsınlar.",
+        "Çin damasını Hops kaplumbağaya ve arkadaşlarına karşı ücretsiz oyna ya da telefonu 2, 3, 4 veya 6 oyuncu arasında dolaştır. On bilyenle altı köşeli yıldızın üzerinden atla ve karşıdaki üçgeni ilk dolduran sen ol. Çin damasını arkadaşlarınla online da oynayabilirsin: bir bağlantı gönder, herhangi bir telefon ya da bilgisayardan katılsınlar.",
       howTo: [
-        "Hops'a (ve kalabalık masada göldeki arkadaşlarına) karşı oynamak için Kolay, Orta ya da Zor'u, tek cihazda oynamak için Arkadaşlar'ı seç. 2, 3, 4 ya da 6 oyuncu seç ve Başla'ya bas.",
+        "Hops'a (ve kalabalık masada arkadaşlarına) karşı oynamak için Kolay, Orta ya da Zor'u, tek cihazda oynamak için Arkadaşlar'ı seç. 2, 3, 4 ya da 6 oyuncu seç ve Başla'ya bas.",
         "Sıran gelince bir bilye oynat: bilyeye dokun (ya da sürükle), sonra parlayan bir deliğe dokun. Küçük nokta bir adım, halka bir atlayış demek.",
         "Adım, bilyeyi hemen yanındaki boş deliğe götürür. Atlayış, herhangi bir renkteki tek bir bilyenin üstünden geçip hemen arkasındaki boş deliğe konar.",
         "Bir atlayıştan sonra kondüğün yerden, yapabildiğin kadar ve istediğin yöne atlamaya devam edebilirsin. Üstünden atlanan bilyeler tahtada kalır: taş alınmaz.",
@@ -1741,7 +2292,7 @@ const tr: GuideSet = {
     },
     farkle: {
       intro:
-        "Farkle'ı ücretsiz online oyna: Zilch ya da 10.000 adıyla da bilinen, şansını zorladığın klasik zar oyunu. Altı zar at, puan getirenleri ayır ve karar ver: daha çok puan için yeniden at ya da bir Farkle turunu silip süpürmeden puanı kasaya koy. Kaplumbağa Hops ve göldeki arkadaşlarıyla 10.000'e yarış, telefonu 2-4 oyuncu arasında dolaştır ya da arkadaşlarınla online Farkle oyna.",
+        "Farkle'ı ücretsiz online oyna: Zilch ya da 10.000 adıyla da bilinen, şansını zorladığın klasik zar oyunu. Altı zar at, puan getirenleri ayır ve karar ver: daha çok puan için yeniden at ya da bir Farkle turunu silip süpürmeden puanı kasaya koy. Kaplumbağa Hops ve arkadaşlarıyla 10.000'e yarış, telefonu 2-4 oyuncu arasında dolaştır ya da arkadaşlarınla online Farkle oyna.",
       howTo: [
         "1 ila 3 bota karşı oynamak için Kolay, Orta ya da Zor'u; tek cihazı 2-4 kişi arasında dolaştırmak için Arkadaşlar'ı seç. Oyuncu sayısını seçip Başla'ya bas.",
         "Altı zar atmak için At'a bas, sonra puan getiren zarlara dokunup ayır: her 1 100, her 5 50 puan, üçlü ise yüz × 100 puan (üç tane 1 1.000). Bir üçlünün tek zarına dokunursan üçü birden seçilir.",
@@ -1907,6 +2458,38 @@ const tr: GuideSet = {
         ["Bu 101 okey mi?", "Hayır. Bu, eli eksiksiz dizerek bitirdiğin standart okey. Perlerle 101 sayı açarak oynanan 101 okey ayrı bir oyundur."],
       ],
     },
+    okey101: {
+      intro:
+        "101 Okey'i ücretsiz ve indirmeden online oyna: taşlarını masaya açtığın Türk okey oyunu. 106 taş, dört oyuncu ve elindekileri ilk bitirme yarışı. Kaplumbağa Hops ve arkadaşları Pip ile Shelly'ye karşı tekli ya da eşli oynarsın; son elden sonra en düşük toplam kazanır. 101 puanlık seri ve perle ya da beş çiftle elini aç, sonra ıstakan boşalana kadar masaya işle. Kolay, Orta ya da Zor seç veya arkadaşlarınla masada dört kişiye kadar 101 online oyna.",
+      howTo: [
+        "Oyunda 106 taş var: kırmızı, sarı, mavi ve siyahta 1'den 13'e ikişer taş ve iki sahte okey. Bir taş gösterge olarak açılır; aynı renkte bir büyüğü okeydir ve iki okey de joker olur. Sahte okeyler okeyin kendi taşı yerine geçer.",
+        "Başlayan 22 taş alır ve çekmeden oynar; diğerlerinde 21 taş vardır. Sıran gelince ortadaki desteden çek ya da solundaki oyuncunun attığı taşı al; ama yalnızca bu el masada kullanacaksan.",
+        "Perler: seriler (aynı renkte art arda en az üç taş; 1 sadece küçük sayılır, 12-13-1 olmaz), perler (aynı sayının farklı renklerde üç ya da dört taşı) ve çiftler (aynı iki taş).",
+        "Açmak için bir elde 101 puan ya da daha fazla seri ve per indir (sayıları topla; okey yerine geçtiği taş kadar sayılır) ya da beş çift aç. Taşlara dokun, her peri Diz ile açılış tepsine koy, tepside 101 görünce Aç'a bas.",
+        "Açtıktan sonra kendi türünde yeni perler açabilir ve masadaki her seriye ve pere taş işleyebilirsin: bir taşa, sonra parlayan pere dokun. Çiftlere kimse işleyemez; masadaki okey yerinde kalır.",
+        "Her eli bir taş atarak bitir. Okey ya da masaya işlenen bir taş atmak 101 ceza yazar. Son taş hariç hepsini açıp sonuncuyu atan eli bitirir: sana −101, diğerlerine elinde kalan taşların toplamı (hiç açamayana 202). Okey atarak ya da çiftten bitirmek her şeyi ikiye katlar; tek seferde hepsini açmak (elden bitmek) −202 yazar.",
+      ],
+      tips: [
+        "Açmadan önce elini say: Perler düğmesi en iyi seri ve perlerini dizer, 101'e ne kadar yakın olduğunu görürsün.",
+        "Büyük taşlar daha çabuk açar: 13'lerden bir per tek başına 39 eder, 1'lerden üç per sadece 9. Ama biri bitirince elde kalan büyük taşlar en çok yazar.",
+        "Okeyi açılış için sakla. Bir serinin iki parçasını birleştirir; elde kalan okey ise 101 yazar.",
+        "Atmadan önce masaya bak: oradaki bir seriye ya da pere işlenen taş 101'lik bir hatadır. Oyun seni uyarır ve tekrar sorar.",
+        "Solundaki taşı izle. Ancak hemen kullanırsan alabilirsin; en iyisi açılışını tamamladığı zamandır.",
+        "Çiftten açmak kumar gibidir: bitirirsen herkesin puanı ikiye katlanır, ama senin elinde kalan da iki kat yazar.",
+        "Eşli oyunda takımına yardım et: ortağının perlerine yarayan taşları sağındaki rakibe atma.",
+        "Yeni mi öğreniyorsun? Öğret düğmesine bas: Hops alacağın taşı, açacağın peri ya da atacağın taşı gösterir, açabileceğin zaman açılış tepsini doldurur.",
+      ],
+      faq: [
+        ["101 Okey nasıl oynanır?", "Herkesin 21 taşı vardır (başlayanın 22). Sıran gelince çekersin, açabiliyorsan per açarsın ve bir taş atarsın. Bir elde en az 101 puanlık seri ve perle ya da beş çiftle açarsın; sonra masaya taş işleyebilirsin. Attığı son taş hariç her şeyini açan eli bitirir; bütün eller bitince en düşük toplam kazanır."],
+        ["101'de açmak için kaç puan gerekir?", "Aynı elde indirilen seri ve perlerden 101 puan; her taş üzerindeki sayı kadar sayılır, okey yerine geçtiği taş kadar. Bunun yerine beş çiftle de açabilirsin."],
+        ["101 Okey puanı nasıl hesaplanır?", "Eli bitiren −101 yazar. Diğerleri elinde kalan sayıları yazar, hiç açamayan 202. Okey atarak ya da çiftten bitirmek puanları ikiye katlar, ikisi birden dört katına çıkarır. Okey ya da masaya işlenen bir taş atmak 101 ceza ekler."],
+        ["Ortadaki taşlar bitince ne olur?", "El kazanansız biter: herkes elinde kalan taşları yazar (çiftten açtıysa iki katı), hiç açamayan 202 yazar."],
+        ["Seride 13'ten sonra 1 gelir mi?", "Hayır. 101 Okey'de 1 sadece küçük sayılır: 1-2-3 seridir, 12-13-1 değildir."],
+        ["Eşli 101 nedir?", "Sen ve Pip, karşılıklı oturup Hops ve Shelly'ye karşı oynarsınız. Herkes normal puanlanır, eli bitirenin eşi o el 0 yazar ve toplamı düşük olan takım kazanır."],
+        ["Arkadaşlarımla online 101 oynayabilir miyim?", "Evet. Online'ı, sonra Arkadaşınla oyna'yı seç; 2-4 oyuncu, tekli ya da eşli ve 3, 5 ya da 11 el seçip bağlantıyı gönder. Boş yerlerde Hops'un arkadaşları oynar, masada her zaman dört ıstaka olur."],
+        ["Normal okeyle aynı mı?", "Hayır. Normal okeyde 14 taşı elinde dizerek bitirirsin. 101'de perlerini masaya açarsın, açmak için 101 puan gerekir ve kalan taşlarla puanlanırsın; en düşük toplam kazanır."],
+      ],
+    },
     golf: {
       intro:
         "Golf Solitaire'i ücretsiz online oyna: 35 kart yedi sütunda açık durur; kartları, türü ne olursa olsun, açık destedeki karttan bir büyük ya da bir küçükse desteye atarak sütunları temizlersin. Gerçek golf gibi dokuz delikte oynanır: her delik masada bıraktığın kartları sayar, yani az olan iyidir. Buradaki her dağıtım bir çözücüyle kontrol edildi ve temizlenebilir. Kolay, Orta ya da Zor seç ya da günün deliğini oyna.",
@@ -1965,7 +2548,7 @@ const tr: GuideSet = {
     },
     backgammon: {
       intro:
-        "Ücretsiz online tavla oyna: göl üstünde yüzen ahşap bir tavlada zar at, 15 pulunu evine taşı, rakibin açık pullarını kır ve pullarını ilk toplayan sen ol. Hops adlı kaplumbağaya karşı Kolay, Orta ve Zor seviyede 1, 3 ya da 5 sayılık maç yap, aynı ekranda bir arkadaşınla ya da online rakiplerle tavla keyfini çıkar. Mars 2, katmerli mars 3 sayı; istersen katlama zarını da açabilirsin.",
+        "Ücretsiz online tavla oyna: ahşap bir tavlada zar at, 15 pulunu evine taşı, rakibin açık pullarını kır ve pullarını ilk toplayan sen ol. Hops adlı kaplumbağaya karşı Kolay, Orta ve Zor seviyede 1, 3 ya da 5 sayılık maç yap, aynı ekranda bir arkadaşınla ya da online rakiplerle tavla keyfini çıkar. Mars 2, katmerli mars 3 sayı; istersen katlama zarını da açabilirsin.",
       howTo: [
         "Sen yeşil pullarla oynarsın ve pullarını 24. haneden 1. haneye, sağ alttaki evine doğru yürütürsün. Hops ahşap pullarla ters yönde oynar.",
         "Oyunun başında herkes bir zar atar; büyük atan başlar ve iki zarı da oynar. Sonra her elin başında zarların senin için atılır.",
@@ -1998,7 +2581,7 @@ const tr: GuideSet = {
       intro:
         "Kutu Kapmaca'yı Hops kaplumbağaya karşı ücretsiz online oyna ya da telefonu elden ele vererek 2-4 kişi oynayın. Sırayla noktaların arasına çizgi çizin; bir kutunun dördüncü kenarını çizen kutuyu alır ve bir daha oynar. Küçük, orta ya da büyük tahtayı seç veya arkadaşlarınla online oyna: bir bağlantı gönder, herhangi bir telefon ya da bilgisayardan katılsınlar.",
       howTo: [
-        "Hops'a karşı oynamak için Kolay, Orta ya da Zor'u (3 ya da 4 oyuncuda gölet arkadaşları da katılır), tek cihazda oynamak için Arkadaşlar'ı seç. 3×3, 5×5 ya da 7×7 kutuluk bir tahta seç ve Başla'ya dokun.",
+        "Hops'a karşı oynamak için Kolay, Orta ya da Zor'u (3 ya da 4 oyuncuda arkadaşları da katılır), tek cihazda oynamak için Arkadaşlar'ı seç. 3×3, 5×5 ya da 7×7 kutuluk bir tahta seç ve Başla'ya dokun.",
         "Sıra sendeyken yan yana iki nokta arasına bir çizgi çiz: aralarındaki boşluğa dokun ya da bir noktadan diğerine sürükle.",
         "Bir kutunun dördüncü kenarını çizersen kutu senin olur: senin rengine boyanır ve bir daha oynarsın.",
         "Kutu kapatmayan bir çizgiyle sıran biter. Bir kutuya üçüncü kenarını veren çizgi, o kutuyu sıradaki oyuncuya hediye eder.",
@@ -2022,7 +2605,7 @@ const tr: GuideSet = {
         ["Çifte hamle nedir?", "Bir zincirin son iki kutusu hariç hepsini alıp o ikisini aralarında tek çizgiyle bırakırsan rakibin ikisini tek çizgiyle kapatabilir. Sonra yine oynamak zorundadır ve çoğu zaman sana yeni bir zincir açar."],
         ["Bu oyunun başka dillerde adı ne?", "İngilizcede Dots and Boxes, İspanyolcada Timbiriche, Portekizcede Jogo dos Pontinhos, Fransızcada Pipopipette, Almancada Käsekästchen denir. Oyunu ilk kez 1889'da Fransız matematikçi Édouard Lucas anlattı."],
         ["Hops ne kadar akıllı?", "Kolay'da rahat oynar, bazen kutu kaptırır. Orta'da boştaki her kutuyu alır ve üçüncü kenar vermez. Zor'da zincirleri ve halkaları sayar, uzun zincir kuralıyla kontrol için savaşır ve oyun sonunda çifte hamle yapar."],
-        ["Arkadaşlarımla online oynayabilir miyim?", "Evet. Çevrimiçi'yi, sonra Arkadaşınla oyna'yı seç, 2, 3 ya da 4 oyuncu seç ve bağlantıyı gönder. Boş yerlere Hops ve gölet arkadaşları oturur. Hızlı eşleşme seni başka bir oyuncuyla eşleştirir. Hesap gerekmez."],
+        ["Arkadaşlarımla online oynayabilir miyim?", "Evet. Çevrimiçi'yi, sonra Arkadaşınla oyna'yı seç, 2, 3 ya da 4 oyuncu seç ve bağlantıyı gönder. Boş yerlere Hops ve arkadaşları oturur. Hızlı eşleşme seni başka bir oyuncuyla eşleştirir. Hesap gerekmez."],
         ["Kutu Kapmaca ücretsiz mi?", "Evet. Telefonda, tablette ya da bilgisayarda tarayıcıdan ücretsiz oyna; indirme yok, hesap yok. Oyunun ortasında çıkarsan oyunun kaydedilir."],
       ],
     },
@@ -2170,7 +2753,7 @@ const tr: GuideSet = {
       "intro": "Dörtlü Kelime Tahmin'i ücretsiz online oyna: aynı anda dört gizli 5 harfli kelime, tek klavye ve 9 deneme. Yazdığın her kelime dört tahtanın hepsine düşer ve her tahta onu kendi cevabına göre boyar; yani tek bir iyi tahmin birkaç kelimeyi birden aydınlatabilir. 13 denemelik büyük meydan okuma için 8 kelimeye geç, her gün Günlük için geri gel (herkes için aynı dört kelime) ve takıldığında Öğret'e bas: Hops çözüme en yakın tahtayı seçer ve uyan bir kelime gösterir.",
       "howTo": [
         "Gerçek bir 5 harfli kelime yaz ve Enter'a bas. Kelime aynı anda dört tahtanın hepsine gider.",
-        "Her tahta tahmini kendi gizli kelimesine göre boyar: turuncu = doğru harf doğru yerde, turkuaz (noktalı) = o kelimede var ama başka yerde, koyu = o kelimede yok.",
+        "Her tahta tahmini kendi gizli kelimesine göre boyar: yeşil = doğru harf doğru yerde, sarı (noktalı) = o kelimede var ama başka yerde, koyu = o kelimede yok.",
         "Bir tahtanın kelimesini yazdığında o tahta çözülür ve orada durur; diğer tahtalar devam eder.",
         "Kazanmak için dördünü de 9 denemede çöz. 8 kelime modunda sekiz tahta için 13 hakkın var.",
         "Klavyedeki her tuşta tahta başına bir küçük yama var; böylece her harfin her tahtada ne yaptığını bir bakışta görürsün."
@@ -2179,7 +2762,7 @@ const tr: GuideSet = {
         "Farklı sık harfler kullanan iki ya da üç kelimeyle aç, örneğin BALIK, YORUM ve TENİS: üçü birlikte her tahtada on beş harfi dener.",
         "Açılışlardan sonra en az olası kelimesi kalan tahtayı bitir, orada öğrendiklerini diğerlerinde kullan.",
         "Son haklarını henüz çözemeyeceğin tahtalara harcama: her tahmini cevap olabileceği bir tahtaya yönelt.",
-        "Klavye yamalarını izle: üç tahtada koyu, birinde turuncu olan bir harf sana tam olarak nereye gittiğini söyler.",
+        "Klavye yamalarını izle: üç tahtada koyu, birinde yeşil olan bir harf sana tam olarak nereye gittiğini söyler.",
         "Yeni mi öğreniyorsun? Öğret'e bas: Hops hangi tahtaya odaklanman gerektiğini ve bütün ipuçlarına uyan bir kelimeyi söyler. Yardımlı oyunlar da galibiyet sayılır."
       ],
       "faq": [
@@ -2197,7 +2780,7 @@ const tr: GuideSet = {
         ],
         [
           "Klavye neyi gösterir?",
-          "Her tuşta tahta başına küçük bir yama var: o harfin o tahtada ne yaptığına göre turuncu, turkuaz ya da koyu; bir tahta çözülünce yaması boş kalır."
+          "Her tuşta tahta başına küçük bir yama var: o harfin o tahtada ne yaptığına göre yeşil, sarı ya da koyu; bir tahta çözülünce yaması boş kalır."
         ],
         [
           "Quordle ve Octordle gibi mi?",

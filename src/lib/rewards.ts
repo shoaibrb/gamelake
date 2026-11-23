@@ -6,6 +6,10 @@
  *  - balls: your Mini Golf ball
  *  - avatars: animated characters (src/lib/avatarArt.ts) in place of your letter
  *  - tables: the Pool table's finish (walnut & brass, tournament black, navy & gold); listed once Pool is out (`POOL_LIVE`)
+ *  - sort: Water Sort's look (Perfume Atelier, Matcha Café, Moonlit Apothecary), each with its own music and pour sounds
+ *  - spot: Spot the Difference's look (Funny Pages, Watercolour Atelier, Clay Diorama), the same levels drawn three ways
+ *  - hidden: Hidden Objects' look (Sticker Market, Curio Shop, Pencil Pictures)
+ *  - memory: Memory Match's cards (Zellige Tiles, Cosmic Postcards, Island Explorer), the same boards with other pictures
  * Each has a tier (common, rare, epic, legendary) that sets how much it moves and shines.
  * What you own is worked out from your level and achievements (nothing to store or sync); only what you
  * wear is saved (`Profile.eq`). The server checks the same rules before it shows a frame or title to others,
@@ -13,7 +17,7 @@
  * The gold frame and crown are not in the catalogue: the leaderboard gives them to last week's top 3.
  */
 
-export type RewardKind = "avatar" | "frame" | "title" | "back" | "ball" | "table";
+export type RewardKind = "avatar" | "frame" | "title" | "back" | "ball" | "table" | "sort" | "memory" | "spot" | "hidden";
 
 /** Pool's table skins are in the catalogue (and the Rewards sheet) since Pool went live (17 Nov 2026). */
 export const POOL_LIVE = true;
@@ -24,6 +28,60 @@ export const TABLE_SKINS: Reward[] = [
   { id: "tournament", kind: "table", unlock: { level: 6 }, tier: "r" },
   { id: "navy", kind: "table", unlock: { level: 14 }, tier: "e" },
 ];
+
+/** Memory Match's looks (Shoaib approved the puzzle canvas, 21 Nov 2026: "the new ones can be themes like Water Sort"). */
+export const MEMORY_LOOKS: Reward[] = [
+  { id: "zellige", kind: "memory", unlock: { start: true } },
+  { id: "cosmic", kind: "memory", unlock: { level: 8 }, tier: "r" },
+  { id: "island", kind: "memory", unlock: { level: 15 }, tier: "e" },
+];
+/** How each Memory look shows in the Rewards sheet: its card back and one picture's colours. */
+export const MEMORY_LOOK: Record<string, { back: string; edge: string; dot: string }> = {
+  zellige: { back: "#14706b", edge: "#f6efe2", dot: "#e07a4f" },
+  cosmic: { back: "linear-gradient(135deg,#5b3fd1,#1e8fb8)", edge: "rgba(255,255,255,.5)", dot: "#ffd36e" },
+  island: { back: "linear-gradient(180deg,#1fa39b 0 62%,#f3dfae 62%)", edge: "rgba(255,255,255,.6)", dot: "#ff9d5c" },
+};
+
+/** Spot the Difference's looks (Shoaib approved the looks canvas, 21 Nov 2026: "unlock with levelling up"). */
+export const SPOT_LOOKS: Reward[] = [
+  { id: "ink", kind: "spot", unlock: { start: true } },
+  { id: "wash", kind: "spot", unlock: { level: 10 }, tier: "r" },
+  { id: "clay", kind: "spot", unlock: { level: 20 }, tier: "e" },
+];
+/** How each Spot the Difference look shows in the Rewards sheet: paper, ink line and two of its colours. */
+export const SPOT_LOOK: Record<string, { bg: string; line: string; c: [string, string]; ring: string }> = {
+  ink: { bg: "#fbf6e9", line: "#1d1a16", c: ["#f2c230", "#4a7fc8"], ring: "#d23a2a" },
+  wash: { bg: "#f7f0e3", line: "rgba(59,47,38,.35)", c: ["#e39aa6", "#6f9a5c"], ring: "#b4532a" },
+  clay: { bg: "#ffe9d6", line: "transparent", c: ["#ff8a73", "#7d8ae0"], ring: "#2bb39a" },
+};
+
+/** Hidden Objects' looks (Shoaib picked "three looks unlocked by level", 21 Nov 2026). The game also lets each market play its own
+ *  kind of hidden-object game from the start (Korean pages Pencil, English and French Curio): `freeLook` in src/games/hidden. */
+export const HIDDEN_LOOKS: Reward[] = [
+  { id: "sticker", kind: "hidden", unlock: { start: true } },
+  { id: "curio", kind: "hidden", unlock: { level: 10 }, tier: "r" },
+  { id: "pencil", kind: "hidden", unlock: { level: 20 }, tier: "e" },
+];
+/** How each Hidden Objects look shows in the Rewards sheet: its ground, ink and two things to find. */
+export const HIDDEN_LOOK: Record<string, { bg: string; line: string; c: [string, string]; ring: string }> = {
+  sticker: { bg: "#fdf3d8", line: "#1d1a16", c: ["#f2c230", "#d9473a"], ring: "#5fa04e" },
+  curio: { bg: "#3a2414", line: "#c9a46a", c: ["#c99a4a", "#8b2c1c"], ring: "#f3d9a4" },
+  pencil: { bg: "#fbf6e8", line: "#47423c", c: ["#fbf6e8", "#fff6c8"], ring: "#d9473a" },
+};
+
+/** Water Sort's looks (Shoaib approved the Themes board, 20 Nov 2026): the same puzzles in three moods. */
+export const SORT_LOOKS: Reward[] = [
+  { id: "atelier", kind: "sort", unlock: { start: true } },
+  { id: "matcha", kind: "sort", unlock: { level: 20 }, tier: "e" },
+  { id: "moonlit", kind: "sort", unlock: { ach: "streak-7" }, tier: "e" },
+];
+
+/** How each Water Sort look shows in the Rewards sheet: backdrop, vessel glass and three of its colours. */
+export const SORT_LOOK: Record<string, { bg: string; glass: string; cap: string; c: [string, string, string]; glow?: boolean }> = {
+  atelier: { bg: "linear-gradient(180deg,#fbf3ef,#e8cfcb)", glass: "rgba(255,255,255,.45)", cap: "#c9a46a", c: ["#e895ad", "#b6a0e2", "#f3ad80"] },
+  matcha: { bg: "linear-gradient(180deg,#f7efe3,#d8bf9c)", glass: "rgba(255,255,255,.4)", cap: "#e9dcc6", c: ["#8db580", "#b9a0d6", "#f6c35e"] },
+  moonlit: { bg: "linear-gradient(180deg,#4a3a78,#17132e)", glass: "rgba(255,255,255,.1)", cap: "#8a6440", c: ["#7ee0c3", "#c08bff", "#ff8fb1"], glow: true },
+};
 
 /** How each table skin looks in the Rewards sheet: rail, felt and metal. */
 export const TABLE_LOOK: Record<string, { rail: string; metal: string; felt: string }> = {
@@ -49,9 +107,9 @@ export type Reward = {
   limited?: string;
 };
 
-export type Equipped = { avatar: string; frame: string; title: string; back: string; ball: string; table: string };
+export type Equipped = { avatar: string; frame: string; title: string; back: string; ball: string; table: string; sort: string; memory: string; spot: string; hidden: string };
 
-export const NO_EQUIP: Equipped = { avatar: "letter", frame: "none", title: "none", back: "classic", ball: "white", table: "walnut" };
+export const NO_EQUIP: Equipped = { avatar: "letter", frame: "none", title: "none", back: "classic", ball: "white", table: "walnut", sort: "atelier", memory: "zellige", spot: "ink", hidden: "sticker" };
 
 /** How rare each badge's title is (the rest are common). */
 const TITLE_TIER: Record<string, Tier> = {
@@ -110,6 +168,10 @@ export const REWARDS: Reward[] = [
   { id: "holiday-hero", kind: "title", unlock: { event: "holiday2026", days: 7 }, tier: "e", limited: "holiday2026" },
 
   ...(POOL_LIVE ? TABLE_SKINS : []),
+  ...SORT_LOOKS,
+  ...MEMORY_LOOKS,
+  ...SPOT_LOOKS,
+  ...HIDDEN_LOOKS,
 ];
 
 export const tierOf = (r: Reward | undefined): Tier => r?.tier ?? "c";
@@ -170,6 +232,8 @@ export function cleanSponsored(raw: unknown): Record<string, SponsoredReward> {
 export type Earned = { level: number; ach: Record<string, unknown> | null | undefined; ev?: EventDays | null; sp?: Record<string, SponsoredReward> | null };
 
 export function owns(r: Reward, e: Earned): boolean {
+  // given by an owner in Admin › Accounts (kept with the badges so every device and the server see it)
+  if (e.ach?.[`gift:${r.kind}:${r.id}`]) return true;
   const u = r.unlock;
   if ("start" in u) return true;
   if ("level" in u) return e.level >= u.level;
@@ -182,7 +246,7 @@ export const rewardOf = (kind: RewardKind, id: string) => REWARDS.find((r) => r.
 /** What you wear, with anything you don't own (or that doesn't exist) put back to the default. */
 export function cleanEquip(eq: Partial<Equipped> | null | undefined, e: Earned): Equipped {
   const out = { ...NO_EQUIP };
-  for (const k of ["avatar", "frame", "title", "back", "ball", "table"] as const) {
+  for (const k of ["avatar", "frame", "title", "back", "ball", "table", "sort", "memory", "spot", "hidden"] as const) {
     const id = eq?.[k];
     // a sponsored back or ball you earned
     if (typeof id === "string" && (k === "back" || k === "ball") && e.sp?.[id]?.kind === k) {

@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { IntentLink as Link } from "@/components/IntentLink";
 import { useEffect, useMemo, useState } from "react";
 import {
   ACCOUNT_EVENT,
@@ -17,9 +17,11 @@ import {
   type Ranks,
 } from "@/lib/account";
 import { accountStrings } from "@/lib/accountStrings";
+import { boardWords } from "@/lib/boardWords";
 import { meStrings } from "@/lib/meStrings";
 import { retentionStrings } from "@/lib/retentionStrings";
-import { coverAlt, games } from "@/lib/games";
+import { games } from "@/lib/games";
+import { coverAlt } from "@/lib/gameCovers";
 import { hreflang, type Locale } from "@/lib/i18n";
 import { useAccount, useSignupPrompt } from "@/lib/useAccount";
 import { useRecent } from "@/lib/recent";
@@ -29,7 +31,7 @@ import { REWARDS_EVENT, achCtx, equippedOf, loadProfile, type Profile } from "@/
 import { flairCode, parseFlair } from "@/lib/rewards";
 import { titleName } from "@/lib/rewardsStrings";
 import { FramedAvatar, frameOf, nameClass, nameColour, titleClass } from "./Flair";
-import { gameHref } from "./GameCard";
+import { gameHref } from "@/lib/gameRoute";
 import { GameArt } from "./GameArt";
 import { Leaderboard } from "./Leaderboard";
 import { AchievementsGrid } from "./AchievementsGrid";
@@ -53,6 +55,7 @@ function Flag({ cc, name }: { cc: string | null; name?: string }) {
 export function LeaderboardPage({ locale }: { locale: Locale }) {
   const t = meStrings[locale];
   const a = accountStrings[locale];
+  const words = boardWords(locale);
   const ach = retentionStrings[locale].ach;
   const fmt = (v: number) => v.toLocaleString(hreflang[locale]);
   const regions = useMemo(() => {
@@ -346,7 +349,7 @@ export function LeaderboardPage({ locale }: { locale: Locale }) {
               ))}
             </select>
           </label>
-          <Leaderboard key={shownGame} locale={locale} game={shownGame} bare />
+          <Leaderboard key={shownGame} locale={locale} game={shownGame} t={words} bare />
         </div>
       )}
 
@@ -359,7 +362,7 @@ export function LeaderboardPage({ locale }: { locale: Locale }) {
               </button>
             ))}
           </div>
-          <Leaderboard key={daily} locale={locale} game={daily} fixedMode="daily" bare />
+          <Leaderboard key={daily} locale={locale} game={daily} t={words} fixedMode="daily" bare />
         </div>
       )}
 

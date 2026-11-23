@@ -45,6 +45,7 @@ const TITLE: Record<Locale, string> = {
   nl: "Taal",
   sv: "Språk",
   ja: "言語",
+  ko: "언어",
 };
 
 /** My games › Language, in the app only (the website has its language list in the footer). */

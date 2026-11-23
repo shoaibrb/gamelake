@@ -4,6 +4,8 @@ import type { Locale } from "./i18n";
 export type MeStrings = {
   title: string;
   settings: string;
+  /** the Admin button beside the gear, shown only to owners, admins and moderators */
+  admin: string;
   close: string;
   hello: (name: string) => string;
   streak: (n: number) => string;
@@ -36,8 +38,6 @@ export type MeStrings = {
   sound: string;
   music: string;
   language: string;
-  export: string;
-  exportHint: string;
   account: string;
   guest: string;
   signupTitle: string;
@@ -74,6 +74,7 @@ const n = (v: number, one: string, many: string) => `${v} ${v === 1 ? one : many
 const en: MeStrings = {
   title: "Your games",
   settings: "Settings",
+  admin: "Admin panel",
   close: "Close",
   hello: (name) => `Hi, ${name}!`,
   streak: (d) => `Day ${d} of your streak.`,
@@ -106,8 +107,6 @@ const en: MeStrings = {
   sound: "Sound effects",
   music: "Music",
   language: "Language",
-  export: "Export my progress",
-  exportHint: "A file you keep. We don't store anything about you.",
   account: "Account",
   guest: "Playing as a guest",
   signupTitle: "Get on the leaderboard",
@@ -143,6 +142,7 @@ const en: MeStrings = {
 const es: MeStrings = {
   title: "Tus juegos",
   settings: "Ajustes",
+  admin: "Panel de administración",
   close: "Cerrar",
   hello: (name) => `¡Hola, ${name}!`,
   streak: (d) => `Día ${d} de tu racha.`,
@@ -175,8 +175,6 @@ const es: MeStrings = {
   sound: "Efectos de sonido",
   music: "Música",
   language: "Idioma",
-  export: "Exportar mi progreso",
-  exportHint: "Un archivo que guardas tú. No guardamos nada sobre ti.",
   account: "Cuenta",
   guest: "Jugando como invitado",
   signupTitle: "Entra en la clasificación",
@@ -212,6 +210,7 @@ const es: MeStrings = {
 const pt: MeStrings = {
   title: "Seus jogos",
   settings: "Configurações",
+  admin: "Painel de administração",
   close: "Fechar",
   hello: (name) => `Oi, ${name}!`,
   streak: (d) => `Dia ${d} da sua sequência.`,
@@ -244,8 +243,6 @@ const pt: MeStrings = {
   sound: "Efeitos sonoros",
   music: "Música",
   language: "Idioma",
-  export: "Exportar meu progresso",
-  exportHint: "Um arquivo que fica com você. Não guardamos nada sobre você.",
   account: "Conta",
   guest: "Jogando como visitante",
   signupTitle: "Entre no ranking",
@@ -281,6 +278,7 @@ const pt: MeStrings = {
 const tr: MeStrings = {
   title: "Oyunların",
   settings: "Ayarlar",
+  admin: "Yönetim paneli",
   close: "Kapat",
   hello: (name) => `Merhaba ${name}!`,
   streak: (d) => `Serinin ${d}. günü.`,
@@ -313,8 +311,6 @@ const tr: MeStrings = {
   sound: "Ses efektleri",
   music: "Müzik",
   language: "Dil",
-  export: "İlerlememi dışa aktar",
-  exportHint: "Sende kalan bir dosya. Senin hakkında hiçbir şey saklamıyoruz.",
   account: "Hesap",
   guest: "Misafir olarak oynuyorsun",
   signupTitle: "Sıralamaya gir",
@@ -350,6 +346,7 @@ const tr: MeStrings = {
 const fr: MeStrings = {
   title: "Tes jeux",
   settings: "Réglages",
+  admin: "Panneau d’administration",
   close: "Fermer",
   hello: (name) => `Salut ${name} !`,
   streak: (d) => `Jour ${d} de ta série.`,
@@ -382,8 +379,6 @@ const fr: MeStrings = {
   sound: "Effets sonores",
   music: "Musique",
   language: "Langue",
-  export: "Exporter ma progression",
-  exportHint: "Un fichier que tu gardes. Nous ne gardons rien sur toi.",
   account: "Compte",
   guest: "Tu joues en invité",
   signupTitle: "Entre dans le classement",
@@ -419,6 +414,7 @@ const fr: MeStrings = {
 const de: MeStrings = {
   title: "Deine Spiele",
   settings: "Einstellungen",
+  admin: "Admin-Bereich",
   close: "Schließen",
   hello: (name) => `Hallo, ${name}!`,
   streak: (d) => `Tag ${d} deiner Serie.`,
@@ -451,8 +447,6 @@ const de: MeStrings = {
   sound: "Soundeffekte",
   music: "Musik",
   language: "Sprache",
-  export: "Fortschritt exportieren",
-  exportHint: "Eine Datei, die du behältst. Wir speichern nichts über dich.",
   account: "Konto",
   guest: "Du spielst als Gast",
   signupTitle: "Ab in die Bestenliste",
@@ -488,6 +482,7 @@ const de: MeStrings = {
 const pl: MeStrings = {
   title: "Twoje gry",
   settings: "Ustawienia",
+  admin: "Panel administracyjny",
   close: "Zamknij",
   hello: (name) => `Cześć, ${name}!`,
   streak: (d) => `Dzień ${d} twojej serii.`,
@@ -520,8 +515,6 @@ const pl: MeStrings = {
   sound: "Efekty dźwiękowe",
   music: "Muzyka",
   language: "Język",
-  export: "Eksportuj postępy",
-  exportHint: "Plik, który zostaje u ciebie. Nie przechowujemy nic o tobie.",
   account: "Konto",
   guest: "Grasz jako gość",
   signupTitle: "Wejdź do rankingu",
@@ -557,6 +550,7 @@ const pl: MeStrings = {
 const it: MeStrings = {
   title: "I tuoi giochi",
   settings: "Impostazioni",
+  admin: "Pannello di amministrazione",
   close: "Chiudi",
   hello: (name) => `Ciao, ${name}!`,
   streak: (d) => `Giorno ${d} della tua serie.`,
@@ -589,8 +583,6 @@ const it: MeStrings = {
   sound: "Effetti sonori",
   music: "Musica",
   language: "Lingua",
-  export: "Esporta i miei progressi",
-  exportHint: "Un file che tieni tu. Non conserviamo niente su di te.",
   account: "Account",
   guest: "Stai giocando come ospite",
   signupTitle: "Entra in classifica",
@@ -623,9 +615,78 @@ const it: MeStrings = {
   leaderboard: "Classifica",
 };
 
+const ko: MeStrings = {
+  title: "내 게임",
+  settings: "설정",
+  admin: "관리자 패널",
+  close: "닫기",
+  hello: (name) => `안녕하세요, ${name}님!`,
+  streak: (d) => `연속 기록 ${d}일째예요.`,
+  noStreak: "데일리를 하면 연속 기록이 시작돼요.",
+  dailiesLeft: (d) => `오늘 남은 데일리: ${d}개.`,
+  dailiesDone: "오늘의 데일리를 모두 끝냈어요. 잘했어요!",
+  toLevel: (xp, level) => `레벨 ${level}까지 ${xp} XP`,
+  jumpBack: "이어서 하기",
+  startHere: "시작하기 좋은 게임",
+  play: "하기",
+  best: (v) => `최고 ${v}`,
+  wins: (w) => `${w}승`,
+  yourBests: "내 최고 기록",
+  beatIt: "기록 깨기",
+  upNext: "다음 목표",
+  almostThere: "거의 다 왔어요",
+  allBadges: "모든 배지를 모았어요!",
+  thisWeek: "이번 주",
+  rankLine: (r) => `리더보드 ${r}위`,
+  toPass: (p, name) => `${name}님을 앞지르려면 ${p}점`,
+  topSpot: "1위예요. 자리를 지켜 보세요!",
+  getRanked: "게임을 하면 순위에 올라요.",
+  collection: "내 컬렉션",
+  triedOf: (t) => `/ ${t}개 게임을 해 봤어요`,
+  notTried: "아직 안 해 봤어요",
+  allGames: "모든 게임",
+  keepSafe: "진행 상황을 안전하게 지키세요",
+  keepSafeBody: "게스트로 플레이 중이에요. 사용자 이름을 정하면 어떤 기기에서도 진행 상황이 유지돼요.",
+  save: "저장",
+  sound: "효과음",
+  music: "음악",
+  language: "언어",
+  account: "계정",
+  guest: "게스트로 플레이 중",
+  signupTitle: "리더보드에 올라가기",
+  signupSub: "사용자 이름만 정하면 돼요. 이메일은 필요 없어요.",
+  perks: ["내 점수가 리더보드에 반영돼요", "연속 기록과 레벨을 지킬 수 있어요", "어떤 휴대폰이나 컴퓨터에서도 플레이할 수 있어요"],
+  notNow: "나중에",
+  welcomeBack: "다시 오신 걸 환영해요",
+  everyone: "전체",
+  games: "게임",
+  daily: "데일리",
+  countries: "국가",
+  allTime: "전체 기간",
+  resets: (d, h) => `${d}일 ${h}시간 후 초기화`,
+  ptsWeek: (v) => `이번 주 ${v}점`,
+  ptsTotal: (v) => `총 ${v}점`,
+  howPoints:
+    "점수는 GameLake 어디서든 얻는 XP예요: 승리, 데일리, 새 게임, 배지. 주간 순위는 매주 월요일에 초기화돼요.",
+  bestSpots: "내 최고 순위",
+  badges: "배지",
+  badgeCount: (g, a) => `${g} / ${a}`,
+  nextBadge: (name, desc) => `다음: ${name}. ${desc}`,
+  guestCard: "아직 순위에 없어요",
+  guestCardBody: "계정을 만들면 점수가 반영돼요.",
+  empty: "아직 아무도 없어요. 게임을 하고 1위를 차지해 보세요.",
+  players: (p) => `${p}명`,
+  game: "게임",
+  noDaily: "아직 오늘의 데일리를 끝낸 사람이 없어요.",
+  playToRank: "플레이하고 순위에 올라가기",
+  pts: "점",
+  leaderboard: "리더보드",
+};
+
 const ja: MeStrings = {
   title: "あなたのゲーム",
   settings: "設定",
+  admin: "管理パネル",
   close: "閉じる",
   hello: (name) => `こんにちは、${name}さん！`,
   streak: (d) => `連続${d}日目です。`,
@@ -658,8 +719,6 @@ const ja: MeStrings = {
   sound: "効果音",
   music: "音楽",
   language: "言語",
-  export: "記録を書き出す",
-  exportHint: "自分で保管できるファイルです。あなたの情報はこちらでは保存しません。",
   account: "アカウント",
   guest: "ゲストとして遊んでいます",
   signupTitle: "ランキングに参加しよう",
@@ -695,6 +754,7 @@ const ja: MeStrings = {
 const nl: MeStrings = {
   title: "Jouw spellen",
   settings: "Instellingen",
+  admin: "Beheerpaneel",
   close: "Sluiten",
   hello: (name) => `Hoi, ${name}!`,
   streak: (d) => `Dag ${d} van je reeks.`,
@@ -727,8 +787,6 @@ const nl: MeStrings = {
   sound: "Geluidseffecten",
   music: "Muziek",
   language: "Taal",
-  export: "Mijn voortgang exporteren",
-  exportHint: "Een bestand dat jij zelf bewaart. Wij slaan niets over je op.",
   account: "Account",
   guest: "Je speelt als gast",
   signupTitle: "Kom op de ranglijst",
@@ -764,6 +822,7 @@ const nl: MeStrings = {
 const sv: MeStrings = {
   title: "Dina spel",
   settings: "Inställningar",
+  admin: "Adminpanel",
   close: "Stäng",
   hello: (name) => `Hej, ${name}!`,
   streak: (d) => `Dag ${d} i din svit.`,
@@ -796,8 +855,6 @@ const sv: MeStrings = {
   sound: "Ljudeffekter",
   music: "Musik",
   language: "Språk",
-  export: "Exportera mina framsteg",
-  exportHint: "En fil som du behåller själv. Vi sparar ingenting om dig.",
   account: "Konto",
   guest: "Du spelar som gäst",
   signupTitle: "Kom med på topplistan",
@@ -830,4 +887,4 @@ const sv: MeStrings = {
   leaderboard: "Topplista",
 };
 
-export const meStrings: Record<Locale, MeStrings> = { en, es, pt, tr, fr, de, pl, it, nl, sv, ja };
+export const meStrings: Record<Locale, MeStrings> = { en, es, pt, tr, fr, de, pl, it, nl, sv, ja, ko };

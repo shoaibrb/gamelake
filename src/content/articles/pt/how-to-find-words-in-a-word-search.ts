@@ -80,7 +80,7 @@ const article: TranslatedArticle = {
             focus: ["8,1"],
             found: [["5,4", "9,0"]],
           },
-          alt: "Um caça-palavras de 12 por 12. Só há um X na grade inteira, marcado em verde-limão, e a palavra PEIXE está destacada passando por ele na diagonal, de cima à direita para baixo à esquerda.",
+          alt: "Um caça-palavras de 12 por 12. Só há um X na grade inteira, marcado em dourado, e a palavra PEIXE está destacada passando por ele na diagonal, de cima à direita para baixo à esquerda.",
           caption:
             "Procurando PEIXE? Só há um X nesta grade, então PEIXE tem que passar por ele. Ela corre na diagonal, de trás para frente.",
         },

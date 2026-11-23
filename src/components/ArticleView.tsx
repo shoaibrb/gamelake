@@ -1,9 +1,9 @@
-import Link from "next/link";
-import type { ReactNode } from "react";
+import { IntentLink as Link } from "@/components/IntentLink";
+import { Fragment, type ReactNode } from "react";
 import { gameOf } from "@/content/articles";
 import { creditsFor, type Person } from "@/content/authors";
 import type { Block } from "@/content/articles/types";
-import { coverUrl, coverAlt } from "@/lib/games";
+import { coverUrl, coverAlt } from "@/lib/gameCovers";
 import { guideStrings } from "@/lib/guideStrings";
 import {
   articleSwitcher,
@@ -16,13 +16,17 @@ import { hreflang, localePath, type Locale } from "@/lib/i18n";
 import { siteUrl } from "@/lib/seo";
 import { Diagram } from "./diagrams/Diagram";
 import { GameArt } from "./GameArt";
+import { GuideAd, GuideRail } from "./GuideAd";
 import { gameHref } from "./GameCard";
 import { variantForGuide, variantHref } from "@/lib/variants";
 import { PageTracker } from "./PageTracker";
 import { SiteShell } from "./SiteShell";
 import g from "./guides.module.css";
 
-/** Heading anchor: "Cómo jugar: fichas" -> "como-jugar-fichas" (accents dropped, ASCII only). */
+/**
+ * Heading anchor: "Cómo jugar: fichas" -> "como-jugar-fichas" (accents dropped). Kana, kanji and Hangul stay ("체스-규칙"):
+ * they used to be dropped too, which left Japanese and Korean headings with an empty id and the contents links dead.
+ */
 export function slugify(text: string) {
   return text
     .toLowerCase()
@@ -30,7 +34,8 @@ export function slugify(text: string) {
     .replace(/[\u0300-\u036f]/g, "")
     .replace(/ı/g, "i")
     .replace(/ß/g, "ss")
-    .replace(/[^a-z0-9]+/g, "-")
+    .normalize("NFC")
+    .replace(/[^a-z0-9\u3040-\u30ff\u3400-\u9fff\uac00-\ud7a3]+/g, "-")
     .replace(/^-|-$/g, "");
 }
 
@@ -347,62 +352,75 @@ export function ArticleView({ article }: { article: LocalizedArticle }) {
             </p>
           </div>
 
-          <nav className={g.toc} aria-label={t.inThisGuide}>
-            <p className={g.tocTitle}>{t.inThisGuide}</p>
-            <ul>
-              {article.sections.map((sec) => (
-                <li key={sec.heading}>
-                  <a href={`#${slugify(sec.heading)}`}>{sec.heading}</a>
+          <div className={g.body}>
+            <GuideRail locale={locale} label={t.advertisement} />
+            <nav className={g.toc} aria-label={t.inThisGuide}>
+              <p className={g.tocTitle}>{t.inThisGuide}</p>
+              <ul>
+                {article.sections.map((sec) => (
+                  <li key={sec.heading}>
+                    <a href={`#${slugify(sec.heading)}`}>{sec.heading}</a>
+                  </li>
+                ))}
+                <li>
+                  <a href="#faq">{t.faq}</a>
                 </li>
-              ))}
-              <li>
-                <a href="#faq">{t.faq}</a>
-              </li>
-            </ul>
-          </nav>
+              </ul>
+            </nav>
 
-          {article.sections.map((sec) => (
-            <section
-              key={sec.heading}
-              className={g.section}
-              aria-labelledby={slugify(sec.heading)}
-            >
-              <h2 id={slugify(sec.heading)}>{sec.heading}</h2>
-              {sec.blocks.map((b, i) => (
-                <BlockView key={i} b={b} locale={locale} />
-              ))}
-            </section>
-          ))}
+            {article.sections.map((sec, n) => (
+              <Fragment key={sec.heading}>
+                <section
+                  className={g.section}
+                  aria-labelledby={slugify(sec.heading)}
+                >
+                  <h2 id={slugify(sec.heading)}>{sec.heading}</h2>
+                  {sec.blocks.map((b, i) => (
+                    <BlockView key={i} b={b} locale={locale} />
+                  ))}
+                </section>
+                {/* ads keep at least one section between them and the Play card (approved canvas, 20 Nov 2026) */}
+                {n === 1 && article.sections.length >= 3 && (
+                  <GuideAd slot="g1" locale={locale} label={t.advertisement} />
+                )}
+                {n === 4 && article.sections.length >= 6 && (
+                  <GuideAd slot="g2" locale={locale} label={t.advertisement} />
+                )}
+              </Fragment>
+            ))}
 
-          <aside className={g.playCard} aria-label={t.playAria(gameName)}>
-            <span className={g.playArt}>
-              <GameArt
-                art={game.art}
-                alt={coverAlt(locale, game.name[locale])}
-              />
-            </span>
-            <span className={g.playText}>
-              <strong>{t.tryItNow}</strong>
-              <span>
-                {game.blurb[locale]} {t.freeInBrowser}
+            <aside className={g.playCard} aria-label={t.playAria(gameName)}>
+              <span className={g.playArt}>
+                <GameArt
+                  art={game.art}
+                  alt={coverAlt(locale, game.name[locale])}
+                />
               </span>
-              <PlayButton article={article} />
-            </span>
-          </aside>
+              <span className={g.playText}>
+                <strong>{t.tryItNow}</strong>
+                <span>
+                  {game.blurb[locale]} {t.freeInBrowser}
+                </span>
+                <PlayButton article={article} />
+              </span>
+            </aside>
 
-          <section className={g.section} aria-labelledby="faq">
-            <h2 id="faq">{t.faq}</h2>
-            <div className={g.faq}>
-              {article.faq.map(([q, a]) => (
-                <div key={q} className={g.faqItem}>
-                  <h3>{q}</h3>
-                  <p>
-                    <Inline text={a} />
-                  </p>
-                </div>
-              ))}
-            </div>
-          </section>
+            <section className={g.section} aria-labelledby="faq">
+              <h2 id="faq">{t.faq}</h2>
+              <div className={g.faq}>
+                {article.faq.map(([q, a]) => (
+                  <div key={q} className={g.faqItem}>
+                    <h3>{q}</h3>
+                    <p>
+                      <Inline text={a} />
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            <GuideAd slot="g3" locale={locale} label={t.advertisement} />
+          </div>
 
           {related.length > 0 && (
             <section className={g.section} aria-labelledby="related">

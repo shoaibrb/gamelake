@@ -3,16 +3,16 @@ import { geo } from "./engine";
 import s from "./dotsandboxes.module.css";
 
 /**
- * The lake grid: glowing pebble dots on dark water, faint guides where lines can go, lines that snap in
- * the colour of whoever drew them, and claimed boxes filled with that player's colour and their little
- * badge (so colours never have to be told apart by colour alone).
+ * The notebook page: ink dots on graph paper, faint guides where lines can go, lines in the colour of whoever drew them
+ * (blue ink, red pencil, green, violet), and claimed boxes hatched in that colour with their owner's mark drawn in
+ * (so colours never have to be told apart by colour alone).
  */
 
-/** Colours by character: you, Hops, Pip, Shelly. */
-export const COLORS = ["#FF5E7E", "#B6EE2E", "#FFC93C", "#3FB2F5"];
-const DARK = ["#A81E44", "#3F7A0C", "#A9710A", "#0F5F8C"];
-const LIGHT = ["#FFD0DA", "#F0FFC4", "#FFF3C8", "#CDEEFF"];
-const SYM = ["#FFFFFF", "#14303A", "#14303A", "#FFFFFF"];
+/** Colours by character: you (blue ink), Hops (red pencil), Pip (green), Shelly (violet). */
+export const COLORS = ["#2c4fb8", "#c8382e", "#2f8a4a", "#7a3fa8"];
+const DARK = ["#1b3381", "#8e231c", "#1d5e31", "#542a76"];
+const LIGHT = ["#c9d6ff", "#ffd2cc", "#cdeed7", "#e6d2f6"];
+const SYM = ["#FFFFFF", "#FFFFFF", "#FFFFFF", "#FFFFFF"];
 
 const STAR = (() => {
   const pts: string[] = [];
@@ -57,7 +57,7 @@ export const Face = memo(function Face({ char }: { char: number }) {
           <stop offset="1" stopColor={DARK[c]} />
         </radialGradient>
       </defs>
-      <ellipse cx={1.5} cy={15.5} rx={14} ry={4.6} fill="#011016" opacity={0.42} />
+      <ellipse cx={1.5} cy={15.5} rx={14} ry={4.6} fill="#1b1208" opacity={0.35} />
       <circle r={16.5} fill={`url(#${id})`} />
       <g opacity={0.92}>
         <Glyph char={c} />
@@ -110,17 +110,13 @@ export const Board = memo(function Board({
   return (
     <svg className={s.svg} viewBox={`-0.5 -0.5 ${n + 1} ${n + 1}`} aria-hidden="true">
       <defs>
-        <radialGradient id="gl-db-pebble" cx="0.38" cy="0.32" r="0.75">
-          <stop offset="0" stopColor="#FFFFFF" />
-          <stop offset="0.45" stopColor="#D8F7EE" />
-          <stop offset="1" stopColor="#7FC9C0" />
-        </radialGradient>
-        <radialGradient id="gl-db-glow" cx="0.5" cy="0.5" r="0.5">
-          <stop offset="0" stopColor="#C8F53B" stopOpacity="0.55" />
-          <stop offset="1" stopColor="#C8F53B" stopOpacity="0" />
-        </radialGradient>
+        {[0, 1, 2, 3].map((c) => (
+          <pattern key={c} id={`gl-db-h${c}`} width={0.09} height={0.09} patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <line x1={0} y1={0} x2={0} y2={0.09} stroke={COLORS[c]} strokeWidth={0.022} opacity={0.5} />
+          </pattern>
+        ))}
       </defs>
-      {/* claimed boxes */}
+      {/* claimed boxes: hatched in the owner's colour, their mark drawn in the middle */}
       {boxes.map((o, b) => {
         if (o < 0) return null;
         const c = charOf(o);
@@ -128,10 +124,9 @@ export const Board = memo(function Board({
         const y = Math.floor(b / n);
         return (
           <g key={`b${b}`} className={s.box} style={{ transformOrigin: `${x + 0.5}px ${y + 0.5}px` }}>
-            <rect x={x + 0.07} y={y + 0.07} width={0.86} height={0.86} rx={0.12} fill={COLORS[c % 4]} opacity={0.42} />
-            <rect x={x + 0.07} y={y + 0.07} width={0.86} height={0.86} rx={0.12} fill="none" stroke={COLORS[c % 4]} strokeWidth={0.03} opacity={0.6} />
+            <rect x={x + 0.06} y={y + 0.06} width={0.88} height={0.88} fill={COLORS[c % 4]} opacity={0.1} />
+            <rect x={x + 0.06} y={y + 0.06} width={0.88} height={0.88} fill={`url(#gl-db-h${c % 4})`} />
             <g transform={`translate(${x + 0.5} ${y + 0.5}) scale(${n === 3 ? 0.0105 : 0.0125})`}>
-              <circle r={16.5} fill={DARK[c % 4]} opacity={0.85} />
               <circle r={14.5} fill={COLORS[c % 4]} />
               <Glyph char={c} />
             </g>
@@ -164,11 +159,7 @@ export const Board = memo(function Board({
         ) : null,
       )}
       {dots.map(([x, y]) => (
-        <g key={`d${x}-${y}`}>
-          <circle cx={x} cy={y} r={dot * 2.4} fill="url(#gl-db-glow)" />
-          <circle cx={x} cy={y + dot * 0.25} r={dot} fill="#03161D" opacity={0.5} />
-          <circle cx={x} cy={y} r={dot} fill="url(#gl-db-pebble)" />
-        </g>
+        <circle key={`d${x}-${y}`} cx={x} cy={y} r={dot * 0.85} fill="#1f2a44" />
       ))}
     </svg>
   );

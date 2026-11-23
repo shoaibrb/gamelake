@@ -1,5 +1,7 @@
 "use client";
 
+import { a11yStrings } from "@/games/shared/a11yStrings";
+import { gameName } from "@/lib/gameNames";
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import type { Locale } from "@/lib/i18n";
 import { GameShell, Stat, StarIcon, type EndCard } from "../shared/GameShell";
@@ -13,11 +15,10 @@ import sh from "../shared/shell.module.css";
 import s from "./snake.module.css";
 import { snakeTeach } from "./strings";
 import { coach, type Coach } from "./teach";
-import { sceneCanvas } from "../shared/scenes";
 
 type Mode = "easy" | "medium" | "hard";
 type P = { x: number; y: number };
-type Food = P & { kind: "apple" | "berry" | "lotus"; born: number };
+type Food = P & { kind: "apple" | "berry" | "pear"; born: number };
 
 const N = 15; // cells per side
 const STEP: Record<Mode, number> = { easy: 150, medium: 115, hard: 85 };
@@ -70,7 +71,7 @@ export function Snake({ locale }: { locale: Locale }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const particles = useRef<ParticlesHandle>(null);
-  // the water field, painted once per size
+  // the lawn, painted once per size
   const bg = useRef<HTMLCanvasElement | null>(null);
   // game state lives in refs so the RAF loop never waits on React
   const g = useRef({
@@ -315,20 +316,20 @@ export function Snake({ locale }: { locale: Locale }) {
       const now = performance.now();
       st.combo = now - st.lastEat < 3500 ? Math.min(5, st.combo + 1) : 1;
       st.lastEat = now;
-      const base = f.kind === "lotus" ? 50 : 10;
+      const base = f.kind === "pear" ? 50 : 10;
       const gained = base * MULT[st.mode] * st.combo;
       st.score += gained;
-      st.grow += f.kind === "lotus" ? 3 : 1;
+      st.grow += f.kind === "pear" ? 3 : 1;
       st.food.splice(fi, 1);
-      if (f.kind !== "lotus") st.food.push({ ...free(st.snake, st.food), kind: Math.random() < 0.5 ? "apple" : "berry", born: now });
-      if (f.kind !== "lotus" && Math.random() < 0.12 && !st.food.some((q) => q.kind === "lotus")) st.food.push({ ...free(st.snake, st.food), kind: "lotus", born: now });
+      if (f.kind !== "pear") st.food.push({ ...free(st.snake, st.food), kind: Math.random() < 0.5 ? "apple" : "berry", born: now });
+      if (f.kind !== "pear" && Math.random() < 0.12 && !st.food.some((q) => q.kind === "pear")) st.food.push({ ...free(st.snake, st.food), kind: "pear", born: now });
       setScore(st.score);
       setLen(st.snake.length + st.grow);
       const pt = toStage({ x: nx, y: ny });
-      fx()?.splash(pt.x, pt.y, f.kind === "lotus" ? 1.4 : 0.6);
-      if (f.kind === "lotus") {
+      fx()?.splash(pt.x, pt.y, f.kind === "pear" ? 1.4 : 0.6);
+      if (f.kind === "pear") {
         sfx.cascade(16);
-        fx()?.ripple(pt.x, pt.y, 90, "#FFC93C");
+        fx()?.ripple(pt.x, pt.y, 90, "#dcc58c");
         say("happy", `+${gained}!`);
       } else {
         sfx.pop(Math.min(8, st.combo + 2));
@@ -336,8 +337,8 @@ export function Snake({ locale }: { locale: Locale }) {
       }
       haptic(10);
     }
-    // golden lotus fades after 7 s
-    st.food = st.food.filter((f) => f.kind !== "lotus" || performance.now() - f.born < 7000);
+    // the golden pear fades after 7 s
+    st.food = st.food.filter((f) => f.kind !== "pear" || performance.now() - f.born < 7000);
   };
 
   // Render loop
@@ -383,28 +384,16 @@ export function Snake({ locale }: { locale: Locale }) {
       const stepMs = stepFor(st);
       const k = st.status === "playing" ? Math.min(1, st.acc / stepMs) : 1;
 
-      // water playfield
-      if (!bg.current || bg.current.width !== cv.width)
-        bg.current = sceneCanvas("snake-field", W, W, dpr, { marks: false });
+      // the lawn: a soft sage check, painted once per size
+      if (!bg.current || bg.current.width !== cv.width) bg.current = paintLawn(W, dpr);
       ctx.drawImage(bg.current, 0, 0, W, W);
-      // faint grid of ripples
-      ctx.strokeStyle = "rgba(255,255,255,0.06)";
-      ctx.lineWidth = 1;
-      for (let i = 1; i < N; i++) {
-        ctx.beginPath();
-        ctx.moveTo(i * cp, 0);
-        ctx.lineTo(i * cp, W);
-        ctx.moveTo(0, i * cp);
-        ctx.lineTo(W, i * cp);
-        ctx.stroke();
-      }
       if (st.mode === "hard") {
-        ctx.strokeStyle = "rgba(255, 107, 44, 0.85)";
-        ctx.lineWidth = 4;
-        ctx.strokeRect(2, 2, W - 4, W - 4);
+        // Hard: a low clipped hedge all round (the edges are walls)
+        ctx.strokeStyle = "rgba(94, 129, 89, 0.9)";
+        ctx.lineWidth = Math.max(3, cp * 0.16);
+        ctx.strokeRect(cp * 0.08, cp * 0.08, W - cp * 0.16, W - cp * 0.16);
       }
 
-      // food on little lily pads
       for (const f of st.food) drawFood(ctx, f, cp, now);
 
       // snake: interpolated centre points
@@ -517,7 +506,8 @@ export function Snake({ locale }: { locale: Locale }) {
   return (
     <GameShell
       locale={locale}
-      scene="tictactoe"
+      room={{ id: "snake", title: gameName("snake", locale), board: true }}
+      scene="snake"
       modes={modes}
       mode={mode}
       onMode={(m) => reset(m as Mode)}
@@ -554,16 +544,17 @@ export function Snake({ locale }: { locale: Locale }) {
       lesson={teachOn ? lesson : null}
       teach={{ onClick: toggleTeach, on: teachOn }}
       below={
-        <div className={`${s.pad}`} role="group" aria-label="Controls">
-          <button type="button" className={`${sh.btn} ${s.up}`} aria-label="Up" onPointerDown={() => turn("up")}>
-            ▲
+        <div className={s.pad} role="group" aria-label={a11yStrings[locale].controls}>
+          <button type="button" className={`${sh.btn} ${s.up}`} aria-label={a11yStrings[locale].up} onPointerDown={() => turn("up")}>
+            <Arrow d="M12 19V5M5 12l7-7 7 7" />
           </button>
-          <button type="button" className={`${sh.btn} ${s.left}`} aria-label="Left" onPointerDown={() => turn("left")}>
-            ◀
+          <button type="button" className={`${sh.btn} ${s.left}`} aria-label={a11yStrings[locale].left} onPointerDown={() => turn("left")}>
+            <Arrow d="M19 12H5M12 5l-7 7 7 7" />
           </button>
           <button
             type="button"
             className={`${sh.btn} ${s.mid}`}
+            aria-label={status === "playing" ? a11yStrings[locale].pause : a11yStrings[locale].play}
             onClick={() => {
               const st = g.current;
               if (st.status === "playing") {
@@ -574,11 +565,11 @@ export function Snake({ locale }: { locale: Locale }) {
           >
             {status === "playing" ? "❚❚" : "▶"}
           </button>
-          <button type="button" className={`${sh.btn} ${s.right}`} aria-label="Right" onPointerDown={() => turn("right")}>
-            ▶
+          <button type="button" className={`${sh.btn} ${s.right}`} aria-label={a11yStrings[locale].right} onPointerDown={() => turn("right")}>
+            <Arrow d="M5 12h14M12 5l7 7-7 7" />
           </button>
-          <button type="button" className={`${sh.btn} ${s.down}`} aria-label="Down" onPointerDown={() => turn("down")}>
-            ▼
+          <button type="button" className={`${sh.btn} ${s.down}`} aria-label={a11yStrings[locale].down} onPointerDown={() => turn("down")}>
+            <Arrow d="M12 5v14M5 12l7 7 7-7" />
           </button>
         </div>
       }
@@ -591,7 +582,7 @@ export function Snake({ locale }: { locale: Locale }) {
         onPointerCancel={() => (swipe.current = null)}
       >
         <div className={s.plain}>
-          <canvas ref={canvas} className={s.canvas} tabIndex={0} aria-label="Snake" onKeyDown={onKeyCanvas} />
+          <canvas ref={canvas} className={s.canvas} tabIndex={0} aria-label={gameName("snake", locale)} onKeyDown={onKeyCanvas} />
         </div>
         {(status === "ready" || status === "paused") && (
           <button type="button" className={s.startHint} onClick={start}>
@@ -604,95 +595,120 @@ export function Snake({ locale }: { locale: Locale }) {
   );
 }
 
-/* ---------------- drawing ---------------- */
+/* ---------------- drawing: "Sage Garden" (Shoaib picked it, 22 Nov 2026: soft, low-contrast colours) ---------------- */
+
+const SAGE = {
+  cell1: "#d5dfc8",
+  cell2: "#cdd8bf",
+  snake: "#7fa37a",
+  snakeDk: "#5e8159",
+  snakeLt: "rgba(233, 239, 217, 0.7)",
+  dead: "#a3ad98",
+  deadDk: "#7f8a74",
+  eye: "#f4f1e6",
+  pupil: "#3a4636",
+  apple: "#d99a84",
+  berry: "#8796b4",
+  pear: "#dcc58c",
+  stem: "#7a6a50",
+  leaf: "#8fae7e",
+  shadow: "rgba(58, 74, 50, 0.18)",
+  tip: "#f4f1e6",
+  ring: "#b99a5a",
+  bad: "#c27a62",
+};
+
+function Arrow({ d }: { d: string }) {
+  return (
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={d} />
+    </svg>
+  );
+}
+
+/** The lawn: a barely-there check, so the board is calm to look at for a long run. */
+function paintLawn(W: number, dpr: number) {
+  const c = document.createElement("canvas");
+  c.width = Math.round(W * dpr);
+  c.height = Math.round(W * dpr);
+  const ctx = c.getContext("2d")!;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const cp = W / N;
+  ctx.fillStyle = SAGE.cell1;
+  ctx.fillRect(0, 0, W, W);
+  ctx.fillStyle = SAGE.cell2;
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if ((x + y) % 2) ctx.fillRect(x * cp, y * cp, cp + 0.5, cp + 0.5);
+  return c;
+}
 
 function drawFood(ctx: CanvasRenderingContext2D, f: Food, cp: number, now: number) {
   const cx = (f.x + 0.5) * cp;
   const cy = (f.y + 0.5) * cp;
-  const bob = Math.sin(now / 400 + f.x) * cp * 0.03;
-  // lily pad
+  const s = cp;
   ctx.save();
-  ctx.translate(cx, cy + cp * 0.12);
-  ctx.fillStyle = "rgba(4, 40, 50, 0.25)";
+  ctx.translate(cx, cy);
+  // soft shadow on the grass
+  ctx.fillStyle = SAGE.shadow;
   ctx.beginPath();
-  ctx.ellipse(cp * 0.04, cp * 0.06, cp * 0.46, cp * 0.36, 0, 0, Math.PI * 2);
+  ctx.ellipse(0, s * 0.32, s * 0.28, s * 0.07, 0, 0, Math.PI * 2);
   ctx.fill();
-  const pad = ctx.createRadialGradient(-cp * 0.1, -cp * 0.1, 1, 0, 0, cp * 0.48);
-  pad.addColorStop(0, "#9be36b");
-  pad.addColorStop(1, "#3f8c1e");
-  ctx.fillStyle = pad;
-  ctx.beginPath();
-  ctx.moveTo(0, 0);
-  ctx.arc(0, 0, cp * 0.46, 0.35, Math.PI * 2 - 0.05);
-  ctx.closePath();
-  ctx.fill();
-  ctx.restore();
-
-  ctx.save();
-  ctx.translate(cx, cy + bob);
   if (f.kind === "apple") {
-    const r = cp * 0.38;
-    const grd = ctx.createRadialGradient(-r * 0.35, -r * 0.4, 1, 0, 0, r * 1.1);
-    grd.addColorStop(0, "#ff9a9a");
-    grd.addColorStop(0.45, "#e5262f");
-    grd.addColorStop(1, "#8f0c16");
-    ctx.fillStyle = grd;
+    ctx.fillStyle = SAGE.apple;
     ctx.beginPath();
-    ctx.arc(-r * 0.32, 0, r * 0.82, 0, Math.PI * 2);
-    ctx.arc(r * 0.32, 0, r * 0.82, 0, Math.PI * 2);
+    ctx.arc(0, s * 0.04, s * 0.29, 0, Math.PI * 2);
     ctx.fill();
-    ctx.strokeStyle = "#5a3a12";
-    ctx.lineWidth = cp * 0.06;
+    ctx.fillStyle = "rgba(255,255,255,0.28)";
     ctx.beginPath();
-    ctx.moveTo(0, -r * 0.6);
-    ctx.lineTo(r * 0.12, -r * 1.05);
+    ctx.ellipse(-s * 0.1, -s * 0.06, s * 0.07, s * 0.1, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = SAGE.stem;
+    ctx.lineWidth = s * 0.05;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(0, -s * 0.22);
+    ctx.quadraticCurveTo(s * 0.03, -s * 0.32, s * 0.1, -s * 0.36);
     ctx.stroke();
-    ctx.fillStyle = "#5fb32a";
+    ctx.fillStyle = SAGE.leaf;
     ctx.beginPath();
-    ctx.ellipse(r * 0.42, -r * 0.95, r * 0.36, r * 0.16, -0.5, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = "rgba(255,255,255,0.7)";
-    ctx.beginPath();
-    ctx.ellipse(-r * 0.5, -r * 0.35, r * 0.18, r * 0.1, -0.6, 0, Math.PI * 2);
+    ctx.ellipse(s * 0.16, -s * 0.3, s * 0.11, s * 0.05, -0.4, 0, Math.PI * 2);
     ctx.fill();
   } else if (f.kind === "berry") {
-    const r = cp * 0.16;
-    const spots = [
-      [0, -r * 1.1],
-      [-r * 1.05, -r * 0.2],
-      [r * 1.05, -r * 0.2],
-      [-r * 0.5, r * 0.8],
-      [r * 0.5, r * 0.8],
-      [0, 0],
-    ];
-    for (const [bx, by] of spots) {
-      const grd = ctx.createRadialGradient(bx - r * 0.35, by - r * 0.35, 1, bx, by, r * 1.1);
-      grd.addColorStop(0, "#ffe2a6");
-      grd.addColorStop(0.5, "#ff9a1f");
-      grd.addColorStop(1, "#c2560a");
-      ctx.fillStyle = grd;
+    for (const [dx, dy] of [[-0.12, 0.07], [0.12, 0.07], [0, -0.12]]) {
+      ctx.fillStyle = SAGE.berry;
       ctx.beginPath();
-      ctx.arc(bx, by, r, 0, Math.PI * 2);
+      ctx.arc(dx * s, dy * s, s * 0.155, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "rgba(255,255,255,0.35)";
+      ctx.beginPath();
+      ctx.arc(dx * s - s * 0.04, dy * s - s * 0.04, s * 0.035, 0, Math.PI * 2);
       ctx.fill();
     }
   } else {
-    // golden lotus: pulses, worth extra
-    const pulse = 1 + Math.sin(now / 160) * 0.08;
-    ctx.scale(pulse, pulse);
-    ctx.shadowColor = "rgba(255, 210, 90, 0.9)";
-    ctx.shadowBlur = cp * 0.5;
-    for (let i = 0; i < 6; i++) {
-      ctx.rotate(Math.PI / 3);
-      ctx.fillStyle = i % 2 ? "#ffd75e" : "#ffb52e";
-      ctx.beginPath();
-      ctx.ellipse(0, -cp * 0.2, cp * 0.11, cp * 0.24, 0, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    ctx.shadowBlur = 0;
-    ctx.fillStyle = "#fff2b8";
+    // the golden pear: a soft halo that breathes, worth extra and gone after 7 s
+    const k = 0.5 + 0.5 * Math.sin(now / 420);
+    ctx.fillStyle = `rgba(220, 197, 140, ${0.14 + 0.1 * k})`;
     ctx.beginPath();
-    ctx.arc(0, 0, cp * 0.1, 0, Math.PI * 2);
+    ctx.arc(0, 0, s * (0.48 + 0.04 * k), 0, Math.PI * 2);
     ctx.fill();
+    ctx.fillStyle = SAGE.pear;
+    ctx.beginPath();
+    ctx.moveTo(0, -s * 0.3);
+    ctx.bezierCurveTo(-s * 0.12, -s * 0.28, -s * 0.1, -s * 0.06, -s * 0.22, s * 0.06);
+    ctx.bezierCurveTo(-s * 0.36, s * 0.22, -s * 0.2, s * 0.36, 0, s * 0.34);
+    ctx.bezierCurveTo(s * 0.2, s * 0.36, s * 0.36, s * 0.22, s * 0.22, s * 0.06);
+    ctx.bezierCurveTo(s * 0.1, -s * 0.06, s * 0.12, -s * 0.28, 0, -s * 0.3);
+    ctx.fill();
+    ctx.fillStyle = "rgba(255,255,255,0.3)";
+    ctx.beginPath();
+    ctx.ellipse(-s * 0.09, s * 0.1, s * 0.05, s * 0.1, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = SAGE.stem;
+    ctx.lineWidth = s * 0.05;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(0, -s * 0.3);
+    ctx.lineTo(s * 0.02, -s * 0.4);
+    ctx.stroke();
   }
   ctx.restore();
 }
@@ -710,116 +726,96 @@ function drawSnake(ctx: CanvasRenderingContext2D, pts: { x: number; y: number }[
   };
   ctx.lineCap = "round";
   ctx.lineJoin = "round";
-  // shadow on the water
+  // soft shadow on the grass
   ctx.save();
-  ctx.translate(cp * 0.08, cp * 0.14);
-  ctx.strokeStyle = "rgba(4, 40, 50, 0.3)";
-  ctx.lineWidth = cp * 0.86;
+  ctx.translate(0, cp * 0.1);
+  ctx.strokeStyle = SAGE.shadow;
+  ctx.lineWidth = cp * 0.7;
   path();
   ctx.stroke();
   ctx.restore();
-  // body
-  ctx.strokeStyle = dead ? "#7fae5a" : "#6fd23a";
-  ctx.lineWidth = cp * 0.86;
+  ctx.strokeStyle = dead ? SAGE.deadDk : SAGE.snakeDk;
+  ctx.lineWidth = cp * 0.72;
   path();
   ctx.stroke();
-  // teal stripes
-  ctx.strokeStyle = dead ? "#5c9c95" : "#1fc4b6";
-  ctx.lineWidth = cp * 0.86;
-  ctx.setLineDash([cp * 0.32, cp * 0.48]);
-  ctx.lineCap = "butt";
+  ctx.strokeStyle = dead ? SAGE.dead : SAGE.snake;
+  ctx.lineWidth = cp * 0.6;
+  path();
+  ctx.stroke();
+  // a quiet dashed stripe down the back
+  ctx.strokeStyle = SAGE.snakeLt;
+  ctx.lineWidth = cp * 0.16;
+  ctx.setLineDash([cp * 0.16, cp * 0.34]);
   path();
   ctx.stroke();
   ctx.setLineDash([]);
-  ctx.lineCap = "round";
-  // glossy highlight
-  ctx.strokeStyle = "rgba(240, 255, 200, 0.45)";
-  ctx.lineWidth = cp * 0.16;
-  ctx.save();
-  ctx.translate(-cp * 0.12, -cp * 0.14);
-  path();
-  ctx.stroke();
-  ctx.restore();
 
   // head
   const h = pts[0];
-  const r = cp * 0.5;
+  const r = cp * 0.46;
   ctx.save();
   ctx.translate(h.x, h.y);
   ctx.rotate(Math.atan2(dir.y, dir.x));
-  const grd = ctx.createRadialGradient(-r * 0.2, -r * 0.3, 1, 0, 0, r * 1.2);
-  grd.addColorStop(0, "#d6ff8a");
-  grd.addColorStop(0.6, "#6fd23a");
-  grd.addColorStop(1, "#3a8a14");
-  ctx.fillStyle = grd;
+  ctx.fillStyle = dead ? SAGE.dead : SAGE.snake;
+  ctx.strokeStyle = dead ? SAGE.deadDk : SAGE.snakeDk;
+  ctx.lineWidth = cp * 0.06;
   ctx.beginPath();
-  ctx.ellipse(r * 0.1, 0, r * 0.95, r * 0.85, 0, 0, Math.PI * 2);
+  ctx.ellipse(cp * 0.06, 0, r, r * 0.87, 0, 0, Math.PI * 2);
   ctx.fill();
-  // tongue flick
+  ctx.stroke();
   if (!dead && Math.floor(now / 700) % 4 === 0) {
-    ctx.strokeStyle = "#e5263f";
-    ctx.lineWidth = cp * 0.06;
+    ctx.strokeStyle = SAGE.bad;
+    ctx.lineWidth = cp * 0.05;
     ctx.beginPath();
-    ctx.moveTo(r * 0.95, 0);
-    ctx.lineTo(r * 1.35, 0);
-    ctx.lineTo(r * 1.5, -r * 0.12);
-    ctx.moveTo(r * 1.35, 0);
-    ctx.lineTo(r * 1.5, r * 0.12);
+    ctx.moveTo(r * 1.05, 0);
+    ctx.lineTo(r * 1.4, 0);
+    ctx.lineTo(r * 1.52, -r * 0.12);
+    ctx.moveTo(r * 1.4, 0);
+    ctx.lineTo(r * 1.52, r * 0.12);
     ctx.stroke();
   }
-  // big cute eyes
   for (const side of [-1, 1]) {
-    ctx.fillStyle = "#ffffff";
+    const ex = cp * 0.22;
+    const ey = side * cp * 0.17;
+    ctx.fillStyle = SAGE.eye;
     ctx.beginPath();
-    ctx.arc(r * 0.35, side * r * 0.42, r * 0.32, 0, Math.PI * 2);
+    ctx.arc(ex, ey, cp * 0.11, 0, Math.PI * 2);
     ctx.fill();
-    ctx.fillStyle = "#06151e";
     if (dead) {
-      ctx.lineWidth = cp * 0.06;
-      ctx.strokeStyle = "#06151e";
+      ctx.strokeStyle = SAGE.pupil;
+      ctx.lineWidth = cp * 0.04;
       ctx.beginPath();
-      ctx.moveTo(r * 0.2, side * r * 0.42 - r * 0.15);
-      ctx.lineTo(r * 0.5, side * r * 0.42 + r * 0.15);
-      ctx.moveTo(r * 0.5, side * r * 0.42 - r * 0.15);
-      ctx.lineTo(r * 0.2, side * r * 0.42 + r * 0.15);
+      ctx.moveTo(ex - cp * 0.06, ey - cp * 0.06);
+      ctx.lineTo(ex + cp * 0.06, ey + cp * 0.06);
+      ctx.moveTo(ex + cp * 0.06, ey - cp * 0.06);
+      ctx.lineTo(ex - cp * 0.06, ey + cp * 0.06);
       ctx.stroke();
     } else {
+      ctx.fillStyle = SAGE.pupil;
       ctx.beginPath();
-      ctx.arc(r * 0.45, side * r * 0.42, r * 0.18, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = "#ffffff";
-      ctx.beginPath();
-      ctx.arc(r * 0.52, side * r * 0.42 - r * 0.07, r * 0.07, 0, Math.PI * 2);
+      ctx.arc(ex + cp * 0.04, ey, cp * 0.06, 0, Math.PI * 2);
       ctx.fill();
     }
-  }
-  // blush
-  ctx.fillStyle = "rgba(255, 122, 168, 0.55)";
-  for (const side of [-1, 1]) {
-    ctx.beginPath();
-    ctx.ellipse(-r * 0.15, side * r * 0.62, r * 0.18, r * 0.11, 0, 0, Math.PI * 2);
-    ctx.fill();
   }
   ctx.restore();
 }
 
 /** "Teach me": dots along Hops' safe way, a ring on the food, an arrow for the next step (and a cross on the trap). */
 function drawTip(ctx: CanvasRenderingContext2D, tip: Coach, head: P, cp: number, now: number) {
-  const lime = "#c8f53b";
   const pulse = 0.75 + 0.25 * Math.sin(now / 180);
   ctx.save();
   // the planned way: small dots, fading out
   tip.path.forEach((p, i) => {
     if (i === 0) return;
     ctx.globalAlpha = Math.max(0.25, 0.9 - i * 0.1);
-    ctx.fillStyle = "#ffffff";
+    ctx.fillStyle = SAGE.tip;
     ctx.beginPath();
     ctx.arc((p.x + 0.5) * cp, (p.y + 0.5) * cp, cp * 0.11, 0, Math.PI * 2);
     ctx.fill();
   });
   ctx.globalAlpha = 1;
   if (tip.target) {
-    ctx.strokeStyle = lime;
+    ctx.strokeStyle = SAGE.ring;
     ctx.lineWidth = Math.max(2, cp * 0.1);
     ctx.setLineDash([cp * 0.18, cp * 0.14]);
     ctx.beginPath();
@@ -842,14 +838,14 @@ function drawTip(ctx: CanvasRenderingContext2D, tip: Coach, head: P, cp: number,
     ctx.lineTo(-r * 0.25, 0);
     ctx.lineTo(-r * 0.6, r * 0.85);
     ctx.closePath();
-    ctx.fillStyle = bad ? "rgba(255,107,44,0.9)" : lime;
-    ctx.strokeStyle = "#0a1f2b";
+    ctx.fillStyle = bad ? SAGE.bad : SAGE.tip;
+    ctx.strokeStyle = SAGE.snakeDk;
     ctx.lineWidth = Math.max(1.5, cp * 0.07);
     ctx.fill();
     ctx.stroke();
     ctx.restore();
     if (bad) {
-      ctx.strokeStyle = "#ffffff";
+      ctx.strokeStyle = SAGE.tip;
       ctx.lineWidth = Math.max(2, cp * 0.1);
       ctx.lineCap = "round";
       ctx.beginPath();

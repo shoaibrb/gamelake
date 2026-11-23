@@ -62,7 +62,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "I livelli di GameLake sono pensati per gli schermi dei telefoni: **Facile** è 9×9 con 10 pesci palla (la versione del lago delle mine), **Medio** è 14×10 con 21 e **Difficile** è 18×12 con 36. C'è anche un lago **Ogni giorno**, con lo stesso campo per tutti i giocatori.",
+          text: "I livelli di GameLake sono pensati per gli schermi dei telefoni: **Facile** è 9×9 con 10 mine, **Medio** è 14×10 con 21 e **Difficile** è 18×12 con 36. C'è anche un campo **Ogni giorno**, con lo stesso campo per tutti i giocatori.",
         },
       ],
     },

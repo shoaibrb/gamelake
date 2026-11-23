@@ -60,10 +60,21 @@ export type GameMeta = {
   options?: Record<string, OptionSpec>;
   /** Teams of two in seat order (seats 0+1, 2+3, …) while this option has this value (Rooftop Scramble Duos). */
   pairsWhen?: { key: string; value: string };
+  /** Partners across the table (seats 0 + 2 against 1 + 3) when this option has this value (101 Okey's teams). */
+  partnersWhen?: { key: string; value: string };
   /** People pick their own seat while the table waits, and the host can shuffle the seats (party games). */
   pickSeats?: boolean;
   /** Hops never takes an empty seat at the start: the table plays with the people at it (Mind Dial, Two Truths and a Lie). */
   noHops?: boolean;
+  /** The option that, set to "1" on a private table, makes it a table for one (Escape Room's solo game): one seat, it starts
+   *  as soon as its person sits down and stays open while their phone sleeps. */
+  solo?: string;
+  /**
+   * io games (Goo Squad): a round runs on with Hops in every free seat, a person can take one of his seats in a running round
+   * and gives it back when they leave, and the round only ends when the last person has left. Public rooms of these games are
+   * found or opened by POST /rt/room (no quick match: you drop straight into a room near you).
+   */
+  dropIn?: boolean;
 };
 
 /** Every game that can be played at an online table. */
@@ -116,6 +127,39 @@ export const TABLE_GAMES = {
   pinball: { kind: "race", seats: { min: 2, max: 2 }, race: "score", duration: 180 },
   // a 60-second round, plus a second for the last hits to arrive
   whackamole: { kind: "race", seats: { min: 2, max: 2 }, race: "score", duration: 61 },
+  // Apple Game: a 2-minute round on the same crate, plus a second for the last box to arrive
+  applegame: { kind: "race", seats: { min: 2, max: 2 }, race: "score", duration: 121 },
+  // Reaction Time: five signals at fixed moments (at most ~35 s), then a second for the last tap to arrive
+  reaction: { kind: "race", seats: { min: 2, max: 2 }, race: "score", duration: 37 },
+  // Typing: the same three sentences, first to finish; only people reading the same language are paired
+  typing: { kind: "race", seats: { min: 2, max: 2 }, race: "first", byLocale: true },
+  // Maze: the same Normal maze for both, first through the moon gate wins
+  maze: { kind: "race", seats: { min: 2, max: 2 }, race: "first" },
+  // Yut Nori: 2–4 seats, the table throws the sticks
+  // Karuta: two people, the table reads the poems and judges who touched the card first (Hops plays an empty seat)
+  karuta: { kind: "live", seats: { min: 2, max: 2 } },
+  // Spot the Difference: 2–4 people on one picture, the table judges every tap; Hops finds one now and then in an empty seat
+  spotdiff: { kind: "live", seats: { min: 2, max: 4 } },
+  hidden: { kind: "live", seats: { min: 2, max: 4 } },
+  yutnori: { kind: "turn", seats: { min: 2, max: 4 }, turnS: 25, options: { pieces: { values: ["4", "2"], default: "4", tag: true }, backdo: { values: ["on", "off"], default: "on" } } },
+  // Janggi (Korean chess): 1v1, a minute a move
+  janggi: { kind: "turn", seats: { min: 2, max: 2 }, turnS: 60 },
+  go: { kind: "turn", seats: { min: 2, max: 2 }, turnS: 45, options: { size: { values: ["9", "13", "19"], default: "9", tag: true } } },
+  // Word Chain: 2–4 people in the table's language (quick match pairs the same language), 15 s a word, last one standing wins
+  wordchain: { kind: "turn", seats: { min: 2, max: 4 }, turnS: 15, byLocale: true },
+  // Stop! (categories): 2–8 people write at once in the table's language; the table keeps the words hidden until the pens are down
+  stop: { kind: "live", seats: { min: 2, max: 8 }, byLocale: true, options: { length: { values: ["3", "5"], default: "3", tag: true } } },
+  // Color by Number: 2–4 paint one picture together (co-op, nobody wins); Hops paints a patch now and then in an empty seat
+  colorbynumber: { kind: "live", seats: { min: 2, max: 4 }, options: { diff: { values: ["easy", "medium", "hard"], default: "medium", tag: true } } },
+  colorlines: { kind: "race", seats: { min: 2, max: 2 }, race: "score", duration: 900 },
+  // Shogi: 1v1, a minute a move (resigning is an act)
+  shogi: { kind: "turn", seats: { min: 2, max: 2 }, turnS: 60 },
+  // Koi-Koi: 1v1, a match of 3 / 6 / 12 months (the table hides the other hand and the pile)
+  // Daifugō / President: 2–4 people (Hops plays the other seats of the four), a match of 3 or 5 games
+  daifugo: { kind: "turn", seats: { min: 2, max: 4 }, turnS: 30, options: { length: { values: ["3", "5"], default: "5", tag: true } } },
+  koikoi: { kind: "turn", seats: { min: 2, max: 2 }, turnS: 40, options: { length: { values: ["3", "6", "12"], default: "6", tag: true } } },
+  // Penalty Shootout: 1v1, both choose at once (shot vs dive) with a ~12 s clock (a pending turn gets twice turnS), the table judges with the engine
+  penalty: { kind: "live", seats: { min: 2, max: 2 } },
   dinorun: { kind: "race", seats: { min: 2, max: 2 }, race: "score", duration: 180 },
   pingpong: { kind: "live", seats: { min: 2, max: 2 } },
   airhockey: { kind: "live", seats: { min: 2, max: 2 } },
@@ -167,6 +211,13 @@ export const TABLE_GAMES = {
   farkle: { kind: "turn", seats: { min: 2, max: 4 }, turnS: 30 },
   // 2–4 people; Hops' pond friends play the racks nobody sits at
   okey: { kind: "turn", seats: { min: 2, max: 4 }, turnS: 35 },
+  okey101: {
+    kind: "turn",
+    seats: { min: 2, max: 4 },
+    turnS: 75,
+    partnersWhen: { key: "rules", value: "teams" },
+    options: { rules: { values: ["solo", "teams"], default: "solo", tag: true }, length: { values: ["3", "5", "11"], default: "5", tag: true } },
+  },
   // one round is a match to 3 points; a turn is the roll and the whole move
   backgammon: { kind: "turn", seats: { min: 2, max: 2 }, turnS: 60 },
   // one shot per move; the table plays it with the browsers' engine (tables/src/plugins/pool.ts)
@@ -224,7 +275,14 @@ export const TABLE_GAMES = {
   // Two Truths and a Lie: 2 to 8 friends by invite (players write about themselves, so never with strangers)
   // Escape room for two: two people, two rooms, one shared case; invite only. The host picks the case.
   // quick match pairs strangers too (18 Nov 2026): they talk with pings and the code pad only, never free text (engine `q`)
-  escaperoom: { kind: "live", seats: { min: 2, max: 2 }, noHops: true, options: { case: { values: ["clockmaker", "sleeper", "suite"], default: "clockmaker" } } },
+  // `solo` "1": a private table for one person who plays both rooms (never offered in the invite card: `hidden`)
+  escaperoom: {
+    kind: "live",
+    seats: { min: 2, max: 2 },
+    noHops: true,
+    solo: "solo",
+    options: { case: { values: ["clockmaker", "sleeper", "suite", "gallery"], default: "clockmaker" }, solo: { values: ["0", "1"], default: "0", hidden: ["1"] } },
+  },
   twotruths: {
     kind: "turn",
     seats: { min: 2, max: 8 },
@@ -263,6 +321,20 @@ export const TABLE_GAMES = {
     friendsOnly: true,
     options: { level: { values: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "25"], default: "1" } },
   },
+  // Cinder Cove: two people, Wick and Drip, one each on their own device; friends by invite or strangers by quick match (Hops can't
+  // play a platformer partner, so he never sits in); either of you opens levels from the strip under the game
+  cindercove: { kind: "live", seats: { min: 2, max: 2 }, noHops: true },
+  // Huddle Up: 2–8 friends, one each; Hops can't play it, so a table plays with the people at it
+  huddleup: { kind: "live", seats: { min: 2, max: 8 }, noHops: true },
+  // Goo Squad party rooms: up to 16 people in squads of two (seats 0+1, 2+3 …), Hops fills every empty seat; the room never ends
+  goosquad: { kind: "live", seats: { min: 2, max: 16 }, sizes: [2, 4, 6, 8, 10, 12, 14, 16], friendsOnly: true, pickSeats: true, dropIn: true },
+  // Kite Fight party rooms: up to 16 people in squads of two (seats 0+1, 2+3 …), Hops flies every empty seat; the sky never closes
+  kitefight: { kind: "live", seats: { min: 2, max: 16 }, sizes: [2, 4, 6, 8, 10, 12, 14, 16], friendsOnly: true, pickSeats: true, dropIn: true },
+  // Firefly Choir party rooms: up to 16 people, every choir for itself, Hops sings every empty seat; the garden never closes
+  fireflychoir: { kind: "live", seats: { min: 2, max: 16 }, sizes: [2, 4, 6, 8, 10, 12, 14, 16], friendsOnly: true, pickSeats: true, dropIn: true },
+  // Three-Legged Dash: 2–8 people, two to a pair, one runner each on their own device; Hops runs the empty seats (a whole
+  // pair, or the partner of someone who came alone)
+  threelegged: { kind: "live", seats: { min: 2, max: 8 } },
   // Seesaw: two people, one friend each on their own device, invited by link; the host picks the world to start in
   seesaw: {
     kind: "live",
@@ -307,7 +379,7 @@ export const wonBy = (g: TableGame, winner: number | "draw" | null, seat: number
   if (typeof winner !== "number") return false;
   if (winner === seat) return true;
   const m = metaOf(g);
-  if (m.partners && winner % 2 === seat % 2) return true;
+  if ((m.partners || (m.partnersWhen && options?.[m.partnersWhen.key] === m.partnersWhen.value)) && winner % 2 === seat % 2) return true;
   // teams of two in seat order (0+1, 2+3…)
   return !!m.pairsWhen && options?.[m.pairsWhen.key] === m.pairsWhen.value && Math.floor(winner / 2) === Math.floor(seat / 2);
 };
@@ -479,7 +551,7 @@ export type ServerMsg =
   /** A reply meant only for this player (e.g. "3 letters are wrong", Word Guess marks). */
   | { t: "reply"; d: unknown }
   /** `self`: the same account is already at this waiting table on another device or tab (the code is for a friend). */
-  | { t: "error"; error: "full" | "gone" | "bad" | "self" }
+  | { t: "error"; error: "full" | "started" | "gone" | "bad" | "self" }
   /** Someone left the table. `back: "code"`: the table's code still brings them back (private tables). */
   | { t: "left"; name: string; back: "code" | null }
   /** Someone who left (or dropped off) is back in their seat. */
@@ -506,3 +578,9 @@ export const validCode = (c: string) => /^[A-HJ-NP-Z2-9]{6}$/.test(c);
 export const cleanCode = (input: string) => input.toUpperCase().replace(/[^A-Z0-9]/g, "");
 /** "K7QM2X" → "K7Q M2X": easier to read out loud and to copy by eye. */
 export const showCode = (c: string) => (c.length === 6 ? `${c.slice(0, 3)} ${c.slice(3)}` : c);
+
+/** A private table made for one person (`GameMeta.solo`). */
+export const soloTable = (g: TableGame, invite: boolean, options: TableOptions | null | undefined) => {
+  const k = metaOf(g).solo;
+  return !!(k && invite && options?.[k] === "1");
+};

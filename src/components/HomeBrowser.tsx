@@ -105,6 +105,7 @@ export function HomeBrowser({
   genreCat,
   occasions,
   top,
+  spotlight,
   allTitle,
 }: {
   locale: Locale;
@@ -114,6 +115,8 @@ export function HomeBrowser({
   genreCat: Record<string, Category>;
   occasions: BrowseOccasion[];
   top: ReactNode;
+  /** The home spotlight: shown only while no filter is picked. */
+  spotlight?: ReactNode;
   allTitle: string;
 }) {
   const t = homeStrings[locale];
@@ -289,6 +292,7 @@ export function HomeBrowser({
 
       <div className={h.mainCol}>
         {top}
+        {!filtered && spotlight}
 
         {/* phones: the filter button, what's on, and the categories in one row that swipes sideways */}
         <div className={h.quick}>

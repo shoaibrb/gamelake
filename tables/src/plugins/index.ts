@@ -25,6 +25,24 @@ import { spacerocks } from "./spacerocks";
 import { minigolf } from "./minigolf";
 import { pinball } from "./pinball";
 import { whackamole } from "./whackamole";
+import { applegame } from "./applegame";
+import { reaction } from "./reaction";
+import { typing } from "./typing";
+import { maze } from "./maze";
+import { yutnori } from "./yutnori";
+import { karuta } from "./karuta";
+import { spotdiff } from "./spotdiff";
+import { hidden } from "./hidden";
+import { janggi } from "./janggi";
+import { go } from "./go";
+import { wordchain } from "./wordchain";
+import { stop } from "./stop";
+import { colorbynumber } from "./colorbynumber";
+import { colorlines } from "./colorlines";
+import { shogi } from "./shogi";
+import { koikoi } from "./koikoi";
+import { penalty } from "./penalty";
+import { daifugo } from "./daifugo";
 import { dinorun } from "./dinorun";
 import { pingpong } from "./pingpong";
 import { airhockey } from "./airhockey";
@@ -46,6 +64,7 @@ import { chinesecheckers } from "./chinesecheckers";
 import { batak } from "./batak";
 import { farkle } from "./farkle";
 import { okey } from "./okey";
+import { okey101 } from "./okey101";
 import { wordladder } from "./wordladder";
 import { backgammon } from "./backgammon";
 import { pool } from "./pool";
@@ -71,6 +90,12 @@ import { machiavelli } from "./machiavelli";
 import { shutthebox } from "./shutthebox";
 import { drawtogether } from "./drawtogether";
 import { heartstring } from "./heartstring";
+import { cindercove } from "./cindercove";
+import { huddleup } from "./huddleup";
+import { goosquad } from "./goosquad";
+import { kitefight } from "./kitefight";
+import { fireflychoir } from "./fireflychoir";
+import { threelegged } from "./threelegged";
 import { seesaw } from "./seesaw";
 import { duet } from "./duet";
 import { hopsketch } from "./hopsketch";
@@ -101,6 +126,24 @@ export const PLUGINS: Record<TableGame, Plugin> = {
   brickbreaker,
   pinball,
   whackamole,
+  applegame,
+  reaction,
+  typing,
+  maze,
+  yutnori,
+  karuta,
+  spotdiff,
+  hidden,
+  janggi,
+  go,
+  wordchain,
+  stop,
+  colorbynumber,
+  colorlines,
+  shogi,
+  koikoi,
+  penalty,
+  daifugo,
   dinorun,
   pingpong,
   airhockey,
@@ -122,6 +165,7 @@ export const PLUGINS: Record<TableGame, Plugin> = {
   batak,
   farkle,
   okey,
+  okey101,
   wordladder,
   backgammon,
   pool,
@@ -148,6 +192,12 @@ export const PLUGINS: Record<TableGame, Plugin> = {
   shutthebox,
   drawtogether,
   heartstring,
+  cindercove,
+  huddleup,
+  goosquad,
+  kitefight,
+  fireflychoir,
+  threelegged,
   seesaw,
   duet,
   hopsketch,

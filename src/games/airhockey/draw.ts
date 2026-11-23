@@ -1,6 +1,6 @@
 /**
  * Drawing the Midnight Arena air hockey table on a canvas, in world units (see engine.ts): a dark
- * glossy lake table with glowing rails and lines, an LED score on the side rail, a speed meter,
+ * glossy table with glowing rails and lines, a speed meter on the side rail (the score is on the frame's player plates),
  * glossy mallets and a pearl puck that leaves a light trail on fast shots.
  * The static table is drawn once per size into an offscreen canvas; each frame adds the moving parts.
  */
@@ -321,7 +321,7 @@ function puck(ctx: CanvasRenderingContext2D, p: Puck, sq: { t: number; nx: numbe
 const POWER_ICON: Record<PowerKind, string> = { multi: "●●", wide: "⇔", shield: "⛨" };
 const POWER_COL: Record<PowerKind, string> = { multi: C.aqua, wide: C.amber, shield: "#9fb8ff" };
 
-/** One frame: table, goals, effects, teach marks, mallets and puck(s), the rail's score and speed meter. */
+/** One frame: table, goals, effects, teach marks, mallets and puck(s) and the rail's speed meter. */
 export function drawFrame(ctx: CanvasRenderingContext2D, o: DrawOpts) {
   const cv = ctx.canvas;
   ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -455,17 +455,6 @@ export function drawFrame(ctx: CanvasRenderingContext2D, o: DrawOpts) {
   const p = st.puck;
   if (p.y > -PUCK_R && p.y < H + PUCK_R) puck(ctx, p, o.squash.puck, false);
   if (st.extra) puck(ctx, st.extra, { t: 0, nx: 0, ny: 0 }, true);
-
-  /* LED score on the left rail: each seat's number on its own half */
-  const led = (seat: 0 | 1) => {
-    const y = seat === 0 ? H / 2 + 70 : H / 2 - 70;
-    ctx.save();
-    glow(ctx, SEAT[seat].glow, 14);
-    uprightText(ctx, String(st.score[seat]), -M / 2, y, o.landscape, "900 28px ui-monospace, Menlo, monospace", SEAT[seat].glow);
-    ctx.restore();
-  };
-  led(0);
-  led(1);
 
   /* speed meter on the right rail */
   {

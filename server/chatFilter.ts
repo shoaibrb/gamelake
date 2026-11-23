@@ -15,7 +15,7 @@ export type ChatBlock = "words" | "insult" | "rule" | "link" | "contact" | "numb
 export function fold(s: string): string {
   let t = s.normalize("NFKC").toLowerCase().replace(/ß/g, "ss");
   // accents off Latin letters only: kana keep their ゛ ゜ (が is not か)
-  t = [...t].map((c) => (/[\u3040-\u30ff\u3400-\u9fff]/.test(c) ? c : c.normalize("NFKD").replace(/\p{M}/gu, ""))).join("");
+  t = [...t].map((c) => (/[\u3040-\u30ff\u3400-\u9fff\u3130-\u318f\uac00-\ud7a3]/.test(c) ? c : c.normalize("NFKD").replace(/\p{M}/gu, ""))).join("");
   t = t.replace(/[ァ-ヶ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60));
   return t.replace(/\s+/g, " ").trim();
 }
@@ -40,6 +40,7 @@ const INSULTS: Record<string, string[]> = {
   nl: ["idioot", "dom", "debiel", "sukkel", "kop dicht", "houd je bek", "hou je bek", "lelijk", "dik", "sterf", "kanker", "tering", "tyfus", "mongool", "loser", "kankerlijer", "eikel", "achterlijk"],
   sv: ["idiot", "dum", "efterbliven", "tont", "förlorare", "forlorare", "hall kaften", "ful", "tjock", "do", "dö", "cp", "mongo", "patetisk", "fetto", "jävla", "javla"],
   ja: ["ばか", "あほ", "まぬけ", "きもい", "きもっ", "うざい", "うざっ", "ぶす", "でぶ", "きえろ", "消えろ", "だまれ", "黙れ", "死ね", "氏ね", "たひね", "ころす", "殺す", "くず", "ごみ", "かす", "ざこ", "雑魚", "馬鹿", "阿呆"],
+  ko: ["바보", "멍청이", "멍청아", "병신", "븅신", "시발", "씨발", "ㅅㅂ", "ㅂㅅ", "개새끼", "개새", "꺼져", "닥쳐", "죽어", "뒤져", "자살해", "등신", "찐따", "미친놈", "미친년", "쓰레기", "한심해", "존나", "좆", "지랄", "염병", "엿먹어", "꼴통", "루저", "못생긴", "뚱보", "찌질이", "저능아", "장애인", "급식충", "틀딱", "느금마", "니애미", "애미", "애비", "패드립"],
 };
 /** Insults that are risky to check outside their own language (they are ordinary words elsewhere). */
 /** English insults that are ordinary words in another language ("die" in German and Dutch) or mild banter: only for English pages. */
@@ -78,6 +79,9 @@ const PERSONAL = [
 ];
 
 const GLOBAL_SET = asSet(GLOBAL);
+/** Korean bad words and insults, checked inside words (see checkChat). */
+// 보지 stays a whole-word block only: as the start of a word it is "to see" (보지만, 보지 마).
+const KO_WORDS = [...new Set([...(LOCAL.ko ?? []), ...(INSULTS.ko ?? [])].map(fold))].filter((w) => /[\u3130-\u318f\uac00-\ud7a3]/.test(w) && w !== "보지");
 const LOCAL_SETS: Record<string, Set<string>> = Object.fromEntries(Object.entries(LOCAL).map(([k, v]) => [k, asSet(v)]));
 const INSULT_GLOBAL = new Set<string>();
 const INSULT_LOCAL: Record<string, Set<string>> = {};
@@ -162,6 +166,12 @@ export function checkChat(text: string, lang: string): { ok: true } | { ok: fals
     for (const w of LOCAL_SETS.ja ?? []) if (cjk(w) && flat.includes(w)) return { ok: false, why: "words" };
     if (JA_RE.some((re) => re.test(flat))) return { ok: false, why: "insult" };
     if (/\p{N}{4,}/u.test(flat)) return { ok: false, why: "number" };
+  }
+  // Korean: particles and endings stick to the word (개새끼야, 바보냐), so a bad word counts at the start of any word, and anywhere
+  // inside the text when it is 3+ syllables long; 2-syllable ones only at a word's start ("하고자" is fine, "고자야" is not)
+  if (/[\u3130-\u318f\uac00-\ud7a3]/.test(flat)) {
+    const toks = t.split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+    for (const w of KO_WORDS) if (toks.some((k) => k.startsWith(w)) || (w.length >= 3 && flat.includes(w))) return { ok: false, why: "words" };
   }
   // the middle finger and friends
   if (/[🖕🍆🍑💦]/u.test(text)) return { ok: false, why: "words" };

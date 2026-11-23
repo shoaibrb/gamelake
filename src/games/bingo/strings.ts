@@ -4,13 +4,14 @@ import type { Prize, Style } from "./engine";
 export type BingoStrings = {
   play: string;
   caller: string;
+  /** Under the Caller card on the start card. */
+  callerSub: string;
   styleTitle: string;
   style: Record<Style, { name: string; eg: string }>;
   cardsTitle: string;
   speedTitle: string;
   speed: { slow: string; normal: string; fast: string };
   autoDab: string;
-  start: string;
   intro: string;
   prize: Record<Style, Record<Prize, string>>;
   claim: (p: string) => string;
@@ -53,13 +54,13 @@ const prize = (line: string, two: string, full: string, line75: string, full75: 
 const en: BingoStrings = {
   play: "Play",
   caller: "Caller",
+  callerSub: "Call the numbers for a game at home, on a TV",
   styleTitle: "Game",
   style: { "75": { name: "75 balls", eg: "5 × 5 card, US style" }, "90": { name: "90 balls", eg: "3-row ticket, UK style" } },
   cardsTitle: "Cards",
   speedTitle: "Speed",
   speed: { slow: "Slow", normal: "Normal", fast: "Fast" },
   autoDab: "Auto-dab",
-  start: "Start bingo",
   intro: "Hops calls the numbers. Dab them on your card and shout first when you win a prize.",
   prize: prize("One line", "Two lines", "Full house", "Line", "Full card"),
   claim: (p) => `${p}!`,
@@ -97,13 +98,13 @@ const en: BingoStrings = {
 const es: BingoStrings = {
   play: "Jugar",
   caller: "Cantar",
+  callerSub: "Canta los números para jugar en casa, en la tele",
   styleTitle: "Juego",
   style: { "75": { name: "75 bolas", eg: "Cartón 5 × 5, estilo EE. UU." }, "90": { name: "90 bolas", eg: "Cartón de 3 filas, estilo España" } },
   cardsTitle: "Cartones",
   speedTitle: "Velocidad",
   speed: { slow: "Lenta", normal: "Normal", fast: "Rápida" },
   autoDab: "Marcar solo",
-  start: "Empezar bingo",
   intro: "Hops canta los números. Márcalos en tu cartón y canta el primero cuando ganes un premio.",
   prize: prize("Línea", "Doble línea", "¡Bingo!", "Línea", "¡Bingo!"),
   claim: (p) => (p.startsWith("¡") ? p : `¡${p}!`),
@@ -141,13 +142,13 @@ const es: BingoStrings = {
 const pt: BingoStrings = {
   play: "Jogar",
   caller: "Cantar",
+  callerSub: "Sorteie os números para jogar em casa, na TV",
   styleTitle: "Jogo",
   style: { "75": { name: "75 bolas", eg: "Cartela 5 × 5, a do Brasil" }, "90": { name: "90 bolas", eg: "Cartela de 3 linhas" } },
   cardsTitle: "Cartelas",
   speedTitle: "Velocidade",
   speed: { slow: "Lenta", normal: "Normal", fast: "Rápida" },
   autoDab: "Marcar sozinho",
-  start: "Começar bingo",
   intro: "O Hops canta os números. Marque na sua cartela e grite primeiro quando ganhar um prêmio.",
   prize: prize("Linha", "Duas linhas", "Cartela cheia", "Linha", "Bingo!"),
   claim: (p) => (p.endsWith("!") ? p : `${p}!`),
@@ -185,13 +186,13 @@ const pt: BingoStrings = {
 const tr: BingoStrings = {
   play: "Oyna",
   caller: "Torba",
+  callerSub: "Evde oyun için sayıları çek, TV'de göster",
   styleTitle: "Oyun",
   style: { "75": { name: "75 top", eg: "5 × 5 kart, Amerikan usulü" }, "90": { name: "90 top", eg: "3 sıralı kart, tombala" } },
   cardsTitle: "Kartlar",
   speedTitle: "Hız",
   speed: { slow: "Yavaş", normal: "Normal", fast: "Hızlı" },
   autoDab: "Otomatik işaretle",
-  start: "Tombalaya başla",
   intro: "Hops torbadan sayıları çeker. Kartındakileri işaretle, bir ödülü tamamlayınca ilk sen bağır.",
   prize: prize("1. Çinko", "2. Çinko", "Tombala", "Çinko", "Tombala"),
   claim: (p) => `${p}!`,
@@ -229,13 +230,13 @@ const tr: BingoStrings = {
 const fr: BingoStrings = {
   play: "Jouer",
   caller: "Tirage",
+  callerSub: "Tirez les numéros pour jouer à la maison, sur la télé",
   styleTitle: "Jeu",
   style: { "75": { name: "75 boules", eg: "Carton 5 × 5, à l'américaine" }, "90": { name: "90 boules", eg: "Carton de 3 lignes, loto" } },
   cardsTitle: "Cartons",
   speedTitle: "Vitesse",
   speed: { slow: "Lente", normal: "Normale", fast: "Rapide" },
   autoDab: "Marquer tout seul",
-  start: "Commencer",
   intro: "Hops tire les numéros. Marquez-les sur votre carton et criez le premier quand vous gagnez.",
   prize: prize("Quine", "Double quine", "Carton plein", "Ligne", "Carton plein"),
   claim: (p) => `${p} !`,
@@ -273,13 +274,13 @@ const fr: BingoStrings = {
 const de: BingoStrings = {
   play: "Spielen",
   caller: "Ziehen",
+  callerSub: "Zieh die Zahlen für ein Spiel zu Hause, auf dem Fernseher",
   styleTitle: "Spiel",
   style: { "75": { name: "75 Kugeln", eg: "5 × 5-Karte, US-Bingo" }, "90": { name: "90 Kugeln", eg: "Schein mit 3 Reihen" } },
   cardsTitle: "Karten",
   speedTitle: "Tempo",
   speed: { slow: "Langsam", normal: "Normal", fast: "Schnell" },
   autoDab: "Automatisch markieren",
-  start: "Bingo starten",
   intro: "Hops zieht die Zahlen. Markiere sie auf deiner Karte und ruf als Erster, wenn du gewinnst.",
   prize: prize("Eine Reihe", "Zwei Reihen", "Bingo", "Reihe", "Volle Karte"),
   claim: (p) => `${p}!`,
@@ -317,13 +318,13 @@ const de: BingoStrings = {
 const it: BingoStrings = {
   play: "Gioca",
   caller: "Tabellone",
+  callerSub: "Estrai i numeri per giocare a casa, anche sulla TV",
   styleTitle: "Gioco",
   style: { "75": { name: "75 numeri", eg: "Cartella 5 × 5, bingo americano" }, "90": { name: "90 numeri", eg: "Cartella di 3 righe, tombola" } },
   cardsTitle: "Cartelle",
   speedTitle: "Velocità",
   speed: { slow: "Lenta", normal: "Normale", fast: "Veloce" },
   autoDab: "Segna da solo",
-  start: "Inizia la tombola",
   intro: "Hops estrae i numeri. Segnali sulla cartella e grida per primo quando vinci un premio.",
   prize: prize("Cinquina", "Doppia cinquina", "Tombola", "Linea", "Bingo"),
   claim: (p) => `${p}!`,
@@ -358,16 +359,60 @@ const it: BingoStrings = {
   winnersTitle: "Vincitori",
 };
 
+const ko: BingoStrings = {
+  play: "플레이",
+  caller: "번호 뽑기",
+  callerSub: "집에서 하는 게임의 번호를 뽑아요. TV에 띄워도 돼요",
+  styleTitle: "게임",
+  style: { "75": { name: "75볼", eg: "5 × 5 카드, 미국식" }, "90": { name: "90볼", eg: "3줄 티켓, 영국식" } },
+  cardsTitle: "카드",
+  speedTitle: "속도",
+  speed: { slow: "느리게", normal: "보통", fast: "빠르게" },
+  autoDab: "자동 체크",
+  intro: "홉스가 번호를 불러요. 카드에서 번호를 체크하고, 상을 따면 가장 먼저 외치세요.",
+  prize: prize("한 줄", "두 줄", "풀하우스", "한 줄", "전체 카드"),
+  claim: (p) => `${p}!`,
+  notYet: "아직이에요! 카드를 확인하세요.",
+  youWon: (p) => `${p} 달성!`,
+  theyWon: (w, p) => `${w} 님이 ${p} 달성`,
+  playingFor: (p) => `목표: ${p}`,
+  ballsOut: (n, of) => `${of}개 중 ${n}개`,
+  you: "나",
+  hopsFriend: (n) => ["홉스", "셸리", "핍"][n % 3],
+  hopsStart: "집중! 첫 번째 공 나간다.",
+  hopsCall: (c) => `${c}!`,
+  teach: (n) => `다음 상까지 ${n}만 있으면 돼요.`,
+  teachDab: "빛나는 번호를 체크하세요. 이미 불린 번호예요.",
+  endWon: "빙고! 풀하우스를 완성했어요",
+  endLost: "좋은 게임이었어요! 카드 한 장 더 할까요?",
+  prizesWon: "받은 상",
+  balls: "불린 공",
+  playAgain: "다시 하기",
+  newGame: "새 게임",
+  next: "다음 공",
+  auto: "자동 호출",
+  pause: "일시정지",
+  voice: "소리 내어 읽기",
+  printCards: (n) => `카드 ${n}장 인쇄`,
+  printTitle: "GameLake 빙고 카드",
+  resetCaller: "새 게임",
+  callerIntro: "집에서 빙고를 진행하나요? 여기서 공을 뽑고, TV나 노트북에 판을 띄우고, 모두에게 줄 카드를 인쇄하세요.",
+  onlineIntro: "친구 최대 8명과 온라인 빙고를 즐기세요. 테이블이 번호를 부르고 모든 당첨을 확인해요.",
+  help: "홉스가 부른 번호가 카드에 있으면 체크하세요. 표시된 상을 완성하면 누구보다 먼저 큰 버튼을 누르세요.",
+  cardN: (n) => `카드 ${n}`,
+  winnersTitle: "당첨자",
+};
+
 const ja: BingoStrings = {
   play: "遊ぶ",
   caller: "コール係",
+  callerSub: "家で遊ぶときの番号を引きます。テレビにも映せます",
   styleTitle: "ゲーム",
   style: { "75": { name: "75ボール", eg: "5×5のカード（アメリカ式）" }, "90": { name: "90ボール", eg: "3段のチケット（イギリス式）" } },
   cardsTitle: "カード",
   speedTitle: "スピード",
   speed: { slow: "ゆっくり", normal: "ふつう", fast: "はやい" },
   autoDab: "自動でマーク",
-  start: "ビンゴを始める",
   intro: "Hopsが番号を読み上げます。カードの番号にマークして、賞品がそろったら誰よりも早くコールしましょう。",
   prize: prize("1ライン", "2ライン", "フルハウス", "ライン", "全マス"),
   claim: (p) => `${p}！`,
@@ -405,13 +450,13 @@ const ja: BingoStrings = {
 const nl: BingoStrings = {
   play: "Speel",
   caller: "Presentator",
+  callerSub: "Trek de nummers voor een spel thuis, op de tv",
   styleTitle: "Spel",
   style: { "75": { name: "75 ballen", eg: "5 × 5 kaart, Amerikaanse stijl" }, "90": { name: "90 ballen", eg: "Kaart met 3 rijen, Britse stijl" } },
   cardsTitle: "Kaarten",
   speedTitle: "Snelheid",
   speed: { slow: "Langzaam", normal: "Normaal", fast: "Snel" },
   autoDab: "Automatisch afvinken",
-  start: "Start bingo",
   intro: "Hops roept de nummers. Vink ze af op je kaart en roep als eerste als je een prijs wint.",
   prize: prize("Eén rij", "Twee rijen", "Volle kaart", "Rij", "Volle kaart"),
   claim: (p) => `${p}!`,
@@ -449,13 +494,13 @@ const nl: BingoStrings = {
 const sv: BingoStrings = {
   play: "Spela",
   caller: "Utropare",
+  callerSub: "Dra numren till ett spel hemma, på tv:n",
   styleTitle: "Spel",
   style: { "75": { name: "75 bollar", eg: "5 × 5-bricka, amerikansk stil" }, "90": { name: "90 bollar", eg: "Bricka med 3 rader, brittisk stil" } },
   cardsTitle: "Brickor",
   speedTitle: "Tempo",
   speed: { slow: "Långsamt", normal: "Normalt", fast: "Snabbt" },
   autoDab: "Automarkera",
-  start: "Starta bingo",
   intro: "Hops ropar upp numren. Markera dem på din bricka och ropa först när du vinner ett pris.",
   prize: prize("En rad", "Två rader", "Full bricka", "Rad", "Hel bricka"),
   claim: (p) => `${p}!`,
@@ -493,13 +538,13 @@ const sv: BingoStrings = {
 const pl: BingoStrings = {
   play: "Graj",
   caller: "Losowanie",
+  callerSub: "Losuj liczby do gry w domu, na telewizorze",
   styleTitle: "Gra",
   style: { "75": { name: "75 kul", eg: "Karta 5 × 5, bingo amerykańskie" }, "90": { name: "90 kul", eg: "Kupon z 3 rzędami" } },
   cardsTitle: "Karty",
   speedTitle: "Tempo",
   speed: { slow: "Wolno", normal: "Normalnie", fast: "Szybko" },
   autoDab: "Zaznaczaj samo",
-  start: "Zacznij bingo",
   intro: "Hops losuje liczby. Zaznaczaj je na karcie i krzyknij pierwszy, gdy wygrasz nagrodę.",
   prize: prize("Linia", "Dwie linie", "Bingo", "Linia", "Pełna karta"),
   claim: (p) => `${p}!`,
@@ -534,8 +579,8 @@ const pl: BingoStrings = {
   winnersTitle: "Zwycięzcy",
 };
 
-export const bingoStrings: Record<Locale, BingoStrings> = { en, es, pt, tr, fr, de, it, pl, nl, sv, ja };
+export const bingoStrings: Record<Locale, BingoStrings> = { en, es, pt, tr, fr, de, it, pl, nl, sv, ja, ko };
 /** The style a page opens with in each language (US and Brazil play 75 balls; Europe 90). */
-export const defaultStyle: Record<Locale, Style> = { en: "75", pt: "75", es: "90", tr: "90", fr: "90", de: "90", it: "90", pl: "90", nl: "75", sv: "75", ja: "75" };
+export const defaultStyle: Record<Locale, Style> = { en: "75", pt: "75", es: "90", tr: "90", fr: "90", de: "90", it: "90", pl: "90", nl: "75", sv: "75", ja: "75", ko: "75" };
 /** Speech synthesis language per locale. */
-export const speechLang: Record<Locale, string> = { en: "en-US", es: "es-ES", pt: "pt-BR", tr: "tr-TR", fr: "fr-FR", de: "de-DE", it: "it-IT", pl: "pl-PL", nl: "nl-NL", sv: "sv-SE", ja: "ja-JP" };
+export const speechLang: Record<Locale, string> = { en: "en-US", es: "es-ES", pt: "pt-BR", tr: "tr-TR", fr: "fr-FR", de: "de-DE", it: "it-IT", pl: "pl-PL", nl: "nl-NL", sv: "sv-SE", ja: "ja-JP", ko: "ko-KR" };

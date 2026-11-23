@@ -365,12 +365,14 @@ export function holes(board: number[]): number {
 
 /**
  * Deal a fresh tray of three. The Daily's k-th tray depends only on the seed and k, so everyone
- * gets the same pieces. Easy re-deals until the three can all be placed; Medium and the Daily
- * until at least one fits; Hard deals whatever comes.
+ * gets the same pieces. Easy re-deals until the three can all be placed; Medium, Hard and the
+ * Daily until at least one fits (Hard is harder only by its fixed weights). Fair play: the board is
+ * read ONLY to avoid an unplayable tray, never to pick what the player needs least (the notes,
+ * "skill decides, never the player's pattern").
  */
 export function deal(s: State): State {
   let tray: Piece[] = [];
-  const tries = s.mode === "hard" ? 1 : 24;
+  const tries = 24;
   for (let t = 0; t < tries; t++) {
     const rand = mulberry32(s.seed * 7919 + s.deals * 104729 + t * 15485863);
     tray = [0, 1, 2].map((k) => {

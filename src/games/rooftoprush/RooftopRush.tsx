@@ -4,7 +4,8 @@ import { No3d } from "@/games/shared/No3d";
 import { takePlayLink } from "../shared/playLink";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { DROPS, THROWS, Race, Runner, Power } from "./engine";
-import { isMuted, isMusicOn, releaseMusic, requestMusic, setMusic, setMusicIntensity, setMusicTrack, setMuted, unlock } from "../shared/sfx";
+import { AudioMenu } from "../shared/AudioMenu";
+import { releaseMusic, requestMusic, setMusicIntensity, setMusicTrack, unlock } from "../shared/sfx";
 import { LOOKS, addCoins, buyOrWear, currentLook, item, owned, wallet, type Look, type LookKind } from "./looks";
 import { harbourMusic, rooftopMusic, rrSfx } from "./audio";
 import { loadRunnerModel } from "./model";
@@ -22,7 +23,9 @@ const loadRunner = () => {
 // start the downloads the moment the game's code arrives (not after the menu has mounted): the menu's runner used to
 // show up seconds after the rest
 if (typeof window !== "undefined") { loadRunner().catch(() => {}); loadEnvTextures(); }
-import { harbourKit, loadEnvTextures, loadHarbourKit } from "./assets";
+import { ENV_URLS, HARBOUR_URLS, harbourKit, loadEnvTextures, loadHarbourKit } from "./assets";
+import { pct, useLoadProgress } from "../shared/loadProgress";
+import { LoadRing } from "../shared/LoadRing";
 import { World, type MapId } from "./world";
 import { LookIcon } from "./LookIcons";
 import m from "./menu.module.css";
@@ -36,6 +39,7 @@ import { levelFromXp } from "../shared/level";
 import { useSponsorSpotImage } from "../shared/SponsorContext";
 import { SponsorEndBrand } from "../shared/SponsorMark";
 import type { Locale } from "@/lib/i18n";
+import { gameName } from "@/lib/gameNames";
 
 const COLORS = ["#c8f53b", "#ff6b2c", "#9b6dd6", "#1fd1c1", "#ff7aa8", "#ffd166", "#5b8def", "#ef476f"];
 const NAMES = ["You", "Maya", "Leo", "Ana", "Kai", "Zed", "Rio", "Ivy"];
@@ -189,6 +193,16 @@ export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
   const stage = useRef<World | null>(null);
   const [kitReady, setKitReady] = useState(() => !!harbourKit());
   useEffect(() => { if (roomMap === "harbour" && !kitReady) void loadHarbourKit().finally(() => setKitReady(true)); }, [roomMap, kitReady]);
+  // how much of the runner and the roofs has arrived: the ring where the runner will stand and the Play button fill with it
+  const menuReady = ready && (roomMap !== "harbour" || kitReady);
+  const loadFrac = useLoadProgress({
+    files: [CHARS.boy.file, ...(currentLook().char === "c-girl" ? [CHARS.girl.file] : []), ...ENV_URLS, ...(roomMap === "harbour" ? HARBOUR_URLS : [])],
+    on: !menuReady,
+  });
+  const playFill = menuReady ? undefined : ({ "--p": loadFrac ?? 0 } as React.CSSProperties);
+  // Play pressed while still loading: say so on the button (start() waits for the files, then runs the race)
+  const [starting, setStarting] = useState(false);
+  const playLabel = starting && !menuReady ? `${t.play} ${pct(loadFrac)}`.trim() : t.play;
   const [narrow, setNarrow] = useState(false);
   const [joinOpen, setJoinOpen] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -246,7 +260,9 @@ export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
   useEffect(() => { loadRunner().catch(() => {}); loadEnvTextures(); }, []);
   const start = useCallback(async () => {
     unlock();
+    setStarting(true);
     try { await Promise.all([loadRunner(), loadEnvTextures(), map === "harbour" ? loadHarbourKit() : null]); } catch { /* drawn without what failed to load */ }
+    setStarting(false);
     const seed = (Math.random() * 1e9) | 0;
     const lk = currentLook(), mine = item(lk.hoodie).color;
     // your hoodie colour from the shop; a bot that would wear the same colour gets yours instead
@@ -358,9 +374,7 @@ export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
   }, []);
 
   // own music while the game is open
-  const [snd, setSnd] = useState({ sfx: false, music: false });
   useEffect(() => {
-    setSnd({ sfx: !isMuted(), music: isMusicOn() });
     requestMusic();
     return () => { setMusicTrack(null); releaseMusic(); };
   }, []);
@@ -716,23 +730,15 @@ export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
   const numBtns = (ns: number[]) => ns.map((n) => (
     <button type="button" key={n} className={runners === n ? m.on : ""} onClick={() => setRunners(n)} aria-label={t.nRunners(n)} style={narrow ? { width: 40 } : undefined}>{n}</button>
   ));
-  const soundBtns = (
-    <>
-      <button type="button" className={`${m.ico} ${snd.sfx ? "" : m.icoOff}`} aria-label={snd.sfx ? t.sfxOn : t.sfxOff} onClick={() => { unlock(); setMuted(snd.sfx); setSnd({ ...snd, sfx: !snd.sfx }); }}>
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" />{snd.sfx ? <path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" /> : <path d="M17 9l5 6M22 9l-5 6" />}</svg>
-      </button>
-      <button type="button" className={`${m.ico} ${snd.music ? "" : m.icoOff}`} aria-label={snd.music ? t.musicOn : t.musicOff} onClick={() => { unlock(); setMusic(!snd.music); setSnd({ ...snd, music: !snd.music }); }}>
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 18V5l11-2v13" /><circle cx="6.5" cy="18" r="2.5" fill="currentColor" /><circle cx="17.5" cy="16" r="2.5" fill="currentColor" />{!snd.music && <path d="M3 3l18 18" />}</svg>
-      </button>
-    </>
-  );
+  const soundBtns = <AudioMenu locale={locale} className={m.ico} />;
+
   const joinForm = (
     <form className={m.join} onSubmit={(e) => { e.preventDefault(); const c = cleanCode(codeIn); if (validCode(c)) void table.join(c); }}>
       <input value={codeIn} onChange={(e) => setCodeIn(e.target.value)} placeholder={t.partyCode} maxLength={8} aria-label={t.partyCode} autoFocus />
       <button type="submit" className={`${m.btn} ${m.ghost}`} disabled={!validCode(cleanCode(codeIn))}>{t.join}</button>
     </form>
   );
-  const problemNote = table.problem ? <p className={m.note}>{table.problem === "full" ? t.full : table.problem === "gone" ? t.gone : t.offline}</p> : null;
+  const problemNote = table.problem ? <p className={m.note}>{table.problem === "full" || table.problem === "started" ? t.full : table.problem === "gone" ? t.gone : t.offline}</p> : null;
 
   return (
     <div className={s.wrap} ref={wrap} onPointerDown={down} onPointerUp={up} onPointerCancel={() => { touch.current = null; }}
@@ -795,7 +801,7 @@ export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
                   <kbd className={s.pwKey}>E</kbd>
                 </div>
               )}
-              <span className={`${m.slot} ${m.hudSlot} ${s.tools}`} data-player-tools />
+              <span className={`${m.slot} ${m.hudSlot} ${s.tools}`} data-player-tools data-page-tools />
             </div>
             {/* the feed: what just happened */}
             <div className={s.feed}>
@@ -876,9 +882,9 @@ export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
               <div className={m.tr}>
                 <span className={m.coins}><i className={m.coin} />{coinsNow}</span>
                 {soundBtns}
-                <span className={m.slot} data-player-tools />
+                <span className={m.slot} data-player-tools data-page-tools />
               </div>
-              {ready && (roomMap !== "harbour" || kitReady) ? runnerPick : <div className={m.loading} role="progressbar" aria-busy="true"><i /></div>}
+              {menuReady ? runnerPick : <LoadRing className={m.loading} frac={loadFrac} label={gameName("rooftop", locale)} />}
               {narrow ? (
                 <div className={m.phoneBottom}>
                   {problemNote}
@@ -891,7 +897,7 @@ export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
                   </div>
                   <div className={m.row}>
                     {table.available && <button type="button" className={`${m.btn} ${m.friends}`} onClick={() => void table.invite(8, { mode: "duos", map })}>{t.friends}</button>}
-                    <button type="button" className={`${m.btn} ${m.play}`} style={{ flex: 1.5 }} onClick={start}>{t.play}</button>
+                    <button type="button" className={`${m.btn} ${m.play} ${menuReady ? "" : "gl-fill"}`} style={{ flex: 1.5, ...playFill }} onClick={start} aria-busy={!menuReady || undefined}>{playLabel}</button>
                   </div>
                   {table.available && !joinOpen && <button type="button" className={m.link} onClick={() => setJoinOpen(true)}>{t.haveCode} <u>{t.join}</u></button>}
                 </div>
@@ -911,7 +917,7 @@ export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
                     {problemNote}
                     {table.available && (joinOpen ? joinForm : <button type="button" className={m.link} onClick={() => setJoinOpen(true)}>{t.haveCode} <u>{t.join}</u></button>)}
                     {table.available && <button type="button" className={`${m.btn} ${m.friends}`} onClick={() => void table.invite(8, { mode: "duos", map })}>{t.playFriends}</button>}
-                    <button type="button" className={`${m.btn} ${m.play}`} onClick={start}>{t.play}</button>
+                    <button type="button" className={`${m.btn} ${m.play} ${menuReady ? "" : "gl-fill"}`} style={playFill} onClick={start} aria-busy={!menuReady || undefined}>{playLabel}</button>
                   </div>
                 </>
               )}
@@ -925,7 +931,7 @@ export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
                 <button type="button" className={m.ico} onClick={() => { setShop(false); setPick(null); spin.current = 0; }} aria-label={t.back}>←</button>
                 <span className={m.partyName}>{t.looks}</span>
               </div>
-              <div className={m.tr}><span className={m.coins}><i className={m.coin} />{coinsNow}</span><span className={m.slot} data-player-tools /></div>
+              <div className={m.tr}><span className={m.coins}><i className={m.coin} />{coinsNow}</span><span className={m.slot} data-player-tools data-page-tools /></div>
               <div className={m.spinHint}>{t.spin}</div>
               <div className={m.shopPanel} key={lookV}>
                 <div className={m.seg}>
@@ -1010,7 +1016,7 @@ export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
                         onClick={() => { if (navigator.share) void navigator.share({ title: "Rooftop Scramble", text: t.shareText(showCode(v.code)), url: partyLink }).catch(() => {}); else void navigator.clipboard?.writeText(partyLink); }}>
                         {t.invite}
                       </button>
-                      <span className={m.slot} data-player-tools />
+                      <span className={m.slot} data-player-tools data-page-tools />
                     </div>
                   </div>
                   <div className={m.lobbyBottom}>

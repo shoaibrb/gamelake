@@ -90,7 +90,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "La versión de GameLake lleva el juego a la orilla soleada de un lago. Los topos salen de agujeros de barro en el prado, y dos extras lo hacen más interesante que el original de recreativa: **topos dorados** que valen cinco veces más y una **tortuga dormilona** con gorro de dormir que te resta puntos si le das. Las rondas duran 60 segundos y se aceleran sobre la marcha, y golpear topos seguidos crea un **combo** que multiplica tus puntos.",
+          text: "La versión de GameLake lleva el juego a una caseta de feria de noche. Los topos salen de agujeros con borde dorado en un mostrador de fieltro verde, y dos extras lo hacen más interesante que el original de recreativa: **topos dorados** que valen cinco veces más y un **topito dormilón** con gorro de dormir que te resta puntos si le das. Las rondas duran 60 segundos y se aceleran sobre la marcha, y golpear topos seguidos crea un **combo** que multiplica tus puntos.",
         },
         {
           type: "diagram",
@@ -103,9 +103,9 @@ const article: TranslatedArticle = {
               { hole: 4, kind: "gold" },
             ],
           },
-          alt: "El campo Fácil de GameLake: seis agujeros de barro en dos filas sobre un prado verde. Un topo marrón asoma al fondo a la izquierda, la tortuga dormilona con gorro azul al fondo a la derecha y un topo dorado con corona delante en el centro.",
+          alt: "El campo Fácil de GameLake: seis agujeros con borde dorado en dos filas sobre el fieltro verde de la caseta. Un topo marrón asoma al fondo a la izquierda, el topito dormilón con gorro azul al fondo a la derecha y un topo dorado con corona delante en el centro.",
           caption:
-            "El campo Fácil de GameLake: un topo marrón (10 puntos), la tortuga dormilona (déjala en paz) y un topo dorado (50 puntos).",
+            "El campo Fácil de GameLake: un topo marrón (10 puntos), el topito dormilón (déjalo en paz) y un topo dorado (50 puntos).",
         },
         {
           type: "p",

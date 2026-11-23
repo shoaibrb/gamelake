@@ -11,45 +11,73 @@ import {
   traceShot,
   type Power,
 } from "@/games/brickbreaker/engine";
-import { Arrow, C, Svg } from "./Diagram";
+import { Arrow, Svg } from "./Diagram";
 
 /*
- * Brick Breaker field in the game's Sunset Arcade look, in the game's own units (240 wide). Bricks use
+ * Brick Breaker field in the game's Corner Café look, in the game's own units (240 wide). Bricks use
  * the level legend; a shot is traced with the game's engine (the same bounces, the same bricks breaking),
- * so the drawing always matches what the game does.
+ * so the drawing always matches what the game does. Colours copy src/games/brickbreaker/draw.ts.
  */
 const COLS = [
-  ["#FFE3F0", "#FF4FA3", "#8A0E52"],
-  ["#FFF6D0", "#FFB020", "#8A5200"],
-  ["#F0FFD0", "#9BE22A", "#3A6A06"],
-  ["#E0FCFF", "#22D3EE", "#0A5A6A"],
-  ["#EFE3FF", "#9B6BFF", "#3A1580"],
-  ["#FFE6D6", "#FF7A3D", "#8A2A06"],
+  ["#FBE4E0", "#F1BDB6", "#B9756E"],
+  ["#EAF1E2", "#CADBBA", "#80996C"],
+  ["#FCF1D6", "#F5DEA6", "#B8975A"],
+  ["#EEE8F6", "#D3C8E6", "#8C7CA8"],
+  ["#E6F2F5", "#C2DDE4", "#6E97A4"],
+  ["#FCE8DC", "#F6CDB4", "#BC8464"],
 ];
+const INK = "#5B4638";
 const POWER_COL: Record<Power, string> = {
-  wide: "#FFB020",
-  multi: "#9B6BFF",
-  slow: "#22D3EE",
-  sticky: "#9BE22A",
-  laser: "#FF5A6A",
-  fire: "#FF7A3D",
-  shield: "#7CF2E0",
-  magnet: "#FF4FA3",
-  shrink: "#C2283E",
-  fast: "#C2283E",
+  wide: "#E7B35A",
+  multi: "#B49CD0",
+  slow: "#8FBCCB",
+  sticky: "#A3C08C",
+  laser: "#E09A8C",
+  fire: "#EBA27E",
+  shield: "#9CCFC2",
+  magnet: "#E5A0B6",
+  shrink: "#8A4E4A",
+  fast: "#8A4E4A",
 };
 
-/** A glossy chrome brick: a dark base, a light-to-dark face and a white shine. */
-function Chrome({ x, y, col, o }: { x: number; y: number; col: string[]; o: number }) {
+/** A soft rounded tile: an edge colour under a light top. */
+function Tile({ x, y, col, o }: { x: number; y: number; col: string[]; o: number }) {
   const w = BW - 0.8;
   const h = BH - 0.8;
   return (
     <g opacity={o}>
-      <rect x={x + 0.4} y={y + 1.3} width={w} height={h - 0.9} rx={1.6} fill={col[2]} />
-      <rect x={x + 0.4} y={y + 0.4} width={w} height={h - 0.9} rx={1.6} fill={col[1]} />
-      <rect x={x + 0.4} y={y + 0.4} width={w} height={(h - 0.9) * 0.45} rx={1.4} fill={col[0]} opacity={0.75} />
-      <rect x={x + 2} y={y + 1.5} width={w * 0.42} height={0.9} rx={0.45} fill="#fff" opacity={0.8} />
+      <rect x={x + 0.4} y={y + 1.1} width={w} height={h - 0.7} rx={2.2} fill={col[2]} opacity={0.55} />
+      <rect x={x + 0.4} y={y + 0.4} width={w} height={h - 0.9} rx={2.2} fill={col[1]} />
+      <rect x={x + 1.4} y={y + 1} width={w - 2} height={(h - 0.9) * 0.4} rx={1.4} fill={col[0]} opacity={0.8} />
     </g>
+  );
+}
+
+/** The small white shape on each colour (circle, triangle, square, diamond, plus, heart). */
+function Mark({ shape, x, y }: { shape: number; x: number; y: number }) {
+  const r = 1.5;
+  const f = "#fff";
+  switch (shape % 6) {
+    case 0:
+      return <circle cx={x} cy={y} r={r} fill={f} />;
+    case 1:
+      return <path d={`M${x} ${y - r * 1.1} L${x + r * 1.2} ${y + r} L${x - r * 1.2} ${y + r}Z`} fill={f} />;
+    case 2:
+      return <rect x={x - r} y={y - r} width={r * 2} height={r * 2} rx={0.4} fill={f} />;
+    case 3:
+      return <path d={`M${x} ${y - r * 1.3} L${x + r * 1.2} ${y} L${x} ${y + r * 1.3} L${x - r * 1.2} ${y}Z`} fill={f} />;
+    case 4:
+      return <path d={`M${x - r * 1.2} ${y} H${x + r * 1.2} M${x} ${y - r * 1.2} V${y + r * 1.2}`} stroke={f} strokeWidth={1.1} strokeLinecap="round" />;
+    default:
+      return <path d={`M${x} ${y + r * 1.1} C${x - r * 2} ${y - r * 0.3} ${x - r * 0.7} ${y - r * 1.6} ${x} ${y - r * 0.5} C${x + r * 0.7} ${y - r * 1.6} ${x + r * 2} ${y - r * 0.3} ${x} ${y + r * 1.1}Z`} fill={f} />;
+  }
+}
+
+function Hits({ n, x, y }: { n: number; x: number; y: number }) {
+  return (
+    <text x={x} y={y} textAnchor="middle" fontSize={5} fontWeight={800} fill={INK} opacity={0.75}>
+      {n}
+    </text>
   );
 }
 
@@ -57,27 +85,35 @@ function Brick({ x, y, ch, faded }: { x: number; y: number; ch: string; faded?: 
   const w = BW - 0.8;
   const h = BH - 0.8;
   const o = faded ? 0.28 : 1;
+  const cx = x + BW / 2;
+  const cy = y + BH / 2;
   if (ch === "#")
     return (
       <g opacity={o}>
-        <rect x={x + 0.4} y={y + 0.4} width={w} height={h} rx={1.4} fill="#1E0F38" />
-        <rect x={x + 0.9} y={y + 0.9} width={w - 1} height={h - 1} rx={1.1} fill="none" stroke="#FF5AC8" strokeOpacity={0.75} strokeWidth={0.6} />
+        <rect x={x + 0.4} y={y + 0.4} width={w} height={h} rx={1.6} fill="#6E5444" />
+        <rect x={x + 1.2} y={y + 1.1} width={w - 1.6} height={h * 0.35} rx={1} fill="#8A6E5C" />
       </g>
     );
-  if (ch === "S") return <Chrome x={x} y={y} col={["#FFFFFF", "#C9CEE6", "#5E6280"]} o={o} />;
+  if (ch === "S")
+    return (
+      <g opacity={o}>
+        <Tile x={x} y={y} col={["#F6F2EC", "#DCD5CB", "#ADA397"]} o={1} />
+        <Hits n={2} x={cx} y={cy + 1.8} />
+      </g>
+    );
   if (ch === "I")
     return (
       <g opacity={o}>
-        <rect x={x + 0.4} y={y + 1.2} width={w} height={h - 0.8} rx={1.2} fill="#3CAAD2" />
-        <rect x={x + 0.4} y={y + 0.4} width={w} height={h - 0.8} rx={1.2} fill="#A6EEFF" />
-        <path d={`M${x + 2} ${y + 0.6} L${x + 6} ${y + 0.6} L${x + 4} ${y + h * 0.55}Z`} fill="#fff" opacity={0.8} />
+        <Tile x={x} y={y} col={["#FFFFFF", "#DDEFF2", "#B5D3D8"]} o={1} />
+        <path d={`M${x + 2.4} ${y + 1.2} L${x + 5.4} ${y + 1.2} L${x + 3.6} ${y + h * 0.6}Z`} fill="#fff" opacity={0.9} />
+        <Hits n={3} x={cx} y={cy + 1.8} />
       </g>
     );
   if (ch === "T")
     return (
       <g opacity={o}>
-        <Chrome x={x} y={y} col={["#FFD0C0", "#E0322A", "#6E0E0A"]} o={1} />
-        <text x={x + BW / 2} y={y + BH / 2 + 1.6} textAnchor="middle" fontSize={5.4} fontWeight={900} fill="#FFF2E0">
+        <Tile x={x} y={y} col={["#FCE3D9", "#E5A08A", "#C47A64"]} o={1} />
+        <text x={cx} y={cy + 1.7} textAnchor="middle" fontSize={5} fontWeight={900} fill="#fff">
           TNT
         </text>
       </g>
@@ -85,44 +121,43 @@ function Brick({ x, y, ch, faded }: { x: number; y: number; ch: string; faded?: 
   if (ch === "C")
     return (
       <g opacity={o}>
-        <rect x={x + 0.4} y={y + 0.4} width={w} height={h} rx={1.4} fill="#1E284E" />
-        <ellipse cx={x + BW / 2} cy={y + BH / 2 + 0.6} rx={3.1} ry={2.6} fill="#1FB8AE" />
-        <circle cx={x + BW / 2} cy={y + BH / 2 - 2.4} r={1.4} fill="#9BE22A" />
-        {[0, 1, 2, 3, 4].map((k) => (
-          <path key={k} d={`M${x + 2 + k * ((w - 3.2) / 4)} ${y + 0.6} V${y + h}`} stroke="#D8DCE8" strokeWidth={0.8} />
+        <Tile x={x} y={y} col={["#F4EADB", "#D9BF9B", "#B69472"]} o={1} />
+        {[0, 1, 2].map((k) => (
+          <path key={k} d={`M${x + 2} ${y + 2.4 + k * 2.2} H${x + w - 1.2}`} stroke="#B69472" strokeWidth={0.5} />
         ))}
+        <circle cx={cx} cy={cy - 0.4} r={2.6} fill="#F3D9B8" stroke={INK} strokeWidth={0.35} />
+        <path d={`M${cx - 2.4} ${cy - 1.8} l0.6 -1.9 l1.2 1.2 M${cx + 2.4} ${cy - 1.8} l-0.6 -1.9 l-1.2 1.2`} fill="#F3D9B8" stroke={INK} strokeWidth={0.35} />
+        <path d={`M${cx - 1.3} ${cy - 0.3} q0.5 0.4 1 0 M${cx + 0.3} ${cy - 0.3} q0.5 0.4 1 0`} stroke={INK} strokeWidth={0.35} fill="none" />
       </g>
     );
   if (ch === "G")
     return (
       <g opacity={o}>
-        <Chrome x={x} y={y} col={["#FFFBE0", "#FFC52E", "#8A5A00"]} o={1} />
-        <circle cx={x + BW / 2} cy={y + BH / 2 - 0.3} r={2.7} fill="#FFF8DD" stroke="#B87400" strokeWidth={0.7} />
+        <Tile x={x} y={y} col={["#FBEFCF", "#E7C27A", "#C79A45"]} o={1} />
+        <circle cx={cx} cy={cy - 0.3} r={2.7} fill="#FFF6DE" stroke="#C79A45" strokeWidth={0.6} />
       </g>
     );
   const mover = ch >= "1" && ch <= "6";
   const d = mover ? ch.charCodeAt(0) - 49 : ch.charCodeAt(0) - 97;
-  if (mover)
-    // a moving brick: arrows each side show it slides
-    return (
-      <g opacity={o}>
-        <Chrome x={x} y={y} col={COLS[d % 6] ?? COLS[0]} o={1} />
-        <path d={`M${x - 2} ${y + BH / 2} l3.5 -3 v6Z M${x + BW + 2} ${y + BH / 2} l-3.5 -3 v6Z`} fill="#fff" opacity={0.85} />
-      </g>
-    );
-  return <Chrome x={x} y={y} col={COLS[d % 6] ?? COLS[0]} o={o} />;
+  const col = COLS[d % 6] ?? COLS[0];
+  return (
+    <g opacity={o}>
+      <Tile x={x} y={y} col={col} o={1} />
+      <Mark shape={d} x={cx} y={cy - 0.2} />
+      {mover && <path d={`M${x - 2} ${cy} l3.5 -3 v6Z M${x + BW + 2} ${cy} l-3.5 -3 v6Z`} fill={INK} opacity={0.7} />}
+    </g>
+  );
 }
 
 /** A capsule with the power's mark. */
 function Bubble({ k, x, y, s = 1 }: { k: Power; x: number; y: number; s?: number }) {
   const w = 13;
   const h = 6.4;
-  const ink = "#fff";
+  const ink = INK;
   return (
     <g transform={s === 1 ? undefined : `translate(${x} ${y}) scale(${s}) translate(${-x} ${-y})`}>
-      <rect x={x - w / 2} y={y - h / 2 + 0.8} width={w} height={h} rx={h / 2} fill="#1A0A30" />
-      <rect x={x - w / 2} y={y - h / 2} width={w} height={h} rx={h / 2} fill={POWER_COL[k]} />
-      <rect x={x - w / 2 + 1.5} y={y - h / 2 + 0.6} width={w - 3} height={1.6} rx={0.8} fill="#fff" opacity={0.55} />
+      <rect x={x - w / 2} y={y - h / 2 + 0.7} width={w} height={h} rx={h / 2} fill="#000" opacity={0.12} />
+      <rect x={x - w / 2} y={y - h / 2} width={w} height={h} rx={h / 2} fill="#FFFAF4" stroke={POWER_COL[k]} strokeWidth={1.2} />
       {(k === "wide" || k === "shrink") && (
         <path
           d={
@@ -148,17 +183,14 @@ function Bubble({ k, x, y, s = 1 }: { k: Power; x: number; y: number; s?: number
   );
 }
 
-/** The chrome paddle with its neon stripe and orange end caps. */
+/** The paddle: a cocoa wooden tray with a cream rim. */
 function Log({ x, w }: { x: number; w: number }) {
   const y = PADDLE_Y;
   return (
     <g>
-      <rect x={x - w / 2} y={y + 1} width={w} height={8} rx={4} fill="#5A5E80" />
-      <rect x={x - w / 2} y={y} width={w} height={8} rx={4} fill="#E8ECF8" />
-      <rect x={x - w / 2} y={y + 4} width={w} height={4} rx={2} fill="#A9AECB" />
-      <rect x={x - w * 0.34} y={y + 2} width={w * 0.68} height={1.9} rx={0.95} fill="#FF4FA3" />
-      <rect x={x - w / 2 - 1.2} y={y - 0.8} width={3.4} height={9.6} rx={1.4} fill="#FF7A3D" />
-      <rect x={x + w / 2 - 2.2} y={y - 0.8} width={3.4} height={9.6} rx={1.4} fill="#FF7A3D" />
+      <rect x={x - w / 2} y={y + 1.2} width={w} height={7.4} rx={3.7} fill="#000" opacity={0.12} />
+      <rect x={x - w / 2} y={y} width={w} height={7.4} rx={3.7} fill="#8F6D57" />
+      <rect x={x - w / 2 + 1.2} y={y + 1} width={w - 2.4} height={2} rx={1} fill="#F5EBE0" opacity={0.8} />
     </g>
   );
 }
@@ -184,14 +216,13 @@ export function BrickBreaker({
     <Svg alt={alt} viewBox={`0 ${top} ${W} ${vh}`} maxWidth={d.maxWidth ?? 360}>
       <defs>
         <linearGradient id="bbWater" x1="0" x2="0" y1="0" y2="1">
-          <stop offset="0" stopColor="#1E0B42" />
-          <stop offset="0.55" stopColor="#3A1258" />
-          <stop offset="1" stopColor="#7A2470" />
+          <stop offset="0" stopColor="#F8F0E6" />
+          <stop offset="1" stopColor="#EFE2D2" />
         </linearGradient>
       </defs>
       <rect x={0} y={top} width={W} height={vh} rx={10} fill="url(#bbWater)" />
       {WATER_Y < top + vh && (
-        <rect x={0} y={WATER_Y} width={W} height={H - WATER_Y} fill="#1A0830" />
+        <rect x={0} y={WATER_Y} width={W} height={H - WATER_Y} fill="#B9967A" />
       )}
       {bricks.map((b) => (
         <Brick
@@ -213,7 +244,7 @@ export function BrickBreaker({
             height={BH + 1}
             rx={1.6}
             fill="none"
-            stroke={C.lime}
+            stroke="#C9884E"
             strokeWidth={1.6}
           />
         ))}
@@ -232,7 +263,7 @@ export function BrickBreaker({
                 x2={x0 + Math.sin(a) * len}
                 y2={PADDLE_Y - 2 - Math.cos(a) * len}
                 color={
-                  u === 0 ? C.cream : Math.abs(u) === 1 ? C.orange : C.lime
+                  u === 0 ? INK : Math.abs(u) === 1 ? "#C47A64" : "#80996C"
                 }
                 width={1.6}
               />
@@ -245,13 +276,13 @@ export function BrickBreaker({
           <polyline
             points={shot.pts.map(([x, y]) => `${x},${y}`).join(" ")}
             fill="none"
-            stroke="#fff"
-            strokeWidth={1.6}
+            stroke={INK}
+            strokeWidth={1.4}
             strokeDasharray="1 4"
             strokeLinecap="round"
           />
           {shot.pts.slice(1, -1).map(([x, y], i) => (
-            <circle key={i} cx={x} cy={y} r={1.6} fill={C.lime} />
+            <circle key={i} cx={x} cy={y} r={1.6} fill="#C9884E" />
           ))}
         </g>
       )}
@@ -260,9 +291,8 @@ export function BrickBreaker({
       ))}
       {d.ball && (
         <g>
-          <circle cx={d.ball[0]} cy={d.ball[1]} r={BALL_R * 2.6} fill="#FFD36A" opacity={0.3} />
-          <circle cx={d.ball[0]} cy={d.ball[1]} r={BALL_R} fill="#FFF6D6" />
-          <circle cx={d.ball[0] - 1} cy={d.ball[1] - 1.2} r={1} fill="#fff" />
+          <circle cx={d.ball[0] + 0.6} cy={d.ball[1] + 0.8} r={BALL_R} fill="#000" opacity={0.15} />
+          <circle cx={d.ball[0]} cy={d.ball[1]} r={BALL_R} fill="#FFFAF0" stroke="#C9A688" strokeWidth={0.6} />
         </g>
       )}
       {PADDLE_Y < top + vh && <Log x={paddle} w={pw} />}

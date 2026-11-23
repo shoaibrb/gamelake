@@ -1,5 +1,5 @@
 import { AdvertiseLink } from "./AdvertiseLink";
-import Link from "next/link";
+import { IntentLink as Link } from "@/components/IntentLink";
 import type { ReactNode } from "react";
 import {
   getDictionary,
@@ -16,7 +16,8 @@ import { HeaderMe } from "./HeaderMe";
 import { RematchInbox } from "./RematchInbox";
 import { TableNotices } from "./TableNotices";
 import { ErrorLogger } from "./ErrorLogger";
-import { OfflineWatcher } from "./Offline";
+import { NavProgress } from "./NavProgress";
+import { OfflineWatcher } from "./OfflineWatcher";
 import { AppLinks } from "./AppMode";
 import { HeaderSearch } from "./HeaderSearch";
 import { AchievementToast } from "./AchievementToast";
@@ -24,7 +25,9 @@ import { ConsentBanner, CookieSettingsLink } from "./ConsentBanner";
 import { dailyHubPath } from "@/lib/dailyRoute";
 import { developersPath } from "@/lib/developerStrings";
 import { contributePath, contributeStrings } from "@/lib/contributeStrings";
-import { games, gamesSegment, type Category, type Game } from "@/lib/games";
+import { games, type Game } from "@/lib/games";
+import { gamesSegment } from "@/lib/gameRoute";
+import { type Category } from "@/lib/gameCovers";
 import { HeaderMenu } from "./HeaderMenu";
 import { CouplesHeart } from "./CouplesHeart";
 import { LangFlag } from "./LangFlag";
@@ -33,10 +36,28 @@ import { christmasPath, christmasSeason, christmasWords } from "@/lib/christmas"
 import { valentinePath, valentineWords } from "@/lib/valentine";
 import { newYearPath, newYearWords } from "@/lib/newyear";
 import { parkourPath, parkourWords } from "@/lib/parkour";
+import { twoPath, twoWords } from "@/lib/twoPlayerGames";
+import { ioPath, ioWords } from "@/lib/ioGames";
 import { friendsPath, friendsWords } from "@/lib/friendsGames";
 import { categoryPath } from "@/lib/categories";
 import s from "./site.module.css";
 import ev from "./eventShell.module.css";
+
+/** Screen-reader names for the logo link and the header/footer menus. */
+const landmarks: Record<Locale, { home: string; main: string; footer: string }> = {
+  en: { home: "GameLake home", main: "Main menu", footer: "Footer" },
+  es: { home: "Inicio de GameLake", main: "Menú principal", footer: "Pie de página" },
+  pt: { home: "Página inicial do GameLake", main: "Menu principal", footer: "Rodapé" },
+  tr: { home: "GameLake ana sayfası", main: "Ana menü", footer: "Alt bilgi" },
+  fr: { home: "Accueil GameLake", main: "Menu principal", footer: "Pied de page" },
+  de: { home: "GameLake-Startseite", main: "Hauptmenü", footer: "Fußzeile" },
+  pl: { home: "Strona główna GameLake", main: "Menu główne", footer: "Stopka" },
+  it: { home: "Home di GameLake", main: "Menu principale", footer: "Piè di pagina" },
+  nl: { home: "GameLake-startpagina", main: "Hoofdmenu", footer: "Voettekst" },
+  sv: { home: "GameLakes startsida", main: "Huvudmeny", footer: "Sidfot" },
+  ja: { home: "GameLakeホーム", main: "メインメニュー", footer: "フッター" },
+  ko: { home: "GameLake 홈", main: "메인 메뉴", footer: "바닥글" },
+};
 
 /** "Language", in each language (the language menu's name for screen readers). */
 const LANGUAGE_LABEL: Record<Locale, string> = {
@@ -51,6 +72,7 @@ const LANGUAGE_LABEL: Record<Locale, string> = {
   nl: "Taal",
   sv: "Språk",
   ja: "言語",
+  ko: "언어",
 };
 
 import { LogoMark } from "./LogoMark";
@@ -110,7 +132,7 @@ export function SiteShell({
         <Link
           href={localePath(locale)}
           className={s.logo}
-          aria-label="GameLake home"
+          aria-label={landmarks[locale].home}
         >
           <LogoMark />
           <span className={s.wordmark}>gamelake</span>
@@ -120,7 +142,7 @@ export function SiteShell({
           action={localePath(locale)}
           t={{ label: t.searchLabel, placeholder: t.searchPlaceholder, ...t.search }}
         />
-        <nav className={s.nav} aria-label="Main">
+        <nav className={s.nav} aria-label={landmarks[locale].main}>
           {/* Games menu and Daily went on 16 Nov 2026 (Shoaib): Home's filters browse, the footer links the categories,
               Daily is on Me's Today strip. Each item has the phone tab bar's icon. */}
           <Link href={localePath(locale, "together/")} className={s.navItem}>
@@ -171,7 +193,7 @@ export function SiteShell({
       <footer className={`${s.footer} ${look ? `${ev.ftr} ${ev[look]}` : ""}`} data-app-hide data-build={process.env.NEXT_PUBLIC_BUILD}>
         <div className={s.footerInner}>
           <div className={s.footerTop}>
-            <Link href={localePath(locale)} className={s.footerLogo} aria-label="GameLake home">
+            <Link href={localePath(locale)} className={s.footerLogo} aria-label={landmarks[locale].home}>
               <span className={s.footerWordmark}>gamelake</span>
             </Link>
             <nav className={s.footerRow} aria-label={t.search.games}>
@@ -187,6 +209,8 @@ export function SiteShell({
               <Link href={valentinePath(locale)}>{valentineWords[locale].nav}</Link>
               <Link href={parkourPath(locale)}>{parkourWords[locale].nav}</Link>
               <Link href={friendsPath(locale)}>{friendsWords[locale].nav}</Link>
+              {twoPath(locale) && <Link href={twoPath(locale)!}>{twoWords[locale]!.nav}</Link>}
+              {ioPath(locale) && <Link href={ioPath(locale)!}>{ioWords[locale]!.nav}</Link>}
               {hasGuides(locale) && <Link href={guidesIndexPath(locale)}>{guideStrings[locale].guides}</Link>}
             </nav>
           </div>
@@ -229,7 +253,7 @@ export function SiteShell({
           </nav>
           <div className={s.footerBar}>
             <span>© {new Date().getFullYear()} GameLake</span>
-            <nav className={s.footerRow} aria-label="Footer">
+            <nav className={s.footerRow} aria-label={landmarks[locale].footer}>
               <Link href={localePath(locale, "about/")}>{t.footer.about}</Link>
               <Link href={developersPath(locale)}>{t.footer.developers}</Link>
               <Link href={contributePath(locale)}>{contributeStrings[locale].nav}</Link>
@@ -249,6 +273,7 @@ export function SiteShell({
       <RematchInbox locale={locale} />
       <TableNotices locale={locale} />
       <ErrorLogger />
+      <NavProgress />
       <ConsentBanner locale={locale} />
       <TabBar locale={locale} />
     </>

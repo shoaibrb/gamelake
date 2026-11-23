@@ -41,7 +41,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Schiffe versenken ist das klassische Ratespiel zur See. Auf GameLake versteckt ihr, du und Hops, je fünf Boote auf einem 10×10-See, Reihen A bis J und Spalten 1 bis 10:",
+          text: "Schiffe versenken ist das klassische Ratespiel zur See. Auf GameLake versteckt ihr, du und Hops, je fünf Boote auf einer 10×10-Seekarte, Reihen A bis J und Spalten 1 bis 10:",
         },
         {
           type: "table",
@@ -66,14 +66,14 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Stell dir den See als Schachbrett vor. Ein Boot aus zwei oder mehr Feldern, waagerecht oder senkrecht, liegt immer auf mindestens einem dunklen **und** einem hellen Feld. Schießt du also nur auf die dunklen Felder, triffst du garantiert jedes Boot mindestens einmal, mit höchstens **50 statt 100 Schüssen**.",
+          text: "Stell dir die Seekarte als Schachbrett vor. Ein Boot aus zwei oder mehr Feldern, waagerecht oder senkrecht, liegt immer auf mindestens einem dunklen **und** einem hellen Feld. Schießt du also nur auf die dunklen Felder, triffst du garantiert jedes Boot mindestens einmal, mit höchstens **50 statt 100 Schüssen**.",
         },
         {
           type: "diagram",
           diagram: { kind: "seagrid", rows: CHECKER },
           alt: "Ein 10×10-Feld, auf dem jedes zweite Feld im Schachbrettmuster türkis eingefärbt ist, insgesamt 50 Felder.",
           caption:
-            "Die 50 türkisen Felder: Jedes Boot auf dem See muss mindestens eines davon berühren.",
+            "Die 50 türkisen Felder: Jedes Boot auf der Karte muss mindestens eines davon berühren.",
         },
         {
           type: "p",
@@ -103,9 +103,9 @@ const article: TranslatedArticle = {
             heat: true,
             numbers: true,
           },
-          alt: "Eine Wärmekarte des leeren 10×10-Sees. Jedes Feld zeigt, auf wie viele Arten die fünf Boote es abdecken könnten: 10 in den Ecken, bis 34 in den vier Feldern in der Mitte.",
+          alt: "Eine Wärmekarte der leeren 10×10-Seekarte. Jedes Feld zeigt, auf wie viele Arten die fünf Boote es abdecken könnten: 10 in den Ecken, bis 34 in den vier Feldern in der Mitte.",
           caption:
-            "Auf einem leeren See: auf wie viele Arten die fünf Boote über jedem Feld liegen könnten. Dunkleres Orange heißt wahrscheinlicher.",
+            "Auf einer leeren Seekarte: auf wie viele Arten die fünf Boote über jedem Feld liegen könnten. Dunkleres Orange heißt wahrscheinlicher.",
         },
         {
           type: "p",

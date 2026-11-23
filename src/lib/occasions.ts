@@ -44,7 +44,7 @@ export const OCCASIONS: Occasion[] = [
   {
     id: "valentines",
     emoji: "💘",
-    name: { en: "Valentine's Day", es: "San Valentín", pt: "Dia dos Namorados", tr: "Sevgililer Günü", fr: "Saint-Valentin", de: "Valentinstag", it: "San Valentino", pl: "Walentynki", nl: "Valentijnsdag", sv: "Alla hjärtans dag", ja: "バレンタインデー" },
+    name: { en: "Valentine's Day", es: "San Valentín", pt: "Dia dos Namorados", tr: "Sevgililer Günü", fr: "Saint-Valentin", de: "Valentinstag", it: "San Valentino", pl: "Walentynki", nl: "Valentijnsdag", sv: "Alla hjärtans dag", ja: "バレンタインデー", ko: "밸런타인데이" },
     ids: () => [...couplesAll().map((g) => g.id), "wordsearch-valentine", "crossword-valentine"],
     window: ["02-01", "02-15"],
     windows: { pt: ["06-01", "06-13"] },

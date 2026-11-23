@@ -632,6 +632,61 @@ const it: JigStrings = {
   },
 };
 
+const ko: JigStrings = {
+  pictureNames: {
+    "foxes": "호숫가의 여우들",
+    "balloons": "언덕 위의 열기구",
+    "reef": "산호초",
+    "puffins": "절벽 위의 퍼핀",
+    "pandas": "대나무 숲의 판다",
+    "garden": "꽃 정원",
+    "village": "호숫가 마을",
+    "savanna": "사바나의 동물들",
+    "cabin": "숲속의 오두막",
+    "owls": "밤의 부엉이",
+    "rainforest": "열대우림",
+    "penguins": "얼음 위의 펭귄",
+    "harbour": "배가 있는 항구",
+    "japanese-garden": "일본 정원",
+    "farm": "농장",
+    "meadow": "꽃이 핀 초원",
+  },
+  help: "트레이의 조각을 판 위로 끌어 놓으세요. 제자리에 가까워지면 딸깍 맞춰져요. 서로 맞는 조각은 하나로 붙어요.",
+  pieces: "조각",
+  moves: "이동",
+  ghost: "밑그림",
+  edges: "테두리",
+  picture: "그림",
+  pickTitle: "그림을 고르세요",
+  pictureN: (n) => `그림 ${n}`,
+  close: "닫기",
+  solved: "퍼즐 완성!",
+  solvedBody: "모든 조각을 맞췄어요. 다른 그림도 해 볼까요?",
+  race: {
+    intro: "둘 다 같은 그림이에요. 퍼즐을 먼저 완성하는 사람이 이겨요!",
+    help: "둘 다 같은 그림을 같은 모양으로 자른 조각을 받아요. 트레이의 조각을 판 위로 끌어 놓으세요. 밑그림과 테두리도 평소처럼 쓸 수 있어요. 모든 조각을 먼저 맞춘 사람이 이겨요.",
+  },
+  hop: {
+    start: "곧은 테두리가 있는 조각부터 찾아서 틀을 만들어 봐!",
+    nice: ["딸깍! 딱 맞아.", "바로 거기야!", "착! 잘했어."],
+    join: "그 두 개가 서로 맞아!",
+    frame: "테두리 완성! 이제 가운데를 채워 봐.",
+    half: "절반 왔어. 계속 가자!",
+    last: "딱 한 조각 남았어!",
+  },
+  teach: {
+    corner:
+      "이건 모서리 조각이에요. 곧은 면이 두 개라서 판의 모서리에 들어가요. 모서리는 시작하기 가장 쉬운 곳이에요.",
+    edge: (s) =>
+      `테두리부터 시작하세요. 곧은 면이 있는 조각은 가장자리에 들어가요. 이 조각은 곧은 면이 ${({ top: "위", bottom: "아래", left: "왼쪽", right: "오른쪽" } as Record<string, string>)[s]}에 있으니 ${({ top: "위", bottom: "아래", left: "왼쪽", right: "오른쪽" } as Record<string, string>)[s]} 가장자리를 따라 놓으세요.`,
+    sky: "색을 맞춰 보세요. 이 조각에는 하늘이 있으니 위쪽을 따라 들어가요.",
+    colour: (c, w) =>
+      `색을 맞춰 보세요. 이 조각은 대부분 ${({ blue: "파란색", teal: "청록색", green: "초록색", yellow: "노란색", orange: "주황색", pink: "분홍색", purple: "보라색", white: "흰색", dark: "어두운색", brown: "갈색" } as Record<string, string>)[c]}이라서 그림의 ${({ top: "위쪽", middle: "가운데", bottom: "아래쪽" } as Record<string, string>)[w]}과 같으니 그쪽에 들어가요.`,
+    next: (c) =>
+      `맞춘 곳에서부터 넓혀 가세요. 이 ${({ blue: "파란색", teal: "청록색", green: "초록색", yellow: "노란색", orange: "주황색", pink: "분홍색", purple: "보라색", white: "흰색", dark: "어두운색", brown: "갈색" } as Record<string, string>)[c]} 조각은 판에 이미 있는 조각 바로 옆에 들어가요. 튀어나온 부분이 들어갈 빈틈을 찾아보세요.`,
+  },
+};
+
 const ja: JigStrings = {
   pictureNames: {
     "foxes": "湖のほとりのキツネ",
@@ -805,5 +860,5 @@ export const jigStrings: Record<Locale, JigStrings> = {
   fr,
   de,
   pl,
-  it, nl, sv, ja,
+  it, nl, sv, ja, ko,
 };

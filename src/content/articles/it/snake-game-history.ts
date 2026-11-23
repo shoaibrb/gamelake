@@ -39,7 +39,7 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: { kind: "snake", ...scene },
-          alt: "Un piccolo campo color lago. Un serpente verde lungo sei caselle si arrotola in basso a sinistra, con la testa rivolta a destra verso una mela rossa. Un gruppetto di bacche arancioni è in alto a sinistra.",
+          alt: "Un piccolo campo verde salvia. Un serpente verde lungo sei caselle si arrotola in basso a sinistra, con la testa rivolta a destra verso una mela rossa. Un gruppetto di mirtilli è in alto a sinistra.",
           caption:
             "Serpente di GameLake: porta la testa verso la mela e stai lontano dalla tua coda.",
         },
@@ -146,7 +146,7 @@ const article: TranslatedArticle = {
           type: "ul",
           items: [
             "**Campo:** 15×15 caselle. Il serpente parte lungo 3 caselle e accelera un po' man mano che cresce.",
-            "**Cibo:** mele e bacche valgono 10 punti e aggiungono una casella. Un loto dorato vale 50, aggiunge tre caselle e sparisce dopo circa sette secondi.",
+            "**Cibo:** mele e bacche valgono 10 punti e aggiungono una casella. Una pera dorata vale 50, aggiunge tre caselle e sparisce dopo circa sette secondi.",
             "**Combo:** mangia di nuovo entro 3,5 secondi per alzare il moltiplicatore, fino a ×5.",
             "**Comandi:** scorri il dito, usa le frecce o W, A, S, D, oppure tocca il tastierino a schermo. Con la barra spaziatrice metti in pausa.",
             "**Stelle:** raggiungi una lunghezza di 10 per una stella (una vittoria), 18 per due e 30 per tre.",

@@ -18,6 +18,7 @@ export const couplesSegment: Record<Locale, string> = {
   nl: "spelletjes-voor-koppels",
   sv: "spel-for-par",
   ja: "couple-games",
+  ko: "couples-games",
 };
 
 export const couplesPath = (l: Locale) => localePath(l, `${couplesSegment[l]}/`);
@@ -34,7 +35,7 @@ export const couplesGroups: Group[] = [
   { id: "talk", ids: ["compatibility", "thisorthat", "twentyone","wouldyourather","knowme","hottakes","neverhaveiever","redgreen","lovelanguage","mostlikely","truthordare","fallinlove","deepquestions","firstdate","datenight","flirty","longdistance","memories"] },
   { id: "quick", ids: ["lovetester", "mash", "fortune", "connect4", "tictactoe", "dotsandboxes", "hangman", "memory", "battleship"] },
   { id: "evening", ids: ["escaperoom", "twotruths", "coupleshow", "minddial", "drawtogether", "mancala", "backgammon", "cribbage", "chess", "ludo"] },
-  { id: "active", ids: ["heartstring", "seesaw", "duet", "minigolf", "pingpong", "airhockey"] },
+  { id: "active", ids: ["heartstring", "cindercove", "seesaw", "duet", "minigolf", "pingpong", "airhockey"] },
 ];
 
 /** One line per game on why it works for two (en, es, pt, tr, fr, de). */
@@ -574,6 +575,41 @@ export const couplesWords: Record<Locale, CouplesWords> = {
       ["初デートの夜におすすめのゲームは？", "まずは四目並べやドット・アンド・ボックスなど軽いゲームから。慣れてきたらミニゴルフやピンポンへ。短いゲームなら、気分に合わせていつでも切り替えられます。"],
     ],
   },
+  ko: {
+    h1: "커플을 위한 무료 온라인 게임",
+    title: "커플 무료 온라인 게임, 함께 플레이하세요",
+    description:
+      "커플을 위한 무료 온라인 게임: 밸런스 게임, 나를 얼마나 알아?, 36가지 질문과 2인용 클래식 게임까지, 장거리 연애 중에도 즐겨요. 가입 필요 없음.",
+    intro:
+      "최고의 커플 온라인 게임은 대화와 놀이를 함께 담고 있어요. 더 가까워지고 싶다면 **밸런스 게임, 깊은 질문, 진실 혹은 도전, 나는 해 본 적 없다** 같은 질문 게임을, 가벼운 승부를 원한다면 **사목, 미니 골프, 핑퐁** 같은 2인용 클래식 게임을 즐겨 보세요. GameLake에서는 모두 무료이고, 휴대폰이나 컴퓨터 브라우저에서 바로 실행되며, 온라인 테이블이 있어서 같은 소파에서도, 서로 다른 나라에서도 함께 플레이할 수 있어요.",
+    breadcrumb: "이동 경로",
+    nav: "커플 게임",
+    groups: {
+      talk: { title: "커플 질문 게임", text: "밸런스 게임, 나를 얼마나 알아?, 36가지 질문 등. 읽고, 답하고, 서로 맞혀 보며 이야기를 나눠요." },
+      quick: { title: "둘이 하는 짧은 게임", text: "5~10분이면 충분하고 배우기 쉬워요. 잠깐 쉴 때나 대화하면서 하기 좋아요." },
+      evening: { title: "긴 저녁을 위한 게임", text: "조금 더 생각할 거리가 있어요. 편하게 앉아서 몇 판 즐겨 보세요." },
+      active: { title: "활기차고 승부욕 넘치는 게임", text: "에너지가 필요할 때 즐기는 실시간 게임과 실력 게임이에요." },
+    },
+    online: "온라인",
+    howTitle: "온라인으로 함께 플레이하는 방법",
+    how: [
+      "아래에서 아무 게임이나 열고 온라인을 선택하세요.",
+      "테이블을 만들고 상대에게 링크나 6자리 코드를 보내세요.",
+      "상대가 휴대폰이나 컴퓨터에서 열면 바로 참여해요. 계정은 필요 없어요.",
+    ],
+    playNow: "플레이",
+    guidesH2: "가이드와 아이디어",
+    faqH2: "자주 묻는 질문",
+    moreH2: "카테고리별로 보기",
+    moreLead: "모든 게임에는 각자의 카테고리 페이지도 있어요.",
+    faq: [
+      ["커플에게 가장 좋은 온라인 게임은 뭐예요?", "쉬운 2인용 게임이 가장 좋아요: 사목, 점 잇기 땅따먹기, 만칼라, 미니 골프, 핑퐁, 백가몬. 1분이면 배울 수 있어서 규칙을 읽는 대신 플레이하는 데 시간을 쓸 수 있어요."],
+      ["장거리 연애 중에도 할 수 있나요?", "네. 아무 게임에서나 온라인을 선택하고 테이블을 만든 뒤 상대에게 링크나 6자리 코드를 보내세요. 다른 도시나 다른 나라에서도 휴대폰이나 컴퓨터로 함께 플레이할 수 있어요."],
+      ["둘 다 계정이 있어야 하나요?", "아니요. 둘 다 게스트로 플레이할 수 있어요. 계정은 여러 기기에서 점수와 진행 상황을 안전하게 지켜 줄 뿐이에요."],
+      ["이 게임들은 무료인가요?", "네. GameLake의 모든 게임은 무료이고, 다운로드도 가입도 필요 없어요."],
+      ["첫 데이트 밤에는 어떤 게임이 좋아요?", "사목이나 점 잇기 땅따먹기처럼 가벼운 게임으로 시작해서, 분위기가 풀리면 미니 골프나 핑퐁으로 넘어가 보세요. 짧은 게임이라 언제든 쉽게 바꿀 수 있어요."],
+    ],
+  },
 };
 
 export function couplesGames(ids: string[]): Game[] {
@@ -597,6 +633,7 @@ export const moodWords: Record<Locale, { cta: string; how: string; hops: string 
   nl: { cta: "Speel samen", how: "Zo werkt het", hops: "Hops de schildpad als cupido" },
   sv: { cta: "Spela tillsammans", how: "Så funkar det", hops: "Sköldpaddan Hops som amor" },
   ja: { cta: "いっしょに遊ぶ", how: "しくみ", hops: "キューピッド姿のカメ、Hops" },
+  ko: { cta: "함께 하기", how: "진행 방법", hops: "큐피드 차림의 거북이 홉스" },
 };
 
 /** The couples section promoted elsewhere on the site: header link, Games menu tile, home strip. */
@@ -612,6 +649,7 @@ export const couplesPromo: Record<Locale, { link: string; count: (n: number) => 
   nl: { link: "Voor koppels", count: (n) => `${n} ${n === 1 ? "spelletje" : "spelletjes"} voor twee`, badge: "Nieuw · Voor twee", sub: "Vragen, opdrachten en klassiekers voor twee. Op één telefoon of online.", cta: (n) => `Bekijk alle ${n} spelletjes` },
   sv: { link: "För par", count: (n) => `${n} spel för två`, badge: "Nytt · För två", sub: "Frågor, utmaningar och klassiska tvåspelarspel. På samma telefon eller online.", cta: (n) => `Se alla ${n} spel` },
   ja: { link: "カップル向け", count: (n) => `2人で遊べる${n}ゲーム`, badge: "NEW · 2人用", sub: "質問、チャレンジ、2人用の定番ゲーム。1台でもオンラインでも。", cta: (n) => `${n}ゲームをすべて見る` },
+  ko: { link: "커플", count: (n) => `둘이 하는 게임 ${n}개`, badge: "새로움 · 둘이서", sub: "질문, 도전, 2인용 고전 게임. 한 폰으로도 온라인으로도.", cta: (n) => `게임 ${n}개 모두 보기` },
 };
 /** The six question games shown in the home strip. */
 export const couplesShowcase = ["compatibility", "thisorthat", "wouldyourather", "truthordare", "deepquestions", "neverhaveiever"];

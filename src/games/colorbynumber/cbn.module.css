@@ -1,0 +1,375 @@
+/* Color by Number "Studio Paper" (Shoaib approved the mockup on 23 Nov 2026): warm paper, the numbered picture with a soft
+   shadow, DM Serif Display for names, Figtree for the rest. Wide frames: the picture | the colour list. Narrow (phones,
+   upright): the picture, the picked colour's line, a row of colour tiles; everything centred between the bar and the bottom. */
+.look {
+  --cz-ink: #2b2520;
+  --cz-sub: #6b6052;
+  --cz-card: rgba(255, 255, 255, 0.6);
+  --cz-line: #d8cdb8;
+  --cz-tool: rgba(43, 37, 32, 0.05);
+  --cz-btn: #2b2520;
+  --cz-btn-ink: #fbf8f1;
+  --cz-btn-shadow: 0 5px 0 #0f0c0a;
+  --cz-on: #2b2520;
+  --cz-on-ink: #fbf8f1;
+  --cz-accent: #e8504a;
+  --cz-card-a: #6cc070;
+  --cz-card-b: #9fd3f0;
+  --cz-title: "DM Serif Display", Georgia, serif;
+  --cz-num: "DM Serif Display", Georgia, serif;
+  --cz-full-bg: #f4efe4;
+  --cz-end: linear-gradient(180deg, #fffdf8, #f4efe4);
+  --cz-end-shadow: 0 8px 0 #d8cdb8, 0 24px 60px rgba(80, 60, 30, 0.25);
+  --cz-star: #f6c445;
+  --cz-star-off: rgba(43, 37, 32, 0.12);
+  --cz-go-radius: 999px;
+  --surface-raised: #fffdf8;
+  --ink: #2b2520;
+  --ink-muted: #6b6052;
+  --am-bg: #fffdf8;
+  --am-ink: #2b2520;
+  --am-muted: #6b6052;
+  --am-line: #d8cdb8;
+  --am-accent: #2b2520;
+  --am-on: #6cc070;
+  background: #f4efe4;
+  color: #2b2520;
+}
+
+.body {
+  align-items: stretch;
+  justify-content: center;
+  container-type: size;
+}
+
+.stage {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+  gap: 16px;
+  padding: 4px 0 8px;
+}
+.stage[data-wide] {
+  flex-direction: row;
+  gap: 56px;
+}
+
+.picture {
+  position: relative;
+  width: var(--side);
+  height: var(--side);
+  flex: none;
+  box-shadow: 0 18px 40px rgba(80, 60, 30, 0.18);
+  background: #fbf8f1;
+}
+.canvas {
+  display: block;
+  touch-action: none;
+  cursor: crosshair;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* zoom keys only where there is a mouse (phones pinch) */
+.zoom {
+  display: none;
+  gap: 6px;
+  margin-left: auto;
+}
+.list .zoom {
+  margin: 10px 0 0 12px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .zoom {
+    display: flex;
+  }
+}
+.zoom button {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1.5px solid #d8cdb8;
+  background: rgba(255, 253, 248, 0.92);
+  color: #2b2520;
+  font: 800 18px/1 Figtree, system-ui, sans-serif;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(80, 60, 30, 0.12);
+}
+.zoom button:hover {
+  background: #ffffff;
+}
+
+/* ---- wide: the colour list ---- */
+.list {
+  width: 260px;
+  max-height: var(--side);
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: none;
+  padding: 3px;
+}
+.kicker {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #6b6052;
+  margin-bottom: 6px;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 52px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+  flex: none;
+}
+.row:hover {
+  background: rgba(255, 255, 255, 0.55);
+}
+.row[data-on] {
+  background: #ffffff;
+  box-shadow: 0 0 0 3px #2b2520;
+}
+.row[data-done] {
+  opacity: 0.55;
+}
+.swatch {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 800 14px Figtree, system-ui, sans-serif;
+  flex: none;
+}
+.rowName {
+  flex: 1;
+  text-align: left;
+  font-size: 16px;
+  font-weight: 700;
+  color: #2b2520;
+}
+.rowLeft {
+  font-size: 14px;
+  font-weight: 600;
+  color: #6b6052;
+  white-space: nowrap;
+}
+
+/* ---- narrow: the picked colour and the tiles ---- */
+.tray {
+  width: var(--side);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.selLine {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.selLine span {
+  color: #6b6052;
+}
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 9), minmax(0, 1fr));
+  gap: 6px;
+}
+.tileSwatch {
+  height: 44px;
+  border: 0;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.12);
+  font: 800 15px Figtree, system-ui, sans-serif;
+  padding: 0;
+}
+.tileSwatch[data-on] {
+  box-shadow: 0 0 0 3px #f4efe4, 0 0 0 5px #2b2520;
+}
+.tileSwatch[data-done] {
+  opacity: 0.5;
+}
+
+.withYou {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: #1f6b63;
+  width: var(--side);
+}
+.withYou i,
+.friend i {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.friend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #1f6b63;
+  white-space: nowrap;
+}
+
+/* ---- start card: the picture and the gallery ---- */
+.hero {
+  display: flex;
+  justify-content: center;
+}
+.hero canvas {
+  box-shadow: 0 10px 24px rgba(80, 60, 30, 0.2);
+}
+.thumb {
+  display: block;
+  image-rendering: pixelated;
+  border-radius: 4px;
+}
+.galleryWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.galleryLabel {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #6b6052;
+}
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+  gap: 10px;
+  max-height: 300px;
+  overflow: auto;
+  padding: 4px 2px 6px;
+}
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 4px;
+  border: 1.5px solid #e5ddcc;
+  border-radius: 14px;
+  background: #fffdf8;
+  cursor: pointer;
+  color: #2b2520;
+  font: inherit;
+}
+.tile:hover {
+  border-color: #2b2520;
+}
+.tile[data-done] {
+  border-color: #6cc070;
+}
+.tileName {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+}
+.tilePct {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  min-width: 26px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: #2b2520;
+  color: #fbf8f1;
+  font-size: 10px;
+  font-weight: 800;
+}
+.tile[data-done] .tilePct {
+  background: #6cc070;
+  color: #0f2a14;
+}
+.heroWait {
+  display: block;
+  width: 92px;
+  height: 92px;
+  border-radius: 6px;
+  --gl-shimmer-bg: #efe7d6;
+}
+.tileWait {
+  height: 100px;
+  border-color: #efe7d6;
+  --gl-shimmer-bg: #f6f0e4;
+}
+/* the maths page: which sums the squares show */
+.sums {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.sumBtn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 8px 12px;
+  border: 1.5px solid #e5ddcc;
+  border-radius: 12px;
+  background: #fffdf8;
+  color: #2b2520;
+  font: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+.sumBtn b {
+  font-size: 13px;
+  font-weight: 800;
+}
+.sumBtn span {
+  font-size: 12px;
+  font-weight: 700;
+  color: #8c8273;
+  font-variant-numeric: tabular-nums;
+}
+.sumBtn:hover {
+  border-color: #2b2520;
+}
+.sumBtn[aria-checked="true"] {
+  border-color: #2b2520;
+  background: #2b2520;
+  color: #fbf8f1;
+}
+.sumBtn[aria-checked="true"] span {
+  color: #e5ddcc;
+}

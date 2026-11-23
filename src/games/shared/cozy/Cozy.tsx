@@ -7,30 +7,17 @@
  * (`--cz-*`) on a class of its own, passed as `look`.
  */
 
-import { useCallback, useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
 import type { Locale } from "@/lib/i18n";
 import type { EndParts } from "../GameShell";
 import { HopChip } from "../HopChip";
-import { isMusicOn, isMuted, setMusic, setMuted, unlock } from "../sfx";
-import { useAudioSync } from "../useAudioSync";
+import { AudioMenu } from "../AudioMenu";
 import { COZY } from "./strings";
 import cz from "./cozy.module.css";
+import { useFull, useFullHeight } from "../edgeFrame";
+import { MenuClose, useBlockGameKeys } from "../MenuClose";
 
 export { cz, COZY };
-
-/** Whether the page's full screen is on (PlayerFrame puts `gl-full` on <html>). */
-function useFull(): boolean {
-  const [full, setFull] = useState(false);
-  useEffect(() => {
-    const html = document.documentElement;
-    const on = () => setFull(html.classList.contains("gl-full"));
-    on();
-    const mo = new MutationObserver(on);
-    mo.observe(html, { attributes: true, attributeFilter: ["class"] });
-    return () => mo.disconnect();
-  }, []);
-  return full;
-}
 
 /** The room a board has: the body's content box, measured whenever it changes (the root has a fixed height, so this never jitters). */
 export function useBoxSize(ref: RefObject<HTMLElement | null>, ready = true) {
@@ -57,48 +44,30 @@ export function useBoxSize(ref: RefObject<HTMLElement | null>, ready = true) {
 }
 
 /**
- * Full screen, sound and music for the game's own bar. In full screen the root takes exactly the stage's height (the whole screen):
+ * Full screen for the game's own bar (sound and music are the shared AudioMenu in the bar). In full screen the root takes exactly the stage's height (the whole screen):
  * the shell stops scaling it (`data-gl-whole`) and its own bar and Hops' line are hidden by `cz.look`.
  */
 export function useCozy() {
   const full = useFull();
   const rootRef = useRef<HTMLDivElement>(null);
-  const [fullH, setFullH] = useState<number | null>(null);
-  const [muted, setMutedState] = useState(true);
-  const [music, setMusicState] = useState(false);
-  useAudioSync(setMutedState, setMusicState);
+  // follows the stage itself, not just window resizes: an iPhone turned sideways fires resize before the page re-lays out,
+  // and a height read then kept the upright one (Cinder Cove, Huddle Up and the Dash showed only their sky, 21 Nov 2026)
+  const fullH = useFullHeight(rootRef, full);
+  // on the page (not full screen), a button that swaps the screen (Start, Play, Next level) can leave the game's top above the
+  // window: the new screen is shorter and the page stays scrolled. Bring the game's top back into view (21 Nov 2026: on phones the
+  // first card of a couples game opened with its bar and "Player 1, your answer" off screen)
   useEffect(() => {
-    setMutedState(isMuted());
-    setMusicState(isMusicOn());
-  }, []);
-  useEffect(() => {
-    if (!full) {
-      setFullH(null);
-      return;
-    }
-    const measure = () => {
-      const stage = rootRef.current?.closest("[data-gl-stage]") as HTMLElement | null;
-      setFullH(Math.max(320, Math.floor(stage?.clientHeight ?? window.innerHeight)));
+    const onClick = (e: MouseEvent) => {
+      if (document.documentElement.classList.contains("gl-full")) return;
+      const btn = (e.target as Element | null)?.closest?.("button");
+      if (!btn || !rootRef.current?.contains(btn)) return;
+      setTimeout(() => {
+        if (btn.isConnected || !rootRef.current) return;
+        if (rootRef.current.getBoundingClientRect().top < -4) rootRef.current.scrollIntoView({ block: "start", behavior: "smooth" });
+      }, 120);
     };
-    measure();
-    const raf = requestAnimationFrame(measure);
-    window.addEventListener("resize", measure);
-    window.visualViewport?.addEventListener("resize", measure);
-    return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener("resize", measure);
-      window.visualViewport?.removeEventListener("resize", measure);
-    };
-  }, [full]);
-  const toggleSound = useCallback(() => {
-    unlock();
-    setMuted(!isMuted());
-    setMutedState(isMuted());
-  }, []);
-  const toggleMusic = useCallback(() => {
-    unlock();
-    setMusic(!isMusicOn());
-    setMusicState(isMusicOn());
+    document.addEventListener("click", onClick, true);
+    return () => document.removeEventListener("click", onClick, true);
   }, []);
   const toggleFull = useCallback(() => {
     window.dispatchEvent(new Event(document.documentElement.classList.contains("gl-full") ? "gl-want-exit" : "gl-want-full"));
@@ -111,10 +80,6 @@ export function useCozy() {
       "data-gl-whole": full || undefined,
       style: full && fullH ? { height: fullH } : undefined,
     },
-    muted,
-    music,
-    toggleSound,
-    toggleMusic,
     toggleFull,
   };
 }
@@ -126,23 +91,6 @@ const icon = (d: ReactNode, size = 20) => (
 );
 export const ICONS = {
   menu: <path d="M4 7h16M4 12h16M4 17h16" />,
-  soundOn: <path d="M4 9H8L13 5V19L8 15H4ZM17 9C18.5 10.5 18.5 13.5 17 15M19.5 6.5C22.5 9.5 22.5 14.5 19.5 17.5" />,
-  soundOff: <path d="M4 9H8L13 5V19L8 15H4ZM17 9L22 14M22 9L17 14" />,
-  music: (
-    <>
-      <path d="M9 18V6l11-2v12" />
-      <circle cx="6.5" cy="18" r="2.5" />
-      <circle cx="17.5" cy="16" r="2.5" />
-    </>
-  ),
-  musicOff: (
-    <>
-      <path d="M9 18V6l11-2v12" />
-      <circle cx="6.5" cy="18" r="2.5" />
-      <circle cx="17.5" cy="16" r="2.5" />
-      <path d="M3 3L21 21" />
-    </>
-  ),
   full: <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />,
   exitFull: <path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" />,
   cal: (
@@ -160,6 +108,12 @@ export const ICONS = {
     </>
   ),
   play: <path d="M7 4l13 8-13 8z" fill="currentColor" />,
+  lock: (
+    <>
+      <rect x="5" y="11" width="14" height="10" rx="2" />
+      <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+    </>
+  ),
 };
 export const Icon = ({ d, size }: { d: ReactNode; size?: number }) => icon(d, size);
 
@@ -171,6 +125,7 @@ export function CozyBar({
   onMenu,
   stats,
   ctl,
+  track,
 }: {
   locale: Locale;
   title: string;
@@ -179,6 +134,8 @@ export function CozyBar({
   onMenu?: () => void;
   stats?: ReactNode;
   ctl: ReturnType<typeof useCozy>;
+  /** The music this game plays, named in the sound card (Water Sort's looks). */
+  track?: string;
 }) {
   const t = COZY[locale];
   return (
@@ -196,12 +153,7 @@ export function CozyBar({
       </div>
       {stats && <div className={cz.stats}>{stats}</div>}
       <div className={cz.tools}>
-        <button type="button" className={cz.tool} onClick={ctl.toggleSound} aria-pressed={!ctl.muted} aria-label={t.sound} title={t.sound}>
-          {icon(ctl.muted ? ICONS.soundOff : ICONS.soundOn)}
-        </button>
-        <button type="button" className={`${cz.tool} ${cz.wide}`} onClick={ctl.toggleMusic} aria-pressed={ctl.music} aria-label={t.music} title={t.music}>
-          {icon(ctl.music ? ICONS.music : ICONS.musicOff)}
-        </button>
+        <AudioMenu locale={locale} className={cz.tool} track={track} />
         <HopChip className={cz.hop} quiet />
         <button type="button" className={cz.tool} onClick={ctl.toggleFull} aria-label={ctl.full ? t.exitFull : t.full} title={ctl.full ? t.exitFull : t.full}>
           {icon(ctl.full ? ICONS.exitFull : ICONS.full)}
@@ -224,7 +176,92 @@ export function CozyStat({ label, value, sub }: { label: string; value: ReactNod
   );
 }
 
-export type CozyCard = { id: string; icon: ReactNode; title: string; sub: string; badge?: string; onClick: () => void };
+/** `stay`: the card changes the start card itself (Shogi's puzzle menu), so it doesn't leave the game behind it. */
+export type CozyCard = { id: string; icon: ReactNode; title: string; sub: string; badge?: string; onClick: () => void; stay?: boolean };
+
+/** A start card laid over a game in progress (opened from Menu): ✕ / Escape go back to it; any real choice first leaves it. */
+export type PeekProps = { onClose?: () => void; onLeave?: () => void };
+
+/**
+ * Menu without losing the game (Shoaib, 22 Nov 2026): Menu opens the start card OVER the game, which stays as it is. ✕ and
+ * Escape close the card; Play or a card first runs the game's own `toMenu` (leave the table, clear timers) and then the choice.
+ * `playing` = a game is on screen (the card shuts by itself when that ends).
+ */
+export function useMenuPeek(playing: boolean, toMenu: () => void) {
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    if (!playing) setOn(false);
+  }, [playing]);
+  const leave = useRef(toMenu);
+  leave.current = toMenu;
+  const live = on && playing;
+  return {
+    on: live,
+    open: () => setOn(true),
+    close: () => setOn(false),
+    props: (live
+      ? {
+          onClose: () => setOn(false),
+          onLeave: () => {
+            setOn(false);
+            leave.current();
+          },
+        }
+      : {}) as PeekProps,
+  };
+}
+
+/** The layer that holds a peeked start card: over the game, under the bar, the game blurred behind it. */
+export function CozyPeek({
+  children,
+  onClose,
+  closeOnButton,
+  locale,
+}: {
+  children: ReactNode;
+  /** For a layer that isn't a CozyStart (a level list): its own ✕. */
+  onClose?: () => void;
+  /** Any button in it (a level) is a choice that closes the layer. */
+  closeOnButton?: boolean;
+  locale?: Locale;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [top, setTop] = useState(0);
+  useBlockGameKeys(true, ref);
+  useEffect(() => {
+    const el = ref.current;
+    const root = el?.parentElement;
+    const bar = root?.querySelector(":scope > header");
+    if (!el || !root || !bar) return;
+    const measure = () => setTop(Math.round(bar.getBoundingClientRect().bottom - root.getBoundingClientRect().top));
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(bar);
+    ro.observe(root);
+    return () => ro.disconnect();
+  }, []);
+  return (
+    <div
+      ref={ref}
+      className={cz.peek}
+      style={{ top }}
+      onKeyDown={(e) => e.stopPropagation()}
+      onClick={
+        closeOnButton && onClose
+          ? (e) => {
+              const b = (e.target as Element).closest("button");
+              if (b && !b.disabled && !b.hasAttribute("data-menu-close")) onClose();
+            }
+          : undefined
+      }
+    >
+      <div className={cz.peekIn}>
+        {onClose && <MenuClose locale={locale ?? "en"} className={cz.close} onClose={onClose} />}
+        {children}
+      </div>
+    </div>
+  );
+}
 
 /** The start card: the game's name and art, how hard, the daily / online cards and Play. */
 export function CozyStart({
@@ -236,10 +273,15 @@ export function CozyStart({
   diffs,
   diff,
   onDiff,
+  diffLabel,
   cards,
+  extra,
   playLabel,
   onPlay,
-}: {
+  loading,
+  onClose,
+  onLeave,
+}: PeekProps & {
   locale: Locale;
   kicker: string;
   title: ReactNode;
@@ -248,13 +290,24 @@ export function CozyStart({
   diffs?: { id: string; label: string; sub?: string; art?: ReactNode }[];
   diff?: string;
   onDiff?: (id: string) => void;
+  /** The picker's label when it isn't a difficulty (Apple Game: Mode). */
+  diffLabel?: string;
   cards: CozyCard[];
+  /** Anything the game adds under the difficulty (Water Sort's look picker). */
+  extra?: ReactNode;
   playLabel?: string;
   onPlay: () => void;
+  /** 0–1 while something Play needs is still downloading (the game's data): the button fills; null/undefined = ready. */
+  loading?: number | null;
 }) {
   const t = COZY[locale];
+  const act = (fn: () => void, stay?: boolean) => () => {
+    if (!stay) onLeave?.();
+    fn();
+  };
   return (
-    <div className={cz.start}>
+    <div className={cz.start} data-peek={onClose ? true : undefined}>
+      {onClose && <MenuClose locale={locale} className={cz.close} onClose={onClose} />}
       <div className={cz.startHead}>
         <span className={cz.kicker}>{kicker}</span>
         <h2 className={cz.startTitle}>{title}</h2>
@@ -264,8 +317,8 @@ export function CozyStart({
       <div className={cz.startPick}>
         {diffs && diffs.length > 0 && (
           <>
-            <span className={cz.label}>{t.howHard}</span>
-            <div className={cz.diffs} role="radiogroup" aria-label={t.howHard}>
+            <span className={cz.label}>{diffLabel ?? t.howHard}</span>
+            <div className={cz.diffs} role="radiogroup" aria-label={diffLabel ?? t.howHard}>
               {diffs.map((d) => (
                 <button
                   key={d.id}
@@ -284,8 +337,9 @@ export function CozyStart({
             </div>
           </>
         )}
+        {extra}
         {cards.map((c) => (
-          <button key={c.id} type="button" className={cz.card} onClick={c.onClick}>
+          <button key={c.id} type="button" className={cz.card} onClick={act(c.onClick, c.stay)}>
             <span className={cz.cardIcon} data-k={c.id}>
               {c.icon}
             </span>
@@ -296,7 +350,13 @@ export function CozyStart({
             {c.badge && <span className={cz.cardBadge}>{c.badge}</span>}
           </button>
         ))}
-        <button type="button" className={cz.go} onClick={onPlay}>
+        <button
+          type="button"
+          className={loading != null ? `${cz.go} gl-fill` : cz.go}
+          style={loading != null ? ({ "--p": loading } as CSSProperties) : undefined}
+          data-gl-play=""
+          onClick={act(onPlay)}
+        >
           {icon(ICONS.play, 16)}
           {playLabel ?? t.play}
         </button>
@@ -332,7 +392,8 @@ export function cozyEnd(o: { kicker: string; stamp?: ReactNode; extra?: (p: EndP
           <dl className={cz.cells}>
             {end.cells.slice(0, 3).map((c) => (
               <div key={c.label}>
-                <dd>{c.value}</dd>
+                {/* a word value (a rank, a name) gets a smaller size so it never breaks mid-word */}
+                <dd className={String(c.value).length > 6 && /\p{L}{5}/u.test(String(c.value)) ? cz.long : undefined}>{c.value}</dd>
                 <dt>{c.label}</dt>
               </div>
             ))}

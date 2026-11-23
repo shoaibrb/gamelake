@@ -35,7 +35,7 @@ const article: TranslatedArticle = {
             kind: "mancala",
             board: [4, 4, 4, 4, 4, 4, 0, 4, 4, 4, 4, 4, 4, 0],
           },
-          alt: "Una scacchiera del Mancala a inizio partita: due file di sei buche con 4 perle in ciascuna, un magazzino vuoto a ogni estremità. Le tue buche sono la fila in basso e il tuo magazzino è a destra; quello di Hops è a sinistra.",
+          alt: "Una scacchiera del Mancala a inizio partita: due file di sei buche con 4 semi in ciascuna, un magazzino vuoto a ogni estremità. Le tue buche sono la fila in basso e il tuo magazzino è a destra; quello di Hops è a sinistra.",
           caption:
             "L'inizio: 4 semi in ogni buca, magazzini vuoti. Tu giochi la fila in basso e accumuli nel magazzino di destra.",
         },

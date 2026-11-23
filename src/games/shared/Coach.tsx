@@ -19,7 +19,7 @@ import type { Hat } from "./profile";
 import { useGameDeal } from "./SponsorContext";
 import { PRESENTED, SPONSOR_LOGO_ALT } from "./SponsorMark";
 import s from "./shell.module.css";
-import { chrome } from "./gameStrings";
+import { AUDIO_WORDS } from "./audioWords";
 import { AUDIO_EVENT, isMusicOn, isMuted, setMusic, setMuted, sfx, unlock } from "./sfx";
 
 /** The card's content: the game's name and its three short quick-start lines (src/content/quickstart.ts). */
@@ -43,6 +43,7 @@ const PLAY: Record<Locale, string> = {
   nl: "Speel",
   sv: "Spela",
   ja: "遊ぶ",
+  ko: "시작",
 };
 
 const FULL_RULES: Record<Locale, string> = {
@@ -57,6 +58,7 @@ const FULL_RULES: Record<Locale, string> = {
   nl: "Volledige regels",
   sv: "Alla regler",
   ja: "ルール全文",
+  ko: "전체 규칙",
 };
 
 /** The id of the game page's "How to play" guide section (set in GameView), where "Full rules" scrolls to. */
@@ -149,8 +151,10 @@ export function CoachHelp({
     setMounted(true);
     if (!key) return;
     try {
-      // a Together link (?play=…) goes straight to the online card
-      if (!localStorage.getItem(key) && !peekPlayLink()) setOpen(true);
+      // a Together link (?play=…) and an invite (?table=…) go straight to the online card: a friend opening a link wants the
+      // table, and the card hid it (it opens on their next visit instead)
+      const invited = new URLSearchParams(window.location.search).has("table");
+      if (!localStorage.getItem(key) && !peekPlayLink() && !invited) setOpen(true);
     } catch {
       /* storage unavailable */
     }
@@ -269,8 +273,8 @@ export function CoachHelp({
                   type="button"
                   className={s.coachAudioBtn}
                   aria-pressed={snd}
-                  aria-label={chrome(locale).sound}
-                  title={chrome(locale).sound}
+                  aria-label={AUDIO_WORDS[locale].sound}
+                  title={AUDIO_WORDS[locale].sound}
                   onClick={() => {
                     unlock();
                     setMuted(snd);
@@ -285,8 +289,8 @@ export function CoachHelp({
                   type="button"
                   className={s.coachAudioBtn}
                   aria-pressed={mus}
-                  aria-label={chrome(locale).music}
-                  title={chrome(locale).music}
+                  aria-label={AUDIO_WORDS[locale].music}
+                  title={AUDIO_WORDS[locale].music}
                   onClick={() => setMusic(!mus)}
                 >
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

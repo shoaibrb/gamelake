@@ -32,8 +32,8 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: { kind: "memory", cells: [["?", "17", "?", "-"], ["0", "?", "?", "-"], ["?", "?", "17", "?"]], ring: ["0,1", "2,2"] },
-          alt: "Un plateau de jeu de mémoire de 12 places. Deux cartes hibou sont face visible et entourées en vert comme paire, une carte coccinelle est face visible, deux places sont vides car une paire a été prise, et les autres cartes sont face cachée.",
-          caption: "Deux hiboux : une paire ! Prenez-les et retournez-en deux autres. La jumelle de la coccinelle est encore cachée.",
+          alt: "Un plateau de jeu de mémoire de 12 places. Deux cartes palmier sont face visible et entourées en doré comme paire, une carte lanterne est face visible, deux places sont vides car une paire a été prise, et les autres cartes sont face cachée.",
+          caption: "Deux palmiers : une paire ! Prenez-les et retournez-en deux autres. La jumelle de la lanterne est encore cachée.",
         },
       ],
     },

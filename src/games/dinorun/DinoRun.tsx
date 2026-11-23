@@ -1,5 +1,6 @@
 "use client";
 
+import { gameName } from "@/lib/gameNames";
 import {
   useCallback,
   useEffect,
@@ -563,7 +564,7 @@ export function DinoRun({ locale }: { locale: Locale }) {
           if (!gg.teach) say("happy", t.hop.milestone(ev.m));
           if (!gg.reduced) {
             const p = toStage(DINO_X + 60, 230);
-            particles.current?.ripple(p.x, p.y, 60, "#C8F53B");
+            particles.current?.ripple(p.x, p.y, 60, "#FFB347");
           }
           break;
         case "hit": {
@@ -946,7 +947,8 @@ export function DinoRun({ locale }: { locale: Locale }) {
   return (
     <GameShell
       locale={locale}
-      scene="snake-water"
+      room={{ id: "dinorun", title: gameName("dinorun", locale), board: true }}
+      scene="dinorun"
       modes={modes}
       mode={mode}
       onMode={(m) => {
@@ -1022,7 +1024,7 @@ export function DinoRun({ locale }: { locale: Locale }) {
         onPointerCancel={onUp}
         onContextMenu={(e) => e.preventDefault()}
       >
-        <canvas ref={canvas} className={s.canvas} aria-label="Dino Run" />
+        <canvas ref={canvas} className={s.canvas} aria-label={gameName("dinorun", locale)} />
         {touch && status !== "over" && (
           <button
             type="button"

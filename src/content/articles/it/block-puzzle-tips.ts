@@ -145,9 +145,9 @@ const article: TranslatedArticle = {
               "cccppcccc",
             ],
           },
-          alt: "Una griglia di Blocchi in cui un piccolo pezzo ad angolo da tre blocchi, color lime, ha appena riempito gli ultimi spazi sia della riga in basso sia della colonna centrale. I blocchi di quella riga e quella colonna sono evidenziati perché stanno per sparire.",
+          alt: "Una griglia di Blocchi in cui un piccolo pezzo ad angolo da tre blocchi, color verde chiaro, ha appena riempito gli ultimi spazi sia della riga in basso sia della colonna centrale. I blocchi di quella riga e quella colonna sono evidenziati perché stanno per sparire.",
           caption:
-            "Un solo piccolo pezzo ad angolo (lime) completa la riga in basso e la colonna centrale insieme: due linee, 50 punti invece di 20.",
+            "Un solo piccolo pezzo ad angolo (verde chiaro) completa la riga in basso e la colonna centrale insieme: due linee, 50 punti invece di 20.",
         },
         {
           type: "p",
@@ -181,7 +181,7 @@ const article: TranslatedArticle = {
           items: [
             "**Facile** dà soprattutto pezzi piccoli, cerca di darti pezzi che entrano tutti e ti permette di annullare una mossa. Obiettivo: 1.000 punti.",
             "**Medio** dà pezzi più grandi e fa in modo che almeno un pezzo di ogni nuova serie entri. Obiettivo: 1.500 punti.",
-            "**Difficile** dà più forme scomode e non controlla se entrano. Obiettivo: 1.200 punti.",
+            "**Difficile** dà più forme scomode, ma fa sempre in modo che almeno un pezzo di ogni serie entri. Obiettivo: 1.200 punti.",
             "**Ogni giorno** dà a tutti gli stessi pezzi nello stesso ordine, così i punteggi sono confrontabili in modo equo. Obiettivo: 1.200 punti.",
           ],
         },

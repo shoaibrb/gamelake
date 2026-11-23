@@ -1,6 +1,6 @@
 import type { TranslatedArticle } from "../types";
 
-const pond = (seat: number) => [-1, -1, -1, -1].map((p) => ({ seat, p }));
+const yard = (seat: number) => [-1, -1, -1, -1].map((p) => ({ seat, p }));
 
 const article: TranslatedArticle = {
   source: "how-to-play-ludo",
@@ -20,7 +20,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "El tablero es un recorrido en forma de cruz de **52 casillas** que rodea cuatro bases de colores (en GameLake, cuatro charcas). Cada jugador tiene cuatro fichas esperando en su base. Junto a cada base está la **casilla de salida** de ese color y, desde el borde del tablero, un **pasillo final** de cinco casillas de tu color lleva hasta el triángulo del centro.",
+          text: "El tablero es un recorrido en forma de cruz de **52 casillas** que rodea cuatro bases de colores. Cada jugador tiene cuatro fichas esperando en su base. Junto a cada base está la **casilla de salida** de ese color y, desde el borde del tablero, un **pasillo final** de cinco casillas de tu color lleva hasta el triángulo del centro.",
         },
         {
           type: "p",
@@ -35,15 +35,15 @@ const article: TranslatedArticle = {
               { seat: 0, p: -1 },
               { seat: 0, p: -1 },
               { seat: 0, p: -1 },
-              ...pond(1),
-              ...pond(2),
-              ...pond(3),
+              ...yard(1),
+              ...yard(2),
+              ...yard(3),
             ],
             route: { seat: 0, from: 0, to: 55 },
           },
-          alt: "Un tablero de Ludo con cuatro charcas de colores. Una ficha rosa está en la casilla de salida rosa, debajo del centro, y unos puntos verdes marcan su camino hacia arriba y en el sentido de las agujas del reloj por todo el recorrido, y luego por el pasillo rosa hacia el centro.",
+          alt: "Un tablero de Ludo con cuatro bases de colores. Una ficha roja está en la casilla de salida roja, debajo del centro, y unos puntos verdes marcan su camino hacia arriba y en el sentido de las agujas del reloj por todo el recorrido, y luego por el pasillo rojo hacia el centro.",
           caption:
-            "El viaje de la ficha rosa: desde la salida, una vuelta entera en el sentido de las agujas del reloj y luego por el pasillo rosa hasta el centro.",
+            "El viaje de la ficha roja: desde la salida, una vuelta entera en el sentido de las agujas del reloj y luego por el pasillo rojo hasta el centro.",
         },
       ],
     },
@@ -70,13 +70,13 @@ const article: TranslatedArticle = {
               { seat: 0, p: 8 },
               { seat: 2, p: 34 },
               { seat: 1, p: 4 },
-              ...pond(3),
+              ...yard(3),
             ],
             showSafe: true,
           },
-          alt: "El tablero de Ludo con ocho casillas rodeadas en verde: las cuatro salidas de colores y las cuatro estrellas. Una ficha rosa y una amarilla comparten la estrella del brazo izquierdo del tablero.",
+          alt: "El tablero de Ludo con ocho casillas rodeadas en verde: las cuatro salidas de colores y las cuatro estrellas. Una ficha roja y una amarilla comparten la estrella del brazo izquierdo del tablero.",
           caption:
-            "Las ocho casillas seguras: cuatro salidas y cuatro estrellas. La rosa y la amarilla pueden compartir la estrella, y ninguna puede ser comida ahí.",
+            "Las ocho casillas seguras: cuatro salidas y cuatro estrellas. La roja y la amarilla pueden compartir la estrella, y ninguna puede ser comida ahí.",
         },
       ],
     },
@@ -124,9 +124,9 @@ const article: TranslatedArticle = {
             route: { seat: 0, from: 7, to: 8 },
             window: { c: 0, r: 5, w: 9, h: 7 },
           },
-          alt: "Parte del tablero de Ludo. Una ficha azul está en el recorrido y las cinco casillas normales que tiene delante están rodeadas en naranja. Una ficha rosa está en una de ellas, y un aro verde marca la estrella que tiene justo delante.",
+          alt: "Parte del tablero de Ludo. Una ficha azul está en el recorrido y las cinco casillas normales que tiene delante están rodeadas en naranja. Una ficha roja está en una de ellas, y un aro verde marca la estrella que tiene justo delante.",
           caption:
-            "La ficha azul puede llegar a las casillas naranjas con una tirada, así que la rosa está en peligro. Con un 1, la rosa iría a la estrella (aro verde), donde la azul no puede tocarla.",
+            "La ficha azul puede llegar a las casillas naranjas con una tirada, así que la roja está en peligro. Con un 1, la roja iría a la estrella (aro verde), donde la azul no puede tocarla.",
         },
         {
           type: "h3",
@@ -163,7 +163,7 @@ const article: TranslatedArticle = {
             route: { seat: 0, from: 53, to: 56 },
             window: { c: 3, r: 6, w: 9, h: 9 },
           },
-          alt: "La parte de abajo del tablero de Ludo. Una ficha rosa está dos casillas dentro del pasillo final rosa, con puntos verdes y un aro que marcan los tres últimos pasos hasta el centro.",
+          alt: "La parte de abajo del tablero de Ludo. Una ficha roja está dos casillas dentro del pasillo final rojo, con puntos verdes y un aro que marcan los tres últimos pasos hasta el centro.",
           caption:
             "Esta ficha necesita exactamente un 3 para llegar a casa. Cualquier otra tirada se aprovecha mejor en una ficha que siga en el recorrido.",
         },

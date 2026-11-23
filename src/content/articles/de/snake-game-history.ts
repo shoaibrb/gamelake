@@ -39,7 +39,7 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: { kind: "snake", ...scene },
-          alt: "Ein kleines Spielfeld in Seefarben. Eine grüne Schlange aus sechs Feldern windet sich von unten links, der Kopf zeigt nach rechts auf einen roten Apfel. Oben links liegen orange Beeren.",
+          alt: "Ein kleines salbeigrünes Spielfeld. Eine grüne Schlange aus sechs Feldern windet sich von unten links, der Kopf zeigt nach rechts auf einen roten Apfel. Oben links liegen Blaubeeren.",
           caption:
             "Snake auf GameLake: Steuere den Kopf zum Apfel und halte Abstand von deinem eigenen Schwanz.",
         },
@@ -146,7 +146,7 @@ const article: TranslatedArticle = {
           type: "ul",
           items: [
             "**Spielfeld:** 15×15 Felder. Die Schlange beginnt mit 3 Feldern und wird beim Wachsen etwas schneller.",
-            "**Futter:** Äpfel und Beeren bringen 10 Punkte und ein Feld mehr. Eine goldene Lotusblüte bringt 50, drei Felder mehr und verschwindet nach etwa sieben Sekunden.",
+            "**Futter:** Äpfel und Beeren bringen 10 Punkte und ein Feld mehr. Eine goldene Birne bringt 50, drei Felder mehr und verschwindet nach etwa sieben Sekunden.",
             "**Kombos:** Friss innerhalb von 3,5 Sekunden wieder, um deinen Multiplikator zu erhöhen, bis ×5.",
             "**Steuerung:** Wischen, Pfeiltasten oder W, A, S, D, oder das Steuerkreuz am Bildschirm antippen. Die Leertaste pausiert.",
             "**Sterne:** Erreich eine Länge von 10 für einen Stern (einen Sieg), 18 für zwei und 30 für drei.",

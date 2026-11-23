@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Żeby się nauczyć, nie potrzebujesz żadnej planszy: [Cztery w rzędzie na GameLake](/pl/gry/cztery-w-rzedzie/) ma taką samą planszę 7×6, z zielonymi krążkami dla ciebie i pomarańczowymi dla żółwia Hopsa albo dla znajomego.",
+          text: "Żeby się nauczyć, nie potrzebujesz żadnej planszy: [Cztery w rzędzie na GameLake](/pl/gry/cztery-w-rzedzie/) ma taką samą planszę 7×6, z czerwonymi krążkami dla ciebie i żółtymi dla żółwia Hopsa albo dla znajomego.",
         },
       ],
     },
@@ -55,9 +55,9 @@ const article: TranslatedArticle = {
             arrows: [3],
             highlight: ["3,3"],
           },
-          alt: "Plansza do gry Cztery w rzędzie z pięcioma krążkami na dole. Strzałka wskazuje w dół środkową kolumnę, a kółko zaznacza wolne pole tuż nad pomarańczowym krążkiem w tej kolumnie.",
+          alt: "Plansza do gry Cztery w rzędzie z pięcioma krążkami na dole. Strzałka wskazuje w dół środkową kolumnę, a kółko zaznacza wolne pole tuż nad żółtym krążkiem w tej kolumnie.",
           caption:
-            "Zielony wrzuca krążek do środkowej kolumny. Krążek przelatuje przez puste pola i zatrzymuje się na pomarańczowym (zaznaczonym kółkiem).",
+            "Czerwony wrzuca krążek do środkowej kolumny. Krążek przelatuje przez puste pola i zatrzymuje się na żółtym (zaznaczonym kółkiem).",
         },
         {
           type: "p",
@@ -88,7 +88,7 @@ const article: TranslatedArticle = {
                 ],
                 highlight: ["5,1", "5,2", "5,3", "5,4"],
               },
-              alt: "Cztery zielone krążki obok siebie w dolnym rzędzie, zaznaczone kółkami, a nad nimi trzy pomarańczowe.",
+              alt: "Cztery czerwone krążki obok siebie w dolnym rzędzie, zaznaczone kółkami, a nad nimi trzy żółte.",
               caption: "Poziomo, w rzędzie.",
             },
             {
@@ -104,7 +104,7 @@ const article: TranslatedArticle = {
                 ],
                 highlight: ["2,2", "3,2", "4,2", "5,2"],
               },
-              alt: "Cztery zielone krążki jeden na drugim w jednej kolumnie, zaznaczone kółkami, obok trzech pomarańczowych w sąsiedniej kolumnie.",
+              alt: "Cztery czerwone krążki jeden na drugim w jednej kolumnie, zaznaczone kółkami, obok trzech żółtych w sąsiedniej kolumnie.",
               caption: "Pionowo, w kolumnie.",
             },
             {
@@ -120,7 +120,7 @@ const article: TranslatedArticle = {
                 ],
                 highlight: ["5,1", "4,2", "3,3", "2,4"],
               },
-              alt: "Cztery zielone krążki biegnące po przekątnej od lewego dolnego rogu w górę w prawo, zaznaczone kółkami, oparte na innych krążkach.",
+              alt: "Cztery czerwone krążki biegnące po przekątnej od lewego dolnego rogu w górę w prawo, zaznaczone kółkami, oparte na innych krążkach.",
               caption: "Po przekątnej, w górę w prawo.",
             },
             {
@@ -136,7 +136,7 @@ const article: TranslatedArticle = {
                 ],
                 highlight: ["2,2", "3,3", "4,4", "5,5"],
               },
-              alt: "Cztery zielone krążki biegnące po przekątnej od lewego górnego rogu w dół w prawo, zaznaczone kółkami, oparte na innych krążkach.",
+              alt: "Cztery czerwone krążki biegnące po przekątnej od lewego górnego rogu w dół w prawo, zaznaczone kółkami, oparte na innych krążkach.",
               caption: "Po przekątnej, w dół w prawo.",
             },
           ],
@@ -206,7 +206,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Dotknij kolumny (albo kliknij ją), żeby wrzucić zielony krążek. Zagraj z **żółwiem Hopsem** na poziomie łatwym, średnim albo trudnym: na łatwym patrzy kilka ruchów do przodu, na średnim cztery, a na trudnym sześć, więc trudny to prawdziwy sprawdzian. Wybierz **2 graczy**, żeby zagrać ze znajomym na jednym telefonie lub komputerze, podając go sobie między turami. Gra jest darmowa, działa w przeglądarce i nic nie trzeba pobierać.",
+          text: "Dotknij kolumny (albo kliknij ją), żeby wrzucić czerwony krążek. Zagraj z **żółwiem Hopsem** na poziomie łatwym, średnim albo trudnym: na łatwym patrzy kilka ruchów do przodu, na średnim cztery, a na trudnym sześć, więc trudny to prawdziwy sprawdzian. Wybierz **2 graczy**, żeby zagrać ze znajomym na jednym telefonie lub komputerze, podając go sobie między turami. Gra jest darmowa, działa w przeglądarce i nic nie trzeba pobierać.",
         },
       ],
     },

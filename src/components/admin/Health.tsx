@@ -48,6 +48,8 @@ const SEV_ORDER = { high: 0, medium: 1, low: 2 };
 const INJECTED = /^\/[^:.?]*(?:\?[^:]*)?:(?:[2-9]|\d{2,}):\d+$/;
 const EXTENSION = /(?:chrome|moz|safari-web|ms-browser)-extension:|webkit-masked-url|extension\//i;
 const IN_APP = /\biabjs:\/\/|Java object is gone/;
+const GOOGLE_FONTS = /^https:\/\/fonts\.(?:gstatic|googleapis)\.com\//;
+const DOM_MOVED = /Failed to execute '(?:removeChild|insertBefore)' on 'Node'/;
 const NETWORK = /Failed to fetch|Load failed|NetworkError|network error|AbortError|operation was aborted|Fetch is aborted|ERR_NETWORK|ERR_INTERNET_DISCONNECTED/i;
 
 /**
@@ -68,12 +70,24 @@ export function assess(e: SiteError): Verdict {
       : { sev: "low", act: "ignore", why: "The player's browser couldn't start 3D graphics (GPU switched off or blocked, or too many 3D tabs). They now get a card with Reload instead of a broken game." };
   if (/^CSP would block/.test(e.msg)) {
     const what = e.msg.replace(/^CSP would block [\w-]+: ?/, "") || "inline";
+    // every font is self-hosted and release-check refuses Google Fonts, so a Google Fonts request came from something on the player's device
+    if (GOOGLE_FONTS.test(what))
+      return {
+        sev: "low",
+        act: "ignore",
+        why: "GameLake never loads Google Fonts (every font is stored on GameLake, and a release that loads them is refused), so a browser extension on the player's device asked for this one. Nothing was blocked. Don't add it to the policy.",
+      };
     return {
       sev: "low",
       act: "check",
       why: `Report only: nothing was blocked and players saw no difference. The site's content policy doesn't list ${what}. If it's ours or a service we chose, it needs adding to public/_headers; if not, the code that loads it should change. Worth a look before the policy is switched on.`,
     };
   }
+  // React finds a piece of the page moved or gone when Chrome's Translate or an extension rewrote the page's text under it
+  if (DOM_MOVED.test(e.msg))
+    return e.n >= 5 || many
+      ? { sev: "medium", act: "check", why: `React lost track of part of the page ${e.n} times${many ? " on several kinds of device" : ""}. One-offs come from page translation or extensions; this many on one game may mean that game changes the page outside React.` }
+      : { sev: "low", act: "ignore", why: "React lost track of part of the page, almost always because the player's browser translated the page or an extension changed its text. Nothing to fix unless it keeps coming on several devices." };
   if (/ResizeObserver loop/.test(e.msg)) return { sev: "low", act: "ignore", why: "A harmless browser notice about page layout. Nothing breaks for players." };
   if (/^(Uncaught )?Script error\.?$/.test(e.msg)) return { sev: "low", act: "ignore", why: "An error inside another site's script (the browser hides the details). GameLake can't fix it." };
   if (NETWORK.test(e.msg))

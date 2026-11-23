@@ -28,7 +28,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "In jedem Brick-Breaker-Spiel lenkst du den Ball mit dem Schläger. Auf GameLake bestimmt die Stelle, an der der Ball auf dem Chrom-Schläger landet, seine neue Richtung: Die Mitte schickt ihn fast gerade hoch, auf halbem Weg fliegt er leicht schräg, und ganz am Ende bekommt er den steilsten Winkel.",
+          text: "In jedem Brick-Breaker-Spiel lenkst du den Ball mit dem Schläger. Auf GameLake bestimmt die Stelle, an der der Ball auf dem Holztablett landet, seine neue Richtung: Die Mitte schickt ihn fast gerade hoch, auf halbem Weg fliegt er leicht schräg, und ganz am Ende bekommt er den steilsten Winkel.",
         },
         {
           type: "diagram",
@@ -164,7 +164,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Schau dir auch das Ziel des Levels an. Bei „Schildkröten befreien“ musst du nur die Käfige knacken (je 2 Treffer), und bei „Punktzahl erreichen“ ist der letzte Stein egal, sobald die Punkte da sind.",
+          text: "Schau dir auch das Ziel des Levels an. Bei „Kätzchen befreien“ musst du nur die Körbchen knacken (je 2 Treffer), und bei „Punktzahl erreichen“ ist der letzte Stein egal, sobald die Punkte da sind.",
         },
       ],
     },

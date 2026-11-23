@@ -76,9 +76,9 @@ const article: TranslatedArticle = {
             danger: { seat: 1, p: [3, 4, 5, 6, 7] },
             window: { c: 0, r: 0, w: 9, h: 8 },
           },
-          alt: "Der obere linke Teil des Ludo-Bretts. Eine hellgrüne Figur steht auf dem Weg; die fünf normalen Felder vor ihr sind orange umrandet, das sechste ist ein Stern. Eine rosa Figur steht auf einem orangen Feld vier vor der hellgrünen, eine weitere rosa Figur sieben Felder davor.",
+          alt: "Der obere linke Teil des Ludo-Bretts. Eine grüne Figur steht auf dem Weg; die fünf normalen Felder vor ihr sind orange umrandet, das sechste ist ein Stern. Eine rote Figur steht auf einem orangen Feld vier vor der grünen, eine weitere rote Figur sieben Felder davor.",
           caption:
-            "Die hellgrüne Figur bedroht die orangen Felder. Die rosa Figur 4 davor wird von jeder 4 getroffen. Die rosa Figur 7 davor bräuchte eine 6 und dann eine 1. Der Stern dazwischen ist sicher.",
+            "Die grüne Figur bedroht die orangen Felder. Die rote Figur 4 davor wird von jeder 4 getroffen. Die rote Figur 7 davor bräuchte eine 6 und dann eine 1. Der Stern dazwischen ist sicher.",
         },
         {
           type: "p",
@@ -86,7 +86,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "Gegnerische Figuren, die noch im Teich sind, zählen auch. Ihr Startfeld ist für sie sicher, die Gefahr sind also die sechs Felder **dahinter**: Ein Gegner, der eine 6 würfelt, kommt raus, würfelt nochmal und kann genau auf dir landen.",
+          text: "Gegnerische Figuren, die noch im Haus sind, zählen auch. Ihr Startfeld ist für sie sicher, die Gefahr sind also die sechs Felder **dahinter**: Ein Gegner, der eine 6 würfelt, kommt raus, würfelt nochmal und kann genau auf dir landen.",
         },
       ],
     },
@@ -110,9 +110,9 @@ const article: TranslatedArticle = {
             showSafe: true,
             window: { c: 0, r: 5, w: 8, h: 10 },
           },
-          alt: "Die linke Seite des Ludo-Bretts, jedes sichere Feld ist grün umrandet. Eine rosa Figur steht auf einem Stern; grüne Punkte führen fünf Felder weiter zum hellgrünen Startfeld, das umrandet ist.",
+          alt: "Die linke Seite des Ludo-Bretts, jedes sichere Feld ist hellgrün umrandet. Eine rote Figur steht auf einem Stern; hellgrüne Punkte führen fünf Felder weiter zum grünen Startfeld, das umrandet ist.",
           caption:
-            "Sichere Felder grün umrandet. Von diesem Stern bringt eine 5 die rosa Figur direkt aufs nächste Startfeld.",
+            "Sichere Felder hellgrün umrandet. Von diesem Stern bringt eine 5 die rote Figur direkt aufs nächste Startfeld.",
         },
         {
           type: "p",
@@ -125,7 +125,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Eine geschlagene Figur muss zurück in ihren Teich, ihr Besitzer verliert also jedes Feld, das sie gelaufen ist, und muss wieder auf eine 6 warten. Eine Figur zu schlagen, die gerade erst rausgekommen ist, kostet ihn fast nichts. Eine Figur nach 40 Feldern zu schlagen, kostet ihn fast eine ganze Runde. Wenn du wählen kannst, **schlag die, die am weitesten gelaufen ist**.",
+          text: "Eine geschlagene Figur muss zurück in ihr Haus, ihr Besitzer verliert also jedes Feld, das sie gelaufen ist, und muss wieder auf eine 6 warten. Eine Figur zu schlagen, die gerade erst rausgekommen ist, kostet ihn fast nichts. Eine Figur nach 40 Feldern zu schlagen, kostet ihn fast eine ganze Runde. Wenn du wählen kannst, **schlag die, die am weitesten gelaufen ist**.",
         },
         {
           type: "p",
@@ -175,7 +175,7 @@ const article: TranslatedArticle = {
             route: { seat: 0, from: 53, to: 56 },
             window: { c: 3, r: 5, w: 9, h: 10 },
           },
-          alt: "Der untere Teil des Ludo-Bretts. Eine rosa Figur steht in der rosa Zielgeraden, grüne Punkte führen zur Mitte, drei Schritte entfernt. Eine weitere rosa Figur ist draußen auf dem Weg.",
+          alt: "Der untere Teil des Ludo-Bretts. Eine rote Figur steht in der roten Zielgeraden, hellgrüne Punkte führen zur Mitte, drei Schritte entfernt. Eine weitere rote Figur ist draußen auf dem Weg.",
           caption:
             "Die Figur in der Zielgeraden braucht genau eine 3 und ist sicher, während sie wartet. Die Figur auf dem Weg kann jeden anderen Wurf nutzen.",
         },
@@ -186,7 +186,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Bei [Ludo auf GameLake](/de/spiele/ludo-spiel/) spielst du Rosa und startest unten links. Bei zwei Spielern startet dein Gegner in der gegenüberliegenden Ecke, eine halbe Runde (26 Felder) von deinem Startfeld entfernt. Bei drei oder vier Spielern steht hinter jedem Startfeld jemand in der Nähe, die Gefahrenregeln oben zählen also ab dem ersten Wurf.",
+          text: "Bei [Ludo auf GameLake](/de/spiele/ludo-spiel/) spielst du Rot und startest unten links. Bei zwei Spielern startet dein Gegner in der gegenüberliegenden Ecke, eine halbe Runde (26 Felder) von deinem Startfeld entfernt. Bei drei oder vier Spielern steht hinter jedem Startfeld jemand in der Nähe, die Gefahrenregeln oben zählen also ab dem ersten Wurf.",
         },
         {
           type: "ul",

@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { categoryNames, type Category } from "@/lib/games";
+import { categoryNames } from "@/lib/games";
+import { type Category } from "@/lib/gameCovers";
 import { localeNames, locales, type Locale } from "@/lib/i18n";
 import { developersStrings } from "@/lib/developerStrings";
 import d from "./developers.module.css";
 
-const OTHER: Record<Locale, string> = { en: "Other", es: "Otra", pt: "Outra", tr: "Diğer", fr: "Autre", de: "Andere", it: "Altro", pl: "Inne", nl: "Overig", sv: "Övrigt", ja: "その他" };
+const OTHER: Record<Locale, string> = { en: "Other", es: "Otra", pt: "Outra", tr: "Diğer", fr: "Autre", de: "Andere", it: "Altro", pl: "Inne", nl: "Overig", sv: "Övrigt", ja: "その他", ko: "기타" };
 const CATEGORIES: (Category | "other")[] = ["puzzle", "word", "board", "cards", "arcade", "other"];
 
 /** Limits shared with the API (functions/api/[[path]].ts, /api/submissions). */

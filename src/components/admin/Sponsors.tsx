@@ -7,11 +7,14 @@
  */
 import { useCallback, useEffect, useMemo, useState, type FormEvent, type ReactNode } from "react";
 import { ApiError, api } from "@/lib/account";
-import { categoryNames, coverUrl, games } from "@/lib/games";
+import { categoryNames, games } from "@/lib/games";
+import { coverUrl } from "@/lib/gameCovers";
 import { byPopularity } from "@/lib/popular";
 import { AdvertiseBody, type AdvertiseData, type GameNames } from "../AdvertiseBody";
 import { Drop, Switch, SwitchRow } from "./Controls";
+import { useCanExport } from "./exportAccess";
 import s from "../admin.module.css";
+import { DrawerBack } from "./DrawerBack";
 
 type Pic = { key: string; v: number };
 type Sponsor = { id: string; name: string; link: string; label: string; tag?: string; line?: string; contact?: string; logo?: Pic };
@@ -219,6 +222,7 @@ function SponsorSheet({ v, sponsor, onClose, onSaved }: { v: State; sponsor: Spo
   return (
     <div className={s.scrim} onClick={onClose}>
       <form className={`${s.drawer} ${s.sheetForm}`} onClick={(e) => e.stopPropagation()} onSubmit={save} aria-label={sponsor ? `Edit ${sponsor.name}` : "New sponsor"}>
+        <DrawerBack onClose={onClose} label="Sponsors" />
         <div className={s.sheetHead}>
           <h2>{sponsor ? sponsor.name : "New sponsor"}</h2>
           <button type="button" className={s.iconBtn} aria-label="Close" onClick={onClose}>
@@ -866,6 +870,7 @@ const rangeName = (a: string, b: string) => {
 };
 
 function Report({ v }: { v: State }) {
+  const canExport = useCanExport();
   const list = Object.values(v.sponsors).sort((a, b) => a.name.localeCompare(b.name));
   const [sid, setSid] = useState(list[0]?.id ?? "");
   // the periods to pick: this sponsor's own deal dates first, then the usual ones, then custom
@@ -925,6 +930,8 @@ function Report({ v }: { v: State }) {
             <input type="date" value={custom[1]} min={custom[0]} onChange={(e) => setCustom([custom[0], e.target.value])} aria-label="Until" />
           </>
         )}
+        {/* taking the numbers out (PDF, share link) needs the "export" permission; the API checks the link too */}
+        {canExport && (
         <span className={s.itemActions} style={{ marginLeft: "auto" }}>
           <button
             type="button"
@@ -946,6 +953,7 @@ function Report({ v }: { v: State }) {
             Download PDF
           </button>
         </span>
+        )}
       </div>
       {msg && <p className={`${s.msg} ${s.noPrint}`}>{msg}</p>}
       <ReportView name={v.sponsors[sid]?.name ?? ""} from={from} to={to} d={d} reward={reward} printHead />

@@ -38,8 +38,8 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: { kind: "memory", cells: [["?", "17", "?", "-"], ["0", "?", "?", "-"], ["?", "?", "17", "?"]], ring: ["0,1", "2,2"] },
-          alt: "Una tavola di Memory con 12 posti. Due carte con il gufo sono scoperte e cerchiate di verde lime come coppia, una carta con la coccinella è scoperta, due posti sono vuoti perché una coppia è già stata presa, e le altre carte sono coperte.",
-          caption: "Due gufi: coppia trovata! Prendila e gira altre due carte. La gemella della coccinella si nasconde ancora.",
+          alt: "Una tavola di Memory con 12 posti. Due carte con la palma sono scoperte e cerchiate d'oro come coppia, una carta con la lanterna è scoperta, due posti sono vuoti perché una coppia è già stata presa, e le altre carte sono coperte.",
+          caption: "Due palme: coppia trovata! Prendila e gira altre due carte. La gemella della lanterna si nasconde ancora.",
         },
       ],
     },

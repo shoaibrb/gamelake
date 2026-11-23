@@ -30,8 +30,8 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: { kind: "groups", words: BOARD, mistakes: 0 },
-          alt: "Um tabuleiro de 4 por 4 fichas de palavras: ESPADA, CARACOL, KIWI, SAPATO, COCO, PALHAÇO, GLOBO, MANGA, OVO, CEREJA, LUA, PRATO, LIMÃO, TARTARUGA, JABUTICABA, MARTELO. Embaixo, quatro vitórias-régias verdes: restam quatro erros.",
-          caption: "Dezesseis palavras, quatro grupos. As vitórias-régias embaixo são os seus quatro erros.",
+          alt: "Um tabuleiro de 4 por 4 fichas de palavras: ESPADA, CARACOL, KIWI, SAPATO, COCO, PALHAÇO, GLOBO, MANGA, OVO, CEREJA, LUA, PRATO, LIMÃO, TARTARUGA, JABUTICABA, MARTELO. Embaixo, quatro tachinhas vermelhas: restam quatro erros.",
+          caption: "Dezesseis palavras, quatro grupos. As tachinhas embaixo são os seus quatro erros.",
         },
       ],
     },
@@ -57,7 +57,7 @@ const article: TranslatedArticle = {
             picked: ["KIWI", "MANGA", "CEREJA", "LIMÃO"],
             mistakes: 0,
           },
-          alt: "O tabuleiro depois de achar um grupo: uma barra laranja PEIXE-___ com ESPADA, PALHAÇO, LUA, MARTELO. Embaixo sobram doze palavras, com KIWI, MANGA, CEREJA e LIMÃO marcadas em verde-limão.",
+          alt: "O tabuleiro depois de achar um grupo: uma barra azul PEIXE-___ com ESPADA, PALHAÇO, LUA, MARTELO. Embaixo sobram doze palavras, com KIWI, MANGA, CEREJA e LIMÃO marcadas com fita amarela.",
           caption: "PEIXE-ESPADA, PEIXE-PALHAÇO, PEIXE-LUA, PEIXE-MARTELO: achado. Agora há quatro frutas marcadas, mas COCO e JABUTICABA também são frutas…",
         },
       ],
@@ -73,16 +73,16 @@ const article: TranslatedArticle = {
           type: "table",
           head: ["Cor", "Nível", "Exemplo"],
           rows: [
-            ["Verde-limão", "Categoria simples", "Frutas: KIWI, MANGA, CEREJA, LIMÃO"],
-            ["Turquesa", "Têm ou fazem algo", "Têm casca dura: OVO, CARACOL, TARTARUGA, COCO"],
-            ["Laranja", "Completa a expressão", "PEIXE-___: ESPADA, PALHAÇO, LUA, MARTELO"],
-            ["Violeta", "Jogo de palavras", "Escondem um animal: SAPATO, GLOBO, PRATO, JABUTICABA"],
+            ["Amarelo", "Categoria simples", "Frutas: KIWI, MANGA, CEREJA, LIMÃO"],
+            ["Verde", "Têm ou fazem algo", "Têm casca dura: OVO, CARACOL, TARTARUGA, COCO"],
+            ["Azul", "Completa a expressão", "PEIXE-___: ESPADA, PALHAÇO, LUA, MARTELO"],
+            ["Rosa", "Jogo de palavras", "Escondem um animal: SAPATO, GLOBO, PRATO, JABUTICABA"],
           ],
           caption: "As respostas do tabuleiro de exemplo.",
         },
         {
           type: "p",
-          text: "Os tabuleiros fáceis usam os dois primeiros níveis, os médios têm um grupo de cada e os difíceis se apoiam nos grupos laranja e violeta.",
+          text: "Os tabuleiros fáceis usam os dois primeiros níveis, os médios têm um grupo de cada e os difíceis se apoiam nos grupos azul e rosa.",
         },
       ],
     },
@@ -105,7 +105,7 @@ const article: TranslatedArticle = {
             warn: ["COCO", "JABUTICABA"],
             mistakes: 0,
           },
-          alt: "Dois grupos resolvidos: PEIXE-___ em laranja e Frutas em verde-limão. Sobram oito palavras: CARACOL, SAPATO, COCO, GLOBO, OVO, PRATO, TARTARUGA, JABUTICABA, com COCO e JABUTICABA marcadas em laranja.",
+          alt: "Dois grupos resolvidos: PEIXE-___ em azul e Frutas em amarelo. Sobram oito palavras: CARACOL, SAPATO, COCO, GLOBO, OVO, PRATO, TARTARUGA, JABUTICABA, com COCO e JABUTICABA marcadas em vermelho.",
           caption: "COCO e JABUTICABA eram as armadilhas. COCO vai com OVO, CARACOL e TARTARUGA; JABUTICABA com SAPATO, GLOBO e PRATO: JABUTI, PATO, LOBO, RATO.",
         },
         {
@@ -136,7 +136,7 @@ const article: TranslatedArticle = {
   faq: [
     [
       "Quantos erros você pode cometer no Agrupar Palavras?",
-      "Quatro. Cada tentativa errada custa uma vitória-régia, e a rodada acaba quando elas terminam.",
+      "Quatro. Cada tentativa errada custa uma tachinha, e a rodada acaba quando elas terminam.",
     ],
     [
       "O que significa «Falta uma!»?",
@@ -148,7 +148,7 @@ const article: TranslatedArticle = {
     ],
     [
       "O que as cores significam?",
-      "Mostram a dificuldade: verde-limão é uma categoria simples, turquesa é «têm ou fazem algo», laranja é completar uma expressão e violeta é um jogo de palavras.",
+      "Mostram a dificuldade: amarelo é uma categoria simples, verde é «têm ou fazem algo», azul é completar uma expressão e rosa é um jogo de palavras.",
     ],
     [
       "Existe um tabuleiro diário do Agrupar Palavras?",

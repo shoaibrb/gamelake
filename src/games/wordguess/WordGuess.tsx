@@ -1,5 +1,7 @@
 "use client";
 
+import { a11yStrings } from "@/games/shared/a11yStrings";
+import { keyEventJamo } from "../shared/hangul";
 import { HintIcon } from "../shared/HintIcon";
 import {
   useCallback,
@@ -12,7 +14,7 @@ import {
 import type { Locale } from "@/lib/i18n";
 import { dailyNumber, todayKey } from "../minesweeper/engine";
 import { GameShell, type EndCard } from "../shared/GameShell";
-import { CozyBar, CozyStart, CozyStat, cozyEnd, cz, COZY, Icon, ICONS, useBoxSize, useCozy } from "../shared/cozy/Cozy";
+import { CozyBar, CozyStart, CozyStat, cozyEnd, cz, COZY, Icon, ICONS, useBoxSize, useCozy, useMenuPeek, CozyPeek, type PeekProps } from "../shared/cozy/Cozy";
 import { peekPlayLink } from "../shared/playLink";
 import { chrome } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
@@ -33,6 +35,7 @@ import {
   randomAnswer,
   score,
   suggest,
+  wordText,
   type Mark,
   type Row,
 } from "./engine";
@@ -41,7 +44,7 @@ import { flushRomaji, romaji } from "../shared/kana";
 import { wgStrings } from "./strings";
 import { takeDailyLink } from "../shared/dailies";
 import { useEmbed } from "../shared/EmbedContext";
-import { EmoteBubble, OnlineBar, OnlineOverlay, RaceCountdown, RaceStrip, useRaceClock } from "../shared/Online";
+import { EmoteBubble, OnlineBar, OnlineOverlay, RaceCountdown, RaceStrip, useRaceClock, useOnlineClose } from "../shared/Online";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
@@ -67,6 +70,7 @@ const TITLE: Record<Locale, string> = {
   nl: "Woord raden",
   sv: "Gissa ordet",
   ja: "ことば当て",
+  ko: "단어 맞추기",
 };
 type Status = "playing" | "won" | "lost";
 /** Practice game in progress (one slot per language). */
@@ -113,6 +117,7 @@ const loadAnswers: Record<Locale, () => Promise<{ default: string[] }>> = {
   nl: () => import("./words/nl.answers.json"),
   sv: () => import("./words/sv.answers.json"),
   ja: () => import("./words/ja.answers.json"),
+  ko: () => import("./words/ko.answers.json"),
 };
 const loadValid: Record<Locale, () => Promise<{ default: string[] }>> = {
   en: () => import("./words/en.valid.json"),
@@ -126,6 +131,7 @@ const loadValid: Record<Locale, () => Promise<{ default: string[] }>> = {
   nl: () => import("./words/nl.valid.json"),
   sv: () => import("./words/sv.valid.json"),
   ja: () => import("./words/ja.valid.json"),
+  ko: () => import("./words/ko.valid.json"),
 };
 
 function store<T>(k: string, v?: T | null): T | null {
@@ -153,6 +159,11 @@ const HERO: [string, string][] = [
   ["BLOOM", "caccc"],
   ["BROOM", "ccccc"],
 ];
+/** Languages whose game isn't played in Latin letters show their own tiles (words from their answer lists, marks as the game scores them). */
+const HERO_BY: Partial<Record<Locale, [string, string][]>> = {
+  ja: [["しゅうかん", "aacaa"], ["りょうほう", "acccc"], ["じょうほう", "ccccc"]],
+  ko: [["ㅎㅏㄱㄱㅛ", "acaaa"], ["ㅅㅏㄹㅏㅇ", "cccca"], ["ㅅㅏㄹㅏㅁ", "ccccc"]],
+};
 const HERO_MARK: Record<string, string> = { a: "absent", p: "present", c: "correct" };
 
 export function WordGuess({ locale }: { locale: Locale }) {
@@ -318,11 +329,11 @@ export function WordGuess({ locale }: { locale: Locale }) {
       return {
         result: won ? "won" : "lost",
         title: won ? t.wonTitles[Math.min(n, ROWS) - 1] : t.lostTitle,
-        body: won ? t.wonBody(n) : t.lostBody(ans),
+        body: won ? t.wonBody(n) : t.lostBody(wordText(ans, locale)),
         stars: won ? (n <= 3 ? 3 : n <= 5 ? 2 : 1) : undefined,
         cells: [
           { label: t.guesses, value: won ? `${n}/${ROWS}` : `X/${ROWS}` },
-          { label: t.word, value: ans },
+          { label: t.word, value: wordText(ans, locale) },
           m === "daily"
             ? { label: t.streak, value: String(p?.dailyStreak ?? 0) }
             : { label: c.streak, value: String(p?.streak ?? 0) },
@@ -439,17 +450,13 @@ export function WordGuess({ locale }: { locale: Locale }) {
     setPhase("play");
     if (m !== mode || m === "race" || status !== "playing") begin(m);
   };
-  // a link from Together (`?play=…`) skips the start card and opens the Challenge (race) step
-  useEffect(() => {
-    if (phase !== "menu" || !table.available || embedded) return;
-    if (peekPlayLink()) startMode("race");
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [table.available]);
   const toMenu = () => {
     if (mode === "race") table.leave();
     setLesson(null);
     setPhase("menu");
   };
+  // the online card's × goes back to the start card
+  useOnlineClose(toMenu);
   const modeLabel = mode === "daily" ? c.dailyTitle(dailyNumber()) : mode === "race" ? o.race : c[mode];
   const endSkin = useMemo(() => cozyEnd({ kicker: modeLabel }), [modeLabel]);
   const beginRef = useRef(begin);
@@ -490,6 +497,13 @@ export function WordGuess({ locale }: { locale: Locale }) {
     else begin(deepLink.current || !done ? "daily" : "medium");
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [answers]);
+  // a link from Together (`?play=…`) skips the start card and opens the Challenge (race) step
+  // (declared after the load above, which opens the daily behind the start card: run first, that replaced the Challenge)
+  useEffect(() => {
+    if (phase !== "menu" || !table.available || embedded || !answers) return;
+    if (peekPlayLink()) startMode("race");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [table.available, answers]);
 
   const finish = useCallback(
     (rs: Row[], won: boolean) => {
@@ -531,7 +545,7 @@ export function WordGuess({ locale }: { locale: Locale }) {
         sfx.boom();
         haptic(30);
         say("lost", mode === "daily" ? untilTomorrow() : t.hop.lost);
-        flash(answer);
+        flash(wordText(answer, locale));
       }
       later(
         () =>
@@ -719,7 +733,7 @@ export function WordGuess({ locale }: { locale: Locale }) {
     const w = (view.race?.reveal as { answer?: string } | undefined)?.answer ?? null;
     revealed.current = w;
     setStatus(view.winner === view.you ? "won" : "lost");
-    if (w && view.winner !== view.you) flash(w, 2400);
+    if (w && view.winner !== view.you) flash(wordText(w, locale), 2400);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [race, view?.status, view?.round]);
   // left the table (or it closed): back to a blank board for the next opponent
@@ -774,6 +788,15 @@ export function WordGuess({ locale }: { locale: Locale }) {
       if (e.metaKey || e.ctrlKey || e.altKey || end || phaseRef.current !== "play") return;
       const tag = (e.target as HTMLElement)?.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA") return;
+      if (locale === "ko") {
+        // 두벌식 keys type jamo (with or without the Korean input method)
+        const j = keyEventJamo(e);
+        if (j) {
+          e.preventDefault();
+          Array.from(j).forEach(type);
+          return;
+        }
+      }
       if (locale === "ja" && /^[a-zA-Z-]$/.test(e.key)) {
         // romaji on a physical keyboard: ka → か
         e.preventDefault();
@@ -842,7 +865,10 @@ export function WordGuess({ locale }: { locale: Locale }) {
     say("think", text);
   };
 
-  if (!answers || (!answer && !race)) return <div style={{ minHeight: 640 }} />;
+  // Menu lays the start card over the game; ✕ / Escape go back to it (Shoaib, 22 Nov 2026)
+  const peek = useMenuPeek(phase === "play", toMenu);
+
+  if (!answers || (!answer && !race)) return <div data-gl-wait="" style={{ minHeight: 640 }} />;
 
   const keys = keyStates(rows.slice(0, shown));
   const W = Math.max(280, size.w);
@@ -869,6 +895,56 @@ export function WordGuess({ locale }: { locale: Locale }) {
 
   const z = COZY[locale];
   const raceOk = onlineMode(table, embedded, "race", o.race).length > 0;
+
+  const startCard = (pk: PeekProps = {}) => (
+    <CozyStart
+      {...pk}
+      locale={locale}
+      kicker={`${t.streak} ${profile?.dailyStreak ?? 0}`}
+      title={TITLE[locale]}
+      blurb={t.help}
+      hero={
+        <div className={`${s.cafe} ${s.hero}`} aria-hidden="true">
+          <div className={s.board} style={{ "--tile": "40px", "--gap": "6px" } as CSSProperties}>
+            {(HERO_BY[locale] ?? HERO).map(([w, m], r) => (
+              <div key={r} className={s.row}>
+                {Array.from(w).map((ch, i) => (
+                  <span key={i} className={s.tile} data-mark={HERO_MARK[m[i]]}>
+                    {ch}
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+      }
+      diffs={[
+        { id: "easy", label: c.easy },
+        { id: "medium", label: c.medium },
+        { id: "hard", label: c.hard },
+      ]}
+      diff={diffPick}
+      onDiff={(id) => {
+        setDiffPick(id as "easy" | "medium" | "hard");
+        store(PICK, id);
+        sfx.tap();
+      }}
+      cards={[
+        {
+          id: "daily",
+          icon: <Icon d={ICONS.cal} />,
+          title: z.daily,
+          sub: z.dailySub,
+          badge: dailyDone ? z.dailyDone : `#${dailyNumber()}`,
+          onClick: () => startMode("daily"),
+        },
+        ...(raceOk
+          ? [{ id: "race", icon: <Icon d={ICONS.users} />, title: z.challenge, sub: z.challengeSub, badge: z.online, onClick: () => startMode("race") }]
+          : []),
+      ]}
+      onPlay={() => startMode(diffPick)}
+    />
+  );
 
   return (
     <GameShell
@@ -897,7 +973,7 @@ export function WordGuess({ locale }: { locale: Locale }) {
       overlay={
         phase === "play" && race && !end ? (
           table.phase !== "live" ? (
-            <OnlineOverlay table={table} locale={locale} game="wordguess" />
+            <OnlineOverlay table={table} locale={locale} game="wordguess" look={cz.online} />
           ) : (
             <RaceCountdown table={table} locale={locale} game="wordguess" />
           )
@@ -909,7 +985,7 @@ export function WordGuess({ locale }: { locale: Locale }) {
           locale={locale}
           title={TITLE[locale]}
           mode={phase === "play" ? modeLabel : undefined}
-          onMenu={phase === "play" ? toMenu : undefined}
+          onMenu={phase === "play" ? peek.open : undefined}
           ctl={ctl}
           stats={
             phase === "play" ? (
@@ -920,54 +996,10 @@ export function WordGuess({ locale }: { locale: Locale }) {
             ) : undefined
           }
         />
+        {peek.on && <CozyPeek>{startCard(peek.props)}</CozyPeek>}
         {phase === "menu" ? (
           <div className={cz.body}>
-            <CozyStart
-              locale={locale}
-              kicker={`${t.streak} ${profile?.dailyStreak ?? 0}`}
-              title={TITLE[locale]}
-              blurb={t.help}
-              hero={
-                <div className={`${s.cafe} ${s.hero}`} aria-hidden="true">
-                  <div className={s.board} style={{ "--tile": "40px", "--gap": "6px" } as CSSProperties}>
-                    {HERO.map(([w, m], r) => (
-                      <div key={r} className={s.row}>
-                        {Array.from(w).map((ch, i) => (
-                          <span key={i} className={s.tile} data-mark={HERO_MARK[m[i]]}>
-                            {ch}
-                          </span>
-                        ))}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              }
-              diffs={[
-                { id: "easy", label: c.easy },
-                { id: "medium", label: c.medium },
-                { id: "hard", label: c.hard },
-              ]}
-              diff={diffPick}
-              onDiff={(id) => {
-                setDiffPick(id as "easy" | "medium" | "hard");
-                store(PICK, id);
-                sfx.tap();
-              }}
-              cards={[
-                {
-                  id: "daily",
-                  icon: <Icon d={ICONS.cal} />,
-                  title: z.daily,
-                  sub: z.dailySub,
-                  badge: dailyDone ? z.dailyDone : `#${dailyNumber()}`,
-                  onClick: () => startMode("daily"),
-                },
-                ...(raceOk
-                  ? [{ id: "race", icon: <Icon d={ICONS.users} />, title: z.challenge, sub: z.challengeSub, badge: z.online, onClick: () => startMode("race") }]
-                  : []),
-              ]}
-              onPlay={() => startMode(diffPick)}
-            />
+            {startCard()}
           </div>
         ) : (
           <>
@@ -1072,7 +1104,7 @@ export function WordGuess({ locale }: { locale: Locale }) {
               delLabel={t.back}
             />
           ) : (
-          <div className={s.kb} role="group" aria-label="Keyboard">
+          <div className={s.kb} role="group" aria-label={a11yStrings[locale].keyboard}>
             {kb.map((row, r) => {
               const last = r === kb.length - 1;
               return (

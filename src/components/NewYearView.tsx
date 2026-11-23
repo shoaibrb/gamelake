@@ -1,7 +1,7 @@
-import Link from "next/link";
+import { IntentLink as Link } from "@/components/IntentLink";
 import { countLine } from "@/lib/countLine";
 import { localizedArticlePath, localizedArticlesForGame } from "@/lib/guides";
-import { coverAlt, coverUrl } from "@/lib/games";
+import { coverAlt, coverUrl } from "@/lib/gameCovers";
 import { hreflang, localePath, type Locale } from "@/lib/i18n";
 import { quizEntry, newYearAlternates, newYearEntries, newYearPath, newYearWords, nyHref } from "@/lib/newyear";
 import { pageMetadata, siteUrl } from "@/lib/seo";
@@ -18,7 +18,7 @@ import { BundleBrand } from "@/games/shared/SponsorMark";
 
 export function newYearMetadata(locale: Locale) {
   const w = newYearWords[locale];
-  return pageMetadata({ locale, title: w.title, description: w.description, alternates: newYearAlternates });
+  return pageMetadata({ locale, title: w.title, description: w.description, alternates: newYearAlternates, share: "newyear" });
 }
 
 /** The night skyline at the foot of the hero (stretches to any width). */

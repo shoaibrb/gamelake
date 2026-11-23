@@ -7,11 +7,11 @@ const article: TranslatedArticle = {
   title: "Köstebek Oyunu Taktikleri: Yüksek Puan Nasıl Yapılır?",
   seoTitle: "Köstebek Oyunu Taktikleri: Yüksek Puan Yap | GameLake",
   description:
-    "Köstebek oyununda yüksek puan için: komboyu bozma, önce altın köstebeği kap, önce çıkana vur, elini ortada dinlendir ve kaplumbağaya asla vurma.",
+    "Köstebek oyununda yüksek puan için: komboyu bozma, önce altın köstebeği kap, önce çıkana vur, elini ortada dinlendir ve yavru köstebeğe asla vurma.",
   published: "2026-11-01",
   updated: "2026-11-01",
   answer:
-    "Köstebek oyununda yüksek puan yapmak için **komboyu sürdür**: tek bir köstebeği bile kaçırmamak hızlı olmaktan daha değerlidir. **Önce altın köstebekleri** kap, iki köstebek dışarıdaysa **önce çıkana** vur, elini alanın **ortasında** dinlendir ve puan kaybettirip komboyu sıfırlayan **kaplumbağaya asla vurma**.",
+    "Köstebek oyununda yüksek puan yapmak için **komboyu sürdür**: tek bir köstebeği bile kaçırmamak hızlı olmaktan daha değerlidir. **Önce altın köstebekleri** kap, iki köstebek dışarıdaysa **önce çıkana** vur, elini alanın **ortasında** dinlendir ve puan kaybettirip komboyu sıfırlayan **yavru köstebeğe asla vurma**.",
   sections: [
     {
       heading: "1. Çıkan her şeyin kaç puan ettiğini bil",
@@ -31,7 +31,7 @@ const article: TranslatedArticle = {
               "Komboya 1 ekler ve kahverengi köstebekten daha çabuk saklanır",
             ],
             [
-              "Uykucu kaplumbağa (mavi takkeli)",
+              "Uykucu yavru köstebek (mavi takkeli)",
               "−25",
               "Komboyu sıfırlar",
             ],
@@ -42,7 +42,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "İki şey göze çarpıyor. Altın köstebek **beş** kahverengi köstebeğe bedeldir, bu yüzden her zaman ilk hedefin odur. Boş deliğe vurmak da bedavadır; bir deliğin açılmak üzere olduğundan eminsen erkenden vurabilirsin. Canını yakan tek vuruş kaplumbağaya yapılandır.",
+          text: "İki şey göze çarpıyor. Altın köstebek **beş** kahverengi köstebeğe bedeldir, bu yüzden her zaman ilk hedefin odur. Boş deliğe vurmak da bedavadır; bir deliğin açılmak üzere olduğundan eminsen erkenden vurabilirsin. Canını yakan tek vuruş yavru köstebeğe yapılandır.",
         },
         {
           type: "diagram",
@@ -55,9 +55,9 @@ const article: TranslatedArticle = {
               { hole: 8, kind: "turtle", ring: "orange" },
             ],
           },
-          alt: "Dokuz delikli bir alan. Ortanın solundaki delikte açık yeşil halkalı ve 1 işaretli bir altın köstebek var. Arkada kahverengi bir köstebek çıkmış. Sağ alttaki takkeli kaplumbağa turuncu halkayla çevrili.",
+          alt: "Dokuz delikli bir alan. Ortanın solundaki delikte açık yeşil halkalı ve 1 işaretli bir altın köstebek var. Arkada kahverengi bir köstebek çıkmış. Sağ alttaki takkeli yavru köstebek turuncu halkayla çevrili.",
           caption:
-            "Önce altın (açık yeşil halka), sonra kahverengi köstebek. Turuncu halka dokunma demek: o kaplumbağa.",
+            "Önce altın (açık yeşil halka), sonra kahverengi köstebek. Turuncu halka dokunma demek: o yavru köstebek.",
         },
       ],
     },
@@ -85,7 +85,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Kombo, **bir köstebek ya da altın köstebek vurulmadan saklanınca** veya kaplumbağaya vurunca biter. Boş deliği ıskalamak komboyu bozmaz. Bu da oynayışını değiştirmeli: kesintisiz tek bir seride vurulan yirmi kahverengi köstebek **480 puan** getirir, aynı yirmi köstebeği dörder dörder kısa serilerle vurursan yalnızca 200 puan alırsın. Uzun bir serinin ortasında tek bir köstebeği kaçırmak, onun değeri olan 10 puandan çok daha pahalıya patlar.",
+          text: "Kombo, **bir köstebek ya da altın köstebek vurulmadan saklanınca** veya yavru köstebeğe vurunca biter. Boş deliği ıskalamak komboyu bozmaz. Bu da oynayışını değiştirmeli: kesintisiz tek bir seride vurulan yirmi kahverengi köstebek **480 puan** getirir, aynı yirmi köstebeği dörder dörder kısa serilerle vurursan yalnızca 200 puan alırsın. Uzun bir serinin ortasında tek bir köstebeği kaçırmak, onun değeri olan 10 puandan çok daha pahalıya patlar.",
         },
         {
           type: "tip",
@@ -147,18 +147,18 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "5. Kaplumbağaya asla vurma",
+      heading: "5. Yavru köstebeğe asla vurma",
       blocks: [
         {
           type: "p",
-          text: "Uykucu kaplumbağa oyunda hızı cezalandıran tek şeydir. Ona vurmak 25 puan kaybettirir ve komboyu siler; ×4'lük bir seride dikkatsiz tek bir dokunuş yüzlerce puana mal olabilir. Kaplumbağalar köstebeklerden daha uzun süre dışarıda kalır ve turun sonlarına doğru, yani tam da en hızlı vurduğun sırada, daha sık çıkar.",
+          text: "Uykucu yavru köstebek oyunda hızı cezalandıran tek şeydir. Ona vurmak 25 puan kaybettirir ve komboyu siler; ×4'lük bir seride dikkatsiz tek bir dokunuş yüzlerce puana mal olabilir. Yavru köstebekler köstebeklerden daha uzun süre dışarıda kalır ve turun sonlarına doğru, yani tam da en hızlı vurduğun sırada, daha sık çıkar.",
         },
         {
           type: "ul",
           items: [
-            "**Şeklini öğren.** Kaplumbağa köstebekten geniştir, yeşildir, kabuğu ve mavi bir takkesi vardır. Köstebekler uzun boylu ve kahverengidir (ya da altın).",
-            "**Önce bak, sonra vur.** Gözünün ucunda yeşil bir şey belirirse saniyenin bir kesri kadar yavaşla.",
-            "**Rahat bırak.** Kaplumbağayla hiç uğraşmak zorunda değilsin. Kendi kendine iner ve gitmesine izin vermek sana hiçbir şey kaybettirmez.",
+            "**Onu tanımayı öğren.** Yavru köstebek ötekilerden küçük ve daha açık renklidir, gözleri kapalıdır ve mavi bir takke takar. Vurulacak köstebekler uyanıktır ve kahverengidir (ya da altın).",
+            "**Önce bak, sonra vur.** Gözünün ucunda mavi bir takke belirirse saniyenin bir kesri kadar yavaşla.",
+            "**Rahat bırak.** Yavru köstebekle hiç uğraşmak zorunda değilsin. Kendi kendine iner ve gitmesine izin vermek sana hiçbir şey kaybettirmez.",
           ],
         },
       ],
@@ -168,11 +168,11 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Her seviye alanı ve hızı değiştirir. **Kolay**'da 6 delik vardır ve köstebekler başta neredeyse iki saniye dışarıda kalır. **Orta**'da 9 delik vardır ve aynı anda üç köstebeğe kadar çıkar. **Zor**'da 9 delik vardır, turun sonunda köstebekler yaklaşık yarım saniyede saklanır ve daha çok kaplumbağa çıkar. Her seviyede puanına göre yıldız kazanırsın; bir üst seviyeye geçmeden önce Kolay'da üç yıldız almak harika bir hedeftir.",
+          text: "Her seviye alanı ve hızı değiştirir. **Kolay**'da 6 delik vardır ve köstebekler başta neredeyse iki saniye dışarıda kalır. **Orta**'da 9 delik vardır ve aynı anda üç köstebeğe kadar çıkar. **Zor**'da 9 delik vardır, turun sonunda köstebekler yaklaşık yarım saniyede saklanır ve daha çok yavru köstebek çıkar. Her seviyede puanına göre yıldız kazanırsın; bir üst seviyeye geçmeden önce Kolay'da üç yıldız almak harika bir hedeftir.",
         },
         {
           type: "p",
-          text: "Hops'la çalışmak için **Öğret**'i aç: köstebeğin çıkacağı sıradaki deliği önceden gösterir, kaplumbağa çıkınca uyarır ve turu biraz yavaşlatır. Yardımlı turlar rekora sayılmaz, o yüzden gönül rahatlığıyla deneme yapabilirsin. Hazır olunca **Günlük** tur herkese aynı deliklerden aynı köstebekleri çıkarır; arkadaşlarınla puan karşılaştırmanın en adil yolu budur. **Yarış** sekmesinde de aynı turu biriyle aynı anda oynar, birbirinizin puanını canlı izlersiniz.",
+          text: "Hops'la çalışmak için **Öğret**'i aç: köstebeğin çıkacağı sıradaki deliği önceden gösterir, yavru köstebek çıkınca uyarır ve turu biraz yavaşlatır. Yardımlı turlar rekora sayılmaz, o yüzden gönül rahatlığıyla deneme yapabilirsin. Hazır olunca **Günlük** tur herkese aynı deliklerden aynı köstebekleri çıkarır; arkadaşlarınla puan karşılaştırmanın en adil yolu budur. **Yarış** sekmesinde de aynı turu biriyle aynı anda oynar, birbirinizin puanını canlı izlersiniz.",
         },
         {
           type: "p",
@@ -184,11 +184,11 @@ const article: TranslatedArticle = {
   faq: [
     [
       "Köstebek oyununda en iyi taktik nedir?",
-      "Komboyu canlı tut: her köstebeğe saklanmadan önce vur; önce altın köstebeklere, iki köstebek dışarıdaysa önce çıkana, kaplumbağaya ise asla. Uzun bir kombo puanını dört katına kadar çıkarır.",
+      "Komboyu canlı tut: her köstebeğe saklanmadan önce vur; önce altın köstebeklere, iki köstebek dışarıdaysa önce çıkana, yavru köstebeğe ise asla. Uzun bir kombo puanını dört katına kadar çıkarır.",
     ],
     [
       "Iskalamak puan kaybettirir mi?",
-      "Hayır. Boş deliğe vurmak hiçbir şey kaybettirmez ve komboyu bozmaz. Sadece bir köstebeği kaçırmak (kombo biter) ya da kaplumbağaya vurmak (−25 puan ve kombo biter) zarar verir.",
+      "Hayır. Boş deliğe vurmak hiçbir şey kaybettirmez ve komboyu bozmaz. Sadece bir köstebeği kaçırmak (kombo biter) ya da yavru köstebeğe vurmak (−25 puan ve kombo biter) zarar verir.",
     ],
     [
       "Altın köstebek kaç puan?",
@@ -200,7 +200,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Komboyu neden hep sona doğru kaybediyorum?",
-      "60 saniye azaldıkça köstebekler daha sık çıkar ve daha çabuk saklanır, bu yüzden aynı anda iki üç köstebek dışarıda olur. Önce çıkana vur, çünkü ilk o saklanır, ve kaplumbağanın seni ayartmasına izin verme.",
+      "60 saniye azaldıkça köstebekler daha sık çıkar ve daha çabuk saklanır, bu yüzden aynı anda iki üç köstebek dışarıda olur. Önce çıkana vur, çünkü ilk o saklanır, ve yavru köstebeğin seni ayartmasına izin verme.",
     ],
   ],
   related: [

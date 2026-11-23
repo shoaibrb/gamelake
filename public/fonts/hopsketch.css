@@ -1,0 +1,5 @@
+/* Self-hosted fonts (OFL, from Fontsource; licences in /fonts/LICENSES.txt). No requests to Google. Hopsketch (Bangers, Comic Neue). */
+@font-face {font-family: 'Bangers'; font-style: normal; font-display: swap; font-weight: 400; src: url(/fonts/files/bangers-latin-ext-400-normal.woff2) format('woff2'); ;}
+@font-face {font-family: 'Bangers'; font-style: normal; font-display: swap; font-weight: 400; src: url(/fonts/files/bangers-latin-400-normal.woff2) format('woff2'); ;}
+@font-face {font-family: 'Comic Neue'; font-style: normal; font-display: swap; font-weight: 400; src: url(/fonts/files/comic-neue-latin-400-normal.woff2) format('woff2'); ;}
+@font-face {font-family: 'Comic Neue'; font-style: normal; font-display: swap; font-weight: 700; src: url(/fonts/files/comic-neue-latin-700-normal.woff2) format('woff2'); ;}

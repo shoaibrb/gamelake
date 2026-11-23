@@ -28,7 +28,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "In ogni gioco rompi mattoni la palla si guida con la racchetta. Su GameLake il punto in cui la palla cade sulla racchetta cromata decide la nuova direzione: il centro la manda quasi dritta, a metà si inclina un po’ e proprio in fondo parte con l’angolo più stretto.",
+          text: "In ogni gioco rompi mattoni la palla si guida con la racchetta. Su GameLake il punto in cui la palla cade sulla vassoio di legno decide la nuova direzione: il centro la manda quasi dritta, a metà si inclina un po’ e proprio in fondo parte con l’angolo più stretto.",
         },
         {
           type: "diagram",
@@ -164,7 +164,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Controlla anche l’obiettivo del livello. In un livello «libera le tartarughe» ti basta rompere le gabbie (2 colpi ciascuna), e in uno «arriva a un punteggio» puoi dimenticarti dell’ultimo mattone appena hai i punti.",
+          text: "Controlla anche l’obiettivo del livello. In un livello «libera i gattini» ti basta rompere i cestini (2 colpi ciascuna), e in uno «arriva a un punteggio» puoi dimenticarti dell’ultimo mattone appena hai i punti.",
         },
       ],
     },

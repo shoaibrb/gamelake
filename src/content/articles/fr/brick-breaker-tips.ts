@@ -28,7 +28,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Dans tous les casse-briques, c'est la raquette qui dirige la balle. Sur GameLake, l'endroit où la balle tombe sur la raquette chromée décide de sa nouvelle direction : le milieu l'envoie presque tout droit, à mi-chemin elle penche un peu, et tout au bout elle part avec l'angle le plus fort.",
+          text: "Dans tous les casse-briques, c'est la raquette qui dirige la balle. Sur GameLake, l'endroit où la balle tombe sur la plateau en bois décide de sa nouvelle direction : le milieu l'envoie presque tout droit, à mi-chemin elle penche un peu, et tout au bout elle part avec l'angle le plus fort.",
         },
         {
           type: "diagram",
@@ -164,7 +164,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Regardez aussi l'objectif du niveau. Dans un niveau « libérer les tortues », il suffit de casser les cages (2 coups chacune), et dans un niveau « atteindre un score », oubliez la dernière brique dès que le score est atteint.",
+          text: "Regardez aussi l'objectif du niveau. Dans un niveau « libérer les chatons », il suffit de casser les paniers (2 coups chacune), et dans un niveau « atteindre un score », oubliez la dernière brique dès que le score est atteint.",
         },
       ],
     },

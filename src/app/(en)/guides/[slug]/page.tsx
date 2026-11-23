@@ -2,7 +2,7 @@ import { textViewport } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { ArticleView } from "@/components/ArticleView";
 import { gameOf } from "@/content/articles";
-import { coverUrl } from "@/lib/games";
+import { coverUrl } from "@/lib/gameCovers";
 import {
   articleAlternates,
   findLocalizedArticle,

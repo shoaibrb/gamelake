@@ -5,26 +5,33 @@
  * Aim by dragging on the table (top view: the cue points at your finger; 3D view: drag sideways to turn),
  * fine-tune with the thin wheel, pull the power bar down and let go to shoot. Spin from the cue-ball button.
  */
+import { peekPlayLink } from "../shared/playLink";
 import { No3d } from "@/games/shared/No3d";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { type Ball, R, MAX_SPEED, castAim, clone, simulate, strike, TABLE, HALF_L, HALF_W } from "./engine";
 import { type Match, type Outcome, apply, groupOf, judge, left, newMatch, onEight, placeOk, targets } from "./rules";
 import { decide, type Level } from "./ai";
 import type { PoolScene, CamMode, ClothColor, TableSkin } from "./scene";
+import { POOL_TIER_KEY } from "./tier";
+import { tierFor } from "../shared/gpuTier";
 import type { Locale } from "@/lib/i18n";
 import { fill, poolStrings } from "./strings";
+import { AudioMenu } from "../shared/AudioMenu";
 import { HopChip } from "../shared/HopChip";
+import { isMuted } from "../shared/sfx";
+import { useAudioSync } from "../shared/useAudioSync";
 import { GameShell } from "../shared/GameShell";
 import type { Mood } from "../shared/Mascot";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
 import type { EndCard } from "../shared/GameShell";
-import { OnlineBar, OnlineOverlay } from "../shared/Online";
+import { OnlineBar, OnlineOverlay, useOnlineClose } from "../shared/Online";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { useOnlineRound } from "../shared/useOnlineRound";
 import { useEmbed } from "../shared/EmbedContext";
 import type { PoolShot } from "../../../tables/src/plugins/pool";
 import { clack, cueHit, pocketDrop, poolSound, thump, unlockAudio } from "./audio";
+import { pct, useLoadProgress } from "../shared/loadProgress";
 import s from "./pool.module.css";
 
 type Mode = { kind: "bot"; level: Level } | { kind: "two" } | { kind: "online" };
@@ -91,9 +98,9 @@ function fitHud(sc: { setInsets: (t: number, r: number, b: number, l: number) =>
   const h = el?.clientHeight || window.innerHeight;
   const ins =
     h <= 480 && w > h * 1.3 ? [46, 60, 30, 42]
-    // narrow frames: Hops' chip sits above the tools at the bottom left
-    : w <= 560 ? [56, 50, 104, 28]
-    : w <= 820 ? [76, 66, 108, 48]
+    // narrow frames: the tools top right above the players, Hops' chip and the fine-aim strip at the bottom
+    : w <= 560 ? [100, 50, 64, 28]
+    : w <= 820 ? [116, 66, 68, 48]
     : [74, 68, 62, 46];
   let [t, , b] = ins;
   const [, r, , l] = ins;
@@ -145,6 +152,8 @@ const CLOTH_SWATCH: Record<ClothColor, string> = { green: "#1f6b3f", blue: "#1d5
 
 
 
+const NO_MUSIC = () => {};
+
 export default function Pool({ locale = "en" }: { locale?: Locale }) {
   const t = poolStrings[locale] ?? poolStrings.en;
   const [no3d, setNo3d] = useState(false);
@@ -152,17 +161,18 @@ export default function Pool({ locale = "en" }: { locale?: Locale }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const sceneRef = useRef<PoolScene | null>(null);
   const [ready, setReady] = useState(false);
+  // Break pressed before the 3D code is in: it breaks as soon as it is (the button shows how much has arrived)
+  const [queued, setQueued] = useState(false);
+  const loadFrac = useLoadProgress({ game: "pool", on: !ready });
   const [mode, setMode] = useState<Mode>({ kind: "bot", level: "medium" });
   const [cloth, setCloth] = useState<ClothColor>("green");
-  // sound starts off on the site (like every game) unless you switched it on before
+  const clothRef = useRef(cloth);
+  clothRef.current = cloth;
+  // the site's sound switch (off until the player turns it on), changed from the sound card in the bar
   const [sound, setSound] = useState(false);
-  useEffect(() => {
-    try {
-      if (localStorage.getItem("gl-sound-on") === "1") setSound(true);
-    } catch {
-      /* private mode */
-    }
-  }, []);
+  const syncSound = useCallback((muted: boolean) => setSound(!muted), []);
+  useAudioSync(syncSound, NO_MUSIC);
+  useEffect(() => setSound(!isMuted()), []);
   const [mood, setMood] = useState<Mood>("happy");
   const [quip, setQuip] = useState("");
   const [profile, setProfile] = useState<Profile | null>(null);
@@ -237,6 +247,22 @@ export default function Pool({ locale = "en" }: { locale?: Locale }) {
   });
 
   const cueBall = () => g.current.m.balls.find((b) => b.id === 0)!;
+  /**
+   * The camera while it isn't your aim: the top view in 2D, and in 3D a high view over the table from the cue ball's side
+   * (22 Nov 2026, Shoaib: in 3D the view jumped to 2D for every turn of Hops or the other player and back).
+   */
+  const restCam = (sc: PoolScene) => {
+    const st = g.current;
+    if (st.view === "top" || st.phase === "menu" || st.phase === "over") {
+      sc.setCamera("top");
+      return;
+    }
+    const c = st.m.balls.find((b) => b.id === 0);
+    const x = c?.x ?? 0;
+    const y = c?.y ?? 0;
+    const n = Math.hypot(x, y);
+    sc.setCamera("watch", { x, y, dx: n > 0.05 ? -x / n : 1, dy: n > 0.05 ? -y / n : 0 });
+  };
 
   const human = useCallback(() => {
     const st = g.current;
@@ -402,12 +428,12 @@ export default function Pool({ locale = "en" }: { locale?: Locale }) {
       // the other player's turn: their shot arrives from the table and is replayed here
       st.phase = "wait";
       pushHud();
-      sceneRef.current?.setCamera("top");
+      if (sceneRef.current) restCam(sceneRef.current);
       drawAim();
     } else {
       st.phase = "bot";
       pushHud();
-      sceneRef.current?.setCamera("top");
+      if (sceneRef.current) restCam(sceneRef.current);
       // think on the next tick so the frame paints first
       st.botTimer = setTimeout(() => {
         const lvl = (st.mode as { level: Level }).level;
@@ -542,12 +568,13 @@ export default function Pool({ locale = "en" }: { locale?: Locale }) {
     import("./scene").then(({ PoolScene }) => {
       if (!alive || !canvasRef.current) return;
       try {
-        sc = new PoolScene(canvasRef.current, { phone, cloth });
+        sc = new PoolScene(canvasRef.current, { phone, cloth, tier: tierFor(POOL_TIER_KEY, phone) });
       } catch {
         setNo3d(true); // WebGL couldn't start (GPU off or blocked, too many 3D tabs)
         return;
       }
       sc.setSkin(readSkin());
+      sc.setCloth(clothRef.current); // picked on the start card while the scene was loading
       sceneRef.current = sc;
       sc.resize();
       fitHud(sc, canvasRef.current);
@@ -618,8 +645,8 @@ export default function Pool({ locale = "en" }: { locale?: Locale }) {
       const c = canvasRef.current;
       if (c) setLand(c.clientHeight <= 480 && c.clientWidth > c.clientHeight * 1.3);
       const st = g.current;
-      if (st.view === "top" || st.phase !== "aim") s2.setCamera("top");
-      else drawAim();
+      if (st.view === "aim" && st.phase === "aim") drawAim();
+      else if (st.phase !== "roll") restCam(s2); // a rolling shot keeps its own view
     });
     if (wrapRef.current) ro.observe(wrapRef.current);
     return () => {
@@ -641,7 +668,7 @@ export default function Pool({ locale = "en" }: { locale?: Locale }) {
       if (!sc) return;
       fitHud(sc, canvasRef.current);
       const st = g.current;
-      if (st.view === "top" || st.phase !== "aim") sc.setCamera("top");
+      if (st.view === "top" || (st.phase !== "aim" && st.phase !== "roll")) restCam(sc);
     });
     return () => cancelAnimationFrame(id);
   }, [inMenu, full, land]);
@@ -924,8 +951,8 @@ export default function Pool({ locale = "en" }: { locale?: Locale }) {
     st.view = st.view === "top" ? "aim" : "top";
     const sc = sceneRef.current;
     if (sc) {
-      if (st.view === "top" || st.phase !== "aim") sc.setCamera("top");
-      else drawAim();
+      if (st.view === "aim" && st.phase === "aim") drawAim();
+      else restCam(sc);
     }
     pushHud();
   };
@@ -1053,9 +1080,17 @@ export default function Pool({ locale = "en" }: { locale?: Locale }) {
     st.you = tv.you;
     st.names = [0, 1].map((i) => round.nameOf(i));
   });
+  // The Online tile shows the online card at once, and a table can be joined from that card (Quick match, a code) without
+  // the Find game button: put the game itself into online mode whenever the page is, or it keeps playing Hops locally
+  // (Hops took the other seat's shots here and ours were never sent to the table).
+  useEffect(() => {
+    if (online && g.current.mode.kind !== "online") goOnline();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [online]);
   useEffect(() => {
     if (!online || !gv || !tv) return;
     const st = g.current;
+    if (st.mode.kind !== "online") goOnline();
     st.you = tv.you;
     st.names = [0, 1].map((i) => round.nameOf(i));
     const sc = sceneRef.current;
@@ -1106,6 +1141,12 @@ export default function Pool({ locale = "en" }: { locale?: Locale }) {
     st.truth = gv.m;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [online, gv?.seq, tv?.round]);
+  // a link from Together (?play=…): the Online tile, which shows the online card at once
+  useEffect(() => {
+    if (!table.available || embedded || !peekPlayLink()) return;
+    setMode({ kind: "online" });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [table.available]);
   // opened from an invite link: straight to that table
   useEffect(() => {
     const code = new URLSearchParams(location.search).get("table");
@@ -1124,6 +1165,15 @@ export default function Pool({ locale = "en" }: { locale?: Locale }) {
     setMode({ kind: "online" });
     pushHud({ phase: "wait", winner: null, why: "", msg: "" });
   };
+  const breakNow = () => (mode.kind === "online" ? goOnline() : newGame(mode));
+  const breakRef = useRef(breakNow);
+  breakRef.current = breakNow;
+  useEffect(() => {
+    if (ready && queued) {
+      setQueued(false);
+      breakRef.current();
+    }
+  }, [ready, queued]);
   const leaveOnline = () => {
     table.leave();
     setEnd(null);
@@ -1133,6 +1183,8 @@ export default function Pool({ locale = "en" }: { locale?: Locale }) {
     setMode({ kind: "bot", level: "medium" });
     pushHud({ phase: "menu" });
   };
+  // the online card's × goes back to the start screen
+  useOnlineClose(leaveOnline);
 
   const teach = () => {
     const st = g.current;
@@ -1213,7 +1265,7 @@ export default function Pool({ locale = "en" }: { locale?: Locale }) {
     >
     <div ref={wrapRef} data-own-full={full || undefined} className={`${s.wrap} ${full ? s.full : ""} ${land ? s.land : ""} ${hud.phase === "menu" || hud.phase === "over" ? s.menuOn : ""}`} onContextMenu={(e) => e.preventDefault()}>
       <canvas ref={canvasRef} className={s.canvas} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} />
-      {!ready && !no3d && <div className={s.loading}>{t.loading}</div>}
+      {!ready && !no3d && hud.phase !== "menu" && <div className={s.loading}>{t.loading}</div>}
       {no3d && <No3d locale={locale} />}
 
       {/* top: the two players either side of the 8 */}
@@ -1236,9 +1288,7 @@ export default function Pool({ locale = "en" }: { locale?: Locale }) {
         <button type="button" className={s.tool} onClick={toggleView} aria-label={hud.view === "top" ? t.view3d : t.viewTop} title={hud.view === "top" ? `${t.view3d} (V)` : `${t.viewTop} (V)`}>
           {hud.view === "top" ? "3D" : "2D"}
         </button>
-        <button type="button" className={s.tool} onClick={() => setSound((v) => { try { localStorage.setItem("gl-sound-on", v ? "0" : "1"); } catch { /* private mode */ } return !v; })} aria-label={sound ? t.soundOn : t.soundOff} aria-pressed={sound} title={sound ? t.soundOn : t.soundOff}>
-          <SoundIcon on={sound} />
-        </button>
+        <AudioMenu locale={locale} className={s.tool} noMusic />
         <button type="button" className={s.tool} onClick={toggleFull} aria-label={full ? t.exitFull : t.fullScreen} title={full ? `${t.exitFull} (Esc)` : t.fullScreen}>
           <FullIcon on={full} />
         </button>
@@ -1316,7 +1366,9 @@ export default function Pool({ locale = "en" }: { locale?: Locale }) {
         </div>
       )}
 
-      {hud.phase === "menu" && ready && (
+      {/* the start card shows while the 3D code is still on its way (it was the first ~6 s on a slow phone);
+          only Break waits for the table */}
+      {hud.phase === "menu" && !no3d && (
         <div className={s.lobby}>
           <div className={s.lobbyIn}>
             <div className={s.lobbyHead}>
@@ -1366,8 +1418,14 @@ export default function Pool({ locale = "en" }: { locale?: Locale }) {
                 ))}
               </div>
             </div>
-            <button type="button" className={s.play} onClick={() => (mode.kind === "online" ? goOnline() : newGame(mode))}>
-              {mode.kind === "online" ? t.findGame : t.break}
+            <button
+              type="button"
+              className={`${s.play} ${ready ? "" : "gl-fill"}`}
+              style={ready ? undefined : ({ "--p": loadFrac ?? 0 } as React.CSSProperties)}
+              aria-busy={!ready || undefined}
+              onClick={() => (ready ? breakNow() : setQueued(true))}
+            >
+              {ready ? (mode.kind === "online" ? t.findGame : t.break) : `${t.loading} ${pct(loadFrac)}`.trim()}
             </button>
           </div>
         </div>
@@ -1447,15 +1505,6 @@ function FullIcon({ on }: { on: boolean }) {
   return (
     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ verticalAlign: "-4px" }}>
       {on ? <path d="M9 4v5H4 M15 4v5h5 M9 20v-5H4 M15 20v-5h5" /> : <path d="M4 9V4h5 M20 9V4h-5 M4 15v5h5 M20 15v5h-5" />}
-    </svg>
-  );
-}
-
-function SoundIcon({ on }: { on: boolean }) {
-  return (
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ verticalAlign: "-4px" }}>
-      <path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" />
-      {on ? <path d="M16.5 8.5a5 5 0 0 1 0 7 M19 6a8.5 8.5 0 0 1 0 12" /> : <path d="M17 9l5 6 M22 9l-5 6" />}
     </svg>
   );
 }

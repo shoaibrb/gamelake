@@ -145,7 +145,7 @@ const article: TranslatedArticle = {
           items: [
             "**Raquette** : le centre de la raquette donne un renvoi sûr ; le bord envoie la balle large et peut lui faire rater la table.",
             "**Effet** : poussez la raquette vers l'avant dans la balle en frappant pour un lift, plus rapide, plus bas et plus long ; tirez-la vers l'arrière pour un coupé, plus lent, plus haut et plus court. Bouger la raquette sur le côté en frappant fait tourner la balle.",
-            "**Smash** : frappez fort dans une balle haute et vous la smashez. Vos renvois dans un échange remplissent aussi une jauge de puissance : quand elle est pleine, touchez SMASH (ou appuyez sur S) et votre prochaine frappe est un smash rapide et long.",
+            "**Smash** : glissez en diagonale (vers l'avant et d'un côté) en frappant et vous smashez. Vos renvois dans un échange remplissent aussi une jauge de puissance : quand elle est pleine, touchez SMASH (ou appuyez sur S) et votre prochaine frappe est un smash rapide et long.",
             "**Modes** : la Tournée, une échelle d'adversaires au style bien à eux avec un boss tous les 5 matchs ; Facile, Moyen ou Difficile contre Hops.",
           ],
         },

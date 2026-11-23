@@ -1,11 +1,12 @@
 "use client";
 
-import Link from "next/link";
+import { IntentLink as Link } from "@/components/IntentLink";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { SCORE_EVENT, history, ranks, vsGames, type History, type Ranks } from "@/lib/account";
 import { meStrings } from "@/lib/meStrings";
 import { retentionStrings } from "@/lib/retentionStrings";
-import { coverAlt, games, type Game } from "@/lib/games";
+import { games, type Game } from "@/lib/games";
+import { coverAlt } from "@/lib/gameCovers";
 import { hreflang, localePath, type Locale } from "@/lib/i18n";
 import { useRecent } from "@/lib/recent";
 import { useAccount, useSignupPrompt } from "@/lib/useAccount";
@@ -17,9 +18,9 @@ import { ownedCount } from "@/lib/rewards";
 import { FramedAvatar } from "./Flair";
 import { EventCard } from "./EventCard";
 import rwc from "./rewards.module.css";
-import { gameHref } from "./GameCard";
+import { gameHref } from "@/lib/gameRoute";
 import { GameArt } from "./GameArt";
-import { OfflineDownloads } from "./Offline";
+import { OfflineDownloads } from "./OfflineLists";
 import { PageTracker } from "./PageTracker";
 import { SettingsSheet } from "./SettingsSheet";
 import { RewardTrack, RewardsSheet } from "./Rewards";
@@ -38,6 +39,15 @@ export function GearIcon() {
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <circle cx="12" cy="12" r="3" />
       <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" />
+    </svg>
+  );
+}
+
+function ShieldIcon() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z" />
+      <path d="M9 12l2 2 4-4" />
     </svg>
   );
 }
@@ -178,6 +188,13 @@ export function MyGames({ locale, today }: { locale: Locale; today?: ReactNode }
             {rewardsStrings[locale].title}
             {fresh > 0 && <span className={rwc.rwDot}>{fresh}</span>}
           </button>
+        )}
+        {/* owners, admins and moderators: one tap to the admin (Cloudflare Access still asks for its code first) */}
+        {user?.staff && (
+          // eslint-disable-next-line @next/next/no-html-link-for-pages -- a full page load, so Cloudflare Access can ask for its code
+          <a href="/admin/" className={m.iconBtn} aria-label={t.admin} title={t.admin}>
+            <ShieldIcon />
+          </a>
         )}
         <button type="button" className={m.iconBtn} onClick={() => setSettings(true)} aria-label={t.settings} title={t.settings}>
           <GearIcon />

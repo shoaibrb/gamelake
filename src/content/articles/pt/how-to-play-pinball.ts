@@ -29,7 +29,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Cada mesa é diferente, mas quase todas têm as mesmas partes básicas. Aqui estão elas na mesa Lago da meia-noite do GameLake:",
+          text: "Cada mesa é diferente, mas quase todas têm as mesmas partes básicas. Aqui estão elas na mesa Céu da meia-noite do GameLake:",
         },
         {
           type: "diagram",
@@ -49,7 +49,7 @@ const article: TranslatedArticle = {
               "drain",
             ],
           },
-          alt: "A mesa de pinball Lago da meia-noite do GameLake vista de cima. No topo, quatro pistas marcadas com L, A, K e E, com três bumpers em forma de lanterna abaixo delas. À esquerda, a Baía dos Juncos: uma câmara com paredes, três bumpers pequenos dentro e uma boca larga virada para o flipper direito. Por cada lado da mesa sobe uma pista que dá a volta pelo topo: a órbita esquerda, com um spinner, e à direita a pista do farol, cada uma com um buraco lançador no pé. À direita do centro, o buraco redondo do Redemoinho, com quatro alvos marcados com M, O, O e N na parede ao lado. No meio, uma fileira de três alvos que caem. Perto da base, as luzes do multiplicador, dois estilingues acima de dois flippers verde-limão, uma pista interna e uma externa de cada lado e o ralo entre os flippers.",
+          alt: "A mesa de pinball Céu da meia-noite do GameLake vista de cima. No topo, quatro pistas marcadas com S, T, A e R, com três bumpers em forma de planeta abaixo delas. À esquerda, a Baía do Cometa: uma câmara com paredes, três bumpers pequenos dentro e uma boca larga virada para o flipper direito. Por cada lado da mesa sobe uma pista que dá a volta pelo topo: a órbita esquerda, com um spinner, e à direita a pista do telescópio, cada uma com um buraco lançador no pé. À direita do centro, o buraco redondo do Redemoinho Estelar, com quatro alvos marcados com M, O, O e N na parede ao lado. No meio, uma fileira de três alvos que caem. Perto da base, as luzes do multiplicador, dois estilingues acima de dois flippers marfim, uma pista interna e uma externa de cada lado e o ralo entre os flippers.",
           caption: "As principais partes da mesa. A pista de lançamento com o lançador sobe pelo lado direito.",
         },
         {
@@ -57,13 +57,13 @@ const article: TranslatedArticle = {
           items: [
             "**Lançador e pista de lançamento:** a mola à direita que lança cada bola nova.",
             "**Flippers:** seus controles. Cada um sobe quando você aperta o botão dele.",
-            "**Bumpers:** postes redondos que rebatem a bola quando ela encosta. Aqui são três lanternas brilhantes abaixo das pistas do topo e três pequenos dentro da Baía dos Juncos.",
+            "**Bumpers:** postes redondos que rebatem a bola quando ela encosta. Aqui são três planetas brilhantes abaixo das pistas do topo e três pequenos dentro da Baía do Cometa.",
             "**Estilingues (slingshots):** os triângulos acima dos flippers. As laterais de borracha jogam a bola de um lado para o outro da mesa.",
-            "**Pistas:** canais estreitos por onde a bola rola. Aqui, as quatro pistas L-A-K-E do topo.",
-            "**Órbitas:** pistas que sobem pelas laterais da mesa e dão a volta pelo topo. A órbita esquerda tem um spinner; a direita é a pista do farol. No pé de cada uma há um **buraco lançador**: a bola que rola sobre a placa tracejada cai nele e é disparada pista acima. A bola que sobe por uma órbita desce pela outra e passa por cima do buraco dessa pista.",
-            "**Baía dos Juncos:** um bolsão com paredes à esquerda, com três bumpers pequenos dentro. A boca larga fica virada para o flipper direito, e um tiro lá dentro vale muito.",
+            "**Pistas:** canais estreitos por onde a bola rola. Aqui, as quatro pistas S-T-A-R do topo.",
+            "**Órbitas:** pistas que sobem pelas laterais da mesa e dão a volta pelo topo. A órbita esquerda tem um spinner; a direita é a pista do telescópio. No pé de cada uma há um **buraco lançador**: a bola que rola sobre a placa tracejada cai nele e é disparada pista acima. A bola que sobe por uma órbita desce pela outra e passa por cima do buraco dessa pista.",
+            "**Baía do Cometa:** um bolsão com paredes à esquerda, com três bumpers pequenos dentro. A boca larga fica virada para o flipper direito, e um tiro lá dentro vale muito.",
             "**Alvos:** coisas para acertar. Os fixos (M, O, O e N, à direita) ficam no lugar; os que caem (os três do meio) tombam quando atingidos.",
-            "**Buraco de captura:** um buraco que prende a bola. Nesta mesa é o Redemoinho, à direita do centro. Ele pega a bola sempre, segura por um instante e devolve ao flipper esquerdo; com os três alvos que caem derrubados, ele prende a bola para o multibola.",
+            "**Buraco de captura:** um buraco que prende a bola. Nesta mesa é o Redemoinho Estelar, à direita do centro. Ele pega a bola sempre, segura por um instante e devolve ao flipper esquerdo; com os três alvos que caem derrubados, ele prende a bola para o multibola.",
             "**Spinner:** a palheta atravessada na órbita esquerda. Gira quando a bola passa e pontua a cada giro.",
             "**Pistas internas, externas e ralo:** os canais de baixo. As internas devolvem a bola a um flipper; as pistas externas das laterais e o vão entre os flippers a perdem.",
           ],
@@ -177,23 +177,23 @@ const article: TranslatedArticle = {
               "50 por giro",
             ],
             [
-              "Bumper lanterna",
-              "100, 50 ou 25 (cada lanterna paga o seu valor)",
+              "Bumper planeta",
+              "100, 50 ou 25 (cada planeta paga o seu valor)",
             ],
             [
-              "Bumper da Baía dos Juncos",
+              "Bumper da Baía do Cometa",
               "50",
             ],
             [
               "Alvo que cai",
-              "400 (os três: +2.000 e a captura do Redemoinho acende)",
+              "400 (os três: +2.000 e a captura do Redemoinho Estelar acende)",
             ],
             [
               "Alvo M, O, O ou N",
               "500 quando acende (os quatro: +2.500 e os dois rebotes acendem)",
             ],
             [
-              "Pista L-A-K-E do topo",
+              "Pista S-T-A-R do topo",
               "500 quando acende (as quatro: +1.500 e o multiplicador sobe)",
             ],
             [
@@ -201,15 +201,15 @@ const article: TranslatedArticle = {
               "1.000 (3.000 no multibola)",
             ],
             [
-              "Tiro na Baía dos Juncos",
+              "Tiro na Baía do Cometa",
               "1.500 (3.000 no multibola)",
             ],
             [
-              "Pista do farol",
+              "Pista do telescópio",
               "2.000 (4.000 no multibola)",
             ],
             [
-              "Redemoinho",
+              "Redemoinho Estelar",
               "1.000; com a captura acesa, 1.500 por bola presa e 5.000 quando começa o multibola; 7.500 por jackpot",
             ],
             [
@@ -250,22 +250,22 @@ const article: TranslatedArticle = {
           rows: [
             [
               "1",
-              "Acenda as quatro pistas L-A-K-E",
+              "Acenda as quatro pistas S-T-A-R",
               "5.000",
             ],
             [
               "2",
-              "Bata 25 vezes nos bumpers da Baía dos Juncos",
+              "Bata 25 vezes nos bumpers da Baía do Cometa",
               "7.500",
             ],
             [
               "3",
-              "Prenda 3 bolas no Redemoinho",
+              "Prenda 3 bolas no Redemoinho Estelar",
               "10.000",
             ],
             [
               "4",
-              "Acerte 5 vezes a pista do farol",
+              "Acerte 5 vezes a pista do telescópio",
               "15.000",
             ],
             [
@@ -275,7 +275,7 @@ const article: TranslatedArticle = {
             ],
             [
               "6",
-              "Lago da meia-noite: 3 tiros grandes (as órbitas, a Baía dos Juncos ou o Redemoinho) em 40 segundos, de 10.000 cada",
+              "Céu da meia-noite: 3 tiros grandes (as órbitas, a Baía do Cometa ou o Redemoinho Estelar) em 40 segundos, de 10.000 cada",
               "50.000",
             ],
           ],
@@ -308,11 +308,11 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Multibola quer dizer mais de uma bola na mesa ao mesmo tempo, e é onde estão as maiores pontuações. Derrube os **três alvos que caem** para acender a captura do **Redemoinho** e mande a bola para dentro para prendê-la. Os alvos voltam a subir depois de cada bola presa. Prenda a terceira e saem mais duas bolas, com 12 segundos de bola salva para você se ajeitar.",
+          text: "Multibola quer dizer mais de uma bola na mesa ao mesmo tempo, e é onde estão as maiores pontuações. Derrube os **três alvos que caem** para acender a captura do **Redemoinho Estelar** e mande a bola para dentro para prendê-la. Os alvos voltam a subir depois de cada bola presa. Prenda a terceira e saem mais duas bolas, com 12 segundos de bola salva para você se ajeitar.",
         },
         {
           type: "p",
-          text: "O multibola começa com o **jackpot** aceso: acerte o Redemoinho para ganhar 7.500 pontos (vezes o multiplicador). Depois de um jackpot, acerte uma órbita ou a Baía dos Juncos para acendê-lo de novo. Enquanto o multibola dura, esses tiros também pagam mais. Ele acaba quando sobra só uma bola.",
+          text: "O multibola começa com o **jackpot** aceso: acerte o Redemoinho Estelar para ganhar 7.500 pontos (vezes o multiplicador). Depois de um jackpot, acerte uma órbita ou a Baía do Cometa para acendê-lo de novo. Enquanto o multibola dura, esses tiros também pagam mais. Ele acaba quando sobra só uma bola.",
         },
       ],
     },
@@ -382,7 +382,7 @@ const article: TranslatedArticle = {
     ],
     [
       "O que é multibola no pinball?",
-      "É um modo com duas ou mais bolas em jogo ao mesmo tempo, geralmente com jackpots que valem muito mais que os tiros normais. No GameLake ele começa quando você prende três bolas no Redemoinho, que prende a bola enquanto os três alvos que caem estão derrubados.",
+      "É um modo com duas ou mais bolas em jogo ao mesmo tempo, geralmente com jackpots que valem muito mais que os tiros normais. No GameLake ele começa quando você prende três bolas no Redemoinho Estelar, que prende a bola enquanto os três alvos que caem estão derrubados.",
     ],
     [
       "Dá para jogar pinball no celular?",

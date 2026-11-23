@@ -1,9 +1,12 @@
 "use client";
 
+import { ROOM_STRINGS } from "../shared/cardroom/strings";
+import { gameName } from "@/lib/gameNames";
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import type { Locale } from "@/lib/i18n";
 import { celebrate } from "../cards/Cascade";
 import { useTableSize } from "../cards/useTableSize";
+import { useTableHeight } from "../cards/meldLayout";
 import { useEmbed } from "../shared/EmbedContext";
 import { useWornBack } from "../shared/SponsorContext";
 import { GameShell, Stat, type EndCard } from "../shared/GameShell";
@@ -18,7 +21,6 @@ import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
 import { useTable } from "../shared/useTable";
 import { finishVs, readTally, type Tally } from "../shared/vs";
 import { ItalianBack, ItalianCard } from "../briscola/ItalianCard";
-import { useFullScreen } from "../briscola/useFullScreen";
 import {
   botMove,
   clone,
@@ -134,7 +136,6 @@ export function Scopa({ locale }: { locale: Locale }) {
   const stage = useRef<HTMLDivElement>(null);
   const wrap = useRef<HTMLDivElement>(null);
   const size = useTableSize(wrap, true);
-  const full = useFullScreen(wrap);
   const sponsorBack = useWornBack() ?? null;
 
   const ms = (x: number) => Math.round(fast.current ? x * 0.15 : x);
@@ -533,14 +534,16 @@ export function Scopa({ locale }: { locale: Locale }) {
 
   // ---- derived -----------------------------------------------------------------------------------
   const W = size.w || 360;
+  // the table's own height (approved table layout, 23 Nov 2026): cards grow with it on the page and in full screen alike
+  const availH = useTableHeight(wrap);
   const N = m?.players ?? players;
-  const cwH = clamp(Math.floor(W * 0.2), 54, full.on ? 120 : 92);
+  const cwH = clamp(Math.floor(Math.min(W * 0.2, (availH * 0.25) / 1.7)), 54, 150);
   const cwD = clamp(Math.floor(W * 0.09), 30, 44);
   const cwO = clamp(Math.floor(W * (N === 4 ? 0.075 : 0.1)), 24, 44);
   const baseT = clamp(Math.floor(W * (N === 4 ? 0.125 : 0.135)), 38, 64);
   // in full screen the felt takes the height left after the opponents and the hand, and its cards grow with it
-  const feltRoom = full.on ? size.avail - full.top - (cwO * 1.7 + 56) - (cwH * 1.7 + 30) - 40 : 0;
-  const cwT = full.on ? clamp(Math.floor(feltRoom / (1.7 * 2.4)), baseT, Math.min(100, Math.floor(W * 0.19))) : baseT;
+  const feltRoom = availH - (cwO * 1.7 + 56) - (cwH * 1.7 + 30) - 40;
+  const cwT = Math.max(baseT, clamp(Math.floor(feltRoom / (1.7 * 2.4)), baseT, Math.min(140, Math.floor(W * 0.19))));
   const hand = m ? sortHand(m.hands[0]) : [];
   const shown = linger && linger.view.length ? linger.view : (m?.table ?? []);
   const tot = m?.totals ?? [0, 0];
@@ -570,6 +573,13 @@ export function Scopa({ locale }: { locale: Locale }) {
   return (
     <GameShell
       locale={locale}
+      room={{
+        id: "scopa",
+        title: gameName("scopa", locale),
+        options: online ? undefined : [{ label: ROOM_STRINGS[locale].players, items: [2, 4].map((n) => ({ id: String(n), label: n === 2 ? t.players2 : t.players4 })), value: String(players), onPick: (id) => setPlayers(Number(id)) }],
+        onPlay: online ? undefined : (md) => begin(md as Mode, players),
+        inPlay: showTable,
+      }}
       scene="scopa"
       modes={modes}
       mode={mode}
@@ -580,7 +590,7 @@ export function Scopa({ locale }: { locale: Locale }) {
       stats={
         <>
           <span className={sh.turn}>
-            <span className={sh.turnDot} style={{ background: m && m.turn === 0 && turnLabel ? "#c8f53b" : m && m.turn > 0 ? "#f2b84b" : "var(--surface-raised)" }} />
+            <span className={sh.turnDot} style={{ background: m && m.turn === 0 && turnLabel ? "var(--splash)" : m && m.turn > 0 ? "#f2b84b" : "var(--surface-raised)" }} />
             {turnLabel}
           </span>
           <Stat label={`${t.pointsLabel} (${TARGET})`}>
@@ -652,7 +662,7 @@ export function Scopa({ locale }: { locale: Locale }) {
                   {m.stock.length}
                 </span>
               </div>
-              <div className={s.felt} style={{ "--ct": `${cwT}px`, ...(full.on && feltRoom > 0 ? { minHeight: `${Math.round(feltRoom)}px`, alignContent: "center" } : null) } as CSSProperties} aria-live="polite">
+              <div className={s.felt} style={{ "--ct": `${cwT}px`, ...(feltRoom > 0 ? { minHeight: `${Math.round(feltRoom)}px`, alignContent: "center" } : null) } as CSSProperties} aria-live="polite">
                 {shown.length === 0 && <span className={s.hint}>{myTurn && !sel ? t.pickCard : t.emptyTable}</span>}
                 {shown.map((cd) => {
                   const takeIt = !!linger && linger.take.includes(cd);

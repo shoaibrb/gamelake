@@ -1,21 +1,26 @@
-/* A carved teal stone frame with glowing discs (as on the cover). */
+/* A moulded blue board (approved "Bright Drop" look): the discs sit BEHIND the board's face and show through
+   round holes with a bevelled rim, so a falling disc slides down inside the column like the real toy. */
 .wrap {
+  --gap: clamp(3px, 1vw, 7px);
+  --pad: clamp(8px, 2.6vw, 16px);
   position: relative;
   z-index: 1;
   width: min(100%, 560px, max(320px, calc((100dvh - 400px) * 7 / 6.6)));
-  margin: 4px auto 8px;
+  margin: 4px auto 22px;
 }
 .preview {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  padding: 0 3.2%;
+  column-gap: var(--gap);
+  padding: 0 var(--pad);
   height: calc(min(100%, 560px) / 7.6);
   max-height: 64px;
 }
 .ghost {
+  position: relative;
   justify-self: center;
   align-self: center;
-  width: 70%;
+  width: 82%;
   aspect-ratio: 1;
   border-radius: 50%;
   opacity: 0;
@@ -23,32 +28,92 @@
   transition: opacity 0.15s, transform 0.15s;
 }
 .ghostOn {
-  opacity: 0.7;
+  opacity: 0.85;
   transform: none;
 }
 
+/* the legs the board stands on, and its shadow on the desk */
+.wrap::before,
+.wrap::after {
+  content: "";
+  position: absolute;
+  bottom: -16px;
+  width: 14px;
+  height: 62%;
+  border-radius: 7px 7px 4px 4px;
+  background: linear-gradient(90deg, #12307a, #2350b8 45%, #12307a);
+  box-shadow: 0 6px 0 -1px #0e2766, 0 10px 14px rgba(90, 50, 0, 0.25);
+  z-index: -1;
+}
+.wrap::before {
+  left: -9px;
+}
+.wrap::after {
+  right: -9px;
+}
 .frame {
   position: relative;
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  column-gap: clamp(3px, 1vw, 7px);
-  padding: clamp(8px, 2.6vw, 16px);
-  border-radius: 22px;
+  column-gap: var(--gap);
+  padding: var(--pad);
+  border-radius: 20px;
   overflow: hidden;
-  background:
-    radial-gradient(140% 70% at 50% 0%, rgba(255, 255, 255, 0.22), transparent 55%),
-    radial-gradient(circle at 15% 85%, rgba(10, 60, 60, 0.35) 0 10px, transparent 11px) 0 0 / 46px 40px,
-    linear-gradient(160deg, #3fb8a8 0%, #1f8c82 55%, #136a63 100%);
+  /* the dark inside of the board, seen through the holes */
+  background: radial-gradient(120% 80% at 50% 30%, #16295a, #070f26);
   box-shadow:
-    0 8px 0 #0c4a45,
-    0 16px 24px rgba(2, 20, 26, 0.5),
-    inset 0 2px 0 rgba(200, 255, 245, 0.45),
-    inset 0 -4px 0 rgba(6, 50, 46, 0.4);
+    0 14px 22px rgba(90, 50, 0, 0.32),
+    0 26px 30px -14px rgba(90, 50, 0, 0.35);
 }
-.col {
+/* the board's face in front of the discs: a gloss band on top, the holes cut out with a mask */
+.face {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  box-sizing: border-box;
+  /* the border is the board's margin round the holes, so the hole pattern only fills the inside (content box) */
+  border: var(--pad) solid transparent;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0) 9%),
+    linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.1) 50%, rgba(255, 255, 255, 0) 100%),
+    linear-gradient(180deg, #4f86f0 0%, #2f62d0 10%, #2148ae 70%, #17378a 100%);
+  background-origin: border-box;
+  --hole: radial-gradient(closest-side circle at calc(50% - var(--gap) / 2) calc(50% - var(--gap) / 2), transparent 92%, #000 95%);
+  --solid: linear-gradient(#000 0 0);
+  /* holes inside, plus the margin ring (whole box minus the inside) */
+  -webkit-mask: var(--hole) 0 0 / calc((100% + var(--gap)) / 7) calc((100% + var(--gap)) / 6) repeat content-box,
+    var(--solid) content-box, var(--solid) border-box;
+  -webkit-mask-composite: source-over, xor;
+  mask: var(--hole) 0 0 / calc((100% + var(--gap)) / 7) calc((100% + var(--gap)) / 6) repeat content-box,
+    var(--solid) content-box, var(--solid) border-box;
+  mask-composite: add, exclude;
+}
+/* its rim light, unmasked */
+.frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1.5px rgba(156, 192, 255, 0.5);
+}
+/* a stage the height of the table, the board in its middle */
+.stage {
   display: flex;
   flex-direction: column;
-  gap: clamp(3px, 1vw, 7px);
+  justify-content: center;
+  min-height: 100%;
+  padding: 8px 14px;
+  box-sizing: border-box;
+}
+.col {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
   padding: 0;
   border: 0;
   border-radius: 14px;
@@ -60,11 +125,21 @@
 .col:disabled {
   cursor: default;
 }
-.col:not(:disabled):hover {
-  background: rgba(255, 255, 255, 0.08);
+/* hover and Teach me light the column ON the board's face */
+.col::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  z-index: 3;
+  border-radius: 14px;
+  pointer-events: none;
+  transition: background 0.15s;
+}
+.col:not(:disabled):hover::before {
+  background: rgba(255, 255, 255, 0.1);
 }
 .col:focus-visible {
-  outline: 3px solid var(--buoy);
+  outline: 3px solid #ffc533;
   outline-offset: 2px;
 }
 .hole {
@@ -73,38 +148,82 @@
   width: 100%;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: radial-gradient(circle at 50% 40%, #0a2e33 0%, #061c20 70%);
+}
+/* the hole's bevelled rim, drawn over the face and the disc: dark at the top, lit at the bottom */
+.hole::before {
+  content: "";
+  position: absolute;
+  inset: 3%;
+  z-index: 3;
+  border-radius: 50%;
+  pointer-events: none;
   box-shadow:
-    inset 0 4px 6px rgba(0, 0, 0, 0.55),
-    0 1px 0 rgba(200, 255, 245, 0.35);
+    inset 0 4px 5px rgba(5, 15, 45, 0.55),
+    inset 0 -2px 2px rgba(150, 185, 255, 0.55);
+  border: 2px solid transparent;
+  background: linear-gradient(180deg, #0c1f55, #1b3f9a 55%, #8fb4ff) border-box;
+  -webkit-mask: linear-gradient(#000 0 0) padding-box exclude, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) padding-box exclude, linear-gradient(#000 0 0);
 }
 .disc {
   position: absolute;
-  inset: 6%;
+  inset: 3%;
   border-radius: 50%;
 }
+/* flat moulded discs: a lit face, two ridges, a rim shine and a darker edge underneath */
+.lime,
+.orange {
+  border-radius: 50%;
+  box-shadow: 0 2px 0 var(--edge);
+}
+/* the ridges only on discs on the board and the waiting one (the bar's turn dot reuses the colours) */
+.disc::before,
+.ghost::before {
+  content: "";
+  position: absolute;
+  inset: 10%;
+  border-radius: 50%;
+  border: max(1px, 0.25vmin) solid color-mix(in srgb, var(--edge) 45%, transparent);
+}
+.disc::after,
+.ghost::after {
+  content: "";
+  position: absolute;
+  inset: 22%;
+  border-radius: 50%;
+  border: max(1px, 0.22vmin) solid color-mix(in srgb, var(--edge) 35%, transparent);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.25);
+}
 .lime {
+  --edge: #6e120b;
   background:
-    radial-gradient(circle at 35% 28%, #f4ffc2 0%, #c8f53b 38%, #6fa80f 85%, #4a7a08 100%);
-  box-shadow:
-    0 0 12px rgba(200, 245, 59, 0.55),
-    inset 0 -3px 4px rgba(40, 70, 0, 0.45);
+    radial-gradient(circle at 34% 30%, rgba(255, 255, 255, 0.35), transparent 42%),
+    linear-gradient(145deg, #f25a45 0%, #d8301f 55%, #a31c11 100%);
 }
 .orange {
+  --edge: #8a5604;
   background:
-    radial-gradient(circle at 35% 28%, #fff0d2 0%, #ffb547 35%, #ff6b2c 75%, #b8380a 100%);
-  box-shadow:
-    0 0 12px rgba(255, 140, 50, 0.6),
-    inset 0 -3px 4px rgba(110, 30, 0, 0.45);
+    radial-gradient(circle at 34% 30%, rgba(255, 255, 255, 0.4), transparent 42%),
+    linear-gradient(145deg, #ffd25a 0%, #f2ac1c 55%, #c3800a 100%);
 }
 .falling {
   animation: fall var(--t) cubic-bezier(0.55, 0, 1, 0.45) both, bounce 0.25s var(--t) ease-out;
 }
 .winDisc {
   animation: pulse 0.8s ease-in-out infinite alternate;
+}
+/* the winning four: a bright ring round the hole, over the board's face */
+.winHole::after {
+  content: "";
+  position: absolute;
+  inset: -3%;
+  z-index: 3;
+  border-radius: 50%;
+  pointer-events: none;
   box-shadow:
     0 0 0 3px #fff6d6,
-    0 0 22px rgba(255, 230, 140, 0.9);
+    0 0 20px rgba(255, 230, 140, 0.95);
+  animation: pulse 0.8s ease-in-out infinite alternate;
 }
 
 @keyframes fall {
@@ -136,7 +255,7 @@
 }
 @media (max-width: 640px) {
   .wrap {
-    width: min(100%, max(320px, calc((100dvh - 420px) * 7 / 6.6)));
+    width: min(100%, max(300px, calc((100dvh - 420px) * 7 / 6.6)));
   }
   .frame {
     border-radius: 16px;
@@ -144,9 +263,9 @@
 }
 /* "Teach me": the column glows, a disc waits above it and the landing hole pulses lime; the discs that
    explain it get a yellow ring, key empty squares a dashed ring, and the hole to stay away from goes orange */
-.teachCol {
-  background: rgba(200, 245, 59, 0.14);
-  box-shadow: inset 0 0 0 2px rgba(200, 245, 59, 0.55);
+.teachCol::before {
+  background: rgba(255, 197, 51, 0.16);
+  box-shadow: inset 0 0 0 2px rgba(255, 197, 51, 0.75);
 }
 .ghostTeach {
   opacity: 0.85;
@@ -160,15 +279,16 @@
   content: "";
   position: absolute;
   inset: -4%;
+  z-index: 3;
   border-radius: 50%;
   pointer-events: none;
 }
 .teachGo::after {
-  border: 4px solid #e4ff7a;
-  background: radial-gradient(circle, rgba(200, 245, 59, 0.75) 0 30%, rgba(200, 245, 59, 0.2) 32%);
+  border: 4px solid #ffe07a;
+  background: radial-gradient(circle, rgba(255, 197, 51, 0.75) 0 30%, rgba(255, 197, 51, 0.2) 32%);
   box-shadow:
-    0 0 0 2px rgba(10, 40, 20, 0.6),
-    0 0 16px rgba(200, 245, 59, 1);
+    0 0 0 2px rgba(10, 20, 60, 0.6),
+    0 0 16px rgba(255, 197, 51, 1);
   animation: teachPulse 0.9s ease-in-out infinite alternate;
 }
 .teachSrc::after {
@@ -204,8 +324,14 @@
 @media (prefers-reduced-motion: reduce) {
   .falling,
   .winDisc,
+  .winHole::after,
   .ghostTeach,
   .teachGo::after {
     animation: none;
   }
+}
+
+/* Full screen: the board takes the room the frame actually has (--room-w / --room-h, measured by RoomFrame on the table). */
+:global(html.gl-full) [data-room-table] .wrap {
+  width: min(calc(var(--room-w, 560px) - 40px), calc((var(--room-h, 700px) - 120px) * 7 / 6.6));
 }

@@ -1,0 +1,288 @@
+/* Study Desk (Shoaib approved the mockup, 21 Nov 2026): a mint desk, the line to type on a sheet of cream paper in a serif,
+   typed letters green, wrong ones red with a wavy underline, a blinking caret; white meters; on computers a keyboard map
+   with the next key in yellow and a coloured edge per finger (little pink, ring orange, middle green, index blue). Text uses
+   the reader's system fonts (nothing downloaded, like the rest of the site's Korean and Japanese). */
+.look {
+  --cz-ink: #1f3a33;
+  --cz-sub: #5d7a70;
+  --cz-card: rgba(255, 253, 247, 0.86);
+  --cz-line: rgba(31, 58, 51, 0.14);
+  --cz-tool: #fff;
+  --cz-btn: #1f3a33;
+  --cz-btn-ink: #fff;
+  --cz-btn-shadow: 0 5px 0 #0f211c;
+  --cz-on: #1f3a33;
+  --cz-on-ink: #fff;
+  --cz-accent: #2a8a5f;
+  --cz-card-a: #1f3a33;
+  --cz-card-b: #e0a91a;
+  --cz-full-bg: #dfe9e2;
+  --cz-end: #fffdf7;
+  --cz-end-shadow: 0 10px 0 #c9d7cd, 0 30px 60px rgba(31, 58, 51, 0.25);
+  --cz-star: #e0a91a;
+  --cz-star-off: rgba(31, 58, 51, 0.12);
+  --cz-go-radius: 14px;
+  --serif: "Noto Serif KR", "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", Georgia, "Times New Roman", serif;
+}
+
+.desk {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: 14px;
+  width: 100%;
+  height: 100%;
+  padding: 6px 0 10px;
+}
+
+.meters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  width: min(100%, 760px);
+}
+.meters > div {
+  padding: 8px 12px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 4px 0 #b5c8bb;
+  color: #5d7a70;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.meters b {
+  display: block;
+  margin-top: 2px;
+  color: #1f3a33;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-variant-numeric: tabular-nums;
+}
+.meters small {
+  font-size: 13px;
+  color: #5d7a70;
+}
+
+.paper {
+  width: min(100%, 860px);
+  padding: 22px 26px 18px;
+  border-radius: 14px;
+  background: #fffdf7;
+  box-shadow: 0 8px 0 #c9d7cd, 0 26px 50px -20px rgba(31, 58, 51, 0.35);
+  cursor: text;
+}
+.kanji {
+  margin-bottom: 4px;
+  color: #5d7a70;
+  font-family: var(--serif);
+  font-size: 16px;
+}
+.line {
+  min-height: 1.6em;
+  font-family: var(--serif);
+  font-size: clamp(20px, 3.2vw, 30px);
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  overflow-wrap: anywhere;
+  color: #a8b8ae;
+}
+.line[data-kind="keys"] {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  letter-spacing: 0.08em;
+}
+.line span {
+  white-space: pre-wrap;
+}
+.line span[data-gap] {
+  margin-left: 0.6em;
+}
+.line span[data-m="ok"] {
+  color: #2a8a5f;
+}
+.line span[data-m="bad"] {
+  color: #d63a3a;
+  text-decoration: underline wavy #d63a3a;
+  text-underline-offset: 4px;
+}
+.line span[data-m="pend"] {
+  color: #1f3a33;
+}
+.line span[data-cur] {
+  box-shadow: -2px 0 0 #1f3a33;
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink {
+  50% {
+    box-shadow: -2px 0 0 transparent;
+  }
+}
+
+.input {
+  width: 100%;
+  margin-top: 12px;
+  padding: 10px 14px;
+  border: 2px solid #c9d7cd;
+  border-radius: 10px;
+  background: #fff;
+  color: #1f3a33;
+  font-family: var(--serif);
+  font-size: clamp(18px, 2.6vw, 24px);
+  outline: none;
+}
+.input:focus {
+  border-color: #2a8a5f;
+  box-shadow: 0 0 0 3px rgba(42, 138, 95, 0.18);
+}
+.hint,
+.next {
+  margin: 10px 0 0;
+  color: #8aa298;
+  font-size: 14px;
+}
+.next {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kb {
+  display: grid;
+  gap: 6px;
+  width: min(100%, 720px);
+  font-weight: 700;
+}
+.kr {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+.k {
+  flex: 1;
+  max-width: 54px;
+  aspect-ratio: 1 / 1;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: #fff;
+  box-shadow: 0 3px 0 #b5c8bb;
+  border-bottom: 4px solid transparent;
+  color: #1f3a33;
+  font-size: 17px;
+  transition: background 0.08s, transform 0.08s;
+}
+.k[data-f="1"] {
+  border-bottom-color: #f39aa5;
+}
+.k[data-f="2"] {
+  border-bottom-color: #f7c58b;
+}
+.k[data-f="3"] {
+  border-bottom-color: #9dd6a8;
+}
+.k[data-f="4"] {
+  border-bottom-color: #9cc4f2;
+}
+.k[data-shift] {
+  max-width: 76px;
+  aspect-ratio: auto;
+  height: 44px;
+  color: #5d7a70;
+}
+.k[data-next] {
+  background: #ffcf4a;
+  box-shadow: 0 3px 0 #c9971a;
+  transform: translateY(-1px);
+}
+.space {
+  flex: 0 0 42%;
+  max-width: none;
+  aspect-ratio: auto;
+  height: 44px;
+}
+
+/* start card */
+.hero {
+  display: flex;
+  justify-content: center;
+}
+.heroLine {
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: #fffdf7;
+  box-shadow: 0 5px 0 #c9d7cd;
+  font-family: var(--serif);
+  font-size: 22px;
+  white-space: nowrap;
+}
+.heroLine i {
+  font-style: normal;
+}
+.heroLine i[data-m="ok"] {
+  color: #2a8a5f;
+}
+.heroLine i[data-m="todo"] {
+  color: #a8b8ae;
+}
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin: 0 1px;
+  vertical-align: -0.12em;
+  background: #1f3a33;
+  animation: blink2 1s steps(1) infinite;
+}
+@keyframes blink2 {
+  50% {
+    opacity: 0;
+  }
+}
+.kindArt {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin-bottom: 4px;
+  border-radius: 9px;
+  background: #1f3a33;
+  color: #ffcf4a;
+  font-family: var(--font-display);
+  font-size: 17px;
+}
+
+.spark {
+  width: 100%;
+  height: 56px;
+  margin: 6px 0 2px;
+}
+.spark polyline {
+  fill: none;
+  stroke: #2a8a5f;
+  stroke-width: 1.8;
+  vector-effect: non-scaling-stroke;
+}
+
+.raceBox {
+  display: grid;
+  gap: 8px;
+  width: min(100%, 560px);
+}
+
+@media (max-width: 640px) {
+  .desk {
+    gap: 10px;
+  }
+  .paper {
+    padding: 14px 14px 12px;
+  }
+  .meters b {
+    font-size: 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .line span[data-cur],
+  .caret {
+    animation: none;
+  }
+}

@@ -1,8 +1,9 @@
 /* GameLake service worker: makes the site installable and keeps visited pages
    playable offline.
    - Pages (navigations): network first, falling back to the last copy.
-   - Pictures and fonts with fixed names (logo, covers, Hops): network first, the cached copy for offline.
-   - Built files under /_next/static: cache first. They are content-hashed and
+   - Pictures, fonts and 3D files with fixed names (logo, covers, Hops, game art): the saved copy at once, refreshed
+     in the background.
+   - Built files under /_next/static and the game text under /gl/: cache first. They are content-hashed and
      never change, and older ones are kept so a page that was opened before a
      new release can still load what it needs (no "Application error").
    - A page load that lands on Next's page-data file (…/index.txt, after a new release) is sent to the page.
@@ -33,10 +34,10 @@ self.addEventListener("activate", (e) => {
   );
 });
 
-/** Keep the asset cache from growing forever: at most 400 files. */
+/** Keep the asset cache from growing forever: at most 900 files (a 3D game alone has ~150 pictures). */
 function trimAssets() {
   return caches.open(ASSETS).then((c) =>
-    c.keys().then((keys) => Promise.all(keys.slice(0, Math.max(0, keys.length - 400)).map((k) => c.delete(k)))),
+    c.keys().then((keys) => Promise.all(keys.slice(0, Math.max(0, keys.length - 900)).map((k) => c.delete(k)))),
   );
 }
 
@@ -47,19 +48,30 @@ self.addEventListener("fetch", (e) => {
   if (url.origin !== location.origin) return;
   if (url.pathname.startsWith("/api/") || url.pathname.startsWith("/admin")) return;
 
-  // Pictures and fonts outside /_next/static keep their names when they change (the logo, covers, Hops),
-  // so they come from the network (a quick "not modified" when unchanged) and the cache is only the offline copy.
-  if (!url.pathname.startsWith("/_next/static/") && /\.(png|webp|svg|woff2?)$/.test(url.pathname)) {
+  // Pictures and fonts outside /_next/static keep their names when they change (the logo, covers, Hops, game art):
+  // a saved copy is shown at once and refreshed in the background for next time (21 Nov 2026: asking the network
+  // first cost a round trip per picture on every page, dozens on the home page, ~150 for a 3D game's textures).
+  // Escape Room's rooms are the exception: their state layers are cut to match the room picture of the same release.
+  if (!url.pathname.startsWith("/_next/static/") && /\.(png|webp|svg|woff2?|jpg|hdr|glb)$/.test(url.pathname)) {
+    if (url.pathname.startsWith("/escape/")) {
+      e.respondWith(fetch(req, { cache: "no-cache" }).catch(() => fromCache(req).then((hit) => hit || Response.error())));
+      return;
+    }
+    const fresh = fetch(req, { cache: "no-cache" }).then((res) => {
+      if (res.ok) {
+        const copy = res.clone();
+        caches.open(ASSETS).then((c) => c.put(req, copy));
+      }
+      return res;
+    });
     e.respondWith(
-      fetch(req, { cache: "no-cache" })
-        .then((res) => {
-          if (res.ok) {
-            const copy = res.clone();
-            caches.open(ASSETS).then((c) => c.put(req, copy));
-          }
-          return res;
-        })
-        .catch(() => fromCache(req).then((hit) => hit || Response.error())),
+      fromCache(req).then((hit) => {
+        if (hit) {
+          e.waitUntil(fresh.catch(() => {}));
+          return hit;
+        }
+        return fresh.catch(() => Response.error());
+      }),
     );
     return;
   }
@@ -76,7 +88,7 @@ self.addEventListener("fetch", (e) => {
     e.respondWith(fetch(req).catch(() => fromCache(url.pathname, { ignoreSearch: true }).then((hit) => hit || Response.error())));
     return;
   }
-  const isAsset = url.pathname.startsWith("/_next/static/");
+  const isAsset = url.pathname.startsWith("/_next/static/") || url.pathname.startsWith("/gl/");
   if (isAsset) {
     e.respondWith(
       fromCache(req).then(
@@ -129,9 +141,10 @@ const REMINDER = {
   nl: ["Nieuwe dagpuzzels staan klaar", "De kruiswoordpuzzel, sudoku en meer van vandaag wachten op je. Houd je reeks vast!"],
   sv: ["Nya dagens pussel är klara", "Dagens korsord, sudoku och mer väntar. Håll din svit vid liv!"],
   ja: ["今日のパズルが届きました", "今日のクロスワードやナンプレが待っています。連続記録をつなげよう！"],
+  ko: ["오늘의 퍼즐이 도착했어요", "오늘의 십자말풀이와 스도쿠가 기다리고 있어요. 연속 기록을 이어 가세요!"],
 };
 /* "presented by {sponsor}" when the Daily puzzles bundle has a sponsor (the page stores the name) */
-const BY = { en: "Presented by", es: "Presentado por", pt: "Apresentado por", tr: "Sponsor:", fr: "Présenté par", de: "Präsentiert von", pl: "Prezentuje", it: "Presentato da", nl: "Aangeboden door", sv: "Presenteras av", ja: "提供：" };
+const BY = { en: "Presented by", es: "Presentado por", pt: "Apresentado por", tr: "Sponsor:", fr: "Présenté par", de: "Präsentiert von", pl: "Prezentuje", it: "Presentato da", nl: "Aangeboden door", sv: "Presenteras av", ja: "提供：", ko: "제공:" };
 
 self.addEventListener("push", (e) => {
   e.waitUntil(

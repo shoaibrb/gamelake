@@ -1,0 +1,350 @@
+/* Goo Squad "Craft Mat" (look B of the art canvas, plain green cutting mat, Shoaib 22 Nov 2026): glossy pink and teal on white
+   cards, Baloo 2 everywhere. The mat itself is drawn on the canvases (render.ts) and fills the frame's body edge to edge. */
+.look {
+  --cz-ink: #24584b;
+  --cz-sub: #5b7d73;
+  --cz-card: #ffffff;
+  --cz-line: rgba(36, 88, 75, 0.16);
+  --cz-tool: rgba(36, 88, 75, 0.08);
+  --cz-btn: linear-gradient(180deg, #f673b0, #ef5aa0);
+  --cz-btn-ink: #ffffff;
+  --cz-btn-shadow: 0 5px 0 #c23a7e;
+  --cz-on: #22b3cc;
+  --cz-on-ink: #ffffff;
+  --cz-accent: #ef5aa0;
+  --cz-card-a: #ffe1ef;
+  --cz-card-b: #d9f6fa;
+  --cz-title: "Baloo 2", system-ui, sans-serif;
+  --cz-num: "Baloo 2", system-ui, sans-serif;
+  --cz-full-bg: #f2e8da;
+  --cz-end: #ffffff;
+  --cz-end-shadow: 0 6px 0 #d5e4df, 0 24px 60px rgba(10, 30, 25, 0.4);
+  --cz-star: #ffd34d;
+  --cz-star-off: rgba(36, 88, 75, 0.14);
+  --cz-go-radius: 999px;
+  --surface: #ffffff;
+  --surface-raised: #f6fbf9;
+  --ink: #24584b;
+  --ink-muted: #5b7d73;
+  --splash: #ef5aa0;
+  --splash-text: #ffffff;
+  color: #24584b;
+  font-family: "Baloo 2", system-ui, sans-serif;
+}
+
+/* No box inside the frame (Shoaib, 23 Nov 2026): the bar is the frame's top strip and the mat runs to the frame's other three
+   edges, rounded like every game on the page, square in full screen (.look.look sets --scene-radius: 0 there). */
+.frame.frame {
+  padding: 0;
+  gap: 0;
+  border-radius: var(--scene-radius, 17px);
+}
+:global(html.gl-full) .frame.frame {
+  padding: 0;
+}
+.frame.frame > :first-child {
+  padding: calc(env(safe-area-inset-top) + 10px) max(clamp(8px, 2vw, 18px), env(safe-area-inset-right)) 10px
+    max(clamp(8px, 2vw, 18px), env(safe-area-inset-left));
+}
+.field {
+  align-items: stretch;
+  justify-content: stretch;
+  padding: 0;
+}
+.stage {
+  container-type: inline-size;
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  background: #2a5a4d;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.gl,
+.fx {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.over {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  overflow: auto;
+  background: rgba(10, 30, 25, 0.36);
+}
+.over > * {
+  margin: auto;
+}
+
+/* the start card sits on the live mat as a white card */
+/* as tall as what's on it (Shoaib, 23 Nov 2026: the fixed 540 px left a big empty space above Play) */
+.card {
+  position: relative;
+  width: min(430px, 100%);
+  max-height: 100%;
+  overflow: auto;
+  border-radius: 26px;
+  background: #fff;
+  box-shadow: 0 6px 0 #d5e4df, 0 22px 50px rgba(0, 0, 0, 0.35);
+}
+/* the Cozy start card fills a fixed box elsewhere; here it sits in the flow so the card hugs it */
+.card .cardIn > * {
+  position: relative;
+  inset: auto;
+}
+.cardIn {
+  position: relative;
+  padding: 12px;
+  /* the start card lays itself out for this card's width, not the whole frame's */
+  container-type: inline-size;
+}
+
+/* ---------- HUD on the mat ---------- */
+.board {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 188px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  pointer-events: none;
+}
+.board li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 999px;
+  color: #fff;
+  font-weight: 800;
+  font-size: 14px;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.2);
+  box-shadow: 0 5px 12px rgba(0, 25, 18, 0.32), inset 0 -3px 0 rgba(0, 0, 0, 0.14), inset 0 2px 0 rgba(255, 255, 255, 0.35);
+}
+.board li[data-me] {
+  outline: 3px solid #fff;
+  outline-offset: -1px;
+}
+.mini {
+  position: absolute;
+  left: max(10px, env(safe-area-inset-left));
+  bottom: max(10px, env(safe-area-inset-bottom));
+  width: 120px;
+  height: 120px;
+  border-radius: 16px;
+  border: 3px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 6px 14px rgba(0, 25, 18, 0.4);
+  pointer-events: none;
+}
+.feed {
+  position: absolute;
+  left: 50%;
+  top: 12px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+}
+.feed div {
+  background: rgba(18, 40, 34, 0.82);
+  color: #fff;
+  font-weight: 700;
+  font-size: 15px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  white-space: nowrap;
+  animation: feed 2.6s forwards;
+}
+@keyframes feed {
+  0% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  10% {
+    opacity: 1;
+    transform: none;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.dead {
+  position: absolute;
+  left: 50%;
+  top: 34%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: #fff;
+  font-weight: 800;
+  font-size: 32px;
+  text-shadow: 0 3px 0 rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+}
+.dead small {
+  display: block;
+  font-size: 17px;
+}
+.tip {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  margin: 0;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(18, 40, 34, 0.55);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  pointer-events: none;
+  animation: tip 6s forwards;
+}
+@keyframes tip {
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ---------- finding a room ---------- */
+.finding {
+  width: min(380px, 100%);
+  padding: 24px 24px 22px;
+  border-radius: 26px;
+  background: #fff;
+  text-align: center;
+  box-shadow: 0 6px 0 #d5e4df, 0 22px 50px rgba(0, 0, 0, 0.35);
+}
+.finding h2 {
+  margin: 0 0 8px;
+  font-size: 26px;
+  line-height: 1.1;
+  color: #ef5aa0;
+}
+.finding ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 16px;
+  color: #5b7d73;
+}
+.finding li {
+  opacity: 0.35;
+  transition: opacity 0.3s;
+}
+.finding li[data-on] {
+  opacity: 1;
+  color: #24584b;
+}
+.goo {
+  position: relative;
+  width: 84px;
+  height: 84px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #e8f2ee;
+  box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+.goo i {
+  position: absolute;
+  left: -20%;
+  top: 100%;
+  width: 140%;
+  height: 140%;
+  border-radius: 42%;
+  background: #ef5aa0;
+  animation: fill 1.8s ease-in-out infinite;
+}
+.goo i + i {
+  background: #ff8cc2;
+  opacity: 0.6;
+  border-radius: 38%;
+  animation-delay: -0.4s;
+}
+@keyframes fill {
+  0% {
+    top: 100%;
+    transform: rotate(0);
+  }
+  70% {
+    top: -10%;
+    transform: rotate(200deg);
+  }
+  100% {
+    top: -10%;
+    transform: rotate(260deg);
+  }
+}
+
+@container (max-width: 640px) {
+  .board {
+    width: 140px;
+    gap: 4px;
+  }
+  .board li {
+    height: 24px;
+    font-size: 12px;
+    padding: 0 10px;
+  }
+  .mini {
+    width: 92px;
+    height: 92px;
+    border-radius: 12px;
+  }
+  .feed {
+    top: auto;
+    bottom: 110px;
+  }
+  .feed div {
+    font-size: 13px;
+  }
+  .tip {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .goo i,
+  .feed div {
+    animation: none;
+  }
+}
+/* quick emotes (and typed chat in party rooms) above the minimap, in the mat's colours */
+.talk {
+  position: absolute;
+  left: 10px;
+  bottom: 142px;
+  z-index: 6;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  --surface-raised: rgba(18, 40, 34, 0.86);
+  --surface: rgba(255, 255, 255, 0.12);
+  --ink: #fff;
+  --ink-muted: rgba(255, 255, 255, 0.75);
+  --line: rgba(255, 255, 255, 0.2);
+}

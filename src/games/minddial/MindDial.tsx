@@ -384,56 +384,59 @@ export function MindDial({ locale }: { locale: Locale }) {
 
   let body: React.ReactNode = null;
 
-  if (!online) {
-    if (!g) {
-      body = (
-        <div className={d.setup}>
-          <div className={d.setupText}>
-            <h2 className={d.title}>{x.setupTitle}</h2>
-            <p className={d.muted}>{x.setupBody}</p>
-            <span className={d.group}>{x.players}</span>
-            <div className={d.names}>
-              {names.map((nm, k) => (
-                <div key={k} className={d.nameRow}>
-                  <span className={d.dot} style={{ background: SEAT_COLORS[k] }} />
-                  <input
-                    value={nm}
-                    maxLength={14}
-                    placeholder={x.namePh(k + 1)}
-                    aria-label={x.namePh(k + 1)}
-                    onChange={(e) => setNames(names.map((v, j) => (j === k ? e.target.value : v)))}
-                  />
-                  {names.length > 2 && (
-                    <button type="button" className={d.remove} aria-label={x.remove(nameOf(k))} onClick={() => setNames(names.filter((_, j) => j !== k))}>
-                      ×
-                    </button>
-                  )}
-                </div>
-              ))}
-              {names.length < 8 && (
-                <button type="button" className={d.addBtn} onClick={() => setNames([...names, ""])}>
-                  + {x.add}
+  // the title card, also laid over a round in progress by Menu (VelvetFrame's peek)
+  const titleCard = (
+    <div className={d.setup}>
+      <div className={d.setupText}>
+        <h2 className={d.title}>{x.setupTitle}</h2>
+        <p className={d.muted}>{x.setupBody}</p>
+        <span className={d.group}>{x.players}</span>
+        <div className={d.names}>
+          {names.map((nm, k) => (
+            <div key={k} className={d.nameRow}>
+              <span className={d.dot} style={{ background: SEAT_COLORS[k] }} />
+              <input
+                value={nm}
+                maxLength={14}
+                placeholder={x.namePh(k + 1)}
+                aria-label={x.namePh(k + 1)}
+                onChange={(e) => setNames(names.map((v, j) => (j === k ? e.target.value : v)))}
+              />
+              {names.length > 2 && (
+                <button type="button" className={d.remove} aria-label={x.remove(nameOf(k))} onClick={() => setNames(names.filter((_, j) => j !== k))}>
+                  ×
                 </button>
               )}
             </div>
-            <span className={d.group}>{x.length}</span>
-            <div className={d.lengths}>
-              {GAME_LENGTHS.map((n) => (
-                <button key={n} type="button" className={`${d.choice} ${len === n ? d.on : ""}`} aria-pressed={len === n} onClick={() => setLen(n)}>
-                  {x.cards(n)}
-                </button>
-              ))}
-            </div>
-            <button type="button" className={d.go} onClick={start}>
-              {x.start}
+          ))}
+          {names.length < 8 && (
+            <button type="button" className={d.addBtn} onClick={() => setNames([...names, ""])}>
+              + {x.add}
             </button>
-          </div>
-          <div className={d.setupDial}>
-            {endsBar(1)}
-            <Dial value={62} target={58} label={x.setupTitle} />
-          </div>
+          )}
         </div>
-      );
+        <span className={d.group}>{x.length}</span>
+        <div className={d.lengths}>
+          {GAME_LENGTHS.map((n) => (
+            <button key={n} type="button" className={`${d.choice} ${len === n ? d.on : ""}`} aria-pressed={len === n} onClick={() => setLen(n)}>
+              {x.cards(n)}
+            </button>
+          ))}
+        </div>
+        <button type="button" className={d.go} onClick={start} data-v-leave>
+          {x.start}
+        </button>
+      </div>
+      <div className={d.setupDial}>
+        {endsBar(1)}
+        <Dial value={62} target={58} label={x.setupTitle} />
+      </div>
+    </div>
+  );
+
+  if (!online) {
+    if (!g) {
+      body = titleCard;
     } else if (g.step === "end") {
       body = endView(
         g.deals,
@@ -691,7 +694,7 @@ export function MindDial({ locale }: { locale: Locale }) {
       modes={modes}
       mode={mode}
       onMode={(m) => toMode(m as Mode)}
-      stats={<span className={d.stat}>{g && !online && g.step !== "end" ? x.card(g.i + 1, g.deals.length) : "Mind Dial"}</span>}
+      stats={g && !online && g.step !== "end" ? <span className={d.stat}>{x.card(g.i + 1, g.deals.length)}</span> : null}
       mood={mood}
       quip={quip}
       profile={profile}
@@ -705,6 +708,7 @@ export function MindDial({ locale }: { locale: Locale }) {
       noCoach
       look={vel.look}
       lookStyle={vel.style}
+      velvet={{ peek: !online && g ? titleCard : null }}
       overlay={online && !ov?.done ? <OnlineOverlay table={table} locale={locale} game="minddial" intro={x.setupBody} look={velvetCss.online} /> : undefined}
       below={online ? <OnlineBar table={table} locale={locale} colors={SEAT_COLORS} /> : undefined}
     >

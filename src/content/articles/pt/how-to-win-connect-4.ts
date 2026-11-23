@@ -47,7 +47,7 @@ const article: TranslatedArticle = {
             ],
             arrows: [3],
           },
-          alt: "Um tabuleiro de 4 em linha vazio, com uma única peça verde no fundo da coluna do meio e uma seta acima dessa coluna.",
+          alt: "Um tabuleiro de 4 em linha vazio, com uma única peça vermelha no fundo da coluna do meio e uma seta acima dessa coluna.",
           caption: "A primeira jogada mais forte: o fundo da coluna do meio.",
         },
         {
@@ -110,9 +110,9 @@ const article: TranslatedArticle = {
               "GOGGO.G",
             ],
           },
-          alt: "Um tabuleiro de 4 em linha. O laranja tem três peças em linha na segunda linha de baixo, e a quarta casa (marcada) fica acima de uma casa vazia no fundo da coluna 6. Se o verde jogar na coluna 6, o laranja completa quatro na jogada seguinte.",
+          alt: "Um tabuleiro de 4 em linha. O amarelo tem três peças em linha na segunda linha de baixo, e a quarta casa (marcada) fica acima de uma casa vazia no fundo da coluna 6. Se o vermelho jogar na coluna 6, o amarelo completa quatro na jogada seguinte.",
           caption:
-            "O laranja precisa da casa marcada na coluna 6. Se o verde soltar uma peça na coluna 6 agora, o laranja joga em cima dela e vence.",
+            "O amarelo precisa da casa marcada na coluna 6. Se o vermelho soltar uma peça na coluna 6 agora, o amarelo joga em cima dela e vence.",
         },
       ],
     },
@@ -145,9 +145,9 @@ const article: TranslatedArticle = {
             arrows: [4],
             rowNumbers: true,
           },
-          alt: "Um tabuleiro de 4 em linha em que o verde tem dois três em linha nas linhas 2 e 3, ambos precisando da coluna 5. As duas casas vencedoras estão empilhadas, uma sobre a outra, e a coluna 5 está vazia.",
+          alt: "Um tabuleiro de 4 em linha em que o vermelho tem dois três em linha nas linhas 2 e 3, ambos precisando da coluna 5. As duas casas vencedoras estão empilhadas, uma sobre a outra, e a coluna 5 está vazia.",
           caption:
-            "As duas casas vencedoras do verde estão empilhadas na coluna 5 (linhas 2 e 3). Se o laranja jogar ali, o verde fica com a linha 2. Se o verde jogar ali, o laranja precisa bloquear a linha 2, e o verde vence na linha 3.",
+            "As duas casas vencedoras do vermelho estão empilhadas na coluna 5 (linhas 2 e 3). Se o amarelo jogar ali, o vermelho fica com a linha 2. Se o vermelho jogar ali, o amarelo precisa bloquear a linha 2, e o vermelho vence na linha 3.",
         },
       ],
     },

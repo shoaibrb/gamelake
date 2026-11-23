@@ -7,7 +7,7 @@ const article: TranslatedArticle = {
   title: "Trucchi Bubble Shooter: come completare ogni livello",
   seoTitle: "Trucchi Bubble Shooter: completa ogni livello | GameLake",
   description:
-    "Completa i livelli di Bolle con meno colpi: fai cadere i grappoli, usa le sponde, libera le tartarughe, usa bolle speciali e potenziamenti.",
+    "Completa i livelli di Bolle con meno colpi: fai cadere i grappoli, usa le sponde, libera le lanterne, usa bolle speciali e potenziamenti.",
   published: "2026-11-08",
   updated: "2026-11-08",
   answer:
@@ -18,7 +18,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Miri con il lanciatore in basso e spari una bolla alla volta. Si attacca dove tocca un'altra bolla o il soffitto. Se forma un gruppo di **tre o più dello stesso colore**, tutto il gruppo scoppia, e le bolle non più collegate al soffitto cadono nelle buche dei punti in basso. Ogni livello ha un obiettivo (svuotare il campo, liberare le tartarughine intrappolate, far cadere un certo numero di bolle o arrivare a un punteggio) e un numero fisso di colpi, mostrato in alto a destra. Se finisci i colpi o una bolla supera la linea in basso, riprovi il livello.",
+          text: "Miri con il lanciatore in basso e spari una bolla alla volta. Si attacca dove tocca un'altra bolla o il soffitto. Se forma un gruppo di **tre o più dello stesso colore**, tutto il gruppo scoppia, e le bolle non più collegate al soffitto cadono nelle buche dei punti in basso. Ogni livello ha un obiettivo (svuotare il campo, liberare le lanterne intrappolate, far cadere un certo numero di bolle o arrivare a un punteggio) e un numero fisso di colpi, mostrato in alto a destra. Se finisci i colpi o una bolla supera la linea in basso, riprovi il livello.",
         },
         {
           type: "p",
@@ -121,7 +121,7 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "**Libera le tartarughe:** una bolla con la tartaruga non si abbina mai a un colore, quindi si libera solo cadendo. Trova le bolle che la collegano al soffitto e tagliale. Le tartarughe di solito stanno in alto, quindi un tiro di sponda fino alla prima fila è spesso la via più rapida.",
+            "**Libera le lanterne:** una bolla con la lanterna non si abbina mai a un colore, quindi si libera solo cadendo. Trova le bolle che la collegano al soffitto e tagliale. Le lanterne di solito stanno in alto, quindi un tiro di sponda fino alla prima fila è spesso la via più rapida.",
             "**Fai cadere bolle:** contano solo quelle che cadono, non quelle che scoppiano. Lascia perdere gli scoppi facili e punta ai collegamenti che reggono i grappoli grandi.",
             "**Fai punti:** fai cadere i grappoli sopra la buca centrale e tieni viva la combo. Ogni colpo che ti avanza quando arrivi al punteggio vale altri 150.",
             "**Svuota il campo:** finisci i colori. Quando l'ultima bolla di un colore sparisce, quel colore non esce più nel lanciatore.",
@@ -197,7 +197,7 @@ const article: TranslatedArticle = {
           type: "ul",
           items: [
             "**Far scoppiare il gruppo più facile** invece di quello che regge un grappolo.",
-            "**Dimenticare l'obiettivo,** per esempio far scoppiare bolle in basso in un livello con le tartarughe.",
+            "**Dimenticare l'obiettivo,** per esempio far scoppiare bolle in basso in un livello con le lanterne.",
             "**Sparare sempre dritto al centro,** che ammucchia le bolle in mezzo e le porta prima alla linea.",
             "**Non guardare la bolla successiva** prima di sparare quella attuale.",
             "**Contare su una bolla di ghiaccio o incatenata** prima di aver fatto scoppiare qualcosa accanto.",
@@ -228,8 +228,8 @@ const article: TranslatedArticle = {
       "Sì. Su GameLake una bolla che scoppia vale 50 punti, mentre una che cade vale 80 più la buca in cui finisce, da 100 ai lati a 500 al centro.",
     ],
     [
-      "Come libero le tartarughe?",
-      "Taglia quello che le regge. Una bolla con la tartaruga non si abbina mai a un colore, quindi fai scoppiare le bolle che la collegano al soffitto e cadrà libera.",
+      "Come libero le lanterne?",
+      "Taglia quello che le regge. Una bolla con la lanterna non si abbina mai a un colore, quindi fai scoppiare le bolle che la collegano al soffitto e cadrà libera.",
     ],
     [
       "Quando conviene usare un potenziamento?",

@@ -44,8 +44,8 @@ const article: TranslatedArticle = {
               { camp: 0, color: 1 },
             ],
           },
-          alt: "Ett stjärnbräde med tio rosa kulor i den nedre udden och tio limegröna kulor i den övre udden. Varje spelares måludde är färgad i spelarens färg: rosa upptill, lime nedtill.",
-          caption: "Ett spel för två: rosa startar nedtill och tävlar mot toppen, lime gör tvärtom.",
+          alt: "Ett stjärnbräde med tio röda kulor i den nedre udden och tio blå kulor i den övre udden. Varje spelares måludde är färgad i spelarens färg: röd upptill, blå nedtill.",
+          caption: "Ett spel för två: röd startar nedtill och tävlar mot toppen, blå gör tvärtom.",
         },
       ],
     },
@@ -78,7 +78,7 @@ const article: TranslatedArticle = {
             marbles: ["-3,4:0", "-2,2:1"],
             path: ["-3,5", "-3,3", "-1,1"],
           },
-          alt: "Stjärnbrädet. En rosa kula i främsta raden av den nedre udden hoppar över en rosa kula strax framför, sedan över en limegrön kula, och landar två hål längre fram. Det visas med en streckad linje som slutar i en limegrön ring.",
+          alt: "Stjärnbrädet. En röd kula i främsta raden av den nedre udden hoppar över en röd kula strax framför, sedan över en blå kula, och landar två hål längre fram. Det visas med en streckad linje som slutar i en limegrön ring.",
           caption: "Två hopp på en tur: över din egen kula och sedan över en motståndares. Inget slås ut, båda ligger kvar.",
         },
       ],
@@ -111,7 +111,7 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "Spela [kinaschack](/games/chinese-checkers/) mot sköldpaddan Hops på **Lätt, Medel eller Svår**, med hans kompisar från dammen vid större bord.",
+            "Spela [kinaschack](/games/chinese-checkers/) mot sköldpaddan Hops på **Lätt, Medel eller Svår**, med hans kompisar vid större bord.",
             "Välj **På samma telefon** för att skicka enheten runt, eller **Spela mot en vän** och skicka en länk: 2, 3, 4 eller 6 spelare.",
             "Tryck på en kula (eller dra den) och sedan på ett lysande hål: en liten prick är ett steg, en ring är ett hopp.",
             "Kört fast? **Lär mig** visar ett bra drag och förklarar varför.",

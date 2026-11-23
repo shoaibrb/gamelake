@@ -1,5 +1,6 @@
 "use client";
 
+import { gameName } from "@/lib/gameNames";
 import { UndoIcon } from "../shared/UndoIcon";
 import {
   useCallback,
@@ -18,7 +19,7 @@ import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
 import { haptic, sfx, unlock } from "../shared/sfx";
 import { addFontCss } from "../shared/fontLink";
-import { CozyBar, CozyStart, CozyStat, cozyEnd, cz, COZY, Icon, ICONS, useBoxSize, useCozy } from "../shared/cozy/Cozy";
+import { CozyBar, CozyStart, CozyStat, cozyEnd, cz, COZY, Icon, ICONS, useBoxSize, useCozy, useMenuPeek, CozyPeek, type PeekProps } from "../shared/cozy/Cozy";
 import {
   aliveMask,
   canMatch,
@@ -61,6 +62,7 @@ const TITLE: Record<Locale, string> = {
   nl: "Mahjong Solitaire",
   sv: "Mahjong",
   ja: "麻雀ソリティア",
+  ko: "마작 솔리테어",
 };
 /** The start card's last table size. */
 const PICK = "gl-mj-pick";
@@ -424,7 +426,10 @@ export function Mahjong({ locale, xmas = false }: { locale: Locale; xmas?: boole
     return { tw, th, dz, cols, rows, layers, width, height };
   }, [state, size]);
 
-  if (!state || !geo) return <div style={{ minHeight: 520 }} />;
+  // Menu lays the start card over the game; ✕ / Escape go back to it (Shoaib, 22 Nov 2026)
+  const peek = useMenuPeek(phase === "play", toMenu);
+
+  if (!state || !geo) return <div data-gl-wait="" style={{ minHeight: 520 }} />;
 
   const showBlocked = mode === "easy";
   const left = remaining(state);
@@ -435,6 +440,60 @@ export function Mahjong({ locale, xmas = false }: { locale: Locale; xmas?: boole
     { id: "medium", faces: [4, 13, 31] },
     { id: "hard", faces: [28, 32, 17] },
   ];
+
+  const startCard = (pk: PeekProps = {}) => (
+    <CozyStart
+      {...pk}
+      locale={locale}
+      kicker={xmas ? "🎄" : c.dailyTitle(dailyNumber())}
+      title={TITLE[locale]}
+      blurb={t.help}
+      hero={
+        <div className={s.hero} aria-hidden="true">
+          {[34, 34].map((k, i) => (
+            <span key={i} className={`${s.tile} ${s.sel}`} style={{ position: "relative", ["--tw" as string]: "58px", ["--th" as string]: "75px" }}>
+              <TileFace k={k} />
+            </span>
+          ))}
+        </div>
+      }
+      diffs={sizes.map((d) => ({
+        id: d.id,
+        label: c[d.id],
+        sub: String(tilesOf[d.id]),
+        art: (
+          <span className={s.mini} aria-hidden="true">
+            {d.faces.map((k) => (
+              <span key={k} className={s.tile} style={{ position: "relative", ["--tw" as string]: "20px", ["--th" as string]: "26px" }}>
+                <TileFace k={k} />
+              </span>
+            ))}
+          </span>
+        ),
+      }))}
+      diff={diffPick}
+      onDiff={(id) => {
+        setDiffPick(id as Difficulty);
+        store(PICK, id);
+        sfx.tap();
+      }}
+      cards={
+        xmas
+          ? []
+          : [
+              {
+                id: "daily",
+                icon: <Icon d={ICONS.cal} />,
+                title: z.daily,
+                sub: z.dailySub,
+                badge: dailyDone ? z.dailyDone : `#${dailyNumber()}`,
+                onClick: () => play("daily"),
+              },
+            ]
+      }
+      onPlay={() => play(diffPick)}
+    />
+  );
 
   return (
     <GameShell
@@ -467,7 +526,7 @@ export function Mahjong({ locale, xmas = false }: { locale: Locale; xmas?: boole
           locale={locale}
           title={TITLE[locale]}
           mode={phase === "play" ? `${modeLabel} · ${tilesOf[mode === "daily" ? "medium" : mode]}` : undefined}
-          onMenu={phase === "play" ? toMenu : undefined}
+          onMenu={phase === "play" ? peek.open : undefined}
           ctl={ctl}
           stats={
             phase === "play" ? (
@@ -479,58 +538,10 @@ export function Mahjong({ locale, xmas = false }: { locale: Locale; xmas?: boole
             ) : undefined
           }
         />
+        {peek.on && <CozyPeek>{startCard(peek.props)}</CozyPeek>}
         {phase === "menu" ? (
           <div className={cz.body}>
-            <CozyStart
-              locale={locale}
-              kicker={xmas ? "🎄" : c.dailyTitle(dailyNumber())}
-              title={TITLE[locale]}
-              blurb={t.help}
-              hero={
-                <div className={s.hero} aria-hidden="true">
-                  {[34, 34].map((k, i) => (
-                    <span key={i} className={`${s.tile} ${s.sel}`} style={{ position: "relative", ["--tw" as string]: "58px", ["--th" as string]: "75px" }}>
-                      <TileFace k={k} />
-                    </span>
-                  ))}
-                </div>
-              }
-              diffs={sizes.map((d) => ({
-                id: d.id,
-                label: c[d.id],
-                sub: String(tilesOf[d.id]),
-                art: (
-                  <span className={s.mini} aria-hidden="true">
-                    {d.faces.map((k) => (
-                      <span key={k} className={s.tile} style={{ position: "relative", ["--tw" as string]: "20px", ["--th" as string]: "26px" }}>
-                        <TileFace k={k} />
-                      </span>
-                    ))}
-                  </span>
-                ),
-              }))}
-              diff={diffPick}
-              onDiff={(id) => {
-                setDiffPick(id as Difficulty);
-                store(PICK, id);
-                sfx.tap();
-              }}
-              cards={
-                xmas
-                  ? []
-                  : [
-                      {
-                        id: "daily",
-                        icon: <Icon d={ICONS.cal} />,
-                        title: z.daily,
-                        sub: z.dailySub,
-                        badge: dailyDone ? z.dailyDone : `#${dailyNumber()}`,
-                        onClick: () => play("daily"),
-                      },
-                    ]
-              }
-              onPlay={() => play(diffPick)}
-            />
+            {startCard()}
           </div>
         ) : (
           <>
@@ -547,7 +558,7 @@ export function Mahjong({ locale, xmas = false }: { locale: Locale; xmas?: boole
               } as CSSProperties
             }
             role="group"
-            aria-label="Mahjong"
+            aria-label={gameName("mahjong", locale)}
           >
             {/* the sponsor's logo sits under the tiles and shows as the middle clears */}
             {xmas && (

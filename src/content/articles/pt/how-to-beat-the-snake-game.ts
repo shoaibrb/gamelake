@@ -53,7 +53,7 @@ const article: TranslatedArticle = {
           rows: [
             ["Maçã ou frutinha", "10", "+1 quadrado"],
             [
-              "Lótus dourada",
+              "Pera dourada",
               "50",
               "+3 quadrados (ela some depois de uns 7 segundos)",
             ],
@@ -61,7 +61,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Depois os pontos são multiplicados duas vezes. A velocidade multiplica por **×1 no Fácil, ×2 no Médio e ×3 no Difícil**. E se você comer de novo em até **3,5 segundos** depois da última mordida, o combo sobe um, até o máximo de **×5**. Uma lótus dourada no Difícil com combo ×5 vale 50 × 3 × 5 = **750 pontos**, o mesmo que 75 maçãs comuns no Fácil.",
+          text: "Depois os pontos são multiplicados duas vezes. A velocidade multiplica por **×1 no Fácil, ×2 no Médio e ×3 no Difícil**. E se você comer de novo em até **3,5 segundos** depois da última mordida, o combo sobe um, até o máximo de **×5**. Uma pera dourada no Difícil com combo ×5 vale 50 × 3 × 5 = **750 pontos**, o mesmo que 75 maçãs comuns no Fácil.",
         },
         {
           type: "table",
@@ -252,11 +252,11 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "Dica 6: só vá atrás da lótus com o caminho livre",
+      heading: "Dica 6: só vá atrás da pera com o caminho livre",
       blocks: [
         {
           type: "p",
-          text: "Às vezes aparece uma lótus dourada depois que você come. Ela vale cinco maçãs, faz você crescer três e mantém o combo, mas some depois de uns sete segundos. Vá atrás dela quando o caminho estiver aberto. Espremer-se por uma passagem apertada para alcançá-la é o jeito clássico de jogar fora uma partida longa, principalmente porque ela deixa você três quadrados mais comprida de uma vez.",
+          text: "Às vezes aparece uma pera dourada depois que você come. Ela vale cinco maçãs, faz você crescer três e mantém o combo, mas some depois de uns sete segundos. Vá atrás dela quando o caminho estiver aberto. Espremer-se por uma passagem apertada para alcançá-la é o jeito clássico de jogar fora uma partida longa, principalmente porque ela deixa você três quadrados mais comprida de uma vez.",
         },
       ],
     },
@@ -334,7 +334,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Como fazer muitos pontos no jogo da cobrinha do GameLake?",
-      "Jogue no Médio ou no Difícil para ter o multiplicador ×2 ou ×3, coma com menos de 3,5 segundos entre uma comida e outra para montar um combo de até ×5 e pegue as lótus douradas quando o caminho estiver livre.",
+      "Jogue no Médio ou no Difícil para ter o multiplicador ×2 ou ×3, coma com menos de 3,5 segundos entre uma comida e outra para montar um combo de até ×5 e pegue as peras douradas quando o caminho estiver livre.",
     ],
     [
       "A cobrinha atravessa as paredes?",

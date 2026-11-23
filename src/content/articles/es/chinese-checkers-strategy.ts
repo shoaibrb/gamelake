@@ -28,7 +28,7 @@ const article: TranslatedArticle = {
             marbles: ["-2,5:0", "-2,4:0", "-2,2:0", "-2,0:0", "-2,-2:0", "-4,5:0", "-3,5:0", "-1,5:0", "-4,6:0", "-3,6:0"],
             path: ["-2,5", "-2,3", "-2,1", "-2,-1", "-2,-3"],
           },
-          alt: "El tablero de estrella. Canicas rosas en línea recta por el centro, con un hueco entre cada una. Una canica rosa de abajo salta sobre todas, cuatro saltos; una línea discontinua termina arriba en un anillo lima.",
+          alt: "El tablero de estrella. Canicas rojas en línea recta por el centro, con un hueco entre cada una. Una canica roja de abajo salta sobre todas, cuatro saltos; una línea discontinua termina arriba en un anillo lima.",
           caption: "Cuatro peldaños, cuatro saltos: una canica cruza casi todo el tablero en un turno.",
         },
       ],

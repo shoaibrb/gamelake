@@ -1,0 +1,5 @@
+Penalty Shootout assets
+- grass.webp, grass-n.webp, grass-r.webp: ambientCG "Grass005" (https://ambientcg.com/a/Grass005), CC0 1.0.
+- knit.webp: Poly Haven "Jersey Melange" (https://polyhaven.com/a/jersey_melange), CC0 1.0.
+- keeper.glb, kicker.glb: characters made for GameLake with Tripo (owned), rigged and animated with Adobe Mixamo (royalty-free use in games).
+Ball, goal, net and hall are drawn in code.

@@ -43,7 +43,7 @@ const article: TranslatedArticle = {
       "blocks": [
         {
           "type": "p",
-          "text": "Après les mots d'ouverture, cherchez la grille la plus orange : celle où seuls un ou deux mots conviennent encore. Résolvez-la : les lettres que vous y confirmez aident souvent les autres."
+          "text": "Après les mots d'ouverture, cherchez la grille la plus verte : celle où seuls un ou deux mots conviennent encore. Résolvez-la : les lettres que vous y confirmez aident souvent les autres."
         },
         {
           "type": "diagram",
@@ -57,7 +57,7 @@ const article: TranslatedArticle = {
               "MERCI"
             ]
           },
-          "alt": "La quatrième proposition, MERCI, résout cette grille : les cinq cases sont orange.",
+          "alt": "La quatrième proposition, MERCI, résout cette grille : les cinq cases sont vertes.",
           "caption": "Une grille résolue en quatre essais ; il en reste cinq pour trois grilles."
         }
       ]
@@ -76,7 +76,7 @@ const article: TranslatedArticle = {
       "blocks": [
         {
           "type": "p",
-          "text": "Chaque touche a une pastille par grille. Une lettre foncée sur trois grilles et turquoise sur une vous dit exactement quelle grille en a besoin. Avant chaque proposition, vérifiez les pastilles des lettres que vous comptez utiliser."
+          "text": "Chaque touche a une pastille par grille. Une lettre foncée sur trois grilles et jaune sur une vous dit exactement quelle grille en a besoin. Avant chaque proposition, vérifiez les pastilles des lettres que vous comptez utiliser."
         }
       ]
     },
@@ -110,7 +110,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Quelle grille résoudre en premier ?",
-      "Celle où il reste le moins de mots possibles, en général celle qui a le plus de cases orange."
+      "Celle où il reste le moins de mots possibles, en général celle qui a le plus de cases vertes."
     ],
     [
       "Comment éviter de manquer d'essais ?",

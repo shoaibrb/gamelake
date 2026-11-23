@@ -136,7 +136,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Le [Mini-golf](/fr/jeux/mini-golf/) de GameLake est en 3D et compte quatre parcours de 9 trous : le **Parc des Haies** (pelouses de jardin et labyrinthes de haies), **Ville Néon** (labyrinthes au-dessus d'une ville la nuit), les **Mesas du Canyon** (trous casse-tête en roche rouge qui descendent par marches) et le **Pic Gelé** (collines enneigées). Choisissez-en un avec le bouton Parcours sous le jeu. Quand la balle tombe, la caméra glisse vers le trou suivant ; chaque trou s'ouvre sur une vue d'ensemble, puis la caméra descend jusqu'à votre balle. Les règles sont les mêmes : le moins de coups gagne, les nids-de-poule et les chutes coûtent un coup, et chaque trou a son par.",
+          text: "Le [Mini-golf](/fr/jeux/mini-golf/) de GameLake est en 3D et compte quatre parcours de 9 trous : le **Parc des Haies** (pelouses de jardin et labyrinthes de haies), **Ville Néon** (labyrinthes au-dessus d'une ville la nuit), les **Mesas du Canyon** (trous casse-tête en roche rouge qui descendent par marches) et le **Pic Gelé** (collines enneigées). Choisissez-en un sur la carte des parcours qui s'ouvre avant chaque partie (le bouton Menu la rouvre). Quand la balle tombe, la caméra glisse vers le trou suivant ; chaque trou s'ouvre sur une vue d'ensemble, puis la caméra descend jusqu'à votre balle. Les règles sont les mêmes : le moins de coups gagne, les nids-de-poule et les chutes coûtent un coup, et chaque trou a son par.",
         },
         {
           type: "ul",

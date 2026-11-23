@@ -1,0 +1,246 @@
+/* Orchard Crate (Shoaib approved the mockup, 21 Nov 2026): a slatted wooden crate on a warm linen ground, glossy red
+   apples with a stem and a leaf, numbers in Lilita One (self-hosted, /fonts/applegame.css), golden apples in the Daily,
+   a green time bar that turns red in the last half minute. */
+.look {
+  --cz-ink: #4a2a12;
+  --cz-sub: #8a6440;
+  --cz-card: rgba(255, 250, 238, 0.82);
+  --cz-line: rgba(110, 63, 23, 0.16);
+  --cz-tool: rgba(255, 250, 238, 0.9);
+  --cz-btn: linear-gradient(180deg, #4cb85a, #3a9a47);
+  --cz-btn-ink: #fff;
+  --cz-btn-shadow: 0 5px 0 #23682c;
+  --cz-on: #e3262e;
+  --cz-on-ink: #fff;
+  --cz-accent: #e3262e;
+  --cz-card-a: #3fa34d;
+  --cz-card-b: #e3262e;
+  --cz-title: "Lilita One", var(--font-display);
+  --cz-num: "Lilita One", var(--font-display);
+  --cz-full-bg: #ead9b8;
+  --cz-end: linear-gradient(180deg, #fff8ea, #f3e2c2);
+  --cz-end-shadow: 0 24px 60px rgba(74, 42, 18, 0.3);
+  --cz-star: #e3262e;
+  --cz-star-off: rgba(74, 42, 18, 0.14);
+  --cz-go-radius: 999px;
+}
+.look :global(h2) {
+  letter-spacing: 0.01em;
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  height: 100%;
+  flex-direction: row-reverse;
+}
+.field[data-upright] {
+  flex-direction: column;
+  gap: 10px;
+}
+
+.timer {
+  position: relative;
+  flex: none;
+  width: 14px;
+  border-radius: 999px;
+  background: #7a4a1f;
+  box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+}
+.field[data-upright] .timer {
+  width: auto;
+  height: 14px;
+}
+.timer i {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 999px;
+  background: linear-gradient(#9be15d, #3fa34d);
+  transition: height 0.2s linear;
+}
+.field[data-upright] .timer i {
+  top: 0;
+  bottom: 0;
+  right: auto;
+  background: linear-gradient(90deg, #3fa34d, #9be15d);
+  transition: width 0.2s linear;
+}
+.field .timer i[data-low] {
+  background: linear-gradient(#ff8a6a, #e3262e);
+}
+
+.crate {
+  position: relative;
+  flex: none;
+  border-radius: calc(var(--pad) * 1.1);
+  background:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0) 0 calc(var(--cell) * 2 - 2px), rgba(80, 40, 10, 0.28) calc(var(--cell) * 2 - 2px) calc(var(--cell) * 2)),
+    linear-gradient(180deg, #c48748, #a96c33);
+  box-shadow:
+    inset 0 0 0 calc(var(--pad) * 0.55) #8d5526,
+    inset 0 0 0 calc(var(--pad) * 0.7) #6e3f17,
+    inset 0 calc(var(--pad) * 0.9) calc(var(--pad) * 1.2) rgba(0, 0, 0, 0.18),
+    0 8px 0 #6e3f17,
+    0 18px 30px rgba(74, 42, 18, 0.35);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: crosshair;
+}
+
+.apple {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--cell);
+  height: var(--cell);
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+/* the fruit: a glossy disc slightly smaller than its cell, with a stem and a leaf */
+.apple::before {
+  content: "";
+  position: absolute;
+  inset: 9%;
+  border-radius: 50% 50% 46% 46%;
+  background: radial-gradient(circle at 32% 28%, #ff9a90 0 10%, #e3262e 40%, #a5121a 100%);
+  box-shadow:
+    inset 0 -2px 0 rgba(0, 0, 0, 0.18),
+    0 1px 2px rgba(60, 20, 5, 0.35);
+}
+.apple::after {
+  content: "";
+  position: absolute;
+  top: 2%;
+  left: 50%;
+  width: 22%;
+  height: 16%;
+  border-radius: 0 80% 0 80%;
+  background: linear-gradient(135deg, #7bc548, #3d7d1c);
+  transform: translateX(-8%) rotate(-12deg);
+  box-shadow: -3px 1px 0 -1px #5b3a17;
+}
+.apple b {
+  position: relative;
+  font-family: "Lilita One", var(--font-display);
+  font-weight: 400;
+  font-size: calc(var(--cell) * 0.46);
+  line-height: 1;
+  color: #fff;
+  text-shadow: 0 1px 0 #7b0a10;
+  margin-top: 8%;
+}
+.apple[data-gold]::before {
+  background: radial-gradient(circle at 32% 28%, #fff3b0 0 10%, #f2c230 42%, #b78414 100%);
+}
+.apple[data-gold] b {
+  color: #4a2a12;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+.apple[data-on]::before {
+  box-shadow:
+    0 0 0 2px #ffd34d,
+    0 0 10px rgba(255, 211, 77, 0.8);
+}
+.apple[data-hint]::before {
+  animation: hintPulse 0.9s ease-in-out infinite alternate;
+}
+@keyframes hintPulse {
+  to {
+    box-shadow:
+      0 0 0 3px #fff8ea,
+      0 0 14px rgba(255, 248, 234, 0.95);
+  }
+}
+
+/* picked apples hop out of the crate and fall away */
+.drop {
+  z-index: 3;
+  animation: drop 0.7s cubic-bezier(0.3, -0.4, 0.7, 1) forwards;
+}
+@keyframes drop {
+  from {
+    transform: translate(var(--x), var(--y)) scale(1);
+    opacity: 1;
+  }
+  30% {
+    transform: translate(var(--x), calc(var(--y) - var(--cell) * 0.6)) scale(1.12) rotate(calc(var(--spin) * 0.3));
+    opacity: 1;
+  }
+  to {
+    transform: translate(var(--x), calc(var(--y) + var(--cell) * 3)) scale(0.6) rotate(var(--spin));
+    opacity: 0;
+  }
+}
+
+.sel {
+  position: absolute;
+  z-index: 4;
+  border: 2px dashed #ffd34d;
+  border-radius: 8px;
+  background: rgba(255, 211, 77, 0.16);
+  pointer-events: none;
+}
+.sel[data-ten] {
+  border-style: solid;
+  background: rgba(255, 211, 77, 0.3);
+}
+.hintBox {
+  position: absolute;
+  z-index: 4;
+  border: 3px solid #fff8ea;
+  border-radius: 10px;
+  box-shadow: 0 0 0 3px rgba(74, 42, 18, 0.35);
+  pointer-events: none;
+}
+.sum {
+  position: absolute;
+  z-index: 5;
+  transform: translate(10px, -130%);
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #fff8ea;
+  color: #4a2a12;
+  font-family: "Lilita One", var(--font-display);
+  font-size: 18px;
+  white-space: nowrap;
+  box-shadow: 0 3px 0 #c9a873;
+  pointer-events: none;
+}
+.sum[data-ten] {
+  background: #ffd34d;
+  box-shadow: 0 3px 0 #c99a14;
+}
+
+.hero {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  transform: rotate(-3deg);
+}
+.hero .apple {
+  position: relative;
+}
+
+.raceBox {
+  display: grid;
+  gap: 8px;
+  width: min(100%, 560px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drop,
+  .apple[data-hint]::before {
+    animation: none;
+  }
+  .drop {
+    opacity: 0;
+  }
+}

@@ -3,8 +3,8 @@ import type { DeckMeta } from "../types";
 export const hottakes: DeckMeta = {
   id: "hottakes",
   kind: "guess",
-  name: { en: "Hot Takes for Couples", es: "Opiniones picantes para parejas", pt: "Opiniões polêmicas para casais", tr: "Çiftler İçin Sıcak Fikirler", fr: "Avis tranchés pour couples", de: "Hot Takes für Paare", it: "Opinioni scomode per coppie", pl: "Gorące opinie dla par", nl: "Hot takes voor koppels", sv: "Heta åsikter för par", ja: "本音トーク" },
-  slug: { en: "hot-takes-questions", es: "opiniones-picantes-para-parejas", pt: "opinioes-polemicas-para-casais", tr: "ciftler-icin-sicak-fikirler", fr: "avis-tranches-pour-couples", de: "hot-takes-fuer-paare", it: "opinioni-scomode-per-coppie", pl: "gorace-opinie-dla-par", nl: "hot-takes-vragen", sv: "heta-asikter", ja: "honne-talk" },
+  name: { en: "Hot Takes for Couples", es: "Opiniones picantes para parejas", pt: "Opiniões polêmicas para casais", tr: "Çiftler İçin Sıcak Fikirler", fr: "Avis tranchés pour couples", de: "Hot Takes für Paare", it: "Opinioni scomode per coppie", pl: "Gorące opinie dla par", nl: "Hot takes voor koppels", sv: "Heta åsikter för par", ja: "本音トーク", ko: "커플 핫테이크" },
+  slug: { en: "hot-takes-questions", es: "opiniones-picantes-para-parejas", pt: "opinioes-polemicas-para-casais", tr: "ciftler-icin-sicak-fikirler", fr: "avis-tranches-pour-couples", de: "hot-takes-fuer-paare", it: "opinioni-scomode-per-coppie", pl: "gorace-opinie-dla-par", nl: "hot-takes-vragen", sv: "heta-asikter", ja: "honne-talk", ko: "hot-takes-questions" },
   blurb: {
     en: "Agree or disagree with spicy little opinions, then guess where your partner stands. Light, funny, never serious.",
     es: "Di si estás de acuerdo o no con opiniones picantes y adivina qué piensa tu pareja. Ligero, divertido y nada serio.",
@@ -17,6 +17,7 @@ export const hottakes: DeckMeta = {
     nl: "Ben je het eens of oneens met pittige stellingen? Raad daarna wat je partner vindt. Luchtig, grappig en nooit zwaar.",
     sv: "Håll med eller inte med om kryddiga små åsikter och gissa sedan var din partner står. Lättsamt, roligt och aldrig på allvar.",
     ja: "ちょっとスパイシーな意見に賛成か反対かを選んで、パートナーの考えを予想しよう。軽くて楽しい、真面目すぎないゲームです。",
+    ko: "매콤한 작은 의견에 찬성하거나 반대하고, 상대는 어느 쪽일지 맞혀 보세요. 가볍고 웃기고, 절대 심각하지 않아요.",
   },
   quickstart: {
     en: ["Read the hot take and pick: agree or disagree.", "Then guess what your partner picked.", "Debate the ones you split on, in good fun."],
@@ -30,6 +31,7 @@ export const hottakes: DeckMeta = {
     nl: ["Lees de hot take en kies: eens of oneens.", "Raad dan wat je partner koos.", "Debatteer er lekker over als jullie verschillen."],
     sv: ["Läs den heta åsikten och välj: håller med eller inte.", "Gissa sedan vad din partner valde.", "Diskutera de ni var oense om, på skämt."],
     ja: ["お題を読んで、賛成か反対かを選びます。", "次に、パートナーが選んだ答えを予想します。", "意見が分かれたら、楽しく語り合いましょう。"],
+    ko: ["핫테이크를 읽고 찬성인지 반대인지 고르세요.", "그다음 상대가 뭘 골랐을지 맞혀 보세요.", "갈린 건 재미있게 토론해 보세요."],
   },
   intro: {
     en: "Each round shows a playful, mildly spicy opinion. Agree or disagree, then guess how your partner answered. The fun starts when you split.",
@@ -43,6 +45,7 @@ export const hottakes: DeckMeta = {
     nl: "Elke ronde toont een speelse, licht pittige mening. Ben je het eens of oneens? Raad dan hoe je partner antwoordde. Het leuke begint als jullie verschillen.",
     sv: "Varje runda visar en lekfull, lagom het åsikt. Håll med eller inte och gissa sedan hur din partner svarade. Det roliga börjar när ni inte är överens.",
     ja: "各ラウンドで、ちょっとスパイシーな意見が表示されます。賛成か反対かを選び、パートナーの答えを予想しましょう。意見が分かれたところから盛り上がります。",
+    ko: "라운드마다 장난스럽고 살짝 매콤한 의견이 나와요. 찬성이나 반대를 고르고 상대가 어떻게 답했을지 맞혀 보세요. 의견이 갈릴 때부터 진짜 재미예요.",
   },
   hint: {
     en: "Do you agree or disagree with this hot take?",
@@ -56,6 +59,7 @@ export const hottakes: DeckMeta = {
     nl: "Ben je het eens of oneens met deze hot take?",
     sv: "Håller du med om den här heta åsikten?",
     ja: "このお題に賛成？　反対？",
+    ko: "이 핫테이크에 찬성해, 반대해?",
   },
   opts: {
     en: ["Agree", "Disagree"],
@@ -69,28 +73,29 @@ export const hottakes: DeckMeta = {
     nl: ["Eens", "Oneens"],
     sv: ["Håller med", "Håller inte med"],
     ja: ["賛成", "反対"],
+    ko: ["찬성", "반대"],
   },
   optPics: ["/couples/thumb-up.svg", "/couples/thumb-down.svg"],
   packs: [
     {
       id: "ht_food",
-      name: { en: "Food and drink", es: "Comida y bebida", pt: "Comida e bebida", tr: "Yeme içme", fr: "Cuisine et boissons", de: "Essen und Trinken", it: "Cibo e bevande", pl: "Jedzenie i picie", nl: "Eten en drinken", sv: "Mat och dryck", ja: "食べ物・飲み物" },
-      eg: { en: "Pizza, snacks, coffee", es: "Pizza, snacks, café", pt: "Pizza, petiscos, café", tr: "Pizza, atıştırmalık, kahve", fr: "Pizza, snacks, café", de: "Pizza, Snacks, Kaffee", it: "Pizza, snack, caffè", pl: "Pizza, przekąski, kawa", nl: "Pizza, snacks, koffie", sv: "Pizza, snacks, kaffe", ja: "ピザ、おやつ、コーヒー" },
+      name: { en: "Food and drink", es: "Comida y bebida", pt: "Comida e bebida", tr: "Yeme içme", fr: "Cuisine et boissons", de: "Essen und Trinken", it: "Cibo e bevande", pl: "Jedzenie i picie", nl: "Eten en drinken", sv: "Mat och dryck", ja: "食べ物・飲み物", ko: "음식과 음료" },
+      eg: { en: "Pizza, snacks, coffee", es: "Pizza, snacks, café", pt: "Pizza, petiscos, café", tr: "Pizza, atıştırmalık, kahve", fr: "Pizza, snacks, café", de: "Pizza, Snacks, Kaffee", it: "Pizza, snack, caffè", pl: "Pizza, przekąski, kawa", nl: "Pizza, snacks, koffie", sv: "Pizza, snacks, kaffe", ja: "ピザ、おやつ、コーヒー", ko: "피자, 간식, 커피" },
     },
     {
       id: "ht_love",
-      name: { en: "Love and dating", es: "Amor y citas", pt: "Amor e encontros", tr: "Aşk ve randevu", fr: "Amour et sorties", de: "Liebe und Dating", it: "Amore e appuntamenti", pl: "Miłość i randki", nl: "Liefde en daten", sv: "Kärlek och dejting", ja: "恋愛・デート" },
-      eg: { en: "Romance, texts, dates", es: "Romance, mensajes, citas", pt: "Romance, mensagens, encontros", tr: "Romantizm, mesajlar, buluşmalar", fr: "Romance, messages, rendez-vous", de: "Romantik, Nachrichten, Dates", it: "Romanticismo, messaggi, uscite", pl: "Romantyzm, SMS-y, randki", nl: "Romantiek, appjes, dates", sv: "Romantik, sms, dejter", ja: "ロマンス、メッセージ、デート" },
+      name: { en: "Love and dating", es: "Amor y citas", pt: "Amor e encontros", tr: "Aşk ve randevu", fr: "Amour et sorties", de: "Liebe und Dating", it: "Amore e appuntamenti", pl: "Miłość i randki", nl: "Liefde en daten", sv: "Kärlek och dejting", ja: "恋愛・デート", ko: "사랑과 연애" },
+      eg: { en: "Romance, texts, dates", es: "Romance, mensajes, citas", pt: "Romance, mensagens, encontros", tr: "Romantizm, mesajlar, buluşmalar", fr: "Romance, messages, rendez-vous", de: "Romantik, Nachrichten, Dates", it: "Romanticismo, messaggi, uscite", pl: "Romantyzm, SMS-y, randki", nl: "Romantiek, appjes, dates", sv: "Romantik, sms, dejter", ja: "ロマンス、メッセージ、デート", ko: "로맨스, 문자, 데이트" },
     },
     {
       id: "ht_home",
-      name: { en: "Home and habits", es: "Casa y hábitos", pt: "Casa e hábitos", tr: "Ev ve alışkanlıklar", fr: "Maison et habitudes", de: "Zuhause und Gewohnheiten", it: "Casa e abitudini", pl: "Dom i nawyki", nl: "Thuis en gewoontes", sv: "Hem och vanor", ja: "家のこと・習慣" },
-      eg: { en: "Chores, mornings, routines", es: "Tareas, mañanas, rutinas", pt: "Tarefas, manhãs, rotinas", tr: "Ev işleri, sabahlar, rutinler", fr: "Ménage, matins, routines", de: "Hausarbeit, Morgen, Routinen", it: "Faccende, mattine, routine", pl: "Obowiązki, poranki, rutyna", nl: "Klusjes, ochtenden, routines", sv: "Hushållssysslor, morgnar, rutiner", ja: "家事、朝の過ごし方、ルーティン" },
+      name: { en: "Home and habits", es: "Casa y hábitos", pt: "Casa e hábitos", tr: "Ev ve alışkanlıklar", fr: "Maison et habitudes", de: "Zuhause und Gewohnheiten", it: "Casa e abitudini", pl: "Dom i nawyki", nl: "Thuis en gewoontes", sv: "Hem och vanor", ja: "家のこと・習慣", ko: "집과 습관" },
+      eg: { en: "Chores, mornings, routines", es: "Tareas, mañanas, rutinas", pt: "Tarefas, manhãs, rotinas", tr: "Ev işleri, sabahlar, rutinler", fr: "Ménage, matins, routines", de: "Hausarbeit, Morgen, Routinen", it: "Faccende, mattine, routine", pl: "Obowiązki, poranki, rutyna", nl: "Klusjes, ochtenden, routines", sv: "Hushållssysslor, morgnar, rutiner", ja: "家事、朝の過ごし方、ルーティン", ko: "집안일, 아침, 일상" },
     },
     {
       id: "ht_fun",
-      name: { en: "Fun and culture", es: "Diversión y cultura", pt: "Diversão e cultura", tr: "Eğlence ve kültür", fr: "Loisirs et culture", de: "Spaß und Kultur", it: "Svago e cultura", pl: "Rozrywka i kultura", nl: "Plezier en cultuur", sv: "Nöje och kultur", ja: "遊び・カルチャー" },
-      eg: { en: "Movies, music, holidays", es: "Cine, música, vacaciones", pt: "Filmes, música, férias", tr: "Filmler, müzik, tatil", fr: "Films, musique, vacances", de: "Filme, Musik, Urlaub", it: "Film, musica, vacanze", pl: "Filmy, muzyka, wakacje", nl: "Films, muziek, vakanties", sv: "Film, musik, högtider", ja: "映画、音楽、イベント" },
+      name: { en: "Fun and culture", es: "Diversión y cultura", pt: "Diversão e cultura", tr: "Eğlence ve kültür", fr: "Loisirs et culture", de: "Spaß und Kultur", it: "Svago e cultura", pl: "Rozrywka i kultura", nl: "Plezier en cultuur", sv: "Nöje och kultur", ja: "遊び・カルチャー", ko: "재미와 문화" },
+      eg: { en: "Movies, music, holidays", es: "Cine, música, vacaciones", pt: "Filmes, música, férias", tr: "Filmler, müzik, tatil", fr: "Films, musique, vacances", de: "Filme, Musik, Urlaub", it: "Film, musica, vacanze", pl: "Filmy, muzyka, wakacje", nl: "Films, muziek, vakanties", sv: "Film, musik, högtider", ja: "映画、音楽、イベント", ko: "영화, 음악, 휴일" },
     },
   ],
   rounds: [10, 16],

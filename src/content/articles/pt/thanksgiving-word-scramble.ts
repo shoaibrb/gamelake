@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "letters", theme: "Ação de Graças", tiles: "AAOÓRBB", slots: "AB_____" },
+          diagram: { kind: "letters", look: "fridge", theme: "Ação de Graças", tiles: "AAOÓRBB", slots: "AB_____" },
           alt: "As letras embaralhadas A A O Ó R B B em fichas cor de creme e, embaixo, a fileira da resposta começada: A B espaço espaço espaço espaço espaço.",
           caption: "No meio do caminho: com as primeiras letras no lugar, o resto da palavra fica muito mais fácil de ver.",
         },

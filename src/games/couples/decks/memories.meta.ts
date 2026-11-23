@@ -3,7 +3,7 @@ import type { DeckMeta } from "../types";
 export const memories: DeckMeta = {
   id: "memories",
   kind: "talk",
-  name: { en: "Our Story: Memory Lane", es: "Nuestra historia: recuerdos", pt: "Nossa história: memórias", tr: "Hikâyemiz: Anılar", fr: "Notre histoire : souvenirs", de: "Unsere Geschichte: Erinnerungen", it: "La nostra storia", pl: "Nasza historia", nl: "Ons verhaal: herinneringen", sv: "Vår historia: minnen", ja: "ふたりの思い出の質問" },
+  name: { en: "Our Story: Memory Lane", es: "Nuestra historia: recuerdos", pt: "Nossa história: memórias", tr: "Hikâyemiz: Anılar", fr: "Notre histoire : souvenirs", de: "Unsere Geschichte: Erinnerungen", it: "La nostra storia", pl: "Nasza historia", nl: "Ons verhaal: herinneringen", sv: "Vår historia: minnen", ja: "ふたりの思い出の質問", ko: "우리 이야기: 추억 여행" },
   slug: {
     en: "relationship-anniversary-questions",
     es: "preguntas-de-aniversario-de-pareja",
@@ -16,6 +16,7 @@ export const memories: DeckMeta = {
     nl: "vragen-jubileum-relatie",
     sv: "relationsfragor-minnen",
     ja: "omoide-shitsumon",
+    ko: "relationship-anniversary-questions",
   },
   blurb: {
     en: "Remember when? 80 cards about how you met, your best moments and what's ahead. Perfect for anniversaries.",
@@ -29,6 +30,7 @@ export const memories: DeckMeta = {
     nl: "Weet je nog? 80 kaarten over hoe jullie elkaar leerden kennen, jullie mooiste momenten en wat er nog komt. Perfect voor jullie jubileum.",
     sv: "Minns du när? 80 kort om hur ni träffades, era bästa stunder och vad som väntar. Perfekt till årsdagar.",
     ja: "あの頃を思い出そう！出会いからとっておきの瞬間、これからのことまで80枚のカード。記念日にぴったりです。",
+    ko: "기억나? 만난 이야기, 최고의 순간, 앞으로의 날들에 대한 카드 80장. 기념일에 딱 좋아요.",
   },
   quickstart: {
     en: ["Take turns reading a memory card out loud.", "Both of you tell your side of the story.", "Notice what you remembered differently."],
@@ -42,6 +44,7 @@ export const memories: DeckMeta = {
     nl: ["Lees om de beurt een herinneringskaart hardop voor.", "Vertel allebei jullie kant van het verhaal.", "Let op wat je je allebei anders herinnert."],
     sv: ["Turas om att läsa upp ett minneskort högt.", "Berätta båda er version av historien.", "Lägg märke till vad ni mindes olika."],
     ja: ["順番に思い出のカードを声に出して読みます。", "ふたりそれぞれの視点で、そのときの話をします。", "思い出し方の違いも楽しみましょう。"],
+    ko: ["번갈아 추억 카드를 소리 내어 읽으세요.", "둘 다 자기 쪽 이야기를 해요.", "서로 다르게 기억하는 걸 찾아보세요."],
   },
   intro: {
     en: "A trip down memory lane, one card at a time. Read each card aloud and tell your side of the story. Great for anniversaries and Valentine's Day.",
@@ -55,6 +58,7 @@ export const memories: DeckMeta = {
     nl: "Een reis door jullie herinneringen, kaart voor kaart. Lees elke kaart hardop voor en vertel jouw kant van het verhaal. Leuk voor jubilea en Valentijnsdag.",
     sv: "En resa genom minnenas allé, ett kort i taget. Läs varje kort högt och berätta din version av historien. Perfekt till årsdagar och alla hjärtans dag.",
     ja: "カードをめくりながら、ふたりの思い出をたどる旅へ。カードを声に出して読み、それぞれの視点で話してみましょう。記念日やバレンタインにもぴったりです。",
+    ko: "한 장씩 떠나는 추억 여행. 카드를 소리 내어 읽고 내 쪽의 이야기를 들려주세요. 기념일과 밸런타인데이에 딱 좋아요.",
   },
   hint: {
     en: "Read it out loud, then tell your side of the story.",
@@ -68,27 +72,28 @@ export const memories: DeckMeta = {
     nl: "Lees hem hardop voor en vertel dan jouw kant van het verhaal.",
     sv: "Läs högt och berätta sedan din version av historien.",
     ja: "声に出して読んで、あなたの視点で話してみましょう。",
+    ko: "소리 내어 읽고 내 쪽의 이야기를 들려주세요.",
   },
   packs: [
     {
       id: "me_begin",
-      name: { en: "How it began", es: "Cómo empezó", pt: "Como começou", tr: "Nasıl başladı", fr: "Comment tout a commencé", de: "Wie alles begann", it: "Come è iniziata", pl: "Jak to się zaczęło", nl: "Hoe het begon", sv: "Så började det", ja: "はじまりの頃" },
-      eg: { en: "Meeting, first date, first words of love", es: "El encuentro, la primera cita", pt: "Como se conheceram, 1º encontro", tr: "Tanışma, ilk buluşma, ilk “seni seviyorum”", fr: "Rencontre, premier rendez-vous", de: "Kennenlernen, erstes Date", it: "L'incontro, il primo appuntamento, le prime parole d'amore", pl: "Poznanie się, pierwsza randka, pierwsze słowa o miłości", nl: "Kennismaking, eerste date, eerste woorden van liefde", sv: "Mötet, första dejten, första kärleksorden", ja: "出会い、初デート、初めての「好き」" },
+      name: { en: "How it began", es: "Cómo empezó", pt: "Como começou", tr: "Nasıl başladı", fr: "Comment tout a commencé", de: "Wie alles begann", it: "Come è iniziata", pl: "Jak to się zaczęło", nl: "Hoe het begon", sv: "Så började det", ja: "はじまりの頃", ko: "시작은 이렇게" },
+      eg: { en: "Meeting, first date, first words of love", es: "El encuentro, la primera cita", pt: "Como se conheceram, 1º encontro", tr: "Tanışma, ilk buluşma, ilk “seni seviyorum”", fr: "Rencontre, premier rendez-vous", de: "Kennenlernen, erstes Date", it: "L'incontro, il primo appuntamento, le prime parole d'amore", pl: "Poznanie się, pierwsza randka, pierwsze słowa o miłości", nl: "Kennismaking, eerste date, eerste woorden van liefde", sv: "Mötet, första dejten, första kärleksorden", ja: "出会い、初デート、初めての「好き」", ko: "만남, 첫 데이트, 첫 사랑 고백" },
     },
     {
       id: "me_moments",
-      name: { en: "Favourite moments", es: "Momentos favoritos", pt: "Momentos favoritos", tr: "Favori anlar", fr: "Moments préférés", de: "Lieblingsmomente", it: "Momenti preferiti", pl: "Ulubione chwile", nl: "Mooiste momenten", sv: "Favoritögonblick", ja: "お気に入りの瞬間" },
-      eg: { en: "Trips, meals, funniest days", es: "Viajes, comidas, días divertidos", pt: "Viagens, comidas, dias divertidos", tr: "Geziler, yemekler, komik günler", fr: "Voyages, repas, journées drôles", de: "Reisen, Essen, lustige Tage", it: "Viaggi, cene, giornate esilaranti", pl: "Podróże, posiłki, najśmieszniejsze dni", nl: "Reizen, maaltijden, grappigste dagen", sv: "Resor, måltider, roligaste dagarna", ja: "旅行、ごはん、一番笑った日" },
+      name: { en: "Favourite moments", es: "Momentos favoritos", pt: "Momentos favoritos", tr: "Favori anlar", fr: "Moments préférés", de: "Lieblingsmomente", it: "Momenti preferiti", pl: "Ulubione chwile", nl: "Mooiste momenten", sv: "Favoritögonblick", ja: "お気に入りの瞬間", ko: "최고의 순간" },
+      eg: { en: "Trips, meals, funniest days", es: "Viajes, comidas, días divertidos", pt: "Viagens, comidas, dias divertidos", tr: "Geziler, yemekler, komik günler", fr: "Voyages, repas, journées drôles", de: "Reisen, Essen, lustige Tage", it: "Viaggi, cene, giornate esilaranti", pl: "Podróże, posiłki, najśmieszniejsze dni", nl: "Reizen, maaltijden, grappigste dagen", sv: "Resor, måltider, roligaste dagarna", ja: "旅行、ごはん、一番笑った日", ko: "여행, 식사, 제일 웃겼던 날" },
     },
     {
       id: "me_growth",
-      name: { en: "Growing together", es: "Creciendo juntos", pt: "Crescendo juntos", tr: "Birlikte büyümek", fr: "Grandir ensemble", de: "Gemeinsam wachsen", it: "Crescere insieme", pl: "Razem się rozwijamy", nl: "Samen groeien", sv: "Växa ihop", ja: "ふたりの成長" },
-      eg: { en: "What you've learned and survived", es: "Lo aprendido y superado", pt: "O que aprenderam e superaram", tr: "Öğrendikleriniz, atlattıklarınız", fr: "Leçons et épreuves partagées", de: "Gelernt und gemeistert", it: "Cosa avete imparato e superato", pl: "Czego się nauczyliście i co przetrwaliście", nl: "Wat je hebt geleerd en doorstaan", sv: "Vad ni lärt er och tagit er igenom", ja: "学んだことや乗り越えたこと" },
+      name: { en: "Growing together", es: "Creciendo juntos", pt: "Crescendo juntos", tr: "Birlikte büyümek", fr: "Grandir ensemble", de: "Gemeinsam wachsen", it: "Crescere insieme", pl: "Razem się rozwijamy", nl: "Samen groeien", sv: "Växa ihop", ja: "ふたりの成長", ko: "함께 자라기" },
+      eg: { en: "What you've learned and survived", es: "Lo aprendido y superado", pt: "O que aprenderam e superaram", tr: "Öğrendikleriniz, atlattıklarınız", fr: "Leçons et épreuves partagées", de: "Gelernt und gemeistert", it: "Cosa avete imparato e superato", pl: "Czego się nauczyliście i co przetrwaliście", nl: "Wat je hebt geleerd en doorstaan", sv: "Vad ni lärt er och tagit er igenom", ja: "学んだことや乗り越えたこと", ko: "배운 것과 이겨 낸 것" },
     },
     {
       id: "me_ahead",
-      name: { en: "Looking ahead", es: "Mirando adelante", pt: "Olhando adiante", tr: "İleriye bakış", fr: "Vers l'avenir", de: "Der Blick nach vorn", it: "Uno sguardo al futuro", pl: "Spojrzenie w przyszłość", nl: "Vooruitkijken", sv: "Blicka framåt", ja: "これから" },
-      eg: { en: "Dreams, bucket list, a letter", es: "Sueños, deseos, una carta", pt: "Sonhos, desejos, uma carta", tr: "Hayaller, hayal listesi, bir mektup", fr: "Rêves, liste d'envies, une lettre", de: "Träume, Bucket List, ein Brief", it: "Sogni, lista dei desideri, una lettera", pl: "Marzenia, lista marzeń, list", nl: "Dromen, bucketlist, een brief", sv: "Drömmar, bucket list, ett brev", ja: "夢、やりたいことリスト、手紙" },
+      name: { en: "Looking ahead", es: "Mirando adelante", pt: "Olhando adiante", tr: "İleriye bakış", fr: "Vers l'avenir", de: "Der Blick nach vorn", it: "Uno sguardo al futuro", pl: "Spojrzenie w przyszłość", nl: "Vooruitkijken", sv: "Blicka framåt", ja: "これから", ko: "앞을 보며" },
+      eg: { en: "Dreams, bucket list, a letter", es: "Sueños, deseos, una carta", pt: "Sonhos, desejos, uma carta", tr: "Hayaller, hayal listesi, bir mektup", fr: "Rêves, liste d'envies, une lettre", de: "Träume, Bucket List, ein Brief", it: "Sogni, lista dei desideri, una lettera", pl: "Marzenia, lista marzeń, list", nl: "Dromen, bucketlist, een brief", sv: "Drömmar, bucket list, ett brev", ja: "夢、やりたいことリスト、手紙", ko: "꿈, 버킷리스트, 편지" },
     },
   ],
   rounds: [10, 20],

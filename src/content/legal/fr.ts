@@ -45,12 +45,12 @@ const fr: LegalSet = {
   privacy: {
     title: "Politique de confidentialité",
     description: "Ce que GameLake enregistre sur votre appareil et nos serveurs, pourquoi, combien de temps, vos choix et vos droits, et comment le supprimer.",
-    updated: "2026-11-18",
+    updated: "2026-11-21",
     sections: [
       {
         heading: "En bref",
         body: [
-          "GameLake collecte le moins de données possible. Vous n'avez pas besoin de nous donner votre nom ni votre adresse e-mail pour jouer. Nous ne vendons pas vos données, nous n'utilisons pas de cookies publicitaires ou de suivi, et vous pouvez supprimer votre compte et vos scores à tout moment.",
+          "GameLake collecte le moins de données possible. Vous n'avez pas besoin de nous donner votre nom ni votre e-mail pour jouer. Nous ne vendons pas vos données et vous pouvez supprimer votre compte et vos scores à tout moment. Les jeux n'affichent jamais de publicité ; nos guides peuvent afficher des annonces Google, qui n'utilisent des cookies qu'avec votre consentement lorsque la loi l'exige.",
         ],
       },
       {
@@ -61,6 +61,7 @@ const fr: LegalSet = {
         heading: "Ce qui est enregistré sur votre appareil",
         body: [
           "Pour que les jeux fonctionnent, nous conservons quelques éléments dans le stockage local de votre navigateur : votre progression et vos parties sauvegardées, vos réglages comme le son, votre niveau, vos XP et les récompenses que vous utilisez, ainsi que, une fois que vous avez terminé une partie, une clé de session aléatoire qui relie cet appareil à votre joueur invité ou à votre compte.",
+          "Tant qu'un onglet est ouvert, il garde aussi un court repère des données les plus récentes reçues de notre base de données, pour que les pages que vous ouvrez ensuite affichent vos derniers scores et réglages. Il ne contient rien sur vous et disparaît quand vous fermez l'onglet.",
           "Ces données restent sur votre appareil. Vous pouvez les supprimer à tout moment en effaçant les données de ce site dans votre navigateur.",
         ],
       },
@@ -68,7 +69,7 @@ const fr: LegalSet = {
         heading: "Ce qui est enregistré sur nos serveurs",
         body: [
           "Profil de joueur : un identifiant de joueur aléatoire, votre pseudo (un pseudo aléatoire comme « Ripple902 » tant que vous ne le changez pas), votre niveau, les récompenses que vous utilisez et votre progression, afin de pouvoir les restaurer sur un autre appareil. Nous conservons aussi un pays approximatif (un code à deux lettres fourni par Cloudflare, jamais votre IP ni votre ville), que notre équipe voit à côté de votre profil.",
-          "Compte (uniquement si vous en créez un) : votre nom d'utilisateur et un mot de passe haché de manière sécurisée. Nous n'enregistrons jamais votre mot de passe lui-même, et nous ne demandons pas d'adresse e-mail.",
+          "Compte (uniquement si vous en créez un) : votre nom d'utilisateur et un mot de passe haché de manière sécurisée. Nous n'enregistrons jamais votre mot de passe lui-même, et nous ne demandons pas d'adresse e-mail. Si vous ne pouvez plus accéder à votre compte, notre équipe peut créer un lien à usage unique (valable une fois, pendant 24 heures) pour choisir un nouveau mot de passe ; nous ne le voyons jamais. Nous gardons une trace des changements faits par notre équipe sur un compte, comme un score corrigé ou une récompense offerte, jusqu'à la suppression du compte.",
           "Scores : le jeu, le mode, le score, si vous avez gagné et quand vous avez joué, pour que les classements et votre historique fonctionnent. Votre pseudo, votre niveau, votre cadre et votre titre sont affichés publiquement dans les classements.",
           "Statistiques d'utilisation anonymes : chaque jour, nous comptons combien de fois les pages sont ouvertes et combien de parties sont commencées et terminées, par langue et par type d'appareil (téléphone, tablette ou ordinateur). Ces comptages ne sont liés ni à vous, ni à votre appareil, ni à votre adresse IP. Pour distinguer les visiteurs des pages vues, chaque visite reçoit aussi un code visiteur du jour : un code à sens unique calculé à partir de votre adresse IP et de votre type de navigateur, mélangés à une clé aléatoire qui change chaque jour puis est supprimée. Nous ne conservons jamais l'adresse IP ; le code ne permet pas de vous identifier, change d'un jour à l'autre et est supprimé au bout de 35 jours.",
           "Activité des visites et des parties : pendant une visite, nous enregistrons les jeux que tu ouvres, commences, termines ou abandonnes, le temps pendant lequel tu joues activement (seulement quand la page est ouverte et que tu l'utilises), et si tu partages un jeu, invites quelqu'un ou demandes une revanche, avec ton code pays, le type d'appareil, la langue et d'où tu viens (par exemple un moteur de recherche, l'appli qui a ouvert le lien ou les balises de campagne du lien) et la page par laquelle tu es arrivé. Si tu as un compte ou un profil invité, ces données y sont liées pour que notre équipe puisse voir l'activité d'un joueur. Pour compter les visiteurs qui reviennent, nous utilisons un cookie, gl_v, qui contient un code aléatoire. Il n'est envoyé qu'à notre adresse de comptage, dure 13 mois et se renouvelle quand tu reviens. Là où la loi exige un consentement (UE/EEE, Royaume-Uni, Suisse, Turquie et Brésil), il n'est créé qu'après ton accord dans l'avis sur les cookies, et jamais si ton navigateur envoie le signal Global Privacy Control ; si tu refuses plus tard, il est supprimé à ta visite suivante. Pour écarter les robots, nous vérifions aussi si une visite vient du réseau d'un centre de données. Ces données sont supprimées au bout de 13 mois. Nous comptons aussi quand le logo ou le bouton d'un sponsor est affiché ou touché, et quand une récompense sponsorisée est gagnée ou portée, pour donner des totaux aux sponsors ; ils ne savent jamais qui tu es.",
@@ -80,8 +81,9 @@ const fr: LegalSet = {
         heading: "Chat aux tables privées",
         body: [
           "Aux tables ouvertes avec le lien d'un ami, les joueurs qui ont un compte et ont terminé 3 parties en ligne peuvent écrire ; les tables de partie rapide n'ont que des émotes toutes prêtes. Le chat est réservé aux 13 ans et plus.",
-          "Chaque message écrit est conservé avec votre identifiant de joueur, votre nom d'utilisateur, le code de la table, le jeu et l'heure, y compris les messages bloqués par notre filtre automatique (jamais montrés à personne). Nous les gardons 30 jours pour pouvoir vérifier les signalements et protéger les joueurs, puis nous les supprimons.",
+          "Chaque message écrit est conservé avec votre identifiant de joueur, votre nom d'utilisateur, le code de la table, le jeu et l'heure, y compris les messages bloqués par notre filtre automatique (jamais montrés à personne). Nous les gardons 30 jours pour pouvoir vérifier les signalements et protéger les joueurs, puis nous les supprimons. Si un joueur est signalé, averti, rendu muet ou banni, ses messages sont conservés avec ce dossier jusqu'à 1 an.",
           "Quand quelqu'un signale un joueur, le signalement garde une copie des derniers messages de la table. Les signalements, mises en sourdine et bannissements, ainsi que vos éventuels appels, sont conservés 1 an pour garder trace de leur traitement, et peuvent être transmis aux autorités si la loi l'exige. Masquer les messages de quelqu'un ne change que votre écran et n'est pas conservé.",
+          "Pour qu'un joueur banni ne puisse pas simplement créer un autre compte, nous conservons aussi une empreinte codée du réseau depuis lequel tu écris : un hachage à sens unique, avec clé, de ton adresse IP (l'adresse elle-même n'est jamais conservée). Elle est supprimée après 30 jours. Si un compte est banni, les empreintes de ses réseaux sont conservées tant que dure le bannissement, 30 jours au plus, et un nouveau compte créé après le bannissement qui écrit depuis l'un d'eux est mis en attente jusqu'à notre vérification. Les comptes créés avant le bannissement ne sont jamais concernés.",
           "Le filtre et les mises en sourdine automatiques fonctionnent sur nos serveurs ; une personne de notre équipe examine les signalements et les appels. Vous pouvez faire appel d'une mise en sourdine ou d'un bannissement une fois depuis le chat.",
         ],
       },
@@ -108,13 +110,21 @@ const fr: LegalSet = {
       {
         heading: "Cookies",
         body: [
-          "GameLake n'utilise pas de cookies pour jouer. Nous déposons un cookie de sécurité pour les administrateurs du site. Nous utilisons aussi Google Analytics (Google Ireland Limited et Google LLC), qui dépose les cookies _ga et _ga_ suivi d'un code. Ils durent jusqu'à 2 ans et nous aident à voir quelles pages et quels jeux sont utilisés, avec votre adresse IP anonymisée. Là où la loi exige votre consentement (UE/EEE, Royaume-Uni, Suisse, Turquie et Brésil), nous demandons une seule fois, avec un petit avis, et rien de Google ne se charge sans votre accord ; \"Refuser\" fonctionne aussi bien qu'\"Accepter\". Ailleurs, y compris aux États-Unis, Google Analytics fonctionne sauf si vous le refusez. Partout, vous pouvez changer d'avis à tout moment avec \"Réglages des cookies\" en bas de page (refuser supprime les cookies), et nous respectons le signal Global Privacy Control de votre navigateur. Si nous ajoutons de la publicité à l'avenir, nous vous demanderons votre consentement lorsque la loi l'exige et nous mettrons d'abord à jour cette politique. Notre propre compteur de visites utilise aussi un cookie, gl_v (un code aléatoire pour compter les visiteurs qui reviennent, 13 mois), avec les mêmes règles de consentement.",
+          "GameLake n'utilise pas de cookies pour jouer. Nous déposons un cookie de sécurité pour les administrateurs du site. Nous utilisons aussi Google Analytics (Google Ireland Limited et Google LLC), qui dépose les cookies _ga et _ga_ suivi d'un code. Ils durent jusqu'à 2 ans et nous aident à voir quelles pages et quels jeux sont utilisés, avec votre adresse IP anonymisée. Là où la loi exige votre consentement (UE/EEE, Royaume-Uni, Suisse, Turquie et Brésil), nous demandons une seule fois, avec un petit avis, et rien de Google ne se charge sans votre accord ; \"Refuser\" fonctionne aussi bien qu'\"Accepter\". Ailleurs, y compris aux États-Unis, Google Analytics fonctionne sauf si vous le refusez. Partout, vous pouvez changer d'avis à tout moment avec \"Réglages des cookies\" en bas de page (refuser supprime les cookies), et nous respectons le signal Global Privacy Control de votre navigateur. Dans l'UE/EEE, au Royaume-Uni et en Suisse, cette notice peut être le message de consentement de Google, qui vous demande aussi votre choix pour les annonces de nos guides (voir \"Publicité sur les guides\"). Notre propre compteur de visites utilise aussi un cookie, gl_v (un code aléatoire pour compter les visiteurs qui reviennent, 13 mois), avec les mêmes règles de consentement.",
+        ],
+      },
+      {
+        heading: "Publicité sur les guides",
+        body: [
+          "Nos guides de stratégie peuvent afficher des annonces de Google AdSense (Google Ireland Limited et Google LLC). Les jeux, les pages de jeu et la page d'accueil n'affichent jamais de publicité. Sur les guides, Google et ses partenaires publicitaires peuvent utiliser des cookies et technologies similaires pour afficher des annonces, limiter le nombre de fois où vous les voyez, les mesurer et prévenir la fraude, et, si vous l'acceptez, choisir des annonces selon vos centres d'intérêt. Google agit en tant que responsable de traitement distinct ; vous pouvez voir comment Google utilise les données sur [policies.google.com/technologies/partner-sites](https://policies.google.com/technologies/partner-sites).",
+          "Dans l'UE/EEE, au Royaume-Uni et en Suisse, nous demandons votre consentement avec le message de Google, qui liste les finalités et les partenaires publicitaires ; vous pouvez accepter, refuser ou choisir, et changer d'avis à tout moment via \"Réglages des cookies\" en bas de page. Si vous refusez, les guides peuvent continuer d'afficher des annonces simples qui n'utilisent pas de cookies pour établir votre profil. Aux États-Unis, vous pouvez désactiver les annonces personnalisées avec le lien de confidentialité que Google affiche sur les guides, ou à tout moment sur [myadcenter.google.com](https://myadcenter.google.com).",
         ],
       },
       {
         heading: "Qui d'autre traite les données",
         body: [
           "Le site est hébergé par Cloudflare, qui diffuse les pages et stocke la base de données. Comme tout hébergeur web, Cloudflare traite votre adresse IP pour diffuser le site et le protéger contre les attaques. Si vous acceptez les cookies de mesure d'audience, Google (Google Analytics) reçoit aussi vos pages vues et une adresse IP anonymisée, et agit comme notre sous-traitant ; les données peuvent être transférées hors de votre pays avec les garanties standard de Google. En dehors de cela, nous ne partageons vos données avec personne d'autre.",
+          "Sur les guides, Google (AdSense) et les partenaires publicitaires listés dans le message de consentement de Google reçoivent des données comme votre adresse IP et des informations sur votre appareil pour afficher et mesurer les annonces, comme expliqué dans \"Publicité sur les guides\".",
         ],
       },
       {
@@ -144,7 +154,7 @@ const fr: LegalSet = {
   terms: {
     title: "Conditions d'utilisation",
     description: "Les règles simples pour utiliser GameLake : comptes et pseudos, fair-play, notre contenu, intégration de nos jeux, jeux proposés et modifications.",
-    updated: "2026-11-18",
+    updated: "2026-11-21",
     sections: [
       {
         heading: "Utiliser GameLake",
@@ -168,7 +178,7 @@ const fr: LegalSet = {
         heading: "Chat",
         body: [
           "Restez courtois. Pas d'insultes, de haine, de propos sexuels, de menaces, de spam ni de publicité, et ne demandez ni ne partagez jamais d'informations personnelles (vrais noms, adresses, numéros, réseaux sociaux ou autres applications). N'essayez pas de contourner le filtre.",
-          "Les messages qui enfreignent ces règles sont bloqués automatiquement, et les répéter vous met en sourdine : 2 en 10 minutes, une heure ; un troisième dans la journée, 24 heures. Les signalements de 2 personnes vous mettent en sourdine jusqu'à notre vérification. Nous pouvons avertir, mettre en sourdine ou bannir quiconque du chat, ou fermer son compte ; 3 avertissements ou mises en sourdine confirmés en un an entraînent un bannissement du chat de 7 jours. Vous pouvez faire appel une fois depuis le chat.",
+          "Les messages qui enfreignent ces règles sont bloqués automatiquement, et les répéter vous met en sourdine : 2 en 10 minutes, une heure ; un troisième dans la journée, 24 heures. Les signalements de 2 personnes vous mettent en sourdine jusqu'à notre vérification. Nous pouvons avertir, mettre en sourdine ou bannir quiconque du chat, ou fermer son compte ; 3 avertissements ou mises en sourdine confirmés en un an entraînent un bannissement du chat de 7 jours. Vous pouvez faire appel une fois depuis le chat. Créer un nouveau compte pour contourner un bannissement est interdit : les nouveaux comptes qui discutent depuis le réseau d'un joueur banni sont mis en attente jusqu'à notre vérification.",
         ],
       },
       {

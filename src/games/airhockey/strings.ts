@@ -18,6 +18,8 @@ export type AirHockeyStrings = {
   p2: string;
   /** Party mode: its tab, the help line, and what each power-up is called when picked up. */
   party: string;
+  /** Under Party on the start card. */
+  partySub: string;
   helpParty: string;
   powers: { multi: string; wide: string; shield: string };
   blocked: string;
@@ -74,6 +76,7 @@ export const airHockeyStrings: Record<Locale, AirHockeyStrings> = {
     p1: "P1",
     p2: "P2",
     party: "Party",
+    partySub: "Power-ups on the table",
     helpParty: "Party: send the pearl through the glowing tokens for power-ups: a second pearl, a bigger goal for your opponent, or a shield for yours. First to 7 wins.",
     powers: { multi: "Two pearls!", wide: "Big goal!", shield: "Shield!" },
     blocked: "Blocked!",
@@ -91,7 +94,7 @@ export const airHockeyStrings: Record<Locale, AirHockeyStrings> = {
         "Watch my mallet go!",
       ],
       youScore: [
-        "Splash! Nice shot!",
+        "Swish! Nice shot!",
         "Hey, that one was quick!",
         "You got me!",
       ],
@@ -141,6 +144,7 @@ export const airHockeyStrings: Record<Locale, AirHockeyStrings> = {
     p1: "J1",
     p2: "J2",
     party: "Fiesta",
+    partySub: "Poderes en la mesa",
     helpParty: "Fiesta: haz pasar la perla por las fichas brillantes para ganar poderes: una segunda perla, una portería más grande para tu rival o un escudo para la tuya. Gana quien llegue a 7.",
     powers: { multi: "¡Dos perlas!", wide: "¡Portería grande!", shield: "¡Escudo!" },
     blocked: "¡Bloqueado!",
@@ -158,7 +162,7 @@ export const airHockeyStrings: Record<Locale, AirHockeyStrings> = {
         "¡Mira cómo se mueve mi mazo!",
       ],
       youScore: [
-        "¡Splash! ¡Buen tiro!",
+        "¡Zas! ¡Buen tiro!",
         "¡Oye, qué rápido!",
         "¡Me pillaste!",
       ],
@@ -212,6 +216,7 @@ export const airHockeyStrings: Record<Locale, AirHockeyStrings> = {
     p1: "J1",
     p2: "J2",
     party: "Festa",
+    partySub: "Poderes na mesa",
     helpParty: "Festa: passe a pérola pelas fichas brilhantes para ganhar poderes: uma segunda pérola, um gol maior para o adversário ou um escudo no seu. Quem fizer 7 primeiro vence.",
     powers: { multi: "Duas pérolas!", wide: "Gol gigante!", shield: "Escudo!" },
     blocked: "Bloqueado!",
@@ -229,7 +234,7 @@ export const airHockeyStrings: Record<Locale, AirHockeyStrings> = {
         "Olha meu rebatedor voando!",
       ],
       youScore: [
-        "Splash! Belo chute!",
+        "Tchum! Belo chute!",
         "Ei, essa foi rápida!",
         "Você me pegou!",
       ],
@@ -279,6 +284,7 @@ export const airHockeyStrings: Record<Locale, AirHockeyStrings> = {
     p1: "O1",
     p2: "O2",
     party: "Parti",
+    partySub: "Masada güçlendiriciler",
     helpParty: "Parti: güç kazanmak için inciyi parlayan jetonlardan geçir: ikinci bir inci, rakibin için daha büyük bir kale ya da kendi kalen için bir kalkan. 7'ye ilk ulaşan kazanır.",
     powers: { multi: "İki inci!", wide: "Dev kale!", shield: "Kalkan!" },
     blocked: "Engellendi!",
@@ -348,6 +354,7 @@ export const airHockeyStrings: Record<Locale, AirHockeyStrings> = {
     p1: "J1",
     p2: "J2",
     party: "Fête",
+    partySub: "Des bonus sur la table",
     helpParty: "Fête : faites passer la perle sur les jetons lumineux pour gagner des bonus : une deuxième perle, un but plus grand pour l'adversaire ou un bouclier devant le vôtre. Le premier à 7 gagne.",
     powers: { multi: "Deux perles !", wide: "But géant !", shield: "Bouclier !" },
     blocked: "Bloqué !",
@@ -365,7 +372,7 @@ export const airHockeyStrings: Record<Locale, AirHockeyStrings> = {
         "Regardez filer mon maillet !",
       ],
       youScore: [
-        "Plouf ! Joli tir !",
+        "Paf ! Joli tir !",
         "Eh, celui-là était rapide !",
         "Vous m'avez eu !",
       ],
@@ -419,6 +426,7 @@ export const airHockeyStrings: Record<Locale, AirHockeyStrings> = {
     p1: "S1",
     p2: "S2",
     party: "Party",
+    partySub: "Extras auf dem Tisch",
     helpParty: "Party: Schieß die Perle über die leuchtenden Marken, um Extras zu bekommen: eine zweite Perle, ein größeres Tor für den Gegner oder einen Schild vor deinem. Wer zuerst 7 hat, gewinnt.",
     powers: { multi: "Zwei Perlen!", wide: "Riesentor!", shield: "Schild!" },
     blocked: "Geblockt!",
@@ -436,7 +444,7 @@ export const airHockeyStrings: Record<Locale, AirHockeyStrings> = {
         "Schau, wie mein Schläger flitzt!",
       ],
       youScore: [
-        "Platsch! Schöner Schuss!",
+        "Zack! Schöner Schuss!",
         "Hey, der war schnell!",
         "Erwischt!",
       ],
@@ -490,6 +498,7 @@ export const airHockeyStrings: Record<Locale, AirHockeyStrings> = {
     p1: "G1",
     p2: "G2",
     party: "Festa",
+    partySub: "Bonus sul tavolo",
     helpParty: "Festa: fai passare la perla sui gettoni luminosi per ottenere i bonus: una seconda perla, una porta più grande per l'avversario o uno scudo per la tua. Vince chi arriva per primo a 7.",
     powers: { multi: "Due perle!", wide: "Porta gigante!", shield: "Scudo!" },
     blocked: "Bloccato!",
@@ -507,7 +516,7 @@ export const airHockeyStrings: Record<Locale, AirHockeyStrings> = {
         "Guarda come vola il mio spingidisco!",
       ],
       youScore: [
-        "Splash! Bel tiro!",
+        "Bam! Bel tiro!",
         "Ehi, questo era veloce!",
         "Mi hai battuto!",
       ],
@@ -557,6 +566,7 @@ export const airHockeyStrings: Record<Locale, AirHockeyStrings> = {
     p1: "G1",
     p2: "G2",
     party: "Impreza",
+    partySub: "Bonusy na stole",
     helpParty: "Impreza: przeprowadź perłę przez świecące żetony, by zdobyć bonusy: drugą perłę, większą bramkę dla rywala albo tarczę dla swojej. Pierwszy do 7 wygrywa.",
     powers: { multi: "Dwie perły!", wide: "Wielka bramka!", shield: "Tarcza!" },
     blocked: "Zablokowane!",
@@ -574,7 +584,7 @@ export const airHockeyStrings: Record<Locale, AirHockeyStrings> = {
         "Patrz, jak mknie mój odbijak!",
       ],
       youScore: [
-        "Plusk! Piękny strzał!",
+        "Bum! Piękny strzał!",
         "Ej, ten był szybki!",
         "Masz mnie!",
       ],
@@ -624,6 +634,7 @@ export const airHockeyStrings: Record<Locale, AirHockeyStrings> = {
     p1: "P1",
     p2: "P2",
     party: "Party",
+    partySub: "Power-ups op tafel",
     helpParty: "Party: schiet de parel door de gloeiende tokens voor power-ups: een tweede parel, een groter doel voor je tegenstander of een schild voor jouw doel. Wie als eerste 7 punten haalt, wint.",
     powers: { multi: "Twee parels!", wide: "Groot doel!", shield: "Schild!" },
     blocked: "Geblokkeerd!",
@@ -641,7 +652,7 @@ export const airHockeyStrings: Record<Locale, AirHockeyStrings> = {
         "Kijk maar hoe mijn paddle gaat!",
       ],
       youScore: [
-        "Plons! Mooi schot!",
+        "Knal! Mooi schot!",
         "Hé, die ging snel!",
         "Je hebt me te pakken!",
       ],
@@ -691,6 +702,7 @@ export const airHockeyStrings: Record<Locale, AirHockeyStrings> = {
     p1: "S1",
     p2: "S2",
     party: "Party",
+    partySub: "Power-ups på bordet",
     helpParty: "Party: skicka pärlan genom de lysande symbolerna för att få power-ups: en andra pärla, ett större mål för motståndaren eller en sköld för ditt eget. Först till 7 vinner.",
     powers: { multi: "Två pärlor!", wide: "Stort mål!", shield: "Sköld!" },
     blocked: "Blockerat!",
@@ -708,7 +720,7 @@ export const airHockeyStrings: Record<Locale, AirHockeyStrings> = {
         "Kolla in min klubba!",
       ],
       youScore: [
-        "Plask! Fint skott!",
+        "Pang! Fint skott!",
         "Oj, den var snabb!",
         "Du fick mig!",
       ],
@@ -758,6 +770,7 @@ export const airHockeyStrings: Record<Locale, AirHockeyStrings> = {
     p1: "P1",
     p2: "P2",
     party: "パーティー",
+    partySub: "テーブルにパワーアップ",
     helpParty: "パーティー：光るトークンにパールを通すとパワーアップ！パールが2個に増えたり、相手のゴールが大きくなったり、自分のゴールにシールドがついたりします。先に7点取った人の勝ちです。",
     powers: { multi: "パール2個！", wide: "ゴール拡大！", shield: "シールド！" },
     blocked: "ブロック！",
@@ -775,7 +788,7 @@ export const airHockeyStrings: Record<Locale, AirHockeyStrings> = {
         "ぼくのマレットさばきを見てて！",
       ],
       youScore: [
-        "ざばーん！ナイスショット！",
+        "スパーン！ナイスショット！",
         "わっ、今のは速かった！",
         "やられた！",
       ],
@@ -803,6 +816,74 @@ export const airHockeyStrings: Record<Locale, AirHockeyStrings> = {
         "パールにちょんと触れるだけじゃなく、振り抜こう。マレットの速さがそのままパールの速さになるよ。",
       practice:
         "コーチ付きの対戦だよ。練習なので、記録には残らないよ。",
+    },
+  },
+  ko: {
+    help: "마우스를 움직여 말렛을 미세요. 퍽을 홉스의 골대에 넣으세요. 7점 먼저면 승리.",
+    helpTouch:
+      "내 쪽 테이블에서 말렛을 끌어 움직이세요. 퍽을 홉스의 골대에 넣으세요. 7점 먼저면 승리.",
+    help2p:
+      "1P: 마우스 또는 W A S D. 2P: 방향키. 7점 먼저면 승리.",
+    help2pTouch:
+      "각자 자기 쪽에서 말렛을 끌어 움직여요. 7점 먼저면 승리.",
+    start: "클릭해서 시작",
+    startTouch: "눌러서 시작",
+    start2p: "눌러서 대결 시작",
+    paused: "일시 정지: 눌러서 계속",
+    pause: "일시 정지",
+    resume: "계속",
+    goal: "골!",
+    you: "나",
+    hop: "홉스",
+    p1: "1P",
+    p2: "2P",
+    party: "파티",
+    partySub: "테이블 위 파워업",
+    helpParty: "파티: 빛나는 토큰으로 퍽을 보내 파워업을 받으세요. 퍽 두 개, 상대 골대 크게, 내 골대 방패. 7점 먼저면 승리.",
+    powers: { multi: "퍽 두 개!", wide: "골대 확대!", shield: "방패!" },
+    blocked: "막았다!",
+    replay: "리플레이",
+    skip: "눌러서 건너뛰기",
+    firstTo: (n) => `${n}점 먼저`,
+    score: "점수",
+    bestShot: "가장 강한 샷",
+    keys: "마우스 · W A S D · P",
+    keys2p: "1P: 마우스 / W A S D · 2P: 방향키",
+    quips: {
+      start: [
+        "준비됐어? 퍽은 네 쪽이야!",
+        "에어하키 한판 하자!",
+        "내 말렛 실력 좀 봐!",
+      ],
+      youScore: [
+        "쾅! 멋진 샷!",
+        "와, 진짜 빨랐어!",
+        "당했다!",
+      ],
+      hopScores: ["홉스 골!", "헤헤, 바로 옆으로 지나갔지!", "하나 넣었다!"],
+      bigShot: ["와, 엄청난 스매시!", "퍽이 날아간다!"],
+      save: ["막았다!", "이번엔 안 돼!"],
+      matchPoint: "네 매치 포인트야!",
+      hopMatchPoint: "내 매치 포인트야!",
+      p1Scores: ["1P 득점!", "1P 점수!"],
+      p2Scores: ["2P 득점!", "2P 점수!"],
+    },
+    teach: {
+      hello:
+        "어디에 서고 어디로 쏠지 알려 줄게. 가르치는 동안 퍽이 조금 느려져.",
+      defend:
+        "퍽과 내 골대 사이 선 위에 서. 그러면 직선 슛이 말렛에 맞아.",
+      block:
+        "너한테 온다! 골대 앞 빛나는 곳으로 미끄러져서 막아.",
+      straight:
+        "내 말렛 옆에 틈이 있어. 점선을 따라 퍽을 곧장 쳐.",
+      bank: "내가 가운데를 막고 있으니 쿠션을 써. 점선을 따라 벽에 튕겨.",
+      around:
+        "퍽이 네 뒤에 있어. 돌아서 가야 네 골대에 넣지 않아.",
+      reach:
+        "퍽을 살짝 대지 말고 끝까지 휘둘러. 말렛 속도가 퍽 속도가 돼.",
+      practice:
+        "코치 받는 경기라 연습이야. 기록에는 들어가지 않아.",
     },
   },
 };

@@ -1,5 +1,7 @@
 "use client";
 
+import { gameName } from "@/lib/gameNames";
+import { a11yStrings } from "@/games/shared/a11yStrings";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import { GameShell } from "../shared/GameShell";
@@ -61,11 +63,11 @@ const dec = (s: string): string[] | null => {
 };
 
 /** The closed teller seen from above: four pinched pockets, pulled apart across (open 1) or down (open 2). */
-function Closed({ open, labels, onColor, nums, onNum, hot }: { open: 0 | 1 | 2; labels?: string[]; onColor?: (k: number) => void; nums?: number[]; onNum?: (n: number) => void; hot: number }) {
+function Closed({ name, open, labels, onColor, nums, onNum, hot }: { name: string; open: 0 | 1 | 2; labels?: string[]; onColor?: (k: number) => void; nums?: number[]; onNum?: (n: number) => void; hot: number }) {
   const g = open === 0 ? 0 : 34;
   const P = 82;
   return (
-    <svg className={f.teller} viewBox="-200 -200 400 400" role="img" aria-label="Paper fortune teller">
+    <svg className={f.teller} viewBox="-200 -200 400 400" role="img" aria-label={name}>
       <ellipse cx="0" cy="186" rx="150" ry="12" fill="rgba(80,40,30,.22)" />
       {open !== 0 && (
         <g className={f.gap}>
@@ -119,7 +121,7 @@ function Closed({ open, labels, onColor, nums, onNum, hot }: { open: 0 | 1 | 2; 
 }
 
 /** The teller opened flat: eight numbered triangles round the middle, the picked one lifted to show its fortune. */
-function Flat({ picked }: { picked: number }) {
+function Flat({ name, picked }: { name: string; picked: number }) {
   const h = 150;
   const pts = [
     [-h, -h],
@@ -132,7 +134,7 @@ function Flat({ picked }: { picked: number }) {
     [-h, 0],
   ];
   return (
-    <svg className={f.teller} viewBox="-200 -200 400 400" role="img" aria-label="Paper fortune teller, opened">
+    <svg className={f.teller} viewBox="-200 -200 400 400" role="img" aria-label={name}>
       <ellipse cx="0" cy="186" rx="150" ry="12" fill="rgba(80,40,30,.22)" />
       {POCKET.map(([sx, sy], k) => (
         <path key={k} d={`M${sx * h} ${sy * h - sy * 60}L${sx * h + sx * 48} ${sy * h + sy * 48}L${sx * h - sx * 60} ${sy * h}Z`} fill={COLS[k].fill} stroke={COLS[k].edge} strokeWidth="2" />
@@ -365,9 +367,10 @@ export function Fortune({ locale }: { locale: Locale }) {
       <div className={f.play}>
         <div className={f.board}>
           {phase === "reveal" ? (
-            <Flat picked={picked} />
+            <Flat name={`${gameName("fortune", locale)}, ${a11yStrings[locale].opened}`} picked={picked} />
           ) : (
             <Closed
+              name={gameName("fortune", locale)}
               open={open}
               hot={hot}
               labels={phase === "color" || phase === "spell" ? x.colors : undefined}
@@ -461,6 +464,7 @@ export function Fortune({ locale }: { locale: Locale }) {
       noCoach
       look={vel.look}
       lookStyle={vel.style}
+      velvet={{}}
     >
       <div className={f.root} data-mode={mode}>
         {stage}

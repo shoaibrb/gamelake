@@ -15,7 +15,14 @@ import { RectAreaLightUniformsLib } from "three/examples/jsm/lights/RectAreaLigh
 import ClipperLib from "clipper-lib";
 import { R, HALF_L, HALF_W, TABLE, FOOT_X, LONG_JAW, SHORT_JAW, SIDE_JAW, type Ball } from "./engine";
 
+import { texPath } from "../shared/phoneTex";
+import { PHONE_TEX } from "./phoneTex";
+import { saveTier, type Tier } from "../shared/gpuTier";
+import { POOL_TIER_KEY } from "./tier";
+
 const A = "/pool/";
+/** A texture's address: the half-size copy on phones (shared/phoneTex.ts). */
+const tx = (file: string) => texPath(A, file, PHONE_TEX);
 const RAIL_H = 0.044; // rail top above the cloth
 const NOSE_H = 0.036; // cushion nose height
 const CUSH_D = 0.05; // cushion depth from nose to rail
@@ -58,10 +65,10 @@ function tex(url: string, srgb: boolean, repeat = 1): THREE.Texture {
 
 function pbr(name: string, repeat: number, opts: Partial<THREE.MeshPhysicalMaterialParameters> = {}, base = true) {
   return new THREE.MeshPhysicalMaterial({
-    map: base ? tex(`${A}${name}_base.webp`, true, repeat) : null,
-    normalMap: tex(`${A}${name}_normal.webp`, false, repeat),
+    map: base ? tex(tx(`${name}_base.webp`), true, repeat) : null,
+    normalMap: tex(tx(`${name}_normal.webp`), false, repeat),
     // the cue's linen wrap has no roughness scan: its flat roughness is set by the caller
-    roughnessMap: name === "wrap" ? null : tex(`${A}${name}_rough.webp`, false, repeat),
+    roughnessMap: name === "wrap" ? null : tex(tx(`${name}_rough.webp`), false, repeat),
     ...opts,
   });
 }
@@ -275,39 +282,68 @@ export class PoolScene {
   private ray = new THREE.Raycaster();
   private clothPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -R);
   private disposed = false;
+  private unhook = () => {};
   phone: boolean;
+  /**
+   * Graphics level, picked before the table is built: 2 = everything; 1 = sharper shadows
+   * and ≤ 1.5× pixels; 0 = budget phones (a Redmi Note 11's Adreno 610 drew 2 frames a second): also no panel light,
+   * no room fill lights, no coat/sheen/iridescence/transmission on any material and no furniture models.
+   */
+  tier: Tier;
+  /** The level the scene was BUILT at (materials and lights never change mid-game, only the resolution). */
+  private readonly lite: boolean;
+  private ratio: number;
   private orbit = 0;
 
-  constructor(canvas: HTMLCanvasElement, opts: { phone: boolean; cloth?: ClothColor }) {
+  constructor(canvas: HTMLCanvasElement, opts: { phone: boolean; cloth?: ClothColor; tier?: Tier }) {
     this.phone = opts.phone;
+    this.tier = opts.tier ?? 2;
+    this.lite = this.tier === 0;
     const r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
-    r.setPixelRatio(Math.min(window.devicePixelRatio, opts.phone ? 2 : 2));
+    this.ratio = Math.min(window.devicePixelRatio, this.tier === 2 ? 2 : 1.5);
+    r.setPixelRatio(this.ratio);
     r.outputColorSpace = THREE.SRGBColorSpace;
     r.toneMapping = THREE.ACESFilmicToneMapping;
     r.toneMappingExposure = 0.95;
     r.shadowMap.enabled = true;
     r.localClippingEnabled = true;
-    r.shadowMap.type = THREE.PCFSoftShadowMap;
+    r.shadowMap.type = this.tier === 2 ? THREE.PCFSoftShadowMap : THREE.PCFShadowMap;
     this.renderer = r;
     this.camera = new THREE.PerspectiveCamera(40, 1, 0.02, 60);
     this.scene.background = this.bg;
     this.scene.fog = this.fog;
 
-    new RGBELoader().load(`${A}hall.hdr`, (t) => {
-      if (this.disposed) return;
-      t.mapping = THREE.EquirectangularReflectionMapping;
-      const pm = new THREE.PMREMGenerator(r);
-      this.scene.environment = pm.fromEquirectangular(t).texture;
-      this.scene.environmentIntensity = 0.45;
-      t.dispose();
-      pm.dispose();
-    });
-
     this.lights();
     this.modelTable(opts.cloth ?? "green");
     this.lamp();
-    this.room();
     this.scene.add(this.roomGroup);
+
+    // the room around the table (walls, rugs, furniture: ~5 MB) and the reflections file (1.6 MB) wait until the table's own files
+    // are in, so a phone on mobile data gets a playable table first (21 Nov 2026: every phone visitor in a month left early)
+    let extras = false;
+    const mgr = THREE.DefaultLoadingManager;
+    const prev = mgr.onLoad;
+    const loadExtras = () => {
+      if (extras || this.disposed) return;
+      extras = true;
+      if (mgr.onLoad === loadExtras) mgr.onLoad = prev;
+      this.room();
+      new RGBELoader().load(tx(`hall.hdr`), (t) => {
+        if (this.disposed) return;
+        t.mapping = THREE.EquirectangularReflectionMapping;
+        const pm = new THREE.PMREMGenerator(r);
+        this.scene.environment = pm.fromEquirectangular(t).texture;
+        this.scene.environmentIntensity = 0.45;
+        t.dispose();
+        pm.dispose();
+      });
+    };
+    mgr.onLoad = loadExtras;
+    this.unhook = () => {
+      if (mgr.onLoad === loadExtras) mgr.onLoad = prev;
+    };
+    // cached files may never raise onLoad again: start anyway after a while
+    setTimeout(loadExtras, 6000);
     this.makeCue();
     this.scene.add(this.cue, this.aimGroup);
     const ring = new THREE.RingGeometry(R * 0.92, R, 48);
@@ -319,13 +355,23 @@ export class PoolScene {
 
   private lights() {
     const s = this.scene;
-    RectAreaLightUniformsLib.init();
-    s.add(new THREE.HemisphereLight(0xffe7c4, 0x1a120c, 0.22));
-    // the lamp: one long soft panel of light over the whole bed, so the cloth is lit evenly with no bands
-    const panel = new THREE.RectAreaLight(0xfff0d8, 6, 2.1, 0.55);
-    panel.position.set(0, 0.98, 0);
-    panel.lookAt(0, 0, 0);
-    s.add(panel);
+    const lite = this.lite;
+    s.add(new THREE.HemisphereLight(0xffe7c4, 0x1a120c, lite ? 0.3 : 0.22));
+    if (lite) {
+      // the panel's light from straight above, without the area light's per-pixel cost
+      // off vertical, on the other side from the shadow light: straight overhead its glare off the lacquer washes the rails out
+      const top = new THREE.DirectionalLight(0xfff0d8, 1.7);
+      top.position.set(-1.1, 1.6, -0.8);
+      top.target.position.set(0, 0, 0);
+      s.add(top, top.target);
+    } else {
+      RectAreaLightUniformsLib.init();
+      // the lamp: one long soft panel of light over the whole bed, so the cloth is lit evenly with no bands
+      const panel = new THREE.RectAreaLight(0xfff0d8, 6, 2.1, 0.55);
+      panel.position.set(0, 0.98, 0);
+      panel.lookAt(0, 0, 0);
+      s.add(panel);
+    }
     // shadows straight down from the lamp, framed to the table
     const sun = new THREE.DirectionalLight(0xfff3e0, 0.9);
     sun.position.set(0.55, 2, 0.4); // a little off vertical: overhead, its glare on the lacquer would wash the rails out in the top view
@@ -343,6 +389,7 @@ export class PoolScene {
     sh.normalBias = 0.002;
     sh.radius = 3;
     s.add(sun, sun.target);
+    if (lite) return;
     // the room: warm, low fills so the walls and furniture read but stay dim
     const fill = new THREE.PointLight(0xffc98a, 2.2, 9, 1.4);
     fill.position.set(-2.4, 2.2, 1.8);
@@ -414,7 +461,7 @@ export class PoolScene {
         if (turned) x.rotation = Math.PI / 2;
         return x;
       };
-      v = { map: t(`${A}${name}_base.webp`, true), normalMap: t(`${A}${name}_normal.webp`, false), roughnessMap: t(`${A}${name}_rough.webp`, false) };
+      v = { map: t(tx(`${name}_base.webp`), true), normalMap: t(tx(`${name}_normal.webp`), false), roughnessMap: t(tx(`${name}_rough.webp`), false) };
       this.veneers.set(key, v);
     }
     return v;
@@ -429,7 +476,7 @@ export class PoolScene {
   private skinMap(k: TableSkin): THREE.Texture {
     let t = this.skinMaps.get(k);
     if (!t) {
-      t = new THREE.TextureLoader().load(`${A}table_${k}.webp`);
+      t = new THREE.TextureLoader().load(tx(`table_${k}.webp`));
       t.flipY = false;
       t.colorSpace = THREE.SRGBColorSpace;
       t.anisotropy = 8;
@@ -456,9 +503,9 @@ export class PoolScene {
       map: clothMap,
       roughness: 1,
       // Poly Haven velour: a fine nap under the cloth's own colour (UVs are metres: one tile every 25 cm)
-      normalMap: tex(`${A}felt_normal.webp`, false, 4),
+      normalMap: tex(tx(`felt_normal.webp`), false, 4),
       normalScale: new THREE.Vector2(0.55, 0.55),
-      roughnessMap: tex(`${A}felt_rough.webp`, false, 4),
+      roughnessMap: tex(tx(`felt_rough.webp`), false, 4),
       sheen: 0.35,
       sheenRoughness: 0.8,
       sheenColor: new THREE.Color(CLOTH[cloth]).lerp(new THREE.Color(0xffffff), 0.15),
@@ -468,7 +515,7 @@ export class PoolScene {
       color: new THREE.Color(CLOTH[cloth]).multiplyScalar(0.85),
       roughness: 1,
       // the same velour as the bed: its nap as a light/dark pattern under the cloth colour
-      map: tex(`${A}felt_base.webp`, true, 4),
+      map: tex(tx(`felt_base.webp`), true, 4),
       normalMap: this.clothMat.normalMap,
       roughnessMap: this.clothMat.roughnessMap,
       normalScale: new THREE.Vector2(0.55, 0.55),
@@ -481,7 +528,7 @@ export class PoolScene {
     spot.position.set(FOOT_X, 0.0005, 0);
     s.add(spot);
     const flatTex = (name: string) => {
-      const t = new THREE.TextureLoader().load(`${A}${name}`);
+      const t = new THREE.TextureLoader().load(tx(name));
       t.flipY = false;
       t.anisotropy = 8;
       return t;
@@ -749,7 +796,7 @@ export class PoolScene {
     const clothMat = new THREE.MeshPhysicalMaterial({
       map: clothMap,
       roughness: 1,
-      normalMap: tex(`${A}cloth_normal.webp`, false, 22),
+      normalMap: tex(tx(`cloth_normal.webp`), false, 22),
       normalScale: new THREE.Vector2(0.3, 0.3),
       sheen: 0.35,
       sheenRoughness: 0.8,
@@ -1085,6 +1132,7 @@ export class PoolScene {
     const ld = new GLTFLoader();
     ld.setMeshoptDecoder(MeshoptDecoder);
     const place = (name: string, x: number, z: number, ry: number, sc = 1, y = FLOOR) => {
+      if (this.lite) return; // budget phones: the room stays, its furniture doesn't
       ld.load(`${A}m_${name}.glb`, (gl) => {
         if (this.disposed) return;
         const o = gl.scene;
@@ -1453,10 +1501,8 @@ export class PoolScene {
     this.mode = mode;
     // straight down a long lens keeps the pockets and rails square (a wide one shows the pocket throats off to the side)
     const fov = mode === "top" || !focus ? 22 : 40;
-    if (this.camera.fov !== fov) {
-      this.camera.fov = fov;
-      this.camera.updateProjectionMatrix();
-    }
+    // the lens eases to its new angle in render() with the camera's move (it used to snap, so a view change jumped)
+    this.fovWant = fov;
     const want = this.camWant;
     const w = this.renderer.domElement.clientWidth || 1;
     const h = this.renderer.domElement.clientHeight || 1;
@@ -1464,7 +1510,7 @@ export class PoolScene {
     if (mode === "top" || !focus) {
       // the whole table, long side along the screen's long side
       this.portrait = aspect < 1;
-      const vfov = (this.camera.fov * Math.PI) / 180;
+      const vfov = (fov * Math.PI) / 180;
       const tableL = (HALF_L + this.frameW + 0.035) * 2;
       const tableW = (HALF_W + this.frameW + 0.035) * 2;
       const spanV = this.portrait ? tableL : tableW;
@@ -1536,9 +1582,63 @@ export class PoolScene {
     this.offset();
   }
 
+  private fovWant = 40;
+  private frames = 0;
+  private slowSum = 0;
+  private slowN = 0;
+  private born = performance.now();
+  /** Budget phones: no coat, sheen, iridescence or transmission on any material (each one is a second lighting pass, and
+   * transmission draws the whole scene again every frame). Run every half second, so late-loading parts are caught too. */
+  private thin() {
+    this.scene.traverse((o) => {
+      const m = (o as THREE.Mesh).material;
+      if (!m) return;
+      for (const mt of Array.isArray(m) ? m : [m]) {
+        const p = mt as THREE.MeshPhysicalMaterial;
+        if (!p.isMeshPhysicalMaterial || (!p.clearcoat && !p.sheen && !p.iridescence && !p.transmission)) continue;
+        p.clearcoat = 0;
+        p.sheen = 0;
+        p.iridescence = 0;
+        p.transmission = 0;
+        p.needsUpdate = true;
+      }
+    });
+  }
+  /**
+   * Too slow during play: only the resolution drops here (never materials or lights mid-game: every shader would
+   * recompile at once), and a lower level is saved for the next visit.
+   */
+  private watch(dt: number) {
+    this.frames++;
+    // not while the files are still coming in (texture uploads stall a few frames on any phone), nor paused or hidden
+    if (dt <= 0 || dt > 0.25 || performance.now() - this.born < 10000) return;
+    this.slowSum += dt;
+    if (++this.slowN < 120) return;
+    const mean = this.slowSum / this.slowN;
+    this.slowSum = 0;
+    this.slowN = 0;
+    if (mean < 0.045) return; // 22+ frames a second is playable
+    if (this.tier > 0) {
+      this.tier = (this.tier - 1) as Tier;
+      saveTier(POOL_TIER_KEY, this.tier);
+    }
+    if (this.ratio > 1) {
+      this.ratio = Math.max(1, this.ratio - 0.25);
+      this.renderer.setPixelRatio(this.ratio);
+      this.lastSize = "";
+      this.resize();
+    }
+  }
+
   render(dt: number, snap = false) {
+    if (this.lite && this.frames % 30 === 0) this.thin();
+    this.watch(dt);
     const k = snap ? 1 : 1 - Math.exp(-dt * 6);
     this.camPos.lerp(this.camWant.pos, k);
+    if (Math.abs(this.camera.fov - this.fovWant) > 0.01) {
+      this.camera.fov += (this.fovWant - this.camera.fov) * k;
+      this.camera.updateProjectionMatrix();
+    }
     this.camLook.lerp(this.camWant.look, k);
     this.camera.position.copy(this.camPos);
     this.camera.lookAt(this.camLook);
@@ -1558,6 +1658,7 @@ export class PoolScene {
 
   dispose() {
     this.disposed = true;
+    this.unhook();
     releaseGL(this.renderer);
     this.scene.traverse((o) => {
       const m = o as THREE.Mesh;

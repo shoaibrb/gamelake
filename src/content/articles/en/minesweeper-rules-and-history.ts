@@ -61,7 +61,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "GameLake's levels are sized for phone screens: **Easy** is 9×9 with 10 pufferfish (the lake's version of mines), **Medium** is 14×10 with 21, and **Hard** is 18×12 with 36. There's also a Daily lake that's the same board for every player.",
+          text: "GameLake's levels are sized for phone screens: **Easy** is 9×9 with 10 mines, **Medium** is 14×10 with 21, and **Hard** is 18×12 with 36. There's also a Daily field that's the same board for every player.",
         },
       ],
     },

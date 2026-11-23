@@ -181,7 +181,7 @@ const article: TranslatedArticle = {
           items: [
             "**Kolay** çoğunlukla küçük parçalar verir, hepsi sığan tepsiler vermeye çalışır ve bir hamleyi geri almana izin verir. Hedef: 1.000 puan.",
             "**Orta** daha büyük parçalar verir ve her yeni tepside en az bir parçanın sığmasını sağlar. Hedef: 1.500 puan.",
-            "**Zor** daha çok garip şekil verir ve sığıp sığmadıklarını kontrol etmez. Hedef: 1.200 puan.",
+            "**Zor** daha çok garip şekil verir ama her tepside en az bir parçanın sığmasını yine de sağlar. Hedef: 1.200 puan.",
             "**Günlük** herkese aynı parçaları aynı sırayla verir, böylece puanlar adilce karşılaştırılır. Hedef: 1.200 puan.",
           ],
         },

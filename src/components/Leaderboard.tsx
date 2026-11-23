@@ -1,8 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import Link from "next/link";
-import { meStrings } from "@/lib/meStrings";
+import { IntentLink as Link } from "@/components/IntentLink";
 import {
   ACCOUNT_EVENT,
   SCORE_EVENT,
@@ -11,11 +10,11 @@ import {
   vsGames,
   type Board,
 } from "@/lib/account";
-import { accountStrings } from "@/lib/accountStrings";
+import type { BoardWords } from "@/lib/boardWords";
 import { FramedAvatar, frameOf, nameClass, nameColour } from "./Flair";
 import { parseFlair } from "@/lib/rewards";
 import { localePath, type Locale } from "@/lib/i18n";
-import { todayKey } from "@/games/minesweeper/engine";
+import { todayKey } from "@/games/shared/dailies";
 import { isTableGame } from "@/games/shared/tableProtocol";
 import { DAILY_BITS } from "@/games/shared/dailies";
 import { BOARD_TABS, NO_ONLINE_BOARD, type BoardTab } from "@/lib/boardModes";
@@ -29,15 +28,17 @@ export function Leaderboard({
   game,
   fixedMode,
   bare,
+  t,
 }: {
   locale: Locale;
+  /** Its words in this language (boardWords in lib/boardWords.ts). */
+  t: BoardWords;
   game: string;
   /** Only this board (the Leaderboard page's Daily tab): no mode or period buttons. */
   fixedMode?: string;
   /** No heading (the Leaderboard page has its own). */
   bare?: boolean;
 }) {
-  const t = accountStrings[locale];
   const vs = (vsGames as readonly string[]).includes(game);
   // games with online tables get an "Online" board: wins against other people, recorded by the table server
   // only the boards this game really has (lib/boardModes.ts): a game's own tabs, or Easy/Medium/Hard plus its Daily
@@ -77,6 +78,8 @@ export function Leaderboard({
   const shown = (n: number) =>
     board?.kind === "time" ? (
       `${Math.floor(n / 60)}:${String(n % 60).padStart(2, "0")}`
+    ) : board?.kind === "ms" ? (
+      `${n.toLocaleString(locale)} ms`
     ) : board?.kind === "stars" ? (
       `${n.toLocaleString(locale)} ★`
     ) : (
@@ -156,7 +159,7 @@ export function Leaderboard({
             </>
           ) : guest ? (
             <Link href={localePath(locale, "me/")} rel="nofollow">
-              {meStrings[locale].guestCardBody}
+              {t.guest}
             </Link>
           ) : (
             t.notRanked

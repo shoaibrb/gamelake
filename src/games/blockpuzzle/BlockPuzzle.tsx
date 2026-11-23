@@ -13,6 +13,7 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import type { Locale } from "@/lib/i18n";
+import { gameName } from "@/lib/gameNames";
 import { useTableSize } from "../cards/useTableSize";
 import { dailyNumber, hashSeed, todayKey } from "../minesweeper/engine";
 import ms from "../minesweeper/minesweeper.module.css";
@@ -354,7 +355,7 @@ export function BlockPuzzle({ locale }: { locale: Locale }) {
           ),
         );
       const pc = cellPt(cr, ccen);
-      particles.current?.ripple(pc.x, pc.y, 80 + n * 40, "#C8F53B");
+      particles.current?.ripple(pc.x, pc.y, 80 + n * 40, "#e0b864");
       if (n >= 3) particles.current?.burst(pc.x, pc.y);
       sfx.cascade(res.cleared.size);
       haptic(n > 1 ? [12, 30, 12] : 14);
@@ -686,16 +687,16 @@ export function BlockPuzzle({ locale }: { locale: Locale }) {
     return { kind, ok, cells, clears, color: piece.color };
   }, [state, ghost, dragSlot, sel, cursor, lesson]);
 
-  if (!state) return <div style={{ minHeight: 560 }} />;
+  if (!state) return <div data-gl-wait="" style={{ minHeight: 560 }} />;
 
   const W = Math.max(260, size.w);
   const phone = W < 560;
+  // full screen: the board takes the height left under the bar, beside the tray (about 0.3 of the board) and the dock
+  const full = typeof document !== "undefined" && document.documentElement.classList.contains("gl-full");
   const boardPx = Math.floor(
-    Math.min(
-      W - 4,
-      Math.max(280, size.avail - (phone ? 530 : 400)),
-      phone ? 520 : 470,
-    ),
+    full
+      ? Math.min(W - 4, Math.max(280, (size.avail - (phone ? 260 : 200)) / (phone ? 1.36 : 1.32)), 760)
+      : Math.min(W - 4, Math.max(280, size.avail - (phone ? 530 : 400)), phone ? 520 : 470),
   );
   const pitch = boardPx / N;
   const slotW = boardPx / 3;
@@ -713,7 +714,8 @@ export function BlockPuzzle({ locale }: { locale: Locale }) {
   return (
     <GameShell
       locale={locale}
-      scene="2048"
+      room={{ id: "blockpuzzle", title: gameName("blockpuzzle", locale), board: true }}
+      scene="blockpuzzle"
       modes={modes}
       mode={mode}
       onMode={(m) => begin(m as Mode)}

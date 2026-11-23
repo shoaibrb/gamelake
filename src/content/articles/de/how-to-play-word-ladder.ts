@@ -32,12 +32,12 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: {
-            kind: "wordsearch",
+            kind: "wordsearch", ladder: true,
             rows: ["BILD", "BALD", "BAND", "LAND", "LANG"],
             focus: ["1,1", "2,2", "3,0", "4,3"],
             found: [["0,0", "0,3"], ["4,0", "4,3"]],
           },
-          alt: "Eine Wortleiter von oben nach unten gelesen: BILD, BALD, BAND, LAND, LANG. Das Startwort BILD und das Zielwort LANG sind hervorgehoben, und in jeder Zeile ist der einzige geänderte Buchstabe hellgrün eingekreist.",
+          alt: "Eine Wortleiter von oben nach unten gelesen: BILD, BALD, BAND, LAND, LANG. Das Startwort BILD und das Zielwort LANG sind hervorgehoben, und in jeder Zeile ist der einzige geänderte Buchstabe golden eingekreist.",
           caption: "Von BILD zu LANG in vier Schritten. Jeder Kreis markiert den einzigen Buchstaben, der sich gegenüber dem Wort darüber geändert hat.",
         },
         {
@@ -60,7 +60,7 @@ const article: TranslatedArticle = {
             "Oder **tippe ein ganzes Wort** und drücke **Enter**. Am Computer kannst du auch deine eigene Tastatur benutzen.",
             "Ein Schritt gegen die Regeln wackelt und wird abgelehnt, mit dem Grund: Das Wort steht nicht in der Wortliste, du hast mehr als einen Buchstaben geändert, oder es ist dasselbe Wort.",
             "**Zurück** nimmt den letzten Schritt jederzeit zurück, so oft du willst.",
-            "Der eben geänderte Buchstabe leuchtet hellgrün, und Buchstaben, die schon zum Ziel passen, bekommen eine kleine Markierung darunter. So siehst du, was noch zu ändern ist.",
+            "Der eben geänderte Buchstabe leuchtet golden, und Buchstaben, die schon zum Ziel passen, bekommen eine kleine Markierung darunter. So siehst du, was noch zu ändern ist.",
           ],
         },
         {
@@ -166,7 +166,7 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: {
-            kind: "wordsearch",
+            kind: "wordsearch", ladder: true,
             rows: ["HEAD", "HEAL", "TEAL", "TELL", "TALL", "TAIL"],
             focus: ["1,3", "2,0", "3,2", "4,1", "5,2"],
             found: [["0,0", "0,3"], ["5,0", "5,3"]],

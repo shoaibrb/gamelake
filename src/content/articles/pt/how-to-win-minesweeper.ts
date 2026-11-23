@@ -207,7 +207,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "No GameLake você nunca precisa chutar. Todo tabuleiro é gerado para ser resolvido com lógica desde o primeiro toque, então, se você travou, sempre existe uma dedução para encontrar. Toque em **Me ensina** e o Hops ilumina os números para ler e os quadrados que eles decidem, e explica o porquê em palavras simples. Você também ganha uma boia que salva você uma vez por partida.",
+          text: "No GameLake você nunca precisa chutar. Todo tabuleiro é gerado para ser resolvido com lógica desde o primeiro toque, então, se você travou, sempre existe uma dedução para encontrar. Toque em **Me ensina** e o Hops ilumina os números para ler e os quadrados que eles decidem, e explica o porquê em palavras simples. Você também ganha um trevo da sorte que salva você uma vez por partida.",
         },
       ],
     },

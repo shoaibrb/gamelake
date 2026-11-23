@@ -43,7 +43,7 @@ const article: TranslatedArticle = {
       "blocks": [
         {
           "type": "p",
-          "text": "Dopo le aperture, cerca la griglia con più arancione: quella dove vanno bene ancora solo una o due parole. Risolvila, e le lettere che confermi lì spesso aiutano anche le altre."
+          "text": "Dopo le aperture, cerca la griglia con più verde: quella dove vanno bene ancora solo una o due parole. Risolvila, e le lettere che confermi lì spesso aiutano anche le altre."
         },
         {
           "type": "diagram",
@@ -57,7 +57,7 @@ const article: TranslatedArticle = {
               "CREMA"
             ]
           },
-          "alt": "Il quarto tentativo CREMA risolve quella griglia: tutte e cinque le tessere arancioni.",
+          "alt": "Il quarto tentativo CREMA risolve quella griglia: tutte e cinque le tessere verdi.",
           "caption": "Una griglia chiusa in quattro tentativi; restano cinque tentativi per tre griglie."
         }
       ]
@@ -76,7 +76,7 @@ const article: TranslatedArticle = {
       "blocks": [
         {
           "type": "p",
-          "text": "Ogni tasto ha una macchia per griglia. Una lettera scura su tre griglie e verde acqua su una ti dice esattamente quale griglia ne ha bisogno. Prima di ogni tentativo, controlla le macchie delle lettere che vuoi usare."
+          "text": "Ogni tasto ha una macchia per griglia. Una lettera scura su tre griglie e gialla su una ti dice esattamente quale griglia ne ha bisogno. Prima di ogni tentativo, controlla le macchie delle lettere che vuoi usare."
         }
       ]
     },
@@ -110,7 +110,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Quale griglia conviene risolvere per prima?",
-      "Quella con meno parole possibili rimaste, di solito quella con più tessere arancioni."
+      "Quella con meno parole possibili rimaste, di solito quella con più tessere verdi."
     ],
     [
       "Come faccio a non finire i tentativi?",

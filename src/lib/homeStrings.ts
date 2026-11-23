@@ -31,6 +31,17 @@ export type HomeStrings = {
   none: string;
   seeAll: string;
   allGames: string;
+  /** Home spotlight (src/lib/homeSpotlight.ts): the counted line, the headline, the big game's badge and button, the quick row. */
+  spot: {
+    count: (n: number) => string;
+    title: string;
+    mostPlayed: string;
+    play: string;
+    /** On a spotlight game that needs a second person (pinned in the admin): opens its invite step. */
+    friend: string;
+    more: string;
+    mins: (n: number) => string;
+  };
   shelves: {
     friends: [string, string];
     cards: [string, string];
@@ -72,6 +83,15 @@ export const homeStrings: Record<Locale, HomeStrings> = {
     none: "No games match all of these. Try fewer filters.",
     seeAll: "See all",
     allGames: "All games",
+    spot: {
+      count: (n) => `${n} GAMES · FREE IN YOUR BROWSER`,
+      title: "Pick a game. You're playing in one tap.",
+      mostPlayed: "MOST PLAYED THIS WEEK",
+      play: "Play now",
+      friend: "Play a friend",
+      more: "Or start one of these",
+      mins: (n) => `about ${n} min`,
+    },
     shelves: {
       friends: ["Play with friends", "Online or on one device, up to 8 players."],
       cards: ["Card games", "Solitaire to trick-taking, alone or with up to 3 friends."],
@@ -111,6 +131,15 @@ export const homeStrings: Record<Locale, HomeStrings> = {
     none: "Ningún juego cumple todo esto. Prueba con menos filtros.",
     seeAll: "Ver todo",
     allGames: "Todos los juegos",
+    spot: {
+      count: (n) => `${n} JUEGOS · GRATIS EN TU NAVEGADOR`,
+      title: "Elige un juego. Un toque y ya estás jugando.",
+      mostPlayed: "LO MÁS JUGADO ESTA SEMANA",
+      play: "Jugar ahora",
+      friend: "Jugar con un amigo",
+      more: "O empieza uno de estos",
+      mins: (n) => `unos ${n} min`,
+    },
     shelves: {
       friends: ["Jugar con amigos", "Online o en un solo dispositivo, hasta 8 jugadores."],
       cards: ["Juegos de cartas", "Del solitario a los de bazas, solo o con hasta 3 amigos."],
@@ -150,6 +179,15 @@ export const homeStrings: Record<Locale, HomeStrings> = {
     none: "Nenhum jogo atende a tudo isso. Tente menos filtros.",
     seeAll: "Ver todos",
     allGames: "Todos os jogos",
+    spot: {
+      count: (n) => `${n} JOGOS · GRÁTIS NO NAVEGADOR`,
+      title: "Escolha um jogo. Um toque e você já está jogando.",
+      mostPlayed: "O MAIS JOGADO DA SEMANA",
+      play: "Jogar agora",
+      friend: "Jogar com um amigo",
+      more: "Ou comece um destes",
+      mins: (n) => `cerca de ${n} min`,
+    },
     shelves: {
       friends: ["Jogar com amigos", "Online ou no mesmo aparelho, até 8 jogadores."],
       cards: ["Jogos de cartas", "Da paciência aos jogos de vazas, sozinho ou com até 3 amigos."],
@@ -189,6 +227,15 @@ export const homeStrings: Record<Locale, HomeStrings> = {
     none: "Bunların hepsine uyan oyun yok. Daha az filtre dene.",
     seeAll: "Tümünü gör",
     allGames: "Tüm oyunlar",
+    spot: {
+      count: (n) => `${n} OYUN · TARAYICINDA ÜCRETSİZ`,
+      title: "Bir oyun seç. Tek dokunuşla oyundasın.",
+      mostPlayed: "BU HAFTA EN ÇOK OYNANAN",
+      play: "Hemen oyna",
+      friend: "Arkadaşınla oyna",
+      more: "Ya da bunlardan birini başlat",
+      mins: (n) => `yaklaşık ${n} dk`,
+    },
     shelves: {
       friends: ["Arkadaşlarla oyna", "Online ya da tek cihazda, 8 kişiye kadar."],
       cards: ["Kart oyunları", "Solitaire'den el almalı oyunlara, tek ya da 3 arkadaşınla."],
@@ -228,6 +275,15 @@ export const homeStrings: Record<Locale, HomeStrings> = {
     none: "Aucun jeu ne correspond à tout cela. Essayez moins de filtres.",
     seeAll: "Tout voir",
     allGames: "Tous les jeux",
+    spot: {
+      count: (n) => `${n} JEUX · GRATUITS DANS VOTRE NAVIGATEUR`,
+      title: "Choisissez un jeu. Une touche et vous jouez.",
+      mostPlayed: "LE PLUS JOUÉ CETTE SEMAINE",
+      play: "Jouer",
+      friend: "Jouer avec un ami",
+      more: "Ou lancez l'un de ceux-ci",
+      mins: (n) => `environ ${n} min`,
+    },
     shelves: {
       friends: ["Jouer entre amis", "En ligne ou sur un seul appareil, jusqu'à 8 joueurs."],
       cards: ["Jeux de cartes", "Des réussites aux jeux de levées, seul ou avec 3 amis."],
@@ -267,6 +323,15 @@ export const homeStrings: Record<Locale, HomeStrings> = {
     none: "Kein Spiel passt zu allem. Versuch es mit weniger Filtern.",
     seeAll: "Alle ansehen",
     allGames: "Alle Spiele",
+    spot: {
+      count: (n) => `${n} SPIELE · KOSTENLOS IM BROWSER`,
+      title: "Such dir ein Spiel aus. Ein Tipp und du spielst.",
+      mostPlayed: "DIESE WOCHE AM MEISTEN GESPIELT",
+      play: "Jetzt spielen",
+      friend: "Mit Freunden spielen",
+      more: "Oder starte eins von diesen",
+      mins: (n) => `etwa ${n} Min.`,
+    },
     shelves: {
       friends: ["Mit Freunden spielen", "Online oder an einem Gerät, bis zu 8 Spieler."],
       cards: ["Kartenspiele", "Von Patiencen bis Stichspielen, allein oder mit bis zu 3 Freunden."],
@@ -306,6 +371,15 @@ export const homeStrings: Record<Locale, HomeStrings> = {
     none: "Nessun gioco corrisponde a tutto questo. Prova con meno filtri.",
     seeAll: "Vedi tutti",
     allGames: "Tutti i giochi",
+    spot: {
+      count: (n) => `${n} GIOCHI · GRATIS NEL BROWSER`,
+      title: "Scegli un gioco. Un tocco e stai già giocando.",
+      mostPlayed: "IL PIÙ GIOCATO DELLA SETTIMANA",
+      play: "Gioca ora",
+      friend: "Sfida un amico",
+      more: "Oppure inizia uno di questi",
+      mins: (n) => `circa ${n} min`,
+    },
     shelves: {
       friends: ["Gioca con gli amici", "Online o sullo stesso dispositivo, fino a 8 giocatori."],
       cards: ["Giochi di carte", "Dal solitario ai giochi a prese, da solo o con fino a 3 amici."],
@@ -345,6 +419,15 @@ export const homeStrings: Record<Locale, HomeStrings> = {
     none: "Żadna gra nie pasuje do wszystkich filtrów. Spróbuj z mniejszą liczbą.",
     seeAll: "Zobacz wszystkie",
     allGames: "Wszystkie gry",
+    spot: {
+      count: (n) => `${n} ${n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? "GRY" : "GIER"} · ZA DARMO W PRZEGLĄDARCE`,
+      title: "Wybierz grę. Jedno dotknięcie i już grasz.",
+      mostPlayed: "NAJCZĘŚCIEJ GRANA W TYM TYGODNIU",
+      play: "Graj teraz",
+      friend: "Zagraj ze znajomym",
+      more: "Albo zacznij jedną z tych",
+      mins: (n) => `ok. ${n} min`,
+    },
     shelves: {
       friends: ["Graj ze znajomymi", "Online lub na jednym urządzeniu, do 8 graczy."],
       cards: ["Gry karciane", "Od pasjansa po gry w lewy, sam lub z maksymalnie 3 znajomymi."],
@@ -384,6 +467,15 @@ export const homeStrings: Record<Locale, HomeStrings> = {
     none: "Geen spellen die aan alles voldoen. Probeer minder filters.",
     seeAll: "Bekijk alles",
     allGames: "Alle spellen",
+    spot: {
+      count: (n) => `${n} SPELLETJES · GRATIS IN JE BROWSER`,
+      title: "Kies een spel. Eén tik en je speelt.",
+      mostPlayed: "DEZE WEEK HET MEEST GESPEELD",
+      play: "Nu spelen",
+      friend: "Speel tegen een vriend",
+      more: "Of begin met een van deze",
+      mins: (n) => `ongeveer ${n} min`,
+    },
     shelves: {
       friends: ["Speel met vrienden", "Online of op één apparaat, tot 8 spelers."],
       cards: ["Kaartspellen", "Van patience tot slagenspellen, alleen of met max. 3 vrienden."],
@@ -423,6 +515,15 @@ export const homeStrings: Record<Locale, HomeStrings> = {
     none: "Inga spel matchar alla dessa. Prova färre filter.",
     seeAll: "Visa alla",
     allGames: "Alla spel",
+    spot: {
+      count: (n) => `${n} SPEL · GRATIS I WEBBLÄSAREN`,
+      title: "Välj ett spel. Ett tryck så spelar du.",
+      mostPlayed: "MEST SPELAT DEN HÄR VECKAN",
+      play: "Spela nu",
+      friend: "Spela mot en vän",
+      more: "Eller börja med något av de här",
+      mins: (n) => `cirka ${n} min`,
+    },
     shelves: {
       friends: ["Spela med vänner", "Online eller på en enhet, upp till 8 spelare."],
       cards: ["Kortspel", "Från patiens till stickspel, ensam eller med upp till 3 vänner."],
@@ -462,6 +563,15 @@ export const homeStrings: Record<Locale, HomeStrings> = {
     none: "すべてに当てはまるゲームはありません。絞り込みを減らしてみてください。",
     seeAll: "すべて見る",
     allGames: "すべてのゲーム",
+    spot: {
+      count: (n) => `${n}ゲーム · ブラウザで無料`,
+      title: "ゲームを選ぶだけ。ワンタップで遊べます。",
+      mostPlayed: "今週いちばん遊ばれたゲーム",
+      play: "今すぐ遊ぶ",
+      friend: "友だちと遊ぶ",
+      more: "こちらもすぐ遊べます",
+      mins: (n) => `約${n}分`,
+    },
     shelves: {
       friends: ["友だちと遊ぶ", "オンラインでも1台でも、最大8人まで。"],
       cards: ["トランプゲーム", "ソリティアからトリックテイキングまで、ひとりでも最大3人の友だちとも。"],
@@ -470,5 +580,53 @@ export const homeStrings: Record<Locale, HomeStrings> = {
       couples: ["ふたりで", "カップルや友だちで楽しめる質問、おだい、ゲーム。"],
     },
     upTo: (n) => `最大${n}人`,
+  },
+  ko: {
+    filters: "필터",
+    players: "몇 명이 플레이하나요?",
+    solo: "혼자",
+    seatsNote: "빈자리는 홉스와 친구들이 채워요.",
+    pickNote: "인원수를 고르세요.",
+    friends: "친구와 플레이",
+    online: "친구와 온라인으로",
+    local: "한 기기로",
+    category: "카테고리",
+    genre: "장르",
+    allGenres: "모든 장르",
+    occasion: "시즌",
+    anyOccasion: "모든 시즌",
+    now: "지금",
+    occasionPage: "전체 페이지 보기",
+    clearAll: "모두 지우기",
+    clear: "지우기",
+    show: (n) => `게임 ${n}개 보기`,
+    close: "닫기",
+    swipe: "아래로 밀어서 닫기",
+    remove: (w) => `필터 삭제: ${w}`,
+    nPlayers: (n) => `${n}명`,
+    titleAll: "모든 게임",
+    titleSolo: "혼자 하는 게임",
+    titlePlayers: (n) => `${n}명이 하는 게임`,
+    count: (n) => `게임 ${n}개`,
+    none: "모든 조건에 맞는 게임이 없어요. 필터를 줄여 보세요.",
+    seeAll: "모두 보기",
+    allGames: "모든 게임",
+    spot: {
+      count: (n) => `게임 ${n}개 · 브라우저에서 무료`,
+      title: "게임을 고르세요. 한 번 누르면 바로 시작해요.",
+      mostPlayed: "이번 주 가장 많이 한 게임",
+      play: "지금 플레이",
+      friend: "친구와 플레이",
+      more: "아니면 이 중 하나를 시작해 보세요",
+      mins: (n) => `약 ${n}분`,
+    },
+    shelves: {
+      friends: ["친구와 플레이", "온라인이나 한 기기로, 최대 8명까지."],
+      cards: ["카드 게임", "솔리테어부터 트릭 테이킹까지, 혼자 또는 친구 최대 3명과."],
+      two: ["2인용 클래식", "보드를 사이에 두고 친구와 겨루거나 홉스에게 도전하세요."],
+      solo: ["짧은 1인 게임", "몇 분이면 끝, 혼자서."],
+      couples: ["둘이서", "커플과 친구를 위한 질문, 도전, 게임."],
+    },
+    upTo: (n) => `최대 ${n}명`,
   },
 };

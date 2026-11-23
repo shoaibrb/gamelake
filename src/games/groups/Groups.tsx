@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import type { Locale } from "@/lib/i18n";
+import { gameName } from "@/lib/gameNames";
 import { dailyNumber } from "../minesweeper/engine";
 import { ClockIcon, GameShell, Stat, StarIcon, type EndCard } from "../shared/GameShell";
 import { chrome } from "../shared/gameStrings";
@@ -310,7 +311,7 @@ export function Groups({ locale }: { locale: Locale }) {
     wasCounting.current = counting;
   }, [counting, race, view?.status, say, o.go]);
 
-  if (!puzzle) return <div style={{ minHeight: 520 }} />;
+  if (!puzzle) return <div data-gl-wait="" style={{ minHeight: 520 }} />;
 
   const groupsById = new Map((race ? raceGroups : puzzle.groups).map((g) => [g.id, g]));
   const foundGroups = solved.map((id) => groupsById.get(id)).filter((g): g is Group => !!g);
@@ -494,6 +495,7 @@ export function Groups({ locale }: { locale: Locale }) {
   return (
     <GameShell
       locale={locale}
+      room={{ id: "groups", title: gameName("groups", locale), board: true }}
       scene="crossword"
       modes={modes}
       mode={mode}
@@ -537,20 +539,20 @@ export function Groups({ locale }: { locale: Locale }) {
         <div className={s.below}>
           {race && <RaceStrip table={table} locale={locale} />}
           <div className={sh.controls}>
-            <button type="button" className={sh.btn} onClick={() => playing && setOrder(shuffled(order))} disabled={!playing}>
+            <button type="button" className={`${sh.btn} ${s.tool}`} onClick={() => playing && setOrder(shuffled(order))} disabled={!playing}>
               {t.shuffle}
             </button>
-            <button type="button" className={sh.btn} onClick={() => setSel([])} disabled={!playing || !sel.length}>
+            <button type="button" className={`${sh.btn} ${s.tool}`} onClick={() => setSel([])} disabled={!playing || !sel.length}>
               {t.deselect}
             </button>
-            <button type="button" className={`${sh.btn} ${s.submit}`} onClick={submit} disabled={!playing || sel.length !== 4}>
+            <button type="button" className={`${sh.btn} ${s.tool} ${s.submit}`} onClick={submit} disabled={!playing || sel.length !== 4}>
               {t.submit}
             </button>
           </div>
           {race && <OnlineBar table={table} locale={locale} showTurn={false} />}
           {!race && (
             <div className={sh.controls}>
-              <button data-newgame type="button" className={sh.btn} onClick={() => begin(mode)}>
+              <button data-newgame type="button" className={`${sh.btn} ${s.tool}`} onClick={() => begin(mode)}>
                 {c.newGame}
               </button>
             </div>

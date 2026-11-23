@@ -1,5 +1,5 @@
 import {
-  THEMES,
+  ALL_PICS,
   SIZES,
   botPick,
   canFlip,
@@ -54,7 +54,7 @@ export const memory: TurnPlugin<S, M> = {
   init(seats, rand, round) {
     const n = seats >= 2 && seats <= 4 ? seats : 2;
     const size = sizeFor(n);
-    const layout = deal(SIZES[size].pairs, THEMES.mixed, rand);
+    const layout = deal(SIZES[size].pairs, ALL_PICS, rand);
     // seats take turns going first, round by round
     const g = newGame(layout, n, (round - 1) % n);
     return { g, size, n: 0, last: null, mind: newMind(layout.length) };

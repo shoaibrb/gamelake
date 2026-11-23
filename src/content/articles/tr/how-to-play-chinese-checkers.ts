@@ -44,8 +44,8 @@ const article: TranslatedArticle = {
               { camp: 0, color: 1 },
             ],
           },
-          alt: "Altı köşeli yıldız tahta: alttaki köşede on pembe bilye, üstteki köşede on fıstık yeşili bilye. Her oyuncunun hedef köşesi kendi rengine boyanmış: pembe yukarıda, yeşil aşağıda.",
-          caption: "İki kişilik bir oyun: pembe alttan başlayıp yukarıya yarışır, yeşil de tersine.",
+          alt: "Altı köşeli yıldız tahta: alttaki köşede on kırmızı bilye, üstteki köşede on mavi bilye. Her oyuncunun hedef köşesi kendi rengine boyanmış: kırmızı yukarıda, mavi aşağıda.",
+          caption: "İki kişilik bir oyun: kırmızı alttan başlayıp yukarıya yarışır, mavi de tersine.",
         },
       ],
     },
@@ -78,7 +78,7 @@ const article: TranslatedArticle = {
             marbles: ["-3,4:0", "-2,2:1"],
             path: ["-3,5", "-3,3", "-1,1"],
           },
-          alt: "Yıldız tahta. Alttaki köşenin ön sırasındaki pembe bir bilye, hemen önündeki pembe bilyenin, sonra da yeşil bir bilyenin üstünden atlıyor ve iki delik ileriye iniyor; kesikli çizgi yeşil bir halkada bitiyor.",
+          alt: "Yıldız tahta. Alttaki köşenin ön sırasındaki kırmızı bir bilye, hemen önündeki kırmızı bilyenin, sonra da mavi bir bilyenin üstünden atlıyor ve iki delik ileriye iniyor; kesikli çizgi yeşil bir halkada bitiyor.",
           caption: "Tek turda iki atlama: önce kendi bilyenin, sonra rakibinkinin üstünden. Hiçbiri alınmaz, ikisi de yerinde kalır.",
         },
       ],
@@ -111,7 +111,7 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "[Çin damasını](/tr/oyunlar/cin-damasi/) kaplumbağa Hops'a karşı **Kolay, Orta ya da Zor** seviyede oyna; daha kalabalık masalarda göldeki arkadaşları da katılır.",
+            "[Çin damasını](/tr/oyunlar/cin-damasi/) kaplumbağa Hops'a karşı **Kolay, Orta ya da Zor** seviyede oyna; daha kalabalık masalarda arkadaşları da katılır.",
             "Tek cihazı elden ele dolaştırmak için **Arkadaşlar**'ı seç ya da **Çevrimiçi**'ni seçip bir bağlantı gönder: 2, 3, 4 ya da 6 oyuncu.",
             "Bir bilyeye dokun (ya da sürükle), sonra parlayan bir deliğe: küçük nokta adım, halka atlamadır.",
             "Takıldın mı? **Öğret** iyi bir hamle gösterir ve nedenini söyler.",

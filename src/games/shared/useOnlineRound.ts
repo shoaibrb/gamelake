@@ -82,7 +82,7 @@ export function useOnlineRound({ table, locale, game, active, profile, setProfil
     if (!v || v.status !== "over" || v.round === 0 || recorded.current === v.round) return;
     recorded.current = v.round;
     const w = v.winner;
-    const result: "won" | "lost" | "draw" = together || w === "draw" || w === null ? "draw" : wonBy(v.game, w, v.you) ? "won" : "lost";
+    const result: "won" | "lost" | "draw" = together || w === "draw" || w === null ? "draw" : wonBy(v.game, w, v.you, v.options) ? "won" : "lost";
     const r = finishVs(game, "online", result, profile);
     setProfile(r.profile);
     const wname = typeof w === "number" ? nameOf(w) : "";

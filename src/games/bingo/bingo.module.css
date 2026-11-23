@@ -1,4 +1,5 @@
-/* Bingo: a bingo-hall look on the dark site: bright balls, cream cards, red dabs. */
+/* Bingo: bright balls, cream cards, dabs (base); the main page plays on the Seaside Pier (.pier), the Christmas and New
+   Year pages in their own colours. */
 .wrap { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 560px; margin: 0 auto; padding: 4px 4px 10px; color: #eef6ee; --dab: #e94b4b; --ball: #ff6b2c; --ball-d: #b8401a; }
 .count { font-family: var(--font-display, "Bricolage Grotesque", system-ui, sans-serif); font-weight: 800; font-size: 1.05rem; }
 
@@ -65,16 +66,83 @@
 .board span { aspect-ratio: 1; display: grid; place-items: center; border-radius: 6px; background: #14303a; color: #6c8a8f; font-weight: 800; font-size: clamp(0.62rem, 2.4vw, 0.9rem); }
 .board span.out { background: var(--ball); color: #fff; }
 
-/* Christmas Bingo: red and gold balls, pine-green free space, holly-red dabs */
-.xmas { --dab: #c0303e; --ball: #d23a48; --ball-d: #7a1622; }
-.xmas .card { background: #fffaf0; box-shadow: 0 5px 0 #d8c39a; }
-.xmas .head span { color: #1f6b4a; }
-.xmas .board span.out { background: #1f6b4a; }
-/* New Year Bingo: gold dabs and balls on cream cards, midnight-violet headings */
-.ny { --dab: #c99a1e; --ball: #e2b23a; --ball-d: #2a2466; }
-.ny .card { background: #fff8e1; box-shadow: 0 5px 0 #d9bf7a; }
-.ny .head span { color: #2a2466; }
-.ny .board span.out { background: #2a2466; }
+/* The call on the left, the cards on the right (wide screens); stacked on phones. */
+.hall { display: flex; flex-direction: column; gap: 12px; }
+.callSide, .cards { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.cage { display: none; }
+
+/* "Seaside Pier" (Shoaib picked option A of the softer Bingo looks, 21 Nov 2026): a sky-to-sand pier, pastel balls in one
+   colour per column, a cream card with coral dabs, coral for the claim button. The Christmas and New Year pages keep theirs. */
+.pier { --dab: rgba(232, 154, 138, 0.62); --ball: #e9c46a; --coral: #f2a07b; --ink: #2a3a4a; color: var(--ink); max-width: 980px; }
+.pier .ball { background: radial-gradient(circle at 34% 28%, #fff 0, color-mix(in srgb, var(--ball) 35%, #fff) 26%, var(--ball) 64%, color-mix(in srgb, var(--ball) 78%, #2a3a4a) 100%); box-shadow: 0 10px 20px rgba(42, 58, 74, 0.25); }
+.pier .ball > div { background: #fffdf7; color: var(--ink); font-family: Fraunces, Georgia, serif; }
+.pier .ball small { color: var(--ink); opacity: 0.8; }
+.pier .callRow { position: relative; }
+.pier .cage { display: block; flex: none; width: 96px; height: 96px; margin-right: -30px; }
+.pier .mini { min-width: 0; width: 40px; height: 40px; padding: 0; display: grid; place-items: center; border-radius: 50%; background: radial-gradient(circle, #fffdf7 0 46%, var(--ball) 49%); color: var(--ink); font-size: 0.66rem; line-height: 1; box-shadow: 0 4px 8px rgba(42, 58, 74, 0.2); }
+.pier .prize { background: rgba(36, 64, 90, 0.12); color: #3a5168; }
+.pier .prize.now { background: var(--coral); color: #2a1e18; }
+.pier .prize.taken { background: rgba(36, 64, 90, 0.06); color: #8a9aa8; }
+.pier .card { background: #fffaf0; color: var(--ink); box-shadow: 0 10px 24px rgba(42, 58, 74, 0.25); border-radius: 14px; }
+.pier .cardLabel { color: #6e7a86; }
+.pier .head { gap: 4px; }
+.pier .head span { border-radius: 6px; background: var(--ball); color: #fff; font-family: Fraunces, Georgia, serif; font-size: 1.2rem; line-height: 1.6; }
+.pier .num { border: 1px solid rgba(0, 0, 0, 0.06); box-shadow: none; color: var(--ink); font-family: Fraunces, Georgia, serif; font-weight: 600; border-radius: 6px; }
+.pier .free { background: #8fbf9f; color: #fff; font-family: Fraunces, Georgia, serif; border-radius: 6px; }
+.pier .empty { background: #efe6d3; border-radius: 6px; }
+.pier .dabbed { background: radial-gradient(circle, var(--dab) 58%, #fff 61%); color: var(--ink); }
+.pier .glow { box-shadow: 0 0 0 3px var(--coral); }
+.pier .need { outline-color: #5f9a72; }
+.pier .claim { background: var(--coral); color: #2a1e18; font-family: inherit; font-size: 1.25rem; box-shadow: 0 5px 0 #c97a58; }
+.pier .claim:active:not(:disabled) { box-shadow: 0 3px 0 #c97a58; }
+.pier .go { background: var(--coral); color: #2a1e18; box-shadow: 0 4px 0 #c97a58; }
+.pier .go:active:not(:disabled) { box-shadow: 0 2px 0 #c97a58; }
+.pier .ghost { border-color: rgba(36, 64, 90, 0.3); }
+.pier .ghost.on { border-color: var(--coral); color: #b0583a; }
+.pier .board { background: rgba(36, 64, 90, 0.85); }
+.pier .board span { background: rgba(255, 255, 255, 0.08); color: #c8d4de; }
+.pier .board span.out { background: var(--coral); color: #2a1e18; }
+.pier .panel { background: rgba(36, 64, 90, 0.92); color: #fbf6ec; }
+.pier .panel p, .pier .group, .pier .opt small { color: #c8d4de; }
+.pier .opt, .pier .chip, .pier .check { background: rgba(255, 255, 255, 0.08); color: #fbf6ec; }
+.pier .opt.on, .pier .chip.on { border-color: var(--coral); }
+.pier .check input { accent-color: var(--coral); }
+@media (min-width: 760px) {
+  .pier .hall { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); align-items: start; gap: 24px; }
+  .pier .callSide { padding-top: 12px; }
+  .pier .cage { width: 150px; height: 150px; margin-right: -50px; }
+  .pier .ball { width: 120px; height: 120px; }
+  .pier .ball > div { width: 76px; height: 76px; font-size: 2.1rem; }
+  .pier .mini { width: 48px; height: 48px; font-size: 0.74rem; }
+}
+/* full screen on a computer: the card grows with the room the frame measured (--room-h) */
+@media (min-width: 760px) {
+  :global(html.gl-full) [data-room-table] .pier { max-width: min(calc(var(--room-w, 980px) - 40px), 1240px); }
+  :global(html.gl-full) [data-room-table] .pier .hall { grid-template-columns: minmax(0, 1fr) minmax(0, min(calc(var(--room-h, 600px) * 0.8), 600px)); }
+  :global(html.gl-full) [data-room-table] .pier .num, :global(html.gl-full) [data-room-table] .pier .free { font-size: 1.5rem; }
+}
+
+/* The festive versions of the pier (the Christmas and New Year Bingo pages): the same layout on a pine-green or midnight felt,
+   with red-and-green or gold-and-violet balls (Bingo.tsx PALETTES), cream cards and the room's own bar. */
+.pier.xmas { --dab: rgba(192, 48, 62, 0.55); --coral: #c0303e; color: #fbf3e6; }
+.pier.xmas .prize { background: rgba(255, 255, 255, 0.12); color: #f3e3d0; }
+.pier.xmas .prize.now { background: #e2b23a; color: #3a0e14; }
+.pier.xmas .prize.taken { background: rgba(255, 255, 255, 0.06); color: #b9a99a; }
+.pier.xmas .free { background: #2f7a52; }
+.pier.xmas .claim, .pier.xmas .go { color: #fff; box-shadow: 0 5px 0 #7a1622; }
+.pier.xmas .claim:active:not(:disabled), .pier.xmas .go:active:not(:disabled) { box-shadow: 0 3px 0 #7a1622; }
+.pier.xmas .board span.out { background: #c0303e; color: #fff; }
+.pier.xmas .ghost.on { color: #ffb3b8; }
+.pier.ny { --dab: rgba(226, 178, 58, 0.6); --coral: #e2b23a; color: #fbf6e6; }
+.pier.ny .prize { background: rgba(255, 255, 255, 0.12); color: #e4e0f4; }
+.pier.ny .prize.now { background: #e2b23a; color: #1c1840; }
+.pier.ny .prize.taken { background: rgba(255, 255, 255, 0.06); color: #9a95b8; }
+.pier.ny .free { background: #4f5fb8; }
+.pier.ny .claim, .pier.ny .go { color: #1c1840; box-shadow: 0 5px 0 #9a7418; }
+.pier.ny .claim:active:not(:disabled), .pier.ny .go:active:not(:disabled) { box-shadow: 0 3px 0 #9a7418; }
+.pier.ny .board span.out { background: #e2b23a; color: #1c1840; }
+.pier.ny .ghost.on { color: #f6d98a; }
+.pier.xmas .ghost, .pier.ny .ghost { border-color: rgba(255, 255, 255, 0.25); color: inherit; }
 
 @media (max-width: 420px) {
   .ball { width: 80px; height: 80px; }

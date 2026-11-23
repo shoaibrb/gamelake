@@ -215,7 +215,7 @@ const article: TranslatedArticle = {
               "Ninguna",
               "1500",
             ],
-            ["Difícil", "Más formas incómodas, sin comprobar", "Ninguna", "1200"],
+            ["Difícil", "Más formas incómodas, al menos una cabe", "Ninguna", "1200"],
             ["Diario", "Las mismas piezas para todos", "Ninguna", "1200"],
           ],
           caption:

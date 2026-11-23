@@ -76,9 +76,9 @@ const article: TranslatedArticle = {
             danger: { seat: 1, p: [3, 4, 5, 6, 7] },
             window: { c: 0, r: 0, w: 9, h: 8 },
           },
-          alt: "Le coin en haut à gauche du plateau. Un pion vert clair est sur le parcours ; les cinq cases ordinaires devant lui sont entourées en orange, et la sixième est une étoile. Un pion rose est sur une case orange, quatre cases devant le pion vert clair ; un autre pion rose est sept cases devant.",
+          alt: "Le coin en haut à gauche du plateau. Un pion vert est sur le parcours ; les cinq cases ordinaires devant lui sont entourées en orange, et la sixième est une étoile. Un pion rouge est sur une case orange, quatre cases devant le pion vert ; un autre pion rouge est sept cases devant.",
           caption:
-            "Le pion vert clair menace les cases orange. Le pion rose 4 cases devant est pris par n'importe quel 4. Le pion rose 7 cases devant demande un 6 puis un 1. L'étoile entre les deux est protégée.",
+            "Le pion vert menace les cases orange. Le pion rouge 4 cases devant est pris par n'importe quel 4. Le pion rouge 7 cases devant demande un 6 puis un 1. L'étoile entre les deux est protégée.",
         },
         {
           type: "p",
@@ -86,7 +86,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "Les pions adverses encore dans leur mare comptent aussi. Leur case de départ est protégée pour eux : le danger, ce sont les six cases **juste après**. Un adversaire qui fait un 6 sort, relance, et peut tomber pile sur vous.",
+          text: "Les pions adverses encore dans leur écurie comptent aussi. Leur case de départ est protégée pour eux : le danger, ce sont les six cases **juste après**. Un adversaire qui fait un 6 sort, relance, et peut tomber pile sur vous.",
         },
       ],
     },
@@ -110,9 +110,9 @@ const article: TranslatedArticle = {
             showSafe: true,
             window: { c: 0, r: 5, w: 8, h: 10 },
           },
-          alt: "Le côté gauche du plateau, avec toutes les cases protégées entourées en vert clair. Un pion rose est sur une étoile ; des points vert clair mènent cinq cases plus loin jusqu'à la case de départ vert clair, entourée.",
+          alt: "Le côté gauche du plateau, avec toutes les cases protégées entourées en vert clair. Un pion rouge est sur une étoile ; des points vert clair mènent cinq cases plus loin jusqu'à la case de départ verte, entourée.",
           caption:
-            "Les cases protégées sont entourées en vert clair. Depuis cette étoile, un 5 amène le pion rose directement sur la case de départ suivante.",
+            "Les cases protégées sont entourées en vert clair. Depuis cette étoile, un 5 amène le pion rouge directement sur la case de départ suivante.",
         },
         {
           type: "p",
@@ -125,7 +125,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Une prise renvoie le pion dans sa mare : son propriétaire perd toutes les cases parcourues, plus l'attente d'un nouveau 6. Prendre un pion qui vient de sortir ne lui coûte presque rien. En prendre un qui a fait 40 cases lui coûte presque un tour entier. Quand vous avez le choix, **prenez celui qui est allé le plus loin**.",
+          text: "Une prise renvoie le pion dans son écurie : son propriétaire perd toutes les cases parcourues, plus l'attente d'un nouveau 6. Prendre un pion qui vient de sortir ne lui coûte presque rien. En prendre un qui a fait 40 cases lui coûte presque un tour entier. Quand vous avez le choix, **prenez celui qui est allé le plus loin**.",
         },
         {
           type: "p",
@@ -175,7 +175,7 @@ const article: TranslatedArticle = {
             route: { seat: 0, from: 53, to: 56 },
             window: { c: 3, r: 5, w: 9, h: 10 },
           },
-          alt: "Le bas du plateau. Un pion rose est dans l'allée rose, avec des points vert clair qui mènent au centre, à trois pas. Un autre pion rose est sur le parcours.",
+          alt: "Le bas du plateau. Un pion rouge est dans l'allée rouge, avec des points vert clair qui mènent au centre, à trois pas. Un autre pion rouge est sur le parcours.",
           caption:
             "Le pion de l'allée a besoin d'exactement 3 et reste à l'abri en attendant. Le pion sur le parcours peut utiliser tous les autres lancers.",
         },
@@ -186,7 +186,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Dans [les petits chevaux de GameLake](/fr/jeux/petits-chevaux/), vous jouez les roses, en bas à gauche. À deux joueurs, votre adversaire part du coin opposé, à un demi-tour (26 cases) de votre case de départ. À trois ou quatre, chaque case de départ a quelqu'un juste derrière : les règles de danger ci-dessus comptent dès le premier lancer.",
+          text: "Dans [les petits chevaux de GameLake](/fr/jeux/petits-chevaux/), vous jouez les rouges, en bas à gauche. À deux joueurs, votre adversaire part du coin opposé, à un demi-tour (26 cases) de votre case de départ. À trois ou quatre, chaque case de départ a quelqu'un juste derrière : les règles de danger ci-dessus comptent dès le premier lancer.",
         },
         {
           type: "ul",

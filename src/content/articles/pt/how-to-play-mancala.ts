@@ -35,7 +35,7 @@ const article: TranslatedArticle = {
             kind: "mancala",
             board: [4, 4, 4, 4, 4, 4, 0, 4, 4, 4, 4, 4, 4, 0],
           },
-          alt: "Um tabuleiro de Mancala no início: duas fileiras de seis covas com 4 pérolas em cada e um depósito vazio em cada ponta. Suas covas são a fileira de baixo e seu depósito fica à direita; o depósito do Hops fica à esquerda.",
+          alt: "Um tabuleiro de Mancala no início: duas fileiras de seis covas com 4 pedras em cada e um depósito vazio em cada ponta. Suas covas são a fileira de baixo e seu depósito fica à direita; o depósito do Hops fica à esquerda.",
           caption:
             "O começo: 4 pedras em cada cova e os dois depósitos vazios. Você joga com a fileira de baixo e junta as pedras no depósito da direita.",
         },

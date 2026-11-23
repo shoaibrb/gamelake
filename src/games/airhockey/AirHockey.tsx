@@ -1,5 +1,6 @@
 "use client";
 
+import { gameName } from "@/lib/gameNames";
 import {
   useCallback,
   useEffect,
@@ -95,6 +96,9 @@ export function AirHockey({ locale }: { locale: Locale }) {
   const [mode, setMode] = useState<Mode>("easy");
   const [status, setStatus] = useState<Status>("ready");
   const [score, setScore] = useState<[number, number]>([0, 0]);
+  // your hardest shot this match (km/h), shown in the room's bar
+  const [top, setTop] = useState(0);
+  const topRef = useRef(0);
   const [mood, setMood] = useState<Mood>("idle");
   const [quip, setQuip] = useState(t.quips.start[0]);
   const [profile, setProfile] = useState<Profile | null>(null);
@@ -126,7 +130,12 @@ export function AirHockey({ locale }: { locale: Locale }) {
     const check = () => {
       const on = document.documentElement.classList.contains("gl-full");
       setFull(on);
-      if (on && wrap.current) setFullTop(Math.max(0, Math.round(wrap.current.getBoundingClientRect().top)));
+      // full screen: where the table starts on screen; on the page: where it starts on the page (the room's bar and the
+      // site's header above it), so the table and both plates fit the window when the page is scrolled to the top
+      if (wrap.current) {
+        const top = wrap.current.getBoundingClientRect().top;
+        setFullTop(Math.max(0, Math.round(on ? top : top + window.scrollY)));
+      }
     };
     check();
     const mo = new MutationObserver(check);
@@ -140,7 +149,15 @@ export function AirHockey({ locale }: { locale: Locale }) {
     };
   }, []);
   const phone = size.w > 0 && size.w < 560;
-  const landscape = size.w >= 560;
+  // the table lies on its side only on wide screens that are wider than tall (computers); phones and upright tablets
+  // play it standing up, and a phone on its side gets the "turn your phone upright" card (UPRIGHT in GameSwitch)
+  const landscape = size.w >= 560 && size.w > size.avail * 0.9;
+  // the room's bar grows a row on phones once there's a stat to show (the hardest shot): the table starts lower, measure again
+  const hasTop = top > 0;
+  useEffect(() => {
+    const id = requestAnimationFrame(() => window.dispatchEvent(new Event("gl-relayout")));
+    return () => cancelAnimationFrame(id);
+  }, [hasTop]);
 
   // the game lives in refs so the animation loop never waits on React
   const g = useRef({
@@ -219,6 +236,8 @@ export function AirHockey({ locale }: { locale: Locale }) {
       setMode(m);
       setStatus("ready");
       setScore([0, 0]);
+      topRef.current = 0;
+      setTop(0);
       setEnd(null);
       setBanner(null);
       setLesson(gg.teach && m !== "2p" && m !== "online" ? t.teach.hello : null);
@@ -284,6 +303,8 @@ export function AirHockey({ locale }: { locale: Locale }) {
     gg.acc = 0;
     setStatus("playing");
     setScore([0, 0]);
+    topRef.current = 0;
+    setTop(0);
     unlock();
     say("happy", o.go);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -453,6 +474,13 @@ export function AirHockey({ locale }: { locale: Locale }) {
     for (const ev of st.ev) {
       switch (ev.k) {
         case "hit": {
+          if (ev.seat === 0) {
+            const k = Math.round(ev.power * KMH);
+            if (k > topRef.current) {
+              topRef.current = k;
+              setTop(k);
+            }
+          }
           const pw = ev.power;
           gg.fx.push(...hitFx(ev.x, ev.y, pw, gg.reduced, ev.big, ev.seat));
           gg.squash.m[ev.seat] = 1;
@@ -529,7 +557,7 @@ export function AirHockey({ locale }: { locale: Locale }) {
             say("happy", t.quips.hopMatchPoint);
           else if (scorer === 0) say("lost", pick(t.quips.youScore));
           else say("win", pick(t.quips.hopScores));
-          // the canvas splash also ripples the lake around the table
+          // the goal's flash also ripples out round the table
           if (!gg.reduced && stage.current && canvas.current) {
             const r = canvas.current.getBoundingClientRect();
             const sr = stage.current.getBoundingClientRect();
@@ -540,7 +568,7 @@ export function AirHockey({ locale }: { locale: Locale }) {
             const y = gg.landscape
               ? r.top - sr.top + r.height / 2
               : r.top - sr.top + (top ? 0 : r.height);
-            particles.current?.ripple(x, y, 90, top ? "#C8F53B" : "#FF8A57");
+            particles.current?.ripple(x, y, 90, top ? "#C8F53B" : "#FF7AA8");
           }
           break;
         }
@@ -1026,21 +1054,21 @@ export function AirHockey({ locale }: { locale: Locale }) {
   };
 
   /* ---------- layout ---------- */
-  // phones: a portrait table filling what's left above the tab bar; wider screens: the table turned
-  // on its side (you on the left, Hops on the right)
-  const avail = size.avail;
-  // full screen: the table takes all the height left below the score bar (measured), and may grow
-  // past the normal size caps; otherwise leave room for the page around it
-  const reserve = full ? fullTop + 64 : 440;
-  const capW = full ? 900 : 460;
-  const capH = full ? 2000 : 520;
+  // The room frame (Shoaib picked B of the "Air Hockey: own frame" canvas, 22 Nov 2026): the table as it is, with a glowing
+  // plate for each player: beside it when the table lies on its side (you left, Hops right), above (Hops) and below (you)
+  // when it stands upright. The table takes what's left of the window under the room's bar.
+  const plateW = size.w >= 900 ? 124 : 92;
+  const plateH = 54;
+  // on a phone's page the site's tab bar covers the bottom; never shrink below ~55% of the window for a tall page header
+  const tabBar = phone && !full ? 76 : 0;
+  const availH = full ? size.avail - fullTop - 10 : Math.max(size.avail * 0.55, size.avail - fullTop - tabBar - 20);
   let fieldW: number;
   let fieldH: number;
   if (!landscape) {
-    fieldW = Math.max(240, Math.floor(Math.min(size.w || 320, capW, (avail - reserve) / ASPECT)));
+    fieldW = Math.max(220, Math.floor(Math.min((size.w || 320) - 4, full ? 900 : 560, (availH - 2 * (plateH + 10)) / ASPECT)));
     fieldH = Math.round(fieldW * ASPECT);
   } else {
-    fieldH = Math.max(260, Math.floor(Math.min((size.w - 8) / ASPECT, capH, avail - reserve)));
+    fieldH = Math.max(220, Math.floor(Math.min((size.w - 2 * (plateW + 14) - 32) / ASPECT, full ? 2000 : 700, availH)));
     fieldW = Math.round(fieldH * ASPECT);
   }
 
@@ -1062,10 +1090,26 @@ export function AirHockey({ locale }: { locale: Locale }) {
       ? [t.p1, t.p2]
       : [t.you, t.hop];
 
+  const lvl = mode === "party" ? t.party : mode === "hard" ? c.hard : mode === "medium" ? c.medium : c.easy;
+  const subs: [string, string] = online
+    ? ["", ""]
+    : twoP
+      ? [touch ? "" : "W A S D", touch ? "" : "↑ ← ↓ →"]
+      : [touch ? "" : t.keys, lvl];
+  const plate = (seat: 0 | 1) => (
+    <div className={`${s.plate} ${seat === 0 ? s.plateYou : s.plateHop} ${plateW > 100 ? s.big : ""}`} aria-hidden="true">
+      <i className={s.plateDot} />
+      <span className={s.plateName}>{names[seat]}</span>
+      <b className={s.plateScore}>{score[seat]}</b>
+      {subs[seat] && <span className={s.plateSub}>{subs[seat]}</span>}
+    </div>
+  );
+
   return (
     <GameShell
       locale={locale}
-      scene="snake-water"
+      room={{ id: "airhockey", title: gameName("airhockey", locale), board: true, barBelow: !online, sides: [{ id: "party", sub: t.partySub }] }}
+      scene="airhockey"
       modes={modes}
       mode={mode}
       onMode={(m) => {
@@ -1074,20 +1118,12 @@ export function AirHockey({ locale }: { locale: Locale }) {
         begin(m as Mode);
       }}
       stats={
-        <>
-          <Stat label={t.score}>
-            <span className={s.score}>
-              <i className={s.dotYou} aria-hidden="true" />
-              <span className={s.who}>{names[0]}</span>
-              <b>{score[0]}</b>
-              <span aria-hidden="true">–</span>
-              <b>{score[1]}</b>
-              <span className={s.who}>{names[1]}</span>
-              <i className={s.dotHop} aria-hidden="true" />
-            </span>
+        top > 0 ? (
+          <Stat label={t.bestShot}>
+            <b>{top}</b>
+            <span>km/h</span>
           </Stat>
-          
-        </>
+        ) : null
       }
       mood={mood}
       quip={quip}
@@ -1116,23 +1152,30 @@ export function AirHockey({ locale }: { locale: Locale }) {
         online ? (
           <OnlineBar table={table} locale={locale} colors={["#c8f03c", "#ff7aa8"]} showTurn={false} />
         ) : (
-        <div className={s.bar}>
-          {!touch && <span className={s.keys}>{twoP ? t.keys2p : t.keys}</span>}
-          <span className={s.firstTo}>{t.firstTo(WIN_SCORE)}</span>
           <button
             type="button"
             className={s.pause}
             onClick={pause}
             aria-label={status === "playing" ? t.pause : t.resume}
+            title={status === "playing" ? t.pause : t.resume}
             disabled={status === "over"}
           >
-            {status === "playing" ? "❚❚" : "▶"}
+            {status === "playing" ? (
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="5" y="4" width="5" height="16" rx="1.5" fill="currentColor" />
+                <rect x="14" y="4" width="5" height="16" rx="1.5" fill="currentColor" />
+              </svg>
+            ) : (
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 4 L20 12 L7 20Z" fill="currentColor" />
+              </svg>
+            )}
           </button>
-        </div>
         )
       }
     >
-      <div ref={wrap} className={s.wrap}>
+      <div ref={wrap} className={`${s.wrap} ${landscape ? s.wrapSide : s.wrapUp}`}>
+        {plate(landscape ? 0 : 1)}
         <div
           className={s.field}
           style={{ width: fieldW, height: fieldH, ...(hideField ? { filter: "blur(8px)" } : {}) }}
@@ -1144,13 +1187,7 @@ export function AirHockey({ locale }: { locale: Locale }) {
           onPointerLeave={onLeave}
           onContextMenu={(e) => e.preventDefault()}
         >
-          <canvas ref={canvas} className={s.canvas} aria-label="Air Hockey" />
-          {twoP && touch && !landscape && status !== "over" && (
-            <>
-              <span className={`${s.sideTag} ${s.sideTop}`}>{t.p2}</span>
-              <span className={`${s.sideTag} ${s.sideBottom}`}>{t.p1}</span>
-            </>
-          )}
+          <canvas ref={canvas} className={s.canvas} aria-label={gameName("airhockey", locale)} />
           {banner && (
             <span
               key={banner.key}
@@ -1190,9 +1227,8 @@ export function AirHockey({ locale }: { locale: Locale }) {
             </button>
           )}
         </div>
-        {phone && (
-          <span className="sr-only">{`${names[0]} ${score[0]} – ${score[1]} ${names[1]}`}</span>
-        )}
+        {plate(landscape ? 1 : 0)}
+        <span className="sr-only">{`${names[0]} ${score[0]} – ${score[1]} ${names[1]}`}</span>
       </div>
       {online && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
       <Particles ref={particles} />

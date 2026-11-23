@@ -1,7 +1,7 @@
 # GameLake — working notes
 
 Poki-style browser games portal at gamelake.com. Next.js 15 static export on Cloudflare Pages
-(Pages Functions in `functions/`, D1 bound as `DB`). **Eleven locales: en, es, pt, tr, fr, de, pl, it, nl, sv, ja** (Polish: informal "ty", ASCII slugs, glossary in `scripts/polish/glossary.json`;
+(Pages Functions in `functions/`, D1 bound as `DB`). **Twelve locales: en, es, pt, tr, fr, de, pl, it, nl, sv, ja, ko** (Polish: informal "ty", ASCII slugs, glossary in `scripts/polish/glossary.json`;
 Italian: informal "tu", ASCII slugs, glossary in `scripts/italian/glossary.json`, pipeline in `scripts/italian/pipeline/`;
 Dutch (nl, 16 Nov 2026): informal "je", ASCII slugs, glossary `scripts/dutch/glossary.json`, paths /nl/spelletjes/ and /nl/uitleg/;
 Swedish (sv, 16 Nov 2026): informal "du", slugs with å/ä→a, ö→o, glossary `scripts/swedish/glossary.json`, paths /sv/spel/ and /sv/guider/;
@@ -9,8 +9,10 @@ Swedish games keep Å Ä Ö as letters of their own (Word Guess, Word Ladder, Ha
 Japanese (ja, 17 Nov 2026): polite です/ます sentences, short dictionary-form buttons, romaji/English ASCII slugs, glossary
 `scripts/japanese/glossary.json` (names from Ahrefs JP; trademark-safe: リバーシ not オセロ, 麻雀ソリティア not 上海, ナンプレ not 数独,
 お絵かきロジック not ピクロス), paths /ja/games/ and /ja/guides/, articles only for terms Japan searches (first: billiards-rules, 18 Nov 2026); Japanese text uses the reader's system font
-(`html[lang="ja"]` in globals.css, nothing downloaded). See "Japanese word games" below).
-**Every new string needs all ELEVEN locales** (nl, sv and ja too), or the build fails. Shared pipeline for nl/sv: `scripts/locales/pipeline/`
+(`html[lang="ja"]` in globals.css, nothing downloaded). See "Japanese word games" below;
+Korean (ko, 20 Nov 2026): polite 해요체 UI, Hops 반말, English ASCII slugs (same as en), paths /ko/games/ and /ko/guides/ (no articles yet),
+names from Ahrefs KR (plan + table in the project doc gamelake-korean-plan), Korean system font (`html[lang="ko"]`). See "Korean" below).
+**Every new string needs all TWELVE locales** (nl, sv, ja and ko too), or the build fails. Shared pipeline for nl/sv: `scripts/locales/pipeline/`
 (extract.mjs finds locale objects missing nl/sv, translate.py writes them with the API, apply.mjs splices them; run it again after other
 chats add strings). Articles: Dutch and Swedish get ONLY the guides people search for in those markets (Shoaib, 16 Nov: games site, not a
 blog; list and Ahrefs volumes in `scripts/locales/pipeline/gen_articles.py`); every game, its page guide and the UI are fully translated.
@@ -22,9 +24,12 @@ land is drawn as part of Palestine (merged into one shape): `scripts/flags/build
 `scripts/mapquiz/build.mjs`.
 **Content rule (Shoaib, 16 Nov 2026): no pigs or pork anywhere either**: no pig characters, avatars or art (Sparky the dragon was
 redrawn so it can't read as a pig), no pig/pork words in word lists, quizzes, crosswords, drawing words, lines or articles (pig, pork,
-bacon, ham, sausage like salami/pepperoni/chorizo/cotechino, and the same words in all 11 languages), no 🐷🐖🐽🐗🥓. Word Ladder words
+bacon, ham, sausage like salami/pepperoni/chorizo/cotechino, and the same words in all 12 languages), no 🐷🐖🐽🐗🥓. Word Ladder words
 are blanked to "###" in place (indexes and dailies stay put; `/home/claude/tools/nopig_ladder.py` fixed the puzzles that used them),
-Word Guess answers are swapped in place. Turkish "ham" (raw), sucuk and pastırma (beef) are fine; beef hot dogs were left as they are.
+Word Guess answers are swapped in place. Jigsaw's farm picture was cropped on 21 Nov 2026 to cut out its pig pen (same file and id,
+so dailies stay put): check every new picture for the content rules before adding it. Turkish "ham" (raw), sucuk and pastırma (beef) are fine; beef hot dogs were left as they are.
+**Content rule (Shoaib, 21 Nov 2026): no gambling games** (Go-Stop/고스톱, slots, betting, anything played for stakes or money).
+Luck and dice games are fine (Yut Nori stays in the batch: "we do have dice games too"). Poker: skipped (simulated gambling, 12+/17+ store ratings, real-money sites own the results; Shoaib left it to the recommendation).
 
 ## Japanese word games (17 Nov 2026)
 Japanese word games play in kana (`src/games/shared/kana.ts`): Word Guess / Word Quad (5 hiragana; small kana count), Hangman and
@@ -36,6 +41,341 @@ Word lists: `scripts/japanese/words.py` (wordfreq + UniDic readings, LDNOOBW and
 `wordguess/words/ja.*.json` and `wordladder/words/ja3–5.json`; crossword banks `crossword/bank/ja.ts`, Christmas/Valentine `ja` in
 xmasBank/valBank. Hopsketch and Flag/Map Quiz typing compare katakana as hiragana (`norm`). Map Quiz has the Japan pack
 `jp-prefectures` (都道府県クイズ, variant page /ja/games/todofuken-quiz/; Okinawa in a box at the bottom right).
+
+## Korean (20 Nov 2026, branch `korean`)
+Every UI string, game, page guide (`src/content/guides/ko.ts`), variant guide, legal page and word file in Korean, written by hand in
+chat with helpers (no API) and spliced with the shared pipeline (`scripts/locales/pipeline`, `LANGS=ko`; blocks/maps need `koId`).
+Word games in Hangul (`src/games/shared/hangul.ts`: `toJamo` / `fromJamo`, 두벌식 `keyEventJamo`, 24 basic jamo; compound jamo
+split: ㄲ = ㄱㄱ, ㅘ = ㅗㅏ, ㅐ = ㅏㅣ):
+- Word Guess / Word Quad: 5 jamo (사과 = ㅅㅏㄱㅗㅏ), Hangman: guesses jamo, Word Ladder: change one jamo a step (사랑 → 사람; 4/5/6 jamo
+  for Easy/Medium/Hard, files ko3/ko4/ko5 by level), Word Hive: seven jamo. Words are stored as jamo and shown joined with `fromJamo`
+  (`wordText` in wordguess/engine.ts; the ladder rung and hive chips show the word; the Korean ladder strings join via `J`).
+- Physical keys type jamo by position (KeyboardEvent.code), with or without the Korean input method; the on-screen keys are the
+  jamo rows in `keyboards.ko`. Crossword squares hold syllables: `typeJamo` in Crossword.tsx composes them like an input method
+  (ㄱ → 가 → 간; 간 + ㅏ moves 나 to the next square), Backspace takes back one jamo. Bank `crossword/bank/ko.ts` (2–6 syllables).
+- Lists: `PYTHONHASHSEED=0 python3 scripts/korean/words.py <LDNOOBW ko list>` (wordfreq + kiwipiepy common nouns, content rules;
+  Word Guess answers hand-picked in `scripts/korean/wg_answers.json`). Hangman meanings `hangman/meanings/ko.json` keyed by jamo.
+- Map Quiz pack `kr-provinces` (대한민국 시·도, `scripts/mapquiz/packs.mjs` + names in pack-names.json); Korean place names in the
+  flag/capital/pack data by `scripts/korean/geo.mjs` (i18n-iso-countries, Natural Earth NAME_KO). No variant page for it yet.
+- One name per game: `games.ts` ko names are the source; `scripts/korean/names.py` rewrote helpers' other spellings; Teach me = 알려 줘.
+- 20 Nov evening: 10 Korean guides (`src/content/articles/ko/`, Ahrefs KR list in its index.ts), variant page `mapquiz-kr-provinces`
+  (ko 대한민국 지도 퀴즈, on 대한민국 지도 4.3K KD 0), 밸런스게임 title (gameSeo thisorthat ko). Fixed on the way: 21 Questions, First Date and
+  Red/Green Flag built cards from a short language list (ja and ko showed English); Hangul kept in Hopsketch/Flag/Map Quiz matching and in
+  guide heading anchors (ja anchors were empty too); chat filter checks Korean words inside words; Korean nickname filter.
+  Audit tools: /home/claude/tools/ko/audit.mjs (locale objects), htmlscan.py (built pages), tests/ko/crawl.py (every /ko/ game page).
+- Korean new games (Ahrefs KR, 21 Nov 2026, the 900 rule applied): 사과게임 102K KD 5, 반응속도 테스트 80K KD 6 (+반응속도 9.7K),
+  타자연습 164K KD 55 (+타자 연습 12K), 바둑 4.9K KD 65, 윷놀이 3.9K KD 13, 틀린그림찾기 3.0K KD 0, 숨은그림찾기 2.4K KD 0,
+  끝말잇기 1.3K KD 7, 미로찾기 1.3K KD 0, 고스톱 1.2K KD 49, 장기 1.0K KD 40; 공기놀이 900 scrapped (Shoaib, 21 Nov 2026). Dropped (<900): 초성퀴즈 600, 숫자야구 350,
+  맞고 200, 피아노 타일 100, 단어 게임 100.
+- Other markets for the next Korean games (Ahrefs, Iftikhar profile, 21 Nov 2026): maze = TR labirent 26K KD 0, FR labyrinthe 22K, BR
+  labirinto 14K KD 1, PL labirynt 13K, DE labyrinth 11K (+ labyrinth spiel 1.2K), IT labirinto 6.7K, JP 迷路 6.4K, MX laberintos 4.4K
+  (ES 1.8K), SE labyrint 4.0K, NL doolhof 2.8K (+ spel 1.3K), US mazes 4.6K + maze game 2.7K, KR 미로 3.9K; word chain = US word chain
+  game 12K KD 12, JP しりとり 11K KD 5 (elsewhere under 900); yut nori US 700; janggi US 50 (Korea only). Already ours: 지뢰찾기 58K, 솔리테어 22K, 오목 10K, 마작 7.5K, 수박게임 6.6K, 스도쿠 4.0K. 36 Questions / Hot Takes cards got pl, nl, sv and ja on
+  20 Nov (hand-written; Polish kept gender-neutral like the other decks), so every couples deck is now in all 12 languages.
+
+## Apple Game (사과게임, 21 Nov 2026)
+`src/games/applegame/` (id `applegame`, /games/apple-game/, ko 사과게임 102K KD 5; Shoaib approved the "Orchard Crate" mockup on
+https://claude.ai/artifact/E7AdH1j3t796udetfcGSdf). `engine.ts` (shared with the table): a 17 × 10 crate of apples 1–9 from a seed
+(`deal`, small numbers a little likelier, the crate adds up to a multiple of 10; `golden` = 8 golden apples worth 2, Daily only), `pick` a box
+that adds up to exactly 10, `findTen` (summed-area table, the tightest box hugging its apples: Teach me and the end of a Relax game), boxes
+encoded as 4 base-36 chars. Own frame (Cozy kit; CozyStart got `diffLabel`): Classic 2 min (board `solo`), Relax no clock (recorded as
+`easy`, no tab), Daily one try a day (board `daily`, starting it counts), Challenge = race plugin `tables/src/plugins/applegame.ts`
+(same crate, the browser sends every box so far, the table replays them; ≤ 1 box per 200 ms; 121 s). Phones held upright see the crate
+turned a quarter (10 × 17; drawing only). Numbers in Lilita One (`/fonts/applegame.css`). Stars at 60/90/120 apples. Tests:
+`/home/claude/tools/apple/sim.ts` (greedy bot ~128 apples with no clock), `plugsim.ts`, `/home/claude/tests/apple/play.py` (phone + desktop
+Relax to the end card with Hops' hints), `classic.py` (2-minute clock with Playwright's clock, Daily's golden apples).
+The Cozy bar now sits above the board (`z-index: 5`), so Hops' bubble is never hidden under a big board.
+
+## Spot the Difference (間違い探し / 틀린그림찾기, 21 Nov 2026)
+`src/games/spotdiff/` (id `spotdiff`; slugs on each market's term, Ahrefs in games.ts and the project doc gamelake-spot-difference-hidden-objects:
+en spot-the-difference, pt jogo-dos-7-erros, de suchbilder, ja machigai-sagashi …). Shoaib approved the looks canvas
+(https://claude.ai/artifact/AMcz6oJSxbJ1nHRSt3v7vZ) and the picture preview (https://claude.ai/artifact/N5AzcvmFgFpJhBQSBAdSkA).
+- Pictures are DESCRIBED, not drawn: `art/props.ts` + `art/props2.ts` + `art/props3.ts` (~150 props: shapes with colour roles, `ops`
+  they can change by), `art/scenes.ts` + `art/scenes2.ts` + `art/scenes3.ts` (30 scenes of 400 × 280 with slots; a slot's `avoid`
+  lists the ground's colours, so a grey rock never stands on the grey moon), `art/build.ts` (`buildLevel(scene, seed, d)`: picture A from
+  the slots, then 5/7/9 differences of presence/colour/variant/count/flip/size/move, one per slot, boxes apart, big enough for the
+  difficulty, inside the frame; `hit` with `TAP_PAD`), `art/render.ts` (the same layout in three looks as an `El` tree: `ink` Funny
+  Pages, `wash` Watercolour Atelier, `clay` Clay Diorama; `toSvg` for tools). Content rules hold in the props (no pigs, flags, text,
+  brands, alcohol). Check new props/scenes with `/home/claude/tools/spot/lint.ts` (every scene reaches its count, nothing out of
+  frame), `same.ts` (A and B really differ at every difference) and `pixgen.ts` + `pixcheck.py` (renders A and B in all three looks
+  and counts changed pixels inside each difference's box: anything near 0 is a difference nobody can see), and look at `preview.ts`
+  (`ONE=1` = one picture per scene and look), or `sheet.ts` + `sheet.py` (`ONLY=`, `LOOK=`, `SEED=`: A and B of each scene, 4 to a PNG).
+  `bounds.ts` + `bounds.py` check every prop's drawing stays inside its `box` (all variants and counts). Rules learned (21 Nov 2026, Shoaib found a ruler and a paper plane "moved" a few pixels
+  that looked identical): a move is at least 40% of the thing's width (a third on Hard) and only where the slot's `room` allows it and
+  it lands clear of its neighbours; a shrink is ×0.66 (Hard ×0.74) and never on things under 18 px; every colour change keeps ≥ 55
+  RGB apart in every look (`apart`; Watercolour's white and cream are nearly one colour) and a thing never takes the colour of what
+  lies under it (`standOut`); no `flip` on symmetric props; details must sit inside the prop's `box` (the cup's steam didn't); a change
+  mostly covered by something drawn in front of it is skipped (`hidden`); ops whose change is a few pixels (a knob, a spark, a score
+  line, a small handle) were taken off their props. pixcheck's lowest difference should stay above ~50 changed pixels (at 2×).
+- `engine.ts` (shared with the table): `levelFor(d, n)` (own seed per level, scenes in a shuffled order per lap: never repeats),
+  `dailyLevel(day)` (Normal, walk from `DAILY_FROM`), `onlineLevel(seed)`, `MISS_MS` 5 s a wrong tap, stars by `PAR_S`, `areaOf` (Hops'
+  hint words). Looks are rewards of kind `spot` (`SPOT_LOOKS`: ink free, wash level 10, clay level 20; Rewards tab, swatch `rwSpot`),
+  picked on the start card; `looks.ts` = each look's music (romance band) and sounds; fonts Lilita One / Fraunces / Fredoka; backdrops
+  `spotdiff`/`spotdiffWash`/`spotdiffClay` (motif `magnify`).
+- Page: own Cozy frame; pictures side by side or stacked, whichever is bigger; the picture is memoised (`PictureArt`) and circles,
+  crosses and Hops' dashed hint ring sit in an overlay SVG. Boards = TIME (seconds incl. misses, fewest first; API `TIME_GAMES`),
+  modes easy/medium/hard/daily; Teach me makes the run practice. Progress `gl-spotdiff-level-<d>`, bests `gl-spotdiff-best-*`,
+  daily `gl-spotdiff-daily-<day>` (ONE_SHOT, bit appended to DAILY_BITS).
+- Online 2–4 (live plugin `tables/src/plugins/spotdiff.ts`, hz 0): one Normal level from the table's seed, every tap goes to the table
+  and is judged with `hit`; first tap wins a difference (circled in that seat's colour), a miss freezes the seat `FREEZE_MS` 2 s, most
+  wins, 3 min cap; Hops in empty seats finds one every 9–17 s. Input changes set `dirty` so the next step saves and sends.
+- Guide diagram kind `spotdiff` (`SpotDiffDiagram.tsx`: a real level, `marks`, `hint`, `look`); en how-to-play-spot-the-difference.
+  Cover rendered from the real art: `/home/claude/tools/spot/cover/make.ts`. Tests: `/home/claude/tests/spot/play.py` (desktop Normal +
+  phone Easy to the end card with a miss), `looks.py` (wash/clay + Teach me), `net.py` (two browsers on one table to both end cards).
+- Variant page `spotdiff-hard` (Ahrefs 21 Nov 2026: JP 間違い探し 難しい 2.9K KD 0, BR jogo dos 7 erros difícil 1.1K; `<SpotDiff hard>` opens on
+  Hard). No guide articles: no question term reaches 900 in any market (US "can you spot the difference" 200 is the biggest).
+- Hidden Objects (below) is built on the same prop kit.
+
+## Hidden Objects (숨은그림찾기 / Wimmelbild, 21 Nov 2026)
+`src/games/hidden/` (id `hidden`; slugs on each market's term in games.ts: en hidden-objects, de wimmelbild, fr objets-caches, ko hidden-objects,
+ja kakushie …; gameSeo titles for en/de/fr/ko, the markets whose term passes 900). Shoaib approved the canvas "Hidden Objects: looks and
+screens" (https://claude.ai/artifact/GkLZUZaU4YvVBL9xcEWtVy) and chose ALL THREE looks, unlocked by level like Spot the Difference.
+- Pictures reuse Spot the Difference's 30 scenes and ~150 props. `engine.ts` `buildLevel(scene, seed, d)`: picks standing spots from
+  surface slots only (never `AIRBORNE` kinds or bird-only slots: nothing floats in trees or sky), piles clutter there, then places
+  6/8/10 targets (`COUNT`) whose kind appears nowhere else in the picture (`TARGETS`, 48 kinds), scaled by `RULES[d]` (size, how much
+  clutter may cover it, area floor); targets go after their slot's item so clutter can partly hide them. `hit` with a pad (the page sends
+  its finger reach at its zoom). `levelFor`, `dailyLevel` (Normal, from `DAILY_FROM` 2026-11-22), `onlineLevel(seed, scene)`, `starsFor`
+  by `PAR_S`, `areaIndex` (Hops' hint words). Check every scene × difficulty × seed with `/home/claude/tools/hidden/check.ts` (shortfalls,
+  duplicates, out of frame: must say 0) and look at `sheet.ts` + `shot.py`.
+- Looks (`render.ts`, `HLOOKS`): `sticker` Sticker Market (the ink render), `curio` Curio Shop (colours pulled to walnut + a lamp glow,
+  Cormorant), `pencil` Pencil Hidden Pictures (paper + graphite; found things turn to colour, Patrick Hand). Rewards kind `hidden`
+  (`HIDDEN_LOOKS`: sticker start, curio level 10, pencil level 20; Rewards tab, swatch). The market's own look is free on its pages
+  (`FREE_LOOK` in strings.ts: en/fr curio, ko pencil, the rest sticker). Pick kept in `gl-hidden-look`.
+- Page (Cozy frame): pan/drag, pinch, wheel zoom and a minimap; phones start on "cover" zoom, computers on "fit"; until the player zooms
+  or drags the view refits when the frame changes size (`touched`), and a zoomed view may pan `MAP_ROOM` past the bottom so nothing stays
+  under the minimap. The list sits beside the picture on wide frames (≥ 760 and wider than tall), in a tray below otherwise. Boards
+  TIME (`TIME_GAMES`), modes easy/medium/hard/daily; a hint makes the run practice. Keys `gl-hidden-pick`, `gl-hidden-level-<d>`,
+  `gl-hidden-best-*`, `gl-hidden-daily-<day>` (ONE_SHOT, bit appended to DAILY_BITS).
+- Online 2–4: live plugin `tables/src/plugins/hidden.ts` (a copy of Spot the Difference's: first tap wins a thing, a miss freezes 2 s).
+- Guide how-to-play-hidden-objects (diagram kind `hidden`, `HiddenDiagram.tsx`: a real level, `found`, `hint`, `look`). Cover
+  `/home/claude/tools/hidden/cover/make.ts`. Tests `/home/claude/tests/hidden/play.py` (desktop Medium + phone Easy to the end card,
+  minimap taps), `extra.py` (guide, sticker look, ko/de), `net.py` (two browsers to both end cards).
+
+## Koi-Koi (花札 こいこい, 21 Nov 2026)
+`src/games/koikoi/` (id `koikoi`, /games/koi-koi/, ja /ja/games/hanafuda/; Ahrefs JP 花札 58K KD 10, こいこい 10K KD 10; look A 「漆と金」 of the
+approved canvas "GameLake Japan games: looks and HUDs" https://claude.ai/artifact/SzCugT483FFQ3abmmiimJC; own Cozy frame). `engine.ts`: 48 cards,
+id = month × 4 + slot (`CARDS`, slot 0 the month's best card), `deal` (redeals four of a month on the field), `play`/`pick` (two matches wait for a
+choice: step pickHand / pickDraw), `decide` (こいこい / 勝負), `yakuOf` (five/four/rainy four/three brights, 萩鹿蝶, red poem / blue ribbons, 5 animals,
+5 ribbons, 10 plains, flower and moon viewing), `scoreFor` (×2 at 7+, ×2 if the other called koi-koi), no score when both hands run out. Bots: Easy
+loose, Medium greedy by `worth`, Hard = 60 guesses of the hidden cards played out with Medium per move (`rollouts`, ~18 ms a move) plus a careful
+koi call; the game is luck-heavy (sims `/home/claude/tools/koikoi/sim*.ts`: Medium beats Easy ~70%, Hard edges Medium). Content rule: July's
+animal card is drawn as a bush-clover spray with a gold moon (no boar) and the yaku is 萩鹿蝶 / "Clover, Deer & Butterflies" in every language.
+Points are a score only (ja keeps the unit 文 from the mockup); nothing is staked. Cards are original SVG (`Card.tsx`), also baked into the cover
+(`koikoiLacquer` in covers.js, `KOI_CARDS`: re-render the card markup if Card.tsx changes). Match of 3/6/12 months (`gl-koikoi-pick`), the month's
+winner deals next. Guides (Ahrefs all 12 markets, 21 Nov 2026, project doc gamelake-ja-ko-game-demand; Shoaib chose option 1: clover art + one plain line that
+traditional decks show a boar / 猪鹿蝶): en hanafuda-cards (hanafuda cards 5.3K KD 1; ja hanafuda-tsuki on 花札 月 2.0K + 種類 1.0K), ja
+hanafuda-rules (花札 ルール 7.0K KD 8) and ja hanafuda-yaku (花札 役一覧 6.3K KD 0 + 役 3.2K). Their English sources are `noEn: true` (new Article
+flag: source only, no English page, route, sitemap or listing; for guides only another market searches). Diagram kind `hanafuda` (rows of card
+ids + labels, `HanafudaDiagram.tsx`, draws `HCard`). Game titles: en/pt/fr lead with "Hanafuda" (US 18K KD 42, BR 2.9K, FR 1.8K); other markets
+have nothing ≥900. Online 1v1 (21 Nov 2026): turn plugin `tables/src/plugins/koikoi.ts` (option `length` 3/6/12 months; moves `{card, choice}` /
+`{pick}` / `{koi}` / `{next}` between months, both ready, Hops at once; each seat gets the round turned so its cards are side 0 and the other
+hand and pile are −1s, so the page renders online exactly like offline). Test: `/home/claude/tests/koikoi/play.py` (phone + desktop, en + ja, a whole match to the end card).
+
+## Hyakunin Isshu karuta (百人一首, 21 Nov 2026)
+`src/games/karuta/` (id `karuta`, /games/hyakunin-isshu/ in every language; ja 百人一首; Ahrefs JP 百人一首 66K KD 14, 百人一首 ゲーム 1.5K KD 1,
+かるた 4.5K; outside Japan under 900: hyakunin isshu 200 worldwide, US karuta 3.1K is mostly a Discord bot, KR 백인일수 80). Look A 「平安の座敷」
+of the approved canvas "GameLake Japan games: looks and HUDs" (tatami, purple-and-gold heri, cream paper scrolls, green-edged torifuda, gold
+glow on Teach me); own Cozy frame, upright only. Poems `poems.ts` are GENERATED by `/home/claude/tools/karuta/gen.py` from StoneLabs
+hyakuninissyu-csv (Unlicense; cloned in /home/claude/dl/karuta/sl): kanji halves, the reading split into morae (kana + romaji), 決まり字 length
+in morae, the torifuda lines, poet. `engine.ts` (pure): `deal` (8/12/15 cards a side + half as many dead cards 空札, `SIDE_N`), `next`, `touch`
+(take = own side −1; from the other side = you send one of yours, 送り札; wrong card or any card on a dead read = お手つき: the other side
+sends you one and you're locked for that read), `close`, timing `shown` (one mora every `MORA_MS` 230, `HALF_GAP_MS` between the halves),
+`decidedAt`, `hopsAt` (Easy second half + 2.3–4.1 s, Normal + 1.5–3 s, Hard 決まり字 + 0.9–1.9 s; `/home/claude/tools/karuta/sim.ts`:
+beginners win Easy ~95%, Normal ~15%, only 決まり字 players beat Hard). Options on the start card: Romaji (default on outside ja: cards and
+reader in Latin letters, breaking only between morae) and Show deciding syllables (purple underline). Card size comes from the count on
+the fuller side (`--n`, `--n2`: one row or two, whichever is bigger). Online 1v1 (21 Nov 2026, live plugin `tables/src/plugins/karuta.ts`,
+hz 0): the table deals Normal (12 a side), reads on its own clock (`readAt`; pages show the reading from `table.local(readAt)`, the page's
+clock is Date.now) and judges: a wrong card is a fault at once; the first right claim opens `WINDOW_MS` 600 and the claim with the
+smallest `e` (ms into the read on that screen) takes it, `e` clamped to the read and to `MAX_LAG_MS` 900 before arrival, so a slow
+connection doesn't lose a race it won (`/home/claude/tools/karuta/plugsim.ts`: equal hands at 250 vs 30 ms lag split 400–409). The
+reading order stays on the table (the view sends only the poem being read). The page draws the view through `fromView` (side 0 = mine);
+Hops (Normal) takes an empty or left seat. Online on phones drops the counts panel. Test `/home/claude/tests/karuta/net.py` (two browsers
+on wrangler dev + pages dev, one fault, to both end cards). Guides (ja only, English sources `noEn`, both
+GENERATED by `/home/claude/tools/karuta/articles.py` from the same data): hyakunin-isshu-ichiran (百人一首一覧 13K KD 8 + 一覧 5.7K) and
+hyakunin-isshu-oboekata (百人一首 覚え方 6.9K KD 0 + 暗記 2.3K, 一日で覚える方法 1.1K, 決まり字 900). Cover `karutaTatami`. Music gameMusic
+`karuta`. Tests `/home/claude/tests/karuta/play.py` (a bot reads the reader's kana and taps the card; phone en romaji + desktop ja, one fault,
+to the end card), `full.py` (full-screen corners).
+
+## Shogi (将棋, 21 Nov 2026)
+`src/games/shogi/` (id `shogi`, /games/shogi/ in every language; ja 将棋, ko 쇼기; Ahrefs JP 将棋 178K KD 35, 将棋ゲーム 82K, 無料将棋 13K,
+将棋 無料 9.2K, ゲーム 無料 2人 1.8K; US shogi 9.7K KD 72, shogi game 2.7K). Look A 「榧と墨」 of the approved canvas "GameLake Japan games:
+looks and HUDs": washi, kaya board in a gold frame, pentagon pieces with ink kanji (promoted ones red: と 杏 圭 全 馬 龍; sente's king 玉,
+gote's 王), komadai stands, player cards with thinking time (red edge = side to move), kifu column + Hops' ink box + 待った/投了 on wide
+frames (≥ 700 px and a board ≥ 300; side columns 170–250 px), on narrow ones two strips with the hands, a kifu line and 待った/ヒント/投了
+(online: Resign sits in your strip, no kifu line). Own Cozy frame, upright only. `engine.ts` (pure, shared with the worker and the table):
+81 squares, index = row × 9 + col (row 0 = gote's back rank, col 0 = file 9), cell = type | side << 4 (1–8 歩香桂銀金角飛玉, +8 promoted),
+`hand[side][type]`, moves `{from, to, promo}` / drops `{from: -1, drop, to}`; `legalMoves` (own king safe, 二歩 and dead drops in
+`dropMoves`, 打ち歩詰め checked), `apply` (mate = no legal move; 千日手 = 4th repeat of `keys`, draw unless one side checked every ply
+(`checks`) → that side loses; MAX_PLIES 320 → impasse count `points`), `resign`, `why` (Teach me), `hist` = type × 1e6 + 1e5 if it took +
+`encodeMove`. Kifu: Japanese ▲7六歩 / 同 / 打 / 成 in ja, Western P-7f / Bx2b+ / B*5e elsewhere; board coordinates 一–九 (ja) or a–i.
+Bot `bestMove`: alpha-beta over pseudo-legal moves + drops with capture quiescence; Easy depth 1 + wide noise, Normal 2, Hard iterative
+to 4 in 1.8 s (`bot.worker.ts`); sims `/home/claude/tools/shogi/sim.ts` (Normal beat Easy 4–0, Hard beat Normal 6–0), rules
+`/home/claude/tools/shogi/rules.ts`. Take back pops to your last turn (vs Hops two plies) and makes the game practice. Online 1v1: turn
+plugin `tables/src/plugins/shogi.ts` (seat `sente` swaps by round, resign = act `{resign: true}`, Hops = Normal at 200 ms, `turnS` 60),
+`/home/claude/tools/shogi/plugsim.ts`. Diagram kind `shogi` (`ShogiDiagram.tsx`: rows of codes P L N S G B R K +P …, lower case = gote,
+`move` green, `mark` amber, `hand`). Guides (`/home/claude/tools/shogi/articles.py`): en how-to-play-shogi (published), ja shogi-rules
+(将棋 ルール 3.4K KD 0), ja shogi-no-koma (将棋の駒 2.9K KD 0; English source `shogi-pieces` is `noEn`). Page guides
+`/home/claude/tools/shogi/guides.py`. Cover `shogiKaya`. Music gameMusic `shogi`. Tests `/home/claude/tests/shogi/play.py` (phone en
+resign, desktop ja to mate), `rules.py` (2 players: promotion dialog, a drop, kifu), `net.py` (two browsers), `full.py` (corners).
+Light Cozy looks set `--surface-raised`/`--ink`/`--ink-muted` on `.look` so the online seats under the board read on paper (karuta too).
+Tsume shogi (詰将棋, 21 Nov 2026; Ahrefs JP 詰将棋 10K KD 4, 詰将棋 とは 1.0K): a puzzle mode of the same component, its own variant page
+`shogi-tsume` (/ja/games/tsume-shogi/, every language; `<Shogi tsume>` opens on the puzzle menu; the main menu has a 詰将棋 card).
+`src/games/shogi/tsume.json` = 300 mate-in-1, 300 mate-in-3, 150 mate-in-5 problems GENERATED by `/home/claude/tools/shogi/tsume.ts <n>
+<count> <seed>` (random positions, gote holds every other piece, kept only when sente mates in exactly n with checks only, sente's move
+unique at every step of the main line, gote's longest defence with board moves before drops); merged and de-duplicated by hand
+(see the session's merge snippet: one file per level, `{1,3,5}` keys). Never use published problems. `tsume.ts` loads it lazily,
+`tsumeState` builds the State (gote's hand = the rest), `dailyTsume` walks the 3-move set from `TSUME_DAILY_FROM`. Play: only checks
+are offered; a check that isn't the main line is refused ("not that one", counted as a miss); the defender's reply comes from the line;
+a wrong check plays a soft `unflag`, never `boom` (Shoaib, 21 Nov: the boom made it feel broken), and after three Hops shows
+the move; Hint = the next line move; progress `gl-shogi-tsume` (solved indexes per level), daily done `gl-shogi-daily-<day>`; recorded as
+practice (no board, not in DAILY_BITS). `engine.inCheck` is false for a side with no king (the attacker in tsume). Guide ja
+tsume-shogi-toha (English source `what-is-tsume-shogi` is `noEn`), examples cut from tsume.json by `/home/claude/tools/shogi/tsume_article.py`
+(indexes 1:0, 1:3, 3:3: keep those problems in place if the file is regenerated, or re-run the script). Test `/home/claude/tests/shogi/tsume.py`.
+
+## Go (囲碁 / 바둑, 21 Nov 2026)
+`src/games/go/` (id `go`; slugs go-game, juego-go, jogo-go, go-oyunu, jeu-de-go, go-spiel, go-gioco, gra-go, go-spel, ja igo, ko baduk (each market's biggest term, Ahrefs 21 Nov: FR jeu de go 5.9K, TR go oyunu 1.9K, DE go spiel 1.7K, PL gra go 1.5K; titles in gameSeo.go);
+names Go / 囲碁 / 바둑; JP 囲碁 28K KD 30, KR 바둑 4.9K KD 65). Look C 「白磁と青磁」 of the approved Go canvas (pale paulownia board, celadon
+cards and bowls, flat matte stones, move numbers on demand; own Cozy frame, upright only). `engine.ts` (pure, shared with the worker and
+the table): 9/13/19 lines, index = row × n + col, cells 0/1/2, simple ko, no suicide, two passes or `maxPlies` end it and `finish` counts
+the Japanese way (`count`: territory + prisoners, komi 6.5); dead stones by `deadStones` (play-outs from the end position, SEEDED from the
+game so the table and both pages agree). `Fast` = padded board with chains and pseudo-liberties (atari test count × sumSq = sum²) for
+play-outs; Hops = UCT + RAVE (`search`, ~12K play-outs/s on 9×9, 3.5K on 19×19): Easy 0.15 s + noise, Normal 0.55 s, Hard 1.6 s (× 1.25 / 1.5
+on bigger boards). He passes when the other side passed and he leads on the count, or when no empty point touches both colours
+(`openPoints`) and nothing live can be taken. Sims `/home/claude/tools/go/sim.ts` (9×9: Normal beat Easy 4–0, Hard beat Normal 5–1),
+`plugsim.ts`, `dead.ts`. Page: touch screens tap twice (ghost then stone), Pass, Take back (vs Hops two plies), Resign, Hint via Hops'
+face; the end shows territory squares and faded dead stones. Online 1v1: turn plugin `tables/src/plugins/go.ts` (option `size` 9/13/19,
+label `opt.board`; Black swaps by round, `{at}` with −1 = pass, resign act, Hops = Normal at 200 ms, `turnS` 45). Diagram kind `go`
+(`GoDiagram.tsx`: X/O stones, b/w dead, x/o territory, * ring, ! no-play, labels). Guides (`/home/claude/tools/go/articles.py`): en
+how-to-play-go, ja igo-rules (囲碁 ルール 3.9K KD 0 + 囲碁ルール 1.8K); KR 바둑 두는법 30, so no Korean guide. Page guides
+`/home/claude/tools/go/guides.py`. Cover `goCeladon`. Music gameMusic `go`. Tests `/home/claude/tests/go/play.py` (desktop ja to a count,
+phone en resign, 19×19/13×13 shots), `net.py` (two browsers to a counted end).
+
+## Daifugō / President (大富豪, 21 Nov 2026)
+`src/games/daifugo/` (id `daifugo`, /games/president-card-game/, ja /ja/games/daifugo/; Ahrefs JP 大富豪 32K KD 8 (shared with TV dramas),
+大富豪 ルール 6.0K KD 1 (+ ルール 一覧 2.0K), 大富豪 オンライン 2.9K, 無料 1.6K; US president card game 1.1K KD 4; everywhere else under 900.
+DE "Arschloch Kartenspiel" 1.4K KD 0 left out on purpose: the name is vulgar). Neon izakaya look (lanterns 酒/宴), own Cozy frame, upright
+only (`UPRIGHT`). `engine.ts`: 53 cards (`JOKER` 52, id = rank × 4 + suit, rank 0 = 3 … 12 = 2), 4 seats (you, Mika left, Hops top, Ren
+right), plays = sets 1–4 or runs of 3+ in a suit (joker fills one gap / extends a set), ♦3 starts the first game, 8 cuts the table (8切り),
+4+ of a kind = revolution (革命), the lone joker loses to ♠3 (スペ3). From game 2 the ranks swap cards (大貧民 → 大富豪 2 best, 貧民 → 富豪 1;
+`owe`, the rich give back their choice in phase "give"). Bots: Easy loose, Medium cheapest by `cost` (holds joker/2s while the hand is big),
+Hard = 14 guesses of the hidden hands × the 6 cheapest plays + pass, played out by Medium (`rollout`, ~10 ms; sims
+`/home/claude/tools/daifugo/sim.ts`, `hardsim.ts`). Match of 3 or 5 games (`gl-daifugo-pick`), points 3/2/1/0 per place. Teach me = the Hard
+move. Guide: ja daifugo-rules (大富豪 ルール; English source `president-card-game-rules` is `noEn`), diagram kind `daifugo`
+(`DaifugoDiagram.tsx`). Cover `daifugoNeon`. Music gameMusic `daifugo`. Test `/home/claude/tests/daifugo/play.py` (phone + desktop, en +
+ja, a 3-game match to the end card). Cozy end cells: a word value (a rank) of 7+ characters gets the smaller `.long` size.
+Online (21 Nov 2026): turn plugin `tables/src/plugins/daifugo.ts`, 2–4 people (engine seats without a person are Hops at Medium inside
+the plugin, named Sora/Mika/Hops/Ren by engine seat), option `length` 3/5; moves `{cards}` / `{pass}` / `{give}` (every owing person at
+once, `pending`) / `{next}`; each seat sees the game turned so it is seat 0, other hands as −1s; the winner is decided between the people
+only. On a tight online table (`data-online`) the field never catches taps (`.field { pointer-events: none }`, buttons above it).
+Two-browser tests: `/home/claude/tests/cardsnet/net.py koikoi|daifugo` (the local guest limit lives in D1 `attempts`: clear it between many runs).
+
+## Reaction Time Test (반응속도 테스트, 21 Nov 2026)
+`src/games/reaction/` (id `reaction`, /games/reaction-time-test/, ko 반응속도 테스트 80K KD 6 + 반응속도 9.7K; "Signal Lab" look, own Cozy frame).
+`engine.ts` (shared with the table): five tries (`TRIES`), seeded waits 1.5–4.5 s and Aim spots (`plan(seed)`), times clamped 100–1500 ms
+(`clampMs`), a too-soon tap = `EARLY` (0, costs the try, left out of `average`), points 500 − ms (`pointsOf`), words from fixed
+thresholds (`tierOf`, sound ×0.88, aim ×1.9; never a claim about other players). Tests: Sight (red → green; the field's `data-step` is
+set straight on the element and the clock starts at the rAF of the frame that shows it), Sound (`beep()` on audioCtx, its output
+latency added) and Aim (target at `spot`, rendered with `flushSync` before that frame; only a tap on it counts). Tap times use
+`e.timeStamp`; any key works for Sight/Sound (not Tab/Escape/F-keys). Board: only Sight, recorded `reaction-ms` with `board: avg`
+(API mode `ms`, MIN board, kind "ms" shows "n ms"; a score under 100 ms is refused); Sound/Aim are `practice`. Bests
+`gl-reaction-best-<test>`, pick `gl-reaction-pick`. Challenge = race plugin `tables/src/plugins/reaction.ts`: both get the same signals at
+fixed moments (`signalAt`, `RACE_LEAD`, `RACE_GAP`), the browser sends its tries so far, the table refuses a try before its signal
+(1.5 s slack) and scores the points (duration 37 s; worst case 33.3 s). Tests: `/home/claude/tools/reaction/plugsim.ts`,
+`/home/claude/tests/reaction/play.py` (phone + desktop, Sight with an early tap, Aim). Content: `/home/claude/tools/reaction/content.py`.
+
+## Typing Practice (타자연습, 21 Nov 2026)
+`src/games/typing/` (id `typing`, /games/typing-practice/, ko 타자연습 164K KD 55 + 타자 연습 12K; "Study Desk" look from the approved Korean
+mockups, own Cozy frame). The line sits on paper and is typed into a REAL text box under it, so every input method works (Korean IME,
+phones' keyboards): composition is never judged until it ends (`compFrom`, `marks` shows composing letters as `pend`, never red).
+`engine.ts` (shared with the table): speed = keystrokes a minute (`keystrokes`: Hangul by 두벌식 keys, `hangulKeys`, shifted doubles 1 key,
+compound vowels/finals 2; Japanese = romaji letters of the reading, `toRomaji`; else 1 a character), shown as 타 (ko), 打/分 (ja) or WPM
+(÷5, `shown`); Japanese types the READING (`Item.r`, hiragana, no punctuation; `normalize` turns romaji/katakana into hiragana and keeps
+the half-typed romaji as `pending`; words lines are typed without spaces, `wordStarts` keeps the gaps on paper). Kinds: Key positions
+(`keyLines` from the layout rows; Korean keys space-separated so the IME types each jamo alone), Words (`words/<l>.json`, top 500 from
+wordfreq spelling kept only when Word Hive's filtered list has the word; ja from Word Ladder's kana lists; `/home/claude/tools/typing/words.py`),
+Short sentences (`text/<l>.ts`: old proverbs + lines written for GameLake; `/home/claude/tools/typing/texts.py` writes the Latin ones),
+Long passages (written for GameLake; Japanese split into lines with "\n"). Texts and words load per language with `import()`.
+`layouts.ts`: the keyboard map on computers only (next key yellow, finger colour per key, `fingerOf`, `nextKey`; ko 두벌식, fr AZERTY, de
+QWERTZ, tr Q). Paste and drop are blocked; boards (Sentences `solo` and Daily) need 95% accuracy and ≤ `MAX_KPM` 1800 (the API refuses
+typing scores above `TYPING_MAX`, same number). Daily = 5 sentences per language per day (`dailyPicks`), one go (ONE_SHOT), bit appended to
+DAILY_BITS. Challenge = race plugin `tables/src/plugins/typing.ts` ("first", byLocale): the seed picks 3 sentences on each page, the
+browser reports sentences done (`n`), the table only takes n+1 and ≥ 1.5 s apart. Tests: `/home/claude/tools/typing/plugsim.ts`,
+`/home/claude/tests/typing/play.py` (ko phone through CDP IME composition, en with a typo, ja romaji words, key positions) and `audio.py`.
+
+## Word Chain (끝말잇기 / しりとり, 21 Nov 2026)
+`src/games/wordchain/` (id `wordchain`, /games/word-chain-game/, ja しりとり (slug shiritori), ko 끝말잇기; Ahrefs: US word chain game 12K KD 12,
+JP しりとり 11K KD 5, KR 끝말잇기 1.3K KD 7; "Hanji Scroll" look from the approved Korean set-2 mockup; own Cozy frame). `engine.ts`: `endOf` /
+`startOf` / `startsFor` (Korean 두음법칙 via `dueum`: ㄹ → ㄴ/ㅇ, ㄴ → ㅇ before i-like vowels; Japanese: ー uses the kana before, small kana
+count as big, a word ending in ん loses (`loses`); Latin: accents folded, Turkish ğ uses the letter before), `judge` (short / start / used /
+unknown / dead = a killer word nobody could follow, refused except on Hard), `hopsWord` (Easy top 2,500 words, Normal 8,000, Hard all and
+picks the word leaving you the fewest answers; Easy/Normal sometimes "can't think of one"), `normalize` (Japanese romaji/katakana → hiragana),
+`dailyStart`. Dictionaries `words/<l>.json` (most common first, loaded with import()) are GENERATED by `/home/claude/tools/wordchain/words.py`
+(wordfreq ∩ Hunspell base forms from npm dictionary-<l> in /home/claude/dl/wc, German nouns kept; ko/ja from the other games' filtered lists;
+LDNOOBW + every language's pork words + the English ones; SOURCES.md). Modes: vs Hops Easy/Normal/Hard (boards easy/medium/hard = your
+points), Same device 2–4 players (out on time-out, last one standing; not recorded), Daily (today's start word per language, 60 s alone,
+ONE_SHOT, board daily). 15 s a turn on the incense stick. Real text input (IMEs work; Enter while composing sends after compositionend).
+Teach me = Hops whispers a word (run becomes practice). Online 2–4 (21 Nov 2026): turn plugin `tables/src/plugins/wordchain.ts`
+(the tables Worker imports all 12 dictionaries, ~0.8 MB gzip, and judges every word at Normal; `{word}` / `{give}`; time-out, give up
+or a ん word puts that seat out, the chain carries on, last one standing wins; Hops = Normal for empty seats; `turnS` 15, `byLocale`);
+the page draws the table's chain (`links`), other people's cards in Hops' colours. Sim `/home/claude/tools/wordchain/plugsim.ts`.
+Music gameMusic `wordchain` (harp, rim). Cover `wordchainHanji`. Tests: `/home/claude/tools/wordchain/sim.ts` (Hops vs Hops in 12 languages,
+두음법칙, ん, romaji), `/home/claude/tests/wordchain_play.py` (desktop vs Hops, phone Korean Daily to the end card).
+
+## Maze (미로찾기, 21 Nov 2026)
+`src/games/maze/` (id `maze`, /games/maze/; names from Ahrefs in games.ts: tr labirent 26K, fr labyrinthe 22K, pt labirinto 14K, pl labirynt
+13K, de labyrinth 11K, ja 迷路 (slug meiro), ko 미로찾기 1.3K KD 0; "Lantern Garden" look from the approved Korean set-2 mockup
+https://claude.ai/artifact/AjCvvJC7VQWLjNNX3JMunJ; own Cozy frame). `engine.ts` (shared with the table): a perfect maze carved from a seed
+(`makeMaze`: depth-first walk, `open[i]` bits N1 E2 S4 W8, row-major, held upright; start top-left, exit bottom-right), `dist` = steps to the
+exit, fireflies in dead ends ≥3 steps off the way (`flies`, spread out), sizes `SIZES` Easy 10×14 (3 flies), Normal 16×22, Hard 24×34
+in the dark; `route` (drag never jumps more than 5 cells), `walk` (N E S W letters), `starsOf` (1 out, 2 half the fireflies, 3 all).
+`draw.ts`: wide screens draw the maze turned (`layout` picks the bigger cell; `screenDir` maps arrow keys), the hedges/gravel are painted
+once per size (`paintStatic`), each frame draws the trail (the way from the start: stepping back shortens it), fireflies, Teach me's lit
+steps, the moon gate, the lantern and Hard's dark. Keys glide along corridors to the next junction, dead end, firefly or the gate.
+Boards: every board is a TIME (seconds, fewest first): API `TIME_GAMES` = maze, modes easy/medium/hard/daily, `board: secs`; Teach me
+makes the run `practice`. Daily = today's Normal maze (`maze-<day>` seed), one go (ONE_SHOT, bit appended to DAILY_BITS). Challenge =
+race plugin `tables/src/plugins/maze.ts` ("first"): the browser sends its whole trail (≤4/s), the table walks it, refuses hedges and
+trails longer than 4 + 24 steps a second, done at the gate. Music: gameMusic `maze` (dusk, bells, low flute, pad). Cover `mazeGarden`.
+The trail timer reads `table` through a ref (useTable returns a new object every render and the clock re-renders often: with `table` in
+its deps the timer was reset before it ever fired and no trail reached the table), and resends every second while the table's `mine.at`
+lags (a trail faster than `MAX_STEPS_PER_S` so far is refused). Tests: `/home/claude/tools/maze/plugsim.ts` (plugin + 300 seeds a size), `net.py` (two browsers,
+seed read off the socket, keys to the gate), `/home/claude/tests/maze/play.py` (phone drags / desktop keys
+today's Daily to the end card; `daily.ts` prints the maze), `hard.py` (dark night, phone full screen).
+
+## Yut Nori (윷놀이, 21 Nov 2026)
+`src/games/yutnori/` (id `yutnori`, /games/yut-nori/ in every language; ja ユンノリ, ko 윷놀이; Ahrefs KR 윷놀이 3.9K KD 13; "Seollal Courtyard" look
+from the approved Korean set-2 mockup; own Cozy frame). `engine.ts` (shared with the table): 29 spots (0 = 출발 bottom-right, 0–19 the edge,
+20–28 the diagonals, `CENTRE` 22), `ROUTES` (edge, from corner 5, from corner 10, from the centre); a piece is `{at, r, step}` (−1 waiting,
+−2 home); stopping on a corner or the centre switches route (`settle`), stepping past 출발 is home, stopping on it is not; `throwSticks`
+(flat side up 0.6 each; stick 0 alone flat = 빽도 −1), `addThrow` (윷/모 owe one more throw), `movesFor` (stacks move as one), `play`
+(stacking, catching = one more throw), `turnDone`/`nextTurn`, `hopsMove` (Easy half random, Normal greedy, Hard also weighs the danger of
+the landing spot), `spotXY` for drawing. Turn flow: throw while throws are owed, then use the banked throws in any order (chips when there
+are several); a fine pointer moves on click, a finger taps once to show the landing ghost and again to move. Every change goes through
+`present` (sticks tumble, or the stack walks spot by spot), online events through a queue. Modes: vs Hops Easy/Normal/Hard (vs game,
+`finishVs`), Same device 2–4 (`2p`), Online 2–4: turn plugin `tables/src/plugins/yutnori.ts` (the table throws; `{throw}` / `{piece, roll}`,
+Hops = Normal for empty seats and timeouts, `turnS` 25). No Daily (the mockup has none). Music gameMusic `yutnori` (harp, flute, rim).
+Cover `yutnoriMat`. Tests: `/home/claude/tools/yut/sim.ts` (plugin bot games for 2–4 seats; Normal beats Easy ~70%, Hard beats Normal ~59%),
+`/home/claude/tests/yut/play.py` (desktop vs Hops and Korean phone 2 players to the end card), `net.py` (two browsers quick-match on
+wrangler dev + pages dev, played to the end). Content: `/home/claude/tools/yut/content.py`. House rules on the start card and as table
+options (`pieces` 4/2, `backdo` on/off; labels in onlineStrings `opt.pieces`/`opt.backdo`, kept in `gl-yutnori-rules`; `newGame(n, rules)`,
+`State.back`, `throwSticks(rand, back)`). Not built from the mockup: teams.
+
+## Janggi (장기, 21 Nov 2026)
+`src/games/janggi/` (id `janggi`, /games/janggi/ in every language; ja チャンギ, ko 장기; Ahrefs KR 장기 1.0K KD 40; "Honey Wood" look from the
+approved Korean set-2 mockup; own Cozy frame, dark-wood --cz colours). `engine.ts` (shared with the table and the bot worker): 9 × 10 points,
+index = rank × 9 + file, 한 (red) on top, 초 (green) at the bottom moves first; cell = type | side << 3 (1 궁 2 사 3 상 4 마 5 차 6 포 7 졸);
+`SETUPS` = the four 상차림 (한's row is mirrored so each side reads its own left to right); palace diagonals (`DIAG`), `pieceMoves` (포 jumps
+exactly one non-포, can't take 포, palace diagonal over the centre; 마/상 blocked on the way; 졸 forward/sideways + forward palace diagonals),
+`legalMoves` (never leave your general in check), `apply` (mate; 빅장 = the generals face on an open file and the next move doesn't break it →
+points; two passes in a row or `MAX_PLIES` 200 → points; 차13 포7 마5 상3 사3 졸2, 한 +1.5), `canPass` (not in check), `bestMove` (pseudo-legal
+alpha-beta with captures-only quiescence; Easy depth 1 + wide noise, Normal 2, Hard iterative to 4 in 1.5 s; runs in `bot.worker.ts`), `why`
+(Teach me's reason: take / check / save / develop). Page: tap a piece, dots / rings show its moves, last move in gold, a checked general
+pulses; pieces slide (stable ids per piece); you play 초 vs Hops (Hops gets a random 상차림), Two players flips the board to the side to move;
+with no legal move and no check the turn passes by itself. Online 1v1: turn plugin `tables/src/plugins/janggi.ts` (seats swap 초 by round,
+both 마상마상, `{from,to}` / `{pass}`, Hops = Normal at 200 ms, `turnS` 60). Music gameMusic `janggi` (dusk, nylon, pad). Cover `janggiWood`.
+Tests: `/home/claude/tools/janggi/sim.ts` (Normal beats Easy 10–0, Hard beats Normal 6–0), `/home/claude/tests/janggi/play.py` (desktop vs Hops,
+Korean phone two players, random legal moves to the end card), `net.py` (two browsers online to the end). Content: `/home/claude/tools/janggi/content.py`.
+Move list (기보): `State.hist` (type × 10000 + from × 100 + to, +1000000 for a take, −1 a pass), shown beside the board when the frame has
+≥ 200 px to spare (computers). Online each side gets a random 상차림 every round (the table's rand).
 
 ## Cozy revamps: Word Guess, Mahjong, 2048 (18 Nov 2026)
 Shoaib approved the "Cozy game revamps" canvas (https://claude.ai/artifact/R6M2kdDQz8ahfADrdaZ3Aw); the shell (modes, Hops, end card) stays
@@ -51,21 +391,191 @@ standard, the stage, board, keys and cover take the game's own look. Fonts load 
 - 2048 "Terrazzo": speckled stone per value (sand → terracotta → olive → teal → indigo → plum → brass 2048) on a slate board, numbers in
   Space Grotesk (`/fonts/terrazzo.css`), brass Teach me; diagrams (GridDiagrams `TILE`) use the same stones.
 - Covers `wordguessCafe`, `mahjongPorcelain` (and the Christmas Mahjong cover's faces), `g2048Terrazzo` in covers.js (fonts Fraunces and
-  Space Grotesk added to scripts/covers/fonts). Still open on the canvas: Jigsaw (Summit / Pressed Flowers), and each game's own start card,
-  end card and full screen (mockups in rows at the bottom of the canvas, waiting for Shoaib).
+  Space Grotesk added to scripts/covers/fonts).
+- Jigsaw "The Gallery" (20 Nov 2026, Shoaib picked B of three on the canvas, boards JigsawGallery / JigsawGalleryPc): own frame (Cozy kit:
+  CozyBar with time / pieces / moves, CozyStart with piece counts per difficulty, Daily and Challenge cards, `cozyEnd`), teal gallery wall
+  (scene `jigsawGallery`), the canvas draws the gilded frame round the board (`FRAME_PHONE`/`FRAME_WIDE` in table.ts, the layout leaves room
+  for it) and a velvet bench as the tray; a brass picture light above and a brass plaque (picture name, sponsor link, Christmas caption)
+  under the canvas; Ghost / Edges / Picture in the dock; gold for Teach me and the snap glow. The canvas stays mounted behind the start
+  card (`hidden`; the Table lives on it), Play carries on with the game in progress if it's the mode picked. The Christmas page uses it too.
 - Water Sort "Perfume Atelier" (approved mockup on https://claude.ai/artifact/1XcA8dzx55NgJd2HsrnTn1): crystal flacons (`.glass` + `.cap` =
   stopper, gold collar, neck) on white glass shelves (`.row::after`), 12 scents as light/mid/deep gradients (`COLOURS` light/fill/deep,
   symbols kept), gold ring when picked, gold stopper + glow when finished (the lily cork is gone, words in all languages say gold stopper),
   plum arrow for Teach me, blush scene with a gold `arch`, its own win card (`atelierEnd` via `endSkin`, Cormorant from `/fonts/cormorant.css`).
-  Diagrams (Diagram.tsx `WS`) use the same scents. The Matcha Café / Moonlit Apothecary looks from the Themes board are not built yet.
+  Diagrams (Diagram.tsx `WS`) use the same scents.
+- Water Sort looks (20 Nov 2026, Shoaib approved the Themes board): rewards of kind `sort` (`SORT_LOOKS` in rewards.ts: atelier for everyone,
+  matcha at level 20, moonlit for the 7-day-streak badge; tab "Water Sort looks" in Me → Rewards, swatch `rwSort`). `watersort/looks.ts`:
+  per-look palettes in the SAME colour order (names and symbols never change), own music (`musicFor`, the Velvet romance band) and pour sound
+  (`pourSound`). WaterSort.tsx reads `equippedOf(profile).sort`; the start card's Look row (`LookPicker`, CozyStart's new `extra` slot)
+  equips it; vessels, shelf, end card and --cz colours change under `.matcha` / `.moonlit`; backdrops `watersortMatcha` / `watersortMoon`
+  (passed as `sceneGame`, which wins over the page's own scene).
 
 - Own frame for all four (18 Nov 2026, Shoaib: "like Ragdoll Ruckus / Rooftop Scramble", built as the phone + PC mockups on the canvas):
   kit `src/games/shared/cozy/` (`Cozy.tsx`, `cozy.module.css`, strings in `strings.ts`, 11 locales). GameShell `edge noCoach hideModes
-  stats={null} hopInside noAudio look endSkin`; the game's own bar `CozyBar` (Menu, title + mode, stats, sound, music, `HopChip quiet`,
+  stats={null} hopInside noAudio look endSkin`; the game's own bar `CozyBar` (Menu, title + mode, stats, ONE sound button = the shared
+  `AudioMenu` with Sound and Music switches, coloured from the game's --cz-* via --am-* in cozy.module.css (21 Nov 2026, Shoaib), `HopChip quiet`,
   full screen enter/exit via `gl-want-full`/`gl-want-exit`); start card `CozyStart` first (difficulty tiles, Daily and Challenge cards,
   Play; the pick is saved in `gl-wg-pick`/`gl-mj-pick`/`gl-2048-pick`/`gl-watersort-pick`), a `?table=` code, `#daily` or a Together
   `?play=` link skips it; end card `cozyEnd` (Water Sort keeps `atelierEnd`); full screen is edge to edge (`useCozy().rootProps` puts
   `data-gl-whole` and the stage height on the root, the shell's bar is hidden). Each game sets the `--cz-*` colours in its own `.look`.
+  Full-screen corners (21 Nov 2026, Shoaib: "we are repeating this mistake"): the stage's own `--scene-radius: 17px` (minesweeper.module.css
+  `.stage`) sits closer to the backdrop than any game's look, so a game's `--scene-radius: 0` never reached it and every Cozy game showed
+  rounded corners with navy behind. Fixed ONCE in shell.module.css: `html.gl-full .stage.stageEdge { border-radius: 0; --scene-radius: 0 }`
+  covers every edge game. Check with `/tmp`-free `/home/claude/tests/fullscan.py` (all game pages on a phone in full screen, corner pixels).
+  The Challenge (online) card takes the same colours: `OnlineOverlay look={cz.online}` (21 Nov 2026, Shoaib: it showed the standard
+  navy/lime card). In full screen `.look.look` sets `--scene-radius: 0` (the scene layer was rounded and navy showed in the corners
+  on phones) and paints `--cz-full-bg` itself (the fixed `[data-player]` can't read the game's variables).
+
+## Card games: the card-room frame (21 Nov 2026)
+Shoaib approved the canvas "Card games: own frame" (https://claude.ai/artifact/TkijpPaaaaHvCZhoNRKsrY): all 21 card games (Solitaire, Spider,
+FreeCell, Pyramid, TriPeaks, Golf, Hearts, Spades, Batak, Pinochle, Belote, Crazy Eights, Cribbage, Okey, Scopa, Briscola, Tressette, Scala 40,
+Burraco, Machiavelli, Truco) sit in one shared frame drawn by GameShell when a game passes `room={{ id, title }}` (kit `src/games/shared/cardroom/`):
+- `inRoom()` in GameShell turns on `edge noCoach hideModes hopInside noAudio`, takes `stats`/`below` off the shell and hands them, the modes and
+  the game's children to `RoomFrame.tsx`: walnut bar (Menu = start card, `HopChip quiet`, title + mode, the game's stats, `AudioMenu` with the
+  table's track, full screen; phones put stats and buttons on a second row), the table in a wooden rail on the game's own felt (`--felt-a/b`
+  from `rooms.ts`), the game's `below` in a dock under it (`barBelow: true` puts it in the bar instead: the patience games' Undo/New game),
+  the start card (How hard tiles from the game's own modes, Daily deal / Online / Challenge cards, Play; pick kept in `gl-room-pick-<id>`;
+  a `?table=`, `?play=` or `#daily` link skips it) and `roomEnd` (cozyEnd in wood and brass, Hops' face as the stamp). Site tokens
+  (`--splash` brass, `--surface*` walnut, `--ink` cream) are set on the look, so each game's own buttons and the online card follow; hard-coded
+  lime in the card games was replaced by `var(--splash)` (21 Nov). Full screen is edge to edge like the Cozy kit (`useCozy().rootProps`).
+- Games with their own setup step pass `options` (groups of choices shown on the start card, e.g. players 2/4, game length, Blind Nil on/off),
+  `onPlay(mode)` (deals with them), `inPlay` (Play with the same mode just goes back to the hand) and `ask` (the game wants its setup: the
+  start card opens again). Spades, Batak, Pinochle and Belote lost their own "New game of …" boxes; the Italian games and Burraco keep their
+  in-table panel only as a fallback. Strings in `cardroom/strings.ts` (12 locales; the rest from the Cozy kit's strings).
+- Music: each table its own track (`tunes.ts`: `tableTrack(spec)`, one synthesized band with comp patterns block/arp/strum/waltz/stride/
+  offbeat/trem/milonga/sparse, basses walk/pluck/oompah/habanera, grooves brush/swing/waltz/tarantella/milonga/darbuka/shuffle/bossa/folk/
+  polka/pop/shaker, leads with their own scales; voices and reverb from velvet/romance.ts). Specs and gains in `rooms.ts` (rendered RMS
+  ~0.028 like the Velvet tracks, peaks < 0.3; check with an OfflineAudioContext render), names per locale in `ROOM_STRINGS.tracks`. Off until
+  the player turns music on, like every game.
+- The default card back `/cards/back.svg` is navy with a brass lattice (the lily pad is gone). Covers: `scripts/covers/cardroom.js`
+  (`window.ROOM_COVERS`, loaded before covers.js and spread last into `COVERS`): the game's felt in a walnut rail with a brass line under a
+  warm light, French cards drawn there, Italian/Spanish cards from covers.js's `itCard3` / `spCard`.
+- Phones on their side (21 Nov 2026, Shoaib: Cribbage and Pyramid were cut off sideways; "if a game is better played in portrait, skip landscape"):
+  every card game shows RoomFrame's "Turn your phone upright" card (`useSideways`, `.turnCard`, `turnTitle`/`turnSub` in 12 locales) and full screen
+  locks portrait on touch screens (`toggleFull` from edgeFrame). Computers with a short window are not affected.
+- Klaverjassen, Toepen and Plump joined the room (21 Nov 2026, Shoaib: "you missed these 2"): felts bruin-café baize, oak bar, Nordic blue;
+  tracks Café Waltz / Bar Polka / Midsummer Polska; their own setup boxes moved onto the start card (`options`: deals/limit, rules,
+  trump choice, laundry, preset, length; `setRule` saves them); covers in cardroom.js (beer mats `mat()`). 24 card games in the room now.
+- A new card game (or board game, see below): add a `RoomId`, its felt and tune to `rooms.ts`, its track names to `strings.ts`, pass `room` to GameShell, and a cover
+  function in cardroom.js. Fonts: DM Serif Display self-hosted (`/fonts/cardroom.css`).
+
+## Board games: each its own frame (21 Nov 2026)
+Shoaib approved the canvas "Board games: own frame" (https://claude.ai/artifact/8jUNqhUyS8BfrJQ9GP1ZmM; project doc gamelake-board-games-frames):
+Chess, Checkers, Backgammon, Ludo, Reversi, 4 in a Row, Sea Battle, Dominoes and Mancala use the card-room frame mechanics (GameShell `room`,
+`board: true`) but each has its OWN look, not walnut: `ROOMS[id].theme` in `cardroom/rooms.ts` (bar, line = accent, ink/muted, card, serif,
+font css, `light` for Ludo) becomes the walnut/brass/cream tokens through `roomStyle()`, and `felt` is the game's desk. room.module.css
+reads `--rail-a/b`, `--card-a/b`, `--glass` (no hard-coded walnut). Title fonts self-hosted in `/fonts/boardroom.css` (Playfair Display,
+Cinzel, Bebas Neue, Baloo 2, Marcellus; OFL in LICENSES.txt); Lilita One from applegame.css. Board games show their cover on the start card
+(`.boardIcon`), "2 players" is a side card (`twoSub`), and RoomFrame's turn card is skipped (`board`): they're in `UPRIGHT` instead.
+Each has its own track (`rooms.ts` tunes, names in `ROOM_STRINGS.tracks`, RMS ~0.028). Setup steps live on the start card: Backgammon
+(match length, cube), Ludo (players 2–4); the old in-board boxes are gone. Teach me is Hops' face (never a bulb button).
+- Chess: Celtic pieces (lichess-org/lila `public/piece/celtic`, MIT, Maurizio Monge) filled solid white #f7f2e8 / black #3d3935, as
+  `/public/chess/celtic/{w,b}{P,N,B,R,Q,K}.svg` (`Piece` is an <img>); maple #e0c094 / walnut #88532e squares in a walnut rim.
+- 4 in a Row: a moulded blue board: the discs sit BEHIND `.face` (holes cut with a CSS mask: hole pattern on the content box + the
+  margin ring, `mask-composite: add, exclude`), each hole's bevel is `.hole::before`; flat ridged discs, red = you, yellow = Hops
+  (`.lime`/`.orange` class names kept; the ridges are on `.disc`/`.ghost` only because the bar's turn dot reuses the colours). Guides,
+  articles (3 × 8 languages) and the `connect4` diagram say red/yellow.
+- Mancala "Village Rain": carved warm wood, dark round pits (height = width ÷ 0.4 on the 100 × 40 board), glass stones in THREE colours
+  (amber, sea-glass teal, pearl: Shoaib "2–3 colours are enough"). Ludo: classic red/green/yellow/blue, flat tokens (`TokenArt`), no lily
+  pads; the start area is a "yard" (base/Haus/écurie/boet/陣地… per language). Sea Battle "Night Watch": a parchment sea chart, labels
+  "Your waters" etc. Checkers: red and cream squares, mahogany frame (pieces stay teal/cream: the guides name them). Backgammon:
+  mahogany case, green field, cream/red points (checkers stay green/wood: guides and diagrams name them).
+- Covers: one scene each, rendered from the canvas generator (`/home/claude/tools/boards/covers/themes.py`, `LOCAL=1`), not covers.js.
+- Ludo and Sea Battle articles (21 Nov 2026): yards/bases, red token (you), green token, sea charts and waters in every language
+  (`/home/claude/tools/boards/arts.py` + per-language maps); the Sea Battle diagrams are the parchment chart (`SEA` in Diagram.tsx).
+  The guest names (`GUEST_WORDS` in functions/api, e.g. Lily557) still lean on the old pond words.
+- `Particles` maps a stage point onto its canvas by both rects (the room frame puts the canvas under its bar): ripples land on the piece.
+- Full screen (21 Nov 2026, Shoaib: boards sat small with "so much space"): RoomFrame measures its table (ResizeObserver) and sets
+  `--room-w`/`--room-h` on `[data-room-table]`; each board game's CSS has a `:global(html.gl-full) [data-room-table] …` rule sizing the
+  board from them (read only in full screen, where the table's height is fixed, so no feedback). Board tables are centred there and
+  scroll (`justify-content: safe center`) so Chess's review never gets cut off. Sea Battle sizes in code (`full` lifts its 440 px cap).
+- No music in concentration games (Shoaib, 21 Nov 2026): Chess, Checkers, Reversi, Backgammon, Mancala have no `tune` in rooms.ts
+  (`roomQuiet` → GameShell `noMusic`, AudioMenu Sound only). Ludo, 4 in a Row, Sea Battle, Dominoes keep theirs.
+- Chess's controls and review panel are walnut/brass (the old teal is gone from chess.module.css; keep new colours in that palette).
+- Part 2 (21 Nov 2026, Shoaib approved the canvas "Board games part 2: own frame", https://claude.ai/artifact/KJQs8yDhPau8yXmKcDf7Qx):
+  Chinese Checkers "Birch & Glass" (birch star, drilled holes, glass marbles: you ruby, Hops cobalt; players 2/3/4/6 on the start card),
+  Nine Men's Morris "Slate & River Stones" (slate in an oak frame, chalk lines, quartz/basalt pebbles, copper hints; "No flying" Off/On on
+  the start card), Dots and Boxes "Notebook" (graph paper, blue ink you, red pencil Hops, hatched boxes, yellow highlighter for Teach me;
+  grid + players on the start card), Tic-Tac-Toe "Chalkboard" (green slate, wooden frame, white chalk X, yellow chalk O, rough edge =
+  `#ttt-chalk` SVG filter). Chinese Checkers and Morris have no music; Dots ("Study Hall") and Tic-Tac-Toe ("Recess") have room tracks.
+  Their setup dialogs are gone (`options`, `onPlay`, `ask`). Guides, articles and diagrams say the new colours (star/dotsboxes/ttt
+  diagrams); "pond friends" lines dropped. Covers from `/home/claude/tools/boards2/covers.py` (draws with the canvas generator `gen.py`).
+
+## Puzzle and quiz games: own frames (21 Nov 2026)
+Shoaib approved the canvas "Puzzle and quiz games: own frame" (https://claude.ai/artifact/8wFoYujgU1Yq3dpZKRNvZa): all eight use the room frame
+(GameShell `room`, `ROOMS` in cardroom/rooms.ts, track names in cardroom/strings.ts; Sudoku, Flag Quiz, Map Quiz and Christmas Quiz have no music: Shoaib, 21 Nov 2026, no music in quizzes; all of them play upright only (`UPRIGHT`)). Minesweeper, Sudoku and Word Search
+lost their own lake frames (top row, Hops line, own end cards): GameShell now draws bar, start card and end card (`end` = an EndCard built from
+the game's endInfo / raceEnd). minesweeper.module.css stays: GameShell, Coach, ModeSeg, Online and other games still import it.
+- Minesweeper "Spring Meadow": `meadow.module.css` (two-tone grass, sand when dug, coloured numbers in Baloo 2, red pennants, iron mines,
+  daisies on some squares); the life ring is a lucky clover; every lake/pufferfish line in strings, quick start, page guides and articles
+  became meadow/mines in 12 languages. Diagram kind `mines` draws the meadow (orange spiky mines and green ticks stay: the guides name them).
+- Sudoku "The Puzzle Book": an open hardback (`.book` is a size container: ≥760 px a spread, keys and tools on the left page, the printed
+  grid on the right; narrower one page). Givens in Fraunces, your numbers in blue Caveat ink (`/fonts/velvet.css` loaded by the game).
+- Word Search "Botanical Field Notes": paper sheet + pinned notes card (beside the sheet ≥760 px), watercolour washes (`INKS`), Marcellus.
+  The Christmas / New Year / Valentine pages keep their cards and get festive rooms (wordsearchXmas/Ny/Val).
+- Memory Match: three looks, worn like Water Sort's (`MEMORY_LOOKS` in rewards.ts, kind `memory`: Zellige Tiles for everyone, Cosmic
+  Postcards level 8, Island Explorer level 15; Rewards tab "Memory looks"). `art.ts`: `ART[look]` = 18 pictures per look with the same ids
+  (a board is the same game in every look; names `pics[look]` in 12 languages), `BACKS[look]` the card back. PIC_COUNT is 18 (was 36: the pond
+  pictures are gone); the Daily leaves out six a day (`dailyLayout`). Size, look (locked tiles show the level: RoomOption items take `locked`)
+  and players are on the start card; the in-game setup dialog is gone.
+- Nonograms "Cross-Stitch": aida linen, red X stitches, tan dots for marked squares, Patrick Hand clues. Its diagram keeps its legend colours.
+- Flag Quiz "Passport Desk" (passport page, stamp flag, luggage-tag answers; Flags / Capitals / Europe capitals on the start card,
+  `kindLabel`), Map Quiz "Explorer's Chart" (parchment, cream countries, sage/ochre/copper/rust for found, red ink target), Christmas Quiz
+  "Game Show Night" (marquee-bulb question board, red/green/gold/blue answers; pack and number of questions are room `options` on the
+  start card and Solo's Play goes straight to the first question (21 Nov 2026: most quits were on the old second setup screen); Party
+  still asks for players in the game; New Year page = xmasquizNy).
+- `RoomSpec.modesLabel` names the mode tiles when they aren't difficulties (Christmas Quiz: Players). Start-card tiles no longer break words.
+- Covers from `/home/claude/tools/puz/covers.py` (art in `gen.py`, the canvas generator), not covers.js (its memory() still draws the old pond art).
+
+## Online card in the game's look, and its × (fixed 21 Nov 2026, Shoaib: "major issue across all games")
+Every own-look game's online card (lobby, Play a friend, waiting, Quick match looking) takes the game's colours: the Cozy kit's
+`cz.online` reads the game's `--cz-*` (any game can use it by setting those on its look: Hangman does, a parchment card under the
+lantern), rooms set `--card-bg` on `.look`, Gomoku/Pool/Ruckus/Velvet have their own `olLook`. Every look styles the parts by `data-ol`
+(card, title, close, choice, ico, pill (unpicked too), go, ghost, cancel, code, input, optname); read-only option lines take the card's
+ink (`.optLine b` inherits). Games still in the standard frame (arcade, sports, drawing) keep the site's navy card until their own revamp. The ×: GameShell switches modes, but own-frame games keep their own
+phase, so they call `useOnlineClose(toMenu)` (Online.tsx) to go back to their start card. Room games follow Together's `?play=` links
+in RoomFrame (its mode row is hidden). No Hops on the online card or on any end card (Shoaib, 21 Nov 2026: "simpler, matching their
+themes"). Audit: `/home/claude/tests/olcard/steps.py` (every online game on wrangler dev 8788 + pages dev 8790: lobby, invite,
+looking, × and Cancel; reads `/tmp/tg.json` = [id, en slug, kind] of TABLE_GAMES).
+
+## Hops in the games: the logo face (21 Nov 2026)
+Shoaib picked the canvas "Hops as the logo" (https://claude.ai/artifact/LaQagBhhEAhaBfY3PEYEKN, tile A): inside games Hops is the
+GameLake logo tile with his face in each mood, no body, no ring or frame round him. `HopFace` (`src/games/shared/HopFace.tsx`,
+public/hop/face-<mood>.svg drawn by `scripts/mascot/hops_logo_faces.py`): HopChip (quiet chip = just the tile, a tap squashes it),
+GameShell's Hops line, Minesweeper/Sudoku/Word Search, Gomoku. The full turtle (`Mascot`) stays on site pages (Me, Daily hub, 404,
+offline) and in the arcade games' own drawings until their revamp. Moods: idle bored, think, nervous, happy pleased, win big grin, lost.
+
+## Dice and party games: each its own frame (21 Nov 2026)
+Shoaib approved the canvas "Dice and party games: own frame" (https://claude.ai/artifact/JRzR4QbAYzs12zfsFu2YW3): Yatzy "Felt Tray" (walnut tray,
+green felt, cream dice with red pips, cream clipboard sheet in Patrick Hand), Farkle "Lantern Saloon" (plank table under a lantern, bone dice,
+chalk slates, dashed amber set-aside box, Rye), Shut the Box "Harbour Tavern" (oak box, cream tiles, harbour-blue chips, brass Roll, Playfair),
+Bingo "Seaside Pier" (option A of three softer looks: sky-to-sand, pastel balls per column, cream card, coral dabs and claim, a ball cage).
+All four use the room frame (`ROOMS` yatzy/farkle/shutthebox/bingo with tracks Clubhouse Lounge, Saloon Shuffle, Harbour Waltz, Pier Pop);
+setup is on the start card (players, score sheet / 500 entry / tiles; Bingo: game, cards, speed, auto-dab, read aloud). `RoomSpec.dice` says
+"Daily dice" on the daily card, `RoomSpec.sides` shows other modes as side cards (Bingo's Caller). The "2 players" side card of a game with
+`onPlay` now starts a 2-player game straight away (it used to reopen the start card and then deal a game against Hops). The shared 3D dice
+(farkle/Dice.tsx) take their colours from `--die-a/b/c`, `--pip`, `--pip-hi`, `--pip1*` on the game's root. The dice diagram (`kind: "dice"`)
+is the saloon's plank table with amber rings. The Christmas and New Year Bingo pages use the pier's festive versions (rooms
+`bingoXmas` pine felt + holly-red bar, tracks Candlelight Waltz; `bingoNy` midnight felt + gold, Midnight Swing; `RoomSpec.icon` = their covers).
+Covers from `/home/claude/tools/dice/covers.py`; end-to-end test `/home/claude/tests/dice/play.py` (each game to its end card).
+Tic-Tac-Toe (21 Nov 2026, Shoaib: laggy on phones): no live SVG noise filter any more; the chalk grain is `/tictactoe/chalk.png` as a mask,
+marks draw as stroke-dashoffset strokes with a chalk scratch (`chalk()`), no ripple on a tap; cells and lines share `.cells` (a % padding on
+the board was measured against the parent and broke in full screen).
+
+## Word games: each its own frame (21 Nov 2026)
+Shoaib approved the canvas "Word games: own frame": Crossword "Morning Paper" (newspaper page on a breakfast table, black squares, word in
+pale yellow, square in marigold, red-pencil backspace; clue lists beside the paper on wide frames via `@container (min-width: 760px)`),
+Word Ladder "Library Ladder" (brass ladder before a bookcase, ivory tiles on walnut, target in gold, start sage), Word Quad "Type Case"
+(wooden type-case drawers, wood type sage = right spot / mustard with a dot = elsewhere / slate = out, one bar per board on each key;
+`.type` scope in wordquad.module.css), Word Scramble "Fridge Magnets" (`.fridge`: magnets on a mint door, theme on a sticky note; the
+Christmas page keeps its baubles), Word Groups "Corkboard" (index cards with pushpins, picked = yellow tape, levels yellow/green/blue/pink,
+mistakes = red pushpins). All five use the room frame (`ROOMS` crossword/crosswordXmas/crosswordVal/wordladder/wordquad/scramble/
+scrambleXmas/groups, tracks Morning Edition, Fireside Puzzle, Love Letter, Reading Room, Type Swing, Kitchen Radio, Cookie Jar, Study
+Notes; music off by default like every game) and are upright-only. The room `.look` sets `--card-bg`/`--card-scrim`, so the Challenge
+and online cards of every room game take the game's colours. Guides, articles and
+diagrams say the new colours in every language (`/home/claude/tools/words/recolour.py`, `guides.py`): diagram `wordguess` without `cafe`
+is the type case, `letters` takes `look: "fridge" | "ladder"` (none = plain, used by Hangman), `wordsearch` takes `ladder: true`,
+`crossword` is the newspaper, `groups` the corkboard. Covers regenerated from the canvas generator (`/home/claude/tools/words/gen.py`).
 
 ## Hangman: gallows look (18 Nov 2026)
 `src/games/hangman/` (id `hangman`), rebuilt to Shoaib's approved canvas "Hangman redesign mockup"
@@ -100,7 +610,7 @@ portrait lock; phones upright only), `daily: true`, appended to `DAILY_BITS` (no
   `/home/claude/tools/tangram/gen.ts` + `build.py` (hole/hull/aspect filter), entries `[piece, rot, flip, x, y]`; solved = ≥98.5% filled,
   ≤1.5% spill. Easy shows seams, Hard turns the tray; Teach me shows one piece's ghost.
 - Fruit Merge (`src/games/fruitmerge/`, names follow the "watermelon game" searches per locale): canvas, deterministic `engine.ts`
-  (11 fruits, lose after 2 s over the line), `draw.ts` fruit faces. Classic (best `gl-fruitmerge-best`) and a one-try Daily
+  (11 fruits, lose after 2 s over the line), `draw.ts` fruit faces. Spin (20 Nov 2026, Shoaib: fruit sped up spinning until the screen was hard to look at): contacts use a real friction impulse (`MU`, discs I = m r²/2) that only removes slip, never a per-contact spin push; check with `/home/claude/tools/fm/spin2.ts` (resting fruit must not spin). Classic (best `gl-fruitmerge-best`) and a one-try Daily
   (`ONE_SHOT`, seed `fruitmerge-<day>`, `gl-fruitmerge-daily-<day>` set at the start).
 Board tabs in boardModes (Word Hive Daily/Practice, Fruit Merge Classic/Daily).
 18 Nov (Shoaib): sound and music live INSIDE each game's bar: GameShell `noAudio` + the shared `AudioMenu` (`src/games/shared/AudioMenu.tsx`:
@@ -149,6 +659,31 @@ Shoaib: "navy container in full screen"): the root carries `data-gl-whole` (the 
 tests `/home/claude/tests/gomoku/play.py` (phone, desktop, sideways, full screen) and `net.py` (two browsers on wrangler dev + pages dev).
 Guides how-to-play-gomoku and how-to-win-gomoku (en + es pt tr fr de it pl), diagram kind `gomoku` (`GomokuDiagram.tsx`).
 
+## 101 Okey (101'li okey, 23 Nov 2026)
+`src/games/okey101/` (id `okey101`, /games/101-okey/ in every language; Ahrefs TR 101 okey / 101 oyna, guide on "101 nasıl oynanır" 13K KD 0).
+Its own game, not an Okey mode (Shoaib picked: own page, solo AND partners at launch, Okey's look plus a melds area, no new mockup).
+- `engine.ts` (pure, shared with the table; tiles and helpers from okey/engine): 22 tiles for the starter (plays first, no draw), 21 for the
+  rest, ~20 in the stack. Melds `makeMeld` (run: one colour, 1 low only, wild tiles fill gaps then go up; set 3–4 colours; pair), `addTo`
+  (adds at an end, a wild on the table never moves), `bestSets` (memoised search over face counts, `save` = what laying saves at the end),
+  `bestPairs`, `openingOf` (101+ of runs/sets or 5+ pairs, all-but-one = elden), `canUse` / `openingWith` / `meldWith` (taking the left
+  pile tile only when it can go on the table this turn; `must` until it does, `untake` puts it back and `back` stops retaking it).
+  Moves `draw` / `untake` / `lay` (batch; unopened = the opening) / `add` / `discard` (`throwCost`: 101 for a wild or a tile that fits the
+  table, not the last tile). Scoring: winner −101 (×2 okey last or pairs, ×4 both; elden −202/−404, others 404/808), others their hand
+  sum ×mult (×2 more after a pairs opening), never opened 202 (404 doubled); stack out = everyone scores what they hold (the salon rule:
+  Pagat's "replay" made 3 hands in 4 count nothing), all four on pairs = stack out. Partners (`teams`): the winner's partner scores only
+  their penalties; `totals`/`leaders` lowest wins. Match of 3/5/11 hands (`gl-okey101-rules`).
+- Bots `botStep` one move at a time (Easy misses pile tiles, adds less, throws loosely; Hard keeps near-melds and won't feed the next
+  player); `/home/claude/tools/okey101/sim.ts` (`L=hard,easy,easy,easy N=40`: Hard averages far lower), `plugsim.ts` (plugin, 2–4 seats).
+- `Okey101.tsx`: Okey's tiles/rack/table CSS (`okey.module.css`) + `okey101.module.css` (plum felt, melds board in the middle, opening
+  tray, 13-column rack, `.narrow` under 560 px puts Hops and Shelly on the top row). Multi-select tiles, Lay (into the tray until open,
+  then straight on the table), Open, tap a glowing meld (or drag a tile onto it) to add, Throw asks again when it costs 101, Put back.
+  Room frame (`ROOMS.okey101`, track "Bosphorus Night"), start card options Players (solo/partners) and Length (3/5/11 hands).
+- Online 2–4: turn plugin `tables/src/plugins/okey101.ts` (options `rules` solo/teams, `length`; `partnersWhen` in the meta makes
+  partners win together (`wonBy` now takes the table's options); two people at a teams table sit next to each other, so they play
+  against each other; `turnS` 75). Tests `/home/claude/tests/okey101/play.py pc|ph` (Teach me's moves to the end card), `net.py`.
+- Guides: page guide in 12 languages, article how-to-play-101-okey in 12 (tr 101-nasil-oynanir; generated by
+  `/home/claude/tools/okey101/art/gen.py <repo>` from `texts.py`, diagram kind `okey`). Cover `C.okey101` in scripts/covers/cardroom.js.
+
 ## Klaverjassen (16 Nov 2026)
 `src/games/klaverjassen/` (id `klaverjassen`, /nl/spelletjes/klaverjassen/; Ahrefs NL: klaverjassen 37K, online 8K, rotterdams 4.9K, amsterdams 2.9K,
 regels 1.2K). `engine.ts` is its own (Belote's was the base): play goes to the LEFT (seat 1 = Pip on your left, `POS` in the component), trump
@@ -166,6 +701,9 @@ test with `/home/claude/tools/klaver/plugsim.ts`. Guides: how-to-play-klaverjass
 (own card faces, café light, beer-mat score): new covers should aim for that quality, not the old flat lake style (Shoaib, 16 Nov).
 
 ## Toepen and Plump / Oh Hell / Boerenbridge (17 Nov 2026)
+Online fixes (22 Nov 2026, after 4 Dutch friends all quit one table within 3 minutes): between hands the next one is dealt when
+everyone taps Next hand or after `NEXT_S` 12 s (plugin `waitS`; one absent player held the table for 60 s after every hand), and Hops
+standing in for a person who ran out of time never knocks for them (`onTimeout`, tables of 3–4; 2-player tables keep the table's rule).
 Both reuse Klaverjassen's table layout and cards (`klaverjassen.module.css`, `KlaverCard`, `POS`, `topOff` sizing) with their own look file.
 Toepen (`src/games/toepen/`, NL toepen 1.8K + regels 1.4K): 32 cards ranking 10 9 8 7 A K Q J, 4 cards, only the 4th trick counts,
 knock on your turn (`knock`, stake +1, not twice in a row, never past the limit), others `answer` stay/fold (fold = old stake), vuile was =
@@ -182,7 +720,8 @@ Guides: how-to-play-toepen (nl toepen-regels), how-to-play-oh-hell (sv plump-reg
 ## Geography games (Nov 2026)
 Flag Quiz (`src/games/flags/`): levels of 10 (8 to clear), kinds Flags / Capitals / Europe capitals (`kind`, data
 `data/capitals.json` with aliases; variant pages `flags-capitals`, `flags-capitals-europe`), Daily = outline in 6 tries (`DAILY_ORDER` frozen).
-Map Quiz (`src/games/mapquiz/`): 9 region maps (`scripts/mapquiz/build.mjs`) plus home-country packs (`scripts/mapquiz/packs.mjs`
+Map Quiz (`src/games/mapquiz/`): the map is picked from one dropdown above the prompt (`.regions`, a native select; 23 Nov 2026,
+Shoaib: the chip row ran off both edges), 9 region maps (`scripts/mapquiz/build.mjs`) plus home-country packs (`scripts/mapquiz/packs.mjs`
 from Natural Earth admin-1, names checked in `scripts/mapquiz/pack-names.json`; each pack is a variant page `mapquiz-<pack>`, and the
 page language's own pack comes right after World in the chips). Both games share `src/games/shared/useTypingView.ts` for typing on phones.
 
@@ -191,6 +730,10 @@ Online play (57 games in `TABLE_GAMES`, Nov 14 2026: turn games, races, score ra
 `tables/` (Durable Objects, bound to Pages as TABLE and LOBBY; site side in `functions/rt/`). The same Worker's cron
 (every 15 min, `tables/wrangler.toml`) sends the daily-puzzle push reminders (`server/push.ts` → `sendDueReminders`; there is no GitHub job any more; the last run is in D1 `settings` key `push_last`). A failed send never uses up the day (`fails` column), the page re-registers its subscription on every visit (`syncPush`) and the service worker handles `pushsubscriptionchange`. Shared messages: `src/games/shared/tableProtocol.ts`;
 client hook `useTable`, UI `Online.tsx`, strings `onlineStrings.ts`. See `tables/README.md` to add a game.
+The waiting card says "Setting up your table…" (`creating`, `table.creating`) while your own new table is being made (Play a friend,
+party rooms); "Looking for a player…" only shows for Quick match (23 Nov 2026, Shoaib).
+Drop-in tables (`GameMeta.dropIn`, Goo Squad): a running live round takes newcomers into Hops' seats and gives leavers' seats back
+to Hops; public rooms via POST /rt/room (see Goo Squad).
 Hops in seats (17 Nov 2026, Shoaib): the "Hops fills empty seats" switch shows only where Hops can really play (`hopsCanFill`):
 never in two-seat invite-only games (couples decks, Draw Together, Heartstring, Seesaw, Duet, Escape Room …) and never in games with
 `noHops` in their meta (Mind Dial, Two Truths and a Lie: bigger tables start with just the people at them; the table enforces it).
@@ -198,6 +741,16 @@ Quick match that finds nobody with Hops on: games with an offline game against H
 Christmas Quiz) start the quick table itself with Hops in the empty seat (`useTable` sends `start`, the table allows it for the one
 person at a quick table). Home cards show "2" (not "2–2") and the count in words on hover (`seatText`/`seatWords` in HomeView);
 games that need two people are in `TWO_PLUS` (or the couples category).
+Language card on game pages (22 Nov 2026, Shoaib picked C of the canvas https://claude.ai/artifact/1RaeC3dZouH4BGAN5tJAV1): `LangSuggest`
+(in GameView) offers the page in the browser's first language the site has, when the page is in another one: "Liever in het
+Nederlands?" (in the offered language) + "Stay in English" (in the page's). The target comes from the page's own hreflang links, the
+address keeps ?table= and #. Rules: never once the person has tapped or typed in the game or pressed Play on the How to play card
+(it waits for the next visit), never while a `[role="dialog"]`, the How to play card or full screen is up (gives up after 20 s), never
+in the app or embeds; "Stay in …" sets `gl-lang-stay` and it never comes back. Strings `src/lib/langSuggestStrings.ts`. No redirect:
+search engines see every language page as it is. Test `/home/claude/tests/toepen/lang.py` (serve out/ on 8791).
+Invite links follow the friend's language (22 Nov 2026): `/t/<code>` sends a visitor to the game page in their browser's language
+(Accept-Language, `visitorLocale` in functions/t/[code].ts) when the site has it; `byLocale` games keep the table's. A table plays the
+same from any language's page. A friend opening an invite after the table started gets `tableStarted` (error "started"), not "full".
 Leaving and coming back (17 Nov 2026, Shoaib): when someone leaves (Leave, closing the tab, or dropping off past `AWAY_S`) the table sends
 `{t:"left", name, back}` to the others; `useTable` turns it into the `gl-table-note` window event and `TableNotices` (SiteShell, cards in
 `TableNoticeCards`, loaded only when a note arrives) shows "Uh oh, {name} has left the table." to everyone, and to the host of a private
@@ -206,13 +759,51 @@ table "Send them the link…" with Copy link / Share (the same /t/<code>). The o
 the end card switches back to Rematch, `useOnlineRound` `here` effect), and everyone gets "{name} is back!". A private table's seat is
 kept when its socket drops while waiting (phones sleep while the host sends the link; that used to close the table and kill the code):
 it closes when everyone has been away `WAIT_AWAY_MS` (15 min) or after the hour; quick-match tables still free the seat at once.
-`useTable` reconnects as soon as the page is visible again. Same account, second device: every page sends a random id (`?d=`, header
+`useTable` reconnects as soon as the page is visible again.
+Invited friends (21 Nov 2026, Shoaib: invited friends left within a minute): a private table no longer starts while someone
+seated is away (`someoneAway` in tables/src/index.ts): the host sends the link, their phone drops the socket, and the friend used to
+start a game against an empty chair and get "has left the table" 30 s later. The friend now sees "{host} stepped away" (`away` card in
+Online.tsx: send them the link again, Play Hops instead where the game has `onNoOpponent` = `table.canHops`, Cancel) and the game starts
+when the host reconnects. A closed private table leaves a note (storage key `tomb`: game + locale only, no names, `TOMB_MS` 24 h), so
+/t/<code> sends an old invite to its game page (it used to go to the home page) and the online card says "This table has closed" with
+Start a new table, Hops, Quick match (`table.closedInvite`). /rt/info answers 200 with `{ ok: false, closed }` (a 404 logged a console error).
+Stalls (19 Nov 2026 outage: requests to D1 and to brand-new tables sometimes hung 10–20 s, players sat on "waiting for friend" /
+"joining table" forever): `rt()` in useTable gives up after `RT_TIMEOUT_MS` 12 s (shows "unavailable", press again); `create` in
+functions/rt drops a new table that doesn't answer `/init` within `INIT_MS` 3.5 s and tries another code (at most `INIT_TRIES` 3 slow
+ones). functions/api skips its start-up schema set-up when D1 `settings` `schema_fp` matches the SHA-256 of `ALL_SCHEMA` +
+`MIGRATIONS` (`schemaUpToDate`): changing those lists changes the print, so the next server copy runs the set-up once by itself.
+Every copy used to make ~13 D1 round trips before answering. Keep any new table/column inside those lists. Same account, second device: every page sends a random id (`?d=`, header
 `x-dev`, `Player.dev`); opening your own waiting table from another page while the first is still connected is refused with error
 `self` ("You can't play with yourself! This code is for your friend…", `selfJoin`), so the first device keeps the table.
+Placement (Stage 1 of "bring data closer to players", 19 Nov 2026): a new table opens near the player who creates it.
+`create` in functions/rt passes a Durable Object `locationHint` from `tableHint(request.cf)` (`server/placement.ts`; Shoaib, 20 Nov
+2026: US/Canada east or west of longitude −100, South America `sam`, Oceania `oc`, East and Southeast Asia `apac` (JP KR CN TW HK SG ID …),
+everyone else (Europe, the rest of Asia incl. India and Pakistan, the Middle East, Africa) `weur`; unknown → no hint). Cloudflare honours a hint only on an object's FIRST get() and
+only as best effort, so only `create` uses it (`newTableStub`); every later lookup stays `tableStub(code)`. Lobby objects (queues,
+inboxes, mailer) never get a hint. Check where each hint lands with `GET /rt/probe?hint=…`.
 Scale (16 Nov 2026, for ~200k players): a new table never takes a code still in use (`create` in `functions/rt` draws again when
 `/init` answers `existed`); sessions are cached 30 s in memory (`meCache`); quick match can run several queues per game
 (Pages env var `LOBBY_SHARDS`, default 1; shard 0 keeps the old lobby name, a request looks round all queues before waiting in a
 random one, cancel asks them all). Raise `LOBBY_SHARDS` only when one game's queue gets very busy (hundreds of presses a second).
+
+## D1 read replicas (Stage 2 of "bring data closer to players", 19 Nov 2026)
+functions/api goes through the D1 Sessions API (`server/d1session.ts`): `openSession(env.DB, req, dbUse(path, method))` once per
+request, the handler gets `session.db`, and `withBookmark` puts `x-d1-bookmark` on no-store answers. Public GETs with no bookmark start
+"first-unconstrained" (nearest copy), `me`/`history` start "first-primary", every non-GET starts "first-primary" (writes go to the
+primary anyway; the session gives back a bookmark that includes the write). `admin/*`, `push/tick` and the start-up schema check stay on
+plain env.DB, and so do functions/rt, functions/admin and the tables Worker. The site keeps the newest bookmark per tab (`api()` in
+src/lib/account.ts, sessionStorage `gl-d1-bm`, on the privacy page) and sends it back, so a player's own score shows on the leaderboard
+at once. `me` GET writes last-seen with `ctx.waitUntil` on the primary, so its read can come from a copy. With replication off a session
+is the primary, so the dashboard switch (D1 → gamelake → Settings → Read replication) is the on/off. Local: wrangler 3's miniflare has no
+`withSession` (the code falls back to env.DB); test sessions with wrangler 4 from outside the repo.
+
+Speed (20 Nov 2026, after replication went on): public answers that are the same for everyone sit in the data centre's edge cache
+for 30 s (`edgeCached` in functions/api, keys under `/api/_c/`): `ranks`, `leaderboard` (week boards keyed "week", not by the moving
+cut-off) and `config`. Only people who aren't signed in get the cached boards (guests never appear on them); a signed-in player reads
+fresh and gets the board, the crowns and their own place in ONE `db.batch` round trip, so their new points still show at once. A cold
+server copy skips the schema trip when the edge cache holds `/api/_c/schema/<print>`. IndexNow compares a SHA-256 of the sitemap (the
+HEAD ETag changed between data centres, so the whole `indexnow_seen` list was read ~70 times a day). Admin › Players counts rounds only
+for the 50 people on the page (the old per-person subquery scanned all visits: 3.4M rows a day).
 
 ## Release rules: quality, security, law, efficiency (Shoaib, 17 Nov 2026)
 Shoaib's bar: the highest quality games, 0 bugs, 0 security holes, 0 broken laws, nothing negative shipped; scalable, efficient,
@@ -221,9 +812,16 @@ clean code. Every chat follows this before anything reaches `main`:
    month on GameLake's account plan, shared by every chat). Notes-only edits (CLAUDE.md, READMEs) ride with the next code release.
 2. **Previews only when Shoaib must look.** Test locally (`npm run build` + `wrangler pages dev out`, see tables/README.md for online).
    Only branches named `preview-*` get a Cloudflare preview build; push one only for something Shoaib has to see on his phone.
+   Previews have no online tables (TABLE/LOBBY are bound for production only), so online-only games can't be played there.
+   Never push to `main` the very commit a `preview-*` branch already built: Cloudflare Pages may skip the production deploy
+   (19 Nov 2026, Escape Room Case 4 sat undeployed twice: the second time the same commit went to `main` and another branch at
+   once). Release with a new commit pushed to `main` only, then to your branch afterwards if at all.
 3. **`node scripts/release-check.mjs` must say READY** (types for site + tables Worker, lint errors, secrets, eval, SQL built from
    request values, raw HTML, AI/Claude footprint, content rules, trademarks, privacy-page upkeep, production dependency advisories,
    commit identity, production build). Read every WARN: fix it or say why in the commit message. `--quick` skips the build while working.
+   It is the ONLY type and lint check: `next build` skips its own (`ignoreBuildErrors` / `ignoreDuringBuilds` in next.config.ts, 20 Nov
+   2026) because with twelve locales it pushed the build past the 8 GB of Cloudflare's build machines (and this workspace). Never push
+   to `main` without it saying READY. Peak build memory is ~4.9 GB; kill leftover `jest-worker` processes before building again.
 4. **Then the browser tests**, by hand with Playwright: 390×844 phone and desktop, a full game to the end card, no console errors or
    failed requests on the pages you touched; online games with two browsers (or the latency sims). Look at the screenshots.
 4b. **After the push, don't sit watching the deploy** (Shoaib, 18 Nov 2026: four chats were stuck on "checking deploy" at once).
@@ -237,7 +835,7 @@ clean code. Every chat follows this before anything reaches `main`:
    no new third-party scripts, trackers or embeds without asking Shoaib; no new dependency without a real need (check its licence and
    `npm audit`).
 6. **Law:** any change to what is collected, stored or sent (cookies, storage keys, analytics, error reports, chat) updates the privacy
-   page in all 11 languages in the same release, and consent rules stay as in "Analytics"; assets only own, CC0 or properly licensed
+   page in all 12 languages in the same release, and consent rules stay as in "Analytics"; assets only own, CC0 or properly licensed
    (source noted next to them); no trademarks in names/slugs; the content rules above; age ratings on games; chat 13+.
 7. **Scale and efficiency:** D1 queries hit an index and never scan per request; batch writes; cache public GETs; no work per
    request that could be done at build time; keep page weight (each game in its own chunk); real-time games keep the table step
@@ -258,12 +856,253 @@ like a swamp. "No animals" means no Hops (or turtles/frogs) dropped into covers 
 (Shoaib, 12 Nov). Each game gets its own high-quality, polished look (like Neon Club, Sunset Arcade, Soft Midnight). Hops stays as
 the mascot beside the games.
 
+## Hard rule: skill decides, never the player's pattern (Shoaib, 21 Nov 2026)
+GameLake is not an "ad farm" puzzle site. Many puzzle games read how you play (where you leave holes, which pieces you need, how
+close you are to a record) and deal against you so you lose and watch another ad. We never do that: every puzzle, deal and level
+is solvable by skill alone. Pieces, levels and dailies come only from the seed and the difficulty's fixed weights. The board may be
+read ONLY to make the game fairer (re-deal a tray that can't be placed at all, keep a generated level winnable), never to pick
+what you need least, tighten the game near a best score or after a streak, or change by how you've played before. Difficulty is
+the same fixed rules for everyone, shown on the start card. Hops' bots may be strong, but they never see hidden cards or future
+deals the player can't. New games follow this, and a revamp checks its dealer against it (Block Puzzle: `deal` in engine.ts).
+
+## Hard rule: 900 searches a month (Shoaib, 21 Nov 2026)
+No new game, variant page or guide for a language unless its main term has at least **900 monthly searches in that
+language's market** (Ahrefs, checked before any work starts; note the term, volume and KD in the code next to it).
+Below 900 = we don't build it, however easy. This replaces the older "about 1K for guides" note. Existing pages under
+900 stay until Shoaib decides otherwise.
+One exception (Shoaib, 21 Nov 2026: "How to plays are always needed"): every game gets a published English how-to-play guide
+(`how-to-play-<game>`), whatever its volume.
+What the rule decides (Shoaib, 23 Nov 2026): whether we MAKE a game (or variant, or guide). Once a game exists, its pages go in all
+12 languages, and so do the hub pages that list games we already have (io games, 2 player games, parkour …): "the 900 rule applies
+for selecting games but once we make one it doesn't apply, so give the others their pages as well". Each language's page still uses
+that market's own words for its title and slug (where a market searches the English term, the title carries it).
+
+## Hard rule: speed budgets, built in from the first commit (Shoaib, 22 Nov 2026)
+Every new game, and every 3D game above all, ships fast from its first release: no "optimise later" pass. `node scripts/weight-check.mjs`
+(the release check runs it after the build: "Speed budgets") enforces the measurable part; a FAIL blocks the release.
+Budgets:
+- A new game page's first scripts ≤ 480 KB gzip (the shared shell is ~330, so the game's own file gets ~150). Known pages may not grow
+  more than 15 KB a release (`scripts/weight-baseline.json`; `--update` only lowers numbers, raising one needs Shoaib's OK).
+- three.js is never in a page's first scripts: the start card is plain React and shows at once; the 3D scene comes in with `import()`
+  started on mount (Pool's `scene.ts`, Rooftop, Mini Golf). Escape Room still does (`threeOk`): fix it in its revamp.
+- After the start card a game downloads ≤ 500 KB gzip of code, three.js included (Pool, the heaviest, is ~400).
+- Assets: every .glb meshopt-compressed with webp textures (`gltf-transform meshopt` / `webp`); textures webp, ≤ 2048 px (360° panoramas
+  only in Escape Room), no PNG/JPEG over 200 KB, no file over 3 MB, environment maps ≤ 2 MB (1k is plenty; a drawn sky + `skyEnvironment`
+  needs none).
+- Targets on a phone profile (390×844, 9 Mbps, CPU ×4): start card ≤ 2.5 s, Play ready ≤ 6 s; no frame freezes after the start.
+How (the 3D recipe, from what Pool, Rooftop and Drift taught us):
+1. Load in this order: start card, then the scene in the background with Play filling as it arrives (`useLoadProgress`, `.gl-fill`,
+   `LoadRing`); a press before it's ready is kept and plays as soon as it is (Pool's `queued`). The playable part first, scenery,
+   rooms and HDR after (`DefaultLoadingManager.onLoad` or 6 s, like Pool's room).
+2. Import `three` and only the exact `three/examples/jsm/…` files used; add the game's folder to the three chunk's name in next.config.ts.
+   Nothing in `src/games/shared/` or `src/lib/` imports three (only `gl.ts` / `No3d`); use `releaseGL` and `No3d`.
+3. Phones from day one: half-size textures through `texPath` + `python3 -I scripts/textures/phone.py`; pixel ratio ≤ 2 (≤ 1.5 on
+   phones); one shadow-casting light, shadow map ≤ 2048 (1024 on phones); the quality level is picked BEFORE play (GPU guess + the saved
+   level, like Drift's `quality.ts`); during play the frame-time watch may only lower the resolution, never swap materials or levels
+   (every shader recompiles at once = a freeze; Rooftop learned it).
+4. Few draw calls: InstancedMesh for anything repeated, static scenery merged per material (`mergeByMaterial`), one material per look
+   shared by every object that uses it; aim ≤ 150 draw calls on a phone (`renderer.info.render.calls`).
+5. No freezes: compile every material, shadow variants included, during the start card or countdown (`compileAsync` + a warm kit like
+   Rooftop's `warmKit`); build what comes next ahead of view; pool effects and never dispose a material whose program others share;
+   `renderer.info.programs` must stay flat after the start.
+6. No post-processing unless measured on a mid-range PC against the frame-time watch (Rooftop's AO and HDR were reverted). Low-poly models
+   with normal maps, far scenery as simple shapes; animation clips keep only bone rotations + the hips' position (Rooftop's mocap).
+7. Text and data: the game's strings in its own folder; per-language data (word lists, levels, long text) behind `import()`; never import
+   another game's strings or `games.ts` (names from `gameNames.ts`).
+8. Before the release: `node scripts/weight-check.mjs` (and `CHUNK_MAP=/tmp/cm.json npx next build` to see what's inside a file), then a
+   throttled phone load in Playwright (CDP: 9 Mbps, CPU ×4) with the start-card and Play-ready times written in the commit message.
+
+## Every game in its own frame (Shoaib, 20 Nov 2026)
+New games (and revamps) get their OWN frame, like Ragdoll Ruckus, Rooftop Scramble, Pool, Gomoku and the Cozy games: no container inside
+the GameLake container with the standard Hops line, mode row and full-screen button. The game draws its own bar (menu, title + mode, its
+stats, sound/music, Hops' face as Teach me, its own full screen enter/exit), its own start card and end card, and goes edge to edge in
+full screen (GameShell `edge noCoach hideModes stats={null} hopInside noAudio look endSkin`; the Cozy kit `src/games/shared/cozy/` is the
+quickest way).
+**The game is its own container on the page (Shoaib approved option C of the canvas "Download button placement",
+https://claude.ai/artifact/WZaQv9tVxZ2FaPatbaegwv, 21 Nov 2026):** no navy box or padding round the game (`.player` in site.module.css;
+only games still in the standard frame keep 24 px on top for their round full-screen switch). Download is a labelled pill under the
+title and category line (`OfflineDownloadButton place="title"` in `.titleActs`, GameView), with the sponsor's button beside it while a
+deal runs; in the app's full screen it stays in the bar (`place="bar"`). Nothing floats on a game's edge: a game whose HUD is always on
+screen marks its slot `data-player-tools data-page-tools` and PlayerFrame puts the full-screen button there on the page too (Rooftop
+Scramble). Own-frame games (`noCoach` + `noAudio`) show no line under the game (GameShell's footer row): help lives on the start card
+and in How to play below; controls belong inside the game. Phones: "Back to games" has its own row above the game.
+**No container inside the container (Shoaib, 21 Nov 2026: "dino game is a container inside its container, that's wrong").** The
+play field IS the frame's table: it fills it edge to edge, with no border, ring, rounded box or padding of its own inside the frame
+(Dino Run, Whack-a-Mole had gold rings). Where the field has a fixed shape, the table hugs it (`min-height: 0`), and in full screen
+it fills the width and trims only scenery that never holds play (Dino Run trims the top of its sky), or stands in a background
+that matches its own art (Whack-a-Mole's stall in the night sky).
+**HARD RULE: full screen has NO rounded corners (Shoaib, 21 Nov 2026).** In full screen every game (new games and revamps) fills the
+screen edge to edge with square corners: no `border-radius` on the root, the scene layer or any wrapper while `html.gl-full` is set
+(`--scene-radius: 0`, `.look.look` rules), or the navy page colour leaks through the corners. Check a full-screen phone and desktop
+screenshot's four corners before every release of a game.
+**Sound and music: ONE speaker button (Shoaib approved the Escape Room canvas, 21 Nov 2026: "this is a rule for the future too").**
+Every own-frame game puts a single speaker button in its own bar, the shared `AudioMenu` (`src/games/shared/AudioMenu.tsx`), never
+separate sound and music buttons. It opens a small card in the game's own colours (`--am-bg`, `--am-ink`, `--am-muted`, `--am-line`,
+`--am-accent`, `--am-on` on the game's root) with a Music switch and a Sound switch and the line "Both start off. Your choice is kept
+for every game." (12 locales, in AudioMenu). `track` names the music now playing under Music (Escape Room's case tracks, Water Sort's
+look); `noMusic` gives a Sound-only card for games without music (Hangman, Gomoku, Pool). Music and sound start OFF in every game until
+the player turns them on. Hops' face (`HopChip quiet`) and the game's own full-screen button sit in the same bar. Done 21 Nov 2026 for
+the Cozy kit (Word Guess, Mahjong, 2048, Water Sort, Jigsaw, Apple Game), Hangman, Gomoku, Pool, Ragdoll Ruckus (title bar and pause
+menu), Rooftop Scramble, Minesweeper, Sudoku, Word Search, Escape Room, the 21 card games (card-room frame, each with its own track), and
+already Star Battle, Word Hive, Tangram, Fruit Merge.
+Duet Rhythm keeps its volume button (the song IS the game, it plays with music off).
+
+## Revamp queue (21 Nov 2026): games still in the old standard frame
+Full list, the recipe and the mockup generator: project doc `gamelake-revamp-queue` (+ `arcade-canvas-gen.py` / `arcade-canvas-base.py`).
+None left: Drift Racing shipped its frame on 23 Nov 2026 (a light pass; the game itself gets a full rebuild later).
+Remove a game from this list when its revamp ships.
+
+## No containers in containers, no stretched buttons, Menu's way back (Shoaib, 22 Nov 2026)
+HARD RULE: no container inside the game's container, and no stretched buttons. The play field fills the frame's table (no boxed
+board floating in a big empty table: size the board from the room it has), and buttons are sized to their content or set in a
+compact row/icon group, never stretched across the frame's width. Fixed 22 Nov 2026: Nonograms (clues on the plum, cells up to
+88 px, one row Fill/Cross · Auto ✕ · New game), Flag Quiz (stamp and tags on the desk, stamp up to 660 px), Map Quiz (no frame
+round the chart), Memory Match (cards up to 190 px), Word Search (field notes on the sage desk; festive pages keep their cards),
+Crossword (masthead, grid and clue lists on the table; the wide layout is a media query now: `.desk` can't query itself), Reversi
+(no rim). Check every new game and revamp on a phone and a 1920×1080 desktop, page view and full screen, before release.
+Menu's way back (HARD RULE): a start card opened from Menu while a game is in progress shows a ✕ (top right, "Back to the game",
+12 locales in `src/games/shared/MenuClose.tsx`) and Escape does the same: the game comes back exactly as it was. The first start card
+of a visit has no ✕. How each frame does it (new games use these):
+- Room frame: RoomFrame keeps the table mounted under the card; `fromMenu` adds the ✕.
+- Cozy kit: `useMenuPeek(phase === "play", toMenu)` + `CozyPeek` lays the game's own `CozyStart` OVER the game (`startCard(pk)`);
+  CozyStart's `onLeave` runs the game's `toMenu` before Play or a card (cards that only change the card itself set `stay`).
+  Huddle Up / Cinder Cove peek their level list (`CozyPeek onClose closeOnButton`).
+- Velvet frame: `velvet={{ peek: <the game's title card or level list> }}`; buttons that start something carry `data-v-leave`
+  (VelvetTitle's Start and "Partner not with you?" do); a game's own levels button sends `gl-menu-peek`.
+- Own start cards: `useOwnPeek` + `MenuLayer` (a capture click on any non-choice button runs `onLeave` first; tiles with
+  aria-pressed/aria-checked/role=radio stay); `belowPrev` starts the layer under the game's bar.
+- Mini Golf: the map from Menu keeps the round (`hold` in MiniGolf.tsx: browsing courses no longer remounts the round); the
+  party's Menu opens the map over the party. Not changed: Duet (the song covers the bar), Fortune (no start card), Pool, Rooftop,
+  Escape Room (no mid-game Menu), Ragdoll Ruckus (its pause card has Resume).
+Test: `/home/claude/tests/fixq/menux.py ph|pc [slugs]` (Menu, ✕, Escape, the game unchanged), `shots.py` (the seven boards).
+
+## Space Rocks "Vector Arcade" (21 Nov 2026)
+Option A of the "Arcade games: own frame" canvas: the room frame (GameShell `room` with `board: true`, `ROOMS.spacerocks`: navy bar, cyan line,
+Orbitron from `/fonts/orbitron.css`, `ownMusic`), upright only (`UPRIGHT`). draw.ts: navy sky with a faint grid and nebula, outline rocks with a
+glow in magenta / cyan / gold, a vector ship and saucers, white-core shots; phone pads are round (⟲ ⟳ ▲, magenta FIRE). The engine and the
+table plugin are untouched. The field is a fixed-shape canvas narrower than the table, so `.field` fades its left/right (and in full screen
+top/bottom) edges with a CSS mask into the table's gradient: no visible box inside the frame. Strings, guides, articles, blurbs and the diagram
+say neon spaceship (no Hops / lily-pad ship). Cover drawn from SVG (rsvg-convert) like the other arcade covers. Test:
+`/home/claude/tests/spacerocks/play.py ph|pc` (start card to game over with forced collisions); full-screen corners checked with the bar's button.
+
+## River Crossing "Storybook" (22 Nov 2026)
+Shoaib approved the fox mockup ("Yeah I guess this works"): the room frame (GameShell `room`, `ROOMS.rivercrossing` green bar, brass line, Fraunces,
+`ownMusic` = gameMusic `rivercrossing`, track "Meadow Ferry"), upright only (`UPRIGHT`), `board: true`. `engine.ts` untouched. Art is generated by a script outside
+the repo (`Art.tsx`: paper-cut characters in a 120-unit box, `ART`, `Sprite`, `Hull`, `Scene`; scenery runs far past the play box so the picture fills the whole
+table, no box inside the frame). `geo.ts` places everything in picture units for two layouts: landscape (river top to bottom, boat rows sideways) and portrait
+(river across, safe bank with the barn on top, start bank at the bottom); `RiverCrossing.tsx` measures its table (`land` when w >= 720) and positions by percent
+with `--u`. Phone box is 390 × 660: the button strip (602–654) sits under the near bank, banks hold at most two rows
+(6 a row, places from the level's total so animals keep their spot), the far bank is drawn ×0.82, and the boat docks right so the
+bank tags sit on the water's left (22 Nov 2026, Shoaib: 8+ animals piled up behind the buttons). Pinned "The rules" note (`t.rules`, 12 locales), red tint on a bank where something would be eaten, level coins + list in `below`, picker over a dimmed scene.
+The first dangerous crossing only warns (`gl-rc-warned`): a test must press Cross twice. No Challenge/online (no race plugin). Cover `public/covers/rivercrossing.webp`
+(og regenerated), diagram `CrossingDiagram.tsx` uses the same characters. Test: `/home/claude/tests/rc/play.py` (phone + desktop, loss then level 1 to the end card), `full.py` (corners).
+
+## Snake "Sage Garden" (22 Nov 2026)
+Shoaib picked A of the canvas "Snake: own frame" (https://claude.ai/artifact/7yiUpBroAqNw4N7f9QivgW) after round 1 was "too harsh on the eyes":
+calm, low-contrast colours are the point, so keep new snake colours muted (no saturated greens, pure white or black). Room frame (GameShell `room`,
+`ROOMS.snake`: sage bar, honey line, Fraunces from `/fonts/letterpress.css`, `ownMusic` = gameMusic `snake`, now a soft harp/flute "dream" track,
+"Garden Path"), upright only (`UPRIGHT`; Shoaib: no landscape). Snake.tsx `SAGE` palette: lawn = a barely-there check painted once per size (`paintLawn`),
+muted green snake with a cream dashed stripe, dusty-coral apple, slate blueberries, golden PEAR (was the golden lotus; `Food.kind` "pear"), Hard = a
+hedge-green wall line; Teach me in cream/honey. The lawn is the table's floor (no ring, radius or shadow). Pad buttons are sage SVG arrows; on phones
+`.pad > .mid` hides pause; computers (hover + fine pointer) get no pad or dock and a bigger lawn (Shoaib: keys only on PC). End title "Ouch!" (was "Splash!") in 12 locales. Guides, both articles (7 languages) and the `snake` diagram say
+garden lawn / golden pear / blueberries. Cover from `/home/claude/snakemock/cover.py` (draws with the canvas generator `gen2.py`, saved in the
+project docs as `claude/snake-canvas-gen2.py`). No Daily and no Challenge (Shoaib, 22 Nov 2026: Snake doesn't need them; the mockup's cards were dropped). Test `/home/claude/tests/snake/play.py` (phone + desktop to the end card, sideways card, full-screen corners).
+
+## Stop! (categories game, 23 Nov 2026)
+`src/games/stop/` (id `stop`; names/slugs per market from Ahrefs in games.ts: en Stop! /games/categories-game/, es Stop juego-stop, pt Stop
+stop-online, tr İsim Şehir isim-sehir, fr Petit Bac petit-bac, de Stadt Land Fluss stadt-land-fluss, it Nomi Cose Città, pl Państwa Miasta,
+nl/sv/ja/ko Stop; research in the project doc gamelake-12-market-game-opportunities; Shoaib approved the "Plum Stop" mockup on the canvas
+https://claude.ai/artifact/RYNvayhf1U51nFv9aWYQia). Own Cozy frame, upright only (`UPRIGHT`), Bowlby One (`/fonts/stop.css`).
+- `engine.ts` (shared with the table): 10 categories (`CATS`), 8 a round (`PER_ROUND`), 90 s to write, 3 s "pens down", 5 letters vs Hops
+  (online 3 or 5, option `length`); letters per locale (`LETTERS`: ja kana, ko 초성, tr İ); `fold`/`headOf` keep a language's own letters
+  (sv åäö, tr çğıöşü, pl ą…; ko compares the initial jamo with doubles folded, ja romaji → kana and small/voiced kana to the base);
+  10 points alone, 5 shared (`scoreRound`). An answer in the bank always counts; an unknown one counts unless enough others strike it
+  (`counts`: strikes × 2 ≥ the other people). Hops (`hopsPlan`) knows 45/72/92% of the bank, writes over time and calls STOP only with
+  all eight filled (never reads your answers).
+- Banks: hand-written word lists `scripts/stop/words/<l>.json` + countries/capitals from the flag data, built by
+  `node scripts/stop/build.mjs` into `src/games/stop/banks/<l>.json` (loaded per language with `import()`; it fails on pig/pork words and
+  on a category under 25 words). The table Worker imports all 12.
+- Modes: Easy/Medium/Hard (boards, `stop-<mode>`), Daily (seed `stop-<locale>-<day>`, ONE_SHOT, bit appended to DAILY_BITS), Online 2–8
+  (live plugin `tables/src/plugins/stop.ts`, hz 0: count → write → pens → review (30 s or all Ready) → next letter; others' answers stay
+  on the table until the review, only how many are filled goes out; strikes in the review; Hops fills seats). Offline "Count it" on an
+  unknown answer makes the run practice.
+- Guide how-to-play-categories-game (en). Cover `/home/claude/tools/stop/cover/make.py`. Tests `/home/claude/tools/stop/plugsim.ts`,
+  `/home/claude/tests/stop/play.py` (desktop 5 letters + phone + Daily, out/ on 8791), `net.py` (two browsers on wrangler dev + pages dev
+  8790: hidden answers, a strike, to both end cards), `locales.py` (ja/ko/de/tr/sv typing).
+
+## Color by Number (塗り絵 / coloriage magique, 23 Nov 2026)
+`src/games/colorbynumber/` (id `colorbynumber`; slugs on each market's term in games.ts: en color-by-number (US 75K KD 41), fr coloriage-magique
+(28K KD 0), ja nurie (塗り絵 44K KD 9), pt jogo-de-pintar (7.3K), pl kolorowanki-online (1.7K KD 1), de malen-nach-zahlen …). "Studio Paper"
+look from the approved canvas https://claude.ai/artifact/RYNvayhf1U51nFv9aWYQia (warm paper, DM Serif Display names from `/fonts/cardroom.css`,
+Figtree); own Cozy frame, upright only (`UPRIGHT`), genre `colouring`.
+- Pictures are DRAWN as 240 × 240 SVG scenes in `/home/claude/tools/cbn/pics.py` (25, content rules checked: no pigs, flags, brands) and cut by
+  `/home/claude/tools/cbn/build.py <repo>/src/games/colorbynumber/pics.json` into 20/32/48 grids (each pixel snapped to the picture's palette,
+  majority vote per square with per-colour weights; the background gives way on small grids so stems and rails survive). `out/sheet20.png`
+  / `sheet48.png` = contact sheets: look at them after adding a picture. `PIC_IDS` in engine.ts must list pics.json's ids in order.
+  Colour names are shared keys (`colors` in strings.ts, 35 in 12 languages); picture names in `pics`.
+- `engine.ts` (shared with the table): `boardOf`, `dailyPic` (shuffled walk per lap from `DAILY_FROM` 2026-11-24, Normal), `packBits`,
+  `nearestOpen` (Teach me), `hopsStroke`, `lineCells` (a drag between pointer events). Only a square's own number paints it.
+- Page: a canvas (only visible squares drawn; numbers from 12 px a square; the picked colour's squares tinted), one finger paints (a 70 ms
+  wait so a second finger makes it a pinch), mouse left paints, right drag pans, wheel zooms, keys 1–9 / + - 0; small screens start
+  zoomed to ~15 px squares until the player zooms (`touched`). Wide frames: picture | colour list (+ zoom keys); narrow: picture, the picked
+  colour's line, colour tiles, measured (`tray`, `line`) so the picture takes the rest. Progress per picture and size
+  `gl-cbn-<d>-<pic>` (`{b: packed bits, s: secs}`), last picture `gl-cbn-last-<d>`, daily `gl-cbn-daily-<day>` (+ `-done`). The clock only
+  runs with input in the last 30 s. Boards TIME (`TIME_GAMES`; easy/medium/hard/daily); Teach me makes the run practice. A finished
+  picture opened again starts over (today's picture stays finished).
+- Online 2–4 "Paint together" (live plugin `tables/src/plugins/colorbynumber.ts`, hz 0, option `diff`): strokes `{p, k}` (≤ 240 squares, each
+  checked against colour k), cursors `{c: [x, y]}` (≤ 6/s), both relayed through `snap` without saving; the table saves 3 s after painting,
+  at once when the picture is done (view `own` = who painted each square); `{go: 1}` = next picture. The page queues squares PER COLOUR
+  (switching colour mid-batch used to send squares under the wrong colour and the table refused them) and resends any square the
+  view still shows open. Hops in an empty seat paints a patch every 2–4 s. No online board (`NO_ONLINE_BOARD`).
+- Maths page (variant `colorbynumber-math`, 23 Nov 2026; US math color by number 1.3K KD 0, FR coloriage magique cp 10K KD 0): `<ColorByNumber math>`
+  shows a sum on every square whose answer is its number (`sumLabel` in engine.ts, seeded by picture + size + kind, at most 4 characters;
+  kinds plus / minus / times on the start card, `gl-cbn-sums`, words in `mathStrings.ts`); sums show from 24 px a square and small screens
+  start zoomed to 32 px; gallery pictures painted there are practice (off the time boards), the Daily still counts. Variant + guide + quick
+  start written by `/home/claude/tools/cbn/mathvariant.py`. Test `/home/claude/tests/cbn/math.py`.
+- Guide how-to-play-color-by-number (all 12 languages). Cover `/home/claude/tools/cbn/cover/make.py`. Tests `/home/claude/tools/cbn/plugsim.ts`,
+  `/home/claude/tests/cbn/play.py` (desktop drags + phone taps a whole Easy picture to the end card, then the Daily; out/ on 8791),
+  `sizes.py` (Hard/Normal on phone and 1920, full screen), `net.py` (two browsers on wrangler dev 8788 + pages dev 8790 to both end cards
+  and Next picture; pages dev needs `--inspector-port 9231` while the tables Worker runs).
+
+## Color Lines (kulki, 23 Nov 2026)
+`src/games/colorlines/` (id `colorlines`; pl Kulki /pl/gry/kulki/ on PL gra w kulki 29K KD 9, the only market whose term passes 900; Bubble Shooter had the same pl slug until 23 Nov 2026 and moved to
+/pl/gry/bubble-shooter/ on PL bubble shooter 19K KD 6 (`validateVariants` now fails the build when two games share a slug); plain
+names and slugs elsewhere, en /games/color-lines/; gameSeo titles en + pl). "Midnight Velvet" look from the approved canvas
+https://claude.ai/artifact/RYNvayhf1U51nFv9aWYQia (LinesDesktop / LinesPhone): navy velvet, brass-framed board, glass balls, Fraunces
+numbers (`/fonts/letterpress.css`); own Cozy frame, upright only (`UPRIGHT`), genre `pieces`.
+- `engine.ts` (pure, shared with the table): 9 × 9, colours 5/6/7 for Easy/Normal/Hard (`COLOURS`), 5 balls to start, 3 `next`; `move`
+  (4-way path through empty cells, `pathTo`), five or more in a row/column/diagonal clear (`linesAt`, points 10/12/16/22/30 by `pointsFor`),
+  a move that clears nothing drops the three next balls on random empty cells from the state's own generator (mulberry32 in `r`): the board
+  is never read to place them (fair-play rule). `bestMove` (Teach me: clears first, else the longest open run, minus what the ball leaves
+  behind), stars per difficulty `STARS` (Hops' greedy play scores ~520/230/180 over a whole game: `/home/claude/tools/lines/sim.ts`).
+  Moves encode as 4 base-36 chars; `replay(seed, d, moves)`.
+- Page: cells are real buttons (arrows move focus), the ball rolls along its path (`STEP_MS` 38) with gold dots, pops on a clear, new
+  balls grow in. Wide frames: score/next | board | moves/cleared (or the live challenge panel); narrow: a you/next/them row over the board.
+  Boards `colorlines-easy/medium/hard/daily` (scores), Teach me = practice (no best). Daily = Normal board from `colorlines-<day>`, one try
+  (ONE_SHOT, bit appended to DAILY_BITS). Best `gl-colorlines-best-*`, pick `gl-colorlines-pick`.
+- Challenge: race plugin `tables/src/plugins/colorlines.ts` (score race, 2 seats, `duration` 900 s): same seed for both, Normal; the
+  browser sends every move so far, the table replays the new ones (≥ 250 ms a move), done at 75 moves (`RACE_MOVES`) or a full board.
+- Guide how-to-play-color-lines (en). Cover `/home/claude/tools/lines/cover/make.py`. Tests `/home/claude/tools/lines/plugsim.ts`,
+  `/home/claude/tests/lines/play.py pc|ph` (Teach me plays to the end card, out/ on 8791), `net.py` (two browsers on wrangler dev 8788 +
+  pages dev 8790, a line-building bot, to both end cards), `fill.py` (throttled phone: the Play fill and an early press on CbN, Stop!, Color Lines).
+
+## Guides for Stop!, Color by Number, Color Lines (23 Nov 2026)
+Shoaib set the 900 rule aside for these ("disregard the 900 rule for now, get all ready"): every game's how-to-play guide is in all 12
+languages (`/home/claude/tools/i18nguides/*_howto.py`, shared writer `common.py`), and the Stop! categories-ideas guide (`categories-game-ideas`,
+de stadt-land-fluss-kategorien 14K, pt temas-para-stop 7K, fr categories-petit-bac, pl panstwa-miasta-kategorie) is in all 12
+(`/home/claude/tools/stop/arts.py` + `ideas_more.py`). `categories-game-answers` (de stadt-land-fluss-loesungen 1.4K: Stadt Land Fluss Tier Name
+Beruf A–Z) is German only: its English source stays `noEn` (the table is German places, not a translation job).
+
 ## Checklist for every new game
-1. Engine + component + strings (all 11 locales) in `src/games/<id>/`, framed by `src/games/shared/GameShell.tsx`.
+**Online is part of every build (Shoaib, 21 Nov 2026: "for all games, this one and later, online always as part of the build").** A new game
+ships with its online mode in the same release (turn, race or live plugin in `tables/src/plugins/`, `TABLE_GAMES` meta, the online card on
+its start screen, `OnlineOverlay`/`OnlineBar`, a `?table=` join and Together `?play=` links), tested with two browsers on wrangler dev +
+pages dev (and a node sim for anything timed). Games that can't be played against someone get a Challenge (race) instead.
+1. Engine + component + strings (all 12 locales) in `src/games/<id>/`, framed by `src/games/shared/GameShell.tsx`.
 2. Register it: `src/lib/games.ts` (names/slugs per locale, category), `src/components/GameSwitch.tsx`,
    `src/lib/account.ts` (scoreGames/vsGames) and the API sets in `functions/api/[[path]].ts`.
    Give it a genre in `GENRES` (`src/lib/categories.ts`, the build fails without one): genres are the sections on
-   the guides, category (/board-games/ …) and developers pages. A new genre needs its name in all 11 locales.
+   the guides, category (/board-games/ …) and developers pages. A new genre needs its name in all 12 locales.
    Games are embeddable by default (listed with an Embed button on the For Developers page only, `/embed/<id>/` with the GameLake bar); only
    third-party/distributor games set `embeddable: false`. Contributed games set `credit`.
    If it has a Daily mode: `daily: true` in games.ts, append the id to the END of `DAILY_BITS` in
@@ -276,7 +1115,7 @@ the mascot beside the games.
    the page's og:image and shows beside the title). Its calm backdrop: an entry in `SCENES` (`src/games/shared/scenes.ts`): the game's own gradient and one faint motif at the edges, no pictures.
    Every `<img>` needs alt text in the page's language (`coverAlt` for covers).
 4. Page guide (intro, howTo, tips, faq) in `src/content/guides/{en,es,pt,tr,fr,de,pl,it,nl,sv}.ts`.
-   The first-time "How to play" card shows 3 short lines from `src/content/quickstart.ts`: add the game there (11 locales).
+   The first-time "How to play" card shows 3 short lines from `src/content/quickstart.ts`: add the game there (12 locales).
 5. "Teach me": never draw your own button. Pass `teach={{ onClick, disabled, on? }}` to GameShell (null where it
    doesn't apply, e.g. online); the shell draws the one shared button next to Hops. Hops says the hint (`say(...)` /
    quip) and the board highlights the move; also pass the text as `lesson` (counts for the achievement) but don't
@@ -289,11 +1128,107 @@ the mascot beside the games.
    and related guides. Link the guides from the game page.
 7. Avoid trademarked names in game names and URLs (e.g. "Sea Battle", not Battleship; "4 in a Row", not Connect 4).
    A brand may be mentioned once, neutrally, in body text. Old slugs get a 301 in `public/_redirects`.
-8. Test on a 390×844 phone and desktop with Playwright (scripts outside the repo), including a full win.
+8. Speed budgets (the hard rule above): start card first, 3D after it, assets compressed, `node scripts/weight-check.mjs` clean.
+9. Test on a 390×844 phone and desktop with Playwright (scripts outside the repo), including a full win.
    Screenshots, videos and logs from testing never go in git or on any branch (no `shots/*` or `check/*` branches,
    no CI job that commits them): they once made the repo 1.3 GB. Keep them in the cloud workspace, and save the
    ones worth keeping to Shoaib's computer, `C:\Users\Shoaib\OneDrive\Documents\GameLake` (connected folder;
    screenshots in `screenshots\<game>\`, backups in `backups\`).
+
+## Penalty Shootout (23 Nov 2026)
+`src/games/penalty/` (id `penalty`, /games/penalty-kick/; slugs on each market's term, Ahrefs in games.ts and the project doc
+gamelake-penalty-shootout: US penalty kick online 17K, es/fr/it penalty-shoot-out (13K/12K/5.9K, a term shared with a casino game: the page
+guides' FAQ says there is no money), de elfmeterschiessen 3.5K, ja pk-sen (PK戦 1.7K), tr penalti-oyunu, pt jogo-de-penalti, nl penalty).
+3D "Floodlit Final": `engine.ts` (flight, keeper reach, bots, rules; shared with the LIVE plugin `tables/src/plugins/penalty.ts`, 23 Nov 2026,
+Shoaib: "both see the updates in real time": the shooter swipes in 15 s, the table sets the strike 1.7 s ahead (`strikeAt`) and both
+screens time the run-up so the foot meets the ball then; the shot reaches the keeper's page 0.4 s before the strike (`{k:"shot"}`);
+the keeper dives live and sends `e` = ms from the strike on HIS screen, kept by the table (clamped like karuta, `MAX_LAG_MS` 450)
+and relayed at once to the shooter (`{k:"dive"}`); the table judges at the line + 450 ms and its word stands (`reconcile`); a
+person's run-up is neutral (`HUMAN_RUN`), Hops' has his tells. Pages convert table times with the smallest clock gap seen
+(`skewMin` in Penalty.tsx, live messages carry `now`); online frames aren't capped at 50 ms so a slow phone keeps time.
+Tests `/home/claude/tools/penalty/livesim.ts <lag>`, `/home/claude/tests/penalty/livenet2.py` (two browsers, `pk.ol()` timing log:
+strikes agreed within 5–64 ms)), `play/game.ts` (the three.js game mounted into one element by `mountPenalty(root, host)`: HUD from
+`play/hud.ts`, words from `strings.ts` passed in as `host.t`, test hooks `window.pk`), `play/actor.ts` (Tripo/Mixamo kicker and keeper,
+kit recoloured in the shader: you white no. 11, the other side black no. 7, keepers no. 1), `play/stadium.ts` (indoor arena, boards read
+the game's name in the page's language + GAMELAKE.COM), `play/ball.ts`, `play/audio.ts` (shared sfx switch). Speed budgets: the start card
+is plain React in `Penalty.tsx` (on the page from the first paint), the 3D import starts on mount, Kick off fills with what has arrived
+(`useLoadProgress`, art in `ART`), a press before it's ready is kept (`queued`); graphics level before play (`tierFor("gl-penalty-q")`:
+0 no shadows at 1×, 1 plain shadows at ≤ 1.5×, 2 soft at ≤ 2×), `compileAsync` behind the start card, the frame watch only lowers the
+resolution and saves a lower level (`host.slow`); phones load half-size turf (`phoneTex.ts`). Swipe: only the last flick counts
+(`lastStroke`), a still finger doesn't shoot; curl from the bend of the middle of the swipe; Chip / Shift lobs. End card = GameShell
+`end` + `floodEnd` (kick grid from `EndInfo`), boards easy/medium/hard (`finishVs`, Teach me = practice) + online. The HUD's corner
+buttons: Menu, Hops' face (Teach me; just the face tile, `.ib.face`, no ring), the shared AudioMenu (portalled into `[data-pk=audio]`, music gameMusic `penalty`), full screen.
+Upright only on phones (`UPRIGHT`). Cover = Striker's view, a render of the real scene (`/home/claude/tests/penalty/cover.py` + a grade),
+guide how-to-play-penalty-shootout (diagram kind `penalty`, `PenaltyDiagram.tsx`). Tests `/home/claude/tests/penalty/launch.py pc|ph`
+(start card to the end card), `net.py` (two browsers on wrangler dev + pages dev). Not built yet: Daily Shootout, 2 players on one phone.
+
+## Game page loading card (23 Nov 2026)
+Shoaib picked option A of the canvas "Game loading states" (https://claude.ai/artifact/2qefJ8rg9g7QamUvEp3oSG): `GameLoading.tsx` sits after
+the game inside `.wrap` (display: contents) in GameBody. The box is there at the game's size from the first paint (no jump when a 3D
+game arrives): the cover blurred, its tile, the name, a bar from `useLoadProgress({ game, all: true })` and the first How to play line.
+It hides itself (CSS `:has` + a MutationObserver) the moment the game puts anything on the page, so games drawn on the server never show
+it, and the card fades in after 0.3 s so quick games never flash it.
+Skeleton light and empty boxes (23 Nov 2026, Shoaib: "like Poki, light phasing diagonally until the page loads"; "sometimes only the
+title shows, then the game pops up"): a soft diagonal light sweeps across the loading box from the first paint (`.sweep`), and game
+thumbnails (`.thumb`, `.rowThumb` marked `data-thumb`) shimmer until their picture is in (`thumbScript` in earlyTap.ts, one capturing
+load/error listener in <head>, sets `data-in`). 21 games render nothing on the server until the browser deals them (a seed, the saved
+level: 2048, the patience games, Mahjong, Word Guess, Crossword, the couples decks …): their placeholder carries `data-gl-wait`, so the
+loading card stays up over it instead of an empty dark box. A new game that has to wait for the browser returns
+`<div data-gl-wait="" style={{ minHeight }} />`, never a bare div. While the card is up and no game root (`data-gl-game`) is on the page,
+the player's round full-screen switch and its 24 px top room are hidden.
+
+## Hard rule: loading you can see, for every game (Shoaib, 23 Nov 2026)
+Until the whole game is on the player's device they see it loading; nothing ever looks ready while taps go nowhere, and nothing pops
+into an empty gap. Every new game (and every revamp) ships with all four:
+1. **The loading card** (`GameLoading.tsx`) covers the box until the game renders. A game that draws nothing on the server returns
+   `<div data-gl-wait="" style={{ minHeight }} />` while it waits, never a bare div.
+2. **The Play button fills with real progress.** Start-card Play buttons carry `data-gl-play` (CozyStart and RoomFrame already do):
+   until GameShell is live in the browser (`data-gl-live` on its root) the button fills from `--gl-load` on <html>, written from <head>
+   by `loadScript` (earlyTap.ts: the page's own script files that have arrived; no React code runs before hydration).
+   Data a game loads after that (pictures, word banks, levels, 3D scenes) keeps it filling: CozyStart `loading={ready ? null :
+   (useLoadProgress({ game: "<id>", on: !ready }) ?? 0.06)}`; own start cards use `.gl-fill` + `--p` (Pool, Rooftop, Drift, Penalty).
+3. **A press before it's ready is kept** and plays the moment it is (Color by Number's `queued`, Stop!'s `loadBank().then(begin)`,
+   Pool's `queued`); the earlyTap script replays taps made before React woke up.
+4. **Skeletons, not pop-ins.** Anything a start card or game fills in later (gallery tiles, a hero picture, a level list, avatars)
+   shows a placeholder of the same size with the shared `gl-shimmer` class (globals.css; set `--gl-shimmer-bg` to the game's paper)
+   until it's in. Thumbnails in lists shimmer by themselves (`data-thumb`).
+Check it on a throttled phone (Playwright CDP: 9 Mbps, CPU ×4): the fill moves, a press during it plays, no empty gap appears.
+
+## Card tables: the approved layouts (23 Nov 2026)
+Shoaib approved the canvases "Okey and 101 Okey: table layouts" (https://claude.ai/artifact/DVQe2e5N7vXtwDau3Zgkz2) and "Card games:
+table layouts" (https://claude.ai/artifact/Av1catviLWDg6B2ZFkL8Ge; four types: trick-taking 4p, duels 2p, melding, solitaires), after
+seeing most card games sit small in the middle of the table (high quick-quit rates). Rules: card/tile size comes from the table's width
+AND height (never the window width alone, never a fixed max-width), your hand is the biggest thing on screen at the bottom, one "what to
+do now" line sits above it with the buttons, choices dock above the hand.
+- Okey / 101 Okey: `src/games/okey/layout.ts` (`fitTable`, `rackBlocks`): 15-column rack across the width, the tile you may take on its
+  left (`takeFrom`) and your throws on its right (`throwHere`, both in okey strings), complete melds underlined on the rack (green; 101:
+  gold with the value, pairs blue). 101's middle = one lane a player (Pip top, Shelly | stack | Hops, you nearest the rack: your
+  opening tray is your lane, with the 101 meter; tray tiles leave the rack). Room `flat`, `landscape`.
+- Sideways-only rooms (`RoomSpec.landscape`, Shoaib 23 Nov 2026): an upright phone (`useUprightPhone`) gets `TurnSideways` while
+  playing, Play on a phone goes full screen and locks landscape (`toggleFull(full, touch, "landscape")`), and short landscape frames
+  get a slim room bar (room.module.css, `.table[data-landscape]` drops the 420 px minimum).
+- Melding (Burraco, Scala 40, Machiavelli): `src/games/cards/meldLayout.ts` (`useBox`, `fitMeld`) + `meldTable.module.css` (zones, strip,
+  actions row, hand). Burraco's discard pile shows its last 6 cards spread (you take it all).
+- Trick tables Spades/Batak/Pinochle/Belote: `src/games/cards/trickLayout.ts` (`fitTrick`); `.wrap` fills the frame (page clamp,
+  full screen `--room-h`). Hearts and Crazy Eights size from `useTableHeight` (meldLayout.ts: the room's table box in full screen,
+  the window less the page chrome otherwise). Klaverjassen, Toepen, Plump already sized by height.
+- Still to do from the canvas: the duels (Scopa, Briscola, Tressette, Truco, Cribbage) with real traditional decks (Napoletane for the
+  Italian games, the Spanish deck for Truco; public-domain/CC sources from Wikimedia Commons or drawn by us, never a printer's scan),
+  then the solitaires.
+
+## Pinball "Starlit Observatory" (22 Nov 2026)
+Shoaib picked A of the canvas "Pinball: own frame" (https://claude.ai/artifact/BtPsHjMNYJhG78jab7RY3Z). Room frame (GameShell `room` with
+`board: true`, `barBelow: !race`: Pause / New game sit in the bar; `ROOMS.pinball` night-navy bar, brass line, Cinzel from `/fonts/boardroom.css`,
+`ownMusic` = pinballMusic, track name "Star Chart"), upright only (`UPRIGHT`). draw.ts: a navy star field with a brass star chart round the
+bumpers and a constellation in the lower field, brass rails, indigo islands, planet bumpers (gold ringed, pale blue, rose; the bay's are
+lavender), a violet nebula for the lock hole, ivory flippers, gold for Teach me (the "lime dot" is a gold dot in every language). The table's
+geometry and engine are the same. Names (12 languages, `/home/claude/tools/pinball/rename.py`): Midnight Lake → Midnight Sky, L-A-K-E → S-T-A-R
+(lane lamps), Reed Bay → Comet Bay, Lighthouse lane → Telescope lane, Whirlpool → Nebula in English (other languages keep a generic vortex
+word, made starry where it was a water word: de Sternenstrudel, nl Sterrennevel, sv Stjärnvirveln, ja 星雲, es/pt/it + "Estelar/Stellare");
+diagram label keys stay (`whirlpool`, `bay`, `light`). Layout (`.tableWrap` is a size container): ≥ 860 px a Keys card | table | mission card
+with all six missions; narrower a mission strip, the table and, on touch screens, the thumb pads (always, not only in full screen). The table's
+width comes from the height left (`--pb-off`, full screen from `--room-h`). Hops is no longer drawn or loaded on the table. Cover from
+`/home/claude/pbmock/cover.py` (draws the real geometry). Test `/home/claude/tests/pinball/play.py` (phone + desktop to the end card, sideways card).
 
 ## Pinball table
 `src/games/pinball/engine.ts` holds the one table: every wall's points and half-thickness (`T`), bumpers, targets,
@@ -301,6 +1236,10 @@ sensors. `draw.ts` and the guide diagram (`PinballDiagram.tsx`) draw from those 
 always matches what the ball hits: never draw a wall, lane end or tube that isn't in the engine, and no hidden
 (virtual) ramps. The engine is deterministic (own sin/cos; the online race replays it on the tables Worker).
 After changing the table, run a bot over many games and check no ball overlaps a wall, gets stuck or escapes.
+Ball speed (22 Nov 2026, Shoaib: "a little slower"): the ball and the flippers run on `BDT` = `DT × BALL_TIME` (0.9); every speed,
+impulse and angle is unchanged, so each path is the same line travelled 10% slower. Timers in ticks (scoop hold, ball save, cooldowns) stay
+in real time. Check flipper shots with `/home/claude/tools/pinball/shots.ts` (old vs new engine: where shots go first must match) and
+`sim.ts` (no ball inside a wall or off the table).
 Scoops (`SCOOPS`) at the foot of both orbits catch balls rolling in from the playfield and fire them up the lane
 (the orbits are crossed shots: left orbit from the right flipper, Lighthouse lane from the left). Measure shot
 rates with real incoming balls before and after any table change (target: each lane about 1 in 4 good flips).
@@ -310,23 +1249,51 @@ Shared effects and the ambient lake music live in `src/games/shared/sfx.ts` (syn
 have its own music: `setMusicTrack(track)` on mount and `setMusicTrack(null)` on unmount, `setMusicIntensity(0–1)`
 for busier moments, and `sfxOut()` for its own effects (respects mute). Pinball does this in `src/games/pinball/audio.ts`;
 Air Hockey does the same in `src/games/airhockey/audio.ts` (arena loop + its own effects); the synth helpers `osc`/`hiss`/`noiseBuffer`
-are shared in `src/games/shared/synth.ts`. Every other game still uses the lake music and the shared effects. Only give a game its own sound when asked.
+are shared in `src/games/shared/synth.ts`. Every game has its OWN music (Shoaib, 21 Nov 2026: "each game needs its own suitable unique music, not the standard GameLake one"):
+games without a soundtrack of their own get one from `src/games/shared/gameMusic.ts` (`SPECS`: game id → a spec for the shared
+synthesized band `romanceTrack`, picked to suit the game: lounge piano for cards, harp/bells for calm puzzles, a café trio for word games;
+the band's code loads on the first bar). GameShell sets it (`gameTrack(useGameId())`) in an effect declared BEFORE the one that asks for
+music, and only when the game hasn't set its own track; the old lake tune plays only for a game missing from `SPECS`. A new game gets
+an entry there (or its own track). Music stays off until the player turns it on. Gomoku, Hangman and Pool stay without music (`noMusic`).
 Sound and music start OFF on gamelake.com (Nov 14 2026): `prefs` default `{ sfx: false, music: false }`; embeds (`/embed/<id>/`)
 start with both ON (Shoaib, 14 Nov); a stored choice wins either way. Storage keys `gl-sound-on` / `gl-music-on` ("1" = on, "0" = off). The old `gl-muted` / `gl-music` keys are ignored on purpose: don't bring them back.
-`setMuted` / `setMusic` fire the `gl-audio` window event; `useAudioSync.ts` keeps a game's own sound/music buttons in step
-(GameShell, Minesweeper, Sudoku, Word Search). The How to play card (`Coach.tsx`) has two small switches under Play.
+`setMuted` / `setMusic` fire the `gl-audio` window event; `useAudioSync.ts` keeps switches in step (GameShell, `AudioMenu`,
+Pool's own sound). Own-frame games use only `AudioMenu` (one speaker button, see "Every game in its own frame"). The How to play card (`Coach.tsx`) has two small switches under Play.
 Effects and music stay separate switches; music never goes through the effects gain.
 
+## Sideways-only games (Shoaib, 21 Nov 2026)
+Three-Legged Dash, Huddle Up and Cinder Cove play on a phone held sideways only. While a touch screen is upright during play, the shared
+`TurnSideways` card (`src/games/shared/TurnSideways.tsx`, 12 locales, portalled, in the game's colours via `look`) covers the screen;
+same-device play waits behind it (each game stops its own clock: `upright`/`uprightRef`), online can't wait so the card only asks to
+turn. The tap that starts play calls `lockLandscape()` (works where the browser allows it, not on iPhones). Start cards stay usable
+upright. A new landscape game uses the same pair; upright-only games use `Upright` / `UPRIGHT` instead.
+Turning a phone in full screen (21 Nov 2026, iPhones showed only the sky of all three): iOS fires resize BEFORE the new layout, so a height
+measured on resize kept the upright one. `useCozy` now uses `useFullHeight` (edgeFrame.ts), which follows the stage with a ResizeObserver and
+looks again 120/350/800 ms after resize/orientationchange. Never size a full-screen root from a resize event alone. Test:
+`/home/claude/tests/dash/iosturn.py race` (no element full screen, a resize while upright, none after turning).
+Corner to corner (21 Nov 2026, Shoaib: "a frame inside, not fullscreen"): the play field carries `cz.edgeField`, which runs it under the
+root's safe-area padding to the screen's edges (pads keep their own safe-area offsets); and shell.module.css's sideways-phone rule
+(`html.gl-full .root .stage`: padding 4, border 2, radius 16) no longer touches `.stageEdge` stages: it came after the edge rule and
+framed EVERY own-frame game on a phone held sideways. Scan: `/home/claude/tests/sidescan.py [slugs]` (all game pages, sideways phone,
+page full screen; run 2 workers at most or pages dev falls over).
+
+## Upright-only games (Shoaib, 21 Nov 2026)
+Games that play better upright show "Turn your phone upright" over the page while a touch screen is on its side (max-height 540, like
+Pool): the shared `src/games/shared/Upright.tsx` (12 locales, generic line, optional `name`), mounted by `GameSwitch` for the ids in
+`UPRIGHT` (boards, keyboard word games, tall arcade fields). Its full screen also locks the screen upright where the browser allows.
+Pool, Gomoku, Hangman, Star Battle, Word Hive, Tangram and Fruit Merge draw their own card (not in the list). Every word game and quiz plays upright (Shoaib, 21 Nov 2026: "better off as portrait"); Hopsketch too since 22 Nov 2026 (Shoaib).
+A new portrait game goes in
+`UPRIGHT`; games that also play well sideways (card tables, Mahjong, Jigsaw, racers, Mini Golf) stay out.
+
 ## Full screen
-Drift Racing sizes its road from where the lake starts down to the frame's bottom (never from the lake's own height: that
-fed back on itself on Android and the road collapsed and grew in a loop). Hops' line (Hops, Teach me, level) folds away in full screen for every game (`HopFold.tsx`: hide button at the end of the line, a Hops
+Hops' line (Hops, Teach me, level) folds away in full screen for every game (`HopFold.tsx`: hide button at the end of the line, a Hops
 button in the bar brings it back; remembered as `gl-hop-off`, folded by default on a phone on its side). Frames mark it with
 `data-hop-off` on the root and `data-hop-row` on the line (GameShell, Minesweeper, Sudoku, Word Search do). On a phone on its side the bar,
 gaps and lake frame are thin and games may shrink to 0.48 before the view scrolls.
 The shell's full screen adds `gl-full` to `<html>`. A game that sizes its own board should watch that class (MutationObserver +
 the `gl-relayout` event) and grow the board to the space left (Air Hockey: reserve = top offset + 64 px, larger size caps), so
 full screen on a phone actually makes the table bigger.
-Thumb games on phones (Pinball, Nov 2026): in full screen on phones (≤640px) the table grows to the height left and two thumb
+Thumb games on phones (Pinball, Nov 2026; since 22 Nov 2026 the pads show on every touch screen): the table grows to the height left and two thumb
 pads sit under it (`.pads` in `pinball.module.css`, `onDown(e, side)`), so thumbs never cover the play area; Pause/New game
 move into the bar as icon buttons (`.fsBtns`), the stats tighten and the score shortens (`shortScore`: 123K, 1.2M) so a long
 score never pushes the buttons. Reuse this pattern for the other action games.
@@ -337,12 +1304,76 @@ the same for everyone; shapes, goals clear/turtles/drop/score, specials bomb/rai
 (fire/bomb/rainbow/aim) are earned, never bought (`gl-bubble-boosters`); progress in `gl-bubble-level-<mode>`, stars in
 `gl-bubble-stars-<mode>`. Shot counts are tuned with a bot that plays with Teach me's brain (target: Easy ~all wins, Medium ~95%,
 Hard ~80% for the bot); re-run it after changing the generator. Look "Soft Midnight" in `draw.ts`, own music in `audio.ts`.
+Own frame and tall levels (21 Nov 2026, Shoaib approved the "Arcade games: own frame" canvas,
+https://claude.ai/artifact/45Zbimr4qdkVBhQsVpoeuq): the room frame (GameShell `room`, `ROOMS.bubbleshooter` with `ownMusic`: the room
+plays no track of its own and the game keeps `bubbleMusic`; track name in cardroom/strings.ts), no Mascot on the board (Hops is in the
+bar). Bubbles are shaded glass balls (`makeSprite`: shadow, lit ball, symbol pressed in, bounce light, highlight and glint); the
+trapped turtles are now lanterns (`LANTERN`, goal `lanterns`, they float up when freed). Levels from 3 on run far above the screen
+(`MODE_TUNE.rows`, up to 26/32/38 rows; `ROWS` 48): `drops` is the field's offset, negative while the top is out of sight;
+`follow` keeps the wall's bottom (the lowest row with 4+ bubbles at or under it) on row `TARGET`, stragglers at most two rows above
+the line, so nothing is lost to the line until the ceiling (`ceil`) is on screen; `untilDrop` only counts then. Shapes repeat in
+bands of 6 rows opening with a full row, tall levels only use solid shapes (`TALL_SHAPES`), chains stay in the top two bands (a chain
+holds on by itself and would pin the view), shots stop at the screen's top edge (`trace`). A gauge at the field's right edge shows
+the rows still above (`hidden0` ≥ 3). Bot: `/home/claude/tools/bubble/sim.ts <mode> <from> <to>` (21 Nov: easy 79/80, medium 78/80,
+hard 73/80 over levels 1–80); browser test `/home/claude/tests/bubble/play.py pc|ph <level>` (Hops' hints to the end card).
+Cover from `/home/claude/tools/arcade/cover_bs.py` (not covers.js); guide diagram `bubble` draws the glass balls and the brass ceiling.
+
+## Block Puzzle "Stained Glass" (21 Nov 2026)
+Option A of the "Arcade games: own frame" canvas: the room frame (GameShell `room`, `ROOMS.blockpuzzle` plum bar + gold line + Cinzel,
+`ownMusic` with gameMusic `blockpuzzle` = harp and bells over a pad, track "Rose Window"), upright only. blockpuzzle.module.css: jewel
+glass (`--bp1..6` ruby, sapphire, emerald, amber, amethyst, teal) in lead came (`--lead`) with gold came on the 3 × 3 box lines
+(`.grid::after`), a gilt frame, smoky empty panes, pale gold glass on lines about to clear; lime is gone (gold). Full screen sizes the
+board from the height left (`full` in BlockPuzzle.tsx). Pond/lily wording gone from strings, blurbs, page guides and articles
+(the guide FAQ "Does the game deal bad pieces on purpose?" states the fair-play rule). Hard now re-deals like Medium until one piece
+fits (it used to hand out hopeless trays). Diagram `blocks` draws the glass (`p` = light emerald, the articles say light green).
+Cover from `/home/claude/tools/arcade/cover_bp.py` (not covers.js). Test: `/home/claude/tests/blockp/play.py pc|ph <mode>` (Hops'
+hints, then careless moves to the end card). Hops' bubble (`HopChip`) no longer catches taps (`pointer-events: none`): it sat over
+the board's top-left and ate the first tap there in every room game.
+
+## Whack-a-Mole "County Fair" (21 Nov 2026)
+Option A of the "Arcade games: own frame" canvas: the room frame (GameShell `room`, `ROOMS.whackamole`: red bar, gold line, Rye from
+`/fonts/hangman.css`, its own fairground polka `tune`, track "Carnival Polka"), upright only. draw.ts paints a stall at night (sky with a
+big wheel and tents, a striped awning with bulbs, striped posts, a green felt counter with brass trim, brass-rimmed holes), a red mallet
+with cream ends, and a gold arrow for Teach me (no Hops drawn on the field). The sleepy turtle is now a SLEEPING BABY MOLE (paler,
+smaller, eyes shut, blue nightcap, `drawBaby`); its id stays `turtle` in the engine, the table plugin and diagram specs. Strings,
+quick start, blurbs, gameSeo, page guides and the two articles in every language say baby mole and fairground stall
+(`/home/claude/tools/arcade/wam_text.py`). The canvas is as wide as the frame's table: the square board (WORLD 1000) is as tall as
+the canvas and centred, and `drawFairBg(ctx, level, x0, x1)` runs the awning, sky, felt and posts out to both edges (taps and
+`toStage` subtract the centring offset); its height is capped (page 600 px, full screen `--room-h`).
+Diagram `whackamole` draws the felt and brass holes (ring colours lime/orange kept: the articles name them). Cover
+`/home/claude/tools/arcade/cover_wam.py`. Test `/home/claude/tests/wam/play.py pc|ph` (a 60 s round to the end card).
+
+## Dino Run "Volcano Sunset" (21 Nov 2026)
+Option A of the "Arcade games: own frame" canvas: the room frame (GameShell `room` with `board: true` so phones may play it sideways
+too; `ROOMS.dinorun`: plum bar, amber line, Fredoka from `/fonts/huddleup.css`, `ownMusic` = gameMusic `dinorun`, track "Lava Trail").
+draw.ts: a sunset sky that deepens to night (stars, a pale moon), a far smoking volcano with a lava crater and streak, three plum hill
+layers, fern silhouettes, a stone marker with a burning torch every 100 m (Hops on his lily pad is gone), a dark volcanic trail with
+embers. The dino is GREEN with orange spikes (`DINO_PAL`); obstacle names stay (reeds, rocks, logs, dragonflies, berries) with volcano
+colours (basalt rock with a lava crack, charred log). Texts say "volcano trail" / "green dino" instead of lakeshore / coral dino in every
+language (`/home/claude/tools/arcade/dino_text.py`). Diagram `dinorun` uses the same colours. Cover `/home/claude/tools/arcade/cover_dino.py`.
+Test `/home/claude/tests/dino/play.py pc|ph|side` (a run to the end card).
+
+## Brick Breaker "Corner Café" (22 Nov 2026)
+Shoaib picked B of the canvas "Brick Breaker: own frame, round 2" (https://claude.ai/artifact/9Fu8SfNuftkz34SgRsmbuc) after asking for
+"something pleasant for UX, all ages, girls and guys alike". Room frame (GameShell `room` with `board: true`, `ROOMS.brickbreaker`: mocha bar,
+honey line, Fredoka from `/fonts/huddleup.css`, `ownMusic` = gameMusic `brickbreaker` bossa "Corner Café"; the old synthwave `brickMusic` is
+gone), upright only (`UPRIGHT`). draw.ts: cream wall with a faint tiled backsplash, wooden counter under the loss line, soft rounded pastel
+tiles (rose, sage, butter, lavender, sky, peach) each with its own white shape (circle, triangle, square, diamond, plus, heart) so colour-blind
+players can tell them apart, tough bricks show the hits left (steel = sugar cube "2", crystal = rock candy "3"), walls are walnut, cages are
+wicker baskets with a sleeping kitten (strings say kittens/baskets in 12 locales; engine and table ids stay `turtles`/`cage`), a cocoa wooden
+tray for a paddle, a cream ball, falling capsules are cream pills with a coloured band and their NAME under them (`drawField(..., names)`).
+Keep new colours soft (no neon, no pure black/white blocks). The goal and its progress bar, hearts and level sit in a cream card above the
+field (`.bar`); computers get no pad or dock in the field area. Sizing in BrickBreaker.tsx from `useTableSize` (field 4:3 tall, capped by
+height left under the room bar, goal row, pad row and dock; full screen uses `--room-h`); checked on 9 sizes from 320×568 to 1920×1080
+(`/home/claude/tests/bb/vp.py`). Effects use triangle waves only (softer). Guides, the three articles (7 languages) and the `brickbreaker`
+diagram (`BrickDiagram.tsx`) describe the café; the history article's classic rows were reordered to keep pink/orange/green/yellow.
+Cover `/home/claude/bbmock/cover.py`.
 
 ## Brick Breaker levels
-Sunset Arcade look (Nov 2026: `draw.ts`, own music and effects in `audio.ts`). Endless levels per difficulty (`gen.ts`:
+Corner Café look since 22 Nov 2026 (see "Brick Breaker 'Corner Café'" above; effects in `audio.ts`). Endless levels per difficulty (`gen.ts`:
 levels 1–5 are the hand-made ones in `levels.ts`, then `makeLevel(diff, n)` generates level n from diff + n, the same for
 everyone; boss every 10th). New bricks: T TNT (chain blasts), C cages (free a turtle), 1–6 moving bricks, B the boss
-(4×3 cells); goals clear/turtles/coins/boss/score; capsules add fire, shield, magnet and the bad shrink/fast. Stars come
+(4×3 cells); goals clear/turtles (kittens in baskets on screen: the ids stay `turtles`/`cage`)/coins/boss/score; capsules add fire, shield, magnet and the bad shrink/fast. Stars come
 from balls lost (0 → 3★, 1 → 2★). Progress in `gl-brick-level-<mode>`, stars in `gl-brick-stars-<mode>`. The online race and
 its table plugin only use the hand-made levels (`raceCourse`), so keep `parseLevel`, `pointsFor` and those levels stable.
 The Daily uses `makeDaily` from 2026-11-10 (the old `dailyLevel` before). Check generated levels with a bot after changing `gen.ts`.
@@ -359,13 +1390,54 @@ match over best of 3; progress `gl-tt-tour`, stars `gl-tt-stars`), `draw.ts` (pe
 (club music). Online (12 Nov): shot by shot, `live.ts` + plugin `tables/src/plugins/tabletennis.ts`: each browser plays its own end
 (the engine's `remote` flag) and sends the ball as it leaves its paddle; the other browser fast-forwards it; the table works out every
 shot's flight (`flight`), checks a return was hit where the ball really was, and scores; test with the node latency sim before shipping.
+Table Tennis 3D frame "Neon Sign" (22 Nov 2026, Shoaib picked A of the canvas "Table Tennis 3D: own frame",
+https://claude.ai/artifact/3obZebFRUzR9ZvHCo2tk25, "make these responsive, do not break layout and easy to play on phone"): the arena as before in
+the room frame (GameShell `room` with `board: true`, `barBelow: !online` for Pause, Tour as a side card with a ladder icon (`RoomSpec.sides[].icon`,
+a ReactNode); `ROOMS.tabletennis` club-purple bar, cyan line, Tilt Neon self-hosted in `/fonts/tiltneon.css`, `ownMusic` = clubMusic, track
+"Neon Club"), upright only on phones (`UPRIGHT`). `.hall` holds the neon sign (score, you cyan, the rival in their colour; under it the
+rally/serve line, the Tour match button that opens the map, game dots), the arena edge to edge (`.field` is masked on all four sides so it
+melts into the wall: no box), and the pad (power tube + Smash; the whole hall takes drags, so on a phone the pad is the thumb's slide strip;
+a tall phone pad puts Smash bottom right). Sizing: the hall's top is measured on the page (top + scrollY) or on screen in full screen, again
+when the frame resizes (the bar grows a row on phones) and after `gl-full` changes; the arena fills the room left after the sign and the pad
+(`setVW` widens/narrows the view within VW_MIN..VW_MAX), leftover height goes to the pad. On a phone's page the game ends above the tab bar;
+on a computer's page a tall header may push the pad a little below the window. Fix (22 Nov 2026, Shoaib: "layout broken, no Pause, no double boxing, racket pumps, misses swipe shots"): the room is `flat`
+(new RoomSpec flag: no rail, rounded felt or outline, the field is the table); no Pause button (P / Esc still pause); the hall has a fixed CSS
+height (page: `100svh − 170/210`, full screen `--room-h`) and the arena box between sign and pad is measured with `useBoxSize` (no window
+maths). The paddle follows the finger with an exponential glide (`FOLLOW`; the old per-step speed cap made it pump at 120 Hz vs 60 Hz moves)
+and touch drags use one fixed scale (scaling by the paddle's depth made forward moves surge). Shots read the STROKE: the pointer's path over
+the last `STROKE_MS` 180 ms (`m.stroke`, a fifth of the arena's width = full), classified by `readShot`: still = block, straight forward =
+topspin, pulled back = backspin, sideways = sidespin that way, diagonal (forward and sideways) = smash; keys fall back to the paddle's swing.
+A fast flick moves the paddle less (`FLICK` 0.6 px/ms) ONLY while the ball is about to reach it; any other time the paddle follows the finger at full speed (gain 1.8 across, 1.4 forward; Shoaib: damping every fast move made it "hell slow"). A swiping paddle reaches ×1.7 and a ball that passes the paddle in one step still counts (`crossed`). Sim `/home/claude/tools/tt/sim.ts`
+(thumb bot: every stroke kind hits 89–100%). Rivals have no emoji faces any more (initials in their colour on
+the map; the Hops rival's turtle badge is gone). Cover = a capture of the hall (8–6), not covers.js. Tests `/home/claude/ttmock/vp.py` (8 sizes:
+hall inside the window, no sideways scroll), `play.py` (phone Tour in full screen + desktop to the end card), `/home/claude/tests/tt/net.py`.
 Ping Pong (id `pingpong`, /games/ping-pong-game/) is the arcade game only: Easy/Medium/Hard, 2 players and online
-(`src/games/pingpong/`, its `live.ts` and the tables plugin are unchanged; a `?table=` link opens online). Look "Stadium" (13 Nov 2026,
-`arena.ts`): blue pro table under a spotlight on a navy arena floor, rubber-and-wood paddles drawn on the engine's pill (yours red, the other
-black), white ball with a streak; no Hops on the table. Cover `pingpongStadium` in covers.js (13 Nov). Size: the table turns sideways on any screen ≥560 px wide (phones held
-sideways too; drags are read in table units), and in full screen it takes the height below the bar (watches `gl-full`, like Air Hockey);
-touch screens in full screen keep pause in the bar and drop the button row. The three ping pong
+(`src/games/pingpong/`, its `live.ts` and the tables plugin are unchanged; a `?table=` link opens online). Frame "Sports Hall" (22 Nov 2026, Shoaib picked B of
+the canvas "Ping Pong: own frame", https://claude.ai/artifact/4pijATJhoPNvs8PoV4mg5s): the table as before (`arena.ts` `HALL`: blue pro table,
+rubber-and-wood paddles on the engine's pill, yours red, the other black) in the room frame (GameShell `room` with `board: true`, `barBelow: !online`
+for Pause; `ROOMS.pingpong` blue bar, yellow line, Bebas Neue, `ownMusic` = gameMusic `pingpong`, track "Club Night"), upright only on phones
+(`UPRIGHT`). The canvas draws no floor (`hallFloor` is empty): the room's maple felt shows through, so the table has no box round it; `.hall`
+adds the blue "GAMELAKE" barrier boards at the room table's top and bottom. A flip scoreboard (`.board`, two cards a side, white dot = server,
+`hud` state from the frame loop) stands beside the table when it lies on its side (frame ≥ 560 px and wider than tall: computers) with a score
+sheet (this rally, longest, wins) under it, and above the table when it stands up. The table is sized from the HALL's top (`fullTop`, measured on
+the page or on screen in full screen, again a frame and 250 ms after `gl-full` changes): measuring the table's own top fed back (the hall centres
+it). The on-table score numbers are gone. Cover `public/covers/pingpong.webp` is a capture of the real hall (upright, 9–8), not covers.js.
+Tests `/home/claude/tests/pp/net.py` (two browsers to both end cards) and `/home/claude/ppmock/play.py` (desktop, desktop full screen and phone
+full screen to the end card with `__GL_TEST__` + `__ppScore`). The three ping pong
 guides belong to Table Tennis 3D. Tune the AI with a bot (both sides) after engine changes: a human-like player should beat Easy, about tie Medium.
+
+## Drift Racing frame "Neon Drift" (23 Nov 2026)
+Shoaib picked D of the canvas "Drift Racing: own frame" (https://claude.ai/artifact/NnbESJ2PweQvJKsJxGUBNb; A–C were rejected as repeats of
+other games' frames: "something that matches the game"). A light pass until the game's full rebuild: the Cozy kit (GameShell `edge noCoach
+hideModes stats={null} hopInside noAudio look endSkin`, `CozyBar`, `useCozy`, `cozyEnd`), colours from the game's own neon (pink #ff3da5, cyan
+#3de8ff), Michroma titles + Chakra Petch numbers self-hosted in `/fonts/drift.css`. The 3D view fills the body under the bar edge to edge
+(`useBoxSize`; the old window/lake measuring is gone). HUD from the game's mechanics: place + lap + clock, the combo as five flames (orange from
+×4 = `FIRE_MULT`, the fire trail), a drift-angle gauge (`Car.slip`, computers only), standings with paint chips, neon minimap, speed + Nitro
+tube; phones: one line on top (the combo drops under it when upright), round pads (◀ ▶, pink Drift, cyan Boost). The Garage is the start
+card (neon GARAGE sign, circuits, car, paints, How hard tiles, Online, RACE; sideways phones three tight columns, upright one column with
+RACE sticky at the bottom). Menu during a race opens the garage over a PAUSED race (`gg.paused`, the frame loop only renders) with the ✕;
+any choice there starts fresh. The online card's × goes back to the garage (`useOnlineClose`). Test `/home/claude/tests/drift/play.py
+pc|ph|side [full]` (garage, race, Menu pause/✕, `__driftEnd(place)` for the end card, corners).
 
 ## Drift Racing (12 Nov 2026)
 `src/games/drift/` (three.js, only in the drift chunk): `track.ts` (circuits: a closed centre line resampled every metre;
@@ -425,6 +1497,26 @@ into out/_cityview, shot.py with x/y/z/lx/ly/lz). The trackside boards on the ri
 `cars` = one glTF car for every body, `/drift/cars/car.glb` (Concept Car 025, `modelCars.ts`: materials by role name, glass/chrome/rims/tyres/lamps from `shared()`, paint per driver; check it close up with `/home/claude/tools/drift/view/` (esbuild into out/_carview, shot.py)). Licence note in SOURCES.md (title CC0, its license.txt says Sketchfab Standard): settle before it ships. Sources in each folder's SOURCES.md;
 tools `/home/claude/tools/drift/` (tex_webp.py, sakura_pink.py); Blender build helpers live in `Documents\GameLake\drift\scenery`.
 
+## Mini Golf frame "Putt-Putt" (22 Nov 2026)
+Shoaib picked from the canvas "Mini Golf: own frame" (https://claude.ai/artifact/PUQtdfi1J5PfXpg3QDzEGg): C's frame, B's start card, A's end
+card, one palette (the row "Final"). Kit `src/games/minigolf/frame/` (`GolfFrame.tsx`, `golf.module.css`, strings in `strings.ts`, 12 locales):
+Cozy-kit mechanics (`useCozy`, `useBoxSize`, GameShell `edge noCoach hideModes stats={null} hopInside noAudio look endSkin`), the awning bar
+(`GolfBar`: menu, HopChip quiet, the lit MINI GOLF sign with course · mode, AudioMenu with the course's name as the track, full screen),
+the course fills the body edge to edge (`fieldW/H` = the body's box), on it the lit hole sign (`HoleSign`), the paper score ticket
+(`ScoreTicket`: strokes + total vs par; the party shows the hole clock), the round's holes as tees (`Tees`: teal under par, cream par, pink
+over, gold = this hole), SVG camera buttons and the item slots. Palette: awning cream #fff4dc + red #d7263d, night plum #1e1433, gold
+#f6c445, one teal #13808e for under par; Bungee (self-hosted `/fonts/minigolf.css`) only on short labels, Figtree for reading. Start card
+(`GolfStart`, replaces the deleted Clubhouse): the four courses as photo tiles on a paper map with a dashed trail (pictures
+`public/minigolf/courses/<id>.webp`, crops of real captures; offline folder `/minigolf/`), Easy/Medium/Hard, Daily / Party (vs Hops) /
+Online and one red "Play <course>"; wide frames (container ≥ 760 and wider than tall) put the map left and the dock in a side panel with the
+course's tag line, par and your best. It opens before the first round and from Menu (`club` in MiniGolf.tsx; the party's Menu =
+`onSwitch("menu")`); Play with the round's own difficulty carries the round on. End card (`golfEnd`): the scorecard (par row, your strokes,
+birdies ringed teal, over par red) with the under/on/over par stamp, holes in one, stars, best, Play again, Course map, share; the party gets
+its places. three.js left the page's first scripts: Lake and LakeParty `import("./scene")` on mount (the first scripts are game-minigolf only).
+Test `/home/claude/tests/minigolf/play.py ph|pc|phfull|pcfull` (start card, a course swap, a round with Hops' best putts, then the test hook
+`__lake.finish()` for the end card), `party.py` (party vs Hops, Menu back to the map, the online card). Cover `/home/claude/mgmock/cover.py`
+(a real capture of the windmill hole under the awning, `/home/claude/tests/minigolf/covershot.py`).
+
 ## Mini Golf (Lake Course, 3D)
 Since Nov 2026 the main game is the 3D "Lake Course" (`src/games/minigolf/lake/`, three.js + clipper-lib, loaded only in the
 minigolf chunk): `engine.ts` (deterministic physics: pieces = centre lines with widths and heights, rails are their rounded edge;
@@ -481,9 +1573,7 @@ cover is `minigolfCourses` (the four greens round the cup, two balls knocking to
 Park (and draw neon/garden/frost in their own colours), and the three mini golf articles, page meta and blurbs describe the four courses.
 Frost Peak pars [2,3,3,3,4,3,3,3,4] (par 28); Igloo Hill's plateau is a raw 0.9 high (gentler climb). Party bots plan at most one putt per 8 ticks
 (`Party.plan`) and search fewer putts on holes with many surface pieces (`h.segs.length`), so a table step stays under ~300 ms (Canyon ~200).
-Course picker (14 Nov 2026, like Drift's garage): `Clubhouse.tsx` over the field before a round (cards with a real hole drawn from the
-pieces, levels shaded, tag line and "{n} holes · par {p}"; picking a card swaps the course behind it), reopened by the "Courses" button
-under the game; not for the Daily or a `?table=` link. Each course has its own music (`courseMusic` in `audio.ts`: Hedgerow Park
+Course picker: since 22 Nov 2026 the start card's course map (see "Mini Golf frame" above; Clubhouse.tsx is gone). Each course has its own music (`courseMusic` in `audio.ts`: Hedgerow Park
 `gardenGolfMusic` (harp, wooden flute, birds), Neon City `neonGolfMusic`, Canyon Mesas `canyonGolfMusic`, Frost Peak `frostGolfMusic`; the old
 steel-drum `golfMusic` is only a fallback).
 Look (14 Nov 2026, Shoaib: "not just a basic white ring expanding"): mushroom bumpers that squash, lean and flash with sparks out of the
@@ -527,6 +1617,249 @@ played from reports (moved on by speed, eased in, snaps past 3 tiles). A rise in
 stars are joined (`joinStars`); the table calls a level done when both report the door, and `{k:"go", lv, gen}` after a level starts the
 next (or the same) one for both (`gen`). Never ends (result null), like Draw Together. Tests: `/home/claude/tools/hs/netsim.ts <lag ms>`
 (two lagged clients through the plugin) and `/home/claude/tests/hsnet.py` (two browsers on `wrangler dev` + `pages dev`, port 8790).
+
+## Cinder Cove (fire and water co-op, 21 Nov 2026)
+`src/games/cindercove/` (id `cindercove`, /games/fire-and-water-game/; slugs on each market's own words from Ahrefs: tr ates-ve-su
+(ateş ve su 171K KD 3), pl ogien-i-woda (22K), pt fogo-e-agua (21K KD 0), es fuego-y-agua (10K), de feuer-und-wasser (2.3K),
+fr jeu-feu-et-eau, it fuoco-e-acqua, nl vuur-en-water, sv eld-och-vatten; ja/ko cinder-cove). The NAME stays Cinder Cove in every
+language (Shoaib: "Ember & Tide" read as a rip-off); the search titles (`gameSeo.cindercove`) lead with the local term. Shoaib approved
+the "GameLake co-op games" canvas (https://claude.ai/artifact/DPjXvCbYjRHkB2NikpFETG), landscape phone layout.
+- `engine.ts`: deterministic 60 Hz tile engine forked from Heartstring's (no string). Wick (0, fire) and Drip (1, water), legend in its
+  header: `l` lava / `w` sea / `t` tar are SOLID floors judged by `deadly(k, c)` when someone stands on them (a fall sends both back,
+  like spikes); `o` sparks (Wick's) and `e` pearls (Drip's); `E`/`Q` each friend's own door; plates/gates/glow bridges as Heartstring;
+  `v` steam vent: while Wick stands on it (`g.hot`), `steamCols` rises STEAM tiles and carries Drip to its top, where she hovers and
+  may jump. Stars: home + every gem + under the level's `par` (`starsOf`). Board `stars` like Heartstring.
+- Levels: `levels.ts` is GENERATED by `/home/claude/tools/cc/gen.py`; `/home/claude/tools/cc/check.ts` proves every level with a plan
+  of phases (who moves, where the other waits, goal) by BFS over real engine steps, and that every gem is reachable by its owner.
+  Re-run both after any engine or level change (10/10 must say ok).
+- `CinderCove.tsx`: own frame with the Cozy kit (CozyBar with gems/time/restart, CozyStart with Two players and Online cards, a level
+  list, `cozyEnd` end card in the game's look, `cz.online` online card). Phones go full screen from the tap that starts a level; on
+  their side the pads sit over the bottom corners (Wick left, Drip mirrored right), upright under the level with a "turn" tip.
+  Own sound effects in `audio.ts` (spark, pearl, steam, fizzle/sizzle falls), music gameMusic `cindercove`. Cover is rendered from the
+  real drawing code (`/home/claude/tools/cc/cover/`: entry.ts + shot.py).
+- Online (`live.ts` + plugin `tables/src/plugins/cindercove.ts`): built like Heartstring's (each browser judges its own friend,
+  reports 15×/s, a rise in the partner's fall count sends both back, gems joined as a mask, done when both report their door). No
+  table options: either player opens any level at any time from the strip under the game (`{k:"go", lv, gen}`), Next/Again use the
+  same. Seat 0 is Wick. Quick match with strangers is allowed (`noHops: true`, Hops can't play it). Tests:
+  `/home/claude/tools/cc/plugsim.ts`, `/home/claude/tests/cc/play.py` (desktop level 1 to the end card with Playwright's clock and
+  `plan1.ts`'s keys; phone shots), `net.py` (two browser PROCESSES, a background tab's rAF is paused: table by code, level 1 home on
+  both, Next level, a tar fall on level 2 resets both), `full.py` (full screen phone sideways/upright and desktop).
+
+## Three-Legged Dash (pairs race to a beat, 21 Nov 2026)
+`src/games/threelegged/` (id `threelegged`, /games/three-legged-race/, ja 二人三脚ダッシュ /ja/games/ninin-sankyaku/; Ahrefs US "three legged
+race" 1.0K KD 0 + "3 legged race" 700, JP 二人三脚 1.6K KD 0, every other market under 900, so local names with plain slugs; questions
+≤ 20, so no guide articles). "Sports Day" paper-cut look (Shoaib picked B of the canvas https://claude.ai/artifact/DPjXvCbYjRHkB2NikpFETG,
+boards DashFair/DashSports/DashToy): white sticker edges, navy ink, Baloo 2 (`/fonts/boardroom.css`), own Cozy frame, sideways phones.
+- `engine.ts` (deterministic, shared with the table): a race runs to a beat (`beatAt`, 4 count-in beats); beats alternate TIE (tied legs)
+  and OUT; both partners tap Step on every beat; a beat is judged after its window (`WINDOW_MS` + `grace`): both within `PERFECT_MS` of
+  the beat and `SYNC_MS` of each other = a stride (speed `STRIDE` × bpm, a little more with the streak), both tapped but off = wobble, a
+  miss or a double tap = trip, two trips in a row = tumble (`DOWN_MS`). Hurdles across every lane: both Jumps within `JUMP_SYNC` → `AIR_MS`
+  in the air; no jump = crash (hurdle knocked, `CRASH_MS`). Hops pairs and Hops partners tap by `hash01` (order-free), `BOT` per difficulty.
+  A jump pressed together while the hurdle is within `APPROACH` but too far to clear is held (`Pair.hold`) and takes off with the
+  hurdle mid-leap (21 Nov 2026, Shoaib: "the jump is too short"; the skill is jumping together, not the take-off spot; check with
+  `/home/claude/tools/dash/earlyjump.ts`). A race ends 2.5 s after the last pair of people finishes, and the band stops as soon as the
+  pairs played on that device are home; finish/win chimes are short soft sines (the old high ones rang on).
+- `cup.ts`: three races (`COURSES`: Warm-up 40 m, Hurdles 60 m, The Final 80 m; bpm per difficulty), points 4/3/2/1, `BREAK_MS` standings.
+- Phones play sideways only (see "Sideways-only games").
+- Same device: one pair on a phone (STEP + JUMP pads in each corner), one or two pairs on a keyboard (A/W, L/I; V/F, N/J; N not M for
+  AZERTY). People's pairs are lanes 3 (and 2). Online 2–8 (`live.ts` + plugin `tables/src/plugins/threelegged.ts`): the TABLE runs the
+  cup and judges every beat (`GRACE_MS` 320 for taps on their way); browsers send each tap/jump on the race clock (table time − `t0`,
+  the clock offset from the smallest snapshot gap) and draw from snapshots; seat pairs fill the front lane first (`laneOf`/`seatOf`);
+  Hops runs empty seats (whole pairs or a partner). The band (`audio.ts` `beat`) is scheduled on the beat: Music switch = the band,
+  Sound only = a click per beat. Boards: vs Hops wins per difficulty + Online (`finishVs`).
+- Checks: `/home/claude/tools/dash/sim.ts` (people of different timing vs Hops on each course/difficulty), `netsim.ts <people> <lag> <jitter>`,
+  `plan.ts <diff> [grace]` (perfect taps + jump times for the browser tests), tests in `/home/claude/tests/dash/`: `cup.py` (desktop, taps
+  scheduled inside the page on the exact beat, whole cup to the end card), `phone.py` (sideways + upright), `net.py` (two browser processes
+  on wrangler dev + pages dev; a WebSocket hook gives the page the snapshots, taps on table time). Cover `/home/claude/tools/dash/cover/`.
+
+## Huddle Up (party co-op for 2–8, 21 Nov 2026)
+`src/games/huddleup/` (id `huddleup`; slugs on each market's own term: en online-party-game, de partyspiel, it giochi-di-gruppo,
+pl gry-imprezowe, sv sallskapsspel, ja party-game, the rest huddle-up; Ahrefs numbers in games.ts; no guide articles: no
+question term reaches 900). The name stays Huddle Up everywhere (ja ハドルアップ, ko 허들 업). "Clay Sunset" look (Shoaib picked B of
+the artwork options on the co-op canvas https://claude.ai/artifact/DPjXvCbYjRHkB2NikpFETG): soft clay blobs, terracotta hills, Fredoka
+(`/fonts/huddleup.css`, OFL), own Cozy frame, sideways phones like Cinder Cove.
+- `engine.ts`: deterministic 60 Hz tile engine (legend in its header). Everyone must reach the 2 × 2 door, which only opens with the
+  key; crates show "pushers/need" and slide only while that many push (`needOf` caps the need at the people playing, `crew`);
+  friends stand on friends' heads; plates pressed by any crate or enough friends, gates never close on someone. A sweep lets
+  through anything already overlapping at its start (online, a friend or crate eased in from a report used to lift people on top
+  of it and walk them over crates that should stop them); online crates move toward the table's copy with `settleCrate`.
+- `levels.ts` is GENERATED by `/home/claude/tools/hu/gen.py` (10 levels, 34 × 15); `/home/claude/tools/hu/sim.ts` plays every level
+  with role bots for 2, 3, 4 and 8 friends (`N=`): re-run both after any engine or level change ("all ok").
+- Camera: zooms smoothly to keep the group in view (at most 10 rows tall). Same device 2–4 on one keyboard (WASD, arrows, J L I,
+  F H T; phones 2 with mirrored pads). Board `stars` (stars over all levels).
+- Online 2–8 (`live.ts` + plugin `tables/src/plugins/huddleup.ts`, `noHops`, quick match allowed): each browser steers and judges its
+  own friend and reports 15×/s; the table runs the engine in `table` mode with the friends placed from reports and owns crates,
+  plates, key, door and done (everyone present in). Either player opens any level from the strip (`{k:"go", lv, gen}`).
+  Tests: `/home/claude/tools/hu/netsim.ts <level> <lag ms>` (two lagged clients + the table; `SKEW=2.5` runs the pages' clock faster,
+  like Playwright's), `/home/claude/tests/hu/play.py`, `net.py` (two browser processes on wrangler dev + pages dev; blind key
+  scripts, so a run can miss a jump: rerun before suspecting the game), `full.py` (full-screen corners).
+
+## Goo Squad (io territory game, 23 Nov 2026)
+`src/games/goosquad/` (id `goosquad`, /games/goo-squad/ in every language; ja グースクワッド, ko 구 스쿼드; genre `io` in GENRES; Ahrefs in
+games.ts: US io games 167K KD 82, TR io oyunları 10K KD 0, BR jogos io 8.6K, JP ioゲーム 5.1K, PL gry io 4.4K, ES juegos io 3.0K, KR
+io게임 2.5K + 땅따먹기 2.1K; the titles in gameSeo lead with each market's io term). Paper.io-style, 16 blobs in 8 squads of two
+(seats 0+1, 2+3 …). Look B "Craft Mat" (glossy slime on a plain green cutting mat on a wooden desk, no props: Shoaib, 22 Nov 2026).
+"Goo Turf" was taken by another game; Goo Squad was free (Shoaib picked it).
+- `engine.ts` (pure, seeded, 60 Hz `step`, shared by the browser and the table): N 170 cells of CS 20 px, trails, `claim` (BFS from the
+  edge), stitch (partners' lines touching claim both), splat (touching a rival's line; crossing your own), ghost `GHOST_S` 5 s (partner
+  revives, once per `REVIVE_CD_S` 45 s; an enemy pops it), `SHIELD_S` 3 s, Hops' blobs (`think`: rectangle loops, run home when someone
+  nears the line, hunt lines and ghosts). Owner changes and events are queued (`takeChanges`, `takeEvents`).
+- `render.ts`: WebGL2 goo (two RGBA occupancy textures blurred to 3×, only the changed rectangle; heightfield gloss, per-squad finishes:
+  glitter, cloud, butter, clear, pearl), trails as GPU capsules on top of every land (your line always shows), the striped claim preview
+  in your squad's colour, the desk + mat baked once; blobs, names and pop-ups on a 2D canvas. The frame watch only drops the goo to 1×.
+- `GooSquad.tsx` (Cozy kit frame): the mat runs behind the start card (Hops' blobs, camera on one of them). Play = "Finding your room…"
+  (1.6 s) then you take a seat in that running room next to a partner; ordinary names (`names.ts`), never "bot" (Shoaib, 22 Nov 2026:
+  bot labels make a room feel dead). No timer: splatted and no revive = the splat card (best share, splats, time), Play again respawns
+  you by your partner. Board `goosquad-solo` = the most cells your squad held in a run (BOARD_TABS label "Biggest turf").
+- Party room (online, `friendsOnly`, `pickSeats`, sizes 2–16 even): `live.ts` + live plugin `tables/src/plugins/goosquad.ts` (20 Hz, the
+  table steps the engine and steers Hops' seats; a person sends only `{k:"a", a}`; snapshots = blob rows + owner runs since that seat's
+  last snapshot, the whole mat RLE + trails on arrival or `{k:"full"}`; `{k:"back"}` = Play again). The browser predicts your own blob and
+  eases it onto the table's (`me.hist` matching), others are drawn 110 ms behind. In party rooms Hops' seats show "name · bot".
+  Signed-in players' names come from their account (locked; guests get the site's guest names).
+- Drop-in rooms (23 Nov 2026, Shoaib: "that's the entire part of io games"): Play = POST `/rt/room` (functions/rt): the Lobby object
+  `rooms:goosquad:<region hint>` lists running public rooms with their people count (`/room-set`, `/room-find`; entries older than 90 s
+  drop, `held` counts seats promised but not yet taken); Play joins the fullest room with a free seat, else opens a new one (`room` in
+  /init, `State.room`; it starts on its first person). Joining a running round takes a Hops seat, the partner seat of a person first
+  (`join` in tables/src/index.ts, `GameMeta.dropIn`), and the plugin's `seated` hook hands that blob over (`takeOver`: squad and land
+  kept, trail cleared, shield); a person who drops off past `AWAY_S` gives the seat back to Hops, and the room closes (and leaves the list)
+  when no people are left. Party rooms take drop-ins the same way. Public rooms send no left/back notices. The finding card says only
+  what the table reports (how many other people are in the room). No /rt (static server, embeds) = the offline Hops room.
+  Talking (23 Nov 2026): the quick emotes button sits above the minimap in every online room (`EmotePicker`, now exported from
+  Online.tsx; the emote floats over the sender's blob and shows in the feed); party rooms add the table chat (`TableChat`, gated as
+  usual: accounts with 3 online games). Public rooms are strangers, so emotes only, like quick match. A person dropping in shows
+  "{name} joined the room" / "… your new partner!" in the feed (`joined`, `mateJoined`). The dock stops pointer events so a tap on it
+  never steers. Test `/home/claude/tests/goo/talk.py`.
+  Smooth online play (23 Nov 2026, Shoaib: "jittery, jerks then a delayed splat over trails"): the table's row is matched to
+  your predicted path by place AND time (`hist` carries times, `lag` is learnt; nearest-place alone picked the wrong moment where a
+  line crosses itself) and the difference eases in over frames (`cx/cy`), never a jump. Splats are foreseen on the page (`foresee`:
+  crossing your own line past its newest 6 squares, or touching a rival's line, read from the renderer's paths): shown at once, the
+  table's own event then says nothing new (`guess`), and a guess the table hasn't agreed to within `GUESS_MS` 700 is taken back.
+  Others' splats show from the newest snapshot, not 110 ms later. Test `/home/claude/tests/goo/jit2.py`.
+  Test `/home/claude/tests/goo/drop.py` / `drop2.py` (wrangler dev + pages dev: A and B land in one room as partners, B leaves,
+  an empty room closes and the next Play opens a new one).
+- Fixes (23 Nov 2026, Shoaib): a knot in your own line splats (`SELF_GRACE` 3 squares, was 6; the page's foresee uses the same);
+  Play again online waits for the table to put you back (`backAt`, resends `back` each second, `BACK_MS` 4 s) instead of showing the
+  splat card again from snapshots already on their way; your claim is coloured in the moment you get home (`predictClaim`, the
+  engine's claim on the renderer's path) and settled by the table's `cap` or after `CLAIM_MS` 1.6 s (`settleClaim` puts back what
+  the table didn't take; runs that change nothing aren't redrawn); your line is local (`own[cell] !== team`); your blob moves by
+  the real frame time (a 50 ms cap left it behind the table on slow phones and it was pulled back with a jerk); `LIVE_HZ` 30 (was
+  20; ~12 KB/s a person, tick CPU unchanged); others are drawn behind by the measured snapshot gap + jitter (45–160 ms, was 110).
+  The start card hugs its content (`.card` no fixed height). Test hook `window.__goo()` with `__GL_TEST__`; test
+  `/home/claude/tests/goo/fix.py` (wrangler dev + pages dev, 75 ms each way on the socket; Hops sometimes splats the test blob:
+  rerun), engine `/home/claude/tools/goo/knot.ts`, `selfsim.ts`, `hz.ts`.
+- Frame (23 Nov 2026, Shoaib: no corners or box inside the frame): `.frame` on the Cozy root drops its padding, the bar is the top
+  strip and the mat runs to the frame's other three edges (rounded on the page, square in full screen); no `edgeField`.
+- Tests: `/home/claude/tools/goo/plugsim.ts` (10 min of a room through the plugin: tick time, KB/s), `/home/claude/tests/goo/play.py pc|ph`
+  (start card, a claim, a self-splat to the splat card), `net.py` (two browsers on wrangler dev + pages dev: invite, join, both on the mat).
+  Cover from `/home/claude/tools/goo/cover2.py` (a staged frame of the real renderer). Guide how-to-play-goo-squad, diagram kind `goo`
+  (`GooDiagram.tsx`). Project doc gamelake-goo-turf.
+
+## Kite Fight (io kite fighting, 23 Nov 2026)
+`src/games/kitefight/` (id `kitefight`, /games/kite-fight/, pt /pt/jogos/jogo-de-pipa/ on BR "jogo de pipa" 3.3K KD 0; ja カイトファイト, ko 카이트 파이트;
+genre `io`, in `IO_IDS`). Built under Shoaib's rule of 23 Nov 2026: a game that exists nowhere else is made whatever its volume. Look B
+"Above the Clouds" of the canvas "Kite Fight: looks and screens" (https://claude.ai/artifact/87eF2gMCKWaNee6tPRAFd3), with kites drawn far
+better than the mockup (Shoaib approved the sheet): golden-hour sky, Gabarito self-hosted (`/fonts/kitefight.css`), own Cozy frame.
+- `engine.ts` (pure, seeded, 60 Hz, shared with the table): 16 kites in squads of two (seats 0+1 …), a disc sky of radius `R` (the wind turns you
+  back past `R - EDGE`), a kite flies on at `SPEED` (`BOOST` while Pull is held, costing `BOOST_COST` a second) and its string is the path it
+  flew, cut to `len` from the far end (points every `SEG`, `i0` start index). Spools: `SP_BASE` plain ones (1 m, respawn at once) + up to
+  `SP_DROP` gold ones from cut strings (`DROP_WORTH` 2 m, fade after `DROP_S`). Cutting (`checkCuts`, every 3 steps, grid buckets): the path a
+  kite swept since its last check within `HEAD_R` of another squad's string cuts it; within the last `NECK` (15 m) the kite is cut loose
+  (cutter gets a quarter of its string, half falls as spools), further back only the old end falls away (`chop`). Shield `SHIELD_S` after
+  launch; Hops never targets a kite younger than `GRACE_S` (a new player's first moments; a test kite was cut 6 s in before this) and prefers
+  long strings. Bots (`fly`): dodge a kite heading for their neck, attack necks (`agg`), now and then fly through strings for spools, else
+  spools. Sims `/home/claude/tools/kitefight/sim.ts` (cuts a minute, a cautious kite's lifetimes ~1.5–3 min), `plugsim.ts` (~10 KB/s a seat).
+  Feel (23 Nov 2026, Shoaib: slow to follow the mouse, slow to pick up and fight, card scrolled, end card twice): SPEED 185, BOOST 300,
+  TURN 4.4, EAT_R 40, cuts checked every other step, sky R 2450 with SP_BASE 480 (same crowding at the higher speed; the cautious
+  sim's lives ~45–70 s median), camera follow 11/s, LIVE_HZ 30. Online like Goo Squad: others drawn behind by the measured snapshot
+  gap + jitter (40–160 ms), your kite moves by the real frame time, Fly again waits for the table (`backAt`, `back` resent each
+  second, `BACK_MS`) so old "cut" rows never reopen the end card, and the cut's end-card timer carries a run token (`runTok`).
+  Spools you fly over vanish at once with the reel sound (`pendSp`, put back after `GUESS_MS` 750 if the table didn't take them) and
+  running through a string snips/sparks at once (`guessHere`; the table's own cut/chop then makes no second sound). The start card
+  hugs its content (`.card` max-height + scroll, CozyStart made static inside it as in Goo Squad). Test `/home/claude/tests/kitefight/again_net.py`.
+  Stutter (23 Nov 2026, Shoaib: "random jerking, feels like it stutters"): solo frames are drawn BETWEEN the last two engine steps
+  (`prevX/prevY/prevA`, `al = acc / STEP`): drawn straight from the 60 Hz engine a kite stood still 1 frame in 10 and jumped two
+  steps the next. Online, others are placed on the TABLE's clock (snapshot `t`, `Snap.at` is table ms), drawn `clk.dly` behind it
+  (1 period + the latest arrival of the last 3 s, eased: up fast, down slowly) through a smoothed offset (`offS`); a repeated or
+  out-of-order snapshot is skipped, never a reason to empty the timeline; past the newest one a kite flies on along its heading
+  up to 220 ms and the difference is eased in (rate 20/s), never snapped. Kite sprites come in fixed sizes a third of an octave
+  apart (`sizeBucket`, `playSprite`): a size not made yet borrows the nearest made one and is made later, one a frame
+  (`warmSprite`); per-pixel sizes had re-rendered every kite with its blurred shadow whenever the zoom eased. The cloud tile
+  re-bakes only when it needs MORE detail (`ts > tileScale * 1.35`): the quality drop used to re-blur it mid-flight (~1 s freeze on
+  a throttled phone). Tests `/home/claude/tests/kitefight/jerk.py pc|ph <cpu>` (frame gaps, frames where your kite stood still,
+  long tasks), `jitnet.py [base]` (online, every socket message held 40–120 ms IN ORDER: share of rough frames for you and the
+  others; 0% after the fix, ~40% before), `seq.py` (one kite's movement per frame). Many local test rooms hit the rt rate limit
+  (429): clear D1 `attempts` in `.wrangler/state`.
+  Safety: no "cerol"/glass-coated line anywhere (dangerous and often illegal in Brazil): the gold part is just the neck (pt pescoço).
+- `art/kite.ts`: each kite drawn ONCE per shape × paint × size into a sprite (ripstop weave, billowed light per sail half, hem, stitching,
+  gold rim towards the sun, carbon spars, tip caps) + a blurred shadow sprite; `drawTail` = twisting ribbon tails (twist by length).
+  `art/sky.ts`: cloud banks seen from above, each layer blurred ONCE (blur per puff was far too slow), `paintCloudTile` seamless.
+  Sheet tool `/home/claude/tools/kite/sheet.ts`.
+- `render.ts` (2D canvas): screen-space golden air, the cloud tile at 0.82 parallax, storm past the edge, spools, strings (shadow, cotton line
+  tinted by the kite, the neck in glittering gold), tails (follow-the-leader chains), kites, names, sparks/pops; `mini` the minimap. Phones
+  see ~540 units across the short side, computers ~760, zooming out a little as your string grows.
+- `live.ts` + live plugin `tables/src/plugins/kitefight.ts` (20 Hz, `dropIn`, party rooms `friendsOnly` 2–16 like Goo Squad): rows
+  [x, y, ang, flags (alive, pull, out, shield, shape, paint), len]; strings are NOT sent: pages rebuild each from where the kite has been
+  (`extend`, trimmed by `len`), so chops trim the same way; spool changes `c`, on arrival every spool `sp` and string `f`. Inputs `{k:"a", a,
+  b}` (b = Pull), `{k:"look", s, p}`, `{k:"back"}`, `{k:"full"}`. Your own kite is predicted like Goo Squad's.
+- Page: start card with shape (Diamond / Fighter / Hexagon) and 8 paints (`gl-kitefight-look`), best `gl-kitefight-best` (metres); board
+  `kitefight-solo` = the longest string in a run. Pull = Space / Shift / left mouse button / the round Pull button on touch screens. Test hook
+  (`__GL_TEST__`): `__kite()`, `__kiteCutMe()` (offline). Guide how-to-play-kite-fight (diagram kind `kite`, `KiteDiagram.tsx`). Cover
+  `/home/claude/tools/kitefight/cover.ts` (a staged frame of the real renderer). Tests `/home/claude/tests/kitefight/play.py pc|ph en|pt|ja|de`
+  (start card to the end card and Fly again, out/ on 8791), `net.py` (two browsers on wrangler dev + pages dev: same sky as partners, B leaves).
+
+## Firefly Choir (io rhythm game, 23 Nov 2026)
+`src/games/fireflychoir/` (id `fireflychoir`, /games/firefly-choir/ in every language; ja ホタル合唱団, ko 반딧불 합창단; genre `io`, in `IO_IDS`). Built
+under Shoaib's rule for games that exist nowhere else (no io game plays to a beat). Look D "Moon Garden" of the canvas "Firefly Choir: looks and
+screens" (https://claude.ai/artifact/XbULVUSwdmgXqHW3YdQ5wB): a walled night garden from above, frosted-glass navy cards and HUD, warm gold for you
+and every button, Instrument Serif titles (self-hosted `/fonts/fireflychoir.css`, OFL) over Figtree; own Cozy frame.
+- `engine.ts` (pure, seeded, 60 Hz, shared with the table): 16 leads, FFA. One beat for the whole garden: beat n at `n × BEAT_S` (0.6 s) of the
+  room's own time. `blink(g, k, at)`: within `WINDOW` (0.13 s) of a beat not yet sung and not muted = a song (`PERFECT` 0.05 s widens the ring),
+  else the streak breaks and the lead is muted through the next beat's window (so fast tapping never works). A song (`pulseOf`: base + size +
+  streak) brings in every wild firefly inside it and takes from every rival inside it whose `power` (1 + streak + a little for size) is lower
+  (a choir more than twice your size only needs an equal song); a rival left under `SCATTER_UNDER` scatters (the run's end). Quiet leads drift
+  apart from `DRIFT_AFTER` beats. Light is conserved: base wild ones caught come back after `W_BACK_S` only while the garden holds fewer than
+  `BUDGET` fireflies in all, scatters and drifts drop their fireflies as wild ones. Hops: three in sixteen are near-perfect singers who chase the
+  biggest choir; the rest hit `skill` of their beats (`plan`, planned one beat ahead). Sim `/home/claude/tools/fireflychoir/sim.ts` (`SPREAD=` a
+  player's timing error: ~15 Hops scatters a minute, a 60%-hit player lives 5 min, a near-perfect one can own most of the garden).
+- Online (`live.ts` + live plugin `tables/src/plugins/fireflychoir.ts`, 30 Hz, `dropIn`, party rooms `friendsOnly` 2–16 like Goo Squad/Kite
+  Fight): a person sends `{k:"a", a}` and `{k:"b", t}` where `t` is the TABLE time the blink was pressed on that screen; the table judges it
+  there, clamped to `MAX_LAG` (0.5 s) before its own now and never after it. The page keeps the table's clock from the snapshots' `t` (quickest
+  arrival, as Kite Fight) and judges your own blink at once (ring, note, wild ones flying in: `pendW`, put back after `GUESS_MS` if the table
+  didn't take them); others' songs are shown when the drawing clock reaches their `t` (`later`). Rows [x, y, ang, flags, n, streak];
+  ~15 KB/s a seat (`/home/claude/tools/fireflychoir/plugsim.ts`).
+- Sound (`audio.ts`): everything on the garden's beat via `setClock` (garden time now) and `beatTime` (audio time of beat n, earlier by the
+  output latency): beat ticks (Sound), the music `choirMusic` (a MusicTrack that schedules harp and pad on the garden's beats, not its own bar
+  clock), and your song: a bell up a D pentatonic scale with the streak.
+- `render.ts`: garden tile (`art/garden.ts`, seamless, painted once per detail level), the light songs leave on the lawn (`LIT` canvas over
+  the garden, fades), hedge, wild fireflies shimmering on each beat, followers (drawn only; up to 64 a choir) flashing in a wave on a song,
+  dotted beat ring closing on your choir at each beat, song rings, fireflies changing sides (`flyIn`, `steal`), moon haze + bokeh +
+  vignette. Your "garden lit" share is counted from your songs (`litShare`). HUD: Choir / Rank / In time in the bar, Brightest choirs,
+  minimap, the eight-dot beat meter, Blink button on touch screens (a second finger on the field blinks too); Space/Enter/click blink.
+- Board `fireflychoir-solo` = biggest choir in a run. Guide how-to-play-firefly-choir (diagram kind `firefly`, `FireflyDiagram.tsx`); page guides
+  in 12 languages (`/home/claude/tools/fireflychoir/guides.py`). Cover `/home/claude/tools/fireflychoir/cover/` (cover.ts staged with the real
+  renderer, esbuild, shot.py). Tests `/home/claude/tests/fireflychoir/play.py pc|ph <locale>` (blinks scheduled in the page on the game's own
+  clock, end card, Fly again; out/ on 8791), `net.py` (wrangler dev + pages dev: same garden, the table counts a streak of blinks), `full.py`.
+  io games are now 3 of the 4 that trigger the "make it a category" reminder.
+
+## Two-player / co-op hub (21 Nov 2026)
+`src/lib/twoPlayerGames.ts` + `TwoPlayerGamesView.tsx` (friends page styles): /2-player-games/ and one page per language on its market's term
+(tr iki-kisilik-oyunlar, pt jogos-cooperativos, es juegos-cooperativos, pl gry-dla-2-osob, de spiele-fuer-2, fr jeux-coop,
+sv spel-for-tva, ja kyoryoku-game, ko 2-player-games; it giochi-per-due and nl spelletjes-voor-2 added 23 Nov 2026). Sections: co-op (`COOP`), one screen (`LOCAL`), online 1v1 (`DUEL`,
+cards open `?play=invite`); a partial page (`partialMetadata`, `partialEntries`, footer link only where it exists). `LOCAL_PLAY` moved to
+`src/lib/localPlay.ts`. Cinder Cove's guide FAQ names Fireboy and Watergirl once, neutrally (US 54K; "fire and water game" 4.5K KD 56 has
+no question terms, so no guide).
+
+## io games hub, and hub pages become categories (23 Nov 2026)
+`src/lib/ioGames.ts` + `IoGamesView.tsx` (parkour page's layout, `io.module.css` mat-green hero): /io-games/ and one page per market whose
+term (tr io-oyunlari, pt jogos-io, es juegos-io, fr jeux-io, de io-spiele, it giochi-io, pl gry-io, nl io-games, sv io-spel, ja io-game,
+ko io-games; Ahrefs in the file's header), all 12 languages since 23 Nov 2026 (see the 900 rule); it still uses the partial-page
+helpers of the two-player hub (`partialMetadata`, `partialEntries`), which also cover a page in every language. Share set `io`. `IO_IDS` = the io games (Goo Squad, Kite Fight), `IO_MORE` = big online rooms under them. A new io game goes in `IO_IDS` and the `io` genre.
+The hub owns each market's "io games" term; Goo Squad's own titles lead with its name (Shoaib, 23 Nov 2026: no competing pages).
+Hub pages become categories (Shoaib, 23 Nov 2026: "parkour/io pages for later when we have multiple games; remind me or pick it up
+yourselves"): io and parkour stay hub pages (and genres under arcade) while they hold one or two games. When `IO_IDS` or `PARKOUR_IDS`
+reaches 4 games, the release check WARNs ("Hub pages vs categories", `scripts/hubs/check.ts`): the chat adding that game tells Shoaib
+and proposes a full category (a `Category`, `categorySlug` per market that passes 900, menu/filter/footer, the hub's URL 301s to it or
+becomes it). Don't do it earlier: a category with one game is a thin page.
 
 ## Seesaw (co-op balancing game, 17 Nov 2026)
 `src/games/seesaw/` (id `seesaw`, /games/seesaw-game/; Ahrefs US "seesaw game" 80, KD 0). Shoaib picked penguins over lanterns from the
@@ -623,7 +1956,7 @@ Every couples game (the 16 decks, This or That, Draw Together, Love Tester, Mind
 cards and music instead of GameLake's standard ones (Shoaib: "like Ragdoll Ruckus and Rooftop Scramble"). Kit in `src/games/shared/velvet/`:
 `themes.ts` (`VELVET[id]`: material `arch` satin/letter/candle/neon/film/blossom/starlight, colours, floating motif, music spec),
 `Velvet.tsx` (`useVelvet(id)` → theme, `look`/`style` for GameShell, soft `sfx`, plays the game's track; `VelvetRoot` (full-frame backdrop
-+ motif), `VelvetTitle` (the pre-game card and menu: title, tagline, 3 steps, Music/Sound switches, `VGroup`/`VChoice` options, Play),
++ motif), `VelvetTitle` (the pre-game card and menu: title, tagline, 3 steps, `VGroup`/`VChoice` options, Play),
 `velvetEnd(locale)` for GameShell's new `endSkin` prop (the shell still supplies XP, badges, rewards, share, sponsor), `velvetCss.online`
 for OnlineOverlay's `look`), `romance.ts` (`romanceTrack(spec)`: one synthesized band with a long soft reverb; each game its own key,
 chords, tempo, metre, comp instrument, lead and groove; intensity 1 = rest, used by Love Tester's rounds), `vsfx.ts` (pick, next, reveal,
@@ -633,6 +1966,24 @@ variables and `composes` the Velvet buttons. Own-look games (Love Tester, Mind D
 setup/result screens and get the music, effects, no coach and themed online cards (`/home/claude/tools/velvetize.py` did that).
 A new couples game = an entry in `VELVET` (+ its own music spec) and the kit. Check tracks with an OfflineAudioContext render (no NaN,
 RMS about 0.03 like the other games' music).
+Own frame (21 Nov 2026, Shoaib approved option A of the canvas "Couples games: own frame"): every couples game except Escape Room
+passes `velvet` to GameShell (`velvet={{ onMenu }}`, like `room`): `inVelvet` turns on edge/noCoach/hideModes/hopInside/noAudio and wraps
+the game in `VelvetFrame` (`velvet/VelvetFrame.tsx`, `velvetFrame.module.css`): one bar in the game's colours (bar = a dark mix of its
+`bg`, accent line under it): Menu (= `onMenu`, else the current mode again, which resets most games; hidden online), the game's name with
+the mode as a pill (a native select when there are several; phones stack it under the name), the game's `stats` (computers only; never
+repeat the title or mode there), Hops' face, one AudioMenu, full screen. The title card lost its Music/Sound chips. The frame reuses the
+Cozy kit (`cz.look`, `useCozy`, its buttons through `--cz-*` set from `--v-*`); in full screen its body sets `--gl-avail-h: 100%`, so
+game roots sized from it fill exactly the room under the bar. It also follows Together `?play=` links (the mode row that did is hidden).
+Scan: `/home/claude/tests/vframe/scan.py <slugs>` (bar present, full-screen corners, root fills the screen), `play.py` (21 Questions to
+the end card, Menu), `ol.py` (online pill on wrangler dev + pages dev).
+Quits (21 Nov 2026, admin audit: question decks quit ~75%, mostly visitors from AI-chat links on phones who left within a minute,
+alone, before seeing a question): `VelvetTitle` on narrow frames puts a second Start (`quickGo`) right under the tagline (clamped to
+4 lines) and moves the steps after the options (`stepsNarrow`/`stepsWide`); `alone` adds "Partner not with you?" (12 locales in
+Velvet.tsx `T`), which sets `setPlayLink({kind:"invite"})` (playLink.ts) and switches to Online, so the invite step opens at once
+(talk, guess decks, This or That and Draw Together; only where an online mode exists). Talk decks show "We're done for now" (`doneNow`, couples
+strings) from the 5th card: the end card with the cards talked through so far. `useCozy` (Cozy, room and Velvet frames) scrolls the
+game's top back into view when a button that swapped the screen leaves it above the window (page view only).
+Counting: a tap on an end card (`[role="dialog"]`) or the peek bar (`data-end-peek`) no longer starts a new round in visit.ts.
 Full screen (all games): GameShell sets `--gl-avail-h` on the fit box (the exact room under the bar); edge games size their root with
 `:global(html.gl-full) .root { min-height: var(--gl-avail-h, …) }` so they fill the frame instead of being shrunk with a gap round them,
 and long screens (MASH, Heartstring's level list) set `height` to it and scroll inside.
@@ -701,6 +2052,18 @@ rails `rail_walnut_*` (dark_wood), `rail_ebony_*` (lacquered_cherry_wood), `rail
 `/home/claude/tools/pool/model/prep.py`, which drops everything above −0.035). The engine's cushion ends, jaws and pockets were
 measured off that model (`buildTable`; a ball whose centre is over a hole drops): bar-table pockets, a little more generous than WPA.
 Check with `/home/claude/tools/pool/fuzz/fuzz.ts` (no ball off the table) after any change.
+Online mode (20 Nov 2026 fix, branch `fix-pool-online`): the game's own mode (`g.current.mode`) must follow the page's `mode`. The Online tile
+shows the online card at once, and joining from it (Quick match, a code, an invite) used to skip `goOnline()`, so the game kept its offline
+match vs Hops (both players saw "Hops · Medium", Hops played the other seat locally and no shot reached the table). An effect on `online`
+and a check in the table-view effect now call `goOnline()`; any new way into online play gets it for free.
+Budget phones and the 3D camera (22 Nov 2026, Shoaib: a Redmi Note 11 drew ~2 frames a second; in 3D the view jumped to 2D for every
+turn of the other side): the scene is built at a graphics level from `src/games/shared/gpuTier.ts` (`tierFor("gl-pool-q", touch)`, the
+chip guess Drift uses too; `?q=0|1|2` to test): 2 everything; 1 ≤ 1.5× pixels and plain PCF shadows; 0 also drops the area light (an
+off-vertical directional light instead: straight overhead its glare washed the rails out), the room's fill lights, every coat/sheen/
+iridescence/transmission (`thin()`) and the furniture models. During play `watch` only lowers the resolution and saves a lower level for
+the next visit (never after the first 10 s of loading). Phones' tools (3D/2D, sound, full screen) sit top right above the players (top left cut off the sound card), so
+full screen is on screen when the page opens (a swipe on the table aims, it doesn't scroll). In 3D the other side's turn uses
+`restCam` (a high 3D view from the cue ball's side), never the top view; the lens angle eases (`fovWant`).
 SEO (18 Nov 2026, Ahrefs via Chrome, Iftikhar profile; full list in the project doc gamelake-pool-seo; Shoaib: only terms of 1K+ are worth
 a guide): guides how-to-play-pool (8-ball rules; translated as de billard-regeln, tr bilardo-nasil-oynanir, pt como-jogar-sinuca,
 es reglas-bola-8, fr regles-billard-americain, pl bilard-zasady) and how-to-rack-pool-balls (en only, 6K). Search titles/descriptions per locale in `gameSeo.pool` (src/lib/gameTitles.ts: en "Pool Game: Play 8-Ball Pool Online Free", each locale on its head term). Name stays "Pool" (Shoaib, 18 Nov). ja guide billiards-rules (ビリヤード ルール
@@ -718,6 +2081,35 @@ guess, never the last letter); the FIRST person to type the whole word wins the 
 and the turn ends; the artist gets half the winner's points. Same device: guessers tap their name and type (`guessFrom`). Strokes reuse Draw Together's fast engine and protocol, wiped every turn (`tn`). Same device mode runs the same engine
 in the browser. Word lists in `words/<locale>.ts` (family-friendly, no brands, no frog words,
 nothing Israel-related). Table options `laps` (turns each) and `secs`.
+Frame "Comic Strip" (22 Nov 2026, Shoaib picked B of the canvas "Hopsketch: own frame"; no music at all: GameShell `noMusic`, AudioMenu
+Sound only, no `gameMusic` entry): own frame on the Cozy kit's mechanics (GameShell `edge noCoach hideModes stats={null} hopInside noAudio
+noMusic look={cz.look + s.look} endSkin`, root `cz.root` + `useCozy().rootProps`, so the page height is fixed and full screen is edge to edge).
+Yellow bar (Menu = start card, leaving an online table; HopChip quiet; title + "mode · who draws"; AudioMenu; full screen), halftone
+paper, every part a comic panel (4 px ink border, 5 px hard shadow), Bangers + Comic Neue self-hosted (`/fonts/hopsketch.css`; ja/ko use
+the system font), the drawing itself stays white paper. Start card = players 2–8, names, turns, seconds, Online card, START! (a `?table=` or
+Together `?play=` link skips it; `useOnlineClose` brings the × back to it). Guesses are speech balloons (green = right, yellow = Hops'
+"so close"), a comic "Got it!" burst over the drawing on every right guess (`burst`), the end card = stars podium (2nd, 1st, 3rd) +
+award balloons for local AND online games (`endSkin`). Sizing: the body under the bar is measured (width + height); the bar heights round
+the canvas are fixed in the CSS and mirrored in code (`PLAYERS`, `WORD`, `TOOLS_H`, `GUESS`, `STRIP`, `LOCAL`). Layouts: wide ≥ 880
+(tools rail left, cast + guesses right), mid 760–880 (rail, players over the canvas), phone (stacked); on phones the pick / pass / answer
+cards cover the column under the word bar (`overlayCol`), never only the canvas. Phones centre the canvas in the room left (`.mainFill > .stage` auto margins: tools and guesses sit at the bottom); computers give the side column's guesses panel the room left (`.side > .feedPanel` flexes, compact cast), so guesses never shrink to a sliver on the page. Upright only (`UPRIGHT`). Cover `/home/claude/hsmock/cover.py` (lighthouse doodle
+in a comic panel, no words). Tests `/home/claude/tests/hopsketch/play.py` (phone, desktop, phone full screen: 2 players to the end card
+with a right guess) and `net.py` (two browsers on wrangler dev + pages dev: invite, a right guess, both screens).
+
+## Air Hockey "Midnight Arena" frame and hit fix (22 Nov 2026)
+Shoaib wanted the table kept as it is and a frame round it; he picked B of the canvas "Air Hockey: own frame"
+(https://claude.ai/artifact/1s1hXJbyY22YbqFthS4NHX): the room frame (GameShell `room` with `board: true`, `barBelow: !online`, Party as a side
+card `sides`; `ROOMS.airhockey` night bar, lime line, Orbitron, `ownMusic` = airMusic, track "Arena Pulse"), a glowing plate per player
+(`.plate`: beside the table when it lies on its side, above (Hops) and below (you) when upright; names, score, keys or level), your hardest
+shot (km/h) in the bar, Pause in the bar (SVG icons). Phones play upright only (`UPRIGHT`): the table lies on its side only when the frame
+is ≥ 560 px and wider than tall (computers), so upright tablets get the standing table too. The rail's LED score is gone (the plates show it); the speed meter stays. Scene `airhockey`.
+Hit fix (Shoaib: "shoots in the direction it's meant to without multiple shots in one hit"): the mallet's follow-through used to catch
+the puck again every sub-step (the puck is capped below the hand's speed), each time a new hit with its own sound and spin, pushed out
+along a drifting normal so it squirted sideways. `Puck.touch` (bit per seat) marks a puck still touching a mallet from the step before;
+then the mallet only carries it along its own line (`touching` branch in movePuck), or, at a glancing angle, takes away the inward speed
+without a new hit. Touches within `RATTLE_T` ticks that are gentle or against a rail make no new hit event (`hitAt`). Check with
+`/home/claude/tools/airhockey/hit.ts` (swings through a resting puck: multi-hits and turn after the hit) and `bots.ts` (Hops vs Hops,
+old engine with `OLD=1`).
 
 ## Air Hockey online
 Real-time (`src/games/airhockey/live.ts`, plugin `tables/src/plugins/airhockey.ts`): each player's browser runs the puck while it is
@@ -727,15 +2119,102 @@ defender's `goal` message or after `GRACE_MS` of the table's own glide going in.
 small and fades fast (`SPIN_K`, `SPIN_MAX`, `SPIN_FADE`, shared by `predict` and `glide`). Test protocol changes with a two-client latency
 simulation (bots, 1–200 ms) before shipping.
 
+## Screen-reader labels (20 Nov 2026)
+Labels nobody sees are still read aloud, so they follow the page's language too: a game board's `aria-label` is
+`gameName(id, locale)` (src/lib/games.ts), shared ones (on-screen keyboard, delete key, clue arrows, arrow pads, pause/play,
+card piles "Column n" / "Foundation n" / "Free cell n") come from `src/games/shared/a11yStrings.ts` (11 locales). CardBoard
+piles take `slotName` for that (the pile `key` stays the logic id). Never hard-code an English aria-label in a game.
+
 ## Page weight
 Keep pages light: client code must never import `SiteShell`/guides/articles just for a small piece (`LogoMark` lives in its own
-file for that reason). Games are picked by `src/components/GameSwitch.tsx` (client, `next/dynamic` per game) and `next.config.ts`
-puts each `src/games/<id>/` folder in its own `chunks/game-<id>` file, so a game page loads only its game (about 1.6 MB, was
-12.8 MB). A new game needs a line in `GameSwitch`, not `GameBody`. Offline downloads save each game's own code with that game.
-Check `out/games/<slug>/index.html` script sizes after big changes.
+file for that reason). Games are picked by `src/components/GameSwitch.tsx` (client, `next/dynamic` per game). A new game needs a
+line in `GameSwitch`, not `GameBody`.
+Split rules in `next.config.ts` (rewritten 21 Nov 2026: until then every page, home and admin included, loaded eight couples games,
+all 17 decks' cards in 12 languages and Minesweeper, ~2.4 MB, and Word Guess pages every language's word lists):
+- `perGame`: a game folder's modules go in `chunks/game-<id>` only when they sit in that one game's GameSwitch chunk. Anything
+  shared code also imports (couples metadata via `lib/coupleGames.ts`, a strings file) stays with the shared code, and a file two
+  games use (Word Guess parts in Hangman) goes to webpack's shared chunks, so a page never pulls another game's file.
+- `gameLazy`: what a game loads later (`import()` of one language's word list, one couples deck, a 3D scene) is its own
+  `game-<owners>__<piece>` file (owners = every game folder that asks for it, `_`-joined), never glued into the main file.
+  Keep per-language data behind `import()` like that. Web Workers (bots) stay one self-contained file.
+- Site-wide code importing from `src/games/<id>/` is fine for small leaf files (it no longer drags the game in), but use the
+  shared copy where one exists (`todayKey` from `games/shared/dailies`, not minesweeper/engine).
+Social-app browsers (21 Nov 2026, Shoaib: pages opened from Instagram/Facebook took far too long): `couplePackNames` lives in its own
+file (`src/lib/couplePackNames.ts`, imported only by onlineStrings) because through `lib/coupleGames.ts` it put every couples game's and
+Escape Room's text in the shared chunk on every page (home scripts 574 → 413 KB gzip). Keep `coupleGames.ts` free of strings imports.
+Links: every site link is `IntentLink` (`src/components/IntentLink.tsx`, imported `as Link`): no prefetch while scrolling (a card
+grid fetched 30–70 pages on a phone), the page is fetched on touch, hover or focus instead. New components import it, not next/link.
+Taps that answer at once (21 Nov 2026, Shoaib: "tapping a game does nothing unless you wait a few seconds"): `NavProgress`
+(SiteShell) dims a tapped link (`data-nav-busy`) and runs a thin bar along the top until the new page's path is in; search's Enter
+sends `gl-nav-start`. It also warms the next page (`src/lib/navWarm.ts` + `out/nav-warm.json`, written by offline-manifest.mjs): the
+game page's frame per language once the page is idle (~280 KB gz, skipped on data saver/2G), and a game's own files, 3D code
+included, on pointerdown/hover over any link with `data-game="<id>"` (GameCard, CategoryHero, HomeSpotlight, GameView rows, search
+rows: give new game links that attribute). A phone tap went from ~2.3 s to ~1.3 s to the game (9 Mbps, CPU ×4).
+Taps before a game page has woken up: `earlyTapScript` (inline in <head>, `src/lib/earlyTap.ts`) remembers a tap on a button inside
+`[data-player]` that React doesn't run yet (SSR start cards: Sudoku, Pool …) and NavProgress plays it once React has the button.
+3D start buttons fill with what has really arrived (`useLoadProgress` in `src/games/shared/loadProgress.ts`: Resource Timing, files
+weighted by the sizes in nav-warm.json; `.gl-fill` + `--p` in globals.css, `LoadRing`): Pool's Break ("Racking the balls… 45%",
+pressing it early breaks as soon as the code is in), Rooftop's code ring (Playtest) and menu ring + Play, Drift's Race (early press
+starts the countdown when the scene is in). The art is already compressed (webp, meshopt, RLE HDR): smaller files would mean lower
+resolution, which needs Shoaib's eye first.
+Every page's own weight (21 Nov 2026, home 415 → 215 KB gz of scripts, its longest task 481 → 243 ms on a slow phone): client code
+must not import `games.ts`, `variants.ts` or the couples deck metas (every game's names, slugs and blurbs in 12 languages) for a
+small piece. Covers and alt text come from `src/lib/gameCovers.ts`, game links from `src/lib/gameRoute.ts` (`gameHref`,
+`gamesSegment`), couples ids from `src/games/couples/ids.ts`, the online tables' couples packs from `couples/tableIds.ts`
+(written by scripts/couples/register.ts; the release check runs scripts/couples/check-table.ts). games.ts re-exports the
+first two. `OfflineWatcher` (every page) is its own file and fetches the list of game pages only once offline. Game pages still
+load games.ts through the games themselves (~70 KB gz): next to trim.
+Caching: `/_next/static/*` is `immutable` for a year (public/_headers; Cloudflare's default 4 h made every later visit re-ask for
+each file), and the service worker shows saved pictures, fonts and 3D files at once and refreshes them in the background (it
+used to ask the network first for every picture; Escape Room's rooms still go network first, their layers must match).
+Links that stay on screen 800 ms are fetched ahead on a fast connection in a real browser (`watchVisible` in navWarm.ts, 8 a
+page; never on data saver, slow networks or in Instagram/Facebook/TikTok/Pinterest browsers).
+Game pages (22 Nov 2026, median 812 → 458 KB gzip of scripts): browser code never imports games.ts for a name: `gameName`
+and `categoryOf` come from `src/lib/gameNames.ts`, which reads `src/lib/gameIndex.ts` (names + category only, ~11 KB,
+WRITTEN by `npx tsx scripts/games/index.ts` from games.ts: run it after changing a game's name or category; the release
+check fails while it's stale). Covers from gameCovers.ts, links from gameRoute.ts. Only lists that really need every game's
+slug go to games.ts (Me › Downloads and /offline/ live in `OfflineLists.tsx` for that). The online tables' option names
+(`src/lib/couplePackNames.ts`) are WRITTEN by `npx tsx scripts/couples/packnames.ts` from `scripts/couples/packNamesSource.ts`
+(it read seven games' whole strings, Escape Room's 77 KB, onto every online game's page); the couples backdrops
+(`src/games/couples/scenes.ts`) by register.ts. The leaderboard takes its words as a prop (`boardWords`, from the server
+page), the report sheet loads on first open (`ReportSheet.tsx`), the embed bar's words are `embedBarStrings.ts`. The shared
+three.js chunk holds only `three/build`: add-ons (loaders, Pool's area-light tables) stay with the games that import them.
+Find what makes a page heavy: `CHUNK_MAP=/tmp/chunkmap.json npx next build` writes every client file's modules with sizes.
+Game text in the page's language only (22 Nov 2026; median game page 459 → ~397 KB gzip of scripts, up to ~60 KB less): every
+text record (a top-level const keyed by the twelve locales) that only games read is cut per language. `scripts/i18n/analyze.ts`
+finds them (writes `scripts/i18n/slices.json`; the release check runs `--check`, so re-run it when you change who reads a strings
+file); `scripts/i18n/build.mjs` (npm run build, before next build) writes one ES module per file and language to `public/gl/<hash>.js`
+(gitignored, outside webpack so its loader script stays small; the text file's imports come from the page through `__glShare`);
+`scripts/i18n/slice-loader.cjs` + `transform.cjs` turn the record into an empty holder in the browser build (the server build
+keeps every language, so the HTML is complete); `src/lib/localeSlices.ts` `withSlices(import(...))` loads the page's language before
+what it wraps renders (every game in GameSwitch, TableNoticeCards, the table chat, Rooftop's inner game); `scripts/i18n/preload.mjs`
+names each page's files in its HTML (modulepreload), offline-manifest saves them per game and language (`nav-warm-<locale>.json`
+for link warming). Rules for text that should stay cut: read a record only inside functions, indexed by the page's locale
+(`T[locale]`, never `T.en`, a loop over the languages, or the whole record handed on); build merged per-language objects on first use
+(Sudoku's and Word Search's `merged` Proxy), never for all languages at load; a game's own lazy import() that reads cut text goes
+through `withSlices`; records of lazy loaders (`en: () => import(...)`) stay whole by design. Site code (pages, components, lib) that
+reads a game's text keeps it whole for everyone: give it a small file of its own (`audioWords.ts` for Coach). `--why` lists what stays
+whole and why, `--path <file>` how the site reaches a file. Still whole: retention/rewards strings (Me, Leaderboard and the end card
+share them). Test: `/home/claude/tests/i18n/crawl.py <langs>` (every game page, no errors or missing text; serve out/ with
+`python3 -m http.server 8791 -d out`, not `npx serve`, which runs out of files) and `play.py`.
+Phones get half-size copies of Pool's and Rooftop Scramble's big textures (Shoaib approved the before/after, 21 Nov 2026):
+`public/pool/m/`, `public/rooftop/m/` and the lists `src/games/<game>/phoneTex.ts` from `python3 -I scripts/textures/phone.py`
+(run it after changing a texture); `texPath` in `src/games/shared/phoneTex.ts` picks them (touch screen, short side < 600 px).
+Drift Racing will follow after its rebuild.
+three.js and clipper-lib (21 Nov 2026): their own chunks, `game-drift_escaperoom_minigolf_penalty_pool_rooftoprush__three` and
+`game-minigolf_pool__clipper` (next.config.ts `groups.three` / `groups.clipper`): every 3D game used to download all of Mini Golf
+(1.3 MB) because three sat in its chunk. A new three.js game adds its folder to that chunk name. offline-manifest puts a lazy file
+whose owner pages don't name it (Rooftop, Drift) in the shared files.
+Pool's start card shows before the 3D code arrives (Break reads "Racking the balls…" and waits for `ready`; the cloth picked meanwhile
+goes to the scene through `clothRef`), and the room models and hall.hdr load only after the table's files
+(`DefaultLoadingManager.onLoad`, or 6 s): on a 9 Mbps phone the card came at 6 s, now at 2 s.
+Offline downloads: `scripts/offline-manifest.mjs` gives each game the `game-*` files its pages name plus every `game-<owners>__*`
+file whose owners include a folder its pages load. After big changes check the built pages: `grep -o 'chunks/game-[^".]*'
+out/index.html out/games/<slug>/index.html | sort -u` must show no game on home and only that game on its page (scripts named in
+a page: home ~1.7 MB, a game page ~2.4 MB).
 
 ## Offline downloads and the Android app
-Any game can be downloaded for offline play, on the website and in the Android app (corner button on the player,
+Any game can be downloaded for offline play, on the website and in the Android app (the Download pill under the game's title,
 and in the app's full-screen bar; My games › Downloads). The Embed button is NOT on game pages: embedding lives only on
 the For Developers page (`DevelopersView`). `scripts/offline-manifest.mjs`
 runs after `next build` and writes `out/offline.json` (shared files + each game's pages/pictures per locale) from
@@ -757,6 +2236,17 @@ Occasion dropdown last, under Genre (Shoaib, 15 Nov: not at the top; `?occasion=
 variation pages, yearly `window` when it's "now" and listed first, optional hub page); variation pages show in the grid only while their
 occasion is picked. A new festival (Halloween, Lunar New Year, Eid, Diwali …) is one entry there.
 Strings in `src/lib/homeStrings.ts` (11 locales). No Continue playing on home (it moves to My games later).
+Home heading and "About GameLake" (23 Nov 2026, AdSense prep): the h1 (screen-reader only) is a search phrase, "Free online games to
+play alone or with friends", not the slogan (the slogan stays in the hero, splash and mails); a short About GameLake text sits under the
+games. Both in `src/lib/homeIntro.ts` (12 locales; the text takes the game count). The `google-adsense-account` meta in RootHtml is the
+AdSense ownership tag (publisher of public/ads.txt); it loads nothing.
+AdSense review checks (23 Nov 2026, scripts in /home/claude/tools/adsense/): every game page guide ≥ 290 English words (`guides.ts`;
+no game without a guide in any locale: Korean Sudoku was missing), no repeated FAQ question in a guide (`dupfaq.ts`: the repeated
+question breaks FAQPage data and React keys), no English left in translated guides/articles (`articles.mts`), couples decks
+family-friendly (`decks.mts` dumps the English cards). Run them before any new game ships.
+FAQ additions (23 Nov 2026) follow each market's Ahrefs Questions report (Browser 2, Wojciech workspace; the pattern everywhere is
+"how to play X" / "what is X", plus the numbers in Minesweeper, making a paper fortune teller, Sudoku and the brain): English in
+`faq_ahrefs.py`, the other 11 languages in `faq_i18n_a.py` / `faq_i18n_b.py`, spliced by `apply_i18n.py` (skips a question already there).
 Every bottom sheet closes with a swipe down: `useSwipeDown(ref, onClose)` (`src/lib/useSwipeDown.ts`); new sheets use it too.
 Horizontal rows never show a scrollbar (`scrollbar-width: none`).
 Shoaib's picks of 13–14 Nov (keep them): above the games home shows only the friend-code box (`JoinWithCode`; the Today strip
@@ -765,8 +2255,17 @@ sidebar is sticky 16 px under the header and scrolls on its own when taller than
 thin scrollbar; `.layout` / `.side` in `home.module.css`); home has the same 32 px top gap (`--page-top`) as other pages;
 `.homeTop > :first-child { margin-top: 0 }` lines the friend-code box up with the filters (previews have no online tables,
 so check that on the live site); phone swipe rows keep the 16 px page padding (`scroll-padding-inline` on `.shelfRow`, `.quick`).
-Own-frame games (Minesweeper, Sudoku, Word Search: `data-gl-frame`, `useFullFit`, sharing `minesweeper.module.css`) are centred
-below their top row in upright full screen (portrait rule in `globals.css`). Minesweeper: Dig/Flag are icon buttons
+Home spotlight (21 Nov 2026, Shoaib picked option A of the canvas "GameLake home: get new visitors playing faster": visitors from search
+and social landed on "Play with friends" and half never started a game): under the friend-code box, only with no filter picked
+(`spotlight` prop of HomeBrowser), `HomeSpotlight.tsx` shows a counted line, a headline, one big game with Play now and four quick
+games (phones stacked / 2×2, wide screens side by side; minutes from real rounds). Picking (`src/lib/homeSpotlight.ts`, no imports so the
+page and the API share it): Admin › Settings › Home spotlight (perm `home`, `admin/Home.tsx`, D1 `settings` key `home`, rules per
+language or "*" with optional UTC dates; `cleanHome` in `src/lib/homeSettings.ts`, which holds the games list and `soloGame`) beats the
+automatic pick: the tables cron's `refreshHomeAuto` (server/insights.ts, at most every 6 h) writes `home_auto` (last 7 days per game:
+rounds, % finished, average seconds) and `autoPick` takes the most played games one person can start alone with 5+ rounds and half
+finished. Both go out in /api/config `home`; the built page shows the build-time popular order until it answers. Games that need two
+people (`TWO_PLUS`, couples) never show. Test: `/home/claude/tests/spot/run.py` (routes /api/config: none, auto, pinned).
+Minesweeper: Dig/Flag are icon buttons
 (`.iconSwitch`) and there is no New game button (Play again or a mode starts a board).
 Desktop header (16 Nov 2026, Shoaib approved the mockup; Couples pill removed 17 Nov: only seasonal pills now, Christmas/New Year by
 `christmasSeason()`, Valentine's 15 Jan–15 Feb (pt 20 May–13 Jun) by `seasonScript` → `<html data-val>`): Play together ·
@@ -805,7 +2304,7 @@ sits on the chip's top edge. The table keeps flair codes up to 64 characters (`x
 Me (`/me/`, `MyGames.tsx`, heading "Your games"): hello + streak week + dailies left, the Today strip, Jump back in (`gl-recent`
 with best score/wins), Up next (level, closest badge, this week's rank), Your collection (played of all games + untried picks from
 the category played most), Downloads, and a "Keep your progress safe" bar for guests. Settings (sound, music, language, daily
-reminder, Hops' hats, nickname, export progress, account) live in a sheet behind the gear (`SettingsSheet.tsx`). Strings in
+reminder, Hops' hats, nickname, account; the JSON "Export my progress" was removed 22 Nov 2026, Shoaib: signed-in progress is saved on the server) live in a sheet behind the gear (`SettingsSheet.tsx`). Strings in
 `src/lib/meStrings.ts` (11 locales). Sheets use `Sheet.tsx` (bottom sheet on phones, centred card ≥720 px, swipe down, Escape).
 Leaderboard (`/leaderboard/`, `LeaderboardPage.tsx`, noindex like Me): Everyone (points = XP, This week / All time), Games (each
 game's board, `Leaderboard` with `bare`), Daily (`fixedMode="daily"`), Countries; Your best spots; Badges.
@@ -816,7 +2315,7 @@ the API's own copy had drifted, so Pool and Tressette scores were refused). A ga
 (the talk/write-your-own couples games have none). A recorded difficulty must be `<game>-<mode>` (a bare "easy" is read as Minesweeper:
 Pool's wins went to Minesweeper's boards, and MASH/Fortune Teller/Couple Show counted as Minesweeper in stats). Co-op boards: Duet
 (song score by difficulty), Heartstring and Seesaw (mode `stars`: stars collected over all levels, `GameResult.board`), Escape Room
-(mode `time`: seconds, `MIN` and smallest first; `Board.kind` "time" shows m:ss); none has an Online board (`NO_ONLINE_BOARD`).
+(one board per case since 21 Nov 2026, written by the table only: see Escape Room "Solo and the boards"; seconds, `MIN`, smallest first, `Board.kind` "time"); none has an Online board (`NO_ONLINE_BOARD`).
 River Crossing's tabs are its level groups (1–2, 3–4, 5+); Shut the Box has no Solo tab (solo rounds stay off the boards).
 Only people with an account show on any leaderboard (Shoaib, 14 Nov: `ON_BOARDS` in the API); guests get the sign-up sheet
 (`SignUpSheet.tsx`, username + password, no email) on Me and Leaderboard, "Not now" holds for the browser session
@@ -836,6 +2335,14 @@ A new team member must be added to that policy as well as to Team, or they can't
 the D1 `staff` table with permissions (`server/staff.ts`: overview, players, scores, developers, ads, sponsors, staff);
 every admin API path maps to one permission (`permFor`) and is checked per request. New admin API routes must be added
 to `permFor`; new portal sections go in `NAV`/`TAB_INFO`/`TAB_PERM` in `AdminPortal.tsx`.
+Export (21 Nov 2026, Shoaib: "keep export data disabled for all"): `export` is a permission, not a section. Owners have it;
+nobody else unless an owner ticks it in Team (no role preset includes it). Without it: no Export report (PDF/CSV, `useReport`),
+no Download case file, no sponsor Download PDF / Copy share link, no Export approved fixes (`useCanExport()` from
+`admin/exportAccess.ts`, provided by AdminPortal), the API refuses `sponsors/report?link=1` and `contributions/export`, and
+printing the admin is blank (`html[data-noexport]` print rule in globals.css). Any new download/print/share-out button in the
+admin goes behind `useCanExport()` and its API behind the `export` check.
+Admin button on Me (21 Nov 2026): `me` and sign-in return `user.staff` (role) to the person themself; Me shows a shield icon
+beside the gear linking to `/admin/` (a plain `<a>`: a full page load, so Cloudflare Access can ask for its code).
 Sponsors v2 (17 Nov 2026, Shoaib approved boards 9–12 of "GameLake admin redesign"; `server/sponsors.ts`, settings key `sponsors`
 `v: 2`, public via `/api/config` filtered to deals running that day, gamelake.com only, never in embeds). A sponsor (name, link, label,
 tag, end-card line, contact, logo) is kept once and picked per deal. Per game (`GameDeal`, dates from/to): End card (`SponsorEndBrand`
@@ -863,6 +2370,55 @@ Off = `functions/advertise/_middleware.ts` serves the 404 page and `/api/adverti
 (`AdvertiseLink`, reads `adv` from /api/config only once the footer is near the screen). Numbers are the last 30 days of real players
 (`advertiseStats`), hidden entirely below `FLOOR` (1,000 players), big ones rounded DOWN (`floorTo2`); cached an hour. The contact form
 only builds a mailto to hello@gamelake.com, so nothing typed is stored. Not in the sitemap.
+
+Admin upgrades (23 Nov 2026, Shoaib approved the recommendations):
+- Phones: every admin drawer (player, player activity, chat case file, export report, sponsor form) starts with `DrawerBack`
+  (`admin/DrawerBack.tsx`): a sticky Back bar under the status bar, and the phone's Back gesture closes the drawer instead of
+  leaving the admin (one shared history entry, `useDrawerBack`). New drawers use it too. On phones a tap on a game in Games opens
+  its detail page (the side panel sat far below the list). `.adminMain` pads for the iPhone status bar.
+- Account tools (perm `accounts`: owners, staff only when ticked; `AccountTools.tsx` in the player drawer): one-time password link
+  (`pass_resets`, token SHA-256 only, 24 h, one use, a new one replaces the old; the player opens `/reset-password/#t=…`,
+  `ResetPassword.tsx`, 12 locales, POST `reset/check` then `reset` (rate-limited), which signs out every other device and signs this one
+  in), score edits (pencil in Recent games, `players/<id>/scores/<sid>` PATCH), give XP (up only: devices keep the highest XP; the week's
+  base moves with it so weekly boards don't count it), badges (`ach[id]`) and rewards (`ach["gift:<kind>:<id>"]`, read by `owns` in
+  rewards.ts). Profile PUT keeps the stored XP and `ach` (`keepGrown`) so a device holding an older copy can't wipe a grant. Every use
+  goes to `admin_log` (shown in the drawer; deleted with the account). Nobody ever sees or types a player's password.
+- Home spotlight: Admin › Home spotlight may pin ANY game (`anyGame`); the automatic pick stays solo-only. A pinned game that needs a
+  friend (`SpotGame.duo`) shows "Play a friend" (`homeStrings.spot.friend`) and links `?play=invite`. The card is a skeleton
+  (`gl-shimmer`) until /api/config answers (3.5 s at most, then the build-time pick), so the big game never shows one game and jumps
+  to another.
+- Developers › Game submissions is a review queue: status tabs with counts (New first), one line per game, 25 a page, search,
+  a line opens in place (links, Reply mailto, private `note`, Start review / Accept / Decline; `reviewed_at`).
+- Players and returns › "Do they come back?": players only, by first visit day (14 days) or first game (90 days, 5+), back within 1/3/7/30
+  days (`returns` in server/insights.ts); a window that hasn't ended shows "running", never 0%. A browser that later signed in counts as
+  that account (vid → uid map), so pre-sign-in visits no longer look like a different person who never came back.
+- Embeds: `embed_sites.how` = ref | hidden (the page hid its Referer, `location.ancestorOrigins` named it) | copy (our files on another
+  host: `src/lib/copySeen.ts` sends one image GET to `/api/copyseen?h=`, game `_copy`). The Embeds page (`EmbedSites` in AdminPortal.tsx)
+  is built to Shoaib's approved mockup (https://claude.ai/artifact/Vxa6E5i9KKbpqyvFNYc27F): four numbers, tabs Sites / Hidden and copied /
+  Games / Blocked, chips (Active, New this week, Partners, Past, Archived), search, 20 rows a page, a row opens its details beside the
+  table (full screen with DrawerBack on phones): Allow (`reviewed_at`), Mark as partner (`partner`), Archive, Block. Site state lives in
+  `embed_site_state` (archived_at, partner, reviewed_at; PUT `admin/embeds/sites` sets any of them).
+
+## Ads on guide pages and Google's consent banner (20 Nov 2026)
+Shoaib: ads ONLY on guide pages (en /guides/ and every translated guide path); never on the home page, game pages, inside games, in
+embeds or the app; no rewarded/full-screen (H5 Games) ads for now. Approved canvas "GameLake guide ads and consent banner"
+(https://claude.ai/artifact/JtTvDDcDSVPvc8KAWzynvu); project doc gamelake-guide-ads (slot IDs). `public/ads.txt` holds the AdSense line.
+Settings: `src/lib/adSettings.ts` (no imports, the API uses it too): D1 `settings` key `ads` (`v: 2`; older home/game slot settings read as
+the defaults, switched off), `cleanAds` validates, `publicAds` → `/api/config` `ads` (null while off) + `cmp`. Admin › Partners › Ads
+(`AdsPanel` in AdminPortal.tsx, perm `ads`): master switch (off until AdSense approves the site), Test mode (`data-adtest="on"`), Google's
+consent banner, publisher ID, the four units with on/off + ID, languages off (`offLocales`), guides without ads (`exclude`, page paths via
+`adPath`). Site: `src/components/GuideAd.tsx` loads adsbygoogle.js only when a unit is about to show; `ArticleView` places `g1` after the
+2nd section (guides with 3+ sections), `g2` after the 5th (6+ sections), `g3` after the FAQ, and `GuideRail` (300×600) in the right
+margin of `.body` (TOC to FAQ) at ≥1440 px only, so the article never moves. Every unit is labelled `advertisement` (guideStrings,
+11 locales) and keeps a section between it and the Play buttons. Keep it that way: no ads above the first Play button, none next to the
+play card, no sticky/anchor or full-screen ads on phones.
+Consent: `/api/region` returns `gdpr` (EU/EEA, UK, Switzerland) besides `ask`. With Admin › Ads › Google's consent banner on, gdpr
+visitors get Google's message (consent-only Funding Choices tag + `googlefcPresent` frame, `startGoogleCmp` in consent.ts) instead of
+`ConsentBanner`; our analytics follow its TCF answer (purposes 1 and 8 → `setConsent("yes")`, else "no"), and footer "Cookie settings"
+reopens Google's message (`googlefc.showRevocationMessage`). Türkiye and Brazil keep our banner. Leave the switch off until Shoaib has
+published the European regulations message in AdSense › Privacy & messaging. Privacy page section "Ads on guide pages" (11 languages,
+text in `/home/claude/tools/ads/privacy_text.py`). CSP report-only lists Google's ad and consent hosts. Test:
+`/home/claude/tests/ads/play.py` (serve `out/` on 8790; uses host gamelake.test because local hosts never show the banner).
 
 ## Admin › Inbox: hello@gamelake.com (18 Nov 2026)
 Built to Shoaib's approved canvas "GameLake admin Inbox mockup" (https://claude.ai/artifact/796VsXf4M6qvuW2kB1sv9j). Mail lives
@@ -898,6 +2454,9 @@ finish (`afterGame` → `visitFinish`), quit (left mid-round), again (a round af
 (tab visible + input in the last 60 s). Acts: share (navigator.share or copying a gamelake.com link), invite / quick /
 rematch / join (`useTable`). Admin API `insights?range=`, `people?q=`, `person?who=u:|v:|s:` (perm `overview`), UI in
 `src/components/admin/Insights.tsx`. The privacy page describes all of this in 11 locales: change it with the code.
+"Who leaves fast" (21 Nov 2026) on Players and returns: per page language and per country (top 12, per visit): visits, share under
+1 min, share that played, quit rate of started rounds (`byLang`/`byCountry` from `leaving()` in insights()); a translation problem
+shows as one language far worse than the rest.
 Detail pages (17 Nov 2026, boards 13–16 of the admin canvas): `src/components/admin/Detail.tsx` = one game (`#games/<id>`, from the Games
 side panel's "All details"), every country (`#people/countries`) and one country (`#people/countries/<CC>`); API `insights/game`,
 `insights/countries`, `insights/country` (perm `overview`, the hidden country refused), `people?country=` filters the Players list (chip).
@@ -955,8 +2514,24 @@ automatic side is strict:
 - Every other typed text others see goes through the same filter (18 Nov 2026): Hopsketch wrong guesses (`input(..., shown)`: a
   stopped guess is shown only to the guesser), Two Truths statements (the plugin refuses the tale and `view.stop` = which statement
   to rewrite, `rewrite` string), Escape Room (above). A new game where people type to each other must do the same.
-- Not built: the keyed IP hash for ban evasion (decided earlier: HMAC with a secret env var, kept with a ban ≤30 days, never the raw IP,
-  never `gl_v`). The account gate + 3 online games is the barrier for now.
+- Ban evasion (21 Nov 2026): functions/rt hashes the player's network (IPv4, or IPv6 /64 via `v6Prefix`) with HMAC-SHA-256 and the
+  Pages secret `IP_KEY` (`networkHash`; no key = check off) and passes it as `x-ih`, accounts only; the raw IP goes nowhere. The table keeps
+  it on the Player (`ih`) and writes `chat_ips` (uid, hash, last seen; 30 days) with every logged line. A ban (`addAction` kind ban, staff
+  or the automatic 7-day one) copies that account's hashes into `chat_ban_ips` for the ban's length, at most `NET_DAYS` 30; lift drops them.
+  `gate()` holds (`held`, reason `auto:network`, "New account on a banned player's network") an account CREATED after that ban that
+  joins from such a network, unless a moderator already lifted/dismissed it since (`bannedNetwork`). Test: `/home/claude/tools/chat/nettest.mts`.
+- Keeping lines (21 Nov 2026, Shoaib: "chat history gets deleted"): `cleanChat` keeps chat_log 30 days, but a year for anyone with a
+  report or a warn/mute/ban/held step in the last year (their case evidence). Admin › Search chat with no terms shows the last 7 days
+  (was 24 h, which looked like deletion), Stopped lines 30 days (was 7). A shown line's log write is retried once and logged if it fails.
+  Privacy page and terms (12 languages, `/home/claude/tools/chat/netlegal.mjs`) say all of this.
+
+## Old Pages deployments (23 Nov 2026)
+Shoaib: ~1,400 deployments, each still live at its own <hash>.gamelake.pages.dev address with its old code (production ones on the live
+database), and a project with 100+ can't be deleted from the dashboard. The tables Worker's cron runs `cleanPages` (server/pagesClean.ts):
+keeps the newest 20, the live one and anything a branch alias points at, deletes the rest oldest first, 80 a run (a 1,400 backlog takes
+~4–5 h), then looks again every 6 h. Needs the Worker secret `PAGES_TOKEN` (API token, Account › Cloudflare Pages › Edit, this account
+only; `CF_ACCOUNT_ID` optional); without it nothing happens. Last run in D1 `settings` key `pages_clean`. Sim: `/home/claude/tools/pagesclean/sim.ts`.
+Rollbacks can only go back to those 20 (RUNBOOK.md says so).
 
 ## IndexNow (17 Nov 2026)
 No GitHub Actions any more (Shoaib's account ran out of its 3,000 monthly Actions minutes: the old `indexnow.yml` polled for every
@@ -973,7 +2548,8 @@ D1 `settings` `games_off` (game ids → `GameOff` shows "Back soon" + three game
 Registering sets the visible name to the username (`register` in functions/api; it used to keep the random guest name).
 Admin › Health (perm `health`): each error gets a severity and a Check / Ignore advice from `assess()` in Health.tsx (rules of thumb:
 browser extensions, dropped connections, analytics blocked by ad blockers, ResizeObserver notices = ignore; content-policy reports = low,
-check; errors on several devices or 20+ times = high). Statuses open / ignored / fixed: a fixed error that comes back reopens, an
+check, except Google Fonts ones (`GOOGLE_FONTS`: we never load them, so an extension did) = ignore; React's removeChild/insertBefore
+NotFoundError (`DOM_MOVED`: page translation or an extension rewrote the text) = ignore once, check at 5+ or several devices; errors on several devices or 20+ times = high). Statuses open / ignored / fixed: a fixed error that comes back reopens, an
 ignored one stays ignored. The content policy is report-only (`Content-Security-Policy-Report-Only` in `public/_headers`); its reports
 arrive here as "CSP would block …": add what's ours to the policy, change code that loads anything else. Fonts and files are
 self-hosted (release-check fails on Google Fonts and CDNs; Escape Room's Cormorant Garamond is `public/fonts/escaperoom.css`).
@@ -1027,6 +2603,17 @@ most played game first with a "Most played" badge. The ranking is game starts ov
 fetched before every build by `scripts/popular.mjs` into `src/data/popular.json` (`src/lib/popular.ts`); with no data pages keep their order.
 The badge above every category and hub title is counted, not written (`src/lib/countLine.ts`, Shoaib picked it 16 Nov): "18 GAMES · 14 ONLINE ·
 4 DAILY" (hubs leave out daily; the friends page says "60 GAMES · 2–8 PLAYERS"). No "No download" badges: games can be downloaded for offline play.
+
+## Share pictures (og:image, 21 Nov 2026)
+Shoaib: shared links showed old pictures and the same logo on many pages. Every page now has a 1200 × 630 JPEG card in
+`public/og/`, drawn by `python3 scripts/og/make.py` (Playwright + Pillow; lists from `scripts/og/sets.ts`): one per cover (game,
+variant and guide pages: the cover on its own blurred colours + the wordmark, no words, so one card serves all 12 languages) and one
+per many-games page (`ShareSet`: home, each category `cat-<id>`, daily, christmas, newyear, valentine, couples, friends, two, parkour:
+a fan of five covers). File names carry a hash of what they were drawn from, so a redrawn cover gets a NEW address (Facebook,
+WhatsApp, X and LinkedIn cache share pictures by address). `src/data/og.json` maps covers/sets to files; `src/lib/shareImage.ts` reads
+it and `sharePic` in seo.ts swaps any cover for its card (`share:` on pageMetadata/partialMetadata picks a set; anything else gets
+home). After changing or adding a cover, run make.py again: release-check WARNs when a cover's hash differs from og.json.
+The old `og-default.png` (teal logo) is gone.
 
 ## Look: navy (15 Nov 2026)
 Site surfaces are navy (`--surface #0d1420`, `--surface-raised #152031`; Shoaib picked it from the rewards mockup). Embeds keep the
@@ -1137,6 +2724,78 @@ then the one who waited (seat 0) moves the pair to the case they picked (`casePi
 even in full screen where OnlineBar is hidden; it's the game's only chat (no dock, OnlineBar `ownChat` hides the second Chat button); a partner's typed line pops up as the bubble like pings).
 Japanese: gameSeo ja title on 脱出ゲーム 無料 (2.6K KD 7); guide ja `nazotoki-mondai` (謎解き 問題 2.0K KD 31, from escape-room-puzzles,
 with example puzzles + answers). Case 4 plan: project doc gamelake-escape-room-case4.
+Case 4 The Night Gallery (id `gallery`, branch `escape-case4`, 18 Nov 2026; Shoaib approved Option A of the mockup: navy #0f1420, cream
+#f1ead8, gold #e0b864, red Hard badge #c2362b, end card = cream admission ticket "ADMIT TWO · AFTER HOURS" with a red "CLOSED FOR THE NIGHT"
+stamp and No. 0417). The hard case: everything new sits behind `CaseDef.hard` or fields only Case 4 sets, and Cases 1–3 produce
+byte-identical table state to before (checked by `test4.ts` (escape_room\tools_gallery on Shoaib's PC), which replays the same play through main's engine;
+keep it passing). Engine: `LOCKOUT_TRIES` 3 wrong codes in a row → that lock rests `LOCKOUT_MS` 20 s (reply `{k:"wait", ms}`, even the right
+code is refused); hints open `HINT_DELAY_MS` 3 min after a lock could first be worked (`seen`, filled by `markSeen` on every change) and each
+adds `HINT_COST_MS` 2:00 (`penaltyMs`, `finalMs` = what the timer, end card, stars, best and leaderboard use); `out`/`seen` are table
+times and `at` is the table's time of that state, so pages count down from the gap, never from their own clock vs the table's. Shared
+room: views/locks with `room: 2`, a seat is in once its `shared.enter` flag is set (`inShared`, `canWork`), `LockDef.seat` keeps a lock
+to one seat, layers/spots with `seat` show to one seat only, `gives` from a room-2 lock go to whoever opened it (`giveTo` overrides for
+the others: the alarm drops the UV torch into the office). `combos` (tap one item while holding the other → `{k:"combine"}`), item
+close-ups (`View.item`, "Look closer" in the bar), `View.alt` (lights-out base pictures), layer `unless` and `held` (UV/magnifier: shows
+only for the seat holding it). Final: `final.ms` 2000 (table time). Quiet hotspots (no glow) and the Hard badge for `hard` cases; hard
+close-ups stack all their layers (Cases 1–3 still show only the latest). Code pad: `crown eye sun feather` added to `TELL`/`SYM`. The 14
+codes, decoys and clue split are in the comment above `gallery` in cases.ts and in the project doc. Its item ids are unique across cases
+(item icons share `/escape/items/`): `ticketA` `ticketB` `admission` `lens` `rim` `magnifier` `uv` `log` `passcard` `brasskey` `card`. Strings:
+names, notes, UI and the 42 hints in 11 locales (hints name the paintings by their English titles, as the plaques show them). Art (18 Nov 2026): three rooms built from Poly Haven CC0
+models/textures in Blender on Shoaib's PC (`escape_room\gallery.py`, `ROOM` gallery/office/strong; `ph_fetch.py` fetched the 2k assets;
+`gallery_render.py` = 360° panos, close-ups and the `<room>_spots.json` / `<room>_close.json` rects; `gallery_items.py` = item icons, the
+item close-ups i_ticket/i_log/i_card and the cover); the invented paintings, plaques, CCTV feeds, tickets, notes and symbol decals are drawn
+by `escape_room\tools_gallery\paint.py` / `props.py` (copies of the cloud tools), and `tools_gallery\build.py <renders> <repo>` writes
+`public/escape/gallery/*.webp`, the item icons and every view in cases.ts (never hand-edit the gallery views). Puzzle details that the
+art must keep: Moon over Fields is No. 438 (the ticket is No. 0417), the plinth compass is NENWN "from the sculpture-hall door", the
+gold frames' signatures sit inside the frame lip, the calling card reads crown, eye, feather, sun (top to bottom in its close-up). End
+card `.end_gallery`: cream admission ticket with the perforation, "No. 0417", `ticketLine` and the red `closed` stamp (strings per locale).
+The page guide (10 locales: a fourth case and a "What makes The Night Gallery hard?" FAQ) and the blurb (11) name all four cases.
+When the PC can't upload files to the cloud (19 Nov 2026: staging timed out while Blender commands still worked), build on the PC:
+Blender's own Python (pillow + scipy installed with `pip install --user`) runs `tools_gallery\build.py <renders> tools_gallery\repo`
+(a copy of cases.ts goes there first with device_commit_files), zips the webp files + cases.ts, and the zip comes back as base64 in
+Blender call results (≤1 MB a call; check the sha256). The deposit-box close-up hides the display plinth (`HIDE_FOR` in
+gallery_render.py) and its seat layers use a lower diff threshold (the shaded rows). Released 19 Nov 2026.
+Art redo (20 Nov 2026, Shoaib: "looks like ai slop … pictures on cctvs, books floating on the shelf, bad texture/material quality,
+laggy"): the nine paintings are now small Blender scenes (`tools_gallery\paint3.py`: Poly Haven HDRIs + CC0 models) turned into oils by
+`post3.py` (Kuwahara passes, canvas weave, varnish, signature inside the frame); the CCTV feeds are real renders of the gallery with a
+dark figure reaching for the painting (`feeds3.py`); gallery.py got damask walls, picture lamps, rope stanchions, narrower spots, an
+office in plaster/panelling/carpet with binders standing ON the shelves (ray-cast), a cork board, and a glass dome in the strongroom.
+Backup of the old scene: `gallery_v2.py`. build.py adds its "generated by" comment again on every run: keep one copy in cases.ts.
+Lag: `Pano.tsx` no longer repaints and re-uploads the whole 6144-wide picture for every state layer; each layer is its own sphere patch
+(`patch`) with a small texture, and lights-out swaps the base texture without rebuilding the renderer (all cases).
+Own frame and case music (21 Nov 2026, Shoaib approved the canvas https://claude.ai/artifact/KM3443F5kHwez9wUuSRis5): GameShell `hideModes
+hopInside noAudio stats={null}`; the case files, online card and end card get the game's own bar (`.head`: back to case files outside the
+files, Hops, title + Case files / Online, sound card, full screen); in a room the bar (`.top`) holds Hops, the clock and room name (stacked
+on phones), the partner, the sound card, `?` (hints and leave; it left the bottom row) and full screen, and runs across the top on wide
+screens. The Night Gallery plays in navy (`.stage[data-case="gallery"]`). Each case has its own quiet track (`escaperoom/music.ts`:
+`caseTrack`, romance specs at gain ~0.3, names per locale in `TUNE`); the gallery's is a drone (`RomanceSpec.drone`: intensity 0.5–0.98
+plays only the pad and low note), set to 0.6 while the lights are out (flag `dark`).
+Solo and the boards (21 Nov 2026, Shoaib: "solo works"; mockup canvas https://claude.ai/artifact/HqaR68m69jZ7wz49zhmnJc, option B):
+one person plays both rooms on a TABLE FOR ONE (not in the browser, so the time is the table's). `GameMeta.solo` names the option
+(`solo: "1"`, `hidden` so the invite card never shows it; `soloTable()`): /init makes a 1-seat table that starts when its person sits
+down; while they're away it waits `SOLO_AWAY_MS` 30 min (never `seatLost`), then closes; useTable sends no invite act for it. Engine:
+`s.solo`, every message carries `r` (the room it's done in; a seat-only lock in the shared room passes its own seat), the two door
+handles may be turned `SOLO_PULL_MS` 15 s apart (Case 4: one pull at the shared door turns both). Page: "Play solo" on the case file
+(`mode` "solo", `table.invite(1, {case, solo: "1"})`), `room` state = `me`, the bar's partner avatar becomes the room switch
+(`.switchRoom`), the hatch's Put in = carry it to the other room (hatch + take), no chat; seat-only spots/layers all show in solo.
+Boards: ONE PER CASE (mode = case id, `serverBoards` in src/lib/boardGames.ts, tabs in BOARD_TABS), seconds incl. hint costs (every case
+now: `hintCost` 1:00 on Cases 1–3, 2:00 on hard ones). Written ONLY by the table (`LivePlugin.board`/`boarded`, `writeBoard` in
+tables/src/index.ts): signed-in people only, and only when NOBODY at the table has a row on that case yet (a replay, or a run guided by
+someone who knows the answers, counts for no one); the end card says which (`st.rec` on / again / guest). The API refuses every browser
+post for these games; the page records XP with `practice: true`. The old mixed "time" board is retired (rows left in D1). Pairs and solo
+share each case's board. Tests: `/home/claude/tools/er/solosim.ts` (every case solo through the plugin; `DUMP=<case>` writes the moves),
+`/home/claude/tests/er/solo.py` (phone + desktop on wrangler dev + pages dev; the tables Worker's local D1 needs a `scores` and `users`
+table to see the write).
+Phones outside full screen (21 Nov 2026, Shoaib): the game inside the page is ~330 px wide, so `.stage` is a size container
+(`erstage`) and below 360 px the bar tightens and the room switch is icon-only, keeping the full-screen button on screen; the
+"Opening the case" card is laid over the files (`.opening`, absolute) or it pushed them off the left edge. Case 4's office: the plan's
+frame hung below the chair rail and the render drew the rail across it; `/home/claude/tools/er/planrail.py` mended `office.webp` and
+`office_dark.webp` (the frame now in front of the rail). Escape Room left `TWO_PLUS` (homeSpotlight.ts), so its card says 1–2.
+Full screen outside a case (case files, online card, end card): the root carries `data-gl-whole` and the stage's height (`useFullHeight`)
+and scrolls itself, and the frame's own row is hidden (`.look > :first-child`, like Hangman): the shell used to shrink the files to fit,
+narrow and off-centre, with the frame's row and a second exit button over the game's bar. Page guide FAQ "Can I play … alone?" (12 locales).
+Phones (≤620 px, 21 Nov 2026: 21 of 23 phone visits quit) show Play online and Play solo side by side right under the case name
+(`.plays`, CSS `order` on `.folderBody`); the story and steps follow.
 Case files card (18 Nov 2026, Shoaib picked A of three on the canvas https://claude.ai/artifact/G9JyTuL8ychESnPfKZVfrK): ONE case open
 (`picked`, opening on the first case this browser hasn't solved) with a shelf of cover tiles under it (`.shelf`/`.tile`, ✓ and stars
 for solved ones, scrolls sideways), so more cases never make the page taller; phones drop the steps list and show a 16:9 picture.

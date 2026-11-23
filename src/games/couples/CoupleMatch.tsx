@@ -481,59 +481,62 @@ export function CoupleMatch({ locale, meta, items }: { locale: Locale; meta: Dec
   let body: React.ReactNode = null;
   let counter = "";
 
+  // the title card, also laid over a round in progress by Menu (VelvetFrame's peek)
+  const titleCard = (
+    <div className={m.setup}>
+      <div className={m.setupIntro}>
+        <span className={m.kick}>{meta.packs.map((p) => p.name[locale]).join(" · ")}</span>
+        <h2 className={m.setupTitle}>{meta.name[locale]}</h2>
+        <p className={m.muted}>{meta.intro[locale]}</p>
+        <span className={m.group}>{x.names}</span>
+        <div className={m.names}>
+          {[0, 1].map((k) => (
+            <label key={k} className={m.nameField}>
+              <Avatar name={names[k] || x.namePh(k + 1)} k={k as 0 | 1} />
+              <input
+                value={names[k]}
+                maxLength={16}
+                placeholder={x.namePh(k + 1)}
+                aria-label={x.namePh(k + 1)}
+                onChange={(e) => {
+                  const nn: [string, string] = [names[0], names[1]];
+                  nn[k] = e.target.value;
+                  setNames(nn);
+                }}
+              />
+            </label>
+          ))}
+        </div>
+      </div>
+      <div className={m.setupPick}>
+        <span className={m.group}>{x.area}</span>
+        <div className={m.packs}>
+          {[{ id: "mix", name: t.mixName, eg: t.allName }, ...meta.packs.map((p) => ({ id: p.id, name: p.name[locale], eg: p.eg[locale] }))].map((p) => (
+            <button key={p.id} type="button" className={`${m.pack} ${pack === p.id ? m.on : ""}`} aria-pressed={pack === p.id} onClick={() => { unlock(); setPack(p.id); vel.sfx.pick(); }}>
+              <b>{p.name}</b>
+              <small>{p.eg}</small>
+            </button>
+          ))}
+        </div>
+        <span className={m.group}>{t.roundsTitle}</span>
+        <div className={m.counts}>
+          {meta.rounds.map((n) => (
+            <button key={n} type="button" className={`${m.pack} ${count === n ? m.on : ""}`} aria-pressed={count === n} onClick={() => { unlock(); setCount(n); vel.sfx.pick(); }}>
+              <b>{x.qCount(n)}</b>
+              <small>{t.rounds(n).split(" · ")[1] ?? ""}</small>
+            </button>
+          ))}
+        </div>
+        <button type="button" className={m.go} onClick={start} data-v-leave>
+          {t.start}
+        </button>
+      </div>
+    </div>
+  );
+
   if (!online) {
     if (screen === "setup" || !g) {
-      body = (
-        <div className={m.setup}>
-          <div className={m.setupIntro}>
-            <span className={m.kick}>{meta.packs.map((p) => p.name[locale]).join(" · ")}</span>
-            <h2 className={m.setupTitle}>{meta.name[locale]}</h2>
-            <p className={m.muted}>{meta.intro[locale]}</p>
-            <span className={m.group}>{x.names}</span>
-            <div className={m.names}>
-              {[0, 1].map((k) => (
-                <label key={k} className={m.nameField}>
-                  <Avatar name={names[k] || x.namePh(k + 1)} k={k as 0 | 1} />
-                  <input
-                    value={names[k]}
-                    maxLength={16}
-                    placeholder={x.namePh(k + 1)}
-                    aria-label={x.namePh(k + 1)}
-                    onChange={(e) => {
-                      const nn: [string, string] = [names[0], names[1]];
-                      nn[k] = e.target.value;
-                      setNames(nn);
-                    }}
-                  />
-                </label>
-              ))}
-            </div>
-          </div>
-          <div className={m.setupPick}>
-            <span className={m.group}>{x.area}</span>
-            <div className={m.packs}>
-              {[{ id: "mix", name: t.mixName, eg: t.allName }, ...meta.packs.map((p) => ({ id: p.id, name: p.name[locale], eg: p.eg[locale] }))].map((p) => (
-                <button key={p.id} type="button" className={`${m.pack} ${pack === p.id ? m.on : ""}`} aria-pressed={pack === p.id} onClick={() => { unlock(); setPack(p.id); vel.sfx.pick(); }}>
-                  <b>{p.name}</b>
-                  <small>{p.eg}</small>
-                </button>
-              ))}
-            </div>
-            <span className={m.group}>{t.roundsTitle}</span>
-            <div className={m.counts}>
-              {meta.rounds.map((n) => (
-                <button key={n} type="button" className={`${m.pack} ${count === n ? m.on : ""}`} aria-pressed={count === n} onClick={() => { unlock(); setCount(n); vel.sfx.pick(); }}>
-                  <b>{x.qCount(n)}</b>
-                  <small>{t.rounds(n).split(" · ")[1] ?? ""}</small>
-                </button>
-              ))}
-            </div>
-            <button type="button" className={m.go} onClick={start}>
-              {t.start}
-            </button>
-          </div>
-        </div>
-      );
+      body = titleCard;
     } else if (screen === "hand") {
       const nb2 = nameB;
       body = (
@@ -683,7 +686,7 @@ export function CoupleMatch({ locale, meta, items }: { locale: Locale; meta: Dec
       modes={modes}
       mode={mode}
       onMode={(md) => toMode(md as Mode)}
-      stats={<span className={m.count}>{counter || (online ? o.online : t.same)}</span>}
+      stats={<span className={m.count}>{counter}</span>}
       mood={mood}
       quip={quip}
       profile={profile}
@@ -697,6 +700,7 @@ export function CoupleMatch({ locale, meta, items }: { locale: Locale; meta: Dec
       noCoach
       look={vel.look}
       lookStyle={vel.style}
+      velvet={{ peek: !online && g && screen !== "setup" ? titleCard : null }}
       overlay={online && !(ov?.done && screen !== "play") ? <OnlineOverlay table={table} locale={locale} game={meta.id as TableGame} intro={t.onlineIntro} look={velvetCss.online} /> : undefined}
       below={online ? <OnlineBar table={table} locale={locale} colors={["#FF7AA2", "#9ED9FF"]} /> : undefined}
     >

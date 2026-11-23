@@ -1,0 +1,551 @@
+/* Firefly Choir "Moon Garden" (look D of the canvas "Firefly Choir: looks and screens", Shoaib 23 Nov 2026): a walled garden at
+   midnight, frosted-glass cards and HUD in deep navy, warm gold for you and for every button, Instrument Serif titles over
+   Figtree. The garden itself is drawn on the canvas (render.ts) and fills the frame's body edge to edge. */
+.look {
+  --cz-ink: #eef0ff;
+  --cz-sub: #a9b0d6;
+  --cz-card: rgba(18, 22, 50, 0.92);
+  --cz-line: rgba(220, 228, 255, 0.16);
+  --cz-tool: rgba(220, 228, 255, 0.08);
+  --cz-btn: linear-gradient(180deg, #ffe3a6, #ffcf6e);
+  --cz-btn-ink: #231a05;
+  --cz-btn-shadow: 0 0 24px rgba(255, 217, 138, 0.35), 0 4px 0 #b88a2e;
+  --cz-on: #ffd98a;
+  --cz-on-ink: #231a05;
+  --cz-accent: #ffd98a;
+  --cz-card-a: rgba(40, 44, 92, 0.7);
+  --cz-card-b: rgba(30, 34, 76, 0.7);
+  --cz-title: "Instrument Serif", Georgia, serif;
+  --cz-num: "Figtree", system-ui, sans-serif;
+  --cz-full-bg: #070a1c;
+  --cz-end: rgba(16, 20, 46, 0.96);
+  --cz-end-shadow: 0 0 0 1px rgba(220, 228, 255, 0.14), 0 24px 60px rgba(0, 0, 0, 0.6);
+  --cz-star: #ffd98a;
+  --cz-star-off: rgba(220, 228, 255, 0.16);
+  --cz-go-radius: 16px;
+  --surface: #121632;
+  --surface-raised: #1a1f44;
+  --ink: #eef0ff;
+  --ink-muted: #a9b0d6;
+  --splash: #ffd98a;
+  --splash-text: #231a05;
+  --am-bg: rgba(18, 22, 50, 0.96);
+  --am-ink: #eef0ff;
+  --am-muted: #a9b0d6;
+  --am-line: rgba(220, 228, 255, 0.16);
+  --am-accent: #ffd98a;
+  --am-on: #ffd98a;
+  background: #070a1c;
+  color: #eef0ff;
+  font-family: "Figtree", system-ui, sans-serif;
+}
+
+/* No box inside the frame: the bar is the frame's top strip and the garden runs to its other three edges, rounded like every
+   game on the page, square in full screen (.look.look sets --scene-radius: 0 there). */
+.frame.frame {
+  padding: 0;
+  gap: 0;
+  border-radius: var(--scene-radius, 17px);
+}
+:global(html.gl-full) .frame.frame {
+  padding: 0;
+}
+.frame.frame > :first-child {
+  padding: calc(env(safe-area-inset-top) + 10px) max(clamp(8px, 2vw, 18px), env(safe-area-inset-right)) 10px
+    max(clamp(8px, 2vw, 18px), env(safe-area-inset-left));
+  background: rgba(12, 15, 38, 0.9);
+  border-bottom: 1px solid rgba(220, 228, 255, 0.1);
+}
+.field {
+  align-items: stretch;
+  justify-content: stretch;
+  padding: 0;
+}
+.stage {
+  container-type: inline-size;
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 420px;
+  overflow: hidden;
+  background: #070a1c;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.stage[data-play] {
+  cursor: crosshair;
+}
+.garden {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.over {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  overflow: auto;
+  background: rgba(4, 6, 20, 0.35);
+}
+.over > * {
+  margin: auto;
+}
+
+/* the start card floats over the live garden, frosted */
+.card {
+  position: relative;
+  width: min(440px, 100%);
+  max-height: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  border-radius: 24px;
+  background: rgba(16, 20, 46, 0.78);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(220, 228, 255, 0.16);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.card .cardIn > * {
+  position: relative;
+  inset: auto;
+  background: transparent;
+}
+.cardIn {
+  position: relative;
+  padding: 12px;
+  container-type: inline-size;
+}
+/* a small choir of fireflies circling a bright lead */
+.hero {
+  position: relative;
+  width: 150px;
+  height: 120px;
+  margin: 0 auto;
+}
+.hero b,
+.hero i,
+.flyer b {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffdf0 0 12%, var(--g) 26%, color-mix(in srgb, var(--g) 30%, transparent) 50%, transparent 72%);
+}
+.hero b {
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+  animation: lead 2.4s ease-in-out infinite;
+}
+.hero i {
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
+  animation: orbit calc(4s + var(--i) * 0.35s) linear infinite, flash 0.6s ease-out infinite;
+  animation-delay: calc(var(--i) * -0.7s), calc(var(--i) * 0.02s);
+  --r: calc(30px + var(--i) * 4px);
+}
+@keyframes orbit {
+  from {
+    transform: rotate(0deg) translateX(var(--r)) rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg) translateX(var(--r)) rotate(-360deg);
+  }
+}
+@keyframes flash {
+  0% {
+    opacity: 1;
+  }
+  60% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 0.45;
+  }
+}
+@keyframes lead {
+  50% {
+    transform: scale(1.12);
+  }
+}
+.picker {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pickLabel {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cz-sub);
+}
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+.swatch {
+  width: 31px;
+  height: 31px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  padding: 0;
+  cursor: pointer;
+  background: radial-gradient(circle, #fffdf0 0 16%, var(--g) 30%, color-mix(in srgb, var(--g) 35%, transparent) 62%, transparent 72%);
+}
+.swatch[data-on] {
+  border-color: #eef0ff;
+  box-shadow: 0 0 14px color-mix(in srgb, var(--g) 70%, transparent);
+}
+.swatch:focus-visible,
+.blink:focus-visible {
+  outline: 3px solid #ffd98a;
+  outline-offset: 2px;
+}
+
+/* ---------- the HUD on the garden: frosted glass ---------- */
+.board {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 226px;
+  padding: 10px 10px 8px;
+  border-radius: 16px;
+  background: rgba(20, 26, 58, 0.5);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(220, 228, 255, 0.16);
+  pointer-events: none;
+}
+.boardHead {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #a9b0d6;
+  margin: 0 6px 4px;
+}
+.board ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.board li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 26px;
+  padding: 0 6px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+}
+.board li[data-me] {
+  background: rgba(255, 217, 138, 0.14);
+  font-weight: 800;
+}
+.board li i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex: none;
+}
+.bRank {
+  width: 18px;
+  flex: none;
+  color: #a9b0d6;
+  font-variant-numeric: tabular-nums;
+}
+.bName {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bN {
+  font-variant-numeric: tabular-nums;
+}
+.mini {
+  position: absolute;
+  left: max(12px, env(safe-area-inset-left));
+  bottom: max(12px, env(safe-area-inset-bottom));
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  pointer-events: none;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.feed {
+  position: absolute;
+  left: max(12px, env(safe-area-inset-left));
+  top: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  pointer-events: none;
+  max-width: 52%;
+}
+.feed div {
+  background: rgba(20, 26, 58, 0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(220, 228, 255, 0.16);
+  color: #eef0ff;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 5px 12px;
+  border-radius: 10px;
+  animation: feed 2.8s forwards;
+}
+@keyframes feed {
+  0% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  10% {
+    opacity: 1;
+    transform: none;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+/* the beat: eight dots, the one now glowing, the ones you sang lit gold */
+.meter {
+  position: absolute;
+  left: 50%;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+}
+.dots {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(20, 26, 58, 0.5);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(220, 228, 255, 0.16);
+}
+.dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(220, 228, 255, 0.2);
+  transition: transform 0.12s, background 0.12s;
+}
+.dots span[data-past] {
+  background: rgba(220, 228, 255, 0.3);
+}
+.dots span[data-sung] {
+  background: #ffd98a;
+  box-shadow: 0 0 8px rgba(255, 217, 138, 0.8);
+}
+.dots span[data-now] {
+  transform: scale(1.7);
+  background: #fff1d0;
+  box-shadow: 0 0 16px #ffd98a;
+}
+.meterTip {
+  font-size: 12px;
+  font-weight: 600;
+  color: #c9cfee;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
+}
+.blink {
+  position: absolute;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: calc(max(18px, env(safe-area-inset-bottom)) + 6px);
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  border: 3px solid var(--g);
+  background: radial-gradient(circle, color-mix(in srgb, var(--g) 95%, white) 0, color-mix(in srgb, var(--g) 75%, transparent) 46%, color-mix(in srgb, var(--g) 18%, transparent) 72%);
+  color: #231a05;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 700 17px/1 "Figtree", system-ui, sans-serif;
+  box-shadow: 0 0 34px color-mix(in srgb, var(--g) 55%, transparent);
+  touch-action: none;
+  z-index: 4;
+}
+.blink[data-on] {
+  transform: scale(0.92);
+  box-shadow: 0 0 60px var(--g);
+}
+.tip {
+  position: absolute;
+  left: 50%;
+  bottom: 86px;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(20, 26, 58, 0.7);
+  color: #eef0ff;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: tip 8s forwards;
+}
+@keyframes tip {
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ---------- finding a garden ---------- */
+.finding {
+  width: min(380px, 100%);
+  padding: 22px 24px;
+  border-radius: 24px;
+  background: rgba(16, 20, 46, 0.8);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(220, 228, 255, 0.16);
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+.finding h2 {
+  margin: 0 0 10px;
+  font: 400 32px/1.05 "Instrument Serif", Georgia, serif;
+  color: #fff1d0;
+}
+.finding ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 15px;
+  color: #a9b0d6;
+}
+.finding li {
+  opacity: 0.35;
+  transition: opacity 0.3s;
+}
+.finding li[data-on] {
+  opacity: 1;
+  color: #eef0ff;
+}
+.flyer {
+  position: relative;
+  width: 70px;
+  height: 70px;
+  margin: 0 auto 6px;
+  animation: drift 2.4s ease-in-out infinite;
+}
+.flyer b {
+  width: 70px;
+  height: 70px;
+  margin: -35px 0 0 -35px;
+  animation: lead 0.6s ease-out infinite;
+}
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate(-10px, 4px);
+  }
+  50% {
+    transform: translate(10px, -6px);
+  }
+}
+
+/* quick emotes (and typed chat in party rooms) above the minimap */
+.talk {
+  position: absolute;
+  left: max(12px, env(safe-area-inset-left));
+  bottom: 144px;
+  z-index: 6;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  --surface-raised: rgba(18, 22, 50, 0.96);
+  --surface: rgba(220, 228, 255, 0.08);
+  --ink: #eef0ff;
+  --ink-muted: #a9b0d6;
+  --line: rgba(220, 228, 255, 0.16);
+}
+
+@container (max-width: 640px) {
+  .board {
+    display: none;
+  }
+  .mini {
+    top: 10px;
+    bottom: auto;
+    left: auto;
+    right: 10px;
+    width: 88px;
+    height: 88px;
+  }
+  .feed {
+    max-width: 66%;
+  }
+  .feed div {
+    font-size: 13px;
+  }
+  .meter {
+    left: 20px;
+    transform: none;
+    bottom: calc(max(16px, env(safe-area-inset-bottom)) + 30px);
+    align-items: flex-start;
+  }
+  .dots {
+    gap: 8px;
+    padding: 9px 12px;
+  }
+  .dots span {
+    width: 8px;
+    height: 8px;
+  }
+  .tip {
+    bottom: 150px;
+    white-space: normal;
+    width: max-content;
+    max-width: 82%;
+    text-align: center;
+  }
+  .talk {
+    bottom: 140px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero b,
+  .hero i,
+  .flyer,
+  .flyer b,
+  .feed div {
+    animation: none;
+  }
+}

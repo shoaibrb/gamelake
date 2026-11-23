@@ -1,0 +1,605 @@
+/* Stop! "Game Show" (Shoaib approved the mockup on 23 Nov 2026): a deep plum stage under a soft spotlight, a gold letter tile in a
+   coral timer ring, the categories as underlined lines (no boxes), the table on the right and a round coral STOP button. Wide
+   frames: letter | answers | table. Narrow (phones, upright): the letter and the table on one row, the answers, then STOP. */
+.look {
+  --cz-ink: #fbf3ff;
+  --cz-sub: #d9c6ea;
+  --cz-card: rgba(255, 255, 255, 0.07);
+  --cz-line: rgba(217, 198, 234, 0.22);
+  --cz-tool: rgba(255, 255, 255, 0.08);
+  --cz-btn: #ff5a4e;
+  --cz-btn-ink: #ffffff;
+  --cz-btn-shadow: 0 6px 0 #b8322a;
+  --cz-on: #ffc93c;
+  --cz-on-ink: #2a1240;
+  --cz-accent: #ffc93c;
+  --cz-card-a: #ffc93c;
+  --cz-card-b: #ff5a4e;
+  --cz-title: "Bowlby One", var(--font-display);
+  --cz-num: "Bowlby One", var(--font-display);
+  --cz-full-bg: #1d0f2e;
+  --cz-end: linear-gradient(180deg, #3a1858, #1d0f2e);
+  --cz-end-shadow: 0 8px 0 #12081d, 0 24px 60px rgba(0, 0, 0, 0.5);
+  --cz-star: #ffc93c;
+  --cz-star-off: rgba(255, 255, 255, 0.16);
+  --cz-go-radius: 999px;
+  --surface-raised: #2c1544;
+  --ink: #fbf3ff;
+  --ink-muted: #d9c6ea;
+  background: radial-gradient(120% 90% at 22% 28%, #3a1858 0%, #1d0f2e 55%, #14091f 100%);
+  color: #fbf3ff;
+}
+
+.body {
+  align-items: stretch;
+  container-type: size;
+}
+
+/* wide: three columns */
+.stage {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(220px, 300px) minmax(0, 1fr) minmax(220px, 280px);
+  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-areas: "letter list seats" "letter list act";
+  column-gap: clamp(20px, 4cqw, 48px);
+  row-gap: 18px;
+  padding: 4px clamp(4px, 2cqw, 24px) 6px;
+}
+.letterCol {
+  grid-area: letter;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: 0;
+}
+.side {
+  display: contents;
+}
+.seats {
+  grid-area: seats;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+  overflow: auto;
+  padding-top: 8px;
+}
+.act {
+  grid-area: act;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.kicker {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  color: var(--cz-sub);
+}
+
+.dial {
+  position: relative;
+  width: clamp(150px, 22cqw, 240px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+}
+.ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+.ringBack {
+  fill: none;
+  stroke: #3b2155;
+  stroke-width: 12;
+}
+.ringFill {
+  fill: none;
+  stroke: #ff5a4e;
+  stroke-width: 12;
+  stroke-linecap: round;
+  stroke-dasharray: 691;
+  transition: stroke-dashoffset 0.2s linear;
+}
+.ringFill[data-low] {
+  stroke: #ff8a7f;
+  animation: pulse 0.9s ease-in-out infinite;
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.55;
+  }
+}
+.tile {
+  width: 70%;
+  aspect-ratio: 1;
+  border-radius: 18%;
+  background: #ffc93c;
+  transform: rotate(-6deg);
+  box-shadow: 0 10px 0 #c98f12, 0 22px 40px rgba(0, 0, 0, 0.45);
+  display: grid;
+  place-items: center;
+}
+.tile span {
+  font-family: "Bowlby One", var(--font-display);
+  font-weight: 800;
+  font-size: calc(clamp(150px, 22cqw, 240px) * 0.5);
+  line-height: 1;
+  color: #2a1240;
+}
+.tile[data-spin] {
+  animation: spin 0.5s ease-in-out infinite alternate;
+}
+@keyframes spin {
+  from {
+    transform: rotate(-10deg) scale(0.96);
+  }
+  to {
+    transform: rotate(6deg) scale(1.03);
+  }
+}
+.clock {
+  font-family: "Bowlby One", var(--font-display);
+  font-size: clamp(24px, 3.4cqw, 40px);
+  font-variant-numeric: tabular-nums;
+}
+.clock[data-small] {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 16px;
+  letter-spacing: 1px;
+  color: var(--cz-sub);
+}
+.rules {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--cz-sub);
+  text-align: center;
+  max-width: 240px;
+}
+
+/* the answers: underlined lines, never boxes */
+.list {
+  grid-area: list;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.stage[data-review] .list {
+  justify-content: flex-start;
+}
+.pens {
+  margin: 0 0 6px;
+  align-self: center;
+  font-family: "Bowlby One", var(--font-display);
+  font-size: clamp(15px, 2.2cqw, 22px);
+  color: #ff8a7f;
+  text-align: center;
+  animation: pop 0.25s ease-out;
+}
+@keyframes pop {
+  from {
+    transform: scale(0.85);
+    opacity: 0;
+  }
+}
+.row {
+  display: grid;
+  grid-template-columns: minmax(92px, 30%) minmax(0, 1fr);
+  grid-template-areas: "cat mine" ". others";
+  align-items: end;
+  column-gap: 16px;
+  padding: 9px 0 8px;
+  border-bottom: 2px solid #4a2a68;
+}
+.row:focus-within {
+  border-bottom-color: #ffc93c;
+}
+.row:focus-within .cat {
+  color: #ffc93c;
+}
+.cat {
+  grid-area: cat;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--cz-sub);
+  padding-bottom: 3px;
+}
+.mine {
+  grid-area: mine;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: #fbf3ff;
+  font: 700 clamp(19px, 2.4cqw, 26px) / 1.2 var(--font-sans);
+  outline: none;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.input:focus,
+.input:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+.input::placeholder {
+  color: rgba(217, 198, 234, 0.32);
+}
+.input[data-mark="bad"] {
+  text-decoration: line-through;
+  text-decoration-color: #ff5a4e;
+  color: rgba(251, 243, 255, 0.55);
+}
+.input[data-mark="empty"] {
+  color: rgba(251, 243, 255, 0.4);
+}
+.tick {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  fill: none;
+  stroke: #7ee3a8;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pts {
+  flex: none;
+  min-width: 44px;
+  text-align: right;
+  font-family: "Bowlby One", var(--font-display);
+  font-weight: 800;
+  font-size: 18px;
+  color: #7ee3a8;
+}
+.pts[data-mark="shared"] {
+  color: #ffc93c;
+}
+.pts[data-mark="bad"],
+.pts[data-mark="empty"] {
+  color: rgba(217, 198, 234, 0.45);
+}
+
+/* the review: everyone else's answer under yours */
+.others {
+  grid-area: others;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  padding-top: 6px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #fbf3ff;
+}
+.chip i {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 800;
+}
+.chip b {
+  font-family: "Bowlby One", var(--font-display);
+  font-weight: 800;
+  font-size: 13px;
+  color: #7ee3a8;
+}
+.chip[data-mark="shared"] b {
+  color: #ffc93c;
+}
+.chip[data-mark="bad"] > span,
+.chip[data-struck] > span {
+  text-decoration: line-through;
+  text-decoration-color: #ff5a4e;
+  opacity: 0.6;
+}
+.chip[data-mark="bad"] b,
+.chip[data-mark="empty"] b {
+  color: rgba(217, 198, 234, 0.45);
+}
+.strike,
+.count {
+  min-height: 32px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 2px solid #5b3a7a;
+  background: transparent;
+  color: #fbf3ff;
+  font: 700 13px var(--font-sans);
+  cursor: pointer;
+}
+.strike[data-on] {
+  border-color: #ff5a4e;
+  color: #ff8a7f;
+}
+.count {
+  border-style: dashed;
+}
+.count[data-on] {
+  border-color: #7ee3a8;
+  color: #7ee3a8;
+}
+.note {
+  font-size: 13px;
+  color: var(--cz-sub);
+}
+
+/* the table */
+.seat {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.seat i {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  font-weight: 800;
+  font-size: 15px;
+}
+.seat[data-on] i {
+  box-shadow: 0 0 0 3px #7ee3a8;
+}
+.seat div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.seat b {
+  font-size: 16px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.seat span {
+  font-size: 13px;
+  color: var(--cz-sub);
+}
+.hint {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--cz-sub);
+  text-align: center;
+  max-width: 220px;
+}
+.stop {
+  width: clamp(110px, 13cqw, 150px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 0;
+  background: #ff5a4e;
+  color: #fff;
+  font-family: "Bowlby One", var(--font-display);
+  font-weight: 800;
+  font-size: clamp(24px, 2.8cqw, 36px);
+  box-shadow: 0 10px 0 #b8322a, 0 24px 40px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+  transition: transform 0.12s, box-shadow 0.12s, filter 0.12s;
+}
+.stop:active:not(:disabled) {
+  transform: translateY(6px);
+  box-shadow: 0 4px 0 #b8322a, 0 12px 24px rgba(0, 0, 0, 0.45);
+}
+.stop:disabled {
+  filter: saturate(0.35) brightness(0.8);
+  cursor: default;
+}
+.next {
+  min-height: 52px;
+  padding: 0 28px;
+  border-radius: 999px;
+  border: 0;
+  background: #ffc93c;
+  color: #2a1240;
+  font-family: "Bowlby One", var(--font-display);
+  font-weight: 800;
+  font-size: 18px;
+  box-shadow: 0 6px 0 #c98f12;
+  cursor: pointer;
+}
+.next:disabled {
+  background: #5b3a7a;
+  color: #d9c6ea;
+  box-shadow: none;
+  font-family: var(--font-sans);
+  font-size: 15px;
+}
+
+/* the start card's hero: a small letter tile over three answer lines */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+.heroTile {
+  width: 72px;
+  height: 72px;
+  border-radius: 16px;
+  background: #ffc93c;
+  color: #2a1240;
+  transform: rotate(-6deg);
+  box-shadow: 0 6px 0 #c98f12;
+  display: grid;
+  place-items: center;
+  font-family: "Bowlby One", var(--font-display);
+  font-weight: 800;
+  font-size: 46px;
+}
+.heroLines {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.heroLines i {
+  display: block;
+  width: 110px;
+  height: 2px;
+  background: #4a2a68;
+}
+.heroLines i:first-child {
+  background: #ffc93c;
+}
+
+/* medium (the page beside the sidebar, tablets): letter, table and STOP down the left, the answers on the right */
+@container (min-width: 760px) and (max-width: 1099px) {
+  .stage {
+    grid-template-columns: minmax(200px, 250px) minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-areas: "letter list" "seats list" "act list";
+    row-gap: 12px;
+  }
+  .letterCol {
+    gap: 8px;
+  }
+  .letterCol .kicker {
+    display: none;
+  }
+  .dial {
+    width: clamp(104px, 14cqw, 160px);
+  }
+  .tile span {
+    font-size: calc(clamp(104px, 14cqw, 160px) * 0.5);
+  }
+  .rules {
+    display: none;
+  }
+  .seats {
+    gap: 10px;
+    padding-top: 0;
+  }
+  .seats .kicker {
+    display: none;
+  }
+  .seat i {
+    width: 36px;
+    height: 36px;
+    font-size: 12px;
+  }
+  .stop {
+    width: 116px;
+    font-size: 26px;
+  }
+}
+
+/* narrow (phones, upright): letter + table on one row, the answers, then STOP */
+@container (max-width: 759px) {
+  .stage {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-areas: "letter seats" "list list" "act act";
+    column-gap: 14px;
+    row-gap: 10px;
+    padding: 0 2px 4px;
+  }
+  .letterCol {
+    flex-direction: row;
+    gap: 12px;
+  }
+  .letterCol .kicker,
+  .rules {
+    display: none;
+  }
+  .dial {
+    width: 96px;
+  }
+  .ringBack,
+  .ringFill {
+    stroke-width: 16;
+  }
+  .tile span {
+    font-size: 48px;
+  }
+  .tile {
+    box-shadow: 0 5px 0 #c98f12;
+  }
+  .clock {
+    font-size: 26px;
+  }
+  .seats {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-content: center;
+    gap: 6px;
+    padding-top: 0;
+  }
+  .seats .kicker {
+    display: none;
+  }
+  .seat {
+    gap: 0;
+  }
+  .seat i {
+    width: 34px;
+    height: 34px;
+    font-size: 11px;
+  }
+  .seat div {
+    display: none;
+  }
+  .list {
+    justify-content: flex-start;
+  }
+  .row {
+    grid-template-columns: 104px minmax(0, 1fr);
+    column-gap: 10px;
+    padding: 7px 0 6px;
+  }
+  .cat {
+    font-size: 13px;
+  }
+  .input {
+    font-size: 19px;
+  }
+  .act {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .hint {
+    text-align: left;
+    max-width: 180px;
+  }
+  .stop {
+    width: 96px;
+    font-size: 23px;
+    box-shadow: 0 7px 0 #b8322a, 0 16px 30px rgba(0, 0, 0, 0.45);
+  }
+  .act:has(.next) {
+    justify-content: center;
+  }
+}

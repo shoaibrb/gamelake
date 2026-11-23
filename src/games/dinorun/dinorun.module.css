@@ -1,4 +1,4 @@
-/* ---------- the shore ---------- */
+/* ---------- the trail ---------- */
 .field {
   position: relative;
   z-index: 1;
@@ -7,14 +7,11 @@
   -webkit-user-select: none;
   -webkit-touch-callout: none;
   -webkit-tap-highlight-color: transparent;
-  width: min(100%, 760px);
-  margin: 4px auto;
-  border-radius: 18px;
+  /* the game is the frame's table itself: edge to edge, no box of its own (Shoaib, 21 Nov 2026) */
+  width: 100%;
+  margin: 0 auto;
   overflow: hidden;
   cursor: pointer;
-  box-shadow:
-    0 0 0 4px rgba(255, 255, 255, 0.18),
-    0 10px 24px rgba(2, 20, 26, 0.4);
   transition: filter 0.3s;
 }
 .canvas {
@@ -32,9 +29,10 @@
   padding: 12px 22px;
   border: 0;
   border-radius: 999px;
-  background: rgba(6, 21, 30, 0.78);
-  color: #eef6ee;
-  font: 800 17px var(--font-display);
+  background: rgba(58, 31, 63, 0.88);
+  box-shadow: inset 0 0 0 2px #ffb347;
+  color: #fff3e6;
+  font: 600 18px "Fredoka", system-ui, sans-serif;
   white-space: nowrap;
   cursor: pointer;
   animation: breathe 1.4s ease-in-out infinite;
@@ -66,7 +64,7 @@
   padding: 0;
   border: 2px solid rgba(255, 248, 234, 0.6);
   border-radius: 50%;
-  background: rgba(10, 31, 43, 0.38);
+  background: rgba(30, 15, 30, 0.42);
   color: #fff8ea;
   font: 900 24px var(--font-sans);
   touch-action: none;
@@ -76,9 +74,9 @@
   cursor: pointer;
 }
 .duckBtn:active {
-  background: rgba(200, 245, 59, 0.55);
-  border-color: #c8f53b;
-  color: #0a1f2b;
+  background: rgba(255, 179, 71, 0.55);
+  border-color: #ffb347;
+  color: #2c1630;
 }
 
 @keyframes blink {
@@ -141,8 +139,8 @@
   white-space: nowrap;
 }
 .teachBtn.teachOn {
-  background: #c8f53b;
-  color: #0a1f2b;
+  background: #ffb347;
+  color: #2c1630;
   box-shadow: inset 0 0 0 2px rgba(10, 31, 43, 0.25);
 }
 .teachLabel {
@@ -157,4 +155,25 @@
   .teachLabel {
     display: none;
   }
+}
+
+/* the table hugs the trail (no empty felt above or below); full screen keeps the trail's shape, centred */
+:global([data-room-table]):has(.field) {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 0;
+}
+/* full screen: the trail fills the width; when that makes it taller than the room, only the top of the sky is
+   trimmed (at most the top 120 of 350 world units: nothing to jump or duck ever sits that high) */
+:global(html.gl-full) [data-room-table] .field {
+  width: min(100%, calc(var(--room-h, 100vh) * 2.43));
+  max-width: none;
+  max-height: var(--room-h, 100vh);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+:global(html.gl-full) [data-room-table] .field .canvas {
+  flex: none;
 }

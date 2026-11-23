@@ -1,5 +1,6 @@
 "use client";
 
+import { setPlayLink } from "../shared/playLink";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import { GameShell, type EndCard } from "../shared/GameShell";
@@ -394,28 +395,31 @@ export function CoupleGuess({ locale, meta, items }: { locale: Locale; meta: Dec
   let topHearts: React.ReactNode = null;
   let counter = "";
 
+  // the title card, also laid over a round in progress by Menu (VelvetFrame's peek)
+  const packs = [...meta.packs.map((p) => ({ id: p.id, name: p.name[locale], eg: p.eg[locale] })), { id: "mix", name: t.mixName, eg: t.allName }];
+  const titleCard = (
+    <VelvetTitle locale={locale} title={meta.name[locale]} tagline={meta.intro[locale]} steps={meta.quickstart[locale]} play={{ label: t.start, onClick: start }} alone={modes.some((m) => m.id === "online") ? () => { setPlayLink({ kind: "invite" }); toMode("online"); } : undefined}>
+      {meta.packs.length > 1 && (
+        <VGroup label={t.packTitle}>
+          {packs.map((p) => (
+            <VChoice key={p.id} on={pack === p.id} onClick={() => { setPack(p.id); vel.sfx.pick(); }} title={p.name} sub={p.eg} />
+          ))}
+        </VGroup>
+      )}
+      {meta.rounds.length > 1 && (
+        <VGroup label={t.roundsTitle} cols={2}>
+          {meta.rounds.map((n) => {
+            const [cnt, time] = t.rounds(n).split(" · ");
+            return <VChoice key={n} on={count === n} onClick={() => { setCount(n); vel.sfx.pick(); }} title={cnt} sub={time} />;
+          })}
+        </VGroup>
+      )}
+    </VelvetTitle>
+  );
+
   if (!online) {
     if (!g) {
-      const packs = [...meta.packs.map((p) => ({ id: p.id, name: p.name[locale], eg: p.eg[locale] })), { id: "mix", name: t.mixName, eg: t.allName }];
-      body = (
-        <VelvetTitle locale={locale} title={meta.name[locale]} tagline={meta.intro[locale]} steps={meta.quickstart[locale]} play={{ label: t.start, onClick: start }}>
-          {meta.packs.length > 1 && (
-            <VGroup label={t.packTitle}>
-              {packs.map((p) => (
-                <VChoice key={p.id} on={pack === p.id} onClick={() => { setPack(p.id); vel.sfx.pick(); }} title={p.name} sub={p.eg} />
-              ))}
-            </VGroup>
-          )}
-          {meta.rounds.length > 1 && (
-            <VGroup label={t.roundsTitle} cols={2}>
-              {meta.rounds.map((n) => {
-                const [cnt, time] = t.rounds(n).split(" · ");
-                return <VChoice key={n} on={count === n} onClick={() => { setCount(n); vel.sfx.pick(); }} title={cnt} sub={time} />;
-              })}
-            </VGroup>
-          )}
-        </VelvetTitle>
-      );
+      body = titleCard;
     } else if (g.phase === "pass") {
       body = (
         <div className={`${s.panel} ${s.pass}`}>
@@ -536,7 +540,7 @@ export function CoupleGuess({ locale, meta, items }: { locale: Locale; meta: Dec
       onMode={(m) => toMode(m as Mode)}
       stats={
         <>
-          <span className={s.count}>{counter || (online ? o.online : t.same)}</span>
+          <span className={s.count}>{counter}</span>
           <span className={s.hearts} aria-label={t.inSync}>
             {topHearts}
           </span>
@@ -551,6 +555,7 @@ export function CoupleGuess({ locale, meta, items }: { locale: Locale; meta: Dec
       endSkin={velvetEnd(locale)}
       look={vel.look}
       lookStyle={vel.style}
+      velvet={{ peek: !online && g ? titleCard : null }}
       noCoach
       edge
       help={meta.intro[locale]}

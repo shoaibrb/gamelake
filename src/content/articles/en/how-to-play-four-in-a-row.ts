@@ -21,7 +21,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "You don't need a board at all to learn: [GameLake's 4 in a Row](/games/4-in-a-row/) uses the same 7×6 grid, with green discs for you and orange for Hops the turtle or a friend.",
+          text: "You don't need a board at all to learn: [GameLake's 4 in a Row](/games/4-in-a-row/) uses the same 7×6 grid, with red discs for you and yellow for Hops the turtle or a friend.",
         },
       ],
     },
@@ -54,9 +54,9 @@ const article: Article = {
             arrows: [3],
             highlight: ["3,3"],
           },
-          alt: "A 4 in a Row grid with five discs at the bottom. An arrow points down into the middle column, and a ring marks the empty space just above the orange disc in that column.",
+          alt: "A 4 in a Row grid with five discs at the bottom. An arrow points down into the middle column, and a ring marks the empty space just above the yellow disc in that column.",
           caption:
-            "Green drops a disc into the middle column. It falls past the empty spaces and stops on top of the orange disc (ringed).",
+            "Red drops a disc into the middle column. It falls past the empty spaces and stops on top of the yellow disc (ringed).",
         },
         {
           type: "p",
@@ -87,7 +87,7 @@ const article: Article = {
                 ],
                 highlight: ["5,1", "5,2", "5,3", "5,4"],
               },
-              alt: "Four green discs side by side along the bottom row, ringed, with three orange discs on top of them.",
+              alt: "Four red discs side by side along the bottom row, ringed, with three yellow discs on top of them.",
               caption: "Across a row.",
             },
             {
@@ -103,7 +103,7 @@ const article: Article = {
                 ],
                 highlight: ["2,2", "3,2", "4,2", "5,2"],
               },
-              alt: "Four green discs stacked in one column, ringed, next to three orange discs in the column beside them.",
+              alt: "Four red discs stacked in one column, ringed, next to three yellow discs in the column beside them.",
               caption: "Up and down a column.",
             },
             {
@@ -119,7 +119,7 @@ const article: Article = {
                 ],
                 highlight: ["5,1", "4,2", "3,3", "2,4"],
               },
-              alt: "Four green discs climbing diagonally from bottom left to upper right, ringed, resting on other discs.",
+              alt: "Four red discs climbing diagonally from bottom left to upper right, ringed, resting on other discs.",
               caption: "Diagonally, rising to the right.",
             },
             {
@@ -135,7 +135,7 @@ const article: Article = {
                 ],
                 highlight: ["2,2", "3,3", "4,4", "5,5"],
               },
-              alt: "Four green discs running diagonally from upper left down to bottom right, ringed, resting on other discs.",
+              alt: "Four red discs running diagonally from upper left down to bottom right, ringed, resting on other discs.",
               caption: "Diagonally, falling to the right.",
             },
           ],
@@ -205,7 +205,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "Tap (or click) a column to drop your green disc. Play **Hops the turtle** on Easy, Medium or Hard: Easy looks a couple of moves ahead, Medium four and Hard six, which makes Hard a real test. Choose **2 players** to play a friend on the same phone or computer, passing it between turns. It's free, runs in your browser and needs no download.",
+          text: "Tap (or click) a column to drop your red disc. Play **Hops the turtle** on Easy, Medium or Hard: Easy looks a couple of moves ahead, Medium four and Hard six, which makes Hard a real test. Choose **2 players** to play a friend on the same phone or computer, passing it between turns. It's free, runs in your browser and needs no download.",
         },
       ],
     },

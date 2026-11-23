@@ -1,5 +1,6 @@
-/* Yatzy on the lake: Farkle's felt dice tray and glossy dice, player tabs on top and the score sheet below
- * (beside the tray on wide screens). */
+/* "Felt Tray" (Shoaib approved the "Dice and party games: own frame" canvas, 21 Nov 2026): a walnut dice tray lined with
+ * green felt, cream dice with red pips, player tabs on top and the score sheet on a cream clipboard below (beside the tray on
+ * wide screens), gold for kept dice and the best box. */
 .wrap {
   position: relative;
   z-index: 1;
@@ -11,6 +12,18 @@
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
   --d: clamp(36px, 10.6vw, 50px);
+  --gold: #e8c26a;
+  --paper: #fbf6e6;
+  --paper-ink: #22303f;
+  --rule: #d8cdb0;
+  --die-a: #fffbf0;
+  --die-b: #fbf5e6;
+  --die-c: #e6dcc4;
+  --pip: #b3261e;
+  --pip-hi: #e0675e;
+  --pip1: #b3261e;
+  --pip1-hi: #e0675e;
+  --pip1-lo: #7e1610;
 }
 
 /* ---------- player tabs ---------- */
@@ -29,9 +42,9 @@
   padding: 5px 8px 6px;
   border: 0;
   border-radius: 14px;
-  background: rgba(6, 30, 40, 0.72);
-  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.06);
-  color: #fff;
+  background: rgba(18, 51, 38, 0.82);
+  box-shadow: inset 0 0 0 2px rgba(232, 194, 106, 0.12);
+  color: #f6efdc;
   text-align: left;
   cursor: pointer;
   transition:
@@ -44,7 +57,7 @@
   outline-offset: 2px;
 }
 .tabView {
-  background: rgba(16, 52, 66, 0.92);
+  background: rgba(28, 74, 55, 0.95);
 }
 .tabView::after {
   content: "";
@@ -65,8 +78,8 @@
 .tabPar {
   cursor: default;
   opacity: 0.88;
-  background: rgba(6, 30, 40, 0.5);
-  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.16);
+  background: rgba(18, 51, 38, 0.55);
+  box-shadow: inset 0 0 0 2px rgba(246, 239, 220, 0.16);
 }
 .tabTop {
   display: flex;
@@ -98,8 +111,8 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #ffd84a;
-  box-shadow: 0 0 6px #ffd84a;
+  background: var(--gold);
+  box-shadow: 0 0 6px var(--gold);
 }
 .tabs[data-n="4"] .tab {
   padding: 5px 6px 6px;
@@ -116,20 +129,22 @@
   position: relative;
   height: calc(var(--d) * 2 + 34px);
   border-radius: 22px;
-  background: linear-gradient(160deg, #8a5a32, #5a3519);
+  background:
+    repeating-linear-gradient(100deg, rgba(255, 255, 255, 0.025) 0 3px, transparent 3px 11px),
+    linear-gradient(180deg, #6b3a1e, #3e2010);
   box-shadow:
-    inset 0 2px 0 rgba(255, 230, 190, 0.35),
-    0 6px 0 #3b220f,
-    0 14px 26px rgba(2, 20, 26, 0.5);
+    inset 0 2px 0 rgba(255, 220, 170, 0.3),
+    0 6px 0 #2a150a,
+    0 14px 30px rgba(20, 8, 2, 0.55);
 }
 .felt {
   position: absolute;
-  inset: 8px;
-  border-radius: 15px;
+  inset: 11px;
+  border-radius: 14px;
   background:
-    radial-gradient(120% 90% at 50% 20%, rgba(255, 255, 255, 0.1), transparent 60%),
+    radial-gradient(120% 90% at 50% 35%, rgba(255, 255, 255, 0.08), transparent 60%),
     repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.035) 0 2px, transparent 2px 5px),
-    linear-gradient(170deg, #1f8a6a, #0f5f4b 70%, #0b4c3d);
+    radial-gradient(ellipse at 50% 40%, #2f7a55, #174a33);
   box-shadow:
     inset 0 3px 10px rgba(0, 0, 0, 0.45),
     inset 0 0 0 1px rgba(0, 0, 0, 0.25);
@@ -152,7 +167,7 @@
   max-width: 88%;
   padding: 3px 10px;
   border-radius: 999px;
-  background: rgba(255, 216, 74, 0.95);
+  background: var(--gold);
   color: #2a1c00;
   font: 700 11.5px/1.25 var(--font-sans);
   text-align: center;
@@ -225,8 +240,8 @@
   position: absolute;
   inset: -12%;
   border-radius: 26%;
-  border: 3px solid #c8f53b;
-  box-shadow: 0 0 14px 3px rgba(200, 245, 59, 0.7);
+  border: 3px solid var(--gold);
+  box-shadow: 0 0 14px 3px rgba(232, 194, 106, 0.6);
 }
 .keptTag {
   position: absolute;
@@ -234,8 +249,8 @@
   bottom: -19px;
   padding: 0 6px;
   border-radius: 999px;
-  background: #c8f53b;
-  color: #0a1f2b;
+  background: var(--gold);
+  color: #1c2a20;
   font: 800 9.5px/15px var(--font-sans);
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -299,8 +314,8 @@
   cursor: default;
 }
 .rollBtn {
-  background: linear-gradient(180deg, #d9ff5a, #b4e22a);
-  color: #0a1f2b;
+  background: linear-gradient(180deg, #f2d48a, #e0b552);
+  color: #1c2a20;
 }
 .btnIcon {
   display: inline-flex;
@@ -314,11 +329,11 @@
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: rgba(10, 31, 43, 0.2);
-  box-shadow: inset 0 0 0 1.5px rgba(10, 31, 43, 0.45);
+  background: rgba(28, 42, 32, 0.18);
+  box-shadow: inset 0 0 0 1.5px rgba(28, 42, 32, 0.45);
 }
 .pips .pipOn {
-  background: #0a1f2b;
+  background: #1c2a20;
   box-shadow: none;
 }
 .btnHint:not(:disabled)::after {
@@ -341,14 +356,14 @@
   padding: 0 6px;
   border: 0;
   border-radius: 16px;
-  background: rgba(6, 30, 40, 0.72);
-  color: #fff;
+  background: rgba(18, 51, 38, 0.85);
+  color: #f6efdc;
   font: 700 11px var(--font-sans);
   cursor: pointer;
 }
 .sideOn {
-  background: var(--splash);
-  color: var(--on-splash);
+  background: var(--gold);
+  color: #1c2a20;
 }
 
 /* ---------- the score sheet ---------- */
@@ -357,11 +372,28 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: start;
   gap: 6px;
-  padding: 6px;
-  border-radius: 18px;
-  background: rgba(4, 22, 30, 0.72);
-  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--pc) 35%, transparent);
+  position: relative;
+  padding: 16px 8px 8px;
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--paper-ink);
+  box-shadow:
+    inset 0 0 0 2px color-mix(in srgb, var(--pc) 30%, transparent),
+    0 12px 26px rgba(20, 8, 2, 0.45);
   transition: box-shadow 0.25s;
+}
+/* the clipboard's steel clip */
+.sheet::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -9px;
+  width: 92px;
+  height: 20px;
+  margin-left: -46px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #e4e7ea, #9aa1a9);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.35);
 }
 .col {
   display: flex;
@@ -375,7 +407,7 @@
   justify-content: space-between;
   min-height: 20px;
   padding: 0 4px 0 8px;
-  color: var(--pc);
+  color: color-mix(in srgb, var(--pc) 62%, #2a1a10);
   font: 800 10.5px var(--font-sans);
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -386,13 +418,13 @@
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.12);
-  color: #fff;
+  background: #efe5c9;
+  color: var(--paper-ink);
   font: 800 13px var(--font-display);
   cursor: pointer;
 }
 .helpBtn:focus-visible {
-  outline: 3px solid #fff;
+  outline: 3px solid var(--gold);
 }
 .row {
   position: relative;
@@ -405,10 +437,11 @@
   margin: 0;
   padding: 0 5px 0 7px;
   border: 0;
-  border-radius: 9px;
-  background: rgba(255, 255, 255, 0.055);
-  color: #fff;
-  font: 600 12.5px var(--font-sans);
+  border-top: 1px solid var(--rule);
+  border-radius: 0;
+  background: transparent;
+  color: #3a3326;
+  font: 500 12.5px var(--font-sans);
   text-align: left;
   overflow: hidden;
 }
@@ -422,11 +455,11 @@ button.row:active {
   transform: scale(0.97);
 }
 button.row:focus-visible {
-  outline: 3px solid #fff;
+  outline: 3px solid var(--gold);
   outline-offset: 1px;
 }
 .rowDone {
-  background: rgba(255, 255, 255, 0.1);
+  background: transparent;
 }
 .rowLabel {
   display: flex;
@@ -450,43 +483,42 @@ button.row:focus-visible {
   flex: none;
   min-width: 28px;
   padding: 1px 6px;
-  border-radius: 999px;
-  font: 800 14px var(--font-sans);
+  border-radius: 6px;
+  font: 400 17px/1.1 "Patrick Hand", var(--font-sans);
   text-align: center;
 }
+/* a score written in: pen on paper; what the roll WOULD score: pencil-grey until it's the best */
 .rowDone .rowVal {
-  color: #fff;
+  color: var(--paper-ink);
 }
 .rowCan .rowVal {
-  background: rgba(200, 245, 59, 0.16);
-  color: #c8f53b;
-  box-shadow: inset 0 0 0 1.5px rgba(200, 245, 59, 0.55);
+  color: #8a8475;
+  box-shadow: inset 0 0 0 1.5px rgba(138, 132, 117, 0.4);
 }
 .rowCan {
-  background: rgba(200, 245, 59, 0.06);
+  background: rgba(232, 194, 106, 0.08);
 }
 .rowBest .rowVal {
-  background: #c8f53b;
-  color: #0a1f2b;
-  box-shadow: none;
+  background: #fff2b8;
+  color: var(--paper-ink);
+  box-shadow: inset 0 0 0 1.5px var(--gold);
 }
 .rowZero .rowVal {
-  background: rgba(255, 255, 255, 0.07);
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(34, 48, 63, 0.38);
   box-shadow: none;
 }
 .rowBlocked {
   opacity: 0.4;
 }
 .rowHint {
-  box-shadow: 0 0 0 2.5px #ffe066;
+  box-shadow: 0 0 0 2.5px var(--gold);
   animation: ringRow 0.9s ease-in-out infinite;
 }
 .rowArmed {
-  background: rgba(255, 94, 87, 0.32);
+  background: rgba(179, 38, 30, 0.14);
 }
 .rowArmed .rowVal {
-  background: #ff5e57;
+  background: #b3261e;
   color: #fff;
 }
 .rowJust {
@@ -499,18 +531,19 @@ button.row:focus-visible {
   flex: none;
   padding: 0 5px;
   border-radius: 999px;
-  background: #ffd84a;
+  background: var(--gold);
   color: #2a1c00;
   font: 800 10px/15px var(--font-sans);
 }
 .rowBonus {
-  background: rgba(255, 216, 74, 0.08);
+  background: #efe5c9;
+  font-weight: 700;
 }
 .rowBonus .rowVal {
-  color: rgba(255, 216, 74, 0.6);
+  color: #8a6a1c;
 }
 .bonusOf {
-  color: rgba(255, 255, 255, 0.6);
+  color: #6e6656;
   font: 700 11px var(--font-sans);
 }
 .bonusBar {
@@ -519,14 +552,14 @@ button.row:focus-visible {
   bottom: 0;
   height: 3px;
   border-radius: 0 2px 2px 0;
-  background: #ffd84a;
+  background: var(--gold);
   transition: width 0.6s ease-out;
 }
 .bonusGot {
-  background: rgba(255, 216, 74, 0.22);
+  background: #f6e6b0;
 }
 .bonusGot .rowVal {
-  background: #ffd84a;
+  background: var(--gold);
   color: #2a1c00;
 }
 .totalRow {
@@ -535,15 +568,16 @@ button.row:focus-visible {
   align-items: center;
   justify-content: space-between;
   padding: 4px 12px;
-  border-radius: 11px;
-  background: color-mix(in srgb, var(--pc) 22%, rgba(6, 30, 40, 0.9));
-  color: #fff;
+  border-radius: 8px;
+  background: #efe5c9;
+  color: #3a3326;
   font: 800 13px var(--font-sans);
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 .totalRow b {
-  font: 800 22px/1 var(--font-display);
+  font: 400 26px/1 "Patrick Hand", var(--font-display);
+  color: var(--paper-ink);
   letter-spacing: 0;
   animation: scoreIn 0.5s ease-out;
 }
@@ -558,20 +592,20 @@ button.row:focus-visible {
   white-space: nowrap;
   font: 900 clamp(34px, 10vw, 54px) / 1 var(--font-display);
   paint-order: stroke fill;
-  -webkit-text-stroke: 6px rgba(10, 31, 43, 0.85);
+  -webkit-text-stroke: 6px rgba(18, 51, 38, 0.9);
 }
 .flashYatzy {
-  color: #ffd84a;
+  color: var(--gold);
   font-size: clamp(44px, 14vw, 72px);
   text-shadow: 0 0 22px rgba(255, 140, 40, 0.9);
   animation: stamp 1.5s cubic-bezier(0.2, 1.6, 0.4, 1) forwards;
 }
 .flashPts {
-  color: #c8f53b;
+  color: #fbf6e6;
   animation: floatUp 1.05s ease-out forwards;
 }
 .flashBonus {
-  color: #ffd84a;
+  color: var(--gold);
   animation: floatUp 1.2s ease-out forwards;
 }
 .flashZero {
@@ -579,105 +613,6 @@ button.row:focus-visible {
   animation: floatUp 0.95s ease-out forwards;
 }
 
-/* ---------- who's playing ---------- */
-.setupLayer {
-  position: absolute;
-  inset: 0;
-  z-index: 6;
-  display: grid;
-  place-items: center;
-  overflow-y: auto;
-  padding: 12px;
-  background: rgba(6, 21, 30, 0.5);
-}
-.setup {
-  width: min(370px, 100%);
-  padding: 16px 14px 14px;
-  border-radius: 24px;
-  background: var(--surface-raised);
-  text-align: center;
-  box-shadow:
-    0 10px 0 var(--surface-sunken),
-    0 24px 50px rgba(0, 0, 0, 0.4);
-}
-.setup h2 {
-  margin: 0;
-  font: 800 24px var(--font-display);
-}
-.setup p {
-  margin: 4px 0 12px;
-  color: var(--ink-muted);
-  font-size: 14px;
-  line-height: 1.35;
-}
-.counts {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-}
-.countBtn {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  min-height: 88px;
-  padding: 10px 4px;
-  border: 0;
-  border-radius: 16px;
-  background: var(--surface-sunken);
-  color: var(--ink);
-  cursor: pointer;
-}
-.countBtn[aria-pressed="true"],
-.ruleBtn[aria-pressed="true"] {
-  box-shadow: inset 0 0 0 3px var(--splash);
-}
-.countBtn b {
-  font: 700 14px var(--font-sans);
-}
-.countBtn small {
-  min-height: 1.2em;
-  color: var(--ink-muted);
-  font-size: 10.5px;
-  line-height: 1.2;
-}
-.faces {
-  display: flex;
-  justify-content: center;
-}
-.face0 {
-  width: 24px;
-  height: 24px;
-}
-.face0 + .face0 {
-  margin-left: -4px;
-}
-.rulesPick {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  margin-top: 10px;
-}
-.ruleBtn {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 3px;
-  padding: 9px 6px;
-  border: 0;
-  border-radius: 14px;
-  background: var(--surface-sunken);
-  color: var(--ink);
-  cursor: pointer;
-}
-.ruleBtn b {
-  font: 700 14px var(--font-sans);
-}
-.ruleBtn small {
-  color: var(--ink-muted);
-  font-size: 10.5px;
-  line-height: 1.25;
-}
 .go {
   width: 100%;
   min-height: 52px;
@@ -700,7 +635,7 @@ button.row:focus-visible {
   justify-content: center;
   overflow-y: auto;
   padding: 8px;
-  background: rgba(6, 21, 30, 0.6);
+  background: rgba(20, 10, 4, 0.6);
 }
 .help {
   width: min(400px, 100%);
@@ -726,7 +661,7 @@ button.row:focus-visible {
   grid-template-columns: 112px 1fr;
   gap: 8px;
   padding: 4px 2px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  border-bottom: 1px solid rgba(246, 239, 220, 0.1);
   font-size: 13px;
   line-height: 1.3;
 }
@@ -820,18 +755,18 @@ button.row:focus-visible {
 @keyframes ringRow {
   0%,
   100% {
-    box-shadow: 0 0 0 2px rgba(255, 224, 102, 0.55);
+    box-shadow: 0 0 0 2px rgba(232, 194, 106, 0.55);
   }
   50% {
-    box-shadow: 0 0 0 3px #ffe066, 0 0 12px rgba(255, 224, 102, 0.6);
+    box-shadow: 0 0 0 3px #e8c26a, 0 0 12px rgba(232, 194, 106, 0.6);
   }
 }
 @keyframes rowPop {
   0% {
-    background: rgba(200, 245, 59, 0.55);
+    background: rgba(232, 194, 106, 0.55);
   }
   100% {
-    background: rgba(255, 255, 255, 0.1);
+    background: transparent;
   }
 }
 @keyframes stamp {
@@ -869,7 +804,7 @@ button.row:focus-visible {
 @keyframes scoreIn {
   0% {
     transform: scale(1.25);
-    color: #fff6b0;
+    color: #8a6a1c;
   }
   100% {
     transform: scale(1);
@@ -882,5 +817,20 @@ button.row:focus-visible {
   .rowHint,
   .btnHint:not(:disabled)::after {
     animation: none;
+  }
+}
+
+/* full screen on a computer: the tray and the sheet grow into the room the frame measured (--room-w / --room-h) */
+@media (min-width: 760px) {
+  :global(html.gl-full) [data-room-table] .wrap {
+    width: min(calc(var(--room-w, 860px) - 40px), 1180px);
+    grid-template-columns: minmax(0, 1fr) minmax(380px, 460px);
+    --d: clamp(54px, calc(var(--room-h, 600px) / 9), 86px);
+  }
+  :global(html.gl-full) [data-room-table] .tray {
+    height: clamp(220px, calc(var(--room-h, 600px) * 0.5), 460px);
+  }
+  :global(html.gl-full) [data-room-table] .row {
+    min-height: clamp(29px, calc(var(--room-h, 600px) / 26), 36px);
   }
 }

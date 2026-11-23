@@ -1,0 +1,682 @@
+/* The card games' frame (see RoomFrame.tsx): walnut and brass round each game's own felt (--felt-a / --felt-b from rooms.ts). */
+.look {
+  --wal-a: #3d2819;
+  --wal-b: #2a1a10;
+  --wal-deep: #1f140c;
+  --brass: #e2b464;
+  --brass-deep: #b88c42;
+  --cream: #f6ecd6;
+  --cream-muted: #d6c7a6;
+  --brass-line: color-mix(in srgb, var(--brass) 40%, transparent);
+  --serif: "DM Serif Display", Georgia, "Times New Roman", serif;
+  --rail-a: #4a301e;
+  --rail-b: #24160d;
+  --card-a: #2f1f14;
+  --card-b: #1f140c;
+  /* a light theme (Ludo) turns the frame's dark glass into light glass */
+  --glass: rgba(0, 0, 0, 0.25);
+
+  /* the site's own tokens, so the game's buttons, panels and the online card wear wood and brass */
+  --splash: var(--brass);
+  --on-splash: var(--wal-b);
+  --splash-text: var(--brass);
+  --splash-press: var(--brass-deep);
+  --surface: var(--wal-deep);
+  --surface-raised: var(--card-a);
+  --surface-sunken: #170f09;
+  --ink: var(--cream);
+  --ink-muted: var(--cream-muted);
+  --line: color-mix(in srgb, var(--brass) 24%, transparent);
+  --focus-ring: 0 0 0 3px var(--wal-b), 0 0 0 6px var(--brass);
+  /* the online / Challenge / invite cards and round summaries (minesweeper.module.css .card): the game's own card, never the
+     site's navy (Shoaib, 21 Nov 2026) */
+  --card-bg: linear-gradient(180deg, var(--card-a), var(--card-b));
+  --card-scrim: rgba(0, 0, 0, 0.45);
+
+  /* the Cozy kit's end card */
+  --cz-ink: var(--cream);
+  --cz-sub: var(--cream-muted);
+  --cz-card: rgba(0, 0, 0, 0.24);
+  --cz-line: color-mix(in srgb, var(--brass) 30%, transparent);
+  --cz-btn: var(--brass);
+  --cz-btn-ink: var(--wal-b);
+  --cz-btn-shadow: 0 4px 0 var(--brass-deep);
+  --cz-accent: var(--brass);
+  --cz-title: var(--serif);
+  --cz-num: var(--font-sans);
+  --cz-end: linear-gradient(180deg, var(--card-a), var(--card-b));
+  --cz-end-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), inset 0 0 0 1px color-mix(in srgb, var(--brass) 50%, transparent);
+  --cz-star: var(--brass);
+  --cz-star-off: rgba(246, 236, 214, 0.14);
+  --cz-full-bg: var(--wal-deep);
+
+  /* the sound card */
+  --am-bg: var(--wal-b);
+  --am-ink: var(--cream);
+  --am-muted: var(--cream-muted);
+  --am-line: var(--brass-line);
+  --am-accent: var(--brass);
+  --am-on: var(--wal-b);
+}
+
+/* full screen is edge to edge: the shell's top row goes (our bar has the exit), the player frame loses its navy */
+:global(html.gl-full) .look > :first-child {
+  display: none;
+}
+:global(html.gl-full) :global([data-player]):has(.look) {
+  padding: 0;
+  background: var(--wal-deep);
+}
+:global(html.gl-full) .look.look {
+  height: 100%;
+  max-height: none;
+  gap: 0;
+  --scene-radius: 0;
+  background: var(--wal-deep);
+}
+:global(html.gl-full) .look.look :global([data-gl-stage]) {
+  flex: 1 1 auto;
+  border-radius: 0;
+}
+
+.room {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: var(--scene-radius, 18px);
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--wal-a), var(--wal-deep));
+  color: var(--cream);
+  font-family: var(--font-sans);
+}
+/* in full screen the root takes the stage's height (rootProps) and the table the room left */
+.room[data-gl-whole] {
+  border-radius: 0;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+.room[data-gl-whole] .rail {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.room[data-gl-whole] .felt {
+  height: 100%;
+}
+.room[data-gl-whole] .table {
+  height: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+/* ---------- the bar ---------- */
+.bar {
+  position: relative;
+  z-index: 6;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto auto;
+  grid-template-areas: "brand stats acts tools";
+  align-items: center;
+  gap: 10px 14px;
+  padding: 10px 14px;
+  background: linear-gradient(180deg, var(--wal-a), var(--wal-b));
+  border-bottom: 1px solid var(--brass-line);
+}
+.brand {
+  grid-area: brand;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.titles {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.08;
+}
+.title {
+  font-family: var(--serif);
+  font-size: 22px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mode {
+  font-size: 13px;
+  color: var(--cream-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tool {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--brass) 35%, transparent);
+  border-radius: 12px;
+  background: var(--glass);
+  color: var(--cream);
+  cursor: pointer;
+}
+.tool:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.tool:focus-visible,
+.tile:focus-visible,
+.side:focus-visible,
+.play:focus-visible {
+  outline: 3px solid var(--brass);
+  outline-offset: 2px;
+}
+.fullBtn {
+  border: 0;
+  background: var(--brass);
+  color: var(--wal-b);
+}
+.hop {
+  flex: none;
+}
+.tools {
+  grid-area: tools;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* the game's own numbers, whatever shape it draws them in */
+.stats {
+  grid-area: stats;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-variant-numeric: tabular-nums;
+  color: var(--cream);
+  font-size: 16px;
+  min-width: 0;
+}
+.stats :global(b) {
+  font-size: 18px;
+}
+.stats svg {
+  color: var(--brass);
+}
+
+/* Undo / New game … in the bar (the patience games) */
+.acts {
+  grid-area: acts;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 0;
+}
+.acts > * {
+  display: flex !important;
+  align-items: center;
+  gap: 8px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  flex-wrap: nowrap !important;
+}
+.acts :global(button) {
+  min-width: 44px !important;
+  flex: none !important;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid color-mix(in srgb, var(--brass) 35%, transparent) !important;
+  border-radius: 12px !important;
+  background: var(--glass) !important;
+  color: var(--cream) !important;
+  font: 600 14px var(--font-sans);
+  white-space: nowrap;
+  box-shadow: none !important;
+}
+.acts :global(button:disabled) {
+  opacity: 0.45;
+}
+
+/* phones: the numbers and buttons drop to a second row under the name */
+@media (max-width: 640px) {
+  .bar {
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas:
+      "brand brand tools"
+      "stats acts acts";
+    padding: 8px 10px;
+    gap: 8px;
+  }
+  .title {
+    font-size: 19px;
+  }
+  .brand {
+    gap: 8px;
+  }
+  .stats {
+    gap: 4px;
+    font-size: 14px;
+  }
+  /* the game's stat pills lose their boxes so the numbers and the buttons share one row */
+  .stats > :global(span) {
+    min-height: 36px;
+    padding: 0 6px;
+    gap: 4px;
+    background: none;
+  }
+  .acts :global(button) {
+    padding: 0 11px;
+  }
+}
+
+/* ---------- the table ---------- */
+.rail {
+  position: relative;
+  padding: 10px;
+  background: linear-gradient(160deg, var(--rail-a), var(--rail-b));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brass) 20%, transparent);
+}
+.felt {
+  position: relative;
+  display: grid;
+  border-radius: 12px;
+  background: radial-gradient(ellipse at 50% 38%, var(--felt-a), var(--felt-b) 78%);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--brass) 45%, transparent),
+    inset 0 0 44px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+/* a flat room: the game's own field fills the frame edge to edge, with no rail, rounded felt or outline round it */
+.rail[data-flat] {
+  padding: 0;
+  background: linear-gradient(180deg, var(--felt-a), var(--felt-b));
+  box-shadow: none;
+}
+.rail[data-flat] .felt {
+  border-radius: 0;
+  box-shadow: none;
+}
+.table {
+  position: relative;
+  grid-area: 1 / 1;
+  min-height: 420px;
+  min-width: 0;
+}
+/* full screen: a board game sits in the middle of its desk, not at the top */
+:global(html.gl-full) .table[data-board] {
+  display: flex;
+  flex-direction: column;
+  justify-content: safe center;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.felt[data-start] .table {
+  filter: blur(3px) brightness(0.7);
+  pointer-events: none;
+}
+.dock {
+  padding: 8px 12px 10px;
+  background: linear-gradient(180deg, var(--wal-b), var(--wal-deep));
+  border-top: 1px solid var(--brass-line);
+}
+
+/* ---------- the start card ---------- */
+.startLayer {
+  position: relative;
+  grid-area: 1 / 1;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.start {
+  position: relative;
+  width: min(100%, 600px);
+  margin: auto;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 26px 28px 24px;
+  border-radius: 22px;
+  background: linear-gradient(180deg, var(--card-a), var(--card-b));
+  border: 1px solid color-mix(in srgb, var(--brass) 50%, transparent);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+  animation: rise 0.3s ease-out both;
+}
+/* the ✕ back to the game, on a card opened from Menu mid-game */
+.close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--brass) 45%, transparent);
+  background: color-mix(in srgb, var(--cream) 8%, transparent);
+  color: var(--cream);
+  cursor: pointer;
+}
+.start:has(> .close) > .startHead {
+  padding-right: 40px;
+}
+.close:hover {
+  background: color-mix(in srgb, var(--cream) 16%, transparent);
+}
+.close:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 2px;
+}
+.startHead {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.fan {
+  position: relative;
+  flex: none;
+  width: 70px;
+  height: 64px;
+}
+.mini {
+  position: absolute;
+  top: 4px;
+  left: 0;
+  width: 40px;
+  height: 56px;
+  box-sizing: border-box;
+  padding: 3px 5px;
+  border-radius: 5px;
+  background: #fbf6ea;
+  border: 1px solid #d9ceb4;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+  color: #1b1712;
+  font: 700 13px/1 var(--font-sans);
+  display: flex;
+  flex-direction: column;
+  transform: rotate(-10deg);
+}
+.mini i {
+  font-style: normal;
+  font-size: 12px;
+}
+.mini[data-s="h"] {
+  left: 28px;
+  top: 0;
+  color: #b8322b;
+  transform: rotate(8deg);
+}
+.boardIcon {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3), 0 0 0 1px var(--brass-line);
+}
+.startTitle {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(30px, 6vw, 42px);
+  line-height: 1;
+}
+.blurb {
+  margin: 6px 0 0;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--cream-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.label {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  font-weight: 700;
+  color: var(--cream-muted);
+  text-transform: uppercase;
+}
+.tiles {
+  display: flex;
+  gap: 10px;
+}
+.tile {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 56px;
+  padding: 0 4px;
+  border-radius: 14px;
+  border: 2px solid color-mix(in srgb, var(--brass) 30%, transparent);
+  background: rgba(0, 0, 0, 0.2);
+  color: var(--cream);
+  font: 700 17px var(--font-sans);
+  cursor: pointer;
+}
+/* words never break mid-word on a narrow card ("Medium" read as "Mediu m" on phones) */
+.tile {
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: auto;
+  line-height: 1.15;
+}
+@media (max-width: 480px) {
+  .tiles:has(> :nth-child(3)) .tile {
+    font-size: 15px;
+  }
+}
+/* four or more choices (Shut the Box: Solo, Easy, Medium, Hard) still fit a phone */
+.tiles:has(> :nth-child(4)) {
+  gap: 6px;
+}
+.tiles:has(> :nth-child(4)) .tile {
+  font-size: 15px;
+}
+/* six or more (Christmas Quiz's packs): three a row, so long names never squash into each other */
+.tiles:has(> :nth-child(6)) {
+  flex-wrap: wrap;
+}
+.tiles:has(> :nth-child(6)) .tile {
+  flex: 1 1 calc(33.3% - 6px);
+  min-height: 46px;
+  padding: 4px 6px;
+  line-height: 1.15;
+}
+.tile[aria-checked="true"] {
+  border-color: var(--brass);
+  background: color-mix(in srgb, var(--brass) 16%, transparent);
+}
+/* a reward look not earned yet: greyed, with what it takes under its name */
+.tile[data-locked] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  opacity: 0.55;
+  cursor: default;
+}
+.lock {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font: 600 12px var(--font-sans);
+  color: var(--muted, currentColor);
+}
+.sides {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+}
+.side {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--brass) 30%, transparent);
+  background: rgba(0, 0, 0, 0.2);
+  color: var(--cream);
+  text-align: left;
+  font-family: var(--font-sans);
+  cursor: pointer;
+}
+.sideIcon {
+  flex: none;
+  color: var(--brass);
+  padding-top: 2px;
+}
+.sideText {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.sideText b {
+  font-size: 16px;
+}
+.sideText small {
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--cream-muted);
+}
+.badge {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--brass);
+}
+.play {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 56px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--brass);
+  color: var(--wal-b);
+  font: 700 19px var(--font-sans);
+  box-shadow: 0 4px 0 var(--brass-deep);
+  cursor: pointer;
+}
+@media (max-width: 640px) {
+  .start {
+    padding: 20px 18px 18px;
+    gap: 14px;
+  }
+  .fan {
+    display: none;
+  }
+}
+
+/* ---------- the end card ---------- */
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .start {
+    animation: none;
+  }
+}
+
+/* a phone on its side: the table asks to be held upright (portalled to <body>, so the colours are written out) */
+.turnCard {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px;
+  text-align: center;
+  background: radial-gradient(ellipse at 50% 40%, #2f5a3e, #142a1c 75%);
+  color: #f6ecd6;
+  font-family: "DM Sans", system-ui, sans-serif;
+}
+.turnCard b {
+  font-family: "DM Serif Display", Georgia, serif;
+  font-size: 26px;
+  font-weight: 400;
+}
+.turnCard span {
+  font-size: 15px;
+  color: #e0cdb0;
+}
+.turnIcon {
+  width: 56px;
+  height: 56px;
+  color: #e2b464;
+  animation: roomTurn 2.4s ease-in-out infinite;
+}
+@keyframes roomTurn {
+  0%, 30% { transform: rotate(-90deg); }
+  60%, 100% { transform: rotate(0deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .turnIcon { animation: none; }
+}
+
+/* the online card in the room's colours: a brass edge, the title in the game's font */
+.look [data-ol="card"] {
+  box-shadow:
+    0 0 0 2px var(--brass-line),
+    0 24px 60px rgba(0, 0, 0, 0.45);
+}
+.look [data-ol="title"] {
+  font-family: var(--serif);
+  font-weight: 400;
+}
+@media (max-width: 480px) {
+  .tiles:has(> :nth-child(4)) .tile {
+    font-size: 13.5px;
+    padding: 0 2px;
+  }
+}
+
+/* a phone on its side (the sideways-only tables: Okey, 101 Okey): a slim bar so the table keeps the height */
+@media (max-height: 500px) and (orientation: landscape) {
+  .bar {
+    padding: 4px 10px;
+    gap: 6px 10px;
+  }
+  .tool {
+    width: 34px;
+    height: 34px;
+  }
+  .title {
+    font-size: 17px;
+  }
+  .mode {
+    font-size: 11px;
+  }
+  .table[data-landscape] {
+    min-height: 0;
+  }
+}

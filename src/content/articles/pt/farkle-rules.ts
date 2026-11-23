@@ -53,7 +53,7 @@ const article: TranslatedArticle = {
               { label: "Guardar", dice: [], pts: "650" },
             ],
           },
-          alt: "Fileiras de dados. Jogada 1: 1, 4, 5, 2, 6, 6 com o 1 e o 5 circulados em verde-limão, mais 150. Jogada 2, com quatro dados: 5, 5, 5, 2 com os três 5 circulados, mais 500. Depois, Guardar: 650.",
+          alt: "Fileiras de dados. Jogada 1: 1, 4, 5, 2, 6, 6 com o 1 e o 5 circulados em âmbar, mais 150. Jogada 2, com quatro dados: 5, 5, 5, 2 com os três 5 circulados, mais 500. Depois, Guardar: 650.",
           caption: "Separe o 1 e o 5 (150), jogue quatro dados, tire três 5 (500) e guarde 650 em vez de arriscar um último dado.",
         },
       ],

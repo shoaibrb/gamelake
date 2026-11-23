@@ -1,6 +1,6 @@
-import Link from "next/link";
+import { IntentLink as Link } from "@/components/IntentLink";
 import { countLine } from "@/lib/countLine";
-import { coverAlt, coverUrl } from "@/lib/games";
+import { coverAlt, coverUrl } from "@/lib/gameCovers";
 import { hreflang, localePath, type Locale } from "@/lib/i18n";
 import { clockWords, valentineDay } from "@/lib/occasionClock";
 import { pageMetadata, siteUrl } from "@/lib/seo";
@@ -20,7 +20,7 @@ const H = "M12 21s-7-4.6-9.3-9C1 8.6 3 5 6.4 5c2 0 3.6 1.1 4.6 2.6C12 6.1 13.6 5
 
 export function valentineMetadata(locale: Locale) {
   const w = valentineWords[locale];
-  return pageMetadata({ locale, title: w.title, description: w.description, alternates: valentineAlternates });
+  return pageMetadata({ locale, title: w.title, description: w.description, alternates: valentineAlternates, share: "valentine" });
 }
 
 /** A small seeded random, so the hearts fall in the same places on every build. */

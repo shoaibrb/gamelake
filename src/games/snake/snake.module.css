@@ -1,15 +1,31 @@
+/* "Sage Garden": the lawn is the table's own floor, no box or ring round it */
 .field {
   position: relative;
   z-index: 1;
   touch-action: none;
-  width: min(100%, 560px, max(320px, calc(100dvh - 470px)));
+  width: min(100%, 600px, max(300px, calc(100dvh - 400px)));
   min-width: min(100%, 280px);
-  margin: 4px auto;
-  border-radius: 18px;
-  overflow: hidden;
-  box-shadow:
-    0 0 0 4px rgba(255, 255, 255, 0.18),
-    0 10px 24px rgba(2, 20, 26, 0.45);
+  margin: 0 auto;
+}
+/* the table hugs the lawn; full screen grows it to the height the frame has left */
+:global([data-room-table]):has(.field) {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 0;
+}
+:global(html.gl-full) [data-room-table] .field {
+  width: min(100%, var(--room-h, 100vh));
+}
+/* computers steer with the keys: no on-screen pad (and no empty dock), the lawn takes the room (Shoaib, 22 Nov 2026) */
+@media (hover: hover) and (pointer: fine) {
+  .pad,
+  :global(div):has(> .pad) {
+    display: none;
+  }
+  .field {
+    width: min(100%, 680px, max(320px, calc(100dvh - 230px)));
+  }
 }
 .plain {
   display: contents;
@@ -30,9 +46,9 @@
   padding: 12px 22px;
   border: 0;
   border-radius: 999px;
-  background: rgba(6, 21, 30, 0.75);
-  color: #eef6ee;
-  font: 800 17px var(--font-display);
+  background: rgba(78, 100, 72, 0.88);
+  color: #f4f1e6;
+  font: 700 17px var(--font-display);
   cursor: pointer;
   animation: breathe 1.4s ease-in-out infinite;
 }
@@ -55,14 +71,22 @@
 }
 .pad > button {
   min-height: 0;
-  background: var(--surface-raised);
-  box-shadow: 0 3px 0 var(--surface-sunken);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 16px;
+  background: #7fa37a;
+  color: #f4f1e6;
+  box-shadow: 0 3px 0 rgba(58, 74, 50, 0.25);
   font-size: 20px;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
 .pad > button:active {
-  background: var(--surface-raised);
+  background: #6d8f68;
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 rgba(58, 74, 50, 0.25);
 }
 .up {
   grid-area: up;
@@ -86,7 +110,7 @@
     grid-template-areas: "left up right" "left down right";
     gap: 8px;
   }
-  .mid {
+  .pad > .mid {
     display: none;
   }
   .down {
@@ -105,34 +129,5 @@
   .down {
     display: block;
     grid-area: down;
-  }
-}
-
-/* ---------- "Teach me": a toggle in the stats row ---------- */
-.teachBtn {
-  min-height: 36px;
-  margin-left: auto;
-  padding: 0 14px;
-  border-radius: 999px;
-  font-size: 14px;
-  white-space: nowrap;
-}
-.teachBtn.teachOn {
-  background: #c8f53b;
-  color: #0a1f2b;
-  box-shadow: inset 0 0 0 2px rgba(10, 31, 43, 0.25);
-}
-.teachLabel {
-  margin-left: 6px;
-}
-/* narrow phones: the stats row only has room for Hops' face; the label stays as the button's name */
-@media (max-width: 440px) {
-  .teachBtn {
-    min-width: 44px;
-    padding: 0 10px;
-    font-size: 18px;
-  }
-  .teachLabel {
-    display: none;
   }
 }

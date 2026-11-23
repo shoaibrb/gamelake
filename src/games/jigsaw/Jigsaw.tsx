@@ -3,15 +3,17 @@
 import { loadSiteConfig, useSponsorJigsaw, type SponsorJigsawPic } from "@/lib/siteConfig";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n";
-import { useTableSize } from "../cards/useTableSize";
 import { dailyNumber, mulberry32, todayKey } from "../minesweeper/engine";
-import { ClockIcon, GameShell, Stat, type EndCard } from "../shared/GameShell";
+import { GameShell, type EndCard } from "../shared/GameShell";
+import { CozyBar, CozyStart, CozyStat, cozyEnd, cz, COZY, Icon, ICONS, useBoxSize, useCozy, useMenuPeek, CozyPeek, type PeekProps } from "../shared/cozy/Cozy";
+import { peekPlayLink } from "../shared/playLink";
+import { addFontCss } from "../shared/fontLink";
+import { gameName } from "@/lib/gameNames";
 import { chrome } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
 import { haptic, sfx, unlock } from "../shared/sfx";
-import sh from "../shared/shell.module.css";
 import {
   aspectOf,
   dailyPick,
@@ -28,7 +30,7 @@ import { Table, type DropResult, type Snapshot } from "./table";
 import s from "./jigsaw.module.css";
 import { takeDailyLink } from "../shared/dailies";
 import { useEmbed } from "../shared/EmbedContext";
-import { EmoteBubble, OnlineBar, OnlineOverlay, RaceCountdown, RaceStrip, useRaceClock } from "../shared/Online";
+import { EmoteBubble, OnlineBar, OnlineOverlay, RaceCountdown, RaceStrip, useRaceClock, useOnlineClose } from "../shared/Online";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
@@ -113,9 +115,15 @@ async function sponsorPicsNow(embedded: boolean, day: string | null): Promise<{ 
   return { pics, daily: d ? toSponsorPic(d) : null };
 }
 
-/** `xmas`: the Christmas Jigsaw page (classic Christmas paintings, own save, no Daily, no sponsor pictures). */
-/** Width (or height, on an upright phone) of the icon rail in full screen. */
-const RAIL = 44;
+/** The start card remembers the last difficulty picked. */
+const PICK = "gl-jig-pick";
+
+/**
+ * The Gallery (Shoaib picked look B on the "Cozy game revamps" canvas, 20 Nov 2026): the puzzle builds inside a gilded frame
+ * under a picture light on a teal gallery wall, a brass plaque names the picture and loose pieces wait on a velvet bench.
+ * Its own frame: own bar, start card, end card and edge-to-edge full screen (the Cozy kit).
+ * `xmas`: the Christmas Jigsaw page (classic Christmas paintings, own save, no Daily, no sponsor pictures).
+ */
 
 export function Jigsaw({ locale, xmas = false }: { locale: Locale; xmas?: boolean }) {
   const SAVE = xmas ? SAVE_XMAS : SAVE_MAIN;
@@ -159,17 +167,11 @@ export function Jigsaw({ locale, xmas = false }: { locale: Locale; xmas?: boolea
   const stage = useRef<HTMLDivElement>(null);
   const particles = useRef<ParticlesHandle>(null);
   const table = useRef<Table | null>(null);
-  const size = useTableSize(wrap, ready);
-  /** Full screen: the controls become a slim rail of icons beside (or under) the table, which takes all the room left. */
-  const [full, setFull] = useState(false);
-  useEffect(() => {
-    const html = document.documentElement;
-    const read = () => setFull(html.classList.contains("gl-full"));
-    read();
-    const mo = new MutationObserver(read);
-    mo.observe(html, { attributes: true, attributeFilter: ["class"] });
-    return () => mo.disconnect();
-  }, []);
+  // the game's own frame: the start card first, then the gallery under its own bar
+  const [phase, setPhase] = useState<"menu" | "play">("menu");
+  const [diffPick, setDiffPick] = useState<Mode>("easy");
+  const ctl = useCozy();
+  const size = useBoxSize(wrap, phase === "play");
   const sizeRef = useRef(size);
   sizeRef.current = size;
   const cur = useRef<{
@@ -188,24 +190,11 @@ export function Jigsaw({ locale, xmas = false }: { locale: Locale; xmas?: boolea
 
   const fit = useCallback(() => {
     const tb = table.current;
-    const { w, avail } = sizeRef.current;
-    if (!tb || !w) return;
+    const { w, h } = sizeRef.current;
+    if (!tb || !w || !h) return;
     const phone = w < 560;
-    // full screen: the table takes exactly the lake's inside (wrap → shell fit → lake), less the icon rail
-    const stg = document.documentElement.classList.contains("gl-full") ? wrap.current?.parentElement?.parentElement : null;
-    if (stg && !document.documentElement.classList.contains("gl-tall")) {
-      const cs = getComputedStyle(stg);
-      const h = stg.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
-      if (h > 200) {
-        // upright phone: the rail is a row under the table; otherwise a column beside it
-        if (phone) tb.resize(w, Math.max(300, h - RAIL - 6), true);
-        else tb.resize(w - RAIL - 8, h - 2, false);
-        return;
-      }
-    }
-    // leave room for the site bar, the mode buttons, Hops and the buttons under the lake
-    const maxH = Math.max(phone ? 360 : 420, avail - (phone ? 385 : 250));
-    tb.resize(w, maxH, phone);
+    // the gallery's room under the bar, less the picture light above the frame and the plaque under it
+    tb.resize(w, Math.max(phone ? 300 : 360, h - (phone ? 66 : 82)), phone);
   }, []);
 
   /** Cuts a picture and deals every piece into the tray (or restores a saved game). */
@@ -557,7 +546,7 @@ export function Jigsaw({ locale, xmas = false }: { locale: Locale; xmas?: boolea
     const py = a.top - b.top + y;
     if (k === "snap") {
       particles.current?.splash(px, py, 0.9);
-      particles.current?.ripple(px, py, 46, "#C8F53B");
+      particles.current?.ripple(px, py, 46, "#ecd08a");
     } else particles.current?.ripple(px, py, 34);
   };
 
@@ -573,17 +562,27 @@ export function Jigsaw({ locale, xmas = false }: { locale: Locale; xmas?: boolea
       onEffect: (x, y, k) => onEffect.current(x, y, k),
     });
     table.current = tb;
+    addFontCss("/fonts/cormorant.css");
     setProfile(loadProfile());
     setDailyDone(!!store(`gl-jig-daily-${todayKey()}`));
     const sv = store<Save>(SAVE);
     const deep = xmas ? false : takeDailyLink();
     const code = new URLSearchParams(window.location.search).get("table");
+    const pk = store<Mode>(PICK);
+    const pick: Mode = pk === "easy" || pk === "medium" || pk === "hard" ? pk : "easy";
+    setDiffPick(sv && sv.snap && sv.mode !== "daily" ? sv.mode : pick);
     if (code) {
+      setPhase("play");
       blankRace();
       void tbl.join(code.toUpperCase());
-    } else if (sv && sv.snap && (!deep || sv.mode === "daily") && (sv.mode !== "daily" || sv.day === todayKey()))
+    } else if (sv && sv.snap && (!deep || sv.mode === "daily") && (sv.mode !== "daily" || sv.day === todayKey())) {
+      // a game in progress waits behind the start card; Play (or the Daily card) carries on with it
       void start(sv.mode, sv.pic, sv);
-    else if (!new URLSearchParams(window.location.search).get("table")) void start(deep ? "daily" : "easy", null);
+      if (deep) setPhase("play");
+    } else {
+      void start(deep ? "daily" : pick, null);
+      if (deep) setPhase("play");
+    }
     let debug = false;
     try {
       debug = localStorage.getItem("gl-debug") === "1";
@@ -607,22 +606,7 @@ export function Jigsaw({ locale, xmas = false }: { locale: Locale; xmas?: boolea
 
   useEffect(() => {
     fit();
-  }, [size, fit, full]);
-  // in full screen the lake's height changes when Hops' line folds or the phone turns: follow it
-  useEffect(() => {
-    const stg = full ? wrap.current?.parentElement?.parentElement : null;
-    if (!stg) return;
-    let raf = 0;
-    const ro = new ResizeObserver(() => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(fit);
-    });
-    ro.observe(stg);
-    return () => {
-      cancelAnimationFrame(raf);
-      ro.disconnect();
-    };
-  }, [full, fit]);
+  }, [size, fit]);
 
   useEffect(() => {
     if (status !== "playing" || race) return;
@@ -735,107 +719,127 @@ export function Jigsaw({ locale, xmas = false }: { locale: Locale; xmas?: boolea
     e.preventDefault();
   };
 
-  const modes = [
-    { id: "easy", label: c.easy },
-    { id: "medium", label: c.medium },
-    { id: "hard", label: c.hard },
-    ...(xmas ? [] : [{ id: "daily", label: c.daily, daily: true, done: dailyDone }]),
-    ...onlineMode(tbl, embedded, "race", o.race),
-  ];
   const aids = mode !== "hard";
   /** Race: the pieces stay out of reach (and out of sight) until the countdown is over. */
   const hideBoard = race && (counting || tbl.phase !== "live" || view?.status === "waiting");
+  const z = COZY[locale];
+  const raceOk = onlineMode(tbl, embedded, "race", o.race).length > 0;
+  const modeLabel = race ? o.race : mode === "daily" ? c.dailyTitle(dailyNumber()) : c[mode];
+  const endSkin = useMemo(() => cozyEnd({ kicker: modeLabel }), [modeLabel]);
+  const piecesOf = (m: Mode) => {
+    const [cols, rows] = gridFor(m, pic);
+    return cols * rows;
+  };
+  /** The picture's name for the plaque: a Christmas painting's caption, a sponsor's title, or the built-in picture's name. */
+  const sponsorPic = "title" in pic ? (pic as SponsorPic) : null;
+  const picName = xmasCaption(pic.id, locale) ?? sponsorPic?.title ?? t.pictureNames[pic.id.replace(/^j-/, "")] ?? "";
+  const title = gameName("jigsaw", locale);
 
-  /** Ghost / Edges / Picture: buttons under the table, or a slim rail of icons in full screen. */
-  const tools = (rail: boolean) => (
-    <div className={rail ? s.rail : `${sh.controls} ${s.controls}`}>
-      {aids && (
-        <button
-          type="button"
-          className={rail ? `${s.railBtn} ${ghost ? s.railOn : ""}` : `${sh.btn} ${ghost ? s.on : ""}`}
-          aria-pressed={ghost}
-          aria-label={rail ? t.ghost : undefined}
-          title={rail ? t.ghost : undefined}
-          onClick={toggleGhost}
-        >
-          <span className={rail ? undefined : s.ico}>👻{rail ? "" : " "}</span>
-          {!rail && t.ghost}
-        </button>
-      )}
-      {aids && (
-        <button
-          type="button"
-          className={rail ? `${s.railBtn} ${edges ? s.railOn : ""}` : `${sh.btn} ${edges ? s.on : ""}`}
-          aria-pressed={edges}
-          aria-label={rail ? t.edges : undefined}
-          title={rail ? t.edges : undefined}
-          onClick={toggleEdges}
-        >
-          {rail ? <EdgeIcon /> : <span className={s.ico}>▢ </span>}
-          {!rail && t.edges}
-        </button>
-      )}
-      {mode !== "daily" && !race && (
-        <button
-          type="button"
-          className={rail ? s.railBtn : `${sh.btn} ${s.pic}`}
-          onClick={() => setPicker(true)}
-          aria-label={t.picture}
-          title={rail ? [t.picture, xmasCaption(pic.id, locale) ?? ("title" in pic ? (pic as SponsorPic).title : null)].filter(Boolean).join(" · ") : t.picture}
-        >
-          🖼{!rail && <span className={s.lbl}> {t.picture}</span>}
-        </button>
-      )}
-    </div>
+  /** Start card → the gallery: carries on with the game in progress when it's the one picked, else cuts a new picture. */
+  const play = (m: Mode | "race") => {
+    unlock();
+    setPhase("play");
+    if (m === "race") {
+      tbl.setProblem(null);
+      blankRace();
+      return;
+    }
+    if (race) tbl.leave();
+    const keep = cur.current.mode === m && status !== "won" && (m !== "daily" || cur.current.day === todayKey());
+    if (!keep) void start(m, null);
+  };
+  const toMenu = () => {
+    if (race) {
+      tbl.leave();
+      void start(diffPick, null);
+    }
+    setPicker(false);
+    setPhase("menu");
+  };
+  // the online card's × goes back to this game's own start card
+  useOnlineClose(toMenu);
+
+  // a link from Together (`?play=…`) skips the start card and opens the Challenge (race) step
+  useEffect(() => {
+    if (phase !== "menu" || !tbl.available || embedded) return;
+    if (peekPlayLink()) play("race");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tbl.available]);
+
+  // Menu lays the start card over the game; ✕ / Escape go back to it (Shoaib, 22 Nov 2026)
+  const peek = useMenuPeek(phase === "play", toMenu);
+
+  const startCard = (pk: PeekProps = {}) => (
+    <CozyStart
+      {...pk}
+      locale={locale}
+      kicker={xmas ? "🎄" : c.dailyTitle(dailyNumber())}
+      title={title}
+      blurb={t.help}
+      hero={
+        <div className={s.hero} aria-hidden="true">
+          <i className={s.heroLight} />
+          <div className={s.heroFrame}>
+            {/* eslint-disable-next-line @next/next/no-img-element -- static export, no image optimizer */}
+            <img src={pic.thumb} alt="" decoding="async" />
+          </div>
+        </div>
+      }
+      diffs={(["easy", "medium", "hard"] as const).map((m) => ({ id: m, label: c[m], sub: `${piecesOf(m)} ${t.pieces.toLowerCase()}` }))}
+      diff={diffPick}
+      onDiff={(id) => {
+        setDiffPick(id as Mode);
+        store(PICK, id);
+        sfx.tap();
+      }}
+      cards={[
+        ...(xmas
+          ? []
+          : [
+              {
+                id: "daily",
+                icon: <Icon d={ICONS.cal} />,
+                title: z.daily,
+                sub: z.dailySub,
+                badge: dailyDone ? z.dailyDone : `#${dailyNumber()}`,
+                onClick: () => play("daily"),
+              },
+            ]),
+        ...(raceOk ? [{ id: "race", icon: <Icon d={ICONS.users} />, title: z.challenge, sub: z.challengeSub, badge: z.online, onClick: () => play("race") }] : []),
+      ]}
+      onPlay={() => play(diffPick)}
+    />
   );
 
   return (
     <GameShell
       locale={locale}
-      scene="mahjong"
-      modes={modes}
+      scene="jigsaw"
+      sceneGame="jigsawGallery"
+      modes={[{ id: mode, label: modeLabel }]}
       mode={mode}
-      onMode={(m) => {
-        if (race && m !== "race") tbl.leave();
-        if (m === "race") {
-          tbl.setProblem(null);
-          blankRace();
-        } else void start(m as Mode, null);
-      }}
-      stats={
-        <>
-          <Stat label={c.time}>
-            <ClockIcon />
-            <b>{fmt(elapsed)}</b>
-          </Stat>
-          <Stat label={t.pieces}>
-            <PieceIcon />
-            <b>
-              {placed}/{total}
-            </b>
-          </Stat>
-          {!race && (
-            <Stat label={t.moves}>
-              <span aria-hidden="true">↔</span>
-              <b>{moves}</b>
-            </Stat>
-          )}
-        </>
-      }
+      onMode={() => {}}
+      hideModes
+      stats={null}
+      edge
+      noCoach
+      noAudio
+      hopInside
+      look={`${cz.look} ${s.look}`}
       mood={mood}
       quip={quip}
       profile={profile}
       onProfile={setProfile}
       stageRef={stage}
-      progress={total ? Math.round((placed / total) * 100) : 0}
       end={end}
+      endSkin={endSkin}
       lesson={lesson}
-      teach={!race ? { onClick: teach, disabled: status === "won" || !ready } : null}
+      teach={!race && phase === "play" ? { onClick: teach, disabled: status === "won" || !ready } : null}
       help={race ? t.race.help : t.help}
       overlay={
         race ? (
           !end && tbl.phase !== "live" ? (
-            <OnlineOverlay table={tbl} locale={locale} game="jigsaw" />
+            <OnlineOverlay table={tbl} locale={locale} game="jigsaw" look={cz.online} />
           ) : !end ? (
             <RaceCountdown table={tbl} locale={locale} game="jigsaw" />
           ) : null
@@ -862,7 +866,10 @@ export function Jigsaw({ locale, xmas = false }: { locale: Locale; xmas?: boolea
                     aria-pressed={p.id === pic.id}
                     aria-label={p.title}
                     title={p.title}
-                    onClick={() => void start(mode === "daily" ? "easy" : mode, p.id)}
+                    onClick={() => {
+                      setPhase("play");
+                      void start(mode === "daily" ? "easy" : mode, p.id);
+                    }}
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element -- static export, no image optimizer */}
                     <img src={p.thumb} alt={p.title} loading="lazy" decoding="async" />
@@ -875,9 +882,10 @@ export function Jigsaw({ locale, xmas = false }: { locale: Locale; xmas?: boolea
                     className={s.thumb}
                     aria-pressed={p.id === pic.id}
                     aria-label={t.pictureN(i + 1)}
-                    onClick={() =>
-                      void start(mode === "daily" ? "easy" : mode, p.id)
-                    }
+                    onClick={() => {
+                      setPhase("play");
+                      void start(mode === "daily" ? "easy" : mode, p.id);
+                    }}
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element -- static export, no image optimizer */}
                     <img src={p.thumb} alt={xmasCaption(p.id, locale) ?? t.pictureNames[p.id.replace(/^j-/, "")] ?? ""} title={xmasCaption(p.id, locale) ?? undefined} loading="lazy" decoding="async" />
@@ -888,44 +896,92 @@ export function Jigsaw({ locale, xmas = false }: { locale: Locale; xmas?: boolea
           </div>
         )
       }
-      below={
-        full && !race ? undefined : <>
-        {race && <RaceStrip table={tbl} locale={locale} />}
-        {!race && !full && xmasCaption(pic.id, locale) && <p className={s.sponsorCredit}>🎨 {xmasCaption(pic.id, locale)}</p>}
-        {!race && !full && "title" in pic && (
-          <p className={s.sponsorCredit}>
-            {(pic as SponsorPic).url ? (
-              <a href={(pic as SponsorPic).url} target="_blank" rel="sponsored noopener">
-                {(pic as SponsorPic).title}
-              </a>
-            ) : (
-              (pic as SponsorPic).title
-            )}
-          </p>
-        )}
-        {!full && tools(false)}
-        {race && <OnlineBar table={tbl} locale={locale} showTurn={false} />}
-        </>
-      }
     >
-      <div ref={wrap} className={`${s.wrap} ${full && !race ? `${s.wrapFull} ${size.w < 560 ? s.wrapRow : ""}` : ""}`}>
-        <canvas
-          ref={canvas}
-          className={s.table}
-          style={
-            race && !ready
-              ? { visibility: "hidden", position: "absolute" }
-              : hideBoard
-                ? { filter: "blur(10px)", pointerEvents: "none" }
-                : undefined
+      <div {...ctl.rootProps} className={cz.root}>
+        <CozyBar
+          locale={locale}
+          title={title}
+          mode={phase === "play" ? (race ? o.race : `${modeLabel} · ${total || piecesOf(mode === "daily" ? "medium" : (mode as Mode))}`) : undefined}
+          onMenu={phase === "play" ? peek.open : undefined}
+          ctl={ctl}
+          stats={
+            phase === "play" ? (
+              <>
+                <CozyStat label={c.time} value={fmt(elapsed)} />
+                <CozyStat label={t.pieces} value={`${placed}/${total}`} />
+                {!race && <CozyStat label={t.moves} value={moves} />}
+              </>
+            ) : undefined
           }
-          aria-hidden={hideBoard || undefined}
-          tabIndex={0}
-          aria-label={`${t.pieces}: ${placed}/${total}`}
-          onKeyDown={onKey}
         />
-        {!ready && <div className={s.loading} />}
-        {full && !race && tools(true)}
+        {peek.on && <CozyPeek>{startCard(peek.props)}</CozyPeek>}
+        {phase === "menu" && (
+          <div className={cz.body}>
+            {startCard()}
+          </div>
+        )}
+        {/* the gallery stays mounted behind the start card: the table (and a game in progress) lives on its canvas */}
+        <>
+            <div ref={wrap} className={`${cz.body} ${s.wrap}`} hidden={phase === "menu"}>
+              <i className={s.light} aria-hidden="true" />
+              <canvas
+                ref={canvas}
+                className={s.table}
+                style={
+                  race && !ready
+                    ? { visibility: "hidden", position: "absolute" }
+                    : hideBoard
+                      ? { filter: "blur(10px)", pointerEvents: "none" }
+                      : undefined
+                }
+                aria-hidden={hideBoard || undefined}
+                tabIndex={0}
+                aria-label={`${gameName("jigsaw", locale)} · ${t.pieces}: ${placed}/${total}`}
+                onKeyDown={onKey}
+              />
+              {!ready && <div className={s.loading} />}
+              {ready && !race && picName && (
+                <div className={s.plaque}>
+                  <b>
+                    {sponsorPic?.url ? (
+                      <a href={sponsorPic.url} target="_blank" rel="sponsored noopener">
+                        {picName}
+                      </a>
+                    ) : (
+                      picName
+                    )}
+                  </b>
+                  <small>
+                    {total} {t.pieces.toLowerCase()}
+                  </small>
+                </div>
+              )}
+            </div>
+            <div className={cz.dock} hidden={phase === "menu"}>
+              {race && <RaceStrip table={tbl} locale={locale} />}
+              <div className={cz.btnRow}>
+                {aids && (
+                  <button type="button" className={cz.btn} data-on={ghost || undefined} aria-pressed={ghost} onClick={toggleGhost} data-act="ghost">
+                    <EyeIcon />
+                    {t.ghost}
+                  </button>
+                )}
+                {aids && (
+                  <button type="button" className={cz.btn} data-on={edges || undefined} aria-pressed={edges} onClick={toggleEdges} data-act="edges">
+                    <EdgeIcon />
+                    {t.edges}
+                  </button>
+                )}
+                {mode !== "daily" && !race && (
+                  <button type="button" className={cz.btn} onClick={() => setPicker(true)} data-act="picture">
+                    <PictureIcon />
+                    {t.picture}
+                  </button>
+                )}
+              </div>
+              {race && <OnlineBar table={tbl} locale={locale} showTurn={false} />}
+            </div>
+        </>
       </div>
       {race && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
       <Particles ref={particles} />
@@ -933,21 +989,22 @@ export function Jigsaw({ locale, xmas = false }: { locale: Locale; xmas?: boolea
   );
 }
 
-/** Rail icon for Edges only: a frame of four edge pieces. */
+/** Button icons: Ghost (an eye), Edges (a frame of four edge pieces), Picture. */
+const EyeIcon = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
+    <circle cx="12" cy="12" r="3" />
+  </svg>
+);
+const PictureIcon = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <rect x="3" y="5" width="18" height="14" rx="2" />
+    <path d="M3 16l5-5 4 4 3-3 6 6" />
+  </svg>
+);
 const EdgeIcon = () => (
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true">
     <rect x="4" y="4" width="16" height="16" rx="2" />
   </svg>
 );
 
-const PieceIcon = () => (
-  <svg
-    width="18"
-    height="18"
-    viewBox="0 0 24 24"
-    fill="currentColor"
-    aria-hidden="true"
-  >
-    <path d="M4 7 H9 C8 4 10 2.5 12 2.5 S16 4 15 7 H20 V12 C17 11 15.5 13 15.5 15 S17 19 20 18 V21 H4 Z" />
-  </svg>
-);

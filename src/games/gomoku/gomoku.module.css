@@ -5,6 +5,13 @@
   --gm-ink: #1d1a16;
   --gm-paper: #f4eddd;
   --gm-red: #c2352b;
+  /* the sound card: washi paper with a vermilion switch */
+  --am-bg: #f4eddd;
+  --am-ink: #1d1a16;
+  --am-muted: #6b6052;
+  --am-line: rgba(29, 26, 22, 0.25);
+  --am-accent: #c2352b;
+  --am-on: #f4eddd;
 }
 
 .root {
@@ -497,6 +504,26 @@
   gap: 12px;
   animation: rise 0.35s cubic-bezier(0.2, 1.2, 0.4, 1) both;
 }
+.cardClose {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(29, 26, 22, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(29, 26, 22, 0.25);
+  color: #1d1a16;
+  cursor: pointer;
+}
+.cardClose:focus-visible {
+  outline: 3px solid #c2352b;
+  outline-offset: 2px;
+}
 .seal,
 .endSeal {
   position: absolute;
@@ -902,6 +929,11 @@
 .olLook :global([data-ol="input"]) {
   background: #fffaf0;
   border: 2px solid #1d1a16;
+  color: #1d1a16;
+}
+.olLook :global([data-ol="pill"]) {
+  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid #c9bda6;
   color: #1d1a16;
 }
 .olLook :global([data-ol="pill"][aria-checked="true"]) {

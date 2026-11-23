@@ -43,7 +43,7 @@ const article: TranslatedArticle = {
       "blocks": [
         {
           "type": "p",
-          "text": "Po słowach na start poszukaj planszy z największą liczbą pomarańczowych pól: tej, na której pasuje już tylko jedno lub dwa słowa. Rozwiąż ją, a litery, które tam potwierdzisz, często pomogą na innych planszach."
+          "text": "Po słowach na start poszukaj planszy z największą liczbą zielonych pól: tej, na której pasuje już tylko jedno lub dwa słowa. Rozwiąż ją, a litery, które tam potwierdzisz, często pomogą na innych planszach."
         },
         {
           "type": "diagram",
@@ -57,7 +57,7 @@ const article: TranslatedArticle = {
               "PUNKT"
             ]
           },
-          "alt": "Czwarta próba PUNKT rozwiązuje tę planszę: wszystkie pięć pól jest pomarańczowych.",
+          "alt": "Czwarta próba PUNKT rozwiązuje tę planszę: wszystkie pięć pól jest zielonych.",
           "caption": "Jedna plansza gotowa w czterech próbach; zostaje pięć prób na trzy plansze."
         }
       ]
@@ -76,7 +76,7 @@ const article: TranslatedArticle = {
       "blocks": [
         {
           "type": "p",
-          "text": "Każdy klawisz ma jedną łatkę na planszę. Litera ciemna na trzech planszach i turkusowa na jednej mówi ci dokładnie, która plansza jej potrzebuje. Przed każdą próbą sprawdź łatki liter, których chcesz użyć."
+          "text": "Każdy klawisz ma jedną łatkę na planszę. Litera ciemna na trzech planszach i żółta na jednej mówi ci dokładnie, która plansza jej potrzebuje. Przed każdą próbą sprawdź łatki liter, których chcesz użyć."
         }
       ]
     },
@@ -110,7 +110,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Którą planszę rozwiązać najpierw?",
-      "Tę, na której pasuje najmniej słów, zwykle tę z największą liczbą pomarańczowych pól."
+      "Tę, na której pasuje najmniej słów, zwykle tę z największą liczbą zielonych pól."
     ],
     [
       "Jak nie skończyć z brakiem prób?",

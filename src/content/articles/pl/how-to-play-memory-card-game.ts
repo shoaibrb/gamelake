@@ -38,8 +38,8 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: { kind: "memory", cells: [["?", "17", "?", "-"], ["0", "?", "?", "-"], ["?", "?", "17", "?"]], ring: ["0,1", "2,2"] },
-          alt: "Plansza memory z 12 miejscami. Dwie karty z sową są odkryte i obwiedzione limonkową ramką jako para, karta z biedronką jest odkryta, dwa miejsca są puste po zabranej parze, a pozostałe karty leżą obrazkiem do dołu.",
-          caption: "Dwie sowy: para. Zabierz je i odkryj kolejne dwie karty. Bliźniaczka biedronki wciąż się ukrywa.",
+          alt: "Plansza memory z 12 miejscami. Dwie karty z palmą są odkryte i obwiedzione złotą ramką jako para, karta z latarnią jest odkryta, dwa miejsca są puste po zabranej parze, a pozostałe karty leżą obrazkiem do dołu.",
+          caption: "Dwie palmy: para. Zabierz je i odkryj kolejne dwie karty. Bliźniaczka latarni wciąż się ukrywa.",
         },
       ],
     },

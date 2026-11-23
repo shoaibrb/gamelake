@@ -15,14 +15,19 @@ import { dailyNumber, todayKey } from "../minesweeper/engine";
 import ms from "../minesweeper/minesweeper.module.css";
 import { PeekBar, SeeBoardButton, useEndPeek } from "../shared/EndPeek";
 import { GameShell, type EndCard, type EndParts } from "../shared/GameShell";
-import { CozyBar, CozyStart, CozyStat, cz, COZY, Icon, ICONS, useBoxSize, useCozy } from "../shared/cozy/Cozy";
+import { CozyBar, CozyStart, CozyStat, cz, COZY, Icon, ICONS, useBoxSize, useCozy, useMenuPeek, CozyPeek, type PeekProps } from "../shared/cozy/Cozy";
 import { peekPlayLink } from "../shared/playLink";
 import { addFontCss } from "../shared/fontLink";
 import { chrome } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
-import { loadProfile, recordGame, type Profile } from "../shared/profile";
-import { haptic, sfx, unlock } from "../shared/sfx";
+import { equip, equippedOf, levelFromXp, loadProfile, recordGame, type Profile } from "../shared/profile";
+import { haptic, setMusicTrack, sfx, unlock } from "../shared/sfx";
+import { SORT_IDS, PALETTES, isLook, musicFor, pourSound, type SortLook } from "./looks";
+import { SORT_LOOKS, owns } from "@/lib/rewards";
+import { rewardsStrings } from "@/lib/rewardsStrings";
+import { retentionStrings } from "@/lib/retentionStrings";
+import { RewardSwatch } from "@/components/Flair";
 import {
   CAP,
   explain,
@@ -48,7 +53,7 @@ import s from "./watersort.module.css";
 const FONTS = "/fonts/cormorant.css";
 import { takeDailyLink } from "../shared/dailies";
 import { useEmbed } from "../shared/EmbedContext";
-import { EmoteBubble, OnlineBar, OnlineOverlay, RaceCountdown, RaceStrip, useRaceClock } from "../shared/Online";
+import { EmoteBubble, OnlineBar, OnlineOverlay, RaceCountdown, RaceStrip, useRaceClock, useOnlineClose } from "../shared/Online";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
@@ -98,6 +103,7 @@ const TITLE: Record<Locale, string> = {
   nl: "Water Sort",
   sv: "Water Sort",
   ja: "ウォーターソートパズル",
+  ko: "워터 소트",
 };
 const solvedKey = (m: Mode) => `gl-watersort-solved-${m}`;
 const bestKey = (m: Mode, level: number) =>
@@ -217,6 +223,18 @@ const COLOURS: { fill: string; light: string; deep: string; ink: string; sym: Re
   },
 ];
 
+/** A colour in the look being worn: its shades from the look's palette, its symbol always the same. */
+function shadeOf(look: SortLook, c: number) {
+  const base = COLOURS[c];
+  return look === "atelier" ? base : { ...PALETTES[look][c], sym: base.sym };
+}
+const SCENE: Record<SortLook, string> = { atelier: "watersort", matcha: "watersortMatcha", moonlit: "watersortMoon" };
+/** "Look" over the start card's look picker. */
+const LOOK_LABEL: Record<Locale, string> = {
+  en: "Look", es: "Estilo", pt: "Visual", tr: "Görünüm", fr: "Ambiance", de: "Look", pl: "Wygląd", it: "Stile",
+  nl: "Look", sv: "Utseende", ja: "見た目", ko: "테마",
+};
+
 type Save = {
   mode: Mode;
   level: number;
@@ -302,6 +320,8 @@ export function WaterSort({ locale }: { locale: Locale }) {
   const [mood, setMood] = useState<Mood>("idle");
   const [quip, setQuip] = useState(t.hop.start[0]);
   const [profile, setProfile] = useState<Profile | null>(null);
+  // the look worn (Me → Rewards, or picked on the start card): its colours, vessel, backdrop, music and pour sound
+  const look: SortLook = profile ? (isLook(equippedOf(profile).sort) ? (equippedOf(profile).sort as SortLook) : "atelier") : "atelier";
   const [end, setEnd] = useState<EndCard | null>(null);
   const [dailyDone, setDailyDone] = useState(false);
   const [shakeJar, setShakeJar] = useState<number | null>(null);
@@ -418,6 +438,9 @@ export function WaterSort({ locale }: { locale: Locale }) {
     setSel(null);
     setPhase("menu");
   };
+  // the online card's × goes back to this game's own start card
+  useOnlineClose(toMenu);
+
 
   // ---- race: the table hands out the level and replays every pour ---------------------------------
   const onReply = useRef<(d: unknown) => void>(() => {});
@@ -519,6 +542,13 @@ export function WaterSort({ locale }: { locale: Locale }) {
     wasCounting.current = counting;
   }, [counting, race, view?.status, say, o.go]);
   const raceSend = (d: unknown) => table.send({ t: "race", d });
+
+  // each look plays its own music while the game is open
+  useEffect(() => {
+    if (look === "matcha") addFontCss("/fonts/letterpress.css");
+    setMusicTrack(musicFor(look));
+    return () => setMusicTrack(null);
+  }, [look]);
 
   useEffect(() => {
     addFontCss(FONTS);
@@ -699,7 +729,7 @@ export function WaterSort({ locale }: { locale: Locale }) {
         p.x,
         p.y + 20,
         50,
-        COLOURS[topColor(next[b])].fill,
+        shadeOf(look, topColor(next[b])).fill,
       );
       if (Math.random() < 0.3) say("happy", pick(t.hop.pour));
     }
@@ -744,7 +774,7 @@ export function WaterSort({ locale }: { locale: Locale }) {
     const sb = jars.current[b]?.getBoundingClientRect();
     if (!bd || !sa || !sb || reduced()) {
       commit();
-      sfx.pop(n * 2);
+      pourSound(look, n);
       settle(next, a, b, mv);
       return;
     }
@@ -767,7 +797,7 @@ export function WaterSort({ locale }: { locale: Locale }) {
     haptic(6);
     later(() => {
       setAnim((x) => (x ? { ...x, phase: "pour" } : x));
-      for (let k = 0; k < n; k++) later(() => sfx.pop(k * 2 + 2), k * 90);
+      for (let k = 0; k < n; k++) later(() => pourSound(look, k), k * 90);
     }, 230);
     later(() => {
       commit();
@@ -961,10 +991,61 @@ export function WaterSort({ locale }: { locale: Locale }) {
   const endSkin = useMemo(() => atelierEnd(kicker), [kicker]);
   const hideJars = race && (counting || table.phase !== "live");
 
+  // Menu lays the start card over the game; ✕ / Escape go back to it (Shoaib, 22 Nov 2026)
+  const peek = useMenuPeek(phase === "play", toMenu);
+
+  const startCard = (pk: PeekProps = {}) => (
+    <CozyStart
+      {...pk}
+      locale={locale}
+      kicker={t.level(store<number>(levelKey(diffPick)) ?? 1)}
+      title={TITLE[locale]}
+      blurb={t.help}
+      hero={<HeroShelf look={look} />}
+      extra={
+        <LookPicker
+          locale={locale}
+          profile={profile}
+          look={look}
+          onPick={(id) => {
+            setProfile(equip("sort", id));
+            sfx.tap();
+          }}
+        />
+      }
+      diffs={[
+        { id: "easy", label: c.easy },
+        { id: "medium", label: c.medium },
+        { id: "hard", label: c.hard },
+      ]}
+      diff={diffPick}
+      onDiff={(id) => {
+        setDiffPick(id as Mode);
+        store(PICK, id);
+        sfx.tap();
+      }}
+      cards={[
+        {
+          id: "daily",
+          icon: <Icon d={ICONS.cal} />,
+          title: COZY[locale].daily,
+          sub: COZY[locale].dailySub,
+          badge: dailyDone ? COZY[locale].dailyDone : `#${dailyNumber()}`,
+          onClick: () => play("daily"),
+        },
+        ...(raceOk
+          ? [{ id: "race", icon: <Icon d={ICONS.users} />, title: COZY[locale].challenge, sub: COZY[locale].challengeSub, badge: COZY[locale].online, onClick: () => play("race") }]
+          : []),
+      ]}
+      onPlay={() => play(diffPick)}
+    />
+  );
+
   return (
     <GameShell
       locale={locale}
       scene="watersort"
+      sceneGame={SCENE[look]}
       endSkin={endSkin}
       modes={[{ id: mode, label: kicker }]}
       mode={mode}
@@ -975,7 +1056,7 @@ export function WaterSort({ locale }: { locale: Locale }) {
       noCoach
       noAudio
       hopInside
-      look={`${cz.look} ${s.look}`}
+      look={`${cz.look} ${s.look} ${look !== "atelier" ? s[look] : ""}`}
       mood={mood}
       quip={quip}
       profile={profile}
@@ -987,7 +1068,7 @@ export function WaterSort({ locale }: { locale: Locale }) {
       teach={!race && phase === "play" ? { onClick: teach, disabled: busy || won } : null}
       overlay={
         phase !== "play" ? null : race && !end && table.phase !== "live" ? (
-          <OnlineOverlay table={table} locale={locale} game="watersort" />
+          <OnlineOverlay table={table} locale={locale} game="watersort" look={cz.online} />
         ) : race && counting ? (
           <RaceCountdown table={table} locale={locale} game="watersort" />
         ) : race && view?.status !== "playing" ? null : stuckText && !won && peekStuck ? (
@@ -1028,8 +1109,9 @@ export function WaterSort({ locale }: { locale: Locale }) {
           locale={locale}
           title={TITLE[locale]}
           mode={phase === "play" ? (race ? o.race : kicker) : undefined}
-          onMenu={phase === "play" ? toMenu : undefined}
+          onMenu={phase === "play" ? peek.open : undefined}
           ctl={ctl}
+          track={rewardsStrings[locale].names[look]}
           stats={
             phase === "play" ? (
               <>
@@ -1040,40 +1122,10 @@ export function WaterSort({ locale }: { locale: Locale }) {
             ) : undefined
           }
         />
+        {peek.on && <CozyPeek>{startCard(peek.props)}</CozyPeek>}
         {phase === "menu" ? (
           <div className={cz.body}>
-            <CozyStart
-              locale={locale}
-              kicker={t.level(store<number>(levelKey(diffPick)) ?? 1)}
-              title={TITLE[locale]}
-              blurb={t.help}
-              hero={<HeroShelf />}
-              diffs={[
-                { id: "easy", label: c.easy },
-                { id: "medium", label: c.medium },
-                { id: "hard", label: c.hard },
-              ]}
-              diff={diffPick}
-              onDiff={(id) => {
-                setDiffPick(id as Mode);
-                store(PICK, id);
-                sfx.tap();
-              }}
-              cards={[
-                {
-                  id: "daily",
-                  icon: <Icon d={ICONS.cal} />,
-                  title: COZY[locale].daily,
-                  sub: COZY[locale].dailySub,
-                  badge: dailyDone ? COZY[locale].dailyDone : `#${dailyNumber()}`,
-                  onClick: () => play("daily"),
-                },
-                ...(raceOk
-                  ? [{ id: "race", icon: <Icon d={ICONS.users} />, title: COZY[locale].challenge, sub: COZY[locale].challengeSub, badge: COZY[locale].online, onClick: () => play("race") }]
-                  : []),
-              ]}
-              onPlay={() => play(diffPick)}
-            />
+            {startCard()}
           </div>
         ) : (
           <>
@@ -1152,6 +1204,7 @@ export function WaterSort({ locale }: { locale: Locale }) {
                             <Layer
                               key={k}
                               colour={col}
+                              look={look}
                               k={k}
                               className={
                                 draining && k >= tb.length - draining
@@ -1165,6 +1218,7 @@ export function WaterSort({ locale }: { locale: Locale }) {
                               <Layer
                                 key={`f${j}`}
                                 colour={anim!.colour}
+                                look={look}
                                 k={tb.length + j}
                                 className={s.fill}
                                 delay={j * 90}
@@ -1190,7 +1244,7 @@ export function WaterSort({ locale }: { locale: Locale }) {
                   left: anim.stream.x,
                   top: anim.stream.y,
                   height: anim.stream.h,
-                  background: COLOURS[anim.colour].fill,
+                  background: shadeOf(look, anim.colour).fill,
                 }}
               />
             )}
@@ -1263,16 +1317,18 @@ export function WaterSort({ locale }: { locale: Locale }) {
 
 function Layer({
   colour,
+  look,
   k,
   className,
   delay,
 }: {
   colour: number;
+  look: SortLook;
   k: number;
   className?: string;
   delay?: number;
 }) {
-  const col = COLOURS[colour];
+  const col = shadeOf(look, colour);
   return (
     <i
       className={`${s.layer} ${className ?? ""}`}
@@ -1345,12 +1401,12 @@ function atelierEnd(kicker: string) {
 }
 
 /** The start card's picture: three finished flacons on a glass shelf, the middle one with its gold stopper lit. */
-function HeroShelf() {
+function HeroShelf({ look }: { look: SortLook }) {
   const flacon = (c: number, done = false) => (
     <div className={`${s.jar} ${done ? s.done : ""}`} style={{ position: "relative" }}>
       <span className={s.glass} aria-hidden="true">
         {[0, 1, 2, 3].map((k) => (
-          <Layer key={k} colour={c} k={k} />
+          <Layer key={k} colour={c} look={look} k={k} />
         ))}
       </span>
       <span className={s.cap} aria-hidden="true">
@@ -1365,6 +1421,43 @@ function HeroShelf() {
       {flacon(0)}
       {flacon(1, true)}
       {flacon(4)}
+    </div>
+  );
+}
+
+/** The start card's look picker (the approved Themes board): the three looks, the locked ones with how to earn them. */
+function LookPicker({ locale, profile, look, onPick }: { locale: Locale; profile: Profile | null; look: SortLook; onPick: (id: SortLook) => void }) {
+  const rs = rewardsStrings[locale];
+  const badges = retentionStrings[locale].ach.items;
+  const earned = profile ? { level: levelFromXp(profile.xp).level, ach: profile.ach, ev: profile.ev } : { level: 1, ach: {} };
+  return (
+    <div className={s.looks}>
+      <span className={cz.label}>{LOOK_LABEL[locale]}</span>
+      <div className={s.lookRow} role="radiogroup" aria-label={LOOK_LABEL[locale]}>
+        {SORT_IDS.map((id) => {
+          const r = SORT_LOOKS.find((x) => x.id === id)!;
+          const have = owns(r, earned);
+          const u = r.unlock;
+          const how = "level" in u ? rs.level(u.level) : "ach" in u ? (badges[u.ach]?.[0] ?? u.ach) : "";
+          return (
+            <button
+              key={id}
+              type="button"
+              role="radio"
+              aria-checked={look === id}
+              aria-disabled={!have || undefined}
+              className={s.lookTile}
+              data-on={look === id || undefined}
+              data-locked={!have || undefined}
+              onClick={() => have && onPick(id)}
+            >
+              <RewardSwatch r={r} name="" avatar="letter" size={0.9} />
+              <b>{rs.names[id]}</b>
+              <small>{have ? (look === id ? rs.equipped : rs.use) : how}</small>
+            </button>
+          );
+        })}
+      </div>
     </div>
   );
 }

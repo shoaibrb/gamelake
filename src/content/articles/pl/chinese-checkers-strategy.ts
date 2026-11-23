@@ -28,7 +28,7 @@ const article: TranslatedArticle = {
             marbles: ["-2,5:0", "-2,4:0", "-2,2:0", "-2,0:0", "-2,-2:0", "-4,5:0", "-3,5:0", "-1,5:0", "-4,6:0", "-3,6:0"],
             path: ["-2,5", "-2,3", "-2,1", "-2,-1", "-2,-3"],
           },
-          alt: "Plansza w kształcie gwiazdy. Różowe kulki stoją co jedno pole w prostej linii na środku. Różowa kulka na dole przeskakuje przez każdą z nich po kolei, cztery skoki, pokazane przerywaną linią kończącą się limonkowym kółkiem blisko góry.",
+          alt: "Plansza w kształcie gwiazdy. Czerwone kulki stoją co jedno pole w prostej linii na środku. Czerwona kulka na dole przeskakuje przez każdą z nich po kolei, cztery skoki, pokazane przerywaną linią kończącą się limonkowym kółkiem blisko góry.",
           caption: "Cztery szczeble, cztery skoki: jedna kulka pokonuje większość planszy w jednym ruchu.",
         },
       ],

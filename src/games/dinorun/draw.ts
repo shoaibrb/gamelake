@@ -1,5 +1,5 @@
 /**
- * Dino Run drawing: the lake shore, a cute, colourful look. Plain canvas 2D, no images, nothing allocated per frame
+ * Dino Run drawing ("Volcano Sunset"): a trail under a smoking volcano at sunset, plum hills, fern silhouettes, a cute green dino. Plain canvas 2D, no images, nothing allocated per frame
  * beyond a few gradients, so it holds 60 fps on a phone.
  */
 import {
@@ -13,7 +13,6 @@ import {
   type Obstacle,
   type State,
 } from "./engine";
-import { drawHopsPeek } from "../shared/hopsDraw";
 import type { Tip } from "./teach";
 
 
@@ -56,8 +55,8 @@ export type Frame = {
   crashed: boolean;
 };
 
-const INK = "#0a1f2b";
-const LIME = "#C8F53B";
+const INK = "#1e0f1e";
+const LIME = "#FFB347";
 const ORANGE = "#FF8A57";
 
 /* ---------------- colour helpers ---------------- */
@@ -164,17 +163,16 @@ export const textBit = (
 });
 
 /* ================================================================================================
- * The lake look
+ * The volcano look
  * ============================================================================================== */
 
-const DAY = { top: "#7fd6e6", bottom: "#dcf6ea" };
-const DUSK = { top: "#f39a7b", bottom: "#ffd9a6" };
-const NIGHT = { top: "#0b1d3c", bottom: "#24466f" };
-const NAVY = "#14284a";
+const DAY = { top: "#4a2450", mid: "#c4506e", low: "#ff8a5c", bottom: "#ffcf7a" };
+const NIGHT = { top: "#120a1c", mid: "#2a1638", low: "#3a1d40", bottom: "#4a2450" };
+const NAVY = "#120a1c";
 
 const STARS = Array.from({ length: 34 }, (_, i) => ({
   x: hash(i * 3 + 1) * VIEW_W,
-  y: 12 + hash(i * 3 + 2) * 170,
+  y: 12 + hash(i * 3 + 2) * 150,
   r: 0.8 + hash(i * 3 + 3) * 1.4,
 }));
 
@@ -191,22 +189,16 @@ function rr(
 }
 
 function drawSkyLake(ctx: CanvasRenderingContext2D, f: Frame, night: number) {
-  const top =
-    night < 0.5
-      ? mix(DAY.top, DUSK.top, night * 2)
-      : mix(DUSK.top, NIGHT.top, night * 2 - 1);
-  const bottom =
-    night < 0.5
-      ? mix(DAY.bottom, DUSK.bottom, night * 2)
-      : mix(DUSK.bottom, NIGHT.bottom, night * 2 - 1);
-  const g = ctx.createLinearGradient(0, 0, 0, 230);
-  g.addColorStop(0, top);
-  g.addColorStop(1, bottom);
+  const g = ctx.createLinearGradient(0, 0, 0, 250);
+  g.addColorStop(0, mix(DAY.top, NIGHT.top, night));
+  g.addColorStop(0.4, mix(DAY.mid, NIGHT.mid, night));
+  g.addColorStop(0.72, mix(DAY.low, NIGHT.low, night));
+  g.addColorStop(1, mix(DAY.bottom, NIGHT.bottom, night));
   ctx.fillStyle = g;
-  ctx.fillRect(-20, -20, VIEW_W + 40, 260);
-  // stars and the moon come out at night
+  ctx.fillRect(-20, -20, VIEW_W + 40, 280);
+  // stars come out at night
   if (night > 0.05) {
-    ctx.fillStyle = "#FFF8E1";
+    ctx.fillStyle = "#FFF3DC";
     for (let i = 0; i < STARS.length; i++) {
       const s = STARS[i];
       const tw = f.reduced ? 1 : 0.6 + 0.4 * Math.sin(f.now / 500 + i * 1.7);
@@ -214,42 +206,40 @@ function drawSkyLake(ctx: CanvasRenderingContext2D, f: Frame, night: number) {
       const x = (((s.x - f.st.run * 0.02) % VIEW_W) + VIEW_W) % VIEW_W;
       ctx.fillRect(x, s.y, s.r, s.r);
     }
-    ctx.globalAlpha = night;
-    ctx.fillStyle = "#FFF3C4";
-    ctx.beginPath();
-    ctx.arc(452, 64, 22, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = "rgba(10,31,43,0.12)";
-    ctx.beginPath();
-    ctx.arc(445, 58, 5, 0, Math.PI * 2);
-    ctx.arc(460, 72, 3.5, 0, Math.PI * 2);
-    ctx.fill();
     ctx.globalAlpha = 1;
   }
-  if (night < 0.95) {
-    // the lime sun, sinking as dusk comes
-    ctx.globalAlpha = 1 - night;
-    ctx.fillStyle = LIME;
+  // the big low sun, sinking as night comes (a pale moon rises in its place)
+  const sy = 150 + night * 110;
+  const glow = ctx.createRadialGradient(400, sy, 10, 400, sy, 110);
+  glow.addColorStop(0, `rgba(255,236,190,${0.55 * (1 - night)})`);
+  glow.addColorStop(1, "rgba(255,236,190,0)");
+  ctx.fillStyle = glow;
+  ctx.fillRect(280, sy - 110, 240, 220);
+  ctx.globalAlpha = 1 - night;
+  ctx.fillStyle = "#FFF4D0";
+  ctx.beginPath();
+  ctx.arc(400, sy, 34, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.globalAlpha = night;
+  ctx.fillStyle = "#FFEFD8";
+  ctx.beginPath();
+  ctx.arc(470, 58, 18, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.globalAlpha = 1;
+  // thin smoky clouds drifting by
+  ctx.fillStyle = mix("#8a3a5a", "#2a1638", night);
+  ctx.globalAlpha = 0.55;
+  const off = f.st.run * 0.05;
+  for (let i = -1; i < 4; i++) {
+    const k = Math.floor(off / 240) + i;
+    const x = k * 240 - off + hash(k) * 90;
+    const y = 50 + hash(k + 99) * 60;
     ctx.beginPath();
-    ctx.arc(452, 64 + night * 120, 26, 0, Math.PI * 2);
+    ctx.ellipse(x, y, 46, 5, 0, 0, Math.PI * 2);
+    ctx.ellipse(x + 30, y - 5, 28, 4, 0, 0, Math.PI * 2);
     ctx.fill();
-    ctx.globalAlpha = 1;
-    // clouds
-    ctx.fillStyle = mix("#FFF8EA", "#ffd2b0", night * 1.6);
-    ctx.globalAlpha = 0.9 * (1 - night);
-    const off = f.st.run * 0.06;
-    for (let i = -1; i < 4; i++) {
-      const k = Math.floor(off / 220) + i;
-      const x = k * 220 - off + hash(k) * 80;
-      const y = 40 + hash(k + 99) * 70;
-      ctx.beginPath();
-      ctx.ellipse(x, y, 30, 11, 0, 0, Math.PI * 2);
-      ctx.ellipse(x + 18, y - 7, 18, 11, 0, 0, Math.PI * 2);
-      ctx.ellipse(x - 14, y - 4, 14, 9, 0, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    ctx.globalAlpha = 1;
   }
+  ctx.globalAlpha = 1;
 }
 
 function hills(
@@ -275,35 +265,67 @@ function hills(
   ctx.fill();
 }
 
-function lilyPad(
-  ctx: CanvasRenderingContext2D,
-  x: number,
-  y: number,
-  r: number,
-  color: string,
-  flower: boolean,
-) {
-  ctx.fillStyle = color;
-  ctx.beginPath();
-  ctx.ellipse(x, y, r, r * 0.38, 0, 0.25, Math.PI * 2 - 0.05);
-  ctx.lineTo(x, y);
-  ctx.closePath();
-  ctx.fill();
-  if (flower) {
-    ctx.fillStyle = "#FF9EC4";
+/** A smoking volcano far away; one every ~1500 units of run, drifting very slowly. */
+function volcano(ctx: CanvasRenderingContext2D, f: Frame, night: number) {
+  const off = f.st.run * 0.04;
+  const period = 900;
+  for (let k = Math.floor(off / period) - 1; k <= Math.floor(off / period) + 1; k++) {
+    const cx = k * period - off + 160 + hash(k + 3) * 200;
+    if (cx < -260 || cx > VIEW_W + 260) continue;
+    const base = 246;
+    const top = 104 + hash(k + 9) * 18;
+    ctx.fillStyle = mix("#8a3a5a", "#2a1430", night * 0.7);
     ctx.beginPath();
-    ctx.ellipse(x - 2, y - 3, 4, 3, -0.4, 0, Math.PI * 2);
-    ctx.ellipse(x + 3, y - 3, 4, 3, 0.4, 0, Math.PI * 2);
+    ctx.moveTo(cx - 200, base);
+    ctx.quadraticCurveTo(cx - 70, top + 40, cx - 26, top);
+    ctx.lineTo(cx + 26, top + 2);
+    ctx.quadraticCurveTo(cx + 70, top + 40, cx + 200, base);
+    ctx.closePath();
     ctx.fill();
-    ctx.fillStyle = "#FFE36B";
+    // lava at the crater and a streak down its side
+    ctx.fillStyle = "#FF7A3A";
     ctx.beginPath();
-    ctx.arc(x + 0.5, y - 4, 1.6, 0, Math.PI * 2);
+    ctx.ellipse(cx, top + 1, 26, 4, 0, 0, Math.PI * 2);
     ctx.fill();
+    ctx.strokeStyle = "rgba(255,122,58,0.75)";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(cx + 6, top + 3);
+    ctx.quadraticCurveTo(cx + 18, top + 40, cx + 10, top + 72);
+    ctx.stroke();
+    const glow = ctx.createRadialGradient(cx, top, 4, cx, top, 60);
+    glow.addColorStop(0, `rgba(255,140,70,${0.45 + night * 0.3})`);
+    glow.addColorStop(1, "rgba(255,140,70,0)");
+    ctx.fillStyle = glow;
+    ctx.fillRect(cx - 60, top - 60, 120, 120);
+    // smoke rising
+    for (let i = 0; i < 4; i++) {
+      const u = f.reduced ? i / 4 : ((f.now / 4200 + i / 4) % 1);
+      ctx.globalAlpha = 0.5 * (1 - u);
+      ctx.fillStyle = mix("#5e2848", "#241430", night);
+      ctx.beginPath();
+      ctx.arc(cx + 8 + u * 26, top - 12 - u * 90, 12 + u * 22, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
   }
 }
 
-/** Hops on a lily pad with a little flag, cheering (slowly, he's a turtle) as you pass each 100 m. */
-function hopCheer(
+/** A fern silhouette: five fronds from (x, y). */
+function fern(ctx: CanvasRenderingContext2D, x: number, y: number, s: number, color: string) {
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 4 * s;
+  ctx.lineCap = "round";
+  for (const dx of [-26, -12, 0, 12, 26]) {
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.quadraticCurveTo(x + dx * 0.6 * s, y - 34 * s, x + dx * s, y - (48 - Math.abs(dx) * 0.3) * s);
+    ctx.stroke();
+  }
+}
+
+/** A stone marker with a burning torch and the distance, every 100 m (where Hops used to sit). */
+function marker(
   ctx: CanvasRenderingContext2D,
   x: number,
   y: number,
@@ -312,139 +334,99 @@ function hopCheer(
   near: boolean,
   reduced: boolean,
 ) {
-  lilyPad(ctx, x, y + 6, 22, "#57B947", false);
-  const hopUp = near && !reduced ? Math.abs(Math.sin(now / 260)) * 2 : 0;
-  const by = y - hopUp;
-  // flag
+  // post
+  ctx.fillStyle = "#4a3048";
   ctx.strokeStyle = INK;
   ctx.lineWidth = 1.6;
-  ctx.beginPath();
-  ctx.moveTo(x + 12, by - 4);
-  ctx.lineTo(x + 16, by - 34);
+  rr(ctx, x - 7, y - 34, 14, 36, 3);
+  ctx.fill();
   ctx.stroke();
-  ctx.fillStyle = "#FFF8EA";
-  rr(ctx, x + 16, by - 36, 30, 14, 3);
+  // torch flame
+  const fl = reduced ? 1 : 0.85 + 0.15 * Math.sin(now / 70 + m);
+  const glow = ctx.createRadialGradient(x, y - 44, 1, x, y - 44, near ? 26 : 18);
+  glow.addColorStop(0, "rgba(255,190,90,0.6)");
+  glow.addColorStop(1, "rgba(255,190,90,0)");
+  ctx.fillStyle = glow;
+  ctx.fillRect(x - 28, y - 72, 56, 56);
+  ctx.fillStyle = "#FF7A3A";
+  ctx.beginPath();
+  ctx.moveTo(x - 6, y - 36);
+  ctx.quadraticCurveTo(x - 7, y - 46 * fl, x, y - 56 * fl);
+  ctx.quadraticCurveTo(x + 7, y - 46 * fl, x + 6, y - 36);
+  ctx.closePath();
+  ctx.fill();
+  ctx.fillStyle = "#FFD36E";
+  ctx.beginPath();
+  ctx.ellipse(x, y - 41, 3, 6 * fl, 0, 0, Math.PI * 2);
+  ctx.fill();
+  // sign
+  ctx.fillStyle = near ? "#FFB347" : "#FFF3E6";
+  rr(ctx, x - 17, y - 26, 34, 13, 3);
   ctx.fill();
   ctx.stroke();
   ctx.fillStyle = INK;
   ctx.font = "800 10px system-ui, sans-serif";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ctx.fillText(`${m}`, x + 31, by - 28.5);
-  // Hops, peeking out of his shell; he grins when you pass
-  drawHopsPeek(ctx, x - 1, by - 8, 0.5, null, { outline: true, happy: near });
+  ctx.fillText(`${m}`, x, y - 19);
 }
 
 function drawShoreLake(ctx: CanvasRenderingContext2D, f: Frame, night: number) {
   const run = f.st.run;
-  const dark = (c: string, k = 0.62) => mix(c, NAVY, night * k);
-  hills(ctx, run * 0.1, 190, 214, 26, dark("#8fd9c4"), 1);
-  hills(ctx, run * 0.2, 140, 218, 18, dark("#4fb89c"), 5);
-  // the lake
-  const water = ctx.createLinearGradient(0, 210, 0, 262);
-  water.addColorStop(0, dark("#3cc6c0"));
-  water.addColorStop(1, dark("#1f9fa6"));
-  ctx.fillStyle = water;
-  ctx.fillRect(-20, 212, VIEW_W + 40, 52);
-  // ripples
-  ctx.fillStyle = `rgba(255,255,255,${0.35 - night * 0.2})`;
-  const rip = run * 0.38;
-  for (let k = Math.floor(rip / 70) - 1; k < Math.floor(rip / 70) + 10; k++) {
-    const x = k * 70 - rip + hash(k + 5) * 30;
-    const y = 220 + hash(k + 50) * 34;
-    ctx.fillRect(x, y, 14 + hash(k) * 12, 1.6);
+  const dark = (c: string, k = 0.6) => mix(c, NAVY, night * k);
+  volcano(ctx, f, night);
+  hills(ctx, run * 0.1, 190, 236, 24, dark("#8a3a5a"), 1);
+  hills(ctx, run * 0.2, 140, 252, 18, dark("#5e2848"), 5);
+  hills(ctx, run * 0.32, 110, 266, 12, dark("#3a1834"), 9);
+  // ferns along the near hills
+  const fp = run * 0.45;
+  for (let k = Math.floor(fp / 90) - 1; k < Math.floor(fp / 90) + 9; k++) {
+    if (hash(k * 5 + 3) < 0.4) continue;
+    fern(ctx, k * 90 - fp + hash(k + 13) * 40, 276, 0.7 + hash(k + 23) * 0.4, dark("#2a1230", 0.4));
   }
-  // lily pads
-  const lp = run * 0.45;
-  for (let k = Math.floor(lp / 120) - 1; k < Math.floor(lp / 120) + 7; k++) {
-    if (hash(k * 3 + 11) < 0.35) continue;
-    const x = k * 120 - lp + hash(k + 21) * 60;
-    const y = 228 + hash(k + 31) * 26;
-    lilyPad(
-      ctx,
-      x,
-      y,
-      11 + hash(k + 41) * 7,
-      dark("#57B947", 0.55),
-      hash(k + 61) < 0.3,
-    );
-  }
-  // Hops cheers from his lily pad at every 100 m, right as you pass it
+  // a torch marker every 100 m, just ahead of the dino at the moment you pass the mark
   const m = run / UNITS_PER_M;
   for (
     let mm = Math.max(100, Math.floor(m / 100) * 100 - 100);
     mm <= m + 300;
     mm += 100
   ) {
-    // just ahead of the dino (not on top of it) at the moment you pass the mark
     const x = DINO_X + 150 + (mm * UNITS_PER_M - run) * 0.45;
     if (x < -50 || x > VIEW_W + 50) continue;
-    hopCheer(
-      ctx,
-      x,
-      238,
-      mm,
-      f.now,
-      Math.abs(x - DINO_X - 150) < 90,
-      f.reduced,
-    );
+    marker(ctx, x, 270, mm, f.now, Math.abs(x - DINO_X - 150) < 90, f.reduced);
   }
-  // the grassy bank
-  ctx.fillStyle = dark("#6FC653", 0.55);
-  ctx.beginPath();
-  ctx.moveTo(-10, 278);
-  const bank = run;
-  for (let k = Math.floor(bank / 24) - 1; k < Math.floor(bank / 24) + 26; k++) {
-    const x = k * 24 - bank;
-    ctx.quadraticCurveTo(x + 12, 256 - hash(k) * 6, x + 24, 264);
-  }
-  ctx.lineTo(VIEW_W + 10, 278);
-  ctx.closePath();
-  ctx.fill();
-  // the sandy path
-  ctx.fillStyle = dark("#F4DDA6", 0.5);
+  // the trail: dark volcanic ground with a lit top edge, ash streaks and embers
+  ctx.fillStyle = dark("#2a1428", 0.3);
   ctx.fillRect(-20, 272, VIEW_W + 40, VIEW_H - 272 + 20);
-  ctx.fillStyle = dark("#E3C27F", 0.5);
+  ctx.fillStyle = dark("#6a3450", 0.4);
   ctx.fillRect(-20, 272, VIEW_W + 40, 4);
-  // pebbles
   for (let k = Math.floor(run / 46) - 1; k < Math.floor(run / 46) + 14; k++) {
     const x = k * 46 - run + hash(k + 7) * 30;
-    const y = 300 + hash(k + 17) * 40;
-    ctx.fillStyle = dark(hash(k + 27) < 0.5 ? "#D9BC80" : "#CDAE73", 0.5);
-    ctx.beginPath();
-    ctx.ellipse(
-      x,
-      y,
-      3 + hash(k) * 3,
-      2 + hash(k + 3) * 1.5,
-      0,
-      0,
-      Math.PI * 2,
-    );
-    ctx.fill();
+    const y = 300 + hash(k + 17) * 42;
+    if (hash(k + 27) < 0.25) {
+      // an ember
+      ctx.fillStyle = `rgba(255,${120 + Math.round(hash(k) * 60)},60,${0.55 + night * 0.4})`;
+      ctx.beginPath();
+      ctx.arc(x, y, 1.6, 0, Math.PI * 2);
+      ctx.fill();
+    } else {
+      ctx.fillStyle = dark(hash(k + 37) < 0.5 ? "#4a2440" : "#3a1a34", 0.3);
+      ctx.fillRect(x, y, 10 + hash(k) * 14, 2);
+    }
   }
 }
 
-/** Grass tufts in front of the path, moving a little faster than it (depth). */
+/** Fern silhouettes in front of the trail, moving a little faster than it (depth). */
 function drawFrontLake(ctx: CanvasRenderingContext2D, f: Frame, night: number) {
   const off = f.st.run * 1.25;
-  ctx.fillStyle = mix("#5DB447", NAVY, night * 0.5);
-  for (let k = Math.floor(off / 90) - 1; k < Math.floor(off / 90) + 9; k++) {
-    if (hash(k + 71) < 0.4) continue;
-    const x = k * 90 - off + hash(k + 81) * 40;
-    const y = VIEW_H + 2;
-    ctx.beginPath();
-    ctx.moveTo(x - 10, y);
-    ctx.quadraticCurveTo(x - 9, y - 12, x - 14, y - 20);
-    ctx.quadraticCurveTo(x - 4, y - 12, x, y - 24);
-    ctx.quadraticCurveTo(x + 4, y - 12, x + 13, y - 18);
-    ctx.quadraticCurveTo(x + 8, y - 8, x + 10, y);
-    ctx.closePath();
-    ctx.fill();
+  const col = mix("#1e0f1e", NAVY, night * 0.5);
+  for (let k = Math.floor(off / 110) - 1; k < Math.floor(off / 110) + 8; k++) {
+    if (hash(k + 71) < 0.45) continue;
+    fern(ctx, k * 110 - off + hash(k + 81) * 40, VIEW_H + 4, 0.6 + hash(k + 91) * 0.3, col);
   }
 }
 
-/* ---------- obstacles (lake) ---------- */
+/* ---------- obstacles ---------- */
 
 function reedLake(ctx: CanvasRenderingContext2D, o: Obstacle, night: number) {
   const n = o.v;
@@ -455,7 +437,7 @@ function reedLake(ctx: CanvasRenderingContext2D, o: Obstacle, night: number) {
       o.x + (n === 1 ? o.w / 2 : 7 + (i * (o.w - 14)) / Math.max(1, n - 1));
     const h = o.h - (i % 2) * 5;
     // leaf
-    ctx.fillStyle = mix("#4FAE3E", "#2f6a3a", night * 0.5);
+    ctx.fillStyle = mix("#7A9A44", "#3f4a2a", night * 0.5);
     ctx.strokeStyle = INK;
     ctx.lineWidth = lw;
     ctx.beginPath();
@@ -472,7 +454,7 @@ function reedLake(ctx: CanvasRenderingContext2D, o: Obstacle, night: number) {
     ctx.moveTo(cx, gy);
     ctx.lineTo(cx, gy - h + 2);
     ctx.stroke();
-    ctx.strokeStyle = mix("#6FC653", "#3d7f45", night * 0.5);
+    ctx.strokeStyle = mix("#94B456", "#4a5a30", night * 0.5);
     ctx.lineWidth = 2.4;
     ctx.stroke();
     // cattail head
@@ -489,7 +471,7 @@ function reedLake(ctx: CanvasRenderingContext2D, o: Obstacle, night: number) {
 
 function rockLake(ctx: CanvasRenderingContext2D, o: Obstacle, night: number) {
   const gy = GROUND_Y;
-  ctx.fillStyle = mix("#93A8B5", "#6c7f96", night * 0.4);
+  ctx.fillStyle = mix("#5a4658", "#3a2a3c", night * 0.4);
   ctx.strokeStyle = INK;
   ctx.lineWidth = 2;
   ctx.beginPath();
@@ -505,7 +487,7 @@ function rockLake(ctx: CanvasRenderingContext2D, o: Obstacle, night: number) {
   ctx.closePath();
   ctx.fill();
   ctx.stroke();
-  ctx.fillStyle = "rgba(255,255,255,0.45)";
+  ctx.fillStyle = "rgba(255,210,170,0.35)";
   ctx.beginPath();
   ctx.ellipse(
     o.x + o.w * 0.38,
@@ -517,8 +499,15 @@ function rockLake(ctx: CanvasRenderingContext2D, o: Obstacle, night: number) {
     Math.PI * 2,
   );
   ctx.fill();
-  // a bit of moss
-  ctx.fillStyle = "#6FC653";
+  // a glowing crack of lava
+  ctx.strokeStyle = "#FF7A3A";
+  ctx.lineWidth = 1.8;
+  ctx.beginPath();
+  ctx.moveTo(o.x + o.w * 0.3, gy - 2);
+  ctx.lineTo(o.x + o.w * 0.45, gy - o.h * 0.45);
+  ctx.lineTo(o.x + o.w * 0.62, gy - o.h * 0.6);
+  ctx.stroke();
+  ctx.fillStyle = "rgba(255,122,58,0.0)";
   ctx.beginPath();
   ctx.ellipse(
     o.x + o.w * 0.66,
@@ -535,14 +524,14 @@ function rockLake(ctx: CanvasRenderingContext2D, o: Obstacle, night: number) {
 function logLake(ctx: CanvasRenderingContext2D, o: Obstacle, night: number) {
   const gy = GROUND_Y;
   const y = gy - o.h;
-  ctx.fillStyle = mix("#B3753A", "#7a5a45", night * 0.4);
+  ctx.fillStyle = mix("#7A4A34", "#4a2e26", night * 0.4);
   ctx.strokeStyle = INK;
   ctx.lineWidth = 2;
   rr(ctx, o.x, y, o.w, o.h, o.h / 2);
   ctx.fill();
   ctx.stroke();
   // bark lines
-  ctx.strokeStyle = "rgba(10,31,43,0.35)";
+  ctx.strokeStyle = "rgba(30,15,30,0.45)";
   ctx.lineWidth = 1.6;
   ctx.beginPath();
   for (let x = o.x + 14; x < o.x + o.w - 18; x += 16) {
@@ -553,7 +542,7 @@ function logLake(ctx: CanvasRenderingContext2D, o: Obstacle, night: number) {
   }
   ctx.stroke();
   // the cut end with its rings
-  ctx.fillStyle = "#F2C27F";
+  ctx.fillStyle = "#FFB86A";
   ctx.strokeStyle = INK;
   ctx.lineWidth = 2;
   ctx.beginPath();
@@ -568,7 +557,7 @@ function logLake(ctx: CanvasRenderingContext2D, o: Obstacle, night: number) {
   );
   ctx.fill();
   ctx.stroke();
-  ctx.strokeStyle = "#C98E4E";
+  ctx.strokeStyle = "#E0703A";
   ctx.lineWidth = 1.2;
   ctx.beginPath();
   ctx.ellipse(
@@ -611,7 +600,7 @@ function flyLake(
     : 0.35 + 0.65 * Math.abs(Math.sin(now / 45 + o.id));
   // wings
   ctx.fillStyle = "rgba(220,245,255,0.75)";
-  ctx.strokeStyle = "rgba(10,31,43,0.6)";
+  ctx.strokeStyle = "rgba(30,15,30,0.6)";
   ctx.lineWidth = 1.2;
   for (const [wx, s] of [
     [x + 18, 1],
@@ -631,7 +620,7 @@ function flyLake(
   ctx.fill();
   ctx.stroke();
   // tail stripes
-  ctx.fillStyle = "rgba(10,31,43,0.35)";
+  ctx.fillStyle = "rgba(30,15,30,0.35)";
   for (let k = 0; k < 3; k++) ctx.fillRect(x + 20 + k * 6, cy - 2.5, 2, 6);
   // head with big eyes (it flies to the left, so the head is on the left)
   ctx.fillStyle = c;
@@ -693,9 +682,9 @@ type DinoPal = {
   cheek: string;
 };
 const DINO_PAL: DinoPal = {
-  body: "#FF8A57",
-  belly: "#FFE3B8",
-  spike: "#FFC94D",
+  body: "#5FBF6A",
+  belly: "#C8EEB0",
+  spike: "#F28A2A",
   ink: INK,
   cheek: "#FF5E7E",
 };
@@ -936,7 +925,7 @@ function drawTip(ctx: CanvasRenderingContext2D, f: Frame) {
       x + w / 2,
       Math.max(16, y - 14),
       arrow + label,
-      tip.now ? LIME : "rgba(10,31,43,0.82)",
+      tip.now ? LIME : "rgba(30,15,30,0.82)",
       tip.now ? INK : "#FFF8EA",
       tip.now ? 14 : 12,
     );
@@ -990,7 +979,7 @@ function drawGhost(
       ahead ? VIEW_W - 46 : 46,
       40,
       ahead ? `${gh.name} · ${text} →` : `← ${gh.name} · ${text}`,
-      "rgba(10,31,43,0.75)",
+      "rgba(30,15,30,0.75)",
       "#FFF8EA",
       11,
     );
@@ -1069,7 +1058,7 @@ function drawLake(ctx: CanvasRenderingContext2D, f: Frame) {
   drawGhost(ctx, f, "body");
   // shadow under the dino, smaller the higher it is
   const sh = Math.max(0.3, 1 - st.h / 140);
-  ctx.fillStyle = "rgba(10,31,43,0.18)";
+  ctx.fillStyle = "rgba(30,15,30,0.18)";
   ctx.beginPath();
   ctx.ellipse(DINO_X + 22, GROUND_Y + 1, 20 * sh, 4 * sh, 0, 0, Math.PI * 2);
   ctx.fill();

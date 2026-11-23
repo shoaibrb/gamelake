@@ -52,6 +52,20 @@ html[lang="ja"] {
     "Yu Gothic", Meiryo, system-ui, -apple-system, sans-serif;
   line-break: strict;
   word-break: auto-phrase;
+  /* a phrase longer than its box (a big heading on a phone) may still break; without this a 1fr column
+     grew to the phrase's width and pushed the couples page's title and text off the screen */
+  overflow-wrap: anywhere;
+}
+
+/* Korean pages: the same idea with the reader's Korean system font (Apple SD Gothic Neo, Noto Sans KR / CJK on Android,
+   Malgun Gothic on Windows); Korean breaks lines between words (keep-all), never inside one. */
+html[lang="ko"] {
+  --font-display: "Bricolage Grotesque", "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic",
+    system-ui, sans-serif;
+  --font-sans: "Figtree", "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", system-ui,
+    -apple-system, sans-serif;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 
 *,
@@ -229,86 +243,6 @@ html.gl-full,
 html.gl-full body {
   overflow: hidden;
 }
-/* full screen, games with their own frame: the exit button (and the app's download button) end the top row */
-html.gl-full [data-gl-frame] > :first-child > [data-player-tools] {
-  display: flex;
-  flex: none;
-  gap: 6px;
-  align-items: center;
-  margin-left: auto;
-}
-html.gl-full [data-gl-frame] > :first-child > [data-player-tools]:empty {
-  display: none;
-}
-html.gl-full [data-gl-frame] > :first-child > [data-player-tools] > button {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  background: #1a283e;
-}
-/* sound and music: under the game, and in full screen (wider screens) a copy at the end of the top row */
-[data-bar-audio] {
-  display: none;
-}
-@media all {
-  html.gl-full [data-gl-frame] > :first-child > [data-bar-audio] {
-    display: flex;
-    flex: none;
-    gap: 6px;
-    align-items: center;
-    margin-left: auto;
-  }
-  html.gl-full [data-gl-frame] > :first-child > [data-bar-audio] + [data-player-tools] {
-    margin-left: 0;
-  }
-  html.gl-full [data-gl-frame] > :first-child > [data-bar-audio] button {
-    width: 36px;
-    height: 36px;
-    border-radius: 10px;
-    background: #1a283e;
-  }
-  html.gl-full [data-gl-frame] [data-foot-audio] {
-    display: none;
-  }
-}
-/* phones in full screen, games with their own frame: one bar like the other games, the score then the buttons
-   (modes change outside full screen); a long score scrolls sideways rather than pushing the buttons down */
-@media (max-width: 640px) {
-  html.gl-full:not([data-app]) [data-gl-frame] > :first-child {
-    flex-wrap: nowrap;
-    gap: 6px;
-  }
-  html.gl-full:not([data-app]) [data-gl-frame] > :first-child > :first-child {
-    display: none;
-  }
-  html.gl-full [data-gl-frame] > :first-child > :nth-child(2) {
-    flex: 0 1 auto;
-    min-width: 0;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-  html.gl-full [data-gl-frame] > :first-child > [data-bar-audio] {
-    gap: 4px;
-  }
-  /* their score chips tighten up so the whole score fits beside the buttons */
-  html.gl-full [data-gl-frame] > :first-child > :nth-child(2) {
-    gap: 2px;
-  }
-  html.gl-full [data-gl-frame] > :first-child > :nth-child(2) > * {
-    padding-left: 6px;
-    padding-right: 6px;
-    gap: 4px;
-  }
-  html.gl-full [data-gl-frame] > :first-child > [data-bar-audio] button,
-  html.gl-full [data-gl-frame] > :first-child > [data-player-tools] > button {
-    width: 34px;
-    height: 34px;
-  }
-}
-/* no slot (a game without the shared top row): keep the row clear of the corner exit button */
-html.gl-full [data-gl-frame] > :first-child:not(:has(> [data-player-tools]:not(:empty))) {
-  padding-right: 60px;
-}
 
 /* ---- Embedded games (/embed/…) ----
    Set before first paint by the embed page's inline script. Light theme swaps the lake tokens;
@@ -400,79 +334,6 @@ html[data-app] [data-app-hide] {
   transition-delay: 0.25s;
 }
 
-/* a phone held sideways in full screen, games with their own frame (Minesweeper, Sudoku, Word Search): their
-   controls move beside the board like every other game's, so the board isn't shrunk to fit them underneath */
-@media (orientation: landscape) and (max-height: 500px) {
-  html.gl-full [data-gl-frame] {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-rows: auto auto 1fr 1fr auto;
-    column-gap: 12px;
-    row-gap: 6px;
-  }
-  html.gl-full [data-gl-frame] > * {
-    grid-column: 1 / -1;
-    margin-top: 0;
-    margin-bottom: 0;
-  }
-  html.gl-full [data-gl-frame] > [class*="minesweeper_stage"] {
-    grid-column: 1;
-    grid-row: 3 / 5;
-  }
-  html.gl-full [data-gl-frame] > [class*="minesweeper_stage"] ~ :not([class*="minesweeper_footerRow"]):not(.sr-only) {
-    grid-column: 2;
-    max-width: 40vw;
-    min-width: 0;
-  }
-  html.gl-full [data-gl-frame] > [class*="minesweeper_stage"] + * {
-    grid-row: 3;
-    align-self: end;
-  }
-  html.gl-full [data-gl-frame] > [class*="minesweeper_stage"] + * + :not([class*="minesweeper_footerRow"]) {
-    grid-row: 4;
-    align-self: start;
-  }
-  html.gl-full [data-gl-frame] > [class*="minesweeper_stage"] + :has(+ [class*="minesweeper_footerRow"]) {
-    grid-row: 3 / 5;
-    align-self: center;
-  }
-  /* Minesweeper needs no buttons sideways: tap digs, a long press flags; the board takes the whole width */
-  html.gl-full [data-gl-frame] > [class*="minesweeper_bottom"] {
-    display: none !important;
-  }
-  /* New game waits for the end card */
-  html.gl-full [data-gl-frame] [data-newgame] {
-    display: none;
-  }
-  /* Minesweeper's Dig / Flag switch takes the side column's width, the lifebuoy and New game sit under it */
-  html.gl-full [data-gl-frame] > [class*="minesweeper_bottom"] > [class*="minesweeper_modeSwitch"] {
-    flex: 1 1 100%;
-  }
-  /* the help line goes (sound and music are in the bar), so the board gets that height too */
-  html.gl-full [data-gl-frame] > [class*="minesweeper_footerRow"] {
-    display: none;
-  }
-  /* a row of buttons in the side column wraps into a neat block */
-  html.gl-full [data-gl-frame] > [class*="minesweeper_stage"] ~ :not([class*="minesweeper_footerRow"]) {
-    flex-wrap: wrap;
-  }
-}
-
-/* a phone held upright in full screen, games with their own frame (Minesweeper, Sudoku, Word Search): the top row
-   stays at the top and the game sits in the middle of the space under it, not right under the bar */
-@media (orientation: portrait) {
-  html.gl-full [data-player] > [data-gl-frame] {
-    min-height: 100%;
-  }
-  /* the free space goes above and below the game in equal parts (Hops' line may be folded away, so the space
-     hangs off the top row rather than off whatever comes after it) */
-  html.gl-full [data-player] > [data-gl-frame] > :first-child {
-    margin-bottom: auto;
-  }
-  html.gl-full [data-player] > [data-gl-frame] > [class*="minesweeper_footerRow"] {
-    margin-bottom: auto;
-  }
-}
 
 /* the count on an icon-only Hint button (HintIcon) */
 [data-hint-n] {
@@ -487,4 +348,87 @@ html[data-app] [data-app-hide] {
   color: var(--on-splash);
   font: 800 11px/18px var(--font-sans);
   text-align: center;
+}
+
+/* Admin without the "export" permission (AdminPortal sets data-noexport): printing / Save as PDF gives a blank page
+   with one line, drawers and case files included (Shoaib, 21 Nov 2026: export off for everyone unless ticked). */
+@media print {
+  html[data-noexport],
+  html[data-noexport] body {
+    background: #fff !important;
+  }
+  html[data-noexport] body > * {
+    display: none !important;
+  }
+  html[data-noexport] body::before {
+    content: "Exporting from the GameLake admin is turned off for your account.";
+    display: block;
+    padding: 40px;
+    color: #000;
+    font: 16px/1.5 system-ui, sans-serif;
+  }
+}
+
+/* the link someone just tapped, while its page loads (NavProgress) */
+[data-nav-busy] {
+  opacity: 0.72;
+  transition: opacity 0.12s;
+  cursor: progress;
+}
+
+/* a start button that fills while its game's files load (loadProgress.ts): set --p from 0 to 1 */
+.gl-fill {
+  position: relative;
+  overflow: hidden;
+}
+.gl-fill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.28);
+  transform-origin: left center;
+  transform: scaleX(var(--p, 0));
+  transition: transform 0.35s ease-out;
+  pointer-events: none;
+}
+
+/* A start card drawn on the server shows before its game's code has arrived: until GameShell marks the game live, its
+   Play button ([data-gl-play]) fills with what has downloaded (--gl-load on <html>, written by loadScript in earlyTap.ts from <head>). A press meanwhile is
+   kept (earlyTap) and played once the game runs. */
+[data-gl-game]:not([data-gl-live]) [data-gl-play] {
+  position: relative;
+  overflow: hidden;
+  cursor: progress;
+}
+[data-gl-game]:not([data-gl-live]) [data-gl-play]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.34));
+  transform-origin: left center;
+  transform: scaleX(var(--gl-load, 0.06));
+  transition: transform 0.35s ease-out;
+  pointer-events: none;
+}
+/* a skeleton for anything a game fills in after its first paint (gallery tiles, a hero picture, a list):
+   the same soft diagonal light as the loading card, never an empty gap that pops in */
+.gl-shimmer {
+  background-color: var(--gl-shimmer-bg, rgba(127, 127, 127, 0.14));
+  background-image: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.16) 45%, rgba(255, 255, 255, 0.28) 50%, rgba(255, 255, 255, 0.16) 55%, transparent 70%);
+  background-size: 250% 100%;
+  background-repeat: no-repeat;
+  animation: glShimmer 1.6s ease-in-out infinite;
+}
+@keyframes glShimmer {
+  from {
+    background-position: 130% 0;
+  }
+  to {
+    background-position: -30% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gl-shimmer {
+    animation: none;
+  }
 }

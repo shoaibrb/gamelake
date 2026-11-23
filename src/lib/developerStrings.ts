@@ -1,28 +1,7 @@
 import { localePath, type Locale } from "./i18n";
 
-/** Words on the GameLake bar inside every embedded game, and on its end card. */
-export type EmbedBarStrings = {
-  fullScreen: string;
-  moreGames: string;
-  loading: string;
-  /** End card line: "Played on GameLake". */
-  playedOn: string;
-  playMore: string;
-};
-
-export const embedBarStrings: Record<Locale, EmbedBarStrings> = {
-  en: { fullScreen: "Play full screen", moreGames: "More games", loading: "Loading…", playedOn: "Played on GameLake", playMore: "More free games" },
-  es: { fullScreen: "Pantalla completa", moreGames: "Más juegos", loading: "Cargando…", playedOn: "Jugado en GameLake", playMore: "Más juegos gratis" },
-  pt: { fullScreen: "Tela cheia", moreGames: "Mais jogos", loading: "Carregando…", playedOn: "Jogado no GameLake", playMore: "Mais jogos grátis" },
-  tr: { fullScreen: "Tam ekran oyna", moreGames: "Daha fazla oyun", loading: "Yükleniyor…", playedOn: "GameLake'te oynandı", playMore: "Daha fazla ücretsiz oyun" },
-  fr: { fullScreen: "Plein écran", moreGames: "Plus de jeux", loading: "Chargement…", playedOn: "Joué sur GameLake", playMore: "Plus de jeux gratuits" },
-  de: { fullScreen: "Im Vollbild spielen", moreGames: "Mehr Spiele", loading: "Lädt …", playedOn: "Gespielt auf GameLake", playMore: "Mehr kostenlose Spiele" },
-  it: { fullScreen: "Gioca a schermo intero", moreGames: "Altri giochi", loading: "Caricamento…", playedOn: "Giocato su GameLake", playMore: "Altri giochi gratis" },
-  pl: { fullScreen: "Pełny ekran", moreGames: "Więcej gier", loading: "Ładowanie…", playedOn: "Zagrano na GameLake", playMore: "Więcej darmowych gier" },
-  nl: { fullScreen: "Volledig scherm", moreGames: "Meer spellen", loading: "Laden…", playedOn: "Gespeeld op GameLake", playMore: "Meer gratis spellen" },
-  sv: { fullScreen: "Spela i helskärm", moreGames: "Fler spel", loading: "Laddar…", playedOn: "Spelat på GameLake", playMore: "Fler gratisspel" },
-  ja: { fullScreen: "全画面で遊ぶ", moreGames: "ほかのゲーム", loading: "読み込み中…", playedOn: "GameLakeで遊べます", playMore: "無料ゲームをもっと" },
-};
+// the embed bar's words live in embedBarStrings.ts (every game page loads them; this file is the For Developers page)
+export { embedBarStrings, type EmbedBarStrings } from "./embedBarStrings";
 
 /**
  * Shown instead of the game when the embedding site has been blocked (it broke the
@@ -41,6 +20,7 @@ export const embedBlockedStrings: Record<Locale, EmbedBlockedStrings> = {
   nl: { title: "Dit spel kan niet op deze site worden getoond", body: "Speel het in plaats daarvan gratis op GameLake.", cta: "Speel op GameLake" },
   sv: { title: "Det här spelet kan inte visas på den här sidan", body: "Spela det gratis på GameLake i stället.", cta: "Spela på GameLake" },
   ja: { title: "このサイトではゲームを表示できません", body: "代わりにGameLakeで無料で遊べます。", cta: "GameLakeで遊ぶ" },
+  ko: { title: "이 사이트에서는 이 게임을 보여 줄 수 없어요", body: "대신 GameLake에서 무료로 즐기세요.", cta: "GameLake에서 하기" },
 };
 
 /** The Embed dialog on game pages and the developers page. */
@@ -322,6 +302,29 @@ export const embedDialogStrings: Record<Locale, EmbedDialogStrings> = {
     close: "閉じる",
     rules: "埋め込みルール",
   },
+  ko: {
+    button: "퍼가기",
+    getCode: "퍼가기 코드 받기",
+    title: (g) => `내 사이트에 ${g} 넣기`,
+    intro: "무료로 사용할 수 있어요. 아무 페이지에나 코드를 붙여 넣으세요. 게임에는 GameLake 바와 링크가 그대로 남아요.",
+    size: "크기",
+    responsive: "반응형",
+    custom: "직접 설정",
+    width: "너비",
+    height: "높이",
+    theme: "테마",
+    themes: { auto: "자동", dark: "어둡게", light: "밝게" },
+    accent: "강조 색상",
+    accentDefault: "GameLake 라임",
+    transparent: "투명 배경",
+    language: "언어",
+    preview: "미리 보기",
+    code: "퍼가기 코드",
+    copy: "코드 복사",
+    copied: "복사했어요!",
+    close: "닫기",
+    rules: "퍼가기 규칙",
+  },
 };
 
 /** The "For developers" page. */
@@ -397,6 +400,7 @@ export const developersSegment: Record<Locale, string> = {
   nl: "ontwikkelaars",
   sv: "utvecklare",
   ja: "developers",
+  ko: "developers",
 };
 
 /** /developers/, /es/desarrolladores/ … */
@@ -1146,6 +1150,99 @@ const it: DevelopersStrings = {
   },
 };
 
+const ko: DevelopersStrings = {
+  metaTitle: "개발자용: 무료 게임 임베드 또는 게임 제출 | GameLake",
+  metaDescription: "코드 한 줄로 GameLake의 모든 게임을 내 사이트에 무료로 임베드하거나, 직접 만든 HTML5 게임을 제출해 제작자 표시와 링크와 함께 GameLake에 공개해 보세요.",
+  h1: "개발자용",
+  lead: "우리 게임을 내 사이트에 무료로 올리거나, 직접 만든 게임을 보내 주세요. 둘 다 몇 분이면 돼요.",
+  jumpEmbed: "게임 임베드하기",
+  jumpContribute: "게임 제출하기",
+  embed: {
+    h2: "게임 임베드하기",
+    body: [
+      "GameLake가 만든 모든 게임은 웹사이트, 블로그, 학교 페이지에 무료로 임베드할 수 있어요. 아래에서 게임을 고르고 크기, 테마, 강조 색을 정한 뒤 코드를 복사하세요. 일반 iframe이라 WordPress, Wix, Squarespace, Ghost, Notion 사이트와 일반 HTML에서 모두 작동해요.",
+      "게임은 우리 서버에서 실행되고 자동으로 업데이트돼요. 휴대폰과 컴퓨터에서 플레이할 수 있고, 진행 상황은 플레이어의 브라우저에 저장되며, 전체 게임으로 가는 링크가 담긴 작은 GameLake 바가 표시돼요.",
+    ],
+    rulesH3: "규칙",
+    rules: [
+      "프레임과 GameLake 바는 그대로 두세요. 잘라 내거나, 가리거나, 위에 무언가를 덮거나, 숨기면 안 돼요.",
+      "게임을 직접 만든 것처럼 소개하거나 아래의 출처 링크를 지우지 마세요.",
+      "불법, 성인, 혐오, 도박 콘텐츠가 있는 사이트에는 게임을 올리지 마세요.",
+      "이 규칙을 어기는 임베드는 중단될 수 있으며, 게임은 시간이 지나며 바뀌거나 종료될 수 있어요.",
+    ],
+    paramsH3: "옵션",
+    paramsIntro: "설정 창에서 자동으로 만들어 줘요. iframe 주소의 ? 뒤에 들어가요.",
+    cols: ["옵션", "값", "기능"],
+    params: {
+      lang: "게임의 언어. 기본값은 en.",
+      theme: "밝은 프레임 또는 어두운 프레임. auto는 플레이어의 기기 설정을 따라요.",
+      accent: "버튼과 강조 표시의 GameLake 라임색을 바꿔요. 그 위의 글자는 읽기 쉽게 유지돼요.",
+      bg: "게임 주변의 배경. transparent로 하면 내 페이지가 비쳐 보여요.",
+      radius: "프레임 모서리의 둥글기(픽셀). 기본값은 12.",
+      mode: "데일리 게임 전용: 바로 오늘의 퍼즐을 열어요.",
+    },
+    gamesH3: "임베드할 수 있는 모든 게임",
+  },
+  contribute: {
+    h2: "게임 제출하기",
+    intro: "자랑스러운 브라우저 게임을 만들었나요? 꼭 보고 싶어요. 잘 맞는 게임이라면 내 이름을 넣어 8개 언어로 GameLake에 공개해요.",
+    acceptH3: "받는 게임",
+    accept: [
+      "플러그인이나 다운로드 없이 브라우저에서 실행되는 HTML5 게임.",
+      "휴대폰과 컴퓨터에서 터치와 마우스로 모두 플레이할 수 있는 게임.",
+      "한 번 불러오면 계속 연결되어 있지 않아도 작동하는 게임.",
+      "외부 광고, 추적기, 분석 도구, 인앱 결제가 없는 게임.",
+      "온 가족이 즐길 수 있는 게임: 폭력, 도박, 성인 콘텐츠 없음.",
+      "직접 만든 작품이거나 사용할 권리가 있는 에셋만 쓴 게임(라이선스를 적어 주세요).",
+    ],
+    getH3: "받을 수 있는 것",
+    get: [
+      "제작자 표시와 링크: 게임 페이지와 크레딧에 내 이름(또는 스튜디오)과 내 사이트 링크가 들어가요.",
+      "플레이어: 휴대폰과 데스크톱에서 8개 언어의 GameLake 플레이어들이 내 게임을 즐겨요.",
+      "게임 대가를 지급하지 않으며, 비용도 전혀 받지 않아요.",
+    ],
+    licenceH3: "라이선스를 쉽게 말하면",
+    licence: [
+      "저작권은 그대로 가지고 있어요. 다른 곳에서 게임을 계속 판매하거나 공개해도 돼요.",
+      "GameLake에 게임을 호스팅하고, 사이트에 맞게 조정하고(조작, 레이아웃, 홉스, 저장), 번역하고, 다른 사이트의 임베드를 포함해 GameLake 브랜드와 함께 보여 줄 수 있는 무료, 비독점, 전 세계 라이선스를 주게 돼요.",
+      "게임을 직접 만들었거나 그 안의 모든 것에 대한 권리가 있고, 다른 사람의 권리를 침해하지 않는다는 것을 확인해요.",
+    ],
+    reviewH3: "검토 과정",
+    review: [
+      "제출된 게임은 모두 직접 플레이해 봐요. 잘 맞으면 2주 정도 안에 이메일로 연락해 자세한 이야기를 나눠요. 연락이 없다면 이번에는 맞지 않는 거예요.",
+      "보내 주신 코드를 그대로 실행하지 않아요. 채택된 게임은 우리가 검토한 뒤 우리 게임 프레임에 맞게 다시 만들어요. 외부 코드는 이 검토 없이 gamelake.com에서 절대 실행되지 않아요. 플레이어를 안전하게 지키기 위한 확고한 규칙이에요.",
+    ],
+  },
+  form: {
+    h2: "게임 제출",
+    intro: "플레이할 수 있는 빌드의 링크를 보내 주세요. 이메일은 이 게임에 관한 답장에만 사용해요.",
+    name: "이름 또는 스튜디오",
+    email: "이메일",
+    title: "게임 제목",
+    description: "짧은 설명",
+    descriptionHint: "어떤 게임인지, 어떻게 하는지, 무엇이 재미있는지 알려 주세요. 최대 600자.",
+    playUrl: "플레이할 수 있는 빌드 링크",
+    playUrlHint: "https 링크 (예: itch.io, GitHub Pages 또는 내 사이트).",
+    sourceUrl: "소스 코드 링크",
+    optional: "선택",
+    category: "카테고리",
+    languages: "게임이 지원하는 언어",
+    rights: "이 게임을 직접 만들었거나 그 안의 모든 것에 대한 권리가 있으며, 위의 라이선스에 동의해요.",
+    consent: "GameLake가 이 제출에 관해 이메일을 보내도 좋아요.",
+    submit: "게임 보내기",
+    sending: "보내는 중…",
+    successTitle: "고마워요, 잘 받았어요!",
+    successBody: "곧 플레이해 볼게요. 잘 맞으면 2주 정도 안에 연락드릴게요.",
+    another: "다른 게임 제출하기",
+    errors: {
+      check: (f) => `이 항목을 확인해 주세요: ${f}.`,
+      https: "링크는 https://로 시작해야 해요",
+      slowDown: "제출이 너무 많아요. 한 시간 뒤에 다시 시도해 주세요.",
+      offline: "보내지 못했어요. 연결을 확인하고 다시 시도하거나 hello@gamelake.com으로 메일을 보내 주세요.",
+    },
+  },
+};
+
 const ja: DevelopersStrings = {
   metaTitle: "開発者向け：無料ゲームの埋め込み・ゲーム投稿 | GameLake",
   metaDescription: "GameLakeのゲームを1行のコードで無料であなたのサイトに埋め込めます。HTML5ゲームの投稿も受付中。クレジットとリンク付きでGameLakeに掲載します。",
@@ -1425,7 +1522,7 @@ const sv: DevelopersStrings = {
   },
 };
 
-export const developersStrings: Record<Locale, DevelopersStrings> = { en, es, pt, tr, fr, de, pl, it, nl, sv, ja };
+export const developersStrings: Record<Locale, DevelopersStrings> = { en, es, pt, tr, fr, de, pl, it, nl, sv, ja, ko };
 
 /** "Made by <name>" on contributed games' pages, and the heading of the About page's game credits. */
 export const creditStrings: Record<Locale, { madeBy: string; gameCredits: string }> = {
@@ -1440,4 +1537,5 @@ export const creditStrings: Record<Locale, { madeBy: string; gameCredits: string
   nl: { madeBy: "Gemaakt door", gameCredits: "Spelcredits" },
   sv: { madeBy: "Skapat av", gameCredits: "Medverkande" },
   ja: { madeBy: "制作", gameCredits: "ゲームクレジット" },
+  ko: { madeBy: "제작", gameCredits: "게임 제작진" },
 };

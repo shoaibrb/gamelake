@@ -1,0 +1,246 @@
+/* The page box round the 3D game: tall enough for an upright phone, the whole stage in full screen. */
+.box {
+  position: relative;
+  width: 100%;
+  height: min(82svh, 760px);
+  min-height: 460px;
+  overflow: hidden;
+  background: #050912;
+  touch-action: none;
+}
+:global(html.gl-full) .box {
+  height: var(--gl-avail-h, 100dvh);
+  min-height: 0;
+}
+.onlineWrap {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+}
+/* the online card in the floodlit look: navy glass, amber, broadcast type (every part by data-ol) */
+.olLook {
+  background: rgba(5, 9, 18, 0.55);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+.olLook :global([data-ol="card"]) {
+  border-radius: 0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 4px solid #ffb547;
+  background: rgba(8, 14, 28, 0.94);
+  color: #f4f6fb;
+}
+.olLook :global([data-ol="title"]) {
+  font: italic 800 34px/0.95 "Barlow Condensed", system-ui, sans-serif;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: #f4f6fb;
+}
+.olLook :global([data-ol="close"]) {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #f4f6fb;
+}
+.olLook :global([data-ol="choice"]) {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  color: #f4f6fb;
+}
+.olLook :global([data-ol="choice"]:hover) {
+  border-color: rgba(255, 181, 71, 0.7);
+}
+.olLook :global([data-ol="choice"][data-hot]) {
+  background: linear-gradient(180deg, #ffc56b, #f39c26);
+  border-color: transparent;
+  color: #241300;
+}
+.olLook :global([data-ol="choice"]) small {
+  color: #a9b8cf;
+}
+.olLook :global([data-ol="choice"][data-hot]) small {
+  color: rgba(36, 19, 0, 0.75);
+}
+.olLook :global([data-ol="ico"]) {
+  background: rgba(255, 181, 71, 0.14);
+  color: #ffb547;
+}
+.olLook :global([data-ol="choice"][data-hot]) :global([data-ol="ico"]) {
+  background: rgba(36, 19, 0, 0.14);
+  color: #241300;
+}
+.olLook :global([data-ol="go"]) {
+  background: linear-gradient(180deg, #ffc56b, #f39c26);
+  color: #241300;
+  border-radius: 4px;
+  font: italic 800 20px "Barlow Condensed", system-ui, sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.olLook :global([data-ol="ghost"]) {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 4px;
+  color: #f4f6fb;
+}
+.olLook :global([data-ol="cancel"]),
+.olLook :global([data-ol="waiting"]),
+.olLook :global([data-ol="optname"]) {
+  color: #a9b8cf;
+}
+.olLook :global([data-ol="code"]) {
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px dashed rgba(255, 181, 71, 0.5);
+  color: #ffb547;
+}
+.olLook :global([data-ol="input"]) {
+  background: rgba(0, 0, 0, 0.4);
+  border: 2px solid #ffb547;
+  color: #f4f6fb;
+}
+.olLook :global([data-ol="pill"]) {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 181, 71, 0.4);
+  color: #f4f6fb;
+}
+.olLook :global([data-ol="pill"][aria-checked="true"]) {
+  background: linear-gradient(180deg, #ffc56b, #f39c26);
+  color: #241300;
+}
+/* the start card's ✕ (opened from Menu over a match) */
+.layer :global(.card) {
+  position: relative;
+}
+/* full screen edge to edge (no rounded corners, no frame row: the game's own bar holds the exit button) */
+.look {
+  --scene-radius: 0;
+}
+:global(html.gl-full) .look > :first-child,
+:global(html.gl-full) .look [data-hop-row] {
+  display: none;
+}
+:global(html.gl-full) :global([data-player]):has(.look) {
+  padding: 0;
+  background: #050912;
+}
+:global(html.gl-full) .look.look {
+  height: 100%;
+  max-height: none;
+  gap: 0;
+}
+:global(html.gl-full) .look.look :global([data-gl-stage]) {
+  flex: 1 1 auto;
+  border-radius: 0;
+}
+/* the sound card in the floodlit colours */
+.box {
+  --am-bg: rgba(8, 14, 28, 0.96);
+  --am-ink: #f4f6fb;
+  --am-muted: #a9b8cf;
+  --am-line: rgba(255, 255, 255, 0.16);
+  --am-accent: #ffb547;
+  --am-on: #ffb547;
+}
+/* the start card (plain React, on the page from the first paint) over the 3D game */
+.layer.layer {
+  position: absolute;
+  inset: 0;
+  /* over the 3D root's own fade-in cover ([data-pk=load], z-index 9) */
+  z-index: 10;
+  background: transparent;
+}
+/* before the stadium is in: the cover, blurred, behind the card */
+.layer.layer[data-wait] {
+  background: #050912 url(/covers/penalty.webp) center / cover no-repeat;
+}
+.layer.layer[data-wait]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  -webkit-backdrop-filter: blur(14px) brightness(0.55);
+  backdrop-filter: blur(14px) brightness(0.55);
+}
+.layer :global(.over) {
+  z-index: 1;
+}
+/* Kick off fills with what has arrived */
+.layer .fill {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.layer .fill[data-loading] {
+  background: rgba(255, 197, 107, 0.22);
+  color: #fff3df;
+}
+.layer .fill[data-loading]::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--p, 0) * 100%);
+  background: linear-gradient(180deg, #ffc56b, #f39c26);
+  z-index: -1;
+  transition: width 0.25s ease-out;
+}
+.waiting {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+  font: italic 800 26px var(--big);
+  letter-spacing: 0.04em;
+}
+.bar {
+  width: min(260px, 70vw);
+  height: 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+.bar i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #ffc56b, #f39c26);
+  transition: width 0.25s;
+}
+/* the end card (GameShell's endSkin): the floodlit card, without the game root's own box */
+.endRoot.endRoot {
+  container-type: normal;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  background: transparent;
+  display: grid;
+  place-items: center;
+}
+.endRoot :global(.card) {
+  width: min(440px, calc(100vw - 32px));
+}
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin: 4px 0 12px;
+}
+.share {
+  display: flex;
+  justify-content: center;
+  margin-top: 10px;
+}
+.foot {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #a9b8cf;
+  text-align: center;
+}
+/* phones in the page: the game ends above the tab bar, the bottom hint always in view */
+@media (max-width: 640px) {
+  .box {
+    height: calc(100svh - 196px);
+    min-height: 440px;
+  }
+}

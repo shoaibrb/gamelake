@@ -6,6 +6,7 @@ import { visitAct } from "@/lib/visit";
 import type { Locale } from "@/lib/i18n";
 import {
   hostOf,
+  soloTable,
   validCode,
   WAIT_FOR_PLAYER_S,
   LONG_WAIT_S,
@@ -24,7 +25,7 @@ import { noteTable, takeRematch } from "./recentTables";
  * joining: opening a table from an invite link · live: both seats filled (playing or between rounds)
  */
 export type TablePhase = "idle" | "searching" | "waiting" | "joining" | "live";
-export type TableProblem = "full" | "gone" | "self" | "unavailable" | null;
+export type TableProblem = "full" | "started" | "gone" | "self" | "unavailable" | null;
 
 /** What `useTable` tells the page-wide notices (`TableNotices` in SiteShell) through the `gl-table-note` window event. */
 export type TableNote = { kind: "left" | "back"; name: string; code: string; game: string; host: boolean; back: boolean };
@@ -46,13 +47,19 @@ export function tablesOnline(): Promise<boolean> {
   return statusPromise;
 }
 
+/** Longest a table request may take (the server gives up on a slow new table after 3 × 3.5 s, see functions/rt). */
+const RT_TIMEOUT_MS = 12_000;
+
 async function rt<T>(path: string, body: unknown): Promise<T> {
   const acc = (await ensureSession()) ?? getAccount();
   if (!acc) throw new Error("no_session");
+  // never wait forever: a stalled request (19 Nov 2026) left players on "Looking for a player…" for good;
+  // after RT_TIMEOUT_MS the caller shows "unavailable" and the player can press again
   const r = await fetch(`/rt/${path}`, {
     method: "POST",
     headers: { "content-type": "application/json", authorization: `Bearer ${acc.token}` },
     body: JSON.stringify(body),
+    ...(typeof AbortSignal.timeout === "function" ? { signal: AbortSignal.timeout(RT_TIMEOUT_MS) } : {}),
   });
   if (!r.ok) throw new Error(`rt_${r.status}`);
   return r.json() as Promise<T>;
@@ -75,6 +82,8 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
   const [phase, setPhase] = useState<TablePhase>("idle");
   const [view, setView] = useState<TableView | null>(null);
   const [problem, setProblem] = useState<TableProblem>(null);
+  /** An invite link whose table has closed: who sent it (null = unknown, undefined = not that case). */
+  const [closedInvite, setClosedInvite] = useState<{ host: string | null } | null>(null);
   const [connected, setConnected] = useState(true);
   const [code, setCode] = useState<string | null>(null);
   /** The options of the table being joined from a link or code, shown while joining (Chess: its time control). */
@@ -103,6 +112,8 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
   const retryTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const waitTimer = useRef<ReturnType<typeof setInterval> | null>(null);
   const quick = useRef(false);
+  /** Our own new table is being made (Play a friend): the card says so instead of "looking for a player". */
+  const [making, setMaking] = useState(false);
   const cb = useRef({ onNoOpponent, onEmote, onReply, onLive });
   cb.current = { onNoOpponent, onEmote, onReply, onLive };
 
@@ -215,7 +226,7 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
           window.dispatchEvent(new CustomEvent<TableNote>("gl-table-note", { detail: note }));
         } else if (m.t === "error") {
           wanted.current = false;
-          setProblem(m.error === "full" ? "full" : m.error === "self" ? "self" : "gone");
+          setProblem(m.error === "full" || m.error === "started" || m.error === "self" ? m.error : "gone");
           reset();
         }
       };
@@ -240,12 +251,15 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
       setProblem(null);
       setWaitedOut(false);
       setPhase("searching");
+      setMaking(path === "new");
       try {
         const r = await rt<{ code: string; host?: boolean }>(path, { game, locale, size, ...(options ? { options } : {}), ...(realOnly ? { wait: LONG_WAIT_S } : {}) });
         quick.current = path === "match";
-        visitAct(path === "match" ? "quick" : "invite", game);
+        // a table for one (Escape Room solo) invites nobody
+        const alone = path === "new" && soloTable(game, true, options);
+        if (!alone) visitAct(path === "match" ? "quick" : "invite", game);
         connect(r.code);
-        if (path === "new") {
+        if (path === "new" && !alone) {
           const ask = takeRematch(game);
           if (ask) {
             visitAct("rematch", game);
@@ -324,13 +338,16 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
       setPhase("joining");
       try {
         const info = await fetch(`/rt/info/${c}`, { cache: "no-store" }).then(
-          (r) => r.json() as Promise<{ ok: boolean; game?: string; options?: TableOptions }>,
+          (r) => r.json() as Promise<{ ok: boolean; closed?: boolean; game?: string; host?: string | null; options?: TableOptions }>,
         );
         if (!info.ok) {
           setProblem("gone");
           reset();
+          // an invite for this game that has closed since it was sent: the card names who sent it
+          if (info.closed && info.game === game && !opts?.anyGame) setClosedInvite({ host: typeof info.host === "string" ? info.host : null });
           return false;
         }
+        setClosedInvite(null);
         if (info.game !== game) {
           if (opts?.anyGame) {
             window.location.assign(`/t/${c}`);
@@ -359,6 +376,26 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
     },
     [connect, game, reset],
   );
+
+  /**
+   * io games (GameMeta.dropIn): sit down in a running public room near you, or open one. The page plays it like any table;
+   * a room that filled up between the list's answer and the join ("full") is retried with another room.
+   */
+  const room = useCallback(async () => {
+    setProblem(null);
+    setPhase("joining");
+    try {
+      const r = await rt<{ code: string }>("room", { game, locale });
+      quick.current = true;
+      visitAct("quick", game);
+      connect(r.code);
+      return true;
+    } catch {
+      setProblem("unavailable");
+      setPhase("idle");
+      return false;
+    }
+  }, [connect, game, locale]);
 
   const send = useCallback((m: ClientMsg) => {
     const s = ws.current;
@@ -405,6 +442,11 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
     connect(c);
   }, [connect]);
 
+  const clearableProblem = useCallback((p: TableProblem) => {
+    setProblem(p);
+    if (!p) setClosedInvite(null);
+  }, []);
+
   // invites go through /t/<code>, whose link preview names the host and the game
   const inviteUrl = code ? `${window.location.origin}/t/${code}` : null;
 
@@ -416,18 +458,24 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
     phase,
     view,
     problem,
-    setProblem,
+    setProblem: clearableProblem,
+    /** Opened from an invite whose table has closed (see /t/<code>): who sent it. */
+    closedInvite: problem === "gone" ? closedInvite : null,
+    /** This game has a game against Hops to fall back on (`onNoOpponent`). */
+    canHops: !!onNoOpponent,
     connected,
     waitLeft,
     waitedOut,
     hopsTook,
     playHopsInstead,
     isQuick: quick.current,
+    creating: making && phase === "searching",
     inviteUrl,
     asked,
     /** The table's code, to read out or type in instead of sending the link. */
     code,
     quickMatch,
+    room,
     invite,
     join,
     leave: reset,

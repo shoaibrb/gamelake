@@ -1,6 +1,6 @@
 import type { TranslatedArticle } from "../types";
 
-const pond = (seat: number) => [-1, -1, -1, -1].map((p) => ({ seat, p }));
+const yard = (seat: number) => [-1, -1, -1, -1].map((p) => ({ seat, p }));
 
 const article: TranslatedArticle = {
   source: "how-to-play-ludo",
@@ -20,7 +20,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Das Spielbrett ist ein kreuzförmiger Weg aus **52 Feldern**, der um vier farbige Häuser führt (auf GameLake sind es vier Teiche). Jeder Spieler hat vier Figuren, die in seinem Haus warten. Neben jedem Haus liegt das **Startfeld** dieser Farbe, und vom Rand des Bretts führt eine **Zielgerade** aus fünf Feldern in deiner Farbe zum Dreieck in der Mitte.",
+          text: "Das Spielbrett ist ein kreuzförmiger Weg aus **52 Feldern**, der um vier farbige Häuser führt. Jeder Spieler hat vier Figuren, die in seinem Haus warten. Neben jedem Haus liegt das **Startfeld** dieser Farbe, und vom Rand des Bretts führt eine **Zielgerade** aus fünf Feldern in deiner Farbe zum Dreieck in der Mitte.",
         },
         {
           type: "p",
@@ -35,15 +35,15 @@ const article: TranslatedArticle = {
               { seat: 0, p: -1 },
               { seat: 0, p: -1 },
               { seat: 0, p: -1 },
-              ...pond(1),
-              ...pond(2),
-              ...pond(3),
+              ...yard(1),
+              ...yard(2),
+              ...yard(3),
             ],
             route: { seat: 0, from: 0, to: 55 },
           },
-          alt: "Ein Ludo-Brett mit vier farbigen Teichen. Eine rosa Figur steht auf dem rosa Startfeld unterhalb der Mitte, und grüne Punkte zeigen ihren Weg nach oben und im Uhrzeigersinn um den ganzen Weg herum, dann über die rosa Zielgerade zur Mitte.",
+          alt: "Ein Ludo-Brett mit vier farbigen Häusern. Eine rote Figur steht auf dem roten Startfeld unterhalb der Mitte, und hellgrüne Punkte zeigen ihren Weg nach oben und im Uhrzeigersinn um den ganzen Weg herum, dann über die rote Zielgerade zur Mitte.",
           caption:
-            "Die Reise von Rosa: vom Startfeld im Uhrzeigersinn einmal ganz herum, dann über die rosa Zielgerade in die Mitte.",
+            "Die Reise von Rot: vom Startfeld im Uhrzeigersinn einmal ganz herum, dann über die rote Zielgerade in die Mitte.",
         },
       ],
     },
@@ -70,13 +70,13 @@ const article: TranslatedArticle = {
               { seat: 0, p: 8 },
               { seat: 2, p: 34 },
               { seat: 1, p: 4 },
-              ...pond(3),
+              ...yard(3),
             ],
             showSafe: true,
           },
-          alt: "Das Ludo-Brett mit acht grün umrandeten Feldern: die vier farbigen Startfelder und die vier Sternfelder. Eine rosa und eine gelbe Figur teilen sich den Stern auf dem linken Arm des Bretts.",
+          alt: "Das Ludo-Brett mit acht grün umrandeten Feldern: die vier farbigen Startfelder und die vier Sternfelder. Eine rote und eine gelbe Figur teilen sich den Stern auf dem linken Arm des Bretts.",
           caption:
-            "Die acht sicheren Felder: vier Startfelder und vier Sterne. Rosa und Gelb dürfen sich den Stern teilen, und dort kann keine von beiden geschlagen werden.",
+            "Die acht sicheren Felder: vier Startfelder und vier Sterne. Rot und Gelb dürfen sich den Stern teilen, und dort kann keine von beiden geschlagen werden.",
         },
       ],
     },
@@ -124,9 +124,9 @@ const article: TranslatedArticle = {
             route: { seat: 0, from: 7, to: 8 },
             window: { c: 0, r: 5, w: 9, h: 7 },
           },
-          alt: "Ausschnitt des Ludo-Bretts. Eine blaue Figur steht auf dem Weg, und die fünf normalen Felder vor ihr sind orange umrandet. Auf einem davon steht eine rosa Figur, und ein grüner Ring markiert den Stern direkt vor ihr.",
+          alt: "Ausschnitt des Ludo-Bretts. Eine blaue Figur steht auf dem Weg, und die fünf normalen Felder vor ihr sind orange umrandet. Auf einem davon steht eine rote Figur, und ein hellgrüner Ring markiert den Stern direkt vor ihr.",
           caption:
-            "Die blaue Figur erreicht die orangen Felder mit einem Wurf, Rosa ist also in Gefahr. Mit einer 1 käme Rosa auf den Stern (grüner Ring), wo Blau ihr nichts anhaben kann.",
+            "Die blaue Figur erreicht die orangen Felder mit einem Wurf, Rot ist also in Gefahr. Mit einer 1 käme Rot auf den Stern (hellgrüner Ring), wo Blau ihr nichts anhaben kann.",
         },
         {
           type: "h3",
@@ -163,7 +163,7 @@ const article: TranslatedArticle = {
             route: { seat: 0, from: 53, to: 56 },
             window: { c: 3, r: 6, w: 9, h: 9 },
           },
-          alt: "Der untere Teil des Ludo-Bretts. Eine rosa Figur steht zwei Felder weit auf der rosa Zielgeraden, grüne Punkte und ein Ring markieren die letzten drei Schritte in die Mitte.",
+          alt: "Der untere Teil des Ludo-Bretts. Eine rote Figur steht zwei Felder weit auf der roten Zielgeraden, hellgrüne Punkte und ein Ring markieren die letzten drei Schritte in die Mitte.",
           caption:
             "Diese Figur braucht genau eine 3 fürs Ziel. Jeden anderen Wurf nutzt du besser für eine Figur, die noch draußen auf dem Weg ist.",
         },

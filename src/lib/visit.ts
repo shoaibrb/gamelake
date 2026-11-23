@@ -18,6 +18,7 @@
  * counted by their account.
  */
 import { getConsent, globalPrivacyControl, isIgnored, mustAsk } from "./consent";
+import { reportCopy } from "./copySeen";
 
 type Play = { seq: number; g: string; m: string; op: 0 | 1; st: 0 | 1; r: "" | "finish" | "quit"; ag: 0 | 1; act: number; at: number; dirty: boolean };
 type Act = { k: string; g: string };
@@ -131,7 +132,10 @@ function touch() {
 export function startVisit(loc: string) {
   if (on || typeof window === "undefined") return;
   const h = location.hostname;
-  if ((h !== "gamelake.com" && h !== "www.gamelake.com") || document.documentElement.hasAttribute("data-embed")) return;
+  if ((h !== "gamelake.com" && h !== "www.gamelake.com") || document.documentElement.hasAttribute("data-embed")) {
+    if (!document.documentElement.hasAttribute("data-embed")) reportCopy();
+    return;
+  }
   on = true;
   locale = loc;
   staff = isIgnored();
@@ -239,7 +243,10 @@ export function visitFinish(g: string, mode: string) {
   armed?.();
   const el = document.querySelector("[data-player]");
   if (!el) return;
-  const again = () => {
+  // taps on the end card itself (share, the new reward, close, see the board) are not a new round: only a tap in the game is
+  const again = (e: Event) => {
+    const t = e.target as Element | null;
+    if (t?.closest?.('[role="dialog"], [data-end-peek]')) return;
     armed?.();
     visitStart(g);
   };

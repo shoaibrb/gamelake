@@ -19,6 +19,8 @@ export type AccountUser = {
   claimed: boolean;
   hat: string;
   level: number;
+  /** owners, admins and moderators only (from `me` / sign-in): shows the Admin button on Me */
+  staff?: "owner" | "admin" | "moderator";
 };
 type Stored = { token: string; user: AccountUser };
 type Pending = {
@@ -76,6 +78,29 @@ export class ApiError extends Error {
   }
 }
 
+/**
+ * The database's bookmark (functions/api, server/d1session.ts): the newest state of the data this tab has seen. Sent with
+ * every API call so reads that may come from a nearby copy still show this player's own latest writes (a score just saved
+ * is on the leaderboard). One per tab, in sessionStorage: it goes when the tab closes.
+ */
+const BOOKMARK_KEY = "gl-d1-bm";
+const BOOKMARK_HEADER = "x-d1-bookmark";
+function readBookmark(): string | null {
+  try {
+    return sessionStorage.getItem(BOOKMARK_KEY);
+  } catch {
+    return null;
+  }
+}
+function keepBookmark(b: string | null) {
+  try {
+    if (b) sessionStorage.setItem(BOOKMARK_KEY, b);
+    else sessionStorage.removeItem(BOOKMARK_KEY);
+  } catch {
+    /* storage blocked: reads simply start fresh */
+  }
+}
+
 export async function api<T>(
   path: string,
   init: { method?: string; body?: unknown; auth?: boolean } = {},
@@ -85,6 +110,8 @@ export async function api<T>(
   };
   const acc = getAccount();
   if (init.auth !== false && acc) headers.authorization = `Bearer ${acc.token}`;
+  const bm = readBookmark();
+  if (bm) headers[BOOKMARK_HEADER] = bm;
   let res: Response;
   try {
     res = await fetch(`/api/${path}`, {
@@ -95,6 +122,10 @@ export async function api<T>(
   } catch {
     throw new ApiError(0, "network");
   }
+  const next = res.headers.get(BOOKMARK_HEADER);
+  if (next) keepBookmark(next);
+  // a server error after sending a bookmark: drop it, so a bad one can never stick to this tab
+  else if (bm && res.status >= 500) keepBookmark(null);
   let data: unknown = null;
   try {
     data = await res.json();
@@ -323,6 +354,21 @@ export async function login(username: string, password: string) {
   void flushScores();
 }
 
+/** A one-time password link made in Admin › Accounts (/reset-password/#t=…): who it is for, or an error code. */
+export async function checkResetLink(token: string) {
+  // POST, so the token never sits in an address or a log line
+  return api<{ username: string }>("reset/check", { method: "POST", body: { token }, auth: false });
+}
+
+/** Sets a new password from a one-time link and signs this device in (every other device is signed out). */
+export async function resetPassword(token: string, password: string) {
+  const r = await api<{ token: string; user: AccountUser; profile: Partial<Profile> | null }>("reset", { method: "POST", body: { token, password } });
+  saveProfileLocal(mergeProfiles(loadProfile(), r.profile));
+  setAccount({ token: r.token, user: r.user });
+  pushProfileSoon(0);
+  void flushScores();
+}
+
 export async function logout() {
   try {
     await api("logout", { method: "POST" });
@@ -346,8 +392,8 @@ export type BoardRow = {
   me: boolean;
 };
 export type Board = {
-  /** `time`: seconds, fewest first (Escape Room); `stars`: stars collected (Heartstring, Seesaw). */
-  kind: "score" | "wins" | "time" | "stars";
+  /** `time`: seconds, fewest first (Escape Room); `ms`: milliseconds, fewest first (Reaction Time); `stars`: stars collected (Heartstring, Seesaw). */
+  kind: "score" | "wins" | "time" | "ms" | "stars";
   rows: BoardRow[];
   me: { rank: number; value: number } | null;
 };

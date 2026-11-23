@@ -1,5 +1,6 @@
 "use client";
 
+import { gameName } from "@/lib/gameNames";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import { GameShell, Stat, type EndCard } from "../shared/GameShell";
@@ -8,6 +9,7 @@ import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, type Profile } from "../shared/profile";
 import { haptic, sfx, unlock } from "../shared/sfx";
+import { hiss } from "../shared/synth";
 import { finishVs, readTally, type AnyVsMode, type Tally } from "../shared/vs";
 import { useEmbed } from "../shared/EmbedContext";
 import { EmoteBubble, OnlineBar, OnlineOverlay } from "../shared/Online";
@@ -165,10 +167,7 @@ export function TicTacToe({ locale }: { locale: Locale }) {
     setBoard(b);
     setLast(i);
     setLesson(null);
-    const pt = centerOf(i);
-    particles.current?.ripple(pt.x, pt.y, 50, who === "X" ? "#C8F53B" : "#FF8A57");
-    if (who === "X") sfx.flag();
-    else sfx.pop(4);
+    chalk(who);
     haptic(10);
     const w = winner(b);
     if (w || b.every(Boolean)) finish(b, w);
@@ -256,7 +255,7 @@ export function TicTacToe({ locale }: { locale: Locale }) {
   const shownTurn: Mark = online ? (view?.turn === 1 ? "O" : "X") : turn;
   const locked = online ? !round.myTurn : !!win || draw;
 
-  // a new mark arrived from the server: ripple + sound where it lands
+  // a new mark arrived from the server: the chalk sound
   const seenLast = useRef<string | null>(null);
   useEffect(() => {
     if (!online || g?.last == null) return;
@@ -264,10 +263,7 @@ export function TicTacToe({ locale }: { locale: Locale }) {
     if (key === seenLast.current) return;
     seenLast.current = key;
     const who = g.board[g.last];
-    const pt = centerOf(g.last);
-    particles.current?.ripple(pt.x, pt.y, 50, who === "X" ? "#C8F53B" : "#FF8A57");
-    if (who === myMark) sfx.flag();
-    else sfx.pop(4);
+    if (who) chalk(who);
     haptic(10);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [online, g?.last, view?.round]);
@@ -279,6 +275,7 @@ export function TicTacToe({ locale }: { locale: Locale }) {
   return (
     <GameShell
       locale={locale}
+      room={{ id: "tictactoe", title: gameName("tictactoe", locale), board: true }}
       scene="tictactoe"
       modes={modes}
       mode={mode}
@@ -316,11 +313,12 @@ export function TicTacToe({ locale }: { locale: Locale }) {
       overlay={online && !end ? <OnlineOverlay table={table} locale={locale} game="tictactoe" /> : undefined}
       below={
         online ? (
-          <OnlineBar table={table} locale={locale} colors={["#FF7A6B", "#2EC4B6"]} />
+          <OnlineBar table={table} locale={locale} colors={["#ffffff", "#f6d36b"]} />
         ) : undefined
       }
     >
-      <div className={s.board} role="grid" aria-label="Tic-Tac-Toe">
+      <div className={s.board}>
+        <div className={s.cells} role="grid" aria-label={gameName("tictactoe", locale)}>
         <div className={s.grid} aria-hidden="true">
           {[1, 2].map((k) => (
             <span key={`v${k}`} className={`${s.groove} ${s.v}`} style={{ left: `${(k * 100) / 3}%` }} />
@@ -346,6 +344,7 @@ export function TicTacToe({ locale }: { locale: Locale }) {
             {v2 === "O" && <Ring />}
           </button>
         ))}
+        </div>
       </div>
       {online && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
       <Particles ref={particles} />
@@ -353,29 +352,40 @@ export function TicTacToe({ locale }: { locale: Locale }) {
   );
 }
 
-/** A soft clay X in coral, with a darker underside for depth (as on the cover). */
+/** A chalk X: two white strokes drawn one after the other (the chalkboard look, 21 Nov 2026). The chalk grain is a fixed
+ *  picture used as a mask (tictactoe.module.css): a live SVG noise filter made phones slow to show a mark. */
 function XMark({ size }: { size?: number }) {
-  const bar = (rot: number, fill: string, dy = 0) => (
-    <rect x="10" y={38 + dy} width="80" height="24" rx="12" fill={fill} transform={`rotate(${rot} 50 ${50 + dy})`} />
-  );
   return (
-    <svg viewBox="0 0 100 100" width={size ?? "78%"} height={size ?? "78%"} className={size ? undefined : `gl-pop ${s.mark}`} aria-hidden="true">
-      {bar(45, "#D9493F", 7)}
-      {bar(-45, "#D9493F", 7)}
-      {bar(45, "#FF7A6B")}
-      {bar(-45, "#FF7A6B")}
-      <path d="M26 21 L40 35" stroke="#FFB3A8" strokeWidth="6" strokeLinecap="round" opacity=".9" />
+    <svg viewBox="0 0 100 100" width={size ?? "78%"} height={size ?? "78%"} className={size ? undefined : s.mark} aria-hidden="true">
+      <g stroke="#fbfaf4" strokeWidth={size ? 14 : 11} strokeLinecap="round" fill="none">
+        <path className={size ? undefined : s.stroke} pathLength={1} d="M22 20 Q50 47 79 81" />
+        <path className={size ? undefined : `${s.stroke} ${s.stroke2}`} pathLength={1} d="M78 21 Q49 52 21 80" />
+      </g>
     </svg>
   );
 }
 
-/** A soft clay O in teal, with a darker underside for depth (as on the cover). */
+/** A chalk O in yellow chalk, left a little open where the stroke began. */
 function Ring({ size }: { size?: number }) {
   return (
-    <svg viewBox="0 0 100 100" width={size ?? "80%"} height={size ?? "80%"} className={size ? undefined : `gl-pop ${s.mark}`} aria-hidden="true">
-      <circle cx="50" cy="56" r="30" fill="none" stroke="#178F86" strokeWidth="22" />
-      <circle cx="50" cy="49" r="30" fill="none" stroke="#2EC4B6" strokeWidth="22" />
-      <path d="M24 34 A30 30 0 0 1 44 19.5" stroke="#A6F0E8" strokeWidth="6" strokeLinecap="round" fill="none" opacity=".9" />
+    <svg viewBox="0 0 100 100" width={size ?? "80%"} height={size ?? "80%"} className={size ? undefined : s.mark} aria-hidden="true">
+      <path
+        className={size ? undefined : `${s.stroke} ${s.ring}`}
+        pathLength={1}
+        d="M80 44 A31 31 0 1 0 77 63"
+        stroke="#f6d36b"
+        strokeWidth={size ? 14 : 11}
+        strokeLinecap="round"
+        fill="none"
+      />
     </svg>
   );
+}
+
+/** The sound of a chalk stroke: a short dry scratch per stroke (two for an X, one longer sweep for an O). */
+function chalk(who: "X" | "O") {
+  if (who === "X") {
+    hiss({ dur: 0.11, f: 3400, to: 2500, q: 2.2, vol: 0.09, attack: 0.012 });
+    hiss({ dur: 0.11, f: 3100, to: 2300, q: 2.2, vol: 0.08, attack: 0.012, delay: 0.12 });
+  } else hiss({ dur: 0.24, f: 2500, to: 3600, q: 2, vol: 0.08, attack: 0.02 });
 }

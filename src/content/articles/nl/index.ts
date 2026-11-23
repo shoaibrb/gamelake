@@ -1,3 +1,8 @@
+import t_how_to_play_101_okey from "./how-to-play-101-okey";
+import t_categories_game_ideas from "./categories-game-ideas";
+import t_how_to_play_color_lines from "./how-to-play-color-lines";
+import t_how_to_play_color_by_number from "./how-to-play-color-by-number";
+import t_how_to_play_categories_game from "./how-to-play-categories-game";
 import type { TranslatedArticle } from "../types";
 import t_online_games_for_couples from "./online-games-for-couples";
 import t_best_starting_words from "./best-starting-words";
@@ -29,6 +34,7 @@ import t_how_to_win_chess_in_4_moves from "./how-to-win-chess-in-4-moves";
 import t_sudoku_when_stuck from "./sudoku-when-stuck";
 
 export const translations: TranslatedArticle[] = [
+  t_how_to_play_101_okey,
   t_online_games_for_couples,
   t_best_starting_words,
   t_castling_en_passant_stalemate,
@@ -57,4 +63,8 @@ export const translations: TranslatedArticle[] = [
   t_how_to_unscramble_words,
   t_how_to_win_chess_in_4_moves,
   t_sudoku_when_stuck,
+  t_how_to_play_categories_game,
+  t_how_to_play_color_by_number,
+  t_how_to_play_color_lines,
+  t_categories_game_ideas,
 ];

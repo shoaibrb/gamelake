@@ -1,12 +1,15 @@
 "use client";
 
+import { ROOM_STRINGS } from "../shared/cardroom/strings";
+import { gameName } from "@/lib/gameNames";
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import type { Locale } from "@/lib/i18n";
 import { RANKS } from "../cards/cards";
 import { celebrate } from "../cards/Cascade";
 import { Face } from "../cards/Face";
 import cs from "../cards/cards.module.css";
-import { useTableSize } from "../cards/useTableSize";
+import { fitMeld, useBox } from "../cards/meldLayout";
+import mt from "../cards/meldTable.module.css";
 import { useEmbed } from "../shared/EmbedContext";
 import { useWornBack } from "../shared/SponsorContext";
 import { GameShell, Stat, type EndCard } from "../shared/GameShell";
@@ -100,7 +103,6 @@ function store<V>(k: string, v?: V | null): V | null {
   return null;
 }
 const pick = <V,>(l: readonly V[]) => l[Math.floor(Math.random() * l.length)];
-const clamp = (x: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, x));
 
 /** Card text for messages, e.g. "Q♠" (the variation selector keeps iPhones from drawing an emoji). */
 const cardText = (c: Card, joker: string) => (isJoker(c) ? joker : `${RANKS[rankOf(c) - 1]}${SUITS[suitOf(c)]}︎`);
@@ -180,7 +182,7 @@ export function Scala40({ locale }: { locale: Locale }) {
   const particles = useRef<ParticlesHandle>(null);
   const stage = useRef<HTMLDivElement>(null);
   const wrap = useRef<HTMLDivElement>(null);
-  const size = useTableSize(wrap, true);
+  const box = useBox(wrap);
   const sponsorBack = useWornBack();
 
   const ms = (x: number) => Math.round(fast.current ? x * 0.15 : x);
@@ -631,16 +633,13 @@ export function Scala40({ locale }: { locale: Locale }) {
     return byRank ? h.slice().sort((a, b) => (isJoker(a) ? 99 : rankOf(a)) - (isJoker(b) ? 99 : rankOf(b)) || a - b) : sortHand(h);
   }, [myHand, byRank, stagedIds]);
 
-  const W = size.w || 360;
-  const cwHand = clamp(Math.floor(W * 0.13), 38, 64);
-  const cwMeld = clamp(Math.floor(W * 0.075), 26, 40);
-  const cwPile = clamp(Math.floor(W * 0.12), 40, 60);
-  const step = cwHand * 0.6;
-  const perRow = Math.max(4, Math.floor((W - 12 - cwHand) / step) + 1);
-  const rows = Math.max(1, Math.ceil(hand.length / perRow));
-  const chunk = Math.ceil(hand.length / rows) || 1;
+  const geo = fitMeld(box.w, box.h, hand.length, 1.4);
+  const cwHand = geo.hand;
+  const cwMeld = geo.meld;
+  const cwPile = geo.pile;
   const handRows: Card[][] = [];
-  for (let i = 0; i < hand.length; i += chunk) handRows.push(hand.slice(i, i + chunk));
+  for (let i = 0; i < hand.length; i += geo.perRow) handRows.push(hand.slice(i, i + geo.perRow));
+  const over = -(1 - geo.step / cwHand);
 
   const opened = !!m?.opened[0];
   // what the selected cards would do
@@ -700,6 +699,14 @@ export function Scala40({ locale }: { locale: Locale }) {
   return (
     <GameShell
       locale={locale}
+      room={{
+        id: "scala40",
+        title: gameName("scala40", locale),
+        flat: true,
+        options: online ? undefined : [{ label: ROOM_STRINGS[locale].players, items: [2, 3, 4].map((n) => ({ id: String(n), label: n === 2 ? t.players2 : n === 3 ? t.players3 : t.players4 })), value: String(players), onPick: (id) => setPlayers(Number(id)) }],
+        onPlay: online ? undefined : (md) => begin(md as Mode, players),
+        inPlay: showTable,
+      }}
       scene="scala40"
       modes={modes}
       mode={mode}
@@ -710,7 +717,7 @@ export function Scala40({ locale }: { locale: Locale }) {
       stats={
         <>
           <span className={sh.turn}>
-            <span className={sh.turnDot} style={{ background: m && m.turn === 0 && turnLabel ? "#c8f53b" : m && m.turn > 0 ? "#f2b84b" : "var(--surface-raised)" }} />
+            <span className={sh.turnDot} style={{ background: m && m.turn === 0 && turnLabel ? "var(--splash)" : m && m.turn > 0 ? "#f2b84b" : "var(--surface-raised)" }} />
             {turnLabel}
           </span>
           <Stat label={`${v.wins} / ${v.losses}`}>
@@ -730,7 +737,7 @@ export function Scala40({ locale }: { locale: Locale }) {
       below={online ? <OnlineBar table={table} locale={locale} /> : undefined}
       overlay={online && !end ? <OnlineOverlay table={table} locale={locale} game="scala40" /> : undefined}
     >
-      <div className={s.wrap} ref={wrap}>
+      <div className={`${s.wrap} ${mt.frame} ${geo.small ? mt.small : ""}`} ref={wrap}>
         {!showTable || !m ? (
           online ? null : (
             <div className={s.panel}>
@@ -749,8 +756,8 @@ export function Scala40({ locale }: { locale: Locale }) {
             </div>
           )
         ) : (
-          <div className={s.table} role="group" aria-label={t.help} data-phase={m.phase}>
-            <div className={s.opps}>
+          <>
+            <div className={s.opps} data-phase={m.phase}>
               {Array.from({ length: N }, (_, j) => (
                 <span key={j} className={s.opp} data-turn={(m.turn === j && (m.phase === "draw" || m.phase === "play")) || undefined} data-out={m.out[j] || undefined}>
                   {seatName(j)} <b>{m.total[j]}</b>
@@ -762,23 +769,23 @@ export function Scala40({ locale }: { locale: Locale }) {
               </span>
             </div>
 
-            <div className={s.area}>
-              <p className={s.areaTitle}>
+            <section className={mt.zone} aria-label={t.onTable}>
+              <p className={mt.zoneHead}>
                 <span>{t.onTable}</span>
-                <span>{m.opened.map((x, j) => (x ? seatName(j) : null)).filter(Boolean).join(" · ")}</span>
+                <small className={mt.push}>{m.opened.map((x, j) => (x ? seatName(j) : null)).filter(Boolean).join(" · ")}</small>
               </p>
-              {m.melds.length ? <div className={s.melds}>{m.melds.map(renderMeld)}</div> : <span className={s.none}>{t.none}</span>}
-            </div>
+              <div className={mt.zoneBody}>{m.melds.length ? <div className={s.melds}>{m.melds.map(renderMeld)}</div> : <span className={s.none}>{t.none}</span>}</div>
+            </section>
 
-            <div className={s.row}>
-              <div className={s.pileBox}>
+            <div className={mt.strip}>
+              <div className={mt.stripItem} data-live={(drawPhase && m.stock.length > 0) || undefined}>
                 <button type="button" className={s.pile} style={{ "--cw": `${cwPile}px`, "--ch": `${Math.round(cwPile * 1.4)}px` } as CSSProperties} data-empty={!m.stock.length || undefined} data-can={(drawPhase && m.stock.length > 0) || undefined} data-hint={hint?.stock || undefined} disabled={!drawPhase || !m.stock.length} onClick={onDraw} aria-label={`${t.drawBtn} (${m.stock.length})`}>
                   {m.stock.length > 0 && <CardBack sponsor={sponsorBack ?? null} />}
                   <span className={s.count}>{m.stock.length}</span>
                 </button>
                 {t.stock}
               </div>
-              <div className={s.pileBox}>
+              <div className={mt.stripItem} data-live={canTake || undefined}>
                 <button type="button" className={s.pile} style={{ "--cw": `${cwPile}px`, "--ch": `${Math.round(cwPile * 1.4)}px` } as CSSProperties} data-empty={top === null || undefined} data-can={canTake || undefined} data-hint={hint?.pile || undefined} disabled={!drawPhase} onClick={onTake} aria-label={`${t.takeBtn} (${m.discard.length})`}>
                   {top !== null && <Pip c={top} cw={cwPile} joker={t.joker} />}
                   {m.discard.length > 0 && <span className={s.count}>{m.discard.length}</span>}
@@ -788,31 +795,67 @@ export function Scala40({ locale }: { locale: Locale }) {
             </div>
 
             {staged.length > 0 && (
-              <div className={s.staged}>
-                <span>{t.stagedLine(stagedPts)}</span>
-                {staged.map((g, i) => (
-                  <span key={i} style={{ display: "inline-flex" }}>
-                    {g.map((cd, k) => (
-                      <Pip key={cd} c={cd} cw={cwMeld} joker={t.joker} compact className={k ? s.over : undefined} />
-                    ))}
-                  </span>
-                ))}
-              </div>
+              <section className={`${mt.zone} ${mt.mine} ${s.stagedZone}`} aria-label={t.stagedLine(stagedPts)}>
+                <p className={mt.zoneHead}>
+                  <span>{t.stagedLine(stagedPts)}</span>
+                </p>
+                <div className={s.staged}>
+                  {staged.map((g, i) => (
+                    <span key={i} style={{ display: "inline-flex" }}>
+                      {g.map((cd, k) => (
+                        <Pip key={cd} c={cd} cw={cwMeld} joker={t.joker} compact className={k ? s.over : undefined} />
+                      ))}
+                    </span>
+                  ))}
+                </div>
+              </section>
             )}
 
-            <div className={s.preview} data-bad={(note?.bad || preview?.bad) || undefined} aria-live="polite">
-              {note?.text ?? preview?.text ?? ""}
+            <div className={mt.actions}>
+              <p className={mt.prompt} data-on={myTurn || undefined} data-bad={(note?.bad || preview?.bad) || undefined} aria-live="polite">
+                {note?.text || preview?.text || (drawPhase ? t.yourDraw : turnLabel)}
+              </p>
+              <div className={mt.btns}>
+                <button type="button" className={mt.btn} onClick={() => setByRank((x) => !x)}>
+                  {t.sort}
+                </button>
+                {staged.length > 0 ? (
+                  <>
+                    <button type="button" className={mt.btn} onClick={() => setStaged([])}>
+                      {t.undoBtn}
+                    </button>
+                    <button type="button" className={mt.btn} disabled={!myTurn || sel.length < 3 || !arrange(sel)} onClick={onLay}>
+                      {t.stageBtn}
+                    </button>
+                    <button type="button" className={`${mt.btn} ${mt.gold}`} disabled={!myTurn || stagedPts < OPEN_POINTS} onClick={onOpen}>
+                      {t.openBtn(stagedPts)}
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <button type="button" className={`${mt.btn} ${mt.gold}`} disabled={!myTurn || m.phase !== "play" || sel.length < 3 || !arrange(sel)} onClick={onLay}>
+                      {opened ? t.layBtn : t.stageBtn}
+                    </button>
+                    <button type="button" className={mt.btn} disabled={!myTurn || m.phase !== "play" || meldTargets.size === 0} onClick={() => onAttach([...meldTargets][0])}>
+                      {t.addBtn}
+                    </button>
+                  </>
+                )}
+                <button type="button" className={mt.btn} disabled={!myTurn || m.phase !== "play" || sel.length !== 1 || staged.length > 0} onClick={() => onDiscard()}>
+                  {t.discardBtn}
+                </button>
+              </div>
             </div>
 
-            <div className={s.hand}>
+            <div className={mt.hand}>
               {handRows.map((row, ri) => (
-                <div key={ri} className={s.handRow}>
+                <div key={ri} className={mt.handRow}>
                   {row.map((cd) => (
                     <button
                       key={cd}
                       type="button"
                       className={s.hc}
-                      style={{ "--cw": `${cwHand}px`, "--ch": `${Math.round(cwHand * 1.4)}px`, "--over": -0.4 } as CSSProperties}
+                      style={{ "--cw": `${cwHand}px`, "--ch": `${Math.round(cwHand * 1.4)}px`, "--over": over } as CSSProperties}
                       data-sel={sel.includes(cd) || undefined}
                       data-hint={hintCards.has(cd) || undefined}
                       data-shake={shake === cd || undefined}
@@ -820,42 +863,11 @@ export function Scala40({ locale }: { locale: Locale }) {
                       aria-label={cardText(cd, t.joker)}
                       onClick={() => onCard(cd)}
                     >
-                      <Pip c={cd} cw={cwHand} joker={t.joker} compact={cwHand < 50} />
+                      <Pip c={cd} cw={cwHand} joker={t.joker} />
                     </button>
                   ))}
                 </div>
               ))}
-            </div>
-
-            <div className={s.buttons}>
-              <button type="button" className={`${s.btn} ${s.ghost}`} onClick={() => setByRank((x) => !x)}>
-                {t.sort}
-              </button>
-              {staged.length > 0 ? (
-                <>
-                  <button type="button" className={`${s.btn} ${s.ghost}`} onClick={() => setStaged([])}>
-                    {t.undoBtn}
-                  </button>
-                  <button type="button" className={s.btn} disabled={!myTurn || sel.length < 3 || !arrange(sel)} onClick={onLay}>
-                    {t.stageBtn}
-                  </button>
-                  <button type="button" className={s.btn} disabled={!myTurn || stagedPts < OPEN_POINTS} onClick={onOpen}>
-                    {t.openBtn(stagedPts)}
-                  </button>
-                </>
-              ) : (
-                <>
-                  <button type="button" className={s.btn} disabled={!myTurn || m.phase !== "play" || sel.length < 3 || !arrange(sel)} onClick={onLay}>
-                    {opened ? t.layBtn : t.stageBtn}
-                  </button>
-                  <button type="button" className={s.btn} disabled={!myTurn || m.phase !== "play" || meldTargets.size === 0} onClick={() => onAttach([...meldTargets][0])}>
-                    {t.addBtn}
-                  </button>
-                </>
-              )}
-              <button type="button" className={s.btn} disabled={!myTurn || m.phase !== "play" || sel.length !== 1 || staged.length > 0} onClick={() => onDiscard()}>
-                {t.discardBtn}
-              </button>
             </div>
 
             {m.phase === "handEnd" && m.result && (
@@ -923,7 +935,7 @@ export function Scala40({ locale }: { locale: Locale }) {
                 )}
               </div>
             )}
-          </div>
+          </>
         )}
       </div>
       {online && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}

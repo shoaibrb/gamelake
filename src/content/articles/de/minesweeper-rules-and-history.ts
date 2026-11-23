@@ -62,7 +62,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Die Stufen auf GameLake sind für Handybildschirme gemacht: **Leicht** hat 9×9 Felder mit 10 Kugelfischen (der Version des Sees von Minen), **Mittel** 14×10 mit 21 und **Schwer** 18×12 mit 36. Außerdem gibt es ein Tagesrätsel, das für alle Spieler gleich ist.",
+          text: "Die Stufen auf GameLake sind für Handybildschirme gemacht: **Leicht** hat 9×9 Felder mit 10 Minen, **Mittel** 14×10 mit 21 und **Schwer** 18×12 mit 36. Außerdem gibt es ein Tagesrätsel, das für alle Spieler gleich ist.",
         },
       ],
     },

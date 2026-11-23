@@ -10,7 +10,7 @@ const article: Article = {
   published: "2026-10-31",
   updated: "2026-11-08",
   answer:
-    "In Bubble Shooter you aim a launcher at the bottom of the screen and fire coloured bubbles up at the field. A bubble sticks where it touches, and when it joins **three or more of the same colour**, they pop. Bubbles left with nothing holding them up **fall** into score pockets for bonus points. Each level gives you a **limited number of shots** and a **goal**: clear the board, free the trapped baby turtles, drop a number of bubbles or reach a score.",
+    "In Bubble Shooter you aim a launcher at the bottom of the screen and fire coloured bubbles up at the field. A bubble sticks where it touches, and when it joins **three or more of the same colour**, they pop. Bubbles left with nothing holding them up **fall** into score pockets for bonus points. Each level gives you a **limited number of shots** and a **goal**: clear the board, free the trapped lanterns, drop a number of bubbles or reach a score.",
   sections: [
     {
       heading: "The goal",
@@ -23,7 +23,7 @@ const article: Article = {
           type: "ul",
           items: [
             "**Clear the board:** pop or drop every bubble.",
-            "**Free the turtles:** baby turtles are trapped in bubbles. Make each one fall by cutting away what holds it up.",
+            "**Free the lanterns:** lanterns are trapped in bubbles. Make each one fall by cutting away what holds it up.",
             "**Drop bubbles:** knock a set number of bubbles loose.",
             "**Reach a score:** get to the points shown before your shots run out.",
           ],
@@ -76,7 +76,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "On GameLake the bubbles glow softly against the night board, and every colour has its own symbol: a rose heart, honey star, lime leaf, sky-blue drop, lilac moon and peach flower, so you can match by shape as well as colour.",
+          text: "On GameLake the bubbles look like glass balls against the night board, and every colour has its own symbol: a coral heart, gold star, green leaf, blue drop, violet moon and orange flower, so you can match by shape as well as colour.",
         },
       ],
     },
@@ -190,7 +190,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "There is no last level. Easy, Medium and Hard are each their own journey of levels 1, 2, 3 and on, and your progress and stars are saved separately for each. Every level is built from a shape (rows, heart, diamond, arch, columns, zigzag, funnel, rings or wings) and is the same for every player, so you can compare scores with friends. Difficulty rises step by step: more colours, more rows, more special bubbles and, later, a dropping ceiling. **Every 10th level is a Boss level** with an extra colour, an extra row, a faster ceiling and trapped turtles to free.",
+          text: "There is no last level. Easy, Medium and Hard are each their own journey of levels 1, 2, 3 and on, and your progress and stars are saved separately for each. Every level is built from a shape (rows, heart, diamond, arch, columns, zigzag, funnel, rings or wings) and is the same for every player, so you can compare scores with friends. Difficulty rises step by step: more colours, more rows, more special bubbles and, later, a dropping ceiling. **Every 10th level is a Boss level** with an extra colour, an extra row, a faster ceiling and trapped lanterns to free.",
         },
         {
           type: "table",
@@ -215,7 +215,7 @@ const article: Article = {
           rows: [
             ["Each bubble that pops", "50"],
             ["Each bubble that falls", "80, plus its pocket (100 to 500)"],
-            ["Each turtle you free", "500"],
+            ["Each lantern you free", "500"],
             ["Each shot left when you win", "150"],
             ["Clearing the whole board", "1,000 bonus"],
           ],
@@ -238,11 +238,11 @@ const article: Article = {
         {
           type: "ol",
           items: [
-            "**Read the goal first.** On a turtle level, only the bubbles holding the turtles up really matter.",
+            "**Read the goal first.** On a lantern level, only the bubbles holding the lanterns up really matter.",
             "**Aim for what holds things up.** Popping three bubbles near the top can drop a whole bunch, for far more points than popping three at the bottom.",
             "**Use the walls.** A bank shot gets your bubble behind blockers and under overhangs.",
             "**Check the next bubble before you shoot.** If the current one has nowhere good to go, swap.",
-            "**Stuck? Tap Teach me.** Hops the turtle, sitting beside the launcher, shows you the best shot and explains why.",
+            "**Stuck? Tap Teach me.** Hops shows you the best shot and explains why.",
           ],
         },
         {
@@ -266,8 +266,8 @@ const article: Article = {
       "They never end. Easy, Medium and Hard each have their own endless run of levels, built from shapes and the same for everyone, with a Boss level every 10th level.",
     ],
     [
-      "How do I free the turtles?",
-      "Make their bubbles fall. Turtle bubbles don't match any colour, so pop or cut away the bubbles that connect each turtle to the ceiling and it drops free.",
+      "How do I free the lanterns?",
+      "Make their bubbles fall. Lantern bubbles don't match any colour, so pop or cut away the bubbles that connect each lantern to the ceiling and it drops free.",
     ],
     [
       "How do I get boosters?",

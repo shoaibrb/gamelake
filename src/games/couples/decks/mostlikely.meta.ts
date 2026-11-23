@@ -14,7 +14,8 @@ export const mostlikely: DeckMeta = {
     pl: "Kto z nas bardziej?",
     nl: "Wie zou eerder…?",
     sv: "Vem är mest trolig att…?",
-    ja: "一番〜しそうなのは？"
+    ja: "一番〜しそうなのは？",
+    ko: "누가 더 할 것 같아?"
   },
   "slug": {
     "en": "whos-more-likely-to-questions",
@@ -27,7 +28,8 @@ export const mostlikely: DeckMeta = {
     pl: "kto-z-nas-bardziej",
     nl: "wie-is-het-meest-waarschijnlijk",
     sv: "vem-ar-mest-trolig",
-    ja: "ichiban-shisou"
+    ja: "ichiban-shisou",
+    ko: "whos-more-likely-to-questions"
   },
   "blurb": {
     "en": "Count to three and point: you or your partner? 100 playful 'who's more likely to' questions for couples.",
@@ -40,7 +42,8 @@ export const mostlikely: DeckMeta = {
     pl: "Odliczcie do trzech i wskażcie palcem: ty czy druga połówka? 100 zabawnych pytań „kto z nas bardziej” dla par.",
     nl: "Tel tot drie en wijs aan: jij of je partner? 100 speelse ‘wie zou eerder…’-vragen voor koppels.",
     sv: "Räkna till tre och peka: du eller din partner? 100 lekfulla ”vem är mest trolig att”-frågor för par.",
-    ja: "3つ数えて指さそう：あなたか、パートナーか。カップル向けの「一番〜しそうなのは？」質問が100問。"
+    ja: "3つ数えて指さそう：あなたか、パートナーか。カップル向けの「一番〜しそうなのは？」質問が100問。",
+    ko: "셋을 세고 가리키기: 나야, 너야? 커플을 위한 '누가 더 할 것 같아' 질문 100개."
   },
   "quickstart": {
     "en": [
@@ -97,6 +100,11 @@ export const mostlikely: DeckMeta = {
       "カードを読んで、いっしょに3つ数えます。",
       "せーので、あなたかパートナーか、「この人だ」と思うほうを指さします。",
       "一致してもしなくても、理由やエピソードを話して笑い合いましょう。"
+    ],
+    ko: [
+      "카드를 읽고 함께 셋을 세세요.",
+      "둘 다 그럴 것 같은 사람을 가리켜요: 나 또는 상대.",
+      "같든 다르든 그 뒤에 숨은 이야기를 나누며 웃어요."
     ]
   },
   "intro": {
@@ -110,7 +118,8 @@ export const mostlikely: DeckMeta = {
     pl: "Każda karta pyta, kto z was bardziej skłonny jest coś zrobić. Przeczytajcie ją na głos, odliczcie do trzech i oboje wskażcie, kogo typujecie: siebie czy drugą osobę. Zgadzacie się czy nie, zawsze jest jakaś historia do opowiedzenia.",
     nl: "Elke kaart vraagt wie van jullie eerder iets zou doen. Lees de kaart hardop voor, tel tot drie en wijs allebei aan wie het volgens jou is: jezelf of je partner. Eens of niet, er is altijd een verhaal te vertellen.",
     sv: "Varje kort frågar vem som är mest trolig att göra något. Läs högt, räkna till tre och peka sedan båda på den ni tror det är: dig själv eller din partner. Håller ni med eller inte finns det alltid en historia att berätta.",
-    ja: "カードには「どっちが〜しそう？」というお題が出ます。声に出して読んだら、3つ数えて、せーので自分かパートナーのどちらかを指さしましょう。答えが合っても合わなくても、きっと話が盛り上がります。"
+    ja: "カードには「どっちが〜しそう？」というお題が出ます。声に出して読んだら、3つ数えて、せーので自分かパートナーのどちらかを指さしましょう。答えが合っても合わなくても、きっと話が盛り上がります。",
+    ko: "카드마다 누가 더 그럴 것 같은지 물어요. 소리 내어 읽고 셋을 센 다음, 둘 다 그럴 것 같은 사람을 가리키세요: 나 아니면 상대. 같든 다르든 언제나 할 이야기가 생겨요."
   },
   "hint": {
     "en": "Read it out loud, count to three and both point: you or your partner.",
@@ -123,7 +132,8 @@ export const mostlikely: DeckMeta = {
     pl: "Przeczytajcie na głos, odliczcie do trzech i wskażcie: ty czy druga osoba.",
     nl: "Lees de kaart hardop voor, tel tot drie en wijs allebei aan: jij of je partner.",
     sv: "Läs högt, räkna till tre och peka båda två: du eller din partner.",
-    ja: "声に出して読み、3つ数えてせーので指さそう。あなたか、パートナーか。"
+    ja: "声に出して読み、3つ数えてせーので指さそう。あなたか、パートナーか。",
+    ko: "소리 내어 읽고 셋을 센 뒤 둘 다 가리키세요: 나 또는 상대."
   },
   "packs": [
     {
@@ -139,7 +149,8 @@ export const mostlikely: DeckMeta = {
         pl: "Codzienność",
         nl: "Dagelijks leven",
         sv: "Vardagsliv",
-        ja: "毎日の暮らし"
+        ja: "毎日の暮らし",
+        ko: "일상"
       },
       "eg": {
         "en": "Keys, being late, cooking",
@@ -152,7 +163,8 @@ export const mostlikely: DeckMeta = {
         pl: "Klucze, spóźnienia, gotowanie",
         nl: "Sleutels, te laat komen, koken",
         sv: "Nycklar, att komma sent, matlagning",
-        ja: "鍵、遅刻、料理"
+        ja: "鍵、遅刻、料理",
+        ko: "열쇠, 지각, 요리"
       }
     },
     {
@@ -168,7 +180,8 @@ export const mostlikely: DeckMeta = {
         pl: "Dla zabawy",
         nl: "Gewoon voor de lol",
         sv: "Bara på skoj",
-        ja: "お楽しみ"
+        ja: "お楽しみ",
+        ko: "그냥 재미로"
       },
       "eg": {
         "en": "Dancing, karaoke, pranks",
@@ -181,7 +194,8 @@ export const mostlikely: DeckMeta = {
         pl: "Taniec, karaoke, psikusy",
         nl: "Dansen, karaoke, grappen",
         sv: "Dans, karaoke, bus",
-        ja: "ダンス、カラオケ、いたずら"
+        ja: "ダンス、カラオケ、いたずら",
+        ko: "춤, 노래방, 장난"
       }
     },
     {
@@ -197,7 +211,8 @@ export const mostlikely: DeckMeta = {
         pl: "Miłość i romantyzm",
         nl: "Liefde en romantiek",
         sv: "Kärlek och romantik",
-        ja: "愛とロマンス"
+        ja: "愛とロマンス",
+        ko: "사랑과 로맨스"
       },
       "eg": {
         "en": "Sweet gestures, surprises",
@@ -210,7 +225,8 @@ export const mostlikely: DeckMeta = {
         pl: "Czułe gesty, niespodzianki",
         nl: "Lieve gebaren, verrassingen",
         sv: "Fina gester, överraskningar",
-        ja: "甘いしぐさ、サプライズ"
+        ja: "甘いしぐさ、サプライズ",
+        ko: "다정한 행동, 깜짝 이벤트"
       }
     },
     {
@@ -226,7 +242,8 @@ export const mostlikely: DeckMeta = {
         pl: "Wielkie plany",
         nl: "Grote levensplannen",
         sv: "Stora livet",
-        ja: "人生の大きな話"
+        ja: "人生の大きな話",
+        ko: "인생의 큰일"
       },
       "eg": {
         "en": "Adventure, money, dreams",
@@ -239,7 +256,8 @@ export const mostlikely: DeckMeta = {
         pl: "Przygoda, pieniądze, marzenia",
         nl: "Avontuur, geld, dromen",
         sv: "Äventyr, pengar, drömmar",
-        ja: "冒険、お金、夢"
+        ja: "冒険、お金、夢",
+        ko: "모험, 돈, 꿈"
       }
     }
   ],

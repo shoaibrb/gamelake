@@ -177,7 +177,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Am Anfang ist das viel Zählerei. Deshalb zeigt [Kalaha auf GameLake](/de/spiele/kalaha-spiel/) auf jeder Mulde die Zahl der Steine und beim Verteilen in Limettengrün, wie viele du noch in der Hand hast. Spiel auf Leicht gegen Hops, um das Zählen zu üben, drück auf **Zeig's mir**, wenn du unsicher bist, und wechsle dann auf Schwer: Dort rechnet Hops etwa elf Züge voraus. Kennst du die Grundlagen, wartet im Tagesrätsel jeden Tag ein neues Endspiel auf dich.",
+          text: "Am Anfang ist das viel Zählerei. Deshalb zeigt [Kalaha auf GameLake](/de/spiele/kalaha-spiel/) auf jeder Mulde die Zahl der Steine und beim Verteilen in Gold, wie viele du noch in der Hand hast. Spiel auf Leicht gegen Hops, um das Zählen zu üben, drück auf **Zeig's mir**, wenn du unsicher bist, und wechsle dann auf Schwer: Dort rechnet Hops etwa elf Züge voraus. Kennst du die Grundlagen, wartet im Tagesrätsel jeden Tag ein neues Endspiel auf dich.",
         },
       ],
     },

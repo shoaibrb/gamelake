@@ -47,7 +47,7 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: ONLINE_FLEET,
-          alt: "Ein See mit 10 mal 10 Feldern, Buchstaben A bis J und Zahlen 1 bis 10, mit fünf Holzbooten der Längen 5, 4, 3, 3 und 2. Kein Boot berührt ein anderes, auch nicht an den Ecken.",
+          alt: "Eine Seekarte mit 10 mal 10 Feldern, Buchstaben A bis J und Zahlen 1 bis 10, mit fünf Holzbooten der Längen 5, 4, 3, 3 und 2. Kein Boot berührt ein anderes, auch nicht an den Ecken.",
           caption: "Eine gültige Flotte: fünf gerade Boote, die sich nie berühren. Misch, bis sie dir gefällt, dann Fertig!",
         },
         {
@@ -71,7 +71,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Gerade kein Freund da? Wähle **Schnelles Spiel**. GameLake bringt dich mit der nächsten Person zusammen, die eine Partie Schiffe versenken sucht. Kommt in **20 Sekunden** niemand, setzt sich Hops hin und du spielst gegen ihn. Du starrst also nie auf einen leeren See.",
+          text: "Gerade kein Freund da? Wähle **Schnelles Spiel**. GameLake bringt dich mit der nächsten Person zusammen, die eine Partie Schiffe versenken sucht. Kommt in **20 Sekunden** niemand, setzt sich Hops hin und du spielst gegen ihn. Du starrst also nie auf ein leeres Meer.",
         },
         {
           type: "p",
@@ -95,7 +95,7 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: ONLINE_MIDGAME,
-          alt: "Der See des Gegners mitten in der Partie. Ein versenktes 3er-Boot von B5 bis D5, die Felder drumherum durchgestrichen. Zwei Treffer übereinander auf I5 und I6, darüber und darunter I4 und I7 als nächste Schüsse markiert.",
+          alt: "Das Meer des Gegners mitten in der Partie. Ein versenktes 3er-Boot von B5 bis D5, die Felder drumherum durchgestrichen. Zwei Treffer übereinander auf I5 und I6, darüber und darunter I4 und I7 als nächste Schüsse markiert.",
           caption: "Ein Boot versenkt (die durchgestrichenen Felder müssen Wasser sein) und zwei Treffer in einer Spalte: als Nächstes I4 oder I7.",
         },
         {

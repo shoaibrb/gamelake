@@ -1,5 +1,6 @@
-/* Shut the Box: a wooden box with a row of maple tiles on a brass hinge, green felt for the dice, players on top
- * and the Roll button below. The dice themselves come from Farkle's Dice. */
+/* "Harbour Tavern" (Shoaib approved the "Dice and party games: own frame" canvas, 21 Nov 2026): an oak box with a row of
+ * cream tiles on a brass hinge, green felt for the dice, harbour-blue player chips, brass for the Roll button. The dice
+ * themselves come from Farkle's Dice, painted cream with harbour-blue pips. */
 .wrap {
   position: relative;
   z-index: 1;
@@ -12,6 +13,16 @@
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
   --d: clamp(40px, 11.5vw, 54px);
+  --brass: #d9a85b;
+  --navy: #1d3b4a;
+  --die-a: #fffbf0;
+  --die-b: #fbf5e6;
+  --die-c: #e3d8bf;
+  --pip: #1d3b4a;
+  --pip-hi: #4d7486;
+  --pip1: #1d3b4a;
+  --pip1-hi: #4d7486;
+  --pip1-lo: #0f2129;
 }
 
 /* ---------- players ---------- */
@@ -35,8 +46,8 @@
   min-height: 40px;
   padding: 6px 9px;
   border-radius: 12px;
-  background: #122630;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+  background: #122833;
+  box-shadow: inset 0 0 0 1px rgba(217, 168, 91, 0.16);
   transition:
     box-shadow 0.25s,
     background 0.25s;
@@ -54,14 +65,14 @@
   font-size: 13.5px;
 }
 .chipOn {
-  background: #1b2a3f;
+  background: #1d3b4a;
   box-shadow: inset 0 0 0 2px var(--pc);
 }
 .chipShut {
-  box-shadow: inset 0 0 0 2px #f2b86b;
+  box-shadow: inset 0 0 0 2px var(--brass);
 }
 .chipShut .chipVal {
-  color: #f2b86b;
+  color: var(--brass);
 }
 .chipPar {
   opacity: 0.9;
@@ -97,17 +108,17 @@
   background:
     repeating-linear-gradient(92deg, rgba(255, 236, 205, 0.035) 0 2px, transparent 2px 11px),
     repeating-linear-gradient(88deg, rgba(0, 0, 0, 0.06) 0 1px, transparent 1px 29px),
-    linear-gradient(180deg, #8a5a36 0%, #714630 52%, #5a361f 100%);
+    linear-gradient(180deg, #b07a46 0%, #93643a 52%, #7a4f2a 100%);
   box-shadow:
-    inset 0 1px 0 rgba(255, 230, 190, 0.28),
-    inset 0 -3px 0 rgba(0, 0, 0, 0.25),
-    0 12px 26px rgba(2, 14, 20, 0.45);
+    inset 0 1px 0 rgba(255, 230, 190, 0.32),
+    inset 0 0 0 4px #5a3818,
+    0 18px 34px rgba(2, 14, 20, 0.5);
   transition: box-shadow 0.6s;
 }
 .boxShut {
   box-shadow:
-    inset 0 1px 0 rgba(255, 230, 190, 0.28),
-    inset 0 -3px 0 rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255, 230, 190, 0.32),
+    inset 0 0 0 4px #5a3818,
     0 0 0 2px rgba(242, 184, 107, 0.55),
     0 0 34px rgba(242, 184, 107, 0.3),
     0 12px 26px rgba(2, 14, 20, 0.45);
@@ -121,7 +132,7 @@
   gap: clamp(3px, 1.1vw, 7px);
   padding: 10px 8px 8px;
   border-radius: 12px 12px 6px 6px;
-  background: linear-gradient(180deg, #3b2314, #2c190d);
+  background: linear-gradient(180deg, #4a2f18, #3a2410);
   box-shadow:
     inset 0 4px 9px rgba(0, 0, 0, 0.55),
     inset 0 0 0 1px rgba(0, 0, 0, 0.3);
@@ -174,7 +185,7 @@
   cursor: pointer;
 }
 .tile:focus-visible {
-  outline: 3px solid #eef3fa;
+  outline: 3px solid #fff2c8;
   outline-offset: 2px;
   border-radius: 8px;
 }
@@ -204,7 +215,7 @@
 .front {
   background:
     radial-gradient(120% 60% at 50% 0%, rgba(255, 255, 255, 0.4), transparent 70%),
-    linear-gradient(180deg, #f6e7c8 0%, #ebd3a6 58%, #d8b984 100%);
+    linear-gradient(180deg, #f3e3c0 0%, #e8d3a8 58%, #dcc391 100%);
   box-shadow:
     inset 0 1px 0 #fff6e0,
     inset 0 -3px 0 rgba(90, 55, 25, 0.22),
@@ -214,8 +225,8 @@
     filter 0.2s;
 }
 .front b {
-  color: #4a2c16;
-  font: 700 clamp(17px, 5.2vw, 25px) / 1 var(--font-display);
+  color: #3a2410;
+  font: 700 clamp(17px, 5.2vw, 25px) / 1 "Playfair Display", Georgia, serif;
   text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
 }
 .box[data-tiles="12"] .front b {
@@ -226,7 +237,7 @@
   padding-bottom: 6px;
   background:
     repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 5px),
-    linear-gradient(180deg, #5f3c23, #472c18);
+    linear-gradient(180deg, #8a6236, #6a4826);
   box-shadow:
     inset 0 0 0 1px rgba(0, 0, 0, 0.3),
     inset 0 2px 5px rgba(0, 0, 0, 0.45);
@@ -254,7 +265,7 @@
   position: absolute;
   inset: -5px;
   border-radius: 10px 10px 7px 7px;
-  border: 2.5px dashed #eef3fa;
+  border: 2.5px dashed #fff2c8;
   animation: ring 1s ease-in-out infinite;
   pointer-events: none;
 }
@@ -274,7 +285,7 @@
   background:
     radial-gradient(120% 90% at 50% 15%, rgba(255, 255, 255, 0.09), transparent 60%),
     repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.035) 0 2px, transparent 2px 5px),
-    linear-gradient(170deg, #23604f, #174638 70%, #123a2f);
+    radial-gradient(ellipse at 50% 40%, #2f7a55, #164430);
   box-shadow:
     inset 0 3px 10px rgba(0, 0, 0, 0.45),
     inset 0 0 0 1px rgba(0, 0, 0, 0.25);
@@ -342,7 +353,7 @@
   left: 8%;
   height: 26%;
   border-radius: 50%;
-  background: rgba(0, 25, 18, 0.5);
+  background: rgba(0, 20, 14, 0.5);
   filter: blur(3px);
 }
 .thrown {
@@ -365,8 +376,8 @@
   transform: translate(-50%, -50%);
 }
 .flashShut {
-  color: #f2b86b;
-  font: 700 clamp(30px, 9vw, 46px) / 1 var(--font-display);
+  color: var(--brass);
+  font: 700 clamp(30px, 9vw, 46px) / 1 "Playfair Display", Georgia, serif;
   text-shadow:
     0 2px 0 rgba(10, 24, 30, 0.7),
     0 0 22px rgba(242, 184, 107, 0.45);
@@ -379,10 +390,10 @@
   gap: 3px;
   padding: 8px 18px 9px;
   border-radius: 14px;
-  background: rgba(8, 13, 22, 0.86);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
-  color: #eef3fa;
-  font: 700 30px/1 var(--font-display);
+  background: rgba(15, 33, 41, 0.9);
+  box-shadow: inset 0 0 0 1px rgba(217, 168, 91, 0.3);
+  color: #f3ecdc;
+  font: 700 30px/1 "Playfair Display", Georgia, serif;
   animation: stuckIn 1.7s ease-out forwards;
 }
 .flashStuck small {
@@ -404,7 +415,7 @@
   gap: 3px;
   padding: 3px;
   border-radius: 14px;
-  background: #111b2a;
+  background: #122833;
 }
 .segBtn {
   min-width: 60px;
@@ -419,14 +430,14 @@
   cursor: pointer;
 }
 .segBtn[aria-pressed="true"] {
-  background: #1f3e4b;
+  background: #2a5266;
   color: var(--ink);
 }
 .segBtn:disabled {
   cursor: default;
 }
 .segHint {
-  outline: 2px dashed #eef3fa;
+  outline: 2px dashed #fff2c8;
   outline-offset: -4px;
 }
 .rollBtn {
@@ -440,8 +451,8 @@
   padding: 0 14px;
   border: 0;
   border-radius: 14px;
-  background: var(--splash);
-  color: var(--on-splash);
+  background: linear-gradient(180deg, #e8bd76, #d9a85b);
+  color: #122833;
   font: 700 18px var(--font-display);
   cursor: pointer;
   transition:
@@ -457,8 +468,8 @@
 }
 .rollHint:not(:disabled) {
   box-shadow:
-    0 0 0 3px #0d1420,
-    0 0 0 5px #eef3fa;
+    0 0 0 3px #0f2129,
+    0 0 0 5px #fff2c8;
 }
 .side {
   display: inline-flex;
@@ -472,112 +483,24 @@
   padding: 0 6px;
   border: 0;
   border-radius: 14px;
-  background: #1f3e4b;
+  background: #1d3b4a;
   color: var(--ink);
   font: 600 11px var(--font-sans);
   cursor: pointer;
 }
 .sideOn {
-  box-shadow: inset 0 0 0 2px #f2b86b;
-  color: #f2b86b;
+  box-shadow: inset 0 0 0 2px var(--brass);
+  color: var(--brass);
 }
 .sideLabel {
   line-height: 1.1;
 }
 
-/* ---------- who's playing ---------- */
-.setupLayer {
-  position: absolute;
-  inset: 0;
-  z-index: 6;
-  display: grid;
-  place-items: center;
-  overflow-y: auto;
-  padding: 12px;
-  background: rgba(6, 21, 30, 0.5);
-}
-.setup {
-  width: min(370px, 100%);
-  padding: 16px 14px 14px;
-  border-radius: 18px;
-  background: #1b2a3f;
-  color: var(--ink);
-  text-align: center;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
-}
-.setup h2 {
-  margin: 0;
-  font: 700 22px var(--font-display);
-}
-.setup p {
-  margin: 4px 0 12px;
-  color: var(--ink-muted);
-  font-size: 14px;
-  line-height: 1.35;
-}
-.counts {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  margin-bottom: 8px;
-}
-.tilesPick {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-}
-.pickBtn {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  min-height: 52px;
-  padding: 9px 4px;
-  border: 0;
-  border-radius: 14px;
-  background: #111b2a;
-  color: var(--ink);
-  cursor: pointer;
-}
-.pickBtn[aria-pressed="true"] {
-  box-shadow: inset 0 0 0 2px #f2b86b;
-}
-.pickBtn:focus-visible,
-.go:focus-visible,
 .segBtn:focus-visible,
 .rollBtn:focus-visible,
 .side:focus-visible {
-  outline: 3px solid #eef3fa;
+  outline: 3px solid #fff2c8;
   outline-offset: 2px;
-}
-.pickBtn b {
-  font: 700 14px var(--font-sans);
-}
-.pickBtn small {
-  min-height: 1.2em;
-  color: var(--ink-muted);
-  font-size: 11px;
-  line-height: 1.2;
-}
-.faces {
-  display: flex;
-  justify-content: center;
-}
-.faces .chipAv + .chipAv {
-  margin-left: -5px;
-  box-shadow: 0 0 0 2px #111b2a;
-}
-.go {
-  width: 100%;
-  min-height: 52px;
-  margin-top: 12px;
-  border: 0;
-  border-radius: 14px;
-  background: var(--splash);
-  color: var(--on-splash);
-  font: 700 19px var(--font-display);
-  cursor: pointer;
 }
 
 /* ---------- wide screens ---------- */
@@ -703,5 +626,19 @@
   }
   .flap {
     transition-duration: 0.01s;
+  }
+}
+
+/* full screen on a computer: the box grows into the room the frame measured (--room-w / --room-h) */
+@media (min-width: 760px) {
+  :global(html.gl-full) [data-room-table] .wrap {
+    width: min(calc(var(--room-w, 860px) - 40px), calc((var(--room-h, 600px) - 140px) * 1.45), 960px);
+    --d: clamp(58px, calc(var(--room-h, 600px) / 10), 84px);
+  }
+  :global(html.gl-full) [data-room-table] .tile {
+    height: clamp(96px, calc(var(--room-h, 600px) / 6.5), 150px);
+  }
+  :global(html.gl-full) [data-room-table] .front b {
+    font-size: clamp(30px, calc(var(--room-h, 600px) / 18), 46px);
   }
 }

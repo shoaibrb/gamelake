@@ -7,11 +7,11 @@ const article: TranslatedArticle = {
   title: "Hau den Maulwurf Tipps: So knackst du den Highscore",
   seoTitle: "Hau den Maulwurf Tipps für den Highscore | GameLake",
   description:
-    "Mehr Punkte bei Hau den Maulwurf: Combos aufbauen, goldene Maulwürfe zuerst, den ältesten Maulwurf zuerst, Hand in der Mitte und nie die Schildkröte hauen.",
+    "Mehr Punkte bei Hau den Maulwurf: Combos aufbauen, goldene Maulwürfe zuerst, den ältesten Maulwurf zuerst, Hand in der Mitte und nie das Maulwurfbaby hauen.",
   published: "2026-11-01",
   updated: "2026-11-01",
   answer:
-    "Für einen Highscore bei Hau den Maulwurf **hältst du deine Combo am Leben**: Keinen einzigen Maulwurf entkommen zu lassen, bringt mehr als Tempo. Hau **goldene Maulwürfe zuerst**, nimm bei zwei Maulwürfen **den, der zuerst kam**, lass deine Hand **in der Mitte** des Felds ruhen und **hau nie die Schildkröte**, denn sie kostet Punkte und setzt deine Combo zurück.",
+    "Für einen Highscore bei Hau den Maulwurf **hältst du deine Combo am Leben**: Keinen einzigen Maulwurf entkommen zu lassen, bringt mehr als Tempo. Hau **goldene Maulwürfe zuerst**, nimm bei zwei Maulwürfen **den, der zuerst kam**, lass deine Hand **in der Mitte** des Felds ruhen und **hau nie das Maulwurfbaby**, denn es kostet Punkte und setzt deine Combo zurück.",
   sections: [
     {
       heading: "1. Wisse, was jedes Auftauchen wert ist",
@@ -31,7 +31,7 @@ const article: TranslatedArticle = {
               "Erhöht deine Combo um 1 und versteckt sich früher als ein brauner Maulwurf",
             ],
             [
-              "Schläfrige Schildkröte (blaue Schlafmütze)",
+              "Schlafendes Maulwurfbaby (blaue Schlafmütze)",
               "−25",
               "Setzt deine Combo auf null zurück",
             ],
@@ -42,7 +42,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Zwei Dinge fallen auf. Ein goldener Maulwurf ist so viel wert wie **fünf** braune, also ist er immer das erste Ziel. Und ein Schlag auf ein leeres Loch kostet nichts, du darfst also ruhig früh zuschlagen, wenn du sicher bist, dass gleich ein Loch aufgeht. Der einzige Schlag, der wehtut, ist der auf die Schildkröte.",
+          text: "Zwei Dinge fallen auf. Ein goldener Maulwurf ist so viel wert wie **fünf** braune, also ist er immer das erste Ziel. Und ein Schlag auf ein leeres Loch kostet nichts, du darfst also ruhig früh zuschlagen, wenn du sicher bist, dass gleich ein Loch aufgeht. Der einzige Schlag, der wehtut, ist der auf das Maulwurfbaby.",
         },
         {
           type: "diagram",
@@ -55,9 +55,9 @@ const article: TranslatedArticle = {
               { hole: 8, kind: "turtle", ring: "orange" },
             ],
           },
-          alt: "Ein Feld mit neun Löchern. Ein goldener Maulwurf im mittleren linken Loch ist limettengrün eingekreist und mit 1 markiert. Hinten ist ein brauner Maulwurf oben. Die Schildkröte mit Schlafmütze unten rechts ist orange eingekreist.",
+          alt: "Ein Feld mit neun Löchern. Ein goldener Maulwurf im mittleren linken Loch ist limettengrün eingekreist und mit 1 markiert. Hinten ist ein brauner Maulwurf oben. Das Maulwurfbaby mit Schlafmütze unten rechts ist orange eingekreist.",
           caption:
-            "Erst Gold (limettengrüner Ring), dann der braune Maulwurf. Der orange Ring heißt Finger weg: Das ist die Schildkröte.",
+            "Erst Gold (limettengrüner Ring), dann der braune Maulwurf. Der orange Ring heißt Finger weg: Das ist das Maulwurfbaby.",
         },
       ],
     },
@@ -85,7 +85,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Die Combo endet, wenn **sich ein brauner oder goldener Maulwurf versteckt, ohne getroffen zu werden**, oder wenn du die Schildkröte haust. Ein Schlag ins leere Loch unterbricht sie nicht. Das verändert, wie du spielen solltest: Zwanzig braune Maulwürfe in einer ununterbrochenen Serie bringen **480 Punkte**, dieselben zwanzig in kurzen Serien zu je vier nur 200. Einen Maulwurf mitten in einer langen Serie entwischen zu lassen, kostet dich viel mehr als die 10 Punkte, die er wert war.",
+          text: "Die Combo endet, wenn **sich ein brauner oder goldener Maulwurf versteckt, ohne getroffen zu werden**, oder wenn du das Maulwurfbaby haust. Ein Schlag ins leere Loch unterbricht sie nicht. Das verändert, wie du spielen solltest: Zwanzig braune Maulwürfe in einer ununterbrochenen Serie bringen **480 Punkte**, dieselben zwanzig in kurzen Serien zu je vier nur 200. Einen Maulwurf mitten in einer langen Serie entwischen zu lassen, kostet dich viel mehr als die 10 Punkte, die er wert war.",
         },
         {
           type: "tip",
@@ -147,18 +147,18 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "5. Hau nie die Schildkröte",
+      heading: "5. Hau nie das Maulwurfbaby",
       blocks: [
         {
           type: "p",
-          text: "Die schläfrige Schildkröte ist das Einzige im Spiel, das Tempo bestraft. Sie zu hauen kostet 25 Punkte und löscht deine Combo, ein einziger unachtsamer Schlag während einer Serie mit ×4 kann dich also Hunderte Punkte kosten. Schildkröten bleiben außerdem länger oben als Maulwürfe und kommen später in der Runde häufiger, genau dann, wenn du am schnellsten schlägst.",
+          text: "Das schlafende Maulwurfbaby ist das Einzige im Spiel, das Tempo bestraft. Es zu hauen kostet 25 Punkte und löscht deine Combo, ein einziger unachtsamer Schlag während einer Serie mit ×4 kann dich also Hunderte Punkte kosten. Maulwurfbabys bleiben außerdem länger oben als Maulwürfe und kommen später in der Runde häufiger, genau dann, wenn du am schnellsten schlägst.",
         },
         {
           type: "ul",
           items: [
-            "**Lerne ihre Form.** Die Schildkröte ist breiter als ein Maulwurf, grün, mit Panzer und blauer Schlafmütze. Maulwürfe sind schmal und braun (oder golden).",
-            "**Erst schauen, dann hauen.** Taucht im Augenwinkel etwas Grünes auf, ist das dein Zeichen, für einen Sekundenbruchteil langsamer zu werden.",
-            "**Lass sie in Ruhe.** Um die Schildkröte musst du dich nie kümmern. Sie sinkt von selbst wieder ab, und sie gehen zu lassen kostet nichts.",
+            "**Lerne es zu erkennen.** Das Maulwurfbaby ist kleiner und heller als die anderen, hat die Augen zu und trägt eine blaue Schlafmütze. Die Maulwürfe zum Hauen sind hellwach und braun (oder golden).",
+            "**Erst schauen, dann hauen.** Taucht im Augenwinkel eine blaue Schlafmütze auf, ist das dein Zeichen, für einen Sekundenbruchteil langsamer zu werden.",
+            "**Lass es in Ruhe.** Um das Maulwurfbaby musst du dich nie kümmern. Es sinkt von selbst wieder ab, und es gehen zu lassen kostet nichts.",
           ],
         },
       ],
@@ -168,11 +168,11 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Jedes Level verändert Feld und Tempo. Auf **Leicht** gibt es 6 Löcher, und die Maulwürfe bleiben anfangs fast zwei Sekunden oben. **Mittel** hat 9 Löcher und bis zu drei Maulwürfe gleichzeitig. **Schwer** hat 9 Löcher, und gegen Ende der Runde verstecken sich die Maulwürfe schon nach etwa einer halben Sekunde, dazu kommen mehr Schildkröten. Sterne gibt es für deine Punktzahl auf jedem Level, eine Runde mit drei Sternen auf Leicht ist also ein tolles Ziel, bevor du aufsteigst.",
+          text: "Jedes Level verändert Feld und Tempo. Auf **Leicht** gibt es 6 Löcher, und die Maulwürfe bleiben anfangs fast zwei Sekunden oben. **Mittel** hat 9 Löcher und bis zu drei Maulwürfe gleichzeitig. **Schwer** hat 9 Löcher, und gegen Ende der Runde verstecken sich die Maulwürfe schon nach etwa einer halben Sekunde, dazu kommen mehr Maulwurfbabys. Sterne gibt es für deine Punktzahl auf jedem Level, eine Runde mit drei Sternen auf Leicht ist also ein tolles Ziel, bevor du aufsteigst.",
         },
         {
           type: "p",
-          text: "Schalte **Zeig's mir** ein, um mit Hops zu üben: Er zeigt dir das nächste Loch, aus dem ein Maulwurf kommt, schon bevor es passiert, warnt dich, wenn die Schildkröte auftaucht, und macht die Runde etwas langsamer. Runden mit Hilfe zählen nicht für deinen Rekord, du kannst also frei ausprobieren. Wenn du so weit bist, bekommen im Modus **Täglich** alle dieselben Maulwürfe in denselben Löchern, das ist der fairste Weg, Punkte mit Freunden zu vergleichen, und im Tab **Wettlauf** spielst du gleichzeitig dieselbe Runde wie jemand anderes und seht beide live die Punkte des anderen.",
+          text: "Schalte **Zeig's mir** ein, um mit Hops zu üben: Er zeigt dir das nächste Loch, aus dem ein Maulwurf kommt, schon bevor es passiert, warnt dich, wenn das Maulwurfbaby auftaucht, und macht die Runde etwas langsamer. Runden mit Hilfe zählen nicht für deinen Rekord, du kannst also frei ausprobieren. Wenn du so weit bist, bekommen im Modus **Täglich** alle dieselben Maulwürfe in denselben Löchern, das ist der fairste Weg, Punkte mit Freunden zu vergleichen, und im Tab **Wettlauf** spielst du gleichzeitig dieselbe Runde wie jemand anderes und seht beide live die Punkte des anderen.",
         },
         {
           type: "p",
@@ -184,11 +184,11 @@ const article: TranslatedArticle = {
   faq: [
     [
       "Was ist die beste Strategie bei Hau den Maulwurf?",
-      "Halte deine Combo am Leben: Hau jeden Maulwurf, bevor er sich versteckt, goldene zuerst, bei zweien zuerst den älteren, und nie die Schildkröte. Eine lange Combo vervielfacht deine Punkte bis zum Vierfachen.",
+      "Halte deine Combo am Leben: Hau jeden Maulwurf, bevor er sich versteckt, goldene zuerst, bei zweien zuerst den älteren, und nie das Maulwurfbaby. Eine lange Combo vervielfacht deine Punkte bis zum Vierfachen.",
     ],
     [
       "Kostet ein Fehlschlag Punkte?",
-      "Nein. Ein Schlag ins leere Loch kostet nichts und unterbricht deine Combo nicht. Weh tut nur, einen Maulwurf entkommen zu lassen (das beendet die Combo) oder die Schildkröte zu hauen (−25 Punkte, und die Combo endet).",
+      "Nein. Ein Schlag ins leere Loch kostet nichts und unterbricht deine Combo nicht. Weh tut nur, einen Maulwurf entkommen zu lassen (das beendet die Combo) oder das Maulwurfbaby zu hauen (−25 Punkte, und die Combo endet).",
     ],
     [
       "Wie viele Punkte bringt ein goldener Maulwurf?",
@@ -200,7 +200,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Warum verliere ich meine Combo immer gegen Ende?",
-      "Wenn die 60 Sekunden ablaufen, tauchen Maulwürfe öfter auf und verstecken sich früher, also sind zwei oder drei gleichzeitig oben. Hau den, der zuerst kam, weil er sich zuerst versteckt, und lass dich nicht von der Schildkröte verführen.",
+      "Wenn die 60 Sekunden ablaufen, tauchen Maulwürfe öfter auf und verstecken sich früher, also sind zwei oder drei gleichzeitig oben. Hau den, der zuerst kam, weil er sich zuerst versteckt, und lass dich nicht vom Maulwurfbaby verführen.",
     ],
   ],
   related: [

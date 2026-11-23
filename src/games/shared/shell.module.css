@@ -8,6 +8,22 @@
   padding: 0;
   border-width: 0;
 }
+/* On the page an edge game's root is the same box as its rounded stage, so it takes the stage's corners: a game's look that paints
+   a background on the root (for full screen) showed it as a square box round the frame's rounded corners (Shoaib, 23 Nov 2026:
+   Goo Squad, Kite Fight). Full screen below is square anyway. */
+.root:has(> .stageEdge) {
+  border-radius: 18px;
+}
+:global(html.gl-full) .root:has(> .stageEdge) {
+  border-radius: 0;
+}
+/* Full screen is edge to edge for every own-frame game (Shoaib, 21 Nov 2026: rounded corners kept leaking the page's navy at the
+   screen's corners). The stage's own --scene-radius (minesweeper.module.css .stage, 17px) sits closer to the backdrop than any
+   game's look, so it is zeroed here, on the stage itself, for every edge game at once: no game needs its own fix. */
+:global(html.gl-full) .stage.stageEdge {
+  border-radius: 0;
+  --scene-radius: 0;
+}
 .stage {
   display: grid;
   /* one column that never grows past the frame: a wide board must shrink to fit, not push the frame wider */
@@ -451,21 +467,6 @@ a.endSponsor:focus-visible {
 }
 
 /* ---- Calm refresh (Nov 2026): the compact end card's parts ---- */
-.endHead {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 32px;
-}
-.endQuip {
-  min-width: 0;
-  color: var(--ink-muted);
-  font: 600 13.5px/1.3 var(--font-sans);
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
 .endTitleRow {
   display: flex;
   align-items: center;
@@ -557,7 +558,7 @@ a.endSponsor:focus-visible {
   flex: none;
 }
 /* the help line under the game is hidden */
-:global(html.gl-full) .root > :last-child p {
+:global(html.gl-full) .foot p {
   display: none;
 }
 /* sound and music: in full screen they sit in the bar (a copy, .barAudio), so the ones under the game hide */
@@ -569,7 +570,7 @@ a.endSponsor:focus-visible {
   flex: none;
   gap: 6px;
 }
-:global(html.gl-full) .root > :last-child > div:last-child {
+:global(html.gl-full) .footAudio {
   display: none;
 }
 :global(html.gl-full) .barAudio button,
@@ -746,11 +747,15 @@ a.endSponsor:focus-visible {
     border-width: 2px;
     border-radius: 16px;
   }
+  /* own-frame games stay edge to edge here too: this rule came after the edge one and put a padded, bordered, rounded frame round
+     every one of them on a phone held sideways (21 Nov 2026) */
+  :global(html.gl-full) .root .stage.stageEdge {
+    padding: 0;
+    border-width: 0;
+    border-radius: 0;
+  }
   :global(html.gl-full) .hop {
     min-height: 34px;
-  }
-  :global(html.gl-full) .root > :last-child > div:last-child {
-    top: calc(3px + env(safe-area-inset-top));
   }
 }
 

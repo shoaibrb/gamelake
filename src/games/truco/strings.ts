@@ -511,6 +511,63 @@ const it: TrucoStrings = {
   help: "Vinci due prese su tre con tre carte a testa. L’asso di spade batte tutto, poi l’asso di bastoni, il 7 di spade, il 7 di denari, i 3 e i 2. Chiama Envido nella prima presa per fare punti con le tue due carte migliori dello stesso seme, oppure Truco per alzare il valore della mano. Vince chi arriva per primo all’obiettivo.",
 };
 
+const ko: TrucoStrings = {
+  call: { envido: "엔비도", real: "레알 엔비도", falta: "팔타 엔비도", truco: "트루코", retruco: "레트루코", vale4: "발레 콰트로" },
+  quiero: "키에로",
+  noQuiero: "노 키에로",
+  fold: "포기",
+  callHint: { envido: "엔비도 +2", real: "엔비도 +3", falta: "게임을 건 엔비도", truco: "판 가치 2", retruco: "판 가치 3", vale4: "판 가치 4" },
+  suits: ["검", "곤봉", "금화", "잔"],
+  cardName: (n, s) => `${["검", "곤봉", "금화", "잔"][s]} ${n}`,
+  you: "나",
+  them: "상대",
+  hops: "홉스",
+  to: (n) => `${n}점까지`,
+  worth: (n) => `판 가치 ${n}`,
+  handNo: (n) => `${n}번째 판`,
+  trick: (n) => `트릭 ${n}`,
+  parda: "무승부",
+  yourTurn: "내 차례예요: 카드를 내거나 콜하세요.",
+  yourLead: "내가 먼저 내요: 카드를 내거나 콜하세요.",
+  theyCalled: (w, c) => `${w}: “${c}!”`,
+  waitAnswer: (w) => `${w}의 대답을 기다리는 중…`,
+  envidoShown: (a, b) => `엔비도: 나 ${a}, 상대 ${b}`,
+  envidoWon: (w, p) => `${w}이(가) 엔비도를 이겼어요: +${p}`,
+  refused: (w, p) => `노 키에로: ${w} +${p}`,
+  accepted: (w) => `${w}: “키에로!”`,
+  folded: (w, p) => `${w}이(가) 포기했어요: 상대편 +${p}`,
+  handWon: (w, p) => `${w}이(가) 판을 가져가요: +${p}`,
+  nextHand: "다음 판",
+  handSummary: "판 종료",
+  yourEnvido: (n) => `내 엔비도: ${n}`,
+  goal: "점수",
+  short: "15",
+  long: "30",
+  hopThinking: "흠…",
+  hop: {
+    idle: ["네가 먼저야!", "카드 좀 보자.", "카드를 내거나 콜해."],
+    happy: ["좋은 패야!", "잘했어!", "오, 좋은 콜이야."],
+    win: ["이건 내가 가져갈게!", "이번 판은 내 거야.", "헤헤, 잡았다."],
+    lost: ["나를 이겼네! 한 판 더?", "좋은 게임이었어, 네가 한 수 위였어.", "콜 잘했어, 챔피언."],
+  },
+  winBody: "패를 잘 읽고 경기에서 이겼어요.",
+  loseBody: "홉스가 먼저 도착했어요. 다음엔 다른 콜을 해 보세요.",
+  lesson: (k, env, card, call) =>
+    ({
+      envidoCall: `네 엔비도는 ${env}이야. 센 편이야. 첫 카드를 내기 전에 “${call}”을(를) 콜해.`,
+      envidoAccept: `네 엔비도는 ${env}이야. “키에로”라고 해도 충분해.`,
+      envidoRefuse: `네 엔비도는 ${env}밖에 안 돼. “노 키에로”라고 해: 1점 잃는 게 더 잃는 것보다 나아.`,
+      trucoCall: `카드가 충분히 세니까 올려: “${call}”을(를) 콜해.`,
+      trucoAccept: `네 카드로 트릭 두 개를 이길 수 있어: “키에로”라고 해.`,
+      trucoRefuse: `이번 판엔 카드가 약해. “노 키에로”라고 하고 피해를 줄여.`,
+      cheapWin: `${card}(으)로 트릭을 따내: 상대 카드를 이기는 제일 싼 카드야.`,
+      throwLow: `상대 카드는 못 이겨. 제일 약한 ${card}을(를) 버려.`,
+      leadMiddle: `${card}을(를) 먼저 내: 중간 카드로 상대 패를 떠보고 제일 좋은 카드는 아껴 둬.`,
+      leadTop: `제일 센 ${card}을(를) 먼저 내: 이 트릭으로 판이 결정돼.`,
+    })[k],
+  help: "카드 세 장씩으로 트릭 세 개 중 두 개를 이기세요. 검 1이 모든 카드를 이기고, 다음은 곤봉 1, 검 7, 금화 7, 3, 2 순서예요. 첫 트릭에서 엔비도를 콜하면 같은 무늬의 가장 좋은 두 장으로 점수를 겨루고, 트루코를 콜하면 판의 가치를 올려요. 목표 점수에 먼저 닿는 쪽이 이겨요.",
+};
+
 const ja: TrucoStrings = {
   call: { envido: "エンビド", real: "レアル・エンビド", falta: "ファルタ・エンビド", truco: "トゥルーコ", retruco: "レトゥルーコ", vale4: "バレ・クアトロ" },
   quiero: "キエロ",
@@ -682,4 +739,4 @@ const sv: TrucoStrings = {
   help: "Vinn två av tre stick med tre kort var. 1 av svärd slår allt, sedan 1 av klubbor, 7 av svärd, 7 av mynt, treorna och tvåorna. Ropa Envido i första sticket för poäng på dina två bästa kort i samma färg, eller Truco för att höja handens värde. Först till målet vinner.",
 };
 
-export const trucoStrings: Record<Locale, TrucoStrings> = { en, es, pt, tr, fr, de, pl, it, nl, sv, ja };
+export const trucoStrings: Record<Locale, TrucoStrings> = { en, es, pt, tr, fr, de, pl, it, nl, sv, ja, ko };

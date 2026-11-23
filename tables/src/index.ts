@@ -10,6 +10,7 @@ import { DurableObject } from "cloudflare:workers";
 import {
   AWAY_S,
   checkOptions,
+  soloTable,
   COUNTDOWN_S,
   defaultOptions,
   EMOTES,
@@ -33,7 +34,9 @@ import {
 } from "../../src/games/shared/tableProtocol";
 import type { Locale } from "../../src/lib/i18n";
 import { indexNow } from "../../server/indexnow";
-import { addAction, AUTO_FILTER, AUTO_REPORTS, CHAT_MIN_GAMES, cleanChat, ensureChat, FOREVER_S, muteOf, REPORT_REASONS } from "../../server/chat";
+import { cleanPages } from "../../server/pagesClean";
+import { refreshHomeAuto } from "../../server/insights";
+import { addAction, AUTO_FILTER, AUTO_NETWORK, AUTO_REPORTS, bannedNetwork, CHAT_MIN_GAMES, cleanChat, ensureChat, FOREVER_S, muteOf, noteNetwork, REPORT_REASONS } from "../../server/chat";
 import { checkChat } from "../../server/chatFilter";
 import { sendDueReminders } from "../../server/push";
 import { cleanMail, receiveMail, sendWithBinding, type OutMail } from "../../server/mail";
@@ -48,6 +51,9 @@ export interface Env {
   DB?: D1Database;
   /** Cloudflare Email Service send binding: Admin › Inbox sends hello@gamelake.com mail through the "mailer" Lobby (server/mail.ts). */
   EMAIL?: { send(m: unknown): Promise<{ messageId: string }> };
+  /** Secret: Cloudflare API token (Pages › Edit) for deleting old Pages deployments (server/pagesClean.ts); optional. */
+  PAGES_TOKEN?: string;
+  CF_ACCOUNT_ID?: string;
 }
 
 /** How long Hops "thinks" before a move, so his turns are visible. */
@@ -74,13 +80,26 @@ type Player = {
   loc?: Locale;
   /** May this person type here (private tables), worked out when they sit down and on every message. */
   chat?: ChatGate;
+  /** Keyed hash of the network they joined from (accounts only, from functions/rt), for the ban-evasion check. */
+  ih?: string;
 };
+
+/** A public io room in a room list: people in it, its size, when it last reported, and seats handed out since then. */
+type RoomEntry = { people: number; size: number; at: number; held?: number };
+/** A room that hasn't reported for this long is taken off its list (a live room reports at least every 30 s). */
+const ROOM_STALE_MS = 90_000;
 
 /** Chat lines a table keeps (sent to whoever sits down, and copied into a report). */
 const CHAT_KEEP = 30;
 
 /** A waiting private table whose people have all dropped off (phones asleep while sharing the link) closes after this long. */
 const WAIT_AWAY_MS = 15 * 60 * 1000;
+/** How long a closed private table remembers its game and host for old invite links. */
+const TOMB_MS = 24 * 60 * 60 * 1000;
+/** A table for one (Escape Room solo) keeps its case this long after its person's connection drops. */
+const SOLO_AWAY_MS = 30 * 60 * 1000;
+/** What a closed private table leaves behind (storage key "tomb"). */
+type Tomb = { game: TableGame; locale: Locale; until: number };
 
 type Race = {
   pub: unknown;
@@ -118,6 +137,9 @@ type State = {
   options: TableOptions;
   /** Made with "Play a friend" (the host may change the options), not by quick match. */
   invite: boolean;
+  /** A public drop-in room (GameMeta.dropIn, opened by /rt/room): the room list it reports to, and the people count it
+   *  last reported there. */
+  room?: { dir: string; told: number };
   /** Private tables: the last chat lines, and the next line's number. */
   chat?: ChatItem[];
   chatN?: number;
@@ -160,10 +182,29 @@ export class Table extends DurableObject<Env> {
   private async save() {
     if (this.s) {
       this.fixHost(this.s);
+      if (this.s.room) this.tellRoom(this.s);
       await this.ctx.storage.put("s", this.s);
     }
     await this.schedule();
   }
+
+  /** A public drop-in room tells its room list how many people it has (on every change, and again with the live game's
+   *  regular saves, so the list can drop rooms that stopped talking); a closed room takes itself off. */
+  private tellRoom(s: State) {
+    const r = s.room!;
+    const people = s.status === "closed" ? 0 : s.seats.filter((p) => p && !p.bot && !p.gone).length;
+    const now = Date.now();
+    if (people === r.told && now - (this.roomToldAt ?? 0) < 25_000) return;
+    r.told = people;
+    this.roomToldAt = now;
+    const body = JSON.stringify({ code: s.code, people, size: s.size, open: s.status !== "closed" });
+    this.ctx.waitUntil(
+      this.env.LOBBY.get(this.env.LOBBY.idFromName(r.dir))
+        .fetch("https://lobby/room-set", { method: "POST", body })
+        .catch(() => undefined),
+    );
+  }
+  private roomToldAt = 0;
 
   /**
    * Keeps the host role with someone still at the table: when the host leaves (or Hops takes over their
@@ -244,6 +285,8 @@ export class Table extends DurableObject<Env> {
       }
     }
     if (changed) {
+      const b = plug.board?.(s.g);
+      if (b) this.writeBoard(s, plug, b);
       const res = plug.result(s.g);
       if (res) this.finish(s, res.winner, res.winner === "draw" ? "draw" : "win");
       void this.save();
@@ -259,16 +302,19 @@ export class Table extends DurableObject<Env> {
       return json({ colo: /colo=(\w+)/.exec(t)?.[1] ?? "?" });
     }
     if (url.pathname === "/init" && req.method === "POST") {
-      const b = (await req.json()) as { code: string; game: string; locale: Locale; size?: number; options?: unknown; invite?: boolean };
+      const b = (await req.json()) as { code: string; game: string; locale: Locale; size?: number; options?: unknown; invite?: boolean; room?: string };
       if (!isTableGame(b.game)) return json({ error: "bad_game" }, 400);
       // a private table takes the host's choices (checked here); quick match always plays the defaults
       const options = b.invite ? checkOptions(b.game, b.options, defaultOptions(b.game, true, b.locale)) : defaultOptions(b.game, false, b.locale);
       if (!options) return json({ error: "bad_options" }, 400);
       if ((await this.load()) && this.s!.status !== "closed") return json({ ok: true, existed: true });
+      await this.ctx.storage.delete("tomb");
       const meta = metaOf(b.game);
-      let size = Math.max(meta.seats.min, Math.min(meta.seats.max, Math.floor(b.size ?? meta.seats.min)));
+      // a public drop-in room is always full size: Hops holds every seat nobody sits in
+      const room = !b.invite && meta.dropIn && typeof b.room === "string" && /^rooms:[a-z0-9:]{1,60}$/.test(b.room) ? b.room : null;
+      let size = soloTable(b.game, !!b.invite, options) ? 1 : room ? meta.seats.max : Math.max(meta.seats.min, Math.min(meta.seats.max, Math.floor(b.size ?? meta.seats.min)));
       // games that only work at some sizes (Chinese Checkers: 2, 3, 4 or 6): the largest allowed size that fits
-      if (meta.sizes && !meta.sizes.includes(size)) size = Math.max(meta.seats.min, ...meta.sizes.filter((n) => n <= size));
+      if (size > 1 && meta.sizes && !meta.sizes.includes(size)) size = Math.max(meta.seats.min, ...meta.sizes.filter((n) => n <= size));
       this.s = {
         code: b.code,
         game: b.game,
@@ -289,13 +335,18 @@ export class Table extends DurableObject<Env> {
         host: -1,
         options,
         invite: !!b.invite,
+        ...(room ? { room: { dir: room, told: 0 } } : {}),
       };
       await this.save();
       return json({ ok: true });
     }
     if (url.pathname === "/info") {
       const s = await this.load();
-      if (!s || s.status === "closed") return json({ ok: false }, 404);
+      if (!s) {
+        const tomb = await this.ctx.storage.get<Tomb>("tomb");
+        return json(tomb ? { ok: false, closed: true, game: tomb.game, locale: tomb.locale } : { ok: false }, 404);
+      }
+      if (s.status === "closed") return json({ ok: false, closed: true, game: s.game, locale: s.locale, host: s.host >= 0 ? (s.seats[s.host]?.name ?? null) : null }, 404);
       const host = s.host >= 0 ? s.seats[s.host] : null;
       return json({
         ok: true,
@@ -319,10 +370,10 @@ export class Table extends DurableObject<Env> {
     const pair = new WebSocketPair();
     const [client, server] = [pair[0], pair[1]];
     const ok = () => new Response(null, { status: 101, webSocket: client, headers: { "sec-websocket-protocol": "gl" } });
-    const reject = (error: "full" | "gone" | "self") => {
+    const reject = (error: "full" | "started" | "gone" | "self") => {
       this.ctx.acceptWebSocket(server, ["reject"]);
       server.send(JSON.stringify({ t: "error", error } satisfies ServerMsg));
-      server.close(4000 + (error === "full" ? 1 : error === "gone" ? 2 : 4), error);
+      server.close(4000 + (error === "full" || error === "started" ? 1 : error === "gone" ? 2 : 4), error);
       return ok();
     };
     const dev = /^[a-z0-9]{8,24}$/.test(req.headers.get("x-dev") ?? "") ? req.headers.get("x-dev")! : undefined;
@@ -345,9 +396,24 @@ export class Table extends DurableObject<Env> {
     const comeback = !!mine?.gone && (s.status === "over" || s.status === "playing");
     // a dropped player Hops stood in for, back mid-round
     const returned = !!mine && !mine.gone && !!mine.bot && s.status === "playing";
-    if (seat === -1) {
-      if (s.status !== "waiting") return reject("full");
-      seat = s.seats.findIndex((p) => !p);
+    const meta = metaOf(s.game);
+    let dropped = false;
+    if (seat === -1 && s.status === "playing" && meta.dropIn) {
+      // an io room: take one of Hops' seats in the running round, next to a person if there's a squad with one (strangers
+      // team up), else any of his; seats of people who left come after his own
+      const hops = (i: number) => !!s.seats[i]?.bot;
+      const person = (i: number) => !!s.seats[i] && !s.seats[i]!.bot && !s.seats[i]!.gone;
+      const order = s.seats.map((_, i) => i).filter(hops);
+      order.sort((a, b) => Number(person(b ^ 1)) - Number(person(a ^ 1)) || Number(!!s.seats[a]!.gone) - Number(!!s.seats[b]!.gone));
+      seat = order[0] ?? -1;
+      if (seat === -1) return reject("full");
+      dropped = true;
+      s.seats[seat] = null;
+    }
+    if (seat === -1 || dropped) {
+      // a friend opening the invite after the table started without them: say so, not "full" (the chairs may not be)
+      if (s.status !== "waiting" && !dropped) return reject("started");
+      if (!dropped) seat = s.seats.findIndex((p) => !p);
       if (seat === -1) return reject("full");
       s.seats[seat] = {
         uid,
@@ -367,6 +433,8 @@ export class Table extends DurableObject<Env> {
       p.acct = req.headers.get("x-acct") === "1";
       const loc = req.headers.get("x-loc");
       if (loc) p.loc = loc as Locale;
+      const ih = req.headers.get("x-ih");
+      p.ih = ih && /^[A-Za-z0-9_-]{24}$/.test(ih) ? ih : undefined;
       if (s.invite) await this.gate(p).catch(() => undefined);
     }
     // one live connection per player: a new tab replaces the old one
@@ -386,10 +454,14 @@ export class Table extends DurableObject<Env> {
       p.missed = 0;
       if (s.status === "over") s.rematch = new Array(s.size).fill(false);
     }
-    if (comeback || returned) this.notice({ t: "back", name: p.name }, uid);
+    if ((comeback || returned) && !s.room) this.notice({ t: "back", name: p.name }, uid);
     if (!p.gone) p.bot = false;
     if ((comeback || returned) && s.status === "playing") this.seatBack(s, seat);
-    if (s.status === "waiting" && s.seats.every((x) => x)) this.start(s);
+    // a drop-in game: the seat's blob (Hops' until now) is this person's from here on
+    if ((comeback || returned || dropped) && s.status === "playing" && meta.kind === "live" && s.g !== null) this.livePlugin(s).seated?.(s.g, seat);
+    if (s.status === "waiting" && s.seats.every((x) => x) && !this.someoneAway(s)) this.start(s);
+    // a public room starts the moment its first person sits down: Hops takes every other seat
+    else if (s.status === "waiting" && s.room) this.start(s);
     await this.save();
     this.broadcast();
     if (s.invite && s.chat?.length) server.send(JSON.stringify({ t: "chatlog", items: s.chat } satisfies ServerMsg));
@@ -450,7 +522,7 @@ export class Table extends DurableObject<Env> {
     const turn = plug.turn(s.g);
     const acting = turn === null ? (plug.pending?.(s.g) ?? []) : [turn];
     // a game with its own clocks says when the seat to move runs out of time
-    s.turnEnds = plug.deadline?.(s.g) ?? Date.now() + turnS * 1000 * (turn === null ? 2 : 1);
+    s.turnEnds = plug.deadline?.(s.g) ?? Date.now() + (plug.waitS?.(s.g) ?? turnS * (turn === null ? 2 : 1)) * 1000;
     s.botAt = acting.some((i) => s.seats[i]?.bot) ? Date.now() + BOT_DELAY_MS : null;
   }
 
@@ -492,6 +564,58 @@ export class Table extends DurableObject<Env> {
     this.ctx.waitUntil(db.batch(rows).then(() => undefined, () => undefined));
   }
 
+  /**
+   * A board the table keeps itself (Escape Room): the round's score goes on it for every signed-in person at the table, but
+   * only when it's a first try for all of them. Anyone who already has a row there knows the answers, so a run with them in
+   * it counts for nobody. The browser can't post these scores at all (functions/api refuses them).
+   */
+  private boardBusy = false;
+  private writeBoard(s: State, plug: LivePlugin, b: { mode: string; score: number; key: number }) {
+    const db = this.env.DB;
+    if (!db || this.boardBusy) return;
+    const done = (how: "on" | "again" | "guest") => {
+      // the players may have started the next round meanwhile: the answer belongs to the round it was for
+      if (plug.board?.(s.g)?.key !== b.key) return;
+      plug.boarded?.(s.g, how);
+      void this.save();
+      this.broadcast();
+    };
+    const people = s.seats.filter((p): p is NonNullable<typeof p> => !!p && !p.bot && !p.uid.startsWith("hop-") && !!p.acct);
+    if (!people.length) return done("guest");
+    this.boardBusy = true;
+    const at = Math.floor(Date.now() / 1000);
+    const day = new Date().toISOString().slice(0, 10);
+    const work = (async () => {
+      // one indexed look per person (scores_user starts with user_id), then the rows in one batch
+      const seen = await db.batch(
+        people.map((p) => db.prepare("SELECT 1 AS x FROM scores WHERE user_id = ? AND game = ? AND mode = ? LIMIT 1").bind(p.uid, s.game, b.mode)),
+      );
+      if (seen.some((r) => (r.results ?? []).length)) return "again" as const;
+      await db.batch(
+        people.map((p) =>
+          db
+            .prepare(
+              "INSERT INTO scores (user_id, game, mode, score, won, day, created_at) SELECT ?, ?, ?, ?, 1, ?, ? WHERE NOT EXISTS (SELECT 1 FROM users WHERE id = ? AND banned = 1)",
+            )
+            .bind(p.uid, s.game, b.mode, b.score, day, at, p.uid),
+        ),
+      );
+      return "on" as const;
+    })();
+    this.ctx.waitUntil(
+      work.then(
+        (how) => {
+          this.boardBusy = false;
+          done(how);
+        },
+        () => {
+          // D1 trouble: try again on the next change rather than telling the players it didn't count
+          this.boardBusy = false;
+        },
+      ),
+    );
+  }
+
   /** Hops plays `seat`'s turn. Returns false if the plug-in has no move for him. */
   private botPlays(s: State, seat: number): boolean {
     const plug = this.turnPlugin(s);
@@ -528,6 +652,12 @@ export class Table extends DurableObject<Env> {
       return;
     }
     const humans = s.seats.filter((p, i) => i !== seat && p && !p.bot && !p.gone);
+    if (metaOf(s.game).dropIn) {
+      // an io room carries on with Hops in the seat; the last person out closes it
+      s.seats[seat]!.bot = true;
+      if (!humans.length) s.status = "closed";
+      return;
+    }
     if (s.size === 2 || humans.length === 0) {
       const others = s.seats.map((_, i) => i).filter((i) => i !== seat);
       this.finish(s, others.length === 1 ? others[0] : "draw", reason);
@@ -755,7 +885,8 @@ export class Table extends DurableObject<Env> {
   /** "Uh oh, Sam has left the table": to everyone still there. `back`: the host may send the code to bring them back
    *  (private tables only: at a quick-match table the one who left is a stranger). */
   private noticeLeft(s: State, p: Player, back: "code" | null) {
-    if (s.status === "closed") return;
+    // a public io room: strangers come and go all the time, Hops just takes the blob
+    if (s.status === "closed" || s.room) return;
     this.notice({ t: "left", name: p.name, back: s.invite ? back : null }, p.uid);
   }
 
@@ -781,10 +912,19 @@ export class Table extends DurableObject<Env> {
     if (!acting.includes(seat)) return;
     if (!acting.some((i) => s.seats[i]?.bot)) s.botAt = null;
     const turnS = metaOf(s.game).turnS ?? TURN_S;
-    s.turnEnds = plug.deadline?.(s.g) ?? Date.now() + turnS * 1000 * (turn === null ? 2 : 1);
+    s.turnEnds = plug.deadline?.(s.g) ?? Date.now() + (plug.waitS?.(s.g) ?? turnS * (turn === null ? 2 : 1)) * 1000;
   }
 
   /** A waiting table where every person has dropped off: when it gives up on them (Infinity while anyone is here). */
+  /**
+   * A private table waits while someone in a seat is away: the host sends the link, their phone drops the socket, and
+   * a friend opening it used to start the game against an empty chair and get "has left the table" 30 s later. The game
+   * starts the moment they reconnect (join() runs this check again). Quick-match seats are freed when they drop.
+   */
+  private someoneAway(s: State): boolean {
+    return s.invite && s.seats.some((p) => p && !p.bot && !p.gone && !!p.awaySince);
+  }
+
   private allAwayUntil(s: State): number {
     const people = s.seats.filter((p): p is Player => !!p && !p.bot);
     if (!people.length || people.some((p) => !p.awaySince)) return Infinity;
@@ -801,6 +941,12 @@ export class Table extends DurableObject<Env> {
     await ensureChat(db);
     const mute = await muteOf(db, p.uid);
     if (mute) return (p.chat = { can: "muted", until: mute.until, reason: mute.reason, action: mute.action });
+    // a new account typing from the network of a banned one: held until a moderator looks (they can appeal)
+    if (p.ih && (await bannedNetwork(db, p.uid, p.ih))) {
+      const until = Math.floor(Date.now() / 1000) + FOREVER_S;
+      const action = await addAction(db, { uid: p.uid, name: p.name, kind: "held", until, reason: AUTO_NETWORK, by: "auto" });
+      return (p.chat = { can: "muted", until, reason: AUTO_NETWORK, action });
+    }
     if (p.chat?.can !== "ok") {
       const r = await db.prepare("SELECT COUNT(*) AS n FROM scores WHERE user_id = ? AND mode = 'online'").bind(p.uid).first<{ n: number }>();
       const games = r?.n ?? 0;
@@ -844,7 +990,7 @@ export class Table extends DurableObject<Env> {
     if (!verdict.ok) {
       const why = verdict.why === "words" || verdict.why === "insult" || verdict.why === "rule" ? "rude" : "safety";
       note({ k: "blocked", why });
-      await log(verdict.why, 0).run();
+      await (p.ih ? db.batch([log(verdict.why, 0), noteNetwork(db, p.uid, p.ih, at)]) : log(verdict.why, 0).run());
       // strict auto-mutes: 2 stopped lines in 10 minutes = an hour; a 3rd in a day = a day
       const r = await db
         .prepare("SELECT SUM(at >= ?) AS m10, COUNT(*) AS d FROM chat_log WHERE uid = ? AND shown = 0 AND at >= ?")
@@ -864,7 +1010,12 @@ export class Table extends DurableObject<Env> {
     const item: ChatItem = { id: (s.chatN = (s.chatN ?? 0) + 1), seat, name: p.name, text, at: now };
     s.chat = [...(s.chat ?? []), item].slice(-CHAT_KEEP);
     this.notice({ t: "chat", m: item });
-    this.ctx.waitUntil(log("", 1).run().then(() => undefined, () => undefined));
+    // shown lines are logged after they go out (no wait for the table); a failed write is retried once and then reported
+    const write = async (): Promise<void> => {
+      if (p.ih) await db.batch([log("", 1), noteNetwork(db, p.uid, p.ih, at)]);
+      else await log("", 1).run();
+    };
+    this.ctx.waitUntil(write().catch(() => write()).then(() => undefined, (e) => console.error("chat_log write failed", s.code, e)));
     await this.ctx.storage.put("s", s);
   }
 
@@ -948,7 +1099,7 @@ export class Table extends DurableObject<Env> {
     if (s.status === "playing") {
       if (s.turnEnds) t.push(s.turnEnds);
       if (s.botAt) t.push(s.botAt);
-      for (const p of s.seats) if (p?.awaySince && !p.bot) t.push(p.awaySince + AWAY_S * 1000);
+      for (const p of s.seats) if (p?.awaySince && !p.bot) t.push(p.awaySince + (s.size === 1 ? SOLO_AWAY_MS : AWAY_S * 1000));
       if (s.race?.endsAt) t.push(s.race.endsAt);
       if (s.race && !s.race.endsAt) t.push(s.race.startsAt + 60 * 60 * 1000);
       // a live game without a clock: save what's waiting a little later
@@ -964,12 +1115,22 @@ export class Table extends DurableObject<Env> {
 
   async alarm() {
     const s = await this.load();
-    if (!s) return;
+    if (!s) {
+      // a closed table's note has had its day
+      const tomb = await this.ctx.storage.get<Tomb>("tomb");
+      if (tomb && Date.now() >= tomb.until) await this.ctx.storage.deleteAll();
+      else if (tomb) await this.ctx.storage.setAlarm(tomb.until);
+      return;
+    }
     const now = Date.now();
     if (s.status === "playing") {
       const meta = metaOf(s.game);
-      const away = s.seats.findIndex((p) => p && !p.bot && !p.gone && p.awaySince && now >= p.awaySince + AWAY_S * 1000);
-      if (away >= 0) {
+      // a table for one waits for its person (a phone sleeping mid-case) for SOLO_AWAY_MS, then closes
+      const away = s.size === 1 ? -1 : s.seats.findIndex((p) => p && !p.bot && !p.gone && p.awaySince && now >= p.awaySince + AWAY_S * 1000);
+      const p0 = s.seats[0];
+      if (s.size === 1 && p0?.awaySince && now >= p0.awaySince + SOLO_AWAY_MS) {
+        s.status = "closed";
+      } else if (away >= 0) {
         const p = s.seats[away]!;
         p.awaySince = null;
         this.seatLost(s, away, "left");
@@ -1021,9 +1182,16 @@ export class Table extends DurableObject<Env> {
     }
     if (s.status === "waiting" && (now >= s.createdAt + 60 * 60 * 1000 || this.allAwayUntil(s) <= now)) s.status = "closed";
     if ((s.status === "over" || s.status === "closed") && this.ctx.getWebSockets().length === 0) {
-      // nobody's here any more: forget the table entirely
+      // nobody's here any more: forget the table entirely, but a private table leaves a note for a day so its
+      // invite link still lands on the right game ("This table has closed") instead of the home page
+      // (no names: only which game, so nothing about the players outlives the table)
+      const tomb: Tomb | null = s.invite ? { game: s.game, locale: s.locale, until: now + TOMB_MS } : null;
       await this.ctx.storage.deleteAll();
       this.s = null;
+      if (tomb) {
+        await this.ctx.storage.put("tomb", tomb);
+        await this.ctx.storage.setAlarm(tomb.until);
+      }
       return;
     }
     await this.save();
@@ -1131,7 +1299,35 @@ export class Lobby extends DurableObject<Env> {
     }
     // Together › People looking now
     if (url.pathname === "/peek") return json({ waiting: !!(waiting && fresh) });
+    // io games' public rooms near one region ("rooms:<game>:<region>"): each room reports its people count; Play asks for
+    // the fullest room that still has one of Hops' seats free, so people end up together instead of alone in many rooms
+    if (url.pathname === "/room-set" || url.pathname === "/room-find") return this.rooms(url.pathname, b as Record<string, unknown>);
     return json({ error: "not_found" }, 404);
+  }
+
+  private async rooms(path: string, b: Record<string, unknown>): Promise<Response> {
+    const now = Date.now();
+    const list = (await this.ctx.storage.get<Record<string, RoomEntry>>("rooms")) ?? {};
+    for (const [c, r] of Object.entries(list)) if (now - r.at > ROOM_STALE_MS) delete list[c];
+    if (path === "/room-set") {
+      const code = String(b.code ?? "");
+      const people = Math.max(0, Math.floor(Number(b.people) || 0));
+      const size = Math.max(1, Math.floor(Number(b.size) || 1));
+      if (!/^[A-Z0-9]{6}$/.test(code)) return json({ error: "bad" }, 400);
+      if (!b.open || people === 0) delete list[code];
+      else list[code] = { people, size, at: now };
+      await this.ctx.storage.put("rooms", list);
+      return json({ ok: true });
+    }
+    // the fullest room with a free seat; a room that was just handed out counts one more person until it reports back
+    const free = Object.entries(list)
+      .filter(([, r]) => r.people + (r.held ?? 0) < r.size)
+      .sort((x, y) => y[1].people + (y[1].held ?? 0) - (x[1].people + (x[1].held ?? 0)));
+    const pick = free[0];
+    if (!pick) return json({ code: null });
+    pick[1].held = (pick[1].held ?? 0) + 1;
+    await this.ctx.storage.put("rooms", list);
+    return json({ code: pick[0], people: pick[1].people });
   }
 
   private async openInbox(): Promise<Response> {
@@ -1224,6 +1420,10 @@ export default {
         await cleanChat(db).catch((e) => console.error("chat clean", e));
         // Admin › Inbox: trash and spam older than 30 days
         await cleanMail(db).catch((e) => console.error("mail clean", e));
+        // the home page's automatic spotlight (last 7 days per game), at most every 6 hours
+        await refreshHomeAuto(db).catch((e) => console.error("home auto", e));
+        // old Pages deployments (each keeps a live address with its old code): keep the newest 20, delete the rest
+        await cleanPages(db, env.PAGES_TOKEN, env.CF_ACCOUNT_ID).catch((e) => console.error("pages clean", e));
       })(),
     );
   },

@@ -171,7 +171,7 @@ export const ngStrings: Record<Locale, NgStrings> = {
       start: [
         "Read the numbers, find the picture!",
         "Start with the biggest numbers.",
-        "What's hiding in the pond today?",
+        "What's stitched in here today?",
       ],
       hard: "Hard mode: I won't check your squares. Trust the numbers!",
       daily: "Same picture for everyone today. Can you find it?",
@@ -183,7 +183,7 @@ export const ngStrings: Record<Locale, NgStrings> = {
       ],
       mistake: [
         "Oops, not that one!",
-        "Splash! That square's empty.",
+        "Oops! That square's empty.",
         "Hmm, check the numbers again.",
       ],
       lastLife: "Careful, one life left!",
@@ -300,7 +300,7 @@ export const ngStrings: Record<Locale, NgStrings> = {
       start: [
         "¡Lee los números y encuentra el dibujo!",
         "Empieza por los números más grandes.",
-        "¿Qué se esconde hoy en el estanque?",
+        "¿Qué dibujo bordaremos hoy?",
       ],
       hard: "Modo difícil: no compruebo tus casillas. ¡Confía en los números!",
       daily: "Hoy todos tienen el mismo dibujo. ¿Lo encuentras?",
@@ -312,7 +312,7 @@ export const ngStrings: Record<Locale, NgStrings> = {
       ],
       mistake: [
         "¡Uy, esa no!",
-        "¡Splash! Esa casilla va vacía.",
+        "¡Uy! Esa casilla va vacía.",
         "Mmm, revisa los números.",
       ],
       lastLife: "¡Cuidado, te queda una vida!",
@@ -430,7 +430,7 @@ export const ngStrings: Record<Locale, NgStrings> = {
       start: [
         "Leia os números e ache o desenho!",
         "Comece pelos números maiores.",
-        "O que está escondido na lagoa hoje?",
+        "Que desenho vamos bordar hoje?",
       ],
       hard: "Modo difícil: não vou conferir seus quadrados. Confie nos números!",
       daily: "Todo mundo tem o mesmo desenho hoje. Consegue achar?",
@@ -442,7 +442,7 @@ export const ngStrings: Record<Locale, NgStrings> = {
       ],
       mistake: [
         "Opa, esse não!",
-        "Splash! Esse quadrado é vazio.",
+        "Ops! Esse quadrado é vazio.",
         "Hmm, confira os números.",
       ],
       lastLife: "Cuidado, só resta uma vida!",
@@ -557,7 +557,7 @@ export const ngStrings: Record<Locale, NgStrings> = {
       start: [
         "Sayıları oku, resmi bul!",
         "En büyük sayılardan başla.",
-        "Bugün gölde ne saklanıyor?",
+        "Bugün hangi resmi işleyeceğiz?",
       ],
       hard: "Zor mod: karelerini kontrol etmeyeceğim. Sayılara güven!",
       daily: "Bugün herkese aynı resim. Bulabilir misin?",
@@ -569,7 +569,7 @@ export const ngStrings: Record<Locale, NgStrings> = {
       ],
       mistake: [
         "Eyvah, o değil!",
-        "Şap! O kare boş.",
+        "Hop! O kare boş.",
         "Hmm, sayılara bir daha bak.",
       ],
       lastLife: "Dikkat, bir canın kaldı!",
@@ -686,7 +686,7 @@ export const ngStrings: Record<Locale, NgStrings> = {
       start: [
         "Lisez les nombres, trouvez le dessin !",
         "Commencez par les plus grands nombres.",
-        "Qu'est-ce qui se cache dans la mare aujourd'hui ?",
+        "Quel motif allons-nous broder aujourd'hui ?",
       ],
       hard: "Mode difficile : je ne vérifie pas vos cases. Faites confiance aux nombres !",
       daily: "Le même dessin pour tout le monde aujourd'hui. Vous le trouvez ?",
@@ -698,7 +698,7 @@ export const ngStrings: Record<Locale, NgStrings> = {
       ],
       mistake: [
         "Oups, pas celle-là !",
-        "Plouf ! Cette case est vide.",
+        "Oups ! Cette case est vide.",
         "Hmm, relisez les nombres.",
       ],
       lastLife: "Attention, plus qu'une vie !",
@@ -812,7 +812,7 @@ export const ngStrings: Record<Locale, NgStrings> = {
       start: [
         "Lies die Zahlen, finde das Bild!",
         "Fang mit den größten Zahlen an.",
-        "Was versteckt sich heute im Teich?",
+        "Welches Bild sticken wir heute?",
       ],
       hard: "Schwer: Ich prüfe deine Felder nicht. Vertrau den Zahlen!",
       daily: "Heute hat jeder dasselbe Bild. Findest du es?",
@@ -824,7 +824,7 @@ export const ngStrings: Record<Locale, NgStrings> = {
       ],
       mistake: [
         "Hoppla, das nicht!",
-        "Platsch! Das Feld ist leer.",
+        "Hoppla! Das Feld ist leer.",
         "Hmm, schau nochmal auf die Zahlen.",
       ],
       lastLife: "Vorsicht, nur noch ein Leben!",
@@ -940,7 +940,7 @@ export const ngStrings: Record<Locale, NgStrings> = {
       start: [
         "Leggi i numeri, scopri il disegno!",
         "Parti dai numeri più grandi.",
-        "Cosa si nasconde oggi nello stagno?",
+        "Che disegno ricamiamo oggi?",
       ],
       hard: "Modalità difficile: non controllo le tue caselle. Fidati dei numeri!",
       daily: "Oggi lo stesso disegno per tutti. Riuscirai a trovarlo?",
@@ -952,7 +952,7 @@ export const ngStrings: Record<Locale, NgStrings> = {
       ],
       mistake: [
         "Ops, quella no!",
-        "Splash! Quella casella è vuota.",
+        "Ops! Quella casella è vuota.",
         "Mmh, ricontrolla i numeri.",
       ],
       lastLife: "Attenzione, ti resta una vita!",
@@ -1068,7 +1068,7 @@ export const ngStrings: Record<Locale, NgStrings> = {
       start: [
         "Przeczytaj liczby, znajdź obrazek!",
         "Zacznij od największych liczb.",
-        "Co dziś kryje się w stawie?",
+        "Jaki obrazek dziś wyhaftujemy?",
       ],
       hard: "Tryb trudny: nie sprawdzam twoich pól. Zaufaj liczbom!",
       daily: "Dziś ten sam obrazek dla wszystkich. Znajdziesz go?",
@@ -1080,7 +1080,7 @@ export const ngStrings: Record<Locale, NgStrings> = {
       ],
       mistake: [
         "Ups, nie to!",
-        "Plusk! To pole jest puste.",
+        "Ups! To pole jest puste.",
         "Hmm, sprawdź jeszcze raz liczby.",
       ],
       lastLife: "Uważaj, zostało jedno życie!",
@@ -1196,7 +1196,7 @@ export const ngStrings: Record<Locale, NgStrings> = {
       start: [
         "Lees de cijfers, vind het plaatje!",
         "Begin met de grootste cijfers.",
-        "Wat zit er vandaag in de vijver verstopt?",
+        "Welk plaatje borduren we vandaag?",
       ],
       hard: "Moeilijke stand: ik controleer je vakjes niet. Vertrouw op de cijfers!",
       daily: "Vandaag voor iedereen hetzelfde plaatje. Kun jij het vinden?",
@@ -1208,7 +1208,7 @@ export const ngStrings: Record<Locale, NgStrings> = {
       ],
       mistake: [
         "Oeps, die niet!",
-        "Plons! Dat vakje is leeg.",
+        "Oeps! Dat vakje is leeg.",
         "Hmm, kijk de cijfers nog eens na.",
       ],
       lastLife: "Pas op, nog maar één leven!",
@@ -1324,7 +1324,7 @@ export const ngStrings: Record<Locale, NgStrings> = {
       start: [
         "Läs siffrorna, hitta bilden!",
         "Börja med de största siffrorna.",
-        "Vad gömmer sig i dammen i dag?",
+        "Vilken bild broderar vi i dag?",
       ],
       hard: "Svårt läge: jag kollar inte dina rutor. Lita på siffrorna!",
       daily: "Samma bild för alla i dag. Kan du hitta den?",
@@ -1336,7 +1336,7 @@ export const ngStrings: Record<Locale, NgStrings> = {
       ],
       mistake: [
         "Oj, inte den där!",
-        "Plask! Den rutan är tom.",
+        "Hoppsan! Den rutan är tom.",
         "Hmm, kolla siffrorna igen.",
       ],
       lastLife: "Se upp, bara ett liv kvar!",
@@ -1452,7 +1452,7 @@ export const ngStrings: Record<Locale, NgStrings> = {
       start: [
         "数字を読んで、絵を見つけよう！",
         "いちばん大きな数字から始めよう。",
-        "今日は池に何がいるかな？",
+        "今日はどんな絵をししゅうするかな？",
       ],
       hard: "むずかしいモードでは、マスを判定しません。数字を信じよう！",
       daily: "今日はみんな同じ絵だよ。見つけられるかな？",
@@ -1464,11 +1464,139 @@ export const ngStrings: Record<Locale, NgStrings> = {
       ],
       mistake: [
         "あっ、そこじゃないよ！",
-        "ぽちゃん！そのマスは空きだよ。",
+        "おっと！そのマスは空きだよ。",
         "うーん、もう一度数字を見てみよう。",
       ],
       lastLife: "気をつけて、ライフはあと1つ！",
       lost: "あーん、おしい！もう一度やってみる？",
+    },
+  },
+  ko: {
+    help: "숫자는 각 줄에서 칠해진 칸 덩어리를 순서대로 알려 줘요. 칸을 칠해서 그림을 완성하세요.",
+    helpHard:
+      "어려움: 그림이 맞을 때까지 아무것도 확인하지 않아요. ✕로 빈칸을 표시해 두세요.",
+    fill: "칠하기",
+    cross: "✕ 표시",
+    tapMode: "탭하면",
+    autoX: "자동 ✕",
+    autoXHint: "줄의 덩어리를 다 칠하면 나머지 칸에 ✕를 표시해요",
+    mistakes: "실수",
+    lives: "목숨",
+    pictures: "완성한 그림",
+    board: "노노그램 판",
+    line: (l) => (l.kind === "row" ? `${l.i + 1}행` : `${l.i + 1}열`),
+    cell: (r, c) => `${r}행 ${c}열`,
+    filled: "칠함",
+    crossed: "✕ 표시함",
+    rowClue: (r, clue) => `${r}행: ${clue}`,
+    colClue: (c, clue) => `${c}열: ${clue}`,
+    solvedBody: "그림 완성!",
+    lostTitle: "목숨을 다 썼어요",
+    lostBody:
+      "이번엔 틀린 칸이 세 개였어요. 그림이 아직 기다리고 있어요!",
+    retry: "다시 하기",
+    next: "다음 그림",
+    names: {
+      heart: "하트!",
+      house: "작은 집!",
+      star: "별!",
+      fish: "물고기!",
+      leaf: "나뭇잎!",
+      moon: "달!",
+      mushroom: "버섯!",
+      sun: "해!",
+      tree: "나무!",
+      flower: "꽃!",
+      cherries: "체리!",
+      butterfly: "나비!",
+      boat: "돛단배!",
+      duck: "오리!",
+      snail: "달팽이!",
+      frog: "개구리!",
+      lotus: "연잎!",
+      turtle: "거북이!",
+      sailboat: "돛단배!",
+      bee: "꿀벌!",
+      apple: "사과!",
+      owl: "부엉이!",
+      crab: "게!",
+      whale: "고래!",
+      cat: "고양이!",
+      bird: "파랑새!",
+      dragonfly: "잠자리!",
+      mushroomhouse: "버섯 집!",
+      lighthouse: "등대!",
+      rocket: "로켓!",
+      umbrella: "우산!",
+      key: "열쇠!",
+      cup: "차 한 잔!",
+      bell: "종!",
+      cactus: "선인장!",
+      icecream: "아이스크림!",
+      crown: "왕관!",
+      anchor: "닻!",
+      car: "자동차!",
+      pine: "소나무!",
+      kite: "연!",
+      penguin: "펭귄!",
+      rabbit: "토끼!",
+      balloon: "풍선!",
+      strawberry: "딸기!",
+    },
+    teach: {
+      wrong: (l) =>
+        `이 칸은 그림에 없어요. 지운 다음 ${l}을 다시 보세요.`,
+      zero: (l) =>
+        `${l}은 0이라서 칠할 칸이 하나도 없어요. 모두 ✕로 표시하세요.`,
+      done: (l, c) =>
+        `${l}은 끝났어요: ${c}을(를) 다 칠했어요. 남은 칸에 ✕를 표시하세요.`,
+      full: (l, c, n) =>
+        `${l}에는 ${c}이(가) 필요해요. 덩어리 사이에 한 칸씩 띄우면 정확히 ${n}칸이 되니까, 줄 전체가 정해져요.`,
+      fullOne: (l, n) =>
+        `${l}은 ${n}칸을 모두 칠해야 해요. 줄 전체를 칠하세요.`,
+      overlapOne: (l, len, n, k) =>
+        `${l}에는 ${n}칸 중 ${len}칸을 이어서 칠해야 해요: 어디서 시작하든 가운데 ${k}칸은 칠해져요.`,
+      overlapMany: (l, c) =>
+        `${l}에는 ${c}이(가) 필요해요. 모든 덩어리를 한쪽 끝으로 최대한 밀고, 다시 반대쪽 끝으로 밀어 보세요: 두 번 다 덮이는 칸은 칠해야 해요.`,
+      cap: (l, len) =>
+        `${l}의 ${len}은(는) 이미 완성됐어요. 그러니 바로 옆 칸은 비어 있어야 해요.`,
+      fixed: (l, len) =>
+        `${l}의 ${len}은(는) 여기에만 들어가요: 맞는 자리가 여기밖에 없어요.`,
+      overlap: (l, len) =>
+        `${l}의 ${len}이(가) 어디에 들어가든 항상 이 칸들을 덮어요.`,
+      reach: (l, c) =>
+        `${l}의 덩어리(${c})는 어느 것도 이 칸들에 닿지 않아요. ✕로 표시하세요.`,
+      allFill: (l, c) =>
+        `${l}에 ${c}이(가) 들어가는 모든 경우를 생각해 보세요: 이 칸들은 어느 경우에나 칠해져요.`,
+      allEmpty: (l, c) =>
+        `${l}에 ${c}이(가) 들어가는 모든 경우를 생각해 보세요: 이 칸들은 어느 경우에나 비어 있어요.`,
+    },
+    race: {
+      intro: "둘 다 같은 숫자예요. 그림을 먼저 완성하면 이겨요!",
+      help: "같은 숫자로, 끝날 때까지 아무것도 확인하지 않아요. 모든 줄이 숫자와 맞으면 테이블이 그림을 확인해요.",
+      notYet: "거의 다 왔어요! 아직 숫자와 맞지 않는 줄이 있어요.",
+    },
+    hop: {
+      start: [
+        "숫자를 읽고 그림을 찾아 봐!",
+        "가장 큰 숫자부터 시작해.",
+        "오늘은 어떤 그림을 수놓을까?",
+      ],
+      hard: "어려움 모드: 칸을 확인 안 해 줄 거야. 숫자를 믿어!",
+      daily: "오늘은 모두 같은 그림이야. 찾을 수 있겠어?",
+      lineDone: [
+        "그 줄 끝!",
+        "멋진 줄이야!",
+        "또 하나 끝났다!",
+        "깔끔해!",
+      ],
+      mistake: [
+        "앗, 그 칸 아니야!",
+        "앗! 그 칸은 비어 있어.",
+        "음, 숫자를 다시 봐.",
+      ],
+      lastLife: "조심해, 목숨이 하나 남았어!",
+      lost: "아, 아깝다! 다시 해 볼래?",
     },
   },
 };

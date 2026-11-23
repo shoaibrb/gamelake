@@ -144,7 +144,7 @@ const article: Article = {
           items: [
             "**Paddle**: the middle of the paddle is a safe return; the edge sends the ball wide, and can miss the table.",
             "**Spin**: push your paddle forward into the ball as you hit for topspin, faster, lower and deeper; pull back for backspin, slower, with a higher arc, and shorter. Moving the paddle sideways as you hit curves the ball.",
-            "**Smash**: swing hard into a high ball and you smash it. Your returns in a rally also fill a power meter: when it's full, tap SMASH (or press S) and your next hit is a fast, deep smash.",
+            "**Smash**: swipe diagonally (forward and to one side) as you hit and you smash it. Your returns in a rally also fill a power meter: when it's full, tap SMASH (or press S) and your next hit is a fast, deep smash.",
             "**Modes**: the Tour, a ladder of rivals with their own styles and a boss every 5th match; Easy, Medium or Hard against Hops.",
           ],
         },

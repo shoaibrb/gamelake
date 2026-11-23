@@ -1,4 +1,5 @@
-import { games, gamesSegment } from "./games";
+import { games } from "@/lib/games";
+import { gamesSegment } from "@/lib/gameRoute";
 import { localePath, locales, type Locale } from "./i18n";
 import { variantById, variantHref } from "./variants";
 import type { XEntry } from "./christmas";
@@ -23,6 +24,7 @@ export const parkourSegment: Record<Locale, string> = {
   nl: "parkour-spelletjes",
   sv: "parkourspel",
   ja: "parkour-game",
+  ko: "parkour-games",
 };
 export const parkourPath = (l: Locale) => localePath(l, `${parkourSegment[l]}/`);
 export const parkourAlternates = Object.fromEntries(locales.map((l) => [l, parkourPath(l)])) as Record<Locale, string>;
@@ -386,5 +388,34 @@ export const parkourWords: Record<Locale, Words> = {
       ["スマホでもパルクールゲームを遊べますか？", "はい。スマホのスワイプ操作に合わせて作られていて、パソコンならキーボードでも遊べます。"],
     ],
     breadcrumb: "パンくずリスト",
+  },
+  ko: {
+    nav: "파쿠르 게임",
+    title: "파쿠르 게임: 무료 파쿠르 게임 온라인 플레이",
+    description: "무료 온라인 파쿠르 게임: 친구 최대 8명과 옥상을 가로질러 달리고, 틈을 뛰어넘고, 장애물 밑으로 미끄러지고, 집라인을 타요. 휴대폰이나 컴퓨터 브라우저에서 플레이하세요.",
+    kicker: "무료 · 다운로드 없음",
+    h1: "파쿠르 게임",
+    intro: "도시의 옥상을 달리고, 뛰고, 미끄러져요. 혼자서 또는 친구들과 레이스로 즐기는 브라우저 무료 파쿠르 게임이에요.",
+    play: "루프탑 스크램블 플레이",
+    gamesH2: "지금 할 수 있는 파쿠르 게임",
+    gamesText: "옥상 위 프리 러닝: 레인 세 개, 뛰어넘을 틈, 밑으로 미끄러질 장애물, 집라인과 배수관, 그리고 비둘기 떼에 쫓기며 최대 8명이 동시에 달리는 레이스.",
+    moreH2: "달리고 뛰는 게임 더 보기",
+    moreText: "파쿠르 게임을 좋아한다면 이것도 해 보세요: 버튼 하나로 하는 러너, 드리프트 레이스, 졸라맨 난투, 장애물 가득한 미니 골프 코스.",
+    guidesH2: "파쿠르 게임 가이드",
+    tipsH2: "파쿠르 게임 실력을 키우는 방법",
+    tips: [
+      "내 캐릭터가 아니라 앞쪽 옥상을 보세요. 장애물에 닿기 전에 레인을 정해 두세요.",
+      "낮은 장벽과 틈은 뛰어넘고, 봉과 빨랫줄 밑으로는 미끄러지고, 상자는 옆으로 피하세요.",
+      "모퉁이에서는 일찍 꺾으세요. 다가가면서 꺾을 방향으로 밀어 두세요.",
+      "틈을 대비해 방패를 아껴 두고, 친구들과 레이스할 때는 적어도 한 명보다는 앞서 있으세요.",
+    ],
+    faqH2: "파쿠르 게임: 질문",
+    faq: [
+      ["파쿠르 게임이 뭐예요?", "프리 러닝 게임이에요. 캐릭터가 옥상과 장애물 위를 질주하고, 계속 나아가려면 점프하고, 미끄러지고, 오르고, 매달려야 해요. 루프탑 스크램블에는 다른 플레이어와의 레이스도 있어요."],
+      ["친구와 파쿠르 게임을 할 수 있나요?", "네. 루프탑 스크램블에서는 최대 8명이 하나의 온라인 파티에서 레이스해요. 링크를 공유하고 자리를 고른 뒤 개인전이나 2인 팀전으로 달리세요."],
+      ["이 파쿠르 게임들은 무료인가요?", "네. 모든 게임은 브라우저에서 무료이고, 다운로드도 계정도 필요 없어요."],
+      ["휴대폰으로 파쿠르 게임을 할 수 있나요?", "네. 휴대폰에서 스와이프로 하도록 만들어졌고, 컴퓨터에서는 키보드로도 플레이할 수 있어요."],
+    ],
+    breadcrumb: "이동 경로",
   },
 };

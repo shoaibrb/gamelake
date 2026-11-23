@@ -6,7 +6,7 @@ const article: Article = {
   title: "Bubble Shooter Tips: How to Clear Every Level",
   seoTitle: "Bubble Shooter Tips: How to Clear Every Level | GameLake",
   description:
-    "Beat Bubble Shooter levels with fewer shots: drop hanging clusters, bank off the walls, free the turtles, use special bubbles and boosters, get 3 stars.",
+    "Beat Bubble Shooter levels with fewer shots: drop hanging clusters, bank off the walls, free the lanterns, use special bubbles and boosters, get 3 stars.",
   published: "2026-10-31",
   updated: "2026-11-08",
   answer:
@@ -17,7 +17,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "You aim the launcher at the bottom and fire one bubble at a time. It sticks where it touches another bubble or the ceiling. If it joins a group of **three or more of the same colour**, the whole group pops, and any bubbles no longer connected to the ceiling fall into the score pockets below. Each level has a goal (clear the board, free the trapped turtles, drop a number of bubbles or reach a score) and a set number of shots shown top right. Run out of shots, or let a bubble cross the line at the bottom, and you try the level again.",
+          text: "You aim the launcher at the bottom and fire one bubble at a time. It sticks where it touches another bubble or the ceiling. If it joins a group of **three or more of the same colour**, the whole group pops, and any bubbles no longer connected to the ceiling fall into the score pockets below. Each level has a goal (clear the board, free the trapped lanterns, drop a number of bubbles or reach a score) and a set number of shots shown top right. Run out of shots, or let a bubble cross the line at the bottom, and you try the level again.",
         },
         {
           type: "p",
@@ -120,7 +120,7 @@ const article: Article = {
         {
           type: "ul",
           items: [
-            "**Free the turtles:** a turtle bubble never matches a colour, so it only goes free when it falls. Find the bubbles that connect it to the ceiling and cut those. Turtles usually sit high up, so a bank shot to the top row is often the fastest way.",
+            "**Free the lanterns:** a lantern bubble never matches a colour, so it only goes free when it falls. Find the bubbles that connect it to the ceiling and cut those. Lanterns usually sit high up, so a bank shot to the top row is often the fastest way.",
             "**Drop bubbles:** only falling bubbles count, not popped ones. Pass up easy pops and go for the links that hold up big bunches.",
             "**Reach a score:** drop bunches over the middle pocket and keep your combo going. Every shot left over when you reach the score pays 150 more.",
             "**Clear the board:** finish off colours. Once the last bubble of a colour is gone, it stops coming in the launcher.",
@@ -196,7 +196,7 @@ const article: Article = {
           type: "ul",
           items: [
             "**Popping the easiest group** instead of the one holding up a cluster.",
-            "**Ignoring the goal,** for example popping bubbles at the bottom on a turtle level.",
+            "**Ignoring the goal,** for example popping bubbles at the bottom on a lantern level.",
             "**Firing straight up the middle every time,** which piles bubbles in the centre and brings them down to the line fastest.",
             "**Forgetting to check the next bubble** before shooting the current one.",
             "**Counting on an Ice or Chained bubble** before you've popped something next to it.",
@@ -227,8 +227,8 @@ const article: Article = {
       "Yes. On GameLake a popped bubble scores 50, while a falling bubble scores 80 plus the pocket it lands in, from 100 at the edges to 500 in the middle.",
     ],
     [
-      "How do I free the turtles?",
-      "Cut what holds them up. A turtle bubble never matches a colour, so pop the bubbles that connect it to the ceiling and it falls free.",
+      "How do I free the lanterns?",
+      "Cut what holds them up. A lantern bubble never matches a colour, so pop the bubbles that connect it to the ceiling and it falls free.",
     ],
     [
       "When should I use a booster?",

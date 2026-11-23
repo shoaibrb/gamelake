@@ -10,7 +10,7 @@ const items = [];
 const OLD = Number(process.env.OLD || 8);
 const OUT = process.env.OUT || "/home/claude/tools/lang/work/misc.json";
 const src = (f) => { const t = fs.readFileSync(`${ROOT}/${f}`, "utf8"); return [t, ts.createSourceFile(f, t, ts.ScriptTarget.Latest, true)]; };
-for (const [file, enIdx, fn] of [["src/games/minddial/cards.ts", 0, "c"], ["src/games/couples/decks/knowme.items.ts", 1, "c"], ["src/games/couples/decks/compatibility.items.ts", 1, "c"], ...(OLD === 10 ? [["src/games/coupleshow/questions.ts", 0, "q"]] : [])]) {
+for (const [file, enIdx, fn] of [["src/games/minddial/cards.ts", 0, "c"], ["src/games/couples/decks/knowme.items.ts", 1, "c"], ["src/games/couples/decks/compatibility.items.ts", 1, "c"], ...(OLD >= 10 ? [["src/games/coupleshow/questions.ts", 0, "q"]] : [])]) {
   const [, sf] = src(file);
   const visit = (n) => {
     if (ts.isCallExpression(n) && ts.isIdentifier(n.expression) && n.expression.text === fn && n.arguments.length === enIdx + OLD) {

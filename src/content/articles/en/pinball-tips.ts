@@ -51,13 +51,13 @@ const article: Article = {
             ],
             labels: ["inlanes"],
           },
-          alt: "The bottom of the pinball table. A dotted lime line follows the ball down the left inlane onto the raised left flipper, where the ball rests at the corner between the flipper and the inlane.",
+          alt: "The bottom of the pinball table. A dotted gold line follows the ball down the left inlane onto the raised left flipper, where the ball rests at the corner between the flipper and the inlane.",
           caption:
             "Hold the flipper up as the ball arrives: it rolls into the corner and stops.",
         },
         {
           type: "tip",
-          text: "Press **Teach me** under the table and Hops does the aiming with you: he rings the next shot worth going for, puts a lime dot on the flipper where the ball should be, and shows **FLIP!** at the right moment. The table also runs a little slower. Coached games are practice, so they don't count for best scores.",
+          text: "Press **Teach me** under the table and Hops does the aiming with you: he rings the next shot worth going for, puts a gold dot on the flipper where the ball should be, and shows **FLIP!** at the right moment. The table also runs a little slower. Coached games are practice, so they don't count for best scores.",
         },
         {
           type: "p",
@@ -75,9 +75,9 @@ const article: Article = {
         {
           type: "ul",
           items: [
-            "**From the base to the middle:** almost straight up, into the three drop targets. Once they're down, the same shot carries on into the Whirlpool.",
+            "**From the base to the middle:** almost straight up, into the three drop targets. Once they're down, the same shot carries on into the Nebula.",
             "**Just past the middle:** up and to the right, into the M-O-O-N targets.",
-            "**Near the tip:** flatter and right across the table, into the scoop at the foot of the Lighthouse lane, which fires the ball up the lane and round the top.",
+            "**Near the tip:** flatter and right across the table, into the scoop at the foot of the Telescope lane, which fires the ball up the lane and round the top.",
           ],
         },
         {
@@ -117,13 +117,13 @@ const article: Article = {
             ],
             labels: ["drops", "whirlpool", "light"],
           },
-          alt: "The full pinball table with three balls on the resting left flipper: near the pivot, in the middle and near the tip. From the pivot ball a lime arrow points almost straight up at the drop targets, with the Whirlpool beyond them; from the middle ball an arrow points up and right at the M-O-O-N targets; from the tip ball a flatter arrow crosses the table and drops into the scoop at the foot of the Lighthouse lane on the right, then goes straight up the lane.",
+          alt: "The full pinball table with three balls on the resting left flipper: near the pivot, in the middle and near the tip. From the pivot ball a gold arrow points almost straight up at the drop targets, with the Nebula beyond them; from the middle ball an arrow points up and right at the M-O-O-N targets; from the tip ball a flatter arrow crosses the table and drops into the scoop at the foot of the Telescope lane on the right, then goes straight up the lane.",
           caption:
             "Three shots from the left flipper, traced with the game's own physics.",
         },
         {
           type: "p",
-          text: "The right flipper is the mirror image: from the base to the middle it sends the ball up and left into **Reed Bay**, whose mouth faces it (the middle of the flipper is the cleanest shot), and near the tip it goes across the table into the scoop at the foot of the **left orbit**. Since a cradled ball rolls from the base towards the tip once you drop the flipper, flipping **sooner** gives you the straight-up shot and flipping **later** gives the cross-table shot. Learn the two orbit timings and the missions come much faster.",
+          text: "The right flipper is the mirror image: from the base to the middle it sends the ball up and left into **Comet Bay**, whose mouth faces it (the middle of the flipper is the cleanest shot), and near the tip it goes across the table into the scoop at the foot of the **left orbit**. Since a cradled ball rolls from the base towards the tip once you drop the flipper, flipping **sooner** gives you the straight-up shot and flipping **later** gives the cross-table shot. Learn the two orbit timings and the missions come much faster.",
         },
       ],
     },
@@ -132,7 +132,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "The left orbit and the Lighthouse lane are the hardest shots on the table, and two of the best paid (1,000 and 2,000; 3,000 and 4,000 in multiball). They are **crossed shots**: the Lighthouse lane, on the right, is made from the **left** flipper, and the left orbit from the **right** flipper. Both need a flat shot, so they come off the outer part of the flipper, towards the tip. Hits near the base go steep instead: from the right flipper into Reed Bay, from the left into the drop targets, the Whirlpool and M-O-O-N.",
+          text: "The left orbit and the Telescope lane are the hardest shots on the table, and two of the best paid (1,000 and 2,000; 3,000 and 4,000 in multiball). They are **crossed shots**: the Telescope lane, on the right, is made from the **left** flipper, and the left orbit from the **right** flipper. Both need a flat shot, so they come off the outer part of the flipper, towards the tip. Hits near the base go steep instead: from the right flipper into Comet Bay, from the left into the drop targets, the Nebula and M-O-O-N.",
         },
         {
           type: "diagram",
@@ -165,7 +165,7 @@ const article: Article = {
             ],
             labels: ["scoops", "light", "orbits"],
           },
-          alt: "The full pinball table with two crossed shots. From a ball on the outer part of the left flipper, a lime arrow runs across the table to the dashed plate at the foot of the Lighthouse lane on the right, then straight up the lane. From a ball on the outer part of the right flipper, a mirror-image arrow runs across to the plate at the foot of the left orbit, then up that lane. Labels mark the two scoops, the Lighthouse lane and the orbit.",
+          alt: "The full pinball table with two crossed shots. From a ball on the outer part of the left flipper, a gold arrow runs across the table to the dashed plate at the foot of the Telescope lane on the right, then straight up the lane. From a ball on the outer part of the right flipper, a mirror-image arrow runs across to the plate at the foot of the left orbit, then up that lane. Labels mark the two scoops, the Telescope lane and the orbit.",
           caption: "The two crossed shots, traced with the game's own physics: each ends in a scoop that fires the ball up the lane.",
         },
         {
@@ -175,15 +175,15 @@ const article: Article = {
         {
           type: "ol",
           items: [
-            "**Catch the ball** on the flipper that makes the shot: the left flipper for the Lighthouse lane, the right flipper for the left orbit. Hold it up until the ball rests in the corner by the inlane.",
+            "**Catch the ball** on the flipper that makes the shot: the left flipper for the Telescope lane, the right flipper for the left orbit. Hold it up until the ball rests in the corner by the inlane.",
             "**Let go.** The flipper drops and the ball starts rolling down it towards the tip.",
-            "**Flip when the ball is about two-thirds of the way along**, just before the tip. A moment too early and you hit M-O-O-N (left flipper) or Reed Bay (right flipper); too late and you miss.",
+            "**Flip when the ball is about two-thirds of the way along**, just before the tip. A moment too early and you hit M-O-O-N (left flipper) or Comet Bay (right flipper); too late and you miss.",
             "**Aim for the dashed plate**, not the top of the lane: the scoop does the rest.",
           ],
         },
         {
           type: "tip",
-          text: "The timing window is short, and even a good hit on a moving ball makes a side lane only about one time in four, so catch the ball first whenever you can and practise on Easy. Press **Teach me** and Hops puts a lime dot on the flipper at the spot to flip from.",
+          text: "The timing window is short, and even a good hit on a moving ball makes a side lane only about one time in four, so catch the ball first whenever you can and practise on Easy. Press **Teach me** and Hops puts a gold dot on the flipper at the spot to flip from.",
         },
       ],
     },
@@ -192,7 +192,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "Every point on the table is multiplied by the multiplier, from ×1 up to ×5, and it resets when the ball drains. That makes the four **L-A-K-E lanes** at the top the best early target on every ball: light all four to go up one step.",
+          text: "Every point on the table is multiplied by the multiplier, from ×1 up to ×5, and it resets when the ball drains. That makes the four **S-T-A-R lanes** at the top the best early target on every ball: light all four to go up one step.",
         },
         {
           type: "tip",
@@ -272,7 +272,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "Knock down the three drop targets to light the Whirlpool lock, then shoot a ball into the Whirlpool to lock it. Do that three times and multiball starts with the jackpot lit. Shoot the Whirlpool for the **jackpot**; after each one, make an **orbit** or a shot into **Reed Bay** to light it again, then go back to the Whirlpool.",
+          text: "Knock down the three drop targets to light the Nebula lock, then shoot a ball into the Nebula to lock it. Do that three times and multiball starts with the jackpot lit. Shoot the Nebula for the **jackpot**; after each one, make an **orbit** or a shot into **Comet Bay** to light it again, then go back to the Nebula.",
         },
         {
           type: "p",
@@ -285,11 +285,11 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "The bar above the table shows your current mission, and each one pays a bonus from 5,000 up to 50,000. The missions point you at the shots that matter, in a sensible order: lanes first, then Reed Bay, the Whirlpool, the Lighthouse lane, M-O-O-N and finally **Midnight Lake**, where every orbit, Reed Bay and Whirlpool shot is worth 10,000 for 40 seconds. Progress isn't lost when a ball drains, so keep chipping away.",
+          text: "The bar above the table shows your current mission, and each one pays a bonus from 5,000 up to 50,000. The missions point you at the shots that matter, in a sensible order: lanes first, then Comet Bay, the Nebula, the Telescope lane, M-O-O-N and finally **Midnight Sky**, where every orbit, Comet Bay and Nebula shot is worth 10,000 for 40 seconds. Progress isn't lost when a ball drains, so keep chipping away.",
         },
         {
           type: "p",
-          text: "The orbits, Reed Bay, the Whirlpool, M-O-O-N and the drop target bank all count as **big shots**. Make two within 4 seconds of each other and you score a combo worth 500 × the combo count, and the count keeps climbing as long as the chain goes on. The Whirlpool is a good start: it holds the ball for a moment and then shoots it down to the left flipper, ready for the next shot.",
+          text: "The orbits, Comet Bay, the Nebula, M-O-O-N and the drop target bank all count as **big shots**. Make two within 4 seconds of each other and you score a combo worth 500 × the combo count, and the count keeps climbing as long as the chain goes on. The Nebula is a good start: it holds the ball for a moment and then shoots it down to the left flipper, ready for the next shot.",
         },
       ],
     },
@@ -309,7 +309,7 @@ const article: Article = {
     ],
     [
       "How do I get the ball up the side lanes?",
-      "Use the crossed shot: the left flipper for the Lighthouse lane on the right, the right flipper for the left orbit. Catch the ball, let it roll down the flipper and flip when it is about two-thirds of the way to the tip. The ball only has to reach the dashed plate at the bottom of the lane: the scoop there catches it and fires it up the lane and round the top.",
+      "Use the crossed shot: the left flipper for the Telescope lane on the right, the right flipper for the left orbit. Catch the ball, let it roll down the flipper and flip when it is about two-thirds of the way to the tip. The ball only has to reach the dashed plate at the bottom of the lane: the scoop there catches it and fires it up the lane and round the top.",
     ],
     [
       "What is a cradle in pinball?",

@@ -30,7 +30,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Online oynamak kayıt tutmayı senin yerine yapar. GameLake'te **kaplumbağa Hops**'a karşı oynarsın: senin gölün gemilerinle gösterilir, Hops'un gölü gizlidir ve her isabet ile ıska otomatik olarak işaretlenir.",
+          text: "Online oynamak kayıt tutmayı senin yerine yapar. GameLake'te **kaplumbağa Hops**'a karşı oynarsın: senin denizin gemilerinle gösterilir, Hops'un denizi gizlidir ve her isabet ile ıska otomatik olarak işaretlenir.",
         },
       ],
     },
@@ -94,7 +94,7 @@ const article: TranslatedArticle = {
             "Sıran gelince rakibinin tablosunda **bir kare söyle** (GameLake'te ona dokun).",
             "Rakibin, orası suysa **ıska**, bir geminin parçası oradaysa **isabet** der. Sonucu işaretle: GameLake isabeti turuncu bir işaretle, ıskayı beyaz bir halkayla gösterir.",
             "Bir geminin her karesi vurulduğunda savunan **battı** der. GameLake batan gemiyi tabloda gösterir.",
-            "GameLake'te **isabet ya da batırma bir atış daha kazandırır**. Iskadan sonra senin gölüne ateş etme sırası Hops'tadır.",
+            "GameLake'te **isabet ya da batırma bir atış daha kazandırır**. Iskadan sonra senin denizine ateş etme sırası Hops'tadır.",
             "İlk sen ateş edersin. Oyun bir filo bitene kadar sürer.",
           ],
         },
@@ -117,7 +117,7 @@ const article: TranslatedArticle = {
             ],
             boats: [{ r: 4, c: 1, len: 3, sunk: true }],
           },
-          alt: "Oyunun ortasında Hops'un gölü. B5'ten D5'e uzanan 3 karelik batmış bir gemi var ve çevresindeki kareler boş olarak çarpılı. I5 ve I6'da üst üste iki isabet var; üstlerindeki ve altlarındaki I4 ve I7 sıradaki atışlar olarak halkalı. Beyaz halkalar başka yerlerdeki ıskaları gösteriyor.",
+          alt: "Oyunun ortasında Hops'un denizi. B5'ten D5'e uzanan 3 karelik batmış bir gemi var ve çevresindeki kareler boş olarak çarpılı. I5 ve I6'da üst üste iki isabet var; üstlerindeki ve altlarındaki I4 ve I7 sıradaki atışlar olarak halkalı. Beyaz halkalar başka yerlerdeki ıskaları gösteriyor.",
           caption:
             "Oyun ortası: bir gemi battı (çevresindeki çarpılı kareler su olmak zorunda) ve bir sütunda iki isabet var. Sıradaki atışı I4'e ya da I7'ye yap.",
         },
@@ -239,7 +239,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Amiral Battı ile Battleship aynı oyun mu?",
-      "Evet, pek çok kişinin o kutu oyununun adıyla bildiği aynı klasik deniz tahmin oyunu; burada ahşap teknelerle bir gölde oynanıyor. Tablo, filo ve fikir aynı; birkaç küçük kural farklı.",
+      "Evet, pek çok kişinin o kutu oyununun adıyla bildiği aynı klasik deniz tahmin oyunu; burada ahşap teknelerle bir deniz haritasında oynanıyor. Tablo, filo ve fikir aynı; birkaç küçük kural farklı.",
     ],
     [
       "Amiral Battı'da ilk kim başlar?",

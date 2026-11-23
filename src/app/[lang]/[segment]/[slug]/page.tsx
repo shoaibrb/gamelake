@@ -3,7 +3,9 @@ import { notFound } from "next/navigation";
 import { ArticleView } from "@/components/ArticleView";
 import { GameView, gameAlternates } from "@/components/GameView";
 import { gameOf } from "@/content/articles";
-import { coverUrl, findGameBySlug, games, gamesSegment, coverImage } from "@/lib/games";
+import { findGameBySlug, games, coverImage } from "@/lib/games";
+import { coverUrl } from "@/lib/gameCovers";
+import { gamesSegment } from "@/lib/gameRoute";
 import {
   articleAlternates,
   findLocalizedArticle,

@@ -22,7 +22,7 @@ if (!src) throw new Error("usage: node scripts/mapquiz/packs.mjs <ne_10m_admin_1
 const adm = JSON.parse(fs.readFileSync(src, "utf8")).features;
 const topo = require("world-atlas/countries-50m.json");
 const world = feature(topo, topo.objects.countries).features;
-const L = ["en", "es", "pt", "tr", "fr", "de", "it", "pl", "nl", "sv", "ja"];
+const L = ["en", "es", "pt", "tr", "fr", "de", "it", "pl", "nl", "sv", "ja", "ko"];
 const ONLY = process.argv.slice(3);
 const ovFile = path.join(root, "scripts/mapquiz/pack-names.json");
 const OVERRIDES = fs.existsSync(ovFile) ? JSON.parse(fs.readFileSync(ovFile, "utf8")) : {};
@@ -74,6 +74,8 @@ const PACKS = {
   "se-counties": { cc: "SE", view: [5.5, 55, 29.5, 69.3] },
   // Okinawa sits far to the south-west: drawn in a box at the bottom right over the Pacific, at the same scale (like Spain's Canaries)
   "jp-prefectures": { cc: "JP", inset: ["JP-47"], insetCorner: "br", view: [129.3, 30.9, 146, 45.6] },
+  // Korea's 17 provinces and metropolitan cities (시·도); Jeju sits inside the view, no box needed
+  "kr-provinces": { cc: "KR", view: [124.5, 33, 131, 38.7] },
 };
 
 function thin(d, min, tiny) {
@@ -118,7 +120,7 @@ for (const [id, pk] of Object.entries(PACKS)) {
       const names = {};
       for (const l of L) names[l] = clean(p[`name_${l}`] || p.name_en || local, l);
       // the country's own language uses the local, official name
-      const own = { ES: "es", TR: "tr", DE: "de", PL: "pl", IT: "it", BR: "pt", FR: "fr", US: "en", NL: "nl", SE: "sv", JP: "ja" }[pk.cc];
+      const own = { ES: "es", TR: "tr", DE: "de", PL: "pl", IT: "it", BR: "pt", FR: "fr", US: "en", NL: "nl", SE: "sv", JP: "ja", KR: "ko" }[pk.cc];
       if (own === "pl" || own === "tr") names[own] = clean(p[`name_${own}`] || local, own);
       // Swedish counties: "Norrbottens län" -> Norrbotten, "Örebro län" -> Örebro (the local name drops the dots)
       else if (own === "sv") names[own] = (p.name_sv || local).replace(/s? län$/, "");
@@ -127,6 +129,8 @@ for (const [id, pk] of Object.entries(PACKS)) {
         names.ja = p.name_ja;
         for (const l of L) if (l !== "ja") names[l] = names[l].replace(/^(Prefectura de |Prefeitura de |Préfecture de |Préfecture d'|Prefettura di |Prefektura |Provincia de |Präfektur )/i, "").replace(/( Prefecture| Prefektörlüğü| ili| prefectuur| prefektur| Präfektur| prefecture)$/i, "").trim();
       }
+      // Korea: names as people say them (서울, 경기도, 제주도), set in pack-names.json; other languages from Natural Earth
+      else if (own === "ko") names.ko = p.name_ko;
       else if (own !== "en") names[own] = clean(local, own);
       // hand-checked names (scripts/mapquiz/pack-names.json): { code: { locale: name } }
       Object.assign(names, OVERRIDES[p.iso_3166_2.toLowerCase()] ?? {});

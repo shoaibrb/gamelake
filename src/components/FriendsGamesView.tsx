@@ -1,6 +1,7 @@
-import Link from "next/link";
+import { IntentLink as Link } from "@/components/IntentLink";
 import { playersLine } from "@/lib/countLine";
-import { coverAlt, coverUrl, type Game } from "@/lib/games";
+import type { Game } from "@/lib/games";
+import { coverAlt, coverUrl } from "@/lib/gameCovers";
 import { friendsAlternates, friendsGameHref, friendsGroups, friendsPath, friendsWords, type FriendsGame } from "@/lib/friendsGames";
 import { hreflang, localePath, type Locale } from "@/lib/i18n";
 import { pageMetadata, siteUrl } from "@/lib/seo";
@@ -13,13 +14,12 @@ import g from "./guides.module.css";
 
 export function friendsMetadata(locale: Locale) {
   const w = friendsWords[locale];
-  const cv = coverUrl("hopsketch");
   return pageMetadata({
     locale,
     title: w.title,
     description: w.description,
     alternates: friendsAlternates,
-    image: cv ? { url: `${siteUrl}${cv}`, width: 720, height: 720, alt: coverAlt(locale, w.h1) } : undefined,
+    share: "friends",
   });
 }
 

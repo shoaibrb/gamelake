@@ -3,19 +3,12 @@
  * The garage, shown over the 3D view before a race (and again after one): pick a circuit and a car, then race.
  * Circuit cards show the real track outline; car cards show the body's speed, acceleration and grip.
  */
-import { useMemo } from "react";
+import { useMemo, type CSSProperties, type ReactNode } from "react";
 import { SPECS } from "./engine";
 import { CAR_BODIES, CAR_PAINTS, type CarPick } from "./carPick";
 import type { DriftStrings } from "./strings";
 import { buildTrack, CIRCUIT_IDS, CIRCUITS, type CircuitId } from "./track";
 import s from "./drift.module.css";
-
-const THEME: Record<CircuitId, { bg: string; line: string }> = {
-  midnight: { bg: "linear-gradient(140deg,#2a1757 0%,#0b0d24 70%)", line: "#3ef0ff" },
-  sakura: { bg: "linear-gradient(140deg,#8fc0ee 0%,#f3b6cb 100%)", line: "#ffffff" },
-  dune: { bg: "linear-gradient(140deg,#ffb36b 0%,#a8502f 100%)", line: "#fff1d0" },
-  frost: { bg: "linear-gradient(140deg,#eef6fd 0%,#86aed6 100%)", line: "#1e4f8a" },
-};
 
 let outlines: Record<string, { d: string; km: string }> | null = null;
 function trackOutlines() {
@@ -48,7 +41,12 @@ const SIL: Record<string, string> = {
 };
 
 const range = (v: number, a: number, b: number) => 0.35 + (0.65 * (v - a)) / (b - a);
+const hex = (n: number) => `#${n.toString(16).padStart(6, "0")}`;
 
+/**
+ * The night garage ("Neon Drift", 23 Nov 2026): a neon GARAGE sign, circuits on the left as glowing outlines, the car in the middle on a
+ * floor lit in its paint colour (body tabs, stats, paints), and how hard, Online and RACE on the right. Narrow frames stack it and scroll.
+ */
 export function Garage({
   t,
   names,
@@ -56,8 +54,15 @@ export function Garage({
   onCircuit,
   pick,
   onPick,
+  diffLabel,
+  diffs,
+  diff,
+  onDiff,
+  online,
   onRace,
+  loading = null,
   hint,
+  close,
 }: {
   t: DriftStrings["garage"];
   names: Record<string, string>;
@@ -65,8 +70,17 @@ export function Garage({
   onCircuit: (id: CircuitId) => void;
   pick: CarPick;
   onPick: (p: Partial<CarPick>) => void;
+  diffLabel: string;
+  diffs: { id: string; label: string }[];
+  diff: string;
+  onDiff: (id: string) => void;
+  online: { label: string; onClick: () => void } | null;
   onRace: () => void;
+  /** 0–1 while the 3D scene is still loading (the Race button fills), null once it's in */
+  loading?: number | null;
   hint: string;
+  /** the ✕ back to a race (the garage opened from Menu) */
+  close?: ReactNode;
 }) {
   const tracks = useMemo(trackOutlines, []);
   const specs = CAR_BODIES.map((b) => SPECS[b]);
@@ -74,81 +88,98 @@ export function Garage({
   const accs = specs.map((x) => x.accel);
   const grips = specs.map((x) => x.grip);
   const bar = (v: number, list: number[]) => `${Math.round(range(v, Math.min(...list), Math.max(...list)) * 100)}%`;
+  const paint = hex(CAR_PAINTS[pick.p]);
+  const sp = specs[pick.b];
   return (
-    <div className={s.garage} onPointerDown={(e) => e.stopPropagation()}>
-      <div className={s.gInner}>
-        <h3 className={s.gHead}>{t.circuit}</h3>
-        <div className={s.gCircuits} role="radiogroup" aria-label={t.circuit}>
+    <div className={s.garage} onPointerDown={(e) => e.stopPropagation()} style={{ "--paint": paint } as CSSProperties}>
+      {close}
+      <h2 className={s.gSign}>{t.title}</h2>
+      <div className={s.gGrid}>
+        <section className={s.gCircuits} role="radiogroup" aria-label={t.circuit}>
+          <h3 className={s.gHead}>{t.circuit}</h3>
           {CIRCUIT_IDS.map((id) => (
-            <button key={id} type="button" role="radio" aria-checked={id === circuit} className={`${s.gCircuit} ${id === circuit ? s.gOn : ""}`} onClick={() => id !== circuit && onCircuit(id)}>
-              <span className={s.gThumb} style={{ background: THEME[id].bg }}>
-                <svg viewBox="0 0 160 100" aria-hidden="true">
-                  <path d={tracks[id].d} stroke="rgba(0,0,0,.35)" strokeWidth="9" />
-                  <path d={tracks[id].d} stroke={THEME[id].line} strokeWidth="4.5" />
-                </svg>
-              </span>
-              <b>{names[id] ?? id}</b>
-              <small>
-                {t.tags[id]} · {tracks[id].km} km
-              </small>
-            </button>
-          ))}
-        </div>
-        <h3 className={s.gHead}>{t.car}</h3>
-        <div className={s.gCars} role="radiogroup" aria-label={t.car}>
-          {CAR_BODIES.map((b, i) => (
-            <button key={b} type="button" role="radio" aria-checked={pick.b === i} className={`${s.gCar} ${pick.b === i ? s.gOn : ""}`} onClick={() => onPick({ b: i })}>
-              <svg viewBox="0 0 120 40" aria-hidden="true" className={s.gSil}>
-                <ellipse cx="60" cy="33" rx="54" ry="3" fill="rgba(0,0,0,.35)" />
-                <path d={SIL[b]} fill={`#${CAR_PAINTS[pick.p].toString(16).padStart(6, "0")}`} />
-                <circle cx="30" cy="30" r="6.5" fill="#15171c" />
-                <circle cx="92" cy="30" r="6.5" fill="#15171c" />
-                <circle cx="30" cy="30" r="3" fill="#9aa3ad" />
-                <circle cx="92" cy="30" r="3" fill="#9aa3ad" />
+            <button key={id} type="button" role="radio" aria-checked={id === circuit} className={s.gCircuit} onClick={() => id !== circuit && onCircuit(id)}>
+              <svg viewBox="0 0 160 100" aria-hidden="true">
+                <path d={tracks[id].d} />
               </svg>
-              <b>{t.bodies[i]}</b>
-              <span className={s.gStats}>
-                <i>
-                  <em>{t.speed}</em>
-                  <span>
-                    <u style={{ width: bar(specs[i].top, tops) }} />
-                  </span>
-                </i>
-                <i>
-                  <em>{t.accel}</em>
-                  <span>
-                    <u style={{ width: bar(specs[i].accel, accs) }} />
-                  </span>
-                </i>
-                <i>
-                  <em>{t.grip}</em>
-                  <span>
-                    <u style={{ width: bar(specs[i].grip, grips) }} />
-                  </span>
-                </i>
+              <span>
+                <b>{names[id] ?? id}</b>
+                <small>
+                  {t.tags[id]} · {tracks[id].km} km
+                </small>
               </span>
             </button>
           ))}
-        </div>
-        <div className={s.gPaints} role="radiogroup" aria-label={t.paint}>
-          <span>{t.paint}</span>
-          {CAR_PAINTS.map((c, i) => (
-            <button
-              key={c}
-              type="button"
-              role="radio"
-              aria-checked={pick.p === i}
-              aria-label={`${t.paint} ${i + 1}`}
-              className={`${s.gPaint} ${pick.p === i ? s.gOn : ""}`}
-              style={{ background: `#${c.toString(16).padStart(6, "0")}` }}
-              onClick={() => onPick({ p: i })}
-            />
-          ))}
-        </div>
-        <button type="button" className={s.gRace} onClick={onRace}>
-          {t.race}
-          <small>{hint}</small>
-        </button>
+        </section>
+        <section className={s.gCarCol}>
+          <div className={s.gTabs} role="radiogroup" aria-label={t.car}>
+            {CAR_BODIES.map((b, i) => (
+              <button key={b} type="button" role="radio" aria-checked={pick.b === i} onClick={() => onPick({ b: i })}>
+                {t.bodies[i]}
+              </button>
+            ))}
+          </div>
+          <div className={s.gShow}>
+            <svg viewBox="0 0 120 40" aria-hidden="true" className={s.gSil}>
+              <path d={SIL[CAR_BODIES[pick.b]]} fill={paint} />
+              <circle cx="30" cy="30" r="6.5" fill="#15171c" />
+              <circle cx="92" cy="30" r="6.5" fill="#15171c" />
+              <circle cx="30" cy="30" r="3" fill="#9aa3ad" />
+              <circle cx="92" cy="30" r="3" fill="#9aa3ad" />
+            </svg>
+            <i className={s.gFloor} />
+          </div>
+          <div className={s.gStats}>
+            {(
+              [
+                [t.speed, bar(sp.top, tops)],
+                [t.accel, bar(sp.accel, accs)],
+                [t.grip, bar(sp.grip, grips)],
+              ] as const
+            ).map(([l, w]) => (
+              <span key={l}>
+                <em>{l}</em>
+                <span>
+                  <u style={{ width: w }} />
+                </span>
+              </span>
+            ))}
+          </div>
+          <div className={s.gPaints} role="radiogroup" aria-label={t.paint}>
+            {CAR_PAINTS.map((c, i) => (
+              <button key={c} type="button" role="radio" aria-checked={pick.p === i} aria-label={`${t.paint} ${i + 1}`} style={{ background: hex(c) }} onClick={() => onPick({ p: i })} />
+            ))}
+          </div>
+        </section>
+        <section className={s.gGo}>
+          <h3 className={s.gHead}>{diffLabel}</h3>
+          <div className={s.gDiffs} role="radiogroup" aria-label={diffLabel}>
+            {diffs.map((m) => (
+              <button key={m.id} type="button" role="radio" aria-checked={m.id === diff} onClick={() => m.id !== diff && onDiff(m.id)}>
+                {m.label}
+              </button>
+            ))}
+          </div>
+          {online && (
+            <button type="button" className={s.gOnline} onClick={online.onClick}>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+              </svg>
+              {online.label}
+            </button>
+          )}
+          <button
+            type="button"
+            className={`${s.gRace} ${loading == null ? "" : "gl-fill"}`}
+            style={loading == null ? undefined : ({ "--p": loading } as CSSProperties)}
+            aria-busy={loading != null || undefined}
+            onClick={onRace}
+          >
+            {loading == null ? t.race : `${t.race} ${Math.round(loading * 100)}%`}
+          </button>
+          {hint && <small className={s.gHint}>{hint}</small>}
+        </section>
       </div>
     </div>
   );

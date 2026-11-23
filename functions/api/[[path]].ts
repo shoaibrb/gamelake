@@ -6,21 +6,25 @@
  * and password, which lets the same progress load on any device.
  */
 
+import { openSession, dbUse, withBookmark } from "../../server/d1session";
 import { nameAllowed } from "../../server/names";
 import { allowedEndpoint, sendDueReminders, vapidKeys } from "../../server/push";
 import { isTableGame } from "../../src/games/shared/tableProtocol";
-import { scoreGames, vsGames } from "../../src/lib/boardGames";
+import { scoreGames, serverBoards, vsGames } from "../../src/lib/boardGames";
 import { EMBED_BLOCKS_SCHEMA, embedBlocks, findBlock, invalidateEmbedBlocks } from "../../server/embedBlocks";
 import { VISITOR_SCHEMA, visitorId } from "../../server/visitors";
 import { ANALYTICS_MIGRATIONS, ANALYTICS_SCHEMA, analytics, countryOf, migrateCounters, recordEvent } from "../../server/analytics";
-import { cleanEquip, flairCode } from "../../src/lib/rewards";
+import { REWARDS, TITLE_ACH, cleanEquip, flairCode } from "../../src/lib/rewards";
 import { BUNDLES, MAX_IMAGE_CHARS, SPONSOR_SCHEMA, cleanDates, cleanHex, cleanLabel, cleanLink, deleteArt, isDay, isGameId, isSponsorId, parseImage, publicSponsors, randomId, readReportToken, readSponsors, reportToken, saveArt, serveArt, sponsorReport, writeSponsors, type Bundle, type Placement, type Sponsor } from "../../server/sponsors";
 import { CONTRIBUTION_KINDS, CONTRIBUTION_SCHEMA, CONTRIBUTION_STATUSES, deviceSummary } from "../../server/contributions";
 import { INSIGHTS_MIGRATIONS, INSIGHTS_SCHEMA, countFiltered, countryInsights, countryList, gameInsights, insights, people, person, recordVisit, sourceList } from "../../server/insights";
 import { HEALTH_SCHEMA, healthRoutes, readSwitches, recordError } from "../../server/health";
 import { chatAppeal, moderationRoutes } from "../../server/moderation";
 import { mailRoutes } from "../../server/mail";
+import { cleanAds, parseAds, publicAds, type AdSettings } from "../../src/lib/adSettings";
 import { FLOOR, advertiseOn, advertiseStats, publicStats, setAdvertise } from "../../server/advertise";
+import { cleanHome, parseHome } from "../../src/lib/homeSettings";
+import type { HomeAuto, HomeSetting } from "../../src/lib/homeSpotlight";
 import { PERMS, STAFF_SCHEMA, cleanPerms, cleanRole, ownerNames, permFor, staffFor, type Staff } from "../../server/staff";
 import { isOwnSite, normalizeHost, siteFromRaw, siteOf } from "../../src/lib/embedHost";
 
@@ -42,6 +46,7 @@ type User = {
   hat: string;
   level: number;
   created_at: number;
+  country?: string | null;
 };
 
 /** Two-letter country from Cloudflare for a player's profile (never the IP or a city); null when unknown. */
@@ -52,6 +57,8 @@ function playerCountry(req: Request): string | null {
 
 /** EU/EEA, UK, Switzerland (ePrivacy/GDPR), plus Türkiye and Brazil (our Turkish and Portuguese readers' laws). */
 const CONSENT_REGIONS = new Set("AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO GB CH TR BR".split(" "));
+/** EU/EEA, UK and Switzerland: where Google's consent banner (IAB TCF) asks, if switched on (src/lib/adSettings.ts `cmp`). */
+const GDPR_REGIONS = new Set("AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO GB CH".split(" "));
 
 /** Guests with no games and not seen for this long can be cleaned up from the admin Players tab. */
 const EMPTY_GUEST_DAYS = 30;
@@ -167,6 +174,26 @@ const DEV_SCHEMA = [
     archived_at INTEGER
   )`,
   EMBED_BLOCKS_SCHEMA,
+  // One-time "choose a new password" links made in Admin › Accounts (owners only): only the SHA-256 of the token is kept.
+  `CREATE TABLE IF NOT EXISTS pass_resets (
+    token_hash TEXT PRIMARY KEY,
+    user_id TEXT NOT NULL,
+    created_by TEXT NOT NULL,
+    created_at INTEGER NOT NULL,
+    expires_at INTEGER NOT NULL,
+    used_at INTEGER
+  )`,
+  `CREATE INDEX IF NOT EXISTS pass_resets_user ON pass_resets(user_id)`,
+  // What an owner changed on a player's account (password link, score edits, XP, badges, rewards), shown in the player's drawer.
+  `CREATE TABLE IF NOT EXISTS admin_log (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    at INTEGER NOT NULL,
+    actor TEXT NOT NULL,
+    user_id TEXT NOT NULL,
+    action TEXT NOT NULL,
+    detail TEXT NOT NULL DEFAULT ''
+  )`,
+  `CREATE INDEX IF NOT EXISTS admin_log_user ON admin_log(user_id, at)`,
   ...VISITOR_SCHEMA,
   ...ANALYTICS_SCHEMA,
 ];
@@ -183,16 +210,13 @@ const PUSH_SCHEMA = `CREATE TABLE IF NOT EXISTS push_subs (
   )`;
 
 const EVENT_KINDS = new Set(["view", "start", "finish"]);
-const PAGES = new Set(["home", "duet", "me", "leaderboard", "cat-board", "cat-cards", "cat-puzzle", "cat-word", "cat-arcade", "battleship", "solitaire", "spider", "freecell", "mahjong", "2048", "minesweeper", "sudoku", "wordsearch", "crossword", "snake", "tictactoe", "connect4", "gomoku", "chess", "bubbleshooter", "blockpuzzle", "checkers", "jigsaw", "wordguess", "wordquad", "flags", "mapquiz", "reversi", "ludo", "watersort", "nonograms", "starbattle", "wordhive", "tangram", "fruitmerge", "dominoes", "spacerocks", "minigolf", "pool", "brickbreaker", "pinball", "whackamole", "fireworks", "airhockey", "dinorun", "pingpong", "tabletennis", "drift", "rooftop", "stickragdoll", "mancala", "scramble", "groups", "hearts", "crazyeights", "spades", "pyramid", "belote", "klaverjassen", "toepen", "plump", "chinesecheckers", "batak", "farkle", "okey", "wordladder", "rivercrossing", "golf", "tripeaks", "backgammon", "hangman", "yatzy", "dotsandboxes", "cribbage", "memory", "pinochle", "shutthebox", "morris", "truco", "burraco", "scala40", "machiavelli", "briscola", "scopa", "tressette", "thisorthat", "drawtogether", "hopsketch", "xmasquiz", "bingo", "datenight", "deepquestions", "fallinlove", "firstdate", "flirty", "hottakes", "knowme", "longdistance", "memories", "mostlikely", "neverhaveiever", "redgreen", "truthordare", "wouldyourather", "lovelanguage", "compatibility", "twentyone", "lovetester", "minddial", "mash", "fortune", "coupleshow", "twotruths", "escaperoom", "heartstring", "seesaw", "daily", "couples", "christmas", "newyear", "valentine", "parkour", "friends", "guide", "guides", "legal", "contribute", "developers"]);
-const LOCALES = new Set(["en", "es", "pt", "tr", "fr", "de", "pl", "it", "nl", "sv", "ja"]);
+const PAGES = new Set(["hidden", "home", "duet", "me", "leaderboard", "cat-board", "cat-cards", "cat-puzzle", "cat-word", "cat-arcade", "battleship", "solitaire", "spider", "freecell", "mahjong", "2048", "minesweeper", "sudoku", "wordsearch", "crossword", "snake", "tictactoe", "connect4", "gomoku", "koikoi", "daifugo", "karuta", "shogi", "go", "chess", "bubbleshooter", "blockpuzzle", "checkers", "jigsaw", "wordguess", "wordquad", "flags", "mapquiz", "reversi", "ludo", "watersort", "nonograms", "starbattle", "wordhive", "tangram", "fruitmerge", "applegame", "spotdiff", "reaction", "typing", "maze", "wordchain", "stop", "colorbynumber", "colorlines", "yutnori", "janggi", "dominoes", "spacerocks", "minigolf", "pool", "penalty", "brickbreaker", "pinball", "whackamole", "fireworks", "airhockey", "dinorun", "pingpong", "tabletennis", "drift", "rooftop", "stickragdoll", "mancala", "scramble", "groups", "hearts", "crazyeights", "spades", "pyramid", "belote", "klaverjassen", "toepen", "plump", "chinesecheckers", "batak", "farkle", "okey", "okey101", "wordladder", "rivercrossing", "golf", "tripeaks", "backgammon", "hangman", "yatzy", "dotsandboxes", "cribbage", "memory", "pinochle", "shutthebox", "morris", "truco", "burraco", "scala40", "machiavelli", "briscola", "scopa", "tressette", "thisorthat", "drawtogether", "hopsketch", "xmasquiz", "bingo", "datenight", "deepquestions", "fallinlove", "firstdate", "flirty", "hottakes", "knowme", "longdistance", "memories", "mostlikely", "neverhaveiever", "redgreen", "truthordare", "wouldyourather", "lovelanguage", "compatibility", "twentyone", "lovetester", "minddial", "mash", "fortune", "coupleshow", "twotruths", "escaperoom", "heartstring", "cindercove", "huddleup", "goosquad", "kitefight", "fireflychoir", "threelegged", "seesaw", "daily", "couples", "christmas", "newyear", "valentine", "parkour", "io", "friends", "twoplayer", "guide", "guides", "legal", "contribute", "developers"]);
+const LOCALES = new Set(["en", "es", "pt", "tr", "fr", "de", "pl", "it", "nl", "sv", "ja", "ko"]);
 
 /** Columns added after launch; each is applied once and ignored if present. */
-const MIGRATIONS = [`ALTER TABLE push_subs ADD COLUMN fails INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE users ADD COLUMN wall INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE users ADD COLUMN banned INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE users ADD COLUMN country TEXT`, ...ANALYTICS_MIGRATIONS, ...INSIGHTS_MIGRATIONS];
+const MIGRATIONS = [`ALTER TABLE push_subs ADD COLUMN fails INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE game_submissions ADD COLUMN note TEXT`, `ALTER TABLE game_submissions ADD COLUMN reviewed_at INTEGER`, `ALTER TABLE embed_sites ADD COLUMN how TEXT NOT NULL DEFAULT 'ref'`, `ALTER TABLE embed_site_state ADD COLUMN partner INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE embed_site_state ADD COLUMN reviewed_at INTEGER`, `ALTER TABLE users ADD COLUMN wall INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE users ADD COLUMN banned INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE users ADD COLUMN country TEXT`, ...ANALYTICS_MIGRATIONS, ...INSIGHTS_MIGRATIONS];
 
 /** Ad placements the site knows how to render; the admin portal switches them on and off. */
-const AD_SLOTS = ["home_top", "home_mid", "game_below", "game_side", "between_games"] as const;
-type AdSettings = { enabled: boolean; client: string; slots: Record<string, { on: boolean; id: string }> };
-const defaultAds = (): AdSettings => ({ enabled: false, client: "", slots: Object.fromEntries(AD_SLOTS.map((s) => [s, { on: false, id: "" }])) });
 
 /** Games whose leaderboard ranks by best score; the rest rank by wins against Hops. */
 // the same lists the site uses (src/lib/boardGames.ts), so a game can't have a board here and not there (Pool and Tressette did, 17 Nov 2026)
@@ -201,7 +225,11 @@ const VS_GAMES = new Set<string>(vsGames);
 // solo and party: Memory / Shut the Box solo games, the Christmas Quiz solo and party, Mini Golf's party (17 Nov 2026: their
 // scores used to be refused, so their boards were always empty); stars: Heartstring and Seesaw (stars collected); time: Escape Room
 // (seconds, the fewest first)
-const MODES = new Set(["easy", "medium", "hard", "daily", "solo", "party", "stars", "time"]);
+/** Typing Practice: the highest believable speed, keystrokes a minute (also checked in the game before it records). */
+const TYPING_MAX = 1800;
+const MODES = new Set(["easy", "medium", "hard", "daily", "solo", "party", "stars", "time", "ms"]);
+/** Games whose every board is a time (fewest seconds first): Maze ranks the fastest escape on each size and the Daily, Spot the Difference the fastest level. */
+const TIME_GAMES = new Set(["maze", "spotdiff", "hidden", "colorbynumber"]);
 const MAX_SCORE = 1_000_000;
 const GUEST_WORDS = [
   "Lily",
@@ -224,9 +252,28 @@ const GUEST_WORDS = [
 
 let ready = false;
 
-/** Owners (ADMIN_USERNAMES) and staff (admins and moderators) may open the admin portal. */
-async function isStaff(db: D1Database, env: Env, user: { id: string; username: string | null; banned?: number }) {
-  return !!(await staffFor(db, env.ADMIN_USERNAMES, user));
+/**
+ * Every fresh server copy used to re-run the whole schema (CREATE … IF NOT EXISTS + every ALTER) before answering:
+ * ~13 round trips to D1, ~1,700 times a day. When the path to D1 slowed down (19 Nov 2026) that became 10–20 s
+ * stalls on sign-in, guests and tables. Now the copy reads one fingerprint of the schema lists and skips the
+ * set-up when it matches. The fingerprint is made from the SQL itself, so adding a table or column changes it
+ * and the next copy runs the set-up once: nothing to remember to bump.
+ */
+const ALL_SCHEMA = [...SCHEMA, PUSH_SCHEMA, STAFF_SCHEMA, SPONSOR_SCHEMA, ...DEV_SCHEMA, ...CONTRIBUTION_SCHEMA, ...HEALTH_SCHEMA, ...INSIGHTS_SCHEMA];
+let printMemo: Promise<string> | null = null;
+function schemaPrint() {
+  printMemo ??= crypto.subtle
+    .digest("SHA-256", new TextEncoder().encode(JSON.stringify([ALL_SCHEMA, MIGRATIONS, "xp-v1"])))
+    .then((d) => Array.from(new Uint8Array(d), (b) => b.toString(16).padStart(2, "0")).join(""));
+  return printMemo;
+}
+async function schemaUpToDate(db: D1Database) {
+  try {
+    const row = await db.prepare("SELECT value FROM settings WHERE key = 'schema_fp'").first<{ value: string }>();
+    return row?.value === (await schemaPrint());
+  } catch {
+    return false; // no settings table yet: run the set-up
+  }
 }
 
 /**
@@ -374,7 +421,7 @@ async function currentUser(db: D1Database, req: Request): Promise<User | null> {
   if (!m) return null;
   const row = await db
     .prepare(
-      "SELECT u.id, u.name, u.username, u.banned, u.hat, u.level, u.created_at FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = ?",
+      "SELECT u.id, u.name, u.username, u.banned, u.hat, u.level, u.created_at, u.country FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = ?",
     )
     .bind(await sha256(m[1]))
     .first<User>();
@@ -390,6 +437,30 @@ async function newSession(db: D1Database, userId: string) {
     .bind(await sha256(token), userId, now())
     .run();
   return token;
+}
+
+/**
+ * Public data that is the same for everyone (leaderboard rows, site config) is kept in this data centre's edge cache
+ * for a few seconds, so most visitors get an answer without waiting on the database at all. The key is a made-up URL
+ * on our own site; the stored copy is internal (it may hold ids) and never goes to a browser as it is.
+ */
+async function edgeCached<T>(ctx: EventContext<Env, string, unknown>, key: string, ttl: number, make: () => Promise<T>): Promise<T> {
+  const cache = (caches as unknown as { default?: Cache }).default;
+  const req = new Request(new URL(`/api/_c/${key}`, ctx.request.url).toString());
+  if (cache) {
+    try {
+      const hit = await cache.match(req);
+      if (hit) return (await hit.json()) as T;
+    } catch {
+      /* no cache here (local dev): work it out */
+    }
+  }
+  const data = await make();
+  if (cache) {
+    const res = new Response(JSON.stringify(data), { headers: { "content-type": "application/json", "cache-control": `public, max-age=${ttl}` } });
+    ctx.waitUntil(cache.put(req, res).catch(() => {}));
+  }
+  return data;
 }
 
 /** Sliding-window limit stored in D1; returns false once `max` hits happen within `windowSec`. */
@@ -422,6 +493,8 @@ function deleteUserRows(db: D1Database, id: string) {
     db.prepare("DELETE FROM sessions WHERE user_id = ?").bind(id),
     db.prepare("DELETE FROM xp_weeks WHERE user_id = ?").bind(id),
     db.prepare("DELETE FROM staff WHERE user_id = ?").bind(id),
+    db.prepare("DELETE FROM pass_resets WHERE user_id = ?").bind(id),
+    db.prepare("DELETE FROM admin_log WHERE user_id = ?").bind(id),
     db.prepare("UPDATE contributions SET user_id = NULL WHERE user_id = ?").bind(id),
     db.prepare("DELETE FROM rounds WHERE sid IN (SELECT sid FROM visits WHERE uid = ?)").bind(id),
     db.prepare("DELETE FROM visit_acts WHERE sid IN (SELECT sid FROM visits WHERE uid = ?)").bind(id),
@@ -438,6 +511,25 @@ const publicUser = (u: User) => ({
   hat: u.hat,
   level: u.level,
 });
+
+/** XP never shrinks and badges / owner gifts (`ach`) are never lost when a device saves an older profile. */
+function keepGrown(incoming: unknown, storedText: string | null, storedXp: number) {
+  if (!incoming || typeof incoming !== "object") return;
+  const p = incoming as { xp?: unknown; ach?: unknown };
+  if (typeof p.xp === "number" && Number.isFinite(p.xp) && p.xp < storedXp) p.xp = storedXp;
+  if (!storedText) return;
+  try {
+    const s = JSON.parse(storedText) as { ach?: unknown };
+    if (s.ach && typeof s.ach === "object") p.ach = { ...(s.ach as object), ...(p.ach && typeof p.ach === "object" ? (p.ach as object) : {}) };
+  } catch {
+    /* an unreadable stored profile is simply replaced */
+  }
+}
+
+/** Badges an owner may give (the achievement ids) and rewards (`kind:id`, not the starters everyone has). */
+const BADGE_IDS = new Set<string>(TITLE_ACH);
+const GIFT_IDS = new Set(REWARDS.filter((r) => !("start" in r.unlock)).map((r) => `${r.kind}:${r.id}`));
+const RESET_HOURS = 24;
 
 function profileColumns(
   profile: unknown,
@@ -467,10 +559,21 @@ function profileColumns(
 
 export const onRequest: PagesFunction<Env> = async (ctx) => {
   const { request: req, env } = ctx;
-  const db = env.DB;
-  if (!db) return fail(503, "accounts_offline");
+  const primary = env.DB;
+  if (!primary) return fail(503, "accounts_offline");
+  // the start-up schema check and set-up always talk to the primary. A server copy that starts fresh first asks this
+  // data centre's cache whether this exact schema was already confirmed (the key is the schema's print, so new code
+  // with new tables never matches an old answer), which saves a trip to the primary on most cold starts.
+  const schemaKey = ready ? null : new Request(new URL(`/api/_c/schema/${await schemaPrint()}`, req.url).toString());
+  const edge = (caches as unknown as { default?: Cache }).default;
+  if (!ready && schemaKey && edge) ready = !!(await edge.match(schemaKey).catch(() => undefined));
   if (!ready) {
-    await db.batch([...SCHEMA, PUSH_SCHEMA, STAFF_SCHEMA, SPONSOR_SCHEMA, ...DEV_SCHEMA, ...CONTRIBUTION_SCHEMA, ...HEALTH_SCHEMA, ...INSIGHTS_SCHEMA].map((s) => db.prepare(s)));
+    ready = await schemaUpToDate(primary);
+    if (ready && schemaKey && edge) ctx.waitUntil(edge.put(schemaKey, new Response("ok", { headers: { "cache-control": "public, max-age=86400" } })).catch(() => {}));
+  }
+  if (!ready) {
+    const db = primary;
+    await db.batch(ALL_SCHEMA.map((s) => db.prepare(s)));
     for (const m of MIGRATIONS) {
       try {
         await db.prepare(m).run();
@@ -489,12 +592,25 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
     }
     await migrateEmbedSites(db);
     await migrateCounters(db).catch(() => {});
+    await db
+      .prepare("INSERT INTO settings (key, value, updated_at) VALUES ('schema_fp', ?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at")
+      .bind(await schemaPrint(), now())
+      .run();
     ready = true;
   }
 
   const url = new URL(req.url);
   const path = url.pathname.replace(/^\/api\/?/, "").replace(/\/$/, "");
   const method = req.method;
+  // Reads may come from a nearby read-only copy of D1 (server/d1session.ts); writes, admin and the cron key stay on the
+  // primary. The bookmark that comes back keeps a player's own latest writes in view on their next call.
+  const session = openSession(primary, req, dbUse(path, method));
+  const res = await handle(ctx, session.db, url, path, method);
+  return withBookmark(res, session);
+};
+
+async function handle(ctx: EventContext<Env, string, unknown>, db: D1Database, url: URL, path: string, method: string): Promise<Response> {
+  const { request: req, env } = ctx;
   const ip = req.headers.get("cf-connecting-ip") ?? "local";
 
   // Only same-origin browsers may write.
@@ -529,6 +645,44 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
         },
         profile: null,
       });
+    }
+
+    // ---- one-time password links (Admin › Accounts, owners only) ----------------------------
+    if ((path === "reset/check" || path === "reset") && method === "POST") {
+      if (!(await allow(db, `reset:${ip}`, 20, 3600))) return fail(429, "slow_down");
+      const b = await body<{ token: string; password: string }>(req);
+      const tok = typeof b.token === "string" && /^[A-Za-z0-9_-]{30,80}$/.test(b.token) ? b.token : null;
+      if (!tok) return fail(400, "bad_link");
+      const hash = await sha256(tok);
+      const row = await db
+        .prepare(
+          `SELECT r.user_id, u.username, u.banned FROM pass_resets r JOIN users u ON u.id = r.user_id
+           WHERE r.token_hash = ? AND r.used_at IS NULL AND r.expires_at > ?`,
+        )
+        .bind(hash, now())
+        .first<{ user_id: string; username: string | null; banned: number }>();
+      if (!row || !row.username || row.banned) return fail(404, "bad_link");
+      if (path === "reset/check") return json({ ok: true, username: row.username });
+      if (typeof b.password !== "string" || b.password.length < 8 || b.password.length > 200) return fail(400, "bad_password");
+      const salt = randomToken();
+      // used first, so the same link can't be spent twice by two requests at once
+      const spent = await db.prepare("UPDATE pass_resets SET used_at = ? WHERE token_hash = ? AND used_at IS NULL").bind(now(), hash).run();
+      if (!spent.meta.changes) return fail(404, "bad_link");
+      await db.batch([
+        db.prepare("UPDATE users SET pass_hash = ?, pass_salt = ? WHERE id = ?").bind(await hashPassword(b.password, salt), salt, row.user_id),
+        // every other device is signed out; this one signs in below
+        db.prepare("DELETE FROM sessions WHERE user_id = ?").bind(row.user_id),
+        db.prepare("INSERT INTO admin_log (at, actor, user_id, action, detail) VALUES (?, ?, ?, 'reset_used', '')").bind(now(), row.username, row.user_id),
+      ]);
+      const u = await db.prepare("SELECT id, name, username, hat, level, created_at, profile, profile_at FROM users WHERE id = ?").bind(row.user_id).first<User & { profile: string | null; profile_at: number | null }>();
+      if (!u) return fail(404, "bad_link");
+      const token = await newSession(db, u.id);
+      const team = await staffFor(db, env.ADMIN_USERNAMES, u);
+      return json(
+        { token, user: { ...publicUser(u), ...(team ? { staff: team.role } : {}) }, profile: u.profile ? JSON.parse(u.profile) : null, profileAt: u.profile_at },
+        200,
+        team ? adminCookie(token) : clearAdminCookie,
+      );
     }
 
     // ---- login -------------------------------------------------------------
@@ -574,15 +728,16 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
         ]);
       }
       const token = await newSession(db, row.id);
+      const team = await staffFor(db, env.ADMIN_USERNAMES, row);
       return json(
         {
           token,
-          user: publicUser(row),
+          user: { ...publicUser(row), ...(team ? { staff: team.role } : {}) },
           profile: row.profile ? JSON.parse(row.profile) : null,
           profileAt: row.profile_at,
         },
         200,
-        (await isStaff(db, env, row)) ? adminCookie(token) : clearAdminCookie,
+        team ? adminCookie(token) : clearAdminCookie,
       );
     }
 
@@ -595,49 +750,64 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
       const src = week
         ? `SELECT u.id, u.name, u.hat, u.level, u.country, (w.xp - w.base) AS v FROM xp_weeks w JOIN users u ON u.id = w.user_id WHERE w.week = ? AND ${ON_BOARDS_U} AND w.xp > w.base`
         : `SELECT u.id, u.name, u.hat, u.level, u.country, u.xp AS v FROM users u WHERE ${ON_BOARDS_U} AND u.xp > 0`;
-      const args = week ? [wk] : [];
-      const me = await currentUser(db, req);
+      // the week's key once per copy of `src` in a statement
+      const wks = (n: number) => (week ? Array<string>(n).fill(wk) : []);
       const reset = Date.parse(`${wk}T00:00:00Z`) + 7 * 86_400_000;
-      if (board === "countries") {
-        const rows = await db
+      const lastWk = weekKey(Date.now() - 7 * 86_400_000);
+      type Top = { id: string; name: string; hat: string; level: number; country: string | null; v: number };
+      const topQ = () => db.prepare(`SELECT * FROM (${src}) ORDER BY v DESC, id ASC LIMIT 20`).bind(...wks(1));
+      // last week's top 3 wear the crown (gold frame) this week
+      const crownQ = () =>
+        db
+          .prepare(`SELECT w.user_id AS id FROM xp_weeks w JOIN users u ON u.id = w.user_id WHERE w.week = ? AND ${ON_BOARDS_U} AND w.xp > w.base ORDER BY (w.xp - w.base) DESC, w.user_id ASC LIMIT 3`)
+          .bind(lastWk);
+      const countriesQ = () =>
+        db
           .prepare(`SELECT country, SUM(v) AS v, COUNT(*) AS n FROM (${src}) WHERE country IS NOT NULL AND country NOT IN (${HIDDEN_COUNTRIES}) GROUP BY country ORDER BY v DESC LIMIT 30`)
-          .bind(...args)
-          .all<{ country: string; v: number; n: number }>();
-        const mine = me ? shownCountry((await db.prepare("SELECT country FROM users WHERE id = ?").bind(me.id).first<{ country: string | null }>())?.country ?? null) : null;
+          .bind(...wks(1));
+      // Guests never appear on these boards, so everyone who isn't signed in shares one copy for 30 s. A signed-in player
+      // gets the boards read fresh (with their bookmark), so their own new points show at once.
+      const pub = edgeCached(ctx, `ranks/${board}/${week ? wk : "all"}`, 30, async () => {
+        if (board === "countries") return { countries: (await countriesQ().all<{ country: string; v: number; n: number }>()).results ?? [], top: [] as Top[], crown: [] as string[] };
+        const [t, c] = await db.batch([topQ(), crownQ()]);
+        return { countries: [], top: (t.results ?? []) as Top[], crown: ((c.results ?? []) as { id: string }[]).map((r) => r.id) };
+      });
+      pub.catch(() => {}); // a signed-in player never waits on it
+      const me = await currentUser(db, req);
+      if (board === "countries") {
+        const rows = me?.username ? (await countriesQ().all<{ country: string; v: number; n: number }>()).results ?? [] : (await pub).countries;
+        const mine = me ? shownCountry(me.country ?? null) : null;
         return json({
-          rows: (rows.results ?? []).map((r, i) => ({ rank: i + 1, country: r.country, value: r.v, players: r.n, me: r.country === mine })),
+          rows: rows.map((r, i) => ({ rank: i + 1, country: r.country, value: r.v, players: r.n, me: r.country === mine })),
           country: mine,
           reset: week ? reset : null,
         });
       }
-      const top = await db
-        .prepare(`SELECT * FROM (${src}) ORDER BY v DESC, id ASC LIMIT 20`)
-        .bind(...args)
-        .all<{ id: string; name: string; hat: string; level: number; country: string | null; v: number }>();
+      let top: Top[];
+      let crown: string[];
       let mine: { rank: number; value: number; level: number; country: string | null; next: { name: string; value: number } | null } | null = null;
       if (me?.username) {
-        const my = await db.prepare(`SELECT * FROM (${src}) WHERE id = ?`).bind(...args, me.id).first<{ v: number; level: number; country: string | null }>();
-        if (my) {
-          const above = await db.prepare(`SELECT COUNT(*) AS n FROM (${src}) WHERE v > ?`).bind(...args, my.v).first<{ n: number }>();
-          const next = await db
-            .prepare(`SELECT name, v FROM (${src}) WHERE v > ? ORDER BY v ASC LIMIT 1`)
-            .bind(...args, my.v)
-            .first<{ name: string; v: number }>();
-          mine = { rank: (above?.n ?? 0) + 1, value: my.v, level: my.level, country: shownCountry(my.country), next: next ? { name: next.name, value: next.v } : null };
-        }
+        // one round trip: the board, the crowns, and where this player stands
+        const myV = `(SELECT v FROM (${src}) WHERE id = ?)`;
+        const [t, c, my, above, next] = await db.batch([
+          topQ(),
+          crownQ(),
+          db.prepare(`SELECT * FROM (${src}) WHERE id = ?`).bind(...wks(1), me.id),
+          db.prepare(`SELECT COUNT(*) AS n FROM (${src}) WHERE v > ${myV}`).bind(...wks(2), me.id),
+          db.prepare(`SELECT name, v FROM (${src}) WHERE v > ${myV} ORDER BY v ASC LIMIT 1`).bind(...wks(2), me.id),
+        ]);
+        top = (t.results ?? []) as Top[];
+        crown = ((c.results ?? []) as { id: string }[]).map((r) => r.id);
+        const m = (my.results?.[0] ?? null) as { v: number; level: number; country: string | null } | null;
+        const a = (above.results?.[0] ?? null) as { n: number } | null;
+        const nx = (next.results?.[0] ?? null) as { name: string; v: number } | null;
+        if (m) mine = { rank: (a?.n ?? 0) + 1, value: m.v, level: m.level, country: shownCountry(m.country), next: nx ? { name: nx.name, value: nx.v } : null };
+      } else {
+        ({ top, crown } = await pub);
       }
-      // last week's top 3 wear the crown (gold frame) this week
-      const lastWk = weekKey(Date.now() - 7 * 86_400_000);
-      const crowned = new Set(
-        ((
-          await db
-            .prepare(`SELECT w.user_id AS id FROM xp_weeks w JOIN users u ON u.id = w.user_id WHERE w.week = ? AND ${ON_BOARDS_U} AND w.xp > w.base ORDER BY (w.xp - w.base) DESC, w.user_id ASC LIMIT 3`)
-            .bind(lastWk)
-            .all<{ id: string }>()
-        ).results ?? []).map((r) => r.id),
-      );
+      const crowned = new Set(crown);
       return json({
-        rows: (top.results ?? []).map((r, i) => ({ rank: i + 1, name: r.name, hat: r.hat, crown: crowned.has(r.id), level: r.level, country: shownCountry(r.country), value: r.v, me: r.id === me?.id })),
+        rows: top.map((r, i) => ({ rank: i + 1, name: r.name, hat: r.hat, crown: crowned.has(r.id), level: r.level, country: shownCountry(r.country), value: r.v, me: r.id === me?.id })),
         me: mine,
         claimed: !!me?.username,
         reset: week ? reset : null,
@@ -651,61 +821,66 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
       const period = url.searchParams.get("period") ?? "all";
       // "online" boards are read-only here: the table server writes those results, never the browser
       const online = mode === "online" && isTableGame(game);
-      if (!online && (!(SCORE_GAMES.has(game) || VS_GAMES.has(game)) || !MODES.has(mode)))
+      // a board the table writes (Escape Room: one per case, its mode is the case id)
+      const served = !!serverBoards[game]?.includes(mode);
+      if (!online && !served && (!(SCORE_GAMES.has(game) || VS_GAMES.has(game)) || !MODES.has(mode)))
         return fail(400, "bad_board");
       const vs = VS_GAMES.has(game) || online;
-      // a time board keeps each player's fastest (fewest seconds) and ranks the smallest first
-      const time = !vs && mode === "time";
+      // a time board keeps each player's fastest (fewest seconds, or milliseconds for Reaction Time) and ranks the smallest first
+      const time = !vs && (mode === "time" || mode === "ms" || served || TIME_GAMES.has(game));
       const agg = vs ? "SUM(won)" : time ? "MIN(score)" : "MAX(score)";
       let where = "game = ? AND mode = ?";
       const args: (string | number)[] = [game, mode];
+      let span = "all"; // the cache key's time part (a week board's cut-off moves every second, its key doesn't)
       if (mode === "daily" || period === "today") {
         const day = url.searchParams.get("day") ?? utcDay();
         if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) return fail(400, "bad_day");
         where += " AND day = ?";
         args.push(day);
+        span = day;
       } else if (period === "week") {
         where += " AND created_at > ?";
         args.push(now() - 7 * 86_400);
+        span = "week";
       }
       if (vs) where += " AND won = 1";
       where += ` AND user_id IN (SELECT id FROM users WHERE ${ON_BOARDS})`;
-      const top = await db
-        .prepare(
-          `SELECT b.user_id, b.v, u.name, u.hat, u.level FROM (SELECT user_id, ${agg} AS v, MIN(created_at) AS t FROM scores WHERE ${where} GROUP BY user_id) b
+      type Row = { user_id: string; v: number; name: string; hat: string; level: number };
+      const topQ = () =>
+        db
+          .prepare(
+            `SELECT b.user_id, b.v, u.name, u.hat, u.level FROM (SELECT user_id, ${agg} AS v, MIN(created_at) AS t FROM scores WHERE ${where} GROUP BY user_id) b
            JOIN users u ON u.id = b.user_id WHERE b.v > 0 ORDER BY b.v ${time ? "ASC" : "DESC"}, b.t ASC LIMIT 20`,
-        )
-        .bind(...args)
-        .all<{
-          user_id: string;
-          v: number;
-          name: string;
-          hat: string;
-          level: number;
-        }>();
+          )
+          .bind(...args);
+      // Same as the site-wide boards: guests share one copy per data centre for 30 s, signed-in players read fresh.
+      const key = `lb/${encodeURIComponent(game)}/${encodeURIComponent(mode)}/${span}`;
+      const pub = edgeCached(ctx, key, 30, async () => (await topQ().all<Row>()).results ?? []);
+      pub.catch(() => {});
       const me = await currentUser(db, req);
+      let rows: Row[];
       let mine: { rank: number; value: number } | null = null;
       if (me?.username) {
-        const my = await db
-          .prepare(
-            `SELECT ${agg} AS v FROM scores WHERE ${where} AND user_id = ?`,
-          )
-          .bind(...args, me.id)
-          .first<{ v: number | null }>();
-        if (my?.v) {
-          const above = await db
+        // one round trip: the board, this player's best and how many are ahead of it
+        const myV = `(SELECT ${agg} FROM scores WHERE ${where} AND user_id = ?)`;
+        const [t, my] = await db.batch([
+          topQ(),
+          db
             .prepare(
-              `SELECT COUNT(*) AS n FROM (SELECT user_id, ${agg} AS v FROM scores WHERE ${where} GROUP BY user_id) WHERE ${time ? "v > 0 AND v < ?" : "v > ?"}`,
+              `SELECT ${myV} AS v, (SELECT COUNT(*) FROM (SELECT user_id, ${agg} AS v FROM scores WHERE ${where} GROUP BY user_id) WHERE ${time ? `v > 0 AND v < ${myV}` : `v > ${myV}`}) AS n`,
             )
-            .bind(...args, my.v)
-            .first<{ n: number }>();
-          mine = { rank: (above?.n ?? 0) + 1, value: my.v };
-        }
+            .bind(...args, me.id, ...args, ...args, me.id),
+        ]);
+        rows = (t.results ?? []) as Row[];
+        const m = (my.results?.[0] ?? null) as { v: number | null; n: number } | null;
+        if (m?.v) mine = { rank: (m.n ?? 0) + 1, value: m.v };
+      } else {
+        rows = await pub;
       }
       return json(
         {
-          kind: vs ? "wins" : time ? "time" : mode === "stars" ? "stars" : "score",
-          rows: (top.results ?? []).map((r, i) => ({
+          kind: vs ? "wins" : mode === "ms" ? "ms" : time ? "time" : mode === "stars" ? "stars" : "score",
+          rows: rows.map((r, i) => ({
             rank: i + 1,
             name: r.name,
             hat: r.hat,
@@ -878,7 +1053,7 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
     if (path === "embed" && method === "POST") {
       // host: the page the frame sits in; ancestors: every page above it (location.ancestorOrigins,
       // Chrome and Safari), so a blocked site can't launder the frame through a page of its own.
-      const b = await body<{ game: string; host: string; ancestors: string[] }>(req);
+      const b = await body<{ game: string; host: string; ancestors: string[]; ref: string | null }>(req);
       const game = String(b.game ?? "");
       if (!PAGES.has(game) || game === "home" || game === "me") return fail(400, "bad_event");
       const ancestors = Array.isArray(b.ancestors) ? b.ancestors.slice(0, 10).map(String) : [];
@@ -888,8 +1063,11 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
       const ua = req.headers.get("user-agent") ?? "";
       if (/bot|crawl|spider|slurp|headless|lighthouse|preview/i.test(ua)) return json({ ok: true, blocked: false });
       if (!(await allow(db, `embed:${ip}`, 60, 3600))) return json({ ok: true, blocked: false });
-      // "?" collects loads from frames whose page hides its address (no-referrer, sandboxed pages)
+      // "?" collects loads from frames whose page hides its address and the browser can't tell us either (Firefox, sandboxed pages)
       const site = host ? siteOf(host) : "?";
+      // the page hid its address (no Referer) but location.ancestorOrigins named it: a site that tried not to be seen
+      const sent = normalizeHost(typeof b.ref === "string" ? b.ref : null);
+      const how = host && !sent && "ref" in b ? "hidden" : "ref";
       const today = utcDay();
       const vid = await visitorId(db, req, today, "embed");
       const stmts = [
@@ -900,13 +1078,40 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
         stmts.push(
           db
             .prepare(
-              `INSERT INTO embed_sites (site, game, first_seen, last_seen, loads, host) VALUES (?, ?, ?, ?, 1, ?)
-               ON CONFLICT(site, game) DO UPDATE SET last_seen = excluded.last_seen, loads = loads + 1, host = excluded.host`,
+              `INSERT INTO embed_sites (site, game, first_seen, last_seen, loads, host, how) VALUES (?, ?, ?, ?, 1, ?, ?)
+               ON CONFLICT(site, game) DO UPDATE SET last_seen = excluded.last_seen, loads = loads + 1, host = excluded.host,
+                 how = CASE WHEN excluded.how = 'hidden' THEN 'hidden' ELSE embed_sites.how END`,
             )
-            .bind(site, game, now(), now(), host),
+            .bind(site, game, now(), now(), host, how),
         );
       await db.batch(stmts);
       return json({ ok: true, blocked: false });
+    }
+
+    // ---- copies of our game files running on someone else's server --------------------------
+    // The site's own code sends this one GET (an image request, so it works from any origin) when it finds itself on a host that
+    // isn't GameLake's (src/lib/copySeen.ts). Only the site's address is kept, never anything about its visitors.
+    if (path === "copyseen" && method === "GET") {
+      const pixel = () => new Response(null, { status: 204, headers: { "cache-control": "no-store" } });
+      const host = normalizeHost(url.searchParams.get("h"));
+      const refHost = normalizeHost(req.headers.get("referer"));
+      const ua = req.headers.get("user-agent") ?? "";
+      if (!host || isOwnSite(host) || /^(localhost|127\.|10\.|192\.168\.)|\.(local|test|localhost)$/.test(host)) return pixel();
+      // a page that names a host must be on that host (else anyone could fill the list with made-up sites)
+      if (refHost && refHost !== host) return pixel();
+      if (/bot|crawl|spider|slurp|headless|lighthouse|preview/i.test(ua)) return pixel();
+      if (!(await allow(db, `copy:${ip}`, 30, 3600))) return pixel();
+      const site = siteOf(host);
+      await db.batch([
+        db.prepare("INSERT INTO embed_counters (day, game, host, n) VALUES (?, '_copy', ?, 1) ON CONFLICT(day, game, host) DO UPDATE SET n = n + 1").bind(utcDay(), site),
+        db
+          .prepare(
+            `INSERT INTO embed_sites (site, game, first_seen, last_seen, loads, host, how) VALUES (?, '_copy', ?, ?, 1, ?, 'copy')
+             ON CONFLICT(site, game) DO UPDATE SET last_seen = excluded.last_seen, loads = loads + 1, host = excluded.host, how = 'copy'`,
+          )
+          .bind(site, now(), now(), host),
+      ]);
+      return pixel();
     }
 
     // ---- daily reminders (web push) ----------------------------------------
@@ -941,10 +1146,17 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
 
     // ---- public site config (ad placements) ----------------------------------
     if (path === "config" && method === "GET") {
-      const [ads, sp, health, adv] = await Promise.all([readAds(db), readSponsors(db), readSwitches(db), advertiseOn(db)]);
-      const sponsors = publicSponsors(sp, utcDay());
-      // games switched off for repairs and detailed logging (server/health.ts); adv = the Advertise page is switched on
-      return json({ ads, sponsors, off: health.off, debug: health.debug, adv }, 200, { "cache-control": "public, max-age=60" });
+      // every page asks for this, so the answer is kept 30 s per data centre (an admin change shows within about a minute)
+      const conf = await edgeCached(ctx, `config/${utcDay()}`, 30, async () => {
+        const [ads, sp, health, adv, home] = await Promise.all([readAds(db), readSponsors(db), readSwitches(db), advertiseOn(db), readHome(db)]);
+        const sponsors = publicSponsors(sp, utcDay());
+        // games switched off for repairs and detailed logging (server/health.ts); adv = the Advertise page is switched on
+        // ads = guide ads (null while off) and cmp = Google's consent banner (src/lib/adSettings.ts)
+        const pub = publicAds(ads);
+        // home = the home page's spotlight: Admin › Home spotlight rules + the automatic pick (src/lib/homeSpotlight.ts)
+        return { ads: pub.ads, cmp: pub.cmp, sponsors, off: health.off, debug: health.debug, adv, home };
+      });
+      return json(conf, 200, { "cache-control": "public, max-age=60" });
     }
     // This week's most played games, ranked by game starts (no counts are shared). Read before every build
     // (scripts/popular.mjs) to order category pages; cached for an hour.
@@ -966,7 +1178,9 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
     }
     // Where the law asks for an opt-in before analytics cookies. Nothing is stored; the country is not kept.
     if (path === "region" && method === "GET") {
-      return json({ ask: CONSENT_REGIONS.has(countryOf(req)) || countryOf(req) === "XX" }, 200, { "cache-control": "no-store" });
+      // gdpr: where Google's consent banner (TCF) applies, when Admin › Ads switches it on
+      const cc = countryOf(req);
+      return json({ ask: CONSENT_REGIONS.has(cc) || cc === "XX", gdpr: GDPR_REGIONS.has(cc) || cc === "XX" }, 200, { "cache-control": "no-store" });
     }
     // a sponsor's report from a share link (admin › Sponsors › Report › Copy share link); numbers only, no players
     if (path === "sponsor-report" && method === "GET") {
@@ -998,23 +1212,28 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
     if (!user) return fail(401, "no_session");
 
     if (path === "me" && method === "GET") {
-      await db
-        .prepare("UPDATE users SET seen_at = ?, country = COALESCE(?, country) WHERE id = ?")
-        .bind(now(), playerCountry(req), user.id)
-        .run();
+      // last seen is bookkeeping: written to the primary after the answer, so this read can come from a nearby copy
+      ctx.waitUntil(
+        env.DB!.prepare("UPDATE users SET seen_at = ?, country = COALESCE(?, country) WHERE id = ?")
+          .bind(now(), playerCountry(req), user.id)
+          .run()
+          .catch(() => {}),
+      );
       const row = await db
         .prepare("SELECT profile, profile_at, wall FROM users WHERE id = ?")
         .bind(user.id)
         .first<{ profile: string | null; profile_at: number | null; wall: number | null }>();
+      const team = await staffFor(db, env.ADMIN_USERNAMES, user);
       return json(
         {
-          user: publicUser(user),
+          // `staff` (only ever sent to the person themself) puts the Admin button on their Me page
+          user: { ...publicUser(user), ...(team ? { staff: team.role } : {}) },
           profile: row?.profile ? JSON.parse(row.profile) : null,
           profileAt: row?.profile_at ?? null,
           wall: !!row?.wall,
         },
         200,
-        (await isStaff(db, env, user)) ? adminCookie(bearer(req)) : clearAdminCookie,
+        team ? adminCookie(bearer(req)) : clearAdminCookie,
       );
     }
 
@@ -1088,9 +1307,13 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
 
     if (path === "profile" && method === "PUT") {
       const b = await body<{ profile: unknown }>(req);
+      const stored = await db.prepare("SELECT xp, profile FROM users WHERE id = ?").bind(user.id).first<{ xp: number; profile: string | null }>();
+      const old = stored?.xp ?? 0;
+      // XP and badges only ever grow: keep what the account already has (an owner's grant in Admin › Accounts, or another
+      // device's progress) even when this device sends an older copy before it has heard of it
+      keepGrown(b.profile, stored?.profile ?? null, old);
       const cols = profileColumns(b.profile);
       if (!cols) return fail(400, "bad_profile");
-      const old = (await db.prepare("SELECT xp FROM users WHERE id = ?").bind(user.id).first<{ xp: number }>())?.xp ?? 0;
       const jump = cols.xp - old;
       await db.batch([
         db
@@ -1126,10 +1349,16 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
       const score = Math.round(Number(b.score));
       if (
         !(SCORE_GAMES.has(game) || VS_GAMES.has(game)) ||
+        // these boards are written by the table server only (a time the browser reports can't be trusted)
+        serverBoards[game] ||
         !MODES.has(mode) ||
         !Number.isFinite(score) ||
         score < 0 ||
-        score > MAX_SCORE
+        score > MAX_SCORE ||
+        // a reaction under 100 ms is a guess (or a forged score), never a reaction
+        (mode === "ms" && score < 100) ||
+        // typing speed in keystrokes a minute: past the fastest typists on record (Korean 타수 included) is pasted text
+        (game === "typing" && score > TYPING_MAX)
       )
         return fail(400, "bad_score");
       if (!(await allow(db, `score:${user.id}`, 120, 3600)))
@@ -1243,16 +1472,23 @@ async function migrateEmbedSites(db: D1Database) {
   }
 }
 
+/** Admin › Home spotlight's rules and the cron's automatic pick, as /api/config sends them. */
+async function readHome(db: D1Database): Promise<{ set: HomeSetting; auto: HomeAuto | null }> {
+  const rows = (await db.prepare("SELECT key, value FROM settings WHERE key IN ('home', 'home_auto')").all<{ key: string; value: string }>()).results ?? [];
+  const val = (k: string) => rows.find((r) => r.key === k)?.value;
+  let auto: HomeAuto | null = null;
+  try {
+    const a = JSON.parse(val("home_auto") ?? "null") as HomeAuto | null;
+    if (a && Array.isArray(a.games)) auto = a;
+  } catch {
+    /* not computed yet */
+  }
+  return { set: parseHome(val("home")), auto };
+}
+
 async function readAds(db: D1Database): Promise<AdSettings> {
   const row = await db.prepare("SELECT value FROM settings WHERE key = 'ads'").first<{ value: string }>();
-  const base = defaultAds();
-  if (!row) return base;
-  try {
-    const v = JSON.parse(row.value) as Partial<AdSettings>;
-    return { enabled: !!v.enabled, client: typeof v.client === "string" ? v.client : "", slots: { ...base.slots, ...(v.slots ?? {}) } };
-  } catch {
-    return base;
-  }
+  return parseAds(row?.value);
 }
 
 async function admin(db: D1Database, path: string, method: string, url: URL, req: Request, me: User, staff: Staff, env: Env): Promise<Response> {
@@ -1269,7 +1505,7 @@ async function admin(db: D1Database, path: string, method: string, url: URL, req
     return json({ on, floor: FLOOR, raw: s, shown: publicStats(s) });
   }
   // ---- sponsors: card backs and buttons ----
-  if (path.startsWith("sponsors")) return await sponsorRoutes(db, path, method, req);
+  if (path.startsWith("sponsors")) return await sponsorRoutes(db, path, method, req, staff);
 
   // ---- inbox: hello@gamelake.com (server/mail.ts) ----
   if (path === "mail" || path.startsWith("mail/")) {
@@ -1365,12 +1601,99 @@ async function admin(db: D1Database, path: string, method: string, url: URL, req
     return json({ ok: true, removed: n });
   }
 
+  // ---- account tools (owners, or staff given "accounts"): password link, score edits, XP, badges, rewards ----
+  const am = /^players\/([0-9a-f-]{36})\/(reset|grant|log|scores\/(\d+))$/.exec(path);
+  if (am) {
+    if (!staff.perms.includes("accounts")) return fail(403, "no_permission");
+    const id = am[1];
+    const target = await db.prepare("SELECT id, username, banned, profile FROM users WHERE id = ?").bind(id).first<{ id: string; username: string | null; banned: number; profile: string | null }>();
+    if (!target) return fail(404, "not_found");
+    // only owners may change another member of the team
+    if (staff.role !== "owner" && (await staffFor(db, env.ADMIN_USERNAMES, { ...target, banned: 0 }))) return fail(403, "protected");
+    const actor = me.username ?? me.id;
+    const log = (action: string, detail: string) => db.prepare("INSERT INTO admin_log (at, actor, user_id, action, detail) VALUES (?, ?, ?, ?, ?)").bind(now(), actor, id, action, detail.slice(0, 300));
+
+    if (am[2] === "log" && method === "GET") {
+      const rows = await db.prepare("SELECT at, actor, action, detail FROM admin_log WHERE user_id = ? ORDER BY at DESC LIMIT 50").bind(id).all();
+      return json({ rows: rows.results ?? [] });
+    }
+    if (am[2] === "reset" && method === "POST") {
+      if (!target.username) return fail(400, "guest");
+      if (target.banned) return fail(400, "user_banned");
+      const token = randomToken();
+      await db.batch([
+        // one live link per player: a new one replaces any older one
+        db.prepare("DELETE FROM pass_resets WHERE user_id = ? AND used_at IS NULL").bind(id),
+        db.prepare("INSERT INTO pass_resets (token_hash, user_id, created_by, created_at, expires_at) VALUES (?, ?, ?, ?, ?)").bind(await sha256(token), id, actor, now(), now() + RESET_HOURS * 3600),
+        log("reset_link", `${RESET_HOURS} h link`),
+      ]);
+      return json({ ok: true, link: `${url.origin}/reset-password/#t=${token}`, hours: RESET_HOURS });
+    }
+    if (am[3] && method === "PATCH") {
+      const b = await body<{ score: number; won: boolean }>(req);
+      const sid = Number(am[3]);
+      const old = await db.prepare("SELECT game, mode, score, won FROM scores WHERE id = ? AND user_id = ?").bind(sid, id).first<{ game: string; mode: string; score: number; won: number }>();
+      if (!old) return fail(404, "not_found");
+      const score = Number(b.score);
+      if (!Number.isFinite(score) || score < 0 || score > 1e9) return fail(400, "bad_score");
+      const won = typeof b.won === "boolean" ? (b.won ? 1 : 0) : old.won;
+      await db.batch([
+        db.prepare("UPDATE scores SET score = ?, won = ? WHERE id = ?").bind(score, won, sid),
+        log("score", `${old.game} ${old.mode}: ${old.score} → ${score}${won !== old.won ? (won ? ", now a win" : ", now not a win") : ""}`),
+      ]);
+      return json({ ok: true });
+    }
+    if (am[2] === "grant" && method === "POST") {
+      const b = await body<{ xp: number; badge: string; reward: string }>(req);
+      const xp = b.xp === undefined ? 0 : Math.round(Number(b.xp));
+      const badge = typeof b.badge === "string" && b.badge ? b.badge : null;
+      const reward = typeof b.reward === "string" && b.reward ? b.reward : null;
+      // XP only goes up: a device keeps the highest XP it has seen, so taking some away would come back on its next save
+      if (!Number.isFinite(xp) || xp < 0 || xp > 100_000) return fail(400, "bad_xp");
+      if (badge && !BADGE_IDS.has(badge)) return fail(400, "bad_badge");
+      if (reward && !GIFT_IDS.has(reward)) return fail(400, "bad_reward");
+      if (!xp && !badge && !reward) return fail(400, "nothing");
+      let p: Record<string, unknown> = {};
+      try {
+        p = target.profile ? (JSON.parse(target.profile) as Record<string, unknown>) : {};
+      } catch {
+        p = {};
+      }
+      const day = new Date().toISOString().slice(0, 10);
+      const ach = { ...((p.ach as Record<string, string>) ?? {}) };
+      if (badge) ach[badge] = ach[badge] ?? day;
+      // a gift reads as owned everywhere the rewards are worked out (`owns` in src/lib/rewards.ts)
+      if (reward) ach[`gift:${reward}`] = day;
+      p.ach = ach;
+      p.xp = Math.max(0, Number(p.xp) || 0) + xp;
+      const cols = profileColumns(p);
+      if (!cols) return fail(400, "bad_profile");
+      const what = [xp ? `+${xp} XP` : "", badge ? `badge ${badge}` : "", reward ? `reward ${reward}` : ""].filter(Boolean).join(", ");
+      await db.batch([
+        db.prepare("UPDATE users SET profile = ?, profile_at = ?, hat = ?, level = ?, xp = ? WHERE id = ?").bind(cols.text, now(), cols.hat, cols.level, cols.xp, id),
+        // given XP is not this week's play: move the week's base with it so the weekly board doesn't count it
+        db.prepare("UPDATE xp_weeks SET base = base + ?, xp = xp + ? WHERE user_id = ? AND week = ?").bind(xp, xp, id, weekKey()),
+        log("grant", what),
+      ]);
+      return json({ ok: true, level: cols.level, xp: cols.xp });
+    }
+    return fail(405, "method");
+  }
+
   const pm = /^players\/([0-9a-f-]{36})$/.exec(path);
   if (pm) {
     const id = pm[1];
     if (method === "GET") {
-      const u = await db.prepare("SELECT id, name, username, level, hat, banned, country, created_at, seen_at FROM users WHERE id = ?").bind(id).first();
+      const u = await db.prepare("SELECT id, name, username, level, hat, banned, country, created_at, seen_at, xp, json_extract(profile, '$.ach') AS ach FROM users WHERE id = ?").bind(id).first<Record<string, unknown>>();
       if (!u) return fail(404, "not_found");
+      // badges and owner gifts, for Admin › Accounts (only ids: nothing else of the saved progress leaves the server)
+      let ach: string[] = [];
+      try {
+        ach = u.ach ? Object.keys(JSON.parse(String(u.ach)) as object) : [];
+      } catch {
+        ach = [];
+      }
+      u.ach = ach;
       const scores = await db.prepare("SELECT id, game, mode, score, won, created_at FROM scores WHERE user_id = ? ORDER BY created_at DESC LIMIT 50").bind(id).all();
       return json({ user: u, scores: scores.results ?? [] });
     }
@@ -1428,20 +1751,30 @@ async function admin(db: D1Database, path: string, method: string, url: URL, req
     return json({ ok: true });
   }
 
+  // the review queue (23 Nov 2026, Shoaib: the list grew into one endless page): one status at a time, 25 a page, search, counts per status
   if (path === "submissions" && method === "GET") {
     const status = url.searchParams.get("status") ?? "";
-    const where = SUBMISSION_STATUSES.has(status) ? "WHERE status = ?" : "";
-    const rows = await db
-      .prepare(`SELECT * FROM game_submissions ${where} ORDER BY created_at DESC LIMIT 200`)
-      .bind(...(where ? [status] : []))
-      .all();
-    return json({ rows: rows.results ?? [] });
+    const q = (url.searchParams.get("q") ?? "").trim().slice(0, 60);
+    const page = Math.max(0, Math.min(400, Number(url.searchParams.get("page") ?? 0) | 0));
+    const where: string[] = [];
+    const args: (string | number)[] = [];
+    if (SUBMISSION_STATUSES.has(status)) (where.push("status = ?"), args.push(status));
+    if (q) (where.push("(title LIKE ? OR name LIKE ? OR email LIKE ?)"), args.push(`%${q}%`, `%${q}%`, `%${q}%`));
+    const w = where.length ? `WHERE ${where.join(" AND ")}` : "";
+    const [rows, counts] = await db.batch([
+      db.prepare(`SELECT * FROM game_submissions ${w} ORDER BY created_at DESC LIMIT 26 OFFSET ?`).bind(...args, page * 25),
+      db.prepare("SELECT status, COUNT(*) AS n FROM game_submissions GROUP BY status"),
+    ]);
+    const list = (rows.results ?? []) as unknown[];
+    return json({ rows: list.slice(0, 25), more: list.length > 25, counts: Object.fromEntries(((counts.results ?? []) as { status: string; n: number }[]).map((c) => [c.status, c.n])) });
   }
   const subm = /^submissions\/(\d+)$/.exec(path);
   if (subm && method === "PATCH") {
-    const b = await body<{ status: string }>(req);
-    if (!SUBMISSION_STATUSES.has(String(b.status))) return fail(400, "bad_status");
-    await db.prepare("UPDATE game_submissions SET status = ? WHERE id = ?").bind(String(b.status), Number(subm[1])).run();
+    const b = await body<{ status: string; note: string }>(req);
+    if (b.status !== undefined && !SUBMISSION_STATUSES.has(String(b.status))) return fail(400, "bad_status");
+    if (b.note !== undefined && (typeof b.note !== "string" || b.note.length > 1000)) return fail(400, "bad_note");
+    if (b.status !== undefined) await db.prepare("UPDATE game_submissions SET status = ?, reviewed_at = ? WHERE id = ?").bind(String(b.status), now(), Number(subm[1])).run();
+    if (b.note !== undefined) await db.prepare("UPDATE game_submissions SET note = ? WHERE id = ?").bind(b.note.trim(), Number(subm[1])).run();
     return json({ ok: true });
   }
   if (subm && method === "DELETE") {
@@ -1474,6 +1807,7 @@ async function admin(db: D1Database, path: string, method: string, url: URL, req
   }
   // approved translation fixes not yet applied, as { es: { "ui:footer.about": "…" } } for the locale files
   if (path === "contributions/export" && method === "GET") {
+    if (!staff.perms.includes("export")) return fail(403, "no_permission");
     const rows = await db
       .prepare("SELECT target, ref, text FROM contributions WHERE kind = 'translation' AND vote = 'fix' AND approved = 1 AND status = 'progress' ORDER BY created_at")
       .all<{ target: string; ref: string; text: string }>();
@@ -1518,12 +1852,12 @@ async function admin(db: D1Database, path: string, method: string, url: URL, req
     const since = utcDay(Date.now() - 29 * 86_400_000);
     const [games30, sites, loads30, viewers30, viewersGame30, states, blocks, totals] = await Promise.all([
       db
-        .prepare("SELECT game, SUM(n) AS n FROM embed_counters WHERE day >= ? AND host != '?' GROUP BY game")
+        .prepare("SELECT game, SUM(n) AS n FROM embed_counters WHERE day >= ? AND host != '?' AND game != '_copy' GROUP BY game")
         .bind(since)
         .all<{ game: string; n: number }>(),
       db
-        .prepare("SELECT site, game, first_seen, last_seen, loads, host FROM embed_sites ORDER BY last_seen DESC LIMIT 2000")
-        .all<{ site: string; game: string; first_seen: number; last_seen: number; loads: number; host: string }>(),
+        .prepare("SELECT site, game, first_seen, last_seen, loads, host, how FROM embed_sites ORDER BY last_seen DESC LIMIT 2000")
+        .all<{ site: string; game: string; first_seen: number; last_seen: number; loads: number; host: string; how: string }>(),
       db
         .prepare("SELECT host AS site, game, SUM(n) AS n FROM embed_counters WHERE day >= ? GROUP BY host, game")
         .bind(since)
@@ -1536,7 +1870,7 @@ async function admin(db: D1Database, path: string, method: string, url: URL, req
         .prepare("SELECT game, COUNT(DISTINCT day || vid) AS n FROM embed_viewers WHERE day >= ? AND site != '?' GROUP BY game")
         .bind(since)
         .all<{ game: string; n: number }>(),
-      db.prepare("SELECT site, archived_at FROM embed_site_state").all<{ site: string; archived_at: number | null }>(),
+      db.prepare("SELECT site, archived_at, partner, reviewed_at FROM embed_site_state").all<{ site: string; archived_at: number | null; partner: number | null; reviewed_at: number | null }>(),
       db.prepare("SELECT host, reason, created_at FROM embed_blocks ORDER BY created_at DESC").all<{ host: string; reason: string; created_at: number }>(),
       db
         .prepare("SELECT (SELECT COALESCE(SUM(n), 0) FROM embed_counters WHERE day >= ?1) AS loads, (SELECT COUNT(DISTINCT day || vid) FROM embed_viewers WHERE day >= ?1) AS viewers")
@@ -1552,16 +1886,23 @@ async function admin(db: D1Database, path: string, method: string, url: URL, req
       loads30: number;
       viewers30: number;
       archived_at: number | null;
+      partner: boolean;
+      reviewed_at: number | null;
+      /** How we know the site: "ref" its page named itself, "hidden" its page hid its address and the browser told us anyway,
+       *  "copy" our game files run on its own server (the strongest wins). */
+      how: string;
       games: { game: string; first_seen: number; last_seen: number; loads: number; loads30: number }[];
     };
+    const HOW_RANK: Record<string, number> = { ref: 0, hidden: 1, copy: 2 };
     const bySite = new Map<string, SiteRow>();
     const l30 = new Map((loads30.results ?? []).map((r) => [`${r.site} ${r.game}`, r.n]));
     for (const r of sites.results ?? []) {
       let s = bySite.get(r.site);
       if (!s) {
-        s = { site: r.site, hosts: [], first_seen: r.first_seen, last_seen: r.last_seen, loads: 0, loads30: 0, viewers30: 0, archived_at: null, games: [] };
+        s = { site: r.site, hosts: [], first_seen: r.first_seen, last_seen: r.last_seen, loads: 0, loads30: 0, viewers30: 0, archived_at: null, partner: false, reviewed_at: null, how: "ref", games: [] };
         bySite.set(r.site, s);
       }
+      if ((HOW_RANK[r.how] ?? 0) > (HOW_RANK[s.how] ?? 0)) s.how = r.how;
       if (!s.hosts.includes(r.host)) s.hosts.push(r.host);
       s.first_seen = Math.min(s.first_seen, r.first_seen);
       s.last_seen = Math.max(s.last_seen, r.last_seen);
@@ -1576,7 +1917,7 @@ async function admin(db: D1Database, path: string, method: string, url: URL, req
     }
     for (const st of states.results ?? []) {
       const s = bySite.get(st.site);
-      if (s) s.archived_at = st.archived_at;
+      if (s) Object.assign(s, { archived_at: st.archived_at, partner: !!st.partner, reviewed_at: st.reviewed_at });
     }
     const vg = new Map((viewersGame30.results ?? []).map((r) => [r.game, r.n]));
     const unknownLoads = (loads30.results ?? []).filter((r) => r.site === "?").reduce((a, r) => a + r.n, 0);
@@ -1592,12 +1933,19 @@ async function admin(db: D1Database, path: string, method: string, url: URL, req
   }
 
   // archive a site (hide it from the lists until it loads a game again) or bring it back
+  // a site's own state in the Embeds page: archived (hidden until it loads a game again), partner, reviewed ("Allow" on a new site)
   if (path === "embeds/sites" && method === "PUT") {
-    const b = await body<{ site: string; archived: boolean }>(req);
+    const b = await body<{ site: string; archived: boolean; partner: boolean; reviewed: boolean }>(req);
     const site = siteFromRaw(b.site);
     if (!site) return fail(400, "bad_host");
-    if (b.archived) await db.prepare("INSERT INTO embed_site_state (site, archived_at) VALUES (?, ?) ON CONFLICT(site) DO UPDATE SET archived_at = excluded.archived_at").bind(site, now()).run();
-    else await db.prepare("DELETE FROM embed_site_state WHERE site = ?").bind(site).run();
+    const set: string[] = [];
+    const args: (number | null)[] = [];
+    if (typeof b.archived === "boolean") (set.push("archived_at = ?"), args.push(b.archived ? now() : null));
+    if (typeof b.partner === "boolean") (set.push("partner = ?"), args.push(b.partner ? 1 : 0));
+    if (typeof b.reviewed === "boolean") (set.push("reviewed_at = ?"), args.push(b.reviewed ? now() : null));
+    if (!set.length) return fail(400, "nothing");
+    await db.prepare("INSERT INTO embed_site_state (site) VALUES (?) ON CONFLICT(site) DO NOTHING").bind(site).run();
+    await db.prepare(`UPDATE embed_site_state SET ${set.join(", ")} WHERE site = ?`).bind(...args, site).run();
     return json({ ok: true });
   }
 
@@ -1620,20 +1968,24 @@ async function admin(db: D1Database, path: string, method: string, url: URL, req
     return json({ ok: true, host });
   }
 
-  if (path === "ads" && method === "GET") return json({ ads: await readAds(db), slots: AD_SLOTS });
+  // ---- home spotlight (src/lib/homeSpotlight.ts) ----
+  if (path === "home" && method === "GET") return json(await readHome(db));
+  if (path === "home" && method === "PUT") {
+    const home = cleanHome(await req.json().catch(() => null));
+    if (typeof home === "string") return fail(400, home);
+    await db
+      .prepare("INSERT INTO settings (key, value, updated_at) VALUES ('home', ?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at")
+      .bind(JSON.stringify(home), now())
+      .run();
+    return json(await readHome(db));
+  }
+
+  // ---- guide ads (src/lib/adSettings.ts) ----
+  if (path === "ads" && method === "GET") return json({ ads: await readAds(db) });
 
   if (path === "ads" && method === "PUT") {
-    const b = await body<AdSettings>(req);
-    const client = typeof b.client === "string" ? b.client.trim() : "";
-    if (client && !/^ca-pub-\d{10,20}$/.test(client)) return fail(400, "bad_client");
-    const slots: AdSettings["slots"] = {};
-    for (const s of AD_SLOTS) {
-      const v = (b.slots ?? {})[s] ?? { on: false, id: "" };
-      const id = typeof v.id === "string" ? v.id.trim() : "";
-      if (id && !/^\d{6,20}$/.test(id)) return fail(400, "bad_slot");
-      slots[s] = { on: !!v.on, id };
-    }
-    const ads: AdSettings = { enabled: !!b.enabled, client, slots };
+    const ads = cleanAds(await req.json().catch(() => null));
+    if (typeof ads === "string") return fail(400, ads);
     await db
       .prepare("INSERT INTO settings (key, value, updated_at) VALUES ('ads', ?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at")
       .bind(JSON.stringify(ads), now())
@@ -1736,7 +2088,7 @@ function safeParse(raw: string): unknown {
 
 /* ---------------- sponsors (server/sponsors.ts) ---------------- */
 
-async function sponsorRoutes(db: D1Database, path: string, method: string, req: Request): Promise<Response> {
+async function sponsorRoutes(db: D1Database, path: string, method: string, req: Request, staff: Staff): Promise<Response> {
   const v = await readSponsors(db);
   const save = async () => {
     await writeSponsors(db, v, now());
@@ -1910,8 +2262,12 @@ async function sponsorRoutes(db: D1Database, path: string, method: string, req: 
     const sid = u.searchParams.get("s") ?? "";
     const from = u.searchParams.get("from") ?? "";
     const to = u.searchParams.get("to") ?? "";
+    // a share link takes the numbers out of the admin: needs the export permission
+    if (u.searchParams.get("link") === "1" && !staff.perms.includes("export")) return fail(403, "no_permission");
     if (!isSponsorId(sid) || !isDay(from) || !isDay(to) || to < from) return fail(400, "bad_report");
-    if (u.searchParams.get("link") === "1") return json({ token: await reportToken(db, sid, from, to) });
+    if (u.searchParams.get("link") === "1") {
+      return json({ token: await reportToken(db, sid, from, to) });
+    }
     return json(await sponsorReport(db, sid, from, to));
   }
   return fail(404, "not_found");

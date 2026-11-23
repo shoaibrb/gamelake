@@ -1,63 +1,76 @@
-/* Word Search: a sandy slab of letter pebbles floating on the lake. */
+/* Word Search "Botanical Field Notes" (Shoaib approved the puzzle canvas, 21 Nov 2026): a paper sheet on a sage desk,
+   letters in a dark ink, found words washed in watercolour, the word list a pinned field-notes card with leaf ticks.
+   The Christmas, New Year and Valentine pages keep their own cards (below). */
 
-.root,
-.stage {
-  /* hooks for the phone layout below */
+.desk {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-items: start;
+  gap: 14px;
+  padding: 6px 0 4px;
+  container-type: inline-size;
+}
+@container (min-width: 760px) {
+  .desk > .layout {
+    grid-template-columns: auto minmax(220px, 300px);
+    align-items: start;
+    /* the grid and its word list side by side in the middle of the desk, not pushed to its far edges */
+    justify-content: center;
+    column-gap: clamp(20px, 4cqi, 56px);
+  }
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 16px;
+  width: 100%;
 }
 
+/* the paper sheet holding the grid */
 .slab {
   position: relative;
   z-index: 1;
-  width: min(100%, 580px, max(320px, calc(100dvh - 380px)));
-  min-width: min(100%, 300px);
-  margin: 4px auto 2px;
-  padding: clamp(6px, 1.6vw, 12px);
-  border-radius: clamp(14px, 3vw, 22px);
+  box-sizing: border-box;
+  width: min(100cqi - 8px, 600px, max(300px, calc(100dvh - 300px)));
+  padding: clamp(10px, 2.4cqi, 20px);
+  border-radius: 6px;
   background:
-    radial-gradient(120% 50% at 50% 0%, rgba(120, 170, 80, 0.3), transparent 60%),
-    linear-gradient(160deg, #3e4a45 0%, #29322e 60%, #1f2623 100%);
-  box-shadow:
-    0 6px 0 #141a18,
-    0 12px 18px rgba(2, 16, 22, 0.5),
-    inset 0 1px 0 rgba(200, 230, 180, 0.22);
+    radial-gradient(circle at 92% 6%, rgba(143, 185, 150, 0.3) 0 46px, transparent 47px),
+    #f3efe2;
+  box-shadow: 0 18px 40px rgba(10, 20, 10, 0.4);
   animation: rise 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
+@container (min-width: 760px) {
+  .slab {
+    width: min(100cqi - 340px, 620px, max(320px, calc(100dvh - 230px)));
+  }
+}
+:global(html.gl-full) [data-room-table] .slab {
+  width: min(var(--room-w, 100vw) - 360px, var(--room-h, 100dvh) - 60px, 760px);
+}
+@container (max-width: 759px) {
+  :global(html.gl-full) [data-room-table] .slab {
+    width: min(var(--room-w, 100vw) - 24px, var(--room-h, 100dvh) - 230px);
+  }
+}
 
-.themeChip,
-.hintChipItem {
-  display: none;
-}
-.hintChip {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 5px 10px;
-  border: 0;
-  border-radius: 999px;
-  background: var(--buoy);
-  color: var(--on-buoy);
-  font: 800 12px/1.2 var(--font-sans);
-  cursor: pointer;
-}
-.hintChip:disabled {
-  opacity: 0.4;
-}
 .themeTag {
-  margin: 0 0 6px 4px;
-  font: 800 13px/1.2 var(--font-display);
-  color: #eef6ee;
+  margin: 0 0 8px 2px;
+  font: 400 15px/1.2 Marcellus, Georgia, serif;
+  color: #2f3a2c;
 }
 .themeTag span {
   display: inline-block;
-  margin-right: 4px;
-  padding: 2px 7px;
-  border-radius: 6px;
-  background: #0a1f2b;
-  color: var(--splash);
-  font: 800 10px/1.4 var(--font-sans);
-  letter-spacing: 0.06em;
+  margin-right: 6px;
+  font: 600 10px/1.4 var(--font-sans);
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  vertical-align: 1px;
+  color: #7b8a76;
 }
 
 .board {
@@ -71,50 +84,43 @@
   -webkit-touch-callout: none;
   cursor: pointer;
   outline: none;
-  border-radius: 12px;
+  border-radius: 4px;
+  container-type: inline-size;
 }
 .board:focus-visible {
-  box-shadow: 0 0 0 3px var(--buoy);
+  box-shadow: 0 0 0 3px #d9a95b;
 }
-
 .cell {
   position: relative;
-  z-index: 1;
+  z-index: 3;
   display: grid;
   place-items: center;
-  font: 800 calc(min(100vw - 64px, 560px, max(320px, 100dvh - 410px)) / var(--n) * 0.5) / 1 var(--font-display);
-  color: #06343a;
+  font: 400 calc(100cqi / var(--n) * 0.56) / 1 Marcellus, Georgia, serif;
+  color: #2f3a2c;
   pointer-events: none;
-  transition: transform 0.1s, color 0.1s;
+  transition:
+    transform 0.1s,
+    color 0.1s;
 }
-/* Each letter sits on a glossy teal tile (as on the cover) */
+/* the variant pages draw a tile under each letter; the field notes have none */
 .cell::before {
   content: "";
   position: absolute;
   inset: 7%;
   border-radius: 24%;
-  background:
-    radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 45%),
-    linear-gradient(160deg, #8ff3ea 0%, #2fc8c0 55%, #1a9c99 100%);
-  box-shadow: inset 0 -2px 0 rgba(6, 80, 84, 0.45);
   z-index: -1;
 }
-.cellFound::before {
-  background:
-    radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 45%),
-    linear-gradient(160deg, color-mix(in srgb, var(--tile) 70%, white) 0%, var(--tile) 60%, color-mix(in srgb, var(--tile) 70%, black) 100%);
-}
 .cellSel {
-  transform: scale(1.18);
-  color: #0a1f2b;
+  transform: scale(1.2);
+  color: #1d2a1b;
 }
 .board:focus-visible .cellFocus {
-  outline: 2px dashed rgba(10, 31, 43, 0.35);
+  outline: 2px dashed rgba(47, 58, 44, 0.4);
   outline-offset: -3px;
   border-radius: 50%;
 }
 
-/* Highlighter capsules drawn under the letters */
+/* watercolour washes drawn under the letters */
 .ink {
   position: absolute;
   inset: 0;
@@ -125,106 +131,140 @@
   pointer-events: none;
 }
 .capsule {
-  stroke-width: 0.9;
+  stroke-width: 0.8;
   stroke-linecap: round;
-  opacity: 0.22;
+  opacity: 0.5;
 }
 .capsuleNew {
   animation: swipe 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 .capsuleLive {
-  stroke: #c8f53b;
-  stroke-opacity: 0.4;
-  stroke-width: 0.84;
+  stroke: #d9a95b;
+  stroke-opacity: 0.45;
+  stroke-width: 0.8;
   stroke-linecap: round;
 }
 .capsuleMiss {
-  stroke: #ff5a3c;
-  stroke-opacity: 0.5;
+  stroke: #c9563c;
+  stroke-opacity: 0.45;
   stroke-width: 0.8;
   stroke-linecap: round;
   animation: fadeOut 0.45s ease-out forwards;
 }
 .pendingDot {
-  fill: rgba(10, 31, 43, 0.2);
-  stroke: #0a1f2b;
+  fill: rgba(47, 58, 44, 0.12);
+  stroke: #2f3a2c;
   stroke-width: 0.06;
   stroke-dasharray: 0.18 0.12;
 }
 .hintRing {
   fill: none;
-  stroke: var(--buoy);
+  stroke: #c9763c;
   stroke-width: 0.1;
   animation: ring 1s ease-in-out infinite;
   transform-box: fill-box;
   transform-origin: center;
 }
-/* "Teach me": a gold ring and a gold tile on the cell where the word starts, gold chip in the list */
+/* "Teach me": a gold ring on the letter where the word starts, a gold edge on its note */
 .teachRing {
-  fill: none;
-  stroke: #ffc93c;
+  fill: rgba(217, 169, 91, 0.25);
+  stroke: #d9a95b;
   stroke-width: 0.12;
   stroke-dasharray: 0.3 0.12;
   animation: ring 1s ease-in-out infinite;
   transform-box: fill-box;
   transform-origin: center;
 }
-.cellTeach::before {
-  background:
-    radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 45%),
-    linear-gradient(160deg, #ffe9a3 0%, #ffc93c 55%, #e0a01c 100%);
+.cellTeach {
+  color: #8a5a1a;
 }
 .wordTeach {
-  box-shadow: inset 0 0 0 2px #ffc93c;
-}
-.teachBtn {
-  flex: 1;
-  justify-content: center;
+  box-shadow: inset 0 -3px 0 #d9a95b;
 }
 .lessonNote {
   margin: 0;
 }
 
-/* ---------- Word list ---------- */
+/* ---------- the field-notes card ---------- */
+.notesCard {
+  position: relative;
+  box-sizing: border-box;
+  width: min(100%, 600px);
+  padding: 16px 18px 14px;
+  border-radius: 6px;
+  background: #f3efe2;
+  color: #2f3a2c;
+  box-shadow: 0 14px 30px rgba(10, 20, 10, 0.35);
+}
+@container (min-width: 760px) {
+  .notesCard {
+    width: 100%;
+    transform: rotate(1.2deg);
+    margin-top: 8px;
+  }
+}
+.notesHead {
+  margin: 0 0 10px;
+  font: 400 22px/1.15 Marcellus, Georgia, serif;
+}
+.notesHead small {
+  display: block;
+  margin-bottom: 4px;
+  font: 600 10px/1.3 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #7b8a76;
+}
 .words {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 6px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+  gap: 7px 14px;
 }
 .word {
   position: relative;
-  padding: 6px 11px;
-  border-radius: 999px;
-  background: var(--surface-raised);
-  color: var(--ink);
-  font: 800 14px/1 var(--font-display);
-  letter-spacing: 0.04em;
-  transition: background 0.2s, color 0.2s, opacity 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  font: 400 15px/1.2 Marcellus, Georgia, serif;
+  color: #2f3a2c;
+  overflow-wrap: anywhere;
+  transition:
+    color 0.2s,
+    opacity 0.2s;
+}
+/* the leaf tick: pale until found, then the word's own wash */
+.word::before {
+  content: "";
+  flex: none;
+  width: 14px;
+  height: 14px;
+  background: #cfd8c4;
+  clip-path: path("M1 13 C1 6 6 1 13 1 C13 8 8 13 1 13Z");
 }
 .wordFound {
-  background: var(--ink);
-  color: #0a1f2b;
-  opacity: 0.7;
+  color: #8a9785;
   text-decoration: line-through;
-  text-decoration-thickness: 2px;
+  text-decoration-color: rgba(47, 58, 44, 0.5);
 }
-/* Word Search for Kids: a picture beside every word, bigger and friendlier word chips */
+.wordFound::before {
+  background: var(--ink, #8fb996);
+}
+/* Word Search for Kids: a picture beside every word */
 .wordPic {
   display: inline-block;
-  margin-right: 6px;
   font-size: 1.35em;
   line-height: 0;
-  vertical-align: -0.18em;
   text-decoration: none;
 }
+.kids .word::before {
+  display: none;
+}
 .kids .word {
-  padding: 8px 14px 8px 10px;
   font-size: 17px;
-  letter-spacing: 0.06em;
 }
 .kids .wordFound .wordPic {
   animation: wiggle 0.6s ease;
@@ -239,84 +279,100 @@
 }
 .wordNew {
   animation: pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
-  opacity: 1;
 }
-
-.tools {
+.notesFoot {
   display: flex;
+  justify-content: space-between;
+  align-items: center;
   gap: 8px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(47, 58, 44, 0.25);
 }
-/* race: progress bars above the words, the table bar below */
-.raceBox > * {
-  margin-top: 0;
-  margin-bottom: 0;
-}
-.tools > :first-child {
-  flex: 1;
-  justify-content: center;
-}
+.hintChip,
 .newBtn {
-  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid rgba(47, 58, 44, 0.3);
+  border-radius: 999px;
+  background: transparent;
+  color: #2f3a2c;
+  font: 700 13px/1.2 var(--font-sans);
+  cursor: pointer;
+}
+.hintChip {
+  border-color: #d9a95b;
+  background: rgba(217, 169, 91, 0.16);
+}
+.hintChip:disabled,
+.newBtn:disabled {
+  opacity: 0.4;
+  cursor: default;
 }
 
-@media (max-width: 640px) {
-  .root {
-    gap: 8px;
-  }
-  .hop {
-    margin-bottom: -22px;
-  }
-  .hop p {
-    margin-bottom: 22px;
-    padding: 7px 11px;
-    font-size: 12.5px;
-    line-height: 16px;
-  }
-  .stage {
-    padding: 6px;
-  }
-  .slab {
-    width: 100%;
-    margin-top: 2px;
-  }
-  .themeTag {
-    display: none;
-  }
-  .themeChip {
-    display: block;
-    padding: 5px 9px;
-    border-radius: 999px;
-    background: #0a1f2b;
-    color: var(--splash);
-    font: 800 11px/1.2 var(--font-sans);
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-  }
-  .words {
-    gap: 5px;
-  }
-  .cell {
-    font-size: calc((100vw - 64px) / var(--n) * 0.52);
-  }
-  .word {
-    padding: 5px 8px;
-    font-size: 12px;
-  }
-  .kids .word {
-    padding: 7px 11px 7px 8px;
-    font-size: 15px;
-  }
-  .tools {
-    display: none;
-  }
-  .hintChipItem {
-    display: block;
-  }
+/* ---------- the field notes straight on the desk (Shoaib, 22 Nov 2026: no container inside the game's container) ----------
+   The grid and the word list lie on the sage desk itself: no paper sheet or pinned card round them. The festive pages keep
+   their own cards (below). */
+.desk:not(.xmas):not(.ny):not(.val) .slab {
+  background: none;
+  box-shadow: none;
+  padding: 0;
+  animation: none;
+}
+.desk:not(.xmas):not(.ny):not(.val) .cell,
+.desk:not(.xmas):not(.ny):not(.val) .cellSel {
+  color: #f3efe2;
+}
+.desk:not(.xmas):not(.ny):not(.val) .cellTeach {
+  color: #f6cf7a;
+}
+.desk:not(.xmas):not(.ny):not(.val) .themeTag {
+  color: #f3efe2;
+}
+.desk:not(.xmas):not(.ny):not(.val) .themeTag span,
+.desk:not(.xmas):not(.ny):not(.val) .notesHead small {
+  color: #c4d3bd;
+}
+.desk:not(.xmas):not(.ny):not(.val) .notesCard {
+  background: none;
+  box-shadow: none;
+  transform: none;
+  padding: 4px 2px 0;
+  color: #f3efe2;
+}
+.desk:not(.xmas):not(.ny):not(.val) .word {
+  color: #f3efe2;
+}
+.desk:not(.xmas):not(.ny):not(.val) .wordFound {
+  color: #a9b9a3;
+  text-decoration-color: rgba(243, 239, 226, 0.5);
+}
+.desk:not(.xmas):not(.ny):not(.val) .word::before {
+  background: rgba(243, 239, 226, 0.3);
+}
+.desk:not(.xmas):not(.ny):not(.val) .wordFound::before {
+  background: var(--ink, #8fb996);
+}
+.desk:not(.xmas):not(.ny):not(.val) .notesFoot {
+  border-top-color: rgba(243, 239, 226, 0.25);
+}
+.desk:not(.xmas):not(.ny):not(.val) .newBtn {
+  border-color: rgba(243, 239, 226, 0.4);
+  color: #f3efe2;
+}
+.desk:not(.xmas):not(.ny):not(.val) .hintChip {
+  color: #f3efe2;
+}
+.desk:not(.xmas):not(.ny):not(.val) .board:focus-visible .cellFocus {
+  outline-color: rgba(243, 239, 226, 0.5);
 }
 
 @keyframes rise {
   from {
-    transform: translateY(14px) scale(0.95);
+    transform: translateY(14px) scale(0.97);
     opacity: 0;
   }
   to {
@@ -330,7 +386,7 @@
     opacity: 1;
   }
   to {
-    stroke-width: 0.78;
+    stroke-width: 0.8;
   }
 }
 @keyframes fadeOut {
@@ -370,24 +426,7 @@
   }
 }
 
-/* compact controls (Nov 13): Hint and New game sit centred at their own size */
-.tools {
-  justify-content: center;
-  align-items: center;
-}
-.tools > :first-child,
-.newBtn {
-  flex: 0 0 auto;
-}
-/* Hint is an icon button with its count as a badge */
-.tools > [data-tip] {
-  flex: 0 0 auto;
-  width: 50px;
-  min-height: 46px;
-  padding: 0;
-  justify-content: center;
-}
-
+/* ---------- the festive pages keep their own cards ---------- */
 /* Christmas Word Search (variant page): a cream card with red letters on a pine-green slab, holly in the corners */
 .xmas .slab {
   background:
@@ -509,4 +548,20 @@
 .val .themeTag span {
   background: #a3123f;
   color: #ffe1ea;
+}
+
+/* the festive pages: their word card in the same colours as the grid card */
+.xmas .notesCard,
+.ny .notesCard,
+.val .notesCard {
+  transform: none;
+}
+.xmas .capsule,
+.ny .capsule,
+.val .capsule {
+  opacity: 0.35;
+}
+.xmas .themeTag,
+.ny .themeTag {
+  color: #fbf3e6;
 }

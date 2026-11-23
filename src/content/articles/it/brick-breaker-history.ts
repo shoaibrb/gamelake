@@ -8,10 +8,10 @@ const classic = [
   "aaaaaaaaaaaa",
   "ffffffffffff",
   "ffffffffffff",
-  "cccccccccccc",
-  "cccccccccccc",
   "bbbbbbbbbbbb",
   "bbbbbbbbbbbb",
+  "cccccccccccc",
+  "cccccccccccc",
 ];
 
 const article: TranslatedArticle = {
@@ -49,7 +49,7 @@ const article: TranslatedArticle = {
           },
           alt: "Un campo con otto file piene di mattoni: due file rosa in alto, poi due arancioni, due verdi e due gialle in basso, con la pallina e la racchetta sotto di loro.",
           caption:
-            "Lo schema originale a otto file (due file per ciascuno dei quattro colori), disegnato con i mattoni cromati di GameLake.",
+            "Lo schema originale a otto file (due file per ciascuno dei quattro colori), disegnato con i mattoni da caffè di GameLake.",
         },
         {
           type: "p",
@@ -116,7 +116,7 @@ const article: TranslatedArticle = {
             [
               "File di mattoni colorati",
               "1976",
-              "Mattoni cromati lucidi in colori neon",
+              "Mattoni pastello, ogni colore con la sua forma",
             ],
             ["Più di una pallina", "1978", "Bonus Tre palle"],
             [

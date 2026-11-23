@@ -8,7 +8,7 @@
 import type { Lobby, Table } from "../../tables/src/index";
 import { cleanCode, metaOf, validCode, type TableGame } from "../../src/games/shared/tableProtocol";
 import { coverUrl, games, gamesSegment } from "../../src/lib/games";
-import { isLocale, localePath, type Locale } from "../../src/lib/i18n";
+import { isLocale, localePath, locales, type Locale } from "../../src/lib/i18n";
 
 interface Env {
   TABLE?: DurableObjectNamespace<Table>;
@@ -93,6 +93,13 @@ const T: Record<Locale, { play: (who: string, game: string) => string; race: (wh
     body: "タップしてGameLakeのテーブルの席に着きましょう。無料、ブラウザで遊べて、ダウンロード不要です。",
     join: "ゲームに参加",
   },
+  ko: {
+    play: (w, g) => `${w}님이 ${g} 게임에 초대했어요`,
+    race: (w, g) => `${w}님이 ${g} 대결을 신청했어요`,
+    someone: "친구",
+    body: "눌러서 GameLake에서 친구의 테이블에 앉으세요. 무료, 브라우저에서, 설치 없이.",
+    join: "게임 참가",
+  },
 };
 
 /**
@@ -129,6 +136,16 @@ const WITH_ARTICLE: Partial<Record<Locale, Record<string, string>>> = {
     brickbreaker: "au casse-briques",
     pinball: "au flipper",
     whackamole: "au Tape-taupe",
+    applegame: "au Jeu des Pommes",
+    reaction: "au Test de réaction",
+    typing: "au Test de dactylographie",
+    maze: "au Labyrinthe",
+    wordchain: "à la Chaîne de mots",
+    stop: "au Petit Bac",
+    colorbynumber: "au Coloriage magique",
+    colorlines: "aux Lignes de couleurs",
+    yutnori: "au Yut Nori",
+    janggi: "au Janggi",
     dinorun: "au jeu du dinosaure",
     scramble: "aux mots mélangés",
     groups: "aux Groupes de mots",
@@ -139,6 +156,7 @@ const WITH_ARTICLE: Partial<Record<Locale, Record<string, string>>> = {
     farkle: "au Farkle",
     yatzy: "au Yams",
     okey: "à l'okey",
+    okey101: "au 101 Okey",
     wordladder: "à l'Échelle de mots",
     hangman: "au pendu",
     memory: "au jeu de mémoire",
@@ -185,6 +203,16 @@ const WITH_ARTICLE: Partial<Record<Locale, Record<string, string>>> = {
     brickbreaker: "al Brick Breaker",
     pinball: "al pinball",
     whackamole: "a Golpea al topo",
+    applegame: "al Juego de las Manzanas",
+    reaction: "al Test de reflejos",
+    typing: "a la Práctica de mecanografía",
+    maze: "al Laberinto",
+    wordchain: "a la Cadena de palabras",
+    stop: "al Stop",
+    colorbynumber: "a Colorear por números",
+    colorlines: "a Líneas de colores",
+    yutnori: "al Yut Nori",
+    janggi: "al Janggi",
     dinorun: "al juego del dinosaurio",
     scramble: "a Palabras desordenadas",
     groups: "a Agrupar palabras",
@@ -195,6 +223,7 @@ const WITH_ARTICLE: Partial<Record<Locale, Record<string, string>>> = {
     farkle: "al Farkle",
     yatzy: "al Yatzy",
     okey: "al okey",
+    okey101: "al 101 Okey",
     wordladder: "a la Escalera de palabras",
     hangman: "al ahorcado",
     memory: "al juego de memoria",
@@ -219,6 +248,28 @@ const ARTICLE_TITLE: Partial<Record<Locale, { play: (who: string, g: string) => 
   es: { play: (w, g) => `${w} te invitó a jugar ${g}`, race: (w, g) => `${w} te reta ${g}` },
 };
 
+/**
+ * The friend's own language from their browser (Accept-Language), if the site has it. A table plays the same in every
+ * language (each seat's page shows its own words), so a Dutch friend invited from the English page lands on the Dutch one.
+ * Games whose content follows the table's language (word races: `byLocale`) keep the table's.
+ */
+function visitorLocale(header: string | null): Locale | null {
+  const prefs = (header ?? "")
+    .split(",")
+    .map((part, i) => {
+      const [tag, ...params] = part.trim().toLowerCase().split(";");
+      const q = Number(params.find((x) => x.trim().startsWith("q="))?.trim().slice(2) ?? "1");
+      return { lang: tag.split("-")[0], q: Number.isFinite(q) ? q : 0, i };
+    })
+    .filter((x) => x.lang && x.q > 0)
+    .sort((a, b) => b.q - a.q || a.i - b.i);
+  for (const x of prefs) if ((locales as readonly string[]).includes(x.lang)) return x.lang as Locale;
+  return null;
+}
+
+/** Table games that only live on a hidden playtest page for now; move them to games.ts when they launch. */
+const PLAYTEST: Record<string, string> = {};
+
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
 export const onRequestGet: PagesFunction<Env, "code"> = async ({ request, env, params }) => {
@@ -227,17 +278,28 @@ export const onRequestGet: PagesFunction<Env, "code"> = async ({ request, env, p
   const home = new URL("/", url).toString();
   if (!validCode(code) || !env.TABLE) return Response.redirect(home, 302);
 
-  let info: { ok: boolean; game?: string; locale?: string; host?: string | null; options?: Record<string, string> } = { ok: false };
+  let info: { ok: boolean; closed?: boolean; game?: string; locale?: string; host?: string | null; options?: Record<string, string> } = { ok: false };
   try {
     const r = await env.TABLE.get(env.TABLE.idFromName(code)).fetch("https://table/info");
     info = await r.json();
   } catch {
     /* table server unreachable */
   }
+  // games still on a hidden playtest page (not in games.ts): the link goes there, with the table
+  const playtest = info.game ? PLAYTEST[info.game] : undefined;
+  if (playtest) return Response.redirect(new URL(`${playtest}?table=${code}`, url).toString(), 302);
   const game = games.find((g) => g.id === info.game);
-  if (!info.ok || !game) return Response.redirect(home, 302);
+  if (!game) return Response.redirect(home, 302);
 
-  const locale: Locale = info.locale && isLocale(info.locale) ? info.locale : "en";
+  const tableLocale: Locale = info.locale && isLocale(info.locale) ? info.locale : "en";
+  const locale: Locale = metaOf(info.game as TableGame).byLocale ? tableLocale : (visitorLocale(request.headers.get("accept-language")) ?? tableLocale);
+  // a table that has closed since the link was sent: its game page says so ("{host}'s table has closed") and offers
+  // a new table, Hops or a quick match, instead of dropping the friend on the home page
+  if (!info.ok) {
+    const back = new URL(localePath(locale, `${gamesSegment[locale]}/${game.slug[locale]}/`), url);
+    back.searchParams.set("table", code);
+    return Response.redirect(back.toString(), 302);
+  }
   const t = T[locale];
   const name = game.name[locale];
   const who = info.host || t.someone;

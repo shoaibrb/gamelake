@@ -56,7 +56,7 @@ export function Pyramid({ d, alt }: { d: PyramidDiagram; alt: string }) {
   if (d.waste) pos.set(d.waste, { x: wx, y: py });
   return (
     <Svg alt={alt} viewBox={`0 0 ${W} ${H}`} maxWidth={d.maxWidth ?? 420}>
-      <rect width={W} height={H} rx={14} fill={C.deep} />
+      <rect width={W} height={H} rx={14} fill="#2a4d78" />
       {cards}
       {hasPiles && (
         <g>
@@ -115,8 +115,18 @@ export function Pyramid({ d, alt }: { d: PyramidDiagram; alt: string }) {
   );
 }
 
+/** Letter tiles looks: "fridge" (Word Scramble's magnets on a mint fridge door), "ladder" (Word Ladder's ivory tiles on
+ *  walnut, gold for the letters to spot, sage for the answer), none = the plain look (Hangman, the Christmas page). */
+const LETTER_LOOKS = {
+  // literal colours (C's values): this table is built when the module loads, and Diagram.tsx imports this file
+  plain: { bg: "#2a4d78", ink: "#14303a", tile: "#f7efd9", edge: "#a8956a", hi: "#c8f53b", hiEdge: "#5f8400", slot: "#2fc8c0", done: "#c8f53b", slotInk: "#0a1f2b", muted: "#9db7bf", empty: "#0a1f2b", line: "#1e4456" },
+  fridge: { bg: "#bfe3d4", ink: "#2b2b2b", tile: "#fffaf0", edge: "#c9bfa8", hi: "#ffd84d", hiEdge: "#c9a21c", slot: "#4a8fe0", done: "#4caf62", slotInk: "#ffffff", muted: "#3f6b5c", empty: "#ffffff", line: "#8fbfae" },
+  ladder: { bg: "#3b2516", ink: "#2f2418", tile: "#f3ead6", edge: "#b9a37a", hi: "#e0b85a", hiEdge: "#8f6a1f", slot: "#7f9a6a", done: "#7f9a6a", slotInk: "#fbf6ea", muted: "#d8c39a", empty: "#2a1a0f", line: "#8f6a1f" },
+};
+
 /** Word Scramble: the shuffled letter tiles, and the answer slots below (filled, part-filled or empty). */
 export function Letters({ d, alt }: { d: LettersDiagram; alt: string }) {
+  const L = LETTER_LOOKS[d.look ?? "plain"];
   const tiles = [...d.tiles];
   const slots = d.slots !== undefined ? [...d.slots] : null;
   const n = Math.max(tiles.length, slots?.length ?? 0);
@@ -132,21 +142,21 @@ export function Letters({ d, alt }: { d: LettersDiagram; alt: string }) {
   const sy = ty + S + 22;
   return (
     <Svg alt={alt} viewBox={`0 0 ${W} ${H}`} maxWidth={d.maxWidth ?? 420}>
-      <rect width={W} height={H} rx={14} fill={C.deep} />
+      <rect width={W} height={H} rx={14} fill={L.bg} />
       {d.theme && (
-        <text x={W / 2} y={pad + 12} textAnchor="middle" fontSize={13} fontWeight={800} fill={C.muted}>
+        <text x={W / 2} y={pad + 12} textAnchor="middle" fontSize={13} fontWeight={800} fill={L.muted}>
           {d.theme}
         </text>
       )}
       {tiles.map((ch, i) => {
         const x = x0(tiles.length) + i * (S + g);
-        const lime = d.highlight?.includes(i);
+        const hi = d.highlight?.includes(i);
         const used = d.used?.includes(i);
         return (
           <g key={`t${i}`} opacity={used ? 0.3 : 1}>
-            <rect x={x} y={ty + 3} width={S} height={S} rx={8} fill={lime ? "#5f8400" : "#a8956a"} />
-            <rect x={x} y={ty} width={S} height={S} rx={8} fill={lime ? C.lime : "#f7efd9"} />
-            <text x={x + S / 2} y={ty + S / 2 + 8} textAnchor="middle" fontSize={S * 0.55} fontWeight={800} fill="#14303a">
+            <rect x={x} y={ty + 3} width={S} height={S} rx={8} fill={hi ? L.hiEdge : L.edge} />
+            <rect x={x} y={ty} width={S} height={S} rx={8} fill={hi ? L.hi : L.tile} />
+            <text x={x + S / 2} y={ty + S / 2 + 8} textAnchor="middle" fontSize={S * 0.55} fontWeight={800} fill={L.ink}>
               {ch}
             </text>
           </g>
@@ -154,7 +164,7 @@ export function Letters({ d, alt }: { d: LettersDiagram; alt: string }) {
       })}
       {slots && (
         <>
-          <Arrow x1={W / 2} y1={ty + S + 4} x2={W / 2} y2={sy - 3} color={C.muted} width={2.5} />
+          <Arrow x1={W / 2} y1={ty + S + 4} x2={W / 2} y2={sy - 3} color={L.muted} width={2.5} />
           {slots.map((ch, i) => {
             const x = x0(slots.length) + i * (S + g);
             const filled = ch !== "_";
@@ -166,13 +176,14 @@ export function Letters({ d, alt }: { d: LettersDiagram; alt: string }) {
                   width={S}
                   height={S}
                   rx={8}
-                  fill={filled ? (d.solved ? C.lime : "#2fc8c0") : C.ink}
+                  fill={filled ? (d.solved ? L.done : L.slot) : L.empty}
                   fillOpacity={filled ? 1 : 0.5}
-                  stroke={filled ? "none" : C.line}
+                  stroke={filled ? "none" : L.line}
                   strokeWidth={2}
+                  strokeDasharray={filled || d.look !== "ladder" ? undefined : "5 4"}
                 />
                 {filled && (
-                  <text x={x + S / 2} y={sy + S / 2 + 8} textAnchor="middle" fontSize={S * 0.55} fontWeight={800} fill="#0a1f2b">
+                  <text x={x + S / 2} y={sy + S / 2 + 8} textAnchor="middle" fontSize={S * 0.55} fontWeight={800} fill={L.slotInk}>
                     {ch}
                   </text>
                 )}
@@ -185,15 +196,16 @@ export function Letters({ d, alt }: { d: LettersDiagram; alt: string }) {
   );
 }
 
-const LEVEL_COLORS = ["#c8f53b", "#1fd1c1", "#ff8a57", "#a08cff"];
+/** Word Groups' corkboard (21 Nov 2026): yellow, green, blue, pink highlighter strips by level. */
+const LEVEL_COLORS = ["#ffe066", "#a6e396", "#9ad6ff", "#ffa8d6"];
 
-/** Word Groups: solved groups as coloured bars on top, then the words still on the board, four per row. */
+/** Word Groups: solved groups as strips pinned on top, then the index cards still on the board, four per row, on cork. */
 export function Groups({ d, alt }: { d: GroupsDiagram; alt: string }) {
   const solved = d.solved ?? [];
   const words = d.words;
   const rows = Math.ceil(words.length / 4);
   const W = 400;
-  const pad = 12;
+  const pad = 14;
   const g = 7;
   const cw = (W - pad * 2 - g * 3) / 4;
   const ch = 44;
@@ -203,16 +215,23 @@ export function Groups({ d, alt }: { d: GroupsDiagram; alt: string }) {
   const fs = longest > 9 ? 12 : longest > 7 ? 14 : 16;
   return (
     <Svg alt={alt} viewBox={`0 0 ${W} ${H}`} maxWidth={d.maxWidth ?? 440}>
-      <rect width={W} height={H} rx={14} fill={C.deep} />
+      <rect width={W} height={H} rx={14} fill="#7a5233" />
+      <rect x={5} y={5} width={W - 10} height={H - 10} rx={10} fill="#c9935e" />
+      {Array.from({ length: 60 }, (_, k) => (
+        <circle key={`c${k}`} cx={10 + ((k * 97) % (W - 20))} cy={10 + ((k * 53) % (H - 20))} r={1.3 + (k % 3) * 0.5} fill="#9c6a3c" opacity={0.45} />
+      ))}
       {solved.map((s, k) => {
         const y = pad + k * (barH + g);
         return (
           <g key={`b${k}`}>
-            <rect x={pad} y={y} width={W - pad * 2} height={barH} rx={10} fill={LEVEL_COLORS[(s.level - 1) % 4]} />
-            <text x={W / 2} y={y + 21} textAnchor="middle" fontSize={14} fontWeight={800} fill="#0a1f2b">
+            <rect x={pad} y={y + 2} width={W - pad * 2} height={barH} rx={4} fill="#000" opacity={0.15} />
+            <rect x={pad} y={y} width={W - pad * 2} height={barH} rx={4} fill={LEVEL_COLORS[(s.level - 1) % 4]} />
+            <circle cx={pad + 10} cy={y + 10} r={4.5} fill="#d9342b" />
+            <circle cx={W - pad - 10} cy={y + 10} r={4.5} fill="#d9342b" />
+            <text x={W / 2} y={y + 21} textAnchor="middle" fontSize={14} fontWeight={800} fill="#2b2620">
               {s.name}
             </text>
-            <text x={W / 2} y={y + 39} textAnchor="middle" fontSize={12} fontWeight={600} fill="#0a1f2b" opacity={0.8}>
+            <text x={W / 2} y={y + 39} textAnchor="middle" fontSize={12} fontWeight={600} fill="#2b2620" opacity={0.85}>
               {s.words.join(", ")}
             </text>
           </g>
@@ -223,13 +242,19 @@ export function Groups({ d, alt }: { d: GroupsDiagram; alt: string }) {
         const y = pad + solved.length * (barH + g) + Math.floor(i / 4) * (ch + g);
         const picked = d.picked?.includes(w);
         const warn = d.warn?.includes(w);
-        // shrink long or wide words (AKKORDEON, SCHILDKRÖTE) so they stay inside the tile
+        // shrink long or wide words (AKKORDEON, SCHILDKRÖTE) so they stay inside the card
         const wfs = Math.min(fs, Math.floor((cw - 10) / (w.length * 0.72)));
         return (
           <g key={`w${i}`}>
-            <rect x={x} y={y + 3} width={cw} height={ch} rx={9} fill={picked ? "#5f8400" : "#a8956a"} />
-            <rect x={x} y={y} width={cw} height={ch} rx={9} fill={picked ? C.lime : "#f7efd9"} stroke={warn ? C.orange : "none"} strokeWidth={3} />
-            <text x={x + cw / 2} y={y + ch / 2 + wfs * 0.36} textAnchor="middle" fontSize={wfs} fontWeight={800} fill="#14303a">
+            <rect x={x + 1} y={y + (picked ? 4 : 2)} width={cw} height={ch} rx={3} fill="#000" opacity={picked ? 0.25 : 0.15} />
+            <rect x={x} y={y} width={cw} height={ch} rx={3} fill="#fffdf6" stroke={warn ? "#d9342b" : "none"} strokeWidth={3} />
+            <line x1={x + 4} y1={y + 12} x2={x + cw - 4} y2={y + 12} stroke="#e98a8a" strokeWidth={1} opacity={0.7} />
+            {picked ? (
+              <rect x={x + cw / 2 - 16} y={y - 5} width={32} height={11} fill="#ffe066" opacity={0.85} transform={`rotate(-4 ${x + cw / 2} ${y})`} />
+            ) : (
+              <circle cx={x + cw / 2} cy={y + 5} r={3.4} fill="#c9a27a" />
+            )}
+            <text x={x + cw / 2} y={y + ch / 2 + 4 + wfs * 0.36} textAnchor="middle" fontSize={wfs} fontWeight={800} fill="#2b2620">
               {w}
             </text>
           </g>
@@ -241,8 +266,14 @@ export function Groups({ d, alt }: { d: GroupsDiagram; alt: string }) {
             const x = W / 2 - 42 + k * 28;
             const y = H - pad - 8;
             const left = k < 4 - d.mistakes!;
-            return (
-              <ellipse key={k} cx={x} cy={y} rx={10} ry={7} fill={left ? C.padLight : C.line} opacity={left ? 1 : 0.6} />
+            return left ? (
+              <g key={k}>
+                <circle cx={x + 1} cy={y + 2} r={8} fill="#000" opacity={0.2} />
+                <circle cx={x} cy={y} r={8} fill="#d9342b" />
+                <circle cx={x - 2.5} cy={y - 2.5} r={2.4} fill="#fff" opacity={0.5} />
+              </g>
+            ) : (
+              <circle key={k} cx={x} cy={y} r={2.2} fill="#5a3a22" opacity={0.7} />
             );
           })}
         </g>
@@ -260,7 +291,8 @@ const PIPS: Record<number, [number, number][]> = {
   6: [[0.27, 0.25], [0.73, 0.25], [0.27, 0.5], [0.73, 0.5], [0.27, 0.75], [0.73, 0.75]],
 };
 
-/** Farkle-style dice: one row per roll, scoring dice ringed lime, dead dice dimmed, a label and points per row. */
+/** Farkle-style dice on the saloon's plank table (21 Nov 2026): one row per roll, scoring dice ringed amber, dead dice
+ *  dimmed, a label and points per row. */
 export function Dice({ d, alt }: { d: DiceDiagram; alt: string }) {
   const S = 40;
   const g = 9;
@@ -273,13 +305,23 @@ export function Dice({ d, alt }: { d: DiceDiagram; alt: string }) {
   const H = pad * 2 + d.rows.length * rowH - 16;
   return (
     <Svg alt={alt} viewBox={`0 0 ${W} ${H}`} maxWidth={d.maxWidth ?? 440}>
-      <rect width={W} height={H} rx={14} fill={C.deep} />
+      <defs>
+        <linearGradient id="dice-plank" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#6b4326" />
+          <stop offset="0.5" stopColor="#734a2a" />
+          <stop offset="1" stopColor="#66401f" />
+        </linearGradient>
+      </defs>
+      <rect width={W} height={H} rx={14} fill="url(#dice-plank)" />
+      {Array.from({ length: Math.floor(W / 70) }, (_, k) => (
+        <rect key={k} x={(k + 1) * 70} y={0} width={2} height={H} fill="#2e1a0c" opacity={0.45} />
+      ))}
       {d.rows.map((row, r) => {
         const y = pad + r * rowH;
         return (
           <g key={r}>
             {row.label && (
-              <text x={pad} y={y + S / 2 + 5} fontSize={13} fontWeight={800} fill={C.muted}>
+              <text x={pad} y={y + S / 2 + 5} fontSize={13} fontWeight={800} fill="#f0c890">
                 {row.label}
               </text>
             )}
@@ -289,17 +331,17 @@ export function Dice({ d, alt }: { d: DiceDiagram; alt: string }) {
               const dead = row.dim?.includes(i);
               return (
                 <g key={i} opacity={dead ? 0.4 : 1}>
-                  {keep && <rect x={x - 4} y={y - 4} width={S + 8} height={S + 8} rx={11} fill="none" stroke={C.lime} strokeWidth={3.2} />}
-                  <rect x={x} y={y + 3} width={S} height={S} rx={8} fill="#b9b2a0" />
-                  <rect x={x} y={y} width={S} height={S} rx={8} fill="#fffdf6" />
+                  {keep && <rect x={x - 4} y={y - 4} width={S + 8} height={S + 8} rx={11} fill="none" stroke="#f0a84a" strokeWidth={3.2} />}
+                  <rect x={x} y={y + 3} width={S} height={S} rx={8} fill="#b9a47e" />
+                  <rect x={x} y={y} width={S} height={S} rx={8} fill="#f6ecd8" />
                   {(PIPS[f] ?? []).map(([px, py], k) => (
-                    <circle key={k} cx={x + px * S} cy={y + py * S} r={S * 0.085} fill={f === 1 ? "#d9412e" : "#14303a"} />
+                    <circle key={k} cx={x + px * S} cy={y + py * S} r={S * 0.085} fill={f === 1 ? "#a8321e" : "#2a1a0e"} />
                   ))}
                 </g>
               );
             })}
             {row.pts && (
-              <text x={W - pad} y={y + S / 2 + 6} textAnchor="end" fontSize={16} fontWeight={800} fill={row.farkle ? C.orange : C.lime}>
+              <text x={W - pad} y={y + S / 2 + 6} textAnchor="end" fontSize={16} fontWeight={800} fill={row.farkle ? "#ff8a6a" : "#f6be6a"}>
                 {row.pts}
               </text>
             )}
@@ -413,8 +455,9 @@ export function Okey({ d, alt, t }: { d: OkeyDiagram; alt: string; t: { indicato
   );
 }
 
-const STAR_COLS = ["#FF5E7E", "#B6EE2E", "#FFC93C", "#3FB2F5", "#A27BFF", "#F2EEE6"];
-const STAR_DARK = ["#A81E44", "#3F7A0C", "#A9710A", "#0F5F8C", "#5530B8", "#8A8478"];
+/** The game's glass colours ("Birch & Glass"): you red, Hops blue, then amber, emerald, violet, pearl. */
+const STAR_COLS = ["#e0503f", "#3f7ee0", "#f0b42a", "#2f9e64", "#8a5ad6", "#ece6da"];
+const STAR_DARK = ["#9e1d16", "#173f8c", "#a86f06", "#17603a", "#4f2a92", "#9c9384"];
 /** Camps clockwise from the bottom, as in the game: 0 bottom … 3 top … 5 bottom-right. */
 const campOf = (q: number, r: number) => {
   const s = -q - r;
@@ -463,13 +506,13 @@ export function Star({ d, alt }: { d: StarDiagram; alt: string }) {
   const path = d.path ?? [];
   return (
     <Svg alt={alt} viewBox={`0 0 ${W} ${H}`} maxWidth={d.maxWidth ?? 420}>
-      <rect width={W} height={H} rx={14} fill={C.deep} />
+      <rect width={W} height={H} rx={14} fill="#2a4d78" />
       {[0, 1].map((o) => (
         <polygon
           key={o}
           points={tri(tipsAx[o], tipsAx[o + 2], tipsAx[(o + 4) % 6])}
-          fill="#1f7a72"
-          stroke="#1f7a72"
+          fill="#e8cc98"
+          stroke="#e8cc98"
           strokeWidth={30}
           strokeLinejoin="round"
         />
@@ -483,13 +526,13 @@ export function Star({ d, alt }: { d: StarDiagram; alt: string }) {
         );
       })}
       {STAR_HOLES.map(([q, r]) => (
-        <circle key={`h${q},${r}`} cx={X(q, r)} cy={Y(q, r)} r={5.2} fill="#0b3a3e" />
+        <circle key={`h${q},${r}`} cx={X(q, r)} cy={Y(q, r)} r={5.2} fill="#8d6a3e" />
       ))}
       {path.length > 1 &&
         path.slice(1).map((p, i) => {
           const a = pt(path[i]);
           const b = pt(p);
-          return <line key={`p${i}`} x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="#fff" strokeWidth={2.4} strokeDasharray="4 4" strokeLinecap="round" />;
+          return <line key={`p${i}`} x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="#3a2410" strokeWidth={2.4} strokeDasharray="4 4" strokeLinecap="round" />;
         })}
       {[...at].map(([pos, c]) => {
         const { x, y } = pt(pos);
@@ -504,9 +547,12 @@ export function Star({ d, alt }: { d: StarDiagram; alt: string }) {
       {path.slice(1).map((p, i) => {
         const { x, y } = pt(p);
         return i === path.length - 2 ? (
-          <circle key={`e${i}`} cx={x} cy={y} r={11} fill="none" stroke={C.lime} strokeWidth={3} />
+          <g key={`e${i}`}>
+            <circle cx={x} cy={y} r={11} fill="none" stroke="#2a4d78" strokeWidth={5.5} />
+            <circle cx={x} cy={y} r={11} fill="none" stroke={C.lime} strokeWidth={3} />
+          </g>
         ) : (
-          <circle key={`e${i}`} cx={x} cy={y} r={3.4} fill={C.lime} />
+          <circle key={`e${i}`} cx={x} cy={y} r={3.4} fill={C.lime} stroke="#2a4d78" strokeWidth={1.2} />
         );
       })}
       {(d.dots ?? []).map((p) => {

@@ -8,10 +8,10 @@ const classic = [
   "aaaaaaaaaaaa",
   "ffffffffffff",
   "ffffffffffff",
-  "cccccccccccc",
-  "cccccccccccc",
   "bbbbbbbbbbbb",
   "bbbbbbbbbbbb",
+  "cccccccccccc",
+  "cccccccccccc",
 ];
 
 const article: TranslatedArticle = {
@@ -49,7 +49,7 @@ const article: TranslatedArticle = {
           },
           alt: "Un terrain de huit rangées pleines de briques : deux rangées roses en haut, puis deux orange, deux vertes et deux jaunes en bas, avec la balle et la raquette en dessous.",
           caption:
-            "La disposition d'origine en huit rangées (deux rangées de chacune des quatre couleurs), dessinée avec les briques chromées de GameLake.",
+            "La disposition d'origine en huit rangées (deux rangées de chacune des quatre couleurs), dessinée avec les briques café de GameLake.",
         },
         {
           type: "p",
@@ -116,7 +116,7 @@ const article: TranslatedArticle = {
             [
               "Rangées de briques colorées",
               "1976",
-              "Des briques chromées brillantes aux couleurs néon",
+              "Des briques pastel, chaque couleur avec sa forme",
             ],
             ["Plusieurs balles", "1978", "Le bonus Trois balles"],
             [

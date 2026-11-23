@@ -44,8 +44,8 @@ const article: TranslatedArticle = {
               { camp: 0, color: 1 },
             ],
           },
-          alt: "Ein sechszackiges Sternbrett mit zehn rosa Murmeln in der unteren Spitze und zehn hellgrünen in der oberen. Die Zielspitze jedes Spielers ist in seiner Farbe getönt: Rosa oben, Hellgrün unten.",
-          caption: "Ein Spiel zu zweit: Rosa startet unten und will nach oben, Hellgrün umgekehrt.",
+          alt: "Ein sechszackiges Sternbrett mit zehn roten Murmeln in der unteren Spitze und zehn blauen in der oberen. Die Zielspitze jedes Spielers ist in seiner Farbe getönt: Rot oben, Blau unten.",
+          caption: "Ein Spiel zu zweit: Rot startet unten und will nach oben, Blau umgekehrt.",
         },
       ],
     },
@@ -78,7 +78,7 @@ const article: TranslatedArticle = {
             marbles: ["-3,4:0", "-2,2:1"],
             path: ["-3,5", "-3,3", "-1,1"],
           },
-          alt: "Das Sternbrett. Eine rosa Murmel aus der vordersten Reihe der unteren Spitze springt über eine rosa Murmel direkt vor ihr und dann über eine hellgrüne; eine gestrichelte Linie endet in einem hellgrünen Ring.",
+          alt: "Das Sternbrett. Eine rote Murmel aus der vordersten Reihe der unteren Spitze springt über eine rote Murmel direkt vor ihr und dann über eine blaue; eine gestrichelte Linie endet in einem hellgrünen Ring.",
           caption: "Zwei Sprünge in einem Zug: über die eigene Murmel, dann über eine fremde. Geschlagen wird nichts, beide bleiben liegen.",
         },
       ],
@@ -111,7 +111,7 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "Spiel [Sternhalma](/de/spiele/sternhalma/) gegen Hops, die Schildkröte, auf **Leicht, Mittel oder Schwer**, an größeren Tischen mit seinen Teichfreunden.",
+            "Spiel [Sternhalma](/de/spiele/sternhalma/) gegen Hops, die Schildkröte, auf **Leicht, Mittel oder Schwer**, an größeren Tischen mit seinen Freunden.",
             "Wähle **Freunde**, um ein Gerät herumzureichen, oder **Online** und schick einen Link: 2, 3, 4 oder 6 Spieler.",
             "Tippe eine Murmel an (oder zieh sie), dann ein leuchtendes Loch: Ein kleiner Punkt ist ein Schritt, ein Ring ein Sprung.",
             "Keine Idee? **Zeig's mir** zeigt einen guten Zug und sagt, warum.",

@@ -17,6 +17,13 @@
   --cz-full-bg: #f3eadb;
   --cz-end: linear-gradient(180deg, #fffcf6, #f6eddf);
   --cz-end-shadow: 0 24px 60px rgba(60, 40, 20, 0.28);
+  /* the sound card (AudioMenu) in the game's colours */
+  --am-bg: var(--cz-full-bg);
+  --am-ink: var(--cz-ink);
+  --am-muted: var(--cz-sub);
+  --am-line: var(--cz-line);
+  --am-accent: var(--cz-accent);
+  --am-on: var(--cz-on-ink);
 }
 
 .root {
@@ -57,6 +64,9 @@
   height: 100%;
   max-height: none;
   gap: 0;
+  /* square corners: the scene behind the game (scenes.module.css) is rounded on the page, never in full screen */
+  --scene-radius: 0;
+  background: var(--cz-full-bg);
 }
 :global(html.gl-full) .look.look :global([data-gl-stage]) {
   flex: 1 1 auto;
@@ -65,6 +75,9 @@
 
 /* ---------- the bar ---------- */
 .bar {
+  /* above the board, so Hops' bubble and the bar's menus are never covered by it */
+  position: relative;
+  z-index: 5;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -174,6 +187,62 @@
 .hop > p[role="status"]::before {
   left: auto;
   right: 56px;
+}
+
+/* ---------- the start card laid over a game in progress (Menu) ---------- */
+.peek {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 6;
+  display: flex;
+  padding: 8px clamp(8px, 2vw, 18px) 10px;
+  background: color-mix(in srgb, var(--cz-full-bg, #f3eadb) 82%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  animation: peekIn 0.18s ease-out both;
+}
+.peekIn {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.peekIn:has(> .close) {
+  padding-top: 46px;
+}
+@keyframes peekIn {
+  from {
+    opacity: 0;
+  }
+}
+.close {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: var(--cz-tool);
+  color: var(--cz-ink);
+  box-shadow: inset 0 0 0 1px var(--cz-line);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.close:focus-visible {
+  outline: 3px solid var(--cz-accent);
+  outline-offset: 2px;
+}
+/* the title never runs under the ✕ */
+.start[data-peek] > .startHead {
+  padding-right: 46px;
 }
 
 /* ---------- the play area ---------- */
@@ -483,6 +552,12 @@
   font-weight: 700;
   line-height: 1;
 }
+.cells dd.long {
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-wrap: normal;
+  hyphens: none;
+}
 .cells dt {
   margin-top: 4px;
   font-size: 11px;
@@ -627,7 +702,104 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .start,
+  .peek,
   .stars svg[data-on] {
     animation: none;
   }
+}
+
+/* The online card (Challenge: quick match, invite, waiting) in the game's own colours: pass `look={cz.online}` to OnlineOverlay.
+   Its parts carry data-ol; everything reads the game's --cz-* variables, so every cozy game gets its own card. */
+.online {
+  background: rgba(10, 10, 12, 0.45);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+.online :global([data-ol="card"]) {
+  border: 1px solid var(--cz-line);
+  border-radius: 22px;
+  color: var(--cz-ink);
+  background: var(--cz-end);
+  box-shadow: var(--cz-end-shadow);
+}
+.online :global([data-ol="title"]) {
+  font-family: var(--cz-title);
+  font-weight: 700;
+  color: var(--cz-ink);
+}
+.online p,
+.online :global([data-ol="cancel"]),
+.online :global([data-ol="waiting"]),
+.online :global([data-ol="optname"]) {
+  color: var(--cz-sub);
+}
+.online :global([data-ol="close"]),
+.online :global([data-ol="ghost"]) {
+  background: var(--cz-tool);
+  border: 1px solid var(--cz-line);
+  color: var(--cz-ink);
+}
+.online :global([data-ol="choice"]) {
+  background: var(--cz-card);
+  border: 1px solid var(--cz-line);
+  border-radius: 14px;
+  color: var(--cz-ink);
+  box-shadow: none;
+}
+.online :global([data-ol="choice"]:hover) {
+  border-color: var(--cz-accent);
+}
+.online :global([data-ol="choice"]) small {
+  color: var(--cz-sub);
+}
+/* the setup pills (seats, words, time): unpicked ones on the card's own paper, not the site's navy */
+.online :global([data-ol="pill"]) {
+  background: var(--cz-card);
+  border: 1px solid var(--cz-line);
+  color: var(--cz-ink);
+  box-shadow: none;
+}
+.online :global([data-ol="choice"][data-hot]),
+.online :global([data-ol="go"]),
+.online :global([data-ol="pill"][aria-checked="true"]) {
+  background: var(--cz-btn);
+  border-color: transparent;
+  color: var(--cz-btn-ink);
+  box-shadow: var(--cz-btn-shadow);
+}
+.online :global([data-ol="choice"][data-hot]) small {
+  color: var(--cz-btn-ink);
+  opacity: 0.75;
+}
+.online :global([data-ol="ico"]) {
+  background: color-mix(in srgb, var(--cz-accent) 18%, transparent);
+  color: var(--cz-accent);
+}
+.online :global([data-ol="choice"][data-hot]) :global([data-ol="ico"]) {
+  background: color-mix(in srgb, var(--cz-btn-ink) 14%, transparent);
+  color: var(--cz-btn-ink);
+}
+.online :global([data-ol="code"]) {
+  background: var(--cz-card);
+  border: 1px dashed var(--cz-accent);
+  color: var(--cz-ink);
+}
+.online :global([data-ol="input"]) {
+  background: var(--cz-card);
+  border: 2px solid var(--cz-line);
+  color: var(--cz-ink);
+}
+.online :global([data-ol="input"]:focus) {
+  border-color: var(--cz-accent);
+}
+
+/* Sideways play fields (Three-Legged Dash, Huddle Up, Cinder Cove): in full screen the field runs under the root's padding to the
+   screen's edges and corners (an iPhone's notch and home bar used to leave bands round it); the pads keep their own safe-area offsets.
+   Bottom only when nothing (the online dock) sits under it. */
+:global(html.gl-full) .edgeField {
+  margin-left: calc(-1 * max(10px, env(safe-area-inset-left)));
+  margin-right: calc(-1 * max(10px, env(safe-area-inset-right)));
+}
+:global(html.gl-full) .edgeField:last-child {
+  margin-bottom: calc(-1 * max(10px, env(safe-area-inset-bottom)));
 }

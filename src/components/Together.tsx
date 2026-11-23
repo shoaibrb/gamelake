@@ -1,15 +1,16 @@
 "use client";
 
-import Link from "next/link";
+import { IntentLink as Link } from "@/components/IntentLink";
 import { useEffect, useMemo, useState } from "react";
 import { localePath, type Locale } from "@/lib/i18n";
-import { categoryNames, coverAlt, games, type Game } from "@/lib/games";
+import { categoryNames, games, type Game } from "@/lib/games";
+import { coverAlt } from "@/lib/gameCovers";
 import { togetherStrings } from "@/lib/togetherStrings";
 import { parseFlair } from "@/lib/rewards";
 import { isTableGame, metaOf, TABLE_GAMES } from "@/games/shared/tableProtocol";
 import { askRematch, recentTables, type RecentTable } from "@/games/shared/recentTables";
 import { FramedAvatar, nameClass } from "./Flair";
-import { gameHref } from "./GameCard";
+import { gameHref } from "@/lib/gameRoute";
 import { GameArt } from "./GameArt";
 import { JoinWithCode } from "./JoinWithCode";
 import { PageTracker } from "./PageTracker";

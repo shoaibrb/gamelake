@@ -14,7 +14,7 @@ export const ONLINE_FLEET: SeaBattleDiagram = {
   ],
 };
 
-/** Mid-game on the other player's lake: one boat sunk, two hits in a column. */
+/** Mid-game on the other player's waters: one boat sunk, two hits in a column. */
 export const ONLINE_MIDGAME: SeaBattleDiagram = {
   kind: "seabattle",
   coords: true,
@@ -78,7 +78,7 @@ const article: Article = {
         {
           type: "diagram",
           diagram: ONLINE_FLEET,
-          alt: "A 10 by 10 lake lettered A to J and numbered 1 to 10, with five wooden boats of length 5, 4, 3, 3 and 2. No two boats touch, not even at the corners.",
+          alt: "A 10 by 10 sea chart lettered A to J and numbered 1 to 10, with five wooden boats of length 5, 4, 3, 3 and 2. No two boats touch, not even at the corners.",
           caption: "A legal fleet: five straight boats that never touch. Shuffle until you get one you like, then press Ready!",
         },
         {
@@ -102,7 +102,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "No friend around? Choose **Quick match** instead. GameLake pairs you with the next person who's looking for a Sea Battle game. If nobody turns up within **20 seconds**, Hops takes the seat and you play him instead, so you never sit staring at an empty lake.",
+          text: "No friend around? Choose **Quick match** instead. GameLake pairs you with the next person who's looking for a Sea Battle game. If nobody turns up within **20 seconds**, Hops takes the seat and you play him instead, so you never sit staring at an empty sea.",
         },
         {
           type: "p",
@@ -126,7 +126,7 @@ const article: Article = {
         {
           type: "diagram",
           diagram: ONLINE_MIDGAME,
-          alt: "The other player's lake partway through a game. A sunk 3-square boat lies across B5 to D5 with the squares around it crossed out. Two hits are stacked at I5 and I6, with I4 and I7 ringed as the next shots.",
+          alt: "The other player's waters partway through a game. A sunk 3-square boat lies across B5 to D5 with the squares around it crossed out. Two hits are stacked at I5 and I6, with I4 and I7 ringed as the next shots.",
           caption: "One boat sunk (the crossed squares must be water) and two hits in a column: fire at I4 or I7 next.",
         },
         {

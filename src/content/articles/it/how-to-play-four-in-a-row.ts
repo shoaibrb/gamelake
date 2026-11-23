@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Per imparare non ti serve nemmeno una scacchiera: [Forza 4 su GameLake](/it/giochi/forza-4/) usa la stessa griglia 7×6, con gettoni verdi per te e arancioni per Hops la tartaruga o per un amico.",
+          text: "Per imparare non ti serve nemmeno una scacchiera: [Forza 4 su GameLake](/it/giochi/forza-4/) usa la stessa griglia 7×6, con gettoni rossi per te e gialli per Hops la tartaruga o per un amico.",
         },
       ],
     },
@@ -55,9 +55,9 @@ const article: TranslatedArticle = {
             arrows: [3],
             highlight: ["3,3"],
           },
-          alt: "Una griglia di Forza 4 con cinque gettoni in basso. Una freccia indica la colonna centrale, e un cerchio segna lo spazio vuoto subito sopra il gettone arancione di quella colonna.",
+          alt: "Una griglia di Forza 4 con cinque gettoni in basso. Una freccia indica la colonna centrale, e un cerchio segna lo spazio vuoto subito sopra il gettone giallo di quella colonna.",
           caption:
-            "Il verde lascia cadere un gettone nella colonna centrale. Il gettone scende oltre gli spazi vuoti e si ferma sopra il gettone arancione (cerchiato).",
+            "Il rosso lascia cadere un gettone nella colonna centrale. Il gettone scende oltre gli spazi vuoti e si ferma sopra il gettone giallo (cerchiato).",
         },
         {
           type: "p",
@@ -88,7 +88,7 @@ const article: TranslatedArticle = {
                 ],
                 highlight: ["5,1", "5,2", "5,3", "5,4"],
               },
-              alt: "Quattro gettoni verdi affiancati lungo la riga in basso, cerchiati, con tre gettoni arancioni sopra.",
+              alt: "Quattro gettoni rossi affiancati lungo la riga in basso, cerchiati, con tre gettoni gialli sopra.",
               caption: "In orizzontale.",
             },
             {
@@ -104,7 +104,7 @@ const article: TranslatedArticle = {
                 ],
                 highlight: ["2,2", "3,2", "4,2", "5,2"],
               },
-              alt: "Quattro gettoni verdi impilati in una colonna, cerchiati, accanto a tre gettoni arancioni nella colonna vicina.",
+              alt: "Quattro gettoni rossi impilati in una colonna, cerchiati, accanto a tre gettoni gialli nella colonna vicina.",
               caption: "In verticale, lungo una colonna.",
             },
             {
@@ -120,7 +120,7 @@ const article: TranslatedArticle = {
                 ],
                 highlight: ["5,1", "4,2", "3,3", "2,4"],
               },
-              alt: "Quattro gettoni verdi che salgono in diagonale da in basso a sinistra verso in alto a destra, cerchiati, appoggiati su altri gettoni.",
+              alt: "Quattro gettoni rossi che salgono in diagonale da in basso a sinistra verso in alto a destra, cerchiati, appoggiati su altri gettoni.",
               caption: "In diagonale, salendo verso destra.",
             },
             {
@@ -136,7 +136,7 @@ const article: TranslatedArticle = {
                 ],
                 highlight: ["2,2", "3,3", "4,4", "5,5"],
               },
-              alt: "Quattro gettoni verdi in diagonale da in alto a sinistra verso in basso a destra, cerchiati, appoggiati su altri gettoni.",
+              alt: "Quattro gettoni rossi in diagonale da in alto a sinistra verso in basso a destra, cerchiati, appoggiati su altri gettoni.",
               caption: "In diagonale, scendendo verso destra.",
             },
           ],
@@ -206,7 +206,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Tocca (o clicca) una colonna per lasciar cadere il tuo gettone verde. Puoi giocare contro **Hops la tartaruga** in modalità Facile, Medio o Difficile: Facile guarda un paio di mosse avanti, Medio quattro e Difficile sei, il che rende il livello Difficile una vera sfida. Scegli **2 giocatori** per sfidare un amico sullo stesso telefono o computer, passandovelo a ogni turno. È gratis, funziona nel browser e non serve scaricare nulla.",
+          text: "Tocca (o clicca) una colonna per lasciar cadere il tuo gettone rosso. Puoi giocare contro **Hops la tartaruga** in modalità Facile, Medio o Difficile: Facile guarda un paio di mosse avanti, Medio quattro e Difficile sei, il che rende il livello Difficile una vera sfida. Scegli **2 giocatori** per sfidare un amico sullo stesso telefono o computer, passandovelo a ogni turno. È gratis, funziona nel browser e non serve scaricare nulla.",
         },
       ],
     },

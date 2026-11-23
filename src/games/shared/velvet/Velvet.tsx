@@ -5,11 +5,11 @@
  * with its own music (romance.ts). A game wraps its board in <VelvetRoot>, shows <VelvetTitle> before a round,
  * passes `endSkin={velvetEnd(theme, locale)}` to GameShell and `look={v.online}` to OnlineOverlay.
  */
-import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from "react";
+import { MenuClose } from "../MenuClose";
+import { useEffect, useMemo, type CSSProperties, type ReactNode } from "react";
 import type { Locale } from "@/lib/i18n";
 import type { EndParts } from "../GameShell";
-import { isMusicOn, isMuted, setMusic, setMusicTrack, setMuted, unlock } from "../sfx";
-import { useAudioSync } from "../useAudioSync";
+import { setMusicTrack, unlock } from "../sfx";
 import { romanceTrack } from "./romance";
 import { velvetOf, type Motif, type VTheme } from "./themes";
 import { velvetSfx } from "./vsfx";
@@ -20,18 +20,19 @@ export { v as velvetCss };
 /** Self-hosted (public/fonts): no requests to Google. */
 const FONTS = "/fonts/velvet.css";
 
-const T: Record<Locale, { kicker: string; how: string; music: string; sound: string; together: string }> = {
-  en: { kicker: "A game for two", how: "How it goes", music: "Music", sound: "Sound", together: "Played together" },
-  es: { kicker: "Un juego para dos", how: "Cómo se juega", music: "Música", sound: "Sonido", together: "Jugado en pareja" },
-  pt: { kicker: "Um jogo a dois", how: "Como funciona", music: "Música", sound: "Som", together: "Jogado a dois" },
-  tr: { kicker: "İki kişilik bir oyun", how: "Nasıl oynanır", music: "Müzik", sound: "Ses", together: "Birlikte oynandı" },
-  fr: { kicker: "Un jeu à deux", how: "Comment ça se joue", music: "Musique", sound: "Son", together: "Joué à deux" },
-  de: { kicker: "Ein Spiel zu zweit", how: "So geht's", music: "Musik", sound: "Ton", together: "Zusammen gespielt" },
-  pl: { kicker: "Gra dla dwojga", how: "Jak grać", music: "Muzyka", sound: "Dźwięk", together: "Zagrane razem" },
-  it: { kicker: "Un gioco per due", how: "Come si gioca", music: "Musica", sound: "Suono", together: "Giocato insieme" },
-  nl: { kicker: "Een spel voor twee", how: "Zo gaat het", music: "Muziek", sound: "Geluid", together: "Samen gespeeld" },
-  sv: { kicker: "Ett spel för två", how: "Så går det till", music: "Musik", sound: "Ljud", together: "Spelat tillsammans" },
-  ja: { kicker: "ふたりで遊ぶゲーム", how: "遊び方", music: "音楽", sound: "サウンド", together: "いっしょに遊んだ" },
+const T: Record<Locale, { kicker: string; how: string; together: string; alone: string; aloneSub: string }> = {
+  en: { kicker: "A game for two", how: "How it goes", together: "Played together", alone: "Partner not with you?", aloneSub: "Send them a link and play on two phones" },
+  es: { kicker: "Un juego para dos", how: "Cómo se juega", together: "Jugado en pareja", alone: "¿Tu pareja no está contigo?", aloneSub: "Envíale un enlace y jugad en dos móviles" },
+  pt: { kicker: "Um jogo a dois", how: "Como funciona", together: "Jogado a dois", alone: "Seu par não está com você?", aloneSub: "Mande um link e joguem em dois celulares" },
+  tr: { kicker: "İki kişilik bir oyun", how: "Nasıl oynanır", together: "Birlikte oynandı", alone: "Partnerin yanında değil mi?", aloneSub: "Ona bir bağlantı gönder, iki telefonda oynayın" },
+  fr: { kicker: "Un jeu à deux", how: "Comment ça se joue", together: "Joué à deux", alone: "Ton partenaire n'est pas avec toi ?", aloneSub: "Envoie-lui un lien et jouez sur deux téléphones" },
+  de: { kicker: "Ein Spiel zu zweit", how: "So geht's", together: "Zusammen gespielt", alone: "Dein Schatz ist nicht bei dir?", aloneSub: "Schick einen Link und spielt auf zwei Handys" },
+  pl: { kicker: "Gra dla dwojga", how: "Jak grać", together: "Zagrane razem", alone: "Nie ma przy tobie partnera?", aloneSub: "Wyślij link i grajcie na dwóch telefonach" },
+  it: { kicker: "Un gioco per due", how: "Come si gioca", together: "Giocato insieme", alone: "Il tuo partner non è con te?", aloneSub: "Mandagli un link e giocate su due telefoni" },
+  nl: { kicker: "Een spel voor twee", how: "Zo gaat het", together: "Samen gespeeld", alone: "Is je partner niet bij je?", aloneSub: "Stuur een link en speel op twee telefoons" },
+  sv: { kicker: "Ett spel för två", how: "Så går det till", together: "Spelat tillsammans", alone: "Är din partner inte med dig?", aloneSub: "Skicka en länk och spela på två mobiler" },
+  ja: { kicker: "ふたりで遊ぶゲーム", how: "遊び方", together: "いっしょに遊んだ", alone: "相手がそばにいない?", aloneSub: "リンクを送って、2台のスマホで遊べます" },
+  ko: { kicker: "둘이 하는 게임", how: "진행 방법", together: "함께 플레이", alone: "상대가 옆에 없나요?", aloneSub: "링크를 보내고 휴대폰 두 대로 함께해요" },
 };
 
 const tracks = new Map<string, ReturnType<typeof romanceTrack>>();
@@ -138,54 +139,6 @@ export function VelvetRoot({ theme, children, screen, className }: { theme: VThe
   );
 }
 
-function AudioSwitches({ locale }: { locale: Locale }) {
-  const t = T[locale];
-  const [muted, setM] = useState(true);
-  const [music, setMu] = useState(false);
-  useEffect(() => {
-    setM(isMuted());
-    setMu(isMusicOn());
-  }, []);
-  useAudioSync(setM, setMu);
-  return (
-    <div className={v.switches}>
-      <button
-        type="button"
-        className={v.switch}
-        aria-pressed={music}
-        onClick={() => {
-          unlock();
-          setMusic(!music);
-          setMu(!music);
-        }}
-      >
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M9 18V5l11-2v13" />
-          <circle cx="6" cy="18" r="3" />
-          <circle cx="17" cy="16" r="3" />
-        </svg>
-        {t.music}
-      </button>
-      <button
-        type="button"
-        className={v.switch}
-        aria-pressed={!muted}
-        onClick={() => {
-          unlock();
-          setMuted(!muted);
-          setM(!muted);
-        }}
-      >
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M4 9v6h4l5 4V5L8 9z" />
-          <path d="M16 9a4 4 0 0 1 0 6" />
-        </svg>
-        {t.sound}
-      </button>
-    </div>
-  );
-}
-
 /**
  * The pre-game card and menu: the game's name in its own type, a line about it, the three steps, whatever the
  * game needs to set up (children: packs, rounds, names …) and the big Play button.
@@ -199,8 +152,12 @@ export function VelvetTitle({
   play,
   kicker,
   emblem,
+  alone,
+  onClose,
 }: {
   locale: Locale;
+  /** The card was opened from Menu over a game in progress: a ✕ (and Escape) back to it. */
+  onClose?: () => void;
   title: string;
   tagline?: string;
   steps?: readonly string[];
@@ -208,30 +165,53 @@ export function VelvetTitle({
   play?: { label: string; onClick: () => void; disabled?: boolean };
   kicker?: string;
   emblem?: ReactNode;
+  /** "Partner not with you?": opens the online invite (games with an online mode). */
+  alone?: () => void;
 }) {
   const t = T[locale];
+  const stepList = (cls: string) =>
+    steps && steps.length > 0 ? (
+      <ol className={cls} aria-label={t.how}>
+        {steps.map((st, i) => (
+          <li key={i}>
+            <span className={v.num} aria-hidden="true">
+              {i + 1}
+            </span>
+            {st}
+          </li>
+        ))}
+      </ol>
+    ) : null;
+  const aloneBtn = alone ? (
+    <button type="button" className={v.alone} onClick={() => { unlock(); alone(); }} data-v-leave>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" />
+      </svg>
+      <span>
+        <b>{t.alone}</b>
+        <small>{t.aloneSub}</small>
+      </span>
+    </button>
+  ) : null;
   return (
-    <div className={v.title}>
+    // phones (narrow): Start right under the title, the steps after the options, so the first card is one tap away (Shoaib, 21 Nov 2026:
+    // most visitors left before ever seeing a question; the Start button sat two screens down)
+    <div className={v.title} data-peek={onClose ? true : undefined}>
+      {onClose && <MenuClose locale={locale} className={v.close} onClose={onClose} />}
       <div className={v.hero}>
         {emblem && <div className={v.emblem}>{emblem}</div>}
         <span className={v.kicker}>{kicker ?? t.kicker}</span>
         <h2 className={v.name}>{title}</h2>
         {tagline && <p className={v.tagline}>{tagline}</p>}
-        {steps && steps.length > 0 && (
-          <ol className={v.steps} aria-label={t.how}>
-            {steps.map((st, i) => (
-              <li key={i}>
-                <span className={v.num} aria-hidden="true">
-                  {i + 1}
-                </span>
-                {st}
-              </li>
-            ))}
-          </ol>
+        {stepList(`${v.steps}${children ? ` ${v.stepsWide}` : ""}`)}
+        {children && play && (
+          <button type="button" className={`${v.go} ${v.heroGo} ${v.quickGo}`} onClick={play.onClick} disabled={play.disabled} data-v-leave>
+            {play.label}
+          </button>
         )}
-        <AudioSwitches locale={locale} />
+        {aloneBtn}
         {!children && play && (
-          <button type="button" className={`${v.go} ${v.heroGo}`} onClick={play.onClick} disabled={play.disabled}>
+          <button type="button" className={`${v.go} ${v.heroGo}`} onClick={play.onClick} disabled={play.disabled} data-v-leave>
             {play.label}
           </button>
         )}
@@ -240,10 +220,11 @@ export function VelvetTitle({
         <div className={v.menu}>
           {children}
           {play && (
-            <button type="button" className={v.go} onClick={play.onClick} disabled={play.disabled}>
+            <button type="button" className={v.go} onClick={play.onClick} disabled={play.disabled} data-v-leave>
               {play.label}
             </button>
           )}
+          {stepList(`${v.steps} ${v.stepsNarrow}`)}
         </div>
       )}
     </div>

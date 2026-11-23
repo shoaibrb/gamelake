@@ -23,12 +23,12 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: {
-            kind: "wordsearch",
+            kind: "wordsearch", ladder: true,
             rows: ["BUS", "VUS", "VOS", "VOL"],
             focus: ["1,0", "2,1", "3,2"],
             found: [["0,0", "0,2"], ["3,0", "3,2"]],
           },
-          alt: "Une échelle de 3 lettres lue de haut en bas : BUS, VUS, VOS, VOL. BUS et VOL sont surlignés, et la lettre changée dans chaque ligne est entourée en vert citron.",
+          alt: "Une échelle de 3 lettres lue de haut en bas : BUS, VUS, VOS, VOL. BUS et VOL sont surlignés, et la lettre changée dans chaque ligne est entourée en doré.",
           caption: "De BUS à VOL en trois étapes : changez le B, puis le U, puis le S.",
         },
         {
@@ -170,7 +170,7 @@ const article: TranslatedArticle = {
           items: [
             {
               diagram: {
-                kind: "wordsearch",
+                kind: "wordsearch", ladder: true,
                 rows: ["MER", "FER", "FEU", "JEU"],
                 focus: ["1,0", "2,2", "3,0"],
                 found: [["0,0", "0,2"], ["3,0", "3,2"]],
@@ -180,7 +180,7 @@ const article: TranslatedArticle = {
             },
             {
               diagram: {
-                kind: "wordsearch",
+                kind: "wordsearch", ladder: true,
                 rows: ["RUSE", "ROSE", "ROUE", "JOUE", "JOIE"],
                 focus: ["1,1", "2,2", "3,0", "4,2"],
                 found: [["0,0", "0,3"], ["4,0", "4,3"]],
@@ -190,7 +190,7 @@ const article: TranslatedArticle = {
             },
             {
               diagram: {
-                kind: "wordsearch",
+                kind: "wordsearch", ladder: true,
                 rows: ["HOMME", "COMME", "COMTE", "COUTE", "ROUTE", "ROUGE"],
                 focus: ["1,0", "2,3", "3,2", "4,0", "5,3"],
                 found: [["0,0", "0,4"], ["5,0", "5,4"]],

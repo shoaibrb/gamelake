@@ -1,5 +1,6 @@
 "use client";
 
+import { gameName } from "@/lib/gameNames";
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent as RKeyboardEvent } from "react";
 import type { Locale } from "@/lib/i18n";
 import { GameShell, Stat, type EndCard } from "../shared/GameShell";
@@ -16,6 +17,7 @@ import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
 import { useTableSize } from "../cards/useTableSize";
+import { useTableHeight } from "../cards/meldLayout";
 import { useWornBack } from "../shared/SponsorContext";
 import { celebrate } from "../cards/Cascade";
 import { SuitIcon, cardName } from "../cards/CardBoard";
@@ -100,9 +102,11 @@ function store<V>(k: string, v?: V | null): V | null {
 }
 const pick = <V,>(l: readonly V[]) => l[Math.floor(Math.random() * l.length)];
 
-/** Layout of the table for a given width. */
-function geometry(W: number, avail: number, phone: boolean) {
-  const cw = Math.round(phone ? Math.min(66, Math.max(50, W / 6.2)) : Math.min(84, Math.max(60, W / 10.4)));
+/** Layout of the table for its width and the height it may fill (approved table layout, 23 Nov 2026). */
+function geometry(W: number, availH: number, phone: boolean) {
+  const topH = phone ? 50 : 84;
+  const byH = (availH - topH - 30) / (phone ? 4.6 : 3.8) / 1.4;
+  const cw = Math.round(phone ? Math.min(72, Math.max(50, W / 6.2, Math.min(byH, W / 5.4))) : Math.min(150, Math.max(60, Math.min(W / 9, byH))));
   const ch = Math.round(cw * 1.4);
   const usable = W - 16;
   const step = Math.min(cw * 0.72, (usable - cw) / 9);
@@ -111,9 +115,8 @@ function geometry(W: number, avail: number, phone: boolean) {
   const handH = (twoRows ? ch + rowGap : ch) + 22;
   const tw = Math.round(cw * (phone ? 1.05 : 1));
   const th = Math.round(tw * 1.4);
-  const topH = phone ? 50 : 78;
-  const midH = Math.round(th * (phone ? 1.62 : 2.1));
-  const H = Math.max(topH + midH + handH + 4, Math.min(avail - (phone ? 400 : 380), topH + midH + handH + 40));
+  const H = Math.max(topH + Math.round(th * 1.62) + handH + 4, availH - 14);
+  const midH = H - topH - handH;
   return { W, H, cw, ch, tw, th, step, twoRows, rowGap, topH, midH, handH };
 }
 type Geo = ReturnType<typeof geometry>;
@@ -663,7 +666,8 @@ export function CrazyEights({ locale }: { locale: Locale }) {
     return (parseFloat(st.paddingLeft) || 0) + (parseFloat(st.paddingRight) || 0);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [size.w, phone]);
-  const geo = useMemo(() => geometry(Math.max(280, (size.w || 372) - padX), size.avail, phone), [size.w, size.avail, phone, padX]);
+  const availH = useTableHeight(stage);
+  const geo = useMemo(() => geometry(Math.max(280, (size.w || 372) - padX), availH, phone), [size.w, availH, phone, padX]);
 
   // where every card of my hand sits: one fanned row, or two on a phone once the hand is big
   const handPos = useMemo(() => {
@@ -728,6 +732,7 @@ export function CrazyEights({ locale }: { locale: Locale }) {
   return (
     <GameShell
       locale={locale}
+      room={{ id: "crazyeights", title: gameName("crazyeights", locale) }}
       scene="crazyeights"
       modes={modes}
       mode={mode}

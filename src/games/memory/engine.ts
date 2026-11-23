@@ -9,18 +9,12 @@ import { hashSeed, mulberry32 } from "../minesweeper/engine";
 
 export type Rand = () => number;
 
-/** How many pictures there are (art in Art.tsx, names in strings.ts). */
-export const PIC_COUNT = 36;
-
-export type Theme = "critters" | "garden" | "mixed";
-export const THEME_IDS: Theme[] = ["critters", "garden", "mixed"];
+/** How many pictures each look has (art.ts; names in strings.ts). Every look draws the same ids, so a board is the
+ *  same game whatever look a player wears. */
+export const PIC_COUNT = 18;
 const range = (from: number, n: number) => Array.from({ length: n }, (_, i) => from + i);
-/** The pictures each theme deals from (every theme has at least 18, enough for 6×6). */
-export const THEMES: Record<Theme, number[]> = {
-  critters: range(0, 18),
-  garden: range(18, 18),
-  mixed: range(0, PIC_COUNT),
-};
+/** Every picture, for dealing (18 is enough for 6×6). */
+export const ALL_PICS: number[] = range(0, PIC_COUNT);
 
 export type SizeId = "4x3" | "4x4" | "5x4" | "6x4" | "6x6";
 export const SIZE_IDS: SizeId[] = ["4x3", "4x4", "5x4", "6x4", "6x6"];
@@ -33,7 +27,6 @@ export const SIZES: Record<SizeId, { a: number; b: number; pairs: number }> = {
   "6x6": { a: 6, b: 6, pairs: 18 },
 };
 export const isSize = (x: unknown): x is SizeId => typeof x === "string" && (SIZE_IDS as string[]).includes(x);
-export const isTheme = (x: unknown): x is Theme => typeof x === "string" && (THEME_IDS as string[]).includes(x);
 export const sizeOfPairs = (pairs: number): SizeId => SIZE_IDS.find((k) => SIZES[k].pairs === pairs) ?? "4x4";
 
 export type Level = "easy" | "medium" | "hard";
@@ -148,26 +141,26 @@ export function scoreFor(turns: number, secs: number, pairs: number): number {
 /* ---------------- Daily ---------------- */
 
 export const DAILY_SIZE: SizeId = "6x4";
-/** Days in one walk through every picture (36 pictures, 12 a day). */
-const DAILY_PER_ROUND = Math.floor(PIC_COUNT / SIZES[DAILY_SIZE].pairs);
-
 const dayIndex = (day: string) => {
   const [y, m, d] = day.split("-").map(Number);
   return Math.round((Date.UTC(y, m - 1, d) - Date.UTC(2026, 0, 1)) / 86_400_000);
 };
 
 /**
- * The Daily board: the same for everyone on a day. The pictures walk a shuffled order of all 36,
- * twelve a day, so each picture comes back only once every three days and never in the same set,
- * and the cards are laid out by the date.
+ * The Daily board: the same for everyone on a day. Since the three looks (21 Nov 2026) there are 18 pictures, so each
+ * day takes twelve of them: the six left out walk a shuffled order of all 18, so each picture sits out once every three
+ * days and no two days share the same set; the cards are laid out by the date.
  */
 export function dailyLayout(day: string): number[] {
   const pairs = SIZES[DAILY_SIZE].pairs;
+  const out = PIC_COUNT - pairs;
+  const per = Math.floor(PIC_COUNT / out);
   const idx = dayIndex(day);
-  const round = Math.floor(idx / DAILY_PER_ROUND);
-  const k = ((idx % DAILY_PER_ROUND) + DAILY_PER_ROUND) % DAILY_PER_ROUND;
-  const order = shuffle(range(0, PIC_COUNT), mulberry32(hashSeed(`memory-round-${round}`)));
-  const pics = order.slice(k * pairs, k * pairs + pairs);
+  const round = Math.floor(idx / per);
+  const k = ((idx % per) + per) % per;
+  const order = shuffle(ALL_PICS, mulberry32(hashSeed(`memory-looks-round-${round}`)));
+  const skip = new Set(order.slice(k * out, k * out + out));
+  const pics = ALL_PICS.filter((p) => !skip.has(p));
   return shuffle([...pics, ...pics], mulberry32(hashSeed(`memory-day-${day}`)));
 }
 

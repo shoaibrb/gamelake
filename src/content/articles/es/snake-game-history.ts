@@ -39,7 +39,7 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: { kind: "snake", ...scene },
-          alt: "Un pequeño tablero de color lago. Una serpiente verde de seis casillas se enrosca desde abajo a la izquierda con la cabeza mirando a la derecha, hacia una manzana roja. Un racimo de bayas naranjas está arriba a la izquierda.",
+          alt: "Un pequeño tablero verde salvia. Una serpiente verde de seis casillas se enrosca desde abajo a la izquierda con la cabeza mirando a la derecha, hacia una manzana roja. Un racimo de arándanos está arriba a la izquierda.",
           caption:
             "El Snake de GameLake: lleva la cabeza hasta la manzana y no te acerques a tu propia cola.",
         },
@@ -146,7 +146,7 @@ const article: TranslatedArticle = {
           type: "ul",
           items: [
             "**Tablero:** 15×15 casillas. La serpiente empieza con 3 casillas de largo y acelera un poco a medida que crece.",
-            "**Comida:** las manzanas y las bayas valen 10 puntos y añaden una casilla. Un loto dorado vale 50, añade tres casillas y desaparece a los siete segundos más o menos.",
+            "**Comida:** las manzanas y las bayas valen 10 puntos y añaden una casilla. Una pera dorada vale 50, añade tres casillas y desaparece a los siete segundos más o menos.",
             "**Combos:** vuelve a comer antes de 3,5 segundos para subir el multiplicador, hasta ×5.",
             "**Controles:** desliza el dedo, usa las flechas o W, A, S, D, o toca la cruceta de la pantalla. La barra espaciadora pausa.",
             "**Estrellas:** llega a una longitud de 10 para una estrella (una victoria), de 18 para dos y de 30 para tres.",

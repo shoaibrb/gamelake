@@ -44,8 +44,8 @@ const article: TranslatedArticle = {
               { camp: 0, color: 1 },
             ],
           },
-          alt: "Una scacchiera a stella a sei punte con dieci biglie rosa nella punta in basso e dieci biglie verde lime nella punta in alto. La punta di arrivo di ogni giocatore è colorata col suo colore: rosa in alto, lime in basso.",
-          caption: "Una partita a due: il rosa parte dal basso e corre verso l'alto; il lime fa il contrario.",
+          alt: "Una scacchiera a stella a sei punte con dieci biglie rosse nella punta in basso e dieci biglie blu nella punta in alto. La punta di arrivo di ogni giocatore è colorata col suo colore: rosso in alto, blu in basso.",
+          caption: "Una partita a due: il rosso parte dal basso e corre verso l'alto; il blu fa il contrario.",
         },
       ],
     },
@@ -78,7 +78,7 @@ const article: TranslatedArticle = {
             marbles: ["-3,4:0", "-2,2:1"],
             path: ["-3,5", "-3,3", "-1,1"],
           },
-          alt: "La scacchiera a stella. Una biglia rosa della prima fila della punta in basso salta sopra una biglia rosa subito davanti, poi sopra una biglia lime, e atterra due buche più avanti, indicato da una linea tratteggiata che finisce in un anello lime.",
+          alt: "La scacchiera a stella. Una biglia rossa della prima fila della punta in basso salta sopra una biglia rossa subito davanti, poi sopra una biglia blu, e atterra due buche più avanti, indicato da una linea tratteggiata che finisce in un anello lime.",
           caption: "Due salti in un turno: prima sopra una tua biglia, poi sopra una dell'avversario. Non si cattura nulla: entrambe restano dove sono.",
         },
       ],
@@ -111,7 +111,7 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "Gioca a [Dama cinese](/it/giochi/dama-cinese/) contro Hops la tartaruga a livello **Facile, Medio o Difficile**, oppure con i suoi amici dello stagno ai tavoli più grandi.",
+            "Gioca a [Dama cinese](/it/giochi/dama-cinese/) contro Hops la tartaruga a livello **Facile, Medio o Difficile**, oppure con i suoi amici ai tavoli più grandi.",
             "Scegli **Amici** per passarti un solo dispositivo, oppure gioca **Online** e manda un link: 2, 3, 4 o 6 giocatori.",
             "Tocca una biglia (o trascinala), poi una buca illuminata: un puntino indica un passo, un anello indica un salto.",
             "Sei in difficoltà? **Insegnami** ti mostra una buona mossa e ti spiega perché.",

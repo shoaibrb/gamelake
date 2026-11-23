@@ -30,7 +30,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "W wersji online całą księgowość robi za ciebie gra. Na GameLake grasz przeciwko **żółwiowi Hopsowi**: widzisz swoje jezioro ze statkami, jezioro Hopsa jest ukryte, a każde trafienie i pudło zaznacza się samo.",
+          text: "W wersji online całą księgowość robi za ciebie gra. Na GameLake grasz przeciwko **żółwiowi Hopsowi**: widzisz swoje morze ze statkami, morze Hopsa jest ukryte, a każde trafienie i pudło zaznacza się samo.",
         },
       ],
     },
@@ -94,7 +94,7 @@ const article: TranslatedArticle = {
             "W swojej turze **wywołaj pole** na planszy przeciwnika (w GameLake po prostu je stuknij).",
             "Przeciwnik odpowiada **pudło**, jeśli to woda, albo **trafiony**, jeśli jest tam fragment statku. Zaznacz wynik: GameLake pokazuje trafienie jako pomarańczowy znacznik, a pudło jako biały krążek.",
             "Gdy trafione są wszystkie pola statku, obrońca mówi **zatopiony**. GameLake odsłania zatopiony statek na planszy.",
-            "W GameLake za **trafienie lub zatopienie dostajesz kolejny strzał**. Po pudle strzela Hops, w twoje jezioro.",
+            "W GameLake za **trafienie lub zatopienie dostajesz kolejny strzał**. Po pudle strzela Hops, w twoje morze.",
             "Pierwszy strzał należy do ciebie. Gra trwa, aż jedna z flot zniknie.",
           ],
         },
@@ -117,7 +117,7 @@ const article: TranslatedArticle = {
             ],
             boats: [{ r: 4, c: 1, len: 3, sunk: true }],
           },
-          alt: "Jezioro Hopsa w środku partii. Zatopiony statek trzypolowy leży poziomo od B5 do D5, a pola wokół niego są przekreślone jako puste. Dwa trafienia w kolumnie, I5 i I6, mają pola nad i pod sobą, I4 i I7, zaznaczone kółkiem jako następne strzały. Białe krążki oznaczają pudła w innych miejscach.",
+          alt: "Morze Hopsa w środku partii. Zatopiony statek trzypolowy leży poziomo od B5 do D5, a pola wokół niego są przekreślone jako puste. Dwa trafienia w kolumnie, I5 i I6, mają pola nad i pod sobą, I4 i I7, zaznaczone kółkiem jako następne strzały. Białe krążki oznaczają pudła w innych miejscach.",
           caption:
             "W środku gry: jeden statek zatopiony (przekreślone pola wokół niego to na pewno woda) i dwa trafienia w kolumnie. Następny strzał: I4 albo I7.",
         },
@@ -239,7 +239,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Czy statki to to samo co Battleship?",
-      "To ta sama klasyczna gra w zgadywanie na morzu, którą wiele osób zna pod nazwą Battleship. U nas rozgrywa się na jeziorze z drewnianymi łódkami. Plansza, flota i pomysł są takie same, różni się kilka drobnych zasad.",
+      "To ta sama klasyczna gra w zgadywanie na morzu, którą wiele osób zna pod nazwą Battleship. U nas rozgrywa się na mapie morskiej z drewnianymi łódkami. Plansza, flota i pomysł są takie same, różni się kilka drobnych zasad.",
     ],
     [
       "Kto zaczyna w statkach?",

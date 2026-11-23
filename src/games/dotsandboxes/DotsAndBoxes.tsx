@@ -10,6 +10,7 @@ import {
   type PointerEvent as RPointerEvent,
 } from "react";
 import type { Locale } from "@/lib/i18n";
+import { gameName } from "@/lib/gameNames";
 import { GameShell, Stat, type EndCard } from "../shared/GameShell";
 import { chrome, vsStrings } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
@@ -902,6 +903,25 @@ export function DotsAndBoxes({ locale }: { locale: Locale }) {
   return (
     <GameShell
       locale={locale}
+      room={{
+        id: "dotsandboxes",
+        title: gameName(ID, locale),
+        board: true,
+        options: online
+          ? undefined
+          : [
+              { label: t.grid, items: SIZES.map((n, i) => ({ id: String(n), label: `${t.sizes[i]} · ${n}×${n}` })), value: String(size), onPick: (id) => pickSize(Number(id) as Size) },
+              { label: t.playersLabel, items: COUNTS.map((n) => ({ id: String(n), label: String(n) })), value: String(count), onPick: (id) => pickCount(Number(id)) },
+            ],
+        onPlay: online
+          ? undefined
+          : (md) => {
+              toSetup(md as AnyVsMode);
+              begin();
+            },
+        inPlay: !online && phase === "play",
+        ask: !online && phase === "setup",
+      }}
       scene="tictactoe"
       modes={modes}
       mode={mode}
@@ -953,45 +973,6 @@ export function DotsAndBoxes({ locale }: { locale: Locale }) {
           end ? null : (
             <OnlineOverlay table={table} locale={locale} game={ID} />
           )
-        ) : phase === "setup" ? (
-          <div className={s.setupLayer}>
-            <div className={s.setup} role="dialog" aria-label={t.setupTitle}>
-              <h2>{t.setupTitle}</h2>
-              <p>{mode === "2p" ? t.setupFriends : t.setupBots}</p>
-              <h3 className={s.setupLabel}>{t.grid}</h3>
-              <div className={s.sizes} role="group" aria-label={t.grid}>
-                {SIZES.map((n, i) => (
-                  <button key={n} type="button" aria-pressed={size === n} className={s.sizeBtn} onClick={() => pickSize(n)}>
-                    <span className={s.mini} style={{ gridTemplateColumns: `repeat(${n + 1}, 1fr)` }} aria-hidden="true">
-                      {Array.from({ length: (n + 1) * (n + 1) }, (_, k) => (
-                        <i key={k} />
-                      ))}
-                    </span>
-                    <b>{t.sizes[i]}</b>
-                    <small>{t.boxesOf(n)}</small>
-                  </button>
-                ))}
-              </div>
-              <h3 className={s.setupLabel}>{t.playersLabel}</h3>
-              <div className={s.counts} role="group" aria-label={t.playersLabel}>
-                {COUNTS.map((n) => (
-                  <button key={n} type="button" aria-pressed={count === n} className={s.countBtn} onClick={() => pickCount(n)}>
-                    <span className={s.faces}>
-                      {Array.from({ length: n }, (_, i) => (
-                        <span key={i} className={s.face0} title={mode === "2p" ? t.player(i + 1) : t.names[i]}>
-                          <Face char={i} />
-                        </span>
-                      ))}
-                    </span>
-                    <b>{t.players(n)}</b>
-                  </button>
-                ))}
-              </div>
-              <button type="button" className={s.go} onClick={begin} autoFocus>
-                {t.start}
-              </button>
-            </div>
-          </div>
         ) : null
       }
     >

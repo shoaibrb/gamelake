@@ -4,10 +4,12 @@
  * Export a page of the admin as a report to share with sponsors (Shoaib, 17 Nov 2026: "export data buttons that neatly
  * create reports … choose what to add/remove"). The page stays as it is on screen; the report is the browser's print
  * (Save as PDF) with a cover line and only the sections ticked here, or a CSV of the same sections' numbers.
- * Nothing is stored: the choices last while the page is open.
+ * Nothing is stored: the choices last while the page is open. Only for admins with the "export" permission.
  */
 import { useEffect, useState, type ReactNode } from "react";
+import { useCanExport } from "./exportAccess";
 import s from "./insights.module.css";
+import { DrawerBack } from "./DrawerBack";
 
 export type Section = {
   id: string;
@@ -25,6 +27,7 @@ const day = (d: Date) =>
   });
 
 export function useReport({ title, sections, range, csv, file }: { title: string; sections: Section[]; range: number; csv: () => CsvRow[]; file: string }) {
+  const canExport = useCanExport();
   const [open, setOpen] = useState(false);
   const [pick, setPick] = useState<Record<string, boolean>>(() => Object.fromEntries(sections.map((x) => [x.id, x.on !== false])));
   const [name, setName] = useState(title);
@@ -65,7 +68,8 @@ export function useReport({ title, sections, range, csv, file }: { title: string
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   };
 
-  const button = (
+  // no "export" permission: no button and no sheet (the page itself still shows)
+  const button = canExport && (
     <button type="button" className={s.outline} onClick={() => setOpen(true)}>
       Export report
     </button>
@@ -91,9 +95,10 @@ export function useReport({ title, sections, range, csv, file }: { title: string
     </p>
   );
 
-  const sheet: ReactNode = open && (
+  const sheet: ReactNode = canExport && open && (
     <div className={s.scrim} onClick={() => setOpen(false)}>
       <aside className={`${s.drawer} ${s.exportSheet}`} onClick={(e) => e.stopPropagation()} aria-label="Export report" role="dialog" aria-modal="true">
+        <DrawerBack onClose={() => setOpen(false)} title="Export report" />
         <button type="button" className={s.close} onClick={() => setOpen(false)} aria-label="Close">
           ✕
         </button>

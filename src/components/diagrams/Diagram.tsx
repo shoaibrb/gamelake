@@ -44,14 +44,25 @@ import { Rooftop } from "./RooftopDiagram";
 import { Ruckus } from "./RuckusDiagram";
 import { Mancala } from "./MancalaDiagram";
 import { Gomoku } from "./GomokuDiagram";
+import { Hanafuda } from "./HanafudaDiagram";
+import { DaifugoCards } from "./DaifugoDiagram";
+import { ShogiBoard } from "./ShogiDiagram";
+import { GoBoard } from "./GoDiagram";
 import { FruitMerge, StarBattle, Tangram, WordHive } from "./PuzzleDiagrams";
 import { Pool } from "./PoolDiagram";
+import { Penalty } from "./PenaltyDiagram";
 import { DotsBoxes } from "./DotsBoxesDiagram";
 import { Memory } from "./MemoryDiagram";
 import { Crossing } from "./CrossingDiagram";
 import { Hearts } from "./HeartsDiagram";
 import { Briscola } from "./BriscolaDiagram";
 import { Duet, Seesaw, TwoTruths, Escape } from "./CoupleDiagrams";
+import { Dash, Huddle } from "./CoopDiagrams";
+import { Goo } from "./GooDiagram";
+import { Kites } from "./KiteDiagram";
+import { Fireflies } from "./FireflyDiagram";
+import { SpotDiff } from "./SpotDiffDiagram";
+import { Hidden } from "./HiddenDiagram";
 import { Flags } from "./FlagsDiagram";
 import { Backgammon, Dice, Groups, Letters, Okey, Pyramid, Star } from "./WordCardDiagrams";
 import type {
@@ -163,7 +174,7 @@ export function Arrow({
   );
 }
 
-/* ---------------- Tic-tac-toe ---------------- */
+/* ---------------- Tic-tac-toe (the chalkboard: white X, yellow O) ---------------- */
 
 function Ttt({ d, alt }: { d: TttDiagram; alt: string }) {
   const S = 96;
@@ -171,9 +182,10 @@ function Ttt({ d, alt }: { d: TttDiagram; alt: string }) {
   const size = S * 3 + pad * 2;
   return (
     <Svg alt={alt} viewBox={`0 0 ${size} ${size}`} maxWidth={300}>
-      <rect width={size} height={size} rx={22} fill={C.deep} />
+      <rect width={size} height={size} rx={18} fill="#8a5f36" />
+      <rect x={6} y={6} width={size - 12} height={size - 12} rx={12} fill="#2f4a3b" />
       {[1, 2].map((i) => (
-        <g key={i} stroke={C.padLight} strokeWidth={7} strokeLinecap="round">
+        <g key={i} stroke="#f3f0e6" strokeOpacity={0.9} strokeWidth={6} strokeLinecap="round">
           <line
             x1={pad + S * i}
             y1={pad + 8}
@@ -195,8 +207,9 @@ function Ttt({ d, alt }: { d: TttDiagram; alt: string }) {
         const cy = y + S / 2;
         const mark = cell.charAt(0);
         const num = cell.slice(1);
+        // green = holds, orange = loses (the guides name these two colours)
         const ring = d.highlight?.includes(i)
-          ? C.lime
+          ? "#a6e36b"
           : d.warn?.includes(i)
             ? C.orange
             : null;
@@ -216,7 +229,7 @@ function Ttt({ d, alt }: { d: TttDiagram; alt: string }) {
               />
             )}
             {mark === "X" && (
-              <g stroke={C.lime} strokeWidth={11} strokeLinecap="round">
+              <g stroke="#fbfaf4" strokeWidth={10} strokeLinecap="round">
                 <line x1={cx - 22} y1={cy - 22} x2={cx + 22} y2={cy + 22} />
                 <line x1={cx + 22} y1={cy - 22} x2={cx - 22} y2={cy + 22} />
               </g>
@@ -227,7 +240,7 @@ function Ttt({ d, alt }: { d: TttDiagram; alt: string }) {
                 cy={cy}
                 r={24}
                 fill="none"
-                stroke={C.orange}
+                stroke="#f6d36b"
                 strokeWidth={10}
               />
             )}
@@ -748,49 +761,18 @@ function Solitaire({
 
 /* ---------------- Minesweeper ---------------- */
 
-const NUM_COLORS: Record<string, string> = {
-  "1": C.ripple,
-  "2": C.lime,
-  "3": C.orange,
-  "4": "#ff9fd0",
-  "5": "#ffd166",
-  "6": C.cream,
-  "7": C.cream,
-  "8": C.cream,
-};
-
-function Pad({ x, y, s }: { x: number; y: number; s: number }) {
-  return (
-    <g>
-      <rect
-        x={x + 1}
-        y={y + 1}
-        width={s - 2}
-        height={s - 2}
-        rx={7}
-        fill={C.pad}
-      />
-      <rect
-        x={x + 1}
-        y={y + 1}
-        width={s - 2}
-        height={s / 2}
-        rx={7}
-        fill={C.padLight}
-        opacity={0.35}
-      />
-    </g>
-  );
-}
+/** Minesweeper numbers on sand, as in the game (meadow.module.css). */
+const MEADOW_NUM: Record<string, string> = { "1": "#2f6fd6", "2": "#2e8b3e", "3": "#d23c2f", "4": "#7b3fb8", "5": "#b5651d", "6": "#1f8a8a", "7": "#3a3a3a", "8": "#7a7266" };
 
 function Mines({ d, alt }: { d: MinesDiagram; alt: string }) {
   const S = 34;
   const cols = Math.max(...d.rows.map((r) => r.length));
   const w = cols * S + 8;
   const h = d.rows.length * S + 8;
+  // the game's "Spring Meadow" look: grass squares in a wooden frame, dug squares sand, red pennants
   return (
     <Svg alt={alt} viewBox={`0 0 ${w} ${h}`} maxWidth={Math.min(400, w * 1.3)}>
-      <rect width={w} height={h} rx={10} fill={C.ink} />
+      <rect width={w} height={h} rx={10} fill="#6b4a2c" />
       {d.rows.map((row, r) =>
         row.split("").map((ch, c) => {
           const x = 4 + c * S;
@@ -801,16 +783,12 @@ function Mines({ d, alt }: { d: MinesDiagram; alt: string }) {
           return (
             <g key={`${r},${c}`}>
               {open ? (
-                <rect
-                  x={x + 1}
-                  y={y + 1}
-                  width={S - 2}
-                  height={S - 2}
-                  rx={5}
-                  fill="#123a4b"
-                />
+                <rect x={x} y={y} width={S} height={S} fill={(r + c) % 2 ? "#e6cc96" : "#efd9a8"} />
               ) : (
-                <Pad x={x} y={y} s={S} />
+                <g>
+                  <rect x={x} y={y} width={S} height={S} fill={(r + c) % 2 ? "#8cc95c" : "#9bd36a"} />
+                  <rect x={x} y={y} width={S} height={S * 0.16} fill="#fff" opacity={0.13} />
+                </g>
               )}
               {/[1-8]/.test(ch) && (
                 <text
@@ -819,7 +797,7 @@ function Mines({ d, alt }: { d: MinesDiagram; alt: string }) {
                   textAnchor="middle"
                   fontSize={20}
                   fontWeight={800}
-                  fill={NUM_COLORS[ch]}
+                  fill={MEADOW_NUM[ch]}
                 >
                   {ch}
                 </text>
@@ -831,13 +809,13 @@ function Mines({ d, alt }: { d: MinesDiagram; alt: string }) {
                     y1={cy - 10}
                     x2={cx - 4}
                     y2={cy + 10}
-                    stroke={C.ink}
+                    stroke="#5a3a1a"
                     strokeWidth={2.5}
                     strokeLinecap="round"
                   />
                   <path
                     d={`M${cx - 4} ${cy - 10} L${cx + 9} ${cy - 5} L${cx - 4} ${cy}`}
-                    fill={C.orange}
+                    fill="#e2483c"
                   />
                 </g>
               )}
@@ -848,7 +826,7 @@ function Mines({ d, alt }: { d: MinesDiagram; alt: string }) {
                     cy={cy}
                     r={10}
                     fill={C.orange}
-                    stroke={C.ink}
+                    stroke="#2a2a30"
                     strokeWidth={2}
                   />
                   {[0, 45, 90, 135, 180, 225, 270, 315].map((a) => (
@@ -858,7 +836,7 @@ function Mines({ d, alt }: { d: MinesDiagram; alt: string }) {
                       y1={cy + Math.sin((a * Math.PI) / 180) * 10}
                       x2={cx + Math.cos((a * Math.PI) / 180) * 14}
                       y2={cy + Math.sin((a * Math.PI) / 180) * 14}
-                      stroke={C.ink}
+                      stroke="#2a2a30"
                       strokeWidth={2.4}
                       strokeLinecap="round"
                     />
@@ -869,7 +847,7 @@ function Mines({ d, alt }: { d: MinesDiagram; alt: string }) {
                 <path
                   d={`M${cx - 8} ${cy} L${cx - 2} ${cy + 7} L${cx + 9} ${cy - 7}`}
                   fill="none"
-                  stroke={C.lime}
+                  stroke="#2e8b3e"
                   strokeWidth={4.5}
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -883,7 +861,7 @@ function Mines({ d, alt }: { d: MinesDiagram; alt: string }) {
                   height={S - 4}
                   rx={6}
                   fill="none"
-                  stroke={C.lime}
+                  stroke="#f2c94c"
                   strokeWidth={3}
                 />
               )}
@@ -916,9 +894,9 @@ function Sudoku({ d, alt }: { d: SudokuDiagram; alt: string }) {
       const k = `${r},${c}`;
       const v = d.grid[r * 9 + c];
       const fill = d.highlight?.includes(k)
-        ? "rgba(200,245,59,0.32)"
+        ? "rgba(242,201,76,0.45)"
         : d.shade?.includes(k)
-          ? "rgba(31,209,193,0.16)"
+          ? "rgba(31,43,69,0.08)"
           : "transparent";
       cells.push(
         <g key={k}>
@@ -929,8 +907,9 @@ function Sudoku({ d, alt }: { d: SudokuDiagram; alt: string }) {
               y={y + S / 2 + 8}
               textAnchor="middle"
               fontSize={23}
-              fontWeight={700}
-              fill={C.text}
+              fontWeight={600}
+              fontFamily="Fraunces, Georgia, serif"
+              fill="#1f2b45"
             >
               {v}
             </text>
@@ -940,9 +919,10 @@ function Sudoku({ d, alt }: { d: SudokuDiagram; alt: string }) {
               x={x + S / 2}
               y={y + S / 2 + 8}
               textAnchor="middle"
-              fontSize={23}
-              fontWeight={800}
-              fill={C.lime}
+              fontSize={26}
+              fontWeight={700}
+              fontFamily="Caveat, 'Patrick Hand', cursive"
+              fill="#2a5bd7"
             >
               {d.answer[k]}
             </text>
@@ -960,7 +940,7 @@ function Sudoku({ d, alt }: { d: SudokuDiagram; alt: string }) {
                   textAnchor="middle"
                   fontSize={11}
                   fontWeight={700}
-                  fill={struck ? C.orange : "#c3d6db"}
+                  fill={struck ? C.orange : "#7a7466"}
                 >
                   {n}
                 </text>
@@ -994,7 +974,7 @@ function Sudoku({ d, alt }: { d: SudokuDiagram; alt: string }) {
         y1={3}
         x2={x}
         y2={h - 3}
-        stroke={thick ? C.muted : C.line}
+        stroke={thick ? "#3a2a1c" : "#cbbf9f"}
         strokeWidth={thick ? 2.5 : 1}
       />,
     );
@@ -1010,14 +990,15 @@ function Sudoku({ d, alt }: { d: SudokuDiagram; alt: string }) {
         y1={y}
         x2={w - 3}
         y2={y}
-        stroke={thick ? C.muted : C.line}
+        stroke={thick ? "#3a2a1c" : "#cbbf9f"}
         strokeWidth={thick ? 2.5 : 1}
       />,
     );
   }
   return (
     <Svg alt={alt} viewBox={`0 0 ${w} ${h}`} maxWidth={Math.min(420, w * 1.1)}>
-      <rect width={w} height={h} rx={6} fill={C.water} />
+      {/* the game's "Puzzle Book" look: a printed grid on cream paper, your numbers in blue ink */}
+      <rect width={w} height={h} rx={3} fill="#fbf6ea" />
       {cells}
       {lines}
       {(d.lines ?? []).map(([a, b]) => {
@@ -1049,89 +1030,63 @@ function Sudoku({ d, alt }: { d: SudokuDiagram; alt: string }) {
 /* ---------------- Connect 4 ---------------- */
 
 function Connect4({ d, alt }: { d: Connect4Diagram; alt: string }) {
+  // the game's "Bright Drop" look: a blue moulded board, red discs (you), yellow discs (Hops), gold marks
   const S = 44;
   const left = 8;
   const right = d.rowNumbers ? 26 : 8;
   const topPad = d.arrows?.length ? 34 : 8;
   const w = left + 7 * S + right;
   const h = topPad + 6 * S + 10;
+  const GOLD = "#ffc533";
+  const DISC = { G: ["#e2392b", "#7a1209"], O: ["#f4b526", "#8a5604"] } as const;
   return (
     <Svg alt={alt} viewBox={`0 0 ${w} ${h}`} maxWidth={400}>
-      <rect
-        x={left - 4}
-        y={topPad - 4}
-        width={7 * S + 8}
-        height={6 * S + 8}
-        rx={14}
-        fill={C.deep}
-      />
+      <defs>
+        <linearGradient id="c4dBoard" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#4f86f0" />
+          <stop offset="0.12" stopColor="#2f62d0" />
+          <stop offset="1" stopColor="#17378a" />
+        </linearGradient>
+        <linearGradient id="c4dRim" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#0c1f55" />
+          <stop offset="0.55" stopColor="#1b3f9a" />
+          <stop offset="1" stopColor="#8fb4ff" />
+        </linearGradient>
+      </defs>
+      <rect x={left - 4} y={topPad - 4} width={7 * S + 8} height={6 * S + 8} rx={14} fill="url(#c4dBoard)" />
       {(d.arrows ?? []).map((col) => {
         const x = left + col * S + S / 2;
-        return (
-          <polygon
-            key={col}
-            points={`${x - 10},${6} ${x + 10},${6} ${x},${24}`}
-            fill={C.lime}
-          />
-        );
+        return <polygon key={col} points={`${x - 10},${6} ${x + 10},${6} ${x},${24}`} fill={GOLD} />;
       })}
       {d.rows.map((row, r) =>
         row.split("").map((ch, c) => {
           const cx = left + c * S + S / 2;
           const cy = topPad + r * S + S / 2;
           const k = `${r},${c}`;
+          const disc = ch === "G" || ch === "O" ? DISC[ch] : null;
+          const warn = ch === "g" ? "#ff6a5a" : GOLD;
           return (
             <g key={k}>
-              <circle
-                cx={cx}
-                cy={cy}
-                r={17}
-                fill={ch === "G" ? C.padLight : ch === "O" ? C.orange : C.ink}
-              />
-              {(ch === "G" || ch === "O") && (
-                <circle
-                  cx={cx}
-                  cy={cy}
-                  r={11}
-                  fill="none"
-                  stroke={C.ink}
-                  strokeOpacity={0.25}
-                  strokeWidth={2}
-                />
+              <circle cx={cx} cy={cy} r={17} fill="#0a1634" />
+              {disc && (
+                <g>
+                  <circle cx={cx} cy={cy + 1.5} r={16} fill={disc[1]} />
+                  <circle cx={cx} cy={cy} r={16} fill={disc[0]} />
+                  <circle cx={cx} cy={cy} r={12} fill="none" stroke={disc[1]} strokeOpacity={0.4} strokeWidth={1.5} />
+                  <circle cx={cx} cy={cy} r={8} fill="none" stroke={disc[1]} strokeOpacity={0.3} strokeWidth={1.5} />
+                  <path d={`M${cx - 13} ${cy - 2} A13 13 0 0 1 ${cx + 2} ${cy - 13}`} fill="none" stroke="#fff" strokeOpacity={0.5} strokeWidth={2} strokeLinecap="round" />
+                </g>
               )}
+              <circle cx={cx} cy={cy} r={17.5} fill="none" stroke="url(#c4dRim)" strokeWidth={2.5} />
               {(ch === "g" || ch === "o") && (
                 <g>
-                  <circle
-                    cx={cx}
-                    cy={cy}
-                    r={13}
-                    fill="none"
-                    stroke={ch === "g" ? C.padLight : C.orange}
-                    strokeWidth={3}
-                    strokeDasharray="5 4"
-                  />
-                  <text
-                    x={cx}
-                    y={cy + 5}
-                    textAnchor="middle"
-                    fontSize={14}
-                    fontWeight={800}
-                    fill={ch === "g" ? C.padLight : C.orange}
-                  >
+                  <circle cx={cx} cy={cy} r={13} fill="none" stroke={warn} strokeWidth={3} strokeDasharray="5 4" />
+                  <text x={cx} y={cy + 5} textAnchor="middle" fontSize={14} fontWeight={800} fill={warn}>
                     !
                   </text>
                 </g>
               )}
-              {d.highlight?.includes(k) && (
-                <circle
-                  cx={cx}
-                  cy={cy}
-                  r={20}
-                  fill="none"
-                  stroke={C.lime}
-                  strokeWidth={3}
-                />
-              )}
+              {d.highlight?.includes(k) && <circle cx={cx} cy={cy} r={20} fill="none" stroke="#fff6d6" strokeWidth={3} />}
             </g>
           );
         }),
@@ -1350,14 +1305,14 @@ function Checkers({
 
 /* ---------------- Bubble Shooter ---------------- */
 
-// the game's Soft Midnight colours (light, mid, dark), each with its symbol
+// the game's Soft Midnight colours (light, mid, dark), each with its symbol: glass balls since 21 Nov 2026
 const BUBBLE = [
-  { l: "#FFC2DC", fill: "#F2709F", dark: "#7A2650", sym: "heart" },
-  { l: "#FFEAB0", fill: "#F2BE52", dark: "#7A5418", sym: "star" },
-  { l: "#E9FFB0", fill: "#A9D85A", dark: "#46621E", sym: "leaf" },
-  { l: "#C4F1FF", fill: "#5EC8E8", dark: "#1E5870", sym: "drop" },
-  { l: "#E4D2FF", fill: "#A98BF0", dark: "#4A3482", sym: "moon" },
-  { l: "#FFD4BC", fill: "#F29468", dark: "#7A3A1E", sym: "flower" },
+  { l: "#FFB3C2", fill: "#FF5D7A", dark: "#8A1F38", sym: "heart" },
+  { l: "#FFE6A3", fill: "#FFC53D", dark: "#8A5A08", sym: "star" },
+  { l: "#B5F2CE", fill: "#3FCF7A", dark: "#145C34", sym: "leaf" },
+  { l: "#BFD6FF", fill: "#4F8DFF", dark: "#173E8A", sym: "drop" },
+  { l: "#DECBFF", fill: "#A96BFF", dark: "#4A2390", sym: "moon" },
+  { l: "#FFCFAE", fill: "#FF8A3D", dark: "#8A3A0A", sym: "flower" },
 ];
 
 function bubbleSymbol(sym: string, x: number, y: number, s: number): string {
@@ -1401,23 +1356,44 @@ function BubbleBall({
   r: number;
   ch: string;
 }) {
-  const col = BUBBLE["abcdef".indexOf(ch)] ?? BUBBLE[0];
+  const i = Math.max(0, "abcdef".indexOf(ch));
+  const col = BUBBLE[i];
   return (
     <g>
-      <circle cx={x} cy={y} r={r * 0.95} fill={col.dark} />
-      <circle cx={x} cy={y - r * 0.04} r={r * 0.93} fill={col.fill} />
-      <circle cx={x - r * 0.18} cy={y - r * 0.22} r={r * 0.6} fill={col.l} opacity={0.45} />
-      <circle cx={x} cy={y} r={r * 0.86} fill="none" stroke={col.l} strokeWidth={r * 0.08} opacity={0.7} />
-      <path d={bubbleSymbol(col.sym, x, y + r * 0.04, r * 0.9)} fill="#ffffff" opacity={0.9} />
-      <path
-        d={`M${x - r * 0.58} ${y - r * 0.2} A${r * 0.64} ${r * 0.64} 0 0 1 ${x - r * 0.12} ${y - r * 0.6}`}
-        stroke="#ffffff"
-        strokeWidth={r * 0.13}
-        fill="none"
-        strokeLinecap="round"
-        opacity={0.6}
+      <circle cx={x + r * 0.12} cy={y + r * 0.22} r={r * 1.02} fill="url(#bsShadow)" />
+      <circle cx={x} cy={y} r={r * 0.96} fill={`url(#bsBall${i})`} />
+      <path d={bubbleSymbol(col.sym, x, y + r * 0.04, r * 0.9)} fill="#ffffff" opacity={0.62} />
+      <ellipse cx={x} cy={y + r * 0.42} rx={r * 0.6} ry={r * 0.4} fill={col.l} opacity={0.35} />
+      <ellipse
+        cx={x - r * 0.33}
+        cy={y - r * 0.42}
+        rx={r * 0.36}
+        ry={r * 0.22}
+        fill="#ffffff"
+        opacity={0.75}
+        transform={`rotate(-32 ${x - r * 0.33} ${y - r * 0.42})`}
       />
+      <circle cx={x - r * 0.47} cy={y - r * 0.5} r={r * 0.085} fill="#ffffff" />
     </g>
+  );
+}
+
+/** The glass-ball gradients the bubbles share (one per colour) and their soft shadow. */
+function BubbleDefs() {
+  return (
+    <defs>
+      {BUBBLE.map((c, i) => (
+        <radialGradient key={i} id={`bsBall${i}`} cx="36%" cy="30%" r="74%" fx="34%" fy="26%">
+          <stop offset="0" stopColor={c.l} />
+          <stop offset="0.38" stopColor={c.fill} />
+          <stop offset="1" stopColor={c.dark} />
+        </radialGradient>
+      ))}
+      <radialGradient id="bsShadow">
+        <stop offset="0.3" stopColor="#04031a" stopOpacity={0.5} />
+        <stop offset="1" stopColor="#04031a" stopOpacity={0} />
+      </radialGradient>
+    </defs>
   );
 }
 
@@ -1445,9 +1421,10 @@ function Bubble({ d, alt }: { d: BubbleDiagram; alt: string }) {
   }
   return (
     <Svg alt={alt} viewBox={`0 0 ${px(18)} ${px(H)}`} maxWidth={300}>
+      <BubbleDefs />
       <rect width={px(18)} height={px(H)} rx={14} fill="#141A3A" />
       <rect width={px(18)} height={px(H) * 0.45} rx={14} fill="#1B2550" opacity={0.8} />
-      <rect width={px(18)} height={5} fill="#5EC8E8" />
+      <rect width={px(18)} height={6} fill="#C9A14A" />
       <line
         x1={0}
         y1={px(lineY)}
@@ -1555,133 +1532,77 @@ function Bubble({ d, alt }: { d: BubbleDiagram; alt: string }) {
 
 /* ---------------- Block Puzzle ---------------- */
 
-const BLOCK = [
-  "#9bd43a",
-  "#1fc2b1",
-  "#ff8a3d",
-  "#ffc93c",
-  "#ff7aa8",
-  "#8c7bff",
-];
+/* Block Puzzle "Stained Glass": jewel panes in lead came, gold every third line, a gilt frame */
+const BLOCK = ["#c2304a", "#2f6fd6", "#2e9e5b", "#e0a72e", "#7b3fb8", "#1fa2a8"];
+const LEAD = "#0c0a10";
+const GILT = "#c9a14a";
 
-function Block({
-  x,
-  y,
-  s,
-  fill,
-}: {
-  x: number;
-  y: number;
-  s: number;
-  fill: string;
-}) {
+function Block({ x, y, s, fill }: { x: number; y: number; s: number; fill: string }) {
+  const i = s * 0.07;
   return (
     <g>
-      <rect
-        x={x + 1.5}
-        y={y + 1.5}
-        width={s - 3}
-        height={s - 3}
-        rx={s * 0.16}
-        fill={fill}
-        stroke={C.ink}
-        strokeOpacity={0.3}
-        strokeWidth={1.5}
-      />
-      <rect
-        x={x + s * 0.22}
-        y={y + s * 0.18}
-        width={s * 0.4}
-        height={s * 0.12}
-        rx={s * 0.06}
-        fill="#ffffff"
-        opacity={0.35}
-      />
+      <rect x={x + i} y={y + i} width={s - 2 * i} height={s - 2 * i} rx={1.5} fill={fill} />
+      <rect x={x + i} y={y + i} width={s - 2 * i} height={s - 2 * i} rx={1.5} fill="url(#bpSheen)" />
+      <path d={`M${x + s * 0.16} ${y + s * 0.16}h${s * 0.3}l${-s * 0.3} ${s * 0.3}z`} fill="#fff" opacity={0.5} />
     </g>
   );
 }
 
 function Blocks({ d, alt }: { d: BlocksDiagram; alt: string }) {
   const S = 34;
-  const m = 8;
+  const m = 10;
   const board = 9 * S;
   const tray = d.tray ?? [];
   const TS = 16;
-  const trayH = tray.length
-    ? Math.max(...tray.map((p) => p.length)) * TS + 24
-    : 0;
+  const trayH = tray.length ? Math.max(...tray.map((p) => p.length)) * TS + 24 : 0;
   const w = board + m * 2;
   const h = board + m * 2 + trayH;
   return (
     <Svg alt={alt} viewBox={`0 0 ${w} ${h}`} maxWidth={360}>
-      <rect
-        x={m - 5}
-        y={m - 5}
-        width={board + 10}
-        height={board + 10}
-        rx={10}
-        fill={C.deep}
-      />
+      <defs>
+        <linearGradient id="bpGilt" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#e6c277" />
+          <stop offset="0.35" stopColor="#d4a84a" />
+          <stop offset="0.75" stopColor="#8a6420" />
+          <stop offset="1" stopColor="#c79a3e" />
+        </linearGradient>
+        <linearGradient id="bpSheen" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#fff" stopOpacity={0.3} />
+          <stop offset="0.45" stopColor="#fff" stopOpacity={0} />
+          <stop offset="1" stopColor="#000" stopOpacity={0.25} />
+        </linearGradient>
+      </defs>
+      <rect x={2} y={2} width={board + m * 2 - 4} height={board + m * 2 - 4} rx={8} fill="url(#bpGilt)" />
+      <rect x={m} y={m} width={board} height={board} fill={LEAD} />
       {d.rows.map((row, r) =>
         row.split("").map((ch, c) => {
           const x = m + c * S;
           const y = m + r * S;
           const k = `${r},${c}`;
-          if (ch === "." || ch === "h" || ch === "o")
+          if (ch === "." || ch === "h" || ch === "o") {
+            const dark = (Math.floor(r / 3) + Math.floor(c / 3)) % 2 === 1;
             return (
               <g key={k}>
-                <rect
-                  x={x + 1.5}
-                  y={y + 1.5}
-                  width={S - 3}
-                  height={S - 3}
-                  rx={5}
-                  fill={ch === "o" ? "#2a8f99" : C.ink}
-                  opacity={ch === "o" ? 0.75 : 0.55}
-                />
-                {ch === "h" && (
-                  <rect
-                    x={x + 3.5}
-                    y={y + 3.5}
-                    width={S - 7}
-                    height={S - 7}
-                    rx={5}
-                    fill="none"
-                    stroke={C.orange}
-                    strokeWidth={3.5}
-                  />
-                )}
+                <rect x={x + 2} y={y + 2} width={S - 4} height={S - 4} rx={1.5} fill={ch === "o" ? "#8a7a3a" : dark ? "#24202d" : "#2a2634"} opacity={ch === "o" ? 0.85 : 1} />
+                {ch === "h" && <rect x={x + 3.5} y={y + 3.5} width={S - 7} height={S - 7} rx={4} fill="none" stroke={C.orange} strokeWidth={3.5} />}
               </g>
             );
+          }
           const n = Number(ch);
-          const fill =
-            ch === "p"
-              ? C.lime
-              : ch === "c"
-                ? C.cream
-                : BLOCK[(n >= 1 && n <= 6 ? n : 2) - 1];
+          // p = the piece just placed (light emerald), c = a pane about to clear (pale gold)
+          const fill = ch === "p" ? "#5ccf86" : ch === "c" ? "#f1dc9a" : BLOCK[(n >= 1 && n <= 6 ? n : 2) - 1];
           return (
             <g key={k}>
               <Block x={x} y={y} s={S} fill={fill} />
               {ch === "p" && (
-                <rect
-                  x={x + 4}
-                  y={y + 4}
-                  width={S - 8}
-                  height={S - 8}
-                  rx={4}
-                  fill="none"
-                  stroke={C.ink}
-                  strokeWidth={2.5}
-                  strokeDasharray="4 3"
-                />
+                <rect x={x + 5} y={y + 5} width={S - 10} height={S - 10} rx={2} fill="none" stroke="#f6efe0" strokeWidth={2} strokeDasharray="4 3" />
               )}
             </g>
           );
         }),
       )}
       {[3, 6].map((i) => (
-        <g key={i} stroke={C.water} strokeWidth={3}>
+        <g key={i} stroke={GILT} strokeWidth={3}>
           <line x1={m + i * S} y1={m} x2={m + i * S} y2={m + board} />
           <line x1={m} y1={m + i * S} x2={m + board} y2={m + i * S} />
         </g>
@@ -1697,15 +1618,7 @@ function Blocks({ d, alt }: { d: BlocksDiagram; alt: string }) {
               row
                 .split("")
                 .map((ch, c) =>
-                  ch === "#" ? (
-                    <Block
-                      key={`${r},${c}`}
-                      x={x0 + c * TS}
-                      y={y0 + r * TS}
-                      s={TS}
-                      fill={BLOCK[(k * 2 + 2) % 6]}
-                    />
-                  ) : null,
+                  ch === "#" ? <Block key={`${r},${c}`} x={x0 + c * TS} y={y0 + r * TS} s={TS} fill={BLOCK[(k * 2 + 1) % 6]} /> : null,
                 ),
             )}
           </g>
@@ -1926,7 +1839,8 @@ function Jigsaw({
 
 /* ---------------- Word Guess ---------------- */
 
-const WG = { correct: "#ff8a3d", present: "#1fd1c1", absent: "#2b4757" };
+/** Word Quad's "Type Case" (21 Nov 2026): sage / mustard / slate wood type in a walnut drawer, as the game draws them. */
+const WG = { correct: "#5f8f5a", present: "#d9a441", absent: "#6b6560" };
 /** Word Guess's Letterpress Café (same colours as the game's `.cafe` tiles). */
 const WG_CAFE = { correct: "#6f8c62", present: "#d29a3c", absent: "#c9bdab" };
 
@@ -1941,7 +1855,8 @@ function WordGuess({ d, alt }: { d: WordGuessDiagram; alt: string }) {
   const h = pad * 2 + n * S + (n - 1) * g;
   return (
     <Svg alt={alt} viewBox={`0 0 ${w} ${h}`} maxWidth={320}>
-      <rect width={w} height={h} rx={16} fill={cafe ? "#f6efe3" : C.deep} />
+      <rect width={w} height={h} rx={16} fill={cafe ? "#f6efe3" : "#5a3a22"} />
+      {!cafe && <rect x={3} y={3} width={w - 6} height={h - 6} rx={13} fill="#3b2516" />}
       {Array.from({ length: n }, (_, r) => {
         const word = d.guesses[r];
         const marks = word ? wgScore(word, d.answer) : null;
@@ -1949,7 +1864,7 @@ function WordGuess({ d, alt }: { d: WordGuessDiagram; alt: string }) {
           const x = pad + c * (S + g);
           const y = pad + r * (S + g);
           const m = marks?.[c];
-          const ink = cafe ? (m === "absent" ? "#6f6457" : m ? "#fffaf2" : "#2d2a26") : m === "absent" ? "#b9cfd6" : C.ink;
+          const ink = cafe ? (m === "absent" ? "#6f6457" : m ? "#fffaf2" : "#2d2a26") : m ? "#fbf3e2" : "#3b2a1c";
           return (
             <g key={`${r},${c}`}>
               <rect
@@ -1958,29 +1873,27 @@ function WordGuess({ d, alt }: { d: WordGuessDiagram; alt: string }) {
                 width={S}
                 height={S}
                 rx={cafe ? 8 : 9}
-                fill={m ? col[m] : cafe ? "#fffaf2" : C.ink}
-                fillOpacity={m || cafe ? 1 : 0.45}
-                stroke={m ? "none" : cafe ? "rgba(45,42,38,0.2)" : C.line}
+                fill={m ? col[m] : cafe ? "#fffaf2" : "#efe4cf"}
+                fillOpacity={1}
+                stroke={m ? "none" : cafe ? "rgba(45,42,38,0.2)" : "rgba(59,37,22,0.35)"}
                 strokeWidth={cafe ? 1.5 : 2}
               />
-              {m && !cafe && (
-                <rect x={x + 8} y={y + 5} width={S - 16} height={4} rx={2} fill="#ffffff" opacity={0.3} />
-              )}
+              {m && !cafe && <rect x={x} y={y + S - 5} width={S} height={5} rx={2} fill="#000000" opacity={0.18} />}
               {word && (
                 <text
                   x={x + S / 2}
                   y={y + S / 2 + 10}
                   textAnchor="middle"
                   fontSize={28}
-                  fontWeight={cafe ? 700 : 800}
-                  fontFamily={cafe ? "Fraunces, Georgia, 'Times New Roman', serif" : undefined}
+                  fontWeight={cafe ? 700 : 400}
+                  fontFamily={cafe ? "Fraunces, Georgia, 'Times New Roman', serif" : "'Archivo Black', Impact, sans-serif"}
                   fill={ink}
                 >
                   {word[c]}
                 </text>
               )}
               {m === "present" && (
-                <circle cx={x + S - 9} cy={y + S - 9} r={3.6} fill={cafe ? "#6b4410" : C.ink} opacity={cafe ? 0.45 : 0.55} />
+                <circle cx={x + S - 9} cy={y + S - 9} r={3.6} fill={cafe ? "#6b4410" : "#3b2516"} opacity={cafe ? 0.45 : 0.6} />
               )}
             </g>
           );
@@ -2005,10 +1918,10 @@ function Ludo({ d, alt }: { d: LudoDiagram; alt: string }) {
   const tokens = d.tokens ?? [];
   // tokens sharing a square sit side by side
   const placed = tokens.map((t, i) => {
-    const pondIndex = tokens
+    const yardIndex = tokens
       .slice(0, i)
       .filter((o) => o.seat === t.seat && o.p < 0).length;
-    const [x, y] = xy(t.seat, t.p, t.p < 0 ? pondIndex : 0);
+    const [x, y] = xy(t.seat, t.p, t.p < 0 ? yardIndex : 0);
     const same = tokens.filter(
       (o, j) =>
         j < i &&
@@ -2037,15 +1950,11 @@ function Ludo({ d, alt }: { d: LudoDiagram; alt: string }) {
       </svg>
       {d.showSafe &&
         safe.map(([x, y]) => (
-          <circle
-            key={`s${x},${y}`}
-            cx={x}
-            cy={y}
-            r={0.47}
-            fill="none"
-            stroke={C.lime}
-            strokeWidth={0.1}
-          />
+          // an ink edge under the lime ring keeps it readable on the cream board
+          <g key={`s${x},${y}`}>
+            <circle cx={x} cy={y} r={0.47} fill="none" stroke={C.ink} strokeWidth={0.18} />
+            <circle cx={x} cy={y} r={0.47} fill="none" stroke={C.lime} strokeWidth={0.1} />
+          </g>
         ))}
       {d.danger?.p.map((p) => {
         const [x, y] = xy(d.danger!.seat, p);
@@ -2065,15 +1974,10 @@ function Ludo({ d, alt }: { d: LudoDiagram; alt: string }) {
       })}
       {route.map(([x, y], k) =>
         k === route.length - 1 ? (
-          <circle
-            key={`r${k}`}
-            cx={x}
-            cy={y}
-            r={0.42}
-            fill="none"
-            stroke={C.lime}
-            strokeWidth={0.12}
-          />
+          <g key={`r${k}`}>
+            <circle cx={x} cy={y} r={0.42} fill="none" stroke={C.ink} strokeWidth={0.2} />
+            <circle cx={x} cy={y} r={0.42} fill="none" stroke={C.lime} strokeWidth={0.12} />
+          </g>
         ) : (
           <circle
             key={`r${k}`}
@@ -2475,7 +2379,8 @@ function Nonogram({ d, alt }: { d: NonogramDiagram; alt: string }) {
   );
   return (
     <Svg alt={alt} viewBox={`0 0 ${w} ${h}`} maxWidth={Math.min(460, w * 1.25)}>
-      <rect width={w} height={h} rx={10} fill={C.deep} />
+      {/* the game's "Cross-Stitch" room: plum around the grid (the legend colours stay as the guides describe them) */}
+      <rect width={w} height={h} rx={10} fill="#4a2c4f" />
       {d.colClues?.map((cl, c) => {
         const nums = cl.split(" ");
         return nums.map((num, k) => (
@@ -2527,7 +2432,7 @@ function Nonogram({ d, alt }: { d: NonogramDiagram; alt: string }) {
                       ? C.lime
                       : ch === "a"
                         ? C.ripple
-                        : "#123a4b"
+                        : "#5e3c63"
                 }
                 fillOpacity={ch === "a" ? 0.55 : 1}
               />
@@ -3243,6 +3148,18 @@ function Mahjong({ d, alt }: { d: MahjongDiagram; alt: string }) {
 
 /* ---------------- Sea Battle ---------------- */
 
+/** Sea Battle's "Night Watch" chart (21 Nov 2026): parchment with a gold rim on the night frame, as in the game. */
+export const SEA = {
+  night: "#22313f",
+  paper: "#ece0c2",
+  gold: "#c9a45a",
+  label: "#e6d6b2",
+  line: "rgba(74,96,100,0.38)",
+  mark: "#3c505a",
+  white: "#fffdf6",
+  teal: "#2f8f8a",
+};
+
 function SeaGrid({ d, alt }: { d: SeaGridDiagram; alt: string }) {
   const R = d.rows.length;
   const K = d.rows[0].length;
@@ -3286,8 +3203,8 @@ function SeaGrid({ d, alt }: { d: SeaGridDiagram; alt: string }) {
       viewBox={`0 0 ${w} ${h}`}
       maxWidth={Math.min(440, Math.round(w * 1.2))}
     >
-      <rect width={w} height={h} rx={16} fill={C.water} />
-      <rect x={gx} y={gy} width={K * S} height={R * S} rx={8} fill="#145a70" />
+      <rect width={w} height={h} rx={16} fill={SEA.night} />
+      <rect x={gx} y={gy} width={K * S} height={R * S} rx={6} fill={SEA.paper} stroke={SEA.gold} strokeWidth={3} />
       {Array.from({ length: K }, (_, c) => (
         <text
           key={`c${c}`}
@@ -3296,7 +3213,7 @@ function SeaGrid({ d, alt }: { d: SeaGridDiagram; alt: string }) {
           textAnchor="middle"
           fontSize={10}
           fontWeight={700}
-          fill={C.muted}
+          fill={SEA.label}
         >
           {c + 1}
         </text>
@@ -3309,7 +3226,7 @@ function SeaGrid({ d, alt }: { d: SeaGridDiagram; alt: string }) {
           textAnchor="middle"
           fontSize={10}
           fontWeight={700}
-          fill={C.muted}
+          fill={SEA.label}
         >
           {String.fromCharCode(65 + r)}
         </text>
@@ -3337,15 +3254,15 @@ function SeaGrid({ d, alt }: { d: SeaGridDiagram; alt: string }) {
                   y={y}
                   width={S}
                   height={S}
-                  fill={C.ripple}
-                  opacity={0.3}
+                  fill={SEA.teal}
+                  opacity={0.35}
                 />
               )}
               {ch === "-" && (
                 <g
-                  stroke={C.muted}
+                  stroke={SEA.mark}
                   strokeWidth={1.5}
-                  opacity={0.55}
+                  opacity={0.6}
                   strokeLinecap="round"
                 >
                   <line
@@ -3373,7 +3290,7 @@ function SeaGrid({ d, alt }: { d: SeaGridDiagram; alt: string }) {
           y1={gy}
           x2={gx + (c + 1) * S}
           y2={gy + R * S}
-          stroke="rgba(255,255,255,0.1)"
+          stroke={SEA.line}
         />
       ))}
       {Array.from({ length: R - 1 }, (_, r) => (
@@ -3383,7 +3300,7 @@ function SeaGrid({ d, alt }: { d: SeaGridDiagram; alt: string }) {
           y1={gy + (r + 1) * S}
           x2={gx + K * S}
           y2={gy + (r + 1) * S}
-          stroke="rgba(255,255,255,0.1)"
+          stroke={SEA.line}
         />
       ))}
       {d.boats?.map((b, i) => {
@@ -3418,8 +3335,9 @@ function SeaGrid({ d, alt }: { d: SeaGridDiagram; alt: string }) {
                 cy={cy}
                 r={S * 0.2}
                 fill="none"
-                stroke="rgba(238,246,238,0.8)"
+                stroke={SEA.white}
                 strokeWidth={2}
+                style={{ filter: "drop-shadow(0 0 1px #3c505a)" }}
               />
             );
           if (ch === "x")
@@ -3432,6 +3350,7 @@ function SeaGrid({ d, alt }: { d: SeaGridDiagram; alt: string }) {
           if (ch === "*")
             return (
               <g key={k}>
+                <circle cx={cx} cy={cy} r={S * 0.36} fill="none" stroke={SEA.night} strokeWidth={5} />
                 <circle
                   cx={cx}
                   cy={cy}
@@ -3452,7 +3371,7 @@ function SeaGrid({ d, alt }: { d: SeaGridDiagram; alt: string }) {
                 textAnchor="middle"
                 fontSize={11}
                 fontWeight={700}
-                fill={C.text}
+                fill={SEA.night}
               >
                 {heat[r][c]}
               </text>
@@ -3743,6 +3662,28 @@ export function Diagram({
       return <Connect4 d={spec} alt={alt} />;
     case "gomoku":
       return <Gomoku d={spec} alt={alt} />;
+    case "hanafuda":
+      return <Hanafuda d={spec} alt={alt} />;
+    case "daifugo":
+      return <DaifugoCards d={spec} alt={alt} />;
+    case "shogi":
+      return <ShogiBoard d={spec} alt={alt} />;
+    case "go":
+      return <GoBoard d={spec} alt={alt} />;
+    case "dash":
+      return <Dash d={spec} alt={alt} />;
+    case "huddle":
+      return <Huddle d={spec} alt={alt} />;
+    case "goo":
+      return <Goo d={spec} alt={alt} />;
+    case "kite":
+      return <Kites d={spec} alt={alt} />;
+    case "firefly":
+      return <Fireflies d={spec} alt={alt} />;
+    case "spotdiff":
+      return <SpotDiff d={spec} alt={alt} />;
+    case "hidden":
+      return <Hidden d={spec} alt={alt} />;
     case "starbattle":
       return <StarBattle d={spec} alt={alt} />;
     case "tangram":
@@ -3753,6 +3694,8 @@ export function Diagram({
       return <FruitMerge d={spec} alt={alt} />;
     case "pool":
       return <Pool d={spec} alt={alt} />;
+    case "penalty":
+      return <Penalty d={spec} alt={alt} />;
     case "checkers":
       return <Checkers d={spec} alt={alt} t={t.checkers} />;
     case "bubble":

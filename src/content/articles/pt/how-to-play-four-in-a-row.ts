@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Você nem precisa de um tabuleiro para aprender: o [4 em Linha do GameLake](/pt/jogos/4-em-linha/) usa a mesma grade 7×6, com peças verdes para você e laranja para o Hops ou um amigo.",
+          text: "Você nem precisa de um tabuleiro para aprender: o [4 em Linha do GameLake](/pt/jogos/4-em-linha/) usa a mesma grade 7×6, com peças vermelhas para você e amarelas para o Hops ou um amigo.",
         },
       ],
     },
@@ -55,9 +55,9 @@ const article: TranslatedArticle = {
             arrows: [3],
             highlight: ["3,3"],
           },
-          alt: "Uma grade de 4 em linha com cinco peças embaixo. Uma seta aponta para dentro da coluna do meio, e um círculo marca o espaço vazio logo acima da peça laranja dessa coluna.",
+          alt: "Uma grade de 4 em linha com cinco peças embaixo. Uma seta aponta para dentro da coluna do meio, e um círculo marca o espaço vazio logo acima da peça amarela dessa coluna.",
           caption:
-            "O verde solta uma peça na coluna do meio. Ela passa pelos espaços vazios e para em cima da peça laranja (marcado).",
+            "O vermelho solta uma peça na coluna do meio. Ela passa pelos espaços vazios e para em cima da peça amarela (marcado).",
         },
         {
           type: "p",
@@ -88,7 +88,7 @@ const article: TranslatedArticle = {
                 ],
                 highlight: ["5,1", "5,2", "5,3", "5,4"],
               },
-              alt: "Quatro peças verdes lado a lado na linha de baixo, marcadas, com três peças laranja em cima delas.",
+              alt: "Quatro peças vermelhas lado a lado na linha de baixo, marcadas, com três peças amarelas em cima delas.",
               caption: "Na horizontal.",
             },
             {
@@ -104,7 +104,7 @@ const article: TranslatedArticle = {
                 ],
                 highlight: ["2,2", "3,2", "4,2", "5,2"],
               },
-              alt: "Quatro peças verdes empilhadas numa coluna, marcadas, ao lado de três peças laranja na coluna vizinha.",
+              alt: "Quatro peças vermelhas empilhadas numa coluna, marcadas, ao lado de três peças amarelas na coluna vizinha.",
               caption: "Na vertical.",
             },
             {
@@ -120,7 +120,7 @@ const article: TranslatedArticle = {
                 ],
                 highlight: ["5,1", "4,2", "3,3", "2,4"],
               },
-              alt: "Quatro peças verdes subindo na diagonal do canto de baixo à esquerda para cima à direita, marcadas, apoiadas em outras peças.",
+              alt: "Quatro peças vermelhas subindo na diagonal do canto de baixo à esquerda para cima à direita, marcadas, apoiadas em outras peças.",
               caption: "Na diagonal, subindo para a direita.",
             },
             {
@@ -136,7 +136,7 @@ const article: TranslatedArticle = {
                 ],
                 highlight: ["2,2", "3,3", "4,4", "5,5"],
               },
-              alt: "Quatro peças verdes descendo na diagonal de cima à esquerda até embaixo à direita, marcadas, apoiadas em outras peças.",
+              alt: "Quatro peças vermelhas descendo na diagonal de cima à esquerda até embaixo à direita, marcadas, apoiadas em outras peças.",
               caption: "Na diagonal, descendo para a direita.",
             },
           ],
@@ -206,7 +206,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Toque (ou clique) numa coluna para soltar a sua peça verde. Jogue contra o **Hops** no Fácil, Médio ou Difícil: no Fácil ele pensa umas duas jogadas à frente, no Médio quatro e no Difícil seis, o que faz do Difícil um teste de verdade. Escolha **2 jogadores** para jogar com um amigo no mesmo celular ou computador, passando o aparelho a cada vez. É grátis, roda no navegador e não precisa baixar nada.",
+          text: "Toque (ou clique) numa coluna para soltar a sua peça vermelha. Jogue contra o **Hops** no Fácil, Médio ou Difícil: no Fácil ele pensa umas duas jogadas à frente, no Médio quatro e no Difícil seis, o que faz do Difícil um teste de verdade. Escolha **2 jogadores** para jogar com um amigo no mesmo celular ou computador, passando o aparelho a cada vez. É grátis, roda no navegador e não precisa baixar nada.",
         },
       ],
     },

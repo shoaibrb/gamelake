@@ -1,8 +1,51 @@
+/* The Gallery (Shoaib picked look B on the "Cozy game revamps" canvas, 20 Nov 2026): a teal gallery wall, the puzzle in a gilded
+   frame under a brass picture light (the frame and the velvet bench are drawn on the canvas, table.ts), a brass plaque under it.
+   Its own frame (Cozy kit): these are the --cz-* colours for the bar, start card, buttons and end card. */
+.look {
+  --cz-ink: #f3ecdf;
+  --cz-sub: #b9c8bf;
+  --cz-card: rgba(8, 24, 21, 0.55);
+  --cz-line: rgba(243, 236, 223, 0.16);
+  --cz-tool: rgba(8, 20, 18, 0.35);
+  --cz-btn: linear-gradient(180deg, #ecd08a 0%, #c99a45 100%);
+  --cz-btn-ink: #1d1206;
+  --cz-btn-shadow: 0 8px 18px rgba(201, 154, 69, 0.35);
+  --cz-on: #d8b46a;
+  --cz-on-ink: #1d1206;
+  --cz-accent: #ecd08a;
+  --cz-card-a: #8e2f3b;
+  --cz-card-b: #c99a45;
+  --cz-title: "Cormorant Garamond", Georgia, serif;
+  --cz-num: "Cormorant Garamond", Georgia, serif;
+  --cz-full-bg: #19312d;
+  --cz-end: linear-gradient(180deg, #213f3a, #142a26);
+  --cz-end-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+/* the gallery waits (hidden) behind the start card; a flex box would show it anyway */
+.look [hidden] {
+  display: none !important;
+}
+/* Ghost and Edges light up gold when on */
+.look [data-act][data-on] {
+  box-shadow: inset 0 0 0 2px #d8b46a;
+  background: rgba(216, 180, 106, 0.16);
+}
+
+/* the gallery: picture light, the canvas (frame, board and bench) and the plaque, in a column */
 .wrap {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  padding: 8px 0 4px;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 0;
+  padding: 2px 0 0;
+}
+.light {
+  flex: none;
+  width: clamp(110px, 22%, 240px);
+  height: 12px;
+  margin-bottom: 8px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #e8cf8f, #a8803c);
+  box-shadow: 0 10px 34px rgba(255, 226, 170, 0.5);
 }
 /* One canvas for board, loose pieces and tray. Fingers on it never scroll or zoom the page. */
 .table {
@@ -17,27 +60,70 @@
   border-radius: 12px;
 }
 .table:focus-visible {
-  box-shadow: 0 0 0 3px var(--splash);
+  box-shadow: 0 0 0 3px #ecd08a;
 }
 .loading {
   height: 420px;
 }
-.controls > button {
-  min-width: 0;
-  padding: 0 6px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+.plaque {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: min(90%, 360px);
+  margin-top: 10px;
+  padding: 7px 18px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #e6c983, #b8893d);
+  color: #2a1c08;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
 }
-.teach.teach {
-  flex-grow: 1.35;
+.plaque b {
+  font: 700 18px/1.1 "Cormorant Garamond", Georgia, serif;
 }
-.on {
-  box-shadow: inset 0 0 0 2px var(--splash);
-  color: var(--splash-text) !important;
+.plaque a {
+  color: inherit;
+}
+.plaque small {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.8;
 }
 
-/* Picture picker */
+/* the start card's picture: the current picture in a small gilded frame under its light */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.heroLight {
+  width: 90px;
+  height: 8px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #e8cf8f, #a8803c);
+  box-shadow: 0 8px 24px rgba(255, 226, 170, 0.5);
+}
+.heroFrame {
+  width: min(78%, 280px);
+  aspect-ratio: 4 / 3;
+  padding: 9px;
+  box-sizing: border-box;
+  background: linear-gradient(135deg, #f3dc9a 0%, #c99a45 22%, #f6e2a7 42%, #a8782f 64%, #e9cd83 84%, #9c6e2b 100%);
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.5), inset 0 0 0 2px rgba(80, 50, 10, 0.5);
+}
+.heroFrame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  box-shadow: inset 0 0 0 2px rgba(60, 35, 5, 0.6);
+}
+
+/* Picture picker: the gallery's collection */
 .picker {
   position: absolute;
   inset: 0;
@@ -45,7 +131,7 @@
   display: grid;
   place-items: center;
   padding: 10px;
-  background: rgba(6, 21, 30, 0.55);
+  background: rgba(8, 20, 18, 0.6);
   backdrop-filter: blur(3px);
 }
 .pickerCard {
@@ -54,9 +140,9 @@
   overflow: auto;
   padding: 14px;
   border-radius: 20px;
-  background: var(--surface-raised);
-  color: var(--ink);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  background: linear-gradient(180deg, #213f3a, #142a26);
+  color: #f3ecdf;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(243, 236, 223, 0.12);
 }
 .pickerHead {
   display: flex;
@@ -66,30 +152,30 @@
 }
 .pickerHead h2 {
   margin: 0;
-  font: 800 22px var(--font-display);
+  font: 700 26px "Cormorant Garamond", Georgia, serif;
 }
 .close {
   width: 44px;
   height: 44px;
   border: 0;
   border-radius: 50%;
-  background: var(--surface-sunken);
-  color: var(--ink);
+  background: rgba(243, 236, 223, 0.1);
+  color: #f3ecdf;
   font: 700 18px var(--font-sans);
   cursor: pointer;
 }
 .thumbs {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
-  gap: 8px;
+  gap: 10px;
 }
 .thumb {
   aspect-ratio: 1;
-  padding: 0;
+  padding: 4px;
   border: 0;
-  border-radius: 12px;
+  border-radius: 4px;
   overflow: hidden;
-  background: var(--surface-sunken);
+  background: linear-gradient(135deg, #f3dc9a, #c99a45 40%, #a8782f 70%, #e9cd83);
   cursor: pointer;
 }
 .thumb img {
@@ -99,102 +185,27 @@
   object-fit: cover;
 }
 .thumb[aria-pressed="true"] {
-  box-shadow: 0 0 0 3px var(--splash);
+  box-shadow: 0 0 0 3px #f3ecdf;
+}
+.thumb:focus-visible,
+.close:focus-visible {
+  outline: 3px solid #ecd08a;
+  outline-offset: 2px;
+}
+/* sponsor pictures in the picker: a velvet mount so they stand out */
+.thumbSponsor {
+  background: linear-gradient(180deg, #8e2f3b, #561722);
 }
 
 @media (max-width: 640px) {
-  /* every pixel counts on a phone: run into the frame's own padding */
-  .wrap {
-    padding: 4px 0 2px;
-    margin-inline: -6px;
-    width: calc(100% + 12px);
-  }
-  .controls {
-    gap: 6px;
-  }
-  .controls > button {
-    font-size: 14px;
-  }
-  .ico,
-  .lbl {
-    display: none;
-  }
-  .controls > .pic {
-    flex: 0 0 52px;
-  }
   .thumbs {
     grid-template-columns: repeat(3, 1fr);
   }
-}
-
-/* sponsor pictures in the picker: a lime ring so they stand out */
-.thumbSponsor {
-  box-shadow: inset 0 0 0 3px var(--splash);
-}
-.thumbSponsor img {
-  padding: 3px;
-  border-radius: 12px;
-}
-/* who the sponsor picture is from, under the board */
-.sponsorCredit {
-  margin: 6px 0 0;
-  text-align: center;
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--ink-muted);
-}
-.sponsorCredit a {
-  color: var(--splash-text);
-}
-
-/* Full screen: the table fills the lake and Ghost / Edges / Picture shrink to a slim rail of icons beside it
-   (under it on an upright phone), so no room goes to big buttons or captions */
-.wrapFull {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 0;
-  margin-inline: 0;
-  width: 100%;
-}
-.wrapFull .table {
-  margin: 0;
-}
-.rail {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  flex: none;
-}
-.railBtn {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 0;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.07);
-  color: var(--ink);
-  font: 700 19px/1 var(--font-sans);
-  cursor: pointer;
-}
-.railBtn:hover {
-  background: rgba(255, 255, 255, 0.12);
-}
-.railBtn:focus-visible {
-  outline: 3px solid var(--splash);
-  outline-offset: 2px;
-}
-.railOn {
-  box-shadow: inset 0 0 0 2px var(--splash);
-  color: var(--splash-text);
-}
-.wrapRow {
-  flex-direction: column;
-  gap: 6px;
-}
-.wrapRow .rail {
-  flex-direction: row;
+  .plaque {
+    margin-top: 6px;
+    padding: 5px 14px;
+  }
+  .plaque b {
+    font-size: 16px;
+  }
 }

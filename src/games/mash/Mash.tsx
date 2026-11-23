@@ -214,34 +214,37 @@ export function Mash({ locale }: { locale: Locale }) {
     </div>
   );
 
+  // the setup card; Menu lays it over a game in progress (VelvetFrame's peek)
+  const setupCard = (
+    <div className={m.setup}>
+      <div className={m.top}>
+        <div className={m.letters} aria-hidden="true">
+          {"MASH".split("").map((ch, k) => (
+            <span key={k} style={{ transform: `rotate(${[-4, 3, -2, 5][k]}deg)` }} className={k === 0 ? m.red : ""}>
+              {ch}
+            </span>
+          ))}
+        </div>
+        <div className={m.intro}>
+          <h2 className={m.title}>{x.setupTitle}</h2>
+          <p className={m.note}>{x.setupBody}</p>
+        </div>
+      </div>
+      <label className={m.nameLine}>
+        <span>{x.whose}</span>
+        <input value={name} maxLength={16} placeholder={x.namePh} onChange={(e) => setName(e.target.value)} />
+      </label>
+      {sheet(true)}
+      <p className={m.tip}>{x.partnerTip}</p>
+      <button type="button" className={m.go} onClick={spin} data-v-leave>
+        {x.ready}
+      </button>
+    </div>
+  );
+
   let body: React.ReactNode;
   if (screen === "setup") {
-    body = (
-      <div className={m.setup}>
-        <div className={m.top}>
-          <div className={m.letters} aria-hidden="true">
-            {"MASH".split("").map((ch, k) => (
-              <span key={k} style={{ transform: `rotate(${[-4, 3, -2, 5][k]}deg)` }} className={k === 0 ? m.red : ""}>
-                {ch}
-              </span>
-            ))}
-          </div>
-          <div className={m.intro}>
-            <h2 className={m.title}>{x.setupTitle}</h2>
-            <p className={m.note}>{x.setupBody}</p>
-          </div>
-        </div>
-        <label className={m.nameLine}>
-          <span>{x.whose}</span>
-          <input value={name} maxLength={16} placeholder={x.namePh} onChange={(e) => setName(e.target.value)} />
-        </label>
-        {sheet(true)}
-        <p className={m.tip}>{x.partnerTip}</p>
-        <button type="button" className={m.go} onClick={spin}>
-          {x.ready}
-        </button>
-      </div>
-    );
+    body = setupCard;
   } else if (screen === "spiral") {
     body = (
       <div className={m.spiralWrap}>
@@ -333,7 +336,7 @@ export function Mash({ locale }: { locale: Locale }) {
       modes={[{ id: "play", label: x.play }]}
       mode="play"
       onMode={() => undefined}
-      stats={<span className={m.stat}>MASH</span>}
+      stats={null}
       mood={mood}
       quip={quip}
       profile={profile}
@@ -346,6 +349,15 @@ export function Mash({ locale }: { locale: Locale }) {
       noCoach
       look={vel.look}
       lookStyle={vel.style}
+      velvet={{
+        peek: screen !== "setup" ? setupCard : null,
+        onMenu: () => {
+          setScreen("setup");
+          setOut(new Set());
+          setLeft(null);
+          setName("");
+        },
+      }}
     >
       <div className={m.root} data-screen={screen}>
         <div className={m.paper}>{body}</div>

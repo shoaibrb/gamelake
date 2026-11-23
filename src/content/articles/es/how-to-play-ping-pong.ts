@@ -145,7 +145,7 @@ const article: TranslatedArticle = {
           items: [
             "**Pala**: el centro de la pala es una devolución segura; el borde manda la bola abierta y puede sacarla de la mesa.",
             "**Efecto**: empuja la pala hacia delante contra la bola al golpear para liftado, más rápido, bajo y profundo; tira hacia atrás para cortado, más lento, con más parábola y corto. Si mueves la pala de lado al golpear, la bola se curva.",
-            "**Remate**: golpea fuerte una bola alta y la rematas. Además, tus devoluciones en un peloteo llenan un medidor de potencia: cuando está lleno, toca REMATE (o pulsa S) y tu siguiente golpe es un remate rápido y profundo.",
+            "**Remate**: desliza en diagonal (adelante y a un lado) al golpear y rematas. Además, tus devoluciones en un peloteo llenan un medidor de potencia: cuando está lleno, toca REMATE (o pulsa S) y tu siguiente golpe es un remate rápido y profundo.",
             "**Modos**: la Gira, una escalera de rivales con su propio estilo y un jefe cada 5 partidos; Fácil, Medio o Difícil contra Hops.",
           ],
         },

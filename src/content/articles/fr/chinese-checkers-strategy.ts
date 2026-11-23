@@ -28,7 +28,7 @@ const article: TranslatedArticle = {
             marbles: ["-2,5:0", "-2,4:0", "-2,2:0", "-2,0:0", "-2,-2:0", "-4,5:0", "-3,5:0", "-1,5:0", "-4,6:0", "-3,6:0"],
             path: ["-2,5", "-2,3", "-2,1", "-2,-1", "-2,-3"],
           },
-          alt: "Le plateau en étoile. Des billes roses sont alignées au milieu, avec un trou entre chacune. Une bille rose du bas saute par-dessus chacune à la suite, quatre sauts : une ligne pointillée se termine par un anneau vert citron près du haut.",
+          alt: "Le plateau en étoile. Des billes rouges sont alignées au milieu, avec un trou entre chacune. Une bille rouge du bas saute par-dessus chacune à la suite, quatre sauts : une ligne pointillée se termine par un anneau vert citron près du haut.",
           caption: "Quatre barreaux, quatre sauts : une bille traverse presque tout le plateau en un seul tour.",
         },
       ],

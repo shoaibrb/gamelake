@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as RPointerEvent } from "react";
+import { gameName } from "@/lib/gameNames";
 import type { Locale } from "@/lib/i18n";
 import { useTableSize } from "../cards/useTableSize";
 import { dailyNumber, todayKey } from "../minesweeper/engine";
@@ -62,7 +63,8 @@ function store<T>(k: string, v?: T | null): T | null {
 }
 const levelKey = (r: Region, m: Level) => `gl-mapquiz-level-${r}-${m}`;
 const dailyKey = () => `gl-mapquiz-daily-${todayKey()}`;
-const COLORS: Record<Result, string> = { 1: "#c8f53b", 2: "#1fd1c1", 3: "#ff9a3c", 0: "#ff5a6e" };
+// the explorer's chart inks: first try sage, second ochre, third copper, missed rust
+const COLORS: Record<Result, string> = { 1: "#9fc27f", 2: "#e2bf5f", 3: "#e0915a", 0: "#d4705f" };
 const fmt = (secs: number) => `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}`;
 
 type View = { x: number; y: number; w: number; h: number };
@@ -525,7 +527,7 @@ export function MapQuiz({ locale, region: fixedRegion }: { locale: Locale; regio
   const below = level === "hard" && mode !== "daily" ? 76 : 18;
   const maxH = fs.on
     ? Math.max(240, (size.avail || 700) - fs.top - (fixedRegion || mode === "daily" ? 54 : 104) - below)
-    : Math.max(260, (size.avail || 700) - (phone ? 300 : 330));
+    : Math.max(260, (size.avail || 700) - (phone ? 300 : 300));
   const mapW = Math.min(W, maxH / aspect, 1100);
   const mapH = mapW * aspect;
   const k = view.w / mapW; // map units per screen pixel
@@ -542,14 +544,6 @@ export function MapQuiz({ locale, region: fixedRegion }: { locale: Locale; regio
 
   // phones while typing: the map and box fill what the keyboard leaves (shared helper, same as Flag Quiz)
   const cardRef = useRef<HTMLDivElement>(null);
-  // keep the chosen region's chip in view (scrolls only the chip row, never the page)
-  const chipsRef = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const row = chipsRef.current;
-    const chip = row?.querySelector<HTMLElement>('[aria-pressed="true"]');
-    if (!row || !chip) return;
-    row.scrollTo({ left: chip.offsetLeft - (row.clientWidth - chip.offsetWidth) / 2, behavior: "smooth" });
-  }, [region, size.w]);
   const vv = useTypingView(focus, phone, inputRef, cardRef, "gl-mq-typing");
   const typingView = !!vv;
   useEffect(() => {
@@ -570,6 +564,7 @@ export function MapQuiz({ locale, region: fixedRegion }: { locale: Locale; regio
   return (
     <GameShell
       locale={locale}
+      room={{ id: "mapquiz", title: gameName("mapquiz", locale), board: true }}
       scene="mapquiz"
       modes={modes}
       mode={mode}
@@ -606,22 +601,29 @@ export function MapQuiz({ locale, region: fixedRegion }: { locale: Locale; regio
     >
       <div ref={wrap} className={s.wrap}>
         {!daily && !fixedRegion && (
-          <div ref={chipsRef} className={s.regions} role="group" aria-label={t.pickRegion}>
-            {chipOrder(locale).map((r) => (
-              <button
-                key={r}
-                type="button"
-                className={s.region}
-                aria-pressed={r === region}
-                onClick={() => {
-                  store("gl-mapquiz-region", r);
-                  begin(mode, r);
-                }}
-              >
-                {t.regions[r]}
-              </button>
-            ))}
-          </div>
+          // one dropdown instead of a row of chips (Shoaib, 23 Nov 2026: the chip row ran off both edges): the
+          // native select, so phones open their own picker
+          <label className={s.regions}>
+            <span className={s.regionsLabel}>{t.pickRegion}</span>
+            <select
+              className={s.regionSelect}
+              value={region}
+              onChange={(e) => {
+                const r = e.target.value as Region;
+                store("gl-mapquiz-region", r);
+                begin(mode, r);
+              }}
+            >
+              {chipOrder(locale).map((r) => (
+                <option key={r} value={r}>
+                  {t.regions[r]}
+                </option>
+              ))}
+            </select>
+            <svg className={s.regionChev} viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 9l6 6 6-6" />
+            </svg>
+          </label>
         )}
         <div
           ref={cardRef}

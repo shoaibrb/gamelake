@@ -23,6 +23,7 @@ const pt: GuideSet = {
         ["É o mesmo que o jogo das rainhas?", "Segue as mesmas regras dos populares desafios das rainhas: uma por linha, coluna e região, sem encostar. Aqui ele tem o nome original, Star Battle."],
         ["Preciso chutar?", "Não. Cada desafio tem uma única solução, verificada por um solucionador que só usa lógica."],
         ["Tem desafio do dia?", "Sim. Todo dia à meia-noite sai um novo 8×8, igual para todos."],
+        ["Para que servem os pontos?", "Um ponto marca uma casa onde não pode haver estrela. Marcar as casas descartadas é o jeito mais rápido de ver onde vai a próxima."],
       ],
     },
     wordhive: {
@@ -45,6 +46,7 @@ const pt: GuideSet = {
         ["É parecido com o Soletra?", "Segue a mesma ideia dos jogos de palavras como o Soletra: sete letras, uma obrigatória no centro e níveis conforme a pontuação."],
         ["Quais palavras valem?", "Palavras comuns do dicionário. Acentos e cedilha não contam; nomes e siglas ficam de fora."],
         ["É grátis?", "Sim. Jogue grátis no navegador com uma colmeia nova todo dia."],
+        ["O que é um pangrama?", "Uma palavra que usa as sete letras da colmeia pelo menos uma vez. Toda colmeia tem pelo menos um, e ele vale 7 pontos extras."],
       ],
     },
     tangram: {
@@ -67,6 +69,301 @@ const pt: GuideSet = {
         ["Tem que usar as sete peças?", "Sim. Cada figura usa as sete peças, sem sobrepor."],
         ["Existe só uma solução?", "Às vezes há várias. Qualquer arranjo que preencha a figura exatamente vale."],
         ["Tangram é bom para crianças?", "Sim. Desenvolve noção de formas e espaço, e no Fácil aparecem linhas de ajuda."],
+        ["O que é tangram?", "Um quebra-cabeça chinês: um quadrado cortado em sete peças planas que você encaixa, sem sobrepor, para preencher uma figura. O GameLake tem mais de 500 figuras e um tangram Diário igual para todos."],
+        ["O que muda entre Fácil, Médio e Difícil?", "O Fácil desenha as divisões dentro da figura, o Médio esconde, e o Difícil ainda gira as peças na bandeja, então você precisa achar o ângulo de cada uma."],
+      ],
+    },
+    spotdiff: {
+      intro:
+        "Jogue o Jogo dos 7 Erros grátis online: duas imagens parecem iguais, mas algumas coisas mudaram. Toque em cada diferença em qualquer uma delas para passar de nível. Os níveis nunca se repetem e você joga no estilo que estiver usando: Tirinhas, Ateliê de aquarela ou Diorama de massinha.",
+      howTo: [
+        "Olhe de uma imagem para a outra. Algo pode faltar, mudar de cor ou de forma, estar maior ou menor, fora do lugar, virado para o outro lado, ou pode haver mais ou menos de alguma coisa.",
+        "Toque na diferença em qualquer imagem. Um círculo marca nas duas e os pontos embaixo contam quantas faltam.",
+        "Um toque errado soma 5 segundos, então olhe antes de tocar. Ache todas para terminar o nível.",
+        "Fácil tem 5 diferenças maiores, Normal 7 e Difícil 9 menores e mais sutis. O desafio diário é uma imagem Normal para todos, uma tentativa por dia.",
+      ],
+      tips: [
+        "Vá por faixas: compare o alto, depois o meio, depois a parte de baixo, um objeto de cada vez.",
+        "Confira as cores primeiro, depois conte as coisas (livros, flores, velas) e veja para que lado estão viradas.",
+        "No Difícil, procure mudanças pequenas: uma cor parecida, algo um pouco menor, um livro a menos.",
+        "Travou? Toque no Hops: ele circula a área onde há um erro. Essa partida não entra no ranking.",
+      ],
+      faq: [
+        ["Como se joga o jogo dos 7 erros?", "Compare duas imagens quase iguais e toque em cada lugar onde elas diferem. Ache todas para terminar; um toque errado soma 5 segundos."],
+        ["Quantas diferenças há?", "O Fácil tem 5, o Normal 7 e o Difícil 9. A imagem do dia tem 7."],
+        ["Os níveis se repetem?", "Não. Cada nível tem sua cena e suas diferenças: o nível 12 é igual para todos, mas nunca igual ao 13."],
+        ["Como desbloqueio os outros estilos?", "Tirinhas é grátis. O Ateliê de aquarela abre no nível 10 e o Diorama de massinha no 20; escolha no cartão inicial ou em Perfil › Prêmios."],
+        ["Dá para jogar com amigos?", "Sim. Online, de 2 a 4 jogadores dividem uma imagem: quem toca primeiro numa diferença leva, e um toque errado congela você por 2 segundos. Quem achar mais vence."],
+      ],
+    },
+    hidden: {"intro": "Jogue objetos escondidos grátis e online: uma imagem cheia de coisas e uma lista do que procurar. Dê zoom, olhe nas prateleiras e embaixo das mesas e toque em cada coisa quando a vir. As fases nunca se repetem e podem ser jogadas em três visuais para desbloquear.", "howTo": ["Escolha a dificuldade: Fácil esconde 6 coisas, Normal 8 e Difícil 10, menores e mais escondidas.", "Olhe a lista e procure na imagem. Faça pinça ou use a rodinha para dar zoom e arraste para olhar em volta; o minimapa mostra onde você está.", "Toque em cada coisa quando a vir. Ela é riscada da lista e marcada na imagem.", "Um toque errado soma 5 segundos ao seu tempo. Ache tudo para terminar a fase."], "tips": ["Percorra cada prateleira, balcão e chão da esquerda para a direita, em vez de olhar tudo de uma vez.", "Procure a forma, não a cor: as coisas podem ter qualquer cor.", "Uma coisa pode estar atrás de outra: se estiver meio coberta, quase sempre dá para ver o topo.", "Travou? Toque no Hops: ele marca a área onde está uma coisa, e a fase vira treino."], "faq": [["Este jogo de objetos escondidos é grátis?", "Sim. Todas as fases, a imagem do dia e o modo online são grátis e sem download."], ["As fases se repetem?", "Não. Cada fase é criada num de 30 cenários, com outra bagunça e outras coisas para achar."], ["Dá para jogar com amigos?", "Dá. Online, de 2 a 4 pessoas procuram na mesma imagem; quem toca primeiro fica com a coisa, e um erro congela você por 2 segundos."], ["Como desbloqueio os outros visuais?", "A Feira de adesivos é grátis; a Loja de curiosidades abre na fase 10 e os Desenhos a lápis na 20."]]},
+    applegame: {
+      intro:
+        "Jogue grátis o Jogo da Maçã: arraste um quadro sobre maçãs cujos números somem exatamente 10 e elas saem da caixa. Você tem 2 minutos para pegar o máximo de maçãs de uma caixa com 170.",
+      howTo: [
+        "Toque na caixa e arraste para desenhar um quadro. Conta cada maçã cujo centro fica dentro dele.",
+        "Se os números do quadro somarem exatamente 10, as maçãs saem e cada uma vale um ponto. Qualquer outra soma não faz nada.",
+        "Um quadro pode ter duas maçãs ou dez: 1 + 9, 2 + 3 + 5 e 1 + 1 + 2 + 2 + 4 valem. Espaços vazios não contam.",
+        "O Clássico dá 2 minutos. O Tranquilo não tem relógio e acaba quando nenhum quadro soma 10. O desafio diário é a mesma caixa para todos, com maçãs douradas que valem o dobro.",
+      ],
+      tips: [
+        "Quadros grandes com muitos números pequenos valem mais: faça-os enquanto os números pequenos ainda estão juntos.",
+        "Guarde os pares fáceis (9 + 1, 8 + 2) para depois; eles quase nunca atrapalham.",
+        "Tirar maçãs abre espaços, e um quadro pode atravessar um espaço para juntar maçãs que estavam longe.",
+        "Toque no Hops para usar Me ensina: ele marca um quadro que soma 10 e diz a conta.",
+      ],
+      faq: [
+        ["Como se joga o jogo da maçã?", "Arraste um quadro sobre maçãs para que os números somem exatamente 10. Essas maçãs somem e cada uma vale um ponto. Faça o máximo em 2 minutos."],
+        ["Qual é uma boa pontuação?", "60 maçãs dão uma estrela, 90 dão duas e 120 dão três. Esvaziar a caixa toda é muito raro."],
+        ["Um quadro pode passar por espaços vazios?", "Sim. Só as maçãs que ainda estão dentro são somadas, então o quadro pode atravessar espaços."],
+        ["Posso jogar contra um amigo?", "Sim. Desafie um amigo online: os dois recebem a mesma caixa e ganha quem pegar mais maçãs em 2 minutos."],
+      ],
+    },
+    reaction: {
+      intro:
+        "Teste seu tempo de reação grátis: espere a tela passar de vermelho para verde e toque o mais rápido que puder. Depois de cinco tentativas você vê seu tempo de reação médio em milissegundos. A maioria das pessoas fica entre 200 e 300 ms.",
+      howTo: [
+        "Toque para começar. A tela fica vermelha: fique parado e espere.",
+        "Depois de uma espera aleatória ela fica verde. Toque (ou aperte uma tecla) assim que ver.",
+        "Se tocar enquanto ainda está vermelha, a tentativa conta como cedo demais. Cinco tentativas formam um teste e a sua média é o resultado.",
+        "Escolha o teste no início: Visão (vermelho para verde), Som (toque ao ouvir um bipe) ou Mira (toque num alvo que aparece em qualquer lugar da tela).",
+      ],
+      tips: [
+        "Olhe para o centro da tela, não para o dedo, e deixe o dedo logo acima do vidro.",
+        "Não tente adivinhar o momento: a espera muda toda vez e um toque antes da hora custa a tentativa.",
+        "Um computador com mouse ou teclado costuma ser alguns milissegundos mais rápido que uma tela de toque.",
+        "Para quase todo mundo o som é mais rápido que a visão. Teste os dois e compare.",
+      ],
+      faq: [
+        ["Qual é um bom tempo de reação?", "No teste de Visão, menos de 200 ms é muito rápido, de 200 a 250 ms é rápido e a maioria fica entre 250 e 300 ms de média."],
+        ["Por que meu tempo muda a cada tentativa?", "Atenção, cansaço e o aparelho influenciam. Por isso o teste usa a média de cinco tentativas, e não a melhor."],
+        ["O celular muda o resultado?", "Um pouco. Telas e painéis de toque somam alguns milissegundos. Compare seus tempos no mesmo aparelho."],
+        ["Posso competir com um amigo?", "Sim. Desafie um amigo online: os dois recebem os mesmos cinco sinais ao mesmo tempo e os toques mais rápidos vencem."],
+      ],
+    },
+    wordchain: {
+      intro:
+        "Jogue corrente de palavras grátis: diga uma palavra que comece com a última letra da anterior, sem repetir e em até 15 segundos. Jogue contra o Hops no Fácil, Normal ou Difícil, passe o celular entre 2 e 4 jogadores ou tente o desafio diário: a mesma palavra inicial para todos e 60 segundos para fazer a maior corrente.",
+      howTo: [
+        "Escolha o nível do Hops, ou o número de jogadores no mesmo aparelho, e toque em Jogar.",
+        "Digite uma palavra que comece com a letra em vermelho no fim da última palavra e aperte Enter.",
+        "O Hops (ou o próximo jogador) responde com uma palavra que começa com a sua última letra, e assim por diante.",
+        "Se o tempo acabar, você desistir ou deixar o outro sem palavra, a corrente termina. Palavras longas ganham selos maiores.",
+      ],
+      tips: [
+        "Termine em letras com que poucas palavras começam, como x ou z. O Hops também só tem 15 segundos.",
+        "Tenha palavras seguras para letras comuns como a e o, para não travar.",
+        "Palavras longas valem mais, mas uma curta que termina numa letra difícil pode ganhar o jogo.",
+        "No Difícil, o Hops pode jogar uma palavra-armadilha que quase nada continua. Pense onde sua palavra deixa ele.",
+      ],
+      faq: [
+        ["Que palavras valem?", "Palavras do dicionário do jogo com pelo menos três letras. Nomes e repetições não contam."],
+        ["Acentos importam?", "Não. O é conta como e, então depois de \"café\" vale uma palavra começando com e."],
+        ["O que é uma palavra-armadilha?", "Uma palavra que nenhuma outra do dicionário consegue continuar. No Fácil e no Normal ela é recusada para o jogo ser justo; no Difícil vale."],
+        ["Tem desafio diário?", "Sim. Todo dia todos recebem a mesma palavra inicial e você encadeia sozinho por 60 segundos. Seus pontos vão para o ranking diário."],
+        ["Posso jogar corrente de palavras online com amigos?", "Sim. Toque em Online no cartão inicial para criar uma mesa e mandar o link aos amigos, ou use Partida rápida para jogar com alguém que joga no seu idioma. De 2 a 4 pessoas jogam por vez; se o tempo acabar ou você desistir, sai do jogo, e vence quem ficar por último. O Hops ocupa os lugares vazios."],
+      ],
+    },
+    colorlines: {
+      intro:
+        "Jogue Linhas de cores grátis: mova bolas de vidro num tabuleiro de 9 × 9 e alinhe cinco ou mais da mesma cor em linha, coluna ou diagonal para limpá-las e marcar pontos. Cada jogada que não limpa nada traz três bolas novas, e o tabuleiro vai enchendo. Escolha Fácil, Normal ou Difícil, jogue o tabuleiro do dia ou desafie um amigo a 75 jogadas com as mesmas bolas.",
+      howTo: [
+        "Toque numa bola para levantá-la e depois numa casa vazia. Ela só chega se houver um caminho de casas vazias (para cima, baixo, esquerda ou direita).",
+        "Alinhe cinco ou mais bolas da mesma cor em linha, coluna ou diagonal: elas somem e dão pontos.",
+        "Se a jogada não limpar nada, as três bolas de Próximas caem em casas vazias ao acaso.",
+        "O jogo acaba quando o tabuleiro enche. Fácil usa cinco cores, Normal seis e Difícil sete.",
+      ],
+      tips: [
+        "Mantenha o centro livre: bolas nos cantos são difíceis de mover.",
+        "Monte duas ou três linhas ao mesmo tempo, a uma ou duas bolas de fechar.",
+        "Olhe as três próximas antes de jogar e deixe espaço para a cor que vem.",
+        "Travou? Toque no rosto do Hops: ele mostra uma boa jogada, mas a partida vira treino.",
+      ],
+      faq: [
+        ["Como se joga Linhas de cores?", "Mova uma bola por vez para uma casa vazia que ela alcance. Cinco ou mais da mesma cor em linha somem e dão pontos. Sem limpar nada entram três bolas, e o jogo acaba com o tabuleiro cheio."],
+        ["Quantos pontos vale cada linha?", "Cinco bolas valem 10 pontos, seis 12, sete 16, oito 22 e nove 30."],
+        ["É grátis?", "Sim, grátis no celular e no computador, sem conta e sem download."],
+        ["Como funciona o desafio?", "Você e um amigo recebem as mesmas bolas nos mesmos lugares. Cada um faz 75 jogadas e vence quem tiver mais pontos."],
+      ],
+    },
+    colorbynumber: {
+      intro:
+        "Jogue grátis o jogo de pintar por números: escolha uma cor, pinte cada quadrado com o número dela e veja o desenho aparecer. 25 desenhos feitos para o GameLake em três tamanhos, um desenho novo por dia e um modo para pintar o mesmo desenho com até quatro amigos.",
+      howTo: [
+        "Escolha um tamanho no cartão inicial (20, 32 ou 48 quadrados por lado) e um desenho da galeria, ou toque em Começar a pintar.",
+        "Toque numa cor. Os quadrados dela ficam com um tom suave para você achá-los.",
+        "Toque num quadrado com esse número para pintá-lo ou arraste sobre uma área inteira. Só os quadrados com o número certo recebem a cor.",
+        "Quando uma cor acaba, a próxima é escolhida para você. Pinte todos os quadrados para terminar o desenho.",
+      ],
+      tips: [
+        "Arraste pelas fileiras: um só gesto pinta todos os quadrados certos sob o dedo e pula o resto.",
+        "Faça pinça, use a roda ou as teclas + e - para aproximar os desenhos grandes de 48 × 48; as teclas 1 a 9 escolhem cores.",
+        "Faltam os últimos quadrados? Toque no Hops: ele aponta o mais próximo e o mostra na tela.",
+        "Seu progresso fica salvo em cada desenho, então dá para deixar um pela metade e voltar depois.",
+      ],
+      faq: [
+        ["Como funciona pintar por números?", "Cada quadrado tem um número, e cada número é uma cor da lista. Escolha uma cor, pinte todos os quadrados dela e o desenho aparece conforme as cores se completam."],
+        ["É grátis?", "Sim. Todos os desenhos e tamanhos são grátis, sem conta e sem download, no celular ou no computador."],
+        ["Posso pintar com amigos?", "Sim. Escolha Pintar juntos, mande o link e até quatro pessoas pintam o mesmo desenho ao mesmo tempo, cada uma com seu pincel e um cursor que os outros veem. O Hops pinta nos lugares vazios."],
+        ["Tem desenho do dia?", "Sim. Todo mundo recebe o mesmo desenho por dia no tamanho Normal. Termine para manter sua sequência diária."],
+      ],
+    },
+    stop: {
+      intro:
+        "Jogue Stop online grátis, a adedonha de sempre: uma letra, oito categorias e uma corrida para preencher tudo. Escreva um país, uma cidade, um animal e mais começando com a letra e aperte STOP antes de todo mundo. Contra o Hops no Fácil, Normal ou Difícil, na letra do dia ou online com 2 a 8 amigos.",
+      howTo: [
+        "Escolha o nível do Hops e aperte Jogar. Uma letra aparece na peça dourada.",
+        "Escreva uma resposta por categoria começando com essa letra. O sinal verde mostra que começa certo.",
+        "Com as oito preenchidas, aperte STOP. Os outros têm três segundos para terminar a palavra.",
+        "Depois as respostas são comparadas: uma que ninguém mais escreveu vale 10, uma repetida 5 e uma vazia ou errada 0. Cinco letras fazem uma partida.",
+      ],
+      tips: [
+        "Preencha primeiro o mais fácil (nomes, países, animais) e volte depois para o difícil.",
+        "Respostas diferentes valem o dobro: Marrocos ganha de México se todo mundo escrever México.",
+        "Fique de olho nos outros: se alguém está quase acabando, escreva algo em cada linha em vez da palavra perfeita.",
+        "Cores e objetos de casa têm poucas opções com algumas letras. Tons valem: magenta, mostarda, marfim.",
+      ],
+      faq: [
+        ["Como se joga Stop (adedonha)?", "Sorteia-se uma letra e cada um escreve uma palavra por categoria começando com ela: país, cidade, animal, nome… Quem preenche tudo primeiro grita STOP, e as respostas únicas valem mais."],
+        ["Qual a diferença entre Stop e adedonha?", "Nenhuma: é o mesmo jogo de papel e caneta com nomes diferentes pelo Brasil. Aqui é grátis e sem papel."],
+        ["E se a minha resposta não for aceita?", "O Hops confere as respostas no caderno dele. Se a sua existe mas não está lá, toque em Vale: ela pontua e a partida vira treino, para o ranking continuar justo."],
+        ["Dá para jogar online com amigos?", "Sim. Toque em Online no cartão inicial e mande o link. De 2 a 8 pessoas recebem a mesma letra, ninguém vê as palavras dos outros até o fim e qualquer um pode riscar uma resposta duvidosa. O Hops ocupa os lugares vazios."],
+        ["Tem desafio diário?", "Sim. Todo dia todos recebem a mesma letra e categorias, com 90 segundos para preencher. Seus pontos vão para o ranking do dia."],
+      ],
+    },
+    yutnori: {
+      intro:
+        "Jogue Yut Nori grátis online, o jogo de tabuleiro coreano do Ano-Novo Lunar (Seollal). Jogue quatro pauzinhos de madeira, mova suas quatro peças pelo tabuleiro de 29 casas e leve todas para casa antes dos outros. Jogue contra o Hops no Fácil, Normal ou Difícil, revezando com 2 a 4 jogadores num aparelho ou com amigos online.",
+      howTo: [
+        "Toque em Jogar os pauzinhos. Os lados chatos para cima dão o movimento: Do 1, Gae 2, Geol 3, Yut 4 (os quatro) e Mo 5 (nenhum). Só o pauzinho marcado de lado chato é Back-do: uma casa para trás.",
+        "Yut e Mo jogam de novo, então uma vez pode guardar várias jogadas. Use na ordem que quiser: escolha a jogada e toque na peça. No celular o primeiro toque mostra onde ela cai e o segundo move.",
+        "Caia numa peça rival para mandá-la ao início e jogue de novo. Caia numa peça sua para empilhar: daí em diante andam juntas.",
+        "Pare exatamente num canto e essa peça pega o atalho pelo meio na próxima vez. Passe o canto de saída e a peça chegou em casa. Vence quem levar as quatro peças primeiro.",
+      ],
+      tips: [
+        "Parar no primeiro canto (5 casas) é a melhor jogada: a diagonal pelo meio encurta a volta de 20 casas para 11.",
+        "Pilhas são rápidas mas arriscadas: uma captura manda todas as peças da pilha de volta.",
+        "Guarde o Back-do para uma peça logo depois da saída: uma casa para trás a deixa no canto de saída, a um passo de casa.",
+        "Com várias jogadas guardadas, use a grande numa peça que chegue a um canto e as pequenas para capturar.",
+      ],
+      faq: [
+        ["Quantas peças cada jogador tem?", "Quatro. Elas esperam ao lado do tabuleiro até uma jogada colocá-las em jogo."],
+        ["O que é Back-do?", "Quando só o pauzinho marcado cai de lado chato: mova uma peça uma casa para trás. Sem peças no tabuleiro, nada acontece."],
+        ["Posso jogar com amigos?", "Sim. Até quatro jogadores revezando num aparelho, ou online: convide amigos ou use a partida rápida, e o Hops ocupa os lugares vazios."],
+        ["É justo?", "Toda jogada é aleatória. Online quem joga os pauzinhos é a mesa, então ninguém escolhe a jogada."],
+      ],
+    },
+    shogi: {
+      intro:
+        "Jogue shogi grátis online, o xadrez japonês. Cada lado tem um rei, dois ouros, duas pratas, dois cavalos, duas lanças, uma torre, um bispo e nove peões num tabuleiro de 9 por 9. O que o torna diferente: as peças que você captura mudam de lado e podem voltar ao tabuleiro. Jogue contra o Hops no Fácil, Normal ou Difícil, a dois num aparelho ou com um amigo online.",
+      howTo: [
+        "Escolha o nível do Hops e toque em Jogar. Você é o sente (▲) e começa de baixo.",
+        "Toque numa das suas peças: as casas verdes mostram para onde ela pode ir. Toque numa para mover.",
+        "As peças capturadas vão para o seu suporte (komadai). Na sua vez, toque numa delas e depois numa casa vazia para soltá-la.",
+        "Quando uma peça entra, anda ou sai das três últimas fileiras, você pode promovê-la: o tabuleiro pergunta. Peões, lanças e cavalos que ficariam sem movimento são obrigados a promover.",
+        "Dê xeque-mate no rei para vencer. Não pode deixar seu rei em xeque, ter dois peões sem promover na mesma coluna nem dar mate soltando um peão.",
+      ],
+      tips: [
+        "Monte um castelo: leve o rei para um lado, atrás de ouros e pratas, antes de atacar.",
+        "A torre e o bispo são suas peças mais fortes; promovidos viram dragão e cavalo dragão, que também andam uma casa em qualquer direção.",
+        "Uma peça na mão costuma valer mais que uma no tabuleiro: dá para soltá-la bem onde dói.",
+        "Use a Dica enquanto aprende: o Hops mostra um bom lance e explica por quê. Voltar lance desfaz seu último lance.",
+      ],
+      faq: [
+        ["Qual a diferença entre shogi e xadrez?", "As peças capturadas voltam como suas, quase todas promovem nas três últimas fileiras e não há roque nem afogamento: quem não tem lance legal perde."],
+        ["O que a promoção faz?", "Peão, lança, cavalo e prata passam a andar como ouro. A torre ganha um passo na diagonal (dragão) e o bispo um passo reto (cavalo dragão). Ouro e rei não promovem."],
+        ["O que é nifu?", "Você não pode ter dois peões seus sem promover na mesma coluna, então não pode soltar um peão onde já tem um."],
+        ["E se a posição se repetir?", "Quatro vezes a mesma posição é sennichite, empate, a não ser que um lado tenha dado xeque em todos os lances: aí esse lado perde."],
+      ],
+    },
+    go: {
+      intro:
+        "Jogue Go grátis online, o antigo jogo de tabuleiro do território. Dois jogadores colocam em turnos pedras pretas e brancas nas interseções; as pedras não se movem, mas um grupo sem pontos vazios ao lado é capturado. Vence quem cercar mais tabuleiro. Jogue em 9×9, 13×13 ou 19×19 contra o Hops no Fácil, Normal ou Difícil, a dois num aparelho ou com um amigo online.",
+      howTo: [
+        "Escolha o tamanho do tabuleiro e o nível do Hops e toque em Jogar. Você joga com as pretas e começa.",
+        "Toque numa interseção para colocar uma pedra (no celular o primeiro toque mostra a pedra e o segundo a coloca).",
+        "Os pontos vazios ao lado de um grupo são suas liberdades. Ocupe a última e o grupo é capturado: as pedras vão para a sua tigela como prisioneiros.",
+        "Não pode jogar uma pedra que fique sem liberdades, a menos que capture, nem recapturar uma única pedra na hora (ko): jogue em outro lugar antes.",
+        "Quando não sobrar nada grande, passe. Dois passes seguidos encerram a partida: contam território e prisioneiros, e as brancas ganham 6,5 pontos de komi por jogarem depois.",
+      ],
+      tips: [
+        "Comece pelos cantos e depois pelas laterais: ali as pedras fazem território com menos esforço.",
+        "Mantenha seus grupos ligados e dê a cada um espaço para dois olhos separados: um grupo com dois olhos nunca pode ser capturado.",
+        "Antes de atacar, conte as liberdades. Quem tem mais costuma vencer a corrida de capturas.",
+        "Use a Dica enquanto aprende: o Hops marca um bom ponto e explica por quê. Desfazer volta sua última jogada. Comece no 9×9.",
+      ],
+      faq: [
+        ["Como se vence no Go?", "Tendo mais pontos no fim: os pontos vazios cercados pelas suas pedras (território) mais as pedras capturadas. As brancas somam 6,5 de komi, então não há empate."],
+        ["O que é ko?", "Quando uma pedra captura uma única pedra e poderia ser recapturada na hora, o adversário tem de jogar em outro lugar antes. Assim a partida não se repete para sempre."],
+        ["Em que tabuleiro começo?", "O 9×9 leva uns dez minutos e ensina as regras rápido. O 13×13 é o passo seguinte e o 19×19 é o tabuleiro inteiro dos torneios."],
+        ["Como as pedras mortas são contadas?", "Quando os dois passam, o GameLake conta o tabuleiro: as pedras que não conseguem escapar saem como prisioneiros e seus pontos contam como território. A tela final mostra o território de cada lado."],
+      ],
+    },
+    janggi: {
+      intro:
+        "Jogue Janggi grátis online, o xadrez coreano. Cada lado tem um general num palácio, dois guardas, dois elefantes, dois cavalos, dois carros, dois canhões e cinco soldados num tabuleiro de 9 por 10 pontos. Encurrale o outro general antes que o seu caia. Jogue contra o Hops no Fácil, Normal ou Difícil, a dois num aparelho ou com um amigo online.",
+      howTo: [
+        "Escolha o nível do Hops e sua formação (de que lado começam cavalos e elefantes) e toque em Jogar. O verde (Cho) começa.",
+        "Toque numa peça sua: os pontos mostram para onde ela pode ir e um anel marca o que dá para capturar. Toque num ponto para mover.",
+        "O general e os guardas ficam no palácio e andam um ponto pelas linhas dele, diagonais incluídas. O carro anda em linha qualquer distância. O canhão precisa pular exatamente uma peça, e nunca outro canhão.",
+        "Cavalos andam um reto e um na diagonal; elefantes um reto e dois na diagonal. Uma peça no caminho os bloqueia. Soldados andam para a frente ou para o lado.",
+        "Xeque-mate vence. Fora de xeque você pode passar. Se os generais ficarem frente a frente numa coluna livre, o próximo lance precisa quebrar isso, senão o jogo é decidido por pontos.",
+      ],
+      tips: [
+        "Os carros são suas peças mais fortes: abra as colunas deles cedo e leve-os ao centro.",
+        "O canhão precisa de uma tela. Deixe uma peça na frente para atacar e tire a tela quando um canhão rival mirar em você.",
+        "Fique de olho nas diagonais do palácio: carros, canhões e soldados entram por elas.",
+        "Troque peças quando estiver à frente nos pontos; o vermelho (Han) começa com 1,5 a mais por jogar depois.",
+      ],
+      faq: [
+        ["Janggi é igual ao xadrez chinês?", "Têm um ancestral comum e quase as mesmas peças, mas no Janggi não há rio, o canhão sempre pula para andar, os elefantes vão mais longe e o general começa no meio do palácio."],
+        ["Quanto vale cada peça?", "Carro 13, canhão 7, cavalo 5, elefante 3, guarda 3, soldado 2. O vermelho soma 1,5 por jogar depois, então não há empate."],
+        ["Posso passar a vez?", "Sim, quando não estiver em xeque. Se os dois passarem seguidos, o jogo é decidido por pontos."],
+        ["O que é bikjang?", "Quando os dois generais ficam frente a frente numa coluna sem nada entre eles. O outro lado precisa quebrar isso no lance seguinte; se não, o jogo vai para os pontos."],
+      ],
+    },
+    maze: {
+      intro:
+        "Jogue labirinto grátis online: leve a lanterna por um labirinto de sebes à noite, da lanterna de pedra de um canto até o portão da lua do outro. Todo labirinto tem uma única saída. Escolha Fácil, Normal ou Difícil (uma noite escura em que só a sua lanterna ilumina), tente o labirinto do dia ou dispute com um amigo no mesmo labirinto.",
+      howTo: [
+        "Escolha um tamanho no cartão inicial e toque em Jogar.",
+        "Arraste o dedo ou o mouse pelos caminhos. A lanterna segue o caminho sob o seu dedo e nunca atravessa uma sebe. No teclado, uma seta leva você até a próxima curva.",
+        "Encontre o portão da lua no canto oposto. O relógio começa no primeiro movimento e para no portão.",
+        "Vaga-lumes esperam em alguns becos sem saída. Pegue metade para a segunda estrela e todos para a terceira.",
+      ],
+      tips: [
+        "Olhe antes de andar: siga um caminho com os olhos e veja se ele chega ao portão antes de percorrê-lo.",
+        "Num beco sem saída, volte até a última bifurcação. O rastro de luz diminui quando você volta, então você sempre vê por onde veio.",
+        "No Difícil a noite é escura. Ande em passos curtos e observe a borda da luz da lanterna para achar aberturas.",
+        "Travou? Me ensina ilumina os próximos passos até a saída, mas essa partida não vai para o ranking.",
+      ],
+      faq: [
+        ["Sempre existe uma saída?", "Sim. Cada labirinto é feito para ter um único caminho entre dois pontos quaisquer, então sempre há um caminho do início ao portão."],
+        ["O labirinto do dia é igual para todos?", "Sim. Todos recebem o mesmo labirinto Normal por dia, com uma tentativa. Seu tempo vai para o ranking diário."],
+        ["Para que servem os vaga-lumes?", "São opcionais. Sair vale uma estrela, metade dos vaga-lumes outra e todos a terceira. Os rankings contam só o seu tempo."],
+        ["Posso jogar contra um amigo?", "Sim. Desafie um amigo online: vocês recebem o mesmo labirinto ao mesmo tempo e vence quem chegar primeiro ao portão da lua."],
+      ],
+    },
+    typing: {
+      intro:
+        "Treine digitação grátis: digite a linha do papel o mais rápido e certo que puder e veja sua velocidade em palavras por minuto e sua precisão. Escolha posição das teclas, palavras comuns, frases curtas ou textos longos, e faça o desafio diário: cinco frases, as mesmas para todos.",
+      howTo: [
+        "Escolha um tipo de treino no cartão inicial e toque em Jogar.",
+        "Digite a linha do papel na caixa abaixo dela. O relógio começa na primeira tecla.",
+        "Letras certas ficam verdes e erradas ficam vermelhas. Dá para corrigir com Backspace, mas o erro conta na precisão.",
+        "Quando uma linha termina, aparece a próxima. No fim você vê velocidade, precisão, tempo e as letras que mais errou.",
+      ],
+      tips: [
+        "Apoie os indicadores no F e no J; os relevos dessas teclas ajudam a achá-las sem olhar.",
+        "Olhe para a tela, não para o teclado. No computador, o mapa embaixo do papel acende a próxima tecla e o dedo certo.",
+        "Vá mais devagar até quase não errar. A precisão cria os hábitos que deixam você rápido.",
+        "Se você olha para o teclado ao digitar, comece por Posição das teclas.",
+      ],
+      faq: [
+        ["Qual é uma boa velocidade de digitação?", "Cerca de 40 palavras por minuto é a média. 60 ou mais é rápido, e muitos profissionais chegam a 70 ou 90."],
+        ["Como a velocidade é contada?", "Conta cada toque certo, e 5 toques valem uma palavra. Erros deixados na linha não somam velocidade."],
+        ["Funciona no celular?", "Sim. O teclado do celular digita na caixa. O mapa do teclado só aparece no computador, e Posição das teclas precisa de um teclado de verdade."],
+        ["Posso competir com um amigo?", "Sim. Desafie um amigo online: os dois digitam as mesmas três frases e vence quem terminar primeiro."],
       ],
     },
     fruitmerge: {
@@ -89,6 +386,8 @@ const pt: GuideSet = {
         ["É o jogo da melancia?", "Sim, joga-se como o famoso jogo de juntar frutas: solte, junte e chegue à melancia."],
         ["Quando o jogo acaba?", "Quando uma fruta fica dois segundos acima da linha vermelha."],
         ["Tem jogo do dia?", "Sim. A caixa do dia dá a todos as mesmas frutas na mesma ordem, com uma chance por dia."],
+        ["O que significa suika?", "Suika é melancia em japonês; por isso o jogo original de juntar frutas se chama Suika Game. O Jogo da Melancia funciona igual: junte frutas até chegar à melancia."],
+        ["O jogo escolhe a fruta para eu perder?", "Não. As frutas vêm numa ordem aleatória fixa que nunca olha para a sua caixa, então uma boa partida depende de onde você solta."],
       ],
     },
     wordguess: {
@@ -117,12 +416,12 @@ const pt: GuideSet = {
     },
     battleship: {
       intro:
-        "Jogue Batalha Naval grátis online contra o Hops: esconda seus barquinhos de madeira no lago e atirem um de cada vez até uma das frotas ir a pique. O clássico jogo naval de adivinhação, feito para jogar no celular. Você também pode jogar batalha naval online com um amigo: mande um link e ele entra pelo celular ou computador.",
+        "Jogue Batalha Naval grátis online contra o Hops: esconda seus barquinhos de madeira na carta náutica e atirem um de cada vez até uma das frotas ir a pique. O clássico jogo naval de adivinhação, feito para jogar no celular. Você também pode jogar batalha naval online com um amigo: mande um link e ele entra pelo celular ou computador.",
       howTo: [
-        "Você e o Hops escondem cinco barcos cada um num lago de 10×10, com tamanhos 5, 4, 3, 3 e 2. Os barcos nunca encostam uns nos outros.",
+        "Você e o Hops escondem cinco barcos cada um numa carta náutica de 10×10, com tamanhos 5, 4, 3, 3 e 2. Os barcos nunca encostam uns nos outros.",
         "Toque em Embaralhar barcos até gostar da posição e depois toque em Começar batalha.",
-        "Toque num quadrado do lago do Hops para atirar. Um marcador laranja indica acerto, e um anel branco, água.",
-        "Se você acertar um barco (ou afundá-lo), atira de novo. Quando errar, é a vez do Hops atirar no seu lago.",
+        "Toque num quadrado das águas do Hops para atirar. Um marcador laranja indica acerto, e um anel branco, água.",
+        "Se você acertar um barco (ou afundá-lo), atira de novo. Quando errar, é a vez do Hops atirar nas suas águas.",
         "Afunde todos os barcos do Hops antes que ele afunde os seus para vencer. O Fácil, o Médio e o Difícil definem o quanto o Hops mira com esperteza.",
       ],
       tips: [
@@ -135,7 +434,7 @@ const pt: GuideSet = {
       faq: [
         ["Batalha Naval é grátis?", "Sim. Jogue grátis no navegador do celular, tablet ou computador, sem baixar nada e sem criar conta."],
         ["O Hops é esperto?", "No Fácil o Hops atira ao acaso, mas termina de afundar os barcos que acerta. No Médio ele caça seus barcos seguindo um padrão. No Difícil ele calcula onde seus barcos têm mais chance de estar."],
-        ["É o clássico jogo de afundar navios?", "Sim. É o clássico jogo naval de adivinhação que muita gente conhece, só que num lago tranquilo e com barquinhos de brinquedo."],
+        ["É o clássico jogo de afundar navios?", "Sim. É o clássico jogo naval de adivinhação que muita gente conhece, só que numa carta náutica e com barquinhos de brinquedo."],
         ["Dá para jogar batalha naval online com amigos?", "Sim. Escolha Online e depois Jogar com um amigo, e mande o link pelo WhatsApp ou por mensagem. Seu amigo toca no link e a partida começa, no celular ou no computador. A Partida rápida encontra um adversário qualquer, e as suas vitórias contra pessoas entram no ranking Online."],
         ["Precisa criar conta para jogar online?", "Não. É grátis e não tem cadastro: o GameLake cria um nome de convidado para cada jogador automaticamente. Não há chat aberto, só alguns emojis amigáveis. Se quiser, você pode criar uma conta depois para guardar seu progresso em outro aparelho."],
       ],
@@ -191,7 +490,7 @@ const pt: GuideSet = {
     },
     blockpuzzle: {
       intro:
-        "Jogue grátis o Jogo de Blocos (block puzzle): arraste blocos de madeira para uma lagoa de 9×9, complete linhas, colunas e quadrados 3×3 para limpá-los e faça combos para somar muitos pontos. Sem download, feito para o celular e com desafio diário.",
+        "Jogue grátis o Jogo de Blocos (block puzzle): arraste blocos de vidro colorido para um vitral de 9×9, complete linhas, colunas e quadrados 3×3 para limpá-los e faça combos para somar muitos pontos. Sem download, feito para o celular e com desafio diário.",
       howTo: [
         "Você recebe três peças por vez. Arraste uma para o tabuleiro e solte onde a sombra mostra que ela vai cair.",
         "Complete uma linha inteira, uma coluna inteira ou um dos nove quadrados 3×3 e esses blocos somem, abrindo espaço de novo.",
@@ -212,6 +511,7 @@ const pt: GuideSet = {
         ["Quando o jogo acaba?", "Quando nenhuma das três peças cabe no tabuleiro. Guardar espaço para as peças grandes é o segredo para partidas longas."],
         ["Dá para girar as peças?", "Não. Como no block puzzle clássico, as peças mantêm o formato, então é preciso planejar onde cada uma vai encaixar."],
         ["Tem desafio diário?", "Sim. No diário todo mundo recebe as mesmas peças na mesma ordem, então dá para comparar pontuações. Bata a meta para manter sua sequência diária."],
+        ["O jogo dá peças ruins de propósito?", "Não. As peças vêm só da semente e da mistura fixa de cada dificuldade, iguais para todo mundo. O jogo nunca olha como você joga para dificultar; ele só confere o tabuleiro para você nunca receber uma bandeja em que nada cabe. Tudo depende da sua habilidade."],
       ],
     },
     mahjong: {
@@ -235,6 +535,8 @@ const pt: GuideSet = {
         ["Quais peças eu posso combinar?", "Peças idênticas, como dois 5 de círculos. As quatro flores combinam entre si, e as quatro estações também."],
         ["Esse Mahjong é grátis?", "É. Jogue mahjong grátis no navegador do celular, tablet ou computador, sem baixar nada e sem cadastro."],
         ["Tem Mahjong diário?", "Tem. O tabuleiro do Diário é o mesmo para todo mundo naquele dia e tem o seu próprio ranking."],
+        ["Qual a diferença entre Mahjong e Mahjong Paciência?", "O Mahjong clássico é para quatro jogadores que compram e descartam peças para formar mãos. A versão paciência usa as mesmas peças num quebra-cabeça para uma pessoa: juntar pares de peças livres até limpar o tabuleiro."],
+        ["Como jogar Mahjong?", "Toque em duas peças iguais que estejam livres (nada por cima e um lado aberto) e elas somem. Qualquer flor combina com outra flor, e qualquer estação com outra estação. No Fácil, as peças que você ainda não pode pegar ficam escurecidas."],
       ],
     },
     solitaire: {
@@ -280,6 +582,8 @@ const pt: GuideSet = {
         ["Com quantos naipes devo jogar?", "Comece com 1 naipe (Fácil) para aprender, passe para 2 naipes (Médio) e encare os 4 naipes (Difícil) quando quiser um desafio de verdade."],
         ["Por que não consigo distribuir cartas novas?", "Todas as colunas precisam ter pelo menos uma carta antes de você distribuir uma nova fileira. Primeiro, coloque uma carta na coluna vazia."],
         ["A Paciência Spider é grátis?", "Sim, é grátis para jogar no navegador de qualquer aparelho, sem baixar nada."],
+        ["O que é Paciência Spider?", "Uma paciência com dois baralhos e dez colunas. Você monta sequências do Rei ao Ás, e cada sequência completa de um só naipe sai da mesa."],
+        ["Existe Paciência Spider diária?", "Sim. A partida Diária usa dois naipes e é a mesma para todos no dia, com seu próprio ranking."],
       ],
     },
     freecell: {
@@ -302,29 +606,33 @@ const pt: GuideSet = {
         ["Toda partida de FreeCell tem solução?", "Quase. Entre as mãos numeradas clássicas, só uma (a #11982) é comprovadamente impossível, e ela não é usada aqui."],
         ["O que significam os números das mãos?", "São os números clássicos das mãos de FreeCell, então você pode comparar a mesma partida com os amigos."],
         ["O FreeCell é grátis?", "Sim. Jogue grátis no navegador do celular ou do computador, sem baixar nada."],
+        ["O que é FreeCell?", "Uma paciência de um baralho em que as 52 cartas são distribuídas viradas para cima em oito colunas, com quatro células livres para guardar cartas. Sem nada escondido e sem monte, vence quem planeja, não a sorte."],
+        ["Existe FreeCell diário?", "Sim. A partida Diária é a mesma para todos no dia e tem seu próprio ranking."],
       ],
     },
     minesweeper: {
       intro:
-        "O Campo Minado clássico, refeito para o celular: limpe o lago sem acordar os baiacus escondidos debaixo das casas. Todo tabuleiro pode ser resolvido só com lógica, então você nunca precisa chutar.",
+        "O Campo Minado clássico, refeito para o celular: limpe o campo sem desenterrar as minas escondidas sob os quadrados. Todo tabuleiro se resolve só com lógica, então você nunca precisa chutar.",
       howTo: [
-        "Toque em qualquer casa para cavar. O primeiro toque é sempre seguro e costuma abrir um bom pedaço de água.",
-        "O número mostra quantos baiacus encostam naquele quadrado, contando as diagonais.",
-        "Quando tiver certeza de que uma folha esconde um baiacu, segure o dedo nela (ou mude para o modo Bandeira) para marcá-la.",
-        "Abra todas as folhas seguras para limpar o lago. Se tocar num baiacu, o jogo acaba.",
-        "Escolha Fácil (9×9, 10 baiacus), Médio (14×10, 21) ou Difícil (18×12, 36), ou jogue o lago Diário, que é o mesmo para todo mundo.",
+        "Toque em qualquer quadrado para cavar. O primeiro toque é sempre seguro e costuma abrir um bom pedaço do campo.",
+        "Um número mostra quantas minas encostam naquele quadrado, contando as diagonais.",
+        "Quando tiver certeza de que um quadrado esconde uma mina, segure o dedo nele (ou mude para o modo Bandeira) para fincar uma bandeira.",
+        "Abra todos os quadrados seguros para limpar o campo. Desenterrar uma mina encerra a partida.",
+        "Escolha Fácil (9×9, 10 minas), Médio (14×10, 21) ou Difícil (18×12, 36), ou jogue o campo Diário, igual para todos.",
       ],
       tips: [
-        "Comece pelas bordas da água aberta: um 1 encostado em uma única folha fechada quer dizer que ali tem um baiacu.",
-        "Se um número já está com todos os baiacus marcados com bandeira, todas as outras folhas em volta dele são seguras.",
-        "Fique de olho nos padrões 1-2-1 e 1-2-2-1 junto às paredes; eles sempre se resolvem do mesmo jeito.",
-        "Travou? Toque em Me ensina: o Hops destaca os números para olhar e as folhas que eles decidem, e explica o porquê, e a Boia salva você uma vez por partida.",
+        "Comece pelas bordas da areia aberta: um 1 que encosta em um só quadrado fechado quer dizer que aquele quadrado é uma mina.",
+        "Se um número já tem todas as minas marcadas, todos os outros quadrados ao redor dele são seguros.",
+        "Procure os padrões 1-2-1 e 1-2-2-1 junto às bordas; eles sempre se resolvem do mesmo jeito.",
+        "Travou? Toque em Me ensina: o Hops ilumina os números para ler e os quadrados que eles decidem, explica o porquê, e o trevo da sorte salva você uma vez por partida.",
       ],
       faq: [
-        ["O Campo Minado é grátis?", "Sim. O Campo Minado do GameLake é grátis e roda no navegador do celular, tablet ou computador, sem baixar nada e sem cadastro."],
-        ["Em algum momento eu preciso chutar?", "Não. Todo tabuleiro é gerado para ser resolvido com lógica desde o primeiro toque."],
-        ["Como coloco uma bandeira no celular?", "Segure o dedo sobre uma casa, ou troque o botão de modo para Bandeira e toque."],
-        ["O que é o lago Diário?", "Um tabuleiro por dia, igual para todos os jogadores. Seu tempo e sua pontuação entram no ranking do dia, e resolver todo dia aumenta a sua sequência."],
+        ["Este Campo Minado é grátis?", "Sim. O Campo Minado do GameLake é grátis no navegador do celular, tablet e computador, sem download e sem cadastro."],
+        ["Algum dia preciso chutar?", "Não. Todo tabuleiro é gerado para ser resolvido com lógica desde o primeiro toque."],
+        ["Como coloco uma bandeira no celular?", "Segure o dedo num quadrado, ou mude o botão de modo para Bandeira e toque."],
+        ["O que é o campo Diário?", "Um tabuleiro por dia, o mesmo para todos. Seu tempo e sua pontuação entram no ranking do dia, e resolver todo dia aumenta sua sequência."],
+        ["O que os números do Campo Minado significam?", "Cada número diz quantas minas tocam aquele quadrado, contando os oito vizinhos, inclusive na diagonal. Um 1 ao lado de um único quadrado fechado mostra que ali há uma mina."],
+        ["Como jogar Campo Minado?", "Toque num quadrado para cavar; o primeiro é sempre seguro. Use os números para deduzir onde estão as minas, marque-as com bandeiras e abra todos os quadrados seguros para vencer."],
       ],
     },
     sudoku: {
@@ -346,6 +654,8 @@ const pt: GuideSet = {
         ["Quantos jogos de Sudoku existem?", "Infinitos. Um jogo novo é gerado toda vez que você toca em Novo jogo, além de um Sudoku Diário igual para todo mundo."],
         ["Qual é a diferença entre os níveis?", "O Fácil se resolve achando números únicos, o Médio exige pares, e o Difícil pede técnicas mais avançadas de pares e de caixa e linha."],
         ["Posso continuar um jogo depois?", "Sim. Sua partida fica salva no seu aparelho e continua de onde você parou."],
+        ["Como jogar sudoku?", "Preencha a grade 9×9 para que cada linha, cada coluna e cada caixa 3×3 tenha os números de 1 a 9 uma única vez. Comece pelas linhas e caixas mais cheias: elas têm menos opções."],
+        ["Sudoku faz bem para o cérebro?", "É um bom exercício diário de lógica, foco e memória de trabalho, principalmente quando você resolve raciocinando em vez de chutar. É um hábito divertido, não um tratamento médico."],
       ],
     },
     wordsearch: {
@@ -395,7 +705,7 @@ const pt: GuideSet = {
     },
     memory: {
       intro:
-        "Jogue o jogo da memória grátis online: vire duas cartas por vez e encontre todos os pares. Escolha um tabuleiro de 6 a 18 pares com bichos do lago ou figuras da beira do lago, bata seu recorde no Solo, enfrente o Hops no Fácil, Médio ou Difícil, jogue com amigos no mesmo aparelho ou online e tente o tabuleiro diário, igual para todo mundo.",
+        "Jogue o jogo da memória grátis online: vire duas cartas por vez e encontre todos os pares. Escolha um tabuleiro de 6 a 18 pares com tesouros de bazar (as cartas Postais cósmicos e Explorador de ilhas são liberadas ao subir de nível), bata seu recorde no Solo, enfrente o Hops no Fácil, Médio ou Difícil, jogue com amigos no mesmo aparelho ou online e tente o tabuleiro diário, igual para todo mundo.",
       howTo: [
         "Todas as cartas começam viradas para baixo. Toque em uma carta para virá-la e depois em outra.",
         "Se as duas figuras forem iguais, o par é seu e você joga de novo. Se não forem, as duas cartas voltam: lembre onde elas estavam!",
@@ -460,12 +770,12 @@ const pt: GuideSet = {
       faq: [
         ["Como funciona o Love Tester?", "Ele mede o ritmo, não os nomes. A cada batida os dois tocam, e quanto mais juntos e no tempo, maior a pontuação do amor."],
         ["Dá para jogar em dois celulares?", "Sim. Escolham Online e mande o link para seu par. Os dois tocam em Pronto e a máquina conta a entrada ao mesmo tempo."],
-        ["Dá para jogar em dois celulares?", "Dá. Escolha Online, crie uma mesa e mande o link para sua dupla: cada um joga no próprio celular."],
+        ["Como tirar 100% no teste do amor?", "Toque junto com seu par, bem no ritmo, a rodada toda. Quanto mais perto os toques caírem, mais o medidor sobe; se ficarem em sincronia até o fim, a máquina diz Almas gêmeas."],
       ],
     },
     escaperoom: {
       intro:
-        "Jogue grátis um jogo de fuga online para dois no navegador: A casa do relojoeiro. Você está trancado no escritório e seu amigo na oficina ao lado, e cada sala guarda as pistas dos cadeados da outra. Leia seus relógios para ele, peça que leia os potes dele, passem uma engrenagem e uma chave pela portinhola e girem as maçanetas juntos para sair. Uns 20 minutos, sem download, cada sala feita em 3D de verdade. São três casos: A casa do relojoeiro, O vagão-leito (duas cabines de um trem noturno) e Suíte 214 (duas suítes de um grande hotel dos anos 1920).",
+        "Jogue grátis um jogo de fuga online para dois no navegador: A casa do relojoeiro. Você está trancado no escritório e seu amigo na oficina ao lado, e cada sala guarda as pistas dos cadeados da outra. Leia seus relógios para ele, peça que leia os potes dele, passem uma engrenagem e uma chave pela portinhola e girem as maçanetas juntos para sair. Uns 20 minutos, sem download, cada sala feita em 3D de verdade. São quatro casos: A casa do relojoeiro, O vagão-leito (duas cabines de um trem noturno), Suíte 214 (duas suítes de um grande hotel dos anos 1920) e o difícil, A Galeria Noturna: um museu depois de fechar, três salas e catorze cadeados.",
       howTo: [
         "Escolha um caso, toque em Jogar com um amigo e mande o link do convite. Cada um fica numa das duas salas.",
         "Arraste para olhar a sala toda e toque no que chamar sua atenção para ver de perto. Os cadeados se abrem nos detalhes.",
@@ -480,8 +790,10 @@ const pt: GuideSet = {
       faq: [
         ["Como se joga um jogo de fuga online para dois?", "Cada jogador abre a sua sala no próprio aparelho. As pistas dos cadeados de uma sala estão na outra, então vocês contam o que veem e passam itens por uma portinhola até abrir as duas portas."],
         ["Este jogo de fuga online é grátis?", "Sim. É grátis, roda no navegador do celular e do computador e não precisa de download nem conta."],
+        ["Posso jogar o jogo de fuga sozinho?", "Sim. Toque em Jogar sozinho em qualquer caso e você joga as duas salas: toque no botão de sala no alto para trocar, e o que você passa pela portinhola vai direto para a sua outra sala. Uma fechadura que precisa dos dois dá 15 segundos para ir de uma porta à outra. Fugas sozinho contam no mesmo ranking que as de dupla."],
         ["Quanto tempo leva?", "A maioria das duplas escapa da casa do relojoeiro em 15 a 30 minutos. Termine em menos de 18 com poucas dicas para ganhar três estrelas."],
-        ["Quantos casos existem?", "Três: A casa do relojoeiro, O vagão-leito e Suíte 214. Cada um tem duas salas, enigmas próprios e um jeito próprio de passar coisas: uma portinhola, a fresta sob uma porta ou um elevador de serviço."],
+        ["Quantos casos existem?", "Quatro: A casa do relojoeiro, O vagão-leito, Suíte 214 e A Galeria Noturna. Cada um tem suas salas, enigmas próprios e um jeito próprio de passar coisas: uma portinhola, a fresta sob uma porta, um elevador de serviço ou a abertura de achados e perdidos."],
+        ["Por que A Galeria Noturna é difícil?", "Cada pista está dividida entre as duas salas, então ninguém abre um cadeado sozinho. Três códigos errados seguidos travam aquele cadeado por 20 segundos, as dicas abrem depois de três minutos e cada uma soma dois minutos ao tempo de vocês. No fim vocês se encontram na sala-forte e puxam as duas alavancas em até dois segundos."],
       ],
     },
     twotruths: {
@@ -540,6 +852,8 @@ const pt: GuideSet = {
       faq: [
         ["O que significa MASH?", "São as iniciais em inglês de Mansion, Apartment, Shack e House: os quatro lugares onde você pode morar. As outras linhas você escolhe."],
         ["Como funciona a contagem?", "Seu número mágico conta por todas as opções que restam e risca cada uma em que cai, até cada linha ficar com uma só."],
+        ["O que é o jogo MASH?", "Um jogo de adivinhação no papel dos tempos de escola: você escreve opções para casa, trabalho, bicho de estimação e mais, desenha uma espiral para tirar um número mágico e conta até sobrar um futuro. É só diversão."],
+        ["Como jogar MASH no papel?", "Escreva MASH no alto, quatro opções em cada lista e desenhe uma espiral até alguém dizer pare; conte as voltas. Conte as opções com esse número, riscando a que cair, até sobrar uma em cada lista."],
       ],
     },
     fortune: {
@@ -560,6 +874,8 @@ const pt: GuideSet = {
         ["Como funciona o come-come de papel?", "Escolha uma cor e ele abre uma vez por letra, escolha um número e ele abre essa quantidade de vezes, depois escolha um último número e levante a aba para ler a sorte."],
         ["Posso escrever minhas próprias sortes?", "Sim. Escolha Faça o seu, escreva oito sortes e jogue com elas ou mande o link para seu par."],
         ["É grátis?", "Sim. É grátis no navegador do celular ou do computador, sem download."],
+        ["Como fazer um come-come de papel?", "Pegue um quadrado de papel, dobre os quatro cantos até o centro, vire e dobre os cantos de novo. Dobre ao meio nos dois sentidos e encaixe os dedos nos quatro bolsos. Escreva cores por fora, números por dentro e uma mensagem sob cada aba."],
+        ["O que escrever no come-come de papel?", "Cores nas quatro faces de fora, oito números nas faces de dentro e oito mensagens sob as abas: perguntas, desafios ou planos. Aqui você pode escolher um pacote ou escrever suas próprias oito mensagens."],
       ],
     },
     coupleshow: {
@@ -580,6 +896,8 @@ const pt: GuideSet = {
         ["Como jogar um show de casais em casa?", "Um responde em segredo uma pergunta sobre si mesmo, o outro adivinha e, se acertar, pontua. O Show dos Casais cuida das perguntas, da vez e dos pontos num celular só."],
         ["Os dois pontuam?", "Sim. Quem acerta leva os pontos, então os dois somam."],
         ["É grátis?", "Sim. É grátis no navegador, sem download e sem cadastro."],
+        ["Como fazer um jogo de perguntas para casal em casa?", "Um responde em segredo uma pergunta sobre si e o outro tenta adivinhar; se bater, ganha pontos. O Show de perguntas para casal cuida das perguntas, da vez e dos pontos num só celular."],
+        ["Quantas perguntas são?", "Cada show tem três rodadas de quatro perguntas, escolhidas de um grupo maior, então o próximo pergunta outras coisas."],
       ],
     },
     duet: {
@@ -600,6 +918,28 @@ const pt: GuideSet = {
         ["Dá para jogar em dois celulares?", "Sim. Escolha Online, crie uma mesa e mande o link para sua dupla: cada um toca a sua parte no próprio celular e a música começa nos dois ao mesmo tempo."],
         ["Dá para jogar sozinho?", "Não, Ritmo a Dois é feito para dois: um toca a melodia e o outro a bateria. Online você joga com alguém que não está do seu lado."],
         ["Como tirar S?", "Acertem cerca de 94% das notas juntos. Os perfeitos contam mais, e manter a Harmonia cheia dobra a pontuação."],
+      ],
+    },
+    penalty: {
+      intro:
+        "Disputa de Pênaltis é um jogo de pênalti em 3D grátis no navegador. Cinco cobranças para cada um contra o Hops e depois morte súbita: você bate e defende. Deslize através da bola para colocar o chute, curve o gesto para mandar com efeito no ângulo ou dê uma cavadinha no goleiro que pula antes. No gol, leia a corrida do batedor e pule na batida. Jogue contra o Hops no Fácil, Normal ou Difícil, ou contra um amigo online com um link. Sem download, sem cadastro e sem dinheiro: é só futebol.",
+      howTo: [
+        "Para chutar, deslize da bola até o ponto do gol que você quer. Quanto mais rápido, mais forte; só o último movimento conta, então solte com o dedo ainda em movimento.",
+        "Curve o gesto para dar efeito: se ele faz uma curva para a esquerda, a bola vai para a esquerda; para a direita, para a direita. Gesto reto, chute reto.",
+        "Toque em Cavadinha (ou segure Shift no computador) para uma bola que cai embaixo do travessão, ótima contra goleiro que pula cedo.",
+        "No gol, deslize para onde quer pular. Pule na hora da batida: se pular antes, um bom batedor vê e chuta no outro canto.",
+        "Cada um bate cinco pênaltis. Se empatar, vai para a morte súbita: uma cobrança para cada até um marcar e o outro errar.",
+      ],
+      tips: [
+        "Rasteiro e forte no canto vence o goleiro mais vezes do que um chute fraco no ângulo. Guarde o ângulo para quando tiver força de verdade.",
+        "Varie os cantos. No Normal e no Difícil, o Hops lembra onde você bate e começa a acertar.",
+        "Repare na corrida: uma corrida aberta por um lado costuma cruzar a bola. Toque no rosto do Hops para uma dica.",
+      ],
+      faq: [
+        ["Dá para bater pênaltis contra um amigo?", "Sim. Escolha Jogar online e mande o link. Vocês dois escolhem ao mesmo tempo, o chute e o pulo, e a cobrança aparece nas duas telas."],
+        ["É um jogo de apostas?", "Não. É um jogo de futebol grátis, sem dinheiro, sem apostas e sem prêmios. Você joga pelo placar e pela posição no ranking."],
+        ["Dá para jogar no celular?", "Sim. Segure o celular em pé e deslize com o polegar. No computador, joga com o mouse."],
+        ["Como dou efeito na bola?", "Faça o gesto em curva. Quanto mais curvo, mais efeito, e o medidor mostra enquanto você desliza."],
       ],
     },
     pool: {
@@ -642,6 +982,150 @@ const pt: GuideSet = {
         ["Dá para jogar em dois celulares?", "Dá. Escolha Online, crie uma mesa e mande o link para sua dupla: cada um joga no próprio celular."],
         ["Duas pessoas podem jogar num celular?", "Sim. Em Dois jogadores cada um tem botões no seu lado da tela: esquerda, direita, pular e pisão."],
         ["Como ganho três estrelas?", "Pegue todos os petiscos rápido. Cada fase tem um tempo-alvo: bata-o para três estrelas ou demore um pouco mais para duas."],
+      ],
+    },
+    threelegged: {
+      intro:
+        "Corrida de três pernas é um jogo grátis de corrida de três pernas em dupla, direto no navegador. Você e seu parceiro estão com as pernas de dentro amarradas por uma fita vermelha, e só correm bem se andarem como um só: os dois tocam Passo em cada batida da música e Pular juntos em cada barreira. Disputem a Copa do Dia do Esporte, de três corridas, contra os times do Hops num teclado (uma ou duas duplas), num celular na horizontal ou online com até quatro duplas, cada um no seu aparelho. Sem download.",
+      howTo: [
+        "Toque Passo em cada batida. As batidas se revezam: na JUNTA as pernas amarradas avançam, no FORA as de fora. Siga os quadrados da trilha de passos e toque quando cada um chegar à linha amarela.",
+        "Os dois tocam em cada batida. No ritmo e juntos, vocês dão uma passada inteira; um pouco fora do ritmo, balançam e ficam lentos; perdendo uma batida (ou tocando duas vezes), tropeçam, e dois tropeços seguidos derrubam vocês.",
+        "Quando aparecer “Pulem juntos!”, os dois tocam Pular em menos de um quarto de segundo, logo antes da barreira. Pulando tarde, vocês batem nela e caem.",
+        "Num teclado, o jogador 1 dá o passo com A e pula com W, o 2 dá o passo com L e pula com I; uma segunda dupla usa V e F, N e J. Num celular na horizontal, cada um tem um botão grande de Passo e um de Pular no seu canto.",
+        "Uma copa tem três corridas: Aquecimento, Barreiras e A final, cada uma um pouco mais rápida. Cada corrida dá 4, 3, 2 ou 1 ponto pela posição, e a dupla com mais pontos ganha a copa.",
+      ],
+      tips: [
+        "Toque no ritmo, não o mais rápido possível: um toque a mais conta como tropeço.",
+        "Contem em voz alta, “junta, fora, junta, fora”. Duplas que conversam ficam no passo.",
+        "Uma sequência longa de passadas no ritmo deixa vocês um pouco mais rápidos a cada vez: uma corrida limpa vence uma afobada.",
+      ],
+      faq: [
+        ["Quantas pessoas podem jogar?", "Dois jogadores formam uma dupla. Joguem uma dupla num celular, uma ou duas num teclado, ou de 2 a 8 pessoas online, duas por dupla. O Hops corre nas raias vazias e faz dupla com quem chega sozinho."],
+        ["Como ganhar uma corrida de três pernas?", "Ficando no passo: os dois mexem juntas as pernas amarradas e depois juntas as de fora, numa contagem constante. Passos curtos e iguais vencem passos longos e apressados, e conversar (“junta, fora”) mantém vocês unidos."],
+        ["É grátis?", "Sim. É grátis no navegador do celular e do computador, sem download e sem cadastro."],
+        ["Dá para jogar online com amigos?", "Sim. Escolha Online e convide amigos com um link ou código, ou use a partida rápida. Cada um controla uma perna de uma dupla no próprio aparelho."],
+      ],
+    },
+    fireflychoir: {
+      intro:
+        "Firefly Choir é um jogo io de ritmo grátis para 16 jogadores, direto no navegador. Você guia um coro de vaga-lumes por um jardim murado à meia-noite, e o jardim inteiro segue um só ritmo. Pisque na batida e seu coro canta: um anel de luz se espalha e todos os vaga-lumes soltos dentro dele se juntam a você. Continue piscando no ritmo para fazer uma sequência, porque quanto mais longa, mais forte o canto, e um canto mais forte perto de outro coro rouba vaga-lumes dele. Se piscar fora do ritmo, a sequência quebra e você perde uma batida: quem vence é o ritmo, não a pressa. Jogue e você cai num jardim que já está rolando, ou abra uma sala de festa e chame os amigos. Sem tempo limite, sem download e sem cadastro.",
+      howTo: [
+        "Guie seu vaga-lume com o mouse, as setas ou WASD. No celular, arraste em qualquer parte do jardim e seu coro vira para lá.",
+        "Escute a batida ou olhe o anel pontilhado em volta do seu coro: ele fecha em você a cada batida, e os pontos embaixo contam as batidas de cada frase.",
+        "Pisque na batida com Espaço, um clique ou o botão redondo Piscar no celular. Seu coro canta e todos os vaga-lumes soltos dentro do anel de luz se juntam.",
+        "Pisque batida após batida para fazer uma sequência. Cada piscada no ritmo toca uma nota mais alta, seu anel vai mais longe e seu canto fica mais forte.",
+        "Cante perto de outro coro com um canto mais forte e alguns vaga-lumes dele passam para você. Uma piscada fora do ritmo quebra a sequência e te silencia por uma batida, e um coro que para de cantar vai se espalhando.",
+        "Se for vencido quando seu coro estiver quase no fim, ele se espalha e você vê seu resumo: seu maior coro, quanto do jardim iluminou, sua melhor sequência e seu tempo.",
+      ],
+      tips: [
+        "Conte junto: um, dois, três, quatro. Uma piscada firme em cada batida vale muito mais que tocar rápido, que só te silencia.",
+        "Só vá para cima de outro coro quando a sua sequência for maior que a dele. Confira antes de chegar perto.",
+        "Coros muito grandes voam mais devagar e são fáceis de alcançar. Um coro pequeno com uma sequência longa pode roubar de um gigante.",
+        "Continue piscando mesmo sem nada por perto. A sequência fica pronta para a próxima briga e o coro não se espalha.",
+        "Ligue o som: a batida toca baixinho e as notas que você canta sobem com a sequência, então dá para ouvir quando está no ritmo.",
+      ],
+      faq: [
+        ["O que é Firefly Choir?", "Firefly Choir é um jogo io de navegador que se joga no ritmo. Cada jogador guia um coro de vaga-lumes, e piscar no ritmo é como você junta mais e rouba de outros coros."],
+        ["Tocar rápido ajuda?", "Não. Uma piscada fora do ritmo quebra a sequência e te silencia até a próxima batida passar, então o ritmo constante sempre vence."],
+        ["Quantas pessoas jogam num jardim?", "Dezesseis coros. O pessoal entra quando quiser e o Hops guia cada coro livre, então o jardim está sempre cheio."],
+        ["Como jogo com amigos?", "Escolha Sala de festa, chame os amigos pelo link ou código e escolha quantos lugares são para pessoas. Cada um guia o próprio coro."],
+        ["Firefly Choir é grátis?", "Sim. É grátis no navegador do celular, tablet e computador, sem download e sem cadastro. Entre na sua conta para colocar seu maior coro no ranking."],
+      ],
+    },
+    kitefight: {
+      intro:
+        "Kite Fight é um jogo de pipa online grátis para 16 jogadores em duplas, direto no navegador. Sua pipa voa sobre um mar dourado de nuvens e deixa a linha atrás dela. Pegue carretéis para aumentar a linha e corte as pipas rivais passando pela linha delas. A parte dourada de cada linha, logo perto da pipa, é o pescoço: passe por ali e aquela pipa vai embora de vez. Passe pela linha mais atrás e só a ponta velha cai, em forma de carretéis que qualquer um pode pegar. Jogue agora e você entra num céu que já está rolando, ou abra uma sala e chame os amigos. Sem tempo, sem download e sem cadastro.",
+      howTo: [
+        "Guie com o mouse, as setas ou WASD. No celular, arraste em qualquer lugar do céu e a pipa vira para lá.",
+        "Sua pipa nunca para. Por onde ela voa fica a linha, e a linha tem o tamanho do número no alto da tela.",
+        "Passe pelos carretéis nas nuvens para pegá-los: cada um soma um metro de linha. Os carretéis dourados vêm de linhas cortadas e somem depois de meio minuto.",
+        "Passe pela linha de outra pipa para cortar. No pescoço dourado e brilhante perto da pipa, ela vai embora; mais atrás, você corta a ponta velha e ela cai em carretéis.",
+        "Segure Puxar (Espaço, o botão esquerdo do mouse ou o botão redondo no celular) para voar mais rápido. Puxar gasta linha, então use para fugir e atacar.",
+        "A linha do seu parceiro é sempre segura para você, e a sua para ele. Quando cortam o seu pescoço, aparece o cartão final: sua linha mais longa, as pipas cortadas, o tempo no céu e sua melhor posição.",
+      ],
+      tips: [
+        "Olhe para onde as pipas rivais estão indo, não só onde estão. Se uma virar para o seu pescoço, vire forte ou puxe.",
+        "Linha longa dá pontos, mas também é um alvo grande. Deixe-a enrolada perto do seu parceiro.",
+        "Corte a ponta velha dos rivais quando estiverem perto: os carretéis caem bem na sua frente.",
+        "Ataque o pescoço de lado, não de frente, para o seu próprio pescoço ficar atrás de você.",
+        "Use Puxar em rajadas curtas. Dois segundos na hora certa valem mais que dez de linha desperdiçada.",
+      ],
+      faq: [
+        ["O que é Kite Fight?", "Kite Fight é um jogo io de navegador inspirado no velho corte de pipa, em que cada um tenta cortar a linha do outro. Aqui a linha de cada pipa é o caminho que ela voou, e passar sua pipa por ela corta a linha."],
+        ["O que é a parte dourada da linha?", "É o pescoço: os últimos 15 metros de linha perto de cada pipa. Passe pelo pescoço de um rival e a pipa dele vai embora; mantenha o seu longe das outras pipas."],
+        ["Quantas pessoas jogam no mesmo céu?", "Dezesseis pipas, em oito duplas. O pessoal entra a qualquer hora e o Hops empina em cada lugar vazio, então o céu está sempre cheio."],
+        ["Como jogo com amigos?", "Escolha Sala da galera, chame os amigos pelo link ou código e decida quantos lugares são para pessoas. Amigos em lugares vizinhos empinam na mesma dupla."],
+        ["Kite Fight é grátis?", "Sim. É grátis no navegador do celular, tablet e computador, sem download e sem cadastro. Entre na sua conta para colocar sua linha mais longa no ranking."],
+      ],
+    },
+    goosquad: {
+      intro:
+        "Goo Squad é um jogo io grátis para 16 jogadores em esquadrões de dois, direto no navegador. Cada blob é uma gota brilhante de gosma sobre um tapete de corte verde: saia do território do seu esquadrão, trace uma linha e volte para conquistar tudo o que ela fecha. Esmague rivais tocando as linhas deles, reviva seu parceiro quando ele for esmagado e una as voltas de vocês para conquistas enormes. Ao jogar, você entra numa sala que já está rolando, ou abra uma sala de festa e convide os amigos. Sem cronômetro, sem download e sem cadastro.",
+      howTo: [
+        "Dirija com o mouse, as setas ou WASD. No celular, arraste em qualquer lugar do tapete e seu blob vai para lá.",
+        "No território do seu esquadrão você está seguro. Assim que sai dele, seu blob deixa uma linha de gosma para trás.",
+        "Volte ao seu território e a linha, com tudo o que ela separa da borda do tapete, vira gosma do seu esquadrão. A área listrada mostra o que você conquistaria se voltasse agora.",
+        "Toque a linha de outro esquadrão para esmagar aquele blob. Se alguém tocar a sua linha ou você cruzar a própria, quem é esmagado é você.",
+        "Quando a linha do parceiro encosta na sua, vocês dois conquistam juntos: uma costura. Um blob esmagado deixa um fantasma por 5 segundos; o parceiro o revive encostando nele e um rival o estoura. Dá para reviver só uma vez a cada 45 segundos.",
+        "Quando seu fantasma some, aparece seu cartão: sua maior parte do tapete, quantos você esmagou e quanto tempo durou. Jogar de novo coloca você ao lado do parceiro.",
+      ],
+      tips: [
+        "Comece com voltas curtas que saem e voltam perto: muitas conquistas pequenas e seguras somam rápido.",
+        "Observe quem está perto da sua linha, não só para onde você vai. Volte para casa assim que um rival virar para você.",
+        "Planejem as voltas em dupla: um traça um lado, o outro o outro lado, e vocês se encontram no meio para costurar.",
+        "Os rivais ficam mais expostos longe do território deles, com uma linha longa atrás. É a hora de cortá-la.",
+        "Fique perto o bastante do parceiro para revivê-lo; um blob revivido mantém o território e ganha um escudo de 3 segundos.",
+      ],
+      faq: [
+        ["O que é um jogo io?", "Um jogo io é um jogo multijogador rápido de navegador em que muitos jogadores dividem um mapa e você pode entrar a qualquer momento. Goo Squad é um jogo io de território: você cresce traçando voltas e perde terreno se alguém cortar sua linha."],
+        ["Quantas pessoas jogam numa sala?", "Dezesseis: oito esquadrões de dois. Numa sala de festa seus amigos ocupam lugares e o Hops preenche os vazios, então a sala está sempre cheia."],
+        ["Como jogo com amigos?", "Escolha Sala de festa, convide os amigos com o link ou o código e escolha quantos lugares são para pessoas. Amigos em lugares vizinhos ficam no mesmo esquadrão."],
+        ["O jogo tem cronômetro?", "Não. Como outros jogos io, ele não para: você joga até ser esmagado e depois entra de novo."],
+        ["Goo Squad é grátis?", "Sim. É grátis no navegador do celular, tablet e computador, sem download e sem cadastro. Entre na sua conta para pôr seu maior território no ranking."],
+      ],
+    },
+    huddleup: {
+      intro:
+        "Huddle Up é um jogo de festa online grátis para 2 a 8 amigos, direto no navegador. Cada um joga com um amiguinho redondo de argila, e uma fase só termina quando todos passaram pela porta. Caixas pesadas precisam de vários empurrando juntos, beiradas altas pedem alguém subindo na cabeça de outro, e placas só seguram os portões abertos enquanto alguém fica em cima. Joguem até quatro num teclado, dois num celular na horizontal ou de 2 a 8 online, cada um no seu aparelho. Dez fases feitas à mão nas Colinas do Pôr do Sol, sem download.",
+      howTo: [
+        "Ande para os lados e pule. Num teclado, o jogador 1 usa A, D e W; o 2, as setas; o 3, J, L e I; e o 4, F, H e T. Num celular na horizontal, cada amigo tem os botões do seu lado.",
+        "Pegue a chave e leve até a porta. Quando ela abre, todo mundo precisa entrar: a fase acaba quando o último passa.",
+        "Cada caixa mostra quantos precisam empurrá-la juntos (nunca mais do que estão jogando). Num buraco ela vira ponte; encostada numa beirada, vira degrau.",
+        "Se uma beirada estiver alta demais, um amigo fica parado e outro pula na cabeça dele e sobe.",
+        "As placas seguram o portão aberto, ou a ponte no lugar, só enquanto houver amigos suficientes ou uma caixa em cima. Os espinhos mandam quem encostar de volta ao começo.",
+      ],
+      tips: [
+        "Conversem antes de andar: quase toda fase pede alguém esperando numa placa ou servindo de degrau.",
+        "Não suba num amigo que vai pular: seu peso impede o pulo dele.",
+        "Três estrelas: todo mundo dentro, ninguém cai e vocês batem o tempo da fase.",
+      ],
+      faq: [
+        ["Quantas pessoas podem jogar Huddle Up?", "De 2 a 8. Até quatro num teclado, dois num celular ou de 2 a 8 online, cada um no seu aparelho."],
+        ["Como jogar online?", "Escolha Online e convide os amigos com um link ou código, ou use a partida rápida para achar um grupo. Cada um controla o seu amigo."],
+        ["Huddle Up é grátis?", "Sim. É grátis no navegador do celular e do computador, sem download e sem cadastro."],
+        ["E se alguém sair no meio da fase?", "A fase continua com quem ficou, e as caixas e placas pedem menos amigos."],
+      ],
+    },
+    cindercove: {
+      intro:
+        "Cinder Cove é um jogo de fogo e água grátis para dois, direto no navegador. Wick é feito de fogo e Drip é feita de água: Wick anda pela lava, Drip pelo mar, e vocês só passam por cada ilha ajudando um ao outro. Joguem num teclado (WASD e setas), num celular deitado com um controle para cada, ou online em dois aparelhos, com o link de um amigo ou uma partida rápida. Dez fases feitas à mão nas Ilhas do Farol, sem download.",
+      howTo: [
+        "Wick anda com A e D e pula com W. Drip usa as setas. No celular deitado, os botões do Wick ficam à esquerda e os da Drip à direita.",
+        "A lava não machuca o Wick e o mar não machuca a Drip. Se um pisar na poça do outro, os dois voltam ao início. O piche roxo manda qualquer um de volta.",
+        "Wick pega as faíscas laranja e Drip pega as pérolas azuis.",
+        "Pise numa placa para abrir o portão dela ou acender a ponte de luz. Muitas vezes um segura a placa enquanto o outro passa.",
+        "Quando o Wick fica num respiradouro, o vapor sobe e leva a Drip para cima. Terminem com cada um na sua porta: a do sol para o Wick e a das ondas para a Drip.",
+      ],
+      tips: [
+        "Conversem: quase todas as fases pedem que um espere numa placa ou num respiradouro enquanto o outro anda.",
+        "A poça do outro nunca é mais larga que um pulo: pegue impulso.",
+        "Três estrelas: chegar em casa, pegar todas as faíscas e pérolas e bater o tempo da fase.",
+      ],
+      faq: [
+        ["Cinder Cove é um jogo de fogo e água?", "Sim. É um jogo cooperativo original de fogo e água feito para o GameLake: um é fogo, o outro é água, e cada um só atravessa as próprias poças."],
+        ["Dá para jogar em dois aparelhos?", "Sim. Escolha Online e mande o link para o seu amigo, ou use a partida rápida para jogar com alguém novo. Cada um controla seu personagem no próprio aparelho."],
+        ["Dá para jogar a dois num celular?", "Sim. Deite o celular: os botões do Wick ficam à esquerda e os da Drip à direita."],
+        ["Cinder Cove é parecido com Fireboy and Watergirl?", "Se você curte quebra-cabeças de fogo e água como Fireboy and Watergirl, Cinder Cove segue a mesma ideia: dois amigos, um de fogo e um de água, cada um com suas poças, gemas e porta. É um jogo original, com personagens e fases próprios, e não faz parte dessa série."],
       ],
     },
     heartstring: {
@@ -812,15 +1296,15 @@ const pt: GuideSet = {
       howTo: [
         "Olhe as dezesseis palavras e encontre quatro que tenham algo em comum: um tipo de coisa, uma palavra que completa uma expressão ou um padrão escondido.",
         "Toque nas quatro palavras e depois em Conferir. Se acertar, elas viram uma barra colorida com o nome do grupo.",
-        "Cada erro custa uma das suas quatro vitórias-régias. Se três das quatro estavam certas, o Hops avisa que falta uma.",
-        "Os grupos têm quatro níveis, em verde-limão (o mais fácil), turquesa, laranja e violeta (jogo de palavras). Fácil usa os dois primeiros; Médio, um de cada; Difícil, os mais complicados.",
+        "Cada erro custa uma das suas quatro tachinhas vermelhas. Se três das quatro estavam certas, o Hops avisa que falta uma.",
+        "Os grupos têm quatro níveis, em amarelo (o mais fácil), verde, azul e rosa (jogo de palavras). Fácil usa os dois primeiros; Médio, um de cada; Difícil, os mais complicados.",
         "Embaralhar muda as palavras de lugar e muitas vezes revela uma ligação. Com Me ensina, o Hops diz o grupo mais fácil que falta e uma das palavras dele.",
       ],
       tips: [
         "Ache primeiro uma palavra que só possa ir num grupo e monte o grupo a partir dela.",
         "Cuidado com as pegadinhas: se cinco palavras parecem caber num grupo, uma delas é de outro.",
         "Fale as palavras com um espaço antes ou depois, como PEIXE-___ ou ___ DO MAR.",
-        "Olhe dentro das palavras longas: elas podem esconder bichos, números ou outras palavras. O grupo violeta costuma ser jogo de palavras.",
+        "Olhe dentro das palavras longas: elas podem esconder bichos, números ou outras palavras. O grupo rosa costuma ser jogo de palavras.",
       ],
       faq: [
         ["Como se joga Agrupar Palavras?", "Você precisa achar quatro grupos de quatro palavras com algo em comum. Escolha quatro palavras e confira; pode errar quatro vezes antes de a rodada acabar."],
@@ -848,15 +1332,17 @@ const pt: GuideSet = {
         ["Tem palavras cruzadas novas todo dia?", "Sim. As palavras cruzadas do Diário mudam à meia-noite e são iguais para todos os jogadores, com ranking próprio."],
         ["As palavras cruzadas são grátis?", "Sim, totalmente grátis no navegador, sem baixar nada e sem precisar criar conta."],
         ["Em quais idiomas estão as dicas?", "Inglês, espanhol, português, turco, francês e alemão. Cada versão tem palavras e dicas próprias, não traduções."],
+        ["Como começar uma palavra cruzada?", "Leia todas as dicas uma vez e preencha primeiro as que você tem certeza, começando pelas palavras curtas. Cada resposta dá letras para as palavras que a cruzam, e o resto fica mais fácil."],
+        ["Como melhorar nas palavras cruzadas?", "Jogue um pouco todo dia: a Diária leva poucos minutos. Use Verificar antes de Revelar para continuar achando a resposta sozinho, e passe do Fácil para o Difícil quando o Fácil ficar rápido."],
       ],
     },
     bubbleshooter: {
       intro:
-        "Jogue Bubble Shooter grátis online, o clássico jogo de bolinhas: mire com o lançador brilhante, quique nas paredes e junte três bolinhas da mesma cor para estourá-las. Fases sem fim num tabuleiro noturno e tranquilo, cada uma com seu objetivo e um número limitado de tiros: limpar o tabuleiro, salvar as tartaruguinhas presas, derrubar bolinhas ou fazer pontos. Bolinhas especiais, power-ups que você ganha jogando e até três estrelas por fase. Sem download e feito para o celular.",
+        "Jogue Bubble Shooter grátis online, o clássico jogo de bolinhas: mire com o lançador brilhante, quique nas paredes e junte três bolinhas da mesma cor para estourá-las. Fases sem fim num tabuleiro noturno e tranquilo, cada uma com seu objetivo e um número limitado de tiros: limpar o tabuleiro, salvar as lanternas presas, derrubar bolinhas ou fazer pontos. Bolinhas especiais, power-ups que você ganha jogando e até três estrelas por fase. Sem download e feito para o celular.",
       howTo: [
         "Arraste em qualquer lugar acima do lançador para mirar e solte para atirar. Na tela de toque você também pode deslizar o dedo para os lados na faixa de baixo (onde ficam as caçapas) e soltar ali, assim o polegar nunca cobre a linha de mira. No computador, as setas miram e a barra de espaço atira.",
         "Sua bolinha gruda onde encosta em outra bolinha ou no teto. Junte três ou mais da mesma cor e elas estouram. As bolinhas que ficam sem nada segurando caem nas cinco caçapas de pontos lá embaixo, que valem 100, 250, 500, 250 e 100 pontos.",
-        "Cada fase mostra lá em cima o objetivo e os tiros restantes: limpar o tabuleiro, salvar as tartaruguinhas presas (fazendo as bolhas delas caírem), derrubar um número de bolinhas ou chegar a uma pontuação. Os tiros que sobram quando você vence dão bônus.",
+        "Cada fase mostra lá em cima o objetivo e os tiros restantes: limpar o tabuleiro, salvar as lanternas presas (fazendo as bolhas delas caírem), derrubar um número de bolinhas ou chegar a uma pontuação. Os tiros que sobram quando você vence dão bônus.",
         "Toque no lançador (ou aperte S) para trocar pela próxima bolinha. Só aparecem cores que ainda estão no tabuleiro.",
         "As bolinhas especiais vão chegando aos poucos: bomba, arco-íris, estrela, gelo e acorrentada. Seus power-ups (Bola de fogo, Bomba, Arco-íris e Mira longa) ficam embaixo do tabuleiro: toque num deles, ou aperte de 1 a 4, para carregar.",
         "Nas fases mais avançadas o teto desce uma fileira a cada poucos tiros (no Difícil desde a primeira fase). Se uma bolinha passar da linha de baixo, ou se os tiros acabarem antes do objetivo, é só tentar a fase de novo.",
@@ -873,7 +1359,7 @@ const pt: GuideSet = {
       faq: [
         ["Como se ganha no Bubble Shooter?", "Cumpra o objetivo da fase antes de acabarem os tiros e antes que alguma bolinha passe da linha de baixo. Limpar o tabuleiro inteiro sempre vence, seja qual for o objetivo. Mire nas bolinhas que seguram grupos grandes: tudo o que está pendurado nelas cai de uma vez."],
         ["Quantas fases existem?", "Não tem fim. Fácil, Médio e Difícil são cada um uma jornada própria de fases 1, 2, 3 e assim por diante, e seu progresso e suas estrelas ficam salvos separadamente em cada um. Cada fase é criada a partir de uma forma (fileiras, coração, losango, arco, colunas, zigue-zague, funil, anéis ou asas) e é igual para todos os jogadores. A dificuldade sobe aos poucos, e a cada 10 fases vem uma fase de chefão mais difícil."],
-        ["Como salvo as tartarugas?", "As tartaruguinhas ficam presas em bolhas que não combinam com nenhuma cor. Para salvar uma, faça a bolha dela cair: estoure ou corte as bolinhas que ligam ela ao teto e ela se solta. Olhe para o que segura a tartaruga, não para a tartaruga."],
+        ["Como salvo as lanternas?", "As lanternas ficam presas em bolhas que não combinam com nenhuma cor. Para salvar uma, faça a bolha dela cair: estoure ou corte as bolinhas que ligam ela ao teto e ela se solta. Olhe para o que segura a lanterna, não para a lanterna."],
         ["O que fazem as bolinhas especiais?", "A bomba explode dois anéis de bolinhas em volta quando seu tiro encosta nela ou quando algo do lado dela estoura. O arco-íris entra em qualquer grupo de cor. A estrela estoura todas as bolinhas da cor com que você acerta nela. O gelo não combina até que uma bolinha do lado estoure e o descongele. A acorrentada continua presa mesmo quando tudo em volta se solta, até que uma bolinha do lado dela estoure."],
         ["Como ganho power-ups?", "Você começa com alguns e ganha mais jogando, nunca pagando: ao terminar uma fase com 3 estrelas pela primeira vez, ao terminar cada 5.ª fase e ao vencer o desafio diário. A Bola de fogo atravessa todas as bolinhas no caminho, quicando nas paredes; a Bomba explode onde cai; o Arco-íris estoura todos os grupos de cor que toca; a Mira longa mostra a linha de mira inteira e onde a bolinha vai parar por 4 tiros."],
         ["Como funcionam as estrelas?", "Vencer uma fase dá uma estrela. A barra de estrelas lá em cima mostra os pontos para a segunda e a terceira. Quedas grandes, a caçapa do meio, combos e tiros que sobram (cada um dá bônus) são o que rende três."],
@@ -912,7 +1398,7 @@ const pt: GuideSet = {
       intro:
         "Jogue Travessia do Rio grátis online: leve raposas e galinhas para o outro lado do rio em um barquinho, sem que ninguém seja comido. Um quebra-cabeça de lógica tranquilo com sete fases, do fazendeiro e da raposa até seis pares, estrelas conforme o mínimo possível de travessias, um rio diário e um botão Me ensina que mostra a próxima travessia. Sem download, feito para o celular.",
       howTo: [
-        "Todos começam na margem de partida, à esquerda. Toque em um animal para pô-lo no barco ou toque nele de novo, já no barco, para tirá-lo.",
+        "Todos começam na margem de partida (à esquerda no computador, embaixo no celular). Toque em um animal para pô-lo no barco ou toque nele de novo, já no barco, para tirá-lo.",
         "Aperte Atravessar o rio. O barco navega até a outra margem e os animais desembarcam.",
         "Nunca deixe numa margem mais raposas que galinhas, ou as galinhas são comidas. O Hops avisa e a travessia não conta.",
         "O barco só leva alguns animais (o número aparece na tela) e não navega sem ninguém a bordo. Na primeira fase o fazendeiro rema, então o barco pode ir vazio, e a raposa nunca pode ficar sozinha com a galinha, nem a galinha com o milho.",
@@ -935,10 +1421,10 @@ const pt: GuideSet = {
     },
     snake: {
       intro:
-        "O clássico jogo da cobrinha num lago pintado à mão. Guie a cobrinha, coma maçãs, frutinhas e flores de lótus douradas, e cresça o máximo que puder sem morder o próprio rabo.",
+        "O clássico jogo da cobrinha num gramado de jardim. Guie a cobrinha, coma maçãs, frutinhas e peras douradas, e cresça o máximo que puder sem morder o próprio rabo.",
       howTo: [
         "Deslize o dedo no tabuleiro, use as setas ou WASD, ou toque no controle da tela para virar.",
-        "Maçãs e frutinhas valem 10 pontos e aumentam a cobrinha em um. A lótus dourada vale 50 e faz você crescer três.",
+        "Maçãs e frutinhas valem 10 pontos e aumentam a cobrinha em um. A pera dourada vale 50 e faz você crescer três.",
         "Coma uma atrás da outra, bem rápido, para montar um combo multiplicador de até ×5.",
         "No Fácil e no Médio, você atravessa as bordas e sai do outro lado. No Difícil as bordas são paredes, e a cobrinha fica no máximo da velocidade.",
         "O jogo acaba quando a cobrinha morde a si mesma (ou bate numa parede no Difícil). Chegue ao tamanho 10 para contar como vitória.",
@@ -946,19 +1432,21 @@ const pt: GuideSet = {
       tips: [
         "Quando estiver comprida, fique pelas beiradas do tabuleiro e deixe o meio livre.",
         "Planeje a curva antes de chegar na comida, não em cima dela; uma virada brusca em alta velocidade é o que acaba com a maioria das partidas.",
-        "As lótus douradas não ficam muito tempo. Vá atrás delas quando o caminho estiver livre, não por uma passagem apertada.",
+        "As peras douradas não ficam muito tempo. Vá atrás delas quando o caminho estiver livre, não por uma passagem apertada.",
       ],
       faq: [
         ["Dá para jogar o jogo da cobrinha no celular?", "Sim. Deslize o dedo em qualquer parte do tabuleiro para virar, ou use as setas na tela."],
         ["O jogo da cobrinha é grátis?", "Sim. Jogue grátis no navegador, sem baixar nada. Seu recorde fica salvo para cada velocidade."],
         ["Qual é a diferença entre as velocidades?", "O Fácil é lento e deixa atravessar as bordas, o Médio é mais rápido, e o Difícil é o mais veloz, com paredes sólidas e mais pontos."],
+        ["Como zerar o Jogo da Cobrinha?", "A cobrinha não tem última fase: o objetivo é a maior pontuação, e chegar a tamanho 10 conta como vitória. Para ir longe, fique nas bordas quando estiver grande e vire antes da comida, não em cima dela."],
+        ["Como funciona o combo?", "Coma a próxima comida logo depois da anterior e o multiplicador sobe até ×5. Se demorar demais, ele volta para ×1."],
       ],
     },
     tictactoe: {
       intro:
         "Jogo da velha num tabuleiro de argila macia: jogue contra o Hops em três níveis, ou passe o celular e desafie um amigo na mesma tela. Você também pode jogar jogo da velha online com um amigo: mande um link e ele entra pelo celular ou computador.",
       howTo: [
-        "Você é o X coral e o Hops joga com o O turquesa. Cada um, na sua vez, coloca uma marca num quadrado vazio.",
+        "Você é o X de giz branco e o Hops joga com o O de giz amarelo. Cada um, na sua vez, coloca uma marca num quadrado vazio.",
         "Faça três marcas em linha (na horizontal, na vertical ou na diagonal) para vencer.",
         "Se os nove quadrados forem preenchidos sem ninguém fazer três em linha, dá empate (deu velha).",
         "Escolha Fácil, Médio ou Difícil contra o Hops, ou 2 jogadores para jogar com um amigo no mesmo aparelho.",
@@ -976,6 +1464,70 @@ const pt: GuideSet = {
         ["O jogo da velha é grátis?", "Sim, é grátis no navegador, sem baixar nada."],
         ["Dá para jogar jogo da velha online com amigos?", "Sim. Escolha Online e depois Jogar com um amigo, e mande o link pelo WhatsApp ou por mensagem. Seu amigo toca no link e a partida começa, no celular ou no computador. A Partida rápida encontra um adversário qualquer, e as suas vitórias contra pessoas entram no ranking Online."],
         ["Precisa criar conta para jogar online?", "Não. É grátis e não tem cadastro: o GameLake cria um nome de convidado para cada jogador automaticamente. Não há chat aberto, só alguns emojis amigáveis. Se quiser, você pode criar uma conta depois para guardar seu progresso em outro aparelho."],
+      ],
+    },
+    karuta: {
+      intro:
+        "Jogue grátis o karuta do Hyakunin Isshu, o jogo de cartas japonês baseado numa coleção de 100 poemas clássicos. O leitor lê um poema e você disputa com o Hops quem toca primeiro a carta com a segunda metade. Com o romaji ligado dá para jogar mesmo sem ler japonês.",
+      howTo: [
+        "Cada lado arruma suas cartas (8, 12 ou 15 conforme a dificuldade). Cada carta mostra só a segunda metade de um poema, em kana.",
+        "O leitor lê um poema: primeiro a primeira metade, depois a segunda. Alguns poemas são de cartas que não estão na mesa: são cartas mortas.",
+        "Toque na carta certa antes do Hops. Se ela estiver do seu lado, sai da mesa; se pegar do lado do Hops, você manda uma das suas para ele.",
+        "Tocar na carta errada, ou em qualquer carta quando uma morta é lida, é falta: o Hops manda uma carta para você e você não pode mais pegar aquele poema.",
+        "Vence quem esvaziar o próprio lado primeiro.",
+      ],
+      tips: [
+        "Cada poema fica decidido depois dos primeiros sons, as sílabas decisivas (kimariji). Ligue a opção para aprendê-las.",
+        "Sete poemas se decidem pelo primeiro som: mu, su, me, fu, sa, ho, se. Aprenda esses primeiro.",
+        "No Fácil dá para esperar a segunda metade; no Difícil o Hops toca logo depois das sílabas decisivas.",
+      ],
+      faq: [
+        ["O que é o Hyakunin Isshu?", "Uma coleção de 100 poemas de 100 poetas reunida no século XIII. O jogo de cartas, o karuta, é muito popular no Japão, principalmente no Ano-Novo."],
+        ["Preciso saber japonês?", "Não. Ligue o romaji e o leitor e as cartas mostram os poemas em letras latinas."],
+        ["O que são cartas mortas?", "Poemas cujas cartas não estão na mesa. Também são lidos: não toque em nada até aparecer um que você veja."],
+      ],
+    },
+    daifugo: {
+      intro:
+        "Jogue Presidente grátis, o jogo de cartas que no Japão se chama Daifugō (大富豪). Fique sem cartas antes dos outros superando cada jogada, limpe a mesa com um 8 e vire a ordem com uma revolução. Jogue contra três adversários no Fácil, Médio ou Difícil, em 3 ou 5 partidas.",
+      howTo: [
+        "São distribuídas 53 cartas entre quatro jogadores: o baralho de 52 e um coringa. Começa a primeira partida quem tiver o 3 de ouros.",
+        "Quem começa pode jogar uma carta, um grupo do mesmo valor (de 2 a 4) ou uma sequência de 3 ou mais do mesmo naipe. Os próximos devem jogar a mesma forma com valor maior, ou passar.",
+        "O 3 é a menor carta e o 2 a maior; o coringa vale qualquer carta. Quando todos os outros passam, a mesa limpa e quem jogou por último começa de novo.",
+        "Qualquer jogada com um 8 limpa a mesa na hora. Quatro iguais fazem uma revolução: até a próxima, as cartas baixas vencem as altas.",
+        "O primeiro a acabar vira Presidente, depois Vice-presidente, Pobre e Mendigo. Na partida seguinte o Mendigo dá suas 2 melhores cartas ao Presidente e recebe 2; o Pobre e o Vice-presidente trocam 1.",
+      ],
+      tips: [
+        "Livre-se cedo das cartas baixas soltas, enquanto os outros ainda jogam baixo.",
+        "Guarde um 2 ou o coringa para retomar a mão quando precisar.",
+        "Conte os coringas e os 2 já jogados: quando acabarem, seus ases mandam.",
+      ],
+      faq: [
+        ["Presidente é o mesmo que Daifugō?", "Sim. Daifugō (大富豪) é o nome japonês; em muitos países se chama Presidente."],
+        ["O que faz um 8?", "Qualquer jogada com um 8 encerra a rodada na hora e você começa de novo."],
+        ["O que é uma revolução?", "Jogar quatro iguais inverte a ordem: o 3 vira a carta mais forte e o 2 a mais fraca, até outra revolução."],
+      ],
+    },
+    koikoi: {
+      intro:
+        "Jogue Koi-Koi grátis, o clássico para dois do hanafuda (as cartas de flores japonesas). Junte cartas do mesmo mês, forme combinações chamadas yaku e, quando fizer uma, decida: parar e marcar ou pedir koi-koi e continuar atrás de mais. Jogue contra o Hops no Fácil, Médio ou Difícil por 3, 6 ou 12 meses.",
+      howTo: [
+        "As 48 cartas mostram flores de 12 meses, quatro de cada. Cada jogador recebe 8 cartas e outras 8 ficam viradas para cima na mesa.",
+        "Na sua vez jogue uma carta. Se houver na mesa outra da mesma flor (mês), você leva as duas; se duas combinarem, escolha uma; se três combinarem, leve as quatro. Senão, sua carta fica na mesa.",
+        "Depois a carta de cima do monte é virada e faz o mesmo.",
+        "As cartas levadas formam combinações (yaku): Três luzes, Trevo-cervo-borboletas, as fitas vermelhas com poema, as fitas azuis, 5 animais, 5 fitas, 10 simples e mais.",
+        "Ao fazer uma combinação nova você escolhe: Parar para marcar agora ou Koi-koi para continuar. Se o Hops marcar antes depois do seu koi-koi, você fica sem nada. 7 pontos ou mais valem o dobro.",
+      ],
+      tips: [
+        "As luzes e o copo de saquê valem mais: leve-os sempre que puder.",
+        "Olhe as cartas do Hops: se falta uma para ele fechar uma combinação, leve-a ou não a deixe na mesa.",
+        "Peça koi-koi cedo com pouco ponto; pare quando o Hops estiver perto de uma combinação ou sua mão estiver acabando.",
+      ],
+      faq: [
+        ["Como se joga Koi-Koi?", "Jogue uma carta para levar outra do mesmo mês da mesa, depois vire a do monte e faça o mesmo. Forme yaku e, ao fazer um, pare ou peça koi-koi."],
+        ["O que significa koi-koi?", "Significa «vem, vem»: você continua para marcar mais. Se o adversário marcar antes, você não marca nada no mês."],
+        ["Quais são os melhores yaku?", "Cinco luzes (10 pontos), Quatro luzes (8), Quatro luzes com chuva (7) e depois Três luzes, Trevo-cervo-borboletas e as fitas (5 cada)."],
+        ["É jogo de aposta?", "Não. Aqui o Koi-Koi é jogado só por pontos contra o Hops. Nada é apostado nem comprado."],
       ],
     },
     gomoku: {
@@ -1008,7 +1560,7 @@ const pt: GuideSet = {
         "4 em Linha online grátis contra o Hops ou um amigo. Solte suas peças, bloqueie o adversário e seja o primeiro a ligar quatro em linha. É o clássico jogo que muita gente conhece como Lig 4. Você também pode jogar 4 em Linha online com um amigo: mande um link e ele entra pelo celular ou computador.",
       howTo: [
         "Toque numa coluna para soltar uma peça. Ela cai até o espaço vazio mais baixo.",
-        "Você joga com as peças verdes e o Hops com as laranja. Cada um solta uma peça por vez.",
+        "Você joga com as peças vermelhas e o Hops com as amarelas. Cada um solta uma peça por vez.",
         "Ligue quatro peças suas em linha, na horizontal, na vertical ou na diagonal, para vencer.",
         "Se o tabuleiro encher sem ninguém ligar quatro, dá empate. Escolha Fácil, Médio ou Difícil, ou 2 jogadores no mesmo aparelho.",
       ],
@@ -1142,13 +1694,13 @@ const pt: GuideSet = {
     },
     ludo: {
       intro:
-        "Jogue Ludo grátis online contra o Hops e os amigos da lagoa, ou passe o celular para 2 a 4 jogadores. Jogue o dado, leve suas quatro peças pela lagoa de vitórias-régias e chegue em casa primeiro. Você também pode jogar Ludo online com amigos, de 2 a 4 jogadores: mande um link e eles entram pelo celular ou computador.",
+        "Jogue Ludo grátis online contra o Hops e os amigos dele, ou passe o celular para 2 a 4 jogadores. Jogue o dado, leve suas quatro peças pelo tabuleiro e chegue em casa primeiro. Você também pode jogar Ludo online com amigos, de 2 a 4 jogadores: mande um link e eles entram pelo celular ou computador.",
       howTo: [
         "Escolha Fácil, Médio ou Difícil para jogar contra 1 a 3 bots, ou Amigos para 2 a 4 pessoas no mesmo aparelho. Escolha o número de jogadores e toque em Começar.",
-        "Toque no dado para jogar. Você precisa tirar 6 para levar uma peça da sua lagoa até a casa de saída.",
+        "Toque no dado para jogar. Você precisa tirar 6 para levar uma peça da sua base até a casa de saída.",
         "Toque numa peça brilhando para andar o número que saiu. Se só houver um movimento possível, ela anda sozinha.",
-        "Com 6 você joga de novo, mas três 6 seguidos fazem você perder a vez. Pare em cima de uma peça rival para mandá-la de volta para a lagoa dela. Estrelas e casas de saída são seguras.",
-        "Dê uma volta na lagoa e suba pela sua reta colorida. É preciso o número exato para chegar em casa. Vence quem levar as quatro peças primeiro.",
+        "Com 6 você joga de novo, mas três 6 seguidos fazem você perder a vez. Pare em cima de uma peça rival para mandá-la de volta para a base dela. Estrelas e casas de saída são seguras.",
+        "Dê uma volta no tabuleiro e suba pela sua reta colorida. É preciso o número exato para chegar em casa. Vence quem levar as quatro peças primeiro.",
       ],
       tips: [
         "Use os 6 para tirar peças cedo: com mais peças no tabuleiro, você tem mais opções a cada jogada.",
@@ -1203,9 +1755,9 @@ const pt: GuideSet = {
     },
     spacerocks: {
       intro:
-        "Rochas Espaciais é um jogo de nave grátis: pilote a pequena nave de vitória-régia do Hops por um céu estrelado sobre a lagoa e quebre as rochas antes que elas batam em você. As rochas grandes se partem em médias, as médias em pequenas, e discos voadores aparecem para atirar de volta. Jogue no celular ou no computador, encare a onda diária ou dispute online com um amigo.",
+        "Rochas Espaciais é um jogo de nave grátis: pilote uma nave de neon por um céu estrelado do espaço profundo e quebre as rochas antes que elas batam em você. As rochas grandes se partem em médias, as médias em pequenas, e discos voadores aparecem para atirar de volta. Jogue no celular ou no computador, encare a onda diária ou dispute online com um amigo.",
       howTo: [
-        "Gire com as setas para a esquerda e para a direita (ou A e D), voe com a seta para cima (ou W) e atire com Espaço. No celular, escolha Mirar (toque no céu onde quer atirar e o Hops vira e atira sozinho) ou Controle (girar e voar à esquerda, Atirar à direita).",
+        "Gire com as setas para a esquerda e para a direita (ou A e D), voe com a seta para cima (ou W) e atire com Espaço. No celular, escolha Mirar (toque no céu onde quer atirar e a nave vira e atira sozinha) ou Controle (girar e voar à esquerda, Atirar à direita).",
         "A nave continua deslizando quando você solta Voar, como no espaço. Para frear, vire e voe para o outro lado.",
         "Tudo dá a volta: saia por uma borda e você volta pela borda oposta. As rochas e os tiros também.",
         "Rochas grandes valem 20 pontos e se partem em duas, as médias 50 e as pequenas 100. Um disco grande vale 200 e um pequeno 1.000.",
@@ -1253,7 +1805,7 @@ const pt: GuideSet = {
         ["Para que servem as caixas ??", "Passe por uma para ganhar um item. Sua bolsa guarda três: uma Bola fantasma (atravessa batentes, moinhos e obstáculos que se movem por uma tacada), um Buraco ímã (o buraco puxa a bola de mais longe), uma Bola grudenta (para antes) e um Mulligan (repete sua última tacada)."],
         ["Dá para jogar mini golf com amigos?", "Sim. Escolha Online e compartilhe o link: até 8 jogadores tacam o mesmo buraco ao mesmo tempo em qualquer percurso, com tempo em cada buraco, e o Hops ocupa os lugares vazios. As bolas se batem e as caixas ? também dão itens de sabotagem: Congelar, Rajada, Neblina, Troca, Lama e Buraco mini. Festa contra o Hops é o mesmo jogo offline contra três Hops."],
         ["Qual é a diferença entre Fácil, Médio e Difícil?", "Os três jogam os 9 buracos. O Fácil mostra pontos por onde a bola vai rolar, rebotes incluídos, e os buracos puxam a bola de mais longe. O Médio tem só a seta de mira (verde fraca, amarela média, vermelha forte). O Difícil tem uma seta branca simples e moinhos e obstáculos móveis mais rápidos, e a bola é recolhida depois de 6 tacadas em vez de 8."],
-        ["Existem outros percursos de mini golf?", "Sim, quatro percursos de 9 buracos, trocados no botão Percursos abaixo do jogo: o Parque das Sebes, gramados com labirintos de sebes, cortadores de grama, aspersores, moinhos e canteiros; a Cidade Neon, labirintos flutuando sobre uma cidade à noite com pás girando, barras laser deslizantes, aceleradores, quedas e uma gosma roxa que freia; as Mesas do Cânion, buracos de quebra-cabeça descendo mesas de rocha vermelha com quedas, rampas de salto, buracos no chão, pontes de tábuas, hélices, vagonetes e pedras rolando; e o Pico Gelado, buracos de inverno que sobem e descem morros nevados, com bolas de neve rolando, bonecos de neve andando, batentes, rinques de gelo e montes de neve. Cada percurso guarda sua própria rodada e seus recordes, e as mesas online podem escolher qualquer um. O Diário é no Parque das Sebes."],
+        ["Existem outros percursos de mini golf?", "Sim, quatro percursos de 9 buracos, escolhidos no mapa dos campos que abre antes de cada partida (e pelo botão Menu): o Parque das Sebes, gramados com labirintos de sebes, cortadores de grama, aspersores, moinhos e canteiros; a Cidade Neon, labirintos flutuando sobre uma cidade à noite com pás girando, barras laser deslizantes, aceleradores, quedas e uma gosma roxa que freia; as Mesas do Cânion, buracos de quebra-cabeça descendo mesas de rocha vermelha com quedas, rampas de salto, buracos no chão, pontes de tábuas, hélices, vagonetes e pedras rolando; e o Pico Gelado, buracos de inverno que sobem e descem morros nevados, com bolas de neve rolando, bonecos de neve andando, batentes, rinques de gelo e montes de neve. Cada percurso guarda sua própria rodada e seus recordes, e as mesas online podem escolher qualquer um. O Diário é no Parque das Sebes."],
         ["Como funcionam os saltos e os precipícios das Mesas do Cânion?", "Uma rampa de salto faz uma bola rápida voar por cima de um precipício ou de um muro; uma bola lenta só passa por cima dela. Os precipícios não têm grade: a bola que rola ou cai dentro de um se perde, custa uma tacada e volta para onde você tacou, como na água. Atravesse pelas pontes de corda ou arrisque o salto."],
         ["Dá para olhar os buracos grandes inteiros?", "Sim. Arraste o percurso para girar a câmera, faça pinça ou use a rodinha para afastar e ver o buraco inteiro, e deslize com dois dedos (ou arraste com o botão direito ou com Shift) para andar pelo percurso. O botão ⟲ traz a câmera de volta para a sua bola."],
         ["Existe um percurso diário de mini golf?", "Sim. O Diário são seis buracos do Parque das Sebes, iguais para todos os jogadores naquele dia, para você comparar pontuações com os amigos."],
@@ -1262,11 +1814,11 @@ const pt: GuideSet = {
     },
     brickbreaker: {
       intro:
-        "Jogue Quebra-Blocos grátis online: mova a raquete cromada, rebata a bola brilhante e quebre todos os blocos sob um pôr do sol neon. Fases sem fim no Fácil, Médio e Difícil com um chefão a cada 10 fases, oito poderes, reações em cadeia de TNT, combos de até ×5, uma fase diária nova todo dia e corridas de pontos online com amigos. Sem download e feito para celular.",
+        "Jogue Quebra-Blocos grátis online: mova a bandeja de madeira, rebata a bola creme e quebre todos os blocos numa cafeteria aconchegante. Fases sem fim no Fácil, Médio e Difícil com um chefão a cada 10 fases, oito poderes, reações em cadeia de TNT, combos de até ×5, uma fase diária nova todo dia e corridas de pontos online com amigos. Sem download e feito para celular.",
       howTo: [
         "Arraste em qualquer lugar para mover a raquete para os lados. No celular, você também pode deslizar o polegar na faixa embaixo do tabuleiro, assim ele nunca cobre a bola. No computador, mova o mouse ou use as setas ou A e D.",
         "Toque, clique ou aperte Espaço para lançar a bola. O ponto da raquete onde ela bate decide o ângulo: o meio manda reto para cima, as pontas mandam para os lados.",
-        "Cumpra o objetivo da fase: limpar o tabuleiro, libertar as tartarugas, pegar as moedas, vencer o chefão ou chegar a uma pontuação. Blocos coloridos quebram com um golpe, os de aço com dois e os de cristal com três. As paredes nunca quebram: mire em volta delas.",
+        "Cumpra o objetivo da fase: limpar o tabuleiro, libertar os gatinhos, pegar as moedas, vencer o chefão ou chegar a uma pontuação. Blocos coloridos quebram com um golpe, os de aço com dois e os de cristal com três. As paredes nunca quebram: mire em volta delas.",
         "Pegue as cápsulas que caem dos blocos quebrados: Raquete larga, Três bolas, Bola lenta, Raquete grudenta, Laser, Bola de fogo, Escudo e Ímã. Desvie das duas ruins: Encolher e Bola rápida.",
         "Se a bola cair lá embaixo, você perde uma vida: são 5 por fase no Fácil e 3 no Médio e no Difícil. Passe de fase para ganhar de 1 a 3 estrelas e abrir a próxima. Aperte P ou Esc para pausar.",
       ],
@@ -1291,19 +1843,19 @@ const pt: GuideSet = {
     },
     pinball: {
       intro:
-        "Um jogo de pinball grátis num lago ao luar, feito para celular e computador. Mande a bola pela pista do farol e pela órbita esquerda, para a Baía dos Juncos e o Redemoinho, prenda três bolas para o multibola, cumpra seis missões e busque o recorde. Três níveis, uma mesa do dia igual para todos e uma corrida online de 3 minutos. É o fliperama clássico, direto no navegador.",
+        "Um jogo de pinball grátis sob um céu estrelado, feito para celular e computador. Mande a bola pela pista do telescópio e pela órbita esquerda, para a Baía do Cometa e o Redemoinho Estelar, prenda três bolas para o multibola, cumpra seis missões e busque o recorde. Três níveis, uma mesa do dia igual para todos e uma corrida online de 3 minutos. É o fliperama clássico, direto no navegador.",
       howTo: [
         "Lance a bola com o lançador: arraste para baixo na mesa e solte (ou segure Espaço e solte). Quanto mais puxar, mais forte ela sai.",
         "Toque na metade esquerda ou direita da mesa para levantar aquele flipper; segure para mantê-lo erguido. No teclado use ← e → (ou Z e M).",
-        "Marque pontos nos bumpers, nos alvos, nas órbitas e na Baía dos Juncos. Passe pelas quatro pistas L-A-K-E do topo para subir o multiplicador, até ×5.",
-        "Derrube os três alvos que caem para acender a captura do Redemoinho e mande uma bola para dentro dele para prendê-la. Com três presas começa o multibola: entram mais duas bolas e o Redemoinho paga um jackpot.",
+        "Marque pontos nos bumpers, nos alvos, nas órbitas e na Baía do Cometa. Passe pelas quatro pistas S-T-A-R do topo para subir o multiplicador, até ×5.",
+        "Derrube os três alvos que caem para acender a captura do Redemoinho Estelar e mande uma bola para dentro dele para prendê-la. Com três presas começa o multibola: entram mais duas bolas e o Redemoinho Estelar paga um jackpot.",
         "Se a bola cair entre os flippers ou por uma pista externa de qualquer lado, ela se perde. Você tem 3 bolas (5 no Fácil); o jogo acaba quando a última cai.",
       ],
       tips: [
-        "Novo no pinball? Toque em Me ensina: o Hops marca o próximo alvo, põe um ponto verde no flipper e avisa quando bater. Jogos com ajuda são treino e não contam para o recorde.",
+        "Novo no pinball? Toque em Me ensina: o Hops marca o próximo alvo, põe um ponto dourado no flipper e avisa quando bater. Jogos com ajuda são treino e não contam para o recorde.",
         "Segure um flipper erguido para prender a bola e pará-la. Assim dá para mirar com calma.",
         "O ponto do flipper decide o tiro: perto da base a bola sobe quase reta, perto da ponta ela cruza a mesa.",
-        "As pistas laterais são tiros cruzados: o flipper esquerdo para a pista do farol e o direito para a órbita esquerda, batendo perto da ponta. Basta chegar à placa tracejada no pé: o buraco lançador dispara a bola pista acima.",
+        "As pistas laterais são tiros cruzados: o flipper esquerdo para a pista do telescópio e o direito para a órbita esquerda, batendo perto da ponta. Basta chegar à placa tracejada no pé: o buraco lançador dispara a bola pista acima.",
         "Siga a barra de missão acima da mesa: cada missão mostra os próximos tiros que valem a pena e paga um bom bônus quando termina.",
         "Não levante os dois flippers juntos por hábito: isso abre um buraco no meio.",
         "Lance com a força certa para passar pela pista que pisca: é um tiro de habilidade de 5.000 pontos.",
@@ -1313,7 +1865,7 @@ const pt: GuideSet = {
       faq: [
         ["Como se joga pinball?", "Lance a bola com o lançador e mantenha-a em jogo com os dois flippers de baixo. Cada bumper, alvo e pista que ela toca vale pontos. Se a bola passar pelos flippers ela se perde, e quando a última cai o jogo acaba. Vence a maior pontuação."],
         ["Como controlo os flippers no celular?", "Toque e segure a metade esquerda da mesa para o flipper esquerdo e a direita para o direito. Dá para usar os dois polegares. Para lançar, arraste para baixo e solte, ou toque na pista de saída à direita."],
-        ["O que é multibola?", "Derrube os três alvos que caem do meio para acender a captura do Redemoinho e coloque a bola nele para prendê-la. Com três bolas presas, saem mais duas bolas. Enquanto houver mais de uma, o Redemoinho paga um jackpot de 7.500 pontos (vezes o multiplicador), e uma órbita ou um tiro na Baía dos Juncos o acendem de novo."],
+        ["O que é multibola?", "Derrube os três alvos que caem do meio para acender a captura do Redemoinho Estelar e coloque a bola nele para prendê-la. Com três bolas presas, saem mais duas bolas. Enquanto houver mais de uma, o Redemoinho Estelar paga um jackpot de 7.500 pontos (vezes o multiplicador), e uma órbita ou um tiro na Baía do Cometa o acendem de novo."],
         ["O que é um tiro de habilidade?", "Uma das pistas do topo pisca enquanto a bola está no lançador. Lance com a força certa para a bola passar por ela e ganhe 5.000 pontos."],
         ["Esse pinball tem tilt?", "Não. Aqui não dá para empurrar nem sacudir a mesa, então você nunca perde uma bola por isso. No Fácil, o rebote fica sempre aceso e, depois do lançamento, a bola perdida é devolvida por mais tempo."],
         ["Esse pinball é grátis?", "Sim. Jogue grátis no navegador do celular, tablet ou computador, sem download e sem conta."],
@@ -1322,11 +1874,11 @@ const pt: GuideSet = {
     },
     whackamole: {
       intro:
-        "Acerte a Toupeira é o clássico jogo de whack a mole na margem ensolarada de um lago: as toupeiras saem dos buracos de lama e você acerta elas com um martelo de brinquedo antes que se escondam de novo. Toupeiras douradas valem mais, a tartaruga dorminhoca tira pontos e cada rodada dura 60 segundos. Jogue grátis no celular ou no computador, faça a rodada diária ou dispute uma corrida online com um amigo.",
+        "Acerte a Toupeira é o clássico jogo de whack a mole numa barraca de quermesse à noite: as toupeiras saem dos buracos do balcão e você acerta elas com um martelo de brinquedo antes que se escondam de novo. Toupeiras douradas valem mais, a toupeirinha dorminhoca tira pontos e cada rodada dura 60 segundos. Jogue grátis no celular ou no computador, faça a rodada diária ou dispute uma corrida online com um amigo.",
       howTo: [
         "Toque (ou clique) numa toupeira enquanto ela está fora do buraco. No computador você também pode usar as teclas Q W E, A S D e Z X C, uma para cada buraco, na mesma posição dos buracos.",
         "Uma toupeira marrom vale 10 pontos e uma toupeira dourada de coroa vale 50. As douradas se escondem mais rápido, então pegue elas primeiro.",
-        "Não acerte a tartaruga dorminhoca de touca: ela tira 25 pontos e acaba com o seu combo. Deixe ela descer de novo.",
+        "Não acerte a toupeirinha dorminhoca de touca: ela tira 25 pontos e acaba com o seu combo. Deixe ela descer de novo.",
         "Acerte toupeiras seguidas para fazer combo: 5 seguidas dobram seus pontos, 10 triplicam e 20 multiplicam por quatro. Se uma toupeira escapar, o combo recomeça. Tocar num buraco vazio não tira nada.",
         "As toupeiras saem mais rápido e se escondem mais cedo conforme os 60 segundos passam. No fim você ganha estrelas pela pontuação: o Fácil tem 6 buracos, o Médio e o Difícil têm 9.",
       ],
@@ -1334,15 +1886,15 @@ const pt: GuideSet = {
         "Deixe o dedo ou o martelo perto do meio: assim todo buraco fica perto.",
         "Quando houver duas toupeiras de fora, acerte primeiro a que saiu antes. Ela vai se esconder primeiro.",
         "Pegue sempre a toupeira dourada primeiro: ela vale cinco toupeiras marrons, e mais com combo.",
-        "Quando aparecer algo verde, olhe antes de tocar. A tartaruga é mais larga que uma toupeira e usa uma touca azul.",
+        "Quando aparecer uma touca, olhe antes de tocar. A toupeirinha é menor e mais clara que uma toupeira, está de olhos fechados e usa uma touca azul.",
         "O combo vale mais que qualquer toupeira sozinha: com combo de 20, cada toupeira vale 40 pontos.",
-        "Com dificuldade? Ligue o Me ensina: o Hops aponta a próxima toupeira antes de ela sair, avisa da tartaruga e deixa a rodada um pouco mais lenta. Rodadas com ajuda são treino e não contam como recorde.",
+        "Com dificuldade? Ligue o Me ensina: o Hops aponta a próxima toupeira antes de ela sair, avisa da toupeirinha e deixa a rodada um pouco mais lenta. Rodadas com ajuda são treino e não contam como recorde.",
       ],
       faq: [
-        ["Como se joga Acerte a Toupeira (whack a mole)?", "As toupeiras saem dos buracos por um instante e você acerta elas antes que se escondam. Cada toupeira acertada soma pontos. No GameLake a rodada dura 60 segundos, as toupeiras douradas valem 50 pontos, as marrons 10, e acertar a tartaruga tira 25."],
+        ["Como se joga Acerte a Toupeira (whack a mole)?", "As toupeiras saem dos buracos por um instante e você acerta elas antes que se escondam. Cada toupeira acertada soma pontos. No GameLake a rodada dura 60 segundos, as toupeiras douradas valem 50 pontos, as marrons 10, e acertar a toupeirinha tira 25."],
         ["Esse jogo da toupeira é grátis?", "Sim. É grátis no navegador do celular, tablet ou computador, sem download e sem cadastro."],
-        ["Como fazer muitos pontos?", "Faça combos. Cinco acertos seguidos dobram os pontos e vinte seguidos multiplicam por quatro, então não deixar nenhuma toupeira escapar vale mais do que só ser rápido. Pegue todas as douradas e nunca acerte a tartaruga."],
-        ["O que muda no Fácil, Médio e Difícil?", "O Fácil tem 6 buracos e toupeiras lentas que ficam de fora quase dois segundos. O Médio tem 9 buracos e até três toupeiras ao mesmo tempo. O Difícil tem 9 buracos, toupeiras que no fim se escondem em meio segundo e mais tartarugas."],
+        ["Como fazer muitos pontos?", "Faça combos. Cinco acertos seguidos dobram os pontos e vinte seguidos multiplicam por quatro, então não deixar nenhuma toupeira escapar vale mais do que só ser rápido. Pegue todas as douradas e nunca acerte a toupeirinha."],
+        ["O que muda no Fácil, Médio e Difícil?", "O Fácil tem 6 buracos e toupeiras lentas que ficam de fora quase dois segundos. O Médio tem 9 buracos e até três toupeiras ao mesmo tempo. O Difícil tem 9 buracos, toupeiras que no fim se escondem em meio segundo e mais toupeirinhas."],
         ["Dá para jogar com um amigo?", "Sim. Abra a aba Corrida e mande o link para o seu amigo, ou espere uma partida rápida. Vocês dois recebem exatamente as mesmas toupeiras na mesma hora durante 60 segundos, veem a pontuação do outro ao vivo e quem fizer mais pontos vence."],
         ["O que é a rodada diária?", "Todo dia todo mundo joga a mesma rodada Média, com as mesmas toupeiras saindo dos mesmos buracos. Jogue para manter sua sequência diária e comparar pontuações."],
       ],
@@ -1353,7 +1905,7 @@ const pt: GuideSet = {
       howTo: [
         "Arraste seu rebatedor (o verde-limão) na sua metade da mesa: a de baixo no celular, a esquerda no computador. Com mouse, é só mover; também dá para usar W A S D ou as setas. No celular, a tela cheia deixa a mesa maior.",
         "Acerte a pérola (o disco) no gol do Hops, a abertura do outro lado da mesa. O Hops joga com o rebatedor rosa. Você não pode passar da linha do meio, então espere a pérola vir para o seu lado.",
-        "Bata atravessando a pérola em vez de só encostar: a velocidade do rebatedor passa para a pérola. Um golpe muito forte vira um chute potente: a pérola brilha em âmbar, deixa um rastro e a velocidade aparece em km/h. O medidor na borda direita mostra a força do golpe; o placar fica na borda esquerda.",
+        "Bata atravessando a pérola em vez de só encostar: a velocidade do rebatedor passa para a pérola. Um golpe muito forte vira um chute potente: a pérola brilha em âmbar, deixa um rastro e a velocidade aparece em km/h. O medidor na borda direita mostra a força do golpe; o placar brilha nas placas dos jogadores ao lado da mesa.",
         "Faça um movimento de lado ao bater para dar efeito à pérola, e ela faz uma curva no caminho. O efeito vai sumindo, e uma batida na borda tira quase todo ele.",
         "Proteja o seu gol entre os chutes. Fique na linha entre a pérola e o meio do seu gol, um pouco à frente.",
         "Cada gol vale um ponto, e quem sofreu o gol saca em seguida. Quem fizer 7 gols primeiro vence a partida, e o gol da vitória passa de novo em câmera lenta (toque para pular).",
@@ -1382,9 +1934,9 @@ const pt: GuideSet = {
     },
     dinorun: {
       intro:
-        "Jogue o jogo do dinossauro grátis: em Dino Run um dino fofo corre sem parar pela margem do lago. Pule juncos, pedras e troncos, abaixe sob as libélulas e vá o mais longe que puder enquanto a velocidade sobe e o dia vira noite. Funciona no celular e no computador.",
+        "Jogue o jogo do dinossauro grátis: em Dino Run um dino fofo corre sem parar por uma trilha vulcânica. Pule juncos, pedras e troncos, abaixe sob as libélulas e vá o mais longe que puder enquanto a velocidade sobe e o dia vira noite. Funciona no celular e no computador.",
       howTo: [
-        "Toque na margem (ou aperte Espaço ou ↑) para pular. Segure para um pulo mais alto e mais longo: você vai precisar dele nos troncos compridos e em dois obstáculos seguidos.",
+        "Toque na trilha (ou aperte Espaço ou ↑) para pular. Segure para um pulo mais alto e mais longo: você vai precisar dele nos troncos compridos e em dois obstáculos seguidos.",
         "Deslize para baixo (ou aperte ↓, ou o botão de abaixar no celular) para abaixar. Abaixe sob as libélulas na altura da cabeça; as baixas você pula e as altas passam por cima.",
         "Abaixar no ar faz o dino descer rápido, ótimo quando você pulou cedo demais.",
         "Sua pontuação é a distância em metros mais 10 pontos por frutinha. Algumas frutinhas flutuam no alto, então é preciso pular para pegá-las.",
@@ -1407,7 +1959,7 @@ const pt: GuideSet = {
     },
     pingpong: {
       intro:
-        "Jogue ping pong grátis online: trocas rápidas de arcade numa mesa azul de competição sob os holofotes, vista de cima. Deslize a raquete, abra o ângulo com a borda, faça a bola curvar ao bater e marque quando a bola passa a outra raquete. Jogue contra o Hops, a tartaruga, no Fácil, Médio ou Difícil, contra um amigo no mesmo aparelho ou contra alguém online. Quer o esporte de verdade, com quiques na mesa e efeito? Experimente o Tênis de mesa 3D.",
+        "Jogue ping pong grátis online: trocas rápidas de arcade numa mesa azul de competição num ginásio de clube, vista de cima. Deslize a raquete, abra o ângulo com a borda, faça a bola curvar ao bater e marque quando a bola passa a outra raquete. Jogue contra o Hops, a tartaruga, no Fácil, Médio ou Difícil, contra um amigo no mesmo aparelho ou contra alguém online. Quer o esporte de verdade, com quiques na mesa e efeito? Experimente o Tênis de mesa 3D.",
       howTo: [
         "Deslize a raquete pelo seu lado da mesa: arraste em qualquer lugar no celular, ou use o mouse (ou W/S, ↑/↓) no computador. Toque, clique ou aperte Espaço para sacar.",
         "Receba a bola com a raquete. O meio devolve reto; quanto mais perto da borda, mais aberto o ângulo.",
@@ -1510,7 +2062,7 @@ const pt: GuideSet = {
         "Mova a raquete para os lados e para a frente ou para trás: deslize para cima para avançar e para baixo para recuar (no celular, arraste em qualquer lugar da tela; no computador, com o mouse ou as setas). Ela bate na bola onde a encontrar depois do quique, então avance para pegá-la cedo. Toque, clique ou aperte Espaço para sacar.",
         "Bata na bola para que ela quique do outro lado da rede. O meio da raquete é uma devolução segura; a borda manda a bola aberta e pode tirá-la da mesa.",
         "O efeito vem do movimento: empurre a raquete para a frente contra a bola (deslize para cima ou segure ↑) para topspin, mais rápido, baixo e fundo, e puxe para trás (↓) para backspin, mais lento, alto e curto. Deslize para a direita ou a esquerda ao bater e a bola vai para esse lado com efeito lateral, fazendo curva no ar; puxar um pouco para trás já dá backspin.",
-        "Você perde o ponto se a sua bola bater na rede, sair ou não pegar na mesa, ou se a bola quicar duas vezes do seu lado. Bata forte numa bola alta para dar a cortada; suas devoluções num rali também enchem o medidor de força: quando estiver cheio, toque em CORTADA (ou aperte S) e a próxima batida será uma cortada rápida e funda.",
+        "Você perde o ponto se a sua bola bater na rede, sair ou não pegar na mesa, ou se a bola quicar duas vezes do seu lado. Deslize na diagonal (para frente e para um lado) ao bater para dar a cortada; suas devoluções num rali também enchem o medidor de força: quando estiver cheio, toque em CORTADA (ou aperte S) e a próxima batida será uma cortada rápida e funda.",
         "Os sets vão até 11, e é preciso vencer por 2. O saque troca a cada 2 pontos, e a cada ponto a partir do 10–10. Escolha a Turnê, ou Fácil, Médio ou Difícil contra o Hops.",
       ],
       tips: [
@@ -1532,7 +2084,7 @@ const pt: GuideSet = {
     },
     mancala: {
       intro:
-        "Jogue Mancala grátis online num tabuleiro de madeira entalhada que flutua na lagoa. Pegue as pérolas de uma das suas covas e semeie pelo tabuleiro, uma em cada cova. Se a última cair no seu depósito, você joga de novo; se cair numa cova vazia sua, você captura. Jogue contra o Hops no fácil, médio ou difícil, com um amigo na mesma tela ou online, ou resolva o desafio diário.",
+        "Jogue Mancala grátis online num tabuleiro de madeira entalhada. Pegue as pedras de vidro de uma das suas covas e semeie pelo tabuleiro, uma em cada cova. Se a última cair no seu depósito, você joga de novo; se cair numa cova vazia sua, você captura. Jogue contra o Hops no fácil, médio ou difícil, com um amigo na mesma tela ou online, ou resolva o desafio diário.",
       howTo: [
         "O tabuleiro tem duas fileiras de seis covas com quatro pedras em cada e um depósito em cada ponta. Suas covas são a fileira de baixo e seu depósito é o da direita.",
         "Toque numa das suas covas para pegar todas as pedras dela. Elas são semeadas uma a uma nas covas seguintes: para a direita na sua fileira, no seu depósito e depois pela fileira de cima. O depósito do adversário é pulado.",
@@ -1678,9 +2230,9 @@ const pt: GuideSet = {
     },
     chinesecheckers: {
       intro:
-        "Jogue damas chinesas grátis online contra o Hops, e os amigos da lagoa, ou passe o celular entre 2, 3, 4 ou 6 jogadores. Pule com suas dez bolinhas pela estrela de seis pontas e seja o primeiro a encher o triângulo do outro lado. Você também pode jogar damas chinesas online com amigos: mande um link e eles entram de qualquer celular ou computador.",
+        "Jogue damas chinesas grátis online contra o Hops, e os amigos dele, ou passe o celular entre 2, 3, 4 ou 6 jogadores. Pule com suas dez bolinhas pela estrela de seis pontas e seja o primeiro a encher o triângulo do outro lado. Você também pode jogar damas chinesas online com amigos: mande um link e eles entram de qualquer celular ou computador.",
       howTo: [
-        "Escolha Fácil, Médio ou Difícil para jogar contra o Hops (e os amigos da lagoa numa mesa maior), ou Amigos para jogar num só aparelho. Escolha 2, 3, 4 ou 6 jogadores e toque em Começar.",
+        "Escolha Fácil, Médio ou Difícil para jogar contra o Hops (e os amigos dele numa mesa maior), ou Amigos para jogar num só aparelho. Escolha 2, 3, 4 ou 6 jogadores e toque em Começar.",
         "Na sua vez, mova uma bolinha: toque nela (ou arraste) e depois toque num buraco que brilha. Um pontinho é um passo; um anel é um pulo.",
         "Um passo leva a bolinha para um buraco vazio logo ao lado. Um pulo passa por cima de uma bolinha de qualquer cor até o buraco vazio logo atrás dela.",
         "Depois de um pulo você pode continuar pulando de onde caiu, quantas vezes conseguir e em qualquer direção. As bolinhas puladas ficam no tabuleiro: nada é capturado.",
@@ -1740,7 +2292,7 @@ const pt: GuideSet = {
     },
     farkle: {
       intro:
-        "Jogue Farkle online grátis, o clássico jogo de dados de arriscar a sorte, também conhecido como Dez mil. Jogue seis dados, separe os que pontuam e decida: jogue de novo para somar mais ou guarde os pontos antes que um Farkle acabe com a sua vez. Dispute com o Hops, e os amigos da lagoa até 10.000, passe o celular entre 2 e 4 jogadores ou jogue Farkle online com amigos.",
+        "Jogue Farkle online grátis, o clássico jogo de dados de arriscar a sorte, também conhecido como Dez mil. Jogue seis dados, separe os que pontuam e decida: jogue de novo para somar mais ou guarde os pontos antes que um Farkle acabe com a sua vez. Dispute com o Hops e os amigos dele até 10.000, passe o celular entre 2 e 4 jogadores ou jogue Farkle online com amigos.",
       howTo: [
         "Escolha Fácil, Médio ou Difícil para jogar contra 1 a 3 bots, ou Amigos para passar o mesmo aparelho entre 2 e 4 jogadores. Escolha quantos vão jogar e toque em Começar.",
         "Toque em Jogar para lançar seis dados e toque nos dados que pontuam para separá-los: cada 1 vale 100, cada 5 vale 50 e uma trinca vale a face × 100 (três 1 valem 1.000). Tocando um dado de uma trinca, os três são escolhidos.",
@@ -1906,6 +2458,38 @@ const pt: GuideSet = {
         ["Isto é o Okey 101?", "Não. Este é o Okey padrão, em que você bate com a mão completa. O Okey 101, em que se abre com jogos que somam 101 pontos, é outro jogo."],
       ],
     },
+    okey101: {
+      intro:
+        "Jogue 101 Okey grátis online, o jogo turco de pedras em que você abre a mão na mesa: 106 pedras, quatro jogadores e uma corrida para baixar tudo. Você joga com Hops, a tartaruga, e seus amigos Pip e Shelly, sozinho ou em duplas (eşli), e ganha o menor total depois da última mão. Abra com sequências e trincas de 101 pontos, ou cinco pares, e continue acrescentando à mesa até esvaziar seu suporte. Escolha Fácil, Médio ou Difícil, ou jogue online com amigos, até quatro pessoas por mesa.",
+      howTo: [
+        "São 106 pedras: de 1 a 13 em vermelho, amarelo, azul e preto, duas de cada, e dois coringas falsos. Uma pedra é virada como indicador; a seguinte da mesma cor é o okey, e os dois okeys são coringas. Os coringas falsos valem como a pedra do okey.",
+        "Quem começa recebe 22 pedras e joga sem comprar; os outros têm 21. Na sua vez compre do meio, ou pegue a pedra que o jogador à sua esquerda acabou de descartar, mas só se for usá-la na mesa nessa mesma rodada.",
+        "Os jogos são sequências (três ou mais pedras seguidas da mesma cor; o 1 só vale embaixo, então 12-13-1 não conta), trincas (três ou quatro do mesmo número em cores diferentes) e pares (duas pedras iguais).",
+        "Para abrir, baixe numa rodada sequências e trincas que somem 101 ou mais (some os números; o coringa vale a pedra que substitui), ou cinco pares. Toque nas pedras, toque em Baixar para pôr cada jogo na sua bandeja e toque em Abrir quando ela mostrar 101.",
+        "Depois de abrir você pode baixar mais jogos do seu tipo e acrescentar pedras a qualquer sequência ou trinca da mesa: toque numa pedra e depois no jogo que brilha. Ninguém acrescenta a pares, e um coringa na mesa fica onde está.",
+        "Termine cada rodada descartando uma pedra. Descartar um coringa, ou uma pedra que encaixa na mesa, custa 101 pontos. Baixe todas as pedras menos uma e descarte a última para vencer a mão: −101 para você, e os outros somam o que sobrou (202 se não abriram). Bater com o okey ou depois de abrir com pares dobra tudo; baixar tudo numa rodada (elden) vale −202.",
+      ],
+      tips: [
+        "Conte antes de abrir: o botão Jogos arruma suas melhores sequências e trincas para você ver quanto falta para 101.",
+        "Pedras altas abrem mais rápido: uma trinca de 13 vale 39 sozinha. Mas pedras altas que sobram na mão são as que mais custam quando alguém bate.",
+        "Guarde o okey para a abertura: ele junta duas metades de uma sequência, e um coringa que sobra na mão custa 101.",
+        "Antes de descartar, olhe a mesa: uma pedra que encaixa em qualquer sequência ou trinca é um erro de 101 pontos. O jogo avisa e pergunta de novo.",
+        "Fique de olho na pedra à sua esquerda. Só dá para pegá-la se você usar na hora, então o melhor momento é quando ela completa sua abertura.",
+        "Abrir com pares é uma aposta: se você bater, dobra os pontos de todos, mas o que sobrar na sua mão também conta em dobro.",
+        "Em duplas, ajude seu time: não descarte para o adversário à sua direita o que os jogos dele precisam.",
+        "Aprendendo? Toque em Me ensine: Hops mostra a pedra a pegar, o jogo a baixar ou a pedra a descartar, e enche sua bandeja quando você pode abrir.",
+      ],
+      faq: [
+        ["Como se joga 101 Okey?", "Cada jogador tem 21 pedras (quem começa, 22). Na sua vez você compra, baixa jogos se puder e descarta uma pedra. Você abre baixando numa rodada sequências e trincas de pelo menos 101 pontos, ou cinco pares; depois pode acrescentar à mesa. Quem baixa tudo menos a pedra que descarta vence a mão, e o menor total vence a partida."],
+        ["Quantos pontos são precisos para abrir no 101?", "101 pontos em sequências e trincas baixadas na mesma rodada, contando o número de cada pedra; o coringa vale a pedra que substitui. Também dá para abrir com cinco pares."],
+        ["Como funciona a pontuação do 101 Okey?", "Quem vence a mão marca −101. Os outros somam os números que sobraram, ou 202 se não abriram. Bater descartando o okey, ou depois de abrir com pares, dobra os pontos; as duas coisas juntas multiplicam por quatro. Descartar um coringa ou uma pedra que encaixa na mesa soma 101 de multa."],
+        ["O que acontece quando o meio acaba?", "A mão termina sem vencedor: cada um soma as pedras que sobraram (em dobro se abriu com pares), e 202 se não abriu."],
+        ["O 13 e o 1 podem ficar juntos numa sequência?", "Não. No 101 Okey o 1 só vale embaixo: 1-2-3 é sequência, 12-13-1 não."],
+        ["O que é o 101 em duplas (eşli)?", "Você e Pip jogam contra Hops e Shelly, sentados frente a frente. Cada um pontua normalmente, o parceiro de quem bateu marca 0 naquela mão e vence a dupla com o menor total."],
+        ["Posso jogar 101 Okey online com amigos?", "Sim. Escolha Online e depois Jogar com um amigo, escolha de 2 a 4 jogadores, individual ou duplas e 3, 5 ou 11 mãos, e envie o link. Os amigos do Hops ocupam os lugares vazios, então sempre há quatro suportes."],
+        ["É a mesma coisa que Okey?", "Não. No Okey comum você bate arrumando 14 pedras no suporte. No 101 você baixa seus jogos na mesa, precisa de 101 pontos para abrir e pontua pelo que sobra: ganha o menor total."],
+      ],
+    },
     golf: {
       intro:
         "Jogue Paciência Golfe grátis online: 35 cartas viradas para cima formam sete colunas, e você as limpa passando cartas para o monte uma acima ou uma abaixo, seja qual for o naipe. Joga-se em nove buracos como no golfe de verdade: cada buraco conta as cartas que sobram, então menos é melhor. Toda mão aqui foi verificada por um solucionador e pode ser limpa. Escolha Fácil, Médio ou Difícil ou jogue o buraco do dia.",
@@ -1964,7 +2548,7 @@ const pt: GuideSet = {
     },
     backgammon: {
       intro:
-        "Jogue gamão grátis online num tabuleiro de madeira que flutua na lagoa. Role os dados, leve suas 15 pedras pelo tabuleiro, bata nas pedras soltas do adversário e retire todas as suas primeiro. Jogue partidas até 1, 3 ou 5 pontos contra o Hops no fácil, médio ou difícil, com ou sem o dado de dobra, ou contra um amigo na mesma tela ou online.",
+        "Jogue gamão grátis online num tabuleiro de madeira. Role os dados, leve suas 15 pedras pelo tabuleiro, bata nas pedras soltas do adversário e retire todas as suas primeiro. Jogue partidas até 1, 3 ou 5 pontos contra o Hops no fácil, médio ou difícil, com ou sem o dado de dobra, ou contra um amigo na mesma tela ou online.",
       howTo: [
         "Você joga com as pedras verdes e leva todas para a sua casa, embaixo à direita, da casa 24 até a casa 1. O Hops joga com as pedras de madeira no sentido contrário.",
         "No começo, cada um rola um dado. O dado maior começa e joga os dois números. Depois disso, seus dados são rolados sozinhos no início de cada vez.",
@@ -1998,7 +2582,7 @@ const pt: GuideSet = {
       intro:
         "Jogue o Jogo dos Pontinhos grátis online contra o Hops, ou passe o celular para 2 a 4 jogadores. Na sua vez, trace uma linha entre dois pontos; quem fecha o quarto lado de um quadrado fica com ele e joga de novo. Escolha um tabuleiro pequeno, médio ou grande, ou jogue online com amigos: mande um link e eles entram de qualquer celular ou computador.",
       howTo: [
-        "Escolha Fácil, Médio ou Difícil para jogar contra o Hops (os amigos da lagoa entram com 3 ou 4 jogadores), ou Amigos para jogar num só aparelho. Escolha um tabuleiro de 3×3, 5×5 ou 7×7 quadrados e toque em Começar.",
+        "Escolha Fácil, Médio ou Difícil para jogar contra o Hops (os amigos dele entram com 3 ou 4 jogadores), ou Amigos para jogar num só aparelho. Escolha um tabuleiro de 3×3, 5×5 ou 7×7 quadrados e toque em Começar.",
         "Na sua vez, trace uma linha entre dois pontos vizinhos: toque no espaço entre eles ou arraste de um ponto ao outro.",
         "Fechou o quarto lado de um quadrado? Ele é seu: fica com a sua cor e você joga de novo.",
         "Sua vez termina com uma linha que não fecha nenhum quadrado. Uma linha que deixa um quadrado com três lados entrega esse quadrado ao próximo jogador.",
@@ -2170,7 +2754,7 @@ const pt: GuideSet = {
       "intro": "Jogue Quarteto de Palavras grátis online: quatro palavras secretas de 5 letras ao mesmo tempo, um só teclado e 9 tentativas. Cada palavra que você digita vai para os quatro tabuleiros, e cada tabuleiro pinta o palpite conforme a sua própria resposta, então um bom palpite pode acender várias palavras de uma vez. Mude para 8 palavras e encare o grande desafio de 13 tentativas, volte todo dia para o Diário (as mesmas quatro palavras para todo mundo) e toque em Me ensina quando travar: o Hops escolhe o tabuleiro mais perto de ser resolvido e mostra uma palavra que serve.",
       "howTo": [
         "Digite qualquer palavra de 5 letras que exista e aperte Enter. Ela vai para os quatro tabuleiros ao mesmo tempo.",
-        "Cada tabuleiro pinta o palpite conforme a sua palavra secreta: laranja = letra certa no lugar certo, turquesa (com um pontinho) = está nessa palavra, mas em outro lugar, escuro = não está nessa palavra.",
+        "Cada tabuleiro pinta o palpite conforme a sua palavra secreta: verde = letra certa no lugar certo, amarelo (com um pontinho) = está nessa palavra, mas em outro lugar, escuro = não está nessa palavra.",
         "Um tabuleiro fica resolvido quando você digita a palavra dele; ele para ali e os outros continuam.",
         "Resolva os quatro em até 9 tentativas para vencer. No modo de 8 palavras, você tem 13 tentativas para oito tabuleiros.",
         "O teclado mostra um quadradinho por tabuleiro, então você vê num relance o que cada letra fez em cada tabuleiro."
@@ -2179,7 +2763,7 @@ const pt: GuideSet = {
         "Comece com duas ou três palavras de letras comuns e diferentes, como CARNE, VOLTS e PUDIM: juntas, elas testam quinze letras em todos os tabuleiros.",
         "Depois das palavras de abertura, termine primeiro o tabuleiro com menos palavras possíveis e use o que aprendeu ali nos outros.",
         "Não gaste as últimas tentativas em tabuleiros que você ainda não consegue resolver: faça cada palpite valer como resposta possível de algum tabuleiro.",
-        "Fique de olho nos quadradinhos do teclado: uma letra escura em três tabuleiros e laranja em um mostra exatamente onde ela entra.",
+        "Fique de olho nos quadradinhos do teclado: uma letra escura em três tabuleiros e verde em um mostra exatamente onde ela entra.",
         "Aprendendo? Toque em Me ensina: o Hops diz em qual tabuleiro trabalhar e uma palavra que combina com todas as pistas. Partidas com ajuda também contam como vitória."
       ],
       "faq": [
@@ -2197,7 +2781,7 @@ const pt: GuideSet = {
         ],
         [
           "O que o teclado mostra?",
-          "Cada tecla tem um quadradinho por tabuleiro: laranja, turquesa ou escuro conforme o que aquela letra fez naquele tabuleiro, e um quadradinho vazio quando o tabuleiro já foi resolvido."
+          "Cada tecla tem um quadradinho por tabuleiro: verde, amarelo ou escuro conforme o que aquela letra fez naquele tabuleiro, e um quadradinho vazio quando o tabuleiro já foi resolvido."
         ],
         [
           "É parecido com Quordle e Octordle?",

@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   "description": "4 kelime tahmin oyunu nasıl oynanır: tek tahmin dört tahtada, 9 deneme, renklerin ve klavye yamalarının anlamı ve 13 denemeli 8 kelime modu.",
   "published": "2026-11-09",
   "updated": "2026-11-09",
-  "answer": "**4 kelime tahmin oyununda aynı anda dört gizli 5 harfli kelimeyi 9 denemede ararsın.** Yazdığın her kelime dört tahtanın hepsine gider ve **her tahta onu kendi cevabına göre boyar**: doğru yer için turuncu, o kelimede başka yerde için turkuaz, o kelimede yoksa koyu. Bir tahta, onu çözdüğünde durur; **kazanmak için dördünü de 9 denemede çöz** (8 kelimede 13 hak var).",
+  "answer": "**4 kelime tahmin oyununda aynı anda dört gizli 5 harfli kelimeyi 9 denemede ararsın.** Yazdığın her kelime dört tahtanın hepsine gider ve **her tahta onu kendi cevabına göre boyar**: doğru yer için yeşil, o kelimede başka yerde için sarı, o kelimede yoksa koyu. Bir tahta, onu çözdüğünde durur; **kazanmak için dördünü de 9 denemede çöz** (8 kelimede 13 hak var).",
   "sections": [
     {
       "heading": "Fikir",
@@ -40,7 +40,7 @@ const article: TranslatedArticle = {
               "BALIK"
             ]
           },
-          "alt": "1. tahta: HAKLI'ya karşı BALIK. A turuncu, L, I ve K turkuaz, B koyu.",
+          "alt": "1. tahta: HAKLI'ya karşı BALIK. A yeşil, L, I ve K sarı, B koyu.",
           "caption": "HAKLI'da A doğru yerde; L, I ve K kelimede var ama başka yerlerde."
         },
         {
@@ -52,7 +52,7 @@ const article: TranslatedArticle = {
               "BALIK"
             ]
           },
-          "alt": "4. tahta: BAZEN'e karşı BALIK. B ve A turuncu, diğer harfler koyu.",
+          "alt": "4. tahta: BAZEN'e karşı BALIK. B ve A yeşil, diğer harfler koyu.",
           "caption": "BAZEN'de B ve A şimdiden doğru yerde."
         },
         {
@@ -68,7 +68,7 @@ const article: TranslatedArticle = {
           "type": "ol",
           "items": [
             "Gerçek bir 5 harfli kelime yaz ve Enter'a bas. Kelime listede kontrol edilir, sonra açık olan her tahtaya gider.",
-            "**Turuncu**: doğru harf, doğru yer. **Noktalı turkuaz**: harf o tahtanın kelimesinde var ama başka yerde. **Koyu**: o tahtanın kelimesinde yok (ya da yazdığın kadar çok yok).",
+            "**Yeşil**: doğru harf, doğru yer. **Noktalı sarı**: harf o tahtanın kelimesinde var ama başka yerde. **Koyu**: o tahtanın kelimesinde yok (ya da yazdığın kadar çok yok).",
             "Bir tahtanın kelimesini yazdığında o tahta çözülür ve durur; diğerleri devam eder.",
             "Dört tahta için **9 hakkın** var. Kazanmak için dördünü de çöz.",
             "**8 kelime** modunda sekiz tahta için 13 hakkın var."
@@ -81,7 +81,7 @@ const article: TranslatedArticle = {
       "blocks": [
         {
           "type": "p",
-          "text": "Klavyedeki her tuşta **tahta başına bir küçük yama** bulunur: sol üst 1. tahta, sağ üst 2. tahta, sol alt 3. tahta ve sağ alt 4. tahta (8 kelime modunda sekiz yama). Yama, o harfin o tahtada ne yaptığını gösterir; A tuşuna hızlıca bakınca bir tahtada turuncu, birinde turkuaz, diğerlerinde koyu olup olmadığını görürsün. Bir tahta çözülünce yamaları boşalır."
+          "text": "Klavyedeki her tuşta **tahta başına bir küçük yama** bulunur: sol üst 1. tahta, sağ üst 2. tahta, sol alt 3. tahta ve sağ alt 4. tahta (8 kelime modunda sekiz yama). Yama, o harfin o tahtada ne yaptığını gösterir; A tuşuna hızlıca bakınca bir tahtada yeşil, birinde sarı, diğerlerinde koyu olup olmadığını görürsün. Bir tahta çözülünce yamaları boşalır."
         }
       ]
     },
@@ -105,12 +105,12 @@ const article: TranslatedArticle = {
       "Evet, hâlâ açık olan her tahtada. Bir tahtayı çözdüğünde o tahta artık tahmin almaz."
     ],
     [
-      "Turuncu ve turkuaz ne anlama geliyor?",
-      "Turuncu, o tahtanın kelimesinde doğru harfin doğru yerde olduğunu; turkuaz (noktalı) ise harfin o kelimede olduğunu ama başka bir yerde durduğunu gösterir."
+      "Yeşil ve sarı ne anlama geliyor?",
+      "Yeşil, o tahtanın kelimesinde doğru harfin doğru yerde olduğunu; sarı (noktalı) ise harfin o kelimede olduğunu ama başka bir yerde durduğunu gösterir."
     ],
     [
       "Dört kelime aynı harfleri paylaşabilir mi?",
-      "Evet. Kelimeler birbirinden bağımsız seçilir, yani aynı harf bir tahtada turuncu, başka bir tahtada koyu olabilir."
+      "Evet. Kelimeler birbirinden bağımsız seçilir, yani aynı harf bir tahtada yeşil, başka bir tahtada koyu olabilir."
     ],
     [
       "Her gün yeni bulmaca var mı?",

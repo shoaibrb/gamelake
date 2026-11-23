@@ -67,26 +67,6 @@ export function SettingsSheet({
     }
   };
 
-
-  const exportProgress = () => {
-    const data: Record<string, unknown> = { app: "gamelake", exported: new Date().toISOString() };
-    try {
-      for (let i = 0; i < localStorage.length; i++) {
-        const k = localStorage.key(i);
-        // progress only: never the sign-in token
-        if (k && k.startsWith("gl-") && k !== "gl-account") data[k] = localStorage.getItem(k);
-      }
-    } catch {
-      /* nothing to read */
-    }
-    const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = `gamelake-progress-${new Date().toISOString().slice(0, 10)}.json`;
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  };
-
   return (
     <Sheet open={open} onClose={onClose} title={t.settings} closeLabel={t.close}>
       <div className={m.list}>
@@ -136,15 +116,6 @@ export function SettingsSheet({
         </form>
       )}
 
-      <div className={m.list}>
-        <button type="button" className={m.li} onClick={exportProgress}>
-          <span className={m.liText}>
-            {t.export}
-            <small>{t.exportHint}</small>
-          </span>
-          <span className={m.chev} aria-hidden="true">›</span>
-        </button>
-      </div>
 
       <div className={m.group}>
         <h3 className={m.groupTitle}>{t.account}</h3>

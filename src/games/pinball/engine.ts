@@ -1,5 +1,5 @@
 /**
- * Pinball: the Midnight Lake table, its rules and its physics. Pure and deterministic, so the online
+ * Pinball: the Midnight Sky table, its rules and its physics. Pure and deterministic, so the online
  * race (tables/src/plugins/pinball.ts) can replay a player's flipper presses and get the same score.
  *
  * - Fixed timestep (HZ ticks a second). Inputs only change between ticks.
@@ -20,6 +20,13 @@ export const TW = 560;
 export const TH = 1000;
 export const HZ = 240;
 const DT = 1 / HZ;
+/**
+ * The ball lives on a slightly slower clock than the flippers (Shoaib, 22 Nov 2026: "reduce the speed of the ball a
+ * little"). The ball and the flippers both run on BDT: every speed, impulse and angle is as it was, so each shot
+ * follows the same line as before, travelled 10% slower (a flipper swing takes 10% longer too: ~5 ms).
+ */
+export const BALL_TIME = 0.9;
+const BDT = DT * BALL_TIME;
 /** Ball radius. */
 export const R = 11;
 const VMAX = 3640;
@@ -211,7 +218,7 @@ export const LEFT_ISLAND: number[][] = [
   [90, LI.bottom],
   [70, LI.bottom],
 ];
-/** Right island: the inside of the right orbit (the Lighthouse lane). */
+/** Right island: the inside of the right orbit (the Telescope lane). */
 export const RI = { x: 262, y: 300, ro: 192, ri: 172, a: deg(312), bottom: 540 };
 export const RIGHT_ISLAND: number[][] = [
   [454, RI.bottom],
@@ -262,7 +269,7 @@ export const BUMPERS = [
   { x: 272, y: 330, r: 26, pts: 25 },
 ];
 
-/** Reed Bay: the chamber on the left with three small bumpers; its mouth faces the right flipper. */
+/** Comet Bay: the chamber on the left with three small bumpers; its mouth faces the right flipper. */
 /** Its roof slopes, so a ball landing on top rolls off instead of resting there. */
 export const BAY_WALL: number[][] = [
   [90, 340],
@@ -282,14 +289,14 @@ export const BAY_BUMPERS = [
   { x: 152, y: 492, r: 16, pts: 50 },
 ];
 
-/** L-A-K-E top lanes: the rollover centres, and the posts between them. */
+/** S-T-A-R top lanes: the rollover centres, and the posts between them. */
 export const LANES = [218, 254, 290, 326];
 export const LANE_Y = 130;
 export const LANE_POSTS = [200, 236, 272, 308, 344];
 export const POST_TOP = 110;
 export const POST_BOTTOM = 150;
 
-/** The Whirlpool: holds the ball, then shoots it to the left flipper. With the drop targets down it locks the ball. */
+/** The Nebula: holds the ball, then shoots it to the left flipper. With the drop targets down it locks the ball. */
 export const WHIRL = { x: 380, y: 395, r: 14 };
 export const DROPS = [268, 303, 338];
 export const DROP_Y = 540;
@@ -316,7 +323,7 @@ export const RETURN = [
   [88, 700],
 ];
 /**
- * Scoops at the foot of each orbit ([left orbit, Lighthouse lane]). A ball that rolls onto the catch
+ * Scoops at the foot of each orbit ([left orbit, Telescope lane]). A ball that rolls onto the catch
  * plate (`zone`) from the playfield drops into the hole, waits a moment and is fired straight up the
  * lane. A ball coming back down the lane (`lane`) rolls past without being caught.
  */
@@ -359,7 +366,7 @@ const circles: Circ[] = [];
   // the two islands inside the orbits
   statics.push(...chain(LEFT_ISLAND, 0.4, T.island));
   statics.push(...chain(RIGHT_ISLAND, 0.4, T.island));
-  // Reed Bay
+  // Comet Bay
   statics.push(...chain(BAY_WALL, 0.4, T.bay));
   statics.push(...chain(BAY_FLOOR, 0.35, T.bay));
   for (const side of [0, 1]) {
@@ -400,9 +407,9 @@ export type Ball = {
   y: number;
   vx: number;
   vy: number;
-  /** Ticks left in the Whirlpool (0 = free). */
+  /** Ticks left in the Nebula (0 = free). */
   held: number;
-  /** Ticks during which the Whirlpool won't catch this ball again. */
+  /** Ticks during which the Nebula won't catch this ball again. */
   noCap: number;
   /** Tick at which this ball launches itself from the shooter lane (−1: waits for the player). */
   auto: number;
@@ -418,7 +425,7 @@ export type Ball = {
 
 export type Ev = { k: string; x: number; y: number; v?: number; i?: number };
 
-/** The six missions, in order; the sixth is the Midnight Lake mode, after which they start again. */
+/** The six missions, in order; the sixth is the Midnight Sky mode, after which they start again. */
 export const MISSIONS = ["lanes", "bay", "lock", "light", "moon", "final"] as const;
 export type Mission = (typeof MISSIONS)[number];
 /** How much each mission needs. */
@@ -438,7 +445,7 @@ const MISSION_PTS: Record<Mission, number> = {
   moon: 20000,
   final: 50000,
 };
-/** The Midnight Lake mode lasts this long (ticks) before it starts over. */
+/** The Midnight Sky mode lasts this long (ticks) before it starts over. */
 const FINAL_TICKS = 40 * HZ;
 
 export type Game = {
@@ -467,10 +474,10 @@ export type Game = {
   drops: [boolean, boolean, boolean];
   /** Tick at which the drop targets come back up (0 = not pending). */
   dropReset: number;
-  /** Balls locked in the Whirlpool towards multiball (0–2). */
+  /** Balls locked in the Nebula towards multiball (0–2). */
   locks: number;
   multiball: boolean;
-  /** Multiball: the Whirlpool pays the jackpot (relit by an orbit or Reed Bay). */
+  /** Multiball: the Nebula pays the jackpot (relit by an orbit or Comet Bay). */
   jackpotLit: boolean;
   kick: [boolean, boolean];
   kickRelight: [number, number];
@@ -480,7 +487,7 @@ export type Game = {
   mission: number;
   mProg: number;
   level: number;
-  /** Midnight Lake mode: tick at which it runs out. */
+  /** Midnight Sky mode: tick at which it runs out. */
   finalUntil: number;
   /** Spins of the spinner this ball (for the bonus). */
   spins: number;
@@ -506,7 +513,7 @@ const SENS_KICK_L = 7;
 const SENS_KICK_R = 8;
 const SENS_BAY = 9;
 type Sensor = { x: number; y: number; r: number };
-/** The left orbit's top, the right orbit (Lighthouse lane) and Reed Bay's mouth: counted going in (up). */
+/** The left orbit's top, the right orbit (Telescope lane) and Comet Bay's mouth: counted going in (up). */
 export const LOOP_AT = { x: 64, y: 210 };
 export const RORBIT_AT = { x: 477, y: 330 };
 export const BAY_AT = { x: 175, y: 520 };
@@ -604,7 +611,7 @@ export const canLaunch = (g: Game) =>
   g.balls.some((b) => b.auto < 0 && inLane(b) && Math.abs(b.vy) < 80);
 const inLane = (b: Ball) => b.x > LANE.x0 && b.y > 780;
 export const ballSaveOn = (g: Game) => g.saveUntil > g.tick;
-/** With the three drop targets down, the Whirlpool locks the ball (towards multiball). */
+/** With the three drop targets down, the Nebula locks the ball (towards multiball). */
 export const whirlOpen = (g: Game) => g.drops.every(Boolean);
 export const missionOf = (g: Game): Mission => MISSIONS[g.mission];
 
@@ -829,7 +836,7 @@ function relightJackpot(g: Game) {
   g.ev.push({ k: "jpLit", x: WHIRL.x, y: WHIRL.y });
 }
 
-/** A major shot (an orbit, Reed Bay, the Whirlpool, a completed bank): combos, and the Midnight Lake mode. */
+/** A major shot (an orbit, Comet Bay, the Nebula, a completed bank): combos, and the Midnight Sky mode. */
 function major(g: Game, x: number, y: number, shot = false) {
   g.combo = g.tick < g.comboUntil ? g.combo + 1 : 1;
   g.comboUntil = g.tick + 4 * HZ;
@@ -975,7 +982,7 @@ export function step(g: Game, bits: number, launch = 0) {
     const upA = f ? PI - FLIP.up : FLIP.up;
     const dir = f ? 1 : -1; // direction of travel towards "up"
     const a = g.fb[f];
-    let b = a + (held ? dir * FLIP.wUp : -dir * FLIP.wDown) * DT;
+    let b = a + (held ? dir * FLIP.wUp : -dir * FLIP.wDown) * BDT;
     if (f === 0) b = b < upA ? upA : b > restA ? restA : b;
     else b = b > upA ? upA : b < restA ? restA : b;
     g.fa[f] = a;
@@ -995,7 +1002,7 @@ export function step(g: Game, bits: number, launch = 0) {
     g.balls.push(laneBall(g.tick + Math.round(0.3 * HZ)));
   }
 
-  // the drop targets come back up after the Whirlpool has taken a ball (not in multiball)
+  // the drop targets come back up after the Nebula has taken a ball (not in multiball)
   if (g.dropReset && g.tick >= g.dropReset) {
     g.dropReset = 0;
     if (!g.multiball) {
@@ -1008,7 +1015,7 @@ export function step(g: Game, bits: number, launch = 0) {
       g.kick[k] = true;
       g.kickRelight[k] = 0;
     }
-  // the Midnight Lake mode runs out and starts again
+  // the Midnight Sky mode runs out and starts again
   if (missionOf(g) === "final" && g.finalUntil && g.tick >= g.finalUntil) {
     g.mProg = 0;
     g.finalUntil = g.tick + FINAL_TICKS;
@@ -1108,7 +1115,7 @@ function moveBall(g: Game, b: Ball, grav: number) {
   if (b.held > 0) {
     b.held--;
     if (b.held === 0) {
-      // the Whirlpool spits the ball out towards the left flipper
+      // the Nebula spits the ball out towards the left flipper
       b.vx = -290 - rnd(g) * 90;
       b.vy = 820;
       b.noCap = Math.round(0.5 * HZ);
@@ -1134,7 +1141,7 @@ function moveBall(g: Game, b: Ball, grav: number) {
     b.fromLane = Math.round(0.8 * HZ);
     g.ev.push({ k: "scoopOut", x: b.x, y: b.y, i: b.scoopAt });
   }
-  b.vy += grav * DT;
+  b.vy += grav * BDT;
   const sp2 = b.vx * b.vx + b.vy * b.vy;
   if (sp2 > VMAX * VMAX) {
     const k = VMAX / Math.sqrt(sp2);
@@ -1144,8 +1151,8 @@ function moveBall(g: Game, b: Ball, grav: number) {
 
   let rem = 1;
   for (let iter = 0; iter < 6 && rem > 1e-6; iter++) {
-    const dx = b.vx * DT * rem;
-    const dy = b.vy * DT * rem;
+    const dx = b.vx * BDT * rem;
+    const dy = b.vy * BDT * rem;
     const s0 = 1 - rem;
     let best: Hit | null = null;
     for (const s of statics) {
@@ -1181,7 +1188,7 @@ function moveBall(g: Game, b: Ball, grav: number) {
     let e = 0.4;
     if (best.f !== undefined) {
       const f = best.f;
-      const w = (g.fb[f] - g.fa[f]) / DT;
+      const w = (g.fb[f] - g.fa[f]) / BDT;
       const pv = PIVOTS[f];
       const rx = b.x - best.nx * R - pv.x;
       const ry = b.y - best.ny * R - pv.y;
@@ -1259,7 +1266,7 @@ function moveBall(g: Game, b: Ball, grav: number) {
     if (fg.gap < -0.01) {
       b.x -= fg.nx * fg.gap;
       b.y -= fg.ny * fg.gap;
-      const w = (g.fb[f] - g.fa[f]) / DT;
+      const w = (g.fb[f] - g.fa[f]) / BDT;
       const pv = PIVOTS[f];
       const svx = -w * (b.y - pv.y);
       const svy = w * (b.x - pv.x);
@@ -1302,7 +1309,7 @@ function moveBall(g: Game, b: Ball, grav: number) {
       }
     }
 
-  // the Whirlpool
+  // the Nebula
   if (!b.noCap) {
     const dx = b.x - WHIRL.x;
     const dy = b.y - WHIRL.y;
@@ -1395,7 +1402,7 @@ function sensorHits(g: Game, b: Ball, entered: number) {
     g.bonus += 150;
     major(g, LOOP_AT.x, LOOP_AT.y, true);
   }
-  // the right orbit: the Lighthouse lane
+  // the right orbit: the Telescope lane
   if (entered & (1 << SENS_RORBIT) && b.vy < -300) {
     award(g, g.multiball ? 4000 : 2000, RORBIT_AT.x, RORBIT_AT.y, "shot");
     g.ev[g.ev.length - 1].i = 1;
@@ -1404,7 +1411,7 @@ function sensorHits(g: Game, b: Ball, entered: number) {
     relightJackpot(g);
     major(g, RORBIT_AT.x, RORBIT_AT.y, true);
   }
-  // into Reed Bay through its mouth
+  // into Comet Bay through its mouth
   if (entered & (1 << SENS_BAY) && b.vy < 0) {
     award(g, g.multiball ? 3000 : 1500, BAY_AT.x, BAY_AT.y, "shot");
     g.ev[g.ev.length - 1].i = 0;

@@ -23,6 +23,7 @@ const en: GuideSet = {
         ["Is Star Battle the same as the queens game?", "It follows the same rules as the popular one-star queens puzzles: one per row, column and region, never touching. Here it is called Star Battle, the puzzle's original name."],
         ["Do I ever need to guess?", "No. Every puzzle has exactly one solution and was checked by a solver that only uses logical steps."],
         ["Is there a daily puzzle?", "Yes. A new 8×8 Daily puzzle appears every day at midnight, the same for everyone."],
+        ["What do the dots do?", "A dot marks a cell where a star can't go. Dotting cells you have ruled out is the quickest way to see where the next star must be."],
       ],
     },
     wordhive: {
@@ -45,6 +46,8 @@ const en: GuideSet = {
         ["Is Word Hive like the spelling bee game?", "It follows the same idea as popular spelling bee word puzzles: seven letters, one required centre letter and ranks for your score."],
         ["What counts as a word?", "Common dictionary words. Names, places, abbreviations and rude words are left out."],
         ["Is it free?", "Yes. Play free in your browser with a new Daily hive every day."],
+        ["What is a pangram?", "A word that uses all seven letters of the hive at least once. Every hive has at least one, and it scores 7 bonus points."],
+        ["Can I play Word Hive in other languages?", "Yes. Each language has its own word list and its own Daily hive, not a translation of the English one."],
       ],
     },
     tangram: {
@@ -67,6 +70,302 @@ const en: GuideSet = {
         ["Do you have to use all seven pieces?", "Yes. Every tangram uses all seven pieces, with no overlaps."],
         ["Is there more than one solution?", "Sometimes. Any arrangement that fills the shape exactly counts."],
         ["Is Tangram good for kids?", "Yes. It builds shape sense and spatial thinking, and Easy shows the lines inside the shape as a help."],
+        ["What is a tangram?", "A tangram is a Chinese dissection puzzle: one square cut into seven flat pieces that you rearrange, without overlapping, to fill a shape. GameLake has more than 500 shapes and a Daily tangram that is the same for everyone."],
+        ["What changes between Easy, Medium and Hard?", "Easy draws the seams inside the shape, so you can see where each piece goes. Medium hides them. Hard also turns the pieces in the tray, so you have to work out each piece's angle yourself."],
+        ["What if I get stuck?", "Tap Hops for Teach me. He shows the outline of one piece in its right place, so you get a nudge without the whole answer."],
+      ],
+    },
+    spotdiff: {
+      intro:
+        "Play Spot the Difference free online: two pictures look the same, but a few things changed. Tap every difference on either picture to win the level. Levels never repeat, and each one plays in the art style you wear: Funny Pages, Watercolour Atelier or Clay Diorama.",
+      howTo: [
+        "Look from one picture to the other. Something may be missing, a different colour, a different shape, bigger or smaller, moved, turned the other way, or there may be more or fewer of something.",
+        "Tap the difference on either picture. A circle marks it on both, and the dots under the pictures count what's left.",
+        "A wrong tap adds 5 seconds to your time, so look before you tap. Find them all to finish the level.",
+        "Easy has 5 bigger differences, Normal 7 and Hard 9 smaller, subtler ones. The Daily is one Normal picture for everyone, one try a day.",
+      ],
+      tips: [
+        "Work in strips: compare the top of both pictures, then the middle, then the bottom, one object at a time.",
+        "Check colours first, then count things (books, flowers, candles), then look at which way things face.",
+        "On Hard, look for small changes: a near colour, something a little smaller, one book fewer.",
+        "Stuck? Tap Hops: he circles the area where a difference hides. That run stays off the leaderboard.",
+      ],
+      faq: [
+        ["How do you play spot the difference?", "Compare two nearly identical pictures and tap every place where they differ. Find all the differences to finish; a wrong tap adds 5 seconds."],
+        ["How many differences are there?", "Easy levels have 5, Normal 7 and Hard 9. The Daily picture has 7."],
+        ["Do the levels repeat?", "No. Every level has its own layout and its own differences, built from the level number, so level 12 is the same for everyone but never the same as level 13."],
+        ["How do I unlock the other art styles?", "Funny Pages is free. Watercolour Atelier opens at level 10 and Clay Diorama at level 20; pick them on the start card or in Me › Rewards. Every level works in every style."],
+        ["Can I play with friends?", "Yes. Online, 2 to 4 players share one picture: whoever taps a difference first wins it, and a wrong tap freezes you for 2 seconds. Most differences wins."],
+      ],
+    },
+    hidden: {"intro": "Play hidden objects free online: one busy picture, a list of things to find. Zoom in, look along the shelves and under the tables, and tap each thing when you see it. Levels never repeat, and they play in three looks you unlock: Sticker Market, Curio Shop and Pencil Pictures.", "howTo": ["Pick how hard: Easy hides 6 things, Normal 8 and Hard 10, smaller and more tucked away.", "Look at the list, then search the picture. Pinch or scroll to zoom in, drag to look round; the small map shows where you are.", "Tap a thing when you see it. It's ticked off the list and ringed in the picture.", "A wrong tap adds 5 seconds to your time. Find everything to finish the level."], "tips": ["Work along each shelf, counter and floor from left to right instead of looking everywhere at once.", "Look for the thing's shape, not its colour: things can be any colour, and the clutter is the same size.", "Things can stand behind others. If something is half covered, its top usually still shows.", "Stuck? Tap Hops: he rings the part of the picture where one thing is, and the level becomes practice."], "faq": [["Is this hidden objects game free?", "Yes. Every level, the daily picture and online play are free, with no download."], ["Do the levels repeat?", "No. Each level is built from its own seed in one of 30 scenes, with other clutter and other things to find each time."], ["Can I play with friends?", "Yes. Online, 2 to 4 people search the same picture; the first to tap a thing gets it, and a wrong tap freezes you for 2 seconds."], ["How do I unlock the other looks?", "Curio Shop and Sticker Market are free from the start; Pencil Pictures opens at level 20. Each look has its own music."]]},
+    applegame: {
+      intro:
+        "Play the Apple Game free online: drag a box over apples whose numbers add up to exactly 10 and they drop out of the crate. You have 2 minutes to pick as many apples as you can, in a crate of 170.",
+      howTo: [
+        "Press on the crate and drag to draw a box. Every apple whose middle is inside the box is counted.",
+        "If the numbers in the box add up to exactly 10, the apples drop out and each one is a point. Any other total does nothing.",
+        "A box can hold two apples or ten: 1 + 9, 2 + 3 + 5 and 1 + 1 + 2 + 2 + 4 all work. Empty spaces in a box don't count.",
+        "Classic gives you 2 minutes. Relax has no clock and ends when no box can make 10. The Daily is the same crate for everyone, with golden apples worth double.",
+      ],
+      tips: [
+        "Big boxes with many small numbers are worth the most: take them while the small numbers are still next to each other.",
+        "Save the easy pairs (9 + 1, 8 + 2) for later; they rarely block anything.",
+        "Clearing apples opens gaps, and a box can reach across a gap to pair apples that were far apart.",
+        "Tap Hops for Teach me: he outlines a box that makes 10 and reads the sum out.",
+      ],
+      faq: [
+        ["How do you play the apple game?", "Drag a box over apples so the numbers inside add up to exactly 10. Those apples disappear and each one scores a point. Score as many as you can in 2 minutes."],
+        ["What is a good score?", "60 apples earns one star, 90 two and 120 three. Clearing the whole crate is very rare."],
+        ["Can a box go over empty spaces?", "Yes. Only the apples still in the box are added up, so a box can reach over gaps."],
+        ["Can I play against a friend?", "Yes. Challenge a friend online: you both get the same crate, and whoever picks more apples in 2 minutes wins."],
+      ],
+    },
+    reaction: {
+      intro:
+        "Test your reaction time free online: wait for the screen to turn from red to green, then tap as fast as you can. After five tries you get your average reaction time in milliseconds. Most people land between 200 and 300 ms.",
+      howTo: [
+        "Tap to start. The screen turns red: keep still and wait.",
+        "After a random wait it turns green. Tap (or press any key) the moment you see it.",
+        "Tap while it's still red and that try counts as too soon. Five tries make one test, and your average is the result.",
+        "Pick a test on the start card: Sight (red to green), Sound (tap when you hear a beep) or Aim (tap a target that pops up somewhere on the screen).",
+      ],
+      tips: [
+        "Watch the middle of the screen, not your finger, and keep your finger resting just above the glass.",
+        "Don't try to guess the moment: the wait is different every time, and an early tap costs the whole try.",
+        "A computer with a wired mouse or keyboard is usually a few milliseconds quicker than a touch screen.",
+        "Sound is quicker than sight for most people. Try both and compare.",
+      ],
+      faq: [
+        ["What is a good reaction time?", "For the Sight test, under 200 ms is very fast, 200 to 250 ms is quick and most people average between 250 and 300 ms."],
+        ["Why does my time change from try to try?", "Attention, tiredness and the device all play a part. That's why the test takes the average of five tries rather than the best one."],
+        ["Does my phone affect the result?", "A little. Screens and touch panels add a few milliseconds. Compare your times on the same device."],
+        ["Can I race a friend?", "Yes. Challenge a friend online: you both get the same five signals at the same moments, and the faster taps win."],
+      ],
+    },
+    wordchain: {
+      intro:
+        "Play word chain free online: say a word that starts with the last letter of the word before, never repeat a word and answer within 15 seconds. Play against Hops on Easy, Normal or Hard, pass one phone round 2 to 4 players, or try the Daily: one start word for everyone and 60 seconds to make the longest chain you can.",
+      howTo: [
+        "Pick Hops' level, or the number of players for the same device, and press Play.",
+        "Type a word that starts with the letter shown in red at the end of the last word, then press Enter.",
+        "Hops (or the next player) answers with a word that starts with your last letter, and so on.",
+        "Run out of time, give up or leave the other side with no word, and the chain is over. Longer words earn bigger seals.",
+      ],
+      tips: [
+        "End your words on letters few words start with, like x, z or a double letter. Hops has to find an answer in 15 seconds too.",
+        "Keep a few safe words in mind for common letters like e and s, so you never freeze.",
+        "Long words score more, but a short word that ends on an awkward letter can win the game.",
+        "On Hard, Hops may play a killer word that almost nothing follows. Think about where your word leaves him.",
+      ],
+      faq: [
+        ["What words are allowed?", "Words from the game's dictionary with at least three letters. Names and repeats don't count."],
+        ["Do accents matter?", "No. é counts as e, so café can be followed by a word starting with e."],
+        ["What is a killer word?", "A word that no word in the dictionary can follow. On Easy and Normal they are refused so the game stays fair; on Hard anyone can play them."],
+        ["Is there a daily challenge?", "Yes. Everyone gets the same start word each day, and you chain alone for 60 seconds. Your points go on the Daily leaderboard."],
+        ["Can I play word chain online with friends?", "Yes. Press Online on the start card to make a table and send your friends the link, or use Quick match to meet someone playing in your language. 2 to 4 people take turns; run out of time or give up and you are out, and the last one standing wins. Hops fills any empty seat."],
+      ],
+    },
+    colorlines: {
+      intro:
+        "Play Color Lines free online: move glass balls around a 9 × 9 board and line up five or more of one colour in a row, a column or a diagonal to clear them and score. Every move that clears nothing lets three new balls in, so the board slowly fills up. Plan your lines, keep the middle open, and see how long you can last. Pick Easy, Normal or Hard, play the daily board that is the same for everyone, or challenge a friend to 75 moves with exactly the same balls.",
+      howTo: [
+        "Tap a ball to lift it, then tap an empty cell. The ball rolls there only if a path of empty cells joins the two (up, down, left or right, never diagonally).",
+        "Line up five or more balls of the same colour in a row, column or diagonal. They clear at once and score points; longer lines and crosses score more.",
+        "If your move clears nothing, the three balls shown under Next drop onto random empty cells. A move that clears a line brings no new balls.",
+        "The game ends when the board is full. Easy uses five colours, Normal six and Hard seven: fewer colours make lines easier to build.",
+      ],
+      tips: [
+        "Keep the centre of the board open. Balls stuck in corners are hard to move, while open space in the middle gives every ball a way through.",
+        "Build two or three lines at once, each one or two balls short. When the next balls arrive one of them usually finishes a line.",
+        "Look at the Next three before you move: if a colour you are building is coming, leave room for it near your line.",
+        "Stuck? Tap Hops' face. He lifts a ball and rings the cell to send it to, but the game then counts as practice and stays off the boards.",
+      ],
+      faq: [
+        ["How do you play Color Lines?", "Move one ball per turn to any empty cell it can reach through empty cells. Five or more of one colour in a straight line, across, down or diagonally, clear and score. Each move that clears nothing adds three new balls, and the game ends when the board is full."],
+        ["How are points scored?", "Five balls in a line give 10 points, six give 12, seven 16, eight 22 and nine 30. Clearing a cross, two lines at once, counts every ball in both lines together."],
+        ["Is Color Lines free?", "Yes. It is free on phone and computer, with no account and no download. Sign in only if you want your best scores on the leaderboards."],
+        ["How does the Challenge work?", "You and a friend get the same seed, so the same balls arrive in the same places for the same board. Each of you plays 75 moves and the higher score wins. Send the link or use Quick match."],
+      ],
+    },
+    colorbynumber: {
+      intro:
+        "Play Color by Number free online: pick a colour, fill in every square with its number and watch the picture appear. 25 pictures drawn for GameLake in three sizes, a new picture every day, and a mode where up to four friends paint the same picture together.",
+      howTo: [
+        "Pick a size on the start card (20, 32 or 48 squares a side) and a picture from the gallery, or press Start painting.",
+        "Tap a colour. Its squares light up in a soft tint so you can find them.",
+        "Tap a square with that number to paint it, or drag across a whole patch. Only squares with the right number take the colour.",
+        "When a colour is finished the next one is picked for you. Paint every square to finish the picture.",
+      ],
+      tips: [
+        "Drag along rows: a single sweep paints every matching square under your finger and skips the rest.",
+        "Pinch, scroll or use the + and - keys to zoom in on the big 48 × 48 pictures; number keys 1 to 9 pick colours.",
+        "Stuck on the last few squares? Tap Hops: he points at the nearest one and brings it into view.",
+        "Your progress is saved on every picture, so you can leave one half done and come back later.",
+      ],
+      faq: [
+        ["How does color by number work?", "Every square of the picture has a number, and every number is a colour in the list. Pick a colour, paint all the squares with its number, and the picture appears as the colours fill in."],
+        ["Is it free?", "Yes. Every picture and every size is free, with no account and no download, on phone or computer."],
+        ["Can I paint with friends?", "Yes. Choose Paint together, send the link, and up to four people paint one picture at once, each with a brush and a cursor the others can see. Hops paints along in empty seats."],
+        ["Is there a picture of the day?", "Yes. Everyone gets the same picture each day at the Normal size. Finish it to keep your daily streak going."],
+      ],
+    },
+    stop: {
+      intro:
+        "Play the categories game free online: one letter, eight categories, and a race to fill them all. Write a country, a city, an animal and more that start with the letter, then hit STOP before anyone else. Play Hops on Easy, Normal or Hard, try the daily letter, or play 2 to 8 friends online.",
+      howTo: [
+        "Pick Hops' level and press Play. A letter spins up on the gold tile.",
+        "Write one answer per category that starts with that letter. A green tick means it starts right.",
+        "When all eight are filled, press STOP. Everyone else gets three seconds to finish their word.",
+        "Then the answers are compared: an answer nobody else had scores 10, one you share scores 5, an empty or wrong one 0. Five letters make a game.",
+      ],
+      tips: [
+        "Fill the easy categories first (first names, countries, animals), then come back for the hard ones.",
+        "Unusual answers score double: Morocco beats Mexico when everyone writes Mexico.",
+        "Keep an eye on the others: if someone is close to eight, write something in every line rather than the perfect word.",
+        "Colours and things at home are short lists for some letters. Shades count: magenta, mint, mustard.",
+      ],
+      faq: [
+        ["How do you play the categories game?", "A letter is drawn, and everyone writes a word for each category that starts with it: country, city, animal, name and so on. The first to fill all of them calls STOP, and unique answers score the most."],
+        ["Is this the same as Scattergories?", "It is the classic pencil-and-paper game that Scattergories was made from, also called Stop, Stadt Land Fluss, Petit Bac or Name Place Animal Thing. Our version is free and needs no dice or cards."],
+        ["What if my answer isn't accepted?", "Hops checks answers against his notebook of words. If yours is real but missing, tap Count it: it scores, and that game becomes practice so the leaderboard stays fair."],
+        ["Can I play with friends online?", "Yes. Press Online on the start card and send the link. 2 to 8 people get the same letter, nobody sees the others' words until the pens are down, and anyone can strike an answer the table doesn't believe. Hops fills empty seats."],
+        ["Is there a daily challenge?", "Yes. Everyone gets the same letter and categories each day, with 90 seconds to fill them alone. Your points go on the Daily leaderboard."],
+      ],
+    },
+    yutnori: {
+      intro:
+        "Play Yut Nori free online, the Korean board game everyone plays at Seollal (Lunar New Year). Throw four wooden sticks, move your four pieces round the 29-spot board and bring them all home before the others. Play Hops on Easy, Normal or Hard, take turns with 2 to 4 players on one device, or play friends online.",
+      howTo: [
+        "Press Throw the sticks. The flat sides that land face up give the move: Do 1, Gae 2, Geol 3, Yut 4 (all four) and Mo 5 (none). The marked stick alone is Back-do: one step back.",
+        "Yut and Mo throw again, so a turn can bank several throws. Use them in any order: pick a throw, then tap the piece to move. On a phone the first tap shows where it lands, the second moves it.",
+        "Land on a rival's piece to send it back to the start and throw again. Land on your own piece to stack them (업기): they move together from then on.",
+        "Stop exactly on a corner and that piece takes the shortcut through the middle next time. Pass the start corner and the piece is home. First with all four pieces home wins.",
+      ],
+      tips: [
+        "Stopping on the first corner (5 spots) is the best throw in the game: the diagonal through the middle cuts the trip from 20 spots to 11.",
+        "Stacks are fast but risky. One catch sends every piece in the stack back to the start.",
+        "Save Back-do for a piece just past the start: one step back puts it on the start corner, one step from home.",
+        "With several throws banked, use the big one on a piece that reaches a corner, and keep small throws for catching.",
+      ],
+      faq: [
+        ["How many pieces does each player have?", "Four. Your pieces wait beside the board until a throw brings them on."],
+        ["What is Back-do?", "When only the marked stick lands flat side up, the throw is Back-do: move one piece one step back. With no piece on the board, it does nothing."],
+        ["Can I play with friends?", "Yes. Up to four players can take turns on one device, or play online: invite friends or use quick match, and Hops fills any empty seats."],
+        ["Is it fair?", "Every throw is random. Online, the table throws the sticks, so nobody can pick a throw."],
+      ],
+    },
+    shogi: {
+      intro:
+        "Play shogi free online, the Japanese form of chess. Each side has a king, two golds, two silvers, two knights, two lances, a rook, a bishop and nine pawns on a 9 by 9 board. What makes shogi different: pieces you capture change sides and can be dropped back onto the board. Play Hops on Easy, Normal or Hard, two players on one device, or a friend online.",
+      howTo: [
+        "Pick Hops' level and press Play. You are sente (▲) and move first from the bottom.",
+        "Tap one of your pieces: green squares show where it can go. Tap one to move there.",
+        "Captured pieces go to your stand (komadai). On your turn, tap one there and then any empty square to drop it.",
+        "When a piece moves into, within or out of the far three rows, you may promote it: the board asks. Pawns, lances and knights that would have no move left must promote.",
+        "Checkmate the king to win. You can't leave your king in check, have two unpromoted pawns on one file, or checkmate with a pawn drop.",
+      ],
+      tips: [
+        "Build a castle: move your king to one side behind golds and silvers before you attack.",
+        "The rook and bishop are your strongest pieces; promoted they become the dragon and the horse, which also move one square in every direction.",
+        "A piece in hand is often worth more than one on the board: it can be dropped right where it hurts.",
+        "Use Hint while you learn: Hops shows a good move and says why. Take back undoes your last move.",
+      ],
+      faq: [
+        ["How is shogi different from chess?", "Captured pieces come back as your own (drops), most pieces promote in the far three rows, and there is no castling or stalemate: a side with no legal move has lost."],
+        ["What does promotion do?", "Pawn, lance, knight and silver move like a gold once promoted. The rook adds one diagonal step (dragon) and the bishop one straight step (horse). Gold and king never promote."],
+        ["What is nifu?", "You may not have two unpromoted pawns of your own on the same file, so a pawn can't be dropped onto a file where you already have one."],
+        ["What happens if the same position repeats?", "Four times the same position is sennichite, a draw, unless one side gave check with every move: then that side loses."],
+      ],
+    },
+    go: {
+      intro:
+        "Play Go free online, the ancient board game of territory. Two players take turns placing black and white stones on the points of the grid; stones never move, but a group with no empty points next to it is captured. Surround more of the board than your opponent to win. Play on a 9×9, 13×13 or 19×19 board against Hops on Easy, Normal or Hard, with two players on one device, or with a friend online.",
+      howTo: [
+        "Pick a board size and Hops' level, then press Play. You are Black and move first.",
+        "Tap a point to place a stone (on a phone the first tap shows it, the second places it).",
+        "The empty points next to a group are its liberties. Fill the last liberty of a group and it is captured: the stones go into your bowl as prisoners.",
+        "You may not play a stone that would have no liberties unless it captures, and you may not retake a single stone straight back (ko): play elsewhere first.",
+        "When nothing big is left, pass. Two passes in a row end the game: territory plus prisoners counts, and White gets 6.5 points of komi for moving second.",
+      ],
+      tips: [
+        "Start in the corners, then the sides: walls of stones make territory most cheaply there.",
+        "Keep your groups connected and give each one room for two separate eyes: a group with two eyes can never be captured.",
+        "Before attacking, count liberties. The side with more liberties usually wins a capturing race.",
+        "Use Hint while you learn: Hops marks a good point and says why. Take back undoes your last move. Start on 9×9.",
+      ],
+      faq: [
+        ["How do you win at Go?", "Have more points at the end: the empty points your stones surround (territory) plus the stones you captured. White adds 6.5 points of komi, so there are no ties."],
+        ["What is ko?", "When a single stone captures a single stone and could be taken straight back, the other player must play somewhere else first. This stops the game from repeating forever."],
+        ["Which board size should I start on?", "9×9 takes about ten minutes and teaches the rules fast. 13×13 is a good next step, and 19×19 is the full board that tournaments use."],
+        ["How are dead stones counted?", "When both players pass, GameLake counts the board for you: stones that can't escape are taken off as prisoners and their points count as territory. The end screen shows each side's territory and the dead stones."],
+      ],
+    },
+    janggi: {
+      intro:
+        "Play Janggi free online, the Korean form of chess. Each side has a general in a palace, two guards, two elephants, two horses, two chariots, two cannons and five soldiers on a board of 9 by 10 points. Trap the other general before yours is caught. Play Hops on Easy, Normal or Hard, two players on one device, or a friend online.",
+      howTo: [
+        "Pick Hops' level and your setup (which side your horses and elephants start on), then press Play. Green (Cho) moves first.",
+        "Tap one of your pieces: dots show where it can go, and a ring marks a piece you can take. Tap a dot to move.",
+        "The general and guards stay inside the palace and move one point along its lines, diagonals included. The chariot moves any distance in a line. The cannon must jump exactly one piece, and never another cannon.",
+        "Horses move one point straight and one diagonal; elephants one straight and two diagonal. A piece on the way blocks them. Soldiers move forward or sideways.",
+        "Checkmate wins. If you are not in check you may pass. If the generals face each other on an open file, the next move must break it, or the game is decided on points.",
+      ],
+      tips: [
+        "Your chariots are your strongest pieces: open their files early and bring them to the middle.",
+        "A cannon needs a screen. Keep a piece in front of it to attack, and take away the screen when an enemy cannon aims at you.",
+        "Watch the palace diagonals: chariots, cannons and soldiers can use them to break in.",
+        "Trade pieces when you are ahead on points; Red (Han) starts 1.5 points up for moving second.",
+      ],
+      faq: [
+        ["Is Janggi the same as Chinese chess?", "They share an ancestor and most pieces, but in Janggi there is no river, the cannon must always jump to move, elephants move farther, and the general starts in the middle of the palace."],
+        ["What are the points?", "Chariot 13, cannon 7, horse 5, elephant 3, guard 3, soldier 2. Red adds 1.5 for moving second, so there are no ties."],
+        ["Can I pass a turn?", "Yes, when you are not in check. If both sides pass in a row, the game ends on points."],
+        ["What is bikjang?", "When the two generals face each other on a file with nothing between them. The other side must break it on the next move; if they don't, the game ends on points."],
+      ],
+    },
+    maze: {
+      intro:
+        "Play a free maze game online: carry the lantern through a hedge maze at night, from the stone lantern in one corner to the glowing moon gate in the other. Every maze has exactly one way out. Pick Easy, Normal or Hard (a dark night where only your lantern lights the way), try the Daily maze or race a friend through the same maze.",
+      howTo: [
+        "Choose a size on the start card and press Play.",
+        "Drag your finger or mouse along the paths. The lantern follows the path under your finger and never goes through a hedge. On a keyboard, an arrow key glides you to the next turning.",
+        "Find the moon gate in the far corner. The clock starts with your first move and stops at the gate.",
+        "Fireflies wait in some dead ends. Catch half of them for a second star and all of them for three.",
+      ],
+      tips: [
+        "Glance ahead before you move: follow a path with your eyes and see whether it reaches the gate before you walk it.",
+        "When you hit a dead end, walk back to the last fork. The glowing trail shortens as you go back, so you always see the way you came.",
+        "On Hard the night is dark. Move in short steps and watch the edge of the lantern's light for openings.",
+        "Stuck? Teach me lights the next steps of the way out, but that run then stays off the leaderboard.",
+      ],
+      faq: [
+        ["Is there always a way out?", "Yes. Every maze is made so that there is exactly one way between any two places, so there is always one way from the start to the gate."],
+        ["Is the Daily maze the same for everyone?", "Yes. Everyone gets the same Normal maze each day, and you have one try. Your time goes on the Daily leaderboard."],
+        ["What do the fireflies do?", "They are optional. Getting out earns one star, half the fireflies a second, and all of them a third. The leaderboards rank only your time."],
+        ["Can I play against a friend?", "Yes. Challenge a friend online: you both get the same maze at the same moment, and whoever reaches the moon gate first wins."],
+      ],
+    },
+    typing: {
+      intro:
+        "Practise typing free online: type the line on the paper as quickly and accurately as you can, and see your speed in words a minute and your accuracy. Choose key positions, common words, short sentences or long passages, and try the Daily: five sentences, the same for everyone.",
+      howTo: [
+        "Pick a kind of practice on the start card and press Play.",
+        "Type the line shown on the paper into the box below it. The clock starts with your first key.",
+        "Correct letters turn green, wrong ones red. You can fix a mistake with Backspace, but it still counts against your accuracy.",
+        "When a line is complete the next one appears. After the last line you get your speed, accuracy, time and the letters you missed most.",
+      ],
+      tips: [
+        "Rest your index fingers on F and J; the small bumps on those keys let you find them without looking.",
+        "Keep your eyes on the screen, not the keyboard. On a computer the map under the paper lights the next key and shows which finger presses it.",
+        "Slow down until you make almost no mistakes. Accuracy builds the habits that make you fast.",
+        "Key positions is the place to start if you look at the keyboard while typing.",
+      ],
+      faq: [
+        ["What is a good typing speed?", "Around 40 words a minute is average. 60 or more is fast, and many professional typists reach 70 to 90."],
+        ["How is the speed counted?", "Every correct keystroke counts, and 5 keystrokes make one word. Mistakes left in a line don't count towards your speed."],
+        ["Does it work on a phone?", "Yes. The phone's own keyboard types into the box. The keyboard map is shown only on computers, and Key positions needs a real keyboard to be useful."],
+        ["Can I race a friend?", "Yes. Challenge a friend online: you both type the same three sentences, and whoever finishes first wins."],
       ],
     },
     fruitmerge: {
@@ -89,6 +388,8 @@ const en: GuideSet = {
         ["Is Fruit Merge the watermelon game?", "Yes, it plays like the popular watermelon merge game: drop, merge and try to reach the watermelon."],
         ["When does the game end?", "When fruit stays above the red line for two seconds."],
         ["Is there a daily game?", "Yes. The Daily crate gives everyone the same fruit in the same order, and you get one try a day."],
+        ["Does the game choose fruit to make me lose?", "No. The fruit comes in a fixed random order that never looks at your crate, so a good run is down to where you drop, not luck the game decides."],
+        ["What does suika mean?", "Suika is Japanese for watermelon, which is why the original fruit-merging game is called Suika Game. Fruit Merge plays the same way: merge your way up to the watermelon."],
       ],
     },
     wordguess: {
@@ -117,12 +418,12 @@ const en: GuideSet = {
     },
     battleship: {
       intro:
-        "Play Sea Battle free online against Hops the turtle: hide your wooden boats on the lake, then take turns firing until one fleet is sunk. The classic naval guessing game, built for phones. You can also play Sea Battle online with a friend: send a link and they join from any phone or computer.",
+        "Play Sea Battle free online against Hops the turtle: hide your wooden boats on a sea chart, then take turns firing until one fleet is sunk. The classic naval guessing game, built for phones. You can also play Sea Battle online with a friend: send a link and they join from any phone or computer.",
       howTo: [
-        "You and Hops each hide five boats on a 10×10 lake: lengths 5, 4, 3, 3 and 2. Boats never touch each other.",
+        "You and Hops each hide five boats on a 10×10 sea chart: lengths 5, 4, 3, 3 and 2. Boats never touch each other.",
         "Shuffle your boats until you like the layout, then press Start battle.",
-        "Tap a square on Hops' lake to fire. An orange marker means a hit, a white ring means a miss.",
-        "A hit (or sinking a boat) gives you another shot. After a miss, it's Hops' turn to fire at your lake.",
+        "Tap a square in Hops' waters to fire. An orange marker means a hit, a white ring means a miss.",
+        "A hit (or sinking a boat) gives you another shot. After a miss, it's Hops' turn to fire at your waters.",
         "Sink all of Hops' boats before he sinks yours to win. Easy, Medium and Hard set how cleverly Hops aims.",
       ],
       tips: [
@@ -135,7 +436,7 @@ const en: GuideSet = {
       faq: [
         ["Is Sea Battle free to play?", "Yes. Play free in your browser on phone, tablet or computer, with no download and no account."],
         ["How smart is Hops?", "On Easy Hops shoots at random but finishes off boats he hits. On Medium he hunts in a pattern. On Hard he works out where your boats are most likely to be."],
-        ["Is this the same as Battleship?", "It's the classic naval guessing game that many people know by that name, played on a friendly lake with toy boats."],
+        ["Is this the same as Battleship?", "It's the classic naval guessing game that many people know by that name, played on a sea chart with toy boats."],
         ["Can I play Sea Battle online with a friend?", "Yes. Choose Online, then Play a friend, and send the link by message or chat. Your friend taps it and the game starts on their phone or computer. Quick match finds you a random opponent instead, and your wins against people go on the Online leaderboard."],
         ["Do we need an account to play online?", "No. It's free and there's nothing to sign up for: GameLake gives each player a guest name automatically. There's no open chat, just a few friendly emotes. You can create an account later to keep your progress on another device."],
       ],
@@ -191,7 +492,7 @@ const en: GuideSet = {
     },
     blockpuzzle: {
       intro:
-        "Play Block Puzzle free online: drag wooden blocks onto a 9×9 lily-pond board, fill rows, columns and 3×3 squares to clear them, and chain combos for a high score. No download, made for phones, with a new Daily puzzle every day. If you like Block Blast, it is the same fill-and-clear fun, free in your browser.",
+        "Play Block Puzzle free online: drag jewel-glass blocks onto a 9×9 stained-glass window, fill rows, columns and 3×3 squares to clear them, and chain combos for a high score. No download, made for phones, with a new Daily puzzle every day. If you like Block Blast, it is the same fill-and-clear fun, free in your browser.",
       howTo: [
         "You get three pieces at a time. Drag one onto the board and let go where the shadow shows it will land.",
         "Fill a whole row, a whole column or one of the nine 3×3 squares and those blocks clear away, making room again.",
@@ -212,6 +513,7 @@ const en: GuideSet = {
         ["When does the game end?", "When none of the three pieces in your tray fits anywhere on the board. Leaving space for big pieces is the key to long games."],
         ["Can you rotate the blocks?", "No. Like the classic block puzzle, pieces keep their shape, so you have to plan where each one will fit."],
         ["Is there a daily Block Puzzle?", "Yes. In the Daily everyone gets the same pieces in the same order, so you can compare scores fairly. Reach the target score to keep your daily streak."],
+        ["Does the game deal bad pieces on purpose?", "No. Pieces come only from the game's seed and the difficulty's fixed mix, the same for everyone. The game never looks at how you play to make things harder; it only checks the board so you're never handed a tray where nothing fits. Every game is won or lost by skill."],
       ],
     },
     mahjong: {
@@ -235,6 +537,7 @@ const en: GuideSet = {
         ["Which tiles can I match?", "Identical tiles, like two 5 of circles. The four flowers all match each other, and so do the four seasons."],
         ["Is this Mahjong game free?", "Yes. Play free in your browser on phone, tablet or computer, with no download and no account."],
         ["Is there a daily Mahjong?", "Yes. The Daily board is the same for every player that day and has its own leaderboard."],
+        ["What is the difference between Mahjong and Mahjong Solitaire?", "Mahjong is a game for four players who draw and discard tiles to build winning hands. Mahjong Solitaire uses the same tiles for a one-player puzzle: match pairs of free tiles until the board is clear."],
       ],
     },
     solitaire: {
@@ -280,6 +583,9 @@ const en: GuideSet = {
         ["How many suits should I play?", "Start with 1 suit (Easy) to learn the game, move to 2 suits (Medium), and try 4 suits (Hard) when you want a real challenge."],
         ["Why can't I deal new cards?", "Every column needs at least one card before you deal a new row. Move a card into the empty column first."],
         ["Is Spider Solitaire free?", "Yes, it's free to play in your browser on any device, with no download."],
+        ["Is there a daily Spider Solitaire game?", "Yes. The Daily deal uses two suits and is the same for every player that day, with its own leaderboard."],
+        ["Can I undo a move?", "Yes. Undo takes back your moves one at a time, even a deal, so you can try a different line."],
+        ["What is Spider Solitaire?", "A two-deck patience game with ten columns. You build runs from King down to Ace, and each complete run in one suit leaves the table. Unlike Klondike Solitaire, there are no foundations to build up from Ace."],
       ],
     },
     freecell: {
@@ -302,29 +608,33 @@ const en: GuideSet = {
         ["Can every FreeCell game be won?", "Almost. Of the classic numbered deals, only one (#11982) is known to be unsolvable, and it isn't used here."],
         ["What do the deal numbers mean?", "They're the classic FreeCell deal numbers, so you can compare the same game with friends."],
         ["Is FreeCell free to play?", "Yes. Play free in your browser on phone or computer with no download."],
+        ["Is there a daily FreeCell game?", "Yes. The Daily deal is the same for every player that day and has its own leaderboard."],
+        ["Can I undo a move?", "Yes. Undo takes moves back one at a time, so you can try another plan without starting over."],
+        ["What is FreeCell Solitaire?", "A one-deck patience game where all 52 cards are dealt face up into eight columns, with four free cells to park cards in. With nothing hidden and no stock to draw from, it's a game of planning rather than luck."],
       ],
     },
     minesweeper: {
       intro:
-        "Classic Minesweeper, rebuilt for phones: clear the lake without waking the pufferfish hiding under the squares. Every board can be solved by logic alone, so you never have to guess.",
+        "Classic Minesweeper, rebuilt for phones: clear the meadow without digging up the mines hidden under the squares. Every board can be solved by logic alone, so you never have to guess.",
       howTo: [
-        "Tap any square to dig. Your first tap is always safe and usually opens a big patch of water.",
-        "A number shows how many pufferfish touch that square, including diagonals.",
-        "When you're sure a square hides a pufferfish, long-press it (or switch to Flag mode) to mark it.",
-        "Open every safe square to clear the lake. Tapping a pufferfish ends the game.",
-        "Pick Easy (9×9, 10 pufferfish), Medium (14×10, 21) or Hard (18×12, 36), or play the Daily lake that's the same for everyone.",
+        "Tap any square to dig. Your first tap is always safe and usually opens a big patch of the field.",
+        "A number shows how many mines touch that square, including diagonals.",
+        "When you're sure a square hides a mine, long-press it (or switch to Flag mode) to plant a flag.",
+        "Open every safe square to clear the field. Digging up a mine ends the game.",
+        "Pick Easy (9×9, 10 mines), Medium (14×10, 21) or Hard (18×12, 36), or play the Daily field that's the same for everyone.",
       ],
       tips: [
-        "Start from the edges of open water: a 1 touching only one closed square means that square is a pufferfish.",
-        "If a number already has all its pufferfish flagged, every other square around it is safe.",
+        "Start from the edges of the open sand: a 1 touching only one closed square means that square is a mine.",
+        "If a number already has all its mines flagged, every other square around it is safe.",
         "Look for 1-2-1 and 1-2-2-1 patterns along walls; they always resolve the same way.",
-        "Stuck? Tap Teach me: Hops lights up the numbers to read and the squares they decide, and explains why, and the life ring saves you once per game.",
+        "Stuck? Tap Teach me: Hops lights up the numbers to read and the squares they decide, and explains why, and the lucky clover saves you once per game.",
       ],
       faq: [
         ["Is this Minesweeper free?", "Yes. GameLake Minesweeper is free in your browser on phone, tablet and computer, with no download and no sign-up."],
         ["Do I ever have to guess?", "No. Every board is generated so it can be solved with logic from your first tap."],
         ["How do I place a flag on a phone?", "Long-press a square, or switch the mode button to Flag and tap."],
-        ["What is the Daily lake?", "One board per day, the same for every player. Your time and score go on today's leaderboard, and solving it every day builds your streak."],
+        ["What is the Daily field?", "One board per day, the same for every player. Your time and score go on today's leaderboard, and solving it every day builds your streak."],
+        ["What do the numbers mean in Minesweeper?", "A number tells you how many mines touch that square, counting all eight neighbours, diagonals included. A 1 next to a single closed square means that square is a mine; a number whose mines are all flagged makes the rest of its neighbours safe."],
       ],
     },
     sudoku: {
@@ -346,6 +656,8 @@ const en: GuideSet = {
         ["How many Sudoku puzzles are there?", "Unlimited. A new puzzle is generated every time you press New game, plus one Daily puzzle shared by everyone."],
         ["What's the difference between the levels?", "Easy can be solved by finding singles, Medium needs pairs, and Hard needs harder pair and box-line techniques."],
         ["Can I continue a puzzle later?", "Yes. Your game is saved on your device and picks up where you left off."],
+        ["Is there a daily Sudoku?", "Yes. One Daily puzzle a day, the same for every player, with its own leaderboard. Solving it every day builds your streak."],
+        ["Is Sudoku good for your brain?", "It's a good daily workout for logic, focus and working memory, and solving it by reasoning instead of guessing builds those skills. It's a fun habit, not a medical treatment."],
       ],
     },
     wordsearch: {
@@ -395,7 +707,7 @@ const en: GuideSet = {
     },
     memory: {
       intro:
-        "Play Memory Match free online: turn over two cards at a time and find every matching pair. Pick a board from 6 to 18 pairs with pond critters or lakeside pictures, beat your best in Solo, take on Hops at Easy, Medium or Hard, play friends on one device or online, and try the same Daily board as everyone else.",
+        "Play Memory Match free online: turn over two cards at a time and find every matching pair. Pick a board from 6 to 18 pairs with bazaar treasures (Cosmic Postcards and Island Explorer cards unlock as you level up), beat your best in Solo, take on Hops at Easy, Medium or Hard, play friends on one device or online, and try the same Daily board as everyone else.",
       howTo: [
         "All the cards start face down. Tap a card to turn it over, then tap a second one.",
         "If the two pictures match, the pair is yours and you go again. If they don't, both cards turn back over, so remember where they were!",
@@ -413,7 +725,7 @@ const en: GuideSet = {
       faq: [
         ["How do you play the memory game?", "Lay all the cards face down. On each turn, turn over two cards. A matching pair is yours and you play again; two different pictures go back face down. When every pair is found, the player with the most pairs wins."],
         ["How many cards are in a memory game?", "Here you choose: 12 cards (6 pairs), 16 (8 pairs), 20 (10 pairs), 24 (12 pairs) or 36 cards (18 pairs). Small boards suit young children; 36 cards is a real memory workout."],
-        ["Is the memory game good for kids?", "Yes. Matching pairs trains short-term memory, concentration and attention, and the pond pictures need no reading. Start with 6 pairs and move up when it gets easy."],
+        ["Is the memory game good for kids?", "Yes. Matching pairs trains short-term memory, concentration and attention, and the pictures need no reading. Start with 6 pairs and move up when it gets easy."],
         ["What is the best memory game strategy?", "Turn new cards whenever you don't know a pair, and take the pairs you've already seen first. Remember the cards your opponents turn over, too."],
         ["Can I play the memory game with friends?", "Yes. Choose Friends for 2 to 4 players taking turns on one device, or Online to play friends anywhere with a link or a code, or with a quick match."],
       ],
@@ -460,12 +772,12 @@ const en: GuideSet = {
       faq: [
         ["How does the Love Tester work?", "It measures timing, not names. Each beat you both tap, and the closer your taps land to each other and to the beat, the higher your love score."],
         ["Can we play on two phones?", "Yes. Choose Online and send your partner the link. You both press Ready and the machine counts you in at the same moment."],
-        ["Can we play on two phones?", "Yes. Pick Online, create a table and send your partner the link: each of you plays on your own phone."],
+        ["How do you get 100% on the Love Tester?", "Tap at the same moment as your partner, right on the beat, for the whole round. The closer your taps land together, the hotter the meter; stay in sync to the end and the machine says Soulmates."],
       ],
     },
     escaperoom: {
       intro:
-        "Play an online escape room for two, free in your browser: The Clockmaker's House. You're locked in the study, your friend in the workshop next door, and each room holds the clues for the other's locks. Read your clocks to them, have them read their jars to you, pass a gear and a key through the hatch, and turn your door handles together to get out. About 20 minutes, no download, every room rendered in real 3D. Three cases to solve: The Clockmaker's House, The Night Sleeper (two compartments of an overnight train) and Suite 214 (two suites of a 1920s grand hotel).",
+        "Play an online escape room for two, free in your browser: The Clockmaker's House. You're locked in the study, your friend in the workshop next door, and each room holds the clues for the other's locks. Read your clocks to them, have them read their jars to you, pass a gear and a key through the hatch, and turn your door handles together to get out. About 20 minutes, no download, every room rendered in real 3D. Four cases to solve: The Clockmaker's House, The Night Sleeper (two compartments of an overnight train), Suite 214 (two suites of a 1920s grand hotel) and the hard one, The Night Gallery: a museum after closing, three rooms and fourteen locks.",
       howTo: [
         "Pick a case, press Play with a friend and send the invite link. You each get one of its two rooms.",
         "Drag to look all around the room and tap anything that catches your eye for a close-up. Locks open from close-ups.",
@@ -480,8 +792,10 @@ const en: GuideSet = {
       faq: [
         ["How do you play an escape room for two online?", "Each player opens their own room on their own device. The clues for one room's locks are in the other room, so you describe what you see to each other and pass items through a hatch until both doors are open."],
         ["Is this online escape room free?", "Yes. It's free, runs in your browser on phones and computers, and needs no download or account."],
+        ["Can I play the escape room alone?", "Yes. Press Play solo on any case and you play both rooms yourself: tap the room button at the top to switch, and items you put through the hatch go straight to your other room. A lock that needs both of you gives you 15 seconds to get from one door to the other. Solo escapes count on the same leaderboard as pairs."],
         ["How long does it take?", "Most pairs escape The Clockmaker's House in 15 to 30 minutes. Finish in under 18 minutes with few hints for three stars."],
-        ["How many cases are there?", "Three: The Clockmaker's House, The Night Sleeper and Suite 214. Each has its own two rooms, its own puzzles and its own way of passing things across: a hatch, the gap under a door or a dumbwaiter."],
+        ["How many cases are there?", "Four: The Clockmaker's House, The Night Sleeper, Suite 214 and The Night Gallery. Each has its own rooms, its own puzzles and its own way of passing things across: a hatch, the gap under a door, a dumbwaiter or a lost-property slot."],
+        ["What makes The Night Gallery hard?", "Every clue is split between the two rooms, so neither of you can open a lock alone. Three wrong codes in a row lock that lock for 20 seconds, hints open after three minutes and each one adds two minutes to your time. At the end you meet in the strongroom and pull both levers within two seconds."],
       ],
     },
     twotruths: {
@@ -540,6 +854,9 @@ const en: GuideSet = {
       faq: [
         ["What does MASH stand for?", "Mansion, Apartment, Shack and House: the four places you might live. The other lines are up to you."],
         ["How does the counting work?", "Your magic number from the spiral counts round all the options still in play, crossing out each one it lands on, until every line has one left."],
+        ["What is the MASH game?", "A paper fortune game from school: you write options for your future home, job, pet and more, draw a spiral to get a magic number, and count your way to one future. It's just for fun, which is why the results make people laugh."],
+        ["How do you play MASH on paper?", "Write MASH at the top, list four options under each heading, then draw a spiral until someone says stop and count its rings. Count round the options by that number, crossing out each one you land on, until one is left in every list."],
+        ["Is MASH free?", "Yes. Play free in your browser on phone or computer, with no download and no sign-up."],
       ],
     },
     fortune: {
@@ -560,6 +877,8 @@ const en: GuideSet = {
         ["How does a paper fortune teller work?", "Pick a colour and it opens once per letter, pick a number and it opens that many times, then pick a last number and lift its flap to read the fortune."],
         ["Can I write my own fortunes?", "Yes. Choose Make your own, write eight fortunes and either play them or send the link to your partner."],
         ["Is it free?", "Yes. It's free in your browser on phone or computer, with no download."],
+        ["What is a cootie catcher?", "Another name for the paper fortune teller: a square of paper folded into four pockets that open and close as you count."],
+        ["How do you make a paper cootie catcher?", "Take a square of paper, fold all four corners into the middle, turn it over and fold the corners in again. Fold it in half both ways, then push your thumbs and fingers into the four pockets. Write colours on the outside, numbers inside and a fortune under each inner flap."],
       ],
     },
     coupleshow: {
@@ -580,6 +899,8 @@ const en: GuideSet = {
         ["How do you play a couples game show at home?", "One partner secretly answers a question about themselves, the other guesses the answer, and a match scores points. Couple Show does the questions, turns and scores for you on one phone."],
         ["Do we both score?", "Yes. Whoever guesses correctly gets the points, so you both score as you play."],
         ["Is it free?", "Yes. It's free in your browser, with no download and no sign-up."],
+        ["How many questions are there?", "Every show has three rounds of four questions, picked from a bigger set, so the next show asks different things."],
+        ["Is Couple Show like the Newlywed Game?", "It's the same idea as the classic TV show: one partner answers about themselves in secret and the other guesses. Couple Show runs the questions, turns and score on one phone, so you can play it at home."],
       ],
     },
     duet: {
@@ -600,6 +921,28 @@ const en: GuideSet = {
         ["Can we play on two phones?", "Yes. Pick Online, create a table and send your partner the link: each of you plays your own part on your own phone, and the song starts on both at the same moment."],
         ["Can I play it alone?", "No, Duet Rhythm is made for two: one plays the melody and the other the drums. Online lets you play with someone who isn't next to you."],
         ["How do we get an S?", "Hit about 94% of the notes between you. Perfect hits count most, and keeping Harmony full doubles your score."],
+      ],
+    },
+    penalty: {
+      intro:
+        "Penalty Shootout is a free 3D penalty kick game in your browser. Take five penalties each against Hops, then sudden death: you shoot and you keep goal. Swipe through the ball to place your shot, bend the swipe to curl it into the corner, or chip it over a keeper who dives early. In goal, read the kicker's run-up and dive at the strike. Play Hops on Easy, Normal or Hard, or play a friend online with a link. No download, no sign-up, and no money involved: it is just football.",
+      howTo: [
+        "To shoot, swipe from the ball towards the spot in the goal you want. The faster you swipe, the harder the shot; only the last flick counts, so let go while your finger is still moving.",
+        "Bend the swipe to curl the ball: a swipe that bows to the left bends it left, one that bows right bends it right. A straight swipe hits it straight.",
+        "Press Chip (or hold Shift on a computer) for a lob that drops under the bar, good against a keeper who goes early.",
+        "In goal, swipe to where you want to dive. Go at the moment of the strike: dive too early and a smart kicker sees it and goes the other way.",
+        "Each side takes five kicks. If it is level, it goes to sudden death: one kick each until one scores and the other misses.",
+      ],
+      tips: [
+        "Hard and low into a corner beats a keeper more often than a soft shot to the top corner. Save the top corners for when you have real pace.",
+        "Mix up your corners. On Normal and Hard, Hops remembers where you shoot and starts to guess right.",
+        "Watch the run-up: a wide run-up from one side usually means the ball goes across the keeper. Tap Hops' face for a hint.",
+      ],
+      faq: [
+        ["Can I play penalties against a friend?", "Yes. Pick Play online and send your friend the link. You both choose at once, the shot and the dive, then the kick plays out on both screens."],
+        ["Is this a betting game?", "No. Penalty Shootout is a free football game with no money, no bets and no prizes. You play for the score and your leaderboard place."],
+        ["Can I play on my phone?", "Yes. Hold the phone upright and swipe with your thumb. It also plays with a mouse on a computer."],
+        ["How do I curl the ball?", "Make your swipe bend. The more it bows, the more the ball curls, shown as the curl meter while you swipe."],
       ],
     },
     pool: {
@@ -642,6 +985,150 @@ const en: GuideSet = {
         ["Can we play on two phones?", "Yes. Pick Online, create a table and send your partner the link: each of you plays on your own phone."],
         ["Can two people play on one phone?", "Yes. In Two players each of you gets buttons on your own side of the screen: left, right, jump and slam."],
         ["How do I get three stars?", "Collect every treat quickly. Each level has a target time: beat it for three stars, take a little longer for two."],
+      ],
+    },
+    threelegged: {
+      intro:
+        "Three-Legged Dash is a free online three-legged race game for pairs, right in your browser. You and a partner have your inner legs tied together with a red ribbon, and you only run well if you move as one: both of you tap Step on every beat of the music, and both press Jump together at each hurdle. Race Hops' teams in the three-race Sports Day Cup on one keyboard (one or two pairs), on one phone held sideways, or online with up to four pairs, two to a pair, each on your own device. No download.",
+      howTo: [
+        "Tap Step on every beat. The beats take turns: on TIE beats your tied inner legs step forward, on OUT beats your outer legs do. Follow the squares on the step track and tap as each one reaches the yellow line.",
+        "Both partners tap every beat. On the beat and together, you take a full stride; a little off the beat, you wobble and slow down; miss a beat (or tap twice), you trip, and two trips in a row knock you both over.",
+        "When “Jump together!” pops up, both press Jump within a quarter of a second, just before the hurdle. Jump too late and you run into it and fall.",
+        "On one keyboard, player 1 steps with A and jumps with W, player 2 steps with L and jumps with I; a second pair uses V and F, N and J. On a phone held sideways, each partner gets a big Step button and a Jump button in their own corner.",
+        "A cup is three races: Warm-up, Hurdles and The Final, a little faster each time. Every race gives 4, 3, 2 or 1 points by place, and the pair with the most points wins the cup.",
+      ],
+      tips: [
+        "Tap on the beat, not as fast as you can: an extra tap counts as a trip.",
+        "Count out loud together, “tie, out, tie, out”. Pairs who talk stay in step.",
+        "A long streak of strides on the beat makes you a little faster each time, so a clean run beats a frantic one.",
+      ],
+      faq: [
+        ["How many people can play Three-Legged Dash?", "Two players make a pair. Play one pair on a phone, one or two pairs on one keyboard, or 2 to 8 people online, two to a pair. Hops runs any empty lane, and partners anyone who comes alone."],
+        ["How do you win a three-legged race?", "Keep in step: both partners move the tied legs together, then the outer legs together, to a steady count. Short, even steps beat long rushed ones, and talking (\"tie, out\") keeps you together."],
+        ["Is Three-Legged Dash free?", "Yes. It's free in the browser on phones and computers, with no download and no sign-up."],
+        ["Can I play online with friends?", "Yes. Pick Online, invite friends with a link or code, or use Quick match. Each of you runs one leg of a pair on your own device."],
+      ],
+    },
+    fireflychoir: {
+      intro:
+        "Firefly Choir is a free io rhythm game for 16 players, right in your browser. You lead a choir of fireflies through a walled garden at midnight, and the whole garden keeps one beat. Blink on the beat and your choir sings: a ring of light spreads out and every wild firefly inside it joins you. Keep blinking in time to build a streak, because a longer streak makes your song stronger, and a stronger song near another choir takes some of its fireflies. Blink off the beat and your streak breaks and you lose a beat, so it is timing, not speed, that wins. Play now and you drop straight into a garden that is already going, or open a party room and invite friends. No timer, no download, no sign-up.",
+      howTo: [
+        "Steer your lead firefly with the mouse, the arrow keys or WASD. On a phone, drag anywhere on the garden and your choir turns that way.",
+        "Listen for the beat, or watch the dotted ring round your choir: it closes on you at every beat, and the dots at the bottom count the beats of each phrase.",
+        "Blink on the beat with Space, a click or the round Blink button on a phone. Your choir sings and every wild firefly inside the ring of light joins it.",
+        "Blink on beat after beat to build a streak. Each blink in time plays a higher note, your ring reaches further and your song grows stronger.",
+        "Sing near another choir with a stronger song and some of its fireflies change sides. A blink off the beat breaks your streak and mutes you for a beat, and a choir that stops singing slowly drifts apart.",
+        "If you are out-sung when your choir is almost gone, it scatters and you see your end card: your biggest choir, how much of the garden you lit, your best streak and your time.",
+      ],
+      tips: [
+        "Count along: one, two, three, four. A steady blink on every beat is worth far more than fast tapping, which only mutes you.",
+        "Only fly at another choir when your streak is longer than theirs. Watch your In time number in the bar before you close in.",
+        "Very big choirs fly slower and are easier to reach. A small choir with a long streak can take fireflies from a giant.",
+        "Keep blinking even with nothing in reach. Your streak stays ready for the next fight and your choir doesn't drift apart.",
+        "Turn the sound on: the beat ticks softly, and the notes you sing climb a scale as your streak grows, so you can hear when you're in time.",
+      ],
+      faq: [
+        ["What is Firefly Choir?", "Firefly Choir is a browser io game where you play to a beat. Every player leads a choir of fireflies, and blinking in time is how you gather more and take them from other choirs."],
+        ["Does tapping fast help?", "No. A blink off the beat breaks your streak and mutes you until the next beat has passed, so steady timing always beats fast tapping."],
+        ["How many people play in one garden?", "Sixteen choirs. People drop in at any time and Hops leads every choir nobody else is leading, so the garden is always full."],
+        ["How do I play with friends?", "Pick Party room, invite friends with the link or code, and choose how many seats are for people. Everyone leads their own choir."],
+        ["Is Firefly Choir free?", "Yes. It is free in the browser on phones, tablets and computers, with no download and no sign-up. Sign in to put your biggest choir on the leaderboard."],
+      ],
+    },
+    kitefight: {
+      intro:
+        "Kite Fight is a free io kite-fighting game for 16 players in squads of two, right in your browser. Your kite flies above a golden sea of clouds and leaves its string behind it. Reel in spools to make that string longer, then cut rivals loose by flying across their strings. The gold part of every string, right next to its kite, is the neck: cross it and that kite flies off for good. Cross a string further back and only its old end falls away, as spools for anyone to collect. Play now and you drop straight into a sky that is already going, or open a party room and invite friends. No timer, no download, no sign-up.",
+      howTo: [
+        "Steer with the mouse, the arrow keys or WASD. On a phone, drag anywhere on the sky and your kite turns that way.",
+        "Your kite never stops. Everywhere it flies it leaves its string, and the string is as long as the number at the top of the screen.",
+        "Fly over spools on the clouds to reel them in: each one adds a metre of string. Gold spools come from strings that were cut and fade after half a minute.",
+        "Cross another kite's string to cut it. Crossing the glittering gold neck nearest its kite sends that kite flying off; crossing further back chops off the old end and drops it as spools.",
+        "Hold Pull (Space, the left mouse button or the round button on a phone) to fly faster. Pull uses up string, so it is for escapes and attacks.",
+        "Your partner's string is always safe for you, and yours for them. When your own neck is cut you see your end card: your longest string, the kites you cut, your time in the sky and your best place.",
+      ],
+      tips: [
+        "Watch which way rival kites are heading, not just where they are. If one turns towards your gold neck, turn away hard or Pull.",
+        "A long string scores well but is a long target. Keep it curled near your partner, where rivals have to get past two kites.",
+        "Chop rivals' old ends when you are long and they are close: the spools fall right in front of you.",
+        "Attack a neck from the side, not head on, so your own neck stays behind you.",
+        "Spend Pull in short bursts. Two seconds at the right moment beat ten seconds of wasted string.",
+      ],
+      faq: [
+        ["What is Kite Fight?", "Kite Fight is a browser io game based on the old sport of kite fighting, where flyers try to cut each other's strings. Here every kite's string is the path it has flown, and crossing a rival's string with your kite cuts it."],
+        ["What is the gold part of the string?", "It is the neck: the last 15 metres of string nearest each kite. Cross a rival's neck and that kite flies off; keep yours away from other kites."],
+        ["How many people play in one sky?", "Sixteen kites, in eight squads of two. People drop in at any time and Hops flies every seat nobody is in, so the sky is always full."],
+        ["How do I play with friends?", "Pick Party room, invite friends with the link or code, and choose how many seats are for people. Friends in seats next to each other fly in the same squad."],
+        ["Is Kite Fight free?", "Yes. It is free in the browser on phones, tablets and computers, with no download and no sign-up. Sign in to put your longest string on the leaderboard."],
+      ],
+    },
+    goosquad: {
+      intro:
+        "Goo Squad is a free io game for 16 players in squads of two, right in your browser. Every blob is a glossy drop of slime on a green cutting mat: leave your squad's land, draw a line, and loop back home to claim everything the line closes off. Splat rivals by touching their lines, revive your partner when they get splatted, and stitch your loops together for huge claims. Play now and you drop straight into a room that is already going, or open a party room and invite friends. No timer, no download, no sign-up.",
+      howTo: [
+        "Steer with the mouse, the arrow keys or WASD. On a phone, drag anywhere on the mat and your blob heads that way.",
+        "While you are on your squad's land you are safe. As soon as you leave it, your blob draws a line of slime behind it.",
+        "Come back to your land and the line, and everything it closes off from the edge of the mat, becomes your squad's goo. The striped area shows what you would claim if you went home now.",
+        "Touch another squad's line to splat that blob. If anyone touches your line, or you cross your own, you are the one splatted.",
+        "When your partner's line touches yours, you both claim at once: a stitch. A splatted blob leaves a ghost for 5 seconds; your partner revives it by touching it, an enemy pops it. A revive can only happen once every 45 seconds.",
+        "When your ghost is gone you see your splat card: your biggest share of the mat, your splats and how long you lasted. Play again drops you back in beside your partner.",
+      ],
+      tips: [
+        "Start with short loops that leave and return to your land close together: small, safe claims add up fast.",
+        "Watch who is near your line, not just where you are going. Head home the moment a rival turns towards you.",
+        "Plan loops with your partner: one draws the left side, the other the right, and you meet in the middle for a stitch.",
+        "Rivals are most open far from their own land, with a long line behind them. That is the time to cut across it.",
+        "Stay close enough to your partner to revive them; a revived blob keeps the squad's land and a 3-second shield.",
+      ],
+      faq: [
+        ["What is an io game?", "An io game is a quick multiplayer browser game where many players share one map and you can join at any moment. Goo Squad is a territory io game: you grow your land by drawing loops and lose it if someone cuts your line."],
+        ["How many people play in a room?", "Sixteen: eight squads of two. In a party room your friends take seats and Hops fills every empty seat, so the room is always full."],
+        ["How do I play with friends?", "Pick Party room, invite friends with the link or code, and choose how many seats are for people. Friends in seats next to each other play in the same squad."],
+        ["Does the game have a timer?", "No. Like other io games it goes on and on: you play until you are splatted, then jump back in."],
+        ["Is Goo Squad free?", "Yes. It is free in the browser on phones, tablets and computers, with no download and no sign-up. Sign in to put your biggest turf on the leaderboard."],
+      ],
+    },
+    huddleup: {
+      intro:
+        "Huddle Up is a free online party game for 2 to 8 friends, right in your browser. Everyone plays a round little clay friend, and each level only ends when every one of you is through the door. Heavy crates need several friends pushing at once, high ledges need someone standing on someone's head, and plates keep gates open only while someone waits on them. Play up to four on one keyboard, two on one phone held sideways, or 2 to 8 online, each on your own device. Ten hand-made levels in the Sunset Hills, no download.",
+      howTo: [
+        "Move left and right and jump. On one keyboard, player 1 uses A, D and W, player 2 the arrow keys, player 3 J, L and I, and player 4 F, H and T. On a phone held sideways, each friend gets buttons on their own side.",
+        "Grab the key and carry it to the door. Once the door is open, everyone has to walk in: the level ends when the last friend is through.",
+        "A crate shows how many friends must push it at once (never more than are playing). Push one into a pit and it becomes a bridge; push one against a ledge and it becomes a step.",
+        "If a ledge is too high, one friend stands still and another jumps onto their head, then up.",
+        "Plates keep their gate open, or their bridge in place, only while enough friends or any crate stand on them. Spikes send whoever touches them back to the start.",
+      ],
+      tips: [
+        "Talk before you move: most levels need one friend to wait on a plate or be a step for the others.",
+        "Don't stand on a friend who's about to jump: your weight blocks their jump.",
+        "Three stars: everyone home, nobody falls, and beat the level's time.",
+      ],
+      faq: [
+        ["How many people can play Huddle Up?", "2 to 8. Up to four on one keyboard, two on one phone, or 2 to 8 online, each on their own device."],
+        ["How do we play online?", "Pick Online, then invite friends with a link or code, or use Quick match to find a group. Each of you steers your own friend."],
+        ["Is Huddle Up free?", "Yes. It's free in the browser on phones and computers, with no download and no sign-up."],
+        ["What happens if someone leaves mid-level?", "The level carries on with the people still there, and crates and plates ask for fewer friends."],
+      ],
+    },
+    cindercove: {
+      intro:
+        "Cinder Cove is a free fire and water game for two, right in your browser. Wick is made of fire and Drip is made of water: Wick walks through lava, Drip through the sea, and you only get through each isle by helping each other. Play on one keyboard (WASD and the arrows), on one phone held on its side with a pad each, or online on two devices, with a friend's link or a quick match. Ten hand-made levels on the Lighthouse Isles, no download.",
+      howTo: [
+        "Wick moves with A and D and jumps with W. Drip uses the arrow keys. On a phone held on its side, Wick's buttons are on the left and Drip's on the right.",
+        "Lava is safe for Wick and the sea is safe for Drip. Step into the other one's pool and you both go back to the start. Purple tar sends either of you back.",
+        "Wick picks up the orange sparks, Drip picks up the blue pearls.",
+        "Stand on a plate to open its gate or light its glow bridge. Often one of you holds a plate while the other gets through.",
+        "When Wick stands on a steam vent, steam rises above it and carries Drip up. Finish by getting each of you into your own door: the sun door for Wick, the wave door for Drip.",
+      ],
+      tips: [
+        "Talk it through: most levels need one of you to wait on a plate or a vent while the other moves.",
+        "The pool that isn't yours is never more than a jump wide, so take a run-up.",
+        "Three stars: get home, collect every spark and pearl, and beat the level's time.",
+      ],
+      faq: [
+        ["Is Cinder Cove a fire and water game?", "Yes. It's an original fire and water co-op game made for GameLake: one player is fire, the other is water, and each can only cross their own pools."],
+        ["Can we play on two devices?", "Yes. Pick Online and send your friend the link, or use Quick match to team up with someone new. Each of you plays your own character on your own device."],
+        ["Can two people play on one phone?", "Yes. Turn the phone on its side: Wick's buttons are on the left, Drip's on the right."],
+        ["Is Cinder Cove like Fireboy and Watergirl?", "If you enjoy fire and water puzzles like Fireboy and Watergirl, Cinder Cove plays in the same spirit: two friends, one of fire and one of water, each with their own pools, gems and door. It's an original game with its own characters and levels, not part of that series."],
       ],
     },
     heartstring: {
@@ -812,15 +1299,15 @@ const en: GuideSet = {
       howTo: [
         "Look at the sixteen words and spot four that share something: a kind of thing, a word that fits a blank, or a hidden pattern.",
         "Tap the four words, then Submit. A right guess turns them into a coloured bar with the group's name.",
-        "A wrong guess costs one of your four lily pads. If three of your four were right, Hops tells you you're one away.",
-        "Groups come in four levels, coloured lime (easiest), teal, orange and violet (wordplay). Easy boards use the first two; Medium has one of each; Hard leans on the trickiest.",
+        "A wrong guess costs one of your four red pins. If three of your four were right, Hops tells you you're one away.",
+        "Groups come in four levels, coloured yellow (easiest), green, blue and pink (wordplay). Easy boards use the first two; Medium has one of each; Hard leans on the trickiest.",
         "Shuffle moves the words around, which often shows you a link you missed. Teach me has Hops name the easiest group left and give you one of its words.",
       ],
       tips: [
         "Find a word that can only go in one group first, then build that group around it.",
         "Watch for red herrings: if five words seem to fit one group, one of them belongs somewhere else.",
         "Say the words with a blank in front or behind, like ___FISH or FIRE___. Fill-in-the-blank groups are hard to see at first.",
-        "Look inside long words for hidden animals, numbers or other words. The violet group is usually wordplay.",
+        "Look inside long words for hidden animals, numbers or other words. The pink group is usually wordplay.",
       ],
       faq: [
         ["How do you play a word connections game?", "Find four groups of four words that share something in common. Pick four words and submit; you can make four mistakes before the round ends."],
@@ -847,16 +1334,18 @@ const en: GuideSet = {
       faq: [
         ["Is there a new crossword every day?", "Yes. The Daily crossword changes at midnight and is the same for every player, with its own leaderboard."],
         ["Is the crossword free?", "Yes, completely free in your browser with no download or account needed."],
-        ["Which languages are the clues in?", "English, Spanish, Portuguese, Turkish, French and German. Each version has its own words and clues, not translations."],
+        ["Which languages are the clues in?", "All twelve of GameLake's languages: English, Spanish, Portuguese, Turkish, French, German, Polish, Italian, Dutch, Swedish, Japanese and Korean. Each version has its own words and clues, not translations."],
+        ["How do you start a crossword puzzle?", "Read all the clues once, then fill in the ones you're sure of, starting with short words and fill-in-the-blank clues. Every answer gives you letters for the words that cross it, so the grid gets easier as you go."],
+        ["How can I get better at crossword puzzles?", "Play a little every day: the Daily mini takes a few minutes. Learn the short words that crosswords use again and again, use Check before Reveal so you still find the answer yourself, and move up from Easy to Hard when Easy feels quick."],
       ],
     },
     bubbleshooter: {
       intro:
-        "Play Bubble Shooter free online: aim the glowing launcher, bounce shots off the walls and match three bubbles of the same colour to pop them. Play endless levels on a calm midnight board, each with its own goal and a limited number of shots: clear the board, free the trapped baby turtles, drop bubbles or reach a score. Special bubbles, earned boosters and up to three stars a level. No download, made for phones.",
+        "Play Bubble Shooter free online: aim the glowing launcher, bounce shots off the walls and match three bubbles of the same colour to pop them. Play endless levels on a calm midnight board, each with its own goal and a limited number of shots: clear the board, free the trapped lanterns, drop bubbles or reach a score. Special bubbles, earned boosters and up to three stars a level. No download, made for phones.",
       howTo: [
         "Drag anywhere above the launcher to aim and let go to shoot. On a touch screen you can also slide sideways along the strip at the bottom (where the pockets are) and let go there, so your thumb never covers the aim line. On a computer, the arrow keys aim and Space shoots.",
         "Your bubble sticks where it touches another bubble or the ceiling. Join three or more of the same colour and they pop. Bubbles left with nothing holding them up fall into the five score pockets along the bottom, worth 100, 250, 500, 250 and 100 points.",
-        "Each level shows its goal and your shots left at the top: Clear the board, Free the trapped baby turtles (make their bubbles fall), Drop a number of bubbles, or Reach a score. Shots you still have when you win pay a bonus.",
+        "Each level shows its goal and your shots left at the top: Clear the board, Free the trapped lanterns (make their bubbles fall), Drop a number of bubbles, or Reach a score. Shots you still have when you win pay a bonus.",
         "Tap the launcher (or press S) to swap with the next bubble. You only get colours that are still on the board.",
         "Special bubbles join in as you go: Bomb, Rainbow, Star, Ice and Chained. Your boosters (Fireball, Bomb shot, Rainbow shot and Long aim) sit under the board: tap one, or press 1 to 4, to load it.",
         "On later levels the ceiling drops a row every few shots (on Hard from the very first level). If a bubble crosses the line at the bottom, or your shots run out before you reach the goal, just try the level again.",
@@ -873,7 +1362,7 @@ const en: GuideSet = {
       faq: [
         ["How do you win at Bubble Shooter?", "Reach the level's goal before your shots run out and before any bubble crosses the line at the bottom. Clearing the whole board always wins, whatever the goal. Aim for bubbles that hold up big groups: everything below them falls at once."],
         ["How many levels are there?", "There's no end. Easy, Medium and Hard are each their own journey of levels 1, 2, 3 and on, and your progress and stars are saved separately for each. Every level is built from a shape (rows, heart, diamond, arch, columns, zigzag, funnel, rings or wings) and is the same for every player. It gets harder step by step, and every 10th level is a tougher Boss level."],
-        ["How do I free the turtles?", "Baby turtles sit trapped in bubbles that never match a colour. To free one, make its bubble fall: pop or cut away the bubbles that connect it to the ceiling, and it drops loose and swims off. Look at what holds the turtle up, not at the turtle itself."],
+        ["How do I free the lanterns?", "Lanterns sit trapped in bubbles that never match a colour. To free one, make its bubble fall: pop or cut away the bubbles that connect it to the ceiling, and it drops loose and floats away. Look at what holds the lantern up, not at the lantern itself."],
         ["What do the special bubbles do?", "Bomb blows up two rings of bubbles around it when your shot touches it or something next to it pops. Rainbow joins any colour group. Star pops every bubble of the colour you hit it with. Ice doesn't match until a bubble next to it pops and thaws it. Chained holds on even when everything around it is cut loose, until a bubble next to it pops."],
         ["How do I get boosters?", "You start with a few and earn more by playing, never by paying: finish a level with 3 stars for the first time, finish every 5th level, and win the Daily. Fireball burns straight through every bubble in its path, bouncing off the walls; Bomb shot blows up where it lands; Rainbow shot pops every colour group it touches; Long aim shows the full aim line and where the bubble will land for 4 shots."],
         ["How do stars work?", "Winning a level gives one star. The star bar at the top shows the scores for the second and third star. Big drops, the middle pocket, combos and shots left over (each one pays a bonus) are what earn three."],
@@ -912,7 +1401,7 @@ const en: GuideSet = {
       intro:
         "Play River Crossing free online: row foxes and chickens across the river in a small boat without anyone being eaten. A calm logic puzzle with seven levels, from the farmer and the fox to six pairs, star ratings against the fewest possible crossings, a Daily river and a Teach me button that shows the next crossing. No download, made for phones.",
       howTo: [
-        "Everyone starts on the start bank, on the left. Tap an animal to put it in the boat, or tap it again in the boat to take it out.",
+        "Everyone starts on the start bank (on the left on a computer, at the bottom on a phone). Tap an animal to put it in the boat, or tap it again in the boat to take it out.",
         "Press Cross the river. The boat sails to the other bank and the animals climb out.",
         "Never leave a bank with more foxes than chickens, or the chickens are eaten. Hops warns you and the crossing does not count.",
         "The boat only holds a few animals (it says how many), and it can't sail without someone aboard. In the first level the farmer rows, so the boat can sail empty and the fox must never be alone with the chicken, or the chicken with the corn.",
@@ -935,10 +1424,10 @@ const en: GuideSet = {
     },
     snake: {
       intro:
-        "The classic Snake game on a painted lake. Steer the snake, eat apples, berries and golden lotus flowers, and grow as long as you can without biting your own tail.",
+        "The classic Snake game on a soft garden lawn. Steer the snake, eat apples, berries and golden pears, and grow as long as you can without biting your own tail.",
       howTo: [
         "Swipe on the board, use the arrow keys or WASD, or tap the on-screen pad to turn.",
-        "Apples and berries are worth 10 points and make you one longer. A golden lotus is worth 50 and grows you by three.",
+        "Apples and berries are worth 10 points and make you one longer. A golden pear is worth 50 and grows you by three.",
         "Eat quickly one after another to build a combo multiplier up to ×5.",
         "Easy and Medium let you wrap around the edges. On Hard the edges are walls, and the snake is fastest.",
         "The game ends when the snake bites itself (or hits a wall on Hard). Reach length 10 to count it as a win.",
@@ -946,19 +1435,21 @@ const en: GuideSet = {
       tips: [
         "Keep to the outside of the board while you're long, leaving the middle open.",
         "Plan your turn before the food, not at it; a sharp turn at speed is how most runs end.",
-        "Golden lotus flowers don't stay long. Go for them when the path is clear, not through a tight gap.",
+        "Golden pears don't stay long. Go for them when the path is clear, not through a tight gap.",
       ],
       faq: [
         ["Can I play Snake on my phone?", "Yes. Swipe anywhere on the board to turn, or use the on-screen arrow pad."],
         ["Is Snake free?", "Yes. Play free in your browser, no download needed. Your best score is saved for each speed."],
         ["What's the difference between the speeds?", "Easy is slow with wrap-around edges, Medium is faster, and Hard is fastest with solid walls and higher points."],
+        ["How does the combo work?", "Eat your next piece of food soon after the last one and the multiplier climbs, up to ×5. Wait too long and it drops back to ×1."],
+        ["How do you beat the Snake game?", "Snake has no last level: you play for the highest score. A run of length 10 counts as a win here. To go further, keep to the outside while you're long, turn before the food rather than at it, and only chase golden pears when the path is clear."],
       ],
     },
     tictactoe: {
       intro:
         "Tic-Tac-Toe on a soft clay board: play against Hops the turtle at three levels, or pass the phone and play a friend on the same screen. You can also play Tic-Tac-Toe online with a friend: send a link and they join from any phone or computer.",
       howTo: [
-        "You are the coral X and Hops plays the teal O. Take turns placing one mark in an empty square.",
+        "You are the white chalk X and Hops plays the yellow chalk O. Take turns placing one mark in an empty square.",
         "Get three of your marks in a row (across, down or diagonally) to win.",
         "If all nine squares fill up with no line of three, the game is a draw.",
         "Choose Easy, Medium or Hard against Hops, or 2 players to play a friend on one device.",
@@ -976,6 +1467,72 @@ const en: GuideSet = {
         ["Is Tic-Tac-Toe free?", "Yes, it's free in your browser with no download."],
         ["Can I play Tic-Tac-Toe online with a friend?", "Yes. Choose Online, then Play a friend, and send the link by message or chat. Your friend taps it and the game starts on their phone or computer. Quick match finds you a random opponent instead, and your wins against people go on the Online leaderboard."],
         ["Do we need an account to play online?", "No. It's free and there's nothing to sign up for: GameLake gives each player a guest name automatically. There's no open chat, just a few friendly emotes. You can create an account later to keep your progress on another device."],
+      ],
+    },
+    karuta: {
+      intro:
+        "Play Hyakunin Isshu karuta free online: the Japanese card game built on the Ogura Hyakunin Isshu, a collection of 100 classical poems. The reader reads a poem; you race Hops to touch the card with its second half. Romaji on the cards and the reader make it playable even if you don't read Japanese.",
+      howTo: [
+        "Each side lays out its cards (8, 12 or 15 by difficulty). A card shows only the second half of a poem, in kana.",
+        "The reader reads a poem, first half then second half. Some poems belong to cards that aren't on the table: those are dead cards.",
+        "Touch the matching card before Hops. A card on your side leaves the table; take one from Hops' side and you send him one of yours.",
+        "Touch the wrong card, or any card while a dead card is read, and it's a fault: Hops sends you one of his cards and you sit that poem out.",
+        "The first to clear their side wins.",
+      ],
+      tips: [
+        "Each poem becomes certain after its first few sounds, the deciding syllables (kimariji). Turn on Show deciding syllables to learn them.",
+        "Seven poems are decided by their very first sound: mu, su, me, fu, sa, ho, se. Learn those first.",
+        "On Easy, wait for the second half and scan for its opening words; on Hard, Hops grabs soon after the deciding syllables.",
+      ],
+      faq: [
+        ["What is the Hyakunin Isshu?", "A collection of 100 poems by 100 poets, chosen by Fujiwara no Teika in the 13th century. Its card game, karuta, is played across Japan, especially at New Year."],
+        ["Do I need to read Japanese?", "No. Turn on Romaji and both the reader and the cards show the poems in Latin letters."],
+        ["What are dead cards?", "Poems whose cards aren't on the table. They are read too: touch nothing until a poem you can see comes up."],
+        ["Is this competitive karuta?", "It follows the same idea (sides, sending a card, faults) in a shorter one-on-one game against Hops."],
+      ],
+    },
+    daifugo: {
+      intro:
+        "Play President free online, the climbing card game known in Japan as Daifugō (大富豪). Get rid of all your cards before the others by beating each play with a stronger one, clear the table with an 8 and flip the whole order with a revolution. Play three opponents at Easy, Medium or Hard over 3 or 5 games.",
+      howTo: [
+        "53 cards are dealt to four players: the 52 plus one Joker. The holder of the 3 of diamonds starts the first game.",
+        "Lead any single card, a set of the same rank (2 to 4 cards) or a run of 3 or more cards in one suit. The next players must play the same shape with a higher rank, or pass.",
+        "3 is the lowest card and 2 the highest; the Joker can stand for any card. When everyone else passes, the table clears and the last player leads again.",
+        "Any play with an 8 clears the table at once (8 cut). Four of a kind starts a revolution: until the next one, low cards beat high cards.",
+        "The first player out becomes President, then Vice-President, Poor and Pauper. From the next game the Pauper gives their 2 best cards to the President and gets 2 back; the Poor and the Vice-President swap 1.",
+      ],
+      tips: [
+        "Get rid of awkward low singles early, while others still play low cards.",
+        "Keep a 2 or the Joker to win the table back when you need the lead.",
+        "Count the Jokers and 2s already played: once they are gone, your Aces rule the table.",
+      ],
+      faq: [
+        ["Is President the same as Daifugō?", "Yes. Daifugō (大富豪, also Daihinmin) is the Japanese name; it's also called President around the world."],
+        ["What does an 8 do?", "Any play containing an 8 ends the round at once and you lead again (the 8 cut)."],
+        ["What is a revolution?", "Playing four of a kind turns the order upside down: 3 becomes the strongest card and 2 the weakest, until another revolution."],
+        ["Can the 3 of spades beat the Joker?", "Yes: a lone 3 of spades beats a lone Joker, as in many Japanese house rules."],
+      ],
+    },
+    koikoi: {
+      intro:
+        "Play Koi-Koi free online, the classic two-player game of hanafuda (Japanese flower cards). Match cards of the same month, collect sets called yaku, and when you make one decide: stop and score, or call koi-koi and play on for more. Play Hops at Easy, Medium or Hard over 3, 6 or 12 months.",
+      howTo: [
+        "The 48 cards show 12 months of flowers, four cards each. Each player gets 8 cards and 8 lie face up on the table.",
+        "On your turn play a card from your hand. If a table card has the same flower (month), you take both; if two match, choose one; if three match, take all four. Otherwise your card stays on the table.",
+        "Then the top card of the pile is turned over and does the same.",
+        "Taken cards build sets (yaku): Three Brights, Clover-Deer-Butterflies, the red poem ribbons, the blue ribbons, 5 animals, 5 ribbons, 10 plains and more.",
+        "When you make a new set you choose: Stop to score your sets now, or Koi-koi to keep playing. If Hops scores first after your koi-koi, you get nothing. 7 points or more count double.",
+      ],
+      tips: [
+        "Brights and the sake cup are worth the most: take them whenever you can.",
+        "Watch Hops' plate: if Hops is one card from a set, take or hold the card it needs.",
+        "Call koi-koi early in a month with a small score; stop when Hops is close to a set or your hand is running out.",
+      ],
+      faq: [
+        ["How do you play Koi-Koi?", "Play a card to take a table card of the same month, then turn the top of the pile and do the same. Collect sets (yaku) and, when you make one, stop to score or call koi-koi to keep going."],
+        ["What does koi-koi mean?", "It means \"come on\": you keep playing for a bigger score. If the other player scores before you, you get nothing that month."],
+        ["What are the best yaku?", "Five Brights (10 points), Four Brights (8), Rainy Four Brights (7), then Three Brights, Clover-Deer-Butterflies and the ribbon sets (5 each)."],
+        ["Is hanafuda gambling?", "No. Here Koi-Koi is played for points only, against Hops. Nothing is staked or bought."],
       ],
     },
     gomoku: {
@@ -1008,7 +1565,7 @@ const en: GuideSet = {
         "Free online 4 in a Row against Hops the turtle or a friend. Drop your discs, block your opponent and be first to line up four in a row. It's the classic game many people know as Connect 4. You can also play 4 in a Row online with a friend: send a link and they join from any phone or computer.",
       howTo: [
         "Tap a column to drop a disc. It falls to the lowest empty space.",
-        "You play the green discs and Hops plays orange. Take turns, one disc each.",
+        "You play the red discs and Hops plays yellow. Take turns, one disc each.",
         "Connect four of your discs in a row across, down or diagonally to win.",
         "If the board fills up with no four in a row, it's a draw. Choose Easy, Medium or Hard, or 2 players on one device.",
       ],
@@ -1141,16 +1698,16 @@ const en: GuideSet = {
     },
     ludo: {
       intro:
-        "Play Ludo free online against Hops the turtle and his pond friends, or pass the phone for 2 to 4 players. Roll the die, hop your four tokens around the lily-pad lake and race them home first. You can also play Ludo online with friends, 2 to 4 players: send a link and they join from any phone or computer.",
+        "Play Ludo free online against Hops the turtle and his friends, or pass the phone for 2 to 4 players. Roll the die, move your four tokens around the board and race them home first. You can also play Ludo online with friends, 2 to 4 players: send a link and they join from any phone or computer.",
       howTo: [
         "Choose Easy, Medium or Hard to play against 1 to 3 bots, or Friends to play 2 to 4 people on one device. Pick the number of players and press Start.",
-        "Tap the die to roll. You need a 6 to bring a token out of your pond onto its start square.",
+        "Tap the die to roll. You need a 6 to bring a token out of your yard onto its start square.",
         "Tap a glowing token to move it forward by the number you rolled. With only one possible move it moves by itself.",
-        "A 6 gives you another roll, but three 6s in a row lose your turn. Land on a rival's token to send it back to its pond. Star and start squares are safe.",
-        "Go once around the lake, then up your coloured home lane. You need the exact number to reach home. The first player with all four tokens home wins.",
+        "A 6 gives you another roll, but three 6s in a row lose your turn. Land on a rival's token to send it back to its yard. Star and start squares are safe.",
+        "Go once around the board, then up your coloured home lane. You need the exact number to reach home. The first player with all four tokens home wins.",
       ],
       tips: [
-        "Use a 6 to bring out a new token early: more tokens on the lake means more choices for every roll.",
+        "Use a 6 to bring out a new token early: more tokens on the board means more choices for every roll.",
         "Don't stop one to six squares in front of a rival; that's exactly where it can land on you. Stars and start squares are safe spots.",
         "Capturing a token that has gone a long way hurts your rival the most.",
         "Once a token is in your home lane nobody can touch it, so hurry tokens that are in danger and let safe ones wait.",
@@ -1202,9 +1759,9 @@ const en: GuideSet = {
     },
     spacerocks: {
       intro:
-        "Space Rocks is a free asteroid shooter game: fly Hops' little lily-pad spaceship through a starry night sky over the lake and break up the space rocks before they bump into you. Big rocks split into medium ones, medium into small, and saucers swoop in to shoot back. Play on your phone or computer, take on the Daily wave, or race a friend online.",
+        "Space Rocks is a free asteroid shooter game: fly a neon vector spaceship through a starry deep-space sky and break up the space rocks before they bump into you. Big rocks split into medium ones, medium into small, and saucers swoop in to shoot back. Play on your phone or computer, take on the Daily wave, or race a friend online.",
       howTo: [
-        "Turn with the left and right arrows (or A and D), fly with the up arrow (or W) and fire with Space. On a phone, pick Aim (touch the sky where you want to shoot and Hops turns and fires by himself) or Pad (turn and fly buttons on the left, Fire on the right).",
+        "Turn with the left and right arrows (or A and D), fly with the up arrow (or W) and fire with Space. On a phone, pick Aim (touch the sky where you want to shoot and your ship turns and fires by itself) or Pad (turn and fly buttons on the left, Fire on the right).",
         "Your ship keeps drifting after you let go of Fly, just like in space. Turn around and fly the other way to slow down.",
         "Everything wraps around: fly off one edge and you come back on the other side. Rocks and shots do the same.",
         "Big rocks are worth 20 points and split in two, medium rocks 50, small rocks 100. A big saucer is worth 200 and a small one 1,000.",
@@ -1252,7 +1809,7 @@ const en: GuideSet = {
         ["What do the ? boxes do?", "Roll through one to win an item. Your bag holds three: a Ghost ball (passes through bumpers, windmills and moving things for one putt), a Magnet cup (the cup pulls the ball in from further away), a Sticky ball (it stops sooner) and a Mulligan (take your last putt again)."],
         ["Can I play mini golf with friends?", "Yes. Choose Online and share the link: up to 8 players putt the same hole at once on any course, with a timer on each hole, and Hops fills any empty seats. Balls knock each other about, and ? boxes also give sabotage items: Freeze, Gust, Fog, Swap, Mud and Tiny Cup. Party vs Hops is the same game offline against three Hops players."],
         ["What's the difference between Easy, Medium and Hard?", "All three play all 9 holes. Easy shows dots where your ball will roll, bounces included, and the cups pull the ball in from further away. Medium has just the aim arrow (green soft, yellow medium, red full). Hard has a plain white arrow and faster windmills and moving obstacles, and the ball is picked up after 6 strokes instead of 8."],
-        ["Are there other mini golf courses?", "Yes, four courses of 9 holes, switched with the Courses button under the game: Hedgerow Park, garden lawns with hedge mazes, mowers, sprinklers, windmills and flower beds; Neon City, mazes floating over a city at night with spinning bars, sliding laser bars, speed pads, drops and slow purple goo; Canyon Mesas, puzzle holes stepping down red-rock mesas with drops, jump ramps, potholes, plank bridges, spinners, mine carts and rolling boulders; and Frost Peak, hilly winter holes up and down snowy slopes with rolling snowballs, walking snowmen, bumpers, ice rinks and snowdrifts. Each course keeps its own round and best scores, and online tables can pick any course. The Daily is on Hedgerow Park."],
+        ["Are there other mini golf courses?", "Yes, four courses of 9 holes, picked on the course map that opens before a round (and from the Menu button): Hedgerow Park, garden lawns with hedge mazes, mowers, sprinklers, windmills and flower beds; Neon City, mazes floating over a city at night with spinning bars, sliding laser bars, speed pads, drops and slow purple goo; Canyon Mesas, puzzle holes stepping down red-rock mesas with drops, jump ramps, potholes, plank bridges, spinners, mine carts and rolling boulders; and Frost Peak, hilly winter holes up and down snowy slopes with rolling snowballs, walking snowmen, bumpers, ice rinks and snowdrifts. Each course keeps its own round and best scores, and online tables can pick any course. The Daily is on Hedgerow Park."],
         ["How do the jumps and chasms on Canyon Mesas work?", "A jump ramp sends a fast ball flying over a drop or a wall; a slow ball just rolls over it. Chasms have no rail round them: a ball that rolls or lands in one falls, costs a stroke and goes back to where you putted from, like water. Cross on the rope bridges, or take the jump."],
         ["Can I look around the big holes?", "Yes. Drag the course to turn the camera, pinch or scroll to zoom out over the whole hole, and slide with two fingers (or drag with the right mouse button or Shift) to move round the course. The ⟲ button brings the camera back to your ball."],
         ["Is there a daily mini golf course?", "Yes. The Daily is six holes from Hedgerow Park, the same for every player that day, so you can compare scores with friends."],
@@ -1261,11 +1818,11 @@ const en: GuideSet = {
     },
     brickbreaker: {
       intro:
-        "Play Brick Breaker free online: slide the chrome paddle, bounce the glowing ball and smash every brick under a neon sunset. Endless levels on Easy, Medium and Hard with a boss every 10th level, eight power-ups, TNT chains, combos up to ×5, a new Daily level every day and online score races with friends. No download, made for phones.",
+        "Play Brick Breaker free online: slide the wooden tray, bounce the cream ball and smash every brick in a cosy corner café. Endless levels on Easy, Medium and Hard with a boss every 10th level, eight power-ups, TNT chains, combos up to ×5, a new Daily level every day and online score races with friends. No download, made for phones.",
       howTo: [
         "Drag anywhere to slide the paddle left and right. On a phone you can also slide your thumb in the strip under the board, so it never covers the ball. On a computer, move the mouse or use the arrow keys or A and D.",
         "Tap, click or press Space to launch the ball. Where it hits the paddle decides its angle: the middle sends it straight up, the ends send it off to the side.",
-        "Reach the level's goal: clear the board, free the turtles, collect the coins, beat the boss or reach a score. Colour bricks break in one hit, steel in two and crystal in three. Walls never break, so aim around them.",
+        "Reach the level's goal: clear the board, free the kittens, collect the coins, beat the boss or reach a score. Colour bricks break in one hit, steel in two and crystal in three. Walls never break, so aim around them.",
         "Catch the capsules that fall from broken bricks: Wide paddle, Three balls, Slow ball, Sticky paddle, Laser, Fireball, Shield and Magnet. Dodge the two bad ones, Shrink and Fast ball.",
         "If the ball drops off the bottom you lose a life: you get 5 per level on Easy and 3 on Medium and Hard. Clear a level to earn 1–3 stars and open the next one. Press P or Esc to pause.",
       ],
@@ -1290,19 +1847,19 @@ const en: GuideSet = {
     },
     pinball: {
       intro:
-        "A free pinball game on a moonlit lake, made for phones and computers. Shoot the ball up the Lighthouse lane and the left orbit, into Reed Bay and the Whirlpool, lock three balls for multiball, work through six missions and chase a high score. Three difficulty levels, a Daily table that's the same for everyone, and a 3-minute online score race.",
+        "A free pinball game on a starry night sky, made for phones and computers. Shoot the ball up the Telescope lane and the left orbit, into Comet Bay and the Nebula, lock three balls for multiball, work through six missions and chase a high score. Three difficulty levels, a Daily table that's the same for everyone, and a 3-minute online score race.",
       howTo: [
         "Launch the ball with the plunger: drag down on the table and let go (or hold Space and release). A longer pull shoots harder.",
         "Tap the left or right half of the table to raise that flipper; hold it to keep the flipper up. On a keyboard use ← and → (or Z and M).",
-        "Score by hitting the bumpers, targets, orbits and Reed Bay. Roll through all four L-A-K-E lanes at the top to raise your score multiplier, up to ×5.",
-        "Knock down the three drop targets to light the Whirlpool lock, then shoot a ball into the Whirlpool to lock it. Lock three and multiball starts: two more balls join, and the Whirlpool pays a jackpot.",
+        "Score by hitting the bumpers, targets, orbits and Comet Bay. Roll through all four S-T-A-R lanes at the top to raise your score multiplier, up to ×5.",
+        "Knock down the three drop targets to light the Nebula lock, then shoot a ball into the Nebula to lock it. Lock three and multiball starts: two more balls join, and the Nebula pays a jackpot.",
         "When the ball falls between the flippers or down an outlane at either side it drains. You have 3 balls (5 on Easy); the game ends when the last one drains.",
       ],
       tips: [
-        "New to pinball? Press Teach me: Hops rings the next shot to go for, puts a lime dot on the flipper and shouts when to flip. Coached games are practice and don't count for best scores.",
+        "New to pinball? Press Teach me: Hops rings the next shot to go for, puts a gold dot on the flipper and shouts when to flip. Coached games are practice and don't count for best scores.",
         "Hold a flipper up to catch the ball and stop it. Then you can aim a calm shot instead of flailing.",
         "Where the ball sits on the flipper decides the shot: near the base it goes almost straight up, near the tip it goes across the table.",
-        "The side lanes are crossed shots: the left flipper for the Lighthouse lane, the right flipper for the left orbit, hit near the tip. Just reach the dashed plate at the bottom: the scoop fires the ball up the lane.",
+        "The side lanes are crossed shots: the left flipper for the Telescope lane, the right flipper for the left orbit, hit near the tip. Just reach the dashed plate at the bottom: the scoop fires the ball up the lane.",
         "Follow the mission bar above the table: each mission points you at the next shots worth making and pays a big bonus when it's done.",
         "Don't flip both flippers at once by habit: it leaves a gap in the middle and makes the ball harder to control.",
         "Launch with the right pull to roll through the blinking top lane: that's a skill shot worth 5,000 points.",
@@ -1312,7 +1869,7 @@ const en: GuideSet = {
       faq: [
         ["How do you play pinball?", "Launch the ball with the plunger, then keep it in play with the two flippers at the bottom. Every bumper, target and lane the ball touches scores points. If the ball falls past the flippers it drains, and when your last ball drains the game is over. The aim is the highest score."],
         ["How do I control the flippers on a phone?", "Tap and hold the left half of the table for the left flipper and the right half for the right flipper. You can use both thumbs at once. To launch, drag down anywhere on the table and let go, or just tap the shooter lane on the right."],
-        ["What is multiball?", "Knock down the three drop targets in the middle to light the Whirlpool lock, then shoot the ball into the Whirlpool to lock it. Lock three balls and two extra balls are launched. While you have more than one ball, the Whirlpool pays a 7,500-point jackpot (times your multiplier), and an orbit or a shot into Reed Bay relights it."],
+        ["What is multiball?", "Knock down the three drop targets in the middle to light the Nebula lock, then shoot the ball into the Nebula to lock it. Lock three balls and two extra balls are launched. While you have more than one ball, the Nebula pays a 7,500-point jackpot (times your multiplier), and an orbit or a shot into Comet Bay relights it."],
         ["What is a skill shot?", "One top lane blinks while the ball sits on the plunger. Launch with just the right pull so the ball drops through that lane for a 5,000-point bonus."],
         ["Does this pinball game have a tilt?", "No. There's no nudging or tilt here, so you can't lose a ball by shaking the table. Easy also has an always-on kickback and a longer ball save."],
         ["Is this pinball game free?", "Yes. Play free in your browser on a phone, tablet or computer, with no download and no account. Your best score is saved for each level."],
@@ -1321,11 +1878,11 @@ const en: GuideSet = {
     },
     whackamole: {
       intro:
-        "Whack-a-Mole is the classic tap-the-mole game, set on a sunny lake shore: moles pop out of their mud holes and you bonk them with a soft toy mallet before they duck back down. Golden moles are worth extra, the sleepy turtle costs points, and every round lasts 60 seconds. Play free on your phone or computer, take the Daily round, or race a friend online.",
+        "Whack-a-Mole is the classic tap-the-mole game, set at a fairground stall at night: moles pop out of the holes in its felt counter and you bonk them with a soft toy mallet before they duck back down. Golden moles are worth extra, the sleeping baby mole costs points, and every round lasts 60 seconds. Play free on your phone or computer, take the Daily round, or race a friend online.",
       howTo: [
         "Tap a mole (or click it) while it's out of its hole. On a computer you can also use the keys Q W E, A S D and Z X C, one key per hole, laid out like the holes.",
         "A brown mole is worth 10 points and a golden mole with a crown is worth 50. Golden moles hide faster, so get them first.",
-        "Don't bonk the sleepy turtle in the nightcap: it costs 25 points and ends your combo. Just let him sink back down.",
+        "Don't bonk the sleeping baby mole in the nightcap: it costs 25 points and ends your combo. Just let it sink back down.",
         "Hit moles in a row to build a combo: 5 in a row doubles your points, 10 triples them and 20 makes them four times bigger. If a mole gets away, the combo starts over. Tapping an empty hole costs nothing.",
         "The moles come faster and hide sooner as the 60 seconds tick down. When time's up you get stars for your score: Easy has 6 holes, Medium and Hard have 9.",
       ],
@@ -1333,15 +1890,15 @@ const en: GuideSet = {
         "Keep your finger or mallet near the middle of the field: every hole is then a short move away.",
         "When two moles are up, hit the one that came up first. It will be the first to hide.",
         "Always grab a golden mole first: one is worth five brown moles, more with a combo.",
-        "Look before you tap when something green pops up. The turtle is wider than a mole and wears a blue nightcap.",
+        "Look before you tap when a nightcap pops up. The baby mole is smaller and paler than the others, eyes shut, in a blue nightcap.",
         "Your combo matters more than any single mole: a combo of 20 makes every mole worth 40 points.",
-        "Stuck? Turn on Teach me: Hops points at the next mole before it pops up, warns you about the turtle and slows the round down a little. Coached rounds are practice and don't set a best score.",
+        "Stuck? Turn on Teach me: Hops points at the next mole before it pops up, warns you about the baby mole and slows the round down a little. Coached rounds are practice and don't set a best score.",
       ],
       faq: [
-        ["How do you play Whack-a-Mole?", "Moles pop out of holes for a moment and you hit them before they hide again. Each mole you hit scores points. On GameLake a round lasts 60 seconds, golden moles are worth 50 points, brown moles 10, and hitting the sleepy turtle costs 25."],
+        ["How do you play Whack-a-Mole?", "Moles pop out of holes for a moment and you hit them before they hide again. Each mole you hit scores points. On GameLake a round lasts 60 seconds, golden moles are worth 50 points, brown moles 10, and hitting the sleeping baby mole costs 25."],
         ["Is this Whack-a-Mole game free?", "Yes. It's free in your browser on phone, tablet or computer, with no download and no account."],
-        ["How do you get a high score in Whack-a-Mole?", "Build combos. Five hits in a row double your points and twenty in a row make them four times bigger, so not letting any mole get away is worth more than speed alone. Grab every golden mole and never hit the turtle."],
-        ["What's different on Easy, Medium and Hard?", "Easy has 6 holes and slow moles that stay up for almost two seconds. Medium has 9 holes and up to three moles at once. Hard has 9 holes, moles that hide in about half a second by the end, and more turtles."],
+        ["How do you get a high score in Whack-a-Mole?", "Build combos. Five hits in a row double your points and twenty in a row make them four times bigger, so not letting any mole get away is worth more than speed alone. Grab every golden mole and never hit the baby mole."],
+        ["What's different on Easy, Medium and Hard?", "Easy has 6 holes and slow moles that stay up for almost two seconds. Medium has 9 holes and up to three moles at once. Hard has 9 holes, moles that hide in about half a second by the end, and more baby moles."],
         ["Can I play Whack-a-Mole with a friend?", "Yes. Open the Race tab and send your friend the link, or wait for a quick match. You both get exactly the same moles at the same moments for 60 seconds, you see each other's score live, and the most points wins."],
         ["What is the Daily round?", "Every day everyone gets the same Medium round, with the same moles popping up in the same holes. Play it to keep your daily streak going and compare scores with friends."],
       ],
@@ -1352,7 +1909,7 @@ const en: GuideSet = {
       howTo: [
         "Drag your mallet (the lime one) on your half of the table: the bottom half on a phone, the left half on a computer. With a mouse, just move it; you can also steer with W A S D or the arrow keys. On a phone, full screen makes the table bigger.",
         "Hit the pearl (the puck) into Hops' goal, the gap at the far end of the table. Hops plays the pink mallet. You can't cross the centre line, so wait for the pearl to come to your side.",
-        "Swing through the pearl instead of just touching it: the speed of your mallet goes into the pearl. A really hard hit is a power shot: the pearl glows amber, leaves a trail and its speed flashes up in km/h. The meter on the right rail shows how hard you hit; the score is on the left rail.",
+        "Swing through the pearl instead of just touching it: the speed of your mallet goes into the pearl. A really hard hit is a power shot: the pearl glows amber, leaves a trail and its speed flashes up in km/h. The meter on the right rail shows how hard you hit; the score glows on the player plates beside the table.",
         "Swipe sideways as you hit to put spin on the pearl, and it curves on its way. The spin fades as it travels, and a rail takes most of it off.",
         "Guard your own goal between shots. Stand on the line between the pearl and the middle of your goal, a little way out in front.",
         "Every goal is a point, and the player who was scored on serves next. The first to 7 goals wins the match, and the winning goal plays again in slow motion (tap to skip it).",
@@ -1381,9 +1938,9 @@ const en: GuideSet = {
     },
     dinorun: {
       intro:
-        "Play the dinosaur game free online: Dino Run is an endless runner where a cute little dino races along the lakeshore. Jump the reeds, rocks and logs, duck under the dragonflies and see how far you can go as the speed climbs and day turns to night. Works on phones and computers.",
+        "Play the dinosaur game free online: Dino Run is an endless runner where a cute little dino races along a volcano trail. Jump the reeds, rocks and logs, duck under the dragonflies and see how far you can go as the speed climbs and day turns to night. Works on phones and computers.",
       howTo: [
-        "Tap the shore (or press Space or ↑) to jump. Hold it down for a higher, longer jump: you'll need that for long logs and for two obstacles in a row.",
+        "Tap the trail (or press Space or ↑) to jump. Hold it down for a higher, longer jump: you'll need that for long logs and for two obstacles in a row.",
         "Swipe down (or press ↓, or the duck button on phones) to duck. Duck under dragonflies flying at head height; low ones you jump, high ones fly over you.",
         "Ducking in the air makes the dino drop fast, handy when you jumped too early.",
         "Your score is the metres you run plus 10 points for every berry you grab. Some berries float up high, so you have to jump for them.",
@@ -1406,7 +1963,7 @@ const en: GuideSet = {
     },
     pingpong: {
       intro:
-        "Play Ping Pong free online: quick arcade rallies on a blue pro table under the arena lights, seen from above. Slide your paddle, angle the ball off its edge, curve it with a swipe and score when the ball gets past the other paddle. Play Hops the turtle on Easy, Medium or Hard, a friend on the same device, or someone online. Want the real sport, with bounces on the table and spin? Try Table Tennis 3D.",
+        "Play Ping Pong free online: quick arcade rallies on a blue pro table in a club sports hall, seen from above. Slide your paddle, angle the ball off its edge, curve it with a swipe and score when the ball gets past the other paddle. Play Hops the turtle on Easy, Medium or Hard, a friend on the same device, or someone online. Want the real sport, with bounces on the table and spin? Try Table Tennis 3D.",
       howTo: [
         "Slide your paddle along your end of the table: drag anywhere on a phone, or use the mouse (or W/S, ↑/↓) on a computer. Tap, click or press Space to serve.",
         "Meet the ball with your paddle. The middle sends it straight back; the nearer the edge it hits, the wider the angle.",
@@ -1509,7 +2066,7 @@ const en: GuideSet = {
         "Move your paddle across and forward or back: slide up to step forward, down to step back (on a phone, drag anywhere on the screen; on a computer, with the mouse or the arrow keys). It hits the ball wherever it meets it after the bounce, so step in to take it early. Tap, click or press Space to serve.",
         "Hit the ball so it bounces on the other side of the net. The middle of your paddle is a safe return; the edge sends the ball wide, and can miss the table.",
         "Spin comes from your swing: push your paddle forward into the ball (slide up, or hold ↑) for topspin, which is faster, lower and deeper, and pull back (↓) for backspin, which is slower, higher and shorter. Swipe right or left as you hit and the ball goes that way with sidespin, curving as it flies; even a small pull back gives backspin.",
-        "You lose the point if your shot hits the net, goes out or misses the table, or if the ball bounces twice on your side. Swing hard into a high ball to smash it; your returns in a rally also fill the power meter: when it's full, tap SMASH (or press S) and your next hit is a fast, deep smash.",
+        "You lose the point if your shot hits the net, goes out or misses the table, or if the ball bounces twice on your side. Swipe diagonally (forward and to one side) as you hit to smash; your returns in a rally also fill the power meter: when it's full, tap SMASH (or press S) and your next hit is a fast, deep smash.",
         "Games go to 11, and you must win by 2. The serve switches every 2 points, and after every point from 10–10. Choose the Tour, or Easy, Medium or Hard against Hops.",
       ],
       tips: [
@@ -1531,7 +2088,7 @@ const en: GuideSet = {
     },
     mancala: {
       intro:
-        "Play Mancala free online on a carved wooden board floating on the lake. Pick up the pearls from one of your pits and sow them round the board, one per pit. Land the last one in your store to go again, or in an empty pit of yours to capture. Play Hops the turtle on Easy, Medium or Hard, a friend on the same screen or online, or solve the Daily puzzle.",
+        "Play Mancala free online on a carved wooden board. Pick up the glass stones from one of your pits and sow them round the board, one per pit. Land the last one in your store to go again, or in an empty pit of yours to capture. Play Hops the turtle on Easy, Medium or Hard, a friend on the same screen or online, or solve the Daily puzzle.",
       howTo: [
         "The board has two rows of six pits with four stones in each, and a store at each end. Your pits are the bottom row and your store is the one on the right.",
         "Tap one of your pits to pick up all its stones. They are sown one at a time into the next pits, moving right along your row, into your store and on along the top row. Your opponent's store is skipped.",
@@ -1677,9 +2234,9 @@ const en: GuideSet = {
     },
     chinesecheckers: {
       intro:
-        "Play Chinese Checkers free online against Hops the turtle and his pond friends, or pass the phone for 2, 3, 4 or 6 players. Hop your ten marbles across the six-pointed star and be the first to fill the triangle on the other side. You can also play Chinese Checkers online with friends: send a link and they join from any phone or computer.",
+        "Play Chinese Checkers free online against Hops the turtle and his friends, or pass the phone for 2, 3, 4 or 6 players. Hop your ten marbles across the six-pointed star and be the first to fill the triangle on the other side. You can also play Chinese Checkers online with friends: send a link and they join from any phone or computer.",
       howTo: [
-        "Choose Easy, Medium or Hard to play against Hops (and his pond friends at a bigger table), or Friends to play on one device. Pick 2, 3, 4 or 6 players and press Start.",
+        "Choose Easy, Medium or Hard to play against Hops (and his friends at a bigger table), or Friends to play on one device. Pick 2, 3, 4 or 6 players and press Start.",
         "On your turn, move one marble: tap it (or drag it), then tap a glowing hole. A small dot is a step, a ring is a jump.",
         "A step moves a marble into an empty hole right next to it. A jump hops over one marble of any colour into the empty hole straight behind it.",
         "After a jump you may keep jumping from where you land, as often as you can and in any direction. Jumped marbles stay on the board: nothing is captured.",
@@ -1692,7 +2249,7 @@ const en: GuideSet = {
         "Fill the far tip of your target first, so the marbles coming behind still have room.",
         "Get your marbles out of your starting triangle early: under the modern rule, marbles left at home can help a rival finish.",
         "Stuck? Press Teach me and Hops shows a good move and says why, like how many rows a jump chain gains.",
-        "To play friends online, open the Online tab, choose Play a friend and pick 2, 3, 4 or 6 players, then send the link. Once a friend has joined you can press Start now, and Hops' pond friends fill the empty seats. Each turn has a 30-second clock.",
+        "To play friends online, open the Online tab, choose Play a friend and pick 2, 3, 4 or 6 players, then send the link. Once a friend has joined you can press Start now, and Hops' friends fill the empty seats. Each turn has a 30-second clock.",
       ],
       faq: [
         ["How do you play Chinese Checkers?", "Each player has 10 marbles in one point of the star. Take turns moving one marble: a step into a neighbouring hole, or jumps over single marbles into the empty holes behind them, as many in a row as you can. The first to fill the opposite point wins."],
@@ -1700,7 +2257,7 @@ const en: GuideSet = {
         ["Can you step and then jump in the same turn?", "No. A turn is either one step, or one or more jumps in a row. Once you've stepped, your turn is over."],
         ["What if a rival leaves marbles in my target triangle?", "GameLake uses the common modern rule against blocking: you win as soon as every hole of your target triangle is filled and at least one of those marbles is yours. Parking marbles in someone's target can't stop them."],
         ["Can a marble leave the target triangle again?", "No. Once a marble has reached your target triangle it can still move around inside it, but it can't leave."],
-        ["How many people can play?", "Two, three, four or six. Two players start opposite each other, three use every other point, four use two opposite pairs and six fill the whole star. Hops and his pond friends Pip, Shelly, Finn and Lily take the seats you don't fill."],
+        ["How many people can play?", "Two, three, four or six. Two players start opposite each other, three use every other point, four use two opposite pairs and six fill the whole star. Hops and his friends Pip, Shelly, Finn and Lily take the seats you don't fill."],
         ["Is Chinese Checkers from China?", "No. It was invented in Germany in 1892 as Stern-Halma, a star-shaped version of the older game Halma. American sellers gave it the name Chinese Checkers in the late 1920s."],
         ["How smart is Hops?", "Easy only sees short jumps and often settles for a small step. Medium plans a move ahead to set up ladders, and Hard also weighs your best reply in a two-player game."],
         ["Can I play Chinese Checkers online with friends?", "Yes. Choose Online, then Play a friend, pick the number of players and send the link. Up to six people can sit at one table, and Hops' friends fill empty seats. Quick match finds you a random opponent instead. No account needed."],
@@ -1740,7 +2297,7 @@ const en: GuideSet = {
     },
     farkle: {
       intro:
-        "Play Farkle free online, the classic push-your-luck dice game also known as Zilch or 10,000. Roll six dice, set aside the ones that score and decide: roll again for more points, or bank them before a Farkle wipes out your turn. Race Hops the turtle and his pond friends to 10,000, pass the phone for 2 to 4 players, or play Farkle online with friends.",
+        "Play Farkle free online, the classic push-your-luck dice game also known as Zilch or 10,000. Roll six dice, set aside the ones that score and decide: roll again for more points, or bank them before a Farkle wipes out your turn. Race Hops the turtle and his friends to 10,000, pass the phone for 2 to 4 players, or play Farkle online with friends.",
       howTo: [
         "Choose Easy, Medium or Hard to play against 1 to 3 bots, or Friends to pass one device around 2 to 4 players. Pick the number of players and press Start.",
         "Press Roll to throw six dice, then tap the dice that score to set them aside: each 1 is 100, each 5 is 50 and three of a kind is the face × 100 (three 1s are 1,000). Tap one die of a triple and all three are picked.",
@@ -1904,7 +2461,39 @@ const en: GuideSet = {
         ["What does showing the indicator mean?", "If you hold the other copy of the face-up indicator tile, you may show it on your first turn, and everyone else loses 1 point. After your first turn it's too late."],
         ["What happens when the middle runs out?", "If nobody finishes before the last tile is drawn and thrown, the hand ends with no winner and nobody loses points."],
         ["Can I play Okey online with friends?", "Yes. Choose Online, then Play a friend, pick 2, 3 or 4 players and send the link. Hops' pond friends take the empty places, so there are always four racks. Quick match finds you another player."],
-        ["Is this 101 Okey?", "No. This is standard Okey, where you finish with a complete hand. 101 Okey, where you open with sets worth 101 points, is a different game."],
+        ["Is this 101 Okey?", "No. This is standard Okey, where you finish with a complete hand. 101 Okey, where you open with sets worth 101 points and lay them on the table, is a different game, and you can play it here too: look for 101 Okey."],
+      ],
+    },
+    okey101: {
+      intro:
+        "Play 101 Okey free online, the Turkish tile game where you open your hand on the table: 106 tiles, four players and a race to lay everything down. You play with Hops the turtle and his friends Pip and Shelly, alone or as partners (eşli), and the lowest total after the last hand wins. Open with runs and sets worth 101 points, or five pairs, then keep adding to the table until your rack is empty. Choose Easy, Medium or Hard, or play 101 Okey online with friends, up to four people at a table.",
+      howTo: [
+        "There are 106 tiles: 1 to 13 in red, yellow, blue and black, two of each, and two false jokers. One tile is turned up as the indicator; the tile one higher in its colour is the okey, and both okeys are wild. The false jokers stand for the okey's own tile.",
+        "The starter gets 22 tiles and plays first without drawing; everyone else has 21. On your turn draw the top tile of the middle stack, or take the tile the player on your left just threw, but only if you use it on the table this turn.",
+        "Melds are runs (three or more tiles of one colour in a row; 1 is low only, so 12-13-1 doesn't count), sets (three or four of a number in different colours) and pairs (two identical tiles).",
+        "To open, lay runs and sets worth 101 or more in one turn (add up the numbers; a wild tile counts as the tile it stands for), or five pairs. Tap tiles, tap Lay to put each meld in your opening tray, then tap Open when the tray shows 101.",
+        "Once open you may lay more melds of your kind and add tiles to any run or set on the table: tap a tile, then the glowing meld. Nobody adds to pairs, and a wild tile on the table stays where it is.",
+        "End every turn by throwing one tile. Throwing a wild tile, or a tile that fits a meld on the table, costs 101 points. Lay all your tiles but one and throw the last to win the hand: −101 for you, and everyone else scores the tiles left in their hand (202 if they never opened). Finishing with the okey or after opening with pairs doubles it; laying everything in one turn (elden) is worth −202.",
+      ],
+      tips: [
+        "Count your rack before you open: the Melds button lays your best runs and sets out, so you can see how close you are to 101.",
+        "High tiles open faster: a set of 13s is worth 39 on its own, three sets of 1s only 9. But high tiles left in your hand cost the most when someone finishes.",
+        "Keep the okey for your opening. It can turn two halves of a run into a full one, and a wild tile left in your hand costs 101.",
+        "Before you throw, look at the table: a tile that fits any run or set there is a 101-point mistake. The game warns you and asks again.",
+        "Watch the tile on your left. Taking it is only allowed if you use it at once, so it's best when it completes your opening.",
+        "Opening with pairs is a gamble: you double everyone's score if you finish, but anything left in your own hand counts double too.",
+        "In the partners game, help the team: don't throw what your partner's melds need to the opponent on your right.",
+        "Learning? Press Teach me: Hops shows you the tile to take, a meld to lay or the tile to throw, and fills your opening tray when you can open.",
+      ],
+      faq: [
+        ["How do you play 101 Okey?", "Each player has 21 tiles (the starter 22). On your turn you draw, lay melds if you can and throw one tile. You open by laying runs and sets worth at least 101 points in one turn, or five pairs; after that you can add to the table. The first to lay down every tile but the one they throw wins the hand, and the lowest total after all hands wins."],
+        ["How many points do you need to open in 101?", "101 points from runs and sets laid in the same turn, counting each tile's number; a wild tile counts as the tile it replaces. You can also open with five pairs instead."],
+        ["How is 101 Okey scored?", "The winner of a hand scores −101. Everyone else scores the numbers left in their hand, or 202 if they never opened. Finishing by throwing the okey, or after opening with pairs, doubles the scores; both together multiply them by four. Throwing a wild tile or a tile that fits the table adds 101 penalty points."],
+        ["What happens when the middle runs out?", "The hand ends without a winner: everyone scores the tiles still in their hand (doubled after a pairs opening), and 202 if they never opened."],
+        ["Can 13 and 1 go together in a run?", "No. In 101 Okey the 1 is low only: 1-2-3 is a run, 12-13-1 is not."],
+        ["What is eşli (partners) 101?", "You and Pip play against Hops and Shelly, sitting across from each other. Each player is scored as usual, the winner's partner scores 0 for that hand, and the team with the lower combined total wins."],
+        ["Can I play 101 Okey online with friends?", "Yes. Choose Online, then Play a friend, pick 2 to 4 players, solo or partners and 3, 5 or 11 hands, and send the link. Hops' friends play the empty places, so there are always four racks."],
+        ["Is this the same as Okey?", "No. In standard Okey you finish by arranging 14 tiles in your hand. In 101 you lay your melds on the table, need 101 points to open and score by what's left, so the lowest total wins."],
       ],
     },
     golf: {
@@ -1965,7 +2554,7 @@ const en: GuideSet = {
     },
     backgammon: {
       intro:
-        "Play backgammon free online on a wooden board floating on the lake. Roll the dice, race your 15 checkers around the board, hit your opponent's lone checkers and bear off first. Play a match to 1, 3 or 5 points against Hops the turtle on Easy, Medium or Hard, with or without the doubling cube, or play a friend on the same screen or online.",
+        "Play backgammon free online on a wooden case board. Roll the dice, race your 15 checkers around the board, hit your opponent's lone checkers and bear off first. Play a match to 1, 3 or 5 points against Hops the turtle on Easy, Medium or Hard, with or without the doubling cube, or play a friend on the same screen or online.",
       howTo: [
         "You play the green checkers and move them toward your home board at the bottom right, from point 24 down to point 1. Hops plays the wooden checkers the other way round.",
         "To start, each side rolls one die. The higher die moves first and plays both numbers. After that your dice are rolled for you at the start of every turn.",
@@ -2000,7 +2589,7 @@ const en: GuideSet = {
       intro:
         "Play Dots and Boxes free online against Hops the turtle, or pass the phone for 2 to 4 players. Take turns drawing lines between dots, close the fourth side of a box to claim it and go again. Pick a small, medium or large grid, or play Dots and Boxes online with friends: send a link and they join from any phone or computer.",
       howTo: [
-        "Choose Easy, Medium or Hard to play Hops (his pond friends join at 3 or 4 players), or Friends to play on one device. Pick a grid of 3×3, 5×5 or 7×7 boxes and press Start.",
+        "Choose Easy, Medium or Hard to play Hops (his friends join at 3 or 4 players), or Friends to play on one device. Pick a grid of 3×3, 5×5 or 7×7 boxes and press Start.",
         "On your turn, draw one line between two dots next to each other: tap the gap between them, or drag from one dot to the next.",
         "Draw the fourth side of a box and it's yours: it fills with your colour and you draw again.",
         "Your turn ends with a line that doesn't close a box. A line that gives a box its third side hands that box to the next player.",
@@ -2024,7 +2613,7 @@ const en: GuideSet = {
         ["What is a double-cross in Dots and Boxes?", "When you take all but the last two boxes of a chain and leave them with one line between them, your rival can take both boxes with a single line: that's the double-cross. Then they must move again, usually opening another chain for you."],
         ["What is Dots and Boxes called in other languages?", "In Spanish it's Timbiriche (or puntos y cajas), in Portuguese Jogo dos Pontinhos, in Turkish Kutu Kapmaca, in French Pipopipette and in German Käsekästchen. The French mathematician Édouard Lucas first described the game in 1889."],
         ["How smart is Hops?", "Easy plays casually and sometimes gives boxes away. Medium takes every free box and avoids third sides. Hard counts chains and loops, fights for control with the long chain rule and double-crosses you in the endgame."],
-        ["Can I play Dots and Boxes online with friends?", "Yes. Choose Online, then Play a friend, pick 2, 3 or 4 players and send the link. Hops and his pond friends fill empty seats. Quick match finds you another player instead. No account needed."],
+        ["Can I play Dots and Boxes online with friends?", "Yes. Choose Online, then Play a friend, pick 2, 3 or 4 players and send the link. Hops and his friends fill empty seats. Quick match finds you another player instead. No account needed."],
         ["Is Dots and Boxes free?", "Yes. Play free in your browser on phone, tablet or computer, with no download and no account. Your game is saved if you leave mid-way."],
       ],
     },
@@ -2172,7 +2761,7 @@ const en: GuideSet = {
       "intro": "Play Word Guess Quad free online: four hidden 5-letter words at once, one keyboard and 9 tries. Every word you type lands on all four boards, and each board colours it for its own answer, so one good guess can light up several words. Switch to 8 words for the big 13-try challenge, come back for the Daily (the same four words for everyone, every day), and press Teach me when you're stuck: Hops picks the board closest to solving and shows a word that fits.",
       "howTo": [
         "Type any real 5-letter word and press Enter. It goes on all four boards at once.",
-        "Each board colours the guess for its own hidden word: orange = right letter in the right spot, teal (with a dot) = in that word but somewhere else, dark = not in that word.",
+        "Each board colours the guess for its own hidden word: green = right letter in the right spot, yellow (with a dot) = in that word but somewhere else, dark = not in that word.",
         "A board is solved when you type its word; it stops there and the other boards keep going.",
         "Solve all four within 9 tries to win. In 8-word mode you have 13 tries for eight boards.",
         "The keyboard shows one small patch per board, so you can see what each letter did on every board at a glance."
@@ -2181,7 +2770,7 @@ const en: GuideSet = {
         "Open with two or three words that use different common letters, such as RAISE, COUNT and GLYPH: together they test fifteen letters on every board.",
         "After the openers, finish the board with the fewest possible words left, then use what you learned there on the rest.",
         "Don't spend your last tries on boards you can't solve yet: aim each guess at a board where it can be the answer.",
-        "Watch the keyboard patches: a letter that is dark on three boards and orange on one tells you exactly where it goes.",
+        "Watch the keyboard patches: a letter that is dark on three boards and green on one tells you exactly where it goes.",
         "Learning? Press Teach me: Hops says which board to work on and a word that fits every clue. Coached games still count as wins."
       ],
       "faq": [
@@ -2199,7 +2788,7 @@ const en: GuideSet = {
         ],
         [
           "What does the keyboard show?",
-          "Each key has a small patch per board: orange, teal or dark for what that letter did on that board, and an empty patch once a board is solved."
+          "Each key has a small patch per board: green, yellow or dark for what that letter did on that board, and an empty patch once a board is solved."
         ],
         [
           "Is it like Quordle and Octordle?",

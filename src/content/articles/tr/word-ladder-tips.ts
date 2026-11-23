@@ -22,9 +22,9 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "letters", tiles: "DERE", slots: "KALE", highlight: [0, 1, 2] },
-          alt: "Başlangıç kelimesi DERE krem rengi taşlarda, D, E ve R açık yeşil yanıyor; altında hedef kelime KALE turkuaz taşlarda. İkisinde de yalnızca son E aynı.",
-          caption: "DERE ile KALE üç harfte ayrılır (açık yeşil), bu yüzden merdiven en az üç adım ister. Son E yerinde kalır.",
+          diagram: { kind: "letters", look: "ladder", tiles: "DERE", slots: "KALE", highlight: [0, 1, 2] },
+          alt: "Başlangıç kelimesi DERE krem rengi taşlarda, D, E ve R altın rengi yanıyor; altında hedef kelime KALE yeşil taşlarda. İkisinde de yalnızca son E aynı.",
+          caption: "DERE ile KALE üç harfte ayrılır (altın rengi), bu yüzden merdiven en az üç adım ister. Son E yerinde kalır.",
         },
         {
           type: "p",
@@ -42,7 +42,7 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: {
-            kind: "wordsearch",
+            kind: "wordsearch", ladder: true,
             rows: ["DERE", "KERE", "KARE", "KALE"],
             focus: ["1,0", "2,1", "3,2"],
             found: [["0,0", "0,3"], ["3,0", "3,3"]],
@@ -102,7 +102,7 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: {
-            kind: "wordsearch",
+            kind: "wordsearch", ladder: true,
             rows: ["KAPI", "KAPA", "KARA", "PARA", "PARK"],
             focus: ["1,3", "2,2", "3,0", "4,3"],
             found: [["0,0", "0,3"], ["4,0", "4,3"]],

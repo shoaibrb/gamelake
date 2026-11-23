@@ -84,7 +84,7 @@ export function BoatArt({
         <circle cx={L * 0.45} cy="50" r="7" fill="#5a3416" />
         <path
           d={`M${L * 0.45} 50 L${L * 0.45 + 120} 50 L${L * 0.45} 12 Z`}
-          fill="#c8f53b"
+          fill="#c9a45a"
           stroke="#7fa200"
           strokeWidth="3"
           strokeLinejoin="round"

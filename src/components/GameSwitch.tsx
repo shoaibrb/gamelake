@@ -4,6 +4,25 @@ import dynamic from "next/dynamic";
 import type { ReactNode } from "react";
 import type { Locale } from "@/lib/i18n";
 import type { Region } from "@/games/mapquiz/engine";
+import { setSliceLocale, withSlices } from "@/lib/localeSlices";
+
+const Upright = dynamic(() => import("@/games/shared/Upright").then((m) => m.Upright));
+/**
+ * Games that play better upright on a phone (boards, word games with a keyboard, tall fields; Shoaib, 21 Nov 2026): a phone
+ * on its side gets "Turn your phone upright". Pool, Gomoku, Hangman, Star Battle, Word Hive, Tangram and Fruit Merge draw
+ * their own card. Games that also play well sideways (card tables, Mahjong, Jigsaw, racers, Mini Golf …) are not listed.
+ */
+const UPRIGHT = new Set([
+  "hopsketch",
+  "koikoi",
+  "daifugo",
+  "karuta",
+  "crossword", "2048", "blockpuzzle", "nonograms", "wordchain", "stop", "colorbynumber", "colorlines", "maze", "sudoku", "chess", "checkers", "bubbleshooter",
+  "penalty", "tictactoe", "wordguess", "wordquad", "flags", "wordsearch", "scramble", "groups", "wordladder", "battleship", "ludo",
+  "chinesecheckers", "yutnori", "janggi", "shogi", "go", "connect4", "reversi", "brickbreaker", "pinball", "airhockey", "pingpong", "tabletennis", "whackamole", "spacerocks", "rivercrossing", "snake", "yatzy", "morris", "dotsandboxes",
+  "farkle", "shutthebox", "bingo",
+  "minesweeper", "xmasquiz", "mapquiz", "typing",
+]);
 
 /**
  * Picks the game by id. Each game is loaded on demand (next/dynamic from a client component), so a game
@@ -11,106 +30,134 @@ import type { Region } from "@/games/mapquiz/engine";
  */
 const GameIdProvider = dynamic(() => import("@/games/shared/SponsorContext").then((m) => m.GameIdProvider));
 const CoachProvider = dynamic(() => import("@/games/shared/Coach").then((m) => m.CoachProvider));
-const Minesweeper = dynamic(() => import("@/games/minesweeper/Minesweeper").then((m) => m.Minesweeper));
-const Sudoku = dynamic(() => import("@/games/sudoku/Sudoku").then((m) => m.Sudoku));
-const WordSearch = dynamic(() => import("@/games/wordsearch/WordSearch").then((m) => m.WordSearch));
-const TicTacToe = dynamic(() => import("@/games/tictactoe/TicTacToe").then((m) => m.TicTacToe));
-const Connect4 = dynamic(() => import("@/games/connect4/Connect4").then((m) => m.Connect4));
-const Gomoku = dynamic(() => import("@/games/gomoku/Gomoku").then((m) => m.Gomoku));
-const Snake = dynamic(() => import("@/games/snake/Snake").then((m) => m.Snake));
-const Chess = dynamic(() => import("@/games/chess/Chess").then((m) => m.Chess));
-const Checkers = dynamic(() => import("@/games/checkers/Checkers").then((m) => m.Checkers));
-const Dominoes = dynamic(() => import("@/games/dominoes/Dominoes").then((m) => m.Dominoes));
-const Crossword = dynamic(() => import("@/games/crossword/Crossword").then((m) => m.Crossword));
-const Solitaire = dynamic(() => import("@/games/solitaire/Solitaire").then((m) => m.Solitaire));
-const Spider = dynamic(() => import("@/games/spider/Spider").then((m) => m.Spider));
-const FreeCell = dynamic(() => import("@/games/freecell/FreeCell").then((m) => m.FreeCell));
-const Mahjong = dynamic(() => import("@/games/mahjong/Mahjong").then((m) => m.Mahjong));
-const G2048 = dynamic(() => import("@/games/g2048/G2048").then((m) => m.G2048));
-const BlockPuzzle = dynamic(() => import("@/games/blockpuzzle/BlockPuzzle").then((m) => m.BlockPuzzle));
-const Jigsaw = dynamic(() => import("@/games/jigsaw/Jigsaw").then((m) => m.Jigsaw));
-const StarBattle = dynamic(() => import("@/games/starbattle/StarBattle").then((m) => m.StarBattle));
-const WordHive = dynamic(() => import("@/games/wordhive/WordHive").then((m) => m.WordHive));
-const Tangram = dynamic(() => import("@/games/tangram/Tangram").then((m) => m.Tangram));
-const FruitMerge = dynamic(() => import("@/games/fruitmerge/FruitMerge").then((m) => m.FruitMerge));
-const Nonograms = dynamic(() => import("@/games/nonograms/Nonograms").then((m) => m.Nonograms));
-const Battleship = dynamic(() => import("@/games/battleship/Battleship").then((m) => m.Battleship));
-const BubbleShooter = dynamic(() => import("@/games/bubbleshooter/BubbleShooter").then((m) => m.BubbleShooter));
-const WordGuess = dynamic(() => import("@/games/wordguess/WordGuess").then((m) => m.WordGuess));
-const WordQuad = dynamic(() => import("@/games/wordquad/WordQuad").then((m) => m.WordQuad));
-const Flags = dynamic(() => import("@/games/flags/Flags").then((m) => m.Flags));
-const MapQuiz = dynamic(() => import("@/games/mapquiz/MapQuiz").then((m) => m.MapQuiz));
-const Reversi = dynamic(() => import("@/games/reversi/Reversi").then((m) => m.Reversi));
-const Ludo = dynamic(() => import("@/games/ludo/Ludo").then((m) => m.Ludo));
-const WaterSort = dynamic(() => import("@/games/watersort/WaterSort").then((m) => m.WaterSort));
-const SpaceRocks = dynamic(() => import("@/games/spacerocks/SpaceRocks").then((m) => m.SpaceRocks));
-const MiniGolf = dynamic(() => import("@/games/minigolf/MiniGolf").then((m) => m.MiniGolf));
-const BrickBreaker = dynamic(() => import("@/games/brickbreaker/BrickBreaker").then((m) => m.BrickBreaker));
-const Pinball = dynamic(() => import("@/games/pinball/Pinball").then((m) => m.Pinball));
-const WhackAMole = dynamic(() => import("@/games/whackamole/WhackAMole").then((m) => m.WhackAMole));
-const AirHockey = dynamic(() => import("@/games/airhockey/AirHockey").then((m) => m.AirHockey));
-const DinoRun = dynamic(() => import("@/games/dinorun/DinoRun").then((m) => m.DinoRun));
-const PingPong = dynamic(() => import("@/games/pingpong/PingPong").then((m) => m.PingPong));
-const Drift = dynamic(() => import("@/games/drift/Drift").then((m) => m.Drift), { ssr: false });
-const Rooftop = dynamic(() => import("@/games/rooftoprush/Playtest").then((m) => m.RooftopRushPlaytest), { ssr: false });
-const Ruckus = dynamic(() => import("@/games/stickragdoll/Ruckus").then((m) => m.Ruckus), { ssr: false });
-const TableTennis = dynamic(() => import("@/games/tabletennis/TableTennis").then((m) => m.TableTennis));
-const Mancala = dynamic(() => import("@/games/mancala/Mancala").then((m) => m.Mancala));
-const Scramble = dynamic(() => import("@/games/scramble/Scramble").then((m) => m.Scramble));
-const Groups = dynamic(() => import("@/games/groups/Groups").then((m) => m.Groups));
-const Hearts = dynamic(() => import("@/games/hearts/Hearts").then((m) => m.Hearts));
-const CrazyEights = dynamic(() => import("@/games/crazyeights/CrazyEights").then((m) => m.CrazyEights));
-const Spades = dynamic(() => import("@/games/spades/Spades").then((m) => m.Spades));
-const Belote = dynamic(() => import("@/games/belote/Belote").then((m) => m.Belote));
-const Klaverjassen = dynamic(() => import("@/games/klaverjassen/Klaverjassen").then((m) => m.Klaverjassen));
-const Toepen = dynamic(() => import("@/games/toepen/Toepen").then((m) => m.Toepen));
-const Plump = dynamic(() => import("@/games/plump/Plump").then((m) => m.Plump));
-const Batak = dynamic(() => import("@/games/batak/Batak").then((m) => m.Batak));
-const Burraco = dynamic(() => import("@/games/burraco/Burraco").then((m) => m.Burraco));
-const Scala40 = dynamic(() => import("@/games/scala40/Scala40").then((m) => m.Scala40));
-const Machiavelli = dynamic(() => import("@/games/machiavelli/Machiavelli").then((m) => m.Machiavelli));
-const Briscola = dynamic(() => import("@/games/briscola/Briscola").then((m) => m.Briscola));
-const Scopa = dynamic(() => import("@/games/scopa/Scopa").then((m) => m.Scopa));
-const Tressette = dynamic(() => import("@/games/tressette/Tressette").then((m) => m.Tressette));
-const Pinochle = dynamic(() => import("@/games/pinochle/Pinochle").then((m) => m.Pinochle));
-const Farkle = dynamic(() => import("@/games/farkle/Farkle").then((m) => m.Farkle));
-const Yatzy = dynamic(() => import("@/games/yatzy/Yatzy").then((m) => m.Yatzy));
-const Okey = dynamic(() => import("@/games/okey/Okey").then((m) => m.Okey));
-const Pyramid = dynamic(() => import("@/games/pyramid/Pyramid").then((m) => m.Pyramid));
-const ChineseCheckers = dynamic(() => import("@/games/chinesecheckers/ChineseCheckers").then((m) => m.ChineseCheckers));
-const DotsAndBoxes = dynamic(() => import("@/games/dotsandboxes/DotsAndBoxes").then((m) => m.DotsAndBoxes));
-const Morris = dynamic(() => import("@/games/morris/Morris").then((m) => m.Morris));
-const Truco = dynamic(() => import("@/games/truco/Truco").then((m) => m.Truco));
-const WordLadder = dynamic(() => import("@/games/wordladder/WordLadder").then((m) => m.WordLadder));
-const RiverCrossing = dynamic(() => import("@/games/rivercrossing/RiverCrossing").then((m) => m.RiverCrossing));
-const Hangman = dynamic(() => import("@/games/hangman/Hangman").then((m) => m.Hangman));
-const Memory = dynamic(() => import("@/games/memory/Memory").then((m) => m.Memory));
-const Bingo = dynamic(() => import("@/games/bingo/Bingo").then((m) => m.Bingo));
-const XmasQuiz = dynamic(() => import("@/games/xmasquiz/XmasQuiz").then((m) => m.XmasQuiz));
-const ThisOrThat = dynamic(() => import("@/games/thisorthat/ThisOrThat").then((m) => m.ThisOrThat));
-const DrawTogether = dynamic(() => import("@/games/drawtogether/DrawTogether").then((m) => m.DrawTogether));
-const Hopsketch = dynamic(() => import("@/games/hopsketch/Hopsketch").then((m) => m.Hopsketch));
-const LoveTester = dynamic(() => import("@/games/lovetester/LoveTester").then((m) => m.LoveTester));
-const Heartstring = dynamic(() => import("@/games/heartstring/Heartstring").then((m) => m.Heartstring));
-const Pool = dynamic(() => import("@/games/pool/Pool"));
-const Seesaw = dynamic(() => import("@/games/seesaw/Seesaw").then((m) => m.Seesaw));
-const Duet = dynamic(() => import("@/games/duet/Duet").then((m) => m.Duet));
-const MindDial = dynamic(() => import("@/games/minddial/MindDial").then((m) => m.MindDial));
-const Fortune = dynamic(() => import("@/games/fortune/Fortune").then((m) => m.Fortune));
-const CoupleShow = dynamic(() => import("@/games/coupleshow/CoupleShow").then((m) => m.CoupleShow));
-const TwoTruths = dynamic(() => import("@/games/twotruths/TwoTruths").then((m) => m.TwoTruths));
-const EscapeRoom = dynamic(() => import("@/games/escaperoom/EscapeRoom").then((m) => m.EscapeRoom));
-const Mash = dynamic(() => import("@/games/mash/Mash").then((m) => m.Mash));
-const CoupleGame = dynamic(() => import("@/games/couples/CoupleGame").then((m) => m.CoupleGame));
-const ShutTheBox = dynamic(() => import("@/games/shutthebox/ShutTheBox").then((m) => m.ShutTheBox));
-const Golf = dynamic(() => import("@/games/golf/Golf").then((m) => m.Golf));
-const TriPeaks = dynamic(() => import("@/games/tripeaks/TriPeaks").then((m) => m.TriPeaks));
-const Backgammon = dynamic(() => import("@/games/backgammon/Backgammon").then((m) => m.Backgammon));
-const Cribbage = dynamic(() => import("@/games/cribbage/Cribbage").then((m) => m.Cribbage));
+const Minesweeper = dynamic(() => withSlices(import("@/games/minesweeper/Minesweeper")).then((m) => m.Minesweeper));
+const Sudoku = dynamic(() => withSlices(import("@/games/sudoku/Sudoku")).then((m) => m.Sudoku));
+const WordSearch = dynamic(() => withSlices(import("@/games/wordsearch/WordSearch")).then((m) => m.WordSearch));
+const TicTacToe = dynamic(() => withSlices(import("@/games/tictactoe/TicTacToe")).then((m) => m.TicTacToe));
+const Connect4 = dynamic(() => withSlices(import("@/games/connect4/Connect4")).then((m) => m.Connect4));
+const Karuta = dynamic(() => withSlices(import("@/games/karuta/Karuta")).then((m) => m.Karuta));
+const Daifugo = dynamic(() => withSlices(import("@/games/daifugo/Daifugo")).then((m) => m.Daifugo));
+const KoiKoi = dynamic(() => withSlices(import("@/games/koikoi/KoiKoi")).then((m) => m.KoiKoi));
+const Gomoku = dynamic(() => withSlices(import("@/games/gomoku/Gomoku")).then((m) => m.Gomoku));
+const Snake = dynamic(() => withSlices(import("@/games/snake/Snake")).then((m) => m.Snake));
+const Chess = dynamic(() => withSlices(import("@/games/chess/Chess")).then((m) => m.Chess));
+const Checkers = dynamic(() => withSlices(import("@/games/checkers/Checkers")).then((m) => m.Checkers));
+const Dominoes = dynamic(() => withSlices(import("@/games/dominoes/Dominoes")).then((m) => m.Dominoes));
+const Crossword = dynamic(() => withSlices(import("@/games/crossword/Crossword")).then((m) => m.Crossword));
+const Solitaire = dynamic(() => withSlices(import("@/games/solitaire/Solitaire")).then((m) => m.Solitaire));
+const Spider = dynamic(() => withSlices(import("@/games/spider/Spider")).then((m) => m.Spider));
+const FreeCell = dynamic(() => withSlices(import("@/games/freecell/FreeCell")).then((m) => m.FreeCell));
+const Mahjong = dynamic(() => withSlices(import("@/games/mahjong/Mahjong")).then((m) => m.Mahjong));
+const G2048 = dynamic(() => withSlices(import("@/games/g2048/G2048")).then((m) => m.G2048));
+const BlockPuzzle = dynamic(() => withSlices(import("@/games/blockpuzzle/BlockPuzzle")).then((m) => m.BlockPuzzle));
+const Jigsaw = dynamic(() => withSlices(import("@/games/jigsaw/Jigsaw")).then((m) => m.Jigsaw));
+const StarBattle = dynamic(() => withSlices(import("@/games/starbattle/StarBattle")).then((m) => m.StarBattle));
+const WordHive = dynamic(() => withSlices(import("@/games/wordhive/WordHive")).then((m) => m.WordHive));
+const Tangram = dynamic(() => withSlices(import("@/games/tangram/Tangram")).then((m) => m.Tangram));
+const Typing = dynamic(() => withSlices(import("@/games/typing/Typing")).then((m) => m.Typing));
+const WordChain = dynamic(() => withSlices(import("@/games/wordchain/WordChain")).then((m) => m.WordChain));
+const Stop = dynamic(() => withSlices(import("@/games/stop/Stop")).then((m) => m.Stop));
+const ColorByNumber = dynamic(() => withSlices(import("@/games/colorbynumber/ColorByNumber")).then((m) => m.ColorByNumber));
+const ColorLines = dynamic(() => withSlices(import("@/games/colorlines/ColorLines")).then((m) => m.ColorLines));
+const Maze = dynamic(() => withSlices(import("@/games/maze/Maze")).then((m) => m.Maze));
+const YutNori = dynamic(() => withSlices(import("@/games/yutnori/YutNori")).then((m) => m.YutNori));
+const Janggi = dynamic(() => withSlices(import("@/games/janggi/Janggi")).then((m) => m.Janggi));
+const GoGame = dynamic(() => withSlices(import("@/games/go/Go")).then((m) => m.Go));
+const Shogi = dynamic(() => withSlices(import("@/games/shogi/Shogi")).then((m) => m.Shogi));
+const Reaction = dynamic(() => withSlices(import("@/games/reaction/Reaction")).then((m) => m.Reaction));
+const AppleGame = dynamic(() => withSlices(import("@/games/applegame/AppleGame")).then((m) => m.AppleGame));
+const SpotDiff = dynamic(() => withSlices(import("@/games/spotdiff/SpotDiff")).then((m) => m.SpotDiff));
+const Hidden = dynamic(() => withSlices(import("@/games/hidden/Hidden")).then((m) => m.Hidden));
+const FruitMerge = dynamic(() => withSlices(import("@/games/fruitmerge/FruitMerge")).then((m) => m.FruitMerge));
+const Nonograms = dynamic(() => withSlices(import("@/games/nonograms/Nonograms")).then((m) => m.Nonograms));
+const Battleship = dynamic(() => withSlices(import("@/games/battleship/Battleship")).then((m) => m.Battleship));
+const BubbleShooter = dynamic(() => withSlices(import("@/games/bubbleshooter/BubbleShooter")).then((m) => m.BubbleShooter));
+const WordGuess = dynamic(() => withSlices(import("@/games/wordguess/WordGuess")).then((m) => m.WordGuess));
+const WordQuad = dynamic(() => withSlices(import("@/games/wordquad/WordQuad")).then((m) => m.WordQuad));
+const Flags = dynamic(() => withSlices(import("@/games/flags/Flags")).then((m) => m.Flags));
+const MapQuiz = dynamic(() => withSlices(import("@/games/mapquiz/MapQuiz")).then((m) => m.MapQuiz));
+const Reversi = dynamic(() => withSlices(import("@/games/reversi/Reversi")).then((m) => m.Reversi));
+const Ludo = dynamic(() => withSlices(import("@/games/ludo/Ludo")).then((m) => m.Ludo));
+const WaterSort = dynamic(() => withSlices(import("@/games/watersort/WaterSort")).then((m) => m.WaterSort));
+const SpaceRocks = dynamic(() => withSlices(import("@/games/spacerocks/SpaceRocks")).then((m) => m.SpaceRocks));
+const MiniGolf = dynamic(() => withSlices(import("@/games/minigolf/MiniGolf")).then((m) => m.MiniGolf));
+const BrickBreaker = dynamic(() => withSlices(import("@/games/brickbreaker/BrickBreaker")).then((m) => m.BrickBreaker));
+const Pinball = dynamic(() => withSlices(import("@/games/pinball/Pinball")).then((m) => m.Pinball));
+const WhackAMole = dynamic(() => withSlices(import("@/games/whackamole/WhackAMole")).then((m) => m.WhackAMole));
+const AirHockey = dynamic(() => withSlices(import("@/games/airhockey/AirHockey")).then((m) => m.AirHockey));
+const DinoRun = dynamic(() => withSlices(import("@/games/dinorun/DinoRun")).then((m) => m.DinoRun));
+const PingPong = dynamic(() => withSlices(import("@/games/pingpong/PingPong")).then((m) => m.PingPong));
+const Drift = dynamic(() => withSlices(import("@/games/drift/Drift")).then((m) => m.Drift), { ssr: false });
+const Rooftop = dynamic(() => withSlices(import("@/games/rooftoprush/Playtest")).then((m) => m.RooftopRushPlaytest), { ssr: false });
+const Ruckus = dynamic(() => withSlices(import("@/games/stickragdoll/Ruckus")).then((m) => m.Ruckus), { ssr: false });
+const TableTennis = dynamic(() => withSlices(import("@/games/tabletennis/TableTennis")).then((m) => m.TableTennis));
+const Mancala = dynamic(() => withSlices(import("@/games/mancala/Mancala")).then((m) => m.Mancala));
+const Scramble = dynamic(() => withSlices(import("@/games/scramble/Scramble")).then((m) => m.Scramble));
+const Groups = dynamic(() => withSlices(import("@/games/groups/Groups")).then((m) => m.Groups));
+const Hearts = dynamic(() => withSlices(import("@/games/hearts/Hearts")).then((m) => m.Hearts));
+const CrazyEights = dynamic(() => withSlices(import("@/games/crazyeights/CrazyEights")).then((m) => m.CrazyEights));
+const Spades = dynamic(() => withSlices(import("@/games/spades/Spades")).then((m) => m.Spades));
+const Belote = dynamic(() => withSlices(import("@/games/belote/Belote")).then((m) => m.Belote));
+const Klaverjassen = dynamic(() => withSlices(import("@/games/klaverjassen/Klaverjassen")).then((m) => m.Klaverjassen));
+const Toepen = dynamic(() => withSlices(import("@/games/toepen/Toepen")).then((m) => m.Toepen));
+const Plump = dynamic(() => withSlices(import("@/games/plump/Plump")).then((m) => m.Plump));
+const Batak = dynamic(() => withSlices(import("@/games/batak/Batak")).then((m) => m.Batak));
+const Burraco = dynamic(() => withSlices(import("@/games/burraco/Burraco")).then((m) => m.Burraco));
+const Scala40 = dynamic(() => withSlices(import("@/games/scala40/Scala40")).then((m) => m.Scala40));
+const Machiavelli = dynamic(() => withSlices(import("@/games/machiavelli/Machiavelli")).then((m) => m.Machiavelli));
+const Briscola = dynamic(() => withSlices(import("@/games/briscola/Briscola")).then((m) => m.Briscola));
+const Scopa = dynamic(() => withSlices(import("@/games/scopa/Scopa")).then((m) => m.Scopa));
+const Tressette = dynamic(() => withSlices(import("@/games/tressette/Tressette")).then((m) => m.Tressette));
+const Pinochle = dynamic(() => withSlices(import("@/games/pinochle/Pinochle")).then((m) => m.Pinochle));
+const Farkle = dynamic(() => withSlices(import("@/games/farkle/Farkle")).then((m) => m.Farkle));
+const Yatzy = dynamic(() => withSlices(import("@/games/yatzy/Yatzy")).then((m) => m.Yatzy));
+const Okey = dynamic(() => withSlices(import("@/games/okey/Okey")).then((m) => m.Okey));
+const Okey101 = dynamic(() => withSlices(import("@/games/okey101/Okey101")).then((m) => m.Okey101));
+const Pyramid = dynamic(() => withSlices(import("@/games/pyramid/Pyramid")).then((m) => m.Pyramid));
+const ChineseCheckers = dynamic(() => withSlices(import("@/games/chinesecheckers/ChineseCheckers")).then((m) => m.ChineseCheckers));
+const DotsAndBoxes = dynamic(() => withSlices(import("@/games/dotsandboxes/DotsAndBoxes")).then((m) => m.DotsAndBoxes));
+const Morris = dynamic(() => withSlices(import("@/games/morris/Morris")).then((m) => m.Morris));
+const Truco = dynamic(() => withSlices(import("@/games/truco/Truco")).then((m) => m.Truco));
+const WordLadder = dynamic(() => withSlices(import("@/games/wordladder/WordLadder")).then((m) => m.WordLadder));
+const RiverCrossing = dynamic(() => withSlices(import("@/games/rivercrossing/RiverCrossing")).then((m) => m.RiverCrossing));
+const Hangman = dynamic(() => withSlices(import("@/games/hangman/Hangman")).then((m) => m.Hangman));
+const Memory = dynamic(() => withSlices(import("@/games/memory/Memory")).then((m) => m.Memory));
+const Bingo = dynamic(() => withSlices(import("@/games/bingo/Bingo")).then((m) => m.Bingo));
+const XmasQuiz = dynamic(() => withSlices(import("@/games/xmasquiz/XmasQuiz")).then((m) => m.XmasQuiz));
+const ThisOrThat = dynamic(() => withSlices(import("@/games/thisorthat/ThisOrThat")).then((m) => m.ThisOrThat));
+const DrawTogether = dynamic(() => withSlices(import("@/games/drawtogether/DrawTogether")).then((m) => m.DrawTogether));
+const Hopsketch = dynamic(() => withSlices(import("@/games/hopsketch/Hopsketch")).then((m) => m.Hopsketch));
+const LoveTester = dynamic(() => withSlices(import("@/games/lovetester/LoveTester")).then((m) => m.LoveTester));
+const Heartstring = dynamic(() => withSlices(import("@/games/heartstring/Heartstring")).then((m) => m.Heartstring));
+const CinderCove = dynamic(() => withSlices(import("@/games/cindercove/CinderCove")).then((m) => m.CinderCove));
+const GooSquad = dynamic(() => withSlices(import("@/games/goosquad/GooSquad")).then((m) => m.GooSquad));
+const KiteFight = dynamic(() => withSlices(import("@/games/kitefight/KiteFight")).then((m) => m.KiteFight));
+const FireflyChoir = dynamic(() => withSlices(import("@/games/fireflychoir/FireflyChoir")).then((m) => m.FireflyChoir));
+const HuddleUp = dynamic(() => withSlices(import("@/games/huddleup/HuddleUp")).then((m) => m.HuddleUp));
+const ThreeLegged = dynamic(() => withSlices(import("@/games/threelegged/ThreeLegged")).then((m) => m.ThreeLegged));
+const Pool = dynamic(() => withSlices(import("@/games/pool/Pool")));
+const Penalty = dynamic(() => withSlices(import("@/games/penalty/Penalty")).then((m) => m.Penalty));
+const Seesaw = dynamic(() => withSlices(import("@/games/seesaw/Seesaw")).then((m) => m.Seesaw));
+const Duet = dynamic(() => withSlices(import("@/games/duet/Duet")).then((m) => m.Duet));
+const MindDial = dynamic(() => withSlices(import("@/games/minddial/MindDial")).then((m) => m.MindDial));
+const Fortune = dynamic(() => withSlices(import("@/games/fortune/Fortune")).then((m) => m.Fortune));
+const CoupleShow = dynamic(() => withSlices(import("@/games/coupleshow/CoupleShow")).then((m) => m.CoupleShow));
+const TwoTruths = dynamic(() => withSlices(import("@/games/twotruths/TwoTruths")).then((m) => m.TwoTruths));
+const EscapeRoom = dynamic(() => withSlices(import("@/games/escaperoom/EscapeRoom")).then((m) => m.EscapeRoom));
+const Mash = dynamic(() => withSlices(import("@/games/mash/Mash")).then((m) => m.Mash));
+const CoupleGame = dynamic(() => withSlices(import("@/games/couples/CoupleGame")).then((m) => m.CoupleGame));
+const ShutTheBox = dynamic(() => withSlices(import("@/games/shutthebox/ShutTheBox")).then((m) => m.ShutTheBox));
+const Golf = dynamic(() => withSlices(import("@/games/golf/Golf")).then((m) => m.Golf));
+const TriPeaks = dynamic(() => withSlices(import("@/games/tripeaks/TriPeaks")).then((m) => m.TriPeaks));
+const Backgammon = dynamic(() => withSlices(import("@/games/backgammon/Backgammon")).then((m) => m.Backgammon));
+const Cribbage = dynamic(() => withSlices(import("@/games/cribbage/Cribbage")).then((m) => m.Cribbage));
 
 export function GameSwitch({ id, locale, v, deck, fallback }: { id: string; locale: Locale; v?: string; deck: boolean; fallback: ReactNode }) {
+  // before any game below loads: its text comes in this language only (withSlices, src/lib/localeSlices.ts)
+  setSliceLocale(locale);
   return (
     <>
+      {UPRIGHT.has(id) && <Upright locale={locale} />}
       {id === "minesweeper" ? (
         <Minesweeper locale={locale} />
       ) : id === "sudoku" ? (
@@ -121,6 +168,12 @@ export function GameSwitch({ id, locale, v, deck, fallback }: { id: string; loca
         <TicTacToe locale={locale} />
       ) : id === "connect4" ? (
         <Connect4 locale={locale} />
+      ) : id === "daifugo" ? (
+        <Daifugo locale={locale} />
+      ) : id === "karuta" ? (
+        <Karuta locale={locale} />
+      ) : id === "koikoi" ? (
+        <KoiKoi locale={locale} />
       ) : id === "gomoku" ? (
         <Gomoku locale={locale} />
       ) : id === "snake" ? (
@@ -163,6 +216,34 @@ export function GameSwitch({ id, locale, v, deck, fallback }: { id: string; loca
         <Tangram locale={locale} />
       ) : id === "fruitmerge" ? (
         <FruitMerge locale={locale} />
+      ) : id === "applegame" ? (
+        <AppleGame locale={locale} />
+      ) : id === "spotdiff" ? (
+        <SpotDiff locale={locale} hard={v === "spotdiff-hard"} />
+      ) : id === "hidden" ? (
+        <Hidden locale={locale} />
+      ) : id === "reaction" ? (
+        <Reaction locale={locale} />
+      ) : id === "typing" ? (
+        <Typing locale={locale} />
+      ) : id === "wordchain" ? (
+        <WordChain locale={locale} />
+      ) : id === "stop" ? (
+        <Stop locale={locale} />
+      ) : id === "colorbynumber" ? (
+        <ColorByNumber locale={locale} math={v === "colorbynumber-math"} />
+      ) : id === "colorlines" ? (
+        <ColorLines locale={locale} />
+      ) : id === "maze" ? (
+        <Maze locale={locale} />
+      ) : id === "yutnori" ? (
+        <YutNori locale={locale} />
+      ) : id === "janggi" ? (
+        <Janggi locale={locale} />
+      ) : id === "shogi" ? (
+        <Shogi locale={locale} tsume={v === "shogi-tsume"} />
+      ) : id === "go" ? (
+        <GoGame locale={locale} />
       ) : id === "battleship" ? (
         <Battleship locale={locale} />
       ) : id === "ludo" ? (
@@ -223,8 +304,22 @@ export function GameSwitch({ id, locale, v, deck, fallback }: { id: string; loca
         <CoupleGame id={id} locale={locale} />
       ) : id === "heartstring" ? (
         <Heartstring locale={locale} />
+      ) : id === "cindercove" ? (
+        <CinderCove locale={locale} />
+      ) : id === "goosquad" ? (
+        <GooSquad locale={locale} />
+      ) : id === "kitefight" ? (
+        <KiteFight locale={locale} />
+      ) : id === "fireflychoir" ? (
+        <FireflyChoir locale={locale} />
+      ) : id === "huddleup" ? (
+        <HuddleUp locale={locale} />
+      ) : id === "threelegged" ? (
+        <ThreeLegged locale={locale} />
       ) : id === "pool" ? (
         <Pool locale={locale} />
+      ) : id === "penalty" ? (
+        <Penalty locale={locale} />
       ) : id === "seesaw" ? (
         <Seesaw locale={locale} />
       ) : id === "duet" ? (
@@ -287,6 +382,8 @@ export function GameSwitch({ id, locale, v, deck, fallback }: { id: string; loca
         <Farkle locale={locale} />
       ) : id === "okey" ? (
         <Okey locale={locale} />
+      ) : id === "okey101" ? (
+        <Okey101 locale={locale} />
       ) : id === "golf" ? (
         <Golf locale={locale} />
       ) : id === "tripeaks" ? (

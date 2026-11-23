@@ -47,7 +47,7 @@ const article: TranslatedArticle = {
             ],
             arrows: [3],
           },
-          alt: "Una scacchiera di Forza 4 vuota con un solo gettone verde in fondo alla colonna centrale e una freccia sopra quella colonna.",
+          alt: "Una scacchiera di Forza 4 vuota con un solo gettone rosso in fondo alla colonna centrale e una freccia sopra quella colonna.",
           caption: "La mossa iniziale più forte: il fondo della colonna centrale.",
         },
         {
@@ -110,9 +110,9 @@ const article: TranslatedArticle = {
               "GOGGO.G",
             ],
           },
-          alt: "Una scacchiera di Forza 4. L'arancione ha tre gettoni in fila sulla seconda riga dal basso e la quarta casella (segnata) sta sopra una casella vuota in fondo alla colonna 6. Se il verde gioca nella colonna 6, l'arancione può completare il quattro alla mossa dopo.",
+          alt: "Una scacchiera di Forza 4. Il giallo ha tre gettoni in fila sulla seconda riga dal basso e la quarta casella (segnata) sta sopra una casella vuota in fondo alla colonna 6. Se il rosso gioca nella colonna 6, il giallo può completare il quattro alla mossa dopo.",
           caption:
-            "L'arancione ha bisogno della casella segnata nella colonna 6. Se il verde lascia cadere ora un gettone nella colonna 6, l'arancione gioca sopra e vince.",
+            "Il giallo ha bisogno della casella segnata nella colonna 6. Se il rosso lascia cadere ora un gettone nella colonna 6, il giallo gioca sopra e vince.",
         },
       ],
     },
@@ -145,9 +145,9 @@ const article: TranslatedArticle = {
             arrows: [4],
             rowNumbers: true,
           },
-          alt: "Una scacchiera di Forza 4 in cui il verde ha due tris sulle righe 2 e 3, che hanno entrambi bisogno della colonna 5. Le due caselle vincenti sono una sopra l'altra e la colonna 5 è vuota.",
+          alt: "Una scacchiera di Forza 4 in cui il rosso ha due tris sulle righe 2 e 3, che hanno entrambi bisogno della colonna 5. Le due caselle vincenti sono una sopra l'altra e la colonna 5 è vuota.",
           caption:
-            "Le due caselle vincenti del verde sono una sopra l'altra nella colonna 5 (righe 2 e 3). Se l'arancione gioca lì, il verde prende la riga 2. Se gioca il verde, l'arancione deve bloccare la riga 2 e il verde vince sulla riga 3.",
+            "Le due caselle vincenti del rosso sono una sopra l'altra nella colonna 5 (righe 2 e 3). Se il giallo gioca lì, il rosso prende la riga 2. Se gioca il rosso, il giallo deve bloccare la riga 2 e il rosso vince sulla riga 3.",
         },
       ],
     },

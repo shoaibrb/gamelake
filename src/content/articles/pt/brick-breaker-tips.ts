@@ -28,7 +28,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Todo jogo de quebrar blocos deixa você guiar a bola com a raquete. No GameLake, o ponto onde a bola cai na raquete cromada decide a nova direção: o meio manda quase reto para cima, a meio caminho ela sai um pouco inclinada e bem na ponta sai com o ângulo mais fechado.",
+          text: "Todo jogo de quebrar blocos deixa você guiar a bola com a raquete. No GameLake, o ponto onde a bola cai na bandeja de madeira decide a nova direção: o meio manda quase reto para cima, a meio caminho ela sai um pouco inclinada e bem na ponta sai com o ângulo mais fechado.",
         },
         {
           type: "diagram",
@@ -164,7 +164,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Olhe também o objetivo da fase. Numa fase de \"libertar as tartarugas\" você só precisa quebrar as jaulas (2 golpes cada), e numa de \"chegar a uma pontuação\" você pode esquecer o último bloco assim que tiver os pontos.",
+          text: "Olhe também o objetivo da fase. Numa fase de \"libertar os gatinhos\" você só precisa quebrar as cestas (2 golpes cada), e numa de \"chegar a uma pontuação\" você pode esquecer o último bloco assim que tiver os pontos.",
         },
       ],
     },

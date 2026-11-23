@@ -31,3 +31,9 @@ export function takePlayLink(): PlayLink | null {
   pending = null;
   return p;
 }
+
+/** A button in the game asks for the same step a link would (the couples start card's "Partner not with you?"). */
+export function setPlayLink(p: PlayLink) {
+  read = true;
+  pending = p;
+}

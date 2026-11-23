@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { IntentLink as Link } from "@/components/IntentLink";
 import {
   couplesAlternates,
   couplesGames,
@@ -32,7 +32,7 @@ const COUPLES_GUIDES = ["36-questions-to-fall-in-love", "would-you-rather-questi
 export function couplesMetadata(locale: Locale) {
   const w = couplesWords[locale];
   const m = moodWords[locale];
-  return pageMetadata({ locale, title: w.title, description: w.description, alternates: couplesAlternates });
+  return pageMetadata({ locale, title: w.title, description: w.description, alternates: couplesAlternates, share: "couples" });
 }
 
 /** **bold** in the intro line. */

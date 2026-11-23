@@ -1,6 +1,7 @@
 import type { Locale } from "@/lib/i18n";
 import { hashSeed, mulberry32 } from "../minesweeper/engine";
 import { HIRAGANA, toHiragana } from "../shared/kana";
+import { fromJamo, keyJamo, toJamo } from "../shared/hangul";
 
 /**
  * Word Guess: find the hidden 5-letter word in 6 tries.
@@ -30,6 +31,7 @@ export const alphabet: Record<Locale, string> = {
   sv: "ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ",
   // Japanese: five hiragana (small kana count as kana of their own), typed on the gojūon pad (KanaPad)
   ja: HIRAGANA,
+  ko: "ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎㅏㅑㅓㅕㅗㅛㅜㅠㅡㅣ",
 };
 
 /** On-screen keyboard rows, laid out like each country's real keyboard. */
@@ -47,9 +49,13 @@ export const keyboards: Record<Locale, string[]> = {
   sv: ["QWERTYUIOPÅ", "ASDFGHJKLÖÄ", "ZXCVBNM"],
   // not a QWERTY layout: Japanese games draw KanaPad instead; this row only lists the kana that can be typed
   ja: [HIRAGANA],
+  ko: ["ㅂㅈㄷㄱㅅㅛㅕㅑ", "ㅁㄴㅇㄹㅎㅗㅓㅏㅣ", "ㅋㅌㅊㅍㅠㅜㅡ"],
 };
 
 export const letters = (w: string) => Array.from(w);
+
+/** A word as people read it: Korean words are kept as jamo (ㅅㅏㄱㅗㅏ) and shown joined (사과). */
+export const wordText = (w: string, locale: Locale) => (locale === "ko" ? fromJamo(w) : w);
 
 /** Bring any typed word into the game's alphabet, or null if it can't be played. */
 export function normalizeWord(w: string, locale: Locale): string | null {
@@ -65,6 +71,8 @@ export function normalizeWord(w: string, locale: Locale): string | null {
     u = w.toUpperCase();
   } else if (locale === "pl") u = w.toLocaleUpperCase("pl");
   else if (locale === "ja") u = toHiragana(w.trim());
+  // Korean plays in basic jamo: 사과 → ㅅㅏㄱㅗㅏ
+  else if (locale === "ko") u = toJamo(w.trim());
   else if (locale === "es")
     u = w
       .toUpperCase()
@@ -101,6 +109,8 @@ export function normalizeKey(ch: string, locale: Locale): string {
     u = u === "Â" ? "A" : u === "Î" ? "İ" : u === "Û" ? "U" : u;
   } else if (locale === "pl") u = ch.toLocaleUpperCase("pl");
   else if (locale === "ja") u = toHiragana(ch);
+  // Korean: a jamo, or a QWERTY letter read on the 두벌식 layout (r → ㄱ); keys that type two jamo (ㅐ = ㅏㅣ) give ""
+  else if (locale === "ko") u = /^[a-zA-Z]$/.test(ch) ? keyJamo(ch) : toJamo(ch);
   else if (locale === "de" && /[äöüÄÖÜ]/.test(ch)) u = ch.toUpperCase();
   else if (locale === "es" && /[ñÑ]/.test(ch)) u = "Ñ";
   else if (locale === "sv" && /[åäöÅÄÖ]/.test(ch)) u = ch.toUpperCase();

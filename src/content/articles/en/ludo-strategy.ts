@@ -75,9 +75,9 @@ const article: Article = {
             danger: { seat: 1, p: [3, 4, 5, 6, 7] },
             window: { c: 0, r: 0, w: 9, h: 8 },
           },
-          alt: "The top-left of the Ludo board. A lime token sits on the track; the five ordinary squares ahead of it are ringed in orange, and the sixth is a star. One pink token stands on an orange square four ahead of the lime token, another pink token is seven squares ahead.",
+          alt: "The top-left of the Ludo board. A green token sits on the track; the five ordinary squares ahead of it are ringed in orange, and the sixth is a star. One red token stands on an orange square four ahead of the green token, another red token is seven squares ahead.",
           caption:
-            "The lime token threatens the orange squares. The pink token 4 ahead is hit by any 4. The pink token 7 ahead needs a 6 and then a 1. The star in between is safe.",
+            "The green token threatens the orange squares. The red token 4 ahead is hit by any 4. The red token 7 ahead needs a 6 and then a 1. The star in between is safe.",
         },
         {
           type: "p",
@@ -85,7 +85,7 @@ const article: Article = {
         },
         {
           type: "tip",
-          text: "Rival tokens still in their pond count too. Their start square is safe for them, so the danger is the six squares **after** it: a rival who rolls a 6 comes out, rolls again, and can land right on you.",
+          text: "Rival tokens still in their yard count too. Their start square is safe for them, so the danger is the six squares **after** it: a rival who rolls a 6 comes out, rolls again, and can land right on you.",
         },
       ],
     },
@@ -109,9 +109,9 @@ const article: Article = {
             showSafe: true,
             window: { c: 0, r: 5, w: 8, h: 10 },
           },
-          alt: "The left side of the Ludo board with every safe square ringed in lime. A pink token sits on a star; lime dots lead five squares along the track to the lime start square, which is ringed.",
+          alt: "The left side of the Ludo board with every safe square ringed in lime. A red token sits on a star; lime dots lead five squares along the track to the green start square, which is ringed.",
           caption:
-            "Safe squares ringed in lime. From this star, a 5 takes the pink token straight to the next start square.",
+            "Safe squares ringed in lime. From this star, a 5 takes the red token straight to the next start square.",
         },
         {
           type: "p",
@@ -124,7 +124,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "A capture sends the token back to its pond, so its owner loses every square it travelled plus the wait for another 6. Capturing a token that has just come out costs them almost nothing. Capturing one 40 squares along costs them most of a lap. When you can choose, **hit the one that has travelled furthest**.",
+          text: "A capture sends the token back to its yard, so its owner loses every square it travelled plus the wait for another 6. Capturing a token that has just come out costs them almost nothing. Capturing one 40 squares along costs them most of a lap. When you can choose, **hit the one that has travelled furthest**.",
         },
         {
           type: "p",
@@ -174,7 +174,7 @@ const article: Article = {
             route: { seat: 0, from: 53, to: 56 },
             window: { c: 3, r: 5, w: 9, h: 10 },
           },
-          alt: "The bottom of the Ludo board. One pink token is in the pink home lane with lime dots leading to the centre, three steps away. Another pink token is out on the track.",
+          alt: "The bottom of the Ludo board. One red token is in the red home lane with lime dots leading to the centre, three steps away. Another red token is out on the track.",
           caption:
             "The lane token needs exactly 3 and is safe while it waits. The token on the track can use every other roll.",
         },
@@ -185,7 +185,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "In [GameLake's Ludo](/games/ludo/) you're pink, starting bottom left. In a two-player game your rival starts in the opposite corner, half a lap (26 squares) from your start square. With three or four players every start square has someone close behind it, so the danger rules above matter from the first roll.",
+          text: "In [GameLake's Ludo](/games/ludo/) you're red, starting bottom left. In a two-player game your rival starts in the opposite corner, half a lap (26 squares) from your start square. With three or four players every start square has someone close behind it, so the danger rules above matter from the first roll.",
         },
         {
           type: "ul",

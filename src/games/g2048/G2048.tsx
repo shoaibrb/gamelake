@@ -5,7 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, 
 import type { Locale } from "@/lib/i18n";
 import { dailyNumber, hashSeed, todayKey } from "../minesweeper/engine";
 import { GameShell, type EndCard } from "../shared/GameShell";
-import { CozyBar, CozyStart, CozyStat, cozyEnd, cz, COZY, Icon, ICONS, useBoxSize, useCozy } from "../shared/cozy/Cozy";
+import { CozyBar, CozyStart, CozyStat, cozyEnd, cz, COZY, Icon, ICONS, useBoxSize, useCozy, useMenuPeek, CozyPeek, type PeekProps } from "../shared/cozy/Cozy";
 import { peekPlayLink } from "../shared/playLink";
 import { chrome } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
@@ -22,7 +22,7 @@ import { addFontCss } from "../shared/fontLink";
 const FONTS = "/fonts/terrazzo.css";
 import { takeDailyLink } from "../shared/dailies";
 import { useEmbed } from "../shared/EmbedContext";
-import { EmoteBubble, OnlineBar, OnlineOverlay, RaceCountdown, RaceStrip, useRaceClock } from "../shared/Online";
+import { EmoteBubble, OnlineBar, OnlineOverlay, RaceCountdown, RaceStrip, useRaceClock, useOnlineClose } from "../shared/Online";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
@@ -157,6 +157,9 @@ export function G2048({ locale }: { locale: Locale }) {
     setLesson(null);
     setPhase("menu");
   };
+  // the online card's × goes back to this game's own start card
+  useOnlineClose(toMenu);
+
 
   // ---- race: same seed for both, the table replays every swipe and keeps the score -------------
   const table = useTable({
@@ -439,7 +442,10 @@ export function G2048({ locale }: { locale: Locale }) {
     if (peekPlayLink()) play("race");
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [table.available]);
-  if (!state) return <div style={{ minHeight: 520 }} />;
+  // Menu lays the start card over the game; ✕ / Escape go back to it (Shoaib, 22 Nov 2026)
+  const peek = useMenuPeek(phase === "play", toMenu);
+
+  if (!state) return <div data-gl-wait="" style={{ minHeight: 520 }} />;
 
   const boardPx = Math.floor(Math.max(200, Math.min(size.w, size.h, 560)));
   const gap = Math.round(boardPx * (state.n === 5 ? 0.022 : 0.028));
@@ -454,6 +460,50 @@ export function G2048({ locale }: { locale: Locale }) {
     store(PICK, m);
     sfx.tap();
   };
+
+  const startCard = (pk: PeekProps = {}) => (
+    <CozyStart
+      {...pk}
+      locale={locale}
+      kicker={`${t.best} ${Math.max(best, 0).toLocaleString(locale)}`}
+      title="2048"
+      blurb={t.help}
+      hero={
+        <div className={s.hero} aria-hidden="true">
+          <span className={s.tile} data-v="2048">
+            <b>2048</b>
+          </span>
+          <span className={s.tile} data-v="1024">
+            <b>1024</b>
+          </span>
+          <span className={s.tile} data-v="1024">
+            <b>1024</b>
+          </span>
+        </div>
+      }
+      diffs={[
+        { id: "easy", label: c.easy, sub: "5×5" },
+        { id: "medium", label: c.medium, sub: "4×4" },
+        { id: "hard", label: c.hard, sub: "4×4" },
+      ]}
+      diff={pick}
+      onDiff={(id) => choose(id as "easy" | "medium" | "hard")}
+      cards={[
+        {
+          id: "daily",
+          icon: <Icon d={ICONS.cal} />,
+          title: z.daily,
+          sub: z.dailySub,
+          badge: dailyDone ? z.dailyDone : `#${dailyNumber()}`,
+          onClick: () => play("daily"),
+        },
+        ...(raceOk
+          ? [{ id: "race", icon: <Icon d={ICONS.users} />, title: z.challenge, sub: z.challengeSub, badge: z.online, onClick: () => play("race") }]
+          : []),
+      ]}
+      onPlay={() => play(pick)}
+    />
+  );
 
   return (
     <GameShell
@@ -480,7 +530,7 @@ export function G2048({ locale }: { locale: Locale }) {
       overlay={
         phase === "play" && race && !raceEnd ? (
           table.phase !== "live" ? (
-            <OnlineOverlay table={table} locale={locale} game="2048" />
+            <OnlineOverlay table={table} locale={locale} game="2048" look={cz.online} />
           ) : (
             <RaceCountdown table={table} locale={locale} game="2048" />
           )
@@ -494,7 +544,7 @@ export function G2048({ locale }: { locale: Locale }) {
           locale={locale}
           title="2048"
           mode={phase === "play" ? modeLabel : undefined}
-          onMenu={phase === "play" ? toMenu : undefined}
+          onMenu={phase === "play" ? peek.open : undefined}
           ctl={ctl}
           stats={
             phase === "play" ? (
@@ -506,48 +556,10 @@ export function G2048({ locale }: { locale: Locale }) {
             ) : undefined
           }
         />
+        {peek.on && <CozyPeek>{startCard(peek.props)}</CozyPeek>}
         {phase === "menu" ? (
           <div className={cz.body}>
-            <CozyStart
-              locale={locale}
-              kicker={`${t.best} ${Math.max(best, 0).toLocaleString(locale)}`}
-              title="2048"
-              blurb={t.help}
-              hero={
-                <div className={s.hero} aria-hidden="true">
-                  <span className={s.tile} data-v="2048">
-                    <b>2048</b>
-                  </span>
-                  <span className={s.tile} data-v="1024">
-                    <b>1024</b>
-                  </span>
-                  <span className={s.tile} data-v="1024">
-                    <b>1024</b>
-                  </span>
-                </div>
-              }
-              diffs={[
-                { id: "easy", label: c.easy, sub: "5×5" },
-                { id: "medium", label: c.medium, sub: "4×4" },
-                { id: "hard", label: c.hard, sub: "4×4" },
-              ]}
-              diff={pick}
-              onDiff={(id) => choose(id as "easy" | "medium" | "hard")}
-              cards={[
-                {
-                  id: "daily",
-                  icon: <Icon d={ICONS.cal} />,
-                  title: z.daily,
-                  sub: z.dailySub,
-                  badge: dailyDone ? z.dailyDone : `#${dailyNumber()}`,
-                  onClick: () => play("daily"),
-                },
-                ...(raceOk
-                  ? [{ id: "race", icon: <Icon d={ICONS.users} />, title: z.challenge, sub: z.challengeSub, badge: z.online, onClick: () => play("race") }]
-                  : []),
-              ]}
-              onPlay={() => play(pick)}
-            />
+            {startCard()}
           </div>
         ) : (
           <>

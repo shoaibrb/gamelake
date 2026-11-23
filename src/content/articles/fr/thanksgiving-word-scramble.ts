@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "letters", theme: "Thanksgiving", tiles: "RTOOPIN", slots: "PO_____" },
+          diagram: { kind: "letters", look: "fridge", theme: "Thanksgiving", tiles: "RTOOPIN", slots: "PO_____" },
           alt: "Les lettres mélangées R T O O P I N sur des tuiles crème et, dessous, la ligne de réponse commencée : P O vide vide vide vide vide.",
           caption: "À mi-chemin : une fois les premières lettres en place, le reste du mot est bien plus facile à voir.",
         },

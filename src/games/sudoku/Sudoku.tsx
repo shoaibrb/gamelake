@@ -1,16 +1,9 @@
 "use client";
 
-import { useAudioSync } from "../shared/useAudioSync";
+import { gameName } from "@/lib/gameNames";
 
-import { ModeSeg } from "../shared/ModeSeg";
-import { HopHide, HopShow, useHopFold } from "../shared/HopFold";
-import { useFullFit } from "../shared/useFullFit";
-import { SceneBackdrop } from "../shared/SceneBackdrop";
-import { TeachButton } from "../shared/TeachButton";
-import { EmbedEndBrand } from "../shared/GameShell";
-import { EndReportLink } from "../shared/ReportLink";
-import { SponsorEndBrand } from "../shared/SponsorMark";
-import { PeekBar, SeeBoardButton, useEndPeek } from "../shared/EndPeek";
+import { ClockIcon, GameShell, Stat } from "../shared/GameShell";
+import { addFontCss } from "../shared/fontLink";
 import {
   useCallback,
   useEffect,
@@ -20,31 +13,17 @@ import {
   type CSSProperties,
   type KeyboardEvent,
 } from "react";
-import { CoachHelp } from "@/games/shared/Coach";
 import type { Locale } from "@/lib/i18n";
-import { Mascot, type Mood } from "../shared/Mascot";
+import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import {
-  levelFromXp,
   loadProfile,
-  nextHatGoal,
   noteTeach,
   recordGame,
-  saveProfile,
   type Hat,
   type Profile,
 } from "../shared/profile";
-import {
-  haptic,
-  isMuted,
-  isMusicOn,
-  releaseMusic,
-  requestMusic,
-  setMuted,
-  setMusic,
-  sfx,
-  unlock,
-} from "../shared/sfx";
+import { haptic, sfx, unlock } from "../shared/sfx";
 import { dailyNumber } from "../minesweeper/engine";
 import ms from "../minesweeper/minesweeper.module.css";
 import {
@@ -71,7 +50,6 @@ import { EmoteBubble, OnlineBar, OnlineOverlay, RaceCountdown, RaceStrip, useRac
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
-import { HopsBubble } from "../shared/HopsBubble";
 
 type Mode = Difficulty | "daily" | "race";
 /** The race puzzle as the table sends it: the givens only, never the solution. */
@@ -174,15 +152,9 @@ export function Sudoku({ locale }: { locale: Locale }) {
   const [profile, setProfile] = useState<Profile | null>(null);
   const [endInfo, setEndInfo] = useState<EndInfo | null>(null);
   const [showEnd, setShowEnd] = useState(false);
-  const [peekWin, setPeekWin] = useEndPeek(showEnd);
   const [newBest, setNewBest] = useState(false);
   const [shake, setShake] = useState(false);
-  const [muted, setMutedState] = useState(false);
-  const [music, setMusicState] = useState(false);
-  useAudioSync(setMutedState, setMusicState);
   const [dailyDone, setDailyDone] = useState(false);
-  const [copied, setCopied] = useState(false);
-  const [phone, setPhone] = useState(false);
 
   const particles = useRef<ParticlesHandle>(null);
   const stage = useRef<HTMLDivElement>(null);
@@ -194,7 +166,6 @@ export function Sudoku({ locale }: { locale: Locale }) {
   const moodTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const day = useRef<string | null>(null);
   const [raceEnd, setRaceEnd] = useState<EndCard | null>(null);
-  const [peekRace, setPeekRace] = useEndPeek(raceEnd);
   const [emote, setEmote] = useState<{ text: string; mine: boolean; key: number } | null>(null);
   const emoteTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const raceRound = useRef(0);
@@ -373,16 +344,11 @@ export function Sudoku({ locale }: { locale: Locale }) {
   };
 
   useEffect(() => {
-    setMutedState(isMuted());
-    setMusicState(isMusicOn());
     const p = loadProfile();
     setProfile(p);
     setDailyDone(isDailyDone(p, "sudoku"));
-    requestMusic();
-    const mq = window.matchMedia("(max-width: 640px)");
-    setPhone(mq.matches);
-    const onMq = () => setPhone(mq.matches);
-    mq.addEventListener("change", onMq);
+    // your numbers are written in Caveat, like blue ink in the margin
+    addFontCss("/fonts/velvet.css");
     const sv = readSave();
     const deep = takeDailyLink();
     const code = new URLSearchParams(window.location.search).get("table");
@@ -402,10 +368,6 @@ export function Sudoku({ locale }: { locale: Locale }) {
       scoreRef.current = sv.score;
       setStatus("playing");
     } else begin(deep ? "daily" : "easy");
-    return () => {
-      mq.removeEventListener("change", onMq);
-      releaseMusic();
-    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -760,35 +722,6 @@ export function Sudoku({ locale }: { locale: Locale }) {
     cells.current[next]?.focus();
   };
 
-  const share = async () => {
-    if (!profile) return;
-    const text = t.shareText(
-      dailyNumber(),
-      t[diff],
-      fmtTime(elapsed),
-      score,
-      mistakes,
-      profile.dailyStreak,
-    );
-    try {
-      if (navigator.share) await navigator.share({ text });
-      else {
-        await navigator.clipboard.writeText(text);
-        setCopied(true);
-        setTimeout(() => setCopied(false), 1600);
-      }
-    } catch {
-      /* cancelled */
-    }
-  };
-
-  const chooseHat = (h: Hat) => {
-    if (!profile) return;
-    const p = { ...profile, hat: h };
-    saveProfile(p);
-    setProfile(p);
-  };
-
   /* ---------- derived ---------- */
 
   const remaining = useMemo(() => {
@@ -803,600 +736,331 @@ export function Sudoku({ locale }: { locale: Locale }) {
     status === "loading"
       ? 0
       : Math.round(((filled - givens) / Math.max(1, 81 - givens)) * 100);
-  const lvl = levelFromXp(profile?.xp ?? 0);
-  const hat = profile?.hat ?? "none";
-  const goal = profile ? nextHatGoal(profile, locale) : null;
   const ended = status === "won" || status === "lost";
   const hideGrid = race && (counting || table.phase !== "live");
   const modeList: Mode[] = ["easy", "medium", "hard", "daily", ...onlineMode(table, embedded, "race", o.race).map((x) => x.id as Mode)];
-
-  // full screen: shrink the whole game to fit when it is a little taller than the screen
-  const fullFitRef = useRef<HTMLDivElement>(null);
-  useFullFit(fullFitRef);
-  const [hopOff, toggleHop] = useHopFold();
-
-  // sound and music: under the game, and in full screen on wider screens in the top row
-  const audio = (
-    <>
-      <button
-        type="button"
-        className={ms.icon}
-        aria-pressed={!muted}
-        aria-label={t.sound}
-        onClick={() => {
-          setMuted(!muted);
-          setMutedState(!muted);
-        }}
-      >
-        {muted ? (
-          <svg
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M4 9 H8 L13 5 V19 L8 15 H4 Z M17 9 L22 14 M22 9 L17 14" />
-          </svg>
-        ) : (
-          <svg
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M4 9 H8 L13 5 V19 L8 15 H4 Z M17 9 C18.5 10.5 18.5 13.5 17 15 M19.5 6.5 C22.5 9.5 22.5 14.5 19.5 17.5" />
-          </svg>
-        )}
-      </button>
-      <button
-        type="button"
-        className={ms.icon}
-        aria-pressed={music}
-        aria-label={t.music}
-        onClick={() => {
-          setMusic(!music);
-          setMusicState(!music);
-        }}
-      >
-        <svg
-          width="20"
-          height="20"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M9 18 V6 L20 4 V16" />
-          <circle cx="6.5" cy="18" r="2.5" />
-          <circle cx="17.5" cy="16" r="2.5" />
-          {!music && <path d="M3 3 L21 21" />}
-        </svg>
-      </button>
-    </>
-  );
+  const won = status === "won";
+  // the end card: GameShell draws it in the room's own look (XP, rewards, share and sponsor come from the shell)
+  const end: EndCard | null = race
+    ? raceEnd
+    : showEnd && endInfo
+      ? {
+          result: won ? "won" : "lost",
+          title: won ? t.won : t.lost,
+          body: won ? undefined : t.lostBody,
+          stars: won ? endInfo.stars : undefined,
+          cells: [
+            { label: t.score, value: score.toLocaleString() },
+            { label: t.time, value: fmtTime(elapsed) },
+            { label: t.mistakes, value: `${mistakes}/${MAX_MISTAKES}` },
+          ],
+          xp: endInfo.xp,
+          hats: endInfo.hats,
+          leveled: endInfo.leveled,
+          newBest,
+          share: mode === "daily" && won && profile ? t.shareText(dailyNumber(), t[diff], fmtTime(elapsed), score, mistakes, profile.dailyStreak) : undefined,
+          primary: {
+            label: mode === "daily" && won ? t.next : t.playAgain,
+            onClick: () => begin(mode === "daily" && won ? "medium" : mode),
+          },
+        }
+      : null;
+  const pageTitle = mode === "daily" ? t.dailyTitle(dailyNumber()) : mode === "race" ? o.race : t[mode];
 
   return (
-    <div ref={fullFitRef} data-gl-fit data-gl-frame className={`${ms.root} ${s.root}`} data-hop-off={hopOff || undefined}>
-      {/* ---- Top: mode + stats ---- */}
-      <div className={ms.top}>
-        <ModeSeg
-          label={t.difficulty}
-          mode={mode}
-          modes={modeList.map((m) => ({
-            id: m,
-            label: m === "daily" ? t.daily : m === "race" ? o.race : t[m as "easy"],
-            daily: m === "daily",
-            done: m === "daily" && dailyDone,
-          }))}
-          onMode={(m) => {
-            if (race && m !== "race") table.leave();
-            if (m === "race") table.setProblem(null);
-            begin(m as Mode);
-          }}
-        />
-        <div className={ms.stats}>
-          <HopShow locale={locale} onClick={toggleHop} />
-          {!race && <span className={`${ms.stat} ${s.lives}`} title={t.mistakes}>
-            <span className="sr-only">{t.mistakes}: </span>
-            {Array.from({ length: MAX_MISTAKES }, (_, k) => (
-              <Heart key={k} lost={k < mistakes} />
-            ))}
-          </span>}
-          <span className={ms.stat} title={t.time}>
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.4"
-              strokeLinecap="round"
-              aria-hidden="true"
-            >
-              <circle cx="12" cy="13" r="8" />
-              <path d="M12 9 V13 L15 15 M9 2 H15" />
-            </svg>
-            <span className="sr-only">{t.time}: </span>
-            <b>{fmtTime(elapsed)}</b>
-          </span>
-          {!race && <span
-            className={`${ms.stat} ${ms.scoreStat} ${combo > 1 ? ms.comboHot : ""}`}
-            title={t.score}
-          >
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="currentColor"
-              aria-hidden="true"
-            >
-              <path d="M12 2 l2.9 6.3 6.9 .7 -5.2 4.6 1.5 6.8 -6.1 -3.5 -6.1 3.5 1.5 -6.8 -5.2 -4.6 6.9 -.7 z" />
-            </svg>
-            <span className="sr-only">{t.score}: </span>
-            <b>{score.toLocaleString()}</b>
-            {combo > 1 && <em className={ms.comboTag}>×{combo}</em>}
-          </span>}
-        </div>
-        {/* full screen: PlayerFrame puts the exit button here, at the end of the top row */}
-        <div data-bar-audio>{audio}</div>
-        <span data-player-tools />
-      </div>
-
-      {/* ---- Hops ---- */}
-      <div className={`${ms.hopRow} ${s.hop}`} data-hop-row>
-        <Mascot mood={mood} size={phone ? 34 : 42} hat={hat} />
-        <HopsBubble text={quip} more={t.moreBtn} />
-        <div className={ms.playerStrip}>
-          {!race && <TeachButton label={t.teachBtn} teach={{ onClick: useTeach, disabled: status !== "playing" }} />}
-          <span className={ms.levelPill}>
-            {t.level} <b>{lvl.level}</b>
-          </span>
-          <span className={ms.xpBar} aria-hidden="true">
-            <span
-              style={{ width: `${Math.round((lvl.into / lvl.need) * 100)}%` }}
-            />
-          </span>
-          {profile && profile.streak > 1 && (
-            <span className={ms.streakPill} title={t.streak}>
-              🔥 {profile.streak}
-            </span>
+    <GameShell
+      locale={locale}
+      room={{ id: "sudoku", title: gameName("sudoku", locale), board: true }}
+      scene="sudoku"
+      modes={modeList.map((m) => ({
+        id: m,
+        label: m === "daily" ? t.daily : m === "race" ? o.race : t[m as "easy"],
+        daily: m === "daily",
+        done: m === "daily" && dailyDone,
+      }))}
+      mode={mode}
+      onMode={(m) => {
+        if (race && m !== "race") table.leave();
+        if (m === "race") table.setProblem(null);
+        begin(m as Mode);
+      }}
+      stats={
+        <>
+          {!race && (
+            <Stat label={t.mistakes} hot={mistakes > 0}>
+              <span className={s.lives}>
+                {Array.from({ length: MAX_MISTAKES }, (_, k) => (
+                  <Heart key={k} lost={k < mistakes} />
+                ))}
+              </span>
+            </Stat>
           )}
-          <HopHide locale={locale} onClick={toggleHop} />
-        </div>
-      </div>
-
-      {/* ---- The lake ---- */}
-      <div
-        ref={stage}
-        className={`${ms.stage} ${s.stage} ${shake ? ms.shake : ""}`}
-      >
-        <div className={ms.water} aria-hidden="true">
-          <SceneBackdrop scene="sudoku" />
-        </div>
-        <div className={ms.progress} aria-hidden="true">
-          <span style={{ width: `${progress}%` }} />
-        </div>
-        <div
-          className={`${s.board} ${status === "loading" ? s.loading : ""}`}
-          style={hideGrid ? { filter: "blur(10px)" } : undefined}
-          aria-hidden={hideGrid || undefined}
-          role="grid"
-          aria-label="Sudoku"
-          aria-rowcount={9}
-          aria-colcount={9}
-          onKeyDown={onKey}
-        >
-          {Array.from({ length: 9 }, (_, b) => (
-            <div
-              key={b}
-              className={s.island}
-              role="presentation"
-              style={{ "--b": b } as CSSProperties}
-            >
+          <Stat label={t.time}>
+            <ClockIcon />
+            <b>{fmtTime(elapsed)}</b>
+          </Stat>
+          {!race && (
+            <Stat label={t.score} hot={combo > 1}>
+              <span aria-hidden="true">★</span>
+              <b>{score.toLocaleString()}</b>
+              {combo > 1 && <em className={ms.comboTag}>×{combo}</em>}
+            </Stat>
+          )}
+        </>
+      }
+      mood={mood}
+      quip={quip}
+      profile={profile}
+      onProfile={setProfile}
+      stageRef={stage}
+      shake={shake}
+      progress={progress}
+      end={end}
+      help={race ? t.race.help : mode === "daily" && dailyDone && status !== "playing" ? t.dailyDone : t.help}
+      lesson={race ? null : (lesson?.text ?? null)}
+      teach={race ? null : { onClick: useTeach, disabled: status !== "playing" }}
+      overlay={
+        race && !raceEnd ? (
+          table.phase !== "live" ? (
+            <OnlineOverlay table={table} locale={locale} game="sudoku" />
+          ) : (
+            <RaceCountdown table={table} locale={locale} game="sudoku" />
+          )
+        ) : undefined
+      }
+      below={
+        race ? (
+          <>
+            <RaceStrip table={table} locale={locale} />
+            <OnlineBar table={table} locale={locale} showTurn={false} />
+          </>
+        ) : undefined
+      }
+    >
+      {/* "The Puzzle Book": a spread on wide frames (keys left, grid right), one page on phones */}
+      <div className={s.book}>
+        <div className={s.pages}>
+          <div className={`${s.page} ${s.left}`}>
+            <div className={s.head}>
+              <span className={s.kicker}>{gameName("sudoku", locale)}</span>
+              <h2 className={s.title}>{pageTitle}</h2>
+            </div>
+            <div className={s.pad} role="group" aria-label={t.numberPad}>
               {Array.from({ length: 9 }, (_, k) => {
-                const i =
-                  (Math.floor(b / 3) * 3 + Math.floor(k / 3)) * 9 +
-                  (b % 3) * 3 +
-                  (k % 3);
-                const v = grid[i];
-                const given = !!puzzle[i];
-                // during a lesson, the lesson's own highlights replace the peer tint
-                const peer =
-                  !lesson &&
-                  i !== sel &&
-                  (rowOf(i) === rowOf(sel) ||
-                    colOf(i) === colOf(sel) ||
-                    boxOf(i) === boxOf(sel));
-                const same = !!selDigit && v === selDigit && i !== sel;
-                const state =
-                  wrong === i
-                    ? "wrong"
-                    : i === sel
-                      ? "sel"
-                      : same
-                        ? "same"
-                        : peer
-                          ? "peer"
-                          : undefined;
+                const d = k + 1;
+                const left = remaining[d];
                 return (
                   <button
-                    key={i}
-                    ref={(el) => {
-                      cells.current[i] = el;
-                    }}
+                    key={d}
                     type="button"
-                    role="gridcell"
-                    tabIndex={i === sel ? 0 : -1}
-                    aria-selected={i === sel}
-                    aria-label={t.cell(
-                      rowOf(i) + 1,
-                      colOf(i) + 1,
-                      v ? String(v) : t.empty,
-                    )}
-                    className={`${s.cell} ${given ? s.given : v ? s.mine : ""} ${flash.has(i) ? s.flash : ""} ${placed === i ? s.placed : ""} ${lessonCls(i)}`}
-                    data-state={state}
-                    style={
-                      flash.has(i)
-                        ? ({
-                            "--fd": `${(rowOf(i) + colOf(i)) * 22}ms`,
-                          } as CSSProperties)
-                        : undefined
-                    }
-                    onPointerDown={() => {
-                      unlock();
-                      setSel(i);
-                      if (!ended) sfx.tap();
-                    }}
-                    onClick={() => setSel(i)}
+                    className={`${s.key} ${notesMode ? s.keyNotes : ""} ${selDigit === d ? s.keyHot : ""}`}
+                    disabled={left <= 0 || ended || status === "loading" || (race && !raceLive)}
+                    aria-label={t.remaining(d, left)}
+                    onClick={() => place(sel, d)}
                   >
-                    {v ? (
-                      <span className={s.digit} key={`${i}-${v}`}>
-                        {v}
-                      </span>
-                    ) : ghost(i) ? (
-                      <span className={s.ghost} aria-hidden="true">
-                        {ghost(i)}
-                      </span>
-                    ) : notes[i] ? (
-                      <span className={s.notes} aria-hidden="true">
-                        {Array.from({ length: 9 }, (_, d) => (
-                          <span
-                            key={d}
-                            className={
-                              selDigit === d + 1 ? s.noteHot : undefined
-                            }
-                          >
-                            {notes[i] & (1 << d) ? d + 1 : ""}
-                          </span>
-                        ))}
-                      </span>
-                    ) : null}
-                    {wrong === i && <span className={s.wrongMark}>✕</span>}
+                    <b>{d}</b>
+                    <small>{left > 0 ? left : "✓"}</small>
                   </button>
                 );
               })}
             </div>
-          ))}
-        </div>
-        {status === "loading" && (
-          <div className={s.spinner} aria-hidden="true" />
-        )}
-        <Particles ref={particles} />
-        <div className={ms.popups} aria-hidden="true">
-          {popups.map((p) => (
-            <span
-              key={p.id}
-              className={`${ms.popup} ${p.big ? ms.popupBig : ""}`}
-              style={{ left: p.x, top: p.y }}
-            >
-              {p.text}
-            </span>
-          ))}
-        </div>
-
-        {race &&
-          !raceEnd &&
-          (table.phase !== "live" ? (
-            <OnlineOverlay table={table} locale={locale} game="sudoku" />
-          ) : (
-            <RaceCountdown table={table} locale={locale} game="sudoku" />
-          ))}
-        {race && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
-        {race && raceEnd && profile && peekRace && (
-          <PeekBar floating locale={locale} onBack={() => setPeekRace(false)} primary={raceEnd.primary} />
-        )}
-        {race && raceEnd && profile && !peekRace && (
-          <div className={`${ms.end} ${ms.endSheet}`} role="dialog" aria-label={raceEnd.title}>
-            <div className={`${ms.card} ${ms.endCard}`} data-result={raceEnd.result === "won" ? "won" : "lost"}>
-              <Mascot
-                mood={raceEnd.result === "won" ? "win" : raceEnd.result === "lost" ? "lost" : "think"}
-                size={40}
-                hat={hat}
-              />
-              <h2 className={ms.endTitle}>{raceEnd.title}</h2>
-              {raceEnd.body && <p className={ms.endBody}>{raceEnd.body}</p>}
-              <div className={ms.endGrid}>
-                {raceEnd.cells.map((c) => (
-                  <span key={c.label}>
-                    <small>{c.label}</small>
-                    <b>{c.value}</b>
-                  </span>
-                ))}
-              </div>
-              <div className={ms.badges}>
-                <span className={ms.xpBadge}>{t.xpGained(raceEnd.xp)}</span>
-                {raceEnd.leveled && <span className={ms.hotBadge}>{t.levelUp(lvl.level)}</span>}
-                {raceEnd.hats.length > 0 && <span className={ms.hatBadge}>{t.newHat}</span>}
-              </div>
-              <div className={ms.endActions}>
-                {raceEnd.secondary && (
-                  <button type="button" className={ms.ghost} onClick={raceEnd.secondary.onClick}>
-                    {raceEnd.secondary.label}
-                  </button>
-                )}
-                <button type="button" className={ms.play} onClick={raceEnd.primary.onClick} autoFocus>
-                  {raceEnd.primary.label}
-                </button>
-              </div>
-              <SeeBoardButton locale={locale} onClick={() => setPeekRace(true)} />
-              <SponsorEndBrand locale={locale} />
+            <div className={s.tools}>
+              <button
+                type="button"
+                className={s.tool}
+                onClick={undo}
+                disabled={!history.length || ended}
+              >
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M9 14 L4 9 L9 4 M4 9 H14 a6 6 0 0 1 0 12 H10" />
+                </svg>
+                <span>{t.undo}</span>
+              </button>
+              <button
+                type="button"
+                className={s.tool}
+                onClick={erase}
+                disabled={ended}
+              >
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M20 20 H8 L3.5 15.5 a2 2 0 0 1 0 -2.8 L12.7 3.5 a2 2 0 0 1 2.8 0 L20.5 8.5 a2 2 0 0 1 0 2.8 L12 20 M8 10 L15 17" />
+                </svg>
+                <span>{t.erase}</span>
+              </button>
+              <button
+                type="button"
+                className={`${s.tool} ${notesMode ? s.toolOn : ""}`}
+                aria-pressed={notesMode}
+                onClick={() => setNotesMode((v) => !v)}
+                disabled={ended}
+              >
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 20 L8 19 L19 8 a2.1 2.1 0 0 0 -3 -3 L5 16 Z M14 7 L17 10" />
+                </svg>
+                <span>{t.notes}</span>
+                <i className={s.toggle} aria-hidden="true">
+                  {notesMode ? "ON" : "OFF"}
+                </i>
+              </button>
+              {!race && <button data-newgame
+                type="button"
+                className={`${s.tool} ${s.newBtn}`}
+                onClick={() => begin(mode)}
+              >
+                {t.newGame}
+              </button>}
             </div>
           </div>
-        )}
-        {!race && showEnd && profile && endInfo && peekWin && (
-          <PeekBar floating locale={locale} onBack={() => setPeekWin(false)} primary={{ label: mode === "daily" && status === "won" ? t.next : t.playAgain, onClick: () => begin(mode === "daily" && status === "won" ? "medium" : mode) }} />
-        )}
-        {!race && showEnd && profile && endInfo && !peekWin && (
+          <div className={`${s.page} ${s.right}`}>
+            <span className={s.ribbon} aria-hidden="true" />
+            <div className={s.frame}>
           <div
-            className={`${ms.end} ${ms.endSheet}`}
-            role="dialog"
-            aria-label={status === "won" ? t.won : t.lost}
+            className={`${s.board} ${status === "loading" ? s.loading : ""}`}
+            style={hideGrid ? { filter: "blur(10px)" } : undefined}
+            aria-hidden={hideGrid || undefined}
+            role="grid"
+            aria-label={gameName("sudoku", locale)}
+            aria-rowcount={9}
+            aria-colcount={9}
+            onKeyDown={onKey}
           >
-            <div className={`${ms.card} ${ms.endCard}`} data-result={status}>
-              <Mascot
-                mood={status === "won" ? "win" : "lost"}
-                size={40}
-                hat={hat}
-              />
-              <h2 className={ms.endTitle}>
-                {status === "won" ? t.won : t.lost}
-              </h2>
-              {status === "won" ? (
-                <div
-                  className={ms.starsRow}
-                  aria-label={`${t.stars}: ${endInfo.stars}`}
-                >
-                  {[1, 2, 3].map((k) => (
-                    <svg
-                      key={k}
-                      width="34"
-                      height="34"
-                      viewBox="0 0 24 24"
-                      className={k <= endInfo.stars ? ms.starOn : ms.starOff}
-                      style={{ animationDelay: `${k * 160}ms` }}
-                      aria-hidden="true"
-                    >
-                      <path
-                        d="M12 2 l2.9 6.3 6.9 .7 -5.2 4.6 1.5 6.8 -6.1 -3.5 -6.1 3.5 1.5 -6.8 -5.2 -4.6 6.9 -.7 z"
-                        fill="currentColor"
-                      />
-                    </svg>
-                  ))}
-                </div>
-              ) : (
-                <p className={ms.endBody}>{t.lostBody}</p>
-              )}
-              <div className={ms.endGrid}>
-                <span>
-                  <small>{t.score}</small>
-                  <b>{score.toLocaleString()}</b>
-                </span>
-                <span>
-                  <small>{t.time}</small>
-                  <b>{fmtTime(elapsed)}</b>
-                </span>
-                <span>
-                  <small>{t.mistakes}</small>
-                  <b>
-                    {mistakes}/{MAX_MISTAKES}
-                  </b>
-                </span>
-              </div>
-              <div className={ms.badges}>
-                <span className={ms.xpBadge}>{t.xpGained(endInfo.xp)}</span>
-                {endInfo.leveled && (
-                  <span className={ms.hotBadge}>{t.levelUp(lvl.level)}</span>
-                )}
-                {newBest && <span className={ms.hotBadge}>{t.newBest}</span>}
-                {endInfo.hats.length > 0 && (
-                  <span className={ms.hatBadge}>{t.newHat}</span>
-                )}
-              </div>
-              {profile.hats.length > 1 && (
-                <div
-                  className={ms.hatPicker}
-                  role="group"
-                  aria-label={t.newHat}
-                >
-                  {profile.hats.map((h) => (
+            {Array.from({ length: 9 }, (_, b) => (
+              <div
+                key={b}
+                className={s.island}
+                role="presentation"
+                style={{ "--b": b } as CSSProperties}
+              >
+                {Array.from({ length: 9 }, (_, k) => {
+                  const i =
+                    (Math.floor(b / 3) * 3 + Math.floor(k / 3)) * 9 +
+                    (b % 3) * 3 +
+                    (k % 3);
+                  const v = grid[i];
+                  const given = !!puzzle[i];
+                  // during a lesson, the lesson's own highlights replace the peer tint
+                  const peer =
+                    !lesson &&
+                    i !== sel &&
+                    (rowOf(i) === rowOf(sel) ||
+                      colOf(i) === colOf(sel) ||
+                      boxOf(i) === boxOf(sel));
+                  const same = !!selDigit && v === selDigit && i !== sel;
+                  const state =
+                    wrong === i
+                      ? "wrong"
+                      : i === sel
+                        ? "sel"
+                        : same
+                          ? "same"
+                          : peer
+                            ? "peer"
+                            : undefined;
+                  return (
                     <button
-                      key={h}
+                      key={i}
+                      ref={(el) => {
+                        cells.current[i] = el;
+                      }}
                       type="button"
-                      aria-pressed={hat === h}
-                      className={ms.hatBtn}
-                      onClick={() => chooseHat(h)}
-                      title={t.hats[h]}
-                      aria-label={t.hats[h]}
+                      role="gridcell"
+                      tabIndex={i === sel ? 0 : -1}
+                      aria-selected={i === sel}
+                      aria-label={t.cell(
+                        rowOf(i) + 1,
+                        colOf(i) + 1,
+                        v ? String(v) : t.empty,
+                      )}
+                      className={`${s.cell} ${given ? s.given : v ? s.mine : ""} ${flash.has(i) ? s.flash : ""} ${placed === i ? s.placed : ""} ${lessonCls(i)}`}
+                      data-state={state}
+                      style={
+                        flash.has(i)
+                          ? ({
+                              "--fd": `${(rowOf(i) + colOf(i)) * 22}ms`,
+                            } as CSSProperties)
+                          : undefined
+                      }
+                      onPointerDown={() => {
+                        unlock();
+                        setSel(i);
+                        if (!ended) sfx.tap();
+                      }}
+                      onClick={() => setSel(i)}
                     >
-                      <Mascot mood="idle" size={40} hat={h} />
+                      {v ? (
+                        <span className={s.digit} key={`${i}-${v}`}>
+                          {v}
+                        </span>
+                      ) : ghost(i) ? (
+                        <span className={s.ghost} aria-hidden="true">
+                          {ghost(i)}
+                        </span>
+                      ) : notes[i] ? (
+                        <span className={s.notes} aria-hidden="true">
+                          {Array.from({ length: 9 }, (_, d) => (
+                            <span
+                              key={d}
+                              className={
+                                selDigit === d + 1 ? s.noteHot : undefined
+                              }
+                            >
+                              {notes[i] & (1 << d) ? d + 1 : ""}
+                            </span>
+                          ))}
+                        </span>
+                      ) : null}
+                      {wrong === i && <span className={s.wrongMark}>✕</span>}
                     </button>
-                  ))}
-                </div>
-              )}
-              {goal && <p className={ms.nextHat}>{t.nextHat(goal)}</p>}
-              <div className={ms.endActions}>
-                {mode === "daily" && status === "won" && (
-                  <button type="button" className={ms.ghost} onClick={share}>
-                    {copied ? t.copied : t.share}
-                  </button>
-                )}
-                <button
-                  type="button"
-                  className={ms.play}
-                  onClick={() =>
-                    begin(
-                      mode === "daily" && status === "won" ? "medium" : mode,
-                    )
-                  }
-                  autoFocus
-                >
-                  {mode === "daily" && status === "won" ? t.next : t.playAgain}
-                </button>
+                  );
+                })}
               </div>
-              <SeeBoardButton locale={locale} onClick={() => setPeekWin(true)} />
-              <SponsorEndBrand locale={locale} />
-              <EndReportLink locale={locale} />
-              <EmbedEndBrand locale={locale} />
+            ))}
+          </div>
+              {status === "loading" && <div className={s.spinner} aria-hidden="true" />}
             </div>
           </div>
-        )}
-      </div>
-
-      {race && (
-        <div className={s.raceBox}>
-          <RaceStrip table={table} locale={locale} />
         </div>
-      )}
-
-      {/* ---- Number pad ---- */}
-      <div className={s.pad} role="group" aria-label={t.numberPad}>
-        {Array.from({ length: 9 }, (_, k) => {
-          const d = k + 1;
-          const left = remaining[d];
-          return (
-            <button
-              key={d}
-              type="button"
-              className={`${s.key} ${notesMode ? s.keyNotes : ""} ${selDigit === d ? s.keyHot : ""}`}
-              disabled={left <= 0 || ended || status === "loading" || (race && !raceLive)}
-              aria-label={t.remaining(d, left)}
-              onClick={() => place(sel, d)}
-            >
-              <b>{d}</b>
-              <small>{left > 0 ? left : "✓"}</small>
-            </button>
-          );
-        })}
       </div>
-
-      {/* ---- Tools ---- */}
-      <div className={s.tools}>
-        <button
-          type="button"
-          className={s.tool}
-          onClick={undo}
-          disabled={!history.length || ended}
-        >
-          <svg
-            width="22"
-            height="22"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M9 14 L4 9 L9 4 M4 9 H14 a6 6 0 0 1 0 12 H10" />
-          </svg>
-          {t.undo}
-        </button>
-        <button
-          type="button"
-          className={s.tool}
-          onClick={erase}
-          disabled={ended}
-        >
-          <svg
-            width="22"
-            height="22"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M20 20 H8 L3.5 15.5 a2 2 0 0 1 0 -2.8 L12.7 3.5 a2 2 0 0 1 2.8 0 L20.5 8.5 a2 2 0 0 1 0 2.8 L12 20 M8 10 L15 17" />
-          </svg>
-          {t.erase}
-        </button>
-        <button
-          type="button"
-          className={`${s.tool} ${notesMode ? s.toolOn : ""}`}
-          aria-pressed={notesMode}
-          onClick={() => setNotesMode((v) => !v)}
-          disabled={ended}
-        >
-          <svg
-            width="22"
-            height="22"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M4 20 L8 19 L19 8 a2.1 2.1 0 0 0 -3 -3 L5 16 Z M14 7 L17 10" />
-          </svg>
-          {t.notes}
-          <i className={s.toggle} aria-hidden="true">
-            {notesMode ? "ON" : "OFF"}
-          </i>
-        </button>
-        
-        
-        {!race && <button data-newgame
-          type="button"
-          className={`${ms.newBtn} ${s.newBtn}`}
-          onClick={() => begin(mode)}
-        >
-          {t.newGame}
-        </button>}
+      <Particles ref={particles} />
+      <div className={ms.popups} aria-hidden="true">
+        {popups.map((p) => (
+          <span key={p.id} className={`${ms.popup} ${p.big ? ms.popupBig : ""}`} style={{ left: p.x, top: p.y }}>
+            {p.text}
+          </span>
+        ))}
       </div>
-      {race && (
-        <div className={s.raceBox}>
-          <OnlineBar table={table} locale={locale} showTurn={false} />
-        </div>
-      )}
-
-      <div className={ms.footerRow}>
-        <p className={ms.hint}>
-          <CoachHelp />
-          {race ? t.race.help : mode === "daily" && dailyDone && status !== "playing"
-            ? t.dailyDone
-            : t.help}
-        </p>
-        <div className={ms.audio} data-foot-audio>{audio}</div>
-      </div>
-    </div>
+      {race && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
+    </GameShell>
   );
 }
 

@@ -41,7 +41,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Battaglia navale è il classico gioco di navi e di colpi a indovinare, quello che molti conoscono dal gioco da tavolo. Su GameLake tu e Hops nascondete cinque barche su un lago 10×10, righe da A a J e colonne da 1 a 10:",
+          text: "Battaglia navale è il classico gioco di navi e di colpi a indovinare, quello che molti conoscono dal gioco da tavolo. Su GameLake tu e Hops nascondete cinque barche su una carta nautica 10×10, righe da A a J e colonne da 1 a 10:",
         },
         {
           type: "table",
@@ -66,14 +66,14 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Immagina il lago come una scacchiera. Una barca lunga due o più caselle, in orizzontale o in verticale, copre sempre almeno una casella scura **e** una chiara. Quindi, se spari solo sulle caselle scure, colpisci di sicuro ogni barca almeno una volta, con al massimo **50 colpi invece di 100**.",
+          text: "Immagina la carta nautica come una scacchiera. Una barca lunga due o più caselle, in orizzontale o in verticale, copre sempre almeno una casella scura **e** una chiara. Quindi, se spari solo sulle caselle scure, colpisci di sicuro ogni barca almeno una volta, con al massimo **50 colpi invece di 100**.",
         },
         {
           type: "diagram",
           diagram: { kind: "seagrid", rows: CHECKER },
           alt: "Una griglia 10 per 10 con una casella su due colorata di verde acqua a scacchiera, 50 caselle in tutto.",
           caption:
-            "Le 50 caselle verde acqua: ogni barca del lago ne tocca almeno una.",
+            "Le 50 caselle verde acqua: ogni barca della carta ne tocca almeno una.",
         },
         {
           type: "p",
@@ -103,9 +103,9 @@ const article: TranslatedArticle = {
             heat: true,
             numbers: true,
           },
-          alt: "Una mappa di calore del lago 10 per 10 vuoto. Ogni casella mostra in quanti modi le cinque barche possono coprirla: 10 negli angoli, fino a 34 nelle quattro caselle centrali.",
+          alt: "Una mappa di calore della carta nautica 10 per 10 vuota. Ogni casella mostra in quanti modi le cinque barche possono coprirla: 10 negli angoli, fino a 34 nelle quattro caselle centrali.",
           caption:
-            "Su un lago vuoto: in quanti modi le cinque barche possono passare per ogni casella. Più è scuro l'arancione, più è probabile.",
+            "Su una carta vuota: in quanti modi le cinque barche possono passare per ogni casella. Più è scuro l'arancione, più è probabile.",
         },
         {
           type: "p",

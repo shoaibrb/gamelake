@@ -1,9 +1,12 @@
 "use client";
 
+import { gameName } from "@/lib/gameNames";
+import { a11yStrings } from "@/games/shared/a11yStrings";
 import { UndoIcon } from "../shared/UndoIcon";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import { useTableSize } from "../cards/useTableSize";
+import { useTableHeight } from "../cards/meldLayout";
 import { celebrate } from "../cards/Cascade";
 import { CardBoard, SuitIcon, type BoardPile } from "../cards/CardBoard";
 import { dailyNumber, hashSeed, todayKey } from "../minesweeper/engine";
@@ -138,6 +141,8 @@ export function FreeCell({ locale }: { locale: Locale }) {
   }, [state]);
   const wrap = useRef<HTMLDivElement>(null);
   const size = useTableSize(wrap, !!state);
+  // the table's own height (approved table layout, 23 Nov 2026): full screen grows the cards
+  const tableH = useTableHeight(wrap);
   const stage = useRef<HTMLDivElement>(null);
   const particles = useRef<ParticlesHandle>(null);
   const day = useRef<string | null>(null);
@@ -370,14 +375,14 @@ export function FreeCell({ locale }: { locale: Locale }) {
     const gap = phone ? 4 : Math.max(5, Math.round(W * 0.012));
     const pad = phone ? 1 : 6;
     let cw = (W - pad * 2 - gap * 7) / 8;
-    const availH = Math.max(400, size.avail - (phone ? 290 : 270));
-    cw = Math.min(cw, availH / (1.4 * 5.2), 96);
+    const availH = Math.max(400, tableH - (phone ? 20 : 40));
+    cw = Math.min(cw, availH / (1.4 * 5.2), 140);
     const ch = Math.round(cw * 1.4);
     cw = Math.round(cw);
     const width = cw * 8 + gap * 7 + pad * 2;
     const height = Math.round(Math.max(ch * 5.2, Math.min(availH, ch * 6.4)));
     return { cw, ch, gap, pad, width, height };
-  }, [size]);
+  }, [size, tableH]);
 
   const piles: BoardPile[] = useMemo(() => {
     if (!state) return [];
@@ -392,6 +397,7 @@ export function FreeCell({ locale }: { locale: Locale }) {
         cards: cc === null ? [] : [{ id: cc, up: true }],
         slot: "empty" as const,
         slotLabel: "",
+        slotName: a11yStrings[locale].freeCell(i + 1),
       })),
       ...state.found.map((p, i) => ({
         key: `found${i}`,
@@ -400,6 +406,7 @@ export function FreeCell({ locale }: { locale: Locale }) {
         cards: p.map((id) => ({ id, up: true })),
         slot: "foundation" as const,
         slotLabel: <SuitIcon suit={i} />,
+        slotName: a11yStrings[locale].foundation(i + 1),
       })),
       ...state.tab.map((p, i) => ({
         key: `tab${i}`,
@@ -409,9 +416,10 @@ export function FreeCell({ locale }: { locale: Locale }) {
         upStep: Math.round(ch * 0.27),
         maxBottom: height - 2,
         slot: "empty" as const,
+        slotName: a11yStrings[locale].column(i + 1),
       })),
     ];
-  }, [state, geo]);
+  }, [state, geo, locale]);
 
   useEffect(() => {
   }, [piles, geo]);
@@ -442,7 +450,7 @@ export function FreeCell({ locale }: { locale: Locale }) {
     [play],
   );
 
-  if (!state) return <div style={{ minHeight: 520 }} />;
+  if (!state) return <div data-gl-wait="" style={{ minHeight: 520 }} />;
 
   const modes = [
     { id: "easy", label: c.easy },
@@ -454,6 +462,7 @@ export function FreeCell({ locale }: { locale: Locale }) {
   return (
     <GameShell
       locale={locale}
+      room={{ id: "freecell", title: gameName("freecell", locale), barBelow: true }}
       scene="solitaire"
       modes={modes}
       mode={mode}
@@ -512,7 +521,7 @@ export function FreeCell({ locale }: { locale: Locale }) {
             onDrop={onDrop}
             hint={hintCards}
            
-            ariaLabel="FreeCell"
+            ariaLabel={gameName("freecell", locale)}
           />
         )}
         <span className={s.moves}>

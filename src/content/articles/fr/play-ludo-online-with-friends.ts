@@ -30,7 +30,7 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: LUDO_FOUR,
-          alt: "Un plateau de petits chevaux avec une mare de couleur dans chaque coin, chacune avec quatre pions : rose en bas à gauche, vert clair en haut à gauche, jaune en haut à droite et bleu en bas à droite.",
+          alt: "Un plateau de petits chevaux avec une écurie de couleur dans chaque coin, chacune avec quatre pions : rouge en bas à gauche, vert en haut à gauche, jaune en haut à droite et bleu en bas à droite.",
           caption: "Jusqu'à quatre joueurs à la même table en ligne, une couleur chacun.",
         },
         {
@@ -44,7 +44,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Ce sont les règles classiques que vous connaissez déjà du jeu de plateau : il faut un **6** pour sortir de sa mare, un 6 fait rejouer mais **trois 6 de suite** font perdre le tour, tomber sur un adversaire le renvoie chez lui, les étoiles et les cases de départ sont protégées, et il faut le **nombre exact** pour arriver. En ligne, le dé est lancé sur le serveur de GameLake : personne ne peut le truquer.",
+          text: "Ce sont les règles classiques que vous connaissez déjà du jeu de plateau : il faut un **6** pour sortir de son écurie, un 6 fait rejouer mais **trois 6 de suite** font perdre le tour, tomber sur un adversaire le renvoie chez lui, les étoiles et les cases de départ sont protégées, et il faut le **nombre exact** pour arriver. En ligne, le dé est lancé sur le serveur de GameLake : personne ne peut le truquer.",
         },
         {
           type: "table",
@@ -62,7 +62,7 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: LUDO_SAFE,
-          alt: "Le plateau de petits chevaux avec huit cases entourées en vert clair : les quatre cases de départ colorées et les quatre étoiles. Un pion rose et un pion jaune partagent une étoile.",
+          alt: "Le plateau de petits chevaux avec huit cases entourées en vert clair : les quatre cases de départ colorées et les quatre étoiles. Un pion rouge et un pion jaune partagent une étoile.",
           caption: "Les cases protégées (entourées) : quatre cases de départ et quatre étoiles. Personne ne peut y être pris.",
         },
       ],

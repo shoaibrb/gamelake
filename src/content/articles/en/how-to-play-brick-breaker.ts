@@ -1,6 +1,6 @@
 import type { Article } from "../types";
 
-/** An example level from later on: colour bricks, steel, crystal, coin bricks, TNT, two cages and a moving brick. */
+/** An example level from later on: colour bricks, steel, crystal, coin bricks, TNT, two baskets and a moving brick. */
 const level = [
   "............",
   "SSIaaaaaaISS",
@@ -33,7 +33,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "On GameLake the game has a retro **Sunset Arcade** look: a neon sunset, a glowing grid floor, a **glowing ball**, a **chrome paddle** and **glossy chrome bricks**. Each level has a goal: **clear the board**, **free the turtles**, **collect the coins**, **beat the boss** or **reach a score**. Reach it and you earn 1 to 3 stars and unlock the next level.",
+          text: "On GameLake the game has a calm **Corner Café** look: a cream wall with a tiled backsplash, a wooden counter, a **cream ball**, a **wooden tray** for a paddle and **soft pastel bricks**, each colour with its own little shape. Each level has a goal: **clear the board**, **free the kittens**, **collect the coins**, **beat the boss** or **reach a score**. Reach it and you earn 1 to 3 stars and unlock the next level.",
         },
         {
           type: "diagram",
@@ -43,9 +43,9 @@ const article: Article = {
             ball: [128, 250],
             maxWidth: 320,
           },
-          alt: "A Brick Breaker field: steel bricks in the top corners with two crystal bricks, rows of colour bricks with two gold coin bricks, two cages with a turtle inside, two red TNT bricks in the middle, two dark unbreakable walls at the ends of a row, and lower down two moving bricks with arrows on each side, plus the ball and the paddle.",
+          alt: "A Brick Breaker field: steel bricks in the top corners with two crystal bricks, rows of colour bricks with two gold coin bricks, two baskets with a sleeping kitten inside, two red TNT bricks in the middle, two dark unbreakable walls at the ends of a row, and lower down two moving bricks with arrows on each side, plus the ball and the paddle.",
           caption:
-            "An example level from later on: steel, crystal, coin bricks, cages, TNT, walls and two moving bricks.",
+            "An example level from later on: steel, crystal, coin bricks, baskets, TNT, walls and two moving bricks.",
         },
       ],
     },
@@ -58,7 +58,7 @@ const article: Article = {
             "**Move the paddle.** Drag anywhere to slide it. On a phone there's also a strip under the board to slide your thumb in, so your thumb never covers the ball. On a computer, move the mouse (the paddle follows it directly) or use the arrow keys or A and D.",
             "**Launch the ball.** The ball starts resting on the paddle. Tap, click or press Space to send it up.",
             "**Keep it bouncing.** Get the paddle under the ball every time it comes down. Where it lands on the paddle decides where it goes next (see below).",
-            "**Reach the goal.** Clear the board, free the turtles, collect the coins, beat the boss or reach the target score, whatever the level asks for. Then the next level opens.",
+            "**Reach the goal.** Clear the board, free the kittens, collect the coins, beat the boss or reach the target score, whatever the level asks for. Then the next level opens.",
             "**Don't run out of lives.** A ball that drops off the bottom costs one life. Each level gives you 5 lives on Easy and 3 on Medium and Hard. Press P or Esc to pause, and use full screen for a bigger board.",
           ],
         },
@@ -108,9 +108,9 @@ const article: Article = {
               "Blows up the bricks around it. Other TNT in the blast goes off too, in a chain.",
             ],
             [
-              "Cage",
+              "Basket",
               "2",
-              "Breaking it frees a little turtle. Some levels ask you to free them all.",
+              "Breaking it frees a little kitten. Some levels ask you to free them all.",
             ],
             ["Moving brick", "Varies", "Slides side to side, so time your shot."],
             ["Wall", "Never breaks", "Aim around it."],
@@ -214,7 +214,7 @@ const article: Article = {
   faq: [
     [
       "What is the goal of Brick Breaker?",
-      "Bounce the ball off your paddle to break bricks, without letting the ball drop off the bottom. Each level has a goal: clear the board, free the turtles, collect the coins, beat the boss or reach a score.",
+      "Bounce the ball off your paddle to break bricks, without letting the ball drop off the bottom. Each level has a goal: clear the board, free the kittens, collect the coins, beat the boss or reach a score.",
     ],
     [
       "How do you control the paddle on a phone?",

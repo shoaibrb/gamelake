@@ -28,7 +28,7 @@ const article: TranslatedArticle = {
             marbles: ["-2,5:0", "-2,4:0", "-2,2:0", "-2,0:0", "-2,-2:0", "-4,5:0", "-3,5:0", "-1,5:0", "-4,6:0", "-3,6:0"],
             path: ["-2,5", "-2,3", "-2,1", "-2,-1", "-2,-3"],
           },
-          alt: "Yıldız tahta. Pembe bilyeler ortada, aralarında birer delik olacak şekilde düz bir çizgide duruyor. Alttaki pembe bir bilye sırayla hepsinin üstünden dört kez atlıyor; kesikli çizgi yukarıya yakın yeşil bir halkada bitiyor.",
+          alt: "Yıldız tahta. Kırmızı bilyeler ortada, aralarında birer delik olacak şekilde düz bir çizgide duruyor. Alttaki kırmızı bir bilye sırayla hepsinin üstünden dört kez atlıyor; kesikli çizgi yukarıya yakın yeşil bir halkada bitiyor.",
           caption: "Dört basamak, dört atlama: tek bir bilye tek turda tahtanın neredeyse tamamını geçer.",
         },
       ],

@@ -30,7 +30,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Online übernimmt das Spiel die Buchführung für dich. Auf GameLake spielst du gegen **Hops, die Schildkröte**: Dein See wird mit deinen Booten gezeigt, Hops' See ist verdeckt, und jeder Treffer und jedes Wasser wird automatisch markiert.",
+          text: "Online übernimmt das Spiel die Buchführung für dich. Auf GameLake spielst du gegen **Hops, die Schildkröte**: Dein Meer wird mit deinen Booten gezeigt, Hops' Meer ist verdeckt, und jeder Treffer und jedes Wasser wird automatisch markiert.",
         },
       ],
     },
@@ -94,7 +94,7 @@ const article: TranslatedArticle = {
             "Wenn du dran bist, **sag ein Feld** im Feld deines Gegners an (auf GameLake tippst du es an).",
             "Dein Gegner antwortet **Wasser**, wenn dort nichts ist, oder **Treffer**, wenn dort ein Teil eines Bootes liegt. Markier das Ergebnis: GameLake zeigt einen Treffer als orange Markierung und Wasser als weißen Ring.",
             "Ist jedes Feld eines Bootes getroffen, sagt der Verteidiger **versenkt**. GameLake zeigt das versenkte Boot im Feld.",
-            "Auf GameLake **bringt ein Treffer oder ein Versenken einen weiteren Schuss**. Nach Wasser ist Hops dran und schießt auf deinen See.",
+            "Auf GameLake **bringt ein Treffer oder ein Versenken einen weiteren Schuss**. Nach Wasser ist Hops dran und schießt auf dein Meer.",
             "Du schießt zuerst. Gespielt wird, bis eine Flotte weg ist.",
           ],
         },
@@ -117,7 +117,7 @@ const article: TranslatedArticle = {
             ],
             boats: [{ r: 4, c: 1, len: 3, sunk: true }],
           },
-          alt: "Hops' See mitten im Spiel. Ein versenktes Boot aus 3 Feldern liegt quer von B5 bis D5, und die Felder drumherum sind als leer durchgestrichen. Zwei Treffer liegen übereinander auf I5 und I6, die Felder darüber und darunter, I4 und I7, sind als nächste Schüsse umrandet. Weiße Ringe markieren Wasser an anderen Stellen.",
+          alt: "Hops' Meer mitten im Spiel. Ein versenktes Boot aus 3 Feldern liegt quer von B5 bis D5, und die Felder drumherum sind als leer durchgestrichen. Zwei Treffer liegen übereinander auf I5 und I6, die Felder darüber und darunter, I4 und I7, sind als nächste Schüsse umrandet. Weiße Ringe markieren Wasser an anderen Stellen.",
           caption:
             "Mitten im Spiel: ein Boot versenkt (die durchgestrichenen Felder drumherum müssen Wasser sein) und zwei Treffer in einer Spalte. Schieß als Nächstes auf I4 oder I7.",
         },
@@ -239,7 +239,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Ist das dasselbe wie das bekannte Brettspiel?",
-      "Ja, es ist dasselbe klassische Ratespiel zur See, das viele vom Brettspiel kennen, hier auf einem See mit Holzbooten. Feld, Flotte und Idee sind gleich; ein paar kleine Regeln unterscheiden sich.",
+      "Ja, es ist dasselbe klassische Ratespiel zur See, das viele vom Brettspiel kennen, hier auf einer Seekarte mit Holzbooten. Feld, Flotte und Idee sind gleich; ein paar kleine Regeln unterscheiden sich.",
     ],
     [
       "Wer fängt bei Schiffe versenken an?",

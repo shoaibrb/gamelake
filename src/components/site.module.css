@@ -711,6 +711,30 @@ span.navIcon {
   border-radius: var(--radius-md);
   overflow: hidden;
 }
+/* until its picture is in, a thumbnail is a skeleton with a light sweeping across it (data-in: thumbScript in earlyTap.ts) */
+
+.thumb:not([data-in]):has(> img),
+.rowThumb:not([data-in]):has(> img) {
+  background-color: var(--surface-raised);
+  background-image: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.07) 45%, rgba(255, 255, 255, 0.13) 50%, rgba(255, 255, 255, 0.07) 55%, transparent 70%);
+  background-size: 250% 100%;
+  background-repeat: no-repeat;
+  animation: thumbSweep 1.6s ease-in-out infinite;
+}
+@keyframes thumbSweep {
+  from {
+    background-position: 130% 0;
+  }
+  to {
+    background-position: -30% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .thumb:not([data-in]):has(> img),
+  .rowThumb:not([data-in]):has(> img) {
+    animation: none;
+  }
+}
 /* home: today's dailies, reminder and join-by-code above the game browser */
 .homeTop {
   display: flex;
@@ -778,22 +802,19 @@ span.navIcon {
   flex-direction: column;
   gap: 20px;
 }
+/* the game is its own container on the page (Shoaib, 21 Nov 2026: no navy box round it); Download and the
+   sponsor's button sit with the title (.titleActs) */
 .player {
   position: relative;
-  background: var(--surface-sunken);
-  border-radius: var(--radius-xl);
-  padding: var(--space-4);
 }
-@media (max-width: 640px) {
-  /* the embed and full-screen buttons sit on the top edge: start the game below them */
-  .player:not(.playerFull) {
-    padding-top: calc(var(--space-4) + 18px);
-  }
+/* games still in the standard frame keep the round full-screen switch on their top edge: leave it room */
+.player:not(.playerFull):not(.playerBar):not(:has([data-hop-in])):not(:has([data-own-full])):not(:has([data-game-loading])) {
+  padding-top: 24px;
 }
 /* full-screen switch, sitting on the player's top-right corner */
 .fullBtn {
   position: absolute;
-  top: -14px;
+  top: -12px;
   right: 14px;
   z-index: 5;
   display: grid;
@@ -809,7 +830,10 @@ span.navIcon {
   -webkit-tap-highlight-color: transparent;
 }
 /* a game with its own full-screen button in its HUD (`hopInside`, Pool) keeps just that one */
-.player:not(.playerFull):has([data-hop-in]) > .fullBtn {
+.player:not(.playerFull):has([data-hop-in]) > .fullBtn,
+.player:not(.playerFull):has([data-own-full]) > .fullBtn,
+/* the loading card is up (the game isn't on the page yet): no switch floating on it, the game brings its own */
+.player:not(.playerFull):has([data-game-loading]):not(:has([data-gl-game])) > .fullBtn {
   display: none;
 }
 .fullBtn:active {
@@ -836,8 +860,7 @@ span.navIcon {
     calc(var(--space-3) + env(safe-area-inset-bottom)) max(var(--space-3), env(safe-area-inset-left));
   background: var(--surface);
 }
-:global(html.gl-tall) .playerFull,
-.playerFull:has([data-gl-frame]) {
+:global(html.gl-tall) .playerFull {
   overflow-y: auto;
 }
 .fullBtnOn {
@@ -885,6 +908,15 @@ span.navIcon {
   padding: var(--space-6);
 }
 /* Title block on a game page: the game's cover sits at the right, text wraps around it */
+.titleActs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+.titleActs:empty {
+  display: none;
+}
 .titleBlock::after {
   content: "";
   display: block;
@@ -1082,14 +1114,10 @@ span.navIcon {
 .back:active {
   transform: scale(0.96);
 }
-/* phones: the pill sits on the player's top edge, level with the download and full-screen buttons on the right,
-   so it doesn't take a row of its own and is never right above them */
+/* phones: a tighter gap under the pill (the game is its own container, so the pill keeps its own row above it) */
 @media (max-width: 640px) {
   .back {
-    position: relative;
-    z-index: 6;
-    margin: 0 0 -42px 14px;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+    margin-bottom: -8px;
   }
 }
 
@@ -1112,6 +1140,21 @@ span.navIcon {
 }
 .installSlot {
   margin-top: var(--space-8);
+}
+/* "About GameLake" at the foot of the home page: quiet text, no card */
+.homeAbout {
+  margin-top: var(--space-8);
+  max-width: 760px;
+}
+.homeAbout h2 {
+  font-size: 18px;
+  margin: 0 0 6px;
+}
+.homeAbout p {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 15px;
+  line-height: 1.6;
 }
 .installSlot:empty {
   display: none;

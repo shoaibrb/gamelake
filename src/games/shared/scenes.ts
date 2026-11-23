@@ -1,4 +1,4 @@
-import { coupleScenes } from "@/lib/coupleGames";
+import { COUPLE_SCENES } from "@/games/couples/scenes";
 /**
  * The calm backdrops behind the boards, drawn in code (no pictures): a soft gradient in the game's own colours with
  * light from above, plus one quiet motif that belongs to that game, very faint and kept to the edges.
@@ -125,6 +125,8 @@ export const ART: Record<string, Prim[]> = {
     { d: cir(50, 50, 41), w: 1, o: 0.55 },
   ],
   peony: peony(),
+  // a magnifying glass (Spot the Difference)
+  magnify: [{ d: cir(42, 42, 26), w: 2.2 }, { d: cir(42, 42, 20), w: 0.9, o: 0.5 }, { d: "M61 61L84 84", w: 6 }],
   // three cells of honeycomb (Word Hive)
   hexes: [
     { d: "M30 22L46 22L54 36L46 50L30 50L22 36Z" + "M54 36L70 36L78 50L70 64L54 64L46 50Z" + "M30 50L46 50L54 64L46 78L30 78L22 64Z", w: 1.4 },
@@ -140,6 +142,8 @@ export const ART: Record<string, Prim[]> = {
     { d: "M28 102C29 78 27 54 22 26M40 102C40 80 43 60 50 36M52 102C51 86 48 70 41 56M64 102C65 88 69 74 78 60M72 102C72 92 74 84 80 76", w: 1.6 },
     { d: ell(22.6, 30, 2.4, 8) + ell(49, 40, 2.4, 8), f: true },
   ],
+  // a football: a circle with its middle pentagon
+  football: [{ d: cir(50, 50, 30) + "M50 36L63 45L58 61H42L37 45Z", w: 1.6 }],
   pool: [{ d: cir(30, 60, 14), w: 1.6 }, { d: cir(70, 40, 14), w: 1.4, o: 0.8 }, { d: "M8 92L58 66", w: 2 }],
   seesaw: [{ d: "M6 46L94 30", w: 1.8 }, { d: "M50 38L40 70H60Z", w: 1.5 }, { d: cir(18, 34, 6), w: 1.3 }, { d: cir(82, 16, 6), w: 1.3, o: 0.8 }],
   note: [{ d: "M38 74V26L70 18V66", w: 1.6 }, { d: ell(32, 74, 7, 5.5) + ell(64, 66, 7, 5.5), f: true }],
@@ -334,7 +338,20 @@ const corners = (art: string, size: number, alpha?: number): Mark[] => [
 ];
 
 export const SCENES: Record<string, Scene> = {
-  ...coupleScenes,
+  // the couples decks' backdrops (couples/scenes.ts, written from their metas)
+  ...Object.fromEntries(
+    Object.entries(COUPLE_SCENES).map(([id, d]) => [
+      id,
+      {
+        c: [...d.c] as Scene["c"],
+        blobs: d.glow ? [[50, -8, 340, d.glow]] : [],
+        marks: [
+          [d.mark, 3, 4, 110, -10],
+          [d.mark, 97, 96, 110, 170],
+        ],
+      } as Scene,
+    ]),
+  ),
   /* --- card tables: felt, a fine weave and a wooden rim; each table its own cloth and corner sign --- */
   solitaire: {
     c: ["#1e5446", "#143a31", "#0e2822"],
@@ -576,16 +593,10 @@ export const SCENES: Record<string, Scene> = {
     ],
   },
   hopsketch: {
-    c: ["#1f5e72", "#164656", "#0d2a36"],
-    blobs: [
-      // the cover's sticker colours, faint: sunny yellow and pink
-      [80, -10, 320, "rgba(255, 210, 63, 0.16)"],
-      [10, 4, 280, "rgba(255, 79, 121, 0.09)"],
-    ],
-    marks: [
-      ["sketchq", 4, 94, 120, -10],
-      ["sketchq", 96, 6, 100, 160],
-    ],
+    // the Comic Strip frame's halftone paper (22 Nov 2026)
+    c: ["#fff8e7", "#fbefd2", "#f5e4bd"],
+    blobs: [[80, -10, 320, "rgba(255, 210, 63, 0.18)"]],
+    marks: [],
   },
   bingo: {
     c: ["#2a2350", "#1b1838", "#120f26"],
@@ -704,12 +715,51 @@ export const SCENES: Record<string, Scene> = {
       ["spark", 97, 96, 100, 20],
     ],
   },
+  threelegged: {
+    c: ["#8fd0f5", "#aee0f8", "#cfeefc"],
+    blobs: [[84, 14, 300, "rgba(255, 255, 255, 0.35)"], [10, 96, 260, "rgba(98, 187, 82, 0.18)"]],
+    marks: [],
+  },
+  goosquad: {
+    c: ["#fdf7ee", "#f6eee2", "#efe4d4"],
+    blobs: [[84, 14, 300, "rgba(239, 90, 160, 0.16)"], [10, 96, 260, "rgba(34, 179, 204, 0.14)"]],
+    marks: [],
+  },
+  fireflychoir: {
+    c: ["#070a1c", "#0e1433", "#1a1844"],
+    blobs: [[86, 8, 320, "rgba(207, 216, 255, 0.14)"], [12, 90, 260, "rgba(255, 217, 138, 0.08)"]],
+    marks: [],
+  },
+  kitefight: {
+    c: ["#fbd9a6", "#f6c094", "#efa489"],
+    blobs: [[12, 10, 320, "rgba(255, 244, 214, 0.5)"], [88, 92, 280, "rgba(226, 150, 170, 0.18)"]],
+    marks: [],
+  },
+  huddleup: {
+    c: ["#ffe2b8", "#ffb08a", "#ff9a84"],
+    blobs: [[82, 16, 300, "rgba(255, 246, 216, 0.35)"], [12, 92, 260, "rgba(226, 84, 58, 0.12)"]],
+    marks: [],
+  },
+  cindercove: {
+    c: ["#111632", "#28315e", "#3b3566"],
+    blobs: [[84, 14, 300, "rgba(246, 231, 196, 0.12)"], [10, 96, 260, "rgba(255, 138, 61, 0.12)"]],
+    marks: [],
+  },
   heartstring: {
     c: ["#1a1440", "#2c1d55", "#4a2a5e"],
     blobs: [[82, 10, 300, "rgba(255, 231, 191, 0.14)"]],
     marks: [
       ["heart", 3, 4, 100, -10],
       ["heart", 97, 96, 100, 170],
+    ],
+  },
+  // Penalty Shootout: a floodlit night pitch, amber floodlight glow
+  penalty: {
+    c: ["#050912", "#0d2a1b", "#070d18"],
+    blobs: [[50, 8, 360, "rgba(255, 181, 71, 0.12)"]],
+    marks: [
+      ["football", 4, 92, 100, -8],
+      ["football", 96, 10, 70, 30],
     ],
   },
   pool: {
@@ -853,6 +903,39 @@ export const SCENES: Record<string, Scene> = {
       ["discs", 97, 96, 110, 180],
     ],
   },
+  // Karuta: woven tatami, faint plum rings in two corners
+  karuta: {
+    c: ["#d3c28d", "#c9b680", "#bda872"],
+    tex: "weave",
+    ink: "#3a2b52",
+    a: 0.06,
+    marks: [
+      ["rings", 6, 10, 130, 0],
+      ["rings", 94, 92, 110, 0, 0.05],
+    ],
+  },
+  // Daifugō: a dark izakaya over a wooden counter, faint pink rings
+  daifugo: {
+    c: ["#2a1433", "#170b14", "#1c0e07"],
+    tex: "grain",
+    ink: "#ff5c8a",
+    a: 0.05,
+    marks: [
+      ["rings", 6, 10, 130, 0],
+      ["rings", 94, 92, 110, 0, 0.04],
+    ],
+  },
+  // Koi-Koi: black lacquer with a warm red glow, faint gold rings in two corners
+  koikoi: {
+    c: ["#2a1512", "#170b09", "#0b0605"],
+    tex: "grain",
+    ink: "#e3bb63",
+    a: 0.05,
+    marks: [
+      ["rings", 6, 10, 140, 0],
+      ["rings", 94, 92, 120, 0, 0.04],
+    ],
+  },
   // Gomoku: sumi ink stone room, five stones on a slant in two corners
   gomoku: {
     c: ["#2d2823", "#211d1a", "#161311"],
@@ -961,6 +1044,189 @@ export const SCENES: Record<string, Scene> = {
       ["tans", 94, 12, 100, 170, 0.07],
     ],
   },
+  // Typing Practice: a mint study desk, faint ruled-paper lines at two corners
+  typing: {
+    c: ["#e8efe9", "#dce7df", "#d5e2d9"],
+    ink: "#2a8a5f",
+    a: 0.06,
+    marks: [
+      ["rings", 4, 90, 110, 0],
+      ["rings", 96, 10, 90, 0, 0.05],
+    ],
+  },
+  // Reaction Time: a dark lab panel, a signal ring at two corners
+  reaction: {
+    c: ["#161b24", "#10141b", "#0b0e13"],
+    ink: "#22d27a",
+    a: 0.07,
+    marks: [
+      ["rings", 6, 86, 120, 0],
+      ["rings", 94, 12, 90, 0, 0.05],
+    ],
+  },
+  // Stop!: a plum game-show stage, faint spotlight rings at two corners
+  stop: {
+    c: ["#3a1858", "#1d0f2e", "#14091f"],
+    ink: "#ffc93c",
+    a: 0.06,
+    marks: [
+      ["rings", 6, 86, 120, 0],
+      ["rings", 94, 12, 90, 0, 0.05],
+    ],
+  },
+  // Color by Number: warm studio paper, faint rings of paint at two corners
+  colorbynumber: {
+    c: ["#f6f1e6", "#efe7d6", "#e7dcc6"],
+    ink: "#c9a27a",
+    a: 0.07,
+    marks: [
+      ["rings", 6, 88, 110, 0],
+      ["rings", 94, 10, 80, 0, 0.05],
+    ],
+  },
+  // Color Lines: midnight velvet, faint brass rings at two corners
+  colorlines: {
+    c: ["#262c66", "#161a40", "#0e1130"],
+    ink: "#e8c06a",
+    a: 0.06,
+    marks: [
+      ["rings", 6, 86, 110, 0],
+      ["rings", 94, 12, 80, 0, 0.05],
+    ],
+  },
+  // Word Chain: hanji paper, faint rings of ink at two corners
+  wordchain: {
+    c: ["#f8efdc", "#ead9b6", "#dcc69b"],
+    tex: "weave",
+    ink: "#b3261e",
+    a: 0.07,
+    marks: [
+      ["rings", 6, 86, 120, 0],
+      ["rings", 94, 12, 90, 0, 0.05],
+    ],
+  },
+  // Shogi: washi paper, faint ink rings at two corners
+  shogi: {
+    c: ["#f3ecdd", "#efe6d4", "#e6dac2"],
+    ink: "#8a5a28",
+    a: 0.06,
+    marks: [
+      ["rings", 6, 86, 120, 0],
+      ["rings", 94, 12, 90, 0, 0.05],
+    ],
+  },
+  // Go: hanji paper in pale celadon, faint rings at two corners
+  go: {
+    c: ["#f2f5ef", "#eef1ea", "#e2e9e1"],
+    ink: "#3f8f73",
+    a: 0.06,
+    marks: [
+      ["rings", 6, 86, 120, 0],
+      ["rings", 94, 12, 90, 0, 0.05],
+    ],
+  },
+  // Janggi: a dark study desk, faint rings at two corners
+  janggi: {
+    c: ["#3a2a1c", "#2a1d13", "#1d140d"],
+    ink: "#e5b96f",
+    a: 0.06,
+    marks: [
+      ["rings", 6, 86, 120, 0],
+      ["rings", 94, 12, 90, 0, 0.05],
+    ],
+  },
+  // Yut Nori: the straw mat, faint rings at two corners
+  yutnori: {
+    c: ["#d4b06a", "#c49e57", "#b08a46"],
+    tex: "weave",
+    ink: "#b3261e",
+    a: 0.07,
+    marks: [
+      ["rings", 6, 86, 120, 0],
+      ["rings", 94, 12, 90, 0, 0.05],
+    ],
+  },
+  // Maze: a night garden, faint rings of lantern light at two corners
+  maze: {
+    c: ["#14281e", "#0f1f17", "#0a1611"],
+    ink: "#e9c46a",
+    a: 0.07,
+    marks: [
+      ["rings", 6, 86, 120, 0],
+      ["rings", 94, 12, 90, 0, 0.05],
+    ],
+  },
+  // Spot the Difference: each look's paper (Funny Pages newsprint, Watercolour paper, Clay's peach table), a magnifying glass
+  spotdiff: {
+    c: ["#f7f1e1", "#efe6cf", "#e6dabd"],
+    tex: "weave",
+    ink: "#1d1a16",
+    a: 0.07,
+    marks: [
+      ["magnify", 6, 88, 120, -14],
+      ["magnify", 94, 10, 90, 20, 0.05],
+    ],
+  },
+  spotdiffWash: {
+    c: ["#f8f2e6", "#efe4d0", "#e4d4b8"],
+    tex: "weave",
+    ink: "#7d5a40",
+    a: 0.08,
+    marks: [
+      ["magnify", 6, 88, 120, -14],
+      ["magnify", 94, 10, 90, 20, 0.05],
+    ],
+  },
+  spotdiffClay: {
+    c: ["#ffeedd", "#ffe0c8", "#f7cdb0"],
+    ink: "#b06a4a",
+    a: 0.08,
+    marks: [
+      ["magnify", 6, 88, 120, -14],
+      ["magnify", 94, 10, 90, 20, 0.05],
+    ],
+  },
+  // Hidden Objects: each look's ground (the sticker book's cream, the curio shop's lamplit walnut, pencil paper), a magnifying glass
+  hidden: {
+    c: ["#fdf3d8", "#f6e7bf", "#efdcae"],
+    tex: "weave",
+    ink: "#1d1a16",
+    a: 0.07,
+    marks: [
+      ["magnify", 6, 88, 120, -14],
+      ["magnify", 94, 10, 90, 20, 0.05],
+    ],
+  },
+  hiddenCurio: {
+    c: ["#4a2f1b", "#2b1b10", "#1c110a"],
+    ink: "#c9a46a",
+    a: 0.08,
+    marks: [
+      ["magnify", 6, 88, 120, -14],
+      ["magnify", 94, 10, 90, 20, 0.05],
+    ],
+  },
+  hiddenPencil: {
+    c: ["#f8f3e6", "#f4eedf", "#ece4cf"],
+    tex: "weave",
+    ink: "#47423c",
+    a: 0.07,
+    marks: [
+      ["magnify", 6, 88, 120, -14],
+      ["magnify", 94, 10, 90, 20, 0.05],
+    ],
+  },
+  // Apple Game: orchard linen, an apple at two corners
+  applegame: {
+    c: ["#f6ead2", "#eedcba", "#e3cb9f"],
+    tex: "weave",
+    ink: "#c4262e",
+    a: 0.09,
+    marks: [
+      ["fruit", 6, 86, 120, -12],
+      ["fruit", 94, 12, 90, 14, 0.07],
+    ],
+  },
   // Fruit Merge: a picnic cloth
   fruitmerge: {
     c: ["#fff3e0", "#fbe6c8", "#f3d6ad"],
@@ -1007,7 +1273,8 @@ export const SCENES: Record<string, Scene> = {
     ],
   },
   blockpuzzle: {
-    c: ["#1f3d4a", "#152a33", "#0f1f26"],
+    c: ["#3a2d4a", "#1a1422", "#0d0a12"],
+    blobs: [[50, -8, 360, "rgba(224, 184, 100, 0.08)"]],
     marks: [
       ["tetro", 3, 4, 120, 0],
       ["tetro", 97, 96, 120, 90],
@@ -1022,6 +1289,14 @@ export const SCENES: Record<string, Scene> = {
       ["piece", 98, 4, 70, 40, 0.04],
     ],
   },
+  /* Jigsaw · The Gallery: a teal gallery wall lit from above, a darker wainscot along the bottom */
+  jigsawGallery: {
+    c: ["#22423d", "#1b3531", "#152b27"],
+    ink: "#ecd08a",
+    a: 0.08,
+    blobs: [[50, 6, 300, "rgba(255, 226, 170, 0.12)"]],
+    strip: ["#122521", 120],
+  },
   /* Perfume Atelier: a blush atelier lit from above, a gold arch and soft light at the edges */
   watersort: {
     c: ["#fbf3ef", "#f3e1dc", "#e8cfcb"],
@@ -1035,6 +1310,35 @@ export const SCENES: Record<string, Scene> = {
     marks: [["arch", 50, 52, 300, 0]],
   },
 
+  /* Water Sort · Matcha Café: a warm café counter, cup rings in two corners */
+  watersortMatcha: {
+    c: ["#f7efe3", "#ead9c0", "#d8bf9c"],
+    ink: "#8a5a36",
+    a: 0.12,
+    blobs: [
+      [50, -6, 360, "rgba(255, 255, 255, 0.55)"],
+      [8, 92, 240, "rgba(141, 181, 128, 0.16)"],
+    ],
+    marks: [
+      ["cupring", 4, 6, 120, -10],
+      ["cupring", 96, 94, 110, 20],
+    ],
+  },
+  /* Water Sort · Moonlit Apothecary: a night sky over the shelves, stars at the top and a faint arch */
+  watersortMoon: {
+    c: ["#4a3a78", "#2a2350", "#17132e"],
+    ink: "#e9dcff",
+    a: 0.5,
+    blobs: [
+      [50, -8, 380, "rgba(192, 139, 255, 0.18)"],
+      [90, 10, 160, "rgba(255, 240, 200, 0.10)"],
+    ],
+    marks: [
+      ["stars", 0, 0, 260, 0, 0.7],
+      ["stars", 100, 0, 220, 90, 0.6],
+      ["arch", 50, 52, 300, 0, 0.18],
+    ],
+  },
   crossword: {
     c: ["#1f2a44", "#151d31", "#0f1524"],
     marks: [
@@ -1133,7 +1437,7 @@ export const SCENES: Record<string, Scene> = {
 
   /* --- arcade --- */
   snake: {
-    c: ["#1b3f33", "#122b23", "#0d201a"],
+    c: ["#c3cfb3", "#bac7aa", "#b5c2a4"],
     marks: [
       ["curve", 0, 3, 200, 0],
       ["curve", 100, 97, 200, 180],
@@ -1147,7 +1451,7 @@ export const SCENES: Record<string, Scene> = {
     ],
   },
   brickbreaker: {
-    c: ["#2e1052", "#1e0b3a", "#140726"],
+    c: ["#F3E8DB", "#EDE0CF", "#E8D9C6"],
     marks: [
       ["wall", 0, 0, 170, 0],
       ["wall", 100, 100, 170, 0, 0.045],
@@ -1172,13 +1476,20 @@ export const SCENES: Record<string, Scene> = {
       ["flag", 97, 4, 90, 6, 0.045],
     ],
   },
+  // Air Hockey "Midnight Arena" frame (Shoaib picked B, 22 Nov 2026): the dark arena, aqua on your side, pink on Hops'
+  airhockey: {
+    c: ["#0f2230", "#0b1820", "#08121a"],
+    blobs: [[8, 50, 320, "rgba(127, 231, 214, 0.09)"], [92, 50, 320, "rgba(255, 122, 168, 0.09)"]],
+    a: 0.06,
+    marks: [],
+  },
   pinball: {
-    c: ["#251f44", "#1a1631", "#131024"],
-    blobs: [[50, -8, 300, "rgba(150, 120, 255, 0.1)"]],
+    c: ["#1a2140", "#141a33", "#0f1428"],
+    blobs: [[50, -8, 300, "rgba(233, 199, 127, 0.07)"]],
+    a: 0.08,
     marks: [
-      ["bumper", 3, 4, 110, 0],
-      ["bumper", 97, 96, 110, 0],
-      ["bumper", 98, 12, 60, 0, 0.04],
+      ["stars", 3, 4, 200, 0],
+      ["stars", 97, 96, 200, 90],
     ],
   },
   /* New Year's Eve variants (bingo, quiz): a violet-navy night with gold and pink glows, sparks at the edges */
@@ -1192,21 +1503,14 @@ export const SCENES: Record<string, Scene> = {
     ],
   },
   whackamole: {
-    c: ["#2f3a26", "#20281a", "#181e13"],
+    c: ["#3a2a5a", "#241c3a", "#1d1a3a"],
     marks: [
       ["mound", 2, 100, 150, 0],
       ["mound", 98, 100, 150, 0, 0.045],
     ],
   },
-  airhockey: {
-    c: ["#1f3a4f", "#142838", "#0e1e2a"],
-    marks: [
-      ["rink", 0, 0, 220, 0],
-      ["rink", 100, 100, 220, 180],
-    ],
-  },
   dinorun: {
-    c: ["#3b2f45", "#2a2236", "#1d1826"],
+    c: ["#4a2450", "#2c1630", "#1d1020"],
     a: 0.07,
     marks: [
       ["hills", 0, 100, 240, 0, 0.06],
@@ -1214,14 +1518,15 @@ export const SCENES: Record<string, Scene> = {
       ["stars", 50, 0, 260, 0, 0.08],
     ],
   },
+  // Ping Pong "Sports Hall": warm maple light behind the room
   pingpong: {
-    c: ["#1b3558", "#132845", "#0b1a30"],
+    c: ["#d9a46a", "#c78c50", "#a9713c"],
     blobs: [
-      [50, -6, 260, "rgba(160, 205, 255, 0.10)"],
+      [50, -6, 260, "rgba(255, 240, 210, 0.18)"],
     ],
     marks: [
-      ["rally", 3, 96, 140, 0],
-      ["rally", 97, 4, 120, 180, 0.045],
+      ["rally", 3, 96, 140, 0, 0.05],
+      ["rally", 97, 4, 120, 180, 0.04],
     ],
   },
   drift: {
@@ -1258,7 +1563,6 @@ export const SCENES: Record<string, Scene> = {
   },
 
   /* --- fields drawn on a canvas (the board itself, so no motif behind the play) --- */
-  "snake-field": { c: ["#215663", "#184550", "#123842"] },
   "bubbleshooter-field": { c: ["#1f4762", "#183a52", "#122d42"] },
   "minigolf-water": {
     c: ["#2b6f7d", "#215a68", "#1a4a57"],

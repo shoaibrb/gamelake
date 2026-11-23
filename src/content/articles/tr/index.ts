@@ -1,3 +1,8 @@
+import t_how_to_play_101_okey from "./how-to-play-101-okey";
+import t_categories_game_ideas from "./categories-game-ideas";
+import t_how_to_play_color_lines from "./how-to-play-color-lines";
+import t_how_to_play_color_by_number from "./how-to-play-color-by-number";
+import t_how_to_play_categories_game from "./how-to-play-categories-game";
 import t_how_to_play_pool from "./how-to-play-pool";
 import type { TranslatedArticle } from "../types";
 import t_how_to_play_gomoku from "./how-to-play-gomoku";
@@ -242,6 +247,7 @@ import t_watermelon_game_tips from "./watermelon-game-tips";
 import t_fruit_merge_fruit_order from "./fruit-merge-fruit-order";
 
 export const translations: TranslatedArticle[] = [
+  t_how_to_play_101_okey,
   t_how_to_solve_star_battle,
   t_logic_puzzles_for_adults,
   t_what_is_a_tangram,
@@ -478,4 +484,8 @@ export const translations: TranslatedArticle[] = [
   t_escape_room_puzzles,
   t_escape_room_tips,
   t_how_to_play_pool,
+  t_how_to_play_categories_game,
+  t_how_to_play_color_by_number,
+  t_how_to_play_color_lines,
+  t_categories_game_ideas,
 ];

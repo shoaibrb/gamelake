@@ -1,0 +1,402 @@
+/* Spot the Difference (Shoaib approved the looks canvas, 21 Nov 2026): one frame, three looks worn like rewards.
+   Funny Pages: newsprint, black ink, a red crayon circle, Lilita One. Watercolour Atelier: cream paper, soft deckled
+   pictures, a terracotta brush circle, Fraunces. Clay Diorama: a peach table, chunky rounded pictures, a mint ring, Fredoka. */
+.look {
+  --sd-pic-gap: 10px;
+}
+.ink {
+  --cz-ink: #1d1a16;
+  --cz-sub: #6a6258;
+  --cz-card: rgba(255, 253, 245, 0.9);
+  --cz-line: rgba(29, 26, 22, 0.18);
+  --cz-tool: #fffdf5;
+  --cz-btn: #f2c230;
+  --cz-btn-ink: #1d1a16;
+  --cz-btn-shadow: 3px 3px 0 #1d1a16;
+  --cz-on: #d23a2a;
+  --cz-on-ink: #fff;
+  --cz-accent: #d23a2a;
+  --cz-card-a: #4a7fc8;
+  --cz-card-b: #d23a2a;
+  --cz-title: "Lilita One", var(--font-display);
+  --cz-num: "Lilita One", var(--font-display);
+  --cz-full-bg: #efe6cf;
+  --cz-end: #fffdf5;
+  --cz-end-shadow: 6px 6px 0 #1d1a16;
+  --cz-star: #f2c230;
+  --cz-star-off: rgba(29, 26, 22, 0.14);
+  --cz-go-radius: 10px;
+  --sd-ring: #d23a2a;
+  --sd-frame: 2.5px solid #1d1a16;
+  --sd-frame-shadow: 4px 4px 0 #1d1a16;
+  --sd-radius: 6px;
+  --sd-dot: #d23a2a;
+}
+.wash {
+  --cz-ink: #3b2f26;
+  --cz-sub: #7d6a58;
+  --cz-card: rgba(251, 247, 239, 0.88);
+  --cz-line: rgba(125, 90, 64, 0.18);
+  --cz-tool: rgba(251, 247, 239, 0.94);
+  --cz-btn: linear-gradient(180deg, #c8714f, #b4532a);
+  --cz-btn-ink: #fff;
+  --cz-btn-shadow: 0 4px 0 #8a3f1f;
+  --cz-on: #b4532a;
+  --cz-on-ink: #fff;
+  --cz-accent: #b4532a;
+  --cz-card-a: #6f9a5c;
+  --cz-card-b: #4f7fa8;
+  --cz-title: "Fraunces", var(--font-display);
+  --cz-num: "Fraunces", var(--font-display);
+  --cz-full-bg: #efe4d0;
+  --cz-end: linear-gradient(180deg, #fbf7ef, #f1e6d3);
+  --cz-end-shadow: 0 22px 50px rgba(59, 47, 38, 0.25);
+  --cz-star: #d6a64e;
+  --cz-star-off: rgba(59, 47, 38, 0.14);
+  --cz-go-radius: 999px;
+  --sd-ring: #b4532a;
+  --sd-frame: 6px solid #fbf7ef;
+  --sd-frame-shadow: 0 10px 24px rgba(59, 47, 38, 0.22);
+  --sd-radius: 3px;
+  --sd-dot: #b4532a;
+}
+.clay {
+  --cz-ink: #4a3f5c;
+  --cz-sub: #8a7a92;
+  --cz-card: rgba(255, 248, 240, 0.9);
+  --cz-line: rgba(74, 63, 92, 0.14);
+  --cz-tool: #fff8f0;
+  --cz-btn: linear-gradient(180deg, #43c9ad, #2bb39a);
+  --cz-btn-ink: #fff;
+  --cz-btn-shadow: 0 5px 0 #1d8a76;
+  --cz-on: #ff8a73;
+  --cz-on-ink: #fff;
+  --cz-accent: #2bb39a;
+  --cz-card-a: #7d8ae0;
+  --cz-card-b: #ff8a73;
+  --cz-title: "Fredoka", var(--font-display);
+  --cz-num: "Fredoka", var(--font-display);
+  --cz-full-bg: #ffe0c8;
+  --cz-end: linear-gradient(180deg, #fffaf4, #ffe9d8);
+  --cz-end-shadow: 0 22px 50px rgba(176, 106, 74, 0.28);
+  --cz-star: #f5c451;
+  --cz-star-off: rgba(74, 63, 92, 0.14);
+  --cz-go-radius: 18px;
+  --sd-ring: #2bb39a;
+  --sd-frame: 5px solid #fff;
+  --sd-frame-shadow: 0 8px 0 rgba(176, 106, 74, 0.25), 0 18px 30px rgba(176, 106, 74, 0.2);
+  --sd-radius: 18px;
+  --sd-dot: #2bb39a;
+}
+/* online seats and the "Hops fills empty seats" line read on paper */
+.look {
+  --surface-raised: var(--cz-tool);
+  --ink: var(--cz-ink);
+  --ink-muted: var(--cz-sub);
+}
+
+.body {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pics {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sd-pic-gap);
+  transition: filter 0.3s;
+}
+.pics[data-side] {
+  flex-direction: row;
+}
+.pic {
+  position: relative;
+  flex: none;
+  width: var(--pw);
+  aspect-ratio: 10 / 7;
+  box-sizing: border-box;
+  border: var(--sd-frame);
+  border-radius: var(--sd-radius);
+  box-shadow: var(--sd-frame-shadow);
+  overflow: hidden;
+  background: #fff;
+  cursor: crosshair;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.pic > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.pic[data-frozen] {
+  filter: saturate(0.4) brightness(1.04);
+  cursor: not-allowed;
+}
+.wash .pic {
+  /* a deckled paper edge */
+  border-radius: 3px 6px 4px 5px / 5px 3px 6px 4px;
+}
+
+.overlay {
+  pointer-events: none;
+}
+.ring {
+  fill: none;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 0.45s ease-out forwards;
+}
+.inkRing {
+  stroke: var(--sd-ring);
+  stroke-width: 3.4;
+  stroke-linecap: round;
+}
+.washRing {
+  stroke: var(--sd-ring);
+  stroke-width: 4;
+  stroke-opacity: 0.85;
+  stroke-linecap: round;
+}
+.clayHalo {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 8;
+  stroke-opacity: 0.85;
+}
+.clayRing {
+  fill: none;
+  stroke: var(--sd-ring);
+  stroke-width: 3.5;
+}
+g.ring {
+  stroke-dasharray: none;
+  animation: pop 0.4s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes pop {
+  from {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+}
+.cross path {
+  fill: none;
+  stroke: #d23a2a;
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  animation: cross 0.9s ease-out forwards;
+}
+@keyframes cross {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  15% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.hint circle {
+  fill: rgba(255, 214, 102, 0.16);
+  stroke: #f2b632;
+  stroke-width: 2.5;
+  stroke-dasharray: 6 5;
+}
+.hint .hintPulse {
+  fill: none;
+  stroke-dasharray: none;
+  stroke-opacity: 0.6;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulse 1.4s ease-out infinite;
+}
+@keyframes pulse {
+  from {
+    transform: scale(0.85);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1.25);
+    opacity: 0;
+  }
+}
+
+.countIn {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font: 400 clamp(64px, 18vmin, 140px) / 1 var(--cz-num);
+  color: var(--cz-ink);
+  text-shadow: 0 4px 0 rgba(255, 255, 255, 0.7);
+  pointer-events: none;
+}
+
+.dots {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 34px;
+  padding: 4px 0;
+}
+.dots i {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--cz-line);
+  background: var(--cz-card);
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+.ink .dots i {
+  border-color: #1d1a16;
+}
+.dots i[data-on] {
+  background: var(--sd-dot);
+  border-color: var(--sd-dot);
+  transform: scale(1.12);
+}
+.missCount {
+  margin-left: 8px;
+  font: 600 13px/1 var(--font-body);
+  color: var(--cz-sub);
+}
+.onlineDock {
+  width: 100%;
+}
+
+/* the start card: two small framed pictures, the right one circled */
+.hero {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  padding: 4px 0 2px;
+}
+.heroPic {
+  position: relative;
+  width: 92px;
+  aspect-ratio: 10 / 7;
+  border: var(--sd-frame);
+  border-radius: var(--sd-radius);
+  box-shadow: var(--sd-frame-shadow);
+  background: linear-gradient(180deg, #bfe0f0 0 62%, #d9b27c 62%);
+}
+.wash .heroPic {
+  background: linear-gradient(180deg, #a9cde0 0 62%, #d8b98c 62%);
+  border-width: 4px;
+}
+.clay .heroPic {
+  background: linear-gradient(180deg, #bfe1f0 0 62%, #e8c39e 62%);
+  border-width: 4px;
+}
+.heroPic i {
+  position: absolute;
+  border-radius: 50%;
+}
+.heroPic i:first-child {
+  left: 16%;
+  top: 18%;
+  width: 22%;
+  aspect-ratio: 1;
+  background: #f2c230;
+}
+.heroPic i:nth-child(2) {
+  right: 16%;
+  bottom: 14%;
+  width: 26%;
+  height: 34%;
+  border-radius: 4px;
+  background: #4a7fc8;
+}
+.heroPic i[data-diff] {
+  background: #d9473a;
+}
+.ink .heroPic i {
+  outline: 1.5px solid #1d1a16;
+}
+.heroPic u {
+  position: absolute;
+  right: 4%;
+  bottom: 2%;
+  width: 46%;
+  height: 62%;
+  border: 3px solid var(--sd-ring);
+  border-radius: 50%;
+  transform: rotate(-8deg);
+}
+
+/* the look picker under the difficulty */
+.looks {
+  display: grid;
+  gap: 8px;
+}
+.lookRow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.lookTile {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 10px 6px 8px;
+  border: 2px solid var(--cz-line);
+  border-radius: 14px;
+  background: var(--cz-card);
+  color: var(--cz-ink);
+  cursor: pointer;
+  font: inherit;
+}
+.lookTile b {
+  font: 700 12.5px/1.15 var(--font-body);
+  text-align: center;
+}
+.lookTile small {
+  font: 600 11px/1.1 var(--font-body);
+  color: var(--cz-sub);
+}
+.lookTile[data-on] {
+  border-color: var(--cz-accent);
+  box-shadow: 0 0 0 2px var(--cz-accent) inset;
+}
+.lookTile[data-locked] {
+  opacity: 0.55;
+  cursor: default;
+}
+.lookTile:focus-visible {
+  outline: 3px solid var(--cz-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring,
+  g.ring,
+  .cross path,
+  .hint .hintPulse {
+    animation-duration: 0.01s;
+  }
+}

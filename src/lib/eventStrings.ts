@@ -186,6 +186,21 @@ const holiday2026: Per = {
     toGo: (n) => `あと${n}日`,
     name: "ホリデー2026",
   },
+  ko: {
+    kicker: "연말 이벤트",
+    title: (n) => `12월에 ${n}일 플레이하기`,
+    soFar: (n) => `어떤 데일리든 돼요. 지금까지 ${n}일.`,
+    endsIn: (d) => (d <= 1 ? "마지막 날!" : `${d}일 뒤 종료`),
+    cta: "오늘의 데일리 하기",
+    doneToday: "오늘 인정 ✓",
+    rewards: "보상",
+    tab: "연말",
+    note: "2026년 12월에만. 받은 보상은 계속 내 거예요.",
+    limited: "한정",
+    days: (n) => `${n}일`,
+    toGo: (n) => `${n}일 남음`,
+    name: "연말 2026",
+  },
 };
 
 export const eventStrings: Record<string, Per> = { holiday2026 };

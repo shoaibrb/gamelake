@@ -38,7 +38,7 @@ const article: TranslatedArticle = {
               "CLUBS"
             ]
           },
-          "alt": "Aperturas en el tablero VIAJE: E en turquesa con PONER, I en naranja y A en turquesa con MITAD; CLUBS, todo oscuro.",
+          "alt": "Aperturas en el tablero VIAJE: E en amarillo con PONER, I en verde y A en amarilla con MITAD; CLUBS, todo oscuro.",
           "caption": "En VIAJE, las tres aperturas encuentran la I en la posición 2 y muestran que la E y la A están en otro sitio."
         }
       ]
@@ -57,7 +57,7 @@ const article: TranslatedArticle = {
       "blocks": [
         {
           "type": "p",
-          "text": "En el teclado de 8 palabras cada tecla tiene ocho pequeños parches, uno por tablero, en dos filas de cuatro. Mira una tecla antes de usarla: una letra oscura en casi todos los tableros solo vale la pena donde está en naranja o turquesa."
+          "text": "En el teclado de 8 palabras cada tecla tiene ocho pequeños parches, uno por tablero, en dos filas de cuatro. Mira una tecla antes de usarla: una letra oscura en casi todos los tableros solo vale la pena donde está en verde o amarilla."
         }
       ]
     },
@@ -91,7 +91,7 @@ const article: TranslatedArticle = {
     ],
     [
       "¿Cómo decido qué tablero resolver después?",
-      "Elige el que tenga menos palabras posibles, normalmente el que tiene más casillas naranjas."
+      "Elige el que tenga menos palabras posibles, normalmente el que tiene más casillas verdes."
     ],
     [
       "¿Es más difícil 8 palabras que 4?",

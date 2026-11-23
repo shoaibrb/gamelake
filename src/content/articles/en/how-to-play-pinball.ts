@@ -30,7 +30,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "Every table is different, but most share the same basic parts. Here they are on GameLake's Midnight Lake table:",
+          text: "Every table is different, but most share the same basic parts. Here they are on GameLake's Midnight Sky table:",
         },
         {
           type: "diagram",
@@ -50,7 +50,7 @@ const article: Article = {
               "drain",
             ],
           },
-          alt: "GameLake's Midnight Lake pinball table seen from above. At the top, four lanes marked L, A, K and E, with three lantern bumpers below them. On the left, Reed Bay: a walled chamber with three small bumpers inside and a wide mouth that faces the right flipper. A lane runs up each side of the table and round the top: the left orbit, with a spinner in it, and on the right the Lighthouse lane, each with a scoop hole at its foot. Right of centre, the round Whirlpool hole, with four targets marked M, O, O and N on the wall beside it. In the middle, a row of three drop targets. Near the bottom, the multiplier lights, two slingshots above two lime-green flippers, an inlane and an outlane on each side, and the drain between the flippers.",
+          alt: "GameLake's Midnight Sky pinball table seen from above. At the top, four lanes marked S, T, A and R, with three planet bumpers below them. On the left, Comet Bay: a walled chamber with three small bumpers inside and a wide mouth that faces the right flipper. A lane runs up each side of the table and round the top: the left orbit, with a spinner in it, and on the right the Telescope lane, each with a scoop hole at its foot. Right of centre, the round Nebula hole, with four targets marked M, O, O and N on the wall beside it. In the middle, a row of three drop targets. Near the bottom, the multiplier lights, two slingshots above two ivory flippers, an inlane and an outlane on each side, and the drain between the flippers.",
           caption:
             "The main parts of the table. The shooter lane with the plunger runs up the right-hand side.",
         },
@@ -59,13 +59,13 @@ const article: Article = {
           items: [
             "**Plunger and shooter lane:** the spring on the right that launches each new ball.",
             "**Flippers:** your controls. Each one swings up when you press its button.",
-            "**Bumpers:** round posts that kick the ball away when it touches them. Here, three glowing lanterns under the top lanes and three small ones inside Reed Bay.",
+            "**Bumpers:** round posts that kick the ball away when it touches them. Here, three glowing planets under the top lanes and three small ones inside Comet Bay.",
             "**Slingshots:** the triangles above the flippers. Their rubber sides kick the ball across the table.",
-            "**Lanes and rollovers:** narrow channels the ball rolls through. Here, the four L-A-K-E lanes at the top.",
-            "**Orbits:** lanes that run up the sides of the table and round the top. The left orbit has a spinner in it; the right one is the Lighthouse lane. At the foot of each sits a **scoop**: a ball that rolls onto its dashed plate drops in and is fired straight up the lane. A ball shot up one orbit comes back down the other, rolling past that lane's scoop.",
-            "**Reed Bay:** a walled pocket on the left with three small bumpers inside. Its wide mouth faces the right flipper, and a shot into it is worth a lot.",
+            "**Lanes and rollovers:** narrow channels the ball rolls through. Here, the four S-T-A-R lanes at the top.",
+            "**Orbits:** lanes that run up the sides of the table and round the top. The left orbit has a spinner in it; the right one is the Telescope lane. At the foot of each sits a **scoop**: a ball that rolls onto its dashed plate drops in and is fired straight up the lane. A ball shot up one orbit comes back down the other, rolling past that lane's scoop.",
+            "**Comet Bay:** a walled pocket on the left with three small bumpers inside. Its wide mouth faces the right flipper, and a shot into it is worth a lot.",
             "**Targets:** things to hit. Stand-up targets (M, O, O and N, on the right) stay put; drop targets (the three in the middle) fall down when hit.",
-            "**Lock hole:** a hole that holds the ball. On this table it's the Whirlpool, right of centre. It catches the ball every time, holds it for a moment and shoots it back to the left flipper; with all three drop targets down it locks the ball instead.",
+            "**Lock hole:** a hole that holds the ball. On this table it's the Nebula, right of centre. It catches the ball every time, holds it for a moment and shoots it back to the left flipper; with all three drop targets down it locks the ball instead.",
             "**Spinner:** the flap across the left orbit. It spins as the ball passes and scores for every turn.",
             "**Inlanes, outlanes and the drain:** the channels at the bottom. Inlanes feed the ball back to a flipper; the outlanes on the outer sides and the gap between the flippers lose it.",
           ],
@@ -150,22 +150,22 @@ const article: Article = {
           rows: [
             ["Slingshot", "30"],
             ["Spinner", "50 for every turn"],
-            ["Lantern bumper", "100, 50 or 25 (each lantern pays its own amount)"],
-            ["Reed Bay bumper", "50"],
-            ["Drop target", "400 (all three: +2,000 and the Whirlpool lock lights)"],
+            ["Planet bumper", "100, 50 or 25 (each planet pays its own amount)"],
+            ["Comet Bay bumper", "50"],
+            ["Drop target", "400 (all three: +2,000 and the Nebula lock lights)"],
             [
               "M, O, O or N target",
               "500 when it lights (all four: +2,500 and both kickbacks light)",
             ],
             [
-              "Top L-A-K-E lane",
+              "Top S-T-A-R lane",
               "500 when it lights (all four: +1,500 and the multiplier goes up)",
             ],
             ["Left orbit", "1,000 (3,000 during multiball)"],
-            ["Shot into Reed Bay", "1,500 (3,000 during multiball)"],
-            ["Lighthouse lane", "2,000 (4,000 during multiball)"],
+            ["Shot into Comet Bay", "1,500 (3,000 during multiball)"],
+            ["Telescope lane", "2,000 (4,000 during multiball)"],
             [
-              "Whirlpool",
+              "Nebula",
               "1,000; with the lock lit, 1,500 for a lock and 5,000 when it starts multiball; 7,500 for a jackpot",
             ],
             ["Skill shot", "5,000"],
@@ -195,14 +195,14 @@ const article: Article = {
           type: "table",
           head: ["Mission", "What to do", "Bonus"],
           rows: [
-            ["1", "Light all four L-A-K-E lanes", "5,000"],
-            ["2", "Bounce off the Reed Bay bumpers 25 times", "7,500"],
-            ["3", "Lock 3 balls in the Whirlpool", "10,000"],
-            ["4", "Make the Lighthouse lane 5 times", "15,000"],
+            ["1", "Light all four S-T-A-R lanes", "5,000"],
+            ["2", "Bounce off the Comet Bay bumpers 25 times", "7,500"],
+            ["3", "Lock 3 balls in the Nebula", "10,000"],
+            ["4", "Make the Telescope lane 5 times", "15,000"],
             ["5", "Spell M-O-O-N with the targets on the right", "20,000"],
             [
               "6",
-              "Midnight Lake: 3 big shots (the orbits, Reed Bay or the Whirlpool) in 40 seconds, each worth 10,000",
+              "Midnight Sky: 3 big shots (the orbits, Comet Bay or the Nebula) in 40 seconds, each worth 10,000",
               "50,000",
             ],
           ],
@@ -236,11 +236,11 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "Multiball means more than one ball on the table at once, and it's where the biggest scores are. Knock down the **three drop targets** to light the lock in the **Whirlpool**, then shoot the ball into it to lock it. The targets come back up after each lock. Lock a third ball and two more balls launch, with 12 seconds of ball save to settle in.",
+          text: "Multiball means more than one ball on the table at once, and it's where the biggest scores are. Knock down the **three drop targets** to light the lock in the **Nebula**, then shoot the ball into it to lock it. The targets come back up after each lock. Lock a third ball and two more balls launch, with 12 seconds of ball save to settle in.",
         },
         {
           type: "p",
-          text: "Multiball starts with the **jackpot** lit: shoot the Whirlpool for 7,500 points (times your multiplier). After a jackpot, make an orbit or a shot into Reed Bay to light it again. Those shots also pay more while multiball lasts. It ends when you're down to one ball.",
+          text: "Multiball starts with the **jackpot** lit: shoot the Nebula for 7,500 points (times your multiplier). After a jackpot, make an orbit or a shot into Comet Bay to light it again. Those shots also pay more while multiball lasts. It ends when you're down to one ball.",
         },
       ],
     },
@@ -290,7 +290,7 @@ const article: Article = {
     ],
     [
       "What is multiball in pinball?",
-      "Multiball is a mode with two or more balls in play at once, usually with jackpots worth far more than normal shots. On GameLake you start it by locking three balls in the Whirlpool, which takes a lock while the three drop targets are down.",
+      "Multiball is a mode with two or more balls in play at once, usually with jackpots worth far more than normal shots. On GameLake you start it by locking three balls in the Nebula, which takes a lock while the three drop targets are down.",
     ],
     [
       "Can I play pinball on my phone?",

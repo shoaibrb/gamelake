@@ -226,7 +226,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Nel [Tris di GameLake](/it/giochi/tris/) tu giochi con la X corallo e Hops con la O verde acqua, e dopo ogni partita la prima mossa si scambia, così ti alleni su entrambi i lati di ogni apertura. A livello **Facile** Hops fa una mossa a caso più spesso che no, e a **Medio** circa una mossa su quattro è casuale, quindi sono i livelli in cui le trappole di questa guida rendono di più. **Difficile** esamina ogni posizione, quindi un pareggio lì significa che hai difeso alla perfezione. Puoi anche scegliere **Sfida un amico** e provare l'apertura sul lato con una persona vera.",
+          text: "Nel [Tris di GameLake](/it/giochi/tris/) tu giochi con la X di gesso bianco e Hops con la O di gesso giallo, e dopo ogni partita la prima mossa si scambia, così ti alleni su entrambi i lati di ogni apertura. A livello **Facile** Hops fa una mossa a caso più spesso che no, e a **Medio** circa una mossa su quattro è casuale, quindi sono i livelli in cui le trappole di questa guida rendono di più. **Difficile** esamina ogni posizione, quindi un pareggio lì significa che hai difeso alla perfezione. Puoi anche scegliere **Sfida un amico** e provare l'apertura sul lato con una persona vera.",
         },
       ],
     },

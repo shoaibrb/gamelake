@@ -45,12 +45,12 @@ const es: LegalSet = {
   privacy: {
     title: "Política de privacidad",
     description: "Qué guarda GameLake en tu dispositivo y en nuestros servidores, por qué, cuánto tiempo, tus opciones y derechos, y cómo eliminarlo.",
-    updated: "2026-11-18",
+    updated: "2026-11-21",
     sections: [
       {
         heading: "En resumen",
         body: [
-          "GameLake recopila lo mínimo posible. No necesitas darnos tu nombre ni tu correo electrónico para jugar. No vendemos tus datos, no usamos publicidad ni cookies de seguimiento, y puedes eliminar tu cuenta y tus puntuaciones en cualquier momento.",
+          "GameLake recopila lo mínimo posible. No necesitas darnos tu nombre ni tu correo electrónico para jugar. No vendemos tus datos y puedes eliminar tu cuenta y tus puntuaciones en cualquier momento. Los juegos nunca muestran anuncios; nuestras guías pueden mostrar anuncios de Google, que solo usan cookies con tu consentimiento cuando la ley lo exige.",
         ],
       },
       {
@@ -61,6 +61,7 @@ const es: LegalSet = {
         heading: "Qué se guarda en tu dispositivo",
         body: [
           "Para que los juegos funcionen, guardamos algunas cosas en el almacenamiento local de tu navegador: tu progreso y tus partidas guardadas, ajustes como el sonido, tu nivel, tu XP y los premios que usas y, cuando terminas una partida, una clave de sesión aleatoria que vincula este dispositivo con tu jugador invitado o tu cuenta.",
+          "Mientras una pestaña está abierta, también guarda un breve marcador de los datos más recientes que ha recibido de nuestra base de datos, para que las páginas que abras después muestren tus últimas puntuaciones y ajustes. No contiene nada sobre ti y se borra al cerrar la pestaña.",
           "Esto se queda en tu dispositivo. Puedes eliminarlo en cualquier momento borrando los datos de este sitio en tu navegador.",
         ],
       },
@@ -68,7 +69,7 @@ const es: LegalSet = {
         heading: "Qué se guarda en nuestros servidores",
         body: [
           "Perfil de jugador: un ID de jugador aleatorio, tu apodo (uno aleatorio como \"Ripple902\" hasta que lo cambies), tu nivel, los premios que usas y tu progreso en los juegos, para poder restaurarlo en otro dispositivo. También guardamos un país aproximado (un código de dos letras de Cloudflare, nunca tu IP ni tu ciudad), que ve nuestro equipo junto a tu perfil.",
-          "Cuenta (solo si creas una): tu nombre de usuario y una contraseña cifrada de forma segura mediante hash. Nunca guardamos tu contraseña en sí y no pedimos ninguna dirección de correo electrónico.",
+          "Cuenta (solo si creas una): tu nombre de usuario y una contraseña cifrada de forma segura mediante hash. Nunca guardamos tu contraseña en sí y no pedimos ninguna dirección de correo electrónico. Si no puedes entrar en tu cuenta, nuestro equipo puede crear un enlace de un solo uso (sirve una vez, durante 24 horas) para que elijas una contraseña nueva; nunca la vemos. Guardamos una nota de los cambios que nuestro equipo hace en una cuenta, como una puntuación corregida o una recompensa regalada, hasta que la cuenta se borra.",
           "Puntuaciones: el juego, el modo, la puntuación, si ganaste y cuándo jugaste, para que funcionen las clasificaciones y tu historial. Tu apodo, tu nivel, tu marco y tu título se muestran públicamente en las clasificaciones.",
           "Recuentos de uso anónimos: cada día contamos cuántas veces se abren las páginas y cuántas partidas se empiezan y se terminan, por idioma y tipo de dispositivo (teléfono, tableta o computadora). Estos recuentos no están vinculados a ti, a tu dispositivo ni a tu dirección IP. Para distinguir visitantes de páginas vistas, cada visita recibe además un código diario: un código de un solo sentido creado a partir de tu dirección IP y tu tipo de navegador, mezclados con una clave aleatoria que cambia cada día y luego se borra. Nunca guardamos la dirección IP; el código no permite identificarte, cambia de un día a otro y se borra a los 35 días.",
           "Actividad de visitas y partidas: durante una visita registramos qué juegos abres, empiezas, terminas o dejas, cuánto tiempo juegas de forma activa (solo mientras la página está abierta y la estás usando) y si compartes un juego, invitas a alguien o pides la revancha, junto con el código de país, el tipo de dispositivo, el idioma y de dónde llegaste (por ejemplo, un buscador, la app que abrió el enlace o las etiquetas de campaña del enlace) y la página por la que entraste. Si tienes una cuenta o un perfil de invitado, esto se vincula a él para que nuestro equipo pueda ver la actividad de un jugador. Para contar a quienes vuelven usamos una cookie, gl_v, con un código aleatorio. Solo se envía a nuestra dirección de recuento, dura 13 meses y se renueva cuando vuelves. Donde la ley exige consentimiento (UE/EEE, Reino Unido, Suiza, Turquía y Brasil), solo se crea si aceptas en el aviso de cookies, y nunca si tu navegador envía la señal Global Privacy Control; si después la rechazas, se borra en tu siguiente visita. Para dejar fuera a los bots también comprobamos si una visita llega desde la red de un centro de datos. Estos registros se borran a los 13 meses. También contamos cuándo se muestra o se toca el logotipo o el botón de un patrocinador, y cuándo se consigue o se usa una recompensa patrocinada, para dar totales a los patrocinadores; ellos nunca saben quién eres.",
@@ -80,8 +81,9 @@ const es: LegalSet = {
         heading: "Chat en mesas privadas",
         body: [
           "En las mesas que abres con el enlace de un amigo, los jugadores con cuenta que han terminado 3 partidas online pueden escribir mensajes; las mesas de partida rápida solo tienen emotes predefinidos. El chat es para mayores de 13 años.",
-          "Guardamos cada mensaje escrito con tu ID de jugador, tu nombre de usuario, el código de la mesa, el juego y la hora, incluidos los mensajes que nuestro filtro automático bloqueó (nunca se muestran a nadie). Los guardamos 30 días para poder revisar reportes y proteger a los jugadores, y luego los borramos.",
+          "Guardamos cada mensaje escrito con tu ID de jugador, tu nombre de usuario, el código de la mesa, el juego y la hora, incluidos los mensajes que nuestro filtro automático bloqueó (nunca se muestran a nadie). Los guardamos 30 días para poder revisar reportes y proteger a los jugadores, y luego los borramos. Si un jugador es reportado, advertido, silenciado o bloqueado, sus mensajes se guardan con ese caso hasta 1 año.",
           "Si alguien reporta a un jugador, el reporte guarda una copia de los mensajes recientes de la mesa. Los reportes, silencios y bloqueos, y cualquier apelación que envíes, se guardan 1 año como registro de cómo los gestionamos, y pueden compartirse con las autoridades si la ley lo exige. Ocultar los mensajes de alguien solo cambia tu pantalla y no se guarda.",
+          "Para que los jugadores bloqueados no puedan simplemente crear otra cuenta, también guardamos una huella codificada de la red desde la que escribes: un hash cifrado con clave y de un solo sentido de tu dirección IP (la dirección nunca se guarda). Se borra a los 30 días. Si se bloquea una cuenta, las huellas de sus redes se guardan mientras dure el bloqueo, como máximo 30 días, y una cuenta nueva creada después del bloqueo que escriba desde una de ellas queda retenida hasta que la revisemos. Las cuentas creadas antes del bloqueo nunca se ven afectadas.",
           "El filtro y los silencios automáticos funcionan en nuestros servidores; una persona de nuestro equipo revisa los reportes y las apelaciones. Puedes apelar un silencio o un bloqueo una vez desde el chat.",
         ],
       },
@@ -108,13 +110,21 @@ const es: LegalSet = {
       {
         heading: "Cookies",
         body: [
-          "GameLake no usa cookies para jugar. Establecemos una cookie de seguridad para los administradores del sitio. También usamos Google Analytics (Google Ireland Limited y Google LLC), que establece las cookies _ga y _ga_ seguida de un código. Duran hasta 2 años y nos ayudan a ver qué páginas y juegos se usan, con tu dirección IP anonimizada. Donde la ley exige tu consentimiento (UE/EEE, Reino Unido, Suiza, Turquía y Brasil) te preguntamos una sola vez, con un aviso pequeño, y no se carga nada de Google si no aceptas; \"Rechazar\" funciona igual que \"Aceptar\". En el resto de lugares, incluido Estados Unidos, Google Analytics funciona salvo que lo rechaces. En todas partes puedes cambiar tu elección cuando quieras en \"Ajustes de cookies\", al pie de la página (al rechazar se borran las cookies), y respetamos la señal Global Privacy Control de tu navegador. Si en el futuro añadimos publicidad, te pediremos tu consentimiento cuando la ley lo exija y antes actualizaremos esta política. Nuestro propio contador de visitas también usa una cookie, gl_v (un código aleatorio para contar a quienes vuelven, 13 meses), con las mismas reglas de consentimiento.",
+          "GameLake no usa cookies para jugar. Establecemos una cookie de seguridad para los administradores del sitio. También usamos Google Analytics (Google Ireland Limited y Google LLC), que establece las cookies _ga y _ga_ seguida de un código. Duran hasta 2 años y nos ayudan a ver qué páginas y juegos se usan, con tu dirección IP anonimizada. Donde la ley exige tu consentimiento (UE/EEE, Reino Unido, Suiza, Turquía y Brasil) te preguntamos una sola vez, con un aviso pequeño, y no se carga nada de Google si no aceptas; \"Rechazar\" funciona igual que \"Aceptar\". En el resto de lugares, incluido Estados Unidos, Google Analytics funciona salvo que lo rechaces. En todas partes puedes cambiar tu elección cuando quieras en \"Ajustes de cookies\", al pie de la página (al rechazar se borran las cookies), y respetamos la señal Global Privacy Control de tu navegador. En la UE/EEE, el Reino Unido y Suiza, este aviso puede ser el mensaje de consentimiento de Google, que también pregunta por los anuncios de nuestras guías (ver \"Anuncios en las guías\"). Nuestro propio contador de visitas también usa una cookie, gl_v (un código aleatorio para contar a quienes vuelven, 13 meses), con las mismas reglas de consentimiento.",
+        ],
+      },
+      {
+        heading: "Anuncios en las guías",
+        body: [
+          "Nuestras guías de estrategia pueden mostrar anuncios de Google AdSense (Google Ireland Limited y Google LLC). Los juegos, las páginas de juego y la página de inicio nunca muestran anuncios. En las guías, Google y sus socios publicitarios pueden usar cookies y tecnologías similares para mostrar anuncios, limitar cuántas veces los ves, medirlos y evitar el fraude y, si lo permites, elegir anuncios según tus intereses. Google actúa como responsable independiente de este tratamiento; puedes ver cómo usa los datos en [policies.google.com/technologies/partner-sites](https://policies.google.com/technologies/partner-sites).",
+          "En la UE/EEE, el Reino Unido y Suiza te pedimos el consentimiento con el mensaje de Google, que enumera las finalidades y los socios publicitarios; puedes aceptar, rechazar o elegir, y cambiar de opinión cuando quieras en \"Ajustes de cookies\", al pie de la página. Si rechazas, las guías pueden seguir mostrando anuncios básicos que no usan cookies para crear un perfil tuyo. En Estados Unidos puedes desactivar los anuncios personalizados con el enlace de privacidad que Google muestra en las guías o en cualquier momento en [myadcenter.google.com](https://myadcenter.google.com).",
         ],
       },
       {
         heading: "Quién más trata los datos",
         body: [
           "El sitio está alojado en Cloudflare, que entrega las páginas y almacena la base de datos. Como cualquier proveedor de alojamiento web, Cloudflare trata tu dirección IP para entregar el sitio y protegerlo de ataques. Si aceptas las cookies de analítica, Google (Google Analytics) también recibe tus visitas a páginas y una dirección IP anonimizada, y actúa como nuestro encargado del tratamiento; los datos pueden transferirse fuera de tu país con las garantías estándar de Google. Aparte de eso, no compartimos tus datos con nadie más.",
+          "En las guías, Google (AdSense) y los socios publicitarios que aparecen en el mensaje de consentimiento de Google reciben datos como tu dirección IP y datos del dispositivo para mostrar y medir anuncios, como se explica en \"Anuncios en las guías\".",
         ],
       },
       {
@@ -144,7 +154,7 @@ const es: LegalSet = {
   terms: {
     title: "Condiciones de uso",
     description: "Las reglas sencillas para usar GameLake: cuentas y apodos, juego limpio, nuestro contenido, incrustar nuestros juegos, envíos de juegos y cambios.",
-    updated: "2026-11-18",
+    updated: "2026-11-21",
     sections: [
       {
         heading: "Uso de GameLake",
@@ -168,7 +178,7 @@ const es: LegalSet = {
         heading: "Chat",
         body: [
           "Sé amable. Nada de insultos, odio, contenido sexual, amenazas, spam ni anuncios, y nunca pidas ni compartas datos personales (nombres reales, direcciones, teléfonos, redes sociales u otras apps). No intentes saltarte el filtro.",
-          "Los mensajes que rompen estas reglas se bloquean automáticamente, y repetirlos te silencia: 2 en 10 minutos, una hora; un tercero en un día, 24 horas. Los reportes de 2 personas te silencian hasta que lo revisemos. Podemos advertir, silenciar o bloquear a cualquiera en el chat, o cerrar su cuenta; 3 advertencias o silencios confirmados en un año suponen un bloqueo de chat de 7 días. Puedes apelar una vez desde el chat.",
+          "Los mensajes que rompen estas reglas se bloquean automáticamente, y repetirlos te silencia: 2 en 10 minutos, una hora; un tercero en un día, 24 horas. Los reportes de 2 personas te silencian hasta que lo revisemos. Podemos advertir, silenciar o bloquear a cualquiera en el chat, o cerrar su cuenta; 3 advertencias o silencios confirmados en un año suponen un bloqueo de chat de 7 días. Puedes apelar una vez desde el chat. No está permitido crear una cuenta nueva para saltarse un bloqueo: las cuentas nuevas que chatean desde la red de un jugador bloqueado quedan retenidas hasta que lo revisemos.",
         ],
       },
       {

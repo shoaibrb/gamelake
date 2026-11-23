@@ -1,6 +1,6 @@
 import type { TranslatedArticle } from "../types";
 
-const pond = (seat: number) => [-1, -1, -1, -1].map((p) => ({ seat, p }));
+const yard = (seat: number) => [-1, -1, -1, -1].map((p) => ({ seat, p }));
 
 const article: TranslatedArticle = {
   source: "how-to-play-ludo",
@@ -20,7 +20,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Brädet är en korsformad bana med **52 rutor** som går runt fyra färgade baser (på GameLake är det fyra dammar). Varje spelare har fyra pjäser som väntar i sin bas. Bredvid varje bas ligger färgens **startruta**, och från brädets kant leder en **målgång** med fem rutor i din färg till triangeln i mitten.",
+          text: "Brädet är en korsformad bana med **52 rutor** som går runt fyra färgade baser. Varje spelare har fyra pjäser som väntar i sin bas. Bredvid varje bas ligger färgens **startruta**, och från brädets kant leder en **målgång** med fem rutor i din färg till triangeln i mitten.",
         },
         {
           type: "p",
@@ -35,15 +35,15 @@ const article: TranslatedArticle = {
               { seat: 0, p: -1 },
               { seat: 0, p: -1 },
               { seat: 0, p: -1 },
-              ...pond(1),
-              ...pond(2),
-              ...pond(3),
+              ...yard(1),
+              ...yard(2),
+              ...yard(3),
             ],
             route: { seat: 0, from: 0, to: 55 },
           },
-          alt: "Ett fiabräde med fyra färgade dammar. En rosa pjäs står på den rosa startrutan under mitten, och limegröna prickar visar dess väg uppåt och medsols runt hela banan, sedan upp längs den rosa målgången mot mitten.",
+          alt: "Ett fiabräde med fyra färgade bon. En röd pjäs står på den röda startrutan under mitten, och limegröna prickar visar dess väg uppåt och medsols runt hela banan, sedan upp längs den röda målgången mot mitten.",
           caption:
-            "Rosas resa: från startrutan, medsols hela varvet runt och sedan upp längs den rosa målgången till mitten.",
+            "Den rödas resa: från startrutan, medsols hela varvet runt och sedan upp längs den röda målgången till mitten.",
         },
       ],
     },
@@ -70,13 +70,13 @@ const article: TranslatedArticle = {
               { seat: 0, p: 8 },
               { seat: 2, p: 34 },
               { seat: 1, p: 4 },
-              ...pond(3),
+              ...yard(3),
             ],
             showSafe: true,
           },
-          alt: "Fiabrädet med åtta rutor ringade i lime: de fyra färgade startrutorna och de fyra stjärnrutorna. En rosa och en gul pjäs delar stjärnan på brädets vänstra arm.",
+          alt: "Fiabrädet med åtta rutor ringade i lime: de fyra färgade startrutorna och de fyra stjärnrutorna. En röd och en gul pjäs delar stjärnan på brädets vänstra arm.",
           caption:
-            "De åtta säkra rutorna: fyra startrutor och fyra stjärnor. Rosa och gul kan dela stjärnan, och ingen av dem kan slås ut där.",
+            "De åtta säkra rutorna: fyra startrutor och fyra stjärnor. Röd och gul kan dela stjärnan, och ingen av dem kan slås ut där.",
         },
       ],
     },
@@ -124,9 +124,9 @@ const article: TranslatedArticle = {
             route: { seat: 0, from: 7, to: 8 },
             window: { c: 0, r: 5, w: 9, h: 7 },
           },
-          alt: "En del av fiabrädet. En blå pjäs står på banan och de fem vanliga rutorna framför den är ringade i orange. En rosa pjäs står på en av dem, och en limegrön ring markerar stjärnan strax framför.",
+          alt: "En del av fiabrädet. En blå pjäs står på banan och de fem vanliga rutorna framför den är ringade i orange. En röd pjäs står på en av dem, och en limegrön ring markerar stjärnan strax framför.",
           caption:
-            "Den blå pjäsen når de orange rutorna med ett slag, så rosa är i fara. En etta flyttar rosa till stjärnan (limegrön ring), där blå inte kan slå ut den.",
+            "Den blå pjäsen når de orange rutorna med ett slag, så röd är i fara. En etta flyttar röd till stjärnan (limegrön ring), där blå inte kan slå ut den.",
         },
         {
           type: "h3",
@@ -163,7 +163,7 @@ const article: TranslatedArticle = {
             route: { seat: 0, from: 53, to: 56 },
             window: { c: 3, r: 6, w: 9, h: 9 },
           },
-          alt: "Nederdelen av fiabrädet. En rosa pjäs står två rutor upp i den rosa målgången, med limegröna prickar och en ring som markerar de sista tre stegen in i mitten.",
+          alt: "Nederdelen av fiabrädet. En röd pjäs står två rutor upp i den röda målgången, med limegröna prickar och en ring som markerar de sista tre stegen in i mitten.",
           caption:
             "Den här pjäsen behöver exakt 3 för att komma hem. Alla andra slag är bättre att använda på en pjäs som fortfarande är ute på banan.",
         },

@@ -11,7 +11,7 @@ import {
 import { Arrow, C, Svg } from "./Diagram";
 
 /*
- * Dino Run diagrams: a side view of the lakeshore in the game's own units (x right, heights up
+ * Dino Run diagrams: a side view of the volcano trail ("Volcano Sunset") in the game's own units (x right, heights up
  * from the ground), with the coral dino, reeds, rocks, logs and dragonflies drawn as in the game,
  * and jump arcs worked out with the game's real jump physics.
  */
@@ -60,9 +60,9 @@ function Dino({
   faded?: boolean;
 }) {
   const ink = C.ink;
-  const body = "#FF8A57";
-  const belly = "#FFE3B8";
-  const spike = "#FFC94D";
+  const body = "#5FBF6A";
+  const belly = "#C8EEB0";
+  const spike = "#F28A2A";
   const stroke = ink;
   const sw = 2.2;
   const y = Y(h);
@@ -255,7 +255,7 @@ function Obstacle({ o }: { o: Ob }) {
             <g key={i}>
               <path
                 d={`M${cx - 1} ${GROUND_Y} Q${cx - 9} ${Y(hh * 0.4)} ${cx - 11 + i * 2} ${Y(hh * 0.7)} Q${cx - 3} ${Y(hh * 0.4)} ${cx + 2} ${GROUND_Y}Z`}
-                fill={"#4FAE3E"}
+                fill={"#7A9A44"}
                 stroke={ink}
                 strokeWidth={2}
               />
@@ -273,7 +273,7 @@ function Obstacle({ o }: { o: Ob }) {
                   y1={GROUND_Y}
                   x2={cx}
                   y2={Y(hh - 2)}
-                  stroke="#6FC653"
+                  stroke="#94B456"
                   strokeWidth={2.4}
                 />
               )}
@@ -299,7 +299,7 @@ function Obstacle({ o }: { o: Ob }) {
     return (
       <path
         d={`M${o.x} ${GROUND_Y} Q${o.x - 1} ${Y(h * 0.75)} ${o.x + w * 0.35} ${Y(h)} Q${o.x + w * 0.8} ${Y(h + 2)} ${o.x + w} ${Y(h * 0.35)} Q${o.x + w + 2} ${Y(2)} ${o.x + w} ${GROUND_Y}Z`}
-        fill={"#93A8B5"}
+        fill={"#5a4658"}
         stroke={ink}
         strokeWidth={2}
       />
@@ -316,7 +316,7 @@ function Obstacle({ o }: { o: Ob }) {
           width={w}
           height={h}
           rx={h / 2}
-          fill={"#B3753A"}
+          fill={"#7A4A34"}
           stroke={ink}
           strokeWidth={2}
         />
@@ -325,7 +325,7 @@ function Obstacle({ o }: { o: Ob }) {
           cy={Y(h / 2)}
           rx={h * 0.32}
           ry={h / 2 - 1}
-          fill={"#F2C27F"}
+          fill={"#FFB86A"}
           stroke={C.ink}
           strokeWidth={2}
         />
@@ -418,11 +418,11 @@ export function DinoRun({ d, alt }: { d: DinoRunDiagram; alt: string }) {
         <linearGradient id={`${id}s`} x1="0" y1="0" x2="0" y2="1">
           <stop
             offset="0"
-            stopColor={night ? "#0b1d3c" : "#7fd6e6"}
+            stopColor={night ? "#120a1c" : "#c4506e"}
           />
           <stop
             offset="1"
-            stopColor={night ? "#24466f" : "#dcf6ea"}
+            stopColor={night ? "#4a2450" : "#ffcf7a"}
           />
         </linearGradient>
       </defs>
@@ -434,30 +434,30 @@ export function DinoRun({ d, alt }: { d: DinoRunDiagram; alt: string }) {
             y={GROUND_Y - 80}
             width={w}
             height={44}
-            fill={night ? "#1c4a6a" : "#38BFC1"}
+            fill={night ? "#2a1430" : "#8a3a5a"}
           />
           <rect
             x={x0}
             y={GROUND_Y - 38}
             width={w}
             height={20}
-            fill={night ? "#2c5b3a" : "#6FC653"}
+            fill={night ? "#1e0f22" : "#3a1834"}
           />
           <rect
             x={x0}
             y={GROUND_Y - 20}
             width={w}
             height={BELOW + 20}
-            fill={night ? "#6b6a7a" : "#F4DDA6"}
+            fill={night ? "#1d0f1c" : "#2a1428"}
           />
           <rect
             x={x0}
             y={GROUND_Y - 20}
             width={w}
             height={4}
-            fill={night ? "#5d5c6c" : "#E3C27F"}
+            fill={night ? "#4a2440" : "#6a3450"}
           />
-          {night && <circle cx={x1 - 40} cy={top + 34} r={16} fill="#FFF3C4" />}
+          {night ? <circle cx={x1 - 40} cy={top + 34} r={16} fill="#FFEFD8" /> : <circle cx={x1 - 70} cy={GROUND_Y - 90} r={30} fill="#FFF4D0" opacity={0.9} />}
         </>
       )}
       {(d.berries ?? []).map((b, i) => (

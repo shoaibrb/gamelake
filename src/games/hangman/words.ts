@@ -23,6 +23,7 @@ export const EVERYDAY: Record<Locale, string> = {
   nl: "Alledaagse woorden",
   sv: "Vardagsord",
   ja: "身近な言葉",
+  ko: "일상 단어",
 };
 export const EVERYDAY_ID = "everyday";
 

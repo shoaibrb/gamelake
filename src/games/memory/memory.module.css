@@ -1,4 +1,11 @@
+/* Memory Match's three looks (Shoaib approved the puzzle canvas, 21 Nov 2026): Zellige Tiles for everyone,
+   Cosmic Postcards and Island Explorer as rewards. Each sets the card colours; the pictures come from art.ts. */
 .wrap {
+  --mem-back: #14706b;
+  --mem-edge: #0a3f3c;
+  --mem-face: #fbf4e6;
+  --mem-face-edge: #d9c8a8;
+  --mem-accent: #e07a4f;
   position: relative;
   z-index: 1;
   display: flex;
@@ -7,12 +14,6 @@
   gap: 10px;
   width: 100%;
 }
-/* the setup card sits over the board: leave it room on a small board */
-.wrapSetup {
-  min-height: 560px;
-  justify-content: center;
-}
-
 /* ---------- players (vs Hops, friends, online) ---------- */
 .players {
   display: flex;
@@ -29,7 +30,7 @@
   max-width: 100%;
   padding: 3px 12px 3px 8px;
   border-radius: 999px;
-  background: rgba(6, 30, 40, 0.74);
+  background: rgba(0, 0, 0, 0.26);
   color: #fff;
   font: 700 13px var(--font-sans);
   transition:
@@ -60,7 +61,7 @@
   text-overflow: ellipsis;
 }
 .chipOn {
-  background: rgba(6, 30, 40, 0.92);
+  background: rgba(0, 0, 0, 0.4);
   box-shadow: inset 0 0 0 2.5px var(--pc);
   transform: scale(1.05);
 }
@@ -110,53 +111,21 @@
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }
+/* the card back: the look's own colour with its motif drawn over it (BACKS in art.ts) */
 .back {
-  /* the night-indigo back with the gold star, as on the cover: a cream rim around an indigo panel */
-  background: #fff6e2;
-  box-shadow: 0 4px 0 #1b1650;
+  background: var(--mem-back);
+  box-shadow: 0 4px 0 var(--mem-edge);
 }
-.back::before {
-  /* the indigo panel with faint rays */
-  content: "";
-  position: absolute;
-  inset: 6%;
-  border-radius: calc(var(--cw) * 0.09);
-  background:
-    repeating-conic-gradient(from 0deg at 50% 50%, rgba(255, 255, 255, 0.08) 0deg 9deg, transparent 9deg 22.5deg),
-    linear-gradient(155deg, #5b4fe0 0%, #2e2585 100%);
-}
-.back::after {
-  /* four little gold dots near the corners */
-  content: "";
+.backArt {
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(circle at 20% 14%, rgba(255, 201, 60, 0.85) 0 3%, transparent 3.4%),
-    radial-gradient(circle at 80% 14%, rgba(255, 201, 60, 0.85) 0 3%, transparent 3.4%),
-    radial-gradient(circle at 20% 86%, rgba(255, 201, 60, 0.85) 0 3%, transparent 3.4%),
-    radial-gradient(circle at 80% 86%, rgba(255, 201, 60, 0.85) 0 3%, transparent 3.4%);
-}
-.emblem {
-  position: relative;
-  z-index: 1;
-  width: 54%;
-  height: auto;
-  filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.25));
-}
-.backLogo {
-  position: relative;
-  z-index: 1;
-  max-width: 66%;
-  max-height: 46%;
-  padding: 4px;
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.92);
-  object-fit: contain;
+  width: 100%;
+  height: 100%;
 }
 .front {
   transform: rotateY(180deg);
-  background: #fff8ea;
-  box-shadow: 0 4px 0 #d9c9a3;
+  background: var(--mem-face);
+  box-shadow: 0 4px 0 var(--mem-face-edge);
 }
 .pic {
   width: 88%;
@@ -170,7 +139,7 @@
 .taken .front {
   box-shadow:
     0 0 0 3px var(--ring),
-    0 4px 0 #d9c9a3;
+    0 4px 0 var(--mem-face-edge);
 }
 .got {
   animation: gotPop 0.55s 0.3s cubic-bezier(0.3, 1.6, 0.5, 1) backwards;
@@ -213,7 +182,7 @@
   transform: scale(0.95);
 }
 
-/* Teach me: the card to turn glows lime; for a known pair, its twin gets a softer ring */
+/* Teach me: the card to turn glows in the look's accent; for a known pair, its twin gets a softer ring */
 .hinted,
 .twin {
   z-index: 2;
@@ -227,12 +196,12 @@
   pointer-events: none;
 }
 .hinted::after {
-  border: 3px solid #c8f53b;
-  box-shadow: 0 0 16px rgba(200, 245, 59, 0.85);
+  border: 3px solid var(--mem-accent);
+  box-shadow: 0 0 16px var(--mem-accent);
   animation: hintRing 0.9s ease-in-out infinite alternate;
 }
 .twin::after {
-  border: 2.5px dashed rgba(200, 245, 59, 0.8);
+  border: 2.5px dashed var(--mem-accent);
 }
 @keyframes hintRing {
   from {
@@ -258,7 +227,7 @@
   padding: 0 14px;
   border: 0;
   border-radius: 14px;
-  background: rgba(6, 30, 40, 0.74);
+  background: rgba(0, 0, 0, 0.26);
   color: #fff;
   font: 700 13.5px var(--font-sans);
   cursor: pointer;
@@ -274,7 +243,7 @@
   min-height: 40px;
   padding: 0 14px;
   border-radius: 14px;
-  background: rgba(6, 30, 40, 0.74);
+  background: rgba(0, 0, 0, 0.26);
   color: #fff;
   font: 700 13.5px var(--font-sans);
 }
@@ -283,129 +252,9 @@
   line-height: 1;
 }
 
-/* ---------- setup card ---------- */
-.setupLayer {
-  position: absolute;
-  inset: 0;
-  z-index: 6;
-  display: grid;
-  place-items: center;
-  overflow-y: auto;
-  padding: 10px;
-  background: rgba(6, 21, 30, 0.55);
-}
-.setup {
-  width: min(400px, 100%);
-  padding: 16px 14px 14px;
-  border-radius: 24px;
-  background: var(--surface-raised);
-  text-align: center;
-  box-shadow:
-    0 10px 0 var(--surface-sunken),
-    0 24px 50px rgba(0, 0, 0, 0.4);
-}
-.setup h2 {
-  margin: 0;
-  font: 800 23px var(--font-display);
-}
-.setup p {
-  margin: 4px 0 4px;
-  color: var(--ink-muted);
-  font-size: 14px;
-  line-height: 1.35;
-}
-.setLabel {
-  margin: 12px 2px 6px;
-  color: var(--ink-muted);
-  font: 700 12px var(--font-sans);
-  letter-spacing: 0.06em;
-  text-align: left;
-  text-transform: uppercase;
-}
-.sizes {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 6px;
-}
-.opts3 {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 6px;
-}
-.opt {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  min-height: 64px;
-  padding: 8px 3px;
-  border: 0;
-  border-radius: 14px;
-  background: var(--surface-sunken);
-  color: var(--ink);
-  cursor: pointer;
-}
-.opt[aria-pressed="true"] {
-  box-shadow: inset 0 0 0 3px var(--splash);
-}
-.opt b {
-  font: 700 13px var(--font-sans);
-  line-height: 1.15;
-}
-.opt small {
-  color: var(--ink-muted);
-  font-size: 10.5px;
-  line-height: 1.1;
-}
-.mini {
-  display: grid;
-  gap: 2px;
-  width: 32px;
-}
-.mini i {
-  aspect-ratio: 1 / 1.15;
-  border-radius: 2px;
-  background: var(--splash);
-  opacity: 0.8;
-}
-.sample {
-  display: flex;
-  gap: 2px;
-}
-.sample svg {
-  width: 26px;
-  height: 26px;
-}
-.dots {
-  display: flex;
-  gap: 3px;
-  min-height: 26px;
-  align-items: center;
-}
-.dots i {
-  width: 13px;
-  height: 13px;
-  border-radius: 50%;
-}
-.go {
-  width: 100%;
-  min-height: 52px;
-  margin-top: 14px;
-  border: 0;
-  border-radius: 16px;
-  background: var(--splash);
-  color: var(--on-splash);
-  font: 800 19px var(--font-display);
-  cursor: pointer;
-}
-
 @media (max-width: 640px) {
   .wrap {
     gap: 8px;
-  }
-  .wrapSetup {
-    min-height: 600px;
   }
   .players {
     gap: 5px;
@@ -432,20 +281,11 @@
     padding: 0 12px;
     font-size: 12.5px;
   }
-  .opt {
-    min-height: 58px;
-  }
-  .opt small {
-    font-size: 9.5px;
-  }
-  .mini {
-    width: 26px;
-  }
   .back {
-    box-shadow: 0 3px 0 #1b1650;
+    box-shadow: 0 3px 0 var(--mem-edge);
   }
   .front {
-    box-shadow: 0 3px 0 #d9c9a3;
+    box-shadow: 0 3px 0 var(--mem-face-edge);
   }
 }
 
@@ -457,4 +297,19 @@
   .wrong {
     animation: none;
   }
+}
+
+.wrap[data-look="cosmic"] {
+  --mem-back: linear-gradient(135deg, #5b3fd1, #1e8fb8);
+  --mem-edge: #1b1650;
+  --mem-face: #14123a;
+  --mem-face-edge: #090722;
+  --mem-accent: #ffd36e;
+}
+.wrap[data-look="island"] {
+  --mem-back: linear-gradient(180deg, #49c4bb, #1fa39b);
+  --mem-edge: #0b5551;
+  --mem-face: #fff8ea;
+  --mem-face-edge: #e0cfa6;
+  --mem-accent: #ff9d5c;
 }

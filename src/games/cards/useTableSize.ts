@@ -13,8 +13,10 @@ export function useTableSize(ref: RefObject<HTMLElement | null>, ready: boolean)
   const [size, setSize] = useState({ w: 0, avail: 600 });
   const last = useRef({ w: 0, avail: 0 });
   useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
+    const stage = ref.current;
+    if (!stage) return;
+    // in the card-room frame the table sits inside a wooden rail, narrower than the stage: measure the felt's own box
+    const el = stage.querySelector<HTMLElement>("[data-room-table]") ?? stage;
     const measure = () => {
       // content width: the padding isn't room for the table
       const cs = getComputedStyle(el);

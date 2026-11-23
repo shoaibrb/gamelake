@@ -15,6 +15,7 @@ export const neverhaveiever: DeckMeta = {
     nl: "Nooit heb ik ooit voor koppels",
     sv: "Jag har aldrig för par",
     ja: "ネバーハブアイエバー カップル編",
+    ko: "커플 해 본 적 없다 게임",
   },
   slug: {
     en: "never-have-i-ever-for-couples",
@@ -28,6 +29,7 @@ export const neverhaveiever: DeckMeta = {
     nl: "nooit-heb-ik-ooit",
     sv: "jag-har-aldrig",
     ja: "never-have-i-ever",
+    ko: "never-have-i-ever-for-couples",
   },
   blurb: {
     en: "Have you or haven't you? Answer in secret, guess your partner's answer and swap the stories behind it.",
@@ -41,6 +43,7 @@ export const neverhaveiever: DeckMeta = {
     nl: "Wel of niet gedaan? Antwoord in het geheim, raad het antwoord van je partner en deel de verhalen erachter.",
     sv: "Har du eller har du inte? Svara i hemlighet, gissa vad din partner svarade och dela historierna bakom.",
     ja: "あなたはある？ない？ こっそり答えて、相手の答えを予想して、その裏話を語り合いましょう。",
+    ko: "해 봤어, 안 해 봤어? 몰래 답하고 상대의 답을 맞힌 뒤 그 뒤의 이야기를 나눠요.",
   },
   quickstart: {
     en: ["Read the card and answer: I have, or Never.", "Then guess what your partner answered.", "Swap the stories behind the surprises."],
@@ -54,6 +57,7 @@ export const neverhaveiever: DeckMeta = {
     nl: ["Lees de kaart en antwoord: Ik wel, of Nooit.", "Raad dan wat je partner antwoordde.", "Deel de verhalen achter de verrassingen."],
     sv: ["Läs kortet och svara: Det har jag, eller Aldrig.", "Gissa sedan vad din partner svarade.", "Dela historierna bakom överraskningarna."],
     ja: ["カードを読んで「ある」か「ない」で答えます。", "相手がどちらを選んだか予想します。", "意外な答えの裏話を教え合いましょう。"],
+    ko: ["카드를 읽고 답하세요: 해 봤다, 또는 없다.", "그다음 상대가 뭐라고 답했을지 맞혀 보세요.", "의외의 답 뒤에 숨은 이야기를 나눠요."],
   },
   intro: {
     en: "Each card starts with \"Never have I ever…\". Say whether you have or you haven't, then guess what your partner said. The fun is in the stories that come out.",
@@ -67,6 +71,7 @@ export const neverhaveiever: DeckMeta = {
     nl: "Elke kaart begint met “Ik heb nog nooit…”. Zeg of je het wel of niet hebt gedaan en raad dan wat je partner zei. Het leukst zijn de verhalen die loskomen.",
     sv: "Varje kort börjar med ”Jag har aldrig…”. Säg om du har gjort det eller inte och gissa sedan vad din partner svarade. Det roligaste är historierna som kommer fram.",
     ja: "どのカードも「〜したことがない」で始まります。「ある」か「ない」で答えて、相手の答えを予想しましょう。盛り上がるのは、そこから飛び出す思い出話です。",
+    ko: "카드마다 \"…해 본 적 없다\"로 시작해요. 해 봤는지 안 해 봤는지 말하고, 상대가 뭐라고 했을지 맞혀 보세요. 그러다 나오는 이야기가 진짜 재미예요.",
   },
   hint: {
     en: "Have you ever done this?",
@@ -80,6 +85,7 @@ export const neverhaveiever: DeckMeta = {
     nl: "Heb je dit ooit gedaan?",
     sv: "Har du gjort det här någon gång?",
     ja: "これ、やったことある？",
+    ko: "이거 해 본 적 있어?",
   },
   opts: {
     en: ["I have", "Never"],
@@ -93,27 +99,28 @@ export const neverhaveiever: DeckMeta = {
     nl: ["Ik wel", "Nooit"],
     sv: ["Det har jag", "Aldrig"],
     ja: ["ある", "ない"],
+    ko: ["해 봤다", "없다"],
   },
   packs: [
     {
       id: "nh_silly",
-      name: { en: "Silly moments", es: "Momentos tontos", pt: "Momentos bobos", tr: "Komik anlar", fr: "Moments gênants", de: "Peinliche Momente", it: "Momenti buffi", pl: "Wpadki i wygłupy", nl: "Gekke momentjes", sv: "Fnissiga stunder", ja: "うっかり・ドジ話" },
-      eg: { en: "Funny everyday slips", es: "Despistes divertidos", pt: "Micos do dia a dia", tr: "Günlük komik kazalar", fr: "Petites gaffes du quotidien", de: "Kleine Alltagspannen", it: "Piccole gaffe di ogni giorno", pl: "Śmieszne codzienne wpadki", nl: "Grappige foutjes van alledag", sv: "Roliga vardagsmisstag", ja: "日常のおもしろ失敗" },
+      name: { en: "Silly moments", es: "Momentos tontos", pt: "Momentos bobos", tr: "Komik anlar", fr: "Moments gênants", de: "Peinliche Momente", it: "Momenti buffi", pl: "Wpadki i wygłupy", nl: "Gekke momentjes", sv: "Fnissiga stunder", ja: "うっかり・ドジ話", ko: "엉뚱한 순간" },
+      eg: { en: "Funny everyday slips", es: "Despistes divertidos", pt: "Micos do dia a dia", tr: "Günlük komik kazalar", fr: "Petites gaffes du quotidien", de: "Kleine Alltagspannen", it: "Piccole gaffe di ogni giorno", pl: "Śmieszne codzienne wpadki", nl: "Grappige foutjes van alledag", sv: "Roliga vardagsmisstag", ja: "日常のおもしろ失敗", ko: "웃긴 일상 실수" },
     },
     {
       id: "nh_love",
-      name: { en: "Love and dating", es: "Amor y citas", pt: "Amor e encontros", tr: "Aşk ve randevu", fr: "Amour et rencontres", de: "Liebe und Dating", it: "Amore e appuntamenti", pl: "Miłość i randki", nl: "Liefde en daten", sv: "Kärlek och dejting", ja: "恋愛・デート" },
-      eg: { en: "Crushes and romance", es: "Flechazos y romance", pt: "Paixões e romance", tr: "Platonik aşklar ve romantizm", fr: "Coups de cœur et romance", de: "Schwärmereien und Romantik", it: "Cotte e romanticismo", pl: "Zauroczenia i romantyzm", nl: "Verliefdheden en romantiek", sv: "Förälskelser och romantik", ja: "片思いとロマンス" },
+      name: { en: "Love and dating", es: "Amor y citas", pt: "Amor e encontros", tr: "Aşk ve randevu", fr: "Amour et rencontres", de: "Liebe und Dating", it: "Amore e appuntamenti", pl: "Miłość i randki", nl: "Liefde en daten", sv: "Kärlek och dejting", ja: "恋愛・デート", ko: "사랑과 연애" },
+      eg: { en: "Crushes and romance", es: "Flechazos y romance", pt: "Paixões e romance", tr: "Platonik aşklar ve romantizm", fr: "Coups de cœur et romance", de: "Schwärmereien und Romantik", it: "Cotte e romanticismo", pl: "Zauroczenia i romantyzm", nl: "Verliefdheden en romantiek", sv: "Förälskelser och romantik", ja: "片思いとロマンス", ko: "짝사랑과 로맨스" },
     },
     {
       id: "nh_travel",
-      name: { en: "Trips and food", es: "Viajes y comida", pt: "Viagens e comida", tr: "Seyahat ve yemek", fr: "Voyages et saveurs", de: "Reisen und Essen", it: "Viaggi e cibo", pl: "Podróże i jedzenie", nl: "Reizen en eten", sv: "Resor och mat", ja: "旅行とグルメ" },
-      eg: { en: "Adventures abroad", es: "Aventuras fuera de casa", pt: "Aventuras por aí", tr: "Yurt dışı maceraları", fr: "Aventures en route", de: "Abenteuer unterwegs", it: "Avventure all’estero", pl: "Przygody za granicą", nl: "Avonturen in het buitenland", sv: "Äventyr utomlands", ja: "海外での冒険" },
+      name: { en: "Trips and food", es: "Viajes y comida", pt: "Viagens e comida", tr: "Seyahat ve yemek", fr: "Voyages et saveurs", de: "Reisen und Essen", it: "Viaggi e cibo", pl: "Podróże i jedzenie", nl: "Reizen en eten", sv: "Resor och mat", ja: "旅行とグルメ", ko: "여행과 음식" },
+      eg: { en: "Adventures abroad", es: "Aventuras fuera de casa", pt: "Aventuras por aí", tr: "Yurt dışı maceraları", fr: "Aventures en route", de: "Abenteuer unterwegs", it: "Avventure all’estero", pl: "Przygody za granicą", nl: "Avonturen in het buitenland", sv: "Äventyr utomlands", ja: "海外での冒険", ko: "해외에서의 모험" },
     },
     {
       id: "nh_past",
-      name: { en: "Back in the day", es: "Cuando éramos jóvenes", pt: "Antigamente", tr: "Eski günler", fr: "Dans le temps", de: "Früher mal", it: "Ai vecchi tempi", pl: "Dawne czasy", nl: "Vroeger", sv: "Förr i tiden", ja: "あの頃" },
-      eg: { en: "School, childhood, jobs", es: "Colegio, infancia, trabajos", pt: "Escola, infância, empregos", tr: "Okul, çocukluk, işler", fr: "École, enfance, jobs", de: "Schule, Kindheit, Jobs", it: "Scuola, infanzia, lavori", pl: "Szkoła, dzieciństwo, praca", nl: "School, jeugd en werk", sv: "Skola, barndom, jobb", ja: "学校・子ども時代・仕事" },
+      name: { en: "Back in the day", es: "Cuando éramos jóvenes", pt: "Antigamente", tr: "Eski günler", fr: "Dans le temps", de: "Früher mal", it: "Ai vecchi tempi", pl: "Dawne czasy", nl: "Vroeger", sv: "Förr i tiden", ja: "あの頃", ko: "그 시절" },
+      eg: { en: "School, childhood, jobs", es: "Colegio, infancia, trabajos", pt: "Escola, infância, empregos", tr: "Okul, çocukluk, işler", fr: "École, enfance, jobs", de: "Schule, Kindheit, Jobs", it: "Scuola, infanzia, lavori", pl: "Szkoła, dzieciństwo, praca", nl: "School, jeugd en werk", sv: "Skola, barndom, jobb", ja: "学校・子ども時代・仕事", ko: "학교, 어린 시절, 일" },
     },
   ],
   rounds: [10, 16],

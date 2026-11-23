@@ -100,8 +100,8 @@ function Flipper({ f, up }: { f: number; up: boolean }) {
   const d = `M0 ${-r1} L${L} ${-r2} A${r2} ${r2} 0 0 1 ${L} ${r2} L0 ${r1} A${r1} ${r1} 0 0 1 0 ${-r1}Z`;
   return (
     <g transform={`translate(${pv.x} ${pv.y}) rotate(${(a * 180) / Math.PI})`}>
-      <path d={d} fill={C.lime} stroke="#3d5208" strokeWidth={2.5} />
-      <circle r={5} fill="#e9f1f4" />
+      <path d={d} fill="#efe4c8" stroke="#8a6a35" strokeWidth={2.5} />
+      <circle r={5} fill="#a8843f" />
     </g>
   );
 }
@@ -118,7 +118,7 @@ export function Pinball({
   const flippersOnly = d.view === "flippers";
   const y0 = flippersOnly ? 640 : 0;
   const h = TH - y0;
-  const rail = (pts: number[][], w = 6, color: string = C.cream) => (
+  const rail = (pts: number[][], w = 6, color = "#d9b36a") => (
     <>
       <path
         d={line(pts)}
@@ -147,29 +147,29 @@ export function Pinball({
     >
       <defs>
         <linearGradient id="pbLake" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#0b2a4d" />
-          <stop offset="0.4" stopColor="#0f4a68" />
-          <stop offset="0.8" stopColor="#12627a" />
-          <stop offset="1" stopColor="#0d3f4c" />
+          <stop offset="0" stopColor="#1d2547" />
+          <stop offset="0.4" stopColor="#181e3c" />
+          <stop offset="0.8" stopColor="#151b36" />
+          <stop offset="1" stopColor="#10152a" />
         </linearGradient>
       </defs>
-      <rect x={0} y={y0} width={TW} height={h} fill="#0b161c" rx={24} />
+      <rect x={0} y={y0} width={TW} height={h} fill="#0b0f1f" rx={24} />
       <path
         d={`M24 ${TH} ${line(ARCH_PTS).replace("M", "L")} L536 ${TH}Z`}
         fill="url(#pbLake)"
       />
-      <path d={`${line(LEFT_ORBIT)}Z`} fill="rgba(4,14,28,0.65)" />
-      <path d={`${line(RIGHT_ORBIT)}Z`} fill="rgba(4,14,28,0.65)" />
+      <path d={`${line(LEFT_ORBIT)}Z`} fill="rgba(6,8,22,0.6)" />
+      <path d={`${line(RIGHT_ORBIT)}Z`} fill="rgba(6,8,22,0.6)" />
       <rect
         x={LANE.x0}
         y={LANE.top}
         width={LANE.x1 - LANE.x0}
         height={TH - LANE.top}
-        fill="rgba(4,14,28,0.65)"
+        fill="rgba(6,8,22,0.6)"
       />
       <path
         d={`${line([[90, BAY_WALL[0][1]], ...BAY_WALL, BAY_MOUTH.a, BAY_FLOOR[0]])}Z`}
-        fill="#1a6b57"
+        fill="#3a2f6e"
       />
       {rail([[24, TH], ...ARCH_PTS, [536, TH]], 2 * T.cabinet)}
       {rail(
@@ -184,25 +184,25 @@ export function Pinball({
         <path
           key={`i${k}`}
           d={`${line(isl)}Z`}
-          fill="#1d5f86"
+          fill="#2a3566"
           stroke={C.cream}
           strokeWidth={2 * T.island}
           strokeLinejoin="round"
         />
       ))}
-      {rail(BAY_WALL, 2 * T.bay, "#7fd6b0")}
-      {rail(BAY_FLOOR, 2 * T.bay, "#7fd6b0")}
+      {rail(BAY_WALL, 2 * T.bay, "#c9b6f0")}
+      {rail(BAY_FLOOR, 2 * T.bay, "#c9b6f0")}
       {[0, 1].map((side) => {
         const X = (x: number) => (side ? mx(x) : x);
         const m = (pts: number[][]) => (side ? mirror(pts) : pts);
         const sl = [SLING.a, SLING.b, SLING.c].map(([x, y]) => [X(x), y]);
         return (
           <g key={side}>
-            {rail(m(GUIDE), 2 * T.guide, "#9fd0ea")}
-            {rail(m(RETURN), 2 * T.ret, "#9fd0ea")}
+            {rail(m(GUIDE), 2 * T.guide, "#e9c77f")}
+            {rail(m(RETURN), 2 * T.ret, "#e9c77f")}
             <path
               d={`${line(sl)}Z`}
-              fill="#2a7fb0"
+              fill="#3c4a8a"
               stroke={C.cream}
               strokeWidth={2 * T.sling}
               strokeLinejoin="round"
@@ -224,9 +224,9 @@ export function Pinball({
       ))}
       {LANES.map((x, i) => (
         <g key={`l${x}`}>
-          <circle cx={x} cy={LANE_Y} r={13} fill="#ffb46b" stroke={C.ink} strokeWidth={2} />
+          <circle cx={x} cy={LANE_Y} r={13} fill="#ffd27a" stroke={C.ink} strokeWidth={2} />
           <text x={x} y={LANE_Y + 5} textAnchor="middle" fontSize={14} fontWeight={800} fill={C.ink}>
-            {"LAKE"[i]}
+            {"STAR"[i]}
           </text>
         </g>
       ))}
@@ -239,21 +239,21 @@ export function Pinball({
             height={sc.zone.y1 - sc.zone.y0 + 8}
             rx={10}
             fill="none"
-            stroke={k ? C.lime : "#ffb46b"}
+            stroke={k ? "#ffd27a" : "#ffb46b"}
             strokeWidth={2}
             strokeDasharray="6 5"
           />
-          <circle cx={sc.x} cy={sc.y} r={16} fill="#020b14" stroke={k ? C.lime : "#ffb46b"} strokeWidth={3.5} />
+          <circle cx={sc.x} cy={sc.y} r={16} fill="#020b14" stroke={k ? "#ffd27a" : "#ffb46b"} strokeWidth={3.5} />
           <path
             d={`M${sc.x - 7} ${sc.y + 3} L${sc.x} ${sc.y - 5} L${sc.x + 7} ${sc.y + 3}`}
             fill="none"
-            stroke={k ? C.lime : "#ffb46b"}
+            stroke={k ? "#ffd27a" : "#ffb46b"}
             strokeWidth={3}
             strokeLinecap="round"
           />
         </g>
       ))}
-      <circle cx={WHIRL.x} cy={WHIRL.y} r={WHIRL.r + 12} fill="#020b14" stroke="#ff7aa8" strokeWidth={4} />
+      <circle cx={WHIRL.x} cy={WHIRL.y} r={WHIRL.r + 12} fill="#020b14" stroke="#c9a7ff" strokeWidth={4} />
       {DROPS.map((x) => (
         <rect
           key={`d${x}`}
@@ -286,7 +286,7 @@ export function Pinball({
       ))}
       {BUMPERS.map((b, k) => (
         <g key={`b${k}`}>
-          <circle cx={b.x} cy={b.y} r={b.r} fill={["#e3862b", "#2bb5b0", "#e8558a"][k]} stroke="#e9f1f4" strokeWidth={3} />
+          <circle cx={b.x} cy={b.y} r={b.r} fill={["#e0b45f", "#7fa8c2", "#d48b80"][k]} stroke="#e9c77f" strokeWidth={3} />
           <circle cx={b.x} cy={b.y} r={b.r * 0.6} fill="#fff" />
           <text x={b.x} y={b.y + 5} textAnchor="middle" fontSize={14} fontWeight={900} fill={C.ink}>
             {b.pts}
@@ -294,12 +294,12 @@ export function Pinball({
         </g>
       ))}
       {BAY_BUMPERS.map((b, k) => (
-        <circle key={`bb${k}`} cx={b.x} cy={b.y} r={b.r} fill="#c8f03c" stroke="#e9f1f4" strokeWidth={2.5} />
+        <circle key={`bb${k}`} cx={b.x} cy={b.y} r={b.r} fill="#b49be0" stroke="#e9c77f" strokeWidth={2.5} />
       ))}
       {[2, 3, 4, 5].map((n, k) => (
         <g key={`x${n}`}>
-          <circle cx={205 + k * 38} cy={772} r={12} fill="#173a4a" stroke={C.ink} strokeWidth={2} />
-          <text x={205 + k * 38} y={776} textAnchor="middle" fontSize={11} fontWeight={800} fill="#9fc3cd">
+          <circle cx={205 + k * 38} cy={772} r={12} fill="#232a52" stroke={C.ink} strokeWidth={2} />
+          <text x={205 + k * 38} y={776} textAnchor="middle" fontSize={11} fontWeight={800} fill="#b9c0e0">
             {n}×
           </text>
         </g>
@@ -311,7 +311,7 @@ export function Pinball({
         width={24}
         height={8}
         rx={2}
-        fill={C.lime}
+        fill={"#ffd27a"}
       />
       <Flipper f={0} up={flip[0] === "up"} />
       <Flipper f={1} up={flip[1] === "up"} />
@@ -324,7 +324,7 @@ export function Pinball({
               y1={p[1]}
               x2={s.pts[j + 1][0]}
               y2={s.pts[j + 1][1]}
-              stroke={s.bad ? C.orange : C.lime}
+              stroke={s.bad ? C.orange : "#ffd27a"}
               strokeWidth={7}
               strokeLinecap="round"
               strokeDasharray="2 12"
@@ -336,7 +336,7 @@ export function Pinball({
               y1={s.pts[s.pts.length - 2][1]}
               x2={s.pts[s.pts.length - 1][0]}
               y2={s.pts[s.pts.length - 1][1]}
-              color={s.bad ? C.orange : C.lime}
+              color={s.bad ? C.orange : "#ffd27a"}
               width={5}
             />
           )}

@@ -3,6 +3,7 @@
 import { UndoIcon } from "../shared/UndoIcon";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent as RPointerEvent } from "react";
 import type { Locale } from "@/lib/i18n";
+import { gameName } from "@/lib/gameNames";
 import { GameShell, Stat, type EndCard } from "../shared/GameShell";
 import { chrome, vsStrings } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
@@ -44,6 +45,7 @@ import {
   type Step,
 } from "./engine";
 import { morrisStrings } from "./strings";
+import { ROOM_STRINGS } from "../shared/cardroom/strings";
 import { morrisSfx } from "./sounds";
 import s from "./morris.module.css";
 
@@ -86,6 +88,7 @@ export function Morris({ locale }: { locale: Locale }) {
   const c = chrome(locale);
   const v = vsStrings[locale];
   const x = morrisStrings[locale];
+  const rs = ROOM_STRINGS[locale];
   const o = onlineStrings[locale];
   const embedded = !!useEmbed();
   const [mode, setMode] = useState<AnyVsMode>("easy");
@@ -650,21 +653,14 @@ export function Morris({ locale }: { locale: Locale }) {
     w.postMessage({ id: -id - 1, kind: "teach", state: g.s, hist: g.hist });
   };
 
-  const toggleFly = () => {
-    unlock();
-    const on = !noFly;
+  /** The no-flying house rule, picked on the start card; it applies from the next game. */
+  const pickFly = (on: boolean) => {
     setNoFly(on);
     try {
       localStorage.setItem("gl-morris-nofly", on ? "1" : "0");
     } catch {
       /* storage unavailable */
     }
-    const untouched = gref.current.s.hand[0] === 9 && gref.current.s.hand[1] === 9 && !over;
-    if (untouched) {
-      reset(mode, !on);
-      say("idle", x.noFlyNow(on));
-    } else say("idle", x.noFlyNext(on));
-    sfx.tap();
   };
 
   const modes: { id: AnyVsMode; label: string }[] = [
@@ -692,7 +688,7 @@ export function Morris({ locale }: { locale: Locale }) {
           : v.hopTurn;
   // seat colours for the online bar: whoever has White this round shows ivory
   const seat0White = !rv || (rv.you === 0) === (mySide === 1);
-  const seatColors = seat0White ? ["#efe6d2", "#2a3138"] : ["#2a3138", "#efe6d2"];
+  const seatColors = seat0White ? ["#ece6da", "#26292c"] : ["#26292c", "#ece6da"];
 
   /** A player strip above or below the board: who, what's left to place, how many are on the board. */
   const bar = (side: Side) => {
@@ -757,6 +753,26 @@ export function Morris({ locale }: { locale: Locale }) {
   return (
     <GameShell
       locale={locale}
+      room={{
+        id: "morris",
+        title: gameName("morris", locale),
+        board: true,
+        options: online
+          ? undefined
+          : [
+              {
+                label: x.noFly,
+                items: [
+                  { id: "0", label: rs.off },
+                  { id: "1", label: rs.on },
+                ],
+                value: noFly ? "1" : "0",
+                onPick: (id) => pickFly(id === "1"),
+              },
+            ],
+        onPlay: online ? undefined : (md) => reset(md as AnyVsMode, !noFly),
+        inPlay: !online && !over && !end,
+      }}
       scene="morris"
       modes={modes}
       mode={mode}
@@ -800,10 +816,6 @@ export function Morris({ locale }: { locale: Locale }) {
               disabled={!(stack.length || game.s.take) || over || busy || thinking || mode === "hard"}
             >
               <UndoIcon />
-            </button>
-            <button type="button" className={`${sh.btn} ${s.flyBtn}`} aria-pressed={noFly} onClick={toggleFly}>
-              <span className={s.switch} aria-hidden="true" />
-              {x.noFly}
             </button>
             <button data-newgame type="button" className={sh.btn} onClick={() => reset(mode, !noFly)}>
               {c.newGame}
@@ -857,7 +869,7 @@ export function Morris({ locale }: { locale: Locale }) {
               <line className={s.teachLine} x1={px(teachFrom)} y1={py(teachFrom)} x2={px(teachTo)} y2={py(teachTo)} />
             )}
             {Array.from({ length: 24 }, (_, i) => (
-              <circle key={i} className={s.hole} cx={px(i)} cy={py(i)} r={2.1} />
+              <circle key={i} className={s.hole} cx={px(i)} cy={py(i)} r={1.3} />
             ))}
           </svg>
           {Array.from({ length: 24 }, (_, i) => {
@@ -933,17 +945,16 @@ export function Morris({ locale }: { locale: Locale }) {
 const stepLast = (m: Step): Last =>
   m.kind === "take" ? { ...NO_LAST, take: m.at } : { from: m.kind === "move" ? m.from : -1, to: m.to, take: -1 };
 
-/** A turned wooden piece: ivory maple for White, dark walnut for Black, with a ring groove and a soft sheen. */
+/** A smooth river stone (the "Slate & River Stones" look, 21 Nov 2026): white quartz or black basalt, a little oval, with a sheen. */
 function Stone({ v }: { v: number }) {
   const w = v === 1;
   return (
     <svg viewBox="0 0 100 100" className={s.stone}>
-      <ellipse cx="50" cy="58" rx="42" ry="40" fill="#1a0f06" opacity=".32" />
-      <circle cx="50" cy="54" r="42" fill={w ? "#b9a988" : "#0f1418"} />
-      <circle cx="50" cy="50" r="42" fill={w ? "url(#gl-mo-w)" : "url(#gl-mo-b)"} />
-      <circle cx="50" cy="50" r="29" fill="none" stroke={w ? "#c9b78f" : "#05080b"} strokeWidth="3" opacity=".7" />
-      <circle cx="50" cy="50" r="27.5" fill="none" stroke={w ? "#fffaf0" : "#56636c"} strokeWidth="1.4" opacity=".55" />
-      <path d="M24 36 Q32 22 48 18" stroke="#fff" strokeOpacity={w ? 0.75 : 0.28} strokeWidth="4.5" fill="none" strokeLinecap="round" />
+      <ellipse cx="52" cy="62" rx="44" ry="30" fill="#000" opacity=".42" />
+      <ellipse cx="50" cy="54" rx="44" ry="38" fill={w ? "#a99f90" : "#0b0c0d"} />
+      <ellipse cx="50" cy="50" rx="44" ry="38" fill={w ? "url(#gl-mo-w)" : "url(#gl-mo-b)"} />
+      <path d="M22 40 Q34 24 54 22" stroke="#fff" strokeOpacity={w ? 0.8 : 0.3} strokeWidth="5" fill="none" strokeLinecap="round" />
+      {w && <path d="M60 64 q10 -4 16 -14" stroke="#cfc6b6" strokeWidth="1.6" fill="none" opacity=".6" />}
     </svg>
   );
 }
@@ -954,14 +965,14 @@ function StoneDefs() {
     <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true">
       <defs>
         <radialGradient id="gl-mo-w" cx=".38" cy=".32" r=".78">
-          <stop offset="0" stopColor="#fffdf6" />
-          <stop offset=".55" stopColor="#f1e7d1" />
-          <stop offset="1" stopColor="#d5c5a1" />
+          <stop offset="0" stopColor="#fffdf8" />
+          <stop offset=".6" stopColor="#e4ddd0" />
+          <stop offset="1" stopColor="#a99f90" />
         </radialGradient>
         <radialGradient id="gl-mo-b" cx=".38" cy=".32" r=".8">
-          <stop offset="0" stopColor="#56626b" />
-          <stop offset=".55" stopColor="#2b3238" />
-          <stop offset="1" stopColor="#14191d" />
+          <stop offset="0" stopColor="#6d7276" />
+          <stop offset=".55" stopColor="#26292c" />
+          <stop offset="1" stopColor="#0e0f10" />
         </radialGradient>
       </defs>
     </svg>

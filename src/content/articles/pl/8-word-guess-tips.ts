@@ -38,7 +38,7 @@ const article: TranslatedArticle = {
               "PUSTY"
             ]
           },
-          "alt": "Słowa na start na planszy WIDOK: D i I turkusowe z DANIE, W, O i K pomarańczowe z WZROK, PUSTY całe ciemne.",
+          "alt": "Słowa na start na planszy WIDOK: D i I żółte z DANIE, W, O i K zielone z WZROK, PUSTY całe ciemne.",
           "caption": "Na planszy WIDOK trzy słowa na start trafiają W, O i K na miejsca 1, 4 i 5 i pokazują D oraz I gdzie indziej."
         }
       ]
@@ -57,7 +57,7 @@ const article: TranslatedArticle = {
       "blocks": [
         {
           "type": "p",
-          "text": "Na klawiaturze w trybie 8 słów każdy klawisz ma osiem małych łatek, po jednej na planszę, w dwóch rzędach po cztery. Zerknij na klawisz, zanim go użyjesz: litera ciemna na większości plansz warta jest wpisania tylko tam, gdzie jest pomarańczowa albo turkusowa."
+          "text": "Na klawiaturze w trybie 8 słów każdy klawisz ma osiem małych łatek, po jednej na planszę, w dwóch rzędach po cztery. Zerknij na klawisz, zanim go użyjesz: litera ciemna na większości plansz warta jest wpisania tylko tam, gdzie jest zielona albo żółta."
         }
       ]
     },
@@ -91,7 +91,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Jak zdecydować, którą planszę rozwiązać następną?",
-      "Wybierz tę, na której pasuje najmniej słów, zwykle tę z największą liczbą pomarańczowych pól."
+      "Wybierz tę, na której pasuje najmniej słów, zwykle tę z największą liczbą zielonych pól."
     ],
     [
       "Czy 8 słów jest trudniejsze niż 4?",

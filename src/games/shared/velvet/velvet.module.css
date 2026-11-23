@@ -169,11 +169,37 @@
 
 /* ---------- title card (pre-game menu) ---------- */
 .title {
+  position: relative;
   flex: 1;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: clamp(16px, 3cqi, 36px);
   align-items: center;
+}
+/* the ✕ back to the game, when Menu opened the card over it */
+.close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--v-ink) 10%, transparent);
+  color: var(--v-ink);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--v-ink) 18%, transparent);
+  cursor: pointer;
+}
+.close:focus-visible {
+  outline: 3px solid var(--v-accent);
+  outline-offset: 2px;
+}
+.title[data-peek] .hero {
+  padding-right: 44px;
 }
 @container (min-width: 760px) {
   .title {
@@ -196,6 +222,81 @@
 }
 @container (max-width: 560px) {
   .heroGo {
+    align-self: stretch;
+  }
+}
+/* the quick Start under the title and the steps after the options: phones only (wide frames keep Start under the options) */
+.hero .quickGo,
+.menu .stepsNarrow {
+  display: none;
+}
+@container (max-width: 560px) {
+  .hero .quickGo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .menu .stepsNarrow {
+    display: grid;
+    margin-top: 6px;
+  }
+  .hero .stepsWide {
+    display: none;
+  }
+  .hero .tagline {
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+.alone {
+  appearance: none;
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  margin-top: 2px;
+  padding: 8px 14px 8px 10px;
+  border: 1px dashed color-mix(in srgb, var(--v-accent) 55%, transparent);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--v-accent) 9%, transparent);
+  color: var(--v-ink);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+.alone svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: var(--v-accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.alone span {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.alone b {
+  font: 800 0.92rem/1.2 var(--font-sans, Figtree, system-ui, sans-serif);
+}
+.alone small {
+  font-size: 0.8rem;
+  line-height: 1.25;
+  color: var(--v-soft);
+}
+.alone:focus-visible {
+  outline: 3px solid var(--v-accent2);
+  outline-offset: 2px;
+}
+@container (max-width: 560px) {
+  .alone {
     align-self: stretch;
   }
 }
@@ -272,41 +373,6 @@
   background: var(--v-accent);
   box-shadow: 0 0 14px color-mix(in srgb, var(--v-accent) 50%, transparent);
 }
-.switches {
-  display: flex;
-  gap: 8px;
-  margin-top: 6px;
-  flex-wrap: wrap;
-}
-.switch {
-  appearance: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 34px;
-  padding: 0 12px;
-  border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--v-ink) 22%, transparent);
-  background: transparent;
-  color: var(--v-soft);
-  font: 700 0.84rem/1 var(--font-sans, Figtree, system-ui, sans-serif);
-  cursor: pointer;
-}
-.switch svg {
-  width: 16px;
-  height: 16px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.switch[aria-pressed="true"] {
-  color: var(--v-on-accent);
-  background: var(--v-accent);
-  border-color: transparent;
-}
-
 /* the menu panel */
 .menu {
   position: relative;
@@ -545,8 +611,7 @@
 }
 .go:focus-visible,
 .ghost:focus-visible,
-.choice:focus-visible,
-.switch:focus-visible {
+.choice:focus-visible {
   outline: 3px solid var(--v-accent2);
   outline-offset: 2px;
 }

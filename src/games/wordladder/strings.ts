@@ -1,4 +1,5 @@
 import type { Locale } from "@/lib/i18n";
+import { fromJamo as J } from "../shared/hangul";
 
 export type WlStrings = {
   /** Hops at the start of a ladder. */
@@ -429,5 +430,40 @@ export const wlStrings: Record<Locale, WlStrings> = {
     practice: "練習",
     dailyDone: "今日のはしごはクリアです！明日また新しい問題が出ます。",
     raceIntro: "ふたりとも同じはしごです。先にゴールした方の勝ちです。",
+  },
+  ko: {
+    start: (a, b) => `${J(a)}에서 ${J(b)}까지 올라가 보세요! 자모를 탭한 다음 새 자모를 고르세요. 모든 단계는 실제 단어여야 해요.`,
+    help: "한 번에 자모 하나씩 바꿔서 (사랑 → 사람) 시작 단어를 목표 단어로 만드세요. 모든 단계는 실제 단어여야 해요. 단어의 자모를 탭해 새 자모를 고르거나, 단어 전체를 입력하고 Enter를 누르세요. 기준 횟수 안에 도착하면 별 3개예요.",
+    par: "기준",
+    steps: "단계",
+    target: "목표",
+    startWord: "시작",
+    yourWord: "다음 단어",
+    stepN: (n, w) => `${n}단계: ${J(w)}`,
+    letterN: (n, ch) => `${n}번째 자모: ${ch}`,
+    ladder: "단어 사다리",
+    enter: "입력",
+    back: "지우기",
+    undo: "되돌리기",
+    reveal: "한 단계 보기",
+    notWord: (w) => `${J(w)}은(는) 단어 목록에 없어요`,
+    many: "자모 하나만 바꿔 주세요",
+    same: "같은 단어예요",
+    short: "자모 수가 모자라요",
+    closer: ["한 칸 더 가까워졌어요!", "좋은 단계예요!", "잘 올라가고 있어요!", "좋아요!"],
+    sideways: ["실제 단어지만 아직 가까워지진 않았어요.", "옆으로 한 걸음이에요. 계속 찾아보세요!"],
+    further: (t) => `단어는 맞지만 ${J(t)}에서 더 멀어졌어요. 되돌려도 괜찮아요!`,
+    oneLeft: (t) => `${J(t)}까지 한 단계 남았어요!`,
+    revealed: (w) => `한 단계 알려 드릴게요: ${J(w)}. 별 하나가 줄어요.`,
+    undone: "한 단계 되돌렸어요.",
+    teach: (a, b, o, n, left, t) =>
+      `${J(a)}의 ${o}을(를) ${n}(으)로 바꿔: ${J(b)}. ${left <= 1 ? "그게 바로 목표야!" : `그다음 ${J(t)}까지 ${left - 1}단계 더 남았어.`}`,
+    wonPar: "완벽한 사다리!",
+    wonUnder: "기준보다 빨라요!",
+    wonOver: "도착했어요!",
+    wonBody: (s, p) => `${s}단계 만에 올라갔어요. 기준은 ${p}단계예요.`,
+    practice: "연습",
+    dailyDone: "오늘의 사다리를 끝냈어요! 내일 새로운 사다리가 나와요.",
+    raceIntro: "두 사람 모두 같은 사다리예요. 먼저 목표에 도착하는 사람이 이겨요.",
   },
 };

@@ -1,5 +1,6 @@
 "use client";
 
+import { gameName } from "@/lib/gameNames";
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent as RKeyboardEvent } from "react";
 import type { Locale } from "@/lib/i18n";
 import { GameShell, Stat, type EndCard } from "../shared/GameShell";
@@ -16,6 +17,7 @@ import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
 import { useTableSize } from "../cards/useTableSize";
+import { useTableHeight } from "../cards/meldLayout";
 import { useWornBack } from "../shared/SponsorContext";
 import { celebrate } from "../cards/Cascade";
 import { cardName } from "../cards/CardBoard";
@@ -137,15 +139,18 @@ function dispFrom(v: V): Disp {
   };
 }
 
-/** Layout of the table for a given width. */
-function geometry(W: number, phone: boolean) {
-  const cw = Math.round(phone ? Math.min(62, Math.max(46, (W - 16) / 6.1)) : Math.min(86, Math.max(60, W / 9.6)));
+/** Layout of the table for its width and the height it may fill (approved table layout, 23 Nov 2026: full screen makes the
+ *  cards bigger instead of leaving empty felt). */
+function geometry(W: number, phone: boolean, availH = 0) {
+  const boardGuess = phone ? Math.round(Math.max(104, W * 0.3)) : Math.round(Math.min(200, Math.max(120, W * 0.16)));
+  const byH = availH ? (availH - boardGuess - 120) / 3.25 : 86;
+  const cw = Math.round(phone ? Math.min(62, Math.max(46, (W - 16) / 6.1)) : Math.min(150, Math.max(60, Math.min(W / 8, byH))));
   const ch = Math.round(cw * 1.4);
   const tw = Math.round(cw * 0.8);
   const th = Math.round(tw * 1.4);
   const ow = Math.round(cw * 0.52);
   const oh = Math.round(ow * 1.4);
-  const boardH = phone ? Math.round(Math.max(104, W * 0.3)) : Math.round(Math.min(168, Math.max(120, W * 0.2)));
+  const boardH = boardGuess;
   const gap = phone ? 8 : 12;
   const topY = boardH + gap;
   const topH = Math.max(oh, 38) + 8;
@@ -836,7 +841,8 @@ export function Cribbage({ locale }: { locale: Locale }) {
     return (parseFloat(st.paddingLeft) || 0) + (parseFloat(st.paddingRight) || 0);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [size.w, phone]);
-  const geo = useMemo(() => geometry(Math.min(phone ? 640 : 860, Math.max(280, (size.w || 372) - padX)), phone), [size.w, phone, padX]);
+  const availH = useTableHeight(stage);
+  const geo = useMemo(() => geometry(Math.min(phone ? 640 : 1240, Math.max(280, (size.w || 372) - padX)), phone, availH), [size.w, phone, padX, availH]);
   const geoRef = useRef(geo);
   geoRef.current = geo;
   const mid = midXY(geo);
@@ -986,6 +992,7 @@ export function Cribbage({ locale }: { locale: Locale }) {
   return (
     <GameShell
       locale={locale}
+      room={{ id: "cribbage", title: gameName("cribbage", locale) }}
       scene="solitaire"
       modes={modes}
       mode={mode}

@@ -35,7 +35,7 @@ const article: TranslatedArticle = {
             kind: "mancala",
             board: [4, 4, 4, 4, 4, 4, 0, 4, 4, 4, 4, 4, 4, 0],
           },
-          alt: "Plansza mancali na starcie: dwa rzędy po sześć dołków z czterema perłami w każdym, pusty magazyn na każdym końcu. Twoje dołki to dolny rząd, a twój magazyn jest po prawej; magazyn Hopsa jest po lewej.",
+          alt: "Plansza mancali na starcie: dwa rzędy po sześć dołków z czterema kamykami w każdym, pusty magazyn na każdym końcu. Twoje dołki to dolny rząd, a twój magazyn jest po prawej; magazyn Hopsa jest po lewej.",
           caption:
             "Start: po 4 kamienie w każdym dołku, oba magazyny puste. Grasz dolnym rzędem i zbierasz kamienie w magazynie po prawej.",
         },

@@ -206,7 +206,7 @@
 @keyframes hinted {
   50% {
     box-shadow:
-      0 0 0 3px #c8f53b,
+      0 0 0 3px var(--splash),
       0 0 18px rgba(200, 245, 59, 0.8);
   }
 }
@@ -242,7 +242,7 @@
 .selected {
   translate: 0 calc(var(--ch) * -0.06);
   box-shadow:
-    0 0 0 3px #c8f53b,
+    0 0 0 3px var(--splash),
     0 10px 18px rgba(2, 18, 26, 0.45);
 }
 .glow {

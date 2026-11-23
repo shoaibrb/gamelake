@@ -82,6 +82,55 @@ export type SudokuDiagram = {
  * A corner of the Gomoku board (Sumi Ink look), strings of equal length, top row first:
  * "X" ink stone (Black), "O" vermilion stone (White), "." empty point. Points are 0-based "r,c" from the top left.
  */
+/**
+ * Hanafuda cards in Koi-Koi's lacquer-and-gold look: rows of card ids (month × 4 + slot, as in koikoi/engine.ts CARDS),
+ * each row with an optional label on its left (a month name, a set's name).
+ */
+export type HanafudaDiagram = {
+  kind: "hanafuda";
+  rows: number[][];
+  labels?: string[];
+  /** Cards to ring in gold. */
+  ring?: number[];
+};
+/**
+ * Daifugō / President cards in the game's neon izakaya look: rows of card ids (rank × 4 + suit, rank 0 = 3 … 12 = 2, suit ♠♥♦♣;
+ * 52 = Joker, as in daifugo/engine.ts), each row with an optional label; `ring` cards glow pink.
+ */
+export type DaifugoDiagram = {
+  kind: "daifugo";
+  rows: number[][];
+  labels?: string[];
+  ring?: number[];
+};
+/**
+ * A piece of a shogi board in the game's 「榧と墨」 look (kaya wood, ink kanji). `rows` are space-separated cells, top row first:
+ * "." empty, sente's pieces in capitals P L N S G B R K and promoted +P +L +N +S +B +R, gote's the same in lower case (drawn
+ * upside down). `move` squares glow green (where the piece can go), `mark` squares amber; [row, col] counted from the top left.
+ * `files` labels the columns from the left (default 9 down to 1 for a full-width board); `hand` shows pieces in hand under it.
+ */
+export type ShogiDiagram = {
+  kind: "shogi";
+  rows: string[];
+  move?: [number, number][];
+  mark?: [number, number][];
+  files?: number[];
+  hand?: string[];
+};
+/**
+ * A piece of a Go board in the game's 「白磁と青磁」 look. `rows` are space-separated points, top row first: "." empty, "X" black,
+ * "O" white, "b"/"w" dead black/white (faded), "x"/"o" black/white territory, "*" a point to play (celadon ring), "!" a point that
+ * may not be played (red cross). `labels` [row, col, text] go on stones (move numbers) or empty points (letters). `edges` false
+ * on a side means the board carries on past it (lines run out). `last` rings the last stone; `stars` draws star points.
+ */
+export type GoDiagram = {
+  kind: "go";
+  rows: string[];
+  labels?: [number, number, string][];
+  edges?: { top?: boolean; bottom?: boolean; left?: boolean; right?: boolean };
+  last?: [number, number];
+  stars?: [number, number][];
+};
 export type GomokuDiagram = {
   kind: "gomoku";
   rows: string[];
@@ -188,8 +237,8 @@ export type JigsawDiagram = {
 
 /**
  * Word Guess rows. Each guess is coloured against `answer` with the game's own scoring,
- * so the tiles always match what the game would show: orange = right spot,
- * teal with a dot = in the word but elsewhere, dark = not in the word.
+ * so the tiles always match what the game would show. Default is Word Quad's "Type Case": sage = right spot,
+ * mustard with a dot = in the word but elsewhere, slate = not in the word.
  */
 export type WordGuessDiagram = {
   kind: "wordguess";
@@ -197,7 +246,7 @@ export type WordGuessDiagram = {
   guesses: string[];
   /** Empty rows to draw under the guesses (default 0). */
   blank?: number;
-  /** Word Guess's Letterpress Café look (sage / ochre / greige on cream); Word Quad's articles keep the old colours. */
+  /** Word Guess's Letterpress Café look (sage / ochre / greige on cream); the default is Word Quad's type case. */
   cafe?: boolean;
 };
 
@@ -341,7 +390,7 @@ export type SnakeDiagram = {
   cols: number;
   rows: number;
   body: string[];
-  food?: { at: string; kind: "apple" | "berry" | "lotus" }[];
+  food?: { at: string; kind: "apple" | "berry" | "pear" }[];
   /** Hard mode: the edges are walls (orange border). Otherwise the snake wraps around. */
   walls?: boolean;
   /** A planned route on from the head, as cells, drawn as a dashed lime line. */
@@ -356,10 +405,12 @@ export type WordSearchDiagram = {
   rows: string[];
   /** Found words, each drawn as a highlighter capsule from its first to its last letter. */
   found?: [string, string][];
-  /** Letters to ring in lime (a rare letter spotted, or a starting letter). */
+  /** Letters to ring (lime, gold in the ladder look): a rare letter spotted, or a starting letter. */
   focus?: string[];
   /** Draw the eight directions a word can run from this cell. */
   compass?: string;
+  /** Word Ladder's "Library Ladder" look: ivory tiles on walnut, gold rings, sage for found words. */
+  ladder?: boolean;
 };
 
 /**
@@ -372,9 +423,9 @@ export type CrosswordDiagram = {
   rows: string[];
   /** Draw "#" as black squares (a newspaper-style grid) instead of leaving it empty. */
   blocks?: boolean;
-  /** Squares of the word being solved (teal tint), as "r,c". */
+  /** Squares of the word being solved (pale yellow), as "r,c". */
   active?: string[];
-  /** The selected square (lime). */
+  /** The selected square (marigold). */
   cursor?: string;
   /** Letters marked wrong by Check (red). */
   wrong?: string[];
@@ -584,6 +635,25 @@ export type MemoryDiagram = {
  * (head string at x 25, foot spot at 75, 25). `rack` draws the 15 balls racked on the foot spot in the order given
  * (5 rows, apex first); `view: "rack"` zooms to the foot end.
  */
+/**
+ * Penalty Shootout's goal mouth under the floodlights, seen from behind the ball, on a 100 × 70 field: the goal spans x 14–86,
+ * the bar is at y 12 and the goal line at y 48; the ball sits at (50, 62). `swipes`: amber finger paths (`bend` bows the
+ * middle sideways, in units), `flights`: dashed ball paths, `rings`: targets on the goal, `zones` draws the six areas the
+ * game names, `corners` lights the two top corners, `keeper` stands at x (`dive` left or right stretches him that way),
+ * `kicker` shows the run-up from x, `labels` write anywhere.
+ */
+export type PenaltyDiagram = {
+  kind: "penalty";
+  swipes?: { from: [number, number]; to: [number, number]; bend?: number; label?: string }[];
+  flights?: { from: [number, number]; to: [number, number]; bend?: number; lob?: boolean }[];
+  rings?: [number, number][];
+  zones?: boolean;
+  corners?: boolean;
+  keeper?: { x: number; dive?: "left" | "right"; early?: boolean };
+  kicker?: { x: number };
+  labels?: { x: number; y: number; text: string; small?: boolean }[];
+};
+
 export type PoolDiagram = {
   kind: "pool";
   view?: "table" | "rack";
@@ -603,8 +673,117 @@ export type PoolDiagram = {
   labels?: { x: number; y: number; text: string }[];
 };
 
+/**
+ * Three-Legged Dash in its Sports Day look. `beats`: the step track, P1 and P2 rows of TIE (red) / OUT (white) squares, one character
+ * a beat: g tapped on the beat (green), a tapped off the beat (amber), m missed (grey cross), - not yet; `now` rings a column in gold,
+ * `words` labels the columns (TIE, OUT), `notes` writes under each column. `hurdle`: a lane with a hurdle, the pair `at` metres before
+ * it, `zone` shades the 3.2 m where a jump pressed together is kept for the hurdle, `arc` draws the leap over it.
+ */
+export type DashDiagram = {
+  kind: "dash";
+  view: "beats" | "hurdle";
+  p1?: string;
+  p2?: string;
+  now?: number;
+  words?: [string, string];
+  notes?: string[];
+  at?: number;
+  zone?: string;
+  arc?: boolean;
+  arcLabel?: string;
+  pairLabel?: string;
+};
+
+/**
+ * Huddle Up in its Clay Sunset look: one string per tile row. # ground, . air, a–h friends (red, blue, orange, green, purple, pink,
+ * teal, yellow), K key, D the door's bottom-left tile (2 × 2; `open` lights it), 1 plate, ! gate, ^ spikes. Crates in tiles from the
+ * top left with an optional label such as "2/3"; arrows from tile to tile.
+ */
+export type HuddleDiagram = {
+  kind: "huddle";
+  rows: string[];
+  crates?: { x: number; y: number; w: number; h: number; label?: string }[];
+  arrows?: [[number, number], [number, number]][];
+  open?: boolean;
+};
+
+/**
+ * Goo Squad: a corner of the mat. `rows`: one character per cell, "0"–"7" = that squad's land, anything else = empty mat.
+ * `lines`: slime lines as cell coordinates in order; `blobs` at cells (`ghost` = a splatted blob's ghost); `stripes`: rows with
+ * "x" on the cells a line would claim (the striped preview), in `stripeTeam`'s colour.
+ */
+export type GooDiagram = {
+  kind: "goo";
+  rows: string[];
+  lines?: { team: number; pts: [number, number][] }[];
+  blobs?: { team: number; x: number; y: number; ghost?: boolean; label?: string }[];
+  stripes?: string[];
+  stripeTeam?: number;
+};
+
+/**
+ * Kite Fight: a patch of sky (400 × 240 by default). `kites`: each with its string as points from the far end to the kite
+ * (the last `neck` units are drawn as the gold neck), heading in degrees (0 = up), paint 0–7, shape 0 diamond / 1 fighter /
+ * 2 hexagon; `cut` = tumbling away. `marks` = snips (cut at a neck, chop further back), `spools` [x, y, gold], `arrows` [from, to].
+ */
+export type KiteDiagram = {
+  kind: "kite";
+  w?: number;
+  h?: number;
+  neck?: number;
+  kites: { x: number; y: number; ang: number; paint: number; shape?: number; label?: string; cut?: boolean; path?: [number, number][] }[];
+  marks?: { x: number; y: number; kind: "cut" | "chop" }[];
+  spools?: [number, number, boolean?][];
+  arrows?: [[number, number], [number, number]][];
+};
+
+/** Spot the Difference: a real level (the game's builder), both pictures, `marks` = differences circled, `hint` = Hops' dashed ring. */
+export type SpotDiffDiagram = {
+  kind: "spotdiff";
+  scene: string;
+  seed: number;
+  d?: "easy" | "medium" | "hard";
+  look?: "ink" | "wash" | "clay";
+  marks?: number[];
+  hint?: number;
+};
+
+/** Hidden Objects: a real level (the game's builder) in a look with its find list; `found` = ticked and ringed, `hint` = Hops' ring. */
+export type HiddenDiagram = {
+  kind: "hidden";
+  scene: string;
+  seed: number;
+  d?: "easy" | "medium" | "hard";
+  look?: "sticker" | "curio" | "pencil";
+  found?: number[];
+  hint?: number;
+};
+
+/**
+ * Firefly Choir: a patch of the night garden (400 × 240 by default). `choirs`: a lead with `n` followers round it in glow 0–7,
+ * an optional song ring (`ring` radius, `perfect` doubles it) and a label. `wild` = wild fireflies, `arrows` = fireflies on their
+ * way [from, to], `beats` = the beat meter (eight dots, `now` the one glowing, `sung` the ones you blinked on).
+ */
+export type FireflyDiagram = {
+  kind: "firefly";
+  w?: number;
+  h?: number;
+  choirs: { x: number; y: number; n: number; glow: number; label?: string; ring?: number; perfect?: boolean; dim?: boolean }[];
+  wild?: [number, number][];
+  arrows?: [[number, number], [number, number]][];
+  beats?: { now: number; sung: boolean[]; off?: number };
+};
+
 export type DiagramSpec =
+  | GooDiagram
+  | KiteDiagram
+  | FireflyDiagram
+  | HiddenDiagram
+  | SpotDiffDiagram
+  | DashDiagram
+  | HuddleDiagram
   | PoolDiagram
+  | PenaltyDiagram
   | CrossingDiagram
   | DotsBoxesDiagram
   | MemoryDiagram
@@ -652,6 +831,10 @@ export type DiagramSpec =
   | RuckusDiagram
   | MancalaDiagram
   | GomokuDiagram
+  | HanafudaDiagram
+  | DaifugoDiagram
+  | ShogiDiagram
+  | GoDiagram
   | HeartsDiagram
   | PyramidDiagram
   | LettersDiagram
@@ -1141,6 +1324,11 @@ export type Article = {
   sections: Section[];
   faq: [string, string][];
   related: string[];
+  /**
+   * Source only: the English page is not published (no route, sitemap or listing), only its translations. For guides one
+   * market searches for but English doesn't (the 900-searches rule): Koi-Koi's 花札 ルール and 役一覧.
+   */
+  noEn?: true;
 };
 
 /**
@@ -1196,27 +1384,29 @@ export type LettersDiagram = {
   kind: "letters";
   tiles: string;
   slots?: string;
-  /** Slots drawn lime (the word is right) instead of teal. */
+  /** Slots drawn as the solved colour (the word is right). */
   solved?: boolean;
-  /** Tile indexes to light up lime (a letter pair or ending to spot). */
+  /** Tile indexes to light up (a letter pair or ending to spot). */
   highlight?: number[];
   /** Tile indexes already used (faded). */
   used?: number[];
   /** Theme shown above the tiles. */
   theme?: string;
+  /** "fridge" = Word Scramble's magnets on a mint fridge door, "ladder" = Word Ladder's ivory tiles and gold; none = the plain look (Hangman). */
+  look?: "fridge" | "ladder";
   maxWidth?: number;
 };
 
-/** Word Groups board: solved groups as coloured bars (level 1–4), then the words left, four a row. */
+/** Word Groups board ("Corkboard"): solved groups as highlighter strips (level 1–4 yellow, green, blue, pink), then the index cards left, four a row. */
 export type GroupsDiagram = {
   kind: "groups";
   words: string[];
   solved?: { name: string; level: 1 | 2 | 3 | 4; words: string[] }[];
-  /** Words selected (lime). */
+  /** Words picked (yellow tape). */
   picked?: string[];
-  /** Words outlined orange (a red herring). */
+  /** Words outlined red (a red herring). */
   warn?: string[];
-  /** Mistakes made so far (draws the four lily pads). */
+  /** Mistakes made so far (draws the four red pushpins). */
   mistakes?: number;
   maxWidth?: number;
 };

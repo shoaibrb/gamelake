@@ -136,7 +136,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "GameLake'in [Mini Golf](/tr/oyunlar/mini-golf/) oyunu 3D'dir ve 9 delikli dört parkuru vardır: **Çit Parkı** (bahçe çimenleri ve çit labirentleri), **Neon Şehir** (gece bir şehrin üstünde labirentler), **Kanyon Tepeleri** (basamak basamak inen kızıl kaya bulmaca delikleri) ve **Buzlu Zirve** (karlı tepeler). Oyunun altındaki Parkurlar düğmesiyle birini seç. Topu deliğe soktuğunda kamera bir sonraki deliğe kayar; her delik önce tamamını gösterir, sonra kamera topuna iner. Kurallar aynıdır: en az vuruşla bitiren kazanır, çukurlar ve düşüşler bir vuruşa mal olur ve her deliğin bir parı vardır.",
+          text: "GameLake'in [Mini Golf](/tr/oyunlar/mini-golf/) oyunu 3D'dir ve 9 delikli dört parkuru vardır: **Çit Parkı** (bahçe çimenleri ve çit labirentleri), **Neon Şehir** (gece bir şehrin üstünde labirentler), **Kanyon Tepeleri** (basamak basamak inen kızıl kaya bulmaca delikleri) ve **Buzlu Zirve** (karlı tepeler). Turdan önce açılan parkur haritasından birini seç (Menü düğmesi haritayı yeniden açar). Topu deliğe soktuğunda kamera bir sonraki deliğe kayar; her delik önce tamamını gösterir, sonra kamera topuna iner. Kurallar aynıdır: en az vuruşla bitiren kazanır, çukurlar ve düşüşler bir vuruşa mal olur ve her deliğin bir parı vardır.",
         },
         {
           type: "ul",

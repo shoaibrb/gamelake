@@ -1,8 +1,8 @@
-import Link from "next/link";
+import { IntentLink as Link } from "@/components/IntentLink";
 import { countLine } from "@/lib/countLine";
 import { ORNAMENTS, christmasAlternates, christmasAll, christmasEntries, christmasGroups, christmasPath, christmasWords, entryHref, type XEntry } from "@/lib/christmas";
 import { localizedArticlePath, localizedArticlesForGame } from "@/lib/guides";
-import { coverAlt, coverUrl } from "@/lib/games";
+import { coverAlt, coverUrl } from "@/lib/gameCovers";
 import { hreflang, localePath, type Locale } from "@/lib/i18n";
 import { pageMetadata, siteUrl } from "@/lib/seo";
 import { variantCoverUrl } from "@/lib/variants";
@@ -161,7 +161,7 @@ const XMAS_GUIDES = ["christmas-word-scramble", "christmas-trivia-questions", "c
 
 export function christmasMetadata(locale: Locale) {
   const w = christmasWords[locale];
-  return pageMetadata({ locale, title: w.title, description: w.description, alternates: christmasAlternates });
+  return pageMetadata({ locale, title: w.title, description: w.description, alternates: christmasAlternates, share: "christmas" });
 }
 
 function Rich({ text }: { text: string }) {

@@ -22,8 +22,8 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "letters", tiles: "GNUTIEZ", highlight: [0, 1, 2], slots: "____UNG" },
-          alt: "Die durcheinandergewürfelten Buchstaben G N U T I E Z auf cremefarbenen Kacheln, G, N und U grün hervorgehoben. Darunter endet die Lösungszeile auf U N G, mit vier leeren Feldern davor.",
+          diagram: { kind: "letters", look: "fridge", tiles: "GNUTIEZ", highlight: [0, 1, 2], slots: "____UNG" },
+          alt: "Die durcheinandergewürfelten Buchstaben G N U T I E Z auf cremefarbenen Kacheln, G, N und U gelb hervorgehoben. Darunter endet die Lösungszeile auf U N G, mit vier leeren Feldern davor.",
           caption: "U, N und G ergeben -UNG. Übrig bleiben Z, E, I und T: ZEIT + UNG = ZEITUNG.",
         },
       ],
@@ -58,8 +58,8 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "letters", tiles: "NAWHCS", slots: "SCH___", highlight: [3, 4, 5] },
-          alt: "Die durcheinandergewürfelten Buchstaben N A W H C S, H, C und S grün hervorgehoben. Darunter beginnt die Lösungszeile mit S C H und hat drei leere Felder.",
+          diagram: { kind: "letters", look: "fridge", tiles: "NAWHCS", slots: "SCH___", highlight: [3, 4, 5] },
+          alt: "Die durcheinandergewürfelten Buchstaben N A W H C S, H, C und S gelb hervorgehoben. Darunter beginnt die Lösungszeile mit S C H und hat drei leere Felder.",
           caption: "SCH steht oft am Anfang: SCH + W + A + N = SCHWAN.",
         },
       ],
@@ -82,7 +82,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "letters", theme: "Obst", tiles: "RICHESK", slots: "KIRSCHE", solved: true },
+          diagram: { kind: "letters", look: "fridge", theme: "Obst", tiles: "RICHESK", slots: "KIRSCHE", solved: true },
           alt: "Das Thema Obst über den durcheinandergewürfelten Buchstaben R I C H E S K. Darunter die Lösung KIRSCHE auf grünen Kacheln.",
           caption: "Mit dem Thema Obst ist RICHESK schnell gelöst: KIRSCHE. Und ergeben die Buchstaben ein anderes Wort aus der Liste, nimmt das Spiel das auch an.",
         },

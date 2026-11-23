@@ -8,20 +8,20 @@
  */
 import { useCallback, useEffect, useRef, useState, type PointerEvent as RPointerEvent } from "react";
 import type { Locale } from "@/lib/i18n";
-import { useTableSize } from "../cards/useTableSize";
-import { GameShell, Stat, StarIcon, type EndCard } from "../shared/GameShell";
-import { chrome, vsStrings } from "../shared/gameStrings";
+import { useBoxSize } from "../shared/cozy/Cozy";
+import { GameShell, type EndCard } from "../shared/GameShell";
+import { gameName } from "@/lib/gameNames";
+import { chrome } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
 import { haptic, setMusicIntensity, setMusicTrack, unlock } from "../shared/sfx";
 import { useEmbed } from "../shared/EmbedContext";
 import { onlineStrings } from "../shared/onlineStrings";
-import { tablesOnline, useTable } from "../shared/useTable";
+import { useTable } from "../shared/useTable";
 import { OnlineBar, OnlineOverlay } from "../shared/Online";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
 import { TtLiveClient, turnSide, type LiveOut } from "./live";
-import sh from "../shared/shell.module.css";
 import {
   PAD_X,
   PAD_Z_MAX,
@@ -47,7 +47,6 @@ import {
   CYAN,
   VH,
   VW,
-  VW_MIN,
   setVW,
   drawBall,
   drawCoach,
@@ -71,9 +70,13 @@ import s from "./tt.module.css";
 export type TTMode = "tour" | "tt-easy" | "tt-medium" | "tt-hard" | "online";
 type Status = "ready" | "playing" | "paused" | "over";
 type Hud = { you: number; them: number; games: [number, number]; bestOf: number; serving: Side; rally: number; meter: number; armed: boolean; phase: string };
-const HOPS: Rival = { id: "penguin", name: "Hops", face: "🐢", color: "#FF8A57" };
+const HOPS: Rival = { id: "penguin", name: "Hops", color: "#FF8A57" };
 const pick = <T,>(l: readonly T[]) => l[Math.floor(Math.random() * l.length)];
 const TOUR_KEY = "gl-tt-tour";
+/** The stroke is the pointer's path over this long before the hit (ms). */
+const STROKE_MS = 180;
+/** Finger speed (CSS px per ms) above which a move counts as a flick: it steers the shot more than it moves the paddle. */
+const FLICK = 0.6;
 const STARS_KEY = "gl-tt-stars";
 
 function store<T>(k: string, v?: T | null): T | null {
@@ -93,7 +96,6 @@ const diffOf = (m: TTMode, n: number): Diff => (m === "tt-easy" ? "easy" : m ===
 
 export function TableTennis({ locale, start = "tt-medium" }: { locale: Locale; start?: TTMode }) {
   const c = chrome(locale);
-  const v = vsStrings[locale];
   const o = onlineStrings[locale];
   const t = ttStrings[locale];
   const embedded = !!useEmbed();
@@ -110,15 +112,14 @@ export function TableTennis({ locale, start = "tt-medium" }: { locale: Locale; s
   const [teachOn, setTeachOn] = useState(false);
   const [lesson, setLesson] = useState<string | null>(null);
   const [desk, setDesk] = useState(false);
-  const [touch, setTouch] = useState(false);
-  const [full, setFull] = useState(false);
-  const [fullTop, setFullTop] = useState(0);
-  const [onlineOk, setOnlineOk] = useState(false);
   const [onlineEnd, setOnlineEnd] = useState<EndCard | null>(null);
   const mapList = useRef<HTMLDivElement>(null);
 
-  const wrap = useRef<HTMLDivElement>(null);
-  const size = useTableSize(wrap, true);
+  // the hall (sign, arena and pad) has a fixed height (CSS: the window on the page, the room in full screen); the arena takes
+  // whatever the sign and the pad leave, measured from its own box, so nothing it draws can change its size
+  const hall = useRef<HTMLDivElement>(null);
+  const arenaBox = useRef<HTMLDivElement>(null);
+  const size = useBoxSize(arenaBox);
   const canvas = useRef<HTMLCanvasElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const particles = useRef<ParticlesHandle>(null);
@@ -155,7 +156,7 @@ export function TableTennis({ locale, start = "tt-medium" }: { locale: Locale; s
     live: null as TtLiveClient | null,
     liveRound: 0,
   });
-  const drag = useRef<{ id: number; x: number; y: number; moved: number; mouse: boolean } | null>(null);
+  const drag = useRef<{ id: number; x: number; y: number; moved: number; mouse: boolean; t?: number } | null>(null);
 
   const say = useCallback((md: Mood, text: string) => {
     setMood(md);
@@ -226,34 +227,13 @@ export function TableTennis({ locale, start = "tt-medium" }: { locale: Locale; s
   useEffect(() => {
     reduced.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     setDesk(window.matchMedia("(hover: hover) and (pointer: fine)").matches);
-    setTouch(window.matchMedia("(pointer: coarse)").matches);
     setProfile(loadProfile());
-    let off = false;
-    void tablesOnline().then((ok) => !off && setOnlineOk(ok));
     begin(start);
     setMusicTrack(clubMusic);
     return () => {
-      off = true;
       setMusicTrack(null);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  useEffect(() => {
-    const html = document.documentElement;
-    const check = () => {
-      const on = html.classList.contains("gl-full");
-      setFull(on);
-      if (on) requestAnimationFrame(() => setFullTop(Math.round(wrap.current?.getBoundingClientRect().top ?? 0)));
-    };
-    check();
-    const mo = new MutationObserver(check);
-    mo.observe(html, { attributes: true, attributeFilter: ["class"] });
-    window.addEventListener("gl-relayout", check);
-    return () => {
-      mo.disconnect();
-      window.removeEventListener("gl-relayout", check);
-    };
   }, []);
 
   /* ---------- online: a live table, shot by shot (./live.ts) ---------- */
@@ -493,6 +473,12 @@ export function TableTennis({ locale, start = "tt-medium" }: { locale: Locale; s
             if (sn.ph !== "rally" && sn.ph !== "serve") m.score = lc.myScore();
           }
         }
+        // the stroke: how far the pointer went over the last moment, as a share of the arena's width (a quick swipe of a
+        // fifth of it is a full stroke). A still finger (no moves lately) is no stroke: the paddle just blocks.
+        const tr = trail.current;
+        while (tr.length && now - tr[0].t > STROKE_MS) tr.shift();
+        const cwPx = cv.clientWidth || 360;
+        m.stroke = tr.length >= 2 ? { x: (tr[tr.length - 1].x - tr[0].x) / (cwPx * 0.2), y: -(tr[tr.length - 1].y - tr[0].y) / (cwPx * 0.2) } : now - lastPtr.current < 1500 ? { x: 0, y: 0 } : null;
         let k = 0;
         while (gg.acc >= STEP && k < 10) {
           gg.acc -= STEP;
@@ -649,6 +635,16 @@ export function TableTennis({ locale, start = "tt-medium" }: { locale: Locale; s
     const p = unproj(((clientX - r.left) / r.width) * VW, ((clientY - r.top) / r.width) * VW);
     return { x: clamp(p.x, -PAD_X, PAD_X), z: clamp(p.z, PAD_Z_MIN, PAD_Z_MAX) };
   };
+  /** The pointer's path over the last moment (CSS px and ms), read as the stroke at the hit. */
+  const trail = useRef<{ x: number; y: number; t: number }[]>([]);
+  const lastPtr = useRef(-1e9);
+  const noteStroke = (x: number, y: number) => {
+    const tr = trail.current;
+    const now = performance.now();
+    lastPtr.current = now;
+    tr.push({ x, y, t: now });
+    while (tr.length && now - tr[0].t > STROKE_MS) tr.shift();
+  };
   const onDown = (e: RPointerEvent) => {
     const gg = g.current;
     if (gg.status === "over" || !gg.m || map) return;
@@ -668,21 +664,33 @@ export function TableTennis({ locale, start = "tt-medium" }: { locale: Locale; s
     const m = gg.m;
     if (!m || gg.status !== "playing") return;
     const d = drag.current;
+    noteStroke(e.clientX, e.clientY);
     if (e.pointerType === "mouse") {
       gg.target = toTable(e.clientX, e.clientY);
       return;
     }
     if (!d || d.id !== e.pointerId) return;
-    // a finger moves the paddle like a hand: across, and up / down the screen = forward / back
+    // a finger moves the paddle like a hand: across, and up / down the screen = forward / back. One fixed scale (the paddle's
+    // home depth): scaling by the depth the paddle is at made each move forward bigger than the last, so it surged and pumped
     const r = canvas.current?.getBoundingClientRect();
     const kk = r ? r.width / VW : 1;
-    const [, , pk] = proj(0, 24, gg.target.z);
+    const [, , pk] = proj(0, 24, -18);
     const dx = (e.clientX - d.x) / kk / pk;
     const dz = -(e.clientY - d.y) / kk / pk;
-    d.moved += Math.abs(e.clientX - d.x) + Math.abs(e.clientY - d.y);
+    const dist = Math.abs(e.clientX - d.x) + Math.abs(e.clientY - d.y);
+    d.moved += dist;
     d.x = e.clientX;
     d.y = e.clientY;
-    gg.target = { x: clamp(gg.target.x + dx * 1.8, -PAD_X, PAD_X), z: clamp(gg.target.z + dz * 1.3, PAD_Z_MIN, PAD_Z_MAX) };
+    // a quick flick as the ball arrives is a stroke, not a step: only then (ball on your side, about to reach the paddle) does a fast
+    // finger move the paddle less, so the swipe doesn't carry it off the ball. Any other time the paddle follows the finger at full
+    // speed (22 Nov 2026, Shoaib: damping every fast move made the racket "hell slow" to move)
+    const nowT = e.timeStamp || performance.now();
+    const speed = dist / Math.max(4, nowT - (d.t ?? nowT - 16));
+    d.t = nowT;
+    const near = m.phase === "rally" && m.last === 1 && m.bounces[0] > 0 && m.ball.z < 60 && m.ball.z > -40;
+    const gain = near && speed > FLICK ? Math.max(0.3, FLICK / speed) : 1;
+    const zGain = near && speed > FLICK ? 0.2 : 1;
+    gg.target = { x: clamp(gg.target.x + dx * 1.8 * gain, -PAD_X, PAD_X), z: clamp(gg.target.z + dz * 1.4 * zGain, PAD_Z_MIN, PAD_Z_MAX) };
   };
   const onUp = (e: RPointerEvent) => {
     const d = drag.current;
@@ -749,7 +757,7 @@ export function TableTennis({ locale, start = "tt-medium" }: { locale: Locale; s
     if (!w.__GL_TEST__) return;
     w.__tt = () => {
       const m = g.current.m;
-      return m && { phase: m.phase, score: m.score, games: m.games, server: m.server, last: m.last, rally: m.rally, ball: m.ball, pads: m.pads, meter: m.meter, status: g.current.status, mode: g.current.mode, levelN: g.current.levelN };
+      return m && { stroke: m.stroke, hold: m.hold, phase: m.phase, score: m.score, games: m.games, server: m.server, last: m.last, rally: m.rally, ball: m.ball, pads: m.pads, meter: m.meter, status: g.current.status, mode: g.current.mode, levelN: g.current.levelN };
     };
     w.__ttMove = (x, z) => (g.current.target = { x, z: z ?? g.current.target.z });
     w.__ttFill = () => {
@@ -762,17 +770,15 @@ export function TableTennis({ locale, start = "tt-medium" }: { locale: Locale; s
   }, []);
 
   /* ---------- layout ---------- */
-  const phone = size.w > 0 && size.w < 560;
-  const extra = 62 + 74;
-  const avail = full ? size.avail - fullTop - extra - 12 : size.avail - (phone ? 400 : 220) - extra + (phone ? 50 : 0);
-  // a wide arena: on a phone the full width (taller screens get the full table either way), on a computer as big as fits
-  // on a big screen the arena widens (more room each side of the table) instead of staying a tall strip
-  const roomW = Math.min(size.w - (phone ? 0 : 8), full ? 1400 : 900);
-  if (!phone && avail > 0) setVW((VH * roomW) / avail);
-  else setVW(VW_MIN);
-  const ASPECT = VH / VW;
-  const fieldW = phone && !full ? size.w : Math.max(phone ? 300 : 360, Math.floor(Math.min(roomW, avail / ASPECT)));
-  const padH = full && touch ? Math.max(74, Math.min(170, 74 + avail - Math.round(fieldW * ASPECT))) : 74;
+  // The Neon Sign frame (Shoaib picked A of the "Table Tennis 3D: own frame" canvas, 22 Nov 2026): the score hangs over the
+  // arena as a neon sign, the arena runs edge to edge (its sides fade into the club wall), and under it the pad: the power
+  // tube and Smash, which is also the strip to slide in on a phone so thumbs never cover the table. Phones play upright.
+  // the arena fills its box: as wide as it is, its view (VW) widening or narrowing to fill the height, within the camera's limits
+  const boxW = Math.max(240, size.w || 360);
+  const boxH = Math.max(200, size.h || 400);
+  setVW((VH * boxW) / boxH);
+  const fieldW = Math.min(boxW, Math.floor((boxH * VW) / VH));
+  const fieldH = Math.round((fieldW * VH) / VW);
   const modes = [
     { id: "tour", label: t.modes.tour },
     { id: "tt-easy", label: c.easy },
@@ -785,10 +791,18 @@ export function TableTennis({ locale, start = "tt-medium" }: { locale: Locale; s
   const myServe = hud?.serving === 0 && hud.phase === "serve";
   const boss = mode === "tour" && isBossLevel(levelN);
   const oppName = online ? round.nameOf(view?.you === 1 ? 0 : 1) || "—" : rival.name;
+  const oppColor = online ? "#ff3ec8" : rival.color;
+  const bestOf = hud?.bestOf ?? 1;
+  const line = hud && hud.rally >= 3 ? t.rally(hud.rally) : myServe ? (desk ? t.serveYouDesk : t.serveYou) : hud?.phase === "serve" ? t.serveThem : t.tour.vs(oppName);
+  // the Tour card on the start card: the next match and who it's against
+  const [tourNext, setTourNext] = useState(1);
+  useEffect(() => setTourNext(store<number>(TOUR_KEY) ?? 1), [mode, end]);
+  const tourSub = `${t.tour.levelN(tourNext)} · ${t.tour.vs(rivalAt(tourNext).rival.name)}`;
 
   return (
     <GameShell
       locale={locale}
+      room={{ id: "tabletennis", title: gameName("tabletennis", locale), board: true, flat: true, sides: [{ id: "tour", sub: tourSub, icon: <path d="M7 3v18M17 3v18M7 7h10M7 12h10M7 17h10" /> }] }}
       scene="tabletennis"
       modes={modes}
       mode={mode}
@@ -797,23 +811,7 @@ export function TableTennis({ locale, start = "tt-medium" }: { locale: Locale; s
         if (md === "online") table.setProblem(null);
         begin(md as TTMode);
       }}
-      stats={
-        <>
-          {(hud?.bestOf ?? 1) > 1 && (
-            <Stat label={t.gameOf((hud?.games[0] ?? 0) + (hud?.games[1] ?? 0) + 1, hud?.bestOf ?? 3)}>
-              <StarIcon />
-              <b>
-                {hud?.games[0] ?? 0}–{hud?.games[1] ?? 0}
-              </b>
-            </Stat>
-          )}
-          {phone && !online && (
-            <button type="button" className={`${sh.btn} ${s.pauseBtn}`} onClick={togglePause} disabled={status === "over"} aria-label={status === "playing" ? t.pause : t.resume}>
-              {status === "playing" ? "❚❚" : "▶"}
-            </button>
-          )}
-        </>
-      }
+      stats={null}
       mood={mood}
       quip={quip}
       profile={profile}
@@ -824,134 +822,145 @@ export function TableTennis({ locale, start = "tt-medium" }: { locale: Locale; s
       help={online ? t.helpOnline : desk ? t.helpDesk : t.help}
       lesson={teachOn && !online ? lesson : null}
       teach={online ? null : { onClick: toggleTeach, on: teachOn }}
-      below={
-        online ? (
-          <OnlineBar table={table} locale={locale} colors={["#3EE6FF", "#FF3EC8"]} showTurn={false} />
-        ) : phone ? undefined : (
-          <div className={sh.controls}>
-            <button type="button" className={`${sh.btn} ${s.ctl}`} onClick={togglePause} disabled={status === "over"}>
-              {status === "playing" ? `❚❚ ${t.pause}` : `▶ ${t.resume}`}
-            </button>
-            <button data-newgame type="button" className={`${sh.btn} ${s.ctl}`} onClick={() => begin(mode, levelN)}>
-              {c.newGame}
-            </button>
-          </div>
-        )
-      }
+      below={online ? <OnlineBar table={table} locale={locale} colors={["#3EE6FF", "#FF3EC8"]} showTurn={false} /> : undefined}
     >
-      <div ref={wrap} className={s.wrap} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={() => (drag.current = null)}>
-        <div className={s.board} style={{ width: fieldW }}>
-          <div className={s.bar}>
-            <div className={s.side}>
-              <span className={`${s.face} ${s.faceYou}`}>{t.you}</span>
-              <b className={s.pts}>{hud?.you ?? 0}</b>
-            </div>
-            <button type="button" className={s.mid} onClick={openMap} disabled={mode !== "tour" || !!end} aria-label={mode === "tour" ? t.tour.map : undefined}>
-              <small>
-                {mode === "tour" ? (
-                  <>
-                    {t.tour.levelN(levelN)}
-                    {boss && <span className={s.boss}>{t.tour.boss}</span>}
-                    <span className={s.mapIcon} aria-hidden="true">
-                      ▾
-                    </span>
-                  </>
-                ) : mode === "tt-easy" ? (
-                  c.easy
-                ) : mode === "tt-hard" ? (
-                  c.hard
-                ) : mode === "online" ? (
-                  o.online
-                ) : (
-                  c.medium
-                )}
-              </small>
-              {(hud?.bestOf ?? 1) > 1 && (
-                <span className={s.dots} aria-label={t.gameOf((hud?.games[0] ?? 0) + (hud?.games[1] ?? 0) + 1, hud?.bestOf ?? 3)}>
-                  {Array.from({ length: hud?.bestOf ?? 3 }, (_, i) => (
-                    <i key={i} className={i < (hud?.games[0] ?? 0) ? s.dotYou : i < (hud?.games[0] ?? 0) + (hud?.games[1] ?? 0) ? s.dotThem : undefined} />
-                  ))}
-                </span>
-              )}
-              <span className={s.state}>{hud && hud.rally >= 3 ? `${t.rally(hud.rally)} 🔥` : myServe ? (desk ? t.serveYouDesk : t.serveYou) : hud?.phase === "serve" ? t.serveThem : t.tour.vs(oppName)}</span>
-            </button>
-            <div className={`${s.side} ${s.sideThem}`}>
-              <b className={s.pts}>{hud?.them ?? 0}</b>
-              <span className={s.face} style={{ borderColor: rival.color }} title={oppName} aria-label={oppName}>
-                {online ? oppName.slice(0, 1).toUpperCase() : rival.face}
-              </span>
-            </div>
+      <div
+        ref={hall}
+        className={s.hall}
+        onPointerDown={onDown}
+        onPointerMove={onMove}
+        onPointerUp={onUp}
+        onPointerCancel={() => (drag.current = null)}
+      >
+        <div className={s.signRow}>
+          <div className={s.sign} aria-hidden="true">
+            <span className={`${s.signSide} ${s.signYou}`}>
+              <small>{t.you}</small>
+              <b>{hud?.you ?? 0}</b>
+            </span>
+            <i className={s.colon}>:</i>
+            <span className={s.signSide} style={{ ["--c" as string]: oppColor }}>
+              <small>{oppName}</small>
+              <b>{hud?.them ?? 0}</b>
+            </span>
           </div>
-          <div className={s.field}>
-            <canvas ref={canvas} className={s.canvas} style={{ height: Math.round(fieldW * ASPECT) }} role="img" aria-label={`${t.you} ${hud?.you ?? 0} – ${hud?.them ?? 0} ${oppName}`} />
-            {(status === "ready" || status === "paused") && !map && (
-              <button
-                type="button"
-                className={s.startHint}
-                onPointerDown={(e) => e.stopPropagation()}
-                onClick={() => startPlay()}
-              >
-                {status === "paused" ? t.paused : desk ? t.serveYouDesk : t.serveYou}
+          <div className={s.signLine}>
+            {mode === "tour" ? (
+              <button type="button" className={s.level} onClick={openMap} disabled={!!end} aria-label={t.tour.map}>
+                {t.tour.levelN(levelN)}
+                {boss && <span className={s.boss}>{t.tour.boss}</span>}
+                <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
               </button>
-            )}
-          </div>
-          <div className={s.pad} style={{ height: padH }}>
-            <div className={s.meter}>
-              <small>{ready ? t.smashReady : t.power}</small>
-              <span className={s.segs} aria-hidden="true">
-                {Array.from({ length: SMASH_FILL }, (_, i) => (
-                  <i key={i} className={i < meter ? (ready ? s.segHot : s.segOn) : undefined} />
+            ) : null}
+            {bestOf > 1 && (
+              <span className={s.dots} aria-label={t.gameOf((hud?.games[0] ?? 0) + (hud?.games[1] ?? 0) + 1, bestOf)}>
+                {Array.from({ length: bestOf }, (_, i) => (
+                  <i key={i} className={i < (hud?.games[0] ?? 0) ? s.dotYou : i < (hud?.games[0] ?? 0) + (hud?.games[1] ?? 0) ? s.dotThem : undefined} />
                 ))}
               </span>
-              <em>{touch ? `⟷ ${t.slide} · ${t.swipeHint}` : t.swipeHint}</em>
-            </div>
-            <button type="button" className={`${s.smash} ${ready ? s.smashReady : ""} ${hud?.armed ? s.smashArmed : ""}`} onClick={doSmash} disabled={!ready || !!end}>
-              ⚡ {t.smash}
-            </button>
+            )}
+            <span className={s.state}>{line}</span>
           </div>
-          {map && (
-            <div className={s.map} role="dialog" aria-label={t.tour.map} onPointerDown={(e) => e.stopPropagation()}>
-              <div className={s.mapHead}>
-                <b>{t.tour.map}</b>
-                <button type="button" className={s.mapClose} onClick={() => setMap(null)} aria-label={t.tour.close}>
-                  ✕
-                </button>
-              </div>
-              <div ref={mapList} className={s.mapGrid}>
-                {Array.from({ length: map.furthest + 5 }, (_, i) => i + 1).map((n) => {
-                  const open = n <= map.furthest;
-                  const st = map.stars[n] ?? 0;
-                  const rv = rivalAt(n).rival;
-                  return (
-                    <button
-                      key={n}
-                      type="button"
-                      className={`${s.node} ${isBossLevel(n) ? s.nodeBoss : ""} ${n === levelN ? s.nodeNow : ""}`}
-                      disabled={!open}
-                      data-current={n === levelN ? "" : undefined}
-                      onClick={() => {
-                        setMap(null);
-                        begin("tour", n);
-                      }}
-                      aria-label={`${t.tour.levelN(n)} ${t.tour.vs(rv.name)}${st ? `, ${st}★` : ""}`}
-                    >
-                      <span className={s.nodeFace}>{open ? rv.face : "🔒"}</span>
-                      <b>{n}</b>
-                      <span className={s.nodeStars} aria-hidden="true">
-                        {[0, 1, 2].map((k) => (
-                          <i key={k} className={k < st ? s.on : undefined}>
-                            ★
-                          </i>
-                        ))}
-                      </span>
-                      {isBossLevel(n) && <span className={s.nodeTag}>{t.tour.boss}</span>}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
+        </div>
+        <div ref={arenaBox} className={s.arena}>
+        <div className={s.field} style={{ width: fieldW, height: fieldH }}>
+          <canvas
+            ref={canvas}
+            className={s.canvas}
+            style={{ width: fieldW, height: fieldH }}
+            role="img"
+            aria-label={`${t.you} ${hud?.you ?? 0} – ${hud?.them ?? 0} ${oppName}`}
+          />
+          {(status === "ready" || status === "paused") && !map && (
+            <button
+              type="button"
+              className={s.startHint}
+              onPointerDown={(e) => e.stopPropagation()}
+              onClick={() => startPlay()}
+            >
+              {status === "paused" ? t.paused : desk ? t.serveYouDesk : t.serveYou}
+            </button>
           )}
         </div>
+        </div>
+        <div className={s.pad}>
+          <div className={s.meter}>
+            <small>{ready ? t.smashReady : t.power}</small>
+            <span className={`${s.tube} ${ready ? s.tubeHot : ""}`} aria-hidden="true">
+              {Array.from({ length: SMASH_FILL }, (_, i) => (
+                <i key={i} className={i < meter ? s.on : undefined} />
+              ))}
+            </span>
+            <em>{t.swipeHint}</em>
+          </div>
+          <button
+            type="button"
+            className={`${s.smash} ${ready ? s.smashReady : ""} ${hud?.armed ? s.smashArmed : ""}`}
+            onClick={doSmash}
+            disabled={!ready || !!end}
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="currentColor" />
+            </svg>
+            {t.smash}
+          </button>
+        </div>
+        {map && (
+          <div className={s.map} role="dialog" aria-label={t.tour.map} onPointerDown={(e) => e.stopPropagation()}>
+            <div className={s.mapHead}>
+              <b>{t.tour.map}</b>
+              <button type="button" className={s.mapClose} onClick={() => setMap(null)} aria-label={t.tour.close}>
+                <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" />
+                </svg>
+              </button>
+            </div>
+            <div ref={mapList} className={s.mapGrid}>
+              {Array.from({ length: map.furthest + 5 }, (_, i) => i + 1).map((n) => {
+                const open = n <= map.furthest;
+                const st = map.stars[n] ?? 0;
+                const rv = rivalAt(n).rival;
+                return (
+                  <button
+                    key={n}
+                    type="button"
+                    className={`${s.node} ${isBossLevel(n) ? s.nodeBoss : ""} ${n === levelN ? s.nodeNow : ""}`}
+                    disabled={!open}
+                    data-current={n === levelN ? "" : undefined}
+                    onClick={() => {
+                      setMap(null);
+                      begin("tour", n);
+                    }}
+                    aria-label={`${t.tour.levelN(n)} ${t.tour.vs(rv.name)}${st ? `, ${st}★` : ""}`}
+                  >
+                    <span className={s.nodeFace} style={open ? { ["--c" as string]: rv.color } : undefined} aria-hidden="true">
+                      {open ? (
+                        rv.name.slice(0, 1)
+                      ) : (
+                        <svg width="14" height="14" viewBox="0 0 24 24">
+                          <rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" strokeWidth="2" />
+                          <path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" strokeWidth="2" />
+                        </svg>
+                      )}
+                    </span>
+                    <b>{n}</b>
+                    <span className={s.nodeName}>{rv.name}</span>
+                    <span className={s.nodeStars} aria-hidden="true">
+                      {[0, 1, 2].map((k) => (
+                        <i key={k} className={k < st ? s.on : undefined}>
+                          ★
+                        </i>
+                      ))}
+                    </span>
+                    {isBossLevel(n) && <span className={s.nodeTag}>{t.tour.boss}</span>}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
       </div>
       <Particles ref={particles} />
     </GameShell>

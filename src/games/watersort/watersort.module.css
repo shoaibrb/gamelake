@@ -529,3 +529,274 @@
 .heroShelf .jar {
   position: relative;
 }
+
+/* ---------- the start card's look picker ---------- */
+.looks {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.lookRow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.lookTile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 10px 6px 8px;
+  border: 1.5px solid var(--cz-line);
+  border-radius: 16px;
+  background: var(--cz-card);
+  color: var(--cz-ink);
+  font: inherit;
+  cursor: pointer;
+}
+.lookTile b {
+  font-size: 13px;
+  line-height: 1.15;
+  text-align: center;
+}
+.lookTile small {
+  font-size: 11px;
+  color: var(--cz-sub);
+}
+.lookTile[data-on] {
+  border-color: var(--cz-on);
+  box-shadow: 0 0 0 2px var(--cz-on);
+}
+.lookTile[data-locked] {
+  cursor: default;
+  opacity: 0.62;
+}
+.lookTile:focus-visible {
+  outline: 3px solid var(--cz-accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Matcha Café (level 20): tall café glasses with a lid and a straw on a wooden counter ---------- */
+.matcha {
+  --cz-ink: #3b2a1e;
+  --cz-sub: #6e4f36;
+  --cz-card: rgba(255, 250, 240, 0.72);
+  --cz-line: rgba(255, 255, 255, 0.95);
+  --cz-tool: rgba(255, 250, 240, 0.7);
+  --cz-btn: linear-gradient(180deg, #7aa368 0%, #557d47 100%);
+  --cz-btn-ink: #fffaf0;
+  --cz-btn-shadow: 0 8px 18px rgba(85, 125, 71, 0.3);
+  --cz-on: #557d47;
+  --cz-on-ink: #fffaf0;
+  --cz-accent: #8a5a36;
+  --cz-card-a: #8db580;
+  --cz-card-b: #c99a6b;
+  --cz-title: "Fraunces", Georgia, serif;
+  --cz-num: "Fraunces", Georgia, serif;
+  --cz-full-bg: #ead9c0;
+}
+.matcha .row::after {
+  height: 14px;
+  background: linear-gradient(180deg, #d4a679 0%, #a3764b 55%, #7d5634 100%);
+  box-shadow: 0 8px 18px rgba(90, 58, 30, 0.3);
+}
+.matcha .glass {
+  border-radius: calc(var(--jw) * 0.08) calc(var(--jw) * 0.08) calc(var(--jw) * 0.3) calc(var(--jw) * 0.3);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.16) 40%, rgba(255, 255, 255, 0.3) 100%);
+  box-shadow: 0 10px 22px rgba(90, 58, 30, 0.18), inset 0 0 0 1px rgba(255, 255, 255, 0.4);
+}
+/* the cap becomes a dome lid with a striped straw */
+.matcha .cap {
+  bottom: calc(100% - 3px);
+}
+.matcha .stopper {
+  order: 0;
+  width: calc(var(--jw) * 0.13);
+  height: calc(var(--jw) * 0.62);
+  margin-left: calc(var(--jw) * 0.34);
+  border: 0;
+  border-radius: 3px;
+  background: repeating-linear-gradient(160deg, #f6e7d3 0 5px, #8db580 5px 9px);
+  box-shadow: none;
+  transform: rotate(12deg);
+}
+.matcha .collar {
+  width: calc(var(--jw) * 1.12);
+  height: calc(var(--jw) * 0.16);
+  border-radius: 999px 999px 4px 4px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(240, 232, 220, 0.85));
+  box-shadow: 0 1px 2px rgba(90, 58, 30, 0.2);
+}
+.matcha .neck {
+  display: none;
+}
+.matcha .sel .glass {
+  box-shadow: 0 0 0 3px rgba(85, 125, 71, 0.75), 0 14px 28px rgba(90, 58, 30, 0.26);
+}
+.matcha .done .glass {
+  box-shadow: 0 0 0 2px rgba(141, 181, 128, 0.85), 0 0 20px rgba(141, 181, 128, 0.55);
+}
+.matcha .done .stopper {
+  background: repeating-linear-gradient(160deg, #fff3cf 0 5px, #c99a45 5px 9px);
+  box-shadow: 0 0 10px rgba(232, 207, 134, 0.8);
+}
+.matcha .teachTo .glass {
+  box-shadow: 0 0 0 3px #557d47, 0 0 14px rgba(85, 125, 71, 0.5);
+}
+.matcha .teachTo .cap::before {
+  border-top-color: #557d47;
+}
+.matcha .endCard {
+  --ink: #3b2a1e;
+  background: linear-gradient(180deg, #fffaf1 0%, #f1e4cf 100%);
+  color: #3b2a1e;
+}
+.matcha .endKicker,
+.matcha .endBody,
+.matcha .endCells dt,
+.matcha .endGoal,
+.matcha .endFoot {
+  color: #6e4f36;
+}
+.matcha .endTitle,
+.matcha .endCells dd {
+  font-family: "Fraunces", Georgia, serif;
+}
+.matcha .endStars svg[data-on] {
+  fill: #8db580;
+}
+.matcha .endGo {
+  background: linear-gradient(180deg, #7aa368 0%, #557d47 100%);
+  box-shadow: 0 8px 18px rgba(85, 125, 71, 0.3);
+}
+.matcha .endBadges span {
+  background: rgba(141, 181, 128, 0.2);
+  color: #4f7a43 !important;
+}
+.matcha .endFoot * {
+  color: #6e4f36 !important;
+}
+
+/* ---------- Moonlit Apothecary (7-day streak): glowing potions in round flasks on a night shelf ---------- */
+.moonlit {
+  --cz-ink: #f1eaff;
+  --cz-sub: #bfb3e6;
+  --cz-card: rgba(32, 26, 66, 0.66);
+  --cz-line: rgba(255, 255, 255, 0.16);
+  --cz-tool: rgba(255, 255, 255, 0.08);
+  --cz-btn: linear-gradient(180deg, #8a6bd6 0%, #5e45a8 100%);
+  --cz-btn-ink: #fff;
+  --cz-btn-shadow: 0 8px 20px rgba(94, 69, 168, 0.45);
+  --cz-on: #c08bff;
+  --cz-on-ink: #1a1433;
+  --cz-accent: #d8c8ff;
+  --cz-card-a: #7ee0c3;
+  --cz-card-b: #c08bff;
+  --cz-title: "Cormorant Garamond", Georgia, serif;
+  --cz-num: "Cormorant Garamond", Georgia, serif;
+  --cz-full-bg: #17132e;
+  --cz-end: linear-gradient(180deg, #2a2350, #17132e);
+}
+.moonlit .row::after {
+  height: 14px;
+  background: linear-gradient(180deg, #6b5643 0%, #3d2f24 55%, #2a2018 100%);
+  box-shadow: 0 0 26px rgba(192, 139, 255, 0.18), 0 8px 18px rgba(0, 0, 0, 0.45);
+}
+.moonlit .glass {
+  border: 1.5px solid rgba(255, 255, 255, 0.7);
+  border-radius: calc(var(--jw) * 0.36) calc(var(--jw) * 0.36) calc(var(--jw) * 0.5) calc(var(--jw) * 0.5);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.04) 40%, rgba(255, 255, 255, 0.1) 100%);
+  box-shadow: 0 0 18px rgba(180, 150, 255, 0.22), inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+.moonlit .layer {
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.55), inset 0 0 10px rgba(255, 255, 255, 0.35);
+  filter: saturate(1.15) brightness(1.06);
+}
+.moonlit .jar::after {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0));
+}
+/* the cap becomes a cork in a slim glass neck with a twine tie */
+.moonlit .stopper {
+  width: calc(var(--jw) * 0.3);
+  height: calc(var(--jw) * 0.24);
+  border: 0;
+  border-radius: 3px 3px 2px 2px;
+  background: linear-gradient(180deg, #b48a5c 0%, #8a6440 60%, #6e4f33 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+.moonlit .collar {
+  width: calc(var(--jw) * 0.34);
+  height: calc(var(--jw) * 0.06);
+  background: #d9c79f;
+}
+.moonlit .neck {
+  width: calc(var(--jw) * 0.28);
+  height: calc(var(--jw) * 0.3);
+  background: rgba(255, 255, 255, 0.08);
+  border-left-color: rgba(255, 255, 255, 0.7);
+  border-right-color: rgba(255, 255, 255, 0.7);
+}
+.moonlit .sel .glass {
+  box-shadow: 0 0 0 3px rgba(216, 200, 255, 0.85), 0 0 26px rgba(192, 139, 255, 0.45);
+}
+.moonlit .done .glass {
+  box-shadow: 0 0 0 2px rgba(255, 210, 122, 0.75), 0 0 28px rgba(255, 210, 122, 0.5);
+}
+.moonlit .done .stopper {
+  background: linear-gradient(180deg, #fff0c7 0%, #ffd27a 55%, #d9a43c 100%);
+  box-shadow: 0 0 14px rgba(255, 210, 122, 0.95);
+}
+.moonlit .cell:focus-visible .glass {
+  box-shadow: 0 0 0 3px #17132e, 0 0 0 6px #ffd27a;
+}
+.moonlit .teachTo .glass {
+  box-shadow: 0 0 0 3px #ffd27a, 0 0 16px rgba(255, 210, 122, 0.55);
+}
+.moonlit .teachTo .cap::before {
+  border-top-color: #ffd27a;
+}
+.moonlit .endCard {
+  --ink: #f1eaff;
+  background: linear-gradient(180deg, #2f2758 0%, #1b1638 100%);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #f1eaff;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 40px rgba(192, 139, 255, 0.18);
+}
+.moonlit .endKicker,
+.moonlit .endBody,
+.moonlit .endCells dt,
+.moonlit .endGoal,
+.moonlit .endFoot {
+  color: #bfb3e6;
+}
+.moonlit .endStars svg {
+  fill: rgba(255, 255, 255, 0.14);
+}
+.moonlit .endStars svg[data-on] {
+  fill: #ffd27a;
+}
+.moonlit .endCells > div,
+.moonlit .endGhost {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #f1eaff;
+}
+.moonlit .endGo {
+  background: linear-gradient(180deg, #8a6bd6 0%, #5e45a8 100%);
+  box-shadow: 0 8px 20px rgba(94, 69, 168, 0.45);
+}
+.moonlit .endBadges span {
+  background: rgba(192, 139, 255, 0.18);
+  color: #e6d8ff !important;
+}
+.moonlit .endFoot *,
+.moonlit .endFoot a,
+.moonlit .endFoot button {
+  color: #bfb3e6 !important;
+}
+.moonlit .endShare button {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #f1eaff !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+}

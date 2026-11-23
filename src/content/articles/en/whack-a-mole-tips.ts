@@ -6,11 +6,11 @@ const article: Article = {
   title: "Whack-a-Mole Tips: How to Get a High Score",
   seoTitle: "Whack-a-Mole Tips: How to Get a High Score | GameLake",
   description:
-    "How to score high in Whack-a-Mole: build combos, grab golden moles first, hit the oldest mole first, rest in the middle and never bonk the turtle.",
+    "How to score high in Whack-a-Mole: build combos, grab golden moles first, hit the oldest mole first, rest in the middle and never bonk the baby mole.",
   published: "2026-11-01",
   updated: "2026-11-01",
   answer:
-    "To get a high score in Whack-a-Mole, **keep your combo going**: not letting a single mole escape is worth more than being fast. Grab **golden moles first**, hit the **mole that came up first** when two are out, rest your hand **in the middle** of the field, and **never hit the turtle**, which costs points and resets your combo.",
+    "To get a high score in Whack-a-Mole, **keep your combo going**: not letting a single mole escape is worth more than being fast. Grab **golden moles first**, hit the **mole that came up first** when two are out, rest your hand **in the middle** of the field, and **never hit the baby mole**, which costs points and resets your combo.",
   sections: [
     {
       heading: "1. Know what every pop-up is worth",
@@ -30,7 +30,7 @@ const article: Article = {
               "Adds 1 to your combo, and hides sooner than a brown mole",
             ],
             [
-              "Sleepy turtle (blue nightcap)",
+              "Sleeping baby mole (blue nightcap)",
               "−25",
               "Resets your combo to zero",
             ],
@@ -41,7 +41,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "Two things stand out. A golden mole is worth as much as **five** brown ones, so it's always the first target. And a tap on an empty hole is free, so it's fine to swing early when you're sure a hole is about to open. The only tap that hurts is the one on the turtle.",
+          text: "Two things stand out. A golden mole is worth as much as **five** brown ones, so it's always the first target. And a tap on an empty hole is free, so it's fine to swing early when you're sure a hole is about to open. The only tap that hurts is the one on the baby mole.",
         },
         {
           type: "diagram",
@@ -54,9 +54,9 @@ const article: Article = {
               { hole: 8, kind: "turtle", ring: "orange" },
             ],
           },
-          alt: "A field of nine holes. A golden mole in the middle-left hole is ringed in lime and marked 1. A brown mole is up at the back. The turtle in a nightcap, bottom right, is ringed in orange.",
+          alt: "A field of nine holes. A golden mole in the middle-left hole is ringed in lime and marked 1. A brown mole is up at the back. The baby mole in a nightcap, bottom right, is ringed in orange.",
           caption:
-            "Gold first (lime ring), then the brown mole. The orange ring means hands off: that's the turtle.",
+            "Gold first (lime ring), then the brown mole. The orange ring means hands off: that's the baby mole.",
         },
       ],
     },
@@ -84,7 +84,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "The combo ends when **a mole or golden mole hides without being hit**, or when you hit the turtle. Missing an empty hole doesn't break it. That changes how you should play: twenty brown moles hit in one unbroken run score **480 points**, while the same twenty moles hit in short runs of four score only 200. Letting one mole get away in the middle of a long run costs you far more than the 10 points it was worth.",
+          text: "The combo ends when **a mole or golden mole hides without being hit**, or when you hit the baby mole. Missing an empty hole doesn't break it. That changes how you should play: twenty brown moles hit in one unbroken run score **480 points**, while the same twenty moles hit in short runs of four score only 200. Letting one mole get away in the middle of a long run costs you far more than the 10 points it was worth.",
         },
         {
           type: "tip",
@@ -146,18 +146,18 @@ const article: Article = {
       ],
     },
     {
-      heading: "5. Never hit the turtle",
+      heading: "5. Never hit the baby mole",
       blocks: [
         {
           type: "p",
-          text: "The sleepy turtle is the one thing in the game that punishes speed. Hitting it costs 25 points and wipes out your combo, so one careless tap during a ×4 run can cost you hundreds of points. Turtles also stay up longer than moles and become more common later in the round, exactly when you're tapping fastest.",
+          text: "The sleeping baby mole is the one thing in the game that punishes speed. Hitting it costs 25 points and wipes out your combo, so one careless tap during a ×4 run can cost you hundreds of points. Baby moles also stay up longer than moles and become more common later in the round, exactly when you're tapping fastest.",
         },
         {
           type: "ul",
           items: [
-            "**Learn its shape.** The turtle is wider than a mole, green, with a shell and a blue nightcap. Moles are tall and brown (or gold).",
-            "**Look, then tap.** Something green appearing in your eye's corner is your cue to slow down for a split second.",
-            "**Leave it alone.** You never have to deal with the turtle. It sinks by itself, and letting it go costs nothing.",
+            "**Learn its look.** The baby mole is smaller and paler than the others, with its eyes shut and a blue nightcap. The moles to hit are wide awake, brown (or gold).",
+            "**Look, then tap.** A blue nightcap appearing in the corner of your eye is your cue to slow down for a split second.",
+            "**Leave it alone.** You never have to deal with the baby mole. It sinks by itself, and letting it go costs nothing.",
           ],
         },
       ],
@@ -167,11 +167,11 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "Each level changes the field and the pace. On **Easy** there are 6 holes and moles stay up for almost two seconds at the start. **Medium** has 9 holes and up to three moles at once. **Hard** has 9 holes and moles that hide after about half a second by the end of the round, with more turtles. Stars are awarded for your score on each level, so a three-star Easy round is a great goal before moving up.",
+          text: "Each level changes the field and the pace. On **Easy** there are 6 holes and moles stay up for almost two seconds at the start. **Medium** has 9 holes and up to three moles at once. **Hard** has 9 holes and moles that hide after about half a second by the end of the round, with more baby moles. Stars are awarded for your score on each level, so a three-star Easy round is a great goal before moving up.",
         },
         {
           type: "p",
-          text: "Turn on **Teach me** to practise with Hops: he points at the next hole a mole will pop out of before it happens, warns you when the turtle appears, and slows the round down a little. Coached rounds don't count for your best score, so you can experiment freely. When you're ready, the **Daily** gives everyone the same moles in the same holes, which makes it the fairest way to compare scores with friends, and the **Race** tab lets you play the same round against someone else at the same time and watch each other's score live.",
+          text: "Turn on **Teach me** to practise with Hops: he points at the next hole a mole will pop out of before it happens, warns you when the baby mole appears, and slows the round down a little. Coached rounds don't count for your best score, so you can experiment freely. When you're ready, the **Daily** gives everyone the same moles in the same holes, which makes it the fairest way to compare scores with friends, and the **Race** tab lets you play the same round against someone else at the same time and watch each other's score live.",
         },
         {
           type: "p",
@@ -183,11 +183,11 @@ const article: Article = {
   faq: [
     [
       "What's the best strategy for Whack-a-Mole?",
-      "Keep your combo alive: hit every mole before it hides, golden moles first, the oldest mole first when two are up, and never the turtle. A long combo multiplies your points up to four times.",
+      "Keep your combo alive: hit every mole before it hides, golden moles first, the oldest mole first when two are up, and never the baby mole. A long combo multiplies your points up to four times.",
     ],
     [
       "Does missing cost points?",
-      "No. Tapping an empty hole costs nothing and doesn't break your combo. Only letting a mole escape (which ends the combo) or hitting the turtle (−25 points and the combo ends) hurts.",
+      "No. Tapping an empty hole costs nothing and doesn't break your combo. Only letting a mole escape (which ends the combo) or hitting the baby mole (−25 points and the combo ends) hurts.",
     ],
     [
       "How many points is a golden mole worth?",
@@ -199,7 +199,7 @@ const article: Article = {
     ],
     [
       "Why do I keep losing my combo near the end?",
-      "Moles appear more often and hide sooner as the 60 seconds run down, so two or three are up at once. Hit the one that came up first, because it hides first, and don't let the turtle tempt you.",
+      "Moles appear more often and hide sooner as the 60 seconds run down, so two or three are up at once. Hit the one that came up first, because it hides first, and don't let the baby mole tempt you.",
     ],
   ],
   related: [

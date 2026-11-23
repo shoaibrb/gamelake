@@ -1,6 +1,8 @@
 "use client";
 
+import { MenuLayer, useOwnPeek } from "../shared/MenuClose";
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
+import { fromJamo, keyEventJamo } from "../shared/hangul";
 import type { Locale } from "@/lib/i18n";
 import { keyboards } from "../wordguess/engine";
 import { dailyNumber, todayKey } from "../minesweeper/engine";
@@ -9,11 +11,12 @@ import { chrome } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
-import { haptic, isMuted, noise, setMuted, sfx, tone, unlock } from "../shared/sfx";
-import { useAudioSync } from "../shared/useAudioSync";
+import { AudioMenu } from "../shared/AudioMenu";
+import { haptic, noise, sfx, tone, unlock } from "../shared/sfx";
 import { dayBefore, takeDailyLink } from "../shared/dailies";
 import { useEmbed } from "../shared/EmbedContext";
 import { EmoteBubble, OnlineBar, OnlineOverlay } from "../shared/Online";
+import { cz } from "../shared/cozy/Cozy";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
@@ -103,6 +106,7 @@ const TITLE: Record<Locale, string> = {
   nl: "Galgje",
   sv: "Hänga gubbe",
   ja: "ハングマン",
+  ko: "행맨",
 };
 
 /** Word Guess's everyday words, loaded with the game (Normal's "Everyday words" and Teach me). */
@@ -118,6 +122,7 @@ const loadEveryday: Record<Locale, () => Promise<{ default: string[] }>> = {
   nl: () => import("../wordguess/words/nl.answers.json"),
   sv: () => import("../wordguess/words/sv.answers.json"),
   ja: () => import("../wordguess/words/ja.answers.json"),
+  ko: () => import("../wordguess/words/ko.answers.json"),
 };
 
 /** Short meanings of the theme words, shown on the end card (written for GameLake, 18 Nov 2026). */
@@ -133,6 +138,7 @@ const loadMeanings: Record<Locale, () => Promise<{ default: Record<string, strin
   nl: () => import("./meanings/nl.json"),
   sv: () => import("./meanings/sv.json"),
   ja: () => import("./meanings/ja.json"),
+  ko: () => import("./meanings/ko.json"),
 };
 
 function store<T>(k: string, v?: T | null): T | null {
@@ -252,8 +258,6 @@ export function Hangman({ locale }: { locale: Locale }) {
   const [setupErr, setSetupErr] = useState(false);
   /** Slots just turned over (they flip in). */
   const [fresh, setFresh] = useState<number[]>([]);
-  const [muted, setMutedState] = useState(true);
-  useAudioSync(setMutedState, () => {});
   const full = useFull();
   const { touch, sideways } = useSideways();
   // full screen is edge to edge (Shoaib, 18 Nov: "inside the navy container"): the shell stops scaling us (data-gl-whole)
@@ -407,7 +411,9 @@ export function Hangman({ locale }: { locale: Locale }) {
   /** The word and its meaning (or its category, for words without one). */
   const wordLine = (w: string, catName: string | null) => {
     const mean = meanings?.[w];
-    return mean ? `${w}: ${mean}` : catName ? `${w} · ${catName}` : w;
+    // Korean words are played as jamo and shown joined (ㅅㅏㄱㅗㅏ → 사과)
+    const text = locale === "ko" ? fromJamo(w) : w;
+    return mean ? `${text}: ${mean}` : catName ? `${text} · ${catName}` : text;
   };
 
   const toMenu = useCallback(() => {
@@ -451,6 +457,8 @@ export function Hangman({ locale }: { locale: Locale }) {
   );
   const prefsRef = useRef(prefs);
   prefsRef.current = prefs;
+  // Menu lays the menu over the round (Shoaib, 22 Nov 2026): ✕ / Escape go back to it untouched
+  const peek = useOwnPeek(phase === "play");
   const toMenuRef = useRef(toMenu);
   toMenuRef.current = toMenu;
 
@@ -561,7 +569,6 @@ export function Hangman({ locale }: { locale: Locale }) {
     let live = true;
     deepLink.current ??= takeDailyLink();
     setProfile(loadProfile());
-    setMutedState(isMuted());
     const mp = store<MenuPrefs>(menuKey(locale));
     if (mp && isLevel(mp.lv)) setPrefs({ lv: mp.lv, cat: typeof mp.cat === "string" ? mp.cat : "" });
     loadEveryday[locale]()
@@ -665,7 +672,7 @@ export function Hangman({ locale }: { locale: Locale }) {
       const p = profile ?? loadProfile();
       const r = recordGame(p, { won: true, score: 0, difficulty: "hangman-2p" });
       setProfile({ ...p });
-      say(won ? "win" : "happy", won ? t.two.found(guesser) : t.hop.splash(word));
+      say(won ? "win" : "happy", won ? t.two.found(guesser) : t.hop.splash(locale === "ko" ? fromJamo(word) : word));
       later(
         () =>
           setEnd({
@@ -708,7 +715,7 @@ export function Hangman({ locale }: { locale: Locale }) {
       noteDaily(won);
       setDailyDone(true);
     } else store(saveKey(locale), null);
-    say(won ? "win" : "lost", won ? t.wonTitles[3 - starsFor(miss, mx)] : t.hop.splash(word));
+    say(won ? "win" : "lost", won ? t.wonTitles[3 - starsFor(miss, mx)] : t.hop.splash(locale === "ko" ? fromJamo(word) : word));
     later(() => {
       setEnd({ ...endCard(m, word, cat, g, won, r.xpGained, r.newHats, r.leveledUp), newBest: r.newBestScore });
       setEndNote(m === "daily" ? untilTomorrow() : null);
@@ -829,6 +836,15 @@ export function Hangman({ locale }: { locale: Locale }) {
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
       // a focused button keeps Enter and Space for itself
       if (tag === "BUTTON" && (e.key === "Enter" || e.key === " ")) return;
+      if (locale === "ko") {
+        // 두벌식 keys type jamo (with or without the Korean input method)
+        const j = keyEventJamo(e);
+        if (j) {
+          e.preventDefault();
+          if (j.length === 1) onLetterRef.current(j);
+          return;
+        }
+      }
       if (locale === "ja" && /^[a-zA-Z-]$/.test(e.key)) {
         e.preventDefault();
         const r = romaji(roma.current, e.key);
@@ -899,11 +915,6 @@ export function Hangman({ locale }: { locale: Locale }) {
     sfx.flag();
   };
 
-  const toggleSound = () => {
-    unlock();
-    setMuted(!muted);
-    setMutedState(!muted);
-  };
   const toggleFull = () => {
     window.dispatchEvent(new Event(full ? "gl-want-exit" : "gl-want-full"));
     // phones play upright: full screen also locks the screen that way where the browser allows it (Android; iOS ignores it)
@@ -957,7 +968,7 @@ export function Hangman({ locale }: { locale: Locale }) {
     );
   };
 
-  if (!everyday) return <div style={{ minHeight: 640 }} />;
+  if (!everyday) return <div data-gl-wait="" style={{ minHeight: 640 }} />;
 
   const n = pat.length;
   const twoSetup = mode === "2p" && two.phase === "setup";
@@ -1026,7 +1037,7 @@ export function Hangman({ locale }: { locale: Locale }) {
       <div className={s.brand}>
         <span className={s.title}>{TITLE[locale]}</span>
         {phase === "play" && (
-          <button type="button" className={s.modePill} onClick={toMenu} aria-label={`${u.menu}: ${modeLabel}`}>
+          <button type="button" className={s.modePill} onClick={peek.open} aria-label={`${u.menu}: ${modeLabel}`}>
             <span>{modeLabel}</span>
             {icon(<path d="M6 9l6 6 6-6" />)}
           </button>
@@ -1034,11 +1045,7 @@ export function Hangman({ locale }: { locale: Locale }) {
       </div>
       {phase === "play" && !setup && n > 0 && <div className={s.barMid}>{knots}</div>}
       <div className={s.tools}>
-        <button type="button" className={s.tool} onClick={toggleSound} aria-pressed={!muted} aria-label={c.sound} title={c.sound}>
-          {muted
-            ? icon(<path d="M4 9 H8 L13 5 V19 L8 15 H4 Z M17 9 L22 14 M22 9 L17 14" />)
-            : icon(<path d="M4 9 H8 L13 5 V19 L8 15 H4 Z M17 9 C18.5 10.5 18.5 13.5 17 15 M19.5 6.5 C22.5 9.5 22.5 14.5 19.5 17.5" />)}
-        </button>
+        <AudioMenu locale={locale} className={s.tool} noMusic />
         <HopChip className={s.hop} quiet />
         <button type="button" className={s.tool} onClick={toggleFull} aria-label={full ? u.exitFull : u.full} title={full ? u.exitFull : u.full}>
           {full ? icon(<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" />) : icon(<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />)}
@@ -1227,7 +1234,7 @@ export function Hangman({ locale }: { locale: Locale }) {
             )}
             {online && pv?.phase === "guess" && pv.word && (
               <span className={s.yourWord}>
-                {t.party.yourWord}: <b>{pv.word}</b>
+                {t.party.yourWord}: <b>{locale === "ko" ? fromJamo(pv.word) : pv.word}</b>
               </span>
             )}
           </div>
@@ -1354,7 +1361,7 @@ export function Hangman({ locale }: { locale: Locale }) {
       overlay={
         online && phase === "play" && !end && table.phase !== "live" ? (
           <div className={s.onlineWrap}>
-            <OnlineOverlay table={table} locale={locale} game="hangman" intro={t.party.intro} />
+            <OnlineOverlay table={table} locale={locale} game="hangman" intro={t.party.intro} look={cz.online} />
           </div>
         ) : undefined
       }
@@ -1366,7 +1373,7 @@ export function Hangman({ locale }: { locale: Locale }) {
             <Gallows misses={misses} max={max} state={sceneState} label={t.board(left)} />
             {phase === "play" && !setup && n > 0 && <div className={s.sceneKnots}>{knots}</div>}
             {phase === "play" && (
-              <button type="button" className={`${s.modePill} ${s.scenePill}`} onClick={toMenu} aria-label={`${u.menu}: ${modeLabel}`}>
+              <button type="button" className={`${s.modePill} ${s.scenePill}`} onClick={peek.open} aria-label={`${u.menu}: ${modeLabel}`}>
                 <span>{modeLabel}</span>
                 {icon(<path d="M6 9l6 6 6-6" />)}
               </button>
@@ -1387,7 +1394,15 @@ export function Hangman({ locale }: { locale: Locale }) {
               )
             )}
           </div>
-          {phase === "menu" ? menu : panel}
+          {phase === "menu" ? (
+            menu
+          ) : peek.on ? (
+            <MenuLayer locale={locale} onClose={peek.close} onLeave={toMenu}>
+              {menu}
+            </MenuLayer>
+          ) : (
+            panel
+          )}
         </div>
         {sideways && (
           <div className={s.turn} role="dialog" aria-label={u.turnTitle}>

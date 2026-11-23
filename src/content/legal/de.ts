@@ -45,12 +45,12 @@ const de: LegalSet = {
   privacy: {
     title: "Datenschutzerklärung",
     description: "Was GameLake auf deinem Gerät und unseren Servern speichert, warum, wie lange, welche Wahl und Rechte du hast und wie du alles löschen kannst.",
-    updated: "2026-11-18",
+    updated: "2026-11-21",
     sections: [
       {
         heading: "Kurz gesagt",
         body: [
-          "GameLake erhebt so wenig wie möglich. Zum Spielen musst du uns weder deinen Namen noch deine E-Mail-Adresse geben. Wir verkaufen deine Daten nicht, wir verwenden keine Werbe- oder Tracking-Cookies, und du kannst dein Konto und deine Punkte jederzeit löschen.",
+          "GameLake erhebt so wenig wie möglich. Zum Spielen musst du uns weder deinen Namen noch deine E-Mail-Adresse geben. Wir verkaufen deine Daten nicht, und du kannst dein Konto und deine Punkte jederzeit löschen. Spiele zeigen nie Werbung; unsere Ratgeber können Anzeigen von Google zeigen, die Cookies nur mit deiner Einwilligung nutzen, wo das Gesetz es verlangt.",
         ],
       },
       {
@@ -61,6 +61,7 @@ const de: LegalSet = {
         heading: "Was auf deinem Gerät gespeichert wird",
         body: [
           "Damit die Spiele funktionieren, speichern wir einige Dinge im lokalen Speicher (Local Storage) deines Browsers: deinen Spielfortschritt und gespeicherte Spiele, Einstellungen wie den Ton, dein Level, deine XP und die Belohnungen, die du nutzt, sowie, sobald du ein Spiel beendet hast, einen zufälligen Sitzungsschlüssel, der dieses Gerät mit deinem Gastspieler oder deinem Konto verknüpft.",
+          "Solange ein Tab offen ist, merkt er sich außerdem eine kurze Markierung der neuesten Daten, die er von unserer Datenbank bekommen hat, damit die Seiten, die du als Nächstes öffnest, deine neuesten Punkte und Einstellungen zeigen. Sie enthält nichts über dich und wird gelöscht, wenn du den Tab schließt.",
           "Diese Daten bleiben auf deinem Gerät. Du kannst sie jederzeit entfernen, indem du die Daten dieser Website in deinem Browser löschst.",
         ],
       },
@@ -68,7 +69,7 @@ const de: LegalSet = {
         heading: "Was auf unseren Servern gespeichert wird",
         body: [
           "Spielerprofil: eine zufällige Spieler-ID, dein Spitzname (ein zufälliger wie \"Ripple902\", bis du ihn änderst), dein Level, die Belohnungen, die du nutzt, und dein Spielfortschritt, damit er auf einem anderen Gerät wiederhergestellt werden kann. Außerdem speichern wir ein ungefähres Land (ein zweibuchstabiger Code von Cloudflare, nie deine IP-Adresse oder Stadt), das unser Team neben deinem Profil sieht.",
-          "Konto (nur wenn du eines erstellst): dein Benutzername und ein sicher gehashtes Passwort. Wir speichern niemals dein Passwort selbst, und wir fragen nicht nach einer E-Mail-Adresse.",
+          "Konto (nur wenn du eines erstellst): dein Benutzername und ein sicher gehashtes Passwort. Wir speichern niemals dein Passwort selbst, und wir fragen nicht nach einer E-Mail-Adresse. Wenn du nicht mehr in dein Konto kommst, kann unser Team einen Einmal-Link erstellen (einmal nutzbar, 24 Stunden gültig), mit dem du ein neues Passwort wählst; wir sehen es nie. Änderungen, die unser Team an einem Konto vornimmt, etwa ein korrigierter Punktestand oder eine geschenkte Belohnung, halten wir fest, bis das Konto gelöscht wird.",
           "Punkte: das Spiel, der Modus, die Punktzahl, ob du gewonnen hast und wann du gespielt hast, damit die Bestenlisten und dein Verlauf funktionieren. Dein Spitzname, dein Level, dein Rahmen und dein Titel werden in den Bestenlisten öffentlich angezeigt.",
           "Anonyme Nutzungszahlen: Jeden Tag zählen wir, wie oft Seiten aufgerufen und Spiele gestartet und beendet werden, nach Sprache und Geräteart (Handy, Tablet oder Desktop). Diese Zahlen sind nicht mit dir, deinem Gerät oder deiner IP-Adresse verknüpft. Um Besucher von Seitenaufrufen zu unterscheiden, bekommt jeder Besuch zusätzlich einen Tages-Besuchercode: einen Einweg-Code aus deiner IP-Adresse und deinem Browsertyp, gemischt mit einem Zufallsschlüssel, der sich jeden Tag ändert und danach gelöscht wird. Die IP-Adresse speichern wir nie; der Code lässt keinen Rückschluss auf dich zu, ist jeden Tag ein anderer und wird nach 35 Tagen gelöscht.",
           "Besuchs- und Spielaktivität: Während eines Besuchs speichern wir, welche Spiele du öffnest, startest, beendest oder abbrichst, wie lange du aktiv spielst (nur solange die Seite offen ist und du sie benutzt) und ob du ein Spiel teilst, jemanden einlädst oder eine Revanche willst, zusammen mit Ländercode, Geräteart, Sprache und woher du kamst (zum Beispiel von einer Suchmaschine, aus der App, die den Link geöffnet hat, oder über die Kampagnen-Kennzeichnung eines Links) und die Seite, auf der du angekommen bist. Wenn du ein Konto oder ein Gastprofil hast, wird das damit verknüpft, damit unser Team die Aktivität eines Spielers sehen kann. Um wiederkehrende Besucher zu zählen, setzen wir ein Cookie, gl_v, mit einem zufälligen Code. Es wird nur an unsere Zähladresse gesendet, gilt 13 Monate und wird erneuert, wenn du wiederkommst. Wo das Gesetz eine Einwilligung verlangt (EU/EWR, Vereinigtes Königreich, Schweiz, Türkei und Brasilien), wird es erst gesetzt, nachdem du im Cookie-Hinweis zugestimmt hast, und nie, wenn dein Browser das Signal Global Privacy Control sendet; lehnst du später ab, wird es bei deinem nächsten Besuch gelöscht. Um Bots herauszufiltern, prüfen wir außerdem, ob ein Besuch aus dem Netz eines Rechenzentrums kommt. Diese Daten werden nach 13 Monaten gelöscht. Außerdem zählen wir, wann das Logo oder die Schaltfläche eines Sponsors angezeigt oder angetippt wird und wann eine gesponserte Belohnung verdient oder getragen wird, um Sponsoren Gesamtzahlen zu nennen; Sponsoren erfahren nie, wer du bist.",
@@ -80,8 +81,9 @@ const de: LegalSet = {
         heading: "Chat an privaten Tischen",
         body: [
           "An Tischen, die über den Link eines Freundes geöffnet werden, können Spieler mit Konto, die 3 Online-Spiele beendet haben, Nachrichten schreiben; an Tischen aus der Schnellsuche gibt es nur vorgefertigte Emotes. Der Chat ist ab 13 Jahren.",
-          "Jede geschriebene Nachricht wird mit deiner Spieler-ID, deinem Benutzernamen, dem Tischcode, dem Spiel und der Uhrzeit gespeichert, auch Nachrichten, die unser automatischer Filter gestoppt hat (sie werden niemandem gezeigt). Wir speichern sie 30 Tage, um Meldungen prüfen und Spieler schützen zu können, und löschen sie dann.",
+          "Jede geschriebene Nachricht wird mit deiner Spieler-ID, deinem Benutzernamen, dem Tischcode, dem Spiel und der Uhrzeit gespeichert, auch Nachrichten, die unser automatischer Filter gestoppt hat (sie werden niemandem gezeigt). Wir speichern sie 30 Tage, um Meldungen prüfen und Spieler schützen zu können, und löschen sie dann. Wird ein Spieler gemeldet, verwarnt, stummgeschaltet oder gesperrt, bleiben seine Nachrichten bei diesem Fall bis zu 1 Jahr gespeichert.",
           "Meldet jemand einen Spieler, enthält die Meldung eine Kopie der letzten Nachrichten am Tisch. Meldungen, Stummschaltungen und Sperren sowie deine Einsprüche speichern wir 1 Jahr als Nachweis, wie wir sie behandelt haben; wenn das Gesetz es verlangt, können sie an Behörden weitergegeben werden. Wenn du die Nachrichten von jemandem ausblendest, ändert das nur deinen Bildschirm und wird nicht gespeichert.",
+          "Damit gesperrte Spieler nicht einfach ein neues Konto anlegen, speichern wir außerdem einen verschlüsselten Fingerabdruck des Netzwerks, aus dem du schreibst: einen nicht umkehrbaren, mit einem Schlüssel gebildeten Hash deiner IP-Adresse (die Adresse selbst wird nie gespeichert). Er wird nach 30 Tagen gelöscht. Wird ein Konto gesperrt, bleiben die Fingerabdrücke seiner Netzwerke gespeichert, solange die Sperre läuft, höchstens 30 Tage, und ein nach der Sperre angelegtes Konto, das aus einem davon schreibt, wird angehalten, bis wir nachgesehen haben. Konten, die vor der Sperre angelegt wurden, sind nie betroffen.",
           "Der Filter und die automatischen Stummschaltungen laufen auf unseren Servern; ein Mensch aus unserem Team prüft Meldungen und Einsprüche. Gegen eine Stummschaltung oder Sperre kannst du einmal im Chat Einspruch erheben.",
         ],
       },
@@ -108,13 +110,21 @@ const de: LegalSet = {
       {
         heading: "Cookies",
         body: [
-          "GameLake verwendet zum Spielen keine Cookies. Wir setzen ein Sicherheits-Cookie für Website-Administratoren. Außerdem nutzen wir Google Analytics (Google Ireland Limited und Google LLC), das die Cookies _ga und _ga_ mit einem Code setzt. Sie halten bis zu 2 Jahre und helfen uns zu sehen, welche Seiten und Spiele genutzt werden, mit anonymisierter IP-Adresse. Wo das Gesetz deine Einwilligung verlangt (EU/EWR, Vereinigtes Königreich, Schweiz, Türkei und Brasilien), fragen wir einmal mit einem kleinen Hinweis, und ohne deine Zustimmung wird nichts von Google geladen; \"Ablehnen\" gilt genauso wie \"Akzeptieren\". Anderswo, auch in den USA, läuft Google Analytics, sofern du nicht widersprichst. Überall kannst du deine Entscheidung jederzeit über \"Cookie-Einstellungen\" im Footer ändern (Ablehnen löscht die Cookies), und wir beachten das Global-Privacy-Control-Signal deines Browsers. Falls wir in Zukunft Werbung einführen, bitten wir dich, wo das Gesetz es verlangt, um deine Einwilligung und aktualisieren vorher diese Datenschutzerklärung. Unser eigener Besuchszähler setzt außerdem ein Cookie, gl_v (ein zufälliger Code zum Zählen wiederkehrender Besucher, 13 Monate), nach denselben Einwilligungsregeln.",
+          "GameLake verwendet zum Spielen keine Cookies. Wir setzen ein Sicherheits-Cookie für Website-Administratoren. Außerdem nutzen wir Google Analytics (Google Ireland Limited und Google LLC), das die Cookies _ga und _ga_ mit einem Code setzt. Sie halten bis zu 2 Jahre und helfen uns zu sehen, welche Seiten und Spiele genutzt werden, mit anonymisierter IP-Adresse. Wo das Gesetz deine Einwilligung verlangt (EU/EWR, Vereinigtes Königreich, Schweiz, Türkei und Brasilien), fragen wir einmal mit einem kleinen Hinweis, und ohne deine Zustimmung wird nichts von Google geladen; \"Ablehnen\" gilt genauso wie \"Akzeptieren\". Anderswo, auch in den USA, läuft Google Analytics, sofern du nicht widersprichst. Überall kannst du deine Entscheidung jederzeit über \"Cookie-Einstellungen\" im Footer ändern (Ablehnen löscht die Cookies), und wir beachten das Global-Privacy-Control-Signal deines Browsers. In der EU/im EWR, im Vereinigten Königreich und in der Schweiz kann dieser Hinweis die Einwilligungsabfrage von Google sein, die auch nach den Anzeigen in unseren Ratgebern fragt (siehe \"Anzeigen in Ratgebern\"). Unser eigener Besuchszähler setzt außerdem ein Cookie, gl_v (ein zufälliger Code zum Zählen wiederkehrender Besucher, 13 Monate), nach denselben Einwilligungsregeln.",
+        ],
+      },
+      {
+        heading: "Anzeigen in Ratgebern",
+        body: [
+          "Unsere Strategie-Ratgeber können Anzeigen von Google AdSense (Google Ireland Limited und Google LLC) zeigen. Spiele, Spielseiten und die Startseite zeigen nie Werbung. In den Ratgebern können Google und seine Werbepartner Cookies und ähnliche Technologien nutzen, um Anzeigen auszuliefern, zu begrenzen, wie oft du sie siehst, sie zu messen und Betrug zu verhindern, und, wenn du es erlaubst, Anzeigen nach deinen Interessen auszuwählen. Google ist dafür eigenständig verantwortlich; wie Google Daten nutzt, erfährst du unter [policies.google.com/technologies/partner-sites](https://policies.google.com/technologies/partner-sites).",
+          "In der EU/im EWR, im Vereinigten Königreich und in der Schweiz fragen wir mit der Einwilligungsabfrage von Google, die die Zwecke und Werbepartner auflistet; du kannst zustimmen, ablehnen oder auswählen und deine Entscheidung jederzeit über \"Cookie-Einstellungen\" im Footer ändern. Wenn du ablehnst, können Ratgeber weiterhin einfache Anzeigen zeigen, die keine Cookies für ein Profil von dir nutzen. In den USA kannst du personalisierte Anzeigen über den Datenschutz-Link abschalten, den Google in den Ratgebern zeigt, oder jederzeit unter [myadcenter.google.com](https://myadcenter.google.com).",
         ],
       },
       {
         heading: "Wer sonst noch Daten verarbeitet",
         body: [
           "Die Website wird von Cloudflare gehostet, das die Seiten ausliefert und die Datenbank speichert. Wie jeder Webhoster verarbeitet Cloudflare deine IP-Adresse, um die Website auszuliefern und vor Angriffen zu schützen. Wenn du Analyse-Cookies akzeptierst, erhält außerdem Google (Google Analytics) deine Seitenaufrufe und eine anonymisierte IP-Adresse und handelt als unser Auftragsverarbeiter; die Daten können mit den Standardgarantien von Google in Länder außerhalb deines Landes übermittelt werden. Darüber hinaus teilen wir deine Daten mit niemandem sonst.",
+          "In den Ratgebern erhalten Google (AdSense) und die in Googles Einwilligungsabfrage genannten Werbepartner Daten wie deine IP-Adresse und Geräteinformationen, um Anzeigen auszuliefern und zu messen, wie unter \"Anzeigen in Ratgebern\" beschrieben.",
         ],
       },
       {
@@ -144,7 +154,7 @@ const de: LegalSet = {
   terms: {
     title: "Nutzungsbedingungen",
     description: "Die einfachen Regeln für die Nutzung von GameLake: Konten und Spitznamen, fair spielen, unsere Inhalte, Spiele einbetten, Einsendungen und Änderungen.",
-    updated: "2026-11-18",
+    updated: "2026-11-21",
     sections: [
       {
         heading: "GameLake nutzen",
@@ -168,7 +178,7 @@ const de: LegalSet = {
         heading: "Chat",
         body: [
           "Sei freundlich. Keine Beleidigungen, kein Hass, keine sexuellen Inhalte, Drohungen, Spam oder Werbung, und frag nie nach persönlichen Daten und gib keine weiter (echte Namen, Adressen, Telefonnummern, soziale Netzwerke oder andere Apps). Versuch nicht, den Filter zu umgehen.",
-          "Nachrichten, die gegen diese Regeln verstoßen, werden automatisch gestoppt; wer sie wiederholt, wird stummgeschaltet: 2 in 10 Minuten für eine Stunde, eine dritte am selben Tag für 24 Stunden. Meldungen von 2 Personen schalten dich stumm, bis wir nachgesehen haben. Wir können jeden verwarnen, stummschalten, aus dem Chat sperren oder sein Konto schließen; 3 bestätigte Verwarnungen oder Stummschaltungen in einem Jahr führen zu 7 Tagen Chatsperre. Du kannst einmal im Chat Einspruch erheben.",
+          "Nachrichten, die gegen diese Regeln verstoßen, werden automatisch gestoppt; wer sie wiederholt, wird stummgeschaltet: 2 in 10 Minuten für eine Stunde, eine dritte am selben Tag für 24 Stunden. Meldungen von 2 Personen schalten dich stumm, bis wir nachgesehen haben. Wir können jeden verwarnen, stummschalten, aus dem Chat sperren oder sein Konto schließen; 3 bestätigte Verwarnungen oder Stummschaltungen in einem Jahr führen zu 7 Tagen Chatsperre. Du kannst einmal im Chat Einspruch erheben. Ein neues Konto, um eine Sperre zu umgehen, ist nicht erlaubt: Neue Konten, die aus dem Netzwerk eines gesperrten Spielers chatten, werden angehalten, bis wir nachgesehen haben.",
         ],
       },
       {

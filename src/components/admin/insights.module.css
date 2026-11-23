@@ -1323,3 +1323,86 @@
     background: #f6f7f9;
   }
 }
+
+/* phones: drawers fill the screen, open under a sticky Back bar (admin/DrawerBack.tsx) and clear the iPhone's home bar */
+@media (max-width: 760px) {
+  .drawer {
+    --drawer-pad: 16px;
+    width: 100%;
+    padding: 0 16px calc(24px + env(safe-area-inset-bottom));
+    box-shadow: none;
+  }
+}
+
+/* Who leaves fast: shares against the site average, worst rows first (Insights.tsx LeaveTable / LeaveSummary) */
+.leave th small,
+.leave td small {
+  font-size: 11px;
+}
+.leave td.bad {
+  background: rgba(255, 107, 44, 0.22);
+  color: #ffb08c;
+}
+.leave td.good {
+  background: rgba(31, 209, 193, 0.18);
+  color: #8ff0e5;
+}
+.avgRow th,
+.avgRow td {
+  color: var(--ink-muted);
+  font-weight: 600;
+  border-bottom: 1px dashed var(--line);
+}
+.fewRow th,
+.fewRow td {
+  opacity: 0.45;
+}
+.clickRow {
+  cursor: pointer;
+}
+.clickRow:hover th,
+.clickRow:hover td {
+  background: color-mix(in srgb, var(--surface-raised) 70%, var(--ink) 6%);
+}
+.rowLink {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+.rowLink:hover {
+  text-decoration: underline;
+}
+.why {
+  display: block;
+  max-width: 260px;
+  margin-top: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #7f91a8;
+  font-weight: 500;
+}
+.exitUp {
+  color: #ff9a6e;
+  font-weight: 700;
+}
+.exitDown {
+  color: #7ee2a8;
+  font-weight: 700;
+}
+.leaks {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 8px 0 12px;
+  padding: 12px 14px 12px 30px;
+  border-radius: 12px;
+  background: rgba(255, 107, 44, 0.08);
+  font-size: 14px;
+  line-height: 1.5;
+}

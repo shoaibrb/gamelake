@@ -3,7 +3,7 @@ import type { LessonKind } from "./engine";
 
 /** Tic-tac-toe text that isn't in gameStrings and onlineStrings: the online table and "Teach me". */
 export type TttStrings = {
-  /** Label over your own mark in the top bar: the coral X or the teal O. */
+  /** Label over your own mark in the top bar: the white chalk X or the yellow chalk O. */
   youPlay: string;
   /** "Teach me": why Hops highlights that square. Only shown when playing against Hops. */
   teach: Record<LessonKind, string>;
@@ -201,6 +201,24 @@ export const tttStrings: Record<Locale, TttStrings> = {
       corner: "角を取りましょう。角は3本の列に関わり、後でダブルリーチが生まれやすい場所です。",
       threat: "ここで2つ並べましょう。私は防がざるをえなくなり、ゲームの流れをあなたが決められます。",
       safe: "今は勝ちも危険もありません。このマスなら安全で、私が次にどう打ってもあなたは負けません。",
+    },
+  },
+  ko: {
+    youPlay: "내 차례",
+    teach: {
+      win: "지금 이길 수 있어! 이 줄에 벌써 두 개가 있으니까 빛나는 칸에 두면 세 개가 한 줄이야.",
+      block: "여기를 막아! 내 O가 두 개 나란히 있어서 다음 차례에 이 칸에 두면 내가 이겨.",
+      blockOne:
+        "이런, 나는 이길 길이 두 개인데 너는 하나만 막을 수 있어. 이쪽을 막고 내가 다른 쪽을 놓치길 빌어 봐! 다음엔 양수(포크)를 더 일찍 조심해.",
+      fork: "양수를 만들어! 이 칸에 두면 두 개짜리 줄이 한꺼번에 두 개 생겨. 나는 하나만 막을 수 있으니까 다른 쪽으로 네가 이겨.",
+      blockFork:
+        "내 양수를 막아! 내가 이 칸을 가지면 두 개짜리 줄이 한꺼번에 두 개 생겨서 둘 다 못 막아. 먼저 가져가.",
+      forceAway:
+        "나를 수비하게 만들어! 여기에 두 개를 나란히 두면 나는 양수를 준비하는 대신 막아야 해.",
+      centre: "가운데를 가져가. 가운데는 네 줄(가로, 세로, 대각선 두 개)에 걸쳐 있어서 어느 칸보다 많아.",
+      corner: "구석을 가져가. 구석은 세 줄에 걸쳐 있고, 나중에 양수가 생기는 곳이야.",
+      threat: "여기에 두 개를 나란히 둬. 내가 막을 수밖에 없으니까 게임 흐름을 네가 정할 수 있어.",
+      safe: "지금은 이길 수도, 위험할 것도 없어. 이 칸이면 안전해: 내가 다음에 뭘 해도 너를 못 이겨.",
     },
   },
 };

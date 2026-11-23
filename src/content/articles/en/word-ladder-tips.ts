@@ -21,9 +21,9 @@ const article: Article = {
         },
         {
           type: "diagram",
-          diagram: { kind: "letters", tiles: "TIDE", slots: "WAVE", highlight: [0, 1, 2] },
-          alt: "The start word TIDE on cream tiles with T, I and D lit in lime, and the target word WAVE below it on teal tiles. Only the final E is the same in both.",
-          caption: "TIDE and WAVE differ in three letters (lime), so the ladder needs at least three steps. The E stays put.",
+          diagram: { kind: "letters", look: "ladder", tiles: "TIDE", slots: "WAVE", highlight: [0, 1, 2] },
+          alt: "The start word TIDE on cream tiles with T, I and D lit in gold, and the target word WAVE below it on green tiles. Only the final E is the same in both.",
+          caption: "TIDE and WAVE differ in three letters (gold), so the ladder needs at least three steps. The E stays put.",
         },
         {
           type: "p",
@@ -41,7 +41,7 @@ const article: Article = {
         {
           type: "diagram",
           diagram: {
-            kind: "wordsearch",
+            kind: "wordsearch", ladder: true,
             rows: ["TIDE", "WIDE", "WADE", "WAVE"],
             focus: ["1,0", "2,1", "3,2"],
             found: [["0,0", "0,3"], ["3,0", "3,3"]],
@@ -101,7 +101,7 @@ const article: Article = {
         {
           type: "diagram",
           diagram: {
-            kind: "wordsearch",
+            kind: "wordsearch", ladder: true,
             rows: ["FIND", "FINE", "FIVE", "LIVE", "LOVE", "MOVE"],
             focus: ["1,3", "2,2", "3,0", "4,1", "5,0"],
             found: [["0,0", "0,3"], ["5,0", "5,3"]],

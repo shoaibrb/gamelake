@@ -1,9 +1,11 @@
 "use client";
 
+import { gameName } from "@/lib/gameNames";
 import { UndoIcon } from "../shared/UndoIcon";
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import type { Locale } from "@/lib/i18n";
 import { useTableSize } from "../cards/useTableSize";
+import { useTableHeight } from "../cards/meldLayout";
 import { celebrate } from "../cards/Cascade";
 import { CardBoard, type BoardPile, type CardMark } from "../cards/CardBoard";
 import { label, mulberry32, type Card } from "../cards/cards";
@@ -169,6 +171,8 @@ export function Pyramid({ locale }: { locale: Locale }) {
   }, [state]);
   const wrap = useRef<HTMLDivElement>(null);
   const size = useTableSize(wrap, !!state);
+  // the table's own height (approved table layout, 23 Nov 2026): full screen grows the cards
+  const tableH = useTableHeight(wrap);
   const stage = useRef<HTMLDivElement>(null);
   const particles = useRef<ParticlesHandle>(null);
   const day = useRef<string | null>(null);
@@ -498,9 +502,9 @@ export function Pyramid({ locale }: { locale: Locale }) {
     const gap = phone ? 4 : Math.max(6, Math.round(W * 0.012));
     const pad = phone ? 2 : 8;
     let cw = (W - pad * 2 - gap * 6) / 7;
-    const availH = Math.max(380, size.avail - (phone ? 300 : 330));
+    const availH = Math.max(380, tableH - (phone ? 20 : 40));
     // pyramid: one card + 6 half-card steps; then a gap and the bottom row
-    cw = Math.min(cw, availH / (1.4 * 5.4), 100);
+    cw = Math.min(cw, availH / (1.4 * 5.4), 140);
     const ch = Math.round(cw * 1.4);
     cw = Math.round(cw);
     const step = Math.round(ch * 0.5);
@@ -509,7 +513,7 @@ export function Pyramid({ locale }: { locale: Locale }) {
     const width = cw * 7 + gap * 6 + pad * 2;
     const height = rowY + ch + pad;
     return { cw, ch, gap, pad, step, pyrH, rowY, width, height };
-  }, [size]);
+  }, [size, tableH]);
 
   const piles: BoardPile[] = useMemo(() => {
     if (!state) return [];
@@ -582,7 +586,7 @@ export function Pyramid({ locale }: { locale: Locale }) {
     return m;
   }, [state, sel, mode]);
 
-  if (!state) return <div style={{ minHeight: 520 }} />;
+  if (!state) return <div data-gl-wait="" style={{ minHeight: 520 }} />;
 
   const modes = [
     { id: "easy", label: c.easy },
@@ -596,6 +600,7 @@ export function Pyramid({ locale }: { locale: Locale }) {
   return (
     <GameShell
       locale={locale}
+      room={{ id: "pyramid", title: gameName("pyramid", locale), barBelow: true }}
       scene="solitaire"
       modes={modes}
       mode={mode}

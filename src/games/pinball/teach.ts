@@ -75,7 +75,7 @@ function trace(): Shot[] {
     for (let u = 0.12; u <= 0.95; u += 0.06) {
       const g = newGame("medium", 7);
       const spot = spotOn(f, u);
-      // drop targets down, so shots behind them are traced through to the Whirlpool
+      // drop targets down, so shots behind them are traced through to the Nebula
       g.drops = [true, true, true];
       g.balls = [newBall(spot.x, spot.y)];
       const path: [number, number][] = [[spot.x, spot.y]];
@@ -92,7 +92,7 @@ function trace(): Shot[] {
   return out;
 }
 
-/** What the shots aim at: Reed Bay's mouth, and the scoops at the foot of the Lighthouse lane and the left orbit. */
+/** What the shots aim at: Comet Bay's mouth, and the scoops at the foot of the Telescope lane and the left orbit. */
 const BAY = BAY_AT;
 const LIGHT = { x: SCOOPS[1].zone.x0 + 14, y: SCOOPS[1].y };
 const ORBIT = { x: SCOOPS[0].zone.x1 - 14, y: SCOOPS[0].y };

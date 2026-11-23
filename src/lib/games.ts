@@ -1,222 +1,14 @@
 import type { Locale } from "./i18n";
 import { coupleGames, coupleIds } from "./coupleGames";
 
-export type GameArt =
-  | "drift"
-  | "stickragdoll"
-  | "rooftop"
-  | "tabletennis"
-  | "starbattle"
-  | "wordhive"
-  | "tangram"
-  | "fruitmerge"
-  | "crossword"
-  | "sudoku"
-  | "minesweeper"
-  | "chess"
-  | "snake"
-  | "tictactoe"
-  | "wordsearch"
-  | "connect4"
-  | "gomoku"
-  | "solitaire"
-  | "spider"
-  | "freecell"
-  | "mahjong"
-  | "2048"
-  | "battleship"
-  | "bubbleshooter"
-  | "blockpuzzle"
-  | "checkers"
-  | "jigsaw"
-  | "wordguess"
-  | "wordquad"
-  | "flags"
-  | "mapquiz"
-  | "reversi"
-  | "ludo"
-  | "watersort"
-  | "rivercrossing"
-  | "nonograms"
-  | "dominoes"
-  | "spacerocks"
-  | "minigolf"
-  | "pool"
-  | "brickbreaker"
-  | "pinball"
-  | "whackamole"
-  | "airhockey"
-  | "dinorun"
-  | "pingpong"
-  | "mancala"
-  | "scramble"
-  | "groups"
-  | "hearts"
-  | "crazyeights"
-  | "spades"
-  | "belote"
-  | "klaverjassen"
-  | "toepen"
-  | "plump"
-  | "pyramid"
-  | "chinesecheckers"
-  | "batak"
-  | "farkle"
-  | "okey"
-  | "wordladder"
-  | "golf"
-  | "tripeaks"
-  | "backgammon"
-  | "hangman"
-  | "yatzy"
-  | "dotsandboxes"
-  | "cribbage"
-  | "memory"
-  | "pinochle"
-  | "burraco"
-  | "scala40"
-  | "machiavelli"
-  | "briscola"
-  | "scopa"
-  | "tressette"
-  | "shutthebox"
-  | "morris"
-  | "truco"
-  | "thisorthat"
-  | "drawtogether"
-  | "hopsketch"
-  | "xmasquiz"
-  | "bingo"
-  | "redgreen"
-  | "wouldyourather"
-  | "knowme"
-  | "neverhaveiever"
-  | "hottakes"
-  | "lovelanguage"
-  | "fallinlove"
-  | "deepquestions"
-  | "datenight"
-  | "truthordare"
-  | "flirty"
-  | "longdistance"
-  | "firstdate"
-  | "mostlikely"
-  | "memories"
-  | "compatibility"
-  | "twentyone"
-  | "lovetester"
-  | "minddial"
-  | "mash"
-  | "heartstring"
-  | "seesaw"
-  | "duet"
-  | "fortune"
-  | "coupleshow"
-  | "twotruths"
-  | "escaperoom";
+export * from "./gameCovers";
+import { COVER_PX, coverAlt, coverUrl, type Category, type GameArt } from "./gameCovers";
+export { gamesSegment } from "./gameRoute";
+import { gamesSegment } from "./gameRoute";
 
-export type Category = "puzzle" | "word" | "board" | "cards" | "arcade" | "couples";
-
-/** Games that have a cover at /public/covers/<art>.webp (drawn by scripts/covers). */
-export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
-  "crossword", "sudoku", "minesweeper", "chess", "snake", "tictactoe", "wordsearch", "connect4", "gomoku", "starbattle", "wordhive", "tangram", "fruitmerge",
-  "solitaire", "spider", "freecell", "mahjong", "2048", "battleship", "bubbleshooter", "blockpuzzle",
-  "checkers", "jigsaw", "wordguess", "wordquad", "flags", "mapquiz", "reversi", "ludo", "watersort", "nonograms", "dominoes",
-  "spacerocks",
-  "rivercrossing",
-  "minigolf",
-  "pool",
-  "tabletennis",
-  "drift",
-  "rooftop",
-  "stickragdoll",
-  "rooftop",
-  "brickbreaker",
-  "pinball",
-  "whackamole",
-  "airhockey",
-  "dinorun",
-  "pingpong",
-  "mancala",
-  "scramble",
-  "groups",
-  "hearts",
-  "crazyeights",
-  "spades",
-  "pyramid",
-  "belote",
-  "klaverjassen",
-  "toepen",
-  "plump",
-  "chinesecheckers",
-  "batak",
-  "farkle",
-  "okey",
-  "wordladder",
-  "golf",
-  "tripeaks",
-  "backgammon",
-  "hangman",
-  "yatzy",
-  "dotsandboxes",
-  "cribbage",
-  "memory",
-  "pinochle",
-  "burraco",
-  "scala40",
-  "machiavelli",
-  "briscola",
-  "scopa",
-  "tressette",
-  "shutthebox",
-  "morris",
-  "truco",
-  "thisorthat",
-  "drawtogether",
-  "hopsketch",
-  "xmasquiz",
-  "bingo",
-  "lovetester",
-  "minddial",
-  "mash",
-  "heartstring",
-  "seesaw",
-  "duet",
-  "fortune",
-  "coupleshow",
-  "twotruths",
-  "escaperoom",
-  ...coupleIds,
-]);
-
-export function coverUrl(art: GameArt): string | null {
-  return coversAvailable.has(art) ? `/covers/${art}.webp` : null;
-}
-
-/** Covers are drawn square at this size (scripts/covers). */
-export const COVER_PX = 720;
-
-/** Alt text for a game's cover picture, in the page's language. */
-export function coverAlt(locale: Locale, name: string): string {
-  switch (locale) {
-    case "es":
-      return `Portada del juego ${name}`;
-    case "pt":
-      return `Capa do jogo ${name}`;
-    case "tr":
-      return `${name} oyununun kapak resmi`;
-    case "fr":
-      return `Illustration du jeu ${name}`;
-    case "de":
-      return `Titelbild des Spiels ${name}`;
-    case "pl":
-      return `Okładka gry ${name}`;
-    case "it":
-      return `Copertina del gioco ${name}`;
-    default:
-      return `${name} game cover`;
-  }
-}
+/** A game's name in the page's language (screen-reader labels on game boards). */
+/** gameName lives in gameNames.ts (read from gameIndex.ts, written from this file by scripts/games/index.ts). */
+export { gameName, categoryOf } from "./gameNames";
 
 /** The cover as page metadata (og:image and twitter card), or nothing for a game without one. */
 export function coverImage(game: Game, locale: Locale) {
@@ -249,7 +41,7 @@ export type Game = {
 };
 
 export const playtestLabel: Record<Locale, string> = {
-  en: "Playtest", es: "En pruebas", pt: "Em teste", tr: "Test", fr: "En test", de: "Testphase", it: "In prova", pl: "Testy", nl: "Playtest", sv: "Testspel", ja: "テストプレイ",
+  en: "Playtest", es: "En pruebas", pt: "Em teste", tr: "Test", fr: "En test", de: "Testphase", it: "In prova", pl: "Testy", nl: "Playtest", sv: "Testspel", ja: "テストプレイ", ko: "테스트 중",
 };
 
 /**
@@ -263,8 +55,8 @@ export const games: Game[] = [
     art: "crossword",
     category: "word",
     daily: true,
-    name: { en: "Daily Crossword", es: "Crucigrama diario", pt: "Palavras Cruzadas", tr: "Günlük Bulmaca", fr: "Mots croisés", de: "Kreuzworträtsel", it: "Cruciverba online", pl: "Krzyżówka dnia", nl: "Kruiswoordpuzzel", sv: "Korsord", ja: "クロスワード" },
-    slug: { en: "crossword", es: "crucigrama", pt: "palavras-cruzadas", tr: "bulmaca", fr: "mots-croises", de: "kreuzwortraetsel", it: "cruciverba-online", pl: "krzyzowki", nl: "kruiswoordpuzzel", sv: "korsord", ja: "crossword" },
+    name: { en: "Daily Crossword", es: "Crucigrama diario", pt: "Palavras Cruzadas", tr: "Günlük Bulmaca", fr: "Mots croisés", de: "Kreuzworträtsel", it: "Cruciverba online", pl: "Krzyżówka dnia", nl: "Kruiswoordpuzzel", sv: "Korsord", ja: "クロスワード", ko: "오늘의 십자말풀이" },
+    slug: { en: "crossword", es: "crucigrama", pt: "palavras-cruzadas", tr: "bulmaca", fr: "mots-croises", de: "kreuzwortraetsel", it: "cruciverba-online", pl: "krzyzowki", nl: "kruiswoordpuzzel", sv: "korsord", ja: "crossword", ko: "crossword" },
     blurb: {
       en: "A fresh mini crossword every day.",
       es: "Un crucigrama nuevo cada día.",
@@ -277,6 +69,7 @@ export const games: Game[] = [
       nl: "Elke dag een nieuwe mini-kruiswoordpuzzel.",
       sv: "Ett nytt minikorsord varje dag.",
       ja: "毎日届く新しいミニクロスワード。",
+      ko: "매일 새로운 미니 십자말풀이.",
     },
   },
   {
@@ -285,8 +78,8 @@ export const games: Game[] = [
     category: "cards",
     original: true,
     daily: true,
-    name: { en: "Solitaire", es: "Solitario", pt: "Paciência", tr: "Solitaire", fr: "Solitaire", de: "Solitär", it: "Solitario", pl: "Pasjans", nl: "Patience", sv: "Patiens", ja: "ソリティア" },
-    slug: { en: "solitaire", es: "solitario", pt: "paciencia", tr: "solitaire", fr: "solitaire", de: "solitaer", it: "solitario", pl: "pasjans", nl: "patience-solitaire", sv: "patiens", ja: "solitaire" },
+    name: { en: "Solitaire", es: "Solitario", pt: "Paciência", tr: "Solitaire", fr: "Solitaire", de: "Solitär", it: "Solitario", pl: "Pasjans", nl: "Patience", sv: "Patiens", ja: "ソリティア", ko: "솔리테어" },
+    slug: { en: "solitaire", es: "solitario", pt: "paciencia", tr: "solitaire", fr: "solitaire", de: "solitaer", it: "solitario", pl: "pasjans", nl: "patience-solitaire", sv: "patiens", ja: "solitaire", ko: "solitaire" },
     blurb: {
       en: "Classic Klondike. Every deal can be won.",
       es: "Solitario clásico. Todas las manos tienen solución.",
@@ -299,6 +92,7 @@ export const games: Game[] = [
       nl: "Klassieke Klondike. Elke deal is te winnen.",
       sv: "Klassisk patiens. Varje giv går att vinna.",
       ja: "定番のクロンダイク。どのディールもクリアできます。",
+      ko: "클래식 클론다이크. 모든 판을 깰 수 있어요.",
     },
   },
   {
@@ -307,8 +101,8 @@ export const games: Game[] = [
     category: "cards",
     daily: true,
     original: true,
-    name: { en: "Spider Solitaire", es: "Solitario Spider", pt: "Paciência Spider", tr: "Spider Solitaire", fr: "Spider Solitaire", de: "Spider Solitär", it: "Solitario Spider", pl: "Pasjans Pająk", nl: "Spider Solitaire", sv: "Harpan", ja: "スパイダーソリティア" },
-    slug: { en: "spider-solitaire", es: "solitario-spider", pt: "paciencia-spider", tr: "spider-solitaire", fr: "spider-solitaire", de: "spider-solitaer", it: "solitario-spider", pl: "pasjans-pajak", nl: "spider-solitaire", sv: "harpan", ja: "spider-solitaire" },
+    name: { en: "Spider Solitaire", es: "Solitario Spider", pt: "Paciência Spider", tr: "Spider Solitaire", fr: "Spider Solitaire", de: "Spider Solitär", it: "Solitario Spider", pl: "Pasjans Pająk", nl: "Spider Solitaire", sv: "Harpan", ja: "スパイダーソリティア", ko: "스파이더 카드놀이" },
+    slug: { en: "spider-solitaire", es: "solitario-spider", pt: "paciencia-spider", tr: "spider-solitaire", fr: "spider-solitaire", de: "spider-solitaer", it: "solitario-spider", pl: "pasjans-pajak", nl: "spider-solitaire", sv: "harpan", ja: "spider-solitaire", ko: "spider-solitaire" },
     blurb: {
       en: "Two decks, ten columns, 1, 2 or 4 suits.",
       es: "Dos barajas, diez columnas, 1, 2 o 4 palos.",
@@ -321,6 +115,7 @@ export const games: Game[] = [
       nl: "Twee decks, tien kolommen, 1, 2 of 4 kleuren.",
       sv: "Två kortlekar, tio kolumner, 1, 2 eller 4 färger.",
       ja: "トランプ2組、10列。スートは1・2・4から選べます。",
+      ko: "덱 두 개, 열 열 개, 무늬 1·2·4개.",
     },
   },
   {
@@ -329,8 +124,8 @@ export const games: Game[] = [
     category: "cards",
     daily: true,
     original: true,
-    name: { en: "FreeCell", es: "FreeCell (Carta Blanca)", pt: "FreeCell", tr: "FreeCell", fr: "FreeCell", de: "FreeCell", it: "FreeCell", pl: "FreeCell", nl: "FreeCell", sv: "FreeCell", ja: "フリーセル" },
-    slug: { en: "freecell", es: "solitario-carta-blanca", pt: "freecell", tr: "freecell", fr: "freecell", de: "freecell", it: "freecell", pl: "freecell", nl: "freecell", sv: "freecell", ja: "freecell" },
+    name: { en: "FreeCell", es: "FreeCell (Carta Blanca)", pt: "FreeCell", tr: "FreeCell", fr: "FreeCell", de: "FreeCell", it: "FreeCell", pl: "FreeCell", nl: "FreeCell", sv: "FreeCell", ja: "フリーセル", ko: "프리셀" },
+    slug: { en: "freecell", es: "solitario-carta-blanca", pt: "freecell", tr: "freecell", fr: "freecell", de: "freecell", it: "freecell", pl: "freecell", nl: "freecell", sv: "freecell", ja: "freecell", ko: "freecell" },
     blurb: {
       en: "Every card face up. Pure strategy.",
       es: "Todas las cartas a la vista. Pura estrategia.",
@@ -343,6 +138,7 @@ export const games: Game[] = [
       nl: "Alle kaarten open. Pure strategie.",
       sv: "Alla kort är uppvända. Ren strategi.",
       ja: "全部のカードが表向き。頭脳勝負のソリティア。",
+      ko: "모든 카드가 앞면. 순수한 전략.",
     },
   },
   {
@@ -350,8 +146,8 @@ export const games: Game[] = [
     art: "mahjong",
     category: "puzzle",
     daily: true,
-    name: { en: "Mahjong Solitaire", es: "Mahjong", pt: "Mahjong", tr: "Mahjong", fr: "Mahjong", de: "Mahjong", it: "Mahjong", pl: "Mahjong", nl: "Mahjong Solitaire", sv: "Mahjong", ja: "麻雀ソリティア" },
-    slug: { en: "mahjong-solitaire", es: "mahjong", pt: "mahjong", tr: "mahjong", fr: "mahjong", de: "mahjong", it: "mahjong", pl: "mahjong", nl: "mahjong", sv: "mahjong", ja: "mahjong-solitaire" },
+    name: { en: "Mahjong Solitaire", es: "Mahjong", pt: "Mahjong", tr: "Mahjong", fr: "Mahjong", de: "Mahjong", it: "Mahjong", pl: "Mahjong", nl: "Mahjong Solitaire", sv: "Mahjong", ja: "麻雀ソリティア", ko: "마작 솔리테어" },
+    slug: { en: "mahjong-solitaire", es: "mahjong", pt: "mahjong", tr: "mahjong", fr: "mahjong", de: "mahjong", it: "mahjong", pl: "mahjong", nl: "mahjong", sv: "mahjong", ja: "mahjong-solitaire", ko: "mahjong-solitaire" },
     blurb: {
       en: "Match pairs of free tiles. Every board can be cleared.",
       es: "Empareja fichas libres. Todos los tableros tienen solución.",
@@ -364,6 +160,7 @@ export const games: Game[] = [
       nl: "Koppel paren vrije stenen. Elk bord is te winnen.",
       sv: "Para ihop lediga brickor. Varje bräde går att rensa.",
       ja: "取れる牌をペアにして消そう。どの盤面もクリアできます。",
+      ko: "자유로운 패를 짝지어 없애요. 모든 판을 깰 수 있어요.",
     },
   },
   {
@@ -371,8 +168,8 @@ export const games: Game[] = [
     art: "jigsaw",
     category: "puzzle",
     daily: true,
-    name: { en: "Jigsaw Puzzles", es: "Rompecabezas", pt: "Quebra-cabeça", tr: "Yapboz", fr: "Puzzle", de: "Puzzle", it: "Puzzle", pl: "Puzzle", nl: "Legpuzzels", sv: "Pussel", ja: "ジグソーパズル" },
-    slug: { en: "jigsaw-puzzles", es: "rompecabezas", pt: "quebra-cabeca", tr: "yapboz", fr: "puzzle-en-ligne", de: "puzzle-spiele", it: "puzzle-online", pl: "puzzle-online", nl: "legpuzzels", sv: "pussel-online", ja: "jigsaw-puzzle" },
+    name: { en: "Jigsaw Puzzles", es: "Rompecabezas", pt: "Quebra-cabeça", tr: "Yapboz", fr: "Puzzle", de: "Puzzle", it: "Puzzle", pl: "Puzzle", nl: "Legpuzzels", sv: "Pussel", ja: "ジグソーパズル", ko: "직소퍼즐" },
+    slug: { en: "jigsaw-puzzles", es: "rompecabezas", pt: "quebra-cabeca", tr: "yapboz", fr: "puzzle-en-ligne", de: "puzzle-spiele", it: "puzzle-online", pl: "puzzle-online", nl: "legpuzzels", sv: "pussel-online", ja: "jigsaw-puzzle", ko: "jigsaw-puzzles" },
     blurb: {
       en: "Drag real jigsaw pieces into place. Easy to Hard, plus a daily.",
       es: "Arrastra piezas de verdad a su sitio. De fácil a difícil, con diario.",
@@ -385,6 +182,7 @@ export const games: Game[] = [
       nl: "Sleep echte puzzelstukjes op hun plek. Makkelijk tot Moeilijk, plus een dagelijkse puzzel.",
       sv: "Dra pusselbitar på plats. Från Lätt till Svår, plus dagens pussel.",
       ja: "本格ジグソーピースをドラッグして完成。かんたん〜むずかしい、デイリーも。",
+      ko: "진짜 같은 퍼즐 조각을 끌어 맞춰요. 쉬움부터 어려움까지, 데일리도.",
     },
   },
   {
@@ -393,8 +191,8 @@ export const games: Game[] = [
     category: "puzzle",
     original: true,
     daily: true,
-    name: { en: "2048", es: "2048", pt: "2048", tr: "2048", fr: "2048", de: "2048", it: "2048", pl: "2048", nl: "2048", sv: "2048", ja: "2048" },
-    slug: { en: "2048", es: "2048", pt: "2048", tr: "2048", fr: "2048", de: "2048", it: "2048", pl: "2048", nl: "2048", sv: "2048", ja: "2048" },
+    name: { en: "2048", es: "2048", pt: "2048", tr: "2048", fr: "2048", de: "2048", it: "2048", pl: "2048", nl: "2048", sv: "2048", ja: "2048", ko: "2048" },
+    slug: { en: "2048", es: "2048", pt: "2048", tr: "2048", fr: "2048", de: "2048", it: "2048", pl: "2048", nl: "2048", sv: "2048", ja: "2048", ko: "2048" },
     blurb: {
       en: "Slide, merge, reach 2048.",
       es: "Desliza, une y llega a 2048.",
@@ -407,6 +205,7 @@ export const games: Game[] = [
       nl: "Schuif, voeg samen, haal 2048.",
       sv: "Skjut, slå ihop, nå 2048.",
       ja: "スライドして合体、目指せ2048。",
+      ko: "밀고, 합치고, 2048까지.",
     },
   },
   {
@@ -414,20 +213,21 @@ export const games: Game[] = [
     art: "blockpuzzle",
     category: "puzzle",
     daily: true,
-    name: { en: "Block Puzzle", es: "Block Puzzle", pt: "Jogo de Blocos", tr: "Blok Oyunu", fr: "Block Puzzle", de: "Block Puzzle", it: "Blocchi", pl: "Klocki", nl: "Blokpuzzel", sv: "Blockpussel", ja: "ブロックパズル" },
-    slug: { en: "block-puzzle", es: "block-puzzle", pt: "jogo-de-blocos", tr: "blok-oyunu", fr: "block-puzzle", de: "block-puzzle", it: "blocchi", pl: "klocki", nl: "blokpuzzel", sv: "blockpussel", ja: "block-puzzle" },
+    name: { en: "Block Puzzle", es: "Block Puzzle", pt: "Jogo de Blocos", tr: "Blok Oyunu", fr: "Block Puzzle", de: "Block Puzzle", it: "Blocchi", pl: "Klocki", nl: "Blokpuzzel", sv: "Blockpussel", ja: "ブロックパズル", ko: "블록 퍼즐" },
+    slug: { en: "block-puzzle", es: "block-puzzle", pt: "jogo-de-blocos", tr: "blok-oyunu", fr: "block-puzzle", de: "block-puzzle", it: "blocchi", pl: "klocki", nl: "blokpuzzel", sv: "blockpussel", ja: "block-puzzle", ko: "block-puzzle" },
     blurb: {
-      en: "Drag blocks, fill lines, clear the pond.",
-      es: "Arrastra bloques, llena líneas y limpia el estanque.",
-      pt: "Arraste blocos, complete linhas e limpe a lagoa.",
-      tr: "Blokları sürükle, çizgileri doldur, göleti temizle.",
-      fr: "Glissez des blocs, remplissez des lignes, videz la mare.",
-      de: "Blöcke ziehen, Reihen füllen, den Teich leeren.",
-      it: "Trascina i blocchi, completa le righe, libera lo stagno.",
-      pl: "Przeciągaj klocki, uzupełniaj linie, czyść staw.",
-      nl: "Sleep blokken, vul lijnen, maak de vijver leeg.",
-      sv: "Dra block, fyll rader, rensa dammen.",
-      ja: "ブロックをドラッグしてラインを消し、池をきれいに。",
+      en: "Drag glass blocks, fill lines, light up the window.",
+      es: "Arrastra bloques de cristal, llena líneas e ilumina la vidriera.",
+      pt: "Arraste blocos de vidro, complete linhas e ilumine o vitral.",
+      tr: "Cam blokları sürükle, çizgileri doldur, vitrayı parlat.",
+      fr: "Glissez des blocs de verre, remplissez des lignes, faites briller le vitrail.",
+      de: "Glasblöcke ziehen, Reihen füllen, das Fenster leuchten lassen.",
+      it: "Trascina i blocchi di vetro, completa le righe, fai brillare la vetrata.",
+      pl: "Przeciągaj szklane klocki, uzupełniaj linie, rozświetl witraż.",
+      nl: "Sleep glazen blokken, vul lijnen, laat het raam stralen.",
+      sv: "Dra glasblock, fyll rader, få fönstret att lysa.",
+      ja: "ガラスのブロックを置いてラインを消し、窓を輝かせよう。",
+      ko: "블록을 끌어 놓고 줄을 채워 지워요.",
     },
   },
   {
@@ -435,8 +235,8 @@ export const games: Game[] = [
     art: "nonograms",
     category: "puzzle",
     daily: true,
-    name: { en: "Nonograms", es: "Nonogramas", pt: "Nonograma", tr: "Nonogram", fr: "Logimage", de: "Nonogramm", it: "Nonogrammi", pl: "Nonogramy", nl: "Nonogram", sv: "Nonogram", ja: "お絵かきロジック" },
-    slug: { en: "nonograms", es: "nonogramas", pt: "nonograma", tr: "nonogram", fr: "logimage", de: "nonogramm", it: "nonogrammi", pl: "nonogramy", nl: "nonogram", sv: "nonogram", ja: "oekaki-logic" },
+    name: { en: "Nonograms", es: "Nonogramas", pt: "Nonograma", tr: "Nonogram", fr: "Logimage", de: "Nonogramm", it: "Nonogrammi", pl: "Nonogramy", nl: "Nonogram", sv: "Nonogram", ja: "お絵かきロジック", ko: "노노그램" },
+    slug: { en: "nonograms", es: "nonogramas", pt: "nonograma", tr: "nonogram", fr: "logimage", de: "nonogramm", it: "nonogrammi", pl: "nonogramy", nl: "nonogram", sv: "nonogram", ja: "oekaki-logic", ko: "nonograms" },
     blurb: {
       en: "Use the number clues to paint a hidden picture.",
       es: "Usa las pistas numéricas para pintar un dibujo oculto.",
@@ -449,6 +249,7 @@ export const games: Game[] = [
       nl: "Gebruik de cijferhints om een verborgen plaatje te kleuren.",
       sv: "Följ sifferledtrådarna och måla en dold bild.",
       ja: "数字のヒントでかくれた絵を完成させよう。",
+      ko: "숫자 힌트로 숨은 그림을 칠해요.",
     },
   },
   {
@@ -456,8 +257,8 @@ export const games: Game[] = [
     art: "starbattle",
     category: "puzzle",
     daily: true,
-    name: { en: "Star Battle", es: "Star Battle", pt: "Star Battle", tr: "Star Battle", fr: "Star Battle", de: "Star Battle", it: "Star Battle", pl: "Star Battle", nl: "Star Battle", sv: "Star Battle", ja: "スターバトル" },
-    slug: { en: "star-battle", es: "star-battle", pt: "star-battle", tr: "star-battle", fr: "star-battle", de: "star-battle", it: "star-battle", pl: "star-battle", nl: "star-battle", sv: "star-battle", ja: "star-battle" },
+    name: { en: "Star Battle", es: "Star Battle", pt: "Star Battle", tr: "Star Battle", fr: "Star Battle", de: "Star Battle", it: "Star Battle", pl: "Star Battle", nl: "Star Battle", sv: "Star Battle", ja: "スターバトル", ko: "스타배틀" },
+    slug: { en: "star-battle", es: "star-battle", pt: "star-battle", tr: "star-battle", fr: "star-battle", de: "star-battle", it: "star-battle", pl: "star-battle", nl: "star-battle", sv: "star-battle", ja: "star-battle", ko: "star-battle" },
     blurb: {
       en: "One star per row, column and colour. A daily logic puzzle.",
       es: "Una estrella por fila, columna y color. Lógica diaria.",
@@ -470,6 +271,7 @@ export const games: Game[] = [
       nl: "Eén ster per rij, kolom en kleur. Dagelijkse logica.",
       sv: "En stjärna per rad, kolumn och färg. Dagligt logikpussel.",
       ja: "行・列・色ごとに星を1つ。毎日のロジックパズル。",
+      ko: "줄마다, 열마다, 색마다 별 하나. 매일 새 논리 퍼즐.",
     },
   },
   {
@@ -477,8 +279,8 @@ export const games: Game[] = [
     art: "wordhive",
     category: "word",
     daily: true,
-    name: { en: "Word Hive", es: "Colmena de Palabras", pt: "Colmeia de Palavras", tr: "Kelime Türetme", fr: "Ruche de Mots", de: "Buchstabenwabe", it: "Alveare di Parole", pl: "Słowa z Liter", nl: "Woordenkorf", sv: "Ordkupan", ja: "ことばハニカム" },
-    slug: { en: "word-hive", es: "colmena-de-palabras", pt: "colmeia-de-palavras", tr: "kelime-turetme", fr: "ruche-de-mots", de: "buchstabenwabe", it: "alveare-di-parole", pl: "slowa-z-liter", nl: "woordenkorf", sv: "ordkupan", ja: "kotoba-honeycomb" },
+    name: { en: "Word Hive", es: "Colmena de Palabras", pt: "Colmeia de Palavras", tr: "Kelime Türetme", fr: "Ruche de Mots", de: "Buchstabenwabe", it: "Alveare di Parole", pl: "Słowa z Liter", nl: "Woordenkorf", sv: "Ordkupan", ja: "ことばハニカム", ko: "워드 하이브" },
+    slug: { en: "word-hive", es: "colmena-de-palabras", pt: "colmeia-de-palavras", tr: "kelime-turetme", fr: "ruche-de-mots", de: "buchstabenwabe", it: "alveare-di-parole", pl: "slowa-z-liter", nl: "woordenkorf", sv: "ordkupan", ja: "kotoba-honeycomb", ko: "word-hive" },
     blurb: {
       en: "Seven letters, one in the middle: how many words can you make?",
       es: "Siete letras, una en el centro: ¿cuántas palabras formas?",
@@ -491,6 +293,7 @@ export const games: Game[] = [
       nl: "Zeven letters, één in het midden: hoeveel woorden maak jij?",
       sv: "Sju bokstäver, en i mitten: hur många ord hittar du?",
       ja: "7つのかなでいくつことばを作れるかな？",
+      ko: "일곱 글자, 가운데 글자는 필수: 단어를 몇 개나 만들까요?",
     },
   },
   {
@@ -498,8 +301,8 @@ export const games: Game[] = [
     art: "tangram",
     category: "puzzle",
     daily: true,
-    name: { en: "Tangram", es: "Tangram", pt: "Tangram", tr: "Tangram", fr: "Tangram", de: "Tangram", it: "Tangram", pl: "Tangram", nl: "Tangram", sv: "Tangram", ja: "タングラム" },
-    slug: { en: "tangram", es: "tangram", pt: "tangram", tr: "tangram", fr: "tangram", de: "tangram", it: "tangram", pl: "tangram", nl: "tangram", sv: "tangram", ja: "tangram" },
+    name: { en: "Tangram", es: "Tangram", pt: "Tangram", tr: "Tangram", fr: "Tangram", de: "Tangram", it: "Tangram", pl: "Tangram", nl: "Tangram", sv: "Tangram", ja: "タングラム", ko: "칠교놀이" },
+    slug: { en: "tangram", es: "tangram", pt: "tangram", tr: "tangram", fr: "tangram", de: "tangram", it: "tangram", pl: "tangram", nl: "tangram", sv: "tangram", ja: "tangram", ko: "tangram" },
     blurb: {
       en: "Fill the shape with all seven pieces. A new one every day.",
       es: "Llena la figura con las siete piezas. Una nueva cada día.",
@@ -512,6 +315,7 @@ export const games: Game[] = [
       nl: "Vul de vorm met alle zeven stukken. Elke dag een nieuwe.",
       sv: "Fyll formen med alla sju bitar. En ny varje dag.",
       ja: "7つのピースでかたちをうめよう。毎日新しいかたち。",
+      ko: "일곱 조각으로 모양을 채워요. 매일 새 모양.",
     },
   },
   {
@@ -519,8 +323,8 @@ export const games: Game[] = [
     art: "fruitmerge",
     category: "puzzle",
     daily: true,
-    name: { en: "Fruit Merge", es: "Juego de la Sandía", pt: "Jogo da Melancia", tr: "Karpuz Oyunu", fr: "Jeu de la Pastèque", de: "Wassermelonen-Spiel", it: "Gioco dell'Anguria", pl: "Gra w Arbuza", nl: "Watermeloen Spel", sv: "Vattenmelonspelet", ja: "フルーツマージ" },
-    slug: { en: "fruit-merge", es: "juego-de-la-sandia", pt: "jogo-da-melancia", tr: "karpuz-oyunu", fr: "jeu-de-la-pasteque", de: "wassermelonen-spiel", it: "gioco-dell-anguria", pl: "gra-w-arbuza", nl: "watermeloen-spel", sv: "vattenmelonspelet", ja: "fruit-merge" },
+    name: { en: "Fruit Merge", es: "Juego de la Sandía", pt: "Jogo da Melancia", tr: "Karpuz Oyunu", fr: "Jeu de la Pastèque", de: "Wassermelonen-Spiel", it: "Gioco dell'Anguria", pl: "Gra w Arbuza", nl: "Watermeloen Spel", sv: "Vattenmelonspelet", ja: "フルーツマージ", ko: "수박게임" },
+    slug: { en: "fruit-merge", es: "juego-de-la-sandia", pt: "jogo-da-melancia", tr: "karpuz-oyunu", fr: "jeu-de-la-pasteque", de: "wassermelonen-spiel", it: "gioco-dell-anguria", pl: "gra-w-arbuza", nl: "watermeloen-spel", sv: "vattenmelonspelet", ja: "fruit-merge", ko: "fruit-merge" },
     blurb: {
       en: "Drop fruit, merge two alike, grow a watermelon.",
       es: "Suelta fruta, une dos iguales y llega a la sandía.",
@@ -533,6 +337,250 @@ export const games: Game[] = [
       nl: "Laat fruit vallen, smelt twee dezelfde samen, kweek een watermeloen.",
       sv: "Släpp frukt, slå ihop två likadana, odla en vattenmelon.",
       ja: "フルーツを落として同じもの同士を合体、すいかを目指そう。",
+      ko: "과일을 떨어뜨리고 같은 둘을 합쳐 수박을 만들어요.",
+    },
+  },
+  {
+    id: "applegame",
+    art: "applegame",
+    category: "puzzle",
+    daily: true,
+    // Ahrefs KR 21 Nov 2026: 사과게임 102K a month, KD 5
+    name: { en: "Apple Game", es: "Juego de las Manzanas", pt: "Jogo da Maçã", tr: "Elma Oyunu", fr: "Jeu des Pommes", de: "Apfelspiel", it: "Gioco delle Mele", pl: "Gra w Jabłka", nl: "Appelspel", sv: "Äppelspelet", ja: "りんごゲーム", ko: "사과게임" },
+    slug: { en: "apple-game", es: "juego-de-las-manzanas", pt: "jogo-da-maca", tr: "elma-oyunu", fr: "jeu-des-pommes", de: "apfelspiel", it: "gioco-delle-mele", pl: "gra-w-jablka", nl: "appelspel", sv: "appelspelet", ja: "ringo-game", ko: "apple-game" },
+    blurb: {
+      en: "Box apples that add up to 10. Two minutes on the clock.",
+      es: "Encierra manzanas que sumen 10. Dos minutos de reloj.",
+      pt: "Marque maçãs que somem 10. Dois minutos no relógio.",
+      tr: "Toplamı 10 olan elmaları kutula. Süre iki dakika.",
+      fr: "Encadrez des pommes qui font 10. Deux minutes au chrono.",
+      de: "Rahme Äpfel ein, die zusammen 10 ergeben. Zwei Minuten Zeit.",
+      it: "Racchiudi mele che fanno 10. Due minuti sull'orologio.",
+      pl: "Obrysuj jabłka, które dają 10. Dwie minuty na zegarze.",
+      nl: "Omkader appels die samen 10 zijn. Twee minuten op de klok.",
+      sv: "Rama in äpplen som blir 10. Två minuter på klockan.",
+      ja: "合計10になるりんごを囲もう。制限時間は2分。",
+      ko: "합이 10이 되는 사과를 묶어요. 제한 시간 2분.",
+    },
+  },
+  {
+    id: "spotdiff",
+    art: "spotdiff",
+    category: "puzzle",
+    daily: true,
+    // Ahrefs 21 Nov 2026 (project doc gamelake-spot-difference-hidden-objects): JP 間違い探し 34K KD 6; US spot the difference 22K KD 37
+    // (find the difference 8.4K); BR jogo dos 7 erros 4.7K KD 0; KR 틀린그림찾기 3.0K KD 0; MX encuentra las diferencias 2.8K KD 0;
+    // IT trova le differenze 1.9K; FR jeu des différences 1.4K; PL znajdź różnice 1.3K; NL zoek de verschillen 1.3K; DE suchbilder 1.1K;
+    // TR 7 farkı bul 200 and SE hitta 5 fel 10 (under 900: plain local names, no guides)
+    name: { en: "Spot the Difference", es: "Encuentra las diferencias", pt: "Jogo dos 7 Erros", tr: "Farkı Bul", fr: "Jeu des différences", de: "Suchbilder", it: "Trova le differenze", pl: "Znajdź różnice", nl: "Zoek de verschillen", sv: "Hitta felen", ja: "間違い探し", ko: "틀린그림찾기" },
+    slug: { en: "spot-the-difference", es: "encuentra-las-diferencias", pt: "jogo-dos-7-erros", tr: "farki-bul", fr: "jeu-des-differences", de: "suchbilder", it: "trova-le-differenze", pl: "znajdz-roznice", nl: "zoek-de-verschillen", sv: "hitta-felen", ja: "machigai-sagashi", ko: "spot-the-difference" },
+    blurb: {
+      en: "Two pictures, a few changes. Tap every difference, in three art styles you unlock.",
+      es: "Dos imágenes y unos cambios. Toca cada diferencia, en tres estilos que desbloqueas.",
+      pt: "Duas imagens e alguns erros. Toque em cada diferença, em três estilos para desbloquear.",
+      tr: "İki resim, birkaç değişiklik. Her farka dokun, açtığın üç çizim tarzında.",
+      fr: "Deux images, quelques changements. Touche chaque différence, dans trois styles à débloquer.",
+      de: "Zwei Bilder, ein paar Fehler. Tippe jeden Unterschied an, in drei Stilen zum Freischalten.",
+      it: "Due immagini, qualche cambiamento. Tocca ogni differenza, in tre stili da sbloccare.",
+      pl: "Dwa obrazki, kilka zmian. Dotknij każdej różnicy, w trzech stylach do odblokowania.",
+      nl: "Twee plaatjes, een paar veranderingen. Tik elk verschil aan, in drie stijlen om vrij te spelen.",
+      sv: "Två bilder, några ändringar. Tryck på varje skillnad, i tre stilar att låsa upp.",
+      ja: "そっくりな2枚の絵の違いをタップ。3つの絵のタッチをレベルで解放できます。",
+      ko: "똑같아 보이는 두 그림에서 다른 곳을 눌러요. 레벨을 올려 세 가지 그림체를 열어요.",
+    },
+  },
+  {
+    id: "hidden",
+    art: "hidden",
+    category: "puzzle",
+    daily: true,
+    // Ahrefs 21 Nov 2026 (project doc gamelake-spot-difference-hidden-objects): DE wimmelbild 15K KD 8 (+ wimmelbildspiele 1.7K KD 3);
+    // US hidden object games 11K KD 47 (hidden objects 3.4K); KR 숨은그림찾기 2.4K KD 0; FR objets cachés 1.2K KD 1. Under 900 elsewhere
+    // (IT oggetti nascosti 700, JP 隠し絵 600, ES 150, PL 100, TR 100, SE 90, NL 70, BR 50): plain local names, no guides
+    name: { en: "Hidden Objects", es: "Objetos ocultos", pt: "Objetos escondidos", tr: "Gizli Nesneler", fr: "Objets cachés", de: "Wimmelbild", it: "Oggetti nascosti", pl: "Ukryte przedmioty", nl: "Verborgen voorwerpen", sv: "Gömda föremål", ja: "隠し絵", ko: "숨은그림찾기" },
+    slug: { en: "hidden-objects", es: "objetos-ocultos", pt: "objetos-escondidos", tr: "gizli-nesneler", fr: "objets-caches", de: "wimmelbild", it: "oggetti-nascosti", pl: "ukryte-przedmioty", nl: "verborgen-voorwerpen", sv: "gomda-foremal", ja: "kakushie", ko: "hidden-objects" },
+    blurb: {
+      en: "One busy picture, a list of things to find. Zoom in, tap them all, in three looks you unlock.",
+      es: "Una imagen llena de cosas y una lista. Haz zoom y tócalas todas, en tres estilos que desbloqueas.",
+      pt: "Uma imagem cheia de coisas e uma lista. Dê zoom e toque em todas, em três visuais para desbloquear.",
+      tr: "Kalabalık bir resim, bulunacaklar listesi. Yakınlaştır, hepsine dokun, açtığın üç görünümde.",
+      fr: "Une image pleine de choses, une liste d'objets à trouver. Zoomez et touchez-les tous, en trois styles.",
+      de: "Ein Wimmelbild voller Sachen und eine Liste. Zoome hinein und tippe alles an, in drei Looks zum Freischalten.",
+      it: "Un'immagine piena di cose e una lista. Ingrandisci e toccale tutte, in tre stili da sbloccare.",
+      pl: "Zatłoczony obrazek i lista rzeczy do znalezienia. Przybliż i dotknij wszystkich, w trzech stylach.",
+      nl: "Een drukke plaat en een lijstje. Zoom in en tik alles aan, in drie looks om vrij te spelen.",
+      sv: "En myllrande bild och en lista. Zooma in och tryck på allt, i tre utseenden att låsa upp.",
+      ja: "ごちゃごちゃした絵の中から、リストの物をぜんぶ見つけよう。3つの見た目をレベルで解放。",
+      ko: "복잡한 그림 속 물건을 목록대로 모두 찾아요. 확대해서 눌러요. 세 가지 테마를 레벨로 열어요.",
+    },
+  },
+  {
+    id: "reaction",
+    art: "reaction",
+    category: "arcade",
+    // Ahrefs 21 Nov 2026: KR 반응속도 테스트 80K (KD 6); US reaction time test 82K; BR teste de reflexo 2.7K (reação 1.3K); DE reaktionstest 4.1K;
+    // JP 反射神経テスト 9.8K (反応速度テスト 8.4K); TR refleks testi 800; IT test riflessi 800; PL test reakcji 700; FR test de réaction 400;
+    // ES test de reflejos 250 (MX 200); NL reactiesnelheid test 150; SE reaktionstest 70
+    name: { en: "Reaction Time Test", es: "Test de Reflejos", pt: "Teste de Reflexo", tr: "Refleks Testi", fr: "Test de Réaction", de: "Reaktionstest", it: "Test dei Riflessi", pl: "Test Reakcji", nl: "Reactiesnelheid Test", sv: "Reaktionstest", ja: "反射神経テスト", ko: "반응속도 테스트" },
+    slug: { en: "reaction-time-test", es: "test-de-reflejos", pt: "teste-de-reflexo", tr: "refleks-testi", fr: "test-de-reaction", de: "reaktionstest", it: "test-riflessi", pl: "test-reakcji", nl: "reactiesnelheid-test", sv: "reaktionstest", ja: "hansha-shinkei-test", ko: "reaction-time-test" },
+    blurb: {
+      en: "Wait for green, tap fast. Your reaction time in milliseconds.",
+      es: "Espera el verde y toca rápido. Tu tiempo de reacción en milisegundos.",
+      pt: "Espere o verde e toque rápido. Seu tempo de reação em milissegundos.",
+      tr: "Yeşili bekle, hızlı dokun. Milisaniye cinsinden tepki süren.",
+      fr: "Attendez le vert, touchez vite. Votre temps de réaction en millisecondes.",
+      de: "Warte auf Grün, tippe schnell. Deine Reaktionszeit in Millisekunden.",
+      it: "Aspetta il verde, tocca veloce. Il tuo tempo di reazione in millisecondi.",
+      pl: "Czekaj na zielony, dotknij szybko. Twój czas reakcji w milisekundach.",
+      nl: "Wacht op groen, tik snel. Je reactietijd in milliseconden.",
+      sv: "Vänta på grönt, tryck snabbt. Din reaktionstid i millisekunder.",
+      ja: "緑になったらすばやくタップ。反応時間をミリ秒で測ります。",
+      ko: "초록색이 되면 빠르게 탭! 반응속도를 밀리초로 재요.",
+    },
+  },
+  {
+    id: "typing",
+    art: "typing",
+    category: "word",
+    daily: true,
+    // Ahrefs 21 Nov 2026: KR 타자연습 164K (KD 55) + 타자 연습 12K; US typing test 429K, typing practice 116K; BR teste de digitação 40K KD 15;
+    // TR klavye hız testi 43K KD 2; FR dactylographie 14K, test de dactylographie 3.5K; DE 10 finger schreiben 9.3K (tipptrainer 400);
+    // ES mecanografía 6K; IT dattilografia 3.9K; PL test szybkiego pisania 1.4K; NL typetest 2.1K; SE tangentbordsträning 800; JP タイピング練習 83K
+    name: { en: "Typing Practice", es: "Práctica de Mecanografía", pt: "Teste de Digitação", tr: "Klavye Hız Testi", fr: "Test de Dactylographie", de: "10 Finger Schreiben", it: "Esercizi di Dattilografia", pl: "Test Szybkiego Pisania", nl: "Typetest", sv: "Tangentbordsträning", ja: "タイピング練習", ko: "타자연습" },
+    slug: { en: "typing-practice", es: "practica-de-mecanografia", pt: "teste-de-digitacao", tr: "klavye-hiz-testi", fr: "test-de-dactylographie", de: "10-finger-schreiben", it: "esercizi-di-dattilografia", pl: "test-szybkiego-pisania", nl: "typetest", sv: "tangentbordstraning", ja: "typing-renshu", ko: "typing-practice" },
+    blurb: {
+      en: "Type the line on the paper: key positions, words, sentences and long passages. Speed and accuracy.",
+      es: "Escribe la línea del papel: teclas, palabras, frases y textos largos. Velocidad y precisión.",
+      pt: "Digite a linha do papel: teclas, palavras, frases e textos longos. Velocidade e precisão.",
+      tr: "Kâğıttaki satırı yaz: tuş yerleri, kelimeler, cümleler ve uzun metinler. Hız ve doğruluk.",
+      fr: "Tapez la ligne sur le papier : touches, mots, phrases et longs textes. Vitesse et précision.",
+      de: "Tippe die Zeile auf dem Papier: Tasten, Wörter, Sätze und lange Texte. Tempo und Genauigkeit.",
+      it: "Scrivi la riga sul foglio: tasti, parole, frasi e testi lunghi. Velocità e precisione.",
+      pl: "Przepisz linijkę z kartki: klawisze, słowa, zdania i długie teksty. Szybkość i dokładność.",
+      nl: "Typ de regel op het papier: toetsen, woorden, zinnen en lange teksten. Snelheid en nauwkeurigheid.",
+      sv: "Skriv raden på papperet: tangenter, ord, meningar och långa texter. Fart och träffsäkerhet.",
+      ja: "紙に書かれた文を打ちます。ホームポジション、単語、短文、長文。速さと正確さ。",
+      ko: "종이에 적힌 문장을 쳐 보세요. 자리 연습, 낱말, 짧은 글, 긴 글. 타수와 정확도.",
+    },
+  },
+  {
+    id: "wordchain",
+    art: "wordchain",
+    category: "word",
+    daily: true,
+    // Ahrefs 21 Nov 2026: US word chain game 12K KD 12; JP しりとり 11K KD 5; KR 끝말잇기 1.3K KD 7 (elsewhere under 900)
+    name: { en: "Word Chain", es: "Cadena de Palabras", pt: "Corrente de Palavras", tr: "Kelime Zinciri", fr: "Chaîne de Mots", de: "Wortkette", it: "Catena di Parole", pl: "Łańcuch Słów", nl: "Woordketting", sv: "Ordkedja", ja: "しりとり", ko: "끝말잇기" },
+    slug: { en: "word-chain-game", es: "cadena-de-palabras", pt: "corrente-de-palavras", tr: "kelime-zinciri", fr: "chaine-de-mots", de: "wortkette", it: "catena-di-parole", pl: "lancuch-slow", nl: "woordketting", sv: "ordkedja", ja: "shiritori", ko: "word-chain-game" },
+    blurb: {
+      en: "Say a word that starts with the last letter of the one before. Beat Hops or friends.",
+      es: "Di una palabra que empiece por la última letra de la anterior. Gana a Hops o a tus amigos.",
+      pt: "Diga uma palavra que comece com a última letra da anterior. Vença o Hops ou os amigos.",
+      tr: "Öncekinin son harfiyle başlayan bir kelime söyle. Hops'u ya da arkadaşlarını yen.",
+      fr: "Dis un mot qui commence par la dernière lettre du précédent. Bats Hops ou tes amis.",
+      de: "Sag ein Wort, das mit dem letzten Buchstaben des vorigen beginnt. Schlag Hops oder Freunde.",
+      it: "Di' una parola che inizia con l'ultima lettera della precedente. Batti Hops o gli amici.",
+      pl: "Powiedz słowo na ostatnią literę poprzedniego. Pokonaj Hopsa albo znajomych.",
+      nl: "Zeg een woord dat begint met de laatste letter van het vorige. Versla Hops of vrienden.",
+      sv: "Säg ett ord som börjar på sista bokstaven i det förra. Slå Hops eller dina vänner.",
+      ja: "前のことばの最後のかなでつなごう。「ん」で終わったら負け。Hopsや友だちと遊べます。",
+      ko: "앞 낱말의 끝 글자로 시작하는 낱말을 이어요. 홉스나 친구들과 겨뤄요.",
+    },
+  },
+  {
+    id: "stop",
+    art: "stop",
+    category: "word",
+    daily: true,
+    // Ahrefs 23 Nov 2026: US categories game 12K KD 24 (scattergories online 9.4K KD 0: a brand, not our name); BR stop online 8.9K KD 6;
+    // DE stadt land fluss online 3.4K KD 3; TR isim şehir 2.8K KD 0 (+ isim şehir oyunu 2.8K); ES stop juego 1.4K KD 15; IT nomi cose città
+    // online 1.7K KD 2; FR petit bac en ligne 1.1K; PL państwa miasta online 800; NL pim pam pet 3.2K is a brand (generic terms under 100)
+    name: { en: "Stop! Categories", es: "Stop", pt: "Stop (Adedonha)", tr: "İsim Şehir", fr: "Petit Bac", de: "Stadt Land Fluss", it: "Nomi Cose Città", pl: "Państwa Miasta", nl: "Stop!", sv: "Stopp!", ja: "ストップゲーム", ko: "스톱 게임" },
+    slug: { en: "categories-game", es: "juego-stop", pt: "stop-online", tr: "isim-sehir", fr: "petit-bac", de: "stadt-land-fluss", it: "nomi-cose-citta", pl: "panstwa-miasta", nl: "stop-woordspel", sv: "stopp", ja: "stop-game", ko: "stop-game" },
+    blurb: {
+      en: "A letter, eight categories, one race. Fill them all and shout STOP before your friends or Hops do.",
+      es: "Una letra, ocho categorías y una carrera. Rellénalas todas y grita STOP antes que tus amigos o Hops.",
+      pt: "Uma letra, oito categorias, uma corrida. Preencha tudo e grite STOP antes dos amigos ou do Hops.",
+      tr: "Bir harf, sekiz kategori. Hepsini doldur ve arkadaşlarından ya da Hops'tan önce STOP de.",
+      fr: "Une lettre, huit catégories, une course. Remplis tout et crie STOP avant tes amis ou Hops.",
+      de: "Ein Buchstabe, acht Kategorien, ein Wettlauf. Füll alles aus und ruf STOPP vor deinen Freunden oder Hops.",
+      it: "Una lettera, otto categorie, una sfida. Riempile tutte e grida STOP prima degli amici o di Hops.",
+      pl: "Jedna litera, osiem kategorii, jeden wyścig. Wypełnij wszystko i krzyknij STOP przed znajomymi albo Hopsem.",
+      nl: "Eén letter, acht categorieën, één race. Vul alles in en roep STOP voor je vrienden of Hops dat doen.",
+      sv: "En bokstav, åtta kategorier, en kapplöpning. Fyll i allt och ropa STOPP före dina vänner eller Hops.",
+      ja: "お題の文字ひとつで8つのカテゴリーを埋めて、友だちやHopsより先にストップ！",
+      ko: "초성 하나로 카테고리 여덟 개를 채우고, 친구나 홉스보다 먼저 스톱을 외쳐요.",
+    },
+  },
+  {
+    id: "colorbynumber",
+    art: "colorbynumber",
+    category: "puzzle",
+    daily: true,
+    // Ahrefs 22 Nov 2026: US color by number 75K KD 41 (coloring games 9.9K); JP 塗り絵 44K KD 9; FR coloriage magique 28K KD 0
+    // (+ coloriage en ligne 1.8K KD 9); BR jogo de pintar 7.3K KD 20 (+ jogo de colorir 1.7K); PL kolorowanki online 1.7K KD 1
+    name: { en: "Color by Number", es: "Colorear por Números", pt: "Jogo de Pintar", tr: "Sayılarla Boyama", fr: "Coloriage Magique", de: "Malen nach Zahlen", it: "Colora con i Numeri", pl: "Kolorowanki", nl: "Kleuren op Nummer", sv: "Måla efter Nummer", ja: "塗り絵", ko: "숫자 색칠하기" },
+    slug: { en: "color-by-number", es: "colorear-por-numeros", pt: "jogo-de-pintar", tr: "sayilarla-boyama", fr: "coloriage-magique", de: "malen-nach-zahlen", it: "colora-con-i-numeri", pl: "kolorowanki-online", nl: "kleuren-op-nummer", sv: "mala-efter-nummer", ja: "nurie", ko: "color-by-number" },
+    blurb: {
+      en: "Pick a colour and fill in its numbers until the picture appears. 25 pictures in three sizes, a new one every day, or paint together.",
+      es: "Elige un color y rellena sus números hasta que aparezca el dibujo. 25 dibujos en tres tamaños, uno nuevo cada día o pinta en compañía.",
+      pt: "Escolha uma cor e pinte os números dela até o desenho aparecer. 25 desenhos em três tamanhos, um novo por dia, ou pinte junto.",
+      tr: "Bir renk seç, resim ortaya çıkana kadar o rengin numaralarını boya. Üç boyutta 25 resim, her gün yeni bir resim ya da birlikte boyama.",
+      fr: "Choisis une couleur et remplis ses numéros jusqu'à voir le dessin. 25 dessins en trois tailles, un nouveau chaque jour, ou à plusieurs.",
+      de: "Wähle eine Farbe und male ihre Zahlen aus, bis das Bild erscheint. 25 Bilder in drei Größen, jeden Tag ein neues, oder zusammen malen.",
+      it: "Scegli un colore e riempi i suoi numeri finché appare il disegno. 25 disegni in tre misure, uno nuovo ogni giorno, o colora in compagnia.",
+      pl: "Wybierz kolor i maluj jego numery, aż pojawi się obrazek. 25 obrazków w trzech rozmiarach, nowy codziennie albo malowanie razem.",
+      nl: "Kies een kleur en vul de nummers in tot de plaat verschijnt. 25 platen in drie maten, elke dag een nieuwe, of kleur samen.",
+      sv: "Välj en färg och fyll i dess nummer tills bilden syns. 25 bilder i tre storlekar, en ny varje dag, eller måla tillsammans.",
+      ja: "色を選んで番号のマスを塗ると、絵が浮かび上がります。3つの大きさで25枚、毎日の一枚、みんなで塗るモードも。",
+      ko: "색을 고르고 번호 칸을 칠하면 그림이 나타나요. 세 가지 크기의 그림 25장, 매일 새 그림, 함께 칠하기도 있어요.",
+    },
+  },
+  {
+    id: "colorlines",
+    art: "colorlines",
+    category: "puzzle",
+    daily: true,
+    // Ahrefs 22 Nov 2026: PL gra w kulki 29K KD 9 (the market whose term passes 900: kulki); elsewhere the game page carries a plain name
+    name: { en: "Color Lines", es: "Líneas de Colores", pt: "Linhas de Cores", tr: "Renkli Toplar", fr: "Lignes de Couleurs", de: "Farbkugeln", it: "Linee di Colori", pl: "Kulki", nl: "Kleurballen", sv: "Färgkulor", ja: "カラーライン", ko: "컬러 라인" },
+    slug: { en: "color-lines", es: "lineas-de-colores", pt: "linhas-de-cores", tr: "renkli-toplar", fr: "lignes-de-couleurs", de: "farbkugeln", it: "linee-di-colori", pl: "kulki", nl: "kleurballen", sv: "fargkulor", ja: "color-lines", ko: "color-lines" },
+    blurb: {
+      en: "Move glass balls to line up five of a colour and clear them. Easy, Normal or Hard, a daily board, or a 75-move challenge with the same balls.",
+      es: "Mueve bolas de cristal para alinear cinco del mismo color y quitarlas. Fácil, Normal o Difícil, un tablero diario o un desafío de 75 movimientos.",
+      pt: "Mova bolas de vidro para alinhar cinco da mesma cor e limpá-las. Fácil, Normal ou Difícil, um tabuleiro diário ou um desafio de 75 jogadas.",
+      tr: "Cam topları kaydırıp aynı renkten beşini yan yana getir ve sil. Kolay, Normal ya da Zor, günlük tahta veya aynı toplarla 75 hamlelik kapışma.",
+      fr: "Déplace des boules de verre pour en aligner cinq d'une couleur et les effacer. Facile, Normal ou Difficile, un plateau du jour ou un défi de 75 coups.",
+      de: "Schieb Glaskugeln, bis fünf einer Farbe in einer Reihe liegen und verschwinden. Leicht, Normal oder Schwer, ein Tagesbrett oder ein Duell über 75 Züge.",
+      it: "Sposta palline di vetro per metterne cinque dello stesso colore in fila e toglierle. Facile, Normale o Difficile, un tabellone del giorno o una sfida da 75 mosse.",
+      pl: "Przesuwaj szklane kulki, ułóż pięć jednego koloru w linii i zbij je. Łatwy, Normalny lub Trudny, plansza dnia albo wyzwanie na 75 ruchów.",
+      nl: "Schuif glazen ballen tot er vijf van één kleur op een rij liggen en ze verdwijnen. Makkelijk, Normaal of Moeilijk, een dagbord of een duel van 75 zetten.",
+      sv: "Flytta glaskulor så att fem av en färg hamnar i rad och försvinner. Lätt, Normal eller Svår, ett dagens bräde eller en utmaning på 75 drag.",
+      ja: "ガラスのボールを動かし、同じ色を5個並べて消しましょう。3つの難しさ、毎日の盤面、同じボールで75手を競う対戦も。",
+      ko: "유리 공을 옮겨 같은 색 다섯 개를 한 줄로 맞추면 사라져요. 세 가지 난이도, 오늘의 판, 같은 공으로 75수 대결도 있어요.",
+    },
+  },
+  {
+    id: "maze",
+    art: "maze",
+    category: "puzzle",
+    daily: true,
+    // Ahrefs 21 Nov 2026: KR 미로찾기 1.3K KD 0 (+ 미로 3.9K); TR labirent 26K KD 0; FR labyrinthe 22K; BR labirinto 14K KD 1;
+    // PL labirynt 13K; DE labyrinth 11K (+ labyrinth spiel 1.2K); IT labirinto 6.7K; JP 迷路 6.4K; MX laberintos 4.4K (ES 1.8K);
+    // SE labyrint 4.0K; NL doolhof 2.8K (+ doolhof spel 1.3K); US mazes 4.6K + maze game 2.7K
+    name: { en: "Maze", es: "Laberinto", pt: "Labirinto", tr: "Labirent", fr: "Labyrinthe", de: "Labyrinth", it: "Labirinto", pl: "Labirynt", nl: "Doolhof", sv: "Labyrint", ja: "迷路", ko: "미로찾기" },
+    slug: { en: "maze", es: "laberinto", pt: "labirinto", tr: "labirent", fr: "labyrinthe", de: "labyrinth", it: "labirinto", pl: "labirynt", nl: "doolhof", sv: "labyrint", ja: "meiro", ko: "maze" },
+    blurb: {
+      en: "Carry the lantern through a hedge maze at night to the moon gate. Fireflies hide in the dead ends.",
+      es: "Lleva el farol por un laberinto de setos de noche hasta la puerta de la luna. Hay luciérnagas en los callejones sin salida.",
+      pt: "Leve a lanterna por um labirinto de sebes à noite até o portão da lua. Há vaga-lumes nos becos sem saída.",
+      tr: "Feneri gece çit labirentinden ay kapısına götür. Çıkmaz sokaklarda ateş böcekleri saklanıyor.",
+      fr: "Mène la lanterne à travers un labyrinthe de haies la nuit jusqu'à la porte de lune. Des lucioles se cachent dans les impasses.",
+      de: "Trag die Laterne nachts durch ein Heckenlabyrinth zum Mondtor. In den Sackgassen warten Glühwürmchen.",
+      it: "Porta la lanterna in un labirinto di siepi di notte fino alla porta della luna. Nei vicoli ciechi ci sono lucciole.",
+      pl: "Przenieś latarnię nocą przez labirynt z żywopłotów do księżycowej bramy. W ślepych zaułkach czekają świetliki.",
+      nl: "Breng de lantaarn 's nachts door een heggendoolhof naar de maanpoort. In doodlopende paden zitten vuurvliegjes.",
+      sv: "Bär lyktan genom en häcklabyrint i natten till måneporten. Eldflugor gömmer sig i återvändsgränderna.",
+      ja: "夜の生け垣の迷路を、ちょうちんを持って月の門まで進もう。行き止まりにはホタルがいます。",
+      ko: "밤의 정원 미로를 등불을 들고 지나 달빛 문까지 가요. 막다른 길에 반딧불이 숨어 있어요.",
     },
   },
   {
@@ -540,8 +588,8 @@ export const games: Game[] = [
     art: "sudoku",
     category: "puzzle",
     daily: true,
-    name: { en: "Sudoku", es: "Sudoku", pt: "Sudoku", tr: "Sudoku", fr: "Sudoku", de: "Sudoku", it: "Sudoku", pl: "Sudoku", nl: "Sudoku", sv: "Sudoku", ja: "ナンプレ" },
-    slug: { en: "sudoku", es: "sudoku", pt: "sudoku", tr: "sudoku", fr: "sudoku", de: "sudoku", it: "sudoku", pl: "sudoku", nl: "sudoku", sv: "sudoku", ja: "nanpure" },
+    name: { en: "Sudoku", es: "Sudoku", pt: "Sudoku", tr: "Sudoku", fr: "Sudoku", de: "Sudoku", it: "Sudoku", pl: "Sudoku", nl: "Sudoku", sv: "Sudoku", ja: "ナンプレ", ko: "스도쿠" },
+    slug: { en: "sudoku", es: "sudoku", pt: "sudoku", tr: "sudoku", fr: "sudoku", de: "sudoku", it: "sudoku", pl: "sudoku", nl: "sudoku", sv: "sudoku", ja: "nanpure", ko: "sudoku" },
     blurb: {
       en: "Easy to expert, plus a daily board.",
       es: "De fácil a experto, con tablero diario.",
@@ -554,6 +602,7 @@ export const games: Game[] = [
       nl: "Van makkelijk tot expert, plus een dagelijks bord.",
       sv: "Från lätt till expert, plus dagens bräde.",
       ja: "かんたん〜エキスパート、デイリー盤面も。",
+      ko: "쉬움부터 전문가까지, 오늘의 판도.",
     },
   },
   {
@@ -562,8 +611,8 @@ export const games: Game[] = [
     category: "puzzle",
     daily: true,
     original: true,
-    name: { en: "Minesweeper", es: "Buscaminas", pt: "Campo Minado", tr: "Mayın Tarlası", fr: "Démineur", de: "Minesweeper", it: "Campo minato", pl: "Saper", nl: "Mijnenveger", sv: "Minröj", ja: "マインスイーパー" },
-    slug: { en: "minesweeper", es: "buscaminas", pt: "campo-minado", tr: "mayin-tarlasi", fr: "demineur", de: "minesweeper", it: "campo-minato", pl: "saper", nl: "mijnenveger", sv: "minroj", ja: "minesweeper" },
+    name: { en: "Minesweeper", es: "Buscaminas", pt: "Campo Minado", tr: "Mayın Tarlası", fr: "Démineur", de: "Minesweeper", it: "Campo minato", pl: "Saper", nl: "Mijnenveger", sv: "Minröj", ja: "マインスイーパー", ko: "지뢰찾기" },
+    slug: { en: "minesweeper", es: "buscaminas", pt: "campo-minado", tr: "mayin-tarlasi", fr: "demineur", de: "minesweeper", it: "campo-minato", pl: "saper", nl: "mijnenveger", sv: "minroj", ja: "minesweeper", ko: "minesweeper" },
     blurb: {
       en: "The classic, rebuilt for touch screens.",
       es: "El clásico, rehecho para pantallas táctiles.",
@@ -576,14 +625,15 @@ export const games: Game[] = [
       nl: "De klassieker, opnieuw gebouwd voor touchscreens.",
       sv: "Klassikern, omgjord för pekskärm.",
       ja: "定番ゲームをタッチ操作向けに作り直しました。",
+      ko: "터치 화면에 맞게 새로 만든 고전 지뢰찾기.",
     },
   },
   {
     id: "chess",
     art: "chess",
     category: "board",
-    name: { en: "Chess", es: "Ajedrez", pt: "Xadrez", tr: "Satranç", fr: "Échecs", de: "Schach", it: "Scacchi", pl: "Szachy", nl: "Schaken", sv: "Schack", ja: "チェス" },
-    slug: { en: "chess", es: "ajedrez", pt: "xadrez", tr: "satranc", fr: "echecs", de: "schach", it: "scacchi", pl: "szachy", nl: "schaken", sv: "schack", ja: "chess" },
+    name: { en: "Chess", es: "Ajedrez", pt: "Xadrez", tr: "Satranç", fr: "Échecs", de: "Schach", it: "Scacchi", pl: "Szachy", nl: "Schaken", sv: "Schack", ja: "チェス", ko: "체스" },
+    slug: { en: "chess", es: "ajedrez", pt: "xadrez", tr: "satranc", fr: "echecs", de: "schach", it: "scacchi", pl: "szachy", nl: "schaken", sv: "schack", ja: "chess", ko: "chess" },
     blurb: {
       en: "Play the bot from Easy to Hard, or a friend.",
       es: "Juega contra la computadora o un amigo.",
@@ -596,14 +646,15 @@ export const games: Game[] = [
       nl: "Speel tegen de bot van Makkelijk tot Moeilijk, of tegen een vriend.",
       sv: "Spela mot boten från Lätt till Svår, eller mot en vän.",
       ja: "かんたん〜むずかしいのボットや友だちと対戦。",
+      ko: "쉬움부터 어려움까지 봇과, 또는 친구와.",
     },
   },
   {
     id: "checkers",
     art: "checkers",
     category: "board",
-    name: { en: "Checkers", es: "Damas", pt: "Damas", tr: "Dama", fr: "Jeu de dames", de: "Dame", it: "Dama", pl: "Warcaby", nl: "Dammen", sv: "Dam", ja: "チェッカー" },
-    slug: { en: "checkers", es: "damas", pt: "jogo-de-damas", tr: "dama", fr: "jeu-de-dames", de: "dame-spiel", it: "dama", pl: "warcaby", nl: "dammen", sv: "dam", ja: "checkers" },
+    name: { en: "Checkers", es: "Damas", pt: "Damas", tr: "Dama", fr: "Jeu de dames", de: "Dame", it: "Dama", pl: "Warcaby", nl: "Dammen", sv: "Dam", ja: "チェッカー", ko: "체커" },
+    slug: { en: "checkers", es: "damas", pt: "jogo-de-damas", tr: "dama", fr: "jeu-de-dames", de: "dame-spiel", it: "dama", pl: "warcaby", nl: "dammen", sv: "dam", ja: "checkers", ko: "checkers" },
     blurb: {
       en: "Jump, crown and clear the board. Bot or friend.",
       es: "Salta, corona y limpia el tablero. Bot o amigo.",
@@ -616,14 +667,15 @@ export const games: Game[] = [
       nl: "Spring, kroon en ruim het bord op. Bot of vriend.",
       sv: "Hoppa, kröna och rensa brädet. Bot eller vän.",
       ja: "ジャンプして王様に、盤面を一掃。ボットや友だちと。",
+      ko: "뛰어넘고, 킹이 되고, 판을 비워요. 봇이나 친구와.",
     },
   },
   {
     id: "dominoes",
     art: "dominoes",
     category: "board",
-    name: { en: "Dominoes", es: "Dominó", pt: "Dominó", tr: "Domino", fr: "Dominos", de: "Domino", it: "Domino", pl: "Domino", nl: "Domino", sv: "Domino", ja: "ドミノゲーム" },
-    slug: { en: "dominoes", es: "domino", pt: "domino", tr: "domino", fr: "dominos", de: "domino-spiel", it: "domino", pl: "domino", nl: "domino", sv: "domino", ja: "domino-game" },
+    name: { en: "Dominoes", es: "Dominó", pt: "Dominó", tr: "Domino", fr: "Dominos", de: "Domino", it: "Domino", pl: "Domino", nl: "Domino", sv: "Domino", ja: "ドミノゲーム", ko: "도미노 게임" },
+    slug: { en: "dominoes", es: "domino", pt: "domino", tr: "domino", fr: "dominos", de: "domino-spiel", it: "domino", pl: "domino", nl: "domino", sv: "domino", ja: "domino-game", ko: "dominoes" },
     blurb: {
       en: "Match the ends, empty your hand, beat Hops to 100.",
       es: "Casa las puntas, vacía tu mano y gánale a Hops.",
@@ -636,6 +688,7 @@ export const games: Game[] = [
       nl: "Leg aan op de uiteinden, speel je hand leeg en versla Hops tot 100.",
       sv: "Matcha ändarna, töm handen och slå Hops till 100.",
       ja: "両端をそろえて手札を出し切ろう。Hopsより先に100点へ。",
+      ko: "끝을 맞추고 손패를 비워 홉스보다 먼저 100점.",
     },
   },
   {
@@ -643,8 +696,8 @@ export const games: Game[] = [
     art: "snake",
     category: "arcade",
     original: true,
-    name: { en: "Snake", es: "Snake", pt: "Jogo da Cobrinha", tr: "Yılan Oyunu", fr: "Jeu du serpent", de: "Snake", it: "Serpente", pl: "Wąż", nl: "Snake", sv: "Snake", ja: "スネークゲーム" },
-    slug: { en: "snake-game", es: "snake", pt: "jogo-da-cobrinha", tr: "yilan-oyunu", fr: "jeu-du-serpent", de: "snake", it: "serpente", pl: "waz", nl: "snake", sv: "snake", ja: "snake-game" },
+    name: { en: "Snake", es: "Snake", pt: "Jogo da Cobrinha", tr: "Yılan Oyunu", fr: "Jeu du serpent", de: "Snake", it: "Serpente", pl: "Wąż", nl: "Snake", sv: "Snake", ja: "スネークゲーム", ko: "스네이크 게임" },
+    slug: { en: "snake-game", es: "snake", pt: "jogo-da-cobrinha", tr: "yilan-oyunu", fr: "jeu-du-serpent", de: "snake", it: "serpente", pl: "waz", nl: "snake", sv: "snake", ja: "snake-game", ko: "snake-game" },
     blurb: {
       en: "Swipe to steer. How long can you grow?",
       es: "Desliza para girar. ¿Hasta dónde llegarás?",
@@ -657,6 +710,7 @@ export const games: Game[] = [
       nl: "Veeg om te sturen. Hoe lang kun je groeien?",
       sv: "Svep för att styra. Hur lång kan du bli?",
       ja: "スワイプで操作。どこまで伸びる？",
+      ko: "밀어서 조종해요. 얼마나 길어질 수 있을까요?",
     },
   },
   {
@@ -665,8 +719,8 @@ export const games: Game[] = [
     category: "arcade",
     original: true,
     daily: true,
-    name: { en: "Bubble Shooter", es: "Bubble Shooter", pt: "Bubble Shooter", tr: "Balon Patlatma", fr: "Bubble Shooter", de: "Bubble Shooter", it: "Bolle", pl: "Kulki", nl: "Bubble Shooter", sv: "Bubble Shooter", ja: "バブルシューター" },
-    slug: { en: "bubble-shooter", es: "bubble-shooter", pt: "bubble-shooter", tr: "balon-patlatma", fr: "bubble-shooter", de: "bubble-shooter", it: "bubble-shooter", pl: "kulki", nl: "bubble-shooter", sv: "bubble-shooter", ja: "bubble-shooter" },
+    name: { en: "Bubble Shooter", es: "Bubble Shooter", pt: "Bubble Shooter", tr: "Balon Patlatma", fr: "Bubble Shooter", de: "Bubble Shooter", it: "Bolle", pl: "Bubble Shooter", nl: "Bubble Shooter", sv: "Bubble Shooter", ja: "バブルシューター", ko: "버블슈터" },
+    slug: { en: "bubble-shooter", es: "bubble-shooter", pt: "bubble-shooter", tr: "balon-patlatma", fr: "bubble-shooter", de: "bubble-shooter", it: "bubble-shooter", pl: "bubble-shooter", nl: "bubble-shooter", sv: "bubble-shooter", ja: "bubble-shooter", ko: "bubble-shooter" },
     blurb: {
       en: "Aim, bounce and pop your way through endless levels.",
       es: "Apunta, rebota y explota burbujas en niveles sin fin.",
@@ -679,6 +733,7 @@ export const games: Game[] = [
       nl: "Richt, kaats en knal je een weg door eindeloze levels.",
       sv: "Sikta, studsa och poppa dig genom oändliga nivåer.",
       ja: "狙って、バウンドさせて、はじけ！終わりなきレベル。",
+      ko: "조준하고 튕기고 터뜨리며 끝없는 레벨을 깨요.",
     },
   },
   {
@@ -686,8 +741,8 @@ export const games: Game[] = [
     art: "watersort",
     category: "puzzle",
     daily: true,
-    name: { en: "Water Sort", es: "Ordenar colores", pt: "Water Sort", tr: "Su Sıralama", fr: "Water Sort", de: "Water Sort", it: "Water Sort", pl: "Water Sort", nl: "Water Sort", sv: "Water Sort", ja: "ウォーターソートパズル" },
-    slug: { en: "water-sort", es: "ordenar-colores", pt: "water-sort", tr: "water-sort", fr: "water-sort", de: "water-sort", it: "water-sort", pl: "water-sort", nl: "water-sort", sv: "water-sort", ja: "water-sort" },
+    name: { en: "Water Sort", es: "Ordenar colores", pt: "Water Sort", tr: "Su Sıralama", fr: "Water Sort", de: "Water Sort", it: "Water Sort", pl: "Water Sort", nl: "Water Sort", sv: "Water Sort", ja: "ウォーターソートパズル", ko: "워터 소트" },
+    slug: { en: "water-sort", es: "ordenar-colores", pt: "water-sort", tr: "water-sort", fr: "water-sort", de: "water-sort", it: "water-sort", pl: "water-sort", nl: "water-sort", sv: "water-sort", ja: "water-sort", ko: "water-sort" },
     blurb: {
       en: "Pour coloured water until every jar is one colour.",
       es: "Vierte agua de colores hasta que cada frasco sea de un color.",
@@ -700,6 +755,7 @@ export const games: Game[] = [
       nl: "Giet gekleurd water tot elke pot één kleur heeft.",
       sv: "Häll färgat vatten tills varje burk har en enda färg.",
       ja: "色つきの水を注いで、どのびんも1色に。",
+      ko: "병마다 한 색이 될 때까지 색깔 물을 부어요.",
     },
   },
   {
@@ -707,8 +763,8 @@ export const games: Game[] = [
     art: "rivercrossing",
     category: "puzzle",
     daily: true,
-    name: { en: "River Crossing", es: "Cruzar el río", pt: "Travessia do Rio", tr: "Nehri Geç", fr: "Traversée du fleuve", de: "Fluss überqueren", it: "Attraversa il fiume", pl: "Przeprawa przez rzekę", nl: "Rivier oversteken", sv: "Över floden", ja: "川渡りパズル" },
-    slug: { en: "river-crossing", es: "cruzar-el-rio", pt: "travessia-do-rio", tr: "nehri-gec", fr: "traversee-du-fleuve", de: "fluss-ueberqueren", it: "attraversa-il-fiume", pl: "przeprawa-przez-rzeke", nl: "rivier-oversteken", sv: "over-floden", ja: "river-crossing" },
+    name: { en: "River Crossing", es: "Cruzar el río", pt: "Travessia do Rio", tr: "Nehri Geç", fr: "Traversée du fleuve", de: "Fluss überqueren", it: "Attraversa il fiume", pl: "Przeprawa przez rzekę", nl: "Rivier oversteken", sv: "Över floden", ja: "川渡りパズル", ko: "강 건너기 퍼즐" },
+    slug: { en: "river-crossing", es: "cruzar-el-rio", pt: "travessia-do-rio", tr: "nehri-gec", fr: "traversee-du-fleuve", de: "fluss-ueberqueren", it: "attraversa-il-fiume", pl: "przeprawa-przez-rzeke", nl: "rivier-oversteken", sv: "over-floden", ja: "river-crossing", ko: "river-crossing" },
     blurb: {
       en: "Row foxes and chickens across the river without anyone being eaten.",
       es: "Cruza zorros y gallinas el río sin que nadie se coma a nadie.",
@@ -721,14 +777,15 @@ export const games: Game[] = [
       nl: "Roei vossen en kippen over de rivier zonder dat iemand wordt opgegeten.",
       sv: "Ro rävar och höns över floden utan att någon blir uppäten.",
       ja: "キツネとニワトリを食べられないように川の向こうへ。",
+      ko: "아무도 잡아먹히지 않게 여우와 닭을 강 건너로 옮겨요.",
     },
   },
   {
     id: "tictactoe",
     art: "tictactoe",
     category: "board",
-    name: { en: "Tic-Tac-Toe", es: "Tres en raya", pt: "Jogo da Velha", tr: "XOX", fr: "Morpion", de: "Tic Tac Toe", it: "Tris", pl: "Kółko i krzyżyk", nl: "Boter, kaas en eieren", sv: "Tre i rad", ja: "まるばつゲーム" },
-    slug: { en: "tic-tac-toe", es: "tres-en-raya", pt: "jogo-da-velha", tr: "xox", fr: "morpion", de: "tic-tac-toe", it: "tris", pl: "kolko-i-krzyzyk", nl: "boter-kaas-en-eieren", sv: "tre-i-rad", ja: "marubatsu" },
+    name: { en: "Tic-Tac-Toe", es: "Tres en raya", pt: "Jogo da Velha", tr: "XOX", fr: "Morpion", de: "Tic Tac Toe", it: "Tris", pl: "Kółko i krzyżyk", nl: "Boter, kaas en eieren", sv: "Tre i rad", ja: "まるばつゲーム", ko: "틱택토" },
+    slug: { en: "tic-tac-toe", es: "tres-en-raya", pt: "jogo-da-velha", tr: "xox", fr: "morpion", de: "tic-tac-toe", it: "tris", pl: "kolko-i-krzyzyk", nl: "boter-kaas-en-eieren", sv: "tre-i-rad", ja: "marubatsu", ko: "tic-tac-toe" },
     blurb: {
       en: "Beat the bot or a friend on one screen.",
       es: "Gana a la computadora o a un amigo.",
@@ -741,6 +798,7 @@ export const games: Game[] = [
       nl: "Versla de bot of een vriend op één scherm.",
       sv: "Slå boten eller en vän på samma skärm.",
       ja: "1台でボットや友だちと対戦。",
+      ko: "한 화면에서 봇이나 친구를 이겨요.",
     },
   },
   {
@@ -748,8 +806,8 @@ export const games: Game[] = [
     art: "wordguess",
     category: "word",
     daily: true,
-    name: { en: "Word Guess", es: "Adivina la palabra", pt: "Adivinhe a Palavra", tr: "Kelime Tahmin", fr: "Mot mystère", de: "Wörter raten", it: "Indovina la parola", pl: "Zgadnij słowo", nl: "Woord raden", sv: "Gissa ordet", ja: "ことば当て" },
-    slug: { en: "word-guess", es: "adivina-la-palabra", pt: "adivinhe-a-palavra", tr: "kelime-tahmin", fr: "mot-mystere", de: "woerter-raten", it: "indovina-la-parola", pl: "zgadnij-slowo", nl: "woord-raden", sv: "gissa-ordet", ja: "kotoba-ate" },
+    name: { en: "Word Guess", es: "Adivina la palabra", pt: "Adivinhe a Palavra", tr: "Kelime Tahmin", fr: "Mot mystère", de: "Wörter raten", it: "Indovina la parola", pl: "Zgadnij słowo", nl: "Woord raden", sv: "Gissa ordet", ja: "ことば当て", ko: "단어 맞추기" },
+    slug: { en: "word-guess", es: "adivina-la-palabra", pt: "adivinhe-a-palavra", tr: "kelime-tahmin", fr: "mot-mystere", de: "woerter-raten", it: "indovina-la-parola", pl: "zgadnij-slowo", nl: "woord-raden", sv: "gissa-ordet", ja: "kotoba-ate", ko: "word-guess" },
     blurb: {
       en: "Guess the hidden 5-letter word in 6 tries.",
       es: "Adivina la palabra de 5 letras en 6 intentos.",
@@ -762,6 +820,7 @@ export const games: Game[] = [
       nl: "Raad het verborgen woord van 5 letters in 6 pogingen.",
       sv: "Gissa det dolda ordet på 5 bokstäver på 6 försök.",
       ja: "ひらがな5文字のことばを6回で当てよう。",
+      ko: "숨은 단어를 6번 안에 맞혀요.",
     },
   },
   {
@@ -769,8 +828,8 @@ export const games: Game[] = [
     art: "wordquad",
     category: "word",
     daily: true,
-    name: { en: "Word Guess Quad", es: "Adivina 4 palabras", pt: "Quarteto de Palavras", tr: "Dörtlü Kelime Tahmin", fr: "Mot mystère x4", de: "Vier Wörter raten", it: "Indovina 4 parole", pl: "Zgadnij 4 słowa", nl: "Vier woorden raden", sv: "Gissa fyra ord", ja: "ことば当て4" },
-    slug: { en: "word-guess-quad", es: "adivina-4-palabras", pt: "quarteto-de-palavras", tr: "dortlu-kelime-tahmin", fr: "mot-mystere-x4", de: "vier-woerter-raten", it: "indovina-4-parole", pl: "zgadnij-4-slowa", nl: "vier-woorden-raden", sv: "gissa-fyra-ord", ja: "kotoba-ate-4" },
+    name: { en: "Word Guess Quad", es: "Adivina 4 palabras", pt: "Quarteto de Palavras", tr: "Dörtlü Kelime Tahmin", fr: "Mot mystère x4", de: "Vier Wörter raten", it: "Indovina 4 parole", pl: "Zgadnij 4 słowa", nl: "Vier woorden raden", sv: "Gissa fyra ord", ja: "ことば当て4", ko: "단어 맞추기 쿼드" },
+    slug: { en: "word-guess-quad", es: "adivina-4-palabras", pt: "quarteto-de-palavras", tr: "dortlu-kelime-tahmin", fr: "mot-mystere-x4", de: "vier-woerter-raten", it: "indovina-4-parole", pl: "zgadnij-4-slowa", nl: "vier-woorden-raden", sv: "gissa-fyra-ord", ja: "kotoba-ate-4", ko: "word-guess-quad" },
     blurb: {
       en: "Guess 4 hidden words at once, or 8 on the big board. One keyboard, every guess counts on every board.",
       es: "Adivina 4 palabras ocultas a la vez, u 8 en el tablero grande. Un solo teclado y cada intento cuenta en todos los tableros.",
@@ -783,6 +842,7 @@ export const games: Game[] = [
       nl: "Raad 4 verborgen woorden tegelijk, of 8 op het grote bord. Eén toetsenbord, elke gok telt op elk bord.",
       sv: "Gissa 4 dolda ord samtidigt, eller 8 på det stora brädet. Ett tangentbord, varje gissning räknas på alla brädor.",
       ja: "4つのことばを同時に、大きい盤面なら8つ。キーボードは1つで、推測はすべての盤面に反映。",
+      ko: "숨은 단어 4개, 큰 판에서는 8개를 한꺼번에 맞혀요. 키보드 하나, 추측은 모든 판에.",
     },
   },
   {
@@ -790,8 +850,8 @@ export const games: Game[] = [
     art: "flags",
     category: "puzzle",
     daily: true,
-    name: { en: "Flag Quiz", es: "Juego de banderas", pt: "Quiz de Bandeiras", tr: "Bayrak Bilmece", fr: "Quiz des drapeaux", de: "Flaggen-Quiz", it: "Quiz bandiere", pl: "Flagi quiz", nl: "Vlaggenquiz", sv: "Flaggquiz", ja: "国旗クイズ" },
-    slug: { en: "flag-quiz", es: "juego-de-banderas", pt: "quiz-de-bandeiras", tr: "bayrak-bilmece", fr: "quiz-drapeaux", de: "flaggen-quiz", it: "quiz-bandiere", pl: "flagi-quiz", nl: "vlaggen-quiz", sv: "flaggor-quiz", ja: "kokki-quiz" },
+    name: { en: "Flag Quiz", es: "Juego de banderas", pt: "Quiz de Bandeiras", tr: "Bayrak Bilmece", fr: "Quiz des drapeaux", de: "Flaggen-Quiz", it: "Quiz bandiere", pl: "Flagi quiz", nl: "Vlaggenquiz", sv: "Flaggquiz", ja: "国旗クイズ", ko: "국기 맞추기" },
+    slug: { en: "flag-quiz", es: "juego-de-banderas", pt: "quiz-de-bandeiras", tr: "bayrak-bilmece", fr: "quiz-drapeaux", de: "flaggen-quiz", it: "quiz-bandiere", pl: "flagi-quiz", nl: "vlaggen-quiz", sv: "flaggor-quiz", ja: "kokki-quiz", ko: "flag-quiz" },
     blurb: {
       en: "Name the country of every flag, then guess the Daily country from its outline with distance and direction clues.",
       es: "Adivina el país de cada bandera y descubre el país del día por su silueta, con pistas de distancia y dirección.",
@@ -804,6 +864,7 @@ export const games: Game[] = [
       nl: "Noem het land bij elke vlag en raad dan het Dagelijkse land aan de hand van zijn omtrek, met hints over afstand en richting.",
       sv: "Gissa landet bakom varje flagga, och gissa sedan dagens land utifrån konturen med ledtrådar om avstånd och riktning.",
       ja: "国旗から国名を当てよう。デイリーは国の形から、距離と方向のヒントで当てます。",
+      ko: "국기마다 나라를 맞히고, 거리와 방향 힌트로 오늘의 나라를 모양만 보고 맞혀요.",
     },
   },
   {
@@ -811,8 +872,8 @@ export const games: Game[] = [
     art: "mapquiz",
     category: "puzzle",
     daily: true,
-    name: { en: "Map Quiz", es: "Juego de mapas", pt: "Jogo dos Países", tr: "Harita Oyunu", fr: "Quiz des pays", de: "Länder-Quiz", it: "Quiz geografia", pl: "Quiz geograficzny", nl: "Topografie quiz", sv: "Geografiquiz", ja: "地図クイズ" },
-    slug: { en: "map-quiz", es: "juego-de-mapas", pt: "jogo-dos-paises", tr: "harita-oyunu", fr: "quiz-pays-du-monde", de: "laender-quiz", it: "quiz-geografia", pl: "quiz-geograficzny", nl: "topografie-quiz", sv: "geografi-quiz", ja: "chizu-quiz" },
+    name: { en: "Map Quiz", es: "Juego de mapas", pt: "Jogo dos Países", tr: "Harita Oyunu", fr: "Quiz des pays", de: "Länder-Quiz", it: "Quiz geografia", pl: "Quiz geograficzny", nl: "Topografie quiz", sv: "Geografiquiz", ja: "地図クイズ", ko: "나라 맞추기" },
+    slug: { en: "map-quiz", es: "juego-de-mapas", pt: "jogo-dos-paises", tr: "harita-oyunu", fr: "quiz-pays-du-monde", de: "laender-quiz", it: "quiz-geografia", pl: "quiz-geograficzny", nl: "topografie-quiz", sv: "geografi-quiz", ja: "chizu-quiz", ko: "map-quiz" },
     blurb: {
       en: "Tap the country on the map: Europe, Africa, Asia, the Americas and the whole world, level by level, plus a Daily.",
       es: "Toca el país en el mapa: Europa, África, Asia, América y el mundo entero, nivel a nivel, y un reto diario.",
@@ -825,6 +886,7 @@ export const games: Game[] = [
       nl: "Tik het land aan op de kaart: Europa, Afrika, Azië, Amerika en de hele wereld, level voor level, plus Dagelijks.",
       sv: "Tryck på landet på kartan: Europa, Afrika, Asien, Amerika och hela världen, nivå för nivå, plus en daglig utmaning.",
       ja: "地図上の国をタップ。ヨーロッパ、アフリカ、アジア、アメリカ、世界全体をレベル別に。デイリーもあります。",
+      ko: "지도에서 나라를 눌러요: 유럽, 아프리카, 아시아, 아메리카, 전 세계를 레벨별로, 데일리도.",
     },
   },
   {
@@ -832,8 +894,8 @@ export const games: Game[] = [
     art: "wordsearch",
     category: "word",
     daily: true,
-    name: { en: "Word Search", es: "Sopa de letras", pt: "Caça-Palavras", tr: "Kelime Avı", fr: "Mots mêlés", de: "Wortsuche", it: "Cerca parole", pl: "Wykreślanka", nl: "Woordzoeker", sv: "Ordletare", ja: "ことば探し" },
-    slug: { en: "word-search", es: "sopa-de-letras", pt: "caca-palavras", tr: "kelime-avi", fr: "mots-meles", de: "wortsuche", it: "cerca-parole", pl: "wykreslanka", nl: "woordzoeker", sv: "ordletare", ja: "kotoba-sagashi" },
+    name: { en: "Word Search", es: "Sopa de letras", pt: "Caça-Palavras", tr: "Kelime Avı", fr: "Mots mêlés", de: "Wortsuche", it: "Cerca parole", pl: "Wykreślanka", nl: "Woordzoeker", sv: "Ordletare", ja: "ことば探し", ko: "단어 찾기" },
+    slug: { en: "word-search", es: "sopa-de-letras", pt: "caca-palavras", tr: "kelime-avi", fr: "mots-meles", de: "wortsuche", it: "cerca-parole", pl: "wykreslanka", nl: "woordzoeker", sv: "ordletare", ja: "kotoba-sagashi", ko: "word-search" },
     blurb: {
       en: "Find every hidden word. Drag to select.",
       es: "Encuentra todas las palabras ocultas.",
@@ -846,6 +908,7 @@ export const games: Game[] = [
       nl: "Vind alle verborgen woorden. Sleep om te selecteren.",
       sv: "Hitta alla dolda ord. Dra för att markera.",
       ja: "かくれたことばを全部見つけよう。ドラッグで選択。",
+      ko: "숨은 단어를 모두 찾아요. 끌어서 선택해요.",
     },
   },
   {
@@ -853,8 +916,8 @@ export const games: Game[] = [
     art: "scramble",
     category: "word",
     daily: true,
-    name: { en: "Word Scramble", es: "Palabras desordenadas", pt: "Anagramas", tr: "Anagram", fr: "Mots mélangés", de: "Buchstabensalat", it: "Anagrammi", pl: "Anagramy", nl: "Letters husselen", sv: "Anagram", ja: "アナグラム" },
-    slug: { en: "word-scramble", es: "palabras-desordenadas", pt: "anagramas", tr: "anagram", fr: "mots-melanges", de: "buchstabensalat", it: "anagrammi", pl: "anagramy", nl: "anagram", sv: "anagram", ja: "anagram" },
+    name: { en: "Word Scramble", es: "Palabras desordenadas", pt: "Anagramas", tr: "Anagram", fr: "Mots mélangés", de: "Buchstabensalat", it: "Anagrammi", pl: "Anagramy", nl: "Letters husselen", sv: "Anagram", ja: "アナグラム", ko: "단어 퍼즐" },
+    slug: { en: "word-scramble", es: "palabras-desordenadas", pt: "anagramas", tr: "anagram", fr: "mots-melanges", de: "buchstabensalat", it: "anagrammi", pl: "anagramy", nl: "anagram", sv: "anagram", ja: "anagram", ko: "word-scramble" },
     blurb: {
       en: "Put the muddled letters back in order to spell each word.",
       es: "Ordena las letras revueltas para formar cada palabra.",
@@ -867,6 +930,7 @@ export const games: Game[] = [
       nl: "Zet de door elkaar gehusselde letters weer in de goede volgorde.",
       sv: "Sätt de blandade bokstäverna i rätt ordning så att de bildar ordet.",
       ja: "バラバラの文字を並べ替えて、ことばを完成させよう。",
+      ko: "뒤섞인 글자를 제자리에 놓아 단어를 만들어요.",
     },
   },
   {
@@ -874,8 +938,8 @@ export const games: Game[] = [
     art: "groups",
     category: "word",
     daily: true,
-    name: { en: "Word Groups", es: "Agrupar palabras", pt: "Agrupar Palavras", tr: "Kelime Grupları", fr: "Groupes de mots", de: "Wortgruppen", it: "Gruppi di parole", pl: "Grupy słów", nl: "Woordgroepen", sv: "Ordgrupper", ja: "なかま分けクイズ" },
-    slug: { en: "word-grouping-game", es: "agrupar-palabras", pt: "agrupar-palavras", tr: "kelime-gruplari", fr: "groupes-de-mots", de: "wortgruppen", it: "gruppi-di-parole", pl: "grupy-slow", nl: "woordgroepen", sv: "ordgrupper", ja: "nakama-wake" },
+    name: { en: "Word Groups", es: "Agrupar palabras", pt: "Agrupar Palavras", tr: "Kelime Grupları", fr: "Groupes de mots", de: "Wortgruppen", it: "Gruppi di parole", pl: "Grupy słów", nl: "Woordgroepen", sv: "Ordgrupper", ja: "なかま分けクイズ", ko: "단어 그룹" },
+    slug: { en: "word-grouping-game", es: "agrupar-palabras", pt: "agrupar-palavras", tr: "kelime-gruplari", fr: "groupes-de-mots", de: "wortgruppen", it: "gruppi-di-parole", pl: "grupy-slow", nl: "woordgroepen", sv: "ordgrupper", ja: "nakama-wake", ko: "word-grouping-game" },
     blurb: {
       en: "Sort 16 words into 4 hidden groups. Four mistakes allowed.",
       es: "Ordena 16 palabras en 4 grupos ocultos. Tienes cuatro errores.",
@@ -888,6 +952,7 @@ export const games: Game[] = [
       nl: "Sorteer 16 woorden in 4 verborgen groepen. Vier fouten mogen.",
       sv: "Sortera 16 ord i 4 dolda grupper. Fyra misstag tillåtna.",
       ja: "16個のことばを4つのかくれたグループに分けよう。間違いは4回まで。",
+      ko: "16개 단어를 숨은 그룹 4개로 나눠요. 실수는 네 번까지.",
     },
   },
   {
@@ -896,8 +961,8 @@ export const games: Game[] = [
     category: "word",
     daily: true,
     original: true,
-    name: { en: "Word Ladder", es: "Escalera de palabras", pt: "Escada de palavras", tr: "Kelime Merdiveni", fr: "Échelle de mots", de: "Wortleiter", it: "Scala di parole", pl: "Drabina słów", nl: "Woordladder", sv: "Ordstege", ja: "ことばはしご" },
-    slug: { en: "word-ladder", es: "escalera-de-palabras", pt: "escada-de-palavras", tr: "kelime-merdiveni", fr: "echelle-de-mots", de: "wortleiter", it: "scala-di-parole", pl: "drabina-slow", nl: "woordladder", sv: "ordstege", ja: "kotoba-hashigo" },
+    name: { en: "Word Ladder", es: "Escalera de palabras", pt: "Escada de palavras", tr: "Kelime Merdiveni", fr: "Échelle de mots", de: "Wortleiter", it: "Scala di parole", pl: "Drabina słów", nl: "Woordladder", sv: "Ordstege", ja: "ことばはしご", ko: "단어 사다리" },
+    slug: { en: "word-ladder", es: "escalera-de-palabras", pt: "escada-de-palavras", tr: "kelime-merdiveni", fr: "echelle-de-mots", de: "wortleiter", it: "scala-di-parole", pl: "drabina-slow", nl: "woordladder", sv: "ordstege", ja: "kotoba-hashigo", ko: "word-ladder" },
     blurb: {
       en: "Change one letter at a time to turn the start word into the target.",
       es: "Cambia una letra cada vez hasta llegar a la palabra final.",
@@ -910,6 +975,7 @@ export const games: Game[] = [
       nl: "Verander steeds één letter om het beginwoord om te vormen tot het doelwoord.",
       sv: "Byt en bokstav i taget och förvandla startordet till målordet.",
       ja: "1文字ずつ変えて、スタートのことばをゴールに。",
+      ko: "한 번에 한 글자씩 바꿔 시작 단어를 목표 단어로 만들어요.",
     },
   },
   {
@@ -918,8 +984,8 @@ export const games: Game[] = [
     category: "word",
     daily: true,
     original: true,
-    name: { en: "Hangman", es: "Ahorcado", pt: "Jogo da Forca", tr: "Adam Asmaca", fr: "Pendu", de: "Galgenmännchen", it: "Impiccato", pl: "Wisielec", nl: "Galgje", sv: "Hänga gubbe", ja: "ハングマン" },
-    slug: { en: "hangman", es: "ahorcado", pt: "jogo-da-forca", tr: "adam-asmaca", fr: "jeu-du-pendu", de: "galgenmaennchen", it: "impiccato", pl: "wisielec", nl: "galgje", sv: "hanga-gubbe", ja: "hangman" },
+    name: { en: "Hangman", es: "Ahorcado", pt: "Jogo da Forca", tr: "Adam Asmaca", fr: "Pendu", de: "Galgenmännchen", it: "Impiccato", pl: "Wisielec", nl: "Galgje", sv: "Hänga gubbe", ja: "ハングマン", ko: "행맨" },
+    slug: { en: "hangman", es: "ahorcado", pt: "jogo-da-forca", tr: "adam-asmaca", fr: "jeu-du-pendu", de: "galgenmaennchen", it: "impiccato", pl: "wisielec", nl: "galgje", sv: "hanga-gubbe", ja: "hangman", ko: "hangman" },
     blurb: {
       en: "Guess the hidden word letter by letter before the figure on the gallows is complete.",
       es: "Adivina la palabra oculta letra a letra antes de que el muñeco de la horca esté completo.",
@@ -932,6 +998,7 @@ export const games: Game[] = [
       nl: "Raad het verborgen woord letter voor letter voordat het mannetje aan de galg af is.",
       sv: "Gissa det dolda ordet bokstav för bokstav innan gubben i galgen är färdigritad.",
       ja: "ひらがなを1文字ずつ当てて、絞首台の人形が完成する前にことばを見破ろう。",
+      ko: "교수대 그림이 완성되기 전에 숨은 단어를 한 글자씩 맞혀요.",
     },
   },
   {
@@ -939,8 +1006,8 @@ export const games: Game[] = [
     art: "hopsketch",
     category: "word",
     original: true,
-    name: { en: "Hopsketch", es: "Hopsketch", pt: "Hopsketch", tr: "Hopsketch", fr: "Hopsketch", de: "Hopsketch", it: "Hopsketch", pl: "Hopsketch", nl: "Hopsketch", sv: "Hopsketch", ja: "お絵かきクイズ" },
-    slug: { en: "guess-the-drawing", es: "adivina-el-dibujo", pt: "desenhe-e-adivinhe", tr: "ciz-ve-tahmin-et", fr: "devine-le-dessin", de: "zeichnen-und-raten", it: "disegna-e-indovina", pl: "kalambury", nl: "tekenen-en-raden", sv: "rita-och-gissa", ja: "oekaki-quiz" },
+    name: { en: "Hopsketch", es: "Hopsketch", pt: "Hopsketch", tr: "Hopsketch", fr: "Hopsketch", de: "Hopsketch", it: "Hopsketch", pl: "Hopsketch", nl: "Hopsketch", sv: "Hopsketch", ja: "お絵かきクイズ", ko: "그림 맞추기" },
+    slug: { en: "guess-the-drawing", es: "adivina-el-dibujo", pt: "desenhe-e-adivinhe", tr: "ciz-ve-tahmin-et", fr: "devine-le-dessin", de: "zeichnen-und-raten", it: "disegna-e-indovina", pl: "kalambury", nl: "tekenen-en-raden", sv: "rita-och-gissa", ja: "oekaki-quiz", ko: "guess-the-drawing" },
     blurb: {
       en: "Guess the drawing with up to 8 friends: one draws, everyone else races to guess the word.",
       es: "Adivina el dibujo con hasta 8 amigos: uno dibuja y los demás compiten por adivinar la palabra.",
@@ -953,6 +1020,7 @@ export const games: Game[] = [
       nl: "Raad de tekening met maximaal 8 vrienden: één tekent, de rest racet om het woord te raden.",
       sv: "Gissa teckningen med upp till 8 vänner: en ritar, alla andra tävlar om att gissa ordet.",
       ja: "最大8人でお絵かきクイズ。1人が描き、みんなでお題を当てよう。",
+      ko: "최대 8명의 친구와 그림 맞추기: 한 명이 그리고 나머지가 먼저 맞히려고 경쟁해요.",
     },
   },
   {
@@ -961,8 +1029,8 @@ export const games: Game[] = [
     category: "word",
     daily: true,
     original: true,
-    name: { en: "Christmas Quiz", es: "Quiz de Navidad", pt: "Quiz de Natal", tr: "Yılbaşı Bilgi Yarışması", fr: "Quiz de Noël", de: "Weihnachtsquiz", it: "Quiz di Natale", pl: "Quiz świąteczny", nl: "Kerstquiz", sv: "Julquiz", ja: "クリスマスクイズ" },
-    slug: { en: "christmas-quiz", es: "quiz-de-navidad", pt: "quiz-de-natal", tr: "yilbasi-bilgi-yarismasi", fr: "quiz-de-noel", de: "weihnachtsquiz", it: "quiz-di-natale", pl: "quiz-swiateczny", nl: "kerstquiz", sv: "julquiz", ja: "christmas-quiz" },
+    name: { en: "Christmas Quiz", es: "Quiz de Navidad", pt: "Quiz de Natal", tr: "Yılbaşı Bilgi Yarışması", fr: "Quiz de Noël", de: "Weihnachtsquiz", it: "Quiz di Natale", pl: "Quiz świąteczny", nl: "Kerstquiz", sv: "Julquiz", ja: "クリスマスクイズ", ko: "크리스마스 퀴즈" },
+    slug: { en: "christmas-quiz", es: "quiz-de-navidad", pt: "quiz-de-natal", tr: "yilbasi-bilgi-yarismasi", fr: "quiz-de-noel", de: "weihnachtsquiz", it: "quiz-di-natale", pl: "quiz-swiateczny", nl: "kerstquiz", sv: "julquiz", ja: "christmas-quiz", ko: "christmas-quiz" },
     blurb: {
       en: "Christmas trivia, movies, songs, riddles and emoji: play solo, pass the phone round the table or online with up to 8.",
       es: "Trivial navideño, películas, canciones, adivinanzas y emojis: solo, pasando el móvil o online con hasta 8.",
@@ -975,6 +1043,7 @@ export const games: Game[] = [
       nl: "Kerstquiz met films, liedjes, raadsels en emoji: alleen, met de telefoon om de tafel of online met maximaal 8 spelers.",
       sv: "Julquiz med film, låtar, gåtor och emoji: spela själv, skicka mobilen runt bordet eller spela online med upp till 8.",
       ja: "クリスマスのクイズ、映画、曲、なぞなぞ、絵文字。ひとりで、スマホを回して、最大8人でオンラインでも。",
+      ko: "크리스마스 상식, 영화, 노래, 수수께끼, 이모지: 혼자, 폰을 돌려 가며, 또는 최대 8명이 온라인으로.",
     },
   },
   {
@@ -982,8 +1051,8 @@ export const games: Game[] = [
     art: "bingo",
     category: "board",
     original: true,
-    name: { en: "Bingo", es: "Bingo", pt: "Bingo", tr: "Tombala", fr: "Loto", de: "Bingo", it: "Tombola", pl: "Bingo", nl: "Bingo", sv: "Bingo", ja: "ビンゴ" },
-    slug: { en: "bingo", es: "bingo", pt: "bingo", tr: "tombala", fr: "loto", de: "bingo", it: "tombola", pl: "bingo", nl: "bingo", sv: "bingo", ja: "bingo" },
+    name: { en: "Bingo", es: "Bingo", pt: "Bingo", tr: "Tombala", fr: "Loto", de: "Bingo", it: "Tombola", pl: "Bingo", nl: "Bingo", sv: "Bingo", ja: "ビンゴ", ko: "빙고" },
+    slug: { en: "bingo", es: "bingo", pt: "bingo", tr: "tombala", fr: "loto", de: "bingo", it: "tombola", pl: "bingo", nl: "bingo", sv: "bingo", ja: "bingo", ko: "bingo" },
     blurb: {
       en: "75-ball or 90-ball bingo: play Hops and friends, call a game at home with printable cards, or play online with up to 8.",
       es: "Bingo de 75 o 90 bolas: juega contra Hops, canta una partida en casa con cartones para imprimir u online con hasta 8.",
@@ -996,6 +1065,7 @@ export const games: Game[] = [
       nl: "Bingo met 75 of 90 ballen: speel met Hops en vrienden, leid thuis een spel met printbare kaarten of speel online met maximaal 8.",
       sv: "Bingo med 75 eller 90 kulor: spela med Hops och vänner, ropa upp hemma med utskrivbara brickor, eller spela online med upp till 8.",
       ja: "75球・90球ビンゴ。Hopsたちと遊ぶ、印刷できるカードで家で進行、最大8人でオンライン。",
+      ko: "75볼 또는 90볼 빙고: 홉스와 친구들과, 인쇄 카드로 집에서 진행하거나, 최대 8명이 온라인으로.",
     },
   },
   {
@@ -1004,8 +1074,8 @@ export const games: Game[] = [
     category: "puzzle",
     daily: true,
     original: true,
-    name: { en: "Memory Match", es: "Juego de Memoria", pt: "Jogo da Memória", tr: "Hafıza Oyunu", fr: "Jeu de Mémoire", de: "Paare finden", it: "Memory", pl: "Memory", nl: "Memory", sv: "Memory", ja: "神経衰弱" },
-    slug: { en: "memory-match", es: "juego-de-memoria", pt: "jogo-da-memoria", tr: "hafiza-oyunu", fr: "jeu-de-memoire", de: "paare-finden", it: "memory", pl: "memory", nl: "memory-spel", sv: "memory-spel", ja: "shinkei-suijaku" },
+    name: { en: "Memory Match", es: "Juego de Memoria", pt: "Jogo da Memória", tr: "Hafıza Oyunu", fr: "Jeu de Mémoire", de: "Paare finden", it: "Memory", pl: "Memory", nl: "Memory", sv: "Memory", ja: "神経衰弱", ko: "같은 그림 찾기" },
+    slug: { en: "memory-match", es: "juego-de-memoria", pt: "jogo-da-memoria", tr: "hafiza-oyunu", fr: "jeu-de-memoire", de: "paare-finden", it: "memory", pl: "memory", nl: "memory-spel", sv: "memory-spel", ja: "shinkei-suijaku", ko: "memory-match" },
     blurb: {
       en: "Flip two cards, find the pairs: solo, against Hops, with friends or online.",
       es: "Gira dos cartas y encuentra las parejas: solo, contra Hops, con amigos u online.",
@@ -1018,6 +1088,7 @@ export const games: Game[] = [
       nl: "Draai twee kaarten om en vind de paren: alleen, tegen Hops, met vrienden of online.",
       sv: "Vänd två kort och hitta paren: själv, mot Hops, med vänner eller online.",
       ja: "2枚めくってペアを探そう。ひとり、Hopsと、友だちと、オンラインで。",
+      ko: "카드 두 장을 뒤집어 짝을 찾아요: 혼자, 홉스와, 친구와, 온라인으로.",
     },
   },
   {
@@ -1026,8 +1097,8 @@ export const games: Game[] = [
     category: "board",
     daily: true,
     original: true,
-    name: { en: "Shut the Box", es: "Cierra la Caja", pt: "Feche a Caixa", tr: "Kutuyu Kapat", fr: "Ferme la Boîte", de: "Klappenspiel", it: "Chiudi la scatola", pl: "Zamknij pudełko", nl: "Shut the Box", sv: "Shut the Box", ja: "シャットザボックス" },
-    slug: { en: "shut-the-box", es: "cierra-la-caja", pt: "feche-a-caixa", tr: "kutuyu-kapat", fr: "ferme-la-boite", de: "klappenspiel", it: "chiudi-la-scatola", pl: "zamknij-pudelko", nl: "shut-the-box", sv: "shut-the-box", ja: "shut-the-box" },
+    name: { en: "Shut the Box", es: "Cierra la Caja", pt: "Feche a Caixa", tr: "Kutuyu Kapat", fr: "Ferme la Boîte", de: "Klappenspiel", it: "Chiudi la scatola", pl: "Zamknij pudełko", nl: "Shut the Box", sv: "Shut the Box", ja: "シャットザボックス", ko: "셧 더 박스" },
+    slug: { en: "shut-the-box", es: "cierra-la-caja", pt: "feche-a-caixa", tr: "kutuyu-kapat", fr: "ferme-la-boite", de: "klappenspiel", it: "chiudi-la-scatola", pl: "zamknij-pudelko", nl: "shut-the-box", sv: "shut-the-box", ja: "shut-the-box", ko: "shut-the-box" },
     blurb: {
       en: "Roll two dice and flip down tiles that add up. Shut every tile to win at once.",
       es: "Tira dos dados y baja las fichas que sumen la tirada. Bájalas todas para ganar.",
@@ -1040,14 +1111,15 @@ export const games: Game[] = [
       nl: "Gooi twee dobbelstenen en klap tegels om die samen het getal vormen. Sluit alle tegels en je wint meteen.",
       sv: "Slå två tärningar och fäll brickor som blir summan. Stäng alla brickor och vinn direkt.",
       ja: "サイコロ2つを振って、合計になるタイルを倒そう。全部倒せば即勝利。",
+      ko: "주사위 두 개를 굴려 합이 맞는 타일을 닫아요. 모두 닫으면 바로 승리.",
     },
   },
   {
     id: "battleship",
     art: "battleship",
     category: "board",
-    name: { en: "Sea Battle", es: "Hundir la flota", pt: "Batalha Naval", tr: "Amiral Battı", fr: "Bataille navale", de: "Schiffe versenken", it: "Battaglia navale", pl: "Statki", nl: "Zeeslag", sv: "Sänka skepp", ja: "海戦ゲーム" },
-    slug: { en: "sea-battle", es: "hundir-la-flota", pt: "batalha-naval", tr: "amiral-batti", fr: "bataille-navale", de: "schiffe-versenken", it: "battaglia-navale", pl: "statki", nl: "zeeslag", sv: "sanka-skepp", ja: "kaisen-game" },
+    name: { en: "Sea Battle", es: "Hundir la flota", pt: "Batalha Naval", tr: "Amiral Battı", fr: "Bataille navale", de: "Schiffe versenken", it: "Battaglia navale", pl: "Statki", nl: "Zeeslag", sv: "Sänka skepp", ja: "海戦ゲーム", ko: "해전 게임" },
+    slug: { en: "sea-battle", es: "hundir-la-flota", pt: "batalha-naval", tr: "amiral-batti", fr: "bataille-navale", de: "schiffe-versenken", it: "battaglia-navale", pl: "statki", nl: "zeeslag", sv: "sanka-skepp", ja: "kaisen-game", ko: "sea-battle" },
     blurb: {
       en: "Hide your boats, then sink Hops' fleet first.",
       es: "Esconde tus barcos y hunde la flota de Hops.",
@@ -1060,14 +1132,107 @@ export const games: Game[] = [
       nl: "Verstop je boten en zink eerst de vloot van Hops.",
       sv: "Göm dina båtar och sänk sedan Hops flotta först.",
       ja: "船をかくして、Hopsの艦隊を先に沈めよう。",
+      ko: "배를 숨기고 홉스의 함대를 먼저 가라앉혀요.",
+    },
+  },
+  {
+    id: "yutnori",
+    art: "yutnori",
+    category: "board",
+    // Ahrefs 21 Nov 2026: KR 윷놀이 3.9K KD 13 (US yut nori 700: the Korean market carries the page)
+    name: { en: "Yut Nori", es: "Yut Nori", pt: "Yut Nori", tr: "Yut Nori", fr: "Yut Nori", de: "Yut Nori", it: "Yut Nori", pl: "Yut Nori", nl: "Yut Nori", sv: "Yut Nori", ja: "ユンノリ", ko: "윷놀이" },
+    slug: { en: "yut-nori", es: "yut-nori", pt: "yut-nori", tr: "yut-nori", fr: "yut-nori", de: "yut-nori", it: "yut-nori", pl: "yut-nori", nl: "yut-nori", sv: "yut-nori", ja: "yut-nori", ko: "yut-nori" },
+    blurb: {
+      en: "Korea's New Year board game: throw the four sticks and race your pieces home. Catch, stack and take the shortcut.",
+      es: "El juego de Año Nuevo de Corea: lanza los cuatro palos y lleva tus fichas a casa. Captura, apila y toma el atajo.",
+      pt: "O jogo de Ano-Novo da Coreia: jogue os quatro pauzinhos e leve suas peças para casa. Capture, empilhe e pegue o atalho.",
+      tr: "Kore'nin yeni yıl oyunu: dört çubuğu at, taşlarını eve götür. Yakala, üst üste koy, kısa yoldan git.",
+      fr: "Le jeu du Nouvel An coréen : lance les quatre bâtons et ramène tes pions. Capture, empile et prends le raccourci.",
+      de: "Koreas Neujahrsspiel: Wirf die vier Stäbe und bring deine Figuren heim. Schlagen, stapeln, abkürzen.",
+      it: "Il gioco del Capodanno coreano: lancia i quattro bastoncini e porta a casa le pedine. Cattura, impila e prendi la scorciatoia.",
+      pl: "Koreańska gra noworoczna: rzuć czterema patyczkami i doprowadź pionki do domu. Zbijaj, stawiaj na sobie, idź skrótem.",
+      nl: "Het Koreaanse nieuwjaarsspel: gooi de vier stokjes en breng je pionnen thuis. Slaan, stapelen en afsnijden.",
+      sv: "Koreas nyårsspel: kasta de fyra pinnarna och för hem dina pjäser. Slå ut, stapla och ta genvägen.",
+      ja: "韓国のお正月のボードゲーム。4本の棒を投げてコマをゴールへ。取って、おんぶして、近道も。",
+      ko: "설날 대표 놀이! 윷을 던져 말 네 개를 먼저 집에 보내요. 잡고, 업고, 지름길로.",
+    },
+  },
+  {
+    id: "janggi",
+    art: "janggi",
+    category: "board",
+    // Ahrefs 21 Nov 2026: KR 장기 1.0K KD 40 (US janggi 50: the Korean market carries the page)
+    name: { en: "Janggi", es: "Janggi", pt: "Janggi", tr: "Janggi", fr: "Janggi", de: "Janggi", it: "Janggi", pl: "Janggi", nl: "Janggi", sv: "Janggi", ja: "チャンギ", ko: "장기" },
+    slug: { en: "janggi", es: "janggi", pt: "janggi", tr: "janggi", fr: "janggi", de: "janggi", it: "janggi", pl: "janggi", nl: "janggi", sv: "janggi", ja: "janggi", ko: "janggi" },
+    blurb: {
+      en: "Korean chess on a honey wood board: cannons that jump, a palace with diagonals, and Hops on three levels.",
+      es: "Ajedrez coreano en un tablero de madera: cañones que saltan, un palacio con diagonales y Hops en tres niveles.",
+      pt: "Xadrez coreano num tabuleiro de madeira: canhões que pulam, um palácio com diagonais e o Hops em três níveis.",
+      tr: "Ahşap tahtada Kore satrancı: atlayan toplar, çaprazlı bir saray ve üç seviyede Hops.",
+      fr: "Les échecs coréens sur un plateau en bois : des canons qui sautent, un palais avec diagonales et Hops sur trois niveaux.",
+      de: "Koreanisches Schach auf einem Holzbrett: springende Kanonen, ein Palast mit Diagonalen und Hops auf drei Stufen.",
+      it: "Scacchi coreani su una scacchiera di legno: cannoni che saltano, un palazzo con diagonali e Hops su tre livelli.",
+      pl: "Koreańskie szachy na drewnianej planszy: skaczące armaty, pałac z przekątnymi i Hops na trzech poziomach.",
+      nl: "Koreaans schaken op een houten bord: springende kanonnen, een paleis met diagonalen en Hops op drie niveaus.",
+      sv: "Koreanskt schack på ett träbräde: kanoner som hoppar, ett palats med diagonaler och Hops på tre nivåer.",
+      ja: "木の盤で遊ぶ韓国の将棋。駒を飛び越える包、斜めに動ける宮、3つの強さのHops。",
+      ko: "나뭇결 장기판에서 두는 장기. 포는 넘어 다니고, 궁성은 대각선으로. 홉스와 세 단계로 겨뤄요.",
+    },
+  },
+  {
+    id: "shogi",
+    art: "shogi",
+    category: "board",
+    // Ahrefs 21 Nov 2026: JP 将棋 178K KD 35, 将棋ゲーム 82K KD 33, 無料将棋 13K, 将棋 無料 9.2K; US shogi 9.7K KD 72, shogi game 2.7K;
+    // UK 2.2K, CA 1.9K, BR 1.4K, FR 1.4K (project doc gamelake-ja-ko-game-demand)
+    name: { en: "Shogi", es: "Shogi", pt: "Shogi", tr: "Shogi", fr: "Shogi", de: "Shogi", it: "Shogi", pl: "Shogi", nl: "Shogi", sv: "Shogi", ja: "将棋", ko: "쇼기" },
+    slug: { en: "shogi", es: "shogi", pt: "shogi", tr: "shogi", fr: "shogi", de: "shogi", it: "shogi", pl: "shogi", nl: "shogi", sv: "shogi", ja: "shogi", ko: "shogi" },
+    blurb: {
+      en: "Japanese chess on a kaya-wood board: drop the pieces you capture, promote in the far rows, and play Hops on three levels.",
+      es: "Ajedrez japonés en un tablero de madera: suelta las piezas que capturas, promueve al fondo y juega contra Hops en tres niveles.",
+      pt: "Xadrez japonês num tabuleiro de madeira: solte as peças que capturar, promova no fundo e jogue contra o Hops em três níveis.",
+      tr: "Ahşap tahtada Japon satrancı: aldığın taşları geri koy, son sıralarda terfi et ve üç seviyede Hops'la oyna.",
+      fr: "Les échecs japonais sur un plateau en bois : parachutez les pièces prises, promouvez au fond et jouez contre Hops sur trois niveaux.",
+      de: "Japanisches Schach auf einem Holzbrett: Setz geschlagene Figuren wieder ein, befördere in den hinteren Reihen und spiel gegen Hops auf drei Stufen.",
+      it: "Scacchi giapponesi su una scacchiera di legno: paracaduta i pezzi catturati, promuovi in fondo e sfida Hops su tre livelli.",
+      pl: "Japońskie szachy na drewnianej planszy: stawiaj zbite bierki, awansuj w ostatnich rzędach i graj z Hopsem na trzech poziomach.",
+      nl: "Japans schaken op een houten bord: plaats geslagen stukken terug, promoveer achteraan en speel tegen Hops op drie niveaus.",
+      sv: "Japanskt schack på ett träbräde: sätt ut pjäser du slagit, befordra längst bak och spela mot Hops på tre nivåer.",
+      ja: "榧の盤で指す本格将棋。持ち駒を打ち、敵陣で成る。Hopsと3つの強さで対局、ふたりでもオンラインでも。",
+      ko: "나무 판에서 두는 일본 장기. 잡은 말을 내려놓고, 상대 진영에서 승격해요. Hops와 세 단계로 겨뤄요.",
+    },
+  },
+  {
+    id: "go",
+    art: "go",
+    category: "board",
+    // Ahrefs (project doc gamelake-ja-ko-game-demand): JP 囲碁 28K KD 30, 詰碁 1.7K; KR 바둑 4.9K KD 65.
+    // Ahrefs 21 Nov 2026 (slugs on each market's biggest term): US go game 14K KD 67, ES juego go 450 KD 15,
+    // BR jogo go 450 KD 0, TR go oyunu 1.9K KD 0, FR jeu de go 5.9K KD 16, DE go spiel 1.7K KD 0, IT go gioco 500 KD 0,
+    // PL gra go 1.5K KD 0, NL go spel 600 KD 0, SE go spel 300 KD 6
+    name: { en: "Go", es: "Go", pt: "Go", tr: "Go", fr: "Go", de: "Go", it: "Go", pl: "Go", nl: "Go", sv: "Go", ja: "囲碁", ko: "바둑" },
+    slug: { en: "go-game", es: "juego-go", pt: "jogo-go", tr: "go-oyunu", fr: "jeu-de-go", de: "go-spiel", it: "go-gioco", pl: "gra-go", nl: "go-spel", sv: "go-spel", ja: "igo", ko: "baduk" },
+    blurb: {
+      en: "The ancient game of territory on a pale wooden board: 9, 13 or 19 lines, Hops on three levels, a friend or online.",
+      es: "El antiguo juego del territorio en un tablero de madera clara: 9, 13 o 19 líneas, Hops en tres niveles, un amigo u online.",
+      pt: "O antigo jogo de território num tabuleiro de madeira clara: 9, 13 ou 19 linhas, Hops em três níveis, um amigo ou online.",
+      tr: "Açık renkli ahşap tahtada kadim bölge oyunu: 9, 13 ya da 19 çizgi, üç seviyede Hops, bir arkadaş ya da çevrimiçi.",
+      fr: "L'ancien jeu de territoire sur un goban clair : 9, 13 ou 19 lignes, Hops sur trois niveaux, un ami ou en ligne.",
+      de: "Das uralte Spiel um Gebiet auf einem hellen Holzbrett: 9, 13 oder 19 Linien, Hops auf drei Stufen, zu zweit oder online.",
+      it: "L'antico gioco del territorio su un goban chiaro: 9, 13 o 19 linee, Hops su tre livelli, un amico o online.",
+      pl: "Starożytna gra o terytorium na jasnej drewnianej planszy: 9, 13 lub 19 linii, Hops na trzech poziomach, znajomy albo online.",
+      nl: "Het eeuwenoude spel om gebied op een licht houten bord: 9, 13 of 19 lijnen, Hops op drie niveaus, een vriend of online.",
+      sv: "Det urgamla spelet om område på ett ljust träbräde: 9, 13 eller 19 linjer, Hops på tre nivåer, en vän eller online.",
+      ja: "淡い桐の盤で打つ囲碁。9路・13路・19路、Hopsと3つの強さで、ふたりでもオンラインでも。",
+      ko: "연한 나무 바둑판에서 두는 바둑. 9줄·13줄·19줄, Hops와 세 단계로, 둘이서도 온라인으로도.",
     },
   },
   {
     id: "ludo",
     art: "ludo",
     category: "board",
-    name: { en: "Ludo", es: "Ludo", pt: "Ludo", tr: "Kızma Birader", fr: "Petits chevaux", de: "Ludo", it: "Non t'arrabbiare", pl: "Chińczyk", nl: "Ludo", sv: "Fia", ja: "ルドー" },
-    slug: { en: "ludo", es: "ludo", pt: "ludo", tr: "kizma-birader", fr: "petits-chevaux", de: "ludo-spiel", it: "non-ti-arrabbiare", pl: "chinczyk", nl: "ludo", sv: "fia", ja: "ludo" },
+    name: { en: "Ludo", es: "Ludo", pt: "Ludo", tr: "Kızma Birader", fr: "Petits chevaux", de: "Ludo", it: "Non t'arrabbiare", pl: "Chińczyk", nl: "Ludo", sv: "Fia", ja: "ルドー", ko: "루도" },
+    slug: { en: "ludo", es: "ludo", pt: "ludo", tr: "kizma-birader", fr: "petits-chevaux", de: "ludo-spiel", it: "non-ti-arrabbiare", pl: "chinczyk", nl: "ludo", sv: "fia", ja: "ludo", ko: "ludo" },
     blurb: {
       en: "Race your 4 tokens home against Hops' gang or friends.",
       es: "Lleva tus 4 fichas a casa contra Hops y sus amigos.",
@@ -1080,14 +1245,15 @@ export const games: Game[] = [
       nl: "Breng je 4 pionnen als eerste thuis tegen de bende van Hops of tegen vrienden.",
       sv: "Kör hem dina 4 pjäser före Hops gäng eller dina vänner.",
       ja: "4つのコマを先にゴールへ。Hopsの仲間や友だちと対戦。",
+      ko: "홉스 일행이나 친구들과 말 4개를 집까지 경주시켜요.",
     },
   },
   {
     id: "chinesecheckers",
     art: "chinesecheckers",
     category: "board",
-    name: { en: "Chinese Checkers", es: "Damas chinas", pt: "Damas chinesas", tr: "Çin daması", fr: "Dames chinoises", de: "Sternhalma", it: "Dama cinese", pl: "Chińskie warcaby", nl: "Chinees dammen", sv: "Kinaschack", ja: "ダイヤモンドゲーム" },
-    slug: { en: "chinese-checkers", es: "damas-chinas", pt: "damas-chinesas", tr: "cin-damasi", fr: "dames-chinoises", de: "sternhalma", it: "dama-cinese", pl: "chinskie-warcaby", nl: "chinees-dammen", sv: "kinaschack", ja: "diamond-game" },
+    name: { en: "Chinese Checkers", es: "Damas chinas", pt: "Damas chinesas", tr: "Çin daması", fr: "Dames chinoises", de: "Sternhalma", it: "Dama cinese", pl: "Chińskie warcaby", nl: "Chinees dammen", sv: "Kinaschack", ja: "ダイヤモンドゲーム", ko: "다이아몬드 게임" },
+    slug: { en: "chinese-checkers", es: "damas-chinas", pt: "damas-chinesas", tr: "cin-damasi", fr: "dames-chinoises", de: "sternhalma", it: "dama-cinese", pl: "chinskie-warcaby", nl: "chinees-dammen", sv: "kinaschack", ja: "diamond-game", ko: "chinese-checkers" },
     blurb: {
       en: "Hop your marbles across the star, 2 to 6 players.",
       es: "Salta con tus canicas por la estrella, de 2 a 6 jugadores.",
@@ -1100,14 +1266,15 @@ export const games: Game[] = [
       nl: "Hop met je knikkers over de ster, met 2 tot 6 spelers.",
       sv: "Hoppa med kulorna över stjärnan, 2 till 6 spelare.",
       ja: "ビー玉をスターの上でジャンプさせよう。2〜6人。",
+      ko: "별 모양 판을 건너 구슬을 옮겨요, 2~6인.",
     },
   },
   {
     id: "connect4",
     art: "connect4",
     category: "board",
-    name: { en: "4 in a Row", es: "4 en raya", pt: "4 em Linha", tr: "4 Taş", fr: "4 en ligne", de: "Vier in einer Reihe", it: "Forza 4", pl: "Cztery w rzędzie", nl: "Vier op een rij", sv: "Fyra i rad", ja: "四目並べ" },
-    slug: { en: "4-in-a-row", es: "4-en-raya", pt: "4-em-linha", tr: "4-tas", fr: "4-en-ligne", de: "vier-in-einer-reihe", it: "forza-4", pl: "cztery-w-rzedzie", nl: "vier-op-een-rij", sv: "fyra-i-rad", ja: "yonmoku-narabe" },
+    name: { en: "4 in a Row", es: "4 en raya", pt: "4 em Linha", tr: "4 Taş", fr: "4 en ligne", de: "Vier in einer Reihe", it: "Forza 4", pl: "Cztery w rzędzie", nl: "Vier op een rij", sv: "Fyra i rad", ja: "四目並べ", ko: "사목" },
+    slug: { en: "4-in-a-row", es: "4-en-raya", pt: "4-em-linha", tr: "4-tas", fr: "4-en-ligne", de: "vier-in-einer-reihe", it: "forza-4", pl: "cztery-w-rzedzie", nl: "vier-op-een-rij", sv: "fyra-i-rad", ja: "yonmoku-narabe", ko: "4-in-a-row" },
     blurb: {
       en: "Four in a row wins. Bot or friend.",
       es: "Cuatro en línea gana. Bot o amigo.",
@@ -1120,14 +1287,15 @@ export const games: Game[] = [
       nl: "Vier op een rij wint. Bot of vriend.",
       sv: "Fyra i rad vinner. Bot eller vän.",
       ja: "4つ並べたら勝ち。ボットや友だちと。",
+      ko: "넷을 이으면 승리. 봇이나 친구와.",
     },
   },
   {
     id: "gomoku",
     art: "gomoku",
     category: "board",
-    name: { en: "Gomoku", es: "Gomoku", pt: "Gomoku", tr: "Gomoku", fr: "Gomoku", de: "Gomoku", it: "Gomoku", pl: "Gomoku", nl: "Vijf op een rij", sv: "Luffarschack", ja: "五目並べ" },
-    slug: { en: "gomoku", es: "gomoku", pt: "gomoku", tr: "gomoku", fr: "gomoku", de: "gomoku", it: "gomoku", pl: "gomoku", nl: "vijf-op-een-rij", sv: "luffarschack", ja: "gomoku-narabe" },
+    name: { en: "Gomoku", es: "Gomoku", pt: "Gomoku", tr: "Gomoku", fr: "Gomoku", de: "Gomoku", it: "Gomoku", pl: "Gomoku", nl: "Vijf op een rij", sv: "Luffarschack", ja: "五目並べ", ko: "오목" },
+    slug: { en: "gomoku", es: "gomoku", pt: "gomoku", tr: "gomoku", fr: "gomoku", de: "gomoku", it: "gomoku", pl: "gomoku", nl: "vijf-op-een-rij", sv: "luffarschack", ja: "gomoku-narabe", ko: "gomoku" },
     blurb: {
       en: "Five in a row wins. Hops, a friend or online.",
       es: "Cinco en línea gana. Contra Hops, un amigo u online.",
@@ -1140,14 +1308,15 @@ export const games: Game[] = [
       nl: "Vijf op een rij wint. Tegen Hops, een vriend of online.",
       sv: "Fem i rad vinner. Mot Hops, en vän eller online.",
       ja: "5つ並べたら勝ち。Hopsや友だちと、オンラインでも。",
+      ko: "다섯을 이으면 승리. 홉스, 친구, 온라인.",
     },
   },
   {
     id: "reversi",
     art: "reversi",
     category: "board",
-    name: { en: "Reversi", es: "Reversi", pt: "Reversi", tr: "Reversi", fr: "Reversi", de: "Reversi", it: "Othello", pl: "Reversi", nl: "Reversi", sv: "Reversi", ja: "リバーシ" },
-    slug: { en: "reversi", es: "reversi", pt: "reversi", tr: "reversi", fr: "reversi", de: "reversi", it: "reversi", pl: "reversi", nl: "reversi", sv: "reversi", ja: "reversi" },
+    name: { en: "Reversi", es: "Reversi", pt: "Reversi", tr: "Reversi", fr: "Reversi", de: "Reversi", it: "Othello", pl: "Reversi", nl: "Reversi", sv: "Reversi", ja: "リバーシ", ko: "리버시" },
+    slug: { en: "reversi", es: "reversi", pt: "reversi", tr: "reversi", fr: "reversi", de: "reversi", it: "reversi", pl: "reversi", nl: "reversi", sv: "reversi", ja: "reversi", ko: "reversi" },
     blurb: {
       en: "Trap and flip discs. Most on the board wins.",
       es: "Encierra y voltea fichas. Gana quien tenga más.",
@@ -1160,6 +1329,7 @@ export const games: Game[] = [
       nl: "Sluit schijven in en keer ze om. Wie de meeste op het bord heeft, wint.",
       sv: "Fånga in och vänd brickor. Flest på brädet vinner.",
       ja: "石をはさんで裏返そう。盤上に多いほうが勝ち。",
+      ko: "돌을 사이에 끼워 뒤집어요. 판 위에 가장 많으면 승리.",
     },
   },
   {
@@ -1168,20 +1338,21 @@ export const games: Game[] = [
     category: "arcade",
     original: true,
     daily: true,
-    name: { en: "Space Rocks", es: "Rocas espaciales", pt: "Rochas Espaciais", tr: "Uzay Kayaları", fr: "Rochers de l'espace", de: "Weltraumfelsen", it: "Asteroidi", pl: "Asteroidy", nl: "Space Rocks", sv: "Space Rocks", ja: "隕石シューティング" },
-    slug: { en: "asteroid-game", es: "juego-de-naves-espaciales", pt: "jogo-de-nave", tr: "uzay-oyunu", fr: "jeu-de-vaisseau-spatial", de: "raumschiff-spiel", it: "asteroidi", pl: "asteroidy", nl: "asteroiden-spel", sv: "asteroidspel", ja: "inseki-shooting" },
+    name: { en: "Space Rocks", es: "Rocas espaciales", pt: "Rochas Espaciais", tr: "Uzay Kayaları", fr: "Rochers de l'espace", de: "Weltraumfelsen", it: "Asteroidi", pl: "Asteroidy", nl: "Space Rocks", sv: "Space Rocks", ja: "隕石シューティング", ko: "운석 게임" },
+    slug: { en: "asteroid-game", es: "juego-de-naves-espaciales", pt: "jogo-de-nave", tr: "uzay-oyunu", fr: "jeu-de-vaisseau-spatial", de: "raumschiff-spiel", it: "asteroidi", pl: "asteroidy", nl: "asteroiden-spel", sv: "asteroidspel", ja: "inseki-shooting", ko: "asteroid-game" },
     blurb: {
-      en: "Fly Hops' lily-pad ship and blast the space rocks.",
-      es: "Pilota la nave nenúfar de Hops y rompe las rocas espaciales.",
-      pt: "Pilote a nave de vitória-régia do Hops e quebre as rochas.",
-      tr: "Hops'un nilüfer gemisini uçur, uzay kayalarını parçala.",
-      fr: "Pilotez le vaisseau nénuphar de Hops et cassez les rochers.",
-      de: "Flieg Hops' Seerosen-Schiff und knack die Weltraumfelsen.",
-      it: "Pilota la navicella a ninfea di Hops e distruggi gli asteroidi.",
-      pl: "Pilotuj statek Hops z liści lilii i rozwalaj kosmiczne skały.",
-      nl: "Vlieg met het lelieblad-schip van Hops en schiet de ruimterotsen aan flarden.",
-      sv: "Flyg Hops näckrosskepp och spräng asteroiderna.",
-      ja: "Hopsのスイレンの船で飛んで、隕石を撃ち落とそう。",
+      en: "Fly a neon vector ship and blast the glowing space rocks.",
+      es: "Pilota una nave de neón y rompe las rocas espaciales brillantes.",
+      pt: "Pilote uma nave de neon e quebre as rochas brilhantes.",
+      tr: "Neon bir uzay gemisini uçur, parlayan uzay kayalarını parçala.",
+      fr: "Pilotez un vaisseau néon et cassez les rochers lumineux.",
+      de: "Flieg ein Neon-Schiff und knack die leuchtenden Weltraumfelsen.",
+      it: "Pilota una navicella al neon e distruggi gli asteroidi luminosi.",
+      pl: "Pilotuj neonowy statek i rozwalaj świecące kosmiczne skały.",
+      nl: "Vlieg met een neonschip en schiet de gloeiende ruimterotsen aan flarden.",
+      sv: "Flyg ett neonskepp och spräng de glödande asteroiderna.",
+      ja: "ネオンに光る宇宙船で飛んで、隕石を撃ち落とそう。",
+      ko: "네온빛 우주선을 몰고 운석을 부숴요.",
     },
   },
   {
@@ -1189,8 +1360,8 @@ export const games: Game[] = [
     art: "minigolf",
     category: "arcade",
     daily: true,
-    name: { en: "Mini Golf", es: "Minigolf", pt: "Mini Golf", tr: "Mini Golf", fr: "Mini-golf", de: "Minigolf", it: "Minigolf", pl: "Minigolf", nl: "Minigolf", sv: "Minigolf", ja: "ミニゴルフ" },
-    slug: { en: "mini-golf-game", es: "minigolf", pt: "mini-golf", tr: "mini-golf", fr: "mini-golf", de: "minigolf-spielen", it: "minigolf", pl: "minigolf", nl: "minigolf", sv: "minigolf", ja: "mini-golf" },
+    name: { en: "Mini Golf", es: "Minigolf", pt: "Mini Golf", tr: "Mini Golf", fr: "Mini-golf", de: "Minigolf", it: "Minigolf", pl: "Minigolf", nl: "Minigolf", sv: "Minigolf", ja: "ミニゴルフ", ko: "미니골프" },
+    slug: { en: "mini-golf-game", es: "minigolf", pt: "mini-golf", tr: "mini-golf", fr: "mini-golf", de: "minigolf-spielen", it: "minigolf", pl: "minigolf", nl: "minigolf", sv: "minigolf", ja: "mini-golf", ko: "mini-golf-game" },
     blurb: {
       en: "Putt through hedge mazes, neon, canyons and snow.",
       es: "Golpea entre setos, neón, cañones y nieve.",
@@ -1203,6 +1374,7 @@ export const games: Game[] = [
       nl: "Putt door heggenlabyrinten, neon, canyons en sneeuw.",
       sv: "Spela dig genom häcklabyrinter, neonbanor, kanjoner och snö.",
       ja: "生け垣の迷路、ネオン、渓谷、雪のコースをパットで。",
+      ko: "생울타리 미로, 네온, 협곡, 눈밭을 지나 퍼팅해요.",
     },
   },
   {
@@ -1210,8 +1382,8 @@ export const games: Game[] = [
     art: "pool",
     category: "arcade",
     original: true,
-    name: { en: "Pool", es: "Billar", pt: "Sinuca", tr: "Bilardo", fr: "Billard", de: "Billard", it: "Biliardo", pl: "Bilard", nl: "Pool", sv: "Biljard", ja: "ビリヤード" },
-    slug: { en: "pool-game", es: "billar", pt: "sinuca", tr: "bilardo", fr: "billard", de: "billard-spielen", it: "biliardo", pl: "bilard", nl: "poolen", sv: "biljard", ja: "billiards" },
+    name: { en: "Pool", es: "Billar", pt: "Sinuca", tr: "Bilardo", fr: "Billard", de: "Billard", it: "Biliardo", pl: "Bilard", nl: "Pool", sv: "Biljard", ja: "ビリヤード", ko: "당구" },
+    slug: { en: "pool-game", es: "billar", pt: "sinuca", tr: "bilardo", fr: "billard", de: "billard-spielen", it: "biliardo", pl: "bilard", nl: "poolen", sv: "biljard", ja: "billiards", ko: "pool-game" },
     blurb: {
       en: "Sink your group, then call the 8. Real spin, real cushions.",
       es: "Embocha tus bolas y canta la 8. Efectos y bandas de verdad.",
@@ -1224,6 +1396,32 @@ export const games: Game[] = [
       nl: "Pot eerst je eigen groep en maak dan de 8 af. Echt effect, echte banden.",
       sv: "Sänk dina bollar och anropa åttan. Äkta skruv, äkta band.",
       ja: "自分の球を先に沈めて、最後に8番を。リアルな回転とクッション。",
+      ko: "내 공을 다 넣고 8번을 지정해요. 진짜 같은 회전과 쿠션.",
+    },
+  },
+  {
+    // Ahrefs (Iftikhar workspace, 23 Nov 2026): US penalty kick online 17K KD 44, penalty kick 12K, penalty kick game 1.9K;
+    // "penalty shoot out" ES 13K KD 14, FR 12K KD 14, IT 5.9K (shared with a casino game: ours has no money in it);
+    // DE elfmeterschießen 3.5K KD 7; TR penaltı oyunu 1.3K KD 0; BR jogo de penalti 1.0K; NL penalty 1.3K KD 0; JP PK戦 1.7K KD 1.
+    // Under 900 (plain local names): PL rzuty karne 250, SE straffläggning 20, KR 승부차기 450.
+    id: "penalty",
+    art: "penalty",
+    category: "arcade",
+    name: { en: "Penalty Shootout", es: "Tanda de penaltis", pt: "Disputa de Pênaltis", tr: "Penaltı Atışları", fr: "Tirs au but", de: "Elfmeterschießen", it: "Calci di rigore", pl: "Rzuty karne", nl: "Penaltyserie", sv: "Straffläggning", ja: "PK戦", ko: "승부차기" },
+    slug: { en: "penalty-kick", es: "penalty-shoot-out", pt: "jogo-de-penalti", tr: "penalti-oyunu", fr: "penalty-shoot-out", de: "elfmeterschiessen", it: "penalty-shoot-out", pl: "rzuty-karne", nl: "penalty", sv: "strafflaggning", ja: "pk-sen", ko: "penalty-shootout" },
+    blurb: {
+      en: "Swipe to curl it in, then dive to save. Five kicks each, then sudden death.",
+      es: "Desliza para colarla con efecto y luego lánzate a pararla. Cinco tiros cada uno y muerte súbita.",
+      pt: "Deslize para colocar com efeito e depois pule para defender. Cinco cobranças e morte súbita.",
+      tr: "Kaydırıp falsolu vur, sonra atlayıp kurtar. Beşer atış, sonra ani ölüm.",
+      fr: "Glisse pour l'enrouler, puis plonge pour arrêter. Cinq tirs chacun, puis mort subite.",
+      de: "Wisch ihn in den Winkel, dann hechte zur Parade. Fünf Schüsse pro Seite, dann Sudden Death.",
+      it: "Scorri per piazzarla a giro, poi tuffati per pararla. Cinque rigori a testa, poi ad oltranza.",
+      pl: "Przesuń, by podkręcić w okienko, potem rzuć się do obrony. Po pięć strzałów, potem nagła śmierć.",
+      nl: "Veeg hem met effect in de hoek en duik dan voor de redding. Vijf penalty's per kant, dan sudden death.",
+      sv: "Svep in den med skruv och kasta dig sedan för att rädda. Fem straffar var, sedan sudden death.",
+      ja: "スワイプでカーブをかけて決め、跳んで止めよう。5本ずつ蹴ってサドンデスへ。",
+      ko: "밀어서 감아 차고, 몸을 날려 막아요. 다섯 번씩 차고 서든데스로.",
     },
   },
   {
@@ -1231,8 +1429,8 @@ export const games: Game[] = [
     art: "brickbreaker",
     category: "arcade",
     daily: true,
-    name: { en: "Brick Breaker", es: "Brick Breaker", pt: "Quebra-Blocos", tr: "Blok Kırma", fr: "Casse-briques", de: "Brick Breaker", it: "Rompi mattoni", pl: "Łamacz cegieł", nl: "Brick Breaker", sv: "Brick Breaker", ja: "ブロック崩し" },
-    slug: { en: "brick-breaker", es: "brick-breaker", pt: "quebra-blocos", tr: "blok-kirma-oyunu", fr: "casse-brique", de: "brick-breaker", it: "rompi-mattoni", pl: "lamacz-cegiel", nl: "brick-breaker", sv: "brick-breaker", ja: "block-kuzushi" },
+    name: { en: "Brick Breaker", es: "Brick Breaker", pt: "Quebra-Blocos", tr: "Blok Kırma", fr: "Casse-briques", de: "Brick Breaker", it: "Rompi mattoni", pl: "Łamacz cegieł", nl: "Brick Breaker", sv: "Brick Breaker", ja: "ブロック崩し", ko: "벽돌깨기" },
+    slug: { en: "brick-breaker", es: "brick-breaker", pt: "quebra-blocos", tr: "blok-kirma-oyunu", fr: "casse-brique", de: "brick-breaker", it: "rompi-mattoni", pl: "lamacz-cegiel", nl: "brick-breaker", sv: "brick-breaker", ja: "block-kuzushi", ko: "brick-breaker" },
     blurb: {
       en: "Bounce the ball, smash the bricks, catch the power-ups.",
       es: "Rebota la bola, rompe los ladrillos, atrapa los poderes.",
@@ -1245,6 +1443,7 @@ export const games: Game[] = [
       nl: "Kaats de bal, sloop de stenen, vang de power-ups.",
       sv: "Studsa bollen, krossa tegelstenarna och fånga power-ups.",
       ja: "ボールを弾いてブロックを壊し、パワーアップをキャッチ。",
+      ko: "공을 튕겨 벽돌을 깨고 파워업을 받아요.",
     },
   },
   {
@@ -1252,20 +1451,21 @@ export const games: Game[] = [
     art: "pinball",
     category: "arcade",
     daily: true,
-    name: { en: "Pinball", es: "Pinball", pt: "Pinball", tr: "Pinball", fr: "Flipper", de: "Flipper", it: "Flipper", pl: "Flipper", nl: "Flipperkast", sv: "Flipper", ja: "ピンボール" },
-    slug: { en: "pinball-game", es: "pinball", pt: "pinball", tr: "pinball", fr: "flipper", de: "flipper", it: "flipper", pl: "flipper", nl: "flipperkast", sv: "flipperspel", ja: "pinball" },
+    name: { en: "Pinball", es: "Pinball", pt: "Pinball", tr: "Pinball", fr: "Flipper", de: "Flipper", it: "Flipper", pl: "Flipper", nl: "Flipperkast", sv: "Flipper", ja: "ピンボール", ko: "핀볼" },
+    slug: { en: "pinball-game", es: "pinball", pt: "pinball", tr: "pinball", fr: "flipper", de: "flipper", it: "flipper", pl: "flipper", nl: "flipperkast", sv: "flipperspel", ja: "pinball", ko: "pinball-game" },
     blurb: {
-      en: "Flip, bump and light up the lake. Go for multiball!",
-      es: "Golpea, rebota e ilumina el lago. ¡A por el multibola!",
-      pt: "Rebata, quique e ilumine o lago. Rumo ao multibola!",
-      tr: "Paletle vur, tamponlara çarp, gölü ışıklandır.",
-      fr: "Flippez, rebondissez, illuminez le lac. Visez le multibille !",
-      de: "Flippern, abprallen, den See erleuchten. Auf zum Multiball!",
-      it: "Colpisci, rimbalza e illumina il lago. Punta al multiball!",
-      pl: "Odbijaj, uderzaj i rozświetl jezioro. Celuj w multiball!",
-      nl: "Flip, stoot en laat het meer oplichten. Ga voor multiball!",
-      sv: "Flippa, knuffa och tänd sjön. Sikta på multiboll!",
-      ja: "弾いて、はじいて、湖を光らせよう。マルチボールを狙え！",
+      en: "Flip, bump and light up the sky. Go for multiball!",
+      es: "Golpea, rebota e ilumina el cielo. ¡A por el multibola!",
+      pt: "Rebata, quique e ilumine o céu. Rumo ao multibola!",
+      tr: "Paletle vur, tamponlara çarp, gökyüzünü ışıklandır.",
+      fr: "Flippez, rebondissez, illuminez le ciel. Visez le multibille !",
+      de: "Flippern, abprallen, den Himmel erleuchten. Auf zum Multiball!",
+      it: "Colpisci, rimbalza e illumina il cielo. Punta al multiball!",
+      pl: "Odbijaj, uderzaj i rozświetl niebo. Celuj w multiball!",
+      nl: "Flip, stoot en laat de hemel oplichten. Ga voor multiball!",
+      sv: "Flippa, knuffa och tänd himlen. Sikta på multiboll!",
+      ja: "弾いて、はじいて、星空を光らせよう。マルチボールを狙え！",
+      ko: "플리퍼로 치고 범퍼에 튕겨 불을 밝혀요. 멀티볼에 도전!",
     },
   },
   {
@@ -1274,28 +1474,29 @@ export const games: Game[] = [
     category: "arcade",
     original: true,
     daily: true,
-    name: { en: "Whack-a-Mole", es: "Golpea al topo", pt: "Acerte a Toupeira", tr: "Köstebek Vurma", fr: "Tape-taupe", de: "Hau den Maulwurf", it: "Acchiappa la talpa", pl: "Uderz kreta", nl: "Mollen meppen", sv: "Whack-a-Mole", ja: "もぐらたたき" },
-    slug: { en: "whack-a-mole", es: "whack-a-mole", pt: "whack-a-mole", tr: "kostebek-oyunu", fr: "tape-taupe", de: "hau-den-maulwurf", it: "acchiappa-la-talpa", pl: "uderz-kreta", nl: "mollen-meppen", sv: "whack-a-mole", ja: "mogura-tataki" },
+    name: { en: "Whack-a-Mole", es: "Golpea al topo", pt: "Acerte a Toupeira", tr: "Köstebek Vurma", fr: "Tape-taupe", de: "Hau den Maulwurf", it: "Acchiappa la talpa", pl: "Uderz kreta", nl: "Mollen meppen", sv: "Whack-a-Mole", ja: "もぐらたたき", ko: "두더지 게임" },
+    slug: { en: "whack-a-mole", es: "whack-a-mole", pt: "whack-a-mole", tr: "kostebek-oyunu", fr: "tape-taupe", de: "hau-den-maulwurf", it: "acchiappa-la-talpa", pl: "uderz-kreta", nl: "mollen-meppen", sv: "whack-a-mole", ja: "mogura-tataki", ko: "whack-a-mole" },
     blurb: {
-      en: "Bonk the moles, grab the gold, let the turtle nap.",
-      es: "Golpea los topos, caza el oro y deja dormir a la tortuga.",
-      pt: "Acerte as toupeiras, pegue o ouro e deixe a tartaruga dormir.",
-      tr: "Köstebeklere vur, altını kap, kaplumbağayı uyut.",
-      fr: "Tapez les taupes, visez l'or, laissez dormir la tortue.",
-      de: "Hau die Maulwürfe, schnapp dir Gold, lass die Schildkröte schlafen.",
-      it: "Colpisci le talpe, prendi l'oro, lascia dormire la tartaruga.",
-      pl: "Walnij krety, zgarnij złoto, pozwól żółwiowi pospać.",
-      nl: "Mep de mollen, pak het goud, laat de schildpad slapen.",
-      sv: "Bonka mullvadarna, ta guldet och låt sköldpaddan sova.",
-      ja: "モグラをたたいて、金を取って、カメは寝かせてあげよう。",
+      en: "Bonk the moles, grab the gold, let the baby mole nap.",
+      es: "Golpea los topos, caza el oro y deja dormir al topito.",
+      pt: "Acerte as toupeiras, pegue o ouro e deixe a toupeirinha dormir.",
+      tr: "Köstebeklere vur, altını kap, yavru köstebeği uyut.",
+      fr: "Tapez les taupes, visez l'or, laissez dormir le bébé taupe.",
+      de: "Hau die Maulwürfe, schnapp dir Gold, lass das Maulwurfbaby schlafen.",
+      it: "Colpisci le talpe, prendi l'oro, lascia dormire la talpina.",
+      pl: "Walnij krety, zgarnij złoto, pozwól krecikowi pospać.",
+      nl: "Mep de mollen, pak het goud, laat het molletje slapen.",
+      sv: "Bonka mullvadarna, ta guldet och låt mullvadsungen sova.",
+      ja: "モグラをたたいて、金を取って、赤ちゃんモグラは寝かせてあげよう。",
+      ko: "두더지를 치고 황금을 잡고 아기 두더지는 재워 둬요.",
     },
   },
   {
     id: "airhockey",
     art: "airhockey",
     category: "arcade",
-    name: { en: "Air Hockey", es: "Air Hockey", pt: "Air Hockey", tr: "Air Hockey", fr: "Air Hockey", de: "Airhockey", it: "Air hockey", pl: "Cymbergaj", nl: "Airhockey", sv: "Airhockey", ja: "エアホッケー" },
-    slug: { en: "air-hockey", es: "air-hockey", pt: "air-hockey", tr: "air-hockey", fr: "air-hockey", de: "airhockey", it: "air-hockey", pl: "cymbergaj", nl: "airhockey", sv: "airhockey", ja: "air-hockey" },
+    name: { en: "Air Hockey", es: "Air Hockey", pt: "Air Hockey", tr: "Air Hockey", fr: "Air Hockey", de: "Airhockey", it: "Air hockey", pl: "Cymbergaj", nl: "Airhockey", sv: "Airhockey", ja: "エアホッケー", ko: "에어하키" },
+    slug: { en: "air-hockey", es: "air-hockey", pt: "air-hockey", tr: "air-hockey", fr: "air-hockey", de: "airhockey", it: "air-hockey", pl: "cymbergaj", nl: "airhockey", sv: "airhockey", ja: "air-hockey", ko: "air-hockey" },
     blurb: {
       en: "Slide your mallet, smash the pearl, beat Hops to 7.",
       es: "Desliza tu mazo, golpea la perla y gánale a Hops a 7.",
@@ -1308,6 +1509,7 @@ export const games: Game[] = [
       nl: "Schuif je slaghout, mep de parel weg en versla Hops tot 7.",
       sv: "Skjut med klubban, smäll pärlan och slå Hops till 7.",
       ja: "マレットを滑らせてパールを打ち、Hopsより先に7点！",
+      ko: "말렛을 밀어 퍽을 쳐서 홉스보다 먼저 7점.",
     },
   },
   {
@@ -1315,8 +1517,8 @@ export const games: Game[] = [
     art: "dinorun",
     category: "arcade",
     daily: true,
-    name: { en: "Dino Run", es: "Juego del dinosaurio", pt: "Jogo do Dinossauro", tr: "Dinozor Oyunu", fr: "Jeu du dinosaure", de: "Dino-Spiel", it: "Gioco del dinosauro", pl: "Gra dinozaur", nl: "Dino Run", sv: "Dino Run", ja: "恐竜ゲーム" },
-    slug: { en: "dinosaur-game", es: "juego-del-dinosaurio", pt: "jogo-do-dinossauro", tr: "dinozor-oyunu", fr: "jeu-du-dinosaure", de: "dino-spiel", it: "gioco-del-dinosauro", pl: "gra-dinozaur", nl: "dino-spel", sv: "dinospel", ja: "kyoryu-game" },
+    name: { en: "Dino Run", es: "Juego del dinosaurio", pt: "Jogo do Dinossauro", tr: "Dinozor Oyunu", fr: "Jeu du dinosaure", de: "Dino-Spiel", it: "Gioco del dinosauro", pl: "Gra dinozaur", nl: "Dino Run", sv: "Dino Run", ja: "恐竜ゲーム", ko: "공룡게임" },
+    slug: { en: "dinosaur-game", es: "juego-del-dinosaurio", pt: "jogo-do-dinossauro", tr: "dinozor-oyunu", fr: "jeu-du-dinosaure", de: "dino-spiel", it: "gioco-del-dinosauro", pl: "gra-dinozaur", nl: "dino-spel", sv: "dinospel", ja: "kyoryu-game", ko: "dinosaur-game" },
     blurb: {
       en: "Jump the reeds, duck the dragonflies, run as far as you can.",
       es: "Salta juncos, esquiva libélulas y corre lo más lejos que puedas.",
@@ -1329,14 +1531,15 @@ export const games: Game[] = [
       nl: "Spring over het riet, duik onder de libellen en ren zo ver als je kunt.",
       sv: "Hoppa över vassen, ducka för trollsländorna och spring så långt du kan.",
       ja: "アシをジャンプ、トンボをかわして、できるだけ遠くへ。",
+      ko: "갈대를 뛰어넘고 잠자리를 피해 최대한 멀리 달려요.",
     },
   },
   {
     id: "pingpong",
     art: "pingpong",
     category: "arcade",
-    name: { en: "Ping Pong", es: "Ping Pong", pt: "Ping Pong", tr: "Ping Pong", fr: "Ping-pong", de: "Ping Pong", it: "Ping Pong", pl: "Ping Pong", nl: "Pingpong", sv: "Pingis", ja: "ピンポン" },
-    slug: { en: "ping-pong-game", es: "ping-pong-online", pt: "jogo-de-ping-pong", tr: "masa-tenisi-oyunu", fr: "jeu-de-ping-pong", de: "ping-pong-spiel", it: "ping-pong", pl: "ping-pong", nl: "pingpong", sv: "pingis", ja: "ping-pong" },
+    name: { en: "Ping Pong", es: "Ping Pong", pt: "Ping Pong", tr: "Ping Pong", fr: "Ping-pong", de: "Ping Pong", it: "Ping Pong", pl: "Ping Pong", nl: "Pingpong", sv: "Pingis", ja: "ピンポン", ko: "핑퐁" },
+    slug: { en: "ping-pong-game", es: "ping-pong-online", pt: "jogo-de-ping-pong", tr: "masa-tenisi-oyunu", fr: "jeu-de-ping-pong", de: "ping-pong-spiel", it: "ping-pong", pl: "ping-pong", nl: "pingpong", sv: "pingis", ja: "ping-pong", ko: "ping-pong-game" },
     blurb: {
       en: "Arcade ping pong on a pro table: beat Hops, play a friend or go online.",
       es: "Ping pong arcade en una mesa profesional: gana a Hops, juega con un amigo o en línea.",
@@ -1349,14 +1552,15 @@ export const games: Game[] = [
       nl: "Arcade-pingpong op een profftafel: versla Hops, speel tegen een vriend of ga online.",
       sv: "Arkadpingis på ett proffsbord: slå Hops, spela mot en vän eller spela online.",
       ja: "本格的な台でアーケードピンポン。Hopsに挑戦、友だちと、オンラインでも。",
+      ko: "프로 테이블 위의 아케이드 핑퐁: 홉스를 이기거나 친구와, 온라인으로.",
     },
   },
   {
     id: "drift",
     art: "drift",
     category: "arcade",
-    name: { en: "Drift Racing", es: "Drift Racing", pt: "Drift Racing", tr: "Drift Yarışı", fr: "Drift Racing", de: "Drift Racing", it: "Drift Racing", pl: "Drift Racing", nl: "Drift Racing", sv: "Drift Racing", ja: "ドリフトレース" },
-    slug: { en: "drift-games", es: "juego-de-drift", pt: "jogo-de-drift", tr: "drift-oyunu", fr: "jeu-de-drift", de: "drift-spiel", it: "gioco-di-drift", pl: "gra-drift", nl: "drift-racing", sv: "drift-racing", ja: "drift-race" },
+    name: { en: "Drift Racing", es: "Drift Racing", pt: "Drift Racing", tr: "Drift Yarışı", fr: "Drift Racing", de: "Drift Racing", it: "Drift Racing", pl: "Drift Racing", nl: "Drift Racing", sv: "Drift Racing", ja: "ドリフトレース", ko: "드리프트 레이싱" },
+    slug: { en: "drift-games", es: "juego-de-drift", pt: "jogo-de-drift", tr: "drift-oyunu", fr: "jeu-de-drift", de: "drift-spiel", it: "gioco-di-drift", pl: "gra-drift", nl: "drift-racing", sv: "drift-racing", ja: "drift-race", ko: "drift-games" },
     blurb: {
       en: "Drift four 3D circuits, from neon nights to snow, and race seven rivals.",
       es: "Derrapa en cuatro circuitos 3D, del neón nocturno a la nieve, y gana a siete rivales.",
@@ -1369,6 +1573,7 @@ export const games: Game[] = [
       nl: "Drift over vier 3D-circuits, van neonnachten tot sneeuw, en race tegen zeven rivalen.",
       sv: "Drifta genom fyra 3D-banor, från neonnätter till snö, och tävla mot sju rivaler.",
       ja: "ネオンの夜から雪まで3Dコース4つをドリフト、ライバル7人とレース。",
+      ko: "네온 밤거리부터 눈길까지 3D 서킷 네 곳을 드리프트하며 라이벌 7명과 레이스.",
     },
   },
   {
@@ -1376,8 +1581,8 @@ export const games: Game[] = [
     art: "rooftop",
     category: "arcade",
     embeddable: false,
-    name: { en: "Rooftop Scramble", es: "Rooftop Scramble", pt: "Rooftop Scramble", tr: "Rooftop Scramble", fr: "Rooftop Scramble", de: "Rooftop Scramble", it: "Rooftop Scramble", pl: "Rooftop Scramble", nl: "Rooftop Scramble", sv: "Rooftop Scramble", ja: "ルーフトップ・スクランブル" },
-    slug: { en: "rooftop-scramble", es: "rooftop-scramble", pt: "rooftop-scramble", tr: "rooftop-scramble", fr: "rooftop-scramble", de: "rooftop-scramble", it: "rooftop-scramble", pl: "rooftop-scramble", nl: "rooftop-scramble", sv: "rooftop-scramble", ja: "rooftop-scramble" },
+    name: { en: "Rooftop Scramble", es: "Rooftop Scramble", pt: "Rooftop Scramble", tr: "Rooftop Scramble", fr: "Rooftop Scramble", de: "Rooftop Scramble", it: "Rooftop Scramble", pl: "Rooftop Scramble", nl: "Rooftop Scramble", sv: "Rooftop Scramble", ja: "ルーフトップ・スクランブル", ko: "루프탑 스크램블" },
+    slug: { en: "rooftop-scramble", es: "rooftop-scramble", pt: "rooftop-scramble", tr: "rooftop-scramble", fr: "rooftop-scramble", de: "rooftop-scramble", it: "rooftop-scramble", pl: "rooftop-scramble", nl: "rooftop-scramble", sv: "rooftop-scramble", ja: "rooftop-scramble", ko: "rooftop-scramble" },
     blurb: {
       en: "Race across the rooftops with up to 8 friends and stay ahead of the pigeon flock.",
       es: "Corre por los tejados con hasta 8 amigos y escapa de la bandada de palomas.",
@@ -1390,14 +1595,15 @@ export const games: Game[] = [
       nl: "Race over de daken met maximaal 8 vrienden en blijf de duivenzwerm voor.",
       sv: "Spring över hustaken med upp till 8 vänner och håll dig före duvflocken.",
       ja: "最大8人で屋上を駆け抜け、ハトの群れより先へ。",
+      ko: "최대 8명의 친구와 지붕 위를 달리며 비둘기 떼보다 앞서요.",
     },
   },
   {
     id: "stickragdoll",
     art: "stickragdoll",
     category: "arcade",
-    name: { en: "Ragdoll Ruckus", es: "Ragdoll Ruckus", pt: "Ragdoll Ruckus", tr: "Ragdoll Ruckus", fr: "Ragdoll Ruckus", de: "Ragdoll Ruckus", it: "Ragdoll Ruckus", pl: "Ragdoll Ruckus", nl: "Ragdoll Ruckus", sv: "Ragdoll Ruckus", ja: "棒人間ラグドール" },
-    slug: { en: "stickman-ragdoll", es: "juego-de-pelea-stickman", pt: "jogo-de-luta-stickman", tr: "stickman-dovus-oyunu", fr: "jeu-de-combat-stickman", de: "stickman-kampfspiel", it: "gioco-di-combattimento-stickman", pl: "gra-stickman-walka", nl: "stickman-ragdoll", sv: "stickman-ragdoll", ja: "stickman-ragdoll" },
+    name: { en: "Ragdoll Ruckus", es: "Ragdoll Ruckus", pt: "Ragdoll Ruckus", tr: "Ragdoll Ruckus", fr: "Ragdoll Ruckus", de: "Ragdoll Ruckus", it: "Ragdoll Ruckus", pl: "Ragdoll Ruckus", nl: "Ragdoll Ruckus", sv: "Ragdoll Ruckus", ja: "棒人間ラグドール", ko: "래그돌 럭커스" },
+    slug: { en: "stickman-ragdoll", es: "juego-de-pelea-stickman", pt: "jogo-de-luta-stickman", tr: "stickman-dovus-oyunu", fr: "jeu-de-combat-stickman", de: "stickman-kampfspiel", it: "gioco-di-combattimento-stickman", pl: "gra-stickman-walka", nl: "stickman-ragdoll", sv: "stickman-ragdoll", ja: "stickman-ragdoll", ko: "stickman-ragdoll" },
     blurb: {
       en: "Floppy stickman ragdoll fights: 8 fighters, weapons, wild specials and online duels.",
       es: "Peleas de stickman ragdoll: 8 luchadores, armas, especiales locos y duelos online.",
@@ -1410,14 +1616,15 @@ export const games: Game[] = [
       nl: "Slappe stickman-ragdollgevechten: 8 vechters, wapens, wilde specials en online duels.",
       sv: "Slappa stickman-ragdoll-fighter: 8 kämpar, vapen, vilda specialattacker och dueller online.",
       ja: "ふにゃふにゃ棒人間のラグドール対戦。8人のファイター、武器、ド派手な必殺技、オンライン対戦。",
+      ko: "흐물흐물 졸라맨 래그돌 격투: 파이터 8명, 무기, 화끈한 필살기, 온라인 대결.",
     },
   },
   {
     id: "tabletennis",
     art: "tabletennis",
     category: "arcade",
-    name: { en: "Table Tennis 3D", es: "Tenis de mesa 3D", pt: "Tênis de mesa 3D", tr: "Masa Tenisi 3D", fr: "Tennis de table 3D", de: "Tischtennis 3D", it: "Tennis da tavolo 3D", pl: "Tenis stołowy 3D", nl: "Tafeltennis 3D", sv: "Bordtennis 3D", ja: "卓球ゲーム3D" },
-    slug: { en: "table-tennis-game", es: "tenis-de-mesa", pt: "tenis-de-mesa", tr: "masa-tenisi-3d", fr: "tennis-de-table", de: "tischtennis-spiel", it: "tennis-da-tavolo", pl: "tenis-stolowy", nl: "tafeltennis", sv: "bordtennis", ja: "takkyu-game" },
+    name: { en: "Table Tennis 3D", es: "Tenis de mesa 3D", pt: "Tênis de mesa 3D", tr: "Masa Tenisi 3D", fr: "Tennis de table 3D", de: "Tischtennis 3D", it: "Tennis da tavolo 3D", pl: "Tenis stołowy 3D", nl: "Tafeltennis 3D", sv: "Bordtennis 3D", ja: "卓球ゲーム3D", ko: "탁구 게임 3D" },
+    slug: { en: "table-tennis-game", es: "tenis-de-mesa", pt: "tenis-de-mesa", tr: "masa-tenisi-3d", fr: "tennis-de-table", de: "tischtennis-spiel", it: "tennis-da-tavolo", pl: "tenis-stolowy", nl: "tafeltennis", sv: "bordtennis", ja: "takkyu-game", ko: "table-tennis-game" },
     blurb: {
       en: "Real table tennis in a neon club: spin, smash and climb the Tour.",
       es: "Tenis de mesa de verdad en un club de neón: efectos, remates y la Gira.",
@@ -1430,6 +1637,7 @@ export const games: Game[] = [
       nl: "Echt tafeltennis in een neonclub: geef spin, smash en klim op in de Tour.",
       sv: "Riktig bordtennis i en neonklubb: skruva, smasha och klättra i turneringen.",
       ja: "ネオンのクラブで本格卓球。スピン、スマッシュ、ツアーを駆け上がろう。",
+      ko: "네온 클럽에서 즐기는 진짜 탁구: 회전, 스매시, 투어 정복.",
     },
   },
   {
@@ -1437,8 +1645,8 @@ export const games: Game[] = [
     art: "mancala",
     category: "board",
     daily: true,
-    name: { en: "Mancala", es: "Mancala", pt: "Mancala", tr: "Mangala", fr: "Mancala", de: "Kalaha", it: "Mancala", pl: "Mancala", nl: "Mancala", sv: "Kalaha", ja: "マンカラ" },
-    slug: { en: "mancala", es: "mancala", pt: "mancala", tr: "mangala", fr: "mancala", de: "kalaha-spiel", it: "mancala", pl: "mancala", nl: "mancala", sv: "kalaha", ja: "mancala" },
+    name: { en: "Mancala", es: "Mancala", pt: "Mancala", tr: "Mangala", fr: "Mancala", de: "Kalaha", it: "Mancala", pl: "Mancala", nl: "Mancala", sv: "Kalaha", ja: "マンカラ", ko: "만칼라" },
+    slug: { en: "mancala", es: "mancala", pt: "mancala", tr: "mangala", fr: "mancala", de: "kalaha-spiel", it: "mancala", pl: "mancala", nl: "mancala", sv: "kalaha", ja: "mancala", ko: "mancala" },
     blurb: {
       en: "Sow pearls round the board, win extra turns, capture.",
       es: "Siembra perlas, gana turnos extra y captura.",
@@ -1451,6 +1659,7 @@ export const games: Game[] = [
       nl: "Strooi parels rond het bord, win extra beurten en sla de parels van je tegenstander.",
       sv: "Så pärlor runt brädet, vinn extra drag och fånga.",
       ja: "パールを盤に配って、追加ターンを獲得、相手の石を取ろう。",
+      ko: "판을 돌며 돌을 뿌리고 한 번 더 하고 잡아요.",
     },
   },
   {
@@ -1459,8 +1668,8 @@ export const games: Game[] = [
     category: "cards",
     daily: true,
     original: true,
-    name: { en: "Hearts", es: "Corazones", pt: "Copas", tr: "Hearts", fr: "Dame de pique", de: "Hearts", it: "Cuori", pl: "Kierki", nl: "Hartenjagen", sv: "Hjärter", ja: "ハーツ" },
-    slug: { en: "hearts", es: "juego-corazones", pt: "jogo-de-copas", tr: "hearts", fr: "dame-de-pique", de: "hearts-spielen", it: "cuori", pl: "kierki", nl: "hartenjagen", sv: "hjarter", ja: "hearts" },
+    name: { en: "Hearts", es: "Corazones", pt: "Copas", tr: "Hearts", fr: "Dame de pique", de: "Hearts", it: "Cuori", pl: "Kierki", nl: "Hartenjagen", sv: "Hjärter", ja: "ハーツ", ko: "하트" },
+    slug: { en: "hearts", es: "juego-corazones", pt: "jogo-de-copas", tr: "hearts", fr: "dame-de-pique", de: "hearts-spielen", it: "cuori", pl: "kierki", nl: "hartenjagen", sv: "hjarter", ja: "hearts", ko: "hearts" },
     blurb: {
       en: "Dodge the hearts and the Queen of spades with Hops and friends.",
       es: "Esquiva los corazones y la reina de picas con Hops y sus amigos.",
@@ -1473,14 +1682,15 @@ export const games: Game[] = [
       nl: "Ontwijk de harten en de schoppenvrouw met Hops en vrienden.",
       sv: "Undvik hjärtan och spader dam med Hops och vänner.",
       ja: "Hopsや友だちと、ハートとスペードのクイーンをよけよう。",
+      ko: "홉스와 친구들과 하트와 스페이드 퀸을 피해요.",
     },
   },
   {
     id: "crazyeights",
     art: "crazyeights",
     category: "cards",
-    name: { en: "Crazy Eights", es: "Ocho locos", pt: "Oito maluco", tr: "Çılgın Sekizler", fr: "8 américain", de: "Mau Mau", it: "Crazy Eights", pl: "Makao", nl: "Pesten", sv: "Vändåtta", ja: "クレイジーエイト" },
-    slug: { en: "crazy-eights", es: "ocho-locos", pt: "oito-maluco", tr: "cilgin-sekizler", fr: "8-americain", de: "mau-mau", it: "crazy-eights", pl: "makao", nl: "pesten", sv: "vandatta", ja: "crazy-eights" },
+    name: { en: "Crazy Eights", es: "Ocho locos", pt: "Oito maluco", tr: "Çılgın Sekizler", fr: "8 américain", de: "Mau Mau", it: "Crazy Eights", pl: "Makao", nl: "Pesten", sv: "Vändåtta", ja: "クレイジーエイト", ko: "원카드" },
+    slug: { en: "crazy-eights", es: "ocho-locos", pt: "oito-maluco", tr: "cilgin-sekizler", fr: "8-americain", de: "mau-mau", it: "crazy-eights", pl: "makao", nl: "pesten", sv: "vandatta", ja: "crazy-eights", ko: "crazy-eights" },
     blurb: {
       en: "Match the suit or number, wild 8s, action cards and four rule sets.",
       es: "Iguala palo o número, ochos comodín, cartas de acción y cuatro reglas.",
@@ -1493,6 +1703,7 @@ export const games: Game[] = [
       nl: "Leg kaarten van dezelfde kleur of waarde, wilde 8'en, actiekaarten en vier regelsets.",
       sv: "Matcha färg eller siffra, vilda åttor, actionkort och fyra regelvarianter.",
       ja: "スートか数字を合わせて。ワイルド8、アクションカード、4つのルール。",
+      ko: "무늬나 숫자를 맞추고 8은 만능, 공격 카드와 네 가지 규칙.",
     },
   },
   {
@@ -1500,8 +1711,8 @@ export const games: Game[] = [
     art: "spades",
     category: "cards",
     daily: true,
-    name: { en: "Spades", es: "Spades", pt: "Spades", tr: "Spades", fr: "Spades", de: "Spades", it: "Spades", pl: "Spades", nl: "Spades", sv: "Spader", ja: "スペード" },
-    slug: { en: "spades", es: "spades", pt: "spades", tr: "spades", fr: "spades", de: "spades", it: "spades", pl: "spades", nl: "spades", sv: "spader", ja: "spades" },
+    name: { en: "Spades", es: "Spades", pt: "Spades", tr: "Spades", fr: "Spades", de: "Spades", it: "Spades", pl: "Spades", nl: "Spades", sv: "Spader", ja: "スペード", ko: "스페이드" },
+    slug: { en: "spades", es: "spades", pt: "spades", tr: "spades", fr: "spades", de: "spades", it: "spades", pl: "spades", nl: "spades", sv: "spader", ja: "spades", ko: "spades" },
     blurb: {
       en: "Team up with Hops, bid your tricks and trump with spades.",
       es: "Forma pareja con Hops, apuesta tus bazas y gana con picas.",
@@ -1514,6 +1725,7 @@ export const games: Game[] = [
       nl: "Speel samen met Hops, bied je slagen en troef met schoppen.",
       sv: "Slå er ihop med Hops, buda dina stick och trumfa med spader.",
       ja: "Hopsとチームを組み、トリック数を宣言、スペードで切り札を。",
+      ko: "홉스와 팀을 이뤄 트릭을 비딩하고 스페이드로 이겨요.",
     },
   },
   {
@@ -1522,8 +1734,8 @@ export const games: Game[] = [
     category: "cards",
     daily: true,
     original: true,
-    name: { en: "Pyramid Solitaire", es: "Solitario Pirámide", pt: "Paciência Pirâmide", tr: "Piramit Solitaire", fr: "Pyramide Solitaire", de: "Solitär Pyramide", it: "Solitario Piramide", pl: "Pasjans Piramida", nl: "Piramide patience", sv: "Pyramidpatiens", ja: "ピラミッドソリティア" },
-    slug: { en: "pyramid-solitaire", es: "solitario-piramide", pt: "paciencia-piramide", tr: "piramit-solitaire", fr: "pyramide-solitaire", de: "solitaer-pyramide", it: "solitario-piramide", pl: "pasjans-piramida", nl: "piramide-patience", sv: "pyramidpatiens", ja: "pyramid-solitaire" },
+    name: { en: "Pyramid Solitaire", es: "Solitario Pirámide", pt: "Paciência Pirâmide", tr: "Piramit Solitaire", fr: "Pyramide Solitaire", de: "Solitär Pyramide", it: "Solitario Piramide", pl: "Pasjans Piramida", nl: "Piramide patience", sv: "Pyramidpatiens", ja: "ピラミッドソリティア", ko: "피라미드 솔리테어" },
+    slug: { en: "pyramid-solitaire", es: "solitario-piramide", pt: "paciencia-piramide", tr: "piramit-solitaire", fr: "pyramide-solitaire", de: "solitaer-pyramide", it: "solitario-piramide", pl: "pasjans-piramida", nl: "piramide-patience", sv: "pyramidpatiens", ja: "pyramid-solitaire", ko: "pyramid-solitaire" },
     blurb: {
       en: "Pair cards that add up to 13 and clear the pyramid.",
       es: "Junta cartas que sumen 13 y despeja la pirámide.",
@@ -1536,6 +1748,7 @@ export const games: Game[] = [
       nl: "Koppel kaarten die samen 13 zijn en ruim de piramide op.",
       sv: "Para ihop kort som blir 13 och rensa pyramiden.",
       ja: "足して13になるカードをペアにして、ピラミッドをクリア。",
+      ko: "합이 13인 카드를 짝지어 피라미드를 비워요.",
     },
   },
   {
@@ -1543,8 +1756,8 @@ export const games: Game[] = [
     art: "belote",
     category: "cards",
     original: true,
-    name: { en: "Belote", es: "Belote", pt: "Belote", tr: "Belote", fr: "Belote", de: "Belote", it: "Belote", pl: "Belote", nl: "Belote", sv: "Belote", ja: "ブロット" },
-    slug: { en: "belote", es: "belote", pt: "belote", tr: "belote", fr: "belote", de: "belote", it: "belote", pl: "belote", nl: "belote", sv: "belote", ja: "belote" },
+    name: { en: "Belote", es: "Belote", pt: "Belote", tr: "Belote", fr: "Belote", de: "Belote", it: "Belote", pl: "Belote", nl: "Belote", sv: "Belote", ja: "ブロット", ko: "블로트" },
+    slug: { en: "belote", es: "belote", pt: "belote", tr: "belote", fr: "belote", de: "belote", it: "belote", pl: "belote", nl: "belote", sv: "belote", ja: "belote", ko: "belote" },
     blurb: {
       en: "France's favourite card game: take the trump with Hops and beat Pip and Shelly.",
       es: "El juego de cartas favorito de Francia: toma el triunfo con Hops.",
@@ -1557,6 +1770,7 @@ export const games: Game[] = [
       nl: "Het favoriete kaartspel van Frankrijk: pak de troef met Hops en versla Pip en Shelly.",
       sv: "Frankrikes favoritkortspel: ta trumfen med Hops och slå Pip och Shelly.",
       ja: "フランスで愛される国民的トランプゲーム。Hopsと組んで切り札を取り、PipとShellyに勝とう。",
+      ko: "프랑스에서 가장 사랑받는 카드게임: 홉스와 으뜸패를 잡고 핍과 셸리를 이겨요.",
     },
   },
   {
@@ -1564,8 +1778,8 @@ export const games: Game[] = [
     art: "klaverjassen",
     category: "cards",
     original: true,
-    name: { en: "Klaverjassen", es: "Klaverjassen", pt: "Klaverjassen", tr: "Klaverjassen", fr: "Klaverjassen", de: "Klaverjassen", it: "Klaverjassen", pl: "Klaverjassen", nl: "Klaverjassen", sv: "Klaverjassen", ja: "クラバージャス" },
-    slug: { en: "klaverjassen", es: "klaverjassen", pt: "klaverjassen", tr: "klaverjassen", fr: "klaverjassen", de: "klaverjassen", it: "klaverjassen", pl: "klaverjassen", nl: "klaverjassen", sv: "klaverjassen", ja: "klaverjassen" },
+    name: { en: "Klaverjassen", es: "Klaverjassen", pt: "Klaverjassen", tr: "Klaverjassen", fr: "Klaverjassen", de: "Klaverjassen", it: "Klaverjassen", pl: "Klaverjassen", nl: "Klaverjassen", sv: "Klaverjassen", ja: "クラバージャス", ko: "클라버야센" },
+    slug: { en: "klaverjassen", es: "klaverjassen", pt: "klaverjassen", tr: "klaverjassen", fr: "klaverjassen", de: "klaverjassen", it: "klaverjassen", pl: "klaverjassen", nl: "klaverjassen", sv: "klaverjassen", ja: "klaverjassen", ko: "klaverjassen" },
     blurb: {
       en: "The Dutch café classic: choose trumps with Hops, score roem and make them go nat.",
       es: "El clásico de los cafés holandeses: elige triunfo con Hops y suma roem.",
@@ -1578,6 +1792,7 @@ export const games: Game[] = [
       nl: "Het cafékaartspel bij uitstek: kies troef met Hops als maat, pak roem en zet ze nat.",
       sv: "Den holländska kaféklassikern: välj trumf med Hops och samla roem.",
       ja: "オランダのカフェの定番。Hopsと切り札を決め、roemを稼いで相手をnatに追い込もう。",
+      ko: "네덜란드 카페의 고전: 홉스와 으뜸패를 정하고 룸으로 점수를 내서 상대를 낫으로.",
     },
   },
   {
@@ -1585,8 +1800,8 @@ export const games: Game[] = [
     art: "toepen",
     category: "cards",
     original: true,
-    name: { en: "Toepen", es: "Toepen", pt: "Toepen", tr: "Toepen", fr: "Toepen", de: "Toepen", it: "Toepen", pl: "Toepen", nl: "Toepen", sv: "Toepen", ja: "トゥーペン" },
-    slug: { en: "toepen", es: "toepen", pt: "toepen", tr: "toepen", fr: "toepen", de: "toepen", it: "toepen", pl: "toepen", nl: "toepen", sv: "toepen", ja: "toepen" },
+    name: { en: "Toepen", es: "Toepen", pt: "Toepen", tr: "Toepen", fr: "Toepen", de: "Toepen", it: "Toepen", pl: "Toepen", nl: "Toepen", sv: "Toepen", ja: "トゥーペン", ko: "토펀" },
+    slug: { en: "toepen", es: "toepen", pt: "toepen", tr: "toepen", fr: "toepen", de: "toepen", it: "toepen", pl: "toepen", nl: "toepen", sv: "toepen", ja: "toepen", ko: "toepen" },
     blurb: {
       en: "The Dutch bar game: only the last trick counts. Knock, bluff and stay in!",
       es: "El juego de bar holandés: solo cuenta la última baza. ¡Di Toep, farolea y sigue en juego!",
@@ -1599,6 +1814,7 @@ export const games: Game[] = [
       nl: "Het kroegspel bij uitstek: alleen de laatste slag telt. Toep, bluf en ga mee!",
       sv: "Det holländska krogspelet: bara sista sticket räknas. Knacka, bluffa och häng med!",
       ja: "オランダのバーの定番。勝負は最後のトリックだけ。ノックして、ブラフして、勝負に残れ！",
+      ko: "네덜란드 술집 게임: 마지막 트릭만 쳐요. 노크하고 블러핑하고 버티세요!",
     },
   },
   {
@@ -1606,8 +1822,8 @@ export const games: Game[] = [
     art: "plump",
     category: "cards",
     original: true,
-    name: { en: "Oh Hell", es: "Oh Hell", pt: "Oh Hell", tr: "Oh Hell", fr: "Oh Hell", de: "Oh Hell", it: "Oh Hell", pl: "Oh Hell", nl: "Boerenbridge", sv: "Plump", ja: "オーヘル" },
-    slug: { en: "oh-hell", es: "oh-hell", pt: "oh-hell", tr: "oh-hell", fr: "oh-hell", de: "oh-hell", it: "oh-hell", pl: "oh-hell", nl: "boerenbridge", sv: "plump", ja: "oh-hell" },
+    name: { en: "Oh Hell", es: "Oh Hell", pt: "Oh Hell", tr: "Oh Hell", fr: "Oh Hell", de: "Oh Hell", it: "Oh Hell", pl: "Oh Hell", nl: "Boerenbridge", sv: "Plump", ja: "オーヘル", ko: "오 헬" },
+    slug: { en: "oh-hell", es: "oh-hell", pt: "oh-hell", tr: "oh-hell", fr: "oh-hell", de: "oh-hell", it: "oh-hell", pl: "oh-hell", nl: "boerenbridge", sv: "plump", ja: "oh-hell", ko: "oh-hell" },
     blurb: {
       en: "Bid exactly how many tricks you'll take: one too many is as bad as one too few. Also known as Plump and Boerenbridge.",
       es: "Apuesta cuántas bazas vas a ganar: una de más es tan malo como una de menos.",
@@ -1620,6 +1836,7 @@ export const games: Game[] = [
       nl: "Bied precies hoeveel slagen je haalt: één te veel is net zo erg als één te weinig.",
       sv: "Bjud exakt hur många stick du tar: ett för mycket är lika illa som ett för lite.",
       ja: "取るトリック数をぴったり宣言。1つ多くても少なくても失敗です。プランプ、ボーレンブリッジとも呼ばれます。",
+      ko: "딸 트릭 수를 정확히 비딩해요: 하나 많아도 하나 적어도 똑같이 꽝. 플럼프, 부렌브리지라고도 해요.",
     },
   },
   {
@@ -1627,8 +1844,8 @@ export const games: Game[] = [
     art: "batak",
     category: "cards",
     daily: true,
-    name: { en: "Batak", es: "Batak", pt: "Batak", tr: "Batak", fr: "Batak", de: "Batak", it: "Batak", pl: "Batak", nl: "Batak", sv: "Batak", ja: "バタク" },
-    slug: { en: "batak", es: "batak", pt: "batak", tr: "batak", fr: "batak", de: "batak", it: "batak", pl: "batak", nl: "batak", sv: "batak", ja: "batak" },
+    name: { en: "Batak", es: "Batak", pt: "Batak", tr: "Batak", fr: "Batak", de: "Batak", it: "Batak", pl: "Batak", nl: "Batak", sv: "Batak", ja: "バタク", ko: "바탁" },
+    slug: { en: "batak", es: "batak", pt: "batak", tr: "batak", fr: "batak", de: "batak", it: "batak", pl: "batak", nl: "batak", sv: "batak", ja: "batak", ko: "batak" },
     blurb: {
       en: "Win the auction, name trumps and take your tricks.",
       es: "Gana la subasta, elige el triunfo y haz tus bazas.",
@@ -1641,6 +1858,7 @@ export const games: Game[] = [
       nl: "Win de bieding, kies troef en haal je slagen binnen.",
       sv: "Vinn budgivningen, välj trumf och ta dina stick.",
       ja: "競りに勝って、切り札を宣言し、トリックを取ろう。",
+      ko: "경매에서 이기고 으뜸패를 정해 트릭을 따요.",
     },
   },
   {
@@ -1648,8 +1866,8 @@ export const games: Game[] = [
     art: "farkle",
     category: "board",
     daily: true,
-    name: { en: "Farkle", es: "Farkle", pt: "Farkle", tr: "Farkle", fr: "Farkle", de: "Farkle", it: "Farkle", pl: "Farkle", nl: "Farkle", sv: "Farkle", ja: "ファークル" },
-    slug: { en: "farkle", es: "farkle", pt: "farkle", tr: "farkle", fr: "farkle", de: "farkle", it: "farkle", pl: "farkle", nl: "farkle", sv: "farkle", ja: "farkle" },
+    name: { en: "Farkle", es: "Farkle", pt: "Farkle", tr: "Farkle", fr: "Farkle", de: "Farkle", it: "Farkle", pl: "Farkle", nl: "Farkle", sv: "Farkle", ja: "ファークル", ko: "파클" },
+    slug: { en: "farkle", es: "farkle", pt: "farkle", tr: "farkle", fr: "farkle", de: "farkle", it: "farkle", pl: "farkle", nl: "farkle", sv: "farkle", ja: "farkle", ko: "farkle" },
     blurb: {
       en: "Roll six dice, push your luck and race Hops to 10,000.",
       es: "Tira seis dados, arriésgate y gana a Hops la carrera a 10.000.",
@@ -1662,14 +1880,15 @@ export const games: Game[] = [
       nl: "Gooi zes dobbelstenen, zet alles op één kaart en race Hops naar 10.000.",
       sv: "Slå sex tärningar, våga lite till och tävla mot Hops till 10 000.",
       ja: "サイコロ6つを振って、運試し。Hopsより先に10,000点！",
+      ko: "주사위 여섯 개를 굴리고 운을 시험하며 홉스와 10,000점 경주.",
     },
   },
   {
     id: "okey",
     art: "okey",
     category: "board",
-    name: { en: "Okey", es: "Okey", pt: "Okey", tr: "Okey", fr: "Okey", de: "Okey", it: "Okey", pl: "Okey", nl: "Okey", sv: "Okey", ja: "オーケイ" },
-    slug: { en: "okey", es: "okey", pt: "okey", tr: "okey", fr: "okey", de: "okey", it: "okey", pl: "okey", nl: "okey", sv: "okey", ja: "okey" },
+    name: { en: "Okey", es: "Okey", pt: "Okey", tr: "Okey", fr: "Okey", de: "Okey", it: "Okey", pl: "Okey", nl: "Okey", sv: "Okey", ja: "オーケイ", ko: "오케이" },
+    slug: { en: "okey", es: "okey", pt: "okey", tr: "okey", fr: "okey", de: "okey", it: "okey", pl: "okey", nl: "okey", sv: "okey", ja: "okey", ko: "okey" },
     blurb: {
       en: "Make runs and groups with your 14 tiles and beat Hops' pond friends.",
       es: "Forma escaleras y grupos con tus 14 fichas y gana a los amigos de Hops.",
@@ -1682,6 +1901,29 @@ export const games: Game[] = [
       nl: "Maak reeksen en sets met je 14 stenen en versla de vijvervrienden van Hops.",
       sv: "Bygg sviter och grupper med dina 14 brickor och slå Hops vänner från dammen.",
       ja: "14枚のタイルでランとグループを作り、Hopsの池の仲間に勝とう。",
+      ko: "타일 14개로 연속과 묶음을 만들어 홉스의 친구들을 이겨요.",
+    },
+  },
+  {
+    id: "okey101",
+    art: "okey101",
+    category: "board",
+    // Ahrefs TR (Nov 2026): 101 okey / 101 oyna / 101 nasıl oynanır 13K KD 0
+    name: { en: "101 Okey", es: "101 Okey", pt: "101 Okey", tr: "101 Okey", fr: "101 Okey", de: "101 Okey", it: "101 Okey", pl: "101 Okey", nl: "101 Okey", sv: "101 Okey", ja: "101オーケイ", ko: "101 오케이" },
+    slug: { en: "101-okey", es: "101-okey", pt: "101-okey", tr: "101-okey", fr: "101-okey", de: "101-okey", it: "101-okey", pl: "101-okey", nl: "101-okey", sv: "101-okey", ja: "101-okey", ko: "101-okey" },
+    blurb: {
+      en: "Open with 101 points, lay your melds on the table and go out first. Solo or with a partner.",
+      es: "Abre con 101 puntos, baja tus combinaciones a la mesa y termina primero. Individual o en parejas.",
+      pt: "Abra com 101 pontos, baixe seus jogos na mesa e bata primeiro. Individual ou em duplas.",
+      tr: "101 puanla el aç, perlerini masaya diz, eli ilk sen bitir. Tekli ya da eşli.",
+      fr: "Ouvrez avec 101 points, posez vos combinaisons et finissez le premier. En solo ou en équipe.",
+      de: "Eröffne mit 101 Punkten, leg deine Kombinationen aus und werde zuerst fertig. Einzeln oder zu zweit.",
+      it: "Apri con 101 punti, cala le combinazioni sul tavolo e chiudi per primo. Da solo o in coppia.",
+      pl: "Otwórz 101 punktami, wyłóż układy na stół i skończ pierwszy. Solo albo w parach.",
+      nl: "Open met 101 punten, leg je combinaties op tafel en ga als eerste uit. Solo of als koppel.",
+      sv: "Öppna med 101 poäng, lägg ut kombinationerna på bordet och gå ut först. Solo eller i par.",
+      ja: "101点で開いて役を場に並べ、先に上がろう。個人戦でもペア戦でも。",
+      ko: "101점으로 등록하고 조합을 내려놓아 먼저 끝내요. 개인전도 팀전도 돼요.",
     },
   },
   {
@@ -1690,8 +1932,8 @@ export const games: Game[] = [
     category: "cards",
     daily: true,
     original: true,
-    name: { en: "Golf Solitaire", es: "Solitario Golf", pt: "Paciência Golfe", tr: "Golf Solitaire", fr: "Solitaire Golf", de: "Golf-Solitär", it: "Solitario Golf", pl: "Pasjans Golf", nl: "Golf patience", sv: "Golfpatiens", ja: "ゴルフソリティア" },
-    slug: { en: "golf-solitaire", es: "solitario-golf", pt: "paciencia-golfe", tr: "golf-solitaire", fr: "solitaire-golf", de: "golf-solitaer", it: "solitario-golf", pl: "pasjans-golf", nl: "golf-patience", sv: "golfpatiens", ja: "golf-solitaire" },
+    name: { en: "Golf Solitaire", es: "Solitario Golf", pt: "Paciência Golfe", tr: "Golf Solitaire", fr: "Solitaire Golf", de: "Golf-Solitär", it: "Solitario Golf", pl: "Pasjans Golf", nl: "Golf patience", sv: "Golfpatiens", ja: "ゴルフソリティア", ko: "골프 솔리테어" },
+    slug: { en: "golf-solitaire", es: "solitario-golf", pt: "paciencia-golfe", tr: "golf-solitaire", fr: "solitaire-golf", de: "golf-solitaer", it: "solitario-golf", pl: "pasjans-golf", nl: "golf-patience", sv: "golfpatiens", ja: "golf-solitaire", ko: "golf-solitaire" },
     blurb: {
       en: "Play cards one higher or lower and clear seven columns in nine holes.",
       es: "Juega cartas una más alta o más baja y despeja siete columnas en nueve hoyos.",
@@ -1704,6 +1946,7 @@ export const games: Game[] = [
       nl: "Speel kaarten één hoger of lager en ruim zeven kolommen op in negen holes.",
       sv: "Spela kort ett steg högre eller lägre och rensa sju kolumner på nio hål.",
       ja: "1つ上か下のカードを出して、9ホールで7列を片づけよう。",
+      ko: "하나 높거나 낮은 카드를 내며 9홀 동안 일곱 열을 비워요.",
     },
   },
   {
@@ -1712,8 +1955,8 @@ export const games: Game[] = [
     category: "cards",
     daily: true,
     original: true,
-    name: { en: "TriPeaks Solitaire", es: "Solitario TriPeaks", pt: "Paciência TriPeaks", tr: "TriPeaks Solitaire", fr: "Solitaire TriPeaks", de: "TriPeaks-Solitär", it: "Solitario TriPeaks", pl: "Pasjans TriPeaks", nl: "TriPeaks patience", sv: "TriPeaks-patiens", ja: "トライピークス" },
-    slug: { en: "tripeaks-solitaire", es: "solitario-tripeaks", pt: "paciencia-tripeaks", tr: "tripeaks-solitaire", fr: "solitaire-tripeaks", de: "tripeaks-solitaer", it: "solitario-tripeaks", pl: "pasjans-tripeaks", nl: "tripeaks-patience", sv: "tripeaks-patiens", ja: "tripeaks" },
+    name: { en: "TriPeaks Solitaire", es: "Solitario TriPeaks", pt: "Paciência TriPeaks", tr: "TriPeaks Solitaire", fr: "Solitaire TriPeaks", de: "TriPeaks-Solitär", it: "Solitario TriPeaks", pl: "Pasjans TriPeaks", nl: "TriPeaks patience", sv: "TriPeaks-patiens", ja: "トライピークス", ko: "트라이픽스 솔리테어" },
+    slug: { en: "tripeaks-solitaire", es: "solitario-tripeaks", pt: "paciencia-tripeaks", tr: "tripeaks-solitaire", fr: "solitaire-tripeaks", de: "tripeaks-solitaer", it: "solitario-tripeaks", pl: "pasjans-tripeaks", nl: "tripeaks-patience", sv: "tripeaks-patiens", ja: "tripeaks", ko: "tripeaks-solitaire" },
     blurb: {
       en: "Play cards one higher or lower in long runs and clear all three peaks.",
       es: "Encadena cartas una más alta o más baja y despeja los tres picos.",
@@ -1726,6 +1969,7 @@ export const games: Game[] = [
       nl: "Speel kaarten één hoger of lager in lange reeksen en ruim alle drie de pieken op.",
       sv: "Spela kort ett steg högre eller lägre i långa sviter och rensa alla tre topparna.",
       ja: "1つ上か下のカードを長く連ねて、3つの山をすべてクリア。",
+      ko: "하나 높거나 낮은 카드를 길게 이어 세 봉우리를 모두 비워요.",
     },
   },
   {
@@ -1733,8 +1977,8 @@ export const games: Game[] = [
     art: "backgammon",
     category: "board",
     original: true,
-    name: { en: "Backgammon", es: "Backgammon", pt: "Gamão", tr: "Tavla", fr: "Backgammon", de: "Backgammon", it: "Backgammon", pl: "Tryktrak", nl: "Backgammon", sv: "Backgammon", ja: "バックギャモン" },
-    slug: { en: "backgammon", es: "backgammon", pt: "gamao", tr: "tavla", fr: "backgammon", de: "backgammon", it: "backgammon", pl: "tryktrak", nl: "backgammon", sv: "backgammon", ja: "backgammon" },
+    name: { en: "Backgammon", es: "Backgammon", pt: "Gamão", tr: "Tavla", fr: "Backgammon", de: "Backgammon", it: "Backgammon", pl: "Tryktrak", nl: "Backgammon", sv: "Backgammon", ja: "バックギャモン", ko: "백가몬" },
+    slug: { en: "backgammon", es: "backgammon", pt: "gamao", tr: "tavla", fr: "backgammon", de: "backgammon", it: "backgammon", pl: "tryktrak", nl: "backgammon", sv: "backgammon", ja: "backgammon", ko: "backgammon" },
     blurb: {
       en: "Race your 15 checkers home, hit blots and turn the cube.",
       es: "Lleva tus 15 fichas a casa, come las sueltas y dobla la apuesta.",
@@ -1747,6 +1991,7 @@ export const games: Game[] = [
       nl: "Breng je 15 stenen thuis, sla blote stenen en draai de dubbelsteen.",
       sv: "Kör hem dina 15 brickor, slå ut ensamma brickor och dubblera med kuben.",
       ja: "15個の駒をホームまで運ぼう。相手の1個だけの駒を攻めて、ダブリングキューブで勝負！",
+      ko: "말 15개를 집으로 보내고 혼자 있는 말을 치고 큐브를 돌려요.",
     },
   },
   {
@@ -1754,8 +1999,8 @@ export const games: Game[] = [
     art: "yatzy",
     category: "board",
     daily: true,
-    name: { en: "Yatzy", es: "Yatzy", pt: "Yatzy", tr: "Yatzy", fr: "Yams", de: "Yatzy", it: "Yatzy", pl: "Yatzy", nl: "Yatzy", sv: "Yatzy", ja: "ヤッツィー" },
-    slug: { en: "yatzy", es: "yatzy", pt: "yatzy", tr: "yatzy", fr: "yams", de: "yatzy", it: "yatzy", pl: "yatzy", nl: "yatzy", sv: "yatzy", ja: "yatzy" },
+    name: { en: "Yatzy", es: "Yatzy", pt: "Yatzy", tr: "Yatzy", fr: "Yams", de: "Yatzy", it: "Yatzy", pl: "Yatzy", nl: "Yatzy", sv: "Yatzy", ja: "ヤッツィー", ko: "야추" },
+    slug: { en: "yatzy", es: "yatzy", pt: "yatzy", tr: "yatzy", fr: "yams", de: "yatzy", it: "yatzy", pl: "yatzy", nl: "yatzy", sv: "yatzy", ja: "yatzy", ko: "yatzy" },
     blurb: {
       en: "Five dice, three rolls, thirteen boxes: fill your sheet and outscore Hops.",
       es: "Cinco dados, tres tiradas, trece casillas: llena tu hoja y gana a Hops.",
@@ -1768,14 +2013,15 @@ export const games: Game[] = [
       nl: "Vijf dobbelstenen, drie worpen, dertien vakjes: vul je blad en versla Hops.",
       sv: "Fem tärningar, tre kast, tretton rutor: fyll i protokollet och slå Hops på poäng.",
       ja: "サイコロ5個、振るのは3回まで、13の欄。スコアシートを埋めてHopsに差をつけよう。",
+      ko: "주사위 다섯 개, 세 번 굴리기, 13칸: 점수표를 채워 홉스를 이겨요.",
     },
   },
   {
     id: "morris",
     art: "morris",
     category: "board",
-    name: { en: "Nine Men's Morris", es: "Juego del Molino", pt: "Trilha", tr: "Dokuz Taş", fr: "Jeu du Moulin", de: "Mühle", it: "Mulino", pl: "Młynek", nl: "Molenspel", sv: "Kvarn", ja: "ナインメンズモリス" },
-    slug: { en: "nine-mens-morris", es: "juego-del-molino", pt: "trilha", tr: "dokuz-tas", fr: "jeu-du-moulin", de: "muehle", it: "mulino", pl: "mlynek", nl: "molenspel", sv: "kvarn", ja: "nine-mens-morris" },
+    name: { en: "Nine Men's Morris", es: "Juego del Molino", pt: "Trilha", tr: "Dokuz Taş", fr: "Jeu du Moulin", de: "Mühle", it: "Mulino", pl: "Młynek", nl: "Molenspel", sv: "Kvarn", ja: "ナインメンズモリス", ko: "나인 멘스 모리스" },
+    slug: { en: "nine-mens-morris", es: "juego-del-molino", pt: "trilha", tr: "dokuz-tas", fr: "jeu-du-moulin", de: "muehle", it: "mulino", pl: "mlynek", nl: "molenspel", sv: "kvarn", ja: "nine-mens-morris", ko: "nine-mens-morris" },
     blurb: {
       en: "Make three in a row to take a piece. Leave Hops with two.",
       es: "Haz tres en línea para quitar una ficha. Deja a Hops con dos.",
@@ -1788,14 +2034,15 @@ export const games: Game[] = [
       nl: "Maak drie op een rij om een steen te pakken. Laat Hops met twee achter.",
       sv: "Gör tre i rad och ta en bricka. Lämna Hops med två.",
       ja: "3つ並べて相手の駒を取ろう。Hopsの駒を2つにすれば勝ちです。",
+      ko: "셋을 이어 말을 잡아요. 홉스를 두 개만 남기세요.",
     },
   },
   {
     id: "dotsandboxes",
     art: "dotsandboxes",
     category: "board",
-    name: { en: "Dots and Boxes", es: "Timbiriche", pt: "Jogo dos Pontinhos", tr: "Kutu Kapmaca", fr: "Pipopipette", de: "Käsekästchen", it: "Punti e quadrati", pl: "Kropki i kreski", nl: "Kamertje verhuren", sv: "Prickar och streck", ja: "ドット・アンド・ボックス" },
-    slug: { en: "dots-and-boxes", es: "timbiriche", pt: "jogo-dos-pontinhos", tr: "kutu-kapmaca", fr: "pipopipette", de: "kaesekaestchen", it: "punti-e-quadrati", pl: "kropki-i-kreski", nl: "kamertje-verhuren", sv: "prickar-och-streck", ja: "dots-and-boxes" },
+    name: { en: "Dots and Boxes", es: "Timbiriche", pt: "Jogo dos Pontinhos", tr: "Kutu Kapmaca", fr: "Pipopipette", de: "Käsekästchen", it: "Punti e quadrati", pl: "Kropki i kreski", nl: "Kamertje verhuren", sv: "Prickar och streck", ja: "ドット・アンド・ボックス", ko: "점 잇기 땅따먹기" },
+    slug: { en: "dots-and-boxes", es: "timbiriche", pt: "jogo-dos-pontinhos", tr: "kutu-kapmaca", fr: "pipopipette", de: "kaesekaestchen", it: "punti-e-quadrati", pl: "kropki-i-kreski", nl: "kamertje-verhuren", sv: "prickar-och-streck", ja: "dots-and-boxes", ko: "dots-and-boxes" },
     blurb: {
       en: "Draw lines, close boxes and claim the most squares.",
       es: "Traza líneas, cierra cajas y quédate con la mayoría.",
@@ -1808,6 +2055,7 @@ export const games: Game[] = [
       nl: "Trek lijnen, sluit hokjes en verover de meeste vierkantjes.",
       sv: "Dra streck, stäng rutor och ta flest rutor.",
       ja: "線を引いて四角を閉じ、いちばん多くのマスを取ろう。",
+      ko: "선을 긋고 상자를 닫아 가장 많은 칸을 차지해요.",
     },
   },
   {
@@ -1815,8 +2063,8 @@ export const games: Game[] = [
     art: "cribbage",
     category: "cards",
     original: true,
-    name: { en: "Cribbage", es: "Cribbage", pt: "Cribbage", tr: "Cribbage", fr: "Cribbage", de: "Cribbage", it: "Cribbage", pl: "Cribbage", nl: "Cribbage", sv: "Cribbage", ja: "クリベッジ" },
-    slug: { en: "cribbage", es: "cribbage", pt: "cribbage", tr: "cribbage", fr: "cribbage", de: "cribbage", it: "cribbage", pl: "cribbage", nl: "cribbage", sv: "cribbage", ja: "cribbage" },
+    name: { en: "Cribbage", es: "Cribbage", pt: "Cribbage", tr: "Cribbage", fr: "Cribbage", de: "Cribbage", it: "Cribbage", pl: "Cribbage", nl: "Cribbage", sv: "Cribbage", ja: "クリベッジ", ko: "크리비지" },
+    slug: { en: "cribbage", es: "cribbage", pt: "cribbage", tr: "cribbage", fr: "cribbage", de: "cribbage", it: "cribbage", pl: "cribbage", nl: "cribbage", sv: "cribbage", ja: "cribbage", ko: "cribbage" },
     blurb: {
       en: "Fifteen two, fifteen four: peg your way to 121 before Hops.",
       es: "Quince dos, quince cuatro: llega a 121 antes que Hops.",
@@ -1829,14 +2077,15 @@ export const games: Game[] = [
       nl: "Vijftien twee, vijftien vier: zet je pin als eerste op 121, vóór Hops.",
       sv: "Femton två, femton fyra: flytta pinnarna till 121 före Hops.",
       ja: "「フィフティーン・ツー、フィフティーン・フォー」と数えて、Hopsより先に121点まで進もう。",
+      ko: "피프틴 투, 피프틴 포: 홉스보다 먼저 121점까지.",
     },
   },
   {
     id: "pinochle",
     art: "pinochle",
     category: "cards",
-    name: { en: "Pinochle", es: "Pinochle", pt: "Pinochle", tr: "Pinochle", fr: "Pinochle", de: "Pinochle", it: "Pinochle", pl: "Pinochle", nl: "Pinochle", sv: "Pinochle", ja: "ピノクル" },
-    slug: { en: "pinochle", es: "pinochle", pt: "pinochle", tr: "pinochle", fr: "pinochle", de: "pinochle", it: "pinochle", pl: "pinochle", nl: "pinochle", sv: "pinochle", ja: "pinochle" },
+    name: { en: "Pinochle", es: "Pinochle", pt: "Pinochle", tr: "Pinochle", fr: "Pinochle", de: "Pinochle", it: "Pinochle", pl: "Pinochle", nl: "Pinochle", sv: "Pinochle", ja: "ピノクル", ko: "피노클" },
+    slug: { en: "pinochle", es: "pinochle", pt: "pinochle", tr: "pinochle", fr: "pinochle", de: "pinochle", it: "pinochle", pl: "pinochle", nl: "pinochle", sv: "pinochle", ja: "pinochle", ko: "pinochle" },
     blurb: {
       en: "Bid, meld and take your counters with Shelly against Hops and Pip.",
       es: "Puja, canta y gana puntos con Shelly contra Hops y Pip.",
@@ -1849,14 +2098,15 @@ export const games: Game[] = [
       nl: "Bied, meld en pak je punten met Shelly tegen Hops en Pip.",
       sv: "Buda, melda och ta hem dina poängkort med Shelly mot Hops och Pip.",
       ja: "ShellyとペアでHopsとPipに挑戦。ビッドしてメルドを作り、カウンターを取ろう。",
+      ko: "셸리와 함께 홉스와 핍을 상대로 비딩하고 멜드하고 점수 카드를 따요.",
     },
   },
   {
     id: "burraco",
     art: "burraco",
     category: "cards",
-    name: { en: "Burraco", es: "Burraco", pt: "Buraco", tr: "Burraco", fr: "Burraco", de: "Burraco", it: "Burraco", pl: "Burraco", nl: "Burraco", sv: "Burraco", ja: "ブラッコ" },
-    slug: { en: "burraco", es: "burraco", pt: "buraco", tr: "burraco", fr: "burraco", de: "burraco", it: "burraco", pl: "burraco", nl: "burraco", sv: "burraco", ja: "burraco" },
+    name: { en: "Burraco", es: "Burraco", pt: "Buraco", tr: "Burraco", fr: "Burraco", de: "Burraco", it: "Burraco", pl: "Burraco", nl: "Burraco", sv: "Burraco", ja: "ブラッコ", ko: "부라코" },
+    slug: { en: "burraco", es: "burraco", pt: "buraco", tr: "burraco", fr: "burraco", de: "burraco", it: "burraco", pl: "burraco", nl: "burraco", sv: "burraco", ja: "burraco", ko: "burraco" },
     blurb: {
       en: "Meld runs and sets, build a burraco and go out before Hops.",
       es: "Baja escaleras y tríos, haz un burraco y cierra antes que Hops.",
@@ -1869,14 +2119,15 @@ export const games: Game[] = [
       nl: "Leg reeksen en sets neer, bouw een burraco en ga uit vóór Hops.",
       sv: "Lägg sviter och grupper, bygg en burraco och gå ut före Hops.",
       ja: "ランとセットを作り、ブラッコを完成させて、Hopsより先に上がろう。",
+      ko: "연속과 세트를 내려놓고 부라코를 만들어 홉스보다 먼저 나가요.",
     },
   },
   {
     id: "scala40",
     art: "scala40",
     category: "cards",
-    name: { en: "Scala 40", es: "Scala 40", pt: "Scala 40", tr: "Scala 40", fr: "Scala 40", de: "Scala 40", it: "Scala 40", pl: "Scala 40", nl: "Scala 40", sv: "Scala 40", ja: "スカラ40" },
-    slug: { en: "scala-40", es: "scala-40", pt: "scala-40", tr: "scala-40", fr: "scala-40", de: "scala-40", it: "scala-40", pl: "scala-40", nl: "scala-40", sv: "scala-40", ja: "scala-40" },
+    name: { en: "Scala 40", es: "Scala 40", pt: "Scala 40", tr: "Scala 40", fr: "Scala 40", de: "Scala 40", it: "Scala 40", pl: "Scala 40", nl: "Scala 40", sv: "Scala 40", ja: "スカラ40", ko: "스칼라 40" },
+    slug: { en: "scala-40", es: "scala-40", pt: "scala-40", tr: "scala-40", fr: "scala-40", de: "scala-40", it: "scala-40", pl: "scala-40", nl: "scala-40", sv: "scala-40", ja: "scala-40", ko: "scala-40" },
     blurb: {
       en: "Open with 40 points, add to any meld and go out before Hops.",
       es: "Abre con 40 puntos, añade a cualquier combinación y cierra antes que Hops.",
@@ -1889,14 +2140,15 @@ export const games: Game[] = [
       nl: "Open met 40 punten, leg aan bij elke combinatie en ga uit vóór Hops.",
       sv: "Lägg ut med 40 poäng, bygg på vilken kombination som helst och gå ut före Hops.",
       ja: "40点以上で最初のメルドを出し、どのメルドにも追加して、Hopsより先に上がろう。",
+      ko: "40점으로 등록하고 아무 조합에나 붙여 홉스보다 먼저 나가요.",
     },
   },
   {
     id: "machiavelli",
     art: "machiavelli",
     category: "cards",
-    name: { en: "Machiavelli", es: "Machiavelli", pt: "Machiavelli", tr: "Machiavelli", fr: "Machiavelli", de: "Machiavelli", it: "Machiavelli", pl: "Machiavelli", nl: "Machiavelli", sv: "Machiavelli", ja: "マキャベリ" },
-    slug: { en: "machiavelli", es: "machiavelli", pt: "machiavelli", tr: "machiavelli", fr: "machiavelli", de: "machiavelli", it: "machiavelli", pl: "machiavelli", nl: "machiavelli", sv: "machiavelli", ja: "machiavelli" },
+    name: { en: "Machiavelli", es: "Machiavelli", pt: "Machiavelli", tr: "Machiavelli", fr: "Machiavelli", de: "Machiavelli", it: "Machiavelli", pl: "Machiavelli", nl: "Machiavelli", sv: "Machiavelli", ja: "マキャベリ", ko: "마키아벨리" },
+    slug: { en: "machiavelli", es: "machiavelli", pt: "machiavelli", tr: "machiavelli", fr: "machiavelli", de: "machiavelli", it: "machiavelli", pl: "machiavelli", nl: "machiavelli", sv: "machiavelli", ja: "machiavelli", ko: "machiavelli" },
     blurb: {
       en: "Take the shared table apart, rebuild it and empty your hand before Hops.",
       es: "Desarma la mesa compartida, reconstrúyela y vacía tu mano antes que Hops.",
@@ -1909,14 +2161,15 @@ export const games: Game[] = [
       nl: "Haal de gedeelde tafel uit elkaar, bouw hem opnieuw op en speel je hand leeg vóór Hops.",
       sv: "Plocka isär det gemensamma bordet, bygg upp det igen och töm handen före Hops.",
       ja: "場の共有テーブルをバラして組み直し、Hopsより先に手札をなくそう。",
+      ko: "테이블의 조합을 풀어 다시 짜고 홉스보다 먼저 손패를 비워요.",
     },
   },
   {
     id: "briscola",
     art: "briscola",
     category: "cards",
-    name: { en: "Briscola", es: "Briscola", pt: "Briscola", tr: "Briscola", fr: "Briscola", de: "Briscola", it: "Briscola", pl: "Briscola", nl: "Briscola", sv: "Briscola", ja: "ブリスコラ" },
-    slug: { en: "briscola", es: "briscola", pt: "briscola", tr: "briscola", fr: "briscola", de: "briscola", it: "briscola", pl: "briscola", nl: "briscola", sv: "briscola", ja: "briscola" },
+    name: { en: "Briscola", es: "Briscola", pt: "Briscola", tr: "Briscola", fr: "Briscola", de: "Briscola", it: "Briscola", pl: "Briscola", nl: "Briscola", sv: "Briscola", ja: "ブリスコラ", ko: "브리스콜라" },
+    slug: { en: "briscola", es: "briscola", pt: "briscola", tr: "briscola", fr: "briscola", de: "briscola", it: "briscola", pl: "briscola", nl: "briscola", sv: "briscola", ja: "briscola", ko: "briscola" },
     blurb: {
       en: "The Italian trick-taking classic: win tricks, grab the Aces and Threes, and let a tiny trump beat a giant Ace.",
       es: "El clásico italiano de bazas: gana bazas, quédate los Ases y los Treses y deja que un triunfo pequeño venza a un As.",
@@ -1929,14 +2182,81 @@ export const games: Game[] = [
       nl: "De Italiaanse slagenklassieker: win slagen, pak de azen en drieën en laat een kleine troef een grote aas verslaan.",
       sv: "Den italienska stickspelsklassikern: vinn stick, kapa åt dig essen och treorna och låt en liten trumf slå ett stort ess.",
       ja: "イタリアの定番トリックテイキング。トリックを取り、エースと3を集め、小さな切り札で大きなエースを打ち負かそう。",
+      ko: "이탈리아 트릭 테이킹 고전: 트릭을 이기고 에이스와 3을 챙기고, 작은 으뜸패로 큰 에이스를 꺾어요.",
+    },
+  },
+  {
+    id: "koikoi",
+    art: "koikoi",
+    category: "cards",
+    // Ahrefs JP 21 Nov 2026: 花札 58K a month KD 10, こいこい 10K KD 10, 花札 ルール 7.0K KD 8
+    name: { en: "Koi-Koi", es: "Koi-Koi", pt: "Koi-Koi", tr: "Koi-Koi", fr: "Koi-Koi", de: "Koi-Koi", it: "Koi-Koi", pl: "Koi-Koi", nl: "Koi-Koi", sv: "Koi-Koi", ja: "花札 こいこい", ko: "하나후다 코이코이" },
+    slug: { en: "koi-koi", es: "koi-koi", pt: "koi-koi", tr: "koi-koi", fr: "koi-koi", de: "koi-koi", it: "koi-koi", pl: "koi-koi", nl: "koi-koi", sv: "koi-koi", ja: "hanafuda", ko: "koi-koi" },
+    blurb: {
+      en: "Japan's flower-card game: match the months, build sets, then stop or call koi-koi against Hops.",
+      es: "El juego japonés de cartas de flores: junta meses, forma combinaciones y plántate o canta koi-koi contra Hops.",
+      pt: "O jogo japonês de cartas de flores: junte os meses, forme combinações e pare ou peça koi-koi contra o Hops.",
+      tr: "Japonya'nın çiçek kartı oyunu: ayları eşleştir, setler yap, sonra Hops'a karşı dur ya da koi-koi de.",
+      fr: "Le jeu japonais des cartes à fleurs : associez les mois, réunissez des combinaisons, puis arrêtez ou annoncez koi-koi contre Hops.",
+      de: "Japans Blumenkartenspiel: Monate zusammenlegen, Kombinationen sammeln, dann aufhören oder Koi-Koi rufen, gegen Hops.",
+      it: "Il gioco giapponese delle carte dei fiori: abbina i mesi, fai combinazioni, poi fermati o di' koi-koi contro Hops.",
+      pl: "Japońska gra w karty kwiatowe: łącz miesiące, zbieraj układy, a potem stop albo koi-koi przeciwko Hopsowi.",
+      nl: "Het Japanse bloemenkaartspel: combineer maanden, verzamel combinaties en stop of roep koi-koi tegen Hops.",
+      sv: "Japans blomkortsspel: para ihop månader, samla kombinationer och stanna eller säg koi-koi mot Hops.",
+      ja: "同じ月の札を合わせて役をそろえよう。Hopsと「こいこい」か「勝負」か。",
+      ko: "같은 달의 꽃을 맞춰 족보를 모아요. Hops와 코이코이냐 멈추기냐.",
+    },
+  },
+  {
+    id: "karuta",
+    art: "karuta",
+    category: "cards",
+    // Ahrefs 17/21 Nov 2026: JP 百人一首 66K KD 14, かるた 4.5K KD 14 (other markets: see the project doc gamelake-ja-ko-game-demand)
+    name: { en: "Hyakunin Isshu Karuta", es: "Karuta Hyakunin Isshu", pt: "Karuta Hyakunin Isshu", tr: "Hyakunin Isshu Karuta", fr: "Karuta Hyakunin Isshu", de: "Hyakunin Isshu Karuta", it: "Karuta Hyakunin Isshu", pl: "Karuta Hyakunin Isshu", nl: "Hyakunin Isshu Karuta", sv: "Hyakunin Isshu Karuta", ja: "百人一首", ko: "백인일수 카루타" },
+    slug: { en: "hyakunin-isshu", es: "hyakunin-isshu", pt: "hyakunin-isshu", tr: "hyakunin-isshu", fr: "hyakunin-isshu", de: "hyakunin-isshu", it: "hyakunin-isshu", pl: "hyakunin-isshu", nl: "hyakunin-isshu", sv: "hyakunin-isshu", ja: "hyakunin-isshu", ko: "hyakunin-isshu" },
+    blurb: {
+      en: "The Japanese poem card game: hear the first lines, find the card with the ending and grab it before Hops.",
+      es: "El juego de cartas de poemas japonés: escucha los primeros versos, busca la carta con el final y tómala antes que Hops.",
+      pt: "O jogo de cartas de poemas japonês: ouça os primeiros versos, ache a carta com o final e pegue antes do Hops.",
+      tr: "Japon şiir kartı oyunu: ilk dizeleri dinle, sonunu taşıyan kartı bul ve Hops'tan önce kap.",
+      fr: "Le jeu de cartes de poèmes japonais : écoutez les premiers vers, trouvez la carte de la fin et attrapez-la avant Hops.",
+      de: "Das japanische Gedichtkartenspiel: Hör die ersten Zeilen, finde die Karte mit dem Ende und schnapp sie dir vor Hops.",
+      it: "Il gioco di carte di poesie giapponese: ascolta i primi versi, trova la carta con la fine e prendila prima di Hops.",
+      pl: "Japońska gra karciana z wierszami: posłuchaj pierwszych wersów, znajdź kartę z zakończeniem i złap ją przed Hopsem.",
+      nl: "Het Japanse gedichtenkaartspel: hoor de eerste regels, zoek de kaart met het einde en pak hem vóór Hops.",
+      sv: "Det japanska diktkortspelet: hör de första raderna, hitta kortet med slutet och ta det före Hops.",
+      ja: "上の句を聞いて下の句の札を取る、百人一首のかるた。Hopsと早取り勝負。",
+      ko: "앞 구절을 듣고 뒷구절 패를 집는 백인일수 카루타. Hops와 빠른 손 대결.",
+    },
+  },
+  {
+    id: "daifugo",
+    art: "daifugo",
+    category: "cards",
+    // Ahrefs 21 Nov 2026: JP 大富豪 32K KD 8 (+オンライン 2.9K, 無料 1.6K); US president card game 1.1K KD 4; elsewhere under 900
+    name: { en: "President", es: "Presidente", pt: "Presidente", tr: "Başkan", fr: "Président", de: "Präsident", it: "Presidente", pl: "Prezydent", nl: "Presidenten", sv: "President", ja: "大富豪", ko: "대부호" },
+    slug: { en: "president-card-game", es: "presidente", pt: "presidente", tr: "baskan", fr: "president", de: "praesident", it: "presidente", pl: "prezydent", nl: "presidenten", sv: "president", ja: "daifugo", ko: "president-card-game" },
+    blurb: {
+      en: "The climbing card game: beat every play, cut with an 8, start a revolution and finish first to be President.",
+      es: "El juego de cartas de subir: supera cada jugada, corta con un 8, haz una revolución y termina primero para ser Presidente.",
+      pt: "O jogo de cartas de subir: supere cada jogada, corte com um 8, faça uma revolução e termine primeiro para ser Presidente.",
+      tr: "Tırmanma kart oyunu: her hamleyi geç, 8 ile kes, devrim yap ve ilk bitirip Başkan ol.",
+      fr: "Le jeu de cartes où l'on monte : battez chaque coup, coupez au 8, lancez une révolution et finissez premier pour être Président.",
+      de: "Das Kletter-Kartenspiel: jeden Zug überbieten, mit der 8 abräumen, Revolution starten und als Erster Präsident werden.",
+      it: "Il gioco di carte a salire: batti ogni giocata, taglia con l'8, fai la rivoluzione e finisci per primo per essere Presidente.",
+      pl: "Karciana wspinaczka: przebijaj każde zagranie, tnij ósemką, zrób rewolucję i skończ pierwszy, by zostać Prezydentem.",
+      nl: "Het klimkaartspel: overtroef elke zet, veeg met een 8, start een revolutie en word als eerste President.",
+      sv: "Klätterkortspelet: slå varje drag, rensa med en åtta, starta en revolution och bli President först.",
+      ja: "場より強い札を出して手札をなくそう。8切りと革命ありで、目指すは大富豪。",
+      ko: "판보다 센 카드를 내서 손패를 비워요. 8 끊기와 혁명으로 대부호를 노려요.",
     },
   },
   {
     id: "scopa",
     art: "scopa",
     category: "cards",
-    name: { en: "Scopa", es: "Scopa", pt: "Scopa", tr: "Scopa", fr: "Scopa", de: "Scopa", it: "Scopa", pl: "Scopa", nl: "Scopa", sv: "Scopa", ja: "スコパ" },
-    slug: { en: "scopa", es: "scopa", pt: "scopa", tr: "scopa", fr: "scopa", de: "scopa", it: "scopa", pl: "scopa", nl: "scopa", sv: "scopa", ja: "scopa" },
+    name: { en: "Scopa", es: "Scopa", pt: "Scopa", tr: "Scopa", fr: "Scopa", de: "Scopa", it: "Scopa", pl: "Scopa", nl: "Scopa", sv: "Scopa", ja: "スコパ", ko: "스코파" },
+    slug: { en: "scopa", es: "scopa", pt: "scopa", tr: "scopa", fr: "scopa", de: "scopa", it: "scopa", pl: "scopa", nl: "scopa", sv: "scopa", ja: "scopa", ko: "scopa" },
     blurb: {
       en: "The Italian capture classic: match or add up the cards on the table, sweep it clean for a scopa and grab the 7 of coins.",
       es: "El clásico italiano de capturas: empareja o suma las cartas de la mesa, barre la mesa para una scopa y llévate el siete de oros.",
@@ -1949,14 +2269,15 @@ export const games: Game[] = [
       nl: "De Italiaanse klassieker met kaarten pakken: koppel of tel de kaarten op tafel op, veeg de tafel schoon voor een scopa en pak de zeven van munten.",
       sv: "Den italienska klassikern där du fångar kort: matcha eller summera korten på bordet, svep rent för en scopa och ta mynt-sjuan.",
       ja: "イタリアの定番キャプチャーゲーム。場のカードと同じ数か合計になる札を取り、場を空にしてスコパを決め、コインの7をねらおう。",
+      ko: "이탈리아 잡기 고전: 테이블 카드를 맞추거나 더해 가져오고, 싹쓸이로 스코파를 하고 동전 7을 챙겨요.",
     },
   },
   {
     id: "tressette",
     art: "tressette",
     category: "cards",
-    name: { en: "Tressette", es: "Tressette", pt: "Tressette", tr: "Tressette", fr: "Tressette", de: "Tressette", it: "Tressette", pl: "Tressette", nl: "Tressette", sv: "Tressette", ja: "トレセッテ" },
-    slug: { en: "tressette", es: "tressette", pt: "tressette", tr: "tressette", fr: "tressette", de: "tressette", it: "tressette", pl: "tressette", nl: "tressette", sv: "tressette", ja: "tressette" },
+    name: { en: "Tressette", es: "Tressette", pt: "Tressette", tr: "Tressette", fr: "Tressette", de: "Tressette", it: "Tressette", pl: "Tressette", nl: "Tressette", sv: "Tressette", ja: "トレセッテ", ko: "트레세테" },
+    slug: { en: "tressette", es: "tressette", pt: "tressette", tr: "tressette", fr: "tressette", de: "tressette", it: "tressette", pl: "tressette", nl: "tressette", sv: "tressette", ja: "tressette", ko: "tressette" },
     blurb: {
       en: "The Italian trick-taking classic with no trumps: the Three beats the Ace, you must follow suit, and every point counts.",
       es: "El clásico italiano de bazas sin triunfos: el Tres vence al As, hay que servir al palo y cada punto cuenta.",
@@ -1969,14 +2290,15 @@ export const games: Game[] = [
       nl: "De Italiaanse slagenklassieker zonder troeven: de drie verslaat de aas, je moet kleur bekennen en elk punt telt.",
       sv: "Den italienska stickspelsklassikern utan trumf: treorna slår esset, du måste bekänna färg och varje poäng räknas.",
       ja: "切り札なしのイタリアの定番トリックテイキング。3がエースに勝ち、マストフォローで、1点も見逃せません。",
+      ko: "으뜸패 없는 이탈리아 트릭 테이킹 고전: 3이 에이스를 이기고, 같은 무늬를 내야 하고, 모든 점수가 중요해요.",
     },
   },
   {
     id: "truco",
     art: "truco",
     category: "cards",
-    name: { en: "Truco", es: "Truco", pt: "Truco", tr: "Truco", fr: "Truco", de: "Truco", it: "Truco", pl: "Truco", nl: "Truco", sv: "Truco", ja: "トゥルーコ" },
-    slug: { en: "truco", es: "truco", pt: "truco", tr: "truco", fr: "truco", de: "truco", it: "truco", pl: "truco", nl: "truco", sv: "truco", ja: "truco" },
+    name: { en: "Truco", es: "Truco", pt: "Truco", tr: "Truco", fr: "Truco", de: "Truco", it: "Truco", pl: "Truco", nl: "Truco", sv: "Truco", ja: "トゥルーコ", ko: "트루코" },
+    slug: { en: "truco", es: "truco", pt: "truco", tr: "truco", fr: "truco", de: "truco", it: "truco", pl: "truco", nl: "truco", sv: "truco", ja: "truco", ko: "truco" },
     blurb: {
       en: "Call Truco, sing Envido and bluff Hops out of the hand.",
       es: "Canta truco y envido, y hazle un farol a Hops.",
@@ -1989,6 +2311,7 @@ export const games: Game[] = [
       nl: "Roep Truco, zing Envido en bluf Hops uit de ronde.",
       sv: "Ropa Truco, sjung Envido och bluffa ut Hops ur given.",
       ja: "「トゥルーコ！」と宣言し、エンビードを歌って、はったりでHopsを降ろそう。",
+      ko: "트루코를 외치고 엔비도를 부르며 홉스를 블러핑으로 몰아내요.",
     },
   },
   {
@@ -1997,8 +2320,8 @@ export const games: Game[] = [
     category: "couples",
     daily: true,
     original: true,
-    name: { en: "This or That", es: "Esto o Aquello", pt: "Isto ou Aquilo", tr: "Bu mu Şu mu", fr: "Ceci ou Cela", de: "Dies oder Das", it: "Meglio questo o quello?", pl: "Wolisz?", nl: "Dit of dat", sv: "Antingen eller", ja: "どっちがいい？" },
-    slug: { en: "this-or-that", es: "esto-o-aquello", pt: "isto-ou-aquilo", tr: "bu-mu-su-mu", fr: "ceci-ou-cela", de: "dies-oder-das", it: "questo-o-quello", pl: "wolisz", nl: "dit-of-dat", sv: "antingen-eller", ja: "docchi-ga-ii" },
+    name: { en: "This or That", es: "Esto o Aquello", pt: "Isto ou Aquilo", tr: "Bu mu Şu mu", fr: "Ceci ou Cela", de: "Dies oder Das", it: "Meglio questo o quello?", pl: "Wolisz?", nl: "Dit of dat", sv: "Antingen eller", ja: "どっちがいい？", ko: "밸런스 게임" },
+    slug: { en: "this-or-that", es: "esto-o-aquello", pt: "isto-ou-aquilo", tr: "bu-mu-su-mu", fr: "ceci-ou-cela", de: "dies-oder-das", it: "questo-o-quello", pl: "wolisz", nl: "dit-of-dat", sv: "antingen-eller", ja: "docchi-ga-ii", ko: "this-or-that" },
     blurb: {
       en: "Pick your favourite, guess your partner's, and find out how well you know each other.",
       es: "Elige tu favorito, adivina el de tu pareja y descubre cuánto se conocen.",
@@ -2011,14 +2334,15 @@ export const games: Game[] = [
       nl: "Kies je favoriet, raad die van je partner en ontdek hoe goed jullie elkaar kennen.",
       sv: "Välj din favorit, gissa vad din partner väljer och ta reda på hur väl ni känner varandra.",
       ja: "自分の好きなほうを選んで、相手の選ぶほうを予想。ふたりがどれだけ分かり合えているかチェックしよう。",
+      ko: "내 선택을 고르고 상대의 선택을 맞히며 서로를 얼마나 아는지 알아봐요.",
     },
   },
   {
     id: "drawtogether",
     art: "drawtogether",
     category: "couples",
-    name: { en: "Draw Together", es: "Dibujar juntos", pt: "Desenhar juntos", tr: "Birlikte Çiz", fr: "Dessiner à deux", de: "Zusammen malen", it: "Disegnare insieme", pl: "Rysujcie razem", nl: "Samen tekenen", sv: "Rita tillsammans", ja: "いっしょにお絵かき" },
-    slug: { en: "draw-together", es: "dibujar-juntos", pt: "desenhar-juntos", tr: "birlikte-ciz", fr: "dessiner-a-deux", de: "zusammen-malen", it: "disegnare-insieme", pl: "rysujcie-razem", nl: "samen-tekenen", sv: "rita-tillsammans", ja: "issho-ni-oekaki" },
+    name: { en: "Draw Together", es: "Dibujar juntos", pt: "Desenhar juntos", tr: "Birlikte Çiz", fr: "Dessiner à deux", de: "Zusammen malen", it: "Disegnare insieme", pl: "Rysujcie razem", nl: "Samen tekenen", sv: "Rita tillsammans", ja: "いっしょにお絵かき", ko: "함께 그리기" },
+    slug: { en: "draw-together", es: "dibujar-juntos", pt: "desenhar-juntos", tr: "birlikte-ciz", fr: "dessiner-a-deux", de: "zusammen-malen", it: "disegnare-insieme", pl: "rysujcie-razem", nl: "samen-tekenen", sv: "rita-tillsammans", ja: "issho-ni-oekaki", ko: "draw-together" },
     blurb: {
       en: "Draw one picture together from two phones, live: pen, marker, crayon, rainbow and stamps, and a free invite link.",
       es: "Dibujen un cuadro juntos desde dos móviles, en directo: lápiz, rotulador, cera, arcoíris, sellos y un enlace gratis.",
@@ -2031,6 +2355,7 @@ export const games: Game[] = [
       nl: "Teken samen één tekening vanaf twee telefoons, live: pen, stift, waskrijt, regenboog en stempels, plus een gratis uitnodigingslink.",
       sv: "Rita en bild tillsammans från två telefoner, live: penna, tuschpenna, vaxkrita, regnbåge och stämplar, plus en gratis inbjudningslänk.",
       ja: "2台のスマホでリアルタイムにひとつの絵を描こう。ペン、マーカー、クレヨン、虹色、スタンプが使えて、招待リンクも無料です。",
+      ko: "두 폰으로 그림 하나를 실시간으로 함께 그려요: 펜, 마커, 크레용, 무지개, 스탬프, 그리고 무료 초대 링크.",
     },
   },
   {
@@ -2038,8 +2363,8 @@ export const games: Game[] = [
     art: "lovetester",
     category: "couples",
     original: true,
-    name: { en: "Love Tester", es: "Test del amor", pt: "Teste do amor", tr: "Aşk Testi", fr: "Test d'amour", de: "Liebestest", it: "Test dell'amore", pl: "Test miłości", nl: "Love Tester", sv: "Kärlekstest", ja: "ラブテスター" },
-    slug: { en: "love-tester", es: "test-del-amor", pt: "teste-do-amor", tr: "ask-testi", fr: "test-d-amour", de: "liebestest", it: "test-dell-amore", pl: "test-milosci", nl: "love-tester", sv: "karlekstest", ja: "love-tester" },
+    name: { en: "Love Tester", es: "Test del amor", pt: "Teste do amor", tr: "Aşk Testi", fr: "Test d'amour", de: "Liebestest", it: "Test dell'amore", pl: "Test miłości", nl: "Love Tester", sv: "Kärlekstest", ja: "ラブテスター", ko: "이름 궁합 러브 테스터" },
+    slug: { en: "love-tester", es: "test-del-amor", pt: "teste-do-amor", tr: "ask-testi", fr: "test-d-amour", de: "liebestest", it: "test-dell-amore", pl: "test-milosci", nl: "love-tester", sv: "karlekstest", ja: "love-tester", ko: "love-tester" },
     blurb: {
       en: "A retro arcade love machine: tap to the beat together and see how hot the meter gets, from Ice cold to Soulmates.",
       es: "Una máquina del amor de arcade retro: toquen al ritmo juntos y vean cuánto sube el medidor, de Frío polar a Almas gemelas.",
@@ -2052,6 +2377,7 @@ export const games: Game[] = [
       nl: "Een retro arcade-liefdesmachine: tik samen op de maat en kijk hoe heet de meter wordt, van Ijskoud tot Zielsverwanten.",
       sv: "En retro-arkadmaskin för kärlek: tryck i takt tillsammans och se hur het mätaren blir, från Iskallt till Själsfränder.",
       ja: "レトロなアーケード風の恋愛マシン。ふたりでリズムに合わせてタップして、「氷のように冷たい」から「運命の人」までメーターの熱さを見てみよう。",
+      ko: "레트로 오락실 사랑 기계: 박자에 맞춰 함께 누르고 얼음장부터 소울메이트까지 지수가 얼마나 뜨거워지는지 봐요.",
     },
   },
   {
@@ -2059,8 +2385,8 @@ export const games: Game[] = [
     art: "minddial",
     category: "couples",
     original: true,
-    name: { en: "Mind Dial", es: "Mind Dial", pt: "Mind Dial", tr: "Mind Dial", fr: "Mind Dial", de: "Mind Dial", it: "Mind Dial", pl: "Mind Dial", nl: "Mind Dial", sv: "Mind Dial", ja: "マインドダイヤル" },
-    slug: { en: "mind-dial", es: "mind-dial", pt: "mind-dial", tr: "mind-dial", fr: "mind-dial", de: "mind-dial", it: "mind-dial", pl: "mind-dial", nl: "mind-dial", sv: "mind-dial", ja: "mind-dial" },
+    name: { en: "Mind Dial", es: "Mind Dial", pt: "Mind Dial", tr: "Mind Dial", fr: "Mind Dial", de: "Mind Dial", it: "Mind Dial", pl: "Mind Dial", nl: "Mind Dial", sv: "Mind Dial", ja: "マインドダイヤル", ko: "마인드 다이얼" },
+    slug: { en: "mind-dial", es: "mind-dial", pt: "mind-dial", tr: "mind-dial", fr: "mind-dial", de: "mind-dial", it: "mind-dial", pl: "mind-dial", nl: "mind-dial", sv: "mind-dial", ja: "mind-dial", ko: "mind-dial" },
     blurb: {
       en: "The clue game for 2 to 8: one sees a secret spot on the dial and gives a clue, the others turn the needle. Are you on the same wavelength?",
       es: "El juego de pistas para 2 a 8: uno ve un punto secreto en el dial y da una pista, los demás giran la aguja. ¿Están en la misma onda?",
@@ -2073,6 +2399,7 @@ export const games: Game[] = [
       nl: "Het hintspel voor 2 tot 8 spelers: één speler ziet een geheime plek op de schaal en geeft een hint, de anderen draaien de wijzer. Zitten jullie op dezelfde golflengte?",
       sv: "Ledtrådsspelet för 2–8 spelare: en ser en hemlig plats på ratten och ger en ledtråd, de andra vrider nålen. Är ni på samma våglängd?",
       ja: "2〜8人で遊ぶヒントゲーム。ひとりがダイヤルの秘密の位置を見てヒントを出し、ほかの人は針を回して当てます。同じ波長かな？",
+      ko: "2~8명이 하는 힌트 게임: 한 명이 다이얼의 비밀 지점을 보고 힌트를 주면 나머지가 바늘을 돌려요. 서로 마음이 통할까요?",
     },
   },
   {
@@ -2080,8 +2407,8 @@ export const games: Game[] = [
     art: "mash",
     category: "couples",
     original: true,
-    name: { en: "MASH", es: "MASH", pt: "MASH", tr: "MASH", fr: "MASH", de: "MASH", it: "MASH", pl: "MASH", nl: "MASH", sv: "MASH", ja: "MASH占い" },
-    slug: { en: "mash-game", es: "juego-mash", pt: "jogo-mash", tr: "mash-oyunu", fr: "jeu-mash", de: "mash-spiel", it: "gioco-mash", pl: "gra-mash", nl: "mash-spel", sv: "mash-spel", ja: "mash-uranai" },
+    name: { en: "MASH", es: "MASH", pt: "MASH", tr: "MASH", fr: "MASH", de: "MASH", it: "MASH", pl: "MASH", nl: "MASH", sv: "MASH", ja: "MASH占い", ko: "MASH 점" },
+    slug: { en: "mash-game", es: "juego-mash", pt: "jogo-mash", tr: "mash-oyunu", fr: "jeu-mash", de: "mash-spiel", it: "gioco-mash", pl: "gra-mash", nl: "mash-spel", sv: "mash-spel", ja: "mash-uranai", ko: "mash-game" },
     blurb: {
       en: "The classic paper fortune game on notebook paper: fill in your options, draw the spiral and let MASH count out your future.",
       es: "El clásico juego de papel para adivinar el futuro: escribe tus opciones, dibuja la espiral y deja que MASH cuente tu futuro.",
@@ -2094,6 +2421,7 @@ export const games: Game[] = [
       nl: "Het klassieke voorspellingsspel op schriftpapier: vul je opties in, teken de spiraal en laat MASH je toekomst uittellen.",
       sv: "Det klassiska pappersspelet som spår framtiden, på rutat anteckningspapper: fyll i dina alternativ, rita spiralen och låt MASH räkna ut din framtid.",
       ja: "ノートに書いて遊ぶ昔ながらの紙の占い。選択肢を書き込み、うずまきを描けば、MASHがあなたの未来を数えてくれます。",
+      ko: "공책에 하던 고전 종이 점: 선택지를 채우고 나선을 그리면 MASH가 미래를 세어 줘요.",
     },
   },
   {
@@ -2101,8 +2429,8 @@ export const games: Game[] = [
     art: "heartstring",
     category: "couples",
     original: true,
-    name: { en: "Heartstring", es: "Heartstring", pt: "Heartstring", tr: "Heartstring", fr: "Heartstring", de: "Heartstring", it: "Heartstring", pl: "Heartstring", nl: "Heartstring", sv: "Heartstring", ja: "ハートストリング" },
-    slug: { en: "heartstring", es: "heartstring", pt: "heartstring", tr: "heartstring", fr: "heartstring", de: "heartstring", it: "heartstring", pl: "heartstring", nl: "heartstring", sv: "heartstring", ja: "heartstring" },
+    name: { en: "Heartstring", es: "Heartstring", pt: "Heartstring", tr: "Heartstring", fr: "Heartstring", de: "Heartstring", it: "Heartstring", pl: "Heartstring", nl: "Heartstring", sv: "Heartstring", ja: "ハートストリング", ko: "하트스트링" },
+    slug: { en: "heartstring", es: "heartstring", pt: "heartstring", tr: "heartstring", fr: "heartstring", de: "heartstring", it: "heartstring", pl: "heartstring", nl: "heartstring", sv: "heartstring", ja: "heartstring", ko: "heartstring" },
     blurb: {
       en: "A co-op platformer for two: Rosa and Blu are tied by one glowing string. Jump, pull each other up and reach the lantern door together.",
       es: "Un juego de plataformas cooperativo para dos: Rosa y Blu están atados por un hilo de luz. Salten, súbanse el uno al otro y lleguen juntos a la puerta.",
@@ -2115,6 +2443,160 @@ export const games: Game[] = [
       nl: "Een coöp-platformspel voor twee: Rosa en Blu zijn met één gloeiend touw verbonden. Spring, trek elkaar omhoog en bereik samen de lantaarndeur.",
       sv: "Ett kooperativt plattformsspel för två: Rosa och Blu är sammanbundna av ett glödande snöre. Hoppa, dra upp varandra och nå lyktdörren tillsammans.",
       ja: "ふたりで協力して進むアクションゲーム。RosaとBluは光るひもでつながっています。ジャンプして引き上げ合い、ランタンのドアまでいっしょに行こう。",
+      ko: "둘이 하는 협동 플랫포머: 로사와 블루는 빛나는 실 하나로 묶여 있어요. 점프하고 서로 끌어올려 함께 랜턴 문에 도착하세요.",
+    },
+  },
+  {
+    // Ahrefs 21 Nov 2026 ("fire and water game" and each market's own words): TR ateş ve su 171K KD 3 (+ oyna 33K), PL ogień i woda
+    // 22K KD 4, BR fogo e agua 21K KD 0, ES fuego y agua 10K KD 28, US fire and water game 4.5K KD 56, DE feuer und wasser 2.3K KD 1,
+    // FR feu et eau 800 + jeu 450, SE eld och vatten 500 + spel 250, NL vuur en water 400, IT fuoco e acqua 300 + gioco 300;
+    // JP/KR search no such term (協力ゲーム 2.5K, 2인용 게임 3.3K): those keep the name. The name stays Cinder Cove (Shoaib, 21 Nov).
+    id: "cindercove",
+    art: "cindercove",
+    category: "couples",
+    original: true,
+    name: { en: "Cinder Cove", es: "Cinder Cove", pt: "Cinder Cove", tr: "Cinder Cove", fr: "Cinder Cove", de: "Cinder Cove", it: "Cinder Cove", pl: "Cinder Cove", nl: "Cinder Cove", sv: "Cinder Cove", ja: "シンダーコーブ", ko: "신더 코브" },
+    slug: { en: "fire-and-water-game", es: "fuego-y-agua", pt: "fogo-e-agua", tr: "ates-ve-su", fr: "jeu-feu-et-eau", de: "feuer-und-wasser", it: "fuoco-e-acqua", pl: "ogien-i-woda", nl: "vuur-en-water", sv: "eld-och-vatten", ja: "cinder-cove", ko: "cinder-cove" },
+    blurb: {
+      en: "A fire and water game for two: Wick walks through lava, Drip through the sea. Open gates for each other, ride the steam and reach your doors together.",
+      es: "Un juego de fuego y agua para dos: Wick cruza la lava y Drip el mar. Abríos puertas, subid con el vapor y llegad juntos a vuestras puertas.",
+      pt: "Um jogo de fogo e água para dois: Wick anda na lava e Drip no mar. Abram portões um para o outro, subam no vapor e cheguem juntos às suas portas.",
+      tr: "İki kişilik ateş ve su oyunu: Wick lavdan, Drip denizden geçer. Birbirinize kapı açın, buharla yükselin ve kapılarınıza birlikte varın.",
+      fr: "Un jeu de feu et d'eau à deux : Wick traverse la lave, Drip la mer. Ouvrez-vous les grilles, montez avec la vapeur et rejoignez vos portes ensemble.",
+      de: "Ein Feuer-und-Wasser-Spiel zu zweit: Wick läuft durch Lava, Drip durchs Meer. Öffnet euch Gitter, fahrt mit dem Dampf hoch und erreicht zusammen eure Türen.",
+      it: "Un gioco di fuoco e acqua per due: Wick cammina nella lava, Drip nel mare. Apritevi i cancelli, salite col vapore e raggiungete insieme le vostre porte.",
+      pl: "Gra w ogień i wodę dla dwojga: Wick idzie przez lawę, Drip przez morze. Otwierajcie sobie kraty, wjeżdżajcie parą i dotrzyjcie razem do swoich drzwi.",
+      nl: "Een vuur-en-waterspel voor twee: Wick loopt door lava, Drip door de zee. Open hekken voor elkaar, rijd mee op de stoom en bereik samen je deuren.",
+      sv: "Ett eld- och vattenspel för två: Wick går genom lava, Drip genom havet. Öppna grindar åt varandra, åk med ångan och nå era dörrar tillsammans.",
+      ja: "ふたりで遊ぶ火と水のゲーム。ウィックは溶岩を、ドリップは海を歩けます。おたがいに門を開け、蒸気に乗って、いっしょにドアを目指しましょう。",
+      ko: "둘이 하는 불과 물 게임: 윅은 용암을, 드립은 바다를 걸어요. 서로 문을 열어 주고 증기를 타고 올라 함께 각자의 문에 도착하세요.",
+    },
+  },
+  {
+    // Ahrefs 21 Nov 2026 (each market's word for the kind of game): US online party games 1.9K KD 58, DE partyspiele 2.9K KD 0,
+    // PL gry imprezowe 1.6K KD 1, IT giochi di gruppo 1.8K KD 0, SE sällskapsspel 6.7K KD 2, JP パーティーゲーム 4.1K KD 0. Under
+    // 900 (they keep the name): TR parti oyunları 600, ES juegos en grupo 700, FR jeux de soirée 400, NL groepsspellen 300,
+    // BR jogos de festa online 20, KR 파티게임 60. The name stays Huddle Up (Shoaib picked the "Clay Sunset" look, 21 Nov 2026).
+    id: "huddleup",
+    art: "huddleup",
+    category: "arcade",
+    original: true,
+    name: { en: "Huddle Up", es: "Huddle Up", pt: "Huddle Up", tr: "Huddle Up", fr: "Huddle Up", de: "Huddle Up", it: "Huddle Up", pl: "Huddle Up", nl: "Huddle Up", sv: "Huddle Up", ja: "ハドルアップ", ko: "허들 업" },
+    slug: { en: "online-party-game", es: "huddle-up", pt: "huddle-up", tr: "huddle-up", fr: "huddle-up", de: "partyspiel", it: "giochi-di-gruppo", pl: "gry-imprezowe", nl: "huddle-up", sv: "sallskapsspel", ja: "party-game", ko: "huddle-up" },
+    blurb: {
+      en: "A co-op party game for 2 to 8: push heavy crates together, stand on each other's heads and hold the gates, so everyone gets through the door.",
+      es: "Un juego de fiesta cooperativo para 2 a 8: empujad cajas pesadas juntos, subíos a las cabezas y sujetad las puertas para que todos crucen.",
+      pt: "Um jogo de festa cooperativo para 2 a 8: empurrem caixas pesadas juntos, subam na cabeça um do outro e segurem os portões para todos passarem.",
+      tr: "2 ila 8 kişilik ortak bir parti oyunu: ağır kasaları birlikte itin, birbirinizin başına çıkın, kapıları tutun ve herkes geçsin.",
+      fr: "Un jeu d'ambiance coop pour 2 à 8 : poussez les caisses ensemble, montez sur les têtes, tenez les grilles et passez tous la porte.",
+      de: "Ein Koop-Partyspiel für 2 bis 8: Schiebt schwere Kisten zusammen, steigt einander auf den Kopf und haltet die Gitter, bis alle durch die Tür sind.",
+      it: "Un gioco di gruppo cooperativo per 2-8: spingete insieme le casse, salite sulle teste e tenete i cancelli finché tutti passano la porta.",
+      pl: "Kooperacyjna gra imprezowa dla 2–8 osób: pchajcie razem ciężkie skrzynie, wchodźcie sobie na głowy i trzymajcie kraty, aż wszyscy przejdą.",
+      nl: "Een coöp-partyspel voor 2 tot 8: duw samen zware kisten, klim op elkaars hoofd en houd de hekken open tot iedereen door de deur is.",
+      sv: "Ett sällskapsspel för 2 till 8: knuffa tunga lådor tillsammans, kliv upp på varandras huvuden och håll grindarna tills alla är igenom dörren.",
+      ja: "2〜8人で遊ぶ協力パーティーゲーム。重い箱をみんなで押し、仲間の頭に乗り、門をおさえて、全員でドアを通りましょう。",
+      ko: "2~8명이 함께하는 협동 파티 게임: 무거운 상자를 같이 밀고, 서로 머리를 밟고, 문을 잡아 줘서 모두 문을 통과하세요.",
+    },
+  },
+  {
+    // Ahrefs 22 Nov 2026 (Iftikhar profile): the io term in every market (now the io games hub's, src/lib/ioGames.ts; the game's titles lead with its name), the name stays Goo Squad
+    // ("Goo Turf" was taken by another slime game, 22 Nov 2026): US "io games" 167K KD 82, "slime games" 3.2K KD 12; TR "io
+    // oyunları" 10K KD 0, BR "jogos io" 8.6K KD 5 (+ "jogo de slime" 1.4K KD 0), JP "ioゲーム" 5.1K KD 0 (+ "陣取りゲーム" 1.1K KD 0),
+    // PL "gry io" 4.4K KD 1, ES "juegos io" 3.0K KD 6, DE "io spiele" 2.7K KD 18, KR "io게임" 2.5K KD 12 (+ "땅따먹기" 2.1K KD 5),
+    // FR "jeux io" 2.1K KD 0. Under 900: IT "giochi io" 800. NL/SE search the English "io games" (4.6K / 2.9K, KD 76+).
+    id: "goosquad",
+    art: "goosquad",
+    category: "arcade",
+    original: true,
+    name: { en: "Goo Squad", es: "Goo Squad", pt: "Goo Squad", tr: "Goo Squad", fr: "Goo Squad", de: "Goo Squad", it: "Goo Squad", pl: "Goo Squad", nl: "Goo Squad", sv: "Goo Squad", ja: "グースクワッド", ko: "구 스쿼드" },
+    slug: { en: "goo-squad", es: "goo-squad", pt: "goo-squad", tr: "goo-squad", fr: "goo-squad", de: "goo-squad", it: "goo-squad", pl: "goo-squad", nl: "goo-squad", sv: "goo-squad", ja: "goo-squad", ko: "goo-squad" },
+    blurb: {
+      en: "An io game for 16 in squads of two: leave your land, draw a line of slime and loop back to claim the mat. Splat rivals' lines, revive your partner and stitch your loops together.",
+      es: "Un juego io para 16 en escuadrones de dos: sal de tu terreno, traza una línea de baba y vuelve para conquistar la alfombrilla. Aplasta líneas rivales y revive a tu compañero.",
+      pt: "Um jogo io para 16 em esquadrões de dois: saia do seu território, trace uma linha de gosma e volte para dominar o tapete. Esmague linhas rivais e reviva seu parceiro.",
+      tr: "2 kişilik takımlarla 16 kişilik bir io oyunu: bölgenden çık, jöle çizgini çiz ve geri dönüp matı ele geçir. Rakip çizgileri ez, ortağını canlandır.",
+      fr: "Un jeu io pour 16 en équipes de deux : sors de ton territoire, trace une ligne de slime et reviens conquérir le tapis. Écrase les lignes adverses et ranime ton coéquipier.",
+      de: "Ein io-Spiel für 16 in Zweierteams: Verlass dein Gebiet, zieh eine Schleimlinie und kehr zurück, um die Matte zu erobern. Zerplatsch fremde Linien und rette deinen Partner.",
+      it: "Un gioco io per 16 in squadre da due: esci dal tuo territorio, traccia una linea di slime e torna per conquistare il tappetino. Spiaccica le linee rivali e rianima il compagno.",
+      pl: "Gra io dla 16 osób w parach: wyjdź ze swojego terenu, narysuj linię z gluta i wróć, żeby zająć matę. Rozpłaszczaj linie rywali i wskrzeszaj partnera.",
+      nl: "Een io-game voor 16 in teams van twee: verlaat je gebied, trek een slijmlijn en kom terug om de mat te veroveren. Plet lijnen van rivalen en red je partner.",
+      sv: "Ett io-spel för 16 i lag om två: lämna ditt område, dra en slemlinje och kom tillbaka för att ta över mattan. Klafsa motståndarnas linjer och väck din partner.",
+      ja: "2人1組、16人で遊ぶ陣取りioゲーム。陣地から出てスライムの線を引き、戻ってマットを広げましょう。ライバルの線をつぶし、相棒を復活させます。",
+      ko: "2인 1팀으로 16명이 노는 땅따먹기 io 게임: 내 땅에서 나가 슬라임 선을 긋고 돌아와 매트를 차지하세요. 상대 선을 납작하게 만들고 짝꿍을 살려요.",
+    },
+  },
+  {
+    // Ahrefs 23 Nov 2026 (Wojciech workspace): BR "jogo de pipa" 3.3K KD 0 (the pt slug and title), the only market whose kite term
+    // passes 900; Kite Fight exists nowhere else as an io game, so it was built under Shoaib's rule for games that exist nowhere
+    // else (23 Nov 2026). Everywhere else the name and slug stay Kite Fight; the io games hub owns each market's io term.
+    id: "kitefight",
+    art: "kitefight",
+    category: "arcade",
+    original: true,
+    name: { en: "Kite Fight", es: "Kite Fight", pt: "Kite Fight", tr: "Kite Fight", fr: "Kite Fight", de: "Kite Fight", it: "Kite Fight", pl: "Kite Fight", nl: "Kite Fight", sv: "Kite Fight", ja: "カイトファイト", ko: "카이트 파이트" },
+    slug: { en: "kite-fight", es: "kite-fight", pt: "jogo-de-pipa", tr: "kite-fight", fr: "kite-fight", de: "kite-fight", it: "kite-fight", pl: "kite-fight", nl: "kite-fight", sv: "kite-fight", ja: "kite-fight", ko: "kite-fight" },
+    blurb: {
+      en: "An io kite-fighting game for 16 in squads of two: fly above the clouds, reel in spools to lengthen your string and cross rivals' strings to cut them. Keep your own gold neck out of reach.",
+      es: "Un juego io de cometas para 16 en equipos de dos: vuela sobre las nubes, recoge carretes para alargar tu hilo y cruza los hilos rivales para cortarlos. Protege tu cuello dorado.",
+      pt: "Um jogo io de pipa para 16 em duplas: empine acima das nuvens, pegue carretéis para aumentar a linha e corte a linha dos rivais. Proteja seu pescoço dourado.",
+      tr: "2 kişilik takımlarla 16 kişilik bir io uçurtma savaşı: bulutların üstünde uç, ipini uzatmak için makaraları topla ve rakiplerin ipini keserek geç. Altın boynunu koru.",
+      fr: "Un jeu io de combat de cerfs-volants pour 16 en équipes de deux : vole au-dessus des nuages, ramasse des bobines pour allonger ton fil et coupe ceux des rivaux. Protège ton cou doré.",
+      de: "Ein io-Drachenkampf für 16 in Zweierteams: Flieg über den Wolken, sammle Spulen für eine längere Schnur und kappe die Schnüre der anderen. Schütz deinen goldenen Hals.",
+      it: "Un gioco io di aquiloni per 16 in squadre da due: vola sopra le nuvole, raccogli rocchetti per allungare il filo e taglia i fili dei rivali. Proteggi il tuo collo dorato.",
+      pl: "Gra io w walkę latawców dla 16 osób w parach: lataj nad chmurami, zbieraj szpulki, żeby wydłużyć linkę, i przecinaj linki rywali. Chroń swoją złotą szyję.",
+      nl: "Een io-vliegergevecht voor 16 in teams van twee: vlieg boven de wolken, pak klosjes voor een langer touw en snijd de touwen van anderen door. Bescherm je gouden nek.",
+      sv: "Ett io-drakslag för 16 i lag om två: flyg över molnen, plocka rullar för en längre lina och kapa motståndarnas linor. Skydda din gyllene hals.",
+      ja: "2人1組、16人で遊ぶ凧揚げioゲーム。雲の上を飛び、糸巻きを集めて糸を伸ばし、ライバルの糸を横切って切りましょう。金色の首は守って。",
+      ko: "2인 1팀으로 16명이 노는 연싸움 io 게임: 구름 위를 날며 실패를 모아 연줄을 늘리고, 상대의 연줄을 가로질러 끊으세요. 금색 목은 지켜요.",
+    },
+  },
+  {
+    // Built under Shoaib's rule for games that exist nowhere else (23 Nov 2026): no io game sings to a beat. No market term was
+    // chased for its name: the name stays Firefly Choir in the Latin-script languages (ja ホタル合唱団, ko 반딧불 합창단) and the io
+    // games hub owns each market's io term.
+    id: "fireflychoir",
+    art: "fireflychoir",
+    category: "arcade",
+    original: true,
+    name: { en: "Firefly Choir", es: "Firefly Choir", pt: "Firefly Choir", tr: "Firefly Choir", fr: "Firefly Choir", de: "Firefly Choir", it: "Firefly Choir", pl: "Firefly Choir", nl: "Firefly Choir", sv: "Firefly Choir", ja: "ホタル合唱団", ko: "반딧불 합창단" },
+    slug: { en: "firefly-choir", es: "firefly-choir", pt: "firefly-choir", tr: "firefly-choir", fr: "firefly-choir", de: "firefly-choir", it: "firefly-choir", pl: "firefly-choir", nl: "firefly-choir", sv: "firefly-choir", ja: "firefly-choir", ko: "firefly-choir" },
+    blurb: {
+      en: "An io rhythm game for 16 in a night garden: blink on the beat and your choir of fireflies sings, bringing in wild ones. Keep the streak going to out-sing other choirs and take their light.",
+      es: "Un juego io de ritmo para 16 en un jardín de noche: parpadea en el compás y tu coro de luciérnagas canta y atrae a las salvajes. Mantén la racha para superar a otros coros y quedarte con su luz.",
+      pt: "Um jogo io de ritmo para 16 num jardim à noite: pisque na batida e seu coro de vaga-lumes canta, trazendo os soltos. Mantenha a sequência para vencer outros coros e ficar com a luz deles.",
+      tr: "Gece bahçesinde 16 kişilik bir io ritim oyunu: vuruşta yanıp sön, ateşböceği koron şarkı söylesin ve yabani olanları toplasın. Seriyi sürdür, diğer koroları geç ve ışıklarını al.",
+      fr: "Un jeu io de rythme pour 16 dans un jardin la nuit : clignote sur le temps et ton chœur de lucioles chante et attire les sauvages. Garde ta série pour dominer les autres chœurs et prendre leur lumière.",
+      de: "Ein io-Rhythmusspiel für 16 in einem nächtlichen Garten: Blink im Takt und dein Glühwürmchen-Chor singt und lockt wilde an. Halt deine Serie, übertöne andere Chöre und nimm ihnen ihr Licht.",
+      it: "Un gioco io a ritmo per 16 in un giardino di notte: lampeggia sul battito e il tuo coro di lucciole canta e attira quelle selvatiche. Tieni viva la serie per superare gli altri cori e prendere la loro luce.",
+      pl: "Rytmiczna gra io dla 16 osób w nocnym ogrodzie: mrugaj w takt, a twój chór świetlików śpiewa i przyciąga dzikie. Trzymaj serię, przegłusz inne chóry i zabierz im światło.",
+      nl: "Een io-ritmegame voor 16 in een nachtelijke tuin: knipper op de maat en je koor van vuurvliegjes zingt en haalt wilde binnen. Hou je reeks vast, overstem andere koren en neem hun licht.",
+      sv: "Ett rytmiskt io-spel för 16 i en trädgård om natten: blinka i takt så sjunger din kör av eldflugor och lockar till sig vilda. Håll sviten igång, sjung över andra körer och ta deras ljus.",
+      ja: "夜の庭で16人が遊ぶリズムioゲーム。拍に合わせて光るとホタルの合唱団が歌い、野生のホタルが集まります。コンボを続けてほかの合唱団より強く歌い、その光をもらいましょう。",
+      ko: "밤의 정원에서 16명이 노는 리듬 io 게임: 박자에 맞춰 반짝이면 반딧불이 합창단이 노래하고 야생 반딧불이가 모여요. 연속을 이어 다른 합창단보다 강하게 노래하고 그 빛을 데려와요.",
+    },
+  },
+  {
+    // Ahrefs 21 Nov 2026: US "three legged race" 1.0K KD 0 (+ "3 legged race" 700, "three-legged race" 200), JP "二人三脚" 1.6K KD 0.
+    // Under 900 (they keep a plain name and slug): KR 2인3각 200, DE dreibeinlauf 100, ES/MX/BR/FR/IT/PL/NL/SE/TR about 0.
+    id: "threelegged",
+    art: "threelegged",
+    category: "arcade",
+    original: true,
+    name: { en: "Three-Legged Dash", es: "Carrera a tres piernas", pt: "Corrida de três pernas", tr: "Üç Ayaklı Koşu", fr: "Course à trois jambes", de: "Dreibeinlauf", it: "Corsa a tre gambe", pl: "Bieg na trzech nogach", nl: "Driebeenrace", sv: "Trebensrace", ja: "二人三脚ダッシュ", ko: "2인3각 달리기" },
+    slug: { en: "three-legged-race", es: "carrera-a-tres-piernas", pt: "corrida-de-tres-pernas", tr: "uc-ayakli-kosu", fr: "course-a-trois-jambes", de: "dreibeinlauf", it: "corsa-a-tre-gambe", pl: "bieg-na-trzech-nogach", nl: "driebeenrace", sv: "trebensrace", ja: "ninin-sankyaku", ko: "three-legged-race" },
+    blurb: {
+      en: "A three-legged race for pairs: tap Step on the beat together, jump the hurdles as one and win the Sports Day Cup against Hops' teams or friends.",
+      es: "Una carrera a tres piernas por parejas: pulsad Paso al ritmo a la vez, saltad las vallas juntos y ganad la Copa del Día del Deporte.",
+      pt: "Uma corrida de três pernas em dupla: toquem Passo no ritmo juntos, pulem as barreiras como um só e ganhem a Copa do Dia do Esporte.",
+      tr: "Çiftler için üç ayaklı koşu: ritimde birlikte Adım'a basın, engelleri tek vücut gibi atlayın ve Spor Şenliği Kupası'nı kazanın.",
+      fr: "Une course à trois jambes en duo : tapez Pas en rythme ensemble, sautez les haies d'un seul bond et gagnez la Coupe de la fête du sport.",
+      de: "Ein Dreibeinlauf für Paare: Tippt im Takt zusammen auf Schritt, springt gemeinsam über die Hürden und holt den Sportfest-Pokal.",
+      it: "Una corsa a tre gambe in coppia: toccate Passo a tempo insieme, saltate gli ostacoli come uno solo e vincete la Coppa della Festa dello Sport.",
+      pl: "Bieg na trzech nogach w parach: stukajcie Krok razem w rytm, skaczcie przez płotki jak jeden i zdobądźcie Puchar Dnia Sportu.",
+      nl: "Een driebeenrace voor duo's: tik samen op de maat op Stap, spring als één over de horden en win de Sportdagbeker.",
+      sv: "Ett trebensrace för par: tryck på Steg i takt tillsammans, hoppa över häckarna som en och vinn idrottsdagens pokal.",
+      ja: "ペアで走る二人三脚。拍に合わせて二人でステップを押し、息を合わせてハードルを跳び、運動会カップを目指しましょう。",
+      ko: "둘이 함께 달리는 2인3각: 박자에 맞춰 같이 스텝을 누르고, 한 몸처럼 허들을 넘어 운동회 컵을 차지하세요.",
     },
   },
   {
@@ -2122,8 +2604,8 @@ export const games: Game[] = [
     art: "seesaw",
     category: "couples",
     original: true,
-    name: { en: "Seesaw", es: "Balancín", pt: "Gangorra", tr: "Tahterevalli", fr: "Bascule", de: "Wippe", it: "Altalena", pl: "Huśtawka", nl: "Wipwap", sv: "Gungbräda", ja: "シーソーゲーム" },
-    slug: { en: "seesaw-game", es: "balancin", pt: "gangorra", tr: "tahterevalli", fr: "jeu-de-bascule", de: "wippe-spiel", it: "altalena", pl: "hustawka", nl: "wipwap", sv: "gungbrada", ja: "seesaw-game" },
+    name: { en: "Seesaw", es: "Balancín", pt: "Gangorra", tr: "Tahterevalli", fr: "Bascule", de: "Wippe", it: "Altalena", pl: "Huśtawka", nl: "Wipwap", sv: "Gungbräda", ja: "シーソーゲーム", ko: "시소 게임" },
+    slug: { en: "seesaw-game", es: "balancin", pt: "gangorra", tr: "tahterevalli", fr: "jeu-de-bascule", de: "wippe-spiel", it: "altalena", pl: "hustawka", nl: "wipwap", sv: "gungbrada", ja: "seesaw-game", ko: "seesaw-game" },
     blurb: {
       en: "A co-op balancing game for two: jump onto one end of the seesaw and your partner flies up to the treats. Penguins, bunnies or salt and pepper, across 36 levels.",
       es: "Un juego cooperativo de equilibrio para dos: salta sobre un extremo del balancín y tu pareja sale volando hacia los premios. Pingüinos, conejitos o sal y pimienta, en 36 niveles.",
@@ -2136,6 +2618,7 @@ export const games: Game[] = [
       nl: "Een coöp-balansspel voor twee: spring op het ene uiteinde van de wipwap en je maatje vliegt naar de lekkernijen. Pinguïns, konijntjes of zout en peper, in 36 levels.",
       sv: "Ett kooperativt balansspel för två: hoppa på ena änden av gungbrädan så flyger din kompis upp till godbitarna. Pingviner, kaniner eller salt och peppar, på 36 banor.",
       ja: "ふたりで協力するバランスゲーム。シーソーの片側に飛び乗ると、相手がおやつまで飛び上がります。ペンギン、うさぎ、塩とこしょうの全36レベル。",
+      ko: "둘이 하는 협동 균형 게임: 시소 한쪽 끝에 뛰어내리면 친구가 간식까지 날아올라요. 펭귄, 토끼, 소금과 후추로 36레벨.",
     },
   },
   {
@@ -2143,8 +2626,8 @@ export const games: Game[] = [
     art: "duet",
     category: "couples",
     original: true,
-    name: { en: "Duet Rhythm", es: "Ritmo a Dúo", pt: "Ritmo a Dois", tr: "Düet Ritmi", fr: "Rythme en Duo", de: "Duett-Rhythmus", it: "Ritmo in Duo", pl: "Rytm w Duecie", nl: "Duet Ritme", sv: "Duettrytm", ja: "デュエット・リズム" },
-    slug: { en: "duet-rhythm", es: "ritmo-a-duo", pt: "ritmo-a-dois", tr: "duet-ritmi", fr: "rythme-en-duo", de: "duett-rhythmus", it: "ritmo-in-duo", pl: "rytm-w-duecie", nl: "duet-ritme", sv: "duettrytm", ja: "duet-rhythm" },
+    name: { en: "Duet Rhythm", es: "Ritmo a Dúo", pt: "Ritmo a Dois", tr: "Düet Ritmi", fr: "Rythme en Duo", de: "Duett-Rhythmus", it: "Ritmo in Duo", pl: "Rytm w Duecie", nl: "Duet Ritme", sv: "Duettrytm", ja: "デュエット・リズム", ko: "듀엣 리듬" },
+    slug: { en: "duet-rhythm", es: "ritmo-a-duo", pt: "ritmo-a-dois", tr: "duet-ritmi", fr: "rythme-en-duo", de: "duett-rhythmus", it: "ritmo-in-duo", pl: "rytm-w-duecie", nl: "duet-ritme", sv: "duettrytm", ja: "duet-rhythm", ko: "duet-rhythm" },
     blurb: {
       en: "A rhythm game for two: one of you plays the melody, the other the drums, and the gold notes need you both at once. 24 original songs and a turtle band.",
       es: "Un juego de ritmo para dos: uno toca la melodía, el otro la batería, y las notas doradas os necesitan a la vez. 24 canciones originales y una banda de tortugas.",
@@ -2157,6 +2640,7 @@ export const games: Game[] = [
       nl: "Een ritmespel voor twee: de één speelt de melodie, de ander de drums, en de gouden noten vragen jullie allebei tegelijk. 24 eigen nummers en een schildpaddenband.",
       sv: "Ett rytmspel för två: en spelar melodin, den andra trummorna, och de gyllene tonerna kräver er båda samtidigt. 24 egna låtar och ett sköldpaddsband.",
       ja: "ふたりで遊ぶリズムゲーム。ひとりがメロディ、もうひとりがドラムを担当し、金色のノーツはふたり同時に叩きます。オリジナル曲24曲と亀のバンドつき。",
+      ko: "둘이 하는 리듬게임: 한 명은 멜로디, 한 명은 드럼을 치고 금색 음표는 둘이 동시에 쳐야 해요. 오리지널 곡 24개와 거북이 밴드.",
     },
   },
   {
@@ -2164,8 +2648,8 @@ export const games: Game[] = [
     art: "fortune",
     category: "couples",
     original: true,
-    name: { en: "Paper Fortune Teller", es: "Comecocos de papel", pt: "Come-come de papel", tr: "Kağıt Falı", fr: "Cocotte en papier", de: "Himmel und Hölle Spiel", it: "Inferno e paradiso", pl: "Piekło-niebo z papieru", nl: "Happertje", sv: "Spågumma", ja: "パクパク占い" },
-    slug: { en: "paper-fortune-teller", es: "comecocos-de-papel", pt: "come-come-de-papel", tr: "kagit-fali", fr: "cocotte-en-papier", de: "himmel-und-hoelle-spiel", it: "inferno-e-paradiso", pl: "pieklo-niebo-z-papieru", nl: "happertje", sv: "spagumma", ja: "pakupaku-uranai" },
+    name: { en: "Paper Fortune Teller", es: "Comecocos de papel", pt: "Come-come de papel", tr: "Kağıt Falı", fr: "Cocotte en papier", de: "Himmel und Hölle Spiel", it: "Inferno e paradiso", pl: "Piekło-niebo z papieru", nl: "Happertje", sv: "Spågumma", ja: "パクパク占い", ko: "동서남북 종이접기 점" },
+    slug: { en: "paper-fortune-teller", es: "comecocos-de-papel", pt: "come-come-de-papel", tr: "kagit-fali", fr: "cocotte-en-papier", de: "himmel-und-hoelle-spiel", it: "inferno-e-paradiso", pl: "pieklo-niebo-z-papieru", nl: "happertje", sv: "spagumma", ja: "pakupaku-uranai", ko: "paper-fortune-teller" },
     blurb: {
       en: "The folded paper fortune teller (cootie catcher) from school, made for two: pick a colour, pick a number, lift the flap. Love, future, dares and date ideas.",
       es: "El comecocos de papel del colegio, hecho para dos: elige un color, un número y levanta la solapa. Amor, futuro, retos e ideas de citas.",
@@ -2178,6 +2662,7 @@ export const games: Game[] = [
       nl: "Het opvouwbare papieren orakel uit je schooltijd, nu voor twee: kies een kleur, kies een getal, til het flapje op. Liefde, toekomst, opdrachten en date-ideeën.",
       sv: "Den hopvikta spågumman från skolan, nu för två: välj en färg, välj en siffra, lyft luckan. Kärlek, framtid, utmaningar och dejtidéer.",
       ja: "学校ではやった紙のパクパク占いを、ふたり用に。色と数字を選んで、フラップをめくろう。恋、未来、お題、デートのアイデアが出てきます。",
+      ko: "학교에서 접던 동서남북 종이접기를 둘이 하도록: 색을 고르고 숫자를 고르고 날개를 들춰요. 사랑, 미래, 도전, 데이트 아이디어.",
     },
   },
   {
@@ -2185,8 +2670,8 @@ export const games: Game[] = [
     art: "coupleshow",
     category: "couples",
     original: true,
-    name: { en: "Couples Quiz Show", es: "El show de las parejas", pt: "Show de perguntas para casal", tr: "Çift Şov", fr: "Le Show des couples", de: "Paar-Quiz-Show", it: "Quiz di coppia", pl: "Quiz dla par", nl: "Koppelquiz", sv: "Parquiz", ja: "カップルクイズ" },
-    slug: { en: "couples-quiz-game", es: "concurso-de-parejas", pt: "jogo-de-perguntas-para-casal", tr: "cift-sov-oyunu", fr: "jeu-question-couple", de: "paar-quiz", it: "quiz-di-coppia", pl: "quiz-dla-par", nl: "koppelquiz", sv: "parquiz", ja: "couple-quiz" },
+    name: { en: "Couples Quiz Show", es: "El show de las parejas", pt: "Show de perguntas para casal", tr: "Çift Şov", fr: "Le Show des couples", de: "Paar-Quiz-Show", it: "Quiz di coppia", pl: "Quiz dla par", nl: "Koppelquiz", sv: "Parquiz", ja: "カップルクイズ", ko: "커플 퀴즈쇼" },
+    slug: { en: "couples-quiz-game", es: "concurso-de-parejas", pt: "jogo-de-perguntas-para-casal", tr: "cift-sov-oyunu", fr: "jeu-question-couple", de: "paar-quiz", it: "quiz-di-coppia", pl: "quiz-dla-par", nl: "koppelquiz", sv: "parquiz", ja: "couple-quiz", ko: "couples-quiz-game" },
     blurb: {
       en: "A retro TV game show for two on one phone: answer about yourself in secret, guess your partner's answers, and watch the scores climb over three rounds.",
       es: "Un concurso de tele retro para dos en un solo móvil: responde en secreto sobre ti, adivina las respuestas de tu pareja y suma puntos en tres rondas.",
@@ -2199,6 +2684,7 @@ export const games: Game[] = [
       nl: "Een retro tv-quiz voor twee op één telefoon: kies stiekem je eigen antwoord, raad dat van je partner en scoor punten in drie rondes.",
       sv: "En retro tv-frågesport för två på en mobil: välj ditt eget svar i hemlighet, gissa din partners svar och samla poäng i tre omgångar.",
       ja: "1台のスマホで遊ぶ、ふたり用のレトロなテレビクイズ番組。自分のことをこっそり答え、相手の答えを予想して、3ラウンドでスコアを伸ばそう。",
+      ko: "한 폰으로 둘이 하는 레트로 TV 퀴즈쇼: 몰래 내 답을 고르고 상대의 답을 맞히며 세 라운드 동안 점수를 올려요.",
     },
   },
   {
@@ -2206,8 +2692,8 @@ export const games: Game[] = [
     art: "twotruths",
     category: "couples",
     original: true,
-    name: { en: "Two Truths and a Lie", es: "Dos verdades y una mentira", pt: "Duas verdades e uma mentira", tr: "İki Doğru Bir Yalan", fr: "Deux vérités et un mensonge", de: "Zwei Wahrheiten, eine Lüge", it: "Due verità e una bugia", pl: "Dwie prawdy i jedno kłamstwo", nl: "Twee waarheden en een leugen", sv: "Två sanningar och en lögn", ja: "2つの真実と1つの嘘" },
-    slug: { en: "two-truths-and-a-lie", es: "dos-verdades-y-una-mentira", pt: "duas-verdades-e-uma-mentira", tr: "iki-dogru-bir-yalan", fr: "deux-verites-et-un-mensonge", de: "zwei-wahrheiten-eine-luege", it: "due-verita-e-una-bugia", pl: "dwie-prawdy-i-jedno-klamstwo", nl: "twee-waarheden-en-een-leugen", sv: "tva-sanningar-och-en-logn", ja: "two-truths-one-lie" },
+    name: { en: "Two Truths and a Lie", es: "Dos verdades y una mentira", pt: "Duas verdades e uma mentira", tr: "İki Doğru Bir Yalan", fr: "Deux vérités et un mensonge", de: "Zwei Wahrheiten, eine Lüge", it: "Due verità e una bugia", pl: "Dwie prawdy i jedno kłamstwo", nl: "Twee waarheden en een leugen", sv: "Två sanningar och en lögn", ja: "2つの真実と1つの嘘", ko: "진실 둘 거짓 하나" },
+    slug: { en: "two-truths-and-a-lie", es: "dos-verdades-y-una-mentira", pt: "duas-verdades-e-uma-mentira", tr: "iki-dogru-bir-yalan", fr: "deux-verites-et-un-mensonge", de: "zwei-wahrheiten-eine-luege", it: "due-verita-e-una-bugia", pl: "dwie-prawdy-i-jedno-klamstwo", nl: "twee-waarheden-en-een-leugen", sv: "tva-sanningar-och-en-logn", ja: "two-truths-one-lie", ko: "two-truths-and-a-lie" },
     blurb: {
       en: "The classic party game for couples and friends: write three things about yourself, two true and one a lie, and see who can catch it. One phone or online.",
       es: "El clásico juego para parejas y amigos: escribe tres cosas sobre ti, dos verdades y una mentira, y a ver quién la pilla. En un móvil o en línea.",
@@ -2220,6 +2706,7 @@ export const games: Game[] = [
       nl: "Het klassieke spel voor stellen en vrienden: schrijf drie dingen over jezelf, twee waar en één gelogen, en kijk wie de leugen vindt. Op één telefoon of online.",
       sv: "Klassikern för par och vänner: skriv tre saker om dig själv, två sanna och en lögn, och se vem som hittar den. På en telefon eller online.",
       ja: "カップルにも友だちにも人気のパーティーゲーム。自分について本当のことを2つ、嘘を1つ書いて、見破れるか勝負。1台でもオンラインでも遊べます。",
+      ko: "커플과 친구를 위한 고전 파티 게임: 나에 대해 진실 둘, 거짓 하나를 쓰고 누가 거짓을 잡아내는지 봐요. 한 폰이나 온라인으로.",
     },
   },
   {
@@ -2227,39 +2714,27 @@ export const games: Game[] = [
     art: "escaperoom",
     category: "puzzle",
     original: true,
-    name: { en: "Online Escape Room", es: "Escape room online", pt: "Jogo de fuga", tr: "Kaçış Odası", fr: "Escape game en ligne", de: "Escape-Room-Spiel", it: "Escape room online", pl: "Escape room online", nl: "Online escape room", sv: "Escape room-spel", ja: "オンライン脱出ゲーム" },
-    slug: { en: "online-escape-room", es: "escape-room-online", pt: "jogo-de-fuga", tr: "kacis-odasi", fr: "escape-game-en-ligne", de: "escape-room-spiel", it: "escape-room-online", pl: "escape-room-online", nl: "online-escape-room", sv: "escape-room-spel", ja: "dasshutsu-game" },
+    name: { en: "Online Escape Room", es: "Escape room online", pt: "Jogo de fuga", tr: "Kaçış Odası", fr: "Escape game en ligne", de: "Escape-Room-Spiel", it: "Escape room online", pl: "Escape room online", nl: "Online escape room", sv: "Escape room-spel", ja: "オンライン脱出ゲーム", ko: "온라인 방탈출 게임" },
+    slug: { en: "online-escape-room", es: "escape-room-online", pt: "jogo-de-fuga", tr: "kacis-odasi", fr: "escape-game-en-ligne", de: "escape-room-spiel", it: "escape-room-online", pl: "escape-room-online", nl: "online-escape-room", sv: "escape-room-spel", ja: "dasshutsu-game", ko: "online-escape-room" },
     blurb: {
-      en: "An escape room for two, played online: three cases, two rooms each, and each of you holds the clues for the other's locks. Talk, pass things across, get out together.",
-      es: "Un escape room para dos, en línea: tres casos de dos habitaciones, y cada uno tiene las pistas de los candados del otro. Hablad, pasaos cosas y salid juntos.",
-      pt: "Um jogo de fuga para dois, online: três casos de duas salas, e cada um tem as pistas dos cadeados do outro. Conversem, passem coisas e saiam juntos.",
-      tr: "İki kişilik online kaçış odası: iki odalı üç vaka ve her biriniz diğerinin kilitlerinin ipuçlarını tutuyor. Konuşun, eşya geçirin, birlikte çıkın.",
-      fr: "Un escape game à deux, en ligne : trois affaires de deux pièces, et chacun détient les indices des cadenas de l'autre. Parlez-vous, passez-vous des objets, sortez ensemble.",
-      de: "Ein Escape Room für zwei, online: drei Fälle mit je zwei Räumen, und jeder hat die Hinweise für die Schlösser des anderen. Redet, reicht euch Dinge, kommt zusammen raus.",
-      it: "Un escape room per due, online: tre casi di due stanze, e ognuno ha gli indizi per i lucchetti dell'altro. Parlate, passatevi oggetti e uscite insieme.",
-      pl: "Escape room dla dwojga, online: trzy sprawy po dwa pokoje, a każde z was ma wskazówki do kłódek drugiego. Rozmawiajcie, podawajcie sobie rzeczy i wyjdźcie razem.",
-      nl: "Een escape room voor twee, online: drie zaken met elk twee kamers, en ieder heeft de aanwijzingen voor de sloten van de ander. Praat, geef dingen door en ontsnap samen.",
-      sv: "Ett escape room för två, online: tre fall med två rum vardera, och var och en har ledtrådarna till den andras lås. Prata, skicka saker och ta er ut tillsammans.",
-      ja: "ふたりで遊ぶオンライン脱出ゲーム。2部屋ずつの事件が3つ。それぞれが相手の鍵のヒントを持っています。話し合い、アイテムを渡して、いっしょに脱出しよう。",
+      en: "An escape room for two, played online: four cases, from a cosy clockmaker's house to a hard museum break-in, and each of you holds the clues for the other's locks. Talk, pass things across, get out together.",
+      es: "Un escape room para dos, en línea: cuatro casos, de la casa de un relojero a un difícil robo en un museo, y cada uno tiene las pistas de los candados del otro. Hablad, pasaos cosas y salid juntos.",
+      pt: "Um jogo de fuga para dois, online: quatro casos, da casa de um relojoeiro a um difícil roubo num museu, e cada um tem as pistas dos cadeados do outro. Conversem, passem coisas e saiam juntos.",
+      tr: "İki kişilik online kaçış odası: saatçinin evinden zor bir müze soygununa dört vaka ve her biriniz diğerinin kilitlerinin ipuçlarını tutuyor. Konuşun, eşya geçirin, birlikte çıkın.",
+      fr: "Un escape game à deux, en ligne : quatre affaires, de la maison d'un horloger à un cambriolage de musée corsé, et chacun détient les indices des cadenas de l'autre. Parlez-vous, passez-vous des objets, sortez ensemble.",
+      de: "Ein Escape Room für zwei, online: vier Fälle, vom Haus eines Uhrmachers bis zu einem kniffligen Museumseinbruch, und jeder hat die Hinweise für die Schlösser des anderen. Redet, reicht euch Dinge, kommt zusammen raus.",
+      it: "Un escape room per due, online: quattro casi, dalla casa di un orologiaio a un difficile furto in un museo, e ognuno ha gli indizi per i lucchetti dell'altro. Parlate, passatevi oggetti e uscite insieme.",
+      pl: "Escape room dla dwojga, online: cztery sprawy, od domu zegarmistrza po trudne włamanie do muzeum, a każde z was ma wskazówki do kłódek drugiego. Rozmawiajcie, podawajcie sobie rzeczy i wyjdźcie razem.",
+      nl: "Een escape room voor twee, online: vier zaken, van het huis van een klokkenmaker tot een pittige museumkraak, en ieder heeft de aanwijzingen voor de sloten van de ander. Praat, geef dingen door en ontsnap samen.",
+      sv: "Ett escape room för två, online: fyra fall, från en urmakares hus till ett svårt museiinbrott, och var och en har ledtrådarna till den andras lås. Prata, skicka saker och ta er ut tillsammans.",
+      ja: "ふたりで遊ぶオンライン脱出ゲーム。時計職人の家から難しい美術館の盗難事件まで、事件は4つ。それぞれが相手の鍵のヒントを持っています。話し合い、アイテムを渡して、いっしょに脱出しよう。",
+      ko: "둘이 온라인으로 하는 방탈출: 아늑한 시계공의 집부터 어려운 미술관 침입까지 사건 네 개, 각자 상대 자물쇠의 단서를 쥐고 있어요. 대화하고 물건을 건네며 함께 탈출하세요.",
     },
   },
   ...coupleGames,
 ];
 
 /** Path segment for game pages in each language. */
-export const gamesSegment: Record<Locale, string> = {
-  en: "games",
-  es: "juegos",
-  pt: "jogos",
-  tr: "oyunlar",
-  fr: "jeux",
-  de: "spiele",
-  it: "giochi",
-  pl: "gry",
-  nl: "spelletjes",
-  sv: "spel",
-  ja: "games",
-};
 
 /** Games other sites may embed (all first-party games unless marked otherwise). */
 export function isEmbeddable(game: Game): boolean {
@@ -2272,10 +2747,10 @@ export function findGameBySlug(locale: Locale, slug: string): Game | undefined {
 }
 
 export const categoryNames: Record<Category, Record<Locale, string>> = {
-  puzzle: { en: "Puzzle", es: "Puzzles", pt: "Quebra-cabeça", tr: "Zeka", fr: "Réflexion", de: "Denkspiele", it: "Logica", pl: "Gry logiczne", nl: "Puzzelspellen", sv: "Pusselspel", ja: "パズルゲーム" },
-  word: { en: "Word", es: "Palabras", pt: "Palavras", tr: "Kelime", fr: "Mots", de: "Wörter", it: "Parole", pl: "Gry słowne", nl: "Woordspellen", sv: "Ordspel", ja: "言葉遊びゲーム" },
-  board: { en: "Board", es: "De mesa", pt: "Tabuleiro", tr: "Masa", fr: "Société", de: "Brettspiele", it: "Da tavolo", pl: "Gry planszowe", nl: "Bordspellen", sv: "Brädspel", ja: "ボードゲーム" },
-  cards: { en: "Cards", es: "Cartas", pt: "Cartas", tr: "Kart", fr: "Cartes", de: "Karten", it: "Carte", pl: "Gry karciane", nl: "Kaartspellen", sv: "Kortspel", ja: "トランプゲーム" },
-  arcade: { en: "Arcade", es: "Arcade", pt: "Arcade", tr: "Arcade", fr: "Arcade", de: "Arcade", it: "Arcade", pl: "Gry zręcznościowe", nl: "Arcadespellen", sv: "Arkadspel", ja: "アーケードゲーム" },
-  couples: { en: "Couples", es: "Parejas", pt: "Casais", tr: "Çiftler", fr: "Couples", de: "Paare", it: "Per coppie", pl: "Gry dla par", nl: "Voor koppels", sv: "Spel för par", ja: "カップル向けゲーム" },
+  puzzle: { en: "Puzzle", es: "Puzzles", pt: "Quebra-cabeça", tr: "Zeka", fr: "Réflexion", de: "Denkspiele", it: "Logica", pl: "Gry logiczne", nl: "Puzzelspellen", sv: "Pusselspel", ja: "パズルゲーム", ko: "퍼즐" },
+  word: { en: "Word", es: "Palabras", pt: "Palavras", tr: "Kelime", fr: "Mots", de: "Wörter", it: "Parole", pl: "Gry słowne", nl: "Woordspellen", sv: "Ordspel", ja: "言葉遊びゲーム", ko: "단어" },
+  board: { en: "Board", es: "De mesa", pt: "Tabuleiro", tr: "Masa", fr: "Société", de: "Brettspiele", it: "Da tavolo", pl: "Gry planszowe", nl: "Bordspellen", sv: "Brädspel", ja: "ボードゲーム", ko: "보드" },
+  cards: { en: "Cards", es: "Cartas", pt: "Cartas", tr: "Kart", fr: "Cartes", de: "Karten", it: "Carte", pl: "Gry karciane", nl: "Kaartspellen", sv: "Kortspel", ja: "トランプゲーム", ko: "카드" },
+  arcade: { en: "Arcade", es: "Arcade", pt: "Arcade", tr: "Arcade", fr: "Arcade", de: "Arcade", it: "Arcade", pl: "Gry zręcznościowe", nl: "Arcadespellen", sv: "Arkadspel", ja: "アーケードゲーム", ko: "아케이드" },
+  couples: { en: "Couples", es: "Parejas", pt: "Casais", tr: "Çiftler", fr: "Couples", de: "Paare", it: "Per coppie", pl: "Gry dla par", nl: "Voor koppels", sv: "Spel för par", ja: "カップル向けゲーム", ko: "커플" },
 };

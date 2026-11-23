@@ -53,6 +53,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "スターバトル｜無料の毎日ロジックパズル",
       description: "スターバトルを無料で。行・列・色ごとに星を1つ、隣り合わないように置くロジックパズル。3つのレベルと毎日の新しいパズル。",
     },
+    ko: {
+      title: "스타배틀: 무료 데일리 논리 퍼즐",
+      description: "스타배틀을 무료로: 가로줄, 세로줄, 색 구역마다 별 하나, 별끼리는 닿지 않아요. 쉬움, 보통, 어려움과 매일 새 논리 퍼즐. 추측 없이 풀 수 있어요.",
+    },
   },
   wordhive: {
     en: {
@@ -98,6 +102,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     ja: {
       title: "ことばハニカム｜無料のことばパズル",
       description: "7つのかなで、まん中のかなを使ってことばを作る無料のことばパズル。毎日の新しいハニカムと、好きなだけ遊べる練習モード。",
+    },
+    ko: {
+      title: "워드 하이브: 무료 데일리 단어 게임",
+      description: "워드 하이브를 무료로: 일곱 글자로 단어를 만들고 가운데 글자는 꼭 넣으세요. 매일 새 벌집과 자유 연습이 있는 단어 게임이에요.",
     },
   },
   tangram: {
@@ -145,6 +153,520 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "タングラム｜無料で遊べるシルエットパズル",
       description: "タングラムを無料で。7つのピースでかたちをうめるパズル。たくさんのかたち、3つのレベル、毎日新しいタングラム。",
     },
+    ko: {
+      title: "칠교놀이: 탱그램 퍼즐 무료로 하기",
+      description: "칠교놀이를 온라인에서 무료로: 일곱 조각으로 모양을 채우세요. 수백 개의 탱그램 퍼즐, 세 단계 난이도, 매일 새 퍼즐. 설치 없이 바로.",
+    },
+  },
+  // Typing Practice (21 Nov 2026): Korea searches 타자연습 164K a month (KD 55)
+  typing: {
+    en: {
+      title: "Typing Test & Typing Practice: Free, Words a Minute",
+      description: "Free typing test and typing practice: type the line, see your speed in words a minute and your accuracy. Key positions, words, sentences, long passages and a daily test.",
+    },
+    ja: {
+      title: "タイピング練習：無料でできるタイピングゲーム",
+      description: "タイピング練習を無料で。表示された文の読みを打って、1分あたりの打鍵数と正確さをチェック。ホームポジション、単語、短文、長文、毎日の課題も。",
+    },
+    ko: {
+      title: "타자연습: 무료 한글 타자 연습, 타수 측정",
+      description: "타자연습을 무료로 해 보세요. 문장을 치면 타수와 정확도를 바로 알려 줘요. 자리 연습, 낱말 연습, 짧은 글, 긴 글, 오늘의 타자와 친구 대결까지. 설치 없이 바로.",
+    },
+    es: {
+      title: "Mecanografía: test de mecanografía gratis online",
+      description: "Practica mecanografía gratis: escribe la línea y mira tu velocidad en palabras por minuto y tu precisión. Teclas, palabras, frases, textos largos y un reto diario.",
+    },
+    pt: {
+      title: "Teste de Digitação Grátis: treino e jogo de digitação",
+      description: "Faça o teste de digitação grátis: digite a linha e veja sua velocidade em palavras por minuto e sua precisão. Teclas, palavras, frases, textos longos e desafio diário.",
+    },
+    tr: {
+      title: "Klavye Hız Testi: Ücretsiz Hızlı Yazma Testi",
+      description: "Ücretsiz klavye hız testi ve 10 parmak klavye çalışması: satırı yaz, dakikadaki kelime hızını ve doğruluğunu gör. Tuşlar, kelimeler, cümleler ve günlük test.",
+    },
+    fr: {
+      title: "Test de Dactylographie gratuit : dactylographie en ligne",
+      description: "Test de dactylographie gratuit : tapez la ligne, voyez votre vitesse en mots par minute et votre précision. Touches, mots, phrases, longs textes et défi du jour.",
+    },
+    de: {
+      title: "10 Finger Schreiben: kostenloser Tipptrainer & Schreibtest",
+      description: "10 Finger Schreiben kostenlos üben: tippe die Zeile und sieh dein Tempo in Wörtern pro Minute und deine Genauigkeit. Tasten, Wörter, Sätze, lange Texte, Tagestest.",
+    },
+    it: {
+      title: "Dattilografia: test di dattilografia gratis online",
+      description: "Esercizi di dattilografia gratis: scrivi la riga e guarda velocità in parole al minuto e precisione. Tasti, parole, frasi, testi lunghi e sfida del giorno.",
+    },
+    pl: {
+      title: "Test Szybkiego Pisania: darmowy test pisania online",
+      description: "Darmowy test szybkiego pisania: przepisz linijkę i sprawdź szybkość w słowach na minutę oraz dokładność. Klawisze, słowa, zdania, długie teksty i test dnia.",
+    },
+    nl: {
+      title: "Typetest: gratis typen oefenen en typsnelheid meten",
+      description: "Gratis typetest: typ de regel en zie je snelheid in woorden per minuut en je nauwkeurigheid. Toetsen, woorden, zinnen, lange teksten en een dagtest.",
+    },
+    sv: {
+      title: "Tangentbordsträning: gratis skrivtest online",
+      description: "Gratis tangentbordsträning och skrivtest: skriv raden och se din fart i ord per minut och din träffsäkerhet. Tangenter, ord, meningar, långa texter och dagens test.",
+    },
+  },
+  // Reaction Time (21 Nov 2026): Korea searches 반응속도 테스트 80K a month (KD 6)
+  reaction: {
+    en: {
+      title: "Reaction Time Test: How Fast Are You? Free Online",
+      description: "Test your reaction time free: wait for green, tap fast. Five tries give your average in milliseconds. Sight, sound and aim tests, plus online challenges.",
+    },
+    ja: {
+      title: "反射神経テスト：反応速度をミリ秒で測定【無料】",
+      description: "反応速度テストを無料で。緑になった瞬間にタップして、5回の平均をミリ秒で表示。視覚・聴覚・エイムの3種類、友だちとのオンライン対戦も。",
+    },
+    ko: {
+      title: "반응속도 테스트: 내 반응속도 몇 ms? 무료로 바로 측정",
+      description: "반응속도 테스트를 무료로 해 보세요. 초록색이 되는 순간 탭하면 5번 평균을 밀리초로 알려 줘요. 시각·청각·에임 테스트와 친구 대결까지. 설치 없이 바로.",
+    },
+    es: {
+      title: "Test de Reflejos: mide tu tiempo de reacción gratis",
+      description: "Test de reflejos gratis: espera el verde y toca rápido. Cinco intentos dan tu tiempo de reacción medio en milisegundos. Pruebas de vista, sonido y puntería.",
+    },
+    pt: {
+      title: "Teste de Reflexo: teste de reação grátis online",
+      description: "Teste de reflexo grátis: espere o verde e toque rápido. Cinco tentativas dão seu tempo de reação médio em milissegundos. Testes de visão, som e mira.",
+    },
+    tr: {
+      title: "Refleks Testi: Ücretsiz Reaksiyon Süresi Testi",
+      description: "Ücretsiz refleks testi: yeşili bekle, hızlı dokun. Beş deneme milisaniye cinsinden ortalama tepki süreni verir. Görme, ses ve nişan testleri.",
+    },
+    fr: {
+      title: "Test de Réaction gratuit : mesurez vos réflexes",
+      description: "Test de réaction gratuit : attendez le vert et touchez vite. Cinq essais donnent votre temps de réaction moyen en millisecondes. Vue, son et visée.",
+    },
+    de: {
+      title: "Reaktionstest: Reaktionszeit kostenlos testen",
+      description: "Kostenloser Reaktionstest: Warte auf Grün und tippe schnell. Fünf Versuche ergeben deine Reaktionszeit in Millisekunden. Sehen, Hören und Zielen.",
+    },
+    it: {
+      title: "Test dei Riflessi: tempo di reazione gratis online",
+      description: "Test dei riflessi gratis: aspetta il verde e tocca veloce. Cinque prove danno il tuo tempo di reazione medio in millisecondi. Vista, suono e mira.",
+    },
+    pl: {
+      title: "Test Reakcji: sprawdź czas reakcji za darmo",
+      description: "Darmowy test reakcji: poczekaj na zielony i dotknij szybko. Pięć prób daje średni czas reakcji w milisekundach. Wzrok, słuch i celność.",
+    },
+    nl: {
+      title: "Reactiesnelheid Test: gratis reactietest online",
+      description: "Gratis reactiesnelheid test: wacht op groen en tik snel. Vijf pogingen geven je gemiddelde reactietijd in milliseconden. Zien, horen en mikken.",
+    },
+    sv: {
+      title: "Reaktionstest: testa din reaktionstid gratis",
+      description: "Gratis reaktionstest: vänta på grönt och tryck snabbt. Fem försök ger din genomsnittliga reaktionstid i millisekunder. Syn, ljud och sikte.",
+    },
+  },
+  // Word Chain (21 Nov 2026): US word chain game 12K, JP しりとり 11K, KR 끝말잇기 1.3K
+  wordchain: {
+    en: {
+      title: "Word Chain Game: Play Free Online",
+      description: "Play the word chain game free: say a word that starts with the last letter of the one before. Beat Hops on three levels, play with friends on one device or try the daily chain.",
+    },
+    es: {
+      title: "Cadena de Palabras: juega gratis online",
+      description: "Juega gratis a la cadena de palabras: di una palabra que empiece por la última letra de la anterior. Contra Hops, con amigos en un dispositivo o en el reto diario.",
+    },
+    pt: {
+      title: "Corrente de Palavras: jogue grátis online",
+      description: "Jogue corrente de palavras grátis: diga uma palavra que comece com a última letra da anterior. Contra o Hops, com amigos num aparelho ou no desafio diário.",
+    },
+    tr: {
+      title: "Kelime Zinciri: Ücretsiz Online Oyna",
+      description: "Ücretsiz kelime zinciri: öncekinin son harfiyle başlayan bir kelime söyle. Hops'a karşı, aynı cihazda arkadaşlarınla ya da günlük zincirde oyna.",
+    },
+    fr: {
+      title: "Chaîne de Mots : jeu gratuit en ligne",
+      description: "Joue gratuitement à la chaîne de mots : dis un mot qui commence par la dernière lettre du précédent. Contre Hops, entre amis sur un appareil ou au défi du jour.",
+    },
+    de: {
+      title: "Wortkette: kostenlos online spielen",
+      description: "Spiel die Wortkette kostenlos: Sag ein Wort mit dem letzten Buchstaben des vorigen. Gegen Hops, mit Freunden auf einem Gerät oder in der Tagesaufgabe.",
+    },
+    it: {
+      title: "Catena di Parole: gioca gratis online",
+      description: "Gioca gratis alla catena di parole: di' una parola che inizia con l'ultima lettera della precedente. Contro Hops, con gli amici su un dispositivo o nella sfida del giorno.",
+    },
+    pl: {
+      title: "Łańcuch Słów: graj za darmo online",
+      description: "Zagraj za darmo w łańcuch słów: powiedz słowo na ostatnią literę poprzedniego. Z Hopsem, ze znajomymi na jednym urządzeniu albo w wyzwaniu dnia.",
+    },
+    nl: {
+      title: "Woordketting: gratis online spelen",
+      description: "Speel gratis woordketting: zeg een woord dat begint met de laatste letter van het vorige. Tegen Hops, met vrienden op één apparaat of in de dagopdracht.",
+    },
+    sv: {
+      title: "Ordkedja: spela gratis online",
+      description: "Spela ordkedja gratis: säg ett ord som börjar på sista bokstaven i det förra. Mot Hops, med vänner på samma enhet eller i dagens utmaning.",
+    },
+    ja: {
+      title: "しりとり：無料で遊べるオンラインしりとり",
+      description: "無料のしりとりゲーム。前のことばの最後のかなでつなごう。「ん」で終わったら負け。Hopsと対戦、1台でみんなで、毎日のチャレンジも。",
+    },
+    ko: {
+      title: "끝말잇기: 무료로 바로 하는 끝말잇기 게임",
+      description: "끝말잇기를 무료로 즐겨요. 두음법칙도 되고, 홉스와 세 난이도로 겨루거나 친구들과 한 기기로, 오늘의 끝말잇기까지. 설치 없이 바로.",
+    },
+  },
+  // Color Lines (23 Nov 2026): PL gra w kulki 29K KD 9
+  colorlines: {
+    en: {
+      title: "Color Lines: Free Online Ball Lines Game",
+      description: "Play Color Lines free: move glass balls on a 9 × 9 board and line up five of a colour to clear them. Three levels, a daily board and a 75-move challenge.",
+    },
+    pl: {
+      // Ahrefs PL 23 Nov 2026: kulki 101K KD 9, kulki gra 33K, gra w kulki 29K, gra w kulki za darmo 15K, darmowe gry kulki tradycyjne 13K
+      title: "Kulki: gra w kulki online za darmo",
+      description: "Tradycyjne kulki za darmo: przesuwaj kulki na planszy 9 × 9 i układaj pięć jednego koloru w linii. Trzy poziomy, plansza dnia i wyzwanie na 75 ruchów.",
+    },
+  },
+  // Bubble Shooter (23 Nov 2026): TR balon patlatma oyunu 58K KD 7; PL bubble shooter 19K KD 6 + za darmo 7.8K (pl "kulki" is Color Lines)
+  bubbleshooter: {
+    tr: {
+      title: "Balon Patlatma Oyunu: Ücretsiz Online Oyna",
+      description: "Balon patlatma oyunu ücretsiz: nişan al, duvardan sektir, aynı renkten üç balonu patlat. Sonsuz bölüm, güçlendiriciler ve her gün yeni bir bölüm.",
+    },
+    pl: {
+      title: "Bubble Shooter za darmo: graj online",
+      description: "Bubble Shooter za darmo online: celuj, odbijaj od ścian i łącz po trzy kulki w kolorze. Niekończące się poziomy, wzmocnienia i poziom dnia.",
+    },
+  },
+  // Color by Number (23 Nov 2026): US color by number 75K KD 41, JP 塗り絵 44K KD 9, FR coloriage magique 28K KD 0, BR jogo de pintar 7.3K
+  colorbynumber: {
+    en: {
+      title: "Color by Number: Free Online Coloring Game",
+      description: "Play color by number free online: 25 pictures in three sizes, a new picture every day, and paint together with up to 4 friends. No download.",
+    },
+    es: {
+      title: "Colorear por números online gratis",
+      description: "Colorea por números gratis: 25 dibujos en tres tamaños, un dibujo nuevo cada día y pinta con hasta 4 amigos online. Sin descargas.",
+    },
+    pt: {
+      title: "Jogo de Pintar por Números: grátis online",
+      description: "Jogo de pintar grátis: escolha a cor, pinte os números e veja o desenho surgir. 25 desenhos, um novo por dia e pinte com até 4 amigos.",
+    },
+    tr: {
+      title: "Sayılarla Boyama: Ücretsiz Online Oyna",
+      description: "Sayılarla boyamayı ücretsiz oyna: üç boyutta 25 resim, her gün yeni bir resim ve en çok 4 arkadaşla birlikte boyama. İndirme yok.",
+    },
+    fr: {
+      title: "Coloriage magique en ligne : gratuit",
+      description: "Coloriage magique gratuit en ligne : choisis la couleur, colorie les numéros et le dessin apparaît. 25 dessins, un nouveau chaque jour, à plusieurs.",
+    },
+    de: {
+      title: "Malen nach Zahlen online: kostenlos",
+      description: "Malen nach Zahlen kostenlos online: 25 Bilder in drei Größen, jeden Tag ein neues Bild und zusammen malen mit bis zu 4 Freunden. Ohne Download.",
+    },
+    it: {
+      title: "Colora con i numeri online gratis",
+      description: "Colora con i numeri gratis: 25 disegni in tre misure, un disegno nuovo ogni giorno e colora insieme fino a 4 amici. Senza download.",
+    },
+    pl: {
+      title: "Kolorowanki online z numerami: za darmo",
+      description: "Kolorowanki online za darmo: wybierz kolor, maluj numery i odkryj obrazek. 25 obrazków w trzech rozmiarach, nowy codziennie, malowanie z 4 osobami.",
+    },
+    nl: {
+      title: "Kleuren op nummer: gratis online kleurplaten",
+      description: "Kleuren op nummer gratis online: 25 platen in drie maten, elke dag een nieuwe plaat en samen kleuren met tot 4 vrienden. Zonder download.",
+    },
+    sv: {
+      title: "Måla efter nummer: gratis online",
+      description: "Måla efter nummer gratis online: 25 bilder i tre storlekar, en ny bild varje dag och måla tillsammans med upp till 4 vänner. Ingen nedladdning.",
+    },
+    ja: {
+      title: "塗り絵：無料で遊べるオンライン塗り絵ゲーム",
+      description: "無料のオンライン塗り絵。色を選んで番号のマスを塗ると絵が完成します。25枚の絵を3つの大きさで、毎日の一枚、友だち4人までいっしょに塗れます。",
+    },
+    ko: {
+      title: "숫자 색칠하기: 무료 온라인 색칠 게임",
+      description: "무료 온라인 숫자 색칠하기. 색을 고르고 번호 칸을 칠하면 그림이 나타나요. 그림 25장, 매일 새 그림, 친구 최대 4명과 함께 칠하기.",
+    },
+  },
+  // Stop! (23 Nov 2026): US categories game 12K KD 24, BR stop online 8.9K, DE stadt land fluss online 3.4K, TR isim şehir 2.8K
+  stop: {
+    en: {
+      title: "Categories Game: Play Online Free with Friends",
+      description: "Play the categories game free: one letter, eight categories. Write an answer for each and shout STOP first. Play Hops, the daily letter or friends online.",
+    },
+    es: {
+      title: "Stop: juego de palabras online gratis",
+      description: "Juega gratis al Stop: una letra, ocho categorías. Escribe una palabra en cada una y grita STOP antes que nadie. Contra Hops, el reto diario u online.",
+    },
+    pt: {
+      title: "Stop Online (Adedonha): jogue grátis",
+      description: "Jogue Stop online grátis: uma letra, oito categorias. Escreva uma palavra em cada e grite STOP primeiro. Contra o Hops, a letra do dia ou com amigos.",
+    },
+    tr: {
+      title: "İsim Şehir Oyunu: Ücretsiz Online Oyna",
+      description: "İsim Şehir'i ücretsiz oyna: bir harf, sekiz kategori. Her birine bir cevap yaz, ilk STOP diyen sen ol. Hops'a karşı, günün harfi ya da online.",
+    },
+    fr: {
+      title: "Petit Bac en ligne : jeu gratuit",
+      description: "Joue au Petit Bac en ligne gratuitement : une lettre, huit catégories, un mot pour chacune et crie STOP le premier. Contre Hops ou entre amis.",
+    },
+    de: {
+      title: "Stadt Land Fluss online spielen: kostenlos",
+      description: "Stadt Land Fluss online und kostenlos: ein Buchstabe, acht Kategorien, ein Wort pro Kategorie, als Erster STOPP rufen. Gegen Hops oder mit Freunden.",
+    },
+    it: {
+      title: "Nomi Cose Città online: gioca gratis",
+      description: "Gioca a Nomi Cose Città online gratis: una lettera, otto categorie, una parola per ognuna e grida STOP per primo. Contro Hops o con gli amici.",
+    },
+    pl: {
+      title: "Państwa Miasta online: graj za darmo",
+      description: "Zagraj w Państwa Miasta online za darmo: jedna litera, osiem kategorii, słowo do każdej i pierwszy krzycz STOP. Z Hopsem albo ze znajomymi.",
+    },
+    nl: {
+      title: "Stop! Woordspel: gratis online spelen",
+      description: "Speel het categorieënspel gratis: één letter, acht categorieën, een woord per categorie en roep als eerste STOP. Tegen Hops of online met vrienden.",
+    },
+    sv: {
+      title: "Stopp! Kategorispelet: spela gratis online",
+      description: "Spela kategorispelet gratis: en bokstav, åtta kategorier, ett ord i varje och ropa STOPP först. Mot Hops, dagens bokstav eller med vänner online.",
+    },
+    ja: {
+      title: "ストップゲーム：無料で遊べるオンライン版",
+      description: "お題の文字で8つのカテゴリーを埋めて、だれより先にストップ！ Hopsと3つのレベルで対戦、今日の文字、友だちとオンラインでも遊べます。",
+    },
+    ko: {
+      title: "스톱 게임: 무료로 즐기는 초성 카테고리 게임",
+      description: "초성 하나로 카테고리 여덟 개를 채우고 먼저 스톱! 홉스와 세 난이도로 겨루거나 오늘의 초성, 친구들과 온라인으로도 즐겨요.",
+    },
+  },
+  // Yut Nori (21 Nov 2026): KR 윷놀이 3.9K KD 13
+  yutnori: {
+    en: {
+      title: "Yut Nori: Play the Korean Board Game Online Free",
+      description: "Play Yut Nori free online: throw the four sticks, catch and stack pieces and take the shortcut home. Play Hops, 2–4 players on one device, or friends online.",
+    },
+    es: {
+      title: "Yut Nori: juega gratis al juego coreano online",
+      description: "Juega gratis al Yut Nori: lanza los cuatro palos, captura, apila fichas y toma el atajo a casa. Contra Hops, 2–4 en un dispositivo u online con amigos.",
+    },
+    pt: {
+      title: "Yut Nori: jogue grátis o jogo coreano online",
+      description: "Jogue Yut Nori grátis: jogue os quatro pauzinhos, capture, empilhe peças e pegue o atalho para casa. Contra o Hops, 2–4 num aparelho ou online.",
+    },
+    tr: {
+      title: "Yut Nori: Kore Tahta Oyununu Ücretsiz Oyna",
+      description: "Yut Nori'yi ücretsiz oyna: dört çubuğu at, taş yakala, üst üste koy ve kısa yoldan eve git. Hops'a karşı, tek cihazda 2–4 kişi ya da online.",
+    },
+    fr: {
+      title: "Yut Nori : joue gratuitement au jeu coréen en ligne",
+      description: "Joue au Yut Nori gratuitement : lance les quatre bâtons, capture, empile tes pions et prends le raccourci. Contre Hops, à 2–4 sur un appareil ou en ligne.",
+    },
+    de: {
+      title: "Yut Nori: Koreanisches Brettspiel kostenlos online",
+      description: "Spiel Yut Nori kostenlos: Wirf die vier Stäbe, schlage und stapele Figuren und nimm die Abkürzung. Gegen Hops, zu 2–4 an einem Gerät oder online.",
+    },
+    it: {
+      title: "Yut Nori: gioca gratis al gioco coreano online",
+      description: "Gioca gratis a Yut Nori: lancia i quattro bastoncini, cattura e impila le pedine e prendi la scorciatoia. Contro Hops, in 2–4 su un dispositivo o online.",
+    },
+    pl: {
+      title: "Yut Nori: koreańska gra planszowa online za darmo",
+      description: "Zagraj w Yut Nori za darmo: rzuć patyczkami, zbijaj, łącz pionki i idź skrótem do domu. Z Hopsem, w 2–4 osoby na jednym urządzeniu albo online.",
+    },
+    nl: {
+      title: "Yut Nori: speel het Koreaanse bordspel gratis online",
+      description: "Speel Yut Nori gratis: gooi de vier stokjes, sla en stapel pionnen en neem de kortere weg naar huis. Tegen Hops, met 2–4 op één apparaat of online.",
+    },
+    sv: {
+      title: "Yut Nori: spela det koreanska brädspelet gratis",
+      description: "Spela Yut Nori gratis: kasta de fyra pinnarna, slå ut och stapla pjäser och ta genvägen hem. Mot Hops, 2–4 på en enhet eller online med vänner.",
+    },
+    ja: {
+      title: "ユンノリ：韓国のボードゲームを無料でオンラインで",
+      description: "ユンノリを無料で遊べます。4本の棒を投げてコマを取ったり、おんぶしたり、近道したり。Hopsと対戦、1台で2〜4人、友だちとオンラインでも。",
+    },
+    ko: {
+      title: "윷놀이 온라인 무료로 하기",
+      description: "윷놀이를 무료로 즐겨요. 윷을 던져 말을 잡고, 업고, 지름길로 집에 보내요. 홉스와 대결하거나 한 기기에서 2–4명, 친구와 온라인으로도 할 수 있어요.",
+    },
+  },
+  // Janggi (21 Nov 2026): KR 장기 1.0K KD 40
+  janggi: {
+    en: {
+      title: "Janggi: Play Korean Chess Online Free",
+      description: "Play Janggi free online: Korean chess with jumping cannons and a palace with diagonals. Play Hops on three levels, two players on one device, or a friend online.",
+    },
+    es: {
+      title: "Janggi: juega gratis al ajedrez coreano online",
+      description: "Juega gratis al Janggi: el ajedrez coreano con cañones que saltan y un palacio con diagonales. Contra Hops, entre dos en un dispositivo u online.",
+    },
+    pt: {
+      title: "Janggi: jogue xadrez coreano grátis online",
+      description: "Jogue Janggi grátis: o xadrez coreano com canhões que pulam e um palácio com diagonais. Contra o Hops, a dois num aparelho ou online.",
+    },
+    tr: {
+      title: "Janggi: Kore Satrancını Ücretsiz Online Oyna",
+      description: "Janggi'yi ücretsiz oyna: atlayan toplar ve çaprazlı sarayıyla Kore satrancı. Hops'a karşı, tek cihazda iki kişi ya da online.",
+    },
+    fr: {
+      title: "Janggi : joue aux échecs coréens en ligne gratuitement",
+      description: "Joue au Janggi gratuitement : les échecs coréens avec des canons qui sautent et un palais avec diagonales. Contre Hops, à deux ou en ligne.",
+    },
+    de: {
+      title: "Janggi: Koreanisches Schach kostenlos online",
+      description: "Spiel Janggi kostenlos: koreanisches Schach mit springenden Kanonen und einem Palast mit Diagonalen. Gegen Hops, zu zweit an einem Gerät oder online.",
+    },
+    it: {
+      title: "Janggi: gioca gratis agli scacchi coreani online",
+      description: "Gioca gratis a Janggi: gli scacchi coreani con cannoni che saltano e un palazzo con diagonali. Contro Hops, in due su un dispositivo o online.",
+    },
+    pl: {
+      title: "Janggi: koreańskie szachy online za darmo",
+      description: "Zagraj w Janggi za darmo: koreańskie szachy ze skaczącymi armatami i pałacem z przekątnymi. Z Hopsem, we dwoje na jednym urządzeniu albo online.",
+    },
+    nl: {
+      title: "Janggi: speel Koreaans schaken gratis online",
+      description: "Speel Janggi gratis: Koreaans schaken met springende kanonnen en een paleis met diagonalen. Tegen Hops, met z'n tweeën op één apparaat of online.",
+    },
+    sv: {
+      title: "Janggi: spela koreanskt schack gratis online",
+      description: "Spela Janggi gratis: koreanskt schack med hoppande kanoner och ett palats med diagonaler. Mot Hops, två på en enhet eller online med en vän.",
+    },
+    ja: {
+      title: "チャンギ：韓国の将棋を無料でオンライン対戦",
+      description: "チャンギを無料で遊べます。駒を飛び越える包と斜めに動ける宮が特徴の韓国の将棋。Hopsと対戦、1台でふたりで、オンラインでも。",
+    },
+    ko: {
+      title: "장기 온라인 무료로 두기",
+      description: "장기를 무료로 둬 보세요. 넘어 다니는 포와 대각선이 있는 궁성. 홉스와 세 단계로 겨루거나 한 기기에서 둘이서, 친구와 온라인으로도 둘 수 있어요.",
+    },
+  },
+  // Maze (21 Nov 2026): TR labirent 26K, FR labyrinthe 22K, BR labirinto 14K, PL labirynt 13K, DE labyrinth 11K, JP 迷路 6.4K, US mazes 4.6K
+  maze: {
+    en: {
+      title: "Maze Game: Play Free Online Mazes",
+      description: "Play free online mazes: lead the lantern through a hedge maze at night to the moon gate. Easy, Normal and a dark Hard maze, a daily maze and online races. No download.",
+    },
+    es: {
+      title: "Laberintos: juega gratis online",
+      description: "Juega gratis a laberintos online: lleva el farol por un laberinto de setos hasta la puerta de la luna. Tres tamaños, un laberinto del día y retos online. Sin descargas.",
+    },
+    pt: {
+      title: "Labirinto: jogue grátis online",
+      description: "Jogue labirinto grátis online: leve a lanterna por um labirinto de sebes até o portão da lua. Três tamanhos, labirinto do dia e desafios online. Sem download.",
+    },
+    tr: {
+      title: "Labirent Oyunu: Ücretsiz Online Oyna",
+      description: "Ücretsiz labirent oyunu: feneri çit labirentinden ay kapısına götür. Üç boyut, günün labirenti ve online yarışlar. İndirme yok.",
+    },
+    fr: {
+      title: "Labyrinthe : jeu gratuit en ligne",
+      description: "Joue gratuitement au labyrinthe en ligne : mène la lanterne à travers un labyrinthe de haies jusqu'à la porte de lune. Trois tailles, un labyrinthe du jour et des défis en ligne.",
+    },
+    de: {
+      title: "Labyrinth Spiel: kostenlos online spielen",
+      description: "Labyrinth Spiel kostenlos online: Bring die Laterne durch ein Heckenlabyrinth zum Mondtor. Drei Größen, ein Labyrinth des Tages und Online-Duelle. Ohne Download.",
+    },
+    it: {
+      title: "Labirinto: gioca gratis online",
+      description: "Gioca gratis al labirinto online: porta la lanterna in un labirinto di siepi fino alla porta della luna. Tre dimensioni, un labirinto del giorno e sfide online.",
+    },
+    pl: {
+      title: "Labirynt: graj za darmo online",
+      description: "Zagraj w labirynt za darmo online: przenieś latarnię przez labirynt z żywopłotów do księżycowej bramy. Trzy rozmiary, labirynt dnia i wyzwania online.",
+    },
+    nl: {
+      title: "Doolhof spel: gratis online spelen",
+      description: "Speel gratis een doolhof spel online: breng de lantaarn door een heggendoolhof naar de maanpoort. Drie maten, een doolhof van de dag en online duels.",
+    },
+    sv: {
+      title: "Labyrint: spela gratis online",
+      description: "Spela labyrint gratis online: bär lyktan genom en häcklabyrint till måneporten. Tre storlekar, dagens labyrint och utmaningar online. Ingen nedladdning.",
+    },
+    ja: {
+      title: "迷路ゲーム：無料で遊べるオンライン迷路",
+      description: "無料の迷路ゲーム。ちょうちんを持って生け垣の迷路を月の門まで進もう。3つの大きさ、毎日の迷路、オンライン対戦。ダウンロード不要。",
+    },
+    ko: {
+      title: "미로찾기: 무료로 바로 하는 미로 게임",
+      description: "미로찾기를 무료로 즐겨요. 등불을 들고 정원 미로를 지나 달빛 문까지 가요. 세 가지 크기, 오늘의 미로, 친구와 대결까지. 설치 없이 바로.",
+    },
+  },
+  // Spot the Difference (21 Nov 2026): JP 間違い探し 34K KD 6, US spot the difference 22K (find the difference 8.4K), BR jogo dos 7 erros 4.7K,
+  // KR 틀린그림찾기 3.0K, MX encuentra las diferencias 2.8K, IT trova le differenze 1.9K, FR jeu des différences 1.4K, PL znajdź różnice 1.3K,
+  // NL zoek de verschillen 1.3K, DE suchbilder 1.1K (+ finde den fehler 800)
+  spotdiff: {
+    en: {
+      title: "Spot the Difference: Find the Difference Games Free",
+      description: "Play spot the difference free online: tap every change between two pictures. Endless levels in three art styles, a daily picture and online races. No download.",
+    },
+    es: {
+      title: "Encuentra las diferencias: juego gratis online",
+      description: "Juega gratis a encontrar las diferencias: toca cada cambio entre dos imágenes. Niveles sin fin en tres estilos, imagen del día y partidas online. Sin descargas.",
+    },
+    pt: {
+      title: "Jogo dos 7 Erros: jogue grátis online",
+      description: "Jogue o jogo dos 7 erros grátis: toque em cada diferença entre duas imagens. Níveis sem fim em três estilos, imagem do dia e partidas online. Sem download.",
+    },
+    fr: {
+      title: "Jeu des différences : jouer gratuitement en ligne",
+      description: "Jouez gratuitement au jeu des 7 différences : touchez chaque changement entre deux images. Niveaux sans fin, trois styles, image du jour et parties en ligne.",
+    },
+    de: {
+      title: "Suchbilder: Finde den Fehler, kostenlos online",
+      description: "Suchbilder kostenlos online: finde den Fehler zwischen zwei Bildern und tippe jeden Unterschied an. Endlose Level in drei Stilen, ein Tagesbild und Online-Duelle.",
+    },
+    it: {
+      title: "Trova le differenze: gioco gratis online",
+      description: "Gioca gratis a trova le differenze: tocca ogni cambiamento tra due immagini. Livelli infiniti in tre stili, l'immagine del giorno e sfide online. Senza download.",
+    },
+    pl: {
+      title: "Znajdź różnice: gra online za darmo",
+      description: "Graj w znajdź różnice za darmo: dotknij każdej zmiany między dwoma obrazkami. Nieskończone poziomy w trzech stylach, obrazek dnia i gra online. Bez pobierania.",
+    },
+    nl: {
+      title: "Zoek de verschillen: gratis online spelen",
+      description: "Speel gratis zoek de verschillen: tik elk verschil tussen twee plaatjes aan. Eindeloze levels in drie stijlen, een plaatje van de dag en online potjes.",
+    },
+    ja: {
+      title: "間違い探し：無料で遊べる間違い探しゲーム",
+      description: "無料の間違い探し。2枚の絵の違いをタップして見つけよう。終わりのないレベル、3つの絵のタッチ、毎日の1枚、オンライン対戦。ダウンロード不要。",
+    },
+    ko: {
+      title: "틀린그림찾기: 무료로 바로 하는 다른그림찾기",
+      description: "틀린그림찾기를 무료로 즐겨요. 두 그림에서 다른 곳을 눌러 찾아요. 끝없는 레벨, 세 가지 그림체, 오늘의 그림, 친구와 대결까지. 설치 없이 바로.",
+    },
+  },
+  // Hidden Objects (21 Nov 2026): DE wimmelbild 15K, US hidden object games 11K, KR 숨은그림찾기 2.4K, FR objets cachés 1.2K
+  hidden: {
+    en: {
+      title: "Hidden Object Games: Find Hidden Objects Free Online",
+      description: "Play hidden object games free online: find every thing on the list in a busy picture. Endless levels, three looks, a daily picture and online races. No download.",
+    },
+    de: {
+      title: "Wimmelbild: Wimmelbildspiele kostenlos online",
+      description: "Wimmelbilder kostenlos online: finde alles von der Liste im vollen Bild. Endlose Level, drei Looks zum Freischalten, ein Tagesbild und Online-Duelle. Ohne Download.",
+    },
+    fr: {
+      title: "Objets cachés : jeux d'objets cachés gratuits",
+      description: "Jouez gratuitement aux objets cachés : trouvez tout ce qui est sur la liste dans une image pleine de choses. Niveaux sans fin, trois styles, image du jour et duels.",
+    },
+    ko: {
+      title: "숨은그림찾기: 무료로 바로 하는 숨은그림찾기 게임",
+      description: "숨은그림찾기를 무료로 즐겨요. 복잡한 그림 속 물건을 목록대로 찾아요. 끝없는 단계, 연필 그림 테마, 오늘의 그림, 친구와 대결까지. 설치 없이 바로.",
+    },
+  },
+  // Apple Game (21 Nov 2026): Korea searches 사과게임 102K a month (KD 5)
+  applegame: {
+    en: {
+      title: "Apple Game: Make 10 Puzzle, Play Free Online",
+      description: "Play the apple game free: drag a box over apples that add up to 10 and they drop out. Two minutes, a daily crate and online challenges. No download.",
+    },
+    ja: {
+      title: "りんごゲーム：合計10を作るパズルを無料でプレイ",
+      description: "りんごゲームを無料で。合計10になるりんごを枠で囲むと消えます。制限時間2分、毎日のりんご箱、オンライン対戦も。ダウンロード不要。",
+    },
+    ko: {
+      title: "사과게임: 무료로 바로 하는 합 10 사과 게임",
+      description: "사과게임을 무료로 즐겨요. 합이 10이 되는 사과를 드래그해서 묶으면 사라져요. 2분 클래식, 오늘의 사과 상자, 친구와 대결까지. 설치 없이 바로.",
+    },
   },
   fruitmerge: {
     en: {
@@ -190,6 +712,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     ja: {
       title: "フルーツマージ｜無料のすいか合体ゲーム",
       description: "フルーツを落として同じもの同士を合体、すいかを目指す無料パズル。スイカゲームのように遊べて、毎日の箱も。ダウンロード不要。",
+    },
+    ko: {
+      title: "수박게임: 과일 합치기 무료로 하기",
+      description: "수박게임을 무료로: 과일을 떨어뜨리고 같은 과일 둘을 합쳐 수박을 만드세요. 매일 새 상자도 있는 과일 합치기 퍼즐. 설치 없이 바로.",
     },
   },
   pingpong: {
@@ -247,6 +773,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "ドリフトゲーム：ドリフトレースを無料でオンライン",
       description: "無料で遊べるドリフトゲーム。ネオンの夜から雪道まで3Dの4コースを滑りぬけ、ニトロをためてライバル7人や友だちとオンラインでレース。ダウンロード不要。",
     },
+    ko: {
+      title: "자동차 게임: 드리프트 레이싱 무료",
+      description: "드리프트 자동차 게임을 무료로: 네온 밤거리부터 눈길까지 3D 서킷 네 곳에서 미끄러지고 니트로를 채워 라이벌 7명이나 친구와 온라인 레이스. 설치 없이.",
+    },
   },
   stickragdoll: {
     en: {
@@ -292,6 +822,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     ja: {
       title: "棒人間ラグドール：ぐにゃぐにゃ格闘ゲーム",
       description: "無料で遊べる棒人間ラグドールの格闘ゲーム。ぐにゃぐにゃな8人のファイター、武器、派手な必殺技、4つのステージ。コンピューターに挑戦も、友だちとオンライン対戦も。",
+    },
+    ko: {
+      title: "래그돌 럭커스: 졸라맨 격투 게임",
+      description: "졸라맨 래그돌 격투 게임을 무료로: 흐물흐물 파이터 8명, 무기, 화끈한 필살기, 스테이지 4곳. 컴퓨터를 이기거나 친구와 온라인 대결.",
     },
   },
   tabletennis: {
@@ -355,6 +889,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "神経衰弱：無料でオンラインプレイ",
       description: "無料で遊べる神経衰弱。2枚ずつめくってペアを探そう。6〜18ペアの盤面、今日の盤面、3段階のHops、友だちとのオンライン対戦にも対応しています。",
     },
+    ko: {
+      title: "같은 그림 찾기: 카드 뒤집기 게임 무료",
+      description: "같은 그림 찾기를 무료로: 카드 두 장을 뒤집어 짝을 찾으세요. 6~18쌍 판, 오늘의 판, 세 단계의 홉스, 친구와 온라인 대결까지.",
+    },
   },
   drawtogether: {
     en: {
@@ -400,6 +938,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     ja: {
       title: "いっしょにお絵かき：カップル向けオンラインお絵かき",
       description: "2台のスマホでリアルタイムに1枚の絵をいっしょに描こう。ペン、透ける蛍光ペン、クレヨン、虹色、スタンプ。スマホでなめらかに描けて、招待リンクも無料。登録不要。",
+    },
+    ko: {
+      title: "함께 그리기: 커플 온라인 그림 그리기 게임",
+      description: "두 폰으로 그림 하나를 실시간으로 함께 그리세요: 펜, 투명 마커, 크레용, 무지개, 스탬프. 어떤 폰에서도 부드럽고 초대 링크는 무료. 가입 없이.",
     },
   },
   bingo: {
@@ -447,6 +989,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "ビンゴゲーム：友だちと無料でオンラインビンゴ",
       description: "無料のオンラインビンゴ。75ボールも90ボールもOK。Hopsとの対戦も、最大8人の友だちとの対戦もできます。家族で遊べる印刷用カードつきのコール機能も。お金不要、登録不要。",
     },
+    ko: {
+      title: "빙고 게임: 친구와 무료 온라인 빙고",
+      description: "무료 온라인 빙고 게임: 75볼이나 90볼로 홉스나 최대 8명의 친구와 함께. 가족 게임용 인쇄 카드와 빙고 진행기까지. 돈도 가입도 필요 없어요.",
+    },
   },
   xmasquiz: {
     en: {
@@ -492,6 +1038,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     ja: {
       title: "クリスマスクイズ：全130問のクリスマス豆知識",
       description: "無料のオンラインクリスマスクイズ。行事、映画、歌、なぞなぞ、絵文字など全130問。ひとりでも、家族で1台のスマホでも、オンラインでも遊べます。",
+    },
+    ko: {
+      title: "크리스마스 퀴즈: 크리스마스 상식 130문제",
+      description: "무료 크리스마스 퀴즈: 전통, 영화, 노래, 수수께끼, 이모지에 관한 130문제. 혼자, 가족과 한 폰으로, 또는 온라인으로 즐기세요.",
     },
   },
   hopsketch: {
@@ -539,6 +1089,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "お絵かきクイズ：友だちとオンラインで絵当てゲーム",
       description: "2〜8人で遊べる絵当てゲーム。ひとりがお題を描き、ほかの人は答えを入力。タイマー、ヒント、スコアつきの無料お絵かきクイズです。登録不要。",
     },
+    ko: {
+      title: "그림 맞추기: 친구와 온라인 그림 퀴즈",
+      description: "2~8명이 함께하는 그림 맞추기: 한 명이 단어를 그리면 나머지가 정답을 입력해요. 타이머, 힌트, 점수가 있는 무료 그림 퀴즈. 가입 없이.",
+    },
   },
   hangman: {
     en: {
@@ -584,6 +1138,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     ja: {
       title: "ハングマン：無料でオンラインプレイ",
       description: "無料で遊べるハングマン。カテゴリのヒントを頼りに、ひらがなを1文字ずつ当てて言葉を完成させよう。かんたんからむずかしいまで、今日の言葉、1台で2人対戦、オンライン対戦も。",
+    },
+    ko: {
+      title: "행맨 게임: 무료 온라인 단어 맞히기",
+      description: "행맨을 무료로: 분류 힌트를 보고 한 글자씩 단어를 맞히세요. 쉬움부터 어려움까지, 오늘의 단어, 한 기기로 2인, 온라인 대결.",
     },
   },
   dotsandboxes: {
@@ -631,6 +1189,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "ドット・アンド・ボックス：友だちと無料オンライン",
       description: "ドット・アンド・ボックスを無料で。線を引いて四角を囲み、カメのHopsにかんたん・ふつう・むずかしいで挑戦。2〜4人の友だちとのオンライン対戦もできます。ダウンロード不要。",
     },
+    ko: {
+      title: "점 잇기 땅따먹기: 친구와 무료 온라인",
+      description: "점 잇기 땅따먹기를 무료로: 선을 긋고 상자를 닫아 거북이 홉스를 이기거나 2~4명의 친구와 온라인으로 즐기세요. 설치 없이.",
+    },
   },
   wordladder: {
     en: {
@@ -676,6 +1238,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     ja: {
       title: "ことばはしご：1文字ずつ変えて言葉をつなぐ",
       description: "無料で遊べることばはしご。1文字ずつ変えて、スタートの言葉をゴールの言葉に変えよう。3〜5文字、今日のはしご、友だちとのレースも楽しめます。",
+    },
+    ko: {
+      title: "단어 사다리: 한 글자씩 바꾸는 게임",
+      description: "단어 사다리를 무료로: 한 번에 한 글자씩 바꿔 시작 단어를 목표 단어로 만드세요. 매일 새 사다리와 친구와의 대결.",
     },
   },
   groups: {
@@ -723,6 +1289,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "なかま分けクイズ：無料の言葉つなぎゲーム",
       description: "16個の言葉を、隠れた4つのグループに分ける無料のなかま分けクイズ。かんたんからむずかしいまで、シェアできる今日の盤面、友だちとのレースも。ダウンロード不要。",
     },
+    ko: {
+      title: "단어 그룹: 무료 단어 연결 게임",
+      description: "16개 단어를 숨은 그룹 4개로 나누는 무료 단어 연결 게임. 쉬움부터 어려움까지, 공유할 수 있는 오늘의 판, 친구와의 대결. 설치 없이.",
+    },
   },
   scramble: {
     en: {
@@ -768,6 +1338,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     ja: {
       title: "アナグラム：文字並べ替えゲームを無料でオンライン",
       description: "無料で遊べるアナグラム。バラバラの文字を並べ替えて、テーマの言葉を完成させよう。かんたんからむずかしいまで、毎日の新パズル、友だちとのレースも。ダウンロード不要。",
+    },
+    ko: {
+      title: "단어 퍼즐: 뒤섞인 글자 맞추기 무료",
+      description: "단어 퍼즐을 무료로: 뒤섞인 글자를 맞춰 주제에 맞는 단어를 만드세요. 쉬움부터 어려움까지, 매일 새 퍼즐, 친구와의 대결.",
     },
   },
   battleship: {
@@ -815,12 +1389,236 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "海戦ゲーム：友だちと無料でオンライン対戦",
       description: "友だちとオンラインで海戦ゲーム。リンクを送って船を隠し、交代で砲撃しよう。カメのHopsとも対戦できます。スマホでもパソコンでも無料、アカウント不要。",
     },
+    ko: {
+      title: "해전 게임: 친구와 무료 온라인 대결",
+      description: "친구와 온라인 해전 게임: 링크를 보내고 배를 숨긴 뒤 번갈아 쏘세요. 거북이 홉스와도 대결할 수 있어요. 폰과 컴퓨터에서 무료, 계정 없이.",
+    },
   },
   // ja only: Japan searches 脱出ゲーム 27K (KD 45), 脱出ゲーム 無料 2.6K (KD 7), 脱出ゲーム ブラウザ 500 (KD 0) (Ahrefs JP, 18 Nov 2026)
   escaperoom: {
     ja: {
       title: "無料の脱出ゲーム：ふたりで協力するオンライン脱出",
       description: "ブラウザで遊べる無料の脱出ゲーム。ふたりが別々の部屋に入り、相手の鍵のヒントを伝え合って脱出します。事件は3つ、ダウンロード不要。友だちを招待するか、クイックマッチで相手を探せます。",
+    },
+  },
+  threelegged: {
+    en: {
+      title: "Three-Legged Race Game: Play Online for 2 Players, Free",
+      description: "Play a free three-legged race game for two: tap in step to the beat, jump the hurdles together and win the Sports Day Cup on one keyboard, one phone or online.",
+    },
+    es: {
+      title: "Carrera a tres piernas: juego online para 2 jugadores, gratis",
+      description: "Juega gratis a una carrera a tres piernas para dos: pulsad al ritmo, saltad las vallas juntos y ganad la Copa del Día del Deporte en un teclado, un móvil u online.",
+    },
+    pt: {
+      title: "Corrida de três pernas: jogo online para 2 jogadores, grátis",
+      description: "Jogue grátis uma corrida de três pernas para dois: toquem no ritmo, pulem as barreiras juntos e ganhem a Copa do Dia do Esporte num teclado, celular ou online.",
+    },
+    tr: {
+      title: "Üç Ayaklı Koşu: 2 kişilik ücretsiz çevrimiçi oyun",
+      description: "İki kişilik ücretsiz üç ayaklı koşu oyunu: ritimde birlikte adım atın, engelleri beraber atlayın ve tek klavyede, telefonda ya da çevrimiçi Spor Şenliği Kupası'nı kazanın.",
+    },
+    fr: {
+      title: "Course à trois jambes : jeu en ligne à 2 joueurs, gratuit",
+      description: "Joue gratuitement à une course à trois jambes à deux : tapez en rythme, sautez les haies ensemble et gagnez la coupe sur un clavier, un téléphone ou en ligne.",
+    },
+    de: {
+      title: "Dreibeinlauf: Online-Spiel für 2 Spieler, kostenlos",
+      description: "Spiel kostenlos einen Dreibeinlauf zu zweit: Tippt im Takt, springt zusammen über die Hürden und holt den Sportfest-Pokal an einer Tastatur, am Handy oder online.",
+    },
+    pl: {
+      title: "Bieg na trzech nogach: gra online dla 2 graczy, za darmo",
+      description: "Zagraj za darmo w bieg na trzech nogach we dwoje: stukajcie w rytm, skaczcie razem przez płotki i zdobądźcie puchar na klawiaturze, telefonie lub online.",
+    },
+    it: {
+      title: "Corsa a tre gambe: gioco online per 2 giocatori, gratis",
+      description: "Gioca gratis a una corsa a tre gambe in due: toccate a tempo, saltate gli ostacoli insieme e vincete la coppa su una tastiera, un telefono o online.",
+    },
+    nl: {
+      title: "Driebeenrace: online spel voor 2 spelers, gratis",
+      description: "Speel gratis een driebeenrace met z'n tweeën: tik in de maat, spring samen over de horden en win de Sportdagbeker op één toetsenbord, een telefoon of online.",
+    },
+    sv: {
+      title: "Trebensrace: onlinespel för 2 spelare, gratis",
+      description: "Spela ett gratis trebensrace för två: tryck i takt, hoppa över häckarna tillsammans och vinn idrottsdagens pokal på ett tangentbord, en telefon eller online.",
+    },
+    ja: {
+      title: "二人三脚ゲーム｜2人で遊べる無料オンラインゲーム",
+      description: "二人三脚を無料で遊ぼう。拍に合わせて二人でステップ、息を合わせてハードルを跳び、運動会カップを目指そう。キーボード・スマホ・オンライン対応。",
+    },
+    ko: {
+      title: "2인3각 달리기 게임: 둘이 하는 무료 온라인 게임",
+      description: "무료 2인3각 게임: 박자에 맞춰 함께 스텝을 밟고, 허들을 같이 넘어 운동회 컵을 차지하세요. 키보드, 휴대폰, 온라인 모두 지원해요.",
+    },
+  },
+  huddleup: {
+    en: {
+      title: "Huddle Up: Online Party Game for 2 to 8 Friends, Free",
+      description: "Play a free online party game for 2 to 8: push crates together, stack up to reach the key and get everyone through the door. One keyboard, one phone or online.",
+    },
+    es: {
+      title: "Huddle Up: juego de fiesta online para 2 a 8 amigos gratis",
+      description: "Juega gratis a un juego de fiesta online para 2 a 8: empujad cajas juntos, subíos unos sobre otros hasta la llave y cruzad todos la puerta.",
+    },
+    pt: {
+      title: "Huddle Up: jogo de festa online para 2 a 8 amigos, grátis",
+      description: "Jogue grátis um jogo de festa online para 2 a 8: empurrem caixas juntos, subam uns nos outros até a chave e passem todos pela porta.",
+    },
+    tr: {
+      title: "Huddle Up: 2-8 kişilik çevrimiçi parti oyunu, ücretsiz",
+      description: "2 ila 8 kişi için ücretsiz çevrimiçi parti oyunu: kasaları birlikte itin, anahtara uzanmak için üst üste çıkın ve herkes kapıdan geçsin.",
+    },
+    fr: {
+      title: "Huddle Up : jeu d'ambiance en ligne pour 2 à 8 amis",
+      description: "Joue gratuitement à un jeu d'ambiance en ligne pour 2 à 8 : poussez les caisses ensemble, montez les uns sur les autres jusqu'à la clé et passez tous la porte.",
+    },
+    de: {
+      title: "Partyspiel online: Huddle Up für 2 bis 8 Freunde, kostenlos",
+      description: "Spiel kostenlos ein Online-Partyspiel für 2 bis 8: Kisten zusammen schieben, aufeinander klettern bis zum Schlüssel und alle durch die Tür.",
+    },
+    pl: {
+      title: "Gry imprezowe online: Huddle Up dla 2–8 osób za darmo",
+      description: "Zagraj za darmo w imprezową grę online dla 2–8 osób: pchajcie skrzynie razem, wspinajcie się na siebie po klucz i przejdźcie wszyscy przez drzwi.",
+    },
+    it: {
+      title: "Giochi di gruppo online: Huddle Up per 2-8 amici, gratis",
+      description: "Gioca gratis a un gioco di gruppo online per 2-8: spingete insieme le casse, salite uno sull'altro fino alla chiave e passate tutti dalla porta.",
+    },
+    nl: {
+      title: "Huddle Up: online partyspel voor 2 tot 8 vrienden, gratis",
+      description: "Speel gratis een online partyspel voor 2 tot 8: duw samen kisten, klim op elkaar naar de sleutel en ga allemaal door de deur.",
+    },
+    sv: {
+      title: "Sällskapsspel online: Huddle Up för 2 till 8 vänner, gratis",
+      description: "Spela ett gratis sällskapsspel online för 2 till 8: knuffa lådor tillsammans, klättra på varandra till nyckeln och gå alla genom dörren.",
+    },
+    ja: {
+      title: "パーティーゲーム 無料｜ハドルアップ 2〜8人でオンライン協力",
+      description: "2〜8人で遊べる無料のオンラインパーティーゲーム。みんなで箱を押し、仲間の頭に乗ってカギを取り、全員でドアを目指します。キーボード、スマホ、オンライン対応。",
+    },
+    ko: {
+      title: "허들 업: 2~8명이 함께하는 무료 온라인 파티 게임",
+      description: "2~8명이 함께하는 무료 온라인 협동 파티 게임. 상자를 같이 밀고, 서로 머리를 밟고 열쇠를 가져와 모두 문을 통과하세요.",
+    },
+  },
+  fireflychoir: {
+    // Lead with the game's name (the io games hub owns each market's io term).
+    en: { title: "Firefly Choir: Free Online Rhythm io Game", description: "Blink on the beat to make your choir of fireflies sing, bring in wild ones and out-sing 15 other choirs in a night garden. A free rhythm io game, no download." },
+    es: { title: "Firefly Choir: juego io de ritmo gratis", description: "Parpadea en el compás para que tu coro de luciérnagas cante, atrae a las salvajes y supera a otros 15 coros en un jardín de noche. Gratis y sin descargas." },
+    pt: { title: "Firefly Choir: jogo io de ritmo grátis", description: "Pisque na batida para seu coro de vaga-lumes cantar, traga os soltos e vença outros 15 coros num jardim à noite. Grátis e sem download." },
+    tr: { title: "Firefly Choir: Ücretsiz ritim io oyunu", description: "Vuruşta yanıp sön, ateşböceği koron şarkı söylesin, yabani olanları topla ve gece bahçesinde 15 koroyu geç. Ücretsiz, indirme yok." },
+    fr: { title: "Firefly Choir : jeu io de rythme gratuit", description: "Clignote sur le temps pour faire chanter ton chœur de lucioles, attire les sauvages et domine 15 autres chœurs dans un jardin la nuit. Gratuit, sans téléchargement." },
+    de: { title: "Firefly Choir: Kostenloses Rhythmus-io-Spiel", description: "Blink im Takt, damit dein Glühwürmchen-Chor singt, lock wilde an und übertöne 15 andere Chöre in einem nächtlichen Garten. Kostenlos, ohne Download." },
+    it: { title: "Firefly Choir: gioco io a ritmo gratis", description: "Lampeggia sul battito per far cantare il tuo coro di lucciole, attira quelle selvatiche e supera altri 15 cori in un giardino di notte. Gratis, senza download." },
+    pl: { title: "Firefly Choir: darmowa rytmiczna gra io", description: "Mrugaj w takt, żeby twój chór świetlików śpiewał, przyciągaj dzikie i przegłusz 15 innych chórów w nocnym ogrodzie. Za darmo, bez pobierania." },
+    nl: { title: "Firefly Choir: gratis ritme-io-game", description: "Knipper op de maat zodat je koor van vuurvliegjes zingt, haal wilde binnen en overstem 15 andere koren in een nachtelijke tuin. Gratis, zonder download." },
+    sv: { title: "Firefly Choir: gratis rytmiskt io-spel", description: "Blinka i takt så att din kör av eldflugor sjunger, locka till dig vilda och sjung över 15 andra körer i en trädgård om natten. Gratis, ingen nedladdning." },
+    ja: { title: "ホタル合唱団｜リズムで遊ぶioゲーム 無料", description: "拍に合わせて光るとホタルの合唱団が歌います。野生のホタルを集め、夜の庭でほかの15の合唱団より強く歌いましょう。無料、ダウンロード不要。" },
+    ko: { title: "반딧불 합창단: 리듬 io 게임 무료", description: "박자에 맞춰 반짝이면 반딧불이 합창단이 노래해요. 야생 반딧불이를 모으고 밤의 정원에서 다른 15개 합창단보다 강하게 노래하세요. 무료, 설치 없음." },
+  },
+  kitefight: {
+    // Lead with the game's name (the io games hub owns each market's io term); pt leads with "jogo de pipa" (BR 3.3K KD 0).
+    en: { title: "Kite Fight: Free Online Kite Fighting io Game", description: "Fly above the clouds, reel in spools and cross rivals' strings to cut their kites: a free kite-fighting io game for 16 in squads of two. No download, no sign-up." },
+    es: { title: "Kite Fight: juego io de cometas gratis", description: "Vuela sobre las nubes, recoge carretes y cruza los hilos rivales para cortar sus cometas: un juego io gratis para 16 en equipos de dos." },
+    pt: { title: "Jogo de Pipa Online: Kite Fight, corte a linha grátis", description: "Empine acima das nuvens, pegue carretéis e corte a linha das outras pipas: um jogo de pipa online grátis para 16, em duplas. Sem download." },
+    tr: { title: "Kite Fight: Ücretsiz uçurtma savaşı io oyunu", description: "Bulutların üstünde uç, makaraları topla ve rakiplerin ipini keserek uçurtmalarını düşür: 2 kişilik takımlarla 16 kişilik ücretsiz io oyunu." },
+    fr: { title: "Kite Fight : jeu io de combat de cerfs-volants gratuit", description: "Vole au-dessus des nuages, ramasse des bobines et coupe les fils des rivaux : un jeu io gratuit pour 16 en équipes de deux." },
+    de: { title: "Kite Fight: Kostenloses io-Spiel mit Drachenkampf", description: "Flieg über den Wolken, sammle Spulen und kappe die Schnüre der anderen Drachen: ein kostenloses io-Spiel für 16 in Zweierteams." },
+    it: { title: "Kite Fight: gioco io di aquiloni gratis", description: "Vola sopra le nuvole, raccogli rocchetti e taglia i fili dei rivali: un gioco io gratis per 16 in squadre da due." },
+    pl: { title: "Kite Fight: darmowa gra io z walką latawców", description: "Lataj nad chmurami, zbieraj szpulki i przecinaj linki rywali: darmowa gra io dla 16 osób w parach." },
+    nl: { title: "Kite Fight: gratis io-game met vliegergevechten", description: "Vlieg boven de wolken, pak klosjes en snijd de touwen van andere vliegers door: een gratis io-game voor 16 in teams van twee." },
+    sv: { title: "Kite Fight: gratis io-spel med drakslag", description: "Flyg över molnen, plocka rullar och kapa andra drakars linor: ett gratis io-spel för 16 i lag om två." },
+    ja: { title: "カイトファイト｜2人1組の凧揚げioゲーム 無料", description: "雲の上を飛び、糸巻きを集めて、ライバルの糸を切りましょう。2人1組、16人で遊べる無料の凧揚げioゲームです。" },
+    ko: { title: "카이트 파이트: 2인 1팀 연싸움 io 게임 무료", description: "구름 위를 날며 실패를 모으고 상대의 연줄을 끊으세요. 2인 1팀으로 16명이 노는 무료 연싸움 io 게임이에요." },
+  },
+  goosquad: {
+    // Lead with the game's name: the io games hub (src/lib/ioGames.ts) owns each market's "io games" term (Shoaib, 23 Nov 2026:
+    // the hub and the game page must not compete). ja/ko keep their territory terms (陣取りゲーム 1.1K, 땅따먹기 2.1K), pt its slime term.
+    en: {
+      title: "Goo Squad: Free Slime Territory Game for Squads of Two",
+      description: "Draw slime lines, loop back to claim the mat, splat rivals and revive your partner: a free territory game for 16 in squads of two. No download, no sign-up.",
+    },
+    es: {
+      title: "Goo Squad: conquista territorio en escuadrones de dos",
+      description: "Traza líneas de baba, vuelve para conquistar la alfombrilla, aplasta rivales y revive a tu compañero: un juego de territorio gratis para 16 en escuadrones de dos.",
+    },
+    pt: {
+      title: "Goo Squad: jogo de slime grátis em dupla",
+      description: "Trace linhas de gosma, volte para dominar o tapete, esmague rivais e reviva seu parceiro: um jogo de território grátis para 16 em esquadrões de dois.",
+    },
+    tr: {
+      title: "Goo Squad: İkili takımlarla ücretsiz alan kapma oyunu",
+      description: "Jöle çizgini çiz, geri dönüp matı ele geçir, rakipleri ez ve ortağını canlandır: ikili takımlarla 16 kişilik ücretsiz bir alan kapma oyunu. İndirme yok, üyelik yok.",
+    },
+    fr: {
+      title: "Goo Squad : conquête de territoire en duo, gratuit",
+      description: "Trace des lignes de slime, reviens conquérir le tapis, écrase tes rivaux et ranime ton coéquipier : un jeu de territoire gratuit pour 16 en équipes de deux.",
+    },
+    de: {
+      title: "Goo Squad: Gebiet erobern im Zweierteam, kostenlos",
+      description: "Schleimlinien ziehen, zurückkehren und die Matte erobern, Gegner zerplatschen und den Partner retten: ein kostenloses Gebietsspiel für 16 in Zweierteams.",
+    },
+    pl: {
+      title: "Goo Squad: zajmowanie terenu glutem w parach, za darmo",
+      description: "Rysuj linie z gluta, wracaj, żeby zająć matę, rozpłaszczaj rywali i wskrzeszaj partnera: darmowa gra w zajmowanie terenu dla 16 osób w parach.",
+    },
+    ja: {
+      title: "グースクワッド｜2人1組の陣取りゲーム 無料",
+      description: "16人で遊べる無料の陣取りゲーム。スライムの線を引いて戻ればマットが自分のチームの陣地に。ライバルをつぶし、相棒を復活させよう。ダウンロード不要。",
+    },
+    ko: {
+      title: "구 스쿼드: 2인 1팀 땅따먹기 게임 무료",
+      description: "16명이 함께하는 무료 땅따먹기 게임: 슬라임 선을 긋고 돌아와 매트를 차지하고, 상대를 납작하게 만들고 짝꿍을 살리세요. 다운로드 없이 바로.",
+    },
+  },
+  cindercove: {
+    en: {
+      title: "Fire and Water Game: Cinder Cove, Co-op for 2 Online",
+      description: "Play a free fire and water game for two: Wick walks through lava, Drip through the sea. Ten co-op levels on one keyboard, one phone or online. No download.",
+    },
+    es: {
+      title: "Fuego y Agua: juego cooperativo para 2 online gratis",
+      description: "Juega gratis a un juego de fuego y agua para dos: Wick cruza la lava y Drip el mar. Diez niveles cooperativos en un teclado, un móvil u online.",
+    },
+    pt: {
+      title: "Fogo e Água: jogo de 2 jogadores online grátis",
+      description: "Jogue grátis um jogo de fogo e água para dois: Wick anda na lava e Drip no mar. Dez fases cooperativas num teclado, num celular ou online.",
+    },
+    tr: {
+      title: "Ateş ve Su Oyna: 2 kişilik ortak oyun, ücretsiz",
+      description: "Ücretsiz ateş ve su oyunu: Wick lavdan, Drip denizden geçer. Tek klavyede, tek telefonda ya da online iki kişilik on ortak bölüm. İndirme yok.",
+    },
+    fr: {
+      title: "Jeu Feu et Eau : jeu coop à 2 en ligne gratuit",
+      description: "Joue gratuitement à un jeu de feu et d'eau à deux : Wick traverse la lave, Drip la mer. Dix niveaux coop sur un clavier, un téléphone ou en ligne.",
+    },
+    de: {
+      title: "Feuer und Wasser Spiel: Koop für 2, online kostenlos",
+      description: "Spiel kostenlos ein Feuer-und-Wasser-Spiel zu zweit: Wick läuft durch Lava, Drip durchs Meer. Zehn Koop-Level an einer Tastatur, einem Handy oder online.",
+    },
+    it: {
+      title: "Fuoco e Acqua: gioco cooperativo a 2 online gratis",
+      description: "Gioca gratis a un gioco di fuoco e acqua per due: Wick nella lava, Drip nel mare. Dieci livelli cooperativi su una tastiera, un telefono o online.",
+    },
+    pl: {
+      title: "Ogień i Woda: gra dla 2 osób online za darmo",
+      description: "Zagraj za darmo w ogień i wodę we dwoje: Wick idzie przez lawę, Drip przez morze. Dziesięć poziomów w kooperacji na klawiaturze, telefonie lub online.",
+    },
+    nl: {
+      title: "Vuur en Water spel: samen spelen met 2, gratis online",
+      description: "Speel gratis een vuur-en-waterspel voor twee: Wick loopt door lava, Drip door de zee. Tien coöplevels op één toetsenbord, één telefoon of online.",
+    },
+    sv: {
+      title: "Eld och Vatten spel: samarbete för två, gratis online",
+      description: "Spela gratis ett eld- och vattenspel för två: Wick går genom lava, Drip genom havet. Tio samarbetsbanor på ett tangentbord, en mobil eller online.",
+    },
+    ja: {
+      title: "シンダーコーブ：2人用の協力ゲーム（火と水）を無料で",
+      description: "ふたりで遊ぶ無料の協力ゲーム。ウィックは溶岩を、ドリップは海を歩けます。キーボード1台、スマホ1台、オンラインで遊べる全10ステージ。",
+    },
+    ko: {
+      title: "신더 코브: 무료 2인용 협동 게임 (불과 물)",
+      description: "둘이 하는 무료 불과 물 협동 게임: 윅은 용암을, 드립은 바다를 걸어요. 키보드 하나, 휴대폰 하나, 온라인으로 즐기는 10개 레벨.",
     },
   },
   pool: {
@@ -868,6 +1666,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "ビリヤード 無料ゲーム：8ボールをオンラインで",
       description: "ビリヤード（8ボール）を無料で遊べます。回転もクッションもリアルな3Dテーブルで、Hopsと3段階で対戦、友だちとオンライン対戦もできます。",
     },
+    ko: {
+      title: "당구 게임: 포켓볼 8볼 무료 온라인",
+      description: "당구 게임을 무료로: 회전과 진짜 쿠션이 있는 3D 테이블에서 8볼 포켓볼. 세 단계의 홉스를 이기거나 친구와 온라인 대결. 설치 없이.",
+    },
   },
   gomoku: {
     en: {
@@ -913,6 +1715,17 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     ja: {
       title: "五目並べ：無料でオンライン対戦",
       description: "五目並べを無料でプレイ。3つのレベルのHopsより先に5つ並べよう。同じ端末で友だちと、リンクを送ってオンラインでも対戦できます。ダウンロード不要。",
+    },
+    ko: {
+      title: "오목 게임: 무료 온라인 오목 두기",
+      description: "오목을 무료로: 세 단계의 홉스보다 먼저 다섯 개를 이으세요. 한 기기로 친구와 두거나 링크를 보내 온라인 대국. 설치 없이.",
+    },
+  },
+  // Korea searches "밸런스게임" (written together, 11K a month, KD 8: Ahrefs KR, 20 Nov 2026)
+  thisorthat: {
+    ko: {
+      title: "밸런스게임: 둘이 하는 무료 밸런스 게임 질문",
+      description: "밸런스게임을 무료로 즐겨 보세요. 둘 중 하나를 고르는 밸런스 게임 질문에 각자 답하고 얼마나 잘 맞는지 확인해요. 한 휴대폰으로 하거나 링크로 친구와 함께.",
     },
   },
   connect4: {
@@ -1054,6 +1867,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "ルドー：友だちと無料でオンライン対戦",
       description: "2〜4人の友だちとオンラインでルドー。リンクを送ってサイコロを振り、ゴールを目指そう。Hopsと池の仲間たちとも遊べます。スマホでもパソコンでも無料、アカウント不要。",
     },
+    ko: {
+      title: "루도 게임: 친구와 무료 온라인",
+      description: "친구 2~4명과 온라인 루도: 링크를 보내고 주사위를 굴려 집까지 달리세요. 홉스와 친구들과도 할 수 있어요. 폰과 컴퓨터에서 무료, 계정 없이.",
+    },
   },
   wordsearch: {
     en: {
@@ -1064,7 +1881,7 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
   spacerocks: {
     en: {
       title: "Space Rocks: Free Asteroid Game Online",
-      description: "Fly a lily-pad spaceship, blast space rocks that split in two and dodge saucers. A free asteroid shooter for phone and computer, with a Daily and races.",
+      description: "Fly a neon spaceship, blast space rocks that split in two and dodge saucers. A free asteroid shooter for phone and computer, with a Daily and races.",
     },
     es: {
       title: "Juego de naves espaciales gratis: Rocas",
@@ -1105,6 +1922,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     ja: {
       title: "隕石シューティング：無料の隕石ゲーム",
       description: "スイレンの葉の宇宙船を操り、2つに割れる隕石を撃ち、円盤をよけよう。スマホでもパソコンでも遊べる無料の隕石シューティング。デイリーとレース対戦つき。",
+    },
+    ko: {
+      title: "운석 게임: 무료 우주 슈팅",
+      description: "우주선을 몰고 둘로 쪼개지는 운석을 부수고 비행접시를 피하세요. 폰과 컴퓨터용 무료 운석 슈팅 게임, 데일리와 대결 모드까지.",
     },
   },
   minigolf: {
@@ -1152,51 +1973,59 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "ミニゴルフ：無料でオンラインプレイ",
       description: "無料の3Dミニゴルフ。生け垣の迷路、ネオンの迷路、渓谷の落下、雪の丘など、9ホールの4コース。デイリーコースと、最大8人のオンラインパーティーも。",
     },
+    ko: {
+      title: "미니골프 게임: 무료 온라인 3D",
+      description: "무료 3D 미니골프: 생울타리 미로, 네온 미로, 협곡 낙차, 눈 덮인 언덕이 있는 9홀 코스 네 곳. 데일리 코스와 최대 8명 온라인 파티.",
+    },
   },
   whackamole: {
     en: {
       title: "Whack-a-Mole Game: Play Free Online",
-      description: "Play Whack-a-Mole free: bonk moles on a lake shore, grab golden moles, skip the sleepy turtle. 60-second rounds, a Daily and online races. No download.",
+      description: "Play Whack-a-Mole free: bonk moles at a fairground stall, grab golden moles, let the baby mole sleep. 60-second rounds, a Daily and online races. No download.",
     },
     es: {
       title: "Whack a Mole gratis: juego de topos online",
-      description: "Juega gratis a Golpea al topo (whack a mole): da a los topos, caza los dorados y no toques a la tortuga. Rondas de 60 s, reto diario y carreras online.",
+      description: "Juega gratis a Golpea al topo (whack a mole): da a los topos, caza los dorados y no toques al topito. Rondas de 60 s, reto diario y carreras online.",
     },
     pt: {
       title: "Whack a Mole grátis: jogo da toupeira",
-      description: "Jogue Acerte a Toupeira (whack a mole): acerte as toupeiras, pegue as douradas e poupe a tartaruga. Rodadas de 60 s, desafio diário e corrida online.",
+      description: "Jogue Acerte a Toupeira (whack a mole): acerte as toupeiras, pegue as douradas e poupe a toupeirinha. Rodadas de 60 s, desafio diário e corrida online.",
     },
     tr: {
       title: "Köstebek Oyunu: Köstebek Vurma, Ücretsiz",
-      description: "Ücretsiz köstebek vurma oyunu: köstebeklere vur, altın köstebekleri kap, uykucu kaplumbağaya dokunma. 60 saniyelik turlar, günlük tur ve online yarış.",
+      description: "Ücretsiz köstebek vurma oyunu: köstebeklere vur, altın köstebekleri kap, uyuyan yavru köstebeğe dokunma. 60 saniyelik turlar, günlük tur ve online yarış.",
     },
     fr: {
       title: "Tape-taupe gratuit : le jeu de la taupe",
-      description: "Jouez gratuitement au tape-taupe : tapez les taupes, visez les dorées, épargnez la tortue qui dort. Manches de 60 s, défi du jour et courses en ligne.",
+      description: "Jouez gratuitement au tape-taupe : tapez les taupes, visez les dorées, épargnez le bébé taupe qui dort. Manches de 60 s, défi du jour et courses en ligne.",
     },
     de: {
       title: "Hau den Maulwurf: Maulwurf-Spiel kostenlos",
-      description: "Hau den Maulwurf kostenlos online: Maulwürfe hauen, goldene schnappen, die schlafende Schildkröte schonen. 60-Sekunden-Runden, Tagesrunde und Wettläufe.",
+      description: "Hau den Maulwurf kostenlos online: Maulwürfe hauen, goldene schnappen, das schlafende Maulwurfbaby schonen. 60-Sekunden-Runden, Tagesrunde und Wettläufe.",
     },
     it: {
       title: "Acchiappa la talpa: gioca gratis online",
-      description: "Gioca ad Acchiappa la talpa gratis: colpisci le talpe sulla riva, prendi quelle dorate, lascia stare la tartaruga. Round da 60 secondi e gare.",
+      description: "Gioca ad Acchiappa la talpa gratis: colpisci le talpe al luna park, prendi quelle dorate, lascia stare la talpina. Round da 60 secondi e gare.",
     },
     pl: {
       title: "Uderz kreta: graj online za darmo",
-      description: "Zagraj w Uderz kreta za darmo: stukaj krety nad brzegiem jeziora, łap złote i omijaj śpiącego żółwia. Rundy po 60 sekund, wyzwanie dnia i wyścigi online. Bez pobierania.",
+      description: "Zagraj w Uderz kreta za darmo: stukaj krety w jarmarcznej budzie, łap złote i omijaj śpiącego krecika. Rundy po 60 sekund, wyzwanie dnia i wyścigi online. Bez pobierania.",
     },
     nl: {
       title: "Mollen meppen: gratis online spelen",
-      description: "Speel gratis Mollen meppen: mep mollen bij het meer, pak gouden mollen, spaar de slaperige schildpad. Rondes van 60 seconden, Dagelijks en races.",
+      description: "Speel gratis Mollen meppen: mep mollen in de kermiskraam, pak gouden mollen, spaar het slapende molletje. Rondes van 60 seconden, Dagelijks en races.",
     },
     sv: {
       title: "Whack-a-Mole: Spela gratis online",
-      description: "Spela Whack-a-Mole gratis: klubba mullvadar vid sjön, fånga guldmullvadar och skona den sömniga sköldpaddan. 60-sekundersrundor, daglig utmaning, race.",
+      description: "Spela Whack-a-Mole gratis: klubba mullvadar i tivolit, fånga guldmullvadar och skona den sovande mullvadsungen. 60-sekundersrundor, daglig utmaning, race.",
     },
     ja: {
       title: "もぐらたたき：無料でオンラインプレイ",
-      description: "無料で遊べるもぐらたたき。湖畔のもぐらをたたき、金のもぐらをねらい、眠そうなカメはよけよう。1ラウンド60秒、デイリー、オンラインレースも。ダウンロード不要。",
+      description: "無料で遊べるもぐらたたき。お祭りの屋台でもぐらをたたき、金のもぐらをねらい、眠る赤ちゃんもぐらはよけよう。1ラウンド60秒、デイリー、オンラインレースも。ダウンロード不要。",
+    },
+    ko: {
+      title: "두더지 게임: 무료 두더지 게임",
+      description: "두더지 게임를 무료로: 축제 노점에서 두더지를 치고 황금 두더지를 잡고 잠든 아기 두더지는 넘기세요. 60초 라운드, 데일리, 온라인 대결. 설치 없이.",
     },
   },
   dinorun: {
@@ -1244,6 +2073,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "恐竜ゲーム：無料オンラインで遊べるダイノラン",
       description: "葦をジャンプでかわし、トンボをしゃがんでよけて、どこまでも走ろう。スマホでもパソコンでも遊べる無料の恐竜ゲーム。デイリーランやレースもあります。",
     },
+    ko: {
+      title: "공룡게임: 무료 공룡 달리기",
+      description: "갈대를 뛰어넘고 잠자리를 피해 최대한 멀리 달리세요. 폰과 컴퓨터용 무료 공룡게임, 매일 달리기와 대결까지.",
+    },
   },
   mancala: {
     en: {
@@ -1289,6 +2122,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     ja: {
       title: "マンカラ無料オンライン｜Hopsや友だちと対戦",
       description: "無料のマンカラをオンラインで。石をまいて、自分のストアに入れば追加ターン、相手の石も取れます。Hopsとかんたん〜むずかしいで対戦、友だちとも遊べます。今日のパズルも。",
+    },
+    ko: {
+      title: "만칼라 무료 온라인: 친구나 홉스와",
+      description: "만칼라를 무료로: 돌을 뿌리고 창고에서 끝나면 한 번 더, 상대 돌을 잡아요. 쉬움부터 어려움까지 홉스를 이기거나 친구와, 또는 데일리 퍼즐.",
     },
   },
   spades: {
@@ -1336,6 +2173,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "スペード：トランプゲームを無料でオンライン対戦",
       description: "無料でスペードをオンラインで。Hopsとチームを組んで、取るトリック数を宣言、ニルに挑戦、スペードを切り札に。かんたん〜むずかしい、デイリーディール、友だちとのオンライン卓も。",
     },
+    ko: {
+      title: "스페이드 카드게임: 무료 온라인",
+      description: "스페이드를 무료로: 홉스와 팀을 이뤄 트릭을 비딩하고, 닐에 도전하고, 스페이드로 이기세요. 쉬움부터 어려움까지, 데일리 딜, 친구와 온라인 테이블.",
+    },
   },
   pyramid: {
     en: {
@@ -1382,6 +2223,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "ピラミッドソリティア：無料でオンラインプレイ",
       description: "無料のピラミッドソリティア。足して13になるカードをペアにして、ピラミッドを崩そう。どのゲームも必ずクリアできます。かんたん〜むずかしい、デイリー、教えて機能つき。ダウンロード不要。",
     },
+    ko: {
+      title: "피라미드 솔리테어: 무료 온라인",
+      description: "피라미드 솔리테어를 무료로: 합이 13인 카드 짝을 지어 피라미드를 비우세요. 모든 판은 깰 수 있어요. 쉬움부터 어려움까지, 데일리 딜, 알려 줘. 설치 없이.",
+    },
   },
   toepen: {
     en: {"title": "Toepen: Play the Dutch Bluffing Card Game Online", "description": "Play Toepen free online: only the last trick counts. Knock to raise the stake, bluff, stay in or fold. Hops and friends at the table, or play with friends."},
@@ -1395,6 +2240,7 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     nl: {"title": "Toepen online: gratis kaartspel met bluf", "description": "Speel gratis Toepen online: alleen de laatste slag telt. Toep, bluf, ga mee of pas, met vuile was en strafpunten. Tegen Hops of online met vrienden."},
     sv: {"title": "Toepen: spela holländska bluffkortspelet online", "description": "Spela Toepen gratis online: bara sista sticket räknas. Knacka för att höja insatsen, bluffa, häng med eller lägg dig. Mot Hops eller med vänner."},
     ja: {"title": "トゥーペン：オランダのブラフ系トランプゲームをオンラインで", "description": "トゥーペンを無料でオンラインで。勝負は最後のトリックだけ。ノックでかけ金を上げて、ブラフ、勝負、降りるを選ぼう。Hopsや友だちと同じ卓で遊べます。"},
+    ko: {"title": "토펀: 네덜란드 블러핑 카드게임 온라인", "description": "토펀을 무료로: 마지막 트릭만 쳐요. 노크해서 판돈을 올리고, 블러핑하고, 남거나 접으세요. 홉스와 친구들, 또는 친구들과 함께."},
   },
   plump: {
     en: {"title": "Oh Hell Card Game: Play Free Online", "description": "Play Oh Hell free online: bid exactly how many tricks you'll take, from 10 cards down to 1 and back. Plump and Boerenbridge rules too, solo or with friends."},
@@ -1408,6 +2254,7 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     nl: {"title": "Boerenbridge online: gratis spelen", "description": "Speel gratis Boerenbridge online: bied precies hoeveel slagen je haalt, van 1 tot 10 kaarten en terug. Met gedraaide troef en scorelijst, ook met vrienden."},
     sv: {"title": "Plump kortspel: spela gratis online", "description": "Spela Plump gratis online: bjud exakt hur många stick du tar, från 10 kort ner till 1 och upp igen. Svenska regler, protokoll och spel med vänner."},
     ja: {"title": "オーヘル：トランプゲームを無料でオンライン", "description": "オーヘルを無料でオンラインで。取るトリック数をぴったり宣言しよう。10枚から1枚まで減らして、また10枚へ。プランプやボーレンブリッジのルールにも対応、ひとりでも友だちとも。"},
+    ko: {"title": "오 헬 카드게임: 무료 온라인", "description": "오 헬을 무료로: 10장부터 1장까지 내려갔다 올라오며 딸 트릭 수를 정확히 비딩하세요. 플럼프와 부렌브리지 규칙도, 혼자 또는 친구와."},
   },
   klaverjassen: {
     en: {"title": "Klaverjassen: Play the Dutch Card Game Free Online", "description": "Play Klaverjassen free online with Hops as your partner: roem, stuk, nat and pit, Rotterdam or Amsterdam rules. Easy to Hard and online tables with friends."},
@@ -1421,6 +2268,7 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     nl: {"title": "Klaverjassen online: gratis Rotterdams en Amsterdams", "description": "Klaverjassen online, gratis en zonder account: speel Rotterdams of Amsterdams met Hops als maat. Roem, stuk, nat en pit, 16 potjes, ook met vrienden."},
     sv: {"title": "Klaverjassen: spela holländskt kortspel gratis online", "description": "Spela Klaverjassen gratis online med Hops som partner: roem, stuk, nat och pit, Rotterdam- eller Amsterdamregler. Nivåer och bord med vänner."},
     ja: {"title": "クラバージャス：オランダのトランプゲームを無料で", "description": "Hopsをパートナーにクラバージャスを無料でオンラインで。ロエム、スタク、ナット、ピット、ロッテルダム式もアムステルダム式も。かんたん〜むずかしい、友だちとのオンライン卓も。"},
+    ko: {"title": "클라버야센: 네덜란드 카드게임 무료 온라인", "description": "클라버야센을 무료로 홉스와 파트너가 되어: 룸, 스튁, 낫, 핏, 로테르담 또는 암스테르담 규칙. 쉬움부터 어려움까지, 친구와 온라인 테이블."},
   },
   belote: {
     en: {
@@ -1466,6 +2314,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     ja: {
       title: "ブロット：フランスのトランプゲームを無料でオンライン",
       description: "ブロットを無料でオンラインで。Hopsとペアで切り札を決め、ベロートとルベロートを宣言、デダンに注意。かんたん〜むずかしい、友だちとのオンライン卓も。",
+    },
+    ko: {
+      title: "블로트: 프랑스 카드게임 무료 온라인",
+      description: "블로트를 무료로: 홉스와 파트너가 되어 으뜸패를 정하고 벨로트와 르벨로트를 외치세요. 쉬움부터 어려움까지, 친구와 온라인 테이블.",
     },
   },
   chinesecheckers: {
@@ -1513,6 +2365,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "ダイヤモンドゲーム：友だちと無料オンライン対戦",
       description: "無料のダイヤモンドゲーム。ビー玉を跳ばして星の向こう側へ、Hopsと池の仲間たちに挑戦、または2〜6人でオンライン対戦。ダウンロード・登録不要。",
     },
+    ko: {
+      title: "다이아몬드 게임: 친구와 무료 온라인",
+      description: "다이아몬드 게임을 무료로: 홉스와 친구들을 상대로 별 모양 판 위에서 구슬을 건너뛰거나 2~6명의 친구와 온라인으로. 설치도 계정도 필요 없어요.",
+    },
   },
   batak: {
     en: {
@@ -1558,6 +2414,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     ja: {
       title: "バタク：トランプゲームを無料でオンライン",
       description: "トルコ生まれのトリックテイキング、バタクを無料で。オークションで宣言し、切り札を決めてトリックを取ろう。パートナー制バタクも、かんたん〜むずかしい、オンライン卓も。",
+    },
+    ko: {
+      title: "바탁 카드게임: 무료 온라인",
+      description: "튀르키예 트릭 테이킹 게임 바탁을 무료로: 경매로 비딩하고 으뜸패를 정해 트릭을 따내세요. 파트너 바탁, 쉬움부터 어려움까지, 온라인 테이블.",
     },
   },
   farkle: {
@@ -1605,6 +2465,20 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "ファークル：サイコロゲームを無料でオンライン",
       description: "ファークルを無料でオンラインで。サイコロ6個を振って、運試しで続けるか止めるか。Hopsと10,000点を競おう。1台で友だちとも、オンラインでも。デイリーと教えても。",
     },
+    ko: {
+      title: "파클: 주사위 게임 무료 온라인",
+      description: "파클을 무료로: 주사위 여섯 개를 굴리고 운을 시험하며 홉스보다 먼저 10,000점에. 한 폰이나 온라인으로 친구와, 데일리와 알려 줘까지.",
+    },
+  },
+  okey101: {
+    en: {
+      title: "101 Okey: Play 101 Okey Online Free",
+      description: "Play 101 Okey free: open with 101 points of runs and sets, lay your melds on the table and go out first. Solo or partners, against Hops' bots or online.",
+    },
+    tr: {
+      title: "101 Okey Oyna: Ücretsiz Online 101",
+      description: "101 okey oyna, üyeliksiz ve indirmeden: 101 puanla el aç, perlerini masaya diz, işle ve eli ilk sen bitir. Tekli ya da eşli, bota karşı veya online.",
+    },
   },
   okey: {
     en: {
@@ -1650,6 +2524,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     ja: {
       title: "オーケイ：トルコ生まれの牌ゲームを無料で",
       description: "トルコの牌ゲーム、オーケイを無料で。14枚の牌でランとグループを作り、オーケイを上手に使って一番に上がろう。Hopsのボットやオンラインで対戦。",
+    },
+    ko: {
+      title: "오케이 게임: 숫자 타일 게임 무료 온라인",
+      description: "튀르키예 타일 게임 오케이를 무료로: 타일 14개로 연속과 같은 숫자 묶음을 만들고 오케이를 잘 써서 먼저 끝내세요. 홉스의 봇이나 온라인으로.",
     },
   },
   golf: {
@@ -1697,6 +2575,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "ゴルフソリティア：無料でオンラインプレイ",
       description: "無料のゴルフソリティア。1つ上か下のカードを出して、9ホールで7列すべてを片づけよう。どのゲームも必ずクリアできます。かんたん〜むずかしい、今日のホールも。",
     },
+    ko: {
+      title: "골프 솔리테어: 무료 온라인",
+      description: "골프 솔리테어를 무료로: 하나 높거나 낮은 카드를 옮겨 9홀 동안 일곱 열을 모두 비우세요. 모든 판은 깰 수 있어요. 쉬움부터 어려움까지, 데일리 홀.",
+    },
   },
   tripeaks: {
     en: {
@@ -1742,6 +2624,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     ja: {
       title: "トライピークス：ソリティアを無料でオンライン",
       description: "無料のトライピークス。1つ上か下のカードを続けて出し、3つの山をすべて崩そう。どのゲームも必ずクリアできます。かんたん〜むずかしい、デイリーディールも。",
+    },
+    ko: {
+      title: "트라이픽스 솔리테어: 무료 온라인",
+      description: "트라이픽스 솔리테어를 무료로: 하나 높거나 낮은 카드를 길게 이어 세 봉우리를 모두 비우세요. 모든 판은 깰 수 있어요. 쉬움부터 어려움까지, 데일리 딜.",
     },
   },
   backgammon: {
@@ -1789,6 +2675,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "バックギャモン無料オンライン：Hopsや友だちと対戦",
       description: "バックギャモンを無料でオンラインで。ダブリングキューブつきの1・3・5ポイントマッチ。Hopsにかんたん〜むずかしいで挑戦、友だちとオンラインでも1台でも。",
     },
+    ko: {
+      title: "백가몬 무료 온라인: 홉스나 친구와",
+      description: "백가몬을 무료로: 더블링 큐브와 함께 1, 3, 5점 매치. 쉬움부터 어려움까지 홉스를 이기거나 친구와 온라인 또는 한 화면에서.",
+    },
   },
   shutthebox: {
     en: {
@@ -1834,6 +2724,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     ja: {
       title: "シャットザボックス：サイコロゲームを無料で",
       description: "シャットザボックスを無料でオンラインで。サイコロ2個を振って、合計になるタイルを倒そう。ひとりで、Hopsと、スマホを回して、オンラインで。デイリーもあります。",
+    },
+    ko: {
+      title: "셧 더 박스: 주사위 게임 무료 온라인",
+      description: "셧 더 박스를 무료로: 주사위 두 개를 굴려 합이 맞는 타일을 닫으세요. 혼자, 홉스와, 폰 돌려 가며, 온라인, 그리고 데일리까지.",
     },
   },
   morris: {
@@ -1881,6 +2775,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "ナインメンズモリス：無料でオンラインプレイ",
       description: "ナインメンズモリスを無料でオンラインで。ミルを作って駒を取り、3段階のHopsを封じ込めよう。1台でもオンラインでも友だちと対戦。ダウンロード不要。",
     },
+    ko: {
+      title: "나인 멘스 모리스: 무료 온라인",
+      description: "나인 멘스 모리스를 무료로: 밀을 만들어 말을 잡고 세 단계의 홉스를 막으세요. 한 기기로 친구와 또는 온라인으로. 설치 없이.",
+    },
   },  truco: {
     en: {
       title: "Truco: Play the Argentine Card Game Free Online",
@@ -1925,6 +2823,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     ja: {
       title: "トゥルーコ：アルゼンチンのトランプゲームを無料で",
       description: "トゥルーコを無料でオンラインで。スペイン式デッキ、エンビドとトゥルーコのコール、3段階のHopsにブラフを。友だちとオンライン対戦も。遊びながら覚えられます。ダウンロード不要。",
+    },
+    ko: {
+      title: "트루코: 아르헨티나 카드게임 무료 온라인",
+      description: "트루코를 무료로: 스페인식 카드, 엔비도와 트루코 외치기, 세 단계의 홉스에게 블러핑하거나 친구와 온라인으로. 하면서 배워요. 설치 없이.",
     },
   },
 
@@ -1973,6 +2875,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "ヤッツィー：サイコロゲームを無料でオンライン",
       description: "ヤッツィーを無料でオンラインで。サイコロ5個、振るのは3回、13個の役。3段階のHopsと対戦、2〜4人で1台でもオンラインでも。デイリーもあります。",
     },
+    ko: {
+      title: "야추: 주사위 게임 무료 온라인",
+      description: "야추를 무료로: 주사위 다섯 개, 세 번 굴리기, 13칸. 세 단계의 홉스를 이기거나 2~4명의 친구와 한 폰이나 온라인으로, 데일리까지.",
+    },
   },
   cribbage: {
     en: {
@@ -2018,6 +2924,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     ja: {
       title: "クリベッジ無料オンライン：Hopsや友だちと対戦",
       description: "クリベッジを無料でオンラインで。6枚配りの121点勝負、フィフティーン・ペア・ランは自動で数えます。Hopsにかんたん〜むずかしいで挑戦、友だちとオンラインでも。",
+    },
+    ko: {
+      title: "크리비지 무료 온라인: 홉스나 친구와",
+      description: "크리비지를 무료로: 121점까지 하는 6장 크리비지, 15·페어·런은 자동으로 계산해 줘요. 쉬움부터 어려움까지 홉스를 이기거나 친구와 온라인으로.",
     },
   },
   pinochle: {
@@ -2065,6 +2975,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "ピノクル：パートナー戦を無料でオンライン",
       description: "ピノクルを無料でオンラインで。宣言、切り札、ミールの公開、パートナーとカウンターを取ろう。1デッキの定番ルール、かんたん〜むずかしい、オンライン卓も。",
     },
+    ko: {
+      title: "피노클 온라인: 무료 파트너 피노클",
+      description: "피노클을 무료로: 비딩하고 으뜸패를 정하고 멜드를 보여 준 뒤 파트너와 점수 카드를 따내세요. 클래식 한 덱 규칙, 쉬움부터 어려움까지, 온라인 테이블.",
+    },
   },
   briscola: {
     en: {
@@ -2110,6 +3024,160 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     ja: {
       title: "ブリスコラ：イタリアのトランプゲームを無料で",
       description: "ブリスコラを無料でオンラインで。切り札でトリックを取り、エースと3を集めて61点を目指そう。1対1もペア戦（2対2）も、かんたん〜むずかしい、オンライン卓も。",
+    },
+    ko: {
+      title: "브리스콜라 온라인: 이탈리아 카드게임 무료",
+      description: "브리스콜라를 무료로: 으뜸패로 트릭을 이기고 에이스와 3을 챙겨 61점에 도달하세요. 2인 또는 2대2 파트너, 쉬움부터 어려움까지, 온라인 테이블.",
+    },
+  },
+  karuta: {
+    // Ahrefs 21 Nov 2026: JP 百人一首 66K KD 14, 百人一首 ゲーム 1.5K KD 1, かるた 4.5K KD 14; outside Japan under 900
+    ja: {
+      title: "百人一首 かるたゲーム：無料で遊べるオンラインかるた",
+      description: "百人一首のかるたを無料で。読み上げられた上の句を聞いて、下の句の札をHopsより先に取ろう。決まり字の表示、お手つき・送り札あり。札は8枚・12枚・15枚の3段階。",
+    },
+  },
+  shogi: {
+    // Ahrefs 21 Nov 2026: JP 将棋 178K KD 35, 将棋ゲーム 82K, 無料将棋 13K, 将棋 無料 9.2K, 将棋ゲーム 無料 2人 1.8K; US shogi 9.7K, shogi game 2.7K;
+    // BR 1.4K, FR 1.4K (the term is "shogi" in every market)
+    ja: {
+      title: "将棋 無料ゲーム：Hopsと対局・ふたりでも遊べるオンライン将棋",
+      description: "将棋を無料で。榧の盤で、やさしい・ふつう・むずかしいのHopsと対局。1台でふたり対局、友だちとオンライン対局も。持ち駒・成り・二歩・打ち歩詰めまで本格ルール、待ったとヒントつき。",
+    },
+    en: {
+      title: "Shogi Game: Play Japanese Chess Online Free",
+      description: "Play shogi free online: Japanese chess with drops and promotion on a kaya-wood board. Play Hops on three levels, two players on one device, or a friend online. Hints and take-backs for beginners.",
+    },
+    pt: {
+      title: "Shogi: jogue xadrez japonês grátis online",
+      description: "Jogue shogi grátis: o xadrez japonês com peças que voltam ao jogo e promoção. Contra o Hops em três níveis, a dois num aparelho ou online.",
+    },
+    fr: {
+      title: "Shogi : jouez aux échecs japonais en ligne gratuitement",
+      description: "Jouez au shogi gratuitement : les échecs japonais avec parachutages et promotions. Contre Hops sur trois niveaux, à deux sur un appareil ou en ligne.",
+    },
+  },
+  penalty: {
+    // Ahrefs 23 Nov 2026 (project doc gamelake-penalty-shootout): US penalty kick online 17K KD 44, ES/FR penalty shoot out 13K/12K KD 14,
+    // IT 5.9K, DE elfmeterschießen 3.5K KD 7, JP PK戦 1.7K KD 1, TR penaltı oyunu 1.3K KD 0, NL penalty 1.3K KD 0, BR jogo de penalti 1.0K.
+    // "penalty shoot out" is also a casino game's name: ours has no money, so those descriptions say so.
+    en: {
+      title: "Penalty Kick Online: Free 3D Penalty Shootout",
+      description: "Play penalty kick online free: swipe to curl it into the corner, then dive to save. Beat Hops on three levels or take on a friend live. No download.",
+    },
+    es: {
+      title: "Penalty Shoot Out: tanda de penaltis gratis",
+      description: "Juega gratis a una tanda de penaltis en 3D: desliza para colocarla en la escuadra y lánzate a parar. Contra Hops o un amigo en directo. Sin dinero.",
+    },
+    fr: {
+      title: "Penalty Shoot Out : tirs au but gratuits en 3D",
+      description: "Tirs au but gratuits en 3D : glisse pour enrouler la frappe en lucarne, puis plonge pour arrêter. Contre Hops ou un ami en direct. Sans argent.",
+    },
+    it: {
+      title: "Penalty Shoot Out: calci di rigore gratis",
+      description: "Calci di rigore gratis in 3D: scorri per tirare all'incrocio, poi tuffati per parare. Contro Hops o un amico in diretta. Nessun soldo, solo gioco.",
+    },
+    de: {
+      title: "Elfmeterschießen online: kostenlos in 3D",
+      description: "Elfmeterschießen kostenlos in 3D: wisch den Ball ins Eck und hechte als Torwart. Gegen Hops auf drei Stufen oder live gegen einen Freund.",
+    },
+    pt: {
+      title: "Jogo de pênalti online grátis em 3D",
+      description: "Jogo de pênalti grátis em 3D: deslize para colocar a bola no ângulo e pule para defender. Contra o Hops ou um amigo ao vivo. Sem download.",
+    },
+    tr: {
+      title: "Penaltı oyunu: ücretsiz 3D penaltı atışları",
+      description: "Ücretsiz penaltı oyunu: kaydırıp topu köşeye gönder, sonra kaleci olarak uçarak kurtar. Hops'a karşı üç seviyede ya da canlı bir arkadaşınla.",
+    },
+    nl: {
+      title: "Penalty schieten: gratis online penaltyserie",
+      description: "Gratis penalty's schieten in 3D: veeg de bal met effect in de hoek en duik als keeper. Tegen Hops op drie niveaus of live tegen een vriend.",
+    },
+    ja: {
+      title: "PK戦 無料ゲーム：3Dでシュートとセーブ",
+      description: "PK戦を無料で。スワイプでカーブをかけて隅へ、キーパーでは跳んでセーブ。Hopsと3段階で対戦、友だちとリアルタイムのオンライン対戦も。",
+    },
+  },
+  go: {
+    // JP 囲碁 28K KD 30, KR 바둑 4.9K KD 65 (project doc gamelake-ja-ko-game-demand)
+    ja: {
+      title: "囲碁 無料ゲーム：Hopsと対局・ふたりでも遊べるオンライン囲碁",
+      description: "囲碁を無料で。淡い桐の盤で、9路・13路・19路をやさしい・ふつう・むずかしいのHopsと対局。1台でふたり対局、友だちとオンライン対局も。日本ルール・コミ6目半、待ったとヒントつき。",
+    },
+    ko: {
+      title: "바둑 게임 무료: Hops와 대국, 둘이서도 온라인으로도",
+      description: "무료로 바둑을 둬요. 9줄·13줄·19줄 바둑판에서 쉬움·보통·어려움 Hops와 대국하거나, 기기 하나로 둘이서, 친구와 온라인으로. 덤 6.5집, 무르기와 힌트까지.",
+    },
+    en: {
+      title: "Go Game: Play the Board Game Online Free",
+      description: "Play Go free online on a 9×9, 13×13 or 19×19 board. Play Hops on three levels, two players on one device, or a friend online. Japanese rules, komi 6.5, hints and take-backs for beginners.",
+    },
+    // Ahrefs 21 Nov 2026: each title leads with the market's biggest term (volumes in games.ts)
+    es: {
+      title: "Juego Go: juega al go online gratis",
+      description: "Juega al go gratis en un tablero de 9×9, 13×13 o 19×19. Contra Hops en tres niveles, a dos en un dispositivo o con un amigo online. Pistas y deshacer.",
+    },
+    pt: {
+      title: "Jogo Go: jogue go online grátis",
+      description: "Jogue go grátis num tabuleiro de 9×9, 13×13 ou 19×19. Contra o Hops em três níveis, a dois num aparelho ou com um amigo online. Dicas e desfazer.",
+    },
+    tr: {
+      title: "Go Oyunu: ücretsiz online go oyna",
+      description: "Go oyununu ücretsiz oyna: 9×9, 13×13 veya 19×19 tahtada. Üç seviyede Hops'a karşı, tek cihazda iki kişi ya da arkadaşınla online. İpucu ve geri alma.",
+    },
+    fr: {
+      title: "Jeu de go : jouez en ligne gratuitement",
+      description: "Jouez au jeu de go gratuitement sur un goban 9×9, 13×13 ou 19×19. Contre Hops sur trois niveaux, à deux sur un appareil ou en ligne avec un ami.",
+    },
+    de: {
+      title: "Go Spiel: kostenlos online spielen",
+      description: "Spiele Go kostenlos auf einem 9×9-, 13×13- oder 19×19-Brett. Gegen Hops auf drei Stufen, zu zweit an einem Gerät oder online mit Freunden. Mit Tipps.",
+    },
+    it: {
+      title: "Go gioco: gioca a go online gratis",
+      description: "Gioca a go gratis su un goban 9×9, 13×13 o 19×19. Contro Hops su tre livelli, in due sullo stesso dispositivo o online con un amico. Suggerimenti inclusi.",
+    },
+    pl: {
+      title: "Gra Go: graj w go online za darmo",
+      description: "Graj w go za darmo na planszy 9×9, 13×13 lub 19×19. Z Hopsem na trzech poziomach, we dwoje na jednym urządzeniu albo online ze znajomym. Z podpowiedziami.",
+    },
+    nl: {
+      title: "Go spel: gratis online go spelen",
+      description: "Speel gratis go op een bord van 9×9, 13×13 of 19×19. Tegen Hops op drie niveaus, met z'n tweeën op één apparaat of online met een vriend. Met hints.",
+    },
+    sv: {
+      title: "Go spel: spela go gratis online",
+      description: "Spela go gratis på ett bräde med 9×9, 13×13 eller 19×19 linjer. Mot Hops på tre nivåer, två på samma enhet eller online med en vän. Med tips.",
+    },
+  },
+  daifugo: {
+    // Ahrefs 21 Nov 2026: JP 大富豪 32K KD 8, 大富豪 オンライン 2.9K KD 8, 大富豪 無料 1.6K KD 2; US president card game 1.1K KD 4
+    ja: {
+      title: "大富豪 オンライン：無料で遊べるトランプゲーム",
+      description: "大富豪（大貧民）を無料でオンラインで。8切り・革命・スペ3ありのルールで、3人の相手と大富豪を目指そう。ダウンロード不要、スマホでもすぐ遊べます。",
+    },
+    en: {
+      title: "President Card Game: Play Online Free",
+      description: "Play the President card game free online: beat every play, cut the table with an 8, start a revolution and finish first. Three opponents, three levels.",
+    },
+  },
+  koikoi: {
+    // Ahrefs 21 Nov 2026: JP 花札 58K KD 10, こいこい 10K; US hanafuda 18K KD 42; BR hanafuda 2.9K KD 0; FR hanafuda 1.8K KD 0
+    ja: {
+      title: "花札 こいこい：無料で遊べる花札ゲーム",
+      description: "花札のこいこいを無料で。同じ月の札を合わせて役をそろえ、勝負かこいこいか。三光や萩鹿蝶もルール付きでわかりやすく、Hopsと3段階で対戦。",
+    },
+    en: {
+      title: "Hanafuda Koi-Koi: Play Online Free",
+      description: "Play hanafuda free online: Koi-Koi, the classic flower-card game. Match months, build yaku like Three Brights, then stop or call koi-koi against Hops.",
+    },
+    pt: {
+      title: "Hanafuda Koi-Koi: jogue grátis online",
+      description: "Jogue hanafuda grátis: o Koi-Koi, clássico japonês das cartas de flores. Junte os meses, forme combinações e pare ou peça koi-koi contra o Hops.",
+    },
+    fr: {
+      title: "Hanafuda Koi-Koi : jouez gratuitement en ligne",
+      description: "Jouez au hanafuda gratuitement : le Koi-Koi, classique japonais des cartes à fleurs. Associez les mois, faites des combinaisons ou dites koi-koi.",
     },
   },
   scopa: {
@@ -2157,6 +3225,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "スコパ：イタリアのトランプゲームを無料で",
       description: "スコパを無料でオンラインで。場のカードと同じ数、または合計が合うカードを取り、場を一掃してボーナス、11点を目指そう。1対1も2対2も、オンライン卓も。",
     },
+    ko: {
+      title: "스코파 온라인: 이탈리아 카드게임 무료",
+      description: "스코파를 무료로: 같거나 합이 맞는 테이블 카드를 가져오고, 싹쓸이로 보너스를 얻어 11점까지. 2인 또는 2대2, 온라인 테이블.",
+    },
   },
   burraco: {
     en: {
@@ -2202,6 +3274,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     ja: {
       title: "ブラッコ：イタリア生まれのラミーを無料で",
       description: "ブラッコを無料でオンラインで。セットとランを出し、7枚のブラッコを作ってポットを取ろう。1対1もペア戦もできるイタリアのラミー。かんたん〜むずかしい。",
+    },
+    ko: {
+      title: "부라코 온라인: 무료 이탈리아 러미",
+      description: "부라코를 무료로: 세트와 연속을 내려놓고 일곱 장짜리 부라코를 만들어 포트를 가져가세요. 2인 또는 파트너용 이탈리아 러미, 쉬움부터 어려움까지.",
     },
   },
   crazyeights: {
@@ -2249,6 +3325,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "クレイジーエイト：トランプゲームを無料でオンライン",
       description: "クレイジーエイトを無料でオンラインで。同じマークか数字を出し、ワイルドの8を使い、最後の1枚をコール。クラシック、アクション、マウマウ、マカオのルールでHopsや友だちと。",
     },
+    ko: {
+      title: "원카드: 카드게임 무료 온라인",
+      description: "원카드를 무료로: 무늬나 숫자를 맞추고, 8로 무늬를 바꾸고, 마지막 한 장을 외치세요. 클래식, 공격, 마우마우, 마카오 규칙으로 홉스나 친구와.",
+    },
   },
   scala40: {
     en: {
@@ -2294,6 +3374,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     ja: {
       title: "スカラ40：無料で遊べるイタリア式ラミー",
       description: "スカラ40を無料でオンラインプレイ。40点以上で最初のメルドを出し、セットとランを作り、ジョーカーを活用して一番に上がろう。イタリア式ラミーをかんたん〜むずかしいで、オンライン対戦も。",
+    },
+    ko: {
+      title: "스칼라 40 온라인: 무료 이탈리아 러미",
+      description: "스칼라 40을 무료로: 40점으로 등록하고 세트와 연속을 내려놓고 조커를 써서 먼저 나가세요. 이탈리아 러미, 쉬움부터 어려움까지, 온라인 테이블.",
     },
   },
   machiavelli: {
@@ -2341,6 +3425,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "マキャベリ：無料で遊べるトランプゲーム",
       description: "マキャベリを無料でオンラインプレイ。場のセットやランを自由に組み替え、手札を足して一番に手札を出し切ろう。かんたん〜むずかしい、オンライン対戦もOK。",
     },
+    ko: {
+      title: "마키아벨리 온라인: 무료 카드게임",
+      description: "마키아벨리를 무료로: 테이블의 모든 세트와 연속을 다시 짜고 내 카드를 붙여 손패를 먼저 비우세요. 쉬움부터 어려움까지, 온라인 테이블.",
+    },
   },
   tressette: {
     en: {
@@ -2386,6 +3474,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     ja: {
       title: "トレセッテ：無料で遊べるイタリアのトランプ",
       description: "トレセッテを無料でオンラインプレイ。切り札なし、3がAより強い、同じスートを出して最後のトリックを取ろう。2人対戦もペア戦（2対2）も、かんたん〜むずかしい、オンライン対戦も。",
+    },
+    ko: {
+      title: "트레세테 온라인: 무료 이탈리아 카드게임",
+      description: "트레세테를 무료로: 으뜸패 없이 3이 에이스를 이기고, 같은 무늬를 내고 마지막 트릭을 이기세요. 2인 또는 2대2 파트너, 쉬움부터 어려움까지, 온라인 테이블.",
     },
   },
   flags: {
@@ -2433,6 +3525,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "国旗クイズ：国旗から国名を当てよう",
       description: "世界の国旗クイズ。4択または入力で国名を当てよう、全194か国。無料のデイリーは、国の形から6回以内に国名を当てるチャレンジです。",
     },
+    ko: {
+      title: "국기 맞추기: 국기 퀴즈로 나라 맞히기",
+      description: "세계 국기를 맞혀 보세요: 4개 나라 중에서 고르거나 이름을 입력해요. 국기 194개. 무료 데일리도 있어요: 나라 모양을 보고 6번 안에 맞히기.",
+    },
   },
   mapquiz: {
     en: {
@@ -2478,6 +3574,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     ja: {
       title: "地図クイズ：世界の国を当てる地図ゲーム",
       description: "地図上の国をタップ。ヨーロッパ、アフリカ、アジア、アメリカ、オセアニア、世界全体をレベル別に挑戦。むずかしいモード、ズーム、無料のデイリーもあります。",
+    },
+    ko: {
+      title: "나라 맞추기: 세계 지도 퀴즈 게임",
+      description: "지도에서 나라를 누르세요: 유럽, 아프리카, 아시아, 아메리카, 오세아니아, 전 세계를 레벨별로. 어려움 모드, 확대, 무료 데일리.",
     },
   },
   wordquad: {
@@ -2525,6 +3625,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "ことば当て4：4つ同時に当てる無料ゲーム",
       description: "ひらがな5文字のことば4つを9回で同時に当てよう。8つなら13回。キーボードは1つで、推測はすべての盤面に反映。無料のデイリーと「教えて」ヒント付き。",
     },
+    ko: {
+      title: "단어 맞추기 쿼드: 무료 4단어 맞히기",
+      description: "숨은 단어 4개를 9번 안에, 또는 8개를 13번 안에 한꺼번에 맞히세요. 키보드 하나에 추측은 모든 판에. 무료 데일리와 알려 줘 힌트.",
+    },
   },
   snake: {
     en: {
@@ -2570,6 +3674,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     ja: {
       title: "スネークゲーム：無料で遊べる定番ヘビゲーム",
       description: "定番のスネークゲームを無料でオンラインプレイ。エサを食べて長くなり、しっぽにかみつかないように。スマホでもパソコンでもなめらか操作、ハイスコアを目指そう。",
+    },
+    ko: {
+      title: "스네이크 게임: 고전 뱀 게임 무료 온라인",
+      description: "고전 스네이크 게임을 무료로: 먹고 길어지고 꼬리는 물지 마세요. 폰과 컴퓨터에서 부드러운 조작, 최고 기록에 도전하세요.",
     },
   },
   blockpuzzle: {
@@ -2617,6 +3725,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "ブロックパズル：無料で遊べるブロックゲーム",
       description: "ブロックパズルを無料でオンラインプレイ。9×9のボードにブロックをドラッグして、行・列・四角を消してコンボをつなごう。ダウンロード不要、デイリーもあります。",
     },
+    ko: {
+      title: "블록 퍼즐: 무료 블록 게임 온라인",
+      description: "블록 퍼즐을 무료로: 9×9 판에 블록을 끌어 놓고 가로줄, 세로줄, 칸을 지워 콤보를 이으세요. 설치 없이, 데일리까지.",
+    },
   },
 };
 
@@ -2637,6 +3749,7 @@ const PLAY_FREE: Record<Exclude<Locale, "en">, (name: string) => string> = {
   nl: (n) => `${n}: gratis online spelen`,
   sv: (n) => `${n}: spela gratis online`,
   ja: (n) => `${n}｜無料オンラインゲーム`,
+  ko: (n) => `${n} - 무료 온라인 게임`,
 };
 const PLAY_ANYWHERE: Record<Exclude<Locale, "en">, string> = {
   es: "Juega gratis en el navegador, en el móvil o el ordenador, sin descargas.",
@@ -2649,6 +3762,7 @@ const PLAY_ANYWHERE: Record<Exclude<Locale, "en">, string> = {
   nl: "Speel gratis in je browser, op je telefoon of computer, zonder downloads.",
   sv: "Spela gratis i webbläsaren, på mobilen eller datorn, utan nedladdning.",
   ja: "ブラウザで無料で遊べます。スマホでもパソコンでも、ダウンロード不要。",
+  ko: "브라우저에서 무료로, 휴대폰이나 컴퓨터로 설치 없이 바로 즐겨요.",
 };
 export function defaultGameTitle(name: string, locale: Exclude<Locale, "en">) {
   const t = PLAY_FREE[locale](name);

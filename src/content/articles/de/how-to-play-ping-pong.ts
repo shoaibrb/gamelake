@@ -145,7 +145,7 @@ const article: TranslatedArticle = {
           items: [
             "**Schläger**: Die Mitte des Schlägers ist ein sicherer Rückschlag; der Rand spielt den Ball weit raus und kann den Tisch verfehlen.",
             "**Spin**: Schieb den Schläger beim Schlag nach vorn in den Ball für Topspin, schneller, flacher und länger; zieh ihn zurück für Unterschnitt, langsamer, mit höherem Bogen und kürzer. Bewegst du den Schläger beim Schlag seitlich, fliegt der Ball eine Kurve.",
-            "**Schmetterball**: Schlag kräftig in einen hohen Ball, und du schmetterst ihn. Deine Rückschläge in einem Ballwechsel füllen außerdem eine Power-Anzeige: Ist sie voll, tipp auf SCHMETTERN (oder drück S), und dein nächster Schlag wird ein schneller, langer Schmetterball.",
+            "**Schmetterball**: Wisch beim Schlag diagonal (nach vorn und zur Seite), und du schmetterst. Deine Rückschläge in einem Ballwechsel füllen außerdem eine Power-Anzeige: Ist sie voll, tipp auf SCHMETTERN (oder drück S), und dein nächster Schlag wird ein schneller, langer Schmetterball.",
             "**Modi**: die Tour, eine Leiter von Gegnern mit eigenem Stil und einem Boss in jedem 5. Match; Leicht, Mittel oder Schwer gegen Hops.",
           ],
         },

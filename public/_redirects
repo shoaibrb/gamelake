@@ -1,3 +1,5 @@
+/ig /?utm_source=instagram&utm_medium=bio 302
+/ig/ /?utm_source=instagram&utm_medium=bio 302
 /fr/jeux/nonogramme/ /fr/jeux/logimage/ 301
 /fr/jeux/nonogramme /fr/jeux/logimage/ 301
 /games/connect-4/ /games/4-in-a-row/ 301
@@ -16,6 +18,7 @@
 /de/spiele/vier-gewinnt /de/spiele/vier-in-einer-reihe/ 301
 /de/spiele/wer-wurde-eher-fragen-fur-paare/ /de/spiele/wer-wuerde-eher-fragen-fuer-paare/ 301
 /de/spiele/wer-wurde-eher-fragen-fur-paare /de/spiele/wer-wuerde-eher-fragen-fuer-paare/ 301
+/pl/poradniki/jak-grac-w-kulki/ /pl/poradniki/jak-grac-w-bubble-shooter/ 301
 /pl/poradniki/jak-poruszaja-sie-figury-szachowe/ /pl/poradniki/jak-grac-w-szachy/ 301
 /de/spiele/flussueberquerung/ /de/spiele/fluss-ueberqueren/ 301
 /de/spiele/flussueberquerung /de/spiele/fluss-ueberqueren/ 301
@@ -76,3 +79,39 @@
 /it/giochi/indovino-di-carta /it/giochi/inferno-e-paradiso/ 301
 /tr/oyunlar/ciftler-icin-21-soru /tr/oyunlar/sevgiliye-sorulacak-sorular/ 301
 /it/giochi/21-domande-per-coppie /it/giochi/21-domande-di-coppia/ 301
+
+# Typing Practice and Reaction Time Test renamed to the terms people search (Ahrefs, 21 Nov 2026)
+/pt/jogos/treino-de-digitacao/ /pt/jogos/teste-de-digitacao/ 301
+/fr/jeux/exercice-de-dactylographie/ /fr/jeux/test-de-dactylographie/ 301
+/de/spiele/tipptrainer/ /de/spiele/10-finger-schreiben/ 301
+/pl/gry/nauka-pisania-na-klawiaturze/ /pl/gry/test-szybkiego-pisania/ 301
+/nl/spelletjes/typen-oefenen/ /nl/spelletjes/typetest/ 301
+/sv/spel/skrivtraning/ /sv/spel/tangentbordstraning/ 301
+/es/juegos/test-de-reaccion/ /es/juegos/test-de-reflejos/ 301
+/pt/jogos/teste-de-reacao/ /pt/jogos/teste-de-reflexo/ 301
+/tr/oyunlar/reaksiyon-testi/ /tr/oyunlar/refleks-testi/ 301
+/it/giochi/test-di-reazione/ /it/giochi/test-riflessi/ 301
+/pl/gry/test-refleksu/ /pl/gry/test-reakcji/ 301
+/nl/spelletjes/reactietest/ /nl/spelletjes/reactiesnelheid-test/ 301
+/ja/games/hannou-sokudo-test/ /ja/games/hansha-shinkei-test/ 301
+/pt/jogos/treino-de-digitacao /pt/jogos/teste-de-digitacao/ 301
+/fr/jeux/exercice-de-dactylographie /fr/jeux/test-de-dactylographie/ 301
+/de/spiele/tipptrainer /de/spiele/10-finger-schreiben/ 301
+/pl/gry/nauka-pisania-na-klawiaturze /pl/gry/test-szybkiego-pisania/ 301
+/nl/spelletjes/typen-oefenen /nl/spelletjes/typetest/ 301
+/sv/spel/skrivtraning /sv/spel/tangentbordstraning/ 301
+/es/juegos/test-de-reaccion /es/juegos/test-de-reflejos/ 301
+/pt/jogos/teste-de-reacao /pt/jogos/teste-de-reflexo/ 301
+/tr/oyunlar/reaksiyon-testi /tr/oyunlar/refleks-testi/ 301
+/it/giochi/test-di-reazione /it/giochi/test-riflessi/ 301
+/pl/gry/test-refleksu /pl/gry/test-reakcji/ 301
+/nl/spelletjes/reactietest /nl/spelletjes/reactiesnelheid-test/ 301
+/ja/games/hannou-sokudo-test /ja/games/hansha-shinkei-test/ 301
+/es/juegos/juego-de-go/ /es/juegos/juego-go/ 301
+/es/juegos/juego-de-go /es/juegos/juego-go/ 301
+/pt/jogos/jogo-de-go/ /pt/jogos/jogo-go/ 301
+/pt/jogos/jogo-de-go /pt/jogos/jogo-go/ 301
+/it/giochi/gioco-del-go/ /it/giochi/go-gioco/ 301
+/it/giochi/gioco-del-go /it/giochi/go-gioco/ 301
+/playtest/penalty-shootout/ /games/penalty-kick/ 301
+/playtest/penalty-shootout /games/penalty-kick/ 301

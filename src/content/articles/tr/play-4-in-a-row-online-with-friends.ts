@@ -71,18 +71,18 @@ const article: TranslatedArticle = {
           items: [
             {
               diagram: C4_CENTRE,
-              alt: "Ortadaki sütunun en altındaki tek bir yeşil pul dışında boş bir 4 Taş tablosu; ortadaki sütunun üstünde bir ok var.",
+              alt: "Ortadaki sütunun en altındaki tek bir kırmızı pul dışında boş bir 4 Taş tablosu; ortadaki sütunun üstünde bir ok var.",
               caption: "1. Ortadan başla. Ortadaki sütun, diğer sütunlardan daha çok dörtlü çizginin parçasıdır.",
             },
             {
               diagram: C4_BLOCK,
-              alt: "Turuncunun en alt sırada, dördüncü sütundan altıncıya yan yana üç pulu var; o sıranın ucundaki yedinci sütundaki yer hâlâ boş. Yedinci sütunun üstündeki ok, yeşilin pulunu nereye bırakması gerektiğini gösteriyor.",
-              caption: "2. Her hamleden önce tehditlere bak. Turuncunun tek bir pula ihtiyacı var: hemen kapat.",
+              alt: "Sarının en alt sırada, dördüncü sütundan altıncıya yan yana üç pulu var; o sıranın ucundaki yedinci sütundaki yer hâlâ boş. Yedinci sütunun üstündeki ok, kırmızının pulunu nereye bırakması gerektiğini gösteriyor.",
+              caption: "2. Her hamleden önce tehditlere bak. Sarının tek bir pula ihtiyacı var: hemen kapat.",
             },
             {
               diagram: C4_DOUBLE,
-              alt: "Yeşilin en alt sırada iki ucu da boş, yan yana üç pulu var; iki boş yer de kazanma yeri olarak işaretli ve birinci ile beşinci sütunların üstünde oklar var.",
-              caption: "3. Aynı anda iki tehdit kur. Yeşil iki uçtan da kazanabilir; turuncu sadece birini kapatabilir.",
+              alt: "Kırmızının en alt sırada iki ucu da boş, yan yana üç pulu var; iki boş yer de kazanma yeri olarak işaretli ve birinci ile beşinci sütunların üstünde oklar var.",
+              caption: "3. Aynı anda iki tehdit kur. Kırmızı iki uçtan da kazanabilir; sarı sadece birini kapatabilir.",
             },
           ],
         },

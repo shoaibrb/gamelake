@@ -76,9 +76,9 @@ const article: TranslatedArticle = {
             danger: { seat: 1, p: [3, 4, 5, 6, 7] },
             window: { c: 0, r: 0, w: 9, h: 8 },
           },
-          alt: "Lewy górny róg planszy Chińczyka. Limonkowy pionek stoi na trasie, pięć zwykłych pól przed nim jest obwiedzionych na pomarańczowo, a szóste to gwiazdka. Jeden różowy pionek stoi na pomarańczowym polu cztery pola przed limonkowym, drugi różowy jest siedem pól przed nim.",
+          alt: "Lewy górny róg planszy Chińczyka. Zielony pionek stoi na trasie, pięć zwykłych pól przed nim jest obwiedzionych na pomarańczowo, a szóste to gwiazdka. Jeden czerwony pionek stoi na pomarańczowym polu cztery pola przed zielonym, drugi czerwony jest siedem pól przed nim.",
           caption:
-            "Limonkowy pionek zagraża pomarańczowym polom. Różowy pionek 4 pola dalej zbije każda czwórka. Różowy 7 pól dalej wymaga szóstki, a potem jedynki. Gwiazdka pośrodku jest bezpieczna.",
+            "Zielony pionek zagraża pomarańczowym polom. Czerwony pionek 4 pola dalej zbije każda czwórka. Czerwony 7 pól dalej wymaga szóstki, a potem jedynki. Gwiazdka pośrodku jest bezpieczna.",
         },
         {
           type: "p",
@@ -110,9 +110,9 @@ const article: TranslatedArticle = {
             showSafe: true,
             window: { c: 0, r: 5, w: 8, h: 10 },
           },
-          alt: "Lewa strona planszy Chińczyka ze wszystkimi bezpiecznymi polami obwiedzionymi na limonkowo. Różowy pionek stoi na gwiazdce, limonkowe kropki prowadzą pięć pól wzdłuż trasy do limonkowego pola startowego, które jest obwiedzione.",
+          alt: "Lewa strona planszy Chińczyka ze wszystkimi bezpiecznymi polami obwiedzionymi na limonkowo. Czerwony pionek stoi na gwiazdce, limonkowe kropki prowadzą pięć pól wzdłuż trasy do zielonego pola startowego, które jest obwiedzione.",
           caption:
-            "Bezpieczne pola obwiedzione na limonkowo. Z tej gwiazdki piątka przenosi różowy pionek prosto na następne pole startowe.",
+            "Bezpieczne pola obwiedzione na limonkowo. Z tej gwiazdki piątka przenosi czerwony pionek prosto na następne pole startowe.",
         },
         {
           type: "p",
@@ -175,7 +175,7 @@ const article: TranslatedArticle = {
             route: { seat: 0, from: 53, to: 56 },
             window: { c: 3, r: 5, w: 9, h: 10 },
           },
-          alt: "Dół planszy Chińczyka. Jeden różowy pionek jest na różowej ścieżce domowej, a limonkowe kropki prowadzą trzy kroki do środka. Drugi różowy pionek jest na trasie.",
+          alt: "Dół planszy Chińczyka. Jeden czerwony pionek jest na czerwonej ścieżce domowej, a limonkowe kropki prowadzą trzy kroki do środka. Drugi czerwony pionek jest na trasie.",
           caption:
             "Pionek na ścieżce domowej potrzebuje dokładnie 3 i czeka bezpiecznie. Pionek na trasie może wykorzystać każdy inny rzut.",
         },
@@ -186,7 +186,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "W [Chińczyku w GameLake](/pl/gry/chinczyk/) grasz różowym kolorem i zaczynasz w lewym dolnym rogu. W grze dwuosobowej rywal startuje w przeciwległym rogu, pół okrążenia (26 pól) od twojego pola startowego. Przy trzech lub czterech graczach za każdym polem startowym ktoś stoi blisko, więc zasady zagrożenia z góry obowiązują od pierwszego rzutu.",
+          text: "W [Chińczyku w GameLake](/pl/gry/chinczyk/) grasz czerwonym kolorem i zaczynasz w lewym dolnym rogu. W grze dwuosobowej rywal startuje w przeciwległym rogu, pół okrążenia (26 pól) od twojego pola startowego. Przy trzech lub czterech graczach za każdym polem startowym ktoś stoi blisko, więc zasady zagrożenia z góry obowiązują od pierwszego rzutu.",
         },
         {
           type: "ul",

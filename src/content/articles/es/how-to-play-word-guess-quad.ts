@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   "description": "Cómo jugar a adivinar 4 palabras: un intento en cuatro tableros, 9 intentos, qué significan los colores y el teclado, y el modo de 8 palabras con 13 intentos.",
   "published": "2026-11-09",
   "updated": "2026-11-09",
-  "answer": "**En un juego de adivinar 4 palabras buscas cuatro palabras ocultas de 5 letras al mismo tiempo con 9 intentos.** Cada palabra que escribes va a los cuatro tableros, y **cada tablero la colorea según su propia respuesta**: naranja si está en su sitio, turquesa si está en otro sitio de esa palabra, oscuro si no está en esa palabra. Un tablero se detiene cuando lo resuelves; **resuelve los cuatro en 9 intentos para ganar** (con 8 palabras tienes 13 intentos).",
+  "answer": "**En un juego de adivinar 4 palabras buscas cuatro palabras ocultas de 5 letras al mismo tiempo con 9 intentos.** Cada palabra que escribes va a los cuatro tableros, y **cada tablero la colorea según su propia respuesta**: verde si está en su sitio, amarilla si está en otro sitio de esa palabra, oscuro si no está en esa palabra. Un tablero se detiene cuando lo resuelves; **resuelve los cuatro en 9 intentos para ganar** (con 8 palabras tienes 13 intentos).",
   "sections": [
     {
       "heading": "La idea",
@@ -40,7 +40,7 @@ const article: TranslatedArticle = {
               "PONER"
             ]
           },
-          "alt": "Tablero 1: PONER contra NUEVO. O, N y E son turquesa; P y R son oscuras.",
+          "alt": "Tablero 1: PONER contra NUEVO. O, N y E son amarillas; P y R son oscuras.",
           "caption": "En NUEVO, la O, la N y la E están en la palabra, pero en otros sitios."
         },
         {
@@ -52,7 +52,7 @@ const article: TranslatedArticle = {
               "PONER"
             ]
           },
-          "alt": "Tablero 4: PONER contra HACER. E y R son naranjas; las demás letras, oscuras.",
+          "alt": "Tablero 4: PONER contra HACER. E y R son verdes; las demás letras, oscuras.",
           "caption": "En HACER, la E y la R ya están en su sitio."
         },
         {
@@ -68,7 +68,7 @@ const article: TranslatedArticle = {
           "type": "ol",
           "items": [
             "Escribe una palabra real de 5 letras y pulsa Enter. Se comprueba en la lista de palabras y luego va a todos los tableros abiertos.",
-            "**Naranja**: letra correcta en su sitio. **Turquesa con un punto**: la letra está en la palabra de ese tablero, pero en otro sitio. **Oscuro**: no está en la palabra de ese tablero (o no tantas veces como la escribiste).",
+            "**Verde**: letra correcta en su sitio. **Amarillo con un punto**: la letra está en la palabra de ese tablero, pero en otro sitio. **Oscuro**: no está en la palabra de ese tablero (o no tantas veces como la escribiste).",
             "Cuando escribes la palabra de un tablero, ese tablero queda resuelto y se detiene; los demás siguen.",
             "Tienes **9 intentos** para cuatro tableros. Resuelve los cuatro para ganar.",
             "En el modo de **8 palabras** tienes 13 intentos para ocho tableros."
@@ -81,7 +81,7 @@ const article: TranslatedArticle = {
       "blocks": [
         {
           "type": "p",
-          "text": "Cada tecla lleva **un pequeño parche por tablero**: arriba a la izquierda el tablero 1, arriba a la derecha el 2, abajo a la izquierda el 3 y abajo a la derecha el 4 (ocho parches en el modo de 8 palabras). El parche muestra qué hizo esa letra en ese tablero, así que un vistazo a la E te dice si está en naranja en un tablero, en turquesa en otro y oscura en el resto. Los parches se vacían cuando un tablero queda resuelto."
+          "text": "Cada tecla lleva **un pequeño parche por tablero**: arriba a la izquierda el tablero 1, arriba a la derecha el 2, abajo a la izquierda el 3 y abajo a la derecha el 4 (ocho parches en el modo de 8 palabras). El parche muestra qué hizo esa letra en ese tablero, así que un vistazo a la E te dice si está en verde en un tablero, en amarillo en otro y oscura en el resto. Los parches se vacían cuando un tablero queda resuelto."
         }
       ]
     },
@@ -105,12 +105,12 @@ const article: TranslatedArticle = {
       "Sí, en todos los tableros que siguen abiertos. Cuando resuelves un tablero, deja de recibir intentos."
     ],
     [
-      "¿Qué significan el naranja y el turquesa?",
-      "Naranja significa letra correcta en su sitio para la palabra de ese tablero; turquesa (con un punto) significa que la letra está en esa palabra, pero en otro sitio."
+      "¿Qué significan el verde y el amarillo?",
+      "Verde significa letra correcta en su sitio para la palabra de ese tablero; amarillo (con un punto) significa que la letra está en esa palabra, pero en otro sitio."
     ],
     [
       "¿Pueden compartir letras las cuatro palabras?",
-      "Sí. Las palabras se eligen por separado, así que la misma letra puede ser naranja en un tablero y oscura en otro."
+      "Sí. Las palabras se eligen por separado, así que la misma letra puede ser verde en un tablero y oscura en otro."
     ],
     [
       "¿Hay un reto nuevo cada día?",

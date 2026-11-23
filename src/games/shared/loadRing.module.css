@@ -1,0 +1,40 @@
+.wrap {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+.spin,
+.ring {
+  display: block;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+}
+.spin {
+  border: 4px solid rgba(255, 255, 255, 0.22);
+  border-top-color: var(--ring, #c8f53b);
+  animation: lrSpin 0.8s linear infinite;
+}
+.ring {
+  background: conic-gradient(var(--ring, #c8f53b) calc(var(--p) * 360deg), rgba(255, 255, 255, 0.22) 0);
+  -webkit-mask: radial-gradient(circle, transparent 20px, #000 21px);
+  mask: radial-gradient(circle, transparent 20px, #000 21px);
+  transition: --p 0.3s;
+}
+.num {
+  font: 700 14px/1 system-ui, sans-serif;
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+  font-variant-numeric: tabular-nums;
+}
+@keyframes lrSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spin {
+    animation-duration: 2.4s;
+  }
+}

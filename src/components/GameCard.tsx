@@ -1,13 +1,13 @@
-import Link from "next/link";
-import { categoryNames, gamesSegment, type Game, coverAlt, playtestLabel } from "@/lib/games";
+import { categoryNames, type Game, playtestLabel } from "@/lib/games";
+import { coverAlt } from "@/lib/gameCovers";
 import { localePath, type Locale } from "@/lib/i18n";
 import { variantCoverUrl, variantHref, type Variant } from "@/lib/variants";
 import { GameArt } from "./GameArt";
+import { IntentLink } from "./IntentLink";
 import s from "./site.module.css";
 
-export function gameHref(locale: Locale, game: Game) {
-  return localePath(locale, `${gamesSegment[locale]}/${game.slug[locale]}/`);
-}
+export { gameHref } from "@/lib/gameRoute";
+import { gameHref } from "@/lib/gameRoute";
 
 export function GameCard({
   game,
@@ -28,8 +28,8 @@ export function GameCard({
   playersLabel?: string;
 }) {
   return (
-    <Link href={variant ? variantHref(locale, variant) : gameHref(locale, game)} className={s.card}>
-      <div className={s.thumb}>
+    <IntentLink href={variant ? variantHref(locale, variant) : gameHref(locale, game)} className={s.card} data-game={game.id}>
+      <div className={s.thumb} data-thumb="">
         {variantCoverUrl(variant) ? (
           // eslint-disable-next-line @next/next/no-img-element -- static export
           <img src={variantCoverUrl(variant)!} alt={coverAlt(locale, variant!.name[locale])} width={720} height={720} loading="lazy" decoding="async" style={{ display: "block", width: "100%", height: "100%", objectFit: "cover" }} />
@@ -51,6 +51,6 @@ export function GameCard({
       </div>
       <p className={s.cardTitle}>{(variant ?? game).name[locale]}</p>
       <p className={s.cardMeta}>{categoryNames[game.category][locale]}</p>
-    </Link>
+    </IntentLink>
   );
 }

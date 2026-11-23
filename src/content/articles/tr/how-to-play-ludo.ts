@@ -1,6 +1,6 @@
 import type { TranslatedArticle } from "../types";
 
-const pond = (seat: number) => [-1, -1, -1, -1].map((p) => ({ seat, p }));
+const yard = (seat: number) => [-1, -1, -1, -1].map((p) => ({ seat, p }));
 
 const article: TranslatedArticle = {
   source: "how-to-play-ludo",
@@ -20,7 +20,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Tahta, dört renkli evin (GameLake'te dört gölün) çevresinden dolaşan, artı şeklinde **52 karelik** bir yoldur. Her oyuncunun evinde bekleyen dört taşı vardır. Her evin yanında o rengin **başlangıç karesi** bulunur ve tahtanın kenarından ortadaki üçgene giden, senin renginde beş karelik bir **ev yolu** vardır.",
+          text: "Tahta, dört renkli evin çevresinden dolaşan, artı şeklinde **52 karelik** bir yoldur. Her oyuncunun evinde bekleyen dört taşı vardır. Her evin yanında o rengin **başlangıç karesi** bulunur ve tahtanın kenarından ortadaki üçgene giden, senin renginde beş karelik bir **ev yolu** vardır.",
         },
         {
           type: "p",
@@ -35,15 +35,15 @@ const article: TranslatedArticle = {
               { seat: 0, p: -1 },
               { seat: 0, p: -1 },
               { seat: 0, p: -1 },
-              ...pond(1),
-              ...pond(2),
-              ...pond(3),
+              ...yard(1),
+              ...yard(2),
+              ...yard(3),
             ],
             route: { seat: 0, from: 0, to: 55 },
           },
-          alt: "Dört renkli gölü olan bir Kızma Birader tahtası. Ortanın altındaki pembe başlangıç karesinde pembe bir taş duruyor; açık yeşil noktalar onun yukarı ve saat yönünde bütün yolu dolaşan, sonra pembe ev yolundan ortaya çıkan rotasını gösteriyor.",
+          alt: "Dört renkli başlangıç alanı olan bir Kızma Birader tahtası. Ortanın altındaki kırmızı başlangıç karesinde kırmızı bir taş duruyor; açık yeşil noktalar onun yukarı ve saat yönünde bütün yolu dolaşan, sonra kırmızı ev yolundan ortaya çıkan rotasını gösteriyor.",
           caption:
-            "Pembenin yolculuğu: başlangıç karesinden saat yönünde tam bir tur, sonra pembe yoldan ortaya.",
+            "Kırmızının yolculuğu: başlangıç karesinden saat yönünde tam bir tur, sonra kırmızı yoldan ortaya.",
         },
       ],
     },
@@ -70,13 +70,13 @@ const article: TranslatedArticle = {
               { seat: 0, p: 8 },
               { seat: 2, p: 34 },
               { seat: 1, p: 4 },
-              ...pond(3),
+              ...yard(3),
             ],
             showSafe: true,
           },
-          alt: "Sekiz karesi açık yeşil halkayla işaretli Kızma Birader tahtası: dört renkli başlangıç karesi ve dört yıldız kare. Pembe bir taş ile sarı bir taş tahtanın sol kolundaki yıldızı paylaşıyor.",
+          alt: "Sekiz karesi açık yeşil halkayla işaretli Kızma Birader tahtası: dört renkli başlangıç karesi ve dört yıldız kare. Kırmızı bir taş ile sarı bir taş tahtanın sol kolundaki yıldızı paylaşıyor.",
           caption:
-            "Sekiz güvenli kare: dört başlangıç ve dört yıldız. Pembe ve sarı yıldızı paylaşabilir, ikisi de orada yenmez.",
+            "Sekiz güvenli kare: dört başlangıç ve dört yıldız. Kırmızı ve sarı yıldızı paylaşabilir, ikisi de orada yenmez.",
         },
       ],
     },
@@ -124,9 +124,9 @@ const article: TranslatedArticle = {
             route: { seat: 0, from: 7, to: 8 },
             window: { c: 0, r: 5, w: 9, h: 7 },
           },
-          alt: "Kızma Birader tahtasının bir bölümü. Yolda mavi bir taş duruyor ve önündeki beş normal kare turuncu halkayla işaretli. Bunlardan birinde pembe bir taş var; hemen önündeki yıldız açık yeşil halkayla işaretli.",
+          alt: "Kızma Birader tahtasının bir bölümü. Yolda mavi bir taş duruyor ve önündeki beş normal kare turuncu halkayla işaretli. Bunlardan birinde kırmızı bir taş var; hemen önündeki yıldız açık yeşil halkayla işaretli.",
           caption:
-            "Mavi taş turuncu karelere tek zarla ulaşabilir, yani pembe tehlikede. 1 atarsa pembe, mavinin dokunamayacağı yıldıza (açık yeşil halka) geçer.",
+            "Mavi taş turuncu karelere tek zarla ulaşabilir, yani kırmızı tehlikede. 1 atarsa kırmızı, mavinin dokunamayacağı yıldıza (açık yeşil halka) geçer.",
         },
         {
           type: "h3",
@@ -163,7 +163,7 @@ const article: TranslatedArticle = {
             route: { seat: 0, from: 53, to: 56 },
             window: { c: 3, r: 6, w: 9, h: 9 },
           },
-          alt: "Kızma Birader tahtasının alt kısmı. Pembe bir taş pembe ev yolunda iki kare ilerlemiş; açık yeşil noktalar ve bir halka ortaya giden son üç adımı gösteriyor.",
+          alt: "Kızma Birader tahtasının alt kısmı. Kırmızı bir taş kırmızı ev yolunda iki kare ilerlemiş; açık yeşil noktalar ve bir halka ortaya giden son üç adımı gösteriyor.",
           caption:
             "Bu taşın eve girmesi için tam 3 gerekiyor. Başka herhangi bir zarı hâlâ yolda olan bir taşta kullanmak daha iyi.",
         },

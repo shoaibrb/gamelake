@@ -32,12 +32,12 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: {
-            kind: "wordsearch",
+            kind: "wordsearch", ladder: true,
             rows: ["PANE", "PINE", "PINO", "VINO"],
             focus: ["1,1", "2,3", "3,0"],
             found: [["0,0", "0,3"], ["3,0", "3,3"]],
           },
-          alt: "Una scala di parole letta dall'alto in basso: PANE, PINE, PINO, VINO. La parola di partenza PANE e la parola finale VINO sono evidenziate, e in ogni riga l'unica lettera cambiata è cerchiata di verde lime.",
+          alt: "Una scala di parole letta dall'alto in basso: PANE, PINE, PINO, VINO. La parola di partenza PANE e la parola finale VINO sono evidenziate, e in ogni riga l'unica lettera cambiata è cerchiata d'oro.",
           caption: "Da PANE a VINO in tre passi. Ogni cerchio segna l'unica lettera cambiata rispetto alla parola sopra.",
         },
         {
@@ -60,7 +60,7 @@ const article: TranslatedArticle = {
             "Oppure **scrivi una parola intera** e premi **Invio**. Al computer puoi usare la tua tastiera.",
             "Un passo che rompe le regole trema e viene rifiutato, con il motivo: la parola non è nell'elenco, hai cambiato più di una lettera, oppure è la stessa parola.",
             "**Annulla** ti fa tornare indietro di un passo in qualsiasi momento, quante volte vuoi.",
-            "La lettera appena cambiata si illumina di verde lime, e le lettere che coincidono già con la parola finale hanno un piccolo segno sotto, così vedi cosa resta ancora da cambiare.",
+            "La lettera appena cambiata si illumina d'oro, e le lettere che coincidono già con la parola finale hanno un piccolo segno sotto, così vedi cosa resta ancora da cambiare.",
           ],
         },
         {
@@ -166,7 +166,7 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: {
-            kind: "wordsearch",
+            kind: "wordsearch", ladder: true,
             rows: ["CASA", "CASO", "MASO", "MUSO", "MURO"],
             focus: ["1,3", "2,0", "3,1", "4,2"],
             found: [["0,0", "0,3"], ["4,0", "4,3"]],

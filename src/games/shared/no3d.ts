@@ -13,4 +13,5 @@ export const NO3D: Record<Locale, { line: string; reload: string }> = {
   nl: { line: "Deze browser kon de 3D-graphics niet starten. Sluit andere tabbladen en laad opnieuw, of zet hardwareversnelling aan in de instellingen.", reload: "Opnieuw laden" },
   sv: { line: "Webbläsaren kunde inte starta 3D-grafiken. Stäng andra flikar och ladda om, eller slå på maskinvaruacceleration i inställningarna.", reload: "Ladda om" },
   ja: { line: "このブラウザで3Dグラフィックスを開始できませんでした。ほかのタブを閉じて再読み込みするか、設定でハードウェアアクセラレーションをオンにしてください。", reload: "再読み込み" },
+  ko: { line: "이 브라우저에서 3D 그래픽을 시작하지 못했어요. 다른 탭을 닫고 새로고침하거나 설정에서 하드웨어 가속을 켜 주세요.", reload: "새로고침" },
 };

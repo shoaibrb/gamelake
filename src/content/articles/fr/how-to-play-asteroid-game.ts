@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Sur GameLake, le jeu s'appelle [Rochers de l'espace](/fr/jeux/jeu-de-vaisseau-spatial/). Hops la tortue pilote un vaisseau nénuphar dans un ciel étoilé, les rochers sont de gentils blocs lavande, gris et sable, et les soucoupes ont de petits visages souriants. Les règles sont celles du classique d'arcade.",
+          text: "Sur GameLake, le jeu s'appelle [Rochers de l'espace](/fr/jeux/jeu-de-vaisseau-spatial/). Vous pilotez un vaisseau néon dans un ciel étoilé de l'espace profond, les rochers sont des contours lumineux magenta, cyan et or, et les soucoupes clignotent de petites lumières. Les règles sont celles du classique d'arcade.",
         },
       ],
     },
@@ -110,7 +110,7 @@ const article: TranslatedArticle = {
               ],
             ],
           },
-          alt: "Le ciel nocturne avec une bordure en pointillés. Le vaisseau de Hops est près du bord droit, tourné vers la droite ; une flèche sort par le bord droit et une autre entre par la gauche à la même hauteur. Un tir sorti par la droite va toucher un rocher moyen près du bord gauche.",
+          alt: "Le ciel nocturne avec une bordure en pointillés. Le vaisseau est près du bord droit, tourné vers la droite ; une flèche sort par le bord droit et une autre entre par la gauche à la même hauteur. Un tir sorti par la droite va toucher un rocher moyen près du bord gauche.",
           caption:
             "Sortez par un bord et vous revenez par le bord opposé. Les tirs aussi : le rocher de gauche peut être touché depuis la droite.",
         },
@@ -142,7 +142,7 @@ const article: TranslatedArticle = {
               { from: [560, 190], to: [700, 190], color: "cream" },
             ],
           },
-          alt: "Un gros rocher lavande qui vaut 20 points, une flèche vers deux rochers gris moyens à 50, puis une flèche vers quatre petits rochers sable à 100.",
+          alt: "Un gros rocher magenta qui vaut 20 points, une flèche vers deux rochers cyan moyens à 50, puis une flèche vers quatre petits rochers dorés à 100.",
           caption:
             "Un gros rocher devient deux moyens, puis quatre petits : 20 + 2 × 50 + 4 × 100 = 520 points en tout.",
         },

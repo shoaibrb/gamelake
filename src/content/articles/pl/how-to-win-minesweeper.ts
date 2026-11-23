@@ -207,7 +207,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "W GameLake nigdy nie musisz zgadywać. Każda plansza jest generowana tak, żeby dało się ją rozwiązać logiką od pierwszego dotknięcia, więc jeśli utkniesz, zawsze jest jakaś dedukcja do znalezienia. Kliknij **Naucz mnie**, a żółw Hops podświetli liczby do odczytania i pola, które rozstrzygają, i prostymi słowami wyjaśni dlaczego. Dostajesz też koło ratunkowe, które raz na grę uratuje cię przed miną.",
+          text: "W GameLake nigdy nie musisz zgadywać. Każda plansza jest generowana tak, żeby dało się ją rozwiązać logiką od pierwszego dotknięcia, więc jeśli utkniesz, zawsze jest jakaś dedukcja do znalezienia. Kliknij **Naucz mnie**, a żółw Hops podświetli liczby do odczytania i pola, które rozstrzygają, i prostymi słowami wyjaśni dlaczego. Dostajesz też koniczynę na szczęście, która raz na grę uratuje cię przed miną.",
         },
       ],
     },

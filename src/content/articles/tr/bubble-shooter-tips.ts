@@ -7,7 +7,7 @@ const article: TranslatedArticle = {
   title: "Balon Patlatma Taktikleri: Her Bölüm Nasıl Geçilir?",
   seoTitle: "Balon Patlatma Taktikleri: Her Bölümü Geç | GameLake",
   description:
-    "Balon Patlatma'da daha az atışla bölüm geç: salkımları düşür, duvardan sektir, kaplumbağaları kurtar, özel balon ve güçlendiricileri kullan, 3 yıldız al.",
+    "Balon Patlatma'da daha az atışla bölüm geç: salkımları düşür, duvardan sektir, fenerleri kurtar, özel balon ve güçlendiricileri kullan, 3 yıldız al.",
   published: "2026-10-31",
   updated: "2026-11-08",
   answer:
@@ -18,7 +18,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Alttaki fırlatıcıyla nişan alır ve her seferinde bir balon atarsın. Balon başka bir balona ya da tavana değdiği yere yapışır. **Aynı renkten üç ya da daha fazla** balonluk bir grupla birleşirse bütün grup patlar ve artık tavana bağlı olmayan balonlar alttaki puan ceplerine düşer. Her bölümün bir hedefi (tahtayı temizle, mahsur kalan yavru kaplumbağaları kurtar, belli sayıda balon düşür ya da bir puana ulaş) ve sağ üstte gösterilen sabit bir atış sayısı vardır. Atışların biterse ya da bir balon alttaki çizgiyi geçerse bölümü yeniden denersin.",
+          text: "Alttaki fırlatıcıyla nişan alır ve her seferinde bir balon atarsın. Balon başka bir balona ya da tavana değdiği yere yapışır. **Aynı renkten üç ya da daha fazla** balonluk bir grupla birleşirse bütün grup patlar ve artık tavana bağlı olmayan balonlar alttaki puan ceplerine düşer. Her bölümün bir hedefi (tahtayı temizle, mahsur kalan fenerleri kurtar, belli sayıda balon düşür ya da bir puana ulaş) ve sağ üstte gösterilen sabit bir atış sayısı vardır. Atışların biterse ya da bir balon alttaki çizgiyi geçerse bölümü yeniden denersin.",
         },
         {
           type: "p",
@@ -121,7 +121,7 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "**Yavruları kurtar:** kaplumbağa balonu hiçbir renkle eşleşmez, yani yalnızca düşünce kurtulur. Onu tavana bağlayan balonları bul ve onları kes. Kaplumbağalar genelde yukarıda durur, bu yüzden en üst sıraya bir sektirme atışı çoğu zaman en hızlı yoldur.",
+            "**Fenerleri kurtar:** fener balonu hiçbir renkle eşleşmez, yani yalnızca düşünce kurtulur. Onu tavana bağlayan balonları bul ve onları kes. Fenerler genelde yukarıda durur, bu yüzden en üst sıraya bir sektirme atışı çoğu zaman en hızlı yoldur.",
             "**Balon düşür:** patlayanlar değil, yalnızca düşenler sayılır. Kolay patlatmaları bırak ve büyük salkımları tutan bağlara git.",
             "**Puan topla:** salkımları ortadaki cebin üstünden düşür ve komboyu sürdür. Puana ulaştığında kalan her atış 150 puan daha getirir.",
             "**Tahtayı temizle:** renkleri bitir. Bir rengin son balonu gidince o renk fırlatıcıya gelmez olur.",
@@ -197,7 +197,7 @@ const article: TranslatedArticle = {
           type: "ul",
           items: [
             "Salkımı tutan grup yerine **en kolay grubu patlatmak**.",
-            "**Hedefi unutmak,** örneğin kaplumbağa bölümünde alttaki balonları patlatmak.",
+            "**Hedefi unutmak,** örneğin fener bölümünde alttaki balonları patlatmak.",
             "**Her seferinde ortadan dümdüz atmak;** bu balonları ortada yığar ve çizgiye en hızlı onlar ulaşır.",
             "Elindekini atmadan önce **sıradaki balona bakmayı unutmak**.",
             "Yanında bir şey patlatmadan **buz ya da zincirli balona güvenmek**.",
@@ -228,8 +228,8 @@ const article: TranslatedArticle = {
       "Evet. GameLake'te patlayan bir balon 50 puan getirirken düşen bir balon 80 puan artı düştüğü cebin puanını getirir: kenarlarda 100, ortada 500.",
     ],
     [
-      "Kaplumbağaları nasıl kurtarırım?",
-      "Onları tutan şeyi kes. Kaplumbağa balonu hiçbir renkle eşleşmez; onu tavana bağlayan balonları patlat, serbest kalıp düşsün.",
+      "Fenerleri nasıl kurtarırım?",
+      "Onları tutan şeyi kes. Fener balonu hiçbir renkle eşleşmez; onu tavana bağlayan balonları patlat, serbest kalıp düşsün.",
     ],
     [
       "Güçlendiriciyi ne zaman kullanmalıyım?",

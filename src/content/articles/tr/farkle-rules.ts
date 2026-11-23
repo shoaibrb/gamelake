@@ -53,7 +53,7 @@ const article: TranslatedArticle = {
               { label: "Kasaya koy", dice: [], pts: "650" },
             ],
           },
-          alt: "Zar sıraları. 1. atış: 1, 4, 5, 2, 6, 6; 1 ve 5 açık yeşil halkayla işaretli, artı 150. Dört zarla 2. atış: 5, 5, 5, 2; üç 5 işaretli, artı 500. Sonra Kasaya koy: 650.",
+          alt: "Zar sıraları. 1. atış: 1, 4, 5, 2, 6, 6; 1 ve 5 kehribar rengi halkayla işaretli, artı 150. Dört zarla 2. atış: 5, 5, 5, 2; üç 5 işaretli, artı 500. Sonra Kasaya koy: 650.",
           caption: "1'i ve 5'i ayır (150), dört zar at, üç tane 5 getir (500), sonra son bir zarı riske atmak yerine 650'yi kasaya koy.",
         },
       ],

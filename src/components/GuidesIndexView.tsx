@@ -1,5 +1,5 @@
-import Link from "next/link";
-import { coverAlt } from "@/lib/games";
+import { IntentLink as Link } from "@/components/IntentLink";
+import { coverAlt } from "@/lib/gameCovers";
 import { LISTED_CATEGORIES, categoryPath, categoryWords, gamesOfGenre, genresIn } from "@/lib/categories";
 import { ListFilter } from "./ListFilter";
 import { guideStrings, listFormat } from "@/lib/guideStrings";
@@ -32,6 +32,7 @@ const FILTER: Record<Locale, { placeholder: string; all: string; empty: string; 
   nl: { placeholder: "Zoek uitleg of een spel", all: "Alle", empty: "Geen uitleg gevonden", games: "Alle spellen", count: { one: "1 uitleg", many: "{n} uitleggen" } },
   sv: { placeholder: "Hitta en guide eller ett spel", all: "Alla", empty: "Inga guider hittades", games: "Alla spel", count: { one: "1 guide", many: "{n} guider" } },
   ja: { placeholder: "ガイドやゲームを探す", all: "すべて", empty: "ガイドが見つかりません", games: "すべてのゲーム", count: { one: "1ガイド", many: "{n}ガイド" } },
+  ko: { placeholder: "가이드나 게임 찾기", all: "전체", empty: "가이드를 찾지 못했어요", games: "모든 게임", count: { one: "가이드 1개", many: "가이드 {n}개" } },
 };
 
 /** <title> and meta description of the guides index in a language. */

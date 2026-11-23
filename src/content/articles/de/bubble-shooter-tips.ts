@@ -7,7 +7,7 @@ const article: TranslatedArticle = {
   title: "Bubble Shooter Tipps: So schaffst du jedes Level",
   seoTitle: "Bubble Shooter Tipps: Jedes Level schaffen | GameLake",
   description:
-    "Schaff Bubble Shooter Level mit weniger Schüssen: Trauben abwerfen, Bandenschüsse, Schildkröten retten, Spezialblasen und Booster nutzen, 3 Sterne holen.",
+    "Schaff Bubble Shooter Level mit weniger Schüssen: Trauben abwerfen, Bandenschüsse, Laternen retten, Spezialblasen und Booster nutzen, 3 Sterne holen.",
   published: "2026-10-31",
   updated: "2026-11-08",
   answer:
@@ -18,7 +18,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Du zielst mit der Schleuder unten und schießt eine Blase nach der anderen. Sie bleibt hängen, wo sie eine andere Blase oder die Decke berührt. Verbindet sie sich mit einer Gruppe aus **drei oder mehr Blasen derselben Farbe**, platzt die ganze Gruppe, und Blasen, die nicht mehr mit der Decke verbunden sind, fallen in die Punktetaschen unten. Jedes Level hat ein Ziel (Feld leeren, gefangene Babyschildkröten retten, eine Anzahl Blasen abwerfen oder eine Punktzahl holen) und eine feste Zahl an Schüssen, oben rechts angezeigt. Gehen dir die Schüsse aus oder rutscht eine Blase über die Linie unten, versuchst du das Level noch mal.",
+          text: "Du zielst mit der Schleuder unten und schießt eine Blase nach der anderen. Sie bleibt hängen, wo sie eine andere Blase oder die Decke berührt. Verbindet sie sich mit einer Gruppe aus **drei oder mehr Blasen derselben Farbe**, platzt die ganze Gruppe, und Blasen, die nicht mehr mit der Decke verbunden sind, fallen in die Punktetaschen unten. Jedes Level hat ein Ziel (Feld leeren, gefangene Laternen retten, eine Anzahl Blasen abwerfen oder eine Punktzahl holen) und eine feste Zahl an Schüssen, oben rechts angezeigt. Gehen dir die Schüsse aus oder rutscht eine Blase über die Linie unten, versuchst du das Level noch mal.",
         },
         {
           type: "p",
@@ -121,7 +121,7 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "**Rette die Schildkröten:** Eine Schildkrötenblase passt nie zu einer Farbe, sie ist also erst frei, wenn sie fällt. Such die Blasen, die sie mit der Decke verbinden, und schieß diese weg. Schildkröten sitzen meist weit oben, deshalb ist ein Bandenschuss bis in die oberste Reihe oft der schnellste Weg.",
+            "**Rette die Laternen:** Eine Laternenblase passt nie zu einer Farbe, sie ist also erst frei, wenn sie fällt. Such die Blasen, die sie mit der Decke verbinden, und schieß diese weg. Laternen sitzen meist weit oben, deshalb ist ein Bandenschuss bis in die oberste Reihe oft der schnellste Weg.",
             "**Wirf Blasen ab:** Es zählen nur fallende Blasen, keine geplatzten. Lass einfache Treffer liegen und ziel auf die Verbindungen, an denen große Trauben hängen.",
             "**Hol Punkte:** Lass Trauben über der mittleren Tasche fallen und halt die Combo am Laufen. Jeder Schuss, der übrig ist, wenn du die Punktzahl erreichst, bringt 150 mehr.",
             "**Leere das Feld:** Räum Farben ganz ab. Ist die letzte Blase einer Farbe weg, kommt sie nicht mehr in die Schleuder.",
@@ -197,7 +197,7 @@ const article: TranslatedArticle = {
           type: "ul",
           items: [
             "**Die leichteste Gruppe platzen lassen** statt der, an der eine Traube hängt.",
-            "**Das Ziel vergessen,** zum Beispiel in einem Schildkröten-Level Blasen ganz unten platzen lassen.",
+            "**Das Ziel vergessen,** zum Beispiel in einem Laternen-Level Blasen ganz unten platzen lassen.",
             "**Jedes Mal gerade durch die Mitte schießen,** dann türmen sich die Blasen in der Mitte und erreichen die Linie am schnellsten.",
             "**Nicht auf die nächste Blase schauen,** bevor du die aktuelle schießt.",
             "**Mit einer Eis- oder Kettenblase rechnen,** bevor daneben etwas geplatzt ist.",
@@ -228,8 +228,8 @@ const article: TranslatedArticle = {
       "Ja. Auf GameLake bringt eine geplatzte Blase 50 Punkte, eine fallende dagegen 80 plus die Tasche, in der sie landet, von 100 am Rand bis 500 in der Mitte.",
     ],
     [
-      "Wie rette ich die Schildkröten?",
-      "Schieß weg, was sie hält. Eine Schildkrötenblase passt nie zu einer Farbe, also lass die Blasen platzen, die sie mit der Decke verbinden, dann fällt sie frei.",
+      "Wie rette ich die Laternen?",
+      "Schieß weg, was sie hält. Eine Laternenblase passt nie zu einer Farbe, also lass die Blasen platzen, die sie mit der Decke verbinden, dann fällt sie frei.",
     ],
     [
       "Wann sollte ich einen Booster einsetzen?",

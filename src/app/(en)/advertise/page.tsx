@@ -3,7 +3,8 @@ import { AdvertiseBody, type GameNames } from "@/components/AdvertiseBody";
 import { PageTracker } from "@/components/PageTracker";
 import { SiteShell } from "@/components/SiteShell";
 import s from "@/components/site.module.css";
-import { coverUrl, games } from "@/lib/games";
+import { games } from "@/lib/games";
+import { coverUrl } from "@/lib/gameCovers";
 import { localePath, locales, type Locale } from "@/lib/i18n";
 import { siteUrl } from "@/lib/seo";
 

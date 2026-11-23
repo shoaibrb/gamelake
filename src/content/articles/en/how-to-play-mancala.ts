@@ -34,7 +34,7 @@ const article: Article = {
             kind: "mancala",
             board: [4, 4, 4, 4, 4, 4, 0, 4, 4, 4, 4, 4, 4, 0],
           },
-          alt: "A Mancala board at the start: two rows of six pits with 4 pearls in each, an empty store at each end. Your pits are the bottom row and your store is on the right; Hops' store is on the left.",
+          alt: "A Mancala board at the start: two rows of six pits with 4 stones in each, an empty store at each end. Your pits are the bottom row and your store is on the right; Hops' store is on the left.",
           caption:
             "The start: 4 stones in every pit, both stores empty. You play the bottom row and bank in the right-hand store.",
         },

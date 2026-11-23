@@ -27,7 +27,7 @@ const article: Article = {
             marbles: ["-2,5:0", "-2,4:0", "-2,2:0", "-2,0:0", "-2,-2:0", "-4,5:0", "-3,5:0", "-1,5:0", "-4,6:0", "-3,6:0"],
             path: ["-2,5", "-2,3", "-2,1", "-2,-1", "-2,-3"],
           },
-          alt: "The star board. Pink marbles sit one hole apart in a straight line up the middle. A pink marble at the bottom jumps over each in turn, four jumps, shown by a dashed line ending in a lime ring near the top.",
+          alt: "The star board. Red marbles sit one hole apart in a straight line up the middle. A red marble at the bottom jumps over each in turn, four jumps, shown by a dashed line ending in a lime ring near the top.",
           caption: "Four rungs, four jumps: one marble crosses most of the board in a single turn.",
         },
       ],

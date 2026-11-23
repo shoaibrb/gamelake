@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "letters", theme: "Acción de Gracias", tiles: "AAAZALBC", slots: "CA______" },
+          diagram: { kind: "letters", look: "fridge", theme: "Acción de Gracias", tiles: "AAAZALBC", slots: "CA______" },
           alt: "Las letras desordenadas A A A Z A L B C en fichas de color crema y, debajo, la fila de la respuesta empezada: C A hueco hueco hueco hueco hueco hueco.",
           caption: "A medio camino: con las primeras letras en su sitio, el resto de la palabra se ve mucho mejor.",
         },

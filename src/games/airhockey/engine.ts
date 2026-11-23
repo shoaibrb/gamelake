@@ -57,6 +57,11 @@ export const SPIN_FADE = 3.2;
  * only bounced off the contact normal, so a swing's direction barely mattered; with grip it goes the way you swing.
  */
 const GRIP = 0.45;
+/** A puck within this of a mallet it was touching still counts as touching it (it rests on the face). */
+const CONTACT = 2;
+/** A touch this soon after the last one, and this gentle, is the same hit going on (no new sound). */
+const RATTLE_T = 8;
+const RATTLE_V = 250;
 /** A hit this close to the top speed is a power shot (it glows for POWER_T ticks). */
 const POWER_AT = 0.86;
 const POWER_T = Math.round(HZ * 0.7);
@@ -91,6 +96,8 @@ export type Puck = {
   spin: number;
   /** Ticks left of a power shot's glow. */
   power: number;
+  /** Mallets (bit per seat) the puck is still touching from the sub-step before: a follow-through, not a new hit. */
+  touch?: number;
 };
 export type Mallet = {
   x: number;
@@ -152,6 +159,8 @@ export type State = {
   /** Who touched the second puck last. */
   lastExtra: 0 | 1 | null;
   seed: number;
+  /** Tick of each mallet's last touch on a puck. */
+  hitAt?: [number, number];
 };
 
 const clamp = (v: number, a: number, b: number) => (v < a ? a : v > b ? b : v);
@@ -323,10 +332,43 @@ function movePuck(
       const dy = p.y - my;
       const d2 = dx * dx + dy * dy;
       const R = PUCK_R + MALLET_R;
-      if (d2 >= R * R) continue;
+      const bit = 1 << seat;
+      if (d2 >= R * R) {
+        if (d2 >= (R + CONTACT) * (R + CONTACT)) p.touch = (p.touch ?? 0) & ~bit;
+        continue;
+      }
+      const touching = ((p.touch ?? 0) & bit) !== 0;
+      p.touch = (p.touch ?? 0) | bit;
       const d = Math.sqrt(d2) || 0.0001;
       const nx = d2 > 0 ? dx / d : 0;
       const ny = d2 > 0 ? dy / d : seat === 0 ? -1 : 1;
+      // Still touching from the step before: the swing following through after a hit. The shot has
+      // already been struck, so the mallet only carries the puck on along its own line (no second hit:
+      // pushing it out along the contact normal again sent it off sideways, and each push counted as a
+      // new hit with its own sound and spin).
+      if (touching) {
+        const sp = speedOf(p);
+        if (sp > 1 && (p.vx * nx + p.vy * ny) / sp > 0.35) {
+          const ux = p.vx / sp;
+          const uy = p.vy / sp;
+          const b = dx * ux + dy * uy;
+          const t = -b + Math.sqrt(Math.max(0, b * b - (d2 - R * R)));
+          p.x += ux * t;
+          p.y += uy * t;
+        } else {
+          // a glancing carry: out along the contact, moving no faster into the mallet than it moves
+          p.x = mx + nx * R;
+          p.y = my + ny * R;
+          const vn = (p.vx - m.vx) * nx + (p.vy - m.vy) * ny;
+          if (vn < 0) {
+            p.vx -= vn * nx;
+            p.vy -= vn * ny;
+            capPuck(st, p);
+          }
+        }
+        pinned(st, p, seat, nx, ny, R, ends);
+        continue;
+      }
       // out of the mallet
       p.x = mx + nx * R;
       p.y = my + ny * R;
@@ -348,31 +390,22 @@ function movePuck(
         const power = speedOf(p);
         const big = power > st.cap * POWER_AT;
         if (big) p.power = POWER_T;
-        st.ev.push({ k: "hit", seat, x: mx + nx * MALLET_R, y: my + ny * MALLET_R, power, spin: p.spin, big });
         if (extra) st.lastExtra = seat;
         else {
           st.last = seat;
           st.idle = 0;
         }
-        st.hits[seat]++;
+        // a puck rattling between a mallet and a rail touches it many times: one hit, one sound
+        const at = st.hitAt ?? (st.hitAt = [-99, -99]);
+        const onRail = p.x < PUCK_R + 4 || p.x > W - PUCK_R - 4 || p.y < PUCK_R + 4 || p.y > H - PUCK_R - 4;
+        if (st.tick - at[seat] > RATTLE_T || (-vn > RATTLE_V && !onRail)) {
+          st.ev.push({ k: "hit", seat, x: mx + nx * MALLET_R, y: my + ny * MALLET_R, power, spin: p.spin, big });
+          st.hits[seat]++;
+        }
+        at[seat] = st.tick;
         if (power > st.fastest[seat]) st.fastest[seat] = power;
       }
-      // pinned against a rail: the mallet gives way instead of squeezing the puck through it
-      const cx = clamp(p.x, PUCK_R, W - PUCK_R);
-      if (cx !== p.x) {
-        p.x = cx;
-        m.x = clamp(p.x - nx * R, malletBounds(seat).x0, malletBounds(seat).x1);
-        ends[seat].x = m.x;
-      }
-      const goalSide: 0 | 1 = p.y > H / 2 ? 0 : 1;
-      if (!inMouth(st, p.x, goalSide)) {
-        const cy = clamp(p.y, PUCK_R, H - PUCK_R);
-        if (cy !== p.y) {
-          p.y = cy;
-          m.y = clamp(p.y - ny * R, malletBounds(seat).y0, malletBounds(seat).y1);
-          ends[seat].y = m.y;
-        }
-      }
+      pinned(st, p, seat, nx, ny, R, ends);
     }
     // side rails
     if (p.x < PUCK_R) {
@@ -451,6 +484,26 @@ function movePuck(
   if (Math.abs(p.spin) < 0.02) p.spin = 0;
   if (p.power > 0) p.power--;
   return null;
+}
+
+/** Pinned against a rail: the mallet gives way instead of squeezing the puck through it. */
+function pinned(st: State, p: Puck, seat: 0 | 1, nx: number, ny: number, R: number, ends: { x: number; y: number }[]) {
+  const m = st.m[seat];
+  const cx = clamp(p.x, PUCK_R, W - PUCK_R);
+  if (cx !== p.x) {
+    p.x = cx;
+    m.x = clamp(p.x - nx * R, malletBounds(seat).x0, malletBounds(seat).x1);
+    ends[seat].x = m.x;
+  }
+  const goalSide: 0 | 1 = p.y > H / 2 ? 0 : 1;
+  if (!inMouth(st, p.x, goalSide)) {
+    const cy = clamp(p.y, PUCK_R, H - PUCK_R);
+    if (cy !== p.y) {
+      p.y = cy;
+      m.y = clamp(p.y - ny * R, malletBounds(seat).y0, malletBounds(seat).y1);
+      ends[seat].y = m.y;
+    }
+  }
 }
 
 /** Party mode: tokens appear, get picked up, and the power-ups run out. */

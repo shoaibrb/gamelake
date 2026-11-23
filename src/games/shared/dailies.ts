@@ -6,6 +6,7 @@
  * DAILY_BITS must never change: only append new games at the end.
  * DAILY_IDS is the shorter list of dailies actually offered and counted today.
  */
+import { locales } from "@/lib/i18n";
 import type { Profile } from "./profile";
 import { noteEventDay } from "@/lib/events";
 
@@ -64,6 +65,15 @@ export const DAILY_BITS = [
   "wordhive",
   "tangram",
   "fruitmerge",
+  "applegame",
+  "typing",
+  "maze",
+  "wordchain",
+  "spotdiff",
+  "hidden",
+  "stop",
+  "colorbynumber",
+  "colorlines",
 ] as const;
 
 /**
@@ -86,7 +96,7 @@ export const ALL_DAILIES = DAILY_IDS.reduce((m, id) => m | bitOf(id), 0);
  * Score-attack dailies are one attempt a day: finishing counts even without
  * reaching the target (the game itself marks them done either way).
  */
-const ONE_SHOT = new Set<string>(["blockpuzzle", "2048", "bubbleshooter", "wordguess", "spacerocks", "pinball", "whackamole", "dinorun", "hearts", "spades", "batak", "fruitmerge"]);
+const ONE_SHOT = new Set<string>(["blockpuzzle", "2048", "bubbleshooter", "wordguess", "spacerocks", "pinball", "whackamole", "dinorun", "hearts", "spades", "batak", "fruitmerge", "applegame", "typing", "maze", "wordchain", "spotdiff", "hidden", "stop", "colorlines"]);
 
 /** How many days of daily history are kept (enough for the 7-day strip). */
 const KEEP_DAYS = 35;
@@ -190,7 +200,7 @@ export function legacyDone(game: string, day: string): boolean {
   };
   if (own[game]) return stored(`gl-${own[game]}-daily-${day}`);
   if (game === "wordguess") {
-    for (const l of ["en", "es", "pt", "tr", "fr", "de", "pl", "it", "nl", "sv", "ja"]) {
+    for (const l of locales) {
       try {
         const raw = localStorage.getItem(`gl-wg-daily-${l}-${day}`);
         if (raw && (JSON.parse(raw) as { done?: boolean }).done) return true;

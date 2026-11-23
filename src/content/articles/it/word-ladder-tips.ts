@@ -22,9 +22,9 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "letters", tiles: "MARE", slots: "CANE", highlight: [0, 2] },
-          alt: "La parola di partenza MARE su tessere crema con la M e la R evidenziate in lime, e sotto la parola finale CANE su tessere verde acqua. Sono uguali solo la A e la E.",
-          caption: "MARE e CANE differiscono in due lettere (lime), quindi la scala richiede almeno due passi. La A e la E restano ferme.",
+          diagram: { kind: "letters", look: "ladder", tiles: "MARE", slots: "CANE", highlight: [0, 2] },
+          alt: "La parola di partenza MARE su tessere crema con la M e la R evidenziate in oro, e sotto la parola finale CANE su tessere verdi. Sono uguali solo la A e la E.",
+          caption: "MARE e CANE differiscono in due lettere (oro), quindi la scala richiede almeno due passi. La A e la E restano ferme.",
         },
         {
           type: "p",
@@ -42,7 +42,7 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: {
-            kind: "wordsearch",
+            kind: "wordsearch", ladder: true,
             rows: ["MARE", "MANE", "CANE"],
             focus: ["1,2", "2,0"],
             found: [["0,0", "0,3"], ["2,0", "2,3"]],
@@ -102,7 +102,7 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: {
-            kind: "wordsearch",
+            kind: "wordsearch", ladder: true,
             rows: ["SALA", "SALE", "SOLE", "MOLE"],
             focus: ["1,3", "2,1", "3,0"],
             found: [["0,0", "0,3"], ["3,0", "3,3"]],

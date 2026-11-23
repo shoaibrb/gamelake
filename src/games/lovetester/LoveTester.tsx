@@ -468,6 +468,59 @@ export function LoveTester({ locale }: { locale: Locale }) {
   };
 
   let body: React.ReactNode = null;
+  // the setup card; Menu lays it over a round in progress (VelvetFrame's peek) without the art, whose canvas is the round's
+  const setupCard = (art: boolean) => (
+    <div className={l.setup}>
+      <div className={l.setupMain}>
+        <span className={l.neonSmall}>{x.marquee}</span>
+        <h2 className={l.setupTitle}>{x.setupTitle}</h2>
+        <p className={l.muted}>{x.setupBody}</p>
+        <span className={l.group}>{x.names}</span>
+        <div className={l.names}>
+          {[0, 1].map((k) =>
+            k === 1 && mode === "hops" ? (
+              <div key={k} className={`${l.nameField} ${l.hopsField}`}>
+                Hops
+              </div>
+            ) : (
+              <input
+                key={k}
+                className={l.nameField}
+                value={names[k]}
+                maxLength={16}
+                placeholder={x.namePh(k + 1)}
+                aria-label={x.namePh(k + 1)}
+                onChange={(e) => {
+                  const nn: [string, string] = [names[0], names[1]];
+                  nn[k] = e.target.value;
+                  setNames(nn);
+                }}
+              />
+            ),
+          )}
+        </div>
+        <span className={l.group}>{x.track}</span>
+        <div className={l.tracks}>
+          {TRACK_IDS.map((id) => (
+            <button key={id} type="button" className={`${l.trackBtn} ${track === id ? l.on : ""}`} aria-pressed={track === id} onClick={() => setTrack(id)}>
+              <b>{x.tracks[id]}</b>
+              <small>{x.bpm(TRACKS[id].bpm)}</small>
+            </button>
+          ))}
+        </div>
+        <button type="button" className={l.go} onClick={startLocal} data-v-leave>
+          {x.start}
+        </button>
+      </div>
+      {art && (
+        <div className={l.setupArt}>
+          <canvas ref={canvas} className={l.canvas} aria-hidden="true" />
+          {meter(72)}
+        </div>
+      )}
+    </div>
+  );
+
   if (screen === "result" && res) {
     const lvl = levelOf(res.r.love);
     const leanLine = (n: string, ms: number, hits: number) => (hits === 0 ? null : Math.abs(ms) <= 35 ? x.onBeat(n) : ms < 0 ? x.early(n) : x.late(n));
@@ -614,55 +667,7 @@ export function LoveTester({ locale }: { locale: Locale }) {
       </div>
     );
   } else if (!online) {
-    body = (
-      <div className={l.setup}>
-        <div className={l.setupMain}>
-          <span className={l.neonSmall}>{x.marquee}</span>
-          <h2 className={l.setupTitle}>{x.setupTitle}</h2>
-          <p className={l.muted}>{x.setupBody}</p>
-          <span className={l.group}>{x.names}</span>
-          <div className={l.names}>
-            {[0, 1].map((k) =>
-              k === 1 && mode === "hops" ? (
-                <div key={k} className={`${l.nameField} ${l.hopsField}`}>
-                  Hops
-                </div>
-              ) : (
-                <input
-                  key={k}
-                  className={l.nameField}
-                  value={names[k]}
-                  maxLength={16}
-                  placeholder={x.namePh(k + 1)}
-                  aria-label={x.namePh(k + 1)}
-                  onChange={(e) => {
-                    const nn: [string, string] = [names[0], names[1]];
-                    nn[k] = e.target.value;
-                    setNames(nn);
-                  }}
-                />
-              ),
-            )}
-          </div>
-          <span className={l.group}>{x.track}</span>
-          <div className={l.tracks}>
-            {TRACK_IDS.map((id) => (
-              <button key={id} type="button" className={`${l.trackBtn} ${track === id ? l.on : ""}`} aria-pressed={track === id} onClick={() => setTrack(id)}>
-                <b>{x.tracks[id]}</b>
-                <small>{x.bpm(TRACKS[id].bpm)}</small>
-              </button>
-            ))}
-          </div>
-          <button type="button" className={l.go} onClick={startLocal}>
-            {x.start}
-          </button>
-        </div>
-        <div className={l.setupArt}>
-          <canvas ref={canvas} className={l.canvas} aria-hidden="true" />
-          {meter(72)}
-        </div>
-      </div>
-    );
+    body = setupCard(true);
   }
 
   void lvlIndex;
@@ -673,7 +678,7 @@ export function LoveTester({ locale }: { locale: Locale }) {
       modes={modes}
       mode={mode}
       onMode={(m) => toMode(m as Mode)}
-      stats={<span className={l.stat}>{screen === "play" ? x.inSync(live.sync) : x.marquee}</span>}
+      stats={screen === "play" ? <span className={l.stat}>{x.inSync(live.sync)}</span> : null}
       mood={mood}
       quip={quip}
       profile={profile}
@@ -687,6 +692,7 @@ export function LoveTester({ locale }: { locale: Locale }) {
       noCoach
       look={vel.look}
       lookStyle={vel.style}
+      velvet={{ peek: !online && screen !== "setup" ? setupCard(false) : null }}
       overlay={online && screen !== "result" ? <OnlineOverlay table={table} locale={locale} game="lovetester" intro={x.readyBody} look={velvetCss.online} /> : undefined}
       below={online ? <OnlineBar table={table} locale={locale} colors={["#FF4F86", "#6FD3FF"]} /> : undefined}
     >

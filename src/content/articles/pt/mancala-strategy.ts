@@ -177,7 +177,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "No começo é muita conta, por isso o [Mancala do GameLake](/pt/jogos/mancala/) mostra o número de pedras em cada cova e, durante a semeadura, uma contagem verde-limão das pedras que ainda estão na mão. Jogue contra o Hops no Fácil para treinar a contagem, use o **Me ensina** quando estiver em dúvida e depois passe para o Difícil: ali o Hops olha cerca de onze jogadas à frente. Quando dominar o básico, o desafio diário traz um final de jogo novo para vencer todo dia.",
+          text: "No começo é muita conta, por isso o [Mancala do GameLake](/pt/jogos/mancala/) mostra o número de pedras em cada cova e, durante a semeadura, uma contagem dourada das pedras que ainda estão na mão. Jogue contra o Hops no Fácil para treinar a contagem, use o **Me ensina** quando estiver em dúvida e depois passe para o Difícil: ali o Hops olha cerca de onze jogadas à frente. Quando dominar o básico, o desafio diário traz um final de jogo novo para vencer todo dia.",
         },
       ],
     },

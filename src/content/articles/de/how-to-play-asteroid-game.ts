@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Auf GameLake heißt das Spiel [Weltraumfelsen](/de/spiele/raumschiff-spiel/). Hops, die Schildkröte, fliegt ein Seerosen-Raumschiff durch einen sternenklaren Nachthimmel, die Felsen sind freundliche Brocken in Lavendel, Grau und Sand, und die Untertassen haben kleine lächelnde Gesichter. Die Regeln sind die des klassischen Arcade-Spiels.",
+          text: "Auf GameLake heißt das Spiel [Weltraumfelsen](/de/spiele/raumschiff-spiel/). Du fliegst ein leuchtendes Neon-Raumschiff durch einen sternenklaren Weltraumhimmel, die Felsen sind leuchtende Umrisse in Magenta, Cyan und Gold, und die Untertassen blinken mit kleinen Lichtern. Die Regeln sind die des klassischen Arcade-Spiels.",
         },
       ],
     },
@@ -110,7 +110,7 @@ const article: TranslatedArticle = {
               ],
             ],
           },
-          alt: "Der Nachthimmel mit gestricheltem Rand. Hops' Schiff steht nahe am rechten Rand und zeigt nach rechts; ein Pfeil verlässt den rechten Rand, ein anderer kommt auf derselben Höhe von links herein. Ein Schuss, der rechts hinausgeflogen ist, trifft gleich einen mittleren Felsen nahe am linken Rand.",
+          alt: "Der Nachthimmel mit gestricheltem Rand. Das Schiff steht nahe am rechten Rand und zeigt nach rechts; ein Pfeil verlässt den rechten Rand, ein anderer kommt auf derselben Höhe von links herein. Ein Schuss, der rechts hinausgeflogen ist, trifft gleich einen mittleren Felsen nahe am linken Rand.",
           caption:
             "Wer an einem Rand hinausfliegt, kommt am gegenüberliegenden wieder herein. Auch Schüsse wechseln die Seite, deshalb lässt sich der Felsen links von rechts treffen.",
         },
@@ -142,7 +142,7 @@ const article: TranslatedArticle = {
               { from: [560, 190], to: [700, 190], color: "cream" },
             ],
           },
-          alt: "Ein großer lavendelfarbener Felsen für 20 Punkte, ein Pfeil zu zwei mittleren grauen Felsen für je 50 und ein Pfeil zu vier kleinen sandfarbenen Felsen für je 100.",
+          alt: "Ein großer magentafarbener Felsen für 20 Punkte, ein Pfeil zu zwei mittleren cyanfarbenen Felsen für je 50 und ein Pfeil zu vier kleinen goldenen Felsen für je 100.",
           caption:
             "Aus einem großen Felsen werden zwei mittlere und dann vier kleine: 20 + 2 × 50 + 4 × 100 = 520 Punkte insgesamt.",
         },

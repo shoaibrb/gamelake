@@ -76,9 +76,9 @@ const article: TranslatedArticle = {
             danger: { seat: 1, p: [3, 4, 5, 6, 7] },
             window: { c: 0, r: 0, w: 9, h: 8 },
           },
-          alt: "Kızma Birader tahtasının sol üstü. Yolda açık yeşil bir taş duruyor; önündeki beş normal kare turuncu halkalı, altıncısı bir yıldız. Bir pembe taş açık yeşil taşın dört önündeki turuncu karede, diğer pembe taş yedi kare önde.",
+          alt: "Kızma Birader tahtasının sol üstü. Yolda yeşil bir taş duruyor; önündeki beş normal kare turuncu halkalı, altıncısı bir yıldız. Bir kırmızı taş yeşil taşın dört önündeki turuncu karede, diğer kırmızı taş yedi kare önde.",
           caption:
-            "Açık yeşil taş turuncu kareleri tehdit ediyor. 4 öndeki pembe taşı herhangi bir 4 vurur. 7 öndeki pembe taş için bir 6, sonra bir 1 gerekir. Aradaki yıldız güvenli.",
+            "Yeşil taş turuncu kareleri tehdit ediyor. 4 öndeki kırmızı taşı herhangi bir 4 vurur. 7 öndeki kırmızı taş için bir 6, sonra bir 1 gerekir. Aradaki yıldız güvenli.",
         },
         {
           type: "p",
@@ -86,7 +86,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "Hâlâ gölünde olan rakip taşlar da sayılır. Başlangıç kareleri onlar için güvenlidir, bu yüzden tehlike ondan **sonraki** altı karededir: 6 atan bir rakip çıkar, yeniden atar ve tam senin üstüne inebilir.",
+          text: "Hâlâ başlangıç alanında olan rakip taşlar da sayılır. Başlangıç kareleri onlar için güvenlidir, bu yüzden tehlike ondan **sonraki** altı karededir: 6 atan bir rakip çıkar, yeniden atar ve tam senin üstüne inebilir.",
         },
       ],
     },
@@ -110,9 +110,9 @@ const article: TranslatedArticle = {
             showSafe: true,
             window: { c: 0, r: 5, w: 8, h: 10 },
           },
-          alt: "Her güvenli karesi açık yeşil halkalı Kızma Birader tahtasının sol tarafı. Bir yıldızda pembe bir taş duruyor; açık yeşil noktalar yol boyunca beş kare ilerideki halkalı açık yeşil başlangıç karesine gidiyor.",
+          alt: "Her güvenli karesi açık yeşil halkalı Kızma Birader tahtasının sol tarafı. Bir yıldızda kırmızı bir taş duruyor; açık yeşil noktalar yol boyunca beş kare ilerideki halkalı yeşil başlangıç karesine gidiyor.",
           caption:
-            "Güvenli kareler açık yeşil halkalı. Bu yıldızdan bir 5, pembe taşı doğrudan sonraki başlangıç karesine götürür.",
+            "Güvenli kareler açık yeşil halkalı. Bu yıldızdan bir 5, kırmızı taşı doğrudan sonraki başlangıç karesine götürür.",
         },
         {
           type: "p",
@@ -125,7 +125,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Taş yemek, taşı gölüne geri yollar; sahibi o taşın aldığı her kareyi ve bir 6 daha bekleme süresini kaybeder. Yeni çıkmış bir taşı yemek ona neredeyse hiçbir şeye mal olmaz. 40 kare ilerlemiş birini yemek ona bir turun çoğuna mal olur. Seçebiliyorsan **en çok yol almış olanı vur**.",
+          text: "Taş yemek, taşı başlangıç alanına geri yollar; sahibi o taşın aldığı her kareyi ve bir 6 daha bekleme süresini kaybeder. Yeni çıkmış bir taşı yemek ona neredeyse hiçbir şeye mal olmaz. 40 kare ilerlemiş birini yemek ona bir turun çoğuna mal olur. Seçebiliyorsan **en çok yol almış olanı vur**.",
         },
         {
           type: "p",
@@ -175,7 +175,7 @@ const article: TranslatedArticle = {
             route: { seat: 0, from: 53, to: 56 },
             window: { c: 3, r: 5, w: 9, h: 10 },
           },
-          alt: "Kızma Birader tahtasının alt kısmı. Bir pembe taş pembe ev yolunda; açık yeşil noktalar üç adım ötedeki ortaya gidiyor. Diğer pembe taş dışarıda, yolda.",
+          alt: "Kızma Birader tahtasının alt kısmı. Bir kırmızı taş kırmızı ev yolunda; açık yeşil noktalar üç adım ötedeki ortaya gidiyor. Diğer kırmızı taş dışarıda, yolda.",
           caption:
             "Ev yolundaki taşa tam 3 gerekiyor ve beklerken güvende. Yoldaki taş diğer her zarı kullanabilir.",
         },
@@ -186,7 +186,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "[GameLake'in Kızma Birader'inde](/tr/oyunlar/kizma-birader/) sen pembesin ve sol alttan başlarsın. İki kişilik oyunda rakibin karşı köşeden, başlangıç karenden yarım tur (26 kare) uzaktan başlar. Üç ya da dört oyuncuda her başlangıç karesinin hemen arkasında biri vardır, bu yüzden yukarıdaki tehlike kuralları ilk zardan itibaren önemlidir.",
+          text: "[GameLake'in Kızma Birader'inde](/tr/oyunlar/kizma-birader/) sen kırmızısın ve sol alttan başlarsın. İki kişilik oyunda rakibin karşı köşeden, başlangıç karenden yarım tur (26 kare) uzaktan başlar. Üç ya da dört oyuncuda her başlangıç karesinin hemen arkasında biri vardır, bu yüzden yukarıdaki tehlike kuralları ilk zardan itibaren önemlidir.",
         },
         {
           type: "ul",

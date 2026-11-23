@@ -33,6 +33,8 @@ export type RomanceSpec = {
   /** Minor-key melodies use the minor pentatonic. */
   minor?: boolean;
   gain?: number;
+  /** Lights out (Escape Room's gallery): at intensity 0.5–0.98 only the pad and the low note play, a held drone. */
+  drone?: boolean;
 };
 
 const SHAPE: Record<Quality, number[]> = {
@@ -376,6 +378,11 @@ export function romanceTrack(spec: RomanceSpec): MusicTrack {
       // resting (a game with its own beat going)
       if (intensity >= 0.99) return len;
       const { root, notes } = voicing(spec, bar);
+      if (spec.drone && intensity >= 0.5) {
+        notes.slice(0, 2).forEach((n) => INSTR.pad(a, out, n - 12, t, len, 1.2));
+        INSTR.sub(a, out, root - 12, t, len, 0.9);
+        return len;
+      }
       const intro = bar < 2;
       comp(a, out, spec, notes, t, beat, meter, bar);
       if (spec.pad) notes.slice(0, 3).forEach((n) => INSTR.pad(a, out, n, t, len, 1));

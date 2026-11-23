@@ -56,6 +56,7 @@ export const clockWords: Record<Locale, Names> = {
   nl: { xmas: "Kerst {y}", ny: "Nieuwjaar {y}", val: "Valentijnsdag {y}", units: ["DAGEN", "UUR", "MIN", "SEC"] },
   sv: { xmas: "Jul {y}", ny: "Nyår {y}", val: "Alla hjärtans dag {y}", units: ["DAGAR", "TIM", "MIN", "SEK"] },
   ja: { xmas: "{y}年のクリスマス", ny: "{y}年のお正月", val: "{y}年のバレンタイン", units: ["日", "時間", "分", "秒"] },
+  ko: { xmas: "{y} 크리스마스", ny: "{y} 새해", val: "{y} 밸런타인데이", units: ["일", "시간", "분", "초"] },
 };
 
 /** Brazil's Dia dos Namorados is 12 June; everyone else 14 February. */

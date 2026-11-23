@@ -1,6 +1,6 @@
 import type { Article } from "../types";
 
-const pond = (seat: number) => [-1, -1, -1, -1].map((p) => ({ seat, p }));
+const yard = (seat: number) => [-1, -1, -1, -1].map((p) => ({ seat, p }));
 
 const article: Article = {
   slug: "how-to-play-ludo",
@@ -19,7 +19,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "The board is a cross-shaped track of **52 squares** that runs around four coloured bases (on GameLake, four ponds). Each player has four tokens waiting in their base. Next to each base is that colour's **start square**, and from the edge of the board a **home lane** of five squares in your colour leads to the triangle in the middle.",
+          text: "The board is a cross-shaped track of **52 squares** that runs around four coloured bases (the yards). Each player has four tokens waiting in their base. Next to each base is that colour's **start square**, and from the edge of the board a **home lane** of five squares in your colour leads to the triangle in the middle.",
         },
         {
           type: "p",
@@ -34,15 +34,15 @@ const article: Article = {
               { seat: 0, p: -1 },
               { seat: 0, p: -1 },
               { seat: 0, p: -1 },
-              ...pond(1),
-              ...pond(2),
-              ...pond(3),
+              ...yard(1),
+              ...yard(2),
+              ...yard(3),
             ],
             route: { seat: 0, from: 0, to: 55 },
           },
-          alt: "A Ludo board with four coloured ponds. A pink token stands on the pink start square below the centre, and lime dots trace its route up and clockwise around the whole track, then up the pink home lane towards the centre.",
+          alt: "A Ludo board with four coloured yards. A red token stands on the red start square below the centre, and lime dots trace its route up and clockwise around the whole track, then up the red home lane towards the centre.",
           caption:
-            "Pink's journey: from the start square, clockwise all the way round, then up the pink lane to the centre.",
+            "Red's journey: from the start square, clockwise all the way round, then up the red lane to the centre.",
         },
       ],
     },
@@ -69,13 +69,13 @@ const article: Article = {
               { seat: 0, p: 8 },
               { seat: 2, p: 34 },
               { seat: 1, p: 4 },
-              ...pond(3),
+              ...yard(3),
             ],
             showSafe: true,
           },
-          alt: "The Ludo board with eight squares ringed in lime: the four coloured start squares and the four star squares. A pink token and a yellow token share the star on the left arm of the board.",
+          alt: "The Ludo board with eight squares ringed in lime: the four coloured start squares and the four star squares. A red token and a yellow token share the star on the left arm of the board.",
           caption:
-            "The eight safe squares: four starts and four stars. Pink and yellow can share the star, and neither can be captured there.",
+            "The eight safe squares: four starts and four stars. Red and yellow can share the star, and neither can be captured there.",
         },
       ],
     },
@@ -123,9 +123,9 @@ const article: Article = {
             route: { seat: 0, from: 7, to: 8 },
             window: { c: 0, r: 5, w: 9, h: 7 },
           },
-          alt: "Part of the Ludo board. A blue token sits on the track and the five ordinary squares ahead of it are ringed in orange. A pink token stands on one of them, and a lime ring marks the star just ahead of it.",
+          alt: "Part of the Ludo board. A blue token sits on the track and the five ordinary squares ahead of it are ringed in orange. A red token stands on one of them, and a lime ring marks the star just ahead of it.",
           caption:
-            "The blue token can reach the orange squares with one roll, so pink is in danger. A 1 would move pink onto the star (lime ring), where blue can't touch it.",
+            "The blue token can reach the orange squares with one roll, so red is in danger. A 1 would move red onto the star (lime ring), where blue can't touch it.",
         },
         {
           type: "h3",
@@ -162,7 +162,7 @@ const article: Article = {
             route: { seat: 0, from: 53, to: 56 },
             window: { c: 3, r: 6, w: 9, h: 9 },
           },
-          alt: "The bottom of the Ludo board. A pink token is two squares up the pink home lane, with lime dots and a ring marking the last three steps into the centre.",
+          alt: "The bottom of the Ludo board. A red token is two squares up the red home lane, with lime dots and a ring marking the last three steps into the centre.",
           caption:
             "This token needs exactly 3 to get home. Any other roll is better spent on a token still out on the track.",
         },

@@ -10,7 +10,10 @@ import { playtests } from "./playtest";
 import { No3d } from "@/games/shared/No3d";
 import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as RPointerEvent } from "react";
 import type { Locale } from "@/lib/i18n";
-import { GameShell, Stat, type EndCard } from "../shared/GameShell";
+import { GameShell, type EndCard } from "../shared/GameShell";
+import { CozyBar, cozyEnd, cz, COZY, useBoxSize, useCozy } from "../shared/cozy/Cozy";
+import { MenuClose } from "../shared/MenuClose";
+import { addFontCss } from "../shared/fontLink";
 import { chrome } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
@@ -18,19 +21,20 @@ import { loadProfile, recordGame, type Profile } from "../shared/profile";
 import { haptic, setMusicIntensity, setMusicTrack, unlock } from "../shared/sfx";
 import { driftMusic, driftSfx, duneMusic, EngineSound, frostMusic, sakuraMusic } from "./audio";
 import { useEmbed } from "../shared/EmbedContext";
-import { OnlineBar, OnlineOverlay } from "../shared/Online";
+import { OnlineBar, OnlineOverlay, useOnlineClose } from "../shared/Online";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
 import { DriftLiveClient, isCircuit, seatSpec, stepMine, type LiveOut } from "./live";
-import { useTableSize } from "../cards/useTableSize";
-import { bendAhead, BOT_SKILL, botInput, kmh, newRace, SPECS, speedOf, STEP, stepRace, LAPS, type Bot, type Input, type Race } from "./engine";
+import { bendAhead, BOT_SKILL, FIRE_MULT, botInput, kmh, newRace, SPECS, speedOf, STEP, stepRace, LAPS, type Bot, type Input, type Race } from "./engine";
 import { guessQuality, saveQuality, type Quality } from "./quality";
 import { buildTrack, CIRCUITS, type CircuitId, type Track } from "./track";
-import { CAR_BODIES, loadPick, lookOf, packPick, savePick, seatPick, unpackPick, type CarPick } from "./carPick";
+import { CAR_BODIES, CAR_PAINTS, loadPick, lookOf, packPick, savePick, seatPick, unpackPick, type CarPick } from "./carPick";
 import { Garage } from "./Garage";
 import type { CarLook } from "./car";
 import { driftStrings } from "./strings";
+import { gameName } from "@/lib/gameNames";
+import { useLoadProgress } from "../shared/loadProgress";
 import s from "./drift.module.css";
 
 type Mode = "easy" | "medium" | "hard" | "online";
@@ -47,7 +51,11 @@ type Hud = {
   drifting: boolean;
   wrong: boolean;
   total: number;
-  board: { id: number; name: string; score: number }[];
+  /** race clock (s) and the drift angle (degrees, + = sliding left) */
+  time: number;
+  angle: number;
+  fire: boolean;
+  board: { id: number; name: string; score: number; color: string }[];
   dots: { x: number; y: number; me: boolean }[];
 };
 
@@ -71,12 +79,17 @@ export function Drift({ locale }: { locale: Locale }) {
   const [profile, setProfile] = useState<Profile | null>(null);
   const [end, setEnd] = useState<EndCard | null>(null);
   const [touch, setTouch] = useState(false);
-  const [full, setFull] = useState(false);
   const [teachOn, setTeachOn] = useState(false);
   const [lesson, setLesson] = useState<string | null>(null);
   const [pop, setPop] = useState<{ text: string; good: boolean; key: number } | null>(null);
   const [failed, setFailed] = useState(false);
+  // the 3D scene's code (three.js + the scene): Race waits for it, filling with how much has arrived;
+  // a Race pressed before it is in starts the countdown as soon as it is
+  const [sceneIn, setSceneIn] = useState(false);
+  const [raceQueued, setRaceQueued] = useState(false);
+  const loadFrac = useLoadProgress({ game: "drift", on: !sceneIn });
   const [onlineEnd, setOnlineEnd] = useState<EndCard | null>(null);
+  const [endPlace, setEndPlace] = useState(0);
   const o = onlineStrings[locale];
   const embedded = !!useEmbed();
 
@@ -85,45 +98,10 @@ export function Drift({ locale }: { locale: Locale }) {
   const field = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const particles = useRef<ParticlesHandle>(null);
-  const size = useTableSize(wrap, true);
-  // full screen: the room under the lake's top edge, down to the bottom of the screen. Worked out from where the
-  // lake starts (which never depends on the road's own height), so the size can't feed back on itself.
-  const [roomH, setRoomH] = useState(0);
-  useEffect(() => {
-    const html = document.documentElement;
-    let raf = 0;
-    const measure = () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        const el = stage.current;
-        if (!el || !html.classList.contains("gl-full")) return setRoomH(0);
-        const cs = getComputedStyle(el);
-        const top = el.getBoundingClientRect().top + parseFloat(cs.borderTopWidth) + parseFloat(cs.paddingTop);
-        const below = parseFloat(cs.paddingBottom) + parseFloat(cs.borderBottomWidth) + 2;
-        const vh = window.visualViewport?.height ?? window.innerHeight;
-        // the full-screen frame has a fixed height (the screen less the notch / home bar); fall back to the screen
-        const root = el.parentElement;
-        const bottom = root && !html.classList.contains("gl-tall") ? Math.min(vh, root.getBoundingClientRect().bottom) : vh - 14;
-        const h = Math.floor(bottom - top - below);
-        setRoomH((cur) => (Math.abs(cur - h) < 3 ? cur : h));
-      });
-    };
-    measure();
-    const mo = new MutationObserver(measure);
-    mo.observe(html, { attributes: true, attributeFilter: ["class"] });
-    window.addEventListener("resize", measure);
-    window.addEventListener("gl-relayout", measure);
-    window.visualViewport?.addEventListener("resize", measure);
-    const t = setInterval(measure, 1000);
-    return () => {
-      cancelAnimationFrame(raf);
-      mo.disconnect();
-      clearInterval(t);
-      window.removeEventListener("resize", measure);
-      window.removeEventListener("gl-relayout", measure);
-      window.visualViewport?.removeEventListener("resize", measure);
-    };
-  }, []);
+  // the room under the game's own bar: the 3D view fills it edge to edge (no box round it)
+  const ctl = useCozy();
+  const size = useBoxSize(wrap);
+  useEffect(() => addFontCss("/fonts/drift.css"), []);
   const g = useRef({
     T: null as Track | null,
     circuit: "midnight" as CircuitId,
@@ -167,6 +145,9 @@ export function Drift({ locale }: { locale: Locale }) {
     lessonKey: "",
     finished: false,
     reduced: false,
+    /** the garage is open over a race from Menu: nothing moves until ✕ */
+    paused: false,
+    pausedAt: 0,
   });
 
   const say = useCallback((m: Mood, text: string) => {
@@ -235,6 +216,12 @@ export function Drift({ locale }: { locale: Locale }) {
     });
   const nameOf = (id: number) => (id === g.current.me ? t.you : g.current.mode === "online" ? roundRef.current?.nameOf(id) || "—" : NAMES[id < ME ? id : id - 1]);
 
+  /** Each car's paint as CSS, for the standings' chips. */
+  const colorOf = (id: number) => {
+    const gg = g.current;
+    const n = id === gg.me ? CAR_PAINTS[gg.pick.p] : gg.mode === "online" ? lookOf(seatPick(id)).paint : PAINTS[id < ME ? id : id - 1];
+    return `#${n.toString(16).padStart(6, "0")}`;
+  };
   const syncHud = () => {
     const gg = g.current;
     const R = gg.R;
@@ -259,7 +246,10 @@ export function Drift({ locale }: { locale: Locale }) {
       drifting: me.drifting,
       wrong,
       total: gg.mode === "online" ? gg.live?.snap?.cars.length ?? 8 : 8,
-      board: R.order.slice(0, 4).concat(R.order.slice(0, 4).includes(ME) ? [] : [ME]).map((id) => ({ id, name: nameOf(id), score: R.cars[id].score })),
+      time: me.done ?? R.time,
+      angle: Math.round((me.slip * 180) / Math.PI),
+      fire: me.fire,
+      board: R.order.slice(0, 4).concat(R.order.slice(0, 4).includes(ME) ? [] : [ME]).map((id) => ({ id, name: nameOf(id), score: R.cars[id].score, color: colorOf(id) })),
       dots: R.cars.slice(0, gg.mode === "online" ? gg.live?.snap?.cars.length ?? 0 : 8).map((car) => ({ x: car.x, y: car.z, me: car.id === ME })),
     });
     if (gg.status === "racing" && place < gg.place && performance.now() - gg.quipAt > 2500) say("happy", pick(t.quips.pass));
@@ -341,6 +331,7 @@ export function Drift({ locale }: { locale: Locale }) {
     if (!R || gg.finished || gg.mode === "online") return;
     gg.finished = true;
     setStatus("over");
+    setEndPlace(place);
     const me = R.cars[gg.me];
     const won = place === 1;
     const p = profile ?? loadProfile();
@@ -415,6 +406,7 @@ export function Drift({ locale }: { locale: Locale }) {
         if (off || !canvas.current || !gg.T) return;
         try {
           gg.scene = new DriftScene(canvas.current, gg.T, soloLooks(), sceneOpts());
+          setSceneIn(true);
           // an online race already under way: colour the seats
           if (gg.mode === "online" && gg.live) {
             gg.lkKey = "";
@@ -451,23 +443,15 @@ export function Drift({ locale }: { locale: Locale }) {
 
   // test hook
   useEffect(() => {
-    const w = window as unknown as { __GL_TEST__?: boolean; __drift?: () => unknown };
+    const w = window as unknown as { __GL_TEST__?: boolean; __drift?: () => unknown; __driftEnd?: (place: number) => void };
     if (!w.__GL_TEST__) return;
+    // end the race at a place, for end-card tests (a software-drawn browser races ~10× slower than real time)
+    w.__driftEnd = (place) => finishRef.current(place);
     w.__drift = () => {
       const gg = g.current;
       const R = gg.R;
       return R && { status: gg.status, mode: gg.mode, me: gg.me, started: R.started, time: R.time, cars: R.cars.map((c) => [Math.round(c.x), Math.round(c.z), Math.round(c.dist)]), order: R.order, snapPh: gg.live?.snap?.ph };
     };
-  }, []);
-
-  // full screen
-  useEffect(() => {
-    const html = document.documentElement;
-    const check = () => setFull(html.classList.contains("gl-full"));
-    check();
-    const mo = new MutationObserver(check);
-    mo.observe(html, { attributes: true, attributeFilter: ["class"] });
-    return () => mo.disconnect();
   }, []);
 
   // ---- the frame loop ----
@@ -482,6 +466,10 @@ export function Drift({ locale }: { locale: Locale }) {
       const dt = Math.min(0.05, Math.max(0, (now - (gg.last || now)) / 1000));
       gg.last = now;
       if (!R) return;
+      if (gg.paused) {
+        sc?.render();
+        return;
+      }
       const lc = gg.mode === "online" ? gg.live : null;
       if (lc && lc.snap && (gg.status === "count" || gg.status === "racing")) {
         const left = Math.ceil((lc.snap.t0 - lc.serverNow(now)) / 1000);
@@ -801,6 +789,12 @@ export function Drift({ locale }: { locale: Locale }) {
   };
   const startRef = useRef(start);
   startRef.current = start;
+  useEffect(() => {
+    if (sceneIn && raceQueued) {
+      setRaceQueued(false);
+      startRef.current();
+    }
+  }, [sceneIn, raceQueued]);
 
   // keyboard
   useEffect(() => {
@@ -866,18 +860,56 @@ export function Drift({ locale }: { locale: Locale }) {
     } else setLesson(null);
   };
 
+  /* ---------- the menu over a race: the garage with a ✕ back to it (the race waits) ---------- */
+  const [peek, setPeek] = useState(false);
+  const openPeek = () => {
+    const gg = g.current;
+    if (gg.mode === "online" || (gg.status !== "racing" && gg.status !== "count")) return begin(gg.mode);
+    gg.paused = true;
+    gg.pausedAt = performance.now();
+    gg.engine?.stop();
+    Object.keys(gg.keys).forEach((k) => (gg.keys[k as keyof typeof gg.keys] = false));
+    Object.keys(gg.pads).forEach((k) => (gg.pads[k as keyof typeof gg.pads] = false));
+    setPeek(true);
+  };
+  const resume = () => {
+    const gg = g.current;
+    if (!gg.paused) return setPeek(false);
+    const now = performance.now();
+    gg.countAt += now - gg.pausedAt;
+    gg.last = now;
+    gg.acc = 0;
+    gg.paused = false;
+    setPeek(false);
+  };
+  /** A garage choice that starts something new: the paused race is dropped first. */
+  const leavePeek = () => {
+    g.current.paused = false;
+    setPeek(false);
+  };
+  const lastSolo = useRef<Mode>("medium");
+  if (mode !== "online") lastSolo.current = mode;
+  const pickMode = (md: Mode) => {
+    leavePeek();
+    if (online && md !== "online") table.leave();
+    if (md === "online") table.setProblem(null);
+    begin(md);
+  };
+  // the online card's × goes back to the garage
+  useOnlineClose(() => pickMode(lastSolo.current));
+
   /* ---------- layout ---------- */
-  const phone = size.w > 0 && size.w < 640;
-  const fieldW = size.w || 360;
-  const fieldH = Math.round(
-    full ? (roomH > 0 ? Math.max(200, roomH) : Math.max(320, size.avail - (phone ? 120 : 150))) : phone ? Math.min(fieldW * 1.32, size.avail - 170) : Math.min(fieldW * 0.5625, size.avail - 230),
-  );
+  const phone = size.w > 0 && (size.w < 640 || size.h < 420);
+  const short = size.h > 0 && size.h < 430;
   const modes = [
     { id: "easy", label: c.easy },
     { id: "medium", label: c.medium },
     { id: "hard", label: c.hard },
     ...onlineMode(table, embedded, "online", o.online),
   ];
+  const modeLabel = modes.find((m) => m.id === mode)?.label ?? "";
+  const circuitName = o.opt.circuit.names[circuit] ?? circuit;
+  const czs = COZY[locale];
   // the mini-map: the track outline once, scaled into a 100×100 box
   const T = g.current.T;
   const mapBox = useMemo(() => {
@@ -891,6 +923,25 @@ export function Drift({ locale }: { locale: Locale }) {
     return { k, x0, z0, d: T.S.filter((_, i) => i % 6 === 0).map((p, i) => `${i ? "L" : "M"}${(6 + (p.x - x0) * k).toFixed(1)} ${(6 + (p.z - z0) * k).toFixed(1)}`).join(" ") + "Z" };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [T, circuit]);
+  const endSkin = useMemo(
+    () =>
+      cozyEnd({
+        kicker: circuitName,
+        stamp:
+          endPlace && !online ? (
+            <b className={s.endPos}>
+              {endPlace}
+              <small>/8</small>
+            </b>
+          ) : undefined,
+      }),
+    [circuitName, endPlace, online],
+  );
+  const clock = (sec: number) => `${Math.floor(sec / 60)}:${(sec % 60).toFixed(1).padStart(4, "0")}`;
+  const lit = hud && hud.combo > 0 ? Math.min(5, hud.mult) : 0;
+  const ang = hud ? Math.max(-60, Math.min(60, hud.angle)) : 0;
+  const showAngle = !!hud && !phone && !short && status === "racing";
+  const garageOn = (status === "ready" && !online) || peek;
 
   return (
     <GameShell
@@ -898,142 +949,181 @@ export function Drift({ locale }: { locale: Locale }) {
       scene="drift"
       modes={modes}
       mode={mode}
-      onMode={(md) => {
-        if (online && md !== "online") table.leave();
-        if (md === "online") table.setProblem(null);
-        begin(md as Mode);
-      }}
-      stats={
-        <Stat label={t.cScore}>
-          <b>{(hud?.score ?? 0).toLocaleString(locale)}</b>
-        </Stat>
-      }
+      onMode={(md) => pickMode(md as Mode)}
+      hideModes
+      stats={null}
+      edge
+      noCoach
+      noAudio
+      hopInside
+      look={`${cz.look} ${s.look}`}
       mood={mood}
       quip={quip}
       profile={profile}
       onProfile={setProfile}
       stageRef={stage}
       end={online ? onlineEnd : end}
-      overlay={online && !onlineEnd ? <OnlineOverlay table={table} locale={locale} game="drift" /> : undefined}
+      endSkin={endSkin}
+      overlay={online && !onlineEnd ? <OnlineOverlay table={table} locale={locale} game="drift" look={cz.online} /> : undefined}
       help={touch ? t.help : t.helpDesk}
       lesson={teachOn && !online ? lesson : null}
       teach={online ? null : { onClick: toggleTeach, on: teachOn }}
-      below={
-        online ? (
-          <OnlineBar table={table} locale={locale} colors={["#ff2d6f", "#3ef0ff"]} showTurn={false} />
-        ) : undefined
-      }
     >
-      <div ref={wrap} className={s.wrap}>
-        <div
-          className={s.field}
-          style={{ height: fieldH }}
-          data-phone={phone ? "" : undefined}
-          data-short={fieldH < 430 && !phone ? "" : undefined}
-          data-touch={touch ? "" : undefined}
-          ref={field}
-          onContextMenu={(e) => e.preventDefault()}
-        >
-          <canvas ref={canvas} className={s.canvas} role="img" aria-label={hud ? `${t.cPlace} ${hud.place}/${hud.total}, ${t.lap} ${hud.lap}/${LAPS}` : t.tapStart} />
-          {failed && <No3d locale={locale} />}
-          {hud && (
-            <div className={s.hud} aria-hidden="true">
-              <div className={s.top}>
+      <div {...ctl.rootProps} className={`${cz.root} ${s.root}`}>
+        <CozyBar
+          locale={locale}
+          title={gameName("drift", locale)}
+          mode={online ? `${circuitName} · ${o.online}` : `${circuitName} · ${modeLabel}`}
+          onMenu={online || status === "ready" ? undefined : openPeek}
+          ctl={ctl}
+        />
+        <div ref={wrap} className={`${cz.body} ${s.body}`}>
+          <div
+            className={s.field}
+            data-phone={phone ? "" : undefined}
+            data-short={short ? "" : undefined}
+            data-touch={touch ? "" : undefined}
+            ref={field}
+            onContextMenu={(e) => e.preventDefault()}
+          >
+            <canvas ref={canvas} className={s.canvas} role="img" aria-label={hud ? `${t.cPlace} ${hud.place}/${hud.total}, ${t.lap} ${hud.lap}/${LAPS}` : t.tapStart} />
+            {failed && <No3d locale={locale} />}
+            {hud && !garageOn && (
+              <div className={s.hud} aria-hidden="true">
                 <div className={s.pos}>
-                  <b>{hud.place}</b>
-                  <span>/{hud.total}</span>
-                </div>
-                <div className={s.lap}>
-                  <small>{t.lap}</small>
                   <b>
-                    {hud.lap} / {LAPS}
+                    {hud.place}
+                    <span>/{hud.total}</span>
                   </b>
+                  <small>
+                    {t.lap} {hud.lap}/{LAPS} · {clock(hud.time)}
+                  </small>
+                </div>
+                <div className={s.combo} data-fire={hud.fire || (lit >= FIRE_MULT) || undefined} data-off={hud.combo > 0 ? undefined : ""}>
+                  <b>{(hud.combo > 0 ? hud.combo : hud.score).toLocaleString(locale)}</b>
+                  <span className={s.flames}>
+                    {[0, 1, 2, 3, 4].map((k) => (
+                      <svg key={k} viewBox="0 0 24 30" data-on={k < lit || undefined}>
+                        <path d="M12 2c2 6 9 9 9 17a9 9 0 0 1-18 0c0-5 3-7 4-11 2 2 3 4 3 7 2-3 3-8 2-13z" />
+                      </svg>
+                    ))}
+                  </span>
+                  <small>{hud.combo > 0 ? (lit >= FIRE_MULT ? `${t.fire} ×${hud.mult}` : `${t.drift} ×${hud.mult}`) : t.cScore}</small>
+                </div>
+                {pop && (
+                  <div key={pop.key} className={`${s.pop} ${pop.good ? s.good : s.bad}`}>
+                    {pop.text}
+                  </div>
+                )}
+                {hud.wrong && <div className={s.wrong}>{t.wrongWay}</div>}
+                {!phone && (
+                  <ol className={s.board}>
+                    {hud.board.map((b) => (
+                      <li key={b.id} className={b.id === g.current.me ? s.meRow : undefined}>
+                        <i>{(g.current.R?.order.indexOf(b.id) ?? 0) + 1}</i>
+                        <u style={{ background: b.color, boxShadow: `0 0 6px ${b.color}88` }} />
+                        <span>{b.name}</span>
+                        <em>{b.score >= 1000 ? `${(b.score / 1000).toFixed(1)}K` : b.score}</em>
+                      </li>
+                    ))}
+                  </ol>
+                )}
+                {showAngle && (
+                  <svg className={s.angle} viewBox="0 0 300 92">
+                    <path className={s.arcBack} d="M24 88 A140 140 0 0 1 276 88" />
+                    {ang !== 0 && <path className={s.arcOn} d={`M150 12 A138 138 0 0 ${ang > 0 ? 0 : 1} ${(150 - 138 * Math.sin((ang * Math.PI) / 180)).toFixed(1)} ${(150 - 138 * Math.cos((ang * Math.PI) / 180)).toFixed(1)}`} />}
+                    <line className={s.needle} x1="150" y1="150" x2="150" y2="4" style={{ transform: `rotate(${-ang}deg)` }} />
+                    <text x="150" y="62">{Math.abs(ang)}°</text>
+                  </svg>
+                )}
+                <div className={s.speed}>
+                  <b>
+                    {hud.kmh}
+                    <small>{t.kmh}</small>
+                  </b>
+                  <span className={s.nitroRow}>
+                    <small>{t.nitro}</small>
+                    <span className={s.nitro}>
+                      <i style={{ width: `${Math.round(hud.nitro * 100)}%` }} className={hud.boosting ? s.burn : undefined} />
+                    </span>
+                  </span>
+                </div>
+                {mapBox && !phone && (
+                  <svg className={s.map} viewBox="0 0 100 100">
+                    <path d={mapBox.d} />
+                    {hud.dots.map((d, i) => (
+                      <circle key={i} cx={6 + (d.x - mapBox.x0) * mapBox.k} cy={6 + (d.y - mapBox.z0) * mapBox.k} r={d.me ? 3.6 : 2.4} className={d.me ? s.dotMe : undefined} />
+                    ))}
+                  </svg>
+                )}
+              </div>
+            )}
+            {status === "count" && count > 0 && !peek && (
+              <div className={s.count} key={count}>
+                {count}
+              </div>
+            )}
+            {status === "racing" && hud && hud.lap === 1 && (g.current.R?.time ?? 9) < 0.9 && <div className={s.count}>{t.go}</div>}
+            {garageOn && (
+              <Garage
+                t={t.garage}
+                names={o.opt.circuit.names}
+                circuit={circuit}
+                onCircuit={(id) => {
+                  leavePeek();
+                  switchCircuit(id, true);
+                }}
+                pick={carPick}
+                onPick={choosePick}
+                diffLabel={czs.howHard}
+                diffs={modes.filter((m) => m.id !== "online")}
+                diff={mode === "online" ? lastSolo.current : mode}
+                onDiff={(md) => pickMode(md as Mode)}
+                online={modes.some((m) => m.id === "online") ? { label: o.online, onClick: () => pickMode("online") } : null}
+                onRace={() => {
+                  if (peek) {
+                    leavePeek();
+                    begin(g.current.mode);
+                  }
+                  if (sceneIn) startRef.current();
+                  else setRaceQueued(true);
+                }}
+                loading={sceneIn ? null : loadFrac ?? 0}
+                hint={touch ? "" : t.keyStart}
+                close={peek ? <MenuClose locale={locale} className={s.gClose} onClose={resume} /> : null}
+              />
+            )}
+            {touch && (status === "racing" || status === "count") && !peek && (
+              <div className={s.pads}>
+                <div className={s.side}>
+                  <button type="button" data-pad="" className={s.pad} aria-label="◀" onPointerDown={pad("left", true)} onPointerUp={pad("left", false)} onPointerCancel={pad("left", false)} onContextMenu={(e) => e.preventDefault()}>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+                  </button>
+                  <button type="button" data-pad="" className={s.pad} aria-label="▶" onPointerDown={pad("right", true)} onPointerUp={pad("right", false)} onPointerCancel={pad("right", false)} onContextMenu={(e) => e.preventDefault()}>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+                  </button>
+                </div>
+                <div className={s.side}>
+                  <button type="button" data-pad="" className={`${s.pad} ${s.drift}`} onPointerDown={pad("drift", true)} onPointerUp={pad("drift", false)} onPointerCancel={pad("drift", false)} onContextMenu={(e) => e.preventDefault()}>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17c4 0 6-10 10-10h6" /><path d="M17 4l3 3-3 3" /><path d="M4 20h7" /></svg>
+                    {t.drift}
+                  </button>
+                  <button type="button" data-pad="" className={`${s.pad} ${s.boost}`} disabled={!hud || hud.nitro < 0.05} onPointerDown={pad("nitro", true)} onPointerUp={pad("nitro", false)} onPointerCancel={pad("nitro", false)} onContextMenu={(e) => e.preventDefault()}>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-7 2 1 3 3 3 5 1-2 1-5 0-8z" /></svg>
+                    {t.boost}
+                  </button>
                 </div>
               </div>
-              {hud.combo > 0 && (
-                <div className={s.combo}>
-                  <small>{t.drift}</small>
-                  <b>{hud.combo.toLocaleString(locale)}</b>
-                  {hud.mult > 1 && <i>×{hud.mult}</i>}
-                </div>
-              )}
-              {pop && (
-                <div key={pop.key} className={`${s.pop} ${pop.good ? s.good : s.bad}`}>
-                  {pop.text}
-                </div>
-              )}
-              {hud.wrong && <div className={s.wrong}>{t.wrongWay}</div>}
-              {!phone && (
-                <ol className={s.board}>
-                  {hud.board.map((b) => (
-                    <li key={b.id} className={b.id === g.current.me ? s.meRow : undefined}>
-                      <i>{(g.current.R?.order.indexOf(b.id) ?? 0) + 1}</i>
-                      {b.name}
-                      <em>{b.score >= 1000 ? `${(b.score / 1000).toFixed(1)}K` : b.score}</em>
-                    </li>
-                  ))}
-                </ol>
-              )}
-              <div className={s.speed}>
-                <b>{hud.kmh}</b>
-                <small>{t.kmh}</small>
-                <span className={s.nitro}>
-                  <i style={{ width: `${Math.round(hud.nitro * 100)}%` }} className={hud.boosting ? s.burn : undefined} />
-                </span>
-                <small>{t.nitro}</small>
-              </div>
-              {mapBox && !phone && (
-                <svg className={s.map} viewBox="0 0 100 100">
-                  <path d={mapBox.d} />
-                  {hud.dots.map((d, i) => (
-                    <circle key={i} cx={6 + (d.x - mapBox.x0) * mapBox.k} cy={6 + (d.y - mapBox.z0) * mapBox.k} r={d.me ? 3.6 : 2.4} className={d.me ? s.dotMe : undefined} />
-                  ))}
-                </svg>
-              )}
-            </div>
-          )}
-          {status === "count" && count > 0 && (
-            <div className={s.count} key={count}>
-              {count}
-            </div>
-          )}
-          {status === "racing" && hud && hud.lap === 1 && (g.current.R?.time ?? 9) < 0.9 && <div className={s.count}>{t.go}</div>}
-          {status === "ready" && !online && (
-            <Garage
-              t={t.garage}
-              names={o.opt.circuit.names}
-              circuit={circuit}
-              onCircuit={(id) => switchCircuit(id, true)}
-              pick={carPick}
-              onPick={choosePick}
-              onRace={start}
-              hint={touch ? "" : t.keyStart}
-            />
-          )}
-          {touch && (status === "racing" || status === "count") && (
-            <div className={s.pads}>
-              <div className={s.side}>
-                <button type="button" data-pad="" className={s.pad} aria-label="◀" onPointerDown={pad("left", true)} onPointerUp={pad("left", false)} onPointerCancel={pad("left", false)} onContextMenu={(e) => e.preventDefault()}>
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
-                </button>
-                <button type="button" data-pad="" className={s.pad} aria-label="▶" onPointerDown={pad("right", true)} onPointerUp={pad("right", false)} onPointerCancel={pad("right", false)} onContextMenu={(e) => e.preventDefault()}>
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
-                </button>
-              </div>
-              <div className={s.side}>
-                <button type="button" data-pad="" className={`${s.pad} ${s.word}`} onPointerDown={pad("drift", true)} onPointerUp={pad("drift", false)} onPointerCancel={pad("drift", false)} onContextMenu={(e) => e.preventDefault()}>
-                  {t.drift}
-                </button>
-                <button type="button" data-pad="" className={`${s.pad} ${s.word} ${s.boost}`} disabled={!hud || hud.nitro < 0.05} onPointerDown={pad("nitro", true)} onPointerUp={pad("nitro", false)} onPointerCancel={pad("nitro", false)} onContextMenu={(e) => e.preventDefault()}>
-                  {t.boost}
-                </button>
-              </div>
-            </div>
-          )}
+            )}
+          </div>
         </div>
+        {online && (
+          <div className={s.dock}>
+            <OnlineBar table={table} locale={locale} colors={["#ff3da5", "#3de8ff"]} showTurn={false} />
+          </div>
+        )}
       </div>
       <Particles ref={particles} />
     </GameShell>
   );
 }
-

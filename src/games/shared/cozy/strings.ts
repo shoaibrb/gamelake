@@ -3,8 +3,6 @@ import type { Locale } from "@/lib/i18n";
 /** Words shared by the cozy-look games' own bar, start card and end card (Word Guess, Mahjong, 2048, Water Sort). */
 export type CozyStrings = {
   menu: string;
-  sound: string;
-  music: string;
   full: string;
   exitFull: string;
   howHard: string;
@@ -22,8 +20,6 @@ export type CozyStrings = {
 export const COZY: Record<Locale, CozyStrings> = {
   en: {
     menu: "Menu",
-    sound: "Sound",
-    music: "Music",
     full: "Full screen",
     exitFull: "Exit full screen",
     howHard: "How hard",
@@ -39,8 +35,6 @@ export const COZY: Record<Locale, CozyStrings> = {
   },
   es: {
     menu: "Menú",
-    sound: "Sonido",
-    music: "Música",
     full: "Pantalla completa",
     exitFull: "Salir de pantalla completa",
     howHard: "Dificultad",
@@ -56,8 +50,6 @@ export const COZY: Record<Locale, CozyStrings> = {
   },
   pt: {
     menu: "Menu",
-    sound: "Som",
-    music: "Música",
     full: "Tela cheia",
     exitFull: "Sair da tela cheia",
     howHard: "Dificuldade",
@@ -73,8 +65,6 @@ export const COZY: Record<Locale, CozyStrings> = {
   },
   tr: {
     menu: "Menü",
-    sound: "Ses",
-    music: "Müzik",
     full: "Tam ekran",
     exitFull: "Tam ekrandan çık",
     howHard: "Zorluk",
@@ -90,8 +80,6 @@ export const COZY: Record<Locale, CozyStrings> = {
   },
   fr: {
     menu: "Menu",
-    sound: "Son",
-    music: "Musique",
     full: "Plein écran",
     exitFull: "Quitter le plein écran",
     howHard: "Difficulté",
@@ -107,8 +95,6 @@ export const COZY: Record<Locale, CozyStrings> = {
   },
   de: {
     menu: "Menü",
-    sound: "Ton",
-    music: "Musik",
     full: "Vollbild",
     exitFull: "Vollbild beenden",
     howHard: "Schwierigkeit",
@@ -124,8 +110,6 @@ export const COZY: Record<Locale, CozyStrings> = {
   },
   it: {
     menu: "Menu",
-    sound: "Suono",
-    music: "Musica",
     full: "Schermo intero",
     exitFull: "Esci da schermo intero",
     howHard: "Difficoltà",
@@ -141,8 +125,6 @@ export const COZY: Record<Locale, CozyStrings> = {
   },
   pl: {
     menu: "Menu",
-    sound: "Dźwięk",
-    music: "Muzyka",
     full: "Pełny ekran",
     exitFull: "Wyjdź z pełnego ekranu",
     howHard: "Poziom",
@@ -158,8 +140,6 @@ export const COZY: Record<Locale, CozyStrings> = {
   },
   nl: {
     menu: "Menu",
-    sound: "Geluid",
-    music: "Muziek",
     full: "Volledig scherm",
     exitFull: "Volledig scherm sluiten",
     howHard: "Moeilijkheid",
@@ -175,8 +155,6 @@ export const COZY: Record<Locale, CozyStrings> = {
   },
   sv: {
     menu: "Meny",
-    sound: "Ljud",
-    music: "Musik",
     full: "Helskärm",
     exitFull: "Avsluta helskärm",
     howHard: "Svårighet",
@@ -192,8 +170,6 @@ export const COZY: Record<Locale, CozyStrings> = {
   },
   ja: {
     menu: "メニュー",
-    sound: "効果音",
-    music: "音楽",
     full: "全画面",
     exitFull: "全画面を終了",
     howHard: "むずかしさ",
@@ -206,5 +182,20 @@ export const COZY: Record<Locale, CozyStrings> = {
     online: "オンライン",
     streak: "連続",
     best: "ベスト",
+  },
+  ko: {
+    menu: "메뉴",
+    full: "전체 화면",
+    exitFull: "전체 화면 끝내기",
+    howHard: "난이도",
+    play: "시작",
+    daily: "오늘의 퍼즐",
+    dailySub: "오늘은 모두 같은 퍼즐",
+    dailyDone: "오늘 완료",
+    challenge: "친구에게 도전",
+    challengeSub: "온라인으로 같은 퍼즐. 누가 더 빠를까?",
+    online: "온라인",
+    streak: "연속 기록",
+    best: "최고 기록",
   },
 };

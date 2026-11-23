@@ -1,19 +1,24 @@
-import Link from "next/link";
+import { IntentLink as Link } from "@/components/IntentLink";
 import { SponsorButton } from "./SponsorButton";
-import { categoryNames, games, gamesSegment, type Game, coverImage, coverAlt, playtestLabel } from "@/lib/games";
+import { categoryNames, games, type Game, coverImage, playtestLabel } from "@/lib/games";
+import { gamesSegment } from "@/lib/gameRoute";
+import { coverAlt } from "@/lib/gameCovers";
 import { getDictionary, locales, localePath, type Locale } from "@/lib/i18n";
 import { GameArt } from "./GameArt";
 import { GameBody } from "./GameBody";
 import { PlayerFrame } from "./PlayerFrame";
 import { OfflineDownloadButton } from "./Offline";
 import { ReportProblemHost, ReportProblemStrip } from "./ReportProblem";
+import { contributeStrings } from "@/lib/contributeStrings";
 import { creditStrings } from "@/lib/developerStrings";
 import { Leaderboard } from "./Leaderboard";
+import { boardWords } from "@/lib/boardWords";
 import { PageTracker } from "./PageTracker";
+import { LangSuggest } from "./LangSuggest";
 import { guideSet } from "@/content/guides";
 import { guideStrings } from "@/lib/guideStrings";
 import { localizedArticlePath, localizedArticlesForGame } from "@/lib/guides";
-import { coverUrl } from "@/lib/games";
+import { coverUrl } from "@/lib/gameCovers";
 import { hreflang } from "@/lib/i18n";
 import { siteUrl } from "@/lib/seo";
 import { gameHref } from "./GameCard";
@@ -34,6 +39,7 @@ const TIPS_TOGETHER: Record<Locale, string> = {
   nl: "Tips voor een topspel",
   sv: "Tips för ett riktigt bra spel",
   ja: "もっと楽しむコツ",
+  ko: "더 재미있게 하는 팁",
 };
 const TOGETHER = new Set<string>([...coupleIds, "thisorthat", "drawtogether"]);
 import s from "./site.module.css";
@@ -53,6 +59,7 @@ const otherWays: Record<Locale, string> = {
   nl: "Manieren om te spelen",
   sv: "Sätt att spela",
   ja: "遊び方いろいろ",
+  ko: "플레이 방법",
 };
 
 export function gameAlternates(game: Game) {
@@ -171,11 +178,6 @@ export function GameView({ locale, game, variant }: { locale: Locale; game: Game
             </Link>
             <PlayerFrame
               locale={locale}
-              extra={
-                <>
-                  <OfflineDownloadButton locale={locale} game={game} place="cornerAlone" />
-                </>
-              }
               appExtra={
                 <>
                   <OfflineDownloadButton locale={locale} game={game} place="bar" />
@@ -184,7 +186,6 @@ export function GameView({ locale, game, variant }: { locale: Locale; game: Game
             >
               <GameBody locale={locale} game={game} variant={variant} />
             </PlayerFrame>
-            <SponsorButton locale={locale} gameId={game.id} />
             <div className={s.titleBlock}>
               {ownCover && (
                 // the game's own picture, so search engines show this game's cover for this page
@@ -223,6 +224,11 @@ export function GameView({ locale, game, variant }: { locale: Locale; game: Game
                   )}
                 </p>
               )}
+              {/* Download (and the sponsor's button while a deal runs) sit with the title, so nothing sits on the game's own edge */}
+              <div className={s.titleActs}>
+                <OfflineDownloadButton locale={locale} game={game} place="title" />
+                <SponsorButton locale={locale} gameId={game.id} />
+              </div>
               {guide && <p className={s.intro}>{guide.intro}</p>}
               {siblings.length > 0 && (
                 <nav className={s.variants} aria-label={otherWays[locale]}>
@@ -247,9 +253,10 @@ export function GameView({ locale, game, variant }: { locale: Locale; game: Game
                 </nav>
               )}
             </div>
-            {hasBoards(game.id) && <Leaderboard locale={locale} game={game.id} />}
+            {hasBoards(game.id) && <Leaderboard locale={locale} game={game.id} t={boardWords(locale)} />}
             {/* a variation's visits count for its game (analytics and sponsor reports are per game) */}
             <PageTracker page={game.id} locale={locale} game />
+            <LangSuggest locale={locale} />
             {guide ? (
               <>
                 {/* "Full rules" on the first-time How to play card scrolls here (html's scroll-padding keeps it below the header) and focuses it */}
@@ -297,8 +304,8 @@ export function GameView({ locale, game, variant }: { locale: Locale; game: Game
                 <p className={s.muted}>{blurb}</p>
               </section>
             )}
-            <ReportProblemStrip locale={locale} />
-            <ReportProblemHost locale={locale} game={game} />
+            <ReportProblemStrip strip={contributeStrings[locale].report.strip} button={contributeStrings[locale].report.button} />
+            <ReportProblemHost locale={locale} game={{ id: game.id, name: game.name[locale] }} />
             <script
               type="application/ld+json"
               dangerouslySetInnerHTML={{
@@ -313,8 +320,8 @@ export function GameView({ locale, game, variant }: { locale: Locale; game: Game
               {t.trending}
             </h2>
             {next.map((g) => (
-              <Link key={g.id} href={gameHref(locale, g)} className={s.row}>
-                <span className={s.rowThumb}>
+              <Link key={g.id} href={gameHref(locale, g)} className={s.row} data-game={g.id}>
+                <span className={s.rowThumb} data-thumb="">
                   <GameArt art={g.art} alt={coverAlt(locale, g.name[locale])} />
                 </span>
                 <span>

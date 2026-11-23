@@ -1,9 +1,52 @@
-/* The whole stage takes drags: a finger anywhere moves the paddle, and the page never scrolls or zooms. */
+/* The Sports Hall: the room's maple floor with a blue barrier board along the top and bottom; the table, the flip
+   scoreboard and the score sheet stand on it. Nothing draws a box round the table: the canvas's floor is the same maple. */
+.hall {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  width: 100%;
+  /* fill the room's table (at least its 420 px), so the bottom barrier board sits on its bottom edge */
+  min-height: 420px;
+  flex: 1 0 auto;
+  box-sizing: border-box;
+  padding: 34px 12px;
+}
+.hallUp {
+  flex-direction: column;
+  gap: 12px;
+  padding: 10px 4px 30px;
+}
+.barrier {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #1f4fa0;
+  box-shadow: 0 5px 10px rgba(60, 30, 0, 0.22);
+  color: rgba(255, 255, 255, 0.82);
+  font: 400 14px/1 "Bebas Neue", var(--font-display), sans-serif;
+  letter-spacing: 0.4em;
+  pointer-events: none;
+}
+.barrierTop {
+  top: 4px;
+}
+.barrierBottom {
+  bottom: 4px;
+}
+.hallUp .barrierTop {
+  display: none;
+}
+
+/* The whole table takes drags: a finger anywhere on it moves the paddle, and the page never scrolls or zooms. */
 .wrap {
   position: relative;
   z-index: 1;
-  width: 100%;
-  padding: 4px 0;
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
@@ -12,13 +55,163 @@
 }
 .field {
   position: relative;
-  margin: 0 auto;
   max-width: 100%;
-  border-radius: 18px;
+}
+.side {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 18px;
+  flex: none;
+}
+
+/* the flip scoreboard: a dark stand with ring binders, white flip cards, a line through the middle of each */
+.board {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  --fw: 50px;
+  --fh: 66px;
+}
+.boardSmall {
+  --fw: 36px;
+  --fh: 46px;
+}
+.rings {
+  display: flex;
+  gap: 24px;
+  margin-bottom: -6px;
+  position: relative;
+  z-index: 1;
+}
+.boardSmall .rings {
+  gap: 16px;
+}
+.rings i {
+  width: 7px;
+  height: 16px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #9aa3b2, #e6e9ee, #9aa3b2);
+}
+.boardFace {
+  display: flex;
+  gap: 16px;
+  padding: 14px 14px 12px;
+  border-radius: 12px;
+  background: #2a2f3a;
+  box-shadow: 0 12px 22px rgba(60, 30, 0, 0.35);
+}
+.boardSmall .boardFace {
+  gap: 12px;
+  padding: 10px 10px 9px;
+}
+.col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.colName {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: calc(var(--fw) * 2 + 4px);
   overflow: hidden;
-  box-shadow:
-    0 0 0 4px rgba(255, 255, 255, 0.18),
-    0 10px 24px rgba(2, 20, 26, 0.45);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: #dfe5ef;
+  font: 400 17px/1 "Bebas Neue", var(--font-display), sans-serif;
+  letter-spacing: 0.1em;
+}
+.boardSmall .colName {
+  font-size: 14px;
+}
+.colYou .colName {
+  color: #ff7b7e;
+}
+.serveDot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 2px currentColor;
+}
+.flips {
+  display: flex;
+  gap: 4px;
+}
+.flip {
+  position: relative;
+  width: var(--fw);
+  height: var(--fh);
+  border-radius: 6px;
+  background: linear-gradient(180deg, #fff 0 50%, #eeeae0 50%);
+  box-shadow: 0 3px 0 #b9b2a2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #1d2433;
+  font: 400 calc(var(--fh) * 0.88) / 1 "Bebas Neue", var(--font-display), sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.flip::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.25);
+}
+.colYou .flip {
+  color: #e5383b;
+}
+
+/* the score sheet under the scoreboard (computers) */
+.sheet {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #fbf8f1;
+  box-shadow: 0 10px 18px rgba(60, 30, 0, 0.25);
+  color: #1d2433;
+  font: 600 14px/1.2 var(--font-body, system-ui), sans-serif;
+}
+.sheet > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 0;
+  border-top: 1px dashed #d8cfbd;
+}
+.sheet > .sheetNow {
+  border-top: 0;
+  padding-top: 0;
+  color: #1f4fa0;
+  font: 400 20px/1 "Bebas Neue", var(--font-display), sans-serif;
+  letter-spacing: 0.08em;
+}
+.pause {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  cursor: pointer;
+}
+.pause:disabled {
+  opacity: 0.45;
+  cursor: default;
 }
 .canvas {
   display: block;
@@ -36,8 +229,9 @@
   padding: 12px 22px;
   border: 0;
   border-radius: 999px;
-  background: rgba(6, 21, 30, 0.8);
-  color: #eef6ee;
+  background: #ffd35a;
+  color: #1d2433;
+  box-shadow: 0 4px 0 #d9a92c;
   font: 800 16px var(--font-display);
   cursor: pointer;
   animation: breathe 1.4s ease-in-out infinite;
@@ -65,8 +259,8 @@
   max-width: calc(100% - 20px);
   padding: 5px 12px;
   border-radius: 999px;
-  background: rgba(6, 21, 30, 0.7);
-  color: #fff8ea;
+  background: rgba(20, 30, 56, 0.78);
+  color: #fff;
   font: 800 13px var(--font-display);
   pointer-events: none;
 }
@@ -76,44 +270,3 @@
   bottom: 12px;
   transform: none;
 }
-.scoreLine {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-variant-numeric: tabular-nums;
-}
-.scoreLine b {
-  font-size: 1.1em;
-}
-.dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.15);
-}
-.name {
-  font-weight: 700;
-  opacity: 0.8;
-}
-.pill {
-  min-width: 44px;
-  min-height: 40px;
-  margin-left: auto;
-  padding: 0 12px;
-  border-radius: 999px;
-  background: var(--surface-raised);
-  font-size: 15px;
-}
-.pill + .pill {
-  margin-left: 6px;
-}
-.pill.teachOn,
-.ctl.teachOn {
-  background: #c8f53b;
-  color: #0a1f2b;
-}
-.ctl {
-  padding: 0 6px;
-  white-space: nowrap;
-}
-

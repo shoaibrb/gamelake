@@ -1,5 +1,6 @@
 "use client";
 
+import { MenuClose, useOwnPeek } from "../shared/MenuClose";
 import {
   useCallback,
   useEffect,
@@ -14,9 +15,9 @@ import { chrome, vsStrings } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, type Profile } from "../shared/profile";
-import { haptic, isMuted, setMuted, sfx, unlock } from "../shared/sfx";
-import { Mascot } from "../shared/Mascot";
-import { useAudioSync } from "../shared/useAudioSync";
+import { haptic, sfx, unlock } from "../shared/sfx";
+import { HopFace } from "../shared/HopFace";
+import { AudioMenu } from "../shared/AudioMenu";
 import { finishVs, readTally, type AnyVsMode, type Tally } from "../shared/vs";
 import { useEmbed } from "../shared/EmbedContext";
 import { EmoteBubble, OnlineBar, OnlineOverlay } from "../shared/Online";
@@ -61,8 +62,6 @@ export function Gomoku({ locale }: { locale: Locale }) {
   const o = onlineStrings[locale];
   const embedded = !!useEmbed();
   const [mode, setMode] = useState<AnyVsMode>("medium");
-  const [muted, setMutedState] = useState(true);
-  useAudioSync(setMutedState, () => {});
   /** Full screen (the frame puts gl-full on <html>): the game then fills the screen and holds its own buttons. */
   const [fullScreen, setFullScreen] = useState(false);
   const [fullH, setFullH] = useState<number | null>(null);
@@ -180,7 +179,6 @@ export function Gomoku({ locale }: { locale: Locale }) {
   }, []);
 
   useEffect(() => {
-    setMutedState(isMuted());
     setProfile(loadProfile());
     setTally(readTally("gomoku-medium"));
     // opened from an invite link: go straight to that table
@@ -272,6 +270,8 @@ export function Gomoku({ locale }: { locale: Locale }) {
     setEnd(null);
     setPhase("menu");
   };
+  // Menu lays the start card over the game (Shoaib, 22 Nov 2026): ✕ / Escape go back to it untouched
+  const peek = useOwnPeek(phase === "play");
   const start = (m: AnyVsMode) => {
     unlock();
     if (mode === "online" && m !== "online") table.leave();
@@ -782,7 +782,7 @@ export function Gomoku({ locale }: { locale: Locale }) {
           <button
             type="button"
             className={s.barBtn}
-            onClick={toMenu}
+            onClick={peek.open}
             aria-label={g.menu}
           >
             <MenuIcon />
@@ -803,7 +803,7 @@ export function Gomoku({ locale }: { locale: Locale }) {
                 else if (quip) showBubble(quip);
               }}
             >
-              <Mascot mood={mood} size={30} />
+              <HopFace mood={mood} size={32} />
             </button>
             {bubble && (
               <p
@@ -817,20 +817,7 @@ export function Gomoku({ locale }: { locale: Locale }) {
             )}
           </span>
           <span className={s.barGap} aria-hidden="true" />
-          <button
-            type="button"
-            className={s.barBtn}
-            onClick={() => {
-              unlock();
-              setMuted(!muted);
-              setMutedState(!muted);
-            }}
-            aria-pressed={!muted}
-            aria-label={c.sound}
-            title={c.sound}
-          >
-            <SoundIcon off={muted} />
-          </button>
+          <AudioMenu locale={locale} className={s.barBtn} noMusic />
           {!online && (
             <button
               type="button"
@@ -855,16 +842,25 @@ export function Gomoku({ locale }: { locale: Locale }) {
           )}
         </footer>
 
-        {phase === "menu" && (
+        {(phase === "menu" || peek.on) && (
           <StartCard
             locale={locale}
+            onClose={peek.on ? peek.close : undefined}
             levels={modes.filter(
               (m) => m.id === "easy" || m.id === "medium" || m.id === "hard",
             )}
             pick={mode === "2p" || mode === "online" ? "medium" : mode}
             twoPlayer={v.twoPlayer}
             online={canOnline ? o.online : null}
-            onStart={start}
+            onStart={
+              peek.on
+                ? (m) => {
+                    peek.close();
+                    toMenu();
+                    start(m);
+                  }
+                : start
+            }
           />
         )}
       </div>
@@ -928,28 +924,6 @@ function MenuIcon() {
     </svg>
   );
 }
-function SoundIcon({ off }: { off: boolean }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      width="18"
-      height="18"
-      aria-hidden="true"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" />
-      {off ? (
-        <path d="M16 9.5l5 5M21 9.5l-5 5" />
-      ) : (
-        <path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" />
-      )}
-    </svg>
-  );
-}
 function ExitIcon() {
   return (
     <svg
@@ -982,6 +956,7 @@ function exitLabel(locale: Locale): string {
       nl: "Volledig scherm sluiten",
       sv: "Avsluta helskärm",
       ja: "全画面を終了",
+      ko: "전체 화면 끝내기",
     } as Record<Locale, string>
   )[locale];
 }
@@ -1008,8 +983,11 @@ function StartCard({
   twoPlayer,
   online,
   onStart,
+  onClose,
 }: {
   locale: Locale;
+  /** Opened from Menu over a game in progress: a ✕ (and Escape) back to it, in the seal's place. */
+  onClose?: () => void;
   levels: { id: AnyVsMode; label: string }[];
   pick: AnyVsMode;
   twoPlayer: string;
@@ -1033,9 +1011,13 @@ function StartCard({
   return (
     <div className={s.cover}>
       <section className={s.card} aria-labelledby="gm-title">
-        <span className={s.seal} aria-hidden="true">
-          五
-        </span>
+        {onClose ? (
+          <MenuClose locale={locale} onClose={onClose} className={s.cardClose} />
+        ) : (
+          <span className={s.seal} aria-hidden="true">
+            五
+          </span>
+        )}
         <h2 id="gm-title" className={s.title}>
           {gameName(locale)}
         </h2>

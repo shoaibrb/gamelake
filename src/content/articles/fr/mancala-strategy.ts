@@ -177,7 +177,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Au début, cela fait beaucoup à compter. C'est pourquoi le [Mancala de GameLake](/fr/jeux/mancala/) affiche le nombre de graines sur chaque trou et, pendant le semis, un compteur vert des graines qui restent en main. Affrontez Hops en Facile pour vous entraîner à compter, servez-vous d'**Apprends-moi** en cas de doute, puis passez en Difficile : là, Hops calcule environ onze coups à l'avance. Une fois les bases acquises, le défi du jour vous propose chaque jour une nouvelle fin de partie à gagner.",
+          text: "Au début, cela fait beaucoup à compter. C'est pourquoi le [Mancala de GameLake](/fr/jeux/mancala/) affiche le nombre de graines sur chaque trou et, pendant le semis, un compteur doré des graines qui restent en main. Affrontez Hops en Facile pour vous entraîner à compter, servez-vous d'**Apprends-moi** en cas de doute, puis passez en Difficile : là, Hops calcule environ onze coups à l'avance. Une fois les bases acquises, le défi du jour vous propose chaque jour une nouvelle fin de partie à gagner.",
         },
       ],
     },

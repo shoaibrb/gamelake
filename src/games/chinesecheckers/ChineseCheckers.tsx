@@ -10,6 +10,8 @@ import {
   type PointerEvent as RPointerEvent,
 } from "react";
 import type { Locale } from "@/lib/i18n";
+import { gameName } from "@/lib/gameNames";
+import { ROOM_STRINGS } from "../shared/cardroom/strings";
 import { GameShell, Stat, type EndCard } from "../shared/GameShell";
 import { chrome, vsStrings } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
@@ -876,6 +878,22 @@ export function ChineseCheckers({ locale }: { locale: Locale }) {
   return (
     <GameShell
       locale={locale}
+      room={{
+        id: "chinesecheckers",
+        title: gameName("chinesecheckers", locale),
+        board: true,
+        options: online
+          ? undefined
+          : [{ label: ROOM_STRINGS[locale].players, items: COUNTS.map((n) => ({ id: String(n), label: String(n) })), value: String(count), onPick: (id) => pickCount(Number(id)) }],
+        onPlay: online
+          ? undefined
+          : (md) => {
+              toSetup(md as AnyVsMode);
+              begin();
+            },
+        inPlay: !online && phase === "play",
+        ask: !online && phase === "setup",
+      }}
       scene="sudoku"
       modes={modes}
       mode={mode}
@@ -930,31 +948,6 @@ export function ChineseCheckers({ locale }: { locale: Locale }) {
           end ? null : (
             <OnlineOverlay table={table} locale={locale} game="chinesecheckers" />
           )
-        ) : phase === "setup" ? (
-          <div className={s.setupLayer}>
-            <div className={s.setup} role="dialog" aria-label={t.setupTitle}>
-              <h2>{t.setupTitle}</h2>
-              <p>{mode === "2p" ? t.setupFriends : t.setupBots}</p>
-              <div className={s.counts} role="group" aria-label={t.setupTitle}>
-                {COUNTS.map((n) => (
-                  <button key={n} type="button" aria-pressed={count === n} className={s.countBtn} onClick={() => pickCount(n)}>
-                    <b>{t.players(n)}</b>
-                    <span className={s.faces}>
-                      {Array.from({ length: n }, (_, i) => (
-                        <span key={i} className={s.face0} title={mode === "2p" ? t.player(i + 1) : t.names[i]}>
-                          <MarbleArt char={i} />
-                        </span>
-                      ))}
-                    </span>
-                    <small>{mode === "2p" ? "" : t.names.slice(0, n).join(" · ")}</small>
-                  </button>
-                ))}
-              </div>
-              <button type="button" className={s.go} onClick={begin} autoFocus>
-                {t.start}
-              </button>
-            </div>
-          </div>
         ) : null
       }
     >

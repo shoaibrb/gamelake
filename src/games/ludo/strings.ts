@@ -4,10 +4,6 @@ export type LudoStrings = {
   help: string;
   friends: string;
   setupTitle: string;
-  setupBots: string;
-  setupFriends: string;
-  players: (n: number) => string;
-  start: string;
   you: string;
   /** Hops' friends, by character: 1 Hops, 2 Pip the duck, 3 Shelly the snail */
   names: [string, string, string, string];
@@ -51,13 +47,9 @@ export type LudoStrings = {
 
 export const ludoStrings: Record<Locale, LudoStrings> = {
   en: {
-    help: "Roll a 6 to leave your pond. A 6 rolls again, but three 6s in a row lose the turn. Land on a rival to send it home; stars and start squares are safe. Exact roll to finish. First with all 4 home wins.",
+    help: "Roll a 6 to leave your yard. A 6 rolls again, but three 6s in a row lose the turn. Land on a rival to send it home; stars and start squares are safe. Exact roll to finish. First with all 4 home wins.",
     friends: "Friends",
     setupTitle: "Who's playing?",
-    setupBots: "You against Hops and his pond friends.",
-    setupFriends: "Pass the phone: everyone plays on this screen.",
-    players: (n) => `${n} players`,
-    start: "Start",
     you: "You",
     names: ["You", "Hops", "Pip", "Shelly"],
     player: (n) => `Player ${n}`,
@@ -69,7 +61,7 @@ export const ludoStrings: Record<Locale, LudoStrings> = {
     six: "A six! Roll again!",
     noMove: "No move with that roll.",
     threeSixes: "Three sixes in a row: turn lost!",
-    youCaptured: (v) => `Splash! ${v}'s token swims back to the pond!`,
+    youCaptured: (v) => `Bump! ${v}'s token goes back to its yard!`,
     captured: (b, v) => `${b} sent ${v}'s token home!`,
     lostToken: (b) => `Oh no, ${b} sent your token home!`,
     home: "One more token home!",
@@ -88,7 +80,7 @@ export const ludoStrings: Record<Locale, LudoStrings> = {
     teach: {
       home: "Move this one: it reaches home with this exact roll!",
       capture: (v) =>
-        `Move this one: it captures ${v}'s token and sends it back to the pond!`,
+        `Move this one: it captures ${v}'s token and sends it back to its yard!`,
       escape:
         "This token is in danger. Move it to safety, where nobody can land on it.",
       out: "Get a new token out with your 6. More tokens on the path means more choices.",
@@ -100,13 +92,9 @@ export const ludoStrings: Record<Locale, LudoStrings> = {
     },
   },
   es: {
-    help: "Saca un 6 para salir de tu charca. Con un 6 vuelves a tirar, pero tres 6 seguidos pierden el turno. Cae sobre un rival para mandarlo a casa; las estrellas y las salidas son seguras. Hace falta el número exacto para llegar. Gana quien meta sus 4 fichas.",
+    help: "Saca un 6 para salir de tu base. Con un 6 vuelves a tirar, pero tres 6 seguidos pierden el turno. Cae sobre un rival para mandarlo a casa; las estrellas y las salidas son seguras. Hace falta el número exacto para llegar. Gana quien meta sus 4 fichas.",
     friends: "Amigos",
     setupTitle: "¿Quién juega?",
-    setupBots: "Tú contra Hops y sus amigos de la charca.",
-    setupFriends: "Pasen el móvil: todos juegan en esta pantalla.",
-    players: (n) => `${n} jugadores`,
-    start: "Empezar",
     you: "Tú",
     names: ["Tú", "Hops", "Pip", "Shelly"],
     player: (n) => `Jugador ${n}`,
@@ -119,7 +107,7 @@ export const ludoStrings: Record<Locale, LudoStrings> = {
     noMove: "No hay movimiento con esa tirada.",
     threeSixes: "Tres seises seguidos: ¡pierdes el turno!",
     youCaptured: (v) =>
-      `¡Splash! ¡La ficha de ${v} vuelve nadando a su charca!`,
+      `¡Zas! ¡La ficha de ${v} vuelve a su base!`,
     captured: (b, v) => `¡${b} mandó a casa una ficha de ${v}!`,
     lostToken: (b) => `¡Oh, no! ${b} mandó tu ficha a casa.`,
     home: "¡Otra ficha en casa!",
@@ -138,7 +126,7 @@ export const ludoStrings: Record<Locale, LudoStrings> = {
     teach: {
       home: "Mueve esta: ¡llega a casa con esta tirada exacta!",
       capture: (v) =>
-        `Mueve esta: ¡captura la ficha de ${v} y la manda de vuelta a su charca!`,
+        `Mueve esta: ¡captura la ficha de ${v} y la manda de vuelta a su base!`,
       escape:
         "Esta ficha está en peligro. Ponla a salvo, donde nadie pueda caer sobre ella.",
       out: "Saca una ficha nueva con tu 6. Más fichas en el camino, más opciones.",
@@ -149,13 +137,9 @@ export const ludoStrings: Record<Locale, LudoStrings> = {
     },
   },
   pt: {
-    help: "Tire 6 para sair da sua lagoa. Com 6 você joga de novo, mas três 6 seguidos perdem a vez. Pare em cima de um rival para mandá-lo de volta; estrelas e casas de saída são seguras. É preciso o número exato para chegar. Vence quem levar as 4 peças para casa.",
+    help: "Tire 6 para sair da sua base. Com 6 você joga de novo, mas três 6 seguidos perdem a vez. Pare em cima de um rival para mandá-lo de volta; estrelas e casas de saída são seguras. É preciso o número exato para chegar. Vence quem levar as 4 peças para casa.",
     friends: "Amigos",
     setupTitle: "Quem vai jogar?",
-    setupBots: "Você contra o Hops e os amigos da lagoa.",
-    setupFriends: "Passe o celular: todos jogam nesta tela.",
-    players: (n) => `${n} jogadores`,
-    start: "Começar",
     you: "Você",
     names: ["Você", "Hops", "Pip", "Shelly"],
     player: (n) => `Jogador ${n}`,
@@ -167,7 +151,7 @@ export const ludoStrings: Record<Locale, LudoStrings> = {
     six: "Um seis! Jogue de novo!",
     noMove: "Nenhum movimento com esse número.",
     threeSixes: "Três seis seguidos: perdeu a vez!",
-    youCaptured: (v) => `Splash! A peça de ${v} volta nadando para a lagoa!`,
+    youCaptured: (v) => `Bum! A peça de ${v} volta para a base!`,
     captured: (b, v) => `${b} mandou uma peça de ${v} para casa!`,
     lostToken: (b) => `Ah não, ${b} mandou sua peça de volta!`,
     home: "Mais uma peça em casa!",
@@ -186,7 +170,7 @@ export const ludoStrings: Record<Locale, LudoStrings> = {
     teach: {
       home: "Mova esta: ela chega em casa com esse número exato!",
       capture: (v) =>
-        `Mova esta: ela captura a peça de ${v} e a manda de volta para a lagoa!`,
+        `Mova esta: ela captura a peça de ${v} e a manda de volta para a base!`,
       escape:
         "Esta peça está em perigo. Leve-a para um lugar seguro, onde ninguém pode pará-la.",
       out: "Tire uma peça nova com o seu 6. Mais peças no caminho, mais opções.",
@@ -197,13 +181,9 @@ export const ludoStrings: Record<Locale, LudoStrings> = {
     },
   },
   tr: {
-    help: "Gölünden çıkmak için 6 at. 6 atınca tekrar atarsın, ama üst üste üç 6 sırayı kaybettirir. Rakibin üstüne gelirsen onu evine yollarsın; yıldızlar ve başlangıç kareleri güvenlidir. Bitirmek için tam sayı gerekir. Dört taşını ilk eve sokan kazanır.",
+    help: "Başlangıç alanından çıkmak için 6 at. 6 atınca tekrar atarsın, ama üst üste üç 6 sırayı kaybettirir. Rakibin üstüne gelirsen onu evine yollarsın; yıldızlar ve başlangıç kareleri güvenlidir. Bitirmek için tam sayı gerekir. Dört taşını ilk eve sokan kazanır.",
     friends: "Arkadaşlar",
     setupTitle: "Kimler oynuyor?",
-    setupBots: "Sen, Hops ve göldeki arkadaşlarına karşı.",
-    setupFriends: "Telefonu sırayla verin: herkes bu ekranda oynar.",
-    players: (n) => `${n} oyuncu`,
-    start: "Başla",
     you: "Sen",
     names: ["Sen", "Hops", "Pip", "Shelly"],
     player: (n) => `${n}. oyuncu`,
@@ -215,7 +195,7 @@ export const ludoStrings: Record<Locale, LudoStrings> = {
     six: "Altı! Tekrar at!",
     noMove: "Bu zarla oynanacak hamle yok.",
     threeSixes: "Üst üste üç altı: sıra gitti!",
-    youCaptured: (v) => `Şlap! ${v} taşı yüzerek gölüne dönüyor!`,
+    youCaptured: (v) => `Pat! ${v} taşı başlangıç alanına dönüyor!`,
     captured: (b, v) => `${b}, ${v} taşını eve yolladı!`,
     lostToken: (b) => `Eyvah, ${b} taşını eve yolladı!`,
     home: "Bir taş daha evde!",
@@ -233,7 +213,7 @@ export const ludoStrings: Record<Locale, LudoStrings> = {
     onlineHopTakes: (n) => `${n} ayrıldı, taşlarını artık ben oynuyorum!`,
     teach: {
       home: "Bunu oynat: bu zarla tam eve giriyor!",
-      capture: (v) => `Bunu oynat: ${v} taşını yakalayıp gölüne geri yolluyor!`,
+      capture: (v) => `Bunu oynat: ${v} taşını yakalayıp başlangıç alanına geri yolluyor!`,
       escape:
         "Bu taş tehlikede. Kimsenin üstüne gelemeyeceği güvenli bir yere götür.",
       out: "6 ile yeni bir taş çıkar. Yolda ne kadar taş varsa o kadar seçeneğin olur.",
@@ -244,14 +224,9 @@ export const ludoStrings: Record<Locale, LudoStrings> = {
     },
   },
   fr: {
-    help: "Faites un 6 pour sortir de votre mare. Un 6 fait rejouer, mais trois 6 de suite font perdre le tour. Tombez sur un adversaire pour le renvoyer chez lui ; les étoiles et les cases de départ sont protégées. Il faut le nombre exact pour arriver. Le premier à rentrer ses 4 pions gagne.",
+    help: "Faites un 6 pour sortir de votre écurie. Un 6 fait rejouer, mais trois 6 de suite font perdre le tour. Tombez sur un adversaire pour le renvoyer chez lui ; les étoiles et les cases de départ sont protégées. Il faut le nombre exact pour arriver. Le premier à rentrer ses 4 pions gagne.",
     friends: "Entre amis",
     setupTitle: "Qui joue ?",
-    setupBots: "Vous contre Hops et ses amis de la mare.",
-    setupFriends:
-      "Passez-vous le téléphone : tout le monde joue sur cet écran.",
-    players: (n) => `${n} joueurs`,
-    start: "Commencer",
     you: "Vous",
     names: ["Vous", "Hops", "Pip", "Shelly"],
     player: (n) => `Joueur ${n}`,
@@ -264,7 +239,7 @@ export const ludoStrings: Record<Locale, LudoStrings> = {
     noMove: "Aucun coup possible avec ce dé.",
     threeSixes: "Trois six de suite : tour perdu !",
     youCaptured: (v) =>
-      `Plouf ! Le pion de ${v} retourne à la nage dans sa mare !`,
+      `Boum ! Le pion de ${v} retourne à son écurie !`,
     captured: (b, v) => `${b} a renvoyé un pion de ${v} chez lui !`,
     lostToken: (b) => `Oh non, ${b} a renvoyé votre pion chez lui !`,
     home: "Encore un pion arrivé !",
@@ -283,7 +258,7 @@ export const ludoStrings: Record<Locale, LudoStrings> = {
     teach: {
       home: "Avancez celui-ci : il arrive pile avec ce dé !",
       capture: (v) =>
-        `Avancez celui-ci : il prend le pion de ${v} et le renvoie dans sa mare !`,
+        `Avancez celui-ci : il prend le pion de ${v} et le renvoie à son écurie !`,
       escape:
         "Ce pion est en danger. Mettez-le à l'abri, là où personne ne peut tomber dessus.",
       out: "Sortez un nouveau pion avec votre 6. Plus de pions en route, plus de choix.",
@@ -295,14 +270,9 @@ export const ludoStrings: Record<Locale, LudoStrings> = {
     },
   },
   de: {
-    help: "Würfle eine 6, um deinen Teich zu verlassen. Eine 6 darf nochmal, aber drei 6er hintereinander kosten den Zug. Landest du auf einem Gegner, muss er zurück; Sterne und Startfelder sind sicher. Ins Ziel nur mit genauer Zahl. Wer zuerst alle 4 Figuren im Ziel hat, gewinnt.",
+    help: "Würfle eine 6, um dein Haus zu verlassen. Eine 6 darf nochmal, aber drei 6er hintereinander kosten den Zug. Landest du auf einem Gegner, muss er zurück; Sterne und Startfelder sind sicher. Ins Ziel nur mit genauer Zahl. Wer zuerst alle 4 Figuren im Ziel hat, gewinnt.",
     friends: "Freunde",
     setupTitle: "Wer spielt mit?",
-    setupBots: "Du gegen Hops und seine Teichfreunde.",
-    setupFriends:
-      "Reicht das Handy weiter: alle spielen auf diesem Bildschirm.",
-    players: (n) => `${n} Spieler`,
-    start: "Los",
     you: "Du",
     names: ["Du", "Hops", "Pip", "Shelly"],
     player: (n) => `Spieler ${n}`,
@@ -314,7 +284,7 @@ export const ludoStrings: Record<Locale, LudoStrings> = {
     six: "Eine Sechs! Nochmal würfeln!",
     noMove: "Mit dieser Zahl geht kein Zug.",
     threeSixes: "Drei Sechsen hintereinander: Zug verloren!",
-    youCaptured: (v) => `Platsch! ${v}s Figur schwimmt zurück in den Teich!`,
+    youCaptured: (v) => `Zack! ${v}s Figur muss zurück ins Haus!`,
     captured: (b, v) => `${b} hat eine Figur von ${v} zurückgeschickt!`,
     lostToken: (b) => `Oh nein, ${b} hat deine Figur zurückgeschickt!`,
     home: "Noch eine Figur im Ziel!",
@@ -333,7 +303,7 @@ export const ludoStrings: Record<Locale, LudoStrings> = {
     teach: {
       home: "Zieh diese: mit genau dieser Zahl kommt sie ins Ziel!",
       capture: (v) =>
-        `Zieh diese: sie schlägt die Figur von ${v} und schickt sie zurück in den Teich!`,
+        `Zieh diese: sie schlägt die Figur von ${v} und schickt sie zurück ins Haus!`,
       escape:
         "Diese Figur ist in Gefahr. Bring sie in Sicherheit, wo niemand auf ihr landen kann.",
       out: "Bring mit deiner 6 eine neue Figur raus. Mehr Figuren auf dem Weg heißt mehr Auswahl.",
@@ -345,13 +315,9 @@ export const ludoStrings: Record<Locale, LudoStrings> = {
     },
   },
   it: {
-    help: "Tira un 6 per uscire dallo stagno. Con un 6 tiri ancora, ma tre 6 di fila ti fanno perdere il turno. Se finisci su un avversario, lo rimandi a casa; le stelle e le caselle di partenza sono sicure. Per arrivare in fondo serve il numero esatto. Vince chi porta a casa tutte e 4 le pedine per primo.",
+    help: "Tira un 6 per uscire dalla base. Con un 6 tiri ancora, ma tre 6 di fila ti fanno perdere il turno. Se finisci su un avversario, lo rimandi a casa; le stelle e le caselle di partenza sono sicure. Per arrivare in fondo serve il numero esatto. Vince chi porta a casa tutte e 4 le pedine per primo.",
     friends: "Amici",
     setupTitle: "Chi gioca?",
-    setupBots: "Tu contro Hops e i suoi amici dello stagno.",
-    setupFriends: "Passatevi il telefono: giocate tutti su questo schermo.",
-    players: (n) => `${n} giocatori`,
-    start: "Inizia",
     you: "Tu",
     names: ["Tu", "Hops", "Pip", "Shelly"],
     player: (n) => `Giocatore ${n}`,
@@ -363,7 +329,7 @@ export const ludoStrings: Record<Locale, LudoStrings> = {
     six: "Un sei! Tira ancora!",
     noMove: "Con questo tiro non puoi muoverti.",
     threeSixes: "Tre sei di fila: turno perso!",
-    youCaptured: (v) => `Splash! La pedina di ${v} torna a nuoto allo stagno!`,
+    youCaptured: (v) => `Bum! La pedina di ${v} torna alla base!`,
     captured: (b, v) => `${b} ha rimandato a casa la pedina di ${v}!`,
     lostToken: (b) => `Oh no, ${b} ha rimandato a casa la tua pedina!`,
     home: "Un’altra pedina a casa!",
@@ -382,7 +348,7 @@ export const ludoStrings: Record<Locale, LudoStrings> = {
     teach: {
       home: "Muovi questa: con questo tiro esatto arriva a casa!",
       capture: (v) =>
-        `Muovi questa: cattura la pedina di ${v} e la rimanda allo stagno!`,
+        `Muovi questa: cattura la pedina di ${v} e la rimanda alla base!`,
       escape:
         "Questa pedina è in pericolo. Portala al sicuro, dove nessuno può raggiungerla.",
       out: "Fai uscire una nuova pedina con il tuo 6. Più pedine in gioco, più scelte hai.",
@@ -394,13 +360,9 @@ export const ludoStrings: Record<Locale, LudoStrings> = {
     },
   },
   pl: {
-    help: "Wyrzuć 6, żeby wyprowadzić pionek ze stawu. Szóstka daje kolejny rzut, ale trzy szóstki z rzędu kończą kolejkę. Wejdź na pole rywala, a odeślesz jego pionek do domu. Gwiazdy i pola startowe są bezpieczne. Do mety trzeba dojść dokładnym rzutem. Wygrywa ten, kto pierwszy wprowadzi do domu wszystkie 4 pionki.",
+    help: "Wyrzuć 6, żeby wyprowadzić pionek z domku. Szóstka daje kolejny rzut, ale trzy szóstki z rzędu kończą kolejkę. Wejdź na pole rywala, a odeślesz jego pionek do domu. Gwiazdy i pola startowe są bezpieczne. Do mety trzeba dojść dokładnym rzutem. Wygrywa ten, kto pierwszy wprowadzi do domu wszystkie 4 pionki.",
     friends: "Znajomi",
     setupTitle: "Kto gra?",
-    setupBots: "Ty kontra Hops i jego koledzy ze stawu.",
-    setupFriends: "Podawajcie sobie telefon: wszyscy grają na tym ekranie.",
-    players: (n) => `Gracze: ${n}`,
-    start: "Start",
     you: "Ty",
     names: ["Ty", "Hops", "Pip", "Shelly"],
     player: (n) => `Gracz ${n}`,
@@ -412,7 +374,7 @@ export const ludoStrings: Record<Locale, LudoStrings> = {
     six: "Szóstka! Rzucasz jeszcze raz!",
     noMove: "Z tym rzutem nie ma ruchu.",
     threeSixes: "Trzy szóstki z rzędu: tracisz kolejkę!",
-    youCaptured: (v) => `Plusk! ${v} traci pionka i wraca do stawu!`,
+    youCaptured: (v) => `Bum! ${v} traci pionka, który wraca do domku!`,
     captured: (b, v) => `${b} zbija! ${v} traci pionka.`,
     lostToken: (b) => `Ojej, ${b} zbija twojego pionka!`,
     home: "Kolejny pionek w domu!",
@@ -431,7 +393,7 @@ export const ludoStrings: Record<Locale, LudoStrings> = {
     teach: {
       home: "Ruszaj tym: dojdzie do domu dokładnie z tym rzutem!",
       capture: (v) =>
-        `Ruszaj tym: zbijesz pionek rywala (${v}) i odeślesz go do stawu!`,
+        `Ruszaj tym: zbijesz pionek rywala (${v}) i odeślesz go do domku!`,
       escape:
         "Ten pionek jest zagrożony. Przenieś go w bezpieczne miejsce, gdzie nikt na niego nie wejdzie.",
       out: "Wyprowadź nowy pionek szóstką. Im więcej pionków na planszy, tym większy wybór.",
@@ -443,13 +405,9 @@ export const ludoStrings: Record<Locale, LudoStrings> = {
     },
   },
   nl: {
-    help: "Gooi een 6 om je vijver te verlaten. Na een 6 mag je nog een keer gooien, maar drie keer achter elkaar een 6 kost je de beurt. Kom je op een tegenstander terecht, dan gaat die terug naar huis. Sterren en startvakjes zijn veilig. Je moet precies gooien om binnen te komen. Wie als eerste alle 4 pionnen thuis heeft, wint.",
+    help: "Gooi een 6 om je basis te verlaten. Na een 6 mag je nog een keer gooien, maar drie keer achter elkaar een 6 kost je de beurt. Kom je op een tegenstander terecht, dan gaat die terug naar huis. Sterren en startvakjes zijn veilig. Je moet precies gooien om binnen te komen. Wie als eerste alle 4 pionnen thuis heeft, wint.",
     friends: "Vrienden",
     setupTitle: "Wie speelt er mee?",
-    setupBots: "Jij tegen Hops en zijn vrienden uit de vijver.",
-    setupFriends: "Geef de telefoon door: iedereen speelt op dit scherm.",
-    players: (n) => `${n} spelers`,
-    start: "Start",
     you: "Jij",
     names: ["Jij", "Hops", "Pip", "Shelly"],
     player: (n) => `Speler ${n}`,
@@ -461,7 +419,7 @@ export const ludoStrings: Record<Locale, LudoStrings> = {
     six: "Een zes! Gooi nog een keer!",
     noMove: "Met deze worp kun je niets doen.",
     threeSixes: "Drie keer zes achter elkaar: beurt verloren!",
-    youCaptured: (v) => `Plons! De pion van ${v} zwemt terug naar de vijver!`,
+    youCaptured: (v) => `Boem! De pion van ${v} moet terug naar de basis!`,
     captured: (b, v) => `${b} stuurde de pion van ${v} naar huis!`,
     lostToken: (b) => `Oei, ${b} heeft je pion naar huis gestuurd!`,
     home: "Weer een pion thuis!",
@@ -480,7 +438,7 @@ export const ludoStrings: Record<Locale, LudoStrings> = {
     teach: {
       home: "Verzet deze: met precies deze worp komt hij thuis!",
       capture: (v) =>
-        `Verzet deze: hij slaat de pion van ${v} en stuurt hem terug naar de vijver!`,
+        `Verzet deze: hij slaat de pion van ${v} en stuurt hem terug naar de basis!`,
       escape:
         "Deze pion is in gevaar. Zet hem in veiligheid, waar niemand op hem kan landen.",
       out: "Haal met je 6 een nieuwe pion het bord op. Meer pionnen op het pad betekent meer keuze.",
@@ -492,13 +450,9 @@ export const ludoStrings: Record<Locale, LudoStrings> = {
     },
   },
   sv: {
-    help: "Slå en sexa för att lämna dammen. En sexa ger ett extraslag, men tre sexor i rad gör att du förlorar turen. Landa på en motståndare för att skicka hem hens pjäs; stjärnor och startrutor är säkra. Du måste slå exakt för att komma i mål. Den som först får hem alla 4 pjäserna vinner.",
+    help: "Slå en sexa för att lämna boet. En sexa ger ett extraslag, men tre sexor i rad gör att du förlorar turen. Landa på en motståndare för att skicka hem hens pjäs; stjärnor och startrutor är säkra. Du måste slå exakt för att komma i mål. Den som först får hem alla 4 pjäserna vinner.",
     friends: "Vänner",
     setupTitle: "Vilka spelar?",
-    setupBots: "Du mot Hops och hans kompisar från dammen.",
-    setupFriends: "Skicka runt mobilen: alla spelar på den här skärmen.",
-    players: (n) => `${n} spelare`,
-    start: "Starta",
     you: "Du",
     names: ["Du", "Hops", "Pip", "Shelly"],
     player: (n) => `Spelare ${n}`,
@@ -510,7 +464,7 @@ export const ludoStrings: Record<Locale, LudoStrings> = {
     six: "En sexa! Slå igen!",
     noMove: "Inget drag med det slaget.",
     threeSixes: "Tre sexor i rad: turen är förlorad!",
-    youCaptured: (v) => `Plums! ${v} får simma tillbaka till dammen!`,
+    youCaptured: (v) => `Pang! ${v} får gå tillbaka till boet!`,
     captured: (b, v) => `${b} skickade hem en pjäs från ${v}!`,
     lostToken: (b) => `Åh nej, ${b} skickade hem din pjäs!`,
     home: "Ännu en pjäs i mål!",
@@ -529,7 +483,7 @@ export const ludoStrings: Record<Locale, LudoStrings> = {
     teach: {
       home: "Flytta den här: den når mål med exakt det här slaget!",
       capture: (v) =>
-        `Flytta den här: den slår ut en pjäs från ${v} och skickar tillbaka den till dammen!`,
+        `Flytta den här: den slår ut en pjäs från ${v} och skickar tillbaka den till boet!`,
       escape:
         "Den här pjäsen är i fara. Flytta den till en säker plats där ingen kan landa på den.",
       out: "Sätt ut en ny pjäs med din sexa. Fler pjäser på banan ger fler val.",
@@ -541,13 +495,9 @@ export const ludoStrings: Record<Locale, LudoStrings> = {
     },
   },
   ja: {
-    help: "6を出すとスタートの池から出られます。6が出たらもう一度振れますが、6が3回続くとその番は無効です。相手のコマに止まると、そのコマを池に戻せます。星マスとスタートマスは安全です。ゴールにはぴったりの目が必要で、4つ全部を先にゴールさせた人が勝ちです。",
+    help: "6を出すと陣地から出られます。6が出たらもう一度振れますが、6が3回続くとその番は無効です。相手のコマに止まると、そのコマを陣地に戻せます。星マスとスタートマスは安全です。ゴールにはぴったりの目が必要で、4つ全部を先にゴールさせた人が勝ちです。",
     friends: "友だち",
     setupTitle: "だれが遊ぶ？",
-    setupBots: "あなた対Hopsと池のなかまたち。",
-    setupFriends: "スマホを回して、みんなでこの画面で遊びます。",
-    players: (n) => `${n}人`,
-    start: "スタート",
     you: "あなた",
     names: ["あなた", "Hops", "Pip", "Shelly"],
     player: (n) => `プレイヤー${n}`,
@@ -559,8 +509,8 @@ export const ludoStrings: Record<Locale, LudoStrings> = {
     six: "6が出た！もう一度振ろう！",
     noMove: "その目では動かせません。",
     threeSixes: "6が3回連続：この番はおしまい！",
-    youCaptured: (v) => `ザブン！${v}のコマが池に泳いで戻りました！`,
-    captured: (b, v) => `${b}が${v}のコマを池に戻しました！`,
+    youCaptured: (v) => `ドン！${v}のコマが陣地に戻りました！`,
+    captured: (b, v) => `${b}が${v}のコマを陣地に戻しました！`,
     lostToken: (b) => `あらら、${b}にコマを戻されました！`,
     home: "もう1つゴール！",
     wins: (n) => `${n}の勝ち！`,
@@ -578,7 +528,7 @@ export const ludoStrings: Record<Locale, LudoStrings> = {
     teach: {
       home: "このコマを動かそう：今の目でぴったりゴールできます！",
       capture: (v) =>
-        `このコマを動かそう：${v}のコマを捕まえて池に戻せます！`,
+        `このコマを動かそう：${v}のコマを捕まえて陣地に戻せます！`,
       escape:
         "このコマは危険です。だれも止まれない安全な場所へ逃がしましょう。",
       out: "6が出たので新しいコマを出しましょう。コースにコマが多いほど選択肢が増えます。",
@@ -587,6 +537,51 @@ export const ludoStrings: Record<Locale, LudoStrings> = {
       ahead:
         "このコマを動かそう：相手のすぐ前に止まらずに進めます。",
       only: "今の目で動かせるのはこのコマだけです。",
+    },
+  },
+  ko: {
+    help: "6이 나와야 대기 칸에서 나갈 수 있어요. 6이 나오면 한 번 더 굴리지만, 6이 세 번 연속 나오면 차례를 잃어요. 상대 말이 있는 칸에 멈추면 그 말을 집으로 보내요. 별 칸과 출발 칸은 안전해요. 골인은 정확한 숫자로만 할 수 있어요. 말 4개를 모두 먼저 들여보내면 이겨요.",
+    friends: "친구들",
+    setupTitle: "누가 하나요?",
+    you: "나",
+    names: ["나", "홉스", "핍", "셸리"],
+    player: (n) => `플레이어 ${n}`,
+    turnOf: (n) => `${n}의 차례`,
+    tapRoll: "내 차례: 주사위를 탭하세요!",
+    passTo: (n) => `${n}: 주사위를 탭하세요!`,
+    rolling: (n) => `${n}이(가) 주사위를 굴리는 중…`,
+    pick: "빛나는 말을 탭해서 움직이세요.",
+    six: "6이에요! 한 번 더 굴리세요!",
+    noMove: "이 숫자로는 움직일 수 없어요.",
+    threeSixes: "6이 세 번 연속: 차례를 잃었어요!",
+    youCaptured: (v) => `쾅! ${v}의 말이 대기 칸으로 돌아가요!`,
+    captured: (b, v) => `${b}이(가) ${v}의 말을 집으로 보냈어요!`,
+    lostToken: (b) => `이런, ${b}이(가) 내 말을 집으로 보냈어요!`,
+    home: "말 하나가 또 골인했어요!",
+    wins: (n) => `${n} 승리!`,
+    fast: "빠르게",
+    roll: "주사위 굴리기",
+    captures: "잡은 말",
+    sixes: "6",
+    homeCount: "골인",
+    resume: "다시 오셨네요! 게임이 그대로 남아 있어요.",
+    changePlayers: "인원",
+    onlineRolled: (n, d) => `${n}이(가) ${d}을(를) 굴렸어요.`,
+    onlineNoMove: (n) => `${n}은(는) 이 숫자로 움직일 수 없어요.`,
+    onlineThree: (n) => `${n}에게 6이 세 번: 차례를 잃었어요!`,
+    onlineHopTakes: (n) => `${n}이(가) 나가서 내가 대신 말을 움직일게!`,
+    teach: {
+      home: "이 말을 움직이세요: 이 숫자로 딱 맞게 골인해요!",
+      capture: (v) =>
+        `이 말을 움직이세요: ${v}의 말을 잡아서 대기 칸으로 돌려보내요!`,
+      escape:
+        "이 말이 위험해요. 아무도 멈출 수 없는 안전한 곳으로 옮기세요.",
+      out: "6으로 새 말을 꺼내세요. 길 위에 말이 많을수록 선택지가 늘어요.",
+      safe: "별 칸에 멈추세요: 별 칸이나 출발 칸에서는 잡히지 않아요.",
+      lane: "집으로 가는 길에 들어가세요. 다른 사람은 들어올 수 없어서 안전해요.",
+      ahead:
+        "이 말을 움직이세요: 상대 말 바로 앞에 멈추지 않고 앞으로 나아가요.",
+      only: "이 숫자로 움직일 수 있는 말은 이것뿐이에요.",
     },
   },
 };

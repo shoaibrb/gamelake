@@ -7,6 +7,7 @@ import { ApiError, api, getAccount } from "@/lib/account";
 import { hatEmoji } from "@/lib/accountStrings";
 import { games } from "@/lib/games";
 import { setIgnored } from "@/lib/consent";
+import { adPath, type AdSettings, type GuideSlot } from "@/lib/adSettings";
 import s from "./admin.module.css";
 import { HopsBadge } from "@/components/HopsBadge";
 import { CountriesPage, CountryDetail, GameDetail, SourcesPage, isGameId } from "./admin/Detail";
@@ -16,33 +17,18 @@ import { SwitchRow } from "./admin/Controls";
 import { SponsorsPanel } from "./admin/Sponsors";
 import { ModerationPanel } from "./admin/Moderation";
 import { MailPanel } from "./admin/Mail";
+import { HomePanel } from "./admin/Home";
+import { DrawerBack } from "./admin/DrawerBack";
+import { AccountTools, editScore } from "./admin/AccountTools";
+import { AdminPerms, useCan, useCanExport } from "./admin/exportAccess";
 
 
 
 
 
 
-function HBars({ rows }: { rows: { label: string; n: number; sub?: string }[] }) {
-  const max = Math.max(1, ...rows.map((r) => r.n));
-  return (
-    <div className={s.hbars}>
-      {rows.map((r) => (
-        <div key={r.label} className={s.hrow}>
-          <span className={s.hname}>{r.label}</span>
-          <span className={s.htrack}>
-            <span style={{ width: `${(r.n / max) * 100}%` }} />
-          </span>
-          <span className={s.hval}>
-            {r.n.toLocaleString()} {r.sub && <small>· {r.sub}</small>}
-          </span>
-        </div>
-      ))}
-    </div>
-  );
-}
-type Player = { id: string; name: string; username: string | null; level: number; hat: string; banned: number; country?: string | null; created_at: number; seen_at: number; plays?: number };
+type Player = { id: string; name: string; username: string | null; level: number; hat: string; banned: number; country?: string | null; created_at: number; seen_at: number; plays?: number; xp?: number; ach?: string[] };
 type Score = { id: number; game: string; mode: string; score: number; won: number; created_at: number; user_id?: string; name?: string; username?: string | null; banned?: number };
-type Ads = { enabled: boolean; client: string; slots: Record<string, { on: boolean; id: string }> };
 
 const gameName = (id: string) => games.find((g) => g.id === id)?.name.en ?? id;
 const ago = (t: number) => {
@@ -52,25 +38,18 @@ const ago = (t: number) => {
   if (d < 86400) return `${Math.round(d / 3600)} h ago`;
   return `${Math.round(d / 86400)} d ago`;
 };
-const SLOT_INFO: Record<string, [string, string]> = {
-  home_top: ["Home · top banner", "Wide banner under the hero on the home page."],
-  home_mid: ["Home · between rows", "Between game rows on the home page."],
-  game_below: ["Game page · below the game", "Under the game, above the leaderboard. Never covers play."],
-  game_side: ["Game page · sidebar", "Desktop only, above Trending now."],
-  between_games: ["Between games", "Shown on the end card after a game, at most once every 3 minutes."],
-};
 
-type Tab = "overview" | "games" | "people" | "health" | "inbox" | "moderation" | "players" | "scores" | "contributions" | "ads" | "developers" | "sponsors" | "team";
+type Tab = "overview" | "games" | "people" | "health" | "inbox" | "moderation" | "players" | "scores" | "contributions" | "ads" | "developers" | "sponsors" | "home" | "team";
 /** Which permission opens each tab (server/staff.ts checks the same on every request). */
-const TAB_PERM: Record<Tab, string> = { overview: "overview", games: "overview", people: "overview", health: "health", inbox: "mail", moderation: "moderation", players: "players", scores: "scores", contributions: "contributions", ads: "ads", developers: "developers", sponsors: "sponsors", team: "staff" };
-const TAB_ORDER: Tab[] = ["overview", "games", "people", "health", "inbox", "moderation", "players", "scores", "contributions", "sponsors", "ads", "developers", "team"];
+const TAB_PERM: Record<Tab, string> = { overview: "overview", games: "overview", people: "overview", health: "health", inbox: "mail", moderation: "moderation", players: "players", scores: "scores", contributions: "contributions", ads: "ads", developers: "developers", sponsors: "sponsors", home: "home", team: "staff" };
+const TAB_ORDER: Tab[] = ["overview", "games", "people", "health", "inbox", "moderation", "players", "scores", "contributions", "sponsors", "ads", "developers", "home", "team"];
 /** The sidebar: sections grouped by what you're there to do. */
 const NAV: { group: string; tabs: Tab[] }[] = [
   { group: "Insights", tabs: ["overview", "games", "people"] },
   { group: "Live", tabs: ["health", "inbox"] },
   { group: "Community", tabs: ["moderation", "players", "scores", "contributions"] },
   { group: "Partners", tabs: ["sponsors", "ads", "developers"] },
-  { group: "Settings", tabs: ["team"] },
+  { group: "Settings", tabs: ["home", "team"] },
 ];
 /** Phones: these sit in the tab bar; everything else is under More. */
 const PHONE_TABS: Tab[] = ["overview", "games", "inbox", "health"];
@@ -85,8 +64,9 @@ const TAB_INFO: Record<Tab, [string, string]> = {
   scores: ["Scores", "Recent and top scores; remove ones that look wrong."],
   contributions: ["Contributions", "Translation fixes, bug reports, game ideas and corrections sent from the Contribute page and game pages."],
   sponsors: ["Sponsors", "Who sponsors what, where it shows, and what it earned them. Shown on gamelake.com only, never in embeds."],
-  ads: ["Ads", "AdSense switch, publisher ID and placements."],
+  ads: ["Ads", "AdSense on guide pages: switches, ad units, languages and guides left out."],
   developers: ["Developers", "Game submissions and the sites that embed our games."],
+  home: ["Home spotlight", "The big game and the four quick games on the home page: picked here per language, or automatic."],
   team: ["Team", "Who can use this portal, and what each person may do."],
 };
 /** The period choices on the insight pages (days; 1 = today). */
@@ -96,18 +76,22 @@ const isTab = (x: string): x is Tab => (TAB_ORDER as string[]).includes(x);
 /** Only detail pages that exist: a known game under Games, the country list or one country under Players and returns. */
 const cleanSub = (t: Tab, x: string) =>
   t === "inbox" && /^(new|template|new\/\d{1,9}|t\/\d{1,9})$/.test(x) ? x : t === "games" && isGameId(x) ? x : t === "overview" && x === "sources" ? x : t === "people" && (x === "countries" || /^countries\/[A-Z]{2}$/.test(x)) && x !== "countries/IL" ? x : "";
+const NO_PERMS: string[] = [];
 const PERM_INFO: Record<string, [string, string]> = {
   overview: ["Overview", "Visitors, plays and per-game numbers"],
   players: ["Players", "Find, rename, ban and delete players"],
   scores: ["Scores", "See and delete scores"],
   contributions: ["Contributions", "Review translation fixes, bug reports and game ideas"],
   developers: ["Developers", "Game submissions and embed sites"],
-  ads: ["Ads", "AdSense settings and placements"],
+  ads: ["Ads", "Ads on guide pages and the consent banner"],
   sponsors: ["Sponsors", "Sponsor buttons, logos, looks and card backs on games"],
   staff: ["Team", "Add, change and remove admins and moderators"],
   health: ["Health", "See errors, switch games off for repairs, turn on detailed logging"],
   moderation: ["Moderation", "Read chat reports and logs, mute, ban and answer appeals"],
   mail: ["Inbox", "Read and answer hello@gamelake.com, edit the email template"],
+  home: ["Home spotlight", "Pick the games at the top of the home page"],
+  export: ["Export data", "Download reports (PDF/CSV), print case files, sponsor PDFs and share links. Off unless ticked"],
+  accounts: ["Account tools", "Make one-time password links, edit scores, give XP, badges and rewards. Off unless ticked"],
 };
 
 const TAB_ICON: Partial<Record<Tab | "more", ReactNode>> = {
@@ -197,6 +181,16 @@ export function AdminPortal() {
     return () => window.removeEventListener("popstate", pop);
   }, []);
 
+  const canExport = !!me?.perms.includes("export");
+  // without the export permission the admin prints blank (globals.css, html[data-noexport])
+  useEffect(() => {
+    if (canExport) delete document.documentElement.dataset.noexport;
+    else document.documentElement.dataset.noexport = "1";
+    return () => {
+      delete document.documentElement.dataset.noexport;
+    };
+  }, [canExport]);
+
   // Anyone who isn't a signed-in admin sees an ordinary "not found" page.
   if (access === "loading") return <div className={s.shell} />;
   if (access !== "ok")
@@ -235,6 +229,7 @@ export function AdminPortal() {
   const phoneTabs = PHONE_TABS.filter(can);
 
   return (
+    <AdminPerms.Provider value={me?.perms ?? NO_PERMS}>
     <div className={s.shell}>
       <nav aria-label="Admin sections" className={s.side}>
         <Link href="/" className={s.brand}>
@@ -323,6 +318,7 @@ export function AdminPortal() {
         {tab === "ads" && <AdsPanel />}
         {tab === "developers" && <DevelopersPanel />}
         {tab === "sponsors" && <SponsorsPanel />}
+        {tab === "home" && <HomePanel />}
         {tab === "team" && <TeamPanel />}
         {me && !me.perms.length && <p className={s.muted}>Your account has no admin sections yet. Ask an owner to give you access.</p>}
         {openPlayer && <PlayerDrawer id={openPlayer} onClose={() => setOpenPlayer(null)} />}
@@ -358,6 +354,7 @@ export function AdminPortal() {
         </div>
       )}
     </div>
+    </AdminPerms.Provider>
   );
 }
 
@@ -458,6 +455,7 @@ function Players({ onOpen }: { onOpen: (id: string) => void }) {
 function PlayerDrawer({ id, onClose }: { id: string; onClose: () => void }) {
   const [d, setD] = useState<{ user: Player; scores: Score[] } | null>(null);
   const [activity, setActivity] = useState(false);
+  const canTools = useCan("accounts");
   const [name, setName] = useState("");
   const [msg, setMsg] = useState("");
 
@@ -492,6 +490,7 @@ function PlayerDrawer({ id, onClose }: { id: string; onClose: () => void }) {
     ) : (
     <div className={s.scrim} onClick={onClose}>
       <aside className={s.drawer} onClick={(e) => e.stopPropagation()} aria-label="Player">
+        <DrawerBack onClose={onClose} label="Accounts" title={d?.user.name} />
         <button type="button" className={s.close} onClick={onClose} aria-label="Close">
           ✕
         </button>
@@ -503,7 +502,8 @@ function PlayerDrawer({ id, onClose }: { id: string; onClose: () => void }) {
               {hatEmoji[d.user.hat] || <HopsBadge size={16} />} {d.user.name}
             </h2>
             <p className={s.muted}>
-              <Flag code={d.user.country} /> {d.user.username ? `@${d.user.username}` : "Guest"} · Level {d.user.level} · joined {ago(d.user.created_at)} · seen {ago(d.user.seen_at)}
+              <Flag code={d.user.country} /> {d.user.username ? `@${d.user.username}` : "Guest"} · Level {d.user.level}
+              {d.user.xp != null && ` (${d.user.xp.toLocaleString()} XP)`} · joined {ago(d.user.created_at)} · seen {ago(d.user.seen_at)}
               {!!d.user.banned && (
                 <>
                   {" "}
@@ -553,8 +553,9 @@ function PlayerDrawer({ id, onClose }: { id: string; onClose: () => void }) {
               </button>
             </div>
             {msg && <p className={s.msg}>{msg}</p>}
+            {canTools && <AccountTools id={id} claimed={!!d.user.username} have={d.user.ach ?? []} onChanged={load} />}
             <h3>Recent games</h3>
-            <ScoreList rows={d.scores} onDeleted={load} />
+            <ScoreList rows={d.scores} onDeleted={load} onEdit={canTools ? (r) => void editScore(id, r.id, r.score, r.won).then((ok) => ok && load()) : undefined} />
           </>
         )}
       </aside>
@@ -565,7 +566,7 @@ function PlayerDrawer({ id, onClose }: { id: string; onClose: () => void }) {
 
 /* ---------------- Scores ---------------- */
 
-function ScoreList({ rows, onDeleted, onOpen }: { rows: Score[]; onDeleted: () => void; onOpen?: (id: string) => void }) {
+function ScoreList({ rows, onDeleted, onOpen, onEdit }: { rows: Score[]; onDeleted: () => void; onOpen?: (id: string) => void; onEdit?: (r: Score) => void }) {
   if (!rows.length) return <p className={s.muted}>No games yet.</p>;
   return (
     <div className={s.table}>
@@ -582,7 +583,14 @@ function ScoreList({ rows, onDeleted, onOpen }: { rows: Score[]; onDeleted: () =
           ) : (
             <span />
           )}
-          <b>{r.score.toLocaleString()}</b>
+          <b>
+            {r.score.toLocaleString()}
+            {onEdit && (
+              <button type="button" className={s.pencil} aria-label={`Edit score ${r.score}`} title="Edit score" onClick={() => onEdit(r)}>
+                ✎
+              </button>
+            )}
+          </b>
           <span className={s.dim}>{ago(r.created_at)}</span>
           <button
             type="button"
@@ -638,18 +646,41 @@ function Scores({ onOpen }: { onOpen: (id: string) => void }) {
   );
 }
 
-/* ---------------- Ads ---------------- */
+/* ---------------- Ads: guide pages only (src/lib/adSettings.ts) ---------------- */
+
+const AD_SLOT_INFO: [GuideSlot, string, string][] = [
+  ["g1", "Slot 1 · in-article", "After the 2nd section of every guide with 3 sections or more."],
+  ["g2", "Slot 2 · in-article", "After the 5th section, only in long guides (6 sections or more)."],
+  ["g3", "Slot 3 · end of guide", "After the questions, before More guides."],
+  ["rail", "Side rail · 300×600", "Wide screens only (1440 px and up), in the margin beside the article. Stays in view while reading."],
+];
+const AD_LANGS: [string, string][] = [
+  ["en", "English"],
+  ["es", "Spanish"],
+  ["pt", "Portuguese"],
+  ["tr", "Turkish"],
+  ["fr", "French"],
+  ["de", "German"],
+  ["pl", "Polish"],
+  ["it", "Italian"],
+  ["nl", "Dutch"],
+  ["sv", "Swedish"],
+  ["ja", "Japanese"],
+  ["ko", "Korean"],
+];
+const AD_ERRORS: Record<string, string> = {
+  bad_client: "Publisher ID should look like ca-pub-1234567890123456.",
+  bad_slot: "Ad unit IDs are numbers only.",
+  bad_path: "That isn't a gamelake.com page address.",
+};
 
 function AdsPanel() {
-  const [ads, setAds] = useState<Ads | null>(null);
-  const [slots, setSlots] = useState<string[]>([]);
+  const [ads, setAds] = useState<AdSettings | null>(null);
   const [msg, setMsg] = useState("");
+  const [add, setAdd] = useState("");
   useEffect(() => {
-    api<{ ads: Ads; slots: string[] }>("admin/ads")
-      .then((r) => {
-        setAds(r.ads);
-        setSlots(r.slots);
-      })
+    api<{ ads: AdSettings }>("admin/ads")
+      .then((r) => setAds(r.ads))
       .catch(() => {});
   }, []);
   if (!ads) return <p className={s.muted}>Loading…</p>;
@@ -657,47 +688,106 @@ function AdsPanel() {
   const save = async (e: FormEvent) => {
     e.preventDefault();
     try {
-      const r = await api<{ ads: Ads }>("admin/ads", { method: "PUT", body: ads });
+      const r = await api<{ ads: AdSettings }>("admin/ads", { method: "PUT", body: ads });
       setAds(r.ads);
-      setMsg("Saved. The site picks up changes within a minute.");
+      setMsg("Saved. Guide pages pick it up within a minute.");
     } catch (x) {
-      setMsg(
-        x instanceof ApiError && x.code === "bad_client"
-          ? "Publisher ID should look like ca-pub-1234567890123456."
-          : x instanceof ApiError && x.code === "bad_slot"
-            ? "Ad unit IDs are numbers only."
-            : "Couldn't save.",
-      );
+      setMsg(x instanceof ApiError ? (AD_ERRORS[x.code] ?? "Couldn't save.") : "Couldn't save.");
     }
+  };
+  const setSlot = (k: GuideSlot, v: Partial<{ on: boolean; id: string }>) => setAds({ ...ads, slots: { ...ads.slots, [k]: { ...ads.slots[k], ...v } } });
+  const addExclude = () => {
+    const p = adPath(add);
+    if (!p) return setMsg(AD_ERRORS.bad_path);
+    if (!ads.exclude.includes(p)) setAds({ ...ads, exclude: [...ads.exclude, p] });
+    setAdd("");
+    setMsg("");
   };
 
   return (
     <form className={s.card} onSubmit={save}>
-      <SwitchRow title="Show ads on the site" hint="Master switch. Off hides every placement below." on={ads.enabled} onChange={(on) => setAds({ ...ads, enabled: on })} />
+      <div className={s.adSwitches}>
+        <SwitchRow
+          title="Ads on guide pages"
+          hint="Master switch. Ads only ever show on guides: never on the home page, game pages, inside games or in embeds."
+          on={ads.enabled}
+          onChange={(on) => setAds({ ...ads, enabled: on })}
+        />
+        <SwitchRow
+          title="Test mode"
+          hint="Google shows test ads: check the layout without real impressions or clicks. Switch off before going live."
+          on={ads.test}
+          onChange={(on) => setAds({ ...ads, test: on })}
+        />
+        <SwitchRow
+          title="Google's consent banner"
+          hint="EU, UK and Switzerland see Google's banner (AdSense › Privacy & messaging) instead of ours. Switch on only after the message is published there."
+          on={ads.cmp}
+          onChange={(on) => setAds({ ...ads, cmp: on })}
+        />
+      </div>
       <label className={s.field}>
         AdSense publisher ID
         <input value={ads.client} placeholder="ca-pub-1234567890123456" onChange={(e) => setAds({ ...ads, client: e.target.value })} />
       </label>
+
       <h3>Placements</h3>
       <div className={s.slots}>
-        {slots.map((k) => (
+        {AD_SLOT_INFO.map(([k, title, hint]) => (
           <div key={k} className={s.slot}>
-            <SwitchRow
-              title={SLOT_INFO[k]?.[0] ?? k}
-              hint={SLOT_INFO[k]?.[1]}
-              on={ads.slots[k]?.on ?? false}
-              onChange={(on) => setAds({ ...ads, slots: { ...ads.slots, [k]: { ...ads.slots[k], on } } })}
-            />
-            <input
-              className={s.slotId}
-              value={ads.slots[k]?.id ?? ""}
-              placeholder="Ad unit ID"
-              aria-label={`${SLOT_INFO[k]?.[0] ?? k} ad unit ID`}
-              onChange={(e) => setAds({ ...ads, slots: { ...ads.slots, [k]: { ...ads.slots[k], id: e.target.value } } })}
-            />
+            <SwitchRow title={title} hint={hint} on={ads.slots[k].on} onChange={(on) => setSlot(k, { on })} />
+            <input className={s.slotId} value={ads.slots[k].id} placeholder="Ad unit ID" inputMode="numeric" aria-label={`${title} ad unit ID`} onChange={(e) => setSlot(k, { id: e.target.value })} />
           </div>
         ))}
       </div>
+
+      <h3>Languages</h3>
+      <p className={s.muted}>Guides in a language that&apos;s switched off show no ads.</p>
+      <div className={s.langs}>
+        {AD_LANGS.map(([l, name]) => {
+          const on = !ads.offLocales.includes(l);
+          return (
+            <button key={l} type="button" className={s.lang} aria-pressed={on} onClick={() => setAds({ ...ads, offLocales: on ? [...ads.offLocales, l] : ads.offLocales.filter((x) => x !== l) })}>
+              {name}
+            </button>
+          );
+        })}
+      </div>
+
+      <h3>Guides without ads</h3>
+      <p className={s.muted}>Paste a guide&apos;s address. Each language&apos;s page is its own address.</p>
+      <div className={s.addRow}>
+        <input
+          value={add}
+          placeholder="https://gamelake.com/guides/backgammon-strategy/"
+          aria-label="Guide address"
+          onChange={(e) => setAdd(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              addExclude();
+            }
+          }}
+        />
+        <button type="button" className={`${s.btn} ${s.btnGhost}`} onClick={addExclude}>
+          Add
+        </button>
+      </div>
+      {ads.exclude.length > 0 && (
+        <ul className={s.excluded}>
+          {ads.exclude.map((p) => (
+            <li key={p}>
+              <a href={p} target="_blank" rel="noreferrer">
+                {p}
+              </a>
+              <button type="button" aria-label={`Show ads on ${p} again`} onClick={() => setAds({ ...ads, exclude: ads.exclude.filter((x) => x !== p) })}>
+                ×
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+
       <div className={s.actions}>
         <button type="submit" className={s.btn}>
           Save ad settings
@@ -771,6 +861,7 @@ function ContributionsPanel() {
   const [rows, setRows] = useState<Contribution[] | null>(null);
   const [newBy, setNewBy] = useState<Record<string, number>>({});
   const [exportText, setExportText] = useState("");
+  const canExport = useCanExport();
   const [notes, setNotes] = useState<Record<number, string>>({});
   const [openNote, setOpenNote] = useState<number | null>(null);
   const [head, setHead] = useState<HTMLElement | null>(null);
@@ -796,6 +887,7 @@ function ContributionsPanel() {
   return (
     <div className={s.contrib}>
       {head &&
+        canExport &&
         kind === "translation" &&
         createPortal(
           <button type="button" className={s.btnGhost} onClick={showExport}>
@@ -1004,19 +1096,35 @@ type Submission = {
   locale: string;
   status: string;
   created_at: number;
+  note?: string | null;
+  reviewed_at?: number | null;
 };
 const STATUSES = ["new", "reviewing", "accepted", "declined"];
+const STATUS_NAME: Record<string, string> = { new: "New", reviewing: "In review", accepted: "Accepted", declined: "Declined" };
 
+/**
+ * Game submissions as a review queue (23 Nov 2026, Shoaib: the page grew longer with every submission). One status at a time
+ * (New first), one line per game, 25 a page, search; a line opens in place with the description, links, a private note,
+ * the status buttons and a reply. Accepted and declined ones are out of the way under their own tabs.
+ */
 function DevelopersPanel() {
-  const [status, setStatus] = useState("");
-  const [rows, setRows] = useState<Submission[] | null>(null);
+  const [status, setStatus] = useState("new");
+  const [q, setQ] = useState("");
+  const [page, setPage] = useState(0);
+  const [data, setData] = useState<{ rows: Submission[]; more: boolean; counts: Record<string, number> } | null>(null);
+  const [open, setOpen] = useState<number | null>(null);
   const load = useCallback(() => {
-    api<{ rows: Submission[] }>(`admin/submissions?${new URLSearchParams({ status })}`)
-      .then((r) => setRows(r.rows))
+    api<{ rows: Submission[]; more: boolean; counts: Record<string, number> }>(`admin/submissions?${new URLSearchParams({ status, q, page: String(page) })}`)
+      .then(setData)
       .catch(() => {});
-  }, [status]);
-  useEffect(load, [load]);
-  const setRowStatus = (id: number, st: string) => void api(`admin/submissions/${id}`, { method: "PATCH", body: { status: st } }).then(load);
+  }, [status, q, page]);
+  useEffect(() => {
+    const id = setTimeout(load, q ? 250 : 0);
+    return () => clearTimeout(id);
+  }, [load, q]);
+  const patch = (id: number, body: { status?: string; note?: string }) => void api(`admin/submissions/${id}`, { method: "PATCH", body }).then(load);
+  const all = data ? Object.values(data.counts).reduce((a, b) => a + b, 0) : 0;
+  const pick = (st: string) => (setStatus(st), setPage(0), setOpen(null));
 
   return (
     <>
@@ -1024,62 +1132,93 @@ function DevelopersPanel() {
         <h2>Game submissions</h2>
         <p className={s.muted}>Sent from the For developers page. Play the build, then reply by email if it&apos;s a fit. Never run a submitted build on gamelake.com without reviewing and rebuilding it.</p>
         <div className={s.toolbar}>
-          <div className={s.pills}>
-            {["", ...STATUSES].map((st) => (
-              <button key={st || "all"} type="button" aria-pressed={status === st} onClick={() => setStatus(st)}>
-                {st ? st[0].toUpperCase() + st.slice(1) : "All"}
+          <div className={s.pills} role="tablist" aria-label="Status">
+            {[...STATUSES, ""].map((st) => (
+              <button key={st || "all"} type="button" role="tab" aria-selected={status === st} aria-pressed={status === st} onClick={() => pick(st)}>
+                {st ? STATUS_NAME[st] : "All"} <span className={s.dim}>{data ? (st ? (data.counts[st] ?? 0) : all) : ""}</span>
               </button>
             ))}
           </div>
+          <input type="search" placeholder="Search title, name or email" value={q} onChange={(e) => (setQ(e.target.value), setPage(0))} aria-label="Search submissions" />
         </div>
-        {!rows ? (
+        {!data ? (
           <p className={s.muted}>Loading…</p>
-        ) : rows.length === 0 ? (
-          <p className={s.muted}>No submissions yet.</p>
+        ) : data.rows.length === 0 ? (
+          <p className={s.muted}>{q ? "Nothing matches." : status === "new" ? "Nothing new to review." : "None here."}</p>
         ) : (
-          <div className={s.table}>
-            {rows.map((r) => (
-              <article key={r.id} className={s.card} style={{ margin: "8px 0" }}>
-                <h3>
-                  {r.title} <small className={s.muted}>· {r.category} · {r.languages} · {ago(r.created_at)}</small>
-                </h3>
-                <p style={{ whiteSpace: "pre-wrap", margin: "6px 0" }}>{r.description}</p>
-                <p className={s.muted} style={{ margin: "6px 0" }}>
-                  {r.name} · <a href={`mailto:${r.email}`}>{r.email}</a> ·{" "}
-                  <a href={r.play_url} target="_blank" rel="noopener noreferrer nofollow">
-                    Playable build ↗
-                  </a>
-                  {r.source_url && (
-                    <>
-                      {" · "}
-                      <a href={r.source_url} target="_blank" rel="noopener noreferrer nofollow">
-                        Source ↗
-                      </a>
-                    </>
-                  )}
-                </p>
-                <div className={s.toolbar}>
-                  <select value={r.status} onChange={(e) => setRowStatus(r.id, e.target.value)} aria-label="Status">
-                    {STATUSES.map((st) => (
-                      <option key={st} value={st}>
-                        {st}
-                      </option>
-                    ))}
-                  </select>
-                  <button
-                    type="button"
-                    className={s.del}
-                    aria-label="Delete submission"
-                    title="Delete submission"
-                    onClick={() => {
-                      if (window.confirm("Delete this submission?")) void api(`admin/submissions/${r.id}`, { method: "DELETE" }).then(load);
-                    }}
-                  >
-                    🗑
+          <div className={s.queue}>
+            {data.rows.map((r) => {
+              const on = open === r.id;
+              return (
+                <div key={r.id} className={s.qItem} data-open={on || undefined}>
+                  <button type="button" className={s.qRow} aria-expanded={on} onClick={() => setOpen(on ? null : r.id)}>
+                    <span className={s.qMain}>
+                      <b>{r.title}</b>
+                      <small className={s.dim}>
+                        {r.category} · {r.languages || r.locale} · {r.name}
+                      </small>
+                    </span>
+                    <span className={s.qChip} data-st={r.status}>
+                      {STATUS_NAME[r.status] ?? r.status}
+                    </span>
+                    <small className={s.qAgo}>{ago(r.created_at)}</small>
                   </button>
+                  {on && (
+                    <div className={s.qBody}>
+                      <p style={{ whiteSpace: "pre-wrap", margin: 0 }}>{r.description}</p>
+                      <p className={s.muted} style={{ margin: 0 }}>
+                        <a href={r.play_url} target="_blank" rel="noopener noreferrer nofollow">
+                          Play the build ↗
+                        </a>
+                        {r.source_url && (
+                          <>
+                            {" · "}
+                            <a href={r.source_url} target="_blank" rel="noopener noreferrer nofollow">
+                              Source ↗
+                            </a>
+                          </>
+                        )}
+                        {" · "}
+                        <a href={`mailto:${r.email}?subject=${encodeURIComponent(`Your game on GameLake: ${r.title}`)}`}>Reply to {r.email}</a>
+                      </p>
+                      <label className={s.qNote}>
+                        <span>Private note (only the team sees it)</span>
+                        <textarea defaultValue={r.note ?? ""} maxLength={1000} rows={2} onBlur={(e) => e.target.value !== (r.note ?? "") && patch(r.id, { note: e.target.value })} />
+                      </label>
+                      <div className={s.qActions}>
+                        {STATUSES.filter((st) => st !== r.status).map((st) => (
+                          <button key={st} type="button" className={st === "accepted" ? s.btn : st === "declined" ? s.btnWarn : s.btnGhost} onClick={() => patch(r.id, { status: st })}>
+                            {st === "new" ? "Back to New" : st === "reviewing" ? "Start review" : st === "accepted" ? "Accept" : "Decline"}
+                          </button>
+                        ))}
+                        <button
+                          type="button"
+                          className={s.del}
+                          aria-label="Delete submission"
+                          title="Delete submission"
+                          onClick={() => {
+                            if (window.confirm("Delete this submission?")) void api(`admin/submissions/${r.id}`, { method: "DELETE" }).then(load);
+                          }}
+                        >
+                          🗑
+                        </button>
+                      </div>
+                    </div>
+                  )}
                 </div>
-              </article>
-            ))}
+              );
+            })}
+          </div>
+        )}
+        {data && (page > 0 || data.more) && (
+          <div className={s.pager}>
+            <button type="button" className={s.btnGhost} disabled={page === 0} onClick={() => setPage(page - 1)}>
+              Newer
+            </button>
+            <span className={s.dim}>Page {page + 1}</span>
+            <button type="button" className={s.btnGhost} disabled={!data.more} onClick={() => setPage(page + 1)}>
+              Older
+            </button>
           </div>
         )}
       </section>
@@ -1099,6 +1238,10 @@ type EmbedSite = {
   loads30: number;
   viewers30: number;
   archived_at: number | null;
+  partner?: boolean;
+  reviewed_at?: number | null;
+  /** ref: its page named itself; hidden: its page hid its address and the browser named it; copy: our files on its own server */
+  how?: string;
   games: { game: string; first_seen: number; last_seen: number; loads: number; loads30: number }[];
 };
 type EmbedBlockRow = { host: string; reason: string; created_at: number };
@@ -1114,9 +1257,31 @@ type Embeds = {
 
 const fmtDate = (t: number) => new Date(t * 1000).toLocaleDateString("en", { day: "numeric", month: "short", year: "numeric" });
 const blockFor = (blocks: EmbedBlockRow[], site: string) => blocks.find((b) => site === b.host || site.endsWith(`.${b.host}`) || b.host.endsWith(`.${site}`));
+const HOW_NAME: Record<string, string> = { ref: "Referrer", hidden: "Hidden", copy: "Copied files" };
+const HOW_WHY: Record<string, string> = {
+  ref: "Their page sends its address when it loads our game, so we see it directly.",
+  hidden: "Their page hides its address. Our embed asks the browser which page it is framed in (sites can't switch that off in Chrome, Edge or Safari), so the site shows up anyway.",
+  copy: "They copied our game files onto their own server. Our code checks where it is running and reported this address back. Only the address is kept.",
+};
+const PAGE = 20;
+type EmbTab = "sites" | "hidden" | "games" | "blocked";
+type EmbChip = "all" | "new" | "past" | "partner" | "archived";
 
+/**
+ * Developers › Embeds (23 Nov 2026, built to the mockup Shoaib approved, see the working notes): four numbers,
+ * then tabs instead of endless lists: Sites (chips, search, 20 a page, a row opens its details beside the table, full screen on
+ * phones), Hidden and copied (sites found despite hiding their address, and copies of our files), Games (one line per game, opens
+ * to its sites) and Blocked. Allow marks a new site as seen; Partner tags it; Block shows "play it on GameLake" in its frame.
+ */
 function EmbedSites() {
   const [data, setData] = useState<Embeds | null>(null);
+  const [tab, setTab] = useState<EmbTab>("sites");
+  const [chip, setChip] = useState<EmbChip>("all");
+  const [q, setQ] = useState("");
+  const [page, setPage] = useState(0);
+  const [sel, setSel] = useState<string | null>(null);
+  const [openGame, setOpenGame] = useState<string | null>(null);
+  const [gamesShown, setGamesShown] = useState(10);
   const [domain, setDomain] = useState("");
   const [reason, setReason] = useState("");
   const [msg, setMsg] = useState("");
@@ -1143,7 +1308,8 @@ function EmbedSites() {
       setMsg(`Unblocked ${host}.`);
       load();
     });
-  const archive = (site: string, archived: boolean) => void api("admin/embeds/sites", { method: "PUT", body: { site, archived } }).then(load);
+  const setState = (site: string, body: { archived?: boolean; partner?: boolean; reviewed?: boolean }) =>
+    void api("admin/embeds/sites", { method: "PUT", body: { site, ...body } }).then(load);
   const askBlock = (site: string) => {
     const why = window.prompt(`Block ${site} (and its subdomains) from embedding GameLake games?\nReason (only you see it):`, "");
     if (why !== null) void block(site, why);
@@ -1158,138 +1324,346 @@ function EmbedSites() {
 
   if (!data) return <section className={s.card}><h2>Embeds</h2><p className={s.muted}>Loading…</p></section>;
 
-  const activeSince = data.now - data.activeDays * 86_400;
+  const week = data.now - data.activeDays * 86_400;
   const archived = (x: EmbedSite) => x.archived_at != null && x.archived_at >= x.last_seen;
-  const visible = data.sites.filter((x) => !blockFor(data.blocks, x.site) && !archived(x));
-  const active = visible.filter((x) => x.last_seen >= activeSince).sort((a, b) => b.loads30 - a.loads30 || b.last_seen - a.last_seen);
-  const past = visible.filter((x) => x.last_seen < activeSince).sort((a, b) => b.last_seen - a.last_seen);
-  const hidden = data.sites.filter((x) => !blockFor(data.blocks, x.site) && archived(x));
+  const blocked = (x: EmbedSite) => !!blockFor(data.blocks, x.site);
+  const isNew = (x: EmbedSite) => x.first_seen >= week && !x.reviewed_at && !x.partner;
+  const statusOf = (x: EmbedSite) =>
+    blocked(x) ? "Blocked" : x.partner ? "Partner" : archived(x) ? "Archived" : x.last_seen < week ? "Past" : isNew(x) ? (x.how === "copy" ? "Review" : "New") : "Allowed";
+  const live = data.sites.filter((x) => !blocked(x));
+  const active = live.filter((x) => x.last_seen >= week && !archived(x));
+  const hiddenSites = data.sites.filter((x) => x.how === "hidden" || x.how === "copy");
+  const copies = data.sites.filter((x) => x.how === "copy");
+  const newCount = live.filter(isNew).length;
 
-  const row = (x: EmbedSite, kind: "active" | "past" | "archived") => (
-    <div key={x.site} className={s.siteRow}>
-      <div className={s.siteMain}>
-        <b>{x.site}</b>
-        {x.hosts.some((h) => h !== x.site) && <small className={s.dim}> {x.hosts.filter((h) => h !== x.site).join(", ")}</small>}
-        <div className={s.chips}>
-          {x.games.map((g) => (
-            <span key={g.game} title={`First seen ${fmtDate(g.first_seen)} · last seen ${fmtDate(g.last_seen)} · ${g.loads.toLocaleString()} loads in all`}>
-              {gameName(g.game)}
-            </span>
+  const chips: [EmbChip, string, number][] = [
+    ["all", "Active", active.length],
+    ["new", "New this week", newCount],
+    ["partner", "Partners", live.filter((x) => x.partner).length],
+    ["past", "Past", live.filter((x) => x.last_seen < week && !archived(x)).length],
+    ["archived", "Archived", live.filter(archived).length],
+  ];
+  let list: EmbedSite[];
+  if (tab === "hidden") list = hiddenSites;
+  else if (chip === "new") list = live.filter(isNew);
+  else if (chip === "partner") list = live.filter((x) => x.partner);
+  else if (chip === "past") list = live.filter((x) => x.last_seen < week && !archived(x));
+  else if (chip === "archived") list = live.filter(archived);
+  else list = active;
+  const term = q.trim().toLowerCase();
+  if (term) list = list.filter((x) => x.site.includes(term) || x.hosts.some((h) => h.includes(term)) || x.games.some((g) => gameName(g.game).toLowerCase().includes(term)));
+  list = [...list].sort((a, b) => b.loads30 - a.loads30 || b.last_seen - a.last_seen);
+  const pages = Math.max(1, Math.ceil(list.length / PAGE));
+  const pg = Math.min(page, pages - 1);
+  const rows = list.slice(pg * PAGE, pg * PAGE + PAGE);
+  const picked = sel ? data.sites.find((x) => x.site === sel) ?? null : null;
+  const pick = (t: EmbTab) => (setTab(t), setPage(0), setSel(null));
+
+  const gameRows = data.perGame.map((g) => ({ ...g, sites: live.filter((x) => x.games.some((y) => y.game === g.game)).sort((a, b) => b.loads30 - a.loads30) }));
+
+  const table = (
+    <div className={s.embMain}>
+      {tab === "sites" && (
+        <div className={s.embChips} role="group" aria-label="Show">
+          {chips.map(([id, label, n]) => (
+            <button key={id} type="button" aria-pressed={chip === id} onClick={() => (setChip(id), setPage(0))}>
+              {label} <span className={s.dim}>{n}</span>
+            </button>
           ))}
         </div>
-      </div>
-      <div className={s.siteNums}>
-        <span>
-          <b>{x.loads30.toLocaleString()}</b> {x.loads30 === 1 ? "load" : "loads"} · <b>{x.viewers30.toLocaleString()}</b> {x.viewers30 === 1 ? "viewer" : "viewers"} <small className={s.dim}>30 d</small>
-        </span>
-        <small className={s.dim}>
-          {kind === "active" ? `last seen ${ago(x.last_seen)}` : `last seen ${fmtDate(x.last_seen)}`} · since {fmtDate(x.first_seen)}
-        </small>
-      </div>
-      <div className={s.siteActions}>
-        {kind === "archived" ? (
-          <button type="button" className={s.btnGhost} onClick={() => archive(x.site, false)}>
-            Restore
-          </button>
-        ) : (
-          <button type="button" className={s.btnGhost} onClick={() => archive(x.site, true)} title="Hide from these lists until the site loads a game again">
-            Archive
-          </button>
-        )}
-        <button type="button" className={s.btnDanger} onClick={() => askBlock(x.site)}>
-          Block
-        </button>
-      </div>
+      )}
+      {tab === "hidden" && (
+        <p className={s.muted} style={{ margin: 0 }}>
+          Sites that hid their address and were found anyway, and copies of our game files running on other servers.
+          {data.unknown.loads > 0 && ` ${data.unknown.loads.toLocaleString()} more loads in 30 days came from pages that couldn't be named at all (Firefox, sandboxed frames).`}
+        </p>
+      )}
+      {list.length === 0 ? (
+        <p className={s.muted}>{term ? "Nothing matches." : tab === "hidden" ? "None found yet." : "No sites here."}</p>
+      ) : (
+        <div className={s.embTableBox}>
+          <table className={s.embTable}>
+            <thead>
+              <tr>
+                <th scope="col">Site</th>
+                <th scope="col">How found</th>
+                <th scope="col" className={s.num}>Games</th>
+                <th scope="col" className={s.num}>Loads 30d</th>
+                <th scope="col">Last seen</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((x) => (
+                <tr key={x.site} data-on={sel === x.site || undefined} onClick={() => setSel(x.site)}>
+                  <th scope="row">
+                    <button type="button" className={s.embSite} onClick={() => setSel(x.site)}>
+                      {x.site}
+                    </button>
+                  </th>
+                  <td>
+                    <span className={s.embHow} data-how={x.how ?? "ref"}>
+                      {HOW_NAME[x.how ?? "ref"]}
+                    </span>
+                  </td>
+                  <td className={s.num}>{x.games.filter((g) => g.game !== "_copy").length || "–"}</td>
+                  <td className={s.num}>
+                    <b>{x.loads30.toLocaleString()}</b>
+                  </td>
+                  <td className={s.dim}>{ago(x.last_seen)}</td>
+                  <td>
+                    <span className={s.embStatus} data-st={statusOf(x)}>
+                      {statusOf(x)}
+                    </span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <div className={s.embFoot}>
+            <span>
+              {pg * PAGE + 1}–{Math.min(list.length, pg * PAGE + PAGE)} of {list.length} · tap a row for details
+            </span>
+            {pages > 1 && (
+              <div className={s.pager} style={{ margin: 0 }}>
+                <button type="button" className={s.btnGhost} disabled={pg === 0} onClick={() => setPage(pg - 1)}>
+                  Back
+                </button>
+                <span className={s.dim}>
+                  {pg + 1} / {pages}
+                </span>
+                <button type="button" className={s.btnGhost} disabled={pg >= pages - 1} onClick={() => setPage(pg + 1)}>
+                  Next
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 
   return (
     <section className={s.card}>
-      <h2>Embeds</h2>
-      <p className={s.muted}>
-        Sites that put our games in an iframe, grouped by domain (www., m. and subdomains count as one site). A load is every time the frame opens; viewers are unique per day
-        (an anonymous id that changes daily: no cookies, no stored IP), summed over the days.
-      </p>
+      <div className={s.embHead}>
+        <h2>Embeds</h2>
+        <input type="search" value={q} onChange={(e) => (setQ(e.target.value), setPage(0))} placeholder="Search a site or game" aria-label="Search sites or games" />
+      </div>
       <div className={s.tiles}>
         <div className={s.tile}>
-          <span>Active sites</span>
+          <span>Sites embedding</span>
           <b>{active.length}</b>
-          <small>seen in the last {data.activeDays} days</small>
+          <small>{newCount ? `+${newCount} new this week` : `seen in the last ${data.activeDays} days`}</small>
         </div>
         <div className={s.tile}>
           <span>Loads · 30 days</span>
           <b>{data.totals.loads.toLocaleString()}</b>
+          <small>{data.totals.viewers.toLocaleString()} viewers, unique per day</small>
         </div>
         <div className={s.tile}>
-          <span>Viewers · 30 days</span>
-          <b>{data.totals.viewers.toLocaleString()}</b>
-          <small>unique per day</small>
+          <span>Hidden sites found</span>
+          <b style={{ color: hiddenSites.length - copies.length ? "#ff9a6b" : undefined }}>{hiddenSites.length - copies.length}</b>
+          <small>hid their address, found anyway</small>
         </div>
         <div className={s.tile}>
-          <span>Hidden site</span>
-          <b>{data.unknown.loads.toLocaleString()}</b>
-          <small>loads from pages that hide their address</small>
+          <span>Copied game files</span>
+          <b>{copies.length}</b>
+          <small>our games hosted elsewhere</small>
         </div>
       </div>
 
-      <h3 className={s.subhead}>Active · seen in the last {data.activeDays} days</h3>
-      {active.length ? <div className={s.table}>{active.map((x) => row(x, "active"))}</div> : <p className={s.muted}>No site has loaded a game this week.</p>}
+      <div className={s.embTabs} role="tablist" aria-label="Embeds">
+        {(
+          [
+            ["sites", "Sites", live.length],
+            ["hidden", "Hidden and copied", hiddenSites.length],
+            ["games", "Games", data.perGame.length],
+            ["blocked", "Blocked", data.blocks.length],
+          ] as [EmbTab, string, number][]
+        ).map(([id, label, n]) => (
+          <button key={id} type="button" role="tab" aria-selected={tab === id} onClick={() => pick(id)}>
+            {label} <span className={s.dim}>{n}</span>
+          </button>
+        ))}
+      </div>
 
-      <h3 className={s.subhead}>Past · not seen for {data.activeDays}+ days</h3>
-      <p className={s.muted}>Most of these took the embed down. They move back to Active if they load a game again.</p>
-      {past.length ? <div className={s.table}>{past.map((x) => row(x, "past"))}</div> : <p className={s.muted}>None.</p>}
-
-      <h3 className={s.subhead}>Blocked</h3>
-      <p className={s.muted}>Blocked sites (and their subdomains) get a “This game can’t be shown on this site — play it on GameLake” page instead of the game.</p>
-      <form className={s.toolbar} onSubmit={submit}>
-        <input value={domain} onChange={(e) => setDomain(e.target.value)} placeholder="Block a domain, e.g. example.com" aria-label="Domain to block" />
-        <input value={reason} onChange={(e) => setReason(e.target.value)} placeholder="Reason (optional)" aria-label="Reason" maxLength={200} />
-        <button type="submit" className={s.btnWarn} disabled={!domain.trim()}>
-          Block
-        </button>
-      </form>
-      {msg && <p className={s.msg} role="status">{msg}</p>}
-      {data.blocks.length ? (
-        <div className={s.table}>
-          {data.blocks.map((b) => {
-            const seen = data.sites.filter((x) => x.site === b.host || x.site.endsWith(`.${b.host}`) || b.host.endsWith(`.${x.site}`));
-            return (
-              <div key={b.host} className={s.siteRow}>
-                <div className={s.siteMain}>
-                  <b>{b.host}</b> <i className={s.ban}>blocked</i>
-                  {b.reason && <div className={s.dim}>{b.reason}</div>}
+      {(tab === "sites" || tab === "hidden") && (
+        <div className={s.embWrap}>
+          {table}
+          {picked && (
+            <aside className={s.embDetail} aria-label={`Site ${picked.site}`}>
+              <DrawerBack onClose={() => setSel(null)} label="Embeds" title={picked.site} />
+              <div className={s.embDetailHead}>
+                <div style={{ minWidth: 0 }}>
+                  <small className={s.dim}>SITE</small>
+                  <h3>{picked.site}</h3>
+                  {picked.hosts.some((h) => h !== picked.site) && <small className={s.dim}>{picked.hosts.filter((h) => h !== picked.site).join(", ")}</small>}
                 </div>
-                <div className={s.siteNums}>
-                  <small className={s.dim}>
-                    blocked {fmtDate(b.created_at)}
-                    {seen.length ? ` · last embed load ${fmtDate(Math.max(...seen.map((x) => x.last_seen)))}` : ""}
-                  </small>
+                <button type="button" className={s.close} onClick={() => setSel(null)} aria-label="Close">
+                  ✕
+                </button>
+              </div>
+              <div className={s.embNums}>
+                <div>
+                  <small>Loads 30d</small>
+                  <b>{picked.loads30.toLocaleString()}</b>
                 </div>
-                <div className={s.siteActions}>
-                  <button type="button" className={s.btnGhost} onClick={() => unblock(b.host)}>
-                    Unblock
-                  </button>
+                <div>
+                  <small>Viewers 30d</small>
+                  <b>{picked.viewers30.toLocaleString()}</b>
+                </div>
+                <div>
+                  <small>First seen</small>
+                  <b>{fmtDate(picked.first_seen)}</b>
+                </div>
+                <div>
+                  <small>Status</small>
+                  <b>{statusOf(picked)}</b>
                 </div>
               </div>
-            );
-          })}
+              <div>
+                <small className={s.dim}>HOW WE FOUND IT</small>
+                <p style={{ margin: "4px 0 0" }}>{HOW_WHY[picked.how ?? "ref"]}</p>
+              </div>
+              {picked.games.some((g) => g.game !== "_copy") && (
+                <div>
+                  <small className={s.dim}>GAMES ON THIS SITE</small>
+                  <div className={s.chips}>
+                    {picked.games
+                      .filter((g) => g.game !== "_copy")
+                      .map((g) => (
+                        <span key={g.game} title={`First seen ${fmtDate(g.first_seen)} · last seen ${fmtDate(g.last_seen)} · ${g.loads.toLocaleString()} loads in all`}>
+                          {gameName(g.game)}
+                        </span>
+                      ))}
+                  </div>
+                </div>
+              )}
+              <div className={s.embActs}>
+                {blocked(picked) ? (
+                  <button type="button" className={s.btnGhost} onClick={() => unblock(blockFor(data.blocks, picked.site)!.host)}>
+                    Unblock
+                  </button>
+                ) : (
+                  <>
+                    {isNew(picked) && (
+                      <button type="button" className={s.btn} onClick={() => setState(picked.site, { reviewed: true })}>
+                        Allow
+                      </button>
+                    )}
+                    <button type="button" className={s.btnGhost} onClick={() => setState(picked.site, { partner: !picked.partner, reviewed: true })}>
+                      {picked.partner ? "Not a partner" : "Mark as partner"}
+                    </button>
+                    <button type="button" className={s.btnGhost} onClick={() => setState(picked.site, { archived: !archived(picked) })} title="Hide from the lists until the site loads a game again">
+                      {archived(picked) ? "Restore" : "Archive"}
+                    </button>
+                    <button type="button" className={s.btnWarn} onClick={() => askBlock(picked.site)}>
+                      Block embeds
+                    </button>
+                  </>
+                )}
+              </div>
+              <small className={s.dim}>Blocking shows a “Play this on gamelake.com” card inside their frame instead of the game.</small>
+              <a href={`https://${picked.hosts[0] ?? picked.site}/`} target="_blank" rel="noopener noreferrer nofollow">
+                Open the site in a new tab ↗
+              </a>
+            </aside>
+          )}
         </div>
-      ) : (
-        <p className={s.muted}>No blocked sites.</p>
       )}
 
-      {hidden.length > 0 && (
-        <details className={s.archived}>
-          <summary>Archived ({hidden.length})</summary>
-          <div className={s.table}>{hidden.map((x) => row(x, "archived"))}</div>
-        </details>
+      {tab === "games" &&
+        (gameRows.length ? (
+          <div className={s.queue}>
+            {gameRows.slice(0, gamesShown).map((g) => {
+              const on = openGame === g.game;
+              return (
+                <div key={g.game} className={s.qItem} data-open={on || undefined}>
+                  <button type="button" className={s.qRow} aria-expanded={on} onClick={() => setOpenGame(on ? null : g.game)}>
+                    <span className={s.qMain}>
+                      <b>{gameName(g.game)}</b>
+                      <small className={s.dim}>
+                        {g.sites.length} {g.sites.length === 1 ? "site" : "sites"} · {g.viewers.toLocaleString()} viewers
+                      </small>
+                    </span>
+                    <b>{g.n.toLocaleString()}</b>
+                    <small className={s.qAgo}>loads 30d</small>
+                  </button>
+                  {on && (
+                    <div className={s.qBody}>
+                      <div className={s.chips}>
+                        {g.sites.slice(0, 12).map((x) => (
+                          <button key={x.site} type="button" className={s.embChipBtn} onClick={() => (setTab("sites"), setChip("all"), setQ(x.site), setSel(x.site))}>
+                            {x.site}
+                          </button>
+                        ))}
+                      </div>
+                      {g.sites.length > 12 && (
+                        <button type="button" className={s.btnGhost} onClick={() => (setTab("sites"), setChip("all"), setQ(gameName(g.game)), setPage(0))}>
+                          See all {g.sites.length} in Sites
+                        </button>
+                      )}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        ) : (
+          <p className={s.muted}>No game was embedded in the last 30 days.</p>
+        ))}
+      {tab === "games" && gameRows.length > gamesShown && (
+        <div className={s.pager}>
+          <button type="button" className={s.btnGhost} onClick={() => setGamesShown(gamesShown + 10)}>
+            Show more ({gameRows.length - gamesShown} left)
+          </button>
+        </div>
       )}
 
-      {data.perGame.length > 0 && (
+      {tab === "blocked" && (
         <>
-          <h3 className={s.subhead}>By game · 30 days</h3>
-          <HBars rows={data.perGame.map((g) => ({ label: gameName(g.game), n: g.n, sub: `${g.viewers.toLocaleString()} ${g.viewers === 1 ? "viewer" : "viewers"}` }))} />
+          <p className={s.muted}>Blocked sites (and their subdomains) get a “This game can’t be shown on this site — play it on GameLake” page instead of the game.</p>
+          <form className={s.toolbar} onSubmit={submit}>
+            <input value={domain} onChange={(e) => setDomain(e.target.value)} placeholder="Block a domain, e.g. example.com" aria-label="Domain to block" />
+            <input value={reason} onChange={(e) => setReason(e.target.value)} placeholder="Reason (optional)" aria-label="Reason" maxLength={200} />
+            <button type="submit" className={s.btnWarn} disabled={!domain.trim()}>
+              Block
+            </button>
+          </form>
+          {data.blocks.length ? (
+            <div className={s.table}>
+              {data.blocks.map((b) => {
+                const seen = data.sites.filter((x) => x.site === b.host || x.site.endsWith(`.${b.host}`) || b.host.endsWith(`.${x.site}`));
+                return (
+                  <div key={b.host} className={s.siteRow}>
+                    <div className={s.siteMain}>
+                      <b>{b.host}</b> <i className={s.ban}>blocked</i>
+                      {b.reason && <div className={s.dim}>{b.reason}</div>}
+                    </div>
+                    <div className={s.siteNums}>
+                      <small className={s.dim}>
+                        blocked {fmtDate(b.created_at)}
+                        {seen.length ? ` · last embed load ${fmtDate(Math.max(...seen.map((x) => x.last_seen)))}` : ""}
+                      </small>
+                    </div>
+                    <div className={s.siteActions}>
+                      <button type="button" className={s.btnGhost} onClick={() => unblock(b.host)}>
+                        Unblock
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          ) : (
+            <p className={s.muted}>No blocked sites.</p>
+          )}
         </>
+      )}
+      {msg && (
+        <p className={s.msg} role="status">
+          {msg}
+        </p>
       )}
     </section>
   );
@@ -1316,7 +1690,7 @@ const teamError = (x: unknown) => (x instanceof ApiError && TEAM_ERRORS[x.code])
 /** Moderators start with the day-to-day tools; admins with everything except managing the team. */
 const ROLE_PRESET: Record<"admin" | "moderator", string[]> = {
   moderator: ["players", "scores", "contributions"],
-  admin: ["overview", "players", "scores", "contributions", "developers", "ads", "sponsors"],
+  admin: ["overview", "players", "scores", "contributions", "developers", "ads", "sponsors", "home"],
 };
 
 function PermBoxes({ all, value, mine, onChange }: { all: string[]; value: string[]; mine: string[]; onChange: (v: string[]) => void }) {

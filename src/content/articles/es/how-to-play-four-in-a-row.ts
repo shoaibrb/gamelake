@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Para aprender no necesitas tablero: el [4 en raya de GameLake](/es/juegos/4-en-raya/) usa la misma cuadrícula de 7×6, con fichas verdes para ti y naranjas para Hops, la tortuga, o para un amigo.",
+          text: "Para aprender no necesitas tablero: el [4 en raya de GameLake](/es/juegos/4-en-raya/) usa la misma cuadrícula de 7×6, con fichas rojas para ti y amarillas para Hops, la tortuga, o para un amigo.",
         },
       ],
     },
@@ -55,9 +55,9 @@ const article: TranslatedArticle = {
             arrows: [3],
             highlight: ["3,3"],
           },
-          alt: "Un tablero de 4 en raya con cinco fichas abajo. Una flecha apunta hacia la columna central, y un aro marca el hueco vacío justo encima de la ficha naranja de esa columna.",
+          alt: "Un tablero de 4 en raya con cinco fichas abajo. Una flecha apunta hacia la columna central, y un aro marca el hueco vacío justo encima de la ficha amarilla de esa columna.",
           caption:
-            "Las verdes sueltan una ficha en la columna central. Cae por los huecos vacíos y se para encima de la ficha naranja (marcado).",
+            "Las rojas sueltan una ficha en la columna central. Cae por los huecos vacíos y se para encima de la ficha amarilla (marcado).",
         },
         {
           type: "p",
@@ -88,7 +88,7 @@ const article: TranslatedArticle = {
                 ],
                 highlight: ["5,1", "5,2", "5,3", "5,4"],
               },
-              alt: "Cuatro fichas verdes una al lado de otra en la fila de abajo, marcadas, con tres fichas naranjas encima.",
+              alt: "Cuatro fichas rojas una al lado de otra en la fila de abajo, marcadas, con tres fichas amarillas encima.",
               caption: "En horizontal, por una fila.",
             },
             {
@@ -104,7 +104,7 @@ const article: TranslatedArticle = {
                 ],
                 highlight: ["2,2", "3,2", "4,2", "5,2"],
               },
-              alt: "Cuatro fichas verdes apiladas en una columna, marcadas, junto a tres fichas naranjas en la columna de al lado.",
+              alt: "Cuatro fichas rojas apiladas en una columna, marcadas, junto a tres fichas amarillas en la columna de al lado.",
               caption: "En vertical, por una columna.",
             },
             {
@@ -120,7 +120,7 @@ const article: TranslatedArticle = {
                 ],
                 highlight: ["5,1", "4,2", "3,3", "2,4"],
               },
-              alt: "Cuatro fichas verdes subiendo en diagonal de abajo a la izquierda hacia arriba a la derecha, marcadas, apoyadas sobre otras fichas.",
+              alt: "Cuatro fichas rojas subiendo en diagonal de abajo a la izquierda hacia arriba a la derecha, marcadas, apoyadas sobre otras fichas.",
               caption: "En diagonal, subiendo hacia la derecha.",
             },
             {
@@ -136,7 +136,7 @@ const article: TranslatedArticle = {
                 ],
                 highlight: ["2,2", "3,3", "4,4", "5,5"],
               },
-              alt: "Cuatro fichas verdes bajando en diagonal de arriba a la izquierda hacia abajo a la derecha, marcadas, apoyadas sobre otras fichas.",
+              alt: "Cuatro fichas rojas bajando en diagonal de arriba a la izquierda hacia abajo a la derecha, marcadas, apoyadas sobre otras fichas.",
               caption: "En diagonal, bajando hacia la derecha.",
             },
           ],
@@ -206,7 +206,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Toca (o haz clic en) una columna para soltar tu ficha verde. Juega contra **Hops, la tortuga**, en Fácil, Medio o Difícil: en Fácil calcula un par de jugadas por adelantado, en Medio cuatro y en Difícil seis, lo que hace de Difícil un auténtico reto. Elige **2 jugadores** para jugar contra un amigo en el mismo móvil u ordenador, pasándolo entre turnos. Es gratis, funciona en el navegador y no hay que descargar nada.",
+          text: "Toca (o haz clic en) una columna para soltar tu ficha roja. Juega contra **Hops, la tortuga**, en Fácil, Medio o Difícil: en Fácil calcula un par de jugadas por adelantado, en Medio cuatro y en Difícil seis, lo que hace de Difícil un auténtico reto. Elige **2 jugadores** para jugar contra un amigo en el mismo móvil u ordenador, pasándolo entre turnos. Es gratis, funciona en el navegador y no hay que descargar nada.",
         },
       ],
     },

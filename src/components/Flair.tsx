@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, type CSSProperties } from "react";
-import { BALL_LOOK, FRAME_LOOK, REWARDS, TABLE_LOOK, backUrl, parseFlair, rewardOf, tierOf, type Reward, type Tier } from "@/lib/rewards";
+import { BALL_LOOK, FRAME_LOOK, MEMORY_LOOK, REWARDS, HIDDEN_LOOK, SORT_LOOK, SPOT_LOOK, TABLE_LOOK, backUrl, parseFlair, rewardOf, tierOf, type Reward, type Tier } from "@/lib/rewards";
 import { avatarSvg } from "@/lib/avatarArt";
 import { ACHIEVEMENTS } from "@/games/shared/achievements";
 import m from "./rewards.module.css";
@@ -102,6 +102,59 @@ export function RewardSwatch({ r, name, avatar, size = 1 }: { r: Reward; name: s
     return (
       <span className={m.rwTable} style={{ width: 64 * size, height: 38 * size, background: t.rail, ["--metal" as string]: t.metal, ["--felt" as string]: t.felt }}>
         <i />
+      </span>
+    );
+  }
+  if (r.kind === "sort") {
+    // Water Sort's look: its backdrop with one vessel holding three of its colours
+    const l = SORT_LOOK[r.id] ?? SORT_LOOK.atelier;
+    return (
+      <span className={m.rwSort} style={{ width: 52 * size, height: 52 * size, background: l.bg }}>
+        <i style={{ background: l.glass, ["--cap" as string]: l.cap }}>
+          {l.c.map((c) => (
+            <b key={c} style={{ background: c, boxShadow: l.glow ? `0 0 8px ${c}` : undefined }} />
+          ))}
+        </i>
+      </span>
+    );
+  }
+  if (r.kind === "spot") {
+    // Spot the Difference's look: two little pictures, one circled in the look's pen
+    const l = SPOT_LOOK[r.id] ?? SPOT_LOOK.ink;
+    const pic = (ring: boolean) => (
+      <i style={{ background: l.bg, borderColor: l.line }}>
+        <b style={{ background: l.c[0], borderColor: l.line }} />
+        <b style={{ background: l.c[1], borderColor: l.line }} />
+        {ring && <u style={{ borderColor: l.ring }} />}
+      </i>
+    );
+    return (
+      <span className={m.rwSpot} style={{ width: 60 * size, height: 44 * size }}>
+        {pic(false)}
+        {pic(true)}
+      </span>
+    );
+  }
+  if (r.kind === "hidden") {
+    // Hidden Objects' look: a busy little picture with one thing ringed
+    const l = HIDDEN_LOOK[r.id] ?? HIDDEN_LOOK.sticker;
+    return (
+      <span className={m.rwSpot} style={{ width: 52 * size, height: 44 * size }}>
+        <i style={{ background: l.bg, borderColor: l.line }}>
+          <b style={{ background: l.c[0], borderColor: l.line }} />
+          <b style={{ background: l.c[1], borderColor: l.line }} />
+          <u style={{ borderColor: l.ring }} />
+        </i>
+      </span>
+    );
+  }
+  if (r.kind === "memory") {
+    // Memory Match's look: two of its cards, one face down
+    const l = MEMORY_LOOK[r.id] ?? MEMORY_LOOK.zellige;
+    return (
+      <span className={m.rwMemory} style={{ width: 56 * size, height: 48 * size }}>
+        <i style={{ background: l.back, borderColor: l.edge }} />
+        <i style={{ background: l.back, borderColor: l.edge, ["--dot" as string]: l.dot }} />
       </span>
     );
   }

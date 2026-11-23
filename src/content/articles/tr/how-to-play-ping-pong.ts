@@ -145,7 +145,7 @@ const article: TranslatedArticle = {
           items: [
             "**Raket**: raketin ortası güvenli bir dönüştür; kenarı topu açığa gönderir ve masayı ıskalatabilir.",
             "**Falso**: vururken raketi topa doğru ileri it, topspin olur: daha hızlı, alçak ve derin gider; geri çek, backspin olur: daha yavaş, daha yüksek bir kavisle ve kısa gider. Vururken raketi yana oynatırsan top kavis çizer.",
-            "**Smaç**: yüksek bir topa sert vurursan smaç olur. Bir rallideki dönüşlerin ayrıca güç göstergesini doldurur; dolunca SMAÇ'a dokun (ya da S'ye bas), sıradaki vuruşun hızlı ve derin bir smaç olur.",
+            "**Smaç**: vururken çapraz (ileri ve bir yana) kaydırırsan smaç olur. Bir rallideki dönüşlerin ayrıca güç göstergesini doldurur; dolunca SMAÇ'a dokun (ya da S'ye bas), sıradaki vuruşun hızlı ve derin bir smaç olur.",
             "**Modlar**: kendi tarzı olan rakiplerden oluşan ve her 5. maçta bir patronun çıktığı Tur; Hops'a karşı Kolay, Orta ya da Zor.",
           ],
         },

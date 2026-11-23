@@ -1,16 +1,7 @@
 "use client";
 
-import { useAudioSync } from "../shared/useAudioSync";
-
-import { ModeSeg } from "../shared/ModeSeg";
-import { HopHide, HopShow, useHopFold } from "../shared/HopFold";
-import { useFullFit } from "../shared/useFullFit";
-import { SceneBackdrop } from "../shared/SceneBackdrop";
-import { TeachButton } from "../shared/TeachButton";
-import { EmbedEndBrand } from "../shared/GameShell";
-import { EndReportLink } from "../shared/ReportLink";
-import { SponsorEndBrand } from "../shared/SponsorMark";
-import { PeekBar, SeeBoardButton, useEndPeek } from "../shared/EndPeek";
+import { gameName } from "@/lib/gameNames";
+import { ClockIcon, GameShell, Stat } from "../shared/GameShell";
 import {
   useCallback,
   useEffect,
@@ -20,31 +11,17 @@ import {
   type KeyboardEvent,
   type PointerEvent,
 } from "react";
-import { CoachHelp } from "@/games/shared/Coach";
 import type { Locale } from "@/lib/i18n";
-import { Mascot, type Mood } from "../shared/Mascot";
+import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import {
-  levelFromXp,
   loadProfile,
-  nextHatGoal,
   noteTeach,
   recordGame,
-  saveProfile,
   type Hat,
   type Profile,
 } from "../shared/profile";
-import {
-  haptic,
-  isMuted,
-  isMusicOn,
-  releaseMusic,
-  requestMusic,
-  setMuted,
-  setMusic,
-  sfx,
-  unlock,
-} from "../shared/sfx";
+import { haptic, sfx, unlock } from "../shared/sfx";
 import {
   configs,
   dailyBoard,
@@ -63,6 +40,7 @@ import {
 } from "./engine";
 import { msStrings } from "./strings";
 import s from "./minesweeper.module.css";
+import m from "./meadow.module.css";
 import { isDailyDone, takeDailyLink } from "../shared/dailies";
 import { useEmbed } from "../shared/EmbedContext";
 import type { EndCard } from "../shared/GameShell";
@@ -70,7 +48,6 @@ import { EmoteBubble, OnlineBar, OnlineOverlay, RaceCountdown, RaceStrip, useRac
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
-import { HopsBubble } from "../shared/HopsBubble";
 
 const LONG_PRESS_MS = 420;
 const COMBO_WINDOW_MS = 2600;
@@ -139,14 +116,10 @@ export function Minesweeper({ locale }: { locale: Locale }) {
   const [elapsed, setElapsed] = useState(0);
   const [best, setBest] = useState<number | null>(null);
   const [newBest, setNewBest] = useState(false);
-  const [muted, setMutedState] = useState(false);
-  const [music, setMusicState] = useState(false);
-  useAudioSync(setMutedState, setMusicState);
   const [delays, setDelays] = useState<Record<number, number>>({});
   const [boom, setBoom] = useState<number | null>(null);
   const [shake, setShake] = useState(false);
   const [showEnd, setShowEnd] = useState(false);
-  const [peekWin, setPeekWin] = useEndPeek(showEnd);
   const [focus, setFocus] = useState(0);
   const [score, setScore] = useState(0);
   const [combo, setCombo] = useState(1);
@@ -158,7 +131,6 @@ export function Minesweeper({ locale }: { locale: Locale }) {
   const [popups, setPopups] = useState<Popup[]>([]);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [endInfo, setEndInfo] = useState<EndInfo | null>(null);
-  const [copied, setCopied] = useState(false);
   const [dailyDone, setDailyDone] = useState(false);
 
   const particles = useRef<ParticlesHandle>(null);
@@ -178,7 +150,6 @@ export function Minesweeper({ locale }: { locale: Locale }) {
   const scoreRef = useRef(0);
   const comboRef = useRef(1);
   const [raceEnd, setRaceEnd] = useState<EndCard | null>(null);
-  const [peekRace, setPeekRace] = useEndPeek(raceEnd);
   const [emote, setEmote] = useState<{ text: string; mine: boolean; key: number } | null>(null);
   const emoteTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const raceRound = useRef(0);
@@ -186,8 +157,6 @@ export function Minesweeper({ locale }: { locale: Locale }) {
   const onReply = useRef<(d: unknown) => void>(() => {});
 
   useEffect(() => {
-    setMutedState(isMuted());
-    setMusicState(isMusicOn());
     setBest(readBest("easy"));
     const p = loadProfile();
     setProfile(p);
@@ -197,8 +166,6 @@ export function Minesweeper({ locale }: { locale: Locale }) {
       newGame("race");
       void table.join(code.toUpperCase());
     } else if (takeDailyLink()) newGame("daily");
-    requestMusic();
-    return () => releaseMusic();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -249,7 +216,6 @@ export function Minesweeper({ locale }: { locale: Locale }) {
     setLesson(null);
     setPopups([]);
     setEndInfo(null);
-    setCopied(false);
     setRaceEnd(null);
   }, []);
 
@@ -758,35 +724,6 @@ export function Minesweeper({ locale }: { locale: Locale }) {
     tiles.current[f]?.focus();
   };
 
-  const share = async () => {
-    if (!profile) return;
-    const text = t.shareText(
-      dailyNumber(),
-      t[diff],
-      fmtTime(elapsed),
-      score,
-      profile.dailyStreak,
-    );
-    try {
-      if (navigator.share) await navigator.share({ text });
-      else {
-        await navigator.clipboard.writeText(text);
-        setCopied(true);
-        setTimeout(() => setCopied(false), 1800);
-      }
-    } catch {
-      /* cancelled */
-    }
-  };
-
-  const chooseHat = (h: Hat) => {
-    if (!profile) return;
-    const p = { ...profile, hat: h };
-    saveProfile(p);
-    setProfile(p);
-    sfx.tap();
-  };
-
   const minesLeft = board.mines - flagsPlaced(board);
   const total = board.cells.length - board.mines;
   // a race board knows no mines, so count the opened squares instead
@@ -798,715 +735,254 @@ export function Minesweeper({ locale }: { locale: Locale }) {
         : Math.round(((total - safeLeft(board)) / total) * 100);
   const hideGrid = race && (counting || table.phase !== "live");
   const modeList: Mode[] = ["easy", "medium", "hard", "daily", ...onlineMode(table, embedded, "race", o.race).map((x) => x.id as Mode)];
-  const lvl = profile
-    ? levelFromXp(profile.xp)
-    : { level: 1, into: 0, need: 150 };
-  const hat: Hat = profile?.hat ?? "none";
-  const goal = profile ? nextHatGoal(profile, locale) : null;
-
-  // full screen: shrink the whole game to fit when it is a little taller than the screen
-  const fullFitRef = useRef<HTMLDivElement>(null);
-  useFullFit(fullFitRef);
-  const [hopOff, toggleHop] = useHopFold();
-
-  // sound and music: under the game, and in full screen on wider screens in the top row
-  const audio = (
-    <>
-      <button
-        type="button"
-        className={s.icon}
-        aria-pressed={!muted}
-        aria-label={t.sound}
-        onClick={() => {
-          setMuted(!muted);
-          setMutedState(!muted);
-        }}
-      >
-        {muted ? (
-          <svg
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M4 9 H8 L13 5 V19 L8 15 H4 Z M17 9 L22 14 M22 9 L17 14" />
-          </svg>
-        ) : (
-          <svg
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M4 9 H8 L13 5 V19 L8 15 H4 Z M17 9 C18.5 10.5 18.5 13.5 17 15 M19.5 6.5 C22.5 9.5 22.5 14.5 19.5 17.5" />
-          </svg>
-        )}
-      </button>
-      <button
-        type="button"
-        className={s.icon}
-        aria-pressed={music}
-        aria-label={t.music}
-        onClick={() => {
-          setMusic(!music);
-          setMusicState(!music);
-        }}
-      >
-        <svg
-          width="20"
-          height="20"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M9 18 V6 L20 4 V16" />
-          <circle cx="6.5" cy="18" r="2.5" />
-          <circle cx="17.5" cy="16" r="2.5" />
-          {!music && <path d="M3 3 L21 21" />}
-        </svg>
-      </button>
-    </>
-  );
+  // the end card: GameShell draws it in the room's own look (XP, rewards, share and sponsor come from the shell)
+  const won = board.status === "won";
+  const end: EndCard | null = race
+    ? raceEnd && raceEnd.result === "draw" && view?.reason === "draw"
+      ? { ...raceEnd, title: t.race.bothOut }
+      : raceEnd
+    : showEnd && endInfo
+      ? {
+          result: won ? "won" : "lost",
+          title: won ? t.won : t.lost,
+          body: won ? undefined : t.lostBody,
+          stars: won ? endInfo.stars : undefined,
+          cells: [
+            { label: t.score, value: score.toLocaleString() },
+            { label: t.time, value: fmtTime(elapsed) },
+            { label: mode === "daily" ? t.daily : t.streak, value: `🔥 ${mode === "daily" ? (profile?.dailyStreak ?? 0) : (profile?.streak ?? 0)}` },
+          ],
+          xp: endInfo.xp,
+          hats: endInfo.hats,
+          leveled: endInfo.leveled,
+          newBest,
+          share: mode === "daily" && won && profile ? t.shareText(dailyNumber(), t[diff], fmtTime(elapsed), score, profile.dailyStreak) : undefined,
+          primary: {
+            label: mode === "daily" && won ? t.next : t.playAgain,
+            onClick: () => newGame(mode === "daily" && won ? "medium" : mode),
+          },
+        }
+      : null;
 
   return (
-    <div ref={fullFitRef} data-gl-fit data-gl-frame className={s.root} data-hop-off={hopOff || undefined}>
-      {/* ---- Top: mode + stats ---- */}
-      <div className={s.top}>
-        <ModeSeg
-          label={t.difficulty}
-          mode={mode}
-          modes={modeList.map((m) => ({
-            id: m,
-            label: m === "daily" ? t.daily : m === "race" ? o.race : t[m as "easy"],
-            daily: m === "daily",
-            done: m === "daily" && dailyDone,
-          }))}
-          onMode={(m) => {
-            if (race && m !== "race") table.leave();
-            if (m === "race") table.setProblem(null);
-            newGame(m as Mode);
-          }}
-        />
-        <div className={s.stats}>
-          <HopShow locale={locale} onClick={toggleHop} />
-          <span className={s.stat} title={t.mines}>
+    <GameShell
+      locale={locale}
+      room={{ id: "minesweeper", title: gameName("minesweeper", locale), board: true }}
+      scene="minesweeper"
+      modes={modeList.map((m) => ({
+        id: m,
+        label: m === "daily" ? t.daily : m === "race" ? o.race : t[m as "easy"],
+        daily: m === "daily",
+        done: m === "daily" && dailyDone,
+      }))}
+      mode={mode}
+      onMode={(m) => {
+        if (race && m !== "race") table.leave();
+        if (m === "race") table.setProblem(null);
+        newGame(m as Mode);
+      }}
+      stats={
+        <>
+          <Stat label={t.mines}>
             <FlagIcon />
-            <span className="sr-only">{t.mines}: </span>
             <b>{minesLeft}</b>
-          </span>
-          <span className={s.stat} title={t.time}>
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.4"
-              strokeLinecap="round"
-              aria-hidden="true"
-            >
-              <circle cx="12" cy="13" r="8" />
-              <path d="M12 9 V13 L15 15 M9 2 H15" />
-            </svg>
-            <span className="sr-only">{t.time}: </span>
+          </Stat>
+          <Stat label={t.time}>
+            <ClockIcon />
             <b>{fmtTime(elapsed)}</b>
-          </span>
-          {!race && <span
-            className={`${s.stat} ${s.scoreStat} ${combo > 1 ? s.comboHot : ""}`}
-            title={t.score}
-          >
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="currentColor"
-              aria-hidden="true"
-            >
-              <path d="M12 2 l2.9 6.3 6.9 .7 -5.2 4.6 1.5 6.8 -6.1 -3.5 -6.1 3.5 1.5 -6.8 -5.2 -4.6 6.9 -.7 z" />
-            </svg>
-            <span className="sr-only">{t.score}: </span>
-            <b>{score.toLocaleString()}</b>
-            {combo > 1 && <em className={s.comboTag}>×{combo}</em>}
-          </span>}
-        </div>
-        {/* full screen: PlayerFrame puts the exit button here, at the end of the top row */}
-        <div data-bar-audio>{audio}</div>
-        <span data-player-tools />
-      </div>
-
-      {/* ---- Hops + bubble + player strip ---- */}
-      <div className={s.hopRow} data-hop-row>
-        <Mascot mood={mood} size={40} hat={hat} />
-        <HopsBubble text={quip} more={t.moreBtn} />
-        <div className={s.playerStrip}>
-          {!race && <TeachButton label={t.teachBtn} teach={{ onClick: useTeach, disabled: board.status === "won" || board.status === "lost" }} />}
-          <span className={s.levelPill}>
-            {t.level} <b>{lvl.level}</b>
-          </span>
-          <span className={s.xpBar} aria-hidden="true">
-            <span
-              style={{ width: `${Math.round((lvl.into / lvl.need) * 100)}%` }}
-            />
-          </span>
-          {profile && profile.streak > 1 && (
-            <span className={s.streakPill} title={t.streak}>
-              🔥 {profile.streak}
-            </span>
+          </Stat>
+          {!race && (
+            <Stat label={t.score} hot={combo > 1}>
+              <span aria-hidden="true">★</span>
+              <b>{score.toLocaleString()}</b>
+              {combo > 1 && <em className={s.comboTag}>×{combo}</em>}
+            </Stat>
           )}
-          <HopHide locale={locale} onClick={toggleHop} />
-        </div>
-      </div>
-
-      {/* ---- The lake ---- */}
-      <div ref={stage} className={`${s.stage} ${shake ? s.shake : ""}`}>
-        <div className={s.water} aria-hidden="true">
-          <SceneBackdrop scene="minesweeper" />
-        </div>
-        <div className={s.progress} aria-hidden="true">
-          <span style={{ width: `${progress}%` }} />
-        </div>
-        <div
-          className={s.board}
-          style={
-            { "--cols": board.cols, "--rows": board.rows, ...(hideGrid ? { filter: "blur(10px)" } : {}) } as CSSProperties
-          }
-          aria-hidden={hideGrid || undefined}
-          role="grid"
-          aria-label="Minesweeper"
-          aria-rowcount={board.rows}
-          aria-colcount={board.cols}
-          onKeyDown={onKey}
-          onContextMenu={(e) => e.preventDefault()}
-        >
-          {board.cells.map((cell, i) => {
-            const r = Math.floor(i / board.cols) + 1;
-            const c = (i % board.cols) + 1;
-            const state = cell.open
-              ? cell.mine
-                ? boom === i
-                  ? "boom"
-                  : "mine"
-                : "open"
-              : cell.flag
-                ? "flag"
-                : "pad";
-            const over = board.status === "lost";
-            const label = `${t.cell(r, c)}${cell.flag ? `, ${t.flag}` : ""}${cell.open && !cell.mine ? `, ${cell.adj || "0"}` : ""}`;
-            return (
-              <button
-                key={i}
-                ref={(el) => {
-                  tiles.current[i] = el;
-                }}
-                type="button"
-                role="gridcell"
-                tabIndex={i === focus ? 0 : -1}
-                aria-label={label}
-                className={`${s.tile} ${lessonCls(i)}`}
-                data-tag={
-                  lesson && lesson.src.length === 2
-                    ? lesson.src[0] === i
-                      ? "A"
-                      : lesson.src[1] === i
-                        ? "B"
-                        : undefined
-                    : undefined
-                }
-                data-state={state}
-                data-n={cell.open ? cell.adj : undefined}
-                data-alt={
-                  (Math.floor(i / board.cols) + (i % board.cols)) % 2 === 1
-                    ? ""
-                    : undefined
-                }
-                style={
-                  {
-                    "--delay": `${delays[i] ?? 0}ms`,
-                    "--mine-delay": `${boom !== null && cell.mine && i !== boom ? 200 + ((i * 53) % 900) : 0}ms`,
-                  } as CSSProperties
-                }
-                onPointerDown={onDown(i)}
-                onPointerUp={onUp(i)}
-                onPointerMove={onMove}
-                onPointerLeave={clearTimer}
-                onContextMenu={(e) => {
-                  e.preventDefault();
-                  doFlag(i);
-                }}
-              >
-                {cell.flag && !cell.open && (
-                  <span className={s.flag}>
-                    <Buoy />
-                  </span>
-                )}
-                {cell.flag && over && !cell.mine && <span className={s.wrongFlag} aria-hidden="true" />}
-                {cell.open && !cell.mine && cell.adj > 0 && (
-                  <span className={s.num}>{cell.adj}</span>
-                )}
-                {cell.open && cell.mine && (
-                  <span className={s.puffer}>
-                    <Puffer angry={boom === i} />
-                  </span>
-                )}
-              </button>
-            );
-          })}
-        </div>
-        <Particles ref={particles} />
-        <div className={s.popups} aria-hidden="true">
-          {popups.map((p) => (
-            <span
-              key={p.id}
-              className={`${s.popup} ${p.big ? s.popupBig : ""}`}
-              style={{ left: p.x, top: p.y }}
-            >
-              {p.text}
-            </span>
-          ))}
-        </div>
-        {ringFlash && (
-          <div className={s.ringFlash} role="status">
-            <LifeRing size={56} />
-            <strong>{t.lifeRingUsed}</strong>
-          </div>
-        )}
-
-        {race &&
-          !raceEnd &&
-          (table.phase !== "live" ? (
+        </>
+      }
+      mood={mood}
+      quip={quip}
+      profile={profile}
+      onProfile={setProfile}
+      stageRef={stage}
+      shake={shake}
+      progress={progress}
+      end={end}
+      help={race ? t.race.help : mode === "daily" && dailyDone && board.status !== "playing" ? t.dailyDone : t.hint}
+      lesson={race ? null : (lesson?.text ?? null)}
+      teach={race ? null : { onClick: useTeach, disabled: board.status === "won" || board.status === "lost" }}
+      overlay={
+        race && !raceEnd ? (
+          table.phase !== "live" ? (
             <OnlineOverlay table={table} locale={locale} game="minesweeper" />
           ) : (
             <RaceCountdown table={table} locale={locale} game="minesweeper" />
-          ))}
-        {race && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
-        {race && raceEnd && profile && peekRace && (
-          <PeekBar floating locale={locale} onBack={() => setPeekRace(false)} primary={raceEnd.primary} />
-        )}
-        {race && raceEnd && profile && !peekRace && (
-          <div className={`${s.end} ${s.endSheet}`} role="dialog" aria-label={raceEnd.title}>
-            <div className={`${s.card} ${s.endCard}`} data-result={raceEnd.result === "won" ? "won" : "lost"}>
-              <Mascot
-                mood={raceEnd.result === "won" ? "win" : raceEnd.result === "lost" ? "lost" : "think"}
-                size={40}
-                hat={hat}
-              />
-              <h2 className={s.endTitle}>{raceEnd.result === "draw" && view?.reason === "draw" ? t.race.bothOut : raceEnd.title}</h2>
-              {raceEnd.body && <p className={s.endBody}>{raceEnd.body}</p>}
-              <div className={s.endGrid}>
-                {raceEnd.cells.map((c) => (
-                  <span key={c.label}>
-                    <small>{c.label}</small>
-                    <b>{c.value}</b>
-                  </span>
-                ))}
-              </div>
-              <div className={s.badges}>
-                <span className={s.xpBadge}>{t.xpGained(raceEnd.xp)}</span>
-                {raceEnd.leveled && <span className={s.hotBadge}>{t.levelUp(lvl.level)}</span>}
-                {raceEnd.hats.length > 0 && <span className={s.hatBadge}>{t.newHat}</span>}
-              </div>
-              <div className={s.endActions}>
-                {raceEnd.secondary && (
-                  <button type="button" className={s.ghost} onClick={raceEnd.secondary.onClick}>
-                    {raceEnd.secondary.label}
-                  </button>
-                )}
-                <button type="button" className={s.play} onClick={raceEnd.primary.onClick} autoFocus>
-                  {raceEnd.primary.label}
-                </button>
-              </div>
-              <SeeBoardButton locale={locale} onClick={() => setPeekRace(true)} />
-              <SponsorEndBrand locale={locale} />
+          )
+        ) : undefined
+      }
+      below={
+        <>
+          {race && <RaceStrip table={table} locale={locale} />}
+          <div className={m.dock}>
+            <div className={m.switch} role="group" aria-label={t.mode}>
+              <button type="button" aria-pressed={tapMode === "dig"} onClick={() => setTapMode("dig")}>
+                <ShovelIcon />
+                {t.dig}
+              </button>
+              <button type="button" aria-pressed={tapMode === "flag"} onClick={() => setTapMode("flag")}>
+                <FlagIcon />
+                {t.flag}
+              </button>
             </div>
+            {!race && (
+              <span className={m.clover} data-gone={ring ? undefined : true} title={t.lifeRing} aria-label={`${t.lifeRing}: ${ring ? 1 : 0}`}>
+                <Clover size={30} />
+              </span>
+            )}
           </div>
-        )}
-        {!race && showEnd && profile && endInfo && peekWin && (
-          <PeekBar floating locale={locale} onBack={() => setPeekWin(false)} primary={{ label: mode === "daily" && board.status === "won" ? t.next : t.playAgain, onClick: () => newGame(mode === "daily" && board.status === "won" ? "medium" : mode) }} />
-        )}
-        {!race && showEnd && profile && endInfo && !peekWin && (
+          {race && <OnlineBar table={table} locale={locale} showTurn={false} />}
+        </>
+      }
+    >
+      <div className={m.field}>
+        <div className={m.frame}>
           <div
-            className={`${s.end} ${s.endSheet}`}
-            role="dialog"
-            aria-label={board.status === "won" ? t.won : t.lost}
+            className={m.board}
+            style={{ "--cols": board.cols, "--rows": board.rows, ...(hideGrid ? { filter: "blur(10px)" } : {}) } as CSSProperties}
+            aria-hidden={hideGrid || undefined}
+            role="grid"
+            aria-label={gameName("minesweeper", locale)}
+            aria-rowcount={board.rows}
+            aria-colcount={board.cols}
+            onKeyDown={onKey}
+            onContextMenu={(e) => e.preventDefault()}
           >
-            <div className={`${s.card} ${s.endCard}`} data-result={board.status}>
-              <Mascot
-                mood={board.status === "won" ? "win" : "lost"}
-                size={40}
-                hat={hat}
-              />
-              <h2 className={s.endTitle}>
-                {board.status === "won" ? t.won : t.lost}
-              </h2>
-              {board.status === "won" ? (
-                <div
-                  className={s.starsRow}
-                  aria-label={`${t.stars}: ${endInfo.stars}`}
-                >
-                  {[1, 2, 3].map((k) => (
-                    <svg
-                      key={k}
-                      width="34"
-                      height="34"
-                      viewBox="0 0 24 24"
-                      className={k <= endInfo.stars ? s.starOn : s.starOff}
-                      style={{ animationDelay: `${k * 160}ms` }}
-                      aria-hidden="true"
-                    >
-                      <path
-                        d="M12 2 l2.9 6.3 6.9 .7 -5.2 4.6 1.5 6.8 -6.1 -3.5 -6.1 3.5 1.5 -6.8 -5.2 -4.6 6.9 -.7 z"
-                        fill="currentColor"
-                      />
-                    </svg>
-                  ))}
-                </div>
-              ) : (
-                <p className={s.endBody}>{t.lostBody}</p>
-              )}
-              <div className={s.endGrid}>
-                <span>
-                  <small>{t.score}</small>
-                  <b>{score.toLocaleString()}</b>
-                </span>
-                <span>
-                  <small>{t.time}</small>
-                  <b>{fmtTime(elapsed)}</b>
-                </span>
-                <span>
-                  <small>{mode === "daily" ? t.daily : t.streak}</small>
-                  <b>
-                    🔥 {mode === "daily" ? profile.dailyStreak : profile.streak}
-                  </b>
-                </span>
-              </div>
-              <div className={s.badges}>
-                <span className={s.xpBadge}>{t.xpGained(endInfo.xp)}</span>
-                {endInfo.leveled && (
-                  <span className={s.hotBadge}>{t.levelUp(lvl.level)}</span>
-                )}
-                {newBest && <span className={s.hotBadge}>{t.newBest}</span>}
-                {endInfo.hats.length > 0 && (
-                  <span className={s.hatBadge}>{t.newHat}</span>
-                )}
-              </div>
-              {profile.hats.length > 1 && (
-                <div className={s.hatPicker} role="group" aria-label={t.newHat}>
-                  {profile.hats.map((h) => (
-                    <button
-                      key={h}
-                      type="button"
-                      aria-pressed={hat === h}
-                      className={s.hatBtn}
-                      onClick={() => chooseHat(h)}
-                      title={t.hats[h]}
-                      aria-label={t.hats[h]}
-                    >
-                      <Mascot mood="idle" size={40} hat={h} />
-                    </button>
-                  ))}
-                </div>
-              )}
-              {goal && <p className={s.nextHat}>{t.nextHat(goal)}</p>}
-              <div className={s.endActions}>
-                {mode === "daily" && board.status === "won" && (
-                  <button type="button" className={s.ghost} onClick={share}>
-                    {copied ? t.copied : t.share}
-                  </button>
-                )}
+            {board.cells.map((cell, i) => {
+              const r = Math.floor(i / board.cols) + 1;
+              const c = (i % board.cols) + 1;
+              const state = cell.open ? (cell.mine ? (boom === i ? "boom" : "mine") : "open") : cell.flag ? "flag" : "pad";
+              const over = board.status === "lost";
+              const label = `${t.cell(r, c)}${cell.flag ? `, ${t.flag}` : ""}${cell.open && !cell.mine ? `, ${cell.adj || "0"}` : ""}`;
+              // a few daisies on the grass, the same squares every game of that size
+              const daisy = (i * 37 + board.cols * 11) % 23 === 0;
+              return (
                 <button
+                  key={i}
+                  ref={(el) => {
+                    tiles.current[i] = el;
+                  }}
                   type="button"
-                  className={s.play}
-                  onClick={() =>
-                    newGame(
-                      mode === "daily" && board.status === "won"
-                        ? "medium"
-                        : mode,
-                    )
+                  role="gridcell"
+                  tabIndex={i === focus ? 0 : -1}
+                  aria-label={label}
+                  className={`${m.tile} ${lessonCls(i)}`}
+                  data-tag={lesson && lesson.src.length === 2 ? (lesson.src[0] === i ? "A" : lesson.src[1] === i ? "B" : undefined) : undefined}
+                  data-state={state}
+                  data-n={cell.open ? cell.adj : undefined}
+                  data-alt={(Math.floor(i / board.cols) + (i % board.cols)) % 2 === 1 ? "" : undefined}
+                  data-daisy={daisy || undefined}
+                  style={
+                    {
+                      "--delay": `${delays[i] ?? 0}ms`,
+                      "--mine-delay": `${boom !== null && cell.mine && i !== boom ? 200 + ((i * 53) % 900) : 0}ms`,
+                      ...(daisy ? { "--dx": `${30 + ((i * 17) % 40)}%`, "--dy": `${30 + ((i * 29) % 40)}%` } : {}),
+                    } as CSSProperties
                   }
-                  autoFocus
+                  onPointerDown={onDown(i)}
+                  onPointerUp={onUp(i)}
+                  onPointerMove={onMove}
+                  onPointerLeave={clearTimer}
+                  onContextMenu={(e) => {
+                    e.preventDefault();
+                    doFlag(i);
+                  }}
                 >
-                  {mode === "daily" && board.status === "won"
-                    ? t.next
-                    : t.playAgain}
+                  {cell.flag && !cell.open && (
+                    <span className={m.flag}>
+                      <Pennant />
+                    </span>
+                  )}
+                  {cell.flag && over && !cell.mine && <span className={m.wrongFlag} aria-hidden="true" />}
+                  {cell.open && !cell.mine && cell.adj > 0 && <span className={m.num}>{cell.adj}</span>}
+                  {cell.open && cell.mine && (
+                    <span className={m.mine}>
+                      <MineIcon />
+                    </span>
+                  )}
                 </button>
-              </div>
-              <SeeBoardButton locale={locale} onClick={() => setPeekWin(true)} />
-              <SponsorEndBrand locale={locale} />
-              <EndReportLink locale={locale} />
-              <EmbedEndBrand locale={locale} />
-            </div>
+              );
+            })}
           </div>
-        )}
+        </div>
       </div>
-
-      {/* ---- Bottom controls ---- */}
-      {race && (
-        <div className={s.raceBox}>
-          <RaceStrip table={table} locale={locale} />
+      <Particles ref={particles} />
+      <div className={s.popups} aria-hidden="true">
+        {popups.map((p) => (
+          <span key={p.id} className={`${s.popup} ${p.big ? s.popupBig : ""}`} style={{ left: p.x, top: p.y }}>
+            {p.text}
+          </span>
+        ))}
+      </div>
+      {ringFlash && (
+        <div className={s.ringFlash} role="status">
+          <Clover size={56} />
+          <strong>{t.lifeRingUsed}</strong>
         </div>
       )}
-      <div className={s.bottom}>
-        <div className={`${s.modeSwitch} ${s.iconSwitch}`} role="group" aria-label={t.mode}>
-          <button
-            type="button"
-            aria-pressed={tapMode === "dig"}
-            className={s.modeBtn}
-            onClick={() => setTapMode("dig")}
-            aria-label={t.dig}
-            title={t.dig}
-          >
-            <svg
-              width="22"
-              height="22"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M14 4 L20 10 L17 13 L11 7 Z M12.5 8.5 L4 17 L7 20 L15.5 11.5" />
-            </svg>
-          </button>
-          <button
-            type="button"
-            aria-pressed={tapMode === "flag"}
-            className={s.modeBtn}
-            onClick={() => setTapMode("flag")}
-            aria-label={t.flag}
-            title={t.flag}
-          >
-            <FlagIcon />
-          </button>
-        </div>
-        
-        {!race && <span
-          className={`${s.ringSlot} ${ring ? "" : s.ringGone}`}
-          title={t.lifeRing}
-          aria-label={`${t.lifeRing}: ${ring ? 1 : 0}`}
-        >
-          <LifeRing size={30} />
-        </span>}
-        {/* no New game button: the end card has Play again, and a mode above starts a fresh board */}
-      </div>
-      {race && (
-        <div className={s.raceBox}>
-          <OnlineBar table={table} locale={locale} showTurn={false} />
-        </div>
-      )}
-      <div className={s.footerRow}>
-        <p className={s.hint}>
-          <CoachHelp />
-          {race ? t.race.help : mode === "daily" && dailyDone && board.status !== "playing"
-            ? t.dailyDone
-            : t.hint}
-        </p>
-        <div className={s.audio} data-foot-audio>{audio}</div>
-      </div>
+      {race && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
       <span className="sr-only">
         {t.best}: {best !== null ? fmtTime(best) : "-"}
       </span>
-    </div>
+    </GameShell>
   );
 }
 
-function FlagIcon({ big }: { big?: boolean }) {
-  const sz = big ? "100%" : 18;
+/** The red pennant on a wooden pole (flags on the field and the Flag button). */
+function FlagIcon() {
   return (
-    <svg width={sz} height={sz} viewBox="0 0 32 32" aria-hidden="true">
-      <ellipse cx="11" cy="28.6" rx="6.5" ry="2" fill="#06151E" opacity=".3" />
-      <path
-        d="M10.6 28.5 V4.5"
-        stroke="#4A2C10"
-        strokeWidth="3.4"
-        strokeLinecap="round"
-      />
-      <path
-        d="M10.2 28 V5"
-        stroke="#8A5A2B"
-        strokeWidth="1.4"
-        strokeLinecap="round"
-      />
-      <path
-        d="M12 5 C17.5 2.8 20 7.6 27 5.6 L24.6 11.4 L27 16.8 C20 18.8 17.5 14 12 16.2 Z"
-        fill="#FF6B2C"
-        stroke="#A8360A"
-        strokeWidth="1.3"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M12 12.4 C17.5 10.2 20 15 27 13 L27 16.8 C20 18.8 17.5 14 12 16.2 Z"
-        fill="#D9531A"
-        opacity=".55"
-      />
-      <path
-        d="M14 7.6 C16.8 6.6 18.6 8.6 21.6 8"
-        stroke="#FFD2B8"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        fill="none"
-      />
-      <circle
-        cx="10.6"
-        cy="4.4"
-        r="2.2"
-        fill="#FFC93C"
-        stroke="#A8700A"
-        strokeWidth=".8"
-      />
-      <ellipse cx="10.6" cy="27.6" rx="3.6" ry="1.4" fill="#245E12" />
+    <svg width={18} height={18} viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M6 21V3.5" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
+      <path d="M7 4h11l-2.6 4L18 12H7z" fill="#e2483c" />
     </svg>
   );
 }
-
-function LifeRing({ size }: { size: number }) {
+function Pennant() {
   return (
-    <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true">
-      <circle
-        cx="20"
-        cy="20"
-        r="14"
-        fill="none"
-        stroke="#EEF6EE"
-        strokeWidth="9"
-      />
-      <circle
-        cx="20"
-        cy="20"
-        r="14"
-        fill="none"
-        stroke="#FF6B2C"
-        strokeWidth="9"
-        strokeDasharray="11 11"
-      />
-      <circle
-        cx="20"
-        cy="20"
-        r="14"
-        fill="none"
-        stroke="#06151E"
-        strokeWidth="1.2"
-        opacity=".5"
-      />
-      <circle
-        cx="20"
-        cy="20"
-        r="9.5"
-        fill="none"
-        stroke="#06151E"
-        strokeWidth="1.2"
-        opacity=".5"
-      />
-      <circle
-        cx="20"
-        cy="20"
-        r="18.5"
-        fill="none"
-        stroke="#06151E"
-        strokeWidth="1.2"
-        opacity=".5"
-      />
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <ellipse cx="12" cy="28.4" rx="7" ry="2" fill="#3f6b22" opacity=".55" />
+      <path d="M11.5 28 V5" stroke="#5a3a1a" strokeWidth="2.6" strokeLinecap="round" />
+      <path d="M12.6 5 L27 10 L12.6 15.6 Z" fill="#e2483c" />
+      <path d="M12.6 11 L27 10 L12.6 15.6 Z" fill="#b8342a" />
     </svg>
   );
 }
-
-/** A flag on a square: a small orange marker buoy. */
-function Buoy() {
+function ShovelIcon() {
   return (
-    <svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true">
-      <ellipse cx="12" cy="19.4" rx="7.6" ry="2.4" fill="#06151e" opacity=".35" />
-      <path d="M7 18.6 Q12 3.6 17 18.6 Z" fill="#ff6b2c" />
-      <path d="M8.7 13.2 H15.3" stroke="#fffdf2" strokeWidth="2.2" />
-      <circle cx="12" cy="5.4" r="1.8" fill="#fffdf2" />
+    <svg width={20} height={20} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M14 4 L20 10 L17 13 L11 7 Z M12.5 8.5 L4 17 L7 20 L15.5 11.5" />
     </svg>
   );
 }
-
-/** The "mine": a grumpy pufferfish, puffed and spiky. */
-function Puffer({ angry }: { angry: boolean }) {
+/** A mine: a dark iron ball with studs, lit on the top left. */
+function MineIcon() {
   return (
-    <svg
-      viewBox="0 0 64 64"
-      width="100%"
-      height="100%"
-      aria-hidden="true"
-      overflow="visible"
-    >
-      <ellipse cx="33" cy="58" rx="20" ry="4" fill="#5A3A10" opacity=".25" />
-      <defs>
-        <radialGradient id={angry ? "pfA" : "pfB"} cx="38%" cy="32%" r="70%">
-          <stop offset="0%" stopColor={angry ? "#FFE3A0" : "#FFF1C4"} />
-          <stop offset="60%" stopColor={angry ? "#FFB23C" : "#FFC93C"} />
-          <stop offset="100%" stopColor={angry ? "#D9640F" : "#C9861A"} />
-        </radialGradient>
-      </defs>
-      {Array.from({ length: 14 }, (_, k) => {
-        const a = (k / 14) * Math.PI * 2;
-        const x1 = 32 + Math.cos(a) * 18;
-        const y1 = 33 + Math.sin(a) * 18;
-        const x2 = 32 + Math.cos(a) * 28;
-        const y2 = 33 + Math.sin(a) * 28;
-        return (
-          <path
-            key={k}
-            d={`M${x1} ${y1} L${x2} ${y2}`}
-            stroke="#8A4B0E"
-            strokeWidth="3"
-            strokeLinecap="round"
-          />
-        );
-      })}
-      <path d="M52 33 l9 -7 v14 z" fill="#E08A1F" />
-      <circle
-        cx="32"
-        cy="33"
-        r="20"
-        fill={`url(#${angry ? "pfA" : "pfB"})`}
-        stroke="#8A4B0E"
-        strokeWidth="1.5"
-      />
-      <ellipse cx="30" cy="42" rx="11" ry="6" fill="#FFF6DA" opacity=".8" />
-      <circle
-        cx="24"
-        cy="27"
-        r="6"
-        fill="#FFFFFF"
-        stroke="#8A4B0E"
-        strokeWidth="1.2"
-      />
-      <circle
-        cx="38"
-        cy="27"
-        r="6"
-        fill="#FFFFFF"
-        stroke="#8A4B0E"
-        strokeWidth="1.2"
-      />
-      <circle cx="25" cy="28" r="3" fill="#06151E" />
-      <circle cx="37" cy="28" r="3" fill="#06151E" />
-      <path
-        d="M18 19 l10 4 M44 19 l-10 4"
-        stroke="#5E3B1A"
-        strokeWidth="2.6"
-        strokeLinecap="round"
-      />
-      <ellipse cx="31" cy="37" rx="4" ry="3" fill="#B8323C" />
-      <circle cx="22" cy="24" r="1.4" fill="#FFFFFF" />
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <g stroke="#2a2a30" strokeWidth="2.6" strokeLinecap="round">
+        <path d="M16 3v5M16 24v5M3 16h5M24 16h5M6.8 6.8l3.5 3.5M21.7 21.7l3.5 3.5M6.8 25.2l3.5-3.5M21.7 10.3l3.5-3.5" />
+      </g>
+      <circle cx="16" cy="16" r="9.5" fill="#2f3138" />
+      <circle cx="12.6" cy="12.4" r="2.6" fill="#fff" opacity=".55" />
+    </svg>
+  );
+}
+/** The lucky clover: one save a game. */
+function Clover({ size }: { size: number }) {
+  const leaf = (r: number) => <path key={r} d="M16 16 C10 14 8 6 13 5 C15.5 4.6 16 7 16 8 C16 7 16.5 4.6 19 5 C24 6 22 14 16 16Z" fill="#4fa04a" transform={`rotate(${r} 16 16)`} />;
+  return (
+    <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M16 16 C18 22 20 26 24 29" stroke="#3f7a3a" strokeWidth="2.2" fill="none" strokeLinecap="round" />
+      {[0, 90, 180, 270].map(leaf)}
+      <circle cx="16" cy="16" r="2" fill="#7cc46a" />
     </svg>
   );
 }

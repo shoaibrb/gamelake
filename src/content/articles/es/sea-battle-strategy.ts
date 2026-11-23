@@ -41,7 +41,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Hundir la flota es el clásico juego naval de adivinar, el que mucha gente conoce por el juego de mesa Battleship o como batalla naval. En GameLake, tú escondes cinco barcos y Hops otros cinco, cada uno en un lago de 10×10, con filas de la A a la J y columnas del 1 al 10:",
+          text: "Hundir la flota es el clásico juego naval de adivinar, el que mucha gente conoce por el juego de mesa Battleship o como batalla naval. En GameLake, tú escondes cinco barcos y Hops otros cinco, cada uno en una carta náutica de 10×10, con filas de la A a la J y columnas del 1 al 10:",
         },
         {
           type: "table",
@@ -66,14 +66,14 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Imagina el lago como un tablero de ajedrez. Un barco de dos o más casillas, en horizontal o en vertical, siempre ocupa al menos una casilla oscura **y** una clara. Así que si solo disparas a las casillas oscuras, tienes garantizado tocar cada barco al menos una vez, con un máximo de **50 disparos en lugar de 100**.",
+          text: "Imagina la carta náutica como un tablero de ajedrez. Un barco de dos o más casillas, en horizontal o en vertical, siempre ocupa al menos una casilla oscura **y** una clara. Así que si solo disparas a las casillas oscuras, tienes garantizado tocar cada barco al menos una vez, con un máximo de **50 disparos en lugar de 100**.",
         },
         {
           type: "diagram",
           diagram: { kind: "seagrid", rows: CHECKER },
           alt: "Una cuadrícula de 10 por 10 con una casilla sí y otra no en turquesa, como un tablero de ajedrez, 50 casillas en total.",
           caption:
-            "Las 50 casillas turquesas: todos los barcos del lago tienen que tocar al menos una.",
+            "Las 50 casillas turquesas: todos los barcos de la carta tienen que tocar al menos una.",
         },
         {
           type: "p",
@@ -103,9 +103,9 @@ const article: TranslatedArticle = {
             heat: true,
             numbers: true,
           },
-          alt: "Un mapa de calor del lago vacío de 10 por 10. Cada casilla muestra de cuántas formas pueden cubrirla los cinco barcos: 10 en las esquinas, subiendo hasta 34 en las cuatro casillas centrales.",
+          alt: "Un mapa de calor de la carta náutica vacía de 10 por 10. Cada casilla muestra de cuántas formas pueden cubrirla los cinco barcos: 10 en las esquinas, subiendo hasta 34 en las cuatro casillas centrales.",
           caption:
-            "En un lago vacío: de cuántas formas pueden pasar los cinco barcos por cada casilla. Cuanto más naranja, más probable.",
+            "En una carta vacía: de cuántas formas pueden pasar los cinco barcos por cada casilla. Cuanto más naranja, más probable.",
         },
         {
           type: "p",

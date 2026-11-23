@@ -1,0 +1,446 @@
+/* Kite Fight "Above the Clouds" (look B of the canvas "Kite Fight: looks and screens", Shoaib 23 Nov 2026): golden hour over a
+   sea of clouds, warm cream cards with a soft blur, coral buttons, plum ink, Gabarito. The sky itself is drawn on the canvas
+   (render.ts) and fills the frame's body edge to edge. */
+.look {
+  --cz-ink: #4a2e3a;
+  --cz-sub: #8a6470;
+  --cz-card: #fff8f0;
+  --cz-line: rgba(74, 46, 58, 0.14);
+  --cz-tool: rgba(74, 46, 58, 0.07);
+  --cz-btn: linear-gradient(180deg, #f6846a, #ef6f4f);
+  --cz-btn-ink: #ffffff;
+  --cz-btn-shadow: 0 5px 0 #c4503a;
+  --cz-on: #ef6f4f;
+  --cz-on-ink: #ffffff;
+  --cz-accent: #ef6f4f;
+  --cz-card-a: #ffe9d6;
+  --cz-card-b: #fde2e4;
+  --cz-title: "Gabarito", system-ui, sans-serif;
+  --cz-num: "Gabarito", system-ui, sans-serif;
+  --cz-full-bg: #f4b48a;
+  --cz-end: #fff8f0;
+  --cz-end-shadow: 0 6px 0 #ecd2c0, 0 24px 60px rgba(70, 30, 40, 0.38);
+  --cz-star: #f2b632;
+  --cz-star-off: rgba(74, 46, 58, 0.14);
+  --cz-go-radius: 999px;
+  --surface: #fff8f0;
+  --surface-raised: #fff3e8;
+  --ink: #4a2e3a;
+  --ink-muted: #8a6470;
+  --splash: #ef6f4f;
+  --splash-text: #ffffff;
+  background: linear-gradient(180deg, #fbd9a6, #f4b48a);
+  color: #4a2e3a;
+  font-family: "Gabarito", system-ui, sans-serif;
+}
+
+/* No box inside the frame: the bar is the frame's top strip and the sky runs to its other three edges, rounded like every game
+   on the page, square in full screen (.look.look sets --scene-radius: 0 there). */
+.frame.frame {
+  padding: 0;
+  gap: 0;
+  border-radius: var(--scene-radius, 17px);
+}
+:global(html.gl-full) .frame.frame {
+  padding: 0;
+}
+.frame.frame > :first-child {
+  padding: calc(env(safe-area-inset-top) + 10px) max(clamp(8px, 2vw, 18px), env(safe-area-inset-right)) 10px
+    max(clamp(8px, 2vw, 18px), env(safe-area-inset-left));
+}
+.field {
+  align-items: stretch;
+  justify-content: stretch;
+  padding: 0;
+}
+.stage {
+  container-type: inline-size;
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 420px;
+  overflow: hidden;
+  background: #f4b48a;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.stage[data-play] {
+  cursor: crosshair;
+}
+.sky {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.over {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  overflow: auto;
+  background: rgba(90, 44, 60, 0.22);
+}
+.over > * {
+  margin: auto;
+}
+
+/* the start card floats over the live sky */
+.card {
+  position: relative;
+  width: min(440px, 100%);
+  max-height: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  border-radius: 26px;
+  background: #fff8f0;
+  box-shadow: 0 6px 0 #ecd2c0, 0 22px 50px rgba(70, 30, 40, 0.35);
+}
+.card .cardIn > * {
+  position: relative;
+  inset: auto;
+}
+.cardIn {
+  position: relative;
+  padding: 12px;
+  /* the start card lays itself out for this card's width, not the whole frame's */
+  container-type: inline-size;
+}
+.hero {
+  display: grid;
+  place-items: center;
+  animation: bob 3.2s ease-in-out infinite;
+  filter: drop-shadow(10px 16px 10px rgba(110, 50, 60, 0.22));
+}
+@keyframes bob {
+  50% {
+    transform: translateY(-6px) rotate(-3deg);
+  }
+}
+.picker {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pickLabel {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cz-sub);
+}
+.shapes {
+  display: flex;
+  gap: 8px;
+}
+.shape {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 4px 8px;
+  border-radius: 16px;
+  border: 1.5px solid var(--cz-line);
+  background: #fffdf9;
+  color: var(--cz-ink);
+  font: 700 13px/1.1 var(--cz-title);
+  cursor: pointer;
+}
+.shape[data-on] {
+  border-color: #ef6f4f;
+  box-shadow: 0 0 0 2px #ef6f4f inset;
+}
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  justify-content: center;
+}
+.swatch {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 0;
+  cursor: pointer;
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.18);
+}
+.swatch[data-on] {
+  box-shadow: 0 0 0 3px #fff8f0, 0 0 0 5px #4a2e3a;
+}
+.shape:focus-visible,
+.swatch:focus-visible,
+.pull:focus-visible {
+  outline: 3px solid #4a2e3a;
+  outline-offset: 2px;
+}
+
+/* ---------- the HUD on the sky ---------- */
+.board {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 232px;
+  padding: 10px 12px 8px;
+  border-radius: 18px;
+  background: rgba(255, 248, 240, 0.86);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 8px 24px rgba(110, 50, 60, 0.18);
+  pointer-events: none;
+}
+.boardHead {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8a6470;
+  margin-bottom: 4px;
+}
+.board ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.board li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 27px;
+  padding: 0 6px;
+  border-radius: 9px;
+  font-weight: 700;
+  font-size: 14px;
+}
+.board li[data-me] {
+  background: rgba(239, 111, 79, 0.14);
+}
+.board li i {
+  width: 11px;
+  height: 11px;
+  box-shadow: 0 0 0 1px rgba(74, 46, 58, 0.35);
+  transform: rotate(45deg);
+  border-radius: 2px;
+  flex: none;
+}
+.bRank {
+  width: 20px;
+  flex: none;
+  color: #8a6470;
+  font-variant-numeric: tabular-nums;
+}
+.bName {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bLen {
+  font-variant-numeric: tabular-nums;
+}
+.mini {
+  position: absolute;
+  right: max(12px, env(safe-area-inset-right));
+  bottom: max(12px, env(safe-area-inset-bottom));
+  width: 124px;
+  height: 124px;
+  border-radius: 50%;
+  box-shadow: 0 8px 20px rgba(110, 50, 60, 0.25);
+  pointer-events: none;
+}
+.feed {
+  position: absolute;
+  left: max(12px, env(safe-area-inset-left));
+  bottom: max(14px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  pointer-events: none;
+  max-width: 60%;
+}
+.feed div {
+  background: rgba(255, 248, 240, 0.9);
+  color: #4a2e3a;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 6px 13px;
+  border-radius: 14px;
+  box-shadow: 0 6px 16px rgba(110, 50, 60, 0.16);
+  animation: feed 2.8s forwards;
+}
+@keyframes feed {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  10% {
+    opacity: 1;
+    transform: none;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.pull {
+  position: absolute;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: calc(max(16px, env(safe-area-inset-bottom)) + 10px);
+  width: 86px;
+  height: 86px;
+  border-radius: 50%;
+  border: 4px solid rgba(255, 255, 255, 0.9);
+  background: radial-gradient(circle at 35% 30%, #f9967c, #ef6f4f 60%, #d45a3d);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  font: 800 14px/1 var(--cz-title);
+  box-shadow: 0 8px 20px rgba(150, 60, 40, 0.38);
+  touch-action: none;
+  z-index: 4;
+}
+.pull svg {
+  width: 26px;
+  height: 26px;
+}
+.pull[data-on] {
+  transform: scale(0.93);
+  background: radial-gradient(circle at 35% 30%, #ffb59f, #f6846a 60%, #e0654a);
+}
+.tip {
+  position: absolute;
+  left: 50%;
+  top: 12px;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(74, 46, 58, 0.72);
+  color: #fff8f0;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: tip 7s forwards;
+}
+@keyframes tip {
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ---------- finding a sky ---------- */
+.finding {
+  width: min(380px, 100%);
+  padding: 22px 24px 22px;
+  border-radius: 26px;
+  background: #fff8f0;
+  text-align: center;
+  box-shadow: 0 6px 0 #ecd2c0, 0 22px 50px rgba(70, 30, 40, 0.35);
+}
+.finding h2 {
+  margin: 0 0 8px;
+  font-size: 26px;
+  line-height: 1.1;
+  color: #ef6f4f;
+}
+.finding ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 16px;
+  color: #8a6470;
+}
+.finding li {
+  opacity: 0.35;
+  transition: opacity 0.3s;
+}
+.finding li[data-on] {
+  opacity: 1;
+  color: #4a2e3a;
+}
+.flyer {
+  display: grid;
+  place-items: center;
+  margin: 0 auto 6px;
+  animation: soar 2.2s ease-in-out infinite;
+}
+@keyframes soar {
+  0%,
+  100% {
+    transform: translate(-10px, 4px) rotate(-8deg);
+  }
+  50% {
+    transform: translate(10px, -6px) rotate(8deg);
+  }
+}
+
+/* quick emotes (and typed chat in party rooms) at the bottom left, above the feed */
+.talk {
+  position: absolute;
+  left: max(12px, env(safe-area-inset-left));
+  bottom: 120px;
+  z-index: 6;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  --surface-raised: rgba(255, 248, 240, 0.95);
+  --surface: rgba(74, 46, 58, 0.06);
+  --ink: #4a2e3a;
+  --ink-muted: #8a6470;
+  --line: rgba(74, 46, 58, 0.16);
+}
+
+@container (max-width: 640px) {
+  .board {
+    display: none;
+  }
+  .mini {
+    top: 10px;
+    bottom: auto;
+    right: 10px;
+    width: 92px;
+    height: 92px;
+  }
+  .feed div {
+    font-size: 13px;
+  }
+  .tip {
+    top: auto;
+    bottom: 120px;
+    white-space: normal;
+    width: max-content;
+    max-width: 80%;
+    text-align: center;
+  }
+  .talk {
+    bottom: 110px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero,
+  .flyer,
+  .feed div {
+    animation: none;
+  }
+}

@@ -9,6 +9,8 @@ import {
   type CSSProperties,
 } from "react";
 import type { Locale } from "@/lib/i18n";
+import { ROOM_STRINGS } from "../shared/cardroom/strings";
+import { gameName } from "@/lib/gameNames";
 import { GameShell, Stat, type EndCard } from "../shared/GameShell";
 import { chrome, vsStrings } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
@@ -925,6 +927,32 @@ export function Ludo({ locale }: { locale: Locale }) {
   return (
     <GameShell
       locale={locale}
+      room={{
+        id: "ludo",
+        title: gameName("ludo", locale),
+        board: true,
+        options: online
+          ? undefined
+          : [
+              {
+                label: ROOM_STRINGS[locale].players,
+                items: [2, 3, 4].map((n) => ({ id: String(n), label: String(n) })),
+                value: String(count),
+                onPick: (id) => {
+                  countRef.current = Number(id);
+                  setCount(Number(id));
+                },
+              },
+            ],
+        onPlay: online
+          ? undefined
+          : (md) => {
+              toSetup(md as AnyVsMode);
+              begin();
+            },
+        inPlay: phase !== "setup" && phase !== "over",
+        ask: phase === "setup" && !online,
+      }}
       scene="2048"
       modes={modes}
       mode={mode}
@@ -974,56 +1002,6 @@ export function Ludo({ locale }: { locale: Locale }) {
           end ? null : (
             <OnlineOverlay table={table} locale={locale} game="ludo" />
           )
-        ) : phase === "setup" ? (
-          <div className={s.setupLayer}>
-            <div className={s.setup} role="dialog" aria-label={t.setupTitle}>
-              <h2>{t.setupTitle}</h2>
-              <p>{mode === "2p" ? t.setupFriends : t.setupBots}</p>
-              <div className={s.counts} role="group" aria-label={t.setupTitle}>
-                {[2, 3, 4].map((n) => (
-                  <button
-                    key={n}
-                    type="button"
-                    aria-pressed={count === n}
-                    className={s.countBtn}
-                    onClick={() => {
-                      countRef.current = n;
-                      setCount(n);
-                      sfx.tap();
-                      setGame(
-                        newGame(
-                          SEATS[n].map((seat, i) => ({
-                            seat,
-                            kind: mode === "2p" || i === 0 ? "human" : "bot",
-                            char: i,
-                          })),
-                        ),
-                      );
-                    }}
-                  >
-                    <b>{t.players(n)}</b>
-                    <span className={s.faces}>
-                      {Array.from({ length: n }, (_, i) => (
-                        <span
-                          key={i}
-                          className={s.face0}
-                          title={mode === "2p" ? t.player(i + 1) : t.names[i]}
-                        >
-                          <TokenArt char={i} />
-                        </span>
-                      ))}
-                    </span>
-                    <small>
-                      {mode === "2p" ? "" : t.names.slice(0, n).join(" · ")}
-                    </small>
-                  </button>
-                ))}
-              </div>
-              <button type="button" className={s.go} onClick={begin} autoFocus>
-                {t.start}
-              </button>
-            </div>
-          </div>
         ) : null
       }
     >

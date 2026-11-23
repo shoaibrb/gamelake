@@ -3,11 +3,10 @@
 import { myBall as myBallLook } from "./myBall";
 import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as RPointerEvent } from "react";
 import type { Locale } from "@/lib/i18n";
-import { useTableSize } from "../../cards/useTableSize";
-import { GameShell, Stat, type EndCard } from "../../shared/GameShell";
+import { GameShell, type EndCard } from "../../shared/GameShell";
 import { chrome } from "../../shared/gameStrings";
 import type { Mood } from "../../shared/Mascot";
-import { EmoteBubble, OnlineBar, OnlineOverlay } from "../../shared/Online";
+import { EmoteBubble, OnlineBar, OnlineOverlay, useOnlineClose } from "../../shared/Online";
 import { onlineStrings } from "../../shared/onlineStrings";
 import { Particles, type ParticlesHandle } from "../../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../../shared/profile";
@@ -18,8 +17,8 @@ import { useTable } from "../../shared/useTable";
 import { golfStrings, vsParText } from "../strings";
 import { courseMusic, golfSfx } from "./audio";
 import { bestShot, distField, type Field } from "./brain";
-import { ANG, HZ, POW, angOf, heightAt, type Hole } from "./engine";
-import { lookPoint } from "./Lake";
+import { ANG, HZ, POW, angOf, heightAt, starsFor, type Hole } from "./engine";
+import { courseBest, lookPoint } from "./Lake";
 import {
   ARMED,
   PARTY_STROKES,
@@ -32,7 +31,11 @@ import {
   type PartySnap,
   type PItem,
 } from "./party";
-import { LakeScene } from "./scene";
+import type { LakeScene } from "./scene";
+import { useBoxSize, useCozy } from "../../shared/cozy/Cozy";
+import { GolfBar, GolfStart, HoleSign, ScoreTicket, golfCss as gs, golfEnd, golfLook, golfOnline, golfRoot, useGolfFont, type StartPick } from "../frame/GolfFrame";
+import { saveCourse } from "./coursePref";
+import { frameStrings } from "../frame/strings";
 import { COURSES, courseNames, isCourse, type CourseId } from "./courses";
 import { lakeStrings } from "./strings";
 import s from "./lake.module.css";
@@ -95,19 +98,22 @@ export function LakeParty({ locale, start, onSwitch, course = "lily" }: { locale
   const gustTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [ready, setReady] = useState(false);
   const [no3d, setNo3d] = useState(false);
-  const [full, setFull] = useState(false);
-  const [fullTop, setFullTop] = useState(0);
   const [ahead, setAhead] = useState(false);
   const [emote, setEmote] = useState<{ text: string; mine: boolean; key: number } | null>(null);
   const [holesOpt, setHolesOpt] = useState(9);
 
-  const wrap = useRef<HTMLDivElement>(null);
+  const ctl = useCozy();
+  const full = ctl.full;
+  useGolfFont();
+  const body = useRef<HTMLDivElement>(null);
+  /** The 3D scene's class, loaded after the first paint (three.js never sits in the page's first scripts). */
+  const SceneC = useRef<typeof LakeScene | null>(null);
   const field = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const particles = useRef<ParticlesHandle>(null);
   const tags = useRef<(HTMLDivElement | null)[]>([]);
-  const size = useTableSize(wrap, true);
+  const size = useBoxSize(body);
   const scn = useRef<LakeScene | null>(null);
 
   const g = useRef({
@@ -261,12 +267,19 @@ export function LakeParty({ locale, start, onSwitch, course = "lily" }: { locale
       if (code) void table.join(code.toUpperCase());
     } else startHops(9);
     let cancelled = false;
-    const id = window.setTimeout(() => {
+    const sceneMod = import("./scene");
+    const id = window.setTimeout(async () => {
+      try {
+        SceneC.current = (await sceneMod).LakeScene;
+      } catch {
+        if (!cancelled) setNo3d(true);
+        return;
+      }
       if (cancelled || !canvas.current) return;
       try {
         const low = (navigator.hardwareConcurrency ?? 8) <= 3;
         PCID = start === "online" ? "lily" : course;
-        scn.current = new LakeScene(canvas.current, crs(), { low, theme: COURSES[PCID].theme });
+        scn.current = new SceneC.current(canvas.current, crs(), { low, theme: COURSES[PCID].theme });
         scn.current.skinBalls(g.current.seat, myBallLook());
         setReady(true);
       } catch {
@@ -284,22 +297,6 @@ export function LakeParty({ locale, start, onSwitch, course = "lily" }: { locale
   useEffect(() => {
     setMusicTrack(courseMusic(PCID));
     return () => setMusicTrack(null);
-  }, []);
-  useEffect(() => {
-    const html = document.documentElement;
-    const check = () => {
-      const on = html.classList.contains("gl-full");
-      setFull(on);
-      if (on) requestAnimationFrame(() => setFullTop(Math.round(field.current?.getBoundingClientRect().top ?? 0)));
-    };
-    check();
-    const mo = new MutationObserver(check);
-    mo.observe(html, { attributes: true, attributeFilter: ["class"] });
-    window.addEventListener("gl-relayout", check);
-    return () => {
-      mo.disconnect();
-      window.removeEventListener("gl-relayout", check);
-    };
   }, []);
 
   /* ---------------- actions ---------------- */
@@ -541,7 +538,7 @@ export function LakeParty({ locale, start, onSwitch, course = "lily" }: { locale
         setMusicTrack(courseMusic(PCID));
         sc.dispose();
         const low = (navigator.hardwareConcurrency ?? 8) <= 3;
-        scn.current = new LakeScene(canvas.current, crs(), { low, theme: COURSES[PCID].theme });
+        scn.current = new SceneC.current!(canvas.current, crs(), { low, theme: COURSES[PCID].theme });
         scn.current.skinBalls(gg.seat, myBallLook());
         scn.current.setSize(gg.w, gg.h, window.devicePixelRatio || 1);
         setShown(PCID);
@@ -651,14 +648,9 @@ export function LakeParty({ locale, start, onSwitch, course = "lily" }: { locale
   }, [ready, onHole, onEvents, followCam, finishHops]);
 
   /* ---------------- size ---------------- */
-  const phone = size.w > 0 && size.w < 560;
-  const compact = full && phone;
-  const fieldW = Math.max(260, size.w);
-  const fieldH = full
-    ? Math.max(320, size.avail - fullTop - 60)
-    : phone
-      ? Math.max(380, Math.min(Math.round(fieldW * 1.32), size.avail - 230))
-      : Math.max(380, Math.min(Math.round(fieldW * 0.66), size.avail - 250, 680));
+  // the course fills the frame's body under the bar, edge to edge
+  const fieldW = Math.max(200, size.w);
+  const fieldH = Math.max(200, size.h);
   useEffect(() => {
     const sc = scn.current;
     if (!sc || !ready) return;
@@ -890,6 +882,36 @@ export function LakeParty({ locale, start, onSwitch, course = "lily" }: { locale
   const holeIdx = hud ? (g.current.snap?.holes[hud.i] ?? 0) : 0;
   const status = !hud ? "" : hud.frozen ? pt.frozen : hud.fog ? pt.fogged : hud.tiny && !hud.done ? pt.tinyCup : hud.mud && !hud.done ? pt.mudded : hud.done && hud.ph === "play" ? pt.watching : "";
 
+  const f = frameStrings(locale);
+  const toMenu = () => {
+    if (online) table.leave();
+    onSwitch("menu");
+  };
+  useOnlineClose(toMenu);
+  // Menu lays the course map over the party (Shoaib, 22 Nov 2026): ✕ / Escape go back to it; a pick leaves the party first
+  const [peek, setPeek] = useState(false);
+  const [peekCourse, setPeekCourse] = useState<CourseId>(course);
+  const openPeek = () => {
+    setPeekCourse(course);
+    setPeek(true);
+  };
+  const pickFromPeek = (m: StartPick) => {
+    setPeek(false);
+    if (online) table.leave();
+    saveCourse(peekCourse);
+    onSwitch(m);
+  };
+  const timeLeft = hud && hud.ph === "play" ? `${Math.floor(hud.left / 60)}:${String(hud.left % 60).padStart(2, "0")}` : "–";
+  const sub = `${lt.course} · ${online ? o.online : f.party}`;
+  // the end card: everyone's places, from the last snapshot
+  const fin = g.current.snap;
+  const places = fin
+    ? Array.from({ length: fin.st.length }, (_, k) => ({ k, total: fin.st[k].reduce((a, b) => a + b, 0) }))
+        .sort((a, b) => a.total - b.total || a.k - b.k)
+        .map((x) => ({ name: nameOf(x.k), color: COLORS[x.k % COLORS.length], total: x.total, me: x.k === seat }))
+    : undefined;
+  const endSkin = golfEnd(locale, { kicker: `${f.party} · ${lt.course}`, places });
+
   return (
     <GameShell
       locale={locale}
@@ -911,34 +933,47 @@ export function LakeParty({ locale, start, onSwitch, course = "lily" }: { locale
           onSwitch(m);
         }
       }}
-      stats={
-        <>
-          <Stat label={t.hole}>
-            <span aria-hidden="true">⛳</span>
-            <b>{hud ? `${hud.i + 1}/${hud.n}` : "–"}</b>
-          </Stat>
-          <Stat label="⏱" hot={!!hud && hud.ph === "play" && hud.left <= 15}>
-            <span aria-hidden="true">⏱</span>
-            <b>{hud && hud.ph === "play" ? `${Math.floor(hud.left / 60)}:${String(hud.left % 60).padStart(2, "0")}` : "–"}</b>
-          </Stat>
-          <Stat label={t.strokes}>
-            <span className={s.statLabel}>{compact ? "🏌" : t.strokes}</span>
-            <b>{hud ? hud.cur[seat] : 0}</b>
-          </Stat>
-        </>
-      }
+      hideModes
+      stats={null}
+      edge
+      noCoach
+      noAudio
+      hopInside
+      look={golfLook}
       mood={mood}
       quip={quip}
       profile={profile}
       onProfile={setProfile}
       stageRef={stage}
       end={online ? onlineEnd : end}
+      endSkin={endSkin}
       help={pt.help}
       teach={null}
-      overlay={online && !onlineEnd ? <OnlineOverlay table={table} locale={locale} game="minigolf" /> : undefined}
-      below={online ? <OnlineBar table={table} locale={locale} colors={COLORS} showTurn={false} /> : undefined}
+      overlay={online && !onlineEnd ? <OnlineOverlay table={table} locale={locale} game="minigolf" look={golfOnline} /> : undefined}
+      below={online && !full ? <OnlineBar table={table} locale={locale} colors={COLORS} showTurn={false} /> : undefined}
     >
-      <div ref={wrap} className={s.wrap}>
+      <div {...ctl.rootProps} className={golfRoot}>
+        <GolfBar locale={locale} title="MINI GOLF" sub={sub} onMenu={openPeek} track={lt.course} full={full} onFull={ctl.toggleFull} />
+        <div ref={body} className={gs.body}>
+        {peek && (
+          <GolfStart
+            key={peekCourse}
+            locale={locale}
+            course={peekCourse}
+            diff="easy"
+            onCourse={setPeekCourse}
+            onClose={() => setPeek(false)}
+            onPick={pickFromPeek}
+            dailyDone={false}
+            online={!embedded}
+            best={courseBest(peekCourse)}
+            stars={(id) => {
+              const b = courseBest(id);
+              const hs = COURSES[id].holes;
+              return b === null ? 0 : starsFor(b, hs.reduce((a, h) => a + h.par, 0), hs.length);
+            }}
+          />
+        )}
         <div
           ref={field}
           className={s.field}
@@ -957,6 +992,12 @@ export function LakeParty({ locale, start, onSwitch, course = "lily" }: { locale
             <div className={s.loading}>
               <p>{lt.no3d}</p>
             </div>
+          )}
+          {ready && hud && (
+            <>
+              <HoleSign n={hud.i + 1} label={`${t.hole} ${hud.i + 1}/${hud.n}`} line={fieldW >= 560 ? `${lt.holes[holeIdx]} · ${t.par} ${crs()[holeIdx]?.par ?? ""}` : `${t.par} ${crs()[holeIdx]?.par ?? ""}`} />
+              <ScoreTicket a={{ label: t.strokes, value: hud.cur[seat] ?? 0 }} b={{ label: f.time, value: timeLeft, hot: hud.ph === "play" && hud.left <= 15 }} />
+            </>
           )}
           {/* name tags */}
           {Array.from({ length: n }, (_, k) => (
@@ -1048,6 +1089,7 @@ export function LakeParty({ locale, start, onSwitch, course = "lily" }: { locale
             </div>
           )}
         </div>
+      </div>
       </div>
       {online && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
       <Particles ref={particles} />

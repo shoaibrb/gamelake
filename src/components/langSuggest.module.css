@@ -1,0 +1,90 @@
+/* "Prefer Dutch?" card: above the tab bar on phones, the bottom-right corner on computers (Shoaib picked C, 22 Nov 2026). */
+.card {
+  position: fixed;
+  z-index: 30;
+  right: 24px;
+  bottom: 24px;
+  width: 360px;
+  box-sizing: border-box;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-radius: var(--radius-lg, 16px);
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  color: var(--ink);
+  animation: rise 180ms ease-out;
+}
+.top {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.globe {
+  flex: none;
+  margin-top: 2px;
+  color: var(--splash);
+}
+.title {
+  display: block;
+  font: 700 16px/22px var(--font-sans, system-ui), sans-serif;
+}
+.body {
+  display: block;
+  font: 400 14px/20px var(--font-sans, system-ui), sans-serif;
+  color: var(--ink-muted);
+}
+.buttons {
+  display: flex;
+  gap: 8px;
+}
+.go,
+.stay {
+  flex: 1;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
+  border-radius: var(--radius-md, 12px);
+  font: 700 14px/18px var(--font-sans, system-ui), sans-serif;
+  text-align: center;
+  cursor: pointer;
+}
+.go {
+  background: var(--splash);
+  color: #0f1826;
+  text-decoration: none;
+}
+.stay {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-weight: 600;
+}
+.go:focus-visible,
+.stay:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--surface-raised), 0 0 0 6px var(--splash);
+}
+@media (max-width: 640px) {
+  .card {
+    left: 12px;
+    right: 12px;
+    width: auto;
+    bottom: calc(76px + env(safe-area-inset-bottom));
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    animation: none;
+  }
+}

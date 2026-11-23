@@ -8,10 +8,10 @@ const classic = [
   "aaaaaaaaaaaa",
   "ffffffffffff",
   "ffffffffffff",
-  "cccccccccccc",
-  "cccccccccccc",
   "bbbbbbbbbbbb",
   "bbbbbbbbbbbb",
+  "cccccccccccc",
+  "cccccccccccc",
 ];
 
 const article: Article = {
@@ -48,7 +48,7 @@ const article: Article = {
           },
           alt: "A field of eight full rows of bricks: two pink rows at the top, then two orange, two green and two yellow at the bottom, with the ball and the paddle below them.",
           caption:
-            "The original eight-row layout (two rows each of four colours), drawn with GameLake's chrome bricks.",
+            "The original eight-row layout (two rows each of four colours), drawn with GameLake's café bricks.",
         },
         {
           type: "p",
@@ -115,7 +115,7 @@ const article: Article = {
             [
               "Rows of coloured bricks",
               "1976",
-              "Glossy chrome bricks in neon colours",
+              "Soft pastel bricks, each colour with its own shape",
             ],
             ["More than one ball", "1978", "Three balls power-up"],
             [

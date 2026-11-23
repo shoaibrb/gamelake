@@ -226,7 +226,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "[GameLake'in XOX'unda](/tr/oyunlar/xox/) sen mercan rengi X'le, Hops turkuaz O ile oynar ve her oyundan sonra ilk hamle el değiştirir; böylece her açılışın iki tarafını da çalışırsın. **Kolay**'da Hops çoğu zaman rastgele bir hamle yapar, **Orta**'da hamlelerin yaklaşık dörtte biri rastgeledir; bu rehberdeki tuzakların işe yaradığı seviyeler bunlardır. **Zor** her pozisyonu arar, yani orada berabere kalmak kusursuz savunduğun anlamına gelir. Kenar açılışını bir arkadaşında denemek için **2 oyuncu**'yu da seçebilirsin.",
+          text: "[GameLake'in XOX'unda](/tr/oyunlar/xox/) sen beyaz tebeşir X'le, Hops sarı tebeşir O ile oynar ve her oyundan sonra ilk hamle el değiştirir; böylece her açılışın iki tarafını da çalışırsın. **Kolay**'da Hops çoğu zaman rastgele bir hamle yapar, **Orta**'da hamlelerin yaklaşık dörtte biri rastgeledir; bu rehberdeki tuzakların işe yaradığı seviyeler bunlardır. **Zor** her pozisyonu arar, yani orada berabere kalmak kusursuz savunduğun anlamına gelir. Kenar açılışını bir arkadaşında denemek için **2 oyuncu**'yu da seçebilirsin.",
         },
       ],
     },

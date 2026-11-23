@@ -1,0 +1,309 @@
+/* 101 Okey: Okey's table layout (okey.module.css) with the melds in the middle as one lane a player: Pip on top, Shelly
+   and Hops either side of the stack, you nearest the rack, where your opening is put together (approved canvas, 23 Nov 2026). */
+.game {
+  --felt-tint: #6a3c5c;
+}
+
+/* the table: lanes in a grid between the two top piles */
+.board {
+  position: absolute;
+  inset: 0 calc(max(var(--side), var(--ttw) + 24px) + 18px) 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  grid-template-areas:
+    "l2 l2 l2"
+    "l3 mid l1"
+    "l0 l0 l0";
+  gap: 8px;
+  padding: 8px 0;
+  box-sizing: border-box;
+}
+.lane2 {
+  grid-area: l2;
+}
+.lane3 {
+  grid-area: l3;
+}
+.lane1 {
+  grid-area: l1;
+}
+.lane0 {
+  grid-area: l0;
+}
+.mid {
+  grid-area: mid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--ttw) * 0.4);
+  padding: 0 6px;
+  --tw: var(--ttw);
+  --th: var(--tth);
+}
+.lane {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px 6px 6px;
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-sizing: border-box;
+  transition:
+    border-color 0.25s,
+    box-shadow 0.25s;
+}
+.laneTurn {
+  border-color: var(--pc);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--pc) 40%, transparent);
+}
+.laneMe {
+  background: rgba(242, 193, 78, 0.07);
+  border-color: rgba(242, 193, 78, 0.35);
+}
+.laneMe.laneTurn {
+  border-color: #f2c14e;
+}
+.laneHead {
+  flex: none;
+  width: 96px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+}
+.laneAvatar {
+  width: 38px;
+  height: 38px;
+}
+.laneWho {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.2;
+  color: #fff;
+}
+.laneWho b {
+  max-width: 92px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 800 13px var(--font-sans);
+}
+.laneMeta {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.badge {
+  padding: 0 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #e8dcc4;
+  font: 800 10px/1.6 var(--font-sans);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.badgeOn {
+  background: #1f6b45;
+  color: #c9f7dc;
+}
+.melds {
+  --tw: var(--mtw);
+  --th: var(--mth);
+  flex: 1;
+  min-width: 0;
+  align-self: stretch;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  align-items: center;
+  gap: 8px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.melds::-webkit-scrollbar {
+  display: none;
+}
+.laneHint {
+  color: #e8dcc4;
+  opacity: 0.75;
+  font: 600 12px/1.3 var(--font-sans);
+}
+.meld {
+  display: inline-flex;
+  gap: 2px;
+  padding: 4px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  cursor: default;
+}
+.meld > span,
+.meld > .tile {
+  --tw: var(--mtw);
+  --th: var(--mth);
+}
+.meld > span > span {
+  --tw: var(--mtw);
+  --th: var(--mth);
+}
+.trayMeld {
+  cursor: pointer;
+  box-shadow: inset 0 0 0 1.5px rgba(242, 193, 78, 0.8);
+  background: rgba(242, 193, 78, 0.06);
+  outline: 1.5px dashed rgba(242, 193, 78, 0.8);
+  outline-offset: -1.5px;
+}
+.meldFits {
+  cursor: pointer;
+  background: rgba(111, 227, 162, 0.12);
+  box-shadow:
+    0 0 0 2px #6fe3a2,
+    0 0 14px rgba(111, 227, 162, 0.5);
+}
+.meld:focus-visible {
+  outline: 3px solid var(--splash);
+  outline-offset: 2px;
+}
+.glow > span {
+  animation: glow 1.3s ease-out both;
+}
+@keyframes glow {
+  0% {
+    transform: translateY(-6px) scale(1.12);
+    box-shadow:
+      0 0 0 2px #ffe08a,
+      0 0 14px #ffd04a;
+  }
+  100% {
+    transform: none;
+  }
+}
+
+/* your opening: how far it has got (101 points or 5 pairs) */
+.meter {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  color: #f2c14e;
+  font: 800 13px var(--font-sans);
+  white-space: nowrap;
+}
+.meterBar {
+  display: block;
+  width: 130px;
+  height: 9px;
+  border-radius: 9px;
+  background: rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+}
+.meterBar > span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #f2c14e, #ffd98a);
+  transition: width 0.3s;
+}
+.meterOk {
+  color: #9ff0c4;
+}
+.meterOk .meterBar > span {
+  background: linear-gradient(90deg, #6fe3a2, #b6f7d1);
+}
+
+/* the rack: a meld's line is gold with its value, a pair's blue */
+.goldLine {
+  background: #f2c14e;
+  box-shadow: 0 0 8px rgba(242, 193, 78, 0.6);
+}
+.layBtn {
+  background: linear-gradient(180deg, #f5d48a, #d9a85b);
+  color: #2a190c;
+}
+.warnBtn {
+  background: #ff8a5b;
+  color: #2b0d00;
+}
+.must .tile,
+.must > span {
+  box-shadow:
+    0 0 0 3px #ffc93c,
+    0 3px 5px rgba(0, 20, 30, 0.35);
+}
+
+/* a short frame (a phone on its side): names beside the tiles, no avatars */
+.small .board {
+  inset: 0 calc(max(var(--side), var(--ttw) + 24px) + 6px) 0;
+  gap: 4px;
+  padding: 4px 0;
+}
+.small .lane {
+  gap: 6px;
+  padding: 3px 6px 3px 4px;
+  border-radius: 11px;
+}
+.small .laneHead {
+  width: 52px;
+  gap: 1px;
+}
+.small .laneAvatar {
+  display: none;
+}
+.small .laneWho b {
+  max-width: 52px;
+  font-size: 11px;
+}
+.small .laneMeta {
+  flex-direction: column;
+  gap: 1px;
+}
+.small .badge {
+  font-size: 8.5px;
+}
+.small .melds {
+  gap: 4px;
+}
+.small .meld {
+  padding: 2px;
+}
+.small .laneHint {
+  font-size: 10.5px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.small .meter {
+  font-size: 11px;
+  gap: 3px;
+}
+.small .meterBar {
+  width: 70px;
+  height: 7px;
+}
+.small .mid small {
+  display: none;
+}
+
+/* the hand's result */
+.sumScores li b {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+.sumLeft {
+  font: 600 11px var(--font-sans);
+  opacity: 0.7;
+}
+.teamLine {
+  margin: 0 0 10px;
+  font: 700 14px var(--font-sans);
+}

@@ -45,12 +45,12 @@ const nl: LegalSet = {
   privacy: {
     title: "Privacybeleid",
     description: "Wat GameLake opslaat op je apparaat en onze servers, waarom, hoe lang we het bewaren, je keuzes en rechten, en hoe je alles verwijdert.",
-    updated: "2026-11-18",
+    updated: "2026-11-21",
     sections: [
       {
         heading: "De korte versie",
         body: [
-          "GameLake verzamelt zo min mogelijk. Je hoeft geen naam of e-mailadres op te geven om te spelen. We verkopen je gegevens niet, we gebruiken geen advertentie- of trackingcookies, en je kunt je account en scores op elk moment verwijderen.",
+          "GameLake verzamelt zo weinig mogelijk. Je hoeft ons je naam of e-mailadres niet te geven om te spelen. We verkopen je gegevens niet en je kunt je account en scores op elk moment verwijderen. Spellen tonen nooit advertenties; onze uitlegpagina's kunnen advertenties van Google tonen, die alleen cookies gebruiken met je toestemming waar de wet dat vereist.",
         ],
       },
       {
@@ -61,6 +61,7 @@ const nl: LegalSet = {
         heading: "Wat er op je apparaat wordt opgeslagen",
         body: [
           "Om de spellen te laten werken, bewaren we een paar dingen in de lokale opslag van je browser: je voortgang en opgeslagen spellen, instellingen zoals geluid, je level, XP en de beloningen die je gebruikt, en, zodra je een spel hebt uitgespeeld, een willekeurige sessiesleutel die dit apparaat koppelt aan je gastspeler of account.",
+          "Zolang een tabblad open is, bewaart het ook een korte markering van de nieuwste gegevens die het van onze database heeft gekregen, zodat de pagina's die je daarna opent je nieuwste scores en instellingen tonen. Er staat niets over jou in en hij verdwijnt als je het tabblad sluit.",
           "Dit blijft op je apparaat. Je kunt het op elk moment verwijderen door de gegevens van deze site in je browser te wissen.",
         ],
       },
@@ -68,7 +69,7 @@ const nl: LegalSet = {
         heading: "Wat er op onze servers wordt opgeslagen",
         body: [
           "Spelersprofiel: een willekeurig speler-ID, je bijnaam (een willekeurige zoals “Ripple902” tot je die aanpast), je level, de beloningen die je gebruikt en je voortgang, zodat alles op een ander apparaat kan worden hersteld. We bewaren ook een bij benadering bepaald land (een code van twee letters van Cloudflare, nooit je IP-adres of woonplaats), dat ons team naast je profiel te zien krijgt.",
-          "Account (alleen als je er een aanmaakt): je gebruikersnaam en een veilig gehasht wachtwoord. We slaan je wachtwoord zelf nooit op en vragen niet om een e-mailadres.",
+          "Account (alleen als je er een aanmaakt): je gebruikersnaam en een veilig gehasht wachtwoord. We slaan je wachtwoord zelf nooit op en vragen niet om een e-mailadres. Kom je niet meer in je account, dan kan ons team een eenmalige link maken (werkt één keer, 24 uur lang) waarmee je een nieuw wachtwoord kiest; wij zien het nooit. Wijzigingen die ons team in een account maakt, zoals een gecorrigeerde score of een gegeven beloning, houden we bij tot het account wordt verwijderd.",
           "Scores: het spel, de modus, je score, of je hebt gewonnen en wanneer je speelde, zodat ranglijsten en je geschiedenis werken. Je bijnaam, level, lijst en titel zijn openbaar zichtbaar op ranglijsten.",
           "Anonieme gebruikscijfers: elke dag tellen we hoe vaak pagina’s worden geopend en spellen worden gestart en afgerond, per taal en type apparaat (telefoon, tablet of computer). Deze cijfers zijn niet gekoppeld aan jou, je apparaat of je IP-adres. Om bezoekers van paginaweergaven te kunnen onderscheiden, krijgt elk bezoek ook een dagelijkse bezoekerscode: een eenrichtingscode die is gemaakt van je IP-adres en browsertype, gemengd met een willekeurige sleutel die elke dag verandert en daarna wordt verwijderd. We slaan het IP-adres nooit op; de code is niet naar jou terug te herleiden, is elke dag anders en wordt na 35 dagen verwijderd.",
           "Bezoek- en spelactiviteit: tijdens een bezoek houden we bij welke spellen je opent, start, uitspeelt of verlaat, hoe lang je actief speelt (alleen terwijl de pagina open is en je hem gebruikt) en of je een spel deelt, iemand uitnodigt of om een revanche vraagt, samen met je landcode, het soort apparaat, de taal en waar je vandaan kwam (bijvoorbeeld een zoekmachine, de app die de link opende of de campagnelabels van een link) en de pagina waarop je binnenkwam. Heb je een account of een gastprofiel, dan wordt dit daaraan gekoppeld, zodat ons team de activiteit van een speler kan zien. Om terugkerende bezoekers te tellen zetten we een cookie, gl_v, met een willekeurige code. Die wordt alleen naar ons teladres gestuurd, blijft 13 maanden en wordt vernieuwd als je terugkomt. Waar de wet toestemming vraagt (EU/EER, het VK, Zwitserland, Turkije en Brazilië) wordt die pas gezet nadat je in de cookiemelding akkoord geeft, en nooit als je browser het signaal Global Privacy Control stuurt; weiger je later, dan wordt hij bij je volgende bezoek verwijderd. Om bots buiten te houden kijken we ook of een bezoek uit het netwerk van een datacenter komt. Deze gegevens worden na 13 maanden verwijderd. We tellen ook wanneer het logo of de knop van een sponsor wordt getoond of aangetikt, en wanneer een gesponsorde beloning wordt verdiend of gedragen, om sponsors totalen te geven; sponsors weten nooit wie je bent.",
@@ -80,8 +81,9 @@ const nl: LegalSet = {
         heading: "Chatten aan privétafels",
         body: [
           "Aan tafels die je opent met de link van een vriend kunnen spelers met een account die 3 online spellen hebben uitgespeeld berichten typen; aan snel-spelen-tafels zijn er alleen vaste emotes. De chat is voor 13 jaar en ouder.",
-          "Elk getypt bericht bewaren we met je speler-ID, gebruikersnaam, de tafelcode, het spel en het tijdstip, ook berichten die ons automatische filter tegenhield (die ziet niemand). We bewaren ze 30 dagen om meldingen te kunnen bekijken en spelers te beschermen, en verwijderen ze daarna.",
+          "Elk getypt bericht bewaren we met je speler-ID, gebruikersnaam, de tafelcode, het spel en het tijdstip, ook berichten die ons automatische filter tegenhield (die ziet niemand). We bewaren ze 30 dagen om meldingen te kunnen bekijken en spelers te beschermen, en verwijderen ze daarna. Wordt een speler gemeld, gewaarschuwd, gedempt of geblokkeerd, dan bewaren we zijn berichten bij die zaak tot 1 jaar.",
           "Als iemand een speler meldt, bewaart de melding een kopie van de laatste berichten aan de tafel. Meldingen, dempingen en blokkades, en een bezwaar dat je stuurt, bewaren we 1 jaar als verslag van hoe we ze hebben afgehandeld; als de wet dat eist, kunnen ze met de autoriteiten worden gedeeld. Iemands berichten verbergen verandert alleen je eigen scherm en wordt niet bewaard.",
+          "Zodat geblokkeerde spelers niet gewoon een nieuw account kunnen maken, bewaren we ook een gecodeerde vingerafdruk van het netwerk waarvandaan je typt: een onomkeerbare hash met een sleutel van je IP-adres (het adres zelf bewaren we nooit). Die wordt na 30 dagen verwijderd. Wordt een account geblokkeerd, dan bewaren we de vingerafdrukken van zijn netwerken zolang de blokkade duurt, hooguit 30 dagen, en een nieuw account dat na de blokkade is gemaakt en vanaf een daarvan typt, wordt vastgehouden tot wij ernaar hebben gekeken. Accounts van vóór de blokkade merken er nooit iets van.",
           "Het filter en de automatische dempingen draaien op onze servers; een mens uit ons team bekijkt meldingen en bezwaren. Je kunt één keer vanuit de chat bezwaar maken tegen een demping of blokkade.",
         ],
       },
@@ -108,13 +110,21 @@ const nl: LegalSet = {
       {
         heading: "Cookies",
         body: [
-          "GameLake gebruikt geen cookies om te kunnen spelen. We plaatsen één beveiligingscookie voor beheerders van de site. Daarnaast gebruiken we Google Analytics (Google Ireland Limited en Google LLC), dat de cookies _ga en _ga_ gevolgd door een code plaatst. Die gaan tot 2 jaar mee en helpen ons zien welke pagina’s en spellen mensen gebruiken, met een geanonimiseerd IP-adres. Waar de wet je toestemming vereist (de EU/EER, het Verenigd Koninkrijk, Zwitserland, Türkiye en Brazilië) vragen we die één keer met een kleine melding, en er wordt niets van Google geladen tenzij je accepteert; “Weigeren” werkt net zo goed als “Accepteren”. Elders, ook in de Verenigde Staten, draait Google Analytics tenzij je je afmeldt. Overal kun je je keuze op elk moment wijzigen via “Cookie-instellingen” in de voettekst (weigeren verwijdert de cookies), en we houden rekening met het Global Privacy Control-signaal van je browser. Als we in de toekomst advertenties toevoegen, vragen we je toestemming waar de wet dat vereist en passen we eerst dit beleid aan. Onze eigen bezoekersteller zet ook één cookie, gl_v (een willekeurige code om terugkerende bezoekers te tellen, 13 maanden), onder dezelfde toestemmingsregels.",
+          "GameLake gebruikt geen cookies om te kunnen spelen. We plaatsen één beveiligingscookie voor beheerders van de site. Daarnaast gebruiken we Google Analytics (Google Ireland Limited en Google LLC), dat de cookies _ga en _ga_ gevolgd door een code plaatst. Die gaan tot 2 jaar mee en helpen ons zien welke pagina’s en spellen mensen gebruiken, met een geanonimiseerd IP-adres. Waar de wet je toestemming vereist (de EU/EER, het Verenigd Koninkrijk, Zwitserland, Türkiye en Brazilië) vragen we die één keer met een kleine melding, en er wordt niets van Google geladen tenzij je accepteert; “Weigeren” werkt net zo goed als “Accepteren”. Elders, ook in de Verenigde Staten, draait Google Analytics tenzij je je afmeldt. Overal kun je je keuze op elk moment wijzigen via “Cookie-instellingen” in de voettekst (weigeren verwijdert de cookies), en we houden rekening met het Global Privacy Control-signaal van je browser. In de EU/EER, het VK en Zwitserland kan deze melding het toestemmingsbericht van Google zijn, dat ook vraagt naar de advertenties op onze uitlegpagina's (zie \"Advertenties op uitlegpagina's\"). Onze eigen bezoekersteller zet ook één cookie, gl_v (een willekeurige code om terugkerende bezoekers te tellen, 13 maanden), onder dezelfde toestemmingsregels.",
+        ],
+      },
+      {
+        heading: "Advertenties op uitlegpagina's",
+        body: [
+          "Onze strategie-uitleg kan advertenties van Google AdSense (Google Ireland Limited en Google LLC) tonen. Spellen, spelpagina's en de homepage tonen nooit advertenties. Op uitlegpagina's kunnen Google en zijn advertentiepartners cookies en vergelijkbare technieken gebruiken om advertenties te tonen, te beperken hoe vaak je ze ziet, ze te meten en fraude te voorkomen, en, als je dat toestaat, advertenties te kiezen op basis van je interesses. Google is hiervoor zelf verwerkingsverantwoordelijke; hoe Google gegevens gebruikt, lees je op [policies.google.com/technologies/partner-sites](https://policies.google.com/technologies/partner-sites).",
+          "In de EU/EER, het VK en Zwitserland vragen we je toestemming met het bericht van Google, dat de doelen en advertentiepartners noemt; je kunt accepteren, weigeren of kiezen, en je keuze altijd wijzigen via \"Cookie-instellingen\" onderaan de pagina. Als je weigert, kunnen uitlegpagina's nog eenvoudige advertenties tonen die geen cookies gebruiken om een profiel van je te maken. In de Verenigde Staten kun je gepersonaliseerde advertenties uitzetten via de privacylink die Google op uitlegpagina's toont, of altijd via [myadcenter.google.com](https://myadcenter.google.com).",
         ],
       },
       {
         heading: "Wie er nog meer gegevens verwerkt",
         body: [
           "De site wordt gehost door Cloudflare, dat de pagina’s levert en de database bewaart. Zoals elke webhost verwerkt Cloudflare je IP-adres om de site te leveren en tegen aanvallen te beschermen. Als je analytische cookies accepteert, ontvangt ook Google (Google Analytics) je paginaweergaven en een geanonimiseerd IP-adres, en treedt Google op als onze verwerker; gegevens kunnen buiten je land worden doorgegeven onder de standaardwaarborgen van Google. Verder delen we je gegevens met niemand anders.",
+          "Op uitlegpagina's ontvangen Google (AdSense) en de advertentiepartners uit het toestemmingsbericht van Google gegevens zoals je IP-adres en apparaatinformatie om advertenties te tonen en te meten, zoals beschreven onder \"Advertenties op uitlegpagina's\".",
         ],
       },
       {
@@ -144,7 +154,7 @@ const nl: LegalSet = {
   terms: {
     title: "Gebruiksvoorwaarden",
     description: "De simpele regels voor het gebruik van GameLake: accounts en bijnamen, eerlijk spelen, onze content, onze spellen insluiten, ingezonden spellen en wijzigingen.",
-    updated: "2026-11-18",
+    updated: "2026-11-21",
     sections: [
       {
         heading: "GameLake gebruiken",
@@ -168,7 +178,7 @@ const nl: LegalSet = {
         heading: "Chat",
         body: [
           "Wees aardig. Geen beledigingen, haat, seksuele praat, bedreigingen, spam of reclame, en vraag of deel nooit persoonlijke gegevens (echte namen, adressen, telefoonnummers, social media of andere apps). Probeer het filter niet te omzeilen.",
-          "Berichten die deze regels breken worden automatisch tegengehouden, en wie ze herhaalt wordt gedempt: 2 binnen 10 minuten voor een uur, een derde op dezelfde dag voor 24 uur. Meldingen van 2 mensen dempen je tot wij ernaar hebben gekeken. We kunnen iedereen waarschuwen, dempen, uit de chat weren of het account sluiten; 3 bevestigde waarschuwingen of dempingen in een jaar betekenen een chatblokkade van 7 dagen. Je kunt één keer vanuit de chat bezwaar maken.",
+          "Berichten die deze regels breken worden automatisch tegengehouden, en wie ze herhaalt wordt gedempt: 2 binnen 10 minuten voor een uur, een derde op dezelfde dag voor 24 uur. Meldingen van 2 mensen dempen je tot wij ernaar hebben gekeken. We kunnen iedereen waarschuwen, dempen, uit de chat weren of het account sluiten; 3 bevestigde waarschuwingen of dempingen in een jaar betekenen een chatblokkade van 7 dagen. Je kunt één keer vanuit de chat bezwaar maken. Een nieuw account maken om een blokkade te omzeilen mag niet: nieuwe accounts die chatten vanaf het netwerk van een geblokkeerde speler worden vastgehouden tot wij ernaar hebben gekeken.",
         ],
       },
       {

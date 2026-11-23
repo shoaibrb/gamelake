@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { IntentLink as Link } from "@/components/IntentLink";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { getDictionary, localePath, type Locale } from "@/lib/i18n";

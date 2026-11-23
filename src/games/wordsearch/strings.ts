@@ -46,7 +46,7 @@ const own: Record<Locale, Own> = {
       think: ["Try the long words first.", "Scan for an unusual letter, like Z or K."],
       nervous: ["Hmm, not that one.", "So close!"],
       happy: ["Got one!", "Sharp eyes!", "Another one caught!"],
-      win: ["Every word found! Pond champion!", "Eagle eyes! Well, turtle eyes."],
+      win: ["Every word found! Field-notes champion!", "Eagle eyes! Well, turtle eyes."],
       lost: ["Let's try another.", "Again?"],
     },
   },
@@ -69,7 +69,7 @@ const own: Record<Locale, Own> = {
       think: ["Empieza por las palabras largas.", "Busca una letra rara, como Z o K."],
       nervous: ["Mmm, esa no.", "¡Casi!"],
       happy: ["¡Una más!", "¡Qué vista!", "¡Atrapada!"],
-      win: ["¡Todas encontradas! ¡Campeón del estanque!", "¡Ojos de águila! Bueno, de tortuga."],
+      win: ["¡Todas encontradas! ¡Campeón de las palabras!", "¡Ojos de águila! Bueno, de tortuga."],
       lost: ["Probemos otra.", "¿Otra?"],
     },
   },
@@ -92,7 +92,7 @@ const own: Record<Locale, Own> = {
       think: ["Comece pelas palavras longas.", "Procure uma letra rara, como Z ou X."],
       nervous: ["Hmm, essa não.", "Quase!"],
       happy: ["Achou uma!", "Que olho!", "Mais uma!"],
-      win: ["Todas achadas! Campeão da lagoa!", "Olhos de águia! Quer dizer, de tartaruga."],
+      win: ["Todas achadas! Campeão das palavras!", "Olhos de águia! Quer dizer, de tartaruga."],
       lost: ["Vamos tentar outra.", "De novo?"],
     },
   },
@@ -115,7 +115,7 @@ const own: Record<Locale, Own> = {
       think: ["Önce uzun kelimeleri dene.", "Ğ ya da Ş gibi farklı bir harf ara."],
       nervous: ["Hmm, o değil.", "Az kaldı!"],
       happy: ["Bir tane daha!", "Keskin gözler!", "Yakaladın!"],
-      win: ["Hepsini buldun! Gölün şampiyonu!", "Kartal gözü! Yani kaplumbağa gözü."],
+      win: ["Hepsini buldun! Kelime şampiyonu!", "Kartal gözü! Yani kaplumbağa gözü."],
       lost: ["Bir tane daha deneyelim.", "Tekrar?"],
     },
   },
@@ -138,7 +138,7 @@ const own: Record<Locale, Own> = {
       think: ["Commencez par les mots longs.", "Cherchez une lettre rare, comme Z ou K."],
       nervous: ["Hmm, pas celui-là.", "Presque !"],
       happy: ["Un de plus !", "Bien vu !", "Attrapé !"],
-      win: ["Tous trouvés ! Champion de la mare !", "Des yeux de lynx ! Enfin, de tortue."],
+      win: ["Tous trouvés ! Champion des mots !", "Des yeux de lynx ! Enfin, de tortue."],
       lost: ["On en essaie une autre.", "Encore ?"],
     },
   },
@@ -161,7 +161,7 @@ const own: Record<Locale, Own> = {
       think: ["Fang mit den langen Wörtern an.", "Such nach seltenen Buchstaben wie Z oder Ü."],
       nervous: ["Hmm, das war's nicht.", "Knapp daneben!"],
       happy: ["Noch eins!", "Adlerauge!", "Erwischt!"],
-      win: ["Alle gefunden! Teich-Champion!", "Adleraugen! Na ja, Schildkrötenaugen."],
+      win: ["Alle gefunden! Wörter-Champion!", "Adleraugen! Na ja, Schildkrötenaugen."],
       lost: ["Probieren wir ein anderes.", "Nochmal?"],
     },
   },
@@ -184,7 +184,7 @@ const own: Record<Locale, Own> = {
       think: ["Parti dalle parole lunghe.", "Cerca una lettera insolita, come Z o K."],
       nervous: ["Mmm, quella no.", "Ci sei quasi!"],
       happy: ["Una trovata!", "Occhio di falco!", "Ne hai presa un’altra!"],
-      win: ["Tutte le parole trovate! Campione dello stagno!", "Occhi d’aquila! Anzi, occhi di tartaruga."],
+      win: ["Tutte le parole trovate! Campione delle parole!", "Occhi d’aquila! Anzi, occhi di tartaruga."],
       lost: ["Proviamone un’altra.", "Ancora?"],
     },
   },
@@ -207,7 +207,7 @@ const own: Record<Locale, Own> = {
       think: ["Zacznij od długich słów.", "Wypatruj nietypowej litery, np. Z albo K."],
       nervous: ["Hmm, nie to.", "Prawie!"],
       happy: ["Mam jedno!", "Bystre oko!", "Kolejne złapane!"],
-      win: ["Wszystkie słowa znalezione! Mistrz stawu!", "Orle oko! No dobra, żółwie."],
+      win: ["Wszystkie słowa znalezione! Mistrz słów!", "Orle oko! No dobra, żółwie."],
       lost: ["Spróbujmy innej.", "Jeszcze raz?"],
     },
   },
@@ -230,7 +230,7 @@ const own: Record<Locale, Own> = {
       think: ["Begin met de lange woorden.", "Zoek naar een bijzondere letter, zoals de Z of de K."],
       nervous: ["Hmm, die niet.", "Bijna!"],
       happy: ["Gevonden!", "Scherpe ogen!", "Alweer eentje!"],
-      win: ["Alle woorden gevonden! Kampioen van de vijver!", "Arendsogen! Nou ja, schildpadogen."],
+      win: ["Alle woorden gevonden! Woordkampioen!", "Arendsogen! Nou ja, schildpadogen."],
       lost: ["Laten we een andere proberen.", "Nog een keer?"],
     },
   },
@@ -253,7 +253,7 @@ const own: Record<Locale, Own> = {
       think: ["Börja med de långa orden.", "Leta efter en ovanlig bokstav, som Z eller K."],
       nervous: ["Hmm, inte det där.", "Så nära!"],
       happy: ["Där satt en!", "Skarpa ögon!", "Ännu ett i håven!"],
-      win: ["Alla ord hittade! Dammens mästare!", "Örnögon! Eller ja, sköldpaddsögon."],
+      win: ["Alla ord hittade! Ordmästare!", "Örnögon! Eller ja, sköldpaddsögon."],
       lost: ["Vi tar ett till.", "Igen?"],
     },
   },
@@ -276,15 +276,40 @@ const own: Record<Locale, Own> = {
       think: ["長いことばから探してみよう。", "「ズ」や「ヌ」みたいな珍しい文字に注目！"],
       nervous: ["うーん、それじゃないみたい。", "おしい！"],
       happy: ["見つけた！", "するどい目！", "また一つゲット！"],
-      win: ["全部見つけた！池のチャンピオンだね！", "鷹の目…いや、カメの目だね！"],
+      win: ["全部見つけた！ことばのチャンピオンだね！", "鷹の目…いや、カメの目だね！"],
       lost: ["別のでやってみよう。", "もう一回？"],
+    },
+  },
+  ko: {
+    won: "단어를 모두 찾았어요!",
+    help: "단어 위를 드래그해서 동그라미를 치거나, 첫 글자와 마지막 글자를 탭하세요. 어려움에서는 단어가 어느 방향으로든 놓일 수 있어요.",
+    dailyDone: "오늘의 단어 찾기를 끝냈어요. 자정에 새 퍼즐이 나와요.",
+    next: "다음 퍼즐",
+    words: "단어",
+    found: (n, of) => `${of}개 중 ${n}개 찾음`,
+    theme: "주제",
+    hintSay: "내가 가리키는 곳을 봐. 바로 거기서 단어가 시작해!",
+    shareText: (n, th, time, score, streak) => `GameLake 단어 찾기 데일리 #${n}: ${th}\n⏱ ${time} · ⭐ ${score}점 · 🔥 ${streak}일 연속\ngamelake.com/games/word-search/`,
+    race: {
+      intro: "두 사람 모두 같은 판, 같은 단어예요. 먼저 다 찾으면 이겨요!",
+      help: "단어 위를 드래그하거나 첫 글자와 마지막 글자를 탭하세요. 찾은 단어는 테이블이 확인하고, 모든 단어를 먼저 찾은 사람이 이겨요.",
+    },
+    hop: {
+      idle: ["갈대 사이에 단어가 숨어 있어. 찾아봐!", "어디 보자, 어디 숨었나…"],
+      think: ["긴 단어부터 찾아봐.", "흔하지 않은 글자를 먼저 찾아봐."],
+      nervous: ["음, 그건 아니야.", "아깝다!"],
+      happy: ["하나 찾았다!", "눈이 날카롭네!", "또 하나 잡았어!"],
+      win: ["단어를 다 찾았어! 단어 챔피언!", "독수리 눈이네! 아니, 거북이 눈인가."],
+      lost: ["다른 걸로 해 보자.", "한 번 더?"],
     },
   },
 };
 
-export const wsStrings: Record<Locale, WsStrings> = Object.fromEntries(
-  (Object.keys(own) as Locale[]).map((l) => [l, { ...msStrings[l], ...own[l] }]),
-) as unknown as Record<Locale, WsStrings>;
+// merged on first use, one language at a time: a game page loads its own language only (src/lib/localeSlices.ts)
+const merged: Partial<Record<Locale, WsStrings>> = {};
+export const wsStrings = new Proxy({} as Record<Locale, WsStrings>, {
+  get: (_, l) => (merged[l as Locale] ??= { ...msStrings[l as Locale], ...own[l as Locale] } as WsStrings),
+});
 
 /** "Teach me": how to spot one hidden word. The direction family is only named on a second ask ("dir"). */
 export const wsTeach: Record<Locale, (l: Lesson) => string> = {
@@ -407,6 +432,17 @@ export const wsTeach: Record<Locale, (l: Lesson) => string> = {
       case "rare": return `${l.word}を探しましょう。最初の文字ではなく、いちばん数の少ない文字「${l.letter}」を探します。この文字は${n}あります。${each}「${l.letter}」のまわりを8方向すべて調べてみましょう。丸は${l.word}の始まり「${l.first}」の位置です。`;
       case "double": return `${l.word}を探しましょう。同じ文字が並ぶ「${l.letter}${l.letter}」に注目です。グリッドの中では目立ちます。見つけたら8方向を調べましょう。丸は最初の文字「${l.first}」の位置です。`;
       case "dir": return `まだ見つかりませんか？${l.word}は丸をつけた「${l.first}」から${fam}にのびています。その向きだけを、一文字ずつたどってみましょう！`;
+    }
+  },
+  ko: (l) => {
+    const n = l.count === 1 ? "딱 한 번" : `딱 ${l.count}번`;
+    const fam = { across: "가로(옆)", down: "위나 아래", diagonal: "대각선" }[l.family];
+    const each = l.count === 1 ? "그" : "각각의";
+    switch (l.kind) {
+      case "first": return `${l.word}을(를) 찾아봐. ${l.first}(으)로 시작하는데, ${l.first}은(는) 판에 ${n} 나와. ${each} ${l.first}을(를) 찾고 주변 8방향을 다 살펴봐. 시작하는 곳에 동그라미 쳐 뒀어!`;
+      case "rare": return `${l.word}을(를) 찾아봐. 첫 글자 말고 ${n} 나오는 가장 드문 글자 ${l.letter}을(를) 찾아. ${each} ${l.letter} 주변 8방향을 살펴봐. 동그라미는 ${l.word}이(가) 시작하는 ${l.first}에 쳐 뒀어.`;
+      case "double": return `${l.word}을(를) 찾아봐. 같은 글자가 두 번 이어진 ${l.letter}${l.letter}을(를) 찾아: 나란히 붙은 같은 글자는 판에서 눈에 잘 띄거든. 그다음 8방향을 다 살펴봐. 동그라미는 첫 글자 ${l.first}에 있어.`;
+      case "dir": return `아직 못 찾았어? ${l.word}은(는) 동그라미 친 ${l.first}에서 ${fam} 방향으로 이어져. 그쪽만 보고 한 글자씩 따라가 봐!`;
     }
   },
 };

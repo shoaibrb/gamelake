@@ -38,7 +38,7 @@ const article: TranslatedArticle = {
             ],
             shots: [[560, 465]],
           },
-          alt: "Hops'un gemisi gökyüzünün ortasında. Sağ üstteki ortanca bir kaya turuncu halkayla işaretli, oku gemiyi gösteriyor. Diğer kayalar uzaklaşıyor.",
+          alt: "Gemi gökyüzünün ortasında. Sağ üstteki ortanca bir kaya turuncu halkayla işaretli, oku gemiyi gösteriyor. Diğer kayalar uzaklaşıyor.",
           caption:
             "Ortadan gelen her şeyi görebilirsin. Önce halkalı kayayla ilgilen: sana doğru gelen tek kaya o.",
         },

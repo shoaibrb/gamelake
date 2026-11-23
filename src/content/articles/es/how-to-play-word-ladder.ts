@@ -32,12 +32,12 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: {
-            kind: "wordsearch",
+            kind: "wordsearch", ladder: true,
             rows: ["GATO", "PATO", "PALO", "PELO"],
             focus: ["1,0", "2,2", "3,1"],
             found: [["0,0", "0,3"], ["3,0", "3,3"]],
           },
-          alt: "Una escalera de palabras leída de arriba abajo: GATO, PATO, PALO, PELO. La palabra inicial GATO y la meta PELO están resaltadas, y en cada fila la única letra que cambió lleva un círculo lima.",
+          alt: "Una escalera de palabras leída de arriba abajo: GATO, PATO, PALO, PELO. La palabra inicial GATO y la meta PELO están resaltadas, y en cada fila la única letra que cambió lleva un círculo dorado.",
           caption: "De GATO a PELO en tres pasos. Cada círculo marca la única letra que cambió respecto a la palabra de arriba.",
         },
         {
@@ -60,7 +60,7 @@ const article: TranslatedArticle = {
             "O **escribe la palabra entera** y pulsa **Enviar**. En el ordenador también puedes usar tu teclado.",
             "Un paso que rompe las reglas tiembla y se rechaza, con el motivo: la palabra no está en la lista, cambiaste más de una letra o es la misma palabra.",
             "**Deshacer** quita el último paso cuando quieras, tantas veces como quieras.",
-            "La letra que acabas de cambiar se ilumina en lima, y las letras que ya coinciden con la meta llevan una pequeña marca debajo, así ves lo que te queda por cambiar.",
+            "La letra que acabas de cambiar se ilumina en dorado, y las letras que ya coinciden con la meta llevan una pequeña marca debajo, así ves lo que te queda por cambiar.",
           ],
         },
         {
@@ -166,7 +166,7 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: {
-            kind: "wordsearch",
+            kind: "wordsearch", ladder: true,
             rows: ["HEAD", "HEAL", "TEAL", "TELL", "TALL", "TAIL"],
             focus: ["1,3", "2,0", "3,2", "4,1", "5,2"],
             found: [["0,0", "0,3"], ["5,0", "5,3"]],

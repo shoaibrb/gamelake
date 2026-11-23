@@ -46,7 +46,7 @@ const article: Article = {
             ],
             arrows: [3],
           },
-          alt: "An empty Connect 4 board with a single green disc at the bottom of the middle column and an arrow above that column.",
+          alt: "An empty Connect 4 board with a single red disc at the bottom of the middle column and an arrow above that column.",
           caption: "The strongest first move: the bottom of the middle column.",
         },
         {
@@ -109,9 +109,9 @@ const article: Article = {
               "GOGGO.G",
             ],
           },
-          alt: "A Connect 4 board. Orange has three discs in a row on the second row from the bottom, and the fourth square (marked) is above an empty bottom square in column 6. If green plays column 6, orange can complete four on the next move.",
+          alt: "A Connect 4 board. Yellow has three discs in a row on the second row from the bottom, and the fourth square (marked) is above an empty bottom square in column 6. If red plays column 6, yellow can complete four on the next move.",
           caption:
-            "Orange needs the marked square in column 6. If green drops a disc into column 6 now, orange plays on top of it and wins.",
+            "Yellow needs the marked square in column 6. If red drops a disc into column 6 now, yellow plays on top of it and wins.",
         },
       ],
     },
@@ -144,9 +144,9 @@ const article: Article = {
             arrows: [4],
             rowNumbers: true,
           },
-          alt: "A Connect 4 board where green has two rows of three on rows 2 and 3, both needing column 5. The two winning squares are stacked one above the other, and column 5 is empty.",
+          alt: "A Connect 4 board where red has two rows of three on rows 2 and 3, both needing column 5. The two winning squares are stacked one above the other, and column 5 is empty.",
           caption:
-            "Green's two winning squares are stacked in column 5 (rows 2 and 3). If orange plays there, green takes row 2. If green plays there, orange must block row 2, and green wins on row 3.",
+            "Red's two winning squares are stacked in column 5 (rows 2 and 3). If yellow plays there, red takes row 2. If red plays there, yellow must block row 2, and red wins on row 3.",
         },
       ],
     },

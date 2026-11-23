@@ -2,29 +2,29 @@ import type { TranslatedArticle } from "../types";
 
 const article: TranslatedArticle = {
   source: "how-to-play-bubble-shooter",
-  slug: "jak-grac-w-kulki",
+  slug: "jak-grac-w-bubble-shooter",
   game: "bubbleshooter",
-  title: "Jak grać w kulki (Bubble Shooter): zasady i wskazówki",
-  seoTitle: "Jak grać w kulki: zasady Bubble Shooter | GameLake",
+  title: "Jak grać w Bubble Shooter: zasady i wskazówki",
+  seoTitle: "Jak grać w Bubble Shooter: zasady | GameLake",
   description:
-    "Zasady kulek (Bubble Shooter) dla początkujących: celowanie, trzy w kolorze, spadające kulki i kieszenie, cele, specjalne kulki, wzmocnienia.",
+    "Zasady Bubble Shooter dla początkujących: celowanie, trzy w kolorze, spadające kulki i kieszenie, cele, specjalne kulki, wzmocnienia.",
   published: "2026-11-08",
   updated: "2026-11-08",
   answer:
-    "W kulkach celujesz wyrzutnią na dole ekranu i strzelasz kolorowymi kulkami w górę, w pole gry. Kulka przykleja się tam, gdzie się zatrzyma, a gdy połączy się w grupę **co najmniej trzech kulek tego samego koloru**, cała grupa pęka. Kulki, które zostaną bez podparcia, **spadają** do kieszeni z punktami i dają dodatkowe punkty. Każdy poziom daje ci **ograniczoną liczbę strzałów** i **cel**: oczyść planszę, uwolnij uwięzione małe żółwie, zrzuć określoną liczbę kulek albo zdobądź wynik.",
+    "W Bubble Shooter celujesz wyrzutnią na dole ekranu i strzelasz kolorowymi kulkami w górę, w pole gry. Kulka przykleja się tam, gdzie się zatrzyma, a gdy połączy się w grupę **co najmniej trzech kulek tego samego koloru**, cała grupa pęka. Kulki, które zostaną bez podparcia, **spadają** do kieszeni z punktami i dają dodatkowe punkty. Każdy poziom daje ci **ograniczoną liczbę strzałów** i **cel**: oczyść planszę, uwolnij uwięzione lampiony, zrzuć określoną liczbę kulek albo zdobądź wynik.",
   sections: [
     {
       heading: "Cel gry",
       blocks: [
         {
           type: "p",
-          text: "U góry ekranu wisi pole pełne kulek, a każdy poziom mówi ci, co masz z nim zrobić. Pomysł pochodzi z automatu Puzzle Bobble z 1994 roku i od tamtej pory powstały niezliczone wersje. Ten poradnik wyjaśnia zasady [kulek na GameLake](/pl/gry/kulki/), w które grasz na spokojnej, granatowej nocnej planszy z niekończącymi się poziomami. Cel i liczba pozostałych strzałów są widoczne u góry:",
+          text: "U góry ekranu wisi pole pełne kulek, a każdy poziom mówi ci, co masz z nim zrobić. Pomysł pochodzi z automatu Puzzle Bobble z 1994 roku i od tamtej pory powstały niezliczone wersje. Ten poradnik wyjaśnia zasady [Bubble Shooter na GameLake](/pl/gry/bubble-shooter/), w które grasz na spokojnej, granatowej nocnej planszy z niekończącymi się poziomami. Cel i liczba pozostałych strzałów są widoczne u góry:",
         },
         {
           type: "ul",
           items: [
             "**Oczyść planszę:** rozbij albo zrzuć wszystkie kulki.",
-            "**Uwolnij żółwie:** małe żółwie są uwięzione w kulkach. Strąć każdego, odcinając to, na czym wisi.",
+            "**Uwolnij lampiony:** lampiony są uwięzione w kulkach. Strąć każdy, odcinając to, na czym wisi.",
             "**Zrzuć kulki:** strąć określoną liczbę kulek.",
             "**Zdobądź wynik:** dojdź do podanej liczby punktów, zanim skończą ci się strzały.",
           ],
@@ -77,7 +77,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Na GameLake kulki delikatnie świecą na nocnej planszy, a każdy kolor ma swój symbol: różowe serce, miodową gwiazdkę, limonkowy liść, błękitną kroplę, liliowy księżyc i brzoskwiniowy kwiatek. Możesz więc dopasowywać kulki zarówno po kolorze, jak i po kształcie.",
+          text: "Na GameLake kulki wyglądają jak szklane kulki na nocnej planszy, a każdy kolor ma swój symbol: koralowe serce, złotą gwiazdkę, zielony liść, niebieską kroplę, fioletowy księżyc i pomarańczowy kwiatek. Możesz więc dopasowywać kulki zarówno po kolorze, jak i po kształcie.",
         },
       ],
     },
@@ -216,7 +216,7 @@ const article: TranslatedArticle = {
           rows: [
             ["Każda kulka, która pęka", "50"],
             ["Każda kulka, która spada", "80 plus jej kieszeń (od 100 do 500)"],
-            ["Każdy uwolniony żółw", "500"],
+            ["Każdy uwolniony lampion", "500"],
             ["Każdy strzał, który został po wygranej", "150"],
             ["Oczyszczenie całej planszy", "1000 premii"],
           ],
@@ -239,11 +239,11 @@ const article: TranslatedArticle = {
         {
           type: "ol",
           items: [
-            "**Najpierw przeczytaj cel.** Na poziomie z żółwiami naprawdę liczą się tylko kulki, na których wiszą żółwie.",
+            "**Najpierw przeczytaj cel.** Na poziomie z lampionami naprawdę liczą się tylko kulki, na których wiszą lampiony.",
             "**Celuj w to, co trzyma resztę.** Rozbicie trzech kulek przy suficie może zrzucić całe grono i dać dużo więcej punktów niż rozbicie trzech na dole.",
             "**Korzystaj ze ścian.** Strzał z odbicia dociera za przeszkody i pod nawisy.",
             "**Przed strzałem sprawdź następną kulkę.** Jeśli obecna nie ma dobrego miejsca, zamień je.",
-            "**Utknąłeś? Dotknij Naucz mnie.** Hops, żółw siedzący obok wyrzutni, pokaże ci najlepszy strzał i wyjaśni, dlaczego.",
+            "**Utknąłeś? Dotknij Naucz mnie.** Hops pokaże ci najlepszy strzał i wyjaśni, dlaczego.",
           ],
         },
         {
@@ -267,8 +267,8 @@ const article: TranslatedArticle = {
       "Nigdy się nie kończą. Łatwy, średni i trudny mają własną, nieskończoną serię poziomów, budowanych z kształtów i takich samych dla wszystkich, z poziomem z bossem co 10 poziomów.",
     ],
     [
-      "Jak uwolnić żółwie?",
-      "Strąć ich kulki. Kulki z żółwiami nie pasują do żadnego koloru, więc rozbij albo odetnij kulki, które łączą każdego żółwia z sufitem, a spadnie na wolność.",
+      "Jak uwolnić lampiony?",
+      "Strąć ich kulki. Kulki z lampionami nie pasują do żadnego koloru, więc rozbij albo odetnij kulki, które łączą każdy lampion z sufitem, a spadnie na wolność.",
     ],
     [
       "Jak zdobyć wzmocnienia?",

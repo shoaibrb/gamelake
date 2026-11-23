@@ -14,6 +14,8 @@ export type TalkStrings = {
   next: string;
   back: string;
   finish: string;
+  /** End the deck early: the end card with the cards talked through so far. */
+  doneNow: string;
   start: string;
   startAgain: string;
   card: (i: number, n: number) => string;
@@ -53,6 +55,7 @@ const en: Omit<CoupleStrings, keyof TotStrings> = {
     next: "Next card",
     back: "Back",
     finish: "Finish",
+    doneNow: "We're done for now",
     start: "Start",
     startAgain: "Play again",
     card: (i, n) => `${i} / ${n}`,
@@ -88,6 +91,7 @@ const es: typeof en = {
     next: "Siguiente carta",
     back: "Atrás",
     finish: "Terminar",
+    doneNow: "Lo dejamos aquí",
     start: "Empezar",
     startAgain: "Jugar otra vez",
     card: (i, n) => `${i} / ${n}`,
@@ -123,6 +127,7 @@ const pt: typeof en = {
     next: "Próxima carta",
     back: "Voltar",
     finish: "Terminar",
+    doneNow: "Paramos por aqui",
     start: "Começar",
     startAgain: "Jogar de novo",
     card: (i, n) => `${i} / ${n}`,
@@ -158,6 +163,7 @@ const tr: typeof en = {
     next: "Sonraki kart",
     back: "Geri",
     finish: "Bitir",
+    doneNow: "Şimdilik bu kadar",
     start: "Başla",
     startAgain: "Tekrar oyna",
     card: (i, n) => `${i} / ${n}`,
@@ -193,6 +199,7 @@ const fr: typeof en = {
     next: "Carte suivante",
     back: "Retour",
     finish: "Terminer",
+    doneNow: "On s'arrête là",
     start: "Commencer",
     startAgain: "Rejouer",
     card: (i, n) => `${i} / ${n}`,
@@ -228,6 +235,7 @@ const de: typeof en = {
     next: "Nächste Karte",
     back: "Zurück",
     finish: "Fertig",
+    doneNow: "Für heute reicht’s",
     start: "Los geht’s",
     startAgain: "Nochmal spielen",
     card: (i, n) => `${i} / ${n}`,
@@ -263,6 +271,7 @@ const pl: typeof en = {
     next: "Następna karta",
     back: "Wstecz",
     finish: "Zakończ",
+    doneNow: "Na razie wystarczy",
     start: "Start",
     startAgain: "Zagraj jeszcze raz",
     card: (i, n) => `${i} / ${n}`,
@@ -298,6 +307,7 @@ const it: typeof en = {
     next: "Carta successiva",
     back: "Indietro",
     finish: "Fine",
+    doneNow: "Per ora basta",
     start: "Inizia",
     startAgain: "Gioca ancora",
     card: (i, n) => `${i} / ${n}`,
@@ -321,6 +331,42 @@ const it: typeof en = {
   },
 };
 
+const ko: typeof en = {
+  answerTitle: (n) => `${n}, 네 답은?`,
+  answerHint: "답을 눌러 줘. 너만 볼 수 있어.",
+  mixName: "섞기",
+  allName: "전부",
+  talk: {
+    help: "카드를 소리 내어 읽고 각자 자기 답을 말해요. 틀린 답은 없어요. 답하고 싶지 않은 카드는 넘겨도 돼요.",
+    reads: (n) => `이번엔 ${n}이(가) 읽어요`,
+    readsYou: "이번엔 내가 읽어요",
+    next: "다음 카드",
+    back: "뒤로",
+    finish: "끝내기",
+    doneNow: "오늘은 여기까지",
+    start: "시작",
+    startAgain: "다시 하기",
+    card: (i, n) => `${i} / ${n}`,
+    both: "둘 다 소리 내어 답해 봐.",
+    hops: ["천천히 해. 서두를 거 없어.", "상대 답을 끝까지 들어 줘.", "그거에 대해 하나만 더 물어봐. 거기서부터 재밌어져.", "둘이 이야기하는 거 듣는 게 너무 좋아.", "이건 서로 눈을 보면서 답해 봐."],
+    startHint: "번갈아 가며 카드를 소리 내어 읽어요.",
+    waitMe: "둘 중 누구든 다음 카드로 넘어갈 수 있어요.",
+    cardsLabel: "나눈 카드",
+    doneLabel: "대화",
+    end: [
+      ["이야기해 줘서 고마워", "답 하나하나가 작은 선물이었어. 마음과 마음, 완료 ❤️"],
+      ["좋은 대화였어", "서로에게 온전히 집중했어. 그게 비밀의 전부야."],
+      ["전보다 더 가까워졌어", "솔직한 답 몇 개면 그렇게 돼. 홉스도 눈치챘어."],
+      ["사랑스러운 대화", "다른 날 새 카드로 또 와. 아니면 더 듣고 싶은 답 하나를 골라 봐."],
+      ["서로를 위해 시간을 냈어", "두 사람이 할 수 있는 가장 멋진 일 중 하나야."],
+      ["잘 묻고, 잘 답했어", "가장 놀라웠던 카드를 골라서 하나만 더 물어봐."],
+    ],
+    newDeck: "새 카드",
+    sizeTitle: "카드 수",
+    size: (n) => `${n}장`,
+  },
+};
+
 const ja: typeof en = {
   answerTitle: (n) => `${n}、あなたの答え`,
   answerHint: "答えをタップしてください。あなたにだけ見えます。",
@@ -333,6 +379,7 @@ const ja: typeof en = {
     next: "次のカード",
     back: "戻る",
     finish: "終了",
+    doneNow: "今日はここまで",
     start: "はじめる",
     startAgain: "もう一度",
     card: (i, n) => `${i}／${n}`,
@@ -368,6 +415,7 @@ const nl: typeof en = {
     next: "Volgende kaart",
     back: "Terug",
     finish: "Klaar",
+    doneNow: "Dit was het voor nu",
     start: "Start",
     startAgain: "Speel opnieuw",
     card: (i, n) => `${i} / ${n}`,
@@ -403,6 +451,7 @@ const sv: typeof en = {
     next: "Nästa kort",
     back: "Tillbaka",
     finish: "Klar",
+    doneNow: "Nu räcker det",
     start: "Starta",
     startAgain: "Spela igen",
     card: (i, n) => `${i} / ${n}`,
@@ -426,7 +475,7 @@ const sv: typeof en = {
   },
 };
 
-const extra: Record<Locale, typeof en> = { en, es, pt, tr, fr, de, pl, it, nl, sv, ja };
+const extra: Record<Locale, typeof en> = { en, es, pt, tr, fr, de, pl, it, nl, sv, ja, ko };
 
 export function coupleStrings(locale: Locale): CoupleStrings {
   return { ...totStrings[locale], ...extra[locale] };

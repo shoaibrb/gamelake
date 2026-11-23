@@ -1,12 +1,12 @@
 .wrap {
   width: 100%;
 }
+/* the course fills the frame's body edge to edge (the frame's look lives in ../frame/golf.module.css) */
 .field {
   position: relative;
   width: 100%;
-  border-radius: 18px;
   overflow: hidden;
-  background: linear-gradient(#bdeefa, #2bb3d6);
+  background: radial-gradient(70% 60% at 50% 40%, #2a1d47, #1e1433);
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
@@ -34,53 +34,17 @@
   padding: 24px;
   text-align: center;
   font-weight: 800;
-  color: #17404d;
+  color: #fff4dc;
 }
 .loading p {
   max-width: 300px;
   margin: 0;
 }
-.classicBig {
-  border: 0;
-  border-radius: 14px;
-  padding: 10px 18px;
-  font: inherit;
-  font-weight: 900;
-  background: #c8f53b;
-  color: #10303a;
-  cursor: pointer;
-}
-.holeTag {
-  position: absolute;
-  left: 10px;
-  top: 10px;
-  max-width: calc(100% - 80px);
-  padding: 5px 11px 5px 6px;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.92);
-  color: #17404d;
-  font-weight: 800;
-  font-size: 13px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  pointer-events: none;
-}
-.holeTag b {
-  display: inline-grid;
-  place-items: center;
-  min-width: 22px;
-  height: 22px;
-  margin-right: 4px;
-  border-radius: 50%;
-  background: #ff4f5e;
-  color: #fff;
-  font-size: 12px;
-}
 .camBtns {
   position: absolute;
-  right: 10px;
-  top: 10px;
+  right: 12px;
+  top: 96px;
+  z-index: 3;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -88,36 +52,38 @@
 .camBtn {
   width: 42px;
   height: 42px;
-  border: 0;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.92);
-  color: #17404d;
-  font-size: 19px;
-  font-weight: 900;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 2px solid #f6c445;
+  border-radius: 12px;
+  background: rgba(30, 20, 51, 0.88);
+  color: #fff4dc;
   cursor: pointer;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
 }
 .camBtn.on {
-  background: #c8f53b;
+  background: #f6c445;
+  border-color: #2b1a12;
+  color: #2b1a12;
 }
 .items {
   position: absolute;
-  left: 10px;
-  bottom: 10px;
+  left: 12px;
+  bottom: 14px;
+  z-index: 3;
   display: flex;
   gap: 7px;
 }
 .slot {
   width: 46px;
   height: 46px;
-  border: 0;
-  border-radius: 15px;
-  background: rgba(255, 255, 255, 0.92);
+  border: 2px solid #f6c445;
+  border-radius: 12px;
+  background: rgba(30, 20, 51, 0.88);
   display: grid;
   place-items: center;
   font-size: 22px;
   cursor: pointer;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
   transition: transform 0.15s;
 }
 .slot {
@@ -130,41 +96,43 @@
   min-width: 22px;
   padding: 1px 5px;
   border-radius: 10px;
-  background: #ff4f5e;
-  color: #fff;
+  background: #d7263d;
+  color: #fff4dc;
   font-size: 11px;
   font-weight: 900;
   line-height: 16px;
-  box-shadow: 0 0 0 2px #fff;
+  box-shadow: 0 0 0 2px #1e1433;
 }
 .slot:disabled {
   opacity: 0.5;
   cursor: default;
 }
 .slot.armed {
-  background: #c8f53b;
+  background: #f6c445;
+  border-color: #2b1a12;
   transform: translateY(-4px);
-  box-shadow: 0 0 0 3px #fff, 0 4px 10px rgba(0, 0, 0, 0.2);
 }
 .slot.empty {
-  background: rgba(255, 255, 255, 0.35);
-  box-shadow: none;
+  border-style: dashed;
+  background: rgba(30, 20, 51, 0.55);
+  opacity: 0.6;
   cursor: default;
 }
 .take {
   position: absolute;
-  right: 10px;
-  bottom: 10px;
-  border: 0;
-  border-radius: 15px;
-  padding: 12px 16px;
+  right: 12px;
+  bottom: 14px;
+  z-index: 4;
+  border: 2px solid #2b1a12;
+  border-radius: 12px;
+  padding: 11px 16px;
   font: inherit;
-  font-weight: 900;
+  font-weight: 800;
   font-size: 14px;
-  background: #c8f53b;
-  color: #10303a;
+  background: #f6c445;
+  color: #2b1a12;
   cursor: pointer;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 4px 0 #2b1a12;
 }
 .thinking {
   position: absolute;
@@ -172,20 +140,22 @@
   bottom: 64px;
   padding: 6px 10px;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.92);
+  background: #fff4dc;
   font-weight: 900;
-  color: #17404d;
+  color: #2b1a12;
   pointer-events: none;
 }
 .hint {
   position: absolute;
   left: 50%;
-  bottom: 66px;
+  bottom: 62px;
+  z-index: 3;
   transform: translateX(-50%);
+  max-width: calc(100% - 24px);
   padding: 6px 12px;
   border-radius: 12px;
-  background: rgba(16, 48, 58, 0.78);
-  color: #fff;
+  background: rgba(30, 20, 51, 0.86);
+  color: #fff4dc;
   font-weight: 800;
   font-size: 12.5px;
   white-space: nowrap;
@@ -194,7 +164,8 @@
 .banner {
   position: absolute;
   left: 50%;
-  top: 58px;
+  top: 92px;
+  z-index: 4;
   transform: translateX(-50%);
   display: flex;
   flex-direction: column;
@@ -202,9 +173,10 @@
   gap: 2px;
   max-width: calc(100% - 32px);
   padding: 9px 18px;
-  border-radius: 16px;
-  background: rgba(16, 48, 58, 0.86);
-  color: #fff;
+  border: 3px solid #f6c445;
+  border-radius: 14px;
+  background: #1e1433;
+  color: #fff4dc;
   text-align: center;
   pointer-events: none;
   animation: pop 2.6s ease forwards;
@@ -239,24 +211,6 @@
     animation: none;
   }
 }
-.below {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 16px;
-  align-items: center;
-  justify-content: center;
-  margin-top: 10px;
-  font-weight: 800;
-  font-size: 14px;
-  color: var(--muted, #9fc0c8);
-}
-.course {
-  white-space: nowrap;
-}
-.best b {
-  color: #fff;
-}
-
 /* party */
 .tag {
   position: absolute;
@@ -274,8 +228,9 @@
 }
 .board {
   position: absolute;
-  left: 10px;
-  top: 10px;
+  left: 12px;
+  top: 96px;
+  z-index: 3;
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -288,8 +243,8 @@
   min-width: 96px;
   padding: 3px 8px;
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.9);
-  color: #17404d;
+  background: #fff4dc;
+  color: #2b1a12;
   font-weight: 800;
   font-size: 11.5px;
 }
@@ -306,7 +261,7 @@
   margin-left: auto;
 }
 .chip.me {
-  outline: 2px solid #c8f53b;
+  outline: 2px solid #f6c445;
 }
 .fog {
   position: absolute;
@@ -333,10 +288,12 @@
   gap: 5px;
   min-width: 220px;
   padding: 14px 16px;
-  border-radius: 18px;
-  background: rgba(16, 48, 58, 0.9);
-  color: #fff;
+  border: 3px solid #f6c445;
+  border-radius: 16px;
+  background: #1e1433;
+  color: #fff4dc;
   pointer-events: none;
+  z-index: 4;
 }
 .results b {
   font-size: 16px;
@@ -361,7 +318,7 @@
   text-align: right;
 }
 .results .me {
-  color: #c8f53b;
+  color: #f6c445;
 }
 
 /* Gust: wind streaks blowing the way the balls are pushed */
@@ -408,197 +365,29 @@
   }
 }
 
-/* the course switch under the game */
-.courses {
-  display: inline-flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  max-width: 100%;
-  gap: 4px;
-  padding: 3px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.07);
-}
-
-.courseBtn {
-  border: 0;
-  border-radius: 999px;
-  padding: 6px 12px;
-  font: inherit;
-  font-size: 13px;
-  font-weight: 800;
-  color: var(--muted, #9fc0c8);
-  background: transparent;
-  cursor: pointer;
-  white-space: nowrap;
-}
-.courseBtn:hover {
-  color: #fff;
-}
-.courseOn {
-  color: #102a33;
-  background: #c8f53b;
-}
-.courseOn:hover {
-  color: #102a33;
-}
-/* four courses on a phone: smaller chips, and two rows if they still don't fit */
-@media (max-width: 480px) {
-  .courses {
-    border-radius: 18px;
+/* phones: the camera buttons under the ticket, the hint above the tees */
+@media (max-width: 560px) {
+  .camBtns {
+    right: 8px;
+    top: 82px;
   }
-  .courseBtn {
-    padding: 6px 9px;
-    font-size: 12px;
+  .camBtn {
+    width: 38px;
+    height: 38px;
   }
-}
-
-/* the clubhouse: pick a course, over the 3D view before a round */
-.club {
-  position: absolute;
-  inset: 0;
-  z-index: 8;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  touch-action: pan-y;
-  cursor: default;
-  container-type: inline-size;
-  background: linear-gradient(180deg, rgba(8, 20, 26, 0.88), rgba(8, 20, 26, 0.6) 55%, rgba(8, 20, 26, 0.88));
-  -webkit-backdrop-filter: blur(3px);
-  backdrop-filter: blur(3px);
-  color: #eef7f9;
-}
-.cInner {
-  max-width: 780px;
-  margin: 0 auto;
-  padding: 14px 14px 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  min-height: 100%;
-}
-.cHead {
-  margin: 2px 0 0;
-  font-size: 11px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  opacity: 0.75;
-  font-weight: 800;
-}
-.cCourses {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
-}
-.cCourse {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 3px;
-  padding: 6px 6px 8px;
-  border-radius: 14px;
-  border: 2px solid rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.06);
-  color: inherit;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-  transition: border-color 0.15s, background 0.15s;
-}
-.cCourse:hover {
-  background: rgba(255, 255, 255, 0.11);
-}
-.cOn.cCourse {
-  border-color: #c8f53b;
-  background: rgba(200, 245, 59, 0.13);
-  box-shadow: 0 0 0 3px rgba(200, 245, 59, 0.18);
-}
-.cThumb {
-  display: block;
-  border-radius: 9px;
-  overflow: hidden;
-  aspect-ratio: 16 / 10;
-}
-.cThumb svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-.cCourse b {
-  font-size: 13.5px;
-  line-height: 1.15;
-  padding: 2px 2px 0;
-}
-.cCourse small {
-  font-size: 11px;
-  opacity: 0.75;
-  padding: 0 2px;
-  line-height: 1.25;
-}
-.cCourse .cPar {
-  opacity: 1;
-  font-weight: 800;
-  color: #c8f53b;
-}
-.cPlay {
-  position: sticky;
-  bottom: 4px;
-  z-index: 2;
-  margin-top: auto;
-  align-self: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1px;
-  padding: 11px 48px 9px;
-  border-radius: 999px;
-  border: 0;
-  background: #c8f53b;
-  color: #102a33;
-  font: inherit;
-  font-size: 18px;
-  font-weight: 900;
-  cursor: pointer;
-  box-shadow: 0 6px 24px rgba(200, 245, 59, 0.3);
-}
-.cPlay small {
-  font-size: 10.5px;
-  font-weight: 700;
-  opacity: 0.7;
-}
-@container (max-width: 560px) {
-  .cCourses {
-    grid-template-columns: repeat(2, 1fr);
+  .items {
+    left: 8px;
+    bottom: 12px;
   }
-  .cInner {
-    padding: 10px 10px 12px;
-    gap: 7px;
+  .slot {
+    width: 42px;
+    height: 42px;
   }
-  .cThumb {
-    aspect-ratio: 16 / 8;
+  .hint {
+    bottom: 104px;
   }
-  .cCourse b {
-    font-size: 12.5px;
-  }
-  .cCourse small {
-    font-size: 10.5px;
-  }
-}
-/* the course button under the game: opens the clubhouse */
-.courseOpen {
-  border: 0;
-  border-radius: 999px;
-  padding: 7px 14px;
-  font: inherit;
-  font-size: 13px;
-  font-weight: 800;
-  color: #102a33;
-  background: #c8f53b;
-  cursor: pointer;
-  white-space: nowrap;
-}
-@media (prefers-reduced-motion: reduce) {
-  .cCourse {
-    transition: none;
+  .board {
+    left: 8px;
+    top: 80px;
   }
 }

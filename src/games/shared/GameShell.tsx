@@ -20,12 +20,13 @@ import type { Locale } from "@/lib/i18n";
 import ms from "../minesweeper/minesweeper.module.css";
 import { chrome } from "./gameStrings";
 import { dailyNumber } from "../minesweeper/engine";
-import { Mascot, type Mood } from "./Mascot";
+import type { Mood } from "./Mascot";
+import { HopFace } from "./HopFace";
 import { CoachHelp, type CoachInfo } from "./Coach";
 import { lookOf, PeekBar, SeeBoardButton, useEndPeek } from "./EndPeek";
 import { ACH_EVENT } from "./achievements";
 import { retentionStrings } from "@/lib/retentionStrings";
-import { embedBarStrings } from "@/lib/developerStrings";
+import { embedBarStrings } from "@/lib/embedBarStrings";
 import { EndReportLink } from "./ReportLink";
 import { useEmbed } from "./EmbedContext";
 import {
@@ -36,13 +37,17 @@ import {
   type Profile,
 } from "./profile";
 import {
+  currentMusicTrack,
   isMuted,
   isMusicOn,
   releaseMusic,
   requestMusic,
   setMuted,
   setMusic,
+  setMusicTrack,
 } from "./sfx";
+import { gameTrack } from "./gameMusic";
+import { useGameId } from "./SponsorContext";
 import s from "./shell.module.css";
 import { ModeSeg } from "./ModeSeg";
 import { HopsBadge } from "@/components/HopsBadge";
@@ -50,6 +55,9 @@ import { HopsBubble } from "./HopsBubble";
 import { RewardUnlock, newRewards } from "./RewardUnlock";
 import { HopHide, HopShow, useHopFold } from "./HopFold";
 import { HopChipContext } from "./HopChip";
+import { RoomFrame, roomCss, roomEnd, roomQuiet, roomStyle, type RoomSpec } from "./cardroom/RoomFrame";
+import { VelvetFrame, velvetFrameCss, type VelvetFrameSpec } from "./velvet/VelvetFrame";
+import { cz } from "./cozy/Cozy";
 
 export type EndCard = {
   result: "won" | "lost" | "draw";
@@ -121,7 +129,73 @@ type Props = {
    * rewards, share and the sponsor line and hands them over as ready-made parts.
    */
   endSkin?: (parts: EndParts) => ReactNode;
+  /**
+   * A card game in the card-room frame (cardroom/RoomFrame.tsx): the shell draws the walnut bar, start card, felt and end card
+   * round the game, from its own modes, stats and `below`, and plays the table's own music.
+   */
+  room?: RoomSpec;
+  /**
+   * A couples game in its own Velvet frame (velvet/VelvetFrame.tsx): one bar inside the game with the title, the mode, the stats,
+   * Hops, sound and full screen; no mode row, Hops line or level bar above it. `onMenu` = back to the game's start card.
+   */
+  velvet?: VelvetFrameSpec;
 };
+
+/** A card game's props as the frame needs them: own bar, own start and end cards, everything inside the felt. */
+function inRoom(q: Props): Props {
+  const room = q.room;
+  if (!room) return q;
+  const label = q.modes.find((m) => m.id === q.mode)?.label ?? "";
+  return {
+    ...q,
+    edge: true,
+    noCoach: true,
+    hideModes: true,
+    hopInside: true,
+    noAudio: true,
+    noMusic: q.noMusic || roomQuiet(room),
+    stats: null,
+    below: undefined,
+    look: `${roomCss.look}${q.look ? ` ${q.look}` : ""}`,
+    lookStyle: { ...roomStyle(room), ...q.lookStyle },
+    endSkin: q.endSkin ?? roomEnd(label),
+    children: (
+      <RoomFrame
+        locale={q.locale}
+        room={room}
+        modes={q.modes}
+        mode={q.mode}
+        onMode={q.onMode}
+        stats={q.stats}
+        below={q.below}
+        ended={!!q.end}
+        help={q.help}
+      >
+        {q.children}
+      </RoomFrame>
+    ),
+  };
+}
+
+/** A couples game's props as its own frame needs them (see `velvet`). */
+function inVelvet(q: Props, gameId: string): Props {
+  if (!q.velvet) return q;
+  return {
+    ...q,
+    edge: true,
+    noCoach: true,
+    hideModes: true,
+    hopInside: true,
+    noAudio: true,
+    stats: null,
+    look: `${cz.look} ${velvetFrameCss.look}${q.look ? ` ${q.look}` : ""}`,
+    children: (
+      <VelvetFrame locale={q.locale} gameId={gameId} modes={q.modes} mode={q.mode} onMode={q.onMode} stats={q.stats} spec={q.velvet}>
+        {q.children}
+      </VelvetFrame>
+    ),
+  };
+}
 
 /** The pieces of the end card for a game that draws its own (`endSkin`). */
 export type EndParts = {
@@ -153,13 +227,26 @@ function safeInsets(): number {
 /** The smallest a game is shrunk to in full screen; below this the page scrolls instead. */
 const MIN_FIT = 0.6;
 
-export function GameShell(p: Props) {
+export function GameShell(props: Props) {
+  const gid = useGameId();
+  const p = inVelvet(inRoom(props), gid ?? "");
   const t = chrome(p.locale);
   const noMusic = !!p.noMusic;
   const [muted, setMutedState] = useState(false);
   const [music, setMusicState] = useState(false);
   useAudioSync(setMutedState, setMusicState);
   const [phone, setPhone] = useState(false);
+  // the game's own music instead of the old lake tune (games with a soundtrack of their own set it first, in their own effects);
+  // declared before the effect that asks for music, so no lake bar ever starts
+  useEffect(() => {
+    if (noMusic || !gid || currentMusicTrack()) return;
+    const own = gameTrack(gid) ?? gameTrack(gid.split("-")[0]);
+    if (!own) return;
+    setMusicTrack(own);
+    return () => {
+      if (currentMusicTrack() === own) setMusicTrack(null);
+    };
+  }, [gid, noMusic]);
   useEffect(() => {
     setMutedState(isMuted());
     setMusicState(isMusicOn());
@@ -408,6 +495,10 @@ export function GameShell(p: Props) {
   // Phones: a long press or a drag on the game must never start a text selection or open the copy /
   // look-up menu (CSS alone doesn't stop it in every browser, e.g. Chrome on iPhone)
   const rootRef = useRef<HTMLDivElement>(null);
+  // the game's code is running (hydrated): the start button stops showing the load fill (GameLoading, globals.css [data-gl-play])
+  useEffect(() => {
+    rootRef.current?.setAttribute("data-gl-live", "");
+  }, []);
   useEffect(() => {
     const el = rootRef.current;
     if (!el) return;
@@ -527,7 +618,7 @@ export function GameShell(p: Props) {
 
 {!p.hopInside && (
       <div className={`${ms.hopRow} ${s.hop}${p.hideModes && !p.stats ? ` ${s.hopSlim}` : ""}`} data-hop-row>
-        <Mascot mood={p.mood} size={phone ? 34 : 42} hat={hat} />
+        <HopFace mood={p.mood} size={phone ? 34 : 40} />
         <HopsBubble text={p.quip} more={t.moreBtn} />
         <div className={ms.playerStrip}>
           {p.teach && <TeachButton label={t.teachBtn} teach={p.teach} />}
@@ -605,14 +696,6 @@ export function GameShell(p: Props) {
         {p.end && p.profile && !peeking && !p.endSkin && (
           <div ref={endRef} className={`${ms.end} ${ms.endSheet}`} role="dialog" aria-label={p.end.title} data-fixed={endFixed || undefined}>
             <div className={`${ms.card} ${ms.endCard}`} data-result={p.end.result === "won" ? "won" : "lost"}>
-              <div className={s.endHead}>
-                <Mascot
-                  mood={p.end.result === "won" ? "win" : p.end.result === "lost" ? "lost" : "think"}
-                  size={32}
-                  hat={hat}
-                />
-                {p.quip && p.quip !== p.end.title && p.quip !== p.end.body && <span className={s.endQuip}>{p.quip}</span>}
-              </div>
               <div className={s.endTitleRow}>
                 <h2 className={ms.endTitle}>{p.end.title}</h2>
                 {p.end.stars !== undefined && p.end.result === "won" && (
@@ -695,13 +778,17 @@ export function GameShell(p: Props) {
 
       {p.below && <div className={s.below}>{p.below}</div>}
 
-      <div className={ms.footerRow}>
-        <p className={ms.hint}>
-          <CoachHelp coach={p.coach} hat={hat} hidden={!!p.end || !!p.noCoach} />
-          {p.help}
-        </p>
-        {!p.noAudio && <div className={ms.audio}>{audio}</div>}
-      </div>
+      {/* own-frame games (no coach, sound in their own bar) show no line under the game: the game is its own
+          container, its help is on its start card and in How to play below */}
+      {!(p.noCoach && p.noAudio) && (
+        <div className={`${ms.footerRow} ${s.foot}`}>
+          <p className={ms.hint}>
+            <CoachHelp coach={p.coach} hat={hat} hidden={!!p.end || !!p.noCoach} />
+            {p.help}
+          </p>
+          {!p.noAudio && <div className={`${ms.audio} ${s.footAudio}`}>{audio}</div>}
+        </div>
+      )}
     </div>
   );
 }

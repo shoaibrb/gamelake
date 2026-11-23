@@ -22,9 +22,9 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "letters", tiles: "MOTO", slots: "BOLA", highlight: [0, 2, 3] },
-          alt: "A palavra inicial MOTO em peças creme com o M, o T e o último O acesos em verde-limão, e embaixo a palavra final BOLA em peças turquesa. Só o O da segunda posição é igual nas duas.",
-          caption: "MOTO e BOLA diferem em três letras (em verde-limão), então a escada precisa de pelo menos três passos. O primeiro O fica parado.",
+          diagram: { kind: "letters", look: "ladder", tiles: "MOTO", slots: "BOLA", highlight: [0, 2, 3] },
+          alt: "A palavra inicial MOTO em peças creme com o M, o T e o último O acesos em dourado, e embaixo a palavra final BOLA em peças verdes. Só o O da segunda posição é igual nas duas.",
+          caption: "MOTO e BOLA diferem em três letras (em dourado), então a escada precisa de pelo menos três passos. O primeiro O fica parado.",
         },
         {
           type: "p",
@@ -42,7 +42,7 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: {
-            kind: "wordsearch",
+            kind: "wordsearch", ladder: true,
             rows: ["MOTO", "MOTA", "BOTA", "BOLA"],
             focus: ["1,3", "2,0", "3,2"],
             found: [["0,0", "0,3"], ["3,0", "3,3"]],
@@ -102,7 +102,7 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: {
-            kind: "wordsearch",
+            kind: "wordsearch", ladder: true,
             rows: ["FALA", "FALO", "FATO", "FOTO", "FOGO"],
             focus: ["1,3", "2,2", "3,1", "4,2"],
             found: [["0,0", "0,3"], ["4,0", "4,3"]],

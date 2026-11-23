@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   "description": "Comment jouer à un jeu de 4 mots mystères : une proposition sur quatre grilles, 9 essais, le sens des couleurs et des pastilles, et le mode 8 mots en 13 essais.",
   "published": "2026-11-09",
   "updated": "2026-11-09",
-  "answer": "**Dans un jeu de mot mystère à 4 mots, vous cherchez quatre mots cachés de 5 lettres en même temps, avec 9 essais.** Chaque mot que vous tapez s'inscrit sur les quatre grilles, et **chaque grille le colore pour sa propre réponse** : orange pour la bonne place, turquoise pour ailleurs dans ce mot, foncé pour absent de ce mot. Une grille s'arrête quand vous la résolvez ; **résolvez les quatre en 9 essais pour gagner** (13 essais pour 8 mots).",
+  "answer": "**Dans un jeu de mot mystère à 4 mots, vous cherchez quatre mots cachés de 5 lettres en même temps, avec 9 essais.** Chaque mot que vous tapez s'inscrit sur les quatre grilles, et **chaque grille le colore pour sa propre réponse** : vert pour la bonne place, jaune pour ailleurs dans ce mot, foncé pour absent de ce mot. Une grille s'arrête quand vous la résolvez ; **résolvez les quatre en 9 essais pour gagner** (13 essais pour 8 mots).",
   "sections": [
     {
       "heading": "Le principe",
@@ -40,7 +40,7 @@ const article: TranslatedArticle = {
               "TEMPS"
             ]
           },
-          "alt": "Grille 1 : TEMPS face à PORTE. T, E et P sont turquoise, M et S sont foncés.",
+          "alt": "Grille 1 : TEMPS face à PORTE. T, E et P sont jaunes, M et S sont foncés.",
           "caption": "Sur PORTE, T, E et P sont dans le mot, mais à d'autres places."
         },
         {
@@ -52,7 +52,7 @@ const article: TranslatedArticle = {
               "TEMPS"
             ]
           },
-          "alt": "Grille 4 : TEMPS face à TROIS. T et S sont orange, les autres lettres foncées.",
+          "alt": "Grille 4 : TEMPS face à TROIS. T et S sont vert, les autres lettres foncées.",
           "caption": "Sur TROIS, T et S sont déjà à la bonne place."
         },
         {
@@ -68,7 +68,7 @@ const article: TranslatedArticle = {
           "type": "ol",
           "items": [
             "Tapez un vrai mot de 5 lettres et appuyez sur Valider. Il est vérifié dans la liste de mots, puis s'inscrit sur chaque grille encore ouverte.",
-            "**Orange** : bonne lettre, bonne place. **Turquoise avec un point** : la lettre est dans le mot de cette grille, mais ailleurs. **Foncé** : absente du mot de cette grille (ou pas autant de fois que vous l'avez tapée).",
+            "**Vert** : bonne lettre, bonne place. **Jaune avec un point** : la lettre est dans le mot de cette grille, mais ailleurs. **Foncé** : absente du mot de cette grille (ou pas autant de fois que vous l'avez tapée).",
             "Quand vous tapez le mot d'une grille, cette grille est résolue et s'arrête ; les autres continuent.",
             "Vous avez **9 essais** pour quatre grilles. Résolvez les quatre pour gagner.",
             "En mode **8 mots**, vous avez 13 essais pour huit grilles."
@@ -81,7 +81,7 @@ const article: TranslatedArticle = {
       "blocks": [
         {
           "type": "p",
-          "text": "Chaque touche du clavier porte **une petite pastille par grille** : en haut à gauche la grille 1, en haut à droite la grille 2, en bas à gauche la grille 3 et en bas à droite la grille 4 (huit pastilles en mode 8 mots). La pastille montre ce que la lettre a donné sur cette grille : un coup d'œil sur le E vous dit s'il est orange sur une grille, turquoise sur une autre et foncé sur les autres. Les pastilles se vident une fois la grille résolue."
+          "text": "Chaque touche du clavier porte **une petite pastille par grille** : en haut à gauche la grille 1, en haut à droite la grille 2, en bas à gauche la grille 3 et en bas à droite la grille 4 (huit pastilles en mode 8 mots). La pastille montre ce que la lettre a donné sur cette grille : un coup d'œil sur le E vous dit s'il est vert sur une grille, jaune sur une autre et foncé sur les autres. Les pastilles se vident une fois la grille résolue."
         }
       ]
     },
@@ -105,12 +105,12 @@ const article: TranslatedArticle = {
       "Oui, sur toutes les grilles encore ouvertes. Une fois une grille résolue, elle ne prend plus de propositions."
     ],
     [
-      "Que signifient l'orange et le turquoise ?",
-      "L'orange indique la bonne lettre à la bonne place pour le mot de cette grille ; le turquoise (avec un point) indique que la lettre est dans ce mot, mais à une autre place."
+      "Que signifient le vert et le jaune ?",
+      "Le vert indique la bonne lettre à la bonne place pour le mot de cette grille ; le jaune (avec un point) indique que la lettre est dans ce mot, mais à une autre place."
     ],
     [
       "Les quatre mots peuvent-ils avoir des lettres en commun ?",
-      "Oui. Les mots sont tirés indépendamment, donc une même lettre peut être orange sur une grille et foncée sur une autre."
+      "Oui. Les mots sont tirés indépendamment, donc une même lettre peut être verte sur une grille et foncée sur une autre."
     ],
     [
       "Y a-t-il une nouvelle grille chaque jour ?",

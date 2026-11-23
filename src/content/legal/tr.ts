@@ -45,12 +45,12 @@ const tr: LegalSet = {
   privacy: {
     title: "Gizlilik Politikası",
     description: "GameLake cihazınızda ve sunucularında neleri, neden ve ne kadar süre saklar; seçimleriniz, haklarınız ve bunları nasıl silebileceğiniz.",
-    updated: "2026-11-18",
+    updated: "2026-11-21",
     sections: [
       {
         heading: "Kısaca",
         body: [
-          "GameLake mümkün olduğunca az veri toplar. Oynamak için bize adınızı veya e-posta adresinizi vermeniz gerekmez. Verilerinizi satmayız, reklam veya izleme çerezleri kullanmayız ve hesabınızı ve skorlarınızı istediğiniz zaman silebilirsiniz.",
+          "GameLake mümkün olduğunca az veri toplar. Oynamak için bize adınızı veya e-posta adresinizi vermeniz gerekmez. Verilerinizi satmayız ve hesabınızı ve skorlarınızı istediğiniz zaman silebilirsiniz. Oyunlarda asla reklam gösterilmez; rehber sayfalarımızda Google reklamları gösterilebilir ve bu reklamlar, yasanın gerektirdiği yerlerde çerezleri yalnızca onayınızla kullanır.",
         ],
       },
       {
@@ -61,6 +61,7 @@ const tr: LegalSet = {
         heading: "Cihazınızda neler saklanır",
         body: [
           "Oyunların çalışması için tarayıcınızın yerel depolama alanında birkaç şey tutarız: oyun ilerlemeniz ve kayıtlı oyunlarınız, ses gibi ayarlar, seviyeniz, XP'niz ve kullandığınız ödüller ve bir oyunu bitirdiğinizde bu cihazı misafir oyuncunuza veya hesabınıza bağlayan rastgele bir oturum anahtarı.",
+          "Bir sekme açıkken, veritabanımızdan aldığı en yeni verilerin kısa bir işaretini de tutar; böylece sonra açtığınız sayfalar en son puanlarınızı ve ayarlarınızı gösterir. Sizinle ilgili hiçbir bilgi içermez ve sekmeyi kapattığınızda silinir.",
           "Bunlar cihazınızda kalır. Tarayıcınızda bu sitenin verilerini temizleyerek istediğiniz zaman kaldırabilirsiniz.",
         ],
       },
@@ -68,7 +69,7 @@ const tr: LegalSet = {
         heading: "Sunucularımızda neler saklanır",
         body: [
           "Oyuncu profili: başka bir cihazda geri yüklenebilmesi için rastgele bir oyuncu kimliği, takma adınız (siz değiştirene kadar \"Ripple902\" gibi rastgele bir ad), seviyeniz, kullandığınız ödüller ve oyun ilerlemeniz. Ayrıca yaklaşık bir ülke bilgisini (Cloudflare'den iki harfli bir kod; asla IP adresiniz veya şehriniz değil) saklarız; ekibimiz bunu profilinizin yanında görür.",
-          "Hesap (yalnızca oluşturursanız): kullanıcı adınız ve güvenli şekilde hash'lenmiş şifreniz. Şifrenizin kendisini asla saklamayız ve e-posta adresi istemeyiz.",
+          "Hesap (yalnızca oluşturursanız): kullanıcı adınız ve güvenli şekilde hash'lenmiş şifreniz. Şifrenizin kendisini asla saklamayız ve e-posta adresi istemeyiz. Hesabına giremezsen ekibimiz yeni bir şifre seçmen için tek kullanımlık bir bağlantı (bir kez, 24 saat geçerli) oluşturabilir; şifreni asla görmeyiz. Ekibimizin bir hesapta yaptığı değişikliklerin (düzeltilmiş bir skor ya da verilen bir ödül gibi) kaydını hesap silinene kadar tutarız.",
           "Skorlar: liderlik tablolarının ve geçmişinizin çalışması için oyun, mod, skor, kazanıp kazanmadığınız ve ne zaman oynadığınız. Takma adınız, seviyeniz, çerçeveniz ve unvanınız liderlik tablolarında herkese açık olarak gösterilir.",
           "Anonim kullanım sayıları: her gün sayfaların kaç kez açıldığını ve oyunların kaç kez başlatılıp bitirildiğini dile ve cihaz türüne (telefon, tablet veya masaüstü) göre sayarız. Bu sayılar size, cihazınıza veya IP adresinize bağlı değildir. Ziyaretçileri sayfa görüntülemelerinden ayırmak için her ziyarete ayrıca günlük bir ziyaretçi kodu verilir: IP adresiniz ve tarayıcı türünüz, her gün değişen ve sonra silinen rastgele bir anahtarla karıştırılarak oluşturulan tek yönlü bir kod. IP adresini asla saklamayız; kod sizi tanımlamaya yaramaz, günden güne değişir ve 35 gün sonra silinir.",
           "Ziyaret ve oyun etkinliği: bir ziyaret sırasında hangi oyunları açtığını, başlattığını, bitirdiğini ya da yarıda bıraktığını, ne kadar süre etkin oynadığını (yalnızca sayfa açıkken ve onu kullanırken), bir oyunu paylaşıp paylaşmadığını, arkadaşını davet edip etmediğini veya rövanş isteyip istemediğini; ülke kodun, cihaz türün, dilin ve nereden geldiğin (örneğin bir arama motoru, bağlantıyı açan uygulama ya da bağlantının kampanya etiketleri) ve girdiğin sayfayla birlikte kaydederiz. Bir hesabın ya da misafir profilin varsa, ekibimiz bir oyuncunun etkinliğini görebilsin diye bu bilgiler ona bağlanır. Geri dönen ziyaretçileri saymak için rastgele bir kod taşıyan gl_v adlı bir çerez kullanırız. Yalnızca sayım adresimize gönderilir, 13 ay saklanır ve geri döndüğünde yenilenir. Yasanın onay istediği yerlerde (AB/AEA, Birleşik Krallık, İsviçre, Türkiye ve Brezilya) yalnızca çerez bildiriminde kabul ettikten sonra oluşturulur; tarayıcın Global Privacy Control sinyali gönderiyorsa hiç oluşturulmaz; sonradan reddedersen bir sonraki ziyaretinde silinir. Botları dışarıda bırakmak için bir ziyaretin veri merkezi ağından gelip gelmediğini de kontrol ederiz. Bu kayıtlar 13 ay sonra silinir. Ayrıca bir sponsorun logosu ya da düğmesi gösterildiğinde veya dokunulduğunda ve sponsorlu bir ödül kazanıldığında ya da kullanıldığında bunu sayarız; sponsorlara yalnızca toplamları bildiririz, kim olduğunu asla öğrenmezler.",
@@ -80,8 +81,9 @@ const tr: LegalSet = {
         heading: "Özel masalarda sohbet",
         body: [
           "Bir arkadaşınızın bağlantısıyla açılan masalarda, hesabı olan ve 3 çevrim içi oyunu bitirmiş oyuncular mesaj yazabilir; hızlı eşleşme masalarında yalnızca hazır ifadeler vardır. Sohbet 13 yaş ve üzeri içindir.",
-          "Yazılan her mesajı oyuncu kimliğiniz, kullanıcı adınız, masa kodu, oyun ve saatle birlikte saklarız; otomatik filtremizin durdurduğu mesajlar da buna dahildir (bunlar kimseye gösterilmez). Şikâyetleri inceleyebilmek ve oyuncuları korumak için 30 gün saklar, sonra sileriz.",
+          "Yazılan her mesajı oyuncu kimliğiniz, kullanıcı adınız, masa kodu, oyun ve saatle birlikte saklarız; otomatik filtremizin durdurduğu mesajlar da buna dahildir (bunlar kimseye gösterilmez). Şikâyetleri inceleyebilmek ve oyuncuları korumak için 30 gün saklar, sonra sileriz. Bir oyuncu şikâyet edilir, uyarılır, susturulur ya da engellenirse mesajları bu vakayla birlikte en fazla 1 yıl saklanır.",
           "Biri bir oyuncuyu şikâyet ederse, şikâyet masadaki son mesajların bir kopyasını saklar. Şikâyetler, susturmalar, yasaklar ve gönderdiğiniz itirazlar, nasıl ele aldığımızın kaydı olarak 1 yıl saklanır ve yasa gerektirirse yetkililerle paylaşılabilir. Birinin mesajlarını gizlemek yalnızca sizin ekranınızı değiştirir ve saklanmaz.",
+          "Engellenen oyuncular yeni bir hesap açıp geri dönemesin diye yazdığın ağın şifreli bir parmak izini de saklarız: IP adresinin anahtarlı, tek yönlü bir özeti (adresin kendisi asla saklanmaz). 30 gün sonra silinir. Bir hesap engellenirse ağlarının parmak izleri engel sürdüğü sürece, en fazla 30 gün saklanır; engelden sonra açılıp bu ağlardan birinden yazan yeni bir hesap biz bakana kadar bekletilir. Engelden önce açılmış hesaplar hiçbir zaman etkilenmez.",
           "Filtre ve otomatik susturmalar sunucularımızda çalışır; şikâyetleri ve itirazları ekibimizden bir kişi inceler. Bir susturmaya veya yasağa sohbet kutusundan bir kez itiraz edebilirsiniz.",
         ],
       },
@@ -108,13 +110,21 @@ const tr: LegalSet = {
       {
         heading: "Çerezler",
         body: [
-          "GameLake oynamak için çerez kullanmaz. Site yöneticileri için tek bir güvenlik çerezi yerleştiririz. Ayrıca Google Analytics'i (Google Ireland Limited ve Google LLC) kullanırız; bu hizmet _ga ve _ga_ ile başlayıp bir kodla devam eden çerezleri yerleştirir. En fazla 2 yıl kalırlar ve IP adresiniz anonimleştirilerek hangi sayfaların ve oyunların kullanıldığını görmemize yardımcı olurlar. Yasanın onayınızı gerektirdiği yerlerde (AB/AEA, Birleşik Krallık, İsviçre, Türkiye ve Brezilya) küçük bir bildirimle yalnızca bir kez sorarız ve kabul etmezseniz Google'dan hiçbir şey yüklenmez; \"Reddet\", \"Kabul et\" kadar geçerlidir. Diğer yerlerde, Amerika Birleşik Devletleri dahil, siz reddetmedikçe Google Analytics çalışır. Her yerde seçiminizi alt bilgideki \"Çerez ayarları\" ile istediğiniz zaman değiştirebilirsiniz (reddetmek çerezleri siler) ve tarayıcınızın Global Privacy Control sinyaline uyarız. Gelecekte reklam eklersek, yasanın gerektirdiği durumlarda onayınızı isteyecek ve önce bu politikayı güncelleyeceğiz. Kendi ziyaret sayacımız da aynı onay kurallarıyla bir çerez kullanır: gl_v (geri dönen ziyaretçileri saymak için rastgele bir kod, 13 ay).",
+          "GameLake oynamak için çerez kullanmaz. Site yöneticileri için tek bir güvenlik çerezi yerleştiririz. Ayrıca Google Analytics'i (Google Ireland Limited ve Google LLC) kullanırız; bu hizmet _ga ve _ga_ ile başlayıp bir kodla devam eden çerezleri yerleştirir. En fazla 2 yıl kalırlar ve IP adresiniz anonimleştirilerek hangi sayfaların ve oyunların kullanıldığını görmemize yardımcı olurlar. Yasanın onayınızı gerektirdiği yerlerde (AB/AEA, Birleşik Krallık, İsviçre, Türkiye ve Brezilya) küçük bir bildirimle yalnızca bir kez sorarız ve kabul etmezseniz Google'dan hiçbir şey yüklenmez; \"Reddet\", \"Kabul et\" kadar geçerlidir. Diğer yerlerde, Amerika Birleşik Devletleri dahil, siz reddetmedikçe Google Analytics çalışır. Her yerde seçiminizi alt bilgideki \"Çerez ayarları\" ile istediğiniz zaman değiştirebilirsiniz (reddetmek çerezleri siler) ve tarayıcınızın Global Privacy Control sinyaline uyarız. AB/AEA, Birleşik Krallık ve İsviçre'de bu bildirim, rehber sayfalarımızdaki reklamlar için de onay isteyen Google onay mesajı olabilir (bkz. \"Rehber sayfalarındaki reklamlar\"). Kendi ziyaret sayacımız da aynı onay kurallarıyla bir çerez kullanır: gl_v (geri dönen ziyaretçileri saymak için rastgele bir kod, 13 ay).",
+        ],
+      },
+      {
+        heading: "Rehber sayfalarındaki reklamlar",
+        body: [
+          "Strateji rehberlerimizde Google AdSense (Google Ireland Limited ve Google LLC) reklamları gösterilebilir. Oyunlarda, oyun sayfalarında ve ana sayfada asla reklam gösterilmez. Rehber sayfalarında Google ve reklam ortakları; reklam göstermek, bir reklamı kaç kez gördüğünüzü sınırlamak, reklamları ölçmek, dolandırıcılığı önlemek ve izin verirseniz ilgi alanlarınıza göre reklam seçmek için çerezler ve benzer teknolojiler kullanabilir. Google bu işlemde bağımsız veri sorumlusu olarak hareket eder; Google'ın verileri nasıl kullandığını [policies.google.com/technologies/partner-sites](https://policies.google.com/technologies/partner-sites) adresinde görebilirsiniz.",
+          "AB/AEA, Birleşik Krallık ve İsviçre'de onayınızı, amaçları ve reklam ortaklarını listeleyen Google mesajıyla isteriz; kabul edebilir, reddedebilir veya seçim yapabilir, fikrinizi istediğiniz zaman sayfanın altındaki \"Çerez ayarları\" bağlantısından değiştirebilirsiniz. Reddederseniz rehberlerde, sizi profillemek için çerez kullanmayan temel reklamlar gösterilmeye devam edebilir. Amerika Birleşik Devletleri'nde kişiselleştirilmiş reklamları, Google'ın rehber sayfalarında gösterdiği gizlilik bağlantısıyla veya istediğiniz zaman [myadcenter.google.com](https://myadcenter.google.com) adresinden kapatabilirsiniz.",
         ],
       },
       {
         heading: "Verileri başka kimler işler",
         body: [
           "Site, sayfaları sunan ve veritabanını saklayan Cloudflare tarafından barındırılmaktadır. Her web barındırma hizmeti gibi Cloudflare da siteyi sunmak ve saldırılara karşı korumak için IP adresinizi işler. Analiz çerezlerini kabul ederseniz Google (Google Analytics) de sayfa görüntülemelerinizi ve anonimleştirilmiş bir IP adresini alır ve veri işleyicimiz olarak hareket eder; veriler Google'ın standart güvenceleriyle ülkeniz dışına aktarılabilir. Bunun dışında verilerinizi başka hiç kimseyle paylaşmayız.",
+          "Rehber sayfalarında Google (AdSense) ve Google onay mesajında listelenen reklam ortakları, \"Rehber sayfalarındaki reklamlar\" bölümünde açıklandığı gibi reklam göstermek ve ölçmek için IP adresiniz ve cihaz bilgileri gibi verileri alır.",
         ],
       },
       {
@@ -144,7 +154,7 @@ const tr: LegalSet = {
   terms: {
     title: "Kullanım Koşulları",
     description: "GameLake'i kullanmanın basit kuralları: hesaplar ve takma adlar, adil oyun, içeriğimiz, oyunlarımızı gömme, oyun gönderimleri ve değişiklikler.",
-    updated: "2026-11-18",
+    updated: "2026-11-21",
     sections: [
       {
         heading: "GameLake'i kullanmak",
@@ -168,7 +178,7 @@ const tr: LegalSet = {
         heading: "Sohbet",
         body: [
           "Nazik olun. Hakaret, nefret, cinsel konuşma, tehdit, spam veya reklam yasaktır; kişisel bilgi (gerçek ad, adres, telefon, sosyal medya veya başka uygulamalar) asla istemeyin ve paylaşmayın. Filtreyi atlatmaya çalışmayın.",
-          "Bu kuralları çiğneyen mesajlar otomatik olarak durdurulur ve tekrarlamak sizi susturur: 10 dakikada 2 tane bir saat, aynı gün üçüncüsü 24 saat. 2 kişinin şikâyeti, biz bakana kadar sizi susturur. Herkesi uyarabilir, susturabilir, sohbetten yasaklayabilir veya hesabını kapatabiliriz; bir yılda onaylanmış 3 uyarı veya susturma 7 günlük sohbet yasağı demektir. Sohbet kutusundan bir kez itiraz edebilirsiniz.",
+          "Bu kuralları çiğneyen mesajlar otomatik olarak durdurulur ve tekrarlamak sizi susturur: 10 dakikada 2 tane bir saat, aynı gün üçüncüsü 24 saat. 2 kişinin şikâyeti, biz bakana kadar sizi susturur. Herkesi uyarabilir, susturabilir, sohbetten yasaklayabilir veya hesabını kapatabiliriz; bir yılda onaylanmış 3 uyarı veya susturma 7 günlük sohbet yasağı demektir. Sohbet kutusundan bir kez itiraz edebilirsiniz. Bir engeli aşmak için yeni hesap açmak yasaktır: engellenmiş bir oyuncunun ağından sohbet eden yeni hesaplar biz bakana kadar bekletilir.",
         ],
       },
       {

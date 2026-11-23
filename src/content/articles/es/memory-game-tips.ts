@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   description: "Trucos de memorama para niños y adultos: cómo recordar dónde están las cartas, qué carta voltear primero y estrategias que ganan el juego de parejas.",
   published: "2026-11-06",
   updated: "2026-11-06",
-  answer: "Para ganar al memorama, **voltea primero una carta nueva** en cada turno, así siempre aprendes algo, y solo después ve a por una que ya hayas visto. **Recorre el tablero en orden** (fila a fila), **dite cada dibujo con su sitio** («búho, arriba a la izquierda») y **fíjate en todos los turnos de tu rival**: sus cartas son información gratis para ti.",
+  answer: "Para ganar al memorama, **voltea primero una carta nueva** en cada turno, así siempre aprendes algo, y solo después ve a por una que ya hayas visto. **Recorre el tablero en orden** (fila a fila), **dite cada dibujo con su sitio** («palmera, arriba a la izquierda») y **fíjate en todos los turnos de tu rival**: sus cartas son información gratis para ti.",
   sections: [
     {
       heading: "1. Primero una carta nueva, luego una conocida",
@@ -18,8 +18,8 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: { kind: "memory", cells: [["?", "?", "?", "?"], ["3", "?", "?", "?"], ["?", "?", "3", "?"]], ring: ["2,2"], warn: [] },
-          alt: "Un tablero de memorama de 12 cartas. Una carta de carpa koi en la fila del medio, a la izquierda, se vio en un turno anterior, y la carta nueva que se acaba de voltear en la fila de abajo también es una koi, marcada en lima.",
-          caption: "La carta nueva es una koi y recuerdas la otra koi de un turno anterior: ve a por la pareja.",
+          alt: "Un tablero de memorama de 12 cartas. Una carta de higo en la fila del medio, a la izquierda, se vio en un turno anterior, y la carta nueva que se acaba de voltear en la fila de abajo también es un higo, marcada en dorado.",
+          caption: "La carta nueva es un higo y recuerdas el otro higo de un turno anterior: ve a por la pareja.",
         },
         { type: "p", text: "¿Por qué no al revés? Si volteas primero una carta conocida y luego adivinas, cuando fallas casi no aprendes nada." },
       ],
@@ -39,7 +39,7 @@ const article: TranslatedArticle = {
     },
     {
       heading: "3. Ponle nombre a lo que ves",
-      blocks: [{ type: "p", text: "Decirlo, aunque sea mentalmente, activa otro tipo de memoria. Dale a cada carta **un dibujo y un sitio**: «pato, esquina», «búho, segunda fila». Lo que más se queda son las asociaciones divertidas: «la mariquita está sentada en la cabeza del búho»." }],
+      blocks: [{ type: "p", text: "Decirlo, aunque sea mentalmente, activa otro tipo de memoria. Dale a cada carta **un dibujo y un sitio**: «tetera, esquina», «palmera, segunda fila». Lo que más se queda son las asociaciones divertidas: «el farol cuelga de la palmera»." }],
     },
     {
       heading: "4. Aprovecha los turnos de tu rival",

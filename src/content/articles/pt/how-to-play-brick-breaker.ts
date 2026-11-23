@@ -1,6 +1,6 @@
 import type { TranslatedArticle } from "../types";
 
-/** An example level from later on: colour bricks, steel, crystal, coin bricks, TNT, two cages and a moving brick. */
+/** An example level from later on: colour bricks, steel, crystal, coin bricks, TNT, two baskets and a moving brick. */
 const level = [
   "............",
   "SSIaaaaaaISS",
@@ -34,7 +34,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "No GameLake o jogo tem um visual retrô de **fliperama ao pôr do sol**: um sol neon, um chão quadriculado que brilha, uma **bola brilhante**, uma **raquete cromada** e **blocos cromados reluzentes**. Cada fase tem um objetivo: **limpar o tabuleiro**, **libertar as tartarugas**, **pegar as moedas**, **vencer o chefão** ou **chegar a uma pontuação**. Cumpra e ganhe de 1 a 3 estrelas e a próxima fase.",
+          text: "No GameLake o jogo tem um visual tranquilo de **cafeteria de esquina**: uma parede creme com azulejos, um balcão de madeira, uma **bola creme**, uma **bandeja de madeira** como raquete e **blocos em tons pastel**, cada cor com sua própria figurinha. Cada fase tem um objetivo: **limpar o tabuleiro**, **libertar os gatinhos**, **pegar as moedas**, **vencer o chefão** ou **chegar a uma pontuação**. Cumpra e ganhe de 1 a 3 estrelas e a próxima fase.",
         },
         {
           type: "diagram",
@@ -44,9 +44,9 @@ const article: TranslatedArticle = {
             ball: [128, 250],
             maxWidth: 320,
           },
-          alt: "Um tabuleiro de quebra-blocos: blocos de aço nos cantos de cima com dois blocos de cristal, fileiras de blocos coloridos com dois blocos dourados de moeda, duas jaulas com uma tartaruga dentro, dois blocos vermelhos de TNT no meio, duas paredes escuras e inquebráveis nas pontas de uma fileira e, mais abaixo, dois blocos que se movem com setas de cada lado, além da bola e da raquete.",
+          alt: "Um tabuleiro de quebra-blocos: blocos de aço nos cantos de cima com dois blocos de cristal, fileiras de blocos coloridos com dois blocos dourados de moeda, duas cestas com um gatinho dormindo dentro, dois blocos vermelhos de TNT no meio, duas paredes escuras e inquebráveis nas pontas de uma fileira e, mais abaixo, dois blocos que se movem com setas de cada lado, além da bola e da raquete.",
           caption:
-            "Uma fase de exemplo mais adiante: aço, cristal, blocos de moeda, jaulas, TNT, paredes e dois blocos que se movem.",
+            "Uma fase de exemplo mais adiante: aço, cristal, blocos de moeda, cestas, TNT, paredes e dois blocos que se movem.",
         },
       ],
     },
@@ -59,7 +59,7 @@ const article: TranslatedArticle = {
             "**Mova a raquete.** Arraste em qualquer lugar para deslizá-la. No celular também tem uma faixa embaixo do tabuleiro para deslizar o polegar, assim ele nunca cobre a bola. No computador, mova o mouse (a raquete acompanha direto) ou use as setas ou A e D.",
             "**Lance a bola.** A bola começa parada na raquete. Toque, clique ou aperte Espaço para lançá-la.",
             "**Mantenha a bola quicando.** Coloque a raquete embaixo da bola toda vez que ela descer. O ponto da raquete onde ela cai decide para onde ela vai (veja abaixo).",
-            "**Cumpra o objetivo.** Limpe o tabuleiro, liberte as tartarugas, pegue as moedas, vença o chefão ou chegue à pontuação, o que a fase pedir. Aí a próxima fase abre.",
+            "**Cumpra o objetivo.** Limpe o tabuleiro, liberte os gatinhos, pegue as moedas, vença o chefão ou chegue à pontuação, o que a fase pedir. Aí a próxima fase abre.",
             "**Não fique sem vidas.** Cada bola que cai lá embaixo custa uma vida. Cada fase te dá 5 vidas no Fácil e 3 no Médio e no Difícil. Aperte P ou Esc para pausar e use a tela cheia para um tabuleiro maior.",
           ],
         },
@@ -109,9 +109,9 @@ const article: TranslatedArticle = {
               "Explode os blocos em volta. Outro TNT na explosão também explode, em cadeia.",
             ],
             [
-              "Jaula",
+              "Cesta",
               "2",
-              "Quebrar uma liberta uma tartaruguinha. Algumas fases pedem para libertar todas.",
+              "Quebrar uma liberta um gatinho. Algumas fases pedem para libertar todos.",
             ],
             ["Bloco que se move", "Varia", "Desliza de um lado para o outro, então escolha a hora do tiro."],
             ["Parede", "Nunca quebra", "Mire em volta dela."],
@@ -215,7 +215,7 @@ const article: TranslatedArticle = {
   faq: [
     [
       "Qual é o objetivo do Quebra-Blocos?",
-      "Rebater a bola com a raquete para quebrar blocos sem deixar a bola cair lá embaixo. Cada fase tem um objetivo: limpar o tabuleiro, libertar as tartarugas, pegar as moedas, vencer o chefão ou chegar a uma pontuação.",
+      "Rebater a bola com a raquete para quebrar blocos sem deixar a bola cair lá embaixo. Cada fase tem um objetivo: limpar o tabuleiro, libertar os gatinhos, pegar as moedas, vencer o chefão ou chegar a uma pontuação.",
     ],
     [
       "Como controlar a raquete no celular?",

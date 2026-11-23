@@ -1,4 +1,4 @@
-/* A raft on the lake: Hops' tiles and the boneyard on top, the line of play in the middle, your hand below. */
+/* The porch table: Hops' tiles and the boneyard on top, the line of play in the middle, your hand below. */
 .game {
   position: relative;
   z-index: 1;
@@ -471,4 +471,9 @@
   .teach .tile {
     animation: none;
   }
+}
+
+/* Full screen: the board takes the room the frame actually has (--room-w / --room-h, measured by RoomFrame on the table). */
+:global(html.gl-full) [data-room-table] .game {
+  height: max(440px, calc(var(--room-h, 640px) - 16px));
 }

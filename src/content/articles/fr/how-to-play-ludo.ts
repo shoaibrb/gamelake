@@ -1,6 +1,6 @@
 import type { TranslatedArticle } from "../types";
 
-const pond = (seat: number) => [-1, -1, -1, -1].map((p) => ({ seat, p }));
+const yard = (seat: number) => [-1, -1, -1, -1].map((p) => ({ seat, p }));
 
 const article: TranslatedArticle = {
   source: "how-to-play-ludo",
@@ -20,7 +20,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Le plateau est un parcours en forme de croix de **52 cases** qui fait le tour de quatre bases colorées (sur GameLake, quatre mares). Chaque joueur a quatre pions qui attendent dans sa base. À côté de chaque base se trouve la **case de départ** de cette couleur et, depuis le bord du plateau, une **allée finale** de cinq cases de votre couleur mène au triangle du centre.",
+          text: "Le plateau est un parcours en forme de croix de **52 cases** qui fait le tour de quatre bases colorées. Chaque joueur a quatre pions qui attendent dans sa base. À côté de chaque base se trouve la **case de départ** de cette couleur et, depuis le bord du plateau, une **allée finale** de cinq cases de votre couleur mène au triangle du centre.",
         },
         {
           type: "p",
@@ -35,15 +35,15 @@ const article: TranslatedArticle = {
               { seat: 0, p: -1 },
               { seat: 0, p: -1 },
               { seat: 0, p: -1 },
-              ...pond(1),
-              ...pond(2),
-              ...pond(3),
+              ...yard(1),
+              ...yard(2),
+              ...yard(3),
             ],
             route: { seat: 0, from: 0, to: 55 },
           },
-          alt: "Un plateau de petits chevaux avec quatre mares colorées. Un pion rose est sur la case de départ rose, sous le centre, et des points vert clair tracent son parcours vers le haut puis dans le sens des aiguilles d'une montre tout autour du plateau, avant de remonter l'allée rose vers le centre.",
+          alt: "Un plateau de petits chevaux avec quatre écuries colorées. Un pion rouge est sur la case de départ rouge, sous le centre, et des points vert clair tracent son parcours vers le haut puis dans le sens des aiguilles d'une montre tout autour du plateau, avant de remonter l'allée rouge vers le centre.",
           caption:
-            "Le voyage du rose : depuis la case de départ, un tour complet dans le sens des aiguilles d'une montre, puis l'allée rose jusqu'au centre.",
+            "Le voyage du rouge : depuis la case de départ, un tour complet dans le sens des aiguilles d'une montre, puis l'allée rouge jusqu'au centre.",
         },
       ],
     },
@@ -70,13 +70,13 @@ const article: TranslatedArticle = {
               { seat: 0, p: 8 },
               { seat: 2, p: 34 },
               { seat: 1, p: 4 },
-              ...pond(3),
+              ...yard(3),
             ],
             showSafe: true,
           },
-          alt: "Le plateau de petits chevaux avec huit cases entourées en vert clair : les quatre cases de départ colorées et les quatre étoiles. Un pion rose et un pion jaune partagent l'étoile du bras gauche du plateau.",
+          alt: "Le plateau de petits chevaux avec huit cases entourées en vert clair : les quatre cases de départ colorées et les quatre étoiles. Un pion rouge et un pion jaune partagent l'étoile du bras gauche du plateau.",
           caption:
-            "Les huit cases protégées : quatre départs et quatre étoiles. Rose et jaune peuvent partager l'étoile, et aucun des deux ne peut y être pris.",
+            "Les huit cases protégées : quatre départs et quatre étoiles. Rouge et jaune peuvent partager l'étoile, et aucun des deux ne peut y être pris.",
         },
       ],
     },
@@ -124,9 +124,9 @@ const article: TranslatedArticle = {
             route: { seat: 0, from: 7, to: 8 },
             window: { c: 0, r: 5, w: 9, h: 7 },
           },
-          alt: "Une partie du plateau. Un pion bleu est sur le parcours et les cinq cases ordinaires devant lui sont entourées en orange. Un pion rose se trouve sur l'une d'elles, et un cercle vert clair marque l'étoile juste devant lui.",
+          alt: "Une partie du plateau. Un pion bleu est sur le parcours et les cinq cases ordinaires devant lui sont entourées en orange. Un pion rouge se trouve sur l'une d'elles, et un cercle vert clair marque l'étoile juste devant lui.",
           caption:
-            "Le pion bleu peut atteindre les cases orange en un seul lancer : le rose est en danger. Un 1 placerait le rose sur l'étoile (cercle vert), où le bleu ne peut pas le toucher.",
+            "Le pion bleu peut atteindre les cases orange en un seul lancer : le rouge est en danger. Un 1 placerait le rouge sur l'étoile (cercle vert), où le bleu ne peut pas le toucher.",
         },
         {
           type: "h3",
@@ -163,7 +163,7 @@ const article: TranslatedArticle = {
             route: { seat: 0, from: 53, to: 56 },
             window: { c: 3, r: 6, w: 9, h: 9 },
           },
-          alt: "Le bas du plateau. Un pion rose est à deux cases dans l'allée rose, avec des points et un cercle vert clair qui marquent les trois derniers pas vers le centre.",
+          alt: "Le bas du plateau. Un pion rouge est à deux cases dans l'allée rouge, avec des points et un cercle vert clair qui marquent les trois derniers pas vers le centre.",
           caption:
             "Ce pion a besoin d'exactement 3 pour arriver. Tout autre lancer est mieux employé pour un pion encore sur le parcours.",
         },

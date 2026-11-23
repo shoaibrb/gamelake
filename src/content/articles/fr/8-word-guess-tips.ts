@@ -38,7 +38,7 @@ const article: TranslatedArticle = {
               "LUNDI"
             ]
           },
-          "alt": "Mots d'ouverture sur la grille HOMME : M orange avec TEMPS, E turquoise avec TEMPS, O turquoise avec CARGO.",
+          "alt": "Mots d'ouverture sur la grille HOMME : M vert avec TEMPS, E jaune avec TEMPS, O jaune avec CARGO.",
           "caption": "Sur HOMME, les trois mots d'ouverture placent M en 3e position et montrent E et O ailleurs."
         }
       ]
@@ -57,7 +57,7 @@ const article: TranslatedArticle = {
       "blocks": [
         {
           "type": "p",
-          "text": "Sur le clavier à 8 mots, chaque touche a huit petites pastilles, une par grille, sur deux rangées de quatre. Examinez une touche avant de l'utiliser : une lettre foncée sur la plupart des grilles ne vaut la peine d'être tapée que là où elle est orange ou turquoise."
+          "text": "Sur le clavier à 8 mots, chaque touche a huit petites pastilles, une par grille, sur deux rangées de quatre. Examinez une touche avant de l'utiliser : une lettre foncée sur la plupart des grilles ne vaut la peine d'être tapée que là où elle est vert ou jaune."
         }
       ]
     },
@@ -91,7 +91,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Comment choisir la prochaine grille à résoudre ?",
-      "Prenez celle où il reste le moins de mots possibles, en général celle qui a le plus de cases orange."
+      "Prenez celle où il reste le moins de mots possibles, en général celle qui a le plus de cases vertes."
     ],
     [
       "Le mode 8 mots est-il plus difficile que le mode 4 mots ?",

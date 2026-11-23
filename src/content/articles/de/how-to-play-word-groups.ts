@@ -30,8 +30,8 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: { kind: "groups", words: BOARD, mistakes: 0 },
-          alt: "Ein Feld aus 4 mal 4 Wortkacheln: SCHWERT, SCHNECKE, KIWI, BANK, KOKOSNUSS, CLOWN, SCHLOSS, MANGO, EI, KIRSCHE, MOND, LEITER, ZITRONE, SCHILDKRÖTE, BIRNE, GOLD. Darunter vier grüne Seerosen: vier Fehlversuche übrig.",
-          caption: "Sechzehn Wörter, vier Gruppen. Die Seerosen unten sind deine vier Fehlversuche.",
+          alt: "Ein Feld aus 4 mal 4 Wortkacheln: SCHWERT, SCHNECKE, KIWI, BANK, KOKOSNUSS, CLOWN, SCHLOSS, MANGO, EI, KIRSCHE, MOND, LEITER, ZITRONE, SCHILDKRÖTE, BIRNE, GOLD. Darunter vier rote Pinnnadeln: vier Fehlversuche übrig.",
+          caption: "Sechzehn Wörter, vier Gruppen. Die Pinnnadeln unten sind deine vier Fehlversuche.",
         },
       ],
     },
@@ -57,7 +57,7 @@ const article: TranslatedArticle = {
             picked: ["KIWI", "MANGO", "KIRSCHE", "ZITRONE"],
             mistakes: 0,
           },
-          alt: "Das Feld nach der ersten Gruppe: ein oranger Balken ___FISCH mit SCHWERT, CLOWN, MOND, GOLD. Darunter zwölf Wörter, KIWI, MANGO, KIRSCHE und ZITRONE grün markiert.",
+          alt: "Das Feld nach der ersten Gruppe: ein blauer Balken ___FISCH mit SCHWERT, CLOWN, MOND, GOLD. Darunter zwölf Wörter, KIWI, MANGO, KIRSCHE und ZITRONE mit gelbem Klebeband markiert.",
           caption: "SCHWERTFISCH, CLOWNFISCH, MONDFISCH, GOLDFISCH: gefunden. Jetzt sind vier Obstsorten markiert, aber KOKOSNUSS und BIRNE sind auch Obst …",
         },
       ],
@@ -73,10 +73,10 @@ const article: TranslatedArticle = {
           type: "table",
           head: ["Farbe", "Stufe", "Beispiel"],
           rows: [
-            ["Limettengrün", "Einfache Kategorie", "Obst: KIWI, MANGO, KIRSCHE, ZITRONE"],
-            ["Türkis", "Haben oder tun etwas", "Haben eine harte Schale: EI, SCHNECKE, SCHILDKRÖTE, KOKOSNUSS"],
-            ["Orange", "Ergänzt ein Wort", "___FISCH: SCHWERT, CLOWN, MOND, GOLD"],
-            ["Violett", "Wortspiel", "Teekesselchen: BANK, SCHLOSS, LEITER, BIRNE"],
+            ["Gelb", "Einfache Kategorie", "Obst: KIWI, MANGO, KIRSCHE, ZITRONE"],
+            ["Grün", "Haben oder tun etwas", "Haben eine harte Schale: EI, SCHNECKE, SCHILDKRÖTE, KOKOSNUSS"],
+            ["Blau", "Ergänzt ein Wort", "___FISCH: SCHWERT, CLOWN, MOND, GOLD"],
+            ["Rosa", "Wortspiel", "Teekesselchen: BANK, SCHLOSS, LEITER, BIRNE"],
           ],
           caption: "Die Lösung des Beispielfelds.",
         },
@@ -105,7 +105,7 @@ const article: TranslatedArticle = {
             warn: ["KOKOSNUSS", "BIRNE"],
             mistakes: 0,
           },
-          alt: "Zwei gelöste Gruppen: ___FISCH in Orange und Obst in Grün. Acht Wörter bleiben: SCHNECKE, BANK, KOKOSNUSS, SCHLOSS, EI, LEITER, SCHILDKRÖTE, BIRNE; KOKOSNUSS und BIRNE sind orange markiert.",
+          alt: "Zwei gelöste Gruppen: ___FISCH in Blau und Obst in Gelb. Acht Wörter bleiben: SCHNECKE, BANK, KOKOSNUSS, SCHLOSS, EI, LEITER, SCHILDKRÖTE, BIRNE; KOKOSNUSS und BIRNE sind rot markiert.",
           caption: "KOKOSNUSS und BIRNE waren die Fallen. KOKOSNUSS gehört zu EI, SCHNECKE und SCHILDKRÖTE; BIRNE zu BANK, SCHLOSS und LEITER: alles Wörter mit zwei Bedeutungen.",
         },
         {
@@ -136,7 +136,7 @@ const article: TranslatedArticle = {
   faq: [
     [
       "Wie viele Fehler darf man bei Wortgruppen machen?",
-      "Vier. Jeder falsche Versuch kostet eine Seerose, und die Runde endet, wenn keine mehr übrig sind.",
+      "Vier. Jeder falsche Versuch kostet eine Pinnnadel, und die Runde endet, wenn keine mehr übrig sind.",
     ],
     [
       "Was bedeutet „Eins fehlt noch!“?",
@@ -148,7 +148,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Was bedeuten die Farben?",
-      "Sie zeigen die Schwierigkeit: Limettengrün ist eine einfache Kategorie, Türkis „haben oder tun etwas“, Orange ergänzt ein Wort und Violett ist ein Wortspiel.",
+      "Sie zeigen die Schwierigkeit: Gelb ist eine einfache Kategorie, Grün „haben oder tun etwas“, Blau ergänzt ein Wort und Rosa ist ein Wortspiel.",
     ],
     [
       "Gibt es ein tägliches Wortgruppen-Rätsel?",

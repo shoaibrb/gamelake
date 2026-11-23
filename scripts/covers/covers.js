@@ -5152,48 +5152,6 @@ function drawtogetherN() {
 
 /* ---------- Hopsketch (Guess the Drawing), chosen 12 Nov: its own sticker look (bold outlines, yellow halftone),
    a sketchpad with a doodled rocket, a chunky pencil and a guess bubble filling in letters ---------- */
-function hopsketchN() {
-  const d = U("dots");
-  return `<defs><pattern id="${d}" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="2.2" fill="#F2A900" opacity=".55"/></pattern></defs><rect width="400" height="400" fill="#FFD23F"/><rect width="400" height="400" fill="url(#${d})"/><g transform="rotate(-6 200 200)"><rect x="78" y="70" width="250" height="250" rx="22" fill="#1B1B2F" transform="translate(8 10)"/><rect x="78" y="70" width="250" height="250" rx="22" fill="#FFFDF6" stroke="#1B1B2F" stroke-width="8"/><g fill="#1B1B2F"><circle cx="110" cy="66" r="7"/><circle cx="150" cy="66" r="7"/><circle cx="190" cy="66" r="7"/><circle cx="230" cy="66" r="7"/><circle cx="270" cy="66" r="7"/><circle cx="310" cy="66" r="7"/></g><g stroke="#1B1B2F" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M203 112 C238 140 246 196 230 238 L176 238 C160 196 168 140 203 112Z" fill="#FF4F79"/><circle cx="203" cy="170" r="16" fill="#3EC6FF"/><path d="M176 222 L150 256 L180 248" fill="#FFD23F"/><path d="M230 222 L256 256 L226 248" fill="#FFD23F"/><path d="M188 244 C192 270 214 270 218 244" fill="#FF8C2B"/></g><path d="M120 290 c10 -8 20 8 30 0 s20 8 30 0" stroke="#1B1B2F" stroke-width="4" fill="none" stroke-linecap="round"/></g><g transform="rotate(38 300 300)"><rect x="230" y="282" width="150" height="34" rx="6" fill="#1B1B2F" transform="translate(5 7)"/><rect x="252" y="282" width="128" height="34" fill="#7ED957" stroke="#1B1B2F" stroke-width="6"/><rect x="352" y="282" width="28" height="34" fill="#FF9FB7" stroke="#1B1B2F" stroke-width="6"/><path d="M252 282 L218 299 L252 316Z" fill="#F7D6A5" stroke="#1B1B2F" stroke-width="6" stroke-linejoin="round"/><path d="M226 295 L218 299 L226 303Z" fill="#1B1B2F"/></g><g transform="rotate(8 92 330)"><path d="M30 300 h110 a18 18 0 0 1 18 18 v28 a18 18 0 0 1 -18 18 h-70 l-22 18 v-18 h-18 a18 18 0 0 1 -18 -18 v-28 a18 18 0 0 1 18 -18Z" fill="#1B1B2F" transform="translate(5 6)"/><path d="M30 300 h110 a18 18 0 0 1 18 18 v28 a18 18 0 0 1 -18 18 h-70 l-22 18 v-18 h-18 a18 18 0 0 1 -18 -18 v-28 a18 18 0 0 1 18 -18Z" fill="#3EC6FF" stroke="#1B1B2F" stroke-width="6"/><g fill="#1B1B2F"><rect x="34" y="344" width="15" height="6" rx="3"/><rect x="54" y="344" width="15" height="6" rx="3"/><rect x="74" y="344" width="15" height="6" rx="3"/><rect x="94" y="344" width="15" height="6" rx="3"/><rect x="114" y="344" width="15" height="6" rx="3"/><rect x="134" y="344" width="15" height="6" rx="3"/></g><text x="41" y="335" text-anchor="middle" font-family="Bric" font-weight="800" font-size="30" fill="#FFFDF6" stroke="#1B1B2F" stroke-width="2">R</text></g><g fill="#FF4F79" stroke="#1B1B2F" stroke-width="4" stroke-linejoin="round"><path d="M340 70 l8 18 18 8 -18 8 -8 18 -8 -18 -18 -8 18 -8z"/></g><g fill="#FFFDF6" stroke="#1B1B2F" stroke-width="4" stroke-linejoin="round"><path d="M50 120 l6 13 13 6 -13 6 -6 13 -6 -13 -13 -6 13 -6z"/></g>`;
-}
-/* ---------- Hopsketch (Guess the Drawing): a sketch pad mid-doodle, a pencil, and the guesses flying in ---------- */
-function hopsketchOld() {
-  let o = bgFill("#1F5E72", "#0D2A36", { light: "#FFE38A", lo: 0.3, lx: 46, ly: 30, vig: 0.32 });
-  const pencilLine = (d, c, w, op = 1) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" opacity="${op}"/>`;
-  // the pad, tilted, with a soft shadow
-  o += ssh(196, 336, 128, 12, 0.45, 10);
-  o += `<g transform="rotate(-6 196 214)">` +
-    `<rect x="82" y="104" width="228" height="228" rx="16" fill="#0A1F2B" opacity=".35" transform="translate(6 8)"/>` +
-    `<rect x="82" y="104" width="228" height="228" rx="16" fill="#FFFDF7"/>` +
-    // spiral rings along the top
-    Array.from({ length: 7 }, (_, i) => `<rect x="${102 + i * 30}" y="94" width="10" height="24" rx="5" fill="#B9C4C8"/><rect x="${102 + i * 30}" y="94" width="10" height="9" rx="4.5" fill="#E6ECEE"/>`).join("") +
-    // the doodle: a house under a sun, drawn in quick strokes
-    pencilLine("M128 290 L128 226 L176 186 L224 226 L224 290 Z", "#1B1B1F", 7) +
-    pencilLine("M164 290 L164 252 L188 252 L188 290", "#E5383B", 7) +
-    pencilLine("M136 300 C170 296 220 302 262 296", "#2A9D5C", 7) +
-    `<circle cx="262" cy="160" r="22" fill="#FFB703"/>` +
-    pencilLine("M262 124 L262 112 M292 136 L301 128 M298 162 L310 162 M232 136 L223 128", "#FFB703", 6) +
-    pencilLine("M226 204 C232 196 238 196 242 204 C246 196 252 196 258 204", "#3A86FF", 5, 0.9) +
-    `</g>`;
-  // the pencil, leaning on the pad
-  o += `<g transform="translate(300 250) rotate(38)">` +
-    `<g transform="translate(5 7)" opacity=".3"><rect x="-11" y="-120" width="22" height="130" rx="4" fill="#08121a"/></g>` +
-    `<rect x="-11" y="-132" width="22" height="16" rx="4" fill="#FF8FB1"/><rect x="-11" y="-118" width="22" height="10" fill="#CBD5D8"/>` +
-    `<rect x="-11" y="-108" width="22" height="104" fill="#FFB703"/><rect x="-11" y="-108" width="7" height="104" fill="#FFD25A"/><rect x="4" y="-108" width="7" height="104" fill="#E09A00"/>` +
-    `<path d="M-11 -4 L11 -4 L0 26 Z" fill="#F2D7AE"/><path d="M-4 15 L4 15 L0 26 Z" fill="#1B1B1F"/>` +
-    `</g>`;
-  // guesses flying in: a question, a near miss, and the right one
-  const bubble = (x, y, w, fill, text, tc, tail) =>
-    `<g transform="translate(${x} ${y})"><rect x="3" y="5" width="${w}" height="44" rx="22" fill="#08121a" opacity=".25"/>` +
-    `<rect width="${w}" height="44" rx="22" fill="${fill}"/><path d="${tail}" fill="${fill}"/>` +
-    `<text x="${w / 2}" y="30" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="24" fill="${tc}">${text}</text></g>`;
-  o += bubble(40, 52, 64, "#FFFFFF", "?", "#1F5E72", "M18 40 L10 56 L30 42 Z");
-  o += bubble(286, 40, 84, "#FFB8C9", "?!", "#7E2F55", "M60 40 L70 56 L48 42 Z");
-  o += `<g transform="translate(36 214)"><rect x="3" y="5" width="56" height="56" rx="28" fill="#08121a" opacity=".25"/><circle cx="28" cy="28" r="28" fill="#C8F53B"/>` +
-    `<path d="M15 29 L25 39 L42 19" fill="none" stroke="#0A1F2B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>`;
-  return o;
-}
-
 /* ---------- Brick Breaker: Sunset Arcade (Nov 2026), a close-up of the ball smashing a chrome brick ---------- */
 const BBS = {
   p: ["#FFFFFF", "#FFB0D6", "#FF4FA3", "#8A0E52"],
@@ -5416,47 +5374,6 @@ function minigolfLake() {
   return o;
 }
 
-function pingpongNeon() {
-  const bg = U("pb"), tb = U("pt"), rb = U("pr");
-  let o = `<defs><radialGradient id="${bg}" cx="50%" cy="30%" r="80%"><stop offset="0" stop-color="#3A1270"/><stop offset=".55" stop-color="#18072F"/><stop offset="1" stop-color="#08021A"/></radialGradient>` +
-    `<linearGradient id="${tb}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A0E64"/><stop offset="1" stop-color="#170838"/></linearGradient>` +
-    `<radialGradient id="${rb}" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#FF7A9A"/><stop offset=".6" stop-color="#D9245C"/><stop offset="1" stop-color="#6A0A2C"/></radialGradient></defs>`;
-  o += `<rect width="400" height="400" fill="url(#${bg})"/>`;
-  // lasers from the top
-  [["#FF3EC8", 60, 0.35], ["#3EE6FF", 330, -0.4], ["#B06BFF", 200, 0.1], ["#3EE6FF", 120, -0.15]].forEach(([c, x, a]) => {
-    const ex = x + Math.sin(a) * 520, ey = Math.cos(a) * 520;
-    o += `<polygon points="${x - 2},-10 ${x + 2},-10 ${f(ex + 40)},${f(ey)} ${f(ex - 40)},${f(ey)}" fill="${c}" opacity=".1"/><line x1="${x}" y1="-10" x2="${f(ex)}" y2="${f(ey)}" stroke="${c}" stroke-width="1.6" opacity=".55"/>`;
-  });
-  // crowd glow sticks far away
-  for (let i = 0; i < 18; i++) { const x = 6 + i * 23, y = 120 + (i % 3) * 6, c = ["#FF3EC8", "#3EE6FF", "#C8F53B"][i % 3]; o += `<circle cx="${x}" cy="${y}" r="8" fill="#0C0424"/><rect x="${x - 10}" y="${y + 7}" width="20" height="40" rx="8" fill="#0C0424"/>`; if (i % 3 !== 1) o += `<line x1="${x + 7}" y1="${y + 4}" x2="${x + 7 + (i % 2 ? 8 : -6)}" y2="${y - 14}" stroke="${c}" stroke-width="3.5" stroke-linecap="round"/>` + glowAt(x + 7, y - 6, 9, c, 0.5, 4); }
-  o += `<rect x="0" y="160" width="400" height="60" fill="#0C0424"/>`;
-  // the table in perspective, its neon edge and the net
-  o += `<polygon points="10,400 390,400 330,215 70,215" fill="url(#${tb})"/>`;
-  o += glowAt(200, 300, 10, "#3EE6FF", 0, 1) + `<polygon points="10,400 390,400 330,215 70,215" fill="none" stroke="#3EE6FF" stroke-width="10" opacity=".35"/><polygon points="10,400 390,400 330,215 70,215" fill="none" stroke="#3EE6FF" stroke-width="4"/><polygon points="10,400 390,400 330,215 70,215" fill="none" stroke="#fff" stroke-width="1.2" opacity=".8"/>`;
-  o += `<line x1="200" y1="215" x2="200" y2="400" stroke="#FF3EC8" stroke-width="3"/>`;
-  o += `<rect x="38" y="262" width="324" height="26" fill="#FF3EC8" opacity=".14"/>`;
-  for (let i = 0; i <= 26; i++) o += `<line x1="${38 + i * 12.5}" y1="262" x2="${38 + i * 12.5}" y2="288" stroke="#FF3EC8" stroke-width="1" opacity=".5"/>`;
-  o += `<line x1="34" y1="262" x2="366" y2="262" stroke="#FF3EC8" stroke-width="9" opacity=".45"/><line x1="34" y1="262" x2="366" y2="262" stroke="#fff" stroke-width="3"/>`;
-  o += `<rect x="30" y="258" width="8" height="34" rx="2" fill="#FF3EC8"/><rect x="362" y="258" width="8" height="34" rx="2" fill="#FF3EC8"/>`;
-  // bounce ring on the far side
-  o += `<ellipse cx="236" cy="236" rx="22" ry="6" fill="none" stroke="#3EE6FF" stroke-width="2.5" opacity=".8"/><ellipse cx="236" cy="236" rx="36" ry="10" fill="none" stroke="#3EE6FF" stroke-width="1.4" opacity=".4"/>`;
-  // the hero: a big paddle mid-swing, lower right, glowing cyan
-  o += `<g transform="rotate(-28 270 300)">`;
-  o += glowAt(270, 285, 95, "#3EE6FF", 0.5, 20);
-  o += `<rect x="252" y="350" width="36" height="88" rx="14" fill="#C8915A"/><rect x="252" y="350" width="36" height="20" fill="#8A5A30"/><rect x="252" y="350" width="9" height="88" rx="4" fill="#3EE6FF"/>`;
-  o += `<ellipse cx="270" cy="285" rx="82" ry="76" fill="#06141E"/><ellipse cx="270" cy="281" rx="76" ry="70" fill="url(#${rb})"/><ellipse cx="270" cy="281" rx="76" ry="70" fill="none" stroke="#3EE6FF" stroke-width="6"/>`;
-  o += `<ellipse cx="238" cy="248" rx="34" ry="15" fill="#fff" opacity=".22" transform="rotate(-20 238 248)"/>`;
-  o += `</g>`;
-  // the ball leaving the paddle with a comet trail and sparks
-  const bx = 150, by = 170;
-  o += `<path d="M232 236 Q 200 200 ${bx} ${by}" stroke="#3EE6FF" stroke-width="22" stroke-linecap="round" fill="none" opacity=".25"/><path d="M232 236 Q 200 200 ${bx} ${by}" stroke="#E8FFFF" stroke-width="7" stroke-linecap="round" fill="none" opacity=".8"/>`;
-  for (let a = 0; a < 360; a += 30) { const t = (a * Math.PI) / 180; o += `<line x1="${f(222 + Math.cos(t) * 24)}" y1="${f(232 + Math.sin(t) * 20)}" x2="${f(222 + Math.cos(t) * 42)}" y2="${f(232 + Math.sin(t) * 34)}" stroke="${a % 60 ? "#FF3EC8" : "#FFFFFF"}" stroke-width="3.5" stroke-linecap="round" opacity=".9"/>`; }
-  o += glowAt(bx, by, 34, "#3EE6FF", 0.75, 12) + `<circle cx="${bx}" cy="${by}" r="17" fill="#FFFFFF"/><circle cx="${bx - 5}" cy="${by - 5}" r="6" fill="#fff"/>`;
-  o += sparkle(320, 70, 11, "#FFFFFF") + sparkle(70, 230, 8, "#3EE6FF", 0.9) + sparkle(110, 90, 7, "#FF3EC8", 0.9);
-  return o;
-}
-
-// Scopa: the game screen itself. A 7 is lifted out of the hand (lime outline) onto a table holding only a 3 and a 4: 3 + 4 = 7, clear the table = a sweep (the little broom on the side)
 function scopa() {
   const id = U("fe");
   let o = `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14495A"/><stop offset="1" stop-color="#0A2733"/></linearGradient><radialGradient id="${id}f" cx=".5" cy=".4" r=".75"><stop offset="0" stop-color="#34A57C"/><stop offset="1" stop-color="#0E5646"/></radialGradient></defs><rect width="400" height="400" fill="url(#${id})"/>`;
@@ -5520,62 +5437,6 @@ function tressette() {
   return o;
 }
 
-
-
-/* ---------- Ping Pong, Stadium look (13 Nov 2026): the blue pro table from above under a spotlight, the ball flying past ---------- */
-function pingpongStadium() {
-  const bg = U("sb"), tp = U("st"), cone = U("sc"), rb = U("sr"), bl = U("sbl");
-  let o = `<defs><radialGradient id="${bg}" cx="50%" cy="48%" r="72%"><stop offset="0" stop-color="#1F4472"/><stop offset=".55" stop-color="#132A4C"/><stop offset="1" stop-color="#08142A"/></radialGradient>` +
-    `<linearGradient id="${tp}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3175CC"/><stop offset=".55" stop-color="#2160B4"/><stop offset="1" stop-color="#164687"/></linearGradient>` +
-    `<radialGradient id="${cone}" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#BFDBFF" stop-opacity=".30"/><stop offset="1" stop-color="#BFDBFF" stop-opacity="0"/></radialGradient>` +
-    `<radialGradient id="${rb}" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#FF6B74"/><stop offset=".6" stop-color="#E02B38"/><stop offset="1" stop-color="#8E0F1B"/></radialGradient>` +
-    `<radialGradient id="${bl}" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#DCE3EC"/></radialGradient></defs>`;
-  o += `<rect width="400" height="400" fill="url(#${bg})"/>`;
-  // spotlight pool
-  o += `<ellipse cx="200" cy="200" rx="230" ry="210" fill="url(#${cone})"/>`;
-  const cx = 200, cy = 200, tw = 214, th = 288;
-  o += `<g transform="rotate(-8 ${cx} ${cy})">`;
-  const x0 = cx - tw / 2, y0 = cy - th / 2;
-  // shadow, apron (thickness) and top
-  o += ssh(cx + 10, cy + 16, tw * 0.56, th * 0.54, 0.55, 14);
-  o += `<rect x="${x0 - 4}" y="${y0 - 4}" width="${tw + 8}" height="${th + 14}" rx="6" fill="#0D2850"/>`;
-  o += `<rect x="${x0 - 4}" y="${y0 - 4}" width="${tw + 8}" height="${th + 8}" rx="6" fill="url(#${tp})"/>`;
-  o += `<path d="M${x0} ${y0} L${x0 + tw * 0.75} ${y0} L${x0} ${y0 + th * 0.55}Z" fill="#fff" opacity=".07"/>`;
-  o += `<rect x="${x0 + 3}" y="${y0 + 3}" width="${tw - 6}" height="${th - 6}" rx="3" fill="none" stroke="#fff" stroke-width="4.5"/>`;
-  o += `<path d="M${cx} ${y0 + 5} V${y0 + th - 5}" stroke="#fff" stroke-width="2" opacity=".95"/>`;
-  // the net: shadow, mesh, white tape, posts
-  o += `<rect x="${x0 - 14}" y="${cy + 3}" width="${tw + 28}" height="8" fill="#000" opacity=".28"/>`;
-  o += `<rect x="${x0 - 14}" y="${cy - 5}" width="${tw + 28}" height="9" fill="#0A1428" opacity=".8"/>`;
-  for (let x = x0 - 12; x < x0 + tw + 14; x += 5) o += `<path d="M${x} ${cy - 5} l2.5 9" stroke="#fff" stroke-width=".8" opacity=".22"/>`;
-  o += `<rect x="${x0 - 14}" y="${cy - 6}" width="${tw + 28}" height="3.2" fill="#fff"/>`;
-  o += `<rect x="${x0 - 24}" y="${cy - 11}" width="11" height="22" rx="3" fill="#1B1F27"/><rect x="${x0 + tw + 13}" y="${cy - 11}" width="11" height="22" rx="3" fill="#1B1F27"/>`;
-  o += `<rect x="${x0 - 22}" y="${cy - 9}" width="2.5" height="18" fill="#fff" opacity=".25"/><rect x="${x0 + tw + 15}" y="${cy - 9}" width="2.5" height="18" fill="#fff" opacity=".25"/>`;
-  // a paddle seen from above: wooden handle, wood edge, rubber face with gloss
-  const paddle = (x, y, w, face, up) =>
-    ssh(x + 5, y + 8, w * 0.52, 10, 0.45, 4) +
-    `<rect x="${x - 7}" y="${up ? y - 30 : y + 6}" width="14" height="30" rx="5" fill="#C8955E"/><rect x="${x - 7}" y="${up ? y - 20 : y + 14}" width="14" height="2.5" fill="#6B3E1B" opacity=".4"/>` +
-    `<rect x="${x - w / 2 - 2.5}" y="${y - 10.5}" width="${w + 5}" height="21" rx="10.5" fill="#C8955E"/>` +
-    `<rect x="${x - w / 2}" y="${y - 8}" width="${w}" height="16" rx="8" fill="${face}"/>` +
-    `<rect x="${x - w / 2 + 8}" y="${y - 5.5}" width="${w - 16}" height="3.5" rx="1.75" fill="#fff" opacity=".42"/>`;
-  // far end: the black paddle, just too late
-  o += paddle(cx + 52, y0 + 30, 64, "#20242C", true);
-  // the ball's path from the red paddle and the bounce mark on the far half
-  const px = cx - 30, py = y0 + th - 34;
-  const bx = cx - 62, by = y0 + 74;
-  o += `<path d="M${px - 4} ${py - 18} Q${cx - 20} ${cy + 10} ${bx + 6} ${by + 22}" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 11" opacity=".7"/>`;
-  o += `<ellipse cx="${cx - 44}" cy="${y0 + 110}" rx="15" ry="5" fill="none" stroke="#fff" stroke-width="2" opacity=".55"/>`;
-  // streak + glow + ball
-  o += `<path d="M${bx + 6} ${by + 14} L${bx + 22} ${by + 64}" stroke="#fff" stroke-width="18" stroke-linecap="round" opacity=".10"/><path d="M${bx + 4} ${by + 10} L${bx + 14} ${by + 42}" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity=".18"/>`;
-  o += glowAt(bx, by, 26, "#DCEBFF", 0.6, 10);
-  o += ssh(bx + 12, by + 18, 12, 6, 0.4, 3);
-  o += `<circle cx="${bx}" cy="${by}" r="13" fill="url(#${bl})"/><circle cx="${bx - 4}" cy="${by - 5}" r="3.4" fill="#fff"/>`;
-  // near end: your red paddle, just swung
-  o += paddle(px, py, 76, `url(#${rb})`, false);
-  o += `<path d="M${px - 52} ${py + 2} q-10 -8 -6 -20 M${px + 50} ${py - 2} q12 -6 10 -20" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".45"/>`;
-  o += `</g>`;
-  o += sparkle(bx + 30, by - 8, 6, "#fff", 0.9);
-  return o;
-}
 
 
 /* ---------- Mini Golf, four courses (15 Nov 2026): Hedgerow Park, Neon City, Canyon Mesas and Frost Peak as four
@@ -5658,6 +5519,130 @@ function minigolfCourses() {
 
 /* Gomoku, Sumi Ink (17 Nov 2026): a washi sheet on a dark ink desk, brush-ink grid, ink and vermilion stones,
    a winning five on the slant with a dotted seal line, a red seal and a resting brush. */
+/** Koi-Koi 「漆と金」: a fan of hanafuda cards on black lacquer with gold maki-e lines and a warm light on the sake cup. */
+const KOI_CARDS = {"0": "<rect x=\"0\" y=\"0\" width=\"60\" height=\"96\" rx=\"5\" fill=\"#b8302e\"></rect><rect x=\"3\" y=\"3\" width=\"54\" height=\"90\" rx=\"3\" fill=\"#ece3c8\"></rect><svg x=\"3\" y=\"3\" width=\"54\" height=\"90\" viewBox=\"3 3 54 90\" overflow=\"hidden\"><path d=\"M30 18 L11 52 L49 52Z\" fill=\"#2f6b3a\"></path><path d=\"M30 36 L7 74 L53 74Z\" fill=\"#2f6b3a\" opacity=\".9\"></path><rect x=\"27\" y=\"72\" width=\"6\" height=\"18\" fill=\"#6b4423\"></rect><circle cx=\"30\" cy=\"26\" r=\"13\" fill=\"#d9342b\"></circle><path d=\"M18 60 q12 -16 24 0 q-12 8 -24 0Z\" fill=\"#f2efe8\" stroke=\"#2a2420\" stroke-width=\"1.2\"></path></svg><text x=\"53\" y=\"90\" text-anchor=\"end\" font-size=\"8\" fill=\"#5a2318\" opacity=\".6\" font-family=\"system-ui, sans-serif\">1</text>", "8": "<rect x=\"0\" y=\"0\" width=\"60\" height=\"96\" rx=\"5\" fill=\"#b8302e\"></rect><rect x=\"3\" y=\"3\" width=\"54\" height=\"90\" rx=\"3\" fill=\"#f6e6e6\"></rect><svg x=\"3\" y=\"3\" width=\"54\" height=\"90\" viewBox=\"3 3 54 90\" overflow=\"hidden\"><g><circle cx=\"18\" cy=\"30\" r=\"7\" fill=\"#e58fa8\"></circle><circle cx=\"18\" cy=\"30\" r=\"2.4\" fill=\"#f6d36b\"></circle></g><g><circle cx=\"40\" cy=\"42\" r=\"7\" fill=\"#e58fa8\"></circle><circle cx=\"40\" cy=\"42\" r=\"2.4\" fill=\"#f6d36b\"></circle></g><g><circle cx=\"24\" cy=\"60\" r=\"7\" fill=\"#e58fa8\"></circle><circle cx=\"24\" cy=\"60\" r=\"2.4\" fill=\"#f6d36b\"></circle></g><g><circle cx=\"44\" cy=\"72\" r=\"7\" fill=\"#e58fa8\"></circle><circle cx=\"44\" cy=\"72\" r=\"2.4\" fill=\"#f6d36b\"></circle></g><g><circle cx=\"16\" cy=\"82\" r=\"7\" fill=\"#e58fa8\"></circle><circle cx=\"16\" cy=\"82\" r=\"2.4\" fill=\"#f6d36b\"></circle></g><rect x=\"6\" y=\"40\" width=\"48\" height=\"16\" rx=\"2\" fill=\"#b8302e\"></rect><path d=\"M6 48 H54\" stroke=\"#e3bb63\" stroke-width=\"1.5\"></path><circle cx=\"30\" cy=\"24\" r=\"10\" fill=\"#e8b23a\"></circle></svg><text x=\"53\" y=\"90\" text-anchor=\"end\" font-size=\"8\" fill=\"#5a2318\" opacity=\".6\" font-family=\"system-ui, sans-serif\">3</text>", "24": "<rect x=\"0\" y=\"0\" width=\"60\" height=\"96\" rx=\"5\" fill=\"#b8302e\"></rect><rect x=\"3\" y=\"3\" width=\"54\" height=\"90\" rx=\"3\" fill=\"#eee9d6\"></rect><svg x=\"3\" y=\"3\" width=\"54\" height=\"90\" viewBox=\"3 3 54 90\" overflow=\"hidden\"><g><circle cx=\"18\" cy=\"30\" r=\"7\" fill=\"#b4487a\"></circle><circle cx=\"18\" cy=\"30\" r=\"2.4\" fill=\"#f6d36b\"></circle></g><g><circle cx=\"40\" cy=\"42\" r=\"7\" fill=\"#b4487a\"></circle><circle cx=\"40\" cy=\"42\" r=\"2.4\" fill=\"#f6d36b\"></circle></g><g><circle cx=\"24\" cy=\"60\" r=\"7\" fill=\"#b4487a\"></circle><circle cx=\"24\" cy=\"60\" r=\"2.4\" fill=\"#f6d36b\"></circle></g><g><circle cx=\"44\" cy=\"72\" r=\"7\" fill=\"#b4487a\"></circle><circle cx=\"44\" cy=\"72\" r=\"2.4\" fill=\"#f6d36b\"></circle></g><g><circle cx=\"16\" cy=\"82\" r=\"7\" fill=\"#b4487a\"></circle><circle cx=\"16\" cy=\"82\" r=\"2.4\" fill=\"#f6d36b\"></circle></g><circle cx=\"40\" cy=\"58\" r=\"12\" fill=\"none\" stroke=\"#e3bb63\" stroke-width=\"2.4\"></circle><path d=\"M10 92 C18 70 26 60 44 50 M22 92 C26 76 34 68 50 64\" stroke=\"#5a7a3a\" stroke-width=\"2.4\" fill=\"none\"></path><ellipse cx=\"16\" cy=\"76\" rx=\"4.2\" ry=\"2.8\" fill=\"#b4487a\" stroke=\"#5a2318\" stroke-width=\".6\" transform=\"rotate(-30 16 76)\"></ellipse><ellipse cx=\"22\" cy=\"68\" rx=\"4.2\" ry=\"2.8\" fill=\"#b4487a\" stroke=\"#5a2318\" stroke-width=\".6\" transform=\"rotate(-30 22 68)\"></ellipse><ellipse cx=\"30\" cy=\"62\" rx=\"4.2\" ry=\"2.8\" fill=\"#b4487a\" stroke=\"#5a2318\" stroke-width=\".6\" transform=\"rotate(-30 30 62)\"></ellipse><ellipse cx=\"38\" cy=\"56\" rx=\"4.2\" ry=\"2.8\" fill=\"#b4487a\" stroke=\"#5a2318\" stroke-width=\".6\" transform=\"rotate(-30 38 56)\"></ellipse><ellipse cx=\"46\" cy=\"52\" rx=\"4.2\" ry=\"2.8\" fill=\"#b4487a\" stroke=\"#5a2318\" stroke-width=\".6\" transform=\"rotate(-30 46 52)\"></ellipse><ellipse cx=\"30\" cy=\"76\" rx=\"4.2\" ry=\"2.8\" fill=\"#b4487a\" stroke=\"#5a2318\" stroke-width=\".6\" transform=\"rotate(-30 30 76)\"></ellipse><ellipse cx=\"38\" cy=\"70\" rx=\"4.2\" ry=\"2.8\" fill=\"#b4487a\" stroke=\"#5a2318\" stroke-width=\".6\" transform=\"rotate(-30 38 70)\"></ellipse><ellipse cx=\"46\" cy=\"66\" rx=\"4.2\" ry=\"2.8\" fill=\"#b4487a\" stroke=\"#5a2318\" stroke-width=\".6\" transform=\"rotate(-30 46 66)\"></ellipse></svg><text x=\"53\" y=\"90\" text-anchor=\"end\" font-size=\"8\" fill=\"#5a2318\" opacity=\".6\" font-family=\"system-ui, sans-serif\">7</text>", "28": "<rect x=\"0\" y=\"0\" width=\"60\" height=\"96\" rx=\"5\" fill=\"#b8302e\"></rect><rect x=\"3\" y=\"3\" width=\"54\" height=\"90\" rx=\"3\" fill=\"#e9e2cb\"></rect><svg x=\"3\" y=\"3\" width=\"54\" height=\"90\" viewBox=\"3 3 54 90\" overflow=\"hidden\"><path d=\"M0 66 Q30 48 60 66 V96 H0Z\" fill=\"#5c4a2e\"></path><path d=\"M6 64 L20 26 M24 62 L30 20 M40 62 L48 30 M52 62 L56 40\" stroke=\"#b8a46a\" stroke-width=\"2\"></path><circle cx=\"30\" cy=\"24\" r=\"13\" fill=\"#f7f0df\" stroke=\"#c9a24a\" stroke-width=\"2\"></circle></svg><text x=\"53\" y=\"90\" text-anchor=\"end\" font-size=\"8\" fill=\"#5a2318\" opacity=\".6\" font-family=\"system-ui, sans-serif\">8</text>", "32": "<rect x=\"0\" y=\"0\" width=\"60\" height=\"96\" rx=\"5\" fill=\"#b8302e\"></rect><rect x=\"3\" y=\"3\" width=\"54\" height=\"90\" rx=\"3\" fill=\"#f0ead2\"></rect><svg x=\"3\" y=\"3\" width=\"54\" height=\"90\" viewBox=\"3 3 54 90\" overflow=\"hidden\"><g><circle cx=\"18\" cy=\"30\" r=\"7\" fill=\"#d9a521\"></circle><circle cx=\"18\" cy=\"30\" r=\"2.4\" fill=\"#f6d36b\"></circle></g><g><circle cx=\"40\" cy=\"42\" r=\"7\" fill=\"#d9a521\"></circle><circle cx=\"40\" cy=\"42\" r=\"2.4\" fill=\"#f6d36b\"></circle></g><g><circle cx=\"24\" cy=\"60\" r=\"7\" fill=\"#d9a521\"></circle><circle cx=\"24\" cy=\"60\" r=\"2.4\" fill=\"#f6d36b\"></circle></g><g><circle cx=\"44\" cy=\"72\" r=\"7\" fill=\"#d9a521\"></circle><circle cx=\"44\" cy=\"72\" r=\"2.4\" fill=\"#f6d36b\"></circle></g><g><circle cx=\"16\" cy=\"82\" r=\"7\" fill=\"#d9a521\"></circle><circle cx=\"16\" cy=\"82\" r=\"2.4\" fill=\"#f6d36b\"></circle></g><path d=\"M14 50 h32 l-6 16 h-20z\" fill=\"#b8302e\"></path><path d=\"M24 66 h12 v6 h-12z\" fill=\"#8a2420\"></path><text x=\"30\" y=\"61\" text-anchor=\"middle\" font-size=\"9\" fill=\"#e3bb63\" font-family=\"serif\">寿</text></svg><text x=\"53\" y=\"90\" text-anchor=\"end\" font-size=\"8\" fill=\"#5a2318\" opacity=\".6\" font-family=\"system-ui, sans-serif\">9</text>", "36": "<rect x=\"0\" y=\"0\" width=\"60\" height=\"96\" rx=\"5\" fill=\"#b8302e\"></rect><rect x=\"3\" y=\"3\" width=\"54\" height=\"90\" rx=\"3\" fill=\"#f2e1cf\"></rect><svg x=\"3\" y=\"3\" width=\"54\" height=\"90\" viewBox=\"3 3 54 90\" overflow=\"hidden\"><path d=\"M18 15 l3 6 7-2-4 6 6 4-7 1 1 7-6-4-6 4 1-7-7-1 6-4-4-6 7 2Z\" fill=\"#c2452a\"></path><path d=\"M42 25 l3 6 7-2-4 6 6 4-7 1 1 7-6-4-6 4 1-7-7-1 6-4-4-6 7 2Z\" fill=\"#c2452a\"></path><path d=\"M22 43 l3 6 7-2-4 6 6 4-7 1 1 7-6-4-6 4 1-7-7-1 6-4-4-6 7 2Z\" fill=\"#c2452a\"></path><path d=\"M44 55 l3 6 7-2-4 6 6 4-7 1 1 7-6-4-6 4 1-7-7-1 6-4-4-6 7 2Z\" fill=\"#c2452a\"></path><path d=\"M28 73 l3 6 7-2-4 6 6 4-7 1 1 7-6-4-6 4 1-7-7-1 6-4-4-6 7 2Z\" fill=\"#c2452a\"></path><ellipse cx=\"30\" cy=\"62\" rx=\"15\" ry=\"8\" fill=\"#b06a32\"></ellipse><circle cx=\"44\" cy=\"52\" r=\"5\" fill=\"#b06a32\"></circle><path d=\"M44 47 l-3 -9 M44 47 l4 -9 M41 40 l-4 -3 M48 40 l3 -4\" stroke=\"#5a3a1e\" stroke-width=\"1.6\"></path><path d=\"M20 68 v12 M38 68 v12\" stroke=\"#5a3a1e\" stroke-width=\"2.4\"></path></svg><text x=\"53\" y=\"90\" text-anchor=\"end\" font-size=\"8\" fill=\"#5a2318\" opacity=\".6\" font-family=\"system-ui, sans-serif\">10</text>"};
+function koikoiLacquer() {
+  const bg = U("kbg"), glow = U("kgl"), sh = U("ksh"), gold = U("kgo");
+  let o = `<defs>
+<radialGradient id="${bg}" cx="50%" cy="42%" r="78%"><stop offset="0" stop-color="#3a1a14"/><stop offset=".55" stop-color="#170b09"/><stop offset="1" stop-color="#070404"/></radialGradient>
+<radialGradient id="${glow}" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".55"/><stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/></radialGradient>
+<linearGradient id="${gold}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6dc96"/><stop offset=".5" stop-color="#e3bb63"/><stop offset="1" stop-color="#9a7230"/></linearGradient>
+<filter id="${sh}" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6"/></filter>
+</defs>`;
+  o += `<rect width="400" height="400" fill="url(#${bg})"/>`;
+  // gold maki-e: flowing water lines and a few scattered flecks
+  for (let k = 0; k < 5; k++) {
+    const y = 318 + k * 15;
+    o += `<path d="M-10 ${y} C 70 ${y - 26} 130 ${y + 22} 200 ${y - 4} S 330 ${y - 30} 410 ${y - 6}" fill="none" stroke="url(#${gold})" stroke-width="${f(2.2 - k * 0.3)}" opacity="${f(0.55 - k * 0.08)}"/>`;
+  }
+  for (let k = 0; k < 4; k++) o += `<path d="M${-20 + k * 14} ${40 + k * 12} Q 60 ${10 + k * 10} 120 ${-20 + k * 6}" fill="none" stroke="url(#${gold})" stroke-width="1.6" opacity="${f(0.4 - k * 0.07)}"/>`;
+  const R = rng(9);
+  for (let k = 0; k < 40; k++) o += `<circle cx="${f(R() * 400)}" cy="${f(R() * 400)}" r="${f(0.5 + R() * 1.3)}" fill="#e3bb63" opacity="${f(0.15 + R() * 0.4)}"/>`;
+  // a thin gold frame
+  o += `<rect x="16" y="16" width="368" height="368" rx="22" fill="none" stroke="#e3bb63" stroke-width="1.4" opacity=".5"/>`;
+  o += `<ellipse cx="200" cy="210" rx="150" ry="120" fill="url(#${glow})"/>`;
+  // the fan of five cards
+  const W = 92, H = W * 1.6;
+  const fan = [[8, -28, 0], [28, -14, 0], [32, 0, 0], [24, 14, 0], [36, 28, 0]];
+  for (const [id, a, dy] of fan) {
+    const t = `translate(200 ${f(400 + dy)}) rotate(${a}) translate(${f(-W / 2)} ${f(-H - 150)})`;
+    o += `<g transform="${t}"><rect x="4" y="8" width="${W}" height="${f(H)}" rx="8" fill="#000" opacity=".6" filter="url(#${sh})"/>`;
+    o += `<svg width="${W}" height="${f(H)}" viewBox="0 0 60 96">${KOI_CARDS[id]}</svg></g>`;
+  }
+  return o;
+}
+
+/** Daifugō / President 「ネオン居酒屋」: a fan of cards on a wooden counter under two paper lanterns and a pink neon sign. */
+function karutaTatami() {
+  const sh = U("ksh"), gl = U("kgl"), mat = U("kmt");
+  let o = `<defs>
+<linearGradient id="${mat}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9c993"/><stop offset="1" stop-color="#bfab72"/></linearGradient>
+<radialGradient id="${gl}" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f5c242" stop-opacity=".85"/><stop offset="1" stop-color="#f5c242" stop-opacity="0"/></radialGradient>
+<filter id="${sh}" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+</defs>`;
+  o += `<rect width="400" height="400" fill="url(#${mat})"/>`;
+  for (let x = 0; x < 400; x += 7) o += `<rect x="${x}" y="0" width="2" height="400" fill="#7a6430" opacity=".13"/>`;
+  // brocade borders (heri), purple with gold dashes
+  for (const y of [0, 372]) {
+    o += `<rect y="${y}" width="400" height="28" fill="#3a2b52"/>`;
+    for (let x = 4; x < 400; x += 18) o += `<rect x="${x}" y="${y + 12}" width="5" height="4" fill="#c9a24a"/>`;
+  }
+  // a torifuda: green edge, cream face, three vertical kana columns (right to left)
+  const fuda = (lines, x, y, a, glow) => {
+    const w = 84, h = 117;
+    let c = `<g transform="translate(${x} ${y}) rotate(${a})">`;
+    if (glow) c += `<ellipse cx="0" cy="0" rx="78" ry="96" fill="url(#${gl})"/>`;
+    c += `<rect x="${-w / 2 + 3}" y="${-h / 2 + 5}" width="${w}" height="${h}" rx="5" fill="#2a1f08" opacity=".5" filter="url(#${sh})"/>`;
+    c += `<rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="5" fill="#2e6b3c"/>`;
+    if (glow) c += `<rect x="${-w / 2 - 3}" y="${-h / 2 - 3}" width="${w + 6}" height="${h + 6}" rx="7" fill="none" stroke="#f5c242" stroke-width="3"/>`;
+    c += `<rect x="${-w / 2 + 4}" y="${-h / 2 + 4}" width="${w - 8}" height="${h - 8}" rx="3" fill="#f6efdc"/>`;
+    lines.forEach((l, i) => {
+      const cx = 22 - i * 22;
+      [...l].forEach((ch, k) => (c += `<text x="${cx}" y="${-h / 2 + 24 + k * 17}" text-anchor="middle" font-size="16" fill="#1d1a14" font-family="'Hiragino Mincho ProN','Yu Mincho','Noto Serif CJK JP','Noto Serif JP',serif">${ch}</text>`));
+    });
+    return c + `</g>`;
+  };
+  // the reader's card: the poem being read, top left
+  o += `<rect x="26" y="48" width="160" height="96" rx="9" fill="#2a1f08" opacity=".35" filter="url(#${sh})"/>`;
+  o += `<rect x="24" y="44" width="160" height="96" rx="9" fill="#f4ecdc" stroke="#c7b48a"/>`;
+  o += `<text x="38" y="66" font-size="11" fill="#7a6a40" letter-spacing="2" font-family="sans-serif">読み札</text>`;
+  o += `<text x="38" y="94" font-size="19" fill="#2a2418" font-family="'Hiragino Mincho ProN','Yu Mincho','Noto Serif CJK JP',serif">あしびきの</text>`;
+  o += `<text x="38" y="118" font-size="19" fill="#b9a77f" font-family="'Hiragino Mincho ProN','Yu Mincho','Noto Serif CJK JP',serif">山鳥の尾の…</text>`;
+  o += `<rect x="38" y="126" width="132" height="5" rx="2.5" fill="#e4d8bd"/><rect x="38" y="126" width="70" height="5" rx="2.5" fill="#3a2b52"/>`;
+  // a top row of Hops' cards, upside down
+  o += fuda(["ころもほす", "てふあまの", "かくやま"], 268, 96, 180 + 4, false);
+  o += fuda(["わかころも", "てはつゆに", "ぬれつつ"], 352, 102, 180 - 3, false);
+  // your cards, the matching one glowing
+  o += fuda(["ふしのたか", "ねにゆきは", "ふりつつ"], 78, 278, -6, false);
+  o += fuda(["なかなかし", "よをひとり", "かもねむ"], 200, 268, 0, true);
+  o += fuda(["みかさのや", "まにいてし", "つきかも"], 322, 278, 6, false);
+  return o;
+}
+function daifugoNeon() {
+  const bg = U("dbg"), wood = U("dwd"), glow = U("dgl"), lan = U("dln"), sh = U("dsh");
+  let o = `<defs>
+<linearGradient id="${bg}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#241029"/><stop offset="1" stop-color="#0d0710"/></linearGradient>
+<linearGradient id="${wood}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a2814"/><stop offset="1" stop-color="#1c0e07"/></linearGradient>
+<radialGradient id="${lan}" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#ffc66a"/><stop offset=".6" stop-color="#ff7a2f"/><stop offset="1" stop-color="#c9301c"/></radialGradient>
+<radialGradient id="${glow}" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ff2d6f" stop-opacity=".45"/><stop offset="1" stop-color="#ff2d6f" stop-opacity="0"/></radialGradient>
+<filter id="${sh}" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>
+</defs>`;
+  o += `<rect width="400" height="400" fill="url(#${bg})"/>`;
+  o += `<rect y="230" width="400" height="170" fill="url(#${wood})"/>`;
+  for (let k = 0; k < 6; k++) o += `<path d="M0 ${f(250 + k * 26)} C 120 ${f(244 + k * 26)} 280 ${f(258 + k * 26)} 400 ${f(250 + k * 26)}" stroke="#2a1508" stroke-width="1.4" fill="none" opacity=".5"/>`;
+  o += `<rect y="226" width="400" height="8" fill="#6a3a1c"/>`;
+  // lanterns
+  for (const [x, ch] of [[70, "酒"], [330, "宴"]]) {
+    o += `<circle cx="${x}" cy="70" r="70" fill="url(#${glow})" opacity=".55"/>`;
+    o += `<line x1="${x}" y1="0" x2="${x}" y2="26" stroke="#2a1508" stroke-width="2"/>`;
+    o += `<rect x="${x - 24}" y="26" width="48" height="70" rx="24" fill="url(#${lan})"/>`;
+    for (let k = 1; k < 5; k++) o += `<path d="M${x - 23} ${26 + k * 14} H${x + 23}" stroke="#a52714" stroke-width="1" opacity=".5"/>`;
+    o += `<text x="${x}" y="70" text-anchor="middle" font-size="22" font-weight="800" fill="#3a0c06" font-family="sans-serif">${ch}</text>`;
+  }
+  // neon sign
+  o += `<ellipse cx="200" cy="78" rx="110" ry="46" fill="url(#${glow})"/>`;
+  o += `<rect x="128" y="52" width="144" height="54" rx="12" fill="none" stroke="#ff5c8a" stroke-width="3" opacity=".9"/>`;
+  o += `<text x="200" y="93" text-anchor="middle" font-size="34" font-weight="900" fill="#ffd0de" stroke="#ff2d6f" stroke-width="1.2" font-family="sans-serif" style="filter:drop-shadow(0 0 6px #ff2d6f)">大富豪</text>`;
+  // the fan
+  const card = (r, su, x, y, a, joker) => {
+    const red = su === "♥" || su === "♦";
+    const ink = joker ? "#7a3db8" : red ? "#c8283a" : "#1d1d22";
+    let c = `<g transform="translate(${x} ${y}) rotate(${a})">`;
+    c += `<rect x="-36" y="-50" width="76" height="106" rx="9" fill="#000" opacity=".55" filter="url(#${sh})"/>`;
+    c += `<rect x="-38" y="-54" width="76" height="106" rx="9" fill="#fbf8f1"/>`;
+    if (joker) c += `<text x="0" y="-8" text-anchor="middle" font-size="13" font-weight="800" fill="${ink}" font-family="sans-serif">JOKER</text><text x="0" y="30" text-anchor="middle" font-size="34" fill="${ink}">★</text>`;
+    else c += `<text x="-30" y="-30" font-size="22" font-weight="800" fill="${ink}" font-family="sans-serif">${r}</text><text x="-30" y="-10" font-size="17" fill="${ink}">${su}</text><text x="30" y="42" text-anchor="end" font-size="40" fill="${ink}">${su}</text>`;
+    return c + `</g>`;
+  };
+  const fan = [["8", "♣", -30], ["J", "♠", -15], ["J", "♥", 0], ["2", "♠", 15], ["", "", 30]];
+  fan.forEach(([r, su, a], i) => {
+    const rad = (a * Math.PI) / 180;
+    o += card(r, su, f(200 + Math.sin(rad) * 150), f(400 - Math.cos(rad) * 150 - 40), a, i === 4);
+  });
+  o += `<circle cx="200" cy="230" r="150" fill="url(#${glow})" opacity=".25"/>`;
+  return o;
+}
+
 function gomokuSumi() {
   const bg = U("gbg"), pap = U("gpa"), ink = U("gin"), red = U("gre"), bam = U("gba"), fib = U("gfi"), blur = U("gbl"), cl = U("gcl");
   let o = `<defs>
@@ -6176,12 +6161,373 @@ function watersortAtelier() {
   return o;
 }
 
+/** Apple Game: the orchard crate seen from above, a gold box round 3 + 7 just picked, its apples hopping out. */
+function applegameCrate() {
+  const wood = U("awo"), blur = U("abl");
+  let o = `<defs>
+<linearGradient id="${wood}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c88b4b"/><stop offset="1" stop-color="#a96c33"/></linearGradient>
+<filter id="${blur}" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+</defs>`;
+  o += `<rect width="400" height="400" fill="#efdfbf"/>`;
+  for (let i = 0; i < 400; i += 8) o += `<path d="M${i} 0 V400" stroke="#d9c39a" stroke-width="1" opacity=".35"/>`;
+  o += `<rect x="18" y="40" width="364" height="330" rx="18" fill="#4a2a12" opacity=".35" filter="url(#${blur})" transform="translate(0 14)"/>`;
+  o += `<rect x="18" y="40" width="364" height="330" rx="18" fill="url(#${wood})"/>`;
+  for (let x = 18 + 72; x < 382; x += 72) o += `<rect x="${x - 1.5}" y="40" width="3" height="330" fill="#5c3412" opacity=".25"/>`;
+  o += `<rect x="18" y="40" width="364" height="330" rx="18" fill="none" stroke="#8d5526" stroke-width="16"/>`;
+  o += `<rect x="28" y="50" width="344" height="310" rx="8" fill="none" stroke="#6e3f17" stroke-width="3"/>`;
+  // 6 × 5 apples; the picked pair (row 2, columns 2 and 3) sits in the gold box
+  const nums = [
+    [4, 1, 6, 2, 8, 3],
+    [2, 5, 9, 3, 1, 7],
+    [6, 4, 3, 7, 5, 2],
+    [1, 8, 2, 6, 4, 9],
+    [3, 7, 5, 1, 2, 6],
+  ];
+  const cell = 54, x0 = 47, y0 = 68;
+  const apple = (cx, cy, n, gold = false, r = 23, lift = 0) => {
+    const g = U("ag");
+    const [hi, mid, lo] = gold ? ["#fff3b0", "#f2c230", "#b78414"] : ["#ff9a90", "#e3262e", "#a5121a"];
+    let s = `<radialGradient id="${g}" cx=".34" cy=".3" r=".8"><stop offset="0" stop-color="${hi}"/><stop offset=".45" stop-color="${mid}"/><stop offset="1" stop-color="${lo}"/></radialGradient>`;
+    s += `<ellipse cx="${f(cx + 2)}" cy="${f(cy + r * 0.92 + lift)}" rx="${f(r * 0.8)}" ry="${f(r * 0.2)}" fill="#3a1a08" opacity="${lift ? 0.18 : 0.28}"/>`;
+    s += `<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(r)}" fill="url(#${g})"/>`;
+    s += `<ellipse cx="${f(cx - r * 0.38)}" cy="${f(cy - r * 0.42)}" rx="${f(r * 0.24)}" ry="${f(r * 0.13)}" fill="#fff" opacity=".6" transform="rotate(-35 ${f(cx - r * 0.38)} ${f(cy - r * 0.42)})"/>`;
+    s += `<path d="M${f(cx)} ${f(cy - r * 0.9)} q${f(r * 0.04)} ${f(-r * 0.3)} ${f(r * 0.18)} ${f(-r * 0.42)}" stroke="#5a3a18" stroke-width="${f(r * 0.12)}" fill="none" stroke-linecap="round"/>`;
+    s += `<path d="M${f(cx + r * 0.1)} ${f(cy - r * 1.12)} q${f(r * 0.4)} ${f(-r * 0.24)} ${f(r * 0.62)} ${f(r * 0.06)} q${f(-r * 0.32)} ${f(r * 0.24)} ${f(-r * 0.62)} ${f(-r * 0.06)}Z" fill="#4fae3c"/>`;
+    s += `<text x="${f(cx)}" y="${f(cy + r * 0.12)}" text-anchor="middle" dominant-baseline="central" font-family="Lilita" font-size="${f(r * 1.05)}" fill="${gold ? "#4a2a12" : "#fff"}" stroke="${gold ? "none" : "#7b0a10"}" stroke-width="${gold ? 0 : 1.2}" paint-order="stroke">${n}</text>`;
+    return s;
+  };
+  for (let r = 0; r < 5; r++)
+    for (let c = 0; c < 6; c++) {
+      if (r === 2 && (c === 2 || c === 3)) continue;
+      if ((r === 0 && c === 4) || (r === 3 && c === 0) || (r === 4 && c === 5)) continue; // already picked
+      o += apple(x0 + c * cell + cell / 2, y0 + r * cell + cell / 2, nums[r][c], r === 4 && c === 1);
+    }
+  // the gold box and the two apples hopping out of it
+  const bx = x0 + 2 * cell - 4, by = y0 + 2 * cell - 4;
+  o += `<rect x="${bx}" y="${by}" width="${cell * 2 + 8}" height="${cell + 8}" rx="12" fill="#ffd34d" opacity=".28" stroke="#ffd34d" stroke-width="4"/>`;
+  o += apple(x0 + 2.5 * cell - 4, y0 + 2.5 * cell - 12, 3, false, 26, 12);
+  o += apple(x0 + 3.5 * cell + 4, y0 + 2.5 * cell - 16, 7, false, 26, 16);
+  // the total chip
+  o += `<g transform="translate(${bx + cell - 35} ${by + cell + 2}) rotate(-4)"><rect x="0" y="0" width="78" height="40" rx="20" fill="#ffd34d"/><rect x="0" y="4" width="78" height="40" rx="20" fill="#c99a14" opacity=".55" transform="translate(0 0)"/><rect x="0" y="0" width="78" height="40" rx="20" fill="#ffd34d"/><text x="39" y="21" text-anchor="middle" dominant-baseline="central" font-family="Lilita" font-size="25" fill="#4a2a12">= 10</text></g>`;
+  return o;
+}
+
+function reactionLab() {
+  const glow = U("rgl"), panel = U("rpa"), blur = U("rbl");
+  let o = `<defs>
+<radialGradient id="${glow}" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#5dffa8"/><stop offset=".55" stop-color="#22d27a"/><stop offset="1" stop-color="#0c7a43"/></radialGradient>
+<linearGradient id="${panel}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2330"/><stop offset="1" stop-color="#0d1118"/></linearGradient>
+<filter id="${blur}" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="22"/></filter>
+</defs>`;
+  o += `<rect width="400" height="400" fill="url(#${panel})"/>`;
+  for (let y = 20; y < 400; y += 20) o += `<path d="M0 ${y} H400" stroke="#ffffff" stroke-width="1" opacity=".03"/>`;
+  // the big green lamp with its rings
+  o += `<circle cx="200" cy="178" r="120" fill="#22d27a" opacity=".35" filter="url(#${blur})"/>`;
+  for (const [r, a] of [[150, 0.08], [128, 0.14], [106, 0.22]]) o += `<circle cx="200" cy="178" r="${r}" fill="none" stroke="#3bf09a" stroke-width="3" opacity="${a}"/>`;
+  o += `<circle cx="200" cy="178" r="86" fill="url(#${glow})"/>`;
+  o += `<ellipse cx="172" cy="146" rx="30" ry="16" fill="#fff" opacity=".35" transform="rotate(-30 172 146)"/>`;
+  o += `<path d="M214 118 L170 190 H198 L184 240 L232 162 H204 Z" fill="#06331c" opacity=".9"/>`;
+  // the red lamp it came from, dimmed, top left; a stopwatch tick bar below
+  o += `<circle cx="64" cy="62" r="22" fill="#4a1418" stroke="#7a2026" stroke-width="3"/>`;
+  o += `<circle cx="64" cy="62" r="12" fill="#a8232c" opacity=".55"/>`;
+  // the reading
+  o += `<rect x="96" y="296" width="208" height="66" rx="16" fill="#0a0e14" stroke="#2a3446" stroke-width="2"/>`;
+  o += `<text x="200" y="331" text-anchor="middle" dominant-baseline="central" font-family="Grotesk" font-weight="700" font-size="44" fill="#eafff3" letter-spacing="1">187<tspan font-size="24" fill="#5dffa8" dx="6">ms</tspan></text>`;
+  // five try dots
+  for (let i = 0; i < 5; i++) o += `<circle cx="${152 + i * 24}" cy="380" r="6" fill="${i < 4 ? "#22d27a" : "#2a3446"}"/>`;
+  return o;
+}
+
+function typingDesk() {
+  const blur = U("tbl");
+  let o = `<defs><filter id="${blur}" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="10"/></filter></defs>`;
+  o += `<rect width="400" height="400" fill="#dfe9e2"/>`;
+  // the sheet of paper, a little turned, with a typed line (green), a mistake (red), the caret and the rest (grey)
+  o += `<g transform="rotate(-4 200 150)">`;
+  o += `<rect x="46" y="48" width="308" height="196" rx="12" fill="#1f3a33" opacity=".25" filter="url(#${blur})" transform="translate(0 12)"/>`;
+  o += `<rect x="46" y="48" width="308" height="196" rx="12" fill="#fffdf7"/>`;
+  for (let y = 96; y < 240; y += 36) o += `<path d="M66 ${y + 14} H334" stroke="#c9d7cd" stroke-width="1.5"/>`;
+  const bars = (y, segs) => {
+    let x = 70;
+    for (const [w, col] of segs) {
+      if (col) o += `<rect x="${x}" y="${y}" width="${w}" height="14" rx="7" fill="${col}"/>`;
+      x += w + 8;
+    }
+  };
+  bars(90, [[46, "#2a8a5f"], [30, "#2a8a5f"], [58, "#2a8a5f"], [22, "#d63a3a"], [40, "#a8b8ae"]]);
+  o += `<path d="M228 110 q3 3 5.5 0 t5.5 0 t5.5 0 t5.5 0" stroke="#d63a3a" stroke-width="2" fill="none"/>`;
+  o += `<rect x="252" y="84" width="4" height="26" rx="2" fill="#1f3a33"/>`;
+  bars(126, [[64, "#a8b8ae"], [38, "#a8b8ae"], [52, "#a8b8ae"], [44, "#a8b8ae"]]);
+  bars(162, [[30, "#a8b8ae"], [70, "#a8b8ae"], [40, "#a8b8ae"]]);
+  bars(198, [[56, "#d5ded8"], [34, "#d5ded8"]]);
+  o += `</g>`;
+  // the keyboard: three rows of keys with a coloured edge per finger, the home keys with their bumps, the next key lit
+  const fing = ["#f39aa5", "#f7c58b", "#9dd6a8", "#9cc4f2", "#9cc4f2", "#9cc4f2", "#9cc4f2", "#9dd6a8", "#f7c58b", "#f39aa5"];
+  o += `<rect x="20" y="262" width="360" height="124" rx="18" fill="#1f3a33"/>`;
+  for (let r = 0; r < 3; r++) {
+    const n = 10 - r;
+    const kw = 30, gap = 4.5;
+    const x0 = 200 - (n * kw + (n - 1) * gap) / 2;
+    for (let i = 0; i < n; i++) {
+      const x = x0 + i * (kw + gap), y = 274 + r * 36;
+      const next = r === 0 && i === 6;
+      o += `<rect x="${x}" y="${y + 3}" width="${kw}" height="${kw - 2}" rx="6" fill="${next ? "#c9971a" : "#b5c8bb"}"/>`;
+      o += `<rect x="${x}" y="${y}" width="${kw}" height="${kw - 2}" rx="6" fill="${next ? "#ffcf4a" : "#fff"}"/>`;
+      o += `<rect x="${x + 4}" y="${y + kw - 6}" width="${kw - 8}" height="3" rx="1.5" fill="${fing[Math.min(i + (r === 2 ? 1 : 0), 9)]}"/>`;
+      if (r === 1 && (i === 3 || i === 6)) o += `<rect x="${x + kw / 2 - 5}" y="${y + 18}" width="10" height="2.5" rx="1.25" fill="#1f3a33" opacity=".5"/>`;
+    }
+  }
+  return o;
+}
+
+function wordchainHanji() {
+  // hanji cards tied with red string, the end letter of the last card in red, red seals with points, an incense stick
+  const sh = U("wcs");
+  let o = `<defs><filter id="${sh}" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#5a3e1a" flood-opacity=".35"/></filter></defs>`;
+  o += `<rect width="400" height="400" fill="#ead9b6"/>`;
+  for (let i = 0; i < 40; i++) o += `<path d="M0 ${i * 10 + 3} H400" stroke="#dcc69b" stroke-width="1" opacity=".45"/>`;
+  const cards = [[70, 64, -5, "사과", 0], [196, 150, 3, "과자", 0], [86, 238, -3, "자동차", 1]];
+  o += `<path d="M126 108 C160 120 190 140 238 170 M238 214 C200 240 170 250 150 282" stroke="#b3261e" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+  for (const [x, y, r, w, last] of cards) {
+    o += `<g transform="rotate(${r} ${x + 70} ${y + 40})" filter="url(#${sh})"><rect x="${x}" y="${y}" width="${w.length * 40 + 40}" height="78" rx="10" fill="#fffbf2"/>`;
+    const chars = [...w];
+    chars.forEach((ch, k) => {
+      const red = last && k === chars.length - 1;
+      o += `<text x="${x + 22 + k * 40}" y="${y + 54}" font-family="Noto Sans KR, sans-serif" font-size="36" font-weight="800" fill="${red ? "#b3261e" : "#2b2118"}">${ch}</text>`;
+    });
+    o += `<rect x="${x + w.length * 40 + 22}" y="${y - 12}" width="32" height="30" rx="5" fill="#b3261e" transform="rotate(10 ${x + w.length * 40 + 38} ${y + 3})"/>`;
+    o += `<text x="${x + w.length * 40 + 38}" y="${y + 9}" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="800" fill="#fff4e6" transform="rotate(10 ${x + w.length * 40 + 38} ${y + 3})">${w.length * 10}</text></g>`;
+  }
+  // the incense stick and its smoke
+  o += `<rect x="40" y="352" width="250" height="8" rx="4" fill="#8a5a2b"/><circle cx="290" cy="356" r="7" fill="#ff7a2a" opacity=".9"/><circle cx="290" cy="356" r="14" fill="#ffb84a" opacity=".25"/>`;
+  o += `<path d="M292 344 C300 320 280 300 296 276 C310 254 292 236 304 214" stroke="#8a7a68" stroke-width="3" fill="none" opacity=".35" stroke-linecap="round"/>`;
+  return o;
+}
+
+function yutnoriMat() {
+  // the game's own "Seollal Courtyard": a straw mat, the ink board on hanji with red corner circles, 오방색 pieces, the four sticks and the call
+  const sh = U("yns");
+  let o = `<defs><filter id="${sh}" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="7" stdDeviation="7" flood-color="#3a250c" flood-opacity=".42"/></filter></defs>`;
+  o += `<rect width="400" height="400" fill="#c49e57"/>`;
+  for (let i = 0; i < 67; i++) o += `<rect x="${i * 6}" y="0" width="3" height="400" fill="#bf9a52"/>`;
+  for (let i = 0; i < 18; i++) o += `<rect x="0" y="${i * 24 + 20}" width="400" height="2" fill="#7a5a26" opacity=".18"/>`;
+  // the board, a little turned
+  o += `<g transform="rotate(-5 160 180)" filter="url(#${sh})">`;
+  const X = (v) => 30 + v * 2.45, Y = (v) => 44 + v * 2.45;
+  o += `<rect x="${X(-4)}" y="${Y(-4)}" width="${108 * 2.45}" height="${108 * 2.45}" rx="10" fill="#fbf1da" stroke="#b3261e" stroke-width="2"/>`;
+  o += `<path d="M${X(8)} ${Y(8)}L${X(92)} ${Y(92)}M${X(92)} ${Y(8)}L${X(8)} ${Y(92)}M${X(8)} ${Y(8)}H${X(92)}V${Y(92)}H${X(8)}Z" fill="none" stroke="#3a2a17" stroke-width="1.8" stroke-dasharray="3 3.6"/>`;
+  const pts = [];
+  const m = 8, e = 92, k = (e - m) / 5;
+  for (let i = 0; i <= 5; i++) pts.push([e, e - k * i]);
+  for (let i = 1; i <= 5; i++) pts.push([e - k * i, m]);
+  for (let i = 1; i <= 5; i++) pts.push([m, m + k * i]);
+  for (let i = 1; i <= 4; i++) pts.push([m + k * i, e]);
+  const c = [50, 50];
+  for (const [a, b] of [[[e, m], c], [[m, m], c], [c, [m, e]], [c, [e, e]]]) for (const t of [1 / 3, 2 / 3]) pts.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]);
+  pts.push(c);
+  pts.forEach(([x, y], i) => {
+    const big = i === 0 || i === 5 || i === 10 || i === 15 || i === pts.length - 1;
+    o += `<circle cx="${X(x)}" cy="${Y(y)}" r="${big ? 13 : 8}" fill="${big ? "#fff" : "#fbf1da"}" stroke="${big ? "#b3261e" : "#3a2a17"}" stroke-width="${big ? 2.6 : 1.7}"/>`;
+    if (big) o += `<circle cx="${X(x)}" cy="${Y(y)}" r="8.5" fill="none" stroke="#b3261e" stroke-width="1"/>`;
+  });
+  const tok = (i, col, n) => {
+    const [x, y] = pts[i];
+    let t = `<circle cx="${X(x)}" cy="${Y(y) + 2.5}" r="11" fill="#0005"/><circle cx="${X(x)}" cy="${Y(y)}" r="11" fill="${col}" stroke="#fff" stroke-width="2.4"/><circle cx="${X(x) - 3.4}" cy="${Y(y) - 3.4}" r="3.4" fill="#fff" opacity=".45"/>`;
+    if (n > 1) t += `<text x="${X(x)}" y="${Y(y) + 5}" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="800" fill="#fff">${n}</text>`;
+    return t;
+  };
+  o += tok(3, "#1f4f8f", 1) + tok(8, "#c8302c", 2) + tok(pts.length - 1, "#1f4f8f", 1) + tok(17, "#e0a91a", 1) + tok(21, "#c8302c", 1);
+  o += `</g>`;
+  // four sticks on the mat, flat sides up for 윷, the marked one with its ✕
+  const sticks = [[318, 118, -12], [342, 128, 7], [364, 112, -4], [384, 126, 13]];
+  sticks.forEach(([x, y, r], i) => {
+    o += `<g transform="rotate(${r} ${x} ${y + 70})" filter="url(#${sh})"><rect x="${x - 10}" y="${y}" width="20" height="140" rx="9" fill="#c0904f" stroke="#8a6430" stroke-width="1.6"/><path d="M${x} ${y + 26}V${y + 114}" stroke="#3a250c" stroke-width="2.4"/>`;
+    if (i === 0) o += `<text x="${x}" y="${y + 76}" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="900" fill="#b3261e">✕</text>`;
+    o += `</g>`;
+  });
+  o += `<g filter="url(#${sh})"><rect x="290" y="292" width="100" height="76" rx="18" fill="#b3261e"/><rect x="290" y="362" width="100" height="8" rx="4" fill="#7a1712"/>`;
+  o += `<text x="340" y="347" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="50" font-weight="800" fill="#fff">윷!</text></g>`;
+  return o;
+}
+
+function janggiWood() {
+  // the game's own "Honey Wood": a corner of the burnt-in board with the palace, octagonal pieces with carved 楚 / 漢 hanja, on a dark desk
+  const sh = U("jgs");
+  const wd = U("jgw");
+  let o = `<defs><filter id="${sh}" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000" flood-opacity=".5"/></filter>`;
+  o += `<linearGradient id="${wd}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2cf8c"/><stop offset=".5" stop-color="#e5b96f"/><stop offset="1" stop-color="#d9a85b"/></linearGradient></defs>`;
+  o += `<rect width="400" height="400" fill="#1d140d"/><circle cx="200" cy="120" r="320" fill="#3a2a1c" opacity=".55"/>`;
+  o += `<g transform="rotate(-8 200 210)" filter="url(#${sh})"><rect x="30" y="40" width="340" height="340" rx="10" fill="url(#${wd})"/>`;
+  for (let i = 0; i < 20; i++) o += `<path d="M30 ${50 + i * 17} Q 200 ${45 + i * 17 + (i % 3) * 2} 370 ${52 + i * 17}" fill="none" stroke="#b88645" stroke-width=".8" opacity=".45"/>`;
+  const c = 56, ox = 60, oy = 72;
+  o += `<g stroke="#5a3614" stroke-width="1.6">`;
+  for (let r = 0; r < 6; r++) o += `<line x1="${ox}" y1="${oy + r * c}" x2="${ox + 5 * c}" y2="${oy + r * c}"/>`;
+  for (let f = 0; f < 6; f++) o += `<line x1="${ox + f * c}" y1="${oy}" x2="${ox + f * c}" y2="${oy + 5 * c}"/>`;
+  o += `<line x1="${ox + c}" y1="${oy}" x2="${ox + 3 * c}" y2="${oy + 2 * c}"/><line x1="${ox + 3 * c}" y1="${oy}" x2="${ox + c}" y2="${oy + 2 * c}"/></g>`;
+  const oct = (x, y, r) => [...Array(8)].map((_, k) => { const a = Math.PI / 8 + k * Math.PI / 4; return `${(x + r * Math.cos(a)).toFixed(1)},${(y + r * Math.sin(a)).toFixed(1)}`; }).join(" ");
+  const piece = (f, r, ch, red, R) => {
+    const x = ox + f * c, y = oy + r * c, col = red ? "#b3261e" : "#1f6b45";
+    return `<polygon points="${oct(x, y + 4, R)}" fill="#5a3614" opacity=".55"/><polygon points="${oct(x, y, R)}" fill="#f7ecd3" stroke="#8a6a3d" stroke-width="1.4"/><polygon points="${oct(x, y, R * .82)}" fill="none" stroke="${col}" stroke-width="1.2"/><text x="${x}" y="${y + R * .38}" text-anchor="middle" font-family="Noto Serif KR, Noto Serif CJK KR, serif" font-weight="900" font-size="${R * 1.05}" fill="${col}">${ch}</text>`;
+  };
+  o += `<rect x="${ox + 2 * c - 26}" y="${oy + 4 * c - 26}" width="52" height="52" fill="#ffd36b" opacity=".45" rx="4"/>`;
+  o += piece(2, 1, "漢", true, 32) + piece(1, 0, "士", true, 23) + piece(4, 0, "車", true, 27) + piece(0, 2, "包", true, 27);
+  o += piece(2, 4, "車", false, 27) + piece(4, 3, "馬", false, 27) + piece(3, 5, "卒", false, 23) + piece(0, 4, "包", false, 27);
+  o += `<circle cx="${ox + 2 * c}" cy="${oy + 2 * c}" r="7" fill="#1f6b45" opacity=".8"/><circle cx="${ox + 2 * c}" cy="${oy + 3 * c}" r="7" fill="#1f6b45" opacity=".8"/>`;
+  o += `</g>`;
+  return o;
+}
+
+function shogiKaya() {
+  // the game's own 「榧と墨」: a kaya board in its golden frame on washi, pentagon pieces with ink kanji (a red と), a green move square and a komadai with captured pieces
+  const sh = U("sgs");
+  const kw = U("sgk");
+  const fr = U("sgf");
+  let o = `<defs><filter id="${sh}" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#503214" flood-opacity=".38"/></filter>`;
+  o += `<linearGradient id="${kw}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#efc67e"/><stop offset=".55" stop-color="#e9bd73"/><stop offset="1" stop-color="#e0ae62"/></linearGradient>`;
+  o += `<linearGradient id="${fr}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e7b86c"/><stop offset="1" stop-color="#d29a4a"/></linearGradient>`;
+  o += `<pattern id="${sh}d" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#785a32" opacity=".12"/></pattern></defs>`;
+  o += `<rect width="400" height="400" fill="#efe6d4"/><rect width="400" height="400" fill="url(#${sh}d)"/>`;
+  o += `<g transform="rotate(-7 210 190)" filter="url(#${sh})"><rect x="40" y="20" width="330" height="330" rx="8" fill="url(#${fr})"/><rect x="55" y="35" width="300" height="300" fill="url(#${kw})"/>`;
+  for (let i = 0; i < 16; i++) o += `<path d="M55 ${44 + i * 19} Q 205 ${40 + i * 19 + (i % 3) * 2} 355 ${46 + i * 19}" fill="none" stroke="#c99550" stroke-width=".8" opacity=".45"/>`;
+  const c = 60, ox = 55, oy = 35;
+  o += `<rect x="${ox + 2 * c}" y="${oy + 2 * c}" width="${c}" height="${c}" fill="rgba(80,180,120,.32)"/><rect x="${ox + 2 * c}" y="${oy + 3 * c}" width="${c}" height="${c}" fill="rgba(80,180,120,.32)"/><rect x="${ox + 3 * c}" y="${oy + 1 * c}" width="${c}" height="${c}" fill="rgba(240,170,60,.38)"/>`;
+  o += `<g stroke="#6b4416" stroke-width="1.6"><rect x="${ox}" y="${oy}" width="300" height="300" fill="none" stroke-width="2.4"/>`;
+  for (let k = 1; k < 5; k++) o += `<line x1="${ox + k * c}" y1="${oy}" x2="${ox + k * c}" y2="${oy + 300}"/><line x1="${ox}" y1="${oy + k * c}" x2="${ox + 300}" y2="${oy + k * c}"/>`;
+  o += `</g><circle cx="${ox + 3 * c}" cy="${oy + 3 * c}" r="3.5" fill="#6b4416"/>`;
+  const PATH = "M28 2 L48.16 12.4 L53.76 60 L2.24 60 L7.84 12.4Z";
+  const piece = (f, r, ch, up, red, k = 1) => {
+    const x = ox + f * c + 30, y = oy + r * c + 30;
+    const t = `translate(${x} ${y}) scale(${k}) ${up ? "" : "rotate(180)"} translate(-28 -31)`;
+    return `<g transform="${t}"><path d="${PATH}" fill="#7a4d1e" opacity=".35" transform="translate(0 3)"/><path d="${PATH}" fill="#f0cf8e" stroke="#8a5a28" stroke-width="1.6"/><text x="28" y="43" text-anchor="middle" font-family="Noto Serif CJK JP, Noto Serif CJK KR, serif" font-weight="700" font-size="28" fill="${red ? "#b8302e" : "#2a1a0e"}">${ch}</text></g>`;
+  };
+  o += piece(1, 0, "王", false, false) + piece(0, 0, "香", false, false) + piece(2, 0, "金", false, false) + piece(1, 1, "銀", false, false) + piece(0, 1, "歩", false, false);
+  o += piece(3, 1, "と", true, true) + piece(2, 4, "飛", true, false) + piece(4, 3, "角", true, false) + piece(3, 4, "歩", true, false) + piece(4, 4, "金", true, false);
+  o += `</g>`;
+  // komadai with the pieces in hand
+  o += `<g transform="rotate(-7 300 360)"><rect x="236" y="318" width="150" height="66" rx="8" fill="#d9a960" stroke="#8a5a28" stroke-width="2"/>`;
+  const hp = (x, ch) => `<g transform="translate(${x} 326) scale(.82)"><path d="${PATH}" fill="#f0cf8e" stroke="#8a5a28" stroke-width="1.8"/><text x="28" y="43" text-anchor="middle" font-family="Noto Serif CJK JP, Noto Serif CJK KR, serif" font-weight="700" font-size="28" fill="#2a1a0e">${ch}</text></g>`;
+  o += hp(248, "銀") + hp(294, "桂") + hp(340, "歩");
+  o += `<circle cx="378" cy="378" r="10" fill="#1f1a14"/><text x="378" y="382.5" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="12" fill="#fbf6ea">2</text></g>`;
+  return o;
+}
+
+function goCeladon() {
+  // the game's own 「白磁と青磁」: a pale paulownia board on celadon hanji, flat matte stones in a fight, the last move ringed in
+  // celadon, a celadon bowl of white stones and a black stone about to land
+  const sh = U("gos");
+  const bd = U("gob");
+  const bs = U("gobs");
+  const ws = U("gows");
+  let o = `<defs><filter id="${sh}" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#28463a" flood-opacity=".28"/></filter>`;
+  o += `<linearGradient id="${bd}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2dfb6"/><stop offset="1" stop-color="#e6cb95"/></linearGradient>`;
+  o += `<radialGradient id="${bs}" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#3a3d3f"/><stop offset="1" stop-color="#1c1f20"/></radialGradient>`;
+  o += `<radialGradient id="${ws}" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fdfdfb"/><stop offset="1" stop-color="#e6e5df"/></radialGradient>`;
+  o += `<pattern id="${sh}d" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#3c5a46" opacity=".1"/></pattern></defs>`;
+  o += `<rect width="400" height="400" fill="#eef1ea"/><rect width="400" height="400" fill="url(#${sh}d)"/>`;
+  const c = 36, n = 9, ox = 52, oy = 40;
+  o += `<g transform="rotate(-6 200 200)"><g filter="url(#${sh})"><rect x="${ox - 22}" y="${oy - 22}" width="${c * (n - 1) + 44}" height="${c * (n - 1) + 44}" rx="14" fill="url(#${bd})"/></g>`;
+  for (let i = 0; i < 40; i++) o += `<path d="M${ox - 22} ${oy - 20 + i * 8.6} Q ${ox + 144} ${oy - 23 + i * 8.6 + (i % 5) * 0.7} ${ox + 310} ${oy - 19 + i * 8.6}" fill="none" stroke="#d8bd86" stroke-width=".7" opacity=".45"/>`;
+  o += `<g stroke="#7a6142" stroke-width="1.3">`;
+  for (let k = 0; k < n; k++) o += `<line x1="${ox}" y1="${oy + k * c}" x2="${ox + (n - 1) * c}" y2="${oy + k * c}"/><line x1="${ox + k * c}" y1="${oy}" x2="${ox + k * c}" y2="${oy + (n - 1) * c}"/>`;
+  o += `</g>`;
+  for (const [r, q] of [[2, 2], [2, 6], [4, 4], [6, 2], [6, 6]]) o += `<circle cx="${ox + q * c}" cy="${oy + r * c}" r="3.6" fill="#7a6142"/>`;
+  const stone = (r, q, w) =>
+    `<circle cx="${ox + q * c + 2}" cy="${oy + r * c + 3}" r="16.6" fill="#000" opacity=".24"/><circle cx="${ox + q * c}" cy="${oy + r * c}" r="16.6" fill="url(#${w ? ws : bs})" stroke="${w ? "#c9c8c1" : "#111"}" stroke-width=".8"/>`;
+  const B = [[2, 2], [3, 2], [2, 6], [3, 5], [4, 4], [5, 3], [6, 6], [5, 6], [6, 3], [2, 4]];
+  const W = [[3, 3], [4, 3], [3, 6], [4, 5], [5, 4], [5, 5], [6, 2], [4, 6], [2, 7]];
+  for (const [r, q] of B) o += stone(r, q, false);
+  for (const [r, q] of W) o += stone(r, q, true);
+  o += `<circle cx="${ox + 4 * c}" cy="${oy + 4 * c}" r="7" fill="none" stroke="#3f8f73" stroke-width="2.6"/>`;
+  // territory marks along the bottom-left
+  for (const [r, q] of [[7, 0], [8, 0], [8, 1], [7, 1], [8, 2]]) o += `<rect x="${ox + q * c - 4.5}" y="${oy + r * c - 4.5}" width="9" height="9" rx="1.5" fill="#fdfdfb" stroke="#9a998f" stroke-width=".8"/>`;
+  for (const [r, q] of [[0, 2], [0, 3], [1, 3], [0, 4], [1, 4]]) o += `<rect x="${ox + q * c - 4.5}" y="${oy + r * c - 4.5}" width="9" height="9" rx="1.5" fill="#1c1f20"/>`;
+  o += `</g>`;
+  // the celadon bowl of white stones, bottom right
+  o += `<g transform="translate(262 300)"><ellipse cx="60" cy="58" rx="72" ry="40" fill="#5f8c78" opacity=".35"/><ellipse cx="60" cy="50" rx="70" ry="40" fill="#7fa794"/><ellipse cx="60" cy="40" rx="70" ry="34" fill="#a9c7b8"/><ellipse cx="60" cy="38" rx="56" ry="23" fill="#7fa794" opacity=".55"/>`;
+  for (const [x, y] of [[28, 36], [46, 30], [64, 34], [84, 30], [38, 44], [58, 44], [78, 42], [96, 38]]) o += `<ellipse cx="${x}" cy="${y}" rx="12" ry="8" fill="url(#${ws})" stroke="#b9b8b0" stroke-width=".8"/>`;
+  o += `</g>`;
+  // a black stone about to land, with its shadow on the board
+  o += `<ellipse cx="292" cy="236" rx="18" ry="7" fill="#1d2a24" opacity=".18"/><circle cx="306" cy="196" r="19" fill="url(#${bs})" stroke="#111" stroke-width=".8"/><ellipse cx="300" cy="189" rx="6" ry="3.5" fill="#fff" opacity=".12"/>`;
+  return o;
+}
+
+function mazeGarden() {
+  // a hedge maze at night (the game's own "Lantern Garden"): gravel paths, the glowing trail, the lantern, the moon gate, fireflies
+  const cols = 8, rows = 8, cell = 40, ox = 40, oy = 40, wall = cell * 0.34;
+  let seed = 7;
+  const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+  const open = new Array(cols * rows).fill(0);
+  const seen = new Array(cols * rows).fill(false);
+  const st = [0];
+  seen[0] = true;
+  const nb = (c) => {
+    const x = c % cols, y = (c / cols) | 0, out = [];
+    if (y > 0) out.push([c - cols, 1, 4]);
+    if (x < cols - 1) out.push([c + 1, 2, 8]);
+    if (y < rows - 1) out.push([c + cols, 4, 1]);
+    if (x > 0) out.push([c - 1, 8, 2]);
+    return out;
+  };
+  while (st.length) {
+    const c = st[st.length - 1];
+    const n = nb(c).filter(([k]) => !seen[k]);
+    if (!n.length) { st.pop(); continue; }
+    const [k, a, b] = n[(rnd() * n.length) | 0];
+    open[c] |= a; open[k] |= b; seen[k] = true; st.push(k);
+  }
+  const prev = { 0: -1 }, q = [0];
+  while (q.length) { const c = q.shift(); for (const [k, a] of nb(c)) if (open[c] & a && !(k in prev)) { prev[k] = c; q.push(k); } }
+  const way = []; for (let c = cols * rows - 1; c !== -1; c = prev[c]) way.unshift(c);
+  const mid = (c) => [ox + (c % cols) * cell + cell / 2, oy + ((c / cols) | 0) * cell + cell / 2];
+  const glow = U("mzg"), lamp = U("mzl"), sky = U("mzs");
+  let o = `<defs><filter id="${glow}" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"/></filter>`;
+  o += `<radialGradient id="${lamp}"><stop offset="0" stop-color="#ffd98a" stop-opacity=".6"/><stop offset=".5" stop-color="#ffb84a" stop-opacity=".2"/><stop offset="1" stop-color="#ffb84a" stop-opacity="0"/></radialGradient>`;
+  o += `<radialGradient id="${sky}" cx=".3" cy=".2" r=".9"><stop offset="0" stop-color="#1d3a2b"/><stop offset="1" stop-color="#08120d"/></radialGradient></defs>`;
+  o += `<rect width="400" height="400" fill="url(#${sky})"/>`;
+  o += `<rect x="${ox - wall}" y="${oy - wall}" width="${cols * cell + wall * 2}" height="${rows * cell + wall * 2}" rx="12" fill="#1f4a32"/>`;
+  for (let i = 0; i < 260; i++) o += `<circle cx="${ox - wall + rnd() * (cols * cell + wall * 2)}" cy="${oy - wall + rnd() * (rows * cell + wall * 2)}" r="${1.5 + rnd() * 2}" fill="${rnd() < 0.5 ? "#173d29" : "#28583b"}"/>`;
+  o += `<g fill="#d9c9a3">`;
+  for (let c = 0; c < cols * rows; c++) {
+    const x = ox + (c % cols) * cell, y = oy + ((c / cols) | 0) * cell;
+    o += `<rect x="${x + wall / 2}" y="${y + wall / 2}" width="${cell - wall}" height="${cell - wall}"/>`;
+    if (open[c] & 2) o += `<rect x="${x + cell - wall / 2 - 0.5}" y="${y + wall / 2}" width="${wall + 1}" height="${cell - wall}"/>`;
+    if (open[c] & 4) o += `<rect x="${x + wall / 2}" y="${y + cell - wall / 2 - 0.5}" width="${cell - wall}" height="${wall + 1}"/>`;
+  }
+  o += `</g>`;
+  const pts = way.slice(0, Math.ceil(way.length * 0.62)).map((c) => mid(c).join(",")).join(" ");
+  o += `<polyline points="${pts}" fill="none" stroke="#ffd36b" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" opacity=".55" filter="url(#${glow})"/>`;
+  o += `<polyline points="${pts}" fill="none" stroke="#ffd36b" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>`;
+  o += `<polyline points="${pts}" fill="none" stroke="#fff3c4" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const ends = []; for (let c = 1; c < cols * rows - 1; c++) { const d = (open[c] & 1) + ((open[c] >> 1) & 1) + ((open[c] >> 2) & 1) + ((open[c] >> 3) & 1); if (d === 1 && !way.includes(c)) ends.push(c); }
+  for (const c of ends.slice(0, 4)) { const [x, y] = mid(c); o += `<circle cx="${x}" cy="${y}" r="15" fill="#d8ff7a" opacity=".18"/><circle cx="${x}" cy="${y}" r="5" fill="#d8ff7a"/>`; }
+  const [gx, gy] = mid(cols * rows - 1);
+  o += `<circle cx="${gx}" cy="${gy}" r="30" fill="#ffe3a1" opacity=".2"/><circle cx="${gx}" cy="${gy}" r="14" fill="none" stroke="#ffe3a1" stroke-width="4.5"/>`;
+  const [sx, sy] = mid(0);
+  o += `<rect x="${sx - 8}" y="${sy - 8}" width="16" height="16" rx="3" fill="#8a8f86"/>`;
+  const [lx, ly] = mid(way[Math.ceil(way.length * 0.62) - 1]);
+  o += `<circle cx="${lx}" cy="${ly}" r="95" fill="url(#${lamp})"/>`;
+  o += `<circle cx="${lx}" cy="${ly}" r="12" fill="#fff7d6" stroke="#e0a93d" stroke-width="3.5"/>`;
+  return o;
+}
+
 const COVERS = {
   starbattle: starbattleChapel,
   wordhive: wordhiveNight,
   tangram: tangramPaper,
   fruitmerge: fruitmergeCrate,
+  applegame: applegameCrate,
+  reaction: reactionLab,
+  typing: typingDesk,
+  maze: mazeGarden,
+  wordchain: wordchainHanji,
+  yutnori: yutnoriMat,
+  janggi: janggiWood,
+  shogi: shogiKaya,
+  go: goCeladon,
   gomoku: gomokuSumi,
+  koikoi: koikoiLacquer,
+  karuta: karutaTatami,
+  daifugo: daifugoNeon,
   mapquiz,
   scopa,
   tressette,
@@ -6196,8 +6542,6 @@ const COVERS = {
   whackamole,
   airhockey,
   dinorun,
-  pingpong: pingpongStadium,
-  tabletennis: pingpongNeon,
   mancala,
   scramble,
   groups,
@@ -6231,7 +6575,6 @@ const COVERS = {
   truco,
   thisorthat: thisorthatN,
   drawtogether: drawtogetherN,
-  hopsketch: hopsketchN,
   xmasquiz: xmasquizN,
   bingo: bingoN,
   "wordsearch-christmas": wordsearchXmasN,
@@ -6252,12 +6595,13 @@ const COVERS = {
   "xmasquiz-newyear": xmasquizNyN,
   rivercrossing,
   ...(window.COUPLE_COVERS || {}),
+  // the card games in their card-room frame (cardroom.js) replace the older covers above
+  ...(window.ROOM_COVERS || {}),
 };
 // other Truco cover options, for comparing: add them to COVERS to render (trucoB, trucoC)
 // earlier designs kept for reference, and drafts not yet chosen
 void mahjongN, void wordguessN, void g2048N, void watersortN, void wordsearch, void crossword, void tictactoe, void connect4, void chess, void solitaire, void spider, void freecell, void mahjong, void g2048, void wordguess, void bubbleshooter, void jigsaw, void reversi, void watersort, void dominoes, void memory, void snake, void snakeN, void nonograms, void wordladder;
 void checkers;
-void hopsketchOld;
 void airhockeyLake;
 void bubbleshooterN;
 void brickbreakerLake, void brickbreakerSunB, void heartsOld, void spadesOld, void beloteOld, void pinochleOld, void batakOld, void batakB, void batakC, void batakD, void burracoA, void burracoB, void burracoC, void burracoD, void burracoE, void trucoB, void trucoC, void chessB, void solitaireB, void chessC, void chessD, void solitaireC, void solitaireD, void sudoku;

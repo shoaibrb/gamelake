@@ -20,7 +20,9 @@ function fold(s: string) {
     .replace(/[5$]/g, "s")
     .replace(/7/g, "t")
     .replace(/ł/g, "l")
-    .replace(/ß/g, "ss");
+    .replace(/ß/g, "ss")
+    // Hangul: NFKD split the syllables into jamo; join them again so Korean words below can match
+    .normalize("NFC");
 }
 
 /** Whole words only: short words that also sit inside harmless names (Hamza, Scunthorpe). */
@@ -49,6 +51,9 @@ const PARTS = [
   "klootzak", "mongool",
   "javla", "knulla", "fittan",
   "israel", "zionis",
+  // Korean (posing as the site or its staff, content rules, abuse)
+  "운영자", "관리자", "게임레이크", "이스라엘", "돼지",
+  "씨발", "시발", "씨팔", "병신", "개새끼", "개새", "좆", "섹스", "창녀", "니애미", "느금마", "미친놈", "미친년",
 ];
 
 /** False when the name should not be used. `raw` is a name that already passed the length and character checks. */

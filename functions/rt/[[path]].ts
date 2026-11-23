@@ -9,6 +9,8 @@
  *                                 (options: the host's choices, e.g. Chess { tc: "5+0" }; checked by the table)
  *   POST /rt/match  {game,locale,wait?} → { code, host }  quick match (wait: seconds to keep looking, Hops off)
  *   POST /rt/cancel {game,locale,code}               stop waiting in quick match
+ *   POST /rt/room   {game,locale}       → { code }   io games (dropIn): a running public room near you with a free seat,
+ *                                 or a new one (you're its first person; Hops holds the other seats until people come)
  *   GET  /rt/info/<code>          → { game, locale, open }
  *   GET  /rt/looking?locale=      → { games }   games with someone waiting in quick match (cached 5 s)
  *   POST /rt/ping   {kind,code,to,many?}          rematch pop-up (or "can't play now" back)
@@ -17,6 +19,7 @@
  */
 import type { Lobby, Table } from "../../tables/src/index";
 import { checkOptions, isTableGame, metaOf, newCode, validCode, TABLE_GAMES, type TableGame } from "../../src/games/shared/tableProtocol";
+import { tableHint, type CfPlace } from "../../server/placement";
 
 interface Env {
   DB?: D1Database;
@@ -24,6 +27,31 @@ interface Env {
   LOBBY?: DurableObjectNamespace<Lobby>;
   /** Quick-match queues per game (Pages env var, default 1). Raise it only when one game's queue gets very busy. */
   LOBBY_SHARDS?: string;
+  /** Secret for the chat's ban-evasion check (Pages env var, encrypted): the network a player types from is kept only as an
+   *  HMAC with this key. Without it the check is simply off. */
+  IP_KEY?: string;
+}
+
+/** The first four groups (/64) of an IPv6 address, with "::" filled in so every spelling of one address agrees. */
+function v6Prefix(ip: string): string {
+  const [head, tail] = ip.toLowerCase().split("%")[0].split("::");
+  const h = head ? head.split(":") : [];
+  const t = tail === undefined ? [] : tail ? tail.split(":") : [];
+  const full = tail === undefined ? h : [...h, ...Array(Math.max(0, 8 - h.length - t.length)).fill("0"), ...t];
+  return full.slice(0, 4).map((g) => g.replace(/^0+(?=.)/, "")).join(":");
+}
+
+let netKey: { raw: string; key: Promise<CryptoKey> } | null = null;
+/** A keyed hash of the network a request comes from (IPv4 address, or an IPv6 /64, since one home's devices share it).
+ *  The address itself goes nowhere: only this hash reaches the table, and only typed chat lines keep it (30 days). */
+async function networkHash(req: Request, secret: string | undefined): Promise<string | null> {
+  const ip = req.headers.get("cf-connecting-ip");
+  if (!secret || secret.length < 16 || !ip) return null;
+  const net = ip.includes(":") ? v6Prefix(ip) : ip;
+  if (netKey?.raw !== secret)
+    netKey = { raw: secret, key: crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]) };
+  const mac = new Uint8Array(await crypto.subtle.sign("HMAC", await netKey.key, new TextEncoder().encode(net)));
+  return btoa(String.fromCharCode(...mac.slice(0, 18))).replace(/\+/g, "-").replace(/\//g, "_");
 }
 
 type Me = { id: string; name: string; hat: string; level: number; banned: number; username: string | null };
@@ -37,7 +65,7 @@ async function allowUser(db: D1Database, key: string, max: number, windowSec: nu
   return true;
 }
 
-const LOCALES = new Set(["en", "es", "pt", "tr", "fr", "de", "pl", "it", "nl", "sv", "ja"]);
+const LOCALES = new Set(["en", "es", "pt", "tr", "fr", "de", "pl", "it", "nl", "sv", "ja", "ko"]);
 
 const json = (data: unknown, status = 200) =>
   new Response(JSON.stringify(data), {
@@ -73,6 +101,19 @@ async function me(db: D1Database, token: string | null, fresh = false): Promise<
   meCache.set(key, { at: now, me: found });
   return found;
 }
+
+/** How long a new table may take to answer before another one is tried, and how many slow ones before giving up
+ *  (3 × 3.5 s stays under the page's own 12 s limit in useTable, so the page hears "try again" instead of hanging). */
+const INIT_MS = 3500;
+const INIT_TRIES = 3;
+const withTimeout = <T,>(p: Promise<T>, ms: number): Promise<T | "timeout"> =>
+  new Promise((resolve, reject) => {
+    const t = setTimeout(() => resolve("timeout"), ms);
+    p.then(
+      (v) => (clearTimeout(t), resolve(v)),
+      (e) => (clearTimeout(t), reject(e)),
+    );
+  });
 
 /** Quick match pairs players by game; a crossword race also needs the same language. Shard 0 keeps the old name. */
 const lobbyName = (game: TableGame, locale: string, shard = 0) =>
@@ -116,6 +157,9 @@ export const onRequest: PagesFunction<Env> = async ({ request: req, env }) => {
     // which page holds the seat (random per page load): the table tells the same account on a second device that the code is for a friend
     const dev = url.searchParams.get("d");
     if (dev && /^[a-z0-9]{8,24}$/.test(dev)) headers.set("x-dev", dev);
+    // only signed-up accounts can type, so only they get the network check
+    const ih = user.username ? await networkHash(req, env.IP_KEY).catch(() => null) : null;
+    if (ih) headers.set("x-ih", ih);
     return tableStub(ws[1]).fetch("https://table/ws", { headers });
   }
 
@@ -174,7 +218,8 @@ export const onRequest: PagesFunction<Env> = async ({ request: req, env }) => {
   if (info && req.method === "GET") {
     if (!validCode(info[1])) return json({ error: "bad_code" }, 400);
     const r = await tableStub(info[1]).fetch("https://table/info");
-    return json(await r.json(), r.status);
+    // a closed or unknown table is an answer ({ ok: false }), not an error: browsers log every 404 as a console error
+    return json(await r.json(), r.status === 404 ? 200 : r.status);
   }
 
   if (req.method !== "POST") return json({ error: "not_found" }, 404);
@@ -184,7 +229,7 @@ export const onRequest: PagesFunction<Env> = async ({ request: req, env }) => {
   if (user.banned) return json({ error: "banned" }, 403);
 
   // Each of these wakes table or inbox servers (paid per request): a person gets plenty for real play, a script far fewer.
-  const LIMITS: Record<string, [number, number]> = { new: [30, 600], match: [80, 600], ping: [40, 600] };
+  const LIMITS: Record<string, [number, number]> = { new: [30, 600], match: [80, 600], ping: [40, 600], room: [80, 600] };
   const lim = LIMITS[path];
   if (lim && !(await allowUser(env.DB, `rt-${path}:${user.id}`, lim[0], lim[1]))) return json({ error: "slow_down" }, 429);
 
@@ -223,14 +268,30 @@ export const onRequest: PagesFunction<Env> = async ({ request: req, env }) => {
   const locale = String(b.locale ?? "");
   if (!isTableGame(game) || !LOCALES.has(locale)) return json({ error: "bad_game" }, 400);
 
-  const create = async (size?: number, invite?: { options: unknown }) => {
-    // a code still in use by an open table is never handed out again: draw another (1 in ~9,000 at 100k open tables)
-    for (let tries = 0; tries < 5; tries++) {
+  // A new table opens near the player who creates it (Durable Objects take a location hint only on their first get(),
+  // so only `create` passes it; every later lookup by code is the plain tableStub). No hint for unknown places.
+  const hint = tableHint((req as unknown as { cf?: CfPlace }).cf);
+  const newTableStub = (code: string) => {
+    const id = env.TABLE!.idFromName(code);
+    return hint ? env.TABLE!.get(id, { locationHint: hint }) : env.TABLE!.get(id);
+  };
+  const create = async (size?: number, invite?: { options: unknown }, room?: string) => {
+    // a code still in use by an open table is never handed out again: draw another (1 in ~9,000 at 100k open tables).
+    // A brand-new table that doesn't answer within INIT_MS is given up on and another code (another table) is tried:
+    // on 19 Nov 2026 some new tables stalled for 15 s+ and players sat on "waiting" forever. A late one just closes unused.
+    for (let tries = 0, slow = 0; tries < 5 && slow < INIT_TRIES; tries++) {
       const code = newCode();
-      const r = await tableStub(code).fetch("https://table/init", {
-        method: "POST",
-        body: JSON.stringify({ code, game, locale, size, ...(invite ? { invite: true, options: invite.options } : {}) }),
-      });
+      const r = await withTimeout(
+        newTableStub(code).fetch("https://table/init", {
+          method: "POST",
+          body: JSON.stringify({ code, game, locale, size, ...(invite ? { invite: true, options: invite.options } : {}), ...(room ? { room } : {}) }),
+        }),
+        INIT_MS,
+      );
+      if (r === "timeout") {
+        slow++;
+        continue;
+      }
       // the table server didn't take it (e.g. a new game the server hasn't been updated for yet):
       // say "unavailable" now instead of handing out a code that is already closed
       if (!r.ok) return null;
@@ -264,6 +325,16 @@ export const onRequest: PagesFunction<Env> = async ({ request: req, env }) => {
       body: JSON.stringify({ uid: user.id, fresh, wait: Number(b.wait) || undefined }),
     });
     return json(await r.json(), r.status);
+  }
+  if (path === "room") {
+    if (!metaOf(game).dropIn) return json({ error: "not_drop_in" }, 400);
+    // one room list per game and placement region, so people are put with others near them
+    const dir = `rooms:${game}:${hint ?? "any"}`;
+    const list = env.LOBBY.get(env.LOBBY.idFromName(dir));
+    const found = (await list.fetch("https://lobby/room-find", { method: "POST", body: "{}" }).then((r) => r.json()).catch(() => ({}))) as { code?: string | null };
+    if (found.code && validCode(found.code)) return json({ code: found.code });
+    const code = await create(undefined, undefined, dir);
+    return code ? json({ code, fresh: true }) : json({ error: "tables_offline" }, 503);
   }
   if (path === "cancel") {
     // the queue only drops the wait if it holds this code, so asking every queue is safe

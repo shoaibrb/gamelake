@@ -22,12 +22,12 @@ const article: Article = {
         {
           type: "diagram",
           diagram: {
-            kind: "wordsearch",
+            kind: "wordsearch", ladder: true,
             rows: ["BOY", "BAY", "MAY", "MAN"],
             focus: ["1,1", "2,0", "3,2"],
             found: [["0,0", "0,2"], ["3,0", "3,2"]],
           },
-          alt: "A 3-letter word ladder read from top to bottom: BOY, BAY, MAY, MAN. BOY and MAN are highlighted, and the changed letter in each row is ringed in lime.",
+          alt: "A 3-letter word ladder read from top to bottom: BOY, BAY, MAY, MAN. BOY and MAN are highlighted, and the changed letter in each row is ringed in gold.",
           caption: "BOY to MAN in three steps: change the O, then the B, then the Y.",
         },
         {
@@ -169,7 +169,7 @@ const article: Article = {
           items: [
             {
               diagram: {
-                kind: "wordsearch",
+                kind: "wordsearch", ladder: true,
                 rows: ["CAT", "COT", "COG", "DOG"],
                 focus: ["1,1", "2,2", "3,0"],
                 found: [["0,0", "0,2"], ["3,0", "3,2"]],
@@ -179,7 +179,7 @@ const article: Article = {
             },
             {
               diagram: {
-                kind: "wordsearch",
+                kind: "wordsearch", ladder: true,
                 rows: ["SOUP", "SOUL", "SOIL", "BOIL", "BOWL"],
                 focus: ["1,3", "2,2", "3,0", "4,2"],
                 found: [["0,0", "0,3"], ["4,0", "4,3"]],
@@ -189,7 +189,7 @@ const article: Article = {
             },
             {
               diagram: {
-                kind: "wordsearch",
+                kind: "wordsearch", ladder: true,
                 rows: ["STONE", "STOLE", "STALE", "STALL", "SHALL", "SHELL"],
                 focus: ["1,3", "2,2", "3,4", "4,1", "5,2"],
                 found: [["0,0", "0,4"], ["5,0", "5,4"]],

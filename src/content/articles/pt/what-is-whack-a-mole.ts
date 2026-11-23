@@ -90,7 +90,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "A versão do GameLake leva o jogo para a margem ensolarada de um lago. As toupeiras saem de buracos de lama no gramado, e dois extras deixam tudo mais interessante que o original de fliperama: **toupeiras douradas** que valem cinco vezes mais e uma **tartaruga dorminhoca** de touca que tira pontos se você acertar nela. As rodadas duram 60 segundos e ficam mais rápidas com o tempo, e acertar toupeiras em sequência monta um **combo** que multiplica seus pontos.",
+          text: "A versão do GameLake leva o jogo para uma barraca de quermesse à noite. As toupeiras saem de buracos com borda dourada num balcão de feltro verde, e dois extras deixam tudo mais interessante que o original de fliperama: **toupeiras douradas** que valem cinco vezes mais e uma **toupeirinha dorminhoca** de touca que tira pontos se você acertar nela. As rodadas duram 60 segundos e ficam mais rápidas com o tempo, e acertar toupeiras em sequência monta um **combo** que multiplica seus pontos.",
         },
         {
           type: "diagram",
@@ -103,9 +103,9 @@ const article: TranslatedArticle = {
               { hole: 4, kind: "gold" },
             ],
           },
-          alt: "O campo Fácil do GameLake: seis buracos de lama em duas fileiras num gramado verde. Uma toupeira marrom está de fora no fundo à esquerda, a tartaruga dorminhoca de touca azul no fundo à direita e uma toupeira dourada de coroa na frente, no meio.",
+          alt: "O campo Fácil do GameLake: seis buracos com borda dourada em duas fileiras no feltro verde da barraca. Uma toupeira marrom está de fora no fundo à esquerda, a toupeirinha dorminhoca de touca azul no fundo à direita e uma toupeira dourada de coroa na frente, no meio.",
           caption:
-            "O campo Fácil do GameLake: uma toupeira marrom (10 pontos), a tartaruga dorminhoca (deixe ela em paz) e uma toupeira dourada (50 pontos).",
+            "O campo Fácil do GameLake: uma toupeira marrom (10 pontos), a toupeirinha dorminhoca (deixe ela em paz) e uma toupeira dourada (50 pontos).",
         },
         {
           type: "p",

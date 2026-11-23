@@ -47,7 +47,7 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: ONLINE_FLEET,
-          alt: "A'dan J'ye harfler ve 1'den 10'a sayılarla 10'a 10 bir göl; 5, 4, 3, 3 ve 2 karelik beş tahta gemi. Hiçbir gemi diğerine, köşeden bile değmiyor.",
+          alt: "A'dan J'ye harfler ve 1'den 10'a sayılarla 10'a 10 bir deniz haritası; 5, 4, 3, 3 ve 2 karelik beş tahta gemi. Hiçbir gemi diğerine, köşeden bile değmiyor.",
           caption: "Kurallara uygun bir filo: birbirine hiç değmeyen beş düz gemi. Beğenene kadar karıştır, sonra Hazırım!",
         },
         {
@@ -71,7 +71,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Yakında arkadaşın yok mu? **Hızlı eşleşme**'yi seç. GameLake seni Amiral Battı oynamak isteyen bir sonraki kişiyle eşleştirir. **20 saniye** içinde kimse gelmezse yerine Hops oturur ve ona karşı oynarsın; boş bir göle bakıp beklemezsin.",
+          text: "Yakında arkadaşın yok mu? **Hızlı eşleşme**'yi seç. GameLake seni Amiral Battı oynamak isteyen bir sonraki kişiyle eşleştirir. **20 saniye** içinde kimse gelmezse yerine Hops oturur ve ona karşı oynarsın; boş bir denize bakıp beklemezsin.",
         },
         {
           type: "p",
@@ -95,7 +95,7 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: ONLINE_MIDGAME,
-          alt: "Oyunun ortasında rakibin gölü. B5'ten D5'e batmış 3 karelik bir gemi ve etrafındaki kareler çizili. I5 ve I6'da üst üste iki isabet; I4 ve I7 sonraki atışlar olarak işaretli.",
+          alt: "Oyunun ortasında rakibin denizi. B5'ten D5'e batmış 3 karelik bir gemi ve etrafındaki kareler çizili. I5 ve I6'da üst üste iki isabet; I4 ve I7 sonraki atışlar olarak işaretli.",
           caption: "Bir gemi battı (çizili kareler mutlaka su) ve bir sütunda iki isabet var: sıradaki atış I4 ya da I7.",
         },
         {

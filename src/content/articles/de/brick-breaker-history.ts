@@ -8,10 +8,10 @@ const classic = [
   "aaaaaaaaaaaa",
   "ffffffffffff",
   "ffffffffffff",
-  "cccccccccccc",
-  "cccccccccccc",
   "bbbbbbbbbbbb",
   "bbbbbbbbbbbb",
+  "cccccccccccc",
+  "cccccccccccc",
 ];
 
 const article: TranslatedArticle = {
@@ -49,7 +49,7 @@ const article: TranslatedArticle = {
           },
           alt: "Ein Spielfeld mit acht vollen Reihen Steinen: oben zwei rosa Reihen, dann zwei orange, zwei grüne und unten zwei gelbe, darunter der Ball und der Schläger.",
           caption:
-            "Die ursprüngliche Anordnung mit acht Reihen (je zwei Reihen in vier Farben), gezeichnet mit den Chrom-Steinen von GameLake.",
+            "Die ursprüngliche Anordnung mit acht Reihen (je zwei Reihen in vier Farben), gezeichnet mit den Café-Steinen von GameLake.",
         },
         {
           type: "p",
@@ -116,7 +116,7 @@ const article: TranslatedArticle = {
             [
               "Reihen bunter Steine",
               "1976",
-              "Glänzende Chrom-Steine in Neonfarben",
+              "Steine in Pastellfarben, jede Farbe mit eigener Form",
             ],
             ["Mehr als ein Ball", "1978", "Extra Drei Bälle"],
             [

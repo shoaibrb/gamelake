@@ -42,7 +42,7 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: { kind: "dotsboxes", cols: 4, rows: 1, h: ["----", "----"], v: ["|||.g"], boxes: ["YY!!"] },
-          alt: "Une chaîne de quatre carrés alignés. Les deux premiers sont à vous (rose). Les deux derniers sont en orange, et le trait du bout droit est marqué en vert comme le coup à jouer.",
+          alt: "Une chaîne de quatre carrés alignés. Les deux premiers sont à vous (bleu). Les deux derniers sont en orange, et le trait du bout droit est marqué en vert comme le coup à jouer.",
           caption: "Vous avez pris deux carrés. Tracez le bout (en vert) au lieu de prendre le reste : l'adversaire prend les deux derniers avec le trait du milieu, puis doit ouvrir la chaîne suivante.",
         },
         { type: "p", text: "L'adversaire prend les deux carrés d'un seul trait, mais **doit rejouer**, et les seuls traits restants vous ouvrent une autre chaîne. Donnez 2, prenez le reste : sur deux ou trois chaînes, cela gagne la plupart des parties." },

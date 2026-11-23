@@ -5,6 +5,7 @@
 # microphone, location or payment access for anything on the page. The Content-Security-Policy is report-only for now:
 # the browser only reports what the policy would block (errorLog sends those to Admin › Health as warnings). Once a
 # release shows no reports from real pages, it can become the enforcing Content-Security-Policy.
+# Google's ad and consent hosts (20 Nov 2026): AdSense units on guide pages and the consent banner (src/lib/adSettings.ts).
 # TEMPORARY (Nov 2026): LaunchBuff's tournament viewer may frame the site too. X-Frame-Options can't name another
 # site, so it's left out while this lasts (browsers use frame-ancestors when it's there). After the LaunchBuff
 # tournament ends, put back "X-Frame-Options: SAMEORIGIN" and "frame-ancestors 'self'" only.
@@ -14,7 +15,16 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Strict-Transport-Security: max-age=31536000
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), bluetooth=(), hid=(), interest-cohort=()
-  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com https://static.cloudflareinsights.com; connect-src 'self' blob: data: wss://gamelake.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://www.google.com https://cloudflareinsights.com; img-src 'self' data: blob: https://*.google-analytics.com https://www.googletagmanager.com https://www.google.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' data: blob:; worker-src 'self' blob:; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com https://static.cloudflareinsights.com https://pagead2.googlesyndication.com https://tpc.googlesyndication.com https://fundingchoicesmessages.google.com https://*.adtrafficquality.google https://www.google.com https://www.gstatic.com; connect-src 'self' blob: data: wss://gamelake.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://www.google.com https://cloudflareinsights.com https://pagead2.googlesyndication.com https://fundingchoicesmessages.google.com https://*.adtrafficquality.google; img-src 'self' data: blob: https://*.google-analytics.com https://www.googletagmanager.com https://www.google.com https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://www.gstatic.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' data: blob:; worker-src 'self' blob:; frame-src 'self' https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://www.google.com https://fundingchoicesmessages.google.com https://*.adtrafficquality.google; object-src 'none'; base-uri 'self'; form-action 'self'
+
+# Built code and styles carry a hash of their content in the name, so a copy never goes stale: keep it a year and
+# never ask again (21 Nov 2026: the default 4 hours made every visit after that ask again for each of ~30 files).
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Game text, one file per language (scripts/i18n/build.mjs): named by a hash of its content too.
+/gl/*
+  Cache-Control: public, max-age=31536000, immutable
 
 # The offline download list changes with every release: always ask for the current one.
 /offline.json

@@ -29,6 +29,7 @@ const NAMES: Record<Locale, { r: [string, string, string, string]; s: [string, s
   nl: { r: ["Aas", "Boer", "Vrouw", "Heer"], s: ["schoppen", "harten", "ruiten", "klaveren"], f: (r, s) => `${r} van ${s}` },
   sv: { r: ["ess", "knekt", "dam", "kung"], s: ["spader", "hjärter", "ruter", "klöver"], f: (r, s) => `${s} ${r}` },
   ja: { r: ["A", "J", "Q", "K"], s: ["スペード", "ハート", "ダイヤ", "クラブ"], f: (r, s) => `${s}の${r}` },
+  ko: { r: ["에이스", "잭", "퀸", "킹"], s: ["스페이드", "하트", "다이아몬드", "클럽"], f: (r, s) => `${s} ${r}` },
 };
 export const cardName = (c: Card, locale: Locale = "en") => {
   const n = NAMES[locale] ?? NAMES.en;
@@ -60,6 +61,8 @@ export type BoardPile = {
   /** What to draw when the pile is empty. */
   slot?: "empty" | "foundation" | "stock" | "recycle" | "none";
   slotLabel?: ReactNode;
+  /** What a screen reader calls the empty pile (in the page's language) when slotLabel isn't plain text. */
+  slotName?: string;
 };
 
 type Props = {
@@ -261,7 +264,7 @@ export function CardBoard({ width, height, cw, ch, piles, canPick, onTap, onDrop
             className={`${s.slot} ${s[`slot_${p.slot}`] ?? ""}`}
             style={{ transform: `translate3d(${p.x}px, ${p.y}px, 0)` }}
             onClick={() => !p.cards.length && onTap(p.key, -1)}
-            aria-label={typeof p.slotLabel === "string" ? p.slotLabel : p.key}
+            aria-label={p.slotName ?? (typeof p.slotLabel === "string" ? p.slotLabel : p.key)}
             tabIndex={p.cards.length ? -1 : 0}
           >
             {p.slotLabel}

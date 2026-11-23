@@ -1,5 +1,6 @@
 "use client";
 
+import { gameName } from "@/lib/gameNames";
 import {
   useCallback,
   useEffect,
@@ -510,6 +511,7 @@ export function Reversi({ locale }: { locale: Locale }) {
   return (
     <GameShell
       locale={locale}
+      room={{ id: "reversi", title: gameName("reversi", locale), board: true }}
       scene="chess"
       modes={modes}
       mode={mode}
@@ -577,7 +579,7 @@ export function Reversi({ locale }: { locale: Locale }) {
           ref={boardRef}
           className={s.board}
           role="grid"
-          aria-label="Reversi"
+          aria-label={gameName("reversi", locale)}
         >
           {shown.map((d, i) => {
             const legal = moves.has(i);

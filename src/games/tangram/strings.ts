@@ -272,6 +272,40 @@ const it: TgStrings = {
   fullOff: "Esci dallo schermo intero",
 };
 
+const ko: TgStrings = {
+  title: "칠교놀이",
+  tagline: "종이 조각 일곱 개로 모양 하나 채우기",
+  rules: ["조각 일곱 개를 끌어서 모양 안에 넣으세요.", "조각을 누르면 돌아가요. 뒤집기는 평행사변형을 뒤집어요.", "모든 조각을 써야 하고, 겹치면 안 돼요."],
+  levels: { easy: "쉬움", medium: "보통", hard: "어려움" },
+  levelSub: { easy: "선이 보여요", medium: "모양만 보여요", hard: "조각이 돌아가 있어요" },
+  daily: "오늘의 칠교놀이",
+  dailyDone: "오늘 완료",
+  play: "시작",
+  menu: "메뉴",
+  flip: "뒤집기",
+  turnLeft: "왼쪽으로 돌리기",
+  turnRight: "오른쪽으로 돌리기",
+  reset: "초기화",
+  pieces: (n) => `${n} / 7 배치`,
+  time: "시간",
+  how: "조각을 끌어다 넣기 · 눌러서 돌리기",
+  lesson: "점선이 이 조각이 들어갈 자리예요. 모양에 맞게 돌린 다음 끌어다 넣으세요.",
+  pieceNames: { big: "큰 삼각형", mid: "중간 삼각형", small: "작은 삼각형", square: "정사각형", par: "평행사변형" },
+  quip: { start: "조각 일곱 개로 모양을 다 채워!", won: "딱 맞았어!", close: "거의 다 됐어! 조금 삐져나온 게 있어." },
+  won: ["딱 맞아요!", "모양 완성!", "멋지게 접었어요!"],
+  wonBody: (t) => `${t} 만에 조각 일곱 개를 모두 맞췄어요.`,
+  next: "다음 모양",
+  changeLevel: "난이도 바꾸기",
+  newIn: (h, m) => `${h}시간 ${m}분 후에 새 모양이 나와요.`,
+  help: "어두운 모양을 칠교 조각 일곱 개로 모두 채우세요: 큰 삼각형 2개, 중간 삼각형 1개, 작은 삼각형 2개, 정사각형 1개, 평행사변형 1개. 조각을 끌어서 옮기고, 누르면 8분의 1바퀴씩 돌아가요. 뒤집기로 평행사변형을 뒤집을 수 있어요. 조각이 가까이 오면 모서리에 착 붙어요.",
+  board: "칠교놀이 보드",
+  shapeNo: (n) => `모양 ${n}`,
+  turnTitle: "휴대폰을 세로로 돌려 주세요",
+  turnSub: "칠교놀이는 세로 화면으로 플레이해요.",
+  fullOn: "전체 화면",
+  fullOff: "전체 화면 종료",
+};
+
 const pl: TgStrings = {
   title: "Tangram",
   tagline: "Siedem papierowych kawałków, jeden kształt do wypełnienia",
@@ -408,4 +442,4 @@ const ja: TgStrings = {
   fullOff: "全画面を終了",
 };
 
-export const tgStrings: Record<Locale, TgStrings> = { en, es, pt, tr, fr, de, it, pl, nl, sv, ja };
+export const tgStrings: Record<Locale, TgStrings> = { en, es, pt, tr, fr, de, it, pl, nl, sv, ja, ko };

@@ -38,7 +38,7 @@ const article: TranslatedArticle = {
               "PUDIM"
             ]
           },
-          "alt": "Aberturas no tabuleiro LONGE: CARNE deixa o N turquesa e o E laranja, VOLTS deixa o O laranja e o L turquesa, PUDIM fica todo escuro.",
+          "alt": "Aberturas no tabuleiro LONGE: CARNE deixa o N amarelo e o E verde, VOLTS deixa o O verde e o L amarelo, PUDIM fica todo escuro.",
           "caption": "Em LONGE, as três aberturas acham o O na posição 2 e o E na posição 5 e mostram que o N e o L estão em outro lugar."
         }
       ]
@@ -57,7 +57,7 @@ const article: TranslatedArticle = {
       "blocks": [
         {
           "type": "p",
-          "text": "No teclado do modo de 8 palavras, cada tecla tem oito quadradinhos, um por tabuleiro, em duas fileiras de quatro. Confira a tecla antes de usar: uma letra escura na maioria dos tabuleiros só vale a pena onde ela está laranja ou turquesa."
+          "text": "No teclado do modo de 8 palavras, cada tecla tem oito quadradinhos, um por tabuleiro, em duas fileiras de quatro. Confira a tecla antes de usar: uma letra escura na maioria dos tabuleiros só vale a pena onde ela está verde ou amarelo."
         }
       ]
     },
@@ -91,7 +91,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Como decido qual tabuleiro resolver em seguida?",
-      "Escolha o que tem menos palavras possíveis, normalmente o que tem mais quadrados laranja."
+      "Escolha o que tem menos palavras possíveis, normalmente o que tem mais quadrados verdes."
     ],
     [
       "8 palavras é mais difícil que 4?",

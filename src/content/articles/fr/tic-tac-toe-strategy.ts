@@ -226,7 +226,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Dans [le morpion de GameLake](/fr/jeux/morpion/), vous jouez le X corail et Hops le O turquoise, et le premier coup change de camp à chaque partie : vous vous entraînez donc des deux côtés de chaque ouverture. En **Facile**, Hops joue le plus souvent un coup au hasard, et en **Moyen** environ un coup sur quatre est aléatoire : c'est là que les pièges de ce guide paient. En **Difficile**, il explore toutes les positions, donc un nul y signifie que vous avez défendu parfaitement. Vous pouvez aussi choisir **2 joueurs** pour tester l'ouverture sur un bord sur un ami.",
+          text: "Dans [le morpion de GameLake](/fr/jeux/morpion/), vous jouez le X à la craie blanche et Hops le O à la craie jaune, et le premier coup change de camp à chaque partie : vous vous entraînez donc des deux côtés de chaque ouverture. En **Facile**, Hops joue le plus souvent un coup au hasard, et en **Moyen** environ un coup sur quatre est aléatoire : c'est là que les pièges de ce guide paient. En **Difficile**, il explore toutes les positions, donc un nul y signifie que vous avez défendu parfaitement. Vous pouvez aussi choisir **2 joueurs** pour tester l'ouverture sur un bord sur un ami.",
         },
       ],
     },

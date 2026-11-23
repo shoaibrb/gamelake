@@ -1,4 +1,5 @@
-import { games, gamesSegment, type Game } from "./games";
+import { games, type Game } from "@/lib/games";
+import { gamesSegment } from "@/lib/gameRoute";
 import { localePath, locales, type Locale } from "./i18n";
 import { variantById, variantHref, type Variant } from "./variants";
 
@@ -20,6 +21,7 @@ export const christmasSegment: Record<Locale, string> = {
   nl: "kerstspelletjes",
   sv: "julspel",
   ja: "christmas-games",
+  ko: "christmas-games",
 };
 export const christmasPath = (l: Locale) => localePath(l, `${christmasSegment[l]}/`);
 export const christmasAlternates = Object.fromEntries(locales.map((l) => [l, christmasPath(l)])) as Record<Locale, string>;
@@ -361,5 +363,30 @@ export const christmasWords: Record<Locale, Words> = {
     guidesH2: "クリスマスの攻略ガイド",
     breadcrumb: "パンくずリスト",
     count: (n) => `${n}ゲーム`,
+  },
+  ko: {
+    nav: "크리스마스 게임",
+    link: "크리스마스",
+    title: "크리스마스 게임: 가족과 함께하는 무료 온라인 게임",
+    description: "온라인으로 즐기는 무료 크리스마스 게임: 크리스마스 퀴즈와 상식, 크리스마스 빙고, 단어 찾기, 수수께끼, 가족·아이·어른을 위한 파티 게임.",
+    h1: "크리스마스 게임",
+    intro: "온 가족을 위한 무료 **크리스마스 게임**: 130문제짜리 크리스마스 퀴즈, 인쇄용 카드가 있는 **크리스마스 빙고**, 그림 게임, 크리스마스 단어 찾기와 수수께끼가 있어요. 식탁에 둘러앉아 휴대폰 하나로 하거나, 멀리 있는 **가족과 온라인으로** 함께하세요. 가입도 다운로드도 필요 없어요.",
+    cta: "크리스마스 퀴즈 시작",
+    xm: {"kicker": "무료 · 가입 없음", "cta2": "크리스마스 빙고 하기", "sleeps": "크리스마스까지", "merry": "메리 크리스마스!", "sleepsNy": "새해까지", "hny": "새해 복 많이 받으세요!", "advent": "어드벤트 캘린더", "adventText": "크리스마스이브까지 하루에 문 하나, 문마다 새로운 크리스마스 문제 다섯 개가 숨어 있어요.", "adventSoon": "첫 번째 문은 12월 1일에 열려요. 미리 해 보고 싶나요? 오늘의 퀴즈가 준비돼 있어요.", "open": "열기", "orn": ["퀴즈", "빙고", "단어 찾기", "그림", "미니 골프", "솔리테어"], "tags": {"xmasquiz": "2–8명 온라인", "bingo-christmas": "인쇄 가능", "hopsketch-christmas": "2–8명 온라인", "bingo-caller": "TV용", "xmasquiz-emoji": "이모지", "xmasquiz-movies": "영화"}, "dear": "산타 할아버지께,"},
+    groups: {
+      together: { title: "크리스마스 파티 게임", text: "가족 식탁이나 영상 통화에서: 온라인이든 휴대폰 하나든 모두 함께 즐겨요." },
+      puzzles: { title: "크리스마스 퍼즐과 단어 게임", text: "포근한 시간을 위한 조용한 게임: 크리스마스 단어, 수수께끼, 그림." },
+      cosy: { title: "겨울 인기 게임", text: "눈 덮인 미니 골프, 얼어붙은 길 위의 레이스, 누구나 아는 고전 게임." },
+    },
+    faqH2: "크리스마스 게임: 질문",
+    faq: [
+      ["가족과 하기 좋은 크리스마스 게임은 뭐가 있나요?", "모두 한꺼번에 참여할 수 있는 게임이 가장 좋아요: 크리스마스 퀴즈, 크리스마스 빙고, 그림 그리고 맞히는 게임. 여기서는 모두 휴대폰 하나를 돌려 가며 하거나, 멀리 있는 가족도 온라인으로 함께할 수 있어요."],
+      ["어른들이 할 만한 크리스마스 게임은 뭐가 있나요?", "영화·노래·이모지 팩이 있는 크리스마스 퀴즈, 한 줄과 빙고판 완성에 진짜 상품을 걸 수 있는 빙고, 어려움 난이도의 크리스마스 단어 찾기 모두 어른들도 재미있게 즐겨요."],
+      ["가족과 온라인으로 크리스마스 게임을 할 수 있나요?", "네. 크리스마스 퀴즈, 빙고, 그림 게임에는 최대 8명이 함께하는 온라인 테이블이 있어요: 링크를 보내면 모두 각자 휴대폰이나 컴퓨터로 참여해요."],
+      ["이 크리스마스 게임은 무료인가요?", "네. 모든 게임은 휴대폰, 태블릿, 컴퓨터의 브라우저에서 무료로 할 수 있고, 계정도 다운로드도 필요 없어요."],
+    ],
+    guidesH2: "크리스마스 가이드",
+    breadcrumb: "탐색 경로",
+    count: (n) => `게임 ${n}개`,
   },
 };

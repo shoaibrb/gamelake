@@ -3,6 +3,8 @@
 import { HintIcon } from "../shared/HintIcon";
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import type { Locale } from "@/lib/i18n";
+import { gameName } from "@/lib/gameNames";
+import { addFontCss } from "../shared/fontLink";
 import { dailyNumber } from "../minesweeper/engine";
 import { ClockIcon, GameShell, Stat, StarIcon, type EndCard } from "../shared/GameShell";
 import { chrome } from "../shared/gameStrings";
@@ -191,6 +193,8 @@ export function Scramble({ locale, xmas = false }: { locale: Locale; xmas?: bool
   const beginRef = useRef(begin);
   beginRef.current = begin;
 
+  // the sticky notes' handwriting
+  useEffect(() => addFontCss("/fonts/mash.css"), []);
   useEffect(() => {
     const p = loadProfile();
     setProfile(p);
@@ -283,7 +287,7 @@ export function Scramble({ locale, xmas = false }: { locale: Locale; xmas?: bool
     return () => window.removeEventListener("keydown", on);
   }, []);
 
-  if (!puzzle || !states.length) return <div style={{ minHeight: 520 }} />;
+  if (!puzzle || !states.length) return <div data-gl-wait="" style={{ minHeight: 520 }} />;
 
   const letters = puzzle.scrambles[cur];
   const st = states[cur];
@@ -558,6 +562,7 @@ export function Scramble({ locale, xmas = false }: { locale: Locale; xmas?: bool
   return (
     <GameShell
       locale={locale}
+      room={{ id: xmas ? "scrambleXmas" : "scramble", title: gameName("scramble", locale), board: true, icon: xmas ? "/covers/scramble-christmas.webp" : undefined }}
       scene="wordsearch"
       modes={modes}
       mode={mode}
@@ -598,28 +603,28 @@ export function Scramble({ locale, xmas = false }: { locale: Locale; xmas?: bool
         ) : undefined
       }
       below={
-        <div className={s.below}>
+        <div className={`${s.below} ${xmas ? "" : s.fridge}`}>
           {race && <RaceStrip table={table} locale={locale} />}
           <div className={sh.controls}>
-            <button type="button" className={sh.btn} onClick={shuffle} disabled={!playing}>
+            <button type="button" className={`${sh.btn} ${s.tool}`} onClick={shuffle} disabled={!playing}>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ verticalAlign: "-3px" }}>
                 <path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5" />
               </svg>{" "}
               {t.shuffle}
             </button>
             {!race && (
-              <button aria-label={`${c.hintBtn} · ${hints}`} data-tip={`${c.hintBtn} · ${hints}`} type="button" className={sh.btn} onClick={hint} disabled={!playing || hints <= 0}>
+              <button aria-label={`${c.hintBtn} · ${hints}`} data-tip={`${c.hintBtn} · ${hints}`} type="button" className={`${sh.btn} ${s.tool}`} onClick={hint} disabled={!playing || hints <= 0}>
                 <HintIcon n={hints} />
               </button>
             )}
-            <button type="button" className={sh.btn} onClick={skip} disabled={status !== "playing" || total - nSolved < 2}>
+            <button type="button" className={`${sh.btn} ${s.tool}`} onClick={skip} disabled={status !== "playing" || total - nSolved < 2}>
               {t.skip} <span aria-hidden="true">›</span>
             </button>
           </div>
           {race && <OnlineBar table={table} locale={locale} showTurn={false} />}
           {!race && (
             <div className={sh.controls}>
-              <button data-newgame type="button" className={sh.btn} onClick={() => begin(mode)}>
+              <button data-newgame type="button" className={`${sh.btn} ${s.tool}`} onClick={() => begin(mode)}>
                 {c.newGame}
               </button>
             </div>
@@ -627,7 +632,7 @@ export function Scramble({ locale, xmas = false }: { locale: Locale; xmas?: bool
         </div>
       }
     >
-      <div className={`${s.wrap} ${xmas ? s.xmas : ""}`} style={hideBoard ? { filter: "blur(10px)" } : undefined} aria-hidden={hideBoard || undefined}>
+      <div className={`${s.wrap} ${xmas ? s.xmas : s.fridge}`} style={hideBoard ? { filter: "blur(10px)" } : undefined} aria-hidden={hideBoard || undefined}>
         <div className={s.slab} style={{ "--n": Math.max(n, 5) } as CSSProperties}>
           <div className={s.head}>
             <p className={s.theme}>

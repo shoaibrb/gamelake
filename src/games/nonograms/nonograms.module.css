@@ -1,4 +1,5 @@
-/* Nonograms: a cream paper grid floating on the lake, with lake-ink squares and a coloured reveal. */
+/* Nonograms "Cross-Stitch" (Shoaib approved the puzzle canvas, 21 Nov 2026): an aida-linen grid in a plum room,
+   filled squares are red X stitches, marked ones a small dot, and the finished picture fills in its own colours. */
 .wrap {
   position: relative;
   z-index: 1;
@@ -9,20 +10,17 @@
 }
 
 .board {
-  --paper: #fffaf0;
-  --line: rgba(23, 72, 90, 0.16);
-  --line5: rgba(23, 72, 90, 0.55);
-  --ink: #17485a;
-  --clueInk: #0a1f2b;
+  --paper: #f8f1e2;
+  --line: rgba(138, 122, 92, 0.32);
+  --line5: rgba(110, 92, 64, 0.75);
+  --ink: #c4284f;
+  --ink2: #e0466e;
+  /* the clues sit straight on the room's plum (no card round the puzzle: the grid IS the field) */
+  --clueInk: #f6e7ee;
   position: relative;
   display: grid;
   box-sizing: border-box;
   padding: 3px 9px 9px 3px;
-  border-radius: 14px;
-  background: var(--paper);
-  box-shadow:
-    0 0 0 3px rgba(200, 245, 59, 0.28),
-    0 12px 24px rgba(2, 18, 26, 0.45);
   user-select: none;
   -webkit-user-select: none;
   -webkit-touch-callout: none;
@@ -36,7 +34,7 @@
 .preview {
   display: block;
   border-radius: 4px;
-  background: #e8f4ee;
+  background: #efe4cf;
 }
 
 /* ---------- Clues ---------- */
@@ -50,7 +48,7 @@
   align-items: center;
   justify-content: flex-end;
   color: var(--clueInk);
-  font: 800 var(--clue) / 1.12 var(--font-display);
+  font: 400 calc(var(--clue) * 1.18) / 1.05 "Patrick Hand", cursive;
   font-variant-numeric: tabular-nums;
   transition: background 0.2s;
 }
@@ -66,7 +64,7 @@
 }
 .colClue:nth-child(odd),
 .rowClue:nth-child(odd) {
-  background: rgba(31, 209, 193, 0.08);
+  background: rgba(255, 255, 255, 0.06);
 }
 .done {
   opacity: 0.28;
@@ -74,12 +72,13 @@
 }
 .colClue.hl,
 .rowClue.hl {
-  background: rgba(200, 245, 59, 0.45);
+  background: rgba(230, 115, 159, 0.32);
 }
 .colClue.teachLine,
 .rowClue.teachLine {
-  background: #c8f53b;
-  box-shadow: 0 0 0 2px #7bb51f;
+  color: #4a2c4f;
+  background: #f4b6cb;
+  box-shadow: 0 0 0 2px #b0306a;
   z-index: 1;
 }
 .flash {
@@ -87,7 +86,7 @@
 }
 @keyframes flash {
   30% {
-    background: #c8f53b;
+    background: #e6739f;
   }
 }
 
@@ -104,14 +103,19 @@
 .cells:focus-visible {
   box-shadow:
     0 0 0 2px var(--line5),
-    0 0 0 5px #c8f53b;
+    0 0 0 5px #e6739f;
 }
 .cell {
   position: relative;
   box-sizing: border-box;
   border-right: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
-  background: #fff;
+  background:
+    radial-gradient(circle at 25% 25%, rgba(140, 120, 90, 0.28) 0 7%, transparent 8%),
+    radial-gradient(circle at 75% 25%, rgba(140, 120, 90, 0.28) 0 7%, transparent 8%),
+    radial-gradient(circle at 25% 75%, rgba(140, 120, 90, 0.28) 0 7%, transparent 8%),
+    radial-gradient(circle at 75% 75%, rgba(140, 120, 90, 0.28) 0 7%, transparent 8%),
+    #f4ecdc;
   transition: background 0.15s;
 }
 .cell.sepR {
@@ -127,46 +131,37 @@
   box-shadow: inset 0 -2px 0 var(--line5);
 }
 .cell.hl {
-  background: #f2fbd8;
+  background-color: #f7dde6;
 }
 .cell.teachLine {
-  background: #e6f9b0;
+  background-color: #f4c4d4;
 }
-/* filled: a rounded square of lake ink */
+/* filled: an X stitch in red thread (the top thread a shade lighter) */
 .cell[data-s="1"]::before {
   content: "";
   position: absolute;
-  inset: 1px;
+  inset: 12%;
   border-radius: 3px;
   background:
-    linear-gradient(
-      160deg,
-      rgba(255, 255, 255, 0.18),
-      rgba(255, 255, 255, 0) 45%
-    ),
-    var(--ink);
+    linear-gradient(-45deg, transparent 38%, var(--ink2) 38% 62%, transparent 62%),
+    linear-gradient(45deg, transparent 38%, var(--ink) 38% 62%, transparent 62%);
   transition:
     background 0.45s var(--d, 0ms),
     inset 0.45s var(--d, 0ms),
     border-radius 0.45s var(--d, 0ms);
 }
-/* crossed: a small soft ✕ */
-.cell[data-s="2"]::before,
-.cell[data-s="2"]::after {
+/* marked empty: a small dot of tan thread */
+.cell[data-s="2"]::before {
   content: "";
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 52%;
-  height: 2px;
-  margin: -1px 0 0 -26%;
-  border-radius: 2px;
-  background: #9bb3bd;
-  transform: rotate(45deg);
+  width: 22%;
+  height: 22%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #9a8a6c;
   transition: opacity 0.3s var(--d, 0ms);
-}
-.cell[data-s="2"]::after {
-  transform: rotate(-45deg);
 }
 .pop::before {
   animation: pop 0.2s cubic-bezier(0.3, 1.6, 0.5, 1);
@@ -178,13 +173,12 @@
 }
 /* a square Hops corrected (Easy, Medium, Daily) */
 .mistake {
-  background: #ffe1de !important;
+  background-color: #ffd9de !important;
 }
 .mistake[data-s="1"]::before {
   background: #d9473f;
 }
-.mistake[data-s="2"]::before,
-.mistake[data-s="2"]::after {
+.mistake[data-s="2"]::before {
   background: #d9473f;
   height: 2.5px;
 }
@@ -207,8 +201,8 @@
   position: absolute;
   inset: 1px;
   border-radius: 4px;
-  border: 2.5px solid #4f9e16;
-  background: rgba(123, 198, 45, 0.35);
+  border: 2.5px solid #b0306a;
+  background: rgba(230, 115, 159, 0.3);
   animation: hint 0.8s ease-in-out infinite alternate;
 }
 .tWrong::after {
@@ -216,7 +210,7 @@
   background: rgba(217, 71, 63, 0.25);
 }
 .tCross {
-  background: #ffe9d6 !important;
+  background-color: #f6e3c6 !important;
 }
 .tCross::before,
 .tCross::after {
@@ -228,7 +222,7 @@
   height: 2.5px;
   margin: -1.25px 0 0 -28%;
   border-radius: 2px;
-  background: #ff8a3d;
+  background: #b07a3a;
   transform: rotate(45deg);
   animation: hint 0.8s ease-in-out infinite alternate;
 }
@@ -248,7 +242,7 @@
 }
 .won .cell {
   border-color: transparent;
-  background: #dff3f7;
+  background: #f8f1e2;
   transition:
     background 0.45s var(--d, 0ms),
     border-color 0.45s var(--d, 0ms);
@@ -259,7 +253,7 @@
   border-width: 0;
 }
 .won .mistake {
-  background: #dff3f7 !important;
+  background: #f8f1e2 !important;
 }
 .won .cell[data-s="1"]::before,
 .won .cell::before {
@@ -267,8 +261,7 @@
   border-radius: 0;
   background: var(--pc);
 }
-.won .cell[data-s="2"]::before,
-.won .cell[data-s="2"]::after {
+.won .cell[data-s="2"]::before {
   opacity: 0;
 }
 .won .cells {
@@ -297,12 +290,12 @@
 .banner span {
   padding: 10px 22px;
   border-radius: 999px;
-  background: #fffdf2;
-  color: #0a1f2b;
-  font: 800 clamp(22px, 6vw, 34px) var(--font-display);
+  background: #f8f1e2;
+  color: #4a2c4f;
+  font: 400 clamp(26px, 7vw, 40px) "Patrick Hand", cursive;
   box-shadow:
-    0 0 0 4px #c8f53b,
-    0 10px 24px rgba(2, 18, 26, 0.45);
+    0 0 0 4px #e6739f,
+    0 10px 24px rgba(30, 10, 30, 0.45);
   animation: bannerIn 0.6s cubic-bezier(0.3, 1.6, 0.5, 1);
 }
 @keyframes bannerIn {
@@ -318,7 +311,7 @@
   gap: 2px;
 }
 .heartOn {
-  color: #ff5a6e;
+  color: #e6739f;
 }
 .heartOff {
   color: var(--ink-muted);
@@ -327,12 +320,26 @@
 .xIcon {
   font-weight: 800;
 }
+/* one compact row under the table: Fill / Cross, Auto ✕, New game, each as wide as its words (no stretched bars) */
 .controls {
-  display: grid;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
   gap: 8px;
 }
-.switch {
+/* the race strip and the online seats keep a whole row */
+.controls > :not(.switch):not(.row2) {
+  flex: 1 0 100%;
+}
+.controls .switch {
   flex: none;
+  display: inline-grid;
+  grid-template-columns: auto auto;
+}
+.controls .switch > button {
+  min-height: 44px;
+  padding: 0 18px;
 }
 .fillIcon {
   width: 16px;
@@ -345,8 +352,9 @@
   font-size: 17px;
 }
 .row2 {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 8px;
 }
 .btn {
@@ -355,7 +363,7 @@
   justify-content: center;
   gap: 6px;
   min-height: 48px;
-  padding: 0 8px;
+  padding: 0 16px;
   border: 0;
   border-radius: 16px;
   background: var(--surface-sunken);
@@ -384,15 +392,9 @@
   font-weight: 900;
 }
 
-/* On a phone the grid needs every pixel: the lake reaches out into the player's padding. */
 @media (max-width: 640px) {
-  [data-player] :has(> .wrap) {
-    margin-inline: -14px;
-    border-width: 2px;
-    padding: 2px;
-  }
   .wrap {
-    padding-top: 24px;
+    padding-top: 12px;
   }
   .board {
     border-radius: 11px;

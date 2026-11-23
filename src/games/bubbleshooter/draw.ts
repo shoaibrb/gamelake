@@ -1,8 +1,9 @@
 /**
- * Bubble Shooter drawing (Soft Midnight, Nov 2026): a deep indigo night with a faint aurora, bubbles in
- * soft glowing colours (each keeps its symbol, so the game works without telling colours apart), the
+ * Bubble Shooter drawing (Soft Midnight, Nov 2026): a deep indigo night with a faint aurora, bubbles as shaded glass
+ * balls (21 Nov 2026, Shoaib: "3D looking bubbles": a darker underside, a soft shadow, a white highlight and glint, light
+ * bounced up from below; each keeps its symbol, so the game works without telling colours apart), the
  * special bubbles, the score pockets, the launcher, and every effect: pop sparks, the fireball's flame,
- * the bomb's shockwave, the rainbow trail, the star's beams, ice shards, chain glints, freed turtles,
+ * the bomb's shockwave, the rainbow trail, the star's beams, ice shards, chain glints, freed lanterns,
  * floating scores and the combo banner. Everything is in bubble units (one radius = 1).
  */
 import {
@@ -19,21 +20,21 @@ import {
   RAINBOW,
   RAINBOW_SHOT,
   STAR,
-  TURTLE,
+  LANTERN,
   W,
   type Pt,
 } from "./engine";
 
 /** The six colours: light, mid, dark, symbol ink, and the symbol. */
 export const PALETTE = [
-  { l: "#FFC2DC", m: "#F2709F", d: "#7A2650", ink: "#FFF0F6", sym: "heart" },
-  { l: "#FFEAB0", m: "#F2BE52", d: "#7A5418", ink: "#FFF8E6", sym: "star" },
-  { l: "#E9FFB0", m: "#A9D85A", d: "#46621E", ink: "#F8FFE6", sym: "leaf" },
-  { l: "#C4F1FF", m: "#5EC8E8", d: "#1E5870", ink: "#ECFBFF", sym: "drop" },
-  { l: "#E4D2FF", m: "#A98BF0", d: "#4A3482", ink: "#F5EEFF", sym: "moon" },
-  { l: "#FFD4BC", m: "#F29468", d: "#7A3A1E", ink: "#FFF1E8", sym: "flower" },
+  { l: "#FFB3C2", m: "#FF5D7A", d: "#8A1F38", ink: "#FFF0F3", sym: "heart" },
+  { l: "#FFE6A3", m: "#FFC53D", d: "#8A5A08", ink: "#FFF9E6", sym: "star" },
+  { l: "#B5F2CE", m: "#3FCF7A", d: "#145C34", ink: "#EFFFF5", sym: "leaf" },
+  { l: "#BFD6FF", m: "#4F8DFF", d: "#173E8A", ink: "#EEF4FF", sym: "drop" },
+  { l: "#DECBFF", m: "#A96BFF", d: "#4A2390", ink: "#F6F0FF", sym: "moon" },
+  { l: "#FFCFAE", m: "#FF8A3D", d: "#8A3A0A", ink: "#FFF3EA", sym: "flower" },
 ] as const;
-const RAINBOW_STOPS = ["#F2709F", "#F2BE52", "#A9D85A", "#5EC8E8", "#A98BF0"];
+const RAINBOW_STOPS = ["#FF5D7A", "#FFC53D", "#3FCF7A", "#4F8DFF", "#A96BFF"];
 
 /** A colour for effects (sparks, trails) for any cell value. */
 export function tint(v: number): string {
@@ -41,7 +42,7 @@ export function tint(v: number): string {
   if (v === BOMB || v === BOMB_SHOT) return "#FFE9B0";
   if (v === FIRE) return "#FFD08A";
   if (v === STAR) return "#FFE9B0";
-  if (v === TURTLE) return "#9DF2E0";
+  if (v === LANTERN) return "#FFD98A";
   return "#FFFFFF";
 }
 
@@ -100,20 +101,41 @@ export function makeBackground(pw: number, ph: number, k: number): HTMLCanvasEle
   return cv;
 }
 
-/** The ceiling: a soft glowing bar (and the space above it as it comes down). */
+/** The ceiling: a brass bar with rivets (and the space above it as it comes down). Off screen while a tall level's top
+ *  is out of sight (drawTopFade then). */
 export function drawCeiling(ctx: CanvasRenderingContext2D, top: number) {
+  if (top < -0.4) return;
   if (top > 0.01) {
     ctx.fillStyle = "rgba(30,42,90,0.7)";
     ctx.fillRect(0, 0, W, top);
   }
   ctx.save();
-  ctx.shadowColor = "rgba(94,200,232,0.8)";
-  ctx.shadowBlur = 14;
-  ctx.fillStyle = "#5EC8E8";
-  ctx.fillRect(0.2, top - 0.08, W - 0.4, 0.22);
+  ctx.shadowColor = "rgba(255,211,110,0.55)";
+  ctx.shadowBlur = 12;
+  const b = ctx.createLinearGradient(0, top - 0.5, 0, top + 0.1);
+  b.addColorStop(0, "#F5D48A");
+  b.addColorStop(0.6, "#C9A14A");
+  b.addColorStop(1, "#7A5A1A");
+  ctx.fillStyle = b;
+  ctx.fillRect(0, top - 0.5, W, 0.6);
   ctx.restore();
-  ctx.fillStyle = "rgba(255,255,255,0.5)";
-  ctx.fillRect(0.6, top - 0.06, W - 1.2, 0.06);
+  ctx.fillStyle = "#7A5A1A";
+  for (let i = 0; i < 7; i++) {
+    ctx.beginPath();
+    ctx.arc(1.2 + (i * (W - 2.4)) / 6, top - 0.2, 0.11, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+/** A tall level's top edge fades into the night (drawn over the bubbles), so the wall reads as running on up. */
+export function drawTopFade(ctx: CanvasRenderingContext2D, top: number) {
+  if (top >= -0.4) return;
+  const k = Math.min(1, -top / 2);
+  const f = ctx.createLinearGradient(0, 0, 0, 3.4);
+  f.addColorStop(0, `rgba(20,27,62,${0.95 * k})`);
+  f.addColorStop(1, "rgba(20,27,62,0)");
+  ctx.fillStyle = f;
+  ctx.fillRect(0, 0, W, 3.4);
 }
 
 /** The line the bubbles must not cross: dim, warmer and pulsing when they're close. */
@@ -200,7 +222,14 @@ function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: numbe
   ctx.closePath();
 }
 
-/** A bubble (any value) pre-rendered once per size: R = one unit in device px. */
+/** A colour moved toward white (k > 0) or black (k < 0). */
+function shade(hex: string, k: number): string {
+  const n = parseInt(hex.slice(1), 16);
+  const ch = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => Math.round(k >= 0 ? v + (255 - v) * k : v * (1 + k)));
+  return `rgb(${ch[0]},${ch[1]},${ch[2]})`;
+}
+
+/** A bubble (any value) pre-rendered once per size: R = one unit in device px. A glass ball lit from the top left. */
 export function makeSprite(v: number, R: number): HTMLCanvasElement {
   const pad = Math.ceil(R * 0.5);
   const size = Math.ceil(R * 2 + pad * 2);
@@ -209,55 +238,95 @@ export function makeSprite(v: number, R: number): HTMLCanvasElement {
   cv.height = size;
   const ctx = cv.getContext("2d")!;
   ctx.translate(size / 2, size / 2);
-  const r = R * 0.95;
-  const body = (l: string, m: string, d: string, glow = 0.22) => {
-    ctx.save();
-    ctx.shadowColor = m;
-    ctx.shadowBlur = R * 0.45;
-    ctx.globalAlpha = glow * 3;
-    ctx.fillStyle = m;
-    ctx.beginPath();
-    ctx.arc(0, 0, r * 0.9, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-    const grd = ctx.createRadialGradient(-r * 0.3, -r * 0.35, r * 0.05, 0, 0, r * 1.05);
-    grd.addColorStop(0, l);
-    grd.addColorStop(0.62, m);
-    grd.addColorStop(1, d);
-    ctx.fillStyle = grd;
+  const r = R * 0.96;
+  const disc = () => {
     ctx.beginPath();
     ctx.arc(0, 0, r, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.strokeStyle = l;
-    ctx.globalAlpha = 0.7;
-    ctx.lineWidth = Math.max(1, r * 0.08);
-    ctx.beginPath();
-    ctx.arc(0, 0, r * 0.94, 0, Math.PI * 2);
-    ctx.stroke();
-    ctx.globalAlpha = 1;
   };
-  const shine = () => {
-    ctx.strokeStyle = "rgba(255,255,255,0.55)";
-    ctx.lineWidth = Math.max(1, r * 0.12);
-    ctx.lineCap = "round";
+  // the soft shadow it throws down and to the right
+  const shadow = () => {
+    const sg = ctx.createRadialGradient(r * 0.12, r * 0.24, r * 0.3, r * 0.12, r * 0.24, r * 1.12);
+    sg.addColorStop(0, "rgba(4,3,24,0.5)");
+    sg.addColorStop(1, "rgba(4,3,24,0)");
+    ctx.fillStyle = sg;
     ctx.beginPath();
-    ctx.arc(0, 0, r * 0.66, Math.PI * 1.08, Math.PI * 1.42);
+    ctx.arc(r * 0.12, r * 0.24, r * 1.12, 0, Math.PI * 2);
+    ctx.fill();
+  };
+  // the ball: lit top left, deep at the far edge
+  const ball = (m: string) => {
+    const g = ctx.createRadialGradient(-r * 0.34, -r * 0.4, r * 0.04, 0, 0, r);
+    g.addColorStop(0, shade(m, 0.62));
+    g.addColorStop(0.36, m);
+    g.addColorStop(0.8, shade(m, -0.32));
+    g.addColorStop(1, shade(m, -0.56));
+    ctx.fillStyle = g;
+    disc();
+    ctx.fill();
+  };
+  // light bounced up from below, the highlight, the glint and a thin rim
+  const gloss = (m: string | null) => {
+    ctx.save();
+    disc();
+    ctx.clip();
+    if (m) {
+      const b = ctx.createRadialGradient(0, r * 0.62, 0, 0, r * 0.62, r * 0.62);
+      b.addColorStop(0, shade(m, 0.55).replace("rgb", "rgba").replace(")", ",0.7)"));
+      b.addColorStop(1, shade(m, 0.55).replace("rgb", "rgba").replace(")", ",0)"));
+      ctx.fillStyle = b;
+      ctx.fillRect(-r, 0, r * 2, r);
+    }
+    ctx.restore();
+    ctx.save();
+    ctx.translate(-r * 0.33, -r * 0.42);
+    ctx.rotate(-0.56);
+    ctx.scale(1, 0.62);
+    const h = ctx.createRadialGradient(0, 0, 0, 0, 0, r * 0.38);
+    h.addColorStop(0, "rgba(255,255,255,0.95)");
+    h.addColorStop(0.6, "rgba(255,255,255,0.35)");
+    h.addColorStop(1, "rgba(255,255,255,0)");
+    ctx.fillStyle = h;
+    ctx.beginPath();
+    ctx.arc(0, 0, r * 0.38, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+    ctx.fillStyle = "#FFFFFF";
+    ctx.beginPath();
+    ctx.arc(-r * 0.47, -r * 0.5, r * 0.085, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = "rgba(255,255,255,0.2)";
+    ctx.lineWidth = Math.max(1, r * 0.05);
+    ctx.beginPath();
+    ctx.arc(0, 0, r * 0.97, 0, Math.PI * 2);
     ctx.stroke();
+  };
+  // the colour's symbol, pressed into the glass
+  const emboss = (sym: string, d: string, ink: string) => {
+    ctx.save();
+    ctx.translate(r * 0.04, r * 0.06);
+    ctx.globalAlpha = 0.4;
+    ctx.fillStyle = d;
+    drawSymbol(ctx, sym, r * 0.4);
+    ctx.restore();
+    ctx.globalAlpha = 0.62;
+    ctx.fillStyle = ink;
+    drawSymbol(ctx, sym, r * 0.4);
+    ctx.globalAlpha = 1;
   };
   if (v >= 0 && v < 6) {
     const c = PALETTE[v];
-    body(c.l, c.m, c.d);
-    ctx.fillStyle = c.ink;
-    ctx.globalAlpha = 0.92;
-    drawSymbol(ctx, c.sym, r * 0.44);
-    ctx.globalAlpha = 1;
-    shine();
+    shadow();
+    ball(c.m);
+    emboss(c.sym, c.d, c.ink);
+    gloss(c.m);
   } else if (v === BOMB || v === BOMB_SHOT) {
-    body("#5A6283", "#2E3452", "#151A2E", 0.12);
-    ctx.fillStyle = "rgba(255,255,255,0.18)";
-    ctx.beginPath();
-    ctx.arc(-r * 0.3, -r * 0.3, r * 0.3, 0, Math.PI * 2);
-    ctx.fill();
+    shadow();
+    ball("#3A3560");
+    ctx.fillStyle = "#F29468";
+    ctx.globalAlpha = 0.85;
+    drawStarAt(ctx, 0, r * 0.08, r * 0.36, 8);
+    ctx.globalAlpha = 1;
+    gloss(null);
     // fuse and spark
     ctx.strokeStyle = "#D8B27A";
     ctx.lineWidth = r * 0.14;
@@ -271,43 +340,46 @@ export function makeSprite(v: number, R: number): HTMLCanvasElement {
     ctx.shadowBlur = r * 0.6;
     drawStarAt(ctx, r * 0.88, -r * 0.88, r * 0.32);
     ctx.shadowBlur = 0;
-    // a soft burst mark
-    ctx.fillStyle = "#F29468";
-    drawStarAt(ctx, 0, r * 0.08, r * 0.38, 8);
   } else if (v === RAINBOW || v === RAINBOW_SHOT) {
+    shadow();
     const g = ctx.createLinearGradient(-r, -r, r, r);
     RAINBOW_STOPS.forEach((c, i) => g.addColorStop(i / (RAINBOW_STOPS.length - 1), c));
-    ctx.save();
-    ctx.shadowColor = "#FFFFFF";
-    ctx.shadowBlur = R * 0.4;
     ctx.fillStyle = g;
-    ctx.beginPath();
-    ctx.arc(0, 0, r, 0, Math.PI * 2);
+    disc();
     ctx.fill();
-    ctx.restore();
+    // round it: darker toward the far edge
+    const d = ctx.createRadialGradient(-r * 0.34, -r * 0.4, r * 0.1, 0, 0, r);
+    d.addColorStop(0, "rgba(255,255,255,0.35)");
+    d.addColorStop(0.55, "rgba(0,0,0,0)");
+    d.addColorStop(1, "rgba(10,6,40,0.45)");
+    ctx.fillStyle = d;
+    disc();
+    ctx.fill();
     ctx.fillStyle = "rgba(255,255,255,0.85)";
     ctx.beginPath();
-    ctx.arc(0, 0, r * 0.42, 0, Math.PI * 2);
+    ctx.arc(0, 0, r * 0.4, 0, Math.PI * 2);
     ctx.fill();
-    ctx.fillStyle = "#F2BE52";
-    drawStarAt(ctx, 0, 0, r * 0.34);
-    shine();
+    ctx.fillStyle = "#FFC53D";
+    drawStarAt(ctx, 0, 0, r * 0.32);
+    gloss(null);
   } else if (v === STAR) {
-    body("#FFF1C2", "#F2BE52", "#8A5A12", 0.3);
+    shadow();
+    ball("#FFC53D");
     ctx.fillStyle = "#FFF8E6";
-    drawStarAt(ctx, 0, r * 0.04, r * 0.62);
-    shine();
-  } else if (v === TURTLE) {
-    // a clear bubble with a baby turtle inside
-    ctx.fillStyle = "rgba(200,240,255,0.18)";
-    ctx.beginPath();
-    ctx.arc(0, 0, r, 0, Math.PI * 2);
+    drawStarAt(ctx, 0, r * 0.04, r * 0.6);
+    gloss("#FFC53D");
+  } else if (v === LANTERN) {
+    // a clear glass bubble with a paper lantern glowing inside
+    shadow();
+    const glass = ctx.createRadialGradient(-r * 0.3, -r * 0.35, r * 0.1, 0, 0, r);
+    glass.addColorStop(0, "rgba(255,246,226,0.32)");
+    glass.addColorStop(0.75, "rgba(200,190,255,0.14)");
+    glass.addColorStop(1, "rgba(160,150,230,0.4)");
+    ctx.fillStyle = glass;
+    disc();
     ctx.fill();
-    ctx.strokeStyle = "rgba(230,248,255,0.85)";
-    ctx.lineWidth = r * 0.08;
-    ctx.stroke();
-    drawTurtle(ctx, 0, r * 0.08, r * 0.62);
-    shine();
+    drawLantern(ctx, 0, r * 0.06, r * 0.62, 1);
+    gloss(null);
   } else if (v === FIRE) {
     const g = ctx.createRadialGradient(0, 0, 0, 0, 0, r * 1.1);
     g.addColorStop(0, "#FFFFFF");
@@ -380,30 +452,35 @@ function drawStarAt(ctx: CanvasRenderingContext2D, x: number, y: number, s: numb
   ctx.fill();
 }
 
-/** A small turtle: teal shell, lime head (for the trapped turtles). */
-export function drawTurtle(ctx: CanvasRenderingContext2D, x: number, y: number, s: number) {
-  ctx.fillStyle = "#C8F53B";
+/** A small paper lantern with its warm glow (s = its height; glow 0–1). */
+export function drawLantern(ctx: CanvasRenderingContext2D, x: number, y: number, s: number, glow: number) {
+  ctx.save();
+  const halo = ctx.createRadialGradient(x, y, 0, x, y, s * 1.2);
+  halo.addColorStop(0, `rgba(255,220,140,${0.75 * glow})`);
+  halo.addColorStop(1, "rgba(255,170,60,0)");
+  ctx.fillStyle = halo;
   ctx.beginPath();
-  ctx.arc(x, y - s * 0.62, s * 0.42, 0, Math.PI * 2);
+  ctx.arc(x, y, s * 1.2, 0, Math.PI * 2);
   ctx.fill();
-  [-1, 1].forEach((d) => {
+  const body = ctx.createLinearGradient(x - s * 0.5, 0, x + s * 0.5, 0);
+  body.addColorStop(0, "#E8742C");
+  body.addColorStop(0.45, "#FFD36E");
+  body.addColorStop(1, "#E8742C");
+  ctx.fillStyle = body;
+  ctx.beginPath();
+  ctx.ellipse(x, y, s * 0.46, s * 0.5, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = "rgba(122,58,14,0.55)";
+  ctx.lineWidth = s * 0.05;
+  for (const k of [-0.22, 0, 0.22]) {
     ctx.beginPath();
-    ctx.ellipse(x + d * s * 0.72, y + s * 0.3, s * 0.24, s * 0.16, d * 0.5, 0, Math.PI * 2);
-    ctx.fill();
-  });
-  ctx.fillStyle = "#1FB8AE";
-  ctx.beginPath();
-  ctx.ellipse(x, y + s * 0.1, s * 0.72, s * 0.56, 0, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.fillStyle = "rgba(255,255,255,0.3)";
-  ctx.beginPath();
-  ctx.ellipse(x - s * 0.22, y - s * 0.08, s * 0.24, s * 0.12, -0.4, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.fillStyle = "#14303A";
-  ctx.beginPath();
-  ctx.arc(x - s * 0.15, y - s * 0.68, s * 0.07, 0, Math.PI * 2);
-  ctx.arc(x + s * 0.15, y - s * 0.68, s * 0.07, 0, Math.PI * 2);
-  ctx.fill();
+    ctx.ellipse(x + k * s * 0.9, y, Math.abs(k) * s * 0.9 + 0.001, s * 0.48, 0, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+  ctx.fillStyle = "#5A2E10";
+  ctx.fillRect(x - s * 0.24, y - s * 0.6, s * 0.48, s * 0.14);
+  ctx.fillRect(x - s * 0.24, y + s * 0.46, s * 0.48, s * 0.14);
+  ctx.restore();
 }
 
 export function drawSymbol(ctx: CanvasRenderingContext2D, sym: string, s: number) {
@@ -458,7 +535,7 @@ export type Fx =
   | { k: "beam"; x0: number; y0: number; x1: number; y1: number; col: string; t0: number; life: number }
   | { k: "shard"; x: number; y: number; vx: number; vy: number; rot: number; t0: number; life: number; col: string }
   | { k: "flame"; x: number; y: number; t0: number; life: number; r: number }
-  | { k: "turtle"; x: number; y: number; t0: number; life: number }
+  | { k: "lantern"; x: number; y: number; t0: number; life: number }
   | { k: "glow"; x: number; y: number; col: string; t0: number; life: number; r: number };
 
 /** Sparks in a ring (a pop). */
@@ -601,11 +678,11 @@ export function stepAndDrawFx(ctx: CanvasRenderingContext2D, fx: Fx[], now: numb
         ctx.fill();
         break;
       }
-      case "turtle": {
-        // the freed turtle swims up out of the board
-        const y = f.y - e * 6;
-        ctx.globalAlpha = e < 0.8 ? 1 : (1 - e) / 0.2;
-        drawTurtle(ctx, f.x + Math.sin(e * 10) * 0.3, y, 0.85);
+      case "lantern": {
+        // the freed lantern floats up into the night, swaying
+        const y = f.y - e * e * 9;
+        ctx.globalAlpha = e < 0.75 ? 1 : (1 - e) / 0.25;
+        drawLantern(ctx, f.x + Math.sin(e * 7) * 0.35, y, 1.2, 1);
         break;
       }
     }
