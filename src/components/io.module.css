@@ -1,0 +1,4 @@
+/* The io games page: the parkour page's layout under a craft-mat green sky (Goo Squad's look). */
+.hero {
+  background: linear-gradient(180deg, #123a2c 0%, #1d5a40 40%, #1a4a3a 64%, #0d1420 100%);
+}

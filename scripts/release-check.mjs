@@ -86,6 +86,10 @@ add("INFO", "Changes", `${files.length} files since ${base.slice(0, 7)}`);
     const r2 = run(cmd);
     add(r2.status === 0 ? "PASS" : "FAIL", label, r2.status === 0 ? "" : (r2.stdout || r2.stderr).trim());
   }
+  // hub pages (io, parkour) that should become categories once they hold enough games (scripts/hubs/check.ts)
+  const hb = run("npx tsx scripts/hubs/check.ts");
+  const hw = (hb.stdout || "").split("\n").filter((l) => l.startsWith("WARN"));
+  add(hb.status !== 0 ? "FAIL" : hw.length ? "WARN" : "PASS", "Hub pages vs categories", hb.status !== 0 ? (hb.stdout || hb.stderr).trim() : hw.join("\n") || (hb.stdout || "").trim());
   const t = run("cd tables && npx tsc --noEmit");
   const errs = (t.stdout || "").split("\n").filter((l) => /error TS/.test(l));
   add(errs.length ? "FAIL" : "PASS", "Types (tables Worker)", errs.slice(0, 10).join("\n"));

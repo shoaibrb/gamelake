@@ -1670,6 +1670,18 @@ cards open `?play=invite`); a partial page (`partialMetadata`, `partialEntries`,
 `src/lib/localPlay.ts`. Cinder Cove's guide FAQ names Fireboy and Watergirl once, neutrally (US 54K; "fire and water game" 4.5K KD 56 has
 no question terms, so no guide).
 
+## io games hub, and hub pages become categories (23 Nov 2026)
+`src/lib/ioGames.ts` + `IoGamesView.tsx` (parkour page's layout, `io.module.css` mat-green hero): /io-games/ and one page per market whose
+term passes 900 (tr io-oyunlari, pt jogos-io, es juegos-io, fr jeux-io, de io-spiele, pl gry-io, ja io-game, ko io-games; no it/nl/sv;
+Ahrefs in the file's header), partial like the two-player hub (`partialMetadata`, `partialEntries`, footer link only where it exists),
+share set `io`. `IO_IDS` = the io games (Goo Squad), `IO_MORE` = big online rooms under them. A new io game goes in `IO_IDS` and the `io` genre.
+Goo Squad's game titles also carry the io term: the hub targets the list searches ("io games"), the game page the game.
+Hub pages become categories (Shoaib, 23 Nov 2026: "parkour/io pages for later when we have multiple games; remind me or pick it up
+yourselves"): io and parkour stay hub pages (and genres under arcade) while they hold one or two games. When `IO_IDS` or `PARKOUR_IDS`
+reaches 4 games, the release check WARNs ("Hub pages vs categories", `scripts/hubs/check.ts`): the chat adding that game tells Shoaib
+and proposes a full category (a `Category`, `categorySlug` per market that passes 900, menu/filter/footer, the hub's URL 301s to it or
+becomes it). Don't do it earlier: a category with one game is a thin page.
+
 ## Seesaw (co-op balancing game, 17 Nov 2026)
 `src/games/seesaw/` (id `seesaw`, /games/seesaw-game/; Ahrefs US "seesaw game" 80, KD 0). Shoaib picked penguins over lanterns from the
 mockups, then: "different models to pick from … their own environments … a bunch of levels". `engine.ts` (deterministic 60 Hz, y UP,

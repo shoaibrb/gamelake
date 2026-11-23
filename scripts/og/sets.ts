@@ -11,6 +11,7 @@ import { NEW_YEAR_IDS } from "../../src/lib/newyear";
 import { VAL_BALLOONS } from "../../src/lib/valentine";
 import { PARKOUR_IDS, PARKOUR_MORE } from "../../src/lib/parkour";
 import { friendsGames } from "../../src/lib/friendsGames";
+import { IO_IDS, IO_MORE } from "../../src/lib/ioGames";
 
 const cover = (id: string): string | null => {
   const g = games.find((x) => x.id === id);
@@ -30,6 +31,7 @@ const sets: Record<string, string[]> = {
   friends: five(["hopsketch", "ludo", "chess", "pool", "minigolf", ...friendsGames().map((f) => f.game.id)]),
   two: five(["cindercove", "threelegged", "huddleup", "heartstring", "seesaw", "chess", "pool"]),
   parkour: five([...PARKOUR_IDS, ...PARKOUR_MORE]),
+  io: five([...IO_IDS, ...IO_MORE]),
 };
 for (const c of CATEGORIES) sets[`cat-${c}`] = five(inCat(c));
 
