@@ -6,10 +6,12 @@ import { isTableGame } from "../games/shared/tableProtocol";
 
 /**
  * The two-player / co-op games page (/2-player-games/, /tr/iki-kisilik-oyunlar/ …): co-op games first, then games two can play
- * on one screen, then online duels. Only in the markets whose main term passes the 900 rule (Ahrefs, 21 Nov 2026):
+ * on one screen, then online duels. In every language; each market's term (Ahrefs, 21 Nov 2026):
  * US "2 player games" 258K KD 72, TR "iki kişilik oyunlar" 67K KD 0, BR "jogos cooperativos" 7.0K KD 0, PL "gry dla 2 osób"
  * 4.8K KD 0, ES "juegos cooperativos" 3.6K KD 19, KR "2인용 게임" 3.3K, JP "協力ゲーム" 2.5K, DE "spiele für 2" 2.1K KD 0,
- * FR "jeux coop" 2.1K KD 0, SE "spel för två" 1.0K. Left out: IT "giochi cooperativi" 400, NL "spelletjes voor 2" 300.
+ * FR "jeux coop" 2.1K KD 0, SE "spel för två" 1.0K, IT "giochi per due" 1.1K KD 0 (23 Nov 2026; "giochi cooperativi" 400). NL
+ * "spelletjes voor 2" 300 (NL searches the English "2 player games" 8.9K, so its title carries it): built anyway (Shoaib,
+ * 23 Nov 2026: the 900 rule picks the games we make; a hub of games we already have goes in every language).
  * pt/es/fr/ja lead with co-op (their term), the others with "for two".
  */
 export const twoSegment: Partial<Record<Locale, string>> = {
@@ -20,6 +22,8 @@ export const twoSegment: Partial<Record<Locale, string>> = {
   pl: "gry-dla-2-osob",
   de: "spiele-fuer-2",
   fr: "jeux-coop",
+  it: "giochi-per-due",
+  nl: "spelletjes-voor-2",
   sv: "spel-for-tva",
   ja: "kyoryoku-game",
   ko: "2-player-games",
@@ -231,6 +235,52 @@ export const twoWords: Partial<Record<Locale, Words>> = {
       ["Ces jeux sont-ils gratuits ?", "Oui. Tous sont gratuits, sans téléchargement ni inscription."],
     ],
     breadcrumb: "Fil d'Ariane",
+  },
+  it: {
+    nav: "Giochi per due",
+    title: "Giochi per Due: Giochi Cooperativi e 1 contro 1 Gratis",
+    description: "Giochi per due gratis nel browser: platform in cooperativa, giochi per due sullo stesso schermo e duelli 1 contro 1 online. Una tastiera, un telefono o due dispositivi. Senza download.",
+    h1: "Giochi per due",
+    intro: (n) => `${n} giochi gratis per due: fate squadra nei livelli cooperativi, dividete una tastiera o un telefono, oppure manda un link a un amico e giocate 1 contro 1 ognuno dal suo dispositivo.`,
+    coopH2: "Giochi cooperativi per due",
+    coopText: "Siete dalla stessa parte: ogni livello ha bisogno di entrambi, quindi parlatevi.",
+    localH2: "Due giocatori sullo stesso schermo",
+    localText: "Una tastiera, un telefono o un tablet: sedetevi vicini o passatevelo.",
+    duelH2: "Giochi 1 contro 1 online",
+    duelText: "Duelli classici contro un amico su due dispositivi.",
+    online: "Online",
+    local: "Stesso schermo",
+    faqH2: "Giochi per due: domande",
+    faq: [
+      ["Si può giocare in due sullo stesso computer?", "Sì. I giochi cooperativi e quelli sullo stesso schermo dividono la tastiera (WASD e le frecce) o lo schermo, così giocate insieme."],
+      ["Come gioco online con un amico?", "Apri un gioco segnato come Online, tocca Sfida un amico e manda il link o il codice di 6 caratteri. Il tuo amico lo apre nel browser e si siede al tuo tavolo."],
+      ["Quali sono i migliori giochi cooperativi per due?", "Cinder Cove (fuoco e acqua), Heartstring (due lanterne legate a un filo), Seesaw, Duet Rhythm e l'escape room per due sono fatti per le coppie: i loro livelli si finiscono solo insieme."],
+      ["Questi giochi sono gratis?", "Sì. Sono tutti gratis, senza download e senza registrazione."],
+    ],
+    breadcrumb: "Percorso di navigazione",
+  },
+  nl: {
+    nav: "Spelletjes voor 2",
+    title: "Spelletjes voor 2: Gratis 2 Player Games en Coöp",
+    description: "Gratis spelletjes voor 2 in je browser: coöp-platformspellen, spellen voor twee op één scherm en online duels 1 tegen 1. Eén toetsenbord, één telefoon of twee apparaten. Zonder downloaden.",
+    h1: "Spelletjes voor 2",
+    intro: (n) => `${n} gratis spelletjes voor twee: speel coöp-levels als team, deel één toetsenbord of telefoon, of stuur een vriend een link en speel 1 tegen 1 op je eigen apparaat.`,
+    coopH2: "Coöp-spelletjes voor twee",
+    coopText: "Jullie staan aan dezelfde kant: elk level heeft jullie allebei nodig, dus overleg.",
+    localH2: "Met z'n tweeën op één scherm",
+    localText: "Eén toetsenbord, één telefoon of één tablet: ga naast elkaar zitten of geef hem door.",
+    duelH2: "Online spelletjes 1 tegen 1",
+    duelText: "Klassieke duels tegen een vriend op twee apparaten.",
+    online: "Online",
+    local: "Eén scherm",
+    faqH2: "Spelletjes voor 2: vragen",
+    faq: [
+      ["Kunnen twee mensen op één computer spelen?", "Ja. De coöp-spellen en de spellen op één scherm verdelen het toetsenbord (WASD en de pijltjestoetsen) of het scherm, zodat jullie tegelijk spelen."],
+      ["Hoe speel ik online met een vriend?", "Open een spel met Online, tik op Speel tegen een vriend en stuur de link of de code van 6 tekens. Je vriend opent hem in de browser en schuift aan bij jouw tafel."],
+      ["Wat zijn de beste coöp-spelletjes voor twee?", "Cinder Cove (vuur en water), Heartstring (twee lantaarns aan één draad), Seesaw, Duet Rhythm en de escape room voor twee zijn gemaakt voor duo's: hun levels haal je alleen samen."],
+      ["Zijn deze spelletjes gratis?", "Ja. Alles is gratis, zonder downloaden en zonder account."],
+    ],
+    breadcrumb: "Kruimelpad",
   },
   sv: {
     nav: "Spel för två",

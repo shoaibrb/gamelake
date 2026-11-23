@@ -1490,41 +1490,43 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     },
   },
   goosquad: {
+    // Lead with the game's name: the io games hub (src/lib/ioGames.ts) owns each market's "io games" term (Shoaib, 23 Nov 2026:
+    // the hub and the game page must not compete). ja/ko keep their territory terms (陣取りゲーム 1.1K, 땅따먹기 2.1K), pt its slime term.
     en: {
-      title: "Goo Squad: Free io Game for Squads of Two, Slime Territory",
-      description: "Play a free io game for 16 in squads of two: draw slime lines, loop back to claim the mat, splat rivals and revive your partner. No download, no sign-up.",
+      title: "Goo Squad: Free Slime Territory Game for Squads of Two",
+      description: "Draw slime lines, loop back to claim the mat, splat rivals and revive your partner: a free territory game for 16 in squads of two. No download, no sign-up.",
     },
     es: {
-      title: "Juegos io gratis: Goo Squad, territorio de baba en escuadrones",
-      description: "Juega gratis a un juego io para 16 en escuadrones de dos: traza líneas de baba, vuelve para conquistar la alfombrilla, aplasta rivales y revive a tu compañero.",
+      title: "Goo Squad: conquista territorio en escuadrones de dos",
+      description: "Traza líneas de baba, vuelve para conquistar la alfombrilla, aplasta rivales y revive a tu compañero: un juego de territorio gratis para 16 en escuadrones de dos.",
     },
     pt: {
-      title: "Jogos io grátis: Goo Squad, território de slime em dupla",
-      description: "Jogue grátis um jogo io para 16 em esquadrões de dois: trace linhas de gosma, volte para dominar o tapete, esmague rivais e reviva seu parceiro.",
+      title: "Goo Squad: jogo de slime grátis em dupla",
+      description: "Trace linhas de gosma, volte para dominar o tapete, esmague rivais e reviva seu parceiro: um jogo de território grátis para 16 em esquadrões de dois.",
     },
     tr: {
-      title: "io oyunları: Goo Squad, ikili takımlarla ücretsiz alan kapma",
-      description: "16 kişilik ücretsiz io oyunu: jöle çizgini çiz, geri dönüp matı ele geçir, rakipleri ez ve ortağını canlandır. İndirme yok, üyelik yok.",
+      title: "Goo Squad: İkili takımlarla ücretsiz alan kapma oyunu",
+      description: "Jöle çizgini çiz, geri dönüp matı ele geçir, rakipleri ez ve ortağını canlandır: ikili takımlarla 16 kişilik ücretsiz bir alan kapma oyunu. İndirme yok, üyelik yok.",
     },
     fr: {
-      title: "Jeux io gratuits : Goo Squad, conquête de territoire en duo",
-      description: "Joue gratuitement à un jeu io pour 16 en équipes de deux : trace des lignes de slime, reviens conquérir le tapis, écrase tes rivaux et ranime ton coéquipier.",
+      title: "Goo Squad : conquête de territoire en duo, gratuit",
+      description: "Trace des lignes de slime, reviens conquérir le tapis, écrase tes rivaux et ranime ton coéquipier : un jeu de territoire gratuit pour 16 en équipes de deux.",
     },
     de: {
-      title: "io-Spiele kostenlos: Goo Squad, Gebiet erobern im Zweierteam",
-      description: "Spiel kostenlos ein io-Spiel für 16 in Zweierteams: Schleimlinien ziehen, zurückkehren und die Matte erobern, Gegner zerplatschen und den Partner retten.",
+      title: "Goo Squad: Gebiet erobern im Zweierteam, kostenlos",
+      description: "Schleimlinien ziehen, zurückkehren und die Matte erobern, Gegner zerplatschen und den Partner retten: ein kostenloses Gebietsspiel für 16 in Zweierteams.",
     },
     pl: {
-      title: "Gry io za darmo: Goo Squad, zajmowanie terenu w parach",
-      description: "Zagraj za darmo w grę io dla 16 osób w parach: rysuj linie z gluta, wracaj, żeby zająć matę, rozpłaszczaj rywali i wskrzeszaj partnera.",
+      title: "Goo Squad: zajmowanie terenu glutem w parach, za darmo",
+      description: "Rysuj linie z gluta, wracaj, żeby zająć matę, rozpłaszczaj rywali i wskrzeszaj partnera: darmowa gra w zajmowanie terenu dla 16 osób w parach.",
     },
     ja: {
-      title: "ioゲーム 無料｜グースクワッド 2人1組の陣取りゲーム",
-      description: "16人で遊べる無料の陣取りioゲーム。スライムの線を引いて戻ればマットが自分のチームの陣地に。ライバルをつぶし、相棒を復活させよう。ダウンロード不要。",
+      title: "グースクワッド｜2人1組の陣取りゲーム 無料",
+      description: "16人で遊べる無料の陣取りゲーム。スライムの線を引いて戻ればマットが自分のチームの陣地に。ライバルをつぶし、相棒を復活させよう。ダウンロード不要。",
     },
     ko: {
-      title: "io게임 무료: 구 스쿼드, 2인 1팀 땅따먹기 게임",
-      description: "16명이 함께하는 무료 땅따먹기 io 게임: 슬라임 선을 긋고 돌아와 매트를 차지하고, 상대를 납작하게 만들고 짝꿍을 살리세요. 다운로드 없이 바로.",
+      title: "구 스쿼드: 2인 1팀 땅따먹기 게임 무료",
+      description: "16명이 함께하는 무료 땅따먹기 게임: 슬라임 선을 긋고 돌아와 매트를 차지하고, 상대를 납작하게 만들고 짝꿍을 살리세요. 다운로드 없이 바로.",
     },
   },
   cindercove: {

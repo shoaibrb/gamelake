@@ -2477,7 +2477,7 @@ export const games: Game[] = [
     },
   },
   {
-    // Ahrefs 22 Nov 2026 (Iftikhar profile): the io term in every market, used in the titles (gameSeo), the name stays Goo Squad
+    // Ahrefs 22 Nov 2026 (Iftikhar profile): the io term in every market (now the io games hub's, src/lib/ioGames.ts; the game's titles lead with its name), the name stays Goo Squad
     // ("Goo Turf" was taken by another slime game, 22 Nov 2026): US "io games" 167K KD 82, "slime games" 3.2K KD 12; TR "io
     // oyunları" 10K KD 0, BR "jogos io" 8.6K KD 5 (+ "jogo de slime" 1.4K KD 0), JP "ioゲーム" 5.1K KD 0 (+ "陣取りゲーム" 1.1K KD 0),
     // PL "gry io" 4.4K KD 1, ES "juegos io" 3.0K KD 6, DE "io spiele" 2.7K KD 18, KR "io게임" 2.5K KD 12 (+ "땅따먹기" 2.1K KD 5),

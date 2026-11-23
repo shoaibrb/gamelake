@@ -5,11 +5,12 @@ import type { XEntry } from "./christmas";
 
 /**
  * The io games page (/io-games/, /tr/io-oyunlari/ …): GameLake's io games up top (Goo Squad), then more big online
- * rooms, the io guides, tips and an FAQ. Only in the markets whose main term passes the 900 rule (Ahrefs, 23 Nov 2026):
+ * rooms, the io guides, tips and an FAQ, in every language. Each market's term (Ahrefs, 23 Nov 2026):
  * US "io games" 167K KD 82 (+ ".io games" 33K, "io game" 5.9K), TR "io oyunları" 10K KD 0, BR "jogos io" 8.6K KD 5
  * (+ "jogo io" 1.9K), JP "ioゲーム" 5.1K KD 0, PL "gry io" 4.4K KD 1, ES "juegos io" 3.0K KD 6, DE "io spiele" 2.7K KD 18,
- * KR "io게임" 2.5K KD 12 (+ "땅따먹기" 2.1K), FR "jeux io" 2.1K KD 0 (+ "jeu io" 900). Left out: IT "giochi io" 800,
- * NL and SE search only the English "io games" (4.6K / 2.9K, KD 76+).
+ * KR "io게임" 2.5K KD 12 (+ "땅따먹기" 2.1K), FR "jeux io" 2.1K KD 0 (+ "jeu io" 900). Under 900 but built anyway (Shoaib,
+ * 23 Nov 2026: the 900 rule picks the games we make; once a game exists, its pages go in every language): IT "giochi io" 800,
+ * NL and SE search the English "io games" (4.6K / 2.9K, KD 76+), so their titles carry it.
  * A new io game goes in IO_IDS (and the `io` genre in categories.ts). This is a hub page, not a category: once
  * the genre holds 4 games, make it a category of its own (the release check warns then: scripts/hubs/check.ts).
  */
@@ -20,7 +21,10 @@ export const ioSegment: Partial<Record<Locale, string>> = {
   tr: "io-oyunlari",
   fr: "jeux-io",
   de: "io-spiele",
+  it: "giochi-io",
   pl: "gry-io",
+  nl: "io-games",
+  sv: "io-spel",
   ja: "io-game",
   ko: "io-games",
 };
@@ -237,6 +241,35 @@ export const ioWords: Partial<Record<Locale, Words>> = {
     ],
     breadcrumb: "Brotkrümelnavigation",
   },
+  it: {
+    nav: "Giochi io",
+    title: "Giochi io gratis online",
+    description: "Giochi io gratis nel browser: entra in una stanza dal vivo, conquista territorio con la tua squadra e resisti più di tutti. Senza download né registrazione, su telefono e computer.",
+    h1: "Giochi io",
+    intro: "Entra in una stanza dal vivo con altri giocatori, prendi più mappa che puoi e prova a restare in testa: giochi io gratis da giocare subito nel browser.",
+    play: "Gioca a Goo Squad",
+    gamesH2: "Giochi io da giocare subito",
+    gamesText: "Un gioco io di conquista del territorio per 16 in squadre da due: esci dal tuo territorio, traccia una linea di slime e torna per conquistare il tappetino, spiaccicando le linee rivali e rianimando il compagno.",
+    moreH2: "Altri giochi online in tanti",
+    moreText: "Se ti piacciono i giochi io, prova queste stanze fino a 8: una corsa sui tetti, una gara di drift, una festa di minigolf, un gioco di squadra cooperativo e un gioco di disegno.",
+    guidesH2: "Guide ai giochi io",
+    tipsH2: "Come migliorare nei giochi io",
+    tips: [
+      "Inizia con piccoli giri vicino al tuo territorio: una linea corta lascia poco tempo per tagliarla.",
+      "Guarda la minimappa e torna a casa appena un rivale punta verso la tua linea.",
+      "Caccia le linee, non i giocatori: un rivale lontano da casa con una linea lunga è il bersaglio più facile.",
+      "Gioca con il compagno: i giri che si toccano si uniscono e potete rianimarvi a vicenda.",
+    ],
+    faqH2: "Giochi io: domande",
+    faq: [
+      ["Cosa sono i giochi io?", "Giochi online nel browser in cui entri in una stanza dal vivo con tanti giocatori insieme, senza installare nulla. Il nome viene dagli indirizzi .io usati dai primi. Quasi tutti si imparano in un attimo: crescere, conquistare territorio o resistere più degli altri."],
+      ["Gioco contro persone vere?", "Sì. In Goo Squad entri in una stanza dove altri stanno già giocando; se mancano persone, le gelatine di Hops occupano i posti liberi e chi arriva ne prende una."],
+      ["Posso giocare ai giochi io con gli amici?", "Sì. Crea una stanza di gruppo in Goo Squad e manda il link agli amici: scegli quanti siete e giocate in squadre da due."],
+      ["Questi giochi io sono gratis?", "Sì. Sono tutti gratis nel browser, senza download e senza account."],
+      ["Posso giocare ai giochi io sul telefono?", "Sì. Sullo schermo touch guidi trascinando il dito, sul computer con il mouse o le frecce."],
+    ],
+    breadcrumb: "Percorso di navigazione",
+  },
   pl: {
     nav: "Gry io",
     title: "Gry io za darmo online",
@@ -265,6 +298,64 @@ export const ioWords: Partial<Record<Locale, Words>> = {
       ["Czy mogę grać w gry io na telefonie?", "Tak. Na ekranie dotykowym kierujesz, przesuwając palcem, a na komputerze myszką albo strzałkami."],
     ],
     breadcrumb: "Ścieżka nawigacji",
+  },
+  nl: {
+    nav: "io games",
+    title: "io games: gratis online io spelletjes spelen",
+    description: "Gratis io games in je browser: stap in een live kamer, verover gebied met je team en houd het langer vol dan iedereen. Zonder downloaden en zonder account, op telefoon en computer.",
+    h1: "io games",
+    intro: "Stap in een live kamer met andere spelers, pak zoveel mogelijk van de kaart en probeer bovenaan te blijven: gratis io games die je meteen in je browser speelt.",
+    play: "Speel Goo Squad",
+    gamesH2: "io games om nu te spelen",
+    gamesText: "Een io-game om gebied te veroveren voor 16 in teams van twee: verlaat je gebied, trek een slijmlijn en kom terug om de mat te veroveren, terwijl je lijnen van rivalen plet en je partner redt.",
+    moreH2: "Meer online spellen met veel spelers",
+    moreText: "Hou je van io games, probeer dan deze kamers tot 8 spelers: een race over de daken, een driftrace, een minigolffeest, een coöp-partyspel en een tekenspel.",
+    guidesH2: "Uitleg over io games",
+    tipsH2: "Zo word je beter in io games",
+    tips: [
+      "Begin met kleine rondjes dicht bij je gebied: een korte lijn geeft anderen weinig tijd om hem door te snijden.",
+      "Houd de minikaart in de gaten en ga terug zodra een rivaal naar je lijn draait.",
+      "Jaag op lijnen, niet op spelers: een rivaal ver van huis met een lange lijn is het makkelijkste doelwit.",
+      "Speel samen met je partner: rondjes die elkaar raken worden één, en jullie kunnen elkaar redden.",
+    ],
+    faqH2: "io games: vragen",
+    faq: [
+      ["Wat zijn io games?", "Online browserspellen waarin je met heel veel spelers tegelijk in een live kamer stapt, zonder iets te installeren. De naam komt van de .io-adressen van de eerste. De meeste leer je in een minuut: groeien, gebied veroveren of het langst overleven."],
+      ["Speel ik tegen echte mensen?", "Ja. In Goo Squad kom je in een kamer waar al mensen spelen; zijn er te weinig, dan vullen de slijmpjes van Hops de lege plekken en neemt wie erbij komt er een over."],
+      ["Kan ik io games met vrienden spelen?", "Ja. Maak in Goo Squad een feestkamer en stuur je vrienden de link: je kiest hoe groot de kamer is en jullie spelen in teams van twee."],
+      ["Zijn deze io games gratis?", "Ja. Alles is gratis in je browser, zonder downloaden en zonder account."],
+      ["Kan ik io games op mijn telefoon spelen?", "Ja. Op een touchscreen stuur je door te slepen, op de computer met de muis of de pijltjestoetsen."],
+    ],
+    breadcrumb: "Kruimelpad",
+  },
+  sv: {
+    nav: "io-spel",
+    title: "io-spel: spela gratis io games online",
+    description: "Gratis io-spel i webbläsaren: hoppa in i ett liverum, ta mark med ditt lag och håll ut längre än alla andra. Utan nedladdning och konto, på mobil och dator.",
+    h1: "io-spel",
+    intro: "Hoppa in i ett liverum med andra spelare, ta så mycket av kartan du kan och försök hålla dig i toppen: gratis io games som du spelar direkt i webbläsaren.",
+    play: "Spela Goo Squad",
+    gamesH2: "io-spel att spela nu",
+    gamesText: "Ett io-spel om att ta mark för 16 i lag om två: lämna ditt område, dra en slemlinje och kom tillbaka för att ta över mattan, medan du klafsar motståndarnas linjer och väcker din partner.",
+    moreH2: "Fler onlinespel för många",
+    moreText: "Gillar du io-spel, prova de här rummen för upp till 8: ett lopp över taken, ett driftrace, en minigolffest, ett sällskapsspel i samarbete och ett ritspel.",
+    guidesH2: "Guider till io-spel",
+    tipsH2: "Så blir du bättre på io-spel",
+    tips: [
+      "Börja med små varv nära ditt område: en kort linje ger andra lite tid att skära av den.",
+      "Håll koll på minikartan och åk hem så fort en motståndare svänger mot din linje.",
+      "Jaga linjer, inte spelare: en motståndare långt hemifrån med en lång linje är lättast att ta.",
+      "Spela ihop med din partner: varv som möts blir ett, och ni kan väcka varandra.",
+    ],
+    faqH2: "io-spel: frågor",
+    faq: [
+      ["Vad är io-spel?", "Onlinespel i webbläsaren där du hoppar in i ett liverum med många spelare samtidigt, utan att installera något. Namnet kommer från .io-adresserna som de första använde. De flesta lär man sig på en minut: växa, ta mark eller överleva längst."],
+      ["Spelar jag mot riktiga människor?", "Ja. I Goo Squad kommer du in i ett rum där andra redan spelar; saknas det folk fyller Hops slemklickar de tomma platserna, och den som kommer in tar över en av dem."],
+      ["Kan jag spela io-spel med kompisar?", "Ja. Skapa ett festrum i Goo Squad och skicka länken till dina kompisar: du väljer hur stort rummet är och ni spelar i lag om två."],
+      ["Är de här io-spelen gratis?", "Ja. Allt är gratis i webbläsaren, utan nedladdning och utan konto."],
+      ["Kan jag spela io-spel i mobilen?", "Ja. På pekskärm styr du genom att dra med fingret, på datorn med musen eller piltangenterna."],
+    ],
+    breadcrumb: "Brödsmulor",
   },
   ja: {
     nav: "ioゲーム",

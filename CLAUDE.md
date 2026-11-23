@@ -847,6 +847,10 @@ Below 900 = we don't build it, however easy. This replaces the older "about 1K f
 900 stay until Shoaib decides otherwise.
 One exception (Shoaib, 21 Nov 2026: "How to plays are always needed"): every game gets a published English how-to-play guide
 (`how-to-play-<game>`), whatever its volume.
+What the rule decides (Shoaib, 23 Nov 2026): whether we MAKE a game (or variant, or guide). Once a game exists, its pages go in all
+12 languages, and so do the hub pages that list games we already have (io games, 2 player games, parkour …): "the 900 rule applies
+for selecting games but once we make one it doesn't apply, so give the others their pages as well". Each language's page still uses
+that market's own words for its title and slug (where a market searches the English term, the title carries it).
 
 ## Hard rule: speed budgets, built in from the first commit (Shoaib, 22 Nov 2026)
 Every new game, and every 3D game above all, ships fast from its first release: no "optimise later" pass. `node scripts/weight-check.mjs`
@@ -1663,19 +1667,19 @@ io게임 2.5K + 땅따먹기 2.1K; the titles in gameSeo lead with each market's
   (`GooDiagram.tsx`). Project doc gamelake-goo-turf.
 
 ## Two-player / co-op hub (21 Nov 2026)
-`src/lib/twoPlayerGames.ts` + `TwoPlayerGamesView.tsx` (friends page styles): /2-player-games/ and one page per market whose term passes the
-900 rule (tr iki-kisilik-oyunlar, pt jogos-cooperativos, es juegos-cooperativos, pl gry-dla-2-osob, de spiele-fuer-2, fr jeux-coop,
-sv spel-for-tva, ja kyoryoku-game, ko 2-player-games; no it/nl). Sections: co-op (`COOP`), one screen (`LOCAL`), online 1v1 (`DUEL`,
+`src/lib/twoPlayerGames.ts` + `TwoPlayerGamesView.tsx` (friends page styles): /2-player-games/ and one page per language on its market's term
+(tr iki-kisilik-oyunlar, pt jogos-cooperativos, es juegos-cooperativos, pl gry-dla-2-osob, de spiele-fuer-2, fr jeux-coop,
+sv spel-for-tva, ja kyoryoku-game, ko 2-player-games; it giochi-per-due and nl spelletjes-voor-2 added 23 Nov 2026). Sections: co-op (`COOP`), one screen (`LOCAL`), online 1v1 (`DUEL`,
 cards open `?play=invite`); a partial page (`partialMetadata`, `partialEntries`, footer link only where it exists). `LOCAL_PLAY` moved to
 `src/lib/localPlay.ts`. Cinder Cove's guide FAQ names Fireboy and Watergirl once, neutrally (US 54K; "fire and water game" 4.5K KD 56 has
 no question terms, so no guide).
 
 ## io games hub, and hub pages become categories (23 Nov 2026)
 `src/lib/ioGames.ts` + `IoGamesView.tsx` (parkour page's layout, `io.module.css` mat-green hero): /io-games/ and one page per market whose
-term passes 900 (tr io-oyunlari, pt jogos-io, es juegos-io, fr jeux-io, de io-spiele, pl gry-io, ja io-game, ko io-games; no it/nl/sv;
-Ahrefs in the file's header), partial like the two-player hub (`partialMetadata`, `partialEntries`, footer link only where it exists),
-share set `io`. `IO_IDS` = the io games (Goo Squad), `IO_MORE` = big online rooms under them. A new io game goes in `IO_IDS` and the `io` genre.
-Goo Squad's game titles also carry the io term: the hub targets the list searches ("io games"), the game page the game.
+term (tr io-oyunlari, pt jogos-io, es juegos-io, fr jeux-io, de io-spiele, it giochi-io, pl gry-io, nl io-games, sv io-spel, ja io-game,
+ko io-games; Ahrefs in the file's header), all 12 languages since 23 Nov 2026 (see the 900 rule); it still uses the partial-page
+helpers of the two-player hub (`partialMetadata`, `partialEntries`), which also cover a page in every language. Share set `io`. `IO_IDS` = the io games (Goo Squad), `IO_MORE` = big online rooms under them. A new io game goes in `IO_IDS` and the `io` genre.
+The hub owns each market's "io games" term; Goo Squad's own titles lead with its name (Shoaib, 23 Nov 2026: no competing pages).
 Hub pages become categories (Shoaib, 23 Nov 2026: "parkour/io pages for later when we have multiple games; remind me or pick it up
 yourselves"): io and parkour stay hub pages (and genres under arcade) while they hold one or two games. When `IO_IDS` or `PARKOUR_IDS`
 reaches 4 games, the release check WARNs ("Hub pages vs categories", `scripts/hubs/check.ts`): the chat adding that game tells Shoaib
