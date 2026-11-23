@@ -1006,15 +1006,43 @@ const es: GuideSet = {
         ["¿Puedo jugar online con amigos?", "Sí. Elige Online e invita a tus amigos con un enlace o un código, o usa la partida rápida. Cada uno lleva una pierna de una pareja en su propio dispositivo."],
       ],
     },
+    shadowtag: {
+      intro:
+        "Shadow Tag es un juego io de pillar gratis para 16 jugadores, en tu navegador, y cada uno juega para sí mismo. El sol cruza el cielo sobre un patio de colegio y cada jugador proyecta una sombra en sentido contrario: larga por la mañana y al atardecer, corta a mediodía y más larga cuanto más grande eres. Pon tu sombra sobre un rival y su brillo pasa a ti. Si cubres entero a un jugador más pequeño durante un momento, queda pillado y la mitad de su brillo es tuya. La sombra de los árboles es segura y de noche nadie puede pillar. Juega ya y entrarás en un patio en marcha, o abre una sala de fiesta e invita a tus amigos. Sin tiempo límite, sin descargas y sin registro.",
+      howTo: [
+        "Dirige con el ratón, las flechas o WASD. En el móvil, arrastra por el patio y correrás hacia allí.",
+        "Pasa por encima de las chispas de sol del suelo para recogerlas. Cada una suma brillo, y más brillo te hace más grande.",
+        "Mira el sol arriba de la pantalla. Las sombras apuntan al lado contrario: al oeste por la mañana, al norte a mediodía y al este al atardecer, y son más largas al principio y al final del día.",
+        "Colócate para que tu sombra caiga sobre otro jugador y su brillo pasará al tuyo. Si un jugador más pequeño queda entero dentro de tu sombra un momento, lo pillas y te quedas la mitad de su brillo.",
+        "No te metas en la sombra de los más grandes. Cuando una te cubre entero se llena un anillo a tu alrededor: esprinta antes de que se cierre o corre bajo un árbol, donde nada te roba ni te pilla.",
+        "Esprinta con Espacio, un clic o el botón redondo de Sprint en el móvil. Dura poco y tarda un momento en volver, así que úsalo para escapar o para alcanzar.",
+        "Si te pillan verás tu tarjeta final: tu brillo máximo, a cuántos pillaste, tu mejor puesto y tu tiempo al sol.",
+      ],
+      tips: [
+        "Caza al amanecer y al atardecer. Las sombras largas llegan lejos: es cuando los grandes pillan a los pequeños, y cuando debes esconderte si eres pequeño.",
+        "A mediodía es seguro recoger chispas a pleno sol: las sombras son cortas y cuesta pillar a nadie.",
+        "Solo uno más grande puede pillarte, pero cualquier sombra puede robarte brillo. No te quedes quieto junto a otros.",
+        "La sombra de los árboles se mueve con el sol. Mira dónde cae antes de correr hacia ella.",
+        "Un brillo muy grande se va cayendo detrás de ti en chispas. Sigue moviéndote y pillando para seguir arriba.",
+      ],
+      faq: [
+        ["¿Qué es Shadow Tag?", "Shadow Tag es un juego io de navegador para 16 jugadores en el que las sombras pillan. Tu sombra roba brillo a quien pisa, y la sombra de un jugador más grande puede pillar a uno más pequeño."],
+        ["¿Se juega por equipos?", "No. Cada jugador va por su cuenta. Hops ocupa los puestos libres con nombres normales, así que el patio siempre está lleno."],
+        ["¿Por qué no puedo pillar a alguien más grande que yo?", "Para pillar, el otro jugador tiene que quedar entero dentro de tu sombra, y una sombra es solo un poco más ancha que quien la proyecta. Aun así puedes robarle brillo a uno más grande."],
+        ["¿Qué pasa de noche?", "Al final de cada día el sol se pone unos segundos. De noche no hay sombras, así que nadie roba ni pilla, y luego empieza una nueva mañana."],
+        ["¿Cómo juego con amigos?", "Elige Sala de fiesta, invita a tus amigos con el enlace o el código y decide cuántos puestos son para personas. Todos corréis en el mismo patio y Hops juega los huecos."],
+        ["¿Shadow Tag es gratis?", "Sí. Es gratis en el navegador del móvil, la tableta o el ordenador, sin descargas ni registro. Inicia sesión para poner tu brillo máximo en la clasificación."],
+      ],
+    },
     fireflychoir: {
       intro:
-        "Firefly Choir es un juego io de ritmo gratis para 16 jugadores, directamente en tu navegador. Guías un coro de luciérnagas por un jardín amurallado a medianoche, y todo el jardín sigue un mismo ritmo. Parpadea en el compás y tu coro canta: se extiende un anillo de luz y todas las luciérnagas salvajes que hay dentro se unen a ti. Sigue parpadeando a tiempo para hacer una racha, porque cuanto más larga es, más fuerte es tu canto, y un canto más fuerte cerca de otro coro le quita luciérnagas. Si parpadeas fuera de ritmo, la racha se rompe y pierdes un compás: gana el ritmo, no la velocidad. Juega y entrarás en un jardín que ya está en marcha, o abre una sala de fiesta e invita a tus amigos. Sin tiempo límite, sin descargas y sin registro.",
+        "Firefly Choir es un juego io de ritmo gratis para 16 jugadores, directamente en tu navegador. Guías un coro de luciérnagas por un jardín amurallado a medianoche, y todo el jardín sigue un mismo ritmo. Parpadea en el compás y tu coro canta: se extiende un anillo de luz y todas las luciérnagas salvajes que hay dentro se unen a ti. Sigue parpadeando a tiempo para hacer una racha, porque cuanto más larga es, más fuerte es tu canto, y un canto más fuerte cerca de otro coro le quita luciérnagas. Si parpadeas fuera de ritmo, pierdes un paso de la racha y te silencias un momento: gana el ritmo, no la velocidad. Juega y entrarás en un jardín que ya está en marcha, o abre una sala de fiesta e invita a tus amigos. Sin tiempo límite, sin descargas y sin registro.",
       howTo: [
         "Dirige a tu luciérnaga con el ratón, las flechas o WASD. En el móvil, arrastra en cualquier parte del jardín y tu coro gira hacia allí.",
         "Escucha el ritmo o mira el anillo punteado alrededor de tu coro: se cierra sobre ti en cada compás, y los puntos de abajo cuentan los compases de cada frase.",
         "Parpadea en el compás con Espacio, un clic o el botón redondo Parpadear del móvil. Tu coro canta y todas las luciérnagas salvajes dentro del anillo de luz se unen.",
         "Parpadea compás tras compás para hacer una racha. Cada parpadeo a tiempo suena más agudo, tu anillo llega más lejos y tu canto se hace más fuerte.",
-        "Canta cerca de otro coro con un canto más fuerte y algunas de sus luciérnagas se pasan a ti. Un parpadeo fuera de ritmo rompe la racha y te silencia un compás, y un coro que deja de cantar se dispersa poco a poco.",
+        "Canta cerca de otro coro con un canto más fuerte y algunas de sus luciérnagas se pasan a ti. Un parpadeo fuera de ritmo te quita un paso de la racha y te silencia un momento, y un coro que deja de cantar se dispersa poco a poco.",
         "Si te superan cuando casi no te queda coro, se dispersa y ves tu resumen: tu coro más grande, cuánto jardín iluminaste, tu mejor racha y tu tiempo.",
       ],
       tips: [
@@ -1026,7 +1054,7 @@ const es: GuideSet = {
       ],
       faq: [
         ["¿Qué es Firefly Choir?", "Firefly Choir es un juego io de navegador que se juega al ritmo. Cada jugador guía un coro de luciérnagas, y parpadear a tiempo es la forma de reunir más y quitárselas a otros coros."],
-        ["¿Sirve tocar rápido?", "No. Un parpadeo fuera de ritmo rompe la racha y te silencia hasta que pasa el siguiente compás, así que el ritmo constante siempre gana."],
+        ["¿Sirve tocar rápido?", "No. Un parpadeo fuera de ritmo te quita un paso de la racha y te silencia un momento, así que el ritmo constante siempre gana."],
         ["¿Cuántas personas juegan en un jardín?", "Dieciséis coros. La gente entra cuando quiere y Hops guía cada coro libre, así que el jardín siempre está lleno."],
         ["¿Cómo juego con amigos?", "Elige Sala de fiesta, invita a tus amigos con el enlace o el código y elige cuántos puestos son para personas. Cada uno guía su propio coro."],
         ["¿Firefly Choir es gratis?", "Sí. Es gratis en el navegador del móvil, la tableta y el ordenador, sin descargas ni registro. Inicia sesión para poner tu coro más grande en la clasificación."],
@@ -1577,6 +1605,29 @@ const es: GuideSet = {
         ["¿Es gratis?", "Sí. Juega gratis en el navegador del móvil o del ordenador, sin descargas."],
         ["¿Puedo jugar al 4 en raya online con un amigo?", "Sí. Elige En línea y luego Jugar con un amigo, y envía el enlace por mensaje. Tu amigo lo toca y la partida empieza en su móvil o en su ordenador. Partida rápida te busca un rival al azar, y tus victorias contra personas suben a la clasificación En línea."],
         ["¿Hace falta una cuenta para jugar online?", "No. Es gratis y no hay que registrarse: GameLake da a cada jugador un nombre de invitado automáticamente. No hay chat abierto, solo unos emojis amistosos. Si quieres, puedes crear una cuenta más tarde para guardar tu progreso en otro dispositivo."],
+      ],
+    },
+    isolation: {
+      intro:
+        "Juega gratis al Aislamiento, el juego de mesa que en Turquía se conoce como Abluka. Cada turno tiene dos pasos: mueve tu ficha una casilla en cualquiera de las ocho direcciones y luego bloquea una casilla vacía para el resto de la partida. El tablero se encoge en cada turno y pierde quien no pueda moverse cuando le toca. Juega contra Hops en Fácil, Normal o Difícil, con un amigo en la misma pantalla u online con un enlace. Una partida puede ser de un set o al mejor de tres o cinco.",
+      howTo: [
+        "El tablero tiene 7 × 7 azulejos. Tu ficha turquesa empieza en el centro de la fila de abajo y la ficha cobalto en el centro de la de arriba.",
+        "En tu turno, toca uno de los anillos turquesa para mover tu ficha una casilla: en horizontal, en vertical o en diagonal, a una casilla libre donde no esté la otra ficha.",
+        "Después toca cualquier casilla vacía del tablero para bloquearla. Un tapón de terracota la llena y nadie podrá volver a pisarla.",
+        "Si quien tiene el turno no tiene ninguna casilla libre junto a su ficha, queda encerrado y pierde el set. Gana suficientes sets para llevarte la partida.",
+      ],
+      tips: [
+        "Al principio quédate cerca del centro. En campo abierto tienes hasta ocho salidas; junto al borde, cinco, y en una esquina solo tres.",
+        "Bloquea donde duele: la mejor casilla suele estar junto a la otra ficha, una que necesitaría para escapar, no una lejana.",
+        "Cuenta las salidas de los dos. Antes de mover, mira cuántas te quedarán y cuántas tendrá tu rival después de tu bloqueo.",
+        "Ojo con los muros. Cuando los tapones parten el tablero en dos, suele ganar quien queda en la zona más grande, así que pelea por ella.",
+      ],
+      faq: [
+        ["¿Qué es Abluka?", "Abluka es el nombre turco de este juego, vendido durante años como juego de mesa de madera: dos fichas en un tablero pequeño, un paso y un bloqueo por turno, hasta que alguien queda rodeado. También se conoce como Isolation."],
+        ["¿Las fichas se mueven como una reina?", "No. Aquí cada ficha se mueve exactamente una casilla por turno en cualquiera de las ocho direcciones, como en Abluka."],
+        ["¿Puede terminar en empate?", "No. Cada turno quita una casilla, así que al final alguien siempre queda encerrado. Si un movimiento encierra a las dos fichas, gana quien lo hizo."],
+        ["¿Qué tan fuerte es Hops?", "En Fácil se mueve y bloquea sin mucho plan, en Normal mira un turno adelante y en Difícil calcula varios turnos. Pulsa Enséñame para ver su mejor jugada; la partida cuenta entonces como práctica."],
+        ["¿Puedo jugar online con un amigo?", "Sí. Elige Online, luego Jugar con un amigo, y envía el enlace. Partida rápida busca a otra persona que esté esperando. Tu ficha siempre está abajo en tu pantalla."],
       ],
     },
     reversi: {

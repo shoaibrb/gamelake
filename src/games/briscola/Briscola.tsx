@@ -50,6 +50,7 @@ import { ItalianBack, ItalianCard, SuitIcon } from "./ItalianCard";
 import { briscolaStrings } from "./strings";
 import sh from "../shared/shell.module.css";
 import s from "./briscola.module.css";
+import { warmDeck } from "../shared/napoletane/deck";
 
 type Mode = "easy" | "medium" | "hard" | "online";
 type Save = { mode: Mode; m: Match; coached: boolean };
@@ -102,6 +103,7 @@ const sound = {
 };
 
 export function Briscola({ locale }: { locale: Locale }) {
+  useEffect(() => warmDeck(), []);
   const c = chrome(locale);
   const v = vsStrings[locale];
   const t = briscolaStrings[locale];

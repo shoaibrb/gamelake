@@ -23,6 +23,9 @@ export type Game = {
   daily?: boolean;
   /** Plays by the classic, original rules (shown as an "Original" badge). */
   original?: true;
+  /** Only these languages' pages may be indexed; the others still work for players but are noindex and left out of the sitemap
+   *  and hreflang (Shoaib, 23 Nov 2026: no thin translations while the site recovers from the November core update). */
+  indexIn?: Locale[];
   /** Localized display name. */
   name: Record<Locale, string>;
   /** Localized URL slug, matching the main search term in each language. */
@@ -1312,6 +1315,29 @@ export const games: Game[] = [
     },
   },
   {
+    id: "isolation",
+    art: "isolation",
+    category: "board",
+    // Turkey's Abluka (the classic wooden board game: move one square, then block one). Ahrefs 23 Nov 2026: TR abluka oyunu 14K KD 0
+    // (plain "abluka" 7.5K is mostly a film and a clothing brand), abluka zeka oyunu 600; US isolation game 70 (Alien Isolation), DE isola spiel 0–10
+    name: { en: "Isolation", es: "Aislamiento", pt: "Isolamento", tr: "Abluka", fr: "Isolation", de: "Isolation", it: "Isolamento", pl: "Izolacja", nl: "Isolatie", sv: "Isolering", ja: "アイソレーション", ko: "아이솔레이션" },
+    slug: { en: "isolation-game", es: "aislamiento", pt: "isolamento", tr: "abluka-oyunu", fr: "jeu-isolation", de: "isolation-spiel", it: "isolamento", pl: "izolacja", nl: "isolatie", sv: "isolering", ja: "isolation", ko: "isolation" },
+    blurb: {
+      en: "Move your piece one square, then block a square for good. Box Hops in before he boxes you in: Easy, Normal or Hard, 2 players or online.",
+      es: "Mueve tu ficha una casilla y luego bloquea una casilla para siempre. Encierra a Hops antes de que te encierre: tres niveles, 2 jugadores u online.",
+      pt: "Mova sua peça uma casa e depois bloqueie uma casa para sempre. Cerque o Hops antes que ele cerque você: três níveis, 2 jogadores ou online.",
+      tr: "Taşını bir kare oynat, sonra bir kareyi kapat. Hops seni ablukaya almadan sen onu al: Kolay, Normal ya da Zor, 2 kişilik veya online.",
+      fr: "Déplace ton pion d'une case, puis bloque une case pour de bon. Encercle Hops avant qu'il ne t'encercle : trois niveaux, à 2 ou en ligne.",
+      de: "Zieh deine Figur ein Feld und sperre dann ein Feld für immer. Sperr Hops ein, bevor er dich einsperrt: drei Stufen, zu zweit oder online.",
+      it: "Muovi la pedina di una casella, poi blocca una casella per sempre. Chiudi Hops prima che chiuda te: tre livelli, in 2 o online.",
+      pl: "Przesuń pionek o pole, a potem zablokuj pole na dobre. Otocz Hopsa, zanim on otoczy ciebie: trzy poziomy, we dwoje albo online.",
+      nl: "Zet je stuk één vakje en blokkeer daarna een vakje voor altijd. Sluit Hops op voordat hij jou opsluit: drie niveaus, met z'n tweeën of online.",
+      sv: "Flytta din pjäs en ruta och spärra sedan en ruta för gott. Stäng in Hops innan han stänger in dig: tre nivåer, två spelare eller online.",
+      ja: "駒を1マス動かし、マスを1つふさぐ。Hopsに囲まれる前に囲みましょう。3つの難しさ、2人対戦、オンライン対戦も。",
+      ko: "말을 한 칸 움직이고 칸 하나를 막아요. 홉스에게 갇히기 전에 먼저 가둬요. 세 가지 난이도, 2인용, 온라인까지.",
+    },
+  },
+  {
     id: "reversi",
     art: "reversi",
     category: "board",
@@ -2573,6 +2599,33 @@ export const games: Game[] = [
       sv: "Ett rytmiskt io-spel för 16 i en trädgård om natten: blinka i takt så sjunger din kör av eldflugor och lockar till sig vilda. Håll sviten igång, sjung över andra körer och ta deras ljus.",
       ja: "夜の庭で16人が遊ぶリズムioゲーム。拍に合わせて光るとホタルの合唱団が歌い、野生のホタルが集まります。コンボを続けてほかの合唱団より強く歌い、その光をもらいましょう。",
       ko: "밤의 정원에서 16명이 노는 리듬 io 게임: 박자에 맞춰 반짝이면 반딧불이 합창단이 노래하고 야생 반딧불이가 모여요. 연속을 이어 다른 합창단보다 강하게 노래하고 그 빛을 데려와요.",
+    },
+  },
+  {
+    // Built under Shoaib's rule for games that exist nowhere else (23 Nov 2026): no io game is played with shadows that turn with
+    // the sun. The name stays Shadow Tag in the Latin-script languages (ja シャドウタグ, ko 섀도 태그) and the io games hub owns each
+    // market's io term.
+    id: "shadowtag",
+    art: "shadowtag",
+    category: "arcade",
+    original: true,
+    // Nobody searches the name outside English: the other languages' pages are for players only (noindex).
+    indexIn: ["en"],
+    name: { en: "Shadow Tag", es: "Shadow Tag", pt: "Shadow Tag", tr: "Shadow Tag", fr: "Shadow Tag", de: "Shadow Tag", it: "Shadow Tag", pl: "Shadow Tag", nl: "Shadow Tag", sv: "Shadow Tag", ja: "シャドウタグ", ko: "섀도 태그" },
+    slug: { en: "shadow-tag", es: "shadow-tag", pt: "shadow-tag", tr: "shadow-tag", fr: "shadow-tag", de: "shadow-tag", it: "shadow-tag", pl: "shadow-tag", nl: "shadow-tag", sv: "shadow-tag", ja: "shadow-tag", ko: "shadow-tag" },
+    blurb: {
+      en: "An io game of tag played with shadows for 16, every one for themselves: lay your shadow on smaller players to drain their glow and tag them out, hide in tree shade, and watch the sun, because shadows grow long at sunset.",
+      es: "Un juego io de pillar con sombras para 16, cada uno a lo suyo: pon tu sombra sobre los más pequeños para robarles brillo y pillarlos, escóndete bajo los árboles y vigila el sol, que al atardecer las sombras crecen.",
+      pt: "Um jogo io de pega-pega com sombras para 16, cada um por si: ponha sua sombra nos menores para roubar o brilho deles e pegá-los, esconda-se na sombra das árvores e fique de olho no sol, porque no fim da tarde as sombras crescem.",
+      tr: "16 kişilik, herkesin kendi başına oynadığı gölgeyle ebelemece io oyunu: gölgeni küçüklerin üstüne düşür, parıltılarını çek ve ebele, ağaç gölgesine saklan ve güneşi izle, gün batımında gölgeler uzar.",
+      fr: "Un jeu io de chat avec les ombres pour 16, chacun pour soi : pose ton ombre sur les plus petits pour voler leur éclat et les attraper, cache-toi à l'ombre des arbres et surveille le soleil, les ombres s'allongent au coucher.",
+      de: "Ein io-Fangspiel mit Schatten für 16, jeder für sich: Leg deinen Schatten auf kleinere Spieler, zieh ihr Leuchten ab und schlag sie ab, versteck dich im Baumschatten und behalte die Sonne im Blick, denn bei Sonnenuntergang werden Schatten lang.",
+      it: "Un gioco io di acchiapparella con le ombre per 16, ognuno per sé: metti la tua ombra sui più piccoli per rubare il loro splendore e prenderli, nasconditi all'ombra degli alberi e guarda il sole, al tramonto le ombre si allungano.",
+      pl: "Gra io w berka cieniami dla 16 osób, każdy na siebie: rzucaj cień na mniejszych, zabieraj im blask i łap ich, chowaj się w cieniu drzew i patrz na słońce, bo o zachodzie cienie rosną.",
+      nl: "Een io-tikspel met schaduwen voor 16, ieder voor zich: leg je schaduw op kleinere spelers om hun gloed af te pakken en ze af te tikken, verstop je in boomschaduw en let op de zon, want bij zonsondergang worden schaduwen lang.",
+      sv: "Ett io-kullespel med skuggor för 16, alla mot alla: lägg din skugga på mindre spelare för att ta deras sken och ta dem, göm dig i trädens skugga och håll koll på solen, för vid solnedgången blir skuggorna långa.",
+      ja: "16人で遊ぶ、影を使ったおにごっこioゲーム。全員がライバル。小さい相手に影をかけて光をうばい、タッチアウトにしましょう。木かげに隠れ、太陽に注意。夕方は影が長くなります。",
+      ko: "16명이 각자 플레이하는 그림자 술래잡기 io 게임: 작은 플레이어에게 그림자를 드리워 빛을 빼앗고 잡아내요. 나무 그늘에 숨고 해를 지켜보세요. 해 질 녘엔 그림자가 길어져요.",
     },
   },
   {

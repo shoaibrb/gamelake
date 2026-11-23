@@ -1,0 +1,8 @@
+Neapolitan pattern playing cards (40 + our own back).
+
+Source: British Museum, museum numbers 1875,1211.172-211: four uncut sheets of a pack by Luigi Pignalosa,
+Naples, 19th century (hand-coloured woodcut). Public domain; the museum's photographs are on Wikimedia Commons as
+"Print, playing-card (BM 1875,1211.172-211).jpg" and the three sheets numbered 1-3.
+
+Cut, straightened and framed for GameLake: the paper evened out to one cream, a new blue hatched border drawn in the style of the original, card ids <suit><rank>.webp with suit
+0 coins, 1 cups, 2 swords, 3 batons and rank 1-7, 8 knave, 9 knight, 10 king. back.webp is our own.

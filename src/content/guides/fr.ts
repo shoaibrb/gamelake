@@ -1006,15 +1006,43 @@ const fr: GuideSet = {
         ["Peut-on jouer en ligne entre amis ?", "Oui. Choisis En ligne, invite tes amis avec un lien ou un code, ou lance une partie rapide. Chacun dirige une jambe d'un duo sur son appareil."],
       ],
     },
+    shadowtag: {
+      intro:
+        "Shadow Tag est un jeu io de chat gratuit pour 16 joueurs, directement dans ton navigateur, et chacun joue pour soi. Le soleil traverse le ciel au-dessus d'une cour de récré et chaque joueur projette une ombre à l'opposé : longue le matin et au coucher, courte à midi, et plus longue quand on est plus grand. Pose ton ombre sur un rival et son éclat passe chez toi. Garde un joueur plus petit tout entier dans ton ombre un instant et il est attrapé, la moitié de son éclat est à toi. L'ombre des arbres protège, et la nuit personne ne peut être attrapé. Joue maintenant pour arriver dans une cour déjà animée, ou ouvre une salle de fête et invite tes amis. Pas de chrono, pas de téléchargement, pas d'inscription.",
+      howTo: [
+        "Dirige avec la souris, les flèches ou ZQSD/WASD. Sur mobile, glisse n'importe où dans la cour et tu cours dans cette direction.",
+        "Passe sur les éclats de soleil répandus dans la cour pour les ramasser. Chacun ajoute de l'éclat, et plus d'éclat te fait grandir.",
+        "Regarde le soleil en haut de l'écran. Les ombres pointent à l'opposé : vers l'ouest le matin, vers le nord à midi, vers l'est au coucher, et elles sont plus longues aux deux bouts de la journée.",
+        "Place-toi pour que ton ombre tombe sur un autre joueur et son éclat passe dans le tien. Si un joueur plus petit est entièrement dans ton ombre un instant, il est attrapé et tu prends la moitié de son éclat.",
+        "Évite l'ombre des plus grands. Un anneau se remplit autour de toi quand une ombre te couvre entièrement : fonce avant qu'il se ferme, ou cours sous un arbre, où rien ne peut te voler ni t'attraper.",
+        "Fonce avec Espace, un clic ou le bouton rond Foncer sur mobile. C'est court et il faut un instant pour que ça revienne : sers-t'en pour fuir ou pour rattraper.",
+        "Si tu es attrapé, tu vois ta carte de fin : ton plus grand éclat, combien tu en as attrapé, ton meilleur rang et ton temps au soleil.",
+      ],
+      tips: [
+        "Chasse au lever et au coucher du soleil. Les ombres longues portent loin : c'est là que les grands attrapent les petits, et là qu'il faut se cacher quand on est petit.",
+        "À midi, on ramasse des éclats à découvert sans grand risque : les ombres sont courtes et il est dur d'attraper qui que ce soit.",
+        "Seul un plus grand peut t'attraper, mais n'importe quelle ombre peut te voler de l'éclat. Ne reste pas immobile près des autres.",
+        "L'ombre des arbres tourne avec le soleil. Regarde où elle tombe avant de courir t'y abriter.",
+        "Un très grand éclat s'échappe peu à peu derrière toi en éclats de soleil. Bouge et attrape encore pour rester en tête.",
+      ],
+      faq: [
+        ["C'est quoi, Shadow Tag ?", "Shadow Tag est un jeu io de navigateur pour 16 joueurs où ce sont les ombres qui attrapent. Ton ombre vole l'éclat de ceux qu'elle couvre, et l'ombre d'un plus grand peut attraper un plus petit."],
+        ["Joue-t-on en équipes ?", "Non. Chaque joueur joue pour soi. Hops occupe les places libres sous des noms ordinaires, donc la cour est toujours pleine."],
+        ["Pourquoi je ne peux pas attraper un joueur plus grand que moi ?", "Pour attraper, il faut que l'autre joueur soit tout entier dans ton ombre, et une ombre n'est qu'un peu plus large que celui qui la projette. Tu peux quand même voler l'éclat d'un plus grand avec ton ombre."],
+        ["Que se passe-t-il la nuit ?", "À la fin de chaque journée, le soleil se couche quelques secondes. La nuit il n'y a pas d'ombre, donc personne ne vole ni n'attrape, puis un nouveau matin commence."],
+        ["Comment jouer avec des amis ?", "Choisis Salle de fête, invite tes amis avec le lien ou le code et choisis combien de places sont pour des personnes. Tout le monde court dans la même cour et Hops joue les places libres."],
+        ["Shadow Tag est-il gratuit ?", "Oui. Il est gratuit dans le navigateur sur téléphone, tablette et ordinateur, sans téléchargement ni inscription. Connecte-toi pour mettre ton plus grand éclat au classement."],
+      ],
+    },
     fireflychoir: {
       intro:
-        "Firefly Choir est un jeu io de rythme gratuit pour 16 joueurs, directement dans ton navigateur. Tu guides un chœur de lucioles dans un jardin clos à minuit, et tout le jardin suit un seul rythme. Clignote sur le temps et ton chœur chante : un anneau de lumière s'étend et toutes les lucioles sauvages à l'intérieur te rejoignent. Continue de clignoter en rythme pour faire une série, car plus elle est longue, plus ton chant est fort, et un chant plus fort près d'un autre chœur lui prend des lucioles. Clignote à contretemps et ta série se casse, tu perds un temps : c'est le rythme qui gagne, pas la vitesse. Joue et tu arrives dans un jardin déjà en route, ou ouvre une salle de fête pour inviter tes amis. Sans chrono, sans téléchargement et sans inscription.",
+        "Firefly Choir est un jeu io de rythme gratuit pour 16 joueurs, directement dans ton navigateur. Tu guides un chœur de lucioles dans un jardin clos à minuit, et tout le jardin suit un seul rythme. Clignote sur le temps et ton chœur chante : un anneau de lumière s'étend et toutes les lucioles sauvages à l'intérieur te rejoignent. Continue de clignoter en rythme pour faire une série, car plus elle est longue, plus ton chant est fort, et un chant plus fort près d'un autre chœur lui prend des lucioles. Clignote à contretemps et ta série perd un cran, tu te tais un instant : c'est le rythme qui gagne, pas la vitesse. Joue et tu arrives dans un jardin déjà en route, ou ouvre une salle de fête pour inviter tes amis. Sans chrono, sans téléchargement et sans inscription.",
       howTo: [
         "Dirige ta luciole de tête avec la souris, les flèches ou ZQSD. Sur téléphone, glisse n'importe où dans le jardin et ton chœur tourne dans ce sens.",
         "Écoute le rythme ou regarde l'anneau en pointillés autour de ton chœur : il se referme sur toi à chaque temps, et les points du bas comptent les temps de chaque phrase.",
         "Clignote sur le temps avec Espace, un clic ou le bouton rond Clignoter sur téléphone. Ton chœur chante et toutes les lucioles sauvages dans l'anneau de lumière le rejoignent.",
         "Clignote temps après temps pour faire une série. Chaque clignement en rythme joue une note plus aiguë, ton anneau va plus loin et ton chant devient plus fort.",
-        "Chante près d'un autre chœur avec un chant plus fort et certaines de ses lucioles changent de camp. Un clignement à contretemps casse ta série et te rend muet un temps, et un chœur qui arrête de chanter se disperse peu à peu.",
+        "Chante près d'un autre chœur avec un chant plus fort et certaines de ses lucioles changent de camp. Un clignement à contretemps te fait perdre un cran de ta série et te rend muet un instant, et un chœur qui arrête de chanter se disperse peu à peu.",
         "Si tu es battu quand ton chœur est presque vide, il se disperse et tu vois ton bilan : ton plus grand chœur, la part du jardin illuminée, ta meilleure série et ton temps.",
       ],
       tips: [
@@ -1026,7 +1054,7 @@ const fr: GuideSet = {
       ],
       faq: [
         ["Qu'est-ce que Firefly Choir ?", "Firefly Choir est un jeu io de navigateur qui se joue en rythme. Chaque joueur guide un chœur de lucioles, et clignoter en rythme est la façon d'en réunir plus et d'en prendre aux autres chœurs."],
-        ["Taper vite, ça aide ?", "Non. Un clignement à contretemps casse ta série et te rend muet jusqu'à ce que le temps suivant soit passé, donc un rythme régulier gagne toujours."],
+        ["Taper vite, ça aide ?", "Non. Un clignement à contretemps te fait perdre un cran de ta série et te rend muet un instant, donc un rythme régulier gagne toujours."],
         ["Combien de personnes jouent dans un jardin ?", "Seize chœurs. Les gens arrivent quand ils veulent et Hops guide chaque chœur libre, donc le jardin est toujours plein."],
         ["Comment jouer avec des amis ?", "Choisis Salle de fête, invite tes amis avec le lien ou le code et choisis combien de places sont pour des personnes. Chacun guide son propre chœur."],
         ["Firefly Choir est-il gratuit ?", "Oui. Il est gratuit dans le navigateur sur téléphone, tablette et ordinateur, sans téléchargement ni inscription. Connecte-toi pour mettre ton plus grand chœur au classement."],
@@ -1577,6 +1605,29 @@ const fr: GuideSet = {
         ["Est-ce gratuit ?", "Oui. Jouez gratuitement dans votre navigateur, sur téléphone ou ordinateur, sans téléchargement."],
         ["Peut-on jouer au 4 en ligne sur Internet avec un ami ?", "Oui. Choisissez En ligne puis Jouer avec un ami, et envoyez le lien par SMS ou messagerie. Votre ami le touche et la partie commence sur son téléphone ou son ordinateur. Partie rapide vous trouve un adversaire au hasard, et vos victoires contre de vraies personnes entrent au classement En ligne."],
         ["Faut-il un compte pour jouer en ligne ?", "Non. C'est gratuit et sans inscription : GameLake donne automatiquement un pseudo d'invité à chaque joueur. Pas de chat libre, seulement quelques émojis sympathiques. Vous pouvez créer un compte plus tard pour retrouver votre progression sur un autre appareil."],
+      ],
+    },
+    isolation: {
+      intro:
+        "Joue gratuitement à l'Isolation en ligne, le jeu de plateau que la Turquie appelle Abluka. Chaque tour a deux étapes : déplace ton pion d'une case dans l'une des huit directions, puis bloque une case vide pour le reste de la partie. Le plateau rétrécit à chaque tour, et celui qui ne peut plus bouger quand vient son tour perd. Affronte Hops en Facile, Normal ou Difficile, joue à deux sur le même écran ou en ligne avec un lien. Un match se joue en une manche ou au meilleur des trois ou cinq.",
+      howTo: [
+        "Le plateau compte 7 × 7 carreaux émaillés. Ton pion turquoise part du milieu de la rangée du bas, le pion cobalt du milieu de la rangée du haut.",
+        "À ton tour, touche l'un des anneaux turquoise pour avancer ton pion d'une case : en ligne, en colonne ou en diagonale, sur une case libre où l'autre pion n'est pas.",
+        "Touche ensuite n'importe quelle case vide du plateau pour la bloquer. Un bouchon en terre cuite la remplit et personne ne pourra plus y aller.",
+        "Si le joueur dont c'est le tour n'a plus aucune case libre à côté de son pion, il est encerclé et perd la manche. Gagne assez de manches pour remporter le match.",
+      ],
+      tips: [
+        "Reste près du centre au début. En terrain dégagé tu as jusqu'à huit sorties ; au bord, cinq ; dans un coin, trois seulement.",
+        "Bloque là où ça fait mal : la meilleure case est souvent juste à côté de l'autre pion, une case dont il aurait besoin pour s'échapper.",
+        "Compte les sorties des deux côtés. Avant de jouer, regarde combien tu en gardes et combien il en restera à ton adversaire après ton blocage.",
+        "Méfie-toi des murs. Quand les bouchons coupent le plateau en deux, celui qui se retrouve dans la plus grande zone gagne souvent.",
+      ],
+      faq: [
+        ["Qu'est-ce que l'Abluka ?", "Abluka est le nom turc de ce jeu, vendu pendant des années comme jeu de plateau en bois : deux pions sur un petit plateau, un pas et un blocage par tour, jusqu'à ce que l'un soit encerclé. On l'appelle aussi Isolation."],
+        ["Les pions se déplacent-ils comme une dame ?", "Non. Ici chaque pion avance d'exactement une case par tour dans l'une des huit directions, comme dans l'Abluka."],
+        ["La partie peut-elle finir à égalité ?", "Non. Chaque tour retire une case, donc quelqu'un finit toujours encerclé. Si un coup enferme les deux pions, celui qui l'a joué gagne."],
+        ["Quel est le niveau de Hops ?", "En Facile il bouge et bloque sans grand plan, en Normal il voit un tour plus loin, en Difficile il calcule plusieurs tours. Appuie sur Apprends-moi pour voir son meilleur coup ; la partie compte alors comme entraînement."],
+        ["Puis-je jouer en ligne avec un ami ?", "Oui. Choisis En ligne, puis Jouer avec un ami, et envoie le lien. Partie rapide trouve quelqu'un d'autre qui cherche. Ton pion est toujours en bas de ton écran."],
       ],
     },
     reversi: {

@@ -865,6 +865,18 @@ what you need least, tighten the game near a best score or after a streak, or ch
 the same fixed rules for everyone, shown on the start card. Hops' bots may be strong, but they never see hidden cards or future
 deals the player can't. New games follow this, and a revamp checks its dealer against it (Block Puzzle: `deal` in engine.ts).
 
+## Hard rule: no thin translations for now (Shoaib, 23 Nov 2026)
+Google's November 2026 core update (10–24 Nov) cut GameLake's Google impressions ~95% from 15 Nov (position ~25 → ~50; the Batak page
+fell out of the index; Bing is unaffected). Likely cause: a one-month-old site with few links that grew to ~4,450 pages in 12 languages,
+many of them thin look-alikes (variant pages, low-demand translated guides). Until Shoaib lifts this:
+- New games ship their page in English plus only the languages whose market searches the game (the 900 rule again; the 23 Nov
+  "once made, all 12 languages" and "900 rule set aside for guides" decisions are paused).
+- No new variant pages, seasonal copies of existing games or translated guides for markets under 900 searches.
+- Games, bug fixes, speed and gameplay work carry on as normal.
+- Pruning (merge/noindex of thin page types) happens once, after the rollout ends, from a list Shoaib approves.
+- A new game's other-language pages can stay for players while not being indexed: `indexIn` in games.ts (Shadow Tag is the first).
+Social (Instagram, Pinterest) is handled in its own chat.
+
 ## Hard rule: 900 searches a month (Shoaib, 21 Nov 2026)
 No new game, variant page or guide for a language unless its main term has at least **900 monthly searches in that
 language's market** (Ahrefs, checked before any work starts; note the term, volume and KD in the code next to it).
@@ -1086,6 +1098,24 @@ numbers (`/fonts/letterpress.css`); own Cozy frame, upright only (`UPRIGHT`), ge
   `/home/claude/tests/lines/play.py pc|ph` (Teach me plays to the end card, out/ on 8791), `net.py` (two browsers on wrangler dev 8788 +
   pages dev 8790, a line-building bot, to both end cards), `fill.py` (throttled phone: the Play fill and an early press on CbN, Stop!, Color Lines).
 
+## Isolation (Abluka, 23 Nov 2026)
+`src/games/isolation/` (id `isolation`; tr Abluka /tr/oyunlar/abluka-oyunu/ on TR abluka oyunu 14K KD 0 (plain abluka 7.5K is a film/clothing brand; nasıl oynanır 30, so no Turkish guide; US isolation game 70, DE isola spiel 0–10), en Isolation /games/isolation-game/, plain names elsewhere; gameSeo en + tr).
+Look A "Iznik Tiles" of the approved canvas https://claude.ai/artifact/TkRZnpsqqBKyMLNwwfx8Zw (white glaze with cobalt corners, thin cedar edge,
+turquoise dome = you, cobalt = the other side, gold rims, terracotta octagon plugs for blocked squares, turquoise rings for steps, gold ring on the
+last plug). Room frame (`ROOMS.isolation`, cobalt bar, gold line, Fraunces; no music: a thinking game), upright only (`UPRIGHT`), genre strategy.
+- `engine.ts` (pure, shared with the table and the worker): 7 × 7, cells 0 open / 1 blocked, `pos` per side (side 0 starts bottom middle), a turn
+  = `stepMove` (one king step onto an open square) then `stepBlock` (any open square); the side that can't move when its turn comes loses
+  (`endTurn`; both shut in = the mover wins, no draws). Hops `botAction`: Easy loose, Normal one turn ahead (`evaluate` = mobility + reachable
+  area), Hard iterative negamax over (move, block) pairs with blocks only within 2 of the other piece (`blockCands`), 700 ms in `bot.worker.ts`;
+  `botStep` = one step for the table; `teach` (also mid-turn). Sims `/home/claude/tools/isolation/sim.ts` (Normal beat Easy 17/20, Hard beat
+  Normal 10/10), `plugsim.ts`.
+- Page: plates beside the board on wide frames (≥ 760), above/below on narrow ones ("N ways out", set dots); match of 1 set / best of 3 / 5 on the
+  start card (`gl-isolation-sets`), first mover swaps every set, "Next set" card on the board between sets. Teach me = gold ring + marked block
+  (practice). Online 1v1: turn plugin `tables/src/plugins/isolation.ts` (`{to}` then `{b}` from the same seat, `midTurn` in the block step, Hops =
+  Normal, `turnS` 40, first mover swaps by round, one set a round); seat 1 sees the board turned so its piece is at the bottom.
+- Guide how-to-play-isolation (en), page guides in 12. Cover `/home/claude/tools/isolation/cover/make.py`. Tests `/home/claude/tests/isolation/play.py
+  pc|ph en|tr|ja` (out/ on 8791, a bot to the end card, Next set), `teach.py`, `net.py` (wrangler dev 8788 + pages dev 8790, both end cards).
+
 ## Guides for Stop!, Color by Number, Color Lines (23 Nov 2026)
 Shoaib set the 900 rule aside for these ("disregard the 900 rule for now, get all ready"): every game's how-to-play guide is in all 12
 languages (`/home/claude/tools/i18nguides/*_howto.py`, shared writer `common.py`), and the Stop! categories-ideas guide (`categories-game-ideas`,
@@ -1212,9 +1242,44 @@ do now" line sits above it with the buttons, choices dock above the hand.
 - Trick tables Spades/Batak/Pinochle/Belote: `src/games/cards/trickLayout.ts` (`fitTrick`); `.wrap` fills the frame (page clamp,
   full screen `--room-h`). Hearts and Crazy Eights size from `useTableHeight` (meldLayout.ts: the room's table box in full screen,
   the window less the page chrome otherwise). Klaverjassen, Toepen, Plump already sized by height.
-- Still to do from the canvas: the duels (Scopa, Briscola, Tressette, Truco, Cribbage) with real traditional decks (Napoletane for the
-  Italian games, the Spanish deck for Truco; public-domain/CC sources from Wikimedia Commons or drawn by us, never a printer's scan),
-  then the solitaires.
+- Neapolitan deck (23 Nov 2026, Shoaib approved): Scopa, Briscola, Tressette and Truco show real 19th-century hand-coloured
+  cards (British Museum 1875,1211.172-211, public domain; `public/cards/napoletane/<suit><rank>.webp` + back.webp, source in
+  SOURCE.txt there; helpers `src/games/shared/napoletane/deck.ts`: `faceUrl`, `SUIT_INK`, `warmDeck` preloads all 41 on mount).
+  `CardArt` (briscola/ItalianCard.tsx, also the guide diagrams) draws the picture + a small corner index; Truco maps its suits
+  (swords, clubs, coins, cups → 2, 3, 0, 1) and 10/11/12 → ranks 8/9/10 and keeps the Spanish number in the corner. Cut by
+  `/home/claude/tools/napoletane/cut.py` (sheets saved there), framed by `compose.py <repo>`; offline folders in offline-games.json.
+  Their covers draw the same pictures (`napCard` in scripts/covers/cardroom.js; render.py waits for images to load).
+- Duels (23 Nov 2026): Scopa has the capture hint pill (`takeLine`, "Your 7 takes 3 + 4 or 7", 12 locales), a "what to do now" line
+  above the hand (`.prompt`/`.line`), table cards sized over 1–3 rows from the room left and capped under the hand, and the score card on
+  wide tables (`.scoreCard`, W ≥ 700). `useTableHeight` measures from the table's own top to the window's bottom (above the phone tab bar,
+  92 px), so every card game sized by it fits on a phone's page. Solitaires checked against the canvas: already sized by height, no change.
+
+## Keeping phone players and bringing them back (23 Nov 2026)
+Shoaib left the picks to me on the canvas "GameLake: keeping phone players and bringing them back"
+(https://claude.ai/artifact/CjgTuKngMkt9Wy7u5K729z), after the first week's numbers (17–23 Nov: talk decks lost 80–95% of phone rounds
+within ~40 s, mostly lone visitors from ChatGPT; only 8% came back the next day).
+- Talk decks (`CoupleTalk.tsx`, same phone): a "See all 21" link under the cards from the first card, and from the 3rd card a "Reading on
+  your own?" bar (See all / Send to partner = the invite step, × hides it) — the deck as a list (`.allList`, tap a question to jump to its
+  card). Strings `aloneTitle`… in couples/strings.ts. Guess decks are unchanged (they need two people's answers).
+- Every end card: `ComeBack` (src/games/shared/ComeBack.tsx, loaded lazily by GameShell inside the `rewards` slot, so every skin shows it)
+  says when tomorrow's daily comes out (this game's if it is in `DAILY_BITS`, else dailies in general; countdown to local midnight) with
+  Remind me = the existing 9 am push (`enablePush`). Drawn in the card's own ink (currentColor), no button when notifications are blocked
+  or unsupported, nothing in embeds.
+- Guess decks (`CoupleGuess.tsx`): the same bar on the "Pass the phone" screen (the step a lone visitor stops at), and the list shows
+  each question with its answers.
+- After a win or a new best a guest sees "Keep it safe" (`SaveWin` in ComeBack.tsx, `win`/`best` from GameShell's end): Save my
+  progress opens SignUpSheet (loaded on tap); "Not now" sets `gl-signup-later` for the session, like Me's prompt.
+- How far people get (rounds `taps` = taps/keys inside `[data-player]` during the round, `menu` = left while a `[data-gl-play]` start
+  card was still up; visit.ts `tp`/`mn`, privacy page line 75 in 12 languages): Admin › Games › a game › "How far quitters got".
+- Team devices: an account with `user.staff` marks its browser as not counted (`setAccount` → `setIgnored`); any browser opening
+  `gamelake.com/?nocount=1` is left out too (the admin sidebar has the link to copy for phones).
+- Rooftop Scramble fetches the girl's runner only after the boy and the roofs (or at once when she's picked): on a throttled phone
+  every file is in by ~4 s; the rest of the ~13 s to Play-ready under swiftshader is GL work, which real phone GPUs do far faster.
+- Play dock: on a 390 × 844 phone 49 of 142 start cards had Play under the tab bar or below the screen (Cozy cards at the bottom edge,
+  the quizzes, dice and bingo further down; `/home/claude/tests/fold/scan.py`). `PlayDock` (src/components/PlayDock.tsx, loaded lazily by
+  GameShell from ComeBack's chunk) pins a copy of the start card's `[data-gl-play]` button above the tab bar (`nav[data-tabbar]`) while
+  the real one is below the screen, in that button's own colours; a tap presses the real one and scrolls the game's top into view.
+  Phones only, never in full screen or embeds. New start cards: keep `data-gl-play` on Play and the dock covers you.
 
 ## Pinball "Starlit Observatory" (22 Nov 2026)
 Shoaib picked A of the canvas "Pinball: own frame" (https://claude.ai/artifact/BtPsHjMNYJhG78jab7RY3Z). Room frame (GameShell `room` with
@@ -1834,6 +1899,26 @@ better than the mockup (Shoaib approved the sheet): golden-hour sky, Gabarito se
   long tasks), `jitnet.py [base]` (online, every socket message held 40–120 ms IN ORDER: share of rough frames for you and the
   others; 0% after the fix, ~40% before), `seq.py` (one kite's movement per frame). Many local test rooms hit the rt rate limit
   (429): clear D1 `attempts` in `.wrangler/state`.
+  Circling lurch (23 Nov 2026, Shoaib: circling shot the kite/blob forward "as if teleported"): pages sent the POINTER's direction and the
+  table turned toward it on its own; with the pointer near straight behind (circling) the table could turn the other way round, the paths
+  split and the page snapped to the table (165 u in one frame). Kite Fight, Goo Squad and Firefly Choir now send the heading the page is
+  really flying (`me.ang`), and a correction moves your character at most half its speed a frame. Test `/home/claude/tests/circle/circle.py
+  kite|goo|choir [base] [lag]` (mouse orbits the centre; per-frame jumps of your own character). Any new predicted game sends its heading.
+  Near others (23 Nov 2026, Shoaib: "all io games start bugging out near bots/players"): the three games share `src/games/shared/predict.ts`.
+  `reconcile` matches the table's row to the moment this page had you there and measures the miss THERE (it used to measure to where you
+  are now, so a row made late by a network stall snapped you back hundreds of units); only a miss over 320 units moves you to the row,
+  smaller ones slide in (half your speed, up to 2.5× for big ones). `remember` keeps 1.5 s of history by time (144 Hz screens filled 90
+  entries in 0.6 s). The heading sent leads the screen's by up to `LEAD_S` 0.15 s of turning (sent bare, the table stopped turning
+  whenever the next message was late and the circles drifted apart). Others: `chase` moves them at their own speed and pulls them to
+  the rows at most 1.5× it (no racing or 120-unit teleports), on for `EXTRA_MS` 500 past the newest row; Goo Squad's others are now on the
+  table's clock like Kite Fight's (they were placed by arrival time, which wobbled with the network). Goo aims from the blob on screen,
+  not the screen's middle, and its camera follows the same at any frame rate. Tests `/home/claude/tests/near/kite5.py <lo> <spread> <cpu>
+  <stall>` (each socket message held lo..lo+spread ms, 1.5% held `stall` more; your step, the correction size, others' steps), `goo.py`.
+  Wound-up heading (23 Nov 2026, Shoaib: kite/blob wouldn't go up and kept being pushed down, its string far away, then a teleport):
+  the pages' angle difference was `(a − b + 3π) % 2π − π`, and JS `%` keeps the sign, so once your heading had wound past a turn or two
+  (circling one way) the page turned the WRONG way round and sent that to the table. `angDiff` in the three pages now wraps properly and
+  keeps `me.ang` within −π..π; Goo's engine (shared with the table) wraps its own heading too. Never use that `% 2π` form for angles.
+  Test `/home/claude/tests/wind/wind.py kite|goo|choir [base] [lag] [steps]` (circle one way, then point up: must fly up).
   Safety: no "cerol"/glass-coated line anywhere (dangerous and often illegal in Brazil): the gold part is just the neck (pt pescoço).
 - `art/kite.ts`: each kite drawn ONCE per shape × paint × size into a sprite (ripstop weave, billowed light per sail half, hem, stitching,
   gold rim towards the sun, carbon spars, tip caps) + a blurred shadow sprite; `drawTail` = twisting ribbon tails (twist by length).
@@ -1884,7 +1969,49 @@ and every button, Instrument Serif titles (self-hosted `/fonts/fireflychoir.css`
   in 12 languages (`/home/claude/tools/fireflychoir/guides.py`). Cover `/home/claude/tools/fireflychoir/cover/` (cover.ts staged with the real
   renderer, esbuild, shot.py). Tests `/home/claude/tests/fireflychoir/play.py pc|ph <locale>` (blinks scheduled in the page on the game's own
   clock, end card, Fly again; out/ on 8791), `net.py` (wrangler dev + pages dev: same garden, the table counts a streak of blinks), `full.py`.
+- Made forgiving (23 Nov 2026, Shoaib: "punishing, it should be fun"): a blink counts within `WINDOW` 0.19 s of the beat
+  (`PERFECT` 0.07); an off-beat blink costs ONE step of the streak and hushes you `MISS_MUTE` 0.3 s (shorter than a beat minus the
+  window, so a slip never costs the next beat, and fast tapping keeps renewing it so it never sings); the streak falls to zero only
+  after `REST_BEATS` 4 skipped beats; the near-perfect Hops hit 85–90% (was 94–98%) and no Hops hunts a lead younger than `GRACE_S`
+  60 s. The beat ring closes onto a target circle and stays there while a blink counts, and the target lights up ("blink when it
+  glows"); a coach line (`hopsStart`) sits under your choir for the first 25 s of a run until you sing 3 in a row. The page's own
+  judge mirrors engine.blink: change both together. Sim `/home/claude/tools/fireflychoir/sim.ts` (`TAP` = share of beats tapped):
+  TAP=0.6 SPREAD=0.15 survives 5 min and grows, TAP=0.5 SPREAD=0.22 is scattered in 1–2 min.
   io games are now 3 of the 4 that trigger the "make it a category" reminder.
+
+## Shadow Tag (io game of shadows, 23 Nov 2026)
+`src/games/shadowtag/` (id `shadowtag`, /games/shadow-tag/ in every language; ja シャドウタグ, ko 섀도 태그; genre `io`, in `IO_IDS`). Built under
+Shoaib's rule for games that exist nowhere else (no io game plays tag with shadows that turn with the sun). Solo free-for-all (Shoaib, 23 Nov:
+"Solo is perfect"). Look B "Chalk Schoolyard" of the canvas "Shadow Tag: looks and screens" (asphalt with chalk drawings, near-black bar with a
+chalk-yellow line, Rubik self-hosted `/fonts/shadowtag.css`); own Cozy frame; mockup generator `/home/claude/shadowmock/gen.py`.
+- `engine.ts` (pure, seeded, 60 Hz, shared with the table): a square yard ±`A` 1500 with a fence (`fenceAim`, the page uses it for your own
+  runner too), 14 fixed `TREES`. The sun (`sunAt(t)`): a day of `DAY_S` 114 s then `NIGHT_S` 6 s; shadows point away from it (west → north →
+  east), length `shadowLen(r, k)` (k long at the ends of the day, short at noon, 0 at night), half-width `shadowW` = 1.2 × radius
+  (`radiusOf(glow)`). Each step: a shadow lying on someone drains `DRAIN` 4 glow/s to its caster; all of a player inside ONE shadow for `TAG_S`
+  1 s = tagged out (half their glow to the tagger, the rest dropped as motes), so only a bigger player can tag a smaller one. Tree shade
+  (`inShade`, moves with the sun) and the spawn shield are safe; night is safe. Motes: `M_BASE` 700 base + dropped ones, picked within
+  radius + `PICK`, come back only while the yard holds under `BUDGET` glow; glow over `LEAK_FROM` spills behind you as motes (no hoarding).
+  Dash `DASH_X` for `DASH_S`, wait `DASH_CD`. Hops (`run`): flee a bigger player's shadow (to tree shade if near), hunt a smaller player out of
+  shade (sticky `prey`, stands so his shadow's middle falls on them), else motes; never hunts anyone younger than `GRACE_S` 75 s. Sims
+  `/home/claude/tools/shadowtag/sim.ts` (Hops vs Hops: ~1–1.5 tags a minute), `naive.ts` (a careless person lasts 1–10 min, `CARE=1` a
+  careful one), `plugsim.ts` (~15 KB/s a seat).
+- Online like Firefly Choir (`live.ts` + live plugin `tables/src/plugins/shadowtag.ts`, 30 Hz, `dropIn`, party rooms `friendsOnly` 2–16):
+  rows [x, y, ang, flags (1 alive, 2 dashing, 4 out, 8 shield, shirt << 4), glow, hold (under + 1) × 16 + progress/15]; inputs `{k:"a"}`,
+  `{k:"d"}` dash, `back`, `full`, `look`. The sun comes from the table's time (`t`), no message. Your runner is predicted (predict.ts, heading
+  sent with LEAD_S), motes you run over vanish at once (`pendM`, put back after `GUESS_MS` if the table didn't take them), your dash is
+  predicted too.
+- `render.ts`: asphalt tile (`art/asphalt.ts`), chalk drawings in world space (grain pattern over the strokes), grass + fence outside, every
+  shadow on one layer (`multiply`, never darker where two overlap), your shadow's dashed edge, motes, players from above (shirt shoulders,
+  hands, cap with brim, a warm glow halo), canopies over them (you show through as a dashed ring), tag rings, glow flowing out of drained
+  players, sunrise/sunset light and the night tint. HUD: sun arc ("Sunset in 0:41"), Brightest glow board, minimap, feed, coach line (20 s),
+  "Get out!" while held, Dash button with its wait as a ring. Sound effects `audio.ts`; music gameMusic `shadowtag`.
+- Indexed in English only (`indexIn: ["en"]` in games.ts, Shoaib's pick under the no-thin-translations rule, 23 Nov 2026): the other 11
+  language pages work for players but say noindex and are left out of the sitemap and hreflang (`indexOnly` in seo.ts, sitemap.ts). A new
+  game whose name only one market searches does the same.
+- Board `shadowtag-solo` = brightest glow in a run. Guide how-to-play-shadow-tag (diagram kind `shadow`, `ShadowDiagram.tsx`); page guides in 12
+  (`/home/claude/tools/shadowtag/guides_*.py`, `splice_guides.py`). Cover `/home/claude/tools/shadowtag/cover/` (cover.ts staged with the real
+  renderer, esbuild, shot.py, a warm grade). Tests `/home/claude/tests/shadowtag/play.py pc|ph <locale>` (out/ on 8791), `net.py` (wrangler dev
+  + pages dev: same yard, the table's motes), `full.py`.
 
 ## Two-player / co-op hub (21 Nov 2026)
 `src/lib/twoPlayerGames.ts` + `TwoPlayerGamesView.tsx` (friends page styles): /2-player-games/ and one page per language on its market's term
@@ -1898,8 +2025,14 @@ no question terms, so no guide).
 `src/lib/ioGames.ts` + `IoGamesView.tsx` (parkour page's layout, `io.module.css` mat-green hero): /io-games/ and one page per market whose
 term (tr io-oyunlari, pt jogos-io, es juegos-io, fr jeux-io, de io-spiele, it giochi-io, pl gry-io, nl io-games, sv io-spel, ja io-game,
 ko io-games; Ahrefs in the file's header), all 12 languages since 23 Nov 2026 (see the 900 rule); it still uses the partial-page
-helpers of the two-player hub (`partialMetadata`, `partialEntries`), which also cover a page in every language. Share set `io`. `IO_IDS` = the io games (Goo Squad, Kite Fight), `IO_MORE` = big online rooms under them. A new io game goes in `IO_IDS` and the `io` genre.
+helpers of the two-player hub (`partialMetadata`, `partialEntries`), which also cover a page in every language. Share set `io`. `IO_IDS` = the io games (Goo Squad, Kite Fight, Firefly Choir, Shadow Tag; 4 since 23 Nov 2026, so the release check WARNs: proposed to Shoaib as a category), `IO_MORE` = big online rooms under them. A new io game goes in `IO_IDS` and the `io` genre.
 The hub owns each market's "io games" term; Goo Squad's own titles lead with its name (Shoaib, 23 Nov 2026: no competing pages).
+Offline runs on the boards (Shoaib, 23 Nov 2026: "leave it for now but add a check"): with no table server (downloaded game
+offline, embeds) Play falls back to Hops' room and the run still counts on `goosquad-solo` / `kitefight-solo` / `fireflychoir-solo`
+for signed-in players; the boards can't tell offline runs from online ones. CHECK when these boards come up (Admin, a new io game,
+any io release): if the top places are bots-only runs (much bigger than any online run), mark offline runs as practice in
+`outRef` / the end card (offline = `modeRef.current === "solo"`) so they stop counting. Shoaib decided against a separate
+"Play solo" / "Pair up" choice for now (bots-only = the offline fallback is enough).
 Hub pages become categories (Shoaib, 23 Nov 2026: "parkour/io pages for later when we have multiple games; remind me or pick it up
 yourselves"): io and parkour stay hub pages (and genres under arcade) while they hold one or two games. When `IO_IDS` or `PARKOUR_IDS`
 reaches 4 games, the release check WARNs ("Hub pages vs categories", `scripts/hubs/check.ts`): the chat adding that game tells Shoaib
@@ -2280,7 +2413,7 @@ device, Category, Genre (a dropdown). Sidebar on wide screens, a bottom sheet on
 Occasion dropdown last, under Genre (Shoaib, 15 Nov: not at the top; `?occasion=christmas`): festivals live in `src/lib/occasions.ts` (`OCCASIONS`: emoji, 8 names, games or
 variation pages, yearly `window` when it's "now" and listed first, optional hub page); variation pages show in the grid only while their
 occasion is picked. A new festival (Halloween, Lunar New Year, Eid, Diwali …) is one entry there.
-Strings in `src/lib/homeStrings.ts` (11 locales). No Continue playing on home (it moves to My games later).
+Strings in `src/lib/homeStrings.ts` (11 locales). Continue row (23 Nov 2026, Shoaib approved): the spotlight shows the visitor's last 4 games from `gl-recent` above the big game (`BACK` in HomeSpotlight.tsx). Season card: from 1 Dec (`html[data-xmas]`) a Christmas card tops home, from 26 Dec (`data-nye`) a New Year one (`.homeSeason` in site.module.css, HomeView; builds after SEASON_END leave them out).
 Home heading and "About GameLake" (23 Nov 2026, AdSense prep): the h1 (screen-reader only) is a search phrase, "Free online games to
 play alone or with friends", not the slogan (the slogan stays in the hero, splash and mails); a short About GameLake text sits under the
 games. Both in `src/lib/homeIntro.ts` (12 locales; the text takes the game count). The `google-adsense-account` meta in RootHtml is the

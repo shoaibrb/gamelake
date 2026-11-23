@@ -501,8 +501,12 @@ export function step(g: Game, aim: (number | null)[], hold?: (i: number) => bool
       const a = aim[p.id];
       if (a !== null && a !== undefined && Number.isFinite(a)) p.tgt = a;
     }
-    const da = ((p.tgt - p.ang + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
+    // shortest turn for any angles (the old `(d + 3π) % 2π` turned the wrong way once a heading had wound past a turn), kept −π..π
+    const d0 = p.tgt - p.ang + Math.PI;
+    const da = (((d0 % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2)) - Math.PI;
     p.ang += clamp(da, -TURN * dt, TURN * dt);
+    if (p.ang > Math.PI) p.ang -= Math.PI * 2;
+    else if (p.ang < -Math.PI) p.ang += Math.PI * 2;
     const sub = Math.ceil((SPEED * dt) / (CS * 0.4));
     for (let s = 0; s < sub && p.alive; s++) {
       p.x = clamp(p.x + (Math.cos(p.ang) * SPEED * dt) / sub, CS * 1.5, WW - CS * 1.5);

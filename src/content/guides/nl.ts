@@ -1004,15 +1004,43 @@ const nl: GuideSet = {
         ["Kan ik online met vrienden spelen?", "Ja. Kies Online en nodig vrienden uit met een link of code, of gebruik snel spelen. Ieder bestuurt één been van een duo op een eigen apparaat."],
       ],
     },
+    shadowtag: {
+      intro:
+        "Shadow Tag is een gratis io-tikspel voor 16 spelers, gewoon in je browser, en iedereen speelt voor zichzelf. De zon trekt over een schoolplein en elke speler werpt een schaduw van haar af: lang in de ochtend en bij zonsondergang, kort rond het middaguur en langer naarmate je groter bent. Leg je schaduw op een tegenstander en zijn gloed stroomt naar jou. Houd je een kleinere speler even helemaal in je schaduw, dan is hij af en is de helft van zijn gloed van jou. Boomschaduw is veilig en 's nachts kan niemand worden afgetikt. Speel meteen en je komt op een plein waar al gespeeld wordt, of open een feestruimte en nodig vrienden uit. Geen timer, geen download, geen account nodig.",
+      howTo: [
+        "Stuur met de muis, de pijltjestoetsen of WASD. Op een telefoon sleep je ergens op het plein en ren je die kant op.",
+        "Ren over de zonnevonkjes op het plein om ze op te rapen. Elk vonkje geeft gloed, en meer gloed maakt je groter.",
+        "Kijk naar de zon bovenaan het scherm. Schaduwen wijzen van haar af: 's ochtends naar het westen, 's middags naar het noorden, bij zonsondergang naar het oosten, en ze zijn het langst aan het begin en het eind van de dag.",
+        "Ga zo staan dat je schaduw op een andere speler valt, dan stroomt zijn gloed naar jou. Staat een kleinere speler even helemaal in je schaduw, dan is hij af en krijg jij de helft van zijn gloed.",
+        "Blijf uit de schaduw van grotere spelers. Terwijl er een helemaal op je ligt, loopt er een ring om je heen vol: sprint weg voor hij dicht is, of ren de schaduw onder een boom in, waar niets je gloed afpakt of je aftikt.",
+        "Sprint met de spatiebalk, een klik of de ronde Sprint-knop op een telefoon. Hij is kort en moet even opladen, dus gebruik hem om te ontsnappen of om iemand in te halen.",
+        "Word je afgetikt, dan zie je je eindkaart: je felste gloed, hoeveel spelers je aftikte, je beste plek en je tijd in de zon.",
+      ],
+      tips: [
+        "Jaag bij zonsopgang en zonsondergang. Lange schaduwen reiken ver: dan pakken de groten de kleintjes, en dan moet je je verstoppen als je klein bent.",
+        "Rond het middaguur raap je veilig vonkjes in het open veld: schaduwen zijn kort en het is lastig iemand af te tikken.",
+        "Alleen een grotere speler kan je aftikken, maar ieders schaduw pakt gloed af. Blijf niet stilstaan naast anderen.",
+        "Boomschaduw schuift mee met de zon. Kijk waar hij valt voordat je erheen rent.",
+        "Heel veel gloed lekt langzaam als vonkjes achter je weg. Blijf bewegen en blijf aftikken om bovenaan te blijven.",
+      ],
+      faq: [
+        ["Wat is Shadow Tag?", "Shadow Tag is een io-game in de browser voor 16 spelers waarin schaduwen tikken. Je schaduw pakt gloed af van iedereen waar hij op valt, en de schaduw van een grotere speler kan een kleinere aftikken."],
+        ["Speel je in teams?", "Nee. Iedereen speelt voor zichzelf. Hops neemt de lege plekken onder gewone namen, dus het plein is altijd vol."],
+        ["Waarom kan ik iemand die groter is niet aftikken?", "Om af te tikken moet de andere speler helemaal in je schaduw staan, en een schaduw is maar een beetje breder dan de speler die hem werpt. Gloed afpakken van een grotere speler kan wel."],
+        ["Wat gebeurt er 's nachts?", "Aan het eind van elke dag gaat de zon een paar seconden onder. 's Nachts zijn er geen schaduwen, dus niemand pakt gloed af of tikt af, en daarna begint een nieuwe ochtend."],
+        ["Hoe speel ik met vrienden?", "Kies Feestruimte, nodig vrienden uit met de link of code en kies hoeveel plekken voor mensen zijn. Iedereen rent op hetzelfde plein en Hops speelt de lege plekken."],
+        ["Is Shadow Tag gratis?", "Ja. Het is gratis in de browser op telefoon, tablet en computer, zonder download en zonder account. Log in om je felste gloed op het scorebord te zetten."],
+      ],
+    },
     fireflychoir: {
       intro:
-        "Firefly Choir is een gratis ritme-io-game voor 16 spelers, gewoon in je browser. Je leidt een koor van vuurvliegjes door een ommuurde tuin om middernacht, en de hele tuin houdt één maat. Knipper op de maat en je koor zingt: een ring van licht verspreidt zich en alle wilde vuurvliegjes erin sluiten zich bij je aan. Blijf op de maat knipperen voor een reeks, want hoe langer die is, hoe sterker je lied, en een sterker lied vlak bij een ander koor neemt een paar van zijn vuurvliegjes over. Knipper je naast de maat, dan breekt je reeks en verlies je een tel: timing wint, niet snelheid. Speel en je komt in een tuin die al bezig is, of open een feestkamer en nodig vrienden uit. Geen tijdslimiet, geen download, geen account nodig.",
+        "Firefly Choir is een gratis ritme-io-game voor 16 spelers, gewoon in je browser. Je leidt een koor van vuurvliegjes door een ommuurde tuin om middernacht, en de hele tuin houdt één maat. Knipper op de maat en je koor zingt: een ring van licht verspreidt zich en alle wilde vuurvliegjes erin sluiten zich bij je aan. Blijf op de maat knipperen voor een reeks, want hoe langer die is, hoe sterker je lied, en een sterker lied vlak bij een ander koor neemt een paar van zijn vuurvliegjes over. Knipper je naast de maat, dan zakt je reeks één stap en ben je even stil: timing wint, niet snelheid. Speel en je komt in een tuin die al bezig is, of open een feestkamer en nodig vrienden uit. Geen tijdslimiet, geen download, geen account nodig.",
       howTo: [
         "Stuur je voorste vuurvliegje met de muis, de pijltjestoetsen of WASD. Op je telefoon sleep je ergens in de tuin en je koor draait die kant op.",
         "Luister naar de maat of kijk naar de gestippelde ring om je koor: die sluit zich bij elke tel om je heen, en de stippen onderaan tellen de tellen van elke frase.",
         "Knipper op de maat met de spatiebalk, een klik of de ronde Knipper-knop op je telefoon. Je koor zingt en alle wilde vuurvliegjes in de lichtring komen erbij.",
         "Knipper tel na tel voor een reeks. Elke knipper op de maat speelt een hogere noot, je ring reikt verder en je lied wordt sterker.",
-        "Zing bij een ander koor met een sterker lied en een paar van zijn vuurvliegjes stappen over. Een knipper naast de maat breekt je reeks en maakt je één tel stil, en een koor dat stopt met zingen valt langzaam uit elkaar.",
+        "Zing bij een ander koor met een sterker lied en een paar van zijn vuurvliegjes stappen over. Een knipper naast de maat kost je reeks één stap en maakt je even stil, en een koor dat stopt met zingen valt langzaam uit elkaar.",
         "Word je overstemd terwijl je koor bijna leeg is, dan valt het uiteen en zie je je overzicht: je grootste koor, hoeveel tuin je verlichtte, je beste reeks en je tijd.",
       ],
       tips: [
@@ -1024,7 +1052,7 @@ const nl: GuideSet = {
       ],
       faq: [
         ["Wat is Firefly Choir?", "Firefly Choir is een io-game in de browser die je op de maat speelt. Iedereen leidt een koor van vuurvliegjes, en op de maat knipperen is hoe je er meer verzamelt en ze van andere koren afpakt."],
-        ["Helpt snel tikken?", "Nee. Een knipper naast de maat breekt je reeks en maakt je stil tot de volgende tel voorbij is, dus gelijkmatige timing wint altijd."],
+        ["Helpt snel tikken?", "Nee. Een knipper naast de maat kost je reeks één stap en maakt je even stil, dus gelijkmatige timing wint altijd."],
         ["Hoeveel mensen spelen in één tuin?", "Zestien koren. Mensen komen erbij wanneer ze willen en Hops leidt elk vrij koor, dus de tuin is altijd vol."],
         ["Hoe speel ik met vrienden?", "Kies Feestkamer, nodig vrienden uit met de link of code en kies hoeveel plekken voor mensen zijn. Iedereen leidt een eigen koor."],
         ["Is Firefly Choir gratis?", "Ja. Het is gratis in de browser op telefoon, tablet en computer, zonder download en zonder account. Log in om je grootste koor op het scorebord te zetten."],
@@ -1575,6 +1603,29 @@ const nl: GuideSet = {
         ["Is het gratis?", "Ja. Je speelt gratis in je browser op telefoon of computer, zonder download."],
         ["Kan ik online vier op een rij spelen met een vriend?", "Ja. Kies Online, dan Speel tegen een vriend, en stuur de link per bericht of chat. Je vriend tikt erop en het spel start op zijn of haar telefoon of computer. Met Snel spelen krijg je juist een willekeurige tegenstander, en je winst tegen echte spelers komt op de online ranglijst."],
         ["Heb ik een account nodig om online te spelen?", "Nee. Het is gratis en je hoeft je nergens voor aan te melden: GameLake geeft elke speler automatisch een gastnaam. Er is geen open chat, alleen een paar vriendelijke emoji-reacties. Later kun je een account maken om je voortgang op een ander apparaat te bewaren."],
+      ],
+    },
+    isolation: {
+      intro:
+        "Speel Isolatie gratis online, het bordspel dat ze in Turkije Abluka noemen. Elke beurt heeft twee stappen: zet je stuk één vakje in een van de acht richtingen en blokkeer daarna een leeg vakje voor de rest van het spel. Het bord wordt elke beurt kleiner, en wie aan de beurt is en niet meer kan zetten, verliest. Speel tegen Hops op Makkelijk, Normaal of Moeilijk, met z'n tweeën op één scherm of online via een link. Een wedstrijd is één set of best of drie of vijf.",
+      howTo: [
+        "Het bord heeft 7 × 7 geglazuurde tegels. Je turquoise stuk begint in het midden van de onderste rij, het kobaltblauwe in het midden van de bovenste.",
+        "Tik als je aan de beurt bent op een van de turquoise ringen om je stuk één vakje te zetten: opzij, vooruit, achteruit of schuin, naar een vrij vakje zonder het andere stuk.",
+        "Tik daarna op een willekeurig leeg vakje om het te blokkeren. Een terracotta stop vult het en niemand kan er meer staan.",
+        "Heeft de speler die aan de beurt is geen vrij vakje meer naast zijn stuk, dan zit hij opgesloten en verliest hij de set. Win genoeg sets voor de wedstrijd.",
+      ],
+      tips: [
+        "Blijf in het begin dicht bij het midden. In het open veld heb je tot acht uitwegen, aan de rand vijf, in een hoek maar drie.",
+        "Blokkeer waar het pijn doet: het beste vakje ligt meestal naast het andere stuk, een vakje dat het nodig heeft om te ontsnappen.",
+        "Tel voor allebei. Kijk voor je zet hoeveel uitwegen jij houdt en hoeveel je tegenstander er na jouw blokkade nog heeft.",
+        "Let op muren. Als de stoppen het bord in tweeën delen, wint meestal wie in het grootste deel staat.",
+      ],
+      faq: [
+        ["Wat is Abluka?", "Abluka is de Turkse naam van dit spel, jarenlang verkocht als houten bordspel: twee stukken op een klein bord, één stap en één blokkade per beurt, tot iemand ingesloten is. Het heet ook wel Isolation."],
+        ["Bewegen de stukken als een dame?", "Nee. Hier zet elk stuk precies één vakje per beurt in een van de acht richtingen, net als bij Abluka."],
+        ["Kan het gelijk eindigen?", "Nee. Elke beurt haalt een vakje weg, dus aan het eind zit altijd iemand opgesloten. Sluit één zet beide stukken op, dan wint wie hem deed."],
+        ["Hoe sterk is Hops?", "Op Makkelijk zet en blokkeert hij zonder veel plan, op Normaal kijkt hij één beurt vooruit, op Moeilijk rekent hij meerdere beurten. Tik op Leer het me voor zijn beste zet; het spel telt dan als oefening."],
+        ["Kan ik online met een vriend spelen?", "Ja. Kies Online, dan Speel met een vriend, en stuur de link. Snel spel zoekt iemand anders die wacht. Je eigen stuk staat op je scherm altijd onderaan."],
       ],
     },
     reversi: {

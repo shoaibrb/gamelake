@@ -6,7 +6,7 @@
  * the choir sings), song rings, fireflies changing sides, names and pop-ups; then the moon haze, drifting bokeh and the
  * vignette in screen space. Glows are pre-drawn sprites added with "lighter", so a big swarm costs one drawImage a firefly.
  */
-import { BEAT_S, R, W_BASE, W_MAX } from "./engine";
+import { BEAT_S, R, W_BASE, W_MAX, WINDOW } from "./engine";
 import { paintGardenTile } from "./art/garden";
 
 /** The eight glows (start card picker, choirs, minimap). */
@@ -478,22 +478,35 @@ export class Renderer {
     // your beat ring: closes on your choir at each beat, so you can see when to blink
     const me = leads.find((k) => k.you && k.alive);
     if (o.play && me) {
-      // `o.beat` = seconds since the last beat: the ring starts wide and closes on the choir at the next beat
-      const u = Math.min(1, Math.max(0, o.beat) / BEAT_S);
-      const near = Math.exp(-Math.max(0, o.beat) * 6);
-      const rr = (34 + 70 * (1 - u)) * z;
-      c.strokeStyle = GLOWS[me.glow % GLOWS.length];
-      c.globalAlpha = 0.15 + 0.6 * u * u + 0.25 * near;
-      c.lineWidth = 2 + 2 * near;
+      // `o.beat` = seconds since the last beat. The ring closes onto the target circle as the beat comes and stays on it while
+      // a blink still counts (WINDOW either side); the target lights up then, so "blink when it glows" is all you need to know.
+      const since = Math.min(BEAT_S, Math.max(0, o.beat));
+      const toNext = BEAT_S - since;
+      const live = since <= WINDOW || toNext <= WINDOW;
+      const glow = live ? 1 - Math.min(since, toNext) / WINDOW : 0;
+      const u = since <= WINDOW || toNext <= WINDOW ? 1 : 1 - Math.min(1, (toNext - WINDOW) / (BEAT_S - 2 * WINDOW));
+      const X = S(me.x);
+      const Y = Sy(me.y);
+      const col = GLOWS[me.glow % GLOWS.length];
+      c.strokeStyle = col;
+      c.globalAlpha = 0.2 + 0.55 * u * u;
+      c.lineWidth = 2 + 1.5 * u;
       c.setLineDash([3, 7]);
       c.beginPath();
-      c.arc(S(me.x), Sy(me.y), rr, 0, Math.PI * 2);
+      c.arc(X, Y, (34 + 80 * (1 - u)) * z, 0, Math.PI * 2);
       c.stroke();
       c.setLineDash([]);
-      c.globalAlpha = 0.25 + 0.3 * near;
-      c.lineWidth = 1.5;
+      if (live) {
+        c.fillStyle = col;
+        c.globalAlpha = 0.1 + 0.16 * glow;
+        c.beginPath();
+        c.arc(X, Y, 34 * z, 0, Math.PI * 2);
+        c.fill();
+      }
+      c.globalAlpha = live ? 0.55 + 0.4 * glow : 0.28;
+      c.lineWidth = live ? 3 + 1.5 * glow : 1.5;
       c.beginPath();
-      c.arc(S(me.x), Sy(me.y), 34 * z, 0, Math.PI * 2);
+      c.arc(X, Y, 34 * z, 0, Math.PI * 2);
       c.stroke();
       c.globalAlpha = 1;
     }

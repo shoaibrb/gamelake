@@ -1005,15 +1005,43 @@ const it: GuideSet = {
         ["Posso giocare online con gli amici?", "Sì. Scegli Online e invita gli amici con un link o un codice, oppure usa la partita rapida. Ognuno guida una gamba di una coppia dal proprio dispositivo."],
       ],
     },
+    shadowtag: {
+      intro:
+        "Shadow Tag è un gioco io di acchiapparella gratis per 16 giocatori, direttamente nel browser, e ognuno gioca per sé. Il sole attraversa il cielo sopra il cortile di una scuola e ogni giocatore proietta un'ombra dalla parte opposta: lunga al mattino e al tramonto, corta a mezzogiorno e più lunga se sei più grande. Metti la tua ombra su un rivale e il suo splendore passa a te. Tieni un giocatore più piccolo tutto dentro la tua ombra per un momento e viene preso, e metà del suo splendore è tua. L'ombra degli alberi è sicura e di notte nessuno può essere preso. Gioca subito ed entri in un cortile già in movimento, oppure apri una stanza della festa e invita gli amici. Niente timer, niente download, niente registrazione.",
+      howTo: [
+        "Guida con il mouse, le frecce o WASD. Sul telefono trascina in un punto qualsiasi del cortile e corri in quella direzione.",
+        "Passa sopra le scintille di sole sparse nel cortile per raccoglierle. Ognuna aggiunge splendore, e più splendore ti fa crescere.",
+        "Guarda il sole in cima allo schermo. Le ombre puntano dalla parte opposta: a ovest al mattino, a nord a mezzogiorno, a est al tramonto, e sono più lunghe all'inizio e alla fine della giornata.",
+        "Mettiti in modo che la tua ombra cada su un altro giocatore e il suo splendore passa nel tuo. Se un giocatore più piccolo resta tutto nella tua ombra per un momento, è preso e tu prendi metà del suo splendore.",
+        "Stai lontano dall'ombra dei più grandi. Mentre una ti copre del tutto si riempie un anello intorno a te: scatta via prima che si chiuda, oppure corri all'ombra di un albero, dove niente ti ruba né ti prende.",
+        "Scatta con Spazio, un clic o il pulsante tondo Scatto sul telefono. Dura poco e serve un momento per ricaricarsi: usalo per scappare o per raggiungere.",
+        "Se vieni preso vedi la scheda finale: il tuo splendore massimo, quanti hai preso, il tuo miglior posto e il tuo tempo al sole.",
+      ],
+      tips: [
+        "Caccia all'alba e al tramonto. Le ombre lunghe arrivano lontano: è il momento in cui i grandi prendono i piccoli, e in cui devi nasconderti se sei piccolo.",
+        "A mezzogiorno puoi raccogliere scintille all'aperto senza troppi rischi: le ombre sono corte ed è difficile prendere qualcuno.",
+        "Solo uno più grande può prenderti, ma l'ombra di chiunque può rubarti splendore. Non stare fermo vicino agli altri.",
+        "L'ombra degli alberi si sposta col sole. Guarda dove cade prima di correrci.",
+        "Uno splendore molto grande ti cade dietro piano piano in scintille. Continua a muoverti e a prendere per restare in cima.",
+      ],
+      faq: [
+        ["Che cos'è Shadow Tag?", "Shadow Tag è un gioco io da browser per 16 giocatori in cui sono le ombre a prendere. La tua ombra ruba splendore a chi ci sta sotto, e l'ombra di un giocatore più grande può prendere uno più piccolo."],
+        ["Si gioca a squadre?", "No. Ogni giocatore gioca per sé. Hops occupa i posti liberi con nomi normali, così il cortile è sempre pieno."],
+        ["Perché non riesco a prendere chi è più grande di me?", "Per prendere qualcuno deve stare tutto dentro la tua ombra, e un'ombra è solo poco più larga di chi la proietta. Puoi comunque rubare splendore a uno più grande."],
+        ["Cosa succede di notte?", "Alla fine di ogni giornata il sole tramonta per qualche secondo. Di notte non ci sono ombre, quindi nessuno ruba né prende, poi comincia un nuovo mattino."],
+        ["Come gioco con gli amici?", "Scegli Stanza della festa, invita gli amici con il link o il codice e scegli quanti posti sono per le persone. Correte tutti nello stesso cortile e Hops gioca nei posti liberi."],
+        ["Shadow Tag è gratis?", "Sì. È gratis nel browser su telefono, tablet e computer, senza download e senza registrazione. Accedi per mettere il tuo splendore massimo in classifica."],
+      ],
+    },
     fireflychoir: {
       intro:
-        "Firefly Choir è un gioco io a ritmo gratuito per 16 giocatori, direttamente nel browser. Guidi un coro di lucciole in un giardino cintato a mezzanotte, e tutto il giardino segue un solo ritmo. Lampeggia sul battito e il tuo coro canta: si allarga un anello di luce e tutte le lucciole selvatiche al suo interno si uniscono a te. Continua a lampeggiare a tempo per fare una serie, perché più è lunga più il tuo canto è forte, e un canto più forte vicino a un altro coro gli porta via delle lucciole. Se lampeggi fuori tempo la serie si spezza e perdi un battito: vince il tempismo, non la velocità. Gioca ed entri in un giardino già avviato, oppure apri una sala festa e invita gli amici. Senza timer, senza download e senza registrazione.",
+        "Firefly Choir è un gioco io a ritmo gratuito per 16 giocatori, direttamente nel browser. Guidi un coro di lucciole in un giardino cintato a mezzanotte, e tutto il giardino segue un solo ritmo. Lampeggia sul battito e il tuo coro canta: si allarga un anello di luce e tutte le lucciole selvatiche al suo interno si uniscono a te. Continua a lampeggiare a tempo per fare una serie, perché più è lunga più il tuo canto è forte, e un canto più forte vicino a un altro coro gli porta via delle lucciole. Se lampeggi fuori tempo la serie perde un passo e resti in silenzio per un attimo: vince il tempismo, non la velocità. Gioca ed entri in un giardino già avviato, oppure apri una sala festa e invita gli amici. Senza timer, senza download e senza registrazione.",
       howTo: [
         "Guida la tua lucciola con il mouse, le frecce o WASD. Sul telefono trascina in qualsiasi punto del giardino e il tuo coro gira da quella parte.",
         "Ascolta il ritmo o guarda l'anello tratteggiato attorno al coro: a ogni battito si chiude su di te, e i punti in basso contano i battiti di ogni frase.",
         "Lampeggia sul battito con Spazio, un clic o il pulsante rotondo Lampeggia sul telefono. Il tuo coro canta e tutte le lucciole selvatiche nell'anello di luce si uniscono.",
         "Lampeggia battito dopo battito per fare una serie. Ogni lampo a tempo suona una nota più alta, l'anello arriva più lontano e il canto diventa più forte.",
-        "Canta vicino a un altro coro con un canto più forte e alcune sue lucciole passano a te. Un lampo fuori tempo spezza la serie e ti zittisce per un battito, e un coro che smette di cantare si disperde piano piano.",
+        "Canta vicino a un altro coro con un canto più forte e alcune sue lucciole passano a te. Un lampo fuori tempo ti toglie un passo della serie e ti zittisce per un attimo, e un coro che smette di cantare si disperde piano piano.",
         "Se ti superano quando il coro è quasi vuoto, si disperde e vedi il riepilogo: il tuo coro più grande, quanto giardino hai illuminato, la serie migliore e il tempo.",
       ],
       tips: [
@@ -1025,7 +1053,7 @@ const it: GuideSet = {
       ],
       faq: [
         ["Che cos'è Firefly Choir?", "Firefly Choir è un gioco io per browser che si gioca a ritmo. Ogni giocatore guida un coro di lucciole, e lampeggiare a tempo è il modo per raccoglierne di più e prenderle agli altri cori."],
-        ["Premere in fretta aiuta?", "No. Un lampo fuori tempo spezza la serie e ti zittisce finché non passa il battito successivo, quindi un ritmo costante vince sempre."],
+        ["Premere in fretta aiuta?", "No. Un lampo fuori tempo ti toglie un passo della serie e ti zittisce per un attimo, quindi un ritmo costante vince sempre."],
         ["Quante persone giocano in un giardino?", "Sedici cori. Le persone entrano quando vogliono e Hops guida ogni coro libero, quindi il giardino è sempre pieno."],
         ["Come gioco con gli amici?", "Scegli Sala festa, invita gli amici con il link o il codice e scegli quanti posti sono per le persone. Ognuno guida il proprio coro."],
         ["Firefly Choir è gratis?", "Sì. È gratis nel browser su telefono, tablet e computer, senza download e senza registrazione. Accedi per mettere il tuo coro più grande in classifica."],
@@ -1576,6 +1604,29 @@ const it: GuideSet = {
         ["Forza 4 è gratis?", "Sì. Gioca gratis nel browser, da telefono o computer, senza scaricare nulla."],
         ["Posso giocare a Forza 4 online con un amico?", "Sì. Scegli Online, poi Sfida un amico, e manda il link con un messaggio o in chat. Il tuo amico lo tocca e la partita parte sul suo telefono o computer. La partita veloce invece ti trova un avversario a caso e le tue vittorie contro altre persone finiscono nella classifica Online."],
         ["Serve un account per giocare online?", "No. È gratis e non devi registrarti: GameLake dà a ogni giocatore un nome ospite in automatico. Non c’è una chat libera, solo qualche emote simpatica. Se vuoi, puoi creare un account più tardi per ritrovare i tuoi progressi su un altro dispositivo."],
+      ],
+    },
+    isolation: {
+      intro:
+        "Gioca gratis a Isolamento online, il gioco da tavolo che in Turchia si chiama Abluka. Ogni turno ha due passi: muovi la tua pedina di una casella in una delle otto direzioni, poi blocca una casella vuota per il resto della partita. Il tabellone si restringe a ogni turno e perde chi non può muoversi quando tocca a lui. Sfida Hops in Facile, Normale o Difficile, gioca con un amico sullo stesso schermo oppure online con un link. Una partita può essere di un set o al meglio dei tre o dei cinque.",
+      howTo: [
+        "Il tabellone ha 7 × 7 piastrelle smaltate. La tua pedina turchese parte dal centro della riga in basso, quella cobalto dal centro della riga in alto.",
+        "Al tuo turno tocca uno degli anelli turchesi per muovere la pedina di una casella: in orizzontale, in verticale o in diagonale, su una casella libera senza l'altra pedina.",
+        "Poi tocca una casella vuota qualsiasi per bloccarla. Un tappo di terracotta la riempie e nessuno potrà più andarci.",
+        "Se chi deve muovere non ha più caselle libere accanto alla pedina, è bloccato e perde il set. Vinci abbastanza set per prenderti la partita.",
+      ],
+      tips: [
+        "All'inizio resta vicino al centro. In campo aperto hai fino a otto uscite; sul bordo cinque, in un angolo solo tre.",
+        "Blocca dove fa male: la casella migliore di solito è accanto all'altra pedina, una che le servirebbe per scappare.",
+        "Conta le uscite di entrambi. Prima di muovere, guarda quante ne tieni e quante ne restano all'avversario dopo il tuo blocco.",
+        "Attento ai muri. Quando i tappi dividono il tabellone in due, di solito vince chi resta nella zona più grande.",
+      ],
+      faq: [
+        ["Che cos'è l'Abluka?", "Abluka è il nome turco di questo gioco, venduto per anni come gioco da tavolo in legno: due pedine su un tabellone piccolo, un passo e un blocco a turno, finché qualcuno resta circondato. È noto anche come Isolation."],
+        ["Le pedine si muovono come una regina?", "No. Qui ogni pedina si muove di una sola casella a turno in una delle otto direzioni, come nell'Abluka."],
+        ["La partita può finire in parità?", "No. Ogni turno toglie una casella, quindi alla fine qualcuno resta sempre bloccato. Se una mossa blocca entrambe le pedine, vince chi l'ha fatta."],
+        ["Quanto è forte Hops?", "In Facile si muove e blocca senza un vero piano, in Normale guarda un turno avanti, in Difficile calcola più turni. Premi Insegnami per la sua mossa migliore; la partita conta allora come allenamento."],
+        ["Posso giocare online con un amico?", "Sì. Scegli Online, poi Gioca con un amico, e manda il link. Partita rapida trova qualcun altro in attesa. La tua pedina è sempre in basso sul tuo schermo."],
       ],
     },
     reversi: {

@@ -1009,15 +1009,43 @@ const en: GuideSet = {
         ["Can I play online with friends?", "Yes. Pick Online, invite friends with a link or code, or use Quick match. Each of you runs one leg of a pair on your own device."],
       ],
     },
+    shadowtag: {
+      intro:
+        "Shadow Tag is a free io game of tag for 16 players, right in your browser, and every one of them is playing for themselves. The sun crosses the sky over an asphalt schoolyard, and every player casts a shadow away from it: long in the morning and at sunset, short at noon, and longer the bigger you are. Lay your shadow on a rival and their glow flows into you. Hold all of a smaller player inside your shadow for a moment and they are tagged out, and half of their glow is yours. Tree shade is safe, and at night nobody can be tagged. Play now and you drop straight into a yard that is already going, or open a party room and invite friends. No timer, no download, no sign-up.",
+      howTo: [
+        "Steer with the mouse, the arrow keys or WASD. On a phone, drag anywhere on the yard and you run that way.",
+        "Run over the sun motes lying about the yard to pick them up. Each one adds to your glow, and more glow makes you bigger.",
+        "Watch the sun at the top of the screen. Shadows point away from it: west in the morning, north at noon, east at sunset, and they are longest at the two ends of the day.",
+        "Stand so your shadow lies on another player and their glow flows into yours. If a smaller player is wholly inside your shadow for a moment, they are tagged out and you take half their glow.",
+        "Keep out of bigger players' shadows. A ring fills round you while one holds all of you: dash out before it closes, or run into the shade under a tree, where nothing can drain or tag you.",
+        "Dash with Space, a click or the round Dash button on a phone. It is short and needs a moment to come back, so use it to escape or to catch.",
+        "If you are tagged out you see your end card: your brightest glow, how many you tagged, your best place and your time in the sun.",
+      ],
+      tips: [
+        "Hunt at sunrise and sunset. Long shadows reach far, so that is when the big players catch the small ones, and when you should hide if you are small.",
+        "Noon is the safe time to gather motes in the open: shadows are short and it is hard to catch anyone.",
+        "Only a bigger player can tag you, but anyone's shadow can drain you. Don't stand still next to other players.",
+        "Tree shade moves with the sun. Glance at where it falls before you run for it.",
+        "A very big glow slowly spills behind you as motes. Keep moving and keep catching to stay at the top of the board.",
+      ],
+      faq: [
+        ["What is Shadow Tag?", "Shadow Tag is a browser io game for 16 players where shadows do the tagging. Your shadow drains anyone it lies on, and a bigger player's shadow can tag a smaller one out."],
+        ["Do you play in teams?", "No. Every player is on their own. Hops plays every seat nobody else is in, under ordinary names, so the yard is always full."],
+        ["Why can't I tag a player who is bigger than me?", "Tagging needs all of the other player inside your shadow, and a shadow is only a little wider than the player who casts it. You can still drain a bigger player's glow with your shadow."],
+        ["What happens at night?", "At the end of every day the sun sets for a few seconds. There are no shadows at night, so nobody can be drained or tagged, and then a new morning begins."],
+        ["How do I play with friends?", "Pick Party room, invite friends with the link or code and choose how many seats are for people. Everyone runs in the same yard and Hops plays the empty places."],
+        ["Is Shadow Tag free?", "Yes. It is free in the browser on phones, tablets and computers, with no download and no sign-up. Sign in to put your brightest glow on the leaderboard."],
+      ],
+    },
     fireflychoir: {
       intro:
-        "Firefly Choir is a free io rhythm game for 16 players, right in your browser. You lead a choir of fireflies through a walled garden at midnight, and the whole garden keeps one beat. Blink on the beat and your choir sings: a ring of light spreads out and every wild firefly inside it joins you. Keep blinking in time to build a streak, because a longer streak makes your song stronger, and a stronger song near another choir takes some of its fireflies. Blink off the beat and your streak breaks and you lose a beat, so it is timing, not speed, that wins. Play now and you drop straight into a garden that is already going, or open a party room and invite friends. No timer, no download, no sign-up.",
+        "Firefly Choir is a free io rhythm game for 16 players, right in your browser. You lead a choir of fireflies through a walled garden at midnight, and the whole garden keeps one beat. Blink on the beat and your choir sings: a ring of light spreads out and every wild firefly inside it joins you. Keep blinking in time to build a streak, because a longer streak makes your song stronger, and a stronger song near another choir takes some of its fireflies. Blink off the beat and your streak drops a step and you're hushed for a moment, so it is timing, not speed, that wins. Play now and you drop straight into a garden that is already going, or open a party room and invite friends. No timer, no download, no sign-up.",
       howTo: [
         "Steer your lead firefly with the mouse, the arrow keys or WASD. On a phone, drag anywhere on the garden and your choir turns that way.",
         "Listen for the beat, or watch the dotted ring round your choir: it closes on you at every beat, and the dots at the bottom count the beats of each phrase.",
         "Blink on the beat with Space, a click or the round Blink button on a phone. Your choir sings and every wild firefly inside the ring of light joins it.",
         "Blink on beat after beat to build a streak. Each blink in time plays a higher note, your ring reaches further and your song grows stronger.",
-        "Sing near another choir with a stronger song and some of its fireflies change sides. A blink off the beat breaks your streak and mutes you for a beat, and a choir that stops singing slowly drifts apart.",
+        "Sing near another choir with a stronger song and some of its fireflies change sides. A blink off the beat costs one step of your streak and hushes you for a moment, and a choir that stops singing slowly drifts apart.",
         "If you are out-sung when your choir is almost gone, it scatters and you see your end card: your biggest choir, how much of the garden you lit, your best streak and your time.",
       ],
       tips: [
@@ -1029,7 +1057,7 @@ const en: GuideSet = {
       ],
       faq: [
         ["What is Firefly Choir?", "Firefly Choir is a browser io game where you play to a beat. Every player leads a choir of fireflies, and blinking in time is how you gather more and take them from other choirs."],
-        ["Does tapping fast help?", "No. A blink off the beat breaks your streak and mutes you until the next beat has passed, so steady timing always beats fast tapping."],
+        ["Does tapping fast help?", "No. A blink off the beat costs one step of your streak and hushes you for a moment, so steady timing always beats fast tapping."],
         ["How many people play in one garden?", "Sixteen choirs. People drop in at any time and Hops leads every choir nobody else is leading, so the garden is always full."],
         ["How do I play with friends?", "Pick Party room, invite friends with the link or code, and choose how many seats are for people. Everyone leads their own choir."],
         ["Is Firefly Choir free?", "Yes. It is free in the browser on phones, tablets and computers, with no download and no sign-up. Sign in to put your biggest choir on the leaderboard."],
@@ -1582,6 +1610,29 @@ const en: GuideSet = {
         ["Is it free?", "Yes. Play free in your browser on phone or computer, no download."],
         ["Can I play 4 in a Row online with a friend?", "Yes. Choose Online, then Play a friend, and send the link by message or chat. Your friend taps it and the game starts on their phone or computer. Quick match finds you a random opponent instead, and your wins against people go on the Online leaderboard."],
         ["Do we need an account to play online?", "No. It's free and there's nothing to sign up for: GameLake gives each player a guest name automatically. There's no open chat, just a few friendly emotes. You can create an account later to keep your progress on another device."],
+      ],
+    },
+    isolation: {
+      intro:
+        "Play Isolation free online, the board game Turkey knows as Abluka. Each turn has two steps: move your piece one square in any of the eight directions, then block any empty square for the rest of the game. The board shrinks with every turn, and whoever can't move when their turn comes loses. Play Hops at Easy, Normal or Hard, play a friend on the same screen, or send a link and play online. A match can be one set or the best of three or five.",
+      howTo: [
+        "The board has 7 × 7 glazed tiles. Your turquoise piece starts in the middle of the bottom row, the cobalt piece in the middle of the top row.",
+        "On your turn, tap one of the turquoise rings to move your piece one square: across, up, down or diagonally, onto an open square the other piece isn't standing on.",
+        "Then tap any empty square anywhere on the board to block it. A terracotta plug fills it, and nobody can stand there again.",
+        "If the player to move has no open square next to their piece, they're boxed in and lose the set. Win enough sets to take the match.",
+      ],
+      tips: [
+        "Stay near the middle early on. A piece in the open has up to eight ways out; a piece by the edge has five, in a corner only three.",
+        "Block where it hurts: the best square is usually one next to the other piece that it would need to escape, not one far away.",
+        "Count both sides. Before you move, look at how many ways out you'll keep and how many your opponent will have after your block.",
+        "Watch for walls. When the plugs split the board in two, whoever ends up in the bigger area usually wins, so fight for the larger side.",
+      ],
+      faq: [
+        ["What is Abluka?", "Abluka is the Turkish name of this game, sold for years as a wooden board game: two pieces on a small board, one step and one block a turn, until someone is surrounded. It's also known as Isolation."],
+        ["Can the pieces move like a queen?", "No. Here every piece moves exactly one square a turn in any of the eight directions, as in Abluka. Some versions let pieces slide further; this one keeps the classic one-step rule."],
+        ["Can the game end in a draw?", "No. Every turn removes a square, so someone is always boxed in at the end. If one move shuts both pieces in, the player who made it wins."],
+        ["How strong is Hops?", "Easy wanders and blocks loosely, Normal looks one turn ahead, and Hard searches several turns ahead. Press Teach me for his best move and block; the game then counts as practice."],
+        ["Can I play Isolation online with a friend?", "Yes. Choose Online, then Play a friend, and send the link. Quick match finds someone else who's looking. Your piece is always at the bottom of your screen."],
       ],
     },
     reversi: {

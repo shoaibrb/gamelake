@@ -39,6 +39,7 @@ import {
 import { trucoStrings } from "./strings";
 import { TrucoBack, TrucoCard } from "./TrucoCard";
 import s from "./truco.module.css";
+import { warmDeck } from "../shared/napoletane/deck";
 
 type Mode = Level | "online";
 type Target = 15 | 30;
@@ -106,6 +107,7 @@ const sameMove = (a: Move, b: Move) =>
   a.k === b.k && (a.k !== "play" || a.c === (b as { c: Card }).c) && (a.k !== "call" || a.call === (b as { call: Call }).call);
 
 export function Truco({ locale }: { locale: Locale }) {
+  useEffect(() => warmDeck(), []);
   const c = chrome(locale);
   const v = vsStrings[locale];
   const x = trucoStrings[locale];

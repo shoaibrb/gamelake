@@ -16,6 +16,7 @@ export type ScopaStrings = {
   pointsLabel: string;
   pickCard: string;
   pickCapture: string;
+  takeLine: (card: string, opts: string[]) => string;
   pileLine: (cards: number, scope: number) => string;
   playsTxt: (n: string, card: string) => string;
   takesTxt: (n: string, card: string, k: number) => string;
@@ -63,6 +64,7 @@ export const scopaStrings: Record<Locale, ScopaStrings> = {
     pointsLabel: "Points",
     pickCard: "Tap a card from your hand.",
     pickCapture: "Tap the table cards to take.",
+    takeLine: (c, o) => `Your ${c} takes ${o.join(" or ")}`,
     pileLine: (c, s) => (s ? `${c} cards · ${s} ${s === 1 ? "scopa" : "scope"}` : `${c} cards`),
     playsTxt: (n, c) => `${n} plays the ${c}.`,
     takesTxt: (n, c, k) => `${n} takes ${k} cards with the ${c}.`,
@@ -108,6 +110,7 @@ export const scopaStrings: Record<Locale, ScopaStrings> = {
     pointsLabel: "Puntos",
     pickCard: "Toca una carta de tu mano.",
     pickCapture: "Toca las cartas de la mesa que quieras llevarte.",
+    takeLine: (c, o) => `Tu ${c} se lleva ${o.join(" o ")}`,
     pileLine: (c, s) => (s ? `${c} cartas · ${s} ${s === 1 ? "scopa" : "scope"}` : `${c} cartas`),
     playsTxt: (n, c) => `${n} juega ${c.startsWith("Sota") ? "la" : "el"} ${c}.`,
     takesTxt: (n, c, k) => `${n} se lleva ${k} con ${c.startsWith("Sota") ? "la" : "el"} ${c}.`,
@@ -153,6 +156,7 @@ export const scopaStrings: Record<Locale, ScopaStrings> = {
     pointsLabel: "Pontos",
     pickCard: "Toque numa carta da sua mão.",
     pickCapture: "Toque nas cartas da mesa que quer levar.",
+    takeLine: (c, o) => `Seu ${c} leva ${o.join(" ou ")}`,
     pileLine: (c, s) => (s ? `${c} cartas · ${s} ${s === 1 ? "scopa" : "scope"}` : `${c} cartas`),
     playsTxt: (n, c) => `${n} joga o ${c}.`,
     takesTxt: (n, c, k) => `${n} leva ${k} com o ${c}.`,
@@ -198,6 +202,7 @@ export const scopaStrings: Record<Locale, ScopaStrings> = {
     pointsLabel: "Puan",
     pickCard: "Elinden bir karta dokun.",
     pickCapture: "Almak istediğin masa kartlarına dokun.",
+    takeLine: (c, o) => `${c} kartın ${o.join(" veya ")} alır`,
     pileLine: (c, s) => (s ? `${c} kart · ${s} scopa` : `${c} kart`),
     playsTxt: (n, c) => `${n}, ${c} oynuyor.`,
     takesTxt: (n, c, k) => `${n}, ${c} ile ${k} kart alıyor.`,
@@ -243,6 +248,7 @@ export const scopaStrings: Record<Locale, ScopaStrings> = {
     pointsLabel: "Points",
     pickCard: "Touchez une carte de votre main.",
     pickCapture: "Touchez les cartes de la table à prendre.",
+    takeLine: (c, o) => `Votre ${c} prend ${o.join(" ou ")}`,
     pileLine: (c, s) => (s ? `${c} cartes · ${s} scopa` : `${c} cartes`),
     playsTxt: (n, c) => `${n} joue : ${c}.`,
     takesTxt: (n, c, k) => `${n} prend ${k} avec ${c}.`,
@@ -288,6 +294,7 @@ export const scopaStrings: Record<Locale, ScopaStrings> = {
     pointsLabel: "Punkte",
     pickCard: "Tippe eine Karte aus deiner Hand an.",
     pickCapture: "Tippe die Tischkarten an, die du nehmen willst.",
+    takeLine: (c, o) => `Deine ${c} nimmt ${o.join(" oder ")}`,
     pileLine: (c, s) => (s ? `${c} Karten · ${s} ${s === 1 ? "Scopa" : "Scope"}` : `${c} Karten`),
     playsTxt: (n, c) => `${n} spielt ${c}.`,
     takesTxt: (n, c, k) => `${n} nimmt ${k} mit ${c}.`,
@@ -333,6 +340,7 @@ export const scopaStrings: Record<Locale, ScopaStrings> = {
     pointsLabel: "Punkty",
     pickCard: "Dotknij karty z ręki.",
     pickCapture: "Dotknij kart na stole, które chcesz wziąć.",
+    takeLine: (c, o) => `Twoja ${c} bierze ${o.join(" lub ")}`,
     pileLine: (c, s) => (s ? `Karty: ${c} · scope: ${s}` : `Karty: ${c}`),
     playsTxt: (n, c) => `${n} gra: ${c}.`,
     takesTxt: (n, c, k) => `${n} bierze kart: ${k}, zagrywając ${c}.`,
@@ -378,6 +386,7 @@ export const scopaStrings: Record<Locale, ScopaStrings> = {
     pointsLabel: "Punti",
     pickCard: "Tocca una carta dalla tua mano.",
     pickCapture: "Tocca le carte del tavolo da prendere.",
+    takeLine: (c, o) => `Il tuo ${c} prende ${o.join(" o ")}`,
     pileLine: (c, s) => (s ? `${c} carte · ${s} ${s === 1 ? "scopa" : "scope"}` : `${c} carte`),
     playsTxt: (n, c) => `${n} gioca: ${c}.`,
     takesTxt: (n, c, k) => `${n} prende ${k} con ${c}.`,
@@ -423,6 +432,7 @@ export const scopaStrings: Record<Locale, ScopaStrings> = {
     pointsLabel: "Punten",
     pickCard: "Tik op een kaart uit je hand.",
     pickCapture: "Tik op de tafelkaarten die je wilt pakken.",
+    takeLine: (c, o) => `Je ${c} pakt ${o.join(" of ")}`,
     pileLine: (c, s) => (s ? `${c} kaarten · ${s} ${s === 1 ? "scopa" : "scope"}` : `${c} kaarten`),
     playsTxt: (n, c) => `${n} speelt de ${c}.`,
     takesTxt: (n, c, k) => `${n} pakt ${k} ${k === 1 ? "kaart" : "kaarten"} met de ${c}.`,
@@ -468,6 +478,7 @@ export const scopaStrings: Record<Locale, ScopaStrings> = {
     pointsLabel: "Poäng",
     pickCard: "Tryck på ett kort i handen.",
     pickCapture: "Tryck på bordskorten du vill ta.",
+    takeLine: (c, o) => `Ditt ${c} tar ${o.join(" eller ")}`,
     pileLine: (c, s) => (s ? `${c} kort · ${s} ${s === 1 ? "scopa" : "scope"}` : `${c} kort`),
     playsTxt: (n, c) => `${n} spelar ${c}.`,
     takesTxt: (n, c, k) => `${n} tar ${k} kort med ${c}.`,
@@ -513,6 +524,7 @@ export const scopaStrings: Record<Locale, ScopaStrings> = {
     pointsLabel: "得点",
     pickCard: "手札からカードをタップしてください。",
     pickCapture: "取る場のカードをタップしてください。",
+    takeLine: (c, o) => `${c}で ${o.join(" か ")} を取れます`,
     pileLine: (c, s) => (s ? `${c}枚 ／ スコパ${s}回` : `${c}枚`),
     playsTxt: (n, c) => `${n}が${c}を出しました。`,
     takesTxt: (n, c, k) => `${n}が${c}で${k}枚取りました。`,
@@ -558,6 +570,7 @@ export const scopaStrings: Record<Locale, ScopaStrings> = {
     pointsLabel: "점수",
     pickCard: "손에 든 카드를 탭하세요.",
     pickCapture: "가져갈 테이블 카드를 탭하세요.",
+    takeLine: (c, o) => `${c} 카드로 ${o.join(" 또는 ")} 가져가요`,
     pileLine: (c, s) => (s ? `카드 ${c}장 · 스코파 ${s}번` : `카드 ${c}장`),
     playsTxt: (n, c) => `${n}이(가) ${c}을(를) 내요.`,
     takesTxt: (n, c, k) => `${n}이(가) ${c}(으)로 카드 ${k}장을 가져가요.`,

@@ -1,5 +1,6 @@
 "use client";
 
+import { chase, EXTRA_MS, reconcile, remember } from "../shared/predict";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import { GameShell, type EndCard } from "../shared/GameShell";
@@ -39,6 +40,11 @@ type Snap = { at: number; rows: BlobRow[] };
 /** Your own blob online: predicted here. `hist` = where it was and when (to match the table's rows), `cx/cy` = correction still to
  *  ease in, `cell` = the square it's on, `frozen` = when a splat was foreseen here (0 = none). */
 type Me = { x: number; y: number; ang: number; on: boolean; hist: { x: number; y: number; t: number }[]; cx: number; cy: number; cell: number; frozen: number };
+/** How far ahead (s of turning) the heading sent to the table leads the one on screen. */
+const LEAD_S = 0.15;
+/** a − b as the shortest turn, −π..π, for any a and b (`% ` keeps the sign, so the old `(a − b + 3π) % 2π` broke once a heading had
+ *  wound past a full turn or two: the kite or blob then turned the wrong way round and wouldn't follow the pointer). */
+const angDiff = (a: number, b: number) => ((((a - b + Math.PI) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2)) - Math.PI;
 const freshMe = (): Me => ({ x: 0, y: 0, ang: 0, on: false, hist: [], cx: 0, cy: 0, cell: -1, frozen: 0 });
 /** How long a foreseen splat waits for the table to agree before it's taken back (ms). */
 const GUESS_MS = 700;
@@ -52,7 +58,7 @@ const BEST = "gl-goosquad-best";
 const fmt = (sec: number) => `${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).padStart(2, "0")}`;
 const clamp = (v: number, a: number, b: number) => (v < a ? a : v > b ? b : v);
 const pct = (cells: number) => `${((cells / (N * N)) * 100).toFixed(1)}%`;
-const lerpAng = (a: number, b: number, k: number) => a + ((((b - a + Math.PI * 3) % (Math.PI * 2)) - Math.PI) * k);
+const lerpAng = (a: number, b: number, k: number) => a + angDiff(b, a) * k;
 
 function loadBest() {
   try {
@@ -112,8 +118,7 @@ export function GooSquad({ locale }: { locale: Locale }) {
   const backAt = useRef(0);
   const backSent = useRef(0);
   /** Snapshot timing: average gap and its jitter (ms), so others are drawn only as far behind as this connection needs. */
-  const gapAvg = useRef(1000 / LIVE_HZ);
-  const gapJit = useRef(10);
+  const clk = useRef({ off: NaN, late: 0, last: 0, lates: [] as number[], dly: 80, offS: NaN });
   /** Claims shown at once (for the test hook). */
   const predicted = useRef(0);
   const sent = useRef({ a: 9, at: 0 });
@@ -362,14 +367,27 @@ export function GooSquad({ locale }: { locale: Locale }) {
         r?.changed(cells, a ? a[0] : ((cells[0] % N) + 0.5) * CS, a ? a[1] : (Math.floor(cells[0] / N) + 0.5) * CS, now / 1000);
       });
     }
-    const prevAt = snaps.current.length ? snaps.current[snaps.current.length - 1].at : 0;
-    if (prevAt) {
-      const gap = Math.min(400, now - prevAt);
-      gapJit.current += (Math.abs(gap - gapAvg.current) - gapJit.current) * 0.1;
-      gapAvg.current += (gap - gapAvg.current) * 0.1;
+    // others are placed on the TABLE's clock (`t`), not on when each snapshot happened to arrive: arrival times wobble with the
+    // network, and drawing by them made blobs near you stutter. `off` = the quickest arrival lately (table time → page time).
+    const tt = d.t * 1000;
+    const ck = clk.current;
+    const o = now - tt;
+    const stale = Number.isFinite(ck.off) && tt <= ck.last && tt > ck.last - 2000;
+    if (!stale && (!Number.isFinite(ck.off) || tt < ck.last || o < ck.off - 1000 || o > ck.off + 2000)) {
+      ck.off = o;
+      ck.offS = o;
+      ck.lates = [];
+      snaps.current = [];
+    } else if (o < ck.off) ck.off = o;
+    else ck.off += (o - ck.off) * 0.002;
+    if (!stale) {
+      ck.lates.push(o - ck.off);
+      if (ck.lates.length > LIVE_HZ * 3) ck.lates.shift();
+      ck.late = Math.max(...ck.lates);
+      ck.last = tt;
+      snaps.current.push({ at: tt, rows: d.p });
+      if (snaps.current.length > 12) snaps.current.shift();
     }
-    snaps.current.push({ at: now, rows: d.p });
-    if (snaps.current.length > 12) snaps.current.shift();
     // your own blob: predicted here, eased onto the table's
     const m = me.current;
     const row = d.p[seatRef.current];
@@ -383,7 +401,9 @@ export function GooSquad({ locale }: { locale: Locale }) {
         m.on = false;
         guess.current.delete(seatRef.current);
       }
-      if (!alive || !m.on || Math.hypot(row[0] - m.x, row[1] - m.y) > 140) {
+      // the row is matched to where this page had you when the table saw you (place AND time: a line that crosses itself passes
+      // the same spot twice) and the difference eases in; only a row that matches nothing moves you there
+      if (!alive || !m.on || (!m.frozen && !reconcile(m, row[0], row[1], lag, 320))) {
         if (!(m.frozen && alive)) {
           m.x = row[0];
           m.y = row[1];
@@ -393,25 +413,6 @@ export function GooSquad({ locale }: { locale: Locale }) {
           m.cx = m.cy = 0;
           m.cell = -1;
           if (!alive) m.frozen = 0;
-        }
-      } else if (!m.frozen) {
-        // the table's row is where this page had the blob a little while ago: find that moment by place AND time (a line that
-        // crosses itself passes the same spot twice), then ease the difference in over the next frames
-        let best = -1;
-        let bd = 1e18;
-        m.hist.forEach((h, i) => {
-          const age = tNow - h.t;
-          const dd = (h.x - row[0]) ** 2 + (h.y - row[1]) ** 2 + 0.09 * (age - lag.current) ** 2;
-          if (dd < bd) {
-            bd = dd;
-            best = i;
-          }
-        });
-        if (best >= 0) {
-          const h = m.hist[best];
-          lag.current = clamp(lag.current * 0.9 + (tNow - h.t) * 0.1, 40, 600);
-          m.cx = (row[0] - h.x) * 0.5;
-          m.cy = (row[1] - h.y) * 0.5;
         }
       }
     }
@@ -725,7 +726,13 @@ export function GooSquad({ locale }: { locale: Locale }) {
       const t = touch.current;
       if (t && Math.hypot(t.x - t.ox, t.y - t.oy) > 8) return Math.atan2(t.y - t.oy, t.x - t.ox);
       const m = mouse.current;
-      if (m && Math.hypot(m.x, m.y) > 12) return Math.atan2(m.y, m.x);
+      if (m) {
+        // from your blob on screen to the pointer (the camera trails the blob a little, so the screen's middle is not the blob)
+        const mv = vis[ME.current];
+        const bx = mv?.alive ? (mv.x - r.cam[0]) * r.scale : 0;
+        const by = mv?.alive ? (mv.y - r.cam[1]) * r.scale : 0;
+        if (Math.hypot(m.x - bx, m.y - by) > 12) return Math.atan2(m.y - by, m.x - bx);
+      }
       return null;
     };
     /** Online: your blob just moved onto square k. What the table will decide a moment later is shown now: crossing your own
@@ -892,16 +899,23 @@ export function GooSquad({ locale }: { locale: Locale }) {
         const mp = g.p[ME.current];
         if (play && mp?.out && !run.current.reported) outRef.current();
       } else if (haveMat.current && snaps.current.length) {
-        // others ~110 ms behind, between two snapshots; you predicted at once
+        // others drawn just as far behind as this connection's snapshot gaps and jitter need (on the table's clock); you predicted at once
         const sn = snaps.current;
-        // as far behind as this connection's snapshot gaps and jitter need (was a fixed 110 ms)
-        const at = now - clamp(gapAvg.current * 1.25 + gapJit.current * 2, 45, 160);
+        const ck = clk.current;
+        const wantDly = clamp(1000 / LIVE_HZ + ck.late + 10, 40, 250);
+        ck.dly += (wantDly - ck.dly) * (wantDly > ck.dly ? 0.15 : 0.01);
+        if (!Number.isFinite(ck.offS)) ck.offS = ck.off;
+        ck.offS += (ck.off - ck.offS) * 0.05;
+        const at = now - ck.offS - ck.dly;
         if (pend.current && now - pend.current.at > CLAIM_MS) settleClaim();
         let i = sn.length - 1;
         while (i > 0 && sn[i - 1].at > at) i--;
         const b = sn[i];
         const pa = sn[Math.max(0, i - 1)];
-        const k = b.at === pa.at ? 1 : clamp((at - pa.at) / (b.at - pa.at), 0, 1.6);
+        const span = b.at - pa.at;
+        // past the newest snapshot a blob goes on along its way (up to EXTRA_MS) rather than stopping
+        const k = span <= 0 ? 1 : clamp((at - pa.at) / span, 0, 1 + EXTRA_MS / span);
+        const odt = Math.min(0.25, raw);
         const meId = seatRef.current;
         const own = netOwner.current;
         for (let j = 0; j < SEATS; j++) {
@@ -915,14 +929,14 @@ export function GooSquad({ locale }: { locale: Locale }) {
           if (g0 !== undefined && !guessed && now - g0 >= GUESS_MS) guess.current.delete(j);
           const alive = !!(q[3] & 1) && !!(newest[3] & 1) && !guessed;
           const jump = Math.hypot(q[0] - p0[0], q[1] - p0[1]) > 60 || !(p0[3] & 1);
+          const wasAlive = v.alive;
           v.alive = alive;
           v.out = !!(q[3] & 4);
           v.trailing = !!(q[3] & 2);
           v.norev = !!(q[3] & 8);
           v.shield = q[3] & 16 ? 1 : 0;
           v.ghost = q[4] / 10;
-          v.x = jump ? q[0] : p0[0] + (q[0] - p0[0]) * k;
-          v.y = jump ? q[1] : p0[1] + (q[1] - p0[1]) * k;
+          chase(v, q, p0, k, span, odt, jump || !wasAlive, SPEED);
           v.ang = jump ? q[2] / 100 : lerpAng(p0[2] / 100, q[2] / 100, Math.min(1, k));
           v.gx = q[0];
           v.gy = q[1];
@@ -935,12 +949,16 @@ export function GooSquad({ locale }: { locale: Locale }) {
             const dt = Math.min(1, raw);
             if (m.on && !m.frozen) {
               const want = aim.current ?? m.ang;
-              const da = ((want - m.ang + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
-              m.ang += clamp(da, -TURN * dt, TURN * dt);
+              const da = angDiff(want, m.ang);
+              // kept within one turn (−π..π) so it never winds up
+              m.ang = angDiff(m.ang + clamp(da, -TURN * dt, TURN * dt), 0);
               // the table's correction, a little each frame (never a jump)
               const ease = 1 - Math.exp(-dt * 10);
-              const sx = m.cx * ease;
-              const sy = m.cy * ease;
+              // half the character's own speed for small differences (a bigger push looks like a jump forward), up to 2.5× for big
+              // ones (a late network can leave the table well apart from this page): a quick slide, never a teleport
+              const cap = (SPEED * (0.5 + Math.min(2, Math.hypot(m.cx, m.cy) / 60)) * dt) / Math.max(1e-6, Math.hypot(m.cx, m.cy) * ease);
+              const sx = m.cx * ease * Math.min(1, cap);
+              const sy = m.cy * ease * Math.min(1, cap);
               m.cx -= sx;
               m.cy -= sy;
               for (const h of m.hist) {
@@ -960,8 +978,7 @@ export function GooSquad({ locale }: { locale: Locale }) {
                   if (!m.frozen && from >= 0 && own[kc] === v.team && own[from] !== v.team) predictClaim(j, v.team, m.x, m.y, now);
                 }
               }
-              m.hist.push({ x: m.x, y: m.y, t: now });
-              if (m.hist.length > 90) m.hist.shift();
+              remember(m, now);
             }
             if (m.on) {
               v.x = m.x;
@@ -980,9 +997,15 @@ export function GooSquad({ locale }: { locale: Locale }) {
           }
         }
         // where you're heading, a few times a second (and at once when it turns)
-        const want = aim.current;
+        // the heading this page is actually flying, not where the pointer is: the table turns toward the pointer at its own pace
+        // and, with the pointer close to straight behind, could turn the other way round (circling made the two paths split and
+        // your character lurch or snap to the table's)
+        const mh = me.current;
+        // plus a short lead the way it is still turning (at most LEAD_S of turning): sent bare, the table stopped turning whenever
+        // the next message was late and flew straight, so a circle drifted apart from this page's and you were pulled sideways
+        const want = aim.current === null ? null : mh.on ? angDiff(mh.ang + clamp(angDiff(aim.current, mh.ang), -TURN * LEAD_S, TURN * LEAD_S), 0) : aim.current;
         const sv = sent.current;
-        if (want !== null && play && (Math.abs(want - sv.a) > 0.03 || now - sv.at > 400) && now - sv.at > 1000 / LIVE_HZ) {
+        if (want !== null && play && (Math.abs(angDiff(want, sv.a)) > 0.03 || now - sv.at > 400) && now - sv.at > 1000 / LIVE_HZ) {
           sv.a = want;
           sv.at = now;
           sendRef.current({ t: "live", d: { k: "a", a: Math.round(want * 1000) / 1000 } });
@@ -1088,7 +1111,7 @@ export function GooSquad({ locale }: { locale: Locale }) {
       let cells = 0;
       for (let k = 0; k < N * N; k++) if (own[k] === team) cells++;
       const v = shownRef.current[meId];
-      return { mode: modeRef.current, me: meId, cells, pending: pend.current?.cells.size ?? -1, predicted: predicted.current, path: ren.current?.paths[meId]?.length ?? -1, trailing: v?.trailing, onLand: !!v && own[cellOf(v.x, v.y)] === team, alive: v?.alive, out: v?.out, x: v?.x, y: v?.y, ang: v?.ang, back: backAt.current };
+      return { mode: modeRef.current, me: meId, cells, pending: pend.current?.cells.size ?? -1, predicted: predicted.current, path: ren.current?.paths[meId]?.length ?? -1, trailing: v?.trailing, onLand: !!v && own[cellOf(v.x, v.y)] === team, alive: v?.alive, out: v?.out, x: v?.x, y: v?.y, ang: v?.ang, back: backAt.current, frozen: me.current.frozen > 0, near: v ? shownRef.current.filter((q) => q.alive && q.id !== meId && Math.hypot(q.x - v.x, q.y - v.y) < 300).length : 0 };
     };
   }, []);
   const playing = phase === "play" && (mode === "solo" || live);

@@ -20,7 +20,9 @@
 import { getConsent, globalPrivacyControl, isIgnored, mustAsk } from "./consent";
 import { reportCopy } from "./copySeen";
 
-type Play = { seq: number; g: string; m: string; op: 0 | 1; st: 0 | 1; r: "" | "finish" | "quit"; ag: 0 | 1; act: number; at: number; dirty: boolean };
+// tp = taps and keys inside the game during the round (how far people get before they leave); mn = left while the start card
+// (a [data-gl-play] button) was still showing
+type Play = { seq: number; g: string; m: string; op: 0 | 1; st: 0 | 1; r: "" | "finish" | "quit"; ag: 0 | 1; act: number; at: number; tp: number; mn: 0 | 1; dirty: boolean };
 type Act = { k: string; g: string };
 
 let on = false;
@@ -102,7 +104,7 @@ function send(final = false) {
     loc: locale,
     views,
     act: Math.round(active),
-    plays: changed.map((p) => ({ seq: p.seq, g: p.g, m: p.m, op: p.op, st: p.st, r: p.r, ag: p.ag, act: Math.round(p.act), at: p.at })),
+    plays: changed.map((p) => ({ seq: p.seq, g: p.g, m: p.m, op: p.op, st: p.st, r: p.r, ag: p.ag, act: Math.round(p.act), at: p.at, tp: p.tp, mn: p.mn })),
     acts: acts.splice(0, 50),
   };
   changed.forEach((p) => (p.dirty = false));
@@ -120,8 +122,12 @@ function beacon(body: unknown) {
   fetch("/api/visit", { method: "POST", headers: { "content-type": "application/json" }, body: s, keepalive: true }).catch(() => {});
 }
 
-function touch() {
+function touch(e: Event) {
   lastInput = Date.now();
+  if (cur && cur.st && !cur.r && cur.tp < 9999 && (e.type === "pointerdown" || e.type === "keydown") && (e.target as Element | null)?.closest?.("[data-player]")) {
+    cur.tp++;
+    cur.dirty = true;
+  }
   if (!human) {
     human = true;
     dirty = true;
@@ -190,8 +196,10 @@ export function startVisit(loc: string) {
   }
   document.addEventListener("visibilitychange", () => document.visibilityState === "hidden" && send(true));
   addEventListener("pagehide", () => {
+    const menu = document.querySelector("[data-player] [data-gl-play]") ? 1 : 0;
     for (const p of plays) if (p.st && !p.r) {
       p.r = "quit";
+      if (p === cur) p.mn = menu;
       p.dirty = true;
     }
     send(true);
@@ -206,7 +214,7 @@ export function visitView() {
 }
 
 function newPlay(g: string, op: 0 | 1, ag: 0 | 1): Play {
-  const p: Play = { seq: ++seq, g, m: "", op, st: 0, r: "", ag, act: 0, at: Math.floor(Date.now() / 1000), dirty: true };
+  const p: Play = { seq: ++seq, g, m: "", op, st: 0, r: "", ag, act: 0, at: Math.floor(Date.now() / 1000), tp: 0, mn: 0, dirty: true };
   plays.push(p);
   if (plays.length > 60) plays.shift();
   cur = p;

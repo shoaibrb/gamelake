@@ -175,6 +175,9 @@
   "src/games/huddleup/strings.ts": [
    "ALL"
   ],
+  "src/games/isolation/strings.ts": [
+   "isoStrings"
+  ],
   "src/games/janggi/strings.ts": [
    "jgStrings"
   ],
@@ -290,6 +293,9 @@
    "scrambleStrings"
   ],
   "src/games/seesaw/strings.ts": [
+   "ALL"
+  ],
+  "src/games/shadowtag/strings.ts": [
    "ALL"
   ],
   "src/games/shared/AudioMenu.tsx": [

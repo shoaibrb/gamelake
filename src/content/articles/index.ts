@@ -26,6 +26,7 @@ import huddleUpHowToPlay from "./en/how-to-play-huddle-up";
 import gooSquadHowToPlay from "./en/how-to-play-goo-squad";
 import kiteFightHowToPlay from "./en/how-to-play-kite-fight";
 import fireflyChoirHowToPlay from "./en/how-to-play-firefly-choir";
+import shadowTagHowToPlay from "./en/how-to-play-shadow-tag";
 import spotDiffHowToPlay from "./en/how-to-play-spot-the-difference";
 import hiddenHowToPlay from "./en/how-to-play-hidden-objects";
 import stopHowToPlay from "./en/how-to-play-categories-game";
@@ -33,6 +34,7 @@ import stopIdeas from "./en/categories-game-ideas";
 import stopAnswers from "./en/categories-game-answers";
 import cbnHowToPlay from "./en/how-to-play-color-by-number";
 import linesHowToPlay from "./en/how-to-play-color-lines";
+import isolationHowToPlay from "./en/how-to-play-isolation";
 import okey101HowToPlay from "./en/how-to-play-101-okey";
 import dashHowToPlay from "./en/how-to-play-three-legged-dash";
 import starBattleSolve from "./en/how-to-solve-star-battle";
@@ -311,6 +313,7 @@ export const articles: Article[] = [
   gooSquadHowToPlay,
   kiteFightHowToPlay,
   fireflyChoirHowToPlay,
+  shadowTagHowToPlay,
   spotDiffHowToPlay,
   hiddenHowToPlay,
   stopHowToPlay,
@@ -318,6 +321,7 @@ export const articles: Article[] = [
   stopAnswers,
   cbnHowToPlay,
   linesHowToPlay,
+  isolationHowToPlay,
   okey101HowToPlay,
   dashHowToPlay,
   tsumeShogi,

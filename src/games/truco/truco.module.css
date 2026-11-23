@@ -149,7 +149,7 @@
   display: flex;
   justify-content: center;
   gap: 10px;
-  min-height: 116px;
+  min-height: 132px;
 }
 .handCard {
   padding: 0;
@@ -302,75 +302,35 @@
   color: #10252e;
 }
 
-/* ---- the cards ---- */
+/* ---- the cards: the Neapolitan pictures (shared/napoletane), 1 : 1.7 ---- */
 .face,
 .back {
   position: relative;
-  display: grid;
-  place-items: center;
+  display: block;
   width: 74px;
-  height: 108px;
-  border-radius: 10px;
+  aspect-ratio: 100 / 170;
+  border-radius: 8px;
+  overflow: hidden;
+  flex: none;
   box-shadow:
     0 3px 0 rgba(0, 0, 0, 0.22),
     0 6px 12px rgba(0, 0, 0, 0.25);
 }
 .face {
-  background: linear-gradient(170deg, #fffdf6, #f1e9d6);
-  color: #1d3b48;
+  background: #f1e9d4;
 }
-.face[data-suit="0"] {
-  color: #2c6f8a;
-}
-.face[data-suit="1"] {
-  color: #7a4a1e;
-}
-.face[data-suit="2"] {
-  color: #9a6a00;
-}
-.face[data-suit="3"] {
-  color: #b23a2e;
-}
-.num {
+.face svg {
   position: absolute;
-  top: 6px;
-  left: 8px;
-  font: 800 18px/1 var(--font-display);
-}
-.numLow {
-  top: auto;
-  left: auto;
-  bottom: 6px;
-  right: 8px;
-  rotate: 180deg;
-}
-.pip {
-  display: grid;
-  place-items: center;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 .back {
-  background:
-    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.08) 0 6px, rgba(255, 255, 255, 0) 6px 12px),
-    linear-gradient(170deg, #1f8a84, #136763);
-  box-shadow:
-    inset 0 0 0 3px rgba(255, 255, 255, 0.18),
-    0 3px 0 rgba(0, 0, 0, 0.22);
+  background: #ece4ce url("/cards/napoletane/back.webp") center / cover no-repeat;
 }
 .small {
   width: 44px;
-  height: 64px;
-  border-radius: 7px;
-}
-.small .num {
-  top: 4px;
-  left: 5px;
-  font-size: 13px;
-}
-.small .numLow {
-  top: auto;
-  left: auto;
-  bottom: 4px;
-  right: 5px;
+  border-radius: 6px;
 }
 
 @media (max-width: 520px) {
@@ -381,7 +341,6 @@
   }
   .face:not(.small) {
     width: 62px;
-    height: 90px;
   }
   .trick {
     min-height: 0;
@@ -393,14 +352,12 @@
   }
   .small {
     width: 38px;
-    height: 56px;
   }
   .oppHand {
     min-height: 0;
   }
   .oppHand .small {
     width: 30px;
-    height: 44px;
   }
   .hand {
     min-height: 96px;
@@ -426,31 +383,18 @@
   .face:not(.small),
   .back:not(.small) {
     width: clamp(74px, 12cqw, 124px);
-    height: clamp(108px, 17.5cqw, 181px);
-    border-radius: 12px;
-  }
-  .face:not(.small) .num {
-    font-size: clamp(18px, 2.6cqw, 28px);
-  }
-  .face:not(.small) .pip svg {
-    width: clamp(34px, 6cqw, 62px);
-    height: clamp(34px, 6cqw, 62px);
+    border-radius: 10px;
   }
   .small {
     width: clamp(44px, 7.2cqw, 76px);
-    height: clamp(64px, 10.5cqw, 111px);
-  }
-  .small .pip svg {
-    width: clamp(22px, 3.6cqw, 40px);
-    height: clamp(22px, 3.6cqw, 40px);
   }
   .hand {
-    min-height: clamp(116px, 19cqw, 200px);
+    min-height: clamp(130px, 21cqw, 220px);
   }
   .trick {
     min-height: clamp(150px, 24cqw, 260px);
   }
   .slot {
-    min-height: clamp(64px, 11cqw, 120px);
+    min-height: clamp(76px, 13cqw, 140px);
   }
 }

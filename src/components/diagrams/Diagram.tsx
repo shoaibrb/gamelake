@@ -61,6 +61,7 @@ import { Dash, Huddle } from "./CoopDiagrams";
 import { Goo } from "./GooDiagram";
 import { Kites } from "./KiteDiagram";
 import { Fireflies } from "./FireflyDiagram";
+import { Shadows } from "./ShadowDiagram";
 import { SpotDiff } from "./SpotDiffDiagram";
 import { Hidden } from "./HiddenDiagram";
 import { Flags } from "./FlagsDiagram";
@@ -3680,6 +3681,8 @@ export function Diagram({
       return <Kites d={spec} alt={alt} />;
     case "firefly":
       return <Fireflies d={spec} alt={alt} />;
+    case "shadow":
+      return <Shadows d={spec} alt={alt} />;
     case "spotdiff":
       return <SpotDiff d={spec} alt={alt} />;
     case "hidden":

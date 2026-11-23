@@ -14,7 +14,11 @@
 import { deviceSummary } from "./contributions";
 
 /** Columns added after the first release (each ALTER fails harmlessly once it has run). */
-export const INSIGHTS_MIGRATIONS = [`ALTER TABLE visits ADD COLUMN landing TEXT NOT NULL DEFAULT ''`];
+export const INSIGHTS_MIGRATIONS = [
+  `ALTER TABLE visits ADD COLUMN landing TEXT NOT NULL DEFAULT ''`,
+  `ALTER TABLE rounds ADD COLUMN taps INTEGER NOT NULL DEFAULT 0`,
+  `ALTER TABLE rounds ADD COLUMN menu INTEGER NOT NULL DEFAULT 0`,
+];
 
 export const INSIGHTS_SCHEMA = [
   `CREATE TABLE IF NOT EXISTS visits (
@@ -35,6 +39,7 @@ export const INSIGHTS_SCHEMA = [
     day TEXT NOT NULL, game TEXT NOT NULL, mode TEXT NOT NULL DEFAULT '',
     opened INTEGER NOT NULL DEFAULT 0, started INTEGER NOT NULL DEFAULT 0, result TEXT NOT NULL DEFAULT '',
     again INTEGER NOT NULL DEFAULT 0, active_s INTEGER NOT NULL DEFAULT 0, at INTEGER NOT NULL,
+    taps INTEGER NOT NULL DEFAULT 0, menu INTEGER NOT NULL DEFAULT 0,
     PRIMARY KEY (sid, seq)
   )`,
   `CREATE INDEX IF NOT EXISTS rounds_day ON rounds (day, game)`,
@@ -76,7 +81,7 @@ export async function countFiltered(db: D1Database, kind: string) {
 
 type VisitBody = {
   sid?: string; c?: number; uid?: string; h?: number; staff?: number; src?: string; lp?: string; loc?: string; views?: number; act?: number;
-  plays?: { seq: number; g: string; m: string; op: number; st: number; r: string; ag: number; act: number; at: number }[];
+  plays?: { seq: number; g: string; m: string; op: number; st: number; r: string; ag: number; act: number; at: number; tp?: number; mn?: number }[];
   acts?: { k: string; g: string }[];
 };
 
@@ -142,12 +147,12 @@ export async function recordVisit(db: D1Database, req: Request, country: string,
     stmts.push(
       db
         .prepare(
-          `INSERT INTO rounds (sid, seq, day, game, mode, opened, started, result, again, active_s, at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+          `INSERT INTO rounds (sid, seq, day, game, mode, opened, started, result, again, active_s, at, taps, menu) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
            ON CONFLICT(sid, seq) DO UPDATE SET mode = CASE WHEN excluded.mode <> '' THEN excluded.mode ELSE mode END, started = MAX(started, excluded.started),
              result = CASE WHEN result = 'finish' THEN 'finish' WHEN excluded.result <> '' THEN excluded.result ELSE result END,
-             active_s = MAX(active_s, excluded.active_s)`,
+             active_s = MAX(active_s, excluded.active_s), taps = MAX(taps, excluded.taps), menu = excluded.menu`,
         )
-        .bind(sid, seq, dayOf(at), p.g, typeof p.m === "string" ? p.m.slice(0, 16) : "", p.op ? 1 : 0, p.st ? 1 : 0, r, p.ag ? 1 : 0, Math.max(0, Math.min(86400, Number(p.act) | 0)), at),
+        .bind(sid, seq, dayOf(at), p.g, typeof p.m === "string" ? p.m.slice(0, 16) : "", p.op ? 1 : 0, p.st ? 1 : 0, r, p.ag ? 1 : 0, Math.max(0, Math.min(86400, Number(p.act) | 0)), at, Math.max(0, Math.min(9999, Number(p.tp) | 0)), p.mn ? 1 : 0),
     );
   }
   for (const a of (Array.isArray(b.acts) ? b.acts : []).slice(0, 50)) {
@@ -388,12 +393,17 @@ export async function gameInsights(db: D1Database, game: string, range: number) 
   const { all, first } = runner(db);
   const g = `${RV} AND r.game = ?`;
   const [kpi, prev, perDay, modes, wins, hours, countries, devices, locales, sources, acts, errors, top, rank, median] = await Promise.all([
-    first<{ players: number; rounds: number; finished: number; opened: number; again: number; left: number; q1: number; q5: number; qlong: number; back: number; countries: number }>(
+    first<{ players: number; rounds: number; finished: number; opened: number; again: number; left: number; q1: number; q5: number; qlong: number; back: number; countries: number; qmenu: number; qt2: number; qt10: number; qt11: number; qtap: number }>(
       `SELECT COUNT(DISTINCT CASE WHEN r.started = 1 THEN ${WHO} END) AS players, SUM(r.started) AS rounds, SUM(r.result = 'finish') AS finished,
               SUM(r.opened) AS opened, SUM(r.again) AS again, SUM(r.opened = 1 AND r.started = 0) AS left,
               SUM(r.started = 1 AND r.result <> 'finish' AND r.active_s < 60) AS q1,
               SUM(r.started = 1 AND r.result <> 'finish' AND r.active_s >= 60 AND r.active_s < 300) AS q5,
               SUM(r.started = 1 AND r.result <> 'finish' AND r.active_s >= 300) AS qlong,
+              SUM(r.result = 'quit' AND r.menu = 1) AS qmenu,
+              SUM(r.result = 'quit' AND r.menu = 0 AND r.taps > 0 AND r.taps <= 2) AS qt2,
+              SUM(r.result = 'quit' AND r.menu = 0 AND r.taps > 2 AND r.taps <= 10) AS qt10,
+              SUM(r.result = 'quit' AND r.menu = 0 AND r.taps > 10) AS qt11,
+              SUM(r.result = 'quit' AND (r.menu = 1 OR r.taps > 0)) AS qtap,
               COUNT(DISTINCT CASE WHEN r.started = 1 THEN v.country END) AS countries,
               (SELECT COUNT(*) FROM (SELECT ${WHO} AS who FROM rounds r JOIN visits v ON v.sid = r.sid WHERE ${REAL} AND r.day >= ?1 AND r.game = ?2 AND r.started = 1
                  GROUP BY who HAVING COUNT(DISTINCT r.day) >= 2)) AS back

@@ -3,6 +3,7 @@
  * API is unreachable the games keep working exactly as before on the device.
  */
 import { visitFinish } from "./visit";
+import { setIgnored } from "./consent";
 import { track } from "./track";
 import {
   absorbProgress,
@@ -65,6 +66,8 @@ export function getAccount(): Stored | null {
 }
 function setAccount(a: Stored | null) {
   write(KEY, a);
+  // a team member's devices are never counted in analytics, wherever they sign in (Admin › Overview can undo it per device)
+  if (a?.user?.staff) setIgnored(true);
   if (typeof window !== "undefined")
     window.dispatchEvent(new Event(ACCOUNT_EVENT));
 }

@@ -25,6 +25,9 @@ import { HomeSpotlight, type SpotGame } from "./HomeSpotlight";
 import { pickSpot, TWO_PLUS } from "@/lib/homeSpotlight";
 import { soloGame } from "@/lib/homeSettings";
 import { popularIds } from "@/lib/popular";
+import { christmasPath, christmasSeason, christmasWords } from "@/lib/christmas";
+import { newYearPath, newYearWords } from "@/lib/newyear";
+import { IntentLink } from "./IntentLink";
 import s from "./site.module.css";
 
 /** Games with a same-device mode (two or more people on one screen). */
@@ -129,7 +132,33 @@ export function HomeView({ locale }: { locale: Locale }) {
               <JoinWithCode locale={locale} />
             </div>
           }
-          spotlight={<HomeSpotlight locale={locale} first={firstSpot} info={spotInfo} total={games.length} popular={popularIds} />}
+          spotlight={
+            <>
+              {/* From 1 December the visitor's own date (seasonScript: <html data-xmas>, from 26 Dec data-nye) puts the season's
+                  page first on home; builds after the season leave it out (christmasSeason) */}
+              {christmasSeason() && (
+                <>
+                  <IntentLink href={christmasPath(locale)} className={`${s.homeSeason} ${s.homeXmas}`}>
+                    <span aria-hidden="true">🎄</span>
+                    <span>
+                      <b>{christmasWords[locale].nav}</b>
+                      <small>{christmasWords[locale].description}</small>
+                    </span>
+                    <span aria-hidden="true">→</span>
+                  </IntentLink>
+                  <IntentLink href={newYearPath(locale)} className={`${s.homeSeason} ${s.homeNye}`}>
+                    <span aria-hidden="true">🎆</span>
+                    <span>
+                      <b>{newYearWords[locale].nav}</b>
+                      <small>{newYearWords[locale].description}</small>
+                    </span>
+                    <span aria-hidden="true">→</span>
+                  </IntentLink>
+                </>
+              )}
+              <HomeSpotlight locale={locale} first={firstSpot} info={spotInfo} total={games.length} popular={popularIds} />
+            </>
+          }
         />
 
         {/* a few lines saying what the site is (AdSense prep, 23 Nov 2026): plain text under the games, not in the way */}

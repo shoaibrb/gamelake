@@ -19,7 +19,7 @@ const UPRIGHT = new Set([
   "karuta",
   "crossword", "2048", "blockpuzzle", "nonograms", "wordchain", "stop", "colorbynumber", "colorlines", "maze", "sudoku", "chess", "checkers", "bubbleshooter",
   "penalty", "tictactoe", "wordguess", "wordquad", "flags", "wordsearch", "scramble", "groups", "wordladder", "battleship", "ludo",
-  "chinesecheckers", "yutnori", "janggi", "shogi", "go", "connect4", "reversi", "brickbreaker", "pinball", "airhockey", "pingpong", "tabletennis", "whackamole", "spacerocks", "rivercrossing", "snake", "yatzy", "morris", "dotsandboxes",
+  "chinesecheckers", "yutnori", "janggi", "shogi", "go", "connect4", "reversi", "isolation", "brickbreaker", "pinball", "airhockey", "pingpong", "tabletennis", "whackamole", "spacerocks", "rivercrossing", "snake", "yatzy", "morris", "dotsandboxes",
   "farkle", "shutthebox", "bingo",
   "minesweeper", "xmasquiz", "mapquiz", "typing",
 ]);
@@ -58,6 +58,7 @@ const Typing = dynamic(() => withSlices(import("@/games/typing/Typing")).then((m
 const WordChain = dynamic(() => withSlices(import("@/games/wordchain/WordChain")).then((m) => m.WordChain));
 const Stop = dynamic(() => withSlices(import("@/games/stop/Stop")).then((m) => m.Stop));
 const ColorByNumber = dynamic(() => withSlices(import("@/games/colorbynumber/ColorByNumber")).then((m) => m.ColorByNumber));
+const Isolation = dynamic(() => withSlices(import("@/games/isolation/Isolation")).then((m) => m.Isolation));
 const ColorLines = dynamic(() => withSlices(import("@/games/colorlines/ColorLines")).then((m) => m.ColorLines));
 const Maze = dynamic(() => withSlices(import("@/games/maze/Maze")).then((m) => m.Maze));
 const YutNori = dynamic(() => withSlices(import("@/games/yutnori/YutNori")).then((m) => m.YutNori));
@@ -132,6 +133,7 @@ const Heartstring = dynamic(() => withSlices(import("@/games/heartstring/Heartst
 const CinderCove = dynamic(() => withSlices(import("@/games/cindercove/CinderCove")).then((m) => m.CinderCove));
 const GooSquad = dynamic(() => withSlices(import("@/games/goosquad/GooSquad")).then((m) => m.GooSquad));
 const KiteFight = dynamic(() => withSlices(import("@/games/kitefight/KiteFight")).then((m) => m.KiteFight));
+const ShadowTag = dynamic(() => withSlices(import("@/games/shadowtag/ShadowTag")).then((m) => m.ShadowTag));
 const FireflyChoir = dynamic(() => withSlices(import("@/games/fireflychoir/FireflyChoir")).then((m) => m.FireflyChoir));
 const HuddleUp = dynamic(() => withSlices(import("@/games/huddleup/HuddleUp")).then((m) => m.HuddleUp));
 const ThreeLegged = dynamic(() => withSlices(import("@/games/threelegged/ThreeLegged")).then((m) => m.ThreeLegged));
@@ -178,6 +180,8 @@ export function GameSwitch({ id, locale, v, deck, fallback }: { id: string; loca
         <Gomoku locale={locale} />
       ) : id === "snake" ? (
         <Snake locale={locale} />
+      ) : id === "isolation" ? (
+        <Isolation locale={locale} />
       ) : id === "reversi" ? (
         <Reversi locale={locale} />
       ) : id === "chess" ? (
@@ -312,6 +316,8 @@ export function GameSwitch({ id, locale, v, deck, fallback }: { id: string; loca
         <KiteFight locale={locale} />
       ) : id === "fireflychoir" ? (
         <FireflyChoir locale={locale} />
+      ) : id === "shadowtag" ? (
+        <ShadowTag locale={locale} />
       ) : id === "huddleup" ? (
         <HuddleUp locale={locale} />
       ) : id === "threelegged" ? (

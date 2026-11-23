@@ -1006,15 +1006,43 @@ const de: GuideSet = {
         ["Kann ich online mit Freunden spielen?", "Ja. Wähle Online und lade Freunde mit Link oder Code ein, oder nutze das schnelle Spiel. Jede und jeder steuert ein Bein eines Paars am eigenen Gerät."],
       ],
     },
+    shadowtag: {
+      intro:
+        "Shadow Tag ist ein kostenloses io-Fangspiel für 16 Spieler direkt im Browser, und jeder spielt für sich. Die Sonne zieht über einen Schulhof, und jeder Spieler wirft einen Schatten von ihr weg: lang am Morgen und bei Sonnenuntergang, kurz am Mittag und länger, je größer du bist. Leg deinen Schatten auf einen Gegner, und sein Leuchten fließt zu dir. Hältst du einen kleineren Spieler einen Moment ganz in deinem Schatten, ist er abgeschlagen und die Hälfte seines Leuchtens gehört dir. Baumschatten ist sicher, und nachts kann niemand abgeschlagen werden. Spiel jetzt und du landest auf einem Hof, auf dem schon gespielt wird, oder öffne einen Partyraum und lade Freunde ein. Kein Timer, kein Download, keine Anmeldung.",
+      howTo: [
+        "Steuere mit der Maus, den Pfeiltasten oder WASD. Am Handy ziehst du irgendwo auf dem Hof, und du rennst in diese Richtung.",
+        "Lauf über die Sonnenfunken auf dem Hof, um sie einzusammeln. Jeder bringt Leuchten, und mehr Leuchten macht dich größer.",
+        "Schau auf die Sonne oben am Bildschirm. Schatten zeigen von ihr weg: morgens nach Westen, mittags nach Norden, bei Sonnenuntergang nach Osten, und am Anfang und Ende des Tages sind sie am längsten.",
+        "Stell dich so hin, dass dein Schatten auf einem anderen Spieler liegt, dann fließt sein Leuchten zu dir. Ist ein kleinerer Spieler einen Moment ganz in deinem Schatten, ist er abgeschlagen und du bekommst die Hälfte seines Leuchtens.",
+        "Halte dich aus den Schatten der Größeren heraus. Liegt einer ganz auf dir, füllt sich ein Ring um dich: Sprinte hinaus, bevor er sich schließt, oder lauf in den Schatten eines Baums, wo dir nichts etwas abzieht oder dich abschlägt.",
+        "Sprinte mit der Leertaste, einem Klick oder dem runden Sprint-Knopf am Handy. Er ist kurz und braucht einen Moment, bis er wieder bereit ist: zum Entkommen oder zum Erwischen.",
+        "Wirst du abgeschlagen, siehst du deine Endkarte: dein hellstes Leuchten, wie viele du abgeschlagen hast, deinen besten Platz und deine Zeit in der Sonne.",
+      ],
+      tips: [
+        "Jage bei Sonnenauf- und -untergang. Lange Schatten reichen weit: Dann erwischen die Großen die Kleinen, und dann solltest du dich verstecken, wenn du klein bist.",
+        "Mittags kannst du gefahrlos im Freien Funken sammeln: Die Schatten sind kurz, und es ist schwer, jemanden zu erwischen.",
+        "Nur ein Größerer kann dich abschlagen, aber jeder Schatten zieht dir Leuchten ab. Bleib neben anderen nicht stehen.",
+        "Baumschatten wandert mit der Sonne. Schau, wo er gerade liegt, bevor du hinrennst.",
+        "Sehr viel Leuchten rieselt langsam als Funken hinter dir heraus. Bleib in Bewegung und erwisch weiter, um oben zu bleiben.",
+      ],
+      faq: [
+        ["Was ist Shadow Tag?", "Shadow Tag ist ein Browser-io-Spiel für 16 Spieler, in dem die Schatten fangen. Dein Schatten zieht jedem das Leuchten ab, auf dem er liegt, und der Schatten eines Größeren kann einen Kleineren abschlagen."],
+        ["Spielt man in Teams?", "Nein. Jeder spielt für sich. Hops besetzt die freien Plätze unter gewöhnlichen Namen, so ist der Hof immer voll."],
+        ["Warum kann ich keinen Größeren abschlagen?", "Zum Abschlagen muss der andere Spieler ganz in deinem Schatten sein, und ein Schatten ist nur ein wenig breiter als der Spieler, der ihn wirft. Leuchten abziehen kannst du einem Größeren trotzdem."],
+        ["Was passiert nachts?", "Am Ende jedes Tages geht die Sonne für ein paar Sekunden unter. Nachts gibt es keine Schatten, also zieht niemand etwas ab und niemand wird abgeschlagen; dann beginnt ein neuer Morgen."],
+        ["Wie spiele ich mit Freunden?", "Wähle Partyraum, lade Freunde mit dem Link oder Code ein und leg fest, wie viele Plätze für Menschen sind. Alle rennen auf demselben Hof, und Hops spielt die freien Plätze."],
+        ["Ist Shadow Tag kostenlos?", "Ja. Es läuft kostenlos im Browser auf Handy, Tablet und Computer, ohne Download und ohne Anmeldung. Melde dich an, um dein hellstes Leuchten auf die Bestenliste zu bringen."],
+      ],
+    },
     fireflychoir: {
       intro:
-        "Firefly Choir ist ein kostenloses Rhythmus-io-Spiel für 16 Spieler direkt im Browser. Du führst einen Chor aus Glühwürmchen durch einen ummauerten Garten um Mitternacht, und der ganze Garten hält einen Takt. Blink im Takt und dein Chor singt: Ein Lichtring breitet sich aus und alle wilden Glühwürmchen darin schließen sich dir an. Blink weiter im Takt für eine Serie, denn je länger sie ist, desto stärker dein Lied, und ein stärkeres Lied nahe einem anderen Chor holt dir einige seiner Glühwürmchen. Blinkst du neben dem Takt, reißt die Serie und du verlierst einen Schlag: Das Timing gewinnt, nicht das Tempo. Spiel los und du landest in einem Garten, der schon läuft, oder öffne einen Partyraum und lade Freunde ein. Ohne Zeitlimit, ohne Download, ohne Anmeldung.",
+        "Firefly Choir ist ein kostenloses Rhythmus-io-Spiel für 16 Spieler direkt im Browser. Du führst einen Chor aus Glühwürmchen durch einen ummauerten Garten um Mitternacht, und der ganze Garten hält einen Takt. Blink im Takt und dein Chor singt: Ein Lichtring breitet sich aus und alle wilden Glühwürmchen darin schließen sich dir an. Blink weiter im Takt für eine Serie, denn je länger sie ist, desto stärker dein Lied, und ein stärkeres Lied nahe einem anderen Chor holt dir einige seiner Glühwürmchen. Blinkst du neben dem Takt, verliert die Serie eine Stufe und du bist kurz stumm: Das Timing gewinnt, nicht das Tempo. Spiel los und du landest in einem Garten, der schon läuft, oder öffne einen Partyraum und lade Freunde ein. Ohne Zeitlimit, ohne Download, ohne Anmeldung.",
       howTo: [
         "Steuer dein vorderstes Glühwürmchen mit der Maus, den Pfeiltasten oder WASD. Am Handy ziehst du irgendwo im Garten und dein Chor dreht in diese Richtung.",
         "Hör auf den Takt oder schau auf den gepunkteten Ring um deinen Chor: Er schließt sich bei jedem Schlag um dich, und die Punkte unten zählen die Schläge jeder Phrase.",
         "Blink im Takt mit der Leertaste, einem Klick oder dem runden Blinken-Knopf am Handy. Dein Chor singt und alle wilden Glühwürmchen im Lichtring kommen dazu.",
         "Blink Schlag für Schlag für eine Serie. Jedes Blinken im Takt spielt einen höheren Ton, dein Ring reicht weiter und dein Lied wird stärker.",
-        "Sing nahe einem anderen Chor mit einem stärkeren Lied und einige seiner Glühwürmchen wechseln die Seite. Ein Blinken neben dem Takt beendet die Serie und macht dich einen Schlag lang stumm, und ein Chor, der nicht mehr singt, löst sich langsam auf.",
+        "Sing nahe einem anderen Chor mit einem stärkeren Lied und einige seiner Glühwürmchen wechseln die Seite. Ein Blinken neben dem Takt kostet die Serie eine Stufe und macht dich kurz stumm, und ein Chor, der nicht mehr singt, löst sich langsam auf.",
         "Wirst du übertönt, wenn dein Chor fast leer ist, zerstreut er sich und du siehst deine Übersicht: deinen größten Chor, wie viel Garten du erleuchtet hast, deine beste Serie und deine Zeit.",
       ],
       tips: [
@@ -1026,7 +1054,7 @@ const de: GuideSet = {
       ],
       faq: [
         ["Was ist Firefly Choir?", "Firefly Choir ist ein io-Browserspiel, das im Takt gespielt wird. Jeder führt einen Chor aus Glühwürmchen, und Blinken im Takt ist der Weg, mehr zu sammeln und anderen Chören welche abzunehmen."],
-        ["Hilft schnelles Tippen?", "Nein. Ein Blinken neben dem Takt beendet deine Serie und macht dich stumm, bis der nächste Schlag vorbei ist. Gleichmäßiges Timing gewinnt immer."],
+        ["Hilft schnelles Tippen?", "Nein. Ein Blinken neben dem Takt kostet deine Serie eine Stufe und macht dich kurz stumm. Gleichmäßiges Timing gewinnt immer."],
         ["Wie viele spielen in einem Garten?", "Sechzehn Chöre. Leute kommen jederzeit dazu und Hops führt jeden freien Chor, also ist der Garten immer voll."],
         ["Wie spiele ich mit Freunden?", "Wähl Partyraum, lade Freunde per Link oder Code ein und leg fest, wie viele Plätze für Menschen sind. Jeder führt seinen eigenen Chor."],
         ["Ist Firefly Choir kostenlos?", "Ja. Es ist kostenlos im Browser auf Handy, Tablet und Computer, ohne Download und ohne Anmeldung. Melde dich an, um deinen größten Chor auf die Bestenliste zu bringen."],
@@ -1577,6 +1605,29 @@ const de: GuideSet = {
         ["Ist es kostenlos?", "Ja. Du spielst kostenlos im Browser, auf Handy oder Computer, ohne Download."],
         ["Kann ich Vier in einer Reihe online mit Freunden spielen?", "Ja. Wähle Online und dann Mit Freund spielen und schick den Link per Nachricht. Dein Freund tippt darauf, und das Spiel startet auf seinem Handy oder Computer. Schnelles Spiel sucht dir einen zufälligen Gegner, und deine Siege gegen echte Menschen kommen in die Online-Bestenliste."],
         ["Brauche ich ein Konto, um online zu spielen?", "Nein. Es ist kostenlos und ohne Anmeldung: GameLake gibt jedem Spieler automatisch einen Gastnamen. Einen offenen Chat gibt es nicht, nur ein paar freundliche Emojis. Ein Konto kannst du später anlegen, wenn du deinen Fortschritt auf einem anderen Gerät behalten willst."],
+      ],
+    },
+    isolation: {
+      intro:
+        "Spiel Isolation kostenlos online, das Brettspiel, das man in der Türkei als Abluka kennt. Jeder Zug hat zwei Schritte: Zieh deine Figur ein Feld in eine der acht Richtungen und sperre dann ein leeres Feld für den Rest des Spiels. Das Brett wird mit jedem Zug kleiner, und wer am Zug nicht mehr ziehen kann, verliert. Spiel gegen Hops auf Leicht, Normal oder Schwer, zu zweit am selben Bildschirm oder online per Link. Ein Match geht über einen Satz oder Best of 3 oder 5.",
+      howTo: [
+        "Das Brett hat 7 × 7 glasierte Fliesen. Deine türkise Figur startet in der Mitte der unteren Reihe, die kobaltblaue in der Mitte der oberen.",
+        "Wenn du dran bist, tippe auf einen der türkisen Ringe, um deine Figur ein Feld zu ziehen: waagerecht, senkrecht oder diagonal auf ein freies Feld ohne die andere Figur.",
+        "Tippe dann auf ein beliebiges leeres Feld, um es zu sperren. Ein Terrakotta-Stopfen füllt es, und niemand kann es mehr betreten.",
+        "Hat der Spieler am Zug kein freies Feld mehr neben seiner Figur, ist er eingesperrt und verliert den Satz. Gewinne genug Sätze für das Match.",
+      ],
+      tips: [
+        "Bleib am Anfang nah an der Mitte. Im offenen Feld hast du bis zu acht Auswege, am Rand fünf, in einer Ecke nur drei.",
+        "Sperre dort, wo es wehtut: Das beste Feld liegt meist direkt neben der anderen Figur, eines, das sie zur Flucht bräuchte.",
+        "Zähl für beide Seiten. Schau vor dem Zug, wie viele Auswege dir bleiben und wie viele dein Gegner nach deiner Sperre noch hat.",
+        "Achte auf Mauern. Wenn die Stopfen das Brett in zwei Teile trennen, gewinnt meist, wer im größeren Teil steht.",
+      ],
+      faq: [
+        ["Was ist Abluka?", "Abluka ist der türkische Name dieses Spiels, jahrelang als Holzbrettspiel verkauft: zwei Figuren auf einem kleinen Brett, ein Schritt und eine Sperre pro Zug, bis einer umzingelt ist. Bekannt ist es auch als Isolation."],
+        ["Ziehen die Figuren wie eine Dame?", "Nein. Hier zieht jede Figur pro Zug genau ein Feld in eine der acht Richtungen, wie bei Abluka."],
+        ["Kann es unentschieden enden?", "Nein. Jeder Zug nimmt ein Feld weg, also ist am Ende immer jemand eingesperrt. Sperrt ein Zug beide Figuren ein, gewinnt, wer ihn gemacht hat."],
+        ["Wie stark ist Hops?", "Auf Leicht zieht und sperrt er ohne viel Plan, auf Normal schaut er einen Zug voraus, auf Schwer rechnet er mehrere Züge. Tippe auf Zeig's mir für seinen besten Zug; das Spiel zählt dann als Übung."],
+        ["Kann ich online mit Freunden spielen?", "Ja. Wähle Online, dann Mit Freund spielen, und schick den Link. Schnelles Spiel findet jemanden, der gerade sucht. Deine Figur steht auf deinem Bildschirm immer unten."],
       ],
     },
     reversi: {

@@ -379,7 +379,25 @@
     return scene(K, F.okey101, o, { light: [200, 110] });
   };
   /* Italian and Spanish cards: covers.js's itCard3 / spCard / itBack (with their own thick edges). */
-  const IT = (x, y, w, s, nn, rot = 0, glow = null) => itCard3(x, y, w, s, nn, rot, glow, 6);
+  /* The real Neapolitan cards the games show (British Museum 1875,1211.172-211, public domain; public/cards/napoletane):
+     the picture in a rounded card with a thick paper edge. Suits b c d s = batons, cups, coins, swords. */
+  const NAP = "../../public/cards/napoletane/";
+  const NSUIT = { d: 0, c: 1, s: 2, b: 3 };
+  const napCard = (x, y, w, file, rot = 0, glow = null, d = 6) => {
+    const h = w * 1.7, r = w * 0.08, id = `np${Math.random().toString(36).slice(2, 8)}`;
+    let o = `<g transform="rotate(${rot} ${R(x + w / 2)} ${R(y + h / 2)})">`;
+    if (glow) o += glowAt(x + w / 2, y + h / 2, w * 0.8, glow, 0.55, 18);
+    o += `<rect x="${x + 2}" y="${y + d}" width="${w}" height="${R(h)}" rx="${R(r)}" fill="#8F7646"/><rect x="${x + 1}" y="${y + d / 2}" width="${w}" height="${R(h)}" rx="${R(r)}" fill="#D8C08A"/>`;
+    o += `<clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${R(h)}" rx="${R(r)}"/></clipPath>`;
+    o += `<image href="${NAP}${file}.webp" x="${x}" y="${y}" width="${w}" height="${R(h)}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id})"/>`;
+    o += `<rect x="${x}" y="${y}" width="${w}" height="${R(h)}" rx="${R(r)}" fill="none" stroke="#B9A377" stroke-width=".8"/>`;
+    if (glow) o += `<rect x="${x - 3}" y="${y - 3}" width="${w + 6}" height="${R(h + 6)}" rx="${R(r + 3)}" fill="none" stroke="${glow}" stroke-width="4"/>`;
+    return o + `</g>`;
+  };
+  const IT = (x, y, w, s, nn, rot = 0, glow = null) => napCard(x, y, w, `${NSUIT[s]}${nn}`, rot, glow);
+  const itBack = (x, y, w, rot = 0) => napCard(x, y, w, "back", rot, null, 4);
+  /** Truco's Spanish cards on the same deck: swords and clubs are the Neapolitan swords and batons, 1–7 the same numbers. */
+  const spCard = (x, y, w, n, suit, rot = 0) => napCard(x, y - 10, w, `${suit === 0 ? 2 : 3}${n}`, rot);
   // Scopa: the settebello sweeps the 3 and the 4 off the table
   C.scopa = () => {
     const K = kit();

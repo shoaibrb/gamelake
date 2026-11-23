@@ -44,6 +44,7 @@ import {
 import { scopaStrings } from "./strings";
 import sh from "../shared/shell.module.css";
 import s from "./scopa.module.css";
+import { warmDeck } from "../shared/napoletane/deck";
 
 type Mode = "easy" | "medium" | "hard" | "online";
 type Save = { mode: Mode; m: Match; coached: boolean };
@@ -103,6 +104,7 @@ const sound = {
 };
 
 export function Scopa({ locale }: { locale: Locale }) {
+  useEffect(() => warmDeck(), []);
   const c = chrome(locale);
   const v = vsStrings[locale];
   const t = scopaStrings[locale];
@@ -498,6 +500,9 @@ export function Scopa({ locale }: { locale: Locale }) {
   }, [sel, m]);
   const cand = useMemo(() => new Set(open.flat().filter((x) => !sel?.take.includes(x))), [open, sel]);
 
+  /** "Your 7 takes 3 + 4 or 7": every capture still open for the card picked in the hand. */
+  const takeLine = sel && open.length ? t.takeLine(String(rankOf(sel.card)), open.map((o) => o.map((x) => rankOf(x)).join(" + "))) : "";
+
   const onTable = (card: Card) => {
     if (!sel || !myTurn || !cand.has(card)) return;
     const take = sel.take.concat([card]);
@@ -537,14 +542,33 @@ export function Scopa({ locale }: { locale: Locale }) {
   // the table's own height (approved table layout, 23 Nov 2026): cards grow with it on the page and in full screen alike
   const availH = useTableHeight(wrap);
   const N = m?.players ?? players;
-  const cwH = clamp(Math.floor(Math.min(W * 0.2, (availH * 0.25) / 1.7)), 54, 150);
-  const cwD = clamp(Math.floor(W * 0.09), 30, 44);
-  const cwO = clamp(Math.floor(W * (N === 4 ? 0.075 : 0.1)), 24, 44);
-  const baseT = clamp(Math.floor(W * (N === 4 ? 0.125 : 0.135)), 38, 64);
-  // in full screen the felt takes the height left after the opponents and the hand, and its cards grow with it
-  const feltRoom = availH - (cwO * 1.7 + 56) - (cwH * 1.7 + 30) - 40;
-  const cwT = Math.max(baseT, clamp(Math.floor(feltRoom / (1.7 * 2.4)), baseT, Math.min(140, Math.floor(W * 0.19))));
+  // approved duel layout (23 Nov 2026): the hand and the table cards are the biggest things on screen
+  const cwH = clamp(Math.floor(Math.min(W * 0.26, (availH * 0.28) / 1.7)), 54, 150);
+  const cwD = clamp(Math.floor(W * 0.09), 30, 56);
+  const cwO = clamp(Math.floor(W * (N === 4 ? 0.075 : 0.1)), 24, 52);
+  const shownN = (linger && linger.view.length ? linger.view : (m?.table ?? [])).length;
+  const feltH = availH - (cwO * 1.7 + 50) - 70 - (cwH * 1.7 + 24) - 40;
+  const feltW = W - (cwD + 24) - 24;
+  const cwT = (() => {
+    const n = Math.max(shownN, 4);
+    const cap = Math.min(132, Math.floor(W * 0.3), Math.floor(cwH * 0.92));
+    let best = 38;
+    for (let r = 1; r <= 3; r++) {
+      const cols = Math.ceil(n / r);
+      const byW = (feltW - (cols - 1) * 10) / cols;
+      const byH = (feltH - (r - 1) * 10 - 20) / (r * 1.7);
+      best = Math.max(best, Math.floor(Math.min(byW, byH, cap)));
+    }
+    return best;
+  })();
   const hand = m ? sortHand(m.hands[0]) : [];
+  /** Wide tables get the score card of the approved duel layout; narrow ones keep the score in the bar. */
+  const wide = W >= 700;
+  const teamPile = (tm: number) => {
+    if (!m) return "";
+    const seats = N === 4 ? [tm, tm + 2] : [tm];
+    return t.pileLine(seats.reduce((a, j) => a + m.won[j].length, 0), seats.reduce((a, j) => a + m.scope[j], 0));
+  };
   const shown = linger && linger.view.length ? linger.view : (m?.table ?? []);
   const tot = m?.totals ?? [0, 0];
   const turnLabel = !m ? "" : m.phase !== "play" ? "—" : m.turn > 0 ? t.hopsTurn(seatName(m.turn)) : m.turn === 0 && !linger ? v.yourTurn : "";
@@ -593,9 +617,11 @@ export function Scopa({ locale }: { locale: Locale }) {
             <span className={sh.turnDot} style={{ background: m && m.turn === 0 && turnLabel ? "var(--splash)" : m && m.turn > 0 ? "#f2b84b" : "var(--surface-raised)" }} />
             {turnLabel}
           </span>
-          <Stat label={`${t.pointsLabel} (${TARGET})`}>
-            <b>{tot[0]}</b>–<b>{tot[1]}</b>
-          </Stat>
+          {!wide && (
+            <Stat label={`${t.pointsLabel} (${TARGET})`}>
+              <b>{tot[0]}</b>–<b>{tot[1]}</b>
+            </Stat>
+          )}
         </>
       }
       mood={mood}
@@ -630,6 +656,21 @@ export function Scopa({ locale }: { locale: Locale }) {
           )
         ) : (
           <div className={s.table} role="group" aria-label={t.help} data-phase={m.phase} style={{ "--ct": `${cwT}px` } as CSSProperties}>
+            {wide && (
+              <div className={s.scoreCard} aria-label={`${t.pointsLabel} (${TARGET})`}>
+                <div className={s.scoreHead}>
+                  <span>{t.pointsLabel}</span>
+                  <span>{TARGET}</span>
+                </div>
+                {[0, 1].map((tm) => (
+                  <div key={tm} className={s.scoreRow} data-me={tm === 0 || undefined}>
+                    <span>{teamLabel(tm)}</span>
+                    <small>{teamPile(tm)}</small>
+                    <b>{tot[tm]}</b>
+                  </div>
+                ))}
+              </div>
+            )}
             <div className={s.opps}>
               {opps.map((j) => (
                 <span key={j} className={s.opp} data-turn={(m.turn === j && m.phase === "play") || undefined}>
@@ -662,8 +703,8 @@ export function Scopa({ locale }: { locale: Locale }) {
                   {m.stock.length}
                 </span>
               </div>
-              <div className={s.felt} style={{ "--ct": `${cwT}px`, ...(feltRoom > 0 ? { minHeight: `${Math.round(feltRoom)}px`, alignContent: "center" } : null) } as CSSProperties} aria-live="polite">
-                {shown.length === 0 && <span className={s.hint}>{myTurn && !sel ? t.pickCard : t.emptyTable}</span>}
+              <div className={s.felt} style={{ "--ct": `${cwT}px`, minHeight: `${Math.max(Math.round(cwT * 1.7 + 24), Math.round(feltH))}px` } as CSSProperties} aria-live="polite">
+                {shown.length === 0 && <span className={s.hint}>{t.emptyTable}</span>}
                 {shown.map((cd) => {
                   const takeIt = !!linger && linger.take.includes(cd);
                   const isCand = !!sel && cand.has(cd);
@@ -692,6 +733,12 @@ export function Scopa({ locale }: { locale: Locale }) {
               </div>
             </div>
 
+            <div className={s.prompt} aria-live="polite">
+              {takeLine && <span className={s.pill}>{takeLine}</span>}
+              <span className={s.line} data-on={(myTurn && !linger) || undefined}>
+                {myTurn && !linger ? (sel ? t.pickCapture : t.pickCard) : turnLabel}
+              </span>
+            </div>
             <div className={s.hand}>
               {hand.map((cd) => (
                 <button

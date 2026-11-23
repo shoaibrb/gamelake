@@ -53,11 +53,16 @@ import { ModeSeg } from "./ModeSeg";
 import { HopsBadge } from "@/components/HopsBadge";
 import { HopsBubble } from "./HopsBubble";
 import { RewardUnlock, newRewards } from "./RewardUnlock";
+import dynamic from "next/dynamic";
 import { HopHide, HopShow, useHopFold } from "./HopFold";
 import { HopChipContext } from "./HopChip";
 import { RoomFrame, roomCss, roomEnd, roomQuiet, roomStyle, type RoomSpec } from "./cardroom/RoomFrame";
 import { VelvetFrame, velvetFrameCss, type VelvetFrameSpec } from "./velvet/VelvetFrame";
 import { cz } from "./cozy/Cozy";
+// only on end cards: its words, the push code and the game names load when a card first shows
+const ComeBack = dynamic(() => import("./ComeBack").then((m) => m.ComeBack), { ssr: false });
+// phones: the start card's Play pinned above the tab bar while it waits below the screen (loads after the page)
+const PlayDock = dynamic(() => import("./ComeBack").then((m) => m.PlayDock), { ssr: false });
 
 export type EndCard = {
   result: "won" | "lost" | "draw";
@@ -673,7 +678,12 @@ export function GameShell(props: Props) {
                   ))}
                 </div>
               ),
-              rewards: <RewardUnlock key={p.end.title} locale={p.locale} items={newRewards(p.profile?.xp ?? 0, p.end.xp, roundAch)} />,
+              rewards: (
+                <>
+                  <RewardUnlock key={p.end.title} locale={p.locale} items={newRewards(p.profile?.xp ?? 0, p.end.xp, roundAch)} />
+                  <ComeBack locale={p.locale} win={p.end.result === "won"} best={!!p.end.newBest} />
+                </>
+              ),
               share: (
                 <ShareButton
                   locale={p.locale}
@@ -743,6 +753,7 @@ export function GameShell(props: Props) {
                 ))}
               </div>
               <RewardUnlock key={p.end.title} locale={p.locale} items={newRewards(p.profile?.xp ?? 0, p.end.xp, roundAch)} />
+              <ComeBack locale={p.locale} win={p.end.result === "won"} best={!!p.end.newBest} />
               {goal && <p className={ms.nextHat}>{t.nextHat(goal)}</p>}
               <div className={ms.endActions}>
                 <ShareButton
@@ -777,6 +788,7 @@ export function GameShell(props: Props) {
 
 
       {p.below && <div className={s.below}>{p.below}</div>}
+      <PlayDock />
 
       {/* own-frame games (no coach, sound in their own bar) show no line under the game: the game is its own
           container, its help is on its start card and in How to play below */}

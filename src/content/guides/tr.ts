@@ -1005,15 +1005,43 @@ const tr: GuideSet = {
         ["Arkadaşlarımla çevrimiçi oynayabilir miyim?", "Evet. Çevrimiçi'yi seç, arkadaşlarını bağlantı ya da kodla davet et veya hızlı eşleşmeyi kullan. Herkes kendi cihazında bir çiftin bir bacağını yönetir."],
       ],
     },
+    shadowtag: {
+      intro:
+        "Shadow Tag, tarayıcında oynanan, 16 oyuncunun her birinin kendi başına yarıştığı ücretsiz bir ebelemece io oyunudur. Güneş bir okul bahçesinin üstünden geçer ve her oyuncunun gölgesi güneşin tersine düşer: sabah ve gün batımında uzun, öğlen kısa, sen büyüdükçe daha uzun. Gölgeni bir rakibin üstüne düşür, parıltısı sana aksın. Senden küçük bir oyuncuyu bir an tamamen gölgende tutarsan ebelenir ve parıltısının yarısı senin olur. Ağaç gölgesi güvenlidir, gece de kimse ebelenemez. Hemen oyna ve zaten süren bir bahçeye katıl ya da bir parti odası açıp arkadaşlarını davet et. Süre yok, indirme yok, kayıt yok.",
+      howTo: [
+        "Fare, ok tuşları ya da WASD ile yönlen. Telefonda bahçenin herhangi bir yerinde sürükle, o yöne koşarsın.",
+        "Bahçedeki güneş kıvılcımlarının üstünden geçerek onları topla. Her biri parıltını artırır, daha çok parıltı da seni büyütür.",
+        "Ekranın üstündeki güneşe bak. Gölgeler güneşin tersini gösterir: sabah batıya, öğlen kuzeye, gün batımında doğuya düşer ve günün iki ucunda en uzun hâllerindedir.",
+        "Gölgen başka bir oyuncunun üstüne düşecek şekilde dur, parıltısı sana aksın. Senden küçük bir oyuncu bir an tamamen gölgende kalırsa ebelenir ve parıltısının yarısını alırsın.",
+        "Büyüklerin gölgesinden uzak dur. Bir gölge seni tamamen tutarken etrafında bir halka dolar: kapanmadan atıl ya da bir ağacın gölgesine koş, orada kimse parıltını çekemez, seni ebeleyemez.",
+        "Boşluk, tıklama ya da telefondaki yuvarlak Atıl düğmesiyle atıl. Kısa sürer ve geri gelmesi biraz zaman alır; kaçmak ya da yakalamak için kullan.",
+        "Ebelenirsen bitiş kartını görürsün: en büyük parıltın, kaç kişiyi ebelediğin, en iyi sıran ve güneşte geçen süren.",
+      ],
+      tips: [
+        "Gün doğumunda ve batımında avlan. Uzun gölgeler uzağa uzanır: büyüklerin küçükleri yakaladığı, küçüksen saklanman gereken zaman budur.",
+        "Öğlen açıkta kıvılcım toplamak güvenlidir: gölgeler kısadır ve kimseyi yakalamak kolay değildir.",
+        "Seni yalnızca senden büyük biri ebeleyebilir ama herkesin gölgesi parıltını çekebilir. Başkalarının yanında durma.",
+        "Ağaç gölgesi güneşle birlikte kayar. Ona koşmadan önce nerede olduğuna bak.",
+        "Çok büyük bir parıltı arkana yavaş yavaş kıvılcım olarak dökülür. Zirvede kalmak için kımılda ve yakalamaya devam et.",
+      ],
+      faq: [
+        ["Shadow Tag nedir?", "Shadow Tag, 16 oyuncunun oynadığı ve ebeleme işini gölgelerin yaptığı bir tarayıcı io oyunudur. Gölgen üstüne düştüğü herkesin parıltısını çeker, büyük bir oyuncunun gölgesi de küçük birini ebeleyebilir."],
+        ["Takım hâlinde mi oynanıyor?", "Hayır. Her oyuncu kendi başına. Boş yerleri sıradan isimlerle Hops oynar, bu yüzden bahçe hep doludur."],
+        ["Neden benden büyük birini ebeleyemiyorum?", "Ebelemek için diğer oyuncunun tamamen gölgende kalması gerekir ve bir gölge onu düşüren oyuncudan yalnızca biraz geniştir. Yine de büyük bir oyuncunun parıltısını gölgenle çekebilirsin."],
+        ["Gece ne olur?", "Her günün sonunda güneş birkaç saniyeliğine batar. Gece gölge yoktur, kimse parıltı çekemez ya da ebeleyemez; sonra yeni bir sabah başlar."],
+        ["Arkadaşlarımla nasıl oynarım?", "Parti odasını seç, arkadaşlarını bağlantı ya da kodla davet et ve kaç yerin insanlara ait olacağını seç. Herkes aynı bahçede koşar, boş yerleri Hops oynar."],
+        ["Shadow Tag ücretsiz mi?", "Evet. Telefonda, tablette ve bilgisayarda tarayıcıda ücretsiz, indirme ve kayıt yok. En büyük parıltını sıralamaya koymak için giriş yap."],
+      ],
+    },
     fireflychoir: {
       intro:
-        "Firefly Choir, tarayıcında 16 oyuncu için ücretsiz bir io ritim oyunu. Gece yarısı duvarlarla çevrili bir bahçede ateşböceklerinden oluşan bir koroyu yönetiyorsun ve bütün bahçe tek bir ritmi izliyor. Vuruşta yanıp sön, koron şarkı söylesin: bir ışık halkası yayılır ve içindeki tüm yabani ateşböcekleri sana katılır. Seri yapmak için ritimde yanıp sönmeye devam et, çünkü seri uzadıkça şarkın güçlenir ve başka bir koronun yanında daha güçlü bir şarkı onun ateşböceklerinden bazılarını alır. Vuruş dışında yanıp sönersen serin bozulur ve bir vuruş kaybedersin: kazanan hız değil, zamanlamadır. Oyna ve hâlihazırda süren bir bahçeye katıl ya da bir parti odası açıp arkadaşlarını davet et. Süre sınırı yok, indirme yok, kayıt yok.",
+        "Firefly Choir, tarayıcında 16 oyuncu için ücretsiz bir io ritim oyunu. Gece yarısı duvarlarla çevrili bir bahçede ateşböceklerinden oluşan bir koroyu yönetiyorsun ve bütün bahçe tek bir ritmi izliyor. Vuruşta yanıp sön, koron şarkı söylesin: bir ışık halkası yayılır ve içindeki tüm yabani ateşböcekleri sana katılır. Seri yapmak için ritimde yanıp sönmeye devam et, çünkü seri uzadıkça şarkın güçlenir ve başka bir koronun yanında daha güçlü bir şarkı onun ateşböceklerinden bazılarını alır. Vuruş dışında yanıp sönersen serin bir adım düşer ve bir an susarsın: kazanan hız değil, zamanlamadır. Oyna ve hâlihazırda süren bir bahçeye katıl ya da bir parti odası açıp arkadaşlarını davet et. Süre sınırı yok, indirme yok, kayıt yok.",
       howTo: [
         "Öndeki ateşböceğini fare, ok tuşları veya WASD ile yönlendir. Telefonda bahçenin herhangi bir yerinde sürükle, koron o yöne döner.",
         "Ritmi dinle ya da koronun çevresindeki noktalı halkayı izle: her vuruşta senin üstüne kapanır, alttaki noktalar da her cümlenin vuruşlarını sayar.",
         "Vuruşta Boşluk, tıklama veya telefondaki yuvarlak Yanıp sön düğmesiyle yanıp sön. Koron şarkı söyler ve ışık halkasının içindeki tüm yabani ateşböcekleri katılır.",
         "Seri yapmak için vuruş üstüne vuruş yanıp sön. Ritimdeki her yanıp sönme daha yüksek bir nota çalar, halkan uzağa uzanır ve şarkın güçlenir.",
-        "Başka bir koronun yanında daha güçlü bir şarkı söylersen ateşböceklerinden bazıları sana geçer. Vuruş dışı bir yanıp sönme serini bozar ve seni bir vuruş susturur; şarkıyı bırakan koro yavaş yavaş dağılır.",
+        "Başka bir koronun yanında daha güçlü bir şarkı söylersen ateşböceklerinden bazıları sana geçer. Vuruş dışı bir yanıp sönme serinden bir adım götürür ve seni bir an susturur; şarkıyı bırakan koro yavaş yavaş dağılır.",
         "Korondan neredeyse kimse kalmamışken yenilirsen koron dağılır ve özetini görürsün: en büyük koron, bahçenin ne kadarını aydınlattığın, en iyi serin ve süren.",
       ],
       tips: [
@@ -1025,7 +1053,7 @@ const tr: GuideSet = {
       ],
       faq: [
         ["Firefly Choir nedir?", "Firefly Choir, ritimle oynanan bir tarayıcı io oyunudur. Her oyuncu bir ateşböceği korosunu yönetir; ritimde yanıp sönmek daha fazlasını toplamanın ve diğer korolardan almanın yoludur."],
-        ["Hızlı basmak işe yarar mı?", "Hayır. Vuruş dışı bir yanıp sönme serini bozar ve bir sonraki vuruş geçene kadar seni susturur, yani düzenli zamanlama her zaman kazanır."],
+        ["Hızlı basmak işe yarar mı?", "Hayır. Vuruş dışı bir yanıp sönme serinden bir adım götürür ve seni bir an susturur, yani düzenli zamanlama her zaman kazanır."],
         ["Bir bahçede kaç kişi oynar?", "On altı koro. İnsanlar istediği an katılır ve boştaki her koroyu Hops yönetir, bu yüzden bahçe hep doludur."],
         ["Arkadaşlarımla nasıl oynarım?", "Parti odası'nı seç, arkadaşlarını bağlantı veya kodla davet et ve kaç yerin insanlara ait olacağını seç. Herkes kendi korosunu yönetir."],
         ["Firefly Choir ücretsiz mi?", "Evet. Telefon, tablet ve bilgisayarda tarayıcıda ücretsizdir; indirme ve kayıt gerekmez. En büyük koronu sıralamaya koymak için giriş yap."],
@@ -1576,6 +1604,29 @@ const tr: GuideSet = {
         ["Ücretsiz mi?", "Evet. Telefonda ya da bilgisayarda, indirmeden tarayıcında ücretsiz oyna."],
         ["4 Taş'ı arkadaşımla online oynayabilir miyim?", "Evet. Çevrimiçi'yi, ardından Arkadaşınla oyna'yı seç ve bağlantıyı mesajla gönder. Arkadaşın bağlantıya dokunur ve oyun telefonunda ya da bilgisayarında başlar. Hızlı eşleşme sana rastgele bir rakip bulur; insanlara karşı kazandığın oyunlar Çevrimiçi sıralamasına yazılır."],
         ["Online oynamak için hesap gerekiyor mu?", "Hayır. Ücretsiz ve üyelik yok: GameLake her oyuncuya otomatik olarak bir misafir adı verir. Açık sohbet yok, sadece birkaç sevimli emoji var. İstersen ilerlemeni başka bir cihazda sürdürmek için sonradan hesap açabilirsin."],
+      ],
+    },
+    isolation: {
+      intro:
+        "Abluka oyununu ücretsiz online oyna. Her hamle iki adımdır: taşını sekiz yönden birine bir kare oynat, sonra boş bir kareyi oyunun sonuna kadar kapat. Tahta her hamlede daralır ve sırası geldiğinde hareket edemeyen kaybeder. Hops'a karşı Kolay, Normal ya da Zor seviyede oyna, arkadaşınla aynı ekranda oyna ya da bir bağlantı gönderip online oyna. Maç tek set, 3 set ya da 5 set üzerinden olabilir.",
+      howTo: [
+        "Tahtada 7 × 7 çini kare var. Turkuaz taşın alt sıranın ortasından, kobalt taş üst sıranın ortasından başlar.",
+        "Sıran geldiğinde turkuaz halkalardan birine dokunup taşını bir kare oynat: yana, ileri, geri ya da çapraz; diğer taşın olmadığı açık bir kareye.",
+        "Sonra tahtada istediğin boş kareye dokunup onu kapat. Kareye pişmiş toprak bir tıkaç oturur ve oraya bir daha kimse basamaz.",
+        "Sırası gelen oyuncunun taşının yanında hiç açık kare kalmadıysa abluka altındadır ve seti kaybeder. Yeterince set alan maçı kazanır.",
+      ],
+      tips: [
+        "Başta ortada kal. Açık alanda sekiz çıkışın olur; kenarda beş, köşede yalnızca üç.",
+        "Can alıcı yeri kapat: en iyi kare genelde rakip taşın hemen yanında, kaçmak için ihtiyaç duyacağı karedir, uzaktaki bir kare değil.",
+        "İki tarafı da say. Oynamadan önce kaç çıkışın kalacağına ve kapatmandan sonra rakibin kaç çıkışı olacağına bak.",
+        "Duvarlara dikkat et. Tıkaçlar tahtayı ikiye böldüğünde genelde büyük tarafta kalan kazanır; büyük taraf için savaş.",
+      ],
+      faq: [
+        ["Abluka nedir?", "Abluka, yıllarca ahşap kutu oyunu olarak satılan bu oyunun Türkçe adıdır: küçük bir tahtada iki taş, her hamlede bir adım ve bir kapatma, ta ki biri kuşatılana dek. Dünyada Isolation adıyla da bilinir."],
+        ["Taşlar vezir gibi uzağa gidebilir mi?", "Hayır. Abluka'daki gibi her taş her hamlede sekiz yönden birine tam bir kare gider."],
+        ["Oyun berabere bitebilir mi?", "Hayır. Her hamle bir kareyi kapattığı için sonunda biri mutlaka abluka altında kalır. Bir hamle iki taşı birden kapatırsa o hamleyi yapan kazanır."],
+        ["Hops ne kadar güçlü?", "Kolay'da rastgele oynar ve gelişigüzel kapatır, Normal'de bir hamle ilerisine bakar, Zor'da birkaç hamle ilerisini hesaplar. En iyi hamleyi görmek için Öğret'e bas; oyun o zaman antrenman sayılır."],
+        ["Arkadaşımla online oynayabilir miyim?", "Evet. Online'ı, sonra Arkadaşınla oyna'yı seç ve bağlantıyı gönder. Hızlı eşleşme bekleyen başka birini bulur. Kendi taşın ekranında hep aşağıdadır."],
       ],
     },
     reversi: {

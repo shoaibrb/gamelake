@@ -4397,6 +4397,10 @@ const guidePlays: Record<string, VariantId> = {
   "christmas-riddles-with-answers": "xmasquiz-riddles",
   "christmas-party-games": "bingo-christmas",
   "christmas-word-scramble": "scramble-christmas",
+  // the country guides rank near page one in pt/es/it/de (Search Console, 23 Nov 2026): their Play goes straight to that region's map
+  "central-american-countries": "mapquiz-central-america",
+  "south-american-countries": "mapquiz-south-america",
+  "countries-of-africa": "mapquiz-africa",
 };
 
 export function variantForGuide(source: string): Variant | undefined {

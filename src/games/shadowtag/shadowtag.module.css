@@ -1,0 +1,625 @@
+/* Shadow Tag "Chalk Schoolyard" (look B of the canvas "Shadow Tag: looks and screens", Shoaib 23 Nov 2026): afternoon asphalt
+   with chalk drawings, a near-black bar with a chalk-yellow line, dark cards with white chalk edges, chalk yellow for you and for
+   every button, Rubik titles over Figtree. The yard itself is drawn on the canvas (render.ts) and fills the frame's body edge to
+   edge. */
+.look {
+  --cz-ink: #ffffff;
+  --cz-sub: #b4b8c4;
+  --cz-card: rgba(20, 20, 32, 0.94);
+  --cz-line: rgba(255, 255, 255, 0.18);
+  --cz-tool: rgba(255, 255, 255, 0.08);
+  --cz-btn: linear-gradient(180deg, #ffeb8a, #ffd93d);
+  --cz-btn-ink: #141420;
+  --cz-btn-shadow: 0 4px 0 #b8961c;
+  --cz-on: #ffe066;
+  --cz-on-ink: #141420;
+  --cz-accent: #ffe066;
+  --cz-card-a: rgba(255, 255, 255, 0.08);
+  --cz-card-b: rgba(255, 255, 255, 0.04);
+  --cz-title: "Rubik", system-ui, sans-serif;
+  --cz-num: "Figtree", system-ui, sans-serif;
+  --cz-full-bg: #2c3038;
+  --cz-end: rgba(20, 20, 32, 0.97);
+  --cz-end-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16), 0 24px 60px rgba(0, 0, 0, 0.6);
+  --cz-star: #ffe066;
+  --cz-star-off: rgba(255, 255, 255, 0.18);
+  --cz-go-radius: 16px;
+  --surface: #1a1a28;
+  --surface-raised: #24243a;
+  --ink: #ffffff;
+  --ink-muted: #b4b8c4;
+  --splash: #ffe066;
+  --splash-text: #141420;
+  --am-bg: rgba(20, 20, 32, 0.97);
+  --am-ink: #ffffff;
+  --am-muted: #b4b8c4;
+  --am-line: rgba(255, 255, 255, 0.18);
+  --am-accent: #ffe066;
+  --am-on: #ffe066;
+  background: #2c3038;
+  color: #ffffff;
+  font-family: "Figtree", system-ui, sans-serif;
+}
+
+/* No box inside the frame: the bar is the frame's top strip and the garden runs to its other three edges, rounded like every
+   game on the page, square in full screen (.look.look sets --scene-radius: 0 there). */
+.frame.frame {
+  padding: 0;
+  gap: 0;
+  border-radius: var(--scene-radius, 17px);
+}
+:global(html.gl-full) .frame.frame {
+  padding: 0;
+}
+.frame.frame > :first-child {
+  padding: calc(env(safe-area-inset-top) + 10px) max(clamp(8px, 2vw, 18px), env(safe-area-inset-right)) 10px
+    max(clamp(8px, 2vw, 18px), env(safe-area-inset-left));
+  background: #141420;
+  border-bottom: 3px solid #ffe066;
+}
+.field {
+  align-items: stretch;
+  justify-content: stretch;
+  padding: 0;
+}
+.stage {
+  container-type: inline-size;
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 420px;
+  overflow: hidden;
+  background: #2c3038;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.stage[data-play] {
+  cursor: crosshair;
+}
+.yard {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.over {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  overflow: auto;
+  background: rgba(16, 18, 28, 0.25);
+}
+.over > * {
+  margin: auto;
+}
+
+/* the start card floats over the live yard */
+.card {
+  position: relative;
+  width: min(440px, 100%);
+  max-height: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  border-radius: 24px;
+  background: rgba(20, 20, 32, 0.86);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.card .cardIn > * {
+  position: relative;
+  inset: auto;
+  background: transparent;
+}
+.cardIn {
+  position: relative;
+  padding: 12px;
+  container-type: inline-size;
+}
+.picker {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pickLabel {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cz-sub);
+}
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+.swatch {
+  width: 31px;
+  height: 31px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  padding: 0;
+  cursor: pointer;
+  background: var(--g);
+  box-shadow: inset 0 -5px 0 rgba(0, 0, 0, 0.18), 0 0 0 2px rgba(255, 255, 255, 0.85);
+}
+.swatch[data-on] {
+  border-color: #141420;
+  box-shadow: inset 0 -5px 0 rgba(0, 0, 0, 0.18), 0 0 0 3px #ffe066;
+}
+.swatch:focus-visible,
+.dash:focus-visible {
+  outline: 3px solid #ffe066;
+  outline-offset: 2px;
+}
+
+/* ---------- the HUD on the yard ---------- */
+.board {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 226px;
+  padding: 10px 10px 8px;
+  border-radius: 16px;
+  background: rgba(20, 20, 32, 0.62);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  pointer-events: none;
+}
+.boardHead {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #b4b8c4;
+  margin: 0 6px 4px;
+}
+.board ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.board li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 26px;
+  padding: 0 6px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+}
+.board li[data-me] {
+  background: rgba(255, 224, 102, 0.16);
+  font-weight: 800;
+}
+.board li i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex: none;
+}
+.bRank {
+  width: 18px;
+  flex: none;
+  color: #b4b8c4;
+  font-variant-numeric: tabular-nums;
+}
+.bName {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bN {
+  font-variant-numeric: tabular-nums;
+}
+.mini {
+  position: absolute;
+  left: max(12px, env(safe-area-inset-left));
+  bottom: max(12px, env(safe-area-inset-bottom));
+  width: 120px;
+  height: 120px;
+  border-radius: 12px;
+  pointer-events: none;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.feed {
+  position: absolute;
+  left: max(12px, env(safe-area-inset-left));
+  top: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  pointer-events: none;
+  max-width: 52%;
+}
+.feed div {
+  background: rgba(20, 20, 32, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 5px 12px;
+  border-radius: 10px;
+  animation: feed 2.8s forwards;
+}
+@keyframes feed {
+  0% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  10% {
+    opacity: 1;
+    transform: none;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.coach {
+  position: absolute;
+  left: 50%;
+  top: calc(50% - 130px);
+  transform: translateX(-50%);
+  max-width: 86%;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(20, 20, 32, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 224, 102, 0.55);
+  color: #fff6c2;
+  font-size: 15px;
+  font-weight: 700;
+  text-align: center;
+  pointer-events: none;
+  animation: coachIn 0.4s ease-out;
+}
+@keyframes coachIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 6px);
+  }
+}
+.tip {
+  position: absolute;
+  left: 50%;
+  bottom: 86px;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(20, 20, 32, 0.8);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: tip 8s forwards;
+}
+@keyframes tip {
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ---------- finding a yard ---------- */
+.finding {
+  width: min(380px, 100%);
+  padding: 22px 24px;
+  border-radius: 24px;
+  background: rgba(20, 20, 32, 0.88);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+.finding h2 {
+  margin: 0 0 10px;
+  font: 800 30px/1.05 "Rubik", system-ui, sans-serif;
+  color: #fff6c2;
+}
+.finding ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 15px;
+  color: #b4b8c4;
+}
+.finding li {
+  opacity: 0.35;
+  transition: opacity 0.3s;
+}
+.finding li[data-on] {
+  opacity: 1;
+  color: #ffffff;
+}
+/* quick emotes (and typed chat in party rooms) above the minimap */
+.talk {
+  position: absolute;
+  left: max(12px, env(safe-area-inset-left));
+  bottom: 144px;
+  z-index: 6;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  --surface-raised: rgba(20, 20, 32, 0.97);
+  --surface: rgba(255, 255, 255, 0.08);
+  --ink: #ffffff;
+  --ink-muted: #b4b8c4;
+  --line: rgba(255, 255, 255, 0.18);
+}
+
+@container (max-width: 640px) {
+  .board {
+    display: none;
+  }
+  .mini {
+    top: 10px;
+    bottom: auto;
+    left: auto;
+    right: 10px;
+    width: 88px;
+    height: 88px;
+  }
+  .feed {
+    max-width: 66%;
+  }
+  .feed div {
+    font-size: 13px;
+  }
+  .feed {
+    top: 74px;
+  }
+  .tip {
+    bottom: 150px;
+    white-space: normal;
+    width: max-content;
+    max-width: 82%;
+    text-align: center;
+  }
+  .talk {
+    bottom: 140px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero i,
+  .hero b,
+  .feed div {
+    animation: none;
+  }
+}
+
+/* a kid on the start card, their long shadow sweeping round with the sun */
+.hero {
+  position: relative;
+  width: 170px;
+  height: 120px;
+  margin: 0 auto;
+  border-radius: 18px;
+  background: #545a64 radial-gradient(circle at 70% 30%, rgba(255, 224, 102, 0.18), transparent 60%);
+  overflow: hidden;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.12);
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  left: 18px;
+  top: 74px;
+  width: 50px;
+  height: 50px;
+  border: 3px solid rgba(255, 255, 255, 0.45);
+  border-radius: 50%;
+}
+.hero i {
+  position: absolute;
+  left: 85px;
+  top: 60px;
+  width: 92px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+  border-radius: 18px;
+  background: linear-gradient(90deg, rgba(8, 10, 22, 0.6) 0 40%, rgba(8, 10, 22, 0.15));
+  transform-origin: 18px 18px;
+  animation: sweep 6s ease-in-out infinite alternate;
+}
+.hero b {
+  position: absolute;
+  left: 85px;
+  top: 60px;
+  width: 38px;
+  height: 38px;
+  margin: -19px 0 0 -19px;
+  border-radius: 50%;
+  background: var(--g);
+  box-shadow: inset 0 -6px 0 rgba(0, 0, 0, 0.18), 0 0 0 3px #ffffff;
+}
+.hero b::after {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.22);
+}
+@keyframes sweep {
+  from {
+    transform: rotate(160deg);
+  }
+  to {
+    transform: rotate(380deg);
+  }
+}
+
+/* the sun crossing the sky, top middle of the yard */
+.sun {
+  position: absolute;
+  left: 50%;
+  top: 10px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4px 14px 6px;
+  border-radius: 16px;
+  background: rgba(20, 20, 32, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  pointer-events: none;
+}
+.sun svg {
+  display: block;
+  width: 170px;
+  height: auto;
+}
+.sun span {
+  margin-top: -2px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+.sun[data-night] span {
+  color: #b9c6ff;
+}
+
+/* Dash: a round chalk-yellow button for thumbs, with its wait shown as a ring */
+.dash {
+  position: absolute;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: calc(max(18px, env(safe-area-inset-bottom)) + 6px);
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 3px solid #ffffff;
+  background: conic-gradient(#ffe066 calc(var(--r, 1) * 360deg), rgba(255, 224, 102, 0.35) 0);
+  color: #141420;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 800 17px/1 "Rubik", system-ui, sans-serif;
+  box-shadow: 0 5px 0 #b8961c, 0 8px 22px rgba(0, 0, 0, 0.35);
+  touch-action: none;
+  z-index: 4;
+}
+.dash[data-on] {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 #b8961c;
+}
+.dash span {
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.75);
+}
+/* "Get out!" while a shadow holds all of you */
+.held {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + 70px);
+  transform: translateX(-50%);
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: #ff4d5e;
+  color: #ffffff;
+  font: 800 18px/1 "Rubik", system-ui, sans-serif;
+  pointer-events: none;
+  animation: held 0.35s ease-in-out infinite alternate;
+}
+@keyframes held {
+  to {
+    transform: translateX(-50%) scale(1.08);
+  }
+}
+.nightTip {
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  transform: translate(-50%, -50%);
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: rgba(16, 22, 58, 0.8);
+  color: #dfe6ff;
+  font: 800 20px/1 "Rubik", system-ui, sans-serif;
+  pointer-events: none;
+}
+.runner {
+  position: relative;
+  width: 70px;
+  height: 70px;
+  margin: 0 auto 8px;
+}
+.runner b {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 40px;
+  height: 40px;
+  margin: -20px 0 0 -20px;
+  border-radius: 50%;
+  background: var(--g);
+  box-shadow: inset 0 -6px 0 rgba(0, 0, 0, 0.18), 0 0 0 3px #ffffff;
+  animation: hop 0.5s ease-in-out infinite alternate;
+}
+@keyframes hop {
+  to {
+    transform: translateY(-8px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .runner b,
+  .held {
+    animation: none;
+  }
+}
+
+/* narrow yards (after the base rules above, so these win): a smaller sun, centred between the feed and the minimap */
+@container (max-width: 640px) {
+  .sun {
+    top: 8px;
+    padding: 3px 10px 5px;
+  }
+  .sun svg {
+    width: 104px;
+  }
+  .sun span {
+    font-size: 11px;
+  }
+  .dash {
+    width: 84px;
+    height: 84px;
+    font-size: 15px;
+  }
+  .held {
+    top: calc(50% + 50px);
+  }
+  .coach {
+    font-size: 13px;
+    padding: 6px 12px;
+    top: calc(50% - 110px);
+  }
+}

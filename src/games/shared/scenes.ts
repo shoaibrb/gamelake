@@ -725,6 +725,11 @@ export const SCENES: Record<string, Scene> = {
     blobs: [[84, 14, 300, "rgba(239, 90, 160, 0.16)"], [10, 96, 260, "rgba(34, 179, 204, 0.14)"]],
     marks: [],
   },
+  shadowtag: {
+    c: ["#5b616c", "#4f555f", "#454a54"],
+    blobs: [[84, 12, 300, "rgba(255, 224, 102, 0.16)"], [12, 92, 260, "rgba(20, 22, 34, 0.25)"]],
+    marks: [],
+  },
   fireflychoir: {
     c: ["#070a1c", "#0e1433", "#1a1844"],
     blobs: [[86, 8, 320, "rgba(207, 216, 255, 0.14)"], [12, 90, 260, "rgba(255, 217, 138, 0.08)"]],
@@ -901,6 +906,16 @@ export const SCENES: Record<string, Scene> = {
     marks: [
       ["discs", 3, 4, 110, 0],
       ["discs", 97, 96, 110, 180],
+    ],
+  },
+  // Isolation: warm Iznik glaze, faint cobalt rings in two corners
+  isolation: {
+    c: ["#f1e5c9", "#e5d2ad", "#d9c39a"],
+    ink: "#1c3a8c",
+    a: 0.06,
+    marks: [
+      ["rings", 4, 6, 130, 0],
+      ["rings", 96, 94, 120, 0, 0.05],
     ],
   },
   // Karuta: woven tatami, faint plum rings in two corners

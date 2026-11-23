@@ -1006,15 +1006,43 @@ const pt: GuideSet = {
         ["Dá para jogar online com amigos?", "Sim. Escolha Online e convide amigos com um link ou código, ou use a partida rápida. Cada um controla uma perna de uma dupla no próprio aparelho."],
       ],
     },
+    shadowtag: {
+      intro:
+        "Shadow Tag é um jogo io de pega-pega grátis para 16 jogadores, direto no navegador, e cada um joga por si. O sol cruza o céu sobre o pátio de uma escola e cada jogador faz sombra para o lado oposto: longa de manhã e no pôr do sol, curta ao meio-dia e maior quanto maior você for. Ponha sua sombra em cima de um rival e o brilho dele passa para você. Cubra inteiro um jogador menor por um instante e ele é pego, e metade do brilho dele é sua. A sombra das árvores é segura, e à noite ninguém pode ser pego. Jogue agora e caia num pátio que já está rolando, ou abra uma sala de festa e chame os amigos. Sem cronômetro, sem download e sem cadastro.",
+      howTo: [
+        "Guie com o mouse, as setas ou WASD. No celular, arraste em qualquer ponto do pátio e você corre para lá.",
+        "Passe por cima das faíscas de sol espalhadas pelo pátio para pegá-las. Cada uma soma brilho, e mais brilho deixa você maior.",
+        "Olhe o sol no alto da tela. As sombras apontam para o lado oposto: oeste de manhã, norte ao meio-dia, leste no pôr do sol, e ficam mais longas no começo e no fim do dia.",
+        "Fique de um jeito que sua sombra caia sobre outro jogador e o brilho dele passa para o seu. Se um jogador menor ficar inteiro na sua sombra por um instante, ele é pego e você leva metade do brilho dele.",
+        "Fuja da sombra dos maiores. Um anel enche em volta de você enquanto uma sombra te cobre inteiro: dê um arranque antes que ele feche, ou corra para a sombra de uma árvore, onde nada te rouba nem te pega.",
+        "Dê um arranque com Espaço, um clique ou o botão redondo Arranque no celular. Ele é curto e demora um pouco para voltar, então use para fugir ou para alcançar.",
+        "Se for pego, você vê o cartão final: seu maior brilho, quantos você pegou, sua melhor posição e seu tempo no sol.",
+      ],
+      tips: [
+        "Cace no nascer e no pôr do sol. Sombras longas vão longe: é quando os grandes pegam os pequenos, e quando você deve se esconder se for pequeno.",
+        "Ao meio-dia é seguro pegar faíscas no aberto: as sombras são curtas e é difícil pegar alguém.",
+        "Só alguém maior pode te pegar, mas a sombra de qualquer um rouba brilho. Não fique parado perto dos outros.",
+        "A sombra das árvores anda com o sol. Veja onde ela está antes de correr para lá.",
+        "Muito brilho vai caindo atrás de você em faíscas. Continue se mexendo e pegando para ficar no topo.",
+      ],
+      faq: [
+        ["O que é Shadow Tag?", "Shadow Tag é um jogo io de navegador para 16 jogadores em que as sombras fazem o pega-pega. Sua sombra rouba brilho de quem estiver nela, e a sombra de um jogador maior pode pegar um menor."],
+        ["Joga-se em equipe?", "Não. Cada jogador joga por si. O Hops ocupa os lugares vazios com nomes comuns, então o pátio está sempre cheio."],
+        ["Por que não consigo pegar alguém maior que eu?", "Para pegar, o outro jogador precisa ficar inteiro dentro da sua sombra, e uma sombra é só um pouco mais larga que quem a faz. Mesmo assim você pode roubar brilho de alguém maior."],
+        ["O que acontece à noite?", "No fim de cada dia o sol se põe por alguns segundos. À noite não há sombras, então ninguém rouba nem pega, e depois começa uma nova manhã."],
+        ["Como jogo com amigos?", "Escolha Sala de festa, convide os amigos com o link ou o código e escolha quantos lugares são para pessoas. Todo mundo corre no mesmo pátio e o Hops joga nos lugares vazios."],
+        ["Shadow Tag é grátis?", "Sim. É grátis no navegador do celular, do tablet e do computador, sem download e sem cadastro. Entre na sua conta para pôr seu maior brilho no ranking."],
+      ],
+    },
     fireflychoir: {
       intro:
-        "Firefly Choir é um jogo io de ritmo grátis para 16 jogadores, direto no navegador. Você guia um coro de vaga-lumes por um jardim murado à meia-noite, e o jardim inteiro segue um só ritmo. Pisque na batida e seu coro canta: um anel de luz se espalha e todos os vaga-lumes soltos dentro dele se juntam a você. Continue piscando no ritmo para fazer uma sequência, porque quanto mais longa, mais forte o canto, e um canto mais forte perto de outro coro rouba vaga-lumes dele. Se piscar fora do ritmo, a sequência quebra e você perde uma batida: quem vence é o ritmo, não a pressa. Jogue e você cai num jardim que já está rolando, ou abra uma sala de festa e chame os amigos. Sem tempo limite, sem download e sem cadastro.",
+        "Firefly Choir é um jogo io de ritmo grátis para 16 jogadores, direto no navegador. Você guia um coro de vaga-lumes por um jardim murado à meia-noite, e o jardim inteiro segue um só ritmo. Pisque na batida e seu coro canta: um anel de luz se espalha e todos os vaga-lumes soltos dentro dele se juntam a você. Continue piscando no ritmo para fazer uma sequência, porque quanto mais longa, mais forte o canto, e um canto mais forte perto de outro coro rouba vaga-lumes dele. Se piscar fora do ritmo, a sequência perde um passo e você fica em silêncio por um instante: quem vence é o ritmo, não a pressa. Jogue e você cai num jardim que já está rolando, ou abra uma sala de festa e chame os amigos. Sem tempo limite, sem download e sem cadastro.",
       howTo: [
         "Guie seu vaga-lume com o mouse, as setas ou WASD. No celular, arraste em qualquer parte do jardim e seu coro vira para lá.",
         "Escute a batida ou olhe o anel pontilhado em volta do seu coro: ele fecha em você a cada batida, e os pontos embaixo contam as batidas de cada frase.",
         "Pisque na batida com Espaço, um clique ou o botão redondo Piscar no celular. Seu coro canta e todos os vaga-lumes soltos dentro do anel de luz se juntam.",
         "Pisque batida após batida para fazer uma sequência. Cada piscada no ritmo toca uma nota mais alta, seu anel vai mais longe e seu canto fica mais forte.",
-        "Cante perto de outro coro com um canto mais forte e alguns vaga-lumes dele passam para você. Uma piscada fora do ritmo quebra a sequência e te silencia por uma batida, e um coro que para de cantar vai se espalhando.",
+        "Cante perto de outro coro com um canto mais forte e alguns vaga-lumes dele passam para você. Uma piscada fora do ritmo tira um passo da sequência e te silencia por um instante, e um coro que para de cantar vai se espalhando.",
         "Se for vencido quando seu coro estiver quase no fim, ele se espalha e você vê seu resumo: seu maior coro, quanto do jardim iluminou, sua melhor sequência e seu tempo.",
       ],
       tips: [
@@ -1026,7 +1054,7 @@ const pt: GuideSet = {
       ],
       faq: [
         ["O que é Firefly Choir?", "Firefly Choir é um jogo io de navegador que se joga no ritmo. Cada jogador guia um coro de vaga-lumes, e piscar no ritmo é como você junta mais e rouba de outros coros."],
-        ["Tocar rápido ajuda?", "Não. Uma piscada fora do ritmo quebra a sequência e te silencia até a próxima batida passar, então o ritmo constante sempre vence."],
+        ["Tocar rápido ajuda?", "Não. Uma piscada fora do ritmo tira um passo da sequência e te silencia por um instante, então o ritmo constante sempre vence."],
         ["Quantas pessoas jogam num jardim?", "Dezesseis coros. O pessoal entra quando quiser e o Hops guia cada coro livre, então o jardim está sempre cheio."],
         ["Como jogo com amigos?", "Escolha Sala de festa, chame os amigos pelo link ou código e escolha quantos lugares são para pessoas. Cada um guia o próprio coro."],
         ["Firefly Choir é grátis?", "Sim. É grátis no navegador do celular, tablet e computador, sem download e sem cadastro. Entre na sua conta para colocar seu maior coro no ranking."],
@@ -1577,6 +1605,29 @@ const pt: GuideSet = {
         ["É grátis?", "Sim. Jogue grátis no navegador do celular ou do computador, sem baixar nada."],
         ["Dá para jogar 4 em Linha online com amigos?", "Sim. Escolha Online e depois Jogar com um amigo, e mande o link pelo WhatsApp ou por mensagem. Seu amigo toca no link e a partida começa, no celular ou no computador. A Partida rápida encontra um adversário qualquer, e as suas vitórias contra pessoas entram no ranking Online."],
         ["Precisa criar conta para jogar online?", "Não. É grátis e não tem cadastro: o GameLake cria um nome de convidado para cada jogador automaticamente. Não há chat aberto, só alguns emojis amigáveis. Se quiser, você pode criar uma conta depois para guardar seu progresso em outro aparelho."],
+      ],
+    },
+    isolation: {
+      intro:
+        "Jogue Isolamento grátis online, o jogo de tabuleiro que na Turquia se chama Abluka. Cada turno tem dois passos: mova sua peça uma casa em qualquer uma das oito direções e depois bloqueie uma casa vazia até o fim da partida. O tabuleiro encolhe a cada turno, e perde quem não puder se mover na sua vez. Jogue contra o Hops no Fácil, Normal ou Difícil, com um amigo na mesma tela ou online por um link. Uma partida pode ter um set ou ser melhor de três ou cinco.",
+      howTo: [
+        "O tabuleiro tem 7 × 7 azulejos. Sua peça turquesa começa no meio da fileira de baixo, e a peça cobalto no meio da fileira de cima.",
+        "Na sua vez, toque num dos anéis turquesa para mover sua peça uma casa: na horizontal, na vertical ou na diagonal, para uma casa livre sem a outra peça.",
+        "Depois toque em qualquer casa vazia do tabuleiro para bloqueá-la. Uma tampa de terracota a preenche, e ninguém pode pisar ali de novo.",
+        "Se quem tem a vez não tiver nenhuma casa livre ao lado da peça, fica cercado e perde o set. Vença sets suficientes para levar a partida.",
+      ],
+      tips: [
+        "No começo, fique perto do centro. Em campo aberto você tem até oito saídas; na borda, cinco; num canto, só três.",
+        "Bloqueie onde dói: a melhor casa costuma ser uma ao lado da outra peça, que ela precisaria para fugir, não uma lá longe.",
+        "Conte as saídas dos dois. Antes de mover, veja quantas você mantém e quantas o rival terá depois do seu bloqueio.",
+        "Cuidado com os muros. Quando as tampas dividem o tabuleiro em dois, quem fica na área maior costuma vencer, então dispute o lado maior.",
+      ],
+      faq: [
+        ["O que é Abluka?", "Abluka é o nome turco deste jogo, vendido por anos como jogo de tabuleiro de madeira: duas peças num tabuleiro pequeno, um passo e um bloqueio por turno, até alguém ficar cercado. Também é conhecido como Isolation."],
+        ["As peças andam como a rainha?", "Não. Aqui cada peça anda exatamente uma casa por turno, em qualquer uma das oito direções, como no Abluka."],
+        ["A partida pode empatar?", "Não. Cada turno tira uma casa, então no fim alguém sempre fica cercado. Se um movimento cerca as duas peças, vence quem o fez."],
+        ["Qual a força do Hops?", "No Fácil ele anda e bloqueia sem muito plano, no Normal olha um turno à frente e no Difícil calcula vários turnos. Toque em Me ensina para ver a melhor jogada; a partida passa a contar como treino."],
+        ["Posso jogar online com um amigo?", "Sim. Escolha Online, depois Jogar com um amigo, e mande o link. Partida rápida encontra outra pessoa que esteja procurando. Sua peça fica sempre embaixo na sua tela."],
       ],
     },
     reversi: {

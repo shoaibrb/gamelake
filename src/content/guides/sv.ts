@@ -1005,15 +1005,43 @@ const sv: GuideSet = {
         ["Kan jag spela online med vänner?", "Ja. Välj Online och bjud in vänner med en länk eller kod, eller använd snabbmatch. Var och en styr ett ben i ett par på sin egen enhet."],
       ],
     },
+    shadowtag: {
+      intro:
+        "Shadow Tag är ett gratis io-kullespel för 16 spelare direkt i webbläsaren, och alla spelar för sig själva. Solen vandrar över en skolgård och varje spelare kastar en skugga bort från den: lång på morgonen och vid solnedgången, kort mitt på dagen och längre ju större du är. Lägg din skugga på en motståndare så flyter deras sken över till dig. Håll en mindre spelare helt i din skugga en stund så är de tagna, och hälften av deras sken blir ditt. Skuggan under träden är säker, och på natten kan ingen bli tagen. Spela direkt och hamna på en gård där leken redan är igång, eller öppna ett festrum och bjud in kompisar. Ingen tidsgräns, ingen nedladdning, inget konto.",
+      howTo: [
+        "Styr med musen, piltangenterna eller WASD. På mobilen drar du var som helst på gården så springer du åt det hållet.",
+        "Spring över solgnistorna på gården för att plocka upp dem. Varje gnista ger sken, och mer sken gör dig större.",
+        "Titta på solen högst upp på skärmen. Skuggorna pekar bort från den: åt väster på morgonen, åt norr mitt på dagen, åt öster vid solnedgången, och de är längst i början och slutet av dagen.",
+        "Ställ dig så att din skugga faller på en annan spelare, så flyter deras sken till dig. Är en mindre spelare helt i din skugga en stund är de tagna, och du får hälften av deras sken.",
+        "Håll dig undan större spelares skuggor. Medan en täcker hela dig fylls en ring runt dig: rusa ut innan den sluter sig, eller spring in i skuggan under ett träd, där ingen kan ta ditt sken eller ta dig.",
+        "Rusa med mellanslag, ett klick eller den runda Rusa-knappen på mobilen. Den är kort och behöver en stund för att laddas, så använd den för att fly eller för att hinna ikapp.",
+        "Blir du tagen ser du ditt slutkort: ditt starkaste sken, hur många du tog, din bästa plats och din tid i solen.",
+      ],
+      tips: [
+        "Jaga vid soluppgång och solnedgång. Långa skuggor når långt: då tar de stora de små, och då ska du gömma dig om du är liten.",
+        "Mitt på dagen kan du tryggt plocka gnistor ute i det öppna: skuggorna är korta och det är svårt att ta någon.",
+        "Bara någon som är större kan ta dig, men allas skuggor kan ta ditt sken. Stå inte still bredvid andra.",
+        "Trädens skugga flyttar sig med solen. Kolla var den faller innan du springer dit.",
+        "Väldigt mycket sken rinner sakta ut bakom dig som gnistor. Fortsätt röra dig och ta fler för att stanna i topp.",
+      ],
+      faq: [
+        ["Vad är Shadow Tag?", "Shadow Tag är ett io-spel i webbläsaren för 16 spelare där det är skuggorna som tar. Din skugga tar skenet från alla den faller på, och en större spelares skugga kan ta en mindre spelare."],
+        ["Spelar man i lag?", "Nej. Alla spelar för sig själva. Hops tar de tomma platserna under vanliga namn, så gården är alltid full."],
+        ["Varför kan jag inte ta någon som är större än jag?", "För att ta någon måste den andra spelaren vara helt inne i din skugga, och en skugga är bara lite bredare än spelaren som kastar den. Du kan ändå ta sken från en större spelare."],
+        ["Vad händer på natten?", "I slutet av varje dag går solen ner i några sekunder. På natten finns inga skuggor, så ingen tar sken eller blir tagen, och sedan börjar en ny morgon."],
+        ["Hur spelar jag med kompisar?", "Välj Festrum, bjud in kompisar med länken eller koden och välj hur många platser som är för människor. Alla springer på samma gård och Hops spelar de tomma platserna."],
+        ["Är Shadow Tag gratis?", "Ja. Det är gratis i webbläsaren på mobil, surfplatta och dator, utan nedladdning och utan konto. Logga in för att få upp ditt starkaste sken på topplistan."],
+      ],
+    },
     fireflychoir: {
       intro:
-        "Firefly Choir är ett gratis rytmiskt io-spel för 16 spelare direkt i webbläsaren. Du leder en kör av eldflugor genom en muromgärdad trädgård vid midnatt, och hela trädgården följer en takt. Blinka i takt så sjunger din kör: en ring av ljus sprider sig och alla vilda eldflugor inuti ansluter sig till dig. Fortsätt blinka i takt för att bygga en svit, för ju längre den är desto starkare sång, och en starkare sång nära en annan kör tar några av dess eldflugor. Blinkar du ur takt bryts sviten och du förlorar ett slag: det är tajmingen som vinner, inte farten. Spela och hamna i en trädgård som redan är igång, eller öppna ett festrum och bjud in vänner. Ingen tidsgräns, ingen nedladdning, inget konto.",
+        "Firefly Choir är ett gratis rytmiskt io-spel för 16 spelare direkt i webbläsaren. Du leder en kör av eldflugor genom en muromgärdad trädgård vid midnatt, och hela trädgården följer en takt. Blinka i takt så sjunger din kör: en ring av ljus sprider sig och alla vilda eldflugor inuti ansluter sig till dig. Fortsätt blinka i takt för att bygga en svit, för ju längre den är desto starkare sång, och en starkare sång nära en annan kör tar några av dess eldflugor. Blinkar du ur takt tappar sviten ett steg och du blir tyst en stund: det är tajmingen som vinner, inte farten. Spela och hamna i en trädgård som redan är igång, eller öppna ett festrum och bjud in vänner. Ingen tidsgräns, ingen nedladdning, inget konto.",
       howTo: [
         "Styr din främsta eldfluga med musen, piltangenterna eller WASD. På mobilen drar du var som helst i trädgården så svänger kören åt det hållet.",
         "Lyssna efter takten eller titta på den prickade ringen runt din kör: den sluts runt dig vid varje slag, och prickarna längst ner räknar slagen i varje fras.",
         "Blinka i takt med mellanslag, ett klick eller den runda Blinka-knappen på mobilen. Din kör sjunger och alla vilda eldflugor i ljusringen ansluter.",
         "Blinka slag efter slag för en svit. Varje blink i takt spelar en högre ton, ringen når längre och sången blir starkare.",
-        "Sjung nära en annan kör med en starkare sång så byter några av dess eldflugor sida. Ett blink ur takt bryter sviten och gör dig tyst ett slag, och en kör som slutar sjunga löses långsamt upp.",
+        "Sjung nära en annan kör med en starkare sång så byter några av dess eldflugor sida. Ett blink ur takt kostar sviten ett steg och gör dig tyst en stund, och en kör som slutar sjunga löses långsamt upp.",
         "Blir du översjungen när kören nästan är tom skingras den och du ser din sammanfattning: din största kör, hur mycket av trädgården du lyste upp, din bästa svit och din tid.",
       ],
       tips: [
@@ -1025,7 +1053,7 @@ const sv: GuideSet = {
       ],
       faq: [
         ["Vad är Firefly Choir?", "Firefly Choir är ett io-spel i webbläsaren som spelas i takt. Alla leder en kör av eldflugor, och att blinka i takt är sättet att samla fler och ta från andra körer."],
-        ["Hjälper det att trycka snabbt?", "Nej. Ett blink ur takt bryter sviten och gör dig tyst tills nästa slag har passerat, så jämn tajming vinner alltid."],
+        ["Hjälper det att trycka snabbt?", "Nej. Ett blink ur takt kostar sviten ett steg och gör dig tyst en stund, så jämn tajming vinner alltid."],
         ["Hur många spelar i en trädgård?", "Sexton körer. Folk ansluter när de vill och Hops leder varje ledig kör, så trädgården är alltid full."],
         ["Hur spelar jag med vänner?", "Välj Festrum, bjud in vänner med länken eller koden och välj hur många platser som är för människor. Alla leder sin egen kör."],
         ["Är Firefly Choir gratis?", "Ja. Det är gratis i webbläsaren på mobil, surfplatta och dator, utan nedladdning och utan konto. Logga in för att få upp din största kör på topplistan."],
@@ -1576,6 +1604,29 @@ const sv: GuideSet = {
         ["Är det gratis?", "Ja. Spela gratis i webbläsaren på mobil eller dator, utan nedladdning."],
         ["Kan jag spela Fyra i rad online med en vän?", "Ja. Välj Online och sedan Spela mot en vän och skicka länken i ett meddelande eller en chatt. Din vän trycker på den och spelet startar på mobilen eller datorn. Snabbmatch ger dig i stället en slumpmässig motståndare, och dina vinster mot andra spelare hamnar på topplistan för Online."],
         ["Behöver vi ett konto för att spela online?", "Nej. Det är gratis och du behöver inte registrera dig: GameLake ger varje spelare ett gästnamn automatiskt. Det finns ingen öppen chatt, bara några trevliga emotes. Du kan skapa ett konto senare för att ha kvar dina framsteg på en annan enhet."],
+      ],
+    },
+    isolation: {
+      intro:
+        "Spela Isolering gratis online, brädspelet som i Turkiet heter Abluka. Varje tur har två steg: flytta din pjäs en ruta åt något av de åtta hållen och spärra sedan en tom ruta resten av spelet. Brädet krymper för varje tur, och den som inte kan flytta när det är dennes tur förlorar. Spela mot Hops på Lätt, Normal eller Svår, två på samma skärm eller online via en länk. En match är ett set eller bäst av tre eller fem.",
+      howTo: [
+        "Brädet har 7 × 7 glaserade plattor. Din turkosa pjäs börjar mitt på nedersta raden, den koboltblå mitt på översta.",
+        "När det är din tur trycker du på en av de turkosa ringarna för att flytta pjäsen en ruta: åt sidan, framåt, bakåt eller diagonalt, till en fri ruta utan den andra pjäsen.",
+        "Tryck sedan på valfri tom ruta för att spärra den. En propp av terrakotta fyller den och ingen kan stå där igen.",
+        "Har spelaren som står på tur ingen fri ruta bredvid sin pjäs är den instängd och förlorar setet. Vinn tillräckligt många set för att ta matchen.",
+      ],
+      tips: [
+        "Håll dig nära mitten i början. På öppen yta har du upp till åtta vägar ut, vid kanten fem och i ett hörn bara tre.",
+        "Spärra där det svider: den bästa rutan ligger oftast precis bredvid den andra pjäsen, en ruta den skulle behöva för att fly.",
+        "Räkna för båda. Innan du flyttar, se hur många vägar ut du behåller och hur många motståndaren har kvar efter din spärr.",
+        "Se upp för murar. När propparna delar brädet i två vinner oftast den som hamnar i den större delen.",
+      ],
+      faq: [
+        ["Vad är Abluka?", "Abluka är det turkiska namnet på spelet, som i många år sålts som brädspel i trä: två pjäser på ett litet bräde, ett steg och en spärr per tur, tills någon är omringad. Det kallas också Isolation."],
+        ["Rör sig pjäserna som en dam?", "Nej. Här flyttar varje pjäs exakt en ruta per tur åt något av de åtta hållen, som i Abluka."],
+        ["Kan det bli oavgjort?", "Nej. Varje tur tar bort en ruta, så till slut är alltid någon instängd. Stänger ett drag in båda pjäserna vinner den som gjorde det."],
+        ["Hur stark är Hops?", "På Lätt flyttar och spärrar han utan någon plan, på Normal ser han en tur framåt och på Svår räknar han flera turer. Tryck på Lär mig för hans bästa drag; partiet räknas då som träning."],
+        ["Kan jag spela online med en vän?", "Ja. Välj Online, sedan Spela med en vän, och skicka länken. Snabbmatch hittar någon annan som letar. Din egen pjäs står alltid längst ner på din skärm."],
       ],
     },
     reversi: {

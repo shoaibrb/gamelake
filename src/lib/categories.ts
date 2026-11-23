@@ -393,7 +393,7 @@ export type Genre = { id: string; category: Category; name: L; games: string[] }
  * developers pages.
  */
 export const GENRES: Genre[] = [
-  { id: "strategy", category: "board", games: ["chess", "shogi", "go", "janggi", "checkers", "reversi", "morris", "connect4", "gomoku", "tictactoe", "dotsandboxes", "battleship", "mancala"],
+  { id: "strategy", category: "board", games: ["chess", "shogi", "go", "janggi", "checkers", "reversi", "isolation", "morris", "connect4", "gomoku", "tictactoe", "dotsandboxes", "battleship", "mancala"],
     name: { en: "Strategy classics", es: "Clásicos de estrategia", pt: "Clássicos de estratégia", tr: "Klasik strateji oyunları", fr: "Classiques de stratégie", de: "Strategie-Klassiker", it: "Classici di strategia", pl: "Klasyki strategiczne", nl: "Strategieklassiekers", sv: "Strategiklassiker", ja: "定番の戦略ゲーム", ko: "전략 고전 게임" } },
   { id: "race", category: "board", games: ["ludo", "yutnori", "backgammon", "chinesecheckers"],
     name: { en: "Race games", es: "Juegos de recorrido", pt: "Jogos de percurso", tr: "Yarış oyunları", fr: "Jeux de parcours", de: "Laufspiele", it: "Giochi di corsa", pl: "Gry wyścigowe", nl: "Renspellen", sv: "Kapplöpningsspel", ja: "すごろく系ゲーム", ko: "레이스 게임" } },
@@ -445,7 +445,7 @@ export const GENRES: Genre[] = [
     name: { en: "Racing games", es: "Juegos de carreras", pt: "Jogos de corrida", tr: "Yarış oyunları", fr: "Jeux de course", de: "Rennspiele", it: "Giochi di corse", pl: "Gry wyścigowe", nl: "Racespellen", sv: "Racingspel", ja: "レーシングゲーム", ko: "레이싱 게임" } },
   { id: "partycoop", category: "arcade", games: ["huddleup", "threelegged"],
     name: { en: "Party co-op", es: "Fiesta cooperativa", pt: "Festa cooperativa", tr: "Ortak parti oyunları", fr: "Fête en coop", de: "Koop-Partyspiele", it: "Feste cooperative", pl: "Imprezy w kooperacji", nl: "Coöp-partyspellen", sv: "Sällskapsspel i samarbete", ja: "協力パーティー", ko: "협동 파티" } },
-  { id: "io", category: "arcade", games: ["goosquad", "kitefight", "fireflychoir"],
+  { id: "io", category: "arcade", games: ["goosquad", "kitefight", "fireflychoir", "shadowtag"],
     name: { en: "io games", es: "Juegos io", pt: "Jogos io", tr: "io oyunları", fr: "Jeux io", de: "io-Spiele", it: "Giochi io", pl: "Gry io", nl: "io-games", sv: "io-spel", ja: "ioゲーム", ko: "io 게임" } },
   { id: "fighting", category: "arcade", games: ["stickragdoll"],
     name: { en: "Fighting games", es: "Juegos de peleas", pt: "Jogos de luta", tr: "Dövüş oyunları", fr: "Jeux de combat", de: "Kampfspiele", it: "Giochi di combattimento", pl: "Gry bijatyki", nl: "Vechtspellen", sv: "Fightingspel", ja: "格闘ゲーム", ko: "격투 게임" } },

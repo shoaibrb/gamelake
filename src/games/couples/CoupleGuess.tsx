@@ -112,6 +112,9 @@ export function CoupleGuess({ locale, meta, items }: { locale: Locale; meta: Dec
   const [count, setCount] = useState(meta.rounds[0]);
   const [g, setG] = useState<Local | null>(null);
   const [sel, setSel] = useState<number | null>(null);
+  // someone on their own meets "pass the phone" and leaves: offer every question as a list, or the deck sent to a partner
+  const [list, setList] = useState(false);
+  const [aloneOff, setAloneOff] = useState(false);
   const [mood, setMood] = useState<Mood>("happy");
   const [quip, setQuip] = useState(meta.hint[locale]);
   const [profile, setProfile] = useState<Profile | null>(null);
@@ -201,6 +204,7 @@ export function CoupleGuess({ locale, meta, items }: { locale: Locale; meta: Dec
     saveSeen(meta.id, rounds.map((r) => r.id));
     const blank = () => rounds.map(() => -1);
     setG({ rounds, i: 0, who: 0, phase: "pick", picks: [blank(), blank()], guesses: [blank(), blank()] });
+    setList(false);
     say("happy", meta.hint[locale]);
   };
 
@@ -417,26 +421,83 @@ export function CoupleGuess({ locale, meta, items }: { locale: Locale; meta: Dec
     </VelvetTitle>
   );
 
+  const canSend = modes.some((m) => m.id === "online");
+  const toPartner = () => {
+    setPlayLink({ kind: "invite" });
+    toMode("online");
+  };
   if (!online) {
     if (!g) {
       body = titleCard;
+    } else if (list) {
+      body = (
+        <div className={s.allList}>
+          <ol>
+            {g.rounds.map((r, k) => (
+              <li key={r.id}>
+                <div className={s.allItem}>
+                  <span>{k + 1}</span>
+                  <div>
+                    {promptOf(r)}
+                    <small>{optsFor(r).map((x) => x.text).join(" · ")}</small>
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <div className={s.aloneRow}>
+            <button type="button" className={s.go} onClick={() => setList(false)}>
+              {t.talk.toCards}
+            </button>
+            {canSend && (
+              <button type="button" className={s.ghost} onClick={toPartner}>
+                {t.talk.sendPartner}
+              </button>
+            )}
+          </div>
+        </div>
+      );
+      counter = t.round(g.i + 1, g.rounds.length);
     } else if (g.phase === "pass") {
       body = (
-        <div className={`${s.panel} ${s.pass}`}>
-          <h2>{t.passTo(t.player(g.who + 1))}</h2>
-          <p>{t.passBody}</p>
-          <button
-            type="button"
-            className={s.go}
-            onClick={() => {
-              unlock();
-              setG({ ...g, phase: "pick" });
-              say("happy", t.answerHint);
-            }}
-          >
-            {t.imReady(t.player(g.who + 1))}
-          </button>
-        </div>
+        <>
+          <div className={`${s.panel} ${s.pass}`}>
+            <h2>{t.passTo(t.player(g.who + 1))}</h2>
+            <p>{t.passBody}</p>
+            <button
+              type="button"
+              className={s.go}
+              onClick={() => {
+                unlock();
+                setG({ ...g, phase: "pick" });
+                say("happy", t.answerHint);
+              }}
+            >
+              {t.imReady(t.player(g.who + 1))}
+            </button>
+          </div>
+          {!aloneOff && (
+            <div className={s.alone} role="region" aria-label={t.talk.aloneTitle}>
+              <div className={s.aloneHead}>
+                <strong>{t.talk.aloneTitle}</strong>
+                <button type="button" className={s.aloneX} aria-label={t.talk.close} onClick={() => setAloneOff(true)}>
+                  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
+                </button>
+              </div>
+              <p>{t.talk.aloneSub}</p>
+              <div className={s.aloneRow}>
+                <button type="button" className={s.go} onClick={() => { setList(true); setAloneOff(true); }}>
+                  {t.talk.seeAll(g.rounds.length)}
+                </button>
+                {canSend && (
+                  <button type="button" className={s.ghost} onClick={toPartner}>
+                    {t.talk.sendPartner}
+                  </button>
+                )}
+              </div>
+            </div>
+          )}
+        </>
       );
       counter = t.round(g.i + 1, g.rounds.length);
     } else if (cur) {

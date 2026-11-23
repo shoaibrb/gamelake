@@ -74,7 +74,7 @@ export function TabBar({ locale }: { locale: Locale }) {
   ];
 
   return (
-    <nav className={s.tabBar} aria-label={t.tabs.home} data-typing={typing || undefined}>
+    <nav className={s.tabBar} aria-label={t.tabs.home} data-typing={typing || undefined} data-tabbar="">
       {items.map((it) => (
         <Link
           key={it.label}

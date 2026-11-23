@@ -1006,15 +1006,43 @@ const pl: GuideSet = {
         ["Czy mogę grać online ze znajomymi?", "Tak. Wybierz Online i zaproś znajomych linkiem lub kodem albo użyj szybkiej gry. Każde z was prowadzi jedną nogę pary na swoim urządzeniu."],
       ],
     },
+    shadowtag: {
+      intro:
+        "Shadow Tag to darmowa gra io w berka dla 16 graczy, prosto w przeglądarce, i każdy gra tu na siebie. Słońce przesuwa się nad szkolnym boiskiem, a każdy gracz rzuca cień w przeciwną stronę: długi rano i o zachodzie, krótki w południe i tym dłuższy, im jesteś większy. Rzuć cień na rywala, a jego blask popłynie do ciebie. Przytrzymaj mniejszego gracza całego w swoim cieniu przez chwilę, a zostanie złapany i połowa jego blasku jest twoja. Cień drzew jest bezpieczny, a w nocy nikogo nie można złapać. Zagraj od razu i wpadnij na boisko, na którym już trwa gra, albo otwórz pokój imprezowy i zaproś znajomych. Bez limitu czasu, bez pobierania i bez rejestracji.",
+      howTo: [
+        "Steruj myszą, strzałkami albo WASD. Na telefonie przeciągnij palcem w dowolnym miejscu boiska, a pobiegniesz w tę stronę.",
+        "Przebiegaj po iskrach słońca rozrzuconych po boisku, żeby je zebrać. Każda dodaje blasku, a więcej blasku sprawia, że rośniesz.",
+        "Patrz na słońce u góry ekranu. Cienie wskazują w przeciwną stronę: rano na zachód, w południe na północ, o zachodzie na wschód, i są najdłuższe na początku i na końcu dnia.",
+        "Stań tak, żeby twój cień padł na innego gracza, a jego blask przejdzie do ciebie. Jeśli mniejszy gracz przez chwilę jest cały w twoim cieniu, zostaje złapany, a ty zabierasz połowę jego blasku.",
+        "Unikaj cieni większych graczy. Gdy któryś przykrywa cię w całości, wokół ciebie wypełnia się pierścień: zrób zryw, zanim się zamknie, albo biegnij w cień drzewa, gdzie nic nie zabierze ci blasku ani cię nie złapie.",
+        "Zryw robisz spacją, kliknięciem albo okrągłym przyciskiem Zryw na telefonie. Jest krótki i chwilę się odnawia, więc używaj go do ucieczki albo pościgu.",
+        "Gdy zostaniesz złapany, zobaczysz kartę końcową: największy blask, ilu graczy złapałeś, najlepsze miejsce i czas w słońcu.",
+      ],
+      tips: [
+        "Poluj o wschodzie i o zachodzie słońca. Długie cienie sięgają daleko: wtedy duzi łapią małych, a jeśli jesteś mały, wtedy trzeba się chować.",
+        "W południe bezpiecznie zbierzesz iskry na otwartej przestrzeni: cienie są krótkie i trudno kogoś złapać.",
+        "Złapać może cię tylko ktoś większy, ale cień każdego zabiera blask. Nie stój w miejscu obok innych.",
+        "Cień drzew przesuwa się ze słońcem. Zanim do niego pobiegniesz, sprawdź, gdzie pada.",
+        "Bardzo duży blask powoli wysypuje się za tobą jako iskry. Ruszaj się i łap dalej, żeby zostać na szczycie.",
+      ],
+      faq: [
+        ["Czym jest Shadow Tag?", "Shadow Tag to przeglądarkowa gra io dla 16 graczy, w której łapią cienie. Twój cień zabiera blask każdemu, na kogo pada, a cień większego gracza może złapać mniejszego."],
+        ["Czy gra się w drużynach?", "Nie. Każdy gra na siebie. Wolne miejsca zajmuje Hops pod zwykłymi imionami, więc na boisku zawsze jest pełno."],
+        ["Dlaczego nie mogę złapać kogoś większego?", "Żeby złapać, drugi gracz musi być cały w twoim cieniu, a cień jest tylko trochę szerszy od gracza, który go rzuca. Blask większemu i tak możesz zabierać."],
+        ["Co się dzieje w nocy?", "Pod koniec każdego dnia słońce zachodzi na kilka sekund. W nocy nie ma cieni, więc nikt nie zabiera blasku ani nikogo nie łapie, a potem zaczyna się nowy ranek."],
+        ["Jak grać ze znajomymi?", "Wybierz Pokój imprezowy, zaproś znajomych linkiem lub kodem i wybierz, ile miejsc jest dla ludzi. Wszyscy biegacie po tym samym boisku, a Hops gra na wolnych miejscach."],
+        ["Czy Shadow Tag jest darmowy?", "Tak. Działa za darmo w przeglądarce na telefonie, tablecie i komputerze, bez pobierania i bez rejestracji. Zaloguj się, żeby wpisać swój największy blask do rankingu."],
+      ],
+    },
     fireflychoir: {
       intro:
-        "Firefly Choir to darmowa rytmiczna gra io dla 16 graczy prosto w przeglądarce. Prowadzisz chór świetlików przez otoczony murem ogród o północy, a cały ogród trzyma jeden rytm. Mrugnij w takt, a twój chór zaśpiewa: rozchodzi się pierścień światła i wszystkie dzikie świetliki w środku dołączają do ciebie. Mrugaj dalej w rytm, żeby budować serię, bo im dłuższa, tym silniejsza pieśń, a silniejsza pieśń obok innego chóru zabiera mu część świetlików. Mrugniesz poza taktem, a seria się przerwie i stracisz jeden takt: wygrywa wyczucie rytmu, a nie szybkość. Zagraj i wejdź do ogrodu, który już trwa, albo otwórz pokój imprezowy i zaproś znajomych. Bez limitu czasu, bez pobierania i bez rejestracji.",
+        "Firefly Choir to darmowa rytmiczna gra io dla 16 graczy prosto w przeglądarce. Prowadzisz chór świetlików przez otoczony murem ogród o północy, a cały ogród trzyma jeden rytm. Mrugnij w takt, a twój chór zaśpiewa: rozchodzi się pierścień światła i wszystkie dzikie świetliki w środku dołączają do ciebie. Mrugaj dalej w rytm, żeby budować serię, bo im dłuższa, tym silniejsza pieśń, a silniejsza pieśń obok innego chóru zabiera mu część świetlików. Mrugniesz poza taktem, a seria spadnie o stopień i na chwilę zamilkniesz: wygrywa wyczucie rytmu, a nie szybkość. Zagraj i wejdź do ogrodu, który już trwa, albo otwórz pokój imprezowy i zaproś znajomych. Bez limitu czasu, bez pobierania i bez rejestracji.",
       howTo: [
         "Steruj swoim świetlikiem myszką, strzałkami lub WASD. Na telefonie przeciągnij w dowolnym miejscu ogrodu, a chór skręci w tę stronę.",
         "Słuchaj rytmu albo patrz na kropkowany pierścień wokół chóru: w każdym takcie zamyka się na tobie, a kropki na dole liczą takty każdej frazy.",
         "Mrugnij w takt spacją, kliknięciem albo okrągłym przyciskiem Mrugnij na telefonie. Twój chór zaśpiewa, a wszystkie dzikie świetliki w pierścieniu światła dołączą.",
         "Mrugaj takt po takcie, żeby budować serię. Każde mrugnięcie w rytm gra wyższą nutę, pierścień sięga dalej, a pieśń staje się silniejsza.",
-        "Zaśpiewaj obok innego chóru silniejszą pieśnią, a część jego świetlików przejdzie do ciebie. Mrugnięcie poza taktem przerywa serię i wycisza cię na takt, a chór, który przestaje śpiewać, powoli się rozprasza.",
+        "Zaśpiewaj obok innego chóru silniejszą pieśnią, a część jego świetlików przejdzie do ciebie. Mrugnięcie poza taktem zabiera jeden stopień serii i na chwilę cię wycisza, a chór, który przestaje śpiewać, powoli się rozprasza.",
         "Jeśli ktoś cię przegłuszy, gdy chór jest prawie pusty, rozproszy się i zobaczysz podsumowanie: największy chór, ile ogrodu rozświetliłeś, najlepszą serię i czas.",
       ],
       tips: [
@@ -1026,7 +1054,7 @@ const pl: GuideSet = {
       ],
       faq: [
         ["Czym jest Firefly Choir?", "Firefly Choir to przeglądarkowa gra io, w którą gra się w rytm. Każdy prowadzi chór świetlików, a mruganie w takt to sposób, żeby zebrać ich więcej i zabrać innym chórom."],
-        ["Czy szybkie klikanie pomaga?", "Nie. Mrugnięcie poza taktem przerywa serię i wycisza cię, aż minie następny takt, więc równy rytm zawsze wygrywa."],
+        ["Czy szybkie klikanie pomaga?", "Nie. Mrugnięcie poza taktem zabiera jeden stopień serii i na chwilę cię wycisza, więc równy rytm zawsze wygrywa."],
         ["Ile osób gra w jednym ogrodzie?", "Szesnaście chórów. Ludzie dołączają w każdej chwili, a Hops prowadzi każdy wolny chór, więc ogród jest zawsze pełny."],
         ["Jak zagrać ze znajomymi?", "Wybierz Pokój imprezowy, zaproś znajomych linkiem lub kodem i ustal, ile miejsc jest dla ludzi. Każdy prowadzi własny chór."],
         ["Czy Firefly Choir jest darmowa?", "Tak. Jest darmowa w przeglądarce na telefonie, tablecie i komputerze, bez pobierania i bez rejestracji. Zaloguj się, żeby wpisać swój największy chór do rankingu."],
@@ -1577,6 +1605,29 @@ const pl: GuideSet = {
         ["Czy Cztery w rzędzie jest darmowe?", "Tak. Grasz za darmo w przeglądarce na telefonie lub komputerze, bez pobierania."],
         ["Czy mogę zagrać w Cztery w rzędzie online ze znajomym?", "Tak. Wybierz Online, potem Zagraj ze znajomym i wyślij link wiadomością albo na czacie. Znajomy go kliknie i gra ruszy na jego telefonie lub komputerze. Szybki mecz znajdzie ci za to losowego rywala, a twoje wygrane z ludźmi trafiają do rankingu online."],
         ["Czy do gry online potrzebuję konta?", "Nie. Jest za darmo i nie trzeba się nigdzie rejestrować: GameLake automatycznie nadaje każdemu graczowi nazwę gościa. Nie ma otwartego czatu, tylko kilka sympatycznych emotek. Konto możesz założyć później, żeby zachować postępy na innym urządzeniu."],
+      ],
+    },
+    isolation: {
+      intro:
+        "Zagraj za darmo w Izolację online, grę planszową znaną w Turcji jako Abluka. Każda tura ma dwa kroki: przesuń pionek o jedno pole w jednym z ośmiu kierunków, a potem zablokuj puste pole do końca gry. Plansza kurczy się z każdą turą, a kto w swojej turze nie może się ruszyć, przegrywa. Graj z Hopsem na poziomie Łatwym, Normalnym lub Trudnym, we dwoje na jednym ekranie albo online przez link. Mecz może mieć jeden set albo trwać do dwóch lub trzech wygranych.",
+      howTo: [
+        "Plansza ma 7 × 7 glazurowanych płytek. Twój turkusowy pionek zaczyna na środku dolnego rzędu, kobaltowy na środku górnego.",
+        "W swojej turze dotknij jednego z turkusowych pierścieni, by przesunąć pionek o jedno pole: w poziomie, w pionie lub po skosie, na wolne pole bez drugiego pionka.",
+        "Potem dotknij dowolnego pustego pola, by je zablokować. Zatyczka z terakoty wypełnia je i nikt już tam nie stanie.",
+        "Jeśli gracz, który ma ruch, nie ma wolnego pola obok pionka, jest otoczony i przegrywa seta. Wygraj dość setów, by zdobyć mecz.",
+      ],
+      tips: [
+        "Na początku trzymaj się środka. Na otwartej przestrzeni masz do ośmiu wyjść, przy krawędzi pięć, w rogu tylko trzy.",
+        "Blokuj tam, gdzie boli: najlepsze pole zwykle leży tuż obok drugiego pionka, takie, którego potrzebowałby do ucieczki.",
+        "Licz wyjścia obu stron. Zanim się ruszysz, sprawdź, ile ich zostanie tobie, a ile rywalowi po twojej blokadzie.",
+        "Uważaj na mury. Gdy zatyczki dzielą planszę na dwie części, zwykle wygrywa ten, kto zostanie w większej.",
+      ],
+      faq: [
+        ["Co to jest Abluka?", "Abluka to turecka nazwa tej gry, przez lata sprzedawanej jako drewniana gra planszowa: dwa pionki na małej planszy, jeden krok i jedna blokada na turę, aż ktoś zostanie otoczony. Znana jest też jako Isolation."],
+        ["Czy pionki ruszają się jak hetman?", "Nie. Tutaj każdy pionek przesuwa się dokładnie o jedno pole na turę w jednym z ośmiu kierunków, jak w Abluce."],
+        ["Czy może być remis?", "Nie. Każda tura zabiera jedno pole, więc na końcu ktoś zawsze jest otoczony. Jeśli jeden ruch zamyka oba pionki, wygrywa ten, kto go wykonał."],
+        ["Jak mocny jest Hops?", "Na Łatwym rusza się i blokuje bez planu, na Normalnym patrzy turę naprzód, na Trudnym liczy kilka tur. Naciśnij Naucz mnie, by zobaczyć jego najlepszy ruch; gra liczy się wtedy jako trening."],
+        ["Czy mogę zagrać online ze znajomym?", "Tak. Wybierz Online, potem Zagraj ze znajomym, i wyślij link. Szybka gra znajdzie kogoś, kto akurat szuka. Twój pionek zawsze jest na dole twojego ekranu."],
       ],
     },
     reversi: {
