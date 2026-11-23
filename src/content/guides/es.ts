@@ -1607,6 +1607,31 @@ const es: GuideSet = {
         ["¿Hace falta una cuenta para jugar online?", "No. Es gratis y no hay que registrarse: GameLake da a cada jugador un nombre de invitado automáticamente. No hay chat abierto, solo unos emojis amistosos. Si quieres, puedes crear una cuenta más tarde para guardar tu progreso en otro dispositivo."],
       ],
     },
+    towerdefense: {
+      intro:
+        "Juega gratis a Tower Defense online en 3D. Los esqueletos salen de puertas en ruinas y siguen los caminos de una isla de hexágonos hasta tu castillo. Construye arqueros, catapultas, magos y caballeros en las casillas de hierba junto al camino, mejóralos con el oro que ganas y defiende el castillo hasta la última oleada. Doce mapas hechos a mano se abren uno tras otro, cada uno con sus ríos, puentes, colinas y bosques, en Fácil, Normal o Difícil. Conserva vidas para lograr tres estrellas o defiende un mapa con un amigo online.",
+      howTo: [
+        "Elige un mapa y la dificultad. Fácil da 20 vidas y más oro, Normal es el juego clásico y Difícil da 10 vidas y oleadas más duras.",
+        "Toca una casilla de hierba o colina junto al camino y elige una torre: Arqueros (disparos rápidos a un esqueleto), Catapulta (piedras lentas contra el grupo), Mago (magia que atraviesa escudos y frena) o Caballeros (bajan al camino, cortan el paso y luchan).",
+        "Pulsa Empezar la primera oleada cuando estés listo. Cada esqueleto caído da oro; cada uno que llega al castillo cuesta una vida, y el Señor de los Huesos cuesta cinco.",
+        "Toca una torre para mejorarla dos veces o venderla por el 70 % de lo que costó. La siguiente oleada llega sola tras un descanso, o envíala antes para ganar oro extra.",
+        "Resiste todas las oleadas para ganar el mapa. Pierde como mucho una décima parte de tus vidas para tres estrellas; el siguiente mapa se abre al ganar.",
+      ],
+      tips: [
+        "Construye donde el camino gira. Una torre en el interior de una curva ve a los mismos esqueletos el doble de tiempo.",
+        "Mezcla las torres. Los escuderos aguantan flechas y piedras, así que uno o dos magos compensan desde la primera oleada con nigromantes.",
+        "Coloca a los caballeros justo delante de tus mejores tiradores: cada segundo que un esqueleto se para a luchar es un segundo de golpes de tus torres.",
+        "Las colinas dan un 20 % más de alcance, y el anillo dorado de la pista de Hops marca la casilla que cubre más camino.",
+        "Mejora antes de repartirte. Un arquero de nivel 3 hace más que dos nuevos y no ocupa sitio junto al camino.",
+      ],
+      faq: [
+        ["¿Este Tower Defense es gratis?", "Sí. Funciona en el navegador del móvil, la tablet o el ordenador, sin descargas, sin registro y sin compras."],
+        ["¿Qué hace cada torre?", "Los arqueros disparan rápido a un esqueleto, la catapulta lanza piedras lentas que golpean a todo el grupo, la magia del mago atraviesa escudos y frena, y los caballeros cortan el camino y luchan. La magia hace el doble a los nigromantes."],
+        ["¿Qué son los nigromantes?", "Esqueletos magos con sombrero rojo que levantan a los esqueletos caídos cercanos cada pocos segundos. Elimínalos primero, mejor con una torre de mago."],
+        ["¿Cómo consigo tres estrellas?", "Gana el mapa perdiendo como mucho una décima parte de tus vidas: dos en Fácil o Normal, una en Difícil. Cada mapa guarda sus mejores estrellas por dificultad."],
+        ["¿Puedo jugar a Tower Defense con un amigo?", "Sí. Elige Defended juntos en la tarjeta de inicio y envía el enlace. Construís en la misma isla con el oro compartido y cualquiera puede enviar la siguiente oleada."],
+      ],
+    },
     isolation: {
       intro:
         "Juega gratis al Aislamiento, el juego de mesa que en Turquía se conoce como Abluka. Cada turno tiene dos pasos: mueve tu ficha una casilla en cualquiera de las ocho direcciones y luego bloquea una casilla vacía para el resto de la partida. El tablero se encoge en cada turno y pierde quien no pueda moverse cuando le toca. Juega contra Hops en Fácil, Normal o Difícil, con un amigo en la misma pantalla u online con un enlace. Una partida puede ser de un set o al mejor de tres o cinco.",

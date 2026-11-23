@@ -392,6 +392,9 @@
   "src/games/toepen/strings.ts": [
    "toepStrings"
   ],
+  "src/games/towerdefense/strings.ts": [
+   "tdStrings"
+  ],
   "src/games/tressette/strings.ts": [
    "tressetteStrings"
   ],

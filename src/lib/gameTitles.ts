@@ -1686,6 +1686,25 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "당구 게임을 무료로: 회전과 진짜 쿠션이 있는 3D 테이블에서 8볼 포켓볼. 세 단계의 홉스를 이기거나 친구와 온라인 대결. 설치 없이.",
     },
   },
+  // Tower Defense: each market searches the English term (JP タワーディフェンス 12K KD 0, DE 5.8K KD 0, FR 3.6K KD 0, ES 1.9K KD 6)
+  towerdefense: {
+    en: {
+      title: "Tower Defense: Play Free Online in 3D",
+      description: "Play Tower Defense free: build archers, catapults, mages and knights beside the road and stop the skeletons on 12 maps. Online co-op, no download.",
+    },
+    ja: {
+      title: "タワーディフェンス 無料ゲーム: ブラウザで遊べる3D",
+      description: "無料のタワーディフェンス。道のそばに弓兵、投石機、魔法使い、騎士団を建てて、12マップでガイコツの軍勢から城を守ろう。ダウンロード不要。",
+    },
+    de: {
+      title: "Tower Defense kostenlos online spielen: 3D im Browser",
+      description: "Tower Defense gratis spielen: Bogenschützen, Katapulte, Magier und Ritter an den Weg stellen und die Skelette auf 12 Karten aufhalten. Ohne Download.",
+    },
+    fr: {
+      title: "Tower Defense gratuit en ligne : jeu 3D sans téléchargement",
+      description: "Joue à Tower Defense gratuitement : place archers, catapultes, mages et chevaliers au bord du chemin et arrête les squelettes sur 12 cartes.",
+    },
+  },
   // Isolation: Turkey's Abluka (TR abluka oyunu 14K KD 0, abluka zeka oyunu 600)
   isolation: {
     en: {

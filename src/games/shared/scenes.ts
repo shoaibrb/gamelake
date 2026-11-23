@@ -908,6 +908,16 @@ export const SCENES: Record<string, Scene> = {
       ["discs", 97, 96, 110, 180],
     ],
   },
+  // Tower Defense: sea blue, faint gold hex rings at the edges
+  towerdefense: {
+    c: ["#3f8fb5", "#2f7fb0", "#24689a"],
+    ink: "#f2c14e",
+    a: 0.07,
+    marks: [
+      ["rings", 4, 8, 120, 0],
+      ["rings", 96, 92, 110, 0, 0.05],
+    ],
+  },
   // Isolation: warm Iznik glaze, faint cobalt rings in two corners
   isolation: {
     c: ["#f1e5c9", "#e5d2ad", "#d9c39a"],

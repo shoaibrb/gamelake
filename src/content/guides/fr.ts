@@ -1607,6 +1607,31 @@ const fr: GuideSet = {
         ["Faut-il un compte pour jouer en ligne ?", "Non. C'est gratuit et sans inscription : GameLake donne automatiquement un pseudo d'invité à chaque joueur. Pas de chat libre, seulement quelques émojis sympathiques. Vous pouvez créer un compte plus tard pour retrouver votre progression sur un autre appareil."],
       ],
     },
+    towerdefense: {
+      intro:
+        "Joue gratuitement à Tower Defense en ligne et en 3D. Des squelettes sortent de portes en ruine et suivent les chemins d'une île en hexagones jusqu'à ton château. Bâtis archers, catapultes, mages et chevaliers sur les cases d'herbe au bord du chemin, améliore-les avec l'or gagné et tiens le château jusqu'à la dernière vague. Douze cartes faites à la main s'ouvrent l'une après l'autre, chacune avec ses rivières, ponts, collines et forêts, en Facile, Normal ou Difficile. Garde tes vies pour trois étoiles ou défends une carte avec un ami en ligne.",
+      howTo: [
+        "Choisis une carte et la difficulté. Facile donne 20 vies et plus d'or, Normal est le jeu classique, Difficile donne 10 vies et des vagues plus dures.",
+        "Touche une case d'herbe ou de colline au bord du chemin, puis choisis une tour : Archers (tirs rapides sur un squelette), Catapulte (pierres lentes sur la foule), Mage (magie qui perce les boucliers et ralentit) ou Chevaliers (ils descendent sur le chemin, barrent la route et se battent).",
+        "Appuie sur Lancer la première vague quand tu es prêt. Chaque squelette tombé rapporte de l'or ; chacun qui atteint le château coûte une vie, et le Seigneur des Os en coûte cinq.",
+        "Touche une tour pour l'améliorer deux fois ou la vendre pour 70 % de son prix. La vague suivante arrive seule après une pause, ou lance-la plus tôt pour un bonus d'or.",
+        "Tiens bon jusqu'à la dernière vague pour gagner la carte. Perds au plus un dixième de tes vies pour trois étoiles ; la carte suivante s'ouvre dès que tu gagnes.",
+      ],
+      tips: [
+        "Bâtis là où le chemin tourne. Une tour à l'intérieur d'un virage voit les mêmes squelettes deux fois plus longtemps.",
+        "Mélange les tours. Les porte-boucliers encaissent flèches et pierres : un ou deux mages paient dès la première vague de nécromanciens.",
+        "Place les chevaliers juste devant tes meilleurs tireurs : chaque seconde où un squelette s'arrête pour se battre, tes tours le frappent.",
+        "Les collines donnent 20 % de portée en plus, et l'anneau doré de l'indice de Hops montre la case qui couvre le plus de chemin.",
+        "Améliore avant de t'étaler. Un archer de niveau 3 fait plus que deux nouveaux et ne prend pas de place au bord du chemin.",
+      ],
+      faq: [
+        ["Ce Tower Defense est-il gratuit ?", "Oui. Il tourne dans le navigateur du téléphone, de la tablette ou de l'ordinateur, sans téléchargement, sans inscription et sans achat."],
+        ["Que fait chaque tour ?", "Les archers tirent vite sur un squelette, la catapulte lance des pierres lentes qui frappent tout là où elles tombent, la magie du mage perce les boucliers et ralentit, et les chevaliers barrent le chemin et se battent. La magie frappe deux fois plus fort les nécromanciens."],
+        ["Que sont les nécromanciens ?", "Des squelettes mages au chapeau rouge qui relèvent les squelettes tombés près d'eux toutes les quelques secondes. Abats-les en premier, de préférence avec une tour de mage."],
+        ["Comment avoir trois étoiles ?", "Gagne la carte en perdant au plus un dixième de tes vies : deux en Facile ou Normal, une en Difficile. Chaque carte garde ses meilleures étoiles pour chaque difficulté."],
+        ["Puis-je jouer à Tower Defense avec un ami ?", "Oui. Choisis Défendre ensemble sur la carte de départ et envoie le lien. Vous bâtissez sur la même île avec l'or en commun, et chacun peut lancer la vague suivante."],
+      ],
+    },
     isolation: {
       intro:
         "Joue gratuitement à l'Isolation en ligne, le jeu de plateau que la Turquie appelle Abluka. Chaque tour a deux étapes : déplace ton pion d'une case dans l'une des huit directions, puis bloque une case vide pour le reste de la partie. Le plateau rétrécit à chaque tour, et celui qui ne peut plus bouger quand vient son tour perd. Affronte Hops en Facile, Normal ou Difficile, joue à deux sur le même écran ou en ligne avec un lien. Un match se joue en une manche ou au meilleur des trois ou cinq.",

@@ -1605,6 +1605,31 @@ const nl: GuideSet = {
         ["Heb ik een account nodig om online te spelen?", "Nee. Het is gratis en je hoeft je nergens voor aan te melden: GameLake geeft elke speler automatisch een gastnaam. Er is geen open chat, alleen een paar vriendelijke emoji-reacties. Later kun je een account maken om je voortgang op een ander apparaat te bewaren."],
       ],
     },
+    towerdefense: {
+      intro:
+        "Speel Tower Defense gratis online in 3D. Skeletten komen uit vervallen poorten en volgen de wegen van een eiland van zeshoeken naar je kasteel. Bouw boogschutters, katapulten, magiërs en ridders op de grasvakken naast de weg, verbeter ze met het goud dat binnenkomt en houd het kasteel tot de laatste golf. Twaalf met de hand gemaakte kaarten gaan één voor één open, elk met eigen rivieren, bruggen, heuvels en bossen, op Makkelijk, Normaal of Moeilijk. Houd genoeg levens over voor drie sterren, of verdedig een kaart samen met een vriend online.",
+      howTo: [
+        "Kies een kaart en hoe moeilijk je het wilt. Makkelijk geeft 20 levens en meer goud, Normaal is het klassieke spel en Moeilijk geeft 10 levens en zwaardere golven.",
+        "Tik op een gras- of heuvelvak naast de weg en kies een toren: Boogschutters (snelle schoten op één skelet), Katapult (trage stenen in de groep), Magiër (magie door schilden, vertraagt) of Ridders (ze stappen de weg op, houden skeletten tegen en vechten).",
+        "Tik op Start de eerste golf als je klaar bent. Elk gevallen skelet levert goud op; elk skelet dat het kasteel bereikt kost een leven, en de Bottenheer kost er vijf.",
+        "Tik op een toren om hem twee keer te verbeteren of te verkopen voor 70% van wat hij kostte. De volgende golf komt na een korte pauze vanzelf, of stuur hem eerder voor extra goud.",
+        "Houd het kasteel alle golven lang om de kaart te winnen. Verlies hooguit een tiende van je levens voor drie sterren; de volgende kaart gaat open zodra je wint.",
+      ],
+      tips: [
+        "Bouw waar de weg een bocht maakt. Een toren aan de binnenkant van een bocht ziet dezelfde skeletten twee keer zo lang.",
+        "Wissel je torens af. Schilddragers kunnen tegen pijlen en stenen, dus een of twee magiërs lonen vanaf de eerste golf met necromancers.",
+        "Zet ridders vlak voor je beste schutters: elke seconde dat een skelet stilstaat om te vechten, raken je torens het.",
+        "Heuvels geven torens 20% meer bereik, en de gouden ring van Hops' hint toont het vak dat de meeste weg bestrijkt.",
+        "Verbeter voordat je je verspreidt. Een boogschutter op niveau 3 doet meer dan twee nieuwe en neemt geen plek naast de weg in.",
+      ],
+      faq: [
+        ["Is deze Tower Defense gratis?", "Ja. Hij werkt in de browser op je telefoon, tablet en computer, zonder download, zonder account en zonder aankopen."],
+        ["Wat doet elke toren?", "Boogschutters schieten snel op één skelet, de katapult gooit trage stenen die alles raken waar ze landen, de magie van de magiër gaat door schilden en vertraagt, en ridders versperren de weg en vechten. Magie raakt necromancers dubbel zo hard."],
+        ["Wat zijn necromancers?", "Skeletmagiërs met een rode hoed die om de paar seconden gevallen skeletten in de buurt laten opstaan. Schakel ze als eerste uit, het liefst met een magiërtoren."],
+        ["Hoe haal ik drie sterren?", "Win de kaart en verlies hooguit een tiende van je levens: twee op Makkelijk of Normaal, één op Moeilijk. Elke kaart onthoudt zijn beste sterren per moeilijkheid."],
+        ["Kan ik Tower Defense met een vriend spelen?", "Ja. Kies Samen verdedigen op de startkaart en stuur de link. Jullie bouwen op hetzelfde eiland met gedeeld goud, en jullie kunnen allebei de volgende golf sturen."],
+      ],
+    },
     isolation: {
       intro:
         "Speel Isolatie gratis online, het bordspel dat ze in Turkije Abluka noemen. Elke beurt heeft twee stappen: zet je stuk één vakje in een van de acht richtingen en blokkeer daarna een leeg vakje voor de rest van het spel. Het bord wordt elke beurt kleiner, en wie aan de beurt is en niet meer kan zetten, verliest. Speel tegen Hops op Makkelijk, Normaal of Moeilijk, met z'n tweeën op één scherm of online via een link. Een wedstrijd is één set of best of drie of vijf.",

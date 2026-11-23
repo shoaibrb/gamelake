@@ -46,6 +46,7 @@ export const BOARD_TABS: Record<string, BoardTab[]> = {
   rivercrossing: [{ id: "easy", label: LEVELS(1, 2) }, { id: "medium", label: LEVELS(3, 4) }, { id: "hard", label: LEVELS(5) }, { id: "daily" }],
   // co-op games for two (17 Nov 2026): stars collected over all levels, the fastest escape (seconds, fewest first)
   heartstring: [{ id: "stars", label: STARS }],
+  towerdefense: [{ id: "stars", label: STARS }],
   cindercove: [{ id: "stars", label: STARS }],
   huddleup: [{ id: "stars", label: STARS }],
   // Goo Squad: one board, the most of the mat your squad held in a run (no difficulty)
@@ -80,4 +81,4 @@ export const BOARD_TABS: Record<string, BoardTab[]> = {
 };
 
 /** Co-op games: the table names no winner, so there is no Online board of wins. */
-export const NO_ONLINE_BOARD = new Set(["duet", "heartstring", "cindercove", "huddleup", "seesaw", "escaperoom", "colorbynumber"]);
+export const NO_ONLINE_BOARD = new Set(["towerdefense", "duet", "heartstring", "cindercove", "huddleup", "seesaw", "escaperoom", "colorbynumber"]);
