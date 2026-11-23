@@ -64,6 +64,7 @@ export const GAME_INDEX: Record<string, { c: Category; n: readonly string[] }> =
   "gomoku": { c: "board", n: ["Gomoku","Gomoku","Gomoku","Gomoku","Gomoku","Gomoku","Gomoku","Gomoku","Vijf op een rij","Luffarschack","五目並べ","오목"] },
   "isolation": { c: "board", n: ["Isolation","Aislamiento","Isolamento","Abluka","Isolation","Isolation","Izolacja","Isolamento","Isolatie","Isolering","アイソレーション","아이솔레이션"] },
   "reversi": { c: "board", n: ["Reversi","Reversi","Reversi","Reversi","Reversi","Reversi","Reversi","Othello","Reversi","Reversi","リバーシ","리버시"] },
+  "towerdefense": { c: "arcade", n: ["Tower Defense","Tower Defense","Tower Defense","Tower Defense","Tower Defense","Tower Defense","Tower Defense","Tower Defense","Tower Defense","Tower Defense","タワーディフェンス","타워 디펜스"] },
   "spacerocks": { c: "arcade", n: ["Space Rocks","Rocas espaciales","Rochas Espaciais","Uzay Kayaları","Rochers de l'espace","Weltraumfelsen","Asteroidy","Asteroidi","Space Rocks","Space Rocks","隕石シューティング","운석 게임"] },
   "minigolf": { c: "arcade", n: ["Mini Golf","Minigolf","Mini Golf","Mini Golf","Mini-golf","Minigolf","Minigolf","Minigolf","Minigolf","Minigolf","ミニゴルフ","미니골프"] },
   "pool": { c: "arcade", n: ["Pool","Billar","Sinuca","Bilardo","Billard","Billard","Bilard","Biliardo","Pool","Biljard","ビリヤード","당구"] },

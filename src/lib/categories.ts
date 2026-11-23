@@ -449,6 +449,8 @@ export const GENRES: Genre[] = [
     name: { en: "io games", es: "Juegos io", pt: "Jogos io", tr: "io oyunları", fr: "Jeux io", de: "io-Spiele", it: "Giochi io", pl: "Gry io", nl: "io-games", sv: "io-spel", ja: "ioゲーム", ko: "io 게임" } },
   { id: "fighting", category: "arcade", games: ["stickragdoll"],
     name: { en: "Fighting games", es: "Juegos de peleas", pt: "Jogos de luta", tr: "Dövüş oyunları", fr: "Jeux de combat", de: "Kampfspiele", it: "Giochi di combattimento", pl: "Gry bijatyki", nl: "Vechtspellen", sv: "Fightingspel", ja: "格闘ゲーム", ko: "격투 게임" } },
+  { id: "defense", category: "arcade", games: ["towerdefense"],
+    name: { en: "Tower defense", es: "Defensa de torres", pt: "Defesa de torres", tr: "Kule savunma", fr: "Défense de tours", de: "Tower Defense", it: "Difesa delle torri", pl: "Obrona wież", nl: "Torenverdediging", sv: "Tornförsvar", ja: "タワーディフェンス", ko: "타워 디펜스" } },
   { id: "reflex", category: "arcade", games: ["reaction", "whackamole", "dinorun"],
     name: { en: "Quick reflexes", es: "Reflejos rápidos", pt: "Reflexos rápidos", tr: "Hızlı refleksler", fr: "Réflexes", de: "Reaktionsspiele", it: "Riflessi veloci", pl: "Szybki refleks", nl: "Snelle reflexen", sv: "Snabba reflexer", ja: "反射神経ゲーム", ko: "순발력 게임" } },
 ];

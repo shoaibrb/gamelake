@@ -1606,6 +1606,31 @@ const it: GuideSet = {
         ["Serve un account per giocare online?", "No. È gratis e non devi registrarti: GameLake dà a ogni giocatore un nome ospite in automatico. Non c’è una chat libera, solo qualche emote simpatica. Se vuoi, puoi creare un account più tardi per ritrovare i tuoi progressi su un altro dispositivo."],
       ],
     },
+    towerdefense: {
+      intro:
+        "Gioca gratis a Tower Defense online in 3D. Gli scheletri escono da porte in rovina e seguono le strade di un'isola di esagoni fino al tuo castello. Costruisci arcieri, catapulte, maghi e cavalieri sulle caselle d'erba accanto alla strada, migliorali con l'oro che arriva e difendi il castello fino all'ultima ondata. Dodici mappe fatte a mano si aprono una dopo l'altra, ognuna con i suoi fiumi, ponti, colline e boschi, a livello Facile, Normale o Difficile. Conserva le vite per tre stelle o difendi una mappa insieme a un amico online.",
+      howTo: [
+        "Scegli una mappa e la difficoltà. Facile dà 20 vite e più oro, Normale è il gioco classico, Difficile dà 10 vite e ondate più dure.",
+        "Tocca una casella d'erba o di collina accanto alla strada e scegli una torre: Arcieri (colpi rapidi su uno scheletro), Catapulta (pietre lente sulla folla), Mago (magia che passa gli scudi e rallenta) o Cavalieri (scendono in strada, sbarrano il passo e combattono).",
+        "Premi Inizia la prima ondata quando sei pronto. Ogni scheletro caduto dà oro; ognuno che raggiunge il castello costa una vita, e il Signore delle Ossa ne costa cinque.",
+        "Tocca una torre per migliorarla due volte o venderla al 70% del suo costo. L'ondata successiva arriva da sola dopo una pausa, oppure mandala prima per oro extra.",
+        "Resisti a tutte le ondate per vincere la mappa. Perdi al massimo un decimo delle vite per tre stelle; la mappa successiva si apre appena vinci.",
+      ],
+      tips: [
+        "Costruisci dove la strada curva. Una torre all'interno di una curva vede gli stessi scheletri il doppio del tempo.",
+        "Mescola le torri. I portascudo reggono frecce e pietre, quindi uno o due maghi ripagano dalla prima ondata con i negromanti.",
+        "Metti i cavalieri proprio davanti ai tuoi tiratori migliori: ogni secondo in cui uno scheletro si ferma a combattere è un secondo di colpi delle torri.",
+        "Le colline danno il 20% di portata in più, e l'anello dorato del suggerimento di Hops mostra la casella che copre più strada.",
+        "Migliora prima di allargarti. Un arciere di livello 3 fa più di due nuovi e non occupa spazio accanto alla strada.",
+      ],
+      faq: [
+        ["Questo Tower Defense è gratis?", "Sì. Funziona nel browser di telefono, tablet e computer, senza download, senza registrazione e senza acquisti."],
+        ["Cosa fa ogni torre?", "Gli arcieri tirano veloci su uno scheletro, la catapulta lancia pietre lente che colpiscono tutto dove cadono, la magia del mago passa gli scudi e rallenta, e i cavalieri sbarrano la strada e combattono. La magia colpisce il doppio i negromanti."],
+        ["Chi sono i negromanti?", "Scheletri maghi con il cappello rosso che ogni pochi secondi rialzano gli scheletri caduti vicino a loro. Abbattili per primi, meglio con una torre del mago."],
+        ["Come ottengo tre stelle?", "Vinci la mappa perdendo al massimo un decimo delle vite: due a Facile o Normale, una a Difficile. Ogni mappa tiene le stelle migliori per ogni difficoltà."],
+        ["Posso giocare a Tower Defense con un amico?", "Sì. Scegli Difendete insieme nella scheda iniziale e manda il link. Costruite sulla stessa isola con l'oro in comune e chiunque dei due può mandare l'ondata successiva."],
+      ],
+    },
     isolation: {
       intro:
         "Gioca gratis a Isolamento online, il gioco da tavolo che in Turchia si chiama Abluka. Ogni turno ha due passi: muovi la tua pedina di una casella in una delle otto direzioni, poi blocca una casella vuota per il resto della partita. Il tabellone si restringe a ogni turno e perde chi non può muoversi quando tocca a lui. Sfida Hops in Facile, Normale o Difficile, gioca con un amico sullo stesso schermo oppure online con un link. Una partita può essere di un set o al meglio dei tre o dei cinque.",

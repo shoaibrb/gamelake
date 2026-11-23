@@ -92,6 +92,7 @@ import { shutthebox } from "./shutthebox";
 import { drawtogether } from "./drawtogether";
 import { heartstring } from "./heartstring";
 import { cindercove } from "./cindercove";
+import { towerdefense } from "./towerdefense";
 import { huddleup } from "./huddleup";
 import { goosquad } from "./goosquad";
 import { kitefight } from "./kitefight";
@@ -196,6 +197,7 @@ export const PLUGINS: Record<TableGame, Plugin> = {
   drawtogether,
   heartstring,
   cindercove,
+  towerdefense,
   huddleup,
   goosquad,
   kitefight,

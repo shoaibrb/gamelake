@@ -1606,6 +1606,31 @@ const sv: GuideSet = {
         ["Behöver vi ett konto för att spela online?", "Nej. Det är gratis och du behöver inte registrera dig: GameLake ger varje spelare ett gästnamn automatiskt. Det finns ingen öppen chatt, bara några trevliga emotes. Du kan skapa ett konto senare för att ha kvar dina framsteg på en annan enhet."],
       ],
     },
+    towerdefense: {
+      intro:
+        "Spela Tower Defense gratis online i 3D. Skelett kommer ut ur förfallna portar och följer vägarna på en ö av sexhörningar fram till ditt slott. Bygg bågskyttar, katapulter, magiker och riddare på gräsrutorna bredvid vägen, uppgradera dem med guldet som kommer in och håll slottet till sista vågen. Tolv handgjorda kartor öppnas en efter en, var och en med egna floder, broar, kullar och skogar, på Lätt, Normal eller Svår. Behåll tillräckligt med liv för tre stjärnor, eller försvara en karta tillsammans med en vän online.",
+      howTo: [
+        "Välj en karta och hur svårt du vill ha det. Lätt ger 20 liv och mer guld, Normal är det klassiska spelet och Svår ger 10 liv och tuffare vågor.",
+        "Tryck på en gräs- eller kullruta bredvid vägen och välj ett torn: Bågskyttar (snabba skott på ett skelett), Katapult (långsamma stenar i hopen), Magiker (magi genom sköldar, bromsar) eller Riddare (de kliver ut på vägen, stoppar skelett och slåss).",
+        "Tryck på Starta första vågen när du är redo. Varje skelett som faller ger guld; varje skelett som når slottet kostar ett liv, och Benfursten kostar fem.",
+        "Tryck på ett torn för att uppgradera det två gånger eller sälja det för 70 % av vad det kostade. Nästa våg kommer av sig själv efter en kort paus, eller skicka den tidigt för extra guld.",
+        "Håll slottet genom alla vågor för att vinna kartan. Förlora högst en tiondel av dina liv för tre stjärnor; nästa karta öppnas så fort du vinner.",
+      ],
+      tips: [
+        "Bygg där vägen svänger. Ett torn på insidan av en kurva ser samma skelett dubbelt så länge som ett torn vid en rak sträcka.",
+        "Blanda dina torn. Sköldbärare tål pilar och stenar, så en eller två magiker lönar sig från första vågen med nekromantiker.",
+        "Ställ riddare precis framför dina bästa skyttar: varje sekund ett skelett står still och slåss är en sekund dina torn träffar det.",
+        "Kullar ger tornen 20 % längre räckvidd, och den gyllene ringen i Hops ledtråd visar rutan som täcker mest väg.",
+        "Uppgradera innan du sprider ut dig. En bågskytt på nivå 3 gör mer än två nya och tar ingen plats vid vägen.",
+      ],
+      faq: [
+        ["Är det här Tower Defense gratis?", "Ja. Det körs i webbläsaren på mobil, surfplatta och dator, utan nedladdning, utan konto och utan köp."],
+        ["Vad gör varje torn?", "Bågskyttar skjuter snabbt på ett skelett, katapulten kastar långsamma stenar som träffar allt där de landar, magikerns magi går genom sköldar och bromsar, och riddare spärrar vägen och slåss. Magi träffar nekromantiker dubbelt så hårt."],
+        ["Vad är nekromantiker?", "Skelettmagiker med röda hattar som med några sekunders mellanrum väcker fallna skelett nära dem. Ta ner dem först, helst med ett magikertorn."],
+        ["Hur får jag tre stjärnor?", "Vinn kartan och förlora högst en tiondel av dina liv: två på Lätt eller Normal, ett på Svår. Varje karta sparar sina bästa stjärnor för varje svårighetsgrad."],
+        ["Kan jag spela Tower Defense med en vän?", "Ja. Välj Försvara tillsammans på startkortet och skicka länken. Ni bygger på samma ö med delat guld, och båda kan skicka nästa våg."],
+      ],
+    },
     isolation: {
       intro:
         "Spela Isolering gratis online, brädspelet som i Turkiet heter Abluka. Varje tur har två steg: flytta din pjäs en ruta åt något av de åtta hållen och spärra sedan en tom ruta resten av spelet. Brädet krymper för varje tur, och den som inte kan flytta när det är dennes tur förlorar. Spela mot Hops på Lätt, Normal eller Svår, två på samma skärm eller online via en länk. En match är ett set eller bäst av tre eller fem.",

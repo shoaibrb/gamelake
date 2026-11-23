@@ -1,0 +1,6 @@
+Tower Defense models (all CC0, Creative Commons Zero), created by Kay Lousberg (www.kaylousberg.com):
+- kit.glb: KayKit Medieval Hexagon Pack 1.0 (github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0): tiles, nature, props, blue buildings.
+  The grass in the shared atlas was pulled to a softer green for GameLake.
+- minion.glb, warrior.glb, rogue.glb, mage.glb: KayKit Character Pack Skeletons 1.0 (github.com/KayKit-Game-Assets/KayKit-Character-Pack-Skeletons-1.0).
+- knight.glb: KayKit Character Pack Adventures 1.0 (github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0).
+Packed with gltf-transform: only the models and animation clips the game uses, meshopt + webp.

@@ -1606,6 +1606,31 @@ const tr: GuideSet = {
         ["Online oynamak için hesap gerekiyor mu?", "Hayır. Ücretsiz ve üyelik yok: GameLake her oyuncuya otomatik olarak bir misafir adı verir. Açık sohbet yok, sadece birkaç sevimli emoji var. İstersen ilerlemeni başka bir cihazda sürdürmek için sonradan hesap açabilirsin."],
       ],
     },
+    towerdefense: {
+      intro:
+        "Tower Defense'i 3D olarak ücretsiz online oyna. İskeletler yıkık kapılardan çıkıp altıgen bir adanın yollarından kalene yürür. Yolun yanındaki çimen altıgenlerine okçu, mancınık, büyücü ve şövalye kur, gelen altınla onları geliştir ve kaleyi son dalgaya kadar koru. El yapımı on iki harita sırayla açılır; her birinin kendi nehirleri, köprüleri, tepeleri ve ormanları vardır. Kolay, Normal veya Zor oyna, üç yıldız için canlarını koru ya da bir haritayı online bir arkadaşınla birlikte savun.",
+      howTo: [
+        "Bir harita ve zorluk seç. Kolay 20 can ve daha çok altın verir, Normal klasik oyundur, Zor ise 10 can ve daha zorlu dalgalar getirir.",
+        "Yolun yanındaki bir çimen ya da tepe altıgenine dokun ve bir kule seç: Okçular (tek iskelete hızlı atış), Mancınık (kalabalığa yavaş taşlar), Büyücü (kalkanı delen ve yavaşlatan büyü) ya da Şövalyeler (yola iner, iskeletleri durdurur ve savaşır).",
+        "Hazır olunca İlk dalgayı başlat'a bas. Düşen her iskelet altın verir; kaleye ulaşan her iskelet bir can götürür, Kemik Lordu ise beş.",
+        "Bir kuleye dokunup onu iki kez geliştirebilir ya da maliyetinin %70'ine satabilirsin. Sonraki dalga kısa bir aradan sonra kendiliğinden gelir; erken gönderirsen ek altın kazanırsın.",
+        "Haritayı kazanmak için bütün dalgalara dayan. Üç yıldız için canlarının en fazla onda birini kaybet; bir haritayı kazanınca sonraki açılır.",
+      ],
+      tips: [
+        "Yolun döndüğü yerlere kur. Virajın iç tarafındaki bir kule aynı iskeletleri düz yoldakinin iki katı süre görür.",
+        "Kuleleri karıştır. Kalkanlılar oka ve taşa dayanıklıdır, bu yüzden ölü çağıranların geldiği ilk dalgadan itibaren bir iki büyücü kulesi işe yarar.",
+        "Şövalyeleri en iyi atıcılarının hemen önüne koy: iskeletin durup savaştığı her saniye kulelerinin vurduğu bir saniyedir.",
+        "Tepeler kulelere %20 daha fazla menzil verir; takıldığında Hops'un ipucundaki altın halka en çok yolu kapsayan altıgeni gösterir.",
+        "Yayılmadan önce geliştir. 3. seviye bir okçu iki yeni okçudan fazla vurur ve yol kenarında yer kaplamaz.",
+      ],
+      faq: [
+        ["Bu Tower Defense oyunu ücretsiz mi?", "Evet. Telefonda, tablette ve bilgisayarda tarayıcıda çalışır; indirme, üyelik ve satın alma yoktur."],
+        ["Her kule ne yapar?", "Okçular tek iskelete hızlı ok atar, mancınık düştüğü yerdeki herkese vuran yavaş taşlar atar, büyücünün büyüsü kalkanları deler ve yavaşlatır, şövalyeler yolu kapatıp savaşır. Büyü ölü çağıranlara iki kat vurur."],
+        ["Ölü çağıranlar nedir?", "Kırmızı şapkalı iskelet büyücüler; birkaç saniyede bir yakınlarındaki düşmüş iskeletleri kaldırırlar. Önce onları indir, en iyisi bir büyücü kulesiyle."],
+        ["Üç yıldızı nasıl alırım?", "Haritayı canlarının en fazla onda birini kaybederek kazan: Kolay ve Normal'de iki, Zor'da bir can. Her harita her zorluk için en iyi yıldızlarını saklar."],
+        ["Tower Defense'i bir arkadaşımla oynayabilir miyim?", "Evet. Başlangıç kartında Birlikte savunun'u seç ve bağlantıyı gönder. Aynı adada ortak altınla kule kurarsınız; sonraki dalgayı ikiniz de gönderebilirsiniz."],
+      ],
+    },
     isolation: {
       intro:
         "Abluka oyununu ücretsiz online oyna. Her hamle iki adımdır: taşını sekiz yönden birine bir kare oynat, sonra boş bir kareyi oyunun sonuna kadar kapat. Tahta her hamlede daralır ve sırası geldiğinde hareket edemeyen kaybeder. Hops'a karşı Kolay, Normal ya da Zor seviyede oyna, arkadaşınla aynı ekranda oyna ya da bir bağlantı gönderip online oyna. Maç tek set, 3 set ya da 5 set üzerinden olabilir.",

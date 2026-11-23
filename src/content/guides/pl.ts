@@ -1607,6 +1607,31 @@ const pl: GuideSet = {
         ["Czy do gry online potrzebuję konta?", "Nie. Jest za darmo i nie trzeba się nigdzie rejestrować: GameLake automatycznie nadaje każdemu graczowi nazwę gościa. Nie ma otwartego czatu, tylko kilka sympatycznych emotek. Konto możesz założyć później, żeby zachować postępy na innym urządzeniu."],
       ],
     },
+    towerdefense: {
+      intro:
+        "Zagraj za darmo w Tower Defense online w 3D. Szkielety wychodzą ze zrujnowanych bram i idą drogami wyspy z heksów aż do twojego zamku. Stawiaj łuczników, katapulty, magów i rycerzy na polach trawy przy drodze, ulepszaj ich za zdobyte złoto i broń zamku do ostatniej fali. Dwanaście ręcznie zrobionych map otwiera się jedna po drugiej, każda z własnymi rzekami, mostami, wzgórzami i lasami, na poziomie Łatwym, Normalnym lub Trudnym. Zachowaj życia, aby zdobyć trzy gwiazdki, albo brońcie mapy razem ze znajomym online.",
+      howTo: [
+        "Wybierz mapę i poziom. Łatwy daje 20 żyć i więcej złota, Normalny to klasyczna gra, a Trudny daje 10 żyć i twardsze fale.",
+        "Dotknij pola trawy lub wzgórza przy drodze i wybierz wieżę: Łucznicy (szybkie strzały w jednego szkieleta), Katapulta (wolne kamienie w tłum), Mag (magia przez tarcze, spowalnia) albo Rycerze (wchodzą na drogę, zatrzymują szkielety i walczą).",
+        "Naciśnij Zacznij pierwszą falę, gdy będziesz gotów. Każdy pokonany szkielet daje złoto; każdy, który dotrze do zamku, kosztuje życie, a Władca Kości aż pięć.",
+        "Dotknij wieży, aby ulepszyć ją dwa razy albo sprzedać za 70% ceny. Następna fala przychodzi sama po krótkiej przerwie, możesz też wysłać ją wcześniej po dodatkowe złoto.",
+        "Przetrwaj wszystkie fale, aby wygrać mapę. Strać najwyżej jedną dziesiątą żyć, aby zdobyć trzy gwiazdki; po wygranej otwiera się kolejna mapa.",
+      ],
+      tips: [
+        "Buduj tam, gdzie droga skręca. Wieża po wewnętrznej stronie zakrętu widzi te same szkielety dwa razy dłużej.",
+        "Mieszaj wieże. Tarczownicy dobrze znoszą strzały i kamienie, więc jeden czy dwóch magów opłaca się od pierwszej fali z nekromantami.",
+        "Stawiaj rycerzy tuż przed najlepszymi strzelcami: każda sekunda, w której szkielet stoi i walczy, to sekunda ciosów twoich wież.",
+        "Wzgórza dają wieżom 20% większy zasięg, a złoty pierścień z podpowiedzi Hopsa wskazuje pole obejmujące najwięcej drogi.",
+        "Ulepszaj, zanim się rozproszysz. Łucznik na 3. poziomie zadaje więcej niż dwóch nowych i nie zajmuje miejsca przy drodze.",
+      ],
+      faq: [
+        ["Czy ta gra Tower Defense jest darmowa?", "Tak. Działa w przeglądarce na telefonie, tablecie i komputerze, bez pobierania, rejestracji i zakupów."],
+        ["Co robi każda wieża?", "Łucznicy szybko strzelają w jednego szkieleta, katapulta rzuca wolne kamienie, które trafiają wszystko w miejscu upadku, magia maga przechodzi przez tarcze i spowalnia, a rycerze zagradzają drogę i walczą. Magia zadaje nekromantom podwójne obrażenia."],
+        ["Kim są nekromanci?", "To szkielety magowie w czerwonych kapeluszach, którzy co kilka sekund wskrzeszają pokonane szkielety obok siebie. Pokonaj ich najpierw, najlepiej wieżą maga."],
+        ["Jak zdobyć trzy gwiazdki?", "Wygraj mapę, tracąc najwyżej jedną dziesiątą żyć: dwa na poziomie Łatwym lub Normalnym, jedno na Trudnym. Każda mapa zapisuje najlepsze gwiazdki dla każdego poziomu."],
+        ["Czy mogę grać w Tower Defense ze znajomym?", "Tak. Wybierz Brońcie razem na karcie startowej i wyślij link. Budujecie na tej samej wyspie ze wspólnym złotem, a każde z was może wysłać następną falę."],
+      ],
+    },
     isolation: {
       intro:
         "Zagraj za darmo w Izolację online, grę planszową znaną w Turcji jako Abluka. Każda tura ma dwa kroki: przesuń pionek o jedno pole w jednym z ośmiu kierunków, a potem zablokuj puste pole do końca gry. Plansza kurczy się z każdą turą, a kto w swojej turze nie może się ruszyć, przegrywa. Graj z Hopsem na poziomie Łatwym, Normalnym lub Trudnym, we dwoje na jednym ekranie albo online przez link. Mecz może mieć jeden set albo trwać do dwóch lub trzech wygranych.",

@@ -1612,6 +1612,31 @@ const en: GuideSet = {
         ["Do we need an account to play online?", "No. It's free and there's nothing to sign up for: GameLake gives each player a guest name automatically. There's no open chat, just a few friendly emotes. You can create an account later to keep your progress on another device."],
       ],
     },
+    towerdefense: {
+      intro:
+        "Play Tower Defense free online in 3D. Skeletons march out of ruined gates and follow the roads of a hex island to your castle. Build archers, catapults, mages and knights on the grass hexes beside the road, upgrade them as the gold comes in, and hold the castle to the last wave. Twelve hand-made maps open one after another, each with rivers, bridges, hills and forests of its own, at Easy, Normal or Hard. Keep enough lives for three stars, or defend a map together with a friend online.",
+      howTo: [
+        "Pick a map and how hard you want it. Easy gives you 20 lives and more gold, Normal is the classic game, Hard gives you 10 lives and tougher waves.",
+        "Tap a grass or hill hex beside the road, then pick a tower: Archers (fast shots at one skeleton), Catapult (slow stones that hit a crowd), Mage (magic through shields that also slows) or Knights (they step onto the road, block skeletons and fight).",
+        "Press Start the first wave when you're ready. Every skeleton that falls pays gold; every one that reaches the castle costs a life, and the Bone Lord costs five.",
+        "Tap a tower to upgrade it twice or sell it for 70% of what it cost. The next wave walks in on its own after a short break, or send it early for bonus gold.",
+        "Hold the castle through every wave to win the map. Lose no more than a tenth of your lives for three stars; the next map opens as soon as you win one.",
+      ],
+      tips: [
+        "Build where the road bends. A tower on the inside of a curve sees the same skeletons twice as long as a tower beside a straight stretch.",
+        "Mix your towers. Shield bearers shrug off arrows and stones, so a Mage or two pays off from the first necromancer wave on.",
+        "Put Knights just in front of your best shooters: every second a skeleton stands still fighting is a second your towers hit it.",
+        "Hills give towers 20% more range, and the gold ring of Hops' hint shows the hex that covers the most road when you're stuck.",
+        "Upgrade before you spread out. A level 3 archer does more than two new ones, and it takes no room beside the road.",
+      ],
+      faq: [
+        ["Is this Tower Defense game free?", "Yes. It runs in your browser on phones, tablets and computers, with no download, no sign-up and nothing to buy."],
+        ["What does each tower do?", "Archers shoot fast at one skeleton, the Catapult throws slow stones that hit everything where they land, the Mage's magic goes through shields and slows, and Knights block the road and fight. Magic hits necromancers twice as hard."],
+        ["What are necromancers?", "Skeleton mages in red hats that raise fallen skeletons near them every few seconds. Take them down first, best with a Mage tower."],
+        ["How do I get three stars?", "Win the map and lose no more than a tenth of your lives: two on Easy or Normal, one on Hard. Each map keeps its best stars for each difficulty."],
+        ["Can I play Tower Defense with a friend?", "Yes. Choose Defend together on the start card and send the link. You build on the same island with shared gold, and either of you can send the next wave."],
+      ],
+    },
     isolation: {
       intro:
         "Play Isolation free online, the board game Turkey knows as Abluka. Each turn has two steps: move your piece one square in any of the eight directions, then block any empty square for the rest of the game. The board shrinks with every turn, and whoever can't move when their turn comes loses. Play Hops at Easy, Normal or Hard, play a friend on the same screen, or send a link and play online. A match can be one set or the best of three or five.",

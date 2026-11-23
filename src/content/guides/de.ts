@@ -1607,6 +1607,31 @@ const de: GuideSet = {
         ["Brauche ich ein Konto, um online zu spielen?", "Nein. Es ist kostenlos und ohne Anmeldung: GameLake gibt jedem Spieler automatisch einen Gastnamen. Einen offenen Chat gibt es nicht, nur ein paar freundliche Emojis. Ein Konto kannst du später anlegen, wenn du deinen Fortschritt auf einem anderen Gerät behalten willst."],
       ],
     },
+    towerdefense: {
+      intro:
+        "Spiel Tower Defense kostenlos online in 3D. Skelette kommen aus verfallenen Toren und folgen den Wegen einer Insel aus Sechsecken bis zu deiner Burg. Bau Bogenschützen, Katapulte, Magier und Ritter auf die Grasfelder neben dem Weg, verbessere sie mit dem Gold, das hereinkommt, und halte die Burg bis zur letzten Welle. Zwölf handgemachte Karten öffnen sich nacheinander, jede mit eigenen Flüssen, Brücken, Hügeln und Wäldern, auf Leicht, Normal oder Schwer. Behalte genug Leben für drei Sterne oder verteidige eine Karte gemeinsam mit einem Freund online.",
+      howTo: [
+        "Wähle eine Karte und die Schwierigkeit. Leicht gibt 20 Leben und mehr Gold, Normal ist das klassische Spiel, Schwer gibt 10 Leben und härtere Wellen.",
+        "Tippe auf ein Gras- oder Hügelfeld neben dem Weg und wähle einen Turm: Bogenschützen (schnelle Schüsse auf ein Skelett), Katapult (langsame Steine in die Menge), Magier (Magie durch Schilde, bremst) oder Ritter (sie stellen sich auf den Weg, halten Skelette auf und kämpfen).",
+        "Drück auf Erste Welle starten, wenn du bereit bist. Jedes gefallene Skelett bringt Gold; jedes, das die Burg erreicht, kostet ein Leben, der Knochenfürst sogar fünf.",
+        "Tippe auf einen Turm, um ihn zweimal zu verbessern oder für 70 % seines Preises zu verkaufen. Die nächste Welle kommt nach einer kurzen Pause von selbst, oder schick sie früher für Bonusgold.",
+        "Halte die Burg durch alle Wellen, um die Karte zu gewinnen. Verliere höchstens ein Zehntel deiner Leben für drei Sterne; die nächste Karte öffnet sich, sobald du gewinnst.",
+      ],
+      tips: [
+        "Bau dort, wo der Weg abbiegt. Ein Turm innen in einer Kurve sieht dieselben Skelette doppelt so lange wie einer an einer Geraden.",
+        "Misch deine Türme. Schildträger halten Pfeile und Steine gut aus, deshalb lohnen sich ein oder zwei Magier ab der ersten Welle mit Totenbeschwörern.",
+        "Stell Ritter direkt vor deine besten Schützen: jede Sekunde, in der ein Skelett stehen bleibt und kämpft, treffen es deine Türme.",
+        "Hügel geben Türmen 20 % mehr Reichweite, und der goldene Ring von Hops' Hinweis zeigt das Feld, das am meisten Weg abdeckt.",
+        "Verbessere, bevor du dich verteilst. Ein Bogenschütze auf Stufe 3 schafft mehr als zwei neue und braucht keinen Platz am Weg.",
+      ],
+      faq: [
+        ["Ist dieses Tower Defense kostenlos?", "Ja. Es läuft im Browser auf Handy, Tablet und Computer, ohne Download, ohne Anmeldung und ohne Käufe."],
+        ["Was macht jeder Turm?", "Bogenschützen schießen schnell auf ein Skelett, das Katapult wirft langsame Steine, die alles am Einschlag treffen, die Magie des Magiers geht durch Schilde und bremst, und Ritter sperren den Weg und kämpfen. Magie trifft Totenbeschwörer doppelt."],
+        ["Was sind Totenbeschwörer?", "Skelett-Magier mit roten Hüten, die alle paar Sekunden gefallene Skelette in ihrer Nähe wieder erwecken. Schalte sie zuerst aus, am besten mit einem Magierturm."],
+        ["Wie bekomme ich drei Sterne?", "Gewinne die Karte und verliere höchstens ein Zehntel deiner Leben: zwei auf Leicht oder Normal, eines auf Schwer. Jede Karte merkt sich ihre besten Sterne pro Schwierigkeit."],
+        ["Kann ich Tower Defense mit einem Freund spielen?", "Ja. Wähle Gemeinsam verteidigen auf der Startkarte und schick den Link. Ihr baut auf derselben Insel mit gemeinsamem Gold, und jeder von euch kann die nächste Welle schicken."],
+      ],
+    },
     isolation: {
       intro:
         "Spiel Isolation kostenlos online, das Brettspiel, das man in der Türkei als Abluka kennt. Jeder Zug hat zwei Schritte: Zieh deine Figur ein Feld in eine der acht Richtungen und sperre dann ein leeres Feld für den Rest des Spiels. Das Brett wird mit jedem Zug kleiner, und wer am Zug nicht mehr ziehen kann, verliert. Spiel gegen Hops auf Leicht, Normal oder Schwer, zu zweit am selben Bildschirm oder online per Link. Ein Match geht über einen Satz oder Best of 3 oder 5.",

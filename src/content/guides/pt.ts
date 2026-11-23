@@ -1607,6 +1607,31 @@ const pt: GuideSet = {
         ["Precisa criar conta para jogar online?", "Não. É grátis e não tem cadastro: o GameLake cria um nome de convidado para cada jogador automaticamente. Não há chat aberto, só alguns emojis amigáveis. Se quiser, você pode criar uma conta depois para guardar seu progresso em outro aparelho."],
       ],
     },
+    towerdefense: {
+      intro:
+        "Jogue Tower Defense grátis online em 3D. Esqueletos saem de portões em ruínas e seguem as estradas de uma ilha de hexágonos até o seu castelo. Construa arqueiros, catapultas, magos e cavaleiros nos hexágonos de grama ao lado da estrada, melhore-os com o ouro que entra e defenda o castelo até a última onda. Doze mapas feitos à mão se abrem um depois do outro, cada um com rios, pontes, colinas e florestas, no Fácil, Normal ou Difícil. Guarde vidas para três estrelas ou defenda um mapa junto com um amigo online.",
+      howTo: [
+        "Escolha um mapa e a dificuldade. Fácil dá 20 vidas e mais ouro, Normal é o jogo clássico e Difícil dá 10 vidas e ondas mais duras.",
+        "Toque num hexágono de grama ou colina ao lado da estrada e escolha uma torre: Arqueiros (tiros rápidos em um esqueleto), Catapulta (pedras lentas contra o grupo), Mago (magia que atravessa escudos e freia) ou Cavaleiros (entram na estrada, bloqueiam e lutam).",
+        "Toque em Começar a primeira onda quando estiver pronto. Cada esqueleto derrubado dá ouro; cada um que chega ao castelo custa uma vida, e o Senhor dos Ossos custa cinco.",
+        "Toque numa torre para melhorá-la duas vezes ou vendê-la por 70% do que custou. A próxima onda vem sozinha após uma pausa, ou envie antes para ganhar ouro extra.",
+        "Aguente todas as ondas para vencer o mapa. Perca no máximo um décimo das vidas para três estrelas; o próximo mapa abre assim que você vence.",
+      ],
+      tips: [
+        "Construa onde a estrada faz curva. Uma torre no lado de dentro da curva vê os mesmos esqueletos pelo dobro do tempo.",
+        "Misture as torres. Escudeiros aguentam flechas e pedras, então um ou dois magos valem a pena desde a primeira onda com necromantes.",
+        "Coloque os cavaleiros logo à frente dos seus melhores atiradores: cada segundo que um esqueleto para para lutar é um segundo de golpes das torres.",
+        "Colinas dão 20% a mais de alcance, e o anel dourado da dica do Hops mostra o hexágono que cobre mais estrada.",
+        "Melhore antes de se espalhar. Um arqueiro de nível 3 faz mais que dois novos e não ocupa espaço ao lado da estrada.",
+      ],
+      faq: [
+        ["Este Tower Defense é grátis?", "Sim. Ele roda no navegador do celular, tablet ou computador, sem download, sem cadastro e sem compras."],
+        ["O que cada torre faz?", "Arqueiros atiram rápido em um esqueleto, a catapulta joga pedras lentas que acertam tudo onde caem, a magia do mago atravessa escudos e freia, e os cavaleiros bloqueiam a estrada e lutam. A magia causa o dobro nos necromantes."],
+        ["O que são necromantes?", "Esqueletos magos de chapéu vermelho que levantam esqueletos caídos perto deles a cada poucos segundos. Derrube-os primeiro, de preferência com uma torre de mago."],
+        ["Como consigo três estrelas?", "Vença o mapa perdendo no máximo um décimo das vidas: duas no Fácil ou Normal, uma no Difícil. Cada mapa guarda as melhores estrelas de cada dificuldade."],
+        ["Posso jogar Tower Defense com um amigo?", "Sim. Escolha Defendam juntos no cartão inicial e envie o link. Vocês constroem na mesma ilha com ouro dividido, e qualquer um pode enviar a próxima onda."],
+      ],
+    },
     isolation: {
       intro:
         "Jogue Isolamento grátis online, o jogo de tabuleiro que na Turquia se chama Abluka. Cada turno tem dois passos: mova sua peça uma casa em qualquer uma das oito direções e depois bloqueie uma casa vazia até o fim da partida. O tabuleiro encolhe a cada turno, e perde quem não puder se mover na sua vez. Jogue contra o Hops no Fácil, Normal ou Difícil, com um amigo na mesma tela ou online por um link. Uma partida pode ter um set ou ser melhor de três ou cinco.",
