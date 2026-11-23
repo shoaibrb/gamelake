@@ -3,7 +3,7 @@
  * Play now and four quick games, so someone who arrives alone is one tap from playing.
  *
  * Who picks the games:
- * - Admin › Home spotlight (D1 `settings` key `home`, `cleanHome`): rules per language ("*" = every language) with
+ * - Admin › Home spotlight (D1 `settings` key `home`, `cleanHome`): any game, rules per language ("*" = every language) with
  *   an optional date window; the most specific rule that applies today wins (a dated rule for the page's language,
  *   that language's standing rule, a dated rule for every language, then the standing one).
  * - Otherwise automatic (`autoPick`) from the last 7 days (`HomeAuto`, D1 `settings` key `home_auto`, refreshed by the
@@ -56,8 +56,12 @@ export function autoPick(auto: HomeAuto | null, popular: readonly string[], isSo
 /** `pinned`: the big game was picked in the admin (it then shows no "most played" badge). */
 export type Spot = { hero: string; quick: string[]; pinned: boolean };
 
-/** What the home page shows for this language on this day. */
-export function pickSpot(setting: HomeSetting | null, auto: HomeAuto | null, locale: string, day: string, popular: readonly string[], isSolo: (id: string) => boolean): Spot {
+/**
+ * What the home page shows for this language on this day. The automatic pick only takes games one person can start alone
+ * (`isSolo`); games picked in the admin may be any game (`isGame`, 23 Nov 2026, Shoaib: the spotlight shouldn't be limited to
+ * single-player games). A game that needs a friend gets "Play with a friend" on the card instead of Play now.
+ */
+export function pickSpot(setting: HomeSetting | null, auto: HomeAuto | null, locale: string, day: string, popular: readonly string[], isSolo: (id: string) => boolean, isGame: (id: string) => boolean = isSolo): Spot {
   const live = (r: HomeRule) => (!r.from || r.from <= day) && (!r.to || day <= r.to);
   const rules = (setting?.rules ?? []).filter(live);
   const order = [
@@ -67,10 +71,10 @@ export function pickSpot(setting: HomeSetting | null, auto: HomeAuto | null, loc
     rules.find((r) => r.locale === "*" && !r.from && !r.to),
   ].filter((r): r is HomeRule => !!r);
   const pool = autoPick(auto, popular, isSolo);
-  const pin = order.find((r) => r.hero && isSolo(r.hero))?.hero;
+  const pin = order.find((r) => r.hero && isGame(r.hero))?.hero;
   const hero = pin ?? pool[0];
   const quick: string[] = [];
-  for (const r of order) for (const q of r.quick) if (isSolo(q) && q !== hero && !quick.includes(q) && quick.length < 4) quick.push(q);
+  for (const r of order) for (const q of r.quick) if (isGame(q) && q !== hero && !quick.includes(q) && quick.length < 4) quick.push(q);
   for (const q of pool) if (q !== hero && !quick.includes(q) && quick.length < 4) quick.push(q);
   return { hero, quick, pinned: !!pin };
 }

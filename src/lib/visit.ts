@@ -18,6 +18,7 @@
  * counted by their account.
  */
 import { getConsent, globalPrivacyControl, isIgnored, mustAsk } from "./consent";
+import { reportCopy } from "./copySeen";
 
 type Play = { seq: number; g: string; m: string; op: 0 | 1; st: 0 | 1; r: "" | "finish" | "quit"; ag: 0 | 1; act: number; at: number; dirty: boolean };
 type Act = { k: string; g: string };
@@ -131,7 +132,10 @@ function touch() {
 export function startVisit(loc: string) {
   if (on || typeof window === "undefined") return;
   const h = location.hostname;
-  if ((h !== "gamelake.com" && h !== "www.gamelake.com") || document.documentElement.hasAttribute("data-embed")) return;
+  if ((h !== "gamelake.com" && h !== "www.gamelake.com") || document.documentElement.hasAttribute("data-embed")) {
+    if (!document.documentElement.hasAttribute("data-embed")) reportCopy();
+    return;
+  }
   on = true;
   locale = loc;
   staff = isIgnored();

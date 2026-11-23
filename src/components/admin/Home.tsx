@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { ApiError, api } from "@/lib/account";
 import { games } from "@/lib/games";
-import { soloGame } from "@/lib/homeSettings";
+import { anyGame, soloGame } from "@/lib/homeSettings";
 import { HOME_LOCALES, minutesOf, pickSpot, type HomeAuto, type HomeRule, type HomeSetting } from "@/lib/homeSpotlight";
 import s from "../admin.module.css";
 
@@ -27,11 +27,12 @@ const LANG_NAME: Record<string, string> = {
   ko: "Korean",
 };
 const ERRORS: Record<string, string> = {
-  bad_game: "One of the games can't be picked (games that need two people can't go on the home page).",
+  bad_game: "One of the games can't be picked.",
   bad_dates: "Check the dates: the end can't be before the start.",
   bad_locale: "Unknown language.",
 };
-const SOLO = games.filter((g) => soloGame(g.id)).sort((a, b) => a.name.en.localeCompare(b.name.en));
+// any game can be pinned (23 Nov 2026); the ones that need a friend show "Play with a friend" on the home page
+const ALL = [...games].sort((a, b) => a.name.en.localeCompare(b.name.en));
 const nameOf = (id: string) => games.find((g) => g.id === id)?.name.en ?? id;
 const today = () => new Date().toISOString().slice(0, 10);
 
@@ -39,9 +40,10 @@ function GamePick({ value, onChange, label }: { value: string; onChange: (v: str
   return (
     <select value={value} onChange={(e) => onChange(e.target.value)} aria-label={label}>
       <option value="">Automatic</option>
-      {SOLO.map((g) => (
+      {ALL.map((g) => (
         <option key={g.id} value={g.id}>
           {g.name.en}
+          {soloGame(g.id) ? "" : " (with a friend)"}
         </option>
       ))}
     </select>
@@ -61,7 +63,7 @@ export function HomePanel() {
       })
       .catch(() => setMsg("Couldn't load the settings."));
   }, []);
-  const preview = useMemo(() => (set ? pickSpot(set, auto, lang, today(), [], soloGame) : null), [set, auto, lang]);
+  const preview = useMemo(() => (set ? pickSpot(set, auto, lang, today(), [], soloGame, anyGame) : null), [set, auto, lang]);
   if (!set) return <p className={s.muted}>{msg || "Loading…"}</p>;
 
   const edit = (i: number, x: Partial<HomeRule>) => setSet({ ...set, rules: set.rules.map((r, j) => (j === i ? { ...r, ...x } : r)) });
@@ -111,7 +113,7 @@ export function HomePanel() {
         <h2>Your picks</h2>
         <p className={s.muted}>
           A pick for one language beats one for every language, and a pick with dates beats one without while its dates run (UTC days, both
-          included). Games that need two people can&apos;t go here.
+          included). Any game can go here: games that need a friend get a &ldquo;Play with a friend&rdquo; button instead of Play now.
         </p>
         {set.rules.map((r, i) => (
           <fieldset key={i} className={s.homeRule}>

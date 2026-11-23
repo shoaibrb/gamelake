@@ -18,7 +18,9 @@ import { SponsorsPanel } from "./admin/Sponsors";
 import { ModerationPanel } from "./admin/Moderation";
 import { MailPanel } from "./admin/Mail";
 import { HomePanel } from "./admin/Home";
-import { AdminPerms, useCanExport } from "./admin/exportAccess";
+import { DrawerBack } from "./admin/DrawerBack";
+import { AccountTools, editScore } from "./admin/AccountTools";
+import { AdminPerms, useCan, useCanExport } from "./admin/exportAccess";
 
 
 
@@ -43,7 +45,7 @@ function HBars({ rows }: { rows: { label: string; n: number; sub?: string }[] })
     </div>
   );
 }
-type Player = { id: string; name: string; username: string | null; level: number; hat: string; banned: number; country?: string | null; created_at: number; seen_at: number; plays?: number };
+type Player = { id: string; name: string; username: string | null; level: number; hat: string; banned: number; country?: string | null; created_at: number; seen_at: number; plays?: number; xp?: number; ach?: string[] };
 type Score = { id: number; game: string; mode: string; score: number; won: number; created_at: number; user_id?: string; name?: string; username?: string | null; banned?: number };
 
 const gameName = (id: string) => games.find((g) => g.id === id)?.name.en ?? id;
@@ -107,6 +109,7 @@ const PERM_INFO: Record<string, [string, string]> = {
   mail: ["Inbox", "Read and answer hello@gamelake.com, edit the email template"],
   home: ["Home spotlight", "Pick the games at the top of the home page"],
   export: ["Export data", "Download reports (PDF/CSV), print case files, sponsor PDFs and share links. Off unless ticked"],
+  accounts: ["Account tools", "Make one-time password links, edit scores, give XP, badges and rewards. Off unless ticked"],
 };
 
 const TAB_ICON: Partial<Record<Tab | "more", ReactNode>> = {
@@ -470,6 +473,7 @@ function Players({ onOpen }: { onOpen: (id: string) => void }) {
 function PlayerDrawer({ id, onClose }: { id: string; onClose: () => void }) {
   const [d, setD] = useState<{ user: Player; scores: Score[] } | null>(null);
   const [activity, setActivity] = useState(false);
+  const canTools = useCan("accounts");
   const [name, setName] = useState("");
   const [msg, setMsg] = useState("");
 
@@ -504,6 +508,7 @@ function PlayerDrawer({ id, onClose }: { id: string; onClose: () => void }) {
     ) : (
     <div className={s.scrim} onClick={onClose}>
       <aside className={s.drawer} onClick={(e) => e.stopPropagation()} aria-label="Player">
+        <DrawerBack onClose={onClose} label="Accounts" title={d?.user.name} />
         <button type="button" className={s.close} onClick={onClose} aria-label="Close">
           ✕
         </button>
@@ -515,7 +520,8 @@ function PlayerDrawer({ id, onClose }: { id: string; onClose: () => void }) {
               {hatEmoji[d.user.hat] || <HopsBadge size={16} />} {d.user.name}
             </h2>
             <p className={s.muted}>
-              <Flag code={d.user.country} /> {d.user.username ? `@${d.user.username}` : "Guest"} · Level {d.user.level} · joined {ago(d.user.created_at)} · seen {ago(d.user.seen_at)}
+              <Flag code={d.user.country} /> {d.user.username ? `@${d.user.username}` : "Guest"} · Level {d.user.level}
+              {d.user.xp != null && ` (${d.user.xp.toLocaleString()} XP)`} · joined {ago(d.user.created_at)} · seen {ago(d.user.seen_at)}
               {!!d.user.banned && (
                 <>
                   {" "}
@@ -565,8 +571,9 @@ function PlayerDrawer({ id, onClose }: { id: string; onClose: () => void }) {
               </button>
             </div>
             {msg && <p className={s.msg}>{msg}</p>}
+            {canTools && <AccountTools id={id} claimed={!!d.user.username} have={d.user.ach ?? []} onChanged={load} />}
             <h3>Recent games</h3>
-            <ScoreList rows={d.scores} onDeleted={load} />
+            <ScoreList rows={d.scores} onDeleted={load} onEdit={canTools ? (r) => void editScore(id, r.id, r.score, r.won).then((ok) => ok && load()) : undefined} />
           </>
         )}
       </aside>
@@ -577,7 +584,7 @@ function PlayerDrawer({ id, onClose }: { id: string; onClose: () => void }) {
 
 /* ---------------- Scores ---------------- */
 
-function ScoreList({ rows, onDeleted, onOpen }: { rows: Score[]; onDeleted: () => void; onOpen?: (id: string) => void }) {
+function ScoreList({ rows, onDeleted, onOpen, onEdit }: { rows: Score[]; onDeleted: () => void; onOpen?: (id: string) => void; onEdit?: (r: Score) => void }) {
   if (!rows.length) return <p className={s.muted}>No games yet.</p>;
   return (
     <div className={s.table}>
@@ -594,7 +601,14 @@ function ScoreList({ rows, onDeleted, onOpen }: { rows: Score[]; onDeleted: () =
           ) : (
             <span />
           )}
-          <b>{r.score.toLocaleString()}</b>
+          <b>
+            {r.score.toLocaleString()}
+            {onEdit && (
+              <button type="button" className={s.pencil} aria-label={`Edit score ${r.score}`} title="Edit score" onClick={() => onEdit(r)}>
+                ✎
+              </button>
+            )}
+          </b>
           <span className={s.dim}>{ago(r.created_at)}</span>
           <button
             type="button"
@@ -1100,19 +1114,35 @@ type Submission = {
   locale: string;
   status: string;
   created_at: number;
+  note?: string | null;
+  reviewed_at?: number | null;
 };
 const STATUSES = ["new", "reviewing", "accepted", "declined"];
+const STATUS_NAME: Record<string, string> = { new: "New", reviewing: "In review", accepted: "Accepted", declined: "Declined" };
 
+/**
+ * Game submissions as a review queue (23 Nov 2026, Shoaib: the page grew longer with every submission). One status at a time
+ * (New first), one line per game, 25 a page, search; a line opens in place with the description, links, a private note,
+ * the status buttons and a reply. Accepted and declined ones are out of the way under their own tabs.
+ */
 function DevelopersPanel() {
-  const [status, setStatus] = useState("");
-  const [rows, setRows] = useState<Submission[] | null>(null);
+  const [status, setStatus] = useState("new");
+  const [q, setQ] = useState("");
+  const [page, setPage] = useState(0);
+  const [data, setData] = useState<{ rows: Submission[]; more: boolean; counts: Record<string, number> } | null>(null);
+  const [open, setOpen] = useState<number | null>(null);
   const load = useCallback(() => {
-    api<{ rows: Submission[] }>(`admin/submissions?${new URLSearchParams({ status })}`)
-      .then((r) => setRows(r.rows))
+    api<{ rows: Submission[]; more: boolean; counts: Record<string, number> }>(`admin/submissions?${new URLSearchParams({ status, q, page: String(page) })}`)
+      .then(setData)
       .catch(() => {});
-  }, [status]);
-  useEffect(load, [load]);
-  const setRowStatus = (id: number, st: string) => void api(`admin/submissions/${id}`, { method: "PATCH", body: { status: st } }).then(load);
+  }, [status, q, page]);
+  useEffect(() => {
+    const id = setTimeout(load, q ? 250 : 0);
+    return () => clearTimeout(id);
+  }, [load, q]);
+  const patch = (id: number, body: { status?: string; note?: string }) => void api(`admin/submissions/${id}`, { method: "PATCH", body }).then(load);
+  const all = data ? Object.values(data.counts).reduce((a, b) => a + b, 0) : 0;
+  const pick = (st: string) => (setStatus(st), setPage(0), setOpen(null));
 
   return (
     <>
@@ -1120,62 +1150,93 @@ function DevelopersPanel() {
         <h2>Game submissions</h2>
         <p className={s.muted}>Sent from the For developers page. Play the build, then reply by email if it&apos;s a fit. Never run a submitted build on gamelake.com without reviewing and rebuilding it.</p>
         <div className={s.toolbar}>
-          <div className={s.pills}>
-            {["", ...STATUSES].map((st) => (
-              <button key={st || "all"} type="button" aria-pressed={status === st} onClick={() => setStatus(st)}>
-                {st ? st[0].toUpperCase() + st.slice(1) : "All"}
+          <div className={s.pills} role="tablist" aria-label="Status">
+            {[...STATUSES, ""].map((st) => (
+              <button key={st || "all"} type="button" role="tab" aria-selected={status === st} aria-pressed={status === st} onClick={() => pick(st)}>
+                {st ? STATUS_NAME[st] : "All"} <span className={s.dim}>{data ? (st ? (data.counts[st] ?? 0) : all) : ""}</span>
               </button>
             ))}
           </div>
+          <input type="search" placeholder="Search title, name or email" value={q} onChange={(e) => (setQ(e.target.value), setPage(0))} aria-label="Search submissions" />
         </div>
-        {!rows ? (
+        {!data ? (
           <p className={s.muted}>Loading…</p>
-        ) : rows.length === 0 ? (
-          <p className={s.muted}>No submissions yet.</p>
+        ) : data.rows.length === 0 ? (
+          <p className={s.muted}>{q ? "Nothing matches." : status === "new" ? "Nothing new to review." : "None here."}</p>
         ) : (
-          <div className={s.table}>
-            {rows.map((r) => (
-              <article key={r.id} className={s.card} style={{ margin: "8px 0" }}>
-                <h3>
-                  {r.title} <small className={s.muted}>· {r.category} · {r.languages} · {ago(r.created_at)}</small>
-                </h3>
-                <p style={{ whiteSpace: "pre-wrap", margin: "6px 0" }}>{r.description}</p>
-                <p className={s.muted} style={{ margin: "6px 0" }}>
-                  {r.name} · <a href={`mailto:${r.email}`}>{r.email}</a> ·{" "}
-                  <a href={r.play_url} target="_blank" rel="noopener noreferrer nofollow">
-                    Playable build ↗
-                  </a>
-                  {r.source_url && (
-                    <>
-                      {" · "}
-                      <a href={r.source_url} target="_blank" rel="noopener noreferrer nofollow">
-                        Source ↗
-                      </a>
-                    </>
-                  )}
-                </p>
-                <div className={s.toolbar}>
-                  <select value={r.status} onChange={(e) => setRowStatus(r.id, e.target.value)} aria-label="Status">
-                    {STATUSES.map((st) => (
-                      <option key={st} value={st}>
-                        {st}
-                      </option>
-                    ))}
-                  </select>
-                  <button
-                    type="button"
-                    className={s.del}
-                    aria-label="Delete submission"
-                    title="Delete submission"
-                    onClick={() => {
-                      if (window.confirm("Delete this submission?")) void api(`admin/submissions/${r.id}`, { method: "DELETE" }).then(load);
-                    }}
-                  >
-                    🗑
+          <div className={s.queue}>
+            {data.rows.map((r) => {
+              const on = open === r.id;
+              return (
+                <div key={r.id} className={s.qItem} data-open={on || undefined}>
+                  <button type="button" className={s.qRow} aria-expanded={on} onClick={() => setOpen(on ? null : r.id)}>
+                    <span className={s.qMain}>
+                      <b>{r.title}</b>
+                      <small className={s.dim}>
+                        {r.category} · {r.languages || r.locale} · {r.name}
+                      </small>
+                    </span>
+                    <span className={s.qChip} data-st={r.status}>
+                      {STATUS_NAME[r.status] ?? r.status}
+                    </span>
+                    <small className={s.qAgo}>{ago(r.created_at)}</small>
                   </button>
+                  {on && (
+                    <div className={s.qBody}>
+                      <p style={{ whiteSpace: "pre-wrap", margin: 0 }}>{r.description}</p>
+                      <p className={s.muted} style={{ margin: 0 }}>
+                        <a href={r.play_url} target="_blank" rel="noopener noreferrer nofollow">
+                          Play the build ↗
+                        </a>
+                        {r.source_url && (
+                          <>
+                            {" · "}
+                            <a href={r.source_url} target="_blank" rel="noopener noreferrer nofollow">
+                              Source ↗
+                            </a>
+                          </>
+                        )}
+                        {" · "}
+                        <a href={`mailto:${r.email}?subject=${encodeURIComponent(`Your game on GameLake: ${r.title}`)}`}>Reply to {r.email}</a>
+                      </p>
+                      <label className={s.qNote}>
+                        <span>Private note (only the team sees it)</span>
+                        <textarea defaultValue={r.note ?? ""} maxLength={1000} rows={2} onBlur={(e) => e.target.value !== (r.note ?? "") && patch(r.id, { note: e.target.value })} />
+                      </label>
+                      <div className={s.qActions}>
+                        {STATUSES.filter((st) => st !== r.status).map((st) => (
+                          <button key={st} type="button" className={st === "accepted" ? s.btn : st === "declined" ? s.btnWarn : s.btnGhost} onClick={() => patch(r.id, { status: st })}>
+                            {st === "new" ? "Back to New" : st === "reviewing" ? "Start review" : st === "accepted" ? "Accept" : "Decline"}
+                          </button>
+                        ))}
+                        <button
+                          type="button"
+                          className={s.del}
+                          aria-label="Delete submission"
+                          title="Delete submission"
+                          onClick={() => {
+                            if (window.confirm("Delete this submission?")) void api(`admin/submissions/${r.id}`, { method: "DELETE" }).then(load);
+                          }}
+                        >
+                          🗑
+                        </button>
+                      </div>
+                    </div>
+                  )}
                 </div>
-              </article>
-            ))}
+              );
+            })}
+          </div>
+        )}
+        {data && (page > 0 || data.more) && (
+          <div className={s.pager}>
+            <button type="button" className={s.btnGhost} disabled={page === 0} onClick={() => setPage(page - 1)}>
+              Newer
+            </button>
+            <span className={s.dim}>Page {page + 1}</span>
+            <button type="button" className={s.btnGhost} disabled={!data.more} onClick={() => setPage(page + 1)}>
+              Older
+            </button>
           </div>
         )}
       </section>

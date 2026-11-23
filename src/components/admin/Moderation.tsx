@@ -14,6 +14,7 @@ import { Kpi } from "./Insights";
 import { useCanExport } from "./exportAccess";
 import s from "./insights.module.css";
 import m from "./moderation.module.css";
+import { DrawerBack } from "./DrawerBack";
 
 type Report = { id: number; at: number; tbl: string; game: string; by_uid: string; by_name: string; uid: string; name: string; reason: string; reporters?: number; status?: string; action_id?: number | null };
 type Line = { id: number; at: number; tbl: string; game: string; uid?: string; name: string; text: string; flag: string; shown: number };
@@ -371,6 +372,7 @@ function CaseFile({ uid, onClose }: { uid: string; onClose: () => void }) {
   return createPortal(
     <div className={`${s.scrim} ${m.caseScrim}`} onClick={onClose}>
       <div className={`${s.drawer} ${m.case}`} role="dialog" aria-label="Case file" onClick={(e) => e.stopPropagation()}>
+        <DrawerBack onClose={onClose} title={u?.name} />
         <button type="button" className={`${s.close} ${m.noPrint}`} aria-label="Close" onClick={onClose}>
           ×
         </button>

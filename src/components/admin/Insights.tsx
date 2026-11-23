@@ -14,6 +14,7 @@ import { useReport, type CsvRow } from "./Report";
 import { useCan } from "./exportAccess";
 import { CHANNELS, CHANNEL_COLOR, classify, pageName, sourceName, type Channel } from "./sources";
 import s from "./insights.module.css";
+import { DrawerBack } from "./DrawerBack";
 
 export type N = number | null;
 type GameRow = { game: string; opened: N; started: N; finished: N; quit: N; left: N; again: N; active: N; q1: N; q5: N; qlong: N };
@@ -35,14 +36,17 @@ export type InsightsData = {
   shareTop: { game: string; n: number }[];
   came: { cohort: N; back: N };
   sharedVisits: number;
-  cohorts: { wk: string; n: number; w1: number; w2: number; w3: number; w4: number }[];
+  /** "Do they come back?": players' return rates by first day, by first game, and for everyone (server/insights.ts `returns`). */
+  returns: { byDay: ReturnRow[]; byGame: ReturnRow[]; total: ReturnRow | null };
   newBack: { fresh: N; ret: N; median: N };
   accounts: number;
   /** Who leaves fast, per page language and per country (visits, not people). */
   byLang?: LeaveRow[];
   byCountry?: LeaveRow[];
 };
-type LeaveRow = { k: string; visits: N; short: N; played: N; started: N; quit: N };
+type ReturnRow = { k: string; n: number; e1: N; b1: N; e3: N; b3: N; e7: N; b7: N; e30: N; b30: N };
+type Top = { x: string; n: number; short: number } | null;
+type LeaveRow = { k: string; visits: N; short: N; played: N; started: N; quit: N; prevVisits?: N; prevShort?: N; land?: Top; src?: Top };
 type Health = { open: number; newToday: number; off: string[] };
 
 export const n0 = (x: N | undefined) => Number(x ?? 0);
@@ -415,6 +419,8 @@ export function GamesInsights({ range, initial, health, open }: { range: number;
   const [q, setQ] = useState("");
   const [cat, setCat] = useState<Category | "all" | "online">("all");
   const [picked, setPick] = useState<string | null>(initial ?? null);
+  // phones: the side panel would sit far below the list, so a tap opens the game's own page (with Back) instead
+  const pickRow = (id: string) => (window.matchMedia("(max-width: 760px)").matches ? open(id) : setPick(id));
   const [sort, setSort] = useState<SortKey>("started");
   const seesHealth = useCan("health");
   const load = useCallback(() => {
@@ -508,7 +514,7 @@ export function GamesInsights({ range, initial, health, open }: { range: number;
               {rows.map((x) => {
                 const cover = coverUrl(x.art);
                 return (
-                  <tr key={x.id} aria-selected={pick === x.id} onClick={() => setPick(x.id)} onKeyDown={(e) => e.key === "Enter" && setPick(x.id)} tabIndex={0}>
+                  <tr key={x.id} aria-selected={pick === x.id} onClick={() => pickRow(x.id)} onKeyDown={(e) => e.key === "Enter" && pickRow(x.id)} tabIndex={0}>
                     <td>
                       <span className={s.gameCell}>
                         {cover ? <img src={cover} alt="" width={28} height={28} /> : <i />}
@@ -647,10 +653,113 @@ const LANG_NAME: Record<string, string> = {
   pl: "Polish", it: "Italian", nl: "Dutch", sv: "Swedish", ja: "Japanese", ko: "Korean",
 };
 
-/** Visits, share gone in under a minute, share that played, and the quit rate of the games they started. */
-function LeaveTable({ title, rows, label }: { title: string; rows?: LeaveRow[]; label: (k: string) => string }) {
+const WINDOWS = [1, 3, 7, 30] as const;
+
+/**
+ * "Do they come back?" (23 Nov 2026, Shoaib: the weekly grid showed 0% for a week that had barely begun, and weeks were too coarse
+ * for a young site). Share of players who came back on a later day within 1, 3, 7 and 30 days of their first visit. A window that
+ * hasn't ended yet for anyone in a row shows "running", never 0%; one that has ended for some counts only those.
+ */
+function ComeBack({ d }: { d: InsightsData | null }) {
+  const [by, setBy] = useState<"day" | "game">("day");
+  const r = d?.returns;
+  const rows = (by === "day" ? r?.byDay : r?.byGame) ?? [];
+  const cellOf = (x: ReturnRow, n: (typeof WINDOWS)[number]) => {
+    const e = n0(x[`e${n}`]);
+    const b = n0(x[`b${n}`]);
+    if (!e) return { t: "running", title: `The ${n}-day window hasn't ended yet for anyone here`, bg: "var(--surface-sunken)", fg: "#7f91a8", small: true };
+    const p = pct(b, e);
+    const a = Math.min(1, p / 40);
+    return { t: `${p}%`, title: `${fmt(b)} of ${fmt(e)} came back within ${n} ${n === 1 ? "day" : "days"}${e < x.n ? ` (${fmt(x.n - e)} still running)` : ""}`, bg: `rgba(31,209,193,${(0.12 + a * 0.6).toFixed(2)})`, fg: p >= 25 ? "#0f1826" : "var(--ink)", small: false };
+  };
+  const label = (k: string) =>
+    by === "day" ? (k === d?.today ? "Today" : new Date(`${k}T12:00:00Z`).toLocaleDateString("en", { weekday: "short", day: "numeric", month: "short" })) : gameName(k);
+  const line = (x: ReturnRow, head: string, strong = false) => (
+    <tr key={x.k}>
+      <th scope="row" style={{ textAlign: "left", fontWeight: strong ? 800 : undefined }}>{head}</th>
+      <td style={{ fontWeight: 400 }}>{fmt(x.n)}</td>
+      {WINDOWS.map((n) => {
+        const c = cellOf(x, n);
+        return (
+          <td key={n} title={c.title} style={{ background: c.bg, color: c.fg, fontSize: c.small ? 12 : undefined, fontWeight: c.small ? 600 : undefined }}>
+            {c.t}
+          </td>
+        );
+      })}
+    </tr>
+  );
   return (
-    <table className={s.cohort} style={{ flex: "1 1 320px" }}>
+    <section className={`${s.card} ${s.tableBox}`} style={{ flex: "3 1 560px", padding: 20 }} aria-label="Do they come back">
+      <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
+        <h2 style={{ margin: 0 }}>Do they come back?</h2>
+        <div className={s.seg} role="group" aria-label="Group players by">
+          <button type="button" aria-pressed={by === "day"} onClick={() => setBy("day")}>
+            By first day
+          </button>
+          <button type="button" aria-pressed={by === "game"} onClick={() => setBy("game")}>
+            By first game
+          </button>
+        </div>
+      </div>
+      <p className={s.muted}>
+        Players who came back on another day within 1, 3, 7 and 30 days of their first visit.
+        {by === "game" ? " Grouped by the first game they played (last 90 days, 5+ players)." : " Last 14 days."} A window still running shows as running, not 0%.
+      </p>
+      <table className={s.cohort}>
+        <thead>
+          <tr>
+            <th scope="col" style={{ textAlign: "left" }}>{by === "day" ? "FIRST VISIT" : "FIRST GAME"}</th>
+            <th scope="col">PLAYERS</th>
+            {WINDOWS.map((n) => (
+              <th key={n} scope="col">DAY {n}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {r?.total && n0(r.total.n) > 0 && line(r.total, "Everyone so far", true)}
+          {rows.map((x) => line(x, label(x.k)))}
+        </tbody>
+      </table>
+      {d && !rows.length && <p className={s.empty}>{by === "day" ? "No new players in the last 14 days yet." : "No game has 5 new players yet."}</p>}
+      <p className={s.muted} style={{ fontSize: 12, marginTop: 10 }}>
+        A person is their account; a browser that later signs in counts as that account. Visitors who said no to cookies can&apos;t be followed
+        between visits and are left out, and an installed app keeps its own cookies apart from the browser.
+      </p>
+    </section>
+  );
+}
+
+/** Rows with fewer visits than this are greyed: their shares swing too much to mean anything yet. */
+const FEW = 30;
+type Avg = { short: number; played: number; quit: number };
+const share = (a: N | undefined, b: N | undefined) => (n0(b) ? (n0(a) / n0(b)) * 100 : 0);
+/** The site's average over every row of a table (the 12 biggest languages or countries hold nearly every visit). */
+function averages(rows: LeaveRow[]): Avg {
+  const sum = (f: (r: LeaveRow) => N) => rows.reduce((a, r) => a + n0(f(r)), 0);
+  return { short: share(sum((r) => r.short), sum((r) => r.visits)), played: share(sum((r) => r.played), sum((r) => r.visits)), quit: share(sum((r) => r.quit), sum((r) => r.started)) };
+}
+/** How many visits a row loses against the average: the extra quick exits plus the extra visits that never played. */
+const costOf = (r: LeaveRow, a: Avg) => (n0(r.visits) < FEW ? -1 : (n0(r.visits) * (Math.max(0, share(r.short, r.visits) - a.short) + Math.max(0, a.played - share(r.played, r.visits)))) / 100);
+/** Red when clearly worse than the average, green when clearly better (10 points either way). */
+function tone(v: number, avg: number, higherIsBad: boolean) {
+  const d = higherIsBad ? v - avg : avg - v;
+  return d >= 10 ? s.bad : d <= -10 ? s.good : undefined;
+}
+const whyLine = (r: LeaveRow) =>
+  [r.land ? pageName(r.land.x) : "", r.src ? (r.src.x === "direct" ? "direct visits and apps" : sourceName(r.src.x)) : ""].filter(Boolean).join(" · from ");
+/** Clearly worse than the average on quick exits or on playing (the same 10 points as the red cells). */
+const isLeak = (r: LeaveRow, a: Avg) => n0(r.visits) >= FEW && (share(r.short, r.visits) - a.short >= 10 || a.played - share(r.played, r.visits) >= 10);
+
+/**
+ * "Who leaves fast" (23 Nov 2026, Shoaib approved the recommendations): each share is coloured against the site's average, rows
+ * with few visits are greyed, rows are sorted by how many visits they lose, every row names where those visits landed and came
+ * from, the change from the period before shows on quick exits, and a country opens its own page.
+ */
+function LeaveTable({ title, rows, label, open }: { title: string; rows?: LeaveRow[]; label: (k: string) => string; open?: (k: string) => void }) {
+  const avg = averages(rows ?? []);
+  const sorted = [...(rows ?? [])].sort((a, b) => costOf(b, avg) - costOf(a, avg) || n0(b.visits) - n0(a.visits));
+  return (
+    <table className={`${s.cohort} ${s.leave}`} style={{ flex: "1 1 360px" }}>
       <thead>
         <tr>
           <th scope="col" style={{ textAlign: "left" }}>{title}</th>
@@ -661,15 +770,50 @@ function LeaveTable({ title, rows, label }: { title: string; rows?: LeaveRow[]; 
         </tr>
       </thead>
       <tbody>
-        {(rows ?? []).map((r) => (
-          <tr key={r.k}>
-            <th scope="row" style={{ textAlign: "left" }}>{label(r.k)}</th>
-            <td style={{ fontWeight: 400 }}>{fmt(r.visits)}</td>
-            <td>{pct(r.short, r.visits)}%</td>
-            <td>{pct(r.played, r.visits)}%</td>
-            <td>{n0(r.started) ? `${pct(r.quit, r.started)}%` : "–"}</td>
+        {rows && rows.length > 0 && (
+          <tr className={s.avgRow}>
+            <th scope="row" style={{ textAlign: "left" }}>Site average</th>
+            <td />
+            <td>{Math.round(avg.short)}%</td>
+            <td>{Math.round(avg.played)}%</td>
+            <td>{Math.round(avg.quit)}%</td>
           </tr>
-        ))}
+        )}
+        {sorted.map((r) => {
+          const few = n0(r.visits) < FEW;
+          const sh = share(r.short, r.visits);
+          const pl = share(r.played, r.visits);
+          const qu = share(r.quit, r.started);
+          const was = n0(r.prevVisits) >= FEW ? share(r.prevShort, r.prevVisits) : null;
+          const move = was == null ? null : Math.round(sh - was);
+          const why = whyLine(r);
+          return (
+            <tr key={r.k} className={few ? s.fewRow : open ? s.clickRow : undefined} onClick={open && !few ? () => open(r.k) : undefined} title={few ? "Fewer than 30 visits: too few to judge yet" : undefined}>
+              <th scope="row" style={{ textAlign: "left" }}>
+                {open && !few ? (
+                  <button type="button" className={s.rowLink} onClick={() => open(r.k)}>
+                    {label(r.k)}
+                  </button>
+                ) : (
+                  label(r.k)
+                )}
+                {why && <small className={s.why}>mostly {why}</small>}
+              </th>
+              <td style={{ fontWeight: 400 }}>{fmt(r.visits)}</td>
+              <td className={few ? undefined : tone(sh, avg.short, true)}>
+                {Math.round(sh)}%
+                {move != null && Math.abs(move) >= 3 && (
+                  <small className={move > 0 ? s.exitUp : s.exitDown} title={`Was ${Math.round(was!)}% in the period before`}>
+                    {move > 0 ? " ▲" : " ▼"}
+                    {Math.abs(move)}
+                  </small>
+                )}
+              </td>
+              <td className={few ? undefined : tone(pl, avg.played, false)}>{Math.round(pl)}%</td>
+              <td className={few || !n0(r.started) ? undefined : tone(qu, avg.quit, true)}>{n0(r.started) ? `${Math.round(qu)}%` : "–"}</td>
+            </tr>
+          );
+        })}
         {rows && !rows.length && (
           <tr>
             <td colSpan={5} className={s.muted13}>No visits yet in this period.</td>
@@ -677,6 +821,37 @@ function LeaveTable({ title, rows, label }: { title: string; rows?: LeaveRow[]; 
         )}
       </tbody>
     </table>
+  );
+}
+
+/** The two or three biggest leaks across languages and countries, in plain words, above the tables. */
+function LeaveSummary({ byLang, byCountry, langName }: { byLang?: LeaveRow[]; byCountry?: LeaveRow[]; langName: (k: string) => string }) {
+  if (!byLang || !byCountry) return null;
+  const la = averages(byLang);
+  const ca = averages(byCountry);
+  const all = [
+    ...byLang.map((r) => ({ r, a: la, name: `${langName(r.k)} pages` })),
+    ...byCountry.map((r) => ({ r, a: ca, name: countryName(r.k) })),
+  ]
+    .map((x) => ({ ...x, cost: costOf(x.r, x.a) }))
+    .filter((x) => isLeak(x.r, x.a))
+    .sort((a, b) => b.cost - a.cost)
+    .slice(0, 3);
+  if (!all.length) return <p className={s.muted}>Nothing stands out: no language or country with 30+ visits is clearly worse than the average.</p>;
+  return (
+    <ul className={s.leaks}>
+      {all.map(({ r, a, name, cost }) => {
+        const sh = Math.round(share(r.short, r.visits));
+        const pl = Math.round(share(r.played, r.visits));
+        const why = whyLine(r);
+        return (
+          <li key={name}>
+            <b>{name}</b>: {sh}% leave within a minute (average {Math.round(a.short)}%) and {pl}% play (average {Math.round(a.played)}%), about {Math.round(cost)} visits lost.
+            {why && <span className={s.muted}> Mostly {why}.</span>}
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 
@@ -703,15 +878,6 @@ export function PeopleInsights({ range, openWho, country, setCountry, openCountr
   const L = d?.lengths;
   const lenAll = n0(L?.a) + n0(L?.b) + n0(L?.c) + n0(L?.d) + n0(L?.e);
   const act = Object.fromEntries((d?.acts ?? []).map((x) => [x.kind, x.n]));
-  const cell = (v: number, n: number, future: boolean) => {
-    if (future) return { t: "–", bg: "var(--surface-sunken)", fg: "#5e7088" };
-    const p = pct(v, n);
-    const a = Math.min(1, p / 30);
-    return { t: `${p}%`, bg: `rgba(31,209,193,${(0.12 + a * 0.6).toFixed(2)})`, fg: p >= 20 ? "#0f1826" : "var(--ink)" };
-  };
-  const today = d?.today ?? "";
-  const plus = (wk: string, days: number) => new Date(Date.parse(`${wk}T00:00:00Z`) + days * 864e5).toISOString().slice(0, 10);
-
   return (
     <div className={s.page}>
       <section className={s.kpis} aria-label="Key numbers">
@@ -722,43 +888,7 @@ export function PeopleInsights({ range, openWho, country, setCountry, openCountr
       </section>
 
       <div className={`${s.cols} ${s.even}`}>
-        <section className={`${s.card} ${s.tableBox}`} style={{ flex: "3 1 560px", padding: 20 }} aria-label="Do they come back">
-          <h2>Do they come back?</h2>
-          <p className={s.muted}>Players grouped by the week they first played. Each cell: share who played again that many weeks later.</p>
-          <table className={s.cohort}>
-            <thead>
-              <tr>
-                <th scope="col" style={{ textAlign: "left" }}>
-                  FIRST PLAYED
-                </th>
-                <th scope="col">PLAYERS</th>
-                <th scope="col">WEEK 1</th>
-                <th scope="col">WEEK 2</th>
-                <th scope="col">WEEK 3</th>
-                <th scope="col">WEEK 4</th>
-              </tr>
-            </thead>
-            <tbody>
-              {(d?.cohorts ?? []).map((c) => (
-                <tr key={c.wk}>
-                  <th scope="row" style={{ textAlign: "left" }}>
-                    {new Date(`${c.wk}T12:00:00Z`).toLocaleDateString("en", { day: "numeric", month: "short" })}
-                  </th>
-                  <td style={{ fontWeight: 400 }}>{c.n}</td>
-                  {[c.w1, c.w2, c.w3, c.w4].map((v, i) => {
-                    const x = cell(v, c.n, plus(c.wk, (i + 1) * 7) > today);
-                    return (
-                      <td key={i} style={{ background: x.bg, color: x.fg }}>
-                        {x.t}
-                      </td>
-                    );
-                  })}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          {d && !d.cohorts.length && <p className={s.empty}>Needs a little history. Weeks fill in as people come back.</p>}
-        </section>
+        <ComeBack d={d} />
 
         <section className={s.card} style={{ flex: "2 1 340px" }} aria-label="How long a visit lasts">
           <h2 style={{ marginBottom: 16 }}>How long a visit lasts</h2>
@@ -857,13 +987,15 @@ export function PeopleInsights({ range, openWho, country, setCountry, openCountr
 
       <section className={`${s.card} ${s.tableBox}`} style={{ padding: 20 }} aria-label="Who leaves fast">
         <h2>Who leaves fast</h2>
-        <p className={s.muted}>
-          By the page&apos;s language and by country. One language far worse than the others points at its translation; every
-          language alike points at the games. Counted per visit.
+        <LeaveSummary byLang={d?.byLang} byCountry={d?.byCountry} langName={(k) => LANG_NAME[k] ?? k} />
+        <p className={s.muted} style={{ fontSize: 13 }}>
+          Red = clearly worse than the site average, green = clearly better. Worst first. One language far worse than the others points at its
+          translation; one country with a fine language points at where those visitors land or come from. Rows under 30 visits are greyed.
+          Counted per visit; ▲▼ is the change in quick exits from the period before.
         </p>
         <div className={`${s.cols} ${s.even}`}>
           <LeaveTable title="PAGE LANGUAGE" rows={d?.byLang} label={(k) => LANG_NAME[k] ?? k} />
-          <LeaveTable title="COUNTRY" rows={d?.byCountry} label={(k) => countryName(k)} />
+          <LeaveTable title="COUNTRY" rows={d?.byCountry} label={(k) => countryName(k)} open={openCountry} />
         </div>
       </section>
 
@@ -970,6 +1102,7 @@ export function PersonDrawer({ who, onClose }: { who: string; onClose: () => voi
   return (
     <div className={s.scrim} onClick={onClose}>
       <aside className={s.drawer} onClick={(e) => e.stopPropagation()} aria-label="Player activity">
+        <DrawerBack onClose={onClose} title={p ? title : undefined} />
         <button type="button" className={s.close} onClick={onClose} aria-label="Close">
           ✕
         </button>

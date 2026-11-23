@@ -354,6 +354,21 @@ export async function login(username: string, password: string) {
   void flushScores();
 }
 
+/** A one-time password link made in Admin › Accounts (/reset-password/#t=…): who it is for, or an error code. */
+export async function checkResetLink(token: string) {
+  // POST, so the token never sits in an address or a log line
+  return api<{ username: string }>("reset/check", { method: "POST", body: { token }, auth: false });
+}
+
+/** Sets a new password from a one-time link and signs this device in (every other device is signed out). */
+export async function resetPassword(token: string, password: string) {
+  const r = await api<{ token: string; user: AccountUser; profile: Partial<Profile> | null }>("reset", { method: "POST", body: { token, password } });
+  saveProfileLocal(mergeProfiles(loadProfile(), r.profile));
+  setAccount({ token: r.token, user: r.user });
+  pushProfileSoon(0);
+  void flushScores();
+}
+
 export async function logout() {
   try {
     await api("logout", { method: "POST" });

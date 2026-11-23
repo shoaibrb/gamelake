@@ -14,7 +14,7 @@ import { scoreGames, serverBoards, vsGames } from "../../src/lib/boardGames";
 import { EMBED_BLOCKS_SCHEMA, embedBlocks, findBlock, invalidateEmbedBlocks } from "../../server/embedBlocks";
 import { VISITOR_SCHEMA, visitorId } from "../../server/visitors";
 import { ANALYTICS_MIGRATIONS, ANALYTICS_SCHEMA, analytics, countryOf, migrateCounters, recordEvent } from "../../server/analytics";
-import { cleanEquip, flairCode } from "../../src/lib/rewards";
+import { REWARDS, TITLE_ACH, cleanEquip, flairCode } from "../../src/lib/rewards";
 import { BUNDLES, MAX_IMAGE_CHARS, SPONSOR_SCHEMA, cleanDates, cleanHex, cleanLabel, cleanLink, deleteArt, isDay, isGameId, isSponsorId, parseImage, publicSponsors, randomId, readReportToken, readSponsors, reportToken, saveArt, serveArt, sponsorReport, writeSponsors, type Bundle, type Placement, type Sponsor } from "../../server/sponsors";
 import { CONTRIBUTION_KINDS, CONTRIBUTION_SCHEMA, CONTRIBUTION_STATUSES, deviceSummary } from "../../server/contributions";
 import { INSIGHTS_MIGRATIONS, INSIGHTS_SCHEMA, countFiltered, countryInsights, countryList, gameInsights, insights, people, person, recordVisit, sourceList } from "../../server/insights";
@@ -174,6 +174,26 @@ const DEV_SCHEMA = [
     archived_at INTEGER
   )`,
   EMBED_BLOCKS_SCHEMA,
+  // One-time "choose a new password" links made in Admin › Accounts (owners only): only the SHA-256 of the token is kept.
+  `CREATE TABLE IF NOT EXISTS pass_resets (
+    token_hash TEXT PRIMARY KEY,
+    user_id TEXT NOT NULL,
+    created_by TEXT NOT NULL,
+    created_at INTEGER NOT NULL,
+    expires_at INTEGER NOT NULL,
+    used_at INTEGER
+  )`,
+  `CREATE INDEX IF NOT EXISTS pass_resets_user ON pass_resets(user_id)`,
+  // What an owner changed on a player's account (password link, score edits, XP, badges, rewards), shown in the player's drawer.
+  `CREATE TABLE IF NOT EXISTS admin_log (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    at INTEGER NOT NULL,
+    actor TEXT NOT NULL,
+    user_id TEXT NOT NULL,
+    action TEXT NOT NULL,
+    detail TEXT NOT NULL DEFAULT ''
+  )`,
+  `CREATE INDEX IF NOT EXISTS admin_log_user ON admin_log(user_id, at)`,
   ...VISITOR_SCHEMA,
   ...ANALYTICS_SCHEMA,
 ];
@@ -194,7 +214,7 @@ const PAGES = new Set(["hidden", "home", "duet", "me", "leaderboard", "cat-board
 const LOCALES = new Set(["en", "es", "pt", "tr", "fr", "de", "pl", "it", "nl", "sv", "ja", "ko"]);
 
 /** Columns added after launch; each is applied once and ignored if present. */
-const MIGRATIONS = [`ALTER TABLE push_subs ADD COLUMN fails INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE users ADD COLUMN wall INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE users ADD COLUMN banned INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE users ADD COLUMN country TEXT`, ...ANALYTICS_MIGRATIONS, ...INSIGHTS_MIGRATIONS];
+const MIGRATIONS = [`ALTER TABLE push_subs ADD COLUMN fails INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE game_submissions ADD COLUMN note TEXT`, `ALTER TABLE game_submissions ADD COLUMN reviewed_at INTEGER`, `ALTER TABLE embed_sites ADD COLUMN how TEXT NOT NULL DEFAULT 'ref'`, `ALTER TABLE users ADD COLUMN wall INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE users ADD COLUMN banned INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE users ADD COLUMN country TEXT`, ...ANALYTICS_MIGRATIONS, ...INSIGHTS_MIGRATIONS];
 
 /** Ad placements the site knows how to render; the admin portal switches them on and off. */
 
@@ -473,6 +493,8 @@ function deleteUserRows(db: D1Database, id: string) {
     db.prepare("DELETE FROM sessions WHERE user_id = ?").bind(id),
     db.prepare("DELETE FROM xp_weeks WHERE user_id = ?").bind(id),
     db.prepare("DELETE FROM staff WHERE user_id = ?").bind(id),
+    db.prepare("DELETE FROM pass_resets WHERE user_id = ?").bind(id),
+    db.prepare("DELETE FROM admin_log WHERE user_id = ?").bind(id),
     db.prepare("UPDATE contributions SET user_id = NULL WHERE user_id = ?").bind(id),
     db.prepare("DELETE FROM rounds WHERE sid IN (SELECT sid FROM visits WHERE uid = ?)").bind(id),
     db.prepare("DELETE FROM visit_acts WHERE sid IN (SELECT sid FROM visits WHERE uid = ?)").bind(id),
@@ -489,6 +511,25 @@ const publicUser = (u: User) => ({
   hat: u.hat,
   level: u.level,
 });
+
+/** XP never shrinks and badges / owner gifts (`ach`) are never lost when a device saves an older profile. */
+function keepGrown(incoming: unknown, storedText: string | null, storedXp: number) {
+  if (!incoming || typeof incoming !== "object") return;
+  const p = incoming as { xp?: unknown; ach?: unknown };
+  if (typeof p.xp === "number" && Number.isFinite(p.xp) && p.xp < storedXp) p.xp = storedXp;
+  if (!storedText) return;
+  try {
+    const s = JSON.parse(storedText) as { ach?: unknown };
+    if (s.ach && typeof s.ach === "object") p.ach = { ...(s.ach as object), ...(p.ach && typeof p.ach === "object" ? (p.ach as object) : {}) };
+  } catch {
+    /* an unreadable stored profile is simply replaced */
+  }
+}
+
+/** Badges an owner may give (the achievement ids) and rewards (`kind:id`, not the starters everyone has). */
+const BADGE_IDS = new Set<string>(TITLE_ACH);
+const GIFT_IDS = new Set(REWARDS.filter((r) => !("start" in r.unlock)).map((r) => `${r.kind}:${r.id}`));
+const RESET_HOURS = 24;
 
 function profileColumns(
   profile: unknown,
@@ -604,6 +645,44 @@ async function handle(ctx: EventContext<Env, string, unknown>, db: D1Database, u
         },
         profile: null,
       });
+    }
+
+    // ---- one-time password links (Admin › Accounts, owners only) ----------------------------
+    if ((path === "reset/check" || path === "reset") && method === "POST") {
+      if (!(await allow(db, `reset:${ip}`, 20, 3600))) return fail(429, "slow_down");
+      const b = await body<{ token: string; password: string }>(req);
+      const tok = typeof b.token === "string" && /^[A-Za-z0-9_-]{30,80}$/.test(b.token) ? b.token : null;
+      if (!tok) return fail(400, "bad_link");
+      const hash = await sha256(tok);
+      const row = await db
+        .prepare(
+          `SELECT r.user_id, u.username, u.banned FROM pass_resets r JOIN users u ON u.id = r.user_id
+           WHERE r.token_hash = ? AND r.used_at IS NULL AND r.expires_at > ?`,
+        )
+        .bind(hash, now())
+        .first<{ user_id: string; username: string | null; banned: number }>();
+      if (!row || !row.username || row.banned) return fail(404, "bad_link");
+      if (path === "reset/check") return json({ ok: true, username: row.username });
+      if (typeof b.password !== "string" || b.password.length < 8 || b.password.length > 200) return fail(400, "bad_password");
+      const salt = randomToken();
+      // used first, so the same link can't be spent twice by two requests at once
+      const spent = await db.prepare("UPDATE pass_resets SET used_at = ? WHERE token_hash = ? AND used_at IS NULL").bind(now(), hash).run();
+      if (!spent.meta.changes) return fail(404, "bad_link");
+      await db.batch([
+        db.prepare("UPDATE users SET pass_hash = ?, pass_salt = ? WHERE id = ?").bind(await hashPassword(b.password, salt), salt, row.user_id),
+        // every other device is signed out; this one signs in below
+        db.prepare("DELETE FROM sessions WHERE user_id = ?").bind(row.user_id),
+        db.prepare("INSERT INTO admin_log (at, actor, user_id, action, detail) VALUES (?, ?, ?, 'reset_used', '')").bind(now(), row.username, row.user_id),
+      ]);
+      const u = await db.prepare("SELECT id, name, username, hat, level, created_at, profile, profile_at FROM users WHERE id = ?").bind(row.user_id).first<User & { profile: string | null; profile_at: number | null }>();
+      if (!u) return fail(404, "bad_link");
+      const token = await newSession(db, u.id);
+      const team = await staffFor(db, env.ADMIN_USERNAMES, u);
+      return json(
+        { token, user: { ...publicUser(u), ...(team ? { staff: team.role } : {}) }, profile: u.profile ? JSON.parse(u.profile) : null, profileAt: u.profile_at },
+        200,
+        team ? adminCookie(token) : clearAdminCookie,
+      );
     }
 
     // ---- login -------------------------------------------------------------
@@ -974,7 +1053,7 @@ async function handle(ctx: EventContext<Env, string, unknown>, db: D1Database, u
     if (path === "embed" && method === "POST") {
       // host: the page the frame sits in; ancestors: every page above it (location.ancestorOrigins,
       // Chrome and Safari), so a blocked site can't launder the frame through a page of its own.
-      const b = await body<{ game: string; host: string; ancestors: string[] }>(req);
+      const b = await body<{ game: string; host: string; ancestors: string[]; ref: string | null }>(req);
       const game = String(b.game ?? "");
       if (!PAGES.has(game) || game === "home" || game === "me") return fail(400, "bad_event");
       const ancestors = Array.isArray(b.ancestors) ? b.ancestors.slice(0, 10).map(String) : [];
@@ -984,8 +1063,11 @@ async function handle(ctx: EventContext<Env, string, unknown>, db: D1Database, u
       const ua = req.headers.get("user-agent") ?? "";
       if (/bot|crawl|spider|slurp|headless|lighthouse|preview/i.test(ua)) return json({ ok: true, blocked: false });
       if (!(await allow(db, `embed:${ip}`, 60, 3600))) return json({ ok: true, blocked: false });
-      // "?" collects loads from frames whose page hides its address (no-referrer, sandboxed pages)
+      // "?" collects loads from frames whose page hides its address and the browser can't tell us either (Firefox, sandboxed pages)
       const site = host ? siteOf(host) : "?";
+      // the page hid its address (no Referer) but location.ancestorOrigins named it: a site that tried not to be seen
+      const sent = normalizeHost(typeof b.ref === "string" ? b.ref : null);
+      const how = host && !sent && "ref" in b ? "hidden" : "ref";
       const today = utcDay();
       const vid = await visitorId(db, req, today, "embed");
       const stmts = [
@@ -996,13 +1078,40 @@ async function handle(ctx: EventContext<Env, string, unknown>, db: D1Database, u
         stmts.push(
           db
             .prepare(
-              `INSERT INTO embed_sites (site, game, first_seen, last_seen, loads, host) VALUES (?, ?, ?, ?, 1, ?)
-               ON CONFLICT(site, game) DO UPDATE SET last_seen = excluded.last_seen, loads = loads + 1, host = excluded.host`,
+              `INSERT INTO embed_sites (site, game, first_seen, last_seen, loads, host, how) VALUES (?, ?, ?, ?, 1, ?, ?)
+               ON CONFLICT(site, game) DO UPDATE SET last_seen = excluded.last_seen, loads = loads + 1, host = excluded.host,
+                 how = CASE WHEN excluded.how = 'hidden' THEN 'hidden' ELSE embed_sites.how END`,
             )
-            .bind(site, game, now(), now(), host),
+            .bind(site, game, now(), now(), host, how),
         );
       await db.batch(stmts);
       return json({ ok: true, blocked: false });
+    }
+
+    // ---- copies of our game files running on someone else's server --------------------------
+    // The site's own code sends this one GET (an image request, so it works from any origin) when it finds itself on a host that
+    // isn't GameLake's (src/lib/copySeen.ts). Only the site's address is kept, never anything about its visitors.
+    if (path === "copyseen" && method === "GET") {
+      const pixel = () => new Response(null, { status: 204, headers: { "cache-control": "no-store" } });
+      const host = normalizeHost(url.searchParams.get("h"));
+      const refHost = normalizeHost(req.headers.get("referer"));
+      const ua = req.headers.get("user-agent") ?? "";
+      if (!host || isOwnSite(host) || /^(localhost|127\.|10\.|192\.168\.)|\.(local|test|localhost)$/.test(host)) return pixel();
+      // a page that names a host must be on that host (else anyone could fill the list with made-up sites)
+      if (refHost && refHost !== host) return pixel();
+      if (/bot|crawl|spider|slurp|headless|lighthouse|preview/i.test(ua)) return pixel();
+      if (!(await allow(db, `copy:${ip}`, 30, 3600))) return pixel();
+      const site = siteOf(host);
+      await db.batch([
+        db.prepare("INSERT INTO embed_counters (day, game, host, n) VALUES (?, '_copy', ?, 1) ON CONFLICT(day, game, host) DO UPDATE SET n = n + 1").bind(utcDay(), site),
+        db
+          .prepare(
+            `INSERT INTO embed_sites (site, game, first_seen, last_seen, loads, host, how) VALUES (?, '_copy', ?, ?, 1, ?, 'copy')
+             ON CONFLICT(site, game) DO UPDATE SET last_seen = excluded.last_seen, loads = loads + 1, host = excluded.host, how = 'copy'`,
+          )
+          .bind(site, now(), now(), host),
+      ]);
+      return pixel();
     }
 
     // ---- daily reminders (web push) ----------------------------------------
@@ -1198,9 +1307,13 @@ async function handle(ctx: EventContext<Env, string, unknown>, db: D1Database, u
 
     if (path === "profile" && method === "PUT") {
       const b = await body<{ profile: unknown }>(req);
+      const stored = await db.prepare("SELECT xp, profile FROM users WHERE id = ?").bind(user.id).first<{ xp: number; profile: string | null }>();
+      const old = stored?.xp ?? 0;
+      // XP and badges only ever grow: keep what the account already has (an owner's grant in Admin › Accounts, or another
+      // device's progress) even when this device sends an older copy before it has heard of it
+      keepGrown(b.profile, stored?.profile ?? null, old);
       const cols = profileColumns(b.profile);
       if (!cols) return fail(400, "bad_profile");
-      const old = (await db.prepare("SELECT xp FROM users WHERE id = ?").bind(user.id).first<{ xp: number }>())?.xp ?? 0;
       const jump = cols.xp - old;
       await db.batch([
         db
@@ -1488,12 +1601,99 @@ async function admin(db: D1Database, path: string, method: string, url: URL, req
     return json({ ok: true, removed: n });
   }
 
+  // ---- account tools (owners, or staff given "accounts"): password link, score edits, XP, badges, rewards ----
+  const am = /^players\/([0-9a-f-]{36})\/(reset|grant|log|scores\/(\d+))$/.exec(path);
+  if (am) {
+    if (!staff.perms.includes("accounts")) return fail(403, "no_permission");
+    const id = am[1];
+    const target = await db.prepare("SELECT id, username, banned, profile FROM users WHERE id = ?").bind(id).first<{ id: string; username: string | null; banned: number; profile: string | null }>();
+    if (!target) return fail(404, "not_found");
+    // only owners may change another member of the team
+    if (staff.role !== "owner" && (await staffFor(db, env.ADMIN_USERNAMES, { ...target, banned: 0 }))) return fail(403, "protected");
+    const actor = me.username ?? me.id;
+    const log = (action: string, detail: string) => db.prepare("INSERT INTO admin_log (at, actor, user_id, action, detail) VALUES (?, ?, ?, ?, ?)").bind(now(), actor, id, action, detail.slice(0, 300));
+
+    if (am[2] === "log" && method === "GET") {
+      const rows = await db.prepare("SELECT at, actor, action, detail FROM admin_log WHERE user_id = ? ORDER BY at DESC LIMIT 50").bind(id).all();
+      return json({ rows: rows.results ?? [] });
+    }
+    if (am[2] === "reset" && method === "POST") {
+      if (!target.username) return fail(400, "guest");
+      if (target.banned) return fail(400, "user_banned");
+      const token = randomToken();
+      await db.batch([
+        // one live link per player: a new one replaces any older one
+        db.prepare("DELETE FROM pass_resets WHERE user_id = ? AND used_at IS NULL").bind(id),
+        db.prepare("INSERT INTO pass_resets (token_hash, user_id, created_by, created_at, expires_at) VALUES (?, ?, ?, ?, ?)").bind(await sha256(token), id, actor, now(), now() + RESET_HOURS * 3600),
+        log("reset_link", `${RESET_HOURS} h link`),
+      ]);
+      return json({ ok: true, link: `${url.origin}/reset-password/#t=${token}`, hours: RESET_HOURS });
+    }
+    if (am[3] && method === "PATCH") {
+      const b = await body<{ score: number; won: boolean }>(req);
+      const sid = Number(am[3]);
+      const old = await db.prepare("SELECT game, mode, score, won FROM scores WHERE id = ? AND user_id = ?").bind(sid, id).first<{ game: string; mode: string; score: number; won: number }>();
+      if (!old) return fail(404, "not_found");
+      const score = Number(b.score);
+      if (!Number.isFinite(score) || score < 0 || score > 1e9) return fail(400, "bad_score");
+      const won = typeof b.won === "boolean" ? (b.won ? 1 : 0) : old.won;
+      await db.batch([
+        db.prepare("UPDATE scores SET score = ?, won = ? WHERE id = ?").bind(score, won, sid),
+        log("score", `${old.game} ${old.mode}: ${old.score} → ${score}${won !== old.won ? (won ? ", now a win" : ", now not a win") : ""}`),
+      ]);
+      return json({ ok: true });
+    }
+    if (am[2] === "grant" && method === "POST") {
+      const b = await body<{ xp: number; badge: string; reward: string }>(req);
+      const xp = b.xp === undefined ? 0 : Math.round(Number(b.xp));
+      const badge = typeof b.badge === "string" && b.badge ? b.badge : null;
+      const reward = typeof b.reward === "string" && b.reward ? b.reward : null;
+      // XP only goes up: a device keeps the highest XP it has seen, so taking some away would come back on its next save
+      if (!Number.isFinite(xp) || xp < 0 || xp > 100_000) return fail(400, "bad_xp");
+      if (badge && !BADGE_IDS.has(badge)) return fail(400, "bad_badge");
+      if (reward && !GIFT_IDS.has(reward)) return fail(400, "bad_reward");
+      if (!xp && !badge && !reward) return fail(400, "nothing");
+      let p: Record<string, unknown> = {};
+      try {
+        p = target.profile ? (JSON.parse(target.profile) as Record<string, unknown>) : {};
+      } catch {
+        p = {};
+      }
+      const day = new Date().toISOString().slice(0, 10);
+      const ach = { ...((p.ach as Record<string, string>) ?? {}) };
+      if (badge) ach[badge] = ach[badge] ?? day;
+      // a gift reads as owned everywhere the rewards are worked out (`owns` in src/lib/rewards.ts)
+      if (reward) ach[`gift:${reward}`] = day;
+      p.ach = ach;
+      p.xp = Math.max(0, Number(p.xp) || 0) + xp;
+      const cols = profileColumns(p);
+      if (!cols) return fail(400, "bad_profile");
+      const what = [xp ? `+${xp} XP` : "", badge ? `badge ${badge}` : "", reward ? `reward ${reward}` : ""].filter(Boolean).join(", ");
+      await db.batch([
+        db.prepare("UPDATE users SET profile = ?, profile_at = ?, hat = ?, level = ?, xp = ? WHERE id = ?").bind(cols.text, now(), cols.hat, cols.level, cols.xp, id),
+        // given XP is not this week's play: move the week's base with it so the weekly board doesn't count it
+        db.prepare("UPDATE xp_weeks SET base = base + ?, xp = xp + ? WHERE user_id = ? AND week = ?").bind(xp, xp, id, weekKey()),
+        log("grant", what),
+      ]);
+      return json({ ok: true, level: cols.level, xp: cols.xp });
+    }
+    return fail(405, "method");
+  }
+
   const pm = /^players\/([0-9a-f-]{36})$/.exec(path);
   if (pm) {
     const id = pm[1];
     if (method === "GET") {
-      const u = await db.prepare("SELECT id, name, username, level, hat, banned, country, created_at, seen_at FROM users WHERE id = ?").bind(id).first();
+      const u = await db.prepare("SELECT id, name, username, level, hat, banned, country, created_at, seen_at, xp, json_extract(profile, '$.ach') AS ach FROM users WHERE id = ?").bind(id).first<Record<string, unknown>>();
       if (!u) return fail(404, "not_found");
+      // badges and owner gifts, for Admin › Accounts (only ids: nothing else of the saved progress leaves the server)
+      let ach: string[] = [];
+      try {
+        ach = u.ach ? Object.keys(JSON.parse(String(u.ach)) as object) : [];
+      } catch {
+        ach = [];
+      }
+      u.ach = ach;
       const scores = await db.prepare("SELECT id, game, mode, score, won, created_at FROM scores WHERE user_id = ? ORDER BY created_at DESC LIMIT 50").bind(id).all();
       return json({ user: u, scores: scores.results ?? [] });
     }
@@ -1551,20 +1751,30 @@ async function admin(db: D1Database, path: string, method: string, url: URL, req
     return json({ ok: true });
   }
 
+  // the review queue (23 Nov 2026, Shoaib: the list grew into one endless page): one status at a time, 25 a page, search, counts per status
   if (path === "submissions" && method === "GET") {
     const status = url.searchParams.get("status") ?? "";
-    const where = SUBMISSION_STATUSES.has(status) ? "WHERE status = ?" : "";
-    const rows = await db
-      .prepare(`SELECT * FROM game_submissions ${where} ORDER BY created_at DESC LIMIT 200`)
-      .bind(...(where ? [status] : []))
-      .all();
-    return json({ rows: rows.results ?? [] });
+    const q = (url.searchParams.get("q") ?? "").trim().slice(0, 60);
+    const page = Math.max(0, Math.min(400, Number(url.searchParams.get("page") ?? 0) | 0));
+    const where: string[] = [];
+    const args: (string | number)[] = [];
+    if (SUBMISSION_STATUSES.has(status)) (where.push("status = ?"), args.push(status));
+    if (q) (where.push("(title LIKE ? OR name LIKE ? OR email LIKE ?)"), args.push(`%${q}%`, `%${q}%`, `%${q}%`));
+    const w = where.length ? `WHERE ${where.join(" AND ")}` : "";
+    const [rows, counts] = await db.batch([
+      db.prepare(`SELECT * FROM game_submissions ${w} ORDER BY created_at DESC LIMIT 26 OFFSET ?`).bind(...args, page * 25),
+      db.prepare("SELECT status, COUNT(*) AS n FROM game_submissions GROUP BY status"),
+    ]);
+    const list = (rows.results ?? []) as unknown[];
+    return json({ rows: list.slice(0, 25), more: list.length > 25, counts: Object.fromEntries(((counts.results ?? []) as { status: string; n: number }[]).map((c) => [c.status, c.n])) });
   }
   const subm = /^submissions\/(\d+)$/.exec(path);
   if (subm && method === "PATCH") {
-    const b = await body<{ status: string }>(req);
-    if (!SUBMISSION_STATUSES.has(String(b.status))) return fail(400, "bad_status");
-    await db.prepare("UPDATE game_submissions SET status = ? WHERE id = ?").bind(String(b.status), Number(subm[1])).run();
+    const b = await body<{ status: string; note: string }>(req);
+    if (b.status !== undefined && !SUBMISSION_STATUSES.has(String(b.status))) return fail(400, "bad_status");
+    if (b.note !== undefined && (typeof b.note !== "string" || b.note.length > 1000)) return fail(400, "bad_note");
+    if (b.status !== undefined) await db.prepare("UPDATE game_submissions SET status = ?, reviewed_at = ? WHERE id = ?").bind(String(b.status), now(), Number(subm[1])).run();
+    if (b.note !== undefined) await db.prepare("UPDATE game_submissions SET note = ? WHERE id = ?").bind(b.note.trim(), Number(subm[1])).run();
     return json({ ok: true });
   }
   if (subm && method === "DELETE") {
@@ -1642,12 +1852,12 @@ async function admin(db: D1Database, path: string, method: string, url: URL, req
     const since = utcDay(Date.now() - 29 * 86_400_000);
     const [games30, sites, loads30, viewers30, viewersGame30, states, blocks, totals] = await Promise.all([
       db
-        .prepare("SELECT game, SUM(n) AS n FROM embed_counters WHERE day >= ? AND host != '?' GROUP BY game")
+        .prepare("SELECT game, SUM(n) AS n FROM embed_counters WHERE day >= ? AND host != '?' AND game != '_copy' GROUP BY game")
         .bind(since)
         .all<{ game: string; n: number }>(),
       db
-        .prepare("SELECT site, game, first_seen, last_seen, loads, host FROM embed_sites ORDER BY last_seen DESC LIMIT 2000")
-        .all<{ site: string; game: string; first_seen: number; last_seen: number; loads: number; host: string }>(),
+        .prepare("SELECT site, game, first_seen, last_seen, loads, host, how FROM embed_sites ORDER BY last_seen DESC LIMIT 2000")
+        .all<{ site: string; game: string; first_seen: number; last_seen: number; loads: number; host: string; how: string }>(),
       db
         .prepare("SELECT host AS site, game, SUM(n) AS n FROM embed_counters WHERE day >= ? GROUP BY host, game")
         .bind(since)
@@ -1676,16 +1886,21 @@ async function admin(db: D1Database, path: string, method: string, url: URL, req
       loads30: number;
       viewers30: number;
       archived_at: number | null;
+      /** How we know the site: "ref" its page named itself, "hidden" its page hid its address and the browser told us anyway,
+       *  "copy" our game files run on its own server (the strongest wins). */
+      how: string;
       games: { game: string; first_seen: number; last_seen: number; loads: number; loads30: number }[];
     };
+    const HOW_RANK: Record<string, number> = { ref: 0, hidden: 1, copy: 2 };
     const bySite = new Map<string, SiteRow>();
     const l30 = new Map((loads30.results ?? []).map((r) => [`${r.site} ${r.game}`, r.n]));
     for (const r of sites.results ?? []) {
       let s = bySite.get(r.site);
       if (!s) {
-        s = { site: r.site, hosts: [], first_seen: r.first_seen, last_seen: r.last_seen, loads: 0, loads30: 0, viewers30: 0, archived_at: null, games: [] };
+        s = { site: r.site, hosts: [], first_seen: r.first_seen, last_seen: r.last_seen, loads: 0, loads30: 0, viewers30: 0, archived_at: null, how: "ref", games: [] };
         bySite.set(r.site, s);
       }
+      if ((HOW_RANK[r.how] ?? 0) > (HOW_RANK[s.how] ?? 0)) s.how = r.how;
       if (!s.hosts.includes(r.host)) s.hosts.push(r.host);
       s.first_seen = Math.min(s.first_seen, r.first_seen);
       s.last_seen = Math.max(s.last_seen, r.last_seen);

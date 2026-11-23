@@ -273,7 +273,7 @@ export async function insights(db: D1Database, range: number) {
   // who leaves fast, by page language and by country: tells a translation problem (one language much worse than the
   // others) from a game problem (every language alike). Counted per visit, so one person's ten visits count ten times.
   const leaving = async (col: "locale" | "country") => {
-    const [v, r] = await Promise.all([
+    const [v, r, prevV, land, src] = await Promise.all([
       all<{ k: string; visits: number; short: number; played: number }>(
         `SELECT v.${col} AS k, COUNT(*) AS visits, SUM(v.active_s < 60) AS short,
                 SUM(EXISTS (SELECT 1 FROM rounds r WHERE r.sid = v.sid AND r.started = 1)) AS played
@@ -285,25 +285,42 @@ export async function insights(db: D1Database, range: number) {
          FROM rounds r JOIN visits v ON v.sid = r.sid WHERE ${REAL} AND r.day >= ? AND v.country <> 'IL' GROUP BY v.${col}`,
         since,
       ),
+      // the period before, for the change arrows
+      all<{ k: string; visits: number; short: number }>(
+        `SELECT v.${col} AS k, COUNT(*) AS visits, SUM(v.active_s < 60) AS short
+         FROM visits v WHERE ${REAL} AND v.day >= ? AND v.day < ? AND v.country <> 'IL' GROUP BY v.${col}`,
+        prevSince,
+        since,
+      ),
+      // why: where those visits landed and where they came from (the biggest of each, with its own under-a-minute share)
+      all<{ k: string; x: string; n: number; short: number }>(
+        `SELECT v.${col} AS k, v.landing AS x, COUNT(*) AS n, SUM(v.active_s < 60) AS short ${rv} AND v.country <> 'IL' GROUP BY v.${col}, v.landing`,
+        since,
+      ),
+      all<{ k: string; x: string; n: number; short: number }>(
+        `SELECT v.${col} AS k, v.source AS x, COUNT(*) AS n, SUM(v.active_s < 60) AS short ${rv} AND v.country <> 'IL' GROUP BY v.${col}, v.source`,
+        since,
+      ),
     ]);
     const q = new Map(r.map((x) => [x.k, x]));
-    return v.map((x) => ({ ...x, started: q.get(x.k)?.started ?? 0, quit: q.get(x.k)?.quit ?? 0 }));
+    const p = new Map(prevV.map((x) => [x.k, x]));
+    const top = (rows: { k: string; x: string; n: number; short: number }[], k: string) => {
+      const mine = rows.filter((x) => x.k === k).sort((a, b) => b.n - a.n)[0];
+      return mine ? { x: mine.x, n: mine.n, short: mine.short } : null;
+    };
+    return v.map((x) => ({
+      ...x,
+      started: q.get(x.k)?.started ?? 0,
+      quit: q.get(x.k)?.quit ?? 0,
+      prevVisits: p.get(x.k)?.visits ?? 0,
+      prevShort: p.get(x.k)?.short ?? 0,
+      land: top(land, x.k),
+      src: top(src, x.k),
+    }));
   };
   const [byLang, byCountry] = await Promise.all([leaving("locale"), leaving("country")]);
 
-  // weekly return grid (always the last 6 weeks, Monday weeks)
-  const cohorts = await all<{ wk: string; n: number; w1: number; w2: number; w3: number; w4: number }>(
-    `WITH f AS (SELECT ${WHO} AS who, MIN(v.day) AS d0 FROM visits v WHERE ${REAL} AND (v.uid IS NOT NULL OR v.vid IS NOT NULL) GROUP BY who),
-          c AS (SELECT who, date(d0, '-' || ((CAST(strftime('%w', d0) AS INTEGER) + 6) % 7) || ' days') AS wk FROM f),
-          d AS (SELECT DISTINCT ${WHO} AS who, v.day FROM visits v WHERE ${REAL})
-     SELECT c.wk, COUNT(DISTINCT c.who) AS n,
-            COUNT(DISTINCT CASE WHEN d.day >= date(c.wk, '+7 days') AND d.day < date(c.wk, '+14 days') THEN c.who END) AS w1,
-            COUNT(DISTINCT CASE WHEN d.day >= date(c.wk, '+14 days') AND d.day < date(c.wk, '+21 days') THEN c.who END) AS w2,
-            COUNT(DISTINCT CASE WHEN d.day >= date(c.wk, '+21 days') AND d.day < date(c.wk, '+28 days') THEN c.who END) AS w3,
-            COUNT(DISTINCT CASE WHEN d.day >= date(c.wk, '+28 days') AND d.day < date(c.wk, '+35 days') THEN c.who END) AS w4
-     FROM c LEFT JOIN d ON d.who = c.who WHERE c.wk >= date(?, '-42 days') GROUP BY c.wk ORDER BY c.wk`,
-    today,
-  );
+  const back = await returns(db, today, since);
   const newBack = await first<{ fresh: number; ret: number; median: number }>(
     `WITH w AS (SELECT ${WHO} AS who, COUNT(DISTINCT v.day) AS days, MIN(v.day) AS d0 FROM visits v WHERE ${REAL} GROUP BY who)
      SELECT (SELECT COUNT(*) FROM w WHERE d0 >= ?1) AS fresh,
@@ -315,7 +332,41 @@ export async function insights(db: D1Database, range: number) {
   // accounts with a username whose player first came in the period (admin only, so a plain count is fine)
   const accounts = await first<{ n: number }>("SELECT COUNT(*) AS n FROM users WHERE username IS NOT NULL AND created_at >= ?", Math.floor(Date.parse(`${since}T00:00:00Z`) / 1000));
 
-  return { range, since, today, kpi, prev, perDay, funnel, games, sources, countries, devices, filtered, lengths, acts, shareTop, came, sharedVisits: sharedVisits.n ?? 0, cohorts, newBack, accounts: accounts.n ?? 0, byLang, byCountry };
+  return { range, since, today, kpi, prev, perDay, funnel, games, sources, countries, devices, filtered, lengths, acts, shareTop, came, sharedVisits: sharedVisits.n ?? 0, returns: back, newBack, accounts: accounts.n ?? 0, byLang, byCountry };
+}
+
+/** The return windows on "Do they come back?": came back on a later day within this many days of their first visit. */
+export const RETURN_DAYS = [1, 3, 7, 30] as const;
+/** One return cell: `e` people whose window is over (the rest are still running), `b` of them came back inside it. */
+export type ReturnRow = { k: string; n: number; e1: number; b1: number; e3: number; b3: number; e7: number; b7: number; e30: number; b30: number };
+
+/**
+ * "Do they come back?" (23 Nov 2026, Shoaib: weekly cohorts showed 0% for a week that had barely begun).
+ * Players only (people who started a round), counted from their first visit day:
+ * - a person is the account; a browser that later signed in counts as that account (its earlier visits had only the
+ *   browser id, so before this they looked like a new person who never came back); else the browser id.
+ * - a window counts only once it is over (`date(d0, '+N days') < today`), so a cell never shows 0% while it is still running.
+ * Rows by first day (last 14 days), by the first game they played (people first seen in the last 90 days, 5+ people),
+ * and everyone since the data starts.
+ */
+async function returns(db: D1Database, today: string, since: string) {
+  const cols = RETURN_DAYS.map((n) => `SUM(date(d0, '+${n} days') < ?1) AS e${n}, SUM(date(d0, '+${n} days') < ?1 AND gap <= ${n}) AS b${n}`).join(", ");
+  const x = `WITH m AS (SELECT vid, MIN(uid) AS uid FROM visits WHERE vid IS NOT NULL AND uid IS NOT NULL GROUP BY vid),
+       p AS (SELECT COALESCE('u:' || v.uid, 'u:' || m.uid, 'v:' || v.vid) AS who, v.day, v.sid
+             FROM visits v LEFT JOIN m ON m.vid = v.vid WHERE ${REAL} AND (v.uid IS NOT NULL OR v.vid IS NOT NULL)),
+       dd AS (SELECT who, day, ROW_NUMBER() OVER (PARTITION BY who ORDER BY day) AS rn FROM (SELECT DISTINCT who, day FROM p)),
+       g AS (SELECT who, MAX(CASE WHEN rn = 1 THEN day END) AS d0, MAX(CASE WHEN rn = 2 THEN day END) AS nxt FROM dd WHERE rn <= 2 GROUP BY who),
+       fg AS (SELECT p.who, r.game, MIN(r.at) AS at FROM p JOIN rounds r ON r.sid = p.sid WHERE r.started = 1 GROUP BY p.who),
+       x AS (SELECT g.d0, fg.game, julianday(g.nxt) - julianday(g.d0) AS gap FROM g JOIN fg ON fg.who = g.who)`;
+  const all = async (sql: string, ...a: string[]) => (await db.prepare(sql).bind(today, ...a).all<ReturnRow>()).results ?? [];
+  const [byDay, byGame, total] = await Promise.all([
+    all(`${x} SELECT d0 AS k, COUNT(*) AS n, ${cols} FROM x WHERE d0 >= date(?1, '-13 days') GROUP BY d0 ORDER BY d0 DESC`),
+    all(`${x} SELECT game AS k, COUNT(*) AS n, ${cols} FROM x WHERE d0 >= date(?1, '-90 days') GROUP BY game HAVING n >= 5 ORDER BY n DESC LIMIT 20`),
+    all(`${x} SELECT 'all' AS k, COUNT(*) AS n, ${cols} FROM x`),
+    // `since` is kept for a later per-period view; the windows above don't depend on the page's period
+  ]).catch(() => [[], [], []] as ReturnRow[][]);
+  void since;
+  return { byDay, byGame, total: total[0] ?? null };
 }
 
 /* ---------------------------------------------------- one game, countries, one country (approved boards 13–16) */

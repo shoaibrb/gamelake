@@ -37,6 +37,8 @@ export type HomeStrings = {
     title: string;
     mostPlayed: string;
     play: string;
+    /** On a spotlight game that needs a second person (pinned in the admin): opens its invite step. */
+    friend: string;
     more: string;
     mins: (n: number) => string;
   };
@@ -86,6 +88,7 @@ export const homeStrings: Record<Locale, HomeStrings> = {
       title: "Pick a game. You're playing in one tap.",
       mostPlayed: "MOST PLAYED THIS WEEK",
       play: "Play now",
+      friend: "Play a friend",
       more: "Or start one of these",
       mins: (n) => `about ${n} min`,
     },
@@ -133,6 +136,7 @@ export const homeStrings: Record<Locale, HomeStrings> = {
       title: "Elige un juego. Un toque y ya estás jugando.",
       mostPlayed: "LO MÁS JUGADO ESTA SEMANA",
       play: "Jugar ahora",
+      friend: "Jugar con un amigo",
       more: "O empieza uno de estos",
       mins: (n) => `unos ${n} min`,
     },
@@ -180,6 +184,7 @@ export const homeStrings: Record<Locale, HomeStrings> = {
       title: "Escolha um jogo. Um toque e você já está jogando.",
       mostPlayed: "O MAIS JOGADO DA SEMANA",
       play: "Jogar agora",
+      friend: "Jogar com um amigo",
       more: "Ou comece um destes",
       mins: (n) => `cerca de ${n} min`,
     },
@@ -227,6 +232,7 @@ export const homeStrings: Record<Locale, HomeStrings> = {
       title: "Bir oyun seç. Tek dokunuşla oyundasın.",
       mostPlayed: "BU HAFTA EN ÇOK OYNANAN",
       play: "Hemen oyna",
+      friend: "Arkadaşınla oyna",
       more: "Ya da bunlardan birini başlat",
       mins: (n) => `yaklaşık ${n} dk`,
     },
@@ -274,6 +280,7 @@ export const homeStrings: Record<Locale, HomeStrings> = {
       title: "Choisissez un jeu. Une touche et vous jouez.",
       mostPlayed: "LE PLUS JOUÉ CETTE SEMAINE",
       play: "Jouer",
+      friend: "Jouer avec un ami",
       more: "Ou lancez l'un de ceux-ci",
       mins: (n) => `environ ${n} min`,
     },
@@ -321,6 +328,7 @@ export const homeStrings: Record<Locale, HomeStrings> = {
       title: "Such dir ein Spiel aus. Ein Tipp und du spielst.",
       mostPlayed: "DIESE WOCHE AM MEISTEN GESPIELT",
       play: "Jetzt spielen",
+      friend: "Mit Freunden spielen",
       more: "Oder starte eins von diesen",
       mins: (n) => `etwa ${n} Min.`,
     },
@@ -368,6 +376,7 @@ export const homeStrings: Record<Locale, HomeStrings> = {
       title: "Scegli un gioco. Un tocco e stai già giocando.",
       mostPlayed: "IL PIÙ GIOCATO DELLA SETTIMANA",
       play: "Gioca ora",
+      friend: "Sfida un amico",
       more: "Oppure inizia uno di questi",
       mins: (n) => `circa ${n} min`,
     },
@@ -415,6 +424,7 @@ export const homeStrings: Record<Locale, HomeStrings> = {
       title: "Wybierz grę. Jedno dotknięcie i już grasz.",
       mostPlayed: "NAJCZĘŚCIEJ GRANA W TYM TYGODNIU",
       play: "Graj teraz",
+      friend: "Zagraj ze znajomym",
       more: "Albo zacznij jedną z tych",
       mins: (n) => `ok. ${n} min`,
     },
@@ -462,6 +472,7 @@ export const homeStrings: Record<Locale, HomeStrings> = {
       title: "Kies een spel. Eén tik en je speelt.",
       mostPlayed: "DEZE WEEK HET MEEST GESPEELD",
       play: "Nu spelen",
+      friend: "Speel tegen een vriend",
       more: "Of begin met een van deze",
       mins: (n) => `ongeveer ${n} min`,
     },
@@ -509,6 +520,7 @@ export const homeStrings: Record<Locale, HomeStrings> = {
       title: "Välj ett spel. Ett tryck så spelar du.",
       mostPlayed: "MEST SPELAT DEN HÄR VECKAN",
       play: "Spela nu",
+      friend: "Spela mot en vän",
       more: "Eller börja med något av de här",
       mins: (n) => `cirka ${n} min`,
     },
@@ -556,6 +568,7 @@ export const homeStrings: Record<Locale, HomeStrings> = {
       title: "ゲームを選ぶだけ。ワンタップで遊べます。",
       mostPlayed: "今週いちばん遊ばれたゲーム",
       play: "今すぐ遊ぶ",
+      friend: "友だちと遊ぶ",
       more: "こちらもすぐ遊べます",
       mins: (n) => `約${n}分`,
     },
@@ -603,6 +616,7 @@ export const homeStrings: Record<Locale, HomeStrings> = {
       title: "게임을 고르세요. 한 번 누르면 바로 시작해요.",
       mostPlayed: "이번 주 가장 많이 한 게임",
       play: "지금 플레이",
+      friend: "친구와 플레이",
       more: "아니면 이 중 하나를 시작해 보세요",
       mins: (n) => `약 ${n}분`,
     },

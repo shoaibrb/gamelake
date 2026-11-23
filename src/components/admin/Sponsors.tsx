@@ -14,6 +14,7 @@ import { AdvertiseBody, type AdvertiseData, type GameNames } from "../AdvertiseB
 import { Drop, Switch, SwitchRow } from "./Controls";
 import { useCanExport } from "./exportAccess";
 import s from "../admin.module.css";
+import { DrawerBack } from "./DrawerBack";
 
 type Pic = { key: string; v: number };
 type Sponsor = { id: string; name: string; link: string; label: string; tag?: string; line?: string; contact?: string; logo?: Pic };
@@ -221,6 +222,7 @@ function SponsorSheet({ v, sponsor, onClose, onSaved }: { v: State; sponsor: Spo
   return (
     <div className={s.scrim} onClick={onClose}>
       <form className={`${s.drawer} ${s.sheetForm}`} onClick={(e) => e.stopPropagation()} onSubmit={save} aria-label={sponsor ? `Edit ${sponsor.name}` : "New sponsor"}>
+        <DrawerBack onClose={onClose} label="Sponsors" />
         <div className={s.sheetHead}>
           <h2>{sponsor ? sponsor.name : "New sponsor"}</h2>
           <button type="button" className={s.iconBtn} aria-label="Close" onClick={onClose}>

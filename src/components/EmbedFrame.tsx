@@ -83,7 +83,8 @@ export function EmbedFrame({ game, variants }: { game: Game; variants: Record<Lo
     fetch("/api/embed", {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ game: game.id, host: h, ancestors: f.ancestors }),
+      // ref: what the page itself let through; empty while ancestorOrigins names a site = a site hiding its address
+      body: JSON.stringify({ game: game.id, host: h, ancestors: f.ancestors, ref: document.referrer || null }),
       keepalive: true,
     })
       .then((r) => r.json() as Promise<{ blocked?: boolean }>)

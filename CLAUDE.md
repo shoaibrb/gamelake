@@ -2319,6 +2319,31 @@ Off = `functions/advertise/_middleware.ts` serves the 404 page and `/api/adverti
 (`advertiseStats`), hidden entirely below `FLOOR` (1,000 players), big ones rounded DOWN (`floorTo2`); cached an hour. The contact form
 only builds a mailto to hello@gamelake.com, so nothing typed is stored. Not in the sitemap.
 
+Admin upgrades (23 Nov 2026, Shoaib approved the recommendations):
+- Phones: every admin drawer (player, player activity, chat case file, export report, sponsor form) starts with `DrawerBack`
+  (`admin/DrawerBack.tsx`): a sticky Back bar under the status bar, and the phone's Back gesture closes the drawer instead of
+  leaving the admin (one shared history entry, `useDrawerBack`). New drawers use it too. On phones a tap on a game in Games opens
+  its detail page (the side panel sat far below the list). `.adminMain` pads for the iPhone status bar.
+- Account tools (perm `accounts`: owners, staff only when ticked; `AccountTools.tsx` in the player drawer): one-time password link
+  (`pass_resets`, token SHA-256 only, 24 h, one use, a new one replaces the old; the player opens `/reset-password/#t=…`,
+  `ResetPassword.tsx`, 12 locales, POST `reset/check` then `reset` (rate-limited), which signs out every other device and signs this one
+  in), score edits (pencil in Recent games, `players/<id>/scores/<sid>` PATCH), give XP (up only: devices keep the highest XP; the week's
+  base moves with it so weekly boards don't count it), badges (`ach[id]`) and rewards (`ach["gift:<kind>:<id>"]`, read by `owns` in
+  rewards.ts). Profile PUT keeps the stored XP and `ach` (`keepGrown`) so a device holding an older copy can't wipe a grant. Every use
+  goes to `admin_log` (shown in the drawer; deleted with the account). Nobody ever sees or types a player's password.
+- Home spotlight: Admin › Home spotlight may pin ANY game (`anyGame`); the automatic pick stays solo-only. A pinned game that needs a
+  friend (`SpotGame.duo`) shows "Play a friend" (`homeStrings.spot.friend`) and links `?play=invite`. The card is a skeleton
+  (`gl-shimmer`) until /api/config answers (3.5 s at most, then the build-time pick), so the big game never shows one game and jumps
+  to another.
+- Developers › Game submissions is a review queue: status tabs with counts (New first), one line per game, 25 a page, search,
+  a line opens in place (links, Reply mailto, private `note`, Start review / Accept / Decline; `reviewed_at`).
+- Players and returns › "Do they come back?": players only, by first visit day (14 days) or first game (90 days, 5+), back within 1/3/7/30
+  days (`returns` in server/insights.ts); a window that hasn't ended shows "running", never 0%. A browser that later signed in counts as
+  that account (vid → uid map), so pre-sign-in visits no longer look like a different person who never came back.
+- Embeds: `embed_sites.how` = ref | hidden (the page hid its Referer, `location.ancestorOrigins` named it) | copy (our files on another
+  host: `src/lib/copySeen.ts` sends one image GET to `/api/copyseen?h=`, game `_copy`). The admin Embeds page rework (mockup canvas
+  https://claude.ai/artifact/Vxa6E5i9KKbpqyvFNYc27F) waits for Shoaib's OK.
+
 ## Ads on guide pages and Google's consent banner (20 Nov 2026)
 Shoaib: ads ONLY on guide pages (en /guides/ and every translated guide path); never on the home page, game pages, inside games, in
 embeds or the app; no rewarded/full-screen (H5 Games) ads for now. Approved canvas "GameLake guide ads and consent banner"

@@ -84,10 +84,10 @@ export function HomeView({ locale }: { locale: Locale }) {
   }));
   const genreNames = Object.fromEntries(GENRES.filter((x) => items.some((i) => i.genre === x.id)).map((x) => [x.id, x.name[locale]]));
   const genreCat = Object.fromEntries(GENRES.map((x) => [x.id, x.category])) as Record<string, Category>;
-  // the spotlight's games: every game one person can start alone, in this page's language (Admin › Home spotlight picks among them)
+  // the spotlight's games, in this page's language: Admin › Home spotlight may pin any game; the automatic pick takes only
+  // the ones one person can start alone (`solo`)
   const spotInfo: Record<string, SpotGame> = Object.fromEntries(
     games
-      .filter((g) => soloGame(g.id))
       .map((g) => [
         g.id,
         {
@@ -96,6 +96,7 @@ export function HomeView({ locale }: { locale: Locale }) {
           cover: coverUrl(g.art),
           alt: coverAlt(locale, g.name[locale]),
           kind: g.category === "board" ? t.nav.board : categoryNames[g.category][locale],
+          ...(soloGame(g.id) ? {} : { duo: true }),
         },
       ]),
   );

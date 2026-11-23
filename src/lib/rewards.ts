@@ -232,6 +232,8 @@ export function cleanSponsored(raw: unknown): Record<string, SponsoredReward> {
 export type Earned = { level: number; ach: Record<string, unknown> | null | undefined; ev?: EventDays | null; sp?: Record<string, SponsoredReward> | null };
 
 export function owns(r: Reward, e: Earned): boolean {
+  // given by an owner in Admin › Accounts (kept with the badges so every device and the server see it)
+  if (e.ach?.[`gift:${r.kind}:${r.id}`]) return true;
   const u = r.unlock;
   if ("start" in u) return true;
   if ("level" in u) return e.level >= u.level;

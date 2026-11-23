@@ -11,9 +11,12 @@ export function soloGame(id: string): boolean {
   return !!g && g.category !== "couples" && !TWO_PLUS.has(id);
 }
 
+/** Any game on the site: what the admin may pin in the spotlight (games that need a friend show "Play with a friend"). */
+export const anyGame = (id: string) => games.some((x) => x.id === id);
+
 export const HOME_EMPTY: HomeSetting = { v: 1, rules: [] };
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
-const known = (id: unknown): id is string => typeof id === "string" && soloGame(id);
+const known = (id: unknown): id is string => typeof id === "string" && anyGame(id);
 
 /** Checks what the admin sends. Returns the clean setting or an error code. */
 export function cleanHome(raw: unknown): HomeSetting | string {

@@ -9,6 +9,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { useCanExport } from "./exportAccess";
 import s from "./insights.module.css";
+import { DrawerBack } from "./DrawerBack";
 
 export type Section = {
   id: string;
@@ -97,6 +98,7 @@ export function useReport({ title, sections, range, csv, file }: { title: string
   const sheet: ReactNode = canExport && open && (
     <div className={s.scrim} onClick={() => setOpen(false)}>
       <aside className={`${s.drawer} ${s.exportSheet}`} onClick={(e) => e.stopPropagation()} aria-label="Export report" role="dialog" aria-modal="true">
+        <DrawerBack onClose={() => setOpen(false)} title="Export report" />
         <button type="button" className={s.close} onClick={() => setOpen(false)} aria-label="Close">
           ✕
         </button>

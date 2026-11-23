@@ -9,9 +9,13 @@
  * "export" is not a section: it allows taking data out of the admin (report PDFs and CSVs, printing a chat case file,
  * sponsor report PDFs and share links). Shoaib, 21 Nov 2026: off for everyone unless an owner ticks it for that person;
  * no role preset includes it, and without it the admin hides those buttons and prints blank.
+ *
+ * "accounts" (23 Nov 2026, Shoaib: owners can change passwords, edit scores and give rewards/badges) is the same kind: owners
+ * have it, nobody else unless an owner ticks it. It opens the account tools in a player's drawer (one-time password link,
+ * score edits, XP, badges, rewards), every use written to `admin_log`. Its API paths sit under players/ and check it again.
  */
 
-export const PERMS = ["overview", "players", "scores", "developers", "contributions", "ads", "sponsors", "staff", "health", "moderation", "mail", "home", "export"] as const;
+export const PERMS = ["overview", "players", "scores", "developers", "contributions", "ads", "sponsors", "staff", "health", "moderation", "mail", "home", "export", "accounts"] as const;
 export type Perm = (typeof PERMS)[number];
 export type Role = "owner" | "admin" | "moderator";
 export type Staff = { role: Role; perms: Perm[] };

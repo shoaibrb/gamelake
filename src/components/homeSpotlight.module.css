@@ -233,3 +233,20 @@
     transition: background-color 150ms, filter 150ms;
   }
 }
+
+/* skeleton while /api/config decides the games (same boxes as the real card, so nothing jumps when it arrives) */
+.skLine {
+  display: block;
+  height: 24px;
+  border-radius: var(--radius-sm);
+}
+.skPlay {
+  display: block;
+  min-height: 52px;
+  border-radius: var(--radius-md);
+}
+.skItem {
+  display: block;
+  min-height: 68px;
+  border-radius: var(--radius-lg);
+}
