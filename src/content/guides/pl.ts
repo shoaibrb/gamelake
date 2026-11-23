@@ -164,6 +164,28 @@ const pl: GuideSet = {
         ["Czy mogę grać w łańcuch słów online ze znajomymi?", "Tak. Na karcie startowej wybierz Online, aby otworzyć stół i wysłać znajomym link, albo wybierz Szybka gra, żeby zagrać z kimś, kto gra w twoim języku. Od 2 do 4 osób gra po kolei; gdy skończy ci się czas albo się poddasz, odpadasz, a wygrywa ostatnia osoba w grze. Hops zajmuje wolne miejsca."],
       ],
     },
+    colorbynumber: {
+      intro:
+        "Graj za darmo w kolorowanki z numerami: wybierz kolor, pomaluj każde pole z jego numerem i patrz, jak pojawia się obrazek. 25 obrazków narysowanych dla GameLake w trzech rozmiarach, nowy obrazek codziennie i tryb, w którym nawet cztery osoby malują jeden obrazek razem.",
+      howTo: [
+        "Wybierz rozmiar na karcie startowej (20, 32 albo 48 pól na bok) i obrazek z galerii albo naciśnij Zacznij malować.",
+        "Dotknij koloru. Jego pola rozjaśnią się delikatnym odcieniem, żeby łatwo je znaleźć.",
+        "Dotknij pola z tym numerem, żeby je pomalować, albo przeciągnij po całym fragmencie. Kolor przyjmują tylko pola z właściwym numerem.",
+        "Gdy kolor się skończy, wybierze się następny. Pomaluj wszystkie pola, żeby skończyć obrazek.",
+      ],
+      tips: [
+        "Przeciągaj wzdłuż rzędów: jeden ruch maluje wszystkie pasujące pola pod palcem i pomija resztę.",
+        "Rozsuń palce, użyj kółka albo klawiszy + i -, żeby przybliżyć duże obrazki 48 × 48; klawisze 1–9 wybierają kolory.",
+        "Brakuje ostatnich pól? Dotknij Hopsa: wskaże najbliższe i pokaże je na ekranie.",
+        "Postęp zapisuje się przy każdym obrazku, więc możesz zostawić jeden w połowie i wrócić później.",
+      ],
+      faq: [
+        ["Jak działają kolorowanki z numerami?", "Każde pole obrazka ma numer, a każdy numer to kolor z listy. Wybierz kolor, pomaluj wszystkie jego pola, a obrazek pojawi się w miarę wypełniania kolorów."],
+        ["Czy to jest darmowe?", "Tak. Wszystkie obrazki i rozmiary są za darmo, bez konta i bez pobierania, na telefonie lub komputerze."],
+        ["Czy mogę malować ze znajomymi?", "Tak. Wybierz Malujcie razem, wyślij link i nawet cztery osoby malują ten sam obrazek naraz, każda swoim pędzlem i kursorem, który widzą inni. Na wolnych miejscach maluje Hops."],
+        ["Czy jest obrazek dnia?", "Tak. Każdego dnia wszyscy dostają ten sam obrazek w rozmiarze Normalnym. Skończ go, żeby utrzymać codzienną serię."],
+      ],
+    },
     stop: {
       intro:
         "Zagraj w Państwa Miasta online za darmo: jedna litera, osiem kategorii i wyścig, kto pierwszy wypełni wszystko. Wpisz państwo, miasto, zwierzę i resztę na tę literę, a potem naciśnij STOP przed innymi. Z Hopsem na poziomie Łatwym, Normalnym albo Trudnym, z literą dnia albo online z 2–8 znajomymi.",

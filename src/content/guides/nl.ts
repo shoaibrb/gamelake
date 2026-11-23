@@ -163,6 +163,28 @@ const nl: GuideSet = {
         ["Kan ik woordketting online spelen met vrienden?", "Ja. Tik op Online op de startkaart om een tafel te openen en je vrienden de link te sturen, of gebruik Snel spelen om iemand te treffen die in jouw taal speelt. 2 tot 4 mensen zijn om de beurt; is je tijd op of geef je op, dan lig je eruit, en wie als laatste over is wint. Hops neemt lege plekken in."],
       ],
     },
+    colorbynumber: {
+      intro:
+        "Speel gratis kleuren op nummer online: kies een kleur, kleur elk vakje met dat nummer en zie de plaat verschijnen. 25 platen getekend voor GameLake in drie maten, elke dag een nieuwe plaat en een modus waarin tot vier vrienden samen dezelfde plaat kleuren.",
+      howTo: [
+        "Kies op de startkaart een maat (20, 32 of 48 vakjes per kant) en een plaat uit de galerij, of druk op Begin met kleuren.",
+        "Tik op een kleur. De vakjes ervan lichten zacht op zodat je ze vindt.",
+        "Tik op een vakje met dat nummer om het te kleuren, of sleep over een heel stuk. Alleen vakjes met het juiste nummer krijgen de kleur.",
+        "Is een kleur af, dan wordt de volgende voor je gekozen. Kleur alle vakjes om de plaat af te maken.",
+      ],
+      tips: [
+        "Sleep langs de rijen: één veeg kleurt alle juiste vakjes onder je vinger en slaat de rest over.",
+        "Knijp, gebruik het scrollwiel of de toetsen + en - om in te zoomen op de grote platen van 48 × 48; de toetsen 1 tot 9 kiezen kleuren.",
+        "Mis je nog een paar vakjes? Tik op Hops: hij wijst het dichtstbijzijnde aan en brengt het in beeld.",
+        "Je voortgang wordt bij elke plaat bewaard, dus je kunt er een half af laten en later verdergaan.",
+      ],
+      faq: [
+        ["Hoe werkt kleuren op nummer?", "Elk vakje van de plaat heeft een nummer en elk nummer is een kleur in de lijst. Kies een kleur, kleur alle vakjes met dat nummer en de plaat verschijnt terwijl de kleuren zich vullen."],
+        ["Is het gratis?", "Ja. Alle platen en maten zijn gratis, zonder account en zonder download, op telefoon of computer."],
+        ["Kan ik samen met vrienden kleuren?", "Ja. Kies Samen kleuren, stuur de link en tot vier mensen kleuren tegelijk dezelfde plaat, ieder met een penseel en een cursor die de anderen zien. Op lege plekken kleurt Hops mee."],
+        ["Is er een plaat van de dag?", "Ja. Iedereen krijgt elke dag dezelfde plaat in de maat Normaal. Maak hem af om je dagelijkse reeks vast te houden."],
+      ],
+    },
     stop: {
       intro:
         "Speel het categorieënspel gratis online: één letter, acht categorieën en een race om ze allemaal te vullen. Schrijf een land, een stad, een dier en meer met die beginletter en druk op STOP voor iemand anders dat doet. Tegen Hops op Makkelijk, Normaal of Moeilijk, met de letter van vandaag of online met 2 tot 8 vrienden.",

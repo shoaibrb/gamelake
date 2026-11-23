@@ -163,6 +163,28 @@ const it: GuideSet = {
         ["Posso giocare a catena di parole online con gli amici?", "Sì. Tocca Online sulla scheda iniziale per aprire un tavolo e mandare il link agli amici, oppure usa Partita veloce per giocare con qualcuno che gioca nella tua lingua. Da 2 a 4 persone giocano a turno; se finisci il tempo o ti arrendi sei fuori, e vince l’ultimo rimasto. Hops prende i posti liberi."],
       ],
     },
+    colorbynumber: {
+      intro:
+        "Gioca gratis a colorare con i numeri: scegli un colore, colora ogni casella con il suo numero e guarda apparire il disegno. 25 disegni creati per GameLake in tre misure, un disegno nuovo ogni giorno e una modalità per colorare lo stesso disegno con un massimo di quattro amici.",
+      howTo: [
+        "Scegli una misura nella scheda iniziale (20, 32 o 48 caselle per lato) e un disegno dalla galleria, oppure premi Inizia a colorare.",
+        "Tocca un colore. Le sue caselle si illuminano di una tinta tenue così le trovi subito.",
+        "Tocca una casella con quel numero per colorarla, oppure trascina su tutta una zona. Prendono il colore solo le caselle con il numero giusto.",
+        "Quando un colore è finito, viene scelto il successivo. Colora tutte le caselle per finire il disegno.",
+      ],
+      tips: [
+        "Trascina lungo le righe: un solo gesto colora tutte le caselle giuste sotto il dito e salta le altre.",
+        "Pizzica, usa la rotella o i tasti + e - per ingrandire i disegni grandi da 48 × 48; i tasti da 1 a 9 scelgono i colori.",
+        "Ti mancano le ultime caselle? Tocca Hops: ti indica la più vicina e la porta in vista.",
+        "I progressi restano salvati su ogni disegno, quindi puoi lasciarne uno a metà e tornarci dopo.",
+      ],
+      faq: [
+        ["Come funziona colorare con i numeri?", "Ogni casella del disegno ha un numero e ogni numero è un colore della lista. Scegli un colore, colora tutte le sue caselle e il disegno appare man mano che i colori si riempiono."],
+        ["È gratis?", "Sì. Tutti i disegni e tutte le misure sono gratuiti, senza account né download, su telefono o computer."],
+        ["Posso colorare con gli amici?", "Sì. Scegli Colorare insieme, manda il link e fino a quattro persone colorano lo stesso disegno insieme, ognuna con il suo pennello e un cursore che gli altri vedono. Nei posti vuoti colora Hops."],
+        ["C'è un disegno del giorno?", "Sì. Ogni giorno tutti ricevono lo stesso disegno in misura Normale. Finiscilo per tenere viva la tua serie giornaliera."],
+      ],
+    },
     stop: {
       intro:
         "Gioca a Nomi Cose Città online gratis: una lettera, otto categorie e una sfida a riempirle tutte. Scrivi un paese, una città, un animale e altro che iniziano con la lettera, poi premi STOP prima degli altri. Contro Hops in Facile, Normale o Difficile, con la lettera del giorno o online con 2-8 amici.",

@@ -164,6 +164,28 @@ const de: GuideSet = {
         ["Kann ich Wortkette online mit Freunden spielen?", "Ja. Tippe auf der Startkarte auf Online, um einen Tisch zu öffnen und deinen Freunden den Link zu schicken, oder nutze Schnelles Spiel, um jemanden zu treffen, der in deiner Sprache spielt. 2 bis 4 Personen sind abwechselnd dran; läuft deine Zeit ab oder gibst du auf, bist du raus, und wer zuletzt übrig ist, gewinnt. Hops setzt sich auf freie Plätze."],
       ],
     },
+    colorbynumber: {
+      intro:
+        "Spiel Malen nach Zahlen kostenlos online: Wähle eine Farbe, male jedes Feld mit ihrer Zahl aus und sieh zu, wie das Bild entsteht. 25 Bilder, für GameLake gezeichnet, in drei Größen, jeden Tag ein neues Bild und ein Modus, in dem bis zu vier Freunde dasselbe Bild zusammen malen.",
+      howTo: [
+        "Wähle auf der Startkarte eine Größe (20, 32 oder 48 Felder pro Seite) und ein Bild aus der Galerie, oder drück Losmalen.",
+        "Tipp auf eine Farbe. Ihre Felder leuchten in einem zarten Ton, damit du sie findest.",
+        "Tipp auf ein Feld mit dieser Zahl, um es zu malen, oder zieh über eine ganze Fläche. Nur Felder mit der richtigen Zahl nehmen die Farbe an.",
+        "Ist eine Farbe fertig, wird die nächste für dich gewählt. Mal jedes Feld aus, um das Bild zu vollenden.",
+      ],
+      tips: [
+        "Zieh entlang der Reihen: Ein Wisch malt alle passenden Felder unter deinem Finger und lässt den Rest aus.",
+        "Spreiz zwei Finger, nutz das Mausrad oder die Tasten + und -, um die großen 48 × 48-Bilder zu vergrößern; die Tasten 1 bis 9 wählen Farben.",
+        "Die letzten Felder fehlen? Tipp auf Hops: Er zeigt auf das nächste und holt es ins Bild.",
+        "Dein Fortschritt wird bei jedem Bild gespeichert. Du kannst eins halb fertig lassen und später weitermalen.",
+      ],
+      faq: [
+        ["Wie funktioniert Malen nach Zahlen?", "Jedes Feld im Bild hat eine Zahl, und jede Zahl ist eine Farbe in der Liste. Wähl eine Farbe, mal alle Felder mit ihrer Zahl aus, und das Bild entsteht, während sich die Farben füllen."],
+        ["Ist es kostenlos?", "Ja. Alle Bilder und Größen sind kostenlos, ohne Konto und ohne Download, auf Handy oder Computer."],
+        ["Kann ich mit Freunden malen?", "Ja. Wähl Zusammen malen, schick den Link, und bis zu vier Leute malen gleichzeitig dasselbe Bild, jeder mit einem Pinsel und einem Zeiger, den die anderen sehen. Auf leeren Plätzen malt Hops mit."],
+        ["Gibt es ein Bild des Tages?", "Ja. Alle bekommen jeden Tag dasselbe Bild in der Größe Normal. Mal es fertig, um deine tägliche Serie zu halten."],
+      ],
+    },
     stop: {
       intro:
         "Spiel Stadt Land Fluss online und kostenlos: ein Buchstabe, acht Kategorien und ein Wettlauf, sie alle zu füllen. Schreib ein Land, eine Stadt, ein Tier und mehr mit diesem Anfangsbuchstaben und drück STOPP, bevor es jemand anders tut. Gegen Hops auf Leicht, Normal oder Schwer, mit dem Buchstaben des Tages oder online mit 2 bis 8 Freunden.",

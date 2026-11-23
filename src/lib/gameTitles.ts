@@ -311,6 +311,57 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "끝말잇기를 무료로 즐겨요. 두음법칙도 되고, 홉스와 세 난이도로 겨루거나 친구들과 한 기기로, 오늘의 끝말잇기까지. 설치 없이 바로.",
     },
   },
+  // Color by Number (23 Nov 2026): US color by number 75K KD 41, JP 塗り絵 44K KD 9, FR coloriage magique 28K KD 0, BR jogo de pintar 7.3K
+  colorbynumber: {
+    en: {
+      title: "Color by Number: Free Online Coloring Game",
+      description: "Play color by number free online: 25 pictures in three sizes, a new picture every day, and paint together with up to 4 friends. No download.",
+    },
+    es: {
+      title: "Colorear por números online gratis",
+      description: "Colorea por números gratis: 25 dibujos en tres tamaños, un dibujo nuevo cada día y pinta con hasta 4 amigos online. Sin descargas.",
+    },
+    pt: {
+      title: "Jogo de Pintar por Números: grátis online",
+      description: "Jogo de pintar grátis: escolha a cor, pinte os números e veja o desenho surgir. 25 desenhos, um novo por dia e pinte com até 4 amigos.",
+    },
+    tr: {
+      title: "Sayılarla Boyama: Ücretsiz Online Oyna",
+      description: "Sayılarla boyamayı ücretsiz oyna: üç boyutta 25 resim, her gün yeni bir resim ve en çok 4 arkadaşla birlikte boyama. İndirme yok.",
+    },
+    fr: {
+      title: "Coloriage magique en ligne : gratuit",
+      description: "Coloriage magique gratuit en ligne : choisis la couleur, colorie les numéros et le dessin apparaît. 25 dessins, un nouveau chaque jour, à plusieurs.",
+    },
+    de: {
+      title: "Malen nach Zahlen online: kostenlos",
+      description: "Malen nach Zahlen kostenlos online: 25 Bilder in drei Größen, jeden Tag ein neues Bild und zusammen malen mit bis zu 4 Freunden. Ohne Download.",
+    },
+    it: {
+      title: "Colora con i numeri online gratis",
+      description: "Colora con i numeri gratis: 25 disegni in tre misure, un disegno nuovo ogni giorno e colora insieme fino a 4 amici. Senza download.",
+    },
+    pl: {
+      title: "Kolorowanki online z numerami: za darmo",
+      description: "Kolorowanki online za darmo: wybierz kolor, maluj numery i odkryj obrazek. 25 obrazków w trzech rozmiarach, nowy codziennie, malowanie z 4 osobami.",
+    },
+    nl: {
+      title: "Kleuren op nummer: gratis online kleurplaten",
+      description: "Kleuren op nummer gratis online: 25 platen in drie maten, elke dag een nieuwe plaat en samen kleuren met tot 4 vrienden. Zonder download.",
+    },
+    sv: {
+      title: "Måla efter nummer: gratis online",
+      description: "Måla efter nummer gratis online: 25 bilder i tre storlekar, en ny bild varje dag och måla tillsammans med upp till 4 vänner. Ingen nedladdning.",
+    },
+    ja: {
+      title: "塗り絵：無料で遊べるオンライン塗り絵ゲーム",
+      description: "無料のオンライン塗り絵。色を選んで番号のマスを塗ると絵が完成します。25枚の絵を3つの大きさで、毎日の一枚、友だち4人までいっしょに塗れます。",
+    },
+    ko: {
+      title: "숫자 색칠하기: 무료 온라인 색칠 게임",
+      description: "무료 온라인 숫자 색칠하기. 색을 고르고 번호 칸을 칠하면 그림이 나타나요. 그림 25장, 매일 새 그림, 친구 최대 4명과 함께 칠하기.",
+    },
+  },
   // Stop! (23 Nov 2026): US categories game 12K KD 24, BR stop online 8.9K, DE stadt land fluss online 3.4K, TR isim şehir 2.8K
   stop: {
     en: {

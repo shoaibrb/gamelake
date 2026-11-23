@@ -1059,6 +1059,16 @@ export const SCENES: Record<string, Scene> = {
       ["rings", 94, 12, 90, 0, 0.05],
     ],
   },
+  // Color by Number: warm studio paper, faint rings of paint at two corners
+  colorbynumber: {
+    c: ["#f6f1e6", "#efe7d6", "#e7dcc6"],
+    ink: "#c9a27a",
+    a: 0.07,
+    marks: [
+      ["rings", 6, 88, 110, 0],
+      ["rings", 94, 10, 80, 0, 0.05],
+    ],
+  },
   // Word Chain: hanji paper, faint rings of ink at two corners
   wordchain: {
     c: ["#f8efdc", "#ead9b6", "#dcc69b"],

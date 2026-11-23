@@ -512,6 +512,30 @@ export const games: Game[] = [
     },
   },
   {
+    id: "colorbynumber",
+    art: "colorbynumber",
+    category: "puzzle",
+    daily: true,
+    // Ahrefs 22 Nov 2026: US color by number 75K KD 41 (coloring games 9.9K); JP 塗り絵 44K KD 9; FR coloriage magique 28K KD 0
+    // (+ coloriage en ligne 1.8K KD 9); BR jogo de pintar 7.3K KD 20 (+ jogo de colorir 1.7K); PL kolorowanki online 1.7K KD 1
+    name: { en: "Color by Number", es: "Colorear por Números", pt: "Jogo de Pintar", tr: "Sayılarla Boyama", fr: "Coloriage Magique", de: "Malen nach Zahlen", it: "Colora con i Numeri", pl: "Kolorowanki", nl: "Kleuren op Nummer", sv: "Måla efter Nummer", ja: "塗り絵", ko: "숫자 색칠하기" },
+    slug: { en: "color-by-number", es: "colorear-por-numeros", pt: "jogo-de-pintar", tr: "sayilarla-boyama", fr: "coloriage-magique", de: "malen-nach-zahlen", it: "colora-con-i-numeri", pl: "kolorowanki-online", nl: "kleuren-op-nummer", sv: "mala-efter-nummer", ja: "nurie", ko: "color-by-number" },
+    blurb: {
+      en: "Pick a colour and fill in its numbers until the picture appears. 25 pictures in three sizes, a new one every day, or paint together.",
+      es: "Elige un color y rellena sus números hasta que aparezca el dibujo. 25 dibujos en tres tamaños, uno nuevo cada día o pinta en compañía.",
+      pt: "Escolha uma cor e pinte os números dela até o desenho aparecer. 25 desenhos em três tamanhos, um novo por dia, ou pinte junto.",
+      tr: "Bir renk seç, resim ortaya çıkana kadar o rengin numaralarını boya. Üç boyutta 25 resim, her gün yeni bir resim ya da birlikte boyama.",
+      fr: "Choisis une couleur et remplis ses numéros jusqu'à voir le dessin. 25 dessins en trois tailles, un nouveau chaque jour, ou à plusieurs.",
+      de: "Wähle eine Farbe und male ihre Zahlen aus, bis das Bild erscheint. 25 Bilder in drei Größen, jeden Tag ein neues, oder zusammen malen.",
+      it: "Scegli un colore e riempi i suoi numeri finché appare il disegno. 25 disegni in tre misure, uno nuovo ogni giorno, o colora in compagnia.",
+      pl: "Wybierz kolor i maluj jego numery, aż pojawi się obrazek. 25 obrazków w trzech rozmiarach, nowy codziennie albo malowanie razem.",
+      nl: "Kies een kleur en vul de nummers in tot de plaat verschijnt. 25 platen in drie maten, elke dag een nieuwe, of kleur samen.",
+      sv: "Välj en färg och fyll i dess nummer tills bilden syns. 25 bilder i tre storlekar, en ny varje dag, eller måla tillsammans.",
+      ja: "色を選んで番号のマスを塗ると、絵が浮かび上がります。3つの大きさで25枚、毎日の一枚、みんなで塗るモードも。",
+      ko: "색을 고르고 번호 칸을 칠하면 그림이 나타나요. 세 가지 크기의 그림 25장, 매일 새 그림, 함께 칠하기도 있어요.",
+    },
+  },
+  {
     id: "maze",
     art: "maze",
     category: "puzzle",

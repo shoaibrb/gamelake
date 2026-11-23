@@ -73,4 +73,4 @@ export const BOARD_TABS: Record<string, BoardTab[]> = {
 };
 
 /** Co-op games: the table names no winner, so there is no Online board of wins. */
-export const NO_ONLINE_BOARD = new Set(["duet", "heartstring", "cindercove", "huddleup", "seesaw", "escaperoom"]);
+export const NO_ONLINE_BOARD = new Set(["duet", "heartstring", "cindercove", "huddleup", "seesaw", "escaperoom", "colorbynumber"]);

@@ -166,6 +166,28 @@ const en: GuideSet = {
         ["Can I play word chain online with friends?", "Yes. Press Online on the start card to make a table and send your friends the link, or use Quick match to meet someone playing in your language. 2 to 4 people take turns; run out of time or give up and you are out, and the last one standing wins. Hops fills any empty seat."],
       ],
     },
+    colorbynumber: {
+      intro:
+        "Play Color by Number free online: pick a colour, fill in every square with its number and watch the picture appear. 25 pictures drawn for GameLake in three sizes, a new picture every day, and a mode where up to four friends paint the same picture together.",
+      howTo: [
+        "Pick a size on the start card (20, 32 or 48 squares a side) and a picture from the gallery, or press Start painting.",
+        "Tap a colour. Its squares light up in a soft tint so you can find them.",
+        "Tap a square with that number to paint it, or drag across a whole patch. Only squares with the right number take the colour.",
+        "When a colour is finished the next one is picked for you. Paint every square to finish the picture.",
+      ],
+      tips: [
+        "Drag along rows: a single sweep paints every matching square under your finger and skips the rest.",
+        "Pinch, scroll or use the + and - keys to zoom in on the big 48 × 48 pictures; number keys 1 to 9 pick colours.",
+        "Stuck on the last few squares? Tap Hops: he points at the nearest one and brings it into view.",
+        "Your progress is saved on every picture, so you can leave one half done and come back later.",
+      ],
+      faq: [
+        ["How does color by number work?", "Every square of the picture has a number, and every number is a colour in the list. Pick a colour, paint all the squares with its number, and the picture appears as the colours fill in."],
+        ["Is it free?", "Yes. Every picture and every size is free, with no account and no download, on phone or computer."],
+        ["Can I paint with friends?", "Yes. Choose Paint together, send the link, and up to four people paint one picture at once, each with a brush and a cursor the others can see. Hops paints along in empty seats."],
+        ["Is there a picture of the day?", "Yes. Everyone gets the same picture each day at the Normal size. Finish it to keep your daily streak going."],
+      ],
+    },
     stop: {
       intro:
         "Play the categories game free online: one letter, eight categories, and a race to fill them all. Write a country, a city, an animal and more that start with the letter, then hit STOP before anyone else. Play Hops on Easy, Normal or Hard, try the daily letter, or play 2 to 8 friends online.",

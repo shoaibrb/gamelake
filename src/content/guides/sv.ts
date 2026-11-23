@@ -163,6 +163,28 @@ const sv: GuideSet = {
         ["Kan jag spela ordkedja online med vänner?", "Ja. Tryck på Online på startkortet för att öppna ett bord och skicka länken till dina vänner, eller använd Snabbmatch för att möta någon som spelar på ditt språk. 2–4 personer turas om; får du slut på tid eller ger upp åker du ut, och den som är kvar sist vinner. Hops tar de tomma platserna."],
       ],
     },
+    colorbynumber: {
+      intro:
+        "Spela måla efter nummer gratis online: välj en färg, fyll varje ruta med dess nummer och se bilden växa fram. 25 bilder ritade för GameLake i tre storlekar, en ny bild varje dag och ett läge där upp till fyra vänner målar samma bild tillsammans.",
+      howTo: [
+        "Välj en storlek på startkortet (20, 32 eller 48 rutor i sida) och en bild i galleriet, eller tryck på Börja måla.",
+        "Tryck på en färg. Dess rutor lyser upp i en mild ton så att du hittar dem.",
+        "Tryck på en ruta med det numret för att måla den, eller dra över ett helt område. Bara rutor med rätt nummer tar färgen.",
+        "När en färg är klar väljs nästa åt dig. Måla alla rutor för att göra klart bilden.",
+      ],
+      tips: [
+        "Dra längs raderna: ett svep målar alla rätta rutor under fingret och hoppar över resten.",
+        "Nyp, använd scrollhjulet eller tangenterna + och - för att zooma in på de stora bilderna på 48 × 48; tangenterna 1–9 väljer färg.",
+        "Saknas de sista rutorna? Tryck på Hops: han pekar ut den närmaste och visar den.",
+        "Det du har målat sparas på varje bild, så du kan lämna en halvfärdig och fortsätta senare.",
+      ],
+      faq: [
+        ["Hur fungerar måla efter nummer?", "Varje ruta i bilden har ett nummer och varje nummer är en färg i listan. Välj en färg, måla alla rutor med dess nummer, så växer bilden fram när färgerna fylls i."],
+        ["Är det gratis?", "Ja. Alla bilder och storlekar är gratis, utan konto och utan nedladdning, på mobil eller dator."],
+        ["Kan jag måla med vänner?", "Ja. Välj Måla tillsammans, skicka länken, så målar upp till fyra personer samma bild samtidigt, var och en med sin pensel och en markör som de andra ser. På tomma platser målar Hops med."],
+        ["Finns det en dagens bild?", "Ja. Alla får samma bild varje dag i storleken Normal. Gör klart den för att hålla din dagliga svit vid liv."],
+      ],
+    },
     stop: {
       intro:
         "Spela kategorispelet gratis online: en bokstav, åtta kategorier och en kapplöpning om att fylla i allt. Skriv ett land, en stad, ett djur och mer som börjar på bokstaven och tryck STOPP innan någon annan gör det. Mot Hops på Lätt, Normal eller Svår, med dagens bokstav eller online med 2–8 vänner.",

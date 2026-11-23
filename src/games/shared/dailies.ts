@@ -72,6 +72,7 @@ export const DAILY_BITS = [
   "spotdiff",
   "hidden",
   "stop",
+  "colorbynumber",
 ] as const;
 
 /**

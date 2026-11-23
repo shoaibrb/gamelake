@@ -164,6 +164,28 @@ const tr: GuideSet = {
         ["Kelime zincirini arkadaşlarımla online oynayabilir miyim?", "Evet. Başlangıç kartında Çevrimiçi'ne bas, bir masa aç ve bağlantıyı arkadaşlarına gönder ya da kendi dilinde oynayan biriyle eşleşmek için Hızlı eşleşme'yi kullan. 2–4 kişi sırayla oynar; süren biter ya da pes edersen oyun dışı kalırsın, son kalan kazanır. Boş koltuklara Hops oturur."],
       ],
     },
+    colorbynumber: {
+      intro:
+        "Sayılarla boyamayı ücretsiz oyna: bir renk seç, numarası o renk olan her kareyi boya ve resmin ortaya çıkışını izle. GameLake için çizilmiş üç boyutta 25 resim, her gün yeni bir resim ve en çok dört arkadaşla aynı resmi birlikte boyama modu.",
+      howTo: [
+        "Başlangıç kartında bir boyut (kenarı 20, 32 ya da 48 kare) ve galeriden bir resim seç ya da Boyamaya başla'ya bas.",
+        "Bir renge dokun. O rengin kareleri kolayca bulman için açık bir tonla parlar.",
+        "O numaralı bir kareye dokunarak boya ya da bütün bir bölgenin üzerinde sürükle. Yalnızca doğru numaralı kareler boyanır.",
+        "Bir renk bitince sıradaki seçilir. Resmi bitirmek için bütün kareleri boya.",
+      ],
+      tips: [
+        "Satır satır sürükle: tek hareket parmağının altındaki doğru kareleri boyar, gerisini atlar.",
+        "48 × 48 büyük resimlerde yakınlaştırmak için iki parmakla aç, tekerleği ya da + ve - tuşlarını kullan; 1-9 tuşları renk seçer.",
+        "Son birkaç karede mi takıldın? Hops'a dokun: en yakın kareyi gösterip ekrana getirir.",
+        "İlerlemen her resimde kaydedilir; bir resmi yarıda bırakıp sonra dönebilirsin.",
+      ],
+      faq: [
+        ["Sayılarla boyama nasıl oynanır?", "Resmin her karesinin bir numarası vardır ve her numara listedeki bir renktir. Bir renk seç, o rengin bütün karelerini boya; renkler doldukça resim ortaya çıkar."],
+        ["Ücretsiz mi?", "Evet. Bütün resimler ve boyutlar ücretsiz; hesap ya da indirme yok, telefonda da bilgisayarda da oynanır."],
+        ["Arkadaşlarımla boyayabilir miyim?", "Evet. Birlikte boya'yı seç, bağlantıyı gönder; en çok dört kişi aynı resmi aynı anda boyar, herkesin bir fırçası ve diğerlerinin gördüğü bir imleci olur. Boş yerlerde Hops boyar."],
+        ["Günün resmi var mı?", "Evet. Herkes her gün Normal boyutta aynı resmi alır. Günlük serini sürdürmek için onu bitir."],
+      ],
+    },
     stop: {
       intro:
         "İsim Şehir oyununu ücretsiz online oyna: bir harf, sekiz kategori ve hepsini doldurma yarışı. O harfle başlayan bir ülke, şehir, hayvan ve dahasını yaz, herkesten önce STOP'a bas. Hops'a karşı Kolay, Normal ya da Zor oyna, günün harfini dene ya da 2–8 arkadaşınla online oyna.",

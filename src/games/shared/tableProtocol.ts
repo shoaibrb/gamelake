@@ -141,6 +141,8 @@ export const TABLE_GAMES = {
   wordchain: { kind: "turn", seats: { min: 2, max: 4 }, turnS: 15, byLocale: true },
   // Stop! (categories): 2–8 people write at once in the table's language; the table keeps the words hidden until the pens are down
   stop: { kind: "live", seats: { min: 2, max: 8 }, byLocale: true, options: { length: { values: ["3", "5"], default: "3", tag: true } } },
+  // Color by Number: 2–4 paint one picture together (co-op, nobody wins); Hops paints a patch now and then in an empty seat
+  colorbynumber: { kind: "live", seats: { min: 2, max: 4 }, options: { diff: { values: ["easy", "medium", "hard"], default: "medium", tag: true } } },
   // Shogi: 1v1, a minute a move (resigning is an act)
   shogi: { kind: "turn", seats: { min: 2, max: 2 }, turnS: 60 },
   // Koi-Koi: 1v1, a match of 3 / 6 / 12 months (the table hides the other hand and the pile)

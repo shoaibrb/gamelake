@@ -33,6 +33,7 @@ export const scoreGames = [
   "maze",
   "wordchain",
   "stop",
+  "colorbynumber",
   "spacerocks",
   "minigolf",
   "brickbreaker",

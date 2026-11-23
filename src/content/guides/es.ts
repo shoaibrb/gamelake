@@ -164,6 +164,28 @@ const es: GuideSet = {
         ["¿Puedo jugar a la cadena de palabras online con amigos?", "Sí. Pulsa En línea en la tarjeta de inicio para crear una mesa y mandar el enlace a tus amigos, o usa Partida rápida para jugar con alguien que juegue en tu idioma. Juegan de 2 a 4 personas por turnos; si se te acaba el tiempo o te rindes, quedas fuera, y gana el último que queda. Hops ocupa los asientos libres."],
       ],
     },
+    colorbynumber: {
+      intro:
+        "Juega gratis a colorear por números: elige un color, rellena cada casilla con su número y mira cómo aparece el dibujo. 25 dibujos hechos para GameLake en tres tamaños, un dibujo nuevo cada día y un modo para pintar el mismo dibujo con hasta cuatro amigos.",
+      howTo: [
+        "Elige un tamaño en la tarjeta de inicio (20, 32 o 48 casillas por lado) y un dibujo de la galería, o pulsa Empezar a pintar.",
+        "Toca un color. Sus casillas se iluminan con un tono suave para que las encuentres.",
+        "Toca una casilla con ese número para pintarla o arrastra sobre toda una zona. Solo se pintan las casillas con el número correcto.",
+        "Al terminar un color se elige el siguiente. Pinta todas las casillas para acabar el dibujo.",
+      ],
+      tips: [
+        "Arrastra por filas: un solo gesto pinta todas las casillas correctas bajo tu dedo y salta el resto.",
+        "Pellizca, usa la rueda o las teclas + y - para acercar los dibujos grandes de 48 × 48; las teclas 1 a 9 eligen colores.",
+        "¿Te faltan las últimas casillas? Toca a Hops: te señala la más cercana y la pone a la vista.",
+        "Tu progreso se guarda en cada dibujo, así que puedes dejar uno a medias y volver luego.",
+      ],
+      faq: [
+        ["¿Cómo funciona colorear por números?", "Cada casilla tiene un número y cada número es un color de la lista. Elige un color, pinta todas sus casillas y el dibujo aparece a medida que se llenan los colores."],
+        ["¿Es gratis?", "Sí. Todos los dibujos y tamaños son gratis, sin cuenta ni descargas, en el móvil o el ordenador."],
+        ["¿Puedo pintar con amigos?", "Sí. Elige Pintar juntos, envía el enlace y hasta cuatro personas pintan el mismo dibujo a la vez, cada una con su pincel y un cursor que ven los demás. Hops pinta en los asientos vacíos."],
+        ["¿Hay un dibujo del día?", "Sí. Todos reciben el mismo dibujo cada día en tamaño Normal. Termínalo para mantener tu racha diaria."],
+      ],
+    },
     stop: {
       intro:
         "Juega gratis al Stop online: una letra, ocho categorías y una carrera para rellenarlas todas. Escribe un país, una ciudad, un animal y más que empiecen por la letra y pulsa STOP antes que nadie. Contra Hops en Fácil, Normal o Difícil, con la letra del día o online con 2 a 8 amigos.",

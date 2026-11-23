@@ -997,6 +997,35 @@ https://claude.ai/artifact/RYNvayhf1U51nFv9aWYQia). Own Cozy frame, upright only
   `/home/claude/tests/stop/play.py` (desktop 5 letters + phone + Daily, out/ on 8791), `net.py` (two browsers on wrangler dev + pages dev
   8790: hidden answers, a strike, to both end cards), `locales.py` (ja/ko/de/tr/sv typing).
 
+## Color by Number (塗り絵 / coloriage magique, 23 Nov 2026)
+`src/games/colorbynumber/` (id `colorbynumber`; slugs on each market's term in games.ts: en color-by-number (US 75K KD 41), fr coloriage-magique
+(28K KD 0), ja nurie (塗り絵 44K KD 9), pt jogo-de-pintar (7.3K), pl kolorowanki-online (1.7K KD 1), de malen-nach-zahlen …). "Studio Paper"
+look from the approved canvas https://claude.ai/artifact/RYNvayhf1U51nFv9aWYQia (warm paper, DM Serif Display names from `/fonts/cardroom.css`,
+Figtree); own Cozy frame, upright only (`UPRIGHT`), genre `colouring`.
+- Pictures are DRAWN as 240 × 240 SVG scenes in `/home/claude/tools/cbn/pics.py` (25, content rules checked: no pigs, flags, brands) and cut by
+  `/home/claude/tools/cbn/build.py <repo>/src/games/colorbynumber/pics.json` into 20/32/48 grids (each pixel snapped to the picture's palette,
+  majority vote per square with per-colour weights; the background gives way on small grids so stems and rails survive). `out/sheet20.png`
+  / `sheet48.png` = contact sheets: look at them after adding a picture. `PIC_IDS` in engine.ts must list pics.json's ids in order.
+  Colour names are shared keys (`colors` in strings.ts, 35 in 12 languages); picture names in `pics`.
+- `engine.ts` (shared with the table): `boardOf`, `dailyPic` (shuffled walk per lap from `DAILY_FROM` 2026-11-24, Normal), `packBits`,
+  `nearestOpen` (Teach me), `hopsStroke`, `lineCells` (a drag between pointer events). Only a square's own number paints it.
+- Page: a canvas (only visible squares drawn; numbers from 12 px a square; the picked colour's squares tinted), one finger paints (a 70 ms
+  wait so a second finger makes it a pinch), mouse left paints, right drag pans, wheel zooms, keys 1–9 / + - 0; small screens start
+  zoomed to ~15 px squares until the player zooms (`touched`). Wide frames: picture | colour list (+ zoom keys); narrow: picture, the picked
+  colour's line, colour tiles, measured (`tray`, `line`) so the picture takes the rest. Progress per picture and size
+  `gl-cbn-<d>-<pic>` (`{b: packed bits, s: secs}`), last picture `gl-cbn-last-<d>`, daily `gl-cbn-daily-<day>` (+ `-done`). The clock only
+  runs with input in the last 30 s. Boards TIME (`TIME_GAMES`; easy/medium/hard/daily); Teach me makes the run practice. A finished
+  picture opened again starts over (today's picture stays finished).
+- Online 2–4 "Paint together" (live plugin `tables/src/plugins/colorbynumber.ts`, hz 0, option `diff`): strokes `{p, k}` (≤ 240 squares, each
+  checked against colour k), cursors `{c: [x, y]}` (≤ 6/s), both relayed through `snap` without saving; the table saves 3 s after painting,
+  at once when the picture is done (view `own` = who painted each square); `{go: 1}` = next picture. The page queues squares PER COLOUR
+  (switching colour mid-batch used to send squares under the wrong colour and the table refused them) and resends any square the
+  view still shows open. Hops in an empty seat paints a patch every 2–4 s. No online board (`NO_ONLINE_BOARD`).
+- Guide how-to-play-color-by-number (en). Cover `/home/claude/tools/cbn/cover/make.py`. Tests `/home/claude/tools/cbn/plugsim.ts`,
+  `/home/claude/tests/cbn/play.py` (desktop drags + phone taps a whole Easy picture to the end card, then the Daily; out/ on 8791),
+  `sizes.py` (Hard/Normal on phone and 1920, full screen), `net.py` (two browsers on wrangler dev 8788 + pages dev 8790 to both end cards
+  and Next picture; pages dev needs `--inspector-port 9231` while the tables Worker runs).
+
 ## Checklist for every new game
 **Online is part of every build (Shoaib, 21 Nov 2026: "for all games, this one and later, online always as part of the build").** A new game
 ships with its online mode in the same release (turn, race or live plugin in `tables/src/plugins/`, `TABLE_GAMES` meta, the online card on

@@ -164,6 +164,28 @@ const fr: GuideSet = {
         ["Peut-on jouer à la chaîne de mots en ligne avec des amis ?", "Oui. Appuie sur En ligne sur la carte de départ pour créer une table et envoyer le lien à tes amis, ou utilise Partie rapide pour jouer avec quelqu’un qui joue dans ta langue. De 2 à 4 personnes jouent chacune leur tour ; si ton temps est écoulé ou si tu abandonnes, tu es éliminé, et le dernier en jeu gagne. Hops prend les places vides."],
       ],
     },
+    colorbynumber: {
+      intro:
+        "Joue au coloriage magique gratuitement en ligne : choisis une couleur, colorie chaque case qui porte son numéro et regarde le dessin apparaître. 25 dessins créés pour GameLake en trois tailles, un nouveau dessin chaque jour et un mode pour colorier le même dessin avec jusqu'à quatre amis.",
+      howTo: [
+        "Choisis une taille sur la carte de départ (20, 32 ou 48 cases de côté) et un dessin dans la galerie, ou appuie sur Commencer à colorier.",
+        "Touche une couleur. Ses cases s'éclairent d'une teinte douce pour que tu les trouves.",
+        "Touche une case avec ce numéro pour la colorier, ou glisse sur toute une zone. Seules les cases au bon numéro prennent la couleur.",
+        "Quand une couleur est finie, la suivante est choisie pour toi. Colorie toutes les cases pour finir le dessin.",
+      ],
+      tips: [
+        "Glisse le long des rangées : un seul geste colorie toutes les bonnes cases sous ton doigt et saute les autres.",
+        "Pince, utilise la molette ou les touches + et - pour zoomer sur les grands dessins de 48 × 48 ; les touches 1 à 9 choisissent les couleurs.",
+        "Il te manque les dernières cases ? Touche Hops : il montre la plus proche et l'amène à l'écran.",
+        "Ta progression est gardée sur chaque dessin : tu peux en laisser un à moitié et y revenir plus tard.",
+      ],
+      faq: [
+        ["Comment fonctionne le coloriage magique ?", "Chaque case du dessin porte un numéro, et chaque numéro correspond à une couleur de la liste. Choisis une couleur, colorie toutes ses cases, et le dessin apparaît au fil des couleurs."],
+        ["C'est gratuit ?", "Oui. Tous les dessins et toutes les tailles sont gratuits, sans compte ni téléchargement, sur téléphone ou ordinateur."],
+        ["Puis-je colorier avec des amis ?", "Oui. Choisis Colorier ensemble, envoie le lien, et jusqu'à quatre personnes colorient le même dessin en même temps, chacune avec un pinceau et un curseur que les autres voient. Hops colorie aux places vides."],
+        ["Y a-t-il un dessin du jour ?", "Oui. Tout le monde reçoit le même dessin chaque jour en taille Normal. Termine-le pour garder ta série quotidienne."],
+      ],
+    },
     stop: {
       intro:
         "Joue au Petit Bac en ligne gratuitement : une lettre, huit catégories et une course pour tout remplir. Écris un pays, une ville, un animal et plus encore qui commencent par la lettre, puis appuie sur STOP avant les autres. Contre Hops en Facile, Normal ou Difficile, avec la lettre du jour ou en ligne de 2 à 8 amis.",
