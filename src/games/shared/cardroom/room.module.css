@@ -659,3 +659,24 @@
     padding: 0 2px;
   }
 }
+
+/* a phone on its side (the sideways-only tables: Okey, 101 Okey): a slim bar so the table keeps the height */
+@media (max-height: 500px) and (orientation: landscape) {
+  .bar {
+    padding: 4px 10px;
+    gap: 6px 10px;
+  }
+  .tool {
+    width: 34px;
+    height: 34px;
+  }
+  .title {
+    font-size: 17px;
+  }
+  .mode {
+    font-size: 11px;
+  }
+  .table[data-landscape] {
+    min-height: 0;
+  }
+}

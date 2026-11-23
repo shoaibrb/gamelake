@@ -1,122 +1,172 @@
-/* 101 Okey: Okey's tea-garden table with the melds everyone has opened in the middle, an opening tray, a wider rack. */
+/* 101 Okey: Okey's table layout (okey.module.css) with the melds in the middle as one lane a player: Pip on top, Shelly
+   and Hops either side of the stack, you nearest the rack, where your opening is put together (approved canvas, 23 Nov 2026). */
 .game {
-  height: clamp(500px, calc(100dvh - 290px), 760px);
-}
-/* the plum baize of the 101 café (Okey's own table is teal) */
-.game .felt {
-  background:
-    radial-gradient(ellipse at 50% 45%, rgba(255, 255, 255, 0.08), transparent 62%),
-    linear-gradient(180deg, #6a3c5c, #3f2038);
-}
-/* phones: Hops and Shelly sit along the top beside Pip, so the melds get the whole width */
-.narrow {
-  height: clamp(430px, calc(100dvh - 330px), 640px);
-}
-.narrow .side1,
-.narrow .side3 {
-  top: 8px;
-  transform: none;
-  flex-direction: row;
-  gap: 4px;
-}
-.narrow .side3 {
-  left: calc(var(--ttw) + 26px);
-}
-.narrow .side1 {
-  right: calc(var(--ttw) + 26px);
-  flex-direction: row-reverse;
-}
-.narrow .side2 {
-  top: calc(var(--tth) + 22px);
-}
-.narrow .side1 > span:first-child,
-.narrow .side2 > span:first-child,
-.narrow .side3 > span:first-child {
-  width: 24px;
-  height: 24px;
-}
-.narrow .board {
-  inset: calc(var(--tth) + 66px) 6px calc(var(--tth) + 36px);
-}
-:global(html.gl-full) .game {
-  height: 100%;
+  --felt-tint: #6a3c5c;
 }
 
-/* the open-or-not badge under each name */
-.badge {
-  margin-top: 1px;
+/* the table: lanes in a grid between the two top piles */
+.board {
+  position: absolute;
+  inset: 0 calc(max(var(--side), var(--ttw) + 24px) + 18px) 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  grid-template-areas:
+    "l2 l2 l2"
+    "l3 mid l1"
+    "l0 l0 l0";
+  gap: 8px;
+  padding: 8px 0;
+  box-sizing: border-box;
+}
+.lane2 {
+  grid-area: l2;
+}
+.lane3 {
+  grid-area: l3;
+}
+.lane1 {
+  grid-area: l1;
+}
+.lane0 {
+  grid-area: l0;
+}
+.mid {
+  grid-area: mid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--ttw) * 0.4);
   padding: 0 6px;
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.1);
-  font: 700 10px/1.5 var(--font-sans);
+  --tw: var(--ttw);
+  --th: var(--tth);
+}
+.lane {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px 6px 6px;
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-sizing: border-box;
+  transition:
+    border-color 0.25s,
+    box-shadow 0.25s;
+}
+.laneTurn {
+  border-color: var(--pc);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--pc) 40%, transparent);
+}
+.laneMe {
+  background: rgba(242, 193, 78, 0.07);
+  border-color: rgba(242, 193, 78, 0.35);
+}
+.laneMe.laneTurn {
+  border-color: #f2c14e;
+}
+.laneHead {
+  flex: none;
+  width: 96px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+}
+.laneAvatar {
+  width: 38px;
+  height: 38px;
+}
+.laneWho {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.2;
+  color: #fff;
+}
+.laneWho b {
+  max-width: 92px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 800 13px var(--font-sans);
+}
+.laneMeta {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.badge {
+  padding: 0 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #e8dcc4;
+  font: 800 10px/1.6 var(--font-sans);
   letter-spacing: 0.02em;
-  opacity: 0.8;
   white-space: nowrap;
 }
 .badgeOn {
-  background: var(--splash);
-  color: var(--on-splash, #0a1f2b);
-  opacity: 1;
+  background: #1f6b45;
+  color: #c9f7dc;
 }
-
-.side1,
-.side2,
-.side3 {
-  max-width: 34%;
-}
-
-/* the melds on the table */
-.board {
+.melds {
   --tw: var(--mtw);
   --th: var(--mth);
-  position: absolute;
-  inset: 70px calc(var(--ttw) + 34px) calc(var(--tth) + 40px);
-  z-index: 1;
+  flex: 1;
+  min-width: 0;
+  align-self: stretch;
   display: flex;
   flex-wrap: wrap;
-  align-content: flex-start;
-  justify-content: center;
-  gap: 6px 8px;
-  padding: 4px;
+  align-content: center;
+  align-items: center;
+  gap: 8px;
   overflow-y: auto;
   scrollbar-width: none;
-  overscroll-behavior: contain;
 }
-.board::-webkit-scrollbar {
+.melds::-webkit-scrollbar {
   display: none;
 }
-.boardEmpty {
-  align-self: center;
-  max-width: 260px;
-  margin: auto;
-  color: rgba(255, 255, 255, 0.55);
-  font: 600 12.5px/1.4 var(--font-sans);
-  text-align: center;
+.laneHint {
+  color: #e8dcc4;
+  opacity: 0.75;
+  font: 600 12px/1.3 var(--font-sans);
 }
 .meld {
   display: inline-flex;
-  gap: 1px;
-  padding: 3px 4px 4px;
+  gap: 2px;
+  padding: 4px;
   border: 0;
-  border-radius: 9px;
-  background: rgba(0, 25, 20, 0.3);
-  box-shadow: inset 3px 0 0 var(--pc, rgba(255, 255, 255, 0.3));
+  border-radius: 10px;
+  background: transparent;
   font: inherit;
   color: inherit;
   cursor: default;
 }
-.meld .glow > span,
+.meld > span,
+.meld > .tile {
+  --tw: var(--mtw);
+  --th: var(--mth);
+}
 .meld > span > span {
   --tw: var(--mtw);
   --th: var(--mth);
 }
+.trayMeld {
+  cursor: pointer;
+  box-shadow: inset 0 0 0 1.5px rgba(242, 193, 78, 0.8);
+  background: rgba(242, 193, 78, 0.06);
+  outline: 1.5px dashed rgba(242, 193, 78, 0.8);
+  outline-offset: -1.5px;
+}
 .meldFits {
   cursor: pointer;
-  background: rgba(200, 245, 59, 0.16);
+  background: rgba(111, 227, 162, 0.12);
   box-shadow:
-    inset 3px 0 0 var(--pc, rgba(255, 255, 255, 0.3)),
-    0 0 0 2px rgba(200, 245, 59, 0.75),
-    0 0 12px rgba(200, 245, 59, 0.35);
+    0 0 0 2px #6fe3a2,
+    0 0 14px rgba(111, 227, 162, 0.5);
 }
 .meld:focus-visible {
   outline: 3px solid var(--splash);
@@ -137,111 +187,110 @@
   }
 }
 
-/* the stack, indicator and okey with your plate, along the bottom between the two near piles */
-.middle {
-  position: absolute;
-  left: 50%;
-  bottom: 10px;
-  z-index: 2;
+/* your opening: how far it has got (101 points or 5 pairs) */
+.meter {
+  flex: none;
   display: flex;
-  align-items: flex-end;
-  gap: 10px;
-  transform: translateX(-50%);
-}
-.mePlate {
-  display: inline-flex;
   flex-direction: column;
-  align-items: center;
-  padding: 3px 10px 4px;
-  border-radius: 10px;
-  background: rgba(6, 30, 40, 0.72);
-  color: #fff;
-  font: 800 12px/1.2 var(--font-sans);
+  align-items: flex-end;
+  gap: 5px;
+  color: #f2c14e;
+  font: 800 13px var(--font-sans);
   white-space: nowrap;
 }
-
-/* the opening being put together */
-.tray {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: center;
-  gap: 4px 10px;
-  padding: 6px 10px;
-  border-radius: 12px;
-  background: rgba(6, 30, 40, 0.62);
-  color: #fff;
+.meterBar {
+  display: block;
+  width: 130px;
+  height: 9px;
+  border-radius: 9px;
+  background: rgba(0, 0, 0, 0.35);
+  overflow: hidden;
 }
-.trayHead {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  font: 800 12.5px var(--font-sans);
+.meterBar > span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #f2c14e, #ffd98a);
+  transition: width 0.3s;
 }
-.trayPts {
-  font: 800 15px var(--font-display);
-  font-variant-numeric: tabular-nums;
-  opacity: 0.8;
+.meterOk {
+  color: #9ff0c4;
 }
-.trayOk {
-  color: var(--splash);
-  opacity: 1;
-}
-.trayMelds {
-  --tw: var(--mtw);
-  --th: var(--mth);
-  grid-column: 1;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px 7px;
-  min-height: var(--mth);
-}
-.trayMeld {
-  display: inline-flex;
-  gap: 1px;
-  padding: 2px;
-  border: 0;
-  border-radius: 7px;
-  background: rgba(255, 255, 255, 0.08);
-  cursor: pointer;
-}
-.trayMeld > span {
-  --tw: var(--mtw);
-  --th: var(--mth);
-}
-.trayHint {
-  align-self: center;
-  opacity: 0.75;
-  font: 600 11.5px/1.35 var(--font-sans);
-}
-.trayActs {
-  grid-column: 2;
-  grid-row: 1 / span 2;
-  display: flex;
-  gap: 5px;
+.meterOk .meterBar > span {
+  background: linear-gradient(90deg, #6fe3a2, #b6f7d1);
 }
 
-/* buttons */
+/* the rack: a meld's line is gold with its value, a pair's blue */
+.goldLine {
+  background: #f2c14e;
+  box-shadow: 0 0 8px rgba(242, 193, 78, 0.6);
+}
 .layBtn {
-  background: #f6efe0;
-  color: #24312c;
+  background: linear-gradient(180deg, #f5d48a, #d9a85b);
+  color: #2a190c;
 }
 .warnBtn {
   background: #ff8a5b;
   color: #2b0d00;
-}
-
-/* the rack: 13 slots a row */
-.rack {
-  grid-template-columns: repeat(13, var(--sw));
-}
-.inTray {
-  opacity: 0.38;
 }
 .must .tile,
 .must > span {
   box-shadow:
     0 0 0 3px #ffc93c,
     0 3px 5px rgba(0, 20, 30, 0.35);
+}
+
+/* a short frame (a phone on its side): names beside the tiles, no avatars */
+.small .board {
+  inset: 0 calc(max(var(--side), var(--ttw) + 24px) + 6px) 0;
+  gap: 4px;
+  padding: 4px 0;
+}
+.small .lane {
+  gap: 6px;
+  padding: 3px 6px 3px 4px;
+  border-radius: 11px;
+}
+.small .laneHead {
+  width: 52px;
+  gap: 1px;
+}
+.small .laneAvatar {
+  display: none;
+}
+.small .laneWho b {
+  max-width: 52px;
+  font-size: 11px;
+}
+.small .laneMeta {
+  flex-direction: column;
+  gap: 1px;
+}
+.small .badge {
+  font-size: 8.5px;
+}
+.small .melds {
+  gap: 4px;
+}
+.small .meld {
+  padding: 2px;
+}
+.small .laneHint {
+  font-size: 10.5px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.small .meter {
+  font-size: 11px;
+  gap: 3px;
+}
+.small .meterBar {
+  width: 70px;
+  height: 7px;
+}
+.small .mid small {
+  display: none;
 }
 
 /* the hand's result */

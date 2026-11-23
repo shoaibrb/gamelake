@@ -8,7 +8,8 @@ import { RANKS } from "../cards/cards";
 import { celebrate } from "../cards/Cascade";
 import { Face } from "../cards/Face";
 import cs from "../cards/cards.module.css";
-import { useTableSize } from "../cards/useTableSize";
+import { fitMeld, useBox } from "../cards/meldLayout";
+import mt from "../cards/meldTable.module.css";
 import { useEmbed } from "../shared/EmbedContext";
 import { useWornBack } from "../shared/SponsorContext";
 import { GameShell, Stat, type EndCard } from "../shared/GameShell";
@@ -80,7 +81,6 @@ function store<V>(k: string, v?: V | null): V | null {
   return null;
 }
 const pick = <V,>(l: readonly V[]) => l[Math.floor(Math.random() * l.length)];
-const clamp = (x: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, x));
 const cardText = (c: Card, joker: string) => (isJoker(c) ? joker : `${RANKS[rankOf(c) - 1]}${SUITS[suitOf(c)]}︎`);
 
 const sound = {
@@ -151,7 +151,7 @@ export function Machiavelli({ locale }: { locale: Locale }) {
   const particles = useRef<ParticlesHandle>(null);
   const stage = useRef<HTMLDivElement>(null);
   const wrap = useRef<HTMLDivElement>(null);
-  const size = useTableSize(wrap, true);
+  const box = useBox(wrap);
   const sponsorBack = useWornBack();
 
   const ms = (x: number) => Math.round(fast.current ? x * 0.15 : x);
@@ -537,16 +537,13 @@ export function Machiavelli({ locale }: { locale: Locale }) {
 
   // ---- derived -----------------------------------------------------------------------------------
   const hand = useMemo(() => (byRank ? wh.slice().sort((a, b) => (isJoker(a) ? 99 : rankOf(a)) - (isJoker(b) ? 99 : rankOf(b)) || a - b) : sortHand(wh)), [wh, byRank]);
-  const W = size.w || 360;
-  const cwHand = clamp(Math.floor(W * 0.13), 38, 64);
-  const cwMeld = clamp(Math.floor(W * 0.085), 28, 44);
-  const cwPile = clamp(Math.floor(W * 0.12), 40, 60);
-  const step = cwHand * 0.6;
-  const perRow = Math.max(4, Math.floor((W - 12 - cwHand) / step) + 1);
-  const rows = Math.max(1, Math.ceil(hand.length / perRow));
-  const chunk = Math.ceil(hand.length / rows) || 1;
+  // no deck strip here (you draw with the button), so the shared table gets that room too
+  const geo = fitMeld(box.w, box.h + 120, hand.length, 1);
+  const cwHand = geo.hand;
+  const cwMeld = geo.meld;
   const handRows: Card[][] = [];
-  for (let i = 0; i < hand.length; i += chunk) handRows.push(hand.slice(i, i + chunk));
+  for (let i = 0; i < hand.length; i += geo.perRow) handRows.push(hand.slice(i, i + geo.perRow));
+  const over = -(1 - geo.step / cwHand);
 
   const N = m?.players ?? players;
   const hintCards = new Set(hint?.cards ?? []);
@@ -569,6 +566,7 @@ export function Machiavelli({ locale }: { locale: Locale }) {
       room={{
         id: "machiavelli",
         title: gameName("machiavelli", locale),
+        flat: true,
         options: online ? undefined : [{ label: ROOM_STRINGS[locale].players, items: [2, 3, 4].map((n) => ({ id: String(n), label: n === 2 ? t.players2 : n === 3 ? t.players3 : t.players4 })), value: String(players), onPick: (id) => setPlayers(Number(id)) }],
         onPlay: online ? undefined : (md) => begin(md as Mode, players),
         inPlay: showTable,
@@ -603,7 +601,7 @@ export function Machiavelli({ locale }: { locale: Locale }) {
       below={online ? <OnlineBar table={table} locale={locale} /> : undefined}
       overlay={online && !end ? <OnlineOverlay table={table} locale={locale} game="machiavelli" /> : undefined}
     >
-      <div className={s.wrap} ref={wrap}>
+      <div className={`${s.wrap} ${mt.frame} ${geo.small ? mt.small : ""}`} ref={wrap}>
         {!showTable || !m ? (
           online ? null : (
             <div className={s.panel}>
@@ -622,110 +620,107 @@ export function Machiavelli({ locale }: { locale: Locale }) {
             </div>
           )
         ) : (
-          <div className={s.table} role="group" aria-label={t.help} data-phase={m.phase}>
-            <div className={s.opps}>
+          <>
+            <div className={s.opps} data-phase={m.phase}>
               {Array.from({ length: N }, (_, j) => (
                 <span key={j} className={s.opp} data-turn={(m.turn === j && m.phase === "play") || undefined}>
                   {seatName(j)}
                   <small>{`${m.hands[j].length} ♦`}</small>
                 </span>
               ))}
-              <span className={s.opp}>
+              <span className={`${s.opp} ${s.deckChip}`} data-hint={hint?.stock || undefined}>
+                <span className={s.pile} style={{ "--cw": "22px", "--ch": "31px" } as CSSProperties} data-empty={!m.stock.length || undefined} aria-hidden="true">
+                  {m.stock.length > 0 && <CardBack sponsor={sponsorBack ?? null} />}
+                </span>
                 <small>
                   {t.stock} {m.stock.length}
                 </small>
               </span>
             </div>
 
-            <div className={s.area}>
-              <p className={s.areaTitle}>
+            <section className={mt.zone} aria-label={t.onTable}>
+              <p className={mt.zoneHead}>
                 <span>{t.onTable}</span>
               </p>
-              {wg.length ? (
-                <div className={s.groups}>
-                  {wg.map((g, i) => (
-                    <div key={g.join("-")} className={s.group} data-state={groupState(g)} data-hint={hint?.group === i || undefined}>
-                      {g.map((cd) => (
-                        <button
-                          key={cd}
-                          type="button"
-                          className={s.gc}
-                          style={{ "--cw": `${cwMeld}px` } as CSSProperties}
-                          data-sel={sel.includes(cd) || undefined}
-                          data-hint={hintCards.has(cd) || undefined}
-                          data-new={(origSet.has(cd) && !wh.includes(cd)) || undefined}
-                          aria-pressed={sel.includes(cd)}
-                          aria-label={cardText(cd, t.joker)}
-                          disabled={!myTurn}
-                          onClick={() => onCard(cd)}
-                        >
-                          <Pip c={cd} cw={cwMeld} joker={t.joker} compact />
+              <div className={mt.zoneBody}>
+                {wg.length ? (
+                  <div className={s.groups}>
+                    {wg.map((g, i) => (
+                      <div key={g.join("-")} className={s.group} data-state={groupState(g)} data-hint={hint?.group === i || undefined}>
+                        {g.map((cd) => (
+                          <button
+                            key={cd}
+                            type="button"
+                            className={s.gc}
+                            style={{ "--cw": `${cwMeld}px` } as CSSProperties}
+                            data-sel={sel.includes(cd) || undefined}
+                            data-hint={hintCards.has(cd) || undefined}
+                            data-new={(origSet.has(cd) && !wh.includes(cd)) || undefined}
+                            aria-pressed={sel.includes(cd)}
+                            aria-label={cardText(cd, t.joker)}
+                            disabled={!myTurn}
+                            onClick={() => onCard(cd)}
+                          >
+                            <Pip c={cd} cw={cwMeld} joker={t.joker} compact />
+                          </button>
+                        ))}
+                        <button type="button" className={s.addBtn} disabled={!myTurn || !sel.length || sel.every((x) => g.includes(x))} onClick={() => onAddTo(i)} aria-label={t.addHere}>
+                          +
                         </button>
-                      ))}
-                      <button type="button" className={s.addBtn} disabled={!myTurn || !sel.length || sel.every((x) => g.includes(x))} onClick={() => onAddTo(i)} aria-label={t.addHere}>
-                        +
-                      </button>
-                    </div>
-                  ))}
-                </div>
-              ) : (
-                <span className={s.none}>{t.none}</span>
-              )}
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <span className={s.none}>{t.none}</span>
+                )}
+              </div>
+            </section>
+
+            <div className={mt.actions}>
+              <p className={mt.prompt} data-on={myTurn || undefined} data-bad={(note?.bad || (played.length > 0 && !valid)) || undefined} aria-live="polite">
+                {status || turnLabel}
+              </p>
+              <div className={mt.btns}>
+                <button type="button" className={mt.btn} onClick={() => setByRank((x) => !x)}>
+                  {t.sort}
+                </button>
+                <button type="button" className={mt.btn} disabled={!myTurn || !sel.length} onClick={onNewMeld}>
+                  {t.newMeld}
+                </button>
+                <button type="button" className={mt.btn} disabled={!canBack} onClick={onToHand}>
+                  {t.toHand}
+                </button>
+                <button type="button" className={mt.btn} disabled={!myTurn || (!played.length && JSON.stringify(wg) === JSON.stringify(m.table))} onClick={resetWork}>
+                  {t.undo}
+                </button>
+                <button type="button" className={`${mt.btn} ${mt.gold}`} data-hint={hint?.stock || undefined} disabled={!myTurn || (played.length > 0 && !valid)} onClick={onEnd}>
+                  {played.length ? t.endTurn : t.drawBtn}
+                </button>
+              </div>
             </div>
 
-            <div className={s.preview} data-bad={(note?.bad || (played.length > 0 && !valid)) || undefined} aria-live="polite">
-              {status}
-            </div>
-
-            <div className={s.hand}>
+            <div className={mt.hand}>
               {handRows.map((row, ri) => (
-                <div key={ri} className={s.handRow}>
+                <div key={ri} className={mt.handRow}>
                   {row.map((cd) => (
                     <button
                       key={cd}
                       type="button"
                       className={s.hc}
-                      style={{ "--cw": `${cwHand}px`, "--ch": `${Math.round(cwHand * 1.4)}px`, "--over": -0.4 } as CSSProperties}
+                      style={{ "--cw": `${cwHand}px`, "--ch": `${Math.round(cwHand * 1.4)}px`, "--over": over } as CSSProperties}
                       data-sel={sel.includes(cd) || undefined}
                       data-hint={hintCards.has(cd) || undefined}
                       aria-pressed={sel.includes(cd)}
                       aria-label={cardText(cd, t.joker)}
                       onClick={() => onCard(cd)}
                     >
-                      <Pip c={cd} cw={cwHand} joker={t.joker} compact={cwHand < 50} />
+                      <Pip c={cd} cw={cwHand} joker={t.joker} />
                     </button>
                   ))}
                 </div>
               ))}
             </div>
-
-            <div className={s.buttons}>
-              <button type="button" className={`${s.btn} ${s.ghost}`} onClick={() => setByRank((x) => !x)}>
-                {t.sort}
-              </button>
-              <button type="button" className={s.btn} disabled={!myTurn || !sel.length} onClick={onNewMeld}>
-                {t.newMeld}
-              </button>
-              <button type="button" className={`${s.btn} ${s.ghost}`} disabled={!canBack} onClick={onToHand}>
-                {t.toHand}
-              </button>
-              <button type="button" className={`${s.btn} ${s.ghost}`} disabled={!myTurn || (!played.length && JSON.stringify(wg) === JSON.stringify(m.table))} onClick={resetWork}>
-                {t.undo}
-              </button>
-              <button type="button" className={s.btn} data-hint={hint?.stock || undefined} disabled={!myTurn || (played.length > 0 && !valid)} onClick={onEnd}>
-                {played.length ? t.endTurn : t.drawBtn}
-              </button>
-            </div>
-            <div className={s.row} aria-hidden>
-              <div className={s.pileBox}>
-                <span className={s.pile} style={{ "--cw": `${cwPile}px`, "--ch": `${Math.round(cwPile * 1.4)}px` } as CSSProperties} data-empty={!m.stock.length || undefined} data-hint={hint?.stock || undefined}>
-                  {m.stock.length > 0 && <CardBack sponsor={sponsorBack ?? null} />}
-                  <span className={s.count}>{m.stock.length}</span>
-                </span>
-                {t.stock}
-              </div>
-            </div>
-          </div>
+          </>
         )}
       </div>
       {online && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}

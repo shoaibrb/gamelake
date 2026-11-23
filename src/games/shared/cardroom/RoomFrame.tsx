@@ -18,7 +18,8 @@ import { HopChip } from "../HopChip";
 import { addFontCss } from "../fontLink";
 import { setMusicTrack } from "../sfx";
 import { COZY, cozyEnd, Icon, ICONS, useCozy } from "../cozy/Cozy";
-import { toggleFull, useSideways } from "../edgeFrame";
+import { toggleFull, useSideways, useUprightPhone } from "../edgeFrame";
+import { lockLandscape, TurnSideways } from "../TurnSideways";
 import { MenuClose, useBlockGameKeys } from "../MenuClose";
 import { ROOMS, XMAS_FELT, type RoomId } from "./rooms";
 import { ROOM_STRINGS } from "./strings";
@@ -55,6 +56,9 @@ export type RoomSpec = {
   /** The game's field IS the table (Table Tennis 3D, Ping Pong): no wooden rail, rounded felt or outline round it, so nothing
    *  boxes the game in inside the frame (Shoaib, 22 Nov 2026: "the game is the container"). */
   flat?: boolean;
+  /** Phones play it sideways only (Okey's 15-column rack): an upright phone gets the turn-sideways card while playing, Play
+   *  goes full screen on a phone and full screen locks landscape where the browser allows it (Shoaib, 23 Nov 2026). */
+  landscape?: boolean;
   sides?: { id: string; sub: string; /** the card's icon: SVG shapes on a 24 × 24 stroked grid (like ICONS); people by default */ icon?: ReactNode }[];
 };
 /** `locked` = why an item can't be picked yet (a reward look: "Level 8"); the tile shows it and stays shut. */
@@ -134,6 +138,7 @@ export function RoomFrame({
   const t = ROOM_STRINGS[locale];
   // a phone on its side has too little height for a card table: ask for it upright (Shoaib, 21 Nov 2026)
   const { touch, sideways } = useSideways();
+  const upright = useUprightPhone();
   const c = COZY[locale];
   const ctl = useCozy();
 
@@ -208,6 +213,7 @@ export function RoomFrame({
   }, [open]);
 
   const go = (id: string) => {
+    if (id !== "online" && id !== "race") wantSideways();
     setOpen(false);
     // a game with its own setup starts "2 players" straight away with the options on the card (switching the mode alone
     // used to reopen this card, and its Play then dealt a game against Hops again)
@@ -219,7 +225,14 @@ export function RoomFrame({
   useEffect(() => {
     if (open) setChanged(false);
   }, [open]);
+  /** A sideways-only table: a phone goes full screen, sideways, from the tap that starts play. */
+  const wantSideways = () => {
+    if (!room.landscape || !touch) return;
+    if (!ctl.full) toggleFull(false, true, "landscape");
+    lockLandscape();
+  };
   const play = () => {
+    wantSideways();
     const id = plain.some((m) => m.id === pick) ? pick : mode;
     setOpen(false);
     const same = id === mode && !changed;
@@ -271,7 +284,7 @@ export function RoomFrame({
         {!showStart && room.barBelow && below ? <div className={r.acts}>{below}</div> : null}
         <div className={r.tools}>
           <AudioMenu locale={locale} className={r.tool} track={t.tracks[room.id]} noMusic={roomQuiet(room)} />
-          <button type="button" className={`${r.tool} ${r.fullBtn}`} onClick={() => toggleFull(ctl.full, touch)} aria-label={ctl.full ? c.exitFull : c.full} title={ctl.full ? c.exitFull : c.full}>
+          <button type="button" className={`${r.tool} ${r.fullBtn}`} onClick={() => toggleFull(ctl.full, touch, room.landscape ? "landscape" : "portrait")} aria-label={ctl.full ? c.exitFull : c.full} title={ctl.full ? c.exitFull : c.full}>
             <Icon d={ctl.full ? ICONS.exitFull : ICONS.full} />
           </button>
         </div>
@@ -279,7 +292,7 @@ export function RoomFrame({
 
       <div className={r.rail} data-flat={room.flat || undefined}>
         <div className={r.felt} data-start={showStart || undefined}>
-          <div ref={tableRef} className={r.table} data-room-table data-board={room.board || undefined} inert={showStart || undefined}>
+          <div ref={tableRef} className={r.table} data-room-table data-board={room.board || undefined} data-landscape={room.landscape || undefined} inert={showStart || undefined}>
             {children}
           </div>
           {showStart && (
@@ -419,8 +432,17 @@ export function RoomFrame({
       </div>
 
       {!room.barBelow && below ? <div className={r.dock}>{below}</div> : null}
+      {room.landscape && upright && !showStart && (
+        <TurnSideways
+          locale={locale}
+          name={room.title}
+          waits={mode !== "online"}
+          look={{ bg: "linear-gradient(180deg, #2a190c, #120a05)", ink: "#f6ead2", card: "#3d2614", line: "#d9a85b" }}
+        />
+      )}
       {sideways &&
         !room.board &&
+        !room.landscape &&
         createPortal(
           <div className={r.turnCard} role="dialog" aria-label={t.turnTitle}>
             <svg viewBox="0 0 24 24" className={r.turnIcon} aria-hidden="true">

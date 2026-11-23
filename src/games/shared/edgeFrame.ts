@@ -79,12 +79,25 @@ export function useFullHeight(root: RefObject<HTMLElement | null>, full: boolean
 }
 
 /** The game's own full-screen button: asks the player frame, and on touch screens locks the screen upright where allowed. */
-export function toggleFull(full: boolean, touch: boolean) {
+export function toggleFull(full: boolean, touch: boolean, orient: "portrait" | "landscape" = "portrait") {
   window.dispatchEvent(new Event(full ? "gl-want-exit" : "gl-want-full"));
   if (!full && touch) {
     const o = screen.orientation as ScreenOrientation & { lock?: (o: string) => Promise<void> };
-    void o?.lock?.("portrait").catch(() => {});
+    void o?.lock?.(orient).catch(() => {});
   }
+}
+
+/** A phone held upright (touch screen, portrait, narrow): the sideways-only games show their turn card. */
+export function useUprightPhone(): boolean {
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(pointer: coarse) and (orientation: portrait) and (max-width: 600px)");
+    const set = () => setOn(mq.matches);
+    set();
+    mq.addEventListener("change", set);
+    return () => mq.removeEventListener("change", set);
+  }, []);
+  return on;
 }
 
 /**

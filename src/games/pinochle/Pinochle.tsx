@@ -7,6 +7,8 @@ import type { Locale } from "@/lib/i18n";
 import { mulberry32, suitOf, type Card } from "../cards/cards";
 import { celebrate } from "../cards/Cascade";
 import { useTableSize } from "../cards/useTableSize";
+import { useBox } from "../cards/meldLayout";
+import { fitTrick } from "../cards/trickLayout";
 import { useWornBack } from "../shared/SponsorContext";
 import { TokenArt } from "../ludo/Board";
 import { useEmbed } from "../shared/EmbedContext";
@@ -218,6 +220,7 @@ export function Pinochle({ locale }: { locale: Locale }) {
   const center = useRef<HTMLDivElement>(null);
   const seatEls = useRef<(HTMLDivElement | null)[]>([null, null, null, null]);
   const size = useTableSize(wrap, true);
+  const box = useBox(wrap);
 
   /** A pause, shorter in the page checks. */
   const ms = (x: number) => Math.round(fast.current ? x * 0.15 : x);
@@ -796,12 +799,7 @@ export function Pinochle({ locale }: { locale: Locale }) {
 
   // ---- geometry ------------------------------------------------------------------------------------
   const W = Math.max(280, size.w || 340);
-  const geo = useMemo(() => {
-    const phone = W < 520;
-    const cw = Math.round(Math.max(50, Math.min(84, W / 5.5)));
-    const tw = Math.round(Math.max(46, Math.min(70, W / 7)));
-    return { phone, cw, ch: Math.round(cw * 1.4), tw, th: Math.round(tw * 1.4) };
-  }, [W]);
+  const geo = useMemo(() => fitTrick(W, box.h), [W, box.h]);
   const n = hand.length;
   const step = n > 1 ? Math.min(geo.cw * 0.62, (W - 8 - geo.cw) / (n - 1)) : 0;
   const x0 = (W - (geo.cw + step * Math.max(0, n - 1))) / 2;

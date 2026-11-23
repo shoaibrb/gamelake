@@ -8,7 +8,8 @@ import { RANKS } from "../cards/cards";
 import { celebrate } from "../cards/Cascade";
 import { Face } from "../cards/Face";
 import cs from "../cards/cards.module.css";
-import { useTableSize } from "../cards/useTableSize";
+import { fitMeld, useBox } from "../cards/meldLayout";
+import mt from "../cards/meldTable.module.css";
 import { useEmbed } from "../shared/EmbedContext";
 import { useWornBack } from "../shared/SponsorContext";
 import { GameShell, Stat, type EndCard } from "../shared/GameShell";
@@ -104,7 +105,6 @@ function store<V>(k: string, v?: V | null): V | null {
   return null;
 }
 const pick = <V,>(l: readonly V[]) => l[Math.floor(Math.random() * l.length)];
-const clamp = (x: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, x));
 
 /** Card text for messages, e.g. "Q♠" (the variation selector keeps iPhones from drawing an emoji). */
 const cardText = (c: Card, joker: string) => (isJoker(c) ? joker : `${RANKS[rankOf(c) - 1]}${SUITS[suitOf(c)]}︎`);
@@ -206,7 +206,7 @@ export function Burraco({ locale }: { locale: Locale }) {
   const particles = useRef<ParticlesHandle>(null);
   const stage = useRef<HTMLDivElement>(null);
   const wrap = useRef<HTMLDivElement>(null);
-  const size = useTableSize(wrap, true);
+  const box = useBox(wrap);
   const sponsorBack = useWornBack();
 
   const ms = (x: number) => Math.round(fast.current ? x * 0.15 : x);
@@ -645,16 +645,13 @@ export function Burraco({ locale }: { locale: Locale }) {
     return byRank ? myHand.slice().sort((a, b) => (isJoker(a) ? 99 : rankOf(a)) - (isJoker(b) ? 99 : rankOf(b)) || a - b) : sortHand(myHand);
   }, [myHand, byRank]);
 
-  const W = size.w || 360;
-  const cwHand = clamp(Math.floor(W * 0.13), 38, 64);
-  const cwMeld = clamp(Math.floor(W * 0.085), 28, 42);
-  const cwPile = clamp(Math.floor(W * 0.12), 40, 60);
-  const step = cwHand * 0.6;
-  const perRow = Math.max(4, Math.floor((W - 12 - cwHand) / step) + 1);
-  const rows = Math.max(1, Math.ceil(hand.length / perRow));
-  const chunk = Math.ceil(hand.length / rows) || 1;
+  const geo = fitMeld(box.w, box.h, hand.length);
+  const cwHand = geo.hand;
+  const cwMeld = geo.meld;
+  const cwPile = geo.pile;
   const handRows: Card[][] = [];
-  for (let i = 0; i < hand.length; i += chunk) handRows.push(hand.slice(i, i + chunk));
+  for (let i = 0; i < hand.length; i += geo.perRow) handRows.push(hand.slice(i, i + geo.perRow));
+  const over = -(1 - geo.step / cwHand);
 
   // what the selected cards would do
   const preview = useMemo(() => {
@@ -737,6 +734,7 @@ export function Burraco({ locale }: { locale: Locale }) {
       room={{
         id: "burraco",
         title: gameName("burraco", locale),
+        flat: true,
         options: online
           ? undefined
           : [
@@ -776,7 +774,7 @@ export function Burraco({ locale }: { locale: Locale }) {
       below={online ? <OnlineBar table={table} locale={locale} /> : undefined}
       overlay={online && !end ? <OnlineOverlay table={table} locale={locale} game="burraco" /> : undefined}
     >
-      <div className={s.wrap} ref={wrap}>
+      <div className={`${s.wrap} ${mt.frame} ${geo.small ? mt.small : ""}`} ref={wrap}>
         {!showTable || !m ? (
           online ? null : (
           <div className={s.panel}>
@@ -799,45 +797,51 @@ export function Burraco({ locale }: { locale: Locale }) {
           </div>
           )
         ) : (
-          <div className={s.table} role="group" aria-label={t.help} data-phase={m.phase} data-scores={`${m.score[0]}-${m.score[1]}`}>
-            <div className={s.scores}>
-              <span className={s.scoreBox}>
-                {usL} <b>{m.score[0]}</b>
-              </span>
-              <span className={s.scoreBox}>
-                {themL} <b>{m.score[1]}</b>
-              </span>
-              <span className={s.scoreBox}>
-                <small>{t.goal}</small> <b>{m.target}</b>
-              </span>
-            </div>
-
-            <div className={s.area}>
-              <p className={s.areaTitle}>
+          <>
+            <section className={mt.zone} aria-label={four ? t.theirMelds : t.hopsMelds}>
+              <p className={mt.zoneHead}>
                 <span>{four ? t.theirMelds : online ? withName(t.hopsMelds, seatName(1), locale) : t.hopsMelds}</span>
-                <span>
+                <small>
+                  {themL} {m.score[1]}
+                </small>
+                <small className={mt.push}>
                   {four ? `${seatName(1)} ${m.hands[1].length} · ${seatName(3)} ${m.hands[3].length}` : `${m.hands[1].length}`} ♦
-                </span>
+                </small>
               </p>
-              {renderMelds(theirs?.melds ?? [], false)}
-            </div>
+              <div className={mt.zoneBody} data-phase={m.phase} data-scores={`${m.score[0]}-${m.score[1]}`}>
+                {renderMelds(theirs?.melds ?? [], false)}
+              </div>
+            </section>
 
-            <div className={s.row}>
-              <div className={s.pileBox}>
+            <div className={mt.strip}>
+              <div className={mt.stripItem} data-live={(drawPhase && m.stock.length > 0) || undefined}>
                 <button type="button" className={s.pile} style={{ "--cw": `${cwPile}px`, "--ch": `${Math.round(cwPile * 1.4)}px` } as CSSProperties} data-empty={!m.stock.length || undefined} data-can={(drawPhase && m.stock.length > 0) || undefined} data-hint={hint?.stock || undefined} disabled={!drawPhase || !m.stock.length} onClick={onDraw} aria-label={`${t.drawBtn} (${m.stock.length})`}>
                   {m.stock.length > 0 && <CardBack sponsor={sponsorBack ?? null} />}
                   <span className={s.count}>{m.stock.length}</span>
                 </button>
                 {t.stock}
               </div>
-              <div className={s.pileBox}>
-                <button type="button" className={s.pile} style={{ "--cw": `${cwPile}px`, "--ch": `${Math.round(cwPile * 1.4)}px` } as CSSProperties} data-empty={top === null || undefined} data-can={canTake || undefined} data-hint={hint?.pile || undefined} disabled={!drawPhase} onClick={onTake} aria-label={`${t.takeBtn} (${m.discard.length})`}>
-                  {top !== null && <Pip c={top} cw={cwPile} joker={t.joker} />}
+              <div className={mt.stripItem} data-live={canTake || undefined}>
+                <button
+                  type="button"
+                  className={`${s.pile} ${s.spread}`}
+                  style={{ "--cw": `${cwPile}px`, "--ch": `${Math.round(cwPile * 1.4)}px`, width: Math.round(cwPile * (1 + Math.max(0, Math.min(m.discard.length, 6) - 1) * 0.42)) } as CSSProperties}
+                  data-empty={top === null || undefined}
+                  data-can={canTake || undefined}
+                  data-hint={hint?.pile || undefined}
+                  disabled={!drawPhase}
+                  onClick={onTake}
+                  aria-label={`${t.takeBtn} (${m.discard.length})`}
+                >
+                  {/* the whole pile goes to whoever takes it: show its last cards spread out */}
+                  {m.discard.slice(-6).map((cd, k) => (
+                    <Pip key={cd} c={cd} cw={cwPile} joker={t.joker} className={k ? s.spreadCard : undefined} />
+                  ))}
                   {m.discard.length > 0 && <span className={s.count}>{m.discard.length}</span>}
                 </button>
                 {t.discards}
               </div>
-              <div className={s.pileBox}>
+              <div className={mt.stripItem}>
                 <span className={s.poz} style={{ "--cw": `${Math.round(cwPile * 0.62)}px`, "--ch": `${Math.round(cwPile * 0.62 * 1.4)}px`, height: Math.round(cwPile * 1.4) } as CSSProperties}>
                   {[0, 1].map((p) => {
                     const taken = (p === 0 ? mine?.poz : theirs?.poz) ?? false;
@@ -852,30 +856,49 @@ export function Burraco({ locale }: { locale: Locale }) {
               </div>
             </div>
 
-            <div className={s.area}>
-              <p className={s.areaTitle}>
+            <section className={`${mt.zone} ${mt.mine}`} aria-label={four ? t.ourMelds : t.yourMelds}>
+              <p className={mt.zoneHead}>
                 <span>{four ? t.ourMelds : t.yourMelds}</span>
-                <span>
+                <small>
+                  {usL} {m.score[0]}
+                </small>
+                <small className={mt.push}>
                   {four ? `${seatName(2)} ${m.hands[2].length} · ` : ""}
                   {mine && canClose(mine) ? "✓ " + t.pozzetto : ""}
-                </span>
+                </small>
               </p>
-              {renderMelds(mine?.melds ?? [], true)}
+              <div className={mt.zoneBody}>{renderMelds(mine?.melds ?? [], true)}</div>
+            </section>
+
+            <div className={mt.actions}>
+              <p className={mt.prompt} data-on={myTurn || undefined} data-bad={(note?.bad || preview?.bad) || undefined} aria-live="polite">
+                {note?.text || preview?.text || (drawPhase ? t.yourDraw : turnLabel)}
+              </p>
+              <div className={mt.btns}>
+                <button type="button" className={mt.btn} onClick={() => setByRank((x) => !x)}>
+                  {t.sort}
+                </button>
+                <button type="button" className={mt.btn} disabled={!myTurn || m.phase !== "play" || sel.length < 3 || !arrange(sel)} onClick={onMeld}>
+                  {t.meldBtn}
+                </button>
+                <button type="button" className={`${mt.btn} ${mt.gold}`} disabled={!myTurn || m.phase !== "play" || meldTargets.size === 0} onClick={() => onAttach([...meldTargets][0])}>
+                  {t.addBtn}
+                </button>
+                <button type="button" className={mt.btn} disabled={!myTurn || m.phase !== "play" || sel.length !== 1} onClick={() => onDiscard()}>
+                  {t.discardBtn}
+                </button>
+              </div>
             </div>
 
-            <div className={s.preview} data-bad={(note?.bad || preview?.bad) || undefined} aria-live="polite">
-              {note?.text ?? preview?.text ?? ""}
-            </div>
-
-            <div className={s.hand}>
+            <div className={mt.hand}>
               {handRows.map((row, ri) => (
-                <div key={ri} className={s.handRow}>
+                <div key={ri} className={mt.handRow}>
                   {row.map((cd) => (
                     <button
                       key={cd}
                       type="button"
                       className={s.hc}
-                      style={{ "--cw": `${cwHand}px`, "--ch": `${Math.round(cwHand * 1.4)}px`, "--over": -0.4 } as CSSProperties}
+                      style={{ "--cw": `${cwHand}px`, "--ch": `${Math.round(cwHand * 1.4)}px`, "--over": over } as CSSProperties}
                       data-sel={sel.includes(cd) || undefined}
                       data-hint={hintCards.has(cd) || undefined}
                       data-shake={shake === cd || undefined}
@@ -883,26 +906,11 @@ export function Burraco({ locale }: { locale: Locale }) {
                       aria-label={cardText(cd, t.joker)}
                       onClick={() => onCard(cd)}
                     >
-                      <Pip c={cd} cw={cwHand} joker={t.joker} compact={cwHand < 50} />
+                      <Pip c={cd} cw={cwHand} joker={t.joker} />
                     </button>
                   ))}
                 </div>
               ))}
-            </div>
-
-            <div className={s.buttons}>
-              <button type="button" className={`${s.btn} ${s.ghost}`} onClick={() => setByRank((x) => !x)}>
-                {t.sort}
-              </button>
-              <button type="button" className={s.btn} disabled={!myTurn || m.phase !== "play" || sel.length < 3 || !arrange(sel)} onClick={onMeld}>
-                {t.meldBtn}
-              </button>
-              <button type="button" className={s.btn} disabled={!myTurn || m.phase !== "play" || meldTargets.size === 0} onClick={() => onAttach([...meldTargets][0])}>
-                {t.addBtn}
-              </button>
-              <button type="button" className={s.btn} disabled={!myTurn || m.phase !== "play" || sel.length !== 1} onClick={() => onDiscard()}>
-                {t.discardBtn}
-              </button>
             </div>
 
             {m.phase === "handEnd" && m.result && (
@@ -974,7 +982,7 @@ export function Burraco({ locale }: { locale: Locale }) {
                 )}
               </div>
             )}
-          </div>
+          </>
         )}
       </div>
       {online && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}

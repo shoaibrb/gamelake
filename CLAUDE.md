@@ -1194,6 +1194,28 @@ into an empty gap. Every new game (and every revamp) ships with all four:
    until it's in. Thumbnails in lists shimmer by themselves (`data-thumb`).
 Check it on a throttled phone (Playwright CDP: 9 Mbps, CPU ×4): the fill moves, a press during it plays, no empty gap appears.
 
+## Card tables: the approved layouts (23 Nov 2026)
+Shoaib approved the canvases "Okey and 101 Okey: table layouts" (https://claude.ai/artifact/DVQe2e5N7vXtwDau3Zgkz2) and "Card games:
+table layouts" (https://claude.ai/artifact/Av1catviLWDg6B2ZFkL8Ge; four types: trick-taking 4p, duels 2p, melding, solitaires), after
+seeing most card games sit small in the middle of the table (high quick-quit rates). Rules: card/tile size comes from the table's width
+AND height (never the window width alone, never a fixed max-width), your hand is the biggest thing on screen at the bottom, one "what to
+do now" line sits above it with the buttons, choices dock above the hand.
+- Okey / 101 Okey: `src/games/okey/layout.ts` (`fitTable`, `rackBlocks`): 15-column rack across the width, the tile you may take on its
+  left (`takeFrom`) and your throws on its right (`throwHere`, both in okey strings), complete melds underlined on the rack (green; 101:
+  gold with the value, pairs blue). 101's middle = one lane a player (Pip top, Shelly | stack | Hops, you nearest the rack: your
+  opening tray is your lane, with the 101 meter; tray tiles leave the rack). Room `flat`, `landscape`.
+- Sideways-only rooms (`RoomSpec.landscape`, Shoaib 23 Nov 2026): an upright phone (`useUprightPhone`) gets `TurnSideways` while
+  playing, Play on a phone goes full screen and locks landscape (`toggleFull(full, touch, "landscape")`), and short landscape frames
+  get a slim room bar (room.module.css, `.table[data-landscape]` drops the 420 px minimum).
+- Melding (Burraco, Scala 40, Machiavelli): `src/games/cards/meldLayout.ts` (`useBox`, `fitMeld`) + `meldTable.module.css` (zones, strip,
+  actions row, hand). Burraco's discard pile shows its last 6 cards spread (you take it all).
+- Trick tables Spades/Batak/Pinochle/Belote: `src/games/cards/trickLayout.ts` (`fitTrick`); `.wrap` fills the frame (page clamp,
+  full screen `--room-h`). Hearts and Crazy Eights size from `useTableHeight` (meldLayout.ts: the room's table box in full screen,
+  the window less the page chrome otherwise). Klaverjassen, Toepen, Plump already sized by height.
+- Still to do from the canvas: the duels (Scopa, Briscola, Tressette, Truco, Cribbage) with real traditional decks (Napoletane for the
+  Italian games, the Spanish deck for Truco; public-domain/CC sources from Wikimedia Commons or drawn by us, never a printer's scan),
+  then the solitaires.
+
 ## Pinball "Starlit Observatory" (22 Nov 2026)
 Shoaib picked A of the canvas "Pinball: own frame" (https://claude.ai/artifact/BtPsHjMNYJhG78jab7RY3Z). Room frame (GameShell `room` with
 `board: true`, `barBelow: !race`: Pause / New game sit in the bar; `ROOMS.pinball` night-navy bar, brass line, Cinzel from `/fonts/boardroom.css`,

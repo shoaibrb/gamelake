@@ -68,9 +68,10 @@ import {
 } from "./engine";
 import { okey101Strings, type Okey101Strings } from "./strings";
 import s from "./okey101.module.css";
+import { fitTable, rackBlocks, ROW } from "../okey/layout";
 
 type Mode = Level | "online";
-const COLS = 13;
+const COLS = 15;
 const SLOTS = COLS * 2;
 const SAVE = "gl-okey101-save";
 const RULES_KEY = "gl-okey101-rules";
@@ -350,7 +351,7 @@ export function Okey101({ locale }: { locale: Locale }) {
   const [summary, setSummary] = useState(false);
   const [ready, setReady] = useState(false);
   const [started, setStarted] = useState(false);
-  const [width, setWidth] = useState(360);
+  const [box, setBox] = useState({ w: 900, h: 660 });
   const [emote, setEmote] = useState<{ text: string; mine: boolean; key: number } | null>(null);
   const emoteTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -526,16 +527,30 @@ export function Okey101({ locale }: { locale: Locale }) {
   useLayoutEffect(() => {
     const el = wrap.current;
     if (!el) return;
-    const measure = () => setWidth((w) => (Math.abs(w - el.clientWidth) > 1 ? el.clientWidth : w));
+    const measure = () =>
+      setBox((b) => (Math.abs(b.w - el.clientWidth) > 1 || Math.abs(b.h - el.clientHeight) > 1 ? { w: el.clientWidth, h: el.clientHeight } : b));
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
-  const slotW = Math.max(22, Math.min(54, Math.floor((width - 12) / COLS)));
-  const rackTw = slotW - 3;
-  const tableTw = Math.max(28, Math.min(46, Math.round(width * 0.075)));
-  const meldTw = Math.max(17, Math.min(30, Math.round(width * 0.042)));
+  const geo = useMemo(() => fitTable(box.w, box.h, COLS, [150, 330]), [box.w, box.h]);
+  const rackTw = geo.tw;
+  const tableTw = geo.ttw;
+  // the felt above the rack holds three rows of lanes: each meld tile fits a lane's height
+  const tableH = box.h - (2 * ROW(geo.tw) + 8) - (geo.small ? 40 : 52) - 10;
+  const meldTw = Math.max(15, Math.min(40, Math.round(((tableH - 12) / 3 - (geo.small ? 10 : 30)) / 1.38)));
+  // tiles in the opening tray leave the rack (they sit in your lane); complete melds on the rack get a line and their value
+  const rackShown = useMemo(() => shownSlots.map((t) => (t !== null && inTray.has(t) ? null : t)), [shownSlots, inTray]);
+  const lines = useMemo(
+    () =>
+      rackBlocks(rackShown, COLS).flatMap((bl) => {
+        if (bl.tiles.length < 2) return [];
+        const m = makeMeld(bl.tiles, okey);
+        return m ? [{ ...bl, kind: m.kind, pts: m.kind === "pair" ? 0 : meldPoints(m) }] : [];
+      }),
+    [rackShown, okey],
+  );
 
   /* ------------------------------ animation ------------------------------ */
 
@@ -1252,34 +1267,149 @@ export function Okey101({ locale }: { locale: Locale }) {
     model.opened[d] === "pairs" ? y.badgePairs : model.opened[d] === "sets" ? y.badgeOpen : y.badgeClosed;
   const partnerD = (d: number) => (model.teams ? partner(d) : -1);
 
-  const seatBlock = (d: number) => (
-    <div
-      key={`seat${d}`}
-      ref={(el) => {
-        seatRefs.current[d] = el;
-      }}
-      className={`${o.seat} ${o[`seat${d}`]} ${s[`side${d}`]} ${model.turn === d ? o.seatTurn : ""}`}
-      style={{ "--pc": COLORS[model.chars[d]] } as CSSProperties}
-    >
-      <span className={o.avatar} aria-hidden="true">
-        <TokenArt char={model.chars[d]} />
-      </span>
-      <span className={o.who}>
-        <b>{model.names[d]}</b>
-        <span className={o.pts} aria-label={`${y.total}: ${model.scores[d]}`}>
-          {model.scores[d]}
-        </span>
-        <span className={`${s.badge} ${model.opened[d] ? s.badgeOn : ""}`}>
-          {badge(d)}
-          {model.opened[d] === "sets" ? ` ${opPts(d)}` : ""}
-          {partnerD(0) === d ? ` · ${y.partnerTag}` : ""}
-        </span>
-      </span>
-    </div>
-  );
-
   const pickedFree = sel.filter((t) => !inTray.has(t));
   const addable = canPlay && !!iOpened && pickedFree.length > 0;
+
+  /** A player's lane on the table: their plate, then the melds they've laid (yours also holds the opening tray). */
+  const lane = (d: number) => {
+    const mine = model.table.map((m, mi) => ({ m, mi })).filter(({ m }) => model.dOf(m.by) === d);
+    const turn = model.turn === d;
+    return (
+      <section
+        key={`lane${d}`}
+        className={`${s.lane} ${s[`lane${d}`]} ${turn ? s.laneTurn : ""} ${d === 0 ? s.laneMe : ""} ${d === 0 && teachAt === "tray" ? o.teach : ""}`}
+        style={{ "--pc": COLORS[model.chars[d]] } as CSSProperties}
+        aria-label={model.names[d]}
+      >
+        <header
+          ref={(el) => {
+            seatRefs.current[d] = el;
+          }}
+          className={s.laneHead}
+        >
+          <span className={s.laneAvatar} aria-hidden="true">
+            <TokenArt char={model.chars[d]} />
+          </span>
+          <span className={s.laneWho}>
+            <b>{model.names[d]}</b>
+            <span className={s.laneMeta}>
+              <span className={o.pts} aria-label={`${y.total}: ${model.scores[d]}`}>
+                {model.scores[d]}
+              </span>
+              <span className={`${s.badge} ${model.opened[d] ? s.badgeOn : ""}`}>
+                {badge(d)}
+                {model.opened[d] === "sets" ? ` ${opPts(d)}` : ""}
+                {partnerD(0) === d ? ` · ${y.partnerTag}` : ""}
+              </span>
+            </span>
+          </span>
+        </header>
+        <div className={s.melds}>
+          {d === 0 &&
+            !iOpened &&
+            tray.map((m, i) => (
+              <button
+                key={`t${i}`}
+                type="button"
+                className={`${s.meld} ${s.trayMeld}`}
+                onClick={() => setTray((l) => l.filter((_, k) => k !== i))}
+                aria-label={`${y.takeBack}: ${listOf(x, m, okey)}`}
+              >
+                {(makeMeld(m, okey)?.ts ?? m).map((t) => (
+                  <TileFace key={t} t={t} okey={okey} />
+                ))}
+              </button>
+            ))}
+          {mine.map(({ m, mi }) => {
+            const fits = addable && pickedFree.some((t) => addTo(m, t, okey) !== null);
+            return (
+              <button
+                key={`${m.ts[0]}-${mi}`}
+                type="button"
+                data-mi={mi}
+                className={`${s.meld} ${fits ? s.meldFits : ""} ${teachAt === "meld" && lesson?.mi === mi ? o.teach : ""}`}
+                onClick={() => doAdd(mi)}
+                aria-label={meldLabel(x, y, m, okey, model.names[d])}
+              >
+                {m.ts.map((t) => (
+                  <span key={t} data-mt={t} className={glow.includes(t) ? s.glow : ""}>
+                    <TileFace t={t} okey={okey} />
+                  </span>
+                ))}
+              </button>
+            );
+          })}
+          {d === 0 && !iOpened && !tray.length && !mine.length && <small className={s.laneHint}>{y.trayHint}</small>}
+        </div>
+        {d === 0 && !iOpened && tray.length > 0 && (
+          <span className={`${s.meter} ${trayInfo?.ok ? s.meterOk : ""}`} aria-live="polite">
+            <span className={s.meterBar}>
+              <span
+                style={{
+                  width: `${Math.min(100, trayInfo?.kind === "pairs" ? ((trayInfo?.pairs ?? 0) / PAIRS_AT) * 100 : ((trayInfo?.points ?? 0) / OPEN_AT) * 100)}%`,
+                }}
+              />
+            </span>
+            {trayInfo?.kind === "pairs" ? y.pairsOf(trayInfo.pairs, PAIRS_AT) : y.ptsOf(trayInfo?.points ?? 0, OPEN_AT)}
+          </span>
+        )}
+      </section>
+    );
+  };
+
+  /** A discard spot: 1 and 2 in the table's top corners, 3 (yours to take) and 0 (your throws) beside the rack. */
+  const pileBlock = (d: number) => {
+    const top = pileTop(d);
+    const n = model.piles[d].length;
+    const takeIt = d === 3 && canDraw && n > 0;
+    const throwIt = d === 0 && canPlay && sel.length === 1 && model.must === null;
+    const label = d === 0 ? x.yourPile : x.pileOf(model.names[d]);
+    const inner = (
+      <>
+        {n > 1 && <TileFace t={0} okey={okey} back className={o.under} />}
+        {top !== undefined ? <TileFace key={`${top}-${n}`} t={top} okey={okey} /> : <span className={o.emptySpot} />}
+      </>
+    );
+    const cls = `${o.pile} ${takeIt || throwIt ? o.can : ""} ${teachAt === "pile" && d === 3 ? o.teach : ""}`;
+    const ref = (el: HTMLElement | null) => {
+      pileRefs.current[d] = el;
+    };
+    const spot =
+      d === 3 || d === 0 ? (
+        <button
+          type="button"
+          ref={ref}
+          className={cls}
+          data-okey={d === 3 ? "pile" : "mine"}
+          onClick={() => (d === 3 ? doDraw("pile") : doThrow())}
+          disabled={d === 3 ? !takeIt : !throwIt}
+          aria-label={top !== undefined ? `${label}: ${tileName(x, top, okey)}` : label}
+        >
+          {inner}
+        </button>
+      ) : (
+        <div ref={ref} className={cls} role="img" aria-label={top !== undefined ? `${label}: ${tileName(x, top, okey)}` : label}>
+          {inner}
+        </div>
+      );
+    const cap = d === 3 ? x.takeFrom(model.names[3]) : d === 0 ? x.throwHere : model.names[d];
+    return (
+      <div key={`p${d}`} className={`${o.pileBox} ${o[`pile${d}`]} ${takeIt || throwIt ? o.live : ""}`}>
+        {spot}
+        <small className={o.pileCap}>{cap}</small>
+      </div>
+    );
+  };
+
+  const prompt = !live || !ready || !started
+    ? ""
+    : canDraw
+      ? y.drawPrompt
+      : canPlay
+        ? model.must !== null
+          ? y.mustUse(tileName(x, model.must, okey))
+          : y.playPrompt
+        : turnLabel;
 
   const summaryCard =
     showSummary && done ? (
@@ -1328,6 +1458,8 @@ export function Okey101({ locale }: { locale: Locale }) {
         title: gameName("okey101", locale),
         // tiles, not cards: the start card shows the cover
         icon: "/covers/okey101.webp",
+        flat: true,
+        landscape: true,
         options: online
           ? undefined
           : [
@@ -1397,12 +1529,17 @@ export function Okey101({ locale }: { locale: Locale }) {
     >
       <div
         ref={wrap}
-        className={`${o.game} ${s.game} ${width < 560 ? s.narrow : ""}`}
+        className={`${o.game} ${s.game} ${geo.small ? `${o.small} ${s.small}` : ""}`}
         style={
           {
-            "--sw": `${slotW}px`,
-            "--rtw": `${rackTw}px`,
-            "--rth": `${Math.round(rackTw * 1.38)}px`,
+            "--cols": COLS,
+            "--rtw": `${geo.tw}px`,
+            "--rth": `${Math.round(geo.tw * 1.38)}px`,
+            "--gap": `${geo.gap}px`,
+            "--pad": `${geo.pad}px`,
+            "--ptw": `${geo.ptw}px`,
+            "--pth": `${Math.round(geo.ptw * 1.38)}px`,
+            "--side": `${geo.side}px`,
             "--ttw": `${tableTw}px`,
             "--tth": `${Math.round(tableTw * 1.38)}px`,
             "--mtw": `${meldTw}px`,
@@ -1410,163 +1547,62 @@ export function Okey101({ locale }: { locale: Locale }) {
           } as CSSProperties
         }
       >
-        <div className={`${o.table} ${s.felt}`} role="group" aria-label={`${x.middle}: ${x.stackLeft(model.stack)}`}>
-          {[1, 2, 3].map(seatBlock)}
+        <div className={o.table} role="group" aria-label={`${x.middle}: ${x.stackLeft(model.stack)}`}>
+          {[2, 1].map(pileBlock)}
 
-          {[0, 1, 2, 3].map((d) => {
-            const top = pileTop(d);
-            const n = model.piles[d].length;
-            const takeIt = d === 3 && canDraw && n > 0;
-            const throwIt = d === 0 && canPlay && sel.length === 1 && model.must === null;
-            const label = d === 0 ? x.yourPile : x.pileOf(model.names[d]);
-            const inner = (
-              <>
-                {n > 1 && <TileFace t={0} okey={okey} back className={o.under} />}
-                {top !== undefined ? <TileFace key={`${top}-${n}`} t={top} okey={okey} /> : <span className={o.emptySpot} />}
-              </>
-            );
-            const cls = `${o.pile} ${o[`pile${d}`]} ${takeIt || throwIt ? o.can : ""} ${teachAt === "pile" && d === 3 ? o.teach : ""}`;
-            return d === 3 || d === 0 ? (
-              <button
-                key={d}
-                type="button"
-                ref={(el) => {
-                  pileRefs.current[d] = el;
-                }}
-                className={cls}
-                data-okey={d === 3 ? "pile" : "mine"}
-                onClick={() => (d === 3 ? doDraw("pile") : doThrow())}
-                disabled={d === 3 ? !takeIt : !throwIt}
-                aria-label={top !== undefined ? `${label}: ${tileName(x, top, okey)}` : label}
-              >
-                {inner}
-              </button>
-            ) : (
-              <div
-                key={d}
-                ref={(el) => {
-                  pileRefs.current[d] = el;
-                }}
-                className={cls}
-                role="img"
-                aria-label={top !== undefined ? `${label}: ${tileName(x, top, okey)}` : label}
-              >
-                {inner}
-              </div>
-            );
-          })}
-
-          {/* the melds everyone has laid */}
+          {/* the table: each player's melds in their own lane (Pip on top, Shelly and Hops either side of the stack, you
+              nearest the rack, where your opening is put together) */}
           <div ref={boardRef} className={s.board} role="group" aria-label={y.tableMelds}>
-            {!model.table.length && <p className={s.boardEmpty}>{y.boardEmpty}</p>}
-            {model.table.map((m, mi) => {
-              const d = model.dOf(m.by);
-              const fits = addable && pickedFree.some((t) => addTo(m, t, okey) !== null);
-              return (
+            {[2, 3, 1, 0].map(lane)}
+            <div className={s.mid}>
+              <div className={o.centerCol}>
                 <button
-                  key={`${m.ts[0]}-${mi}`}
+                  ref={stackRef}
                   type="button"
-                  data-mi={mi}
-                  className={`${s.meld} ${fits ? s.meldFits : ""} ${teachAt === "meld" && lesson?.mi === mi ? o.teach : ""}`}
-                  style={{ "--pc": COLORS[model.chars[d]] } as CSSProperties}
-                  onClick={() => doAdd(mi)}
-                  aria-label={meldLabel(x, y, m, okey, model.names[d])}
+                  className={`${o.stack} ${canDraw ? o.can : ""} ${teachAt === "stack" ? o.teach : ""}`}
+                  data-okey="stack"
+                  onClick={() => doDraw("stack")}
+                  disabled={!canDraw}
+                  aria-label={`${x.middle}: ${x.stackLeft(model.stack)}`}
                 >
-                  {m.ts.map((t) => (
-                    <span key={t} data-mt={t} className={glow.includes(t) ? s.glow : ""}>
-                      <TileFace t={t} okey={okey} />
-                    </span>
-                  ))}
+                  {model.stack > 1 && <TileFace t={0} okey={okey} back className={o.stack2} />}
+                  {model.stack > 0 && <TileFace t={0} okey={okey} back />}
+                  <span className={o.stackCount}>{model.stack}</span>
                 </button>
-              );
-            })}
-          </div>
-
-          {/* the middle stack, the indicator and the okey, with your name plate */}
-          <div className={s.middle}>
-            <button
-              ref={stackRef}
-              type="button"
-              className={`${o.stack} ${canDraw ? o.can : ""} ${teachAt === "stack" ? o.teach : ""}`}
-              data-okey="stack"
-              onClick={() => doDraw("stack")}
-              disabled={!canDraw}
-              aria-label={`${x.middle}: ${x.stackLeft(model.stack)}`}
-            >
-              {model.stack > 1 && <TileFace t={0} okey={okey} back className={o.stack2} />}
-              {model.stack > 0 && <TileFace t={0} okey={okey} back />}
-              <span className={o.stackCount}>{model.stack}</span>
-            </button>
-            <div className={o.indicator}>
-              <TileFace t={model.indicator} okey={-1} />
-              <small>{x.indicator}</small>
-            </div>
-            <div className={o.okeyIs} aria-label={`${x.okey}: ${x.tile(x.colors[colorOf(okey)], numOf(okey))}`}>
-              <small>{x.okey}</small>
-              <TileFace t={okey} okey={okey} className={o.okeyMini} />
-            </div>
-            <div className={`${s.mePlate} ${model.turn === 0 ? o.seatTurn : ""}`} style={{ "--pc": COLORS[model.chars[0]] } as CSSProperties}>
-              <b>{model.names[0]}</b>
-              <span className={o.pts}>{model.scores[0]}</span>
-              <span className={`${s.badge} ${iOpened ? s.badgeOn : ""}`}>
-                {badge(0)}
-                {iOpened === "sets" ? ` ${opPts(0)}` : ""}
-              </span>
+                <small>{x.middle}</small>
+              </div>
+              <div className={`${o.centerCol} ${o.indicator}`}>
+                <TileFace t={model.indicator} okey={-1} />
+                <small>{x.indicator}</small>
+              </div>
+              <div className={`${o.centerCol} ${o.okeyIs}`} aria-label={`${x.okey}: ${x.tile(x.colors[colorOf(okey)], numOf(okey))}`}>
+                <TileFace t={okey} okey={okey} className={o.okeyMini} />
+                <small>{x.okey}</small>
+              </div>
             </div>
           </div>
         </div>
 
-        {/* the opening being put together */}
-        {!iOpened && (tray.length > 0 || (canPlay && model.rack.length >= 20)) && (
-          <div className={`${s.tray} ${teachAt === "tray" ? o.teach : ""}`} aria-live="polite">
-            <div className={s.trayHead}>
-              <b>{y.opening}</b>
-              <span className={`${s.trayPts} ${trayInfo?.ok ? s.trayOk : ""}`}>
-                {trayInfo?.kind === "pairs" ? y.pairsOf(trayInfo.pairs, PAIRS_AT) : y.ptsOf(trayInfo?.points ?? 0, OPEN_AT)}
-              </span>
-            </div>
-            <div className={s.trayMelds}>
-              {tray.length ? (
-                tray.map((m, i) => (
-                  <button key={i} type="button" className={s.trayMeld} onClick={() => setTray((l) => l.filter((_, k) => k !== i))} aria-label={`${y.takeBack}: ${listOf(x, m, okey)}`}>
-                    {(makeMeld(m, okey)?.ts ?? m).map((t) => (
-                      <TileFace key={t} t={t} okey={okey} />
-                    ))}
-                  </button>
-                ))
-              ) : (
-                <small className={s.trayHint}>{y.trayHint}</small>
-              )}
-            </div>
-            {tray.length > 0 && (
-              <div className={s.trayActs}>
-                <button type="button" className={`${o.actBtn} ${o.throwBtn}`} onClick={takeBack}>
-                  {y.takeBack}
-                </button>
-                <button type="button" className={`${o.actBtn} ${o.finishBtn}`} onClick={doOpen} disabled={!canPlay || !trayInfo?.ok} data-okey="open">
-                  {y.open}
-                </button>
-              </div>
-            )}
-          </div>
-        )}
-
         <div className={o.bar}>
+          <p className={`${o.prompt} ${myTurn ? o.promptOn : ""}`} aria-live="polite">
+            <span className={o.clock} aria-hidden="true" />
+            <span>{prompt}</span>
+          </p>
           <div className={o.sorts} role="group" aria-label={x.sort}>
-            <button type="button" className={o.sortBtn} onClick={() => sortBy("sets")} disabled={!model.rack.length}>
+            <button type="button" className={o.sortBtn} onClick={() => sortBy("sets")} disabled={!model.rack.length} title={y.sortSets}>
               <span className={o.sortIcon} aria-hidden="true">
                 <i className={o.c0}>3</i>
                 <i className={o.c0}>4</i>
                 <i className={o.c2}>4</i>
               </span>
-              {y.sortSets}
+              <span className={o.sortLab}>{y.sortSets}</span>
             </button>
-            <button type="button" className={o.sortBtn} onClick={() => sortBy("pairs")} disabled={!model.rack.length}>
+            <button type="button" className={o.sortBtn} onClick={() => sortBy("pairs")} disabled={!model.rack.length} title={x.sortPairs}>
               <span className={o.sortIcon} aria-hidden="true">
                 <i className={o.c1}>9</i>
                 <i className={o.c1}>9</i>
               </span>
-              {x.sortPairs}
+              <span className={o.sortLab}>{x.sortPairs}</span>
             </button>
           </div>
           <div className={o.acts}>
@@ -1574,6 +1610,22 @@ export function Okey101({ locale }: { locale: Locale }) {
               <button type="button" className={`${o.actBtn} ${o.throwBtn}`} onClick={doUntake} data-okey="untake">
                 {y.putBack}
               </button>
+            )}
+            {!iOpened && tray.length > 0 && (
+              <>
+                <button type="button" className={`${o.actBtn} ${o.throwBtn}`} onClick={takeBack}>
+                  {y.takeBack}
+                </button>
+                <button
+                  type="button"
+                  className={`${o.actBtn} ${o.finishBtn} ${teachAt === "tray" ? o.teach : ""}`}
+                  onClick={doOpen}
+                  disabled={!canPlay || !trayInfo?.ok}
+                  data-okey="open"
+                >
+                  {y.open}
+                </button>
+              </>
             )}
             <button type="button" className={`${o.actBtn} ${s.layBtn}`} onClick={doLay} disabled={!canPlay || pickedFree.length < 2} data-okey="lay">
               {y.lay}
@@ -1590,43 +1642,66 @@ export function Okey101({ locale }: { locale: Locale }) {
           </div>
         </div>
 
-        <div ref={rackRef} className={`${o.rack} ${s.rack}`} role="group" aria-label={x.rack}>
-          {shownSlots.map((t, i) => (
-            <div key={i} className={o.slot} data-slot={i}>
-              {t !== null && (
-                <button
-                  type="button"
-                  className={[
-                    o.rackTile,
-                    sel.includes(t) ? o.sel : "",
-                    inTray.has(t) ? s.inTray : "",
-                    fresh === t ? o.fresh : "",
-                    model.must === t ? s.must : "",
-                    lesson?.tiles?.includes(t) && lesson.at !== "tray" ? o.teach : "",
-                    flash.includes(t) ? o.flash : "",
-                    drag?.t === t ? o.dragging : "",
-                  ].join(" ")}
-                  style={drag?.t === t ? ({ "--dx": `${drag.dx}px`, "--dy": `${drag.dy}px` } as CSSProperties) : undefined}
-                  data-tile={t}
-                  aria-label={`${tileName(x, t, okey)}${inTray.has(t) ? ` (${y.opening})` : ""}`}
-                  aria-pressed={sel.includes(t)}
-                  onPointerDown={(ev) => onDown(ev, t)}
-                  onPointerMove={onMove}
-                  onPointerUp={onUp}
-                  onPointerCancel={() => {
-                    dragRef.current = null;
-                    setDrag(null);
-                  }}
-                  onKeyDown={(ev) => onKey(ev, t)}
-                  onClick={(ev) => {
-                    if (ev.detail === 0) tapTile(t);
-                  }}
+        <div className={o.rackRow}>
+          {pileBlock(3)}
+          <div ref={rackRef} className={o.rack} role="group" aria-label={x.rack}>
+            {rackShown.map((t, i) => (
+              <div key={i} className={o.slot} data-slot={i} style={{ gridColumn: (i % COLS) + 1, gridRow: Math.floor(i / COLS) + 1 }}>
+                {t !== null && (
+                  <button
+                    type="button"
+                    className={[
+                      o.rackTile,
+                      sel.includes(t) ? o.sel : "",
+                      fresh === t ? o.fresh : "",
+                      model.must === t ? s.must : "",
+                      lesson?.tiles?.includes(t) && lesson.at !== "tray" ? o.teach : "",
+                      flash.includes(t) ? o.flash : "",
+                      drag?.t === t ? o.dragging : "",
+                    ].join(" ")}
+                    style={drag?.t === t ? ({ "--dx": `${drag.dx}px`, "--dy": `${drag.dy}px` } as CSSProperties) : undefined}
+                    data-tile={t}
+                    aria-label={tileName(x, t, okey)}
+                    aria-pressed={sel.includes(t)}
+                    onPointerDown={(ev) => onDown(ev, t)}
+                    onPointerMove={onMove}
+                    onPointerUp={onUp}
+                    onPointerCancel={() => {
+                      dragRef.current = null;
+                      setDrag(null);
+                    }}
+                    onKeyDown={(ev) => onKey(ev, t)}
+                    onClick={(ev) => {
+                      if (ev.detail === 0) tapTile(t);
+                    }}
+                  >
+                    <TileFace t={t} okey={okey} />
+                  </button>
+                )}
+              </div>
+            ))}
+            {lines.map((l) => (
+              <span
+                key={`l${l.row}-${l.col}`}
+                className={`${o.meldLine} ${l.kind === "pair" ? o.pairLine : s.goldLine}`}
+                style={{ gridColumn: `${l.col + 1} / span ${l.tiles.length}`, gridRow: l.row + 1 }}
+                aria-hidden="true"
+              />
+            ))}
+            {lines
+              .filter((l) => l.pts > 0)
+              .map((l) => (
+                <span
+                  key={`v${l.row}-${l.col}`}
+                  className={o.meldVal}
+                  style={{ gridColumn: `${l.col + 1} / span ${l.tiles.length}`, gridRow: l.row + 1 }}
+                  aria-hidden="true"
                 >
-                  <TileFace t={t} okey={okey} />
-                </button>
-              )}
-            </div>
-          ))}
+                  {l.pts}
+                </span>
+              ))}
+          </div>
+          {pileBlock(0)}
         </div>
         <div ref={layer} className={o.layer} aria-hidden="true" />
       </div>

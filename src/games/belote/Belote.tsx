@@ -7,6 +7,8 @@ import type { Locale } from "@/lib/i18n";
 import { isRed, mulberry32, suitOf, type Card } from "../cards/cards";
 import { celebrate } from "../cards/Cascade";
 import { useTableSize } from "../cards/useTableSize";
+import { useBox } from "../cards/meldLayout";
+import { fitTrick } from "../cards/trickLayout";
 import { useWornBack } from "../shared/SponsorContext";
 import { TokenArt } from "../ludo/Board";
 import { useEmbed } from "../shared/EmbedContext";
@@ -218,6 +220,7 @@ export function Belote({ locale }: { locale: Locale }) {
   const center = useRef<HTMLDivElement>(null);
   const seatEls = useRef<(HTMLDivElement | null)[]>([null, null, null, null]);
   const size = useTableSize(wrap, true);
+  const box = useBox(wrap);
 
   const later = (ms: number, fn: () => void) => timers.current.push(window.setTimeout(fn, ms));
   const clearTimers = () => {
@@ -792,12 +795,7 @@ export function Belote({ locale }: { locale: Locale }) {
 
   // ---- geometry ------------------------------------------------------------------------------------
   const W = Math.max(280, size.w || 340);
-  const geo = useMemo(() => {
-    const phone = W < 520;
-    const cw = Math.round(Math.max(54, Math.min(88, W / 5.2)));
-    const tw = Math.round(Math.max(48, Math.min(72, W / 6.8)));
-    return { phone, cw, ch: Math.round(cw * 1.4), tw, th: Math.round(tw * 1.4) };
-  }, [W]);
+  const geo = useMemo(() => fitTrick(W, box.h), [W, box.h]);
   // cards that just arrived in the hand drop in from the deck (worked out while drawing, so they never flash in place first)
   const prevHand = useRef<Card[]>([]);
   const fresh = useRef<{ cards: Card[]; until: number }>({ cards: [], until: 0 });

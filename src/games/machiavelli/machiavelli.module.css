@@ -528,3 +528,13 @@
   opacity: 0.25;
   cursor: default;
 }
+
+/* the approved table layout (23 Nov 2026): the deck rides in the players' row */
+.deckChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.deckChip .pile {
+  cursor: default;
+}
