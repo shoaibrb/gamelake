@@ -39,6 +39,7 @@ type Snap = { at: number; rows: BlobRow[] };
 /** Your own blob online: predicted here. `hist` = where it was and when (to match the table's rows), `cx/cy` = correction still to
  *  ease in, `cell` = the square it's on, `frozen` = when a splat was foreseen here (0 = none). */
 type Me = { x: number; y: number; ang: number; on: boolean; hist: { x: number; y: number; t: number }[]; cx: number; cy: number; cell: number; frozen: number };
+const angDiff = (a: number, b: number) => ((a - b + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
 const freshMe = (): Me => ({ x: 0, y: 0, ang: 0, on: false, hist: [], cx: 0, cy: 0, cell: -1, frozen: 0 });
 /** How long a foreseen splat waits for the table to agree before it's taken back (ms). */
 const GUESS_MS = 700;
@@ -939,8 +940,10 @@ export function GooSquad({ locale }: { locale: Locale }) {
               m.ang += clamp(da, -TURN * dt, TURN * dt);
               // the table's correction, a little each frame (never a jump)
               const ease = 1 - Math.exp(-dt * 10);
-              const sx = m.cx * ease;
-              const sy = m.cy * ease;
+              // never faster than half the character's own speed: a bigger push looks like a jump forward
+              const cap = (SPEED * 0.5 * dt) / Math.max(1e-6, Math.hypot(m.cx, m.cy) * ease);
+              const sx = m.cx * ease * Math.min(1, cap);
+              const sy = m.cy * ease * Math.min(1, cap);
               m.cx -= sx;
               m.cy -= sy;
               for (const h of m.hist) {
@@ -980,9 +983,13 @@ export function GooSquad({ locale }: { locale: Locale }) {
           }
         }
         // where you're heading, a few times a second (and at once when it turns)
-        const want = aim.current;
+        // the heading this page is actually flying, not where the pointer is: the table turns toward the pointer at its own pace
+        // and, with the pointer close to straight behind, could turn the other way round (circling made the two paths split and
+        // your character lurch or snap to the table's)
+        const mh = me.current;
+        const want = aim.current === null ? null : mh.on ? mh.ang : aim.current;
         const sv = sent.current;
-        if (want !== null && play && (Math.abs(want - sv.a) > 0.03 || now - sv.at > 400) && now - sv.at > 1000 / LIVE_HZ) {
+        if (want !== null && play && (Math.abs(angDiff(want, sv.a)) > 0.03 || now - sv.at > 400) && now - sv.at > 1000 / LIVE_HZ) {
           sv.a = want;
           sv.at = now;
           sendRef.current({ t: "live", d: { k: "a", a: Math.round(want * 1000) / 1000 } });

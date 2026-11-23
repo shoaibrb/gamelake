@@ -42,6 +42,7 @@ type Me = { x: number; y: number; ang: number; on: boolean; hist: { x: number; y
 const BACK_MS = 4000;
 /** A firefly seen caught on this screen first waits this long for the table to agree. */
 const GUESS_MS = 900;
+const angDiff = (a: number, b: number) => ((a - b + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
 const freshMe = (): Me => ({ x: 0, y: 0, ang: 0, on: false, hist: [], cx: 0, cy: 0 });
 
 const FONTS = "/fonts/fireflychoir.css";
@@ -989,15 +990,17 @@ export function FireflyChoir({ locale }: { locale: Locale }) {
               const da = ((want - m.ang + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
               m.ang += clamp(da, -TURN * dt, TURN * dt);
               const ez = 1 - Math.exp(-dt * 10);
-              const ex = m.cx * ez;
-              const ey = m.cy * ez;
+              // never faster than half the character's own speed: a bigger push looks like a jump forward
+              const spd = speedOf(v.n);
+              const cap = (spd * 0.5 * dt) / Math.max(1e-6, Math.hypot(m.cx, m.cy) * ez);
+              const ex = m.cx * ez * Math.min(1, cap);
+              const ey = m.cy * ez * Math.min(1, cap);
               m.cx -= ex;
               m.cy -= ey;
               for (const h of m.hist) {
                 h.x += ex;
                 h.y += ey;
               }
-              const spd = speedOf(v.n);
               m.x += Math.cos(m.ang) * spd * dt + ex;
               m.y += Math.sin(m.ang) * spd * dt + ey;
               const d = Math.hypot(m.x, m.y);
@@ -1024,9 +1027,13 @@ export function FireflyChoir({ locale }: { locale: Locale }) {
               }
             }
           });
-        const want = aim.current;
+        // the heading this page is actually flying, not where the pointer is: the table turns toward the pointer at its own pace
+        // and, with the pointer close to straight behind, could turn the other way round (circling made the two paths split and
+        // your character lurch or snap to the table's)
+        const mh = me.current;
+        const want = aim.current === null ? null : mh.on ? mh.ang : aim.current;
         const sv = sent.current;
-        if (play && want !== null && (Math.abs(want - sv.a) > 0.03 || now - sv.at > 400) && now - sv.at > 1000 / LIVE_HZ) {
+        if (play && want !== null && (Math.abs(angDiff(want, sv.a)) > 0.03 || now - sv.at > 400) && now - sv.at > 1000 / LIVE_HZ) {
           sv.a = want;
           sv.at = now;
           sendRef.current({ t: "live", d: { k: "a", a: Math.round(want * 1000) / 1000 } });

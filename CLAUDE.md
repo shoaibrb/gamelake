@@ -1775,6 +1775,11 @@ better than the mockup (Shoaib approved the sheet): golden-hour sky, Gabarito se
   long tasks), `jitnet.py [base]` (online, every socket message held 40–120 ms IN ORDER: share of rough frames for you and the
   others; 0% after the fix, ~40% before), `seq.py` (one kite's movement per frame). Many local test rooms hit the rt rate limit
   (429): clear D1 `attempts` in `.wrangler/state`.
+  Circling lurch (23 Nov 2026, Shoaib: circling shot the kite/blob forward "as if teleported"): pages sent the POINTER's direction and the
+  table turned toward it on its own; with the pointer near straight behind (circling) the table could turn the other way round, the paths
+  split and the page snapped to the table (165 u in one frame). Kite Fight, Goo Squad and Firefly Choir now send the heading the page is
+  really flying (`me.ang`), and a correction moves your character at most half its speed a frame. Test `/home/claude/tests/circle/circle.py
+  kite|goo|choir [base] [lag]` (mouse orbits the centre; per-frame jumps of your own character). Any new predicted game sends its heading.
   Safety: no "cerol"/glass-coated line anywhere (dangerous and often illegal in Brazil): the gold part is just the neck (pt pescoço).
 - `art/kite.ts`: each kite drawn ONCE per shape × paint × size into a sprite (ripstop weave, billowed light per sail half, hem, stitching,
   gold rim towards the sun, carbon spars, tip caps) + a blurred shadow sprite; `drawTail` = twisting ribbon tails (twist by length).

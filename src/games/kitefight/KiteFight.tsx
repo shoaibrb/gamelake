@@ -55,6 +55,7 @@ const segD2 = (ax: number, ay: number, bx: number, by: number, cx: number, cy: n
   if (cr(ax, ay, bx, by, cx, cy) * cr(ax, ay, bx, by, dx, dy) < 0 && cr(cx, cy, dx, dy, ax, ay) * cr(cx, cy, dx, dy, bx, by) < 0) return 0;
   return Math.min(pt(ax, ay, cx, cy, dx, dy), pt(bx, by, cx, cy, dx, dy), pt(cx, cy, ax, ay, bx, by), pt(dx, dy, ax, ay, bx, by));
 };
+const angDiff = (a: number, b: number) => ((a - b + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
 const freshMe = (): Me => ({ x: 0, y: 0, ang: 0, on: false, hist: [], cx: 0, cy: 0 });
 
 const FONTS = "/fonts/kitefight.css";
@@ -1014,8 +1015,10 @@ export function KiteFight({ locale }: { locale: Locale }) {
               const da = ((want - m.ang + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
               m.ang += clamp(da, -TURN * dt, TURN * dt);
               const ease = 1 - Math.exp(-dt * 10);
-              const ex = m.cx * ease;
-              const ey = m.cy * ease;
+              // never faster than half the character's own speed: a bigger push looks like a jump forward
+              const cap = (SPEED * 0.5 * dt) / Math.max(1e-6, Math.hypot(m.cx, m.cy) * ease);
+              const ex = m.cx * ease * Math.min(1, cap);
+              const ey = m.cy * ease * Math.min(1, cap);
               m.cx -= ex;
               m.cy -= ey;
               for (const h of m.hist) {
@@ -1076,10 +1079,14 @@ export function KiteFight({ locale }: { locale: Locale }) {
           });
         }
         // where you're heading and whether you're pulling, a few times a second (and at once when it changes)
-        const want = aim.current;
+        // the heading this page is actually flying, not where the pointer is: the table turns toward the pointer at its own pace
+        // and, with the pointer close to straight behind, could turn the other way round (circling made the two paths split and
+        // your character lurch or snap to the table's)
+        const mh = me.current;
+        const want = aim.current === null ? null : mh.on ? mh.ang : aim.current;
         const sv = sent.current;
         const bb = pl ? 1 : 0;
-        if (play && want !== null && (Math.abs(want - sv.a) > 0.03 || bb !== sv.b || now - sv.at > 400) && now - sv.at > 1000 / LIVE_HZ) {
+        if (play && want !== null && (Math.abs(angDiff(want, sv.a)) > 0.03 || bb !== sv.b || now - sv.at > 400) && now - sv.at > 1000 / LIVE_HZ) {
           sv.a = want;
           sv.b = bb;
           sv.at = now;
