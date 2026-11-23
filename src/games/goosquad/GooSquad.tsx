@@ -1,6 +1,7 @@
 "use client";
 
 import { chase, EXTRA_MS, reconcile, remember } from "../shared/predict";
+import { IoControls, ioControlsCard, KEYS_ICON } from "../shared/IoControls";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import { GameShell, type EndCard } from "../shared/GameShell";
@@ -1061,6 +1062,8 @@ export function GooSquad({ locale }: { locale: Locale }) {
   const onlineOk = onlineMode(table, embedded, "online", o.online).length > 0;
   const live = isNet && table.phase === "live";
   const peek = useMenuPeek(phase === "play", toMenu);
+  const [ctlOpen, setCtlOpen] = useState(false);
+  const closeCtl = useCallback(() => setCtlOpen(false), []);
   const meTeam = ME.current >= 0 ? ME.current >> 1 : pick >> 1;
   const squad = x.squadOf(x.squads[meTeam]);
   const mateName = names.current[(ME.current >= 0 ? ME.current : pick) ^ 1];
@@ -1072,7 +1075,10 @@ export function GooSquad({ locale }: { locale: Locale }) {
       kicker={best > 0 ? `${x.kicker} · ${x.best} ${pct(best)}` : x.kicker}
       title={x.title}
       blurb={x.tagline}
-      cards={onlineOk ? [{ id: "race", icon: <Icon d={ICONS.users} />, title: x.party, sub: x.partySub, badge: "2–16", onClick: playOnline }] : []}
+      cards={[
+        ...(onlineOk ? [{ id: "race", icon: <Icon d={ICONS.users} />, title: x.party, sub: x.partySub, badge: "2–16", onClick: playOnline }] : []),
+        { id: "controls", icon: <Icon d={KEYS_ICON} />, ...ioControlsCard(locale), onClick: () => setCtlOpen(true), stay: true },
+      ]}
       playLabel={undefined}
       onPlay={play}
     />
@@ -1169,6 +1175,7 @@ export function GooSquad({ locale }: { locale: Locale }) {
           }
         />
         {peek.on && <CozyPeek>{startCard(peek.props)}</CozyPeek>}
+        {ctlOpen && <IoControls locale={locale} game="goosquad" onClose={closeCtl} />}
         <div className={`${cz.body} ${s.field}`}>
           <div className={s.stage} ref={stageRef} {...pointer} data-play={playing || undefined}>
             <canvas ref={glRef} className={s.gl} aria-hidden="true" />

@@ -1,0 +1,110 @@
+/* The io games' Controls card (start card → Controls): drawn in the game's own --cz-* colours over its frame. */
+.scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.55);
+}
+.card {
+  width: min(560px, 100%);
+  max-height: 100%;
+  overflow: auto;
+  box-sizing: border-box;
+  padding: 20px 20px 18px;
+  border-radius: 18px;
+  background: var(--cz-card, #152031);
+  color: var(--cz-ink, #eef3fa);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+  font-family: Figtree, system-ui, sans-serif;
+  container-type: inline-size;
+}
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.head h2 {
+  margin: 0;
+  font: 800 24px/1.1 var(--cz-title, system-ui);
+  color: var(--cz-ink, #eef3fa);
+}
+.close {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 0;
+  background: var(--cz-tool, rgba(255, 255, 255, 0.08));
+  color: var(--cz-ink, #eef3fa);
+  font-size: 20px;
+  cursor: pointer;
+}
+.close:focus-visible {
+  outline: 3px solid var(--cz-accent, #c8f53b);
+  outline-offset: 2px;
+}
+.table {
+  width: 100%;
+  margin-top: 14px;
+  border-collapse: collapse;
+}
+.table th,
+.table td {
+  padding: 11px 8px;
+  text-align: left;
+  vertical-align: top;
+  font-size: 15px;
+  line-height: 1.45;
+  border-top: 1px solid var(--cz-line, rgba(255, 255, 255, 0.14));
+}
+.table thead th {
+  border-top: 0;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cz-sub, #8fa1b8);
+}
+.table tbody th {
+  font-weight: 800;
+  white-space: nowrap;
+}
+.table td {
+  color: var(--cz-ink, #eef3fa);
+}
+.table kbd {
+  display: inline-block;
+  min-width: 1.6em;
+  padding: 1px 6px;
+  margin: 1px 2px;
+  border-radius: 6px;
+  border: 1px solid var(--cz-line, rgba(255, 255, 255, 0.25));
+  font: 700 13px/1.5 Figtree, system-ui, sans-serif;
+  text-align: center;
+}
+/* phones: one column per action, computer and touch under each other */
+@container (max-width: 520px) {
+  .table thead {
+    display: none;
+  }
+  .table tr {
+    display: grid;
+    grid-template-columns: 1fr;
+    border-top: 1px solid var(--cz-line, rgba(255, 255, 255, 0.14));
+    padding: 8px 0;
+  }
+  .table th,
+  .table td {
+    border-top: 0;
+    padding: 3px 4px;
+  }
+  .table td::before {
+    content: attr(data-l) ": ";
+    font-weight: 700;
+    color: var(--cz-sub, #8fa1b8);
+  }
+}

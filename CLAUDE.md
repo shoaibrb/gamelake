@@ -2083,6 +2083,13 @@ Truths); own Cozy frame.
   renderer, esbuild, shot.py at 2×). Tests `/home/claude/tests/dominorush/play.py pc|ph <locale>` (out/ on 8791), `net.py` (wrangler dev +
   pages dev: same floor, the table scores A's topple), `full.py`.
 
+## io games: Controls card (23 Nov 2026)
+Every io game's start card has a Controls card (Shoaib: "a button in the menu to check controls"): `IoControls` +
+`ioControlsCard` in `src/games/shared/IoControls.tsx` (12 locales, keys in {braces} become keycaps; French says ZQSD because the
+games read `e.code`), drawn over the game's root in its own `--cz-*` colours, Escape / ✕ / a tap outside close it. A new io game adds
+its move row to `move` and the card to its `cards` (`stay: true`). Domino Rush's finding card had Shadow Tag's light text on cream:
+it's ink on paper now; check new cards' contrast against their own look.
+
 ## Two-player / co-op hub (21 Nov 2026)
 `src/lib/twoPlayerGames.ts` + `TwoPlayerGamesView.tsx` (friends page styles): /2-player-games/ and one page per language on its market's term
 (tr iki-kisilik-oyunlar, pt jogos-cooperativos, es juegos-cooperativos, pl gry-dla-2-osob, de spiele-fuer-2, fr jeux-coop,

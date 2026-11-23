@@ -307,6 +307,9 @@
   "src/games/shared/HopFold.tsx": [
    "LABELS"
   ],
+  "src/games/shared/IoControls.tsx": [
+   "T"
+  ],
   "src/games/shared/ReportLink.tsx": [
    "LABEL"
   ],
