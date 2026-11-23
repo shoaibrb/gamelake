@@ -426,6 +426,12 @@ standard, the stage, board, keys and cover take the game's own look. Fonts load 
   navy/lime card). In full screen `.look.look` sets `--scene-radius: 0` (the scene layer was rounded and navy showed in the corners
   on phones) and paints `--cz-full-bg` itself (the fixed `[data-player]` can't read the game's variables).
 
+CSS order (24 Nov 2026, Kite Fight / Firefly Choir squeezed into the middle of their frame): moving from one game's page to another
+inside the site, Next adds the new game's CSS BEFORE shared files the last page already loaded, so a shared kit rule can beat a game's
+own class of the same weight. A kit class that games override by passing their own class beside it (`cz.look`, `cz.body`, `cz.dock`,
+`cz.online`) keeps its base rule under `:where()` (zero specificity). Test a layout change by clicking from another game's page too,
+not only by opening the page directly.
+
 ## Card games: the card-room frame (21 Nov 2026)
 Shoaib approved the canvas "Card games: own frame" (https://claude.ai/artifact/TkijpPaaaaHvCZhoNRKsrY): all 21 card games (Solitaire, Spider,
 FreeCell, Pyramid, TriPeaks, Golf, Hearts, Spades, Batak, Pinochle, Belote, Crazy Eights, Cribbage, Okey, Scopa, Briscola, Tressette, Scala 40,
