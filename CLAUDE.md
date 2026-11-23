@@ -2530,7 +2530,9 @@ downloads and push). `/t/<code>?app=android` keeps `app=android` on every redire
 for themed icons). `public/.well-known/assetlinks.json` lists the signing certificates' SHA-256: the upload key now; add Play's app-signing
 key from Play Console › App integrity when the app is first uploaded, or the installed app shows a browser bar. The upload key and its
 passwords are NEVER in git (`android/.gitignore`; `android/keystore.properties` points at them): Shoaib keeps the backup. Build:
-`cd android && gradle :app:assembleRelease` / `:app:bundleRelease` (needs Google's Maven and Android SDK). Bump `versionCode` every upload.
+`cd android && ./gradlew :app:assembleRelease :app:bundleRelease` (AGP 8.13, Gradle 8.14 wrapper, androidbrowserhelper 2.7.4,
+compile/target SDK 36; needs `local.properties` sdk.dir and the SDK: cmdline-tools → `sdkmanager "platforms;android-36" "build-tools;36.0.0"`).
+Bump `versionCode` every upload. Builds go to Shoaib's `Documents\GameLake\android\`, the key backup is in `backups\android\`.
 
 ## Home page (Nov 13 2026)
 `HomeBrowser` (client) filters the server-rendered game cards: How many players (Solo, 2–8; a game matches when
