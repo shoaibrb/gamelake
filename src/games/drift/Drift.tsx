@@ -79,6 +79,8 @@ export function Drift({ locale }: { locale: Locale }) {
   const [profile, setProfile] = useState<Profile | null>(null);
   const [end, setEnd] = useState<EndCard | null>(null);
   const [touch, setTouch] = useState(false);
+  /** One car for everyone (the model car playtest, `?playtest=cars`): no body choice, paints only, same handling. */
+  const [oneCar, setOneCar] = useState(false);
   const [teachOn, setTeachOn] = useState(false);
   const [lesson, setLesson] = useState<string | null>(null);
   const [pop, setPop] = useState<{ text: string; good: boolean; key: number } | null>(null);
@@ -106,6 +108,7 @@ export function Drift({ locale }: { locale: Locale }) {
     T: null as Track | null,
     circuit: "midnight" as CircuitId,
     pick: { b: 0, p: 0 } as CarPick,
+    one: false,
     /** The online seats' cars as last drawn (from the table's snapshot). */
     lkKey: "",
     q: 2 as Quality,
@@ -189,7 +192,7 @@ export function Drift({ locale }: { locale: Locale }) {
         gg.sceneFor = "solo";
         gg.lkKey = "";
       }
-      const specs = Array.from({ length: 8 }, (_, i) => (i === ME ? SPECS[CAR_BODIES[gg.pick.b]] : SPECS[BODIES[i < ME ? i : i - 1]]));
+      const specs = Array.from({ length: 8 }, (_, i) => (i === ME ? SPECS[CAR_BODIES[gg.pick.b]] : SPECS[gg.one ? "gt" : BODIES[i < ME ? i : i - 1]]));
       gg.R = newRace(gg.T, specs);
       let seed = (Date.now() >>> 0) || 7;
       const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -212,7 +215,7 @@ export function Drift({ locale }: { locale: Locale }) {
     Array.from({ length: 8 }, (_, i) => {
       if (i === ME) return lookOf(g.current.pick);
       const k = i < ME ? i : i - 1;
-      return { body: BODIES[k], paint: PAINTS[k], caliper: 0xff2d6f };
+      return { body: g.current.one ? "gt" : BODIES[k], paint: PAINTS[k], caliper: 0xff2d6f };
     });
   const nameOf = (id: number) => (id === g.current.me ? t.you : g.current.mode === "online" ? roundRef.current?.nameOf(id) || "—" : NAMES[id < ME ? id : id - 1]);
 
@@ -379,8 +382,11 @@ export function Drift({ locale }: { locale: Locale }) {
     gg.touch = tch;
     setTouch(tch);
     gg.q = guessQuality(tch);
+    gg.one = playtests().has("cars");
+    setOneCar(gg.one);
     try {
-      const pk = loadPick();
+      const saved = loadPick();
+      const pk = gg.one ? { ...saved, b: 0 } : saved;
       gg.pick = pk;
       setPickState(pk);
       const pref = localStorage.getItem("gl-drift-circuit");
@@ -692,7 +698,7 @@ export function Drift({ locale }: { locale: Locale }) {
   /** The garage: a new car (body or paint). Before a race it swaps your car on the grid at once. */
   const choosePick = (part: Partial<CarPick>) => {
     const gg = g.current;
-    const pk = { ...gg.pick, ...part };
+    const pk = { ...gg.pick, ...part, ...(gg.one ? { b: 0 } : null) };
     gg.pick = pk;
     setPickState(pk);
     savePick(pk);
@@ -1091,6 +1097,7 @@ export function Drift({ locale }: { locale: Locale }) {
                 loading={sceneIn ? null : loadFrac ?? 0}
                 hint={touch ? "" : t.keyStart}
                 close={peek ? <MenuClose locale={locale} className={s.gClose} onClose={resume} /> : null}
+                one={oneCar}
               />
             )}
             {touch && (status === "racing" || status === "count") && !peek && (

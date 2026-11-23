@@ -1497,7 +1497,14 @@ screen (`fwidth`) its own on/off fades into the street's average glow, so far fa
 The drawn towers (`markScenery` "towers") hide once it's in. Free-camera viewer: `/home/claude/tools/drift/cityview/` (esbuild
 into out/_cityview, shot.py with x/y/z/lx/ly/lz). The trackside boards on the right-hand wall read mirrored on every circuit: fixed in
 `kit.boards` (uv flipped for o > 0).
-`cars` = one glTF car for every body, `/drift/cars/car.glb` (Concept Car 025, `modelCars.ts`: materials by role name, glass/chrome/rims/tyres/lamps from `shared()`, paint per driver; check it close up with `/home/claude/tools/drift/view/` (esbuild into out/_carview, shot.py)). Licence note in SOURCES.md (title CC0, its license.txt says Sketchfab Standard): settle before it ships. Sources in each folder's SOURCES.md;
+`cars` = one glTF car for every body, `/drift/cars/car.glb` (Concept Car 025, `modelCars.ts`: materials by role name, glass/chrome/rims/tyres/lamps from `shared()`, paint per driver; check it close up with `/home/claude/tools/drift/view/` (esbuild into out/_carview, shot.py)). Licence note in SOURCES.md (title CC0, its license.txt says Sketchfab Standard): settle before it ships. Detail kit (23 Nov 2026, Shoaib: "add detailing to the car"): `carKit.ts` adds what the model lacks, fitted to its body
+(numbers ray-cast in the viewer: rear face z ≈ -1.96, front +2.42): full-width LED tail bar + outer blades in the car's brake material
+(they flare on braking; the tail glow spots `KIT_LAMPS` sit on it), carbon diffuser with fins, quad exhausts, honeycomb vents, a GAMELAKE
+plate, carbon splitter, honeycomb lower grille, mirrors in the car's paint. Built once and shared, merged per material (5 draw calls a
+car, one 512 px canvas atlas `R`: carbon, honeycomb, plate, satin, dark). Rebuild its numbers if car.glb changes. One car for everyone
+(23 Nov 2026, Shoaib: "garage has 3 cars, we don't do that"): with `cars` on, the garage drops the body tabs and stat bars and shows the
+model turning in 3D (`turntable.ts`: own transparent canvas, drag to spin, draws only while moving and on screen, `releaseGL` on close;
+`CarStage` in Garage.tsx, silhouette until it's in); paints only, every car (yours and Hops') on the `gt` spec (`gg.one`). Sources in each folder's SOURCES.md;
 tools `/home/claude/tools/drift/` (tex_webp.py, sakura_pink.py); Blender build helpers live in `Documents\GameLake\drift\scenery`.
 
 ## Mini Golf frame "Putt-Putt" (22 Nov 2026)

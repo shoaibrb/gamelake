@@ -17,6 +17,7 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import { contactShadow, setModelBuilder, shapeOf, type CarLook, type CarMesh } from "./car";
+import { addKit, KIT_LAMPS } from "./carKit";
 
 const FILE = "/drift/cars/car.glb";
 const WHEELS = ["wheel_fl", "wheel_fr", "wheel_rl", "wheel_rr"] as const;
@@ -162,18 +163,12 @@ function buildModelCar(look: CarLook): CarMesh | null {
     }
   }
 
-  // tail-lamp glow spots: the model's empties, else the two back corners at lamp height
+  // measured before the detail kit goes on (the kit's splitter and diffuser stick out a little)
   const box = new THREE.Box3().setFromObject(car);
-  const lamps: THREE.Vector3[] = [];
-  for (const n of ["lamp_l", "lamp_r"]) {
-    const e = car.getObjectByName(n);
-    if (e) lamps.push(e.getWorldPosition(new THREE.Vector3()).sub(root.position));
-  }
-  if (lamps.length < 2) {
-    lamps.length = 0;
-    const y = box.min.y + (box.max.y - box.min.y) * 0.55;
-    for (const sx of [-1, 1]) lamps.push(new THREE.Vector3(sx * box.max.x * 0.72, y, box.min.z - 0.05));
-  }
+  // detail kit: tail bar, diffuser, exhausts, plate, vents, splitter, grille, mirrors (carKit.ts); the tail
+  // lamps' glow spots sit on its light bar
+  addKit(root, { paint, brake, chrome: shared("chrome")!, glass: shared("glass")! });
+  const lamps = KIT_LAMPS.map((v) => v.clone());
 
   const hl = (box.max.z - box.min.z) / 2;
   const hw = (box.max.x - box.min.x) / 2;

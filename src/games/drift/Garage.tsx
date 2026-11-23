@@ -1,11 +1,12 @@
 "use client";
 /**
  * The garage, shown over the 3D view before a race (and again after one): pick a circuit and a car, then race.
- * Circuit cards show the real track outline; car cards show the body's speed, acceleration and grip.
+ * Circuit cards show the real track outline; car cards show the body's speed, acceleration and grip. With one car
+ * for everyone (`one`, the model car playtest) the car turns in 3D and only its paint is picked.
  */
-import { useMemo, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { SPECS } from "./engine";
-import { CAR_BODIES, CAR_PAINTS, type CarPick } from "./carPick";
+import { CAR_BODIES, CAR_PAINTS, lookOf, type CarPick } from "./carPick";
 import type { DriftStrings } from "./strings";
 import { buildTrack, CIRCUIT_IDS, CIRCUITS, type CircuitId } from "./track";
 import s from "./drift.module.css";
@@ -40,6 +41,37 @@ const SIL: Record<string, string> = {
   muscle: "M5 30 C5 25 10 22 22 21 L44 19 C52 13 62 11 76 11 C86 11 92 14 98 19 L114 21 C117 22 117 30 115 31 Z",
 };
 
+/**
+ * The one model car turning in 3D (playtest `cars`): the turntable's three.js code loads on mount; until the car
+ * is in (or if it can't load) the body's silhouette stands in its place.
+ */
+function CarStage({ pick, paint, children }: { pick: CarPick; paint: number; children: ReactNode }) {
+  const cv = useRef<HTMLCanvasElement>(null);
+  const tt = useRef<import("./turntable").Turntable | null>(null);
+  const [ready, setReady] = useState(false);
+  const first = useRef({ pick, paint });
+  useEffect(() => {
+    let off = false;
+    void import("./turntable").then(({ Turntable }) => {
+      if (off || !cv.current) return;
+      tt.current = new Turntable(cv.current, { ...lookOf(first.current.pick), paint: first.current.paint }, (ok) => !off && setReady(ok));
+    });
+    return () => {
+      off = true;
+      tt.current?.dispose();
+      tt.current = null;
+    };
+  }, []);
+  useEffect(() => tt.current?.setPaint(paint), [paint]);
+  return (
+    <div className={`${s.gShow} ${s.g3d}`} data-in={ready || undefined}>
+      <canvas ref={cv} className={s.gCanvas} aria-hidden="true" />
+      {!ready && children}
+      <i className={s.gFloor} />
+    </div>
+  );
+}
+
 const range = (v: number, a: number, b: number) => 0.35 + (0.65 * (v - a)) / (b - a);
 const hex = (n: number) => `#${n.toString(16).padStart(6, "0")}`;
 
@@ -63,6 +95,7 @@ export function Garage({
   loading = null,
   hint,
   close,
+  one = false,
 }: {
   t: DriftStrings["garage"];
   names: Record<string, string>;
@@ -81,6 +114,8 @@ export function Garage({
   hint: string;
   /** the ✕ back to a race (the garage opened from Menu) */
   close?: ReactNode;
+  /** one car for everyone (the model car playtest): a 3D turntable and paints only, no bodies or stats */
+  one?: boolean;
 }) {
   const tracks = useMemo(trackOutlines, []);
   const specs = CAR_BODIES.map((b) => SPECS[b]);
@@ -90,6 +125,15 @@ export function Garage({
   const bar = (v: number, list: number[]) => `${Math.round(range(v, Math.min(...list), Math.max(...list)) * 100)}%`;
   const paint = hex(CAR_PAINTS[pick.p]);
   const sp = specs[pick.b];
+  const sil = (
+    <svg viewBox="0 0 120 40" aria-hidden="true" className={s.gSil}>
+      <path d={SIL[CAR_BODIES[pick.b]]} fill={paint} />
+      <circle cx="30" cy="30" r="6.5" fill="#15171c" />
+      <circle cx="92" cy="30" r="6.5" fill="#15171c" />
+      <circle cx="30" cy="30" r="3" fill="#9aa3ad" />
+      <circle cx="92" cy="30" r="3" fill="#9aa3ad" />
+    </svg>
+  );
   return (
     <div className={s.garage} onPointerDown={(e) => e.stopPropagation()} style={{ "--paint": paint } as CSSProperties}>
       {close}
@@ -112,24 +156,26 @@ export function Garage({
           ))}
         </section>
         <section className={s.gCarCol}>
-          <div className={s.gTabs} role="radiogroup" aria-label={t.car}>
-            {CAR_BODIES.map((b, i) => (
-              <button key={b} type="button" role="radio" aria-checked={pick.b === i} onClick={() => onPick({ b: i })}>
-                {t.bodies[i]}
-              </button>
-            ))}
-          </div>
-          <div className={s.gShow}>
-            <svg viewBox="0 0 120 40" aria-hidden="true" className={s.gSil}>
-              <path d={SIL[CAR_BODIES[pick.b]]} fill={paint} />
-              <circle cx="30" cy="30" r="6.5" fill="#15171c" />
-              <circle cx="92" cy="30" r="6.5" fill="#15171c" />
-              <circle cx="30" cy="30" r="3" fill="#9aa3ad" />
-              <circle cx="92" cy="30" r="3" fill="#9aa3ad" />
-            </svg>
-            <i className={s.gFloor} />
-          </div>
-          <div className={s.gStats}>
+          {!one && (
+            <div className={s.gTabs} role="radiogroup" aria-label={t.car}>
+              {CAR_BODIES.map((b, i) => (
+                <button key={b} type="button" role="radio" aria-checked={pick.b === i} onClick={() => onPick({ b: i })}>
+                  {t.bodies[i]}
+                </button>
+              ))}
+            </div>
+          )}
+          {one ? (
+            <CarStage pick={pick} paint={CAR_PAINTS[pick.p]}>
+              {sil}
+            </CarStage>
+          ) : (
+            <div className={s.gShow}>
+              {sil}
+              <i className={s.gFloor} />
+            </div>
+          )}
+          {!one && <div className={s.gStats}>
             {(
               [
                 [t.speed, bar(sp.top, tops)],
@@ -144,7 +190,7 @@ export function Garage({
                 </span>
               </span>
             ))}
-          </div>
+          </div>}
           <div className={s.gPaints} role="radiogroup" aria-label={t.paint}>
             {CAR_PAINTS.map((c, i) => (
               <button key={c} type="button" role="radio" aria-checked={pick.p === i} aria-label={`${t.paint} ${i + 1}`} style={{ background: hex(c) }} onClick={() => onPick({ p: i })} />

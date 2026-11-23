@@ -976,3 +976,31 @@
   font-size: 22px;
   color: var(--dr-mag);
 }
+
+/* the model car on its turntable (playtest `cars`): the canvas sits over the floor glow, the silhouette holds
+   the place until the car is in */
+.g3d {
+  aspect-ratio: 2.1;
+  display: grid;
+  place-items: center;
+  touch-action: pan-y;
+  cursor: grab;
+}
+.g3d:active {
+  cursor: grabbing;
+}
+.gCanvas {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.g3d[data-in] .gCanvas {
+  opacity: 1;
+}
+.g3d .gSil {
+  width: 86%;
+}
