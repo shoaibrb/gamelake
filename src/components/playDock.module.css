@@ -1,0 +1,40 @@
+/* PlayDock: the start card's Play, pinned above the phone's tab bar while the real button is below the screen. */
+.dock {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  /* bottom: set from the tab bar's measured top (PlayDock) */
+  z-index: 40;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  animation: up 220ms ease-out;
+}
+.btn {
+  pointer-events: auto;
+  appearance: none;
+  min-width: 200px;
+  max-width: 100%;
+  min-height: 52px;
+  padding: 0 28px;
+  border: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+.btn:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+@keyframes up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dock {
+    animation: none;
+  }
+}

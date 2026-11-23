@@ -10,6 +10,9 @@ import { useGameId } from "./SponsorContext";
 import { DAILY_BITS } from "./dailies";
 import s from "./comeBack.module.css";
 
+// one late file for both: PlayDock rides in the same lazy chunk (the speed budget counts every new chunk name)
+export { PlayDock } from "@/components/PlayDock";
+
 type T = {
   game: (name: string) => string;
   any: string;

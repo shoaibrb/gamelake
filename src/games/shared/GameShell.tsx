@@ -61,6 +61,8 @@ import { VelvetFrame, velvetFrameCss, type VelvetFrameSpec } from "./velvet/Velv
 import { cz } from "./cozy/Cozy";
 // only on end cards: its words, the push code and the game names load when a card first shows
 const ComeBack = dynamic(() => import("./ComeBack").then((m) => m.ComeBack), { ssr: false });
+// phones: the start card's Play pinned above the tab bar while it waits below the screen (loads after the page)
+const PlayDock = dynamic(() => import("./ComeBack").then((m) => m.PlayDock), { ssr: false });
 
 export type EndCard = {
   result: "won" | "lost" | "draw";
@@ -786,6 +788,7 @@ export function GameShell(props: Props) {
 
 
       {p.below && <div className={s.below}>{p.below}</div>}
+      <PlayDock />
 
       {/* own-frame games (no coach, sound in their own bar) show no line under the game: the game is its own
           container, its help is on its start card and in How to play below */}

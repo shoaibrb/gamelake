@@ -1234,6 +1234,13 @@ within ~40 s, mostly lone visitors from ChatGPT; only 8% came back the next day)
   says when tomorrow's daily comes out (this game's if it is in `DAILY_BITS`, else dailies in general; countdown to local midnight) with
   Remind me = the existing 9 am push (`enablePush`). Drawn in the card's own ink (currentColor), no button when notifications are blocked
   or unsupported, nothing in embeds.
+- Guess decks (`CoupleGuess.tsx`): the same bar on the "Pass the phone" screen (the step a lone visitor stops at), and the list shows
+  each question with its answers.
+- Play dock: on a 390 × 844 phone 49 of 142 start cards had Play under the tab bar or below the screen (Cozy cards at the bottom edge,
+  the quizzes, dice and bingo further down; `/home/claude/tests/fold/scan.py`). `PlayDock` (src/components/PlayDock.tsx, loaded lazily by
+  GameShell from ComeBack's chunk) pins a copy of the start card's `[data-gl-play]` button above the tab bar (`nav[data-tabbar]`) while
+  the real one is below the screen, in that button's own colours; a tap presses the real one and scrolls the game's top into view.
+  Phones only, never in full screen or embeds. New start cards: keep `data-gl-play` on Play and the dock covers you.
 
 ## Pinball "Starlit Observatory" (22 Nov 2026)
 Shoaib picked A of the canvas "Pinball: own frame" (https://claude.ai/artifact/BtPsHjMNYJhG78jab7RY3Z). Room frame (GameShell `room` with
