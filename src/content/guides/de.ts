@@ -1006,6 +1006,32 @@ const de: GuideSet = {
         ["Kann ich online mit Freunden spielen?", "Ja. Wähle Online und lade Freunde mit Link oder Code ein, oder nutze das schnelle Spiel. Jede und jeder steuert ein Bein eines Paars am eigenen Gerät."],
       ],
     },
+    fireflychoir: {
+      intro:
+        "Firefly Choir ist ein kostenloses Rhythmus-io-Spiel für 16 Spieler direkt im Browser. Du führst einen Chor aus Glühwürmchen durch einen ummauerten Garten um Mitternacht, und der ganze Garten hält einen Takt. Blink im Takt und dein Chor singt: Ein Lichtring breitet sich aus und alle wilden Glühwürmchen darin schließen sich dir an. Blink weiter im Takt für eine Serie, denn je länger sie ist, desto stärker dein Lied, und ein stärkeres Lied nahe einem anderen Chor holt dir einige seiner Glühwürmchen. Blinkst du neben dem Takt, reißt die Serie und du verlierst einen Schlag: Das Timing gewinnt, nicht das Tempo. Spiel los und du landest in einem Garten, der schon läuft, oder öffne einen Partyraum und lade Freunde ein. Ohne Zeitlimit, ohne Download, ohne Anmeldung.",
+      howTo: [
+        "Steuer dein vorderstes Glühwürmchen mit der Maus, den Pfeiltasten oder WASD. Am Handy ziehst du irgendwo im Garten und dein Chor dreht in diese Richtung.",
+        "Hör auf den Takt oder schau auf den gepunkteten Ring um deinen Chor: Er schließt sich bei jedem Schlag um dich, und die Punkte unten zählen die Schläge jeder Phrase.",
+        "Blink im Takt mit der Leertaste, einem Klick oder dem runden Blinken-Knopf am Handy. Dein Chor singt und alle wilden Glühwürmchen im Lichtring kommen dazu.",
+        "Blink Schlag für Schlag für eine Serie. Jedes Blinken im Takt spielt einen höheren Ton, dein Ring reicht weiter und dein Lied wird stärker.",
+        "Sing nahe einem anderen Chor mit einem stärkeren Lied und einige seiner Glühwürmchen wechseln die Seite. Ein Blinken neben dem Takt beendet die Serie und macht dich einen Schlag lang stumm, und ein Chor, der nicht mehr singt, löst sich langsam auf.",
+        "Wirst du übertönt, wenn dein Chor fast leer ist, zerstreut er sich und du siehst deine Übersicht: deinen größten Chor, wie viel Garten du erleuchtet hast, deine beste Serie und deine Zeit.",
+      ],
+      tips: [
+        "Zähl mit: eins, zwei, drei, vier. Ein gleichmäßiges Blinken auf jedem Schlag ist viel mehr wert als schnelles Tippen, das dich nur stumm macht.",
+        "Greif einen anderen Chor nur an, wenn deine Serie länger ist als seine. Schau hin, bevor du näher kommst.",
+        "Sehr große Chöre fliegen langsamer und sind leicht einzuholen. Ein kleiner Chor mit langer Serie kann einem Riesen Glühwürmchen abnehmen.",
+        "Blink weiter, auch wenn nichts in der Nähe ist. Deine Serie bleibt bereit für den nächsten Kampf und dein Chor löst sich nicht auf.",
+        "Schalt den Ton ein: Der Takt tickt leise und die Töne, die du singst, steigen mit deiner Serie, so hörst du, ob du im Takt bist.",
+      ],
+      faq: [
+        ["Was ist Firefly Choir?", "Firefly Choir ist ein io-Browserspiel, das im Takt gespielt wird. Jeder führt einen Chor aus Glühwürmchen, und Blinken im Takt ist der Weg, mehr zu sammeln und anderen Chören welche abzunehmen."],
+        ["Hilft schnelles Tippen?", "Nein. Ein Blinken neben dem Takt beendet deine Serie und macht dich stumm, bis der nächste Schlag vorbei ist. Gleichmäßiges Timing gewinnt immer."],
+        ["Wie viele spielen in einem Garten?", "Sechzehn Chöre. Leute kommen jederzeit dazu und Hops führt jeden freien Chor, also ist der Garten immer voll."],
+        ["Wie spiele ich mit Freunden?", "Wähl Partyraum, lade Freunde per Link oder Code ein und leg fest, wie viele Plätze für Menschen sind. Jeder führt seinen eigenen Chor."],
+        ["Ist Firefly Choir kostenlos?", "Ja. Es ist kostenlos im Browser auf Handy, Tablet und Computer, ohne Download und ohne Anmeldung. Melde dich an, um deinen größten Chor auf die Bestenliste zu bringen."],
+      ],
+    },
     kitefight: {
       intro:
         "Kite Fight ist ein kostenloses io-Spiel mit Drachenkampf für 16 Spieler in Zweierteams, direkt im Browser. Dein Drachen fliegt über einem goldenen Wolkenmeer und zieht seine Schnur hinter sich her. Sammle Spulen, um die Schnur zu verlängern, und kappe dann gegnerische Drachen, indem du über ihre Schnüre fliegst. Der goldene Teil jeder Schnur, direkt am Drachen, ist der Hals: Kreuzt du ihn, fliegt dieser Drachen für immer davon. Kreuzt du eine Schnur weiter hinten, fällt nur ihr altes Ende herab, als Spulen, die jeder einsammeln kann. Spiel jetzt und du landest direkt an einem Himmel, auf dem schon geflogen wird, oder öffne einen Partyraum und lade Freunde ein. Ohne Zeitlimit, ohne Download, ohne Anmeldung.",

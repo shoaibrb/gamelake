@@ -759,9 +759,25 @@ export type HiddenDiagram = {
   hint?: number;
 };
 
+/**
+ * Firefly Choir: a patch of the night garden (400 × 240 by default). `choirs`: a lead with `n` followers round it in glow 0–7,
+ * an optional song ring (`ring` radius, `perfect` doubles it) and a label. `wild` = wild fireflies, `arrows` = fireflies on their
+ * way [from, to], `beats` = the beat meter (eight dots, `now` the one glowing, `sung` the ones you blinked on).
+ */
+export type FireflyDiagram = {
+  kind: "firefly";
+  w?: number;
+  h?: number;
+  choirs: { x: number; y: number; n: number; glow: number; label?: string; ring?: number; perfect?: boolean; dim?: boolean }[];
+  wild?: [number, number][];
+  arrows?: [[number, number], [number, number]][];
+  beats?: { now: number; sung: boolean[]; off?: number };
+};
+
 export type DiagramSpec =
   | GooDiagram
   | KiteDiagram
+  | FireflyDiagram
   | HiddenDiagram
   | SpotDiffDiagram
   | DashDiagram

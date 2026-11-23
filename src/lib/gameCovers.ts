@@ -144,6 +144,7 @@ export type GameArt =
   | "huddleup"
   | "goosquad"
   | "kitefight"
+  | "fireflychoir"
   | "threelegged";
 
 export type Category = "puzzle" | "word" | "board" | "cards" | "arcade" | "couples";
@@ -223,6 +224,7 @@ export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
   "huddleup",
   "goosquad",
   "kitefight",
+  "fireflychoir",
   "threelegged",
   ...COUPLE_IDS,
 ]);

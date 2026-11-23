@@ -1005,6 +1005,32 @@ const it: GuideSet = {
         ["Posso giocare online con gli amici?", "Sì. Scegli Online e invita gli amici con un link o un codice, oppure usa la partita rapida. Ognuno guida una gamba di una coppia dal proprio dispositivo."],
       ],
     },
+    fireflychoir: {
+      intro:
+        "Firefly Choir è un gioco io a ritmo gratuito per 16 giocatori, direttamente nel browser. Guidi un coro di lucciole in un giardino cintato a mezzanotte, e tutto il giardino segue un solo ritmo. Lampeggia sul battito e il tuo coro canta: si allarga un anello di luce e tutte le lucciole selvatiche al suo interno si uniscono a te. Continua a lampeggiare a tempo per fare una serie, perché più è lunga più il tuo canto è forte, e un canto più forte vicino a un altro coro gli porta via delle lucciole. Se lampeggi fuori tempo la serie si spezza e perdi un battito: vince il tempismo, non la velocità. Gioca ed entri in un giardino già avviato, oppure apri una sala festa e invita gli amici. Senza timer, senza download e senza registrazione.",
+      howTo: [
+        "Guida la tua lucciola con il mouse, le frecce o WASD. Sul telefono trascina in qualsiasi punto del giardino e il tuo coro gira da quella parte.",
+        "Ascolta il ritmo o guarda l'anello tratteggiato attorno al coro: a ogni battito si chiude su di te, e i punti in basso contano i battiti di ogni frase.",
+        "Lampeggia sul battito con Spazio, un clic o il pulsante rotondo Lampeggia sul telefono. Il tuo coro canta e tutte le lucciole selvatiche nell'anello di luce si uniscono.",
+        "Lampeggia battito dopo battito per fare una serie. Ogni lampo a tempo suona una nota più alta, l'anello arriva più lontano e il canto diventa più forte.",
+        "Canta vicino a un altro coro con un canto più forte e alcune sue lucciole passano a te. Un lampo fuori tempo spezza la serie e ti zittisce per un battito, e un coro che smette di cantare si disperde piano piano.",
+        "Se ti superano quando il coro è quasi vuoto, si disperde e vedi il riepilogo: il tuo coro più grande, quanto giardino hai illuminato, la serie migliore e il tempo.",
+      ],
+      tips: [
+        "Conta a tempo: uno, due, tre, quattro. Un lampo regolare su ogni battito vale molto più che premere in fretta, che ti zittisce soltanto.",
+        "Attacca un altro coro solo quando la tua serie è più lunga della sua. Controlla prima di avvicinarti.",
+        "I cori molto grandi volano più piano e si raggiungono facilmente. Un piccolo coro con una serie lunga può prendere lucciole a un gigante.",
+        "Continua a lampeggiare anche senza niente vicino. La serie resta pronta per la prossima sfida e il coro non si disperde.",
+        "Attiva l'audio: il ritmo ticchetta piano e le note che canti salgono con la serie, così senti quando sei a tempo.",
+      ],
+      faq: [
+        ["Che cos'è Firefly Choir?", "Firefly Choir è un gioco io per browser che si gioca a ritmo. Ogni giocatore guida un coro di lucciole, e lampeggiare a tempo è il modo per raccoglierne di più e prenderle agli altri cori."],
+        ["Premere in fretta aiuta?", "No. Un lampo fuori tempo spezza la serie e ti zittisce finché non passa il battito successivo, quindi un ritmo costante vince sempre."],
+        ["Quante persone giocano in un giardino?", "Sedici cori. Le persone entrano quando vogliono e Hops guida ogni coro libero, quindi il giardino è sempre pieno."],
+        ["Come gioco con gli amici?", "Scegli Sala festa, invita gli amici con il link o il codice e scegli quanti posti sono per le persone. Ognuno guida il proprio coro."],
+        ["Firefly Choir è gratis?", "Sì. È gratis nel browser su telefono, tablet e computer, senza download e senza registrazione. Accedi per mettere il tuo coro più grande in classifica."],
+      ],
+    },
     kitefight: {
       intro:
         "Kite Fight è un gioco io gratuito di combattimento tra aquiloni per 16 giocatori in squadre da due, direttamente nel browser. Il tuo aquilone vola sopra un mare dorato di nuvole e si lascia dietro il filo. Raccogli i rocchetti per allungare il filo, poi taglia gli aquiloni rivali passando sui loro fili. La parte dorata di ogni filo, proprio accanto al suo aquilone, è il collo: incrociala e quell'aquilone vola via per sempre. Incrocia un filo più indietro e cade solo la sua vecchia estremità, in rocchetti che chiunque può raccogliere. Gioca subito in un cielo già in volo, oppure apri una stanza e invita gli amici. Niente timer, niente download, niente registrazione.",

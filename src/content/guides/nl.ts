@@ -1004,6 +1004,32 @@ const nl: GuideSet = {
         ["Kan ik online met vrienden spelen?", "Ja. Kies Online en nodig vrienden uit met een link of code, of gebruik snel spelen. Ieder bestuurt één been van een duo op een eigen apparaat."],
       ],
     },
+    fireflychoir: {
+      intro:
+        "Firefly Choir is een gratis ritme-io-game voor 16 spelers, gewoon in je browser. Je leidt een koor van vuurvliegjes door een ommuurde tuin om middernacht, en de hele tuin houdt één maat. Knipper op de maat en je koor zingt: een ring van licht verspreidt zich en alle wilde vuurvliegjes erin sluiten zich bij je aan. Blijf op de maat knipperen voor een reeks, want hoe langer die is, hoe sterker je lied, en een sterker lied vlak bij een ander koor neemt een paar van zijn vuurvliegjes over. Knipper je naast de maat, dan breekt je reeks en verlies je een tel: timing wint, niet snelheid. Speel en je komt in een tuin die al bezig is, of open een feestkamer en nodig vrienden uit. Geen tijdslimiet, geen download, geen account nodig.",
+      howTo: [
+        "Stuur je voorste vuurvliegje met de muis, de pijltjestoetsen of WASD. Op je telefoon sleep je ergens in de tuin en je koor draait die kant op.",
+        "Luister naar de maat of kijk naar de gestippelde ring om je koor: die sluit zich bij elke tel om je heen, en de stippen onderaan tellen de tellen van elke frase.",
+        "Knipper op de maat met de spatiebalk, een klik of de ronde Knipper-knop op je telefoon. Je koor zingt en alle wilde vuurvliegjes in de lichtring komen erbij.",
+        "Knipper tel na tel voor een reeks. Elke knipper op de maat speelt een hogere noot, je ring reikt verder en je lied wordt sterker.",
+        "Zing bij een ander koor met een sterker lied en een paar van zijn vuurvliegjes stappen over. Een knipper naast de maat breekt je reeks en maakt je één tel stil, en een koor dat stopt met zingen valt langzaam uit elkaar.",
+        "Word je overstemd terwijl je koor bijna leeg is, dan valt het uiteen en zie je je overzicht: je grootste koor, hoeveel tuin je verlichtte, je beste reeks en je tijd.",
+      ],
+      tips: [
+        "Tel mee: een, twee, drie, vier. Rustig knipperen op elke tel is veel meer waard dan snel tikken, dat maakt je alleen stil.",
+        "Ga alleen op een ander koor af als jouw reeks langer is dan die van hen. Kijk voordat je dichterbij komt.",
+        "Hele grote koren vliegen langzamer en zijn makkelijk in te halen. Een klein koor met een lange reeks kan een reus vuurvliegjes afpakken.",
+        "Blijf knipperen, ook als er niets in de buurt is. Je reeks blijft klaar voor het volgende gevecht en je koor valt niet uit elkaar.",
+        "Zet het geluid aan: de maat tikt zachtjes en de noten die je zingt klimmen mee met je reeks, zo hoor je of je op de maat zit.",
+      ],
+      faq: [
+        ["Wat is Firefly Choir?", "Firefly Choir is een io-game in de browser die je op de maat speelt. Iedereen leidt een koor van vuurvliegjes, en op de maat knipperen is hoe je er meer verzamelt en ze van andere koren afpakt."],
+        ["Helpt snel tikken?", "Nee. Een knipper naast de maat breekt je reeks en maakt je stil tot de volgende tel voorbij is, dus gelijkmatige timing wint altijd."],
+        ["Hoeveel mensen spelen in één tuin?", "Zestien koren. Mensen komen erbij wanneer ze willen en Hops leidt elk vrij koor, dus de tuin is altijd vol."],
+        ["Hoe speel ik met vrienden?", "Kies Feestkamer, nodig vrienden uit met de link of code en kies hoeveel plekken voor mensen zijn. Iedereen leidt een eigen koor."],
+        ["Is Firefly Choir gratis?", "Ja. Het is gratis in de browser op telefoon, tablet en computer, zonder download en zonder account. Log in om je grootste koor op het scorebord te zetten."],
+      ],
+    },
     kitefight: {
       intro:
         "Kite Fight is een gratis io-game met vliegergevechten voor 16 spelers in teams van twee, gewoon in je browser. Je vlieger vliegt boven een gouden wolkenzee en trekt zijn touw achter zich aan. Pak klosjes om dat touw langer te maken en snijd dan andere vliegers los door over hun touw te vliegen. Het gouden stuk van elk touw, vlak bij de vlieger, is de nek: kruis je die, dan vliegt die vlieger voorgoed weg. Kruis je een touw verder naar achteren, dan valt alleen het oude eind eraf, als klosjes die iedereen kan pakken. Speel nu en je komt meteen in een lucht waar al gevlogen wordt, of open een feestkamer en nodig vrienden uit. Geen tijdslimiet, geen download, geen account nodig.",

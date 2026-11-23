@@ -94,6 +94,7 @@ import { cindercove } from "./cindercove";
 import { huddleup } from "./huddleup";
 import { goosquad } from "./goosquad";
 import { kitefight } from "./kitefight";
+import { fireflychoir } from "./fireflychoir";
 import { threelegged } from "./threelegged";
 import { seesaw } from "./seesaw";
 import { duet } from "./duet";
@@ -195,6 +196,7 @@ export const PLUGINS: Record<TableGame, Plugin> = {
   huddleup,
   goosquad,
   kitefight,
+  fireflychoir,
   threelegged,
   seesaw,
   duet,

@@ -1501,6 +1501,21 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "2~8명이 함께하는 무료 온라인 협동 파티 게임. 상자를 같이 밀고, 서로 머리를 밟고 열쇠를 가져와 모두 문을 통과하세요.",
     },
   },
+  fireflychoir: {
+    // Lead with the game's name (the io games hub owns each market's io term).
+    en: { title: "Firefly Choir: Free Online Rhythm io Game", description: "Blink on the beat to make your choir of fireflies sing, bring in wild ones and out-sing 15 other choirs in a night garden. A free rhythm io game, no download." },
+    es: { title: "Firefly Choir: juego io de ritmo gratis", description: "Parpadea en el compás para que tu coro de luciérnagas cante, atrae a las salvajes y supera a otros 15 coros en un jardín de noche. Gratis y sin descargas." },
+    pt: { title: "Firefly Choir: jogo io de ritmo grátis", description: "Pisque na batida para seu coro de vaga-lumes cantar, traga os soltos e vença outros 15 coros num jardim à noite. Grátis e sem download." },
+    tr: { title: "Firefly Choir: Ücretsiz ritim io oyunu", description: "Vuruşta yanıp sön, ateşböceği koron şarkı söylesin, yabani olanları topla ve gece bahçesinde 15 koroyu geç. Ücretsiz, indirme yok." },
+    fr: { title: "Firefly Choir : jeu io de rythme gratuit", description: "Clignote sur le temps pour faire chanter ton chœur de lucioles, attire les sauvages et domine 15 autres chœurs dans un jardin la nuit. Gratuit, sans téléchargement." },
+    de: { title: "Firefly Choir: Kostenloses Rhythmus-io-Spiel", description: "Blink im Takt, damit dein Glühwürmchen-Chor singt, lock wilde an und übertöne 15 andere Chöre in einem nächtlichen Garten. Kostenlos, ohne Download." },
+    it: { title: "Firefly Choir: gioco io a ritmo gratis", description: "Lampeggia sul battito per far cantare il tuo coro di lucciole, attira quelle selvatiche e supera altri 15 cori in un giardino di notte. Gratis, senza download." },
+    pl: { title: "Firefly Choir: darmowa rytmiczna gra io", description: "Mrugaj w takt, żeby twój chór świetlików śpiewał, przyciągaj dzikie i przegłusz 15 innych chórów w nocnym ogrodzie. Za darmo, bez pobierania." },
+    nl: { title: "Firefly Choir: gratis ritme-io-game", description: "Knipper op de maat zodat je koor van vuurvliegjes zingt, haal wilde binnen en overstem 15 andere koren in een nachtelijke tuin. Gratis, zonder download." },
+    sv: { title: "Firefly Choir: gratis rytmiskt io-spel", description: "Blinka i takt så att din kör av eldflugor sjunger, locka till dig vilda och sjung över 15 andra körer i en trädgård om natten. Gratis, ingen nedladdning." },
+    ja: { title: "ホタル合唱団｜リズムで遊ぶioゲーム 無料", description: "拍に合わせて光るとホタルの合唱団が歌います。野生のホタルを集め、夜の庭でほかの15の合唱団より強く歌いましょう。無料、ダウンロード不要。" },
+    ko: { title: "반딧불 합창단: 리듬 io 게임 무료", description: "박자에 맞춰 반짝이면 반딧불이 합창단이 노래해요. 야생 반딧불이를 모으고 밤의 정원에서 다른 15개 합창단보다 강하게 노래하세요. 무료, 설치 없음." },
+  },
   kitefight: {
     // Lead with the game's name (the io games hub owns each market's io term); pt leads with "jogo de pipa" (BR 3.3K KD 0).
     en: { title: "Kite Fight: Free Online Kite Fighting io Game", description: "Fly above the clouds, reel in spools and cross rivals' strings to cut their kites: a free kite-fighting io game for 16 in squads of two. No download, no sign-up." },

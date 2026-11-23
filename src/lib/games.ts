@@ -2551,6 +2551,31 @@ export const games: Game[] = [
     },
   },
   {
+    // Built under Shoaib's rule for games that exist nowhere else (23 Nov 2026): no io game sings to a beat. No market term was
+    // chased for its name: the name stays Firefly Choir in the Latin-script languages (ja ホタル合唱団, ko 반딧불 합창단) and the io
+    // games hub owns each market's io term.
+    id: "fireflychoir",
+    art: "fireflychoir",
+    category: "arcade",
+    original: true,
+    name: { en: "Firefly Choir", es: "Firefly Choir", pt: "Firefly Choir", tr: "Firefly Choir", fr: "Firefly Choir", de: "Firefly Choir", it: "Firefly Choir", pl: "Firefly Choir", nl: "Firefly Choir", sv: "Firefly Choir", ja: "ホタル合唱団", ko: "반딧불 합창단" },
+    slug: { en: "firefly-choir", es: "firefly-choir", pt: "firefly-choir", tr: "firefly-choir", fr: "firefly-choir", de: "firefly-choir", it: "firefly-choir", pl: "firefly-choir", nl: "firefly-choir", sv: "firefly-choir", ja: "firefly-choir", ko: "firefly-choir" },
+    blurb: {
+      en: "An io rhythm game for 16 in a night garden: blink on the beat and your choir of fireflies sings, bringing in wild ones. Keep the streak going to out-sing other choirs and take their light.",
+      es: "Un juego io de ritmo para 16 en un jardín de noche: parpadea en el compás y tu coro de luciérnagas canta y atrae a las salvajes. Mantén la racha para superar a otros coros y quedarte con su luz.",
+      pt: "Um jogo io de ritmo para 16 num jardim à noite: pisque na batida e seu coro de vaga-lumes canta, trazendo os soltos. Mantenha a sequência para vencer outros coros e ficar com a luz deles.",
+      tr: "Gece bahçesinde 16 kişilik bir io ritim oyunu: vuruşta yanıp sön, ateşböceği koron şarkı söylesin ve yabani olanları toplasın. Seriyi sürdür, diğer koroları geç ve ışıklarını al.",
+      fr: "Un jeu io de rythme pour 16 dans un jardin la nuit : clignote sur le temps et ton chœur de lucioles chante et attire les sauvages. Garde ta série pour dominer les autres chœurs et prendre leur lumière.",
+      de: "Ein io-Rhythmusspiel für 16 in einem nächtlichen Garten: Blink im Takt und dein Glühwürmchen-Chor singt und lockt wilde an. Halt deine Serie, übertöne andere Chöre und nimm ihnen ihr Licht.",
+      it: "Un gioco io a ritmo per 16 in un giardino di notte: lampeggia sul battito e il tuo coro di lucciole canta e attira quelle selvatiche. Tieni viva la serie per superare gli altri cori e prendere la loro luce.",
+      pl: "Rytmiczna gra io dla 16 osób w nocnym ogrodzie: mrugaj w takt, a twój chór świetlików śpiewa i przyciąga dzikie. Trzymaj serię, przegłusz inne chóry i zabierz im światło.",
+      nl: "Een io-ritmegame voor 16 in een nachtelijke tuin: knipper op de maat en je koor van vuurvliegjes zingt en haalt wilde binnen. Hou je reeks vast, overstem andere koren en neem hun licht.",
+      sv: "Ett rytmiskt io-spel för 16 i en trädgård om natten: blinka i takt så sjunger din kör av eldflugor och lockar till sig vilda. Håll sviten igång, sjung över andra körer och ta deras ljus.",
+      ja: "夜の庭で16人が遊ぶリズムioゲーム。拍に合わせて光るとホタルの合唱団が歌い、野生のホタルが集まります。コンボを続けてほかの合唱団より強く歌い、その光をもらいましょう。",
+      ko: "밤의 정원에서 16명이 노는 리듬 io 게임: 박자에 맞춰 반짝이면 반딧불이 합창단이 노래하고 야생 반딧불이가 모여요. 연속을 이어 다른 합창단보다 강하게 노래하고 그 빛을 데려와요.",
+    },
+  },
+  {
     // Ahrefs 21 Nov 2026: US "three legged race" 1.0K KD 0 (+ "3 legged race" 700, "three-legged race" 200), JP "二人三脚" 1.6K KD 0.
     // Under 900 (they keep a plain name and slug): KR 2인3각 200, DE dreibeinlauf 100, ES/MX/BR/FR/IT/PL/NL/SE/TR about 0.
     id: "threelegged",

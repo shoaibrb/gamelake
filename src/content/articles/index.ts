@@ -25,6 +25,7 @@ import goHowToPlay from "./en/how-to-play-go";
 import huddleUpHowToPlay from "./en/how-to-play-huddle-up";
 import gooSquadHowToPlay from "./en/how-to-play-goo-squad";
 import kiteFightHowToPlay from "./en/how-to-play-kite-fight";
+import fireflyChoirHowToPlay from "./en/how-to-play-firefly-choir";
 import spotDiffHowToPlay from "./en/how-to-play-spot-the-difference";
 import hiddenHowToPlay from "./en/how-to-play-hidden-objects";
 import stopHowToPlay from "./en/how-to-play-categories-game";
@@ -309,6 +310,7 @@ export const articles: Article[] = [
   huddleUpHowToPlay,
   gooSquadHowToPlay,
   kiteFightHowToPlay,
+  fireflyChoirHowToPlay,
   spotDiffHowToPlay,
   hiddenHowToPlay,
   stopHowToPlay,

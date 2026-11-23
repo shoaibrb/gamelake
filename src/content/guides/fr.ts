@@ -1006,6 +1006,32 @@ const fr: GuideSet = {
         ["Peut-on jouer en ligne entre amis ?", "Oui. Choisis En ligne, invite tes amis avec un lien ou un code, ou lance une partie rapide. Chacun dirige une jambe d'un duo sur son appareil."],
       ],
     },
+    fireflychoir: {
+      intro:
+        "Firefly Choir est un jeu io de rythme gratuit pour 16 joueurs, directement dans ton navigateur. Tu guides un chœur de lucioles dans un jardin clos à minuit, et tout le jardin suit un seul rythme. Clignote sur le temps et ton chœur chante : un anneau de lumière s'étend et toutes les lucioles sauvages à l'intérieur te rejoignent. Continue de clignoter en rythme pour faire une série, car plus elle est longue, plus ton chant est fort, et un chant plus fort près d'un autre chœur lui prend des lucioles. Clignote à contretemps et ta série se casse, tu perds un temps : c'est le rythme qui gagne, pas la vitesse. Joue et tu arrives dans un jardin déjà en route, ou ouvre une salle de fête pour inviter tes amis. Sans chrono, sans téléchargement et sans inscription.",
+      howTo: [
+        "Dirige ta luciole de tête avec la souris, les flèches ou ZQSD. Sur téléphone, glisse n'importe où dans le jardin et ton chœur tourne dans ce sens.",
+        "Écoute le rythme ou regarde l'anneau en pointillés autour de ton chœur : il se referme sur toi à chaque temps, et les points du bas comptent les temps de chaque phrase.",
+        "Clignote sur le temps avec Espace, un clic ou le bouton rond Clignoter sur téléphone. Ton chœur chante et toutes les lucioles sauvages dans l'anneau de lumière le rejoignent.",
+        "Clignote temps après temps pour faire une série. Chaque clignement en rythme joue une note plus aiguë, ton anneau va plus loin et ton chant devient plus fort.",
+        "Chante près d'un autre chœur avec un chant plus fort et certaines de ses lucioles changent de camp. Un clignement à contretemps casse ta série et te rend muet un temps, et un chœur qui arrête de chanter se disperse peu à peu.",
+        "Si tu es battu quand ton chœur est presque vide, il se disperse et tu vois ton bilan : ton plus grand chœur, la part du jardin illuminée, ta meilleure série et ton temps.",
+      ],
+      tips: [
+        "Compte avec la musique : un, deux, trois, quatre. Un clignement régulier sur chaque temps vaut bien plus que taper vite, ce qui ne fait que te rendre muet.",
+        "N'attaque un autre chœur que si ta série est plus longue que la sienne. Regarde avant de t'approcher.",
+        "Les très grands chœurs volent plus lentement et se rattrapent facilement. Un petit chœur avec une longue série peut prendre des lucioles à un géant.",
+        "Continue de clignoter même sans rien autour. Ta série reste prête pour le prochain combat et ton chœur ne se disperse pas.",
+        "Active le son : le rythme tique doucement et les notes que tu chantes montent avec ta série, tu entends donc quand tu es en rythme.",
+      ],
+      faq: [
+        ["Qu'est-ce que Firefly Choir ?", "Firefly Choir est un jeu io de navigateur qui se joue en rythme. Chaque joueur guide un chœur de lucioles, et clignoter en rythme est la façon d'en réunir plus et d'en prendre aux autres chœurs."],
+        ["Taper vite, ça aide ?", "Non. Un clignement à contretemps casse ta série et te rend muet jusqu'à ce que le temps suivant soit passé, donc un rythme régulier gagne toujours."],
+        ["Combien de personnes jouent dans un jardin ?", "Seize chœurs. Les gens arrivent quand ils veulent et Hops guide chaque chœur libre, donc le jardin est toujours plein."],
+        ["Comment jouer avec des amis ?", "Choisis Salle de fête, invite tes amis avec le lien ou le code et choisis combien de places sont pour des personnes. Chacun guide son propre chœur."],
+        ["Firefly Choir est-il gratuit ?", "Oui. Il est gratuit dans le navigateur sur téléphone, tablette et ordinateur, sans téléchargement ni inscription. Connecte-toi pour mettre ton plus grand chœur au classement."],
+      ],
+    },
     kitefight: {
       intro:
         "Kite Fight est un jeu io gratuit de combat de cerfs-volants pour 16 joueurs en équipes de deux, directement dans ton navigateur. Ton cerf-volant vole au-dessus d'une mer de nuages dorés et laisse son fil derrière lui. Ramasse des bobines pour allonger ce fil, puis coupe les cerfs-volants rivaux en traversant leurs fils. La partie dorée de chaque fil, juste à côté de son cerf-volant, c'est le cou : croise-la et ce cerf-volant s'envole pour de bon. Croise un fil plus loin et seule sa vieille extrémité tombe, en bobines que tout le monde peut ramasser. Joue tout de suite dans un ciel déjà en pleine partie, ou ouvre un salon et invite tes amis. Pas de chrono, pas de téléchargement, pas d'inscription.",

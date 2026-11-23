@@ -1006,6 +1006,32 @@ const es: GuideSet = {
         ["¿Puedo jugar online con amigos?", "Sí. Elige Online e invita a tus amigos con un enlace o un código, o usa la partida rápida. Cada uno lleva una pierna de una pareja en su propio dispositivo."],
       ],
     },
+    fireflychoir: {
+      intro:
+        "Firefly Choir es un juego io de ritmo gratis para 16 jugadores, directamente en tu navegador. Guías un coro de luciérnagas por un jardín amurallado a medianoche, y todo el jardín sigue un mismo ritmo. Parpadea en el compás y tu coro canta: se extiende un anillo de luz y todas las luciérnagas salvajes que hay dentro se unen a ti. Sigue parpadeando a tiempo para hacer una racha, porque cuanto más larga es, más fuerte es tu canto, y un canto más fuerte cerca de otro coro le quita luciérnagas. Si parpadeas fuera de ritmo, la racha se rompe y pierdes un compás: gana el ritmo, no la velocidad. Juega y entrarás en un jardín que ya está en marcha, o abre una sala de fiesta e invita a tus amigos. Sin tiempo límite, sin descargas y sin registro.",
+      howTo: [
+        "Dirige a tu luciérnaga con el ratón, las flechas o WASD. En el móvil, arrastra en cualquier parte del jardín y tu coro gira hacia allí.",
+        "Escucha el ritmo o mira el anillo punteado alrededor de tu coro: se cierra sobre ti en cada compás, y los puntos de abajo cuentan los compases de cada frase.",
+        "Parpadea en el compás con Espacio, un clic o el botón redondo Parpadear del móvil. Tu coro canta y todas las luciérnagas salvajes dentro del anillo de luz se unen.",
+        "Parpadea compás tras compás para hacer una racha. Cada parpadeo a tiempo suena más agudo, tu anillo llega más lejos y tu canto se hace más fuerte.",
+        "Canta cerca de otro coro con un canto más fuerte y algunas de sus luciérnagas se pasan a ti. Un parpadeo fuera de ritmo rompe la racha y te silencia un compás, y un coro que deja de cantar se dispersa poco a poco.",
+        "Si te superan cuando casi no te queda coro, se dispersa y ves tu resumen: tu coro más grande, cuánto jardín iluminaste, tu mejor racha y tu tiempo.",
+      ],
+      tips: [
+        "Cuenta: uno, dos, tres, cuatro. Un parpadeo constante en cada compás vale mucho más que tocar rápido, que solo te silencia.",
+        "Ataca a otro coro solo cuando tu racha sea más larga que la suya. Fíjate antes de acercarte.",
+        "Los coros muy grandes vuelan más lento y son fáciles de alcanzar. Un coro pequeño con una racha larga puede quitarle luciérnagas a un gigante.",
+        "Sigue parpadeando aunque no haya nada cerca. Tu racha queda lista para la próxima pelea y tu coro no se dispersa.",
+        "Activa el sonido: el ritmo suena suave y las notas que cantas suben con tu racha, así oyes cuándo vas a tiempo.",
+      ],
+      faq: [
+        ["¿Qué es Firefly Choir?", "Firefly Choir es un juego io de navegador que se juega al ritmo. Cada jugador guía un coro de luciérnagas, y parpadear a tiempo es la forma de reunir más y quitárselas a otros coros."],
+        ["¿Sirve tocar rápido?", "No. Un parpadeo fuera de ritmo rompe la racha y te silencia hasta que pasa el siguiente compás, así que el ritmo constante siempre gana."],
+        ["¿Cuántas personas juegan en un jardín?", "Dieciséis coros. La gente entra cuando quiere y Hops guía cada coro libre, así que el jardín siempre está lleno."],
+        ["¿Cómo juego con amigos?", "Elige Sala de fiesta, invita a tus amigos con el enlace o el código y elige cuántos puestos son para personas. Cada uno guía su propio coro."],
+        ["¿Firefly Choir es gratis?", "Sí. Es gratis en el navegador del móvil, la tableta y el ordenador, sin descargas ni registro. Inicia sesión para poner tu coro más grande en la clasificación."],
+      ],
+    },
     kitefight: {
       intro:
         "Kite Fight es un juego io de cometas gratis para 16 jugadores en equipos de dos, directamente en tu navegador. Tu cometa vuela sobre un mar dorado de nubes y deja su hilo detrás. Recoge carretes para alargar ese hilo y luego corta las cometas rivales cruzando sus hilos. La parte dorada de cada hilo, junto a su cometa, es el cuello: si la cruzas, esa cometa sale volando para siempre. Si cruzas el hilo más atrás, solo cae su extremo viejo en forma de carretes que cualquiera puede recoger. Juega ahora y entrarás en un cielo que ya está en marcha, o abre una sala de fiesta e invita a tus amigos. Sin tiempo límite, sin descargas y sin registro.",

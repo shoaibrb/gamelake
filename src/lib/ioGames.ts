@@ -35,7 +35,7 @@ export const ioAlternates = Object.fromEntries(ioLocales.map((l) => [l, ioPath(l
 export const ioSwitcher = () => Object.fromEntries(locales.map((l) => [l, ioPath(l) ?? localePath(l)])) as Record<Locale, string>;
 
 /** The io games, in order. */
-export const IO_IDS = ["goosquad", "kitefight"];
+export const IO_IDS = ["goosquad", "kitefight", "fireflychoir"];
 /** More big online rooms under them (up to 8 people in one game, Hops in the empty seats). */
 export const IO_MORE = ["rooftop", "drift", "minigolf", "huddleup", "hopsketch"];
 

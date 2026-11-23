@@ -114,6 +114,9 @@
   "src/games/farkle/strings.ts": [
    "farkleStrings"
   ],
+  "src/games/fireflychoir/strings.ts": [
+   "ALL"
+  ],
   "src/games/flags/strings.ts": [
    "flagStrings"
   ],

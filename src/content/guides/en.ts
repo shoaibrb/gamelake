@@ -1009,6 +1009,32 @@ const en: GuideSet = {
         ["Can I play online with friends?", "Yes. Pick Online, invite friends with a link or code, or use Quick match. Each of you runs one leg of a pair on your own device."],
       ],
     },
+    fireflychoir: {
+      intro:
+        "Firefly Choir is a free io rhythm game for 16 players, right in your browser. You lead a choir of fireflies through a walled garden at midnight, and the whole garden keeps one beat. Blink on the beat and your choir sings: a ring of light spreads out and every wild firefly inside it joins you. Keep blinking in time to build a streak, because a longer streak makes your song stronger, and a stronger song near another choir takes some of its fireflies. Blink off the beat and your streak breaks and you lose a beat, so it is timing, not speed, that wins. Play now and you drop straight into a garden that is already going, or open a party room and invite friends. No timer, no download, no sign-up.",
+      howTo: [
+        "Steer your lead firefly with the mouse, the arrow keys or WASD. On a phone, drag anywhere on the garden and your choir turns that way.",
+        "Listen for the beat, or watch the dotted ring round your choir: it closes on you at every beat, and the dots at the bottom count the beats of each phrase.",
+        "Blink on the beat with Space, a click or the round Blink button on a phone. Your choir sings and every wild firefly inside the ring of light joins it.",
+        "Blink on beat after beat to build a streak. Each blink in time plays a higher note, your ring reaches further and your song grows stronger.",
+        "Sing near another choir with a stronger song and some of its fireflies change sides. A blink off the beat breaks your streak and mutes you for a beat, and a choir that stops singing slowly drifts apart.",
+        "If you are out-sung when your choir is almost gone, it scatters and you see your end card: your biggest choir, how much of the garden you lit, your best streak and your time.",
+      ],
+      tips: [
+        "Count along: one, two, three, four. A steady blink on every beat is worth far more than fast tapping, which only mutes you.",
+        "Only fly at another choir when your streak is longer than theirs. Watch your In time number in the bar before you close in.",
+        "Very big choirs fly slower and are easier to reach. A small choir with a long streak can take fireflies from a giant.",
+        "Keep blinking even with nothing in reach. Your streak stays ready for the next fight and your choir doesn't drift apart.",
+        "Turn the sound on: the beat ticks softly, and the notes you sing climb a scale as your streak grows, so you can hear when you're in time.",
+      ],
+      faq: [
+        ["What is Firefly Choir?", "Firefly Choir is a browser io game where you play to a beat. Every player leads a choir of fireflies, and blinking in time is how you gather more and take them from other choirs."],
+        ["Does tapping fast help?", "No. A blink off the beat breaks your streak and mutes you until the next beat has passed, so steady timing always beats fast tapping."],
+        ["How many people play in one garden?", "Sixteen choirs. People drop in at any time and Hops leads every choir nobody else is leading, so the garden is always full."],
+        ["How do I play with friends?", "Pick Party room, invite friends with the link or code, and choose how many seats are for people. Everyone leads their own choir."],
+        ["Is Firefly Choir free?", "Yes. It is free in the browser on phones, tablets and computers, with no download and no sign-up. Sign in to put your biggest choir on the leaderboard."],
+      ],
+    },
     kitefight: {
       intro:
         "Kite Fight is a free io kite-fighting game for 16 players in squads of two, right in your browser. Your kite flies above a golden sea of clouds and leaves its string behind it. Reel in spools to make that string longer, then cut rivals loose by flying across their strings. The gold part of every string, right next to its kite, is the neck: cross it and that kite flies off for good. Cross a string further back and only its old end falls away, as spools for anyone to collect. Play now and you drop straight into a sky that is already going, or open a party room and invite friends. No timer, no download, no sign-up.",

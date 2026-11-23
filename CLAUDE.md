@@ -1789,6 +1789,40 @@ better than the mockup (Shoaib approved the sheet): golden-hour sky, Gabarito se
   `/home/claude/tools/kitefight/cover.ts` (a staged frame of the real renderer). Tests `/home/claude/tests/kitefight/play.py pc|ph en|pt|ja|de`
   (start card to the end card and Fly again, out/ on 8791), `net.py` (two browsers on wrangler dev + pages dev: same sky as partners, B leaves).
 
+## Firefly Choir (io rhythm game, 23 Nov 2026)
+`src/games/fireflychoir/` (id `fireflychoir`, /games/firefly-choir/ in every language; ja ホタル合唱団, ko 반딧불 합창단; genre `io`, in `IO_IDS`). Built
+under Shoaib's rule for games that exist nowhere else (no io game plays to a beat). Look D "Moon Garden" of the canvas "Firefly Choir: looks and
+screens" (https://claude.ai/artifact/XbULVUSwdmgXqHW3YdQ5wB): a walled night garden from above, frosted-glass navy cards and HUD, warm gold for you
+and every button, Instrument Serif titles (self-hosted `/fonts/fireflychoir.css`, OFL) over Figtree; own Cozy frame.
+- `engine.ts` (pure, seeded, 60 Hz, shared with the table): 16 leads, FFA. One beat for the whole garden: beat n at `n × BEAT_S` (0.6 s) of the
+  room's own time. `blink(g, k, at)`: within `WINDOW` (0.13 s) of a beat not yet sung and not muted = a song (`PERFECT` 0.05 s widens the ring),
+  else the streak breaks and the lead is muted through the next beat's window (so fast tapping never works). A song (`pulseOf`: base + size +
+  streak) brings in every wild firefly inside it and takes from every rival inside it whose `power` (1 + streak + a little for size) is lower
+  (a choir more than twice your size only needs an equal song); a rival left under `SCATTER_UNDER` scatters (the run's end). Quiet leads drift
+  apart from `DRIFT_AFTER` beats. Light is conserved: base wild ones caught come back after `W_BACK_S` only while the garden holds fewer than
+  `BUDGET` fireflies in all, scatters and drifts drop their fireflies as wild ones. Hops: three in sixteen are near-perfect singers who chase the
+  biggest choir; the rest hit `skill` of their beats (`plan`, planned one beat ahead). Sim `/home/claude/tools/fireflychoir/sim.ts` (`SPREAD=` a
+  player's timing error: ~15 Hops scatters a minute, a 60%-hit player lives 5 min, a near-perfect one can own most of the garden).
+- Online (`live.ts` + live plugin `tables/src/plugins/fireflychoir.ts`, 30 Hz, `dropIn`, party rooms `friendsOnly` 2–16 like Goo Squad/Kite
+  Fight): a person sends `{k:"a", a}` and `{k:"b", t}` where `t` is the TABLE time the blink was pressed on that screen; the table judges it
+  there, clamped to `MAX_LAG` (0.5 s) before its own now and never after it. The page keeps the table's clock from the snapshots' `t` (quickest
+  arrival, as Kite Fight) and judges your own blink at once (ring, note, wild ones flying in: `pendW`, put back after `GUESS_MS` if the table
+  didn't take them); others' songs are shown when the drawing clock reaches their `t` (`later`). Rows [x, y, ang, flags, n, streak];
+  ~15 KB/s a seat (`/home/claude/tools/fireflychoir/plugsim.ts`).
+- Sound (`audio.ts`): everything on the garden's beat via `setClock` (garden time now) and `beatTime` (audio time of beat n, earlier by the
+  output latency): beat ticks (Sound), the music `choirMusic` (a MusicTrack that schedules harp and pad on the garden's beats, not its own bar
+  clock), and your song: a bell up a D pentatonic scale with the streak.
+- `render.ts`: garden tile (`art/garden.ts`, seamless, painted once per detail level), the light songs leave on the lawn (`LIT` canvas over
+  the garden, fades), hedge, wild fireflies shimmering on each beat, followers (drawn only; up to 64 a choir) flashing in a wave on a song,
+  dotted beat ring closing on your choir at each beat, song rings, fireflies changing sides (`flyIn`, `steal`), moon haze + bokeh +
+  vignette. Your "garden lit" share is counted from your songs (`litShare`). HUD: Choir / Rank / In time in the bar, Brightest choirs,
+  minimap, the eight-dot beat meter, Blink button on touch screens (a second finger on the field blinks too); Space/Enter/click blink.
+- Board `fireflychoir-solo` = biggest choir in a run. Guide how-to-play-firefly-choir (diagram kind `firefly`, `FireflyDiagram.tsx`); page guides
+  in 12 languages (`/home/claude/tools/fireflychoir/guides.py`). Cover `/home/claude/tools/fireflychoir/cover/` (cover.ts staged with the real
+  renderer, esbuild, shot.py). Tests `/home/claude/tests/fireflychoir/play.py pc|ph <locale>` (blinks scheduled in the page on the game's own
+  clock, end card, Fly again; out/ on 8791), `net.py` (wrangler dev + pages dev: same garden, the table counts a streak of blinks), `full.py`.
+  io games are now 3 of the 4 that trigger the "make it a category" reminder.
+
 ## Two-player / co-op hub (21 Nov 2026)
 `src/lib/twoPlayerGames.ts` + `TwoPlayerGamesView.tsx` (friends page styles): /2-player-games/ and one page per language on its market's term
 (tr iki-kisilik-oyunlar, pt jogos-cooperativos, es juegos-cooperativos, pl gry-dla-2-osob, de spiele-fuer-2, fr jeux-coop,

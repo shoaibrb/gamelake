@@ -60,6 +60,7 @@ import { Duet, Seesaw, TwoTruths, Escape } from "./CoupleDiagrams";
 import { Dash, Huddle } from "./CoopDiagrams";
 import { Goo } from "./GooDiagram";
 import { Kites } from "./KiteDiagram";
+import { Fireflies } from "./FireflyDiagram";
 import { SpotDiff } from "./SpotDiffDiagram";
 import { Hidden } from "./HiddenDiagram";
 import { Flags } from "./FlagsDiagram";
@@ -3677,6 +3678,8 @@ export function Diagram({
       return <Goo d={spec} alt={alt} />;
     case "kite":
       return <Kites d={spec} alt={alt} />;
+    case "firefly":
+      return <Fireflies d={spec} alt={alt} />;
     case "spotdiff":
       return <SpotDiff d={spec} alt={alt} />;
     case "hidden":

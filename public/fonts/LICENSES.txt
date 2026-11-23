@@ -2251,3 +2251,4 @@ Bowlby One (public/fonts/stop.css) — SIL Open Font License 1.1, Copyright 2011
 Michroma (public/fonts/drift.css) — SIL Open Font License 1.1, Copyright 2011 The Michroma Project Authors (https://github.com/googlefonts/Michroma-font), via Fontsource.
 Chakra Petch (public/fonts/drift.css) — SIL Open Font License 1.1, Copyright 2018 The Chakra Petch Project Authors (https://github.com/m4rc1e/Chakra-Petch), via Fontsource.
 Gabarito (public/fonts/kitefight.css) — SIL Open Font License 1.1, Copyright 2023 The Gabarito Project Authors (https://github.com/naipefoundry/gabarito), via Fontsource.
+Instrument Serif (public/fonts/fireflychoir.css) — SIL Open Font License 1.1, Copyright 2022 The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif), via Fontsource.

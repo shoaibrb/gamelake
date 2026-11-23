@@ -330,6 +330,8 @@ export const TABLE_GAMES = {
   goosquad: { kind: "live", seats: { min: 2, max: 16 }, sizes: [2, 4, 6, 8, 10, 12, 14, 16], friendsOnly: true, pickSeats: true, dropIn: true },
   // Kite Fight party rooms: up to 16 people in squads of two (seats 0+1, 2+3 …), Hops flies every empty seat; the sky never closes
   kitefight: { kind: "live", seats: { min: 2, max: 16 }, sizes: [2, 4, 6, 8, 10, 12, 14, 16], friendsOnly: true, pickSeats: true, dropIn: true },
+  // Firefly Choir party rooms: up to 16 people, every choir for itself, Hops sings every empty seat; the garden never closes
+  fireflychoir: { kind: "live", seats: { min: 2, max: 16 }, sizes: [2, 4, 6, 8, 10, 12, 14, 16], friendsOnly: true, pickSeats: true, dropIn: true },
   // Three-Legged Dash: 2–8 people, two to a pair, one runner each on their own device; Hops runs the empty seats (a whole
   // pair, or the partner of someone who came alone)
   threelegged: { kind: "live", seats: { min: 2, max: 8 } },
