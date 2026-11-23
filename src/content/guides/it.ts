@@ -1005,6 +1005,34 @@ const it: GuideSet = {
         ["Posso giocare online con gli amici?", "Sì. Scegli Online e invita gli amici con un link o un codice, oppure usa la partita rapida. Ognuno guida una gamba di una coppia dal proprio dispositivo."],
       ],
     },
+    shadowtag: {
+      intro:
+        "Shadow Tag è un gioco io di acchiapparella gratis per 16 giocatori, direttamente nel browser, e ognuno gioca per sé. Il sole attraversa il cielo sopra il cortile di una scuola e ogni giocatore proietta un'ombra dalla parte opposta: lunga al mattino e al tramonto, corta a mezzogiorno e più lunga se sei più grande. Metti la tua ombra su un rivale e il suo splendore passa a te. Tieni un giocatore più piccolo tutto dentro la tua ombra per un momento e viene preso, e metà del suo splendore è tua. L'ombra degli alberi è sicura e di notte nessuno può essere preso. Gioca subito ed entri in un cortile già in movimento, oppure apri una stanza della festa e invita gli amici. Niente timer, niente download, niente registrazione.",
+      howTo: [
+        "Guida con il mouse, le frecce o WASD. Sul telefono trascina in un punto qualsiasi del cortile e corri in quella direzione.",
+        "Passa sopra le scintille di sole sparse nel cortile per raccoglierle. Ognuna aggiunge splendore, e più splendore ti fa crescere.",
+        "Guarda il sole in cima allo schermo. Le ombre puntano dalla parte opposta: a ovest al mattino, a nord a mezzogiorno, a est al tramonto, e sono più lunghe all'inizio e alla fine della giornata.",
+        "Mettiti in modo che la tua ombra cada su un altro giocatore e il suo splendore passa nel tuo. Se un giocatore più piccolo resta tutto nella tua ombra per un momento, è preso e tu prendi metà del suo splendore.",
+        "Stai lontano dall'ombra dei più grandi. Mentre una ti copre del tutto si riempie un anello intorno a te: scatta via prima che si chiuda, oppure corri all'ombra di un albero, dove niente ti ruba né ti prende.",
+        "Scatta con Spazio, un clic o il pulsante tondo Scatto sul telefono. Dura poco e serve un momento per ricaricarsi: usalo per scappare o per raggiungere.",
+        "Se vieni preso vedi la scheda finale: il tuo splendore massimo, quanti hai preso, il tuo miglior posto e il tuo tempo al sole.",
+      ],
+      tips: [
+        "Caccia all'alba e al tramonto. Le ombre lunghe arrivano lontano: è il momento in cui i grandi prendono i piccoli, e in cui devi nasconderti se sei piccolo.",
+        "A mezzogiorno puoi raccogliere scintille all'aperto senza troppi rischi: le ombre sono corte ed è difficile prendere qualcuno.",
+        "Solo uno più grande può prenderti, ma l'ombra di chiunque può rubarti splendore. Non stare fermo vicino agli altri.",
+        "L'ombra degli alberi si sposta col sole. Guarda dove cade prima di correrci.",
+        "Uno splendore molto grande ti cade dietro piano piano in scintille. Continua a muoverti e a prendere per restare in cima.",
+      ],
+      faq: [
+        ["Che cos'è Shadow Tag?", "Shadow Tag è un gioco io da browser per 16 giocatori in cui sono le ombre a prendere. La tua ombra ruba splendore a chi ci sta sotto, e l'ombra di un giocatore più grande può prendere uno più piccolo."],
+        ["Si gioca a squadre?", "No. Ogni giocatore gioca per sé. Hops occupa i posti liberi con nomi normali, così il cortile è sempre pieno."],
+        ["Perché non riesco a prendere chi è più grande di me?", "Per prendere qualcuno deve stare tutto dentro la tua ombra, e un'ombra è solo poco più larga di chi la proietta. Puoi comunque rubare splendore a uno più grande."],
+        ["Cosa succede di notte?", "Alla fine di ogni giornata il sole tramonta per qualche secondo. Di notte non ci sono ombre, quindi nessuno ruba né prende, poi comincia un nuovo mattino."],
+        ["Come gioco con gli amici?", "Scegli Stanza della festa, invita gli amici con il link o il codice e scegli quanti posti sono per le persone. Correte tutti nello stesso cortile e Hops gioca nei posti liberi."],
+        ["Shadow Tag è gratis?", "Sì. È gratis nel browser su telefono, tablet e computer, senza download e senza registrazione. Accedi per mettere il tuo splendore massimo in classifica."],
+      ],
+    },
     fireflychoir: {
       intro:
         "Firefly Choir è un gioco io a ritmo gratuito per 16 giocatori, direttamente nel browser. Guidi un coro di lucciole in un giardino cintato a mezzanotte, e tutto il giardino segue un solo ritmo. Lampeggia sul battito e il tuo coro canta: si allarga un anello di luce e tutte le lucciole selvatiche al suo interno si uniscono a te. Continua a lampeggiare a tempo per fare una serie, perché più è lunga più il tuo canto è forte, e un canto più forte vicino a un altro coro gli porta via delle lucciole. Se lampeggi fuori tempo la serie perde un passo e resti in silenzio per un attimo: vince il tempismo, non la velocità. Gioca ed entri in un giardino già avviato, oppure apri una sala festa e invita gli amici. Senza timer, senza download e senza registrazione.",

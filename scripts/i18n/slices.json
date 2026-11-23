@@ -295,6 +295,9 @@
   "src/games/seesaw/strings.ts": [
    "ALL"
   ],
+  "src/games/shadowtag/strings.ts": [
+   "ALL"
+  ],
   "src/games/shared/AudioMenu.tsx": [
    "NOTE"
   ],

@@ -1005,6 +1005,34 @@ const tr: GuideSet = {
         ["Arkadaşlarımla çevrimiçi oynayabilir miyim?", "Evet. Çevrimiçi'yi seç, arkadaşlarını bağlantı ya da kodla davet et veya hızlı eşleşmeyi kullan. Herkes kendi cihazında bir çiftin bir bacağını yönetir."],
       ],
     },
+    shadowtag: {
+      intro:
+        "Shadow Tag, tarayıcında oynanan, 16 oyuncunun her birinin kendi başına yarıştığı ücretsiz bir ebelemece io oyunudur. Güneş bir okul bahçesinin üstünden geçer ve her oyuncunun gölgesi güneşin tersine düşer: sabah ve gün batımında uzun, öğlen kısa, sen büyüdükçe daha uzun. Gölgeni bir rakibin üstüne düşür, parıltısı sana aksın. Senden küçük bir oyuncuyu bir an tamamen gölgende tutarsan ebelenir ve parıltısının yarısı senin olur. Ağaç gölgesi güvenlidir, gece de kimse ebelenemez. Hemen oyna ve zaten süren bir bahçeye katıl ya da bir parti odası açıp arkadaşlarını davet et. Süre yok, indirme yok, kayıt yok.",
+      howTo: [
+        "Fare, ok tuşları ya da WASD ile yönlen. Telefonda bahçenin herhangi bir yerinde sürükle, o yöne koşarsın.",
+        "Bahçedeki güneş kıvılcımlarının üstünden geçerek onları topla. Her biri parıltını artırır, daha çok parıltı da seni büyütür.",
+        "Ekranın üstündeki güneşe bak. Gölgeler güneşin tersini gösterir: sabah batıya, öğlen kuzeye, gün batımında doğuya düşer ve günün iki ucunda en uzun hâllerindedir.",
+        "Gölgen başka bir oyuncunun üstüne düşecek şekilde dur, parıltısı sana aksın. Senden küçük bir oyuncu bir an tamamen gölgende kalırsa ebelenir ve parıltısının yarısını alırsın.",
+        "Büyüklerin gölgesinden uzak dur. Bir gölge seni tamamen tutarken etrafında bir halka dolar: kapanmadan atıl ya da bir ağacın gölgesine koş, orada kimse parıltını çekemez, seni ebeleyemez.",
+        "Boşluk, tıklama ya da telefondaki yuvarlak Atıl düğmesiyle atıl. Kısa sürer ve geri gelmesi biraz zaman alır; kaçmak ya da yakalamak için kullan.",
+        "Ebelenirsen bitiş kartını görürsün: en büyük parıltın, kaç kişiyi ebelediğin, en iyi sıran ve güneşte geçen süren.",
+      ],
+      tips: [
+        "Gün doğumunda ve batımında avlan. Uzun gölgeler uzağa uzanır: büyüklerin küçükleri yakaladığı, küçüksen saklanman gereken zaman budur.",
+        "Öğlen açıkta kıvılcım toplamak güvenlidir: gölgeler kısadır ve kimseyi yakalamak kolay değildir.",
+        "Seni yalnızca senden büyük biri ebeleyebilir ama herkesin gölgesi parıltını çekebilir. Başkalarının yanında durma.",
+        "Ağaç gölgesi güneşle birlikte kayar. Ona koşmadan önce nerede olduğuna bak.",
+        "Çok büyük bir parıltı arkana yavaş yavaş kıvılcım olarak dökülür. Zirvede kalmak için kımılda ve yakalamaya devam et.",
+      ],
+      faq: [
+        ["Shadow Tag nedir?", "Shadow Tag, 16 oyuncunun oynadığı ve ebeleme işini gölgelerin yaptığı bir tarayıcı io oyunudur. Gölgen üstüne düştüğü herkesin parıltısını çeker, büyük bir oyuncunun gölgesi de küçük birini ebeleyebilir."],
+        ["Takım hâlinde mi oynanıyor?", "Hayır. Her oyuncu kendi başına. Boş yerleri sıradan isimlerle Hops oynar, bu yüzden bahçe hep doludur."],
+        ["Neden benden büyük birini ebeleyemiyorum?", "Ebelemek için diğer oyuncunun tamamen gölgende kalması gerekir ve bir gölge onu düşüren oyuncudan yalnızca biraz geniştir. Yine de büyük bir oyuncunun parıltısını gölgenle çekebilirsin."],
+        ["Gece ne olur?", "Her günün sonunda güneş birkaç saniyeliğine batar. Gece gölge yoktur, kimse parıltı çekemez ya da ebeleyemez; sonra yeni bir sabah başlar."],
+        ["Arkadaşlarımla nasıl oynarım?", "Parti odasını seç, arkadaşlarını bağlantı ya da kodla davet et ve kaç yerin insanlara ait olacağını seç. Herkes aynı bahçede koşar, boş yerleri Hops oynar."],
+        ["Shadow Tag ücretsiz mi?", "Evet. Telefonda, tablette ve bilgisayarda tarayıcıda ücretsiz, indirme ve kayıt yok. En büyük parıltını sıralamaya koymak için giriş yap."],
+      ],
+    },
     fireflychoir: {
       intro:
         "Firefly Choir, tarayıcında 16 oyuncu için ücretsiz bir io ritim oyunu. Gece yarısı duvarlarla çevrili bir bahçede ateşböceklerinden oluşan bir koroyu yönetiyorsun ve bütün bahçe tek bir ritmi izliyor. Vuruşta yanıp sön, koron şarkı söylesin: bir ışık halkası yayılır ve içindeki tüm yabani ateşböcekleri sana katılır. Seri yapmak için ritimde yanıp sönmeye devam et, çünkü seri uzadıkça şarkın güçlenir ve başka bir koronun yanında daha güçlü bir şarkı onun ateşböceklerinden bazılarını alır. Vuruş dışında yanıp sönersen serin bir adım düşer ve bir an susarsın: kazanan hız değil, zamanlamadır. Oyna ve hâlihazırda süren bir bahçeye katıl ya da bir parti odası açıp arkadaşlarını davet et. Süre sınırı yok, indirme yok, kayıt yok.",

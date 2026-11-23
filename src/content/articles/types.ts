@@ -774,8 +774,27 @@ export type FireflyDiagram = {
   beats?: { now: number; sung: boolean[]; off?: number };
 };
 
+/**
+ * Shadow Tag: a patch of the schoolyard (400 × 240 by default). `sun` = the hour, 0 sunrise … 1 sunset (sets which way and how
+ * long shadows fall; `night` = none). `kids`: players (radius `r`, shirt `look` 0–7, facing `face` radians, `you` gets the dashed
+ * shadow edge, `held` 0–1 = the tag ring), `trees` [x, y, r] with their shade, `motes`, `arrows`, `chalk` = a chalk target there.
+ */
+export type ShadowDiagram = {
+  kind: "shadow";
+  w?: number;
+  h?: number;
+  sun: number;
+  night?: boolean;
+  kids: { x: number; y: number; r: number; look: number; label?: string; you?: boolean; held?: number; dim?: boolean; face?: number }[];
+  trees?: [number, number, number][];
+  motes?: [number, number][];
+  arrows?: [[number, number], [number, number]][];
+  chalk?: [number, number];
+};
+
 export type DiagramSpec =
   | GooDiagram
+  | ShadowDiagram
   | KiteDiagram
   | FireflyDiagram
   | HiddenDiagram

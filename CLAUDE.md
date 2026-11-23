@@ -1915,6 +1915,37 @@ and every button, Instrument Serif titles (self-hosted `/fonts/fireflychoir.css`
   TAP=0.6 SPREAD=0.15 survives 5 min and grows, TAP=0.5 SPREAD=0.22 is scattered in 1–2 min.
   io games are now 3 of the 4 that trigger the "make it a category" reminder.
 
+## Shadow Tag (io game of shadows, 23 Nov 2026)
+`src/games/shadowtag/` (id `shadowtag`, /games/shadow-tag/ in every language; ja シャドウタグ, ko 섀도 태그; genre `io`, in `IO_IDS`). Built under
+Shoaib's rule for games that exist nowhere else (no io game plays tag with shadows that turn with the sun). Solo free-for-all (Shoaib, 23 Nov:
+"Solo is perfect"). Look B "Chalk Schoolyard" of the canvas "Shadow Tag: looks and screens" (asphalt with chalk drawings, near-black bar with a
+chalk-yellow line, Rubik self-hosted `/fonts/shadowtag.css`); own Cozy frame; mockup generator `/home/claude/shadowmock/gen.py`.
+- `engine.ts` (pure, seeded, 60 Hz, shared with the table): a square yard ±`A` 1500 with a fence (`fenceAim`, the page uses it for your own
+  runner too), 14 fixed `TREES`. The sun (`sunAt(t)`): a day of `DAY_S` 114 s then `NIGHT_S` 6 s; shadows point away from it (west → north →
+  east), length `shadowLen(r, k)` (k long at the ends of the day, short at noon, 0 at night), half-width `shadowW` = 1.2 × radius
+  (`radiusOf(glow)`). Each step: a shadow lying on someone drains `DRAIN` 4 glow/s to its caster; all of a player inside ONE shadow for `TAG_S`
+  1 s = tagged out (half their glow to the tagger, the rest dropped as motes), so only a bigger player can tag a smaller one. Tree shade
+  (`inShade`, moves with the sun) and the spawn shield are safe; night is safe. Motes: `M_BASE` 700 base + dropped ones, picked within
+  radius + `PICK`, come back only while the yard holds under `BUDGET` glow; glow over `LEAK_FROM` spills behind you as motes (no hoarding).
+  Dash `DASH_X` for `DASH_S`, wait `DASH_CD`. Hops (`run`): flee a bigger player's shadow (to tree shade if near), hunt a smaller player out of
+  shade (sticky `prey`, stands so his shadow's middle falls on them), else motes; never hunts anyone younger than `GRACE_S` 75 s. Sims
+  `/home/claude/tools/shadowtag/sim.ts` (Hops vs Hops: ~1–1.5 tags a minute), `naive.ts` (a careless person lasts 1–10 min, `CARE=1` a
+  careful one), `plugsim.ts` (~15 KB/s a seat).
+- Online like Firefly Choir (`live.ts` + live plugin `tables/src/plugins/shadowtag.ts`, 30 Hz, `dropIn`, party rooms `friendsOnly` 2–16):
+  rows [x, y, ang, flags (1 alive, 2 dashing, 4 out, 8 shield, shirt << 4), glow, hold (under + 1) × 16 + progress/15]; inputs `{k:"a"}`,
+  `{k:"d"}` dash, `back`, `full`, `look`. The sun comes from the table's time (`t`), no message. Your runner is predicted (predict.ts, heading
+  sent with LEAD_S), motes you run over vanish at once (`pendM`, put back after `GUESS_MS` if the table didn't take them), your dash is
+  predicted too.
+- `render.ts`: asphalt tile (`art/asphalt.ts`), chalk drawings in world space (grain pattern over the strokes), grass + fence outside, every
+  shadow on one layer (`multiply`, never darker where two overlap), your shadow's dashed edge, motes, players from above (shirt shoulders,
+  hands, cap with brim, a warm glow halo), canopies over them (you show through as a dashed ring), tag rings, glow flowing out of drained
+  players, sunrise/sunset light and the night tint. HUD: sun arc ("Sunset in 0:41"), Brightest glow board, minimap, feed, coach line (20 s),
+  "Get out!" while held, Dash button with its wait as a ring. Sound effects `audio.ts`; music gameMusic `shadowtag`.
+- Board `shadowtag-solo` = brightest glow in a run. Guide how-to-play-shadow-tag (diagram kind `shadow`, `ShadowDiagram.tsx`); page guides in 12
+  (`/home/claude/tools/shadowtag/guides_*.py`, `splice_guides.py`). Cover `/home/claude/tools/shadowtag/cover/` (cover.ts staged with the real
+  renderer, esbuild, shot.py, a warm grade). Tests `/home/claude/tests/shadowtag/play.py pc|ph <locale>` (out/ on 8791), `net.py` (wrangler dev
+  + pages dev: same yard, the table's motes), `full.py`.
+
 ## Two-player / co-op hub (21 Nov 2026)
 `src/lib/twoPlayerGames.ts` + `TwoPlayerGamesView.tsx` (friends page styles): /2-player-games/ and one page per language on its market's term
 (tr iki-kisilik-oyunlar, pt jogos-cooperativos, es juegos-cooperativos, pl gry-dla-2-osob, de spiele-fuer-2, fr jeux-coop,
@@ -1927,7 +1958,7 @@ no question terms, so no guide).
 `src/lib/ioGames.ts` + `IoGamesView.tsx` (parkour page's layout, `io.module.css` mat-green hero): /io-games/ and one page per market whose
 term (tr io-oyunlari, pt jogos-io, es juegos-io, fr jeux-io, de io-spiele, it giochi-io, pl gry-io, nl io-games, sv io-spel, ja io-game,
 ko io-games; Ahrefs in the file's header), all 12 languages since 23 Nov 2026 (see the 900 rule); it still uses the partial-page
-helpers of the two-player hub (`partialMetadata`, `partialEntries`), which also cover a page in every language. Share set `io`. `IO_IDS` = the io games (Goo Squad, Kite Fight), `IO_MORE` = big online rooms under them. A new io game goes in `IO_IDS` and the `io` genre.
+helpers of the two-player hub (`partialMetadata`, `partialEntries`), which also cover a page in every language. Share set `io`. `IO_IDS` = the io games (Goo Squad, Kite Fight, Firefly Choir, Shadow Tag; 4 since 23 Nov 2026, so the release check WARNs: proposed to Shoaib as a category), `IO_MORE` = big online rooms under them. A new io game goes in `IO_IDS` and the `io` genre.
 The hub owns each market's "io games" term; Goo Squad's own titles lead with its name (Shoaib, 23 Nov 2026: no competing pages).
 Offline runs on the boards (Shoaib, 23 Nov 2026: "leave it for now but add a check"): with no table server (downloaded game
 offline, embeds) Play falls back to Hops' room and the run still counts on `goosquad-solo` / `kitefight-solo` / `fireflychoir-solo`

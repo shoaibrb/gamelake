@@ -1006,6 +1006,34 @@ const es: GuideSet = {
         ["¿Puedo jugar online con amigos?", "Sí. Elige Online e invita a tus amigos con un enlace o un código, o usa la partida rápida. Cada uno lleva una pierna de una pareja en su propio dispositivo."],
       ],
     },
+    shadowtag: {
+      intro:
+        "Shadow Tag es un juego io de pillar gratis para 16 jugadores, en tu navegador, y cada uno juega para sí mismo. El sol cruza el cielo sobre un patio de colegio y cada jugador proyecta una sombra en sentido contrario: larga por la mañana y al atardecer, corta a mediodía y más larga cuanto más grande eres. Pon tu sombra sobre un rival y su brillo pasa a ti. Si cubres entero a un jugador más pequeño durante un momento, queda pillado y la mitad de su brillo es tuya. La sombra de los árboles es segura y de noche nadie puede pillar. Juega ya y entrarás en un patio en marcha, o abre una sala de fiesta e invita a tus amigos. Sin tiempo límite, sin descargas y sin registro.",
+      howTo: [
+        "Dirige con el ratón, las flechas o WASD. En el móvil, arrastra por el patio y correrás hacia allí.",
+        "Pasa por encima de las chispas de sol del suelo para recogerlas. Cada una suma brillo, y más brillo te hace más grande.",
+        "Mira el sol arriba de la pantalla. Las sombras apuntan al lado contrario: al oeste por la mañana, al norte a mediodía y al este al atardecer, y son más largas al principio y al final del día.",
+        "Colócate para que tu sombra caiga sobre otro jugador y su brillo pasará al tuyo. Si un jugador más pequeño queda entero dentro de tu sombra un momento, lo pillas y te quedas la mitad de su brillo.",
+        "No te metas en la sombra de los más grandes. Cuando una te cubre entero se llena un anillo a tu alrededor: esprinta antes de que se cierre o corre bajo un árbol, donde nada te roba ni te pilla.",
+        "Esprinta con Espacio, un clic o el botón redondo de Sprint en el móvil. Dura poco y tarda un momento en volver, así que úsalo para escapar o para alcanzar.",
+        "Si te pillan verás tu tarjeta final: tu brillo máximo, a cuántos pillaste, tu mejor puesto y tu tiempo al sol.",
+      ],
+      tips: [
+        "Caza al amanecer y al atardecer. Las sombras largas llegan lejos: es cuando los grandes pillan a los pequeños, y cuando debes esconderte si eres pequeño.",
+        "A mediodía es seguro recoger chispas a pleno sol: las sombras son cortas y cuesta pillar a nadie.",
+        "Solo uno más grande puede pillarte, pero cualquier sombra puede robarte brillo. No te quedes quieto junto a otros.",
+        "La sombra de los árboles se mueve con el sol. Mira dónde cae antes de correr hacia ella.",
+        "Un brillo muy grande se va cayendo detrás de ti en chispas. Sigue moviéndote y pillando para seguir arriba.",
+      ],
+      faq: [
+        ["¿Qué es Shadow Tag?", "Shadow Tag es un juego io de navegador para 16 jugadores en el que las sombras pillan. Tu sombra roba brillo a quien pisa, y la sombra de un jugador más grande puede pillar a uno más pequeño."],
+        ["¿Se juega por equipos?", "No. Cada jugador va por su cuenta. Hops ocupa los puestos libres con nombres normales, así que el patio siempre está lleno."],
+        ["¿Por qué no puedo pillar a alguien más grande que yo?", "Para pillar, el otro jugador tiene que quedar entero dentro de tu sombra, y una sombra es solo un poco más ancha que quien la proyecta. Aun así puedes robarle brillo a uno más grande."],
+        ["¿Qué pasa de noche?", "Al final de cada día el sol se pone unos segundos. De noche no hay sombras, así que nadie roba ni pilla, y luego empieza una nueva mañana."],
+        ["¿Cómo juego con amigos?", "Elige Sala de fiesta, invita a tus amigos con el enlace o el código y decide cuántos puestos son para personas. Todos corréis en el mismo patio y Hops juega los huecos."],
+        ["¿Shadow Tag es gratis?", "Sí. Es gratis en el navegador del móvil, la tableta o el ordenador, sin descargas ni registro. Inicia sesión para poner tu brillo máximo en la clasificación."],
+      ],
+    },
     fireflychoir: {
       intro:
         "Firefly Choir es un juego io de ritmo gratis para 16 jugadores, directamente en tu navegador. Guías un coro de luciérnagas por un jardín amurallado a medianoche, y todo el jardín sigue un mismo ritmo. Parpadea en el compás y tu coro canta: se extiende un anillo de luz y todas las luciérnagas salvajes que hay dentro se unen a ti. Sigue parpadeando a tiempo para hacer una racha, porque cuanto más larga es, más fuerte es tu canto, y un canto más fuerte cerca de otro coro le quita luciérnagas. Si parpadeas fuera de ritmo, pierdes un paso de la racha y te silencias un momento: gana el ritmo, no la velocidad. Juega y entrarás en un jardín que ya está en marcha, o abre una sala de fiesta e invita a tus amigos. Sin tiempo límite, sin descargas y sin registro.",

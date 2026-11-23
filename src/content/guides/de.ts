@@ -1006,6 +1006,34 @@ const de: GuideSet = {
         ["Kann ich online mit Freunden spielen?", "Ja. Wähle Online und lade Freunde mit Link oder Code ein, oder nutze das schnelle Spiel. Jede und jeder steuert ein Bein eines Paars am eigenen Gerät."],
       ],
     },
+    shadowtag: {
+      intro:
+        "Shadow Tag ist ein kostenloses io-Fangspiel für 16 Spieler direkt im Browser, und jeder spielt für sich. Die Sonne zieht über einen Schulhof, und jeder Spieler wirft einen Schatten von ihr weg: lang am Morgen und bei Sonnenuntergang, kurz am Mittag und länger, je größer du bist. Leg deinen Schatten auf einen Gegner, und sein Leuchten fließt zu dir. Hältst du einen kleineren Spieler einen Moment ganz in deinem Schatten, ist er abgeschlagen und die Hälfte seines Leuchtens gehört dir. Baumschatten ist sicher, und nachts kann niemand abgeschlagen werden. Spiel jetzt und du landest auf einem Hof, auf dem schon gespielt wird, oder öffne einen Partyraum und lade Freunde ein. Kein Timer, kein Download, keine Anmeldung.",
+      howTo: [
+        "Steuere mit der Maus, den Pfeiltasten oder WASD. Am Handy ziehst du irgendwo auf dem Hof, und du rennst in diese Richtung.",
+        "Lauf über die Sonnenfunken auf dem Hof, um sie einzusammeln. Jeder bringt Leuchten, und mehr Leuchten macht dich größer.",
+        "Schau auf die Sonne oben am Bildschirm. Schatten zeigen von ihr weg: morgens nach Westen, mittags nach Norden, bei Sonnenuntergang nach Osten, und am Anfang und Ende des Tages sind sie am längsten.",
+        "Stell dich so hin, dass dein Schatten auf einem anderen Spieler liegt, dann fließt sein Leuchten zu dir. Ist ein kleinerer Spieler einen Moment ganz in deinem Schatten, ist er abgeschlagen und du bekommst die Hälfte seines Leuchtens.",
+        "Halte dich aus den Schatten der Größeren heraus. Liegt einer ganz auf dir, füllt sich ein Ring um dich: Sprinte hinaus, bevor er sich schließt, oder lauf in den Schatten eines Baums, wo dir nichts etwas abzieht oder dich abschlägt.",
+        "Sprinte mit der Leertaste, einem Klick oder dem runden Sprint-Knopf am Handy. Er ist kurz und braucht einen Moment, bis er wieder bereit ist: zum Entkommen oder zum Erwischen.",
+        "Wirst du abgeschlagen, siehst du deine Endkarte: dein hellstes Leuchten, wie viele du abgeschlagen hast, deinen besten Platz und deine Zeit in der Sonne.",
+      ],
+      tips: [
+        "Jage bei Sonnenauf- und -untergang. Lange Schatten reichen weit: Dann erwischen die Großen die Kleinen, und dann solltest du dich verstecken, wenn du klein bist.",
+        "Mittags kannst du gefahrlos im Freien Funken sammeln: Die Schatten sind kurz, und es ist schwer, jemanden zu erwischen.",
+        "Nur ein Größerer kann dich abschlagen, aber jeder Schatten zieht dir Leuchten ab. Bleib neben anderen nicht stehen.",
+        "Baumschatten wandert mit der Sonne. Schau, wo er gerade liegt, bevor du hinrennst.",
+        "Sehr viel Leuchten rieselt langsam als Funken hinter dir heraus. Bleib in Bewegung und erwisch weiter, um oben zu bleiben.",
+      ],
+      faq: [
+        ["Was ist Shadow Tag?", "Shadow Tag ist ein Browser-io-Spiel für 16 Spieler, in dem die Schatten fangen. Dein Schatten zieht jedem das Leuchten ab, auf dem er liegt, und der Schatten eines Größeren kann einen Kleineren abschlagen."],
+        ["Spielt man in Teams?", "Nein. Jeder spielt für sich. Hops besetzt die freien Plätze unter gewöhnlichen Namen, so ist der Hof immer voll."],
+        ["Warum kann ich keinen Größeren abschlagen?", "Zum Abschlagen muss der andere Spieler ganz in deinem Schatten sein, und ein Schatten ist nur ein wenig breiter als der Spieler, der ihn wirft. Leuchten abziehen kannst du einem Größeren trotzdem."],
+        ["Was passiert nachts?", "Am Ende jedes Tages geht die Sonne für ein paar Sekunden unter. Nachts gibt es keine Schatten, also zieht niemand etwas ab und niemand wird abgeschlagen; dann beginnt ein neuer Morgen."],
+        ["Wie spiele ich mit Freunden?", "Wähle Partyraum, lade Freunde mit dem Link oder Code ein und leg fest, wie viele Plätze für Menschen sind. Alle rennen auf demselben Hof, und Hops spielt die freien Plätze."],
+        ["Ist Shadow Tag kostenlos?", "Ja. Es läuft kostenlos im Browser auf Handy, Tablet und Computer, ohne Download und ohne Anmeldung. Melde dich an, um dein hellstes Leuchten auf die Bestenliste zu bringen."],
+      ],
+    },
     fireflychoir: {
       intro:
         "Firefly Choir ist ein kostenloses Rhythmus-io-Spiel für 16 Spieler direkt im Browser. Du führst einen Chor aus Glühwürmchen durch einen ummauerten Garten um Mitternacht, und der ganze Garten hält einen Takt. Blink im Takt und dein Chor singt: Ein Lichtring breitet sich aus und alle wilden Glühwürmchen darin schließen sich dir an. Blink weiter im Takt für eine Serie, denn je länger sie ist, desto stärker dein Lied, und ein stärkeres Lied nahe einem anderen Chor holt dir einige seiner Glühwürmchen. Blinkst du neben dem Takt, verliert die Serie eine Stufe und du bist kurz stumm: Das Timing gewinnt, nicht das Tempo. Spiel los und du landest in einem Garten, der schon läuft, oder öffne einen Partyraum und lade Freunde ein. Ohne Zeitlimit, ohne Download, ohne Anmeldung.",

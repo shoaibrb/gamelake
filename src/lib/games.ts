@@ -2599,6 +2599,31 @@ export const games: Game[] = [
     },
   },
   {
+    // Built under Shoaib's rule for games that exist nowhere else (23 Nov 2026): no io game is played with shadows that turn with
+    // the sun. The name stays Shadow Tag in the Latin-script languages (ja シャドウタグ, ko 섀도 태그) and the io games hub owns each
+    // market's io term.
+    id: "shadowtag",
+    art: "shadowtag",
+    category: "arcade",
+    original: true,
+    name: { en: "Shadow Tag", es: "Shadow Tag", pt: "Shadow Tag", tr: "Shadow Tag", fr: "Shadow Tag", de: "Shadow Tag", it: "Shadow Tag", pl: "Shadow Tag", nl: "Shadow Tag", sv: "Shadow Tag", ja: "シャドウタグ", ko: "섀도 태그" },
+    slug: { en: "shadow-tag", es: "shadow-tag", pt: "shadow-tag", tr: "shadow-tag", fr: "shadow-tag", de: "shadow-tag", it: "shadow-tag", pl: "shadow-tag", nl: "shadow-tag", sv: "shadow-tag", ja: "shadow-tag", ko: "shadow-tag" },
+    blurb: {
+      en: "An io game of tag played with shadows for 16, every one for themselves: lay your shadow on smaller players to drain their glow and tag them out, hide in tree shade, and watch the sun, because shadows grow long at sunset.",
+      es: "Un juego io de pillar con sombras para 16, cada uno a lo suyo: pon tu sombra sobre los más pequeños para robarles brillo y pillarlos, escóndete bajo los árboles y vigila el sol, que al atardecer las sombras crecen.",
+      pt: "Um jogo io de pega-pega com sombras para 16, cada um por si: ponha sua sombra nos menores para roubar o brilho deles e pegá-los, esconda-se na sombra das árvores e fique de olho no sol, porque no fim da tarde as sombras crescem.",
+      tr: "16 kişilik, herkesin kendi başına oynadığı gölgeyle ebelemece io oyunu: gölgeni küçüklerin üstüne düşür, parıltılarını çek ve ebele, ağaç gölgesine saklan ve güneşi izle, gün batımında gölgeler uzar.",
+      fr: "Un jeu io de chat avec les ombres pour 16, chacun pour soi : pose ton ombre sur les plus petits pour voler leur éclat et les attraper, cache-toi à l'ombre des arbres et surveille le soleil, les ombres s'allongent au coucher.",
+      de: "Ein io-Fangspiel mit Schatten für 16, jeder für sich: Leg deinen Schatten auf kleinere Spieler, zieh ihr Leuchten ab und schlag sie ab, versteck dich im Baumschatten und behalte die Sonne im Blick, denn bei Sonnenuntergang werden Schatten lang.",
+      it: "Un gioco io di acchiapparella con le ombre per 16, ognuno per sé: metti la tua ombra sui più piccoli per rubare il loro splendore e prenderli, nasconditi all'ombra degli alberi e guarda il sole, al tramonto le ombre si allungano.",
+      pl: "Gra io w berka cieniami dla 16 osób, każdy na siebie: rzucaj cień na mniejszych, zabieraj im blask i łap ich, chowaj się w cieniu drzew i patrz na słońce, bo o zachodzie cienie rosną.",
+      nl: "Een io-tikspel met schaduwen voor 16, ieder voor zich: leg je schaduw op kleinere spelers om hun gloed af te pakken en ze af te tikken, verstop je in boomschaduw en let op de zon, want bij zonsondergang worden schaduwen lang.",
+      sv: "Ett io-kullespel med skuggor för 16, alla mot alla: lägg din skugga på mindre spelare för att ta deras sken och ta dem, göm dig i trädens skugga och håll koll på solen, för vid solnedgången blir skuggorna långa.",
+      ja: "16人で遊ぶ、影を使ったおにごっこioゲーム。全員がライバル。小さい相手に影をかけて光をうばい、タッチアウトにしましょう。木かげに隠れ、太陽に注意。夕方は影が長くなります。",
+      ko: "16명이 각자 플레이하는 그림자 술래잡기 io 게임: 작은 플레이어에게 그림자를 드리워 빛을 빼앗고 잡아내요. 나무 그늘에 숨고 해를 지켜보세요. 해 질 녘엔 그림자가 길어져요.",
+    },
+  },
+  {
     // Ahrefs 21 Nov 2026: US "three legged race" 1.0K KD 0 (+ "3 legged race" 700, "three-legged race" 200), JP "二人三脚" 1.6K KD 0.
     // Under 900 (they keep a plain name and slug): KR 2인3각 200, DE dreibeinlauf 100, ES/MX/BR/FR/IT/PL/NL/SE/TR about 0.
     id: "threelegged",

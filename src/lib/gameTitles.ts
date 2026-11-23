@@ -1501,6 +1501,21 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "2~8명이 함께하는 무료 온라인 협동 파티 게임. 상자를 같이 밀고, 서로 머리를 밟고 열쇠를 가져와 모두 문을 통과하세요.",
     },
   },
+  shadowtag: {
+    // Lead with the game's name (the io games hub owns each market's io term).
+    en: { title: "Shadow Tag: Free Online io Game of Tag", description: "Lay your shadow on smaller players to drain their glow and tag them out, hide in tree shade and watch the sun: shadows grow long at sunset. A free io game for 16, no download." },
+    es: { title: "Shadow Tag: juego io de pillar gratis", description: "Pon tu sombra sobre los más pequeños para robarles brillo y pillarlos, escóndete bajo los árboles y vigila el sol: al atardecer las sombras crecen. Juego io gratis para 16." },
+    pt: { title: "Shadow Tag: jogo io de pega-pega grátis", description: "Ponha sua sombra nos menores para roubar o brilho e pegá-los, esconda-se na sombra das árvores e fique de olho no sol: no fim da tarde as sombras crescem. Grátis para 16." },
+    tr: { title: "Shadow Tag: Ücretsiz ebelemece io oyunu", description: "Gölgeni küçüklerin üstüne düşür, parıltılarını çek ve ebele, ağaç gölgesine saklan ve güneşi izle: gün batımında gölgeler uzar. 16 kişilik ücretsiz io oyunu." },
+    fr: { title: "Shadow Tag : jeu io de chat gratuit", description: "Pose ton ombre sur les plus petits pour voler leur éclat et les attraper, cache-toi à l'ombre des arbres et surveille le soleil : les ombres s'allongent au coucher. Gratuit, pour 16." },
+    de: { title: "Shadow Tag: Kostenloses io-Fangspiel", description: "Leg deinen Schatten auf Kleinere, zieh ihr Leuchten ab und schlag sie ab, versteck dich im Baumschatten und behalte die Sonne im Blick: Abends werden Schatten lang. Kostenlos für 16." },
+    it: { title: "Shadow Tag: gioco io di acchiapparella gratis", description: "Metti la tua ombra sui più piccoli per rubare il loro splendore e prenderli, nasconditi all'ombra degli alberi e guarda il sole: al tramonto le ombre si allungano. Gratis per 16." },
+    pl: { title: "Shadow Tag: darmowa gra io w berka", description: "Rzucaj cień na mniejszych, zabieraj im blask i łap ich, chowaj się w cieniu drzew i patrz na słońce: o zachodzie cienie rosną. Darmowa gra io dla 16 osób, bez pobierania." },
+    nl: { title: "Shadow Tag: gratis io-tikspel", description: "Leg je schaduw op kleinere spelers om hun gloed af te pakken en ze af te tikken, verstop je in boomschaduw en let op de zon: bij zonsondergang worden schaduwen lang. Gratis voor 16." },
+    sv: { title: "Shadow Tag: gratis io-kullespel", description: "Lägg din skugga på mindre spelare för att ta deras sken och ta dem, göm dig i trädens skugga och håll koll på solen: vid solnedgången blir skuggorna långa. Gratis för 16." },
+    ja: { title: "シャドウタグ｜影でおにごっこ ioゲーム 無料", description: "小さい相手に影をかけて光をうばい、タッチアウトにしよう。木かげに隠れ、太陽に注意。夕方は影が長くなります。16人で遊べる無料ioゲーム、ダウンロード不要。" },
+    ko: { title: "섀도 태그: 그림자 술래잡기 io 게임 무료", description: "작은 플레이어에게 그림자를 드리워 빛을 빼앗고 잡아내요. 나무 그늘에 숨고 해를 지켜보세요. 해 질 녘엔 그림자가 길어져요. 16명이 즐기는 무료 io 게임, 설치 없음." },
+  },
   fireflychoir: {
     // Lead with the game's name (the io games hub owns each market's io term).
     en: { title: "Firefly Choir: Free Online Rhythm io Game", description: "Blink on the beat to make your choir of fireflies sing, bring in wild ones and out-sing 15 other choirs in a night garden. A free rhythm io game, no download." },

@@ -1006,6 +1006,34 @@ const pt: GuideSet = {
         ["Dá para jogar online com amigos?", "Sim. Escolha Online e convide amigos com um link ou código, ou use a partida rápida. Cada um controla uma perna de uma dupla no próprio aparelho."],
       ],
     },
+    shadowtag: {
+      intro:
+        "Shadow Tag é um jogo io de pega-pega grátis para 16 jogadores, direto no navegador, e cada um joga por si. O sol cruza o céu sobre o pátio de uma escola e cada jogador faz sombra para o lado oposto: longa de manhã e no pôr do sol, curta ao meio-dia e maior quanto maior você for. Ponha sua sombra em cima de um rival e o brilho dele passa para você. Cubra inteiro um jogador menor por um instante e ele é pego, e metade do brilho dele é sua. A sombra das árvores é segura, e à noite ninguém pode ser pego. Jogue agora e caia num pátio que já está rolando, ou abra uma sala de festa e chame os amigos. Sem cronômetro, sem download e sem cadastro.",
+      howTo: [
+        "Guie com o mouse, as setas ou WASD. No celular, arraste em qualquer ponto do pátio e você corre para lá.",
+        "Passe por cima das faíscas de sol espalhadas pelo pátio para pegá-las. Cada uma soma brilho, e mais brilho deixa você maior.",
+        "Olhe o sol no alto da tela. As sombras apontam para o lado oposto: oeste de manhã, norte ao meio-dia, leste no pôr do sol, e ficam mais longas no começo e no fim do dia.",
+        "Fique de um jeito que sua sombra caia sobre outro jogador e o brilho dele passa para o seu. Se um jogador menor ficar inteiro na sua sombra por um instante, ele é pego e você leva metade do brilho dele.",
+        "Fuja da sombra dos maiores. Um anel enche em volta de você enquanto uma sombra te cobre inteiro: dê um arranque antes que ele feche, ou corra para a sombra de uma árvore, onde nada te rouba nem te pega.",
+        "Dê um arranque com Espaço, um clique ou o botão redondo Arranque no celular. Ele é curto e demora um pouco para voltar, então use para fugir ou para alcançar.",
+        "Se for pego, você vê o cartão final: seu maior brilho, quantos você pegou, sua melhor posição e seu tempo no sol.",
+      ],
+      tips: [
+        "Cace no nascer e no pôr do sol. Sombras longas vão longe: é quando os grandes pegam os pequenos, e quando você deve se esconder se for pequeno.",
+        "Ao meio-dia é seguro pegar faíscas no aberto: as sombras são curtas e é difícil pegar alguém.",
+        "Só alguém maior pode te pegar, mas a sombra de qualquer um rouba brilho. Não fique parado perto dos outros.",
+        "A sombra das árvores anda com o sol. Veja onde ela está antes de correr para lá.",
+        "Muito brilho vai caindo atrás de você em faíscas. Continue se mexendo e pegando para ficar no topo.",
+      ],
+      faq: [
+        ["O que é Shadow Tag?", "Shadow Tag é um jogo io de navegador para 16 jogadores em que as sombras fazem o pega-pega. Sua sombra rouba brilho de quem estiver nela, e a sombra de um jogador maior pode pegar um menor."],
+        ["Joga-se em equipe?", "Não. Cada jogador joga por si. O Hops ocupa os lugares vazios com nomes comuns, então o pátio está sempre cheio."],
+        ["Por que não consigo pegar alguém maior que eu?", "Para pegar, o outro jogador precisa ficar inteiro dentro da sua sombra, e uma sombra é só um pouco mais larga que quem a faz. Mesmo assim você pode roubar brilho de alguém maior."],
+        ["O que acontece à noite?", "No fim de cada dia o sol se põe por alguns segundos. À noite não há sombras, então ninguém rouba nem pega, e depois começa uma nova manhã."],
+        ["Como jogo com amigos?", "Escolha Sala de festa, convide os amigos com o link ou o código e escolha quantos lugares são para pessoas. Todo mundo corre no mesmo pátio e o Hops joga nos lugares vazios."],
+        ["Shadow Tag é grátis?", "Sim. É grátis no navegador do celular, do tablet e do computador, sem download e sem cadastro. Entre na sua conta para pôr seu maior brilho no ranking."],
+      ],
+    },
     fireflychoir: {
       intro:
         "Firefly Choir é um jogo io de ritmo grátis para 16 jogadores, direto no navegador. Você guia um coro de vaga-lumes por um jardim murado à meia-noite, e o jardim inteiro segue um só ritmo. Pisque na batida e seu coro canta: um anel de luz se espalha e todos os vaga-lumes soltos dentro dele se juntam a você. Continue piscando no ritmo para fazer uma sequência, porque quanto mais longa, mais forte o canto, e um canto mais forte perto de outro coro rouba vaga-lumes dele. Se piscar fora do ritmo, a sequência perde um passo e você fica em silêncio por um instante: quem vence é o ritmo, não a pressa. Jogue e você cai num jardim que já está rolando, ou abra uma sala de festa e chame os amigos. Sem tempo limite, sem download e sem cadastro.",

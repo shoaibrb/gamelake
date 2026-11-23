@@ -1009,6 +1009,34 @@ const en: GuideSet = {
         ["Can I play online with friends?", "Yes. Pick Online, invite friends with a link or code, or use Quick match. Each of you runs one leg of a pair on your own device."],
       ],
     },
+    shadowtag: {
+      intro:
+        "Shadow Tag is a free io game of tag for 16 players, right in your browser, and every one of them is playing for themselves. The sun crosses the sky over an asphalt schoolyard, and every player casts a shadow away from it: long in the morning and at sunset, short at noon, and longer the bigger you are. Lay your shadow on a rival and their glow flows into you. Hold all of a smaller player inside your shadow for a moment and they are tagged out, and half of their glow is yours. Tree shade is safe, and at night nobody can be tagged. Play now and you drop straight into a yard that is already going, or open a party room and invite friends. No timer, no download, no sign-up.",
+      howTo: [
+        "Steer with the mouse, the arrow keys or WASD. On a phone, drag anywhere on the yard and you run that way.",
+        "Run over the sun motes lying about the yard to pick them up. Each one adds to your glow, and more glow makes you bigger.",
+        "Watch the sun at the top of the screen. Shadows point away from it: west in the morning, north at noon, east at sunset, and they are longest at the two ends of the day.",
+        "Stand so your shadow lies on another player and their glow flows into yours. If a smaller player is wholly inside your shadow for a moment, they are tagged out and you take half their glow.",
+        "Keep out of bigger players' shadows. A ring fills round you while one holds all of you: dash out before it closes, or run into the shade under a tree, where nothing can drain or tag you.",
+        "Dash with Space, a click or the round Dash button on a phone. It is short and needs a moment to come back, so use it to escape or to catch.",
+        "If you are tagged out you see your end card: your brightest glow, how many you tagged, your best place and your time in the sun.",
+      ],
+      tips: [
+        "Hunt at sunrise and sunset. Long shadows reach far, so that is when the big players catch the small ones, and when you should hide if you are small.",
+        "Noon is the safe time to gather motes in the open: shadows are short and it is hard to catch anyone.",
+        "Only a bigger player can tag you, but anyone's shadow can drain you. Don't stand still next to other players.",
+        "Tree shade moves with the sun. Glance at where it falls before you run for it.",
+        "A very big glow slowly spills behind you as motes. Keep moving and keep catching to stay at the top of the board.",
+      ],
+      faq: [
+        ["What is Shadow Tag?", "Shadow Tag is a browser io game for 16 players where shadows do the tagging. Your shadow drains anyone it lies on, and a bigger player's shadow can tag a smaller one out."],
+        ["Do you play in teams?", "No. Every player is on their own. Hops plays every seat nobody else is in, under ordinary names, so the yard is always full."],
+        ["Why can't I tag a player who is bigger than me?", "Tagging needs all of the other player inside your shadow, and a shadow is only a little wider than the player who casts it. You can still drain a bigger player's glow with your shadow."],
+        ["What happens at night?", "At the end of every day the sun sets for a few seconds. There are no shadows at night, so nobody can be drained or tagged, and then a new morning begins."],
+        ["How do I play with friends?", "Pick Party room, invite friends with the link or code and choose how many seats are for people. Everyone runs in the same yard and Hops plays the empty places."],
+        ["Is Shadow Tag free?", "Yes. It is free in the browser on phones, tablets and computers, with no download and no sign-up. Sign in to put your brightest glow on the leaderboard."],
+      ],
+    },
     fireflychoir: {
       intro:
         "Firefly Choir is a free io rhythm game for 16 players, right in your browser. You lead a choir of fireflies through a walled garden at midnight, and the whole garden keeps one beat. Blink on the beat and your choir sings: a ring of light spreads out and every wild firefly inside it joins you. Keep blinking in time to build a streak, because a longer streak makes your song stronger, and a stronger song near another choir takes some of its fireflies. Blink off the beat and your streak drops a step and you're hushed for a moment, so it is timing, not speed, that wins. Play now and you drop straight into a garden that is already going, or open a party room and invite friends. No timer, no download, no sign-up.",

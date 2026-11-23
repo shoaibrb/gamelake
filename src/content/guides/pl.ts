@@ -1006,6 +1006,34 @@ const pl: GuideSet = {
         ["Czy mogę grać online ze znajomymi?", "Tak. Wybierz Online i zaproś znajomych linkiem lub kodem albo użyj szybkiej gry. Każde z was prowadzi jedną nogę pary na swoim urządzeniu."],
       ],
     },
+    shadowtag: {
+      intro:
+        "Shadow Tag to darmowa gra io w berka dla 16 graczy, prosto w przeglądarce, i każdy gra tu na siebie. Słońce przesuwa się nad szkolnym boiskiem, a każdy gracz rzuca cień w przeciwną stronę: długi rano i o zachodzie, krótki w południe i tym dłuższy, im jesteś większy. Rzuć cień na rywala, a jego blask popłynie do ciebie. Przytrzymaj mniejszego gracza całego w swoim cieniu przez chwilę, a zostanie złapany i połowa jego blasku jest twoja. Cień drzew jest bezpieczny, a w nocy nikogo nie można złapać. Zagraj od razu i wpadnij na boisko, na którym już trwa gra, albo otwórz pokój imprezowy i zaproś znajomych. Bez limitu czasu, bez pobierania i bez rejestracji.",
+      howTo: [
+        "Steruj myszą, strzałkami albo WASD. Na telefonie przeciągnij palcem w dowolnym miejscu boiska, a pobiegniesz w tę stronę.",
+        "Przebiegaj po iskrach słońca rozrzuconych po boisku, żeby je zebrać. Każda dodaje blasku, a więcej blasku sprawia, że rośniesz.",
+        "Patrz na słońce u góry ekranu. Cienie wskazują w przeciwną stronę: rano na zachód, w południe na północ, o zachodzie na wschód, i są najdłuższe na początku i na końcu dnia.",
+        "Stań tak, żeby twój cień padł na innego gracza, a jego blask przejdzie do ciebie. Jeśli mniejszy gracz przez chwilę jest cały w twoim cieniu, zostaje złapany, a ty zabierasz połowę jego blasku.",
+        "Unikaj cieni większych graczy. Gdy któryś przykrywa cię w całości, wokół ciebie wypełnia się pierścień: zrób zryw, zanim się zamknie, albo biegnij w cień drzewa, gdzie nic nie zabierze ci blasku ani cię nie złapie.",
+        "Zryw robisz spacją, kliknięciem albo okrągłym przyciskiem Zryw na telefonie. Jest krótki i chwilę się odnawia, więc używaj go do ucieczki albo pościgu.",
+        "Gdy zostaniesz złapany, zobaczysz kartę końcową: największy blask, ilu graczy złapałeś, najlepsze miejsce i czas w słońcu.",
+      ],
+      tips: [
+        "Poluj o wschodzie i o zachodzie słońca. Długie cienie sięgają daleko: wtedy duzi łapią małych, a jeśli jesteś mały, wtedy trzeba się chować.",
+        "W południe bezpiecznie zbierzesz iskry na otwartej przestrzeni: cienie są krótkie i trudno kogoś złapać.",
+        "Złapać może cię tylko ktoś większy, ale cień każdego zabiera blask. Nie stój w miejscu obok innych.",
+        "Cień drzew przesuwa się ze słońcem. Zanim do niego pobiegniesz, sprawdź, gdzie pada.",
+        "Bardzo duży blask powoli wysypuje się za tobą jako iskry. Ruszaj się i łap dalej, żeby zostać na szczycie.",
+      ],
+      faq: [
+        ["Czym jest Shadow Tag?", "Shadow Tag to przeglądarkowa gra io dla 16 graczy, w której łapią cienie. Twój cień zabiera blask każdemu, na kogo pada, a cień większego gracza może złapać mniejszego."],
+        ["Czy gra się w drużynach?", "Nie. Każdy gra na siebie. Wolne miejsca zajmuje Hops pod zwykłymi imionami, więc na boisku zawsze jest pełno."],
+        ["Dlaczego nie mogę złapać kogoś większego?", "Żeby złapać, drugi gracz musi być cały w twoim cieniu, a cień jest tylko trochę szerszy od gracza, który go rzuca. Blask większemu i tak możesz zabierać."],
+        ["Co się dzieje w nocy?", "Pod koniec każdego dnia słońce zachodzi na kilka sekund. W nocy nie ma cieni, więc nikt nie zabiera blasku ani nikogo nie łapie, a potem zaczyna się nowy ranek."],
+        ["Jak grać ze znajomymi?", "Wybierz Pokój imprezowy, zaproś znajomych linkiem lub kodem i wybierz, ile miejsc jest dla ludzi. Wszyscy biegacie po tym samym boisku, a Hops gra na wolnych miejscach."],
+        ["Czy Shadow Tag jest darmowy?", "Tak. Działa za darmo w przeglądarce na telefonie, tablecie i komputerze, bez pobierania i bez rejestracji. Zaloguj się, żeby wpisać swój największy blask do rankingu."],
+      ],
+    },
     fireflychoir: {
       intro:
         "Firefly Choir to darmowa rytmiczna gra io dla 16 graczy prosto w przeglądarce. Prowadzisz chór świetlików przez otoczony murem ogród o północy, a cały ogród trzyma jeden rytm. Mrugnij w takt, a twój chór zaśpiewa: rozchodzi się pierścień światła i wszystkie dzikie świetliki w środku dołączają do ciebie. Mrugaj dalej w rytm, żeby budować serię, bo im dłuższa, tym silniejsza pieśń, a silniejsza pieśń obok innego chóru zabiera mu część świetlików. Mrugniesz poza taktem, a seria spadnie o stopień i na chwilę zamilkniesz: wygrywa wyczucie rytmu, a nie szybkość. Zagraj i wejdź do ogrodu, który już trwa, albo otwórz pokój imprezowy i zaproś znajomych. Bez limitu czasu, bez pobierania i bez rejestracji.",

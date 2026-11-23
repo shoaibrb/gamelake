@@ -1004,6 +1004,34 @@ const nl: GuideSet = {
         ["Kan ik online met vrienden spelen?", "Ja. Kies Online en nodig vrienden uit met een link of code, of gebruik snel spelen. Ieder bestuurt één been van een duo op een eigen apparaat."],
       ],
     },
+    shadowtag: {
+      intro:
+        "Shadow Tag is een gratis io-tikspel voor 16 spelers, gewoon in je browser, en iedereen speelt voor zichzelf. De zon trekt over een schoolplein en elke speler werpt een schaduw van haar af: lang in de ochtend en bij zonsondergang, kort rond het middaguur en langer naarmate je groter bent. Leg je schaduw op een tegenstander en zijn gloed stroomt naar jou. Houd je een kleinere speler even helemaal in je schaduw, dan is hij af en is de helft van zijn gloed van jou. Boomschaduw is veilig en 's nachts kan niemand worden afgetikt. Speel meteen en je komt op een plein waar al gespeeld wordt, of open een feestruimte en nodig vrienden uit. Geen timer, geen download, geen account nodig.",
+      howTo: [
+        "Stuur met de muis, de pijltjestoetsen of WASD. Op een telefoon sleep je ergens op het plein en ren je die kant op.",
+        "Ren over de zonnevonkjes op het plein om ze op te rapen. Elk vonkje geeft gloed, en meer gloed maakt je groter.",
+        "Kijk naar de zon bovenaan het scherm. Schaduwen wijzen van haar af: 's ochtends naar het westen, 's middags naar het noorden, bij zonsondergang naar het oosten, en ze zijn het langst aan het begin en het eind van de dag.",
+        "Ga zo staan dat je schaduw op een andere speler valt, dan stroomt zijn gloed naar jou. Staat een kleinere speler even helemaal in je schaduw, dan is hij af en krijg jij de helft van zijn gloed.",
+        "Blijf uit de schaduw van grotere spelers. Terwijl er een helemaal op je ligt, loopt er een ring om je heen vol: sprint weg voor hij dicht is, of ren de schaduw onder een boom in, waar niets je gloed afpakt of je aftikt.",
+        "Sprint met de spatiebalk, een klik of de ronde Sprint-knop op een telefoon. Hij is kort en moet even opladen, dus gebruik hem om te ontsnappen of om iemand in te halen.",
+        "Word je afgetikt, dan zie je je eindkaart: je felste gloed, hoeveel spelers je aftikte, je beste plek en je tijd in de zon.",
+      ],
+      tips: [
+        "Jaag bij zonsopgang en zonsondergang. Lange schaduwen reiken ver: dan pakken de groten de kleintjes, en dan moet je je verstoppen als je klein bent.",
+        "Rond het middaguur raap je veilig vonkjes in het open veld: schaduwen zijn kort en het is lastig iemand af te tikken.",
+        "Alleen een grotere speler kan je aftikken, maar ieders schaduw pakt gloed af. Blijf niet stilstaan naast anderen.",
+        "Boomschaduw schuift mee met de zon. Kijk waar hij valt voordat je erheen rent.",
+        "Heel veel gloed lekt langzaam als vonkjes achter je weg. Blijf bewegen en blijf aftikken om bovenaan te blijven.",
+      ],
+      faq: [
+        ["Wat is Shadow Tag?", "Shadow Tag is een io-game in de browser voor 16 spelers waarin schaduwen tikken. Je schaduw pakt gloed af van iedereen waar hij op valt, en de schaduw van een grotere speler kan een kleinere aftikken."],
+        ["Speel je in teams?", "Nee. Iedereen speelt voor zichzelf. Hops neemt de lege plekken onder gewone namen, dus het plein is altijd vol."],
+        ["Waarom kan ik iemand die groter is niet aftikken?", "Om af te tikken moet de andere speler helemaal in je schaduw staan, en een schaduw is maar een beetje breder dan de speler die hem werpt. Gloed afpakken van een grotere speler kan wel."],
+        ["Wat gebeurt er 's nachts?", "Aan het eind van elke dag gaat de zon een paar seconden onder. 's Nachts zijn er geen schaduwen, dus niemand pakt gloed af of tikt af, en daarna begint een nieuwe ochtend."],
+        ["Hoe speel ik met vrienden?", "Kies Feestruimte, nodig vrienden uit met de link of code en kies hoeveel plekken voor mensen zijn. Iedereen rent op hetzelfde plein en Hops speelt de lege plekken."],
+        ["Is Shadow Tag gratis?", "Ja. Het is gratis in de browser op telefoon, tablet en computer, zonder download en zonder account. Log in om je felste gloed op het scorebord te zetten."],
+      ],
+    },
     fireflychoir: {
       intro:
         "Firefly Choir is een gratis ritme-io-game voor 16 spelers, gewoon in je browser. Je leidt een koor van vuurvliegjes door een ommuurde tuin om middernacht, en de hele tuin houdt één maat. Knipper op de maat en je koor zingt: een ring van licht verspreidt zich en alle wilde vuurvliegjes erin sluiten zich bij je aan. Blijf op de maat knipperen voor een reeks, want hoe langer die is, hoe sterker je lied, en een sterker lied vlak bij een ander koor neemt een paar van zijn vuurvliegjes over. Knipper je naast de maat, dan zakt je reeks één stap en ben je even stil: timing wint, niet snelheid. Speel en je komt in een tuin die al bezig is, of open een feestkamer en nodig vrienden uit. Geen tijdslimiet, geen download, geen account nodig.",

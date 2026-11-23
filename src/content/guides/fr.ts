@@ -1006,6 +1006,34 @@ const fr: GuideSet = {
         ["Peut-on jouer en ligne entre amis ?", "Oui. Choisis En ligne, invite tes amis avec un lien ou un code, ou lance une partie rapide. Chacun dirige une jambe d'un duo sur son appareil."],
       ],
     },
+    shadowtag: {
+      intro:
+        "Shadow Tag est un jeu io de chat gratuit pour 16 joueurs, directement dans ton navigateur, et chacun joue pour soi. Le soleil traverse le ciel au-dessus d'une cour de récré et chaque joueur projette une ombre à l'opposé : longue le matin et au coucher, courte à midi, et plus longue quand on est plus grand. Pose ton ombre sur un rival et son éclat passe chez toi. Garde un joueur plus petit tout entier dans ton ombre un instant et il est attrapé, la moitié de son éclat est à toi. L'ombre des arbres protège, et la nuit personne ne peut être attrapé. Joue maintenant pour arriver dans une cour déjà animée, ou ouvre une salle de fête et invite tes amis. Pas de chrono, pas de téléchargement, pas d'inscription.",
+      howTo: [
+        "Dirige avec la souris, les flèches ou ZQSD/WASD. Sur mobile, glisse n'importe où dans la cour et tu cours dans cette direction.",
+        "Passe sur les éclats de soleil répandus dans la cour pour les ramasser. Chacun ajoute de l'éclat, et plus d'éclat te fait grandir.",
+        "Regarde le soleil en haut de l'écran. Les ombres pointent à l'opposé : vers l'ouest le matin, vers le nord à midi, vers l'est au coucher, et elles sont plus longues aux deux bouts de la journée.",
+        "Place-toi pour que ton ombre tombe sur un autre joueur et son éclat passe dans le tien. Si un joueur plus petit est entièrement dans ton ombre un instant, il est attrapé et tu prends la moitié de son éclat.",
+        "Évite l'ombre des plus grands. Un anneau se remplit autour de toi quand une ombre te couvre entièrement : fonce avant qu'il se ferme, ou cours sous un arbre, où rien ne peut te voler ni t'attraper.",
+        "Fonce avec Espace, un clic ou le bouton rond Foncer sur mobile. C'est court et il faut un instant pour que ça revienne : sers-t'en pour fuir ou pour rattraper.",
+        "Si tu es attrapé, tu vois ta carte de fin : ton plus grand éclat, combien tu en as attrapé, ton meilleur rang et ton temps au soleil.",
+      ],
+      tips: [
+        "Chasse au lever et au coucher du soleil. Les ombres longues portent loin : c'est là que les grands attrapent les petits, et là qu'il faut se cacher quand on est petit.",
+        "À midi, on ramasse des éclats à découvert sans grand risque : les ombres sont courtes et il est dur d'attraper qui que ce soit.",
+        "Seul un plus grand peut t'attraper, mais n'importe quelle ombre peut te voler de l'éclat. Ne reste pas immobile près des autres.",
+        "L'ombre des arbres tourne avec le soleil. Regarde où elle tombe avant de courir t'y abriter.",
+        "Un très grand éclat s'échappe peu à peu derrière toi en éclats de soleil. Bouge et attrape encore pour rester en tête.",
+      ],
+      faq: [
+        ["C'est quoi, Shadow Tag ?", "Shadow Tag est un jeu io de navigateur pour 16 joueurs où ce sont les ombres qui attrapent. Ton ombre vole l'éclat de ceux qu'elle couvre, et l'ombre d'un plus grand peut attraper un plus petit."],
+        ["Joue-t-on en équipes ?", "Non. Chaque joueur joue pour soi. Hops occupe les places libres sous des noms ordinaires, donc la cour est toujours pleine."],
+        ["Pourquoi je ne peux pas attraper un joueur plus grand que moi ?", "Pour attraper, il faut que l'autre joueur soit tout entier dans ton ombre, et une ombre n'est qu'un peu plus large que celui qui la projette. Tu peux quand même voler l'éclat d'un plus grand avec ton ombre."],
+        ["Que se passe-t-il la nuit ?", "À la fin de chaque journée, le soleil se couche quelques secondes. La nuit il n'y a pas d'ombre, donc personne ne vole ni n'attrape, puis un nouveau matin commence."],
+        ["Comment jouer avec des amis ?", "Choisis Salle de fête, invite tes amis avec le lien ou le code et choisis combien de places sont pour des personnes. Tout le monde court dans la même cour et Hops joue les places libres."],
+        ["Shadow Tag est-il gratuit ?", "Oui. Il est gratuit dans le navigateur sur téléphone, tablette et ordinateur, sans téléchargement ni inscription. Connecte-toi pour mettre ton plus grand éclat au classement."],
+      ],
+    },
     fireflychoir: {
       intro:
         "Firefly Choir est un jeu io de rythme gratuit pour 16 joueurs, directement dans ton navigateur. Tu guides un chœur de lucioles dans un jardin clos à minuit, et tout le jardin suit un seul rythme. Clignote sur le temps et ton chœur chante : un anneau de lumière s'étend et toutes les lucioles sauvages à l'intérieur te rejoignent. Continue de clignoter en rythme pour faire une série, car plus elle est longue, plus ton chant est fort, et un chant plus fort près d'un autre chœur lui prend des lucioles. Clignote à contretemps et ta série perd un cran, tu te tais un instant : c'est le rythme qui gagne, pas la vitesse. Joue et tu arrives dans un jardin déjà en route, ou ouvre une salle de fête pour inviter tes amis. Sans chrono, sans téléchargement et sans inscription.",
