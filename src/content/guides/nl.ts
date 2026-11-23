@@ -1006,13 +1006,13 @@ const nl: GuideSet = {
     },
     fireflychoir: {
       intro:
-        "Firefly Choir is een gratis ritme-io-game voor 16 spelers, gewoon in je browser. Je leidt een koor van vuurvliegjes door een ommuurde tuin om middernacht, en de hele tuin houdt één maat. Knipper op de maat en je koor zingt: een ring van licht verspreidt zich en alle wilde vuurvliegjes erin sluiten zich bij je aan. Blijf op de maat knipperen voor een reeks, want hoe langer die is, hoe sterker je lied, en een sterker lied vlak bij een ander koor neemt een paar van zijn vuurvliegjes over. Knipper je naast de maat, dan breekt je reeks en verlies je een tel: timing wint, niet snelheid. Speel en je komt in een tuin die al bezig is, of open een feestkamer en nodig vrienden uit. Geen tijdslimiet, geen download, geen account nodig.",
+        "Firefly Choir is een gratis ritme-io-game voor 16 spelers, gewoon in je browser. Je leidt een koor van vuurvliegjes door een ommuurde tuin om middernacht, en de hele tuin houdt één maat. Knipper op de maat en je koor zingt: een ring van licht verspreidt zich en alle wilde vuurvliegjes erin sluiten zich bij je aan. Blijf op de maat knipperen voor een reeks, want hoe langer die is, hoe sterker je lied, en een sterker lied vlak bij een ander koor neemt een paar van zijn vuurvliegjes over. Knipper je naast de maat, dan zakt je reeks één stap en ben je even stil: timing wint, niet snelheid. Speel en je komt in een tuin die al bezig is, of open een feestkamer en nodig vrienden uit. Geen tijdslimiet, geen download, geen account nodig.",
       howTo: [
         "Stuur je voorste vuurvliegje met de muis, de pijltjestoetsen of WASD. Op je telefoon sleep je ergens in de tuin en je koor draait die kant op.",
         "Luister naar de maat of kijk naar de gestippelde ring om je koor: die sluit zich bij elke tel om je heen, en de stippen onderaan tellen de tellen van elke frase.",
         "Knipper op de maat met de spatiebalk, een klik of de ronde Knipper-knop op je telefoon. Je koor zingt en alle wilde vuurvliegjes in de lichtring komen erbij.",
         "Knipper tel na tel voor een reeks. Elke knipper op de maat speelt een hogere noot, je ring reikt verder en je lied wordt sterker.",
-        "Zing bij een ander koor met een sterker lied en een paar van zijn vuurvliegjes stappen over. Een knipper naast de maat breekt je reeks en maakt je één tel stil, en een koor dat stopt met zingen valt langzaam uit elkaar.",
+        "Zing bij een ander koor met een sterker lied en een paar van zijn vuurvliegjes stappen over. Een knipper naast de maat kost je reeks één stap en maakt je even stil, en een koor dat stopt met zingen valt langzaam uit elkaar.",
         "Word je overstemd terwijl je koor bijna leeg is, dan valt het uiteen en zie je je overzicht: je grootste koor, hoeveel tuin je verlichtte, je beste reeks en je tijd.",
       ],
       tips: [
@@ -1024,7 +1024,7 @@ const nl: GuideSet = {
       ],
       faq: [
         ["Wat is Firefly Choir?", "Firefly Choir is een io-game in de browser die je op de maat speelt. Iedereen leidt een koor van vuurvliegjes, en op de maat knipperen is hoe je er meer verzamelt en ze van andere koren afpakt."],
-        ["Helpt snel tikken?", "Nee. Een knipper naast de maat breekt je reeks en maakt je stil tot de volgende tel voorbij is, dus gelijkmatige timing wint altijd."],
+        ["Helpt snel tikken?", "Nee. Een knipper naast de maat kost je reeks één stap en maakt je even stil, dus gelijkmatige timing wint altijd."],
         ["Hoeveel mensen spelen in één tuin?", "Zestien koren. Mensen komen erbij wanneer ze willen en Hops leidt elk vrij koor, dus de tuin is altijd vol."],
         ["Hoe speel ik met vrienden?", "Kies Feestkamer, nodig vrienden uit met de link of code en kies hoeveel plekken voor mensen zijn. Iedereen leidt een eigen koor."],
         ["Is Firefly Choir gratis?", "Ja. Het is gratis in de browser op telefoon, tablet en computer, zonder download en zonder account. Log in om je grootste koor op het scorebord te zetten."],

@@ -1008,13 +1008,13 @@ const fr: GuideSet = {
     },
     fireflychoir: {
       intro:
-        "Firefly Choir est un jeu io de rythme gratuit pour 16 joueurs, directement dans ton navigateur. Tu guides un chœur de lucioles dans un jardin clos à minuit, et tout le jardin suit un seul rythme. Clignote sur le temps et ton chœur chante : un anneau de lumière s'étend et toutes les lucioles sauvages à l'intérieur te rejoignent. Continue de clignoter en rythme pour faire une série, car plus elle est longue, plus ton chant est fort, et un chant plus fort près d'un autre chœur lui prend des lucioles. Clignote à contretemps et ta série se casse, tu perds un temps : c'est le rythme qui gagne, pas la vitesse. Joue et tu arrives dans un jardin déjà en route, ou ouvre une salle de fête pour inviter tes amis. Sans chrono, sans téléchargement et sans inscription.",
+        "Firefly Choir est un jeu io de rythme gratuit pour 16 joueurs, directement dans ton navigateur. Tu guides un chœur de lucioles dans un jardin clos à minuit, et tout le jardin suit un seul rythme. Clignote sur le temps et ton chœur chante : un anneau de lumière s'étend et toutes les lucioles sauvages à l'intérieur te rejoignent. Continue de clignoter en rythme pour faire une série, car plus elle est longue, plus ton chant est fort, et un chant plus fort près d'un autre chœur lui prend des lucioles. Clignote à contretemps et ta série perd un cran, tu te tais un instant : c'est le rythme qui gagne, pas la vitesse. Joue et tu arrives dans un jardin déjà en route, ou ouvre une salle de fête pour inviter tes amis. Sans chrono, sans téléchargement et sans inscription.",
       howTo: [
         "Dirige ta luciole de tête avec la souris, les flèches ou ZQSD. Sur téléphone, glisse n'importe où dans le jardin et ton chœur tourne dans ce sens.",
         "Écoute le rythme ou regarde l'anneau en pointillés autour de ton chœur : il se referme sur toi à chaque temps, et les points du bas comptent les temps de chaque phrase.",
         "Clignote sur le temps avec Espace, un clic ou le bouton rond Clignoter sur téléphone. Ton chœur chante et toutes les lucioles sauvages dans l'anneau de lumière le rejoignent.",
         "Clignote temps après temps pour faire une série. Chaque clignement en rythme joue une note plus aiguë, ton anneau va plus loin et ton chant devient plus fort.",
-        "Chante près d'un autre chœur avec un chant plus fort et certaines de ses lucioles changent de camp. Un clignement à contretemps casse ta série et te rend muet un temps, et un chœur qui arrête de chanter se disperse peu à peu.",
+        "Chante près d'un autre chœur avec un chant plus fort et certaines de ses lucioles changent de camp. Un clignement à contretemps te fait perdre un cran de ta série et te rend muet un instant, et un chœur qui arrête de chanter se disperse peu à peu.",
         "Si tu es battu quand ton chœur est presque vide, il se disperse et tu vois ton bilan : ton plus grand chœur, la part du jardin illuminée, ta meilleure série et ton temps.",
       ],
       tips: [
@@ -1026,7 +1026,7 @@ const fr: GuideSet = {
       ],
       faq: [
         ["Qu'est-ce que Firefly Choir ?", "Firefly Choir est un jeu io de navigateur qui se joue en rythme. Chaque joueur guide un chœur de lucioles, et clignoter en rythme est la façon d'en réunir plus et d'en prendre aux autres chœurs."],
-        ["Taper vite, ça aide ?", "Non. Un clignement à contretemps casse ta série et te rend muet jusqu'à ce que le temps suivant soit passé, donc un rythme régulier gagne toujours."],
+        ["Taper vite, ça aide ?", "Non. Un clignement à contretemps te fait perdre un cran de ta série et te rend muet un instant, donc un rythme régulier gagne toujours."],
         ["Combien de personnes jouent dans un jardin ?", "Seize chœurs. Les gens arrivent quand ils veulent et Hops guide chaque chœur libre, donc le jardin est toujours plein."],
         ["Comment jouer avec des amis ?", "Choisis Salle de fête, invite tes amis avec le lien ou le code et choisis combien de places sont pour des personnes. Chacun guide son propre chœur."],
         ["Firefly Choir est-il gratuit ?", "Oui. Il est gratuit dans le navigateur sur téléphone, tablette et ordinateur, sans téléchargement ni inscription. Connecte-toi pour mettre ton plus grand chœur au classement."],

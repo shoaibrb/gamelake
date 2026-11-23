@@ -1886,6 +1886,14 @@ and every button, Instrument Serif titles (self-hosted `/fonts/fireflychoir.css`
   in 12 languages (`/home/claude/tools/fireflychoir/guides.py`). Cover `/home/claude/tools/fireflychoir/cover/` (cover.ts staged with the real
   renderer, esbuild, shot.py). Tests `/home/claude/tests/fireflychoir/play.py pc|ph <locale>` (blinks scheduled in the page on the game's own
   clock, end card, Fly again; out/ on 8791), `net.py` (wrangler dev + pages dev: same garden, the table counts a streak of blinks), `full.py`.
+- Made forgiving (23 Nov 2026, Shoaib: "punishing, it should be fun"): a blink counts within `WINDOW` 0.19 s of the beat
+  (`PERFECT` 0.07); an off-beat blink costs ONE step of the streak and hushes you `MISS_MUTE` 0.3 s (shorter than a beat minus the
+  window, so a slip never costs the next beat, and fast tapping keeps renewing it so it never sings); the streak falls to zero only
+  after `REST_BEATS` 4 skipped beats; the near-perfect Hops hit 85–90% (was 94–98%) and no Hops hunts a lead younger than `GRACE_S`
+  60 s. The beat ring closes onto a target circle and stays there while a blink counts, and the target lights up ("blink when it
+  glows"); a coach line (`hopsStart`) sits under your choir for the first 25 s of a run until you sing 3 in a row. The page's own
+  judge mirrors engine.blink: change both together. Sim `/home/claude/tools/fireflychoir/sim.ts` (`TAP` = share of beats tapped):
+  TAP=0.6 SPREAD=0.15 survives 5 min and grows, TAP=0.5 SPREAD=0.22 is scattered in 1–2 min.
   io games are now 3 of the 4 that trigger the "make it a category" reminder.
 
 ## Two-player / co-op hub (21 Nov 2026)

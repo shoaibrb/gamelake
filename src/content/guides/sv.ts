@@ -1007,13 +1007,13 @@ const sv: GuideSet = {
     },
     fireflychoir: {
       intro:
-        "Firefly Choir är ett gratis rytmiskt io-spel för 16 spelare direkt i webbläsaren. Du leder en kör av eldflugor genom en muromgärdad trädgård vid midnatt, och hela trädgården följer en takt. Blinka i takt så sjunger din kör: en ring av ljus sprider sig och alla vilda eldflugor inuti ansluter sig till dig. Fortsätt blinka i takt för att bygga en svit, för ju längre den är desto starkare sång, och en starkare sång nära en annan kör tar några av dess eldflugor. Blinkar du ur takt bryts sviten och du förlorar ett slag: det är tajmingen som vinner, inte farten. Spela och hamna i en trädgård som redan är igång, eller öppna ett festrum och bjud in vänner. Ingen tidsgräns, ingen nedladdning, inget konto.",
+        "Firefly Choir är ett gratis rytmiskt io-spel för 16 spelare direkt i webbläsaren. Du leder en kör av eldflugor genom en muromgärdad trädgård vid midnatt, och hela trädgården följer en takt. Blinka i takt så sjunger din kör: en ring av ljus sprider sig och alla vilda eldflugor inuti ansluter sig till dig. Fortsätt blinka i takt för att bygga en svit, för ju längre den är desto starkare sång, och en starkare sång nära en annan kör tar några av dess eldflugor. Blinkar du ur takt tappar sviten ett steg och du blir tyst en stund: det är tajmingen som vinner, inte farten. Spela och hamna i en trädgård som redan är igång, eller öppna ett festrum och bjud in vänner. Ingen tidsgräns, ingen nedladdning, inget konto.",
       howTo: [
         "Styr din främsta eldfluga med musen, piltangenterna eller WASD. På mobilen drar du var som helst i trädgården så svänger kören åt det hållet.",
         "Lyssna efter takten eller titta på den prickade ringen runt din kör: den sluts runt dig vid varje slag, och prickarna längst ner räknar slagen i varje fras.",
         "Blinka i takt med mellanslag, ett klick eller den runda Blinka-knappen på mobilen. Din kör sjunger och alla vilda eldflugor i ljusringen ansluter.",
         "Blinka slag efter slag för en svit. Varje blink i takt spelar en högre ton, ringen når längre och sången blir starkare.",
-        "Sjung nära en annan kör med en starkare sång så byter några av dess eldflugor sida. Ett blink ur takt bryter sviten och gör dig tyst ett slag, och en kör som slutar sjunga löses långsamt upp.",
+        "Sjung nära en annan kör med en starkare sång så byter några av dess eldflugor sida. Ett blink ur takt kostar sviten ett steg och gör dig tyst en stund, och en kör som slutar sjunga löses långsamt upp.",
         "Blir du översjungen när kören nästan är tom skingras den och du ser din sammanfattning: din största kör, hur mycket av trädgården du lyste upp, din bästa svit och din tid.",
       ],
       tips: [
@@ -1025,7 +1025,7 @@ const sv: GuideSet = {
       ],
       faq: [
         ["Vad är Firefly Choir?", "Firefly Choir är ett io-spel i webbläsaren som spelas i takt. Alla leder en kör av eldflugor, och att blinka i takt är sättet att samla fler och ta från andra körer."],
-        ["Hjälper det att trycka snabbt?", "Nej. Ett blink ur takt bryter sviten och gör dig tyst tills nästa slag har passerat, så jämn tajming vinner alltid."],
+        ["Hjälper det att trycka snabbt?", "Nej. Ett blink ur takt kostar sviten ett steg och gör dig tyst en stund, så jämn tajming vinner alltid."],
         ["Hur många spelar i en trädgård?", "Sexton körer. Folk ansluter när de vill och Hops leder varje ledig kör, så trädgården är alltid full."],
         ["Hur spelar jag med vänner?", "Välj Festrum, bjud in vänner med länken eller koden och välj hur många platser som är för människor. Alla leder sin egen kör."],
         ["Är Firefly Choir gratis?", "Ja. Det är gratis i webbläsaren på mobil, surfplatta och dator, utan nedladdning och utan konto. Logga in för att få upp din största kör på topplistan."],

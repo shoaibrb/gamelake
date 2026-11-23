@@ -1011,13 +1011,13 @@ const en: GuideSet = {
     },
     fireflychoir: {
       intro:
-        "Firefly Choir is a free io rhythm game for 16 players, right in your browser. You lead a choir of fireflies through a walled garden at midnight, and the whole garden keeps one beat. Blink on the beat and your choir sings: a ring of light spreads out and every wild firefly inside it joins you. Keep blinking in time to build a streak, because a longer streak makes your song stronger, and a stronger song near another choir takes some of its fireflies. Blink off the beat and your streak breaks and you lose a beat, so it is timing, not speed, that wins. Play now and you drop straight into a garden that is already going, or open a party room and invite friends. No timer, no download, no sign-up.",
+        "Firefly Choir is a free io rhythm game for 16 players, right in your browser. You lead a choir of fireflies through a walled garden at midnight, and the whole garden keeps one beat. Blink on the beat and your choir sings: a ring of light spreads out and every wild firefly inside it joins you. Keep blinking in time to build a streak, because a longer streak makes your song stronger, and a stronger song near another choir takes some of its fireflies. Blink off the beat and your streak drops a step and you're hushed for a moment, so it is timing, not speed, that wins. Play now and you drop straight into a garden that is already going, or open a party room and invite friends. No timer, no download, no sign-up.",
       howTo: [
         "Steer your lead firefly with the mouse, the arrow keys or WASD. On a phone, drag anywhere on the garden and your choir turns that way.",
         "Listen for the beat, or watch the dotted ring round your choir: it closes on you at every beat, and the dots at the bottom count the beats of each phrase.",
         "Blink on the beat with Space, a click or the round Blink button on a phone. Your choir sings and every wild firefly inside the ring of light joins it.",
         "Blink on beat after beat to build a streak. Each blink in time plays a higher note, your ring reaches further and your song grows stronger.",
-        "Sing near another choir with a stronger song and some of its fireflies change sides. A blink off the beat breaks your streak and mutes you for a beat, and a choir that stops singing slowly drifts apart.",
+        "Sing near another choir with a stronger song and some of its fireflies change sides. A blink off the beat costs one step of your streak and hushes you for a moment, and a choir that stops singing slowly drifts apart.",
         "If you are out-sung when your choir is almost gone, it scatters and you see your end card: your biggest choir, how much of the garden you lit, your best streak and your time.",
       ],
       tips: [
@@ -1029,7 +1029,7 @@ const en: GuideSet = {
       ],
       faq: [
         ["What is Firefly Choir?", "Firefly Choir is a browser io game where you play to a beat. Every player leads a choir of fireflies, and blinking in time is how you gather more and take them from other choirs."],
-        ["Does tapping fast help?", "No. A blink off the beat breaks your streak and mutes you until the next beat has passed, so steady timing always beats fast tapping."],
+        ["Does tapping fast help?", "No. A blink off the beat costs one step of your streak and hushes you for a moment, so steady timing always beats fast tapping."],
         ["How many people play in one garden?", "Sixteen choirs. People drop in at any time and Hops leads every choir nobody else is leading, so the garden is always full."],
         ["How do I play with friends?", "Pick Party room, invite friends with the link or code, and choose how many seats are for people. Everyone leads their own choir."],
         ["Is Firefly Choir free?", "Yes. It is free in the browser on phones, tablets and computers, with no download and no sign-up. Sign in to put your biggest choir on the leaderboard."],

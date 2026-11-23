@@ -1008,13 +1008,13 @@ const de: GuideSet = {
     },
     fireflychoir: {
       intro:
-        "Firefly Choir ist ein kostenloses Rhythmus-io-Spiel für 16 Spieler direkt im Browser. Du führst einen Chor aus Glühwürmchen durch einen ummauerten Garten um Mitternacht, und der ganze Garten hält einen Takt. Blink im Takt und dein Chor singt: Ein Lichtring breitet sich aus und alle wilden Glühwürmchen darin schließen sich dir an. Blink weiter im Takt für eine Serie, denn je länger sie ist, desto stärker dein Lied, und ein stärkeres Lied nahe einem anderen Chor holt dir einige seiner Glühwürmchen. Blinkst du neben dem Takt, reißt die Serie und du verlierst einen Schlag: Das Timing gewinnt, nicht das Tempo. Spiel los und du landest in einem Garten, der schon läuft, oder öffne einen Partyraum und lade Freunde ein. Ohne Zeitlimit, ohne Download, ohne Anmeldung.",
+        "Firefly Choir ist ein kostenloses Rhythmus-io-Spiel für 16 Spieler direkt im Browser. Du führst einen Chor aus Glühwürmchen durch einen ummauerten Garten um Mitternacht, und der ganze Garten hält einen Takt. Blink im Takt und dein Chor singt: Ein Lichtring breitet sich aus und alle wilden Glühwürmchen darin schließen sich dir an. Blink weiter im Takt für eine Serie, denn je länger sie ist, desto stärker dein Lied, und ein stärkeres Lied nahe einem anderen Chor holt dir einige seiner Glühwürmchen. Blinkst du neben dem Takt, verliert die Serie eine Stufe und du bist kurz stumm: Das Timing gewinnt, nicht das Tempo. Spiel los und du landest in einem Garten, der schon läuft, oder öffne einen Partyraum und lade Freunde ein. Ohne Zeitlimit, ohne Download, ohne Anmeldung.",
       howTo: [
         "Steuer dein vorderstes Glühwürmchen mit der Maus, den Pfeiltasten oder WASD. Am Handy ziehst du irgendwo im Garten und dein Chor dreht in diese Richtung.",
         "Hör auf den Takt oder schau auf den gepunkteten Ring um deinen Chor: Er schließt sich bei jedem Schlag um dich, und die Punkte unten zählen die Schläge jeder Phrase.",
         "Blink im Takt mit der Leertaste, einem Klick oder dem runden Blinken-Knopf am Handy. Dein Chor singt und alle wilden Glühwürmchen im Lichtring kommen dazu.",
         "Blink Schlag für Schlag für eine Serie. Jedes Blinken im Takt spielt einen höheren Ton, dein Ring reicht weiter und dein Lied wird stärker.",
-        "Sing nahe einem anderen Chor mit einem stärkeren Lied und einige seiner Glühwürmchen wechseln die Seite. Ein Blinken neben dem Takt beendet die Serie und macht dich einen Schlag lang stumm, und ein Chor, der nicht mehr singt, löst sich langsam auf.",
+        "Sing nahe einem anderen Chor mit einem stärkeren Lied und einige seiner Glühwürmchen wechseln die Seite. Ein Blinken neben dem Takt kostet die Serie eine Stufe und macht dich kurz stumm, und ein Chor, der nicht mehr singt, löst sich langsam auf.",
         "Wirst du übertönt, wenn dein Chor fast leer ist, zerstreut er sich und du siehst deine Übersicht: deinen größten Chor, wie viel Garten du erleuchtet hast, deine beste Serie und deine Zeit.",
       ],
       tips: [
@@ -1026,7 +1026,7 @@ const de: GuideSet = {
       ],
       faq: [
         ["Was ist Firefly Choir?", "Firefly Choir ist ein io-Browserspiel, das im Takt gespielt wird. Jeder führt einen Chor aus Glühwürmchen, und Blinken im Takt ist der Weg, mehr zu sammeln und anderen Chören welche abzunehmen."],
-        ["Hilft schnelles Tippen?", "Nein. Ein Blinken neben dem Takt beendet deine Serie und macht dich stumm, bis der nächste Schlag vorbei ist. Gleichmäßiges Timing gewinnt immer."],
+        ["Hilft schnelles Tippen?", "Nein. Ein Blinken neben dem Takt kostet deine Serie eine Stufe und macht dich kurz stumm. Gleichmäßiges Timing gewinnt immer."],
         ["Wie viele spielen in einem Garten?", "Sechzehn Chöre. Leute kommen jederzeit dazu und Hops führt jeden freien Chor, also ist der Garten immer voll."],
         ["Wie spiele ich mit Freunden?", "Wähl Partyraum, lade Freunde per Link oder Code ein und leg fest, wie viele Plätze für Menschen sind. Jeder führt seinen eigenen Chor."],
         ["Ist Firefly Choir kostenlos?", "Ja. Es ist kostenlos im Browser auf Handy, Tablet und Computer, ohne Download und ohne Anmeldung. Melde dich an, um deinen größten Chor auf die Bestenliste zu bringen."],

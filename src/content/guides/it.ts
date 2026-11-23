@@ -1007,13 +1007,13 @@ const it: GuideSet = {
     },
     fireflychoir: {
       intro:
-        "Firefly Choir è un gioco io a ritmo gratuito per 16 giocatori, direttamente nel browser. Guidi un coro di lucciole in un giardino cintato a mezzanotte, e tutto il giardino segue un solo ritmo. Lampeggia sul battito e il tuo coro canta: si allarga un anello di luce e tutte le lucciole selvatiche al suo interno si uniscono a te. Continua a lampeggiare a tempo per fare una serie, perché più è lunga più il tuo canto è forte, e un canto più forte vicino a un altro coro gli porta via delle lucciole. Se lampeggi fuori tempo la serie si spezza e perdi un battito: vince il tempismo, non la velocità. Gioca ed entri in un giardino già avviato, oppure apri una sala festa e invita gli amici. Senza timer, senza download e senza registrazione.",
+        "Firefly Choir è un gioco io a ritmo gratuito per 16 giocatori, direttamente nel browser. Guidi un coro di lucciole in un giardino cintato a mezzanotte, e tutto il giardino segue un solo ritmo. Lampeggia sul battito e il tuo coro canta: si allarga un anello di luce e tutte le lucciole selvatiche al suo interno si uniscono a te. Continua a lampeggiare a tempo per fare una serie, perché più è lunga più il tuo canto è forte, e un canto più forte vicino a un altro coro gli porta via delle lucciole. Se lampeggi fuori tempo la serie perde un passo e resti in silenzio per un attimo: vince il tempismo, non la velocità. Gioca ed entri in un giardino già avviato, oppure apri una sala festa e invita gli amici. Senza timer, senza download e senza registrazione.",
       howTo: [
         "Guida la tua lucciola con il mouse, le frecce o WASD. Sul telefono trascina in qualsiasi punto del giardino e il tuo coro gira da quella parte.",
         "Ascolta il ritmo o guarda l'anello tratteggiato attorno al coro: a ogni battito si chiude su di te, e i punti in basso contano i battiti di ogni frase.",
         "Lampeggia sul battito con Spazio, un clic o il pulsante rotondo Lampeggia sul telefono. Il tuo coro canta e tutte le lucciole selvatiche nell'anello di luce si uniscono.",
         "Lampeggia battito dopo battito per fare una serie. Ogni lampo a tempo suona una nota più alta, l'anello arriva più lontano e il canto diventa più forte.",
-        "Canta vicino a un altro coro con un canto più forte e alcune sue lucciole passano a te. Un lampo fuori tempo spezza la serie e ti zittisce per un battito, e un coro che smette di cantare si disperde piano piano.",
+        "Canta vicino a un altro coro con un canto più forte e alcune sue lucciole passano a te. Un lampo fuori tempo ti toglie un passo della serie e ti zittisce per un attimo, e un coro che smette di cantare si disperde piano piano.",
         "Se ti superano quando il coro è quasi vuoto, si disperde e vedi il riepilogo: il tuo coro più grande, quanto giardino hai illuminato, la serie migliore e il tempo.",
       ],
       tips: [
@@ -1025,7 +1025,7 @@ const it: GuideSet = {
       ],
       faq: [
         ["Che cos'è Firefly Choir?", "Firefly Choir è un gioco io per browser che si gioca a ritmo. Ogni giocatore guida un coro di lucciole, e lampeggiare a tempo è il modo per raccoglierne di più e prenderle agli altri cori."],
-        ["Premere in fretta aiuta?", "No. Un lampo fuori tempo spezza la serie e ti zittisce finché non passa il battito successivo, quindi un ritmo costante vince sempre."],
+        ["Premere in fretta aiuta?", "No. Un lampo fuori tempo ti toglie un passo della serie e ti zittisce per un attimo, quindi un ritmo costante vince sempre."],
         ["Quante persone giocano in un giardino?", "Sedici cori. Le persone entrano quando vogliono e Hops guida ogni coro libero, quindi il giardino è sempre pieno."],
         ["Come gioco con gli amici?", "Scegli Sala festa, invita gli amici con il link o il codice e scegli quanti posti sono per le persone. Ognuno guida il proprio coro."],
         ["Firefly Choir è gratis?", "Sì. È gratis nel browser su telefono, tablet e computer, senza download e senza registrazione. Accedi per mettere il tuo coro più grande in classifica."],

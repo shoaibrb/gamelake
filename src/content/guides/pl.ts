@@ -1008,13 +1008,13 @@ const pl: GuideSet = {
     },
     fireflychoir: {
       intro:
-        "Firefly Choir to darmowa rytmiczna gra io dla 16 graczy prosto w przeglądarce. Prowadzisz chór świetlików przez otoczony murem ogród o północy, a cały ogród trzyma jeden rytm. Mrugnij w takt, a twój chór zaśpiewa: rozchodzi się pierścień światła i wszystkie dzikie świetliki w środku dołączają do ciebie. Mrugaj dalej w rytm, żeby budować serię, bo im dłuższa, tym silniejsza pieśń, a silniejsza pieśń obok innego chóru zabiera mu część świetlików. Mrugniesz poza taktem, a seria się przerwie i stracisz jeden takt: wygrywa wyczucie rytmu, a nie szybkość. Zagraj i wejdź do ogrodu, który już trwa, albo otwórz pokój imprezowy i zaproś znajomych. Bez limitu czasu, bez pobierania i bez rejestracji.",
+        "Firefly Choir to darmowa rytmiczna gra io dla 16 graczy prosto w przeglądarce. Prowadzisz chór świetlików przez otoczony murem ogród o północy, a cały ogród trzyma jeden rytm. Mrugnij w takt, a twój chór zaśpiewa: rozchodzi się pierścień światła i wszystkie dzikie świetliki w środku dołączają do ciebie. Mrugaj dalej w rytm, żeby budować serię, bo im dłuższa, tym silniejsza pieśń, a silniejsza pieśń obok innego chóru zabiera mu część świetlików. Mrugniesz poza taktem, a seria spadnie o stopień i na chwilę zamilkniesz: wygrywa wyczucie rytmu, a nie szybkość. Zagraj i wejdź do ogrodu, który już trwa, albo otwórz pokój imprezowy i zaproś znajomych. Bez limitu czasu, bez pobierania i bez rejestracji.",
       howTo: [
         "Steruj swoim świetlikiem myszką, strzałkami lub WASD. Na telefonie przeciągnij w dowolnym miejscu ogrodu, a chór skręci w tę stronę.",
         "Słuchaj rytmu albo patrz na kropkowany pierścień wokół chóru: w każdym takcie zamyka się na tobie, a kropki na dole liczą takty każdej frazy.",
         "Mrugnij w takt spacją, kliknięciem albo okrągłym przyciskiem Mrugnij na telefonie. Twój chór zaśpiewa, a wszystkie dzikie świetliki w pierścieniu światła dołączą.",
         "Mrugaj takt po takcie, żeby budować serię. Każde mrugnięcie w rytm gra wyższą nutę, pierścień sięga dalej, a pieśń staje się silniejsza.",
-        "Zaśpiewaj obok innego chóru silniejszą pieśnią, a część jego świetlików przejdzie do ciebie. Mrugnięcie poza taktem przerywa serię i wycisza cię na takt, a chór, który przestaje śpiewać, powoli się rozprasza.",
+        "Zaśpiewaj obok innego chóru silniejszą pieśnią, a część jego świetlików przejdzie do ciebie. Mrugnięcie poza taktem zabiera jeden stopień serii i na chwilę cię wycisza, a chór, który przestaje śpiewać, powoli się rozprasza.",
         "Jeśli ktoś cię przegłuszy, gdy chór jest prawie pusty, rozproszy się i zobaczysz podsumowanie: największy chór, ile ogrodu rozświetliłeś, najlepszą serię i czas.",
       ],
       tips: [
@@ -1026,7 +1026,7 @@ const pl: GuideSet = {
       ],
       faq: [
         ["Czym jest Firefly Choir?", "Firefly Choir to przeglądarkowa gra io, w którą gra się w rytm. Każdy prowadzi chór świetlików, a mruganie w takt to sposób, żeby zebrać ich więcej i zabrać innym chórom."],
-        ["Czy szybkie klikanie pomaga?", "Nie. Mrugnięcie poza taktem przerywa serię i wycisza cię, aż minie następny takt, więc równy rytm zawsze wygrywa."],
+        ["Czy szybkie klikanie pomaga?", "Nie. Mrugnięcie poza taktem zabiera jeden stopień serii i na chwilę cię wycisza, więc równy rytm zawsze wygrywa."],
         ["Ile osób gra w jednym ogrodzie?", "Szesnaście chórów. Ludzie dołączają w każdej chwili, a Hops prowadzi każdy wolny chór, więc ogród jest zawsze pełny."],
         ["Jak zagrać ze znajomymi?", "Wybierz Pokój imprezowy, zaproś znajomych linkiem lub kodem i ustal, ile miejsc jest dla ludzi. Każdy prowadzi własny chór."],
         ["Czy Firefly Choir jest darmowa?", "Tak. Jest darmowa w przeglądarce na telefonie, tablecie i komputerze, bez pobierania i bez rejestracji. Zaloguj się, żeby wpisać swój największy chór do rankingu."],

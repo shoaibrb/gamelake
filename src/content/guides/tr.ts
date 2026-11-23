@@ -1007,13 +1007,13 @@ const tr: GuideSet = {
     },
     fireflychoir: {
       intro:
-        "Firefly Choir, tarayıcında 16 oyuncu için ücretsiz bir io ritim oyunu. Gece yarısı duvarlarla çevrili bir bahçede ateşböceklerinden oluşan bir koroyu yönetiyorsun ve bütün bahçe tek bir ritmi izliyor. Vuruşta yanıp sön, koron şarkı söylesin: bir ışık halkası yayılır ve içindeki tüm yabani ateşböcekleri sana katılır. Seri yapmak için ritimde yanıp sönmeye devam et, çünkü seri uzadıkça şarkın güçlenir ve başka bir koronun yanında daha güçlü bir şarkı onun ateşböceklerinden bazılarını alır. Vuruş dışında yanıp sönersen serin bozulur ve bir vuruş kaybedersin: kazanan hız değil, zamanlamadır. Oyna ve hâlihazırda süren bir bahçeye katıl ya da bir parti odası açıp arkadaşlarını davet et. Süre sınırı yok, indirme yok, kayıt yok.",
+        "Firefly Choir, tarayıcında 16 oyuncu için ücretsiz bir io ritim oyunu. Gece yarısı duvarlarla çevrili bir bahçede ateşböceklerinden oluşan bir koroyu yönetiyorsun ve bütün bahçe tek bir ritmi izliyor. Vuruşta yanıp sön, koron şarkı söylesin: bir ışık halkası yayılır ve içindeki tüm yabani ateşböcekleri sana katılır. Seri yapmak için ritimde yanıp sönmeye devam et, çünkü seri uzadıkça şarkın güçlenir ve başka bir koronun yanında daha güçlü bir şarkı onun ateşböceklerinden bazılarını alır. Vuruş dışında yanıp sönersen serin bir adım düşer ve bir an susarsın: kazanan hız değil, zamanlamadır. Oyna ve hâlihazırda süren bir bahçeye katıl ya da bir parti odası açıp arkadaşlarını davet et. Süre sınırı yok, indirme yok, kayıt yok.",
       howTo: [
         "Öndeki ateşböceğini fare, ok tuşları veya WASD ile yönlendir. Telefonda bahçenin herhangi bir yerinde sürükle, koron o yöne döner.",
         "Ritmi dinle ya da koronun çevresindeki noktalı halkayı izle: her vuruşta senin üstüne kapanır, alttaki noktalar da her cümlenin vuruşlarını sayar.",
         "Vuruşta Boşluk, tıklama veya telefondaki yuvarlak Yanıp sön düğmesiyle yanıp sön. Koron şarkı söyler ve ışık halkasının içindeki tüm yabani ateşböcekleri katılır.",
         "Seri yapmak için vuruş üstüne vuruş yanıp sön. Ritimdeki her yanıp sönme daha yüksek bir nota çalar, halkan uzağa uzanır ve şarkın güçlenir.",
-        "Başka bir koronun yanında daha güçlü bir şarkı söylersen ateşböceklerinden bazıları sana geçer. Vuruş dışı bir yanıp sönme serini bozar ve seni bir vuruş susturur; şarkıyı bırakan koro yavaş yavaş dağılır.",
+        "Başka bir koronun yanında daha güçlü bir şarkı söylersen ateşböceklerinden bazıları sana geçer. Vuruş dışı bir yanıp sönme serinden bir adım götürür ve seni bir an susturur; şarkıyı bırakan koro yavaş yavaş dağılır.",
         "Korondan neredeyse kimse kalmamışken yenilirsen koron dağılır ve özetini görürsün: en büyük koron, bahçenin ne kadarını aydınlattığın, en iyi serin ve süren.",
       ],
       tips: [
@@ -1025,7 +1025,7 @@ const tr: GuideSet = {
       ],
       faq: [
         ["Firefly Choir nedir?", "Firefly Choir, ritimle oynanan bir tarayıcı io oyunudur. Her oyuncu bir ateşböceği korosunu yönetir; ritimde yanıp sönmek daha fazlasını toplamanın ve diğer korolardan almanın yoludur."],
-        ["Hızlı basmak işe yarar mı?", "Hayır. Vuruş dışı bir yanıp sönme serini bozar ve bir sonraki vuruş geçene kadar seni susturur, yani düzenli zamanlama her zaman kazanır."],
+        ["Hızlı basmak işe yarar mı?", "Hayır. Vuruş dışı bir yanıp sönme serinden bir adım götürür ve seni bir an susturur, yani düzenli zamanlama her zaman kazanır."],
         ["Bir bahçede kaç kişi oynar?", "On altı koro. İnsanlar istediği an katılır ve boştaki her koroyu Hops yönetir, bu yüzden bahçe hep doludur."],
         ["Arkadaşlarımla nasıl oynarım?", "Parti odası'nı seç, arkadaşlarını bağlantı veya kodla davet et ve kaç yerin insanlara ait olacağını seç. Herkes kendi korosunu yönetir."],
         ["Firefly Choir ücretsiz mi?", "Evet. Telefon, tablet ve bilgisayarda tarayıcıda ücretsizdir; indirme ve kayıt gerekmez. En büyük koronu sıralamaya koymak için giriş yap."],

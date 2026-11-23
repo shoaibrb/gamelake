@@ -20,9 +20,15 @@ export const SLOW_MAX = 45;
 export const TURN = 4.4;
 /** The beat: 100 a minute. */
 export const BEAT_S = 0.6;
-/** How far from the beat a blink still counts, and the closer "perfect" part. */
-export const WINDOW = 0.13;
-export const PERFECT = 0.05;
+/** How far from the beat a blink still counts, and the closer "perfect" part. Generous on purpose (23 Nov 2026, Shoaib: the
+ *  old ±0.13 s felt punishing, phones add their own delay): near the beat counts. */
+export const WINDOW = 0.19;
+export const PERFECT = 0.07;
+/** A blink off the beat hushes you this long (so fast tapping never sings: every off tap starts it again) and costs one step
+ *  of your streak, not all of it. */
+export const MISS_MUTE = 0.3;
+/** Beats you may skip before the streak falls back to zero: you can rest between songs. */
+export const REST_BEATS = 4;
 /** A new lead starts with this many in its choir. */
 export const START_N = 3;
 export const STREAK_MAX = 12;
@@ -30,7 +36,7 @@ export const STREAK_MAX = 12;
 export const PULSE_BASE = 125;
 export const SHIELD_S = 4;
 /** Hops never goes after a lead that arrived less than this long ago (a new player's first moments). */
-export const GRACE_S = 12;
+export const GRACE_S = 60;
 /** Beats without a song before the choir starts drifting apart (one firefly every 2 beats after that). */
 export const DRIFT_AFTER = 6;
 /** A scattered lead fades this long before it's gone. */
@@ -178,7 +184,7 @@ export function newGame(seed: number, bots: boolean[]): Game {
       id, bot: bots[id] ?? true, alive: false, out: true, x: 0, y: 0, ang: 0, n: START_N, streak: 0, lastBeat: -9, muteTo: 0, lastBlink: -9,
       quiet: 0, shield: 0, down: 0, age: 99, peak: START_N, bestStreak: 0, sings: 0, glow: Math.floor(rnd(g) * 8), think: rnd(g) * 0.2, aim: 0,
       // three of Hops' choirs sing nearly perfectly and go after the biggest choir in the garden
-      skill: id % 5 === 4 ? 0.94 + rnd(g) * 0.04 : 0.5 + rnd(g) * 0.4, agg: id % 5 === 4 ? 0.7 : 0.15 + rnd(g) * 0.35, wx: 0, wy: 0, planAt: NaN,
+      skill: id % 5 === 4 ? 0.85 + rnd(g) * 0.05 : 0.5 + rnd(g) * 0.4, agg: id % 5 === 4 ? 0.7 : 0.15 + rnd(g) * 0.35, wx: 0, wy: 0, planAt: NaN,
     };
     g.p.push(k);
     launch(g, k);
@@ -250,9 +256,8 @@ export function blink(g: Game, k: Lead, at: number) {
   k.lastBlink = at;
   const { b, err } = nearestBeat(at);
   if (Math.abs(err) > WINDOW || b === k.lastBeat || at < k.muteTo) {
-    k.streak = 0;
-    // muted through the next beat's window
-    k.muteTo = (Math.floor(at / BEAT_S) + 1) * BEAT_S + WINDOW;
+    k.streak = Math.max(0, k.streak - 1);
+    k.muteTo = at + MISS_MUTE;
     g.ev.push({ k: "miss", v: k.id, t: round3(at) });
     return;
   }
@@ -384,7 +389,7 @@ export function step(g: Game, aims: (number | null)[], blinks: number[][], steer
       if (!k.alive) continue;
       if (k.lastBeat === closed) continue;
       k.quiet++;
-      if (k.quiet >= 2) k.streak = 0;
+      if (k.quiet >= REST_BEATS) k.streak = 0;
       // a choir left quiet drifts apart, one firefly every other beat
       if (k.quiet >= DRIFT_AFTER && (k.quiet - DRIFT_AFTER) % 2 === 0 && k.n > SCATTER_UNDER && k.shield <= 0) {
         // a big choir drifts faster

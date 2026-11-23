@@ -16,7 +16,7 @@ import { TableChat } from "../shared/TableChat";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
-import { BEAT_S, FADE_S, nearestBeat, newGame, PERFECT, pulseOf, R, respawn, SEATS, speedOf, START_N, step, STEP, takeEvents, takeWild, TURN, W_MAX, WINDOW, type Ev, type Game } from "./engine";
+import { BEAT_S, FADE_S, MISS_MUTE, nearestBeat, newGame, PERFECT, pulseOf, R, respawn, SEATS, speedOf, START_N, step, STEP, takeEvents, takeWild, TURN, W_MAX, WINDOW, type Ev, type Game } from "./engine";
 import { LIVE_HZ, type ChoirSnap, type LeadRow } from "./live";
 import { botNames } from "./names";
 import { GLOWS, Renderer, type VLead } from "./render";
@@ -50,6 +50,9 @@ const LEAD_S = 0.15;
 const angDiff = (a: number, b: number) => ((((a - b + Math.PI) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2)) - Math.PI;
 const freshMe = (): Me => ({ x: 0, y: 0, ang: 0, on: false, hist: [], cx: 0, cy: 0 });
 
+/** The coach line shows for the first 25 s of a run, until 3 beats in a row are sung. */
+const COACH_MS = 25000;
+const COACH_UNTIL = 3;
 const FONTS = "/fonts/fireflychoir.css";
 const BEST = "gl-fireflychoir-best";
 const LOOK = "gl-fireflychoir-glow";
@@ -91,6 +94,8 @@ export function FireflyChoir({ locale }: { locale: Locale }) {
   const [glow, setGlow] = useState(0);
   const [coarse, setCoarse] = useState(false);
   const [pressed, setPressed] = useState(false);
+  /** The coach line over your choir: the first moments of a run, until you've sung a few beats in a row. */
+  const [coach, setCoach] = useState(false);
   const [hud, setHud] = useState({ n: 0, rank: 1, of: 1, streak: 0, board: [] as { id: number; name: string; n: number; r: number; glow: number; me: boolean }[] });
   const [meter, setMeter] = useState({ beat: 0, sung: [] as boolean[] });
   const [feed, setFeed] = useState<{ id: number; s: string }[]>([]);
@@ -471,8 +476,8 @@ export function FireflyChoir({ locale }: { locale: Locale }) {
     const { b, err } = nearestBeat(at);
     const r = ren.current;
     if (Math.abs(err) > WINDOW || b === j.lastBeat || at < j.muteTo) {
-      j.streak = 0;
-      j.muteTo = (Math.floor(at / BEAT_S) + 1) * BEAT_S + WINDOW;
+      j.streak = Math.max(0, j.streak - 1);
+      j.muteTo = at + MISS_MUTE;
       choirSfx.miss();
       r?.pop(v.x, v.y - 60, x.pOff, "#9aa3c8");
       return;
@@ -1062,6 +1067,8 @@ export function FireflyChoir({ locale }: { locale: Locale }) {
           setMusicIntensity(Math.min(1, meV.n / 160));
         }
         const streak = isOnline ? Math.min(judge.current.streak, meV?.streak ?? 0) || judge.current.streak : meV?.streak ?? 0;
+        const young = meV?.alive && performance.now() - run.current.born < COACH_MS && streak < COACH_UNTIL;
+        setCoach(!!young);
         setHud({
           n: meV?.n ?? 0,
           rank: Math.max(1, rank),
@@ -1259,6 +1266,11 @@ export function FireflyChoir({ locale }: { locale: Locale }) {
                     <div key={f.id}>{f.s}</div>
                   ))}
                 </div>
+                {coach && (
+                  <div className={s.coach} aria-hidden="true">
+                    {x.hopsStart}
+                  </div>
+                )}
                 <div className={s.meter} aria-hidden="true">
                   <div className={s.dots}>
                     {meter.sung.map((on, i) => (

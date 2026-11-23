@@ -369,6 +369,31 @@
   background: #fff1d0;
   box-shadow: 0 0 16px #ffd98a;
 }
+.coach {
+  position: absolute;
+  left: 50%;
+  top: calc(50% - 130px);
+  transform: translateX(-50%);
+  max-width: 86%;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(20, 26, 58, 0.62);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 217, 138, 0.4);
+  color: #fff1d0;
+  font-size: 15px;
+  font-weight: 700;
+  text-align: center;
+  pointer-events: none;
+  animation: coachIn 0.4s ease-out;
+}
+@keyframes coachIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 6px);
+  }
+}
 .meterTip {
   font-size: 12px;
   font-weight: 600;

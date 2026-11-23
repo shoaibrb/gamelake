@@ -1008,13 +1008,13 @@ const pt: GuideSet = {
     },
     fireflychoir: {
       intro:
-        "Firefly Choir é um jogo io de ritmo grátis para 16 jogadores, direto no navegador. Você guia um coro de vaga-lumes por um jardim murado à meia-noite, e o jardim inteiro segue um só ritmo. Pisque na batida e seu coro canta: um anel de luz se espalha e todos os vaga-lumes soltos dentro dele se juntam a você. Continue piscando no ritmo para fazer uma sequência, porque quanto mais longa, mais forte o canto, e um canto mais forte perto de outro coro rouba vaga-lumes dele. Se piscar fora do ritmo, a sequência quebra e você perde uma batida: quem vence é o ritmo, não a pressa. Jogue e você cai num jardim que já está rolando, ou abra uma sala de festa e chame os amigos. Sem tempo limite, sem download e sem cadastro.",
+        "Firefly Choir é um jogo io de ritmo grátis para 16 jogadores, direto no navegador. Você guia um coro de vaga-lumes por um jardim murado à meia-noite, e o jardim inteiro segue um só ritmo. Pisque na batida e seu coro canta: um anel de luz se espalha e todos os vaga-lumes soltos dentro dele se juntam a você. Continue piscando no ritmo para fazer uma sequência, porque quanto mais longa, mais forte o canto, e um canto mais forte perto de outro coro rouba vaga-lumes dele. Se piscar fora do ritmo, a sequência perde um passo e você fica em silêncio por um instante: quem vence é o ritmo, não a pressa. Jogue e você cai num jardim que já está rolando, ou abra uma sala de festa e chame os amigos. Sem tempo limite, sem download e sem cadastro.",
       howTo: [
         "Guie seu vaga-lume com o mouse, as setas ou WASD. No celular, arraste em qualquer parte do jardim e seu coro vira para lá.",
         "Escute a batida ou olhe o anel pontilhado em volta do seu coro: ele fecha em você a cada batida, e os pontos embaixo contam as batidas de cada frase.",
         "Pisque na batida com Espaço, um clique ou o botão redondo Piscar no celular. Seu coro canta e todos os vaga-lumes soltos dentro do anel de luz se juntam.",
         "Pisque batida após batida para fazer uma sequência. Cada piscada no ritmo toca uma nota mais alta, seu anel vai mais longe e seu canto fica mais forte.",
-        "Cante perto de outro coro com um canto mais forte e alguns vaga-lumes dele passam para você. Uma piscada fora do ritmo quebra a sequência e te silencia por uma batida, e um coro que para de cantar vai se espalhando.",
+        "Cante perto de outro coro com um canto mais forte e alguns vaga-lumes dele passam para você. Uma piscada fora do ritmo tira um passo da sequência e te silencia por um instante, e um coro que para de cantar vai se espalhando.",
         "Se for vencido quando seu coro estiver quase no fim, ele se espalha e você vê seu resumo: seu maior coro, quanto do jardim iluminou, sua melhor sequência e seu tempo.",
       ],
       tips: [
@@ -1026,7 +1026,7 @@ const pt: GuideSet = {
       ],
       faq: [
         ["O que é Firefly Choir?", "Firefly Choir é um jogo io de navegador que se joga no ritmo. Cada jogador guia um coro de vaga-lumes, e piscar no ritmo é como você junta mais e rouba de outros coros."],
-        ["Tocar rápido ajuda?", "Não. Uma piscada fora do ritmo quebra a sequência e te silencia até a próxima batida passar, então o ritmo constante sempre vence."],
+        ["Tocar rápido ajuda?", "Não. Uma piscada fora do ritmo tira um passo da sequência e te silencia por um instante, então o ritmo constante sempre vence."],
         ["Quantas pessoas jogam num jardim?", "Dezesseis coros. O pessoal entra quando quiser e o Hops guia cada coro livre, então o jardim está sempre cheio."],
         ["Como jogo com amigos?", "Escolha Sala de festa, chame os amigos pelo link ou código e escolha quantos lugares são para pessoas. Cada um guia o próprio coro."],
         ["Firefly Choir é grátis?", "Sim. É grátis no navegador do celular, tablet e computador, sem download e sem cadastro. Entre na sua conta para colocar seu maior coro no ranking."],

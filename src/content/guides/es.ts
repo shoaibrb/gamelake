@@ -1008,13 +1008,13 @@ const es: GuideSet = {
     },
     fireflychoir: {
       intro:
-        "Firefly Choir es un juego io de ritmo gratis para 16 jugadores, directamente en tu navegador. Guías un coro de luciérnagas por un jardín amurallado a medianoche, y todo el jardín sigue un mismo ritmo. Parpadea en el compás y tu coro canta: se extiende un anillo de luz y todas las luciérnagas salvajes que hay dentro se unen a ti. Sigue parpadeando a tiempo para hacer una racha, porque cuanto más larga es, más fuerte es tu canto, y un canto más fuerte cerca de otro coro le quita luciérnagas. Si parpadeas fuera de ritmo, la racha se rompe y pierdes un compás: gana el ritmo, no la velocidad. Juega y entrarás en un jardín que ya está en marcha, o abre una sala de fiesta e invita a tus amigos. Sin tiempo límite, sin descargas y sin registro.",
+        "Firefly Choir es un juego io de ritmo gratis para 16 jugadores, directamente en tu navegador. Guías un coro de luciérnagas por un jardín amurallado a medianoche, y todo el jardín sigue un mismo ritmo. Parpadea en el compás y tu coro canta: se extiende un anillo de luz y todas las luciérnagas salvajes que hay dentro se unen a ti. Sigue parpadeando a tiempo para hacer una racha, porque cuanto más larga es, más fuerte es tu canto, y un canto más fuerte cerca de otro coro le quita luciérnagas. Si parpadeas fuera de ritmo, pierdes un paso de la racha y te silencias un momento: gana el ritmo, no la velocidad. Juega y entrarás en un jardín que ya está en marcha, o abre una sala de fiesta e invita a tus amigos. Sin tiempo límite, sin descargas y sin registro.",
       howTo: [
         "Dirige a tu luciérnaga con el ratón, las flechas o WASD. En el móvil, arrastra en cualquier parte del jardín y tu coro gira hacia allí.",
         "Escucha el ritmo o mira el anillo punteado alrededor de tu coro: se cierra sobre ti en cada compás, y los puntos de abajo cuentan los compases de cada frase.",
         "Parpadea en el compás con Espacio, un clic o el botón redondo Parpadear del móvil. Tu coro canta y todas las luciérnagas salvajes dentro del anillo de luz se unen.",
         "Parpadea compás tras compás para hacer una racha. Cada parpadeo a tiempo suena más agudo, tu anillo llega más lejos y tu canto se hace más fuerte.",
-        "Canta cerca de otro coro con un canto más fuerte y algunas de sus luciérnagas se pasan a ti. Un parpadeo fuera de ritmo rompe la racha y te silencia un compás, y un coro que deja de cantar se dispersa poco a poco.",
+        "Canta cerca de otro coro con un canto más fuerte y algunas de sus luciérnagas se pasan a ti. Un parpadeo fuera de ritmo te quita un paso de la racha y te silencia un momento, y un coro que deja de cantar se dispersa poco a poco.",
         "Si te superan cuando casi no te queda coro, se dispersa y ves tu resumen: tu coro más grande, cuánto jardín iluminaste, tu mejor racha y tu tiempo.",
       ],
       tips: [
@@ -1026,7 +1026,7 @@ const es: GuideSet = {
       ],
       faq: [
         ["¿Qué es Firefly Choir?", "Firefly Choir es un juego io de navegador que se juega al ritmo. Cada jugador guía un coro de luciérnagas, y parpadear a tiempo es la forma de reunir más y quitárselas a otros coros."],
-        ["¿Sirve tocar rápido?", "No. Un parpadeo fuera de ritmo rompe la racha y te silencia hasta que pasa el siguiente compás, así que el ritmo constante siempre gana."],
+        ["¿Sirve tocar rápido?", "No. Un parpadeo fuera de ritmo te quita un paso de la racha y te silencia un momento, así que el ritmo constante siempre gana."],
         ["¿Cuántas personas juegan en un jardín?", "Dieciséis coros. La gente entra cuando quiere y Hops guía cada coro libre, así que el jardín siempre está lleno."],
         ["¿Cómo juego con amigos?", "Elige Sala de fiesta, invita a tus amigos con el enlace o el código y elige cuántos puestos son para personas. Cada uno guía su propio coro."],
         ["¿Firefly Choir es gratis?", "Sí. Es gratis en el navegador del móvil, la tableta y el ordenador, sin descargas ni registro. Inicia sesión para poner tu coro más grande en la clasificación."],

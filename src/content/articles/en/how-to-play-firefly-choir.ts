@@ -42,14 +42,14 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "Every blink in time adds one to your **streak**, and each one plays a higher note. A longer streak makes your ring **reach further** and your song **stronger**. Missing a beat or two lets the streak fall back to zero, and a choir that stops singing for long starts to **drift apart**, a firefly at a time.",
+          text: "Every blink in time adds one to your **streak**, and each one plays a higher note. A longer streak makes your ring **reach further** and your song **stronger**. Skipping a few beats in a row lets the streak fall back to zero, and a choir that stops singing for long starts to **drift apart**, a firefly at a time.",
         },
         {
           type: "ul",
           items: [
             "**Wild fireflies** inside your ring join your choir whatever your streak. More appear around the garden as others are taken.",
             "**Another choir** inside your ring loses some of its fireflies to you, **if your song is stronger**: a longer streak, or the same streak and a Perfect blink. A choir more than twice your size is a big, slow target, and an equal song is enough to take from it.",
-            "**A blink off the beat**, or a second blink on a beat you've already sung, **breaks your streak** and **mutes** you until the next beat has passed. That's why tapping fast never works.",
+            "**A blink off the beat**, or a second blink on a beat you've already sung, **costs one step of your streak** and **hushes** you for a moment. That's why tapping fast never works.",
           ],
         },
         {
@@ -88,8 +88,8 @@ const article: Article = {
             ],
             beats: { now: 4, sung: [true, true, false, false, false, false, false, false], off: 2 },
           },
-          alt: "A big rose choir sings with a long streak; your small, dim gold choir has broken its streak with an off-beat blink and sits inside its ring.",
-          caption: "An off-beat blink broke your streak just as a stronger choir came close: time to fly away and find the beat again.",
+          alt: "A big rose choir sings with a long streak; your small, dim gold choir has lost its rhythm with an off-beat blink and sits inside its ring.",
+          caption: "An off-beat blink cost you your rhythm just as a stronger choir came close: time to fly away and find the beat again.",
         },
       ],
     },
