@@ -302,6 +302,9 @@
   position: absolute;
   inset: 0;
   display: grid;
+  /* one column the width of the card: a wide child (a sideways row of tiles) never widens it (iOS Safari ignores
+     contain: inline-size inside a grid's auto column) */
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto 1fr;
   gap: 14px;
   overflow-y: auto;

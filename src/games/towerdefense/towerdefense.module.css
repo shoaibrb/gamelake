@@ -190,7 +190,10 @@
     grid-auto-columns: 104px;
     /* its tiles must never widen the card */
     contain: inline-size;
-    width: calc(100% + 20px);
+    /* width 0 + a percentage min-width: the row adds nothing to its parent's intrinsic width in any browser */
+    width: 0;
+    min-width: calc(100% + 20px);
+    max-width: none;
     box-sizing: border-box;
     overflow-x: auto;
     overscroll-behavior-x: contain;
