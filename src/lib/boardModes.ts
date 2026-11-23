@@ -48,6 +48,8 @@ export const BOARD_TABS: Record<string, BoardTab[]> = {
   heartstring: [{ id: "stars", label: STARS }],
   cindercove: [{ id: "stars", label: STARS }],
   huddleup: [{ id: "stars", label: STARS }],
+  // Goo Squad: one board, the most of the mat your squad held in a run (no difficulty)
+  goosquad: [{ id: "solo", label: { en: "Biggest turf", es: "Mayor terreno", pt: "Maior território", tr: "En büyük alan", fr: "Plus grand territoire", de: "Größtes Gebiet", pl: "Największy teren", it: "Territorio più grande", nl: "Grootste gebied", sv: "Största området", ja: "最大の陣地", ko: "최대 영역" } }],
   seesaw: [{ id: "stars", label: STARS }],
   // Escape Room: one board per case (fastest first escape, written by the table; serverBoards in boardGames.ts). The old mixed
   // "time" board (browser-reported, every case together) is retired.

@@ -983,6 +983,32 @@ const sv: GuideSet = {
         ["Kan jag spela online med vänner?", "Ja. Välj Online och bjud in vänner med en länk eller kod, eller använd snabbmatch. Var och en styr ett ben i ett par på sin egen enhet."],
       ],
     },
+    goosquad: {
+      intro:
+        "Goo Squad är ett gratis io-spel för 16 spelare i lag om två, direkt i webbläsaren. Varje blob är en blank droppe slem på en grön skärmatta: lämna ditt lags område, dra en linje och kom tillbaka för att ta allt som linjen stänger in. Klafsa till motståndare genom att röra deras linjer, väck din partner när hen blir klafsad och sy ihop era rundor till enorma områden. När du spelar hamnar du i ett rum som redan är igång, eller så öppnar du ett festrum och bjuder in vänner. Ingen tidsgräns, ingen nedladdning, inget konto.",
+      howTo: [
+        "Styr med musen, piltangenterna eller WASD. På mobilen drar du var som helst på mattan, så åker din blob åt det hållet.",
+        "I ditt lags område är du säker. Så fort du lämnar det drar din blob en slemlinje efter sig.",
+        "Kom tillbaka till ditt område: linjen, och allt den stänger av från mattans kant, blir ditt lags slem. Det randiga området visar vad du skulle ta om du åkte hem nu.",
+        "Rör ett annat lags linje för att klafsa till den bloben. Om någon rör din linje, eller du korsar din egen, är det du som blir klafsad.",
+        "När din partners linje möter din tar ni båda över på en gång: en söm. En klafsad blob lämnar ett spöke i 5 sekunder; din partner väcker det genom att röra det, en motståndare spräcker det. Man kan väcka bara en gång var 45:e sekund.",
+        "När ditt spöke är borta kommer ditt kort: din största del av mattan, hur många du klafsade och hur länge du höll. Spela igen sätter dig bredvid din partner.",
+      ],
+      tips: [
+        "Börja med korta rundor som går ut och in nära varandra: många små, säkra områden växer snabbt.",
+        "Håll koll på vem som närmar sig din linje, inte bara vart du åker. Åk hem så fort en motståndare svänger mot dig.",
+        "Planera rundor tillsammans: en drar vänster sida, den andra höger, och ni möts i mitten för en söm.",
+        "Motståndare är mest sårbara långt från sitt område, med en lång linje bakom sig. Då skär du av den.",
+        "Håll dig nära nog din partner för att kunna väcka hen; en väckt blob behåller området och får en sköld i 3 sekunder.",
+      ],
+      faq: [
+        ["Vad är ett io-spel?", "Ett io-spel är ett snabbt flerspelarspel i webbläsaren där många spelare delar en karta och du kan hoppa in när som helst. Goo Squad är ett io-spel om områden: du växer genom att dra rundor och förlorar om någon skär av din linje."],
+        ["Hur många spelar i ett rum?", "Sexton: åtta lag om två. I ett festrum tar dina vänner platser och Hops fyller varje tom plats, så rummet är alltid fullt."],
+        ["Hur spelar jag med vänner?", "Välj Festrum, bjud in vänner med länken eller koden och välj hur många platser som är för människor. Vänner på platser bredvid varandra spelar i samma lag."],
+        ["Har spelet en tidsgräns?", "Nej. Som andra io-spel fortsätter det hela tiden: du spelar tills du blir klafsad och hoppar sedan in igen."],
+        ["Är Goo Squad gratis?", "Ja. Det är gratis i webbläsaren på mobil, surfplatta och dator, utan nedladdning och utan konto. Logga in för att få ditt största område på topplistan."],
+      ],
+    },
     huddleup: {
       intro:
         "Huddle Up är ett gratis sällskapsspel online för 2 till 8 vänner, direkt i webbläsaren. Var och en spelar en liten rund vän av lera, och en bana är klar först när alla har gått igenom dörren. Tunga lådor behöver flera vänner som knuffar samtidigt, höga avsatser når ni bara via någons huvud, och plattor håller grindar öppna bara så länge någon väntar på dem. Spela upp till fyra vid ett tangentbord, två på en liggande mobil eller 2 till 8 online, var och en på sin enhet. Tio handgjorda banor i Solnedgångskullarna, ingen nedladdning.",

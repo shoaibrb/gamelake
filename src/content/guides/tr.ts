@@ -983,6 +983,32 @@ const tr: GuideSet = {
         ["Arkadaşlarımla çevrimiçi oynayabilir miyim?", "Evet. Çevrimiçi'yi seç, arkadaşlarını bağlantı ya da kodla davet et veya hızlı eşleşmeyi kullan. Herkes kendi cihazında bir çiftin bir bacağını yönetir."],
       ],
     },
+    goosquad: {
+      intro:
+        "Goo Squad, tarayıcıda oynanan, 2 kişilik takımlarla 16 oyuncu için ücretsiz bir io oyunudur. Her blob, yeşil bir kesim matının üstünde parlak bir jöle damlasıdır: takımının bölgesinden çık, bir çizgi çiz ve çizginin kapattığı her yeri almak için eve dön. Rakiplerin çizgilerine dokunarak onları ez, ezilen ortağını canlandır ve turlarınızı birleştirip dev alanlar kazanın. Oyna'ya bastığında zaten süren bir odaya girersin; istersen bir parti odası açıp arkadaşlarını çağır. Süre yok, indirme yok, üyelik yok.",
+      howTo: [
+        "Fare, ok tuşları ya da WASD ile yönlendir. Telefonda matın herhangi bir yerini sürükle, blob o yöne gider.",
+        "Takımının bölgesindeyken güvendesin. Bölgeden çıktığın anda blob arkasında bir jöle çizgisi bırakır.",
+        "Bölgene dön; çizgi ve onun matın kenarından ayırdığı her yer takımının jölesi olur. Çizgili alan, şimdi dönersen alacağın yeri gösterir.",
+        "Başka bir takımın çizgisine dokunursan o blobu ezersin. Biri senin çizgine dokunursa ya da kendi çizgini kesersen ezilen sen olursun.",
+        "Ortağının çizgisi seninkine değerse ikiniz birden alan kazanırsınız: dikiş. Ezilen blob 5 saniyelik bir hayalet bırakır; ortağı dokunursa canlanır, rakip dokunursa patlar. Canlandırma 45 saniyede bir yapılabilir.",
+        "Hayaletin kaybolunca kartın çıkar: matın en büyük payın, ezdiklerin ve ne kadar dayandığın. Yeniden oyna seni ortağının yanına bırakır.",
+      ],
+      tips: [
+        "Bölgene yakın çıkıp dönen kısa turlarla başla: küçük ve güvenli alanlar hızla birikir.",
+        "Sadece nereye gittiğine değil, çizgine kimin yakın olduğuna da bak. Bir rakip sana döndüğü anda eve dön.",
+        "Turları ortağınla planlayın: biri bir yanı, diğeri öbür yanı çizsin, ortada buluşup dikin.",
+        "Rakipler, bölgelerinden uzakta ve arkalarında uzun bir çizgi varken en savunmasızdır. O an çizgiyi kes.",
+        "Ortağını canlandırabilecek kadar yakın kal; canlanan blob bölgeyi korur ve 3 saniyelik bir kalkan alır.",
+      ],
+      faq: [
+        ["io oyunu nedir?", "io oyunu, birçok oyuncunun tek bir haritayı paylaştığı ve istediğin an katılabildiğin hızlı bir tarayıcı oyunudur. Goo Squad bir alan kapma io oyunudur: tur çizerek büyürsün, biri çizgini keserse kaybedersin."],
+        ["Bir odada kaç kişi oynar?", "On altı: ikişerli sekiz takım. Parti odasında arkadaşların yerlere oturur, boşlukları Hops doldurur; oda hep doludur."],
+        ["Arkadaşlarımla nasıl oynarım?", "Parti odası'nı seç, arkadaşlarını bağlantı ya da kodla davet et ve kaç yerin insanlara ait olacağını belirle. Yan yana oturan arkadaşlar aynı takımda olur."],
+        ["Oyunun süresi var mı?", "Hayır. Diğer io oyunları gibi bitmez: ezilene kadar oynar, sonra yeniden girersin."],
+        ["Goo Squad ücretsiz mi?", "Evet. Telefon, tablet ve bilgisayarda tarayıcıda ücretsizdir; indirme ve üyelik gerekmez. En büyük alanını sıralamaya yazdırmak için giriş yap."],
+      ],
+    },
     huddleup: {
       intro:
         "Huddle Up, tarayıcıda oynanan 2 ila 8 arkadaş için ücretsiz çevrimiçi bir parti oyunudur. Herkes yuvarlak, kilden küçük bir arkadaşı oynar ve bir bölüm ancak hepiniz kapıdan geçince biter. Ağır kasaları birkaç kişi aynı anda itmeli, yüksek çıkıntılar için birinin başına çıkmalı, plakalar da kapıları yalnızca üstünde biri beklerken açık tutar. Tek klavyede dört kişiye kadar, yan tutulan tek telefonda iki kişi ya da herkes kendi cihazında 2 ila 8 kişi çevrimiçi oynayın. Gün Batımı Tepeleri'nde elle yapılmış on bölüm, indirme yok.",

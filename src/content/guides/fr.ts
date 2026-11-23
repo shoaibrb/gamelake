@@ -984,6 +984,32 @@ const fr: GuideSet = {
         ["Peut-on jouer en ligne entre amis ?", "Oui. Choisis En ligne, invite tes amis avec un lien ou un code, ou lance une partie rapide. Chacun dirige une jambe d'un duo sur son appareil."],
       ],
     },
+    goosquad: {
+      intro:
+        "Goo Squad est un jeu io gratuit pour 16 joueurs en équipes de deux, directement dans le navigateur. Chaque blob est une goutte de slime brillante sur un tapis de découpe vert : sors du territoire de ton équipe, trace une ligne et reviens pour conquérir tout ce qu'elle referme. Écrase tes rivaux en touchant leurs lignes, ranime ton coéquipier quand il se fait écraser et cousez vos boucles pour d'énormes conquêtes. En jouant, tu arrives dans une salle déjà en cours, ou ouvre une salle entre amis et invite-les. Pas de chrono, pas de téléchargement, pas d'inscription.",
+      howTo: [
+        "Dirige avec la souris, les flèches ou ZQSD/WASD. Sur téléphone, fais glisser n'importe où sur le tapis et ton blob part dans cette direction.",
+        "Sur le territoire de ton équipe, tu es à l'abri. Dès que tu en sors, ton blob laisse une ligne de slime derrière lui.",
+        "Reviens sur ton territoire : la ligne, et tout ce qu'elle coupe du bord du tapis, devient la slime de ton équipe. La zone rayée montre ce que tu prendrais en rentrant maintenant.",
+        "Touche la ligne d'une autre équipe pour écraser ce blob. Si quelqu'un touche ta ligne, ou si tu coupes la tienne, c'est toi qui es écrasé.",
+        "Quand la ligne de ton coéquipier touche la tienne, vous conquérez tous les deux d'un coup : une couture. Un blob écrasé laisse un fantôme 5 secondes ; ton coéquipier le ranime en le touchant, un adversaire le fait éclater. On ne peut ranimer qu'une fois toutes les 45 secondes.",
+        "Quand ton fantôme disparaît, ta carte s'affiche : ta plus grande part du tapis, tes écrasés et ta durée. Rejouer te remet à côté de ton coéquipier.",
+      ],
+      tips: [
+        "Commence par de petites boucles qui partent et reviennent tout près : les petites conquêtes sûres s'additionnent vite.",
+        "Regarde qui approche de ta ligne, pas seulement où tu vas. Rentre dès qu'un rival se tourne vers toi.",
+        "Préparez vos boucles à deux : l'un trace un côté, l'autre l'autre côté, et vous vous retrouvez au milieu pour coudre.",
+        "Les rivaux sont les plus exposés loin de leur territoire, avec une longue ligne derrière eux. C'est le moment de la couper.",
+        "Reste assez près de ton coéquipier pour le ranimer ; un blob ranimé garde le territoire et un bouclier de 3 secondes.",
+      ],
+      faq: [
+        ["Qu'est-ce qu'un jeu io ?", "Un jeu io est un jeu multijoueur rapide dans le navigateur, où beaucoup de joueurs partagent une carte et où l'on peut entrer à tout moment. Goo Squad est un jeu io de territoire : tu t'agrandis en traçant des boucles et tu perds si quelqu'un coupe ta ligne."],
+        ["Combien de personnes jouent dans une salle ?", "Seize : huit équipes de deux. Dans une salle entre amis, tes amis prennent des places et Hops occupe les places libres, donc la salle est toujours pleine."],
+        ["Comment jouer avec des amis ?", "Choisis Salle entre amis, invite-les avec le lien ou le code et choisis combien de places sont pour des personnes. Les amis assis côte à côte sont dans la même équipe."],
+        ["Le jeu a-t-il un chrono ?", "Non. Comme les autres jeux io, il ne s'arrête pas : tu joues jusqu'à te faire écraser, puis tu reviens."],
+        ["Goo Squad est-il gratuit ?", "Oui. Il est gratuit dans le navigateur sur téléphone, tablette et ordinateur, sans téléchargement ni inscription. Connecte-toi pour mettre ton plus grand territoire au classement."],
+      ],
+    },
     huddleup: {
       intro:
         "Huddle Up est un jeu d'ambiance en ligne gratuit pour 2 à 8 amis, directement dans le navigateur. Chacun joue un petit ami tout rond en argile, et un niveau ne se termine que quand vous avez tous passé la porte. Les caisses lourdes demandent plusieurs amis qui poussent en même temps, les rebords trop hauts demandent de monter sur la tête de quelqu'un, et les dalles ne gardent les grilles ouvertes que tant que quelqu'un reste dessus. Jouez jusqu'à quatre sur un clavier, à deux sur un téléphone à l'horizontale ou de 2 à 8 en ligne, chacun sur son appareil. Dix niveaux faits main dans les Collines du Couchant, sans téléchargement.",

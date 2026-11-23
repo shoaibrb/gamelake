@@ -984,6 +984,32 @@ const de: GuideSet = {
         ["Kann ich online mit Freunden spielen?", "Ja. Wähle Online und lade Freunde mit Link oder Code ein, oder nutze das schnelle Spiel. Jede und jeder steuert ein Bein eines Paars am eigenen Gerät."],
       ],
     },
+    goosquad: {
+      intro:
+        "Goo Squad ist ein kostenloses io-Spiel für 16 Spieler in Zweierteams, direkt im Browser. Jeder Blob ist ein glänzender Schleimtropfen auf einer grünen Schneidematte: Verlass das Gebiet deines Teams, zieh eine Linie und kehr zurück, um alles zu erobern, was sie umschließt. Zerplatsch Gegner, indem du ihre Linien berührst, rette deinen Partner, wenn er zerplatscht wird, und näht eure Runden zu riesigen Gebieten zusammen. Beim Spielen landest du in einem Raum, der schon läuft, oder du öffnest einen Partyraum und lädst Freunde ein. Kein Zeitlimit, kein Download, keine Anmeldung.",
+      howTo: [
+        "Steuern mit der Maus, den Pfeiltasten oder WASD. Am Handy ziehst du irgendwo auf der Matte, und dein Blob fährt in diese Richtung.",
+        "Im Gebiet deines Teams bist du sicher. Sobald du es verlässt, zieht dein Blob eine Schleimlinie hinter sich her.",
+        "Komm zurück in dein Gebiet: Die Linie und alles, was sie vom Rand der Matte abtrennt, wird Schleim deines Teams. Die gestreifte Fläche zeigt, was du jetzt bekämst.",
+        "Berühr die Linie eines anderen Teams, um diesen Blob zu zerplatschen. Berührt jemand deine Linie oder kreuzt du deine eigene, bist du dran.",
+        "Trifft die Linie deines Partners auf deine, erobert ihr beide auf einmal: eine Naht. Ein zerplatschter Blob hinterlässt 5 Sekunden lang einen Geist; dein Partner rettet ihn durch Berühren, ein Gegner lässt ihn platzen. Retten geht nur alle 45 Sekunden.",
+        "Ist dein Geist weg, kommt deine Karte: dein größter Anteil an der Matte, deine Treffer und wie lange du durchgehalten hast. Nochmal spielen setzt dich neben deinen Partner.",
+      ],
+      tips: [
+        "Fang mit kurzen Runden an, die nah beieinander raus- und reingehen: Viele kleine, sichere Gebiete summieren sich schnell.",
+        "Achte darauf, wer deiner Linie nahe kommt, nicht nur darauf, wohin du fährst. Kehr um, sobald sich ein Gegner zu dir dreht.",
+        "Plant Runden zu zweit: Einer zieht die linke Seite, der andere die rechte, und in der Mitte trefft ihr euch zur Naht.",
+        "Gegner sind weit weg von ihrem Gebiet und mit langer Linie am verwundbarsten. Dann schneidest du sie ab.",
+        "Bleib nah genug bei deinem Partner, um ihn zu retten; ein geretteter Blob behält das Gebiet und einen Schild für 3 Sekunden.",
+      ],
+      faq: [
+        ["Was ist ein io-Spiel?", "Ein io-Spiel ist ein schnelles Mehrspieler-Browserspiel, bei dem viele Spieler eine Karte teilen und du jederzeit einsteigen kannst. Goo Squad ist ein Gebiets-io-Spiel: Du wächst, indem du Runden ziehst, und verlierst, wenn jemand deine Linie durchschneidet."],
+        ["Wie viele spielen in einem Raum?", "Sechzehn: acht Teams zu zweit. Im Partyraum nehmen deine Freunde Plätze ein, und Hops füllt jeden freien Platz, damit der Raum immer voll ist."],
+        ["Wie spiele ich mit Freunden?", "Wähle Partyraum, lade Freunde per Link oder Code ein und leg fest, wie viele Plätze für Menschen sind. Freunde auf benachbarten Plätzen spielen im selben Team."],
+        ["Hat das Spiel ein Zeitlimit?", "Nein. Wie andere io-Spiele geht es immer weiter: Du spielst, bis du zerplatschst, und steigst dann wieder ein."],
+        ["Ist Goo Squad kostenlos?", "Ja. Es läuft kostenlos im Browser auf Handy, Tablet und Computer, ohne Download und ohne Anmeldung. Melde dich an, um dein größtes Gebiet in die Bestenliste zu bringen."],
+      ],
+    },
     huddleup: {
       intro:
         "Huddle Up ist ein kostenloses Online-Partyspiel für 2 bis 8 Freunde, direkt im Browser. Jeder spielt einen runden kleinen Freund aus Ton, und ein Level ist erst geschafft, wenn ihr alle durch die Tür seid. Schwere Kisten brauchen mehrere Freunde, die gleichzeitig schieben, hohe Kanten erreicht ihr nur über den Kopf eines anderen, und Platten halten Gitter nur offen, solange jemand darauf wartet. Spielt zu viert an einer Tastatur, zu zweit an einem quer gehaltenen Handy oder mit 2 bis 8 Leuten online, jeder an seinem Gerät. Zehn handgemachte Level in den Abendrot-Hügeln, kein Download.",

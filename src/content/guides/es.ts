@@ -984,6 +984,32 @@ const es: GuideSet = {
         ["¿Puedo jugar online con amigos?", "Sí. Elige Online e invita a tus amigos con un enlace o un código, o usa la partida rápida. Cada uno lleva una pierna de una pareja en su propio dispositivo."],
       ],
     },
+    goosquad: {
+      intro:
+        "Goo Squad es un juego io gratis para 16 jugadores en escuadrones de dos, directamente en el navegador. Cada blob es una gota brillante de baba sobre una alfombrilla de corte verde: sal del terreno de tu escuadrón, traza una línea y vuelve para conquistar todo lo que encierra. Aplasta rivales tocando sus líneas, revive a tu compañero cuando lo aplasten y une vuestras vueltas para conquistas enormes. Al jugar entras en una sala que ya está en marcha, o abre una sala de fiesta e invita a tus amigos. Sin tiempo límite, sin descargas y sin registro.",
+      howTo: [
+        "Dirige con el ratón, las flechas o WASD. En el móvil, arrastra en cualquier parte de la alfombrilla y tu blob irá hacia allí.",
+        "Dentro del terreno de tu escuadrón estás a salvo. En cuanto sales, tu blob deja una línea de baba detrás.",
+        "Vuelve a tu terreno y la línea, con todo lo que separa del borde de la alfombrilla, pasa a ser baba de tu escuadrón. La zona rayada muestra lo que conquistarías si volvieras ahora.",
+        "Toca la línea de otro escuadrón para aplastar a ese blob. Si alguien toca tu línea o cruzas la tuya, el aplastado eres tú.",
+        "Cuando la línea de tu compañero toca la tuya, conquistáis los dos a la vez: una costura. Un blob aplastado deja un fantasma 5 segundos; tu compañero lo revive tocándolo y un rival lo revienta. Solo se puede revivir una vez cada 45 segundos.",
+        "Cuando tu fantasma desaparece ves tu tarjeta: tu mayor parte de la alfombrilla, tus aplastados y cuánto aguantaste. Jugar otra vez te deja junto a tu compañero.",
+      ],
+      tips: [
+        "Empieza con vueltas cortas que salgan y vuelvan cerca: muchas conquistas pequeñas y seguras suman rápido.",
+        "Mira quién está cerca de tu línea, no solo adónde vas. Vuelve a casa en cuanto un rival gire hacia ti.",
+        "Planead las vueltas en pareja: uno traza un lado, el otro el otro, y os encontráis en el medio para coser.",
+        "Los rivales son más vulnerables lejos de su terreno y con una línea larga detrás. Ese es el momento de cortarla.",
+        "Quédate lo bastante cerca de tu compañero para revivirlo; un blob revivido conserva el terreno y un escudo de 3 segundos.",
+      ],
+      faq: [
+        ["¿Qué es un juego io?", "Un juego io es un juego multijugador rápido de navegador en el que muchos jugadores comparten un mapa y puedes entrar en cualquier momento. Goo Squad es un juego io de territorio: ganas terreno trazando vueltas y lo pierdes si alguien corta tu línea."],
+        ["¿Cuántas personas juegan en una sala?", "Dieciséis: ocho escuadrones de dos. En una sala de fiesta tus amigos ocupan asientos y Hops llena los vacíos, así que la sala siempre está completa."],
+        ["¿Cómo juego con amigos?", "Elige Sala de fiesta, invita a tus amigos con el enlace o el código y decide cuántos asientos son para personas. Los amigos en asientos contiguos van en el mismo escuadrón."],
+        ["¿El juego tiene tiempo límite?", "No. Como otros juegos io, sigue y sigue: juegas hasta que te aplastan y vuelves a entrar."],
+        ["¿Goo Squad es gratis?", "Sí. Es gratis en el navegador del móvil, la tableta y el ordenador, sin descargas ni registro. Inicia sesión para poner tu mayor terreno en la clasificación."],
+      ],
+    },
     huddleup: {
       intro:
         "Huddle Up es un juego de fiesta online gratis para 2 a 8 amigos, en el navegador. Cada uno lleva un amiguito redondo de arcilla, y un nivel solo termina cuando todos habéis cruzado la puerta. Las cajas pesadas necesitan a varios empujando a la vez, los salientes altos piden subirse a la cabeza de alguien y las placas solo mantienen abiertas las rejas mientras alguien se queda encima. Jugad hasta cuatro en un teclado, dos en un móvil en horizontal o de 2 a 8 online, cada uno en su dispositivo. Diez niveles hechos a mano en las Colinas del Atardecer, sin descargas.",

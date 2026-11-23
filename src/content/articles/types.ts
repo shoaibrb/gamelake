@@ -707,6 +707,20 @@ export type HuddleDiagram = {
   open?: boolean;
 };
 
+/**
+ * Goo Squad: a corner of the mat. `rows`: one character per cell, "0"–"7" = that squad's land, anything else = empty mat.
+ * `lines`: slime lines as cell coordinates in order; `blobs` at cells (`ghost` = a splatted blob's ghost); `stripes`: rows with
+ * "x" on the cells a line would claim (the striped preview), in `stripeTeam`'s colour.
+ */
+export type GooDiagram = {
+  kind: "goo";
+  rows: string[];
+  lines?: { team: number; pts: [number, number][] }[];
+  blobs?: { team: number; x: number; y: number; ghost?: boolean; label?: string }[];
+  stripes?: string[];
+  stripeTeam?: number;
+};
+
 /** Spot the Difference: a real level (the game's builder), both pictures, `marks` = differences circled, `hint` = Hops' dashed ring. */
 export type SpotDiffDiagram = {
   kind: "spotdiff";
@@ -730,6 +744,7 @@ export type HiddenDiagram = {
 };
 
 export type DiagramSpec =
+  | GooDiagram
   | HiddenDiagram
   | SpotDiffDiagram
   | DashDiagram

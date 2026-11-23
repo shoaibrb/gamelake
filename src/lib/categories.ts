@@ -443,6 +443,8 @@ export const GENRES: Genre[] = [
     name: { en: "Racing games", es: "Juegos de carreras", pt: "Jogos de corrida", tr: "Yarış oyunları", fr: "Jeux de course", de: "Rennspiele", it: "Giochi di corse", pl: "Gry wyścigowe", nl: "Racespellen", sv: "Racingspel", ja: "レーシングゲーム", ko: "레이싱 게임" } },
   { id: "partycoop", category: "arcade", games: ["huddleup", "threelegged"],
     name: { en: "Party co-op", es: "Fiesta cooperativa", pt: "Festa cooperativa", tr: "Ortak parti oyunları", fr: "Fête en coop", de: "Koop-Partyspiele", it: "Feste cooperative", pl: "Imprezy w kooperacji", nl: "Coöp-partyspellen", sv: "Sällskapsspel i samarbete", ja: "協力パーティー", ko: "협동 파티" } },
+  { id: "io", category: "arcade", games: ["goosquad"],
+    name: { en: "io games", es: "Juegos io", pt: "Jogos io", tr: "io oyunları", fr: "Jeux io", de: "io-Spiele", it: "Giochi io", pl: "Gry io", nl: "io-games", sv: "io-spel", ja: "ioゲーム", ko: "io 게임" } },
   { id: "fighting", category: "arcade", games: ["stickragdoll"],
     name: { en: "Fighting games", es: "Juegos de peleas", pt: "Jogos de luta", tr: "Dövüş oyunları", fr: "Jeux de combat", de: "Kampfspiele", it: "Giochi di combattimento", pl: "Gry bijatyki", nl: "Vechtspellen", sv: "Fightingspel", ja: "格闘ゲーム", ko: "격투 게임" } },
   { id: "reflex", category: "arcade", games: ["reaction", "whackamole", "dinorun"],

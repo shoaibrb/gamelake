@@ -984,6 +984,32 @@ const pl: GuideSet = {
         ["Czy mogę grać online ze znajomymi?", "Tak. Wybierz Online i zaproś znajomych linkiem lub kodem albo użyj szybkiej gry. Każde z was prowadzi jedną nogę pary na swoim urządzeniu."],
       ],
     },
+    goosquad: {
+      intro:
+        "Goo Squad to darmowa gra io dla 16 graczy w drużynach dwuosobowych, prosto w przeglądarce. Każdy glut to błyszcząca kropla na zielonej macie do cięcia: wyjdź z terenu swojej drużyny, narysuj linię i wróć, żeby zająć wszystko, co ona zamyka. Rozpłaszczaj rywali, dotykając ich linii, wskrzeszaj partnera, gdy ktoś go rozpłaszczy, i łączcie swoje pętle w ogromne zdobycze. Po kliknięciu Graj trafiasz do pokoju, w którym gra już trwa, albo otwierasz pokój ze znajomymi i ich zapraszasz. Bez limitu czasu, bez pobierania i bez rejestracji.",
+      howTo: [
+        "Steruj myszą, strzałkami albo WASD. Na telefonie przeciągnij palcem w dowolnym miejscu maty, a glut ruszy w tę stronę.",
+        "Na terenie swojej drużyny jesteś bezpieczny. Gdy tylko z niego wyjdziesz, glut zostawia za sobą linię.",
+        "Wróć na swój teren: linia i wszystko, co odcina od brzegu maty, staje się glutem twojej drużyny. Pasiasty obszar pokazuje, co zajmiesz, jeśli wrócisz teraz.",
+        "Dotknij linii innej drużyny, żeby rozpłaszczyć tego gluta. Jeśli ktoś dotknie twojej linii albo przetniesz własną, rozpłaszczony zostajesz ty.",
+        "Gdy linia partnera dotknie twojej, zajmujecie teren obaj naraz: to szew. Rozpłaszczony glut zostawia ducha na 5 sekund; partner wskrzesza go dotykiem, rywal przebija. Wskrzeszać można raz na 45 sekund.",
+        "Gdy duch zniknie, pojawia się twoja karta: największa część maty, twoje plaśnięcia i czas gry. Zagraj jeszcze raz stawia cię obok partnera.",
+      ],
+      tips: [
+        "Zacznij od krótkich pętli, które wychodzą i wracają blisko siebie: małe, bezpieczne zdobycze szybko się sumują.",
+        "Patrz, kto zbliża się do twojej linii, a nie tylko, dokąd jedziesz. Wracaj, gdy tylko rywal skręci w twoją stronę.",
+        "Planujcie pętle we dwoje: jeden rysuje lewą stronę, drugi prawą, a w środku spotykacie się na szew.",
+        "Rywale są najbardziej odsłonięci daleko od swojego terenu, z długą linią za sobą. Wtedy ją przetnij.",
+        "Trzymaj się na tyle blisko partnera, żeby go wskrzesić; wskrzeszony glut zachowuje teren i tarczę na 3 sekundy.",
+      ],
+      faq: [
+        ["Czym jest gra io?", "Gra io to szybka gra wieloosobowa w przeglądarce, w której wielu graczy dzieli jedną mapę, a dołączyć można w każdej chwili. Goo Squad to gra io o zajmowaniu terenu: rośniesz, rysując pętle, a tracisz, gdy ktoś przetnie twoją linię."],
+        ["Ile osób gra w jednym pokoju?", "Szesnaście: osiem drużyn po dwie osoby. W pokoju ze znajomymi przyjaciele zajmują miejsca, a Hops wypełnia wolne, więc pokój jest zawsze pełny."],
+        ["Jak grać ze znajomymi?", "Wybierz Pokój ze znajomymi, zaproś ich linkiem lub kodem i ustal, ile miejsc jest dla ludzi. Znajomi na sąsiednich miejscach grają w jednej drużynie."],
+        ["Czy gra ma limit czasu?", "Nie. Jak inne gry io trwa bez końca: grasz, dopóki ktoś cię nie rozpłaszczy, a potem wracasz."],
+        ["Czy Goo Squad jest darmowe?", "Tak. Działa za darmo w przeglądarce na telefonie, tablecie i komputerze, bez pobierania i bez rejestracji. Zaloguj się, żeby wpisać swój największy teren do rankingu."],
+      ],
+    },
     huddleup: {
       intro:
         "Huddle Up to darmowa imprezowa gra online dla 2–8 znajomych, prosto w przeglądarce. Każdy gra okrągłym ludzikiem z gliny, a poziom kończy się dopiero wtedy, gdy wszyscy przejdziecie przez drzwi. Ciężkie skrzynie wymagają kilku osób pchających naraz, na wysokie półki wejdziesz tylko po czyjejś głowie, a płyty trzymają kraty otwarte tylko wtedy, gdy ktoś na nich czeka. Grajcie do czterech osób przy jednej klawiaturze, we dwoje na jednym telefonie trzymanym poziomo albo od 2 do 8 osób online, każdy na swoim urządzeniu. Dziesięć ręcznie zrobionych poziomów na Wzgórzach o Zachodzie, bez pobierania.",

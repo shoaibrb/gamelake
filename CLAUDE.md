@@ -1563,6 +1563,34 @@ the artwork options on the co-op canvas https://claude.ai/artifact/DPjXvCbYjRHkB
   like Playwright's), `/home/claude/tests/hu/play.py`, `net.py` (two browser processes on wrangler dev + pages dev; blind key
   scripts, so a run can miss a jump: rerun before suspecting the game), `full.py` (full-screen corners).
 
+## Goo Squad (io territory game, 23 Nov 2026)
+`src/games/goosquad/` (id `goosquad`, /games/goo-squad/ in every language; ja グースクワッド, ko 구 스쿼드; genre `io` in GENRES; Ahrefs in
+games.ts: US io games 167K KD 82, TR io oyunları 10K KD 0, BR jogos io 8.6K, JP ioゲーム 5.1K, PL gry io 4.4K, ES juegos io 3.0K, KR
+io게임 2.5K + 땅따먹기 2.1K; the titles in gameSeo lead with each market's io term). Paper.io-style, 16 blobs in 8 squads of two
+(seats 0+1, 2+3 …). Look B "Craft Mat" (glossy slime on a plain green cutting mat on a wooden desk, no props: Shoaib, 22 Nov 2026).
+"Goo Turf" was taken by another game; Goo Squad was free (Shoaib picked it).
+- `engine.ts` (pure, seeded, 60 Hz `step`, shared by the browser and the table): N 170 cells of CS 20 px, trails, `claim` (BFS from the
+  edge), stitch (partners' lines touching claim both), splat (touching a rival's line; crossing your own), ghost `GHOST_S` 5 s (partner
+  revives, once per `REVIVE_CD_S` 45 s; an enemy pops it), `SHIELD_S` 3 s, Hops' blobs (`think`: rectangle loops, run home when someone
+  nears the line, hunt lines and ghosts). Owner changes and events are queued (`takeChanges`, `takeEvents`).
+- `render.ts`: WebGL2 goo (two RGBA occupancy textures blurred to 3×, only the changed rectangle; heightfield gloss, per-squad finishes:
+  glitter, cloud, butter, clear, pearl), trails as GPU capsules on top of every land (your line always shows), the striped claim preview
+  in your squad's colour, the desk + mat baked once; blobs, names and pop-ups on a 2D canvas. The frame watch only drops the goo to 1×.
+- `GooSquad.tsx` (Cozy kit frame): the mat runs behind the start card (Hops' blobs, camera on one of them). Play = "Finding your room…"
+  (1.6 s) then you take a seat in that running room next to a partner; ordinary names (`names.ts`), never "bot" (Shoaib, 22 Nov 2026:
+  bot labels make a room feel dead). No timer: splatted and no revive = the splat card (best share, splats, time), Play again respawns
+  you by your partner. Board `goosquad-solo` = the most cells your squad held in a run (BOARD_TABS label "Biggest turf").
+- Party room (online, `friendsOnly`, `pickSeats`, sizes 2–16 even): `live.ts` + live plugin `tables/src/plugins/goosquad.ts` (20 Hz, the
+  table steps the engine and steers Hops' seats; a person sends only `{k:"a", a}`; snapshots = blob rows + owner runs since that seat's
+  last snapshot, the whole mat RLE + trails on arrival or `{k:"full"}`; `{k:"back"}` = Play again). The browser predicts your own blob and
+  eases it onto the table's (`me.hist` matching), others are drawn 110 ms behind. In party rooms Hops' seats show "name · bot".
+  Signed-in players' names come from their account (locked; guests get the site's guest names). A party room can't take people once it
+  has started (tables are round-based); a leaver's blob goes to Hops.
+- Tests: `/home/claude/tools/goo/plugsim.ts` (10 min of a room through the plugin: tick time, KB/s), `/home/claude/tests/goo/play.py pc|ph`
+  (start card, a claim, a self-splat to the splat card), `net.py` (two browsers on wrangler dev + pages dev: invite, join, both on the mat).
+  Cover from `/home/claude/tools/goo/cover2.py` (a staged frame of the real renderer). Guide how-to-play-goo-squad, diagram kind `goo`
+  (`GooDiagram.tsx`). Project doc gamelake-goo-turf.
+
 ## Two-player / co-op hub (21 Nov 2026)
 `src/lib/twoPlayerGames.ts` + `TwoPlayerGamesView.tsx` (friends page styles): /2-player-games/ and one page per market whose term passes the
 900 rule (tr iki-kisilik-oyunlar, pt jogos-cooperativos, es juegos-cooperativos, pl gry-dla-2-osob, de spiele-fuer-2, fr jeux-coop,

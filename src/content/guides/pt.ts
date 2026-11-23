@@ -984,6 +984,32 @@ const pt: GuideSet = {
         ["Dá para jogar online com amigos?", "Sim. Escolha Online e convide amigos com um link ou código, ou use a partida rápida. Cada um controla uma perna de uma dupla no próprio aparelho."],
       ],
     },
+    goosquad: {
+      intro:
+        "Goo Squad é um jogo io grátis para 16 jogadores em esquadrões de dois, direto no navegador. Cada blob é uma gota brilhante de gosma sobre um tapete de corte verde: saia do território do seu esquadrão, trace uma linha e volte para conquistar tudo o que ela fecha. Esmague rivais tocando as linhas deles, reviva seu parceiro quando ele for esmagado e una as voltas de vocês para conquistas enormes. Ao jogar, você entra numa sala que já está rolando, ou abra uma sala de festa e convide os amigos. Sem cronômetro, sem download e sem cadastro.",
+      howTo: [
+        "Dirija com o mouse, as setas ou WASD. No celular, arraste em qualquer lugar do tapete e seu blob vai para lá.",
+        "No território do seu esquadrão você está seguro. Assim que sai dele, seu blob deixa uma linha de gosma para trás.",
+        "Volte ao seu território e a linha, com tudo o que ela separa da borda do tapete, vira gosma do seu esquadrão. A área listrada mostra o que você conquistaria se voltasse agora.",
+        "Toque a linha de outro esquadrão para esmagar aquele blob. Se alguém tocar a sua linha ou você cruzar a própria, quem é esmagado é você.",
+        "Quando a linha do parceiro encosta na sua, vocês dois conquistam juntos: uma costura. Um blob esmagado deixa um fantasma por 5 segundos; o parceiro o revive encostando nele e um rival o estoura. Dá para reviver só uma vez a cada 45 segundos.",
+        "Quando seu fantasma some, aparece seu cartão: sua maior parte do tapete, quantos você esmagou e quanto tempo durou. Jogar de novo coloca você ao lado do parceiro.",
+      ],
+      tips: [
+        "Comece com voltas curtas que saem e voltam perto: muitas conquistas pequenas e seguras somam rápido.",
+        "Observe quem está perto da sua linha, não só para onde você vai. Volte para casa assim que um rival virar para você.",
+        "Planejem as voltas em dupla: um traça um lado, o outro o outro lado, e vocês se encontram no meio para costurar.",
+        "Os rivais ficam mais expostos longe do território deles, com uma linha longa atrás. É a hora de cortá-la.",
+        "Fique perto o bastante do parceiro para revivê-lo; um blob revivido mantém o território e ganha um escudo de 3 segundos.",
+      ],
+      faq: [
+        ["O que é um jogo io?", "Um jogo io é um jogo multijogador rápido de navegador em que muitos jogadores dividem um mapa e você pode entrar a qualquer momento. Goo Squad é um jogo io de território: você cresce traçando voltas e perde terreno se alguém cortar sua linha."],
+        ["Quantas pessoas jogam numa sala?", "Dezesseis: oito esquadrões de dois. Numa sala de festa seus amigos ocupam lugares e o Hops preenche os vazios, então a sala está sempre cheia."],
+        ["Como jogo com amigos?", "Escolha Sala de festa, convide os amigos com o link ou o código e escolha quantos lugares são para pessoas. Amigos em lugares vizinhos ficam no mesmo esquadrão."],
+        ["O jogo tem cronômetro?", "Não. Como outros jogos io, ele não para: você joga até ser esmagado e depois entra de novo."],
+        ["Goo Squad é grátis?", "Sim. É grátis no navegador do celular, tablet e computador, sem download e sem cadastro. Entre na sua conta para pôr seu maior território no ranking."],
+      ],
+    },
     huddleup: {
       intro:
         "Huddle Up é um jogo de festa online grátis para 2 a 8 amigos, direto no navegador. Cada um joga com um amiguinho redondo de argila, e uma fase só termina quando todos passaram pela porta. Caixas pesadas precisam de vários empurrando juntos, beiradas altas pedem alguém subindo na cabeça de outro, e placas só seguram os portões abertos enquanto alguém fica em cima. Joguem até quatro num teclado, dois num celular na horizontal ou de 2 a 8 online, cada um no seu aparelho. Dez fases feitas à mão nas Colinas do Pôr do Sol, sem download.",

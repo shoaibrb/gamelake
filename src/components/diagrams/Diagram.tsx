@@ -58,6 +58,7 @@ import { Hearts } from "./HeartsDiagram";
 import { Briscola } from "./BriscolaDiagram";
 import { Duet, Seesaw, TwoTruths, Escape } from "./CoupleDiagrams";
 import { Dash, Huddle } from "./CoopDiagrams";
+import { Goo } from "./GooDiagram";
 import { SpotDiff } from "./SpotDiffDiagram";
 import { Hidden } from "./HiddenDiagram";
 import { Flags } from "./FlagsDiagram";
@@ -3671,6 +3672,8 @@ export function Diagram({
       return <Dash d={spec} alt={alt} />;
     case "huddle":
       return <Huddle d={spec} alt={alt} />;
+    case "goo":
+      return <Goo d={spec} alt={alt} />;
     case "spotdiff":
       return <SpotDiff d={spec} alt={alt} />;
     case "hidden":

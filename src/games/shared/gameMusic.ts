@@ -95,6 +95,8 @@ const SPECS: Record<string, S> = {
   cindercove: s("drive", 47, 96, "nylon", "bell", "rim", { pad: true }),
   // Huddle Up: a sunny little band, ukulele-like plucks and a whistle over a skipping shaker
   huddleup: s("folk", 53, 108, "nylon", "whistle", "shaker"),
+  // Goo Squad: a bouncy little pop band, bells and a whistle over a skipping beat
+  goosquad: s("bright", 57, 116, "bell", "whistle", "shaker"),
   // Maze: a slow night garden, bells over a held pad with a low flute
   maze: s("dusk", 44, 62, "bell", "flute", "none", { pad: true }),
   sudoku: s("float", 48, 70, "piano", "none", "none", { pad: true }),

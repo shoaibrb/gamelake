@@ -90,6 +90,7 @@ import { drawtogether } from "./drawtogether";
 import { heartstring } from "./heartstring";
 import { cindercove } from "./cindercove";
 import { huddleup } from "./huddleup";
+import { goosquad } from "./goosquad";
 import { threelegged } from "./threelegged";
 import { seesaw } from "./seesaw";
 import { duet } from "./duet";
@@ -187,6 +188,7 @@ export const PLUGINS: Record<TableGame, Plugin> = {
   heartstring,
   cindercove,
   huddleup,
+  goosquad,
   threelegged,
   seesaw,
   duet,

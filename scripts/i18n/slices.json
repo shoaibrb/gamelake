@@ -132,6 +132,9 @@
   "src/games/gomoku/strings.ts": [
    "gomokuStrings"
   ],
+  "src/games/goosquad/strings.ts": [
+   "ALL"
+  ],
   "src/games/groups/categories.ts": [
    "categories"
   ],

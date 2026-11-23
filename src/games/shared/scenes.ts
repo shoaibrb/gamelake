@@ -720,6 +720,11 @@ export const SCENES: Record<string, Scene> = {
     blobs: [[84, 14, 300, "rgba(255, 255, 255, 0.35)"], [10, 96, 260, "rgba(98, 187, 82, 0.18)"]],
     marks: [],
   },
+  goosquad: {
+    c: ["#fdf7ee", "#f6eee2", "#efe4d4"],
+    blobs: [[84, 14, 300, "rgba(239, 90, 160, 0.16)"], [10, 96, 260, "rgba(34, 179, 204, 0.14)"]],
+    marks: [],
+  },
   huddleup: {
     c: ["#ffe2b8", "#ffb08a", "#ff9a84"],
     blobs: [[82, 16, 300, "rgba(255, 246, 216, 0.35)"], [12, 92, 260, "rgba(226, 84, 58, 0.12)"]],

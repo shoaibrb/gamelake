@@ -114,6 +114,7 @@ export const GAME_INDEX: Record<string, { c: Category; n: readonly string[] }> =
   "heartstring": { c: "couples", n: ["Heartstring","Heartstring","Heartstring","Heartstring","Heartstring","Heartstring","Heartstring","Heartstring","Heartstring","Heartstring","ハートストリング","하트스트링"] },
   "cindercove": { c: "couples", n: ["Cinder Cove","Cinder Cove","Cinder Cove","Cinder Cove","Cinder Cove","Cinder Cove","Cinder Cove","Cinder Cove","Cinder Cove","Cinder Cove","シンダーコーブ","신더 코브"] },
   "huddleup": { c: "arcade", n: ["Huddle Up","Huddle Up","Huddle Up","Huddle Up","Huddle Up","Huddle Up","Huddle Up","Huddle Up","Huddle Up","Huddle Up","ハドルアップ","허들 업"] },
+  "goosquad": { c: "arcade", n: ["Goo Squad","Goo Squad","Goo Squad","Goo Squad","Goo Squad","Goo Squad","Goo Squad","Goo Squad","Goo Squad","Goo Squad","グースクワッド","구 스쿼드"] },
   "threelegged": { c: "arcade", n: ["Three-Legged Dash","Carrera a tres piernas","Corrida de três pernas","Üç Ayaklı Koşu","Course à trois jambes","Dreibeinlauf","Bieg na trzech nogach","Corsa a tre gambe","Driebeenrace","Trebensrace","二人三脚ダッシュ","2인3각 달리기"] },
   "seesaw": { c: "couples", n: ["Seesaw","Balancín","Gangorra","Tahterevalli","Bascule","Wippe","Huśtawka","Altalena","Wipwap","Gungbräda","シーソーゲーム","시소 게임"] },
   "duet": { c: "couples", n: ["Duet Rhythm","Ritmo a Dúo","Ritmo a Dois","Düet Ritmi","Rythme en Duo","Duett-Rhythmus","Rytm w Duecie","Ritmo in Duo","Duet Ritme","Duettrytm","デュエット・リズム","듀엣 리듬"] },

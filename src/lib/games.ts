@@ -2454,6 +2454,33 @@ export const games: Game[] = [
     },
   },
   {
+    // Ahrefs 22 Nov 2026 (Iftikhar profile): the io term in every market, used in the titles (gameSeo), the name stays Goo Squad
+    // ("Goo Turf" was taken by another slime game, 22 Nov 2026): US "io games" 167K KD 82, "slime games" 3.2K KD 12; TR "io
+    // oyunları" 10K KD 0, BR "jogos io" 8.6K KD 5 (+ "jogo de slime" 1.4K KD 0), JP "ioゲーム" 5.1K KD 0 (+ "陣取りゲーム" 1.1K KD 0),
+    // PL "gry io" 4.4K KD 1, ES "juegos io" 3.0K KD 6, DE "io spiele" 2.7K KD 18, KR "io게임" 2.5K KD 12 (+ "땅따먹기" 2.1K KD 5),
+    // FR "jeux io" 2.1K KD 0. Under 900: IT "giochi io" 800. NL/SE search the English "io games" (4.6K / 2.9K, KD 76+).
+    id: "goosquad",
+    art: "goosquad",
+    category: "arcade",
+    original: true,
+    name: { en: "Goo Squad", es: "Goo Squad", pt: "Goo Squad", tr: "Goo Squad", fr: "Goo Squad", de: "Goo Squad", it: "Goo Squad", pl: "Goo Squad", nl: "Goo Squad", sv: "Goo Squad", ja: "グースクワッド", ko: "구 스쿼드" },
+    slug: { en: "goo-squad", es: "goo-squad", pt: "goo-squad", tr: "goo-squad", fr: "goo-squad", de: "goo-squad", it: "goo-squad", pl: "goo-squad", nl: "goo-squad", sv: "goo-squad", ja: "goo-squad", ko: "goo-squad" },
+    blurb: {
+      en: "An io game for 16 in squads of two: leave your land, draw a line of slime and loop back to claim the mat. Splat rivals' lines, revive your partner and stitch your loops together.",
+      es: "Un juego io para 16 en escuadrones de dos: sal de tu terreno, traza una línea de baba y vuelve para conquistar la alfombrilla. Aplasta líneas rivales y revive a tu compañero.",
+      pt: "Um jogo io para 16 em esquadrões de dois: saia do seu território, trace uma linha de gosma e volte para dominar o tapete. Esmague linhas rivais e reviva seu parceiro.",
+      tr: "2 kişilik takımlarla 16 kişilik bir io oyunu: bölgenden çık, jöle çizgini çiz ve geri dönüp matı ele geçir. Rakip çizgileri ez, ortağını canlandır.",
+      fr: "Un jeu io pour 16 en équipes de deux : sors de ton territoire, trace une ligne de slime et reviens conquérir le tapis. Écrase les lignes adverses et ranime ton coéquipier.",
+      de: "Ein io-Spiel für 16 in Zweierteams: Verlass dein Gebiet, zieh eine Schleimlinie und kehr zurück, um die Matte zu erobern. Zerplatsch fremde Linien und rette deinen Partner.",
+      it: "Un gioco io per 16 in squadre da due: esci dal tuo territorio, traccia una linea di slime e torna per conquistare il tappetino. Spiaccica le linee rivali e rianima il compagno.",
+      pl: "Gra io dla 16 osób w parach: wyjdź ze swojego terenu, narysuj linię z gluta i wróć, żeby zająć matę. Rozpłaszczaj linie rywali i wskrzeszaj partnera.",
+      nl: "Een io-game voor 16 in teams van twee: verlaat je gebied, trek een slijmlijn en kom terug om de mat te veroveren. Plet lijnen van rivalen en red je partner.",
+      sv: "Ett io-spel för 16 i lag om två: lämna ditt område, dra en slemlinje och kom tillbaka för att ta över mattan. Klafsa motståndarnas linjer och väck din partner.",
+      ja: "2人1組、16人で遊ぶ陣取りioゲーム。陣地から出てスライムの線を引き、戻ってマットを広げましょう。ライバルの線をつぶし、相棒を復活させます。",
+      ko: "2인 1팀으로 16명이 노는 땅따먹기 io 게임: 내 땅에서 나가 슬라임 선을 긋고 돌아와 매트를 차지하세요. 상대 선을 납작하게 만들고 짝꿍을 살려요.",
+    },
+  },
+  {
     // Ahrefs 21 Nov 2026: US "three legged race" 1.0K KD 0 (+ "3 legged race" 700, "three-legged race" 200), JP "二人三脚" 1.6K KD 0.
     // Under 900 (they keep a plain name and slug): KR 2인3각 200, DE dreibeinlauf 100, ES/MX/BR/FR/IT/PL/NL/SE/TR about 0.
     id: "threelegged",

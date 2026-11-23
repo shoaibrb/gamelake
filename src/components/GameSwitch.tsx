@@ -128,6 +128,7 @@ const Hopsketch = dynamic(() => withSlices(import("@/games/hopsketch/Hopsketch")
 const LoveTester = dynamic(() => withSlices(import("@/games/lovetester/LoveTester")).then((m) => m.LoveTester));
 const Heartstring = dynamic(() => withSlices(import("@/games/heartstring/Heartstring")).then((m) => m.Heartstring));
 const CinderCove = dynamic(() => withSlices(import("@/games/cindercove/CinderCove")).then((m) => m.CinderCove));
+const GooSquad = dynamic(() => withSlices(import("@/games/goosquad/GooSquad")).then((m) => m.GooSquad));
 const HuddleUp = dynamic(() => withSlices(import("@/games/huddleup/HuddleUp")).then((m) => m.HuddleUp));
 const ThreeLegged = dynamic(() => withSlices(import("@/games/threelegged/ThreeLegged")).then((m) => m.ThreeLegged));
 const Pool = dynamic(() => withSlices(import("@/games/pool/Pool")));
@@ -299,6 +300,8 @@ export function GameSwitch({ id, locale, v, deck, fallback }: { id: string; loca
         <Heartstring locale={locale} />
       ) : id === "cindercove" ? (
         <CinderCove locale={locale} />
+      ) : id === "goosquad" ? (
+        <GooSquad locale={locale} />
       ) : id === "huddleup" ? (
         <HuddleUp locale={locale} />
       ) : id === "threelegged" ? (

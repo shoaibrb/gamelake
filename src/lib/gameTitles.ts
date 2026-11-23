@@ -1478,6 +1478,44 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "2~8명이 함께하는 무료 온라인 협동 파티 게임. 상자를 같이 밀고, 서로 머리를 밟고 열쇠를 가져와 모두 문을 통과하세요.",
     },
   },
+  goosquad: {
+    en: {
+      title: "Goo Squad: Free io Game for Squads of Two, Slime Territory",
+      description: "Play a free io game for 16 in squads of two: draw slime lines, loop back to claim the mat, splat rivals and revive your partner. No download, no sign-up.",
+    },
+    es: {
+      title: "Juegos io gratis: Goo Squad, territorio de baba en escuadrones",
+      description: "Juega gratis a un juego io para 16 en escuadrones de dos: traza líneas de baba, vuelve para conquistar la alfombrilla, aplasta rivales y revive a tu compañero.",
+    },
+    pt: {
+      title: "Jogos io grátis: Goo Squad, território de slime em dupla",
+      description: "Jogue grátis um jogo io para 16 em esquadrões de dois: trace linhas de gosma, volte para dominar o tapete, esmague rivais e reviva seu parceiro.",
+    },
+    tr: {
+      title: "io oyunları: Goo Squad, ikili takımlarla ücretsiz alan kapma",
+      description: "16 kişilik ücretsiz io oyunu: jöle çizgini çiz, geri dönüp matı ele geçir, rakipleri ez ve ortağını canlandır. İndirme yok, üyelik yok.",
+    },
+    fr: {
+      title: "Jeux io gratuits : Goo Squad, conquête de territoire en duo",
+      description: "Joue gratuitement à un jeu io pour 16 en équipes de deux : trace des lignes de slime, reviens conquérir le tapis, écrase tes rivaux et ranime ton coéquipier.",
+    },
+    de: {
+      title: "io-Spiele kostenlos: Goo Squad, Gebiet erobern im Zweierteam",
+      description: "Spiel kostenlos ein io-Spiel für 16 in Zweierteams: Schleimlinien ziehen, zurückkehren und die Matte erobern, Gegner zerplatschen und den Partner retten.",
+    },
+    pl: {
+      title: "Gry io za darmo: Goo Squad, zajmowanie terenu w parach",
+      description: "Zagraj za darmo w grę io dla 16 osób w parach: rysuj linie z gluta, wracaj, żeby zająć matę, rozpłaszczaj rywali i wskrzeszaj partnera.",
+    },
+    ja: {
+      title: "ioゲーム 無料｜グースクワッド 2人1組の陣取りゲーム",
+      description: "16人で遊べる無料の陣取りioゲーム。スライムの線を引いて戻ればマットが自分のチームの陣地に。ライバルをつぶし、相棒を復活させよう。ダウンロード不要。",
+    },
+    ko: {
+      title: "io게임 무료: 구 스쿼드, 2인 1팀 땅따먹기 게임",
+      description: "16명이 함께하는 무료 땅따먹기 io 게임: 슬라임 선을 긋고 돌아와 매트를 차지하고, 상대를 납작하게 만들고 짝꿍을 살리세요. 다운로드 없이 바로.",
+    },
+  },
   cindercove: {
     en: {
       title: "Fire and Water Game: Cinder Cove, Co-op for 2 Online",

@@ -1,0 +1,498 @@
+/**
+ * Goo Squad: the mat, the blobs and every rule. Plain TypeScript with no DOM, shared by the browser (solo rooms full of
+ * Hops' blobs) and the tables Worker (online rooms, live.ts), so both judge the same way.
+ *
+ * The mat is N × N cells. A blob leaves a trail while it is off its squad's land; when it gets back, the trail and every
+ * cell it closes off from the mat's edge become the squad's land (`claim`). Touching another squad's trail splats them,
+ * crossing your own splats you. A splatted blob leaves a ghost for `GHOST_S`: its partner touching it revives it (at most
+ * once every `REVIVE_CD_S`), an enemy touching it pops it. Partners whose trails touch claim both loops at once (a stitch).
+ * Everything runs on a fixed step (`STEP`) and its own seeded random, so a room plays the same from the same inputs.
+ */
+export const N = 170;
+export const CS = 20;
+export const WW = N * CS;
+export const SEATS = 16;
+export const SQUADS = SEATS / 2;
+export const SPEED = 112;
+export const TURN = 5.2;
+export const STEP = 1 / 60;
+export const GHOST_S = 5;
+export const NO_REVIVE_S = 1.6;
+export const REVIVE_CD_S = 45;
+export const SHIELD_S = 3;
+/** Squad bases at the start, in cells. */
+const BASES: [number, number][] = [
+  [30, 30],
+  [85, 24],
+  [140, 30],
+  [146, 85],
+  [140, 140],
+  [85, 146],
+  [30, 140],
+  [24, 85],
+];
+
+export type Ev =
+  | { k: "kill"; v: number; by: number }
+  | { k: "self"; v: number }
+  | { k: "cap"; p: number; gain: number }
+  | { k: "stitch"; a: number; b: number; gain: number }
+  | { k: "rev"; v: number; by: number }
+  | { k: "pop"; v: number; by: number }
+  | { k: "spawn"; v: number };
+
+export type Blob = {
+  id: number;
+  team: number;
+  /** Hops steers it (empty seats, leavers, every seat but yours offline). */
+  bot: boolean;
+  alive: boolean;
+  /** Not on the mat at all (a solo room's joining moment). */
+  out: boolean;
+  x: number;
+  y: number;
+  ang: number;
+  tgt: number;
+  tr: number[];
+  cell: number;
+  ghost: number;
+  gx: number;
+  gy: number;
+  norev: boolean;
+  rcd: number;
+  shield: number;
+  kills: number;
+  by: number;
+  wp: [number, number][];
+  mode: 0 | 1 | 2 | 3;
+  think: number;
+  agg: number;
+};
+
+export type Game = {
+  owner: Int8Array;
+  trail: Int8Array;
+  p: Blob[];
+  r: number;
+  t: number;
+  ev: Ev[];
+  /** Cells whose owner changed since the last `takeChanges`, with the claim's anchor (the blob that took them, or -1). */
+  ch: number[];
+  chBy: number[];
+};
+
+const clamp = (v: number, a: number, b: number) => (v < a ? a : v > b ? b : v);
+export const cellOf = (x: number, y: number) => clamp(Math.floor(y / CS), 0, N - 1) * N + clamp(Math.floor(x / CS), 0, N - 1);
+export const mateOf = (g: Game, p: Blob) => g.p[p.id ^ 1];
+
+/** mulberry32 on the game's own state. */
+function rnd(g: Game) {
+  g.r = (g.r + 0x6d2b79f5) | 0;
+  let t = g.r;
+  t = Math.imul(t ^ (t >>> 15), t | 1);
+  t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+}
+
+function setOwner(g: Game, k: number, t: number, by: number) {
+  if (g.owner[k] === t) return;
+  g.owner[k] = t;
+  g.ch.push(k);
+  g.chBy.push(by);
+}
+
+function disk(g: Game, cx: number, cy: number, r: number, t: number, by: number) {
+  for (let j = Math.floor(cy - r); j <= cy + r; j++)
+    for (let i = Math.floor(cx - r); i <= cx + r; i++) {
+      if (i < 1 || j < 1 || i >= N - 1 || j >= N - 1) continue;
+      if ((i - cx) ** 2 + (j - cy) ** 2 > r * r) continue;
+      const k = j * N + i;
+      setOwner(g, k, t, by);
+      const tr = g.trail[k];
+      if (tr >= 0 && g.p[tr].team !== t) kill(g, g.p[tr], -1);
+    }
+}
+
+export function newGame(seed: number, bots: boolean[]): Game {
+  const g: Game = { owner: new Int8Array(N * N).fill(-1), trail: new Int8Array(N * N).fill(-1), p: [], r: seed | 0, t: 0, ev: [], ch: [], chBy: [] };
+  for (let t = 0; t < SQUADS; t++) {
+    const [bx, by] = BASES[t];
+    disk(g, bx, by, 4.2, t, -1);
+    for (let m = 0; m < 2; m++) {
+      const id = t * 2 + m;
+      const a = rnd(g) * Math.PI * 2;
+      const x = (bx + (m ? 1.6 : -1.6) + 0.5) * CS;
+      const y = (by + 0.5) * CS;
+      g.p.push({ id, team: t, bot: bots[id] ?? true, alive: true, out: false, x, y, ang: a, tgt: a, tr: [], cell: cellOf(x, y), ghost: 0, gx: 0, gy: 0, norev: false, rcd: 0, shield: SHIELD_S, kills: 0, by: -1, wp: [], mode: 0, think: rnd(g) * 0.2, agg: 0.3 + rnd(g) * 0.6 });
+    }
+  }
+  return g;
+}
+
+export function shares(g: Game): number[] {
+  const c = new Array(SQUADS).fill(0);
+  for (let k = 0; k < N * N; k++) if (g.owner[k] >= 0) c[g.owner[k]]++;
+  return c.map((v) => (v / (N * N)) * 100);
+}
+
+function count(g: Game, t: number) {
+  let c = 0;
+  for (let k = 0; k < N * N; k++) if (g.owner[k] === t) c++;
+  return c;
+}
+
+function kill(g: Game, q: Blob, by: number): boolean {
+  if (!q.alive || q.out) return false;
+  if (by >= 0 && q.shield > 0) return false;
+  q.alive = false;
+  q.by = by;
+  for (const k of q.tr) if (g.trail[k] === q.id) g.trail[k] = -1;
+  q.tr = [];
+  q.norev = q.rcd > 0;
+  q.ghost = q.norev ? NO_REVIVE_S : GHOST_S;
+  q.gx = q.x;
+  q.gy = q.y;
+  if (by >= 0) g.p[by].kills++;
+  g.ev.push(by >= 0 ? { k: "kill", v: q.id, by } : { k: "self", v: q.id });
+  return true;
+}
+
+const vis = new Uint8Array(N * N);
+const Q = new Int32Array(N * N);
+
+/** The trails of `ps` (one squad) become land, and so does everything they close off from the mat's edge. Returns the % gained. */
+function claim(g: Game, t: number, ps: Blob[]): number {
+  const before = count(g, t);
+  const by = ps[0].id;
+  for (const p of ps) {
+    for (const k of p.tr) {
+      setOwner(g, k, t, by);
+      if (g.trail[k] === p.id) g.trail[k] = -1;
+    }
+    p.tr = [];
+  }
+  vis.fill(0);
+  let h = 0;
+  let e = 0;
+  const push = (k: number) => {
+    if (!vis[k] && g.owner[k] !== t) {
+      vis[k] = 1;
+      Q[e++] = k;
+    }
+  };
+  for (let i = 0; i < N; i++) {
+    push(i);
+    push((N - 1) * N + i);
+    push(i * N);
+    push(i * N + N - 1);
+  }
+  while (h < e) {
+    const k = Q[h++];
+    const x = k % N;
+    if (x > 0) push(k - 1);
+    if (x < N - 1) push(k + 1);
+    if (k >= N) push(k - N);
+    if (k < N * (N - 1)) push(k + N);
+  }
+  for (let k = 0; k < N * N; k++)
+    if (!vis[k] && g.owner[k] !== t) {
+      setOwner(g, k, t, by);
+      const tr = g.trail[k];
+      if (tr >= 0 && g.p[tr].team !== t) kill(g, g.p[tr], by);
+    }
+  return ((count(g, t) - before) / (N * N)) * 100;
+}
+
+function enter(g: Game, p: Blob, k: number) {
+  const tr = g.trail[k];
+  if (tr >= 0) {
+    if (tr === p.id) {
+      if (p.tr.lastIndexOf(k) < p.tr.length - 6) {
+        kill(g, p, -1);
+        return;
+      }
+    } else {
+      const q = g.p[tr];
+      if (q.team !== p.team) kill(g, q, p.id);
+      else if (p.tr.length && q.tr.length && q.alive) {
+        const gain = claim(g, p.team, [p, q]);
+        g.ev.push({ k: "stitch", a: p.id, b: q.id, gain });
+        return;
+      }
+    }
+  }
+  if (g.owner[k] === p.team) {
+    if (p.tr.length) {
+      const gain = claim(g, p.team, [p]);
+      g.ev.push({ k: "cap", p: p.id, gain });
+    }
+  } else if (g.trail[k] !== p.id) {
+    g.trail[k] = p.id;
+    p.tr.push(k);
+  }
+}
+
+function nearestOwn(g: Game, p: Blob, maxr = 70): [number, number] | null {
+  const cx = Math.floor(p.x / CS);
+  const cy = Math.floor(p.y / CS);
+  for (let r = 1; r < maxr; r++) {
+    let best: [number, number] | null = null;
+    let bd = 1e9;
+    for (let j = cy - r; j <= cy + r; j++) {
+      const edge = j === cy - r || j === cy + r;
+      for (let i = cx - r; i <= cx + r; i += edge ? 1 : 2 * r) {
+        if (i < 0 || j < 0 || i >= N || j >= N) continue;
+        if (g.owner[j * N + i] !== p.team) continue;
+        const d = (i - cx) ** 2 + (j - cy) ** 2;
+        if (d < bd) {
+          bd = d;
+          best = [(i + 0.5) * CS, (j + 0.5) * CS];
+        }
+      }
+    }
+    if (best) return best;
+  }
+  return null;
+}
+
+function edgeDist(g: Game, p: Blob, a: number) {
+  let d = 0;
+  while (d < CS * 30) {
+    if (g.owner[cellOf(p.x + Math.cos(a) * d, p.y + Math.sin(a) * d)] !== p.team) break;
+    d += CS / 2;
+  }
+  return d;
+}
+
+/** Hops' blobs: go out in a rectangle and back, hurry home when someone gets near the trail, hunt trails and ghosts. */
+function think(g: Game, p: Blob) {
+  const home = g.owner[p.cell] === p.team;
+  if (p.tr.length) {
+    let danger = 1e9;
+    for (const q of g.p) {
+      if (!q.alive || q.out || q.team === p.team) continue;
+      for (let i = 0; i < p.tr.length; i += 2) {
+        const c = p.tr[i];
+        const d = Math.hypot(((c % N) + 0.5) * CS - q.x, (Math.floor(c / N) + 0.5) * CS - q.y);
+        if (d < danger) danger = d;
+      }
+    }
+    const h = nearestOwn(g, p);
+    const hd = h ? Math.hypot(h[0] - p.x, h[1] - p.y) : 0;
+    if (p.mode !== 2 && (danger < hd * 0.95 + 60 || p.tr.length > 40 + p.agg * 50)) {
+      p.mode = 2;
+      p.wp = [];
+    }
+    if (p.mode === 2 && h) p.wp = [h];
+  }
+  if (p.mode !== 2) {
+    for (const q of g.p) {
+      if (q.team === p.team || !q.alive || !q.tr.length || q.shield > 0) continue;
+      for (let i = 0; i < q.tr.length; i += 3) {
+        const c = q.tr[i];
+        const x = ((c % N) + 0.5) * CS;
+        const y = (Math.floor(c / N) + 0.5) * CS;
+        if (Math.hypot(x - p.x, y - p.y) < CS * (5 + p.agg * 5) && rnd(g) < p.agg) {
+          p.mode = 3;
+          p.wp = [[x, y]];
+          break;
+        }
+      }
+    }
+    for (const q of g.p) {
+      if (q.team === p.team || q.alive || q.out || q.ghost <= 0 || q.norev) continue;
+      if (Math.hypot(q.gx - p.x, q.gy - p.y) < CS * 8 && rnd(g) < p.agg) {
+        p.mode = 3;
+        p.wp = [[q.gx, q.gy]];
+      }
+    }
+  }
+  if (home && !p.tr.length && (p.mode !== 1 || !p.wp.length)) {
+    const a = (Math.round(rnd(g) * 4) * Math.PI) / 2 + (rnd(g) - 0.5) * 0.6;
+    const L = (4 + rnd(g) * (6 + p.agg * 10)) * CS;
+    const W = (3 + rnd(g) * (4 + p.agg * 6)) * CS;
+    const s = rnd(g) < 0.5 ? 1 : -1;
+    const e = edgeDist(g, p, a);
+    const x1 = p.x + Math.cos(a) * (e + L);
+    const y1 = p.y + Math.sin(a) * (e + L);
+    const x2 = x1 + Math.cos(a + (s * Math.PI) / 2) * W;
+    const y2 = y1 + Math.sin(a + (s * Math.PI) / 2) * W;
+    const x3 = x2 - Math.cos(a) * (e + L + CS);
+    const y3 = y2 - Math.sin(a) * (e + L + CS);
+    p.wp = (
+      [
+        [x1, y1],
+        [x2, y2],
+        [x3, y3],
+      ] as [number, number][]
+    ).map((w) => [clamp(w[0], CS * 2, WW - CS * 2), clamp(w[1], CS * 2, WW - CS * 2)]);
+    p.mode = 1;
+  }
+  if (p.mode === 1 && !p.wp.length) {
+    const h = nearestOwn(g, p);
+    if (h) {
+      p.wp = [h];
+      p.mode = 2;
+    }
+  }
+  if (p.mode === 2 && !p.tr.length && home) p.mode = 0;
+  if (p.mode === 3 && !p.wp.length) p.mode = p.tr.length ? 2 : 0;
+  const m = mateOf(g, p);
+  if (!m.alive && !m.out && m.ghost > 0 && !m.norev && !p.tr.length && Math.hypot(m.gx - p.x, m.gy - p.y) < CS * 14) {
+    p.wp = [[m.gx, m.gy]];
+    p.mode = 3;
+  }
+}
+
+function steerBot(g: Game, p: Blob) {
+  if (p.wp.length) {
+    const w = p.wp[0];
+    if (Math.hypot(w[0] - p.x, w[1] - p.y) < CS * 0.8) p.wp.shift();
+    else p.tgt = Math.atan2(w[1] - p.y, w[0] - p.x);
+  }
+  const bad = (a: number) => {
+    for (const d of [1, 1.8, 2.6]) {
+      const k = cellOf(p.x + Math.cos(a) * CS * d, p.y + Math.sin(a) * CS * d);
+      if (g.trail[k] === p.id && p.tr.lastIndexOf(k) < p.tr.length - 6) return true;
+    }
+    return false;
+  };
+  if (p.tr.length && bad(p.tgt)) {
+    for (const o of [0.5, -0.5, 1, -1, 1.5, -1.5, 2.2, -2.2])
+      if (!bad(p.tgt + o)) {
+        p.tgt += o;
+        break;
+      }
+  }
+  const ax = p.x + Math.cos(p.ang) * CS * 1.5;
+  const ay = p.y + Math.sin(p.ang) * CS * 1.5;
+  if (ax < CS * 1.5 || ay < CS * 1.5 || ax > WW - CS * 1.5 || ay > WW - CS * 1.5) p.tgt = Math.atan2(WW / 2 - p.y, WW / 2 - p.x);
+}
+
+function freeSpot(g: Game, r: number): [number, number] {
+  for (let n = 0; n < 400; n++) {
+    const cx = 8 + Math.floor(rnd(g) * (N - 16));
+    const cy = 8 + Math.floor(rnd(g) * (N - 16));
+    let ok = true;
+    for (let j = cy - r - 2; j <= cy + r + 2 && ok; j++)
+      for (let i = cx - r - 2; i <= cx + r + 2; i++)
+        if (g.owner[j * N + i] >= 0 || g.trail[j * N + i] >= 0) {
+          ok = false;
+          break;
+        }
+    if (ok && g.p.every((q) => !q.alive || Math.hypot(q.x / CS - cx, q.y / CS - cy) > r + 10)) return [cx, cy];
+  }
+  return [10 + Math.floor(rnd(g) * (N - 20)), 10 + Math.floor(rnd(g) * (N - 20))];
+}
+
+/** Back on the mat: next to the partner on squad land, or on a new base when the squad has lost everyone. */
+export function respawn(g: Game, p: Blob) {
+  const m = mateOf(g, p);
+  if (count(g, p.team) > 0 && m.alive && !m.out) {
+    const h = nearestOwn(g, m) ?? [m.x, m.y];
+    p.x = h[0];
+    p.y = h[1];
+  } else {
+    for (let k = 0; k < N * N; k++) if (g.owner[k] === p.team) setOwner(g, k, -1, -1);
+    const [cx, cy] = freeSpot(g, 4);
+    disk(g, cx, cy, 3.6, p.team, p.id);
+    p.x = (cx + 0.5) * CS;
+    p.y = (cy + 0.5) * CS;
+  }
+  p.alive = true;
+  p.out = false;
+  p.ghost = 0;
+  p.tr = [];
+  p.mode = 0;
+  p.wp = [];
+  p.cell = cellOf(p.x, p.y);
+  p.shield = SHIELD_S;
+  g.ev.push({ k: "spawn", v: p.id });
+}
+
+/**
+ * One step. `aim[i]` is where a person wants blob i to head (radians), or null to keep going. `hold(i)` keeps a splatted
+ * person's blob off the mat once its ghost is gone (the browser shows the splat card and respawns it on Play again);
+ * everyone else (Hops) comes straight back.
+ */
+export function step(g: Game, aim: (number | null)[], hold?: (i: number) => boolean) {
+  const dt = STEP;
+  g.t += dt;
+  for (const p of g.p) {
+    if (p.out) continue;
+    if (!p.alive) {
+      p.ghost -= dt;
+      const m = mateOf(g, p);
+      if (p.ghost > 0 && !p.norev) {
+        if (m.alive && Math.hypot(m.x - p.gx, m.y - p.gy) < CS * 1.6) {
+          p.alive = true;
+          p.x = p.gx;
+          p.y = p.gy;
+          p.ghost = 0;
+          p.tr = [];
+          p.mode = 0;
+          p.wp = [];
+          disk(g, p.x / CS - 0.5, p.y / CS - 0.5, 1.6, p.team, p.id);
+          p.cell = cellOf(p.x, p.y);
+          p.shield = SHIELD_S;
+          p.rcd = REVIVE_CD_S;
+          g.ev.push({ k: "rev", v: p.id, by: m.id });
+          continue;
+        }
+        for (const q of g.p) {
+          if (!q.alive || q.out || q.team === p.team) continue;
+          if (Math.hypot(q.x - p.gx, q.y - p.gy) < CS * 1.6) {
+            p.ghost = 0;
+            g.ev.push({ k: "pop", v: p.id, by: q.id });
+            break;
+          }
+        }
+      }
+      if (p.ghost <= 0) {
+        if (hold?.(p.id)) p.out = true;
+        else respawn(g, p);
+      }
+      continue;
+    }
+    p.shield = Math.max(0, p.shield - dt);
+    p.rcd = Math.max(0, p.rcd - dt);
+    if (p.bot) {
+      p.think -= dt;
+      if (p.think <= 0) {
+        think(g, p);
+        p.think = 0.12 + rnd(g) * 0.1;
+      }
+      steerBot(g, p);
+    } else {
+      const a = aim[p.id];
+      if (a !== null && a !== undefined && Number.isFinite(a)) p.tgt = a;
+    }
+    const da = ((p.tgt - p.ang + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
+    p.ang += clamp(da, -TURN * dt, TURN * dt);
+    const sub = Math.ceil((SPEED * dt) / (CS * 0.4));
+    for (let s = 0; s < sub && p.alive; s++) {
+      p.x = clamp(p.x + (Math.cos(p.ang) * SPEED * dt) / sub, CS * 1.5, WW - CS * 1.5);
+      p.y = clamp(p.y + (Math.sin(p.ang) * SPEED * dt) / sub, CS * 1.5, WW - CS * 1.5);
+      const k = cellOf(p.x, p.y);
+      if (k !== p.cell) {
+        p.cell = k;
+        enter(g, p, k);
+      }
+    }
+  }
+}
+
+/** Owner changes since last time, as [cell, owner, by] triples. */
+export function takeChanges(g: Game): number[] {
+  const out: number[] = [];
+  for (let i = 0; i < g.ch.length; i++) out.push(g.ch[i], g.owner[g.ch[i]], g.chBy[i]);
+  g.ch = [];
+  g.chBy = [];
+  return out;
+}
+
+export function takeEvents(g: Game): Ev[] {
+  const e = g.ev;
+  g.ev = [];
+  return e;
+}

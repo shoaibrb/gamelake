@@ -983,6 +983,32 @@ const it: GuideSet = {
         ["Posso giocare online con gli amici?", "Sì. Scegli Online e invita gli amici con un link o un codice, oppure usa la partita rapida. Ognuno guida una gamba di una coppia dal proprio dispositivo."],
       ],
     },
+    goosquad: {
+      intro:
+        "Goo Squad è un gioco io gratis per 16 giocatori in squadre da due, direttamente nel browser. Ogni blob è una goccia lucida di slime su un tappetino da taglio verde: esci dal territorio della tua squadra, traccia una linea e torna per conquistare tutto ciò che racchiude. Spiaccica i rivali toccando le loro linee, rianima il compagno quando lo spiaccicano e cucite i vostri giri per conquiste enormi. Giocando entri in una stanza già in corso, oppure apri una stanza con amici e invitali. Niente timer, niente download, nessuna registrazione.",
+      howTo: [
+        "Guida con il mouse, le frecce o WASD. Sul telefono trascina in un punto qualsiasi del tappetino e il blob andrà in quella direzione.",
+        "Nel territorio della tua squadra sei al sicuro. Appena ne esci, il blob lascia dietro di sé una linea di slime.",
+        "Torna nel tuo territorio: la linea, e tutto ciò che separa dal bordo del tappetino, diventa slime della tua squadra. L'area a righe mostra cosa conquisteresti tornando adesso.",
+        "Tocca la linea di un'altra squadra per spiaccicare quel blob. Se qualcuno tocca la tua linea, o incroci la tua, lo spiaccicato sei tu.",
+        "Quando la linea del compagno tocca la tua, conquistate entrambi in un colpo: una cucitura. Un blob spiaccicato lascia un fantasma per 5 secondi; il compagno lo rianima toccandolo, un avversario lo fa scoppiare. Si può rianimare solo una volta ogni 45 secondi.",
+        "Quando il fantasma sparisce compare la tua scheda: la tua quota più grande del tappetino, i tuoi spiaccicati e quanto hai resistito. Gioca ancora ti rimette accanto al compagno.",
+      ],
+      tips: [
+        "Inizia con giri corti che escono e rientrano vicini: tante piccole conquiste sicure si sommano in fretta.",
+        "Guarda chi si avvicina alla tua linea, non solo dove vai. Torna a casa appena un rivale si gira verso di te.",
+        "Organizzate i giri in coppia: uno traccia un lato, l'altro l'altro lato, e vi incontrate al centro per cucire.",
+        "I rivali sono più esposti lontano dal loro territorio, con una linea lunga alle spalle. È il momento di tagliarla.",
+        "Resta abbastanza vicino al compagno da poterlo rianimare; un blob rianimato tiene il territorio e uno scudo di 3 secondi.",
+      ],
+      faq: [
+        ["Cos'è un gioco io?", "Un gioco io è un gioco multigiocatore veloce nel browser, in cui molti giocatori condividono una mappa e puoi entrare in qualsiasi momento. Goo Squad è un gioco io di territorio: cresci tracciando giri e perdi se qualcuno taglia la tua linea."],
+        ["Quante persone giocano in una stanza?", "Sedici: otto squadre da due. In una stanza con amici i tuoi amici prendono i posti e Hops occupa quelli vuoti, così la stanza è sempre piena."],
+        ["Come gioco con gli amici?", "Scegli Stanza con amici, invitali con il link o il codice e decidi quanti posti sono per persone. Gli amici seduti vicini giocano nella stessa squadra."],
+        ["Il gioco ha un timer?", "No. Come gli altri giochi io va avanti all'infinito: giochi finché non ti spiaccicano, poi rientri."],
+        ["Goo Squad è gratis?", "Sì. È gratis nel browser su telefono, tablet e computer, senza download né registrazione. Accedi per mettere il tuo territorio più grande in classifica."],
+      ],
+    },
     huddleup: {
       intro:
         "Huddle Up è un gioco di gruppo online gratis per 2-8 amici, direttamente nel browser. Ognuno gioca con un amichetto tondo di argilla, e un livello finisce solo quando siete passati tutti dalla porta. Le casse pesanti vogliono più amici che spingono insieme, le sporgenze alte si raggiungono salendo sulla testa di qualcuno e le piastre tengono aperti i cancelli solo finché qualcuno ci aspetta sopra. Giocate fino a quattro su una tastiera, in due su un telefono in orizzontale o da 2 a 8 online, ognuno sul suo dispositivo. Dieci livelli fatti a mano sulle Colline del Tramonto, senza download.",

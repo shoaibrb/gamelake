@@ -987,6 +987,32 @@ const en: GuideSet = {
         ["Can I play online with friends?", "Yes. Pick Online, invite friends with a link or code, or use Quick match. Each of you runs one leg of a pair on your own device."],
       ],
     },
+    goosquad: {
+      intro:
+        "Goo Squad is a free io game for 16 players in squads of two, right in your browser. Every blob is a glossy drop of slime on a green cutting mat: leave your squad's land, draw a line, and loop back home to claim everything the line closes off. Splat rivals by touching their lines, revive your partner when they get splatted, and stitch your loops together for huge claims. Play now and you drop straight into a room that is already going, or open a party room and invite friends. No timer, no download, no sign-up.",
+      howTo: [
+        "Steer with the mouse, the arrow keys or WASD. On a phone, drag anywhere on the mat and your blob heads that way.",
+        "While you are on your squad's land you are safe. As soon as you leave it, your blob draws a line of slime behind it.",
+        "Come back to your land and the line, and everything it closes off from the edge of the mat, becomes your squad's goo. The striped area shows what you would claim if you went home now.",
+        "Touch another squad's line to splat that blob. If anyone touches your line, or you cross your own, you are the one splatted.",
+        "When your partner's line touches yours, you both claim at once: a stitch. A splatted blob leaves a ghost for 5 seconds; your partner revives it by touching it, an enemy pops it. A revive can only happen once every 45 seconds.",
+        "When your ghost is gone you see your splat card: your biggest share of the mat, your splats and how long you lasted. Play again drops you back in beside your partner.",
+      ],
+      tips: [
+        "Start with short loops that leave and return to your land close together: small, safe claims add up fast.",
+        "Watch who is near your line, not just where you are going. Head home the moment a rival turns towards you.",
+        "Plan loops with your partner: one draws the left side, the other the right, and you meet in the middle for a stitch.",
+        "Rivals are most open far from their own land, with a long line behind them. That is the time to cut across it.",
+        "Stay close enough to your partner to revive them; a revived blob keeps the squad's land and a 3-second shield.",
+      ],
+      faq: [
+        ["What is an io game?", "An io game is a quick multiplayer browser game where many players share one map and you can join at any moment. Goo Squad is a territory io game: you grow your land by drawing loops and lose it if someone cuts your line."],
+        ["How many people play in a room?", "Sixteen: eight squads of two. In a party room your friends take seats and Hops fills every empty seat, so the room is always full."],
+        ["How do I play with friends?", "Pick Party room, invite friends with the link or code, and choose how many seats are for people. Friends in seats next to each other play in the same squad."],
+        ["Does the game have a timer?", "No. Like other io games it goes on and on: you play until you are splatted, then jump back in."],
+        ["Is Goo Squad free?", "Yes. It is free in the browser on phones, tablets and computers, with no download and no sign-up. Sign in to put your biggest turf on the leaderboard."],
+      ],
+    },
     huddleup: {
       intro:
         "Huddle Up is a free online party game for 2 to 8 friends, right in your browser. Everyone plays a round little clay friend, and each level only ends when every one of you is through the door. Heavy crates need several friends pushing at once, high ledges need someone standing on someone's head, and plates keep gates open only while someone waits on them. Play up to four on one keyboard, two on one phone held sideways, or 2 to 8 online, each on your own device. Ten hand-made levels in the Sunset Hills, no download.",

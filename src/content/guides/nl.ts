@@ -982,6 +982,32 @@ const nl: GuideSet = {
         ["Kan ik online met vrienden spelen?", "Ja. Kies Online en nodig vrienden uit met een link of code, of gebruik snel spelen. Ieder bestuurt één been van een duo op een eigen apparaat."],
       ],
     },
+    goosquad: {
+      intro:
+        "Goo Squad is een gratis io-game voor 16 spelers in teams van twee, gewoon in je browser. Elke blob is een glanzende druppel slijm op een groene snijmat: verlaat het gebied van je team, trek een lijn en kom terug om alles te veroveren wat die lijn insluit. Plet rivalen door hun lijnen te raken, red je partner als die geplet wordt en naai jullie rondjes aan elkaar voor enorme veroveringen. Als je speelt, kom je in een kamer die al bezig is, of je opent een feestkamer en nodigt vrienden uit. Geen timer, geen download, geen account nodig.",
+      howTo: [
+        "Stuur met de muis, de pijltjestoetsen of WASD. Op je telefoon sleep je ergens op de mat en je blob gaat die kant op.",
+        "Op het gebied van je team ben je veilig. Zodra je het verlaat, trekt je blob een slijmlijn achter zich aan.",
+        "Kom terug op je gebied: de lijn, en alles wat die van de rand van de mat afsluit, wordt slijm van je team. Het gestreepte vlak laat zien wat je nu zou veroveren.",
+        "Raak de lijn van een ander team om die blob te pletten. Raakt iemand jouw lijn, of kruis je je eigen lijn, dan word jij geplet.",
+        "Raakt de lijn van je partner de jouwe, dan veroveren jullie samen in één keer: een naad. Een geplette blob laat 5 seconden een spookje achter; je partner redt het door het aan te raken, een tegenstander laat het knappen. Redden kan maar één keer per 45 seconden.",
+        "Is je spookje weg, dan zie je je kaart: je grootste deel van de mat, hoeveel je er pletste en hoe lang je het volhield. Nog een keer zet je terug naast je partner.",
+      ],
+      tips: [
+        "Begin met korte rondjes die dicht bij elkaar vertrekken en terugkomen: veel kleine, veilige veroveringen tellen snel op.",
+        "Kijk wie er in de buurt van je lijn komt, niet alleen waar je heen gaat. Ga naar huis zodra een rivaal jouw kant op draait.",
+        "Plan rondjes samen: de een trekt de linkerkant, de ander de rechterkant, en in het midden maken jullie een naad.",
+        "Rivalen zijn het kwetsbaarst ver van hun gebied, met een lange lijn achter zich. Dan snijd je die door.",
+        "Blijf dicht genoeg bij je partner om te kunnen redden; een geredde blob houdt het gebied en krijgt 3 seconden een schild.",
+      ],
+      faq: [
+        ["Wat is een io-game?", "Een io-game is een snel multiplayerspel in de browser waarin veel spelers één kaart delen en je op elk moment kunt instappen. Goo Squad is een io-game over gebied: je groeit door rondjes te trekken en verliest als iemand je lijn doorsnijdt."],
+        ["Hoeveel mensen spelen in een kamer?", "Zestien: acht teams van twee. In een feestkamer nemen je vrienden plekken in en vult Hops elke lege plek, zodat de kamer altijd vol is."],
+        ["Hoe speel ik met vrienden?", "Kies Feestkamer, nodig vrienden uit met de link of code en kies hoeveel plekken voor mensen zijn. Vrienden op plekken naast elkaar spelen in hetzelfde team."],
+        ["Heeft het spel een timer?", "Nee. Zoals andere io-games gaat het maar door: je speelt tot je geplet wordt en stapt dan weer in."],
+        ["Is Goo Squad gratis?", "Ja. Het is gratis in de browser op telefoon, tablet en computer, zonder download en zonder account. Log in om je grootste gebied op het scorebord te zetten."],
+      ],
+    },
     huddleup: {
       intro:
         "Huddle Up is een gratis online partyspel voor 2 tot 8 vrienden, gewoon in je browser. Iedereen speelt een rond vriendje van klei, en een level is pas klaar als jullie allemaal door de deur zijn. Zware kisten hebben meerdere vrienden nodig die tegelijk duwen, hoge randen haal je alleen via iemands hoofd, en platen houden hekken alleen open zolang er iemand op wacht. Speel met z'n vieren op één toetsenbord, met z'n tweeën op één liggende telefoon of met 2 tot 8 online, ieder op een eigen apparaat. Tien zelfgemaakte levels in de Zonsondergangheuvels, zonder download.",

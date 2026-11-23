@@ -140,6 +140,7 @@ export type GameArt =
   | "escaperoom"
   | "cindercove"
   | "huddleup"
+  | "goosquad"
   | "threelegged";
 
 export type Category = "puzzle" | "word" | "board" | "cards" | "arcade" | "couples";
@@ -216,6 +217,7 @@ export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
   "escaperoom",
   "cindercove",
   "huddleup",
+  "goosquad",
   "threelegged",
   ...COUPLE_IDS,
 ]);
