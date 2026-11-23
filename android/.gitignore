@@ -1,0 +1,10 @@
+# Build output and local machine files. The signing key and its passwords live OUTSIDE the repo.
+.gradle/
+build/
+app/build/
+local.properties
+keystore.properties
+*.jks
+*.keystore
+*.apk
+*.aab

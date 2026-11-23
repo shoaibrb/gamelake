@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.gamelake.app",
+      "sha256_cert_fingerprints": ["9F:4F:C2:3A:16:36:DD:3E:05:0D:5D:49:CE:17:14:E7:C1:9D:A9:70:6B:C2:51:E4:5D:B7:39:F9:0E:40:51:6F"]
+    }
+  }
+]

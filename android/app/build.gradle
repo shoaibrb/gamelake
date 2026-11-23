@@ -1,0 +1,69 @@
+plugins {
+    id "com.android.application"
+}
+
+// Release signing: keystore.properties (outside git) points at the upload key, which never goes in the repo.
+def keyProps = new Properties()
+def keyFile = rootProject.file("keystore.properties")
+if (keyFile.exists()) keyFile.withInputStream { keyProps.load(it) }
+
+android {
+    namespace "com.gamelake.app"
+    compileSdk 36
+
+    defaultConfig {
+        applicationId "com.gamelake.app"
+        minSdk 24
+        targetSdk 36
+        versionCode 1
+        versionName "1.0.0"
+
+        // The site the app opens. App mode (?app=android) hides the website-only parts.
+        def host = "gamelake.com"
+        resValue "string", "hostName", host
+        resValue "string", "launchUrl", "https://" + host + "/?app=android"
+        resValue "string", "appName", "GameLake"
+        resValue "string", "launcherName", "GameLake"
+        resValue "string", "providerAuthority", "com.gamelake.app.fileprovider"
+        resValue "color", "colorPrimary", "#0D1420"
+        resValue "color", "colorPrimaryDark", "#0D1420"
+        resValue "color", "navigationColor", "#0D1420"
+        resValue "color", "navigationColorDark", "#0D1420"
+        resValue "color", "navigationDividerColor", "#0D1420"
+        resValue "color", "navigationDividerColorDark", "#0D1420"
+        resValue "color", "backgroundColor", "#0D1420"
+    }
+
+    signingConfigs {
+        release {
+            if (keyProps["storeFile"]) {
+                storeFile file(keyProps["storeFile"])
+                storePassword keyProps["storePassword"]
+                keyAlias keyProps["keyAlias"]
+                keyPassword keyProps["keyPassword"]
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile("proguard-android-optimize.txt")
+            if (keyProps["storeFile"]) signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    buildFeatures {
+        resValues true
+    }
+}
+
+dependencies {
+    implementation "com.google.androidbrowserhelper:androidbrowserhelper:2.6.2"
+}

@@ -57,6 +57,7 @@ export function HomeSpotlight({ locale, first, info, total, popular }: { locale:
     return m ? `${info[id].kind} · ${t.mins(m)}` : info[id].kind;
   };
   // a game that needs a friend opens its invite step (src/lib/playLink.ts) instead of a solo round
+  const [countHead, countTail] = t.count(total).split(" · ");
   const hrefOf = (id: string) => (info[id].duo ? `${info[id].href}?play=invite` : info[id].href);
   // returning visitors get their own games first (23 Nov 2026: returning players are the ones who stay)
   const recent = useRecent().filter((id) => id in info).slice(0, 4);
@@ -64,7 +65,11 @@ export function HomeSpotlight({ locale, first, info, total, popular }: { locale:
   return (
     <section className={s.spot} aria-labelledby="spot-title" aria-busy={!spot || undefined}>
       <div className={s.head}>
-        <span className={s.count}>{t.count(total)}</span>
+        <span className={s.count}>
+          {countHead}
+          {/* "free in your browser" means nothing inside the Android app */}
+          {countTail && <span data-app-hide> · {countTail}</span>}
+        </span>
         <h2 id="spot-title" className={s.title}>
           {t.title}
         </h2>

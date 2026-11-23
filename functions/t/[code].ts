@@ -277,7 +277,13 @@ const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 export const onRequestGet: PagesFunction<Env, "code"> = async ({ request, env, params }) => {
   const url = new URL(request.url);
   const code = cleanCode(String(params.code ?? ""));
-  const home = new URL("/", url).toString();
+  // opened in the Android app (?app=android): every address we send it to stays in app mode
+  const inApp = url.searchParams.get("app") === "android";
+  const app = (u: URL) => {
+    if (inApp) u.searchParams.set("app", "android");
+    return u;
+  };
+  const home = app(new URL("/", url)).toString();
   if (!validCode(code) || !env.TABLE) return Response.redirect(home, 302);
 
   let info: { ok: boolean; closed?: boolean; game?: string; locale?: string; host?: string | null; options?: Record<string, string> } = { ok: false };
@@ -289,7 +295,7 @@ export const onRequestGet: PagesFunction<Env, "code"> = async ({ request, env, p
   }
   // games still on a hidden playtest page (not in games.ts): the link goes there, with the table
   const playtest = info.game ? PLAYTEST[info.game] : undefined;
-  if (playtest) return Response.redirect(new URL(`${playtest}?table=${code}`, url).toString(), 302);
+  if (playtest) return Response.redirect(app(new URL(`${playtest}?table=${code}`, url)).toString(), 302);
   const game = games.find((g) => g.id === info.game);
   if (!game) return Response.redirect(home, 302);
 
@@ -300,7 +306,7 @@ export const onRequestGet: PagesFunction<Env, "code"> = async ({ request, env, p
   if (!info.ok) {
     const back = new URL(localePath(locale, `${gamesSegment[locale]}/${game.slug[locale]}/`), url);
     back.searchParams.set("table", code);
-    return Response.redirect(back.toString(), 302);
+    return Response.redirect(app(back).toString(), 302);
   }
   const t = T[locale];
   const name = game.name[locale];
@@ -317,6 +323,7 @@ export const onRequestGet: PagesFunction<Env, "code"> = async ({ request, env, p
   const title = tags.length ? `${base} (${tags.join(", ")})` : base;
   const target = new URL(localePath(locale, `${gamesSegment[locale]}/${game.slug[locale]}/`), url);
   target.searchParams.set("table", code);
+  app(target);
   const cover = coverUrl(game.art);
   const image = cover ? new URL(cover, url).toString() : null;
 

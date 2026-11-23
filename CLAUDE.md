@@ -2522,6 +2522,15 @@ App mode = the Android app (Trusted Web Activity opening `/?app=android`): `src/
 `<html data-app>`; anything with `data-app-hide` is hidden (footer, Embed, install prompts); games are always full
 screen with modes kept and a Back to games button (`PlayerFrame`); guides/info pages open in a browser tab (`AppMode.tsx`);
 language follows the phone, changeable in My games. New site-wide links or buttons: decide whether the app shows them.
+The app itself (23 Nov 2026) is the Gradle project in `android/` (package `com.gamelake.app`, androidbrowserhelper): `LauncherActivity`
+adds `?app=android` to every address it opens (start page, invite links, shared games), `DelegationService` shows the site's web push as
+the app's own notifications (small icon `ic_notification_icon`), Custom Tab fallback (never a WebView: it would lose Chrome's storage,
+downloads and push). `/t/<code>?app=android` keeps `app=android` on every redirect. Icons are GENERATED from `public/icon.svg` by
+`/home/claude/tools/android/icons.py <repo> <res> <store>` (adaptive background = the lime/teal backdrop, foreground = the face, monochrome
+for themed icons). `public/.well-known/assetlinks.json` lists the signing certificates' SHA-256: the upload key now; add Play's app-signing
+key from Play Console › App integrity when the app is first uploaded, or the installed app shows a browser bar. The upload key and its
+passwords are NEVER in git (`android/.gitignore`; `android/keystore.properties` points at them): Shoaib keeps the backup. Build:
+`cd android && gradle :app:assembleRelease` / `:app:bundleRelease` (needs Google's Maven and Android SDK). Bump `versionCode` every upload.
 
 ## Home page (Nov 13 2026)
 `HomeBrowser` (client) filters the server-rendered game cards: How many players (Solo, 2–8; a game matches when
