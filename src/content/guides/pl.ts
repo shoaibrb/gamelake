@@ -2391,6 +2391,38 @@ const pl: GuideSet = {
         ["Czy to Okey 101?", "Nie. To standardowy Okey, w którym kończysz kompletną ręką. Okey 101, w którym otwierasz układami wartymi 101 punktów, to inna gra."],
       ],
     },
+    okey101: {
+      intro:
+        "Graj za darmo w 101 Okey online, turecką grę w kamienie, w której otwierasz rękę na stole: 106 kamieni, czterech graczy i wyścig, kto pierwszy wszystko wyłoży. Grasz z żółwiem Hopsem i jego przyjaciółmi Pipem i Shelly, solo albo w parach (eşli), a po ostatnim rozdaniu wygrywa najniższa suma. Otwórz seriami i grupami za 101 punktów albo pięcioma parami, a potem dokładaj na stół, aż opróżnisz stojak. Wybierz Łatwy, Średni lub Trudny albo graj online ze znajomymi, do czterech osób przy stole.",
+      howTo: [
+        "Jest 106 kamieni: od 1 do 13 w kolorach czerwonym, żółtym, niebieskim i czarnym, po dwa, oraz dwa fałszywe jokery. Jeden kamień odwraca się jako wskaźnik; następny w jego kolorze to okey, a oba okeye są jokerami. Fałszywe jokery liczą się jak kamień okeya.",
+        "Zaczynający dostaje 22 kamienie i gra bez dobierania; reszta ma po 21. W swoim ruchu dobierz ze środka albo weź kamień, który właśnie odrzucił gracz po twojej lewej, ale tylko jeśli wyłożysz go na stół w tym ruchu.",
+        "Układy to serie (co najmniej trzy kolejne kamienie jednego koloru; 1 tylko na dole, więc 12-13-1 się nie liczy), grupy (trzy lub cztery tej samej liczby w różnych kolorach) i pary (dwa identyczne kamienie).",
+        "Aby otworzyć, wyłóż w jednym ruchu serie i grupy warte 101 lub więcej (zsumuj liczby; joker liczy się jak kamień, który zastępuje) albo pięć par. Dotykaj kamieni, Wyłóż przenosi każdy układ na tackę, a Otwórz naciśnij, gdy tacka pokaże 101.",
+        "Po otwarciu możesz wykładać kolejne układy swojego rodzaju i dokładać kamienie do każdej serii i grupy na stole: dotknij kamienia, potem świecącego układu. Do par nikt nie dokłada, a joker na stole zostaje na miejscu.",
+        "Każdy ruch kończysz odrzuceniem kamienia. Odrzucenie jokera albo kamienia pasującego do stołu kosztuje 101 punktów. Wyłóż wszystko poza jednym i odrzuć ostatni, a wygrasz rozdanie: −101 dla ciebie, reszta liczy to, co im zostało (202, jeśli nie otworzyli). Koniec okeyem albo po otwarciu parami podwaja wszystko; wyłożenie wszystkiego w jednym ruchu (elden) to −202.",
+      ],
+      tips: [
+        "Policz przed otwarciem: przycisk Układy ustawia twoje najlepsze serie i grupy, więc widać, ile brakuje do 101.",
+        "Wysokie kamienie szybciej otwierają: grupa trzynastek to sama 39. Ale to też one najwięcej kosztują, gdy ktoś skończy.",
+        "Zachowaj okeya na otwarcie: łączy dwie połówki serii, a joker, który zostanie w ręce, kosztuje 101.",
+        "Zanim odrzucisz, spójrz na stół: kamień pasujący do jakiejś serii lub grupy to błąd za 101 punktów. Gra ostrzega i pyta ponownie.",
+        "Pilnuj kamienia po lewej. Wziąć go możesz tylko, jeśli od razu go wyłożysz: najlepiej, gdy domyka twoje otwarcie.",
+        "Otwarcie parami to ryzyko: gdy skończysz, wszyscy płacą podwójnie, ale to, co zostanie w twojej ręce, też liczy się podwójnie.",
+        "W parach pomagaj drużynie: nie odrzucaj przeciwnikowi po prawej tego, czego potrzebują jego układy.",
+        "Uczysz się? Naciśnij Naucz mnie: Hops pokaże kamień do wzięcia, układ do wyłożenia albo kamień do odrzucenia, a gdy możesz otworzyć, wypełni tackę.",
+      ],
+      faq: [
+        ["Jak grać w 101 Okey?", "Każdy ma 21 kamieni (zaczynający 22). W swoim ruchu dobierasz, wykładasz układy, jeśli możesz, i odrzucasz kamień. Otwierasz, wykładając w jednym ruchu serie i grupy za co najmniej 101 punktów albo pięć par; potem możesz dokładać na stół. Kto wyłoży wszystko poza odrzucanym kamieniem, wygrywa rozdanie, a grę wygrywa najniższa suma."],
+        ["Ile punktów trzeba do otwarcia w 101?", "101 punktów z serii i grup wyłożonych w tym samym ruchu, licząc liczbę na każdym kamieniu; joker liczy się jak kamień, który zastępuje. Można też otworzyć pięcioma parami."],
+        ["Jak liczy się punkty w 101 Okey?", "Zwycięzca rozdania zapisuje −101. Pozostali zapisują liczby, które im zostały, albo 202, jeśli nie otworzyli. Koniec przez odrzucenie okeya albo po otwarciu parami podwaja punkty, oba naraz mnożą je przez cztery. Odrzucenie jokera albo kamienia pasującego do stołu dodaje 101 punktów kary."],
+        ["Co się dzieje, gdy skończy się środek?", "Rozdanie kończy się bez zwycięzcy: każdy liczy swoje kamienie (podwójnie po otwarciu parami), a 202, jeśli nie otworzył."],
+        ["Czy 13 i 1 mogą być w jednej serii?", "Nie. W 101 Okey jedynka jest tylko na dole: 1-2-3 to seria, 12-13-1 nie."],
+        ["Czym jest 101 w parach (eşli)?", "Ty i Pip gracie przeciw Hopsowi i Shelly, siedząc naprzeciw siebie. Każdy liczy punkty jak zwykle, partner zwycięzcy zapisuje w tym rozdaniu 0, a wygrywa drużyna z niższą sumą."],
+        ["Czy mogę grać w 101 Okey online ze znajomymi?", "Tak. Wybierz Online, potem Zagraj ze znajomym, od 2 do 4 graczy, solo lub w parach i 3, 5 lub 11 rozdań, i wyślij link. Przyjaciele Hopsa zajmują wolne miejsca, więc zawsze są cztery stojaki."],
+        ["Czy to to samo co Okey?", "Nie. W zwykłym Okey kończysz, układając 14 kamieni na stojaku. W 101 wykładasz układy na stół, do otwarcia trzeba 101 punktów i liczy się to, co zostało: wygrywa najniższa suma."],
+      ],
+    },
     golf: {
       intro:
         "Zagraj w Pasjans Golf online za darmo: 35 kart leży odkrytych w siedmiu kolumnach, a ty zbierasz je, przekładając na stos karty o jedną wyższe lub niższe, niezależnie od koloru. Gra toczy się na dziewięciu dołkach jak prawdziwy golf: każdy dołek liczy karty, które zostały w kolumnach, więc im mniej, tym lepiej. Każde rozdanie sprawdził solver i da się je rozegrać do końca. Wybierz poziom Łatwy, Średni lub Trudny albo zagraj w dołek dnia.",

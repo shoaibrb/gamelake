@@ -1,3 +1,4 @@
+import t_how_to_play_101_okey from "./how-to-play-101-okey";
 import t_categories_game_ideas from "./categories-game-ideas";
 import t_how_to_play_color_lines from "./how-to-play-color-lines";
 import t_how_to_play_color_by_number from "./how-to-play-color-by-number";
@@ -20,6 +21,7 @@ import t_how_to_play_sudoku from "./how-to-play-sudoku";
  * (head term 밸런스게임 11K), 방탈출 문제 300, 지뢰찾기 하는법 100, 칠교놀이 도안 + 탱그램 200, 스도쿠 공식 100, 오목 필승법 60.
  */
 export const translations: TranslatedArticle[] = [
+  t_how_to_play_101_okey,
   t_would_you_rather_questions,
   t_truth_or_dare_questions_for_couples,
   t_relationship_questions_for_couples,

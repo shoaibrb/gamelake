@@ -287,7 +287,7 @@ export function RoomFrame({
               <section ref={startRef} className={r.start} aria-label={room.title} onKeyDown={peek ? (e) => e.stopPropagation() : undefined}>
                 {peek && <MenuClose locale={locale} className={r.close} onClose={() => setOpen(false)} />}
                 <div className={r.startHead}>
-                  {room.board ? (
+                  {room.board || room.icon ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img className={r.boardIcon} src={room.icon ?? `/covers/${room.id}.webp`} alt="" width={64} height={64} />
                   ) : (

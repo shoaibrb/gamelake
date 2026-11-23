@@ -1,0 +1,260 @@
+/* 101 Okey: Okey's tea-garden table with the melds everyone has opened in the middle, an opening tray, a wider rack. */
+.game {
+  height: clamp(500px, calc(100dvh - 290px), 760px);
+}
+/* the plum baize of the 101 café (Okey's own table is teal) */
+.game .felt {
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(255, 255, 255, 0.08), transparent 62%),
+    linear-gradient(180deg, #6a3c5c, #3f2038);
+}
+/* phones: Hops and Shelly sit along the top beside Pip, so the melds get the whole width */
+.narrow {
+  height: clamp(430px, calc(100dvh - 330px), 640px);
+}
+.narrow .side1,
+.narrow .side3 {
+  top: 8px;
+  transform: none;
+  flex-direction: row;
+  gap: 4px;
+}
+.narrow .side3 {
+  left: calc(var(--ttw) + 26px);
+}
+.narrow .side1 {
+  right: calc(var(--ttw) + 26px);
+  flex-direction: row-reverse;
+}
+.narrow .side2 {
+  top: calc(var(--tth) + 22px);
+}
+.narrow .side1 > span:first-child,
+.narrow .side2 > span:first-child,
+.narrow .side3 > span:first-child {
+  width: 24px;
+  height: 24px;
+}
+.narrow .board {
+  inset: calc(var(--tth) + 66px) 6px calc(var(--tth) + 36px);
+}
+:global(html.gl-full) .game {
+  height: 100%;
+}
+
+/* the open-or-not badge under each name */
+.badge {
+  margin-top: 1px;
+  padding: 0 6px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  font: 700 10px/1.5 var(--font-sans);
+  letter-spacing: 0.02em;
+  opacity: 0.8;
+  white-space: nowrap;
+}
+.badgeOn {
+  background: var(--splash);
+  color: var(--on-splash, #0a1f2b);
+  opacity: 1;
+}
+
+.side1,
+.side2,
+.side3 {
+  max-width: 34%;
+}
+
+/* the melds on the table */
+.board {
+  --tw: var(--mtw);
+  --th: var(--mth);
+  position: absolute;
+  inset: 70px calc(var(--ttw) + 34px) calc(var(--tth) + 40px);
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  justify-content: center;
+  gap: 6px 8px;
+  padding: 4px;
+  overflow-y: auto;
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+}
+.board::-webkit-scrollbar {
+  display: none;
+}
+.boardEmpty {
+  align-self: center;
+  max-width: 260px;
+  margin: auto;
+  color: rgba(255, 255, 255, 0.55);
+  font: 600 12.5px/1.4 var(--font-sans);
+  text-align: center;
+}
+.meld {
+  display: inline-flex;
+  gap: 1px;
+  padding: 3px 4px 4px;
+  border: 0;
+  border-radius: 9px;
+  background: rgba(0, 25, 20, 0.3);
+  box-shadow: inset 3px 0 0 var(--pc, rgba(255, 255, 255, 0.3));
+  font: inherit;
+  color: inherit;
+  cursor: default;
+}
+.meld .glow > span,
+.meld > span > span {
+  --tw: var(--mtw);
+  --th: var(--mth);
+}
+.meldFits {
+  cursor: pointer;
+  background: rgba(200, 245, 59, 0.16);
+  box-shadow:
+    inset 3px 0 0 var(--pc, rgba(255, 255, 255, 0.3)),
+    0 0 0 2px rgba(200, 245, 59, 0.75),
+    0 0 12px rgba(200, 245, 59, 0.35);
+}
+.meld:focus-visible {
+  outline: 3px solid var(--splash);
+  outline-offset: 2px;
+}
+.glow > span {
+  animation: glow 1.3s ease-out both;
+}
+@keyframes glow {
+  0% {
+    transform: translateY(-6px) scale(1.12);
+    box-shadow:
+      0 0 0 2px #ffe08a,
+      0 0 14px #ffd04a;
+  }
+  100% {
+    transform: none;
+  }
+}
+
+/* the stack, indicator and okey with your plate, along the bottom between the two near piles */
+.middle {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  transform: translateX(-50%);
+}
+.mePlate {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 3px 10px 4px;
+  border-radius: 10px;
+  background: rgba(6, 30, 40, 0.72);
+  color: #fff;
+  font: 800 12px/1.2 var(--font-sans);
+  white-space: nowrap;
+}
+
+/* the opening being put together */
+.tray {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 4px 10px;
+  padding: 6px 10px;
+  border-radius: 12px;
+  background: rgba(6, 30, 40, 0.62);
+  color: #fff;
+}
+.trayHead {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font: 800 12.5px var(--font-sans);
+}
+.trayPts {
+  font: 800 15px var(--font-display);
+  font-variant-numeric: tabular-nums;
+  opacity: 0.8;
+}
+.trayOk {
+  color: var(--splash);
+  opacity: 1;
+}
+.trayMelds {
+  --tw: var(--mtw);
+  --th: var(--mth);
+  grid-column: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 7px;
+  min-height: var(--mth);
+}
+.trayMeld {
+  display: inline-flex;
+  gap: 1px;
+  padding: 2px;
+  border: 0;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+}
+.trayMeld > span {
+  --tw: var(--mtw);
+  --th: var(--mth);
+}
+.trayHint {
+  align-self: center;
+  opacity: 0.75;
+  font: 600 11.5px/1.35 var(--font-sans);
+}
+.trayActs {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  display: flex;
+  gap: 5px;
+}
+
+/* buttons */
+.layBtn {
+  background: #f6efe0;
+  color: #24312c;
+}
+.warnBtn {
+  background: #ff8a5b;
+  color: #2b0d00;
+}
+
+/* the rack: 13 slots a row */
+.rack {
+  grid-template-columns: repeat(13, var(--sw));
+}
+.inTray {
+  opacity: 0.38;
+}
+.must .tile,
+.must > span {
+  box-shadow:
+    0 0 0 3px #ffc93c,
+    0 3px 5px rgba(0, 20, 30, 0.35);
+}
+
+/* the hand's result */
+.sumScores li b {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+.sumLeft {
+  font: 600 11px var(--font-sans);
+  opacity: 0.7;
+}
+.teamLine {
+  margin: 0 0 10px;
+  font: 700 14px var(--font-sans);
+}

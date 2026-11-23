@@ -2390,6 +2390,38 @@ const it: GuideSet = {
         ["Questo è l’Okey 101?", "No. Questo è l’Okey classico, in cui chiudi con una mano completa. L’Okey 101, in cui si apre con combinazioni che valgono 101 punti, è un altro gioco."],
       ],
     },
+    okey101: {
+      intro:
+        "Gioca gratis a 101 Okey online, il gioco turco con le tessere in cui apri la mano sul tavolo: 106 tessere, quattro giocatori e una corsa a calare tutto. Giochi con Hops la tartaruga e i suoi amici Pip e Shelly, da solo o in coppia (eşli), e dopo l'ultima mano vince il totale più basso. Apri con scale e tris da 101 punti, o cinque coppie, poi continua ad attaccare al tavolo finché il leggio è vuoto. Scegli Facile, Medio o Difficile, o gioca online con gli amici, fino a quattro per tavolo.",
+      howTo: [
+        "Ci sono 106 tessere: da 1 a 13 in rosso, giallo, blu e nero, due per tipo, più due falsi jolly. Una tessera viene girata come indicatore; quella successiva dello stesso colore è l'okey, e i due okey sono jolly. I falsi jolly valgono come la tessera dell'okey.",
+        "Chi inizia riceve 22 tessere e gioca senza pescare; gli altri ne hanno 21. Al tuo turno pesca dal centro, oppure prendi la tessera appena scartata dal giocatore alla tua sinistra, ma solo se la usi sul tavolo in quel turno.",
+        "Le combinazioni sono scale (almeno tre tessere di fila dello stesso colore; l'1 vale solo in basso, quindi 12-13-1 non conta), tris (tre o quattro dello stesso numero in colori diversi) e coppie (due tessere uguali).",
+        "Per aprire, cala in un turno scale e tris che valgono 101 o più (somma i numeri; un jolly vale la tessera che sostituisce), oppure cinque coppie. Tocca le tessere, Cala per mettere ogni combinazione nel vassoio e Apri quando segna 101.",
+        "Una volta aperto puoi calare altre combinazioni del tuo tipo e attaccare tessere a qualsiasi scala o tris sul tavolo: tocca una tessera, poi la combinazione che brilla. Alle coppie non si attacca, e un jolly sul tavolo resta dov'è.",
+        "Ogni turno finisce scartando una tessera. Scartare un jolly, o una tessera che si attacca al tavolo, costa 101 punti. Cala tutte le tessere tranne una e scarta l'ultima per vincere la mano: −101 per te, gli altri segnano ciò che resta loro (202 se non hanno aperto). Chiudere con l'okey o dopo un'apertura a coppie raddoppia tutto; calare tutto in un turno (elden) vale −202.",
+      ],
+      tips: [
+        "Conta prima di aprire: il pulsante Combo ordina le tue scale e i tuoi tris migliori, così vedi quanto manca a 101.",
+        "Le tessere alte aprono prima: un tris di 13 vale 39 da solo. Ma sono anche quelle che costano di più se qualcuno chiude.",
+        "Tieni l'okey per l'apertura: unisce due mezze scale, e un jolly rimasto in mano costa 101.",
+        "Prima di scartare guarda il tavolo: una tessera che si attacca a una scala o a un tris è un errore da 101 punti. Il gioco ti avvisa e chiede di nuovo.",
+        "Tieni d'occhio la tessera alla tua sinistra. Puoi prenderla solo se la usi subito: il momento migliore è quando completa la tua apertura.",
+        "Aprire a coppie è una scommessa: se chiudi, tutti pagano il doppio, ma anche quello che ti resta in mano conta doppio.",
+        "In coppia aiuta la squadra: non scartare all'avversario alla tua destra ciò che serve alle sue combinazioni.",
+        "Stai imparando? Tocca Insegnami: Hops ti indica la tessera da prendere, la combinazione da calare o quella da scartare, e riempie il vassoio quando puoi aprire.",
+      ],
+      faq: [
+        ["Come si gioca a 101 Okey?", "Ognuno ha 21 tessere (chi inizia 22). Al tuo turno peschi, cali combinazioni se puoi e scarti una tessera. Apri calando in un turno scale e tris da almeno 101 punti, o cinque coppie; poi puoi attaccare al tavolo. Chi cala tutto tranne la tessera che scarta vince la mano, e il totale più basso vince la partita."],
+        ["Quanti punti servono per aprire nel 101?", "101 punti in scale e tris calati nello stesso turno, contando il numero di ogni tessera; un jolly vale la tessera che sostituisce. In alternativa si apre con cinque coppie."],
+        ["Come si contano i punti nel 101 Okey?", "Chi vince la mano segna −101. Gli altri segnano i numeri che restano in mano, o 202 se non hanno aperto. Chiudere scartando l'okey, o dopo un'apertura a coppie, raddoppia i punti; le due cose insieme li moltiplicano per quattro. Scartare un jolly o una tessera che si attacca aggiunge 101 di penalità."],
+        ["Cosa succede quando finisce il centro?", "La mano finisce senza vincitore: ognuno segna le tessere rimaste (il doppio dopo un'apertura a coppie), e 202 chi non ha aperto."],
+        ["Il 13 e l'1 possono stare insieme in una scala?", "No. Nel 101 Okey l'1 vale solo in basso: 1-2-3 è una scala, 12-13-1 no."],
+        ["Cos'è il 101 a coppie (eşli)?", "Tu e Pip giocate contro Hops e Shelly, seduti uno di fronte all'altro. Ognuno segna come al solito, il compagno di chi chiude segna 0 in quella mano e vince la squadra con il totale più basso."],
+        ["Posso giocare a 101 Okey online con gli amici?", "Sì. Scegli Online e poi Gioca con un amico, da 2 a 4 giocatori, singolo o a coppie e 3, 5 o 11 mani, e invia il link. Gli amici di Hops occupano i posti vuoti, così ci sono sempre quattro leggii."],
+        ["È lo stesso dell'Okey?", "No. Nell'Okey classico chiudi sistemando 14 tessere sul leggio. Nel 101 cali le combinazioni sul tavolo, servono 101 punti per aprire e conti ciò che resta: vince il totale più basso."],
+      ],
+    },
     golf: {
       intro:
         "Gioca a Solitario Golf online gratis: 35 carte scoperte in sette colonne, che elimini spostandole sul mucchio quando sono di un valore più alto o più basso, qualunque sia il seme. Si gioca su nove buche come nel golf vero: ogni buca ti dà un punteggio in base alle carte che restano, quindi più basso è, meglio è. Ogni mano qui è stata controllata da un solver e si può sempre svuotare. Scegli Facile, Medio o Difficile oppure gioca la buca del giorno.",

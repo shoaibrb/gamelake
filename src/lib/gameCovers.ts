@@ -88,6 +88,7 @@ export type GameArt =
   | "batak"
   | "farkle"
   | "okey"
+  | "okey101"
   | "wordladder"
   | "golf"
   | "tripeaks"
@@ -183,6 +184,7 @@ export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
   "batak",
   "farkle",
   "okey",
+  "okey101",
   "wordladder",
   "golf",
   "tripeaks",

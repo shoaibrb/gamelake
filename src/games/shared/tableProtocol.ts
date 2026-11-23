@@ -60,6 +60,8 @@ export type GameMeta = {
   options?: Record<string, OptionSpec>;
   /** Teams of two in seat order (seats 0+1, 2+3, …) while this option has this value (Rooftop Scramble Duos). */
   pairsWhen?: { key: string; value: string };
+  /** Partners across the table (seats 0 + 2 against 1 + 3) when this option has this value (101 Okey's teams). */
+  partnersWhen?: { key: string; value: string };
   /** People pick their own seat while the table waits, and the host can shuffle the seats (party games). */
   pickSeats?: boolean;
   /** Hops never takes an empty seat at the start: the table plays with the people at it (Mind Dial, Two Truths and a Lie). */
@@ -209,6 +211,13 @@ export const TABLE_GAMES = {
   farkle: { kind: "turn", seats: { min: 2, max: 4 }, turnS: 30 },
   // 2–4 people; Hops' pond friends play the racks nobody sits at
   okey: { kind: "turn", seats: { min: 2, max: 4 }, turnS: 35 },
+  okey101: {
+    kind: "turn",
+    seats: { min: 2, max: 4 },
+    turnS: 75,
+    partnersWhen: { key: "rules", value: "teams" },
+    options: { rules: { values: ["solo", "teams"], default: "solo", tag: true }, length: { values: ["3", "5", "11"], default: "5", tag: true } },
+  },
   // one round is a match to 3 points; a turn is the roll and the whole move
   backgammon: { kind: "turn", seats: { min: 2, max: 2 }, turnS: 60 },
   // one shot per move; the table plays it with the browsers' engine (tables/src/plugins/pool.ts)
@@ -368,7 +377,7 @@ export const wonBy = (g: TableGame, winner: number | "draw" | null, seat: number
   if (typeof winner !== "number") return false;
   if (winner === seat) return true;
   const m = metaOf(g);
-  if (m.partners && winner % 2 === seat % 2) return true;
+  if ((m.partners || (m.partnersWhen && options?.[m.partnersWhen.key] === m.partnersWhen.value)) && winner % 2 === seat % 2) return true;
   // teams of two in seat order (0+1, 2+3…)
   return !!m.pairsWhen && options?.[m.pairsWhen.key] === m.pairsWhen.value && Math.floor(winner / 2) === Math.floor(seat / 2);
 };

@@ -2431,6 +2431,38 @@ const nl: GuideSet = {
         ["Is dit 101 Okey?", "Nee. Dit is gewone Okey, waarbij je uitgaat met een complete hand. 101 Okey, waarbij je opent met sets ter waarde van 101 punten, is een ander spel."],
       ],
     },
+    okey101: {
+      intro:
+        "Speel 101 Okey gratis online, het Turkse stenenspel waarbij je je hand op tafel opent: 106 stenen, vier spelers en een race om alles kwijt te raken. Je speelt met Hops de schildpad en zijn vrienden Pip en Shelly, alleen of als koppel (eşli), en na de laatste ronde wint het laagste totaal. Open met reeksen en groepen van 101 punten, of vijf paren, en leg daarna aan op tafel tot je rek leeg is. Kies Makkelijk, Gemiddeld of Moeilijk, of speel online met vrienden, tot vier aan een tafel.",
+      howTo: [
+        "Er zijn 106 stenen: 1 tot en met 13 in rood, geel, blauw en zwart, twee van elk, plus twee nepjokers. Eén steen wordt open gelegd als aanwijzer; de volgende in zijn kleur is de okey, en beide okeys zijn jokers. De nepjokers tellen als de okey-steen zelf.",
+        "Wie begint krijgt 22 stenen en speelt zonder te pakken; de rest heeft er 21. In je beurt pak je uit het midden, of neem je de steen die de speler links van je net weggooide, maar alleen als je hem die beurt op tafel legt.",
+        "Combinaties zijn reeksen (minstens drie stenen van één kleur op volgorde; de 1 telt alleen laag, dus 12-13-1 telt niet), groepen (drie of vier van hetzelfde getal in verschillende kleuren) en paren (twee dezelfde stenen).",
+        "Om te openen leg je in één beurt reeksen en groepen van samen 101 of meer (tel de getallen op; een joker telt als de steen die hij vervangt), of vijf paren. Tik stenen aan, tik Leggen om elke combinatie in je bakje te zetten en tik Openen als het 101 toont.",
+        "Na het openen mag je meer combinaties van jouw soort leggen en stenen aanleggen bij elke reeks of groep op tafel: tik een steen, dan de oplichtende combinatie. Bij paren legt niemand aan, en een joker op tafel blijft liggen.",
+        "Elke beurt eindigt met één weggegooide steen. Een joker weggooien, of een steen die op tafel past, kost 101 punten. Leg alles op één na en gooi de laatste weg om de ronde te winnen: −101 voor jou, de rest telt wat ze nog hebben (202 wie niet opende). Uitgaan met de okey of na een opening met paren telt dubbel; alles in één beurt (elden) is −202.",
+      ],
+      tips: [
+        "Tel voor je opent: de knop Combi's legt je beste reeksen en groepen klaar, zo zie je hoeveel er nog aan 101 ontbreekt.",
+        "Hoge stenen openen sneller: een groep van 13'en is alleen al 39 waard. Maar hoge stenen die je overhoudt kosten het meest als iemand uitgaat.",
+        "Bewaar de okey voor je opening: hij maakt van twee halve reeksen één, en een joker die in je hand blijft kost 101.",
+        "Kijk voor je weggooit naar de tafel: een steen die bij een reeks of groep past is een fout van 101 punten. Het spel waarschuwt en vraagt het nog eens.",
+        "Let op de steen links van je. Je mag hem alleen pakken als je hem meteen gebruikt, het best als hij je opening rond maakt.",
+        "Openen met paren is een gok: ga je uit, dan betaalt iedereen dubbel, maar wat in jouw hand blijft telt ook dubbel.",
+        "Als koppel help je je team: gooi de tegenstander rechts van je niet toe wat zijn combinaties nodig hebben.",
+        "Aan het leren? Tik Leer het me: Hops wijst de steen om te pakken, de combinatie om te leggen of de steen om weg te gooien aan, en vult je bakje als je kunt openen.",
+      ],
+      faq: [
+        ["Hoe speel je 101 Okey?", "Iedereen heeft 21 stenen (wie begint 22). In je beurt pak je, leg je combinaties als je kunt en gooi je een steen weg. Je opent door in één beurt reeksen en groepen van minstens 101 punten, of vijf paren, te leggen; daarna mag je aanleggen op tafel. Wie alles legt behalve de steen die hij weggooit wint de ronde, en het laagste totaal wint het spel."],
+        ["Hoeveel punten heb je nodig om te openen?", "101 punten uit reeksen en groepen die je in dezelfde beurt legt, geteld met het getal op elke steen; een joker telt als de steen die hij vervangt. Je kunt ook openen met vijf paren."],
+        ["Hoe werkt de telling bij 101 Okey?", "De winnaar van de ronde schrijft −101. De rest schrijft de getallen die ze overhouden, of 202 als ze niet openden. Uitgaan met de okey of na een opening met paren verdubbelt de punten, beide tegelijk is vier keer. Een joker of een passende steen weggooien kost 101 strafpunten."],
+        ["Wat gebeurt er als het midden op is?", "De ronde eindigt zonder winnaar: iedereen telt zijn stenen (dubbel na een opening met paren), en 202 wie niet opende."],
+        ["Mogen 13 en 1 samen in een reeks?", "Nee. Bij 101 Okey telt de 1 alleen laag: 1-2-3 is een reeks, 12-13-1 niet."],
+        ["Wat is 101 als koppel (eşli)?", "Jij en Pip spelen tegen Hops en Shelly, tegenover elkaar. Iedereen wordt gewoon geteld, de maat van de winnaar schrijft die ronde 0, en het koppel met het laagste totaal wint."],
+        ["Kan ik 101 Okey online met vrienden spelen?", "Ja. Kies Online en dan Speel met een vriend, 2 tot 4 spelers, solo of als koppel en 3, 5 of 11 rondes, en stuur de link. Hops' vrienden spelen de lege plekken, dus er zijn altijd vier rekken."],
+        ["Is dit hetzelfde als Okey?", "Nee. Bij gewoon Okey ga je uit door 14 stenen op je rek te ordenen. Bij 101 leg je je combinaties op tafel, heb je 101 punten nodig om te openen en tel je wat overblijft: het laagste totaal wint."],
+      ],
+    },
     golf: {
       intro:
         "Speel Golf patience gratis online in je browser: 35 kaarten liggen open in zeven kolommen en je ruimt ze op door kaarten op de stapel te leggen die één hoger of lager zijn, ongeacht de kleur. Het spel gaat over negen holes, net als echt golf: elke hole telt de kaarten die je overhoudt, dus hoe lager, hoe beter. Elke deal is hier met een solver gecontroleerd en is uit te spelen. Kies Makkelijk, Gemiddeld of Moeilijk, of speel de dagelijkse hole.",

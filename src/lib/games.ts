@@ -1905,6 +1905,28 @@ export const games: Game[] = [
     },
   },
   {
+    id: "okey101",
+    art: "okey101",
+    category: "board",
+    // Ahrefs TR (Nov 2026): 101 okey / 101 oyna / 101 nasıl oynanır 13K KD 0
+    name: { en: "101 Okey", es: "101 Okey", pt: "101 Okey", tr: "101 Okey", fr: "101 Okey", de: "101 Okey", it: "101 Okey", pl: "101 Okey", nl: "101 Okey", sv: "101 Okey", ja: "101オーケイ", ko: "101 오케이" },
+    slug: { en: "101-okey", es: "101-okey", pt: "101-okey", tr: "101-okey", fr: "101-okey", de: "101-okey", it: "101-okey", pl: "101-okey", nl: "101-okey", sv: "101-okey", ja: "101-okey", ko: "101-okey" },
+    blurb: {
+      en: "Open with 101 points, lay your melds on the table and go out first. Solo or with a partner.",
+      es: "Abre con 101 puntos, baja tus combinaciones a la mesa y termina primero. Individual o en parejas.",
+      pt: "Abra com 101 pontos, baixe seus jogos na mesa e bata primeiro. Individual ou em duplas.",
+      tr: "101 puanla el aç, perlerini masaya diz, eli ilk sen bitir. Tekli ya da eşli.",
+      fr: "Ouvrez avec 101 points, posez vos combinaisons et finissez le premier. En solo ou en équipe.",
+      de: "Eröffne mit 101 Punkten, leg deine Kombinationen aus und werde zuerst fertig. Einzeln oder zu zweit.",
+      it: "Apri con 101 punti, cala le combinazioni sul tavolo e chiudi per primo. Da solo o in coppia.",
+      pl: "Otwórz 101 punktami, wyłóż układy na stół i skończ pierwszy. Solo albo w parach.",
+      nl: "Open met 101 punten, leg je combinaties op tafel en ga als eerste uit. Solo of als koppel.",
+      sv: "Öppna med 101 poäng, lägg ut kombinationerna på bordet och gå ut först. Solo eller i par.",
+      ja: "101点で開いて役を場に並べ、先に上がろう。個人戦でもペア戦でも。",
+      ko: "101점으로 등록하고 조합을 내려놓아 먼저 끝내요. 개인전도 팀전도 돼요.",
+    },
+  },
+  {
     id: "golf",
     art: "golf",
     category: "cards",

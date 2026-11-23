@@ -401,7 +401,7 @@ export const GENRES: Genre[] = [
     name: { en: "Dice games", es: "Juegos de dados", pt: "Jogos de dados", tr: "Zar oyunları", fr: "Jeux de dés", de: "Würfelspiele", it: "Giochi di dadi", pl: "Gry w kości", nl: "Dobbelspellen", sv: "Tärningsspel", ja: "サイコロゲーム", ko: "주사위 게임" } },
   { id: "bingo", category: "board", games: ["bingo"],
     name: { en: "Bingo and lotto", es: "Bingo", pt: "Bingo", tr: "Tombala", fr: "Loto et bingo", de: "Bingo und Lotto", it: "Tombola e bingo", pl: "Bingo", nl: "Bingo en lotto", sv: "Bingo och lotto", ja: "ビンゴ・ロト", ko: "빙고와 로또" } },
-  { id: "tiles", category: "board", games: ["dominoes", "okey"],
+  { id: "tiles", category: "board", games: ["dominoes", "okey", "okey101"],
     name: { en: "Tile games", es: "Juegos de fichas", pt: "Jogos de peças", tr: "Taş oyunları", fr: "Jeux de tuiles", de: "Steinspiele", it: "Giochi con le tessere", pl: "Gry z kafelkami", nl: "Steenspellen", sv: "Brickspel", ja: "タイルゲーム", ko: "타일 게임" } },
   { id: "solitaire", category: "cards", games: ["solitaire", "spider", "freecell", "pyramid", "golf", "tripeaks"],
     name: { en: "Solitaire", es: "Solitarios", pt: "Paciências", tr: "Solitaire oyunları", fr: "Réussites", de: "Patiencen", it: "Solitario", pl: "Pasjans", nl: "Patience", sv: "Patiens", ja: "ソリティア", ko: "솔리테어" } },

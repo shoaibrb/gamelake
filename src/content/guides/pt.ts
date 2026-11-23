@@ -2432,6 +2432,38 @@ const pt: GuideSet = {
         ["Isto é o Okey 101?", "Não. Este é o Okey padrão, em que você bate com a mão completa. O Okey 101, em que se abre com jogos que somam 101 pontos, é outro jogo."],
       ],
     },
+    okey101: {
+      intro:
+        "Jogue 101 Okey grátis online, o jogo turco de pedras em que você abre a mão na mesa: 106 pedras, quatro jogadores e uma corrida para baixar tudo. Você joga com Hops, a tartaruga, e seus amigos Pip e Shelly, sozinho ou em duplas (eşli), e ganha o menor total depois da última mão. Abra com sequências e trincas de 101 pontos, ou cinco pares, e continue acrescentando à mesa até esvaziar seu suporte. Escolha Fácil, Médio ou Difícil, ou jogue online com amigos, até quatro pessoas por mesa.",
+      howTo: [
+        "São 106 pedras: de 1 a 13 em vermelho, amarelo, azul e preto, duas de cada, e dois coringas falsos. Uma pedra é virada como indicador; a seguinte da mesma cor é o okey, e os dois okeys são coringas. Os coringas falsos valem como a pedra do okey.",
+        "Quem começa recebe 22 pedras e joga sem comprar; os outros têm 21. Na sua vez compre do meio, ou pegue a pedra que o jogador à sua esquerda acabou de descartar, mas só se for usá-la na mesa nessa mesma rodada.",
+        "Os jogos são sequências (três ou mais pedras seguidas da mesma cor; o 1 só vale embaixo, então 12-13-1 não conta), trincas (três ou quatro do mesmo número em cores diferentes) e pares (duas pedras iguais).",
+        "Para abrir, baixe numa rodada sequências e trincas que somem 101 ou mais (some os números; o coringa vale a pedra que substitui), ou cinco pares. Toque nas pedras, toque em Baixar para pôr cada jogo na sua bandeja e toque em Abrir quando ela mostrar 101.",
+        "Depois de abrir você pode baixar mais jogos do seu tipo e acrescentar pedras a qualquer sequência ou trinca da mesa: toque numa pedra e depois no jogo que brilha. Ninguém acrescenta a pares, e um coringa na mesa fica onde está.",
+        "Termine cada rodada descartando uma pedra. Descartar um coringa, ou uma pedra que encaixa na mesa, custa 101 pontos. Baixe todas as pedras menos uma e descarte a última para vencer a mão: −101 para você, e os outros somam o que sobrou (202 se não abriram). Bater com o okey ou depois de abrir com pares dobra tudo; baixar tudo numa rodada (elden) vale −202.",
+      ],
+      tips: [
+        "Conte antes de abrir: o botão Jogos arruma suas melhores sequências e trincas para você ver quanto falta para 101.",
+        "Pedras altas abrem mais rápido: uma trinca de 13 vale 39 sozinha. Mas pedras altas que sobram na mão são as que mais custam quando alguém bate.",
+        "Guarde o okey para a abertura: ele junta duas metades de uma sequência, e um coringa que sobra na mão custa 101.",
+        "Antes de descartar, olhe a mesa: uma pedra que encaixa em qualquer sequência ou trinca é um erro de 101 pontos. O jogo avisa e pergunta de novo.",
+        "Fique de olho na pedra à sua esquerda. Só dá para pegá-la se você usar na hora, então o melhor momento é quando ela completa sua abertura.",
+        "Abrir com pares é uma aposta: se você bater, dobra os pontos de todos, mas o que sobrar na sua mão também conta em dobro.",
+        "Em duplas, ajude seu time: não descarte para o adversário à sua direita o que os jogos dele precisam.",
+        "Aprendendo? Toque em Me ensine: Hops mostra a pedra a pegar, o jogo a baixar ou a pedra a descartar, e enche sua bandeja quando você pode abrir.",
+      ],
+      faq: [
+        ["Como se joga 101 Okey?", "Cada jogador tem 21 pedras (quem começa, 22). Na sua vez você compra, baixa jogos se puder e descarta uma pedra. Você abre baixando numa rodada sequências e trincas de pelo menos 101 pontos, ou cinco pares; depois pode acrescentar à mesa. Quem baixa tudo menos a pedra que descarta vence a mão, e o menor total vence a partida."],
+        ["Quantos pontos são precisos para abrir no 101?", "101 pontos em sequências e trincas baixadas na mesma rodada, contando o número de cada pedra; o coringa vale a pedra que substitui. Também dá para abrir com cinco pares."],
+        ["Como funciona a pontuação do 101 Okey?", "Quem vence a mão marca −101. Os outros somam os números que sobraram, ou 202 se não abriram. Bater descartando o okey, ou depois de abrir com pares, dobra os pontos; as duas coisas juntas multiplicam por quatro. Descartar um coringa ou uma pedra que encaixa na mesa soma 101 de multa."],
+        ["O que acontece quando o meio acaba?", "A mão termina sem vencedor: cada um soma as pedras que sobraram (em dobro se abriu com pares), e 202 se não abriu."],
+        ["O 13 e o 1 podem ficar juntos numa sequência?", "Não. No 101 Okey o 1 só vale embaixo: 1-2-3 é sequência, 12-13-1 não."],
+        ["O que é o 101 em duplas (eşli)?", "Você e Pip jogam contra Hops e Shelly, sentados frente a frente. Cada um pontua normalmente, o parceiro de quem bateu marca 0 naquela mão e vence a dupla com o menor total."],
+        ["Posso jogar 101 Okey online com amigos?", "Sim. Escolha Online e depois Jogar com um amigo, escolha de 2 a 4 jogadores, individual ou duplas e 3, 5 ou 11 mãos, e envie o link. Os amigos do Hops ocupam os lugares vazios, então sempre há quatro suportes."],
+        ["É a mesma coisa que Okey?", "Não. No Okey comum você bate arrumando 14 pedras no suporte. No 101 você baixa seus jogos na mesa, precisa de 101 pontos para abrir e pontua pelo que sobra: ganha o menor total."],
+      ],
+    },
     golf: {
       intro:
         "Jogue Paciência Golfe grátis online: 35 cartas viradas para cima formam sete colunas, e você as limpa passando cartas para o monte uma acima ou uma abaixo, seja qual for o naipe. Joga-se em nove buracos como no golfe de verdade: cada buraco conta as cartas que sobram, então menos é melhor. Toda mão aqui foi verificada por um solucionador e pode ser limpa. Escolha Fácil, Médio ou Difícil ou jogue o buraco do dia.",

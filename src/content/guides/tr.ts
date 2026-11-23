@@ -2432,6 +2432,38 @@ const tr: GuideSet = {
         ["Bu 101 okey mi?", "Hayır. Bu, eli eksiksiz dizerek bitirdiğin standart okey. Perlerle 101 sayı açarak oynanan 101 okey ayrı bir oyundur."],
       ],
     },
+    okey101: {
+      intro:
+        "101 Okey'i ücretsiz ve indirmeden online oyna: taşlarını masaya açtığın Türk okey oyunu. 106 taş, dört oyuncu ve elindekileri ilk bitirme yarışı. Kaplumbağa Hops ve arkadaşları Pip ile Shelly'ye karşı tekli ya da eşli oynarsın; son elden sonra en düşük toplam kazanır. 101 puanlık seri ve perle ya da beş çiftle elini aç, sonra ıstakan boşalana kadar masaya işle. Kolay, Orta ya da Zor seç veya arkadaşlarınla masada dört kişiye kadar 101 online oyna.",
+      howTo: [
+        "Oyunda 106 taş var: kırmızı, sarı, mavi ve siyahta 1'den 13'e ikişer taş ve iki sahte okey. Bir taş gösterge olarak açılır; aynı renkte bir büyüğü okeydir ve iki okey de joker olur. Sahte okeyler okeyin kendi taşı yerine geçer.",
+        "Başlayan 22 taş alır ve çekmeden oynar; diğerlerinde 21 taş vardır. Sıran gelince ortadaki desteden çek ya da solundaki oyuncunun attığı taşı al; ama yalnızca bu el masada kullanacaksan.",
+        "Perler: seriler (aynı renkte art arda en az üç taş; 1 sadece küçük sayılır, 12-13-1 olmaz), perler (aynı sayının farklı renklerde üç ya da dört taşı) ve çiftler (aynı iki taş).",
+        "Açmak için bir elde 101 puan ya da daha fazla seri ve per indir (sayıları topla; okey yerine geçtiği taş kadar sayılır) ya da beş çift aç. Taşlara dokun, her peri Diz ile açılış tepsine koy, tepside 101 görünce Aç'a bas.",
+        "Açtıktan sonra kendi türünde yeni perler açabilir ve masadaki her seriye ve pere taş işleyebilirsin: bir taşa, sonra parlayan pere dokun. Çiftlere kimse işleyemez; masadaki okey yerinde kalır.",
+        "Her eli bir taş atarak bitir. Okey ya da masaya işlenen bir taş atmak 101 ceza yazar. Son taş hariç hepsini açıp sonuncuyu atan eli bitirir: sana −101, diğerlerine elinde kalan taşların toplamı (hiç açamayana 202). Okey atarak ya da çiftten bitirmek her şeyi ikiye katlar; tek seferde hepsini açmak (elden bitmek) −202 yazar.",
+      ],
+      tips: [
+        "Açmadan önce elini say: Perler düğmesi en iyi seri ve perlerini dizer, 101'e ne kadar yakın olduğunu görürsün.",
+        "Büyük taşlar daha çabuk açar: 13'lerden bir per tek başına 39 eder, 1'lerden üç per sadece 9. Ama biri bitirince elde kalan büyük taşlar en çok yazar.",
+        "Okeyi açılış için sakla. Bir serinin iki parçasını birleştirir; elde kalan okey ise 101 yazar.",
+        "Atmadan önce masaya bak: oradaki bir seriye ya da pere işlenen taş 101'lik bir hatadır. Oyun seni uyarır ve tekrar sorar.",
+        "Solundaki taşı izle. Ancak hemen kullanırsan alabilirsin; en iyisi açılışını tamamladığı zamandır.",
+        "Çiftten açmak kumar gibidir: bitirirsen herkesin puanı ikiye katlanır, ama senin elinde kalan da iki kat yazar.",
+        "Eşli oyunda takımına yardım et: ortağının perlerine yarayan taşları sağındaki rakibe atma.",
+        "Yeni mi öğreniyorsun? Öğret düğmesine bas: Hops alacağın taşı, açacağın peri ya da atacağın taşı gösterir, açabileceğin zaman açılış tepsini doldurur.",
+      ],
+      faq: [
+        ["101 Okey nasıl oynanır?", "Herkesin 21 taşı vardır (başlayanın 22). Sıran gelince çekersin, açabiliyorsan per açarsın ve bir taş atarsın. Bir elde en az 101 puanlık seri ve perle ya da beş çiftle açarsın; sonra masaya taş işleyebilirsin. Attığı son taş hariç her şeyini açan eli bitirir; bütün eller bitince en düşük toplam kazanır."],
+        ["101'de açmak için kaç puan gerekir?", "Aynı elde indirilen seri ve perlerden 101 puan; her taş üzerindeki sayı kadar sayılır, okey yerine geçtiği taş kadar. Bunun yerine beş çiftle de açabilirsin."],
+        ["101 Okey puanı nasıl hesaplanır?", "Eli bitiren −101 yazar. Diğerleri elinde kalan sayıları yazar, hiç açamayan 202. Okey atarak ya da çiftten bitirmek puanları ikiye katlar, ikisi birden dört katına çıkarır. Okey ya da masaya işlenen bir taş atmak 101 ceza ekler."],
+        ["Ortadaki taşlar bitince ne olur?", "El kazanansız biter: herkes elinde kalan taşları yazar (çiftten açtıysa iki katı), hiç açamayan 202 yazar."],
+        ["Seride 13'ten sonra 1 gelir mi?", "Hayır. 101 Okey'de 1 sadece küçük sayılır: 1-2-3 seridir, 12-13-1 değildir."],
+        ["Eşli 101 nedir?", "Sen ve Pip, karşılıklı oturup Hops ve Shelly'ye karşı oynarsınız. Herkes normal puanlanır, eli bitirenin eşi o el 0 yazar ve toplamı düşük olan takım kazanır."],
+        ["Arkadaşlarımla online 101 oynayabilir miyim?", "Evet. Online'ı, sonra Arkadaşınla oyna'yı seç; 2-4 oyuncu, tekli ya da eşli ve 3, 5 ya da 11 el seçip bağlantıyı gönder. Boş yerlerde Hops'un arkadaşları oynar, masada her zaman dört ıstaka olur."],
+        ["Normal okeyle aynı mı?", "Hayır. Normal okeyde 14 taşı elinde dizerek bitirirsin. 101'de perlerini masaya açarsın, açmak için 101 puan gerekir ve kalan taşlarla puanlanırsın; en düşük toplam kazanır."],
+      ],
+    },
     golf: {
       intro:
         "Golf Solitaire'i ücretsiz online oyna: 35 kart yedi sütunda açık durur; kartları, türü ne olursa olsun, açık destedeki karttan bir büyük ya da bir küçükse desteye atarak sütunları temizlersin. Gerçek golf gibi dokuz delikte oynanır: her delik masada bıraktığın kartları sayar, yani az olan iyidir. Buradaki her dağıtım bir çözücüyle kontrol edildi ve temizlenebilir. Kolay, Orta ya da Zor seç ya da günün deliğini oyna.",

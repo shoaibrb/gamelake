@@ -1105,7 +1105,7 @@ export function Okey({ locale }: { locale: Locale }) {
   return (
     <GameShell
       locale={locale}
-      room={{ id: "okey", title: gameName("okey", locale) }}
+      room={{ id: "okey", title: gameName("okey", locale), icon: "/covers/okey.webp" }}
       scene="mahjong"
       modes={modes}
       mode={mode}

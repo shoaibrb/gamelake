@@ -2455,6 +2455,16 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "파클을 무료로: 주사위 여섯 개를 굴리고 운을 시험하며 홉스보다 먼저 10,000점에. 한 폰이나 온라인으로 친구와, 데일리와 알려 줘까지.",
     },
   },
+  okey101: {
+    en: {
+      title: "101 Okey: Play 101 Okey Online Free",
+      description: "Play 101 Okey free: open with 101 points of runs and sets, lay your melds on the table and go out first. Solo or partners, against Hops' bots or online.",
+    },
+    tr: {
+      title: "101 Okey Oyna: Ücretsiz Online 101",
+      description: "101 okey oyna, üyeliksiz ve indirmeden: 101 puanla el aç, perlerini masaya diz, işle ve eli ilk sen bitir. Tekli ya da eşli, bota karşı veya online.",
+    },
+  },
   okey: {
     en: {
       title: "Okey Game: Play Okey Online Free",

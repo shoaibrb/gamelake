@@ -247,6 +247,9 @@
   "src/games/okey/strings.ts": [
    "okeyStrings"
   ],
+  "src/games/okey101/strings.ts": [
+   "okey101Strings"
+  ],
   "src/games/pinball/strings.ts": [
    "pinballStrings"
   ],

@@ -7,7 +7,7 @@ import type { TableSpec } from "./tunes";
 
 export type RoomId =
   | "solitaire" | "spider" | "freecell" | "pyramid" | "tripeaks" | "golf"
-  | "hearts" | "spades" | "batak" | "pinochle" | "belote" | "crazyeights" | "cribbage" | "okey"
+  | "hearts" | "spades" | "batak" | "pinochle" | "belote" | "crazyeights" | "cribbage" | "okey" | "okey101"
   | "scopa" | "briscola" | "tressette" | "scala40" | "burraco" | "machiavelli" | "truco"
   | "klaverjassen" | "toepen" | "plump"
   | "chess" | "checkers" | "backgammon" | "ludo" | "reversi" | "connect4" | "battleship" | "dominoes" | "mancala"
@@ -110,6 +110,11 @@ export const ROOMS: Record<RoomId, { felt: [string, string]; tune?: TableSpec; t
   okey: {
     felt: ["#2a6a62", "#11332f"],
     tune: { key: 45, prog: [[0, "m7"], [1, "maj7"], [10, "m7"], [0, "m7"]], bpm: 84, meter: 4, comp: "kanun", pat: "arp", bass: "pluck", groove: "darbuka", lead: "ney", scale: PHRYGIAN, seed: 149, busy: 0.45, gain: 1.56 },
+  },
+  // 101 Okey: a late Bosphorus café, plum baize
+  okey101: {
+    felt: ["#5a3550", "#2a1626"],
+    tune: { key: 47, prog: [[0, "m7"], [5, "m7"], [1, "maj7"], [7, "7"]], bpm: 96, meter: 4, comp: "saz", pat: "strum", bass: "pluck", groove: "darbuka", lead: "ney", scale: HARMONIC, seed: 173, busy: 0.5, gain: 1.5 },
   },
   // the Italian table
   scopa: {

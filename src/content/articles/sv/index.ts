@@ -1,3 +1,4 @@
+import t_how_to_play_101_okey from "./how-to-play-101-okey";
 import t_categories_game_ideas from "./categories-game-ideas";
 import t_how_to_play_color_lines from "./how-to-play-color-lines";
 import t_how_to_play_color_by_number from "./how-to-play-color-by-number";
@@ -36,6 +37,7 @@ import t_south_american_countries from "./south-american-countries";
 import t_sudoku_when_stuck from "./sudoku-when-stuck";
 
 export const translations: TranslatedArticle[] = [
+  t_how_to_play_101_okey,
   t_online_games_for_couples,
   t_best_starting_words,
   t_castling_en_passant_stalemate,

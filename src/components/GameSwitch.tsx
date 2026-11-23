@@ -112,6 +112,7 @@ const Pinochle = dynamic(() => withSlices(import("@/games/pinochle/Pinochle")).t
 const Farkle = dynamic(() => withSlices(import("@/games/farkle/Farkle")).then((m) => m.Farkle));
 const Yatzy = dynamic(() => withSlices(import("@/games/yatzy/Yatzy")).then((m) => m.Yatzy));
 const Okey = dynamic(() => withSlices(import("@/games/okey/Okey")).then((m) => m.Okey));
+const Okey101 = dynamic(() => withSlices(import("@/games/okey101/Okey101")).then((m) => m.Okey101));
 const Pyramid = dynamic(() => withSlices(import("@/games/pyramid/Pyramid")).then((m) => m.Pyramid));
 const ChineseCheckers = dynamic(() => withSlices(import("@/games/chinesecheckers/ChineseCheckers")).then((m) => m.ChineseCheckers));
 const DotsAndBoxes = dynamic(() => withSlices(import("@/games/dotsandboxes/DotsAndBoxes")).then((m) => m.DotsAndBoxes));
@@ -378,6 +379,8 @@ export function GameSwitch({ id, locale, v, deck, fallback }: { id: string; loca
         <Farkle locale={locale} />
       ) : id === "okey" ? (
         <Okey locale={locale} />
+      ) : id === "okey101" ? (
+        <Okey101 locale={locale} />
       ) : id === "golf" ? (
         <Golf locale={locale} />
       ) : id === "tripeaks" ? (

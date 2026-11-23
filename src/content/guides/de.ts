@@ -2432,6 +2432,38 @@ const de: GuideSet = {
         ["Ist das 101 Okey?", "Nein. Das ist das normale Okey, bei dem du mit einer vollständigen Hand beendest. 101 Okey, bei dem man mit Kombinationen im Wert von 101 Punkten auslegt, ist ein anderes Spiel."],
       ],
     },
+    okey101: {
+      intro:
+        "Spiel 101 Okey kostenlos online, das türkische Steinspiel, bei dem du deine Hand auf dem Tisch eröffnest: 106 Steine, vier Spieler und ein Rennen, alles abzulegen. Du spielst mit Hops der Schildkröte und seinen Freunden Pip und Shelly, allein oder zu zweit (eşli), und nach der letzten Runde gewinnt die niedrigste Summe. Eröffne mit Reihen und Gruppen im Wert von 101 Punkten oder fünf Paaren und leg danach am Tisch an, bis deine Bank leer ist. Wähl Leicht, Mittel oder Schwer oder spiel online mit Freunden, bis zu vier an einem Tisch.",
+      howTo: [
+        "Es gibt 106 Steine: 1 bis 13 in Rot, Gelb, Blau und Schwarz, je zweimal, dazu zwei falsche Joker. Ein Stein wird als Anzeiger aufgedeckt; der nächsthöhere in seiner Farbe ist das Okey, und beide Okeys sind Joker. Die falschen Joker zählen als der Okey-Stein selbst.",
+        "Wer beginnt, bekommt 22 Steine und spielt ohne zu ziehen; alle anderen haben 21. Bist du dran, ziehst du aus der Mitte oder nimmst den Stein, den der Spieler links von dir gerade abgeworfen hat, aber nur, wenn du ihn in diesem Zug auslegst.",
+        "Kombinationen sind Reihen (mindestens drei Steine einer Farbe in Folge; die 1 ist nur unten, 12-13-1 zählt nicht), Gruppen (drei oder vier einer Zahl in verschiedenen Farben) und Paare (zwei gleiche Steine).",
+        "Zum Eröffnen legst du in einem Zug Reihen und Gruppen mit mindestens 101 Punkten aus (die Zahlen zusammengezählt; ein Joker zählt wie der Stein, den er ersetzt) oder fünf Paare. Tipp Steine an, leg jede Kombination mit Auslegen in deine Ablage und tipp Eröffnen, wenn sie 101 zeigt.",
+        "Wer eröffnet hat, legt weitere Kombinationen seiner Art aus und legt an jede Reihe oder Gruppe auf dem Tisch an: Stein antippen, dann die leuchtende Kombination. An Paare legt niemand an, und ein Joker auf dem Tisch bleibt liegen.",
+        "Jeder Zug endet mit einem abgeworfenen Stein. Einen Joker oder einen Stein abzuwerfen, der an den Tisch passt, kostet 101 Punkte. Leg alle Steine bis auf einen aus und wirf den letzten ab, um die Runde zu gewinnen: −101 für dich, alle anderen zählen ihre Reststeine (202, wer nicht eröffnet hat). Mit dem Okey oder nach einer Paar-Eröffnung zu beenden verdoppelt alles; alles in einem Zug (elden) bringt −202.",
+      ],
+      tips: [
+        "Zähl vor dem Eröffnen: Der Knopf Kombis sortiert deine besten Reihen und Gruppen, so siehst du, wie viel bis 101 fehlt.",
+        "Hohe Steine eröffnen schneller: Eine Gruppe aus 13ern ist allein 39 wert. Übrig bleibende hohe Steine kosten aber am meisten, wenn jemand fertig wird.",
+        "Heb das Okey für die Eröffnung auf: Es verbindet zwei halbe Reihen, und ein Joker, der in der Hand bleibt, kostet 101.",
+        "Schau vor dem Abwerfen auf den Tisch: Ein Stein, der an eine Reihe oder Gruppe passt, ist ein 101-Punkte-Fehler. Das Spiel warnt dich und fragt nochmal.",
+        "Achte auf den Stein links von dir. Du darfst ihn nur nehmen, wenn du ihn sofort auslegst, am besten, wenn er deine Eröffnung vollmacht.",
+        "Mit Paaren zu eröffnen ist ein Wagnis: Wirst du fertig, zahlen alle doppelt, aber was in deiner Hand bleibt, zählt auch doppelt.",
+        "Zu zweit hilfst du dem Team: Wirf dem Gegner rechts von dir nicht zu, was seine Kombinationen brauchen.",
+        "Am Lernen? Tipp Zeig's mir: Hops zeigt dir den Stein zum Nehmen, die Kombination zum Auslegen oder den Stein zum Abwerfen und füllt deine Ablage, wenn du eröffnen kannst.",
+      ],
+      faq: [
+        ["Wie spielt man 101 Okey?", "Jeder hat 21 Steine (wer beginnt, 22). Bist du dran, ziehst du, legst aus, wenn du kannst, und wirfst einen Stein ab. Du eröffnest, indem du in einem Zug Reihen und Gruppen mit mindestens 101 Punkten oder fünf Paare auslegst; danach darfst du am Tisch anlegen. Wer alles bis auf den abgeworfenen Stein auslegt, gewinnt die Runde, und die niedrigste Summe gewinnt das Spiel."],
+        ["Wie viele Punkte braucht man zum Eröffnen?", "101 Punkte aus Reihen und Gruppen, die im selben Zug ausgelegt werden, gezählt nach der Zahl jedes Steins; ein Joker zählt wie der ersetzte Stein. Alternativ eröffnest du mit fünf Paaren."],
+        ["Wie wird bei 101 Okey gezählt?", "Der Rundensieger schreibt −101. Alle anderen schreiben die Zahlen ihrer Reststeine, oder 202, wenn sie nicht eröffnet haben. Mit dem Okey abzuschließen oder nach einer Paar-Eröffnung verdoppelt die Punkte, beides zusammen vervierfacht sie. Einen Joker oder einen passenden Stein abzuwerfen bringt 101 Strafpunkte."],
+        ["Was passiert, wenn die Mitte leer ist?", "Die Runde endet ohne Sieger: Jeder schreibt seine Reststeine (doppelt nach einer Paar-Eröffnung), 202, wer nicht eröffnet hat."],
+        ["Darf auf die 13 eine 1 folgen?", "Nein. Bei 101 Okey ist die 1 nur unten: 1-2-3 ist eine Reihe, 12-13-1 nicht."],
+        ["Was ist 101 zu zweit (eşli)?", "Du und Pip spielt gegen Hops und Shelly und sitzt euch gegenüber. Jeder wird wie gewohnt gezählt, der Partner des Rundensiegers schreibt 0, und das Team mit der niedrigeren Summe gewinnt."],
+        ["Kann ich 101 Okey online mit Freunden spielen?", "Ja. Wähl Online und dann Mit Freund spielen, 2 bis 4 Spieler, einzeln oder zu zweit und 3, 5 oder 11 Runden, und schick den Link. Hops' Freunde spielen die freien Plätze, also gibt es immer vier Bänke."],
+        ["Ist das dasselbe wie Okey?", "Nein. Beim normalen Okey beendest du, indem du 14 Steine auf deiner Bank ordnest. Bei 101 legst du deine Kombinationen auf den Tisch, brauchst 101 Punkte zum Eröffnen und zählst, was übrig bleibt: Die niedrigste Summe gewinnt."],
+      ],
+    },
     golf: {
       intro:
         "Spiel Golf-Solitär kostenlos online: 35 offene Karten liegen in sieben Spalten, und du räumst sie ab, indem du Karten einen Rang höher oder niedriger auf den Ablagestapel legst, egal welche Farbe. Gespielt wird über neun Löcher wie beim echten Golf: Jedes Loch zählt die Karten, die liegen bleiben, also ist weniger besser. Jedes Spiel hier wurde von einem Löser geprüft und lässt sich abräumen. Wähle Leicht, Mittel oder Schwer oder spiel das Loch des Tages.",

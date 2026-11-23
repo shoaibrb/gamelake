@@ -2432,6 +2432,38 @@ const sv: GuideSet = {
         ["Är det här 101 Okey?", "Nej. Det här är vanlig Okey, där du går ut med en komplett hand. 101 Okey, där du öppnar med set värda 101 poäng, är ett annat spel."],
       ],
     },
+    okey101: {
+      intro:
+        "Spela 101 Okey gratis online, det turkiska brickspelet där du öppnar handen på bordet: 106 brickor, fyra spelare och en kapplöpning om att lägga ut allt. Du spelar med sköldpaddan Hops och hans vänner Pip och Shelly, ensam eller i par (eşli), och efter sista given vinner lägst summa. Öppna med serier och grupper värda 101 poäng, eller fem par, och lägg sedan till på bordet tills ditt ställ är tomt. Välj Lätt, Medel eller Svår, eller spela online med vänner, upp till fyra vid ett bord.",
+      howTo: [
+        "Det finns 106 brickor: 1 till 13 i rött, gult, blått och svart, två av varje, och två falska jokrar. En bricka vänds upp som visare; nästa i dess färg är okey, och båda okey är jokrar. De falska jokrarna räknas som själva okey-brickan.",
+        "Den som börjar får 22 brickor och spelar utan att dra; alla andra har 21. På din tur drar du från mitten, eller tar brickan som spelaren till vänster just slängde, men bara om du lägger den på bordet samma drag.",
+        "Kombinationer är serier (minst tre brickor i följd i en färg; 1 räknas bara lågt, så 12-13-1 gäller inte), grupper (tre eller fyra av samma tal i olika färger) och par (två likadana brickor).",
+        "För att öppna lägger du på ett drag serier och grupper värda 101 eller mer (lägg ihop talen; en joker räknas som brickan den ersätter), eller fem par. Tryck på brickorna, Lägg ut för att lägga varje kombination i din bricka och Öppna när den visar 101.",
+        "När du har öppnat får du lägga fler kombinationer av ditt slag och lägga till brickor på varje serie eller grupp på bordet: tryck på en bricka, sedan på den lysande kombinationen. Ingen lägger till på par, och en joker på bordet ligger kvar.",
+        "Varje drag slutar med att du slänger en bricka. Att slänga en joker, eller en bricka som passar på bordet, kostar 101 poäng. Lägg ut allt utom en och släng den sista för att vinna given: −101 till dig, alla andra räknar det de har kvar (202 om de aldrig öppnade). Att gå ut med okey eller efter en paröppning dubblar allt; allt på ett drag (elden) ger −202.",
+      ],
+      tips: [
+        "Räkna innan du öppnar: knappen Kombos lägger fram dina bästa serier och grupper så att du ser hur mycket som fattas till 101.",
+        "Höga brickor öppnar snabbare: en grupp 13:or är värd 39 ensam. Men höga brickor som blir kvar kostar mest när någon går ut.",
+        "Spara okey till öppningen: den binder ihop två halva serier, och en joker kvar i handen kostar 101.",
+        "Titta på bordet innan du slänger: en bricka som passar på en serie eller grupp är ett misstag värt 101 poäng. Spelet varnar och frågar igen.",
+        "Håll koll på brickan till vänster. Du får bara ta den om du använder den direkt, bäst när den fyller ut din öppning.",
+        "Att öppna med par är ett vågspel: går du ut betalar alla dubbelt, men det som blir kvar i din hand räknas också dubbelt.",
+        "I par hjälper du laget: släng inte till motståndaren till höger det hans kombinationer behöver.",
+        "Lär du dig? Tryck Lär mig: Hops visar brickan att ta, kombinationen att lägga ut eller brickan att slänga, och fyller din bricka när du kan öppna.",
+      ],
+      faq: [
+        ["Hur spelar man 101 Okey?", "Alla har 21 brickor (den som börjar 22). På din tur drar du, lägger ut om du kan och slänger en bricka. Du öppnar genom att på ett drag lägga serier och grupper värda minst 101 poäng, eller fem par; sedan får du lägga till på bordet. Den som lägger ut allt utom brickan den slänger vinner given, och lägst summa vinner spelet."],
+        ["Hur många poäng behövs för att öppna?", "101 poäng från serier och grupper som läggs på samma drag, räknat efter talet på varje bricka; en joker räknas som brickan den ersätter. Du kan också öppna med fem par."],
+        ["Hur räknas poängen i 101 Okey?", "Vinnaren av given skriver −101. Alla andra skriver talen de har kvar, eller 202 om de inte öppnade. Att gå ut genom att slänga okey, eller efter en paröppning, dubblar poängen; båda samtidigt ger fyra gånger. Att slänga en joker eller en bricka som passar på bordet ger 101 straffpoäng."],
+        ["Vad händer när mitten tar slut?", "Given slutar utan vinnare: alla räknar sina brickor (dubbelt efter en paröppning), och 202 den som inte öppnade."],
+        ["Får 13 och 1 vara i samma serie?", "Nej. I 101 Okey räknas 1 bara lågt: 1-2-3 är en serie, 12-13-1 är det inte."],
+        ["Vad är 101 i par (eşli)?", "Du och Pip spelar mot Hops och Shelly och sitter mittemot varandra. Alla räknas som vanligt, vinnarens partner skriver 0 den given, och laget med lägst summa vinner."],
+        ["Kan jag spela 101 Okey online med vänner?", "Ja. Välj Online och sedan Spela med en vän, 2 till 4 spelare, solo eller par och 3, 5 eller 11 givar, och skicka länken. Hops vänner spelar de tomma platserna, så det finns alltid fyra ställ."],
+        ["Är det samma som Okey?", "Nej. I vanlig Okey går du ut genom att ordna 14 brickor i ditt ställ. I 101 lägger du kombinationerna på bordet, behöver 101 poäng för att öppna och räknar det som blir kvar: lägst summa vinner."],
+      ],
+    },
     golf: {
       intro:
         "Spela Golfpatiens gratis i webbläsaren: 35 kort ligger uppvända i sju kolumner, och du rensar dem genom att flytta kort till högen när de är en rang högre eller lägre, oavsett färg. Det spelas över nio hål som riktig golf: varje hål ger poäng för korten du lämnar kvar, så lägre är bättre. Varje giv här har kontrollerats av en lösare och går att klara. Välj Lätt, Medel eller Svår, eller spela dagens hål.",

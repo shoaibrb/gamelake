@@ -64,6 +64,7 @@ import { chinesecheckers } from "./chinesecheckers";
 import { batak } from "./batak";
 import { farkle } from "./farkle";
 import { okey } from "./okey";
+import { okey101 } from "./okey101";
 import { wordladder } from "./wordladder";
 import { backgammon } from "./backgammon";
 import { pool } from "./pool";
@@ -163,6 +164,7 @@ export const PLUGINS: Record<TableGame, Plugin> = {
   batak,
   farkle,
   okey,
+  okey101,
   wordladder,
   backgammon,
   pool,

@@ -2432,6 +2432,38 @@ const fr: GuideSet = {
         ["Est-ce l'Okey 101 ?", "Non. C'est l'Okey standard, où l'on termine avec une main complète. L'Okey 101, où l'on ouvre avec des combinaisons valant 101 points, est un autre jeu."],
       ],
     },
+    okey101: {
+      intro:
+        "Jouez gratuitement au 101 Okey en ligne, le jeu de tuiles turc où l'on ouvre sa main sur la table : 106 tuiles, quatre joueurs et une course pour tout poser. Vous jouez avec Hops la tortue et ses amis Pip et Shelly, en solo ou en équipe (eşli), et le total le plus bas après la dernière manche gagne. Ouvrez avec des suites et des séries de 101 points, ou cinq paires, puis complétez la table jusqu'à vider votre chevalet. Choisissez Facile, Moyen ou Difficile, ou jouez en ligne entre amis, jusqu'à quatre par table.",
+      howTo: [
+        "Il y a 106 tuiles : de 1 à 13 en rouge, jaune, bleu et noir, deux de chaque, plus deux faux jokers. Une tuile est retournée comme indicateur ; la suivante de sa couleur est l'okey, et les deux okeys sont des jokers. Les faux jokers valent la tuile de l'okey.",
+        "Celui qui commence reçoit 22 tuiles et joue sans piocher ; les autres en ont 21. À votre tour, piochez au centre, ou prenez la tuile que le joueur à votre gauche vient de jeter, mais seulement si vous la posez sur la table ce tour-ci.",
+        "Les combinaisons sont les suites (au moins trois tuiles qui se suivent dans une couleur ; le 1 est seulement en bas, donc 12-13-1 ne compte pas), les séries (trois ou quatre d'un même nombre en couleurs différentes) et les paires (deux tuiles identiques).",
+        "Pour ouvrir, posez en un tour des suites et des séries d'au moins 101 points (additionnez les nombres ; un joker vaut la tuile qu'il remplace), ou cinq paires. Touchez les tuiles, Poser pour mettre chaque combinaison dans votre plateau, puis Ouvrir quand il affiche 101.",
+        "Une fois ouvert, vous pouvez poser d'autres combinaisons de votre type et ajouter des tuiles à toute suite ou série de la table : touchez une tuile, puis la combinaison qui brille. Personne n'ajoute aux paires, et un joker posé reste à sa place.",
+        "Finissez chaque tour en défaussant une tuile. Défausser un joker, ou une tuile qui va sur la table, coûte 101 points. Posez toutes vos tuiles sauf une et jetez la dernière pour gagner la manche : −101 pour vous, les autres comptent ce qui leur reste (202 s'ils n'ont pas ouvert). Finir avec l'okey ou après une ouverture par paires double tout ; tout poser en un tour (elden) vaut −202.",
+      ],
+      tips: [
+        "Comptez avant d'ouvrir : le bouton Combis range vos meilleures suites et séries pour voir combien il manque jusqu'à 101.",
+        "Les tuiles hautes ouvrent plus vite : une série de 13 vaut 39 à elle seule. Mais ce sont aussi celles qui coûtent le plus si quelqu'un finit.",
+        "Gardez l'okey pour l'ouverture : il relie deux morceaux de suite, et un joker resté en main coûte 101.",
+        "Avant de défausser, regardez la table : une tuile qui complète une suite ou une série est une erreur à 101 points. Le jeu vous prévient et redemande.",
+        "Surveillez la tuile à votre gauche. On ne peut la prendre que pour la poser tout de suite : idéal quand elle complète votre ouverture.",
+        "Ouvrir par paires est un pari : si vous finissez, tout le monde paie double, mais ce qui reste dans votre main compte double aussi.",
+        "En équipe, aidez votre camp : ne jetez pas à l'adversaire de droite ce dont ses combinaisons ont besoin.",
+        "Vous apprenez ? Touchez Apprends-moi : Hops montre la tuile à prendre, la combinaison à poser ou la tuile à jeter, et remplit votre plateau quand vous pouvez ouvrir.",
+      ],
+      faq: [
+        ["Comment jouer au 101 Okey ?", "Chaque joueur a 21 tuiles (22 pour celui qui commence). À votre tour, vous piochez, posez des combinaisons si vous pouvez et défaussez une tuile. Vous ouvrez en posant en un tour des suites et séries d'au moins 101 points, ou cinq paires ; ensuite vous complétez la table. Celui qui pose tout sauf la tuile qu'il jette gagne la manche, et le total le plus bas gagne la partie."],
+        ["Combien de points faut-il pour ouvrir au 101 ?", "101 points de suites et séries posées dans le même tour, en comptant le nombre de chaque tuile ; un joker vaut la tuile qu'il remplace. On peut aussi ouvrir avec cinq paires."],
+        ["Comment compter les points au 101 Okey ?", "Le gagnant de la manche marque −101. Les autres comptent les nombres qu'il leur reste, ou 202 s'ils n'ont pas ouvert. Finir en jetant l'okey, ou après une ouverture par paires, double les points ; les deux à la fois les multiplient par quatre. Jeter un joker ou une tuile qui va sur la table ajoute 101 de pénalité."],
+        ["Que se passe-t-il quand le centre est vide ?", "La manche s'arrête sans gagnant : chacun compte ses tuiles restantes (le double après une ouverture par paires), et 202 s'il n'a pas ouvert."],
+        ["Le 13 et le 1 peuvent-ils se suivre ?", "Non. Au 101 Okey, le 1 est seulement en bas : 1-2-3 est une suite, 12-13-1 non."],
+        ["Qu'est-ce que le 101 en équipe (eşli) ?", "Pip et vous jouez contre Hops et Shelly, assis face à face. Chacun marque comme d'habitude, le partenaire du gagnant marque 0 pour la manche, et l'équipe au total le plus bas gagne."],
+        ["Peut-on jouer au 101 Okey en ligne entre amis ?", "Oui. Choisissez En ligne puis Jouer avec un ami, de 2 à 4 joueurs, en solo ou en équipe, en 3, 5 ou 11 manches, et envoyez le lien. Les amis de Hops prennent les places libres : il y a toujours quatre chevalets."],
+        ["Est-ce la même chose que l'Okey ?", "Non. À l'Okey classique, on finit en rangeant 14 tuiles sur son chevalet. Au 101, on pose ses combinaisons sur la table, il faut 101 points pour ouvrir et on compte ce qui reste : le total le plus bas gagne."],
+      ],
+    },
     golf: {
       intro:
         "Jouez au Solitaire Golf gratuitement en ligne : 35 cartes visibles forment sept colonnes, et vous les videz en posant sur la défausse des cartes d'un rang au-dessus ou en dessous, quelle que soit la couleur. On joue sur neuf trous comme au vrai golf : chaque trou compte les cartes que vous laissez, donc moins, c'est mieux. Chaque donne ici a été vérifiée par un solveur et peut être vidée. Choisissez Facile, Moyen ou Difficile ou jouez le trou du jour.",

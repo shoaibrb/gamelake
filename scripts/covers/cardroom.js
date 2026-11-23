@@ -149,7 +149,7 @@
     solitaire: ["#2a7350", "#173f2c"], spider: ["#3a4790", "#1b2050"], freecell: ["#2a6f76", "#123a3f"], pyramid: ["#9a5233", "#4a2212"],
     tripeaks: ["#3f6585", "#1b3247"], golf: ["#6a7b30", "#30380f"], hearts: ["#7a2a3a", "#3e121c"], spades: ["#2b4170", "#121d38"],
     batak: ["#8a2a24", "#40100c"], pinochle: ["#2f5a3d", "#14301d"], belote: ["#2b5a86", "#112a44"], crazyeights: ["#5a2f72", "#28123a"],
-    cribbage: ["#46603a", "#1f2f18"], okey: ["#2a6a62", "#11332f"], scopa: ["#666230", "#2f2d10"], briscola: ["#9a4a30", "#461c0f"],
+    cribbage: ["#46603a", "#1f2f18"], okey: ["#2a6a62", "#11332f"], okey101: ["#5a3550", "#2a1626"], scopa: ["#666230", "#2f2d10"], briscola: ["#9a4a30", "#461c0f"],
     tressette: ["#6a2438", "#2e0c18"], scala40: ["#36573f", "#16281b"], burraco: ["#296778", "#0f303a"], machiavelli: ["#8a6a2a", "#3d2c0c"],
     truco: ["#4f6a2c", "#222f10"], klaverjassen: ["#2f6a42", "#13311d"], toepen: ["#7a4e2a", "#36210e"], plump: ["#4d6a86", "#1e2c3c"],
   };
@@ -345,6 +345,38 @@
     [["11", "b"], ["12", "b"], ["13", "b"]].forEach(([nn, c], i) => (o += tileAt(42 + i * 38, 260, nn, c)));
     [["2", "k"], ["7", "y"]].forEach(([nn, c], i) => (o += tileAt(206 + i * 38, 260, nn, c, i === 1)));
     return scene(K, F.okey, o, { light: [200, 120] });
+  };
+  // 101 Okey: plum baize with opened melds laid out and a brass "101" counter, your rack in front with a set ready to lay
+  C.okey101 = () => {
+    const K = kit();
+    let o = "";
+    const COL = { r: "#C0332B", k: "#17161B", b: "#2560A8", y: "#D99A1A" };
+    const tileAt = (x, y, num, c, glow, w = 30) => {
+      const h = Math.round(w * 1.42);
+      return `<g filter="url(#${K.shadow})">${glow ? `<rect x="${x - 5}" y="${y - 5}" width="${w + 10}" height="${h + 10}" rx="8" fill="#FFD98A" opacity=".75" filter="url(#${K.glow})"/>` : ""}` +
+        `<rect x="${x}" y="${y + 3}" width="${w}" height="${h}" rx="5" fill="#CDBE97"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="url(#${K.paper})"/>` +
+        `<text x="${x + w / 2}" y="${y + h * 0.4}" text-anchor="middle" dominant-baseline="central" font-family="Bric" font-weight="800" font-size="${R(w * 0.6)}" fill="${COL[c]}">${num}</text>` +
+        `<circle cx="${x + w / 2}" cy="${y + h * 0.78}" r="${R(w * 0.1)}" fill="${COL[c]}"/></g>`;
+    };
+    const meld = (x, y, ts, w) => ts.map(([nn, c], i) => tileAt(x + i * (w + 3), y, nn, c, false, w)).join("");
+    // opened melds on the table
+    o += meld(56, 52, [["10", "r"], ["11", "r"], ["12", "r"], ["13", "r"]], 26);
+    o += meld(210, 52, [["12", "k"], ["12", "b"], ["12", "y"]], 26);
+    o += meld(56, 112, [["7", "b"], ["8", "b"], ["9", "b"]], 26);
+    o += meld(176, 112, [["13", "y"], ["13", "k"], ["13", "b"]], 26);
+    // the brass counter
+    o += `<g filter="url(#${K.shadow})"><rect x="292" y="110" width="66" height="44" rx="10" fill="#2A1626" stroke="${BRASS}" stroke-width="2.5"/>` +
+      `<text x="325" y="133" text-anchor="middle" dominant-baseline="central" font-family="Bric" font-weight="800" font-size="24" fill="${BRASS}">101</text></g>`;
+    // the rack
+    const rw = id("rw");
+    o += `<defs><linearGradient id="${rw}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C08A52"/><stop offset="1" stop-color="#6E3F1C"/></linearGradient></defs>`;
+    o += `<g filter="url(#${K.shadow})"><rect x="22" y="200" width="356" height="128" rx="12" fill="url(#${rw})"/><rect x="22" y="263" width="356" height="5" fill="#3A2410" opacity=".45"/><rect x="22" y="322" width="356" height="6" rx="3" fill="#3A2410" opacity=".35"/></g>`;
+    [["9", "r"], ["9", "y"], ["9", "k"]].forEach(([nn, c], i) => (o += tileAt(34 + i * 34, 206, nn, c, true)));
+    [["3", "b"], ["4", "b"], ["5", "b"], ["6", "b"]].forEach(([nn, c], i) => (o += tileAt(156 + i * 34, 206, nn, c)));
+    [["2", "k"], ["2", "k"]].forEach(([nn, c], i) => (o += tileAt(34 + i * 34, 270, nn, c)));
+    [["11", "y"], ["5", "r"], ["8", "k"]].forEach(([nn, c], i) => (o += tileAt(122 + i * 34, 270, nn, c)));
+    o += tileAt(258, 270, "1", "y");
+    return scene(K, F.okey101, o, { light: [200, 110] });
   };
   /* Italian and Spanish cards: covers.js's itCard3 / spCard / itBack (with their own thick edges). */
   const IT = (x, y, w, s, nn, rot = 0, glow = null) => itCard3(x, y, w, s, nn, rot, glow, 6);

@@ -2433,6 +2433,38 @@ const es: GuideSet = {
         ["¿Es esto el Okey 101?", "No. Este es el Okey normal, en el que cierras con la mano completa. El Okey 101, en el que abres con combinaciones que suman 101 puntos, es otro juego."],
       ],
     },
+    okey101: {
+      intro:
+        "Juega gratis al 101 Okey online, el juego turco de fichas en el que abres tu mano sobre la mesa: 106 fichas, cuatro jugadores y una carrera por bajarlo todo. Juegas con Hops la tortuga y sus amigos Pip y Shelly, en solitario o en parejas (eşli), y gana el total más bajo tras la última mano. Abre con escaleras y grupos de 101 puntos, o cinco parejas, y sigue añadiendo a la mesa hasta vaciar tu atril. Elige Fácil, Medio o Difícil, o juega online con amigos, hasta cuatro personas por mesa.",
+      howTo: [
+        "Hay 106 fichas: del 1 al 13 en rojo, amarillo, azul y negro, dos de cada, y dos comodines falsos. Se da la vuelta a una ficha como indicador; la siguiente de su color es el okey, y los dos okeys son comodines. Los comodines falsos valen como la ficha del okey.",
+        "Quien empieza recibe 22 fichas y juega sin robar; los demás tienen 21. En tu turno roba del centro, o toma la ficha que acaba de descartar el jugador de tu izquierda, pero solo si la usas en la mesa ese mismo turno.",
+        "Las combinaciones son escaleras (tres o más fichas seguidas de un color; el 1 solo va abajo, así que 12-13-1 no vale), grupos (tres o cuatro del mismo número en colores distintos) y parejas (dos fichas iguales).",
+        "Para abrir, baja en un turno escaleras y grupos que sumen 101 o más (suma los números; un comodín vale lo que sustituye), o cinco parejas. Toca las fichas, pulsa Bajar para llevar cada combinación a tu bandeja y pulsa Abrir cuando marque 101.",
+        "Ya abierto, puedes bajar más combinaciones de tu tipo y añadir fichas a cualquier escalera o grupo de la mesa: toca una ficha y luego la combinación que brilla. Nadie añade a las parejas, y un comodín en la mesa se queda donde está.",
+        "Termina cada turno descartando una ficha. Descartar un comodín, o una ficha que encaja en la mesa, cuesta 101 puntos. Baja todas tus fichas menos una y descarta la última para ganar la mano: −101 para ti, y los demás suman lo que les queda (202 si no abrieron). Terminar con el okey o tras abrir con parejas lo duplica; bajarlo todo en un turno (elden) vale −202.",
+      ],
+      tips: [
+        "Cuenta antes de abrir: el botón Combis ordena tus mejores escaleras y grupos para que veas cuánto te falta para 101.",
+        "Las fichas altas abren antes: un grupo de 13 vale 39 por sí solo. Pero las fichas altas que te quedan son las que más cuestan cuando alguien termina.",
+        "Guarda el okey para la apertura: une dos medias escaleras, y un comodín en la mano al final cuesta 101.",
+        "Antes de descartar, mira la mesa: una ficha que encaja en cualquier escalera o grupo es un error de 101 puntos. El juego te avisa y vuelve a preguntar.",
+        "Vigila la ficha de tu izquierda. Solo puedes tomarla si la usas enseguida, así que lo mejor es cuando completa tu apertura.",
+        "Abrir con parejas es una apuesta: si terminas, duplicas los puntos de todos, pero lo que te quede en la mano también cuenta doble.",
+        "En parejas, ayuda a tu equipo: no descartes al rival de tu derecha lo que necesitan sus combinaciones.",
+        "¿Aprendiendo? Pulsa Enséñame: Hops te señala la ficha que tomar, la combinación que bajar o la ficha que descartar, y llena tu bandeja cuando puedes abrir.",
+      ],
+      faq: [
+        ["¿Cómo se juega al 101 Okey?", "Cada jugador tiene 21 fichas (quien empieza, 22). En tu turno robas, bajas combinaciones si puedes y descartas una ficha. Abres bajando en un turno escaleras y grupos de al menos 101 puntos, o cinco parejas; después puedes añadir a la mesa. Quien baja todo salvo la ficha que descarta gana la mano, y gana la partida el total más bajo."],
+        ["¿Cuántos puntos hacen falta para abrir en el 101?", "101 puntos en escaleras y grupos bajados en el mismo turno, contando el número de cada ficha; un comodín vale lo que sustituye. También puedes abrir con cinco parejas."],
+        ["¿Cómo se puntúa el 101 Okey?", "Quien gana la mano se anota −101. Los demás suman los números que les quedan, o 202 si no abrieron. Terminar descartando el okey, o tras abrir con parejas, duplica los puntos; las dos cosas a la vez los multiplican por cuatro. Descartar un comodín o una ficha que encaja en la mesa suma 101 de castigo."],
+        ["¿Qué pasa cuando se acaba el centro?", "La mano termina sin ganador: cada uno suma las fichas que le quedan (el doble si abrió con parejas), y 202 si no abrió."],
+        ["¿El 13 y el 1 pueden ir juntos en una escalera?", "No. En el 101 Okey el 1 solo va abajo: 1-2-3 es escalera, 12-13-1 no."],
+        ["¿Qué es el 101 en parejas (eşli)?", "Pip y tú jugáis contra Hops y Shelly, sentados frente a frente. Cada jugador puntúa como siempre, la pareja de quien gana la mano se anota 0 y gana el equipo con menor total."],
+        ["¿Puedo jugar al 101 Okey online con amigos?", "Sí. Elige Online y luego Jugar con un amigo, escoge de 2 a 4 jugadores, individual o parejas y 3, 5 u 11 manos, y envía el enlace. Los amigos de Hops ocupan los sitios libres, así que siempre hay cuatro atriles."],
+        ["¿Es lo mismo que el Okey?", "No. En el Okey normal terminas ordenando 14 fichas en tu atril. En el 101 bajas tus combinaciones a la mesa, necesitas 101 puntos para abrir y puntúas por lo que te queda: gana el total más bajo."],
+      ],
+    },
     golf: {
       intro:
         "Juega al Solitario Golf gratis online: 35 cartas boca arriba forman siete columnas, y las despejas pasando cartas al montón una más alta o una más baja, sin importar el palo. Se juega a nueve hoyos como el golf de verdad: cada hoyo puntúa las cartas que dejas, así que menos es mejor. Todos los repartos están comprobados por un solucionador y se pueden despejar. Elige Fácil, Medio o Difícil o juega el hoyo del día.",

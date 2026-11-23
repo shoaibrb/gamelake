@@ -89,6 +89,7 @@ export const GAME_INDEX: Record<string, { c: Category; n: readonly string[] }> =
   "batak": { c: "cards", n: ["Batak","Batak","Batak","Batak","Batak","Batak","Batak","Batak","Batak","Batak","バタク","바탁"] },
   "farkle": { c: "board", n: ["Farkle","Farkle","Farkle","Farkle","Farkle","Farkle","Farkle","Farkle","Farkle","Farkle","ファークル","파클"] },
   "okey": { c: "board", n: ["Okey","Okey","Okey","Okey","Okey","Okey","Okey","Okey","Okey","Okey","オーケイ","오케이"] },
+  "okey101": { c: "board", n: ["101 Okey","101 Okey","101 Okey","101 Okey","101 Okey","101 Okey","101 Okey","101 Okey","101 Okey","101 Okey","101オーケイ","101 오케이"] },
   "golf": { c: "cards", n: ["Golf Solitaire","Solitario Golf","Paciência Golfe","Golf Solitaire","Solitaire Golf","Golf-Solitär","Pasjans Golf","Solitario Golf","Golf patience","Golfpatiens","ゴルフソリティア","골프 솔리테어"] },
   "tripeaks": { c: "cards", n: ["TriPeaks Solitaire","Solitario TriPeaks","Paciência TriPeaks","TriPeaks Solitaire","Solitaire TriPeaks","TriPeaks-Solitär","Pasjans TriPeaks","Solitario TriPeaks","TriPeaks patience","TriPeaks-patiens","トライピークス","트라이픽스 솔리테어"] },
   "backgammon": { c: "board", n: ["Backgammon","Backgammon","Gamão","Tavla","Backgammon","Backgammon","Tryktrak","Backgammon","Backgammon","Backgammon","バックギャモン","백가몬"] },
