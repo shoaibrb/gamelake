@@ -67,6 +67,12 @@ export type GameMeta = {
   /** The option that, set to "1" on a private table, makes it a table for one (Escape Room's solo game): one seat, it starts
    *  as soon as its person sits down and stays open while their phone sleeps. */
   solo?: string;
+  /**
+   * io games (Goo Squad): a round runs on with Hops in every free seat, a person can take one of his seats in a running round
+   * and gives it back when they leave, and the round only ends when the last person has left. Public rooms of these games are
+   * found or opened by POST /rt/room (no quick match: you drop straight into a room near you).
+   */
+  dropIn?: boolean;
 };
 
 /** Every game that can be played at an online table. */
@@ -311,7 +317,7 @@ export const TABLE_GAMES = {
   // Huddle Up: 2–8 friends, one each; Hops can't play it, so a table plays with the people at it
   huddleup: { kind: "live", seats: { min: 2, max: 8 }, noHops: true },
   // Goo Squad party rooms: up to 16 people in squads of two (seats 0+1, 2+3 …), Hops fills every empty seat; the room never ends
-  goosquad: { kind: "live", seats: { min: 2, max: 16 }, sizes: [2, 4, 6, 8, 10, 12, 14, 16], friendsOnly: true, pickSeats: true },
+  goosquad: { kind: "live", seats: { min: 2, max: 16 }, sizes: [2, 4, 6, 8, 10, 12, 14, 16], friendsOnly: true, pickSeats: true, dropIn: true },
   // Three-Legged Dash: 2–8 people, two to a pair, one runner each on their own device; Hops runs the empty seats (a whole
   // pair, or the partner of someone who came alone)
   threelegged: { kind: "live", seats: { min: 2, max: 8 } },

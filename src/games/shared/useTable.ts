@@ -374,6 +374,26 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
     [connect, game, reset],
   );
 
+  /**
+   * io games (GameMeta.dropIn): sit down in a running public room near you, or open one. The page plays it like any table;
+   * a room that filled up between the list's answer and the join ("full") is retried with another room.
+   */
+  const room = useCallback(async () => {
+    setProblem(null);
+    setPhase("joining");
+    try {
+      const r = await rt<{ code: string }>("room", { game, locale });
+      quick.current = true;
+      visitAct("quick", game);
+      connect(r.code);
+      return true;
+    } catch {
+      setProblem("unavailable");
+      setPhase("idle");
+      return false;
+    }
+  }, [connect, game, locale]);
+
   const send = useCallback((m: ClientMsg) => {
     const s = ws.current;
     if (s?.readyState === WebSocket.OPEN) s.send(JSON.stringify(m));
@@ -451,6 +471,7 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
     /** The table's code, to read out or type in instead of sending the link. */
     code,
     quickMatch,
+    room,
     invite,
     join,
     leave: reset,

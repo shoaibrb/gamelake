@@ -9,7 +9,7 @@
  * A splatted person waits on the splat card until they press Play again (`{k:"back"}`); Hops' blobs come straight back.
  * The room never ends: people come and go, Hops takes a leaver's blob.
  */
-import { newGame, respawn, SEATS, shares, step, STEP, takeChanges, takeEvents, type Ev, type Game } from "./engine";
+import { newGame, respawn, SEATS, shares, step, STEP, takeChanges, takeEvents, takeOver, type Ev, type Game } from "./engine";
 import { botNames } from "./names";
 
 export const LIVE_HZ = 20;
@@ -66,6 +66,17 @@ export function liveInput(s: GooLive, seat: number, d: unknown) {
   if (m.k === "a" && fin(m.a)) s.aim[seat] = Math.max(-10, Math.min(10, m.a as number));
   else if (m.k === "back" && p.out) respawn(s.g, p);
   else if (m.k === "full") s.cur[seat] = -1;
+}
+
+/** A person sat down in `seat` of the running room (taking Hops' blob, or their own back): the blob is theirs from now on,
+ *  and their page gets the whole mat with its next snapshot. */
+export function liveSeated(s: GooLive, seat: number, name?: string) {
+  if (seat < 0 || seat >= SEATS) return;
+  if (seat >= s.n) s.n = seat + 1;
+  takeOver(s.g, s.g.p[seat]);
+  s.aim[seat] = null;
+  s.cur[seat] = -1;
+  if (name) s.names[seat] = name;
 }
 
 /** Step to `now`. True now and then (about every 30 s) so the table saves the room. */

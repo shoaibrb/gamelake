@@ -9,6 +9,8 @@
  *                                 (options: the host's choices, e.g. Chess { tc: "5+0" }; checked by the table)
  *   POST /rt/match  {game,locale,wait?} → { code, host }  quick match (wait: seconds to keep looking, Hops off)
  *   POST /rt/cancel {game,locale,code}               stop waiting in quick match
+ *   POST /rt/room   {game,locale}       → { code }   io games (dropIn): a running public room near you with a free seat,
+ *                                 or a new one (you're its first person; Hops holds the other seats until people come)
  *   GET  /rt/info/<code>          → { game, locale, open }
  *   GET  /rt/looking?locale=      → { games }   games with someone waiting in quick match (cached 5 s)
  *   POST /rt/ping   {kind,code,to,many?}          rematch pop-up (or "can't play now" back)
@@ -227,7 +229,7 @@ export const onRequest: PagesFunction<Env> = async ({ request: req, env }) => {
   if (user.banned) return json({ error: "banned" }, 403);
 
   // Each of these wakes table or inbox servers (paid per request): a person gets plenty for real play, a script far fewer.
-  const LIMITS: Record<string, [number, number]> = { new: [30, 600], match: [80, 600], ping: [40, 600] };
+  const LIMITS: Record<string, [number, number]> = { new: [30, 600], match: [80, 600], ping: [40, 600], room: [80, 600] };
   const lim = LIMITS[path];
   if (lim && !(await allowUser(env.DB, `rt-${path}:${user.id}`, lim[0], lim[1]))) return json({ error: "slow_down" }, 429);
 
@@ -273,7 +275,7 @@ export const onRequest: PagesFunction<Env> = async ({ request: req, env }) => {
     const id = env.TABLE!.idFromName(code);
     return hint ? env.TABLE!.get(id, { locationHint: hint }) : env.TABLE!.get(id);
   };
-  const create = async (size?: number, invite?: { options: unknown }) => {
+  const create = async (size?: number, invite?: { options: unknown }, room?: string) => {
     // a code still in use by an open table is never handed out again: draw another (1 in ~9,000 at 100k open tables).
     // A brand-new table that doesn't answer within INIT_MS is given up on and another code (another table) is tried:
     // on 19 Nov 2026 some new tables stalled for 15 s+ and players sat on "waiting" forever. A late one just closes unused.
@@ -282,7 +284,7 @@ export const onRequest: PagesFunction<Env> = async ({ request: req, env }) => {
       const r = await withTimeout(
         newTableStub(code).fetch("https://table/init", {
           method: "POST",
-          body: JSON.stringify({ code, game, locale, size, ...(invite ? { invite: true, options: invite.options } : {}) }),
+          body: JSON.stringify({ code, game, locale, size, ...(invite ? { invite: true, options: invite.options } : {}), ...(room ? { room } : {}) }),
         }),
         INIT_MS,
       );
@@ -323,6 +325,16 @@ export const onRequest: PagesFunction<Env> = async ({ request: req, env }) => {
       body: JSON.stringify({ uid: user.id, fresh, wait: Number(b.wait) || undefined }),
     });
     return json(await r.json(), r.status);
+  }
+  if (path === "room") {
+    if (!metaOf(game).dropIn) return json({ error: "not_drop_in" }, 400);
+    // one room list per game and placement region, so people are put with others near them
+    const dir = `rooms:${game}:${hint ?? "any"}`;
+    const list = env.LOBBY.get(env.LOBBY.idFromName(dir));
+    const found = (await list.fetch("https://lobby/room-find", { method: "POST", body: "{}" }).then((r) => r.json()).catch(() => ({}))) as { code?: string | null };
+    if (found.code && validCode(found.code)) return json({ code: found.code });
+    const code = await create(undefined, undefined, dir);
+    return code ? json({ code, fresh: true }) : json({ error: "tables_offline" }, 503);
   }
   if (path === "cancel") {
     // the queue only drops the wait if it holds this code, so asking every queue is safe

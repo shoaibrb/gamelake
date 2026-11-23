@@ -31,7 +31,8 @@ import s from "./goosquad.module.css";
  * every other seat under ordinary names; a party room (online, render.ts + live.ts + the tables plugin) seats friends and
  * marks Hops' seats " · bot". Endless, no timer: you play until you're splatted, then the splat card.
  */
-type Mode = "solo" | "online";
+/** solo: Hops' room in this browser (no table server); public: a drop-in room near you; online: a party room of friends. */
+type Mode = "solo" | "public" | "online";
 type Phase = "menu" | "finding" | "play";
 type Snap = { at: number; rows: BlobRow[] };
 type Me = { x: number; y: number; ang: number; on: boolean; hist: { x: number; y: number }[] };
@@ -94,6 +95,9 @@ export function GooSquad({ locale }: { locale: Locale }) {
   const sent = useRef({ a: 9, at: 0 });
   const haveMat = useRef(false);
   const shownRef = useRef<VBlob[]>([]);
+  const askedFull = useRef(0);
+  const [matReady, setMatReady] = useState(false);
+  const roomTries = useRef(0);
   const outRef = useRef<() => void>(() => undefined);
 
   useEffect(() => {
@@ -126,6 +130,7 @@ export function GooSquad({ locale }: { locale: Locale }) {
 
   /* ---------------- online ---------------- */
   const online = mode === "online";
+  const isNet = mode !== "solo";
   const onSnap = useRef<(d: GooSnap) => void>(() => undefined);
   const table = useTable({ game: "goosquad", locale, onLive: (d) => onSnap.current(d as GooSnap) });
   const sendRef = useRef(table.send);
@@ -134,7 +139,7 @@ export function GooSquad({ locale }: { locale: Locale }) {
     table,
     locale,
     game: "goosquad",
-    active: online,
+    active: isNet,
     profile,
     setProfile: (p) => setProfile(p),
     setEnd: () => undefined,
@@ -146,6 +151,9 @@ export function GooSquad({ locale }: { locale: Locale }) {
   const seatRef = useRef(seat);
   seatRef.current = seat;
   const tview = table.view;
+  const you = tview?.you ?? -1;
+  // people in the room besides you (Hops' seats don't count)
+  const others = tview ? tview.seats.filter((p, i) => i !== you && p && !p.bot).length : null;
   const tviewRef = useRef(tview);
   tviewRef.current = tview;
 
@@ -153,12 +161,14 @@ export function GooSquad({ locale }: { locale: Locale }) {
   const labelOf = useCallback(
     (i: number) => {
       if (i === ME.current) return x.you;
-      if (modeRef.current !== "online") return names.current[i];
+      if (modeRef.current === "solo") return names.current[i];
       const v = tviewRef.current;
       const p = v?.seats[i];
       const gv = v?.g as { names?: string[] } | undefined;
       if (p && !p.bot) return p.name.slice(0, 14);
-      return `${(gv?.names?.[i] ?? names.current[i]).slice(0, 14)} · ${x.bot}`;
+      const bot = (gv?.names?.[i] ?? names.current[i]).slice(0, 14);
+      // public rooms: Hops' blobs go by their names; party rooms made by friends mark his seats
+      return modeRef.current === "online" ? `${bot} · ${x.bot}` : bot;
     },
     [x],
   );
@@ -224,7 +234,16 @@ export function GooSquad({ locale }: { locale: Locale }) {
   );
 
   onSnap.current = (d) => {
-    if (!d || d.k !== "s" || modeRef.current !== "online") return;
+    if (!d || d.k !== "s" || modeRef.current === "solo") return;
+    // a page without the mat yet (a new seat, a reconnect) asks for it
+    if (!d.f && !haveMat.current) {
+      const t = performance.now();
+      if (t - askedFull.current > 1000) {
+        askedFull.current = t;
+        sendRef.current({ t: "live", d: { k: "full" } });
+      }
+      return;
+    }
     const r = ren.current;
     const own = netOwner.current;
     const now = performance.now();
@@ -237,6 +256,7 @@ export function GooSquad({ locale }: { locale: Locale }) {
       r?.bind(own);
       d.tr?.forEach((cells, i) => cells.length && r?.seedPath(i, cells));
       haveMat.current = true;
+      setMatReady(true);
       snaps.current = [];
     } else if (d.c && d.c.length) {
       // runs that changed: they flow in from a blob of their squad (cells that became nobody's are just redrawn)
@@ -301,10 +321,42 @@ export function GooSquad({ locale }: { locale: Locale }) {
     setEnd(null);
   };
 
-  /** Play: a room that is already going (the one behind the start card), with you in one squad's empty-by-now seat. */
+  /** Play: a drop-in room near you on the table server (people and Hops' blobs), or Hops' room here when tables are off. */
+  const play = () => {
+    unlock();
+    if (!table.available || embedded) {
+      playSolo();
+      return;
+    }
+    if (modeRef.current !== "solo") table.leave();
+    netReset();
+    setMode("public");
+    modeRef.current = "public";
+    roomTries.current = 0;
+    setSteps(0);
+    setPhase("finding");
+    void table.room().then((ok) => {
+      if (!ok) playSolo();
+    });
+  };
+  /** Getting ready for a table's snapshots (public or party room). */
+  const netReset = () => {
+    table.setProblem(null);
+    setEnd(null);
+    haveMat.current = false;
+    setMatReady(false);
+    snaps.current = [];
+    me.current = { x: 0, y: 0, ang: 0, on: false, hist: [] };
+    ME.current = -1;
+    netOwner.current.fill(-1);
+    ren.current?.bind(netOwner.current);
+  };
+
+  /** Hops' room right here (no table server: embeds, or tables unavailable): the room behind the start card, with you in one
+   *  squad's seat. */
   const playSolo = () => {
     unlock();
-    if (modeRef.current === "online") table.leave();
+    if (modeRef.current !== "solo") table.leave();
     setMode("solo");
     modeRef.current = "solo";
     if (ren.current) ren.current.bind(game.current.owner);
@@ -340,7 +392,7 @@ export function GooSquad({ locale }: { locale: Locale }) {
     unlock();
     setEnd(null);
     freshRun();
-    if (modeRef.current === "online") sendRef.current({ t: "live", d: { k: "back" } });
+    if (modeRef.current !== "solo") sendRef.current({ t: "live", d: { k: "back" } });
     else {
       const p = game.current.p[ME.current];
       if (p) respawn(game.current, p);
@@ -349,7 +401,7 @@ export function GooSquad({ locale }: { locale: Locale }) {
 
   const toMenu = () => {
     findTimers.current.forEach(clearTimeout);
-    if (modeRef.current === "online") {
+    if (modeRef.current !== "solo") {
       table.leave();
       setMode("solo");
       modeRef.current = "solo";
@@ -370,14 +422,8 @@ export function GooSquad({ locale }: { locale: Locale }) {
 
   const playOnline = () => {
     unlock();
-    table.setProblem(null);
-    setEnd(null);
-    haveMat.current = false;
-    snaps.current = [];
-    me.current = { x: 0, y: 0, ang: 0, on: false, hist: [] };
-    ME.current = -1;
-    netOwner.current.fill(-1);
-    ren.current?.bind(netOwner.current);
+    if (modeRef.current === "public") table.leave();
+    netReset();
     setMode("online");
     modeRef.current = "online";
     freshRun();
@@ -392,6 +438,36 @@ export function GooSquad({ locale }: { locale: Locale }) {
     } else if (table.available && !embedded && peekPlayLink()) playOnline();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [table.available]);
+
+  // a public room: once the table has seated us and sent the mat, the finding card lets go
+  useEffect(() => {
+    if (mode !== "public" || phase !== "finding" || table.phase !== "live" || !matReady) return;
+    setSteps(3);
+    const t = setTimeout(() => {
+      follow.current = seatRef.current;
+      aim.current = null;
+      freshRun();
+      setPhase("play");
+      say("happy", x.hopsStart);
+    }, 900);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mode, phase, table.phase, matReady]);
+  // the finding card's lines light up as they become true
+  useEffect(() => {
+    if (phase !== "finding" || mode !== "public") return;
+    setSteps(others === null ? 0 : matReady ? 2 : 1);
+  }, [phase, mode, others, matReady]);
+  // a public room that filled up between the list's answer and our arrival: try another; if the table server is gone,
+  // Hops' room here
+  useEffect(() => {
+    if (mode !== "public" || !table.problem) return;
+    if (table.problem === "full" && roomTries.current < 3) {
+      roomTries.current++;
+      void table.room();
+    } else if (phase === "finding") playSolo();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [table.problem, mode]);
 
   /** Splatted and the ghost is gone: the splat card (the run is recorded once). */
   outRef.current = () => {
@@ -556,7 +632,7 @@ export function GooSquad({ locale }: { locale: Locale }) {
           fsum = 0;
         }
       }
-      const isOnline = modeRef.current === "online";
+      const isOnline = modeRef.current !== "solo";
       const a = play ? wantAim() : null;
       if (a !== null) aim.current = a;
       if (!isOnline) {
@@ -705,7 +781,7 @@ export function GooSquad({ locale }: { locale: Locale }) {
   /* ---------------- screens ---------------- */
   const endSkin = useMemo(() => cozyEnd({ kicker: x.title }), [x.title]);
   const onlineOk = onlineMode(table, embedded, "online", o.online).length > 0;
-  const live = online && table.phase === "live";
+  const live = isNet && table.phase === "live";
   const peek = useMenuPeek(phase === "play", toMenu);
   const meTeam = ME.current >= 0 ? ME.current >> 1 : pick >> 1;
   const squad = x.squadOf(x.squads[meTeam]);
@@ -720,10 +796,15 @@ export function GooSquad({ locale }: { locale: Locale }) {
       blurb={x.tagline}
       cards={onlineOk ? [{ id: "race", icon: <Icon d={ICONS.users} />, title: x.party, sub: x.partySub, badge: "2–16", onClick: playOnline }] : []}
       playLabel={undefined}
-      onPlay={playSolo}
+      onPlay={play}
     />
   );
 
+  // what the finding card can say: in a public room only what the table has told us (who else is there, your squad)
+  const findSteps: (string | null)[] =
+    mode === "public"
+      ? [x.stepRoom, others === null ? null : x.stepPeople(others), you >= 0 && matReady ? x.stepSquad(x.squads[you >> 1], labelOf(you ^ 1)) : null, x.stepGo]
+      : [x.stepSquad(x.squads[meTeam], mateName), x.stepGo];
   const findingCard = (
     <div className={s.finding} role="status">
       <div className={s.goo} aria-hidden="true">
@@ -732,16 +813,16 @@ export function GooSquad({ locale }: { locale: Locale }) {
       </div>
       <h2>{x.finding}</h2>
       <ul>
-        {[x.stepRoom, x.stepRoomN(3 + ((pick * 7919) % 40)), x.stepSquad(x.squads[meTeam], mateName || "…"), x.stepGo].map((t, i) => (
-          <li key={i} data-on={i < steps + 1 || undefined}>
-            {t}
+        {findSteps.map((t, i) => (
+          <li key={i} data-on={(t !== null && i < steps + 1) || undefined}>
+            {t ?? "…"}
           </li>
         ))}
       </ul>
     </div>
   );
 
-  const playing = phase === "play" && (!online || live);
+  const playing = phase === "play" && (mode === "solo" || live);
   return (
     <GameShell
       locale={locale}

@@ -411,6 +411,36 @@ export function respawn(g: Game, p: Blob) {
 }
 
 /**
+ * A person takes over a blob Hops was steering (they dropped into a running room, or came back): it keeps its squad and
+ * land, loses any line it was drawing (a newcomer shouldn't start mid-loop) and gets the spawn shield. A blob that is down
+ * comes back on its squad's land, or on a new base.
+ */
+export function takeOver(g: Game, p: Blob) {
+  p.bot = false;
+  p.kills = 0;
+  p.mode = 0;
+  p.wp = [];
+  if (!p.alive || p.out) {
+    respawn(g, p);
+    return;
+  }
+  for (const k of p.tr) if (g.trail[k] === p.id) g.trail[k] = -1;
+  p.tr = [];
+  if (g.owner[p.cell] !== p.team) {
+    const h = nearestOwn(g, p);
+    if (!h) {
+      respawn(g, p);
+      return;
+    }
+    p.x = h[0];
+    p.y = h[1];
+    p.cell = cellOf(p.x, p.y);
+  }
+  p.shield = SHIELD_S;
+  g.ev.push({ k: "spawn", v: p.id });
+}
+
+/**
  * One step. `aim[i]` is where a person wants blob i to head (radians), or null to keep going. `hold(i)` keeps a splatted
  * person's blob off the mat once its ghost is gone (the browser shows the splat card and respawns it on Play again);
  * everyone else (Hops) comes straight back.

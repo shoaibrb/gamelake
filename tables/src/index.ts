@@ -80,6 +80,11 @@ type Player = {
   ih?: string;
 };
 
+/** A public io room in a room list: people in it, its size, when it last reported, and seats handed out since then. */
+type RoomEntry = { people: number; size: number; at: number; held?: number };
+/** A room that hasn't reported for this long is taken off its list (a live room reports at least every 30 s). */
+const ROOM_STALE_MS = 90_000;
+
 /** Chat lines a table keeps (sent to whoever sits down, and copied into a report). */
 const CHAT_KEEP = 30;
 
@@ -128,6 +133,9 @@ type State = {
   options: TableOptions;
   /** Made with "Play a friend" (the host may change the options), not by quick match. */
   invite: boolean;
+  /** A public drop-in room (GameMeta.dropIn, opened by /rt/room): the room list it reports to, and the people count it
+   *  last reported there. */
+  room?: { dir: string; told: number };
   /** Private tables: the last chat lines, and the next line's number. */
   chat?: ChatItem[];
   chatN?: number;
@@ -170,10 +178,29 @@ export class Table extends DurableObject<Env> {
   private async save() {
     if (this.s) {
       this.fixHost(this.s);
+      if (this.s.room) this.tellRoom(this.s);
       await this.ctx.storage.put("s", this.s);
     }
     await this.schedule();
   }
+
+  /** A public drop-in room tells its room list how many people it has (on every change, and again with the live game's
+   *  regular saves, so the list can drop rooms that stopped talking); a closed room takes itself off. */
+  private tellRoom(s: State) {
+    const r = s.room!;
+    const people = s.status === "closed" ? 0 : s.seats.filter((p) => p && !p.bot && !p.gone).length;
+    const now = Date.now();
+    if (people === r.told && now - (this.roomToldAt ?? 0) < 25_000) return;
+    r.told = people;
+    this.roomToldAt = now;
+    const body = JSON.stringify({ code: s.code, people, size: s.size, open: s.status !== "closed" });
+    this.ctx.waitUntil(
+      this.env.LOBBY.get(this.env.LOBBY.idFromName(r.dir))
+        .fetch("https://lobby/room-set", { method: "POST", body })
+        .catch(() => undefined),
+    );
+  }
+  private roomToldAt = 0;
 
   /**
    * Keeps the host role with someone still at the table: when the host leaves (or Hops takes over their
@@ -271,7 +298,7 @@ export class Table extends DurableObject<Env> {
       return json({ colo: /colo=(\w+)/.exec(t)?.[1] ?? "?" });
     }
     if (url.pathname === "/init" && req.method === "POST") {
-      const b = (await req.json()) as { code: string; game: string; locale: Locale; size?: number; options?: unknown; invite?: boolean };
+      const b = (await req.json()) as { code: string; game: string; locale: Locale; size?: number; options?: unknown; invite?: boolean; room?: string };
       if (!isTableGame(b.game)) return json({ error: "bad_game" }, 400);
       // a private table takes the host's choices (checked here); quick match always plays the defaults
       const options = b.invite ? checkOptions(b.game, b.options, defaultOptions(b.game, true, b.locale)) : defaultOptions(b.game, false, b.locale);
@@ -279,7 +306,9 @@ export class Table extends DurableObject<Env> {
       if ((await this.load()) && this.s!.status !== "closed") return json({ ok: true, existed: true });
       await this.ctx.storage.delete("tomb");
       const meta = metaOf(b.game);
-      let size = soloTable(b.game, !!b.invite, options) ? 1 : Math.max(meta.seats.min, Math.min(meta.seats.max, Math.floor(b.size ?? meta.seats.min)));
+      // a public drop-in room is always full size: Hops holds every seat nobody sits in
+      const room = !b.invite && meta.dropIn && typeof b.room === "string" && /^rooms:[a-z0-9:]{1,60}$/.test(b.room) ? b.room : null;
+      let size = soloTable(b.game, !!b.invite, options) ? 1 : room ? meta.seats.max : Math.max(meta.seats.min, Math.min(meta.seats.max, Math.floor(b.size ?? meta.seats.min)));
       // games that only work at some sizes (Chinese Checkers: 2, 3, 4 or 6): the largest allowed size that fits
       if (size > 1 && meta.sizes && !meta.sizes.includes(size)) size = Math.max(meta.seats.min, ...meta.sizes.filter((n) => n <= size));
       this.s = {
@@ -302,6 +331,7 @@ export class Table extends DurableObject<Env> {
         host: -1,
         options,
         invite: !!b.invite,
+        ...(room ? { room: { dir: room, told: 0 } } : {}),
       };
       await this.save();
       return json({ ok: true });
@@ -362,10 +392,24 @@ export class Table extends DurableObject<Env> {
     const comeback = !!mine?.gone && (s.status === "over" || s.status === "playing");
     // a dropped player Hops stood in for, back mid-round
     const returned = !!mine && !mine.gone && !!mine.bot && s.status === "playing";
-    if (seat === -1) {
+    const meta = metaOf(s.game);
+    let dropped = false;
+    if (seat === -1 && s.status === "playing" && meta.dropIn) {
+      // an io room: take one of Hops' seats in the running round, next to a person if there's a squad with one (strangers
+      // team up), else any of his; seats of people who left come after his own
+      const hops = (i: number) => !!s.seats[i]?.bot;
+      const person = (i: number) => !!s.seats[i] && !s.seats[i]!.bot && !s.seats[i]!.gone;
+      const order = s.seats.map((_, i) => i).filter(hops);
+      order.sort((a, b) => Number(person(b ^ 1)) - Number(person(a ^ 1)) || Number(!!s.seats[a]!.gone) - Number(!!s.seats[b]!.gone));
+      seat = order[0] ?? -1;
+      if (seat === -1) return reject("full");
+      dropped = true;
+      s.seats[seat] = null;
+    }
+    if (seat === -1 || dropped) {
       // a friend opening the invite after the table started without them: say so, not "full" (the chairs may not be)
-      if (s.status !== "waiting") return reject("started");
-      seat = s.seats.findIndex((p) => !p);
+      if (s.status !== "waiting" && !dropped) return reject("started");
+      if (!dropped) seat = s.seats.findIndex((p) => !p);
       if (seat === -1) return reject("full");
       s.seats[seat] = {
         uid,
@@ -406,10 +450,14 @@ export class Table extends DurableObject<Env> {
       p.missed = 0;
       if (s.status === "over") s.rematch = new Array(s.size).fill(false);
     }
-    if (comeback || returned) this.notice({ t: "back", name: p.name }, uid);
+    if ((comeback || returned) && !s.room) this.notice({ t: "back", name: p.name }, uid);
     if (!p.gone) p.bot = false;
     if ((comeback || returned) && s.status === "playing") this.seatBack(s, seat);
+    // a drop-in game: the seat's blob (Hops' until now) is this person's from here on
+    if ((comeback || returned || dropped) && s.status === "playing" && meta.kind === "live" && s.g !== null) this.livePlugin(s).seated?.(s.g, seat);
     if (s.status === "waiting" && s.seats.every((x) => x) && !this.someoneAway(s)) this.start(s);
+    // a public room starts the moment its first person sits down: Hops takes every other seat
+    else if (s.status === "waiting" && s.room) this.start(s);
     await this.save();
     this.broadcast();
     if (s.invite && s.chat?.length) server.send(JSON.stringify({ t: "chatlog", items: s.chat } satisfies ServerMsg));
@@ -600,6 +648,12 @@ export class Table extends DurableObject<Env> {
       return;
     }
     const humans = s.seats.filter((p, i) => i !== seat && p && !p.bot && !p.gone);
+    if (metaOf(s.game).dropIn) {
+      // an io room carries on with Hops in the seat; the last person out closes it
+      s.seats[seat]!.bot = true;
+      if (!humans.length) s.status = "closed";
+      return;
+    }
     if (s.size === 2 || humans.length === 0) {
       const others = s.seats.map((_, i) => i).filter((i) => i !== seat);
       this.finish(s, others.length === 1 ? others[0] : "draw", reason);
@@ -827,7 +881,8 @@ export class Table extends DurableObject<Env> {
   /** "Uh oh, Sam has left the table": to everyone still there. `back`: the host may send the code to bring them back
    *  (private tables only: at a quick-match table the one who left is a stranger). */
   private noticeLeft(s: State, p: Player, back: "code" | null) {
-    if (s.status === "closed") return;
+    // a public io room: strangers come and go all the time, Hops just takes the blob
+    if (s.status === "closed" || s.room) return;
     this.notice({ t: "left", name: p.name, back: s.invite ? back : null }, p.uid);
   }
 
@@ -1240,7 +1295,35 @@ export class Lobby extends DurableObject<Env> {
     }
     // Together › People looking now
     if (url.pathname === "/peek") return json({ waiting: !!(waiting && fresh) });
+    // io games' public rooms near one region ("rooms:<game>:<region>"): each room reports its people count; Play asks for
+    // the fullest room that still has one of Hops' seats free, so people end up together instead of alone in many rooms
+    if (url.pathname === "/room-set" || url.pathname === "/room-find") return this.rooms(url.pathname, b as Record<string, unknown>);
     return json({ error: "not_found" }, 404);
+  }
+
+  private async rooms(path: string, b: Record<string, unknown>): Promise<Response> {
+    const now = Date.now();
+    const list = (await this.ctx.storage.get<Record<string, RoomEntry>>("rooms")) ?? {};
+    for (const [c, r] of Object.entries(list)) if (now - r.at > ROOM_STALE_MS) delete list[c];
+    if (path === "/room-set") {
+      const code = String(b.code ?? "");
+      const people = Math.max(0, Math.floor(Number(b.people) || 0));
+      const size = Math.max(1, Math.floor(Number(b.size) || 1));
+      if (!/^[A-Z0-9]{6}$/.test(code)) return json({ error: "bad" }, 400);
+      if (!b.open || people === 0) delete list[code];
+      else list[code] = { people, size, at: now };
+      await this.ctx.storage.put("rooms", list);
+      return json({ ok: true });
+    }
+    // the fullest room with a free seat; a room that was just handed out counts one more person until it reports back
+    const free = Object.entries(list)
+      .filter(([, r]) => r.people + (r.held ?? 0) < r.size)
+      .sort((x, y) => y[1].people + (y[1].held ?? 0) - (x[1].people + (x[1].held ?? 0)));
+    const pick = free[0];
+    if (!pick) return json({ code: null });
+    pick[1].held = (pick[1].held ?? 0) + 1;
+    await this.ctx.storage.put("rooms", list);
+    return json({ code: pick[0], people: pick[1].people });
   }
 
   private async openInbox(): Promise<Response> {

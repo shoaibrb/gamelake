@@ -1,4 +1,4 @@
-import { LIVE_HZ, liveInit, liveInput, liveSnap, liveTick, liveView, type GooLive } from "../../../src/games/goosquad/live";
+import { LIVE_HZ, liveInit, liveInput, liveSeated, liveSnap, liveTick, liveView, type GooLive } from "../../../src/games/goosquad/live";
 import type { LivePlugin } from "./types";
 
 /**
@@ -15,6 +15,7 @@ export const goosquad: LivePlugin<GooLive> = {
   },
   tick: (s, now, _rand, ctx) => liveTick(s, now, ctx?.bots ?? []),
   snap: (s, seat) => liveSnap(s, seat),
+  seated: (s, seat) => liveSeated(s, seat),
   result: () => null,
   view: (s) => liveView(s),
 };

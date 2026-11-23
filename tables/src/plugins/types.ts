@@ -125,6 +125,9 @@ export interface LivePlugin<S = unknown> {
    *  nobody at the table has a row on that board yet (a first try), then calls `boarded` with what happened. `key` names the round (a new round = a new key). */
   board?(s: S): { mode: string; score: number; key: number } | null;
   boarded?(s: S, how: "on" | "again" | "guest"): void;
+  /** Drop-in games (GameMeta.dropIn): a person just sat down in `seat` of the running round, taking it from Hops (a newcomer,
+   *  or someone coming back). The seat is no longer in `ctx.bots` from now on. */
+  seated?(s: S, seat: number): void;
 }
 
 export type Plugin = TurnPlugin<any, any> | RacePlugin<any, any> | LivePlugin<any>; // eslint-disable-line @typescript-eslint/no-explicit-any
