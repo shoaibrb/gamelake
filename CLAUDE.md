@@ -1040,7 +1040,8 @@ Figtree); own Cozy frame, upright only (`UPRIGHT`), genre `colouring`.
   and Next picture; pages dev needs `--inspector-port 9231` while the tables Worker runs).
 
 ## Color Lines (kulki, 23 Nov 2026)
-`src/games/colorlines/` (id `colorlines`; pl Kulki /pl/gry/kulki/ on PL gra w kulki 29K KD 9, the only market whose term passes 900; plain
+`src/games/colorlines/` (id `colorlines`; pl Kulki /pl/gry/kulki/ on PL gra w kulki 29K KD 9, the only market whose term passes 900; Bubble Shooter had the same pl slug until 23 Nov 2026 and moved to
+/pl/gry/bubble-shooter/ on PL bubble shooter 19K KD 6 (`validateVariants` now fails the build when two games share a slug); plain
 names and slugs elsewhere, en /games/color-lines/; gameSeo titles en + pl). "Midnight Velvet" look from the approved canvas
 https://claude.ai/artifact/RYNvayhf1U51nFv9aWYQia (LinesDesktop / LinesPhone): navy velvet, brass-framed board, glass balls, Fraunces
 numbers (`/fonts/letterpress.css`); own Cozy frame, upright only (`UPRIGHT`), genre `pieces`.

@@ -323,6 +323,17 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "Tradycyjne kulki za darmo: przesuwaj kulki na planszy 9 × 9 i układaj pięć jednego koloru w linii. Trzy poziomy, plansza dnia i wyzwanie na 75 ruchów.",
     },
   },
+  // Bubble Shooter (23 Nov 2026): TR balon patlatma oyunu 58K KD 7; PL bubble shooter 19K KD 6 + za darmo 7.8K (pl "kulki" is Color Lines)
+  bubbleshooter: {
+    tr: {
+      title: "Balon Patlatma Oyunu: Ücretsiz Online Oyna",
+      description: "Balon patlatma oyunu ücretsiz: nişan al, duvardan sektir, aynı renkten üç balonu patlat. Sonsuz bölüm, güçlendiriciler ve her gün yeni bir bölüm.",
+    },
+    pl: {
+      title: "Bubble Shooter za darmo: graj online",
+      description: "Bubble Shooter za darmo online: celuj, odbijaj od ścian i łącz po trzy kulki w kolorze. Niekończące się poziomy, wzmocnienia i poziom dnia.",
+    },
+  },
   // Color by Number (23 Nov 2026): US color by number 75K KD 41, JP 塗り絵 44K KD 9, FR coloriage magique 28K KD 0, BR jogo de pintar 7.3K
   colorbynumber: {
     en: {

@@ -4372,7 +4372,12 @@ export function variantAlternates(v: Variant): Record<Locale, string> {
 /** A variation slug must not shadow a game (or another variation) in the same language. */
 export function validateVariants(): void {
   for (const l of locales) {
-    const seen = new Set(games.map((g) => g.slug[l]));
+    const seen = new Set<string>();
+    // two games on one slug used to build silently, the later one taking the page (pl "kulki", 23 Nov 2026)
+    for (const g of games) {
+      if (seen.has(g.slug[l])) throw new Error(`game ${g.id}: slug "${g.slug[l]}" (${l}) is already taken by another game`);
+      seen.add(g.slug[l]);
+    }
     for (const v of variants) {
       if (!games.some((g) => g.id === v.parent)) throw new Error(`variant ${v.id}: unknown parent ${v.parent}`);
       if (seen.has(v.slug[l])) throw new Error(`variant ${v.id}: slug "${v.slug[l]}" (${l}) is already taken`);

@@ -42,6 +42,8 @@ export const SEASONAL_GAMES: ReadonlySet<string> = new Set(["xmasquiz"]);
 export const gamesIn = (cat: Category): Game[] => games.filter((g) => g.category === cat);
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const titleCase = (s: string) => s.replace(/\b\w/g, (c) => c.toUpperCase());
+/** Italian and Polish titles capitalise only the first word ("Giochi di logica", not "Giochi Di Logica"). */
+const sentenceCase = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 type Words = {
   h1: (p: string) => string;
@@ -208,8 +210,8 @@ export const categoryWords: Record<Locale, Words> = {
     topBadge: "MEISTGESPIELT",
   },
   it: {
-    h1: (p) => `${titleCase(p)} gratis online`,
-    title: (p) => `${titleCase(p)} gratis online, senza download`,
+    h1: (p) => `${sentenceCase(p)} gratis online`,
+    title: (p) => `${sentenceCase(p)} gratis online, senza download`,
     description: (n, p, top) => `Gioca a ${n} ${p} gratis su GameLake: ${top}. Senza download né registrazione, da telefono e da computer.`,
     intro: (n, p, list) => `GameLake ha ${n} ${p} gratis a cui puoi giocare subito: ${list}. Si giocano nel browser, da telefono, tablet o computer, senza download né registrazione.`,
     online: (list) => ` Puoi giocare online con un amico anche a ${list}.`,
@@ -231,9 +233,9 @@ export const categoryWords: Record<Locale, Words> = {
     topBadge: "PIÙ GIOCATO",
   },
   pl: {
-    h1: (p) => `${titleCase(p)} online za darmo`,
-    title: (p) => `${titleCase(p)} online za darmo, bez pobierania`,
-    description: (n, p, top) => `Graj w ${p} za darmo na GameLake. Gier: ${n}, m.in. ${top}. Bez pobierania i rejestracji, na telefonie i komputerze.`,
+    h1: (p) => `${sentenceCase(p)} online za darmo`,
+    title: (p) => `${sentenceCase(p)} online za darmo, bez pobierania`,
+    description: (n, p, top) => `Graj za darmo w ${p} na GameLake (liczba gier: ${n}), m.in. ${top}. Bez pobierania i rejestracji, na telefonie i komputerze.`,
     intro: (n, p, list) => `Na GameLake zagrasz w ${p} za darmo od ręki (gier: ${n}): ${list}. Działają w przeglądarce na telefonie, tablecie i komputerze, bez pobierania i rejestracji.`,
     online: (list) => ` Ze znajomym online: ${list}.`,
     daily: (list) => ` Codziennie nowa łamigłówka dnia: ${list}.`,
@@ -347,7 +349,7 @@ export const categoryWords: Record<Locale, Words> = {
   },
 };
 
-const MORE: Record<Locale, string> = { en: "more", es: "más", pt: "mais", tr: "daha fazlası", fr: "d'autres", de: "weitere", it: "altro", pl: "wiecej", nl: "meer", sv: "fler", ja: "more", ko: "더 보기" };
+const MORE: Record<Locale, string> = { en: "more", es: "más", pt: "mais", tr: "daha fazlası", fr: "d'autres", de: "weitere", it: "altro", pl: "więcej", nl: "meer", sv: "fler", ja: "more", ko: "더 보기" };
 
 /** Everything a category page says, worked out from the games it holds (so it never goes stale). */
 export function categoryCopy(locale: Locale, cat: Category) {

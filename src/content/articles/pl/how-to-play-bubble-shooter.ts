@@ -2,23 +2,23 @@ import type { TranslatedArticle } from "../types";
 
 const article: TranslatedArticle = {
   source: "how-to-play-bubble-shooter",
-  slug: "jak-grac-w-kulki",
+  slug: "jak-grac-w-bubble-shooter",
   game: "bubbleshooter",
-  title: "Jak grać w kulki (Bubble Shooter): zasady i wskazówki",
-  seoTitle: "Jak grać w kulki: zasady Bubble Shooter | GameLake",
+  title: "Jak grać w Bubble Shooter: zasady i wskazówki",
+  seoTitle: "Jak grać w Bubble Shooter: zasady | GameLake",
   description:
-    "Zasady kulek (Bubble Shooter) dla początkujących: celowanie, trzy w kolorze, spadające kulki i kieszenie, cele, specjalne kulki, wzmocnienia.",
+    "Zasady Bubble Shooter dla początkujących: celowanie, trzy w kolorze, spadające kulki i kieszenie, cele, specjalne kulki, wzmocnienia.",
   published: "2026-11-08",
   updated: "2026-11-08",
   answer:
-    "W kulkach celujesz wyrzutnią na dole ekranu i strzelasz kolorowymi kulkami w górę, w pole gry. Kulka przykleja się tam, gdzie się zatrzyma, a gdy połączy się w grupę **co najmniej trzech kulek tego samego koloru**, cała grupa pęka. Kulki, które zostaną bez podparcia, **spadają** do kieszeni z punktami i dają dodatkowe punkty. Każdy poziom daje ci **ograniczoną liczbę strzałów** i **cel**: oczyść planszę, uwolnij uwięzione lampiony, zrzuć określoną liczbę kulek albo zdobądź wynik.",
+    "W Bubble Shooter celujesz wyrzutnią na dole ekranu i strzelasz kolorowymi kulkami w górę, w pole gry. Kulka przykleja się tam, gdzie się zatrzyma, a gdy połączy się w grupę **co najmniej trzech kulek tego samego koloru**, cała grupa pęka. Kulki, które zostaną bez podparcia, **spadają** do kieszeni z punktami i dają dodatkowe punkty. Każdy poziom daje ci **ograniczoną liczbę strzałów** i **cel**: oczyść planszę, uwolnij uwięzione lampiony, zrzuć określoną liczbę kulek albo zdobądź wynik.",
   sections: [
     {
       heading: "Cel gry",
       blocks: [
         {
           type: "p",
-          text: "U góry ekranu wisi pole pełne kulek, a każdy poziom mówi ci, co masz z nim zrobić. Pomysł pochodzi z automatu Puzzle Bobble z 1994 roku i od tamtej pory powstały niezliczone wersje. Ten poradnik wyjaśnia zasady [kulek na GameLake](/pl/gry/kulki/), w które grasz na spokojnej, granatowej nocnej planszy z niekończącymi się poziomami. Cel i liczba pozostałych strzałów są widoczne u góry:",
+          text: "U góry ekranu wisi pole pełne kulek, a każdy poziom mówi ci, co masz z nim zrobić. Pomysł pochodzi z automatu Puzzle Bobble z 1994 roku i od tamtej pory powstały niezliczone wersje. Ten poradnik wyjaśnia zasady [Bubble Shooter na GameLake](/pl/gry/bubble-shooter/), w które grasz na spokojnej, granatowej nocnej planszy z niekończącymi się poziomami. Cel i liczba pozostałych strzałów są widoczne u góry:",
         },
         {
           type: "ul",

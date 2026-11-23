@@ -719,8 +719,8 @@ export const games: Game[] = [
     category: "arcade",
     original: true,
     daily: true,
-    name: { en: "Bubble Shooter", es: "Bubble Shooter", pt: "Bubble Shooter", tr: "Balon Patlatma", fr: "Bubble Shooter", de: "Bubble Shooter", it: "Bolle", pl: "Kulki", nl: "Bubble Shooter", sv: "Bubble Shooter", ja: "バブルシューター", ko: "버블슈터" },
-    slug: { en: "bubble-shooter", es: "bubble-shooter", pt: "bubble-shooter", tr: "balon-patlatma", fr: "bubble-shooter", de: "bubble-shooter", it: "bubble-shooter", pl: "kulki", nl: "bubble-shooter", sv: "bubble-shooter", ja: "bubble-shooter", ko: "bubble-shooter" },
+    name: { en: "Bubble Shooter", es: "Bubble Shooter", pt: "Bubble Shooter", tr: "Balon Patlatma", fr: "Bubble Shooter", de: "Bubble Shooter", it: "Bolle", pl: "Bubble Shooter", nl: "Bubble Shooter", sv: "Bubble Shooter", ja: "バブルシューター", ko: "버블슈터" },
+    slug: { en: "bubble-shooter", es: "bubble-shooter", pt: "bubble-shooter", tr: "balon-patlatma", fr: "bubble-shooter", de: "bubble-shooter", it: "bubble-shooter", pl: "bubble-shooter", nl: "bubble-shooter", sv: "bubble-shooter", ja: "bubble-shooter", ko: "bubble-shooter" },
     blurb: {
       en: "Aim, bounce and pop your way through endless levels.",
       es: "Apunta, rebota y explota burbujas en niveles sin fin.",

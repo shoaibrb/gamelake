@@ -35,7 +35,7 @@ export const GAME_INDEX: Record<string, { c: Category; n: readonly string[] }> =
   "checkers": { c: "board", n: ["Checkers","Damas","Damas","Dama","Jeu de dames","Dame","Warcaby","Dama","Dammen","Dam","チェッカー","체커"] },
   "dominoes": { c: "board", n: ["Dominoes","Dominó","Dominó","Domino","Dominos","Domino","Domino","Domino","Domino","Domino","ドミノゲーム","도미노 게임"] },
   "snake": { c: "arcade", n: ["Snake","Snake","Jogo da Cobrinha","Yılan Oyunu","Jeu du serpent","Snake","Wąż","Serpente","Snake","Snake","スネークゲーム","스네이크 게임"] },
-  "bubbleshooter": { c: "arcade", n: ["Bubble Shooter","Bubble Shooter","Bubble Shooter","Balon Patlatma","Bubble Shooter","Bubble Shooter","Kulki","Bolle","Bubble Shooter","Bubble Shooter","バブルシューター","버블슈터"] },
+  "bubbleshooter": { c: "arcade", n: ["Bubble Shooter","Bubble Shooter","Bubble Shooter","Balon Patlatma","Bubble Shooter","Bubble Shooter","Bubble Shooter","Bolle","Bubble Shooter","Bubble Shooter","バブルシューター","버블슈터"] },
   "watersort": { c: "puzzle", n: ["Water Sort","Ordenar colores","Water Sort","Su Sıralama","Water Sort","Water Sort","Water Sort","Water Sort","Water Sort","Water Sort","ウォーターソートパズル","워터 소트"] },
   "rivercrossing": { c: "puzzle", n: ["River Crossing","Cruzar el río","Travessia do Rio","Nehri Geç","Traversée du fleuve","Fluss überqueren","Przeprawa przez rzekę","Attraversa il fiume","Rivier oversteken","Över floden","川渡りパズル","강 건너기 퍼즐"] },
   "tictactoe": { c: "board", n: ["Tic-Tac-Toe","Tres en raya","Jogo da Velha","XOX","Morpion","Tic Tac Toe","Kółko i krzyżyk","Tris","Boter, kaas en eieren","Tre i rad","まるばつゲーム","틱택토"] },

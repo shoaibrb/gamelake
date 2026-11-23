@@ -175,7 +175,7 @@ const article: TranslatedArticle = {
       "blocks": [
         {
           "type": "p",
-          "text": "Jeśli lubisz gry, które trwają, dopóki się nie pomylisz, spróbuj gry [Wąż](/pl/gry/waz/), w której każde jabłko cię wydłuża, albo bez końca generowanych poziomów w grach [Łamacz cegieł](/pl/gry/lamacz-cegiel/) i [Kulki](/pl/gry/kulki/). Wszystkie działają za darmo w przeglądarce, na telefonie i komputerze, bez pobierania."
+          "text": "Jeśli lubisz gry, które trwają, dopóki się nie pomylisz, spróbuj gry [Wąż](/pl/gry/waz/), w której każde jabłko cię wydłuża, albo bez końca generowanych poziomów w grach [Łamacz cegieł](/pl/gry/lamacz-cegiel/) i [Bubble Shooter](/pl/gry/bubble-shooter/). Wszystkie działają za darmo w przeglądarce, na telefonie i komputerze, bez pobierania."
         }
       ]
     }
