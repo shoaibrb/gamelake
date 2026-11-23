@@ -847,11 +847,32 @@
   margin-bottom: calc(-1 * max(10px, env(safe-area-inset-bottom)));
 }
 
-/* Short sideways screens: the end card tightens (it scrolls inside the screen too, minesweeper.module.css .endSheet). */
+.endMain,
+.endActs {
+  display: contents;
+}
+/* Short sideways screens: the end card tightens and splits in two, the result on the left, what to do next on the right, so
+   it fits the screen (24 Nov 2026, Shoaib: on a phone held sideways it ran off the top and bottom). It still scrolls inside
+   the screen if it must (minesweeper.module.css .endSheet). */
 @media (max-height: 520px) and (orientation: landscape) {
   .endCard {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    column-gap: 22px;
+    width: min(100%, 760px);
+    padding: 16px 20px 12px;
+  }
+  .endMain,
+  .endActs {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     gap: 7px;
-    padding: 16px 18px 12px;
+    min-width: 0;
+  }
+  .endActs > * {
+    width: 100%;
   }
   .endTitle {
     font-size: 26px;

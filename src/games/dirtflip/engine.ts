@@ -20,6 +20,8 @@ export const FRONT = { x: 0.66, y: 0.45 };
 /** Rider parts that crash the run when they touch the track. */
 const HEAD = { x: -0.05, y: 1.85, r: 0.22 };
 const BACK = { x: -0.32, y: 1.35, r: 0.24 };
+/** What else rests on the track while the bike tumbles after a crash: the frame, the rider's back and head. */
+const LIMP_POINTS = [{ x: 0, y: 0.55, r: 0.3 }, BACK, HEAD, { x: 0.45, y: 0.9, r: 0.22 }];
 const MASS = 1;
 const INERTIA = 0.75;
 const SPRING = 1800;
@@ -121,8 +123,22 @@ function gridOf(segs: Seg[]): Map<number, number[]> {
 }
 
 export function spawn(lv: Level, x: number): Bike {
-  const y = groundY(lv, x);
-  return { x, y: y + 0.02, a: 0, vx: 0, vy: 0, w: 0, rs: 0, fs: 0, rc: 0, fc: 0, rg: true, fg: true };
+  // stand on level ground: a flag just before bumps or a slope put a wheel inside the rise at a flat angle, and the
+  // spring threw the bike over backwards straight into another crash. Step back (up to 4 m) to where both wheels sit
+  // flat; with no flat ground there, stand on the slope at its own angle with both wheels on it.
+  for (let k = 0; k <= 16; k++) {
+    const t = x - k * 0.25;
+    const g = groundY(lv, t);
+    if (Math.abs(groundY(lv, t + REAR.x - 0.4) - g) < 0.03 && Math.abs(groundY(lv, t + FRONT.x + 0.4) - g) < 0.03) {
+      return { x: t, y: g + 0.02, a: 0, vx: 0, vy: 0, w: 0, rs: 0, fs: 0, rc: 0, fc: 0, rg: true, fg: true };
+    }
+  }
+  const gr = groundY(lv, x + REAR.x);
+  const gf = groundY(lv, x + FRONT.x);
+  const m = Math.max(-0.8, Math.min(0.8, (gf - gr) / (FRONT.x - REAR.x)));
+  // atan by its series (plain arithmetic, the same on every engine; the table replays runs)
+  const a = m - (m * m * m) / 3 + (m * m * m * m * m) / 5 - (m * m * m * m * m * m * m) / 7;
+  return { x, y: (gr + gf) / 2 + 0.04, a, vx: 0, vy: 0, w: 0, rs: 0, fs: 0, rc: 0, fc: 0, rg: true, fg: true };
 }
 
 /** Height of the top of the track at x (the highest segment over it). */
@@ -322,6 +338,30 @@ function physics(s: State, keys: number, limp: boolean): void {
     else b.fs += spin * DT;
   }
   if (!b.rg && gas) b.rs += 30 * DT;
+  if (limp) {
+    for (const q of LIMP_POINTS) {
+      const p = bodyPoint(b, q.x, q.y, c, sn);
+      const hit = touch(s, p.x, p.y, q.r);
+      if (!hit) continue;
+      const rx = p.x - b.x;
+      const ry = p.y - b.y;
+      const vx = b.vx - b.w * ry;
+      const vy = b.vy + b.w * rx;
+      const vn = vx * hit.nx + vy * hit.ny;
+      let n = SPRING * hit.d - DAMP * vn;
+      if (n < 0) n = 0;
+      const tx = hit.ny;
+      const ty = -hit.nx;
+      const vt = vx * tx + vy * ty;
+      // scraping along the dirt: strong friction
+      const ft = -Math.sign(vt) * Math.min(Math.abs(vt) * 40, 0.8 * n);
+      const fxw = hit.nx * n + tx * ft;
+      const fyw = hit.ny * n + ty * ft;
+      fx += fxw;
+      fy += fyw;
+      tq += rx * fyw - ry * fxw;
+    }
+  }
   if (!limp) {
     const lean = ((keys & Key.Back) !== 0 ? 1 : 0) - ((keys & Key.Fwd) !== 0 ? 1 : 0);
     if (lean !== 0) {

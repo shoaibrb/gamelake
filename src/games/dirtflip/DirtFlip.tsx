@@ -471,6 +471,19 @@ export function DirtFlip({ locale }: { locale: Locale }) {
     pad.current.set(e.pointerId, bit);
     padKeys();
   };
+  // iPhones: holding a pad (or a finger on the trail) started a text selection with the Copy / Translate bubble and the
+  // magnifier. A non-passive touchstart that cancels the touch there stops it; pointer events still arrive. Only pads and
+  // the trail itself: cancelling touches on ordinary buttons would swallow their clicks.
+  useEffect(() => {
+    const el = stage.current;
+    if (!el) return;
+    const stop = (e: TouchEvent) => {
+      const t = e.target as Element | null;
+      if (t && (t.closest("[data-pad]") || t.tagName === "CANVAS")) e.preventDefault();
+    };
+    el.addEventListener("touchstart", stop, { passive: false });
+    return () => el.removeEventListener("touchstart", stop);
+  }, []);
   const padUp = (e: RPointerEvent<HTMLButtonElement>) => {
     pad.current.delete(e.pointerId);
     padKeys();
@@ -479,6 +492,7 @@ export function DirtFlip({ locale }: { locale: Locale }) {
     <button
       type="button"
       className={`${s.pad} ${cls}`}
+      data-pad=""
       aria-label={label}
       onPointerDown={padDown(bit)}
       onPointerUp={padUp}
@@ -652,7 +666,7 @@ export function DirtFlip({ locale }: { locale: Locale }) {
           }
         />
         {peek.on && <CozyPeek>{startCard(peek.props)}</CozyPeek>}
-        <div className={`${cz.body} ${s.field} ${cz.edgeField}`}>
+        <div className={`${cz.body} ${s.field}`}>
           <div ref={stage} className={s.stage} style={hideView ? { filter: "blur(6px)" } : undefined}>
             <div ref={host} className={s.gl} />
             {failed && <No3d locale={locale} />}

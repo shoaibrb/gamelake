@@ -237,22 +237,31 @@
 }
 
 /* phones: round thumb pads in the bottom corners */
+/* Thumb pads: lean back / forward under the left thumb, brake and a bigger gas under the right. Fully inside the screen
+   (clear of the notch and the home bar), lifted off the bottom edge, nothing that selects or calls out on a long hold. */
 .padsL,
 .padsR {
   position: absolute;
-  bottom: max(12px, env(safe-area-inset-bottom));
+  bottom: calc(max(10px, env(safe-area-inset-bottom)) + 8px);
   display: flex;
-  gap: 12px;
+  align-items: flex-end;
+  gap: 14px;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
 }
 .padsL {
-  left: max(12px, env(safe-area-inset-left));
+  left: calc(max(10px, env(safe-area-inset-left)) + 10px);
 }
 .padsR {
-  right: max(12px, env(safe-area-inset-right));
+  right: calc(max(10px, env(safe-area-inset-right)) + 10px);
 }
 .pad {
-  width: clamp(64px, 17vh, 86px);
-  height: clamp(64px, 17vh, 86px);
+  width: clamp(60px, 16vh, 80px);
+  height: clamp(60px, 16vh, 80px);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
   border-radius: 50%;
   border: 3px solid rgba(255, 244, 220, 0.55);
   background: rgba(19, 33, 61, 0.68);
@@ -278,6 +287,8 @@
   scale: 0.94;
 }
 .gas {
+  width: clamp(72px, 20vh, 96px);
+  height: clamp(72px, 20vh, 96px);
   background: #b6f23a;
   color: #13213d;
   border-color: rgba(19, 33, 61, 0.35);

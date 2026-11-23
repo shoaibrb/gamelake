@@ -380,46 +380,51 @@ export function cozyEnd(o: { kicker: string; stamp?: ReactNode; extra?: (p: EndP
     const { end } = p;
     return (
       <div className={cz.endCard} data-result={end.result}>
-        {o.stamp && <div className={cz.stamp}>{o.stamp}</div>}
-        {end.stars !== undefined && (
-          <div className={cz.stars} aria-hidden="true">
-            {[1, 2, 3].map((k) => (
-              <svg key={k} viewBox="0 0 24 24" data-on={k <= (end.stars ?? 0) || undefined}>
-                <path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.3l-5.9 3.2 1.2-6.5L2.5 9.4l6.6-.9z" />
-              </svg>
-            ))}
-          </div>
-        )}
-        <span className={cz.kicker}>{o.kicker}</span>
-        <h2 className={cz.endTitle}>{end.title}</h2>
-        {end.body && <p className={cz.endBody}>{end.body}</p>}
-        {o.extra?.(p)}
-        {end.cells.length > 0 && (
-          <dl className={cz.cells}>
-            {end.cells.slice(0, 3).map((c) => (
-              <div key={c.label}>
-                {/* a word value (a rank, a name) gets a smaller size so it never breaks mid-word */}
-                <dd className={String(c.value).length > 6 && /\p{L}{5}/u.test(String(c.value)) ? cz.long : undefined}>{c.value}</dd>
-                <dt>{c.label}</dt>
-              </div>
-            ))}
-          </dl>
-        )}
-        <div className={cz.badges}>{p.badges}</div>
-        {p.rewards}
-        {p.goal && <p className={cz.goal}>{p.goal}</p>}
-        <button type="button" className={cz.go} onClick={end.primary.onClick} autoFocus>
-          {end.primary.label}
-        </button>
-        <div className={cz.endRow}>
-          {end.secondary && (
-            <button type="button" className={cz.ghost} onClick={end.secondary.onClick}>
-              {end.secondary.label}
-            </button>
+        {/* two halves (display: contents normally): side by side on a short sideways screen, so the card fits it */}
+        <div className={cz.endMain}>
+          {o.stamp && <div className={cz.stamp}>{o.stamp}</div>}
+          {end.stars !== undefined && (
+            <div className={cz.stars} aria-hidden="true">
+              {[1, 2, 3].map((k) => (
+                <svg key={k} viewBox="0 0 24 24" data-on={k <= (end.stars ?? 0) || undefined}>
+                  <path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.3l-5.9 3.2 1.2-6.5L2.5 9.4l6.6-.9z" />
+                </svg>
+              ))}
+            </div>
           )}
-          <span className={cz.share}>{p.share}</span>
+          <span className={cz.kicker}>{o.kicker}</span>
+          <h2 className={cz.endTitle}>{end.title}</h2>
+          {end.body && <p className={cz.endBody}>{end.body}</p>}
+          {o.extra?.(p)}
+          {end.cells.length > 0 && (
+            <dl className={cz.cells}>
+              {end.cells.slice(0, 3).map((c) => (
+                <div key={c.label}>
+                  {/* a word value (a rank, a name) gets a smaller size so it never breaks mid-word */}
+                  <dd className={String(c.value).length > 6 && /\p{L}{5}/u.test(String(c.value)) ? cz.long : undefined}>{c.value}</dd>
+                  <dt>{c.label}</dt>
+                </div>
+              ))}
+            </dl>
+          )}
+          <div className={cz.badges}>{p.badges}</div>
         </div>
-        <div className={cz.foot}>{p.foot}</div>
+        <div className={cz.endActs}>
+          {p.rewards}
+          {p.goal && <p className={cz.goal}>{p.goal}</p>}
+          <button type="button" className={cz.go} onClick={end.primary.onClick} autoFocus>
+            {end.primary.label}
+          </button>
+          <div className={cz.endRow}>
+            {end.secondary && (
+              <button type="button" className={cz.ghost} onClick={end.secondary.onClick}>
+                {end.secondary.label}
+              </button>
+            )}
+            <span className={cz.share}>{p.share}</span>
+          </div>
+          <div className={cz.foot}>{p.foot}</div>
+        </div>
       </div>
     );
   };

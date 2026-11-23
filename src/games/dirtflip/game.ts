@@ -12,7 +12,7 @@ import { clone as cloneSkinned } from "three/examples/jsm/utils/SkeletonUtils.js
 import { releaseGL } from "../shared/gl";
 import type { Tier } from "../shared/gpuTier";
 import { dfSound } from "./audio";
-import { DT, FRONT, REAR, Key, newRun, progressOf, step, timeOf, type Inputs, type Level, type State } from "./engine";
+import { DT, FRONT, REAR, Key, groundY, newRun, progressOf, step, timeOf, type Inputs, type Level, type State } from "./engine";
 import { levelAt } from "./levels";
 
 export const ART = ["/dirtflip/rider.glb", "/dirtflip/kit.glb"];
@@ -266,6 +266,11 @@ export async function mountDF(el: HTMLElement, host: Host, finishWord: string): 
   const aBack = act("back");
   const aFwd = act("fwd");
   const aCrash = act("crash");
+  // the fall plays once and the rider stays lying where it ends
+  if (aCrash) {
+    aCrash.setLoop(THREE.LoopOnce, 1);
+    aCrash.clampWhenFinished = true;
+  }
   if (aRide) aRide.setEffectiveWeight(1);
   scene.add(rig);
 
@@ -705,7 +710,6 @@ export async function mountDF(el: HTMLElement, host: Host, finishWord: string): 
   let lean = 0;
   let crashT = 0;
   const riderVel = new THREE.Vector3();
-  const riderSpin = { w: 0 };
   let riderLoose = false;
 
   const camPos = new THREE.Vector3(0, 2, 20);
@@ -738,8 +742,10 @@ export async function mountDF(el: HTMLElement, host: Host, finishWord: string): 
     riderNode.position.copy(wp);
     riderNode.quaternion.copy(wq);
     riderNode.scale.copy(ws);
-    riderVel.set(b.vx * 0.6, Math.max(2.5, b.vy * 0.4 + 3), 0);
-    riderSpin.w = (b.w || 0) * 0.5 + (b.vx > 0 ? -3 : 3);
+    riderVel.set(b.vx * 0.6, Math.max(1.5, b.vy * 0.3 + 2), 0);
+    // stand the rider up (only the facing kept): the fall clip lays the body down from its feet, so any roll here
+    // swung the body under the ground
+    riderNode.rotation.set(0, riderNode.rotation.y, 0);
     if (aCrash) {
       aCrash.reset();
       aCrash.setEffectiveWeight(1);
@@ -860,13 +866,12 @@ export async function mountDF(el: HTMLElement, host: Host, finishWord: string): 
         crashT += dt;
         riderVel.y -= 14 * dt;
         riderNode.position.addScaledVector(riderVel, dt);
-        riderNode.rotateZ(riderSpin.w * dt);
-        const gy = dirtAt(lv, riderNode.position.x) + 0.2;
-        if (riderNode.position.y < gy) {
+        const gy = Math.max(groundY(lv, riderNode.position.x), dirtAt(lv, riderNode.position.x)) + 0.02;
+        if (riderNode.position.y <= gy) {
+          // on the ground: the feet rest on the dirt and the slide slows down
           riderNode.position.y = gy;
-          riderVel.multiplyScalar(0.3);
-          riderVel.y = Math.abs(riderVel.y) * 0.2;
-          riderSpin.w *= 0.4;
+          riderVel.y = 0;
+          riderVel.x *= Math.max(0, 1 - dt * 4);
         }
         if (st.crash === 0) attachRider();
       }
