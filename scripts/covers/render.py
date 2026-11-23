@@ -26,7 +26,8 @@ def main(only):
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.goto((HERE / "covers.html").as_uri() + "?render")
         page.evaluate("document.fonts.ready")
-        page.wait_for_timeout(300)
+        page.wait_for_load_state("load")
+        page.wait_for_timeout(1200)
         if errors:
             sys.exit("covers.html errors: " + "; ".join(errors))
         ids = page.eval_on_selector_all("figure", "els => els.map(e => e.dataset.id)")

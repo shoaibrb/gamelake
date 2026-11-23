@@ -1579,6 +1579,29 @@ const pt: GuideSet = {
         ["Precisa criar conta para jogar online?", "Não. É grátis e não tem cadastro: o GameLake cria um nome de convidado para cada jogador automaticamente. Não há chat aberto, só alguns emojis amigáveis. Se quiser, você pode criar uma conta depois para guardar seu progresso em outro aparelho."],
       ],
     },
+    isolation: {
+      intro:
+        "Jogue Isolamento grátis online, o jogo de tabuleiro que na Turquia se chama Abluka. Cada turno tem dois passos: mova sua peça uma casa em qualquer uma das oito direções e depois bloqueie uma casa vazia até o fim da partida. O tabuleiro encolhe a cada turno, e perde quem não puder se mover na sua vez. Jogue contra o Hops no Fácil, Normal ou Difícil, com um amigo na mesma tela ou online por um link. Uma partida pode ter um set ou ser melhor de três ou cinco.",
+      howTo: [
+        "O tabuleiro tem 7 × 7 azulejos. Sua peça turquesa começa no meio da fileira de baixo, e a peça cobalto no meio da fileira de cima.",
+        "Na sua vez, toque num dos anéis turquesa para mover sua peça uma casa: na horizontal, na vertical ou na diagonal, para uma casa livre sem a outra peça.",
+        "Depois toque em qualquer casa vazia do tabuleiro para bloqueá-la. Uma tampa de terracota a preenche, e ninguém pode pisar ali de novo.",
+        "Se quem tem a vez não tiver nenhuma casa livre ao lado da peça, fica cercado e perde o set. Vença sets suficientes para levar a partida.",
+      ],
+      tips: [
+        "No começo, fique perto do centro. Em campo aberto você tem até oito saídas; na borda, cinco; num canto, só três.",
+        "Bloqueie onde dói: a melhor casa costuma ser uma ao lado da outra peça, que ela precisaria para fugir, não uma lá longe.",
+        "Conte as saídas dos dois. Antes de mover, veja quantas você mantém e quantas o rival terá depois do seu bloqueio.",
+        "Cuidado com os muros. Quando as tampas dividem o tabuleiro em dois, quem fica na área maior costuma vencer, então dispute o lado maior.",
+      ],
+      faq: [
+        ["O que é Abluka?", "Abluka é o nome turco deste jogo, vendido por anos como jogo de tabuleiro de madeira: duas peças num tabuleiro pequeno, um passo e um bloqueio por turno, até alguém ficar cercado. Também é conhecido como Isolation."],
+        ["As peças andam como a rainha?", "Não. Aqui cada peça anda exatamente uma casa por turno, em qualquer uma das oito direções, como no Abluka."],
+        ["A partida pode empatar?", "Não. Cada turno tira uma casa, então no fim alguém sempre fica cercado. Se um movimento cerca as duas peças, vence quem o fez."],
+        ["Qual a força do Hops?", "No Fácil ele anda e bloqueia sem muito plano, no Normal olha um turno à frente e no Difícil calcula vários turnos. Toque em Me ensina para ver a melhor jogada; a partida passa a contar como treino."],
+        ["Posso jogar online com um amigo?", "Sim. Escolha Online, depois Jogar com um amigo, e mande o link. Partida rápida encontra outra pessoa que esteja procurando. Sua peça fica sempre embaixo na sua tela."],
+      ],
+    },
     reversi: {
       intro:
         "Jogue Reversi grátis online contra o Hops ou contra um amigo na mesma tela. Coloque suas peças pretas para cercar as brancas do Hops, vire-as para o seu lado e termine com mais peças no tabuleiro. Fácil, Médio e Difícil, com um botão Me ensina que mostra uma boa jogada e explica por quê. Você também pode jogar Reversi online com um amigo: mande um link e ele entra pelo celular ou computador.",

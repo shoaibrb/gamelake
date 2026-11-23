@@ -1086,6 +1086,24 @@ numbers (`/fonts/letterpress.css`); own Cozy frame, upright only (`UPRIGHT`), ge
   `/home/claude/tests/lines/play.py pc|ph` (Teach me plays to the end card, out/ on 8791), `net.py` (two browsers on wrangler dev 8788 +
   pages dev 8790, a line-building bot, to both end cards), `fill.py` (throttled phone: the Play fill and an early press on CbN, Stop!, Color Lines).
 
+## Isolation (Abluka, 23 Nov 2026)
+`src/games/isolation/` (id `isolation`; tr Abluka /tr/oyunlar/abluka/, en Isolation /games/isolation-game/, plain names elsewhere; gameSeo en + tr).
+Look A "Iznik Tiles" of the approved canvas https://claude.ai/artifact/TkRZnpsqqBKyMLNwwfx8Zw (white glaze with cobalt corners, thin cedar edge,
+turquoise dome = you, cobalt = the other side, gold rims, terracotta octagon plugs for blocked squares, turquoise rings for steps, gold ring on the
+last plug). Room frame (`ROOMS.isolation`, cobalt bar, gold line, Fraunces; no music: a thinking game), upright only (`UPRIGHT`), genre strategy.
+- `engine.ts` (pure, shared with the table and the worker): 7 × 7, cells 0 open / 1 blocked, `pos` per side (side 0 starts bottom middle), a turn
+  = `stepMove` (one king step onto an open square) then `stepBlock` (any open square); the side that can't move when its turn comes loses
+  (`endTurn`; both shut in = the mover wins, no draws). Hops `botAction`: Easy loose, Normal one turn ahead (`evaluate` = mobility + reachable
+  area), Hard iterative negamax over (move, block) pairs with blocks only within 2 of the other piece (`blockCands`), 700 ms in `bot.worker.ts`;
+  `botStep` = one step for the table; `teach` (also mid-turn). Sims `/home/claude/tools/isolation/sim.ts` (Normal beat Easy 17/20, Hard beat
+  Normal 10/10), `plugsim.ts`.
+- Page: plates beside the board on wide frames (≥ 760), above/below on narrow ones ("N ways out", set dots); match of 1 set / best of 3 / 5 on the
+  start card (`gl-isolation-sets`), first mover swaps every set, "Next set" card on the board between sets. Teach me = gold ring + marked block
+  (practice). Online 1v1: turn plugin `tables/src/plugins/isolation.ts` (`{to}` then `{b}` from the same seat, `midTurn` in the block step, Hops =
+  Normal, `turnS` 40, first mover swaps by round, one set a round); seat 1 sees the board turned so its piece is at the bottom.
+- Guide how-to-play-isolation (en), page guides in 12. Cover `/home/claude/tools/isolation/cover/make.py`. Tests `/home/claude/tests/isolation/play.py
+  pc|ph en|tr|ja` (out/ on 8791, a bot to the end card, Next set), `teach.py`, `net.py` (wrangler dev 8788 + pages dev 8790, both end cards).
+
 ## Guides for Stop!, Color by Number, Color Lines (23 Nov 2026)
 Shoaib set the 900 rule aside for these ("disregard the 900 rule for now, get all ready"): every game's how-to-play guide is in all 12
 languages (`/home/claude/tools/i18nguides/*_howto.py`, shared writer `common.py`), and the Stop! categories-ideas guide (`categories-game-ideas`,
@@ -1218,6 +1236,7 @@ do now" line sits above it with the buttons, choices dock above the hand.
   `CardArt` (briscola/ItalianCard.tsx, also the guide diagrams) draws the picture + a small corner index; Truco maps its suits
   (swords, clubs, coins, cups → 2, 3, 0, 1) and 10/11/12 → ranks 8/9/10 and keeps the Spanish number in the corner. Cut by
   `/home/claude/tools/napoletane/cut.py` (sheets saved there), framed by `compose.py <repo>`; offline folders in offline-games.json.
+  Their covers draw the same pictures (`napCard` in scripts/covers/cardroom.js; render.py waits for images to load).
 - Duels (23 Nov 2026): Scopa has the capture hint pill (`takeLine`, "Your 7 takes 3 + 4 or 7", 12 locales), a "what to do now" line
   above the hand (`.prompt`/`.line`), table cards sized over 1–3 rows from the room left and capped under the hand, and the score card on
   wide tables (`.scoreCard`, W ≥ 700). `useTableHeight` measures from the table's own top to the window's bottom (above the phone tab bar,

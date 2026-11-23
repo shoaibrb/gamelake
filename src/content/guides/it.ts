@@ -1578,6 +1578,29 @@ const it: GuideSet = {
         ["Serve un account per giocare online?", "No. È gratis e non devi registrarti: GameLake dà a ogni giocatore un nome ospite in automatico. Non c’è una chat libera, solo qualche emote simpatica. Se vuoi, puoi creare un account più tardi per ritrovare i tuoi progressi su un altro dispositivo."],
       ],
     },
+    isolation: {
+      intro:
+        "Gioca gratis a Isolamento online, il gioco da tavolo che in Turchia si chiama Abluka. Ogni turno ha due passi: muovi la tua pedina di una casella in una delle otto direzioni, poi blocca una casella vuota per il resto della partita. Il tabellone si restringe a ogni turno e perde chi non può muoversi quando tocca a lui. Sfida Hops in Facile, Normale o Difficile, gioca con un amico sullo stesso schermo oppure online con un link. Una partita può essere di un set o al meglio dei tre o dei cinque.",
+      howTo: [
+        "Il tabellone ha 7 × 7 piastrelle smaltate. La tua pedina turchese parte dal centro della riga in basso, quella cobalto dal centro della riga in alto.",
+        "Al tuo turno tocca uno degli anelli turchesi per muovere la pedina di una casella: in orizzontale, in verticale o in diagonale, su una casella libera senza l'altra pedina.",
+        "Poi tocca una casella vuota qualsiasi per bloccarla. Un tappo di terracotta la riempie e nessuno potrà più andarci.",
+        "Se chi deve muovere non ha più caselle libere accanto alla pedina, è bloccato e perde il set. Vinci abbastanza set per prenderti la partita.",
+      ],
+      tips: [
+        "All'inizio resta vicino al centro. In campo aperto hai fino a otto uscite; sul bordo cinque, in un angolo solo tre.",
+        "Blocca dove fa male: la casella migliore di solito è accanto all'altra pedina, una che le servirebbe per scappare.",
+        "Conta le uscite di entrambi. Prima di muovere, guarda quante ne tieni e quante ne restano all'avversario dopo il tuo blocco.",
+        "Attento ai muri. Quando i tappi dividono il tabellone in due, di solito vince chi resta nella zona più grande.",
+      ],
+      faq: [
+        ["Che cos'è l'Abluka?", "Abluka è il nome turco di questo gioco, venduto per anni come gioco da tavolo in legno: due pedine su un tabellone piccolo, un passo e un blocco a turno, finché qualcuno resta circondato. È noto anche come Isolation."],
+        ["Le pedine si muovono come una regina?", "No. Qui ogni pedina si muove di una sola casella a turno in una delle otto direzioni, come nell'Abluka."],
+        ["La partita può finire in parità?", "No. Ogni turno toglie una casella, quindi alla fine qualcuno resta sempre bloccato. Se una mossa blocca entrambe le pedine, vince chi l'ha fatta."],
+        ["Quanto è forte Hops?", "In Facile si muove e blocca senza un vero piano, in Normale guarda un turno avanti, in Difficile calcola più turni. Premi Insegnami per la sua mossa migliore; la partita conta allora come allenamento."],
+        ["Posso giocare online con un amico?", "Sì. Scegli Online, poi Gioca con un amico, e manda il link. Partita rapida trova qualcun altro in attesa. La tua pedina è sempre in basso sul tuo schermo."],
+      ],
+    },
     reversi: {
       intro:
         "Gioca a Othello (Reversi) online gratis contro la tartaruga Hops o contro un amico sullo stesso schermo. Piazza le tue pedine nere per intrappolare quelle bianche di Hops, girale dalla tua parte e chiudi la partita con più pedine sulla scacchiera. Facile, Medio e Difficile, con un pulsante Insegnami che ti mostra una buona mossa e ti spiega perché. Puoi anche giocare a Othello online con un amico: mandagli un link e si unisce da qualsiasi telefono o computer.",

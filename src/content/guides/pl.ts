@@ -1579,6 +1579,29 @@ const pl: GuideSet = {
         ["Czy do gry online potrzebuję konta?", "Nie. Jest za darmo i nie trzeba się nigdzie rejestrować: GameLake automatycznie nadaje każdemu graczowi nazwę gościa. Nie ma otwartego czatu, tylko kilka sympatycznych emotek. Konto możesz założyć później, żeby zachować postępy na innym urządzeniu."],
       ],
     },
+    isolation: {
+      intro:
+        "Zagraj za darmo w Izolację online, grę planszową znaną w Turcji jako Abluka. Każda tura ma dwa kroki: przesuń pionek o jedno pole w jednym z ośmiu kierunków, a potem zablokuj puste pole do końca gry. Plansza kurczy się z każdą turą, a kto w swojej turze nie może się ruszyć, przegrywa. Graj z Hopsem na poziomie Łatwym, Normalnym lub Trudnym, we dwoje na jednym ekranie albo online przez link. Mecz może mieć jeden set albo trwać do dwóch lub trzech wygranych.",
+      howTo: [
+        "Plansza ma 7 × 7 glazurowanych płytek. Twój turkusowy pionek zaczyna na środku dolnego rzędu, kobaltowy na środku górnego.",
+        "W swojej turze dotknij jednego z turkusowych pierścieni, by przesunąć pionek o jedno pole: w poziomie, w pionie lub po skosie, na wolne pole bez drugiego pionka.",
+        "Potem dotknij dowolnego pustego pola, by je zablokować. Zatyczka z terakoty wypełnia je i nikt już tam nie stanie.",
+        "Jeśli gracz, który ma ruch, nie ma wolnego pola obok pionka, jest otoczony i przegrywa seta. Wygraj dość setów, by zdobyć mecz.",
+      ],
+      tips: [
+        "Na początku trzymaj się środka. Na otwartej przestrzeni masz do ośmiu wyjść, przy krawędzi pięć, w rogu tylko trzy.",
+        "Blokuj tam, gdzie boli: najlepsze pole zwykle leży tuż obok drugiego pionka, takie, którego potrzebowałby do ucieczki.",
+        "Licz wyjścia obu stron. Zanim się ruszysz, sprawdź, ile ich zostanie tobie, a ile rywalowi po twojej blokadzie.",
+        "Uważaj na mury. Gdy zatyczki dzielą planszę na dwie części, zwykle wygrywa ten, kto zostanie w większej.",
+      ],
+      faq: [
+        ["Co to jest Abluka?", "Abluka to turecka nazwa tej gry, przez lata sprzedawanej jako drewniana gra planszowa: dwa pionki na małej planszy, jeden krok i jedna blokada na turę, aż ktoś zostanie otoczony. Znana jest też jako Isolation."],
+        ["Czy pionki ruszają się jak hetman?", "Nie. Tutaj każdy pionek przesuwa się dokładnie o jedno pole na turę w jednym z ośmiu kierunków, jak w Abluce."],
+        ["Czy może być remis?", "Nie. Każda tura zabiera jedno pole, więc na końcu ktoś zawsze jest otoczony. Jeśli jeden ruch zamyka oba pionki, wygrywa ten, kto go wykonał."],
+        ["Jak mocny jest Hops?", "Na Łatwym rusza się i blokuje bez planu, na Normalnym patrzy turę naprzód, na Trudnym liczy kilka tur. Naciśnij Naucz mnie, by zobaczyć jego najlepszy ruch; gra liczy się wtedy jako trening."],
+        ["Czy mogę zagrać online ze znajomym?", "Tak. Wybierz Online, potem Zagraj ze znajomym, i wyślij link. Szybka gra znajdzie kogoś, kto akurat szuka. Twój pionek zawsze jest na dole twojego ekranu."],
+      ],
+    },
     reversi: {
       intro:
         "Zagraj w Reversi online za darmo z żółwiem Hops albo ze znajomym na jednym ekranie. Układaj czarne pionki tak, by otoczyć białe pionki Hopsa, przerzucaj je na swoją stronę i skończ partię z największą liczbą pionków na planszy. Poziomy Łatwy, Średni i Trudny oraz przycisk Naucz mnie, który pokazuje dobry ruch i tłumaczy, dlaczego jest dobry. W Reversi możesz też zagrać online ze znajomym: wyślij link, a on dołączy z dowolnego telefonu lub komputera.",

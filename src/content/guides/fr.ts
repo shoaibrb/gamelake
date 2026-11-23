@@ -1579,6 +1579,29 @@ const fr: GuideSet = {
         ["Faut-il un compte pour jouer en ligne ?", "Non. C'est gratuit et sans inscription : GameLake donne automatiquement un pseudo d'invité à chaque joueur. Pas de chat libre, seulement quelques émojis sympathiques. Vous pouvez créer un compte plus tard pour retrouver votre progression sur un autre appareil."],
       ],
     },
+    isolation: {
+      intro:
+        "Joue gratuitement à l'Isolation en ligne, le jeu de plateau que la Turquie appelle Abluka. Chaque tour a deux étapes : déplace ton pion d'une case dans l'une des huit directions, puis bloque une case vide pour le reste de la partie. Le plateau rétrécit à chaque tour, et celui qui ne peut plus bouger quand vient son tour perd. Affronte Hops en Facile, Normal ou Difficile, joue à deux sur le même écran ou en ligne avec un lien. Un match se joue en une manche ou au meilleur des trois ou cinq.",
+      howTo: [
+        "Le plateau compte 7 × 7 carreaux émaillés. Ton pion turquoise part du milieu de la rangée du bas, le pion cobalt du milieu de la rangée du haut.",
+        "À ton tour, touche l'un des anneaux turquoise pour avancer ton pion d'une case : en ligne, en colonne ou en diagonale, sur une case libre où l'autre pion n'est pas.",
+        "Touche ensuite n'importe quelle case vide du plateau pour la bloquer. Un bouchon en terre cuite la remplit et personne ne pourra plus y aller.",
+        "Si le joueur dont c'est le tour n'a plus aucune case libre à côté de son pion, il est encerclé et perd la manche. Gagne assez de manches pour remporter le match.",
+      ],
+      tips: [
+        "Reste près du centre au début. En terrain dégagé tu as jusqu'à huit sorties ; au bord, cinq ; dans un coin, trois seulement.",
+        "Bloque là où ça fait mal : la meilleure case est souvent juste à côté de l'autre pion, une case dont il aurait besoin pour s'échapper.",
+        "Compte les sorties des deux côtés. Avant de jouer, regarde combien tu en gardes et combien il en restera à ton adversaire après ton blocage.",
+        "Méfie-toi des murs. Quand les bouchons coupent le plateau en deux, celui qui se retrouve dans la plus grande zone gagne souvent.",
+      ],
+      faq: [
+        ["Qu'est-ce que l'Abluka ?", "Abluka est le nom turc de ce jeu, vendu pendant des années comme jeu de plateau en bois : deux pions sur un petit plateau, un pas et un blocage par tour, jusqu'à ce que l'un soit encerclé. On l'appelle aussi Isolation."],
+        ["Les pions se déplacent-ils comme une dame ?", "Non. Ici chaque pion avance d'exactement une case par tour dans l'une des huit directions, comme dans l'Abluka."],
+        ["La partie peut-elle finir à égalité ?", "Non. Chaque tour retire une case, donc quelqu'un finit toujours encerclé. Si un coup enferme les deux pions, celui qui l'a joué gagne."],
+        ["Quel est le niveau de Hops ?", "En Facile il bouge et bloque sans grand plan, en Normal il voit un tour plus loin, en Difficile il calcule plusieurs tours. Appuie sur Apprends-moi pour voir son meilleur coup ; la partie compte alors comme entraînement."],
+        ["Puis-je jouer en ligne avec un ami ?", "Oui. Choisis En ligne, puis Jouer avec un ami, et envoie le lien. Partie rapide trouve quelqu'un d'autre qui cherche. Ton pion est toujours en bas de ton écran."],
+      ],
+    },
     reversi: {
       intro:
         "Jouez au Reversi gratuitement en ligne contre Hops la tortue ou contre un ami sur le même écran. Posez vos pions noirs pour encercler les blancs de Hops, retournez-les et finissez avec le plus de pions sur le plateau. Facile, Moyen et Difficile, avec un bouton Apprends-moi qui montre un bon coup et explique pourquoi. Vous pouvez aussi jouer au Reversi en ligne avec un ami : envoyez-lui un lien et il vous rejoint depuis son téléphone ou son ordinateur.",

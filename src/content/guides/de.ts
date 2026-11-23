@@ -1579,6 +1579,29 @@ const de: GuideSet = {
         ["Brauche ich ein Konto, um online zu spielen?", "Nein. Es ist kostenlos und ohne Anmeldung: GameLake gibt jedem Spieler automatisch einen Gastnamen. Einen offenen Chat gibt es nicht, nur ein paar freundliche Emojis. Ein Konto kannst du später anlegen, wenn du deinen Fortschritt auf einem anderen Gerät behalten willst."],
       ],
     },
+    isolation: {
+      intro:
+        "Spiel Isolation kostenlos online, das Brettspiel, das man in der Türkei als Abluka kennt. Jeder Zug hat zwei Schritte: Zieh deine Figur ein Feld in eine der acht Richtungen und sperre dann ein leeres Feld für den Rest des Spiels. Das Brett wird mit jedem Zug kleiner, und wer am Zug nicht mehr ziehen kann, verliert. Spiel gegen Hops auf Leicht, Normal oder Schwer, zu zweit am selben Bildschirm oder online per Link. Ein Match geht über einen Satz oder Best of 3 oder 5.",
+      howTo: [
+        "Das Brett hat 7 × 7 glasierte Fliesen. Deine türkise Figur startet in der Mitte der unteren Reihe, die kobaltblaue in der Mitte der oberen.",
+        "Wenn du dran bist, tippe auf einen der türkisen Ringe, um deine Figur ein Feld zu ziehen: waagerecht, senkrecht oder diagonal auf ein freies Feld ohne die andere Figur.",
+        "Tippe dann auf ein beliebiges leeres Feld, um es zu sperren. Ein Terrakotta-Stopfen füllt es, und niemand kann es mehr betreten.",
+        "Hat der Spieler am Zug kein freies Feld mehr neben seiner Figur, ist er eingesperrt und verliert den Satz. Gewinne genug Sätze für das Match.",
+      ],
+      tips: [
+        "Bleib am Anfang nah an der Mitte. Im offenen Feld hast du bis zu acht Auswege, am Rand fünf, in einer Ecke nur drei.",
+        "Sperre dort, wo es wehtut: Das beste Feld liegt meist direkt neben der anderen Figur, eines, das sie zur Flucht bräuchte.",
+        "Zähl für beide Seiten. Schau vor dem Zug, wie viele Auswege dir bleiben und wie viele dein Gegner nach deiner Sperre noch hat.",
+        "Achte auf Mauern. Wenn die Stopfen das Brett in zwei Teile trennen, gewinnt meist, wer im größeren Teil steht.",
+      ],
+      faq: [
+        ["Was ist Abluka?", "Abluka ist der türkische Name dieses Spiels, jahrelang als Holzbrettspiel verkauft: zwei Figuren auf einem kleinen Brett, ein Schritt und eine Sperre pro Zug, bis einer umzingelt ist. Bekannt ist es auch als Isolation."],
+        ["Ziehen die Figuren wie eine Dame?", "Nein. Hier zieht jede Figur pro Zug genau ein Feld in eine der acht Richtungen, wie bei Abluka."],
+        ["Kann es unentschieden enden?", "Nein. Jeder Zug nimmt ein Feld weg, also ist am Ende immer jemand eingesperrt. Sperrt ein Zug beide Figuren ein, gewinnt, wer ihn gemacht hat."],
+        ["Wie stark ist Hops?", "Auf Leicht zieht und sperrt er ohne viel Plan, auf Normal schaut er einen Zug voraus, auf Schwer rechnet er mehrere Züge. Tippe auf Zeig's mir für seinen besten Zug; das Spiel zählt dann als Übung."],
+        ["Kann ich online mit Freunden spielen?", "Ja. Wähle Online, dann Mit Freund spielen, und schick den Link. Schnelles Spiel findet jemanden, der gerade sucht. Deine Figur steht auf deinem Bildschirm immer unten."],
+      ],
+    },
     reversi: {
       intro:
         "Spiele Reversi kostenlos online gegen Hops, die Schildkröte, oder gegen einen Freund am selben Bildschirm. Setze deine schwarzen Steine so, dass du Hops' weiße einschließt, dreh sie auf deine Seite und hab am Ende die meisten Steine auf dem Brett. Leicht, Mittel und Schwer, dazu ein Zeig's-mir-Knopf, der einen guten Zug zeigt und erklärt, warum. Reversi kannst du auch online mit Freunden spielen: Schick einen Link, und dein Freund ist vom Handy oder Computer aus dabei.",

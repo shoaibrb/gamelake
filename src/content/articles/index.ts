@@ -33,6 +33,7 @@ import stopIdeas from "./en/categories-game-ideas";
 import stopAnswers from "./en/categories-game-answers";
 import cbnHowToPlay from "./en/how-to-play-color-by-number";
 import linesHowToPlay from "./en/how-to-play-color-lines";
+import isolationHowToPlay from "./en/how-to-play-isolation";
 import okey101HowToPlay from "./en/how-to-play-101-okey";
 import dashHowToPlay from "./en/how-to-play-three-legged-dash";
 import starBattleSolve from "./en/how-to-solve-star-battle";
@@ -318,6 +319,7 @@ export const articles: Article[] = [
   stopAnswers,
   cbnHowToPlay,
   linesHowToPlay,
+  isolationHowToPlay,
   okey101HowToPlay,
   dashHowToPlay,
   tsumeShogi,

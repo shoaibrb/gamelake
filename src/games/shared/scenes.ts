@@ -903,6 +903,16 @@ export const SCENES: Record<string, Scene> = {
       ["discs", 97, 96, 110, 180],
     ],
   },
+  // Isolation: warm Iznik glaze, faint cobalt rings in two corners
+  isolation: {
+    c: ["#f1e5c9", "#e5d2ad", "#d9c39a"],
+    ink: "#1c3a8c",
+    a: 0.06,
+    marks: [
+      ["rings", 4, 6, 130, 0],
+      ["rings", 96, 94, 120, 0, 0.05],
+    ],
+  },
   // Karuta: woven tatami, faint plum rings in two corners
   karuta: {
     c: ["#d3c28d", "#c9b680", "#bda872"],

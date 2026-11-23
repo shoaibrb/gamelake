@@ -1578,6 +1578,29 @@ const sv: GuideSet = {
         ["Behöver vi ett konto för att spela online?", "Nej. Det är gratis och du behöver inte registrera dig: GameLake ger varje spelare ett gästnamn automatiskt. Det finns ingen öppen chatt, bara några trevliga emotes. Du kan skapa ett konto senare för att ha kvar dina framsteg på en annan enhet."],
       ],
     },
+    isolation: {
+      intro:
+        "Spela Isolering gratis online, brädspelet som i Turkiet heter Abluka. Varje tur har två steg: flytta din pjäs en ruta åt något av de åtta hållen och spärra sedan en tom ruta resten av spelet. Brädet krymper för varje tur, och den som inte kan flytta när det är dennes tur förlorar. Spela mot Hops på Lätt, Normal eller Svår, två på samma skärm eller online via en länk. En match är ett set eller bäst av tre eller fem.",
+      howTo: [
+        "Brädet har 7 × 7 glaserade plattor. Din turkosa pjäs börjar mitt på nedersta raden, den koboltblå mitt på översta.",
+        "När det är din tur trycker du på en av de turkosa ringarna för att flytta pjäsen en ruta: åt sidan, framåt, bakåt eller diagonalt, till en fri ruta utan den andra pjäsen.",
+        "Tryck sedan på valfri tom ruta för att spärra den. En propp av terrakotta fyller den och ingen kan stå där igen.",
+        "Har spelaren som står på tur ingen fri ruta bredvid sin pjäs är den instängd och förlorar setet. Vinn tillräckligt många set för att ta matchen.",
+      ],
+      tips: [
+        "Håll dig nära mitten i början. På öppen yta har du upp till åtta vägar ut, vid kanten fem och i ett hörn bara tre.",
+        "Spärra där det svider: den bästa rutan ligger oftast precis bredvid den andra pjäsen, en ruta den skulle behöva för att fly.",
+        "Räkna för båda. Innan du flyttar, se hur många vägar ut du behåller och hur många motståndaren har kvar efter din spärr.",
+        "Se upp för murar. När propparna delar brädet i två vinner oftast den som hamnar i den större delen.",
+      ],
+      faq: [
+        ["Vad är Abluka?", "Abluka är det turkiska namnet på spelet, som i många år sålts som brädspel i trä: två pjäser på ett litet bräde, ett steg och en spärr per tur, tills någon är omringad. Det kallas också Isolation."],
+        ["Rör sig pjäserna som en dam?", "Nej. Här flyttar varje pjäs exakt en ruta per tur åt något av de åtta hållen, som i Abluka."],
+        ["Kan det bli oavgjort?", "Nej. Varje tur tar bort en ruta, så till slut är alltid någon instängd. Stänger ett drag in båda pjäserna vinner den som gjorde det."],
+        ["Hur stark är Hops?", "På Lätt flyttar och spärrar han utan någon plan, på Normal ser han en tur framåt och på Svår räknar han flera turer. Tryck på Lär mig för hans bästa drag; partiet räknas då som träning."],
+        ["Kan jag spela online med en vän?", "Ja. Välj Online, sedan Spela med en vän, och skicka länken. Snabbmatch hittar någon annan som letar. Din egen pjäs står alltid längst ner på din skärm."],
+      ],
+    },
     reversi: {
       intro:
         "Spela Reversi gratis i webbläsaren, mot sköldpaddan Hops eller mot en vän på samma skärm. Placera dina svarta brickor så att du fångar in Hops vita, vänd dem till din sida och avsluta med flest brickor på brädet. Det finns Lätt, Medel och Svår, och en Lär mig-knapp som visar ett bra drag och förklarar varför. Du kan också spela Reversi online med en vän: skicka en länk så hänger de på från valfri mobil eller dator.",

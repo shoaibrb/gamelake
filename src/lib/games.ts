@@ -1312,6 +1312,28 @@ export const games: Game[] = [
     },
   },
   {
+    id: "isolation",
+    art: "isolation",
+    category: "board",
+    // Turkey's Abluka (the classic wooden board game: move one square, then block one); elsewhere the plain name Isolation
+    name: { en: "Isolation", es: "Aislamiento", pt: "Isolamento", tr: "Abluka", fr: "Isolation", de: "Isolation", it: "Isolamento", pl: "Izolacja", nl: "Isolatie", sv: "Isolering", ja: "アイソレーション", ko: "아이솔레이션" },
+    slug: { en: "isolation-game", es: "aislamiento", pt: "isolamento", tr: "abluka", fr: "jeu-isolation", de: "isolation-spiel", it: "isolamento", pl: "izolacja", nl: "isolatie", sv: "isolering", ja: "isolation", ko: "isolation" },
+    blurb: {
+      en: "Move your piece one square, then block a square for good. Box Hops in before he boxes you in: Easy, Normal or Hard, 2 players or online.",
+      es: "Mueve tu ficha una casilla y luego bloquea una casilla para siempre. Encierra a Hops antes de que te encierre: tres niveles, 2 jugadores u online.",
+      pt: "Mova sua peça uma casa e depois bloqueie uma casa para sempre. Cerque o Hops antes que ele cerque você: três níveis, 2 jogadores ou online.",
+      tr: "Taşını bir kare oynat, sonra bir kareyi kapat. Hops seni ablukaya almadan sen onu al: Kolay, Normal ya da Zor, 2 kişilik veya online.",
+      fr: "Déplace ton pion d'une case, puis bloque une case pour de bon. Encercle Hops avant qu'il ne t'encercle : trois niveaux, à 2 ou en ligne.",
+      de: "Zieh deine Figur ein Feld und sperre dann ein Feld für immer. Sperr Hops ein, bevor er dich einsperrt: drei Stufen, zu zweit oder online.",
+      it: "Muovi la pedina di una casella, poi blocca una casella per sempre. Chiudi Hops prima che chiuda te: tre livelli, in 2 o online.",
+      pl: "Przesuń pionek o pole, a potem zablokuj pole na dobre. Otocz Hopsa, zanim on otoczy ciebie: trzy poziomy, we dwoje albo online.",
+      nl: "Zet je stuk één vakje en blokkeer daarna een vakje voor altijd. Sluit Hops op voordat hij jou opsluit: drie niveaus, met z'n tweeën of online.",
+      sv: "Flytta din pjäs en ruta och spärra sedan en ruta för gott. Stäng in Hops innan han stänger in dig: tre nivåer, två spelare eller online.",
+      ja: "駒を1マス動かし、マスを1つふさぐ。Hopsに囲まれる前に囲みましょう。3つの難しさ、2人対戦、オンライン対戦も。",
+      ko: "말을 한 칸 움직이고 칸 하나를 막아요. 홉스에게 갇히기 전에 먼저 가둬요. 세 가지 난이도, 2인용, 온라인까지.",
+    },
+  },
+  {
     id: "reversi",
     art: "reversi",
     category: "board",

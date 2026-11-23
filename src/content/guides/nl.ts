@@ -1577,6 +1577,29 @@ const nl: GuideSet = {
         ["Heb ik een account nodig om online te spelen?", "Nee. Het is gratis en je hoeft je nergens voor aan te melden: GameLake geeft elke speler automatisch een gastnaam. Er is geen open chat, alleen een paar vriendelijke emoji-reacties. Later kun je een account maken om je voortgang op een ander apparaat te bewaren."],
       ],
     },
+    isolation: {
+      intro:
+        "Speel Isolatie gratis online, het bordspel dat ze in Turkije Abluka noemen. Elke beurt heeft twee stappen: zet je stuk één vakje in een van de acht richtingen en blokkeer daarna een leeg vakje voor de rest van het spel. Het bord wordt elke beurt kleiner, en wie aan de beurt is en niet meer kan zetten, verliest. Speel tegen Hops op Makkelijk, Normaal of Moeilijk, met z'n tweeën op één scherm of online via een link. Een wedstrijd is één set of best of drie of vijf.",
+      howTo: [
+        "Het bord heeft 7 × 7 geglazuurde tegels. Je turquoise stuk begint in het midden van de onderste rij, het kobaltblauwe in het midden van de bovenste.",
+        "Tik als je aan de beurt bent op een van de turquoise ringen om je stuk één vakje te zetten: opzij, vooruit, achteruit of schuin, naar een vrij vakje zonder het andere stuk.",
+        "Tik daarna op een willekeurig leeg vakje om het te blokkeren. Een terracotta stop vult het en niemand kan er meer staan.",
+        "Heeft de speler die aan de beurt is geen vrij vakje meer naast zijn stuk, dan zit hij opgesloten en verliest hij de set. Win genoeg sets voor de wedstrijd.",
+      ],
+      tips: [
+        "Blijf in het begin dicht bij het midden. In het open veld heb je tot acht uitwegen, aan de rand vijf, in een hoek maar drie.",
+        "Blokkeer waar het pijn doet: het beste vakje ligt meestal naast het andere stuk, een vakje dat het nodig heeft om te ontsnappen.",
+        "Tel voor allebei. Kijk voor je zet hoeveel uitwegen jij houdt en hoeveel je tegenstander er na jouw blokkade nog heeft.",
+        "Let op muren. Als de stoppen het bord in tweeën delen, wint meestal wie in het grootste deel staat.",
+      ],
+      faq: [
+        ["Wat is Abluka?", "Abluka is de Turkse naam van dit spel, jarenlang verkocht als houten bordspel: twee stukken op een klein bord, één stap en één blokkade per beurt, tot iemand ingesloten is. Het heet ook wel Isolation."],
+        ["Bewegen de stukken als een dame?", "Nee. Hier zet elk stuk precies één vakje per beurt in een van de acht richtingen, net als bij Abluka."],
+        ["Kan het gelijk eindigen?", "Nee. Elke beurt haalt een vakje weg, dus aan het eind zit altijd iemand opgesloten. Sluit één zet beide stukken op, dan wint wie hem deed."],
+        ["Hoe sterk is Hops?", "Op Makkelijk zet en blokkeert hij zonder veel plan, op Normaal kijkt hij één beurt vooruit, op Moeilijk rekent hij meerdere beurten. Tik op Leer het me voor zijn beste zet; het spel telt dan als oefening."],
+        ["Kan ik online met een vriend spelen?", "Ja. Kies Online, dan Speel met een vriend, en stuur de link. Snel spel zoekt iemand anders die wacht. Je eigen stuk staat op je scherm altijd onderaan."],
+      ],
+    },
     reversi: {
       intro:
         "Speel Reversi gratis online in je browser, tegen Hops de schildpad of tegen een vriend op hetzelfde scherm. Plaats je zwarte stenen om de witte stenen van Hops in te sluiten, draai ze om naar jouw kleur en eindig met de meeste stenen op het bord. Kies uit Makkelijk, Gemiddeld en Moeilijk, met een Leer het me-knop die een goede zet laat zien en uitlegt waarom. Je kunt Reversi ook online spelen met een vriend: stuur een link en je vriend doet mee vanaf elke telefoon of computer.",
