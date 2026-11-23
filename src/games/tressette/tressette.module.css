@@ -14,7 +14,7 @@
   flex-direction: column;
   gap: 8px;
   padding: 6px 4px 12px;
-  max-width: 560px;
+  max-width: min(100%, 1040px);
 }
 
 /* ---- cards: --cw drives everything, height is 1.7 times the width ---- */

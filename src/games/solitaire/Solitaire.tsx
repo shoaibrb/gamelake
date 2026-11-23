@@ -5,6 +5,7 @@ import { UndoIcon } from "../shared/UndoIcon";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import { useTableSize } from "../cards/useTableSize";
+import { useTableHeight } from "../cards/meldLayout";
 import { celebrate } from "../cards/Cascade";
 import { CardBoard, type BoardPile } from "../cards/CardBoard";
 import { label, rankOf } from "../cards/cards";
@@ -162,6 +163,8 @@ export function Solitaire({ locale, turn3 = false, xmas = false }: { locale: Loc
   }, [state]);
   const wrap = useRef<HTMLDivElement>(null);
   const size = useTableSize(wrap, !!state);
+  // the table's own height (approved table layout, 23 Nov 2026): full screen grows the cards
+  const tableH = useTableHeight(wrap);
   const stage = useRef<HTMLDivElement>(null);
   const particles = useRef<ParticlesHandle>(null);
   const day = useRef<string | null>(null);
@@ -453,14 +456,14 @@ export function Solitaire({ locale, turn3 = false, xmas = false }: { locale: Loc
     const pad = phone ? 2 : 8;
     let cw = (W - pad * 2 - gap * 6) / 7;
     // keep the whole table on screen
-    const availH = Math.max(380, size.avail - (phone ? 300 : 280));
-    cw = Math.min(cw, availH / (1.4 * 4.4), 104);
+    const availH = Math.max(380, tableH - (phone ? 20 : 40));
+    cw = Math.min(cw, availH / (1.4 * 4.4), 150);
     const ch = Math.round(cw * 1.4);
     cw = Math.round(cw);
     const width = cw * 7 + gap * 6 + pad * 2;
     const height = Math.round(Math.max(ch * 4.4, Math.min(availH, ch * 5.1)));
     return { cw, ch, gap, pad, width, height };
-  }, [size]);
+  }, [size, tableH]);
 
   const piles: BoardPile[] = useMemo(() => {
     if (!state) return [];

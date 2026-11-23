@@ -6,6 +6,7 @@ import { UndoIcon } from "../shared/UndoIcon";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import { useTableSize } from "../cards/useTableSize";
+import { useTableHeight } from "../cards/meldLayout";
 import { celebrate } from "../cards/Cascade";
 import { CardBoard, type BoardPile } from "../cards/CardBoard";
 import { dailyNumber, hashSeed, todayKey } from "../minesweeper/engine";
@@ -99,6 +100,8 @@ export function Spider({ locale, suits }: { locale: Locale; suits?: 1 | 4 }) {
   const [lesson, setLesson] = useState<string | null>(null);
   const wrap = useRef<HTMLDivElement>(null);
   const size = useTableSize(wrap, !!state);
+  // the table's own height (approved table layout, 23 Nov 2026): full screen grows the cards
+  const tableH = useTableHeight(wrap);
   const stage = useRef<HTMLDivElement>(null);
   const particles = useRef<ParticlesHandle>(null);
   const day = useRef<string | null>(null);
@@ -303,14 +306,14 @@ export function Spider({ locale, suits }: { locale: Locale; suits?: 1 | 4 }) {
     const gap = phone ? 3 : Math.max(5, Math.round(W * 0.01));
     const pad = phone ? 1 : 6;
     let cw = (W - pad * 2 - gap * 9) / 10;
-    const availH = Math.max(400, size.avail - (phone ? 290 : 270));
-    cw = Math.min(cw, availH / (1.4 * 5), 88);
+    const availH = Math.max(400, tableH - (phone ? 20 : 40));
+    cw = Math.min(cw, availH / (1.4 * 5), 132);
     const ch = Math.round(cw * 1.4);
     cw = Math.round(cw);
     const width = cw * 10 + gap * 9 + pad * 2;
     const height = Math.round(Math.max(ch * 5, Math.min(availH, ch * 6.5)));
     return { cw, ch, gap, pad, width, height };
-  }, [size]);
+  }, [size, tableH]);
 
   const piles: BoardPile[] = useMemo(() => {
     if (!state) return [];

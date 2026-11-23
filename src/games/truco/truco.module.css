@@ -2,8 +2,9 @@
 .table {
   position: relative;
   z-index: 1;
-  width: min(100%, 640px);
+  width: min(100%, 1000px);
   margin: 0 auto;
+  container-type: inline-size;
   padding: 14px 14px 12px;
   display: grid;
   gap: 12px;
@@ -417,5 +418,39 @@
 @media (prefers-reduced-motion: reduce) {
   .handCard {
     transition: none;
+  }
+}
+
+/* the approved table layout (23 Nov 2026): on a wide table the cards grow with it (they were fixed at 74 px) */
+@container (min-width: 700px) {
+  .face:not(.small),
+  .back:not(.small) {
+    width: clamp(74px, 12cqw, 124px);
+    height: clamp(108px, 17.5cqw, 181px);
+    border-radius: 12px;
+  }
+  .face:not(.small) .num {
+    font-size: clamp(18px, 2.6cqw, 28px);
+  }
+  .face:not(.small) .pip svg {
+    width: clamp(34px, 6cqw, 62px);
+    height: clamp(34px, 6cqw, 62px);
+  }
+  .small {
+    width: clamp(44px, 7.2cqw, 76px);
+    height: clamp(64px, 10.5cqw, 111px);
+  }
+  .small .pip svg {
+    width: clamp(22px, 3.6cqw, 40px);
+    height: clamp(22px, 3.6cqw, 40px);
+  }
+  .hand {
+    min-height: clamp(116px, 19cqw, 200px);
+  }
+  .trick {
+    min-height: clamp(150px, 24cqw, 260px);
+  }
+  .slot {
+    min-height: clamp(64px, 11cqw, 120px);
   }
 }
