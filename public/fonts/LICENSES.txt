@@ -2248,3 +2248,5 @@ Bangers (public/fonts/hopsketch.css) — SIL Open Font License 1.1, Copyright 20
 Comic Neue (public/fonts/hopsketch.css) — SIL Open Font License 1.1, Copyright 2014 The Comic Neue Project Authors (https://github.com/crozynski/comicneue), via Fontsource.
 Bungee (public/fonts/minigolf.css) — SIL Open Font License 1.1, Copyright 2008 The Bungee Project Authors (https://github.com/djrrb/Bungee), via Fontsource.
 Bowlby One (public/fonts/stop.css) — SIL Open Font License 1.1, Copyright 2011 Vernon Adams (vern@newtypography.co.uk), with Reserved Font Names "Bowlby" "Bowlby One" and "Bowlby One SC", via Fontsource.
+Michroma (public/fonts/drift.css) — SIL Open Font License 1.1, Copyright 2011 The Michroma Project Authors (https://github.com/googlefonts/Michroma-font), via Fontsource.
+Chakra Petch (public/fonts/drift.css) — SIL Open Font License 1.1, Copyright 2018 The Chakra Petch Project Authors (https://github.com/m4rc1e/Chakra-Petch), via Fontsource.

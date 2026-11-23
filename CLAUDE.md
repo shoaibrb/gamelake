@@ -915,7 +915,7 @@ Duet Rhythm keeps its volume button (the song IS the game, it plays with music o
 
 ## Revamp queue (21 Nov 2026): games still in the old standard frame
 Full list, the recipe and the mockup generator: project doc `gamelake-revamp-queue` (+ `arcade-canvas-gen.py` / `arcade-canvas-base.py`).
-Need a new mockup canvas first: Drift Racing.
+None left: Drift Racing shipped its frame on 23 Nov 2026 (a light pass; the game itself gets a full rebuild later).
 Remove a game from this list when its revamp ships.
 
 ## No containers in containers, no stretched buttons, Menu's way back (Shoaib, 22 Nov 2026)
@@ -1135,8 +1135,7 @@ A new portrait game goes in
 `UPRIGHT`; games that also play well sideways (card tables, Mahjong, Jigsaw, racers, Mini Golf) stay out.
 
 ## Full screen
-Drift Racing sizes its road from where the lake starts down to the frame's bottom (never from the lake's own height: that
-fed back on itself on Android and the road collapsed and grew in a loop). Hops' line (Hops, Teach me, level) folds away in full screen for every game (`HopFold.tsx`: hide button at the end of the line, a Hops
+Hops' line (Hops, Teach me, level) folds away in full screen for every game (`HopFold.tsx`: hide button at the end of the line, a Hops
 button in the bar brings it back; remembered as `gl-hop-off`, folded by default on a phone on its side). Frames mark it with
 `data-hop-off` on the root and `data-hop-row` on the line (GameShell, Minesweeper, Sudoku, Word Search do). On a phone on its side the bar,
 gaps and lake frame are thin and games may shrink to 0.48 before the view scrolls.
@@ -1275,6 +1274,19 @@ it). The on-table score numbers are gone. Cover `public/covers/pingpong.webp` is
 Tests `/home/claude/tests/pp/net.py` (two browsers to both end cards) and `/home/claude/ppmock/play.py` (desktop, desktop full screen and phone
 full screen to the end card with `__GL_TEST__` + `__ppScore`). The three ping pong
 guides belong to Table Tennis 3D. Tune the AI with a bot (both sides) after engine changes: a human-like player should beat Easy, about tie Medium.
+
+## Drift Racing frame "Neon Drift" (23 Nov 2026)
+Shoaib picked D of the canvas "Drift Racing: own frame" (https://claude.ai/artifact/NnbESJ2PweQvJKsJxGUBNb; A–C were rejected as repeats of
+other games' frames: "something that matches the game"). A light pass until the game's full rebuild: the Cozy kit (GameShell `edge noCoach
+hideModes stats={null} hopInside noAudio look endSkin`, `CozyBar`, `useCozy`, `cozyEnd`), colours from the game's own neon (pink #ff3da5, cyan
+#3de8ff), Michroma titles + Chakra Petch numbers self-hosted in `/fonts/drift.css`. The 3D view fills the body under the bar edge to edge
+(`useBoxSize`; the old window/lake measuring is gone). HUD from the game's mechanics: place + lap + clock, the combo as five flames (orange from
+×4 = `FIRE_MULT`, the fire trail), a drift-angle gauge (`Car.slip`, computers only), standings with paint chips, neon minimap, speed + Nitro
+tube; phones: one line on top (the combo drops under it when upright), round pads (◀ ▶, pink Drift, cyan Boost). The Garage is the start
+card (neon GARAGE sign, circuits, car, paints, How hard tiles, Online, RACE; sideways phones three tight columns, upright one column with
+RACE sticky at the bottom). Menu during a race opens the garage over a PAUSED race (`gg.paused`, the frame loop only renders) with the ✕;
+any choice there starts fresh. The online card's × goes back to the garage (`useOnlineClose`). Test `/home/claude/tests/drift/play.py
+pc|ph|side [full]` (garage, race, Menu pause/✕, `__driftEnd(place)` for the end card, corners).
 
 ## Drift Racing (12 Nov 2026)
 `src/games/drift/` (three.js, only in the drift chunk): `track.ts` (circuits: a closed centre line resampled every metre;

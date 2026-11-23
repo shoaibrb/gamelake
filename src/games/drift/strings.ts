@@ -5,7 +5,7 @@ export type DriftStrings = {
   /** Pop-up when the combo is long enough to set a fire trail. */
   fire: string;
   /** The garage before a race: circuit and car. */
-  garage: { circuit: string; car: string; paint: string; race: string; bodies: [string, string, string]; speed: string; accel: string; grip: string; tags: Record<"midnight" | "sakura" | "dune" | "frost", string> };
+  garage: { /** the neon sign over the garage */ title: string; circuit: string; car: string; paint: string; race: string; bodies: [string, string, string]; speed: string; accel: string; grip: string; tags: Record<"midnight" | "sakura" | "dune" | "frost", string> };
   helpDesk: string;
   tapStart: string;
   keyStart: string;
@@ -51,7 +51,7 @@ export const driftStrings: Record<Locale, DriftStrings> = {
   en: {
     help: "Gas is automatic and the car follows the road. Hold ◀ or ▶ into a bend to drift through it; hold Drift for a deeper slide that scores more. Chain drifts to ×4 and you leave a fire trail. Drifting fills your Nitro: tap Boost on a straight. Walls and other cars cost you speed and your combo. Two laps, eight cars: finish first.",
     fire: "On fire!",
-    garage: { circuit: "Circuit", car: "Car", paint: "Paint", race: "Race!", bodies: ["GT coupé", "Hatchback", "Muscle car"], speed: "Speed", accel: "Acceleration", grip: "Grip", tags: { midnight: "Night city", sakura: "Sunny streets", dune: "Desert sunset", frost: "Snow and ice" } },
+    garage: { title: "Garage", circuit: "Circuit", car: "Car", paint: "Paint", race: "Race!", bodies: ["GT coupé", "Hatchback", "Muscle car"], speed: "Speed", accel: "Acceleration", grip: "Grip", tags: { midnight: "Night city", sakura: "Sunny streets", dune: "Desert sunset", frost: "Snow and ice" } },
     helpDesk: "↑ gas, ↓ brake, ← → steer: steer into a bend at speed and the car slides through it. Hold Space for a deeper drift that scores more; chain drifts to ×4 for a fire trail; Shift fires your Nitro, which drifting fills. Walls and other cars cost you speed and your combo. Two laps, eight cars: finish first.",
     tapStart: "Tap to start",
     keyStart: "Press Enter or click to start",
@@ -93,7 +93,7 @@ export const driftStrings: Record<Locale, DriftStrings> = {
   es: {
     help: "El acelerador va solo y el coche sigue la carretera. Mantén ◀ o ▶ hacia la curva para cruzarla derrapando; mantén Derrape para un derrape más cruzado que da más puntos. Encadena derrapes hasta ×4 y dejarás un rastro de fuego. Derrapar llena tu nitro: pulsa Turbo en las rectas. Los muros y los demás coches te cuestan velocidad y el combo. Dos vueltas, ocho coches: llega el primero.",
     fire: "¡En llamas!",
-    garage: { circuit: "Circuito", car: "Coche", paint: "Pintura", race: "¡A correr!", bodies: ["Cupé GT", "Compacto", "Muscle car"], speed: "Velocidad", accel: "Aceleración", grip: "Agarre", tags: { midnight: "Ciudad de noche", sakura: "Calles al sol", dune: "Atardecer en el desierto", frost: "Nieve y hielo" } },
+    garage: { title: "Garaje", circuit: "Circuito", car: "Coche", paint: "Pintura", race: "¡A correr!", bodies: ["Cupé GT", "Compacto", "Muscle car"], speed: "Velocidad", accel: "Aceleración", grip: "Agarre", tags: { midnight: "Ciudad de noche", sakura: "Calles al sol", dune: "Atardecer en el desierto", frost: "Nieve y hielo" } },
     helpDesk: "↑ acelerar, ↓ frenar, ← → girar: gira hacia la curva con velocidad y el coche la cruza derrapando. Mantén Espacio para un derrape más cruzado que da más puntos; encadena derrapes hasta ×4 para un rastro de fuego; Mayús lanza el nitro, que se llena derrapando. Los muros y los demás coches te cuestan velocidad y el combo. Dos vueltas, ocho coches: llega el primero.",
     tapStart: "Toca para empezar",
     keyStart: "Pulsa Intro o haz clic para empezar",
@@ -135,7 +135,7 @@ export const driftStrings: Record<Locale, DriftStrings> = {
   pt: {
     help: "O acelerador é automático e o carro segue a pista. Segure ◀ ou ▶ para o lado da curva para fazê-la de drift; segure Drift para uma derrapagem mais funda que vale mais pontos. Encadeie drifts até ×4 e você deixa um rastro de fogo. Fazer drift enche o nitro: toque em Turbo nas retas. Muros e outros carros custam velocidade e o combo. Duas voltas, oito carros: chegue em primeiro.",
     fire: "Pegando fogo!",
-    garage: { circuit: "Circuito", car: "Carro", paint: "Pintura", race: "Correr!", bodies: ["Cupê GT", "Hatch", "Muscle car"], speed: "Velocidade", accel: "Aceleração", grip: "Aderência", tags: { midnight: "Cidade à noite", sakura: "Ruas ensolaradas", dune: "Pôr do sol no deserto", frost: "Neve e gelo" } },
+    garage: { title: "Garagem", circuit: "Circuito", car: "Carro", paint: "Pintura", race: "Correr!", bodies: ["Cupê GT", "Hatch", "Muscle car"], speed: "Velocidade", accel: "Aceleração", grip: "Aderência", tags: { midnight: "Cidade à noite", sakura: "Ruas ensolaradas", dune: "Pôr do sol no deserto", frost: "Neve e gelo" } },
     helpDesk: "↑ acelerar, ↓ frear, ← → virar: vire para a curva com velocidade e o carro desliza por ela. Segure Espaço para um drift mais fundo que vale mais pontos; encadeie drifts até ×4 para um rastro de fogo; Shift solta o nitro, que enche com o drift. Muros e outros carros custam velocidade e o combo. Duas voltas, oito carros: chegue em primeiro.",
     tapStart: "Toque para começar",
     keyStart: "Aperte Enter ou clique para começar",
@@ -177,7 +177,7 @@ export const driftStrings: Record<Locale, DriftStrings> = {
   tr: {
     help: "Gaz otomatik ve araba yolu kendisi takip eder. Virajı drift ile geçmek için ◀ veya ▶'yi virajın yönüne basılı tut; daha derin ve daha çok puan getiren bir kayma için Drift'i basılı tut. Driftleri ×4'e kadar zincirle, arkanda ateş izi bırak. Drift yapmak nitronu doldurur: düzlüklerde Turbo'ya dokun. Duvarlar ve diğer arabalar hızına ve kombona mal olur. İki tur, sekiz araba: birinci bitir.",
     fire: "Alev aldın!",
-    garage: { circuit: "Pist", car: "Araba", paint: "Renk", race: "Yarış!", bodies: ["GT kupe", "Hatchback", "Muscle car"], speed: "Hız", accel: "İvme", grip: "Yol tutuş", tags: { midnight: "Gece şehri", sakura: "Güneşli sokaklar", dune: "Çölde gün batımı", frost: "Kar ve buz" } },
+    garage: { title: "Garaj", circuit: "Pist", car: "Araba", paint: "Renk", race: "Yarış!", bodies: ["GT kupe", "Hatchback", "Muscle car"], speed: "Hız", accel: "İvme", grip: "Yol tutuş", tags: { midnight: "Gece şehri", sakura: "Güneşli sokaklar", dune: "Çölde gün batımı", frost: "Kar ve buz" } },
     helpDesk: "↑ gaz, ↓ fren, ← → direksiyon: virajı hızla dön, araba kayarak geçer. Daha derin ve daha çok puan getiren drift için Space'i basılı tut; ateş izi için driftleri ×4'e kadar zincirle; Shift nitroyu ateşler, nitro drift yaptıkça dolar. Duvarlar ve diğer arabalar hızına ve kombona mal olur. İki tur, sekiz araba: birinci bitir.",
     tapStart: "Başlamak için dokun",
     keyStart: "Başlamak için Enter'a bas ya da tıkla",
@@ -219,7 +219,7 @@ export const driftStrings: Record<Locale, DriftStrings> = {
   fr: {
     help: "L'accélérateur est automatique et la voiture suit la route. Maintenez ◀ ou ▶ vers le virage pour le passer en drift ; maintenez Drift pour une glisse plus profonde qui rapporte plus. Enchaînez les drifts jusqu'à ×4 et vous laissez une traînée de feu. Drifter remplit votre nitro : touchez Turbo dans les lignes droites. Les murs et les autres voitures vous coûtent de la vitesse et votre combo. Deux tours, huit voitures : finissez premier.",
     fire: "En feu !",
-    garage: { circuit: "Circuit", car: "Voiture", paint: "Couleur", race: "En piste !", bodies: ["Coupé GT", "Citadine", "Muscle car"], speed: "Vitesse", accel: "Accélération", grip: "Adhérence", tags: { midnight: "Ville de nuit", sakura: "Rues ensoleillées", dune: "Coucher de soleil désert", frost: "Neige et glace" } },
+    garage: { title: "Garage", circuit: "Circuit", car: "Voiture", paint: "Couleur", race: "En piste !", bodies: ["Coupé GT", "Citadine", "Muscle car"], speed: "Vitesse", accel: "Accélération", grip: "Adhérence", tags: { midnight: "Ville de nuit", sakura: "Rues ensoleillées", dune: "Coucher de soleil désert", frost: "Neige et glace" } },
     helpDesk: "↑ accélérer, ↓ freiner, ← → tourner : braquez dans le virage avec de la vitesse et la voiture le passe en glisse. Maintenez Espace pour un drift plus profond qui rapporte plus ; enchaînez jusqu'à ×4 pour une traînée de feu ; Maj déclenche la nitro, qui se remplit en driftant. Les murs et les autres voitures vous coûtent de la vitesse et votre combo. Deux tours, huit voitures : finissez premier.",
     tapStart: "Touchez pour commencer",
     keyStart: "Appuyez sur Entrée ou cliquez pour commencer",
@@ -261,7 +261,7 @@ export const driftStrings: Record<Locale, DriftStrings> = {
   de: {
     help: "Gas gibt das Auto selbst, und es folgt der Straße. Halt ◀ oder ▶ in die Kurve, um sie im Drift zu nehmen; halt Drift für einen tieferen Slide, der mehr Punkte bringt. Kette Drifts bis ×4 und du ziehst eine Feuerspur. Driften füllt dein Nitro: tipp auf den Geraden auf Boost. Wände und andere Autos kosten dich Tempo und deine Kombo. Zwei Runden, acht Autos: komm als Erster ins Ziel.",
     fire: "In Flammen!",
-    garage: { circuit: "Strecke", car: "Auto", paint: "Lack", race: "Los geht's!", bodies: ["GT-Coupé", "Kompakter", "Muscle-Car"], speed: "Tempo", accel: "Beschleunigung", grip: "Grip", tags: { midnight: "Stadt bei Nacht", sakura: "Sonnige Straßen", dune: "Wüste im Abendlicht", frost: "Schnee und Eis" } },
+    garage: { title: "Garage", circuit: "Strecke", car: "Auto", paint: "Lack", race: "Los geht's!", bodies: ["GT-Coupé", "Kompakter", "Muscle-Car"], speed: "Tempo", accel: "Beschleunigung", grip: "Grip", tags: { midnight: "Stadt bei Nacht", sakura: "Sonnige Straßen", dune: "Wüste im Abendlicht", frost: "Schnee und Eis" } },
     helpDesk: "↑ Gas, ↓ Bremse, ← → lenken: lenk mit Tempo in die Kurve, dann rutscht das Auto hindurch. Halt die Leertaste für einen tieferen Drift mit mehr Punkten; Drifts bis ×4 verketten gibt eine Feuerspur; Umschalt zündet dein Nitro, das sich beim Driften füllt. Wände und andere Autos kosten dich Tempo und deine Kombo. Zwei Runden, acht Autos: komm als Erster ins Ziel.",
     tapStart: "Tippen zum Starten",
     keyStart: "Enter drücken oder klicken zum Starten",
@@ -303,7 +303,7 @@ export const driftStrings: Record<Locale, DriftStrings> = {
   it: {
     help: "L'acceleratore è automatico e l'auto segue la strada. Tieni premuto ◀ o ▶ verso la curva per farla in drift; tieni premuto Drift per una sbandata più profonda che vale di più. Concatena i drift fino a ×4 e lasci una scia di fuoco. Il drift riempie il nitro: tocca Turbo sui rettilinei. Muri e altre auto ti costano velocità e combo. Due giri, otto auto: arriva primo.",
     fire: "In fiamme!",
-    garage: { circuit: "Circuito", car: "Auto", paint: "Colore", race: "Si parte!", bodies: ["Coupé GT", "Compatta", "Muscle car"], speed: "Velocità", accel: "Accelerazione", grip: "Aderenza", tags: { midnight: "Città di notte", sakura: "Strade al sole", dune: "Tramonto nel deserto", frost: "Neve e ghiaccio" } },
+    garage: { title: "Garage", circuit: "Circuito", car: "Auto", paint: "Colore", race: "Si parte!", bodies: ["Coupé GT", "Compatta", "Muscle car"], speed: "Velocità", accel: "Accelerazione", grip: "Aderenza", tags: { midnight: "Città di notte", sakura: "Strade al sole", dune: "Tramonto nel deserto", frost: "Neve e ghiaccio" } },
     helpDesk: "↑ gas, ↓ freno, ← → sterzo: sterza in curva con velocità e l'auto la passa in sbandata. Tieni premuto Spazio per un drift più profondo che vale di più; concatena fino a ×4 per una scia di fuoco; Maiusc accende il nitro, che si riempie col drift. Muri e altre auto ti costano velocità e combo. Due giri, otto auto: arriva primo.",
     tapStart: "Tocca per iniziare",
     keyStart: "Premi Invio o fai clic per iniziare",
@@ -345,7 +345,7 @@ export const driftStrings: Record<Locale, DriftStrings> = {
   pl: {
     help: "Gaz działa sam, a auto trzyma się drogi. Przytrzymaj ◀ albo ▶ w stronę zakrętu, żeby przejechać go bokiem; przytrzymaj Drift, żeby wejść w głębszy poślizg za więcej punktów. Połącz drifty do ×4, a zostawisz za sobą ogień. Drift napełnia nitro: na prostych dotknij Turbo. Ściany i inne auta kosztują cię prędkość i combo. Dwa okrążenia, osiem aut: dojedź pierwszy.",
     fire: "W ogniu!",
-    garage: { circuit: "Tor", car: "Auto", paint: "Lakier", race: "Start!", bodies: ["Coupé GT", "Hatchback", "Muscle car"], speed: "Prędkość", accel: "Przyspieszenie", grip: "Przyczepność", tags: { midnight: "Miasto nocą", sakura: "Słoneczne ulice", dune: "Zachód słońca na pustyni", frost: "Śnieg i lód" } },
+    garage: { title: "Garaż", circuit: "Tor", car: "Auto", paint: "Lakier", race: "Start!", bodies: ["Coupé GT", "Hatchback", "Muscle car"], speed: "Prędkość", accel: "Przyspieszenie", grip: "Przyczepność", tags: { midnight: "Miasto nocą", sakura: "Słoneczne ulice", dune: "Zachód słońca na pustyni", frost: "Śnieg i lód" } },
     helpDesk: "↑ gaz, ↓ hamulec, ← → skręt: skręć w zakręt z prędkością, a auto przejedzie go bokiem. Przytrzymaj spację, żeby wejść w głębszy drift za więcej punktów; połącz drifty do ×4, a zostawisz ogień; Shift odpala nitro, które napełnia się podczas driftu. Ściany i inne auta kosztują cię prędkość i combo. Dwa okrążenia, osiem aut: dojedź pierwszy.",
     tapStart: "Dotknij, żeby zacząć",
     keyStart: "Naciśnij Enter albo kliknij, żeby zacząć",
@@ -387,7 +387,7 @@ export const driftStrings: Record<Locale, DriftStrings> = {
   nl: {
     help: "Gas geven gaat vanzelf en de auto volgt de weg. Houd ◀ of ▶ ingedrukt in een bocht om erdoorheen te driften; houd Drift ingedrukt voor een diepere slide die meer punten oplevert. Combineer drifts tot ×4 en je laat een vuurspoor achter. Driften vult je Nitro: tik op Boost op een rechte stuk. Muren en andere auto's kosten je snelheid en je combo. Twee rondes, acht auto's: finish als eerste.",
     fire: "Je staat in brand!",
-    garage: { circuit: "Circuit", car: "Auto", paint: "Kleur", race: "Race!", bodies: ["GT-coupé", "Hatchback", "Muscle car"], speed: "Snelheid", accel: "Acceleratie", grip: "Grip", tags: { midnight: "Stad bij nacht", sakura: "Zonnige straten", dune: "Woestijnzonsondergang", frost: "Sneeuw en ijs" } },
+    garage: { title: "Garage", circuit: "Circuit", car: "Auto", paint: "Kleur", race: "Race!", bodies: ["GT-coupé", "Hatchback", "Muscle car"], speed: "Snelheid", accel: "Acceleratie", grip: "Grip", tags: { midnight: "Stad bij nacht", sakura: "Zonnige straten", dune: "Woestijnzonsondergang", frost: "Sneeuw en ijs" } },
     helpDesk: "↑ gas, ↓ remmen, ← → sturen: stuur met snelheid een bocht in en de auto glijdt erdoorheen. Houd Spatie ingedrukt voor een diepere drift die meer punten oplevert; combineer drifts tot ×4 voor een vuurspoor; met Shift geef je Nitro, die je vult door te driften. Muren en andere auto's kosten je snelheid en je combo. Twee rondes, acht auto's: finish als eerste.",
     tapStart: "Tik om te starten",
     keyStart: "Druk op Enter of klik om te starten",
@@ -429,7 +429,7 @@ export const driftStrings: Record<Locale, DriftStrings> = {
   sv: {
     help: "Gasen sköter sig själv och bilen följer vägen. Håll ◀ eller ▶ in i en kurva för att drifta genom den. Håll Drift för en djupare sladd som ger mer poäng. Kedja driftar upp till ×4 så får du ett eldspår. Driftandet fyller din Nitro: tryck på Boost på raksträckorna. Väggar och andra bilar kostar fart och bryter din combo. Två varv, åtta bilar: kom först.",
     fire: "Det brinner!",
-    garage: { circuit: "Bana", car: "Bil", paint: "Lack", race: "Kör!", bodies: ["GT-coupé", "Halvkombi", "Muskelbil"], speed: "Fart", accel: "Acceleration", grip: "Grepp", tags: { midnight: "Stad i natten", sakura: "Soliga gator", dune: "Öken i solnedgång", frost: "Snö och is" } },
+    garage: { title: "Garage", circuit: "Bana", car: "Bil", paint: "Lack", race: "Kör!", bodies: ["GT-coupé", "Halvkombi", "Muskelbil"], speed: "Fart", accel: "Acceleration", grip: "Grepp", tags: { midnight: "Stad i natten", sakura: "Soliga gator", dune: "Öken i solnedgång", frost: "Snö och is" } },
     helpDesk: "↑ gas, ↓ broms, ← → styr: styr in i en kurva i fart så sladdar bilen genom den. Håll Space för en djupare drift som ger mer poäng. Kedja driftar upp till ×4 för ett eldspår. Shift aktiverar din Nitro, som driftandet fyller. Väggar och andra bilar kostar fart och bryter din combo. Två varv, åtta bilar: kom först.",
     tapStart: "Tryck för att starta",
     keyStart: "Tryck Enter eller klicka för att starta",
@@ -471,7 +471,7 @@ export const driftStrings: Record<Locale, DriftStrings> = {
   ja: {
     help: "アクセルは自動で、車は道なりに進みます。カーブでは ◀ か ▶ を押し続けてドリフトしましょう。ドリフトを押し続けるともっと深く滑って、スコアも高くなります。ドリフトをつなげると最大×4になり、炎のトレイルが出ます。ドリフトでニトロがたまるので、直線でブーストをタップ。壁や他の車にぶつかると、スピードとコンボを失います。2周、8台のレースで1位をめざしましょう。",
     fire: "燃えてる！",
-    garage: { circuit: "コース", car: "車", paint: "カラー", race: "スタート！", bodies: ["GTクーペ", "ハッチバック", "マッスルカー"], speed: "スピード", accel: "加速", grip: "グリップ", tags: { midnight: "夜の街", sakura: "晴れの街並み", dune: "砂漠の夕日", frost: "雪と氷" } },
+    garage: { title: "ガレージ", circuit: "コース", car: "車", paint: "カラー", race: "スタート！", bodies: ["GTクーペ", "ハッチバック", "マッスルカー"], speed: "スピード", accel: "加速", grip: "グリップ", tags: { midnight: "夜の街", sakura: "晴れの街並み", dune: "砂漠の夕日", frost: "雪と氷" } },
     helpDesk: "↑ アクセル、↓ ブレーキ、← → ハンドル。スピードを出したままカーブに向けて切ると、車が滑って曲がります。スペースを押し続けるともっと深いドリフトになり、スコアも高くなります。ドリフトを×4までつなげると炎のトレイルが出ます。Shift でニトロを噴射できて、ニトロはドリフトでたまります。壁や他の車にぶつかると、スピードとコンボを失います。2周、8台のレースで1位をめざしましょう。",
     tapStart: "タップでスタート",
     keyStart: "Enterキーかクリックでスタート",
@@ -513,7 +513,7 @@ export const driftStrings: Record<Locale, DriftStrings> = {
   ko: {
     help: "가속은 자동이고 차는 도로를 따라가요. 커브에서 ◀ 또는 ▶를 꾹 누르면 드리프트해요. 드리프트를 길게 누르면 더 깊게 미끄러지고 점수도 더 많아요. 드리프트를 이어 ×4까지 가면 불꽃 자국이 남아요. 드리프트하면 니트로가 차요. 직선에서 부스트를 누르세요. 벽이나 다른 차에 부딪히면 속도와 콤보를 잃어요. 2바퀴, 8대: 1등으로 들어오세요.",
     fire: "불타오른다!",
-    garage: { circuit: "서킷", car: "자동차", paint: "색상", race: "출발!", bodies: ["GT 쿠페", "해치백", "머슬카"], speed: "속도", accel: "가속", grip: "그립", tags: { midnight: "밤의 도시", sakura: "햇살 가득한 거리", dune: "사막의 노을", frost: "눈과 얼음" } },
+    garage: { title: "차고", circuit: "서킷", car: "자동차", paint: "색상", race: "출발!", bodies: ["GT 쿠페", "해치백", "머슬카"], speed: "속도", accel: "가속", grip: "그립", tags: { midnight: "밤의 도시", sakura: "햇살 가득한 거리", dune: "사막의 노을", frost: "눈과 얼음" } },
     helpDesk: "↑ 가속, ↓ 브레이크, ← → 조향: 빠른 속도로 커브에 꺾어 들어가면 미끄러지며 돌아요. 스페이스를 누르고 있으면 더 깊게 드리프트해서 점수가 더 많아요. 드리프트를 이어 ×4까지 가면 불꽃 자국이 남아요. Shift로 니트로 발사(드리프트하면 차요). 벽이나 다른 차에 부딪히면 속도와 콤보를 잃어요. 2바퀴, 8대: 1등으로 들어오세요.",
     tapStart: "눌러서 시작",
     keyStart: "Enter를 누르거나 클릭해서 시작",
