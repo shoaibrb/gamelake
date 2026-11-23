@@ -865,6 +865,17 @@ what you need least, tighten the game near a best score or after a streak, or ch
 the same fixed rules for everyone, shown on the start card. Hops' bots may be strong, but they never see hidden cards or future
 deals the player can't. New games follow this, and a revamp checks its dealer against it (Block Puzzle: `deal` in engine.ts).
 
+## Hard rule: no thin translations for now (Shoaib, 23 Nov 2026)
+Google's November 2026 core update (10–24 Nov) cut GameLake's Google impressions ~95% from 15 Nov (position ~25 → ~50; the Batak page
+fell out of the index; Bing is unaffected). Likely cause: a one-month-old site with few links that grew to ~4,450 pages in 12 languages,
+many of them thin look-alikes (variant pages, low-demand translated guides). Until Shoaib lifts this:
+- New games ship their page in English plus only the languages whose market searches the game (the 900 rule again; the 23 Nov
+  "once made, all 12 languages" and "900 rule set aside for guides" decisions are paused).
+- No new variant pages, seasonal copies of existing games or translated guides for markets under 900 searches.
+- Games, bug fixes, speed and gameplay work carry on as normal.
+- Pruning (merge/noindex of thin page types) happens once, after the rollout ends, from a list Shoaib approves.
+Social (Instagram, Pinterest) is handled in its own chat.
+
 ## Hard rule: 900 searches a month (Shoaib, 21 Nov 2026)
 No new game, variant page or guide for a language unless its main term has at least **900 monthly searches in that
 language's market** (Ahrefs, checked before any work starts; note the term, volume and KD in the code next to it).
