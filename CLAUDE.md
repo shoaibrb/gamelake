@@ -1728,6 +1728,14 @@ better than the mockup (Shoaib approved the sheet): golden-hour sky, Gabarito se
   launch; Hops never targets a kite younger than `GRACE_S` (a new player's first moments; a test kite was cut 6 s in before this) and prefers
   long strings. Bots (`fly`): dodge a kite heading for their neck, attack necks (`agg`), now and then fly through strings for spools, else
   spools. Sims `/home/claude/tools/kitefight/sim.ts` (cuts a minute, a cautious kite's lifetimes ~1.5–3 min), `plugsim.ts` (~10 KB/s a seat).
+  Feel (23 Nov 2026, Shoaib: slow to follow the mouse, slow to pick up and fight, card scrolled, end card twice): SPEED 185, BOOST 300,
+  TURN 4.4, EAT_R 40, cuts checked every other step, sky R 2450 with SP_BASE 480 (same crowding at the higher speed; the cautious
+  sim's lives ~45–70 s median), camera follow 11/s, LIVE_HZ 30. Online like Goo Squad: others drawn behind by the measured snapshot
+  gap + jitter (40–160 ms), your kite moves by the real frame time, Fly again waits for the table (`backAt`, `back` resent each
+  second, `BACK_MS`) so old "cut" rows never reopen the end card, and the cut's end-card timer carries a run token (`runTok`).
+  Spools you fly over vanish at once with the reel sound (`pendSp`, put back after `GUESS_MS` 750 if the table didn't take them) and
+  running through a string snips/sparks at once (`guessHere`; the table's own cut/chop then makes no second sound). The start card
+  hugs its content (`.card` max-height + scroll, CozyStart made static inside it as in Goo Squad). Test `/home/claude/tests/kitefight/again_net.py`.
   Safety: no "cerol"/glass-coated line anywhere (dangerous and often illegal in Brazil): the gold part is just the neck (pt pescoço).
 - `art/kite.ts`: each kite drawn ONCE per shape × paint × size into a sprite (ripstop weave, billowed light per sail half, hem, stitching,
   gold rim towards the sun, carbon spars, tip caps) + a blurred shadow sprite; `drawTail` = twisting ribbon tails (twist by length).

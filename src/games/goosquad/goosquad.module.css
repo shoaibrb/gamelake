@@ -28,7 +28,6 @@
   --ink-muted: #5b7d73;
   --splash: #ef5aa0;
   --splash-text: #ffffff;
-  background: linear-gradient(180deg, #fdf7ee, #f2e8da);
   color: #24584b;
   font-family: "Baloo 2", system-ui, sans-serif;
 }

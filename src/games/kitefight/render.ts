@@ -220,7 +220,7 @@ export class Renderer {
     // camera
     const f = o.follow;
     if (f) {
-      const k = 1 - Math.exp(-dt * 6);
+      const k = 1 - Math.exp(-dt * 11);
       this.cx += (f.x - this.cx) * k;
       this.cy += (f.y - this.cy) * k;
       if (Math.hypot(f.x - this.cx, f.y - this.cy) > 900) {

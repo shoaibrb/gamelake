@@ -11,12 +11,12 @@
 export const SEATS = 16;
 export const SQUADS = SEATS / 2;
 /** The sky is a disc of this radius; past `R - EDGE` the wind turns you back. */
-export const R = 2100;
+export const R = 2450;
 export const EDGE = 220;
 export const STEP = 1 / 60;
-export const SPEED = 150;
-export const BOOST = 255;
-export const TURN = 3.1;
+export const SPEED = 185;
+export const BOOST = 300;
+export const TURN = 4.4;
 /** Units per metre (strings are shown in metres). */
 export const M = 10;
 export const START_LEN = 30 * M;
@@ -36,13 +36,13 @@ export const GRACE_S = 15;
 /** A cut kite tumbles away this long before it's gone. */
 export const TUMBLE_S = 2.2;
 /** Spools: always this many lying about, plus up to SP_DROP from cut strings (they fade after DROP_S). */
-export const SP_BASE = 360;
+export const SP_BASE = 480;
 export const SP_DROP = 600;
 export const SP_MAX = SP_BASE + SP_DROP;
 export const DROP_S = 30;
 /** A spool from a fallen string is worth this many units (a plain one is 1 m). */
 export const DROP_WORTH = 2 * M;
-export const EAT_R = 26;
+export const EAT_R = 40;
 /** What a neck cut hands the cutter at once (the rest of the string falls as spools). */
 const KILL_SHARE = 0.25;
 const DROP_SHARE = 0.5;
@@ -489,8 +489,8 @@ export function step(g: Game, aims: (number | null)[], pull: boolean[], steered:
       g.spCh.add(s);
     }
   }
-  // cuts three times a step-second's worth (every 3 steps), along the whole path flown since
-  if (g.t - g.checkAt >= STEP * 2.5) {
+  // cuts every other step, along the whole path flown since
+  if (g.t - g.checkAt >= STEP * 1.5) {
     g.checkAt = g.t;
     checkCuts(g);
   }

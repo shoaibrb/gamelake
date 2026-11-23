@@ -8,6 +8,15 @@
   padding: 0;
   border-width: 0;
 }
+/* On the page an edge game's root is the same box as its rounded stage, so it takes the stage's corners: a game's look that paints
+   a background on the root (for full screen) showed it as a square box round the frame's rounded corners (Shoaib, 23 Nov 2026:
+   Goo Squad, Kite Fight). Full screen below is square anyway. */
+.root:has(> .stageEdge) {
+  border-radius: 18px;
+}
+:global(html.gl-full) .root:has(> .stageEdge) {
+  border-radius: 0;
+}
 /* Full screen is edge to edge for every own-frame game (Shoaib, 21 Nov 2026: rounded corners kept leaking the page's navy at the
    screen's corners). The stage's own --scene-radius (minesweeper.module.css .stage, 17px) sits closer to the backdrop than any
    game's look, so it is zeroed here, on the stage itself, for every edge game at once: no game needs its own fix. */

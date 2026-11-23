@@ -15,7 +15,7 @@ import { TableChat } from "../shared/TableChat";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
-import { BOOST, M, MIN_LEN, newGame, R, respawn, SEATS, SEG, SP_MAX, SPEED, START_LEN, step, STEP, stringOf, takeEvents, takeSpools, TUMBLE_S, TURN, type Ev, type Game } from "./engine";
+import { BOOST, EAT_R, HEAD_R, M, MIN_LEN, NECK, newGame, R, respawn, SEATS, SEG, SP_MAX, SPEED, START_LEN, step, STEP, stringOf, takeEvents, takeSpools, TUMBLE_S, TURN, type Ev, type Game } from "./engine";
 import { LIVE_HZ, type KiteRow, type KiteSnap } from "./live";
 import { botNames } from "./names";
 import { Renderer, type VKite } from "./render";
@@ -37,6 +37,23 @@ type Phase = "menu" | "finding" | "play";
 type Snap = { at: number; rows: KiteRow[] };
 /** Your own kite online: predicted here (see Goo Squad's `Me` for the matching of rows by place and time). */
 type Me = { x: number; y: number; ang: number; on: boolean; hist: { x: number; y: number; t: number }[]; cx: number; cy: number };
+/** Online Play again: until the table shows your kite up again (or this long), rows still saying "cut" are old news. */
+const BACK_MS = 4000;
+/** A spool or a cut seen first on this screen waits this long for the table to agree. */
+const GUESS_MS = 750;
+/** Squared distance between two segments (they cross = 0). */
+const segD2 = (ax: number, ay: number, bx: number, by: number, cx: number, cy: number, dx: number, dy: number) => {
+  const pt = (px: number, py: number, x0: number, y0: number, x1: number, y1: number) => {
+    const vx = x1 - x0;
+    const vy = y1 - y0;
+    const l = vx * vx + vy * vy;
+    const t = l ? Math.max(0, Math.min(1, ((px - x0) * vx + (py - y0) * vy) / l)) : 0;
+    return (px - x0 - vx * t) ** 2 + (py - y0 - vy * t) ** 2;
+  };
+  const cr = (ox: number, oy: number, px: number, py: number, qx: number, qy: number) => (px - ox) * (qy - oy) - (py - oy) * (qx - ox);
+  if (cr(ax, ay, bx, by, cx, cy) * cr(ax, ay, bx, by, dx, dy) < 0 && cr(cx, cy, dx, dy, ax, ay) * cr(cx, cy, dx, dy, bx, by) < 0) return 0;
+  return Math.min(pt(ax, ay, cx, cy, dx, dy), pt(bx, by, cx, cy, dx, dy), pt(cx, cy, ax, ay, bx, by), pt(dx, dy, ax, ay, bx, by));
+};
 const freshMe = (): Me => ({ x: 0, y: 0, ang: 0, on: false, hist: [], cx: 0, cy: 0 });
 
 const FONTS = "/fonts/kitefight.css";
@@ -147,6 +164,18 @@ export function KiteFight({ locale }: { locale: Locale }) {
   const snaps = useRef<Snap[]>([]);
   const me = useRef<Me>(freshMe());
   const lag = useRef(140);
+  /** Snapshot timing: average gap and its jitter (ms), so others are drawn only as far behind as this connection needs. */
+  const gapAvg = useRef(1000 / LIVE_HZ);
+  const gapJit = useRef(8);
+  const lastSnap = useRef(0);
+  const backAt = useRef(0);
+  const backSent = useRef(0);
+  /** Each run's token: a timer from an earlier run (a cut's end card) never fires into a new one. */
+  const runTok = useRef(0);
+  /** Spools reeled in on this screen before the table said so: index → where it was and when. */
+  const pendSp = useRef(new Map<number, { x: number; y: number; t: number }>());
+  /** When this screen last saw your kite run through each string (the table's cut/chop then makes no second sound). */
+  const guessed = useRef<number[]>(Array(SEATS).fill(-1e9));
   const sent = useRef({ a: 9, b: 0, at: 0 });
   const haveSky = useRef(false);
   const [skyReady, setSkyReady] = useState(false);
@@ -272,8 +301,9 @@ export function KiteFight({ locale }: { locale: Locale }) {
       const play = phaseRef.current === "play";
       const mate = meId >= 0 ? meId ^ 1 : -1;
       for (const e of evs) {
+        const seen = e.k !== "spawn" && e.by === meId && performance.now() - guessed.current[e.v] < GUESS_MS + 300;
         if (e.k === "cut") {
-          r?.burst(e.x, e.y, "cut", PAINTS[visRef.current[e.v]?.paint ?? 0].base);
+          if (!seen) r?.burst(e.x, e.y, "cut", PAINTS[visRef.current[e.v]?.paint ?? 0].base);
           if (!play) continue;
           if (e.v === meId) {
             kiteSfx.lost();
@@ -282,10 +312,13 @@ export function KiteFight({ locale }: { locale: Locale }) {
             run.current.by = labelOf(e.by);
             say("nervous", x.hopsCut);
             toast(x.fCutYou(labelOf(e.by)));
-            setTimeout(() => outRef.current(), Math.round(TUMBLE_S * 600));
+            const tok = runTok.current;
+            setTimeout(() => {
+              if (tok === runTok.current) outRef.current();
+            }, Math.round(TUMBLE_S * 600));
           } else if (e.by === meId) {
             run.current.cuts++;
-            kiteSfx.cut();
+            if (!seen) kiteSfx.cut();
             haptic(30);
             const k = visRef.current[meId];
             if (k) r?.pop(k.x, k.y - 60, `+${e.gain} m`, "#c0392b");
@@ -293,13 +326,13 @@ export function KiteFight({ locale }: { locale: Locale }) {
             say("win", x.hopsBig);
           } else if (e.v === mate || e.by === mate) toast(x.fCut(labelOf(e.by), labelOf(e.v)));
         } else if (e.k === "chop") {
-          r?.burst(e.x, e.y, "chop");
+          if (!seen) r?.burst(e.x, e.y, "chop");
           if (!play) continue;
           if (e.v === meId) {
             kiteSfx.chop();
             toast(x.fChopYou(labelOf(e.by), e.m));
           } else if (e.by === meId) {
-            kiteSfx.chop();
+            if (!seen) kiteSfx.chop();
             r?.pop(e.x, e.y - 20, x.pSnip, "#7a4a2a");
             toast(x.fYouChop(labelOf(e.v), e.m));
           }
@@ -320,9 +353,16 @@ export function KiteFight({ locale }: { locale: Locale }) {
       return;
     }
     const now = performance.now();
+    if (lastSnap.current) {
+      const gap = Math.min(400, now - lastSnap.current);
+      gapJit.current += (Math.abs(gap - gapAvg.current) - gapJit.current) * 0.1;
+      gapAvg.current += (gap - gapAvg.current) * 0.1;
+    }
+    lastSnap.current = now;
     const sx = netSx.current;
     const sy = netSy.current;
     if (d.f) {
+      pendSp.current.clear();
       sx.fill(NaN);
       sy.fill(NaN);
       for (let i = 0; i < (d.sp?.length ?? 0); i += 3) {
@@ -336,6 +376,8 @@ export function KiteFight({ locale }: { locale: Locale }) {
     } else if (d.c) {
       for (let i = 0; i < d.c.length; i += 3) {
         const k = d.c[i];
+        // the table has its word on this spool: a guess here is settled either way
+        pendSp.current.delete(k);
         if (d.c[i + 1] > 1e8) {
           // reeled in: a little sparkle where it was (only if someone was near it, i.e. not a dropped spool fading)
           if (!Number.isNaN(sx[k])) {
@@ -388,12 +430,23 @@ export function KiteFight({ locale }: { locale: Locale }) {
       }
     }
     if (d.e?.length) onEvents(d.e);
-    if (row && row[3] & 4 && phaseRef.current === "play" && !run.current.reported) outRef.current();
+    // after Play again, rows still saying "cut" were sent before the table put you back: wait for your kite (resent below)
+    if (backAt.current && row) {
+      if (row[3] & 1) backAt.current = 0;
+      else if (now - backAt.current > BACK_MS) backAt.current = 0;
+      else if (now - backSent.current > 1000) {
+        backSent.current = now;
+        sendRef.current({ t: "live", d: { k: "back" } });
+      }
+    }
+    if (row && row[3] & 4 && phaseRef.current === "play" && !run.current.reported && !backAt.current) outRef.current();
   };
 
   /* ---------------- the skies ---------------- */
   const freshRun = () => {
     run.current = { born: performance.now(), cuts: 0, peak: START_LEN, bestRank: 99, by: "", reported: false, of: 1 };
+    runTok.current++;
+    backAt.current = 0;
     setEnd(null);
   };
 
@@ -468,6 +521,7 @@ export function KiteFight({ locale }: { locale: Locale }) {
     if (modeRef.current !== "solo") {
       sendRef.current({ t: "live", d: { k: "look", s: lookRef.current.s, p: lookRef.current.p } });
       sendRef.current({ t: "live", d: { k: "back" } });
+      backAt.current = backSent.current = performance.now();
     } else {
       const p = game.current.p[ME.current];
       if (p) {
@@ -716,6 +770,65 @@ export function KiteFight({ locale }: { locale: Locale }) {
       you: false, mate: false, down: 0, str: [],
     })));
     const pullOn = () => pull.current.key || pull.current.mouse || pull.current.btn;
+    let headX = NaN;
+    let headY = NaN;
+    let reelAt = 0;
+    /** Online: spools your kite flies over and strings it runs through, shown here before the table's word arrives. */
+    const guessHere = (mv: VKite, now: number) => {
+      const x0 = Number.isNaN(headX) ? mv.x : headX;
+      const y0 = Number.isNaN(headY) ? mv.y : headY;
+      headX = mv.x;
+      headY = mv.y;
+      const nx = netSx.current;
+      const ny = netSy.current;
+      const er = EAT_R - 4;
+      for (let k = 0; k < nx.length; k++) {
+        const qx = nx[k];
+        if (Number.isNaN(qx) || Math.abs(qx - mv.x) > er) continue;
+        const qy = ny[k];
+        if ((qx - mv.x) ** 2 + (qy - mv.y) ** 2 > er * er) continue;
+        pendSp.current.set(k, { x: qx, y: qy, t: now });
+        nx[k] = NaN;
+        ny[k] = NaN;
+        ren.current?.burst(qx, qy, "eat", "#fff1c8");
+        if (now - reelAt > 70) {
+          reelAt = now;
+          kiteSfx.reel();
+        }
+      }
+      if (mv.shield) return;
+      const hr = HEAD_R - 3;
+      const mx = Math.min(x0, mv.x) - hr;
+      const Mx = Math.max(x0, mv.x) + hr;
+      const my = Math.min(y0, mv.y) - hr;
+      const My = Math.max(y0, mv.y) + hr;
+      for (const b of vis) {
+        if (b.team === mv.team || !b.alive || b.shield || now - guessed.current[b.id] < GUESS_MS) continue;
+        const str = b.str;
+        const n = str.length >> 1;
+        // walk from the kite's end (the neck first) back along the string
+        let along = 0;
+        for (let i = n - 1; i > 0; i--) {
+          const ax = str[i * 2];
+          const ay = str[i * 2 + 1];
+          const bx = str[i * 2 - 2];
+          const by = str[i * 2 - 1];
+          along += Math.hypot(ax - bx, ay - by);
+          if ((ax < mx && bx < mx) || (ax > Mx && bx > Mx) || (ay < my && by < my) || (ay > My && by > My)) continue;
+          if (segD2(x0, y0, mv.x, mv.y, ax, ay, bx, by) < hr * hr) {
+            guessed.current[b.id] = now;
+            if (along <= NECK) {
+              ren.current?.burst(ax, ay, "cut", PAINTS[b.paint].base);
+              kiteSfx.cut();
+            } else {
+              ren.current?.burst(ax, ay, "chop");
+              kiteSfx.chop();
+            }
+            break;
+          }
+        }
+      }
+    };
     const wantAim = (meV: VKite | undefined): number | null => {
       const k = keys.current;
       const dx = (k.has("ArrowRight") || k.has("KeyD") ? 1 : 0) - (k.has("ArrowLeft") || k.has("KeyA") ? 1 : 0);
@@ -735,7 +848,8 @@ export function KiteFight({ locale }: { locale: Locale }) {
     const frame = (now: number) => {
       raf = requestAnimationFrame(frame);
       const raw = (now - last) / 1000;
-      const dt = Math.min(0.05, raw);
+      // the sim and your own kite move by the real time since the last frame (a 50 ms cap left a slow phone behind)
+      const dt = Math.min(0.25, Math.max(0, raw));
       last = now;
       const play = phaseRef.current === "play";
       if (!r.lowQ && play) {
@@ -802,9 +916,9 @@ export function KiteFight({ locale }: { locale: Locale }) {
       } else if (haveSky.current && snaps.current.length) {
         sx = netSx.current;
         sy = netSy.current;
-        // others ~110 ms behind, between two snapshots; you predicted at once
+        // others drawn just as far behind as this connection's snapshot gaps and jitter need; you predicted at once
         const sn = snaps.current;
-        const at = now - 110;
+        const at = now - clamp(gapAvg.current * 1.25 + gapJit.current * 2, 40, 160);
         let i = sn.length - 1;
         while (i > 0 && sn[i - 1].at > at) i--;
         const b = sn[i];
@@ -883,6 +997,22 @@ export function KiteFight({ locale }: { locale: Locale }) {
             extend(netStr.current[j], v.x, v.y, v.len);
             v.str = netStr.current[j].concat(v.x, v.y);
           }
+        }
+        // what you reach shows at once; the table settles it a moment later
+        const mv = meId >= 0 ? vis[meId] : null;
+        if (play && mv && mv.alive && me.current.on) guessHere(mv, now);
+        else headX = NaN;
+        if (pendSp.current.size) {
+          pendSp.current.forEach((q, k) => {
+            if (now - q.t > GUESS_MS) {
+              // the table never took it from here: put it back
+              pendSp.current.delete(k);
+              if (Number.isNaN(netSx.current[k])) {
+                netSx.current[k] = q.x;
+                netSy.current[k] = q.y;
+              }
+            }
+          });
         }
         // where you're heading and whether you're pulling, a few times a second (and at once when it changes)
         const want = aim.current;

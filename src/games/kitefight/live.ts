@@ -12,7 +12,7 @@
 import { allSpools, newGame, respawn, SEATS, step, STEP, stringOf, takeEvents, takeOver, takeSpools, type Ev, type Game } from "./engine";
 import { botNames } from "./names";
 
-export const LIVE_HZ = 20;
+export const LIVE_HZ = 30;
 const EV_MAX = 200;
 const SP_LOG_MAX = 30_000;
 
