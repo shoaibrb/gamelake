@@ -500,6 +500,9 @@ export function Scopa({ locale }: { locale: Locale }) {
   }, [sel, m]);
   const cand = useMemo(() => new Set(open.flat().filter((x) => !sel?.take.includes(x))), [open, sel]);
 
+  /** "Your 7 takes 3 + 4 or 7": every capture still open for the card picked in the hand. */
+  const takeLine = sel && open.length ? t.takeLine(String(rankOf(sel.card)), open.map((o) => o.map((x) => rankOf(x)).join(" + "))) : "";
+
   const onTable = (card: Card) => {
     if (!sel || !myTurn || !cand.has(card)) return;
     const take = sel.take.concat([card]);
@@ -539,13 +542,25 @@ export function Scopa({ locale }: { locale: Locale }) {
   // the table's own height (approved table layout, 23 Nov 2026): cards grow with it on the page and in full screen alike
   const availH = useTableHeight(wrap);
   const N = m?.players ?? players;
-  const cwH = clamp(Math.floor(Math.min(W * 0.2, (availH * 0.25) / 1.7)), 54, 150);
-  const cwD = clamp(Math.floor(W * 0.09), 30, 44);
-  const cwO = clamp(Math.floor(W * (N === 4 ? 0.075 : 0.1)), 24, 44);
-  const baseT = clamp(Math.floor(W * (N === 4 ? 0.125 : 0.135)), 38, 64);
-  // in full screen the felt takes the height left after the opponents and the hand, and its cards grow with it
-  const feltRoom = availH - (cwO * 1.7 + 56) - (cwH * 1.7 + 30) - 40;
-  const cwT = Math.max(baseT, clamp(Math.floor(feltRoom / (1.7 * 2.4)), baseT, Math.min(140, Math.floor(W * 0.19))));
+  // approved duel layout (23 Nov 2026): the hand and the table cards are the biggest things on screen
+  const cwH = clamp(Math.floor(Math.min(W * 0.26, (availH * 0.28) / 1.7)), 54, 150);
+  const cwD = clamp(Math.floor(W * 0.09), 30, 56);
+  const cwO = clamp(Math.floor(W * (N === 4 ? 0.075 : 0.1)), 24, 52);
+  const shownN = (linger && linger.view.length ? linger.view : (m?.table ?? [])).length;
+  const feltH = availH - (cwO * 1.7 + 50) - 70 - (cwH * 1.7 + 24) - 40;
+  const feltW = W - (cwD + 24) - 24;
+  const cwT = (() => {
+    const n = Math.max(shownN, 4);
+    const cap = Math.min(132, Math.floor(W * 0.3), Math.floor(cwH * 0.92));
+    let best = 38;
+    for (let r = 1; r <= 3; r++) {
+      const cols = Math.ceil(n / r);
+      const byW = (feltW - (cols - 1) * 10) / cols;
+      const byH = (feltH - (r - 1) * 10 - 20) / (r * 1.7);
+      best = Math.max(best, Math.floor(Math.min(byW, byH, cap)));
+    }
+    return best;
+  })();
   const hand = m ? sortHand(m.hands[0]) : [];
   const shown = linger && linger.view.length ? linger.view : (m?.table ?? []);
   const tot = m?.totals ?? [0, 0];
@@ -664,8 +679,8 @@ export function Scopa({ locale }: { locale: Locale }) {
                   {m.stock.length}
                 </span>
               </div>
-              <div className={s.felt} style={{ "--ct": `${cwT}px`, ...(feltRoom > 0 ? { minHeight: `${Math.round(feltRoom)}px`, alignContent: "center" } : null) } as CSSProperties} aria-live="polite">
-                {shown.length === 0 && <span className={s.hint}>{myTurn && !sel ? t.pickCard : t.emptyTable}</span>}
+              <div className={s.felt} style={{ "--ct": `${cwT}px`, minHeight: `${Math.max(Math.round(cwT * 1.7 + 24), Math.round(feltH))}px` } as CSSProperties} aria-live="polite">
+                {shown.length === 0 && <span className={s.hint}>{t.emptyTable}</span>}
                 {shown.map((cd) => {
                   const takeIt = !!linger && linger.take.includes(cd);
                   const isCand = !!sel && cand.has(cd);
@@ -694,6 +709,12 @@ export function Scopa({ locale }: { locale: Locale }) {
               </div>
             </div>
 
+            <div className={s.prompt} aria-live="polite">
+              {takeLine && <span className={s.pill}>{takeLine}</span>}
+              <span className={s.line} data-on={(myTurn && !linger) || undefined}>
+                {myTurn && !linger ? (sel ? t.pickCapture : t.pickCard) : turnLabel}
+              </span>
+            </div>
             <div className={s.hand}>
               {hand.map((cd) => (
                 <button
