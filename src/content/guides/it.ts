@@ -1659,6 +1659,29 @@ const it: GuideSet = {
         ["Le mappe sono tutte uguali?", "No. Le dodici mappe stanno in tre mondi da quattro. Nei Prati Verdi le torri sulle colline arrivano più lontano del 20%; sulle strade ghiacciate del Passo Gelato gli scheletri vanno più veloci dell'8%, ma parti con più oro; negli Altopiani d'Autunno le torri sulle colline arrivano più lontano del 40%, quindi il terreno alto vale molto."],
       ],
     },
+    dirtflip: {
+      intro:
+        "Gioca a Dirt Flip, un gioco di moto gratis in 3D. Guida una moto da cross su una pista di rampe di legno, fossi, casse, tronchi e barili, dalla partenza all'arco d'arrivo. Inclinati indietro e avanti per atterrare su due ruote, fai salti mortali in aria per togliere tempo al cronometro e conquista fino a tre stelle in ognuno dei 20 livelli di due mondi: Cresta dei Pini al sole del mattino e Ora Dorata al tramonto. Ogni giorno c'è una nuova pista del giorno e una Sfida per correre contro un amico sullo stesso livello.",
+      howTo: [
+        "Tieni il gas per andare: il tasto verde sul telefono, ↑ o W sulla tastiera. Frena con l'altro tasto, ↓ o S.",
+        "Inclinati indietro con ← o A e avanti con → o D. A terra sollevi una ruota; in aria gira tutta la moto.",
+        "Atterra su due ruote. Se la testa o la schiena del pilota toccano qualcosa cadi e riparti dall'ultima bandiera gialla.",
+        "Ogni giro completo in aria con un buon atterraggio toglie 1,5 secondi. Passa sotto l'arco d'arrivo per finire il livello.",
+      ],
+      tips: [
+        "Tieni il gas sulle rampe: un decollo lento finisce corto, nel fosso.",
+        "Segui l'angolo della rampa d'arrivo: abbassa un po' il muso se scende.",
+        "Fai salti mortali solo sui salti grandi: un giro richiede quasi un secondo in aria.",
+        "Bloccato? Tocca Hops: il suo fantasma corre accanto a te e mostra quando inclinarsi (il giro conta come allenamento).",
+      ],
+      faq: [
+        ["Dirt Flip è gratis?", "Sì. Funziona nel browser di telefono, tablet e computer, senza download, registrazione o acquisti."],
+        ["Come si fa un salto mortale?", "Tieni premuta l'inclinazione in aria. La moto gira finché tieni premuto; lascia poco prima dell'atterraggio."],
+        ["Cosa succede se cado?", "Riparti dall'ultima bandiera dopo un secondo. Il cronometro continua: una caduta costa tempo, mai il livello."],
+        ["Si gioca sul telefono?", "Sì, in orizzontale: gas e freno sotto il pollice destro, le inclinazioni sotto il sinistro."],
+        ["Posso sfidare un amico?", "Sì. Scegli Sfida e manda il link: correte lo stesso livello insieme e vince chi arriva prima."],
+      ],
+    },
     isolation: {
       intro:
         "Gioca gratis a Isolamento online, il gioco da tavolo che in Turchia si chiama Abluka. Ogni turno ha due passi: muovi la tua pedina di una casella in una delle otto direzioni, poi blocca una casella vuota per il resto della partita. Il tabellone si restringe a ogni turno e perde chi non può muoversi quando tocca a lui. Sfida Hops in Facile, Normale o Difficile, gioca con un amico sullo stesso schermo oppure online con un link. Una partita può essere di un set o al meglio dei tre o dei cinque.",

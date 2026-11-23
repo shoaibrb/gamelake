@@ -1660,6 +1660,32 @@ const pt: GuideSet = {
         ["Os mapas são todos iguais?", "Não. Os doze mapas ficam em três mundos de quatro. Nos Prados Verdes as torres em colinas alcançam 20% mais longe; nas estradas geladas do Passo Gelado os esqueletos andam 8% mais rápido, mas você começa com mais ouro; nos Planaltos de Outono as torres em colinas alcançam 40% mais longe, então o terreno alto vale muito."],
       ],
     },
+    dirtflip: {
+      intro:
+        "Jogue Dirt Flip, um jogo de moto grátis em 3D. Pilote uma moto de trilha por uma pista de rampas de madeira, buracos, caixotes, troncos e barris, da largada até o arco de chegada. Incline para trás e para frente para cair nas duas rodas, dê mortais no ar para tirar tempo do relógio e ganhe até três estrelas em cada uma das 20 fases de dois mundos: Serra dos Pinheiros sob o sol da manhã e Hora Dourada no pôr do sol. Todo dia tem uma nova trilha do dia e um Desafio para correr contra um amigo na mesma fase.",
+      howTo: [
+        "Segure o acelerador para andar: o botão verde no celular, ↑ ou W no teclado. Freie com o outro botão, ↓ ou S.",
+        "Incline para trás com ← ou A (a seta curva da esquerda no celular) e para frente com → ou D. No chão você levanta uma roda; no ar a moto inteira gira.",
+        "Caia com as duas rodas na terra ou numa rampa. Se a cabeça ou as costas do piloto baterem em algo, é queda e você volta para a última bandeira amarela.",
+        "Cada volta completa no ar com um bom pouso tira 1,5 segundo do seu tempo. Passe pelo arco de chegada para terminar a fase.",
+        "Termine rápido para ganhar estrelas: a tela inicial mostra os tempos para três e duas estrelas. Terminar uma fase abre a próxima.",
+      ],
+      tips: [
+        "Mantenha o acelerador nas rampas: decolar devagar faz você cair antes da rampa de pouso, dentro do buraco.",
+        "Copie o ângulo da rampa de pouso: abaixe um pouco a frente quando a rampa desce.",
+        "Dê mortais só nos saltos grandes. Um mortal precisa de quase um segundo no ar.",
+        "Freie antes dos caixotes se chegar rápido demais, suba pela tábua e desça do outro lado inclinando um pouco para trás.",
+        "Travou numa fase? Toque no Hops: o fantasma dele corre ao seu lado e mostra quando inclinar (essa volta conta como treino).",
+      ],
+      faq: [
+        ["Dirt Flip é grátis?", "Sim. Roda no navegador do celular, tablet e computador, sem download, sem cadastro e sem compras."],
+        ["Como dar um mortal com a moto?", "Segure inclinar para trás (ou para frente) no ar. A moto continua girando enquanto você segura; solte um pouco antes do pouso para as rodas tocarem primeiro."],
+        ["O que acontece quando eu caio?", "O piloto cai e você volta para a última bandeira depois de um segundo. O relógio continua, então a queda custa tempo, mas nunca a fase."],
+        ["Dá para jogar no celular?", "Sim. Vire o celular de lado: acelerador e freio ficam no polegar direito e as inclinações no esquerdo."],
+        ["Posso correr contra um amigo?", "Sim. Escolha Desafio na tela inicial e mande o link. Vocês correm a mesma fase ao mesmo tempo e ganha quem cruzar a chegada primeiro."],
+        ["O que é a trilha do dia?", "Uma fase por dia, igual para todos, com uma só tentativa. Seu tempo vai para o ranking diário."],
+      ],
+    },
     isolation: {
       intro:
         "Jogue Isolamento grátis online, o jogo de tabuleiro que na Turquia se chama Abluka. Cada turno tem dois passos: mova sua peça uma casa em qualquer uma das oito direções e depois bloqueie uma casa vazia até o fim da partida. O tabuleiro encolhe a cada turno, e perde quem não puder se mover na sua vez. Jogue contra o Hops no Fácil, Normal ou Difícil, com um amigo na mesma tela ou online por um link. Uma partida pode ter um set ou ser melhor de três ou cinco.",

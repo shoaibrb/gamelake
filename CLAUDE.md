@@ -1176,6 +1176,34 @@ Alegreya SC (self-hosted `/fonts/towerdefense.css`). Own Cozy frame; the island 
   "map=<i>&bare=1&top=0" 1280x800` → 320 × 200 webp. Test `/home/claude/tests/td/worlds.py pc|ph`.
 - Guide how-to-play-tower-defense (en), page guides in 12 (`/home/claude/tools/td/content/guides.py`).
 
+## Dirt Flip (motorcycle game, 24 Nov 2026)
+`src/games/dirtflip/` (id `dirtflip`; slugs on each market's term in games.ts: en motorcycle-game, es juego-de-motos, pt jogo-de-moto, tr
+motor-oyunu, fr jeu-de-moto, de motorrad-spiel, others dirt-flip; `indexIn` en/pt/es/tr/fr/de, the markets whose term passes 900; genre
+racing). Shoaib approved the mockup canvas https://claude.ai/artifact/N3CEwXmpEKQAgSMRdqMWr4 (rider in coral, not purple; the hood hidden
+under the helmet). Own Cozy frame, phones SIDEWAYS only (`TurnSideways` + `lockLandscape`), Russo One (`/fonts/dirtflip.css`, OFL).
+- `engine.ts` (pure, 240 Hz, shared with the table): a rigid bike on two spring-damper wheels over line segments, own dsin/dcos (minigolf
+  `dmath`). Head or back circle touching the track = crash, back to the last flag after `CRASH_S`. Each landed full turn in the air takes
+  `FLIP_BONUS` 1.5 s off. Gas in the air tips the nose up (`GAS_SPIN`), no passive spin damping, so leaning is the skill. A run = the
+  input log `[step, keys]` (Gas 1, Brake 2, Back 4, Fwd 8); `replay`, `progressOf`, `starsOf`.
+- `track.ts` builds a level from pieces (flat, bumps, hill, kicker, gap, landing, table, crate with a plank, barrel/log sunk 25%, step,
+  flag); `levels.ts` = 2 worlds × 10 (Pine Ridge, Golden Hour), `PAR` from the bot, `dailyIndex` (shuffled walk from `DAILY_FROM`
+  2026-11-25). Every level is proven by the beam-search bot (tools: dirtflip/bot.ts, check.ts, gasonly.ts in the saved tools zip);
+  3 stars = bot ×1.2, 2 stars = ×1.6; its runs are `ghosts.json` (Teach me = Hops' ghost, the run becomes practice). Re-run the bot
+  after any engine or level change and rewrite PAR and ghosts.
+- `game.ts` (three.js, `import()` on mount behind the start card): the trail is an earth slab whose layered face stands on ZB (camera
+  side, +z); the field, trees, hills and clouds are built on +z and drawn MIRRORED behind the trail (`back` group, scale.z −1; until
+  this fix they stood between the camera and the bike). Finish arch behind the trail. Art: `public/dirtflip/rider.glb` (our procedural
+  bike + a rigged rider, clips ride/back/fwd/crash/cheer) and `kit.glb` (Quaternius Stylized Nature + KayKit, CC0; SOURCE.txt), made in
+  Blender on Shoaib's PC (`Documents\GameLake\moto\moto_scene.blend`). Quality from `tierFor("gl-dirtflip-q")`, the frame watch only
+  lowers the resolution.
+- Page: Levels (board `dirtflip-stars` = stars over all levels), Daily trail (one go, ONE_SHOT, bit appended to DAILY_BITS; board daily
+  = time, API `DAILY_TIME_GAMES`), Challenge = race plugin `tables/src/plugins/dirtflip.ts` (one Pine Ridge level from the seed; the
+  browser sends its whole input log every 250 ms, the table replays it, refuses steps ahead of the clock + 0.6 s; first to finish wins).
+- Tests: `/home/claude/tests/dirtflip/play.py pc|ph` (level 1 on gas to the end card, out/ on 8791), `daily.py` (Daily one go +
+  full-screen corners), `net.py` (two browsers on wrangler dev 8788 + pages dev 8790 to both end cards), `slow.py` (throttled phone:
+  start card 1.5 s, ride 5.5 s), `cover.py` (frames for the cover); `/home/claude/tools/dirtflip/plugsim.ts`. Page guides in 12
+  languages (`tools/dirtflip/guides.py`), guide how-to-play-dirt-flip (en).
+
 ## Guides for Stop!, Color by Number, Color Lines (23 Nov 2026)
 Shoaib set the 900 rule aside for these ("disregard the 900 rule for now, get all ready"): every game's how-to-play guide is in all 12
 languages (`/home/claude/tools/i18nguides/*_howto.py`, shared writer `common.py`), and the Stop! categories-ideas guide (`categories-game-ideas`,

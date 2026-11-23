@@ -1666,6 +1666,32 @@ const en: GuideSet = {
         ["Are the maps all the same?", "No. The twelve maps sit in three worlds of four. In Green Meadows towers on hills reach 20% further; on the icy roads of Frost Pass skeletons move 8% faster, but you start with more gold; in the Autumn Highlands towers on hills reach 40% further, so the high ground is worth fighting for."],
       ],
     },
+    dirtflip: {
+      intro:
+        "Play Dirt Flip, a free motorcycle game in 3D. Ride a dirt bike along a trail of wooden ramps, gaps, crates, logs and barrels, from the start line to the finish arch. Lean back and forward to land on both wheels, flip in the air to take time off your clock, and win up to three stars on each of 20 levels in two worlds: Pine Ridge in the morning sun and Golden Hour at sunset. There is a new Daily trail every day, and a Challenge where you race a friend on the same level.",
+      howTo: [
+        "Hold gas to ride: the green button on a phone, ↑ or W on a keyboard. Brake with the other button, ↓ or S.",
+        "Lean back with ← or A (the curved arrow on the left on a phone) and forward with → or D. On the ground leaning lifts the front or rear wheel; in the air it turns the whole bike.",
+        "Land with both wheels on the dirt or a ramp. If the rider's head or back hits anything, it's a crash and you start again from the last yellow flag you passed.",
+        "Every full turn you make in the air and land cleanly takes 1.5 seconds off your time. Cross the finish arch to end the level.",
+        "Finish fast for stars: the start card shows the times for three and two stars on each level. Finishing a level opens the next one.",
+      ],
+      tips: [
+        "Keep the gas on over the ramps. A slow take-off falls short of the landing and into the pit.",
+        "Watch the angle of the landing ramp and match it: tip the nose slightly down for a ramp that slopes away.",
+        "Flip only on the big jumps. A backflip needs about a second in the air, so try it after the long kickers, not the small bumps.",
+        "Brake before the crates when you come in too fast, then ride up the plank and drop off the far side with a little lean back.",
+        "Stuck on a level? Tap Hops: his ghost rides beside you and shows when he leans (that run counts as practice).",
+      ],
+      faq: [
+        ["Is Dirt Flip free?", "Yes. It runs in your browser on phones, tablets and computers, with no download, no sign-up and nothing to buy."],
+        ["How do I flip the bike?", "Hold lean back (or lean forward) while you're in the air. The bike keeps turning while you hold it; let go a little before the landing so the wheels come down first."],
+        ["What happens when I crash?", "The rider falls off and you go back to the last checkpoint flag after a second. Your clock keeps running, so a crash costs time but never the level."],
+        ["Can I play on my phone?", "Yes. Turn the phone on its side: gas and brake sit under your right thumb and the two lean buttons under your left. The game asks for full screen when you start."],
+        ["Can I race a friend?", "Yes. Choose Challenge on the start card and send the link. You both ride the same level at the same moment, and the first across the finish wins."],
+        ["What is the Daily trail?", "One level a day, the same for everyone, and you get one go at it. Your time goes on the Daily board."],
+      ],
+    },
     isolation: {
       intro:
         "Play Isolation free online, the board game Turkey knows as Abluka. Each turn has two steps: move your piece one square in any of the eight directions, then block any empty square for the rest of the game. The board shrinks with every turn, and whoever can't move when their turn comes loses. Play Hops at Easy, Normal or Hard, play a friend on the same screen, or send a link and play online. A match can be one set or the best of three or five.",

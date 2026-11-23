@@ -1660,6 +1660,32 @@ const de: GuideSet = {
         ["Sind alle Karten gleich?", "Nein. Die zwölf Karten liegen in drei Welten zu je vier. In den Grünen Wiesen reichen Türme auf Hügeln 20 % weiter; auf den vereisten Wegen des Frostpasses laufen Skelette 8 % schneller, dafür startest du mit mehr Gold; im Herbsthochland reichen Türme auf Hügeln 40 % weiter, die Anhöhen sind also viel wert."],
       ],
     },
+    dirtflip: {
+      intro:
+        "Spiel Dirt Flip, ein kostenloses Motorrad-Spiel in 3D. Fahr ein Crossmotorrad über eine Strecke aus Holzrampen, Lücken, Kisten, Baumstämmen und Fässern vom Start bis zum Zielbogen. Lehn dich nach hinten und vorn, um auf beiden Rädern zu landen, schlag Saltos in der Luft, um Zeit von deiner Uhr abzuziehen, und hol bis zu drei Sterne auf jedem der 20 Level in zwei Welten: Kiefernkamm in der Morgensonne und Goldene Stunde im Sonnenuntergang. Jeden Tag gibt es eine neue Strecke des Tages und ein Duell gegen einen Freund auf demselben Level.",
+      howTo: [
+        "Halt Gas, um zu fahren: die grüne Taste am Handy, ↑ oder W auf der Tastatur. Bremsen mit der anderen Taste, ↓ oder S.",
+        "Nach hinten lehnen mit ← oder A (der gebogene Pfeil links am Handy), nach vorn mit → oder D. Am Boden hebst du ein Rad; in der Luft dreht sich das ganze Motorrad.",
+        "Lande mit beiden Rädern auf der Erde oder einer Rampe. Trifft der Kopf oder Rücken des Fahrers etwas, ist es ein Sturz, und du startest an der letzten gelben Flagge neu.",
+        "Jede volle Drehung in der Luft mit sauberer Landung zieht 1,5 Sekunden von deiner Zeit ab. Fahr durch den Zielbogen, um das Level zu beenden.",
+        "Sei schnell für Sterne: Die Startkarte zeigt die Zeiten für drei und zwei Sterne. Ein geschafftes Level öffnet das nächste.",
+      ],
+      tips: [
+        "Bleib auf den Rampen am Gas: Ein langsamer Absprung landet zu kurz und im Graben.",
+        "Pass dich dem Winkel der Landerampe an: Bei einer abfallenden Rampe die Nase leicht senken.",
+        "Saltos nur auf den großen Sprüngen: Eine Drehung braucht fast eine Sekunde in der Luft.",
+        "Brems vor den Kisten, wenn du zu schnell bist, fahr das Brett hoch und lass dich mit etwas Rücklage hinunter.",
+        "Kommst du nicht weiter? Tipp auf Hops: Sein Geist fährt neben dir und zeigt, wann er sich lehnt (die Fahrt zählt dann als Übung).",
+      ],
+      faq: [
+        ["Ist Dirt Flip kostenlos?", "Ja. Es läuft im Browser auf Handy, Tablet und Computer, ohne Download, ohne Anmeldung und ohne Käufe."],
+        ["Wie macht man einen Salto?", "Halte in der Luft nach hinten (oder vorn) lehnen. Das Motorrad dreht sich, solange du hältst; lass kurz vor der Landung los, damit die Räder zuerst aufsetzen."],
+        ["Was passiert bei einem Sturz?", "Der Fahrer fällt, und nach einer Sekunde geht es an der letzten Flagge weiter. Die Uhr läuft weiter: Ein Sturz kostet Zeit, nie das Level."],
+        ["Kann ich am Handy spielen?", "Ja. Halte das Handy quer: Gas und Bremse liegen unter dem rechten Daumen, die beiden Lehn-Tasten unter dem linken."],
+        ["Kann ich gegen einen Freund fahren?", "Ja. Wähl auf der Startkarte Duell und schick den Link. Ihr fahrt dasselbe Level gleichzeitig, wer zuerst im Ziel ist, gewinnt."],
+        ["Was ist die Strecke des Tages?", "Ein Level pro Tag, für alle gleich, mit nur einem Versuch. Deine Zeit kommt in die Tageswertung."],
+      ],
+    },
     isolation: {
       intro:
         "Spiel Isolation kostenlos online, das Brettspiel, das man in der Türkei als Abluka kennt. Jeder Zug hat zwei Schritte: Zieh deine Figur ein Feld in eine der acht Richtungen und sperre dann ein leeres Feld für den Rest des Spiels. Das Brett wird mit jedem Zug kleiner, und wer am Zug nicht mehr ziehen kann, verliert. Spiel gegen Hops auf Leicht, Normal oder Schwer, zu zweit am selben Bildschirm oder online per Link. Ein Match geht über einen Satz oder Best of 3 oder 5.",

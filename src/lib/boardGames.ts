@@ -61,6 +61,8 @@ export const scoreGames = [
   "dominorush",
   // Tower Defense: stars won over all maps and difficulties
   "towerdefense",
+  // Dirt Flip: stars won over all levels; the Daily trail ranks the fastest time
+  "dirtflip",
   // co-op games for two (17 Nov 2026): Duet's song score, Heartstring's and Seesaw's stars, Escape Room's fastest escape
   "duet",
   "heartstring",

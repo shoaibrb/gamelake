@@ -411,6 +411,7 @@ const nl: GuideSet = {
         ["Wat betekenen de kleuren?", "Groen: juiste letter, juiste plek. Goud met een puntje: de letter zit in het woord, maar ergens anders. Grijs: de letter zit niet in het woord."],
         ["Wat is het beste eerste woord?", "Een woord met vijf verschillende, veelvoorkomende letters, zoals TOREN, KRANT of LADEN, levert je de meeste informatie op. Gebruik bij je eerste gok liever geen dubbele letter."],
         ["Kan ik meer dan één woord per dag spelen?", "Ja. Het dagelijkse woord is er één keer per dag, maar met Makkelijk, Gemiddeld en Moeilijk krijg je een vers oefenwoord wanneer je maar wilt."],
+        ["Lijkt Woord raden op Lingo?", "Ja, het werkt zoals het tv-spel Lingo: je raadt een verborgen woord en de kleuren laten zien welke letters op de goede plek staan, welke elders in het woord zitten en welke er niet in zitten. Hier speel je gratis online, alleen of tegen een vriend, met elke dag een nieuw woord."],
       ],
     },
     battleship: {
@@ -1656,6 +1657,29 @@ const nl: GuideSet = {
         ["Hoe haal ik drie sterren?", "Win de kaart en verlies hooguit een tiende van je levens: twee op Makkelijk of Normaal, één op Moeilijk. Elke kaart onthoudt zijn beste sterren per moeilijkheid."],
         ["Kan ik Tower Defense met een vriend spelen?", "Ja. Kies Samen verdedigen op de startkaart en stuur de link. Jullie bouwen op hetzelfde eiland met gedeeld goud, en jullie kunnen allebei de volgende golf sturen."],
         ["Zijn alle kaarten hetzelfde?", "Nee. De twaalf kaarten liggen in drie werelden van vier. In de Groene Weiden reiken torens op heuvels 20% verder; op de ijzige wegen van de IJspas lopen skeletten 8% sneller, maar je begint met meer goud; in de Herfsthooglanden reiken torens op heuvels 40% verder, dus hoge grond is veel waard."],
+      ],
+    },
+    dirtflip: {
+      intro:
+        "Speel Dirt Flip, een gratis motorspel in 3D. Rijd een crossmotor over een parcours van houten schansen, gaten, kratten, boomstammen en tonnen, van de start tot de finishboog. Leun achterover en naar voren om op beide wielen te landen, maak salto's in de lucht om tijd van je klok te halen en verdien tot drie sterren op elk van de 20 levels in twee werelden: Dennenrug in de ochtendzon en Gouden Uur bij zonsondergang. Elke dag is er een nieuw parcours van de dag en een Uitdaging tegen een vriend op hetzelfde level.",
+      howTo: [
+        "Houd gas vast om te rijden: de groene knop op je telefoon, ↑ of W op het toetsenbord. Rem met de andere knop, ↓ of S.",
+        "Leun achterover met ← of A en naar voren met → of D. Op de grond til je een wiel op; in de lucht draait de hele motor.",
+        "Land met beide wielen. Raakt het hoofd of de rug van de rijder iets, dan val je en begin je opnieuw bij de laatste gele vlag.",
+        "Elke volle draai in de lucht met een nette landing haalt 1,5 seconde van je tijd. Rijd door de finishboog om het level af te maken.",
+      ],
+      tips: [
+        "Blijf op de schansen gas geven: een trage sprong komt te kort, in de kuil.",
+        "Volg de hoek van de landingsschans: laat de neus iets zakken als hij afloopt.",
+        "Maak alleen salto's op de grote sprongen: een draai kost bijna een seconde in de lucht.",
+        "Kom je vast te zitten? Tik op Hops: zijn geest rijdt naast je en laat zien wanneer hij leunt (die rit telt als oefening).",
+      ],
+      faq: [
+        ["Is Dirt Flip gratis?", "Ja. Het draait in de browser op telefoon, tablet en computer, zonder download, account of aankopen."],
+        ["Hoe maak je een salto?", "Houd in de lucht achterover (of voorover) leunen vast. De motor draait zolang je vasthoudt; laat net voor de landing los."],
+        ["Wat gebeurt er als ik val?", "Na een seconde ga je verder bij de laatste vlag. De klok loopt door: vallen kost tijd, nooit het level."],
+        ["Kan ik op mijn telefoon spelen?", "Ja, liggend: gas en rem onder je rechterduim, leunen onder je linker."],
+        ["Kan ik tegen een vriend racen?", "Ja. Kies Uitdaging en stuur de link: jullie rijden tegelijk hetzelfde level en wie het eerst finisht wint."],
       ],
     },
     isolation: {

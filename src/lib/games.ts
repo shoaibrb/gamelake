@@ -1607,6 +1607,32 @@ export const games: Game[] = [
     },
   },
   {
+    id: "dirtflip",
+    art: "dirtflip",
+    category: "arcade",
+    daily: true,
+    // Ahrefs (project doc gamelake-12-market-game-opportunities, 23 Nov 2026): BR jogo de moto 44K KD 17, US motorcycle games 19K KD 65,
+    // ES juegos de motos 3.9K KD 18, TR motor oyunları 3.7K KD 0, FR jeux de moto 2.7K KD 2, DE motorrad spiele 1.0K KD 0.
+    // Other markets are under 900: their pages work for players but stay out of the index (no thin translations, 23 Nov 2026)
+    indexIn: ["en", "pt", "es", "tr", "fr", "de"],
+    name: { en: "Dirt Flip", es: "Dirt Flip", pt: "Dirt Flip", tr: "Dirt Flip", fr: "Dirt Flip", de: "Dirt Flip", it: "Dirt Flip", pl: "Dirt Flip", nl: "Dirt Flip", sv: "Dirt Flip", ja: "ダートフリップ", ko: "더트 플립" },
+    slug: { en: "motorcycle-game", es: "juego-de-motos", pt: "jogo-de-moto", tr: "motor-oyunu", fr: "jeu-de-moto", de: "motorrad-spiel", it: "dirt-flip", pl: "dirt-flip", nl: "dirt-flip", sv: "dirt-flip", ja: "dirt-flip", ko: "dirt-flip" },
+    blurb: {
+      en: "Ride a dirt bike over ramps, gaps and crates in 3D, flip for time and chase three stars on 20 levels.",
+      es: "Conduce una moto de cross sobre rampas, saltos y cajas en 3D, haz volteretas para ganar tiempo y busca tres estrellas en 20 niveles.",
+      pt: "Pilote uma moto de trilha por rampas, buracos e caixotes em 3D, dê mortais para ganhar tempo e busque três estrelas em 20 fases.",
+      tr: "3D'de rampaların, boşlukların ve sandıkların üstünden kros motoruyla geç, takla atıp süre kazan, 20 bölümde üç yıldızı kovala.",
+      fr: "Pilote une moto tout-terrain sur des tremplins, des trous et des caisses en 3D, fais des saltos pour gagner du temps et vise trois étoiles sur 20 niveaux.",
+      de: "Fahr ein Crossmotorrad über Rampen, Lücken und Kisten in 3D, schlag Saltos für Zeit und jag drei Sterne auf 20 Leveln.",
+      it: "Guida una moto da cross su rampe, fossi e casse in 3D, fai salti mortali per guadagnare tempo e punta a tre stelle in 20 livelli.",
+      pl: "Jedź motocyklem crossowym po rampach, dziurach i skrzyniach w 3D, rób salta dla czasu i zdobywaj trzy gwiazdki na 20 poziomach.",
+      nl: "Rijd een crossmotor over schansen, gaten en kratten in 3D, maak salto's voor tijd en jaag op drie sterren in 20 levels.",
+      sv: "Kör en crosscykel över hopp, gropar och lådor i 3D, gör voltar för tid och jaga tre stjärnor på 20 banor.",
+      ja: "3Dのジャンプ台や穴、木箱をオフロードバイクで越えよう。宙返りでタイムを縮めて、20レベルで星3つを目指します。",
+      ko: "3D 점프대와 구덩이, 나무 상자를 오프로드 바이크로 넘어요. 공중제비로 기록을 줄이고 20개 레벨에서 별 3개를 노려요.",
+    },
+  },
+  {
     id: "drift",
     art: "drift",
     category: "arcade",

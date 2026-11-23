@@ -75,6 +75,7 @@ export const GAME_INDEX: Record<string, { c: Category; n: readonly string[] }> =
   "airhockey": { c: "arcade", n: ["Air Hockey","Air Hockey","Air Hockey","Air Hockey","Air Hockey","Airhockey","Cymbergaj","Air hockey","Airhockey","Airhockey","エアホッケー","에어하키"] },
   "dinorun": { c: "arcade", n: ["Dino Run","Juego del dinosaurio","Jogo do Dinossauro","Dinozor Oyunu","Jeu du dinosaure","Dino-Spiel","Gra dinozaur","Gioco del dinosauro","Dino Run","Dino Run","恐竜ゲーム","공룡게임"] },
   "pingpong": { c: "arcade", n: ["Ping Pong","Ping Pong","Ping Pong","Ping Pong","Ping-pong","Ping Pong","Ping Pong","Ping Pong","Pingpong","Pingis","ピンポン","핑퐁"] },
+  "dirtflip": { c: "arcade", n: ["Dirt Flip","Dirt Flip","Dirt Flip","Dirt Flip","Dirt Flip","Dirt Flip","Dirt Flip","Dirt Flip","Dirt Flip","Dirt Flip","ダートフリップ","더트 플립"] },
   "drift": { c: "arcade", n: ["Drift Racing","Drift Racing","Drift Racing","Drift Yarışı","Drift Racing","Drift Racing","Drift Racing","Drift Racing","Drift Racing","Drift Racing","ドリフトレース","드리프트 레이싱"] },
   "rooftop": { c: "arcade", n: ["Rooftop Scramble","Rooftop Scramble","Rooftop Scramble","Rooftop Scramble","Rooftop Scramble","Rooftop Scramble","Rooftop Scramble","Rooftop Scramble","Rooftop Scramble","Rooftop Scramble","ルーフトップ・スクランブル","루프탑 스크램블"] },
   "stickragdoll": { c: "arcade", n: ["Ragdoll Ruckus","Ragdoll Ruckus","Ragdoll Ruckus","Ragdoll Ruckus","Ragdoll Ruckus","Ragdoll Ruckus","Ragdoll Ruckus","Ragdoll Ruckus","Ragdoll Ruckus","Ragdoll Ruckus","棒人間ラグドール","래그돌 럭커스"] },

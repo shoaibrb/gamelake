@@ -49,6 +49,7 @@ export const BOARD_TABS: Record<string, BoardTab[]> = {
   heartstring: [{ id: "stars", label: STARS }],
   // Endless: the most waves held in one game, any map
   towerdefense: [{ id: "stars", label: STARS }, { id: "endless", label: ENDLESS }],
+  dirtflip: [{ id: "stars", label: STARS }, { id: "daily" }],
   cindercove: [{ id: "stars", label: STARS }],
   huddleup: [{ id: "stars", label: STARS }],
   // Goo Squad: one board, the most of the mat your squad held in a run (no difficulty)

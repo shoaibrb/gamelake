@@ -1720,6 +1720,34 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "Joue à Tower Defense gratuitement : place archers, catapultes, mages et chevaliers au bord du chemin et arrête les squelettes sur 12 cartes.",
     },
   },
+  // Dirt Flip: each market's own term (Ahrefs 23 Nov 2026: BR jogo de moto 44K KD 17, US motorcycle games 19K, ES juegos de motos 3.9K,
+  // TR motor oyunları 3.7K KD 0, FR jeux de moto 2.7K KD 2, DE motorrad spiele 1.0K KD 0); no trademarked game names
+  dirtflip: {
+    en: {
+      title: "Motorcycle Game: Dirt Flip, Free Online in 3D",
+      description: "Play Dirt Flip free: ride a dirt bike over ramps, gaps and crates, flip in the air to cut your time and win three stars on 20 levels. Race a friend, no download.",
+    },
+    pt: {
+      title: "Jogo de Moto: Dirt Flip Grátis Online em 3D",
+      description: "Jogue Dirt Flip grátis: pilote uma moto de trilha por rampas, buracos e caixotes, dê mortais para baixar o tempo e ganhe três estrelas em 20 fases. Sem download.",
+    },
+    es: {
+      title: "Juegos de Motos: Dirt Flip Gratis Online en 3D",
+      description: "Juega a Dirt Flip gratis: conduce una moto de cross sobre rampas, saltos y cajas, haz volteretas para bajar tu tiempo y gana tres estrellas en 20 niveles.",
+    },
+    tr: {
+      title: "Motor Oyunları: Dirt Flip Ücretsiz Online 3D",
+      description: "Dirt Flip'i ücretsiz oyna: kros motoruyla rampaların, boşlukların ve sandıkların üstünden geç, takla at, 20 bölümde üç yıldız kazan. İndirme yok.",
+    },
+    fr: {
+      title: "Jeux de Moto : Dirt Flip gratuit en ligne en 3D",
+      description: "Joue à Dirt Flip gratuitement : pilote une moto tout-terrain sur des tremplins, des trous et des caisses, fais des saltos et gagne trois étoiles sur 20 niveaux.",
+    },
+    de: {
+      title: "Motorrad Spiele: Dirt Flip kostenlos online in 3D",
+      description: "Spiel Dirt Flip gratis: fahr ein Crossmotorrad über Rampen, Lücken und Kisten, schlag Saltos für Zeit und hol drei Sterne auf 20 Leveln. Ohne Download.",
+    },
+  },
   // Isolation: Turkey's Abluka (TR abluka oyunu 14K KD 0, abluka zeka oyunu 600)
   isolation: {
     en: {

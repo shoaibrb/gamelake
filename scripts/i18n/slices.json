@@ -92,6 +92,9 @@
   "src/games/dinorun/strings.ts": [
    "dinoRunStrings"
   ],
+  "src/games/dirtflip/strings.ts": [
+   "dfStrings"
+  ],
   "src/games/dominoes/strings.ts": [
    "dominoStrings"
   ],

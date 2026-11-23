@@ -923,6 +923,16 @@ export const SCENES: Record<string, Scene> = {
       ["rings", 96, 92, 110, 0, 0.05],
     ],
   },
+  // Dirt Flip: navy dusk, faint lime arcs at the edges
+  dirtflip: {
+    c: ["#1f3d73", "#172e58", "#13213d"],
+    ink: "#b6f23a",
+    a: 0.07,
+    marks: [
+      ["rings", 4, 8, 120, 0],
+      ["rings", 96, 92, 110, 0, 0.05],
+    ],
+  },
   // Isolation: warm Iznik glaze, faint cobalt rings in two corners
   isolation: {
     c: ["#f1e5c9", "#e5d2ad", "#d9c39a"],

@@ -1,0 +1,447 @@
+/* Dirt Flip: GameLake navy and lime with a coral accent, Russo One for titles and numbers */
+.look {
+  --cz-ink: #fff4dc;
+  --cz-sub: #c9d6ee;
+  --cz-card: rgba(255, 255, 255, 0.1);
+  --cz-line: rgba(182, 242, 58, 0.45);
+  --cz-tool: rgba(255, 255, 255, 0.12);
+  --cz-btn: linear-gradient(180deg, #c8ff52, #b6f23a);
+  --cz-btn-ink: #13213d;
+  --cz-btn-shadow: 0 4px 0 #6f9a12;
+  --cz-on: #b6f23a;
+  --cz-on-ink: #13213d;
+  --cz-accent: #b6f23a;
+  --cz-card-a: #b6f23a;
+  --cz-card-b: #ff6b57;
+  --cz-title: "Russo One", system-ui, sans-serif;
+  --cz-num: "Russo One", system-ui, sans-serif;
+  --cz-full-bg: #13213d;
+  --cz-end: linear-gradient(180deg, #1f3d73, #13213d);
+  --cz-end-shadow: 0 0 0 2px #b6f23a, 0 24px 60px rgba(0, 0, 0, 0.5);
+  --cz-star: #ffd23f;
+  --cz-star-off: rgba(255, 244, 220, 0.18);
+  --cz-go-radius: 14px;
+  --surface: #fff4dc;
+  --surface-raised: #fffaf0;
+  --ink: #13213d;
+  --ink-muted: #4a5a7a;
+  --splash: #b6f23a;
+  --splash-text: #13213d;
+  color: var(--cz-ink);
+}
+.frame.frame {
+  padding: 0;
+  gap: 0;
+  border-radius: var(--scene-radius, 17px);
+  background: #13213d;
+}
+:global(html.gl-full) .frame.frame {
+  padding: 0;
+  border-radius: 0;
+}
+.frame.frame > :first-child {
+  padding: 8px max(clamp(8px, 2vw, 16px), env(safe-area-inset-right)) 8px max(clamp(8px, 2vw, 16px), env(safe-area-inset-left));
+  background: linear-gradient(180deg, #1f3d73, #13213d);
+  border-bottom: 2px solid #b6f23a;
+  --cz-card: rgba(255, 255, 255, 0.1);
+  --cz-line: rgba(182, 242, 58, 0.35);
+}
+:global(html.gl-full) .frame.frame > :first-child {
+  padding-top: calc(env(safe-area-inset-top) + 8px);
+}
+.field {
+  align-items: stretch;
+  justify-content: stretch;
+  padding: 0;
+  min-height: min(62vh, 560px);
+}
+:global(html.gl-full) .field {
+  min-height: 0;
+}
+.stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  background: linear-gradient(180deg, #5aa7e8, #e6f4fb);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: none;
+  transition: filter 0.3s;
+}
+.gl {
+  position: absolute;
+  inset: 0;
+}
+
+/* the course strip at the top: progress, flags and the finish */
+.track {
+  position: absolute;
+  left: 50%;
+  top: 12px;
+  width: min(440px, 56%);
+  height: 8px;
+  transform: translateX(-50%);
+  border-radius: 99px;
+  background: rgba(19, 33, 61, 0.55);
+  box-shadow: 0 0 0 2px rgba(255, 244, 220, 0.25);
+  pointer-events: none;
+}
+.trackFill {
+  height: 100%;
+  border-radius: 99px;
+  background: #b6f23a;
+  transition: width 0.12s linear;
+}
+.trackFlag,
+.trackEnd {
+  position: absolute;
+  top: -14px;
+  transform: translateX(-30%);
+  color: rgba(255, 244, 220, 0.75);
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.5));
+}
+.trackFlag[data-on] {
+  color: #b6f23a;
+}
+.trackEnd {
+  color: #ff6b57;
+}
+
+/* pop-ups over the bike: flips, crashes, checkpoints */
+.pop {
+  position: absolute;
+  left: 42%;
+  top: 26%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  transform: rotate(-5deg);
+  pointer-events: none;
+  animation: pop 1.3s ease-out forwards;
+}
+.pop b {
+  font: 400 clamp(26px, 4.5vw, 44px) / 1 "Russo One", system-ui, sans-serif;
+  color: #b6f23a;
+  text-shadow: 0 3px 0 #13213d, 0 0 18px rgba(19, 33, 61, 0.5);
+}
+.pop span {
+  font: 400 clamp(14px, 2vw, 20px) / 1 "Russo One", system-ui, sans-serif;
+  color: #fff4dc;
+  background: #ff6b57;
+  border-radius: 8px;
+  padding: 3px 10px;
+}
+.pop[data-kind="crash"] b {
+  color: #ff6b57;
+}
+.pop[data-kind="flag"] {
+  top: 18%;
+  left: 50%;
+  transform: translateX(-50%);
+  align-items: center;
+}
+.pop[data-kind="flag"] b {
+  font-size: clamp(18px, 2.6vw, 26px);
+  color: #fff4dc;
+}
+@keyframes pop {
+  0% {
+    opacity: 0;
+    translate: 0 14px;
+    scale: 0.8;
+  }
+  14% {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1.06;
+  }
+  24% {
+    scale: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    translate: 0 -18px;
+  }
+}
+.hint {
+  position: absolute;
+  left: 50%;
+  top: 42px;
+  transform: translateX(-50%);
+  padding: 6px 14px;
+  border-radius: 99px;
+  background: rgba(19, 33, 61, 0.78);
+  color: #fff4dc;
+  font: 700 14px/1.2 system-ui, sans-serif;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* desktop: the keys, bottom left; the last-flag button, top right */
+.keys {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  max-width: calc(100% - 24px);
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: rgba(19, 33, 61, 0.72);
+  color: #fff4dc;
+  font: 700 13px/1 system-ui, sans-serif;
+  pointer-events: none;
+}
+.keys span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.keys kbd {
+  min-width: 24px;
+  height: 24px;
+  padding: 0 5px;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  background: #fff4dc;
+  color: #13213d;
+  font: 400 13px/1 "Russo One", system-ui, sans-serif;
+}
+.flagBtn {
+  position: absolute;
+  right: 12px;
+  top: 10px;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  border: 0;
+  background: rgba(19, 33, 61, 0.78);
+  color: #fff4dc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.flagBtn:hover {
+  background: #1f3d73;
+}
+
+/* phones: round thumb pads in the bottom corners */
+.padsL,
+.padsR {
+  position: absolute;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  display: flex;
+  gap: 12px;
+}
+.padsL {
+  left: max(12px, env(safe-area-inset-left));
+}
+.padsR {
+  right: max(12px, env(safe-area-inset-right));
+}
+.pad {
+  width: clamp(64px, 17vh, 86px);
+  height: clamp(64px, 17vh, 86px);
+  border-radius: 50%;
+  border: 3px solid rgba(255, 244, 220, 0.55);
+  background: rgba(19, 33, 61, 0.68);
+  color: #fff4dc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.pad svg {
+  width: 52%;
+  height: 52%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pad:active {
+  background: rgba(31, 61, 115, 0.9);
+  scale: 0.94;
+}
+.gas {
+  background: #b6f23a;
+  color: #13213d;
+  border-color: rgba(19, 33, 61, 0.35);
+}
+.gas:active {
+  background: #c8ff52;
+}
+
+/* the start card over the trail */
+.over {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  padding: 14px;
+  overflow: auto;
+  background: rgba(19, 33, 61, 0.3);
+}
+.over > * {
+  margin: auto;
+}
+.card {
+  position: relative;
+  width: min(880px, 100%);
+  border-radius: 22px;
+  background: #fff4dc;
+  border: 2px solid #b6f23a;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+  color: #13213d;
+  --cz-ink: #13213d;
+  --cz-sub: #4a5a7a;
+  --cz-line: rgba(19, 33, 61, 0.14);
+  --cz-tool: rgba(19, 33, 61, 0.06);
+  --cz-card: rgba(19, 33, 61, 0.05);
+  --cz-accent: #3f6e00;
+}
+.cardIn {
+  position: relative;
+  padding: 10px;
+  container-type: inline-size;
+}
+.cardIn > * {
+  position: relative;
+  inset: auto;
+}
+.hero {
+  display: grid;
+  gap: 4px;
+}
+.heroPic {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 7;
+  border-radius: 14px;
+  background: #5aa7e8 center / cover no-repeat;
+  box-shadow: inset 0 0 0 2px rgba(19, 33, 61, 0.12);
+}
+.hero b {
+  font: 400 17px/1.2 "Russo One", system-ui, sans-serif;
+}
+.hero small {
+  color: #4a5a7a;
+  font-size: 13px;
+}
+.worlds {
+  display: flex;
+  gap: 6px;
+}
+.worldTab {
+  flex: 0 1 auto;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 99px;
+  border: 2px solid rgba(19, 33, 61, 0.16);
+  background: #fff;
+  color: #13213d;
+  font: 700 14px/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+.worldTab[data-on] {
+  background: #13213d;
+  border-color: #13213d;
+  color: #fff4dc;
+}
+.levels {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+.lvl {
+  min-height: 60px;
+  border-radius: 14px;
+  border: 3px solid transparent;
+  background: #fff;
+  color: #13213d;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+  box-shadow: 0 0 0 1px rgba(19, 33, 61, 0.12);
+}
+.lvl b {
+  font: 400 20px/1 "Russo One", system-ui, sans-serif;
+}
+.lvl[data-on] {
+  border-color: #b6f23a;
+  box-shadow: 0 0 0 2px #13213d;
+}
+.lvl[data-lock] {
+  background: rgba(19, 33, 61, 0.06);
+  color: rgba(19, 33, 61, 0.45);
+  cursor: not-allowed;
+}
+.lvlStars {
+  display: flex;
+  gap: 1px;
+  font-size: 12px;
+  line-height: 1;
+}
+.lvlStars i {
+  font-style: normal;
+  color: #c9d2e3;
+}
+.lvlStars i[data-on] {
+  color: #f2b705;
+}
+.raceBox {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: min(640px, 100%);
+}
+
+/* short screens (phones on their side): tighter HUD */
+@media (max-height: 520px) {
+  .track {
+    top: 8px;
+    width: min(360px, 48%);
+  }
+  .flagBtn {
+    width: 40px;
+    height: 40px;
+    top: 6px;
+  }
+  .hint {
+    top: 30px;
+  }
+  .levels {
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    gap: 5px;
+  }
+  .lvl {
+    min-height: 46px;
+  }
+  .lvl b {
+    font-size: 16px;
+  }
+  .heroPic {
+    aspect-ratio: 16 / 5;
+  }
+}
+@container (max-width: 520px) {
+  .levels {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}

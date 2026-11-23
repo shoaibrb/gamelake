@@ -412,6 +412,7 @@ const fr: GuideSet = {
         ["Que veulent dire les couleurs ?", "Vert : bonne lettre, bonne place. Doré avec un point : la lettre est dans le mot mais ailleurs. Gris : la lettre n'est pas dans le mot."],
         ["Faut-il taper les accents ?", "Non. Les accents et la cédille sont ignorés : tapez simplement les lettres."],
         ["Peut-on jouer plus d'un mot par jour ?", "Oui. Le mot du jour ne change qu'une fois par jour, mais Facile, Moyen et Difficile vous donnent un nouveau mot d'entraînement quand vous voulez."],
+        ["Est-ce que Mot mystère ressemble à Motus ?", "Oui, c'est le même principe que le jeu télévisé Motus : tu cherches un mot caché lettre par lettre, et les couleurs t'indiquent les lettres bien placées, mal placées ou absentes. Ici, tu joues seul ou en ligne contre un ami, gratuitement, avec un nouveau mot chaque jour."],
       ],
     },
     battleship: {
@@ -1658,6 +1659,32 @@ const fr: GuideSet = {
         ["Comment avoir trois étoiles ?", "Gagne la carte en perdant au plus un dixième de tes vies : deux en Facile ou Normal, une en Difficile. Chaque carte garde ses meilleures étoiles pour chaque difficulté."],
         ["Puis-je jouer à Tower Defense avec un ami ?", "Oui. Choisis Défendre ensemble sur la carte de départ et envoie le lien. Vous bâtissez sur la même île avec l'or en commun, et chacun peut lancer la vague suivante."],
         ["Les cartes sont-elles toutes pareilles ?", "Non. Les douze cartes forment trois mondes de quatre. Dans les Prés Verts, les tours sur les collines portent 20 % plus loin ; sur les routes verglacées du Col Gelé, les squelettes avancent 8 % plus vite, mais tu commences avec plus d’or ; dans les Hautes Terres d’Automne, les tours sur les collines portent 40 % plus loin : les hauteurs valent de l’or."],
+      ],
+    },
+    dirtflip: {
+      intro:
+        "Joue à Dirt Flip, un jeu de moto gratuit en 3D. Pilote une moto tout-terrain sur une piste de tremplins en bois, de trous, de caisses, de troncs et de tonneaux, du départ jusqu'à l'arche d'arrivée. Penche-toi en arrière et en avant pour retomber sur les deux roues, fais des saltos pour enlever du temps au chrono et gagne jusqu'à trois étoiles sur chacun des 20 niveaux de deux mondes : la Crête des Pins sous le soleil du matin et l'Heure Dorée au coucher du soleil. Une nouvelle piste du jour chaque jour, et un Défi pour faire la course avec un ami sur le même niveau.",
+      howTo: [
+        "Garde les gaz pour avancer : le bouton vert sur téléphone, ↑ ou W au clavier. Freine avec l'autre bouton, ↓ ou S.",
+        "Penche-toi en arrière avec ← ou A (la flèche courbe à gauche sur téléphone) et en avant avec → ou D. Au sol tu lèves une roue ; en l'air toute la moto tourne.",
+        "Retombe sur les deux roues, sur la terre ou un tremplin. Si la tête ou le dos du pilote touche quelque chose, c'est la chute et tu repars du dernier drapeau jaune.",
+        "Chaque tour complet en l'air réussi à l'atterrissage enlève 1,5 seconde à ton temps. Passe l'arche d'arrivée pour finir le niveau.",
+        "Finis vite pour les étoiles : la carte de départ montre les temps pour trois et deux étoiles. Finir un niveau ouvre le suivant.",
+      ],
+      tips: [
+        "Garde les gaz sur les tremplins : un décollage lent tombe avant la réception, dans le trou.",
+        "Suis l'angle du tremplin de réception : baisse un peu le nez quand il descend.",
+        "Ne fais des saltos que sur les grands sauts : il faut presque une seconde en l'air pour un tour.",
+        "Freine avant les caisses si tu arrives trop vite, monte par la planche et redescends en te penchant un peu en arrière.",
+        "Bloqué ? Touche Hops : son fantôme roule à côté de toi et montre quand il se penche (la course compte alors comme entraînement).",
+      ],
+      faq: [
+        ["Dirt Flip est-il gratuit ?", "Oui. Il tourne dans le navigateur du téléphone, de la tablette et de l'ordinateur, sans téléchargement, sans inscription et sans achat."],
+        ["Comment faire un salto à moto ?", "Maintiens la bascule en arrière (ou en avant) en l'air. La moto tourne tant que tu appuies ; relâche un peu avant la réception pour que les roues touchent en premier."],
+        ["Que se passe-t-il quand je tombe ?", "Le pilote tombe et tu repars du dernier drapeau au bout d'une seconde. Le chrono continue : une chute coûte du temps, jamais le niveau."],
+        ["Peut-on jouer sur téléphone ?", "Oui. Tourne le téléphone sur le côté : gaz et frein sous le pouce droit, les deux bascules sous le gauche."],
+        ["Puis-je faire la course avec un ami ?", "Oui. Choisis Défi sur la carte de départ et envoie le lien. Vous roulez le même niveau au même moment, et le premier à l'arrivée gagne."],
+        ["C'est quoi la piste du jour ?", "Un niveau par jour, le même pour tous, avec un seul essai. Ton temps va au classement du jour."],
       ],
     },
     isolation: {

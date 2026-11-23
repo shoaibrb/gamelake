@@ -447,7 +447,7 @@ export const GENRES: Genre[] = [
     name: { en: "Arcade classics", es: "Clásicos arcade", pt: "Clássicos de arcade", tr: "Klasik arcade oyunları", fr: "Classiques d'arcade", de: "Arcade-Klassiker", it: "Classici arcade", pl: "Klasyki zręcznościowe", nl: "Arcadeklassiekers", sv: "Arkadklassiker", ja: "定番アーケード", ko: "아케이드 고전" } },
   { id: "sports", category: "arcade", games: ["pool", "penalty", "minigolf", "airhockey", "pingpong", "tabletennis"],
     name: { en: "Sports games", es: "Juegos de deportes", pt: "Jogos de esporte", tr: "Spor oyunları", fr: "Jeux de sport", de: "Sportspiele", it: "Giochi sportivi", pl: "Gry sportowe", nl: "Sportspellen", sv: "Sportspel", ja: "スポーツゲーム", ko: "스포츠 게임" } },
-  { id: "racing", category: "arcade", games: ["drift", "rooftop"],
+  { id: "racing", category: "arcade", games: ["drift", "rooftop", "dirtflip"],
     name: { en: "Racing games", es: "Juegos de carreras", pt: "Jogos de corrida", tr: "Yarış oyunları", fr: "Jeux de course", de: "Rennspiele", it: "Giochi di corse", pl: "Gry wyścigowe", nl: "Racespellen", sv: "Racingspel", ja: "レーシングゲーム", ko: "레이싱 게임" } },
   { id: "partycoop", category: "arcade", games: ["huddleup", "threelegged"],
     name: { en: "Party co-op", es: "Fiesta cooperativa", pt: "Festa cooperativa", tr: "Ortak parti oyunları", fr: "Fête en coop", de: "Koop-Partyspiele", it: "Feste cooperative", pl: "Imprezy w kooperacji", nl: "Coöp-partyspellen", sv: "Sällskapsspel i samarbete", ja: "協力パーティー", ko: "협동 파티" } },

@@ -1660,6 +1660,32 @@ const es: GuideSet = {
         ["¿Todos los mapas son iguales?", "No. Los doce mapas están en tres mundos de cuatro. En Prados Verdes las torres en colinas llegan un 20 % más lejos; en los caminos helados del Paso Helado los esqueletos van un 8 % más rápido, pero empiezas con más oro; en las Tierras Altas de Otoño las torres en colinas llegan un 40 % más lejos, así que el terreno alto vale mucho."],
       ],
     },
+    dirtflip: {
+      intro:
+        "Juega a Dirt Flip, un juego de motos gratis en 3D. Conduce una moto de cross por una pista de rampas de madera, saltos, cajas, troncos y barriles, desde la salida hasta el arco de meta. Inclínate atrás y adelante para caer sobre las dos ruedas, haz volteretas en el aire para restar tiempo y gana hasta tres estrellas en cada uno de los 20 niveles de dos mundos: Cresta de Pinos bajo el sol de la mañana y Hora Dorada al atardecer. Cada día hay una nueva pista del día y un Desafío para correr contra un amigo en el mismo nivel.",
+      howTo: [
+        "Mantén el acelerador para avanzar: el botón verde en el móvil, ↑ o W en el teclado. Frena con el otro botón, ↓ o S.",
+        "Inclínate atrás con ← o A (la flecha curva de la izquierda en el móvil) y adelante con → o D. En el suelo levantas una rueda; en el aire gira toda la moto.",
+        "Cae con las dos ruedas sobre la tierra o una rampa. Si la cabeza o la espalda del piloto tocan algo, te caes y vuelves a la última bandera amarilla.",
+        "Cada vuelta completa en el aire con un buen aterrizaje te quita 1,5 segundos. Cruza el arco de meta para terminar el nivel.",
+        "Termina rápido para ganar estrellas: la tarjeta de inicio muestra los tiempos de tres y dos estrellas. Al terminar un nivel se abre el siguiente.",
+      ],
+      tips: [
+        "No sueltes el acelerador en las rampas: si despegas despacio te quedas corto y caes al foso.",
+        "Copia el ángulo de la rampa de llegada: baja un poco el morro si la rampa cae hacia delante.",
+        "Haz volteretas solo en los saltos grandes. Una voltereta necesita casi un segundo en el aire.",
+        "Frena antes de las cajas si llegas muy rápido, sube por la tabla y déjate caer con un poco de inclinación atrás.",
+        "¿Atascado? Toca a Hops: su fantasma corre a tu lado y enseña cuándo se inclina (esa vuelta cuenta como práctica).",
+      ],
+      faq: [
+        ["¿Dirt Flip es gratis?", "Sí. Funciona en el navegador del móvil, la tableta y el ordenador, sin descargas, sin registro y sin compras."],
+        ["¿Cómo se da una voltereta?", "Mantén la inclinación atrás (o adelante) en el aire. La moto sigue girando mientras la mantienes; suéltala un poco antes de caer para que las ruedas toquen primero."],
+        ["¿Qué pasa si me caigo?", "El piloto cae y vuelves a la última bandera tras un segundo. El reloj sigue, así que una caída cuesta tiempo, pero nunca el nivel."],
+        ["¿Se puede jugar en el móvil?", "Sí. Pon el móvil en horizontal: acelerador y freno quedan bajo el pulgar derecho y las inclinaciones bajo el izquierdo."],
+        ["¿Puedo correr contra un amigo?", "Sí. Elige Desafío en la tarjeta de inicio y envía el enlace. Los dos corréis el mismo nivel a la vez y gana el primero en llegar a la meta."],
+        ["¿Qué es la pista del día?", "Un nivel al día, igual para todos, con un solo intento. Tu tiempo va a la clasificación diaria."],
+      ],
+    },
     isolation: {
       intro:
         "Juega gratis al Aislamiento, el juego de mesa que en Turquía se conoce como Abluka. Cada turno tiene dos pasos: mueve tu ficha una casilla en cualquiera de las ocho direcciones y luego bloquea una casilla vacía para el resto de la partida. El tablero se encoge en cada turno y pierde quien no pueda moverse cuando le toca. Juega contra Hops en Fácil, Normal o Difícil, con un amigo en la misma pantalla u online con un enlace. Una partida puede ser de un set o al mejor de tres o cinco.",

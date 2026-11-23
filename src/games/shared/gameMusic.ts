@@ -124,6 +124,7 @@ const SPECS: Record<string, S> = {
   pingpong: s("bright", 50, 112, "ep", "bell", "rim"),
   // Penalty Shootout: a floodlit terrace anthem, piano and whistle over a pad, driving shaker
   penalty: s("drive", 52, 124, "piano", "whistle", "shaker", { pad: true }),
+  dirtflip: s("drive", 57, 128, "nylon", "whistle", "shaker"),
   // board games: a quiet study, a cosy parlour
   dominoes: s("bossa", 48, 94, "nylon", "hum", "bossa", { upright: true }),
   // the Christmas and New Year Bingo pages (the main page plays its room track, "Pier Pop")

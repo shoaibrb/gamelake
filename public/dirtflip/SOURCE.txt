@@ -1,0 +1,14 @@
+Dirt Flip art
+
+rider.glb
+- Bike: modelled for GameLake in Blender (no outside model). Navy/lime/coral livery.
+- Rider: GameLake's own Rooftop Scramble runner (Rio, our Tripo model rigged with Mixamo), hoodie recoloured coral,
+  GameLake helmet and neck roll modelled in Blender. Poses ride/back/fwd posed for the bike; crash and cheer are the
+  runner's own clips.
+
+kit.glb (scenery)
+- Quaternius, Stylized Nature MegaKit (free version): pines, trees, bushes, rocks, flowers, grass, fern, clover.
+  Licence CC0 1.0 (https://quaternius.com).
+- Kay Lousberg, KayKit Medieval Hexagon Pack 1.0: crates, barrel, clouds, flag. Licence CC0 1.0 (www.kaylousberg.com).
+
+Built from moto_scene.blend (Shoaib's PC, Documents\GameLake\moto) and packed with gltf-transform (meshopt + webp).

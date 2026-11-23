@@ -1659,6 +1659,32 @@ const tr: GuideSet = {
         ["Haritaların hepsi aynı mı?", "Hayır. On iki harita dörder haritalık üç dünyada. Yeşil Çayırlar'da tepelerdeki kuleler %20 daha uzağa yetişir; Buzlu Geçit'in buzlu yollarında iskeletler %8 daha hızlı yürür ama daha fazla altınla başlarsın; Sonbahar Yaylaları'nda tepelerdeki kuleler %40 daha uzağa yetişir, yani yüksek zemin çok değerlidir."],
       ],
     },
+    dirtflip: {
+      intro:
+        "Dirt Flip'i oyna: 3D, ücretsiz bir motor oyunu. Kros motorunu tahta rampalar, boşluklar, sandıklar, kütükler ve variller arasından başlangıç çizgisinden bitiş kemerine kadar sür. İki tekerin üstüne inmek için geriye ve öne yaslan, havada takla atıp saatinden süre düş, iki dünyadaki 20 bölümün her birinde üç yıldıza kadar kazan: sabah güneşinde Çam Sırtı ve gün batımında Altın Saat. Her gün yeni bir günün pisti ve aynı bölümde bir arkadaşınla yarıştığın bir Kapışma var.",
+      howTo: [
+        "İlerlemek için gaza basılı tut: telefonda yeşil düğme, klavyede ↑ ya da W. Diğer düğmeyle, ↓ ya da S ile fren yap.",
+        "← ya da A ile geriye (telefonda soldaki kıvrık ok), → ya da D ile öne yaslan. Yerdeyken bir tekeri kaldırırsın; havada bütün motor döner.",
+        "İki tekerle toprağa ya da rampaya in. Sürücünün başı ya da sırtı bir yere çarparsa düşersin ve geçtiğin son sarı bayraktan devam edersin.",
+        "Havada attığın ve temiz indiğin her tam tur süreden 1,5 saniye düşer. Bölümü bitirmek için bitiş kemerinden geç.",
+        "Yıldız için hızlı bitir: başlangıç kartı her bölümde üç ve iki yıldızın sürelerini gösterir. Bir bölümü bitirmek sonrakini açar.",
+      ],
+      tips: [
+        "Rampalarda gazı bırakma: yavaş kalkış inişe yetmez, çukura düşersin.",
+        "İniş rampasının açısına uy: aşağı inen rampada burnu biraz aşağı ver.",
+        "Taklayı sadece büyük atlayışlarda dene. Bir takla için havada neredeyse bir saniye gerekir.",
+        "Sandıklara fazla hızlı geliyorsan önce fren yap, tahtadan çık ve hafifçe geriye yaslanarak öbür taraftan in.",
+        "Takıldın mı? Hops'a dokun: hayaleti yanında sürer ve ne zaman yaslandığını gösterir (o tur alıştırma sayılır).",
+      ],
+      faq: [
+        ["Dirt Flip ücretsiz mi?", "Evet. Telefonda, tablette ve bilgisayarda tarayıcıda çalışır; indirme, kayıt ve satın alma yok."],
+        ["Motorla nasıl takla atılır?", "Havadayken geriye (ya da öne) yaslanmayı basılı tut. Bastıkça motor döner; tekerler önce değsin diye inişten biraz önce bırak."],
+        ["Düşünce ne olur?", "Sürücü düşer ve bir saniye sonra son kontrol bayrağına dönersin. Saat işlemeye devam eder; düşmek süreye mal olur ama bölüme değil."],
+        ["Telefonda oynanır mı?", "Evet. Telefonu yan çevir: gaz ve fren sağ başparmağının, yaslanma düğmeleri sol başparmağının altında."],
+        ["Bir arkadaşımla yarışabilir miyim?", "Evet. Başlangıç kartında Kapışma'yı seç ve bağlantıyı gönder. İkiniz aynı bölümü aynı anda sürersiniz, bitişe ilk varan kazanır."],
+        ["Günün pisti nedir?", "Herkes için aynı olan günde bir bölüm; tek deneme hakkın var. Süren günlük sıralamaya girer."],
+      ],
+    },
     isolation: {
       intro:
         "Abluka oyununu ücretsiz online oyna. Her hamle iki adımdır: taşını sekiz yönden birine bir kare oynat, sonra boş bir kareyi oyunun sonuna kadar kapat. Tahta her hamlede daralır ve sırası geldiğinde hareket edemeyen kaybeder. Hops'a karşı Kolay, Normal ya da Zor seviyede oyna, arkadaşınla aynı ekranda oyna ya da bir bağlantı gönderip online oyna. Maç tek set, 3 set ya da 5 set üzerinden olabilir.",

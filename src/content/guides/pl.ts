@@ -1660,6 +1660,29 @@ const pl: GuideSet = {
         ["Czy wszystkie mapy są takie same?", "Nie. Dwanaście map leży w trzech światach po cztery. Na Zielonych Łąkach wieże na wzgórzach sięgają o 20% dalej; na oblodzonych drogach Mroźnej Przełęczy szkielety idą o 8% szybciej, ale zaczynasz z większą ilością złota; na Jesiennych Wyżynach wieże na wzgórzach sięgają o 40% dalej, więc wysoki teren jest bardzo cenny."],
       ],
     },
+    dirtflip: {
+      intro:
+        "Zagraj w Dirt Flip, darmową grę motocyklową w 3D. Jedź motocyklem crossowym po trasie z drewnianych ramp, dziur, skrzyń, pni i beczek, od startu do łuku mety. Przechylaj się do tyłu i do przodu, żeby lądować na obu kołach, rób salta w powietrzu, żeby odjąć czas, i zdobywaj do trzech gwiazdek na każdym z 20 poziomów w dwóch światach: Sosnowa Grań w porannym słońcu i Złota Godzina o zachodzie. Codziennie jest nowa trasa dnia i Wyzwanie, w którym ścigasz się ze znajomym na tym samym poziomie.",
+      howTo: [
+        "Trzymaj gaz, żeby jechać: zielony przycisk na telefonie, ↑ lub W na klawiaturze. Hamuj drugim przyciskiem, ↓ lub S.",
+        "Przechylaj się do tyłu ← lub A, do przodu → lub D. Na ziemi podnosisz koło; w powietrzu obraca się cały motocykl.",
+        "Ląduj na obu kołach. Jeśli głowa albo plecy kierowcy w coś uderzą, to upadek i wracasz do ostatniej żółtej flagi.",
+        "Każdy pełny obrót w powietrzu z czystym lądowaniem odejmuje 1,5 sekundy. Przejedź pod łukiem mety, żeby skończyć poziom.",
+      ],
+      tips: [
+        "Nie puszczaj gazu na rampach: wolny wybicie kończy się w dziurze.",
+        "Dopasuj kąt do rampy lądowania: przy rampie w dół opuść lekko przód.",
+        "Rób salta tylko na dużych skokach: obrót potrzebuje prawie sekundy w powietrzu.",
+        "Utknąłeś? Dotknij Hopsa: jego duch jedzie obok i pokazuje, kiedy się przechylać (przejazd liczy się jako trening).",
+      ],
+      faq: [
+        ["Czy Dirt Flip jest darmowy?", "Tak. Działa w przeglądarce na telefonie, tablecie i komputerze, bez pobierania, rejestracji i zakupów."],
+        ["Jak zrobić salto?", "Trzymaj przechył w powietrzu. Motocykl obraca się, dopóki trzymasz; puść tuż przed lądowaniem."],
+        ["Co się dzieje po upadku?", "Po sekundzie wracasz do ostatniej flagi. Czas płynie dalej: upadek kosztuje czas, nigdy poziom."],
+        ["Czy zagram na telefonie?", "Tak, poziomo: gaz i hamulec pod prawym kciukiem, przechyły pod lewym."],
+        ["Czy mogę ścigać się ze znajomym?", "Tak. Wybierz Wyzwanie i wyślij link: jedziecie ten sam poziom w tej samej chwili, wygrywa pierwszy na mecie."],
+      ],
+    },
     isolation: {
       intro:
         "Zagraj za darmo w Izolację online, grę planszową znaną w Turcji jako Abluka. Każda tura ma dwa kroki: przesuń pionek o jedno pole w jednym z ośmiu kierunków, a potem zablokuj puste pole do końca gry. Plansza kurczy się z każdą turą, a kto w swojej turze nie może się ruszyć, przegrywa. Graj z Hopsem na poziomie Łatwym, Normalnym lub Trudnym, we dwoje na jednym ekranie albo online przez link. Mecz może mieć jeden set albo trwać do dwóch lub trzech wygranych.",

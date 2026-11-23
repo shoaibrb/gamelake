@@ -1659,6 +1659,29 @@ const sv: GuideSet = {
         ["Är alla kartor likadana?", "Nej. De tolv kartorna ligger i tre världar med fyra i varje. På Gröna ängarna når torn på kullar 20 % längre; på Frostpassets isiga vägar går skeletten 8 % fortare, men du börjar med mer guld; i Höstens högländer når torn på kullar 40 % längre, så den höga marken är värd mycket."],
       ],
     },
+    dirtflip: {
+      intro:
+        "Spela Dirt Flip, ett gratis motorcykelspel i 3D. Kör en crosscykel över en bana med hopp av trä, gropar, lådor, stockar och tunnor, från starten till målbågen. Luta bakåt och framåt för att landa på båda hjulen, gör voltar i luften för att dra av tid från klockan och ta upp till tre stjärnor på var och en av 20 banor i två världar: Tallåsen i morgonsolen och Gyllene timmen i solnedgången. Varje dag finns en ny dagens bana och en Utmaning mot en vän på samma bana.",
+      howTo: [
+        "Håll in gasen för att köra: den gröna knappen på telefonen, ↑ eller W på tangentbordet. Bromsa med den andra knappen, ↓ eller S.",
+        "Luta bakåt med ← eller A och framåt med → eller D. På marken lyfter du ett hjul; i luften snurrar hela cykeln.",
+        "Landa på båda hjulen. Om förarens huvud eller rygg slår i något vurpar du och börjar om vid den senaste gula flaggan.",
+        "Varje hel snurr i luften med en ren landning drar av 1,5 sekunder. Kör genom målbågen för att klara banan.",
+      ],
+      tips: [
+        "Släpp inte gasen på hoppen: ett långsamt hopp blir för kort och slutar i gropen.",
+        "Följ landningsrampens vinkel: sänk nosen lite när den lutar nedåt.",
+        "Gör bara voltar på de stora hoppen: en snurr behöver nästan en sekund i luften.",
+        "Fastnat? Tryck på Hops: hans spöke kör bredvid dig och visar när han lutar (rundan räknas som träning).",
+      ],
+      faq: [
+        ["Är Dirt Flip gratis?", "Ja. Det körs i webbläsaren på telefon, surfplatta och dator, utan nedladdning, konto eller köp."],
+        ["Hur gör man en volt?", "Håll in luta bakåt (eller framåt) i luften. Cykeln snurrar så länge du håller; släpp strax före landningen."],
+        ["Vad händer när jag vurpar?", "Efter en sekund fortsätter du vid senaste flaggan. Klockan går vidare: en vurpa kostar tid, aldrig banan."],
+        ["Kan jag spela på telefonen?", "Ja, liggande: gas och broms under höger tumme, lutningarna under vänster."],
+        ["Kan jag tävla mot en vän?", "Ja. Välj Utmaning och skicka länken: ni kör samma bana samtidigt och den som når målet först vinner."],
+      ],
+    },
     isolation: {
       intro:
         "Spela Isolering gratis online, brädspelet som i Turkiet heter Abluka. Varje tur har två steg: flytta din pjäs en ruta åt något av de åtta hållen och spärra sedan en tom ruta resten av spelet. Brädet krymper för varje tur, och den som inte kan flytta när det är dennes tur förlorar. Spela mot Hops på Lätt, Normal eller Svår, två på samma skärm eller online via en länk. En match är ett set eller bäst av tre eller fem.",
