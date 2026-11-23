@@ -2504,6 +2504,31 @@ export const games: Game[] = [
     },
   },
   {
+    // Ahrefs 23 Nov 2026 (Wojciech workspace): BR "jogo de pipa" 3.3K KD 0 (the pt slug and title), the only market whose kite term
+    // passes 900; Kite Fight exists nowhere else as an io game, so it was built under Shoaib's rule for games that exist nowhere
+    // else (23 Nov 2026). Everywhere else the name and slug stay Kite Fight; the io games hub owns each market's io term.
+    id: "kitefight",
+    art: "kitefight",
+    category: "arcade",
+    original: true,
+    name: { en: "Kite Fight", es: "Kite Fight", pt: "Kite Fight", tr: "Kite Fight", fr: "Kite Fight", de: "Kite Fight", it: "Kite Fight", pl: "Kite Fight", nl: "Kite Fight", sv: "Kite Fight", ja: "カイトファイト", ko: "카이트 파이트" },
+    slug: { en: "kite-fight", es: "kite-fight", pt: "jogo-de-pipa", tr: "kite-fight", fr: "kite-fight", de: "kite-fight", it: "kite-fight", pl: "kite-fight", nl: "kite-fight", sv: "kite-fight", ja: "kite-fight", ko: "kite-fight" },
+    blurb: {
+      en: "An io kite-fighting game for 16 in squads of two: fly above the clouds, reel in spools to lengthen your string and cross rivals' strings to cut them. Keep your own gold neck out of reach.",
+      es: "Un juego io de cometas para 16 en equipos de dos: vuela sobre las nubes, recoge carretes para alargar tu hilo y cruza los hilos rivales para cortarlos. Protege tu cuello dorado.",
+      pt: "Um jogo io de pipa para 16 em duplas: empine acima das nuvens, pegue carretéis para aumentar a linha e corte a linha dos rivais. Proteja seu pescoço dourado.",
+      tr: "2 kişilik takımlarla 16 kişilik bir io uçurtma savaşı: bulutların üstünde uç, ipini uzatmak için makaraları topla ve rakiplerin ipini keserek geç. Altın boynunu koru.",
+      fr: "Un jeu io de combat de cerfs-volants pour 16 en équipes de deux : vole au-dessus des nuages, ramasse des bobines pour allonger ton fil et coupe ceux des rivaux. Protège ton cou doré.",
+      de: "Ein io-Drachenkampf für 16 in Zweierteams: Flieg über den Wolken, sammle Spulen für eine längere Schnur und kappe die Schnüre der anderen. Schütz deinen goldenen Hals.",
+      it: "Un gioco io di aquiloni per 16 in squadre da due: vola sopra le nuvole, raccogli rocchetti per allungare il filo e taglia i fili dei rivali. Proteggi il tuo collo dorato.",
+      pl: "Gra io w walkę latawców dla 16 osób w parach: lataj nad chmurami, zbieraj szpulki, żeby wydłużyć linkę, i przecinaj linki rywali. Chroń swoją złotą szyję.",
+      nl: "Een io-vliegergevecht voor 16 in teams van twee: vlieg boven de wolken, pak klosjes voor een langer touw en snijd de touwen van anderen door. Bescherm je gouden nek.",
+      sv: "Ett io-drakslag för 16 i lag om två: flyg över molnen, plocka rullar för en längre lina och kapa motståndarnas linor. Skydda din gyllene hals.",
+      ja: "2人1組、16人で遊ぶ凧揚げioゲーム。雲の上を飛び、糸巻きを集めて糸を伸ばし、ライバルの糸を横切って切りましょう。金色の首は守って。",
+      ko: "2인 1팀으로 16명이 노는 연싸움 io 게임: 구름 위를 날며 실패를 모아 연줄을 늘리고, 상대의 연줄을 가로질러 끊으세요. 금색 목은 지켜요.",
+    },
+  },
+  {
     // Ahrefs 21 Nov 2026: US "three legged race" 1.0K KD 0 (+ "3 legged race" 700, "three-legged race" 200), JP "二人三脚" 1.6K KD 0.
     // Under 900 (they keep a plain name and slug): KR 2인3각 200, DE dreibeinlauf 100, ES/MX/BR/FR/IT/PL/NL/SE/TR about 0.
     id: "threelegged",

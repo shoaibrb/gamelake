@@ -1501,6 +1501,21 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "2~8명이 함께하는 무료 온라인 협동 파티 게임. 상자를 같이 밀고, 서로 머리를 밟고 열쇠를 가져와 모두 문을 통과하세요.",
     },
   },
+  kitefight: {
+    // Lead with the game's name (the io games hub owns each market's io term); pt leads with "jogo de pipa" (BR 3.3K KD 0).
+    en: { title: "Kite Fight: Free Online Kite Fighting io Game", description: "Fly above the clouds, reel in spools and cross rivals' strings to cut their kites: a free kite-fighting io game for 16 in squads of two. No download, no sign-up." },
+    es: { title: "Kite Fight: juego io de cometas gratis", description: "Vuela sobre las nubes, recoge carretes y cruza los hilos rivales para cortar sus cometas: un juego io gratis para 16 en equipos de dos." },
+    pt: { title: "Jogo de Pipa Online: Kite Fight, corte a linha grátis", description: "Empine acima das nuvens, pegue carretéis e corte a linha das outras pipas: um jogo de pipa online grátis para 16, em duplas. Sem download." },
+    tr: { title: "Kite Fight: Ücretsiz uçurtma savaşı io oyunu", description: "Bulutların üstünde uç, makaraları topla ve rakiplerin ipini keserek uçurtmalarını düşür: 2 kişilik takımlarla 16 kişilik ücretsiz io oyunu." },
+    fr: { title: "Kite Fight : jeu io de combat de cerfs-volants gratuit", description: "Vole au-dessus des nuages, ramasse des bobines et coupe les fils des rivaux : un jeu io gratuit pour 16 en équipes de deux." },
+    de: { title: "Kite Fight: Kostenloses io-Spiel mit Drachenkampf", description: "Flieg über den Wolken, sammle Spulen und kappe die Schnüre der anderen Drachen: ein kostenloses io-Spiel für 16 in Zweierteams." },
+    it: { title: "Kite Fight: gioco io di aquiloni gratis", description: "Vola sopra le nuvole, raccogli rocchetti e taglia i fili dei rivali: un gioco io gratis per 16 in squadre da due." },
+    pl: { title: "Kite Fight: darmowa gra io z walką latawców", description: "Lataj nad chmurami, zbieraj szpulki i przecinaj linki rywali: darmowa gra io dla 16 osób w parach." },
+    nl: { title: "Kite Fight: gratis io-game met vliegergevechten", description: "Vlieg boven de wolken, pak klosjes en snijd de touwen van andere vliegers door: een gratis io-game voor 16 in teams van twee." },
+    sv: { title: "Kite Fight: gratis io-spel med drakslag", description: "Flyg över molnen, plocka rullar och kapa andra drakars linor: ett gratis io-spel för 16 i lag om två." },
+    ja: { title: "カイトファイト｜2人1組の凧揚げioゲーム 無料", description: "雲の上を飛び、糸巻きを集めて、ライバルの糸を切りましょう。2人1組、16人で遊べる無料の凧揚げioゲームです。" },
+    ko: { title: "카이트 파이트: 2인 1팀 연싸움 io 게임 무료", description: "구름 위를 날며 실패를 모으고 상대의 연줄을 끊으세요. 2인 1팀으로 16명이 노는 무료 연싸움 io 게임이에요." },
+  },
   goosquad: {
     // Lead with the game's name: the io games hub (src/lib/ioGames.ts) owns each market's "io games" term (Shoaib, 23 Nov 2026:
     // the hub and the game page must not compete). ja/ko keep their territory terms (陣取りゲーム 1.1K, 땅따먹기 2.1K), pt its slime term.

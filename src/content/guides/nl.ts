@@ -1004,6 +1004,32 @@ const nl: GuideSet = {
         ["Kan ik online met vrienden spelen?", "Ja. Kies Online en nodig vrienden uit met een link of code, of gebruik snel spelen. Ieder bestuurt één been van een duo op een eigen apparaat."],
       ],
     },
+    kitefight: {
+      intro:
+        "Kite Fight is een gratis io-game met vliegergevechten voor 16 spelers in teams van twee, gewoon in je browser. Je vlieger vliegt boven een gouden wolkenzee en trekt zijn touw achter zich aan. Pak klosjes om dat touw langer te maken en snijd dan andere vliegers los door over hun touw te vliegen. Het gouden stuk van elk touw, vlak bij de vlieger, is de nek: kruis je die, dan vliegt die vlieger voorgoed weg. Kruis je een touw verder naar achteren, dan valt alleen het oude eind eraf, als klosjes die iedereen kan pakken. Speel nu en je komt meteen in een lucht waar al gevlogen wordt, of open een feestkamer en nodig vrienden uit. Geen tijdslimiet, geen download, geen account nodig.",
+      howTo: [
+        "Stuur met de muis, de pijltjestoetsen of WASD. Op je telefoon sleep je ergens over de lucht en je vlieger draait die kant op.",
+        "Je vlieger staat nooit stil. Overal waar hij vliegt laat hij zijn touw achter, en het touw is zo lang als het getal bovenaan het scherm.",
+        "Vlieg over de klosjes op de wolken om ze te pakken: elk klosje geeft een meter touw. Gouden klosjes komen van doorgesneden touwen en verdwijnen na een halve minuut.",
+        "Vlieg over het touw van een andere vlieger om het door te snijden. Bij de glinsterende gouden nek vlak bij de vlieger vliegt hij weg; verder naar achteren snijd je het oude eind eraf en valt het als klosjes.",
+        "Houd Trekken ingedrukt (spatie, de linkermuisknop of de ronde knop op je telefoon) om sneller te vliegen. Trekken kost touw, dus bewaar het om te ontsnappen en aan te vallen.",
+        "Het touw van je maatje is altijd veilig voor jou, en het jouwe voor hem. Wordt je nek doorgesneden, dan zie je je eindkaart: je langste touw, losgesneden vliegers, je tijd in de lucht en je beste plek.",
+      ],
+      tips: [
+        "Let op waar andere vliegers heen gaan, niet alleen waar ze zijn. Draait er een naar je gouden nek, draai dan scherp weg of trek.",
+        "Een lang touw levert veel op, maar is ook een lang doelwit. Houd het opgerold in de buurt van je maatje.",
+        "Snijd de oude einden van anderen eraf als ze dichtbij zijn: de klosjes vallen recht voor je neer.",
+        "Val een nek van opzij aan, niet van voren, zodat je eigen nek achter je blijft.",
+        "Gebruik Trekken in korte stoten. Twee seconden op het goede moment zijn beter dan tien seconden verspild touw.",
+      ],
+      faq: [
+        ["Wat is Kite Fight?", "Kite Fight is een io-game in je browser, gebaseerd op het oude vliegervechten, waarbij iedereen elkaars touw probeert door te snijden. Hier is het touw van elke vlieger de weg die hij gevlogen heeft, en als je het met je vlieger kruist, is het door."],
+        ["Wat is het gouden stuk van het touw?", "Dat is de nek: de laatste 15 meter touw vlak bij elke vlieger. Kruis de nek van een ander en zijn vlieger vliegt weg; houd die van jou weg bij andere vliegers."],
+        ["Met hoeveel mensen speel je in één lucht?", "Zestien vliegers in acht teams van twee. Mensen komen erbij wanneer ze willen en Hops vliegt elke lege plek, dus de lucht is altijd vol."],
+        ["Hoe speel ik met vrienden?", "Kies Feestkamer, nodig vrienden uit met de link of code en kies hoeveel plekken voor mensen zijn. Vrienden op plekken naast elkaar vliegen in hetzelfde team."],
+        ["Is Kite Fight gratis?", "Ja. Het is gratis in de browser op telefoon, tablet en computer, zonder download en zonder account. Log in om je langste touw op de ranglijst te zetten."],
+      ],
+    },
     goosquad: {
       intro:
         "Goo Squad is een gratis io-game voor 16 spelers in teams van twee, gewoon in je browser. Elke blob is een glanzende druppel slijm op een groene snijmat: verlaat het gebied van je team, trek een lijn en kom terug om alles te veroveren wat die lijn insluit. Plet rivalen door hun lijnen te raken, red je partner als die geplet wordt en naai jullie rondjes aan elkaar voor enorme veroveringen. Als je speelt, kom je in een kamer die al bezig is, of je opent een feestkamer en nodigt vrienden uit. Geen timer, geen download, geen account nodig.",

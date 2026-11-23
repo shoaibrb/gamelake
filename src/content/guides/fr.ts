@@ -1006,6 +1006,32 @@ const fr: GuideSet = {
         ["Peut-on jouer en ligne entre amis ?", "Oui. Choisis En ligne, invite tes amis avec un lien ou un code, ou lance une partie rapide. Chacun dirige une jambe d'un duo sur son appareil."],
       ],
     },
+    kitefight: {
+      intro:
+        "Kite Fight est un jeu io gratuit de combat de cerfs-volants pour 16 joueurs en équipes de deux, directement dans ton navigateur. Ton cerf-volant vole au-dessus d'une mer de nuages dorés et laisse son fil derrière lui. Ramasse des bobines pour allonger ce fil, puis coupe les cerfs-volants rivaux en traversant leurs fils. La partie dorée de chaque fil, juste à côté de son cerf-volant, c'est le cou : croise-la et ce cerf-volant s'envole pour de bon. Croise un fil plus loin et seule sa vieille extrémité tombe, en bobines que tout le monde peut ramasser. Joue tout de suite dans un ciel déjà en pleine partie, ou ouvre un salon et invite tes amis. Pas de chrono, pas de téléchargement, pas d'inscription.",
+      howTo: [
+        "Dirige à la souris, aux flèches ou avec ZQSD/WASD. Sur téléphone, fais glisser n'importe où dans le ciel et ton cerf-volant tourne dans cette direction.",
+        "Ton cerf-volant ne s'arrête jamais. Partout où il passe il laisse son fil, et ce fil mesure le nombre affiché en haut de l'écran.",
+        "Passe sur les bobines posées sur les nuages pour les ramasser : chacune ajoute un mètre de fil. Les bobines dorées viennent de fils coupés et disparaissent au bout d'une demi-minute.",
+        "Traverse le fil d'un autre cerf-volant pour le couper. Le cou doré et scintillant près du cerf-volant le fait s'envoler ; plus loin, tu coupes la vieille extrémité, qui tombe en bobines.",
+        "Maintiens Tirer (Espace, le clic gauche ou le bouton rond sur téléphone) pour voler plus vite. Tirer use du fil : garde-le pour fuir et pour attaquer.",
+        "Le fil de ton coéquipier ne risque rien de ta part, ni le tien de la sienne. Quand on coupe ton cou, tu vois ta carte de fin : ton fil le plus long, les cerfs-volants coupés, ton temps en l'air et ton meilleur rang.",
+      ],
+      tips: [
+        "Regarde où vont les cerfs-volants rivaux, pas seulement où ils sont. Si l'un vire vers ton cou doré, tourne fort ou tire.",
+        "Un long fil rapporte gros mais c'est aussi une longue cible. Garde-le enroulé près de ton coéquipier.",
+        "Coupe les vieilles extrémités des rivaux quand ils sont proches : les bobines tombent juste devant toi.",
+        "Attaque un cou par le côté, pas de face, pour que ton propre cou reste derrière toi.",
+        "Utilise Tirer par petites poussées. Deux secondes au bon moment valent mieux que dix secondes de fil gaspillé.",
+      ],
+      faq: [
+        ["Qu'est-ce que Kite Fight ?", "Kite Fight est un jeu io de navigateur inspiré des combats de cerfs-volants traditionnels, où chacun essaie de couper le fil des autres. Ici, le fil de chaque cerf-volant est le chemin qu'il a parcouru, et le traverser avec ton cerf-volant le coupe."],
+        ["C'est quoi la partie dorée du fil ?", "C'est le cou : les 15 derniers mètres de fil près de chaque cerf-volant. Croise le cou d'un rival et son cerf-volant s'envole ; garde le tien loin des autres."],
+        ["Combien de personnes jouent dans un ciel ?", "Seize cerfs-volants, en huit équipes de deux. Les gens arrivent quand ils veulent et Hops fait voler chaque place libre, donc le ciel est toujours plein."],
+        ["Comment jouer avec des amis ?", "Choisis Salon entre amis, invite-les avec le lien ou le code et choisis combien de places sont pour des personnes. Les amis assis côte à côte volent dans la même équipe."],
+        ["Kite Fight est-il gratuit ?", "Oui. Il est gratuit dans le navigateur sur téléphone, tablette et ordinateur, sans téléchargement ni inscription. Connecte-toi pour mettre ton plus long fil au classement."],
+      ],
+    },
     goosquad: {
       intro:
         "Goo Squad est un jeu io gratuit pour 16 joueurs en équipes de deux, directement dans le navigateur. Chaque blob est une goutte de slime brillante sur un tapis de découpe vert : sors du territoire de ton équipe, trace une ligne et reviens pour conquérir tout ce qu'elle referme. Écrase tes rivaux en touchant leurs lignes, ranime ton coéquipier quand il se fait écraser et cousez vos boucles pour d'énormes conquêtes. En jouant, tu arrives dans une salle déjà en cours, ou ouvre une salle entre amis et invite-les. Pas de chrono, pas de téléchargement, pas d'inscription.",

@@ -1005,6 +1005,32 @@ const sv: GuideSet = {
         ["Kan jag spela online med vänner?", "Ja. Välj Online och bjud in vänner med en länk eller kod, eller använd snabbmatch. Var och en styr ett ben i ett par på sin egen enhet."],
       ],
     },
+    kitefight: {
+      intro:
+        "Kite Fight är ett gratis io-spel med drakslag för 16 spelare i lag om två, direkt i webbläsaren. Din drake flyger över ett gyllene molnhav och drar sin lina efter sig. Plocka rullar för att göra linan längre och kapa sedan andras drakar genom att flyga över deras linor. Den gyllene delen av varje lina, alldeles intill draken, är halsen: korsar du den flyger draken iväg för gott. Korsar du en lina längre bak faller bara dess gamla ände av, som rullar vem som helst kan plocka. Spela nu och hamna direkt på en himmel där det redan flygs, eller öppna ett festrum och bjud in vänner. Ingen klocka, ingen nedladdning, ingen registrering.",
+      howTo: [
+        "Styr med musen, piltangenterna eller WASD. På mobilen drar du var som helst på himlen och draken svänger åt det hållet.",
+        "Din drake stannar aldrig. Överallt där den flyger lämnar den sin lina, och linan är lika lång som siffran högst upp på skärmen.",
+        "Flyg över rullarna på molnen för att plocka dem: varje rulle ger en meter lina. Gyllene rullar kommer från kapade linor och försvinner efter en halv minut.",
+        "Flyg över en annan drakes lina för att kapa den. Vid den glittrande gyllene halsen intill draken flyger den iväg; längre bak kapar du den gamla änden, som faller som rullar.",
+        "Håll in Dra (mellanslag, vänster musknapp eller den runda knappen på mobilen) för att flyga snabbare. Dra kostar lina, så spara det till flykt och anfall.",
+        "Din partners lina är alltid säker för dig, och din för den. När din hals kapas ser du ditt slutkort: din längsta lina, kapade drakar, din tid i luften och din bästa plats.",
+      ],
+      tips: [
+        "Titta vart andra drakar är på väg, inte bara var de är. Svänger en mot din gyllene hals, sväng skarpt eller dra.",
+        "En lång lina ger mycket men är också ett långt mål. Håll den ihoprullad nära din partner.",
+        "Kapa andras gamla ändar när de är nära: rullarna faller precis framför dig.",
+        "Anfall en hals från sidan, inte rakt framifrån, så att din egen hals blir kvar bakom dig.",
+        "Använd Dra i korta stötar. Två sekunder i rätt ögonblick är bättre än tio sekunder bortslösad lina.",
+      ],
+      faq: [
+        ["Vad är Kite Fight?", "Kite Fight är ett io-spel i webbläsaren som bygger på gamla drakslag, där alla försöker kapa varandras linor. Här är varje drakes lina vägen den har flugit, och korsar du den med din drake är den kapad."],
+        ["Vad är den gyllene delen av linan?", "Det är halsen: de sista 15 metrarna lina närmast varje drake. Korsa en motståndares hals så flyger draken iväg; håll din egen borta från andra drakar."],
+        ["Hur många spelar på en himmel?", "Sexton drakar i åtta lag om två. Folk hoppar in när de vill och Hops flyger varje tom plats, så himlen är alltid full."],
+        ["Hur spelar jag med vänner?", "Välj Festrum, bjud in vänner med länken eller koden och välj hur många platser som är för människor. Vänner på platser bredvid varandra flyger i samma lag."],
+        ["Är Kite Fight gratis?", "Ja. Det är gratis i webbläsaren på mobil, surfplatta och dator, utan nedladdning och utan registrering. Logga in för att få upp din längsta lina på topplistan."],
+      ],
+    },
     goosquad: {
       intro:
         "Goo Squad är ett gratis io-spel för 16 spelare i lag om två, direkt i webbläsaren. Varje blob är en blank droppe slem på en grön skärmatta: lämna ditt lags område, dra en linje och kom tillbaka för att ta allt som linjen stänger in. Klafsa till motståndare genom att röra deras linjer, väck din partner när hen blir klafsad och sy ihop era rundor till enorma områden. När du spelar hamnar du i ett rum som redan är igång, eller så öppnar du ett festrum och bjuder in vänner. Ingen tidsgräns, ingen nedladdning, inget konto.",

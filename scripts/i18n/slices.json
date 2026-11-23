@@ -181,6 +181,9 @@
   "src/games/karuta/strings.ts": [
    "krStrings"
   ],
+  "src/games/kitefight/strings.ts": [
+   "ALL"
+  ],
   "src/games/klaverjassen/strings.ts": [
    "klaverStrings"
   ],

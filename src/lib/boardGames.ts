@@ -53,6 +53,8 @@ export const scoreGames = [
   "hangman",
   // Goo Squad: the most of the mat a squad held while you were in it (cells)
   "goosquad",
+  // Kite Fight: the longest string you held in a run (metres)
+  "kitefight",
   // co-op games for two (17 Nov 2026): Duet's song score, Heartstring's and Seesaw's stars, Escape Room's fastest escape
   "duet",
   "heartstring",

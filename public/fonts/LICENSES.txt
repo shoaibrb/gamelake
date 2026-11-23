@@ -2250,3 +2250,4 @@ Bungee (public/fonts/minigolf.css) — SIL Open Font License 1.1, Copyright 2008
 Bowlby One (public/fonts/stop.css) — SIL Open Font License 1.1, Copyright 2011 Vernon Adams (vern@newtypography.co.uk), with Reserved Font Names "Bowlby" "Bowlby One" and "Bowlby One SC", via Fontsource.
 Michroma (public/fonts/drift.css) — SIL Open Font License 1.1, Copyright 2011 The Michroma Project Authors (https://github.com/googlefonts/Michroma-font), via Fontsource.
 Chakra Petch (public/fonts/drift.css) — SIL Open Font License 1.1, Copyright 2018 The Chakra Petch Project Authors (https://github.com/m4rc1e/Chakra-Petch), via Fontsource.
+Gabarito (public/fonts/kitefight.css) — SIL Open Font License 1.1, Copyright 2023 The Gabarito Project Authors (https://github.com/naipefoundry/gabarito), via Fontsource.

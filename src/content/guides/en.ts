@@ -1009,6 +1009,32 @@ const en: GuideSet = {
         ["Can I play online with friends?", "Yes. Pick Online, invite friends with a link or code, or use Quick match. Each of you runs one leg of a pair on your own device."],
       ],
     },
+    kitefight: {
+      intro:
+        "Kite Fight is a free io kite-fighting game for 16 players in squads of two, right in your browser. Your kite flies above a golden sea of clouds and leaves its string behind it. Reel in spools to make that string longer, then cut rivals loose by flying across their strings. The gold part of every string, right next to its kite, is the neck: cross it and that kite flies off for good. Cross a string further back and only its old end falls away, as spools for anyone to collect. Play now and you drop straight into a sky that is already going, or open a party room and invite friends. No timer, no download, no sign-up.",
+      howTo: [
+        "Steer with the mouse, the arrow keys or WASD. On a phone, drag anywhere on the sky and your kite turns that way.",
+        "Your kite never stops. Everywhere it flies it leaves its string, and the string is as long as the number at the top of the screen.",
+        "Fly over spools on the clouds to reel them in: each one adds a metre of string. Gold spools come from strings that were cut and fade after half a minute.",
+        "Cross another kite's string to cut it. Crossing the glittering gold neck nearest its kite sends that kite flying off; crossing further back chops off the old end and drops it as spools.",
+        "Hold Pull (Space, the left mouse button or the round button on a phone) to fly faster. Pull uses up string, so it is for escapes and attacks.",
+        "Your partner's string is always safe for you, and yours for them. When your own neck is cut you see your end card: your longest string, the kites you cut, your time in the sky and your best place.",
+      ],
+      tips: [
+        "Watch which way rival kites are heading, not just where they are. If one turns towards your gold neck, turn away hard or Pull.",
+        "A long string scores well but is a long target. Keep it curled near your partner, where rivals have to get past two kites.",
+        "Chop rivals' old ends when you are long and they are close: the spools fall right in front of you.",
+        "Attack a neck from the side, not head on, so your own neck stays behind you.",
+        "Spend Pull in short bursts. Two seconds at the right moment beat ten seconds of wasted string.",
+      ],
+      faq: [
+        ["What is Kite Fight?", "Kite Fight is a browser io game based on the old sport of kite fighting, where flyers try to cut each other's strings. Here every kite's string is the path it has flown, and crossing a rival's string with your kite cuts it."],
+        ["What is the gold part of the string?", "It is the neck: the last 15 metres of string nearest each kite. Cross a rival's neck and that kite flies off; keep yours away from other kites."],
+        ["How many people play in one sky?", "Sixteen kites, in eight squads of two. People drop in at any time and Hops flies every seat nobody is in, so the sky is always full."],
+        ["How do I play with friends?", "Pick Party room, invite friends with the link or code, and choose how many seats are for people. Friends in seats next to each other fly in the same squad."],
+        ["Is Kite Fight free?", "Yes. It is free in the browser on phones, tablets and computers, with no download and no sign-up. Sign in to put your longest string on the leaderboard."],
+      ],
+    },
     goosquad: {
       intro:
         "Goo Squad is a free io game for 16 players in squads of two, right in your browser. Every blob is a glossy drop of slime on a green cutting mat: leave your squad's land, draw a line, and loop back home to claim everything the line closes off. Splat rivals by touching their lines, revive your partner when they get splatted, and stitch your loops together for huge claims. Play now and you drop straight into a room that is already going, or open a party room and invite friends. No timer, no download, no sign-up.",

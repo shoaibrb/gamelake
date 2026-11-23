@@ -1005,6 +1005,32 @@ const it: GuideSet = {
         ["Posso giocare online con gli amici?", "Sì. Scegli Online e invita gli amici con un link o un codice, oppure usa la partita rapida. Ognuno guida una gamba di una coppia dal proprio dispositivo."],
       ],
     },
+    kitefight: {
+      intro:
+        "Kite Fight è un gioco io gratuito di combattimento tra aquiloni per 16 giocatori in squadre da due, direttamente nel browser. Il tuo aquilone vola sopra un mare dorato di nuvole e si lascia dietro il filo. Raccogli i rocchetti per allungare il filo, poi taglia gli aquiloni rivali passando sui loro fili. La parte dorata di ogni filo, proprio accanto al suo aquilone, è il collo: incrociala e quell'aquilone vola via per sempre. Incrocia un filo più indietro e cade solo la sua vecchia estremità, in rocchetti che chiunque può raccogliere. Gioca subito in un cielo già in volo, oppure apri una stanza e invita gli amici. Niente timer, niente download, niente registrazione.",
+      howTo: [
+        "Guida con il mouse, le frecce o WASD. Sul telefono trascina in un punto qualsiasi del cielo e l'aquilone gira da quella parte.",
+        "Il tuo aquilone non si ferma mai. Ovunque voli lascia il suo filo, e il filo è lungo quanto il numero in alto sullo schermo.",
+        "Passa sui rocchetti sulle nuvole per raccoglierli: ognuno aggiunge un metro di filo. I rocchetti dorati vengono dai fili tagliati e spariscono dopo mezzo minuto.",
+        "Passa sul filo di un altro aquilone per tagliarlo. Sul collo dorato e scintillante accanto all'aquilone, quello vola via; più indietro tagli la vecchia estremità, che cade in rocchetti.",
+        "Tieni premuto Tira (Spazio, il tasto sinistro del mouse o il pulsante rotondo sul telefono) per volare più veloce. Tira consuma filo: usalo per scappare e attaccare.",
+        "Il filo del tuo compagno è sempre al sicuro da te, e il tuo da lui. Quando ti tagliano il collo vedi la scheda finale: il filo più lungo, gli aquiloni tagliati, il tempo in cielo e il miglior posto.",
+      ],
+      tips: [
+        "Guarda dove vanno gli aquiloni rivali, non solo dove sono. Se uno punta al tuo collo dorato, vira forte o tira.",
+        "Un filo lungo vale molto ma è anche un bersaglio lungo. Tienilo arrotolato vicino al tuo compagno.",
+        "Taglia le vecchie estremità dei rivali quando sono vicini: i rocchetti ti cadono proprio davanti.",
+        "Attacca un collo di lato, non di fronte, così il tuo collo resta dietro di te.",
+        "Usa Tira a brevi scatti. Due secondi al momento giusto valgono più di dieci secondi di filo sprecato.",
+      ],
+      faq: [
+        ["Che cos'è Kite Fight?", "Kite Fight è un gioco io per browser ispirato alle antiche sfide tra aquiloni, in cui ognuno cerca di tagliare il filo degli altri. Qui il filo di ogni aquilone è la strada che ha percorso, e incrociarlo con il tuo aquilone lo taglia."],
+        ["Cos'è la parte dorata del filo?", "È il collo: gli ultimi 15 metri di filo accanto a ogni aquilone. Incrocia il collo di un rivale e il suo aquilone vola via; tieni il tuo lontano dagli altri."],
+        ["Quante persone giocano in un cielo?", "Sedici aquiloni, in otto squadre da due. Le persone entrano quando vogliono e Hops fa volare ogni posto libero, così il cielo è sempre pieno."],
+        ["Come gioco con gli amici?", "Scegli Stanza con gli amici, invitali con il link o il codice e scegli quanti posti sono per le persone. Gli amici in posti vicini volano nella stessa squadra."],
+        ["Kite Fight è gratis?", "Sì. È gratis nel browser su telefono, tablet e computer, senza download e senza registrazione. Accedi per mettere il tuo filo più lungo in classifica."],
+      ],
+    },
     goosquad: {
       intro:
         "Goo Squad è un gioco io gratis per 16 giocatori in squadre da due, direttamente nel browser. Ogni blob è una goccia lucida di slime su un tappetino da taglio verde: esci dal territorio della tua squadra, traccia una linea e torna per conquistare tutto ciò che racchiude. Spiaccica i rivali toccando le loro linee, rianima il compagno quando lo spiaccicano e cucite i vostri giri per conquiste enormi. Giocando entri in una stanza già in corso, oppure apri una stanza con amici e invitali. Niente timer, niente download, nessuna registrazione.",

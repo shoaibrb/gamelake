@@ -1689,6 +1689,38 @@ io게임 2.5K + 땅따먹기 2.1K; the titles in gameSeo lead with each market's
   Cover from `/home/claude/tools/goo/cover2.py` (a staged frame of the real renderer). Guide how-to-play-goo-squad, diagram kind `goo`
   (`GooDiagram.tsx`). Project doc gamelake-goo-turf.
 
+## Kite Fight (io kite fighting, 23 Nov 2026)
+`src/games/kitefight/` (id `kitefight`, /games/kite-fight/, pt /pt/jogos/jogo-de-pipa/ on BR "jogo de pipa" 3.3K KD 0; ja カイトファイト, ko 카이트 파이트;
+genre `io`, in `IO_IDS`). Built under Shoaib's rule of 23 Nov 2026: a game that exists nowhere else is made whatever its volume. Look B
+"Above the Clouds" of the canvas "Kite Fight: looks and screens" (https://claude.ai/artifact/87eF2gMCKWaNee6tPRAFd3), with kites drawn far
+better than the mockup (Shoaib approved the sheet): golden-hour sky, Gabarito self-hosted (`/fonts/kitefight.css`), own Cozy frame.
+- `engine.ts` (pure, seeded, 60 Hz, shared with the table): 16 kites in squads of two (seats 0+1 …), a disc sky of radius `R` (the wind turns you
+  back past `R - EDGE`), a kite flies on at `SPEED` (`BOOST` while Pull is held, costing `BOOST_COST` a second) and its string is the path it
+  flew, cut to `len` from the far end (points every `SEG`, `i0` start index). Spools: `SP_BASE` plain ones (1 m, respawn at once) + up to
+  `SP_DROP` gold ones from cut strings (`DROP_WORTH` 2 m, fade after `DROP_S`). Cutting (`checkCuts`, every 3 steps, grid buckets): the path a
+  kite swept since its last check within `HEAD_R` of another squad's string cuts it; within the last `NECK` (15 m) the kite is cut loose
+  (cutter gets a quarter of its string, half falls as spools), further back only the old end falls away (`chop`). Shield `SHIELD_S` after
+  launch; Hops never targets a kite younger than `GRACE_S` (a new player's first moments; a test kite was cut 6 s in before this) and prefers
+  long strings. Bots (`fly`): dodge a kite heading for their neck, attack necks (`agg`), now and then fly through strings for spools, else
+  spools. Sims `/home/claude/tools/kitefight/sim.ts` (cuts a minute, a cautious kite's lifetimes ~1.5–3 min), `plugsim.ts` (~10 KB/s a seat).
+  Safety: no "cerol"/glass-coated line anywhere (dangerous and often illegal in Brazil): the gold part is just the neck (pt pescoço).
+- `art/kite.ts`: each kite drawn ONCE per shape × paint × size into a sprite (ripstop weave, billowed light per sail half, hem, stitching,
+  gold rim towards the sun, carbon spars, tip caps) + a blurred shadow sprite; `drawTail` = twisting ribbon tails (twist by length).
+  `art/sky.ts`: cloud banks seen from above, each layer blurred ONCE (blur per puff was far too slow), `paintCloudTile` seamless.
+  Sheet tool `/home/claude/tools/kite/sheet.ts`.
+- `render.ts` (2D canvas): screen-space golden air, the cloud tile at 0.82 parallax, storm past the edge, spools, strings (shadow, cotton line
+  tinted by the kite, the neck in glittering gold), tails (follow-the-leader chains), kites, names, sparks/pops; `mini` the minimap. Phones
+  see ~540 units across the short side, computers ~760, zooming out a little as your string grows.
+- `live.ts` + live plugin `tables/src/plugins/kitefight.ts` (20 Hz, `dropIn`, party rooms `friendsOnly` 2–16 like Goo Squad): rows
+  [x, y, ang, flags (alive, pull, out, shield, shape, paint), len]; strings are NOT sent: pages rebuild each from where the kite has been
+  (`extend`, trimmed by `len`), so chops trim the same way; spool changes `c`, on arrival every spool `sp` and string `f`. Inputs `{k:"a", a,
+  b}` (b = Pull), `{k:"look", s, p}`, `{k:"back"}`, `{k:"full"}`. Your own kite is predicted like Goo Squad's.
+- Page: start card with shape (Diamond / Fighter / Hexagon) and 8 paints (`gl-kitefight-look`), best `gl-kitefight-best` (metres); board
+  `kitefight-solo` = the longest string in a run. Pull = Space / Shift / left mouse button / the round Pull button on touch screens. Test hook
+  (`__GL_TEST__`): `__kite()`, `__kiteCutMe()` (offline). Guide how-to-play-kite-fight (diagram kind `kite`, `KiteDiagram.tsx`). Cover
+  `/home/claude/tools/kitefight/cover.ts` (a staged frame of the real renderer). Tests `/home/claude/tests/kitefight/play.py pc|ph en|pt|ja|de`
+  (start card to the end card and Fly again, out/ on 8791), `net.py` (two browsers on wrangler dev + pages dev: same sky as partners, B leaves).
+
 ## Two-player / co-op hub (21 Nov 2026)
 `src/lib/twoPlayerGames.ts` + `TwoPlayerGamesView.tsx` (friends page styles): /2-player-games/ and one page per language on its market's term
 (tr iki-kisilik-oyunlar, pt jogos-cooperativos, es juegos-cooperativos, pl gry-dla-2-osob, de spiele-fuer-2, fr jeux-coop,
@@ -1701,7 +1733,7 @@ no question terms, so no guide).
 `src/lib/ioGames.ts` + `IoGamesView.tsx` (parkour page's layout, `io.module.css` mat-green hero): /io-games/ and one page per market whose
 term (tr io-oyunlari, pt jogos-io, es juegos-io, fr jeux-io, de io-spiele, it giochi-io, pl gry-io, nl io-games, sv io-spel, ja io-game,
 ko io-games; Ahrefs in the file's header), all 12 languages since 23 Nov 2026 (see the 900 rule); it still uses the partial-page
-helpers of the two-player hub (`partialMetadata`, `partialEntries`), which also cover a page in every language. Share set `io`. `IO_IDS` = the io games (Goo Squad), `IO_MORE` = big online rooms under them. A new io game goes in `IO_IDS` and the `io` genre.
+helpers of the two-player hub (`partialMetadata`, `partialEntries`), which also cover a page in every language. Share set `io`. `IO_IDS` = the io games (Goo Squad, Kite Fight), `IO_MORE` = big online rooms under them. A new io game goes in `IO_IDS` and the `io` genre.
 The hub owns each market's "io games" term; Goo Squad's own titles lead with its name (Shoaib, 23 Nov 2026: no competing pages).
 Hub pages become categories (Shoaib, 23 Nov 2026: "parkour/io pages for later when we have multiple games; remind me or pick it up
 yourselves"): io and parkour stay hub pages (and genres under arcade) while they hold one or two games. When `IO_IDS` or `PARKOUR_IDS`

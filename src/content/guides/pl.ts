@@ -1006,6 +1006,32 @@ const pl: GuideSet = {
         ["Czy mogę grać online ze znajomymi?", "Tak. Wybierz Online i zaproś znajomych linkiem lub kodem albo użyj szybkiej gry. Każde z was prowadzi jedną nogę pary na swoim urządzeniu."],
       ],
     },
+    kitefight: {
+      intro:
+        "Kite Fight to darmowa gra io w walkę latawców dla 16 graczy w parach, prosto w przeglądarce. Twój latawiec leci nad złotym morzem chmur i zostawia za sobą linkę. Zbieraj szpulki, żeby wydłużyć linkę, a potem przecinaj latawce rywali, przelatując przez ich linki. Złota część każdej linki, tuż przy latawcu, to szyja: przetnij ją, a ten latawiec odleci na dobre. Przetnij linkę dalej, a odpadnie tylko jej stary koniec, w postaci szpulek, które każdy może zebrać. Zagraj teraz i wskocz na niebo, na którym już trwa gra, albo otwórz pokój i zaproś znajomych. Bez limitu czasu, bez pobierania i bez rejestracji.",
+      howTo: [
+        "Steruj myszą, strzałkami albo WASD. Na telefonie przeciągnij palcem w dowolnym miejscu nieba, a latawiec skręci w tę stronę.",
+        "Twój latawiec nigdy się nie zatrzymuje. Wszędzie, gdzie leci, zostawia linkę, a linka ma tyle metrów, ile pokazuje liczba u góry ekranu.",
+        "Przelatuj nad szpulkami na chmurach, żeby je zebrać: każda dodaje metr linki. Złote szpulki pochodzą z przeciętych linek i znikają po pół minuty.",
+        "Przeleć przez linkę innego latawca, żeby ją przeciąć. Przy błyszczącej złotej szyi tuż przy latawcu latawiec odlatuje; dalej odcinasz stary koniec, który spada jako szpulki.",
+        "Przytrzymaj Ciągnij (spacja, lewy przycisk myszy albo okrągły przycisk na telefonie), żeby lecieć szybciej. Ciągnij zużywa linkę, więc zostaw je na ucieczki i ataki.",
+        "Linka twojego partnera jest przed tobą zawsze bezpieczna, a twoja przed nim. Gdy ktoś przetnie twoją szyję, zobaczysz kartę końcową: najdłuższą linkę, przecięte latawce, czas w powietrzu i najlepsze miejsce.",
+      ],
+      tips: [
+        "Patrz, dokąd lecą latawce rywali, a nie tylko, gdzie są. Jeśli któryś skręca w stronę twojej złotej szyi, skręć mocno albo ciągnij.",
+        "Długa linka daje dużo punktów, ale to też długi cel. Trzymaj ją zwiniętą blisko partnera.",
+        "Odcinaj stare końce rywali, gdy są blisko: szpulki spadają tuż przed tobą.",
+        "Atakuj szyję z boku, nie od czoła, żeby twoja własna szyja została za tobą.",
+        "Używaj Ciągnij krótkimi zrywami. Dwie sekundy we właściwym momencie są lepsze niż dziesięć sekund zmarnowanej linki.",
+      ],
+      faq: [
+        ["Czym jest Kite Fight?", "Kite Fight to przeglądarkowa gra io oparta na dawnych walkach latawców, w których każdy próbuje przeciąć linkę innych. Tutaj linka każdego latawca to droga, którą przeleciał, a przelot twoim latawcem przez linkę rywala ją przecina."],
+        ["Czym jest złota część linki?", "To szyja: ostatnie 15 metrów linki tuż przy każdym latawcu. Przetnij szyję rywala, a jego latawiec odleci; trzymaj swoją z dala od innych latawców."],
+        ["Ile osób gra na jednym niebie?", "Szesnaście latawców w ośmiu parach. Ludzie dołączają w dowolnej chwili, a Hops lata na każdym wolnym miejscu, więc niebo jest zawsze pełne."],
+        ["Jak zagrać ze znajomymi?", "Wybierz Pokój ze znajomymi, zaproś ich linkiem albo kodem i wybierz, ile miejsc jest dla ludzi. Znajomi na sąsiednich miejscach latają w tej samej parze."],
+        ["Czy Kite Fight jest darmowe?", "Tak. Jest darmowe w przeglądarce na telefonie, tablecie i komputerze, bez pobierania i bez rejestracji. Zaloguj się, żeby wpisać swoją najdłuższą linkę do rankingu."],
+      ],
+    },
     goosquad: {
       intro:
         "Goo Squad to darmowa gra io dla 16 graczy w drużynach dwuosobowych, prosto w przeglądarce. Każdy glut to błyszcząca kropla na zielonej macie do cięcia: wyjdź z terenu swojej drużyny, narysuj linię i wróć, żeby zająć wszystko, co ona zamyka. Rozpłaszczaj rywali, dotykając ich linii, wskrzeszaj partnera, gdy ktoś go rozpłaszczy, i łączcie swoje pętle w ogromne zdobycze. Po kliknięciu Graj trafiasz do pokoju, w którym gra już trwa, albo otwierasz pokój ze znajomymi i ich zapraszasz. Bez limitu czasu, bez pobierania i bez rejestracji.",

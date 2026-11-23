@@ -1005,6 +1005,32 @@ const tr: GuideSet = {
         ["Arkadaşlarımla çevrimiçi oynayabilir miyim?", "Evet. Çevrimiçi'yi seç, arkadaşlarını bağlantı ya da kodla davet et veya hızlı eşleşmeyi kullan. Herkes kendi cihazında bir çiftin bir bacağını yönetir."],
       ],
     },
+    kitefight: {
+      intro:
+        "Kite Fight, tarayıcında oynanan, 2 kişilik takımlarla 16 oyunculu ücretsiz bir io uçurtma savaşıdır. Uçurtman altın renkli bir bulut denizinin üstünde uçar ve ipini arkasında bırakır. İpini uzatmak için makaraları topla, sonra rakiplerin ipinden geçerek onları kes. Her ipin uçurtmanın hemen yanındaki altın kısmı boyundur: oradan geçersen o uçurtma tamamen uçup gider. İpi daha geriden keserek geçersen yalnızca eski ucu düşer ve herkesin toplayabileceği makaralara dönüşür. Hemen oyna ve zaten başlamış bir gökyüzüne katıl ya da parti odası açıp arkadaşlarını davet et. Süre yok, indirme yok, üyelik yok.",
+      howTo: [
+        "Fare, ok tuşları ya da WASD ile yönlendir. Telefonda gökyüzünün herhangi bir yerinde sürükle, uçurtman o yöne döner.",
+        "Uçurtman hiç durmaz. Uçtuğu her yerde ipini bırakır ve ipin uzunluğu ekranın üstündeki sayı kadardır.",
+        "Bulutların üstündeki makaraların üzerinden geçerek onları topla: her biri ipine bir metre ekler. Altın makaralar kesilen iplerden düşer ve yarım dakika sonra kaybolur.",
+        "Başka bir uçurtmanın ipinden geçerek onu kes. Uçurtmanın yanındaki parıldayan altın boyundan geçersen o uçurtma uçup gider; daha geriden geçersen eski ucu kesilir ve makara olarak düşer.",
+        "Daha hızlı uçmak için Çek'i basılı tut (Boşluk, farenin sol tuşu ya da telefondaki yuvarlak düğme). Çek ip harcar, bu yüzden kaçmak ve saldırmak için kullan.",
+        "Ortağının ipi senin için, seninki de onun için her zaman güvendedir. Boynun kesildiğinde sonuç kartını görürsün: en uzun ipin, kestiğin uçurtmalar, havada kalma süren ve en iyi sıran.",
+      ],
+      tips: [
+        "Rakip uçurtmaların nerede olduğuna değil, nereye gittiğine bak. Biri altın boynuna dönerse sert dön ya da Çek.",
+        "Uzun ip çok puan getirir ama uzun da bir hedeftir. İpini ortağının yakınında kıvrık tut.",
+        "Uzunken ve rakipler yakınken onların eski uçlarını kes: makaralar tam önüne düşer.",
+        "Boyna önden değil yandan saldır, böylece kendi boynun arkanda kalır.",
+        "Çek'i kısa kısa kullan. Doğru anda iki saniye, boşa giden on saniyelik ipten iyidir.",
+      ],
+      faq: [
+        ["Kite Fight nedir?", "Kite Fight, herkesin birbirinin ipini kesmeye çalıştığı eski uçurtma savaşından esinlenen bir tarayıcı io oyunudur. Burada her uçurtmanın ipi uçtuğu yoldur ve kendi uçurtmanla bir rakibin ipinden geçmek onu keser."],
+        ["İpin altın kısmı nedir?", "Boyundur: her uçurtmanın yanındaki son 15 metrelik ip. Bir rakibin boynundan geçersen uçurtması uçup gider; kendi boynunu diğer uçurtmalardan uzak tut."],
+        ["Bir gökyüzünde kaç kişi oynar?", "On altı uçurtma, sekiz ikili takım halinde. İnsanlar istedikleri an katılır, boş yerleri Hops uçurur, böylece gökyüzü hep doludur."],
+        ["Arkadaşlarımla nasıl oynarım?", "Parti odası'nı seç, arkadaşlarını bağlantı ya da kodla davet et ve kaç yerin insanlara ait olacağını seç. Yan yana oturan arkadaşlar aynı takımda uçar."],
+        ["Kite Fight ücretsiz mi?", "Evet. Telefon, tablet ve bilgisayarda tarayıcıdan ücretsiz oynanır; indirme ve üyelik gerekmez. En uzun ipini sıralamaya koymak için giriş yap."],
+      ],
+    },
     goosquad: {
       intro:
         "Goo Squad, tarayıcıda oynanan, 2 kişilik takımlarla 16 oyuncu için ücretsiz bir io oyunudur. Her blob, yeşil bir kesim matının üstünde parlak bir jöle damlasıdır: takımının bölgesinden çık, bir çizgi çiz ve çizginin kapattığı her yeri almak için eve dön. Rakiplerin çizgilerine dokunarak onları ez, ezilen ortağını canlandır ve turlarınızı birleştirip dev alanlar kazanın. Oyna'ya bastığında zaten süren bir odaya girersin; istersen bir parti odası açıp arkadaşlarını çağır. Süre yok, indirme yok, üyelik yok.",

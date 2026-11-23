@@ -50,6 +50,8 @@ export const BOARD_TABS: Record<string, BoardTab[]> = {
   huddleup: [{ id: "stars", label: STARS }],
   // Goo Squad: one board, the most of the mat your squad held in a run (no difficulty)
   goosquad: [{ id: "solo", label: { en: "Biggest turf", es: "Mayor terreno", pt: "Maior território", tr: "En büyük alan", fr: "Plus grand territoire", de: "Größtes Gebiet", pl: "Największy teren", it: "Territorio più grande", nl: "Grootste gebied", sv: "Största området", ja: "最大の陣地", ko: "최대 영역" } }],
+  // Kite Fight: one board, the longest string you held in a run
+  kitefight: [{ id: "solo", label: { en: "Longest string", es: "Hilo más largo", pt: "Linha mais longa", tr: "En uzun ip", fr: "Fil le plus long", de: "Längste Schnur", pl: "Najdłuższa linka", it: "Filo più lungo", nl: "Langste touw", sv: "Längsta lina", ja: "最長の糸", ko: "가장 긴 연줄" } }],
   seesaw: [{ id: "stars", label: STARS }],
   // Escape Room: one board per case (fastest first escape, written by the table; serverBoards in boardGames.ts). The old mixed
   // "time" board (browser-reported, every case together) is retired.

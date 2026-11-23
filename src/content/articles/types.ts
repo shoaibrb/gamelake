@@ -721,6 +721,22 @@ export type GooDiagram = {
   stripeTeam?: number;
 };
 
+/**
+ * Kite Fight: a patch of sky (400 × 240 by default). `kites`: each with its string as points from the far end to the kite
+ * (the last `neck` units are drawn as the gold neck), heading in degrees (0 = up), paint 0–7, shape 0 diamond / 1 fighter /
+ * 2 hexagon; `cut` = tumbling away. `marks` = snips (cut at a neck, chop further back), `spools` [x, y, gold], `arrows` [from, to].
+ */
+export type KiteDiagram = {
+  kind: "kite";
+  w?: number;
+  h?: number;
+  neck?: number;
+  kites: { x: number; y: number; ang: number; paint: number; shape?: number; label?: string; cut?: boolean; path?: [number, number][] }[];
+  marks?: { x: number; y: number; kind: "cut" | "chop" }[];
+  spools?: [number, number, boolean?][];
+  arrows?: [[number, number], [number, number]][];
+};
+
 /** Spot the Difference: a real level (the game's builder), both pictures, `marks` = differences circled, `hint` = Hops' dashed ring. */
 export type SpotDiffDiagram = {
   kind: "spotdiff";
@@ -745,6 +761,7 @@ export type HiddenDiagram = {
 
 export type DiagramSpec =
   | GooDiagram
+  | KiteDiagram
   | HiddenDiagram
   | SpotDiffDiagram
   | DashDiagram

@@ -1006,6 +1006,32 @@ const de: GuideSet = {
         ["Kann ich online mit Freunden spielen?", "Ja. Wähle Online und lade Freunde mit Link oder Code ein, oder nutze das schnelle Spiel. Jede und jeder steuert ein Bein eines Paars am eigenen Gerät."],
       ],
     },
+    kitefight: {
+      intro:
+        "Kite Fight ist ein kostenloses io-Spiel mit Drachenkampf für 16 Spieler in Zweierteams, direkt im Browser. Dein Drachen fliegt über einem goldenen Wolkenmeer und zieht seine Schnur hinter sich her. Sammle Spulen, um die Schnur zu verlängern, und kappe dann gegnerische Drachen, indem du über ihre Schnüre fliegst. Der goldene Teil jeder Schnur, direkt am Drachen, ist der Hals: Kreuzt du ihn, fliegt dieser Drachen für immer davon. Kreuzt du eine Schnur weiter hinten, fällt nur ihr altes Ende herab, als Spulen, die jeder einsammeln kann. Spiel jetzt und du landest direkt an einem Himmel, auf dem schon geflogen wird, oder öffne einen Partyraum und lade Freunde ein. Ohne Zeitlimit, ohne Download, ohne Anmeldung.",
+      howTo: [
+        "Lenk mit der Maus, den Pfeiltasten oder WASD. Auf dem Handy wischst du irgendwo über den Himmel, und dein Drachen dreht in diese Richtung.",
+        "Dein Drachen bleibt nie stehen. Überall, wo er fliegt, lässt er seine Schnur zurück, und die Schnur ist so lang wie die Zahl oben auf dem Bildschirm.",
+        "Flieg über die Spulen auf den Wolken, um sie einzusammeln: Jede bringt einen Meter Schnur. Goldene Spulen stammen von gekappten Schnüren und verschwinden nach einer halben Minute.",
+        "Flieg über die Schnur eines anderen Drachens, um sie zu kappen. Am glitzernden goldenen Hals direkt am Drachen fliegt er davon; weiter hinten schneidest du das alte Ende ab, und es fällt als Spulen herab.",
+        "Halt Ziehen gedrückt (Leertaste, linke Maustaste oder der runde Knopf auf dem Handy), um schneller zu fliegen. Ziehen kostet Schnur, also heb es dir zum Flüchten und Angreifen auf.",
+        "Die Schnur deines Partners ist vor dir immer sicher, und deine vor ihm. Wird dein Hals gekappt, siehst du deine Abschlusskarte: deine längste Schnur, gekappte Drachen, deine Zeit in der Luft und deinen besten Platz.",
+      ],
+      tips: [
+        "Achte darauf, wohin gegnerische Drachen fliegen, nicht nur, wo sie sind. Dreht einer auf deinen goldenen Hals zu, dreh scharf ab oder zieh.",
+        "Eine lange Schnur bringt viel, ist aber auch ein langes Ziel. Halt sie in der Nähe deines Partners eingerollt.",
+        "Schneide gegnerische alte Enden ab, wenn sie nah sind: Die Spulen fallen direkt vor dir herunter.",
+        "Greif einen Hals von der Seite an, nicht von vorn, damit dein eigener Hals hinter dir bleibt.",
+        "Nutze Ziehen in kurzen Stößen. Zwei Sekunden im richtigen Moment sind besser als zehn Sekunden verschwendete Schnur.",
+      ],
+      faq: [
+        ["Was ist Kite Fight?", "Kite Fight ist ein Browser-io-Spiel nach dem alten Drachenkampf, bei dem man versucht, die Schnur der anderen zu kappen. Hier ist die Schnur jedes Drachens der Weg, den er geflogen ist, und wenn du sie mit deinem Drachen kreuzt, ist sie gekappt."],
+        ["Was ist der goldene Teil der Schnur?", "Das ist der Hals: die letzten 15 Meter Schnur direkt an jedem Drachen. Kreuzt du den Hals eines Gegners, fliegt sein Drachen davon; halt deinen von anderen Drachen fern."],
+        ["Wie viele Leute spielen an einem Himmel?", "Sechzehn Drachen in acht Zweierteams. Leute kommen jederzeit dazu, und Hops fliegt jeden freien Platz, sodass der Himmel immer voll ist."],
+        ["Wie spiele ich mit Freunden?", "Wähl Partyraum, lad Freunde mit dem Link oder Code ein und leg fest, wie viele Plätze für Menschen sind. Freunde auf benachbarten Plätzen fliegen im selben Team."],
+        ["Ist Kite Fight kostenlos?", "Ja. Es ist kostenlos im Browser auf Handy, Tablet und Computer, ohne Download und ohne Anmeldung. Melde dich an, um deine längste Schnur in die Bestenliste zu bringen."],
+      ],
+    },
     goosquad: {
       intro:
         "Goo Squad ist ein kostenloses io-Spiel für 16 Spieler in Zweierteams, direkt im Browser. Jeder Blob ist ein glänzender Schleimtropfen auf einer grünen Schneidematte: Verlass das Gebiet deines Teams, zieh eine Linie und kehr zurück, um alles zu erobern, was sie umschließt. Zerplatsch Gegner, indem du ihre Linien berührst, rette deinen Partner, wenn er zerplatscht wird, und näht eure Runden zu riesigen Gebieten zusammen. Beim Spielen landest du in einem Raum, der schon läuft, oder du öffnest einen Partyraum und lädst Freunde ein. Kein Zeitlimit, kein Download, keine Anmeldung.",

@@ -1006,6 +1006,32 @@ const es: GuideSet = {
         ["¿Puedo jugar online con amigos?", "Sí. Elige Online e invita a tus amigos con un enlace o un código, o usa la partida rápida. Cada uno lleva una pierna de una pareja en su propio dispositivo."],
       ],
     },
+    kitefight: {
+      intro:
+        "Kite Fight es un juego io de cometas gratis para 16 jugadores en equipos de dos, directamente en tu navegador. Tu cometa vuela sobre un mar dorado de nubes y deja su hilo detrás. Recoge carretes para alargar ese hilo y luego corta las cometas rivales cruzando sus hilos. La parte dorada de cada hilo, junto a su cometa, es el cuello: si la cruzas, esa cometa sale volando para siempre. Si cruzas el hilo más atrás, solo cae su extremo viejo en forma de carretes que cualquiera puede recoger. Juega ahora y entrarás en un cielo que ya está en marcha, o abre una sala de fiesta e invita a tus amigos. Sin tiempo límite, sin descargas y sin registro.",
+      howTo: [
+        "Dirige con el ratón, las flechas o WASD. En el móvil, arrastra en cualquier parte del cielo y tu cometa girará hacia allí.",
+        "Tu cometa nunca se detiene. Por donde vuela deja su hilo, y el hilo mide lo que indica el número de arriba.",
+        "Pasa sobre los carretes de las nubes para recogerlos: cada uno añade un metro de hilo. Los carretes dorados salen de hilos cortados y desaparecen al medio minuto.",
+        "Cruza el hilo de otra cometa para cortarlo. Si cruzas el cuello dorado y brillante junto a la cometa, sale volando; si cruzas más atrás, cortas el extremo viejo y cae en forma de carretes.",
+        "Mantén Tirar (Espacio, el botón izquierdo del ratón o el botón redondo en el móvil) para volar más rápido. Tirar gasta hilo, así que úsalo para escapar y atacar.",
+        "El hilo de tu compañero siempre es seguro para ti, y el tuyo para él. Cuando te cortan el cuello ves tu tarjeta final: tu hilo más largo, las cometas cortadas, tu tiempo en el cielo y tu mejor puesto.",
+      ],
+      tips: [
+        "Fíjate hacia dónde van las cometas rivales, no solo dónde están. Si una gira hacia tu cuello dorado, gira con fuerza o tira.",
+        "Un hilo largo da muchos puntos, pero también es un blanco largo. Mantenlo enrollado cerca de tu compañero.",
+        "Corta los extremos viejos de los rivales cuando estén cerca: los carretes caen justo delante de ti.",
+        "Ataca un cuello de lado, no de frente, para que tu propio cuello quede detrás de ti.",
+        "Usa Tirar a ráfagas cortas. Dos segundos en el momento justo valen más que diez de hilo malgastado.",
+      ],
+      faq: [
+        ["¿Qué es Kite Fight?", "Kite Fight es un juego io de navegador inspirado en las antiguas peleas de cometas, en las que cada uno intenta cortar el hilo del otro. Aquí el hilo de cada cometa es el camino que ha volado, y cruzarlo con tu cometa lo corta."],
+        ["¿Qué es la parte dorada del hilo?", "Es el cuello: los últimos 15 metros de hilo junto a cada cometa. Cruza el cuello de un rival y su cometa sale volando; mantén el tuyo lejos de las demás."],
+        ["¿Cuántas personas juegan en un cielo?", "Dieciséis cometas, en ocho equipos de dos. La gente entra cuando quiere y Hops vuela en cada asiento libre, así que el cielo siempre está lleno."],
+        ["¿Cómo juego con amigos?", "Elige Sala de fiesta, invita a tus amigos con el enlace o el código y decide cuántos asientos son para personas. Los amigos en asientos contiguos vuelan en el mismo equipo."],
+        ["¿Kite Fight es gratis?", "Sí. Es gratis en el navegador del móvil, la tableta y el ordenador, sin descargas ni registro. Inicia sesión para poner tu hilo más largo en la clasificación."],
+      ],
+    },
     goosquad: {
       intro:
         "Goo Squad es un juego io gratis para 16 jugadores en escuadrones de dos, directamente en el navegador. Cada blob es una gota brillante de baba sobre una alfombrilla de corte verde: sal del terreno de tu escuadrón, traza una línea y vuelve para conquistar todo lo que encierra. Aplasta rivales tocando sus líneas, revive a tu compañero cuando lo aplasten y une vuestras vueltas para conquistas enormes. Al jugar entras en una sala que ya está en marcha, o abre una sala de fiesta e invita a tus amigos. Sin tiempo límite, sin descargas y sin registro.",

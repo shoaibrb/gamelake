@@ -1006,6 +1006,32 @@ const pt: GuideSet = {
         ["Dá para jogar online com amigos?", "Sim. Escolha Online e convide amigos com um link ou código, ou use a partida rápida. Cada um controla uma perna de uma dupla no próprio aparelho."],
       ],
     },
+    kitefight: {
+      intro:
+        "Kite Fight é um jogo de pipa online grátis para 16 jogadores em duplas, direto no navegador. Sua pipa voa sobre um mar dourado de nuvens e deixa a linha atrás dela. Pegue carretéis para aumentar a linha e corte as pipas rivais passando pela linha delas. A parte dourada de cada linha, logo perto da pipa, é o pescoço: passe por ali e aquela pipa vai embora de vez. Passe pela linha mais atrás e só a ponta velha cai, em forma de carretéis que qualquer um pode pegar. Jogue agora e você entra num céu que já está rolando, ou abra uma sala e chame os amigos. Sem tempo, sem download e sem cadastro.",
+      howTo: [
+        "Guie com o mouse, as setas ou WASD. No celular, arraste em qualquer lugar do céu e a pipa vira para lá.",
+        "Sua pipa nunca para. Por onde ela voa fica a linha, e a linha tem o tamanho do número no alto da tela.",
+        "Passe pelos carretéis nas nuvens para pegá-los: cada um soma um metro de linha. Os carretéis dourados vêm de linhas cortadas e somem depois de meio minuto.",
+        "Passe pela linha de outra pipa para cortar. No pescoço dourado e brilhante perto da pipa, ela vai embora; mais atrás, você corta a ponta velha e ela cai em carretéis.",
+        "Segure Puxar (Espaço, o botão esquerdo do mouse ou o botão redondo no celular) para voar mais rápido. Puxar gasta linha, então use para fugir e atacar.",
+        "A linha do seu parceiro é sempre segura para você, e a sua para ele. Quando cortam o seu pescoço, aparece o cartão final: sua linha mais longa, as pipas cortadas, o tempo no céu e sua melhor posição.",
+      ],
+      tips: [
+        "Olhe para onde as pipas rivais estão indo, não só onde estão. Se uma virar para o seu pescoço, vire forte ou puxe.",
+        "Linha longa dá pontos, mas também é um alvo grande. Deixe-a enrolada perto do seu parceiro.",
+        "Corte a ponta velha dos rivais quando estiverem perto: os carretéis caem bem na sua frente.",
+        "Ataque o pescoço de lado, não de frente, para o seu próprio pescoço ficar atrás de você.",
+        "Use Puxar em rajadas curtas. Dois segundos na hora certa valem mais que dez de linha desperdiçada.",
+      ],
+      faq: [
+        ["O que é Kite Fight?", "Kite Fight é um jogo io de navegador inspirado no velho corte de pipa, em que cada um tenta cortar a linha do outro. Aqui a linha de cada pipa é o caminho que ela voou, e passar sua pipa por ela corta a linha."],
+        ["O que é a parte dourada da linha?", "É o pescoço: os últimos 15 metros de linha perto de cada pipa. Passe pelo pescoço de um rival e a pipa dele vai embora; mantenha o seu longe das outras pipas."],
+        ["Quantas pessoas jogam no mesmo céu?", "Dezesseis pipas, em oito duplas. O pessoal entra a qualquer hora e o Hops empina em cada lugar vazio, então o céu está sempre cheio."],
+        ["Como jogo com amigos?", "Escolha Sala da galera, chame os amigos pelo link ou código e decida quantos lugares são para pessoas. Amigos em lugares vizinhos empinam na mesma dupla."],
+        ["Kite Fight é grátis?", "Sim. É grátis no navegador do celular, tablet e computador, sem download e sem cadastro. Entre na sua conta para colocar sua linha mais longa no ranking."],
+      ],
+    },
     goosquad: {
       intro:
         "Goo Squad é um jogo io grátis para 16 jogadores em esquadrões de dois, direto no navegador. Cada blob é uma gota brilhante de gosma sobre um tapete de corte verde: saia do território do seu esquadrão, trace uma linha e volte para conquistar tudo o que ela fecha. Esmague rivais tocando as linhas deles, reviva seu parceiro quando ele for esmagado e una as voltas de vocês para conquistas enormes. Ao jogar, você entra numa sala que já está rolando, ou abra uma sala de festa e convide os amigos. Sem cronômetro, sem download e sem cadastro.",
