@@ -668,9 +668,9 @@ export function Gomoku({ locale }: { locale: Locale }) {
             className={s.barBtn}
             onClick={peek.open}
             aria-label={g.menu}
+            title={g.menu}
           >
             <MenuIcon />
-            <span>{g.menu}</span>
           </button>
           <span className={s.hopWrap}>
             <button
