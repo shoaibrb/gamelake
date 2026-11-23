@@ -52,6 +52,9 @@ html[lang="ja"] {
     "Yu Gothic", Meiryo, system-ui, -apple-system, sans-serif;
   line-break: strict;
   word-break: auto-phrase;
+  /* a phrase longer than its box (a big heading on a phone) may still break; without this a 1fr column
+     grew to the phrase's width and pushed the couples page's title and text off the screen */
+  overflow-wrap: anywhere;
 }
 
 /* Korean pages: the same idea with the reader's Korean system font (Apple SD Gothic Neo, Noto Sans KR / CJK on Android,
