@@ -408,6 +408,41 @@
   text-align: left;
   cursor: pointer;
 }
+/* CozyStart cardRow: the cards in a column on wide cards, small tiles side by side on narrow ones */
+.cardRow {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+@container (max-width: 560px) {
+  .cardRow {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .cardRow .card {
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    padding: 9px 6px;
+    text-align: center;
+  }
+  .cardRow .cardText {
+    align-items: center;
+  }
+  .cardRow .cardText b {
+    font-size: 13px;
+    line-height: 1.15;
+  }
+  .cardRow .cardText small,
+  .cardRow .cardBadge {
+    display: none;
+  }
+  .cardRow .cardIcon {
+    width: 34px;
+    height: 34px;
+  }
+}
 .cardIcon {
   display: grid;
   place-items: center;

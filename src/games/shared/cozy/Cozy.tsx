@@ -279,6 +279,7 @@ export function CozyStart({
   playLabel,
   onPlay,
   loading,
+  cardRow,
   onClose,
   onLeave,
 }: PeekProps & {
@@ -299,6 +300,8 @@ export function CozyStart({
   onPlay: () => void;
   /** 0–1 while something Play needs is still downloading (the game's data): the button fills; null/undefined = ready. */
   loading?: number | null;
+  /** On narrow cards the cards sit side by side as small tiles (title only), so a game with several keeps Play in view. */
+  cardRow?: boolean;
 }) {
   const t = COZY[locale];
   const act = (fn: () => void, stay?: boolean) => () => {
@@ -338,18 +341,21 @@ export function CozyStart({
           </>
         )}
         {extra}
-        {cards.map((c) => (
-          <button key={c.id} type="button" className={cz.card} onClick={act(c.onClick, c.stay)}>
-            <span className={cz.cardIcon} data-k={c.id}>
-              {c.icon}
-            </span>
-            <span className={cz.cardText}>
-              <b>{c.title}</b>
-              <small>{c.sub}</small>
-            </span>
-            {c.badge && <span className={cz.cardBadge}>{c.badge}</span>}
-          </button>
-        ))}
+        {(() => {
+          const list = cards.map((c) => (
+            <button key={c.id} type="button" className={cz.card} onClick={act(c.onClick, c.stay)}>
+              <span className={cz.cardIcon} data-k={c.id}>
+                {c.icon}
+              </span>
+              <span className={cz.cardText}>
+                <b>{c.title}</b>
+                <small>{c.sub}</small>
+              </span>
+              {c.badge && <span className={cz.cardBadge}>{c.badge}</span>}
+            </button>
+          ));
+          return cardRow && cards.length > 1 ? <div className={cz.cardRow}>{list}</div> : list;
+        })()}
         <button
           type="button"
           className={loading != null ? `${cz.go} gl-fill` : cz.go}

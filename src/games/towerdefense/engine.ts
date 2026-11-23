@@ -146,24 +146,52 @@ const RAISE_REACH = 1.8;
 
 // ---- waves ----------------------------------------------------------------------------------------
 export type Group = { kind: EnemyKind; n: number; gap: number; at: number; lane: number };
+/** One wave's groups (w is 1-based). `last` = the map's final wave, where its boss walks in. */
+function waveGroups(def: MapDef, w: number, last: boolean): Group[] {
+  const g: Group[] = [];
+  const lanes = def.paths.length;
+  const flavour = def.flavour ?? {};
+  const lane = (i: number) => (lanes > 1 ? (w + i) % lanes : 0);
+  const n = Math.round(6 + w * 0.9);
+  // the main column is split between the gates, so a map with more roads isn't simply more skeletons
+  for (let i = 0; i < lanes; i++) g.push({ kind: "minion", n: Math.round(n / lanes + (i === 0 ? 0.4 : 0)), gap: 0.9 * Math.min(lanes, 2), at: i * 2, lane: lane(i) });
+  if (w >= 3) g.push({ kind: "rogue", n: Math.round((1 + w * 0.35) * (flavour.rogue ?? 1)), gap: 0.7, at: 4, lane: lane(1) });
+  if (w >= 4) g.push({ kind: "warrior", n: Math.round((w * 0.3) * (flavour.warrior ?? 1)), gap: 1.6, at: 6, lane: lane(2) });
+  if (w >= 6 && w % 2 === 0) g.push({ kind: "mage", n: Math.max(1, Math.round((w / 6) * (flavour.mage ?? 1))), gap: 2.4, at: 9, lane: lane(1) });
+  if (last && def.boss) g.push({ kind: "boss", n: 1, gap: 1, at: 12, lane: 0 });
+  return g.filter((x) => x.n > 0);
+}
+
 /** The waves of a map, fixed by the map and its wave count: never shaped by how someone plays (fair-play rule). */
 export function wavesFor(def: MapDef): Group[][] {
   const out: Group[][] = [];
-  const lanes = def.paths.length;
-  const flavour = def.flavour ?? {};
-  for (let w = 1; w <= def.waves; w++) {
-    const g: Group[] = [];
-    const lane = (i: number) => (lanes > 1 ? (w + i) % lanes : 0);
-    const n = Math.round(6 + w * 0.9);
-    // the main column is split between the gates, so a map with more roads isn't simply more skeletons
-    for (let i = 0; i < lanes; i++) g.push({ kind: "minion", n: Math.round(n / lanes + (i === 0 ? 0.4 : 0)), gap: 0.9 * Math.min(lanes, 2), at: i * 2, lane: lane(i) });
-    if (w >= 3) g.push({ kind: "rogue", n: Math.round((1 + w * 0.35) * (flavour.rogue ?? 1)), gap: 0.7, at: 4, lane: lane(1) });
-    if (w >= 4) g.push({ kind: "warrior", n: Math.round((w * 0.3) * (flavour.warrior ?? 1)), gap: 1.6, at: 6, lane: lane(2) });
-    if (w >= 6 && w % 2 === 0) g.push({ kind: "mage", n: Math.max(1, Math.round((w / 6) * (flavour.mage ?? 1))), gap: 2.4, at: 9, lane: lane(1) });
-    if (w === def.waves && def.boss) g.push({ kind: "boss", n: 1, gap: 1, at: 12, lane: 0 });
-    out.push(g.filter((x) => x.n > 0));
-  }
+  for (let w = 1; w <= def.waves; w++) out.push(waveGroups(def, w, w === def.waves));
   return out;
+}
+
+/** Endless: the same recipe carried on with no last wave, a Bone King every 10th wave (one more each ten) on every road.
+ *  Fixed by the map and the wave number alone, like the map's own waves. */
+export function endlessWave(def: MapDef, w: number): Group[] {
+  const g = waveGroups(def, w, false);
+  if (w % 10 === 0) for (let i = 0; i < w / 10; i++) g.push({ kind: "boss", n: 1, gap: 1, at: 12 + i * 5, lane: i % def.paths.length });
+  return g;
+}
+
+/** Endless skeletons grow tougher past wave 12 on top of the usual per-wave growth. */
+export const endlessHp = (wave: number) => 1 + Math.max(0, wave - 12) * 0.05;
+
+/** The groups of wave w (1-based) in this game. */
+export function groupsOf(s: { map: number; endless?: boolean }, w: number): Group[] {
+  const def = MAPS[s.map];
+  return s.endless ? endlessWave(def, w) : (wavesFor(def)[w - 1] ?? []);
+}
+/** How many waves this game has (endless: no end). */
+export const wavesIn = (s: { map: number; endless?: boolean; cap?: number }) => (s.endless ? (s.cap ?? Infinity) : MAPS[s.map].waves);
+/** Waves fully held: the ones sent and cleared (the wave on the road when the castle fell doesn't count). */
+export function held(s: State): number {
+  if (s.over === "won") return s.wave;
+  if (s.over === "lost") return Math.max(0, s.wave - 1);
+  return s.queue.length || s.enemies.length ? Math.max(0, s.wave - 1) : s.wave;
 }
 
 // ---- state ----------------------------------------------------------------------------------------
@@ -208,11 +236,15 @@ export type State = {
   /** Tower actions taken (for the online table's replay and the end card). */
   built: number;
   ev: Ev[];
+  /** Endless: waves go on until the castle falls (set only then, so a map's own game is unchanged). */
+  endless?: true;
+  /** Endless with a last wave (an online race stops at its cap). */
+  cap?: number;
 };
 
-export function newGame(map: number, diff: Diff): State {
+export function newGame(map: number, diff: Diff, endless = false): State {
   const def = MAPS[map];
-  return {
+  const s: State = {
     map, diff, tick: 0,
     gold: Math.round(def.gold * DIFF[diff].gold),
     lives: DIFF[diff].lives, maxLives: DIFF[diff].lives,
@@ -221,6 +253,8 @@ export function newGame(map: number, diff: Diff): State {
     towers: [], men: [], enemies: [], shots: [], fallen: [], queue: [],
     seq: 1, rng: (map * 7919 + 17) >>> 0, over: null, killed: 0, built: 0, ev: [],
   };
+  if (endless) s.endless = true;
+  return s;
 }
 
 const rand = (s: State) => {
@@ -281,8 +315,7 @@ export function sell(s: State, id: number): boolean {
 
 /** Send the next wave now: the seconds saved come back as gold. */
 export function sendWave(s: State): boolean {
-  const def = MAPS[s.map];
-  if (s.over || s.wave >= def.waves) return false;
+  if (s.over || s.wave >= wavesIn(s)) return false;
   if (s.wave > 0) s.gold += Math.floor((s.next * STEP) / 2);
   startWave(s);
   return true;
@@ -290,13 +323,12 @@ export function sendWave(s: State): boolean {
 
 function startWave(s: State) {
   const def = MAPS[s.map];
-  const waves = wavesFor(def);
-  const w = waves[s.wave];
+  const w = groupsOf(s, s.wave + 1);
   s.wave++;
   for (const g of w)
     for (let i = 0; i < g.n; i++) s.queue.push([s.tick + Math.round((g.at + i * g.gap) / STEP), g.kind, g.lane % def.paths.length, s.wave]);
   s.queue.sort((a, b) => a[0] - b[0]);
-  s.next = s.wave < def.waves ? Math.round(WAVE_GAP / STEP) : 0;
+  s.next = s.wave < wavesIn(s) ? Math.round(WAVE_GAP / STEP) : 0;
   s.ev.push({ k: "wave", n: s.wave });
 }
 
@@ -353,7 +385,7 @@ function kill(s: State, e: Enemy) {
 
 function spawn(s: State, kind: EnemyKind, lane: number, wave: number, d = 0) {
   const st = ENEMIES[kind];
-  const hp = Math.round(st.hp * DIFF[s.diff].hp * (1 + 0.075 * (wave - 1)) * (MAPS[s.map].hp ?? 1));
+  const hp = Math.round(st.hp * DIFF[s.diff].hp * (1 + 0.075 * (wave - 1)) * (MAPS[s.map].hp ?? 1) * (s.endless ? endlessHp(wave) : 1));
   const l = built(s.map).lanes[lane];
   const [x, y, a] = along(l, d);
   s.enemies.push({ id: s.seq++, kind, lane, d, hp, max: hp, slow: 0, held: 0, raise: Math.round((RAISE_S * 0.6) / STEP), x, y, a });
@@ -386,7 +418,7 @@ export function tick(s: State) {
   // the next wave walks in on its own
   if (s.next > 0) {
     s.next--;
-    if (s.next === 0 && s.wave < def.waves) startWave(s);
+    if (s.next === 0 && s.wave < wavesIn(s)) startWave(s);
   }
   while (s.queue.length && s.queue[0][0] <= s.tick) {
     const [, kind, lane, wave] = s.queue.shift()!;
@@ -518,7 +550,7 @@ export function tick(s: State) {
   if (s.lives <= 0) {
     s.over = "lost";
     s.ev.push({ k: "lost" });
-  } else if (s.wave >= def.waves && !s.queue.length && !s.enemies.length) {
+  } else if (!s.endless && s.wave >= def.waves && !s.queue.length && !s.enemies.length) {
     s.over = "won";
     s.ev.push({ k: "won" });
   }

@@ -94,6 +94,15 @@ const article: Article = {
         },
       ],
     },
+    {
+      heading: "Endless and Race a friend",
+      blocks: [
+        {
+          type: "p",
+          text: "Endless keeps the waves coming on any map you have opened: every wave is a little bigger, a Bone King walks in every tenth wave, and the game counts how many waves you held. Race a friend puts you both on the same map against the same endless waves, each with your own castle. The castle that holds more waves wins, so build carefully rather than fast.",
+        },
+      ],
+    },
   ],
   related: ["how-to-play-isolation"],
   faq: [

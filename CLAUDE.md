@@ -1148,6 +1148,16 @@ Alegreya SC (self-hosted `/fonts/towerdefense.css`). Own Cozy frame; the island 
   (`{k:"full"}`) when gold/lives/kills differ. ~0.5 KB/s a seat. The inviter's map and difficulty start the table; `{k:"go"}` = another map.
   Test `/home/claude/tools/td/plugsim.ts <lag> <map>` (two lagged copies must end equal to the table).
 - Indexed only where the market passes 900 (`indexIn`: all but ko and sv, under the no-thin-translations rule).
+- Endless (23 Nov 2026, Shoaib): `newGame(map, diff, true)` sets `State.endless`; waves come from `endlessWave(def, w)` (the map's recipe
+  carried on, a Bone King every 10th wave, one more each ten) and skeletons grow `endlessHp(wave)` past wave 12; `groupsOf`/`wavesIn`/`held`
+  replace direct `wavesFor`/`def.waves` reads. Bests per map and difficulty `gl-td-endless`; board `towerdefense-endless` (API mode
+  `endless`, tab "∞ Endless") = waves held. `/home/claude/tools/td/endsim.ts <diff> [lazy]` (a Teach-me player holds ~32 on Normal).
+- Race a friend (same day): table option `mode` "race" (hidden from the invite card; the start card's Race card calls
+  `table.invite(2, {mode: "race"})`). The live plugin then runs one endless game per seat (`TdLive.games`, logs and speeds per game),
+  sends each browser its own game plus the rival's numbers (`TdSnap.o`: held, lives, killed, fell, wave) and decides by waves held
+  (`raceWinner`: decided once one castle fell and the other held more, or both at `RACE_CAP` 40 → lives, then skeletons; `State.cap`
+  stops waves at the cap). Every round the inviter sends `go` again (rematch); the end card comes from useOnlineRound with both counts.
+  `MODE=race npx tsx /home/claude/tools/td/plugsim.ts <lag> <map>`, browser test `/home/claude/tests/td/race.py`.
 - Guide how-to-play-tower-defense (en), page guides in 12 (`/home/claude/tools/td/content/guides.py`).
 
 ## Guides for Stop!, Color by Number, Color Lines (23 Nov 2026)

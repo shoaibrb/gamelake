@@ -1662,6 +1662,7 @@ const en: GuideSet = {
         ["What are necromancers?", "Skeleton mages in red hats that raise fallen skeletons near them every few seconds. Take them down first, best with a Mage tower."],
         ["How do I get three stars?", "Win the map and lose no more than a tenth of your lives: two on Easy or Normal, one on Hard. Each map keeps its best stars for each difficulty."],
         ["Can I play Tower Defense with a friend?", "Yes. Choose Defend together on the start card and send the link. You build on the same island with shared gold, and either of you can send the next wave."],
+        ["Is there an endless mode?", "Yes. Endless on the start card sends waves that never stop on any map you have opened, and keeps your best count of waves held. Race a friend plays the same endless waves against a friend, each defending your own castle."],
       ],
     },
     isolation: {

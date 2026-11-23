@@ -20,10 +20,10 @@ import { useLoadProgress } from "../shared/loadProgress";
 import { saveTier, tierFor } from "../shared/gpuTier";
 import { No3d } from "../shared/No3d";
 import { MAPS } from "./maps";
-import { TOWERS, TOWER_KINDS, STEP, refund, starsFor, wavesFor, type Diff, type EnemyKind, type State, type TowerKind } from "./engine";
+import { TOWERS, TOWER_KINDS, STEP, groupsOf, held, refund, starsFor, wavesIn, type Diff, type EnemyKind, type State, type TowerKind } from "./engine";
 import { advise } from "./teach";
 import { tdStrings } from "./strings";
-import { follow, type TdSnap } from "./live";
+import { follow, type Rival, type TdSnap } from "./live";
 import type { Snapshot, TDGame, TowerInfo } from "./game";
 import type { Ev } from "./engine";
 import { useEmbed } from "../shared/EmbedContext";
@@ -38,6 +38,8 @@ const FONTS = "/fonts/towerdefense.css";
 const PICK = "gl-td-pick";
 const STARS_KEY = "gl-td-stars";
 const QUALITY = "gl-td-q";
+/** Endless: the most waves held per map and difficulty. */
+const ENDLESS_KEY = "gl-td-endless";
 /** The files the board waits for (also in game.ts as ART; not imported from there: that would pull three.js in). */
 const ART = ["/towerdefense/kit.glb", "/towerdefense/minion.glb", "/towerdefense/warrior.glb", "/towerdefense/rogue.glb", "/towerdefense/mage.glb", "/towerdefense/knight.glb"];
 const DK: Record<Diff, "e" | "m" | "h"> = { easy: "e", medium: "m", hard: "h" };
@@ -55,6 +57,8 @@ function store<T>(k: string, v?: T): T | null {
   }
   return null;
 }
+/** "3/10" on a map; just "3" in Endless and a race (a race's cap is only a safety stop). */
+const waveText = (sn: { wave: number; waves: number }, endless: boolean) => (Number.isFinite(sn.waves) && !endless ? `${sn.wave}/${sn.waves}` : String(sn.wave));
 const bestOf = (p: Progress, id: string) => Math.max(0, ...Object.values(p[id] ?? {}).map((n) => n ?? 0));
 const openMap = (p: Progress, i: number) => i === 0 || bestOf(p, MAPS[i - 1].id) > 0;
 const totalStars = (p: Progress) => Object.values(p).reduce((a, d) => a + Object.values(d).reduce((b, n) => b + (n ?? 0), 0), 0);
@@ -83,6 +87,8 @@ const FLAG = <path d="M6 21V4M6 4h11l-2 4 2 4H6" />;
 const PLAYI = <path d="M7 5l12 7-12 7z" fill="currentColor" />;
 const FAST = <path d="M4 6l8 6-8 6zM12 6l8 6-8 6z" fill="currentColor" />;
 const PAUSEI = <path d="M8 5v14M16 5v14" />;
+const INF = <path d="M7 9a3 3 0 1 0 0 6c2.5 0 7.5-6 10-6a3 3 0 1 1 0 6c-2.5 0-7.5-6-10-6z" />;
+const SWORDS = <path d="M4 4l9 9M4 4h4M4 4v4M20 4l-9 9M20 4h-4M20 4v4M7 15l-3 3 2 2 3-3M17 15l3 3-2 2-3-3" />;
 
 type Gold = { key: number; x: number; y: number; n: number };
 type Sel = { col: number; row: number; tower: TowerInfo | null; buildable: boolean };
@@ -97,6 +103,12 @@ export function TowerDefense({ locale }: { locale: Locale }) {
   const [diff, setDiff] = useState<Diff>("medium");
   const [mapI, setMapI] = useState(0);
   const [prog, setProg] = useState<Progress>({});
+  const [ebest, setEbest] = useState<Progress>({});
+  /** The game on the island is Endless (offline). */
+  const [endless, setEndless] = useState(false);
+  /** Race: the rival's numbers from the table. */
+  const [rival, setRival] = useState<Rival | null>(null);
+  const pendingEndless = useRef(false);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
   const [queued, setQueued] = useState(false);
@@ -140,6 +152,7 @@ export function TowerDefense({ locale }: { locale: Locale }) {
     setProfile(loadProfile());
     const p = store<Progress>(STARS_KEY) ?? {};
     setProg(p);
+    setEbest(store<Progress>(ENDLESS_KEY) ?? {});
     const pk = store<{ d?: Diff; m?: number }>(PICK);
     if (pk?.d === "easy" || pk?.d === "medium" || pk?.d === "hard") setDiff(pk.d);
     if (typeof pk?.m === "number" && pk.m >= 0 && pk.m < MAPS.length && openMap(p, pk.m)) setMapI(pk.m);
@@ -195,7 +208,9 @@ export function TowerDefense({ locale }: { locale: Locale }) {
       const isWide = w >= 820 && w > h * 1.1;
       setWide(isWide);
       // the panels sit over the island's corners (as in the approved mockup), so only part of their width is kept clear
-      insets.current = isWide ? { top: 6, bottom: 6, left: 226, right: 208 } : { top: 44, bottom: h > w ? 176 : 118, left: 4, right: 4 };
+      // phones in page view: the tray grows by the tab bar's overlap (CSS), so keep the island clear of it too
+      const tab = !document.documentElement.classList.contains("gl-full") && w <= 600 ? 26 : 0;
+      insets.current = isWide ? { top: 6, bottom: 6, left: 226, right: 208 } : { top: 44, bottom: (h > w ? 176 : 118) + tab, left: 4, right: 4 };
       game.current?.resize();
     };
     measure();
@@ -211,7 +226,7 @@ export function TowerDefense({ locale }: { locale: Locale }) {
 
   // ---- starting a map ------------------------------------------------------------------------------------
   const begin = useCallback(
-    (mi: number, d: Diff) => {
+    (mi: number, d: Diff, e = false) => {
       const g = game.current;
       if (!g) return;
       setEnd(null);
@@ -221,15 +236,17 @@ export function TowerDefense({ locale }: { locale: Locale }) {
       lastWave.current = 0;
       started.current = 0;
       g.remote(null);
-      g.start(mi, d);
+      g.start(mi, d, e);
+      setEndless(e);
       g.select(null);
       g.hint(null);
       say("idle", t.hop.start);
     },
     [say, t],
   );
-  const play = () => {
+  const play = (e = false) => {
     unlock();
+    pendingEndless.current = e;
     store(PICK, { d: diff, m: mapI });
     if (online) {
       table.leave();
@@ -240,12 +257,12 @@ export function TowerDefense({ locale }: { locale: Locale }) {
       setQueued(true);
       return;
     }
-    begin(mapI, diff);
+    begin(mapI, diff, e);
   };
   useEffect(() => {
     if (ready && queued) {
       setQueued(false);
-      begin(mapI, diff);
+      begin(mapI, diff, pendingEndless.current);
     }
   }, [ready, queued, begin, mapI, diff]);
   const toMenu = () => {
@@ -262,6 +279,10 @@ export function TowerDefense({ locale }: { locale: Locale }) {
   // ---- Defend together: the table runs the game, this page replays it ------------------------------------------
   const onSnap = useRef<(d: TdSnap | null) => void>(() => undefined);
   const table = useTable({ game: "towerdefense", locale, onLive: (d) => onSnap.current(d as TdSnap | null) });
+  const isRace = online && table.view?.options?.mode === "race";
+  const raceRef = useRef({ race: false, rival: null as Rival | null, mine: 0 });
+  raceRef.current.race = isRace;
+  raceRef.current.rival = rival;
   const round = useOnlineRound({
     table,
     locale,
@@ -269,11 +290,16 @@ export function TowerDefense({ locale }: { locale: Locale }) {
     active: online,
     profile,
     setProfile: (p) => setProfile(p),
-    setEnd: () => undefined,
+    // Defend together ends on the game's own card; a race on the table's result, with both counts of waves held
+    setEnd: (e) => {
+      if (!raceRef.current.race) return;
+      const rv = raceRef.current.rival;
+      setEnd(e ? { ...e, cells: [...e.cells, { label: t.heldLabel, value: String(raceRef.current.mine) }, { label: t.rivalHeld, value: String(rv?.[0] ?? 0) }] } : null);
+    },
     say,
     fireworks: () => particles.current?.fireworks(),
     narrate: false,
-    together: true,
+    together: !isRace,
   });
   const net = useRef<{ gen: number; st: State | null; seen: { n: number }; askedAt: number }>({ gen: -1, st: null, seen: { n: 0 }, askedAt: 0 });
   const live = online && table.phase === "live";
@@ -286,14 +312,25 @@ export function TowerDefense({ locale }: { locale: Locale }) {
     },
     [sendLive],
   );
+  // every round (a race's rematch too) the table starts with no game: the inviter opens the map both of you play
+  const vg = (table.view?.g as { g?: number } | undefined)?.g ?? 0;
+  const vround = table.view?.round ?? 0;
+  const sentGo = useRef(-1);
+  useEffect(() => {
+    net.current = { gen: -1, st: null, seen: { n: 0 }, askedAt: 0 };
+    setRival(null);
+  }, [vround]);
   useEffect(() => {
     const g = game.current;
     if (!g || !live) return;
     g.remote((a) => sendLive(a));
-    // the inviter opens the map both of you play first
-    if ((round.view?.you ?? 0) === 0 && net.current.gen < 0) goTogether(mapI, diff);
+    const v = table.view;
+    if (v && v.you === 0 && v.status === "playing" && vg === 0 && sentGo.current !== v.round) {
+      sentGo.current = v.round;
+      goTogether(mapI, diff);
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [live, ready]);
+  }, [live, ready, vround, table.view?.status, vg]);
   onSnap.current = (d) => {
     const g = game.current;
     if (!d || !g || !online) return;
@@ -320,10 +357,20 @@ export function TowerDefense({ locale }: { locale: Locale }) {
     const ev: Ev[] = [];
     const r = follow(fresh ? null : n.st, d, n.seen, (st) => ev.push(...st.ev));
     n.st = r.st;
+    raceRef.current.mine = held(r.st);
+    if (d.o) {
+      const o2 = d.o;
+      setRival((pv) => {
+        if (pv && pv.join() === o2.join()) return pv;
+        // the rival's castle just fell while this one stands: say what it takes to win
+        if (o2[3] && !pv?.[3] && !r.st.over) say("happy", t.rivalFell(o2[0]), true);
+        return o2;
+      });
+    }
     g.adopt(r.st, ev, fresh);
     if (fresh) {
       setPhase("play");
-      say("happy", t.hop.partner(round.view?.seats.find((_, i) => i !== round.view?.you)?.name ?? o.hop), true);
+      say("happy", raceRef.current.race ? t.raceSub : t.hop.partner(round.view?.seats.find((_, i) => i !== round.view?.you)?.name ?? o.hop), true);
     }
     if (r.resync && performance.now() - n.askedAt > 1000) {
       n.askedAt = performance.now();
@@ -334,8 +381,14 @@ export function TowerDefense({ locale }: { locale: Locale }) {
     unlock();
     store(PICK, { d: diff, m: mapI });
     net.current = { gen: -1, st: null, seen: { n: 0 }, askedAt: 0 };
+    sentGo.current = -1;
     setOnline(true);
     setPhase("play");
+  };
+  // Race: a private table whose option says so; the invite card with its code opens at once
+  const raceFriend = () => {
+    playTogether();
+    void table.invite(2, { mode: "race" });
   };
   // a friend's invite link (?table=CODE) or a Together link (?play=…) opens online straight away
   useEffect(() => {
@@ -351,6 +404,16 @@ export function TowerDefense({ locale }: { locale: Locale }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [table.available]);
   const peek = useMenuPeek(phase === "play", () => game.current?.setPaused(true));
+  // a sideways row of maps (phones) opens on the map picked
+  useEffect(() => {
+    if (phase !== "menu" && !peek.on) return;
+    for (const row of document.querySelectorAll<HTMLElement>("[data-td-maps]")) {
+      const on = row.querySelector<HTMLElement>("[aria-checked='true']");
+      if (on && row.scrollWidth > row.clientWidth) row.scrollLeft = Math.max(0, on.offsetLeft - row.offsetLeft - 10);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [phase, peek.on, mapI, prog]);
+
   // the Menu card holds the battle still; closing it carries on where it was
   useEffect(() => {
     if (phase === "play") game.current?.setPaused(peek.on);
@@ -359,6 +422,16 @@ export function TowerDefense({ locale }: { locale: Locale }) {
   // ---- the end of a map --------------------------------------------------------------------------------
   finishRef.current = (st: State) => {
     const def = MAPS[st.map];
+    if (online && raceRef.current.race) {
+      // the race goes on until the table says who held longer
+      const name = round.view?.seats.find((_, i) => i !== round.view?.you)?.name ?? o.hop;
+      say("nervous", t.youFell(name), true);
+      return;
+    }
+    if (st.endless && !online) {
+      finishEndless(st);
+      return;
+    }
     const won = st.over === "won";
     const stars = starsFor(st);
     const p = { ...(store<Progress>(STARS_KEY) ?? {}) };
@@ -417,15 +490,62 @@ export function TowerDefense({ locale }: { locale: Locale }) {
     );
   };
 
+  const finishEndless = (st: State) => {
+    const def = MAPS[st.map];
+    const h = held(st);
+    const eb = { ...(store<Progress>(ENDLESS_KEY) ?? {}) };
+    const prev = eb[def.id]?.[DK[st.diff]] ?? 0;
+    const best = !taught.current && h > prev;
+    if (best) {
+      eb[def.id] = { ...(eb[def.id] ?? {}), [DK[st.diff]]: h };
+      store(ENDLESS_KEY, eb);
+      setEbest(eb);
+    }
+    const pr = profile ?? loadProfile();
+    const r = recordGame(pr, {
+      won: best,
+      score: h,
+      difficulty: "towerdefense-endless",
+      board: h,
+      daily: null,
+      ...(taught.current ? { practice: true } : {}),
+    });
+    setProfile({ ...pr });
+    if (best) particles.current?.fireworks();
+    say(best ? "win" : "lost", best ? t.newBestHeld : t.hop.lost);
+    const secs = Math.round(st.tick * STEP);
+    setTimeout(
+      () =>
+        setEnd({
+          result: best ? "won" : "lost",
+          title: best ? t.newBestHeld : t.lost,
+          body: `${t.heldBody(h)} ${t.bestHeld(Math.max(prev, h))}`,
+          cells: [
+            { label: t.heldLabel, value: String(h) },
+            { label: t.killed, value: String(st.killed) },
+            { label: t.time, value: `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}` },
+          ],
+          xp: r?.xpGained ?? 0,
+          hats: r?.newHats ?? [],
+          leveled: r?.leveledUp ?? false,
+          newBest: best,
+          primary: { label: t.again, onClick: () => begin(st.map, st.diff, true) },
+          secondary: { label: t.changeMap, onClick: () => { setEnd(null); toMenu(); } },
+        }),
+      900,
+    );
+  };
+
   // ---- Hops' running commentary on the waves -------------------------------------------------------------
   useEffect(() => {
     if (!snap || snap.wave === lastWave.current || snap.over) return;
     lastWave.current = snap.wave;
     const st = game.current?.state();
     if (!st) return;
-    const w = wavesFor(MAPS[st.map])[snap.wave - 1] ?? [];
+    const w = groupsOf(st, snap.wave);
+    const mageBefore = () => Array.from({ length: snap.wave - 1 }, (_, i) => groupsOf(st, i + 1)).some((x) => x.some((y) => y.kind === "mage"));
     if (w.some((g) => g.kind === "boss")) say("nervous", t.hop.boss, true);
-    else if (w.some((g) => g.kind === "mage") && !w.some((g) => g.kind === "mage" && wavesFor(MAPS[st.map]).slice(0, snap.wave - 1).some((x) => x.some((y) => y.kind === "mage"))))
+    else if (w.some((g) => g.kind === "mage") && !mageBefore())
       say("think", t.hop.necro, true);
     else say("nervous", t.hop.wave(snap.wave));
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -572,19 +692,21 @@ export function TowerDefense({ locale }: { locale: Locale }) {
     store(PICK, { d: diff, m: i });
   };
 
-  const endSkin = useMemo(() => cozyEnd({ kicker: `${t.map} ${(snap ? (game.current?.state()?.map ?? mapI) : mapI) + 1} · ${t[diff]}` }), [t, diff, mapI, snap]);
+  const endMap = (snap ? (game.current?.state()?.map ?? mapI) : mapI) + 1;
+  const endKicker = `${isRace ? t.race : endless && !online ? t.endless : t.map} ${isRace || (endless && !online) ? `· ${t.maps[endMap - 1]}` : `${endMap} · ${t[diff]}`}`;
+  const endSkin = useMemo(() => cozyEnd({ kicker: endKicker }), [endKicker]);
 
   // ---- the panels --------------------------------------------------------------------------------------
   const st = game.current?.state() ?? null;
   const def = MAPS[st?.map ?? mapI];
-  const nextGroups = st ? (wavesFor(def)[Math.min(def.waves - 1, st.wave)] ?? []) : [];
+  const nextGroups = st ? groupsOf(st, Math.min(wavesIn(st), st.wave + 1)) : [];
   const nextCount = (() => {
     const c: Partial<Record<EnemyKind, number>> = {};
     for (const g of nextGroups) c[g.kind] = (c[g.kind] ?? 0) + g.n;
     return Object.entries(c) as [EnemyKind, number][];
   })();
   const gold = snap?.gold ?? 0;
-  const wavesLeft = st ? st.wave < def.waves : false;
+  const wavesLeft = st ? st.wave < wavesIn(st) : false;
   const idle = !!st && st.enemies.length === 0 && st.queue.length === 0;
   const bonus = snap && snap.wave > 0 ? Math.floor((snap.next * STEP) / 2) : 0;
   const nextSecs = snap ? Math.ceil(snap.next * STEP) : 0;
@@ -643,7 +765,7 @@ export function TowerDefense({ locale }: { locale: Locale }) {
   ) : null;
   const waveBox = (
     <div className={s.waveBox}>
-      {snap && snap.wave > 0 && wavesLeft && (
+      {snap && (snap.wave > 0 || snap.next > 0) && wavesLeft && (
         <span className={s.label}>
           {t.nextWave} · {t.nextIn(nextSecs)}
         </span>
@@ -702,7 +824,7 @@ export function TowerDefense({ locale }: { locale: Locale }) {
       extra={
         <>
           <span className={cz.label}>{t.map}</span>
-          <div className={s.maps} role="radiogroup" aria-label={t.map}>
+          <div className={s.maps} role="radiogroup" aria-label={t.map} data-td-maps="">
             {MAPS.map((m, i) => {
               const open = openMap(prog, i);
               const st2 = prog[m.id]?.[DK[diff]] ?? 0;
@@ -736,14 +858,25 @@ export function TowerDefense({ locale }: { locale: Locale }) {
           </div>
         </>
       }
-      cards={
-        onlineMode(table, embedded, "online", o.online).length
-          ? [{ id: "online", icon: <Icon d={ICONS.users} />, title: t.coopTitle, sub: t.coopSub, badge: z.online, onClick: playTogether }]
-          : []
-      }
+      cards={[
+        {
+          id: "endless",
+          icon: <Icon d={INF} />,
+          title: t.endless,
+          sub: ebest[MAPS[mapI].id]?.[DK[diff]] ? `${t.endlessSub} ${t.bestHeld(ebest[MAPS[mapI].id]![DK[diff]]!)}` : t.endlessSub,
+          onClick: () => play(true),
+        },
+        ...(onlineMode(table, embedded, "online", o.online).length
+          ? [
+              { id: "online", icon: <Icon d={ICONS.users} />, title: t.coopTitle, sub: t.coopSub, badge: z.online, onClick: playTogether },
+              { id: "race", icon: <Icon d={SWORDS} />, title: t.raceTitle, sub: t.raceSub, badge: z.online, onClick: raceFriend },
+            ]
+          : []),
+      ]}
       playLabel={t.play(t.maps[mapI])}
       loading={ready ? null : (progress ?? 0.06)}
-      onPlay={play}
+      cardRow
+      onPlay={() => play(false)}
     />
   );
 
@@ -753,7 +886,7 @@ export function TowerDefense({ locale }: { locale: Locale }) {
       <>
         <CozyStat label={t.lives} value={<span className={s.stat} data-heart="" data-low={lifeLow || undefined}><Icon d={HEART} size={15} />{snap.lives}</span>} />
         <CozyStat label={t.gold} value={<span className={s.stat} data-gold=""><Icon d={COIN} size={15} />{snap.gold}</span>} />
-        <CozyStat label={t.wave} value={<span className={s.stat}><Icon d={FLAG} size={15} />{`${snap.wave}/${snap.waves}`}</span>} />
+        <CozyStat label={t.wave} value={<span className={s.stat}><Icon d={FLAG} size={15} />{waveText(snap, !!st?.endless)}</span>} />
       </>
     ) : undefined;
 
@@ -780,14 +913,14 @@ export function TowerDefense({ locale }: { locale: Locale }) {
       endSkin={endSkin}
       help={t.help}
       lesson={taught.current ? quip : null}
-      teach={phase === "play" ? { onClick: useTeach, disabled: !st || !!st.over } : null}
+      teach={phase === "play" && !isRace ? { onClick: useTeach, disabled: !st || !!st.over } : null}
       overlay={online && phase === "play" && table.phase !== "live" ? <OnlineOverlay table={table} locale={locale} game="towerdefense" look={cz.online} /> : undefined}
     >
       <div {...ctl.rootProps} className={`${cz.root} ${s.frame}`}>
         <CozyBar
           locale={locale}
           title={t.title}
-          mode={phase === "play" ? `${online ? t.together : t[st?.diff ?? diff]} · ${t.maps[st?.map ?? mapI]}` : undefined}
+          mode={phase === "play" ? `${online ? (isRace ? t.race : t.together) : endless ? `${t.endless} · ${t[st?.diff ?? diff]}` : t[st?.diff ?? diff]} · ${t.maps[st?.map ?? mapI]}` : undefined}
           onMenu={phase === "play" ? peek.open : undefined}
           ctl={ctl}
           stats={stats}
@@ -817,8 +950,14 @@ export function TowerDefense({ locale }: { locale: Locale }) {
                     </span>
                     <span>
                       <Icon d={FLAG} size={15} />
-                      {`${snap.wave}/${snap.waves}`}
+                      {waveText(snap, !!st?.endless)}
                     </span>
+                    {isRace && rival && (
+                      <span data-rival="" data-fell={rival[3] ? "" : undefined}>
+                        <Icon d={SWORDS} size={15} />
+                        {rival[3] ? `✕ ${rival[0]}` : rival[4]}
+                      </span>
+                    )}
                   </div>
                 )}
                 {snap?.paused && !peek.on && <div className={s.pausedTag}>{t.paused}</div>}
@@ -831,8 +970,19 @@ export function TowerDefense({ locale }: { locale: Locale }) {
                   <>
                     <div className={s.left}>
                       <div className={s.panel}>
-                        <span className={s.label}>{snap?.wave === 0 ? t.title : t.waveOf(snap?.wave ?? 0, snap?.waves ?? def.waves)}</span>
+                        <span className={s.label}>
+                          {snap?.wave === 0 ? t.title : snap && st?.endless ? `${t.wave} ${snap.wave}` : t.waveOf(snap?.wave ?? 0, snap?.waves ?? def.waves)}
+                        </span>
                         {waveBox}
+                        {isRace && rival && (
+                          <div className={s.rival} data-fell={rival[3] ? "" : undefined}>
+                            <Icon d={SWORDS} size={15} />
+                            <b>{t.rival}</b>
+                            <span>
+                              {rival[3] ? t.rivalFell(rival[0]) : `${t.wave} ${rival[4]} · ♥ ${rival[1]}`}
+                            </span>
+                          </div>
+                        )}
                         <p className={s.tip}>{armed ? t.pickHex : sel && !sel.tower ? t.pickTower : quip}</p>
                       </div>
                     </div>
@@ -849,7 +999,7 @@ export function TowerDefense({ locale }: { locale: Locale }) {
                     {towerPanel ?? (
                       <>
                         <div className={s.trayTop}>
-                          <span className={s.trayTip}>{armed ? t.pickHex : sel && !sel.tower ? t.pickTower : snap && snap.wave > 0 && wavesLeft ? `${t.nextWave} · ${t.nextIn(nextSecs)}` : t.pickHex}</span>
+                          <span className={s.trayTip}>{armed ? t.pickHex : sel && !sel.tower ? t.pickTower : snap && (snap.wave > 0 || snap.next > 0) && wavesLeft ? `${t.nextWave} · ${t.nextIn(nextSecs)}` : t.pickHex}</span>
                         </div>
                         <div className={s.shopRow}>{TOWER_KINDS.map((k) => towerCard(k, true))}</div>
                       </>

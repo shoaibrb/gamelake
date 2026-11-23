@@ -13,7 +13,7 @@ import { releaseGL } from "../shared/gl";
 import type { Tier } from "../shared/gpuTier";
 import { tdSound } from "./audio";
 import {
-  STEP, TOWERS, built, buildTower, cellKey, centre, newGame, sell, sendWave, step, tick, upgrade,
+  STEP, TOWERS, built, buildTower, cellKey, centre, newGame, sell, sendWave, step, tick, upgrade, wavesIn,
   type Diff, type EnemyKind, type Ev, type State, type TowerKind,
 } from "./engine";
 import { MAPS } from "./maps";
@@ -69,7 +69,7 @@ export type Host = {
   insets: () => { top: number; bottom: number; left: number; right: number };
 };
 export type TDGame = {
-  start: (map: number, diff: Diff) => void;
+  start: (map: number, diff: Diff, endless?: boolean) => void;
   state: () => State | null;
   build: (col: number, row: number, kind: TowerKind) => boolean;
   upgrade: (id: number) => boolean;
@@ -949,7 +949,7 @@ export async function mountTD(el: HTMLElement, host: Host): Promise<TDGame> {
   }
 
   const snap = (s: State): Snapshot => ({
-    gold: s.gold, lives: s.lives, maxLives: s.maxLives, wave: s.wave, waves: MAPS[s.map].waves, next: s.next, over: s.over,
+    gold: s.gold, lives: s.lives, maxLives: s.maxLives, wave: s.wave, waves: wavesIn(s), next: s.next, over: s.over,
     killed: s.killed, tick: s.tick, enemies: s.enemies.length + s.queue.length, speed, paused,
   });
 
@@ -1005,13 +1005,13 @@ export async function mountTD(el: HTMLElement, host: Host): Promise<TDGame> {
   if ((window as { __GL_TEST__?: boolean }).__GL_TEST__) (window as { __td?: unknown }).__td = { camera, fit: fitCamera, state: () => st };
 
   const api: TDGame = {
-    start(mi, diff) {
+    start(mi, diff, endless = false) {
       clearViews();
       if (mi !== mapIdx) {
         mapIdx = mi;
         buildBoard(mi);
       }
-      st = newGame(mi, diff);
+      st = newGame(mi, diff, endless);
       ended = false;
       paused = false;
       speed = 1;

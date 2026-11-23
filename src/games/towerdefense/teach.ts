@@ -1,7 +1,6 @@
 // Hops' advice (Teach me) and the bots' brain: where a tower would cover the most road, which tower is worth upgrading.
 // Reads only what the player can see (the map, the towers, the next wave's list): never anything hidden.
-import { MAPS } from "./maps";
-import { TOWERS, built, cellKey, centre, wavesFor, type State, type TowerKind } from "./engine";
+import { TOWERS, built, cellKey, centre, groupsOf, wavesIn, type State, type TowerKind } from "./engine";
 
 /** Road points a tower on this hex would see, per lane. */
 export function coverage(s: State, col: number, row: number, range = 2.6): number[] {
@@ -37,8 +36,7 @@ export function bestSpot(s: State): { col: number; row: number } | null {
 
 /** Which tower fits the next wave: necromancers want magic, shield bearers stones or magic, crowds stones. */
 export function kindFor(s: State): TowerKind {
-  const def = MAPS[s.map];
-  const next = wavesFor(def)[Math.min(def.waves - 1, s.wave)] ?? [];
+  const next = groupsOf(s, Math.min(wavesIn(s), s.wave + 1));
   const count = (k: string) => next.filter((g) => g.kind === k).reduce((a, g) => a + g.n, 0);
   const have = (k: TowerKind) => s.towers.filter((t) => t.kind === k).length;
   if (have("archer") === 0) return "archer";
@@ -88,6 +86,6 @@ export function advise(s: State): Advice {
     }
   }
   if (best && (s.towers.length > lanes || best.k === "build")) return best;
-  if (s.enemies.length === 0 && s.queue.length === 0 && s.wave < MAPS[s.map].waves && s.towers.length > 0) return { k: "send" };
+  if (s.enemies.length === 0 && s.queue.length === 0 && s.wave < wavesIn(s) && s.towers.length > 0) return { k: "send" };
   return { k: "wait" };
 }

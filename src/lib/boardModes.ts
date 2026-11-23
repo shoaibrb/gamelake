@@ -18,6 +18,7 @@ const WORDS8: L = { en: "8 words", es: "8 palabras", pt: "8 palavras", tr: "8 ke
 const SLOW: L = { en: "Slow", es: "Lenta", pt: "Lenta", tr: "Yavaş", fr: "Lente", de: "Langsam", pl: "Wolno", it: "Lenta", nl: "Langzaam", sv: "Långsamt", ja: "ゆっくり", ko: "느리게" };
 const NORMAL: L = { en: "Normal", es: "Normal", pt: "Normal", tr: "Normal", fr: "Normale", de: "Normal", pl: "Normalnie", it: "Normale", nl: "Normaal", sv: "Normalt", ja: "ふつう", ko: "보통" };
 const FAST: L = { en: "Fast", es: "Rápida", pt: "Rápida", tr: "Hızlı", fr: "Rapide", de: "Schnell", pl: "Szybko", it: "Veloce", nl: "Snel", sv: "Snabbt", ja: "はやい", ko: "빠르게" };
+const ENDLESS: L = { en: "∞ Endless", es: "∞ Sin fin", pt: "∞ Sem fim", tr: "∞ Sonsuz", fr: "∞ Sans fin", de: "∞ Endlos", pl: "∞ Bez końca", it: "∞ Infinita", nl: "∞ Eindeloos", sv: "∞ Oändlig", ja: "∞ エンドレス", ko: "∞ 무한" };
 const STARS: L = { en: "★ Stars", es: "★ Estrellas", pt: "★ Estrelas", tr: "★ Yıldız", fr: "★ Étoiles", de: "★ Sterne", pl: "★ Gwiazdki", it: "★ Stelle", nl: "★ Sterren", sv: "★ Stjärnor", ja: "★ スター", ko: "★ 별" };
 /** River Crossing has no difficulty to pick: its boards are its level groups (tierOf: 1–2, 3–4, 5 and up). */
 const LEVELS = (from: number, to?: number): L => {
@@ -46,7 +47,8 @@ export const BOARD_TABS: Record<string, BoardTab[]> = {
   rivercrossing: [{ id: "easy", label: LEVELS(1, 2) }, { id: "medium", label: LEVELS(3, 4) }, { id: "hard", label: LEVELS(5) }, { id: "daily" }],
   // co-op games for two (17 Nov 2026): stars collected over all levels, the fastest escape (seconds, fewest first)
   heartstring: [{ id: "stars", label: STARS }],
-  towerdefense: [{ id: "stars", label: STARS }],
+  // Endless: the most waves held in one game, any map
+  towerdefense: [{ id: "stars", label: STARS }, { id: "endless", label: ENDLESS }],
   cindercove: [{ id: "stars", label: STARS }],
   huddleup: [{ id: "stars", label: STARS }],
   // Goo Squad: one board, the most of the mat your squad held in a run (no difficulty)
