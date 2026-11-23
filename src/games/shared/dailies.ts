@@ -18,6 +18,14 @@ export function todayKey(d = new Date()): string {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 }
 
+/** Daily number shown to players (#1 = launch day). The same as minesweeper/engine's, kept here so GameShell (on every
+ *  game page) doesn't pull Minesweeper's whole engine into the shared scripts. */
+export function dailyNumber(key = todayKey()): number {
+  const launch = Date.UTC(2026, 9, 30);
+  const [y, m, d] = key.split("-").map(Number);
+  return Math.floor((Date.UTC(y, m - 1, d) - launch) / 86400000) + 1;
+}
+
 export const DAILY_BITS = [
   "crossword",
   "sudoku",

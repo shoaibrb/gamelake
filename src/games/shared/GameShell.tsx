@@ -19,7 +19,7 @@ import {
 import type { Locale } from "@/lib/i18n";
 import ms from "../minesweeper/minesweeper.module.css";
 import { chrome } from "./gameStrings";
-import { dailyNumber } from "../minesweeper/engine";
+import { dailyNumber } from "./dailies";
 import type { Mood } from "./Mascot";
 import { HopFace } from "./HopFace";
 import { CoachHelp, type CoachInfo } from "./Coach";

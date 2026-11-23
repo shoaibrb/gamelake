@@ -23,7 +23,8 @@ import { lockLandscape, TurnSideways } from "../TurnSideways";
 import { MenuClose, useBlockGameKeys } from "../MenuClose";
 import { ROOMS, XMAS_FELT, type RoomId } from "./rooms";
 import { ROOM_STRINGS } from "./strings";
-import { tableTrack } from "./tunes";
+import type { MusicTrack } from "../sfx";
+import { lazyTrack } from "../lazyTrack";
 import r from "./room.module.css";
 import { TurnExit } from "../TurnExit";
 
@@ -69,12 +70,17 @@ type Mode = { id: string; label: string; daily?: boolean; done?: boolean };
 const SPECIAL = new Set(["online", "race", "2p"]);
 
 /** One track a table, made once. */
-const tracks = new Map<RoomId, ReturnType<typeof tableTrack>>();
+/** The tables' band (tunes.ts) is fetched when the first bar is due: music starts off, so pages don't carry it. */
+type Tunes = typeof import("./tunes");
+let tunes: Tunes | null = null;
+let tunesLoading: Promise<Tunes> | null = null;
+const loadTunes = () => (tunesLoading ??= import("./tunes").then((m) => (tunes = m)));
+const tracks = new Map<RoomId, MusicTrack>();
 const trackOf = (id: RoomId) => {
   let t = tracks.get(id);
   const tune = ROOMS[id].tune;
   if (!tune) return null;
-  if (!t) tracks.set(id, (t = tableTrack(tune)));
+  if (!t) tracks.set(id, (t = lazyTrack(() => tunes, loadTunes, (m) => m.tableTrack(tune), tune.gain, (60 / tune.bpm) * tune.meter)));
   return t;
 };
 

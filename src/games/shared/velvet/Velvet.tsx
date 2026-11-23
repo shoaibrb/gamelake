@@ -9,8 +9,10 @@ import { MenuClose } from "../MenuClose";
 import { useEffect, useMemo, type CSSProperties, type ReactNode } from "react";
 import type { Locale } from "@/lib/i18n";
 import type { EndParts } from "../GameShell";
-import { setMusicTrack, unlock } from "../sfx";
-import { romanceTrack } from "./romance";
+import { setMusicTrack, unlock, type MusicTrack } from "../sfx";
+import { lazyTrack } from "../lazyTrack";
+import type { RomanceSpec } from "./romance";
+import { loadRomance, romanceNow } from "./romanceLazy";
 import { velvetOf, type Motif, type VTheme } from "./themes";
 import { velvetSfx } from "./vsfx";
 import v from "./velvet.module.css";
@@ -35,14 +37,16 @@ const T: Record<Locale, { kicker: string; how: string; together: string; alone: 
   ko: { kicker: "둘이 하는 게임", how: "진행 방법", together: "함께 플레이", alone: "상대가 옆에 없나요?", aloneSub: "링크를 보내고 휴대폰 두 대로 함께해요" },
 };
 
-const tracks = new Map<string, ReturnType<typeof romanceTrack>>();
+const tracks = new Map<string, MusicTrack>();
+/** The band's code (romance.ts) comes when the first bar is due: music starts off, so pages don't carry it. */
+const track = (spec: RomanceSpec) => lazyTrack(romanceNow, loadRomance, (m) => m.romanceTrack(spec), spec.gain ?? 0.62, (60 / spec.bpm) * (spec.meter ?? 4));
 
 /** The game's theme, CSS variables, sound effects; plays its own track while the game is open. */
 /** A game's own Velvet track (for games that pause it while their own music plays, like Duet Rhythm's songs). */
 export function velvetTrackOf(id: string) {
   let tr = tracks.get(id);
   if (!tr) {
-    tr = romanceTrack(velvetOf(id).music);
+    tr = track(velvetOf(id).music);
     tracks.set(id, tr);
   }
   return tr;
@@ -61,11 +65,16 @@ export function useVelvet(id: string) {
     }
     let tr = tracks.get(id);
     if (!tr) {
-      tr = romanceTrack(theme.music);
+      tr = track(theme.music);
       tracks.set(id, tr);
     }
     setMusicTrack(tr);
-    return () => setMusicTrack(null);
+    // the soft sound effects use the band's voices: fetch them once the page has settled, after the first scripts
+    const idle = window.setTimeout(() => void loadRomance(), 1500);
+    return () => {
+      window.clearTimeout(idle);
+      setMusicTrack(null);
+    };
   }, [id, theme]);
   const style = useMemo(() => themeVars(theme), [theme]);
   /** For GameShell: `look={look} lookStyle={style}` (the end card and the online cards sit outside the game's root). */

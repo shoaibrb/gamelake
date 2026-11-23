@@ -1,5 +1,7 @@
 import type { MusicTrack } from "./sfx";
 import type { Quality, RomanceSpec } from "./velvet/romance";
+import { lazyTrack } from "./lazyTrack";
+import { loadRomance, romanceNow } from "./velvet/romanceLazy";
 
 /**
  * Every game's own music (Shoaib, 21 Nov 2026: "each game needs its own suitable unique music, not the standard GameLake one").
@@ -140,8 +142,6 @@ const SPECS: Record<string, S> = {
   okey: s("dusk", 50, 92, "nylon", "flute", "rim", { minor: true }),
 };
 
-let romance: typeof import("./velvet/romance") | null = null;
-let loading: Promise<unknown> | null = null;
 const made = new Map<string, MusicTrack>();
 
 /** The game's own track, or null when it has none here. The band's code is fetched when the first bar is due. */
@@ -152,17 +152,7 @@ export function gameTrack(id: string): MusicTrack | null {
   if (t) return t;
   const { p, ...rest } = spec;
   const full: RomanceSpec = { ...rest, prog: P[p], seed: [...id].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7) % 997 };
-  let real: MusicTrack | null = null;
-  t = {
-    gain: full.gain ?? 0.62,
-    play(a, at, out, bar, intensity) {
-      if (!real && romance) real = romance.romanceTrack(full);
-      if (real) return real.play(a, at, out, bar, intensity);
-      // first bar: a moment of silence while the band loads
-      loading ??= import("./velvet/romance").then((m) => (romance = m));
-      return (60 / full.bpm) * (full.meter ?? 4);
-    },
-  };
+  t = lazyTrack(romanceNow, loadRomance, (m) => m.romanceTrack(full), full.gain ?? 0.62, (60 / full.bpm) * (full.meter ?? 4));
   made.set(id, t);
   return t;
 }

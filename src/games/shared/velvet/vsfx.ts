@@ -4,7 +4,12 @@
  * end. They go through the shared output, so the sound switch mutes them, and through the same soft room as the music.
  */
 import { sfxOut } from "../sfx";
-import { swish, voice } from "./romance";
+import { loadRomance, romanceNow } from "./romanceLazy";
+
+type R = typeof import("./romance");
+// only called from inside `go`, which runs once the band's code is in
+const voice: R["voice"] = (...a) => romanceNow()!.voice(...a);
+const swish: R["swish"] = (...a) => romanceNow()!.swish(...a);
 
 const hz = (m: number) => 440 * Math.pow(2, (m - 69) / 12);
 
@@ -30,6 +35,8 @@ export function velvetSfx(key: number): VelvetSfx {
   const go = (fn: (a: AudioContext, out: AudioNode, t: number) => void) => {
     const o = sfxOut();
     if (!o) return;
+    // the band's voices arrive shortly after the page (useVelvet warms them); a sound asked for before that is skipped
+    if (!romanceNow()) return void loadRomance();
     fn(o.a, o.out, o.a.currentTime + 0.01);
   };
   const pluck = (a: AudioContext, out: AudioNode, m: number, t: number, v = 1) => {
