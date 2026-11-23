@@ -158,9 +158,9 @@ export function GameView({ locale, game, variant }: { locale: Locale; game: Game
   return (
     <SiteShell locale={locale} alternates={alternates} compact>
       <main className={s.main}>
-        <div className={s.gameLayout} data-game-layout>
+        <div className={s.gameLayout} data-game-layout data-dnd-col>
           <div className={s.gameMain}>
-            <Link href={localePath(locale)} className={s.back}>
+            <Link href={localePath(locale)} className={s.back} data-dnd-hide="">
               <svg
                 width="16"
                 height="16"

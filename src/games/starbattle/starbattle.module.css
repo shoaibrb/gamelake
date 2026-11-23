@@ -16,7 +16,7 @@
   display: flex;
   flex-direction: column;
   width: 100%;
-  min-height: clamp(600px, calc(100svh - 190px), 860px);
+  min-height: clamp(600px, calc(100svh - 190px + var(--gl-dnd-gain, 0px)), 860px);
   box-sizing: border-box;
   color: var(--sb-ink);
   background: radial-gradient(90% 55% at 50% 0%, #1c2440 0%, #11152a 45%, var(--sb-night) 100%);

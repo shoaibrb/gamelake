@@ -22,7 +22,7 @@
   display: block;
   width: 100%;
   aspect-ratio: 1;
-  max-height: min(600px, max(320px, calc(100dvh - 350px)));
+  max-height: min(600px, max(320px, calc(100dvh - 350px + var(--gl-dnd-gain, 0px))));
   touch-action: none;
 }
 .startHint {
@@ -145,7 +145,7 @@
 
 @media (max-width: 640px) {
   .field {
-    width: min(100%, max(320px, calc(100dvh - 320px)));
+    width: min(100%, max(320px, calc(100dvh - 320px + var(--gl-dnd-gain, 0px))));
   }
 }
 

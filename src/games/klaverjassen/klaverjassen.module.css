@@ -849,7 +849,7 @@
 }
 /* the table IS the frame (GameShell edge): in full screen it fills the room under the bar */
 :global(html.gl-full) .wrap {
-  min-height: var(--gl-avail-h, calc(100dvh - 120px));
+  min-height: var(--gl-avail-h, calc(100dvh - 120px + var(--gl-dnd-gain, 0px)));
 }
 .wrap .tableGrid {
   flex: 1;

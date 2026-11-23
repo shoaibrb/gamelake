@@ -3,7 +3,7 @@
   position: relative;
   z-index: 1;
   width: 100%;
-  height: clamp(500px, calc(100dvh - 210px), 920px);
+  height: clamp(500px, calc(100dvh - 210px + var(--gl-dnd-gain, 0px)), 920px);
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -17,7 +17,7 @@
 /* a phone's page: the header, the back row and the room's two-row bar sit above the table */
 @media (max-width: 640px) {
   .frame {
-    height: clamp(460px, calc(100svh - 300px), 760px);
+    height: clamp(460px, calc(100svh - 300px + var(--gl-dnd-gain, 0px)), 760px);
   }
 }
 :global(html.gl-full) [data-room-table] .frame {

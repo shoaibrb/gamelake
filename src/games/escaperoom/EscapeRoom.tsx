@@ -1341,7 +1341,7 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
         style={isFull && !covering && fullH ? { height: fullH } : undefined}
       >
         {!playing && (
-          <header className={e.head}>
+          <header className={e.head} data-gl-bar>
             {mode !== "files" && (
               <button
                 type="button"

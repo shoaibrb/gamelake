@@ -1084,7 +1084,7 @@ export function Hopsketch({ locale, xmas = false }: { locale: Locale; xmas?: boo
       below={online && !ctl.full ? <OnlineBar table={table} locale={locale} showTurn={false} /> : undefined}
     >
       <div {...ctl.rootProps} className={`${cz.root} ${s.root}`}>
-        <header className={s.bar}>
+        <header className={s.bar} data-gl-bar>
           <button type="button" className={s.btn} onClick={atStart ? toMenu : menuPeek.open} aria-label={czs.menu} title={czs.menu}>
             <CzIcon d={ICONS.menu} />
           </button>

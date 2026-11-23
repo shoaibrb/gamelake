@@ -404,7 +404,7 @@ export function WordHive({ locale }: { locale: Locale }) {
   const shownWords = showAll ? found : found.slice(0, 8);
 
   const bar = (
-    <div className={s.bar}>
+    <div className={s.bar} data-gl-bar>
       <button type="button" className={s.iconBtn} onClick={phase === "play" ? peek.open : undefined} aria-label={t.menu} disabled={phase !== "play"}>
         {icon(<path d="M4 7h16M4 12h16M4 17h16" />)}
       </button>

@@ -3,7 +3,7 @@
   position: relative;
   z-index: 1;
   touch-action: none;
-  width: min(100%, 600px, max(300px, calc(100dvh - 400px)));
+  width: min(100%, 600px, max(300px, calc(100dvh - 400px + var(--gl-dnd-gain, 0px))));
   min-width: min(100%, 280px);
   margin: 0 auto;
 }
@@ -24,7 +24,7 @@
     display: none;
   }
   .field {
-    width: min(100%, 680px, max(320px, calc(100dvh - 230px)));
+    width: min(100%, 680px, max(320px, calc(100dvh - 230px + var(--gl-dnd-gain, 0px))));
   }
 }
 .plain {
@@ -118,7 +118,7 @@
     grid-area: down;
   }
   .field {
-    width: min(100%, max(320px, calc(100dvh - 440px)));
+    width: min(100%, max(320px, calc(100dvh - 440px + var(--gl-dnd-gain, 0px))));
   }
 }
 @media (min-width: 641px) {

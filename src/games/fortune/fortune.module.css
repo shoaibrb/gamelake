@@ -6,7 +6,7 @@
   z-index: 1;
   box-sizing: border-box;
   width: 100%;
-  min-height: clamp(560px, calc(100svh - 230px), 860px);
+  min-height: clamp(560px, calc(100svh - 230px + var(--gl-dnd-gain, 0px)), 860px);
   display: flex;
   padding: clamp(14px, 3cqi, 40px);
   border-radius: inherit;
@@ -19,12 +19,12 @@
     linear-gradient(170deg, #f3e3cc 0%, #e9d1b2 60%, #dcbf98 100%);
 }
 :global(html.gl-full) .root {
-  min-height: var(--gl-avail-h, calc(100dvh - 120px));
+  min-height: var(--gl-avail-h, calc(100dvh - 120px + var(--gl-dnd-gain, 0px)));
   /* the desk runs to the screen's edges, the paper stays clear of the notch and the home bar */
   padding-left: max(clamp(14px, 3cqi, 40px), env(safe-area-inset-left));
   padding-right: max(clamp(14px, 3cqi, 40px), env(safe-area-inset-right));
   padding-bottom: max(clamp(14px, 3cqi, 40px), env(safe-area-inset-bottom));
-  height: var(--gl-avail-h, calc(100dvh - 120px));
+  height: var(--gl-avail-h, calc(100dvh - 120px + var(--gl-dnd-gain, 0px)));
   overflow-y: auto;
 }
 .stat {

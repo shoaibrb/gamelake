@@ -10,7 +10,7 @@
   width: 100%;
   /* a fixed height, so the arena's size never depends on what it draws: on the page the window less the site's header,
      the frame's bar (and on phones the tab bar); in full screen exactly the room under the bar */
-  height: clamp(480px, calc(100svh - 170px), 860px);
+  height: clamp(480px, calc(100svh - 170px + var(--gl-dnd-gain, 0px)), 860px);
   box-sizing: border-box;
   padding: 4px 0 calc(6px + env(safe-area-inset-bottom, 0px));
   overflow: hidden;
@@ -327,7 +327,7 @@
 /* phones (narrow and upright): the page's tab bar covers the bottom, so the hall ends above it */
 @media (max-width: 559px) {
   .hall {
-    height: clamp(460px, calc(100svh - 210px), 760px);
+    height: clamp(460px, calc(100svh - 210px + var(--gl-dnd-gain, 0px)), 760px);
   }
 }
 :global(html.gl-full) .hall {

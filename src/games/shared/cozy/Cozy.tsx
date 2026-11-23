@@ -139,7 +139,7 @@ export function CozyBar({
 }) {
   const t = COZY[locale];
   return (
-    <header className={cz.bar}>
+    <header className={cz.bar} data-gl-bar>
       <div className={cz.brand}>
         {onMenu ? (
           <button type="button" className={cz.tool} onClick={onMenu} aria-label={t.menu} title={t.menu}>

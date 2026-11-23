@@ -56,7 +56,7 @@
 /* phones' page view: the site's tab bar covers the bottom of the page, so the game ends above it (Play stays in sight) */
 @media (max-width: 560px) and (pointer: coarse) {
   .root.root {
-    height: clamp(520px, calc(100svh - 216px), 900px);
+    height: clamp(520px, calc(100svh - 216px + var(--gl-dnd-gain, 0px)), 900px);
   }
 }
 /* full screen: corner to corner. The course runs under the notch and the home bar; the bar keeps its buttons clear of them with a

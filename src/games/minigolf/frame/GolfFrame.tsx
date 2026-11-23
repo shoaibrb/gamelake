@@ -51,7 +51,7 @@ export function GolfBar({
 }) {
   const czs = COZY[locale];
   return (
-    <header className={g.bar}>
+    <header className={g.bar} data-gl-bar>
       {onMenu ? (
         <button type="button" className={g.btn} onClick={onMenu} aria-label={czs.menu} title={czs.menu}>
           <Icon d={ICONS.menu} />

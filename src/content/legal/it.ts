@@ -45,7 +45,7 @@ const it: LegalSet = {
   privacy: {
     title: "Informativa sulla privacy",
     description: "Cosa conserva GameLake sul tuo dispositivo e sui nostri server, perché e per quanto tempo, le tue scelte e i tuoi diritti, e come cancellarlo.",
-    updated: "2026-11-21",
+    updated: "2026-11-23",
     sections: [
       {
         heading: "In breve",
@@ -60,7 +60,7 @@ const it: LegalSet = {
       {
         heading: "Cosa viene salvato sul tuo dispositivo",
         body: [
-          "Per far funzionare i giochi, conserviamo alcune cose nella memoria locale del tuo browser: i progressi e le partite salvate, le impostazioni come l’audio, il tuo livello, gli XP e i premi che usi e, dopo aver finito una partita, una chiave di sessione casuale che collega questo dispositivo al tuo giocatore ospite o al tuo account.",
+          "Per far funzionare i giochi, conserviamo alcune cose nella memoria locale del tuo browser: i progressi e le partite salvate, le impostazioni come l’audio o l’intestazione nascosta nelle pagine dei giochi, il tuo livello, gli XP e i premi che usi e, dopo aver finito una partita, una chiave di sessione casuale che collega questo dispositivo al tuo giocatore ospite o al tuo account.",
           "Finché una scheda è aperta, conserva anche un breve segnaposto dei dati più recenti ricevuti dal nostro database, così le pagine che apri dopo mostrano i tuoi punteggi e le tue impostazioni più recenti. Non contiene nulla su di te e viene cancellato quando chiudi la scheda.",
           "Tutto questo resta sul tuo dispositivo. Puoi rimuoverlo in qualsiasi momento cancellando i dati di questo sito nel browser.",
         ],

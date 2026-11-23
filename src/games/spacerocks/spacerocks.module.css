@@ -7,7 +7,7 @@
   -webkit-user-select: none;
   -webkit-touch-callout: none;
   /* the square sky fills the table: no border, ring, radius or padding of its own */
-  width: min(100%, 640px, max(360px, calc(100dvh - 260px)));
+  width: min(100%, 640px, max(360px, calc(100dvh - 260px + var(--gl-dnd-gain, 0px))));
   margin: 0 auto;
   overflow: hidden;
   cursor: crosshair;

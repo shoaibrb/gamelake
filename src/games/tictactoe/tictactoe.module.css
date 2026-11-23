@@ -3,7 +3,7 @@
 .board {
   position: relative;
   z-index: 1;
-  width: min(100%, 460px, max(300px, calc(100dvh - 380px)));
+  width: min(100%, 460px, max(300px, calc(100dvh - 380px + var(--gl-dnd-gain, 0px))));
   aspect-ratio: 1;
   margin: 8px auto 18px;
   box-sizing: border-box;
@@ -141,7 +141,7 @@
 }
 @media (max-width: 640px) {
   .board {
-    width: min(100%, max(300px, calc(100dvh - 400px)));
+    width: min(100%, max(300px, calc(100dvh - 400px + var(--gl-dnd-gain, 0px))));
   }
 }
 :global(html.gl-full) [data-room-table] .board {

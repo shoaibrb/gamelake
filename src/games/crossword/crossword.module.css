@@ -53,7 +53,7 @@
   display: grid;
   grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
   gap: 1px;
-  width: min(100%, calc(var(--cols) * min(58px, max(40px, (100dvh - 560px) / var(--rows)))));
+  width: min(100%, calc(var(--cols) * min(58px, max(40px, (100dvh - 560px + var(--gl-dnd-gain, 0px)) / var(--rows)))));
   min-width: min(100%, calc(var(--cols) * 30px));
   margin: 0 auto;
   padding: 1px;
@@ -291,7 +291,7 @@
     display: none;
   }
   .board {
-    width: min(100%, calc(var(--cols) * max(32px, min(50px, (100dvh - 640px) / var(--rows)))));
+    width: min(100%, calc(var(--cols) * max(32px, min(50px, (100dvh - 640px + var(--gl-dnd-gain, 0px)) / var(--rows)))));
     min-width: 0;
   }
   .paper {
@@ -360,7 +360,7 @@
 /* the grid takes the room the page gives it (it used to stop at 58 px a square, small in a big table) */
 @media (min-width: 641px) {
   :global(html:not(.gl-full)) .desk:not(.val) .board {
-    width: min(100%, calc(var(--cols) * min(76px, max(40px, (100dvh - 330px) / var(--rows)))));
+    width: min(100%, calc(var(--cols) * min(76px, max(40px, (100dvh - 330px + var(--gl-dnd-gain, 0px)) / var(--rows)))));
   }
 }
 

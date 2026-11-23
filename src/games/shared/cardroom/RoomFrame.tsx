@@ -267,7 +267,7 @@ export function RoomFrame({
 
   return (
     <div {...ctl.rootProps} className={r.room} data-room={room.id}>
-      <header className={r.bar}>
+      <header className={r.bar} data-gl-bar>
         <div className={r.brand}>
           <button type="button" className={r.tool} onClick={() => {
               setFromMenu(true);

@@ -3,7 +3,7 @@
 .wrap {
   position: relative;
   z-index: 1;
-  width: min(100%, 620px, max(300px, calc((100dvh - 430px) * 0.896)));
+  width: min(100%, 620px, max(300px, calc((100dvh - 430px + var(--gl-dnd-gain, 0px)) * 0.896)));
   margin: 0 auto;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;

@@ -3161,3 +3161,33 @@ Phones (≤620 px, 21 Nov 2026: 21 of 23 phone visits quit) show Play online and
 Case files card (18 Nov 2026, Shoaib picked A of three on the canvas https://claude.ai/artifact/G9JyTuL8ychESnPfKZVfrK): ONE case open
 (`picked`, opening on the first case this browser hasn't solved) with a shelf of cover tiles under it (`.shelf`/`.tile`, ✓ and stars
 for solved ones, scrolls sideways), so more cases never make the page taller; phones drop the steps list and show a 16:9 picture.
+## Distraction-free game pages (23 Nov 2026)
+Shoaib approved the phone mockup ("Global DND mode for games") and picked "both bars": on touch screens of phone/tablet size
+(`DND_MEDIA` in `src/lib/dnd.ts`, the same query in site.module.css and globals.css) an eye-off button in the game page's header
+(`DndHide`) hides the site header, the Back pill AND the game's own toolbar; a small tab in the top-right corner (`DndTab`) brings
+them back. The choice is kept for every game (`gl-dnd`, privacy page in 12 languages) and set before the first paint by `dndScript`
+(RootHtml), so nothing flashes.
+- No jitter: the header and pill leave the flow in ONE step (`html[data-dnd="1"]`), `setDnd` slides the game's column
+  (`data-dnd-col` on GameView's layout) and whatever sat under the game's toolbar with the `translate` property (never `transform`,
+  so a game's own transform is untouched; never animate height/margin), then fires `gl-relayout` + `resize` ONCE when the slide
+  ends. `data-dnd-anim` (an attribute, NOT a class: games re-measure on <html> class changes) is set while it slides; a second tap
+  finishes the running slide before measuring.
+- The game's toolbar: frames mark their top bar `data-gl-bar` (CozyBar, RoomFrame, VelvetFrame, GolfBar, Hopsketch, Hangman,
+  Gomoku's footer bar, Star Battle, Tangram, Word Hive, Fruit Merge, Escape Room's case-files bar). It hides on the PAGE only:
+  full screen always keeps it (its exit button lives there; the tab isn't shown in full screen or the app). A new own-frame game puts
+  `data-gl-bar` on its bar unless the bar holds something you need to play (Escape Room's in-room bar keeps the clock and solo room
+  switch, so it isn't marked). Games whose buttons float over the field (Rooftop Scramble, Pool, Penalty, Ragdoll Ruckus) have no bar:
+  only the site header goes.
+- Weight: the buttons are plain server HTML; PlayerFrame listens for `data-dnd-btn` taps and loads dnd.ts with `import()` (warmed
+  2.5 s after load), so game pages' first scripts don't grow.
+- The tab lives in a 30 px strip above the game (+ the safe area), never over it, so it can't cover a game button or eat a tap.
+  Games still showing the site's round full-screen switch drop 14 px in the mode so it clears the strip.
+- The freed room goes to the GAME, not the text below it: every page-view formula that subtracts the page's chrome
+  (`100svh - 190px`, `100dvh - 330px` …, 120 px or more) adds `+ var(--gl-dnd-gain, 0px)` (97 formulas in 55 game CSS files +
+  gameLoading). `--gl-dnd-gain` is set on <html> only in the mode and never in full screen: 80 px on phones (the frames then end
+  just above the tab bar instead of 25 px under it, so Play is never hidden), 123 px on wider touch screens. A NEW game whose CSS
+  sizes its page view from the window's height adds the same term. Width-bound boards on upright phones (chess, card tables) move
+  up without growing (nothing stretches).
+- Test: `/home/claude/qa/sweep.py <port> <out.json> <profiles> [slugs]` (profiles redmi-p, redmi-l, ip13-p, ip13-l, se-l, tab-p;
+  every game page: hide/show, no unexpected layout shift, no sideways scroll, tab outside the game, canvases as sharp as before,
+  back exactly where it was, 10 fast toggles, remembered at first paint) and `look.py <profile> <slugs>` (screenshots off/mid/on).

@@ -96,7 +96,7 @@ export function VelvetFrame({
   const menu = isOnline(mode) ? null : canPeek ? () => setPeeking(true) : (spec.onMenu ?? (() => onMode(mode)));
   return (
     <div className={f.frame} {...ctl.rootProps}>
-      <header className={f.bar}>
+      <header className={f.bar} data-gl-bar>
         {menu && (
           <button type="button" className={cz.tool} onClick={menu} aria-label={t.menu} title={t.menu}>
             <Icon d={ICONS.menu} />

@@ -261,7 +261,7 @@
 .inline {
   position: relative;
   width: 100%;
-  height: clamp(540px, calc(100svh - 150px), 880px);
+  height: clamp(540px, calc(100svh - 150px + var(--gl-dnd-gain, 0px)), 880px);
 }
 .stage .top {
   grid-area: top;

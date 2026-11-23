@@ -662,7 +662,7 @@ export function Gomoku({ locale }: { locale: Locale }) {
         data-gl-whole={fullScreen || undefined}
         style={fullScreen && fullH ? { height: fullH } : undefined}
       >
-        <div className={s.bar} role="toolbar" aria-label={gameName(locale)}>
+        <div className={s.bar} data-gl-bar role="toolbar" aria-label={gameName(locale)}>
           <button
             type="button"
             className={s.barBtn}

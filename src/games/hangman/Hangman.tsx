@@ -1034,7 +1034,7 @@ export function Hangman({ locale }: { locale: Locale }) {
   );
 
   const bar = (
-    <header className={s.bar}>
+    <header className={s.bar} data-gl-bar>
       <div className={s.brand}>
         <span className={s.title}>{TITLE[locale]}</span>
         {phase === "play" && (

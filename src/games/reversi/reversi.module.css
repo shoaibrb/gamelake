@@ -2,7 +2,7 @@
 .wrap {
   position: relative;
   z-index: 1;
-  width: min(100%, 760px, max(320px, calc(100dvh - 300px)));
+  width: min(100%, 760px, max(320px, calc(100dvh - 300px + var(--gl-dnd-gain, 0px))));
   margin: 4px auto;
 }
 .board {
@@ -233,7 +233,7 @@
 
 @media (max-width: 640px) {
   .wrap {
-    width: min(100%, max(320px, calc(100dvh - 400px)));
+    width: min(100%, max(320px, calc(100dvh - 400px + var(--gl-dnd-gain, 0px))));
   }
   .board {
     border-radius: 14px;

@@ -709,7 +709,7 @@ button.row:focus-visible {
     grid-area: sheet;
   }
   .tray {
-    height: clamp(200px, calc(100dvh - 590px), 260px);
+    height: clamp(200px, calc(100dvh - 590px + var(--gl-dnd-gain, 0px)), 260px);
   }
   .ptotal {
     font-size: 22px;

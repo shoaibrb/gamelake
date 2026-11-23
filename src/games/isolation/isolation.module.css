@@ -29,12 +29,12 @@
   width: var(--bw);
 }
 .layout {
-  --bw: min(100cqw, 690px, max(300px, calc(100dvh - 330px)));
+  --bw: min(100cqw, 690px, max(300px, calc(100dvh - 330px + var(--gl-dnd-gain, 0px))));
 }
 /* wide frames: the plates stand beside the board (the other side left, you right) */
 @container (min-width: 760px) {
   .layout {
-    --bw: min(calc(100cqw - 460px), 690px, max(340px, calc(100dvh - 250px)));
+    --bw: min(calc(100cqw - 460px), 690px, max(340px, calc(100dvh - 250px + var(--gl-dnd-gain, 0px))));
     grid-template-columns: 200px var(--bw) 200px;
     justify-content: center;
     align-items: center;
