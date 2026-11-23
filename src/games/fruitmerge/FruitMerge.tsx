@@ -19,6 +19,7 @@ import { drawFruit, FRUIT_COLOURS } from "./draw";
 import { fmStrings } from "./strings";
 import s from "./fruitmerge.module.css";
 import { TurnExit } from "../shared/TurnExit";
+import { useTurnHeld } from "../shared/turnHold";
 
 type Mode = "solo" | "daily";
 type Phase = "menu" | "play";
@@ -88,6 +89,7 @@ export function FruitMerge({ locale }: { locale: Locale }) {
   const [danger, setDanger] = useState(false);
   const full = useFull();
   const { touch, sideways } = useSideways();
+  const turnHeld = useTurnHeld();
   const rootRef = useRef<HTMLDivElement>(null);
   const fullH = useFullHeight(rootRef, full);
   const stage = useRef<HTMLDivElement>(null);
@@ -517,7 +519,7 @@ export function FruitMerge({ locale }: { locale: Locale }) {
           </div>
         )}
       </div>
-      {sideways &&
+      {sideways && !turnHeld &&
         createPortal(
           <div className={s.turnCard} role="dialog" aria-label={t.turnTitle}>
             <svg viewBox="0 0 24 24" className={s.turnIcon} aria-hidden="true">

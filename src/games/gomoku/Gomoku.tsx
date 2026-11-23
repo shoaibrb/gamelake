@@ -45,6 +45,7 @@ import {
 import { gomokuStrings } from "./strings";
 import s from "./gomoku.module.css";
 import { TurnExit } from "../shared/TurnExit";
+import { useTurnHeld } from "../shared/turnHold";
 
 const INK = "#1d1a16";
 const VERMILION = "#c2352b";
@@ -77,6 +78,7 @@ export function Gomoku({ locale }: { locale: Locale }) {
   };
   /** Phones play upright, like Pool: a touch screen on its side gets a card asking to turn it back. */
   const [sideways, setSideways] = useState(false);
+  const turnHeld = useTurnHeld();
   useEffect(() => {
     const mq = window.matchMedia(
       "(pointer: coarse) and (orientation: landscape) and (max-height: 560px)",
@@ -868,7 +870,7 @@ export function Gomoku({ locale }: { locale: Locale }) {
         )}
       </div>
       {/* over the whole screen (a portal: the shell's fit box is transformed, which would trap a fixed layer) */}
-      {sideways &&
+      {sideways && !turnHeld &&
         createPortal(
           <div className={s.turnCard} role="dialog" aria-label={g.turnTitle}>
             <svg

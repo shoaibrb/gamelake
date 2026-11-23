@@ -1,6 +1,7 @@
 "use client";
 
 import { gameName } from "@/lib/gameNames";
+import { HOLD_EVENT } from "../shared/turnHold";
 import {
   useCallback,
   useEffect,
@@ -970,11 +971,15 @@ export function AirHockey({ locale }: { locale: Locale }) {
 
   // pause when the tab is hidden
   useEffect(() => {
-    const onVis = () => {
-      if (document.hidden && g.current.status === "playing") pause();
+    const onVis = (e?: Event) => {
+      if ((document.hidden || e?.type === HOLD_EVENT) && g.current.status === "playing") pause();
     };
     document.addEventListener("visibilitychange", onVis);
-    return () => document.removeEventListener("visibilitychange", onVis);
+    window.addEventListener(HOLD_EVENT, onVis);
+    return () => {
+      document.removeEventListener("visibilitychange", onVis);
+      window.removeEventListener(HOLD_EVENT, onVis);
+    };
   }, [pause]);
 
   // test hook: only when a test sets window.__GL_TEST__ before the page loads

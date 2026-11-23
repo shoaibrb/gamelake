@@ -50,6 +50,7 @@ import { GOJUON, romaji } from "../shared/kana";
 import { allWords, categoryWords, dailyList, playCategories, type Category } from "./words";
 import s from "./hangman.module.css";
 import { TurnExit } from "../shared/TurnExit";
+import { useTurnHeld } from "../shared/turnHold";
 
 /** Japanese keys: the plain kana of the gojūon table (voiced and small kana are guessed with them). */
 const HIRAGANA_KEYS = GOJUON.flat().filter(Boolean);
@@ -261,6 +262,7 @@ export function Hangman({ locale }: { locale: Locale }) {
   const [fresh, setFresh] = useState<number[]>([]);
   const full = useFull();
   const { touch, sideways } = useSideways();
+  const turnHeld = useTurnHeld();
   // full screen is edge to edge (Shoaib, 18 Nov: "inside the navy container"): the shell stops scaling us (data-gl-whole)
   // and the game takes exactly the stage's height, which is the whole screen
   const rootRef = useRef<HTMLDivElement>(null);
@@ -1405,7 +1407,7 @@ export function Hangman({ locale }: { locale: Locale }) {
             panel
           )}
         </div>
-        {sideways && (
+        {sideways && !turnHeld && (
           <div className={s.turn} role="dialog" aria-label={u.turnTitle}>
             <svg viewBox="0 0 64 64" width="72" height="72" aria-hidden="true" className={s.turnIcon}>
               <rect x="20" y="8" width="24" height="44" rx="5" fill="none" stroke="currentColor" strokeWidth="3" />

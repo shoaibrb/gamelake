@@ -1,6 +1,7 @@
 "use client";
 
 import { a11yStrings } from "@/games/shared/a11yStrings";
+import { HOLD_EVENT } from "../shared/turnHold";
 import { gameName } from "@/lib/gameNames";
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import type { Locale } from "@/lib/i18n";
@@ -469,14 +470,18 @@ export function Snake({ locale }: { locale: Locale }) {
 
   // pause when the tab is hidden
   useEffect(() => {
-    const onVis = () => {
-      if (document.hidden && g.current.status === "playing") {
+    const onVis = (e?: Event) => {
+      if ((document.hidden || e?.type === HOLD_EVENT) && g.current.status === "playing") {
         g.current.status = "paused";
         setStatus("paused");
       }
     };
     document.addEventListener("visibilitychange", onVis);
-    return () => document.removeEventListener("visibilitychange", onVis);
+    window.addEventListener(HOLD_EVENT, onVis);
+    return () => {
+      document.removeEventListener("visibilitychange", onVis);
+      window.removeEventListener(HOLD_EVENT, onVis);
+    };
   }, []);
 
   const onDown = (e: React.PointerEvent) => {

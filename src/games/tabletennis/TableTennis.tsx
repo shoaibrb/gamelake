@@ -7,6 +7,7 @@
  * The arcade game (Ping Pong, with 2 players and online) is a separate game in ../pingpong.
  */
 import { useCallback, useEffect, useRef, useState, type PointerEvent as RPointerEvent } from "react";
+import { HOLD_EVENT } from "../shared/turnHold";
 import type { Locale } from "@/lib/i18n";
 import { useBoxSize } from "../shared/cozy/Cozy";
 import { GameShell, type EndCard } from "../shared/GameShell";
@@ -744,11 +745,15 @@ export function TableTennis({ locale, start = "tt-medium" }: { locale: Locale; s
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   useEffect(() => {
-    const onVis = () => {
-      if (document.hidden && g.current.status === "playing") setStat("paused");
+    const onVis = (e?: Event) => {
+      if ((document.hidden || e?.type === HOLD_EVENT) && g.current.status === "playing") setStat("paused");
     };
     document.addEventListener("visibilitychange", onVis);
-    return () => document.removeEventListener("visibilitychange", onVis);
+    window.addEventListener(HOLD_EVENT, onVis);
+    return () => {
+      document.removeEventListener("visibilitychange", onVis);
+      window.removeEventListener(HOLD_EVENT, onVis);
+    };
   }, []);
 
   // test hook

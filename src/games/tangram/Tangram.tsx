@@ -20,6 +20,7 @@ import puzzles from "./puzzles.json";
 import { tgStrings } from "./strings";
 import s from "./tangram.module.css";
 import { TurnExit } from "../shared/TurnExit";
+import { useTurnHeld } from "../shared/turnHold";
 
 type Level = "easy" | "medium" | "hard";
 type Mode = Level | "daily";
@@ -142,6 +143,7 @@ export function Tangram({ locale }: { locale: Locale }) {
   const full = useFull();
   const boxVars = useBoxVars();
   const { touch, sideways } = useSideways();
+  const turnHeld = useTurnHeld();
   const rootRef = useRef<HTMLDivElement>(null);
   const fullH = useFullHeight(rootRef, full);
   const stage = useRef<HTMLDivElement>(null);
@@ -623,7 +625,7 @@ export function Tangram({ locale }: { locale: Locale }) {
         )}
         <Particles ref={particles} />
       </div>
-      {sideways &&
+      {sideways && !turnHeld &&
         createPortal(
           <div className={s.turnCard} role="dialog" aria-label={t.turnTitle}>
             <svg viewBox="0 0 24 24" className={s.turnIcon} aria-hidden="true">

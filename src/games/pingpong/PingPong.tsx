@@ -8,6 +8,7 @@ import {
   type PointerEvent as RPointerEvent,
 } from "react";
 import type { Locale } from "@/lib/i18n";
+import { HOLD_EVENT } from "../shared/turnHold";
 import { useTableSize } from "../cards/useTableSize";
 import { GameShell, type EndCard } from "../shared/GameShell";
 import { gameName } from "@/lib/gameNames";
@@ -1002,13 +1003,17 @@ function Classic({ locale, start }: { locale: Locale; start: Mode }) {
 
   // pause when the tab is hidden
   useEffect(() => {
-    const onVis = () => {
+    const onVis = (e?: Event) => {
       const gg = g.current;
-      if (document.hidden && gg.status === "playing" && gg.mode !== "online")
+      if ((document.hidden || e?.type === HOLD_EVENT) && gg.status === "playing" && gg.mode !== "online")
         setStat("paused");
     };
     document.addEventListener("visibilitychange", onVis);
-    return () => document.removeEventListener("visibilitychange", onVis);
+    window.addEventListener(HOLD_EVENT, onVis);
+    return () => {
+      document.removeEventListener("visibilitychange", onVis);
+      window.removeEventListener(HOLD_EVENT, onVis);
+    };
   }, []);
 
   // test hook: only when a test sets window.__GL_TEST__ before the page loads

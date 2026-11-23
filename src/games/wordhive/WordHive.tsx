@@ -21,6 +21,7 @@ import { DONE_RANK, RANKS, dailyIndex, hint, hiveOf, isPangram, judge, minLen, n
 import { whStrings } from "./strings";
 import s from "./wordhive.module.css";
 import { TurnExit } from "../shared/TurnExit";
+import { useTurnHeld } from "../shared/turnHold";
 
 type Mode = "daily" | "solo";
 type Phase = "menu" | "play";
@@ -86,6 +87,7 @@ export function WordHive({ locale }: { locale: Locale }) {
   const [shake, setShake] = useState(false);
   const full = useFull();
   const { touch, sideways } = useSideways();
+  const turnHeld = useTurnHeld();
   const rootRef = useRef<HTMLDivElement>(null);
   const fullH = useFullHeight(rootRef, full);
   const stage = useRef<HTMLDivElement>(null);
@@ -556,7 +558,7 @@ export function WordHive({ locale }: { locale: Locale }) {
         )}
         <Particles ref={particles} />
       </div>
-      {sideways &&
+      {sideways && !turnHeld &&
         createPortal(
           <div className={s.turnCard} role="dialog" aria-label={t.turnTitle}>
             <svg viewBox="0 0 24 24" className={s.turnIcon} aria-hidden="true">

@@ -4,6 +4,7 @@ import type { CSSProperties } from "react";
 import { createPortal } from "react-dom";
 import type { Locale } from "@/lib/i18n";
 import { TurnExit } from "./TurnExit";
+import { useTurnHeld } from "./turnHold";
 import s from "./turnSideways.module.css";
 
 /**
@@ -30,7 +31,8 @@ const T: Record<Locale, { title: string; waits: (g: string) => string; live: str
 export type SidewaysLook = { bg: string; ink: string; card: string; line: string; font?: string };
 
 export function TurnSideways({ locale, name, waits, look }: { locale: Locale; name: string; waits: boolean; look: SidewaysLook }) {
-  if (typeof document === "undefined") return null;
+  const held = useTurnHeld();
+  if (typeof document === "undefined" || held) return null;
   const t = T[locale] ?? T.en;
   const style = { "--sw-bg": look.bg, "--sw-ink": look.ink, "--sw-card": look.card, "--sw-line": look.line, "--sw-font": look.font ?? "inherit" } as CSSProperties;
   return createPortal(

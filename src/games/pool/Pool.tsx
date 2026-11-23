@@ -34,6 +34,7 @@ import { clack, cueHit, pocketDrop, poolSound, thump, unlockAudio } from "./audi
 import { pct, useLoadProgress } from "../shared/loadProgress";
 import s from "./pool.module.css";
 import { TurnExit } from "../shared/TurnExit";
+import { useTurnHeld } from "../shared/turnHold";
 
 type Mode = { kind: "bot"; level: Level } | { kind: "two" } | { kind: "online" };
 /** What the table sends (tables/src/plugins/pool.ts): the match, a shot counter and the last shot with the match before it. */
@@ -1033,6 +1034,7 @@ export default function Pool({ locale = "en" }: { locale?: Locale }) {
   const [touch, setTouch] = useState(false);
   useEffect(() => setTouch(window.matchMedia("(pointer: coarse)").matches), []);
   const sideways = land && touch;
+  const turnHeld = useTurnHeld();
 
   const share = async () => {
     const text = hud.winner === 0 && mode.kind === "bot" ? t.shareWin : t.shareText;
@@ -1355,7 +1357,7 @@ export default function Pool({ locale = "en" }: { locale?: Locale }) {
         </div>
       )}
 
-      {sideways && (
+      {sideways && !turnHeld && (
         <div className={s.turn} role="dialog" aria-label={t.turnTitle}>
           <svg viewBox="0 0 64 64" width="72" height="72" aria-hidden="true" className={s.turnIcon}>
             <rect x="20" y="8" width="24" height="44" rx="5" fill="none" stroke="currentColor" strokeWidth="3" />

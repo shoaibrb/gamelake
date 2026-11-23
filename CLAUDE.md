@@ -1441,8 +1441,11 @@ asks for full screen first (iPhones have no browser full screen; the page view c
 
 Way out of the turn cards (23 Nov 2026, Shoaib: someone leaving got stuck behind "turn your phone" until they turned it): every
 turn card (Upright, TurnSideways, RoomFrame's, and the own cards of Pool, Gomoku, Hangman, Star Battle, Word Hive, Tangram, Fruit
-Merge) carries `<TurnExit locale />` (`src/games/shared/TurnExit.tsx`, 12 locales): leaves full screen and goes back (same-site
-referrer) or to the games list. A new turn card adds it too. Escape Room's case files and rooms run to the screen's edges the same way
+Merge) carries `<TurnExit locale />` (`src/games/shared/TurnExit.tsx`, 12 locales, "Back"): it never leaves the page (24 Nov 2026, Shoaib:
+it took people to the home page). `holdGame()` (`turnHold.ts`) leaves full screen, hides the card until the phone turns or full screen
+comes back (`useTurnHeld`, every card checks it), scrolls to the game and fires `gl-hold`: the real-time portrait games pause on it like on
+a hidden tab (Snake, Space Rocks, Air Hockey, Ping Pong, Whack-a-Mole, Brick Breaker, Pinball, Table Tennis 3D); online/race rounds
+can't pause and just stay on the page. A new turn card adds TurnExit + `useTurnHeld`; a new real-time game listens to `HOLD_EVENT`. Escape Room's case files and rooms run to the screen's edges the same way
 (`.cover` pads only the top; bar border trick, side column and corner buttons inset).
 
 ## Upright-only games (Shoaib, 21 Nov 2026)

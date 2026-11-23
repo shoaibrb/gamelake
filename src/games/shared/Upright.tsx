@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { createPortal } from "react-dom";
 import type { Locale } from "@/lib/i18n";
 import { TurnExit } from "./TurnExit";
+import { useTurnHeld } from "./turnHold";
 import { useSideways } from "./edgeFrame";
 import s from "./upright.module.css";
 
@@ -29,6 +30,7 @@ const T: Record<Locale, [string, string, string]> = {
 
 export function Upright({ locale, name, bg, ink }: { locale: Locale; name?: string; bg?: string; ink?: string }) {
   const { sideways } = useSideways();
+  const held = useTurnHeld();
   useEffect(() => {
     // the player frame asks the browser for full screen; once it is granted, keep the phone upright
     const lock = () => {
@@ -39,7 +41,7 @@ export function Upright({ locale, name, bg, ink }: { locale: Locale; name?: stri
     document.addEventListener("fullscreenchange", lock);
     return () => document.removeEventListener("fullscreenchange", lock);
   }, []);
-  if (!sideways) return null;
+  if (!sideways || held) return null;
   const [title, named, plain] = T[locale] ?? T.en;
   return createPortal(
     <div className={s.turn} role="dialog" aria-label={title} style={{ background: bg, color: ink }}>

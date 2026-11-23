@@ -8,6 +8,7 @@ import {
   type PointerEvent as RPointerEvent,
 } from "react";
 import type { Locale } from "@/lib/i18n";
+import { HOLD_EVENT } from "../shared/turnHold";
 import { gameName } from "@/lib/gameNames";
 import { dailyNumber, hashSeed, todayKey } from "../minesweeper/engine";
 import { GameShell, Stat, StarIcon, type EndCard } from "../shared/GameShell";
@@ -1029,11 +1030,15 @@ export function Pinball({ locale }: { locale: Locale }) {
 
   // pause when the tab is hidden (a race keeps its clock, so it doesn't pause)
   useEffect(() => {
-    const onVis = () => {
-      if (document.hidden) pause();
+    const onVis = (e?: Event) => {
+      if ((document.hidden || e?.type === HOLD_EVENT)) pause();
     };
     document.addEventListener("visibilitychange", onVis);
-    return () => document.removeEventListener("visibilitychange", onVis);
+    window.addEventListener(HOLD_EVENT, onVis);
+    return () => {
+      document.removeEventListener("visibilitychange", onVis);
+      window.removeEventListener(HOLD_EVENT, onVis);
+    };
   }, [pause]);
 
   // touch and mouse: left or right half flips; dragging down (or pressing the shooter lane) pulls the plunger

@@ -31,6 +31,7 @@ import type { MusicTrack } from "../sfx";
 import { lazyTrack } from "../lazyTrack";
 import r from "./room.module.css";
 import { TurnExit } from "../TurnExit";
+import { useTurnHeld } from "../turnHold";
 
 export { r as roomCss };
 
@@ -151,6 +152,7 @@ export function RoomFrame({
   const data = useRoomData(room.id);
   // a phone on its side has too little height for a card table: ask for it upright (Shoaib, 21 Nov 2026)
   const { touch, sideways } = useSideways();
+  const turnHeld = useTurnHeld();
   const upright = useUprightPhone();
   const c = COZY[locale];
   const ctl = useCozy();
@@ -453,7 +455,7 @@ export function RoomFrame({
           look={{ bg: "linear-gradient(180deg, #2a190c, #120a05)", ink: "#f6ead2", card: "#3d2614", line: "#d9a85b" }}
         />
       )}
-      {sideways &&
+      {sideways && !turnHeld &&
         !room.board &&
         !room.landscape &&
         createPortal(
