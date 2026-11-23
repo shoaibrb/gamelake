@@ -1608,6 +1608,7 @@ export const games: Game[] = [
   },
   {
     id: "dirtflip",
+    playtest: true,
     art: "dirtflip",
     category: "arcade",
     daily: true,

@@ -12,7 +12,7 @@ import { clone as cloneSkinned } from "three/examples/jsm/utils/SkeletonUtils.js
 import { releaseGL } from "../shared/gl";
 import type { Tier } from "../shared/gpuTier";
 import { dfSound } from "./audio";
-import { DT, FRONT, REAR, Key, groundY, newRun, progressOf, step, timeOf, type Inputs, type Level, type State } from "./engine";
+import { DT, FRONT, HZ, REAR, Key, groundY, newRun, progressOf, step, timeOf, type Inputs, type Level, type State } from "./engine";
 import { levelAt } from "./levels";
 
 export const ART = ["/dirtflip/rider.glb", "/dirtflip/kit.glb"];
@@ -274,25 +274,60 @@ export async function mountDF(el: HTMLElement, host: Host, finishWord: string): 
   if (aRide) aRide.setEffectiveWeight(1);
   scene.add(rig);
 
-  // Hops' ghost: the same bike in see-through lime
-  const ghost = cloneSkinned(bikeRoot);
-  const ghostMat = new THREE.MeshBasicMaterial({ color: 0xb6f23a, transparent: true, opacity: 0.32, depthWrite: false });
-  ghost.traverse((o) => {
-    const m = o as THREE.Mesh;
-    if (m.isMesh) {
-      m.material = ghostMat;
-      m.castShadow = false;
-    }
+  // Hops' ghost: the same bike in glowing see-through lime. A depth-only copy is drawn first, so only the ghost's
+  // front surface shows (no inside parts and no double layers where bike and rider overlap), and a rim glow
+  // (brighter where the surface turns away from the camera) gives it a clean outline against the trail.
+  const ghostMat = new THREE.MeshStandardMaterial({
+    color: 0xc9ff70,
+    emissive: 0x6fbf1a,
+    emissiveIntensity: 0.55,
+    roughness: 0.45,
+    metalness: 0,
+    transparent: true,
+    opacity: 0.62,
+    depthWrite: false,
   });
+  ghostMat.onBeforeCompile = (sh) => {
+    sh.fragmentShader = sh.fragmentShader.replace(
+      "#include <dithering_fragment>",
+      `#include <dithering_fragment>
+      float rim = pow(1.0 - abs(dot(normalize(vViewPosition), normal)), 2.0);
+      gl_FragColor.rgb += vec3(0.62, 1.0, 0.3) * rim * 0.85;
+      gl_FragColor.a = opacity * (0.42 + 0.58 * rim);`,
+    );
+  };
+  const ghostDepth = new THREE.MeshBasicMaterial({ colorWrite: false, transparent: true });
   const ghostRig = new THREE.Group();
-  ghostRig.add(ghost);
+  const gWheels: { f: THREE.Object3D; r: THREE.Object3D }[] = [];
+  const gActs: { ride: THREE.AnimationAction | null; back: THREE.AnimationAction | null; fwd: THREE.AnimationAction | null }[] = [];
+  const gMixers: THREE.AnimationMixer[] = [];
+  for (const pass of [ghostDepth, ghostMat]) {
+    const g = cloneSkinned(bikeRoot);
+    g.traverse((o) => {
+      const m = o as THREE.Mesh;
+      if (m.isMesh) {
+        m.material = pass;
+        m.castShadow = false;
+        m.receiveShadow = false;
+        m.renderOrder = pass === ghostDepth ? 1 : 2;
+      }
+    });
+    ghostRig.add(g);
+    gWheels.push({ f: g.getObjectByName("WheelF")!, r: g.getObjectByName("WheelR")! });
+    const mx = new THREE.AnimationMixer(g.getObjectByName("GL_Rider")!);
+    const a = (n: string) => {
+      const c = clip(n);
+      if (!c) return null;
+      const x = mx.clipAction(c);
+      x.play();
+      x.setEffectiveWeight(n === "ride" ? 1 : 0);
+      return x;
+    };
+    gActs.push({ ride: a("ride"), back: a("back"), fwd: a("fwd") });
+    gMixers.push(mx);
+  }
   ghostRig.visible = false;
   scene.add(ghostRig);
-  const gWheelF = ghost.getObjectByName("WheelF")!;
-  const gWheelR = ghost.getObjectByName("WheelR")!;
-  const gMixer = new THREE.AnimationMixer(ghost.getObjectByName("GL_Rider")!);
-  const gc = clip("ride");
-  if (gc) gMixer.clipAction(gc).play();
 
   // ---- shared materials ---------------------------------------------------------------------------------
   const plank = plankTexture();
@@ -697,10 +732,15 @@ export async function mountDF(el: HTMLElement, host: Host, finishWord: string): 
 
   // ---- the run ----------------------------------------------------------------------------------------
   let st: State | null = null;
-  let gst: State | null = null;
+  /** Hops' lesson: his whole run recorded once as poses, played one obstacle at a time (see `lesson`). */
   let ghostIn: Inputs | null = null;
-  let gi = 0;
-  let gkeys = 0;
+  let gPose: Float32Array | null = null;
+  let gN = 0;
+  let gIdx = 0;
+  let gEnd = 0;
+  let gWait = 0;
+  let gFade = 0;
+  let gLean = 0;
   let log: Inputs = [];
   let lastKeys = -1;
   let running = false;
@@ -837,9 +877,9 @@ export async function mountDF(el: HTMLElement, host: Host, finishWord: string): 
         }
         step(st, k);
         ev |= st.ev;
-        if (gst && ghostIn) {
-          while (gi < ghostIn.length && ghostIn[gi][0] <= gst.t) gkeys = ghostIn[gi++][1];
-          step(gst, gkeys);
+        if (gPose && gWait <= 0) {
+          if (gIdx < gEnd) gIdx++;
+          else gWait = LESSON_PAUSE;
         }
         acc -= DT;
         n++;
@@ -876,7 +916,7 @@ export async function mountDF(el: HTMLElement, host: Host, finishWord: string): 
         if (st.crash === 0) attachRider();
       }
       placeRig(rig, b, wheelF, wheelR);
-      if (gst && ghostRig.visible) placeRig(ghostRig, gst.bike, gWheelF, gWheelR);
+      if (gPose) lessonFrame(running && !paused && !st.done ? dt : 0);
       if (ev & 16) dfSound.land(Math.min(1, Math.abs(b.vy) / 8));
       if (ev & 1) dfSound.flip(st.lastFlips);
       if (ev & 4) dfSound.flag();
@@ -895,7 +935,7 @@ export async function mountDF(el: HTMLElement, host: Host, finishWord: string): 
       }
     }
     mixer.update(dt);
-    gMixer.update(dt);
+    if (ghostRig.visible) for (const m of gMixers) m.update(dt);
     view();
     renderer.render(scene, camera);
     // too slow for this screen: a smaller picture now, a lower level next time (never a material swap mid-run)
@@ -916,6 +956,88 @@ export async function mountDF(el: HTMLElement, host: Host, finishWord: string): 
   const ro = new ResizeObserver(onResize);
   ro.observe(el);
 
+  // ---- Hops' lesson ------------------------------------------------------------------------------------
+  // Riding his whole run beside you, the ghost was soon gone off the screen and nobody could learn from it. Now he
+  // shows ONE obstacle at a time: he starts just behind you, rides the next obstacle (a kicker and its landing count
+  // as one), fades out, and comes back to wherever you are to show it again, or the next one once you're past it.
+  /** Metres behind you he starts, the most one lesson rides, without an obstacle ahead how far, the pause between. */
+  const LESSON_BACK = 1.5;
+  const LESSON_MAX = 26;
+  const LESSON_SPAN = 12;
+  const LESSON_PAUSE = 0.7;
+  const P = 8; // floats a pose: x, y, a, fs, rs, fc, rc, keys
+  function setLesson(g: Inputs | null) {
+    gPose = null;
+    ghostRig.visible = false;
+    if (!g) return;
+    const s = newRun(lv);
+    const max = HZ * 300;
+    const buf = new Float32Array(max * P);
+    let i = 0;
+    let keys = 0;
+    let n = 0;
+    while (!s.done && n < max) {
+      while (i < g.length && g[i][0] <= s.t) keys = g[i++][1];
+      step(s, keys);
+      const b = s.bike;
+      buf.set([b.x, b.y, b.a, b.fs, b.rs, b.fc, b.rc, s.crash > 0 ? -1 : keys], n * P);
+      n++;
+    }
+    gPose = buf;
+    gN = n;
+    nextLesson();
+  }
+  /** The first pose at or after x (binary search: x only grows along Hops' clean run). */
+  function poseAt(x: number) {
+    let lo = 0;
+    let hi = gN - 1;
+    while (lo < hi) {
+      const m = (lo + hi) >> 1;
+      if (gPose![m * P] < x) lo = m + 1;
+      else hi = m;
+    }
+    return lo;
+  }
+  function nextLesson() {
+    if (!gPose || !st) return;
+    const px = st.bike.x;
+    // the next obstacle ahead of the rider, joined with any that follows within 6 m (a kicker and its landing)
+    const ahead = lv.deco.filter((d) => d.x + d.w > px + 0.8).sort((a, b) => a.x - b.x);
+    let end = px + LESSON_SPAN;
+    if (ahead.length) {
+      end = ahead[0].x + ahead[0].w;
+      for (let k = 1; k < ahead.length && ahead[k].x - end < 6; k++) end = Math.max(end, ahead[k].x + ahead[k].w);
+      end = Math.min(px + LESSON_MAX, end + 3.5);
+    }
+    gIdx = poseAt(px - LESSON_BACK);
+    gEnd = Math.max(gIdx + 1, Math.min(gN - 1, poseAt(end)));
+    gWait = 0;
+    gFade = 0;
+  }
+  function lessonFrame(dt: number) {
+    if (!gPose) return;
+    if (gWait > 0) {
+      gWait -= dt;
+      gFade = Math.max(0, gFade - dt * 4);
+      if (gWait <= 0) nextLesson();
+    } else gFade = Math.min(1, gFade + dt * 4);
+    const o = gIdx * P;
+    const p = gPose;
+    const b = { x: p[o], y: p[o + 1], a: p[o + 2], fs: p[o + 3], rs: p[o + 4], fc: p[o + 5], rc: p[o + 6] } as State["bike"];
+    for (const w of gWheels) placeRig(ghostRig, b, w.f, w.r);
+    ghostMat.opacity = 0.62 * gFade;
+    ghostRig.visible = gFade > 0.01;
+    // he leans the way his keys say, so you can see what he presses
+    const k = p[o + 7];
+    const want = k < 0 ? 0 : ((k & Key.Back) ? 1 : 0) - ((k & Key.Fwd) ? 1 : 0);
+    gLean += (want - gLean) * Math.min(1, dt * 9);
+    for (const a of gActs) {
+      a.ride?.setEffectiveWeight(1 - Math.abs(gLean));
+      a.back?.setEffectiveWeight(Math.max(0, gLean));
+      a.fwd?.setEffectiveWeight(Math.max(0, -gLean));
+    }
+  }
+
   const reset = (i: number, run: boolean) => {
     if (i !== lvIdx) buildLevel(i);
     attachRider();
@@ -929,20 +1051,21 @@ export async function mountDF(el: HTMLElement, host: Host, finishWord: string): 
     lean = 0;
     camLook.set(st.bike.x + 3, st.bike.y + 1.4, 0);
     camLead = 3;
-    gst = ghostIn ? newRun(lv) : null;
-    gi = 0;
-    gkeys = 0;
-    ghostRig.visible = !!gst;
+    setLesson(ghostIn);
     placeRig(rig, st.bike, wheelF, wheelR);
     view();
   };
 
   // build the first level and compile every material behind the start card
   reset(0, false);
+  // the ghost's two materials too (it is hidden until Teach me, and hidden things aren't compiled)
+  ghostRig.visible = true;
+  ghostRig.position.set(st!.bike.x, st!.bike.y, 0);
   await renderer.compileAsync(scene, camera).catch(() => undefined);
+  ghostRig.visible = false;
   last = performance.now();
   raf = requestAnimationFrame(frame);
-  if ((window as { __GL_TEST__?: boolean }).__GL_TEST__) (window as { __df?: unknown }).__df = { camera, state: () => st, view };
+  if ((window as { __GL_TEST__?: boolean }).__GL_TEST__) (window as { __df?: unknown }).__df = { camera, state: () => st, view, ghost: () => (gPose ? { x: gPose[gIdx * P], end: gPose[gEnd * P], on: ghostRig.visible } : null) };
 
   return {
     show(i) {
@@ -961,18 +1084,7 @@ export async function mountDF(el: HTMLElement, host: Host, finishWord: string): 
     },
     setGhost(g) {
       ghostIn = g;
-      if (g && st) {
-        // the ghost starts now from the start line, as a guide
-        gst = newRun(lv);
-        gi = 0;
-        gkeys = 0;
-        // catch up to the run's clock
-        while (gst.t < st.t && !gst.done) {
-          while (gi < g.length && g[gi][0] <= gst.t) gkeys = g[gi++][1];
-          step(gst, gkeys);
-        }
-      } else gst = null;
-      ghostRig.visible = !!gst;
+      setLesson(g);
     },
     setPaused(p) {
       paused = p;

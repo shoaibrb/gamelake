@@ -1199,6 +1199,10 @@ under the helmet). Own Cozy frame, phones SIDEWAYS only (`TurnSideways` + `lockL
 - Page: Levels (board `dirtflip-stars` = stars over all levels), Daily trail (one go, ONE_SHOT, bit appended to DAILY_BITS; board daily
   = time, API `DAILY_TIME_GAMES`), Challenge = race plugin `tables/src/plugins/dirtflip.ts` (one Pine Ridge level from the seed; the
   browser sends its whole input log every 250 ms, the table replays it, refuses steps ahead of the clock + 0.6 s; first to finish wins).
+- Teach me is a LESSON, not a race (24 Nov 2026, Shoaib: the ghost rode off to the end, nothing to learn): `setLesson` replays
+  `ghosts.json` once into poses; the ghost starts 1.5 m behind you, rides only the next obstacle (a kicker and its landing count as one,
+  at most 26 m), fades out and comes back to where you are. Glowing see-through lime with a depth-only copy drawn first (front surface
+  only) and a rim glow. Marked `playtest` and switched off in Admin › Health (games_off) until Shoaib turns it back on.
 - Tests: `/home/claude/tests/dirtflip/play.py pc|ph` (level 1 on gas to the end card, out/ on 8791), `daily.py` (Daily one go +
   full-screen corners), `net.py` (two browsers on wrangler dev 8788 + pages dev 8790 to both end cards), `slow.py` (throttled phone:
   start card 1.5 s, ride 5.5 s), `cover.py` (frames for the cover); `/home/claude/tools/dirtflip/plugsim.ts`. Page guides in 12
