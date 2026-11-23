@@ -3,6 +3,7 @@
 import type { CSSProperties } from "react";
 import { createPortal } from "react-dom";
 import type { Locale } from "@/lib/i18n";
+import { TurnExit } from "./TurnExit";
 import s from "./turnSideways.module.css";
 
 /**
@@ -40,6 +41,7 @@ export function TurnSideways({ locale, name, waits, look }: { locale: Locale; na
       </svg>
       <b>{t.title}</b>
       <span>{waits ? t.waits(name) : t.live}</span>
+      <TurnExit locale={locale} />
     </div>,
     document.body,
   );

@@ -229,8 +229,33 @@
   position: fixed;
   inset: 0;
   z-index: 2147483000;
-  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  /* the room runs under the notch and the home bar; the bar, the side column and the corner buttons stay clear of them
+     (a padding here left a dark band down both sides of the room on an iPhone held sideways) */
+  padding: env(safe-area-inset-top) 0 0;
   overscroll-behavior: none;
+}
+.cover > .top {
+  border-left: env(safe-area-inset-left) solid transparent;
+  border-right: env(safe-area-inset-right) solid transparent;
+  background-origin: border-box;
+}
+.cover .side {
+  padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+.cover .backBtn,
+.cover .bubble {
+  translate: env(safe-area-inset-left) 0;
+}
+@media (min-aspect-ratio: 6 / 5) {
+  .cover .side {
+    padding-left: 0;
+  }
+}
+@media (max-aspect-ratio: 6 / 5) {
+  .cover .backBtn,
+  .cover .bubble {
+    translate: 0 0;
+  }
 }
 /* in the page: as tall as the screen allows, the page scrolls as usual round it */
 .inline {
@@ -1608,9 +1633,17 @@ button.slot {
 }
 :global(html.gl-full) .root {
   min-height: var(--gl-avail-h, 100dvh);
-  padding-left: env(safe-area-inset-left);
-  padding-right: env(safe-area-inset-right);
   padding-bottom: env(safe-area-inset-bottom);
+}
+/* the bar runs to the screen's edges, its buttons and the case files stay clear of the notch */
+:global(html.gl-full) .root > .head {
+  border-left: env(safe-area-inset-left) solid transparent;
+  border-right: env(safe-area-inset-right) solid transparent;
+  background-origin: border-box;
+}
+:global(html.gl-full) .root > :not(.head) {
+  padding-left: max(16px, env(safe-area-inset-left));
+  padding-right: max(16px, env(safe-area-inset-right));
 }
 
 /* solo (21 Nov 2026): one person plays both rooms */

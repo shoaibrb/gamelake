@@ -25,6 +25,7 @@ import { ROOMS, XMAS_FELT, type RoomId } from "./rooms";
 import { ROOM_STRINGS } from "./strings";
 import { tableTrack } from "./tunes";
 import r from "./room.module.css";
+import { TurnExit } from "../TurnExit";
 
 export { r as roomCss };
 
@@ -451,6 +452,7 @@ export function RoomFrame({
             </svg>
             <b>{t.turnTitle}</b>
             <span>{t.turnSub}</span>
+            <TurnExit locale={locale} />
           </div>,
           document.body,
         )}

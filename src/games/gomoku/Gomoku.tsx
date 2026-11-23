@@ -44,6 +44,7 @@ import {
 } from "./engine";
 import { gomokuStrings } from "./strings";
 import s from "./gomoku.module.css";
+import { TurnExit } from "../shared/TurnExit";
 
 const INK = "#1d1a16";
 const VERMILION = "#c2352b";
@@ -896,6 +897,7 @@ export function Gomoku({ locale }: { locale: Locale }) {
             </svg>
             <b>{g.turnTitle}</b>
             <span>{g.turnSub}</span>
+            <TurnExit locale={locale} />
           </div>,
           document.body,
         )}

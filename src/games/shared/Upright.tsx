@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { createPortal } from "react-dom";
 import type { Locale } from "@/lib/i18n";
+import { TurnExit } from "./TurnExit";
 import { useSideways } from "./edgeFrame";
 import s from "./upright.module.css";
 
@@ -48,6 +49,7 @@ export function Upright({ locale, name, bg, ink }: { locale: Locale; name?: stri
       </svg>
       <b>{title}</b>
       <span>{name ? named.replace("{g}", name) : plain}</span>
+      <TurnExit locale={locale} />
     </div>,
     document.body,
   );

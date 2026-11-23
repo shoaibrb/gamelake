@@ -19,6 +19,7 @@ import { blocks, clashes, isSolved, nextStep, solve, type Mark, type Puzzle, typ
 import puzzles from "./puzzles.json";
 import { sbStrings } from "./strings";
 import s from "./starbattle.module.css";
+import { TurnExit } from "../shared/TurnExit";
 
 type Level = "easy" | "medium" | "hard";
 type Mode = Level | "daily";
@@ -673,6 +674,7 @@ export function StarBattle({ locale }: { locale: Locale }) {
             </svg>
             <b>{t.turnTitle}</b>
             <span>{t.turnSub}</span>
+            <TurnExit locale={locale} />
           </div>,
           document.body,
         )}

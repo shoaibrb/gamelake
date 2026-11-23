@@ -18,6 +18,7 @@ import { H, KINDS, RADIUS, TOP, W, canDrop, clampX, drop, newGame, step, teach, 
 import { drawFruit, FRUIT_COLOURS } from "./draw";
 import { fmStrings } from "./strings";
 import s from "./fruitmerge.module.css";
+import { TurnExit } from "../shared/TurnExit";
 
 type Mode = "solo" | "daily";
 type Phase = "menu" | "play";
@@ -524,6 +525,7 @@ export function FruitMerge({ locale }: { locale: Locale }) {
             </svg>
             <b>{t.turnTitle}</b>
             <span>{t.turnSub}</span>
+            <TurnExit locale={locale} />
           </div>,
           document.body,
         )}

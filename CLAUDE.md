@@ -1385,6 +1385,12 @@ Velvet frame's bottom padding). Check with Playwright + CDP `Emulation.setSafeAr
 iOS-like page full screen (delete `requestFullscreen`): `/home/claude/tests/fs/scan.py`, `play.py`. Drift's Race on a touch screen
 asks for full screen first (iPhones have no browser full screen; the page view cut the pads off).
 
+Way out of the turn cards (23 Nov 2026, Shoaib: someone leaving got stuck behind "turn your phone" until they turned it): every
+turn card (Upright, TurnSideways, RoomFrame's, and the own cards of Pool, Gomoku, Hangman, Star Battle, Word Hive, Tangram, Fruit
+Merge) carries `<TurnExit locale />` (`src/games/shared/TurnExit.tsx`, 12 locales): leaves full screen and goes back (same-site
+referrer) or to the games list. A new turn card adds it too. Escape Room's case files and rooms run to the screen's edges the same way
+(`.cover` pads only the top; bar border trick, side column and corner buttons inset).
+
 ## Upright-only games (Shoaib, 21 Nov 2026)
 Games that play better upright show "Turn your phone upright" over the page while a touch screen is on its side (max-height 540, like
 Pool): the shared `src/games/shared/Upright.tsx` (12 locales, generic line, optional `name`), mounted by `GameSwitch` for the ids in

@@ -20,6 +20,7 @@ import { toggleFull, useFull, useFullHeight, useSideways } from "../shared/edgeF
 import { DONE_RANK, RANKS, dailyIndex, hint, hiveOf, isPangram, judge, minLen, norm, points, pointsFor, rankOf, type Hive, type HiveData } from "./engine";
 import { whStrings } from "./strings";
 import s from "./wordhive.module.css";
+import { TurnExit } from "../shared/TurnExit";
 
 type Mode = "daily" | "solo";
 type Phase = "menu" | "play";
@@ -563,6 +564,7 @@ export function WordHive({ locale }: { locale: Locale }) {
             </svg>
             <b>{t.turnTitle}</b>
             <span>{t.turnSub}</span>
+            <TurnExit locale={locale} />
           </div>,
           document.body,
         )}

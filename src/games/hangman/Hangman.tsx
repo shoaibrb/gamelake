@@ -49,6 +49,7 @@ import KanaPad from "../shared/KanaPad";
 import { GOJUON, romaji } from "../shared/kana";
 import { allWords, categoryWords, dailyList, playCategories, type Category } from "./words";
 import s from "./hangman.module.css";
+import { TurnExit } from "../shared/TurnExit";
 
 /** Japanese keys: the plain kana of the gojūon table (voiced and small kana are guessed with them). */
 const HIRAGANA_KEYS = GOJUON.flat().filter(Boolean);
@@ -1413,6 +1414,7 @@ export function Hangman({ locale }: { locale: Locale }) {
             </svg>
             <b>{u.turnTitle}</b>
             <span>{u.turnSub}</span>
+            <TurnExit locale={locale} />
           </div>
         )}
       </div>

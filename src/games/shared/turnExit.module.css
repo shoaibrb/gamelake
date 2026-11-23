@@ -1,0 +1,31 @@
+/* the way out of a "turn your phone" card: a quiet outlined pill in the card's own ink */
+.exit {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  min-height: 44px;
+  padding: 0 18px 0 12px;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: 600 15px/1 inherit;
+  font-family: inherit;
+  cursor: pointer;
+  pointer-events: auto;
+  opacity: 0.9;
+}
+.exit:hover,
+.exit:focus-visible {
+  opacity: 1;
+}
+.exit svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

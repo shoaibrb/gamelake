@@ -19,6 +19,7 @@ import { PIECES, bbox, fit, inside, isSolved, poly, snap, type PieceId, type Pla
 import puzzles from "./puzzles.json";
 import { tgStrings } from "./strings";
 import s from "./tangram.module.css";
+import { TurnExit } from "../shared/TurnExit";
 
 type Level = "easy" | "medium" | "hard";
 type Mode = Level | "daily";
@@ -630,6 +631,7 @@ export function Tangram({ locale }: { locale: Locale }) {
             </svg>
             <b>{t.turnTitle}</b>
             <span>{t.turnSub}</span>
+            <TurnExit locale={locale} />
           </div>,
           document.body,
         )}

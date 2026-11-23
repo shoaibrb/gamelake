@@ -33,6 +33,7 @@ import type { PoolShot } from "../../../tables/src/plugins/pool";
 import { clack, cueHit, pocketDrop, poolSound, thump, unlockAudio } from "./audio";
 import { pct, useLoadProgress } from "../shared/loadProgress";
 import s from "./pool.module.css";
+import { TurnExit } from "../shared/TurnExit";
 
 type Mode = { kind: "bot"; level: Level } | { kind: "two" } | { kind: "online" };
 /** What the table sends (tables/src/plugins/pool.ts): the match, a shot counter and the last shot with the match before it. */
@@ -1363,6 +1364,7 @@ export default function Pool({ locale = "en" }: { locale?: Locale }) {
           </svg>
           <b>{t.turnTitle}</b>
           <span>{t.turnSub}</span>
+          <TurnExit locale={locale} />
         </div>
       )}
 
