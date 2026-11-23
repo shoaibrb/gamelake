@@ -983,7 +983,7 @@ export function GooSquad({ locale }: { locale: Locale }) {
       }
       together
     >
-      <div {...ctl.rootProps} className={cz.root}>
+      <div {...ctl.rootProps} className={`${cz.root} ${s.frame}`}>
         <CozyBar
           locale={locale}
           title={x.title}
@@ -1001,7 +1001,7 @@ export function GooSquad({ locale }: { locale: Locale }) {
           }
         />
         {peek.on && <CozyPeek>{startCard(peek.props)}</CozyPeek>}
-        <div className={`${cz.body} ${s.field} ${cz.edgeField}`}>
+        <div className={`${cz.body} ${s.field}`}>
           <div className={s.stage} ref={stageRef} {...pointer} data-play={playing || undefined}>
             <canvas ref={glRef} className={s.gl} aria-hidden="true" />
             <canvas ref={fxRef} className={s.fx} role="img" aria-label={x.title} />

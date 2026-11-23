@@ -1655,6 +1655,8 @@ io게임 2.5K + 땅따먹기 2.1K; the titles in gameSeo lead with each market's
   Others' splats show from the newest snapshot, not 110 ms later. Test `/home/claude/tests/goo/jit2.py`.
   Test `/home/claude/tests/goo/drop.py` / `drop2.py` (wrangler dev + pages dev: A and B land in one room as partners, B leaves,
   an empty room closes and the next Play opens a new one).
+- Frame (23 Nov 2026, Shoaib: no corners or box inside the frame): `.frame` on the Cozy root drops its padding, the bar is the top
+  strip and the mat runs to the frame's other three edges (rounded on the page, square in full screen); no `edgeField`.
 - Tests: `/home/claude/tools/goo/plugsim.ts` (10 min of a room through the plugin: tick time, KB/s), `/home/claude/tests/goo/play.py pc|ph`
   (start card, a claim, a self-splat to the splat card), `net.py` (two browsers on wrangler dev + pages dev: invite, join, both on the mat).
   Cover from `/home/claude/tools/goo/cover2.py` (a staged frame of the real renderer). Guide how-to-play-goo-squad, diagram kind `goo`

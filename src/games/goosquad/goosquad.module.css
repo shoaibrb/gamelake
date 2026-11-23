@@ -33,6 +33,20 @@
   font-family: "Baloo 2", system-ui, sans-serif;
 }
 
+/* No box inside the frame (Shoaib, 23 Nov 2026): the bar is the frame's top strip and the mat runs to the frame's other three
+   edges, rounded like every game on the page, square in full screen (.look.look sets --scene-radius: 0 there). */
+.frame.frame {
+  padding: 0;
+  gap: 0;
+  border-radius: var(--scene-radius, 17px);
+}
+:global(html.gl-full) .frame.frame {
+  padding: 0;
+}
+.frame.frame > :first-child {
+  padding: calc(env(safe-area-inset-top) + 10px) max(clamp(8px, 2vw, 18px), env(safe-area-inset-right)) 10px
+    max(clamp(8px, 2vw, 18px), env(safe-area-inset-left));
+}
 .field {
   align-items: stretch;
   justify-content: stretch;
@@ -121,8 +135,8 @@
 }
 .mini {
   position: absolute;
-  left: 10px;
-  bottom: 10px;
+  left: max(10px, env(safe-area-inset-left));
+  bottom: max(10px, env(safe-area-inset-bottom));
   width: 120px;
   height: 120px;
   border-radius: 16px;
