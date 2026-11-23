@@ -1657,6 +1657,7 @@ const fr: GuideSet = {
         ["Que sont les nécromanciens ?", "Des squelettes mages au chapeau rouge qui relèvent les squelettes tombés près d'eux toutes les quelques secondes. Abats-les en premier, de préférence avec une tour de mage."],
         ["Comment avoir trois étoiles ?", "Gagne la carte en perdant au plus un dixième de tes vies : deux en Facile ou Normal, une en Difficile. Chaque carte garde ses meilleures étoiles pour chaque difficulté."],
         ["Puis-je jouer à Tower Defense avec un ami ?", "Oui. Choisis Défendre ensemble sur la carte de départ et envoie le lien. Vous bâtissez sur la même île avec l'or en commun, et chacun peut lancer la vague suivante."],
+        ["Les cartes sont-elles toutes pareilles ?", "Non. Les douze cartes forment trois mondes de quatre. Dans les Prés Verts, les tours sur les collines portent 20 % plus loin ; sur les routes verglacées du Col Gelé, les squelettes avancent 8 % plus vite, mais tu commences avec plus d’or ; dans les Hautes Terres d’Automne, les tours sur les collines portent 40 % plus loin : les hauteurs valent de l’or."],
       ],
     },
     isolation: {

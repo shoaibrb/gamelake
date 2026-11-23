@@ -20,7 +20,7 @@ import { useLoadProgress } from "../shared/loadProgress";
 import { saveTier, tierFor } from "../shared/gpuTier";
 import { No3d } from "../shared/No3d";
 import { MAPS } from "./maps";
-import { TOWERS, TOWER_KINDS, STEP, groupsOf, held, refund, starsFor, wavesIn, type Diff, type EnemyKind, type State, type TowerKind } from "./engine";
+import { TOWERS, TOWER_KINDS, STEP, biomeOf, groupsOf, held, refund, starsFor, wavesIn, type Diff, type EnemyKind, type State, type TowerKind } from "./engine";
 import { advise } from "./teach";
 import { tdStrings } from "./strings";
 import { follow, type Rival, type TdSnap } from "./live";
@@ -43,6 +43,7 @@ const ENDLESS_KEY = "gl-td-endless";
 /** The files the board waits for (also in game.ts as ART; not imported from there: that would pull three.js in). */
 const ART = ["/towerdefense/kit.glb", "/towerdefense/minion.glb", "/towerdefense/warrior.glb", "/towerdefense/rogue.glb", "/towerdefense/mage.glb", "/towerdefense/knight.glb"];
 const DK: Record<Diff, "e" | "m" | "h"> = { easy: "e", medium: "m", hard: "h" };
+const WORLD = { meadow: 0, frost: 1, high: 2 } as const;
 type Progress = Record<string, Partial<Record<"e" | "m" | "h", number>>>;
 
 function store<T>(k: string, v?: T): T | null {
@@ -816,6 +817,9 @@ export function TowerDefense({ locale }: { locale: Locale }) {
             {mapI + 1}. {t.maps[mapI]}
           </b>
           <small>{t.waves(MAPS[mapI].waves)}</small>
+          <small className={s.heroWorld} data-world={biomeOf(mapI)}>
+            <b>{t.worlds[WORLD[biomeOf(mapI)]][0]}</b> · {t.worlds[WORLD[biomeOf(mapI)]][1]}
+          </small>
         </div>
       }
       diffs={(["easy", "medium", "hard"] as Diff[]).map((d) => ({ id: d, label: t[d], sub: t[`${d}Sub` as "easySub"] }))}
@@ -856,6 +860,9 @@ export function TowerDefense({ locale }: { locale: Locale }) {
               );
             })}
           </div>
+          <p className={s.worldLine} data-world={biomeOf(mapI)}>
+            <b>{t.worlds[WORLD[biomeOf(mapI)]][0]}</b> · {t.worlds[WORLD[biomeOf(mapI)]][1]}
+          </p>
         </>
       }
       cards={[

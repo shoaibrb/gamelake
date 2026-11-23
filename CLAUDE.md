@@ -1158,6 +1158,12 @@ Alegreya SC (self-hosted `/fonts/towerdefense.css`). Own Cozy frame; the island 
   (`raceWinner`: decided once one castle fell and the other held more, or both at `RACE_CAP` 40 → lives, then skeletons; `State.cap`
   stops waves at the cap). Every round the inviter sends `go` again (rematch); the end card comes from useOnlineRound with both counts.
   `MODE=race npx tsx /home/claude/tools/td/plugsim.ts <lag> <map>`, browser test `/home/claude/tests/td/race.py`.
+- Worlds (23 Nov 2026, Shoaib approved): maps 1–4 Green Meadows, 5–8 Frost Pass, 9–12 Autumn Highlands (`biomeOf(map)` in engine.ts,
+  shared with the table). Rules: hill towers reach ×1.2 (`hillReach`; ×1.4 in the Highlands), Frost skeletons walk ×`ICE_SPEED` 1.08 and
+  the map starts with ×`FROST_GOLD` 1.2 gold (ice alone at ×1.12 lost two Hard maps in advsim). game.ts `setLook` repaints the sea, light
+  and swatches of the kit's colour sheet per map (one CanvasTexture per biome, swapped into the same material: no new shader), snow
+  Points on frost, rocky edge scenery in the Highlands. Start card: world + rule (`t.worlds`). Map pictures from `view/shot.py
+  "map=<i>&bare=1&top=0" 1280x800` → 320 × 200 webp. Test `/home/claude/tests/td/worlds.py pc|ph`.
 - Guide how-to-play-tower-defense (en), page guides in 12 (`/home/claude/tools/td/content/guides.py`).
 
 ## Guides for Stop!, Color by Number, Color Lines (23 Nov 2026)

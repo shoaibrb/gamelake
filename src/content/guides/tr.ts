@@ -1656,6 +1656,7 @@ const tr: GuideSet = {
         ["Ölü çağıranlar nedir?", "Kırmızı şapkalı iskelet büyücüler; birkaç saniyede bir yakınlarındaki düşmüş iskeletleri kaldırırlar. Önce onları indir, en iyisi bir büyücü kulesiyle."],
         ["Üç yıldızı nasıl alırım?", "Haritayı canlarının en fazla onda birini kaybederek kazan: Kolay ve Normal'de iki, Zor'da bir can. Her harita her zorluk için en iyi yıldızlarını saklar."],
         ["Tower Defense'i bir arkadaşımla oynayabilir miyim?", "Evet. Başlangıç kartında Birlikte savunun'u seç ve bağlantıyı gönder. Aynı adada ortak altınla kule kurarsınız; sonraki dalgayı ikiniz de gönderebilirsiniz."],
+        ["Haritaların hepsi aynı mı?", "Hayır. On iki harita dörder haritalık üç dünyada. Yeşil Çayırlar'da tepelerdeki kuleler %20 daha uzağa yetişir; Buzlu Geçit'in buzlu yollarında iskeletler %8 daha hızlı yürür ama daha fazla altınla başlarsın; Sonbahar Yaylaları'nda tepelerdeki kuleler %40 daha uzağa yetişir, yani yüksek zemin çok değerlidir."],
       ],
     },
     isolation: {

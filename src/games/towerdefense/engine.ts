@@ -35,6 +35,15 @@ export type Lane = { cells: [number, number][]; pts: [number, number][]; len: nu
 export type Built = { def: MapDef; lanes: Lane[]; road: Set<number>; build: Set<number>; hill: Set<number> };
 
 /** Terrain a tower may stand on. */
+/** Worlds of four maps each, every one with its own small rule: Frost Pass's icy roads speed skeletons up, the Autumn Highlands'
+ *  high ground lets towers on hills reach further. Fixed per map, the same for everyone (and on the table). */
+export type Biome = "meadow" | "frost" | "high";
+export const biomeOf = (map: number): Biome => (map < 4 ? "meadow" : map < 8 ? "frost" : "high");
+export const ICE_SPEED = 1.08;
+/** …and the pass's stores: more gold to start with. */
+export const FROST_GOLD = 1.2;
+export const hillReach = (map: number) => (biomeOf(map) === "high" ? 1.4 : 1.2);
+
 const BUILDABLE = new Set([".", "h", ","]);
 
 export function buildMap(def: MapDef): Built {
@@ -246,7 +255,7 @@ export function newGame(map: number, diff: Diff, endless = false): State {
   const def = MAPS[map];
   const s: State = {
     map, diff, tick: 0,
-    gold: Math.round(def.gold * DIFF[diff].gold),
+    gold: Math.round(def.gold * DIFF[diff].gold * (biomeOf(map) === "frost" ? FROST_GOLD : 1)),
     lives: DIFF[diff].lives, maxLives: DIFF[diff].lives,
     // nothing moves until the player starts the first wave
     wave: 0, next: 0,
@@ -425,6 +434,7 @@ export function tick(s: State) {
     spawn(s, kind, lane, wave);
   }
   // enemies walk; a knight in the way holds them
+  const ice = biomeOf(s.map) === "frost" ? ICE_SPEED : 1;
   for (const e of s.enemies) {
     const st = ENEMIES[e.kind];
     if (e.held) {
@@ -432,7 +442,7 @@ export function tick(s: State) {
       if (!m) e.held = 0;
     }
     if (!e.held) {
-      const sp = st.speed * (e.slow > 0 ? 0.55 : 1);
+      const sp = st.speed * (e.slow > 0 ? 0.55 : 1) * ice;
       e.d += sp * STEP;
       if (e.slow > 0) e.slow--;
       // a free knight close by steps in (bosses can't be held)
@@ -489,6 +499,7 @@ export function tick(s: State) {
     }
   }
   // towers shoot
+  const reach = hillReach(s.map);
   for (const t of s.towers) {
     if (t.kind === "knights") continue;
     const lv = TOWERS[t.kind][t.lvl];
@@ -496,7 +507,7 @@ export function tick(s: State) {
       t.cd--;
       continue;
     }
-    const range = lv.range * (b.hill.has(cellKey(t.col, t.row)) ? 1.2 : 1);
+    const range = lv.range * (b.hill.has(cellKey(t.col, t.row)) ? reach : 1);
     const e = target(s, t, range);
     if (!e) continue;
     t.cd = Math.round(1 / lv.rate / STEP);
@@ -504,7 +515,7 @@ export function tick(s: State) {
     if (t.kind === "catapult") {
       // aim where the target will be when the stone lands
       const dur = Math.round(0.95 / STEP);
-      const lead = along(b.lanes[e.lane], e.d + (e.held ? 0 : ENEMIES[e.kind].speed * dur * STEP));
+      const lead = along(b.lanes[e.lane], e.d + (e.held ? 0 : ENEMIES[e.kind].speed * ice * dur * STEP));
       s.shots.push({ id: s.seq++, kind: t.kind, from: t.id, target: 0, x0: t.x, y0: t.y, x1: lead[0], y1: lead[1], t: 0, dur, dmg: lv.dmg, splash: lv.splash ?? 0.8 });
     } else {
       const dur = Math.round((t.kind === "archer" ? 0.28 : 0.35) / STEP);

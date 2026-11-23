@@ -1655,6 +1655,7 @@ const nl: GuideSet = {
         ["Wat zijn necromancers?", "Skeletmagiërs met een rode hoed die om de paar seconden gevallen skeletten in de buurt laten opstaan. Schakel ze als eerste uit, het liefst met een magiërtoren."],
         ["Hoe haal ik drie sterren?", "Win de kaart en verlies hooguit een tiende van je levens: twee op Makkelijk of Normaal, één op Moeilijk. Elke kaart onthoudt zijn beste sterren per moeilijkheid."],
         ["Kan ik Tower Defense met een vriend spelen?", "Ja. Kies Samen verdedigen op de startkaart en stuur de link. Jullie bouwen op hetzelfde eiland met gedeeld goud, en jullie kunnen allebei de volgende golf sturen."],
+        ["Zijn alle kaarten hetzelfde?", "Nee. De twaalf kaarten liggen in drie werelden van vier. In de Groene Weiden reiken torens op heuvels 20% verder; op de ijzige wegen van de IJspas lopen skeletten 8% sneller, maar je begint met meer goud; in de Herfsthooglanden reiken torens op heuvels 40% verder, dus hoge grond is veel waard."],
       ],
     },
     isolation: {

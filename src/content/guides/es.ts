@@ -1657,6 +1657,7 @@ const es: GuideSet = {
         ["¿Qué son los nigromantes?", "Esqueletos magos con sombrero rojo que levantan a los esqueletos caídos cercanos cada pocos segundos. Elimínalos primero, mejor con una torre de mago."],
         ["¿Cómo consigo tres estrellas?", "Gana el mapa perdiendo como mucho una décima parte de tus vidas: dos en Fácil o Normal, una en Difícil. Cada mapa guarda sus mejores estrellas por dificultad."],
         ["¿Puedo jugar a Tower Defense con un amigo?", "Sí. Elige Defended juntos en la tarjeta de inicio y envía el enlace. Construís en la misma isla con el oro compartido y cualquiera puede enviar la siguiente oleada."],
+        ["¿Todos los mapas son iguales?", "No. Los doce mapas están en tres mundos de cuatro. En Prados Verdes las torres en colinas llegan un 20 % más lejos; en los caminos helados del Paso Helado los esqueletos van un 8 % más rápido, pero empiezas con más oro; en las Tierras Altas de Otoño las torres en colinas llegan un 40 % más lejos, así que el terreno alto vale mucho."],
       ],
     },
     isolation: {

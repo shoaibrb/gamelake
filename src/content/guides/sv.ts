@@ -1656,6 +1656,7 @@ const sv: GuideSet = {
         ["Vad är nekromantiker?", "Skelettmagiker med röda hattar som med några sekunders mellanrum väcker fallna skelett nära dem. Ta ner dem först, helst med ett magikertorn."],
         ["Hur får jag tre stjärnor?", "Vinn kartan och förlora högst en tiondel av dina liv: två på Lätt eller Normal, ett på Svår. Varje karta sparar sina bästa stjärnor för varje svårighetsgrad."],
         ["Kan jag spela Tower Defense med en vän?", "Ja. Välj Försvara tillsammans på startkortet och skicka länken. Ni bygger på samma ö med delat guld, och båda kan skicka nästa våg."],
+        ["Är alla kartor likadana?", "Nej. De tolv kartorna ligger i tre världar med fyra i varje. På Gröna ängarna når torn på kullar 20 % längre; på Frostpassets isiga vägar går skeletten 8 % fortare, men du börjar med mer guld; i Höstens högländer når torn på kullar 40 % längre, så den höga marken är värd mycket."],
       ],
     },
     isolation: {

@@ -1656,6 +1656,7 @@ const it: GuideSet = {
         ["Chi sono i negromanti?", "Scheletri maghi con il cappello rosso che ogni pochi secondi rialzano gli scheletri caduti vicino a loro. Abbattili per primi, meglio con una torre del mago."],
         ["Come ottengo tre stelle?", "Vinci la mappa perdendo al massimo un decimo delle vite: due a Facile o Normale, una a Difficile. Ogni mappa tiene le stelle migliori per ogni difficoltà."],
         ["Posso giocare a Tower Defense con un amico?", "Sì. Scegli Difendete insieme nella scheda iniziale e manda il link. Costruite sulla stessa isola con l'oro in comune e chiunque dei due può mandare l'ondata successiva."],
+        ["Le mappe sono tutte uguali?", "No. Le dodici mappe stanno in tre mondi da quattro. Nei Prati Verdi le torri sulle colline arrivano più lontano del 20%; sulle strade ghiacciate del Passo Gelato gli scheletri vanno più veloci dell'8%, ma parti con più oro; negli Altopiani d'Autunno le torri sulle colline arrivano più lontano del 40%, quindi il terreno alto vale molto."],
       ],
     },
     isolation: {

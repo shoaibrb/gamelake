@@ -71,6 +71,15 @@ const article: Article = {
       ],
     },
     {
+      heading: "Three worlds",
+      blocks: [
+        {
+          type: "p",
+          text: "The twelve maps sit in three worlds of four, each with one rule of its own. In Green Meadows (maps 1 to 4) a tower on a hill reaches 20% further. Frost Pass (maps 5 to 8) is snowed in: skeletons move 8% faster on the icy roads, but you start each map with a fifth more gold, so build more on the first wave. In the Autumn Highlands (maps 9 to 12) a tower on a hill reaches 40% further, so the brown hill hexes next to the road are the best spots on the map.",
+        },
+      ],
+    },
+    {
       heading: "Strategy",
       blocks: [
         {

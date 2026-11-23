@@ -1663,6 +1663,7 @@ const en: GuideSet = {
         ["How do I get three stars?", "Win the map and lose no more than a tenth of your lives: two on Easy or Normal, one on Hard. Each map keeps its best stars for each difficulty."],
         ["Can I play Tower Defense with a friend?", "Yes. Choose Defend together on the start card and send the link. You build on the same island with shared gold, and either of you can send the next wave."],
         ["Is there an endless mode?", "Yes. Endless on the start card sends waves that never stop on any map you have opened, and keeps your best count of waves held. Race a friend plays the same endless waves against a friend, each defending your own castle."],
+        ["Are the maps all the same?", "No. The twelve maps sit in three worlds of four. In Green Meadows towers on hills reach 20% further; on the icy roads of Frost Pass skeletons move 8% faster, but you start with more gold; in the Autumn Highlands towers on hills reach 40% further, so the high ground is worth fighting for."],
       ],
     },
     isolation: {

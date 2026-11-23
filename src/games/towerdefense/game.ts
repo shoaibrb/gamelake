@@ -13,7 +13,7 @@ import { releaseGL } from "../shared/gl";
 import type { Tier } from "../shared/gpuTier";
 import { tdSound } from "./audio";
 import {
-  STEP, TOWERS, built, buildTower, cellKey, centre, newGame, sell, sendWave, step, tick, upgrade, wavesIn,
+  STEP, TOWERS, biomeOf, built, hillReach, buildTower, cellKey, centre, newGame, sell, sendWave, step, tick, upgrade, wavesIn,
   type Diff, type EnemyKind, type Ev, type State, type TowerKind,
 } from "./engine";
 import { MAPS } from "./maps";
@@ -68,6 +68,45 @@ export type Host = {
   /** Room the page's HUD covers (px), so the camera keeps the board clear of it. */
   insets: () => { top: number; bottom: number; left: number; right: number };
 };
+
+/** Each biome repaints a few swatches of the kit's colour sheet (8 × 4 swatches, each a top-to-bottom gradient) and sets the sea,
+ *  the light and the scenery round the map. Swatches: grass 0,2 · leaves 1,2 · rock 2,2 · road/sand 3,2 + 4,2 · water 1,1 · hill earth 2,1. */
+type Biome = ReturnType<typeof biomeOf>;
+type Look = { swatch: Record<string, [string, string]>; sea: string; sky: [number, number, number]; sun: [number, number]; snow?: boolean; rocky?: boolean };
+const LOOKS: Record<Biome, Look | null> = {
+  meadow: null,
+  frost: {
+    swatch: {
+      "0,2": ["#f7fafd", "#c3d4e3"],
+      "1,2": ["#4d7f74", "#1c3a3a"],
+      "1,1": ["#bfe6f6", "#4f93c2"],
+      "3,2": ["#9a8f82", "#675d52"],
+      "4,2": ["#d9d3c8", "#a99e8b"],
+      "2,1": ["#8f8a92", "#4d4a55"],
+      "2,2": ["#c7d3de", "#6f7f8f"],
+    },
+    sea: "#5d9cc8",
+    sky: [0xeaf4ff, 0x6c7f95, 1.35],
+    sun: [0xf2f6ff, 2.0],
+    snow: true,
+  },
+  high: {
+    swatch: {
+      "0,2": ["#93a160", "#5d6a3a"],
+      "1,2": ["#e08a3a", "#8c3118"],
+      "1,1": ["#4fa3a6", "#1b4c5d"],
+      "3,2": ["#8f6448", "#5b3c27"],
+      "4,2": ["#e2c49a", "#a9875d"],
+      "2,1": ["#9c6a4a", "#5a3a28"],
+      "2,2": ["#b5a597", "#6b5c50"],
+    },
+    sea: "#2d6f82",
+    sky: [0xfff0dc, 0x5a4a3a, 1.25],
+    sun: [0xffd3a0, 2.4],
+    rocky: true,
+  },
+};
+const hex = (c: string) => [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)];
 export type TDGame = {
   start: (map: number, diff: Diff, endless?: boolean) => void;
   state: () => State | null;
@@ -200,10 +239,14 @@ export async function mountTD(el: HTMLElement, host: Host): Promise<TDGame> {
 
   const scene = new THREE.Scene();
   // the sea round the island runs into the background: same colour as the water tiles after tone mapping
+  // the look follows the map's world (biomeOf): `setLook` repaints the sea, the light and the colour sheet when the map changes
+  let look: Look | null = null;
+  let snow: THREE.Points | null = null;
   const SKY = new THREE.Color("#107db7");
   scene.background = SKY;
   scene.fog = new THREE.Fog(SKY, 60, 120);
-  scene.add(new THREE.HemisphereLight(0xe8f4ff, 0x4a5a3a, 1.25));
+  const hemi = new THREE.HemisphereLight(0xe8f4ff, 0x4a5a3a, 1.25);
+  scene.add(hemi);
   const sun = new THREE.DirectionalLight(0xfff6ea, 2.3);
   sun.castShadow = host.tier > 0;
   sun.shadow.mapSize.set(host.tier === 2 ? 2048 : 1024, host.tier === 2 ? 2048 : 1024);
@@ -231,6 +274,54 @@ export async function mountTD(el: HTMLElement, host: Host): Promise<TDGame> {
   }
   const kitMat = (parts.get("hex_grass")![0].mat as THREE.MeshStandardMaterial);
   kitMat.roughness = 0.85;
+  // a biome repaints its swatches of the colour sheet (made once per biome, then swapped in)
+  const sheet0 = kitMat.map!;
+  const sheets = new Map<Biome, THREE.Texture>();
+  const sheetFor = (bi: Biome): THREE.Texture => {
+    const lk = LOOKS[bi];
+    if (!lk || !sheet0.image) return sheet0;
+    const had = sheets.get(bi);
+    if (had) return had;
+    const look = lk;
+    const kitMap = sheet0;
+    const img = kitMap.image as CanvasImageSource & { width: number; height: number };
+    const cv = document.createElement("canvas");
+    cv.width = img.width;
+    cv.height = img.height;
+    const cx2 = cv.getContext("2d")!;
+    cx2.drawImage(img, 0, 0);
+    const sw = cv.width / 8, sh = cv.height / 4;
+    for (const [key, [top, bot]] of Object.entries(look.swatch)) {
+      const [i, j] = key.split(",").map(Number);
+      const gr = cx2.createLinearGradient(0, j * sh, 0, (j + 1) * sh);
+      gr.addColorStop(0, `rgb(${hex(top).join(",")})`);
+      gr.addColorStop(1, `rgb(${hex(bot).join(",")})`);
+      cx2.fillStyle = gr;
+      cx2.fillRect(i * sw, j * sh, sw, sh);
+    }
+    const tex = new THREE.CanvasTexture(cv);
+    tex.flipY = kitMap.flipY;
+    tex.colorSpace = kitMap.colorSpace;
+    tex.magFilter = kitMap.magFilter;
+    tex.minFilter = kitMap.minFilter;
+    tex.anisotropy = kitMap.anisotropy;
+    sheets.set(bi, tex);
+    return tex;
+  };
+  const setLook = (bi: Biome) => {
+    look = LOOKS[bi];
+    SKY.set(look?.sea ?? "#107db7");
+    hemi.color.setHex(look?.sky[0] ?? 0xe8f4ff);
+    hemi.groundColor.setHex(look?.sky[1] ?? 0x4a5a3a);
+    hemi.intensity = look?.sky[2] ?? 1.25;
+    sun.color.setHex(look?.sun[0] ?? 0xfff6ea);
+    sun.intensity = look?.sun[1] ?? 2.3;
+    const map = sheetFor(bi);
+    if (kitMat.map !== map) {
+      kitMat.map = map; // same sampler slot: no new shader program
+    }
+    if (snow) snow.visible = !!look?.snow;
+  };
   const g0 = parts.get("hex_grass")![0];
   const grassBox = new THREE.Box3().setFromBufferAttribute(g0.geo.clone().applyMatrix4(g0.m).getAttribute("position") as THREE.BufferAttribute);
   const TOP = grassBox.max.y;
@@ -341,6 +432,7 @@ export async function mountTD(el: HTMLElement, host: Host): Promise<TDGame> {
   };
 
   function buildBoard(mi: number) {
+    setLook(biomeOf(mi));
     for (const c of [...board.children]) {
       board.remove(c);
       c.traverse((o) => (o as THREE.Mesh).isMesh && (o as THREE.Mesh).geometry.dispose());
@@ -417,7 +509,9 @@ export async function mountTD(el: HTMLElement, host: Host): Promise<TDGame> {
           const coast = wn.length ? fit(COAST, wn) : null;
           put(coast ? coast[0] : "hex_grass", x, 0, z, coast ? (coast[1] * Math.PI) / 3 : 0);
           const v = rnd();
-          const deco = v < 0.34 ? `mountain_${"ABC"[Math.floor(rnd() * 3)]}_grass_trees` : v < 0.62 ? `hills_${"ABC"[Math.floor(rnd() * 3)]}_trees` : v < 0.9 ? `trees_${"AB"[Math.floor(rnd() * 2)]}_large` : `trees_${"AB"[Math.floor(rnd() * 2)]}_medium`;
+          const deco = look?.rocky
+            ? v < 0.5 ? (rnd() < 0.5 ? "mountain_B" : `mountain_${"AC"[Math.floor(rnd() * 2)]}_grass_trees`) : v < 0.78 ? `hills_${"ABC"[Math.floor(rnd() * 3)]}_trees` : v < 0.9 ? "mountain_A_grass" : `trees_${"AB"[Math.floor(rnd() * 2)]}_medium`
+            : v < 0.34 ? `mountain_${"ABC"[Math.floor(rnd() * 3)]}_grass_trees` : v < 0.62 ? `hills_${"ABC"[Math.floor(rnd() * 3)]}_trees` : v < 0.9 ? `trees_${"AB"[Math.floor(rnd() * 2)]}_large` : `trees_${"AB"[Math.floor(rnd() * 2)]}_medium`;
           if (!coast || wn.length < 2) put(deco, x, 0, z, turn);
           continue;
         }
@@ -698,6 +792,29 @@ export async function mountTD(el: HTMLElement, host: Host): Promise<TDGame> {
   let acc = 0;
   let last = performance.now();
   let raf = 0;
+  // Frost: snow drifting over the whole island (one Points object, moved on the GPU's side by a single buffer update)
+  {
+    const N = host.tier === 0 ? 300 : 700;
+    const pos = new Float32Array(N * 3);
+    for (let i = 0; i < N; i++) pos.set([Math.random() * 46 - 8, Math.random() * 18, Math.random() * 40 - 6], i * 3);
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    snow = new THREE.Points(g, new THREE.PointsMaterial({ color: 0xffffff, size: 0.16, transparent: true, opacity: 0.85, depthWrite: false }));
+    snow.frustumCulled = false;
+    scene.add(snow); // visible while the shaders compile, then only on frost maps
+
+  }
+  const drift = (dt: number, t: number) => {
+    if (!snow?.visible) return;
+    const a = snow.geometry.getAttribute("position") as THREE.BufferAttribute;
+    const p = a.array as Float32Array;
+    for (let i = 0; i < p.length; i += 3) {
+      p[i + 1] -= dt * (0.9 + ((i * 7) % 5) * 0.12);
+      p[i] += Math.sin(t * 0.6 + i) * dt * 0.25;
+      if (p[i + 1] < 0) p[i + 1] += 18;
+    }
+    a.needsUpdate = true;
+  };
   let snapAt = 0;
   let ended = false;
   let frameMs = 16;
@@ -980,6 +1097,7 @@ export async function mountTD(el: HTMLElement, host: Host): Promise<TDGame> {
         host.onEnd(st);
       }
     }
+    drift(dt, now / 1000);
     renderer.render(scene, camera);
     // too slow for this screen: a smaller picture now, a lower level next time (never a material swap mid-game)
     if (frameMs > 40) {
@@ -1000,6 +1118,7 @@ export async function mountTD(el: HTMLElement, host: Host): Promise<TDGame> {
 
   // compile every material once behind the start card (no freeze on the first skeleton or shot)
   await renderer.compileAsync(scene, camera).catch(() => undefined);
+  if (snow) snow.visible = !!(look as Look | null)?.snow;
   raf = requestAnimationFrame(frame);
   // browser tests and the cover renderer aim the camera themselves
   if ((window as { __GL_TEST__?: boolean }).__GL_TEST__) (window as { __td?: unknown }).__td = { camera, fit: fitCamera, state: () => st };
@@ -1093,7 +1212,7 @@ export async function mountTD(el: HTMLElement, host: Host): Promise<TDGame> {
       const k = tw?.kind ?? kind;
       if (!k) return;
       const lvl = tw ? tw.lvl : 0;
-      const r = TOWERS[k][lvl].range * (built(st.map).hill.has(cellKey(cell.col, cell.row)) ? 1.2 : 1) * S;
+      const r = TOWERS[k][lvl].range * (built(st.map).hill.has(cellKey(cell.col, cell.row)) ? hillReach(st.map) : 1) * S;
       for (const m of [rangeDisc, rangeRing]) {
         m.position.set(x * S, TOP + 0.05, y * S);
         m.scale.setScalar(r);

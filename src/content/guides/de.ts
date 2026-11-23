@@ -1657,6 +1657,7 @@ const de: GuideSet = {
         ["Was sind Totenbeschwörer?", "Skelett-Magier mit roten Hüten, die alle paar Sekunden gefallene Skelette in ihrer Nähe wieder erwecken. Schalte sie zuerst aus, am besten mit einem Magierturm."],
         ["Wie bekomme ich drei Sterne?", "Gewinne die Karte und verliere höchstens ein Zehntel deiner Leben: zwei auf Leicht oder Normal, eines auf Schwer. Jede Karte merkt sich ihre besten Sterne pro Schwierigkeit."],
         ["Kann ich Tower Defense mit einem Freund spielen?", "Ja. Wähle Gemeinsam verteidigen auf der Startkarte und schick den Link. Ihr baut auf derselben Insel mit gemeinsamem Gold, und jeder von euch kann die nächste Welle schicken."],
+        ["Sind alle Karten gleich?", "Nein. Die zwölf Karten liegen in drei Welten zu je vier. In den Grünen Wiesen reichen Türme auf Hügeln 20 % weiter; auf den vereisten Wegen des Frostpasses laufen Skelette 8 % schneller, dafür startest du mit mehr Gold; im Herbsthochland reichen Türme auf Hügeln 40 % weiter, die Anhöhen sind also viel wert."],
       ],
     },
     isolation: {

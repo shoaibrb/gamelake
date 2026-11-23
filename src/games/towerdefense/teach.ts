@@ -1,11 +1,11 @@
 // Hops' advice (Teach me) and the bots' brain: where a tower would cover the most road, which tower is worth upgrading.
 // Reads only what the player can see (the map, the towers, the next wave's list): never anything hidden.
-import { TOWERS, built, cellKey, centre, groupsOf, wavesIn, type State, type TowerKind } from "./engine";
+import { TOWERS, built, hillReach, cellKey, centre, groupsOf, wavesIn, type State, type TowerKind } from "./engine";
 
 /** Road points a tower on this hex would see, per lane. */
 export function coverage(s: State, col: number, row: number, range = 2.6): number[] {
   const [x, y] = centre(col, row);
-  const r = range * (built(s.map).hill.has(cellKey(col, row)) ? 1.2 : 1);
+  const r = range * (built(s.map).hill.has(cellKey(col, row)) ? hillReach(s.map) : 1);
   return built(s.map).lanes.map((l) => l.pts.filter(([px, py]) => Math.hypot(px - x, py - y) <= r).length);
 }
 

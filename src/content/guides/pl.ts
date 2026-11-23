@@ -1657,6 +1657,7 @@ const pl: GuideSet = {
         ["Kim są nekromanci?", "To szkielety magowie w czerwonych kapeluszach, którzy co kilka sekund wskrzeszają pokonane szkielety obok siebie. Pokonaj ich najpierw, najlepiej wieżą maga."],
         ["Jak zdobyć trzy gwiazdki?", "Wygraj mapę, tracąc najwyżej jedną dziesiątą żyć: dwa na poziomie Łatwym lub Normalnym, jedno na Trudnym. Każda mapa zapisuje najlepsze gwiazdki dla każdego poziomu."],
         ["Czy mogę grać w Tower Defense ze znajomym?", "Tak. Wybierz Brońcie razem na karcie startowej i wyślij link. Budujecie na tej samej wyspie ze wspólnym złotem, a każde z was może wysłać następną falę."],
+        ["Czy wszystkie mapy są takie same?", "Nie. Dwanaście map leży w trzech światach po cztery. Na Zielonych Łąkach wieże na wzgórzach sięgają o 20% dalej; na oblodzonych drogach Mroźnej Przełęczy szkielety idą o 8% szybciej, ale zaczynasz z większą ilością złota; na Jesiennych Wyżynach wieże na wzgórzach sięgają o 40% dalej, więc wysoki teren jest bardzo cenny."],
       ],
     },
     isolation: {

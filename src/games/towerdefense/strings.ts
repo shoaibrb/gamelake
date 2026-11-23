@@ -11,6 +11,8 @@ export type TdStrings = {
   hardSub: string;
   map: string;
   maps: string[];
+  /** The three worlds (maps 1–4, 5–8, 9–12): name and their one rule. */
+  worlds: [string, string][];
   locked: string;
   waves: (n: number) => string;
   play: (name: string) => string;
@@ -95,6 +97,7 @@ const en: TdStrings = {
   hardSub: "10 lives · tougher waves",
   map: "Map",
   maps: ["Green Ford", "Mill Bend", "Hollow Vale", "Pine Ridge", "Bone Marsh", "Twin Bridges", "Quarry Spiral", "Crossroads", "Watermill Run", "Ruined Keep", "Highlands", "The Last Wall"],
+  worlds: [["Green Meadows", "Towers on hills reach 20% further."], ["Frost Pass", "Icy roads: skeletons move 8% faster, but you start with more gold."], ["Autumn Highlands", "High ground: towers on hills reach 40% further."]],
   locked: "Win the map before to open it",
   waves: (n) => `${n} waves`,
   play: (name) => `Defend ${name}`,
@@ -184,6 +187,7 @@ const es: TdStrings = {
   hardSub: "10 vidas · oleadas más duras",
   map: "Mapa",
   maps: ["Vado Verde", "Recodo del Molino", "Valle Hondo", "Cresta de Pinos", "Pantano de Huesos", "Puentes Gemelos", "Espiral de la Cantera", "Encrucijada", "Carrera del Molino", "Fortaleza en Ruinas", "Tierras Altas", "La Última Muralla"],
+  worlds: [["Prados Verdes", "Las torres en colinas llegan un 20 % más lejos."], ["Paso Helado", "Caminos helados: los esqueletos van un 8 % más rápido, pero empiezas con más oro."], ["Tierras Altas de Otoño", "Terreno alto: las torres en colinas llegan un 40 % más lejos."]],
   locked: "Gana el mapa anterior para abrirlo",
   waves: (n) => `${n} oleadas`,
   play: (name) => `Defender ${name}`,
@@ -273,6 +277,7 @@ const pt: TdStrings = {
   hardSub: "10 vidas · ondas mais duras",
   map: "Mapa",
   maps: ["Vau Verde", "Curva do Moinho", "Vale Fundo", "Serra dos Pinheiros", "Pântano dos Ossos", "Pontes Gêmeas", "Espiral da Pedreira", "Encruzilhada", "Corrida do Moinho", "Fortaleza em Ruínas", "Terras Altas", "A Última Muralha"],
+  worlds: [["Prados Verdes", "Torres em colinas alcançam 20% mais longe."], ["Passo Gelado", "Estradas geladas: os esqueletos andam 8% mais rápido, mas você começa com mais ouro."], ["Planaltos de Outono", "Terreno alto: torres em colinas alcançam 40% mais longe."]],
   locked: "Vença o mapa anterior para abrir",
   waves: (n) => `${n} ondas`,
   play: (name) => `Defender ${name}`,
@@ -362,6 +367,7 @@ const tr: TdStrings = {
   hardSub: "10 can · daha zorlu dalgalar",
   map: "Harita",
   maps: ["Yeşil Geçit", "Değirmen Dönemeci", "Derin Vadi", "Çamlı Sırt", "Kemik Bataklığı", "İkiz Köprüler", "Taş Ocağı Sarmalı", "Kavşak", "Su Değirmeni Yolu", "Yıkık Kale", "Yaylalar", "Son Sur"],
+  worlds: [["Yeşil Çayırlar", "Tepelerdeki kuleler %20 daha uzağa yetişir."], ["Buzlu Geçit", "Buzlu yollar: iskeletler %8 daha hızlı yürür ama daha fazla altınla başlarsın."], ["Sonbahar Yaylaları", "Yüksek zemin: tepelerdeki kuleler %40 daha uzağa yetişir."]],
   locked: "Açmak için önceki haritayı kazan",
   waves: (n) => `${n} dalga`,
   play: (name) => `${name} haritasını savun`,
@@ -451,6 +457,7 @@ const fr: TdStrings = {
   hardSub: "10 vies · vagues plus dures",
   map: "Carte",
   maps: ["Gué Vert", "Coude du Moulin", "Val Creux", "Crête des Pins", "Marais des Os", "Ponts Jumeaux", "Spirale de la Carrière", "Carrefour", "Course du Moulin", "Donjon en Ruine", "Hautes Terres", "Le Dernier Rempart"],
+  worlds: [["Prés Verts", "Les tours sur les collines portent 20 % plus loin."], ["Col Gelé", "Routes verglacées : les squelettes avancent 8 % plus vite, mais tu commences avec plus d’or."], ["Hautes Terres d’Automne", "Hauteurs : les tours sur les collines portent 40 % plus loin."]],
   locked: "Gagne la carte précédente pour l'ouvrir",
   waves: (n) => `${n} vagues`,
   play: (name) => `Défendre ${name}`,
@@ -540,6 +547,7 @@ const de: TdStrings = {
   hardSub: "10 Leben · härtere Wellen",
   map: "Karte",
   maps: ["Grüne Furt", "Mühlenbogen", "Tiefes Tal", "Kiefernkamm", "Knochenmoor", "Zwillingsbrücken", "Steinbruchspirale", "Kreuzweg", "Wassermühlenlauf", "Verfallene Feste", "Hochland", "Die letzte Mauer"],
+  worlds: [["Grüne Wiesen", "Türme auf Hügeln reichen 20 % weiter."], ["Frostpass", "Vereiste Wege: Skelette laufen 8 % schneller, dafür startest du mit mehr Gold."], ["Herbsthochland", "Anhöhen: Türme auf Hügeln reichen 40 % weiter."]],
   locked: "Gewinne die Karte davor, um sie zu öffnen",
   waves: (n) => `${n} Wellen`,
   play: (name) => `${name} verteidigen`,
@@ -629,6 +637,7 @@ const pl: TdStrings = {
   hardSub: "10 żyć · trudniejsze fale",
   map: "Mapa",
   maps: ["Zielony Bród", "Zakręt Młyna", "Głęboka Dolina", "Sosnowa Grań", "Kościane Bagno", "Bliźniacze Mosty", "Spirala Kamieniołomu", "Rozdroże", "Bieg Młyna", "Zrujnowana Twierdza", "Wyżyny", "Ostatni Mur"],
+  worlds: [["Zielone Łąki", "Wieże na wzgórzach sięgają o 20% dalej."], ["Mroźna Przełęcz", "Oblodzone drogi: szkielety idą o 8% szybciej, ale zaczynasz z większą ilością złota."], ["Jesienne Wyżyny", "Wysoki teren: wieże na wzgórzach sięgają o 40% dalej."]],
   locked: "Wygraj poprzednią mapę, aby ją otworzyć",
   waves: (n) => `${n} fal`,
   play: (name) => `Broń: ${name}`,
@@ -718,6 +727,7 @@ const it: TdStrings = {
   hardSub: "10 vite · ondate più dure",
   map: "Mappa",
   maps: ["Guado Verde", "Ansa del Mulino", "Valle Cava", "Cresta dei Pini", "Palude delle Ossa", "Ponti Gemelli", "Spirale della Cava", "Crocevia", "Corsa del Mulino", "Rocca in Rovina", "Altopiani", "L'Ultimo Muro"],
+  worlds: [["Prati Verdi", "Le torri sulle colline arrivano più lontano del 20%."], ["Passo Gelato", "Strade ghiacciate: gli scheletri vanno più veloci dell'8%, ma parti con più oro."], ["Altopiani d’Autunno", "Terreno alto: le torri sulle colline arrivano più lontano del 40%."]],
   locked: "Vinci la mappa precedente per aprirla",
   waves: (n) => `${n} ondate`,
   play: (name) => `Difendi ${name}`,
@@ -807,6 +817,7 @@ const nl: TdStrings = {
   hardSub: "10 levens · zwaardere golven",
   map: "Kaart",
   maps: ["Groene Doorwaad", "Molenbocht", "Holle Dal", "Dennenkam", "Bottenmoeras", "Tweelingbruggen", "Groevespiraal", "Kruispunt", "Watermolenloop", "Vervallen Burcht", "Hooglanden", "De Laatste Muur"],
+  worlds: [["Groene Weiden", "Torens op heuvels reiken 20% verder."], ["IJspas", "IJzige wegen: skeletten lopen 8% sneller, maar je begint met meer goud."], ["Herfsthooglanden", "Hoge grond: torens op heuvels reiken 40% verder."]],
   locked: "Win de kaart ervoor om hem te openen",
   waves: (n) => `${n} golven`,
   play: (name) => `${name} verdedigen`,
@@ -896,6 +907,7 @@ const sv: TdStrings = {
   hardSub: "10 liv · tuffare vågor",
   map: "Karta",
   maps: ["Gröna vadet", "Kvarnkröken", "Djupa dalen", "Tallåsen", "Benträsket", "Tvillingbroarna", "Stenbrottsspiralen", "Vägkorset", "Vattenkvarnsloppet", "Den förfallna borgen", "Högländerna", "Den sista muren"],
+  worlds: [["Gröna ängarna", "Torn på kullar når 20 % längre."], ["Frostpasset", "Isiga vägar: skeletten går 8 % fortare, men du börjar med mer guld."], ["Höstens högländer", "Hög mark: torn på kullar når 40 % längre."]],
   locked: "Vinn kartan innan för att öppna den",
   waves: (n) => `${n} vågor`,
   play: (name) => `Försvara ${name}`,
@@ -985,6 +997,7 @@ const ja: TdStrings = {
   hardSub: "ライフ10・手ごわいウェーブ",
   map: "マップ",
   maps: ["緑の浅瀬", "水車の曲がり道", "くぼ地の谷", "松の尾根", "骨の沼地", "双子の橋", "石切り場のうず", "十字路", "水車の水路", "崩れた砦", "高地", "最後の城壁"],
+  worlds: [["みどりの草原", "丘の上のタワーは射程が20%のびます。"], ["こおりの峠", "こおった道：ガイコツが8%速く歩きますが、ゴールドを多く持って始められます。"], ["秋の高地", "高台：丘の上のタワーは射程が40%のびます。"]],
   locked: "前のマップをクリアすると開きます",
   waves: (n) => `${n}ウェーブ`,
   play: (name) => `${name}を守る`,
@@ -1074,6 +1087,7 @@ const ko: TdStrings = {
   hardSub: "생명 10 · 더 강한 웨이브",
   map: "맵",
   maps: ["초록 여울", "물레방아 굽잇길", "움푹한 골짜기", "소나무 능선", "뼈의 늪", "쌍둥이 다리", "채석장 소용돌이", "갈림길", "물레방아 물길", "무너진 요새", "고원", "마지막 성벽"],
+  worlds: [["푸른 초원", "언덕 위 타워는 사거리가 20% 늘어나요."], ["얼음 고개", "얼어붙은 길: 해골이 8% 더 빨리 걷지만 골드를 더 많이 가지고 시작해요."], ["가을 고원", "높은 땅: 언덕 위 타워는 사거리가 40% 늘어나요."]],
   locked: "앞 맵을 이기면 열려요",
   waves: (n) => `${n}웨이브`,
   play: (name) => `${name} 지키기`,

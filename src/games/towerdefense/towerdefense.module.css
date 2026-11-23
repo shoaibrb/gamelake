@@ -143,9 +143,37 @@
   font: 600 12px system-ui, sans-serif;
   opacity: 0.7;
 }
+.hero .heroWorld {
+  opacity: 0.85;
+}
+.hero .heroWorld b,
+.worldLine b {
+  font: 800 12px system-ui, sans-serif;
+}
+.heroWorld[data-world="frost"] b,
+.worldLine[data-world="frost"] b {
+  color: #3a7bb0;
+}
+.heroWorld[data-world="high"] b,
+.worldLine[data-world="high"] b {
+  color: #b5562a;
+}
+.heroWorld[data-world="meadow"] b,
+.worldLine[data-world="meadow"] b {
+  color: #4b7a2e;
+}
+.worldLine {
+  display: none;
+  margin: 0 0 6px;
+  font: 600 12px/1.35 system-ui, sans-serif;
+  opacity: 0.85;
+}
 @container (max-width: 759px) {
   .hero {
     display: none;
+  }
+  .worldLine {
+    display: block;
   }
 }
 .maps {

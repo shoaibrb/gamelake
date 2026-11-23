@@ -1657,6 +1657,7 @@ const pt: GuideSet = {
         ["O que são necromantes?", "Esqueletos magos de chapéu vermelho que levantam esqueletos caídos perto deles a cada poucos segundos. Derrube-os primeiro, de preferência com uma torre de mago."],
         ["Como consigo três estrelas?", "Vença o mapa perdendo no máximo um décimo das vidas: duas no Fácil ou Normal, uma no Difícil. Cada mapa guarda as melhores estrelas de cada dificuldade."],
         ["Posso jogar Tower Defense com um amigo?", "Sim. Escolha Defendam juntos no cartão inicial e envie o link. Vocês constroem na mesma ilha com ouro dividido, e qualquer um pode enviar a próxima onda."],
+        ["Os mapas são todos iguais?", "Não. Os doze mapas ficam em três mundos de quatro. Nos Prados Verdes as torres em colinas alcançam 20% mais longe; nas estradas geladas do Passo Gelado os esqueletos andam 8% mais rápido, mas você começa com mais ouro; nos Planaltos de Outono as torres em colinas alcançam 40% mais longe, então o terreno alto vale muito."],
       ],
     },
     isolation: {
