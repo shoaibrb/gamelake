@@ -28,6 +28,7 @@ import spotDiffHowToPlay from "./en/how-to-play-spot-the-difference";
 import hiddenHowToPlay from "./en/how-to-play-hidden-objects";
 import stopHowToPlay from "./en/how-to-play-categories-game";
 import cbnHowToPlay from "./en/how-to-play-color-by-number";
+import linesHowToPlay from "./en/how-to-play-color-lines";
 import dashHowToPlay from "./en/how-to-play-three-legged-dash";
 import starBattleSolve from "./en/how-to-solve-star-battle";
 import logicPuzzlesAdults from "./en/logic-puzzles-for-adults";
@@ -307,6 +308,7 @@ export const articles: Article[] = [
   hiddenHowToPlay,
   stopHowToPlay,
   cbnHowToPlay,
+  linesHowToPlay,
   dashHowToPlay,
   tsumeShogi,
   starBattleSolve,

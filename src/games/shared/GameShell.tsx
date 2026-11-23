@@ -495,6 +495,10 @@ export function GameShell(props: Props) {
   // Phones: a long press or a drag on the game must never start a text selection or open the copy /
   // look-up menu (CSS alone doesn't stop it in every browser, e.g. Chrome on iPhone)
   const rootRef = useRef<HTMLDivElement>(null);
+  // the game's code is running (hydrated): the start button stops showing the load fill (GameLoading, globals.css [data-gl-play])
+  useEffect(() => {
+    rootRef.current?.setAttribute("data-gl-live", "");
+  }, []);
   useEffect(() => {
     const el = rootRef.current;
     if (!el) return;

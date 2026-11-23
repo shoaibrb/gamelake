@@ -17,7 +17,7 @@ const UPRIGHT = new Set([
   "koikoi",
   "daifugo",
   "karuta",
-  "crossword", "2048", "blockpuzzle", "nonograms", "wordchain", "stop", "colorbynumber", "maze", "sudoku", "chess", "checkers", "bubbleshooter",
+  "crossword", "2048", "blockpuzzle", "nonograms", "wordchain", "stop", "colorbynumber", "colorlines", "maze", "sudoku", "chess", "checkers", "bubbleshooter",
   "penalty", "tictactoe", "wordguess", "wordquad", "flags", "wordsearch", "scramble", "groups", "wordladder", "battleship", "ludo",
   "chinesecheckers", "yutnori", "janggi", "shogi", "go", "connect4", "reversi", "brickbreaker", "pinball", "airhockey", "pingpong", "tabletennis", "whackamole", "spacerocks", "rivercrossing", "snake", "yatzy", "morris", "dotsandboxes",
   "farkle", "shutthebox", "bingo",
@@ -58,6 +58,7 @@ const Typing = dynamic(() => withSlices(import("@/games/typing/Typing")).then((m
 const WordChain = dynamic(() => withSlices(import("@/games/wordchain/WordChain")).then((m) => m.WordChain));
 const Stop = dynamic(() => withSlices(import("@/games/stop/Stop")).then((m) => m.Stop));
 const ColorByNumber = dynamic(() => withSlices(import("@/games/colorbynumber/ColorByNumber")).then((m) => m.ColorByNumber));
+const ColorLines = dynamic(() => withSlices(import("@/games/colorlines/ColorLines")).then((m) => m.ColorLines));
 const Maze = dynamic(() => withSlices(import("@/games/maze/Maze")).then((m) => m.Maze));
 const YutNori = dynamic(() => withSlices(import("@/games/yutnori/YutNori")).then((m) => m.YutNori));
 const Janggi = dynamic(() => withSlices(import("@/games/janggi/Janggi")).then((m) => m.Janggi));
@@ -228,6 +229,8 @@ export function GameSwitch({ id, locale, v, deck, fallback }: { id: string; loca
         <Stop locale={locale} />
       ) : id === "colorbynumber" ? (
         <ColorByNumber locale={locale} />
+      ) : id === "colorlines" ? (
+        <ColorLines locale={locale} />
       ) : id === "maze" ? (
         <Maze locale={locale} />
       ) : id === "yutnori" ? (

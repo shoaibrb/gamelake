@@ -164,6 +164,28 @@ const pt: GuideSet = {
         ["Posso jogar corrente de palavras online com amigos?", "Sim. Toque em Online no cartão inicial para criar uma mesa e mandar o link aos amigos, ou use Partida rápida para jogar com alguém que joga no seu idioma. De 2 a 4 pessoas jogam por vez; se o tempo acabar ou você desistir, sai do jogo, e vence quem ficar por último. O Hops ocupa os lugares vazios."],
       ],
     },
+    colorlines: {
+      intro:
+        "Jogue Linhas de cores grátis: mova bolas de vidro num tabuleiro de 9 × 9 e alinhe cinco ou mais da mesma cor em linha, coluna ou diagonal para limpá-las e marcar pontos. Cada jogada que não limpa nada traz três bolas novas, e o tabuleiro vai enchendo. Escolha Fácil, Normal ou Difícil, jogue o tabuleiro do dia ou desafie um amigo a 75 jogadas com as mesmas bolas.",
+      howTo: [
+        "Toque numa bola para levantá-la e depois numa casa vazia. Ela só chega se houver um caminho de casas vazias (para cima, baixo, esquerda ou direita).",
+        "Alinhe cinco ou mais bolas da mesma cor em linha, coluna ou diagonal: elas somem e dão pontos.",
+        "Se a jogada não limpar nada, as três bolas de Próximas caem em casas vazias ao acaso.",
+        "O jogo acaba quando o tabuleiro enche. Fácil usa cinco cores, Normal seis e Difícil sete.",
+      ],
+      tips: [
+        "Mantenha o centro livre: bolas nos cantos são difíceis de mover.",
+        "Monte duas ou três linhas ao mesmo tempo, a uma ou duas bolas de fechar.",
+        "Olhe as três próximas antes de jogar e deixe espaço para a cor que vem.",
+        "Travou? Toque no rosto do Hops: ele mostra uma boa jogada, mas a partida vira treino.",
+      ],
+      faq: [
+        ["Como se joga Linhas de cores?", "Mova uma bola por vez para uma casa vazia que ela alcance. Cinco ou mais da mesma cor em linha somem e dão pontos. Sem limpar nada entram três bolas, e o jogo acaba com o tabuleiro cheio."],
+        ["Quantos pontos vale cada linha?", "Cinco bolas valem 10 pontos, seis 12, sete 16, oito 22 e nove 30."],
+        ["É grátis?", "Sim, grátis no celular e no computador, sem conta e sem download."],
+        ["Como funciona o desafio?", "Você e um amigo recebem as mesmas bolas nos mesmos lugares. Cada um faz 75 jogadas e vence quem tiver mais pontos."],
+      ],
+    },
     colorbynumber: {
       intro:
         "Jogue grátis o jogo de pintar por números: escolha uma cor, pinte cada quadrado com o número dela e veja o desenho aparecer. 25 desenhos feitos para o GameLake em três tamanhos, um desenho novo por dia e um modo para pintar o mesmo desenho com até quatro amigos.",

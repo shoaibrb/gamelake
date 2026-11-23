@@ -15,6 +15,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, 
 import type { Locale } from "@/lib/i18n";
 import { dailyNumber, hashSeed, todayKey } from "../minesweeper/engine";
 import { GameShell, type EndCard } from "../shared/GameShell";
+import { useLoadProgress } from "../shared/loadProgress";
 import { CozyBar, CozyStart, CozyStat, cozyEnd, cz, COZY, Icon, ICONS, useCozy, useMenuPeek, CozyPeek, type PeekProps } from "../shared/cozy/Cozy";
 import { chrome } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
@@ -476,6 +477,7 @@ export function Stop({ locale }: { locale: Locale }) {
     inputs.current[i]?.focus();
   };
 
+  const bankLoad = useLoadProgress({ game: "stop", on: !bank });
   const play = (m: Mode) => {
     unlock();
     if (online && m !== "online") table.leave();
@@ -612,6 +614,7 @@ export function Stop({ locale }: { locale: Locale }) {
           : []),
       ]}
       onPlay={() => play(pick)}
+      loading={bank ? null : (bankLoad ?? 0.06)}
     />
   );
 

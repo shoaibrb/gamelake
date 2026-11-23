@@ -164,6 +164,28 @@ const fr: GuideSet = {
         ["Peut-on jouer à la chaîne de mots en ligne avec des amis ?", "Oui. Appuie sur En ligne sur la carte de départ pour créer une table et envoyer le lien à tes amis, ou utilise Partie rapide pour jouer avec quelqu’un qui joue dans ta langue. De 2 à 4 personnes jouent chacune leur tour ; si ton temps est écoulé ou si tu abandonnes, tu es éliminé, et le dernier en jeu gagne. Hops prend les places vides."],
       ],
     },
+    colorlines: {
+      intro:
+        "Joue gratuitement à Lignes de couleurs : déplace des boules de verre sur un plateau de 9 × 9 et aligne cinq boules ou plus d'une même couleur en ligne, en colonne ou en diagonale pour les effacer et marquer des points. Chaque coup qui n'efface rien fait entrer trois nouvelles boules, et le plateau se remplit peu à peu. Choisis Facile, Normal ou Difficile, joue le plateau du jour ou défie un ami sur 75 coups avec les mêmes boules.",
+      howTo: [
+        "Touche une boule pour la soulever, puis une case vide. Elle n'y va que si un chemin de cases vides relie les deux (haut, bas, gauche ou droite).",
+        "Aligne cinq boules ou plus de la même couleur en ligne, en colonne ou en diagonale : elles disparaissent et rapportent des points.",
+        "Si ton coup n'efface rien, les trois boules de la file tombent sur des cases vides au hasard.",
+        "La partie s'arrête quand le plateau est plein. Facile utilise cinq couleurs, Normal six et Difficile sept.",
+      ],
+      tips: [
+        "Garde le centre libre : les boules coincées dans les coins bougent mal.",
+        "Prépare deux ou trois lignes à la fois, à une ou deux boules du but.",
+        "Regarde les trois suivantes avant de jouer et garde de la place pour la couleur qui arrive.",
+        "Bloqué ? Touche le visage de Hops : il montre un bon coup, mais la partie compte comme un entraînement.",
+      ],
+      faq: [
+        ["Comment jouer à Lignes de couleurs ?", "À chaque tour, déplace une boule vers une case vide qu'elle peut atteindre. Cinq boules ou plus d'une couleur alignées disparaissent et rapportent des points. Sans effacement, trois boules entrent ; la partie finit quand le plateau est plein."],
+        ["Combien de points par ligne ?", "Cinq boules rapportent 10 points, six 12, sept 16, huit 22 et neuf 30."],
+        ["Est-ce gratuit ?", "Oui, gratuit sur téléphone et ordinateur, sans compte ni téléchargement."],
+        ["Comment marche le défi ?", "Toi et un ami recevez les mêmes boules aux mêmes endroits. Chacun joue 75 coups et le meilleur score gagne."],
+      ],
+    },
     colorbynumber: {
       intro:
         "Joue au coloriage magique gratuitement en ligne : choisis une couleur, colorie chaque case qui porte son numéro et regarde le dessin apparaître. 25 dessins créés pour GameLake en trois tailles, un nouveau dessin chaque jour et un mode pour colorier le même dessin avec jusqu'à quatre amis.",

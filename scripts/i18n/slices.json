@@ -58,6 +58,9 @@
   "src/games/colorbynumber/strings.ts": [
    "cbnStrings"
   ],
+  "src/games/colorlines/strings.ts": [
+   "linesStrings"
+  ],
   "src/games/connect4/strings.ts": [
    "c4Strings"
   ],

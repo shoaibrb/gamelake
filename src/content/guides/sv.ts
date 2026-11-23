@@ -163,6 +163,28 @@ const sv: GuideSet = {
         ["Kan jag spela ordkedja online med vänner?", "Ja. Tryck på Online på startkortet för att öppna ett bord och skicka länken till dina vänner, eller använd Snabbmatch för att möta någon som spelar på ditt språk. 2–4 personer turas om; får du slut på tid eller ger upp åker du ut, och den som är kvar sist vinner. Hops tar de tomma platserna."],
       ],
     },
+    colorlines: {
+      intro:
+        "Spela Färgkulor gratis online: flytta glaskulor på ett bräde med 9 × 9 rutor och lägg fem eller fler av samma färg i en rad, kolumn eller diagonal så försvinner de och ger poäng. Varje drag som inte tar bort något släpper in tre nya kulor, så brädet fylls sakta. Välj Lätt, Normal eller Svår, spela dagens bräde som är samma för alla eller utmana en vän på 75 drag med samma kulor.",
+      howTo: [
+        "Tryck på en kula för att lyfta den och sedan på en tom ruta. Den rullar dit bara om tomma rutor bildar en väg (upp, ner, vänster eller höger).",
+        "Lägg fem eller fler kulor av samma färg i en rad, kolumn eller diagonal: de försvinner och ger poäng.",
+        "Tar draget inte bort något hamnar de tre nästa kulorna på slumpvisa tomma rutor.",
+        "Spelet tar slut när brädet är fullt. Lätt har fem färger, Normal sex och Svår sju.",
+      ],
+      tips: [
+        "Håll mitten fri: kulor i hörnen är svåra att flytta.",
+        "Bygg två eller tre rader samtidigt, var och en en eller två kulor från målet.",
+        "Titta på de tre nästa innan du flyttar och lämna plats för färgen som kommer.",
+        "Fastnat? Tryck på Hops ansikte: han visar ett bra drag, men spelet räknas då som träning.",
+      ],
+      faq: [
+        ["Hur spelar man Färgkulor?", "Varje drag flyttar du en kula till en tom ruta som den kan nå. Fem eller fler av en färg i en linje försvinner och ger poäng. Tar du inte bort något kommer tre nya kulor, och spelet slutar när brädet är fullt."],
+        ["Hur många poäng ger en rad?", "Fem kulor ger 10 poäng, sex 12, sju 16, åtta 22 och nio 30."],
+        ["Är det gratis?", "Ja, gratis på mobil och dator, utan konto och utan nedladdning."],
+        ["Hur fungerar utmaningen?", "Du och en vän får samma kulor på samma platser. Båda spelar 75 drag och högst poäng vinner."],
+      ],
+    },
     colorbynumber: {
       intro:
         "Spela måla efter nummer gratis online: välj en färg, fyll varje ruta med dess nummer och se bilden växa fram. 25 bilder ritade för GameLake i tre storlekar, en ny bild varje dag och ett läge där upp till fyra vänner målar samma bild tillsammans.",

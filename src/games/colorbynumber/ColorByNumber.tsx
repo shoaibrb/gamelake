@@ -17,6 +17,7 @@ import { CozyBar, CozyStart, cozyEnd, cz, COZY, Icon, ICONS, useBoxSize, useCozy
 import { chrome } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
+import { useLoadProgress } from "../shared/loadProgress";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
 import { haptic, sfx, unlock } from "../shared/sfx";
 import { takeDailyLink } from "../shared/dailies";
@@ -919,8 +920,14 @@ export function ColorByNumber({ locale }: { locale: Locale }) {
     say("happy", t.hop.start);
     loadedFor.current = "";
   };
+  // a press before the pictures are in is kept and plays as soon as they are
+  const queued = useRef<Mode | null>(null);
   const play = (m: Mode) => {
     unlock();
+    if (!file) {
+      queued.current = m;
+      return;
+    }
     if (online && m !== "online") table.leave();
     setPhase("play");
     setEnd(null);
@@ -940,6 +947,15 @@ export function ColorByNumber({ locale }: { locale: Locale }) {
     const last = store<string>(lastKey(m));
     startPic(last && (PIC_IDS as readonly string[]).includes(last) ? last : PIC_IDS[0], m);
   };
+  useEffect(() => {
+    if (file && queued.current) {
+      const m = queued.current;
+      queued.current = null;
+      play(m);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [file]);
+  const picsLoad = useLoadProgress({ game: "colorbynumber", on: !file });
   // a #daily link: today's picture
   useEffect(() => {
     if (mode === "daily" && phase === "play") setPic(dailyPic(todayKey()));
@@ -990,7 +1006,11 @@ export function ColorByNumber({ locale }: { locale: Locale }) {
               return b ? <Thumb b={b} size={92} /> : null;
             })()}
           </div>
-        ) : undefined
+        ) : (
+          <div className={s.hero} aria-hidden="true">
+            <span className={`${s.heroWait} gl-shimmer`} />
+          </div>
+        )
       }
       diffs={(["easy", "medium", "hard"] as Diff[]).map((d) => ({ id: d, label: t[d], sub: t.sizeSub(SIZE[d]) }))}
       diff={pick}
@@ -1020,6 +1040,15 @@ export function ColorByNumber({ locale }: { locale: Locale }) {
               ))}
             </div>
           </div>
+        ) : !file ? (
+          <div className={s.galleryWrap} aria-hidden="true">
+            <span className={s.galleryLabel}>{t.pictures}</span>
+            <div className={s.gallery}>
+              {Array.from({ length: 8 }, (_, i) => (
+                <span key={i} className={`${s.tile} ${s.tileWait} gl-shimmer`} />
+              ))}
+            </div>
+          </div>
         ) : undefined
       }
       cards={[
@@ -1030,6 +1059,7 @@ export function ColorByNumber({ locale }: { locale: Locale }) {
       ]}
       playLabel={lastStarted ? t.continueOne : t.startOne}
       onPlay={() => play(pick)}
+      loading={file ? null : (picsLoad ?? 0.06)}
     />
   );
 

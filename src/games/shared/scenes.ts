@@ -1074,6 +1074,16 @@ export const SCENES: Record<string, Scene> = {
       ["rings", 94, 10, 80, 0, 0.05],
     ],
   },
+  // Color Lines: midnight velvet, faint brass rings at two corners
+  colorlines: {
+    c: ["#262c66", "#161a40", "#0e1130"],
+    ink: "#e8c06a",
+    a: 0.06,
+    marks: [
+      ["rings", 6, 86, 110, 0],
+      ["rings", 94, 12, 80, 0, 0.05],
+    ],
+  },
   // Word Chain: hanji paper, faint rings of ink at two corners
   wordchain: {
     c: ["#f8efdc", "#ead9b6", "#dcc69b"],

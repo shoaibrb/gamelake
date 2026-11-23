@@ -421,7 +421,7 @@ export const GENRES: Genre[] = [
     name: { en: "Logic puzzles", es: "Puzles de lógica", pt: "Quebra-cabeças de lógica", tr: "Mantık bulmacaları", fr: "Casse-tête logiques", de: "Logikrätsel", it: "Giochi di logica", pl: "Łamigłówki logiczne", nl: "Logicapuzzels", sv: "Logikpussel", ja: "ロジックパズル", ko: "논리 퍼즐" } },
   { id: "match", category: "puzzle", games: ["spotdiff", "hidden", "mahjong", "memory", "watersort"],
     name: { en: "Match and sort", es: "Emparejar y ordenar", pt: "Combinar e ordenar", tr: "Eşleştir ve sırala", fr: "Associer et trier", de: "Zuordnen und sortieren", it: "Abbina e ordina", pl: "Dopasuj i sortuj", nl: "Combineren en sorteren", sv: "Para ihop och sortera", ja: "そろえて仕分け", ko: "맞추고 정리하기" } },
-  { id: "pieces", category: "puzzle", games: ["2048", "applegame", "blockpuzzle", "fruitmerge", "tangram", "jigsaw"],
+  { id: "pieces", category: "puzzle", games: ["2048", "applegame", "colorlines", "blockpuzzle", "fruitmerge", "tangram", "jigsaw"],
     name: { en: "Pieces and numbers", es: "Piezas y números", pt: "Peças e números", tr: "Parçalar ve sayılar", fr: "Pièces et nombres", de: "Teile und Zahlen", it: "Pezzi e numeri", pl: "Układanki i liczby", nl: "Stukjes en cijfers", sv: "Bitar och siffror", ja: "ピースと数字のパズル", ko: "조각과 숫자" } },
   { id: "colouring", category: "puzzle", games: ["colorbynumber"],
     name: { en: "Colouring games", es: "Juegos para colorear", pt: "Jogos de pintar", tr: "Boyama oyunları", fr: "Coloriages", de: "Malspiele", it: "Giochi da colorare", pl: "Kolorowanki", nl: "Kleurspellen", sv: "Målarspel", ja: "塗り絵ゲーム", ko: "색칠 게임" } },

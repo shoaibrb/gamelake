@@ -408,7 +408,7 @@ export function RoomFrame({
                     )}
                   </div>
                 )}
-                <button type="button" className={r.play} onClick={play}>
+                <button type="button" className={r.play} onClick={play} data-gl-play="">
                   <Icon d={ICONS.play} size={16} />
                   {c.play}
                 </button>

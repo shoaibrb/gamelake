@@ -164,6 +164,28 @@ const tr: GuideSet = {
         ["Kelime zincirini arkadaşlarımla online oynayabilir miyim?", "Evet. Başlangıç kartında Çevrimiçi'ne bas, bir masa aç ve bağlantıyı arkadaşlarına gönder ya da kendi dilinde oynayan biriyle eşleşmek için Hızlı eşleşme'yi kullan. 2–4 kişi sırayla oynar; süren biter ya da pes edersen oyun dışı kalırsın, son kalan kazanır. Boş koltuklara Hops oturur."],
       ],
     },
+    colorlines: {
+      intro:
+        "Renkli Toplar'ı ücretsiz oyna: 9 × 9 tahtada cam topları kaydır, aynı renkten beş veya daha fazlasını satır, sütun ya da çaprazda yan yana getirip sil ve puan topla. Hiçbir şey silmeyen her hamlede üç yeni top gelir ve tahta yavaş yavaş dolar. Kolay, Normal ya da Zor seç, herkes için aynı olan günlük tahtayı oyna veya bir arkadaşınla aynı toplarla 75 hamlede kapış.",
+      howTo: [
+        "Bir topa dokunup kaldır, sonra boş bir kareye dokun. Top, ancak arada boş karelerden bir yol varsa gider (yukarı, aşağı, sola, sağa).",
+        "Aynı renkten beş veya daha fazla topu satır, sütun ya da çaprazda yan yana getir: silinir ve puan getirir.",
+        "Hamlen hiçbir şey silmezse Sıradaki üç top rastgele boş karelere düşer.",
+        "Tahta dolunca oyun biter. Kolay beş, Normal altı, Zor yedi renk kullanır.",
+      ],
+      tips: [
+        "Tahtanın ortasını açık tut: köşelere sıkışan toplar zor hareket eder.",
+        "Aynı anda iki üç sıra hazırla, her biri bir iki top eksik olsun.",
+        "Hamle yapmadan önce sıradaki üç topa bak ve gelen renge yer bırak.",
+        "Takıldın mı? Hops'un yüzüne dokun: iyi bir hamle gösterir ama oyun alıştırma sayılır.",
+      ],
+      faq: [
+        ["Renkli Toplar nasıl oynanır?", "Her turda bir topu ulaşabileceği boş bir kareye taşırsın. Aynı renkten beş veya daha fazlası yan yana gelince silinir ve puan verir. Hiçbir şey silinmezse üç top gelir; tahta dolunca oyun biter."],
+        ["Bir sıra kaç puan?", "Beş top 10, altı 12, yedi 16, sekiz 22, dokuz 30 puan."],
+        ["Ücretsiz mi?", "Evet, telefonda ve bilgisayarda ücretsiz; hesap ya da indirme gerekmez."],
+        ["Kapışma nasıl işler?", "Sen ve arkadaşın aynı yerlere gelen aynı topları alırsınız. Herkes 75 hamle oynar, puanı yüksek olan kazanır."],
+      ],
+    },
     colorbynumber: {
       intro:
         "Sayılarla boyamayı ücretsiz oyna: bir renk seç, numarası o renk olan her kareyi boya ve resmin ortaya çıkışını izle. GameLake için çizilmiş üç boyutta 25 resim, her gün yeni bir resim ve en çok dört arkadaşla aynı resmi birlikte boyama modu.",

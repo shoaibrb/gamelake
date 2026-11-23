@@ -166,6 +166,28 @@ const en: GuideSet = {
         ["Can I play word chain online with friends?", "Yes. Press Online on the start card to make a table and send your friends the link, or use Quick match to meet someone playing in your language. 2 to 4 people take turns; run out of time or give up and you are out, and the last one standing wins. Hops fills any empty seat."],
       ],
     },
+    colorlines: {
+      intro:
+        "Play Color Lines free online: move glass balls around a 9 × 9 board and line up five or more of one colour in a row, a column or a diagonal to clear them and score. Every move that clears nothing lets three new balls in, so the board slowly fills up. Plan your lines, keep the middle open, and see how long you can last. Pick Easy, Normal or Hard, play the daily board that is the same for everyone, or challenge a friend to 75 moves with exactly the same balls.",
+      howTo: [
+        "Tap a ball to lift it, then tap an empty cell. The ball rolls there only if a path of empty cells joins the two (up, down, left or right, never diagonally).",
+        "Line up five or more balls of the same colour in a row, column or diagonal. They clear at once and score points; longer lines and crosses score more.",
+        "If your move clears nothing, the three balls shown under Next drop onto random empty cells. A move that clears a line brings no new balls.",
+        "The game ends when the board is full. Easy uses five colours, Normal six and Hard seven: fewer colours make lines easier to build.",
+      ],
+      tips: [
+        "Keep the centre of the board open. Balls stuck in corners are hard to move, while open space in the middle gives every ball a way through.",
+        "Build two or three lines at once, each one or two balls short. When the next balls arrive one of them usually finishes a line.",
+        "Look at the Next three before you move: if a colour you are building is coming, leave room for it near your line.",
+        "Stuck? Tap Hops' face. He lifts a ball and rings the cell to send it to, but the game then counts as practice and stays off the boards.",
+      ],
+      faq: [
+        ["How do you play Color Lines?", "Move one ball per turn to any empty cell it can reach through empty cells. Five or more of one colour in a straight line, across, down or diagonally, clear and score. Each move that clears nothing adds three new balls, and the game ends when the board is full."],
+        ["How are points scored?", "Five balls in a line give 10 points, six give 12, seven 16, eight 22 and nine 30. Clearing a cross, two lines at once, counts every ball in both lines together."],
+        ["Is Color Lines free?", "Yes. It is free on phone and computer, with no account and no download. Sign in only if you want your best scores on the leaderboards."],
+        ["How does the Challenge work?", "You and a friend get the same seed, so the same balls arrive in the same places for the same board. Each of you plays 75 moves and the higher score wins. Send the link or use Quick match."],
+      ],
+    },
     colorbynumber: {
       intro:
         "Play Color by Number free online: pick a colour, fill in every square with its number and watch the picture appear. 25 pictures drawn for GameLake in three sizes, a new picture every day, and a mode where up to four friends paint the same picture together.",

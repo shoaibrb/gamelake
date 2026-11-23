@@ -163,6 +163,28 @@ const it: GuideSet = {
         ["Posso giocare a catena di parole online con gli amici?", "Sì. Tocca Online sulla scheda iniziale per aprire un tavolo e mandare il link agli amici, oppure usa Partita veloce per giocare con qualcuno che gioca nella tua lingua. Da 2 a 4 persone giocano a turno; se finisci il tempo o ti arrendi sei fuori, e vince l’ultimo rimasto. Hops prende i posti liberi."],
       ],
     },
+    colorlines: {
+      intro:
+        "Gioca gratis a Linee di colori: sposta palline di vetro su un tabellone 9 × 9 e metti in fila cinque o più palline dello stesso colore in riga, colonna o diagonale per toglierle e fare punti. Ogni mossa che non toglie niente fa entrare tre palline nuove, e il tabellone si riempie piano piano. Scegli Facile, Normale o Difficile, gioca il tabellone del giorno o sfida un amico in 75 mosse con le stesse palline.",
+      howTo: [
+        "Tocca una pallina per sollevarla, poi una casella vuota. Ci arriva solo se c'è una strada di caselle vuote (su, giù, sinistra o destra).",
+        "Metti in fila cinque o più palline dello stesso colore in riga, colonna o diagonale: spariscono e fanno punti.",
+        "Se la mossa non toglie niente, le tre palline in arrivo cadono su caselle vuote a caso.",
+        "La partita finisce quando il tabellone è pieno. Facile ha cinque colori, Normale sei e Difficile sette.",
+      ],
+      tips: [
+        "Tieni libero il centro: le palline negli angoli si muovono male.",
+        "Prepara due o tre linee insieme, a una o due palline dalla fine.",
+        "Guarda le tre in arrivo prima di muovere e lascia spazio al colore che arriva.",
+        "Bloccato? Tocca la faccia di Hops: ti mostra una buona mossa, ma la partita conta come allenamento.",
+      ],
+      faq: [
+        ["Come si gioca a Linee di colori?", "A ogni turno sposti una pallina in una casella vuota che può raggiungere. Cinque o più dello stesso colore in linea spariscono e fanno punti. Se non togli niente entrano tre palline; la partita finisce col tabellone pieno."],
+        ["Quanti punti vale una linea?", "Cinque palline valgono 10 punti, sei 12, sette 16, otto 22 e nove 30."],
+        ["È gratis?", "Sì, gratis su telefono e computer, senza account e senza download."],
+        ["Come funziona la sfida?", "Tu e un amico ricevete le stesse palline negli stessi posti. Ognuno gioca 75 mosse e vince chi fa più punti."],
+      ],
+    },
     colorbynumber: {
       intro:
         "Gioca gratis a colorare con i numeri: scegli un colore, colora ogni casella con il suo numero e guarda apparire il disegno. 25 disegni creati per GameLake in tre misure, un disegno nuovo ogni giorno e una modalità per colorare lo stesso disegno con un massimo di quattro amici.",

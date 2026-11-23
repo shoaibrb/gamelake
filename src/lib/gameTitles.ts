@@ -311,6 +311,17 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "끝말잇기를 무료로 즐겨요. 두음법칙도 되고, 홉스와 세 난이도로 겨루거나 친구들과 한 기기로, 오늘의 끝말잇기까지. 설치 없이 바로.",
     },
   },
+  // Color Lines (23 Nov 2026): PL gra w kulki 29K KD 9
+  colorlines: {
+    en: {
+      title: "Color Lines: Free Online Ball Lines Game",
+      description: "Play Color Lines free: move glass balls on a 9 × 9 board and line up five of a colour to clear them. Three levels, a daily board and a 75-move challenge.",
+    },
+    pl: {
+      title: "Gra w kulki online za darmo",
+      description: "Gra w kulki za darmo: przesuwaj kulki na planszy 9 × 9 i układaj pięć jednego koloru w linii. Trzy poziomy, plansza dnia i wyzwanie na 75 ruchów.",
+    },
+  },
   // Color by Number (23 Nov 2026): US color by number 75K KD 41, JP 塗り絵 44K KD 9, FR coloriage magique 28K KD 0, BR jogo de pintar 7.3K
   colorbynumber: {
     en: {

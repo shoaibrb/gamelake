@@ -27,6 +27,7 @@ export const GAME_INDEX: Record<string, { c: Category; n: readonly string[] }> =
   "wordchain": { c: "word", n: ["Word Chain","Cadena de Palabras","Corrente de Palavras","Kelime Zinciri","Chaîne de Mots","Wortkette","Łańcuch Słów","Catena di Parole","Woordketting","Ordkedja","しりとり","끝말잇기"] },
   "stop": { c: "word", n: ["Stop! Categories","Stop","Stop (Adedonha)","İsim Şehir","Petit Bac","Stadt Land Fluss","Państwa Miasta","Nomi Cose Città","Stop!","Stopp!","ストップゲーム","스톱 게임"] },
   "colorbynumber": { c: "puzzle", n: ["Color by Number","Colorear por Números","Jogo de Pintar","Sayılarla Boyama","Coloriage Magique","Malen nach Zahlen","Kolorowanki","Colora con i Numeri","Kleuren op Nummer","Måla efter Nummer","塗り絵","숫자 색칠하기"] },
+  "colorlines": { c: "puzzle", n: ["Color Lines","Líneas de Colores","Linhas de Cores","Renkli Toplar","Lignes de Couleurs","Farbkugeln","Kulki","Linee di Colori","Kleurballen","Färgkulor","カラーライン","컬러 라인"] },
   "maze": { c: "puzzle", n: ["Maze","Laberinto","Labirinto","Labirent","Labyrinthe","Labyrinth","Labirynt","Labirinto","Doolhof","Labyrint","迷路","미로찾기"] },
   "sudoku": { c: "puzzle", n: ["Sudoku","Sudoku","Sudoku","Sudoku","Sudoku","Sudoku","Sudoku","Sudoku","Sudoku","Sudoku","ナンプレ","스도쿠"] },
   "minesweeper": { c: "puzzle", n: ["Minesweeper","Buscaminas","Campo Minado","Mayın Tarlası","Démineur","Minesweeper","Saper","Campo minato","Mijnenveger","Minröj","マインスイーパー","지뢰찾기"] },

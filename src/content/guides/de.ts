@@ -164,6 +164,28 @@ const de: GuideSet = {
         ["Kann ich Wortkette online mit Freunden spielen?", "Ja. Tippe auf der Startkarte auf Online, um einen Tisch zu öffnen und deinen Freunden den Link zu schicken, oder nutze Schnelles Spiel, um jemanden zu treffen, der in deiner Sprache spielt. 2 bis 4 Personen sind abwechselnd dran; läuft deine Zeit ab oder gibst du auf, bist du raus, und wer zuletzt übrig ist, gewinnt. Hops setzt sich auf freie Plätze."],
       ],
     },
+    colorlines: {
+      intro:
+        "Spiel Farbkugeln kostenlos: Schieb Glaskugeln über ein Brett mit 9 × 9 Feldern und bring fünf oder mehr einer Farbe in eine Reihe, Spalte oder Diagonale, damit sie verschwinden und Punkte bringen. Jeder Zug, der nichts abräumt, bringt drei neue Kugeln, und das Brett füllt sich langsam. Wähl Leicht, Normal oder Schwer, spiel das Tagesbrett, das für alle gleich ist, oder fordere Freunde zu 75 Zügen mit denselben Kugeln heraus.",
+      howTo: [
+        "Tipp eine Kugel an, um sie anzuheben, dann ein freies Feld. Sie rollt nur hin, wenn freie Felder einen Weg bilden (hoch, runter, links, rechts).",
+        "Bring fünf oder mehr Kugeln einer Farbe in eine Reihe, Spalte oder Diagonale: Sie verschwinden und bringen Punkte.",
+        "Räumt dein Zug nichts ab, fallen die drei angezeigten Kugeln auf zufällige freie Felder.",
+        "Das Spiel endet, wenn das Brett voll ist. Leicht hat fünf Farben, Normal sechs und Schwer sieben.",
+      ],
+      tips: [
+        "Halte die Mitte frei: Kugeln in den Ecken lassen sich schwer bewegen.",
+        "Bau zwei oder drei Reihen gleichzeitig, jeweils ein oder zwei Kugeln vor dem Ziel.",
+        "Schau vor dem Zug auf die nächsten drei und lass Platz für die Farbe, die kommt.",
+        "Kommst du nicht weiter? Tipp auf Hops' Gesicht: Er zeigt einen guten Zug, dann zählt das Spiel aber als Übung.",
+      ],
+      faq: [
+        ["Wie spielt man Farbkugeln?", "Du schiebst pro Zug eine Kugel auf ein freies Feld, das sie erreichen kann. Fünf oder mehr einer Farbe in einer Linie verschwinden und bringen Punkte. Ohne Abräumen kommen drei Kugeln dazu; ist das Brett voll, ist das Spiel vorbei."],
+        ["Wie viele Punkte bringt eine Reihe?", "Fünf Kugeln bringen 10 Punkte, sechs 12, sieben 16, acht 22 und neun 30."],
+        ["Ist es kostenlos?", "Ja, kostenlos auf Handy und Computer, ohne Konto und ohne Download."],
+        ["Wie funktioniert das Duell?", "Du und ein Freund bekommt dieselben Kugeln an denselben Stellen. Jeder spielt 75 Züge, die meisten Punkte gewinnen."],
+      ],
+    },
     colorbynumber: {
       intro:
         "Spiel Malen nach Zahlen kostenlos online: Wähle eine Farbe, male jedes Feld mit ihrer Zahl aus und sieh zu, wie das Bild entsteht. 25 Bilder, für GameLake gezeichnet, in drei Größen, jeden Tag ein neues Bild und ein Modus, in dem bis zu vier Freunde dasselbe Bild zusammen malen.",

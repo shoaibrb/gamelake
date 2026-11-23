@@ -15,6 +15,14 @@ export const earlyTapScript = `(function(){var q=window.__glEarly=[];document.ad
  */
 export const thumbScript = `(function(){function m(e){var t=e.target,p=t&&t.tagName==="IMG"&&t.parentElement;if(p&&p.hasAttribute("data-thumb"))p.setAttribute("data-in","")}document.addEventListener("load",m,true);document.addEventListener("error",m,true)})();`;
 
+/**
+ * The start card's Play fills with what has really arrived before the page's code runs (Shoaib, 23 Nov 2026: "until the
+ * entire game loads on the user's device they can see a loading"). No React code runs until hydration, so this reads it
+ * from <head>: the page's own script files (script src + modulepreload) against the resources that have finished, and
+ * writes the share as `--gl-load` on <html>; globals.css draws it on `[data-gl-play]` until GameShell marks the game live.
+ */
+export const loadScript = `(function(){var w={},n=0,g=0,h=document.documentElement;function L(){var a=document.querySelectorAll("script[src],link[rel=modulepreload]");for(var i=0;i<a.length;i++){var u=a[i].src||a[i].href;if(u&&!w[u]){w[u]=1;n++}}}function S(es){for(var i=0;i<es.length;i++)if(w[es[i].name]===1){w[es[i].name]=2;g++}h.style.setProperty("--gl-load",String(Math.max(.06,n?g/n:0)))}try{var o=new PerformanceObserver(function(l){L();S(l.getEntries())});o.observe({type:"resource",buffered:true});addEventListener("load",function(){o.disconnect()})}catch(e){}document.addEventListener("DOMContentLoaded",function(){L();S(performance.getEntriesByType("resource"))})})();`;
+
 type EarlyWindow = Window & { __glEarly?: HTMLElement[]; __glEarlyHook?: (b: HTMLElement) => void };
 
 const awake = (el: Element) => Object.keys(el).some((k) => k.startsWith("__reactProps"));

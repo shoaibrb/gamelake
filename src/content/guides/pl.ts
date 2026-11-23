@@ -164,6 +164,28 @@ const pl: GuideSet = {
         ["Czy mogę grać w łańcuch słów online ze znajomymi?", "Tak. Na karcie startowej wybierz Online, aby otworzyć stół i wysłać znajomym link, albo wybierz Szybka gra, żeby zagrać z kimś, kto gra w twoim języku. Od 2 do 4 osób gra po kolei; gdy skończy ci się czas albo się poddasz, odpadasz, a wygrywa ostatnia osoba w grze. Hops zajmuje wolne miejsca."],
       ],
     },
+    colorlines: {
+      intro:
+        "Zagraj w kulki za darmo online: przesuwaj szklane kulki po planszy 9 × 9 i ustawiaj pięć lub więcej kulek jednego koloru w rzędzie, kolumnie albo po skosie, żeby je zbić i zdobyć punkty. Każdy ruch, który niczego nie zbija, wpuszcza trzy nowe kulki, więc plansza powoli się zapełnia. Wybierz poziom Łatwy, Normalny lub Trudny, zagraj planszę dnia albo wyzwij znajomego na 75 ruchów z tymi samymi kulkami.",
+      howTo: [
+        "Dotknij kulki, żeby ją podnieść, a potem pustego pola. Kulka dojdzie tylko wtedy, gdy prowadzi tam droga z pustych pól (w górę, w dół, w lewo lub w prawo).",
+        "Ustaw pięć lub więcej kulek tego samego koloru w rzędzie, kolumnie lub po skosie: znikną i dadzą punkty.",
+        "Jeśli ruch niczego nie zbije, trzy kulki z podglądu spadną na losowe puste pola.",
+        "Gra kończy się, gdy plansza jest pełna. Łatwy ma pięć kolorów, Normalny sześć, a Trudny siedem.",
+      ],
+      tips: [
+        "Trzymaj środek planszy wolny: kulki w rogach trudno przesunąć.",
+        "Buduj dwie lub trzy linie naraz, każdą o jedną lub dwie kulki od celu.",
+        "Przed ruchem sprawdź trzy następne kulki i zostaw miejsce na nadchodzący kolor.",
+        "Utknąłeś? Dotknij twarzy Hopsa: pokaże dobry ruch, ale gra liczy się wtedy jako trening.",
+      ],
+      faq: [
+        ["Jak grać w kulki?", "W każdym ruchu przesuwasz jedną kulkę na puste pole, do którego może dojść. Pięć lub więcej kulek jednego koloru w linii znika i daje punkty. Gdy nic nie zbijesz, wchodzą trzy nowe kulki, a gra kończy się, gdy plansza jest pełna."],
+        ["Ile punktów daje linia?", "Pięć kulek daje 10 punktów, sześć 12, siedem 16, osiem 22, a dziewięć 30."],
+        ["Czy gra w kulki jest darmowa?", "Tak, za darmo na telefonie i komputerze, bez konta i bez pobierania."],
+        ["Jak działa wyzwanie?", "Ty i znajomy dostajecie te same kulki w tych samych miejscach. Każdy gra 75 ruchów, a wygrywa ten, kto ma więcej punktów."],
+      ],
+    },
     colorbynumber: {
       intro:
         "Graj za darmo w kolorowanki z numerami: wybierz kolor, pomaluj każde pole z jego numerem i patrz, jak pojawia się obrazek. 25 obrazków narysowanych dla GameLake w trzech rozmiarach, nowy obrazek codziennie i tryb, w którym nawet cztery osoby malują jeden obrazek razem.",

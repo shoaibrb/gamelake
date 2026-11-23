@@ -164,6 +164,28 @@ const es: GuideSet = {
         ["¿Puedo jugar a la cadena de palabras online con amigos?", "Sí. Pulsa En línea en la tarjeta de inicio para crear una mesa y mandar el enlace a tus amigos, o usa Partida rápida para jugar con alguien que juegue en tu idioma. Juegan de 2 a 4 personas por turnos; si se te acaba el tiempo o te rindes, quedas fuera, y gana el último que queda. Hops ocupa los asientos libres."],
       ],
     },
+    colorlines: {
+      intro:
+        "Juega gratis a Líneas de colores: mueve bolas de cristal por un tablero de 9 × 9 y alinea cinco o más del mismo color en fila, columna o diagonal para quitarlas y sumar puntos. Cada movimiento que no limpia nada trae tres bolas nuevas, así que el tablero se va llenando. Elige Fácil, Normal o Difícil, juega el tablero del día o reta a un amigo a 75 movimientos con las mismas bolas.",
+      howTo: [
+        "Toca una bola para levantarla y luego una casilla vacía. Solo llega si hay un camino de casillas vacías (arriba, abajo, izquierda o derecha).",
+        "Alinea cinco o más bolas del mismo color en fila, columna o diagonal: desaparecen y suman puntos.",
+        "Si tu movimiento no limpia nada, las tres bolas de Siguientes caen en casillas vacías al azar.",
+        "La partida acaba cuando el tablero se llena. Fácil usa cinco colores, Normal seis y Difícil siete.",
+      ],
+      tips: [
+        "Deja libre el centro del tablero: las bolas de las esquinas cuestan de mover.",
+        "Prepara dos o tres líneas a la vez, a una o dos bolas de completarse.",
+        "Mira las tres siguientes antes de mover y deja sitio para el color que llega.",
+        "¿Atascado? Toca la cara de Hops: te señala un buen movimiento, aunque la partida cuenta como práctica.",
+      ],
+      faq: [
+        ["¿Cómo se juega a Líneas de colores?", "Mueves una bola por turno a una casilla vacía a la que pueda llegar. Cinco o más del mismo color en línea desaparecen y suman. Si no limpias nada entran tres bolas, y la partida acaba con el tablero lleno."],
+        ["¿Cuántos puntos da cada línea?", "Cinco bolas dan 10 puntos, seis 12, siete 16, ocho 22 y nueve 30."],
+        ["¿Es gratis?", "Sí, gratis en móvil y ordenador, sin cuenta ni descargas."],
+        ["¿Cómo funciona el desafío?", "Tú y un amigo recibís las mismas bolas en los mismos sitios. Cada uno juega 75 movimientos y gana quien tenga más puntos."],
+      ],
+    },
     colorbynumber: {
       intro:
         "Juega gratis a colorear por números: elige un color, rellena cada casilla con su número y mira cómo aparece el dibujo. 25 dibujos hechos para GameLake en tres tamaños, un dibujo nuevo cada día y un modo para pintar el mismo dibujo con hasta cuatro amigos.",

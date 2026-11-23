@@ -2,7 +2,7 @@ import { splashLinks } from "@/lib/splash";
 import type { ReactNode } from "react";
 import { hreflang, type Locale } from "@/lib/i18n";
 import { appModeScript } from "@/lib/appModeScript";
-import { earlyTapScript, thumbScript } from "@/lib/earlyTap";
+import { earlyTapScript, loadScript, thumbScript } from "@/lib/earlyTap";
 import { seasonScript } from "@/lib/christmas";
 import { rewardsScript } from "@/lib/rewards";
 import "@/styles/globals.css";
@@ -36,7 +36,7 @@ export function RootHtml({
         <meta name="mobile-web-app-capable" content="yes" />
         {/* The Android app: mark <html data-app> before anything paints (src/lib/appMode.ts). */}
         <script dangerouslySetInnerHTML={{ __html: appModeScript }} />
-        <script dangerouslySetInnerHTML={{ __html: earlyTapScript + thumbScript }} />
+        <script dangerouslySetInnerHTML={{ __html: earlyTapScript + thumbScript + loadScript }} />
         {/* Christmas header link from 1 Dec (src/lib/christmas.ts) */}
         <script dangerouslySetInnerHTML={{ __html: seasonScript }} />
         {/* Your card back (Me → Rewards), before the cards paint (src/lib/rewards.ts) */}

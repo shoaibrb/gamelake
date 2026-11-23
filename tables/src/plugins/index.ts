@@ -38,6 +38,7 @@ import { go } from "./go";
 import { wordchain } from "./wordchain";
 import { stop } from "./stop";
 import { colorbynumber } from "./colorbynumber";
+import { colorlines } from "./colorlines";
 import { shogi } from "./shogi";
 import { koikoi } from "./koikoi";
 import { penalty } from "./penalty";
@@ -135,6 +136,7 @@ export const PLUGINS: Record<TableGame, Plugin> = {
   wordchain,
   stop,
   colorbynumber,
+  colorlines,
   shogi,
   koikoi,
   penalty,

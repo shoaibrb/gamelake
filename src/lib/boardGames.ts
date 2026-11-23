@@ -34,6 +34,7 @@ export const scoreGames = [
   "wordchain",
   "stop",
   "colorbynumber",
+  "colorlines",
   "spacerocks",
   "minigolf",
   "brickbreaker",

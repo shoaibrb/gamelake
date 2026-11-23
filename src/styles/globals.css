@@ -388,3 +388,44 @@ html[data-app] [data-app-hide] {
   transition: transform 0.35s ease-out;
   pointer-events: none;
 }
+
+/* A start card drawn on the server shows before its game's code has arrived: until GameShell marks the game live, its
+   Play button ([data-gl-play]) fills with what has downloaded (--gl-load on <html>, written by loadScript in earlyTap.ts from <head>). A press meanwhile is
+   kept (earlyTap) and played once the game runs. */
+[data-gl-game]:not([data-gl-live]) [data-gl-play] {
+  position: relative;
+  overflow: hidden;
+  cursor: progress;
+}
+[data-gl-game]:not([data-gl-live]) [data-gl-play]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.34));
+  transform-origin: left center;
+  transform: scaleX(var(--gl-load, 0.06));
+  transition: transform 0.35s ease-out;
+  pointer-events: none;
+}
+/* a skeleton for anything a game fills in after its first paint (gallery tiles, a hero picture, a list):
+   the same soft diagonal light as the loading card, never an empty gap that pops in */
+.gl-shimmer {
+  background-color: var(--gl-shimmer-bg, rgba(127, 127, 127, 0.14));
+  background-image: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.16) 45%, rgba(255, 255, 255, 0.28) 50%, rgba(255, 255, 255, 0.16) 55%, transparent 70%);
+  background-size: 250% 100%;
+  background-repeat: no-repeat;
+  animation: glShimmer 1.6s ease-in-out infinite;
+}
+@keyframes glShimmer {
+  from {
+    background-position: 130% 0;
+  }
+  to {
+    background-position: -30% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gl-shimmer {
+    animation: none;
+  }
+}

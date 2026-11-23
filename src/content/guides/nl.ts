@@ -163,6 +163,28 @@ const nl: GuideSet = {
         ["Kan ik woordketting online spelen met vrienden?", "Ja. Tik op Online op de startkaart om een tafel te openen en je vrienden de link te sturen, of gebruik Snel spelen om iemand te treffen die in jouw taal speelt. 2 tot 4 mensen zijn om de beurt; is je tijd op of geef je op, dan lig je eruit, en wie als laatste over is wint. Hops neemt lege plekken in."],
       ],
     },
+    colorlines: {
+      intro:
+        "Speel Kleurballen gratis online: schuif glazen ballen over een bord van 9 × 9 en zet vijf of meer van één kleur op een rij, in een kolom of diagonaal om ze weg te spelen en punten te scoren. Elke zet die niets wegspeelt, laat drie nieuwe ballen binnen, dus het bord loopt langzaam vol. Kies Makkelijk, Normaal of Moeilijk, speel het dagbord dat voor iedereen gelijk is of daag een vriend uit voor 75 zetten met dezelfde ballen.",
+      howTo: [
+        "Tik op een bal om hem op te tillen en dan op een leeg vak. Hij rolt er alleen heen als lege vakken een weg vormen (omhoog, omlaag, links of rechts).",
+        "Zet vijf of meer ballen van dezelfde kleur op een rij, in een kolom of diagonaal: ze verdwijnen en leveren punten op.",
+        "Speelt je zet niets weg, dan vallen de drie volgende ballen op willekeurige lege vakken.",
+        "Het spel is uit als het bord vol is. Makkelijk heeft vijf kleuren, Normaal zes en Moeilijk zeven.",
+      ],
+      tips: [
+        "Houd het midden vrij: ballen in de hoeken zijn lastig te verplaatsen.",
+        "Bouw twee of drie rijen tegelijk, elk één of twee ballen van af.",
+        "Kijk voor je zet naar de volgende drie en laat ruimte voor de kleur die eraan komt.",
+        "Vast? Tik op het gezicht van Hops: hij wijst een goede zet aan, maar het spel telt dan als oefening.",
+      ],
+      faq: [
+        ["Hoe speel je Kleurballen?", "Je verplaatst elke beurt één bal naar een leeg vak dat hij kan bereiken. Vijf of meer van één kleur op een lijn verdwijnen en leveren punten op. Speel je niets weg, dan komen er drie ballen bij; het spel stopt als het bord vol is."],
+        ["Hoeveel punten levert een rij op?", "Vijf ballen geven 10 punten, zes 12, zeven 16, acht 22 en negen 30."],
+        ["Is het gratis?", "Ja, gratis op telefoon en computer, zonder account en zonder download."],
+        ["Hoe werkt de uitdaging?", "Jij en een vriend krijgen dezelfde ballen op dezelfde plekken. Ieder speelt 75 zetten en de hoogste score wint."],
+      ],
+    },
     colorbynumber: {
       intro:
         "Speel gratis kleuren op nummer online: kies een kleur, kleur elk vakje met dat nummer en zie de plaat verschijnen. 25 platen getekend voor GameLake in drie maten, elke dag een nieuwe plaat en een modus waarin tot vier vrienden samen dezelfde plaat kleuren.",

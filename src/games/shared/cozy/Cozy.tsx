@@ -7,7 +7,7 @@
  * (`--cz-*`) on a class of its own, passed as `look`.
  */
 
-import { useCallback, useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
 import type { Locale } from "@/lib/i18n";
 import type { EndParts } from "../GameShell";
 import { HopChip } from "../HopChip";
@@ -278,6 +278,7 @@ export function CozyStart({
   extra,
   playLabel,
   onPlay,
+  loading,
   onClose,
   onLeave,
 }: PeekProps & {
@@ -296,6 +297,8 @@ export function CozyStart({
   extra?: ReactNode;
   playLabel?: string;
   onPlay: () => void;
+  /** 0–1 while something Play needs is still downloading (the game's data): the button fills; null/undefined = ready. */
+  loading?: number | null;
 }) {
   const t = COZY[locale];
   const act = (fn: () => void, stay?: boolean) => () => {
@@ -347,7 +350,13 @@ export function CozyStart({
             {c.badge && <span className={cz.cardBadge}>{c.badge}</span>}
           </button>
         ))}
-        <button type="button" className={cz.go} onClick={act(onPlay)}>
+        <button
+          type="button"
+          className={loading != null ? `${cz.go} gl-fill` : cz.go}
+          style={loading != null ? ({ "--p": loading } as CSSProperties) : undefined}
+          data-gl-play=""
+          onClick={act(onPlay)}
+        >
           {icon(ICONS.play, 16)}
           {playLabel ?? t.play}
         </button>

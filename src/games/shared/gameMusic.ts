@@ -89,6 +89,8 @@ const SPECS: Record<string, S> = {
   stop: s("drive", 52, 112, "ep", "bell", "shaker"),
   // Color by Number: a calm studio afternoon, nylon guitar and a soft flute over a brush groove
   colorbynumber: s("folk", 50, 84, "nylon", "flute", "rim", { pad: true }),
+  // Color Lines: a late-night velvet lounge, electric piano and vibes over brushes
+  colorlines: s("dusk", 48, 92, "ep", "bell", "brush", { pad: true }),
   // Word Chain: a plucked harp like a gayageum over a soft rim groove
   wordchain: s("folk", 46, 88, "harp", "none", "rim"),
   // Cinder Cove: a warm night by the sea, plucked strings and bells over a soft rim groove

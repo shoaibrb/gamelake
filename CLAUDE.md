@@ -1028,6 +1028,27 @@ Figtree); own Cozy frame, upright only (`UPRIGHT`), genre `colouring`.
   `sizes.py` (Hard/Normal on phone and 1920, full screen), `net.py` (two browsers on wrangler dev 8788 + pages dev 8790 to both end cards
   and Next picture; pages dev needs `--inspector-port 9231` while the tables Worker runs).
 
+## Color Lines (kulki, 23 Nov 2026)
+`src/games/colorlines/` (id `colorlines`; pl Kulki /pl/gry/kulki/ on PL gra w kulki 29K KD 9, the only market whose term passes 900; plain
+names and slugs elsewhere, en /games/color-lines/; gameSeo titles en + pl). "Midnight Velvet" look from the approved canvas
+https://claude.ai/artifact/RYNvayhf1U51nFv9aWYQia (LinesDesktop / LinesPhone): navy velvet, brass-framed board, glass balls, Fraunces
+numbers (`/fonts/letterpress.css`); own Cozy frame, upright only (`UPRIGHT`), genre `pieces`.
+- `engine.ts` (pure, shared with the table): 9 × 9, colours 5/6/7 for Easy/Normal/Hard (`COLOURS`), 5 balls to start, 3 `next`; `move`
+  (4-way path through empty cells, `pathTo`), five or more in a row/column/diagonal clear (`linesAt`, points 10/12/16/22/30 by `pointsFor`),
+  a move that clears nothing drops the three next balls on random empty cells from the state's own generator (mulberry32 in `r`): the board
+  is never read to place them (fair-play rule). `bestMove` (Teach me: clears first, else the longest open run, minus what the ball leaves
+  behind), stars per difficulty `STARS` (Hops' greedy play scores ~520/230/180 over a whole game: `/home/claude/tools/lines/sim.ts`).
+  Moves encode as 4 base-36 chars; `replay(seed, d, moves)`.
+- Page: cells are real buttons (arrows move focus), the ball rolls along its path (`STEP_MS` 38) with gold dots, pops on a clear, new
+  balls grow in. Wide frames: score/next | board | moves/cleared (or the live challenge panel); narrow: a you/next/them row over the board.
+  Boards `colorlines-easy/medium/hard/daily` (scores), Teach me = practice (no best). Daily = Normal board from `colorlines-<day>`, one try
+  (ONE_SHOT, bit appended to DAILY_BITS). Best `gl-colorlines-best-*`, pick `gl-colorlines-pick`.
+- Challenge: race plugin `tables/src/plugins/colorlines.ts` (score race, 2 seats, `duration` 900 s): same seed for both, Normal; the
+  browser sends every move so far, the table replays the new ones (≥ 250 ms a move), done at 75 moves (`RACE_MOVES`) or a full board.
+- Guide how-to-play-color-lines (en). Cover `/home/claude/tools/lines/cover/make.py`. Tests `/home/claude/tools/lines/plugsim.ts`,
+  `/home/claude/tests/lines/play.py pc|ph` (Teach me plays to the end card, out/ on 8791), `net.py` (two browsers on wrangler dev 8788 +
+  pages dev 8790, a line-building bot, to both end cards), `fill.py` (throttled phone: the Play fill and an early press on CbN, Stop!, Color Lines).
+
 ## Checklist for every new game
 **Online is part of every build (Shoaib, 21 Nov 2026: "for all games, this one and later, online always as part of the build").** A new game
 ships with its online mode in the same release (turn, race or live plugin in `tables/src/plugins/`, `TABLE_GAMES` meta, the online card on
@@ -1111,6 +1132,23 @@ level: 2048, the patience games, Mahjong, Word Guess, Crossword, the couples dec
 loading card stays up over it instead of an empty dark box. A new game that has to wait for the browser returns
 `<div data-gl-wait="" style={{ minHeight }} />`, never a bare div. While the card is up and no game root (`data-gl-game`) is on the page,
 the player's round full-screen switch and its 24 px top room are hidden.
+
+## Hard rule: loading you can see, for every game (Shoaib, 23 Nov 2026)
+Until the whole game is on the player's device they see it loading; nothing ever looks ready while taps go nowhere, and nothing pops
+into an empty gap. Every new game (and every revamp) ships with all four:
+1. **The loading card** (`GameLoading.tsx`) covers the box until the game renders. A game that draws nothing on the server returns
+   `<div data-gl-wait="" style={{ minHeight }} />` while it waits, never a bare div.
+2. **The Play button fills with real progress.** Start-card Play buttons carry `data-gl-play` (CozyStart and RoomFrame already do):
+   until GameShell is live in the browser (`data-gl-live` on its root) the button fills from `--gl-load` on <html>, written from <head>
+   by `loadScript` (earlyTap.ts: the page's own script files that have arrived; no React code runs before hydration).
+   Data a game loads after that (pictures, word banks, levels, 3D scenes) keeps it filling: CozyStart `loading={ready ? null :
+   (useLoadProgress({ game: "<id>", on: !ready }) ?? 0.06)}`; own start cards use `.gl-fill` + `--p` (Pool, Rooftop, Drift, Penalty).
+3. **A press before it's ready is kept** and plays the moment it is (Color by Number's `queued`, Stop!'s `loadBank().then(begin)`,
+   Pool's `queued`); the earlyTap script replays taps made before React woke up.
+4. **Skeletons, not pop-ins.** Anything a start card or game fills in later (gallery tiles, a hero picture, a level list, avatars)
+   shows a placeholder of the same size with the shared `gl-shimmer` class (globals.css; set `--gl-shimmer-bg` to the game's paper)
+   until it's in. Thumbnails in lists shimmer by themselves (`data-thumb`).
+Check it on a throttled phone (Playwright CDP: 9 Mbps, CPU ×4): the fill moves, a press during it plays, no empty gap appears.
 
 ## Pinball "Starlit Observatory" (22 Nov 2026)
 Shoaib picked A of the canvas "Pinball: own frame" (https://claude.ai/artifact/BtPsHjMNYJhG78jab7RY3Z). Room frame (GameShell `room` with
