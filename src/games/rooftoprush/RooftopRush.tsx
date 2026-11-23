@@ -16,9 +16,12 @@ import { CHARS, loadMocap, type Char } from "./mocap";
  * (runner.bin) only if the boy's file fails.
  */
 const loadRunner = () => {
-  const girl = loadMocap("girl").catch(() => {});
   const boy = loadMocap("boy").catch(() => loadRunnerModel());
-  return currentLook().char === "c-girl" ? Promise.all([boy, girl]) : boy;
+  if (currentLook().char === "c-girl") return Promise.all([boy, loadMocap("girl").catch(() => {})]);
+  // the girl's 850 KB wait until the boy and the roofs are in (on a phone they slowed the menu by seconds); rivals who'd be
+  // her run as the boy until she arrives
+  void Promise.all([boy, loadEnvTextures()]).then(() => setTimeout(() => loadMocap("girl").catch(() => {}), 1500));
+  return boy;
 };
 // start the downloads the moment the game's code arrives (not after the menu has mounted): the menu's runner used to
 // show up seconds after the rest
@@ -693,7 +696,7 @@ export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
   const nameOf = (id: string) => t.items[id] ?? item(id).name;
   const stepRunner = (d: number) => {
     const next = RUNNERS[(runnerIx + d + RUNNERS.length) % RUNNERS.length];
-    if (next && buyOrWear(next.id)) { rrSfx.pickup(); setLookV((x) => x + 1); }
+    if (next && buyOrWear(next.id)) { rrSfx.pickup(); setLookV((x) => x + 1); if (next.id === "c-girl") loadMocap("girl").catch(() => {}); }
   };
   const runnerPick = RUNNERS.length < 2 ? null : (
     <>

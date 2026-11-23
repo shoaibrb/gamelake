@@ -62,3 +62,11 @@
   outline: 3px solid currentColor;
   outline-offset: 2px;
 }
+/* the save-your-win line: solid border so it reads as the first thing to do */
+.save {
+  border-style: solid;
+}
+.fill {
+  border-width: 2px;
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}

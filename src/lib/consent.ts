@@ -38,6 +38,9 @@ function testHost(): boolean {
 
 export function isIgnored(): boolean {
   if (typeof window === "undefined") return false;
+  // the team opens gamelake.com/?nocount=1 once on each of their devices (the link is in the admin's sidebar): never counted
+  // again from that browser. Anyone could do it to themselves; it only leaves their own visits out.
+  if (/[?&]nocount=1(&|$)/.test(location.search)) write(IGNORE_KEY, "1");
   return read(IGNORE_KEY) === "1" || testHost();
 }
 

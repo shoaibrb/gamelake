@@ -323,6 +323,11 @@ type GameData = {
     q1: N;
     q5: N;
     qlong: N;
+    qmenu?: N;
+    qt2?: N;
+    qt10?: N;
+    qt11?: N;
+    qtap?: N;
     back: N;
     countries: N;
   };
@@ -453,6 +458,13 @@ export function GameDetail({
         ["Where people quit", "1–5 minutes %", pct(k?.q5, k?.rounds)],
         ["Where people quit", "5+ minutes %", pct(k?.qlong, k?.rounds)],
       );
+      if (k?.qtap)
+        r.push(
+          ["How far quitters got", "Still on the start card %", pct(k.qmenu, k.qtap)],
+          ["How far quitters got", "1–2 taps %", pct(k.qt2, k.qtap)],
+          ["How far quitters got", "3–10 taps %", pct(k.qt10, k.qtap)],
+          ["How far quitters got", "11+ taps %", pct(k.qt11, k.qtap)],
+        );
       for (const m of d.modes)
         r.push(["Modes", `${modeName(m.mode)} rounds`, n0(m.started)], ["Modes", `${modeName(m.mode)} finished %`, pct(m.finished, m.started)]);
       for (const x of d.hours) r.push(["When people play", `${String((x.h + PKT) % 24).padStart(2, "0")}:00 Pakistan time`, x.n]);
@@ -557,6 +569,15 @@ export function GameDetail({
           <Share label="In the first minute" value={`${pct(k?.q1, k?.rounds)}%`} share={pct(k?.q1, k?.rounds)} color="#ff9a6e" />
           <Share label="After 1–5 minutes" value={`${pct(k?.q5, k?.rounds)}%`} share={pct(k?.q5, k?.rounds)} color="#ff9a6e" />
           <Share label="After 5+ minutes" value={`${pct(k?.qlong, k?.rounds)}%`} share={pct(k?.qlong, k?.rounds)} color="#ff9a6e" />
+          {k?.qtap ? (
+            <>
+              <h3 style={{ margin: "18px 0 10px", fontSize: 14 }}>How far quitters got ({n0(k.qtap)} rounds)</h3>
+              <Share label="Still on the start card" value={`${pct(k.qmenu, k.qtap)}%`} share={pct(k.qmenu, k.qtap)} color="#ffc46e" />
+              <Share label="After 1–2 taps" value={`${pct(k.qt2, k.qtap)}%`} share={pct(k.qt2, k.qtap)} color="#ffc46e" />
+              <Share label="After 3–10 taps" value={`${pct(k.qt10, k.qtap)}%`} share={pct(k.qt10, k.qtap)} color="#ffc46e" />
+              <Share label="After 11+ taps" value={`${pct(k.qt11, k.qtap)}%`} share={pct(k.qt11, k.qtap)} color="#ffc46e" />
+            </>
+          ) : null}
         </section>
         <section className={`${s.card} ${s.tableBox} ${rep.sec("modes")}`} style={{ flex: "1 1 340px" }} aria-label="Modes">
           <h2 style={{ padding: "20px 20px 4px" }}>Modes</h2>

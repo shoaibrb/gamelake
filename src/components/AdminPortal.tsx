@@ -246,6 +246,7 @@ export function AdminPortal() {
             ))}
           </div>
         ))}
+        <NoCount />
       </nav>
       <main className={s.adminMain}>
         {!sub && <header className={s.sectionHead}>
@@ -1866,5 +1867,27 @@ function TeamRow({ m, all, mine, you, open, onOpen, onSaved }: { m: TeamMember; 
         </div>
       )}
     </li>
+  );
+}
+
+/** "Not counted" line in the sidebar: this browser is left out of analytics; the link does the same on the team's other devices. */
+function NoCount() {
+  const [copied, setCopied] = useState(false);
+  return (
+    <div className={s.noCount}>
+      <span>✓ This device isn&apos;t counted</span>
+      <button
+        type="button"
+        onClick={() => {
+          void navigator.clipboard?.writeText("https://gamelake.com/?nocount=1").then(() => {
+            setCopied(true);
+            setTimeout(() => setCopied(false), 2000);
+          });
+        }}
+        title="Open this link once on your phone or other browsers so your own visits are left out of the numbers"
+      >
+        {copied ? "Link copied" : "Copy link for your other devices"}
+      </button>
+    </div>
   );
 }

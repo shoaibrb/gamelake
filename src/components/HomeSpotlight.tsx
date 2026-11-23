@@ -6,10 +6,27 @@ import type { Locale } from "@/lib/i18n";
 import { homeStrings } from "@/lib/homeStrings";
 import { minutesOf, pickSpot, type Spot } from "@/lib/homeSpotlight";
 import { useHomeConfig } from "@/lib/siteConfig";
+import { useRecent } from "@/lib/recent";
 import s from "./homeSpotlight.module.css";
 
 /** What the card needs of a game, worked out on the server for this page's language. `duo`: it needs a second person. */
 export type SpotGame = { name: string; href: string; cover: string | null; alt: string; kind: string; duo?: boolean };
+
+/** "Continue" row for people who have played here before (gl-recent, this device only). */
+const BACK: Record<Locale, string> = {
+  en: "Continue",
+  es: "Seguir jugando",
+  pt: "Continuar jogando",
+  tr: "Kaldığın yerden",
+  fr: "Reprendre",
+  de: "Weiterspielen",
+  pl: "Graj dalej",
+  it: "Continua a giocare",
+  nl: "Verder spelen",
+  sv: "Fortsätt spela",
+  ja: "続きから遊ぶ",
+  ko: "이어서 하기",
+};
 
 /** How long the card waits for /api/config before it shows the build-time pick anyway (a hung request never leaves a skeleton). */
 const WAIT_MS = 3500;
@@ -41,6 +58,8 @@ export function HomeSpotlight({ locale, first, info, total, popular }: { locale:
   };
   // a game that needs a friend opens its invite step (src/lib/playLink.ts) instead of a solo round
   const hrefOf = (id: string) => (info[id].duo ? `${info[id].href}?play=invite` : info[id].href);
+  // returning visitors get their own games first (23 Nov 2026: returning players are the ones who stay)
+  const recent = useRecent().filter((id) => id in info).slice(0, 4);
 
   return (
     <section className={s.spot} aria-labelledby="spot-title" aria-busy={!spot || undefined}>
@@ -50,6 +69,24 @@ export function HomeSpotlight({ locale, first, info, total, popular }: { locale:
           {t.title}
         </h2>
       </div>
+      {recent.length > 0 && (
+        <nav className={s.back} aria-label={BACK[locale]}>
+          <span className={s.backLabel}>{BACK[locale]}</span>
+          <ul>
+            {recent.map((id) => (
+              <li key={id}>
+                <Link href={info[id].href} className={s.backItem} data-game={id}>
+                  {info[id].cover && (
+                    // eslint-disable-next-line @next/next/no-img-element -- static export
+                    <img src={info[id].cover!} alt="" width={40} height={40} decoding="async" />
+                  )}
+                  <b>{info[id].name}</b>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
       {!spot || !hero ? (
         <div className={s.grid} aria-hidden="true">
           <div className={s.hero}>

@@ -1702,3 +1702,54 @@ span.navIcon {
   position: relative;
   top: -4px;
 }
+
+/* Home's season card (Christmas from 1 Dec, New Year from 26 Dec): hidden until the head script marks the season */
+.homeSeason {
+  display: none;
+  align-items: center;
+  gap: 14px;
+  margin-top: var(--space-6);
+  padding: 14px 18px;
+  border-radius: var(--radius-xl);
+  color: #fff;
+  text-decoration: none;
+}
+.homeSeason > span:first-child {
+  font-size: 30px;
+  line-height: 1;
+}
+.homeSeason > span:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+.homeSeason b {
+  font: 800 18px/1.2 var(--font-display);
+}
+.homeSeason small {
+  font-size: 13px;
+  line-height: 1.35;
+  opacity: 0.88;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.homeSeason > span:last-child {
+  font-size: 22px;
+  font-weight: 800;
+}
+.homeXmas {
+  background: linear-gradient(120deg, #b3202f, #7a1422 60%, #1f5a3a);
+}
+.homeNye {
+  background: linear-gradient(120deg, #1a1f4a, #3b2a6b 60%, #b38a2e);
+}
+:global(html[data-xmas]:not([data-nye])) .homeXmas,
+:global(html[data-nye]) .homeNye {
+  display: flex;
+}
+.homeSeason:hover {
+  filter: brightness(1.08);
+}

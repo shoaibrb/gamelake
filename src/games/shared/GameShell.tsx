@@ -681,7 +681,7 @@ export function GameShell(props: Props) {
               rewards: (
                 <>
                   <RewardUnlock key={p.end.title} locale={p.locale} items={newRewards(p.profile?.xp ?? 0, p.end.xp, roundAch)} />
-                  <ComeBack locale={p.locale} />
+                  <ComeBack locale={p.locale} win={p.end.result === "won"} best={!!p.end.newBest} />
                 </>
               ),
               share: (
@@ -753,7 +753,7 @@ export function GameShell(props: Props) {
                 ))}
               </div>
               <RewardUnlock key={p.end.title} locale={p.locale} items={newRewards(p.profile?.xp ?? 0, p.end.xp, roundAch)} />
-              <ComeBack locale={p.locale} />
+              <ComeBack locale={p.locale} win={p.end.result === "won"} best={!!p.end.newBest} />
               {goal && <p className={ms.nextHat}>{t.nextHat(goal)}</p>}
               <div className={ms.endActions}>
                 <ShareButton

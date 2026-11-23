@@ -1255,6 +1255,14 @@ within ~40 s, mostly lone visitors from ChatGPT; only 8% came back the next day)
   or unsupported, nothing in embeds.
 - Guess decks (`CoupleGuess.tsx`): the same bar on the "Pass the phone" screen (the step a lone visitor stops at), and the list shows
   each question with its answers.
+- After a win or a new best a guest sees "Keep it safe" (`SaveWin` in ComeBack.tsx, `win`/`best` from GameShell's end): Save my
+  progress opens SignUpSheet (loaded on tap); "Not now" sets `gl-signup-later` for the session, like Me's prompt.
+- How far people get (rounds `taps` = taps/keys inside `[data-player]` during the round, `menu` = left while a `[data-gl-play]` start
+  card was still up; visit.ts `tp`/`mn`, privacy page line 75 in 12 languages): Admin › Games › a game › "How far quitters got".
+- Team devices: an account with `user.staff` marks its browser as not counted (`setAccount` → `setIgnored`); any browser opening
+  `gamelake.com/?nocount=1` is left out too (the admin sidebar has the link to copy for phones).
+- Rooftop Scramble fetches the girl's runner only after the boy and the roofs (or at once when she's picked): on a throttled phone
+  every file is in by ~4 s; the rest of the ~13 s to Play-ready under swiftshader is GL work, which real phone GPUs do far faster.
 - Play dock: on a 390 × 844 phone 49 of 142 start cards had Play under the tab bar or below the screen (Cozy cards at the bottom edge,
   the quizzes, dice and bingo further down; `/home/claude/tests/fold/scan.py`). `PlayDock` (src/components/PlayDock.tsx, loaded lazily by
   GameShell from ComeBack's chunk) pins a copy of the start card's `[data-gl-play]` button above the tab bar (`nav[data-tabbar]`) while
@@ -2290,7 +2298,7 @@ device, Category, Genre (a dropdown). Sidebar on wide screens, a bottom sheet on
 Occasion dropdown last, under Genre (Shoaib, 15 Nov: not at the top; `?occasion=christmas`): festivals live in `src/lib/occasions.ts` (`OCCASIONS`: emoji, 8 names, games or
 variation pages, yearly `window` when it's "now" and listed first, optional hub page); variation pages show in the grid only while their
 occasion is picked. A new festival (Halloween, Lunar New Year, Eid, Diwali …) is one entry there.
-Strings in `src/lib/homeStrings.ts` (11 locales). No Continue playing on home (it moves to My games later).
+Strings in `src/lib/homeStrings.ts` (11 locales). Continue row (23 Nov 2026, Shoaib approved): the spotlight shows the visitor's last 4 games from `gl-recent` above the big game (`BACK` in HomeSpotlight.tsx). Season card: from 1 Dec (`html[data-xmas]`) a Christmas card tops home, from 26 Dec (`data-nye`) a New Year one (`.homeSeason` in site.module.css, HomeView; builds after SEASON_END leave them out).
 Home heading and "About GameLake" (23 Nov 2026, AdSense prep): the h1 (screen-reader only) is a search phrase, "Free online games to
 play alone or with friends", not the slogan (the slogan stays in the hero, splash and mails); a short About GameLake text sits under the
 games. Both in `src/lib/homeIntro.ts` (12 locales; the text takes the game count). The `google-adsense-account` meta in RootHtml is the

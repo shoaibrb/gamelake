@@ -10,7 +10,6 @@
  * at every new turn.
  */
 import type { Locale } from "@/lib/i18n";
-import { toHiragana } from "../shared/kana";
 import { cleanHead, MAX_STROKE_CHARS, validPts, type Head, type Op, type OpOut, type Piece } from "../drawtogether/engine";
 import { WORDS } from "./words";
 import { XMAS_WORDS } from "./xmasWords";
@@ -99,6 +98,9 @@ export type HS = {
 };
 
 /* ---------------- words and guesses ---------------- */
+
+/** Katakana → hiragana (the same as shared/kana's toHiragana, kept here so the page doesn't load the whole kana file). */
+const toHiragana = (s: string) => s.normalize("NFC").replace(/[ァ-ヶ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60));
 
 /** Lower case, no accents, single spaces, letters and digits only (so "Ice-cream!" matches "ice cream"). */
 export function norm(t: string): string {
