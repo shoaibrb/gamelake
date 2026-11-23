@@ -5,7 +5,7 @@
  * glass-coated part that is deadly to touch and drawn in glittering gold), tails, kites (pre-drawn sprites from art/kite.ts),
  * names, sparks and pop-ups. The minimap goes on its own small canvas.
  */
-import { kiteSprite, drawKite, drawShadow, drawTail, PAINTS, mix, type Shape } from "./art/kite";
+import { playSprite, warmSprite, drawKite, drawShadow, drawTail, PAINTS, mix, type Shape } from "./art/kite";
 import { paintCloudTile } from "./art/sky";
 import { NECK, R, SP_BASE, SP_MAX, TUMBLE_S } from "./engine";
 
@@ -217,6 +217,7 @@ export class Renderer {
     const c = this.c;
     const { dt } = o;
     const dpr = this.dpr;
+    warmSprite();
     // camera
     const f = o.follow;
     if (f) {
@@ -260,7 +261,9 @@ export class Renderer {
 
     // the clouds below, a little slower than the kites
     const ts = Math.min(1.5, Math.max(0.5, z * dpr * PARALLAX * (this.lowQ ? 0.7 : 1)));
-    if (!this.tile || Math.abs(ts - this.tileScale) / this.tileScale > 0.35) this.bakeTile(Math.round(ts * 4) / 4);
+    // re-bake only when the clouds need more detail than the tile has (a sharper tile drawn smaller looks the same): a re-bake
+    // blurs the whole tile again, which froze phones when the quality dropped or the zoom eased out mid-flight
+    if (!this.tile || ts > this.tileScale * 1.35) this.bakeTile(Math.round(ts * 4) / 4);
     if (this.tile) {
       const zt = z * PARALLAX;
       const tw = TILE * zt;
@@ -364,12 +367,12 @@ export class Renderer {
     c.globalAlpha = 1;
 
     // kites: shadow, tails, sprite
-    const spSize = Math.round((KITE * z * dpr) / 4) * 4;
+    const spSize = KITE * z * dpr;
     for (const k of kites) {
       if (k.out) continue;
       if (!inView(k.x, k.y, 200)) continue;
       const shape = SHAPES[k.shape] ?? "diamond";
-      const sp = kiteSprite(shape, k.paint, spSize);
+      const { sp, k: sk } = playSprite(shape, k.paint, spSize);
       const tum = k.alive ? 0 : Math.min(1, k.down / TUMBLE_S);
       const sc = 1 - tum * 0.55;
       const ang = k.ang + Math.PI / 2;
@@ -380,7 +383,7 @@ export class Renderer {
       // shadow on the clouds (falls closer as a cut kite drops)
       c.save();
       c.setTransform(1, 0, 0, 1, 0, 0);
-      drawShadow(c, sp, X * dpr, Y * dpr, ang, LIFT * z * dpr * (1 - tum * 0.7), 0.24);
+      drawShadow(c, sp, X * dpr, Y * dpr, ang, LIFT * z * dpr * (1 - tum * 0.7), 0.24, sk);
       c.restore();
       // tails
       const spec = TAIL[shape];
@@ -408,7 +411,7 @@ export class Renderer {
       c.setTransform(1, 0, 0, 1, 0, 0);
       c.translate(X * dpr, Y * dpr);
       c.scale(sc, sc);
-      drawKite(c, sp, 0, 0, ang, k.alive ? 0.5 + 0.5 * Math.sin(o.T * 5 + k.id) : 0);
+      drawKite(c, sp, 0, 0, ang, k.alive ? 0.5 + 0.5 * Math.sin(o.T * 5 + k.id) : 0, sk);
       c.restore();
       // a shielded kite glows softly
       if (k.alive && k.shield) {

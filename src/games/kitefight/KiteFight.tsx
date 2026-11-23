@@ -34,6 +34,7 @@ import s from "./kitefight.module.css";
 /** solo: Hops' sky in this browser (no table server); public: a drop-in sky near you; online: a party room of friends. */
 type Mode = "solo" | "public" | "online";
 type Phase = "menu" | "finding" | "play";
+/** A snapshot at the table's time (ms). */
 type Snap = { at: number; rows: KiteRow[] };
 /** Your own kite online: predicted here (see Goo Squad's `Me` for the matching of rows by place and time). */
 type Me = { x: number; y: number; ang: number; on: boolean; hist: { x: number; y: number; t: number }[]; cx: number; cy: number };
@@ -164,10 +165,8 @@ export function KiteFight({ locale }: { locale: Locale }) {
   const snaps = useRef<Snap[]>([]);
   const me = useRef<Me>(freshMe());
   const lag = useRef(140);
-  /** Snapshot timing: average gap and its jitter (ms), so others are drawn only as far behind as this connection needs. */
-  const gapAvg = useRef(1000 / LIVE_HZ);
-  const gapJit = useRef(8);
-  const lastSnap = useRef(0);
+  /** The table's clock as seen here: see onSnap. */
+  const clk = useRef({ off: NaN, late: 0, last: 0, lates: [] as number[], dly: 80, offS: NaN });
   const backAt = useRef(0);
   const backSent = useRef(0);
   /** Each run's token: a timer from an earlier run (a cut's end card) never fires into a new one. */
@@ -353,12 +352,6 @@ export function KiteFight({ locale }: { locale: Locale }) {
       return;
     }
     const now = performance.now();
-    if (lastSnap.current) {
-      const gap = Math.min(400, now - lastSnap.current);
-      gapJit.current += (Math.abs(gap - gapAvg.current) - gapJit.current) * 0.1;
-      gapAvg.current += (gap - gapAvg.current) * 0.1;
-    }
-    lastSnap.current = now;
     const sx = netSx.current;
     const sy = netSy.current;
     if (d.f) {
@@ -395,8 +388,35 @@ export function KiteFight({ locale }: { locale: Locale }) {
         }
       }
     }
-    snaps.current.push({ at: now, rows: d.p });
-    if (snaps.current.length > 12) snaps.current.shift();
+    // place each snapshot on the table's own clock (its `t`), not on when it happened to arrive: arrival jitter made other
+    // kites stop and lurch. `clk.off` = the quickest arrival seen (local ms − table ms), `clk.lates` = how late each of the
+    // last 3 s of snapshots came; the latest of them sets how far behind others are drawn (a delay that fell back too soon
+    // after a late burst ran past the newest snapshot: kites froze for a few frames, then jumped).
+    const tt = d.t * 1000;
+    const ck = clk.current;
+    const o = now - tt;
+    const stale = Number.isFinite(ck.off) && tt <= ck.last && tt > ck.last - 2000;
+    if (!stale && (!Number.isFinite(ck.off) || tt < ck.last || o < ck.off - 1000 || o > ck.off + 2000)) {
+      // first snapshot, a new room (the table's clock starts again), or the clocks jumped: start over
+      ck.off = o;
+      ck.offS = o;
+      ck.lates = [];
+      snaps.current = [];
+    } else if (o < ck.off) ck.off = o;
+    else ck.off += (o - ck.off) * 0.002;
+    if (!stale) {
+      ck.lates.push(o - ck.off);
+      if (ck.lates.length > LIVE_HZ * 3) ck.lates.shift();
+      ck.late = Math.max(...ck.lates);
+      ck.last = tt;
+    }
+    // kept on the table's time: `off` moves when a quicker arrival shows up, and adding it here had put newer snapshots
+    // before older ones (the kites then held still for a few frames)
+    // a repeated or out-of-order snapshot is left out of the timeline (it used to empty it)
+    if (!stale) {
+      snaps.current.push({ at: tt, rows: d.p });
+      if (snaps.current.length > 12) snaps.current.shift();
+    }
     // your own kite: predicted here, eased onto the table's
     const m = me.current;
     const row = d.p[seatRef.current];
@@ -765,6 +785,9 @@ export function KiteFight({ locale }: { locale: Locale }) {
     let fcnt = 0;
     let fsum = 0;
     let wasPull = false;
+    const prevX = new Float64Array(SEATS);
+    const prevY = new Float64Array(SEATS);
+    const prevA = new Float64Array(SEATS);
     const vis: VKite[] = (visRef.current = Array.from({ length: SEATS }, (_, i) => ({
       id: i, team: i >> 1, x: 0, y: 0, ang: 0, alive: false, out: true, boost: false, shield: false, len: START_LEN, shape: 0, paint: 0, label: "",
       you: false, mate: false, down: 0, str: [],
@@ -885,8 +908,18 @@ export function KiteFight({ locale }: { locale: Locale }) {
         const before = meId >= 0 ? g.p[meId].len : 0;
         while (acc >= STEP) {
           acc -= STEP;
+          // where every kite was before this step: frames are drawn between the last two steps (below)
+          for (let i = 0; i < SEATS; i++) {
+            const q = g.p[i];
+            prevX[i] = q.x;
+            prevY[i] = q.y;
+            prevA[i] = q.ang;
+          }
           step(g, aims, pulls, (i) => i === ME.current);
         }
+        // the engine steps 60 times a second whatever the screen does; drawing straight from it showed a kite that stood still
+        // one frame and jumped two steps the next (about 1 frame in 10). Draw each frame between the last two steps instead.
+        const al = acc / STEP;
         const sp = takeSpools(g);
         for (let i = 0; i < sp.length; i += 3)
           if (sp[i + 1] > 1e8) {
@@ -896,9 +929,11 @@ export function KiteFight({ locale }: { locale: Locale }) {
         const evs = takeEvents(g);
         g.p.forEach((p, i) => {
           const v = vis[i];
-          v.x = p.x;
-          v.y = p.y;
-          v.ang = p.ang;
+          // a jump (launch, respawn) is drawn where it lands
+          const near = Math.abs(p.x - prevX[i]) < 60 && Math.abs(p.y - prevY[i]) < 60;
+          v.x = near ? prevX[i] + (p.x - prevX[i]) * al : p.x;
+          v.y = near ? prevY[i] + (p.y - prevY[i]) * al : p.y;
+          v.ang = near ? lerpAng(prevA[i], p.ang, al) : p.ang;
           v.alive = p.alive;
           v.out = p.out;
           v.boost = p.boost;
@@ -911,6 +946,11 @@ export function KiteFight({ locale }: { locale: Locale }) {
           v.down = p.alive ? 0 : p.down;
           v.label = labelOf(i);
           v.str = p.alive || !p.out ? stringOf(p) : [];
+          if (p.alive && v.str.length >= 2) {
+            // the string ends at the kite as drawn
+            v.str[v.str.length - 2] = v.x;
+            v.str[v.str.length - 1] = v.y;
+          }
         });
         if (evs.length) onEvents(evs);
       } else if (haveSky.current && snaps.current.length) {
@@ -918,12 +958,23 @@ export function KiteFight({ locale }: { locale: Locale }) {
         sy = netSy.current;
         // others drawn just as far behind as this connection's snapshot gaps and jitter need; you predicted at once
         const sn = snaps.current;
-        const at = now - clamp(gapAvg.current * 1.25 + gapJit.current * 2, 40, 160);
+        // the delay moves smoothly (up fast, down slowly), so the timeline others are drawn on never jumps
+        const ck = clk.current;
+        const wantDly = clamp(1000 / LIVE_HZ + ck.late + 10, 40, 250);
+        ck.dly += (wantDly - ck.dly) * (wantDly > ck.dly ? 0.15 : 0.01);
+        if (!Number.isFinite(ck.offS)) ck.offS = ck.off;
+        ck.offS += (ck.off - ck.offS) * 0.05;
+        // the table time to draw others at
+        const at = now - ck.offS - ck.dly;
         let i = sn.length - 1;
         while (i > 0 && sn[i - 1].at > at) i--;
         const b = sn[i];
         const pa = sn[Math.max(0, i - 1)];
-        const k = b.at === pa.at ? 1 : clamp((at - pa.at) / (b.at - pa.at), 0, 1.6);
+        // past the newest snapshot (one came later than any lately) a kite flies on along its heading for up to 220 ms rather
+        // than stopping; when the late one lands, the difference is eased in (below), never snapped
+        const span = b.at - pa.at;
+        const k = span <= 0 ? 1 : clamp((at - pa.at) / span, 0, 1 + 220 / span);
+        const ease = 1 - Math.exp(-dt * 20);
         for (let j = 0; j < SEATS; j++) {
           const q = b.rows[j];
           const p0 = pa.rows[j] ?? q;
@@ -940,8 +991,18 @@ export function KiteFight({ locale }: { locale: Locale }) {
           v.shape = (q[3] >> 4) & 3;
           v.paint = (q[3] >> 6) & 7;
           v.len = p0[4] + (q[4] - p0[4]) * Math.min(1, k);
-          v.x = jump ? q[0] : p0[0] + (q[0] - p0[0]) * k;
-          v.y = jump ? q[1] : p0[1] + (q[1] - p0[1]) * k;
+          const tx = p0[0] + (q[0] - p0[0]) * k;
+          const ty = p0[1] + (q[1] - p0[1]) * k;
+          if (jump || !wasAlive || span <= 0 || Math.hypot(tx - v.x, ty - v.y) > 120) {
+            v.x = jump ? q[0] : tx;
+            v.y = jump ? q[1] : ty;
+          } else {
+            // carried on at the kite's own speed, then pulled toward where the snapshots put it
+            v.x += ((q[0] - p0[0]) / span) * dt * 1000;
+            v.y += ((q[1] - p0[1]) / span) * dt * 1000;
+            v.x += (tx - v.x) * ease;
+            v.y += (ty - v.y) * ease;
+          }
           v.ang = jump ? q[2] / 100 : lerpAng(p0[2] / 100, q[2] / 100, Math.min(1, k));
           v.you = j === meId;
           v.mate = meId >= 0 && j === (meId ^ 1);
@@ -1073,12 +1134,13 @@ export function KiteFight({ locale }: { locale: Locale }) {
 
   // test hook: only when a test sets window.__GL_TEST__ before the page loads
   useEffect(() => {
-    const w = window as unknown as { __GL_TEST__?: boolean; __kite?: () => unknown; __kiteCutMe?: () => boolean };
+    const w = window as unknown as { __GL_TEST__?: boolean; __kite?: () => unknown; __kiteAll?: () => unknown; __kiteCutMe?: () => boolean };
     if (!w.__GL_TEST__) return;
     w.__kite = () => {
       const k = visRef.current[ME.current];
-      return { phase: phaseRef.current, mode: modeRef.current, me: ME.current, len: k ? Math.round(k.len / M) : 0, alive: !!k?.alive, x: k?.x, y: k?.y, ang: k?.ang, cuts: run.current.cuts };
+      return { phase: phaseRef.current, mode: modeRef.current, me: ME.current, len: k ? Math.round(k.len / M) : 0, alive: !!k?.alive, x: k?.x, y: k?.y, ang: k?.ang, cuts: run.current.cuts, cx: ren.current?.cx, cy: ren.current?.cy, zoom: ren.current?.zoom };
     };
+    w.__kiteAll = () => visRef.current.map((v) => (v.alive ? [Math.round(v.x * 10) / 10, Math.round(v.y * 10) / 10] : null));
     // offline only: a rival crosses your neck (the engine's own cut, as if it had flown there)
     w.__kiteCutMe = () => {
       const g = game.current;

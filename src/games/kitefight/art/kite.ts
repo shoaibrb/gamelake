@@ -213,6 +213,38 @@ function sparPath(c: Ctx, [a, b, bend]: [Pt, Pt, number], s: number) {
 
 export type Sprite = { img: Can; shadow: Can; half: number; size: number };
 
+/**
+ * In play the size a kite is drawn at follows the camera's zoom, which eases at launch and as a string grows. Making a new
+ * sprite (with its blurred shadow) for every few pixels of zoom, for every kite on screen at once, froze phones for a frame
+ * or more each time. So sprites come in a few fixed sizes (each a third of an octave apart) and are drawn scaled; a size
+ * not made yet is stood in for by the nearest one already made, and made later, one a frame (`warmSprite`).
+ */
+const STEP_OCT = 1 / 3;
+export const sizeBucket = (want: number) => Math.round(16 * 2 ** (Math.ceil(Math.log2(Math.max(16, want) / 16) / STEP_OCT - 1e-6) * STEP_OCT));
+const pending: [Shape, number, number][] = [];
+export function playSprite(shape: Shape, paint: number, want: number): { sp: Sprite; k: number } {
+  const size = sizeBucket(want);
+  const hit = cache.get(`${shape}|${paint}|${size}`);
+  if (hit) return { sp: hit, k: want / hit.size };
+  let best: Sprite | null = null;
+  const pre = `${shape}|${paint}|`;
+  cache.forEach((v, key) => {
+    if (key.startsWith(pre) && (!best || Math.abs(Math.log(v.size / want)) < Math.abs(Math.log(best.size / want)))) best = v;
+  });
+  if (!best) {
+    const sp = kiteSprite(shape, paint, size);
+    return { sp, k: want / sp.size };
+  }
+  if (!pending.some((q) => q[0] === shape && q[1] === paint && q[2] === size)) pending.push([shape, paint, size]);
+  const b = best as Sprite;
+  return { sp: b, k: want / b.size };
+}
+/** Make one sprite a frame that `playSprite` had to stand in for. */
+export function warmSprite() {
+  const q = pending.shift();
+  if (q) kiteSprite(q[0], q[1], q[2]);
+}
+
 const cache = new Map<string, Sprite>();
 
 /** The kite drawn at `size` px long (device pixels), centred in a square of 2·half. Cached. */
@@ -415,22 +447,22 @@ export function kiteSprite(shape: Shape, paint: number, size: number): Sprite {
 }
 
 /** Draw a kite: centre (x, y) in device pixels, heading `ang` (0 = nose up), `flex` 0..1 for the sail breathing in the wind. */
-export function drawKite(c: Ctx, sp: Sprite, x: number, y: number, ang: number, flex = 0) {
+export function drawKite(c: Ctx, sp: Sprite, x: number, y: number, ang: number, flex = 0, k = 1) {
   c.save();
   c.translate(x, y);
   c.rotate(ang);
-  c.scale(1 - flex * 0.05, 1 + flex * 0.015);
+  c.scale(k * (1 - flex * 0.05), k * (1 + flex * 0.015));
   c.drawImage(sp.img as CanvasImageSource, -sp.half, -sp.half);
   c.restore();
 }
 
 /** Its shadow on the clouds: pushed away from the sun by the height it flies at. */
-export function drawShadow(c: Ctx, sp: Sprite, x: number, y: number, ang: number, lift: number, alpha = 0.28) {
+export function drawShadow(c: Ctx, sp: Sprite, x: number, y: number, ang: number, lift: number, alpha = 0.28, k = 1) {
   c.save();
   c.globalAlpha = alpha;
   c.translate(x - SUN[0] * lift, y - SUN[1] * lift);
   c.rotate(ang);
-  c.scale(0.96, 0.96);
+  c.scale(0.96 * k, 0.96 * k);
   c.drawImage(sp.shadow as CanvasImageSource, -sp.half, -sp.half);
   c.restore();
 }

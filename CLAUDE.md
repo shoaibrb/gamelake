@@ -1758,6 +1758,19 @@ better than the mockup (Shoaib approved the sheet): golden-hour sky, Gabarito se
   Spools you fly over vanish at once with the reel sound (`pendSp`, put back after `GUESS_MS` 750 if the table didn't take them) and
   running through a string snips/sparks at once (`guessHere`; the table's own cut/chop then makes no second sound). The start card
   hugs its content (`.card` max-height + scroll, CozyStart made static inside it as in Goo Squad). Test `/home/claude/tests/kitefight/again_net.py`.
+  Stutter (23 Nov 2026, Shoaib: "random jerking, feels like it stutters"): solo frames are drawn BETWEEN the last two engine steps
+  (`prevX/prevY/prevA`, `al = acc / STEP`): drawn straight from the 60 Hz engine a kite stood still 1 frame in 10 and jumped two
+  steps the next. Online, others are placed on the TABLE's clock (snapshot `t`, `Snap.at` is table ms), drawn `clk.dly` behind it
+  (1 period + the latest arrival of the last 3 s, eased: up fast, down slowly) through a smoothed offset (`offS`); a repeated or
+  out-of-order snapshot is skipped, never a reason to empty the timeline; past the newest one a kite flies on along its heading
+  up to 220 ms and the difference is eased in (rate 20/s), never snapped. Kite sprites come in fixed sizes a third of an octave
+  apart (`sizeBucket`, `playSprite`): a size not made yet borrows the nearest made one and is made later, one a frame
+  (`warmSprite`); per-pixel sizes had re-rendered every kite with its blurred shadow whenever the zoom eased. The cloud tile
+  re-bakes only when it needs MORE detail (`ts > tileScale * 1.35`): the quality drop used to re-blur it mid-flight (~1 s freeze on
+  a throttled phone). Tests `/home/claude/tests/kitefight/jerk.py pc|ph <cpu>` (frame gaps, frames where your kite stood still,
+  long tasks), `jitnet.py [base]` (online, every socket message held 40–120 ms IN ORDER: share of rough frames for you and the
+  others; 0% after the fix, ~40% before), `seq.py` (one kite's movement per frame). Many local test rooms hit the rt rate limit
+  (429): clear D1 `attempts` in `.wrangler/state`.
   Safety: no "cerol"/glass-coated line anywhere (dangerous and often illegal in Brazil): the gold part is just the neck (pt pescoço).
 - `art/kite.ts`: each kite drawn ONCE per shape × paint × size into a sprite (ripstop weave, billowed light per sail half, hem, stitching,
   gold rim towards the sun, carbon spars, tip caps) + a blurred shadow sprite; `drawTail` = twisting ribbon tails (twist by length).
