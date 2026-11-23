@@ -18,6 +18,25 @@ export function unpackPick(v: unknown): CarPick | null {
 /** A seat's car until its driver picks one (a mix of bodies and colours). */
 export const seatPick = (k: number): CarPick => ({ b: k % 3, p: (k + 1) % 8 });
 
+/**
+ * No two cars in a race share a colour (Shoaib, 23 Nov 2026): the people keep the paint they picked, and every bot
+ * takes one nobody else has, keeping its own when it's still free (so bots don't change colour when someone else
+ * picks). Eight paints for at most eight cars, so there is always one left. Used by the table and the page alike.
+ */
+export function freePaints(picks: CarPick[], people: boolean[]): CarPick[] {
+  const taken = new Set<number>();
+  picks.forEach((pk, k) => people[k] && taken.add(pk.p));
+  const out = picks.map((pk) => ({ ...pk }));
+  // bots in seat order: keep the own paint if free, else the first free one
+  out.forEach((pk, k) => {
+    if (people[k]) return;
+    if (taken.has(pk.p)) pk.p = CAR_PAINTS.findIndex((_, i) => !taken.has(i));
+    if (pk.p < 0) pk.p = 0;
+    taken.add(pk.p);
+  });
+  return out;
+}
+
 export const lookOf = (c: CarPick) => ({
   body: CAR_BODIES[c.b],
   paint: CAR_PAINTS[c.p],

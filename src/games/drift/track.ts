@@ -210,51 +210,9 @@ export const SAKURA: CircuitDef = {
 };
 
 
-const scale = (pts: [number, number][], f: number) => pts.map((p) => [p[0] * f, p[1] * f] as [number, number]);
 
-/** Dune Canyon: a golden-hour desert run between red canyon walls. A long start straight, a flat-out sweeper,
- *  a big sand hairpin loop and a fast chicane. Sand run-off bogs a car down. ~1.8 km. */
-export const DUNE: CircuitDef = {
-  id: "dune",
-  hw: 8,
-  start: 0.02,
-  patches: [],
-  drag: { runoff: 0.85 },
-  grip: { runoff: 0.42 },
-  pts: scale(
-    [
-      [0, -175], [0, -40], [20, 40], [80, 90], [160, 100], [230, 70], [270, 10], [330, -25], [400, -10], [440, 45], [425, 110], [370, 150],
-      [350, 215], [390, 265], [455, 270], [505, 230], [520, 165], [565, 120], [620, 130], [650, 185], [630, 250], [570, 285],
-      [500, 300], [420, 350], [300, 360], [190, 320], [120, 250], [60, 190], [-10, 175], [-80, 150], [-115, 70], [-120, -30], [-105, -125], [-85, -195], [-50, -232], [-14, -222],
-    ],
-    0.66,
-  ),
-};
-
-/** Frost Pass: an alpine road at dawn. Switchbacks on the climb, three ice patches with very little grip, snowbank
- *  run-off. ~1.8 km. */
-export const FROST: CircuitDef = {
-  id: "frost",
-  hw: 7.5,
-  start: 0.02,
-  patches: [
-    { s0: 300, s1: 380, o0: -7, o1: 7, kind: "slick" },
-    { s0: 900, s1: 990, o0: -7, o1: 7, kind: "slick" },
-    { s0: 1380, s1: 1450, o0: -7, o1: 7, kind: "slick" },
-  ],
-  grip: { slick: 0.36, runoff: 0.42 },
-  drag: { slick: 0.01, runoff: 0.6 },
-  pts: scale(
-    [
-      [0, -165], [0, -20], [25, 50], [90, 80], [170, 70], [225, 30], [240, -30], [200, -85], [130, -100], [70, -130], [60, -190],
-      [110, -240], [190, -250], [260, -220], [300, -160], [340, -100], [410, -70], [480, -90], [520, -150], [580, -175], [640, -150],
-      [660, -85], [630, -30], [570, 0], [540, 60], [560, 125], [520, 175], [440, 185], [370, 150], [310, 165], [260, 215], [190, 240],
-      [110, 225], [50, 180], [-30, 140], [-100, 80], [-120, -20], [-112, -120], [-90, -190], [-55, -222], [-15, -210],
-    ],
-    0.62,
-  ),
-};
-
-export const CIRCUITS = { midnight: MIDNIGHT, sakura: SAKURA, dune: DUNE, frost: FROST } as const;
+// Dune Canyon and Frost Pass were removed on 23 Nov 2026 (Shoaib: two maps, Midnight and Sakura); old picks and
+// online links fall back to Midnight (`isCircuit`)
+export const CIRCUITS = { midnight: MIDNIGHT, sakura: SAKURA } as const;
 export type CircuitId = keyof typeof CIRCUITS;
 export const CIRCUIT_IDS = Object.keys(CIRCUITS) as CircuitId[];

@@ -135,7 +135,7 @@ const article: TranslatedArticle = {
             [
               "Hatch",
               "Melhor aderência e aceleração, menor velocidade máxima",
-              "Curvas fechadas, o gelo do Passo Gelado"
+              "Curvas fechadas, as poças da Meia-Noite"
             ],
             [
               "Muscle car",
@@ -175,7 +175,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Qual carro é melhor no Drift Racing?",
-      "O cupê GT é o mais equilibrado. O hatch tem mais aderência, o que ajuda nas curvas fechadas e no gelo; o muscle car tem a maior velocidade máxima para as retas longas."
+      "O cupê GT é o mais equilibrado. O hatch tem mais aderência, o que ajuda nas curvas fechadas e nas poças; o muscle car tem a maior velocidade máxima para as retas longas."
     ]
   ],
   "related": [

@@ -282,19 +282,19 @@ const article: TranslatedArticle = {
       ]
     },
     {
-      "heading": "7. Buz, su birikintileri ve kum",
+      "heading": "7. Su birikintileri",
       "blocks": [
         {
           "type": "p",
-          "text": "Her pistin kendi zemini var. Gece Yarısı Pisti'ndeki su birikintileri ve Buz Geçidi'ndeki üç buz parçası çok az yol tutar; Kum Kanyonu'nda yol kenarındaki kum ise seni iyice yavaşlatır."
+          "text": "Her pistin kendi zemini var. Gece Yarısı Pisti'ndeki iki su birikintisi çok az yol tutar; Sakura Şehri ise tur boyunca kurudur."
         },
         {
           "type": "diagram",
           "diagram": {
             "kind": "drift",
-            "circuit": "frost",
+            "circuit": "midnight",
             "view": "bend",
-            "apex": 330,
+            "apex": 320,
             "before": 70,
             "after": 70,
             "line": [
@@ -336,20 +336,20 @@ const article: TranslatedArticle = {
               {
                 "at": 10,
                 "side": 2.6,
-                "text": "Buz"
+                "text": "Su"
               }
             ],
             "maxWidth": 440
           },
-          "alt": "Buz Geçidi'nde yolu boydan boya kesen açık mavi bir buz parçasıyla bir viraj. Pembe araba kayarak girer, ikinci bir araba öbür tarafta düz çıkar.",
-          "caption": "Buzda kaymaya erken ve az direksiyonla başla, yol tutuşu döndüğünde düz ol."
+          "alt": "Gece Yarısı Pisti'nde yolun iç tarafında su birikintisi olan bir viraj. Pembe araba kayarak girer, ikinci bir araba öbür tarafta düz çıkar.",
+          "caption": "Su birikintisinde kaymaya erken ve az direksiyonla başla, yol tutuşu döndüğünde düz ol."
         },
         {
           "type": "ul",
           "items": [
-            "**Buzdan önce frenle, buzun üstünde değil.**",
+            "**Sudan önce frenle, suyun içinde değil.**",
             "**Direksiyonu yumuşak kullan.** Küçük hareketler; büyükleri az tutuşta seni döndürür.",
-            "**Çölde yolda kal.** Kum seni yavaşlatır; orada geniş bir drift daha pahalıya patlar."
+            "**Sakura Şehri'nde yüklen.** Orada su birikintisi yok, her virajı daha hızlı alabilirsin."
           ]
         },
         {

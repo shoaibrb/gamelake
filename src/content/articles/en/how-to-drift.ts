@@ -281,19 +281,19 @@ const article: Article = {
       ]
     },
     {
-      "heading": "7. Ice, puddles and sand",
+      "heading": "7. Puddles",
       "blocks": [
         {
           "type": "p",
-          "text": "Each circuit has its own surface. Puddles on Midnight Circuit and the three ice patches on Frost Pass have very little grip, and the sand beside the road in Dune Canyon slows you right down."
+          "text": "Each circuit has its own surface. The two puddles on Midnight Circuit have very little grip, while Sakura City is dry all the way round."
         },
         {
           "type": "diagram",
           "diagram": {
             "kind": "drift",
-            "circuit": "frost",
+            "circuit": "midnight",
             "view": "bend",
-            "apex": 330,
+            "apex": 320,
             "before": 70,
             "after": 70,
             "line": [
@@ -335,20 +335,20 @@ const article: Article = {
               {
                 "at": 10,
                 "side": 2.6,
-                "text": "Ice"
+                "text": "Puddle"
               }
             ],
             "maxWidth": 440
           },
-          "alt": "A bend on Frost Pass with a pale blue ice patch across the road. The pink car slides into it, then a second car comes out straight on the far side.",
-          "caption": "On ice, start the slide early with small steering, and be straight by the time the grip comes back."
+          "alt": "A bend on Midnight Circuit with a puddle across the inside of the road. The pink car slides into it, then a second car comes out straight on the far side.",
+          "caption": "In a puddle, start the slide early with small steering, and be straight by the time the grip comes back."
         },
         {
           "type": "ul",
           "items": [
-            "**Brake before the ice, not on it.**",
+            "**Brake before the puddle, not in it.**",
             "**Steer gently.** Small inputs; big ones spin you on low grip.",
-            "**Keep it on the road in the desert.** Run-off sand bogs you down, so a wide drift costs more there."
+            "**Attack Sakura City.** No puddles there, so you can carry more speed into every bend."
           ]
         },
         {

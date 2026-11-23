@@ -8,5 +8,3 @@ Photo scans from Poly Haven (https://polyhaven.com), all CC0 (public domain). 1K
 | asphalt_*  | aerial_asphalt_01 (2K) | 30 m (laid at 18 m) | Rob Tuytel |
 | concrete_* | concrete_wall_009 | 1.8 m      | Charlotte Baglioni |
 | paving_*   | concrete_tiles    | 1.85 m     | Dimitrios Savva   |
-| sand_*     | red_sand          | 3 m        | Rohit Seervi      |
-| snow_*     | snow_02           | 2 m        | Rob Tuytel        |

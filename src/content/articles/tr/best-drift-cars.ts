@@ -135,7 +135,7 @@ const article: TranslatedArticle = {
             [
               "Hatchback",
               "En iyi yol tutuş ve ivme, en düşük azami hız",
-              "Dar virajlar, Buz Geçidi'nin buzu"
+              "Dar virajlar, Gece Yarısı'nın su birikintileri"
             ],
             [
               "Muscle car",
@@ -175,7 +175,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Drift Yarışı'nda en iyi araba hangisi?",
-      "GT kupe her işe yarar. Hatchback en çok yol tutar; bu dar virajlarda ve buzda işe yarar. Muscle car ise uzun düzlükler için en yüksek azami hıza sahiptir."
+      "GT kupe her işe yarar. Hatchback en çok yol tutar; bu dar virajlarda ve su birikintilerinde işe yarar. Muscle car ise uzun düzlükler için en yüksek azami hıza sahiptir."
     ]
   ],
   "related": [

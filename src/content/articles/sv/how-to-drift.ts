@@ -282,19 +282,19 @@ const article: TranslatedArticle = {
       ]
     },
     {
-      "heading": "7. Is, vattenpölar och sand",
+      "heading": "7. Vattenpölar",
       "blocks": [
         {
           "type": "p",
-          "text": "Varje bana har sitt eget underlag. Vattenpölarna på Midnight Circuit och de tre isfläckarna på Frost Pass har mycket lite grepp, och sanden bredvid vägen i Dune Canyon bromsar dig rejält."
+          "text": "Varje bana har sitt eget underlag. De två vattenpölarna på Midnight Circuit har mycket lite grepp, medan Sakura City är torr hela varvet."
         },
         {
           "type": "diagram",
           "diagram": {
             "kind": "drift",
-            "circuit": "frost",
+            "circuit": "midnight",
             "view": "bend",
-            "apex": 330,
+            "apex": 320,
             "before": 70,
             "after": 70,
             "line": [
@@ -336,20 +336,20 @@ const article: TranslatedArticle = {
               {
                 "at": 10,
                 "side": 2.6,
-                "text": "Is"
+                "text": "Pöl"
               }
             ],
             "maxWidth": 440
           },
-          "alt": "En kurva på Frost Pass med en blekblå isfläck tvärs över vägen. Den rosa bilen glider in i den, och sedan kommer en andra bil ut rakt på andra sidan.",
-          "caption": "På is startar du sladden tidigt med små rattrörelser och är rak när greppet kommer tillbaka."
+          "alt": "En kurva på Midnight Circuit med en vattenpöl på vägens insida. Den rosa bilen glider in i den, och sedan kommer en andra bil ut rakt på andra sidan.",
+          "caption": "I en pöl startar du sladden tidigt med små rattrörelser och är rak när greppet kommer tillbaka."
         },
         {
           "type": "ul",
           "items": [
-            "**Bromsa före isen, inte på den.**",
+            "**Bromsa före pölen, inte i den.**",
             "**Styr försiktigt.** Små rörelser; stora får dig att snurra när greppet är lågt.",
-            "**Håll dig på vägen i öknen.** Sanden utanför vägen kör fast dig, så en bred drift kostar mer där."
+            "**Kör hårt på Sakura City.** Där finns inga pölar, så du kan ta varje kurva snabbare."
           ]
         },
         {

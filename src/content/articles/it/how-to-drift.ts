@@ -282,19 +282,19 @@ const article: TranslatedArticle = {
       ]
     },
     {
-      "heading": "7. Ghiaccio, pozzanghere e sabbia",
+      "heading": "7. Pozzanghere",
       "blocks": [
         {
           "type": "p",
-          "text": "Ogni circuito ha il suo fondo. Le pozzanghere del Circuito di Mezzanotte e le tre lastre di ghiaccio del Passo del Gelo hanno pochissima aderenza, e la sabbia ai lati della strada nel Canyon delle Dune ti rallenta parecchio."
+          "text": "Ogni circuito ha il suo fondo. Le due pozzanghere del Circuito di Mezzanotte hanno pochissima aderenza, mentre Sakura City è asciutta per tutto il giro."
         },
         {
           "type": "diagram",
           "diagram": {
             "kind": "drift",
-            "circuit": "frost",
+            "circuit": "midnight",
             "view": "bend",
-            "apex": 330,
+            "apex": 320,
             "before": 70,
             "after": 70,
             "line": [
@@ -336,20 +336,20 @@ const article: TranslatedArticle = {
               {
                 "at": 10,
                 "side": 2.6,
-                "text": "Ghiaccio"
+                "text": "Pozzanghera"
               }
             ],
             "maxWidth": 440
           },
-          "alt": "Una curva del Passo del Gelo con una lastra di ghiaccio azzurra che attraversa la strada. L'auto rosa ci entra di traverso e una seconda auto esce dritta dall'altra parte.",
-          "caption": "Sul ghiaccio inizia la derapata presto e con poco sterzo, e sii dritto quando torna l'aderenza."
+          "alt": "Una curva del Circuito di Mezzanotte con una pozzanghera sul lato interno della strada. L'auto rosa ci entra di traverso e una seconda auto esce dritta dall'altra parte.",
+          "caption": "In una pozzanghera inizia la derapata presto e con poco sterzo, e sii dritto quando torna l'aderenza."
         },
         {
           "type": "ul",
           "items": [
-            "**Frena prima del ghiaccio, non sopra.**",
+            "**Frena prima della pozzanghera, non dentro.**",
             "**Sterza con delicatezza.** Piccoli movimenti; quelli grandi ti fanno girare con poca aderenza.",
-            "**Nel deserto resta sulla strada.** La sabbia ti frena, quindi lì un drift largo costa di più."
+            "**Attacca a Sakura City.** Lì non ci sono pozzanghere, quindi puoi entrare più veloce in ogni curva."
           ]
         },
         {

@@ -11,8 +11,6 @@ import { Svg } from "./Diagram";
 const LOOK = {
   midnight: { bg: "#0B0F24", run: "#151A33", road: "#2C3150", wall: "#FF3EC8", slick: "#3EE6FF" },
   sakura: { bg: "#E9F2E4", run: "#B9D4A8", road: "#5A5F6E", wall: "#FF6FA8", slick: "#3EE6FF" },
-  dune: { bg: "#3A1F14", run: "#D9A55E", road: "#5B4636", wall: "#E2552E", slick: "#3EE6FF" },
-  frost: { bg: "#DCE8F4", run: "#F5FAFF", road: "#5C6676", wall: "#4C8DFF", slick: "#9FE7FF" },
 } as const;
 const LIME = "#C8F53B";
 const TONE = { you: "#FF2D6F", rival: "#3EF0FF", ghost: "#FFFFFF" } as const;
@@ -129,8 +127,8 @@ function CircuitMap({ d, alt }: { d: DriftDiagram; alt: string }) {
               textAnchor={ox > 0.35 ? "start" : ox < -0.35 ? "end" : "middle"}
               fontSize={12}
               fontWeight={800}
-              fill={d.circuit === "midnight" || d.circuit === "dune" ? "#fff" : "#1B2033"}
-              stroke={d.circuit === "midnight" || d.circuit === "dune" ? "#0B0F24" : "#fff"}
+              fill={d.circuit === "midnight" ? "#fff" : "#1B2033"}
+              stroke={d.circuit === "midnight" ? "#0B0F24" : "#fff"}
               strokeWidth={3}
               paintOrder="stroke"
             >
@@ -206,7 +204,7 @@ function Bend({ d, alt }: { d: DriftDiagram; alt: string }) {
     const last = ctrl[ctrl.length - 1];
     path.push([X(last.x), Y(last.z)]);
   } else path = [];
-  const dark = d.circuit === "midnight" || d.circuit === "dune";
+  const dark = d.circuit === "midnight";
   return (
     <Svg alt={alt} viewBox={`0 0 ${W.toFixed(0)} ${H.toFixed(0)}`} maxWidth={d.maxWidth ?? 440}>
       <rect x={0} y={0} width={W} height={H} rx={14} fill={look.bg} />

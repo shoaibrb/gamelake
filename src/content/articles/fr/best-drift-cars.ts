@@ -135,7 +135,7 @@ const article: TranslatedArticle = {
             [
               "Citadine",
               "Meilleure adhérence et accélération, vitesse de pointe la plus basse",
-              "Virages serrés, le verglas du Col du Givre"
+              "Virages serrés, les flaques de Minuit"
             ],
             [
               "Muscle car",
@@ -175,7 +175,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Quelle voiture choisir dans Drift Racing ?",
-      "Le coupé GT est le plus polyvalent. La citadine a le plus d'adhérence, utile dans les virages serrés et sur le verglas ; la muscle car a la vitesse de pointe la plus haute pour les longues lignes droites."
+      "Le coupé GT est le plus polyvalent. La citadine a le plus d'adhérence, utile dans les virages serrés et dans les flaques ; la muscle car a la vitesse de pointe la plus haute pour les longues lignes droites."
     ]
   ],
   "related": [

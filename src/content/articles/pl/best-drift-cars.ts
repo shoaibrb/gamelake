@@ -135,7 +135,7 @@ const article: TranslatedArticle = {
             [
               "Hatchback",
               "Najlepsza przyczepność i przyspieszenie, najniższa prędkość maksymalna",
-              "Ciasnych zakrętach, lodzie Mroźnej Przełęczy"
+              "Ciasnych zakrętach, kałużach na Torze Północ"
             ],
             [
               "Muscle car",
@@ -175,7 +175,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Które auto jest najlepsze w Drift Racing?",
-      "Coupé GT jest najbardziej wszechstronne. Hatchback ma najwięcej przyczepności, co pomaga w ciasnych zakrętach i na lodzie; muscle car ma najwyższą prędkość maksymalną na długie proste."
+      "Coupé GT jest najbardziej wszechstronne. Hatchback ma najwięcej przyczepności, co pomaga w ciasnych zakrętach i w kałużach; muscle car ma najwyższą prędkość maksymalną na długie proste."
     ]
   ],
   "related": [

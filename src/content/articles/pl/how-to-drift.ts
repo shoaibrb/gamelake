@@ -282,19 +282,19 @@ const article: TranslatedArticle = {
       ]
     },
     {
-      "heading": "7. Lód, kałuże i piasek",
+      "heading": "7. Kałuże",
       "blocks": [
         {
           "type": "p",
-          "text": "Każdy tor ma swoją nawierzchnię. Kałuże na Torze Północ i trzy płaty lodu na Mroźnej Przełęczy mają bardzo mało przyczepności, a piasek obok drogi w Kanionie Wydm mocno cię spowalnia."
+          "text": "Każdy tor ma swoją nawierzchnię. Dwie kałuże na Torze Północ mają bardzo mało przyczepności, a Miasto Sakura jest suche przez całe okrążenie."
         },
         {
           "type": "diagram",
           "diagram": {
             "kind": "drift",
-            "circuit": "frost",
+            "circuit": "midnight",
             "view": "bend",
-            "apex": 330,
+            "apex": 320,
             "before": 70,
             "after": 70,
             "line": [
@@ -336,20 +336,20 @@ const article: TranslatedArticle = {
               {
                 "at": 10,
                 "side": 2.6,
-                "text": "Lód"
+                "text": "Kałuża"
               }
             ],
             "maxWidth": 440
           },
-          "alt": "Zakręt na Mroźnej Przełęczy z jasnoniebieskim płatem lodu w poprzek drogi. Różowe auto wjeżdża na niego w poślizgu, a drugie auto wyjeżdża prosto po drugiej stronie.",
-          "caption": "Na lodzie zacznij poślizg wcześnie i z małym skrętem, a gdy przyczepność wraca, jedź już prosto."
+          "alt": "Zakręt na Torze Północ z kałużą po wewnętrznej stronie drogi. Różowe auto wjeżdża w nią w poślizgu, a drugie auto wyjeżdża prosto po drugiej stronie.",
+          "caption": "W kałuży zacznij poślizg wcześnie i z małym skrętem, a gdy przyczepność wraca, jedź już prosto."
         },
         {
           "type": "ul",
           "items": [
-            "**Hamuj przed lodem, nie na nim.**",
+            "**Hamuj przed kałużą, nie w niej.**",
             "**Skręcaj delikatnie.** Małe ruchy; duże obracają cię przy słabej przyczepności.",
-            "**Na pustyni trzymaj się drogi.** Piasek cię hamuje, więc szeroki drift kosztuje tam więcej."
+            "**W Mieście Sakura atakuj.** Nie ma tam kałuż, więc w każdy zakręt możesz wejść szybciej."
           ]
         },
         {

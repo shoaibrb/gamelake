@@ -12,7 +12,7 @@
  */
 import { botInput, BOT_SKILL, collide, LAPS, newRace, SPECS, STEP, stepCar, type Bot, type Car, type Race, type Spec } from "./engine";
 import { buildTrack, CIRCUITS, type CircuitId, type Track } from "./track";
-import { CAR_BODIES, packPick, seatPick, unpackPick } from "./carPick";
+import { CAR_BODIES, freePaints, packPick, seatPick, unpackPick } from "./carPick";
 
 export const LIVE_HZ = 15;
 export const COUNT_MS = 4500;
@@ -61,7 +61,7 @@ const r2 = (v: number) => Math.round(v * 100) / 100;
 export function liveInit(n: number, now: number, bots: boolean[], seed: number, circuit: CircuitId = "midnight"): LiveMatch {
   const T = liveTrack(circuit);
   const R = newRace(T, Array.from({ length: n }, (_, k) => seatSpec(k)));
-  return {
+  const m: LiveMatch = {
     n,
     c: circuit,
     ph: "grid",
@@ -76,6 +76,15 @@ export function liveInit(n: number, now: number, bots: boolean[], seed: number, 
     fin: [],
     win: null,
   };
+  botColours(m);
+  return m;
+}
+
+/** Hops' cars take paints no person (and no other bot) has: no two cars in a race share a colour. */
+function botColours(m: LiveMatch) {
+  if (!m.lk) return;
+  const picks = m.lk.map((v, k) => unpackPick(v) ?? seatPick(k));
+  m.lk = freePaints(picks, m.bots.map((b) => !b)).map(packPick);
 }
 
 /** A report from a person (their own car), or their finish. */
@@ -92,6 +101,7 @@ export function liveInput(m: LiveMatch, seat: number, d: unknown, now: number): 
     m.lk ??= Array.from({ length: m.n }, (_, k) => packPick(seatPick(k)));
     if (!pk || m.ph !== "grid" || m.lk[seat] === msg.v) return null;
     m.lk[seat] = msg.v as number;
+    botColours(m);
     c.spec = SPECS[CAR_BODIES[pk.b]];
     m.dirty = true;
     return null;
@@ -140,7 +150,18 @@ function finish(m: LiveMatch, seat: number, now: number) {
 export function liveTick(m: LiveMatch, now: number, bots?: boolean[]): boolean {
   let changed = !!m.dirty;
   m.dirty = false;
-  if (bots) for (let k = 0; k < m.n; k++) m.bots[k] = !!bots[k];
+  if (bots) {
+    let moved = false;
+    for (let k = 0; k < m.n; k++) {
+      moved ||= m.bots[k] !== !!bots[k];
+      m.bots[k] = !!bots[k];
+    }
+    // someone sat down (or left) before the start: Hops' cars step off their colours again
+    if (moved && m.ph === "grid") {
+      botColours(m);
+      changed = true;
+    }
+  }
   if (m.ph === "grid" && now >= m.t0) {
     m.ph = "race";
     m.simT = m.t0;

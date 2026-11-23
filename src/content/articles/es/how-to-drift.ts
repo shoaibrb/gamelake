@@ -282,19 +282,19 @@ const article: TranslatedArticle = {
       ]
     },
     {
-      "heading": "7. Hielo, charcos y arena",
+      "heading": "7. Charcos",
       "blocks": [
         {
           "type": "p",
-          "text": "Cada circuito tiene su superficie. Los charcos del Circuito Medianoche y las tres placas de hielo del Paso Helado tienen muy poco agarre, y la arena junto a la carretera del Cañón de las Dunas te frena mucho."
+          "text": "Cada circuito tiene su superficie. Los dos charcos del Circuito Medianoche tienen muy poco agarre, y la Ciudad Sakura está seca en toda la vuelta."
         },
         {
           "type": "diagram",
           "diagram": {
             "kind": "drift",
-            "circuit": "frost",
+            "circuit": "midnight",
             "view": "bend",
-            "apex": 330,
+            "apex": 320,
             "before": 70,
             "after": 70,
             "line": [
@@ -336,20 +336,20 @@ const article: TranslatedArticle = {
               {
                 "at": 10,
                 "side": 2.6,
-                "text": "Hielo"
+                "text": "Charco"
               }
             ],
             "maxWidth": 440
           },
-          "alt": "Una curva del Paso Helado con una placa de hielo azul claro que cruza la carretera. El coche rosa entra derrapando y un segundo coche sale recto por el otro lado.",
-          "caption": "En el hielo, empieza el derrape pronto y con poco volante, y ve recto cuando vuelva el agarre."
+          "alt": "Una curva del Circuito Medianoche con un charco por el interior de la carretera. El coche rosa entra derrapando y un segundo coche sale recto por el otro lado.",
+          "caption": "En un charco, empieza el derrape pronto y con poco volante, y ve recto cuando vuelva el agarre."
         },
         {
           "type": "ul",
           "items": [
-            "**Frena antes del hielo, no encima.**",
+            "**Frena antes del charco, no dentro.**",
             "**Gira con suavidad.** Movimientos pequeños; los grandes te hacen trompear con poco agarre.",
-            "**No te salgas en el desierto.** La arena te frena, así que allí un derrape abierto cuesta más."
+            "**Ataca en la Ciudad Sakura.** Allí no hay charcos, así que puedes entrar más rápido en cada curva."
           ]
         },
         {

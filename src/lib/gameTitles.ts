@@ -731,51 +731,51 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
   drift: {
     en: {
       title: "Drift Games: Play Drift Racing Online Free",
-      description: "Play drift games free online: slide four 3D circuits from neon nights to snow, fill your Nitro and race 7 rivals or friends online. No download.",
+      description: "Play drift games free online: slide two 3D circuits, neon nights and cherry-blossom streets, fill your Nitro and race 7 rivals or friends online. No download.",
     },
     es: {
       title: "Juegos de Drift: juega a Drift Racing gratis",
-      description: "Juegos de drift gratis online: derrapa en cuatro circuitos 3D, de la ciudad de neón a la nieve, llena el nitro y gana a 7 rivales o amigos. Sin descargas.",
+      description: "Juegos de drift gratis online: derrapa en dos circuitos 3D, la ciudad de neón y las calles de cerezos, llena el nitro y gana a 7 rivales o amigos. Sin descargas.",
     },
     pt: {
       title: "Jogo de Drift: jogue Drift Racing grátis online",
-      description: "Jogo de drift grátis online: faça drift em quatro circuitos 3D, da cidade neon à neve, encha o nitro e vença 7 rivais ou amigos online. Sem download.",
+      description: "Jogo de drift grátis online: faça drift em dois circuitos 3D, a cidade neon e as ruas de cerejeiras, encha o nitro e vença 7 rivais ou amigos online. Sem download.",
     },
     tr: {
       title: "Drift Oyunları: Drift Yarışı ücretsiz oyna",
-      description: "Ücretsiz drift oyunu: neon şehirden karlı dağa dört 3D pistte drift at, nitronu doldur, 7 rakibi ya da arkadaşlarını online geç. İndirme yok.",
+      description: "Ücretsiz drift oyunu: neon şehirde ve kiraz ağaçlı sokaklarda iki 3D pistte drift at, nitronu doldur, 7 rakibi ya da arkadaşlarını online geç. İndirme yok.",
     },
     fr: {
       title: "Jeux de Drift : Drift Racing gratuit en ligne",
-      description: "Jeux de drift gratuits : glissez sur quatre circuits 3D, de la ville néon à la neige, remplissez la nitro et battez 7 rivaux ou vos amis en ligne.",
+      description: "Jeux de drift gratuits : glissez sur deux circuits 3D, la ville néon et les rues en fleurs, remplissez la nitro et battez 7 rivaux ou vos amis en ligne.",
     },
     de: {
       title: "Drift Spiele: Drift Racing kostenlos online",
-      description: "Drift Spiele kostenlos: Drifte über vier 3D-Strecken von Neon-Stadt bis Schnee, füll dein Nitro und schlag 7 Gegner oder Freunde online. Ohne Download.",
+      description: "Drift Spiele kostenlos: Drifte über zwei 3D-Strecken, Neon-Stadt und Kirschblüten, füll dein Nitro und schlag 7 Gegner oder Freunde online. Ohne Download.",
     },
     pl: {
       title: "Gry Drift: Drift Racing online za darmo",
-      description: "Darmowa gra drift online: driftuj na czterech torach 3D, od neonowego miasta po śnieg, napełniaj nitro i pokonaj 7 rywali lub znajomych. Bez pobierania.",
+      description: "Darmowa gra drift online: driftuj na dwóch torach 3D, w neonowym mieście i wśród wiśni, napełniaj nitro i pokonaj 7 rywali lub znajomych. Bez pobierania.",
     },
     it: {
       title: "Giochi di Drift: Drift Racing gratis online",
-      description: "Gioco di drift gratis online: scivola su quattro circuiti 3D, dalla città al neon alla neve, riempi il nitro e batti 7 rivali o amici. Senza download.",
+      description: "Gioco di drift gratis online: scivola su due circuiti 3D, la città al neon e le strade di ciliegi, riempi il nitro e batti 7 rivali o amici. Senza download.",
     },
     nl: {
       title: "Drift Racing: gratis driftspel online spelen",
-      description: "Speel gratis driftspellen: drift over vier 3D-circuits, van neonnachten tot sneeuw, vul je nitro en race tegen 7 rivalen of vrienden. Geen download.",
+      description: "Speel gratis driftspellen: drift over twee 3D-circuits, neonnachten en kersenbloesem, vul je nitro en race tegen 7 rivalen of vrienden. Geen download.",
     },
     sv: {
       title: "Driftspel: Spela Drift Racing gratis online",
-      description: "Spela driftspel gratis: sladda på fyra 3D-banor från neonnätter till snö, fyll Nitron och tävla mot 7 rivaler eller vänner. Ingen nedladdning.",
+      description: "Spela driftspel gratis: sladda på två 3D-banor, neonnätter och körsbärsblom, fyll Nitron och tävla mot 7 rivaler eller vänner. Ingen nedladdning.",
     },
     ja: {
       title: "ドリフトゲーム：ドリフトレースを無料でオンライン",
-      description: "無料で遊べるドリフトゲーム。ネオンの夜から雪道まで3Dの4コースを滑りぬけ、ニトロをためてライバル7人や友だちとオンラインでレース。ダウンロード不要。",
+      description: "無料で遊べるドリフトゲーム。ネオンの夜と桜の街、3Dの2コースを滑りぬけ、ニトロをためてライバル7人や友だちとオンラインでレース。ダウンロード不要。",
     },
     ko: {
       title: "자동차 게임: 드리프트 레이싱 무료",
-      description: "드리프트 자동차 게임을 무료로: 네온 밤거리부터 눈길까지 3D 서킷 네 곳에서 미끄러지고 니트로를 채워 라이벌 7명이나 친구와 온라인 레이스. 설치 없이.",
+      description: "드리프트 자동차 게임을 무료로: 네온 밤거리와 벚꽃 거리, 3D 서킷 두 곳에서 미끄러지고 니트로를 채워 라이벌 7명이나 친구와 온라인 레이스. 설치 없이.",
     },
   },
   stickragdoll: {

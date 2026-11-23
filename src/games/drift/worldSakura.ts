@@ -548,6 +548,8 @@ export function buildSakura(sc: THREE.Scene, T: Track, q: Quality = 2) {
 
   // the city: low shop buildings with signs near the track, glass towers further out, a pagoda
   {
+    // the drawn blocks (not the pagoda) are tagged so the env playtest's real city can stand in for them
+    const cityFrom = sc.children.length;
     const facade = (seed: number, wall: string, glass: string) =>
       canvasTex(128, 256, (g) => {
         const r = rng(seed);
@@ -677,6 +679,8 @@ export function buildSakura(sc: THREE.Scene, T: Track, q: Quality = 2) {
       m.castShadow = true;
       sc.add(m);
     });
+
+    markScenery(sc, cityFrom, "towers");
 
     // a five-storey pagoda on a rise beyond the circuit
     const pg = new THREE.Group();

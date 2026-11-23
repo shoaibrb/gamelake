@@ -282,19 +282,19 @@ const article: TranslatedArticle = {
       ]
     },
     {
-      "heading": "7. Verglas, flaques et sable",
+      "heading": "7. Flaques",
       "blocks": [
         {
           "type": "p",
-          "text": "Chaque circuit a sa surface. Les flaques du Circuit de Minuit et les trois plaques de verglas du Col du Givre n'offrent presque aucune adhérence, et le sable au bord de la route du Canyon des Dunes vous freine fortement."
+          "text": "Chaque circuit a sa surface. Les deux flaques du Circuit de Minuit n'offrent presque aucune adhérence, alors que Sakura City reste sèche tout le tour."
         },
         {
           "type": "diagram",
           "diagram": {
             "kind": "drift",
-            "circuit": "frost",
+            "circuit": "midnight",
             "view": "bend",
-            "apex": 330,
+            "apex": 320,
             "before": 70,
             "after": 70,
             "line": [
@@ -336,20 +336,20 @@ const article: TranslatedArticle = {
               {
                 "at": 10,
                 "side": 2.6,
-                "text": "Verglas"
+                "text": "Flaque"
               }
             ],
             "maxWidth": 440
           },
-          "alt": "Un virage du Col du Givre avec une plaque de verglas bleu clair en travers de la route. La voiture rose y entre en glisse, une seconde voiture en ressort droite de l'autre côté.",
-          "caption": "Sur le verglas, lancez la glisse tôt avec peu de volant, et soyez droit quand l'adhérence revient."
+          "alt": "Un virage du Circuit de Minuit avec une flaque à l'intérieur de la route. La voiture rose y entre en glisse, une seconde voiture en ressort droite de l'autre côté.",
+          "caption": "Dans une flaque, lancez la glisse tôt avec peu de volant, et soyez droit quand l'adhérence revient."
         },
         {
           "type": "ul",
           "items": [
-            "**Freinez avant le verglas, pas dessus.**",
+            "**Freinez avant la flaque, pas dedans.**",
             "**Braquez en douceur.** De petits gestes ; les grands vous font partir en tête-à-queue sur faible adhérence.",
-            "**Restez sur la route dans le désert.** Le sable vous englue : un drift large y coûte plus cher."
+            "**Attaquez à Sakura City.** Pas de flaques là-bas : vous pouvez entrer plus vite dans chaque virage."
           ]
         },
         {

@@ -1450,10 +1450,13 @@ lofted body with wheel arches, glass cabin with painted roof, lights, wing, deta
 low), `scene.ts` (the circuit built from the same samples, neon walls, street lights, skyline merged per material, smoke, skid
 marks, sparks, chase camera), `Drift.tsx` (Easy/Medium/Hard vs 7 bots, 2 laps, phone pads ◀ ▶ Drift Boost with auto gas).
 Circuits (`CIRCUITS` in `track.ts`): Midnight Circuit (night, `worldNight.ts`), Sakura City (sunny Tokyo-style streets, `worldSakura.ts`:
-cherry trees, red gate, expressway, poles and wires, shop signs, pagoda, mountain, falling petals), Dune Canyon (golden-hour desert) and
-Frost Pass (alpine dawn, three ice patches) in `worldThemes.ts` (one shared base + scenery; scenery is sized to the room it has so it never
-crosses the walls); a circuit can override surface grip/drag (`CircuitDef.grip`/`drag`: sand run-off bogs you down, ice). Each circuit has
-its own music (`driftMusic`, `sakuraMusic`, `duneMusic`, `frostMusic`); shared props in `kit.ts`. The Garage (`Garage.tsx`) sits over the
+cherry trees, red gate, expressway, poles and wires, shop signs, pagoda, mountain, falling petals). TWO circuits only (23 Nov 2026,
+Shoaib: "keep sakura, remove other 2"): Dune Canyon and Frost Pass, `worldThemes.ts`, their music, textures and scenery were deleted and
+old picks/table options fall back to Midnight; a circuit can still override surface grip/drag (`CircuitDef.grip`/`drag`). Each circuit has
+its own music (`driftMusic`, `sakuraMusic`); shared props in `kit.ts`. Leaderboard = podium only (23 Nov 2026, an 8th place topped the board
+by drifting): `finish` records 4th–8th as `practice` (XP, no board, no best; `t.podiumBoard` line on the end card); old scores were left.
+One paint per car (`freePaints` in carPick.ts): people keep theirs, Hops' cars take the first free paint (solo `soloPaints`, online
+`botColours` in live.ts on init, on each `{k:"car"}` and when seats change on the grid). The Garage (`Garage.tsx`) sits over the
 3D view before every race (and after one): circuit cards with the real outline, the three bodies with speed/acceleration/grip bars and
 eight paints (`carPick.ts`, saved as `gl-drift-circuit` / `gl-drift-car` = body × 8 + paint). Online tables carry the circuit (option
 `circuit`, `LiveMatch.c`) and each driver's car (`{k: "car"}` before the start → `LiveMatch.lk`, sets the seat's spec; snapshots carry `lk`). Drift kinds: holding the
@@ -1506,6 +1509,10 @@ car, one 512 px canvas atlas `R`: carbon, honeycomb, plate, satin, dark). Rebuil
 model turning in 3D (`turntable.ts`: own transparent canvas, drag to spin, draws only while moving and on screen, `releaseGL` on close;
 `CarStage` in Garage.tsx, silhouette until it's in); paints only, every car (yours and Hops') on the `gt` spec (`gg.one`). Sources in each folder's SOURCES.md;
 tools `/home/claude/tools/drift/` (tex_webp.py, sakura_pink.py); Blender build helpers live in `Documents\GameLake\drift\scenery`.
+Sakura's day city (23 Nov 2026, playtest `env`): `city.ts` takes `look` "night" | "day"; day uses the same baked facades re-lit pale
+(`dayFacade`: glass/curtains/blinds per window by the hash, warm shop fronts), fewer lofts, no beacons, unfogged-towers off, and daytime
+shop signs (`daySigns`, `DAY_WORDS`). Night (Midnight) is byte-for-byte the old layout. Scenery glbs are meshopt now (envProps sets
+`MeshoptDecoder`). Test drive `/home/claude/tests/driftenv/sakura.py` (out/ on 8791).
 
 ## Mini Golf frame "Putt-Putt" (22 Nov 2026)
 Shoaib picked from the canvas "Mini Golf: own frame" (https://claude.ai/artifact/PUQtdfi1J5PfXpg3QDzEGg): C's frame, B's start card, A's end

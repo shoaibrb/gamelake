@@ -134,7 +134,7 @@ const article: Article = {
             [
               "Hatchback",
               "Best grip and acceleration, lowest top speed",
-              "Tight bends, Frost Pass's ice"
+              "Tight bends, Midnight's puddles"
             ],
             [
               "Muscle car",
@@ -174,7 +174,7 @@ const article: Article = {
     ],
     [
       "Which car is best in Drift Racing?",
-      "The GT coupé is the all-rounder. The hatchback has the most grip, which helps on tight bends and ice; the muscle car has the highest top speed for long straights."
+      "The GT coupé is the all-rounder. The hatchback has the most grip, which helps on tight bends and puddles; the muscle car has the highest top speed for long straights."
     ]
   ],
   "related": [

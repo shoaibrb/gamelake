@@ -135,7 +135,7 @@ const article: TranslatedArticle = {
             [
               "Kompakter",
               "Bester Grip und beste Beschleunigung, niedrigste Höchstgeschwindigkeit",
-              "Engen Kurven, dem Eis auf dem Frostpass"
+              "Engen Kurven, den Pfützen auf dem Mitternachtskurs"
             ],
             [
               "Muscle-Car",
@@ -175,7 +175,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Welches Auto ist in Drift Racing am besten?",
-      "Das GT-Coupé ist der Allrounder. Der Kompakte hat den meisten Grip, was in engen Kurven und auf Eis hilft; das Muscle-Car hat die höchste Höchstgeschwindigkeit für lange Geraden."
+      "Das GT-Coupé ist der Allrounder. Der Kompakte hat den meisten Grip, was in engen Kurven und in Pfützen hilft; das Muscle-Car hat die höchste Höchstgeschwindigkeit für lange Geraden."
     ]
   ],
   "related": [

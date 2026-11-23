@@ -174,7 +174,7 @@ export const TABLE_GAMES = {
     pairsWhen: { key: "mode", value: "duos" },
     options: { mode: { values: ["duos", "solo"], default: "duos", tag: true }, map: { values: ["day", "harbour"], default: "day" } },
   },
-  drift: { kind: "live", seats: { min: 2, max: 8 }, options: { circuit: { values: ["midnight", "sakura", "dune", "frost"], default: "midnight", tag: true } } },
+  drift: { kind: "live", seats: { min: 2, max: 8 }, options: { circuit: { values: ["midnight", "sakura"], default: "midnight", tag: true } } },
   // Ragdoll Ruckus: 1v1, the table runs the fight; the host picks the stage and weapons
   stickragdoll: { kind: "live", seats: { min: 2, max: 2 }, options: { stage: { values: ["street", "garden", "dusk", "moon"], default: "street", tag: true }, weapons: { values: ["on", "off"], default: "on" } } },
   crazyeights: {

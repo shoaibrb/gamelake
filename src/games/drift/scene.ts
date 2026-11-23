@@ -17,7 +17,6 @@ import { buildNight } from "./worldNight";
 import type { Quality } from "./quality";
 import { playtests } from "./playtest";
 import { buildSakura, Petals } from "./worldSakura";
-import { buildDune, buildFrost, Flakes } from "./worldThemes";
 
 /** `q`: graphics quality, 0 = light (slower phones) … 2 = full (see quality.ts). */
 export type SceneOpts = { phone: boolean; reduced: boolean; q: Quality };
@@ -76,8 +75,6 @@ export class DriftScene {
     const day = id !== "midnight";
     const LOOK: Record<string, { bg: number; fog: [number, number, number]; env: number; hemi: [number, number, number]; sun: [number, number]; sunOff: [number, number, number]; exp: number }> = {
       sakura: { bg: 0x9cc4ec, fog: [0xc9dcec, 140, 760], env: 0x7fa9d6, hemi: [0xc4dcff, 0x6d6252, 1.25], sun: [0xfff0dc, 3.1], sunOff: [-50, 70, 38], exp: 0.92 },
-      dune: { bg: 0xf2b77c, fog: [0xeab684, 120, 820], env: 0xe9b27a, hemi: [0xffd9b0, 0x9a6a40, 1.2], sun: [0xffc58a, 3.6], sunOff: [-85, 38, -45], exp: 0.95 },
-      frost: { bg: 0xcfe0ee, fog: [0xdbe7f1, 90, 620], env: 0xb7d0e6, hemi: [0xdbe9ff, 0x9fb2c6, 1.35], sun: [0xfff4e6, 2.4], sunOff: [60, 52, -40], exp: 0.95 },
     };
     const look = LOOK[id] ?? LOOK.sakura;
     this.sunOff = look.sunOff;
@@ -132,11 +129,7 @@ export class DriftScene {
       sc.add(rim);
     }
 
-    if (id === "dune") buildDune(sc, T, q);
-    else if (id === "frost") {
-      buildFrost(sc, T, q);
-      if (!opts.reduced && q > 0) this.petals = new Flakes(sc, q === 1 ? 160 : 320);
-    } else if (day) {
+    if (day) {
       buildSakura(sc, T, q);
       if (!opts.reduced && q > 0) this.petals = new Petals(sc, q === 1 ? 90 : 170);
     } else buildNight(sc, T, q);

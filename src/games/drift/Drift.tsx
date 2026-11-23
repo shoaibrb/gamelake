@@ -19,7 +19,7 @@ import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
 import { haptic, setMusicIntensity, setMusicTrack, unlock } from "../shared/sfx";
-import { driftMusic, driftSfx, duneMusic, EngineSound, frostMusic, sakuraMusic } from "./audio";
+import { driftMusic, driftSfx, EngineSound, sakuraMusic } from "./audio";
 import { useEmbed } from "../shared/EmbedContext";
 import { OnlineBar, OnlineOverlay, useOnlineClose } from "../shared/Online";
 import { onlineStrings } from "../shared/onlineStrings";
@@ -29,7 +29,7 @@ import { DriftLiveClient, isCircuit, seatSpec, stepMine, type LiveOut } from "./
 import { bendAhead, BOT_SKILL, FIRE_MULT, botInput, kmh, newRace, SPECS, speedOf, STEP, stepRace, LAPS, type Bot, type Input, type Race } from "./engine";
 import { guessQuality, saveQuality, type Quality } from "./quality";
 import { buildTrack, CIRCUITS, type CircuitId, type Track } from "./track";
-import { CAR_BODIES, CAR_PAINTS, loadPick, lookOf, packPick, savePick, seatPick, unpackPick, type CarPick } from "./carPick";
+import { CAR_BODIES, CAR_PAINTS, freePaints, loadPick, lookOf, packPick, savePick, seatPick, unpackPick, type CarPick } from "./carPick";
 import { Garage } from "./Garage";
 import type { CarLook } from "./car";
 import { driftStrings } from "./strings";
@@ -60,7 +60,8 @@ type Hud = {
 };
 
 const NAMES = ["Hops", "Nova", "Blaze", "Kite", "Rex", "Juno", "Vex"];
-const PAINTS = [0x3ef0ff, 0xffc21a, 0x9b6bff, 0xf2f2f2, 0x22c58b, 0xff7a1a, 0x1e6bff];
+/** Hops' drivers' own paints (indexes into CAR_PAINTS); they give way to yours (`soloPaints`). */
+const PAINTS = [1, 2, 3, 4, 5, 6, 7];
 const BODIES = ["hatch", "muscle", "gt", "hatch", "muscle", "gt", "hatch"] as const;
 const ME = 5; // grid slot: the player starts sixth of eight
 const pick = <T,>(a: T[]) => a[Math.floor(Math.random() * a.length)];
@@ -211,18 +212,32 @@ export function Drift({ locale }: { locale: Locale }) {
     [say, t],
   );
 
-  const soloLooks = (): CarLook[] =>
-    Array.from({ length: 8 }, (_, i) => {
+  /** Every car's paint in a race against Hops: yours as picked, his drivers never in the same colour as you or each other. */
+  const soloPaints = (): number[] => {
+    const me = g.current.pick;
+    const picks = Array.from({ length: 8 }, (_, i) => (i === ME ? me : { b: 0, p: PAINTS[i < ME ? i : i - 1] }));
+    return freePaints(picks, picks.map((_, i) => i === ME)).map((pk) => CAR_PAINTS[pk.p]);
+  };
+  const soloLooks = (): CarLook[] => {
+    const paints = soloPaints();
+    return Array.from({ length: 8 }, (_, i) => {
       if (i === ME) return lookOf(g.current.pick);
       const k = i < ME ? i : i - 1;
-      return { body: g.current.one ? "gt" : BODIES[k], paint: PAINTS[k], caliper: 0xff2d6f };
+      return { body: g.current.one ? "gt" : BODIES[k], paint: paints[i], caliper: 0xff2d6f };
     });
+  };
   const nameOf = (id: number) => (id === g.current.me ? t.you : g.current.mode === "online" ? roundRef.current?.nameOf(id) || "—" : NAMES[id < ME ? id : id - 1]);
 
   /** Each car's paint as CSS, for the standings' chips. */
   const colorOf = (id: number) => {
     const gg = g.current;
-    const n = id === gg.me ? CAR_PAINTS[gg.pick.p] : gg.mode === "online" ? lookOf(seatPick(id)).paint : PAINTS[id < ME ? id : id - 1];
+    const lk = gg.live?.snap?.lk?.[id];
+    const n =
+      id === gg.me
+        ? CAR_PAINTS[gg.pick.p]
+        : gg.mode === "online"
+          ? lookOf((lk !== undefined && unpackPick(lk)) || seatPick(id)).paint
+          : soloPaints()[id];
     return `#${n.toString(16).padStart(6, "0")}`;
   };
   const syncHud = () => {
@@ -338,7 +353,10 @@ export function Drift({ locale }: { locale: Locale }) {
     const me = R.cars[gg.me];
     const won = place === 1;
     const p = profile ?? loadProfile();
-    const r = recordGame(p, { won, score: me.score, difficulty: `drift-${gg.mode}`, daily: null, practice: gg.coached, secs: Math.round(R.time) });
+    // only a podium finish (top 3) reaches the leaderboard (Shoaib, 23 Nov 2026: an 8th place that drifted all race
+    // topped it); 4th–8th still earn XP, like a coached race
+    const offPodium = place > 3;
+    const r = recordGame(p, { won, score: me.score, difficulty: `drift-${gg.mode}`, daily: null, practice: gg.coached || offPodium, secs: Math.round(R.time) });
     setProfile({ ...p });
     if (won) {
       particles.current?.fireworks();
@@ -353,7 +371,7 @@ export function Drift({ locale }: { locale: Locale }) {
         setEnd({
           result: won ? "won" : "lost",
           title: won ? t.winTitle : place <= 3 ? t.podiumTitle(t.place(place)) : t.loseTitle(t.place(place)),
-          body: `${won ? t.winBody : t.loseBody}${gg.coached ? ` ${t.teach.practice}` : ""}`,
+          body: `${won ? t.winBody : t.loseBody}${gg.coached ? ` ${t.teach.practice}` : offPodium ? ` ${t.podiumBoard}` : ""}`,
           stars: place === 1 ? 3 : place === 2 ? 2 : place === 3 ? 1 : 0,
           cells: [
             { label: t.cPlace, value: `${t.place(place)} / 8` },
@@ -705,6 +723,9 @@ export function Drift({ locale }: { locale: Locale }) {
     if (gg.mode !== "online" && gg.status === "ready" && gg.R) {
       gg.R.cars[gg.me].spec = SPECS[CAR_BODIES[pk.b]];
       gg.scene?.setCarLook(gg.me, lookOf(pk), true);
+      // a bot wearing your new colour gives it up
+      const paints = soloPaints();
+      for (let k = 0; k < 8; k++) if (k !== gg.me) gg.scene?.setCar(k, paints[k], true);
     }
   };
 
@@ -715,7 +736,7 @@ export function Drift({ locale }: { locale: Locale }) {
 
   // each circuit has its own soundtrack
   useEffect(() => {
-    setMusicTrack(circuit === "sakura" ? sakuraMusic : circuit === "dune" ? duneMusic : circuit === "frost" ? frostMusic : driftMusic);
+    setMusicTrack(circuit === "sakura" ? sakuraMusic : driftMusic);
   }, [circuit]);
   useEffect(() => {
     const gg = g.current;

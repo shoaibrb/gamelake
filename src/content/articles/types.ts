@@ -1144,7 +1144,7 @@ export type RooftopDiagram = {
 
 export type DriftDiagram = {
   kind: "drift";
-  circuit: "midnight" | "sakura" | "dune" | "frost";
+  circuit: "midnight" | "sakura";
   view?: "map" | "bend";
   marks?: { s: number; label: string }[];
   apex?: number;

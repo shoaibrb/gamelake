@@ -282,19 +282,19 @@ const article: TranslatedArticle = {
       ]
     },
     {
-      "heading": "7. Eis, Pfützen und Sand",
+      "heading": "7. Pfützen",
       "blocks": [
         {
           "type": "p",
-          "text": "Jede Strecke hat ihren eigenen Belag. Die Pfützen auf dem Mitternachtskurs und die drei Eisflächen auf dem Frostpass haben kaum Grip, und der Sand neben der Straße im Dünen-Canyon bremst dich stark."
+          "text": "Jede Strecke hat ihren eigenen Belag. Die zwei Pfützen auf dem Mitternachtskurs haben kaum Grip, Sakura City ist dagegen die ganze Runde trocken."
         },
         {
           "type": "diagram",
           "diagram": {
             "kind": "drift",
-            "circuit": "frost",
+            "circuit": "midnight",
             "view": "bend",
-            "apex": 330,
+            "apex": 320,
             "before": 70,
             "after": 70,
             "line": [
@@ -336,20 +336,20 @@ const article: TranslatedArticle = {
               {
                 "at": 10,
                 "side": 2.6,
-                "text": "Eis"
+                "text": "Pfütze"
               }
             ],
             "maxWidth": 440
           },
-          "alt": "Eine Kurve auf dem Frostpass mit einer hellblauen Eisfläche quer über die Straße. Das pinke Auto rutscht hinein, ein zweites Auto kommt auf der anderen Seite gerade heraus.",
-          "caption": "Auf Eis den Drift früh und mit wenig Lenkung beginnen und gerade sein, wenn der Grip zurückkommt."
+          "alt": "Eine Kurve auf dem Mitternachtskurs mit einer Pfütze auf der Innenseite der Straße. Das pinke Auto rutscht hinein, ein zweites Auto kommt auf der anderen Seite gerade heraus.",
+          "caption": "In einer Pfütze den Drift früh und mit wenig Lenkung beginnen und gerade sein, wenn der Grip zurückkommt."
         },
         {
           "type": "ul",
           "items": [
-            "**Brems vor dem Eis, nicht darauf.**",
+            "**Brems vor der Pfütze, nicht darin.**",
             "**Lenk sanft.** Kleine Bewegungen; große drehen dich bei wenig Grip um.",
-            "**Bleib in der Wüste auf der Straße.** Der Sand bremst dich, ein weiter Drift kostet dort mehr."
+            "**Gib in Sakura City Gas.** Dort gibt es keine Pfützen, du kannst schneller in jede Kurve fahren."
           ]
         },
         {

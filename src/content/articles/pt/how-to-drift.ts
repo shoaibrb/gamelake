@@ -282,19 +282,19 @@ const article: TranslatedArticle = {
       ]
     },
     {
-      "heading": "7. Gelo, poças e areia",
+      "heading": "7. Poças",
       "blocks": [
         {
           "type": "p",
-          "text": "Cada circuito tem sua superfície. As poças do Circuito da Meia-Noite e as três placas de gelo do Passo Gelado têm pouquíssima aderência, e a areia ao lado da pista no Cânion das Dunas segura muito o carro."
+          "text": "Cada circuito tem sua superfície. As duas poças do Circuito da Meia-Noite têm pouquíssima aderência, e a Cidade Sakura é seca a volta inteira."
         },
         {
           "type": "diagram",
           "diagram": {
             "kind": "drift",
-            "circuit": "frost",
+            "circuit": "midnight",
             "view": "bend",
-            "apex": 330,
+            "apex": 320,
             "before": 70,
             "after": 70,
             "line": [
@@ -336,20 +336,20 @@ const article: TranslatedArticle = {
               {
                 "at": 10,
                 "side": 2.6,
-                "text": "Gelo"
+                "text": "Poça"
               }
             ],
             "maxWidth": 440
           },
-          "alt": "Uma curva do Passo Gelado com uma placa de gelo azul-clara atravessando a pista. O carro rosa entra derrapando e um segundo carro sai reto do outro lado.",
-          "caption": "No gelo, comece a derrapagem cedo e com pouco volante, e esteja reto quando a aderência voltar."
+          "alt": "Uma curva do Circuito da Meia-Noite com uma poça na parte de dentro da pista. O carro rosa entra derrapando e um segundo carro sai reto do outro lado.",
+          "caption": "Numa poça, comece a derrapagem cedo e com pouco volante, e esteja reto quando a aderência voltar."
         },
         {
           "type": "ul",
           "items": [
-            "**Freie antes do gelo, não em cima dele.**",
+            "**Freie antes da poça, não dentro dela.**",
             "**Vire com suavidade.** Movimentos pequenos; os grandes fazem você rodar com pouca aderência.",
-            "**Fique na pista no deserto.** A areia segura o carro, então lá um drift aberto custa mais."
+            "**Ataque na Cidade Sakura.** Lá não há poças, então você pode entrar mais rápido em cada curva."
           ]
         },
         {

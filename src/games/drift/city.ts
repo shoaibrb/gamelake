@@ -10,12 +10,26 @@
  * Layout: a street wall of apartments and lofts facing the track on both sides (a pavement in front), a taller
  * second row behind, the infield and the blocks round it filled street by street, and a ring of office towers
  * on the skyline. Everything keeps clear of the walls, the grandstands and every other building.
+ *
+ * Sakura City (23 Nov 2026, Shoaib: "this map's finalized, move to sakura") uses the same city in daylight
+ * (`look: "day"`): pale Tokyo walls (white tile, cream, light concrete), windows of glass that mirror the sky with
+ * curtains and blinds here and there instead of lights, shops with warm interiors, Japanese shop signs instead of
+ * neon, no red beacons.
  */
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { canvasTex, rng } from "./kit";
 import type { Quality } from "./quality";
 import type { Track } from "./track";
+
+/** Night (Midnight Circuit: lit windows, neon) or day (Sakura City: sunlit glass, painted signs). */
+export type CityLook = "night" | "day";
+/** Daylight wall colours per style: a Tokyo street's white tile, cream, light concrete and a few soft tints. */
+const DAY_TINTS: Record<StyleId, number[]> = {
+  apt: [0xf7f2ea, 0xece2d2, 0xdcd8d1, 0xf0ddd2, 0xd7dfe3, 0xe8e6df],
+  loft: [0xf3ede4, 0xe4d6c8, 0xd2cbc2],
+  office: [0xffffff, 0xe8eff6, 0xdbe4ec],
+};
 
 type StyleId = "apt" | "loft" | "office";
 type Style = {
@@ -97,7 +111,7 @@ function overlaps(a: [number, number][], b: [number, number][]) {
 }
 
 /** Lay the city out: street walls, second rows, infill blocks and the skyline. */
-function layout(T: Track, stands: THREE.Box3[], q: Quality) {
+function layout(T: Track, stands: THREE.Box3[], q: Quality, look: CityLook) {
   const rand = rng(2077);
   const dist = nearTrack(T);
   const placed: { b: Building; poly: [number, number][] }[] = [];
@@ -121,7 +135,7 @@ function layout(T: Track, stands: THREE.Box3[], q: Quality) {
     return true;
   };
   const mk = (style: StyleId, x: number, z: number, yaw: number, w: number, d: number, floors: number, extra?: Partial<Building>): Building => ({
-    style, x, z, yaw, w, d, floors, seed: Math.floor(rand() * 9973), tint: pick(STYLES[style].tints), ...extra,
+    style, x, z, yaw, w, d, floors, seed: Math.floor(rand() * 9973), tint: pick(look === "day" ? DAY_TINTS[style] : STYLES[style].tints), ...extra,
   });
   const n = T.S.length;
   // street walls: buildings shoulder to shoulder along both sides, fronts facing the track over a pavement
@@ -141,7 +155,9 @@ function layout(T: Track, stands: THREE.Box3[], q: Quality) {
         const z = p.z + p.nz * side * off;
         // local +z points away from the track, so the front face (-z) faces it
         const yaw = Math.atan2(p.nx * side, p.nz * side);
-        const style: StyleId = ri === 0 ? (rand() < 0.62 ? "apt" : "loft") : rand() < 0.3 ? "office" : rand() < 0.65 ? "apt" : "loft";
+        // by day few factory lofts (Tokyo streets); Midnight's numbers stay exactly as approved
+        const day = look === "day";
+        const style: StyleId = ri === 0 ? (rand() < (day ? 0.88 : 0.62) ? "apt" : "loft") : rand() < 0.3 ? "office" : rand() < (day ? 0.9 : 0.65) ? "apt" : "loft";
         const floors = row.floors[0] + Math.floor(rand() * (row.floors[1] - row.floors[0] + 1));
         let ok = add(mk(style, x, z, yaw, w, d, style === "office" ? floors + 4 : floors, { front: ri === 0 }), row.off - 1);
         // tight bends: try a narrower one before leaving a gap
@@ -169,7 +185,7 @@ function layout(T: Track, stands: THREE.Box3[], q: Quality) {
     }
     const yaw = Math.atan2(T.S[bi].nx, T.S[bi].nz) + (rand() < 0.5 ? 0 : Math.PI / 2);
     const far = dd > 140;
-    const style: StyleId = far ? (rand() < 0.75 ? "office" : "apt") : rand() < 0.25 ? "office" : rand() < 0.6 ? "apt" : "loft";
+    const style: StyleId = far ? (rand() < 0.75 ? "office" : "apt") : rand() < 0.25 ? "office" : rand() < (look === "day" ? 0.88 : 0.6) ? "apt" : "loft";
     const tall = Math.min(1, (dd - 40) / 160);
     const floors = style === "office" ? 10 + Math.floor(rand() * (14 + 26 * tall)) : 4 + Math.floor(rand() * (5 + 6 * tall));
     const w = style === "office" ? pick([18, 24, 30]) : pick([12, 15, 18, 24]);
@@ -244,11 +260,93 @@ function buildingGeo(b: Building, st: Style, uvs: { ground: [number, number]; cr
 }
 
 /**
+ * Daylight facades: the window mask turns into glass that mirrors the sky (low roughness, a little metal), tinted
+ * per window from the same exact hash as at night: most are blue-grey glass, some show drawn curtains or white
+ * blinds, a few stand open (dark). Shop fronts on the street show a warm, softly lit interior. Far away a window
+ * fades to the street's average (no sparkle as the camera moves).
+ */
+function dayFacade(m: THREE.MeshStandardMaterial, st: Style, office: boolean, fog: boolean) {
+  m.onBeforeCompile = (sh) => {
+    sh.uniforms.uCells = { value: st.cells };
+    sh.vertexShader = sh.vertexShader
+      .replace("#include <common>", "#include <common>\nattribute float aSeed;\nflat varying float vSeed;\nvarying float vWY;\nvarying vec2 vFU;")
+      .replace("#include <begin_vertex>", "#include <begin_vertex>\nvSeed = aSeed;\nvWY = (modelMatrix * vec4(transformed, 1.0)).y;\nvFU = uv;");
+    sh.fragmentShader = sh.fragmentShader
+      .replace(
+        "#include <common>",
+        `#include <common>
+uniform float uCells;
+flat varying float vSeed;
+varying float vWY;
+varying vec2 vFU;
+float h31(ivec3 c, uint salt) {
+  uvec3 v = uvec3(c) * uvec3(1597334677u, 3812015801u, 2798796415u) + salt;
+  uint h = (v.x ^ v.y ^ v.z) * 1664525u + 1013904223u;
+  h ^= h >> 16; h *= 2246822519u; h ^= h >> 13;
+  return float(h >> 8) / 16777216.0;
+}
+float gGlass;`,
+      )
+      // after the colour map and the building's tint: windows become glass, curtains or blinds
+      .replace(
+        "#include <roughnessmap_fragment>",
+        `#include <roughnessmap_fragment>
+gGlass = 0.0;
+{
+  float glass = diffuseColor.a;
+  diffuseColor.a = 1.0;
+  // the bakes are brick: keep their light and shade (courses, sills, recesses) but carry it on the pale tint, so a
+  // wall reads as the small cladding tiles and plaster of a Tokyo street instead of a red-brick tenement
+  if (vSeed >= 0.0) {
+    vec3 tint = max(vColor, vec3(0.05));
+    float L = dot(diffuseColor.rgb / tint, vec3(0.299, 0.587, 0.114));
+    diffuseColor.rgb = tint * clamp(0.74 + (L - 0.3) * 1.15, 0.3, 1.05);
+  }
+  if (vSeed >= 0.0 && glass > 0.02) {
+    float fx = vFU.x * uCells;
+    ivec3 cell = ivec3(int(floor(fx)), int(floor(vWY / 3.0)), int(vSeed + 0.5));
+    float h = h31(cell, 0u);
+    float h2 = h31(cell, 7919u);
+    float far = smoothstep(0.35, 0.9, max(fwidth(fx), fwidth(vWY / 3.0)));
+    h = mix(h, 0.5, far);
+    h2 = mix(h2, 0.5, far);
+    float shop = step(vWY, 3.0);
+    // blue-grey glass, a little lighter or darker per window
+    vec3 c = mix(vec3(0.16, 0.22, 0.29), vec3(0.24, 0.31, 0.38), h2);
+    float mirror = 1.0;
+    ${office
+      ? "c = mix(c, vec3(0.30, 0.40, 0.48), 0.5);"
+      : `if (h < 0.22) { c = mix(vec3(0.86, 0.80, 0.70), vec3(0.93, 0.74, 0.72), step(0.6, h2)); mirror = 0.25; } // curtains
+    else if (h < 0.34) { c = vec3(0.90, 0.91, 0.90); mirror = 0.35; } // white blinds
+    else if (h > 0.94) { c = vec3(0.05, 0.06, 0.07); mirror = 0.6; } // open, dark inside`}
+    // shop fronts: a warm, lit interior behind the glass
+    c = mix(c, mix(vec3(0.95, 0.82, 0.62), vec3(0.98, 0.93, 0.84), h2), shop * 0.85);
+    mirror = mix(mirror, 0.45, shop);
+    diffuseColor.rgb = mix(diffuseColor.rgb, c, glass);
+    roughnessFactor = mix(roughnessFactor, 0.08, glass * mirror);
+    gGlass = glass * mirror;
+  }
+}`,
+      )
+      .replace("#include <metalnessmap_fragment>", "#include <metalnessmap_fragment>\nmetalnessFactor = mix(metalnessFactor, 0.35, gGlass);")
+      .replace(
+        "#include <emissivemap_fragment>",
+        `#include <emissivemap_fragment>
+// shops are lit inside even by day
+if (vSeed >= 0.0) totalEmissiveRadiance += diffuseColor.rgb * 0.18 * step(vWY, 3.0) * (1.0 - gGlass);`,
+      );
+  };
+  m.customProgramCacheKey = () => `cityday2-${office ? "o" : "r"}-${st.cells}-${fog ? 1 : 0}`;
+  return m;
+}
+
+/**
  * The facade material: colour × the building's tint, the baked normal map, and the windows lit from the mask in
  * the colour map's alpha. A window's light is chosen by a hash of (module across, floor, building seed).
  */
-function facadeMaterial(st: Style, map: THREE.Texture, normalMap: THREE.Texture, office: boolean, fog: boolean) {
-  const m = new THREE.MeshStandardMaterial({ map, normalMap, vertexColors: true, roughness: 0.82, metalness: 0, envMapIntensity: 0.45, fog });
+function facadeMaterial(st: Style, map: THREE.Texture, normalMap: THREE.Texture, office: boolean, fog: boolean, look: CityLook = "night") {
+  const m = new THREE.MeshStandardMaterial({ map, normalMap, vertexColors: true, roughness: 0.82, metalness: 0, envMapIntensity: look === "day" ? 0.8 : 0.45, fog });
+  if (look === "day") return dayFacade(m, st, office, fog);
   m.onBeforeCompile = (sh) => {
     sh.uniforms.uCells = { value: st.cells };
     sh.uniforms.uLit = { value: st.lit };
@@ -342,7 +440,7 @@ function signAtlas() {
 }
 
 /** Load the bakes, lay the city out and add it. Resolves false (drawn towers stay) if a texture fails. */
-export async function buildCity(sc: THREE.Scene, T: Track, q: Quality, alive: () => boolean): Promise<boolean> {
+export async function buildCity(sc: THREE.Scene, T: Track, q: Quality, alive: () => boolean, look: CityLook = "night"): Promise<boolean> {
   const ld = new THREE.TextureLoader();
   const ids: StyleId[] = ["apt", "loft", "office"];
   let tex: [THREE.Texture, THREE.Texture][];
@@ -357,7 +455,7 @@ export async function buildCity(sc: THREE.Scene, T: Track, q: Quality, alive: ()
   sc.traverse((o) => {
     if (o.userData.stand) stands.push(new THREE.Box3().setFromObject(o));
   });
-  const list = layout(T, stands, q);
+  const list = layout(T, stands, q, look);
   ids.forEach((id, k) => {
     const st = STYLES[id];
     const [map, nrm] = tex[k];
@@ -374,22 +472,24 @@ export async function buildCity(sc: THREE.Scene, T: Track, q: Quality, alive: ()
     for (const far of [false, true]) {
       const geos = list.filter((b) => b.style === id && !!b.far === far).map((b) => buildingGeo(b, st, uvs));
       if (!geos.length) continue;
-      // far towers keep their lights through the haze: no fog, slightly dimmer instead
-      const mesh = new THREE.Mesh(mergeGeometries(geos), facadeMaterial(st, map, nrm, id === "office", !far));
-      if (far) (mesh.material as THREE.MeshStandardMaterial).color.setScalar(0.55);
+      // far towers keep their lights through the night haze: no fog, slightly dimmer instead; by day they sit in the haze
+      const day = look === "day";
+      const mesh = new THREE.Mesh(mergeGeometries(geos), facadeMaterial(st, map, nrm, id === "office", day || !far, look));
+      if (far && !day) (mesh.material as THREE.MeshStandardMaterial).color.setScalar(0.55);
       mesh.receiveShadow = q > 0;
       mesh.castShadow = q > 0 && !far;
       mesh.userData.city = true;
       sc.add(mesh);
     }
   });
-  rooftops(sc, list, q);
-  signs(sc, list);
+  rooftops(sc, list, q, look);
+  if (look === "day") daySigns(sc, list);
+  else signs(sc, list);
   return true;
 }
 
 /** Water tanks, plant boxes and aerials on the roofs; red lights on the tall ones. */
-function rooftops(sc: THREE.Scene, list: Building[], q: Quality) {
+function rooftops(sc: THREE.Scene, list: Building[], q: Quality, look: CityLook) {
   const r = rng(404);
   const boxes: THREE.Matrix4[] = [];
   const tanks: THREE.Matrix4[] = [];
@@ -434,7 +534,7 @@ function rooftops(sc: THREE.Scene, list: Building[], q: Quality) {
   ]);
   add(tank, new THREE.MeshStandardMaterial({ color: 0x5a4636, roughness: 0.9 }), tanks);
   add(new THREE.CylinderGeometry(0.12, 0.2, 12, 6), plant, masts);
-  add(new THREE.SphereGeometry(0.45, 8, 6), new THREE.MeshBasicMaterial({ color: 0xff2030, fog: false }), beacons);
+  if (look === "night") add(new THREE.SphereGeometry(0.45, 8, 6), new THREE.MeshBasicMaterial({ color: 0xff2030, fog: false }), beacons);
 }
 
 /** Neon signs over the shops of the front row, facing the track; some as blade signs off the wall. */
@@ -474,4 +574,90 @@ function signs(sc: THREE.Scene, list: Building[]) {
   if (!flat.length) return;
   const mat = new THREE.MeshBasicMaterial({ map: signAtlas(), toneMapped: false, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false });
   sc.add(new THREE.Mesh(mergeGeometries(flat), mat));
+}
+
+/** Sakura's painted shop signs (made-up shop words, no brands): vertical blades in katakana/kanji, banners over shops. */
+const DAY_WORDS = ["ラーメン", "カラオケ", "寿司", "喫茶", "本屋", "居酒屋", "ホテル", "うどん", "薬局", "花屋", "焼肉", "そば", "ゲーム", "文具", "和菓子", "パン"];
+const DAY_COLS: [string, string][] = [
+  ["#e8283c", "#ffffff"],
+  ["#ffd21f", "#1b1b1b"],
+  ["#1f6fe0", "#ffffff"],
+  ["#ffffff", "#d81b2c"],
+  ["#13a36b", "#ffffff"],
+  ["#ff7a1a", "#ffffff"],
+  ["#1b1b1b", "#ffd21f"],
+  ["#f6e7c8", "#7a2416"],
+];
+/** 16 words, each as a vertical blade (left half of a 64 × 256 cell) and a horizontal banner (an 512 × 96 strip). */
+function dayAtlas() {
+  return canvasTex(1024, 1024, (g) => {
+    g.textAlign = "center";
+    g.textBaseline = "middle";
+    DAY_WORDS.forEach((w, i) => {
+      const [bg, fg] = DAY_COLS[i % DAY_COLS.length];
+      // blades: 16 columns of 64 × 512 across the top half
+      const x = i * 64;
+      g.fillStyle = bg;
+      g.fillRect(x, 0, 64, 512);
+      g.strokeStyle = fg;
+      g.lineWidth = 3;
+      g.strokeRect(x + 4, 4, 56, 504);
+      g.fillStyle = fg;
+      g.font = "bold 44px sans-serif";
+      const chars = [...w];
+      const step = 470 / Math.max(chars.length, 2);
+      chars.forEach((ch, k) => g.fillText(ch, x + 32, 26 + step * (k + 0.5)));
+      // banners: two columns of 512 × 64 down the bottom half
+      const bx = (i % 2) * 512;
+      const by = 512 + Math.floor(i / 2) * 64;
+      g.fillStyle = bg;
+      g.fillRect(bx, by, 512, 64);
+      g.fillStyle = fg;
+      g.fillRect(bx, by + 56, 512, 4);
+      g.font = "bold 40px sans-serif";
+      g.fillText(chars.join(" "), bx + 256, by + 30, 480);
+    });
+  });
+}
+
+function daySigns(sc: THREE.Scene, list: Building[]) {
+  const r = rng(909);
+  const parts: THREE.BufferGeometry[] = [];
+  const setUv = (g: THREE.BufferGeometry, u0: number, u1: number, v0: number, v1: number) => {
+    const uv = g.getAttribute("uv") as THREE.BufferAttribute;
+    for (let k = 0; k < uv.count; k++) uv.setXY(k, u0 + uv.getX(k) * (u1 - u0), 1 - (v0 + (1 - uv.getY(k)) * (v1 - v0)));
+  };
+  for (const b of list) {
+    if (!b.front) continue;
+    // a banner over the shop front, facing the track
+    const n = b.w >= 18 ? 2 : 1;
+    for (let i = 0; i < n; i++) {
+      const word = Math.floor(r() * DAY_WORDS.length);
+      const w = 4.5 + r() * 2.5;
+      const g = new THREE.PlaneGeometry(w, w / 8);
+      setUv(g, ((word % 2) * 512) / 1024, ((word % 2) * 512 + 512) / 1024, (512 + Math.floor(word / 2) * 64) / 1024, (512 + Math.floor(word / 2) * 64 + 64) / 1024);
+      const lx = (r() - 0.5) * (b.w - w - 2);
+      g.rotateY(Math.PI).translate(lx, 3.2 + w / 16, -b.d / 2 - 0.12);
+      g.rotateY(b.yaw).translate(b.x, 0, b.z);
+      parts.push(g);
+    }
+    // a vertical blade sign off the wall on most shops, readable from both ways along the street
+    if (r() < 0.8 && b.floors >= 3) {
+      const word = Math.floor(r() * DAY_WORDS.length);
+      const h = 6 + r() * 4;
+      const g = new THREE.PlaneGeometry(h / 6.5, h);
+      setUv(g, (word * 64) / 1024, (word * 64 + 64) / 1024, 0, 512 / 1024);
+      const both = mergeGeometries([g, g.clone().rotateY(Math.PI)]);
+      const lx = (r() < 0.5 ? -1 : 1) * (b.w / 2 - 1.2);
+      both.applyMatrix4(new THREE.Matrix4().makeRotationY(Math.PI / 2).premultiply(new THREE.Matrix4().makeTranslation(lx, 4.4 + h / 2, -b.d / 2 - h / 13 - 0.2)));
+      both.rotateY(b.yaw).translate(b.x, 0, b.z);
+      parts.push(both);
+    }
+  }
+  if (!parts.length) return;
+  const mat = new THREE.MeshStandardMaterial({ map: dayAtlas(), roughness: 0.55, side: THREE.DoubleSide, emissive: 0xffffff, emissiveIntensity: 0.06 });
+  mat.emissiveMap = mat.map;
+  const mesh = new THREE.Mesh(mergeGeometries(parts), mat);
+  mesh.castShadow = true;
+  sc.add(mesh);
 }

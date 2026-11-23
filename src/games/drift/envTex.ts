@@ -11,10 +11,10 @@
 import * as THREE from "three";
 import type { Quality } from "./quality";
 
-type Set = "asphalt" | "concrete" | "paving" | "sand" | "snow";
+type Set = "asphalt" | "concrete" | "paving";
 /** How many metres one copy of each scan covers: the real width from its Poly Haven page, except the road
  *  (a 30 m aerial scan of drifted asphalt, laid at 18 m so its tyre circles read from the chase camera). */
-const WIDTH: Record<Set, number> = { asphalt: 18, concrete: 1.8, paving: 1.85, sand: 3, snow: 2 };
+const WIDTH: Record<Set, number> = { asphalt: 18, concrete: 1.8, paving: 1.85 };
 
 type Look = { set: Set; tint: number; rough?: number; clear?: number };
 /** What each surface becomes on each circuit (absent = keep the drawn texture). */
@@ -28,18 +28,6 @@ const LOOKS: Record<string, Partial<Record<"road" | "verge" | "ground" | "wall",
     road: { set: "asphalt", tint: 0xb8b8bc },
     verge: { set: "paving", tint: 0xe2e6ec },
     wall: { set: "concrete", tint: 0xf2f0ea },
-  },
-  dune: {
-    road: { set: "asphalt", tint: 0xc4b8a8 },
-    verge: { set: "sand", tint: 0xffffff },
-    ground: { set: "sand", tint: 0xf0e2cc },
-    wall: { set: "concrete", tint: 0xe8d6bc },
-  },
-  frost: {
-    road: { set: "asphalt", tint: 0xa8b0bc },
-    verge: { set: "snow", tint: 0xffffff },
-    ground: { set: "snow", tint: 0xffffff },
-    wall: { set: "concrete", tint: 0xe4e8ee },
   },
 };
 

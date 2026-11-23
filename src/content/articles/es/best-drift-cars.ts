@@ -135,7 +135,7 @@ const article: TranslatedArticle = {
             [
               "Compacto",
               "El mejor agarre y aceleración, la menor velocidad punta",
-              "Curvas cerradas, el hielo del Paso Helado"
+              "Curvas cerradas, los charcos de Medianoche"
             ],
             [
               "Muscle car",
@@ -175,7 +175,7 @@ const article: TranslatedArticle = {
     ],
     [
       "¿Qué coche es mejor en Drift Racing?",
-      "El cupé GT es el más equilibrado. El compacto tiene más agarre, lo que ayuda en curvas cerradas y en el hielo; el muscle car tiene la velocidad punta más alta para las rectas largas."
+      "El cupé GT es el más equilibrado. El compacto tiene más agarre, lo que ayuda en curvas cerradas y en los charcos; el muscle car tiene la velocidad punta más alta para las rectas largas."
     ]
   ],
   "related": [

@@ -135,7 +135,7 @@ const article: TranslatedArticle = {
             [
               "Compatta",
               "La migliore aderenza e accelerazione, la velocità massima più bassa",
-              "Curve strette, il ghiaccio del Passo del Gelo"
+              "Curve strette, le pozzanghere di Mezzanotte"
             ],
             [
               "Muscle car",
@@ -175,7 +175,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Qual è l'auto migliore in Drift Racing?",
-      "La coupé GT è la tuttofare. La compatta ha più aderenza, utile nelle curve strette e sul ghiaccio; la muscle car ha la velocità massima più alta per i rettilinei lunghi."
+      "La coupé GT è la tuttofare. La compatta ha più aderenza, utile nelle curve strette e nelle pozzanghere; la muscle car ha la velocità massima più alta per i rettilinei lunghi."
     ]
   ],
   "related": [

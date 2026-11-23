@@ -10,6 +10,7 @@
  */
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import { rng } from "./kit";
 import type { Quality } from "./quality";
 import type { Track } from "./track";
@@ -31,30 +32,10 @@ type Item = {
 };
 type Set = { hide: string[]; items: Item[] };
 
-const WARM = 0xffb07a;
 const SETS: Record<string, Set> = {
-  dune: {
-    hide: ["rocks", "plants"],
-    items: [
-      { file: "dune_cliff_b", n: [14, 30], d: [24, 62], s: [3, 5], along: true, tint: WARM, shadow: true },
-      { file: "dune_cliff_a", n: [14, 30], d: [20, 56], s: [3, 5], along: true, tint: WARM, shadow: true },
-      { file: "dune_boulder_a", n: [16, 40], d: [3, 34], s: [0.8, 2], tint: WARM, shadow: true },
-      { file: "dune_boulder_b", n: [16, 40], d: [3, 34], s: [0.8, 2], tint: WARM, shadow: true },
-      { file: "dune_quiver", n: [14, 34], d: [3, 30], s: [1.6, 2.6] },
-      { file: "dune_deadtree", n: [8, 20], d: [3, 26], s: [1.4, 2.4] },
-      { file: "dune_bush", n: [30, 80], d: [2, 32], s: [1, 2] },
-    ],
-  },
-  frost: {
-    hide: [],
-    items: [
-      { file: "frost_fir", n: [30, 80], d: [4, 40], s: [1, 1.6], tint: 0xdfe8f0 },
-      { file: "frost_rock_a", n: [14, 36], d: [3, 30], s: [0.6, 1.2], tint: 0xc8d4e2, shadow: true },
-      { file: "frost_rockface", n: [10, 24], d: [10, 40], s: [3, 6], along: true, tint: 0xc8d4e2, shadow: true },
-    ],
-  },
+  // Sakura City: the same baked-facade city as Midnight, in daylight (city.ts `look: "day"`), plus its trees and lamps
   sakura: {
-    hide: ["trees"],
+    hide: ["trees", "towers"],
     items: [
       { file: "sakura_tree", n: [24, 60], d: [2, 14], s: [0.55, 0.85] },
       { file: "city_lamp", n: [12, 28], d: [1.2, 2], s: [1.4, 1.6], along: true },
@@ -69,6 +50,7 @@ function load(file: string) {
   let p = cache.get(file);
   if (!p) {
     p = new GLTFLoader()
+      .setMeshoptDecoder(MeshoptDecoder)
       .loadAsync(`/drift/scenery/${file}.glb`)
       .then((g) => g.scene)
       .catch((e: unknown) => {
@@ -98,6 +80,15 @@ export async function applyProps(sc: THREE.Scene, T: Track, circuit: string, q: 
         if (set.hide.includes(o.userData.scenery)) o.visible = false;
       });
     return;
+  }
+  let cityOk = true;
+  if (circuit === "sakura") {
+    cityOk = await import("./city").then((m) => m.buildCity(sc, T, q, alive, "day"));
+    if (!alive()) return;
+    if (cityOk)
+      sc.traverse((o) => {
+        if (o.userData.scenery === "towers") o.visible = false;
+      });
   }
   const models = await Promise.all(set.items.map((it) => load(it.file)));
   if (!alive()) return;
@@ -156,6 +147,6 @@ export async function applyProps(sc: THREE.Scene, T: Track, circuit: string, q: 
   // hide the drawn scenery only when everything meant to replace it came in
   if (models.every(Boolean))
     sc.traverse((o) => {
-      if (set.hide.includes(o.userData.scenery)) o.visible = false;
+      if (set.hide.includes(o.userData.scenery) && (cityOk || o.userData.scenery !== "towers")) o.visible = false;
     });
 }
