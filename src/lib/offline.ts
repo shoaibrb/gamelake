@@ -160,26 +160,6 @@ export async function downloadGame(id: string, locale: Locale, onProgress?: (p: 
   });
 }
 
-/** Saves every game not yet saved, one after another. Stops quietly when `signal` aborts. */
-export async function downloadAll(locale: Locale, onProgress?: (p: Progress & { game: number; games: number }) => void, signal?: AbortSignal) {
-  const m = await getManifest();
-  const ids = Object.keys(m.games).filter((id) => m.games[id]?.[locale]);
-  const todo = ids.filter((id) => !read().games[id]);
-  let n = ids.length - todo.length;
-  for (const id of todo) {
-    if (signal?.aborted) return;
-    onProgress?.({ done: 0, total: 1, game: n, games: ids.length });
-    try {
-      await downloadGame(id, locale, undefined, signal);
-    } catch (e) {
-      if ((e as Error).name === "AbortError") return;
-      throw e;
-    }
-    n++;
-    onProgress?.({ done: 1, total: 1, game: n, games: ids.length });
-  }
-}
-
 /** Removes a saved game; the shared files go too when it was the last one. */
 export async function removeGame(id: string) {
   const s = read();

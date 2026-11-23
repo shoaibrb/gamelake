@@ -22,7 +22,10 @@ export type AccountUser = {
   level: number;
   /** owners, admins and moderators only (from `me` / sign-in): shows the Admin button on Me */
   staff?: "owner" | "admin" | "moderator";
+  /** the person's own Patreon link (from `me`; null = never linked): server/support.ts */
+  support?: SupportState | null;
 };
+export type { SupportState };
 type Stored = { token: string; user: AccountUser };
 type Pending = {
   game: string;
@@ -38,6 +41,7 @@ export const ACCOUNT_EVENT = "gl-account";
 export const SCORE_EVENT = "gl-score";
 
 import { boardGames } from "./boardGames";
+import type { SupportState } from "./supportSettings";
 export { hasBoards, scoreGames, vsGames } from "./boardGames";
 
 let offline = false;
@@ -65,6 +69,9 @@ export function getAccount(): Stored | null {
   return read<Stored>(KEY);
 }
 function setAccount(a: Stored | null) {
+  // answers other than `me` don't carry the supporter state: keep the one we know for the same person
+  const old = read<Stored>(KEY);
+  if (a?.user && !("support" in a.user) && old?.user?.id === a.user.id && old.user.support !== undefined) a = { ...a, user: { ...a.user, support: old.user.support } };
   write(KEY, a);
   // a team member's devices are never counted in analytics, wherever they sign in (Admin › Overview can undo it per device)
   if (a?.user?.staff) setIgnored(true);
@@ -312,10 +319,10 @@ export function mergeProfiles(a: Profile, b: Partial<Profile> | null): Profile {
 export async function refreshMe() {
   const acc = getAccount();
   if (!acc) return null;
-  const r = await api<{ user: AccountUser; profile: Partial<Profile> | null }>(
+  const r = await api<{ user: AccountUser; profile: Partial<Profile> | null; support?: SupportState | null }>(
     "me",
   );
-  setAccount({ ...acc, user: r.user });
+  setAccount({ ...acc, user: { ...r.user, support: r.support ?? null } });
   if (r.profile) {
     saveProfileLocal(mergeProfiles(loadProfile(), r.profile));
     pushProfileSoon();
@@ -452,3 +459,16 @@ export type CountryRanks = {
 };
 export const ranks = (period: "week" | "all") => api<Ranks>(`ranks?board=players&period=${period}`);
 export const countryRanks = (period: "week" | "all") => api<CountryRanks>(`ranks?board=countries&period=${period}`);
+
+/** Supporter program: Patreon's page for this amount ("join") or Patreon's sign-in for someone already supporting ("link"). */
+export async function supportStart(mode: "join" | "link", cents: number, back: string) {
+  const r = await api<{ url: string }>("support/start", { method: "POST", body: { mode, cents, back } });
+  return r.url;
+}
+/** Hide or show my name on the supporters wall, or unlink Patreon from this account. */
+export async function supportMe(change: { wall: boolean } | { unlink: true }) {
+  const r = await api<{ support: SupportState | null }>("support/me", { method: "PATCH", body: change });
+  const acc = getAccount();
+  if (acc) setAccount({ ...acc, user: { ...acc.user, support: r.support } });
+  return r.support;
+}

@@ -102,6 +102,13 @@ const tr: LegalSet = {
         ],
       },
       {
+        heading: "GameLake'i Patreon'da desteklersen",
+        onlyWhen: "support",
+        body: [
+          "GameLake'i Patreon'da desteklemeyi seçersen ödemeleri Patreon kendi gizlilik politikasına göre yönetir; kart ya da banka bilgilerini asla görmeyiz. Patreon'u GameLake hesabına bağladığında Patreon bize yalnızca Patreon hesap numaranı, GameLake'i destekleyip desteklemediğini ve ayda ne kadar verdiğini söyler. Ayrıcalıklarını ve destekçi rozetini açıp kapatmak için bunu hesabınla birlikte saklarız; bir şey değişince Patreon bize haber verir. GameLake adın destekçiler duvarında görünebilir (tutar asla görünmez); Ben › Ayarlar'dan gizleyebilir ya da Patreon bağlantısını kaldırabilirsin, hesabınla birlikte silinir.",
+        ],
+      },
+      {
         heading: "Neden kullanıyoruz",
         body: [
           "Bu verileri yalnızca oyunları çalıştırmak, ilerlemenizi kaydetmek, liderlik tablolarını göstermek, siteyi güvende tutmak ve insanların hangi oyunlardan hoşlandığını anlamak için kullanırız. Hukuki dayanağımız, talep ettiğiniz hizmeti sunmak ve hizmeti güvende tutma ve geliştirme konusundaki meşru menfaatimizdir.",

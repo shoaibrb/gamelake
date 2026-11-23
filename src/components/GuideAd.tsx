@@ -8,7 +8,9 @@
 import { useEffect, useRef } from "react";
 import { adPath, type GuideSlot } from "@/lib/adSettings";
 import { useGuideAdSettings } from "@/lib/siteConfig";
-import type { Locale } from "@/lib/i18n";
+import { localePath, type Locale } from "@/lib/i18n";
+import { useSupport } from "@/lib/useSupport";
+import { supportMini } from "@/lib/supportMini";
 import s from "./guideAd.module.css";
 
 type Settings = NonNullable<ReturnType<typeof useGuideAdSettings>>;
@@ -16,7 +18,10 @@ type Settings = NonNullable<ReturnType<typeof useGuideAdSettings>>;
 /** The settings when this page may show ads, else null. */
 function useAllowed(locale: Locale): Settings | null {
   const cfg = useGuideAdSettings();
+  // supporters (Patreon, Admin › Supporters) see no ads anywhere while the program is on
+  const { pieces, me } = useSupport(!!cfg);
   if (!cfg || typeof window === "undefined") return null;
+  if (pieces && me?.active) return null;
   if (
     document.documentElement.hasAttribute("data-embed") ||
     document.documentElement.hasAttribute("data-app")
@@ -39,16 +44,30 @@ function loadScript(client: string) {
   document.head.appendChild(el);
 }
 
+/** One quiet line under an in-article ad (Admin › Supporters › "Hide ads" line): never in the app (store rules). */
+function HideAdsLine({ locale }: { locale: Locale }) {
+  const { pieces } = useSupport();
+  if (!pieces?.adLine || !pieces.page) return null;
+  const t = supportMini[locale];
+  return (
+    <p className={s.hideAds} data-app-hide="">
+      <a href={localePath(locale, "support/")}>{t.hideAds}</a> · {t.pwywShort}
+    </p>
+  );
+}
+
 function Unit({
   cfg,
   slot,
   label,
   rail,
+  locale,
 }: {
   cfg: Settings;
   slot: GuideSlot;
   label: string;
   rail?: boolean;
+  locale: Locale;
 }) {
   const ref = useRef<HTMLModElement>(null);
   const id = cfg.slots[slot]!;
@@ -88,6 +107,7 @@ function Unit({
           data-adtest={cfg.test ? "on" : undefined}
         />
       )}
+      {!rail && <HideAdsLine locale={locale} />}
     </div>
   );
 }
@@ -104,7 +124,7 @@ export function GuideAd({
 }) {
   const cfg = useAllowed(locale);
   if (!cfg?.slots[slot]) return null;
-  return <Unit cfg={cfg} slot={slot} label={label} />;
+  return <Unit cfg={cfg} slot={slot} label={label} locale={locale} />;
 }
 
 /** The 300×600 unit in the right margin, wide screens only (CSS); its parent spans the article body. */
@@ -122,7 +142,7 @@ export function GuideRail({
   if (!cfg?.slots.rail || !wide) return null;
   return (
     <aside className={s.railTrack} aria-label={label}>
-      <Unit cfg={cfg} slot="rail" label={label} rail />
+      <Unit cfg={cfg} slot="rail" label={label} rail locale={locale} />
     </aside>
   );
 }

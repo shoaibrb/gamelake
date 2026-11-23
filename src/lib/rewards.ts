@@ -280,9 +280,11 @@ export const unlockedBetween = (from: number, to: number) =>
  */
 export const flairCode = (eq: Equipped) => `${eq.frame}~${eq.title}~${eq.avatar}`;
 
-export function parseFlair(code: string | null | undefined): { frame: string; title: string; avatar: string } {
-  const [f, t, a] = (code ?? "").split("~");
+export function parseFlair(code: string | null | undefined): { frame: string; title: string; avatar: string; sup: boolean } {
+  const [f, t, a, sup] = (code ?? "").split("~");
   return {
+    // "~s" on the end: the person supports GameLake (server/support.ts withSup; shown only while Admin › Supporters has badges on)
+    sup: sup === "s",
     frame: f && FRAME_LOOK[f] ? f : "none",
     title: t && REWARDS.some((r) => r.kind === "title" && r.id === t) ? t : "none",
     avatar: a && REWARDS.some((r) => r.kind === "avatar" && r.id === a) ? a : "letter",

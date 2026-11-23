@@ -1,0 +1,332 @@
+/* Me → Rewards (Shoaib approved "Rewards sheet · your look" and "· game skins", 23 Nov 2026) */
+.cap {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #c9d6e8;
+}
+.preview {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  border-radius: var(--radius-lg);
+  background: var(--deep);
+}
+.previewText {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+}
+.previewText b {
+  font: 800 20px/24px var(--font-display);
+  color: var(--ink-on-deep);
+  overflow-wrap: anywhere;
+}
+.titlePill {
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: var(--radius-full);
+  background: rgba(10, 15, 25, 0.35);
+}
+.seg {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--radius-md);
+  background: var(--surface-sunken);
+  border: 1px solid var(--line);
+}
+.seg button {
+  flex: 1;
+  min-height: 40px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink-muted);
+  font: 600 14px var(--font-sans);
+  cursor: pointer;
+  white-space: nowrap;
+  padding: 0 8px;
+}
+.seg button[aria-selected="true"] {
+  background: var(--surface-raised);
+  color: var(--ink);
+}
+.seg button:focus-visible,
+.chips button:focus-visible,
+.item:focus-visible,
+.rowHead:focus-visible,
+.wear:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+.chips {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+.chips button {
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  font: 600 13px var(--font-sans);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.chips button small {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+.chips button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--surface);
+  border-color: var(--ink);
+}
+.chips button[aria-pressed="true"] small {
+  color: #4a5970;
+}
+.note {
+  margin: 0;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--ink-muted);
+}
+
+/* the grid of things to wear */
+.grid,
+.titles,
+.swatches {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.titles {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.item {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 44px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  /* room on top for the WEARING / limited tag, so it never covers the picture */
+  padding: 24px 6px 10px;
+  border-radius: 14px;
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font: 700 13px/16px var(--font-sans);
+  text-align: center;
+  cursor: pointer;
+}
+.item:hover:not([data-locked]) {
+  border-color: #3a4d68;
+}
+.item[data-on] {
+  border: 2px solid var(--splash);
+  padding: 23px 5px 9px;
+}
+.item[data-picked] {
+  border: 2px solid #f5c451;
+  padding: 23px 5px 9px;
+  background: #1b2436;
+}
+.item[data-locked] {
+  background: var(--surface-sunken);
+  border-style: dashed;
+  cursor: default;
+}
+.item[data-locked] .art {
+  opacity: 0.35;
+  filter: grayscale(0.4);
+}
+.art {
+  display: grid;
+  place-items: center;
+  min-height: 56px;
+}
+.titles .art {
+  min-height: 0;
+  padding: 6px 0;
+}
+.titleArt {
+  font-size: 13px;
+}
+.name {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.item[data-locked] .name {
+  color: var(--ink-muted);
+}
+.tier {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+.rc {
+  color: var(--ink-muted);
+  background: rgba(143, 161, 184, 0.12);
+}
+.rr {
+  color: #1fd1c1;
+  background: rgba(31, 209, 193, 0.14);
+}
+.re {
+  color: #b794f6;
+  background: rgba(183, 148, 246, 0.16);
+}
+.rl {
+  color: #f5c451;
+  background: rgba(245, 196, 81, 0.16);
+}
+.rx {
+  color: #ff9ab8;
+  background: rgba(255, 122, 162, 0.16);
+}
+.wearing,
+.limited {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--splash);
+  color: var(--on-splash);
+  text-transform: uppercase;
+}
+.limited {
+  left: 6px;
+  right: auto;
+  background: #ff7aa2;
+}
+.prog {
+  display: block;
+  width: 80%;
+  height: 4px;
+  border-radius: var(--radius-full);
+  background: var(--line);
+  overflow: hidden;
+}
+.prog i {
+  display: block;
+  height: 100%;
+  background: #b794f6;
+}
+.how {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 14px;
+  color: var(--ink-muted);
+}
+.wear {
+  width: 100%;
+  min-height: 52px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--splash);
+  color: var(--on-splash);
+  font: 700 16px var(--font-sans);
+  cursor: pointer;
+}
+
+/* game skins: one row per game */
+.rows {
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.skinRow + .skinRow {
+  border-top: 1px solid var(--line);
+}
+.rowHead {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 64px;
+  padding: 0 14px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 700 15px var(--font-sans);
+  text-align: left;
+  cursor: pointer;
+}
+.rowArt {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: var(--surface-sunken);
+}
+.rowName {
+  flex: 1;
+  min-width: 0;
+}
+.rowHead small {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+.swatches {
+  grid-auto-flow: column;
+  grid-auto-columns: 104px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 0 14px 14px;
+}
+.swatches::-webkit-scrollbar {
+  display: none;
+}
+.small {
+  padding: 24px 6px 8px;
+  background: var(--surface-sunken);
+}
+.small .art {
+  min-height: 52px;
+}
+.ball {
+  display: block;
+  width: 36px;
+  height: 36px;
+  border-radius: 9999px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .item {
+    transition: none;
+  }
+}

@@ -29,6 +29,25 @@ import type { FeaturedSetting } from "../../src/lib/featured";
 import type { HomeAuto, HomeSetting } from "../../src/lib/homeSpotlight";
 import { PERMS, STAFF_SCHEMA, cleanPerms, cleanRole, ownerNames, permFor, staffFor, type Staff } from "../../server/staff";
 import { isOwnSite, normalizeHost, siteFromRaw, siteOf } from "../../src/lib/embedHost";
+import { MAX_CENTS, MIN_CENTS, SUPPORT_PIECES, cleanSupport, publicSupport } from "../../src/lib/supportSettings";
+import {
+  SUPPORT_MIGRATIONS,
+  SUPPORT_SCHEMA,
+  cleanBack,
+  deleteSupportRows,
+  finishSignIn,
+  patreonReady,
+  readPatreon,
+  readSupport,
+  setWall,
+  startSignIn,
+  supportNumbers,
+  supportOf,
+  unlink,
+  wall,
+  webhook,
+  writeSupport,
+} from "../../server/support";
 
 interface Env {
   DB?: D1Database;
@@ -38,6 +57,9 @@ interface Env {
   ADMIN_USERNAMES?: string;
   /** Shared with the hourly GitHub job (secret CRON_KEY in both places). */
   CRON_KEY?: string;
+  /** GameLake's Patreon client (patreon.com/portal; encrypted Pages env vars): the supporter program's sign-in (server/support.ts). */
+  PATREON_CLIENT_ID?: string;
+  PATREON_CLIENT_SECRET?: string;
 }
 
 type User = {
@@ -216,7 +238,7 @@ const PAGES = new Set(["hidden", "home", "duet", "me", "leaderboard", "cat-board
 const LOCALES = new Set(["en", "es", "pt", "tr", "fr", "de", "pl", "it", "nl", "sv", "ja", "ko"]);
 
 /** Columns added after launch; each is applied once and ignored if present. */
-const MIGRATIONS = [`ALTER TABLE push_subs ADD COLUMN fails INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE game_submissions ADD COLUMN note TEXT`, `ALTER TABLE game_submissions ADD COLUMN reviewed_at INTEGER`, `ALTER TABLE embed_sites ADD COLUMN how TEXT NOT NULL DEFAULT 'ref'`, `ALTER TABLE embed_site_state ADD COLUMN partner INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE embed_site_state ADD COLUMN reviewed_at INTEGER`, `ALTER TABLE users ADD COLUMN wall INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE users ADD COLUMN banned INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE users ADD COLUMN country TEXT`, ...ANALYTICS_MIGRATIONS, ...INSIGHTS_MIGRATIONS];
+const MIGRATIONS = [`ALTER TABLE push_subs ADD COLUMN fails INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE game_submissions ADD COLUMN note TEXT`, `ALTER TABLE game_submissions ADD COLUMN reviewed_at INTEGER`, `ALTER TABLE embed_sites ADD COLUMN how TEXT NOT NULL DEFAULT 'ref'`, `ALTER TABLE embed_site_state ADD COLUMN partner INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE embed_site_state ADD COLUMN reviewed_at INTEGER`, `ALTER TABLE users ADD COLUMN wall INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE users ADD COLUMN banned INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE users ADD COLUMN country TEXT`, ...ANALYTICS_MIGRATIONS, ...INSIGHTS_MIGRATIONS, ...SUPPORT_MIGRATIONS];
 
 /** Ad placements the site knows how to render; the admin portal switches them on and off. */
 
@@ -261,7 +283,7 @@ let ready = false;
  * set-up when it matches. The fingerprint is made from the SQL itself, so adding a table or column changes it
  * and the next copy runs the set-up once: nothing to remember to bump.
  */
-const ALL_SCHEMA = [...SCHEMA, PUSH_SCHEMA, STAFF_SCHEMA, SPONSOR_SCHEMA, ...DEV_SCHEMA, ...CONTRIBUTION_SCHEMA, ...HEALTH_SCHEMA, ...INSIGHTS_SCHEMA];
+const ALL_SCHEMA = [...SCHEMA, PUSH_SCHEMA, STAFF_SCHEMA, SPONSOR_SCHEMA, ...DEV_SCHEMA, ...CONTRIBUTION_SCHEMA, ...HEALTH_SCHEMA, ...INSIGHTS_SCHEMA, ...SUPPORT_SCHEMA];
 let printMemo: Promise<string> | null = null;
 function schemaPrint() {
   printMemo ??= crypto.subtle
@@ -501,6 +523,7 @@ function deleteUserRows(db: D1Database, id: string) {
     db.prepare("DELETE FROM rounds WHERE sid IN (SELECT sid FROM visits WHERE uid = ?)").bind(id),
     db.prepare("DELETE FROM visit_acts WHERE sid IN (SELECT sid FROM visits WHERE uid = ?)").bind(id),
     db.prepare("DELETE FROM visits WHERE uid = ?").bind(id),
+    ...deleteSupportRows(db, id),
     db.prepare("DELETE FROM users WHERE id = ?").bind(id),
   ];
 }
@@ -1150,14 +1173,15 @@ async function handle(ctx: EventContext<Env, string, unknown>, db: D1Database, u
     if (path === "config" && method === "GET") {
       // every page asks for this, so the answer is kept 30 s per data centre (an admin change shows within about a minute)
       const conf = await edgeCached(ctx, `config/${utcDay()}`, 30, async () => {
-        const [ads, sp, health, adv, home, featured] = await Promise.all([readAds(db), readSponsors(db), readSwitches(db), advertiseOn(db), readHome(db), readFeatured(db)]);
+        const [ads, sp, health, adv, home, featured, support] = await Promise.all([readAds(db), readSponsors(db), readSwitches(db), advertiseOn(db), readHome(db), readFeatured(db), readSupport(db)]);
         const sponsors = publicSponsors(sp, utcDay());
         // games switched off for repairs and detailed logging (server/health.ts); adv = the Advertise page is switched on
         // ads = guide ads (null while off) and cmp = Google's consent banner (src/lib/adSettings.ts)
         const pub = publicAds(ads);
         // home = the home page's spotlight: Admin › Home spotlight rules + the automatic pick (src/lib/homeSpotlight.ts)
         // featured = each category page's picked game and its label (src/lib/featured.ts); none = the most played
-        return { ads: pub.ads, cmp: pub.cmp, sponsors, off: health.off, debug: health.debug, adv, home, featured };
+        // sup = the supporter program's pieces that show (src/lib/supportSettings.ts), null while it is switched off
+        return { ads: pub.ads, cmp: pub.cmp, sponsors, off: health.off, debug: health.debug, adv, home, featured, sup: publicSupport(support) };
       });
       return json(conf, 200, { "cache-control": "public, max-age=60" });
     }
@@ -1210,6 +1234,20 @@ async function handle(ctx: EventContext<Env, string, unknown>, db: D1Database, u
     const art = /^sponsor-(?:art|back)\/([a-z0-9:]{2,40})$/.exec(path);
     if (art && method === "GET") return await serveArt(db, art[1]);
 
+    // ---- the supporter program (server/support.ts): Patreon's way back, its webhook and the public wall ----
+    if (path === "patreon/back" && method === "GET") {
+      if (!patreonReady(env)) return fail(404, "not_found");
+      if (!(await allow(db, `patreon:${ip}`, 30, 3600))) return fail(429, "slow_down");
+      return new Response(null, { status: 302, headers: { location: await finishSignIn(db, env, url), "cache-control": "no-store", "referrer-policy": "no-referrer" } });
+    }
+    if (path === "patreon/hook" && method === "POST") return await webhook(db, req);
+    if (path === "support/wall" && method === "GET") {
+      const s = await readSupport(db);
+      if (!s.on || !s.page || !s.wall) return fail(404, "not_found");
+      const w = await edgeCached(ctx, "support-wall", 60, () => wall(db));
+      return json(w, 200, { "cache-control": "public, max-age=60" });
+    }
+
     // ---- everything below needs a session ----------------------------------
     const user = await currentUser(db, req);
     if (!user) return fail(401, "no_session");
@@ -1226,7 +1264,7 @@ async function handle(ctx: EventContext<Env, string, unknown>, db: D1Database, u
         .prepare("SELECT profile, profile_at, wall FROM users WHERE id = ?")
         .bind(user.id)
         .first<{ profile: string | null; profile_at: number | null; wall: number | null }>();
-      const team = await staffFor(db, env.ADMIN_USERNAMES, user);
+      const [team, support] = await Promise.all([staffFor(db, env.ADMIN_USERNAMES, user), supportOf(db, user.id)]);
       return json(
         {
           // `staff` (only ever sent to the person themself) puts the Admin button on their Me page
@@ -1234,10 +1272,35 @@ async function handle(ctx: EventContext<Env, string, unknown>, db: D1Database, u
           profile: row?.profile ? JSON.parse(row.profile) : null,
           profileAt: row?.profile_at ?? null,
           wall: !!row?.wall,
+          // the person's own Patreon link (null when never linked): ad-free, the Me card and the wall switch read it
+          support,
         },
         200,
         team ? adminCookie(bearer(req)) : clearAdminCookie,
       );
+    }
+
+    // ---- the supporter program: to Patreon and back (only while it is switched on, accounts only) ----
+    if (path === "support/start" && method === "POST") {
+      const b = await body<{ cents: number; back: string; mode: string }>(req);
+      const s = await readSupport(db);
+      const staff = s.on ? null : await staffFor(db, env.ADMIN_USERNAMES, user);
+      // while off, only the team can try it (Admin › Supporters › Open preview)
+      if (!s.on && !staff) return fail(404, "not_found");
+      if (!patreonReady(env) || !(await readPatreon(db))) return fail(503, "not_connected");
+      if (!user.username || user.banned) return fail(403, "needs_account");
+      if (!(await allow(db, `sup-start:${user.id}`, 20, 3600))) return fail(429, "slow_down");
+      const mode = b.mode === "link" ? "link" : "join";
+      const cents = typeof b.cents === "number" && Number.isInteger(b.cents) ? b.cents : 0;
+      if (mode === "join" && (cents < MIN_CENTS || cents > MAX_CENTS)) return fail(400, "bad_amount");
+      return json({ url: await startSignIn(db, env, url.origin, mode, user.id, cleanBack(b.back), cents) });
+    }
+    if (path === "support/me" && method === "PATCH") {
+      const b = await body<{ wall: boolean; unlink: boolean }>(req);
+      if (b.unlink === true) await unlink(db, user.id);
+      else if (typeof b.wall === "boolean") await setWall(db, user.id, b.wall);
+      else return fail(400, "bad_request");
+      return json({ support: await supportOf(db, user.id) });
     }
 
     if (path === "me" && method === "PATCH") {
@@ -1321,7 +1384,8 @@ async function handle(ctx: EventContext<Env, string, unknown>, db: D1Database, u
       await db.batch([
         db
           .prepare(
-            "UPDATE users SET profile = ?, profile_at = ?, hat = ?, level = ?, xp = ?, seen_at = ?, country = COALESCE(?, country) WHERE id = ?",
+            // a supporter's badge rides on the flair code as "~s" (server/support.ts withSup)
+            "UPDATE users SET profile = ?, profile_at = ?, hat = ? || CASE WHEN sup = 1 THEN '~s' ELSE '' END, level = ?, xp = ?, seen_at = ?, country = COALESCE(?, country) WHERE id = ?",
           )
           .bind(cols.text, now(), cols.hat, cols.level, cols.xp, now(), playerCountry(req), user.id),
         // this week's points: a normal gain counts; a big jump or a drop moves the base instead
@@ -1503,6 +1567,30 @@ async function readAds(db: D1Database): Promise<AdSettings> {
 async function admin(db: D1Database, path: string, method: string, url: URL, req: Request, me: User, staff: Staff, env: Env): Promise<Response> {
   if (path === "me" && method === "GET") return json({ ok: true, username: me.username, role: staff.role, perms: staff.perms });
 
+  // ---- Supporters (perm support): the program's switches, the Patreon link and its numbers (server/support.ts) ----
+  if (path === "support") {
+    if (method === "PUT") {
+      const b = (await req.json().catch(() => null)) as Record<string, unknown> | null;
+      if (!b || typeof b !== "object") return fail(400, "bad_request");
+      const cur = await readSupport(db);
+      const next = cleanSupport({ ...cur, ...Object.fromEntries(["on", ...SUPPORT_PIECES].filter((k) => typeof b[k] === "boolean").map((k) => [k, b[k]])) });
+      await writeSupport(db, next);
+    } else if (method !== "GET") return fail(405, "method");
+    const [set, link, nums] = await Promise.all([readSupport(db), readPatreon(db), supportNumbers(db)]);
+    return json({ set, ready: patreonReady(env), patreon: link ? { name: link.name, at: link.at } : null, nums });
+  }
+  if (path === "support/connect" && method === "POST") {
+    // the creator page belongs to the business: owners only
+    if (staff.role !== "owner") return fail(403, "no_permission");
+    if (!patreonReady(env)) return fail(503, "no_client");
+    return json({ url: await startSignIn(db, env, url.origin, "creator", me.id, "/admin/") });
+  }
+  if (path === "support/disconnect" && method === "POST") {
+    if (staff.role !== "owner") return fail(403, "no_permission");
+    await db.prepare("DELETE FROM settings WHERE key = 'patreon'").run();
+    return json({ ok: true });
+  }
+
   // ---- the Advertise page: its switch and a preview of exactly what it would show (perm sponsors) ----
   if (path === "sponsors/advertise") {
     if (method === "PUT") {
@@ -1679,7 +1767,7 @@ async function admin(db: D1Database, path: string, method: string, url: URL, req
       if (!cols) return fail(400, "bad_profile");
       const what = [xp ? `+${xp} XP` : "", badge ? `badge ${badge}` : "", reward ? `reward ${reward}` : ""].filter(Boolean).join(", ");
       await db.batch([
-        db.prepare("UPDATE users SET profile = ?, profile_at = ?, hat = ?, level = ?, xp = ? WHERE id = ?").bind(cols.text, now(), cols.hat, cols.level, cols.xp, id),
+        db.prepare("UPDATE users SET profile = ?, profile_at = ?, hat = ? || CASE WHEN sup = 1 THEN '~s' ELSE '' END, level = ?, xp = ? WHERE id = ?").bind(cols.text, now(), cols.hat, cols.level, cols.xp, id),
         // given XP is not this week's play: move the week's base with it so the weekly board doesn't count it
         db.prepare("UPDATE xp_weeks SET base = base + ?, xp = xp + ? WHERE user_id = ? AND week = ?").bind(xp, xp, id, weekKey()),
         log("grant", what),

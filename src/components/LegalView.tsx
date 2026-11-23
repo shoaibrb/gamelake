@@ -5,6 +5,7 @@ import { games } from "@/lib/games";
 import { creditStrings } from "@/lib/developerStrings";
 import { PageTracker } from "./PageTracker";
 import { SiteShell } from "./SiteShell";
+import { SupportOnly } from "./SupportOnly";
 import s from "./site.module.css";
 
 export type LegalKind = "about" | "privacy" | "terms";
@@ -47,14 +48,17 @@ export function LegalView({ locale, kind }: { locale: Locale; kind: LegalKind })
               {set.updatedLabel}: {new Date(`${page.updated}T12:00:00Z`).toLocaleDateString(locale, { year: "numeric", month: "long", day: "numeric" })}
             </p>
           )}
-          {page.sections.map((sec) => (
-            <section key={sec.heading}>
-              <h2>{sec.heading}</h2>
-              {sec.body.map((p) => (
-                <p key={p}>{withLinks(p)}</p>
-              ))}
-            </section>
-          ))}
+          {page.sections.map((sec) => {
+            const el = (
+              <section key={sec.heading}>
+                <h2>{sec.heading}</h2>
+                {sec.body.map((p) => (
+                  <p key={p}>{withLinks(p)}</p>
+                ))}
+              </section>
+            );
+            return sec.onlyWhen === "support" ? <SupportOnly key={sec.heading}>{el}</SupportOnly> : el;
+          })}
           {kind === "about" && games.some((g) => g.credit) && (
             <section>
               <h2>{creditStrings[locale].gameCredits}</h2>

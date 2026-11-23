@@ -102,6 +102,13 @@ const nl: LegalSet = {
         ],
       },
       {
+        heading: "Als je GameLake steunt op Patreon",
+        onlyWhen: "support",
+        body: [
+          "Als je GameLake op Patreon steunt, regelt Patreon de betalingen volgens zijn eigen privacybeleid; we zien nooit je kaart- of bankgegevens. Als je Patreon koppelt aan je GameLake-account, vertelt Patreon ons alleen je Patreon-accountnummer, of je GameLake steunt en hoeveel per maand. Dat bewaren we bij je account om je voordelen en badge aan of uit te zetten, en Patreon laat het ons weten als het verandert. Je GameLake-naam kan op de supportersmuur staan (nooit het bedrag); je kunt hem verbergen of Patreon ontkoppelen in Ik › Instellingen, en het wordt met je account verwijderd.",
+        ],
+      },
+      {
         heading: "Waarom we het gebruiken",
         body: [
           "We gebruiken deze gegevens alleen om de spellen te laten werken, je voortgang op te slaan, ranglijsten te tonen, de site veilig te houden en te begrijpen welke spellen mensen leuk vinden. Onze rechtsgrond is het leveren van de dienst waar je om vraagt en ons gerechtvaardigd belang om die veilig te houden en te verbeteren.",

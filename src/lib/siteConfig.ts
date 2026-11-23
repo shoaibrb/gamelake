@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 
 import type { PublicAds } from "./adSettings";
+import type { SupportPieces } from "./supportSettings";
 import type { FeaturedSetting } from "./featured";
 import type { HomeAuto, HomeSetting } from "./homeSpotlight";
 import type { BundleId, PublicGameSponsor, PublicReward, PublicSponsors } from "./sponsorTypes";
@@ -17,15 +18,15 @@ export type SponsorJigsawPic = { id: string; title: string; url: string; src: st
 export type DebugLog = { game: string; until: number };
 /** `adv`: the Advertise page is switched on (Admin › Sponsors), so the footer links to it. `ads` / `cmp`: guide ads and Google's
  * consent banner (Admin › Ads, src/lib/adSettings.ts), null while off. */
-type SiteConfig = { games: Record<string, GameSponsor>; bundles: PublicSponsors["bundles"]; jigsaw: SponsorJigsawPic[]; off: string[]; debug: DebugLog | null; adv: boolean; ads: PublicAds["ads"]; cmp: PublicAds["cmp"]; home: { set: HomeSetting | null; auto: HomeAuto | null }; featured: FeaturedSetting | null };
+type SiteConfig = { games: Record<string, GameSponsor>; bundles: PublicSponsors["bundles"]; jigsaw: SponsorJigsawPic[]; off: string[]; debug: DebugLog | null; adv: boolean; ads: PublicAds["ads"]; cmp: PublicAds["cmp"]; home: { set: HomeSetting | null; auto: HomeAuto | null }; featured: FeaturedSetting | null; sup: SupportPieces | null };
 
-const EMPTY: SiteConfig = { games: {}, bundles: {}, jigsaw: [], off: [], debug: null, adv: false, ads: null, cmp: null, home: { set: null, auto: null }, featured: null };
+const EMPTY: SiteConfig = { games: {}, bundles: {}, jigsaw: [], off: [], debug: null, adv: false, ads: null, cmp: null, home: { set: null, auto: null }, featured: null, sup: null };
 let pending: Promise<SiteConfig> | null = null;
 function load(): Promise<SiteConfig> {
   if (!pending)
     pending = fetch("/api/config")
       .then((r) => (r.ok ? r.json() : {}))
-      .then((j: { sponsors?: Partial<SiteConfig>; off?: string[]; debug?: DebugLog | null; adv?: boolean; home?: Partial<SiteConfig["home"]>; featured?: FeaturedSetting | null } & Partial<PublicAds>) => ({
+      .then((j: { sponsors?: Partial<SiteConfig>; off?: string[]; debug?: DebugLog | null; adv?: boolean; home?: Partial<SiteConfig["home"]>; featured?: FeaturedSetting | null; sup?: SupportPieces | null } & Partial<PublicAds>) => ({
         games: j.sponsors?.games ?? {},
         bundles: j.sponsors?.bundles ?? {},
         jigsaw: j.sponsors?.jigsaw ?? [],
@@ -36,6 +37,7 @@ function load(): Promise<SiteConfig> {
         cmp: j.cmp ?? null,
         home: { set: j.home?.set ?? null, auto: j.home?.auto ?? null },
         featured: j.featured && typeof j.featured.cats === "object" ? j.featured : null,
+        sup: j.sup && typeof j.sup === "object" ? j.sup : null,
       }))
       .catch(() => EMPTY);
   return pending;
@@ -108,4 +110,10 @@ export function sponsoredRewards(c: { games: Record<string, GameSponsor>; bundle
   for (const [game, g] of Object.entries(c.games)) if (g.reward) out.push({ game, reward: g.reward });
   for (const [b, x] of Object.entries(c.bundles)) if (x?.reward) out.push({ bundle: b as BundleId, reward: x.reward });
   return out;
+}
+
+/** The supporter program's pieces that show (Admin › Supporters), null while it's off or until loaded. Use `useSupport`
+ *  (src/lib/useSupport.ts), which also lets the team preview everything while it's off. */
+export function useSupportConfig(on = true): SupportPieces | null {
+  return useConfig(on)?.sup ?? null;
 }

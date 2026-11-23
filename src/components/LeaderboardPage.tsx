@@ -29,6 +29,7 @@ import { ACH_EVENT, ACHIEVEMENTS, progressOf } from "@/games/shared/achievements
 import { DAILY_IDS, todayKey } from "@/games/shared/dailies";
 import { REWARDS_EVENT, achCtx, equippedOf, loadProfile, type Profile } from "@/games/shared/profile";
 import { flairCode, parseFlair } from "@/lib/rewards";
+import { SupporterBadge } from "./SupporterBadge";
 import { titleName } from "@/lib/rewardsStrings";
 import { FramedAvatar, frameOf, nameClass, nameColour, titleClass } from "./Flair";
 import { gameHref } from "@/lib/gameRoute";
@@ -255,7 +256,10 @@ export function LeaderboardPage({ locale }: { locale: Locale }) {
                         <FramedAvatar name={r.name} frame={fr} avatar={parseFlair(fl).avatar} size={i === 0 ? "xl" : "lg"} />
                         <Flag cc={r.country} name={r.country ? country(r.country) : undefined} />
                       </span>
-                      <b className={nameClass(fr)} style={{ color: nameColour(fr) }}>{r.name}</b>
+                      <b className={nameClass(fr)} style={{ color: nameColour(fr) }}>
+                        {r.name}
+                        <SupporterBadge sup={parseFlair(r.hat).sup} locale={locale} icon />
+                      </b>
                       {titleTag(fl, fr)}
                       <span>
                         {fmt(r.value)} {t.pts}
@@ -274,7 +278,10 @@ export function LeaderboardPage({ locale }: { locale: Locale }) {
                         <span className={m.trN}>{r.rank}</span>
                         <FramedAvatar name={r.name} frame={fr} avatar={parseFlair(fl).avatar} />
                         <span className={m.trName}>
-                          <span className={nameClass(fr)} style={{ color: nameColour(fr) }}>{r.me ? a.you : r.name}</span>
+                          <span className={nameClass(fr)} style={{ color: nameColour(fr) }}>
+                            {r.me ? a.you : r.name}
+                            <SupporterBadge sup={parseFlair(r.hat).sup} locale={locale} icon />
+                          </span>
                           <small>
                             <Flag cc={r.country} name={r.country ? country(r.country) : undefined} /> {a.level} {r.level}
                           </small>
@@ -394,7 +401,7 @@ export function LeaderboardPage({ locale }: { locale: Locale }) {
         </section>
       )}
 
-      <section className={m.section}>
+      <section id="badges" className={m.section} style={{ scrollMarginTop: "var(--header-h)" }}>
         <div className={m.sh}>
           <h2>{t.badges}</h2>
           <button type="button" className={m.more} onClick={() => setAllBadges(!allBadges)} aria-expanded={allBadges}>

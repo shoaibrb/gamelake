@@ -1,80 +1,134 @@
 "use client";
 
 import { IntentLink as Link } from "@/components/IntentLink";
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { SCORE_EVENT, history, ranks, vsGames, type History, type Ranks } from "@/lib/account";
 import { meStrings } from "@/lib/meStrings";
+import { meLookStrings } from "@/lib/meLookStrings";
 import { retentionStrings } from "@/lib/retentionStrings";
 import { games, type Game } from "@/lib/games";
 import { coverAlt } from "@/lib/gameCovers";
 import { hreflang, localePath, type Locale } from "@/lib/i18n";
 import { useRecent } from "@/lib/recent";
 import { useAccount, useSignupPrompt } from "@/lib/useAccount";
-import { Mascot } from "@/games/shared/Mascot";
+import { useSupport } from "@/lib/useSupport";
+import { supportMe } from "@/lib/supportMe";
+import type { DailyItem } from "@/lib/dailyItems";
 import { ACH_EVENT, ACHIEVEMENTS, progressOf } from "@/games/shared/achievements";
-import { DAILY_IDS, currentStreak, isDailyDone, lastDays, todayKey } from "@/games/shared/dailies";
+import { ALL_DAILIES, DAILY_IDS, bitOf, countBits, currentStreak, lastDays, legacyDone, todayKey } from "@/games/shared/dailies";
 import { REWARDS_EVENT, achCtx, equippedOf, levelFromXp, loadProfile, loadProfileForDailies, type Profile } from "@/games/shared/profile";
-import { ownedCount } from "@/lib/rewards";
-import { FramedAvatar } from "./Flair";
+import { REWARDS, levelTrack, ownedCount } from "@/lib/rewards";
+import { rewardsStrings, titleName } from "@/lib/rewardsStrings";
+import { FramedAvatar, RewardSwatch, nameClass, nameColour, titleClass } from "./Flair";
 import { EventCard } from "./EventCard";
-import rwc from "./rewards.module.css";
 import { gameHref } from "@/lib/gameRoute";
 import { GameArt } from "./GameArt";
-import { OfflineDownloads } from "./OfflineLists";
 import { PageTracker } from "./PageTracker";
 import { SettingsSheet } from "./SettingsSheet";
-import { RewardTrack, RewardsSheet } from "./Rewards";
-import { rewardsStrings } from "@/lib/rewardsStrings";
-import { seasonHat } from "@/games/shared/seasonHat";
+import { RewardsSheet } from "./Rewards";
 import { SignUpSheet } from "./SignUpSheet";
-import m from "./me.module.css";
+import { SupporterBadge } from "./SupporterBadge";
+import m from "./meNew.module.css";
 
 /** Shown to someone who hasn't played anything yet. */
 const STARTERS = ["solitaire", "2048", "wordguess", "chess", "minigolf", "sudoku"];
+/** Rewards that can be earned (not the starters): the "40 of 55". */
+const REWARD_TOTAL = REWARDS.filter((r) => !("start" in r.unlock)).length;
 const byId = (id: string) => games.find((g) => g.id === id);
 const isVs = (id: string) => (vsGames as readonly string[]).includes(id);
 
 export function GearIcon() {
   return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.1"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
       <circle cx="12" cy="12" r="3" />
       <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" />
     </svg>
   );
 }
-
 function ShieldIcon() {
   return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z" />
-      <path d="M9 12l2 2 4-4" />
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6l8-3z" />
     </svg>
   );
 }
+const GiftIcon = () => (
+  <svg
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <rect x="3" y="8" width="18" height="13" rx="2" />
+    <path d="M12 8v13M3 12h18M12 8S10 3 7.5 3a2.5 2.5 0 0 0 0 5H12zM12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5H12z" />
+  </svg>
+);
+const Heart = () => (
+  <svg
+    width="20"
+    height="20"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="var(--ripple)"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 0 0-7.1 7.1L12 21.5l8.8-8.8a5 5 0 0 0 0-7.1z" />
+  </svg>
+);
+const Chevron = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--ink-muted)" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+    <path d="M9 5l7 7-7 7" />
+  </svg>
+);
 
-function Shelf({ title, link, children }: { title: string; link?: ReactNode; children: ReactNode }) {
-  return (
-    <section className={m.section}>
-      <div className={m.sh}>
-        <h2>{title}</h2>
-        {link}
-      </div>
-      {children}
-    </section>
-  );
-}
-
-export function MyGames({ locale, today }: { locale: Locale; today?: ReactNode }) {
+/** Me (Shoaib approved the "Me makeover" mockups, 23 Nov 2026): who you are, today, back in, your numbers, what's next. */
+export function MyGames({ locale, dailies, hubHref }: { locale: Locale; dailies: DailyItem[]; hubHref: string }) {
   const t = meStrings[locale];
-  const ach = retentionStrings[locale].ach;
+  const l = meLookStrings[locale];
+  const strip = retentionStrings[locale].strip;
+  const rw = rewardsStrings[locale];
+  const sup = supportMe[locale];
+  const badgeNames = retentionStrings[locale].ach.items;
   const fmt = (v: number) => v.toLocaleString(hreflang[locale]);
   const { user, online, sync } = useAccount();
   const prompt = useSignupPrompt(user, online);
+  const support = useSupport();
   const [settings, setSettings] = useState(false);
   const [rewards, setRewardsOpen] = useState(false);
-
   const [profile, setProfile] = useState<Profile | null>(null);
-  // rewards unlocked since the sheet was last opened (the dot on the Rewards button)
+  const [hist, setHist] = useState<History | null>(null);
+  const [board, setBoard] = useState<Ranks | null>(null);
+  const recent = useRecent();
+
+  // rewards unlocked since the sheet was last opened (the dot on the Rewards entries)
   const [seen, setSeen] = useState<number | null>(null);
   useEffect(() => {
     try {
@@ -83,7 +137,13 @@ export function MyGames({ locale, today }: { locale: Locale; today?: ReactNode }
       setSeen(0);
     }
   }, []);
-  const owned = profile ? ownedCount({ level: levelFromXp(profile.xp).level, ach: profile.ach, ev: profile.ev }) : 0;
+  const owned = profile
+    ? ownedCount({
+        level: levelFromXp(profile.xp).level,
+        ach: profile.ach,
+        ev: profile.ev,
+      })
+    : 0;
   const fresh = seen === null ? 0 : Math.max(0, owned - seen);
   const setRewards = (open: boolean) => {
     setRewardsOpen(open);
@@ -95,22 +155,22 @@ export function MyGames({ locale, today }: { locale: Locale; today?: ReactNode }
         /* storage unavailable */
       }
     } else if (location.hash === "#rewards") window.history.replaceState(null, "", location.pathname + location.search);
-  };  const [hist, setHist] = useState<History | null>(null);
-  const [board, setBoard] = useState<Ranks | null>(null);
-  const recent = useRecent();
-  const lbHref = localePath(locale, "leaderboard/");
+  };
 
   useEffect(() => {
     setProfile(loadProfileForDailies());
     const load = () => {
       setProfile(loadProfile());
-      void history().then(setHist).catch(() => {});
+      void history()
+        .then(setHist)
+        .catch(() => {});
     };
     const mine = () => setProfile(loadProfile());
     window.addEventListener(SCORE_EVENT, load);
     window.addEventListener(ACH_EVENT, load);
     window.addEventListener(REWARDS_EVENT, mine);
-    // a link to /me/#rewards opens the sheet (the end card's "See all rewards", the Today strip's chip)
+    window.addEventListener("pageshow", mine);
+    // a link to /me/#rewards opens the sheet (the end card's "See all rewards")
     const hash = () => location.hash === "#rewards" && setRewards(true);
     hash();
     window.addEventListener("hashchange", hash);
@@ -118,254 +178,378 @@ export function MyGames({ locale, today }: { locale: Locale; today?: ReactNode }
       window.removeEventListener(SCORE_EVENT, load);
       window.removeEventListener(ACH_EVENT, load);
       window.removeEventListener(REWARDS_EVENT, mine);
+      window.removeEventListener("pageshow", mine);
       window.removeEventListener("hashchange", hash);
     };
+    // setRewards only touches state and storage
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   useEffect(() => {
     if (!online) return;
     setProfile(loadProfile());
-    void history().then(setHist).catch(() => {});
-    if (user?.claimed) void ranks("week").then(setBoard).catch(() => {});
+    void history()
+      .then(setHist)
+      .catch(() => {});
+    if (user?.claimed)
+      void ranks("week")
+        .then(setBoard)
+        .catch(() => {});
     else setBoard(null);
   }, [online, user?.claimed]);
 
-  // today comes from the visitor's clock after load, so the page built on another day doesn't disagree with it
+  // today comes from the visitor's clock after load, so a page built on another day doesn't disagree with it
   const [day, setDay] = useState("");
   useEffect(() => setDay(todayKey()), []);
-  const left = profile ? DAILY_IDS.filter((id) => !isDailyDone(profile, id, day)).length : DAILY_IDS.length;
-  const streak = profile ? currentStreak(profile, day) : 0;
   const week = useMemo(() => (day ? lastDays(7, day) : Array.from({ length: 7 }, (_, i) => `-${i}`)), [day]);
   const dayLetter = (key: string) => {
-    if (key.startsWith("-")) return "\u00a0";
+    if (key.startsWith("-")) return " ";
     const [y, mo, d] = key.split("-").map(Number);
-    return new Intl.DateTimeFormat(hreflang[locale], { weekday: "narrow" }).format(new Date(y, mo - 1, d));
+    return new Intl.DateTimeFormat(hreflang[locale], {
+      weekday: "narrow",
+    }).format(new Date(y, mo - 1, d));
   };
+  // today's dailies (legacy saves included) and the next one to play
+  let mask = (day && profile?.dailyDays?.[day]) || 0;
+  if (day) for (const id of DAILY_IDS) if (!(mask & bitOf(id)) && legacyDone(id, day)) mask |= bitOf(id);
+  const done = countBits(mask & ALL_DAILIES);
+  const next = profile ? (dailies.find((it) => !(mask & bitOf(it.id))) ?? null) : null;
+  const streak = profile && day ? currentStreak(profile, day) : 0;
+
+  const lv = levelFromXp(profile?.xp ?? 0);
+  const eq = profile ? equippedOf(profile) : null;
+  const name = user?.name ?? "";
+  const achDone = useMemo(() => (profile ? ACHIEVEMENTS.filter((a) => progressOf(a, achCtx(profile)).done).length : 0), [profile]);
+  const played = new Set(profile?.played ?? []);
 
   // games to jump back into: recently played, with the best result next to each
   const totals = new Map((hist?.totals ?? []).map((x) => [x.game, x]));
-  const jump = (recent.length ? recent : STARTERS).map(byId).filter((g): g is Game => !!g).slice(0, 8);
+  const jump = (recent.length ? recent : STARTERS)
+    .map(byId)
+    .filter((g): g is Game => !!g)
+    .slice(0, 8);
   const resultLine = (g: Game) => {
     const x = totals.get(g.id);
     if (!x) return null;
     if (isVs(g.id)) return x.won ? t.wins(x.won) : null;
     return x.best ? t.best(fmt(x.best)) : null;
   };
-
-  // the badge closest to unlocking
-  const nextBadge = useMemo(() => {
-    if (!profile) return null;
-    const ctx = achCtx(profile);
-    return (
-      ACHIEVEMENTS.map((a) => ({ a, pr: progressOf(a, ctx) }))
-        .filter((x) => !x.pr.done)
-        .sort((x, y) => y.pr.n / y.pr.of - x.pr.n / x.pr.of)[0] ?? null
-    );
-  }, [profile]);
-
-  // collection: what's played, and a few untried games from the category played most
-  const played = new Set(profile?.played ?? []);
+  // untried games from the category played most (wide screens)
   const catCount = new Map<string, number>();
   for (const id of played) {
     const c = byId(id)?.category;
     if (c) catCount.set(c, (catCount.get(c) ?? 0) + 1);
   }
   const topCat = [...catCount.entries()].sort((x, y) => y[1] - x[1])[0]?.[0];
-  const untried = games.filter((g) => !played.has(g.id) && (!topCat || g.category === topCat)).slice(0, 3);
-  const untriedAll = untried.length ? untried : games.filter((g) => !played.has(g.id)).slice(0, 3);
+  const untried = games.filter((g) => !played.has(g.id) && (!topCat || g.category === topCat)).slice(0, 5);
+  const fresh5 = untried.length >= 5 ? untried : [...untried, ...games.filter((g) => !played.has(g.id) && !untried.includes(g))].slice(0, 5);
+
+  // the next reward that comes with a level
+  const nextReward = levelTrack(lv.level, 1)[0];
+  const nextAt = nextReward && "level" in nextReward.unlock ? nextReward.unlock.level : 0;
+  const nextPct = nextAt ? Math.min(100, Math.round(((lv.level - 1 + lv.into / lv.need) / Math.max(1, nextAt - 1)) * 100)) : 100;
 
   const guest = online && user && !user.claimed;
+  const meCard = !!support.pieces?.me && !!support.pieces.page;
+  const supporter = !!support.me?.active && !!support.pieces;
+
+  const look = (
+    <button type="button" className={m.avatarBtn} onClick={() => setRewards(true)} aria-label={l.changeLook}>
+      {eq ? <FramedAvatar name={name} frame={eq.frame} avatar={eq.avatar} size="xxl" /> : <span className={m.avatarBlank} />}
+      <span className={m.pencil} aria-hidden="true">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M4 20h4L19 9l-4-4L4 16v4z" />
+        </svg>
+      </span>
+    </button>
+  );
+  const levelBar = (
+    <div className={m.level}>
+      <div className={m.levelTop}>
+        <span>{rw.level(lv.level)}</span>
+        <span className={m.levelNext}>{profile ? rw.toLevel(fmt(lv.need - lv.into), lv.level + 1) : " "}</span>
+      </div>
+      <div className={m.bar} role="progressbar" aria-valuemin={0} aria-valuemax={lv.need} aria-valuenow={lv.into} aria-label={rw.level(lv.level)}>
+        <i style={{ width: `${Math.round((lv.into / lv.need) * 100)}%` }} />
+      </div>
+    </div>
+  );
+  const supportCard =
+    meCard &&
+    (supporter ? (
+      <div className={`${m.card} ${m.supCard} ${m.supOn}`} data-app-hide="">
+        <span className={m.supIcon}>
+          <Heart />
+        </span>
+        <span className={m.supText}>
+          <b>{sup.thanks}</b>
+          <span>{sup.meThanks}</span>
+        </span>
+      </div>
+    ) : (
+      <Link href={localePath(locale, "support/")} className={`${m.card} ${m.supCard}`} data-app-hide="">
+        <span className={m.supIcon}>
+          <Heart />
+        </span>
+        <span className={m.supText}>
+          <b>{sup.meTitle}</b>
+          <span>{sup.meSub}</span>
+        </span>
+        <Chevron />
+      </Link>
+    ));
 
   return (
     <div className={m.page}>
       <PageTracker page="me" locale={locale} />
-      <div className={m.titleRow}>
-        <h1 className={m.title}>{t.title}</h1>
-        {profile && (
-          <button type="button" className={rwc.rwBtn} onClick={() => setRewards(true)}>
-            <span className={rwc.rwGift} aria-hidden="true">
-              🎁
-            </span>
-            {rewardsStrings[locale].title}
-            {fresh > 0 && <span className={rwc.rwDot}>{fresh}</span>}
-          </button>
-        )}
-        {/* owners, admins and moderators: one tap to the admin (Cloudflare Access still asks for its code first) */}
-        {user?.staff && (
-          // eslint-disable-next-line @next/next/no-html-link-for-pages -- a full page load, so Cloudflare Access can ask for its code
-          <a href="/admin/" className={m.iconBtn} aria-label={t.admin} title={t.admin}>
-            <ShieldIcon />
-          </a>
-        )}
-        <button type="button" className={m.iconBtn} onClick={() => setSettings(true)} aria-label={t.settings} title={t.settings}>
-          <GearIcon />
-        </button>
-      </div>
+      <div className={m.layout}>
+        <aside className={m.side}>
+          <section className={m.hero}>
+            <div className={m.tools}>
+              {/* owners, admins and moderators: one tap to the admin (Cloudflare Access still asks for its code first) */}
+              {user?.staff && (
+                // eslint-disable-next-line @next/next/no-html-link-for-pages -- a full page load, so Cloudflare Access can ask for its code
+                <a href="/admin/" className={m.iconBtn} aria-label={t.admin} title={t.admin}>
+                  <ShieldIcon />
+                </a>
+              )}
+              <button type="button" className={m.iconBtn} onClick={() => setSettings(true)} aria-label={t.settings} title={t.settings}>
+                <GearIcon />
+              </button>
+            </div>
+            <div className={m.who}>
+              {look}
+              <div className={m.whoText}>
+                <h1 className={`${m.name} ${eq ? nameClass(eq.frame) : ""}`} style={eq ? { color: nameColour(eq.frame) } : undefined}>
+                  {name || "\u00a0"}
+                </h1>
+                {(supporter || (eq && eq.title !== "none")) && (
+                  <div className={m.tags}>
+                    <SupporterBadge sup={supporter} locale={locale} />
+                    {eq && eq.title !== "none" && <span className={`${m.titlePill} ${titleClass(eq.title)}`}>{titleName(locale, eq.title, badgeNames)}</span>}
+                  </div>
+                )}
+              </div>
+            </div>
+            {levelBar}
+            <button type="button" className={m.heroRewards} onClick={() => setRewards(true)}>
+              <GiftIcon />
+              {rw.title} · {l.collected(owned, REWARD_TOTAL)}
+              {fresh > 0 && <span className={m.dot}>{fresh}</span>}
+            </button>
+          </section>
+          <div className={m.wideOnly}>{supportCard}</div>
+        </aside>
 
-      {/* a limited-time event (Holiday Event 2026: December) */}
-      <EventCard locale={locale} onRewards={() => setRewards(true)} />
+        <div className={m.mainCol}>
+          {/* a limited-time event (Holiday Event 2026: December) */}
+          <EventCard locale={locale} onRewards={() => setRewards(true)} />
 
-      {/* hello, streak and level */}
-      <section className={m.hero}>
-        {profile && equippedOf(profile).avatar !== "letter" ? (
-          <FramedAvatar name={user?.name ?? ""} frame={equippedOf(profile).frame} avatar={equippedOf(profile).avatar} size="xl" />
-        ) : (
-          <Mascot mood="happy" size={72} hat={seasonHat()} />
-        )}
-        <div className={m.heroText}>
-          <p className={m.heroSay}>
-            {t.hello(user?.name ?? "…")} {streak ? t.streak(streak) : t.noStreak}
-          </p>
-          <p className={m.muted}>{left ? t.dailiesLeft(left) : t.dailiesDone}</p>
-          <ol className={m.week} aria-hidden="true">
-            {week.map((k) => {
-              const done = !!profile?.dailyDays?.[k];
-              return (
-                <li key={k} className={done ? m.dayOn : k === day ? m.dayNow : undefined}>
-                  {dayLetter(k)}
-                </li>
-              );
-            })}
-          </ol>
-        </div>
-      </section>
-
-      {today}
-
-      <Shelf title={recent.length ? t.jumpBack : t.startHere}>
-        <div className={m.row}>
-          {jump.map((g) => {
-            const line = resultLine(g);
-            return (
-              <Link key={g.id} href={gameHref(locale, g)} className={m.tile}>
-                <span className={m.tileArt}>
-                  <GameArt art={g.art} alt={coverAlt(locale, g.name[locale])} />
+          <section className={`${m.card} ${m.today}`} aria-label={strip.today}>
+            <div className={m.todayInfo}>
+              <div className={m.todayHead}>
+                <div>
+                  <p className={m.cap}>{strip.today}</p>
+                  <p className={m.todayTitle}>{l.dailiesOf(done, DAILY_IDS.length)}</p>
+                </div>
+                <span className={m.streak}>
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="var(--buoy)"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 22c4 0 7-2.7 7-7 0-4-3-6.5-4-10-2 2-3 4-3 6-1-1-2-2-2-4-2 2-5 4.5-5 8 0 4.3 3 7 7 7z" />
+                  </svg>
+                  {streak ? strip.streak(streak) : l.noStreak}
                 </span>
-                <span className={m.tileName}>{g.name[locale]}</span>
-                <span className={m.tileMeta}>
-                  {line ? (
-                    <>
-                      {line} · <b>{t.beatIt}</b>
-                    </>
-                  ) : (
-                    <b>{t.play} ›</b>
-                  )}
+              </div>
+              <ol className={m.week} aria-hidden="true">
+                {week.map((k) => {
+                  const on = !!profile?.dailyDays?.[k];
+                  return (
+                    <li key={k} data-on={on || undefined} data-now={k === day || undefined}>
+                      {dayLetter(k)}
+                      <i />
+                    </li>
+                  );
+                })}
+              </ol>
+            </div>
+            {profile && !next ? (
+              <Link href={hubHref} className={m.nextDaily} data-done="">
+                <span className={m.nextText}>
+                  <b>🎉 {strip.allDone}</b>
                 </span>
               </Link>
-            );
-          })}
-        </div>
-      </Shelf>
-
-      <Shelf
-        title={t.upNext}
-        link={
-          <Link href={lbHref} className={m.more}>
-            {t.leaderboard} ›
-          </Link>
-        }
-      >
-        <div className={m.grid2}>
-          <div className={m.box}>
-            <span className={m.boxIcon} aria-hidden="true">
-              {nextBadge?.a.icon ?? "🏅"}
-            </span>
-            <p className={m.k}>{nextBadge ? t.almostThere : ach.title}</p>
-            <p className={m.v}>{nextBadge ? (ach.items[nextBadge.a.id]?.[0] ?? nextBadge.a.id) : t.allBadges}</p>
-            {nextBadge && (
-              <>
-                <p className={m.small}>{ach.items[nextBadge.a.id]?.[1]}</p>
-                <div className={m.bar}>
-                  <i style={{ width: `${Math.round((nextBadge.pr.n / nextBadge.pr.of) * 100)}%`, background: "var(--ripple)" }} />
-                </div>
-              </>
-            )}
-          </div>
-          <Link href={lbHref} className={m.box}>
-            <span className={m.boxIcon} aria-hidden="true">
-              🏆
-            </span>
-            <p className={m.k}>{t.thisWeek}</p>
-            {board?.me ? (
-              <>
-                <p className={m.v}>{t.rankLine(board.me.rank)}</p>
-                <p className={m.small}>{board.me.next ? t.toPass(fmt(board.me.next.value - board.me.value + 1), board.me.next.name) : t.topSpot}</p>
-              </>
             ) : (
-              <>
-                <p className={m.v}>{t.playToRank}</p>
-                <p className={m.small}>{guest ? t.guestCardBody : t.getRanked}</p>
-              </>
+              <Link href={next ? `${next.href}#daily` : hubHref} className={m.nextDaily} aria-label={next ? `${l.nextDaily}: ${next.name}` : strip.today}>
+                <span className={m.nextCover} aria-hidden="true">
+                  {next?.cover && (
+                    // eslint-disable-next-line @next/next/no-img-element -- static export, no image optimizer
+                    <img src={next.cover} alt="" width={56} height={56} decoding="async" />
+                  )}
+                </span>
+                <span className={m.nextText}>
+                  <small>{l.nextDaily}</small>
+                  <b>{next?.name ?? " "}</b>
+                </span>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+              </Link>
             )}
-          </Link>
-        </div>
-      </Shelf>
+          </section>
 
-      {profile && (
-        <Shelf
-          title={rewardsStrings[locale].title}
-          link={
-            <button type="button" className={m.more} onClick={() => setRewards(true)}>
-              {rewardsStrings[locale].open} ›
-            </button>
-          }
-        >
-          <RewardTrack locale={locale} profile={profile} name={user?.name ?? ""} />
-          <button type="button" className={`${m.btnGhost} ${m.rwOpen}`} onClick={() => setRewards(true)}>
-            🎁 {rewardsStrings[locale].open}
-          </button>
-        </Shelf>
-      )}
+          <section className={m.statsBlock}>
+            <h2 className={`${m.sh} ${m.phoneHead}`}>{l.stats}</h2>
+            <div className={m.stats}>
+              <Link href={localePath(locale, "leaderboard/")} className={`${m.card} ${m.tile}`}>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f5c451" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                  <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3" />
+                </svg>
+                <span>
+                  <b>{board?.me ? `#${fmt(board.me.rank)}` : "–"}</b>
+                  <small>{board?.me ? t.thisWeek : t.playToRank}</small>
+                </span>
+              </Link>
+              <Link href={`${localePath(locale, "leaderboard/")}#badges`} className={`${m.card} ${m.tile}`}>
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="var(--ripple)"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="9" r="6" />
+                  <path d="M8.5 14L7 22l5-3 5 3-1.5-8" />
+                </svg>
+                <span>
+                  <b>
+                    {achDone}/{ACHIEVEMENTS.length}
+                  </b>
+                  <small>{retentionStrings[locale].ach.title}</small>
+                </span>
+              </Link>
+              <Link href={`${localePath(locale)}#new`} className={`${m.card} ${m.tile}`}>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#b794f6" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                  <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                  <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                  <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                  <rect x="14" y="14" width="7" height="7" rx="1.5" />
+                </svg>
+                <span>
+                  <b>
+                    {played.size}/{games.length}
+                  </b>
+                  <small>{l.tried}</small>
+                </span>
+              </Link>
+            </div>
+          </section>
 
-      <Shelf
-        title={t.collection}
-        link={
-          <Link href={`${localePath(locale)}#new`} className={m.more}>
-            {t.allGames} ›
-          </Link>
-        }
-      >
-        <div className={m.box}>
-          <p className={m.count}>
-            <b>{played.size}</b> {t.triedOf(games.length)}
-          </p>
-          <div className={m.dots} aria-hidden="true">
-            {games.map((g) => (
-              <i key={g.id} className={played.has(g.id) ? m.dotOn : undefined} />
-            ))}
-          </div>
-          {untriedAll.length > 0 && (
-            <>
-              <p className={m.k}>{t.notTried}</p>
-              <div className={m.mini}>
-                {untriedAll.map((g) => (
-                  <Link key={g.id} href={gameHref(locale, g)} className={m.miniCard}>
-                    <GameArt art={g.art} alt={coverAlt(locale, g.name[locale])} />
-                    <span>{g.name[locale]}</span>
+          <section className={m.jumpBlock}>
+            <h2 className={m.sh}>{recent.length ? t.jumpBack : t.startHere}</h2>
+            <div className={m.rail}>
+              {jump.map((g) => {
+                const line = resultLine(g);
+                return (
+                  <Link key={g.id} href={gameHref(locale, g)} className={m.game}>
+                    <span className={m.gameArt}>
+                      <GameArt art={g.art} alt={coverAlt(locale, g.name[locale])} />
+                    </span>
+                    <b>{g.name[locale]}</b>
+                    <small>{line ?? t.play}</small>
+                  </Link>
+                );
+              })}
+            </div>
+          </section>
+
+          {profile && (
+            <section className={`${m.phoneOnly} ${m.late}`}>
+              <div className={m.shRow}>
+                <h2 className={m.sh}>{rw.title}</h2>
+                <button type="button" className={m.more} onClick={() => setRewards(true)}>
+                  {rw.open}
+                  {fresh > 0 && <span className={m.dot}>{fresh}</span>}
+                </button>
+              </div>
+              <button type="button" className={`${m.card} ${m.unlock}`} onClick={() => setRewards(true)}>
+                <span className={m.unlockArt} aria-hidden="true">
+                  {nextReward ? <RewardSwatch r={nextReward} name={name} avatar={eq?.avatar} size={0.9} /> : <GiftIcon />}
+                </span>
+                <span className={m.unlockText}>
+                  <span className={m.cap}>{l.nextUnlock}</span>
+                  <b>{nextReward ? rw.level(nextAt) : rw.title}</b>
+                  <span className={m.thinBar}>
+                    <i style={{ width: `${nextPct}%` }} />
+                  </span>
+                  <small>{l.collected(owned, REWARD_TOTAL)}</small>
+                </span>
+              </button>
+            </section>
+          )}
+
+          <div className={`${m.phoneOnly} ${m.late}`}>{supportCard}</div>
+
+          {fresh5.length > 0 && (
+            <section className={`${m.wideOnly} ${m.late}`}>
+              <div className={m.shRow}>
+                <h2 className={m.sh}>{l.trySomething}</h2>
+                <Link href={`${localePath(locale)}#new`} className={m.more}>
+                  {t.allGames}
+                </Link>
+              </div>
+              <div className={m.grid5}>
+                {fresh5.map((g) => (
+                  <Link key={g.id} href={gameHref(locale, g)} className={m.game}>
+                    <span className={m.gameArt}>
+                      <GameArt art={g.art} alt={coverAlt(locale, g.name[locale])} />
+                    </span>
+                    <b>{g.name[locale]}</b>
+                    <small>{t.notTried}</small>
                   </Link>
                 ))}
               </div>
-            </>
+            </section>
+          )}
+
+          {guest && (
+            <button type="button" className={`${m.card} ${m.keepSafe} ${m.late}`} onClick={prompt.show}>
+              <span className={m.supIcon}>
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="var(--splash)"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z" />
+                  <path d="M9 12l2 2 4-4" />
+                </svg>
+              </span>
+              <span className={m.supText}>
+                <b>{t.keepSafe}</b>
+                <span>{t.keepSafeBody}</span>
+              </span>
+              <span className={m.save}>{t.save}</span>
+            </button>
           )}
         </div>
-      </Shelf>
-
-      <div id="downloads" className={m.section} style={{ scrollMarginTop: "var(--header-h)" }}>
-        <OfflineDownloads locale={locale} />
       </div>
-
-      {guest && (
-        <button type="button" className={m.keepSafe} onClick={prompt.show}>
-          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--splash)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z" />
-            <path d="M9 12l2 2 4-4" />
-          </svg>
-          <span className={m.keepText}>
-            <b>{t.keepSafe}</b>
-            {t.keepSafeBody}
-          </span>
-          <span className={m.btn}>{t.save}</span>
-        </button>
-      )}
 
       <SettingsSheet
         locale={locale}
@@ -377,14 +561,7 @@ export function MyGames({ locale, today }: { locale: Locale; today?: ReactNode }
         onSignUp={() => (setSettings(false), prompt.show())}
         onAccountChange={() => (setSettings(false), void sync())}
       />
-      <RewardsSheet
-        locale={locale}
-        open={rewards}
-        onClose={() => setRewards(false)}
-        profile={profile}
-        name={user?.name ?? ""}
-        onProfile={setProfile}
-      />
+      <RewardsSheet locale={locale} open={rewards} onClose={() => setRewards(false)} profile={profile} name={name} onProfile={setProfile} />
       <SignUpSheet locale={locale} open={prompt.open} onClose={prompt.later} onDone={() => (prompt.close(), void sync())} />
     </div>
   );

@@ -2662,10 +2662,16 @@ Join (→ `/t/<code>`) and Not now (sends "declined" back: "{name} can't play ri
 Online seats show each person's avatar in their frame with their piece colour as a dot (`.face` in online.module.css); the turn clock
 sits on the chip's top edge. The table keeps flair codes up to 64 characters (`x-hat`; 24 cut "frame~title~avatar").
 
-## Me and Leaderboard (Nov 14 2026)
-Me (`/me/`, `MyGames.tsx`, heading "Your games"): hello + streak week + dailies left, the Today strip, Jump back in (`gl-recent`
-with best score/wins), Up next (level, closest badge, this week's rank), Your collection (played of all games + untried picks from
-the category played most), Downloads, and a "Keep your progress safe" bar for guests. Settings (sound, music, language, daily
+## Me and Leaderboard (Nov 14 2026; Me rebuilt 23 Nov 2026)
+Me (`/me/`, `MyGames.tsx` + `meNew.module.css`, strings `meLookStrings.ts`): rebuilt to Shoaib's approved "Me makeover" mockups (phone +
+desktop on https://claude.ai/artifact/8GRMKZ5rAAqP5rvEGZFB5P): a navy hero (avatar in its frame with a pencil = opens Rewards, name as the
+h1 + supporter badge, title pill, level bar; shield + gear top right; desktop adds "Rewards · n of m"), ONE Today card (n of 8 dailies,
+streak, the week, Next daily), Your stats (weekly rank → Leaderboard, achievements → /leaderboard/#badges, games tried), Jump back in,
+phones: Next unlock + the support card; desktop: a sticky profile column and "Try something new". Phones order the sections with CSS
+`order` (Today, Jump back in, stats, rewards, support). Gone (Shoaib: "way too clustered", "unnecessary download all button"): the
+greeting card, the Today strip (TodayStrip.tsx deleted), Up next, the collection dots, Downloads and "Download all" (`downloadAll`
+removed from offline.ts); the saved-games list now sits in Me › Settings (`SavedGames` in OfflineLists.tsx, only when something is saved).
+Guests still get the "Keep your progress safe" bar. Settings (sound, music, language, daily
 reminder, Hops' hats, nickname, account; the JSON "Export my progress" was removed 22 Nov 2026, Shoaib: signed-in progress is saved on the server) live in a sheet behind the gear (`SettingsSheet.tsx`). Strings in
 `src/lib/meStrings.ts` (11 locales). Sheets use `Sheet.tsx` (bottom sheet on phones, centred card ≥720 px, swipe down, Escape).
 Leaderboard (`/leaderboard/`, `LeaderboardPage.tsx`, noindex like Me): Everyone (points = XP, This week / All time), Games (each
@@ -2760,6 +2766,37 @@ Admin upgrades (23 Nov 2026, Shoaib approved the recommendations):
   Games / Blocked, chips (Active, New this week, Partners, Past, Archived), search, 20 rows a page, a row opens its details beside the
   table (full screen with DrawerBack on phones): Allow (`reviewed_at`), Mark as partner (`partner`), Archive, Block. Site state lives in
   `embed_site_state` (archived_at, partner, reviewed_at; PUT `admin/embeds/sites` sets any of them).
+
+## Supporter program: pay what you want on Patreon (23 Nov 2026, OFF until Shoaib switches it on)
+Shoaib approved the canvas "GameLake Supporter (Patreon) mockups" (https://claude.ai/artifact/8GRMKZ5rAAqP5rvEGZFB5P): no tiers, the
+supporter types any monthly amount ($1 minimum, no maximum), every supporter gets the same perks. Stripe and PayPal don't pay out to
+Pakistan; Patreon does (bank transfer in PKR or Payoneer), which is why it's Patreon. Built and HIDDEN: "putting it all up on a fresh
+site makes it look desperate"; he switches it on in Admin › Partners › Supporters when traffic is there.
+- Settings `src/lib/supportSettings.ts` (no imports; D1 `settings` key `support`): main switch `on` + pieces page/footer/me/adLine/
+  badges/wall. `/api/config` sends `sup` (null while off). Client: `useSupport()` (src/lib/useSupport.ts) = pieces + the person's own
+  state (`AccountUser.support` from `me`); `localStorage gl-support-preview` + a staff account = every piece shown (Admin › Open preview).
+  Nothing about the program may render without `pieces`: page, footer link (`SupportLink`), Me card, badge (`SupporterBadge`), the
+  "Hide ads · pay what you want" line (GuideAd's `HideAdsLine`), Me › Settings › Supporter (`SupporterSettings`), and the privacy
+  section (legal `onlyWhen: "support"` → `SupportOnly`).
+- Page `/support/` + `/<lang>/support/` (`SupportView`/`SupportBody`, `support.module.css`, strings `supportStrings.ts`, 12 locales,
+  noindex, not in the sitemap). While off `functions/support/_middleware.ts` (and `functions/[lang]/support`) serve the 404 page; the
+  team sees `/admin/support-preview/` (under the admin's own check). The cause line under the title is still to be written (Shoaib:
+  "we edit later"): `intro` in supportStrings.
+- Server `server/support.ts`: tables `supporters` (one row per account: patreon_id, Patreon's patron_status, cents, since, wall) and
+  `oauth_states` (hash only, single use, 15 min); `users.sup` + "~s" on the flair code in `users.hat` (`withSup`; profile saves keep it
+  with `|| CASE WHEN sup = 1 …`; `parseFlair().sup`). Flow: owner connects the creator page once (Admin › Supporters › Connect, scopes
+  `identity campaigns w:campaigns.webhook`: we keep the campaign id and a webhook's secret, never the creator's tokens; settings key
+  `patreon`) → a player POSTs `support/start` {mode join|link, cents, back} → Patreon's become-patron page (`min_cents`) or sign-in, scope
+  `identity` only → GET `/api/patreon/back` (`finishSignIn`: reads the membership of OUR campaign, `isActive` = active_patron and ≥ 100
+  cents) → back to the page with `?patreon=ok|none|fail|cancel`. Webhook POST `/api/patreon/hook` (members:* and members:pledge:*),
+  HMAC-MD5 signature checked with our own MD5 (Web Crypto has none; tested against node:crypto in /home/claude/tools/support/md5test.ts).
+  `patreon/*` stays on the D1 primary (d1session `PRIMARY_ONLY`). Admin API `admin/support` (perm `support`, new in PERMS), `support/connect`
+  and `support/disconnect` are owners only. Accounts only (guests get the sign-up sheet first); unlink / hide from the wall: PATCH `support/me`.
+- Before switching it on: register GameLake's client on patreon.com/portal (redirect https://gamelake.com/api/patreon/back), add
+  PATREON_CLIENT_ID and PATREON_CLIENT_SECRET as encrypted Pages env vars, connect the creator page in the admin, test with a real $1
+  pledge. Perks that exist now: ad-free (guide ads skip supporters), the badge, the wall. Still to build before the page's promises are
+  all true: early access to new games, supporter-only looks, the next-game vote. Never show any of it in the Android app (store payment
+  rules): every piece carries `data-app-hide`.
 
 ## Ads on guide pages and Google's consent banner (20 Nov 2026)
 Shoaib: ads ONLY on guide pages (en /guides/ and every translated guide path); never on the home page, game pages, inside games, in
@@ -2938,8 +2975,12 @@ Round 2 (16 Nov 2026): every reward has a tier (`tier` c/r/e/l: common, rare, ep
 original characters in `src/lib/avatarArt.ts`, motion = the `.favArt :global(.gla-*)` rules in rewards.module.css) replace the letter;
 the flair code is "frame~title~avatar". Frames by tier: plain ring, breathing glow (sky), fire (ember), orbiting sparkles (violet),
 spinning rainbow + twinkles (aurora), gold sweep + bobbing crown (last week's top 3); names/titles follow (`nameClass`, `titleClass`).
-Me has a 🎁 Rewards button by the gear with a count of unlocks since the sheet was last opened (`gl-rewards-seen`); `/me/#rewards`
-opens the sheet (Today strip chip, end card). Epic/legendary unlocks open a full-screen moment over the end card (portal, Escape
+`/me/#rewards` opens the sheet (end card). The sheet (`Rewards.tsx` + `rewardsSheet.module.css`, rebuilt 23 Nov 2026 to the
+approved mockups; the old wall of eleven chips is gone): a live preview card, tabs Your look (Avatars / Frames / Titles chips with
+counts; tap = pick + preview, the footer's "Wear …" button wears it) / Game skins (one row per game that has looks, opened to its
+swatches; a tap wears an owned skin at once; sponsored backs and balls listed in their rows) / Badges (AchievementsGrid), plus the
+event's tab while one runs. Rarity colours: common grey, rare teal, epic purple, legendary gold. Locked items show what unlocks them
+and a progress bar (level or event days). `Sheet` got `aside` (the "n of m collected" note) and `footer` (the Wear button). Epic/legendary unlocks open a full-screen moment over the end card (portal, Escape
 closes). All of it stops under prefers-reduced-motion.
 
 ## Limited-time events (16 Nov 2026)

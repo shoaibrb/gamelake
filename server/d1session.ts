@@ -22,8 +22,8 @@ export type DbUse = "primary" | "public" | "player" | "write";
 
 /** API paths that read data tied to the signed-in player (start on the primary when the page has no bookmark yet). */
 const PLAYER_READS = new Set(["me", "history"]);
-/** Paths kept on plain env.DB: the admin portal and the cron's manual trigger. */
-const PRIMARY_ONLY = (path: string) => path === "admin" || path.startsWith("admin/") || path === "push/tick";
+/** Paths kept on plain env.DB: the admin portal, the cron's manual trigger and Patreon's sign-in return and webhook (they write). */
+const PRIMARY_ONLY = (path: string) => path === "admin" || path.startsWith("admin/") || path === "push/tick" || path.startsWith("patreon/");
 
 export function dbUse(path: string, method: string): DbUse {
   if (PRIMARY_ONLY(path)) return "primary";

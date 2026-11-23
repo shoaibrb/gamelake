@@ -13,6 +13,7 @@ import {
 import type { BoardWords } from "@/lib/boardWords";
 import { FramedAvatar, frameOf, nameClass, nameColour } from "./Flair";
 import { parseFlair } from "@/lib/rewards";
+import { SupporterBadge } from "./SupporterBadge";
 import { localePath, type Locale } from "@/lib/i18n";
 import { todayKey } from "@/games/shared/dailies";
 import { isTableGame } from "@/games/shared/tableProtocol";
@@ -138,6 +139,7 @@ export function Leaderboard({
               <FramedAvatar name={r.name} frame={frameOf(r.hat)} avatar={parseFlair(r.hat).avatar} size="sm" />
               <span className={`${s.name} ${nameClass(frameOf(r.hat))}`} style={{ color: nameColour(frameOf(r.hat)) }}>
                 {r.name}
+                <SupporterBadge sup={parseFlair(r.hat).sup} locale={locale} icon />
                 {r.me && <em> · {t.you}</em>}
               </span>
               <span className={s.lvl}>

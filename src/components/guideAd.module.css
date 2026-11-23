@@ -42,3 +42,16 @@ html[lang="ja"] .label {
     display: none;
   }
 }
+
+/* Admin › Supporters › "Hide ads" line: one quiet line under an in-article unit */
+.hideAds {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--ink-muted);
+  text-align: right;
+}
+.hideAds a {
+  color: var(--splash-text);
+  font-weight: 600;
+}

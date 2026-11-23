@@ -10,6 +10,8 @@ import { AUDIO_EVENT, isMuted, isMusicOn, setMusic, setMuted } from "@/games/sha
 import { type Profile } from "@/games/shared/profile";
 import { DailyReminder } from "./DailyReminder";
 import { WallSwitch } from "./WallSwitch";
+import { SupporterSettings } from "./SupporterSettings";
+import { SavedGames } from "./OfflineLists";
 import { Sheet } from "./Sheet";
 import m from "./me.module.css";
 
@@ -116,6 +118,9 @@ export function SettingsSheet({
         </form>
       )}
 
+      <SavedGames locale={locale} />
+
+      {user?.claimed && <SupporterSettings locale={locale} />}
 
       <div className={m.group}>
         <h3 className={m.groupTitle}>{t.account}</h3>

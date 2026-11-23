@@ -102,6 +102,13 @@ const pt: LegalSet = {
         ],
       },
       {
+        heading: "Se você apoiar o GameLake no Patreon",
+        onlyWhen: "support",
+        body: [
+          "Se você decidir apoiar o GameLake no Patreon, os pagamentos são feitos pelo Patreon, de acordo com a política de privacidade dele; nunca vemos seu cartão nem seus dados bancários. Quando você conecta o Patreon à sua conta do GameLake, o Patreon nos informa só o número da sua conta no Patreon, se você apoia o GameLake e quanto por mês. Guardamos isso com a sua conta para ativar ou desativar suas vantagens e seu selo, e o Patreon nos avisa quando algo muda. Seu nome no GameLake pode aparecer no mural de apoiadores (nunca o valor); você pode escondê-lo ou desconectar o Patreon em Eu › Configurações, e tudo é apagado junto com a sua conta.",
+        ],
+      },
+      {
         heading: "Por que usamos esses dados",
         body: [
           "Usamos esses dados apenas para rodar os jogos, salvar seu progresso, exibir os rankings, manter o site seguro e entender de quais jogos as pessoas gostam. Nossa base legal é a prestação do serviço que você solicita e o nosso legítimo interesse em mantê-lo seguro e melhorá-lo.",

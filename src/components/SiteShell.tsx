@@ -1,4 +1,5 @@
 import { AdvertiseLink } from "./AdvertiseLink";
+import { SupportLink } from "./SupportLink";
 import { IntentLink as Link } from "@/components/IntentLink";
 import type { ReactNode } from "react";
 import {
@@ -263,6 +264,7 @@ export function SiteShell({
               <Link href={developersPath(locale)}>{t.footer.developers}</Link>
               <Link href={contributePath(locale)}>{contributeStrings[locale].nav}</Link>
               <AdvertiseLink />
+              <SupportLink locale={locale} />
               <a href="mailto:hello@gamelake.com">{t.footer.contact}</a>
               <Link href={localePath(locale, "privacy/")}>{t.footer.privacy}</Link>
               <CookieSettingsLink locale={locale} />

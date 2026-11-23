@@ -1,0 +1,114 @@
+/* Admin › Supporters (Shoaib approved the mockup "Admin · Supporter program switches", 23 Nov 2026) */
+.wrap {
+  display: grid;
+  gap: 16px;
+  max-width: 920px;
+}
+.main {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 24px;
+}
+.main[data-on="false"] {
+  border-color: #ff6b2c;
+}
+.main[data-on="true"] {
+  border-color: #7ee2a8;
+}
+.mainText {
+  flex: 1;
+  min-width: 0;
+}
+.mainText h2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.state {
+  font: 700 11px/16px var(--font-sans);
+  letter-spacing: 0.06em;
+  padding: 3px 8px;
+  border-radius: 9999px;
+  background: #26364d;
+  color: #eef3fa;
+}
+.main[data-on="true"] .state {
+  background: #7ee2a8;
+  color: #0f1826;
+}
+.big {
+  transform: scale(1.2);
+  transform-origin: right center;
+}
+.pieces {
+  padding: 0;
+  overflow: hidden;
+}
+.piecesHead {
+  padding: 18px 20px 14px;
+}
+.piece {
+  min-height: 72px;
+  padding: 0 20px;
+  border-top: 1px solid #26364d;
+}
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.status {
+  margin: 8px 0 0;
+  font-size: 15px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: #8fa1b8;
+}
+.status[data-ok] .dot {
+  background: #7ee2a8;
+}
+.cap {
+  margin: 0;
+  font: 700 12px/16px var(--font-sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #8fa1b8;
+}
+.actions {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.nums {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.num {
+  margin: 6px 0 0;
+  font: 800 28px var(--font-display);
+}
+.msg {
+  margin: 0;
+  font-size: 14px;
+  color: #c8f53b;
+}
+@media (max-width: 720px) {
+  .two,
+  .nums {
+    grid-template-columns: 1fr;
+  }
+  .main {
+    padding: 18px;
+  }
+}

@@ -26,6 +26,7 @@ import { togetherStrings } from "@/lib/togetherStrings";
 import o from "./online.module.css";
 import { HopsBadge } from "@/components/HopsBadge";
 import { FRAME_LOOK, parseFlair } from "@/lib/rewards";
+import { SupporterBadge } from "@/components/SupporterBadge";
 import { FramedAvatar, nameClass } from "@/components/Flair";
 import { rewardsStrings, titleName } from "@/lib/rewardsStrings";
 import { retentionStrings } from "@/lib/retentionStrings";
@@ -760,6 +761,7 @@ export function OnlineBar({
         <span className={o.who}>
           <span className={o.nameLine}>
             <b className={fl ? nameClass(fl.frame) : undefined} style={look ? { color: look.name } : undefined}>{i === v.you ? t.you : p?.bot ? t.hop : (p?.name ?? "…")}</b>
+            {fl && <SupporterBadge sup={fl.sup} locale={locale} icon />}
           </span>
           <small>
             {/* the host tag sits on this line so the name keeps the room it needs */}
