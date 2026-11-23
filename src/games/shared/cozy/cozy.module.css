@@ -246,7 +246,11 @@
 }
 
 /* ---------- the play area ---------- */
-.body {
+/* zero specificity like `.look`: games pass their own class beside cz.body / cz.dock / cz.online to change them, and that must win
+   whatever order the CSS files arrive in. Going from one game's page to another inside the site, Next adds the new game's file
+   BEFORE the kit's file the last page already loaded, so a plain `.body` here beat the io games' `.field` (24 Nov 2026: Kite Fight
+   and Firefly Choir squeezed into a 420 px band in the middle, Goo Squad's mat 0 px tall). */
+:where(.body) {
   position: relative;
   flex: 1 1 auto;
   min-height: 0;
@@ -254,7 +258,7 @@
   align-items: center;
   justify-content: center;
 }
-.dock {
+:where(.dock) {
   flex: 0 0 auto;
   display: flex;
   flex-direction: column;
@@ -749,7 +753,7 @@
 
 /* The online card (Challenge: quick match, invite, waiting) in the game's own colours: pass `look={cz.online}` to OnlineOverlay.
    Its parts carry data-ol; everything reads the game's --cz-* variables, so every cozy game gets its own card. */
-.online {
+:where(.online) {
   background: rgba(10, 10, 12, 0.45);
   -webkit-backdrop-filter: blur(3px);
   backdrop-filter: blur(3px);
