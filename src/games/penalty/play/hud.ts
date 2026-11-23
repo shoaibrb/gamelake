@@ -7,7 +7,7 @@ export const hud = (t: PenaltyText) => `<canvas data-pk="c"></canvas>
 <div data-pk="hud" class="dim">
   <div class="side l">
     <button class="ib" data-pk="menu" aria-label="${t.menu}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    <button class="ib" data-pk="teach" aria-label="${t.teach}"><img src="/hop/face-think.svg" alt="" /></button>
+    <button class="ib face" data-pk="teach" aria-label="${t.teach}"><img src="/hop/face-think.svg" alt="" /></button>
   </div>
   <div class="bar"><div class="bug">
     <div class="score">

@@ -5,7 +5,7 @@ import {
   BALL_R, GOAL_H, GOAL_W, SPOT, KICKS_EACH,
   botKeeper, botShooter, clampShot, diveSeconds, emptyHist, fly, goalsOf, isSudden, isTopCorner, kmhOf, newMatch, peekShot, pushHist,
   readRun, rng, shooterOf, starsOf, statsOf, windFor, winnerOf, zoneOf,
-  type BotKick, type Dive, type Flight, type Hist, type Level, type Match, type Shot,
+  type BotKick, type Dive, type Flight, type Hist, type Kick, type Level, type Match, type RunUp, type Shot,
 } from "../engine";
 import { Actor, FPS } from "./actor";
 import { buildStadium, netOpen, BOARDS } from "./stadium";
@@ -23,8 +23,10 @@ export type Host = {
   t: PenaltyText;
   /** Graphics level picked before play (gpuTier.ts): 0 budget phones, 1 medium, 2 full. */
   tier: Tier;
-  /** Online: send a move to the table ({ shot } / { dive } / { next }). */
+  /** Online: send a message to the table ({ shot, n } / { dive, e, n }). */
   send: (m: unknown) => void;
+  /** Online: a table time (ms) as this page's Date.now() time. */
+  local: (ms: number) => number;
   /** The bar's full-screen button. */
   full: () => void;
   /** The bar's menu button: back to the page's start card. */
@@ -50,11 +52,14 @@ export type EndInfo = {
 };
 /** The table's view of the match (tables/src/plugins/penalty.ts `view`). */
 export type OnlineView = {
-  first: 0 | 1; kicks: Match["kicks"]; phase: "choose" | "replay"; you: 0 | 1; mine: boolean; theirs: boolean; over: boolean; n: number;
+  first: 0 | 1; kicks: Match["kicks"]; phase: "aim" | "run" | "after"; you: 0 | 1; n: number; until: number; strikeAt: number;
+  run: RunUp; shot: Shot | null; over: boolean;
 };
 export type PenaltyApi = {
   /** The table's view (null = not online), the other player's name and the round number (a rematch is a new round). */
   online: (v: OnlineView | null, them: string, round: number) => void;
+  /** A message from the table for this seat alone: the keeper's dive (to the shooter) or the shot (to the keeper, just before the strike). */
+  live: (d: unknown) => void;
   /** Back to the start card's camera (the page shows its card). */
   menu: () => void;
   /** Kick off a match against Hops. */
@@ -150,7 +155,7 @@ let rand = rng(Date.now() & 0xffff);
 let seed = 1;
 let hist: Hist = emptyHist(); // your shots, as the keeper bot remembers them
 let keeperSides: number[] = []; // sides you dived to, as the kicker bot remembers them
-type Phase = "menu" | "aim" | "run" | "flight" | "after" | "end" | "pick" | "wait" | "waitnext";
+type Phase = "menu" | "aim" | "run" | "flight" | "after" | "end" | "watch" | "wait" | "waitnext";
 let phase: Phase = "menu";
 let clock = 0; // game seconds
 let slow = 1; // time scale (slow motion near the goal)
@@ -173,10 +178,15 @@ const camPosT = new THREE.Vector3(), camLookT = new THREE.Vector3();
 let teachUsed = false;
 let camFixed = false, frozen = false;
 let meShoot = true; // who shoots this kick (fixed for the kick, while match.kicks grows on resolve)
-// online: the table's view, and how many of its kicks have been played out here
+// online: the table's view, the kick being played here (its index) and whether its run-up has started
 let ol: OnlineView | null = null;
 let olRound = -1;
-let shown = 0;
+let olKick = -1;
+let olRan = false;
+let waitShot = false; // online keeper: the strike came before the shot did (it flies from the strike when it arrives)
+let olDue = 0; // online: the game-clock time of the table's strike
+/** Online timings for the tests (wall ms): run-up start, strike, dives sent and received, results. */
+const olLog: Record<string, unknown>[] = [];
 let them = t.hops;
 
 const youShoot = () => shooterOf(match, match.kicks.length) === 0;
@@ -385,11 +395,11 @@ function takeShot(s: Shot) {
   sound.crowd(0.8);
 }
 
-function strike() {
-  strikeAt = clock;
+function strike(due = clock) {
+  strikeAt = due;
   ui.hint.textContent = "";
   if (ol) {
-    planDive(); // both chosen before the run-up: the table's kick, played out
+    if (!shot) { waitShot = true; phase = "flight"; return; } // in goal, the shot not here yet: it flies from the strike when it comes
   } else if (youShoot()) {
     dive = botKeeper(level, shot!, hist, rand);
     planDive();
@@ -401,6 +411,11 @@ function strike() {
     shot = bk!.shot;
     planDive(); // you dived early: re-aim from the result
   }
+  launch();
+}
+function launch() {
+  waitShot = false;
+  planDive();
   flight = fly(shot!, dive ?? { x: 0, y: 1, at: 2000 }, wind);
   ballPhase = "fly";
   clearTrail();
@@ -421,6 +436,7 @@ function resolve() {
   flight = fly(shot!, d, wind);
   const r = flight.res;
   (lastCheck as { out?: string }).out = r.out;
+  if (ol) olLog.push({ ev: "resolve", k: olKick, out: r.out, dive: !!dive, wall: Date.now() });
   match = { ...match, kicks: [...match.kicks, { shot: shot!, dive: d, wind, res: r }] };
   const shooter = shooterOf(match, match.kicks.length - 1);
   if (shooter === 1) keeperSides = [...keeperSides, d.x < -1.2 ? -1 : d.x > 1.2 ? 1 : 0].slice(-8);
@@ -498,18 +514,24 @@ function runTimers() {
   for (let i = timers.length - 1; i >= 0; i--) if (timers[i].at <= clock) { const t = timers.splice(i, 1)[0]; t.fn(); }
 }
 
+/** The result's banner: the word, and for a goal its speed, where it went and its curl. */
+function bannerHtml(r: Kick["res"], mine: boolean, s: Shot) {
+  const word = r.out === "goal" ? t.words.goal : r.out === "saved" ? t.words.saved : r.out === "post" ? t.words.post : r.out === "bar" ? t.words.bar : t.words.miss;
+  const z = zoneOf(r.bx, r.by);
+  const place = r.out === "goal" ? (isTopCorner(r.bx, r.by) ? t.topCorner : t.zones[z.row as 0 | 1][(z.col + 1) as 0 | 1 | 2]) : "";
+  const curl = Math.abs(s.curl) > 0.15 ? fill(t.curlPct, { n: Math.round(Math.abs(s.curl) * 100) }) : s.chip ? t.chip : t.noCurl;
+  const good = mine ? r.out === "goal" : r.out !== "goal";
+  return `<div class="word ${good ? "good" : "bad"}">${word}</div>` +
+    (r.out === "goal" ? `<div class="stats"><span><b>${r.kmh}</b> km/h</span><span>${place}</span><span>${curl}</span></div>` :
+      r.out === "saved" ? `<div class="stats"><span>${mine ? esc(fill(t.readsIt, { name: ol ? them : t.hops })) : t.whatSave}</span></div>` : "");
+}
+
 function showResult() {
   const r = flight!.res;
   const shooter = shooterOf(match, match.kicks.length - 1);
   const mine = shooter === 0;
-  const word = r.out === "goal" ? t.words.goal : r.out === "saved" ? t.words.saved : r.out === "post" ? t.words.post : r.out === "bar" ? t.words.bar : t.words.miss;
-  const z = zoneOf(r.bx, r.by);
-  const place = r.out === "goal" ? (isTopCorner(r.bx, r.by) ? t.topCorner : t.zones[z.row as 0 | 1][(z.col + 1) as 0 | 1 | 2]) : "";
-  const curl = Math.abs(shot!.curl) > 0.15 ? fill(t.curlPct, { n: Math.round(Math.abs(shot!.curl) * 100) }) : shot!.chip ? t.chip : t.noCurl;
   const good = mine ? r.out === "goal" : r.out !== "goal";
-  ui.banner.innerHTML = `<div class="word ${good ? "good" : "bad"}">${word}</div>` +
-    (r.out === "goal" ? `<div class="stats"><span><b>${r.kmh}</b> km/h</span><span>${place}</span><span>${curl}</span></div>` :
-      r.out === "saved" ? `<div class="stats"><span>${mine ? esc(fill(t.readsIt, { name: ol ? them : t.hops })) : t.whatSave}</span></div>` : "");
+  ui.banner.innerHTML = bannerHtml(r, mine, shot!);
   later(r.out === "goal" ? 0.3 : 0.15, () => (ui.banner.className = "banner show"));
   if (good) { stands.cheer(mine || r.out === "saved" ? 1 : 0.5); sound.roar(); } else { stands.cheer(0.3); sound.groan(); }
   if (r.out === "goal") later(0.06, () => sound.net());
@@ -528,7 +550,7 @@ function showResult() {
   phase = "after";
   const w = winnerOf(match);
   later(w !== null ? 3.0 : 2.8, () => {
-    if (ol) { phase = "waitnext"; host.send({ next: true }); ui.hint.textContent = ""; syncOnline(); return; }
+    if (ol) { phase = "waitnext"; ui.hint.textContent = ""; syncOnline(); return; }
     if (w !== null) showEnd();
     else nextKick();
   });
@@ -696,9 +718,8 @@ function showGauges(s: Shot) {
 }
 
 canvas.addEventListener("pointerdown", (e) => {
-  if (phase === "pick") { if (dive) return; }
-  else if (phase !== "aim" && !(phase === "run" || phase === "flight")) return;
-  else if (phase !== "aim" && (meShoot || dive || ol)) return;
+  if (phase !== "aim" && !(phase === "run" || phase === "flight")) return;
+  if (phase !== "aim" && (meShoot || dive || resolved)) return;
   canvas.setPointerCapture(e.pointerId);
   path = [{ x: e.clientX, y: e.clientY, t: e.timeStamp }];
 });
@@ -737,38 +758,35 @@ canvas.addEventListener("pointerup", (e) => {
     showGauges(s);
     { const b = p[p.length - 1]; const a = p[0]; const tg = aimOf(a, b); aimDbg = { target: tg, shot: s, len: Math.round(Math.hypot(b.x - a.x, b.y - a.y)), ms: Math.round(b.t - a.t) }; }
     if (ol) {
-      // online: the shot goes to the table; the run-up comes when the keeper has chosen too
+      // online: the shot goes to the table, which starts the run-up on both screens at once
       shot = clampShot(s);
       phase = "wait";
       ui.chip.style.display = "none";
-      ui.hint.textContent = fill(t.shotLocked, { name: them });
-      host.send({ shot });
+      ui.hint.textContent = "";
+      host.send({ shot, n: ol.n });
       return;
     }
     takeShot(s);
-  } else if (phase === "pick") {
-    const b = p[p.length - 1];
-    const tgt = toGoal(b.x, b.y);
-    if (!tgt) return;
-    dive = { x: THREE.MathUtils.clamp(tgt.x, -4.4, 4.4), y: THREE.MathUtils.clamp(tgt.y, 0.1, 2.6), at: 110 };
-    showRing(dive.x, dive.y);
-    phase = "wait";
-    ui.hint.textContent = fill(t.diveLocked, { name: them });
-    host.send({ dive: { x: dive.x, y: dive.y } });
   } else if (!meShoot && !dive && (phase === "run" || phase === "flight") && !resolved) {
     const b = p[p.length - 1];
     const tgt = toGoal(b.x, b.y);
-    if (!tgt) return;
-    // ms from the strike: before it (still running up) is negative, and a smart kicker sees an early dive
-    const before = phase === "run";
-    const at = before ? (strikeDue ? Math.round((clock - strikeDue) * 1000) : -900) : Math.round((clock - strikeAt) * 1000);
-    dive = { x: THREE.MathUtils.clamp(tgt.x, -4.4, 4.4), y: THREE.MathUtils.clamp(tgt.y, 0.1, 2.6), at: before ? Math.min(-1, at) : Math.max(0, at) };
-    showRing(dive.x, dive.y);
-    if (before) startDive(dive.x, dive.y, clock, clock + diveSeconds(dive)); // off you go; re-aimed at the strike
-    else planDive();
-    ui.hint.textContent = "";
+    if (tgt) keep(tgt.x, tgt.y);
   }
 });
+/** You're in goal and dive to engine point (x, y) now. */
+function keep(x: number, y: number) {
+  // ms from the strike: before it (still running up) is negative, and a smart kicker sees an early dive
+  const before = phase === "run";
+  const due = ol ? olDue : strikeDue;
+  const at = before ? (due ? Math.round((clock - due) * 1000) : -900) : Math.round((clock - strikeAt) * 1000);
+  dive = { x: THREE.MathUtils.clamp(x, -4.4, 4.4), y: THREE.MathUtils.clamp(y, 0.1, 2.6), at: before ? Math.min(-1, at) : Math.max(0, at) };
+  showRing(dive.x, dive.y);
+  // online: the dive goes to the table at once (with when it was, on this screen), and on to the kicker's screen
+  if (ol) { host.send({ dive: { x: dive.x, y: dive.y }, e: dive.at, n: ol.n }); olLog.push({ ev: "dive", k: olKick, at: dive.at, wall: Date.now() }); }
+  if (before || !shot || waitShot) startDive(dive.x, dive.y, clock, clock + diveSeconds(dive)); // off you go; re-aimed at the strike
+  else planDive();
+  ui.hint.textContent = "";
+}
 const onKey = (e: KeyboardEvent) => { if (e.key === "Shift" && phase === "aim") setChip(e.type === "keydown"); };
 addEventListener("keydown", onKey);
 addEventListener("keyup", onKey);
@@ -875,9 +893,15 @@ function startMatch() {
 /** The table's match seen from this seat: side 0 is always you. */
 const olMatch = (v: OnlineView, upTo: number): Match => ({ first: (v.you === 0 ? v.first : 1 - v.first) as 0 | 1, kicks: v.kicks.slice(0, upTo) });
 
-/** A new kick online: you shoot (swipe, then wait) or you keep (pick a dive, then wait). Nothing moves until both have chosen. */
+/** Game-clock time of a wall time (Date.now ms). The clock runs at full speed until the ball reaches the line. */
+const clockOf = (wall: number) => clock + (wall - Date.now()) / 1000;
+
+/** A new kick online: you shoot (swipe your shot) or you're in goal (watch the run-up, dive live). */
 function setupOnline(you: boolean) {
   placeKicker(KICK, 0);
+  olKick = match.kicks.length;
+  olRan = false;
+  waitShot = false;
   if (you) {
     phase = "aim";
     ui.hint.textContent = fill(t.olShoot, { name: them });
@@ -885,66 +909,104 @@ function setupOnline(you: boolean) {
     netOpen(net, false);
     stands.fence.visible = true;
   } else {
-    phase = "pick";
+    phase = "watch";
     ui.hint.textContent = fill(t.olKeep, { name: them });
     keepCam();
     netOpen(net, true);
     stands.fence.visible = false;
   }
   cut();
-  syncOnline();
 }
 
-/** Play out a kick the table judged (both choices known), from the run-up. */
-function replay(i: number) {
-  const v = ol!;
-  match = olMatch(v, i);
-  const k = v.kicks[i];
-  const you = youShoot();
-  if (phase === "pick" || phase === "aim" || phase === "wait") {
-    // the clock ran out on one side: the table chose for them; this kick is the one to play
-  }
-  meShoot = you;
-  resetBall();
-  placeKeeper();
-  ring.visible = false;
-  ui.gauge.classList.remove("show");
-  shot = k.shot; dive = k.dive; flight = null; resolved = false; slow = 1; pendingDive = null; strikeAt = 0; held = false; inNet = false;
-  bubble("");
-  ui.chip.style.display = "none";
-  kicker.setKit(you ? KIT_YOU : KIT_THEM, you ? 11 : 7);
-  keeper.setKit(you ? KEEPER_HOPS : KEEPER_YOU, 1);
-  const clip = shot.chip || shot.power < 0.28 ? PASS : KICK;
-  placeKicker(clip, 0);
-  if (you) { camPosT.set(0, 1.7, -17.4); camLookT.set(0, 1.25, -1); netOpen(net, false); stands.fence.visible = true; }
-  else { keepCam(); netOpen(net, true); stands.fence.visible = false; showRing(dive.x, dive.y); }
-  cut();
+/**
+ * The table has the shot: the run-up, timed so the foot meets the ball at the table's strike on this screen too. The kicker's
+ * clip and pace come from the table (a person's run-up gives nothing away; Hops' has his tells).
+ */
+function startRun(v: OnlineView) {
+  olRan = true;
+  if (meShoot && v.shot) shot = clampShot(v.shot);
+  const yaw = -v.run.side * 0.42;
+  const clip = KICK;
+  const speed = 0.82 + v.run.pace * 0.38;
+  placeKicker(clip, yaw);
+  const due = clockOf(host.local(v.strikeAt));
+  olDue = due;
+  olLog.push({ ev: "run", k: olKick, strikeWall: host.local(v.strikeAt), wall: Date.now() });
+  const go = due - clip.contact / FPS / speed;
   phase = "run";
-  ui.hint.textContent = "";
-  const go = clock + 0.5;
-  pending = () => {
-    if (clock < go) return false;
-    kicker.play(clip.name, { fade: 0.12 });
-    strikeDue = clock + clip.contact / FPS;
-    sound.crowd(0.8);
-    return true;
-  };
+  ui.chip.style.display = "none";
+  ui.hint.textContent = meShoot ? "" : t.hintKeep;
+  sound.crowd(0.8);
+  if (go <= clock) {
+    // the news came late: pick the run-up up where it would be by now
+    kicker.play(clip.name, { speed, fade: 0.03, from: Math.min(clip.contact - 1, (clock - go) * speed * FPS) });
+    strikeDue = Math.max(due, clock + 0.02);
+  } else {
+    pending = () => {
+      if (clock < go) return false;
+      kicker.play(clip.name, { speed, fade: 0.1 });
+      strikeDue = due;
+      return true;
+    };
+  }
 }
 
-/** Catch up with the table: start a new kick, or play out the one it just judged. */
+/** The table's message for this seat alone. */
+function onLive(d: unknown) {
+  const m = d as { k?: string; i?: number; x?: number; y?: number; at?: number; shot?: Shot };
+  if (!ol || !m || m.i !== olKick || resolved) return;
+  if (m.k === "dive" && meShoot && !dive && typeof m.x === "number" && typeof m.y === "number" && typeof m.at === "number") {
+    // the keeper dived (on their screen at `at` ms from the strike): he goes on yours from that moment, caught up if it's past
+    dive = { x: m.x, y: m.y, at: m.at };
+    olLog.push({ ev: "got-dive", k: olKick, at: m.at, struck: !!strikeAt, wall: Date.now() });
+    if (strikeAt) planDive();
+    else if (strikeDue && m.at < 0) {
+      const st = strikeDue + m.at / 1000;
+      startDive(dive.x, dive.y, Math.min(st, clock), Math.min(st, clock) + diveSeconds(dive));
+    }
+  } else if (m.k === "shot" && !meShoot && !shot && m.shot) {
+    shot = clampShot(m.shot);
+    olLog.push({ ev: "got-shot", k: olKick, late: waitShot, wall: Date.now() });
+    if (waitShot) launch();
+  }
+}
+
+/** The table judged a kick differently from this screen (a dive that reached it late): its word stands. */
+function reconcile(v: OnlineView) {
+  const n = Math.min(v.kicks.length, match.kicks.length);
+  for (let i = 0; i < n; i++) {
+    if (v.kicks[i].res.out === match.kicks[i].res.out) continue;
+    match = olMatch(v, match.kicks.length);
+    renderScore();
+    if (i === match.kicks.length - 1 && phase === "after") ui.banner.innerHTML = bannerHtml(match.kicks[i].res, shooterOf(match, i) === 0, match.kicks[i].shot);
+    return;
+  }
+}
+
+/** Catch up with the table: set up its kick, start the run-up, or wait while this screen plays the last one out. */
 function syncOnline() {
   const v = ol;
   if (!v || !kicker) return;
-  const busy = phase === "run" || phase === "flight" || phase === "after";
-  if (busy) return;
-  if (v.kicks.length > shown) { shown += 1; replay(shown - 1); return; }
-  if (phase === "waitnext" || phase === "menu" || phase === "end") {
-    if (v.phase === "choose" && !v.over) { match = olMatch(v, shown); renderScore(); nextKick(); }
-    return;
+  reconcile(v);
+  if (phase === "menu" || phase === "end") return;
+  const i = v.kicks.length - (v.phase === "after" ? 1 : 0); // the kick the table is on
+  // still playing a kick out here (the flight, the result): the next one waits for it
+  if ((phase === "run" || phase === "flight" || phase === "after") && olRan) return;
+  if (v.over) return; // the page shows the end card
+  if (olKick !== i || phase === "waitnext") {
+    if (v.phase === "after") {
+      // a kick this screen never saw (it joined or woke up late): just the score
+      match = olMatch(v, v.kicks.length);
+      renderScore();
+      phase = "waitnext";
+      return;
+    }
+    match = olMatch(v, i);
+    renderScore();
+    nextKick();
   }
-  if (phase === "wait") ui.hint.textContent = fill(v.theirs ? t.chosen : t.waiting, { name: them });
+  if (v.phase === "run" && !olRan) startRun(v);
 }
-
 // ---------- loop ----------
 /** The in-goal camera: high behind the goal; on an upright phone further back with a wider lens, so both posts are always in view. */
 const KEEP_FOV = 84;
@@ -973,7 +1035,8 @@ ro.observe(root);
 
 let last = performance.now();
 function frame(now: number) {
-  const realDt = Math.min(0.05, (now - last) / 1000);
+  // online the table keeps time: a slow phone must not fall behind it (offline, a long frame is cut so nothing jumps)
+  const realDt = Math.min(ol ? 0.25 : 0.05, (now - last) / 1000);
   last = now;
   const dt = frozen ? 0 : realDt * slow;
   watchFrames(now - last0, realDt);
@@ -982,7 +1045,7 @@ function frame(now: number) {
 
   runTimers();
   if (pending && pending()) pending = null;
-  if (phase === "run" && strikeDue && clock >= strikeDue) { strikeDue = 0; strike(); }
+  if (phase === "run" && strikeDue && clock >= strikeDue) { const d = strikeDue; strikeDue = 0; strike(ol ? d : clock); }
   if (pendingDive && clock >= pendingDive.start) { const d = pendingDive; pendingDive = null; startDive(d.ax, d.ay, d.start, d.reachAt); }
   stepKeeperDive();
 
@@ -1095,6 +1158,8 @@ async function boot() {
     t: () => clock,
     acts: () => Object.entries(keeper.actions).filter(([, a]) => a.isRunning() || a.getEffectiveWeight() > 0).map(([n, a]) => [n, a.isRunning(), +a.getEffectiveWeight().toFixed(2), +a.time.toFixed(2), a.timeScale, a.enabled, a.paused]),
     start: (l: Level) => { level = l; startMatch(); },
+    ol: () => olLog,
+    keep: (x: number, y: number) => { if (!meShoot && !dive && (phase === "run" || phase === "flight") && !resolved) keep(x, y); },
   };
 }
 boot().catch(() => { ui.load.textContent = t.loadFail; ui.load.classList.add("fail"); });
@@ -1107,12 +1172,13 @@ const api: PenaltyApi = {
     }
     them = name || t.opponent;
     if (!kicker) { ol = v; olRound = round; return; } // models still loading: picked up in boot
-    const fresh = !ol || round !== olRound || v.kicks.length < shown;
+    const fresh = !ol || round !== olRound;
     ol = v;
     olRound = round;
     if (fresh) {
-      shown = 0;
       timers.length = 0;
+      olKick = -1;
+      olRan = false;
       match = olMatch(v, 0);
       ui.hud.classList.remove("dim");
       phase = "waitnext";
@@ -1120,6 +1186,7 @@ const api: PenaltyApi = {
     }
     syncOnline();
   },
+  live: (d) => onLive(d),
   menu() { ol = null; openStart(); },
   // the start card laid over a match from Menu: everything holds still behind it until ✕ (online can't wait, it carries on)
   pause(v) { if (!ol) frozen = v; },

@@ -82,8 +82,20 @@ export function Penalty({ locale }: { locale: Locale }) {
     locale,
     // nobody came: the table seats Hops, nothing to do here
     onNoOpponent: () => {},
+    onLive: (d) => {
+      const at = (d as { now?: number } | null)?.now;
+      if (typeof at === "number") clockGap(at);
+      api.current?.live(d);
+    },
   });
   const tableRef = useRef(table);
+  // the table's clock against this page's: the quickest message carries the least delay, so the smallest gap is the best guess
+  // (useTable's own guess takes the latest message, which can be a few hundred ms out on a busy phone)
+  const skewMin = useRef(Infinity);
+  function clockGap(serverNow: number) {
+    const gap = Date.now() - serverNow;
+    if (gap < skewMin.current) skewMin.current = gap;
+  }
   tableRef.current = table;
   const online = mode === "online";
   const round = useOnlineRound({
@@ -130,7 +142,8 @@ export function Penalty({ locale }: { locale: Locale }) {
         made = mountPenalty(el, {
           t,
           tier,
-          send: (m) => tableRef.current.send({ t: "move", m }),
+          send: (d) => tableRef.current.send({ t: "live", d }),
+          local: (ms) => (Number.isFinite(skewMin.current) ? ms + skewMin.current : tableRef.current.local(ms)),
           full: () => toggleFull(fullRef.current, coarse),
           menu: () => {
             made?.pause(true);
@@ -215,6 +228,11 @@ export function Penalty({ locale }: { locale: Locale }) {
   };
 
   const view = round.view;
+  // each state message carries the table's clock too
+  const viewNow = view?.now;
+  useEffect(() => {
+    if (typeof viewNow === "number") clockGap(viewNow);
+  }, [viewNow]);
   const g = view?.g as OnlineView | undefined;
   const playing = online && !!g && (view?.status === "playing" || view?.status === "over");
   const me = view?.you ?? 0;

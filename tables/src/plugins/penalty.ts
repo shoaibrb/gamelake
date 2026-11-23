@@ -1,32 +1,63 @@
-import { botKeeper, botShooter, clampDive, clampShot, emptyHist, judgeKick, newMatch, pushHist, shooterOf, winnerOf, goalsOf, type Dive, type Hist, type Kick, type Match, type Shot } from "../../../src/games/penalty/engine";
-import type { TurnPlugin } from "./types";
+import { botKeeper, botShooter, clampDive, clampShot, emptyHist, fly, goalsOf, newMatch, pushHist, shooterOf, winnerOf, type Dive, type Hist, type Kick, type Match, type RunUp, type Shot } from "../../../src/games/penalty/engine";
+import type { LivePlugin, Rand, TableCtx } from "./types";
 
 /**
- * Penalty Shootout 1v1 (Shoaib, 21 Nov 2026). Seat i is side i; seat 0 kicks first in odd rounds, seat 1 in even ones. Each kick both
- * seats choose AT ONCE (the shooter's `{ shot }`, the keeper's `{ dive }`) before a shot clock (~10 s), then the table judges with the
- * game's own engine (src/games/penalty/engine.ts) and both pages replay the same flight. After the replay each seat sends
- * `{ next: true }` (Hops at once); the match ends after the last replay. Nobody sees the other's choice until it is judged.
- * A human keeper's dive time is fixed (`HUMAN_AT`): choosing at once leaves nothing to read, so an "early dive" would only be a bonus.
+ * Penalty Shootout 1v1, played live (Shoaib, 23 Nov 2026: "both see the updates in real time"). Seat i is side i; seat 0 kicks
+ * first in odd rounds. Each kick:
+ * 1. aim: the shooter swipes a shot (`{ shot }`) before `AIM_MS`; the keeper watches. Nobody else sees the shot.
+ * 2. run: the table sets the strike `RUN_MS` ahead (`strikeAt`, table time) so both screens play the same run-up and the foot meets
+ *    the ball at the same moment. The shot goes to the keeper's page only `REVEAL_MS` before the strike (it shows it at the strike).
+ *    The keeper dives whenever they like: `{ dive: {x, y}, e }`, `e` = ms from the strike on THEIR screen (negative = early). The
+ *    table keeps `e`, clamped so it is never later than when the dive arrived nor more than `MAX_LAG_MS` before it, so a slow
+ *    connection doesn't cost a save made in time, and passes the dive straight on to the shooter's page.
+ * 3. after: once the ball has reached the line (plus `MAX_LAG_MS` for a dive still on its way) the table judges with the game's
+ *    engine and sends the kick; `AFTER_MS` later the next kick starts by itself, or the match ends.
+ * Hops (Normal) plays a seat with nobody in it, or one whose person left. Clockless: the table wakes for each step.
  */
 type S = {
   m: Match;
-  /** This kick's choices so far (hidden from the other seat). */
+  phase: "aim" | "run" | "after";
+  /** Table time the current step ends: aim's clock, the judging moment, or the next kick. */
+  until: number;
+  strikeAt: number;
+  revealAt: number;
+  revealed: boolean;
   shot: Shot | null;
+  run: RunUp;
   dive: Dive | null;
-  phase: "choose" | "replay";
-  ready: [boolean, boolean];
+  botShotAt: number;
+  bots: boolean[];
+  /** Messages waiting for each seat (sent with the next step). */
+  out: [unknown[], unknown[]];
   n: number;
   over: boolean;
+  rng: number;
+  /** A message changed the state (the table saves and sends it on the next step). */
+  dirty: boolean;
 };
-type M = { shot?: Shot; dive?: Dive; next?: boolean };
 
-const HUMAN_AT = 110;
+const AIM_MS = 15000;
+const RUN_MS = 1700;
+const REVEAL_MS = 400;
+const MAX_LAG_MS = 450;
+const AFTER_MS = 3800;
+const START_MS = 1500;
+/** A person's run-up: straight, one pace, so it tells the keeper nothing (Hops' run-ups have his tells, as offline). */
+const HUMAN_RUN: RunUp = { side: 0, pace: 0.6 };
+const STILL: Dive = { x: 0, y: 1, at: 700 };
+
 const num = (v: unknown) => typeof v === "number" && Number.isFinite(v);
 const okShot = (v: unknown): v is Shot => !!v && typeof v === "object" && num((v as Shot).x) && num((v as Shot).y) && num((v as Shot).power) && num((v as Shot).curl);
-const okDive = (v: unknown): v is Dive => !!v && typeof v === "object" && num((v as Dive).x) && num((v as Dive).y);
 
 const shooterSeat = (s: S) => shooterOf(s.m, s.m.kicks.length);
 const keeperSeat = (s: S) => (1 - shooterSeat(s)) as 0 | 1;
+
+function r01(s: S): number {
+  let t = (s.rng = (s.rng + 0x6d2b79f5) | 0);
+  t = Math.imul(t ^ (t >>> 15), t | 1);
+  t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+}
 
 /** Sides a seat's opponent has dived to when that seat shot (what a bot shooter remembers of the keeper). */
 function keeperSides(m: Match, shooter: 0 | 1): number[] {
@@ -44,88 +75,164 @@ function shotHist(m: Match, shooter: 0 | 1): Hist {
   return h;
 }
 
-/** Judge once both choices are in. */
-function settle(s: S): S {
-  if (!s.shot || !s.dive) return s;
-  const shot = clampShot(s.shot);
-  const dive = clampDive({ ...s.dive, at: HUMAN_AT });
-  const res = judgeKick(shot, dive, 0);
-  const kick: Kick = { shot, dive, wind: 0, res };
-  return { ...s, m: { ...s.m, kicks: [...s.m.kicks, kick] }, shot: null, dive: null, phase: "replay", ready: [false, false], n: s.n + 1 };
+/** Ms from the strike until the ball reaches the goal line. */
+const lineMs = (shot: Shot) => Math.round(fly(shot, STILL, 0).res.tb * 1000);
+
+function startAim(s: S, now: number) {
+  s.phase = "aim";
+  s.until = now + AIM_MS;
+  s.shot = null;
+  s.dive = null;
+  s.strikeAt = 0;
+  s.revealAt = 0;
+  s.revealed = false;
+  s.run = { side: 0, pace: 0.6 };
+  s.botShotAt = s.bots[shooterSeat(s)] ? now + 1400 + r01(s) * 1200 : 0;
+  s.n++;
 }
 
-export const penalty: TurnPlugin<S, M> = {
-  kind: "turn",
-  init(_size, _rand, round) {
-    return { m: newMatch(((round - 1) % 2) as 0 | 1), shot: null, dive: null, phase: "choose", ready: [false, false], n: 0, over: false };
+/** The shot is in: the run-up starts on the table's clock. */
+function takeShot(s: S, shot: Shot, run: RunUp, now: number) {
+  s.shot = clampShot(shot);
+  s.run = run;
+  s.phase = "run";
+  s.strikeAt = now + RUN_MS;
+  s.revealAt = s.strikeAt - REVEAL_MS;
+  s.until = s.strikeAt + lineMs(s.shot) + MAX_LAG_MS;
+  s.n++;
+  // Hops in goal reads the shot like the offline Normal keeper, and his dive goes to the shooter at once
+  const k = keeperSeat(s);
+  if (s.bots[k]) {
+    const r = () => r01(s);
+    s.dive = clampDive(botKeeper("normal", s.shot, shotHist(s.m, shooterSeat(s)), r));
+    s.out[shooterSeat(s)].push({ k: "dive", i: s.m.kicks.length, x: s.dive.x, y: s.dive.y, at: s.dive.at });
+  }
+}
+
+function judge(s: S, now: number) {
+  const shot = s.shot!;
+  const dive = s.dive ?? STILL;
+  const res = fly(shot, dive, 0).res;
+  const kick: Kick = { shot, dive, wind: 0, res };
+  s.m = { ...s.m, kicks: [...s.m.kicks, kick] };
+  s.phase = "after";
+  s.until = now + AFTER_MS;
+  s.n++;
+}
+
+export const penalty: LivePlugin<S> = {
+  kind: "live",
+  hz: 0,
+  init(_n, rand: Rand, round, now, ctx?: TableCtx) {
+    const s: S = {
+      m: newMatch(((round - 1) % 2) as 0 | 1),
+      phase: "after",
+      until: now + START_MS,
+      strikeAt: 0,
+      revealAt: 0,
+      revealed: false,
+      shot: null,
+      run: { side: 0, pace: 0.6 },
+      dive: null,
+      botShotAt: 0,
+      bots: [0, 1].map((i) => !!ctx?.bots?.[i]),
+      out: [[], []],
+      n: 0,
+      over: false,
+      rng: Math.floor(rand() * 2 ** 31),
+      dirty: false,
+    };
+    return s;
   },
-  turn: () => null,
-  pending(s) {
-    if (s.over) return [];
-    if (s.phase === "replay") return ([0, 1] as const).filter((i) => !s.ready[i]);
-    const out: number[] = [];
-    if (!s.shot) out.push(shooterSeat(s));
-    if (!s.dive) out.push(keeperSeat(s));
-    return out;
+  input(s, seat, d, now) {
+    if (s.over || (seat !== 0 && seat !== 1) || !d || typeof d !== "object") return null;
+    const m = d as { shot?: unknown; dive?: { x?: unknown; y?: unknown }; e?: unknown; n?: unknown };
+    if (m.n !== s.n) return null;
+    if (s.phase === "aim" && seat === shooterSeat(s) && okShot(m.shot)) {
+      // a person's run-up gives nothing away: straight, at the pace of the shot
+      takeShot(s, m.shot, HUMAN_RUN, now);
+      s.dirty = true;
+      return null;
+    }
+    if (s.phase === "run" && seat === keeperSeat(s) && !s.dive && m.dive && num(m.dive.x) && num(m.dive.y) && num(m.e)) {
+      const since = now - s.strikeAt;
+      const e = Math.round(Math.min(since, Math.max(m.e as number, since - MAX_LAG_MS)));
+      s.dive = clampDive({ x: m.dive.x as number, y: m.dive.y as number, at: e });
+      s.out[shooterSeat(s)].push({ k: "dive", i: s.m.kicks.length, x: s.dive.x, y: s.dive.y, at: s.dive.at });
+      return null;
+    }
+    return null;
   },
-  move(s, seat, m) {
-    if (s.over || !m || (seat !== 0 && seat !== 1)) return null;
-    if (s.phase === "replay") {
-      if (!m.next || s.ready[seat]) return null;
-      const ready = [...s.ready] as [boolean, boolean];
-      ready[seat] = true;
-      if (!(ready[0] && ready[1])) return { ...s, ready, n: s.n + 1 };
-      if (winnerOf(s.m) !== null) return { ...s, ready, over: true, n: s.n + 1 };
-      return { ...s, phase: "choose", ready: [false, false], n: s.n + 1 };
+  tick(s, now, _rand, ctx) {
+    if (ctx?.bots) s.bots = [0, 1].map((i) => !!ctx.bots[i]);
+    if (s.over) return false;
+    const was = s.dirty;
+    s.dirty = false;
+    if (s.phase === "aim") {
+      const shooter = shooterSeat(s);
+      if (s.bots[shooter] && !s.botShotAt) s.botShotAt = now + 1200;
+      if ((s.botShotAt && now >= s.botShotAt) || now >= s.until) {
+        // Hops' shot, or the clock ran out: Hops shoots for that seat
+        const b = botShooter("normal", keeperSides(s.m, shooter), () => r01(s));
+        takeShot(s, b.shot, s.bots[shooter] ? b.run : HUMAN_RUN, now);
+        return true;
+      }
+      return was;
     }
-    if (seat === shooterSeat(s)) {
-      if (s.shot || !okShot(m.shot)) return null;
-      return settle({ ...s, shot: clampShot(m.shot), n: s.n + 1 });
+    if (s.phase === "run") {
+      if (!s.revealed && now >= s.revealAt) {
+        s.revealed = true;
+        s.out[keeperSeat(s)].push({ k: "shot", i: s.m.kicks.length, shot: s.shot });
+      }
+      if (now >= s.until) {
+        judge(s, now);
+        return true;
+      }
+      return was;
     }
-    if (s.dive || !okDive(m.dive)) return null;
-    return settle({ ...s, dive: clampDive({ ...m.dive, at: HUMAN_AT }), n: s.n + 1 });
+    // after a kick (or before the first): the next one, or the end
+    if (now >= s.until) {
+      if (s.m.kicks.length && winnerOf(s.m) !== null) {
+        s.over = true;
+        s.n++;
+        return true;
+      }
+      startAim(s, now);
+      return true;
+    }
+    return was;
+  },
+  flushAt(s) {
+    if (s.over) return null;
+    if (s.phase === "aim") return Math.min(s.until, s.botShotAt || Infinity);
+    if (s.phase === "run") return s.revealed ? s.until : s.revealAt;
+    return s.until;
+  },
+  snap(s, seat, now) {
+    const q = s.out[seat as 0 | 1];
+    // with the table's clock, so the page can tell how far its own is off (the quickest message tells it best)
+    return q && q.length ? { ...(q.shift() as object), now } : null;
   },
   result(s) {
     if (!s.over) return null;
     const w = winnerOf(s.m);
     return { winner: w === null ? "draw" : w };
   },
-  points: (s) => (s.over ? [...goalsOf(s.m)] : [0, 0]),
   view(s, seat) {
+    const shooting = s.phase !== "after" && shooterSeat(s) === seat;
     return {
       first: s.m.first,
       kicks: s.m.kicks,
       phase: s.phase,
       you: seat,
-      // a seat sees only THAT the other has chosen, never what
-      mine: s.phase === "choose" ? (seat === shooterSeat(s) ? !!s.shot : !!s.dive) : true,
-      theirs: s.phase === "choose" ? (seat === shooterSeat(s) ? !!s.dive : !!s.shot) : true,
-      ready: s.ready,
-      over: s.over,
       n: s.n,
+      until: s.until,
+      strikeAt: s.strikeAt,
+      run: s.run,
+      // the shooter's own shot; the keeper gets it only just before the strike (a `{ k: "shot" }` message)
+      shot: shooting && s.phase === "run" ? s.shot : null,
+      over: s.over,
+      goals: goalsOf(s.m),
     };
-  },
-  // Hops: Normal. As shooter he picks like the offline bot; as keeper he reads the shot only if it is already in (a human who shot first)
-  bot(s, seat, rand) {
-    if (s.over) return null;
-    if (s.phase === "replay") return s.ready[seat] ? null : { next: true };
-    if (seat === shooterSeat(s)) {
-      if (s.shot) return null;
-      const b = botShooter("normal", keeperSides(s.m, seat as 0 | 1), rand);
-      return { shot: b.shot };
-    }
-    if (s.dive) return null;
-    const shot = s.shot ?? { x: 0, y: 1, power: 0.7, curl: 0, chip: false };
-    // no shot yet = a pure guess (Easy-style); a shot already in = Normal's read
-    return { dive: botKeeper(s.shot ? "normal" : "easy", shot, shotHist(s.m, shooterSeat(s)), rand) };
-  },
-  // the clock ran out: that seat's choice is made for them (no penalty), or they are marked ready after the replay
-  onTimeout(s, seat, ctx) {
-    if (s.over) return null;
-    const rand = ctx.rand;
-    if (s.phase === "replay") return s.ready[seat] ? s : penalty.move(s, seat, { next: true }, rand, ctx) ?? s;
-    const m = penalty.bot?.(s, seat, rand);
-    if (!m) return s;
-    return penalty.move(s, seat, m, rand, ctx) ?? s;
   },
 };

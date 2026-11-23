@@ -1072,8 +1072,15 @@ pages dev (and a node sim for anything timed). Games that can't be played agains
 `src/games/penalty/` (id `penalty`, /games/penalty-kick/; slugs on each market's term, Ahrefs in games.ts and the project doc
 gamelake-penalty-shootout: US penalty kick online 17K, es/fr/it penalty-shoot-out (13K/12K/5.9K, a term shared with a casino game: the page
 guides' FAQ says there is no money), de elfmeterschiessen 3.5K, ja pk-sen (PK戦 1.7K), tr penalti-oyunu, pt jogo-de-penalti, nl penalty).
-3D "Floodlit Final": `engine.ts` (flight, keeper reach, bots, rules; shared with the turn plugin `tables/src/plugins/penalty.ts`, both
-choose at once, `turnS` 12), `play/game.ts` (the three.js game mounted into one element by `mountPenalty(root, host)`: HUD from
+3D "Floodlit Final": `engine.ts` (flight, keeper reach, bots, rules; shared with the LIVE plugin `tables/src/plugins/penalty.ts`, 23 Nov 2026,
+Shoaib: "both see the updates in real time": the shooter swipes in 15 s, the table sets the strike 1.7 s ahead (`strikeAt`) and both
+screens time the run-up so the foot meets the ball then; the shot reaches the keeper's page 0.4 s before the strike (`{k:"shot"}`);
+the keeper dives live and sends `e` = ms from the strike on HIS screen, kept by the table (clamped like karuta, `MAX_LAG_MS` 450)
+and relayed at once to the shooter (`{k:"dive"}`); the table judges at the line + 450 ms and its word stands (`reconcile`); a
+person's run-up is neutral (`HUMAN_RUN`), Hops' has his tells. Pages convert table times with the smallest clock gap seen
+(`skewMin` in Penalty.tsx, live messages carry `now`); online frames aren't capped at 50 ms so a slow phone keeps time.
+Tests `/home/claude/tools/penalty/livesim.ts <lag>`, `/home/claude/tests/penalty/livenet2.py` (two browsers, `pk.ol()` timing log:
+strikes agreed within 5–64 ms)), `play/game.ts` (the three.js game mounted into one element by `mountPenalty(root, host)`: HUD from
 `play/hud.ts`, words from `strings.ts` passed in as `host.t`, test hooks `window.pk`), `play/actor.ts` (Tripo/Mixamo kicker and keeper,
 kit recoloured in the shader: you white no. 11, the other side black no. 7, keepers no. 1), `play/stadium.ts` (indoor arena, boards read
 the game's name in the page's language + GAMELAKE.COM), `play/ball.ts`, `play/audio.ts` (shared sfx switch). Speed budgets: the start card
@@ -1083,7 +1090,7 @@ is plain React in `Penalty.tsx` (on the page from the first paint), the 3D impor
 resolution and saves a lower level (`host.slow`); phones load half-size turf (`phoneTex.ts`). Swipe: only the last flick counts
 (`lastStroke`), a still finger doesn't shoot; curl from the bend of the middle of the swipe; Chip / Shift lobs. End card = GameShell
 `end` + `floodEnd` (kick grid from `EndInfo`), boards easy/medium/hard (`finishVs`, Teach me = practice) + online. The HUD's corner
-buttons: Menu, Hops' face (Teach me), the shared AudioMenu (portalled into `[data-pk=audio]`, music gameMusic `penalty`), full screen.
+buttons: Menu, Hops' face (Teach me; just the face tile, `.ib.face`, no ring), the shared AudioMenu (portalled into `[data-pk=audio]`, music gameMusic `penalty`), full screen.
 Upright only on phones (`UPRIGHT`). Cover = Striker's view, a render of the real scene (`/home/claude/tests/penalty/cover.py` + a grade),
 guide how-to-play-penalty-shootout (diagram kind `penalty`, `PenaltyDiagram.tsx`). Tests `/home/claude/tests/penalty/launch.py pc|ph`
 (start card to the end card), `net.py` (two browsers on wrangler dev + pages dev). Not built yet: Daily Shootout, 2 players on one phone.
