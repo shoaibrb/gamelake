@@ -98,6 +98,7 @@ import { goosquad } from "./goosquad";
 import { kitefight } from "./kitefight";
 import { fireflychoir } from "./fireflychoir";
 import { shadowtag } from "./shadowtag";
+import { dominorush } from "./dominorush";
 import { threelegged } from "./threelegged";
 import { seesaw } from "./seesaw";
 import { duet } from "./duet";
@@ -203,6 +204,7 @@ export const PLUGINS: Record<TableGame, Plugin> = {
   kitefight,
   fireflychoir,
   shadowtag,
+  dominorush,
   threelegged,
   seesaw,
   duet,

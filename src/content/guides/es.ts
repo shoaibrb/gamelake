@@ -1006,6 +1006,33 @@ const es: GuideSet = {
         ["¿Puedo jugar online con amigos?", "Sí. Elige Online e invita a tus amigos con un enlace o un código, o usa la partida rápida. Cada uno lleva una pierna de una pareja en su propio dispositivo."],
       ],
     },
+    dominorush: {
+      intro:
+        "Domino Rush es un juego io gratis para 16 jugadores, en tu navegador, y cada uno juega para sí. Corres por una gran pista de papel y a cada paso dejas una ficha de dominó de pie detrás de ti: tu fila. Los paquetes del suelo te llenan la mano. Tira tu fila y una ola la recorre desde el extremo más cercano a ti; cada ficha que cae es un punto para ti. Una ficha que cae también tira cualquier ficha de pie que tenga cerca, también las de otros, y esos puntos son tuyos, así que cruza la fila de un rival antes de tirar. Pero si una ola que empezó otro sube por toda tu fila mientras estás junto a su extremo, te derriba. Juega ya y entrarás en una pista en marcha, o abre una sala de fiesta e invita a tus amigos. Sin tiempo límite, sin descargas y sin registro.",
+      howTo: [
+        "Dirige con el ratón, las flechas o WASD. En el móvil, arrastra por la pista y correrás hacia allí.",
+        "Pasa por encima de los paquetes para llenar la mano. Cada paquete da cinco fichas y, mientras tengas, dejas una de pie a cada paso.",
+        "Tira con Espacio, un clic o el botón grande Tirar en el móvil. Una ola recorre tu fila desde el extremo más cercano y cada ficha que cae suma un punto. Tu siguiente ficha empieza una fila nueva.",
+        "Una ficha que cae tira cualquier ficha de pie justo a su lado, sea de quien sea. Cruza la fila de un rival y luego tira: tu ola salta a su fila y cada ficha suya que cae es un punto tuyo.",
+        "Vigila tu fila. Cuando tu corredor parpadea en rojo, una ola que no empezaste sube por ella. Tira enseguida: tu propia ola desde tu extremo te protege.",
+        "Si una ola de otro llega a la ficha más nueva de tu fila mientras estás a su lado, te derriba y ves tu tarjeta final: puntos, mayor caída, mejor puesto y tiempo.",
+      ],
+      tips: [
+        "Tira a menudo cuando haya otros corredores cerca. Una fila larga vale mucho, pero también es una mecha larga.",
+        "Los mejores puntos salen de las filas ajenas. Busca una fila larga cerca, crúzala y tira.",
+        "Mantén la mano llena. Sin fichas no dejas fila y no tienes nada que tirar.",
+        "Las filas que se cruzan caen juntas. Antes de atravesar una fila larga, piensa qué ola podría llegar primero.",
+        "Un anillo rojo alrededor de tu corredor significa peligro. Tirar al momento casi siempre es la respuesta.",
+      ],
+      faq: [
+        ["¿Qué es Domino Rush?", "Domino Rush es un juego io de navegador para 16 jugadores. Dejas una fila de dominó al correr y la tiras para sumar puntos, y una ola puede saltar de tu fila a las de otros."],
+        ["¿Se juega por equipos?", "No. Cada uno juega para sí. Hops ocupa los puestos libres con nombres normales, así que la pista siempre está llena."],
+        ["¿Cómo me eliminan?", "Solo una ola que empezó otro. Si sube por tu fila hasta tu ficha más nueva mientras estás al lado, te derriba. Tirar tu fila antes te protege."],
+        ["¿Pierdo los puntos si me derriban?", "No. Cada ficha que cayó para ti se queda en tu marcador. La partida termina y tu tarjeta final muestra el total."],
+        ["¿Cómo juego con amigos?", "Elige Sala de fiesta, invita con el enlace o el código y decide cuántos puestos son para personas. Todos corréis en la misma pista y Hops juega los huecos."],
+        ["¿Domino Rush es gratis?", "Sí. Es gratis en el navegador del móvil, la tableta o el ordenador, sin descargas ni registro. Inicia sesión para entrar en la clasificación."],
+      ],
+    },
     shadowtag: {
       intro:
         "Shadow Tag es un juego io de pillar gratis para 16 jugadores, en tu navegador, y cada uno juega para sí mismo. El sol cruza el cielo sobre un patio de colegio y cada jugador proyecta una sombra en sentido contrario: larga por la mañana y al atardecer, corta a mediodía y más larga cuanto más grande eres. Pon tu sombra sobre un rival y su brillo pasa a ti. Si cubres entero a un jugador más pequeño durante un momento, queda pillado y la mitad de su brillo es tuya. La sombra de los árboles es segura y de noche nadie puede pillar. Juega ya y entrarás en un patio en marcha, o abre una sala de fiesta e invita a tus amigos. Sin tiempo límite, sin descargas y sin registro.",

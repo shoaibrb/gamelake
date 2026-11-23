@@ -1005,6 +1005,33 @@ const tr: GuideSet = {
         ["Arkadaşlarımla çevrimiçi oynayabilir miyim?", "Evet. Çevrimiçi'yi seç, arkadaşlarını bağlantı ya da kodla davet et veya hızlı eşleşmeyi kullan. Herkes kendi cihazında bir çiftin bir bacağını yönetir."],
       ],
     },
+    dominorush: {
+      intro:
+        "Domino Rush, tarayıcında oynanan, 16 oyuncunun her birinin kendi başına yarıştığı ücretsiz bir io oyunudur. Büyük bir kâğıt zeminde koşarsın ve her adımda arkana bir domino taşı dikersin: senin sıran. Yerdeki paketler elini doldurur. Sıranı devir, sana en yakın uçtan başlayan bir dalga onu baştan sona geçer; düşen her taş sana bir puan. Düşen bir taş yanında duran her taşı da devirir, başkalarınınkileri de, ve o puanlar senindir; bu yüzden devirmeden önce bir rakibin sırasının üstünden geç. Ama başkasının başlattığı bir dalga sen sıranın ucunda dururken sıranı baştan sona tırmanırsa devrilirsin. Hemen oyna ve zaten süren bir zemine katıl ya da bir parti odası açıp arkadaşlarını davet et. Süre yok, indirme yok, kayıt yok.",
+      howTo: [
+        "Fare, ok tuşları ya da WASD ile yönlen. Telefonda zeminin herhangi bir yerinde sürükle, o yöne koşarsın.",
+        "Elini doldurmak için paketlerin üstünden geç. Her paket beş taş verir ve elinde taş oldukça her adımda arkana bir tane dikersin.",
+        "Boşluk, tıklama ya da telefondaki büyük Devir düğmesiyle devir. Sana en yakın uçtan bir dalga sıranı geçer, düşen her taş bir puandır. Bir sonraki taşın yeni bir sıra başlatır.",
+        "Düşen bir taş hemen yanındaki her taşı devirir, kimin olursa olsun. Bir rakibin sırasının üstünden geç, sonra devir: dalgan onun sırasına atlar ve düşen her taşı senin puanın olur.",
+        "Sırana göz kulak ol. Koşucun kırmızı yanıp sönüyorsa senin başlatmadığın bir dalga sırana tırmanıyordur. Hemen devir: kendi ucundan başlayan dalgan seni korur.",
+        "Başkasının dalgası sen yanındayken sıranın en yeni taşına ulaşırsa devrilirsin ve bitiş kartını görürsün: puanların, en büyük devrilmen, en iyi sıran ve süren.",
+      ],
+      tips: [
+        "Yakında başka koşucular varken sık sık devir. Uzun bir sıra çok değerlidir ama uzun bir fitildir de.",
+        "En iyi puanlar başkalarının sıralarından gelir. Yakında uzun bir sıra bul, üstünden geç ve devir.",
+        "Elini dolu tut. Taşın yoksa arkanda sıra kalmaz, devirecek bir şeyin olmaz.",
+        "Kesişen sıralar birlikte düşer. Uzun bir sıranın içinden geçmeden önce hangi dalganın ona önce ulaşabileceğini düşün.",
+        "Koşucunun etrafında kırmızı bir halka tehlike demektir. Hemen devirmek neredeyse her zaman doğru cevaptır.",
+      ],
+      faq: [
+        ["Domino Rush nedir?", "Domino Rush, 16 oyuncunun oynadığı bir tarayıcı io oyunudur. Koşarken bir domino sırası dizer ve puan için devirirsin; bir dalga senin sırandan başkalarınınkine atlayabilir."],
+        ["Takım hâlinde mi oynanıyor?", "Hayır. Herkes kendi başına. Boş yerleri sıradan isimlerle Hops oynar, bu yüzden zemin hep doludur."],
+        ["Nasıl elenirim?", "Yalnızca başkasının başlattığı bir dalgayla. Sen yanındayken sıranın en yeni taşına kadar tırmanırsa devrilirsin. Önce kendi sıranı devirmek seni korur."],
+        ["Devrilirsem puanlarımı kaybeder miyim?", "Hayır. Senin için düşen her taş puanında kalır. Oyun biter ve bitiş kartı toplamını gösterir."],
+        ["Arkadaşlarımla nasıl oynarım?", "Parti odasını seç, bağlantı ya da kodla davet et ve kaç yerin insanlara ait olacağını seç. Herkes aynı zeminde koşar, boş yerleri Hops oynar."],
+        ["Domino Rush ücretsiz mi?", "Evet. Telefonda, tablette ve bilgisayarda tarayıcıda ücretsiz, indirme ve kayıt yok. Sıralamaya girmek için giriş yap."],
+      ],
+    },
     shadowtag: {
       intro:
         "Shadow Tag, tarayıcında oynanan, 16 oyuncunun her birinin kendi başına yarıştığı ücretsiz bir ebelemece io oyunudur. Güneş bir okul bahçesinin üstünden geçer ve her oyuncunun gölgesi güneşin tersine düşer: sabah ve gün batımında uzun, öğlen kısa, sen büyüdükçe daha uzun. Gölgeni bir rakibin üstüne düşür, parıltısı sana aksın. Senden küçük bir oyuncuyu bir an tamamen gölgende tutarsan ebelenir ve parıltısının yarısı senin olur. Ağaç gölgesi güvenlidir, gece de kimse ebelenemez. Hemen oyna ve zaten süren bir bahçeye katıl ya da bir parti odası açıp arkadaşlarını davet et. Süre yok, indirme yok, kayıt yok.",

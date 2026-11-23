@@ -1501,6 +1501,21 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "2~8명이 함께하는 무료 온라인 협동 파티 게임. 상자를 같이 밀고, 서로 머리를 밟고 열쇠를 가져와 모두 문을 통과하세요.",
     },
   },
+  dominorush: {
+    // Lead with the game's name (the io games hub owns each market's io term).
+    en: { title: "Domino Rush: Free Online io Domino Game", description: "Run, stand a line of dominoes behind you and topple it for points. Cross a rival's line first and your wave takes theirs too. A free io game for 16, no download." },
+    es: { title: "Domino Rush: juego io de dominó gratis", description: "Corre, deja una fila de fichas de dominó y tírala para sumar puntos. Cruza antes la fila de un rival y tu ola se lleva la suya. Juego io gratis para 16, sin descargas." },
+    pt: { title: "Domino Rush: jogo io de dominó grátis", description: "Corra, deixe uma fila de dominó atrás de você e derrube para fazer pontos. Cruze a fila de um rival antes e sua onda leva a dele. Jogo io grátis para 16, sem download." },
+    tr: { title: "Domino Rush: Ücretsiz domino io oyunu", description: "Koş, arkana bir domino sırası diz ve puan için devir. Önce bir rakibin sırasının üstünden geç, dalgan onunkini de alsın. 16 kişilik ücretsiz io oyunu, indirme yok." },
+    fr: { title: "Domino Rush : jeu io de dominos gratuit", description: "Cours, laisse une ligne de dominos derrière toi et renverse-la pour marquer. Croise d'abord la ligne d'un rival et ta vague emporte la sienne. Jeu io gratuit pour 16." },
+    de: { title: "Domino Rush: Kostenloses io-Dominospiel", description: "Lauf, stell eine Reihe Dominosteine hinter dir auf und stoß sie für Punkte um. Lauf vorher durch eine fremde Reihe, und deine Welle nimmt sie mit. Kostenlos für 16." },
+    it: { title: "Domino Rush: gioco io di domino gratis", description: "Corri, lascia una fila di tessere del domino e abbattila per fare punti. Attraversa prima la fila di un rivale e la tua onda prende anche la sua. Gratis per 16." },
+    pl: { title: "Domino Rush: darmowa gra io w domino", description: "Biegaj, stawiaj za sobą rząd domina i przewracaj go dla punktów. Najpierw przetnij rząd rywala, a twoja fala zabierze i jego. Darmowa gra io dla 16 osób." },
+    nl: { title: "Domino Rush: gratis io-dominospel", description: "Ren, zet een rij dominostenen achter je neer en gooi die om voor punten. Ren eerst door de rij van een ander en je golf neemt die mee. Gratis io-spel voor 16." },
+    sv: { title: "Domino Rush: gratis io-dominospel", description: "Spring, ställ en rad dominobrickor bakom dig och välta den för poäng. Spring först genom någon annans rad så tar din våg med den också. Gratis io-spel för 16." },
+    ja: { title: "ドミノラッシュ｜ドミノ倒しioゲーム 無料", description: "走りながらドミノの列を作り、倒して点を取ろう。先にライバルの列を横切れば、波が相手の列も倒します。16人で遊べる無料ioゲーム、ダウンロード不要。" },
+    ko: { title: "도미노 러시: 도미노 쓰러뜨리기 io 게임 무료", description: "달리며 도미노 줄을 세우고 쓰러뜨려 점수를 얻어요. 먼저 라이벌 줄을 가로지르면 물결이 그 줄도 쓰러뜨려요. 16명이 즐기는 무료 io 게임, 설치 없음." },
+  },
   shadowtag: {
     // Lead with the game's name (the io games hub owns each market's io term).
     en: { title: "Shadow Tag: Free Online io Game of Tag", description: "Lay your shadow on smaller players to drain their glow and tag them out, hide in tree shade and watch the sun: shadows grow long at sunset. A free io game for 16, no download." },

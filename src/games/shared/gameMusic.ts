@@ -103,6 +103,8 @@ const SPECS: Record<string, S> = {
   kitefight: s("float", 50, 96, "harp", "flute", "shaker", { pad: true }),
   // Shadow Tag: a sunny schoolyard afternoon, plucked strings and a whistle over a skipping brush
   shadowtag: s("folk", 55, 112, "nylon", "whistle", "brush"),
+  // Domino Rush: a bright poster-pop band, a bouncing electric piano and bells over a shaker
+  dominorush: s("drive", 52, 120, "ep", "bell", "shaker"),
   // Maze: a slow night garden, bells over a held pad with a low flute
   maze: s("dusk", 44, 62, "bell", "flute", "none", { pad: true }),
   sudoku: s("float", 48, 70, "piano", "none", "none", { pad: true }),

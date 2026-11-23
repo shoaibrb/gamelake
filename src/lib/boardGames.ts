@@ -58,6 +58,7 @@ export const scoreGames = [
   // Firefly Choir: the biggest choir you led in a run (fireflies)
   "fireflychoir",
   "shadowtag",
+  "dominorush",
   // Tower Defense: stars won over all maps and difficulties
   "towerdefense",
   // co-op games for two (17 Nov 2026): Duet's song score, Heartstring's and Seesaw's stars, Escape Room's fastest escape

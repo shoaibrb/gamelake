@@ -1,0 +1,596 @@
+/* Domino Rush "Bauhaus Blocks" (look B of the canvas "Domino Rush: looks and screens", Shoaib 23 Nov 2026): flat poster
+   primaries on warm paper, a black bar with a yellow line, paper cards with thick black edges and hard black shadows, square
+   corners, poster red for you and for every button, Archivo Black titles over Figtree. The floor itself is drawn on the canvas
+   (render.ts) and fills the frame's body edge to edge. */
+.look {
+  --cz-ink: #111111;
+  --cz-sub: #55504a;
+  --cz-card: #f1ece1;
+  --cz-line: #111111;
+  --cz-tool: rgba(17, 17, 17, 0.06);
+  --cz-btn: #d62828;
+  --cz-btn-ink: #ffffff;
+  --cz-btn-shadow: 4px 4px 0 #111111;
+  --cz-on: #f2b705;
+  --cz-on-ink: #111111;
+  --cz-accent: #d62828;
+  --cz-card-a: #ffffff;
+  --cz-card-b: #f7f3ea;
+  --cz-title: "Archivo Black", system-ui, sans-serif;
+  --cz-num: "Figtree", system-ui, sans-serif;
+  --cz-full-bg: #dcd5c6;
+  --cz-end: #f1ece1;
+  --cz-end-shadow: 0 0 0 3px #111111, 8px 8px 0 #111111;
+  --cz-star: #f2b705;
+  --cz-star-off: rgba(17, 17, 17, 0.18);
+  --cz-go-radius: 0;
+  --surface: #f1ece1;
+  --surface-raised: #ffffff;
+  --ink: #111111;
+  --ink-muted: #55504a;
+  --splash: #d62828;
+  --splash-text: #ffffff;
+  --am-bg: #f1ece1;
+  --am-ink: #111111;
+  --am-muted: #55504a;
+  --am-line: #111111;
+  --am-accent: #d62828;
+  --am-on: #d62828;
+  background: #dcd5c6;
+  color: #111111;
+  font-family: "Figtree", system-ui, sans-serif;
+}
+
+/* No box inside the frame: the bar is the frame's top strip and the garden runs to its other three edges, rounded like every
+   game on the page, square in full screen (.look.look sets --scene-radius: 0 there). */
+.frame.frame {
+  padding: 0;
+  gap: 0;
+  border-radius: var(--scene-radius, 17px);
+}
+:global(html.gl-full) .frame.frame {
+  padding: 0;
+}
+.frame.frame > :first-child {
+  padding: calc(env(safe-area-inset-top) + 10px) max(clamp(8px, 2vw, 18px), env(safe-area-inset-right)) 10px
+    max(clamp(8px, 2vw, 18px), env(safe-area-inset-left));
+  background: #111111;
+  border-bottom: 4px solid #f2b705;
+  --cz-ink: #f1ece1;
+  --cz-sub: #b9b2a3;
+  --cz-tool: rgba(241, 236, 225, 0.1);
+  --cz-line: rgba(241, 236, 225, 0.3);
+  --cz-card: #262420;
+  color: #f1ece1;
+}
+.field {
+  align-items: stretch;
+  justify-content: stretch;
+  padding: 0;
+}
+.stage {
+  container-type: inline-size;
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 420px;
+  overflow: hidden;
+  background: #2c3038;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.stage[data-play] {
+  cursor: crosshair;
+}
+.floor {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.over {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  overflow: auto;
+  background: rgba(16, 18, 28, 0.25);
+}
+.over > * {
+  margin: auto;
+}
+
+/* the start card floats over the live yard */
+.card {
+  position: relative;
+  width: min(440px, 100%);
+  max-height: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  border-radius: 0;
+  background: #f1ece1;
+  color: #111111;
+  border: 3px solid #111111;
+  box-shadow: 8px 8px 0 #111111;
+}
+.card .cardIn > * {
+  position: relative;
+  inset: auto;
+  background: transparent;
+}
+.cardIn {
+  position: relative;
+  padding: 12px;
+  container-type: inline-size;
+}
+.picker {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pickLabel {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cz-sub);
+}
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+.swatch {
+  width: 31px;
+  height: 31px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  padding: 0;
+  cursor: pointer;
+  background: var(--g);
+  border: 3px solid #111111;
+  box-shadow: 3px 3px 0 #111111;
+}
+.swatch[data-on] {
+  outline: 3px solid #f2b705;
+  outline-offset: 2px;
+}
+.swatch:focus-visible {
+  outline: 3px solid #d62828;
+  outline-offset: 2px;
+}
+
+/* ---------- the HUD on the yard ---------- */
+.board {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 226px;
+  padding: 10px 10px 8px;
+  border-radius: 0;
+  background: #111111;
+  color: #f1ece1;
+  border: 0;
+  pointer-events: none;
+}
+.boardHead {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #f2b705;
+  margin: 0 6px 4px;
+}
+.board ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.board li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 26px;
+  padding: 0 6px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+}
+.board li[data-me] {
+  background: #d62828;
+  font-weight: 800;
+}
+.board li i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex: none;
+}
+.bRank {
+  width: 18px;
+  flex: none;
+  color: #b4b8c4;
+  font-variant-numeric: tabular-nums;
+}
+.bName {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bN {
+  font-variant-numeric: tabular-nums;
+}
+.mini {
+  position: absolute;
+  left: max(12px, env(safe-area-inset-left));
+  bottom: max(12px, env(safe-area-inset-bottom));
+  width: 120px;
+  height: 120px;
+  border-radius: 0;
+  pointer-events: none;
+}
+.feed {
+  position: absolute;
+  left: max(12px, env(safe-area-inset-left));
+  top: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  pointer-events: none;
+  max-width: 52%;
+}
+.feed div {
+  background: #111111;
+  border: 0;
+  color: #f1ece1;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 5px 12px;
+  border-radius: 0;
+  box-shadow: 3px 3px 0 rgba(17, 17, 17, 0.35);
+  animation: feed 2.8s forwards;
+}
+@keyframes feed {
+  0% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  10% {
+    opacity: 1;
+    transform: none;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.coach {
+  position: absolute;
+  color: #f1ece1;
+  left: 50%;
+  bottom: calc(50% + 46px);
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: min(86%, 520px);
+  padding: 8px 16px;
+  border-radius: 0;
+  background: #111111;
+  border: 1px solid rgba(255, 224, 102, 0.55);
+  color: #f2b705;
+  font-size: 15px;
+  font-weight: 700;
+  text-align: center;
+  pointer-events: none;
+  animation: coachIn 0.4s ease-out;
+}
+@keyframes coachIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 6px);
+  }
+}
+.tip {
+  position: absolute;
+  left: 50%;
+  bottom: 86px;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 6px 14px;
+  border-radius: 0;
+  background: #111111;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: tipFade 8s forwards;
+}
+@keyframes tipFade {
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ---------- finding a yard ---------- */
+.finding {
+  width: min(380px, 100%);
+  padding: 22px 24px;
+  border-radius: 0;
+  background: #f1ece1;
+  border: 3px solid #111111;
+  box-shadow: 8px 8px 0 #111111;
+  border: 0;
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+.finding h2 {
+  margin: 0 0 10px;
+  font: 800 30px/1.05 "Archivo Black", system-ui, sans-serif;
+  color: #f2b705;
+}
+.finding ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 15px;
+  color: #b4b8c4;
+}
+.finding li {
+  opacity: 0.35;
+  transition: opacity 0.3s;
+}
+.finding li[data-on] {
+  opacity: 1;
+  color: #ffffff;
+}
+/* quick emotes (and typed chat in party rooms) above the minimap */
+.talk {
+  position: absolute;
+  left: max(12px, env(safe-area-inset-left));
+  bottom: 144px;
+  z-index: 6;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  --surface-raised: rgba(20, 20, 32, 0.97);
+  --surface: rgba(255, 255, 255, 0.08);
+  --ink: #f1ece1;
+  --ink-muted: #b9b2a3;
+  --line: rgba(241, 236, 225, 0.3);
+}
+
+@container (max-width: 640px) {
+  .board {
+    display: none;
+  }
+  .mini {
+    top: 10px;
+    bottom: auto;
+    left: auto;
+    right: 10px;
+    width: 88px;
+    height: 88px;
+  }
+  .feed {
+    max-width: 66%;
+  }
+  .feed div {
+    font-size: 13px;
+  }
+  .feed {
+    top: 74px;
+  }
+  .tip {
+    bottom: 150px;
+    white-space: normal;
+    width: max-content;
+    max-width: 82%;
+    text-align: center;
+  }
+  .talk {
+    bottom: 140px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero i,
+  .hero b,
+  .feed div {
+    animation: none;
+  }
+}
+
+
+/* the start card: a line of dominoes in your colour toppling over, again and again */
+.hero {
+  position: relative;
+  width: 200px;
+  height: 110px;
+  margin: 0 auto;
+  background: #f1ece1;
+  border: 3px solid #111111;
+  box-shadow: 5px 5px 0 #111111;
+  overflow: hidden;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  right: -30px;
+  top: -30px;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: #f2b705;
+  opacity: 0.5;
+}
+.hero i {
+  position: absolute;
+  bottom: 22px;
+  left: calc(22px + var(--i) * 17px);
+  width: 8px;
+  height: 46px;
+  background: var(--g);
+  border: 2px solid #111111;
+  box-shadow: 3px 3px 0 #111111;
+  transform-origin: 100% 100%;
+  animation: tip 3.2s infinite;
+  animation-delay: calc(var(--i) * 0.09s);
+}
+.hero b {
+  position: absolute;
+  left: 4px;
+  bottom: 22px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #111111;
+}
+@keyframes tip {
+  0%,
+  18% {
+    transform: rotate(0);
+  }
+  30%,
+  80% {
+    transform: rotate(62deg);
+  }
+  95%,
+  100% {
+    transform: rotate(0);
+  }
+}
+.runner {
+  position: relative;
+  width: 110px;
+  height: 64px;
+  margin: 0 auto 8px;
+}
+.runner i {
+  position: absolute;
+  bottom: 6px;
+  left: calc(10px + var(--i) * 20px);
+  width: 8px;
+  height: 40px;
+  background: var(--g);
+  border: 2px solid #111111;
+  transform-origin: 100% 100%;
+  animation: tip 1.6s infinite;
+  animation-delay: calc(var(--i) * 0.08s);
+}
+
+/* a wave someone else started is in your line */
+.danger {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + 64px);
+  transform: translateX(-50%);
+  max-width: 88%;
+  padding: 9px 16px;
+  background: #d62828;
+  color: #ffffff;
+  border: 3px solid #111111;
+  box-shadow: 4px 4px 0 #111111;
+  font: 400 16px/1.2 "Archivo Black", system-ui, sans-serif;
+  text-align: center;
+  pointer-events: none;
+  animation: shake 0.3s ease-in-out infinite alternate;
+}
+@keyframes shake {
+  to {
+    transform: translateX(-50%) rotate(-1.5deg);
+  }
+}
+
+/* Topple: a big square-ish poster button for thumbs, how many stand in your line under the word */
+.topple {
+  position: absolute;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: calc(max(18px, env(safe-area-inset-bottom)) + 6px);
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  border: 3px solid #111111;
+  background: #d62828;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font: 400 15px/1 "Archivo Black", system-ui, sans-serif;
+  box-shadow: 5px 5px 0 #111111;
+  touch-action: none;
+  z-index: 4;
+}
+.topple b {
+  font: 700 13px/1 Figtree, system-ui, sans-serif;
+  padding: 2px 8px;
+  background: #f1ece1;
+  color: #111111;
+}
+.topple[data-on] {
+  transform: translate(4px, 4px);
+  box-shadow: 1px 1px 0 #111111;
+}
+.topple[data-hot] {
+  background: #f2b705;
+  color: #111111;
+  animation: hot 0.4s ease-in-out infinite alternate;
+}
+@keyframes hot {
+  to {
+    transform: scale(1.06);
+  }
+}
+.topple:focus-visible {
+  outline: 3px solid #f2b705;
+  outline-offset: 2px;
+}
+@container (max-width: 640px) {
+  .topple {
+    width: 88px;
+    height: 88px;
+    font-size: 13px;
+  }
+  .coach {
+    font-size: 13px;
+    padding: 6px 12px;
+  }
+  .tip {
+    left: 12px;
+    bottom: 24px;
+    transform: none;
+    max-width: calc(100% - 130px);
+    white-space: normal;
+  }
+  .danger {
+    font-size: 14px;
+    top: calc(50% + 50px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero i,
+  .runner i,
+  .danger,
+  .topple[data-hot] {
+    animation: none;
+  }
+}

@@ -1004,6 +1004,33 @@ const nl: GuideSet = {
         ["Kan ik online met vrienden spelen?", "Ja. Kies Online en nodig vrienden uit met een link of code, of gebruik snel spelen. Ieder bestuurt één been van een duo op een eigen apparaat."],
       ],
     },
+    dominorush: {
+      intro:
+        "Domino Rush is een gratis io-spel voor 16 spelers in je browser, en iedereen speelt voor zichzelf. Je rent over een grote papieren vloer en zet bij elke stap een dominosteen achter je neer: je rij. Pakjes op de vloer vullen je hand. Gooi je rij om en een golf loopt erdoorheen vanaf het eind dat het dichtst bij je is; elke steen die valt is een punt voor jou. Een vallende steen gooit ook elke staande steen vlak ernaast om, ook die van anderen, en die punten zijn van jou, dus ren eerst door de rij van een tegenstander voor je omgooit. Maar loopt een golf die iemand anders begon je hele rij op terwijl je bij het eind staat, dan word je omvergegooid. Speel nu en je komt op een vloer waar al gespeeld wordt, of open een feestkamer en nodig vrienden uit. Geen klok, geen download en geen account nodig.",
+      howTo: [
+        "Stuur met de muis, de pijltjestoetsen of WASD. Op je telefoon sleep je ergens op de vloer en je rent die kant op.",
+        "Ren over pakjes om je hand te vullen. Elk pakje geeft vijf stenen en zolang je er hebt, zet je er bij elke stap een neer.",
+        "Gooi om met de spatiebalk, een klik of de grote knop Omgooien op je telefoon. Een golf loopt vanaf het dichtste eind door je rij en elke vallende steen is een punt. Je volgende steen begint een nieuwe rij.",
+        "Een vallende steen gooit elke staande steen vlak ernaast om, van wie die ook is. Ren door de rij van een tegenstander en gooi dan om: je golf springt naar zijn rij en elke steen van hem die valt is jouw punt.",
+        "Houd je rij in de gaten. Knippert je loper rood, dan loopt er een golf op die jij niet begon. Gooi meteen om: je eigen golf vanaf jouw eind beschermt je.",
+        "Bereikt de golf van een ander de nieuwste steen van je rij terwijl je ernaast staat, dan word je omvergegooid en zie je je eindkaart: punten, grootste val, beste plek en tijd.",
+      ],
+      tips: [
+        "Gooi vaak om als er andere lopers in de buurt zijn. Een lange rij is veel waard, maar ook een lange lont.",
+        "De beste punten zitten in andermans rijen. Zoek een lange rij in de buurt, ren erdoorheen en gooi om.",
+        "Houd je hand vol. Zonder stenen laat je geen rij achter en heb je niets om om te gooien.",
+        "Rijen die elkaar kruisen, vallen samen. Denk voor je door een lange rij rent na welke golf er het eerst bij kan zijn.",
+        "Een rode ring om je loper betekent gevaar. Meteen omgooien is bijna altijd het antwoord.",
+      ],
+      faq: [
+        ["Wat is Domino Rush?", "Domino Rush is een io-spel in de browser voor 16 spelers. Je legt al rennend een rij dominostenen en gooit die om voor punten, en een golf kan van jouw rij naar die van anderen springen."],
+        ["Speel je in teams?", "Nee. Iedereen speelt voor zichzelf. Hops vult de lege plekken onder gewone namen, zodat de vloer altijd vol is."],
+        ["Hoe lig ik eruit?", "Alleen door een golf die iemand anders begon. Loopt die je rij op tot de nieuwste steen terwijl je ernaast staat, dan word je omvergegooid. Eerst zelf omgooien beschermt je."],
+        ["Verlies ik mijn punten als ik omver word gegooid?", "Nee. Elke steen die voor jou viel, blijft op je score staan. Het spel stopt en je eindkaart toont je totaal."],
+        ["Hoe speel ik met vrienden?", "Kies Feestkamer, nodig vrienden uit met de link of code en kies hoeveel plekken voor mensen zijn. Jullie rennen allemaal op dezelfde vloer en Hops speelt de lege plekken."],
+        ["Is Domino Rush gratis?", "Ja. Het is gratis in de browser op telefoon, tablet en computer, zonder download of account. Log in om op het scorebord te komen."],
+      ],
+    },
     shadowtag: {
       intro:
         "Shadow Tag is een gratis io-tikspel voor 16 spelers, gewoon in je browser, en iedereen speelt voor zichzelf. De zon trekt over een schoolplein en elke speler werpt een schaduw van haar af: lang in de ochtend en bij zonsondergang, kort rond het middaguur en langer naarmate je groter bent. Leg je schaduw op een tegenstander en zijn gloed stroomt naar jou. Houd je een kleinere speler even helemaal in je schaduw, dan is hij af en is de helft van zijn gloed van jou. Boomschaduw is veilig en 's nachts kan niemand worden afgetikt. Speel meteen en je komt op een plein waar al gespeeld wordt, of open een feestruimte en nodig vrienden uit. Geen timer, geen download, geen account nodig.",

@@ -1005,6 +1005,33 @@ const sv: GuideSet = {
         ["Kan jag spela online med vänner?", "Ja. Välj Online och bjud in vänner med en länk eller kod, eller använd snabbmatch. Var och en styr ett ben i ett par på sin egen enhet."],
       ],
     },
+    dominorush: {
+      intro:
+        "Domino Rush är ett gratis io-spel för 16 spelare i webbläsaren, och alla spelar för sig själva. Du springer över ett stort pappersgolv och ställer en dominobricka bakom dig vid varje steg: din rad. Paket på golvet fyller på din hand. Välta din rad, så springer en våg genom den från änden närmast dig; varje bricka som faller är en poäng åt dig. En fallande bricka vältar också varje stående bricka alldeles intill, även andras, och de poängen är dina, så spring tvärs genom en motståndares rad innan du vältar. Men om en våg som någon annan startade klättrar upp för hela din rad medan du står vid dess ände blir du nedvält. Spela nu så hamnar du på ett golv där spelet redan är igång, eller öppna ett festrum och bjud in vänner. Ingen klocka, ingen nedladdning och ingen registrering.",
+      howTo: [
+        "Styr med musen, piltangenterna eller WASD. På mobilen drar du var som helst på golvet så springer du åt det hållet.",
+        "Spring över paket för att fylla handen. Varje paket ger fem brickor, och så länge du har några ställer du en vid varje steg.",
+        "Välta med mellanslag, ett klick eller den stora Välta-knappen på mobilen. En våg springer genom din rad från närmaste änden och varje fallande bricka ger en poäng. Nästa bricka börjar en ny rad.",
+        "En fallande bricka vältar varje stående bricka alldeles intill, vems den än är. Spring tvärs genom en motståndares rad och välta sedan: din våg hoppar över till hans rad och varje bricka av hans som faller blir din poäng.",
+        "Håll koll på din rad. När din löpare blinkar rött klättrar en våg du inte startade upp för den. Välta direkt: din egen våg från din ände skyddar dig.",
+        "Når någon annans våg den nyaste brickan i din rad medan du står bredvid blir du nedvält och ser ditt slutkort: poäng, största vältning, bästa placering och tid.",
+      ],
+      tips: [
+        "Välta ofta när andra löpare är i närheten. En lång rad är mycket värd men också en lång stubin.",
+        "De bästa poängen finns i andras rader. Hitta en lång rad i närheten, spring genom den och välta.",
+        "Håll handen full. Utan brickor lämnar du ingen rad och har inget att välta.",
+        "Rader som korsar varandra faller tillsammans. Innan du springer genom en lång rad, tänk på vems våg som kan hinna dit först.",
+        "En röd ring runt din löpare betyder fara. Att välta direkt är nästan alltid svaret.",
+      ],
+      faq: [
+        ["Vad är Domino Rush?", "Domino Rush är ett io-spel i webbläsaren för 16 spelare. Du lägger en rad dominobrickor medan du springer och vältar den för poäng, och en våg kan hoppa från din rad till andras."],
+        ["Spelar man i lag?", "Nej. Alla spelar för sig själva. Hops fyller tomma platser med vanliga namn, så golvet är alltid fullt."],
+        ["Hur åker jag ut?", "Bara genom en våg som någon annan startade. Klättrar den upp för din rad till den nyaste brickan medan du står bredvid blir du nedvält. Att välta din egen rad först skyddar dig."],
+        ["Förlorar jag mina poäng om jag blir nedvält?", "Nej. Varje bricka som föll åt dig står kvar i din poäng. Spelet tar slut och slutkortet visar din summa."],
+        ["Hur spelar jag med vänner?", "Välj Festrum, bjud in med länken eller koden och välj hur många platser som är för människor. Ni springer alla på samma golv och Hops spelar de tomma platserna."],
+        ["Är Domino Rush gratis?", "Ja. Det är gratis i webbläsaren på mobil, surfplatta och dator, utan nedladdning eller registrering. Logga in för att komma med på topplistan."],
+      ],
+    },
     shadowtag: {
       intro:
         "Shadow Tag är ett gratis io-kullespel för 16 spelare direkt i webbläsaren, och alla spelar för sig själva. Solen vandrar över en skolgård och varje spelare kastar en skugga bort från den: lång på morgonen och vid solnedgången, kort mitt på dagen och längre ju större du är. Lägg din skugga på en motståndare så flyter deras sken över till dig. Håll en mindre spelare helt i din skugga en stund så är de tagna, och hälften av deras sken blir ditt. Skuggan under träden är säker, och på natten kan ingen bli tagen. Spela direkt och hamna på en gård där leken redan är igång, eller öppna ett festrum och bjud in kompisar. Ingen tidsgräns, ingen nedladdning, inget konto.",

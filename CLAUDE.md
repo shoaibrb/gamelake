@@ -2055,6 +2055,34 @@ chalk-yellow line, Rubik self-hosted `/fonts/shadowtag.css`); own Cozy frame; mo
   renderer, esbuild, shot.py, a warm grade). Tests `/home/claude/tests/shadowtag/play.py pc|ph <locale>` (out/ on 8791), `net.py` (wrangler dev
   + pages dev: same yard, the table's motes), `full.py`.
 
+## Domino Rush (io domino game, 23 Nov 2026)
+`src/games/dominorush/` (id `dominorush`, /games/domino-rush/ in every language; ja ドミノラッシュ, ko 도미노 러시; genre `io`, in `IO_IDS`;
+`indexIn: ["en"]` like Shadow Tag). Built under Shoaib's rule for games that exist nowhere else; solo free-for-all (Shoaib, 23 Nov 2026). Look B
+"Bauhaus Blocks" of the canvas "Domino Rush: looks and screens" (mockup generator `/home/claude/dominomock/gen.py`): warm paper with a ruled
+grid, flat poster primaries, hard black shadows, black bar with a yellow line, Archivo Black (`/fonts/dominorush.css`, files shared with Two
+Truths); own Cozy frame.
+- `engine.ts` (pure, seeded, 60 Hz, shared with the table): 16 runners, a square floor ±`A` 1500 (`edgeAim`, the page steers your runner with
+  it too). While you hold dominoes, one stands behind you every `SPACING` 16 (a pool of `D_MAX` slots: dx/dy/da/dOwn/dState/dBy/dPrev/dNext,
+  free stack); packs (`P_BASE` 260, `PACK` 5, back after `P_BACK_S`) refill the hand (`START_HAND` 24). `topple` starts a wave at your newest
+  domino (`k.last`); each landing domino (`FALL_T`) knocks over its line neighbours and ANY standing domino within `CHAIN_R` (grid `CELL` 64),
+  so waves cross into other lines and every domino that falls scores for whoever started the wave. A hostile wave in your line sets `danger`
+  (red ring); reaching your newest domino while you're within `HEAD_R` knocks you out (shield `SHIELD_S` after launch; Hops leaves anyone
+  younger than `GRACE_S` alone). Lives (`gen`, `dGen`, `dByGen`, 23 Nov 2026): a respawn or a person taking over Hops' runner starts a new
+  life, so dominoes and waves of an earlier life never score for, warn or knock out the new one (a takeover used to inherit Hops' points and a
+  still-running wave). Bots `run`: topple on danger, after crossing prey, at a wanted length, cross long rival lines, else packs. Sims
+  `/home/claude/tools/dominorush/sim.ts` (~3–4 outs a minute), `naive.ts`, `plugsim.ts` (~17 KB/s a seat; positions are whole units).
+- Online like Shadow Tag (`live.ts` + live plugin `tables/src/plugins/dominorush.ts`, 30 Hz, `dropIn`, party rooms `friendsOnly` 2–16):
+  rows [x, y, ang×100, flags (1 alive, 2 danger, 4 out, 8 shield, look << 4), pts, hand, line]; dominoes as a change log of 4-tuples
+  [slot, owner << 2 | 0, x, y] stood / [slot, by << 2 | 1] falling / [slot, 2] cleared (whole floor on arrival, `full`), packs [slot, x, y];
+  inputs `{k:"a"}`, `{k:"t"}` topple, `back`, `full`, `look`. Your runner is predicted (predict.ts), packs you run over vanish at once (`pendP`).
+- Page: start card with 8 colours (`gl-dominorush-look`), Topple = Space / left click / the round button on touch screens (a second finger
+  too), the HUD's Points / Rank / Hand, Top scores, minimap, feed, coach line, the danger banner. End card: points, biggest topple (points a
+  wave scored, counted from the pts at its topple), top place, time. Board `dominorush-solo` = most points in a run. Test hooks `__rush()`,
+  `__rushOut()` (offline). Guide how-to-play-domino-rush (diagram kind `domino`, `DominoDiagram.tsx`); page guides in 12
+  (`/home/claude/tools/dominorush/guides.py`, `splice_guides.py`). Cover `/home/claude/tools/dominorush/cover/` (cover.ts staged with the real
+  renderer, esbuild, shot.py at 2×). Tests `/home/claude/tests/dominorush/play.py pc|ph <locale>` (out/ on 8791), `net.py` (wrangler dev +
+  pages dev: same floor, the table scores A's topple), `full.py`.
+
 ## Two-player / co-op hub (21 Nov 2026)
 `src/lib/twoPlayerGames.ts` + `TwoPlayerGamesView.tsx` (friends page styles): /2-player-games/ and one page per language on its market's term
 (tr iki-kisilik-oyunlar, pt jogos-cooperativos, es juegos-cooperativos, pl gry-dla-2-osob, de spiele-fuer-2, fr jeux-coop,
@@ -2067,7 +2095,7 @@ no question terms, so no guide).
 `src/lib/ioGames.ts` + `IoGamesView.tsx` (parkour page's layout, `io.module.css` mat-green hero): /io-games/ and one page per market whose
 term (tr io-oyunlari, pt jogos-io, es juegos-io, fr jeux-io, de io-spiele, it giochi-io, pl gry-io, nl io-games, sv io-spel, ja io-game,
 ko io-games; Ahrefs in the file's header), all 12 languages since 23 Nov 2026 (see the 900 rule); it still uses the partial-page
-helpers of the two-player hub (`partialMetadata`, `partialEntries`), which also cover a page in every language. Share set `io`. `IO_IDS` = the io games (Goo Squad, Kite Fight, Firefly Choir, Shadow Tag; 4 since 23 Nov 2026, so the release check WARNs: proposed to Shoaib as a category), `IO_MORE` = big online rooms under them. A new io game goes in `IO_IDS` and the `io` genre.
+helpers of the two-player hub (`partialMetadata`, `partialEntries`), which also cover a page in every language. Share set `io`. `IO_IDS` = the io games (Goo Squad, Kite Fight, Firefly Choir, Shadow Tag, Domino Rush; 4+ since 23 Nov 2026, so the release check WARNs; Shoaib approved making io a full category next, 23 Nov 2026), `IO_MORE` = big online rooms under them. A new io game goes in `IO_IDS` and the `io` genre.
 The hub owns each market's "io games" term; Goo Squad's own titles lead with its name (Shoaib, 23 Nov 2026: no competing pages).
 Offline runs on the boards (Shoaib, 23 Nov 2026: "leave it for now but add a check"): with no table server (downloaded game
 offline, embeds) Play falls back to Hops' room and the run still counts on `goosquad-solo` / `kitefight-solo` / `fireflychoir-solo`

@@ -792,8 +792,24 @@ export type ShadowDiagram = {
   chalk?: [number, number];
 };
 
+/**
+ * Domino Rush: a patch of the paper floor (400 × 240 by default) in the Bauhaus Blocks look. `lines`: a runner's line of dominoes
+ * along the points `pts` (one domino every 16), colour `look` 0–7; the first `fell` of them lie flat (knocked over by `by`, default
+ * the owner), `tip` = the next one is tipping. `runners` (`you` gets the dashed ring, `danger` the red ring), `packs`, `arrows`.
+ */
+export type DominoDiagram = {
+  kind: "domino";
+  w?: number;
+  h?: number;
+  lines: { pts: [number, number][]; look: number; fell?: number; by?: number; tip?: boolean }[];
+  runners: { x: number; y: number; ang: number; look: number; label?: string; you?: boolean; danger?: boolean }[];
+  packs?: [number, number][];
+  arrows?: [[number, number], [number, number]][];
+};
+
 export type DiagramSpec =
   | GooDiagram
+  | DominoDiagram
   | ShadowDiagram
   | KiteDiagram
   | FireflyDiagram

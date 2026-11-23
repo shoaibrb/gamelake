@@ -1006,6 +1006,33 @@ const de: GuideSet = {
         ["Kann ich online mit Freunden spielen?", "Ja. Wähle Online und lade Freunde mit Link oder Code ein, oder nutze das schnelle Spiel. Jede und jeder steuert ein Bein eines Paars am eigenen Gerät."],
       ],
     },
+    dominorush: {
+      intro:
+        "Domino Rush ist ein kostenloses io-Spiel für 16 Spieler direkt im Browser, und jeder spielt für sich. Du läufst über einen großen Papierboden und stellst bei jedem Schritt einen Dominostein hinter dir auf: deine Reihe. Päckchen auf dem Boden füllen deine Hand. Stoß deine Reihe um, und eine Welle läuft vom Ende, das dir am nächsten ist, durch sie hindurch; jeder fallende Stein ist ein Punkt für dich. Ein fallender Stein stößt auch jeden stehenden Stein in seiner Nähe um, auch die der anderen, und diese Punkte gehören dir, also lauf vor dem Umstoßen quer durch die Reihe eines Gegners. Läuft aber eine Welle, die jemand anderes gestartet hat, deine ganze Reihe hinauf, während du an ihrem Ende stehst, wirst du umgeworfen. Spiel jetzt und du landest auf einem Boden, auf dem schon gespielt wird, oder öffne einen Partyraum und lade Freunde ein. Kein Timer, kein Download, keine Anmeldung.",
+      howTo: [
+        "Steuere mit der Maus, den Pfeiltasten oder WASD. Am Handy ziehst du irgendwo auf dem Boden, und du läufst in diese Richtung.",
+        "Lauf über die Päckchen, um deine Hand zu füllen. Jedes bringt fünf Steine, und solange du welche hast, stellst du bei jedem Schritt einen auf.",
+        "Stoß um mit der Leertaste, einem Klick oder dem großen Umstoßen-Knopf am Handy. Eine Welle läuft vom nächsten Ende durch deine Reihe und jeder fallende Stein zählt einen Punkt. Dein nächster Stein beginnt eine neue Reihe.",
+        "Ein fallender Stein stößt jeden stehenden Stein direkt daneben um, egal wem er gehört. Lauf quer durch die Reihe eines Gegners und stoß dann um: Deine Welle springt in seine Reihe und jeder seiner fallenden Steine ist dein Punkt.",
+        "Behalte deine Reihe im Blick. Blinkt dein Läufer rot, läuft eine fremde Welle sie hinauf. Stoß sofort um: Deine eigene Welle von deinem Ende aus schützt dich.",
+        "Erreicht eine fremde Welle den neuesten Stein deiner Reihe, während du daneben stehst, wirst du umgeworfen und siehst deine Endkarte: Punkte, größter Sturz, bester Platz und Zeit.",
+      ],
+      tips: [
+        "Stoß oft um, wenn andere Läufer in der Nähe sind. Eine lange Reihe bringt viel, ist aber auch eine lange Lunte.",
+        "Die besten Punkte stecken in fremden Reihen. Such dir eine lange Reihe in der Nähe, lauf quer hindurch und stoß um.",
+        "Halte deine Hand voll. Ohne Steine legst du keine Reihe und hast nichts zum Umstoßen.",
+        "Reihen, die sich kreuzen, fallen zusammen. Bevor du durch eine lange Reihe läufst, überleg, wessen Welle sie zuerst erreichen könnte.",
+        "Ein roter Ring um deinen Läufer heißt Gefahr. Sofort umstoßen ist fast immer die Antwort.",
+      ],
+      faq: [
+        ["Was ist Domino Rush?", "Domino Rush ist ein Browser-io-Spiel für 16 Spieler. Du legst beim Laufen eine Reihe Dominosteine und stößt sie für Punkte um, und eine Welle kann von deiner Reihe in fremde überspringen."],
+        ["Spielt man in Teams?", "Nein. Jeder spielt für sich. Hops besetzt die freien Plätze unter gewöhnlichen Namen, so ist der Boden immer voll."],
+        ["Wie scheide ich aus?", "Nur durch eine fremde Welle. Läuft sie deine Reihe bis zum neuesten Stein hinauf, während du daneben stehst, wirst du umgeworfen. Vorher selbst umzustoßen schützt dich."],
+        ["Verliere ich meine Punkte, wenn ich umgeworfen werde?", "Nein. Jeder Stein, der für dich gefallen ist, bleibt auf deinem Konto. Die Runde endet und die Endkarte zeigt deine Summe."],
+        ["Wie spiele ich mit Freunden?", "Wähle Partyraum, lade Freunde mit dem Link oder Code ein und leg fest, wie viele Plätze für Menschen sind. Alle laufen auf demselben Boden, und Hops spielt die freien Plätze."],
+        ["Ist Domino Rush kostenlos?", "Ja. Es läuft kostenlos im Browser auf Handy, Tablet und Computer, ohne Download und ohne Anmeldung. Melde dich an, um auf die Bestenliste zu kommen."],
+      ],
+    },
     shadowtag: {
       intro:
         "Shadow Tag ist ein kostenloses io-Fangspiel für 16 Spieler direkt im Browser, und jeder spielt für sich. Die Sonne zieht über einen Schulhof, und jeder Spieler wirft einen Schatten von ihr weg: lang am Morgen und bei Sonnenuntergang, kurz am Mittag und länger, je größer du bist. Leg deinen Schatten auf einen Gegner, und sein Leuchten fließt zu dir. Hältst du einen kleineren Spieler einen Moment ganz in deinem Schatten, ist er abgeschlagen und die Hälfte seines Leuchtens gehört dir. Baumschatten ist sicher, und nachts kann niemand abgeschlagen werden. Spiel jetzt und du landest auf einem Hof, auf dem schon gespielt wird, oder öffne einen Partyraum und lade Freunde ein. Kein Timer, kein Download, keine Anmeldung.",

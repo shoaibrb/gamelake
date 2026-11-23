@@ -95,6 +95,9 @@
   "src/games/dominoes/strings.ts": [
    "dominoStrings"
   ],
+  "src/games/dominorush/strings.ts": [
+   "ALL"
+  ],
   "src/games/dotsandboxes/strings.ts": [
    "dbStrings"
   ],

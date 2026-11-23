@@ -1005,6 +1005,33 @@ const it: GuideSet = {
         ["Posso giocare online con gli amici?", "Sì. Scegli Online e invita gli amici con un link o un codice, oppure usa la partita rapida. Ognuno guida una gamba di una coppia dal proprio dispositivo."],
       ],
     },
+    dominorush: {
+      intro:
+        "Domino Rush è un gioco io gratis per 16 giocatori, nel browser, e ognuno gioca per sé. Corri su una grande pista di carta e a ogni passo lasci dietro di te una tessera del domino in piedi: la tua fila. I pacchi a terra ti riempiono la mano. Abbatti la tua fila e un'onda la percorre dal capo più vicino a te; ogni tessera che cade è un punto per te. Una tessera che cade abbatte anche ogni tessera in piedi lì vicino, anche quelle degli altri, e quei punti sono tuoi: attraversa la fila di un rivale prima di abbattere. Ma se un'onda partita da un altro risale tutta la tua fila mentre sei al suo capo, vieni abbattuto. Gioca subito ed entri in una pista già in corso, oppure apri una stanza festa e invita gli amici. Niente timer, niente download, niente registrazione.",
+      howTo: [
+        "Dirigi con il mouse, le frecce o WASD. Sul telefono trascina in un punto qualsiasi della pista e corri in quella direzione.",
+        "Passa sopra i pacchi per riempire la mano. Ogni pacco dà cinque tessere e, finché ne hai, ne lasci una in piedi a ogni passo.",
+        "Abbatti con Spazio, un clic o il grande pulsante Abbatti sul telefono. Un'onda percorre la tua fila dal capo più vicino e ogni tessera che cade vale un punto. La tessera successiva inizia una fila nuova.",
+        "Una tessera che cade abbatte ogni tessera in piedi accanto a lei, di chiunque sia. Attraversa la fila di un rivale, poi abbatti: la tua onda salta nella sua fila e ogni sua tessera che cade è un punto tuo.",
+        "Tieni d'occhio la tua fila. Quando il tuo corridore lampeggia di rosso, un'onda che non hai avviato tu la sta risalendo. Abbatti subito: la tua onda dal tuo capo ti protegge.",
+        "Se l'onda di un altro raggiunge la tessera più nuova della tua fila mentre le sei accanto, vieni abbattuto e vedi la scheda finale: punti, caduta più grande, miglior posto e tempo.",
+      ],
+      tips: [
+        "Abbatti spesso quando ci sono altri corridori vicino. Una fila lunga vale tanto, ma è anche una lunga miccia.",
+        "I punti migliori arrivano dalle file degli altri. Cerca una fila lunga vicina, attraversala e abbatti.",
+        "Tieni la mano piena. Senza tessere non lasci una fila e non hai niente da abbattere.",
+        "Le file che si incrociano cadono insieme. Prima di attraversare una fila lunga, pensa a quale onda potrebbe arrivarci prima.",
+        "Un anello rosso intorno al tuo corridore è pericolo. Abbattere subito è quasi sempre la risposta.",
+      ],
+      faq: [
+        ["Che cos'è Domino Rush?", "Domino Rush è un gioco io da browser per 16 giocatori. Lasci una fila di domino correndo e la abbatti per fare punti, e un'onda può saltare dalla tua fila a quelle degli altri."],
+        ["Si gioca a squadre?", "No. Ognuno gioca per sé. Hops occupa i posti liberi con nomi normali, così la pista è sempre piena."],
+        ["Come vengo eliminato?", "Solo da un'onda partita da un altro. Se risale la tua fila fino alla tessera più nuova mentre le sei accanto, vieni abbattuto. Abbattere prima la tua fila ti protegge."],
+        ["Perdo i punti se vengo abbattuto?", "No. Ogni tessera caduta per te resta nel tuo punteggio. La partita finisce e la scheda finale mostra il totale."],
+        ["Come gioco con gli amici?", "Scegli Stanza festa, invita con il link o il codice e scegli quanti posti sono per persone. Tutti correte sulla stessa pista e Hops gioca i posti liberi."],
+        ["Domino Rush è gratis?", "Sì. È gratis nel browser su telefono, tablet e computer, senza download né registrazione. Accedi per entrare in classifica."],
+      ],
+    },
     shadowtag: {
       intro:
         "Shadow Tag è un gioco io di acchiapparella gratis per 16 giocatori, direttamente nel browser, e ognuno gioca per sé. Il sole attraversa il cielo sopra il cortile di una scuola e ogni giocatore proietta un'ombra dalla parte opposta: lunga al mattino e al tramonto, corta a mezzogiorno e più lunga se sei più grande. Metti la tua ombra su un rivale e il suo splendore passa a te. Tieni un giocatore più piccolo tutto dentro la tua ombra per un momento e viene preso, e metà del suo splendore è tua. L'ombra degli alberi è sicura e di notte nessuno può essere preso. Gioca subito ed entri in un cortile già in movimento, oppure apri una stanza della festa e invita gli amici. Niente timer, niente download, niente registrazione.",

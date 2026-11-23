@@ -1009,6 +1009,33 @@ const en: GuideSet = {
         ["Can I play online with friends?", "Yes. Pick Online, invite friends with a link or code, or use Quick match. Each of you runs one leg of a pair on your own device."],
       ],
     },
+    dominorush: {
+      intro:
+        "Domino Rush is a free io game for 16 players, right in your browser, and every one of them plays for themselves. You run around a big paper floor and, with every step, stand a domino behind you: your line. Domino packs lying about fill your hand. Topple your line and a wave runs down it from the end nearest you; every domino that falls is a point for you. A falling domino also knocks over any domino standing close by, other people's too, and those points are yours, so run across a rival's line before you topple. But if a wave somebody else started runs all the way up your line while you're standing at its end, you're knocked over. Play now and you drop into a floor that is already going, or open a party room and invite friends. No timer, no download, no sign-up.",
+      howTo: [
+        "Steer with the mouse, the arrow keys or WASD. On a phone, drag anywhere on the floor and you run that way.",
+        "Run over the domino packs to fill your hand. Each pack gives five dominoes, and while you hold some you stand one behind you every step.",
+        "Topple with Space, a click or the big Topple button on a phone. A wave runs down your line from the end nearest you and every domino that falls scores a point. Your next domino starts a new line.",
+        "A falling domino knocks over any domino standing right next to it, whoever's it is. Lay your line across a rival's, then topple: your wave jumps into their line and every domino of theirs that falls is your point.",
+        "Watch your own line. When your runner flashes red, a wave you didn't start is running up it. Topple at once: your own wave from your end keeps you safe.",
+        "If a wave someone else started reaches the newest domino of your line while you're standing by it, you're knocked over and see your end card: your points, your biggest topple, your best place and your time.",
+      ],
+      tips: [
+        "Topple often when other runners are close. A long line is worth a lot, but it's also a long fuse.",
+        "The best points come from other people's lines. Look for a long line nearby, run straight across it, then topple.",
+        "Keep your hand full. With no dominoes in hand you leave no line behind you, so you have nothing to topple.",
+        "Lines that cross fall together. Before you run through a long line, think about whose wave could reach it first.",
+        "A red ring round your runner means danger. Toppling right away is almost always the answer.",
+      ],
+      faq: [
+        ["What is Domino Rush?", "Domino Rush is a browser io game for 16 players. You lay a line of dominoes as you run and topple it for points, and a wave can jump from your line into other people's."],
+        ["Are there teams?", "No. Everyone plays for themselves. Hops runs every seat nobody else is in, under ordinary names, so the floor is always full."],
+        ["How do I get knocked out?", "Only by a wave someone else started. If it runs up your line to its newest domino while you're standing next to it, you're knocked over. Toppling your own line first keeps you safe."],
+        ["Do I lose my points if I'm knocked over?", "No. Every domino that fell for you stays on your score. The run ends, and your end card shows your total."],
+        ["How do I play with friends?", "Pick Party room, invite friends with the link or code and choose how many seats are for people. Everyone runs on the same floor and Hops plays the empty places."],
+        ["Is Domino Rush free?", "Yes. It's free in the browser on phones, tablets and computers, with no download and no sign-up. Sign in to put your points on the leaderboard."],
+      ],
+    },
     shadowtag: {
       intro:
         "Shadow Tag is a free io game of tag for 16 players, right in your browser, and every one of them is playing for themselves. The sun crosses the sky over an asphalt schoolyard, and every player casts a shadow away from it: long in the morning and at sunset, short at noon, and longer the bigger you are. Lay your shadow on a rival and their glow flows into you. Hold all of a smaller player inside your shadow for a moment and they are tagged out, and half of their glow is yours. Tree shade is safe, and at night nobody can be tagged. Play now and you drop straight into a yard that is already going, or open a party room and invite friends. No timer, no download, no sign-up.",

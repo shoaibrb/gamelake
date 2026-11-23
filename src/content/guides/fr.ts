@@ -1006,6 +1006,33 @@ const fr: GuideSet = {
         ["Peut-on jouer en ligne entre amis ?", "Oui. Choisis En ligne, invite tes amis avec un lien ou un code, ou lance une partie rapide. Chacun dirige une jambe d'un duo sur son appareil."],
       ],
     },
+    dominorush: {
+      intro:
+        "Domino Rush est un jeu io gratuit pour 16 joueurs, directement dans ton navigateur, et chacun joue pour soi. Tu cours sur une grande piste de papier et, à chaque pas, tu poses un domino debout derrière toi : ta ligne. Les paquets par terre remplissent ta main. Renverse ta ligne et une vague la parcourt depuis le bout le plus proche de toi ; chaque domino qui tombe te rapporte un point. Un domino qui tombe renverse aussi tous ceux qui sont debout tout près, même ceux des autres, et ces points sont à toi : croise la ligne d'un rival avant de renverser. Mais si une vague lancée par quelqu'un d'autre remonte toute ta ligne pendant que tu es à son bout, tu es renversé. Joue maintenant pour arriver sur une piste déjà animée, ou ouvre une salle de fête et invite tes amis. Pas de chrono, pas de téléchargement, pas d'inscription.",
+      howTo: [
+        "Dirige avec la souris, les flèches ou ZQSD/WASD. Sur mobile, glisse n'importe où sur la piste et tu cours dans cette direction.",
+        "Passe sur les paquets pour remplir ta main. Chaque paquet donne cinq dominos et, tant que tu en as, tu en poses un debout à chaque pas.",
+        "Renverse avec Espace, un clic ou le gros bouton Renverser sur mobile. Une vague parcourt ta ligne depuis le bout le plus proche et chaque domino qui tombe rapporte un point. Ton domino suivant commence une nouvelle ligne.",
+        "Un domino qui tombe renverse tout domino debout juste à côté, à qui qu'il soit. Croise la ligne d'un rival puis renverse : ta vague saute dans sa ligne et chacun de ses dominos qui tombe est un point pour toi.",
+        "Surveille ta ligne. Quand ton coureur clignote en rouge, une vague que tu n'as pas lancée la remonte. Renverse tout de suite : ta propre vague depuis ton bout te protège.",
+        "Si la vague d'un autre atteint le domino le plus récent de ta ligne pendant que tu es à côté, tu es renversé et tu vois ta carte de fin : points, plus grosse chute, meilleur rang et temps.",
+      ],
+      tips: [
+        "Renverse souvent quand d'autres coureurs sont près. Une longue ligne rapporte gros, mais c'est aussi une longue mèche.",
+        "Les meilleurs points viennent des lignes des autres. Cherche une longue ligne près de toi, traverse-la, puis renverse.",
+        "Garde ta main pleine. Sans dominos, tu ne laisses pas de ligne et tu n'as rien à renverser.",
+        "Les lignes qui se croisent tombent ensemble. Avant de traverser une longue ligne, pense à la vague qui pourrait l'atteindre en premier.",
+        "Un anneau rouge autour de ton coureur, c'est le danger. Renverser tout de suite est presque toujours la réponse.",
+      ],
+      faq: [
+        ["C'est quoi, Domino Rush ?", "Domino Rush est un jeu io de navigateur pour 16 joueurs. Tu poses une ligne de dominos en courant et tu la renverses pour marquer, et une vague peut sauter de ta ligne dans celles des autres."],
+        ["Joue-t-on en équipes ?", "Non. Chacun joue pour soi. Hops occupe les places libres sous des noms ordinaires, donc la piste est toujours pleine."],
+        ["Comment est-on éliminé ?", "Seulement par une vague lancée par quelqu'un d'autre. Si elle remonte ta ligne jusqu'à son domino le plus récent pendant que tu es à côté, tu es renversé. Renverser ta ligne d'abord te protège."],
+        ["Je perds mes points si je suis renversé ?", "Non. Chaque domino tombé pour toi reste dans ton score. La partie s'arrête et ta carte de fin montre ton total."],
+        ["Comment jouer avec des amis ?", "Choisis Salle de fête, invite tes amis avec le lien ou le code et choisis combien de places sont pour des personnes. Tout le monde court sur la même piste et Hops joue les places libres."],
+        ["Domino Rush est-il gratuit ?", "Oui. Il est gratuit dans le navigateur sur téléphone, tablette et ordinateur, sans téléchargement ni inscription. Connecte-toi pour entrer au classement."],
+      ],
+    },
     shadowtag: {
       intro:
         "Shadow Tag est un jeu io de chat gratuit pour 16 joueurs, directement dans ton navigateur, et chacun joue pour soi. Le soleil traverse le ciel au-dessus d'une cour de récré et chaque joueur projette une ombre à l'opposé : longue le matin et au coucher, courte à midi, et plus longue quand on est plus grand. Pose ton ombre sur un rival et son éclat passe chez toi. Garde un joueur plus petit tout entier dans ton ombre un instant et il est attrapé, la moitié de son éclat est à toi. L'ombre des arbres protège, et la nuit personne ne peut être attrapé. Joue maintenant pour arriver dans une cour déjà animée, ou ouvre une salle de fête et invite tes amis. Pas de chrono, pas de téléchargement, pas d'inscription.",

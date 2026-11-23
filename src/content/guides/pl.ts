@@ -1006,6 +1006,33 @@ const pl: GuideSet = {
         ["Czy mogę grać online ze znajomymi?", "Tak. Wybierz Online i zaproś znajomych linkiem lub kodem albo użyj szybkiej gry. Każde z was prowadzi jedną nogę pary na swoim urządzeniu."],
       ],
     },
+    dominorush: {
+      intro:
+        "Domino Rush to darmowa gra io dla 16 graczy w przeglądarce, w której każdy gra na siebie. Biegasz po wielkiej papierowej planszy i z każdym krokiem stawiasz za sobą kostkę domina: to twój rząd. Paczki na ziemi uzupełniają twoją rękę. Przewróć swój rząd, a fala przebiegnie przez niego od końca najbliższego tobie; każda przewrócona kostka to punkt dla ciebie. Padająca kostka przewraca też każdą stojącą kostkę obok, także cudze, i te punkty są twoje, więc przed przewróceniem przetnij rząd rywala. Ale jeśli fala, którą zaczął ktoś inny, przejdzie cały twój rząd, gdy stoisz przy jego końcu, zostajesz przewrócony. Graj od razu i dołącz do trwającej planszy albo otwórz pokój imprezowy i zaproś znajomych. Bez limitu czasu, bez pobierania i bez rejestracji.",
+      howTo: [
+        "Steruj myszką, strzałkami albo WASD. Na telefonie przeciągnij palcem w dowolnym miejscu planszy, a pobiegniesz w tę stronę.",
+        "Przebiegaj przez paczki, żeby uzupełnić rękę. Każda daje pięć kostek, a dopóki je masz, z każdym krokiem stawiasz jedną.",
+        "Przewracaj spacją, kliknięciem albo dużym przyciskiem Przewróć na telefonie. Fala biegnie przez twój rząd od najbliższego końca, a każda przewrócona kostka to punkt. Następna kostka zaczyna nowy rząd.",
+        "Padająca kostka przewraca każdą stojącą kostkę tuż obok, niezależnie od tego, czyja jest. Przetnij rząd rywala, a potem przewróć: twoja fala przeskoczy do jego rzędu, a każda jego kostka to twój punkt.",
+        "Pilnuj swojego rzędu. Gdy twój biegacz miga na czerwono, wspina się po nim fala, której nie zacząłeś. Przewróć od razu: twoja własna fala od twojego końca cię chroni.",
+        "Jeśli cudza fala dojdzie do najnowszej kostki twojego rzędu, gdy stoisz obok, zostajesz przewrócony i widzisz kartę końcową: punkty, największe przewrócenie, najlepsze miejsce i czas.",
+      ],
+      tips: [
+        "Przewracaj często, gdy w pobliżu są inni biegacze. Długi rząd jest dużo wart, ale to też długi lont.",
+        "Najlepsze punkty dają cudze rzędy. Znajdź długi rząd w pobliżu, przetnij go i przewróć.",
+        "Trzymaj pełną rękę. Bez kostek nie zostawiasz rzędu i nie masz czego przewrócić.",
+        "Krzyżujące się rzędy padają razem. Zanim przetniesz długi rząd, pomyśl, czyja fala może do niego dotrzeć pierwsza.",
+        "Czerwony pierścień wokół twojego biegacza oznacza niebezpieczeństwo. Przewrócenie od razu to prawie zawsze dobra odpowiedź.",
+      ],
+      faq: [
+        ["Czym jest Domino Rush?", "Domino Rush to gra io w przeglądarce dla 16 graczy. Biegnąc, układasz rząd domina i przewracasz go dla punktów, a fala może przeskoczyć z twojego rzędu do cudzych."],
+        ["Czy gra się w drużynach?", "Nie. Każdy gra na siebie. Wolne miejsca zajmuje Hops pod zwykłymi imionami, więc plansza jest zawsze pełna."],
+        ["Jak odpadam?", "Tylko przez falę, którą zaczął ktoś inny. Jeśli dojdzie po twoim rzędzie do najnowszej kostki, gdy stoisz obok, zostajesz przewrócony. Wcześniejsze przewrócenie własnego rzędu cię chroni."],
+        ["Czy tracę punkty, gdy zostanę przewrócony?", "Nie. Każda kostka przewrócona dla ciebie zostaje na twoim koncie. Gra się kończy, a karta końcowa pokazuje wynik."],
+        ["Jak grać ze znajomymi?", "Wybierz Pokój imprezowy, zaproś znajomych linkiem albo kodem i wybierz, ile miejsc jest dla ludzi. Wszyscy biegacie po tej samej planszy, a wolne miejsca gra Hops."],
+        ["Czy Domino Rush jest darmowe?", "Tak. Działa za darmo w przeglądarce na telefonie, tablecie i komputerze, bez pobierania i rejestracji. Zaloguj się, żeby trafić do rankingu."],
+      ],
+    },
     shadowtag: {
       intro:
         "Shadow Tag to darmowa gra io w berka dla 16 graczy, prosto w przeglądarce, i każdy gra tu na siebie. Słońce przesuwa się nad szkolnym boiskiem, a każdy gracz rzuca cień w przeciwną stronę: długi rano i o zachodzie, krótki w południe i tym dłuższy, im jesteś większy. Rzuć cień na rywala, a jego blask popłynie do ciebie. Przytrzymaj mniejszego gracza całego w swoim cieniu przez chwilę, a zostanie złapany i połowa jego blasku jest twoja. Cień drzew jest bezpieczny, a w nocy nikogo nie można złapać. Zagraj od razu i wpadnij na boisko, na którym już trwa gra, albo otwórz pokój imprezowy i zaproś znajomych. Bez limitu czasu, bez pobierania i bez rejestracji.",

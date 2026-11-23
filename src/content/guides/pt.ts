@@ -1006,6 +1006,33 @@ const pt: GuideSet = {
         ["Dá para jogar online com amigos?", "Sim. Escolha Online e convide amigos com um link ou código, ou use a partida rápida. Cada um controla uma perna de uma dupla no próprio aparelho."],
       ],
     },
+    dominorush: {
+      intro:
+        "Domino Rush é um jogo io grátis para 16 jogadores, direto no navegador, e cada um joga por si. Você corre por uma grande pista de papel e, a cada passo, deixa uma peça de dominó em pé atrás de você: sua fila. Os pacotes no chão enchem sua mão. Derrube sua fila e uma onda corre por ela a partir da ponta mais perto de você; cada peça que cai é um ponto seu. Uma peça caindo também derruba qualquer peça em pé ali perto, inclusive as dos outros, e esses pontos são seus, então cruze a fila de um rival antes de derrubar. Mas se uma onda que outro começou subir toda a sua fila enquanto você está na ponta dela, você é derrubado. Jogue agora e caia numa pista que já está rolando, ou abra uma sala de festa e chame os amigos. Sem cronômetro, sem download e sem cadastro.",
+      howTo: [
+        "Guie com o mouse, as setas ou WASD. No celular, arraste em qualquer ponto da pista e você corre para lá.",
+        "Passe pelos pacotes para encher a mão. Cada pacote dá cinco peças e, enquanto tiver peças, você deixa uma em pé a cada passo.",
+        "Derrube com Espaço, um clique ou o botão grande Derrubar no celular. Uma onda corre pela sua fila a partir da ponta mais perto e cada peça que cai vale um ponto. A próxima peça começa uma fila nova.",
+        "Uma peça caindo derruba qualquer peça em pé logo ao lado, seja de quem for. Cruze a fila de um rival e depois derrube: sua onda pula para a fila dele e cada peça dele que cai é ponto seu.",
+        "Fique de olho na sua fila. Quando seu corredor pisca em vermelho, uma onda que não foi você que começou está subindo por ela. Derrube na hora: sua própria onda a partir da sua ponta te protege.",
+        "Se a onda de outro chegar à peça mais nova da sua fila enquanto você está do lado, você é derrubado e vê o cartão final: pontos, maior derrubada, melhor posição e tempo.",
+      ],
+      tips: [
+        "Derrube sempre que houver corredores por perto. Uma fila longa vale muito, mas é também um pavio longo.",
+        "Os melhores pontos vêm das filas dos outros. Procure uma fila longa por perto, cruze e derrube.",
+        "Mantenha a mão cheia. Sem peças você não deixa fila e não tem nada para derrubar.",
+        "Filas que se cruzam caem juntas. Antes de atravessar uma fila longa, pense em qual onda pode chegar primeiro.",
+        "Um anel vermelho em volta do seu corredor é perigo. Derrubar na hora quase sempre resolve.",
+      ],
+      faq: [
+        ["O que é Domino Rush?", "Domino Rush é um jogo io de navegador para 16 jogadores. Você monta uma fila de dominó correndo e derruba para fazer pontos, e uma onda pode pular da sua fila para a dos outros."],
+        ["Joga-se em equipe?", "Não. Cada um joga por si. O Hops ocupa os lugares vazios com nomes comuns, então a pista está sempre cheia."],
+        ["Como sou eliminado?", "Só por uma onda que outro começou. Se ela subir sua fila até a peça mais nova enquanto você está do lado, você é derrubado. Derrubar sua fila antes te protege."],
+        ["Perco os pontos se for derrubado?", "Não. Cada peça que caiu para você fica no seu placar. A partida acaba e o cartão final mostra o total."],
+        ["Como jogo com amigos?", "Escolha Sala de festa, convide com o link ou o código e escolha quantos lugares são para pessoas. Todo mundo corre na mesma pista e o Hops joga nos lugares vazios."],
+        ["Domino Rush é grátis?", "Sim. É grátis no navegador do celular, do tablet e do computador, sem download e sem cadastro. Entre na sua conta para aparecer no ranking."],
+      ],
+    },
     shadowtag: {
       intro:
         "Shadow Tag é um jogo io de pega-pega grátis para 16 jogadores, direto no navegador, e cada um joga por si. O sol cruza o céu sobre o pátio de uma escola e cada jogador faz sombra para o lado oposto: longa de manhã e no pôr do sol, curta ao meio-dia e maior quanto maior você for. Ponha sua sombra em cima de um rival e o brilho dele passa para você. Cubra inteiro um jogador menor por um instante e ele é pego, e metade do brilho dele é sua. A sombra das árvores é segura, e à noite ninguém pode ser pego. Jogue agora e caia num pátio que já está rolando, ou abra uma sala de festa e chame os amigos. Sem cronômetro, sem download e sem cadastro.",

@@ -122,6 +122,7 @@ export const GAME_INDEX: Record<string, { c: Category; n: readonly string[] }> =
   "kitefight": { c: "arcade", n: ["Kite Fight","Kite Fight","Kite Fight","Kite Fight","Kite Fight","Kite Fight","Kite Fight","Kite Fight","Kite Fight","Kite Fight","カイトファイト","카이트 파이트"] },
   "fireflychoir": { c: "arcade", n: ["Firefly Choir","Firefly Choir","Firefly Choir","Firefly Choir","Firefly Choir","Firefly Choir","Firefly Choir","Firefly Choir","Firefly Choir","Firefly Choir","ホタル合唱団","반딧불 합창단"] },
   "shadowtag": { c: "arcade", n: ["Shadow Tag","Shadow Tag","Shadow Tag","Shadow Tag","Shadow Tag","Shadow Tag","Shadow Tag","Shadow Tag","Shadow Tag","Shadow Tag","シャドウタグ","섀도 태그"] },
+  "dominorush": { c: "arcade", n: ["Domino Rush","Domino Rush","Domino Rush","Domino Rush","Domino Rush","Domino Rush","Domino Rush","Domino Rush","Domino Rush","Domino Rush","ドミノラッシュ","도미노 러시"] },
   "threelegged": { c: "arcade", n: ["Three-Legged Dash","Carrera a tres piernas","Corrida de três pernas","Üç Ayaklı Koşu","Course à trois jambes","Dreibeinlauf","Bieg na trzech nogach","Corsa a tre gambe","Driebeenrace","Trebensrace","二人三脚ダッシュ","2인3각 달리기"] },
   "seesaw": { c: "couples", n: ["Seesaw","Balancín","Gangorra","Tahterevalli","Bascule","Wippe","Huśtawka","Altalena","Wipwap","Gungbräda","シーソーゲーム","시소 게임"] },
   "duet": { c: "couples", n: ["Duet Rhythm","Ritmo a Dúo","Ritmo a Dois","Düet Ritmi","Rythme en Duo","Duett-Rhythmus","Rytm w Duecie","Ritmo in Duo","Duet Ritme","Duettrytm","デュエット・リズム","듀엣 리듬"] },

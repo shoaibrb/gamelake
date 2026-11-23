@@ -2654,6 +2654,32 @@ export const games: Game[] = [
     },
   },
   {
+    // Built under Shoaib's rule for games that exist nowhere else (23 Nov 2026): no io game lays and topples lines of dominoes.
+    // The name stays Domino Rush in the Latin-script languages (ja ドミノラッシュ, ko 도미노 러시); indexed in English only (the
+    // no-thin-translations rule): the other languages' pages are for players.
+    id: "dominorush",
+    art: "dominorush",
+    category: "arcade",
+    original: true,
+    indexIn: ["en"],
+    name: { en: "Domino Rush", es: "Domino Rush", pt: "Domino Rush", tr: "Domino Rush", fr: "Domino Rush", de: "Domino Rush", it: "Domino Rush", pl: "Domino Rush", nl: "Domino Rush", sv: "Domino Rush", ja: "ドミノラッシュ", ko: "도미노 러시" },
+    slug: { en: "domino-rush", es: "domino-rush", pt: "domino-rush", tr: "domino-rush", fr: "domino-rush", de: "domino-rush", it: "domino-rush", pl: "domino-rush", nl: "domino-rush", sv: "domino-rush", ja: "domino-rush", ko: "domino-rush" },
+    blurb: {
+      en: "An io game for 16, every one for themselves: lay a line of dominoes as you run, topple it for points, and run across rivals' lines first so your wave knocks theirs down too.",
+      es: "Un juego io para 16, cada uno a lo suyo: deja una fila de dominó al correr, tírala para sumar puntos y cruza antes las filas rivales para que tu ola también las derribe.",
+      pt: "Um jogo io para 16, cada um por si: monte uma fila de dominó enquanto corre, derrube para fazer pontos e cruze antes as filas rivais para sua onda derrubar as delas também.",
+      tr: "16 kişilik, herkesin kendi başına oynadığı bir io oyunu: koşarken domino sırası diz, puan için devir ve önce rakiplerin sırasının üstünden geç ki dalgan onlarınkini de devirsin.",
+      fr: "Un jeu io pour 16, chacun pour soi : pose une ligne de dominos en courant, renverse-la pour marquer et croise d'abord les lignes rivales pour que ta vague les fasse tomber aussi.",
+      de: "Ein io-Spiel für 16, jeder für sich: Leg beim Laufen eine Reihe Dominosteine, stoß sie für Punkte um und lauf vorher quer durch fremde Reihen, damit deine Welle sie mit umwirft.",
+      it: "Un gioco io per 16, ognuno per sé: lascia una fila di tessere del domino mentre corri, abbattila per fare punti e incrocia prima le file dei rivali perché la tua onda abbatta anche quelle.",
+      pl: "Gra io dla 16 osób, każdy na siebie: biegnąc, stawiaj rząd domina, przewracaj go dla punktów i najpierw przetnij rzędy rywali, żeby twoja fala zwaliła też ich.",
+      nl: "Een io-game voor 16, ieder voor zich: zet al rennend een rij dominostenen, gooi hem om voor punten en ren eerst door de rijen van anderen zodat je golf die ook omgooit.",
+      sv: "Ett io-spel för 16, alla mot alla: ställ en rad dominobrickor medan du springer, välta den för poäng och spring först tvärs över andras rader så att din våg fäller dem också.",
+      ja: "16人で遊ぶ、全員がライバルのioゲーム。走りながらドミノを並べ、倒してポイントに。先にライバルの列を横切っておけば、波が相手の列も倒します。",
+      ko: "16명이 각자 플레이하는 io 게임: 달리며 도미노 줄을 세우고 쓰러뜨려 점수를 얻어요. 먼저 상대 줄을 가로지르면 물결이 상대 줄까지 쓰러뜨려요.",
+    },
+  },
+  {
     // Ahrefs 21 Nov 2026: US "three legged race" 1.0K KD 0 (+ "3 legged race" 700, "three-legged race" 200), JP "二人三脚" 1.6K KD 0.
     // Under 900 (they keep a plain name and slug): KR 2인3각 200, DE dreibeinlauf 100, ES/MX/BR/FR/IT/PL/NL/SE/TR about 0.
     id: "threelegged",
