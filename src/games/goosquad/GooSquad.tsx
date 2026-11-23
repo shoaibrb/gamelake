@@ -16,7 +16,7 @@ import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
 import { No3d } from "../shared/No3d";
-import { CS, N, newGame, respawn, SEATS, SPEED, SQUADS, step, STEP, takeChanges, takeEvents, TURN, WW, type Ev, type Game } from "./engine";
+import { CS, N, newGame, respawn, SEATS, SPEED, SQUADS, step, STEP, takeChanges, takeEvents, TURN, WW, GHOST_S, type Ev, type Game } from "./engine";
 import { LIVE_HZ, type BlobRow, type GooSnap } from "./live";
 import { botNames } from "./names";
 import { cellOf, Renderer, TEAMS, type VBlob } from "./render";
@@ -36,7 +36,12 @@ import s from "./goosquad.module.css";
 type Mode = "solo" | "public" | "online";
 type Phase = "menu" | "finding" | "play";
 type Snap = { at: number; rows: BlobRow[] };
-type Me = { x: number; y: number; ang: number; on: boolean; hist: { x: number; y: number }[] };
+/** Your own blob online: predicted here. `hist` = where it was and when (to match the table's rows), `cx/cy` = correction still to
+ *  ease in, `cell` = the square it's on, `frozen` = when a splat was foreseen here (0 = none). */
+type Me = { x: number; y: number; ang: number; on: boolean; hist: { x: number; y: number; t: number }[]; cx: number; cy: number; cell: number; frozen: number };
+const freshMe = (): Me => ({ x: 0, y: 0, ang: 0, on: false, hist: [], cx: 0, cy: 0, cell: -1, frozen: 0 });
+/** How long a foreseen splat waits for the table to agree before it's taken back (ms). */
+const GUESS_MS = 700;
 
 const FONTS = "/fonts/boardroom.css";
 const BEST = "gl-goosquad-best";
@@ -92,7 +97,11 @@ export function GooSquad({ locale }: { locale: Locale }) {
   // online
   const netOwner = useRef(new Int8Array(N * N).fill(-1));
   const snaps = useRef<Snap[]>([]);
-  const me = useRef<Me>({ x: 0, y: 0, ang: 0, on: false, hist: [] });
+  const me = useRef<Me>(freshMe());
+  /** Splats foreseen on this page (blob → when): shown at once, the table's own event for them later says nothing new. */
+  const guess = useRef<Map<number, number>>(new Map());
+  /** How far behind your prediction the table's rows run (ms), learnt as they come. */
+  const lag = useRef(140);
   const sent = useRef({ a: 9, at: 0 });
   const haveMat = useRef(false);
   const shownRef = useRef<VBlob[]>([]);
@@ -225,6 +234,15 @@ export function GooSquad({ locale }: { locale: Locale }) {
           }
           if (e.k === "stitch" && (e.a === meId || e.b === meId || e.a === mate) && play) toast(x.fStitch(labelOf(e.a), labelOf(e.b)));
         } else if (e.k === "kill" || e.k === "self") {
+          // already shown when this page saw it coming
+          const g0 = guess.current.get(e.v);
+          if (g0 !== undefined && !("guess" in e)) {
+            guess.current.delete(e.v);
+            if (performance.now() - g0 < 2000) {
+              if (e.k === "kill" && e.by === ME.current) run.current.kills++;
+              continue;
+            }
+          }
           const p = pos(e.v);
           r?.pop(p.x, p.y - 30, x.splat, "#24584b");
           if (!play) continue;
@@ -235,7 +253,7 @@ export function GooSquad({ locale }: { locale: Locale }) {
             say("nervous", x.hopsSplat);
             toast(e.k === "self" ? x.fSelfYou : x.fKilledYou(labelOf(e.by)));
           } else if (e.k === "kill" && e.by === meId) {
-            run.current.kills++;
+            if (!("guess" in e)) run.current.kills++;
             gooSfx.hit();
             haptic(30);
             toast(x.fKill(x.you, labelOf(e.v)));
@@ -312,31 +330,42 @@ export function GooSquad({ locale }: { locale: Locale }) {
     ME.current = seatRef.current;
     if (row) {
       const alive = !!(row[3] & 1);
+      const tNow = performance.now();
+      if (m.frozen && alive && tNow - m.frozen > GUESS_MS) {
+        // the splat we saw coming didn't happen on the table (a line that had just closed): carry on from the table's spot
+        m.frozen = 0;
+        m.on = false;
+        guess.current.delete(seatRef.current);
+      }
       if (!alive || !m.on || Math.hypot(row[0] - m.x, row[1] - m.y) > 140) {
-        m.x = row[0];
-        m.y = row[1];
-        m.ang = row[2] / 100;
-        m.on = alive;
-        m.hist = [];
-      } else {
+        if (!(m.frozen && alive)) {
+          m.x = row[0];
+          m.y = row[1];
+          m.ang = row[2] / 100;
+          m.on = alive;
+          m.hist = [];
+          m.cx = m.cy = 0;
+          m.cell = -1;
+          if (!alive) m.frozen = 0;
+        }
+      } else if (!m.frozen) {
+        // the table's row is where this page had the blob a little while ago: find that moment by place AND time (a line that
+        // crosses itself passes the same spot twice), then ease the difference in over the next frames
         let best = -1;
-        let bd = 1e9;
+        let bd = 1e18;
         m.hist.forEach((h, i) => {
-          const dd = (h.x - row[0]) ** 2 + (h.y - row[1]) ** 2;
+          const age = tNow - h.t;
+          const dd = (h.x - row[0]) ** 2 + (h.y - row[1]) ** 2 + 0.09 * (age - lag.current) ** 2;
           if (dd < bd) {
             bd = dd;
             best = i;
           }
         });
         if (best >= 0) {
-          const ex = (row[0] - m.hist[best].x) * 0.25;
-          const ey = (row[1] - m.hist[best].y) * 0.25;
-          m.x += ex;
-          m.y += ey;
-          for (const h of m.hist) {
-            h.x += ex;
-            h.y += ey;
-          }
+          const h = m.hist[best];
+          lag.current = clamp(lag.current * 0.9 + (tNow - h.t) * 0.1, 40, 600);
+          m.cx = (row[0] - h.x) * 0.5;
+          m.cy = (row[1] - h.y) * 0.5;
         }
       }
     }
@@ -375,7 +404,8 @@ export function GooSquad({ locale }: { locale: Locale }) {
     haveMat.current = false;
     setMatReady(false);
     snaps.current = [];
-    me.current = { x: 0, y: 0, ang: 0, on: false, hist: [] };
+    me.current = freshMe();
+    guess.current.clear();
     ME.current = -1;
     netOwner.current.fill(-1);
     ren.current?.bind(netOwner.current);
@@ -638,6 +668,39 @@ export function GooSquad({ locale }: { locale: Locale }) {
       if (m && Math.hypot(m.x, m.y) > 12) return Math.atan2(m.y, m.x);
       return null;
     };
+    /** Online: your blob just moved onto square k. What the table will decide a moment later is shown now: crossing your own
+     *  line (not its last 6 squares, like the engine) splats you; touching a rival's line splats them. Each guess is taken back
+     *  if the table hasn't agreed within GUESS_MS. Lines come from the renderer's paths (what the player sees). */
+    const foresee = (meId: number, k: number, team: number) => {
+      const own = netOwner.current;
+      if (own[k] === team) return;
+      const r = ren.current;
+      if (!r) return;
+      const t0 = performance.now();
+      const at = (pt: [number, number]) => cellOf(pt[0], pt[1]) === k;
+      const mine = r.paths[meId];
+      if (mine?.length) {
+        // walk back past the newest 6 squares of the line
+        let len = 0;
+        for (let i = mine.length - 1; i > 0; i--) {
+          len += Math.hypot(mine[i][0] - mine[i - 1][0], mine[i][1] - mine[i - 1][1]);
+          if (len > CS * 6 && at(mine[i - 1])) {
+            me.current.frozen = t0;
+            guess.current.set(meId, t0);
+            onEvents([{ k: "self", v: meId, guess: 1 } as Ev], () => ({ x: me.current.x, y: me.current.y, team }));
+            return;
+          }
+        }
+      }
+      for (const b of vis) {
+        if (!b.alive || b.team === team || b.shield > 0 || guess.current.has(b.id)) continue;
+        const path = r.paths[b.id];
+        if (path?.length && path.some(at)) {
+          guess.current.set(b.id, t0);
+          onEvents([{ k: "kill", v: b.id, by: meId, guess: 1 } as Ev], () => ({ x: b.x, y: b.y, team: b.team }));
+        }
+      }
+    };
     const frame = (now: number) => {
       raf = requestAnimationFrame(frame);
       const raw = (now - last) / 1000;
@@ -721,7 +784,12 @@ export function GooSquad({ locale }: { locale: Locale }) {
           const q = b.rows[j];
           const p0 = pa.rows[j] ?? q;
           const v = vis[j];
-          const alive = !!(q[3] & 1);
+          // a splat shows the moment its snapshot arrives (not 110 ms later), or when this page saw it coming
+          const newest = sn[sn.length - 1].rows[j] ?? q;
+          const g0 = guess.current.get(j);
+          const guessed = g0 !== undefined && now - g0 < GUESS_MS && !!(newest[3] & 1);
+          if (g0 !== undefined && !guessed && now - g0 >= GUESS_MS) guess.current.delete(j);
+          const alive = !!(q[3] & 1) && !!(newest[3] & 1) && !guessed;
           const jump = Math.hypot(q[0] - p0[0], q[1] - p0[1]) > 60 || !(p0[3] & 1);
           v.alive = alive;
           v.out = !!(q[3] & 4);
@@ -738,18 +806,45 @@ export function GooSquad({ locale }: { locale: Locale }) {
           v.label = labelOf(j);
           if (j === meId && alive) {
             const m = me.current;
-            if (m.on) {
+            if (m.on && !m.frozen) {
               const want = aim.current ?? m.ang;
               const da = ((want - m.ang + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
               m.ang += clamp(da, -TURN * dt, TURN * dt);
-              m.x = clamp(m.x + Math.cos(m.ang) * SPEED * dt, CS * 1.5, WW - CS * 1.5);
-              m.y = clamp(m.y + Math.sin(m.ang) * SPEED * dt, CS * 1.5, WW - CS * 1.5);
-              m.hist.push({ x: m.x, y: m.y });
-              if (m.hist.length > 60) m.hist.shift();
+              // the table's correction, a little each frame (never a jump)
+              const ease = 1 - Math.exp(-dt * 10);
+              const sx = m.cx * ease;
+              const sy = m.cy * ease;
+              m.cx -= sx;
+              m.cy -= sy;
+              for (const h of m.hist) {
+                h.x += sx;
+                h.y += sy;
+              }
+              const sub = Math.ceil((SPEED * dt) / (CS * 0.4));
+              for (let st = 0; st < sub && !m.frozen; st++) {
+                m.x = clamp(m.x + (Math.cos(m.ang) * SPEED * dt) / sub + sx / sub, CS * 1.5, WW - CS * 1.5);
+                m.y = clamp(m.y + (Math.sin(m.ang) * SPEED * dt) / sub + sy / sub, CS * 1.5, WW - CS * 1.5);
+                const kc = cellOf(m.x, m.y);
+                if (kc !== m.cell) {
+                  m.cell = kc;
+                  foresee(j, kc, v.team);
+                }
+              }
+              m.hist.push({ x: m.x, y: m.y, t: now });
+              if (m.hist.length > 90) m.hist.shift();
+            }
+            if (m.on) {
               v.x = m.x;
               v.y = m.y;
               v.ang = m.ang;
               v.trailing = v.trailing || own[cellOf(m.x, m.y)] !== v.team;
+            }
+            if (m.frozen) {
+              v.alive = false;
+              v.trailing = false;
+              v.gx = m.x;
+              v.gy = m.y;
+              v.ghost = GHOST_S;
             }
           }
         }

@@ -637,7 +637,7 @@ export function OnlineOverlay({
           </>
         ) : (
           <>
-            <h2 className={o.title} data-ol="title">{table.hopsTook ? t.hopsTookTitle : table.waitedOut ? t.nobodyYet : phase === "joining" ? t.joining : t.looking}</h2>
+            <h2 className={o.title} data-ol="title">{table.hopsTook ? t.hopsTookTitle : table.waitedOut ? t.nobodyYet : phase === "joining" ? t.joining : table.creating ? t.creating : t.looking}</h2>
             {table.hopsTook && (
               <p className={ms.endBody}>
                 <HopsBadge size={22} /> {t.hopSits}

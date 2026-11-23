@@ -26,6 +26,8 @@ export type OnlineStrings = {
   /** × on the online card: back to playing Hops. */
   close: string;
   joining: string;
+  /** Your own new table is being set up (Play a friend / a party room): not "looking for a player". */
+  creating: string;
   you: string;
   yourTurn: string;
   theirTurn: (name: string) => string;
@@ -198,6 +200,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     close: "Back to playing Hops",
     cancel: "Cancel",
     joining: "Joining the table…",
+    creating: "Setting up your table…",
     you: "You",
     yourTurn: "Your turn",
     theirTurn: (n) => `${n}'s turn`,
@@ -339,6 +342,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     close: "Volver a jugar con Hops",
     cancel: "Cancelar",
     joining: "Entrando a la mesa…",
+    creating: "Preparando tu mesa…",
     you: "Tú",
     yourTurn: "Tu turno",
     theirTurn: (n) => `Turno de ${n}`,
@@ -480,6 +484,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     close: "Voltar a jogar com o Hops",
     cancel: "Cancelar",
     joining: "Entrando na mesa…",
+    creating: "Preparando sua mesa…",
     you: "Você",
     yourTurn: "Sua vez",
     theirTurn: (n) => `Vez de ${n}`,
@@ -621,6 +626,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     close: "Hops'la oynamaya dön",
     cancel: "Vazgeç",
     joining: "Masaya katılınıyor…",
+    creating: "Masan hazırlanıyor…",
     you: "Sen",
     yourTurn: "Sıra sende",
     theirTurn: (n) => `Sıra ${n} adlı oyuncuda`,
@@ -762,6 +768,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     close: "Revenir à Hops",
     cancel: "Annuler",
     joining: "Connexion à la table…",
+    creating: "Préparation de ta table…",
     you: "Vous",
     yourTurn: "À vous",
     theirTurn: (n) => `Au tour de ${n}`,
@@ -903,6 +910,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     close: "Zurück zu Hops",
     cancel: "Abbrechen",
     joining: "Verbinde mit dem Tisch…",
+    creating: "Dein Tisch wird vorbereitet…",
     you: "Du",
     yourTurn: "Du bist dran",
     theirTurn: (n) => `${n} ist dran`,
@@ -1044,6 +1052,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     close: "Torna a giocare con Hops",
     cancel: "Annulla",
     joining: "Ti unisci al tavolo…",
+    creating: "Preparo il tuo tavolo…",
     you: "Tu",
     yourTurn: "Tocca a te",
     theirTurn: (n) => `Tocca a ${n}`,
@@ -1185,6 +1194,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     close: "Graj z Hopsem",
     cancel: "Anuluj",
     joining: "Dołączanie do stołu…",
+    creating: "Przygotowuję twój stół…",
     you: "Ty",
     yourTurn: "Twój ruch",
     theirTurn: (n) => `Ruch: ${n}`,
@@ -1326,6 +1336,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     close: "Terug naar spelen tegen Hops",
     cancel: "Annuleren",
     joining: "Aan tafel gaan…",
+    creating: "Je tafel wordt klaargezet…",
     you: "Jij",
     yourTurn: "Jouw beurt",
     theirTurn: (n) => `${n} is aan de beurt`,
@@ -1467,6 +1478,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     close: "Tillbaka till att spela mot Hops",
     cancel: "Avbryt",
     joining: "Går med i bordet…",
+    creating: "Ditt bord förbereds…",
     you: "Du",
     yourTurn: "Din tur",
     theirTurn: (n) => `${n} har turen`,
@@ -1608,6 +1620,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     close: "Hopsと遊ぶ",
     cancel: "キャンセル",
     joining: "テーブルに参加中…",
+    creating: "テーブルを準備中…",
     you: "あなた",
     yourTurn: "あなたの番",
     theirTurn: (n) => `${n}の番`,
@@ -1749,6 +1762,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     close: "홉스와 계속 플레이",
     cancel: "취소",
     joining: "테이블에 참가하는 중…",
+    creating: "테이블을 준비하는 중…",
     you: "나",
     yourTurn: "내 차례",
     theirTurn: (n) => `${n}의 차례`,

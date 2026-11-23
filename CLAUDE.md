@@ -705,6 +705,8 @@ Online play (57 games in `TABLE_GAMES`, Nov 14 2026: turn games, races, score ra
 `tables/` (Durable Objects, bound to Pages as TABLE and LOBBY; site side in `functions/rt/`). The same Worker's cron
 (every 15 min, `tables/wrangler.toml`) sends the daily-puzzle push reminders (`server/push.ts` → `sendDueReminders`; there is no GitHub job any more; the last run is in D1 `settings` key `push_last`). A failed send never uses up the day (`fails` column), the page re-registers its subscription on every visit (`syncPush`) and the service worker handles `pushsubscriptionchange`. Shared messages: `src/games/shared/tableProtocol.ts`;
 client hook `useTable`, UI `Online.tsx`, strings `onlineStrings.ts`. See `tables/README.md` to add a game.
+The waiting card says "Setting up your table…" (`creating`, `table.creating`) while your own new table is being made (Play a friend,
+party rooms); "Looking for a player…" only shows for Quick match (23 Nov 2026, Shoaib).
 Drop-in tables (`GameMeta.dropIn`, Goo Squad): a running live round takes newcomers into Hops' seats and gives leavers' seats back
 to Hops; public rooms via POST /rt/room (see Goo Squad).
 Hops in seats (17 Nov 2026, Shoaib): the "Hops fills empty seats" switch shows only where Hops can really play (`hopsCanFill`):
@@ -1645,6 +1647,12 @@ io게임 2.5K + 땅따먹기 2.1K; the titles in gameSeo lead with each market's
   usual: accounts with 3 online games). Public rooms are strangers, so emotes only, like quick match. A person dropping in shows
   "{name} joined the room" / "… your new partner!" in the feed (`joined`, `mateJoined`). The dock stops pointer events so a tap on it
   never steers. Test `/home/claude/tests/goo/talk.py`.
+  Smooth online play (23 Nov 2026, Shoaib: "jittery, jerks then a delayed splat over trails"): the table's row is matched to
+  your predicted path by place AND time (`hist` carries times, `lag` is learnt; nearest-place alone picked the wrong moment where a
+  line crosses itself) and the difference eases in over frames (`cx/cy`), never a jump. Splats are foreseen on the page (`foresee`:
+  crossing your own line past its newest 6 squares, or touching a rival's line, read from the renderer's paths): shown at once, the
+  table's own event then says nothing new (`guess`), and a guess the table hasn't agreed to within `GUESS_MS` 700 is taken back.
+  Others' splats show from the newest snapshot, not 110 ms later. Test `/home/claude/tests/goo/jit2.py`.
   Test `/home/claude/tests/goo/drop.py` / `drop2.py` (wrangler dev + pages dev: A and B land in one room as partners, B leaves,
   an empty room closes and the next Play opens a new one).
 - Tests: `/home/claude/tools/goo/plugsim.ts` (10 min of a room through the plugin: tick time, KB/s), `/home/claude/tests/goo/play.py pc|ph`

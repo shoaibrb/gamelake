@@ -112,6 +112,8 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
   const retryTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const waitTimer = useRef<ReturnType<typeof setInterval> | null>(null);
   const quick = useRef(false);
+  /** Our own new table is being made (Play a friend): the card says so instead of "looking for a player". */
+  const [making, setMaking] = useState(false);
   const cb = useRef({ onNoOpponent, onEmote, onReply, onLive });
   cb.current = { onNoOpponent, onEmote, onReply, onLive };
 
@@ -249,6 +251,7 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
       setProblem(null);
       setWaitedOut(false);
       setPhase("searching");
+      setMaking(path === "new");
       try {
         const r = await rt<{ code: string; host?: boolean }>(path, { game, locale, size, ...(options ? { options } : {}), ...(realOnly ? { wait: LONG_WAIT_S } : {}) });
         quick.current = path === "match";
@@ -466,6 +469,7 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
     hopsTook,
     playHopsInstead,
     isQuick: quick.current,
+    creating: making && phase === "searching",
     inviteUrl,
     asked,
     /** The table's code, to read out or type in instead of sending the link. */
