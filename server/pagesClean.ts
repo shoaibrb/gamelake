@@ -35,7 +35,8 @@ export async function cleanPages(db: D1Database, token?: string, account?: strin
       .bind(JSON.stringify({ at: now, ...v }), now)
       .run();
   try {
-    await save(await run(token, account || ACCOUNT));
+    // a token pasted into the dashboard can carry a newline or spaces, which fetch refuses ("Invalid header value")
+    await save(await run(token.trim(), (account || ACCOUNT).trim()));
   } catch (e) {
     await save({ error: String((e as Error)?.message ?? e).slice(0, 300), left: 1 });
   }
