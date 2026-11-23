@@ -695,7 +695,8 @@ Guides: how-to-play-toepen (nl toepen-regels), how-to-play-oh-hell (sv plump-reg
 ## Geography games (Nov 2026)
 Flag Quiz (`src/games/flags/`): levels of 10 (8 to clear), kinds Flags / Capitals / Europe capitals (`kind`, data
 `data/capitals.json` with aliases; variant pages `flags-capitals`, `flags-capitals-europe`), Daily = outline in 6 tries (`DAILY_ORDER` frozen).
-Map Quiz (`src/games/mapquiz/`): 9 region maps (`scripts/mapquiz/build.mjs`) plus home-country packs (`scripts/mapquiz/packs.mjs`
+Map Quiz (`src/games/mapquiz/`): the map is picked from one dropdown above the prompt (`.regions`, a native select; 23 Nov 2026,
+Shoaib: the chip row ran off both edges), 9 region maps (`scripts/mapquiz/build.mjs`) plus home-country packs (`scripts/mapquiz/packs.mjs`
 from Natural Earth admin-1, names checked in `scripts/mapquiz/pack-names.json`; each pack is a variant page `mapquiz-<pack>`, and the
 page language's own pack comes right after World in the chips). Both games share `src/games/shared/useTypingView.ts` for typing on phones.
 
@@ -1064,6 +1065,14 @@ the game inside `.wrap` (display: contents) in GameBody. The box is there at the
 game arrives): the cover blurred, its tile, the name, a bar from `useLoadProgress({ game, all: true })` and the first How to play line.
 It hides itself (CSS `:has` + a MutationObserver) the moment the game puts anything on the page, so games drawn on the server never show
 it, and the card fades in after 0.3 s so quick games never flash it.
+Skeleton light and empty boxes (23 Nov 2026, Shoaib: "like Poki, light phasing diagonally until the page loads"; "sometimes only the
+title shows, then the game pops up"): a soft diagonal light sweeps across the loading box from the first paint (`.sweep`), and game
+thumbnails (`.thumb`, `.rowThumb` marked `data-thumb`) shimmer until their picture is in (`thumbScript` in earlyTap.ts, one capturing
+load/error listener in <head>, sets `data-in`). 21 games render nothing on the server until the browser deals them (a seed, the saved
+level: 2048, the patience games, Mahjong, Word Guess, Crossword, the couples decks …): their placeholder carries `data-gl-wait`, so the
+loading card stays up over it instead of an empty dark box. A new game that has to wait for the browser returns
+`<div data-gl-wait="" style={{ minHeight }} />`, never a bare div. While the card is up and no game root (`data-gl-game`) is on the page,
+the player's round full-screen switch and its 24 px top room are hidden.
 
 ## Pinball "Starlit Observatory" (22 Nov 2026)
 Shoaib picked A of the canvas "Pinball: own frame" (https://claude.ai/artifact/BtPsHjMNYJhG78jab7RY3Z). Room frame (GameShell `room` with

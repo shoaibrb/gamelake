@@ -468,7 +468,7 @@ export function Battleship({ locale }: { locale: Locale }) {
     sfx.flag();
   };
 
-  if (!mine || !theirs) return <div style={{ minHeight: 520 }} />;
+  if (!mine || !theirs) return <div data-gl-wait="" style={{ minHeight: 520 }} />;
 
   const W = Math.max(260, size.w);
   // full screen: the grids grow into the room (the page keeps its old caps)

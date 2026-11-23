@@ -447,7 +447,7 @@ export function FreeCell({ locale }: { locale: Locale }) {
     [play],
   );
 
-  if (!state) return <div style={{ minHeight: 520 }} />;
+  if (!state) return <div data-gl-wait="" style={{ minHeight: 520 }} />;
 
   const modes = [
     { id: "easy", label: c.easy },

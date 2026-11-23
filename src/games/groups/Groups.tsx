@@ -311,7 +311,7 @@ export function Groups({ locale }: { locale: Locale }) {
     wasCounting.current = counting;
   }, [counting, race, view?.status, say, o.go]);
 
-  if (!puzzle) return <div style={{ minHeight: 520 }} />;
+  if (!puzzle) return <div data-gl-wait="" style={{ minHeight: 520 }} />;
 
   const groupsById = new Map((race ? raceGroups : puzzle.groups).map((g) => [g.id, g]));
   const foundGroups = solved.map((id) => groupsById.get(id)).filter((g): g is Group => !!g);

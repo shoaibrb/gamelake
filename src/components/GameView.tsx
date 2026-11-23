@@ -321,7 +321,7 @@ export function GameView({ locale, game, variant }: { locale: Locale; game: Game
             </h2>
             {next.map((g) => (
               <Link key={g.id} href={gameHref(locale, g)} className={s.row} data-game={g.id}>
-                <span className={s.rowThumb}>
+                <span className={s.rowThumb} data-thumb="">
                   <GameArt art={g.art} alt={coverAlt(locale, g.name[locale])} />
                 </span>
                 <span>

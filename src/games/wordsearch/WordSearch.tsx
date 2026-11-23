@@ -429,7 +429,7 @@ export function WordSearch({ locale, variant }: { locale: Locale; variant?: WsVa
   }, [combo, score]);
 
   // full screen: shrink the whole game to fit when it is a little taller than the screen
-  if (!puzzle) return <div style={{ minHeight: 480 }} />;
+  if (!puzzle) return <div data-gl-wait="" style={{ minHeight: 480 }} />;
   const size = puzzle.size;
 
   /* ---------- geometry ---------- */

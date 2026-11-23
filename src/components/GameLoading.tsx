@@ -27,7 +27,10 @@ const LOADING: Record<Locale, string> = {
  * game) and one How to play line. It sits after the game in `.loadWrap` (display: contents): as soon as the game puts
  * anything on the page, CSS (`:has`) hides it, and on older browsers the effect below does. Games drawn on the server
  * (most of them) never show it; the 3D games, drawn only in the browser, show it on a first visit. The card itself fades
- * in after a moment, so a game that comes quickly never flashes it.
+ * in after a moment, so a game that comes quickly never flashes it. A game that has nothing to draw until the browser has
+ * dealt it (a seed, the saved level: 2048, Solitaire, Word Guess …) renders a `data-gl-wait` placeholder on the server; the
+ * card stays up over it (23 Nov 2026: those pages showed an empty box until the game popped in). From the first paint a
+ * light sweeps across the box (the skeleton look, Shoaib 23 Nov 2026), under the card.
  */
 export function GameLoading({ id, locale, name, cover, alt, tip }: { id: string; locale: Locale; name: string; cover: string | null; alt: string; tip?: string }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -38,7 +41,8 @@ export function GameLoading({ id, locale, name, cover, alt, tip }: { id: string;
     const box = me?.parentElement;
     if (!me || !box) return;
     const check = () => {
-      for (const el of Array.from(box.children)) if (el !== me && !(el instanceof HTMLScriptElement) && !(el instanceof HTMLTemplateElement)) return true;
+      for (const el of Array.from(box.children))
+        if (el !== me && !(el instanceof HTMLScriptElement) && !(el instanceof HTMLTemplateElement) && !el.hasAttribute("data-gl-wait")) return true;
       return false;
     };
     if (check()) return setDone(true);
@@ -56,6 +60,7 @@ export function GameLoading({ id, locale, name, cover, alt, tip }: { id: string;
   return (
     <div ref={ref} className={s.load} role="status" aria-live="polite" data-game-loading>
       {cover && <div className={s.bg} style={{ backgroundImage: `url(${cover})` }} aria-hidden />}
+      <div className={s.sweep} aria-hidden />
       <div className={s.card}>
         {cover ? <img className={s.tile} src={cover} alt={alt} width={120} height={120} decoding="async" /> : null}
         <div className={s.name}>{name}</div>

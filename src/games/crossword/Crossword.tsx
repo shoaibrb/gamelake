@@ -332,7 +332,7 @@ export function Crossword({ locale, xmas = false, val = false }: { locale: Local
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  if (!puzzle) return <div style={{ minHeight: 480 }} />;
+  if (!puzzle) return <div data-gl-wait="" style={{ minHeight: 480 }} />;
 
   const centerOf = (i: number) => {
     const el = cells.current[i];

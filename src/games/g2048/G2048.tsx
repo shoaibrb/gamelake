@@ -445,7 +445,7 @@ export function G2048({ locale }: { locale: Locale }) {
   // Menu lays the start card over the game; ✕ / Escape go back to it (Shoaib, 22 Nov 2026)
   const peek = useMenuPeek(phase === "play", toMenu);
 
-  if (!state) return <div style={{ minHeight: 520 }} />;
+  if (!state) return <div data-gl-wait="" style={{ minHeight: 520 }} />;
 
   const boardPx = Math.floor(Math.max(200, Math.min(size.w, size.h, 560)));
   const gap = Math.round(boardPx * (state.n === 5 ? 0.022 : 0.028));

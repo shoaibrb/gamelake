@@ -544,14 +544,6 @@ export function MapQuiz({ locale, region: fixedRegion }: { locale: Locale; regio
 
   // phones while typing: the map and box fill what the keyboard leaves (shared helper, same as Flag Quiz)
   const cardRef = useRef<HTMLDivElement>(null);
-  // keep the chosen region's chip in view (scrolls only the chip row, never the page)
-  const chipsRef = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const row = chipsRef.current;
-    const chip = row?.querySelector<HTMLElement>('[aria-pressed="true"]');
-    if (!row || !chip) return;
-    row.scrollTo({ left: chip.offsetLeft - (row.clientWidth - chip.offsetWidth) / 2, behavior: "smooth" });
-  }, [region, size.w]);
   const vv = useTypingView(focus, phone, inputRef, cardRef, "gl-mq-typing");
   const typingView = !!vv;
   useEffect(() => {
@@ -609,22 +601,29 @@ export function MapQuiz({ locale, region: fixedRegion }: { locale: Locale; regio
     >
       <div ref={wrap} className={s.wrap}>
         {!daily && !fixedRegion && (
-          <div ref={chipsRef} className={s.regions} role="group" aria-label={t.pickRegion}>
-            {chipOrder(locale).map((r) => (
-              <button
-                key={r}
-                type="button"
-                className={s.region}
-                aria-pressed={r === region}
-                onClick={() => {
-                  store("gl-mapquiz-region", r);
-                  begin(mode, r);
-                }}
-              >
-                {t.regions[r]}
-              </button>
-            ))}
-          </div>
+          // one dropdown instead of a row of chips (Shoaib, 23 Nov 2026: the chip row ran off both edges): the
+          // native select, so phones open their own picker
+          <label className={s.regions}>
+            <span className={s.regionsLabel}>{t.pickRegion}</span>
+            <select
+              className={s.regionSelect}
+              value={region}
+              onChange={(e) => {
+                const r = e.target.value as Region;
+                store("gl-mapquiz-region", r);
+                begin(mode, r);
+              }}
+            >
+              {chipOrder(locale).map((r) => (
+                <option key={r} value={r}>
+                  {t.regions[r]}
+                </option>
+              ))}
+            </select>
+            <svg className={s.regionChev} viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 9l6 6 6-6" />
+            </svg>
+          </label>
         )}
         <div
           ref={cardRef}

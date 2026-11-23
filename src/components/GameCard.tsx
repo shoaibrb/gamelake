@@ -29,7 +29,7 @@ export function GameCard({
 }) {
   return (
     <IntentLink href={variant ? variantHref(locale, variant) : gameHref(locale, game)} className={s.card} data-game={game.id}>
-      <div className={s.thumb}>
+      <div className={s.thumb} data-thumb="">
         {variantCoverUrl(variant) ? (
           // eslint-disable-next-line @next/next/no-img-element -- static export
           <img src={variantCoverUrl(variant)!} alt={coverAlt(locale, variant!.name[locale])} width={720} height={720} loading="lazy" decoding="async" style={{ display: "block", width: "100%", height: "100%", objectFit: "cover" }} />

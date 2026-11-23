@@ -287,7 +287,7 @@ export function Scramble({ locale, xmas = false }: { locale: Locale; xmas?: bool
     return () => window.removeEventListener("keydown", on);
   }, []);
 
-  if (!puzzle || !states.length) return <div style={{ minHeight: 520 }} />;
+  if (!puzzle || !states.length) return <div data-gl-wait="" style={{ minHeight: 520 }} />;
 
   const letters = puzzle.scrambles[cur];
   const st = states[cur];

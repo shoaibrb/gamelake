@@ -575,7 +575,7 @@ export function Maze({ locale }: { locale: Locale }) {
   // Menu lays the start card over the game; ✕ / Escape go back to it (Shoaib, 22 Nov 2026)
   const peek = useMenuPeek(phase === "play", toMenu);
 
-  if (!maze) return <div style={{ minHeight: 520 }} />;
+  if (!maze) return <div data-gl-wait="" style={{ minHeight: 520 }} />;
 
   const raceOk = onlineMode(table, embedded, "race", o.race).length > 0;
   const hideBoard = race && (counting || table.phase !== "live");

@@ -583,7 +583,7 @@ export function Pyramid({ locale }: { locale: Locale }) {
     return m;
   }, [state, sel, mode]);
 
-  if (!state) return <div style={{ minHeight: 520 }} />;
+  if (!state) return <div data-gl-wait="" style={{ minHeight: 520 }} />;
 
   const modes = [
     { id: "easy", label: c.easy },

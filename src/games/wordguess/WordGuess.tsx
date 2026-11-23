@@ -868,7 +868,7 @@ export function WordGuess({ locale }: { locale: Locale }) {
   // Menu lays the start card over the game; ✕ / Escape go back to it (Shoaib, 22 Nov 2026)
   const peek = useMenuPeek(phase === "play", toMenu);
 
-  if (!answers || (!answer && !race)) return <div style={{ minHeight: 640 }} />;
+  if (!answers || (!answer && !race)) return <div data-gl-wait="" style={{ minHeight: 640 }} />;
 
   const keys = keyStates(rows.slice(0, shown));
   const W = Math.max(280, size.w);

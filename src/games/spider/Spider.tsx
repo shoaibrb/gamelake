@@ -397,7 +397,7 @@ export function Spider({ locale, suits }: { locale: Locale; suits?: 1 | 4 }) {
     [state, commit],
   );
 
-  if (!state) return <div style={{ minHeight: 520 }} />;
+  if (!state) return <div data-gl-wait="" style={{ minHeight: 520 }} />;
 
   const modes = suits
     ? [

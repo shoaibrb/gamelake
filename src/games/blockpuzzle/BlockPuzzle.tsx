@@ -687,7 +687,7 @@ export function BlockPuzzle({ locale }: { locale: Locale }) {
     return { kind, ok, cells, clears, color: piece.color };
   }, [state, ghost, dragSlot, sel, cursor, lesson]);
 
-  if (!state) return <div style={{ minHeight: 560 }} />;
+  if (!state) return <div data-gl-wait="" style={{ minHeight: 560 }} />;
 
   const W = Math.max(260, size.w);
   const phone = W < 560;

@@ -19,7 +19,7 @@ export function CoupleGame({ id, locale }: { id: string; locale: Locale }) {
       live = false;
     };
   }, [id]);
-  if (!meta || !items) return <div style={{ minHeight: 320 }} aria-busy="true" />;
+  if (!meta || !items) return <div data-gl-wait="" style={{ minHeight: 320 }} aria-busy="true" />;
   if (meta.kind === "match") return <CoupleMatch locale={locale} meta={meta} items={items} />;
   return meta.kind === "guess" ? <CoupleGuess locale={locale} meta={meta} items={items} /> : <CoupleTalk locale={locale} meta={meta} items={items} />;
 }

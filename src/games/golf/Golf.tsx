@@ -568,7 +568,7 @@ export function Golf({ locale }: { locale: Locale }) {
     return m;
   }, [state, mode, playing]);
 
-  if (!state || !round) return <div style={{ minHeight: 520 }} />;
+  if (!state || !round) return <div data-gl-wait="" style={{ minHeight: 520 }} />;
 
   const modes = [
     { id: "easy", label: c.easy },

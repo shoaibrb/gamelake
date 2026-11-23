@@ -465,7 +465,7 @@ export function WordQuad({ locale }: { locale: Locale }) {
     say("think", text);
   };
 
-  if (!answers || !words.length) return <div style={{ minHeight: 640 }} />;
+  if (!answers || !words.length) return <div data-gl-wait="" style={{ minHeight: 640 }} />;
 
   // ---- layout ----------------------------------------------------------------------------------------
   const W = Math.max(280, size.w);

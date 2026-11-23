@@ -429,7 +429,7 @@ export function Mahjong({ locale, xmas = false }: { locale: Locale; xmas?: boole
   // Menu lays the start card over the game; ✕ / Escape go back to it (Shoaib, 22 Nov 2026)
   const peek = useMenuPeek(phase === "play", toMenu);
 
-  if (!state || !geo) return <div style={{ minHeight: 520 }} />;
+  if (!state || !geo) return <div data-gl-wait="" style={{ minHeight: 520 }} />;
 
   const showBlocked = mode === "easy";
   const left = remaining(state);

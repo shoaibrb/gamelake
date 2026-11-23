@@ -17,36 +17,70 @@
   -webkit-user-select: text;
   user-select: text;
 }
+/* the map picker: one parchment pill with the map's name and a chevron (the native select underneath opens the
+   phone's own picker) */
 .regions {
   position: relative;
+  align-self: center;
   display: flex;
-  gap: 6px;
-  width: 100%;
-  overflow-x: auto;
-  padding: 2px 6px 4px;
+  width: fit-content;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100% - 12px);
+  min-height: 40px;
+  margin: 2px auto 0;
+  padding: 0 36px 0 14px;
   box-sizing: border-box;
-  scrollbar-width: none;
-  justify-content: safe center;
-}
-.regions::-webkit-scrollbar {
-  display: none;
-}
-.region {
-  flex: none;
-  min-height: 36px;
-  padding: 6px 12px;
-  border: 0;
   border-radius: 999px;
-  background: rgba(246, 234, 210, 0.92);
+  background: rgba(246, 234, 210, 0.94);
   color: #3b2a1a;
-  box-shadow: inset 0 0 0 1px #9c8a66;
-  font: 700 14px/1.2 var(--font-sans);
+  box-shadow: inset 0 0 0 1px #9c8a66, 0 2px 6px rgba(0, 0, 0, 0.25);
   cursor: pointer;
-  touch-action: manipulation;
 }
-.region[aria-pressed="true"] {
-  background: #d1a24a;
+.regions:focus-within {
+  outline: 2px solid #d1a24a;
+  outline-offset: 2px;
+}
+.regionsLabel {
+  flex: none;
+  font: 700 11px/1 var(--font-sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #7a6440;
+}
+.regionSelect {
+  min-width: 0;
+  max-width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: 700 15px/1.2 var(--font-sans);
+  padding: 9px 0;
+  cursor: pointer;
+  text-overflow: ellipsis;
+}
+.regionSelect:focus {
+  outline: none;
+}
+.regionSelect option {
   color: #2b1e12;
+  background: #f6ead2;
+}
+.regionChev {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  margin-top: -9px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
 }
 .card {
   width: 100%;

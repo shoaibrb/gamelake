@@ -706,7 +706,7 @@ export function WordLadder({ locale }: { locale: Locale }) {
     return () => window.removeEventListener("keydown", on);
   }, []);
 
-  if (!puzzle && !race) return <div style={{ minHeight: 640 }} />;
+  if (!puzzle && !race) return <div data-gl-wait="" style={{ minHeight: 640 }} />;
 
   // ---- sizes: tiles fit the width; the climb shows as many rungs as the screen allows ----
   const W = Math.max(280, size.w);

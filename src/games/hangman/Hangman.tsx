@@ -968,7 +968,7 @@ export function Hangman({ locale }: { locale: Locale }) {
     );
   };
 
-  if (!everyday) return <div style={{ minHeight: 640 }} />;
+  if (!everyday) return <div data-gl-wait="" style={{ minHeight: 640 }} />;
 
   const n = pat.length;
   const twoSetup = mode === "2p" && two.phase === "setup";

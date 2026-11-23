@@ -567,7 +567,7 @@ export function Solitaire({ locale, turn3 = false, xmas = false }: { locale: Loc
     [state, play],
   );
 
-  if (!state) return <div style={{ minHeight: 520 }} />;
+  if (!state) return <div data-gl-wait="" style={{ minHeight: 520 }} />;
 
   const homeCount = state.found.reduce((a, p) => a + p.length, 0);
   const modes = turn3

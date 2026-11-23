@@ -8,6 +8,13 @@
  */
 export const earlyTapScript = `(function(){var q=window.__glEarly=[];document.addEventListener("click",function(e){var t=e.target,b=t&&t.closest&&t.closest("button");if(!b||!b.closest("[data-player]")||b.hasAttribute("data-early"))return;var k=Object.keys(b);for(var i=0;i<k.length;i++)if(k[i].indexOf("__reactProps")===0)return;b.setAttribute("data-early","");b.setAttribute("data-nav-busy","");if(window.__glEarlyHook)window.__glEarlyHook(b);else q.push(b)},true)})();`;
 
+/**
+ * Game thumbnails shimmer until their picture is in (the skeleton look, Shoaib 23 Nov 2026). A thumbnail box marked
+ * `data-thumb` gets `data-in` once its picture has loaded (or failed), and its CSS stops the sweep: load events don't
+ * bubble, so one capturing listener, set up in <head> before any picture loads, sees them all, client navigations too.
+ */
+export const thumbScript = `(function(){function m(e){var t=e.target,p=t&&t.tagName==="IMG"&&t.parentElement;if(p&&p.hasAttribute("data-thumb"))p.setAttribute("data-in","")}document.addEventListener("load",m,true);document.addEventListener("error",m,true)})();`;
+
 type EarlyWindow = Window & { __glEarly?: HTMLElement[]; __glEarlyHook?: (b: HTMLElement) => void };
 
 const awake = (el: Element) => Object.keys(el).some((k) => k.startsWith("__reactProps"));

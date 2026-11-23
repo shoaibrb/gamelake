@@ -711,6 +711,30 @@ span.navIcon {
   border-radius: var(--radius-md);
   overflow: hidden;
 }
+/* until its picture is in, a thumbnail is a skeleton with a light sweeping across it (data-in: thumbScript in earlyTap.ts) */
+
+.thumb:not([data-in]):has(> img),
+.rowThumb:not([data-in]):has(> img) {
+  background-color: var(--surface-raised);
+  background-image: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.07) 45%, rgba(255, 255, 255, 0.13) 50%, rgba(255, 255, 255, 0.07) 55%, transparent 70%);
+  background-size: 250% 100%;
+  background-repeat: no-repeat;
+  animation: thumbSweep 1.6s ease-in-out infinite;
+}
+@keyframes thumbSweep {
+  from {
+    background-position: 130% 0;
+  }
+  to {
+    background-position: -30% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .thumb:not([data-in]):has(> img),
+  .rowThumb:not([data-in]):has(> img) {
+    animation: none;
+  }
+}
 /* home: today's dailies, reminder and join-by-code above the game browser */
 .homeTop {
   display: flex;
@@ -784,7 +808,7 @@ span.navIcon {
   position: relative;
 }
 /* games still in the standard frame keep the round full-screen switch on their top edge: leave it room */
-.player:not(.playerFull):not(.playerBar):not(:has([data-hop-in])):not(:has([data-own-full])) {
+.player:not(.playerFull):not(.playerBar):not(:has([data-hop-in])):not(:has([data-own-full])):not(:has([data-game-loading])) {
   padding-top: 24px;
 }
 /* full-screen switch, sitting on the player's top-right corner */
@@ -807,7 +831,9 @@ span.navIcon {
 }
 /* a game with its own full-screen button in its HUD (`hopInside`, Pool) keeps just that one */
 .player:not(.playerFull):has([data-hop-in]) > .fullBtn,
-.player:not(.playerFull):has([data-own-full]) > .fullBtn {
+.player:not(.playerFull):has([data-own-full]) > .fullBtn,
+/* the loading card is up (the game isn't on the page yet): no switch floating on it, the game brings its own */
+.player:not(.playerFull):has([data-game-loading]):not(:has([data-gl-game])) > .fullBtn {
   display: none;
 }
 .fullBtn:active {

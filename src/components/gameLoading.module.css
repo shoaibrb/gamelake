@@ -3,7 +3,11 @@
   display: contents;
 }
 /* the game is on the page: the card goes (the component also removes itself, for browsers without :has) */
-.wrap:has(> :not([data-game-loading]):not(script):not(template)) > [data-game-loading] {
+.wrap:has(> :not([data-game-loading]):not([data-gl-wait]):not(script):not(template)) > [data-game-loading] {
+  display: none;
+}
+/* a game still waiting for the browser to deal it: its empty placeholder gives way to the card */
+.wrap:has(> [data-game-loading]) > [data-gl-wait] {
   display: none;
 }
 
@@ -30,6 +34,31 @@
   border-radius: 0;
 }
 
+/* the skeleton's light: a soft diagonal band sweeping across the box, from the first paint until the game is in */
+.sweep {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.07) 45%, rgba(255, 255, 255, 0.13) 50%, rgba(255, 255, 255, 0.07) 55%, transparent 70%);
+  background-size: 250% 100%;
+  background-repeat: no-repeat;
+  animation: sweep 1.6s ease-in-out infinite;
+}
+@keyframes sweep {
+  from {
+    background-position: 130% 0;
+  }
+  to {
+    background-position: -30% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sweep {
+    animation: none;
+    background: rgba(255, 255, 255, 0.04);
+  }
+}
 .bg {
   position: absolute;
   inset: -24px;

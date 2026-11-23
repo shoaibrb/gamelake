@@ -966,7 +966,7 @@ export function Nonograms({ locale }: { locale: Locale }) {
 
   /* ---------- Layout ---------- */
   if (!puzzle || !clues || grid.length !== puzzle.w * puzzle.h)
-    return <div style={{ minHeight: 560 }} />;
+    return <div data-gl-wait="" style={{ minHeight: 560 }} />;
 
   const W = Math.max(260, size.w);
   const phone = W < 560;
