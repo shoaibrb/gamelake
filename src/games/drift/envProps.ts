@@ -1,5 +1,5 @@
 /**
- * Real scenery (playtest, `?playtest=env`): CC0 Poly Haven models (scanned cliffs, boulders, rocks, quiver trees,
+ * Real scenery: CC0 Poly Haven models (scanned cliffs, boulders, rocks, quiver trees,
  * fir and blossom trees, street lamps; Midnight's city is city.ts), slimmed down in Blender (rocks decimated to 0.7–6k
  * triangles, leafy trees baked into crossed picture cards) and given each circuit's colour so they sit with the
  * cars. Placed along the track by a seeded walk that keeps them outside the walls and out of the grandstands,

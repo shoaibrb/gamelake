@@ -1547,8 +1547,7 @@ car (`stepMine`, bumps only itself off the others) and reports it 15×/s; others
 the table keeps the start time, finish order and drives Hops' bots for empty seats/leavers with the same engine at 120 Hz
 (bumping bots off people). The scene keeps 8 car meshes; `setCar` recolours/hides them per seat. Test with the node latency sim.
 
-Drift playtests (20 Nov 2026, branch `preview-drift-env`, NOT on main; Shoaib approves before it ships): `?playtest=` (comma list,
-`playtest.ts`). `env` = scanned surfaces (`envTex.ts`, Poly Haven CC0 in `public/drift/tex/`, worlds tag road/verge/ground/wall with
+Drift environment (20 Nov 2026, live since 23 Nov): scanned surfaces (`envTex.ts`, Poly Haven CC0 in `public/drift/tex/`, worlds tag road/verge/ground/wall with
 `userData.surf` + `span`) and real scenery (`envProps.ts`, Poly Haven CC0 models in `public/drift/scenery/` made in Blender on Shoaib's PC:
 rocks decimated, leafy trees baked to crossed picture cards, jacaranda recoloured pink = cherry; InstancedMesh per part, placed outside the
 walls and grandstands (`userData.stand`), each circuit's tint; drawn scenery tagged with `markScenery` is hidden when its replacement loads).
@@ -1600,6 +1599,15 @@ contact shade (vertex colour darker toward the street), floor bands and side win
 circuits: `/home/claude/tools/drift/sceneview/` (esbuild entry.ts into public/_sv, NEVER commit it; serve public/ on 8792; shot.py
 `<circuit> <q> <out> '[[s, off, speed] | [s, o, y, ls, lo, ly]]'`, also prints draw calls / triangles). Teleporting cars there makes smoke:
 shoot chase views before free-camera ones.
+Live (23 Nov 2026, Shoaib: "push it to live replacing the old drift race"): the playtests are gone (`playtest.ts` deleted): every
+race uses the model car (`gg.one`, paints only) and the scanned surfaces, real scenery and the cities (envTex/envProps/city/japan).
+Phones scale down: phones and quality < 2 load `car_m.glb` (gltf-transform simplify 0.2, error 0.0015: ~54k triangles, 0.63 MB; error
+0.004 crumpled the bodywork close up), decided once in `lightCar()` (modelCars.ts) so the garage turntable and the race share one load;
+half-size scans and city facades on phones (`/drift/tex/m/`, `/drift/city/m/`, lists `phoneTexScan.ts` / `phoneTexCity.ts` from
+scripts/textures/phone.py). Phones play SIDEWAYS only: an upright touch screen during the countdown or race gets `TurnSideways`, and an
+offline race waits behind it (`gg.upright`: the frame loop shifts `countAt` on and only renders); Race asks `lockLandscape()`. Menu's garage
+over a paused race now repaints your car at once (`choosePick` runs while `gg.paused`; the body changes only before a race). Cover = a
+real render of Midnight with the model car (sceneview `__cam` with `cs`/`yaw`, cars behind the hero; graded crop), og redrawn.
 Car knocks (23 Nov 2026, Shoaib: "hits from the side or back should spin cars, not too much, like real physics"): `collide` gives each
 car the real angular impulse r × J / I (I of a 2hl × 2hw box, `SPIN_K` 0.5 for the tyres) as `Car.kw`, a yaw rate on top of the
 driver's steering that fades (`KW_FADE` 2.8, capped `KW_MAX` 2.6), and `kg` seconds of looser grip so the shove carries. The old

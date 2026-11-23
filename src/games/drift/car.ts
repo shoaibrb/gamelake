@@ -272,7 +272,7 @@ export type CarMesh = {
 /** The body's measurements (the model cars take their wheel radius from the model, the rest from here). */
 export const shapeOf = (b: Body): Shape => SHAPES[b];
 
-/** While the model cars are being play-tested (`?playtest=cars`, modelCars.ts) they build the car instead; null = no model,
+/** The model car (modelCars.ts) builds the car instead; null = no model,
  *  so the code-built car below stays the default and the fallback. */
 let modelBuilder: ((look: CarLook) => CarMesh | null) | null = null;
 export function setModelBuilder(f: ((look: CarLook) => CarMesh | null) | null) {

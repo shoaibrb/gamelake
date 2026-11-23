@@ -15,7 +15,6 @@ import { canvasTex, CYAN, PINK, rng } from "./kit";
 import type { Track } from "./track";
 import { buildNight } from "./worldNight";
 import type { Quality } from "./quality";
-import { playtests } from "./playtest";
 import { buildSakura, Petals } from "./worldSakura";
 
 /** `q`: graphics quality, 0 = light (slower phones) … 2 = full (see quality.ts). */
@@ -167,11 +166,9 @@ void main(){
       this.sky = sc.children.find((o) => o.userData.sky) ?? null;
       if (!opts.reduced && q > 0) this.petals = new Petals(sc, q === 1 ? 90 : 170);
     } else buildNight(sc, T, q);
-    // playtest of the scanned surfaces (?playtest=env): swapped in once they load; everyone else never fetches them
-    if (playtests().has("env")) {
-      void import("./envTex").then((m) => m.applyScans(sc, id, q, () => !this.dead));
-      void import("./envProps").then((m) => m.applyProps(sc, T, id, q, () => !this.dead));
-    }
+    // the scanned surfaces, real scenery and the city: swapped in once they load (the drawn ones show until then)
+    void import("./envTex").then((m) => m.applyScans(sc, id, q, () => !this.dead));
+    void import("./envProps").then((m) => m.applyProps(sc, T, id, q, () => !this.dead));
     // a soft red glow at each brake lamp, so braking reads at any distance (even without bloom)
     const glowTex = canvasTex(64, 64, (g) => {
       const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);

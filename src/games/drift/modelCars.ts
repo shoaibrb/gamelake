@@ -1,8 +1,7 @@
 /**
- * Model cars (playtest, `?playtest=cars`): one glTF car (made in Blender from a free model, source and licence
+ * Model cars: one glTF car (made in Blender from a free model, source and licence
  * in public/drift/cars/SOURCES.md) for every body, each in its own paint, instead of the cars built in code (car.ts).
- * The garage bodies keep their own speed / acceleration / grip; only the look is shared. Until they pass the playtest, the code-built cars stay the default, and they are
- * also the fallback when a model doesn't load.
+ * Every car drives on the `gt` spec and differs only by paint; the code-built cars are the fallback when the model doesn't load.
  *
  * What a model file must look like (the Blender export script makes it so):
  * - metres, +Z = nose, +Y = up, +X = the car's left, standing on y = 0, centred between the axles;
@@ -18,8 +17,13 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import { contactShadow, setModelBuilder, shapeOf, type CarLook, type CarMesh } from "./car";
 import { addKit, KIT_LAMPS } from "./carKit";
+import { phoneScreen } from "../shared/phoneTex";
+import { guessQuality } from "./quality";
 
+/** The full car (~170k triangles), and a lighter copy (~54k, gltf-transform simplify 0.2, error 0.0015) for phones and the
+ *  lighter quality levels: eight full cars were too much for a phone's GPU and download. */
 const FILE = "/drift/cars/car.glb";
+const LIGHT_FILE = "/drift/cars/car_m.glb";
 const WHEELS = ["wheel_fl", "wheel_fr", "wheel_rl", "wheel_rr"] as const;
 
 /** The loaded models, one per body (each race clones them). */
@@ -27,12 +31,18 @@ let model: THREE.Object3D | null = null;
 let loading: Promise<boolean> | null = null;
 
 /** Load the car; resolves true when it loaded (then buildCar uses it), false otherwise. */
-export function loadCarModels(): Promise<boolean> {
+/** Phones and the lighter quality levels get the quarter-detail car (the garage's turntable and the race share one load). */
+function lightCar(): boolean {
+  const touch = window.matchMedia?.("(pointer: coarse)").matches === true;
+  return phoneScreen() || guessQuality(touch) < 2;
+}
+
+export function loadCarModels(light = lightCar()): Promise<boolean> {
   if (loading) return loading;
   const ld = new GLTFLoader();
   ld.setMeshoptDecoder(MeshoptDecoder);
   loading = ld
-    .loadAsync(FILE)
+    .loadAsync(light ? LIGHT_FILE : FILE)
     .then((g) => {
       if (!WHEELS.every((n) => g.scene.getObjectByName(n))) throw new Error("drift car: wheel nodes missing");
       model = g.scene;

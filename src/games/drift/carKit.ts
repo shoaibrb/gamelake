@@ -1,5 +1,5 @@
 /**
- * Detail kit for the model car (playtest `cars`): parts the free model doesn't have, fitted to its body
+ * Detail kit for the model car: parts the free model doesn't have, fitted to its body
  * (measured by ray-casting the model in a viewer, 23 Nov 2026; car.glb = Concept Car 025, 4.4 m, nose +z).
  *  - rear: full-width LED tail bar + outer lamp blades (the car's brake material, so they flare when braking),
  *    carbon diffuser with fins, quad exhaust tips, honeycomb vents, a number plate;

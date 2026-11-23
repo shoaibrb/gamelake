@@ -1,5 +1,5 @@
 /**
- * Sakura City's streets (playtest `?playtest=env`, 23 Nov 2026, Shoaib: "they don't go with the whole Asia look"): Japanese
+ * Sakura City's streets (23 Nov 2026, Shoaib: "they don't go with the whole Asia look"): Japanese
  * buildings instead of the Western apartment blocks, on the same footprints city.ts lays out.
  *
  * Every building is built here from boxes, gable and pent roofs and flat quads, with UVs in metres so the tiles and

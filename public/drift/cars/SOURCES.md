@@ -9,3 +9,5 @@ gentle collapse decimation per panel (symmetric) so no holes, smooth by angle; ~
 Split into wheel_fl/fr/rl/rr (tyre, sidewall, rim, chrome cap), scaled to 4.4 m, materials named by role (paint, glass, chrome, rim,
 disc, tyre, tyre_wall, trim, blockers, head, lamp_cover, tail_cover, brake_lamp, caliper); the game gives each its own material
 (modelCars.ts). One model for every car; paint set per car.
+car_m.glb = the same car simplified for phones and the lighter quality levels (gltf-transform simplify --ratio 0.2 --error 0.0015,
+then meshopt): ~54k triangles, 0.63 MB.

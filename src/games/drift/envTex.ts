@@ -1,15 +1,17 @@
 /**
- * Scanned surfaces (playtest, `?playtest=env`): Poly Haven CC0 photo scans for the road, verges, ground and
+ * Scanned surfaces: Poly Haven CC0 photo scans for the road, verges, ground and
  * barriers instead of the drawn canvas textures. The worlds tag those meshes (`userData.surf` = road / verge /
  * ground / wall, `userData.span` = metres per uv unit along u and v); once a circuit's scans have loaded,
- * `applyScans` swaps their materials in place. Until the playtest passes, the drawn textures stay the
- * default, and they stay on screen if a scan doesn't load.
+ * `applyScans` swaps their materials in place. The drawn textures show until the scans arrive, and stay on screen
+ * if a scan doesn't load.
  *
  * Files: public/drift/tex/<set>_{diff,nor,rough}.webp, 1K, made by the Blender fetch script
  * (sources and licences in public/drift/tex/SOURCES.md).
  */
 import * as THREE from "three";
 import type { Quality } from "./quality";
+import { texPath } from "../shared/phoneTex";
+import { PHONE_TEX } from "./phoneTexScan";
 
 type Set = "asphalt" | "concrete" | "paving";
 /** How many metres one copy of each scan covers: the real width from its Poly Haven page, except the road
@@ -38,7 +40,7 @@ function load(set: Set) {
   if (p) return p;
   const ld = new THREE.TextureLoader();
   const one = (k: string, srgb: boolean) =>
-    ld.loadAsync(`/drift/tex/${set}_${k}.webp`).then((t) => {
+    ld.loadAsync(texPath("/drift/tex/", `${set}_${k}.webp`, PHONE_TEX)).then((t) => {
       t.wrapS = t.wrapT = THREE.RepeatWrapping;
       t.anisotropy = 8;
       if (srgb) t.colorSpace = THREE.SRGBColorSpace;

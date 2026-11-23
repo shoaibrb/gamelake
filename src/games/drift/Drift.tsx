@@ -6,7 +6,6 @@
  * Physics in engine.ts, the circuit in track.ts, the 3D picture in scene.ts, the cars in car.ts.
  */
 const wrapA = (a: number) => Math.atan2(Math.sin(a), Math.cos(a));
-import { playtests } from "./playtest";
 import { No3d } from "@/games/shared/No3d";
 import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as RPointerEvent } from "react";
 import type { Locale } from "@/lib/i18n";
@@ -34,6 +33,7 @@ import { Garage } from "./Garage";
 import type { CarLook } from "./car";
 import { driftStrings } from "./strings";
 import { gameName } from "@/lib/gameNames";
+import { lockLandscape, TurnSideways } from "../shared/TurnSideways";
 import { useLoadProgress } from "../shared/loadProgress";
 import s from "./drift.module.css";
 
@@ -80,7 +80,7 @@ export function Drift({ locale }: { locale: Locale }) {
   const [profile, setProfile] = useState<Profile | null>(null);
   const [end, setEnd] = useState<EndCard | null>(null);
   const [touch, setTouch] = useState(false);
-  /** One car for everyone (the model car playtest, `?playtest=cars`): no body choice, paints only, same handling. */
+  /** One car for everyone (the model car): no body choice, paints only, same handling. */
   const [oneCar, setOneCar] = useState(false);
   const [teachOn, setTeachOn] = useState(false);
   const [lesson, setLesson] = useState<string | null>(null);
@@ -109,7 +109,7 @@ export function Drift({ locale }: { locale: Locale }) {
     T: null as Track | null,
     circuit: "midnight" as CircuitId,
     pick: { b: 0, p: 0 } as CarPick,
-    one: false,
+    one: true,
     /** The online seats' cars as last drawn (from the table's snapshot). */
     lkKey: "",
     q: 2 as Quality,
@@ -153,6 +153,8 @@ export function Drift({ locale }: { locale: Locale }) {
     reduced: false,
     /** the garage is open over a race from Menu: nothing moves until ✕ */
     paused: false,
+    /** a phone held upright: the race waits behind the turn card (offline) */
+    upright: false,
     pausedAt: 0,
   });
 
@@ -402,7 +404,6 @@ export function Drift({ locale }: { locale: Locale }) {
     gg.touch = tch;
     setTouch(tch);
     gg.q = guessQuality(tch);
-    gg.one = playtests().has("cars");
     setOneCar(gg.one);
     try {
       const saved = loadPick();
@@ -421,10 +422,9 @@ export function Drift({ locale }: { locale: Locale }) {
     if (!new URLSearchParams(window.location.search).get("table")) begin("medium");
     else if (!gg.T) gg.T = buildTrack(CIRCUITS[gg.circuit]);
     let off = false;
-    // playtest of the model cars (?playtest=cars): load them before the first scene, so the grid is built with them;
-    // everyone else never downloads the loader
-    const modelCars = playtests().has("cars");
-    void (modelCars ? import("./modelCars").then((mc) => mc.loadCarModels()) : Promise.resolve(false))
+    // the model car loads before the first scene, so the grid is built with it (the code-built cars only if it fails)
+    void import("./modelCars")
+      .then((mc) => mc.loadCarModels())
       .catch(() => false)
       .then(() => import("./scene"))
       .then(({ DriftScene }) => {
@@ -495,6 +495,12 @@ export function Drift({ locale }: { locale: Locale }) {
       gg.last = now;
       if (!R) return;
       if (gg.paused) {
+        sc?.render();
+        return;
+      }
+      // a phone turned upright mid-race: everything waits (the clock and the countdown shift on) until it's sideways
+      if (gg.upright && gg.mode !== "online" && (gg.status === "count" || gg.status === "racing")) {
+        gg.countAt += dt * 1000;
         sc?.render();
         return;
       }
@@ -725,8 +731,10 @@ export function Drift({ locale }: { locale: Locale }) {
     gg.pick = pk;
     setPickState(pk);
     savePick(pk);
-    if (gg.mode !== "online" && gg.status === "ready" && gg.R) {
-      gg.R.cars[gg.me].spec = SPECS[CAR_BODIES[pk.b]];
+    // on the grid, and over a paused race (the Menu's garage): the paint shows on your car at once; the body only
+    // changes before a race starts
+    if (gg.mode !== "online" && (gg.status === "ready" || gg.paused) && gg.R) {
+      if (gg.status === "ready") gg.R.cars[gg.me].spec = SPECS[CAR_BODIES[pk.b]];
       gg.scene?.setCarLook(gg.me, lookOf(pk), true);
       // a bot wearing your new colour gives it up
       const paints = soloPaints();
@@ -813,6 +821,7 @@ export function Drift({ locale }: { locale: Locale }) {
     if (gg.mode === "online") return;
     if (gg.status === "over") return begin(gg.mode);
     if (gg.status !== "ready") return;
+    if (window.matchMedia("(pointer: coarse)").matches) lockLandscape();
     gg.countAt = performance.now();
     gg.acc = 0;
     gg.last = performance.now();
@@ -929,6 +938,32 @@ export function Drift({ locale }: { locale: Locale }) {
   };
   // the online card's × goes back to the garage
   useOnlineClose(() => pickMode(lastSolo.current));
+
+  /* ---------- phones play sideways only (Shoaib, 23 Nov 2026) ---------- */
+  const [upright, setUpright] = useState(false);
+  useEffect(() => {
+    const touch = window.matchMedia("(pointer: coarse)");
+    const port = window.matchMedia("(orientation: portrait)");
+    const read = () => {
+      const u = touch.matches && port.matches;
+      const gg = g.current;
+      if (u && !gg.upright) {
+        gg.engine?.stop();
+        Object.keys(gg.keys).forEach((k) => (gg.keys[k as keyof typeof gg.keys] = false));
+        Object.keys(gg.pads).forEach((k) => (gg.pads[k as keyof typeof gg.pads] = false));
+      }
+      gg.upright = u;
+      setUpright(u);
+    };
+    read();
+    port.addEventListener("change", read);
+    touch.addEventListener("change", read);
+    return () => {
+      port.removeEventListener("change", read);
+      touch.removeEventListener("change", read);
+    };
+  }, []);
+  const playing = status === "count" || status === "racing";
 
   /* ---------- layout ---------- */
   const phone = size.w > 0 && (size.w < 640 || size.h < 420);
@@ -1157,6 +1192,9 @@ export function Drift({ locale }: { locale: Locale }) {
         )}
       </div>
       <Particles ref={particles} />
+      {upright && playing && !peek && (
+        <TurnSideways locale={locale} name={gameName("drift", locale)} waits={!online} look={{ bg: "linear-gradient(180deg, #0b0820, #1c0f3a 60%, #3a1050)", ink: "#f4f1ff", card: "#140d2b", line: "#ff3da5", font: '"Michroma", system-ui, sans-serif' }} />
+      )}
     </GameShell>
   );
 }

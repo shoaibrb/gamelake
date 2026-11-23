@@ -1,5 +1,5 @@
 /**
- * Midnight Circuit's city (playtest, `?playtest=env`): real buildings round the whole circuit instead of the drawn
+ * Midnight Circuit's city: real buildings round the whole circuit instead of the drawn
  * window blocks. The facades are baked in Blender from the CC0 Poly Haven modular kits (urban apartments, factory
  * brick) and a modelled glass curtain wall: colour + window mask (alpha) and a normal map per style, 12 m × 12 m
  * frames holding two upper floors (rows tile up), the ground floor and the crown (public/drift/city/, sources in
@@ -17,6 +17,8 @@
  * neon, no red beacons.
  */
 import * as THREE from "three";
+import { texPath } from "../shared/phoneTex";
+import { PHONE_TEX } from "./phoneTexCity";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { canvasTex, rng } from "./kit";
 import type { Quality } from "./quality";
@@ -447,7 +449,7 @@ export async function buildCity(sc: THREE.Scene, T: Track, q: Quality, alive: ()
   const ids: StyleId[] = look === "day" ? ["office"] : ["apt", "loft", "office"];
   let tex: [THREE.Texture, THREE.Texture][];
   try {
-    tex = await Promise.all(ids.map((id) => Promise.all([ld.loadAsync(`/drift/city/${id}_a.webp`), ld.loadAsync(`/drift/city/${id}_n.webp`)])));
+    tex = await Promise.all(ids.map((id) => Promise.all([ld.loadAsync(texPath("/drift/city/", `${id}_a.webp`, PHONE_TEX)), ld.loadAsync(texPath("/drift/city/", `${id}_n.webp`, PHONE_TEX))])));
   } catch (e) {
     console.warn(e);
     return false;
