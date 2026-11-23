@@ -461,3 +461,14 @@
     bottom: max(8px, env(safe-area-inset-bottom));
   }
 }
+
+/* A start card taller than the yard scrolls, and Play stays pinned to its bottom edge, so it is always on screen (23 Nov 2026,
+   Shoaib: on a phone Play sat below the card's fold and a second copy floated over the page). */
+.card .cardIn > * {
+  overflow: visible;
+}
+.card [data-gl-play] {
+  position: sticky;
+  bottom: 8px;
+  z-index: 2;
+}

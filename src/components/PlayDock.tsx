@@ -55,8 +55,9 @@ export function PlayDock() {
       let bottom = Math.min(r.bottom, innerHeight - cover);
       for (let el = btn.parentElement; el && el !== document.body; el = el.parentElement) {
         const cs = getComputedStyle(el);
-        if (cs.overflowY === "visible" && cs.overflowX === "visible") continue;
+        if (cs.display === "contents" || (cs.overflowY === "visible" && cs.overflowX === "visible")) continue;
         const b = el.getBoundingClientRect();
+        if (b.width === 0 && b.height === 0) continue;
         top = Math.max(top, b.top);
         bottom = Math.min(bottom, b.bottom);
       }
