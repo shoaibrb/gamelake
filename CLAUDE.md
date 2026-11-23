@@ -1087,7 +1087,7 @@ numbers (`/fonts/letterpress.css`); own Cozy frame, upright only (`UPRIGHT`), ge
   pages dev 8790, a line-building bot, to both end cards), `fill.py` (throttled phone: the Play fill and an early press on CbN, Stop!, Color Lines).
 
 ## Isolation (Abluka, 23 Nov 2026)
-`src/games/isolation/` (id `isolation`; tr Abluka /tr/oyunlar/abluka/, en Isolation /games/isolation-game/, plain names elsewhere; gameSeo en + tr).
+`src/games/isolation/` (id `isolation`; tr Abluka /tr/oyunlar/abluka-oyunu/ on TR abluka oyunu 14K KD 0 (plain abluka 7.5K is a film/clothing brand; nasıl oynanır 30, so no Turkish guide; US isolation game 70, DE isola spiel 0–10), en Isolation /games/isolation-game/, plain names elsewhere; gameSeo en + tr).
 Look A "Iznik Tiles" of the approved canvas https://claude.ai/artifact/TkRZnpsqqBKyMLNwwfx8Zw (white glaze with cobalt corners, thin cedar edge,
 turquoise dome = you, cobalt = the other side, gold rims, terracotta octagon plugs for blocked squares, turquoise rings for steps, gold ring on the
 last plug). Room frame (`ROOMS.isolation`, cobalt bar, gold line, Fraunces; no music: a thinking game), upright only (`UPRIGHT`), genre strategy.

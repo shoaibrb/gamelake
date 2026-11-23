@@ -1315,9 +1315,10 @@ export const games: Game[] = [
     id: "isolation",
     art: "isolation",
     category: "board",
-    // Turkey's Abluka (the classic wooden board game: move one square, then block one); elsewhere the plain name Isolation
+    // Turkey's Abluka (the classic wooden board game: move one square, then block one). Ahrefs 23 Nov 2026: TR abluka oyunu 14K KD 0
+    // (plain "abluka" 7.5K is mostly a film and a clothing brand), abluka zeka oyunu 600; US isolation game 70 (Alien Isolation), DE isola spiel 0–10
     name: { en: "Isolation", es: "Aislamiento", pt: "Isolamento", tr: "Abluka", fr: "Isolation", de: "Isolation", it: "Isolamento", pl: "Izolacja", nl: "Isolatie", sv: "Isolering", ja: "アイソレーション", ko: "아이솔레이션" },
-    slug: { en: "isolation-game", es: "aislamiento", pt: "isolamento", tr: "abluka", fr: "jeu-isolation", de: "isolation-spiel", it: "isolamento", pl: "izolacja", nl: "isolatie", sv: "isolering", ja: "isolation", ko: "isolation" },
+    slug: { en: "isolation-game", es: "aislamiento", pt: "isolamento", tr: "abluka-oyunu", fr: "jeu-isolation", de: "isolation-spiel", it: "isolamento", pl: "izolacja", nl: "isolatie", sv: "isolering", ja: "isolation", ko: "isolation" },
     blurb: {
       en: "Move your piece one square, then block a square for good. Box Hops in before he boxes you in: Easy, Normal or Hard, 2 players or online.",
       es: "Mueve tu ficha una casilla y luego bloquea una casilla para siempre. Encierra a Hops antes de que te encierre: tres niveles, 2 jugadores u online.",

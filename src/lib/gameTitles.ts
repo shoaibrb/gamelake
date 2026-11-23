@@ -1671,14 +1671,14 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "당구 게임을 무료로: 회전과 진짜 쿠션이 있는 3D 테이블에서 8볼 포켓볼. 세 단계의 홉스를 이기거나 친구와 온라인 대결. 설치 없이.",
     },
   },
-  // Isolation: Turkey's Abluka
+  // Isolation: Turkey's Abluka (TR abluka oyunu 14K KD 0, abluka zeka oyunu 600)
   isolation: {
     en: {
       title: "Isolation Board Game: Play Free Online",
       description: "Play Isolation free: move your piece one square, then block a square for good. Box Hops in at three levels, play a friend on one device or online.",
     },
     tr: {
-      title: "Abluka Oyunu: Ücretsiz Online Oyna",
+      title: "Abluka Oyunu Oyna: Ücretsiz Online Zeka Oyunu",
       description: "Abluka oyna: taşını bir kare oynat, sonra bir kareyi kapat. Hops'u üç seviyede ablukaya al, arkadaşınla aynı cihazda ya da online oyna.",
     },
   },
