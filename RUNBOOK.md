@@ -24,6 +24,9 @@ Put the previous version back. It takes about a minute and changes no data:
    **Rollback to this deployment**, then confirm.
 5. Reload gamelake.com (pull down on a phone) and check.
 
+Only the newest 20 deployments (plus the live one) are kept: older ones are deleted by themselves every few hours
+(gamelake-tables cron, `server/pagesClean.ts`), so a rollback can go back about 20 releases, not further.
+
 The next change pushed to `main` goes live on top of the rollback. So get the problem fixed before anything else is
 pushed.
 

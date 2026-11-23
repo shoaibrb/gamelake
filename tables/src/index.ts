@@ -34,6 +34,7 @@ import {
 } from "../../src/games/shared/tableProtocol";
 import type { Locale } from "../../src/lib/i18n";
 import { indexNow } from "../../server/indexnow";
+import { cleanPages } from "../../server/pagesClean";
 import { refreshHomeAuto } from "../../server/insights";
 import { addAction, AUTO_FILTER, AUTO_NETWORK, AUTO_REPORTS, bannedNetwork, CHAT_MIN_GAMES, cleanChat, ensureChat, FOREVER_S, muteOf, noteNetwork, REPORT_REASONS } from "../../server/chat";
 import { checkChat } from "../../server/chatFilter";
@@ -50,6 +51,9 @@ export interface Env {
   DB?: D1Database;
   /** Cloudflare Email Service send binding: Admin › Inbox sends hello@gamelake.com mail through the "mailer" Lobby (server/mail.ts). */
   EMAIL?: { send(m: unknown): Promise<{ messageId: string }> };
+  /** Secret: Cloudflare API token (Pages › Edit) for deleting old Pages deployments (server/pagesClean.ts); optional. */
+  PAGES_TOKEN?: string;
+  CF_ACCOUNT_ID?: string;
 }
 
 /** How long Hops "thinks" before a move, so his turns are visible. */
@@ -1418,6 +1422,8 @@ export default {
         await cleanMail(db).catch((e) => console.error("mail clean", e));
         // the home page's automatic spotlight (last 7 days per game), at most every 6 hours
         await refreshHomeAuto(db).catch((e) => console.error("home auto", e));
+        // old Pages deployments (each keeps a live address with its old code): keep the newest 20, delete the rest
+        await cleanPages(db, env.PAGES_TOKEN, env.CF_ACCOUNT_ID).catch((e) => console.error("pages clean", e));
       })(),
     );
   },

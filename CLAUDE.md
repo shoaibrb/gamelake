@@ -2253,6 +2253,14 @@ automatic side is strict:
   (was 24 h, which looked like deletion), Stopped lines 30 days (was 7). A shown line's log write is retried once and logged if it fails.
   Privacy page and terms (12 languages, `/home/claude/tools/chat/netlegal.mjs`) say all of this.
 
+## Old Pages deployments (23 Nov 2026)
+Shoaib: ~1,400 deployments, each still live at its own <hash>.gamelake.pages.dev address with its old code (production ones on the live
+database), and a project with 100+ can't be deleted from the dashboard. The tables Worker's cron runs `cleanPages` (server/pagesClean.ts):
+keeps the newest 20, the live one and anything a branch alias points at, deletes the rest oldest first, 80 a run (a 1,400 backlog takes
+~4–5 h), then looks again every 6 h. Needs the Worker secret `PAGES_TOKEN` (API token, Account › Cloudflare Pages › Edit, this account
+only; `CF_ACCOUNT_ID` optional); without it nothing happens. Last run in D1 `settings` key `pages_clean`. Sim: `/home/claude/tools/pagesclean/sim.ts`.
+Rollbacks can only go back to those 20 (RUNBOOK.md says so).
+
 ## IndexNow (17 Nov 2026)
 No GitHub Actions any more (Shoaib's account ran out of its 3,000 monthly Actions minutes: the old `indexnow.yml` polled for every
 deploy, ~7 min a push). The tables Worker's cron (every 15 min) calls `indexNow` (`server/indexnow.ts`): a HEAD on the live sitemap,
