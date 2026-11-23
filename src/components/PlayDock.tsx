@@ -38,7 +38,8 @@ export function PlayDock() {
       if (r.width === 0) return setLook(null);
       // only while it waits BELOW the screen: never for a button the visitor has already scrolled past
       const cover = coveredBottom();
-      const below = r.bottom > innerHeight - cover - 4 && r.top > 0;
+      // only when the whole button is out of sight: a Play button already on screen (even partly) never gets a twin
+      const below = r.top > innerHeight - cover - 8;
       if (!below) return setLook(null);
       if (!shownAt) shownAt = performance.now();
       const cs = getComputedStyle(btn);
