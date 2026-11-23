@@ -202,7 +202,7 @@ export function liveTick(m: LiveMatch, now: number, bots?: boolean[]): boolean {
 
 /** Contact that moves only `a` (a bot) off `b` (a person's reported car). */
 function bumpOnly(R: Race, a: Car, b: Car) {
-  const keep = { x: b.x, z: b.z, vx: b.vx, vz: b.vz, w: b.w, stun: b.stun, combo: b.combo, mult: b.mult, nitro: b.nitro, crashes: b.crashes, hit: b.hit };
+  const keep = { x: b.x, z: b.z, vx: b.vx, vz: b.vz, w: b.w, stun: b.stun, combo: b.combo, mult: b.mult, nitro: b.nitro, crashes: b.crashes, hit: b.hit, kw: b.kw, kg: b.kg, h: b.h };
   collide(R, a, b);
   Object.assign(b, keep);
 }

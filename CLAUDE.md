@@ -1509,10 +1509,24 @@ car, one 512 px canvas atlas `R`: carbon, honeycomb, plate, satin, dark). Rebuil
 model turning in 3D (`turntable.ts`: own transparent canvas, drag to spin, draws only while moving and on screen, `releaseGL` on close;
 `CarStage` in Garage.tsx, silhouette until it's in); paints only, every car (yours and Hops') on the `gt` spec (`gg.one`). Sources in each folder's SOURCES.md;
 tools `/home/claude/tools/drift/` (tex_webp.py, sakura_pink.py); Blender build helpers live in `Documents\GameLake\drift\scenery`.
-Sakura's day city (23 Nov 2026, playtest `env`): `city.ts` takes `look` "night" | "day"; day uses the same baked facades re-lit pale
-(`dayFacade`: glass/curtains/blinds per window by the hash, warm shop fronts), fewer lofts, no beacons, unfogged-towers off, and daytime
-shop signs (`daySigns`, `DAY_WORDS`). Night (Midnight) is byte-for-byte the old layout. Scenery glbs are meshopt now (envProps sets
-`MeshoptDecoder`). Test drive `/home/claude/tests/driftenv/sakura.py` (out/ on 8791).
+Sakura's day city (23 Nov 2026, playtest `env`; Shoaib: the Western blocks "don't go with the whole Asia look"): `city.ts` lays out
+the same footprints (`look: "day"`: fewer lofts) but only the glass office towers keep the baked facades (`dayFacade`); every other
+footprint goes to `japan.ts`, which BUILDS Japanese buildings in code (no models): the street front is cut into 5–9 m frontages of
+wooden machiya (lattice front, hisashi, plastered upper floor with a slatted window, kawara gable roof), izakaya (red lanterns, noren)
+and Showa tiled shop houses (shutter, sign band, tin awning, aluminium windows, AC units), vending machines on the pavement; behind
+them narrow mid-rises with a stack of hanging signs and apartment blocks with balconies. Surfaces are Poly Haven CC0 scans at 512 px
+(`public/drift/japan/`, SOURCES.md, ~370 KB), details and signs are canvas textures; everything merges into one mesh per material
+(~14 draw calls). The footprints go to `sc.userData.cityFoot`, and envProps keeps scenery out of them (`clear`: `trunk` = what must
+clear the wall, the crown only has to stay out of buildings); street cherries are 6–8 m (the card model is 20 m tall: at the old
+scale they were 11–17 m and poked through buildings). Night (Midnight) is byte-for-byte the old layout. Scenery glbs are meshopt
+(envProps sets `MeshoptDecoder`). Street viewer `/home/claude/tools/drift/jpview/` (esbuild entry.ts into public/_jpview, NEVER
+commit it; shot.py on 8792), test drive `/home/claude/tests/driftenv/sakura2.py` (out/ on 8791).
+Car knocks (23 Nov 2026, Shoaib: "hits from the side or back should spin cars, not too much, like real physics"): `collide` gives each
+car the real angular impulse r × J / I (I of a 2hl × 2hw box, `SPIN_K` 0.5 for the tyres) as `Car.kw`, a yaw rate on top of the
+driver's steering that fades (`KW_FADE` 2.8, capped `KW_MAX` 2.6), and `kg` seconds of looser grip so the shove carries. The old
+spin had the wrong sign and was wiped by the steering every step. A 43 km/h rear-corner hit turns a car ~17°, 79 km/h ~30°, a
+T-bone near the back ~50°, a square bumper hit 0 (`/home/claude/tools/drift/knock/sim.ts`; `race.ts`: 8 bots, no resets).
+`bumpOnly` (table vs a person's car) keeps the person's `kw`/`kg`/`h`.
 
 ## Mini Golf frame "Putt-Putt" (22 Nov 2026)
 Shoaib picked from the canvas "Mini Golf: own frame" (https://claude.ai/artifact/PUQtdfi1J5PfXpg3QDzEGg): C's frame, B's start card, A's end

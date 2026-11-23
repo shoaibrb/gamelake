@@ -27,6 +27,9 @@ type Item = {
   along?: boolean;
   /** Colour multiplied in (the circuit's grade). */
   tint?: number;
+  /** Trunk/post radius that must clear the wall (metres, at scale 1; default: the whole footprint). Crowns may
+   *  hang over the wall, never into a building. */
+  trunk?: number;
   /** Casts a shadow (big pieces only). */
   shadow?: boolean;
 };
@@ -37,7 +40,8 @@ const SETS: Record<string, Set> = {
   sakura: {
     hide: ["trees", "towers"],
     items: [
-      { file: "sakura_tree", n: [24, 60], d: [2, 14], s: [0.55, 0.85] },
+      // street cherries 6–8 m tall (the model is 20 m), on the pavement between the wall and the shop fronts
+      { file: "sakura_tree", n: [24, 60], d: [2.5, 6], s: [0.3, 0.4], trunk: 1.5 },
       { file: "city_lamp", n: [12, 28], d: [1.2, 2], s: [1.4, 1.6], along: true },
     ],
   },
@@ -62,10 +66,22 @@ function load(file: string) {
   return p;
 }
 
-/** Is (x, z) at least r metres clear of the walls and out of every grandstand? */
-function clear(T: Track, stands: THREE.Box3[], x: number, z: number, r: number) {
-  for (let i = 0; i < T.S.length; i += 2) if (Math.hypot(T.S[i].x - x, T.S[i].z - z) < T.wall + r) return false;
+type Foot = { x: number; z: number; yaw: number; w: number; d: number };
+
+/** Is (x, z) at least `rw` metres clear of the walls and `r` out of every grandstand and the city's buildings? */
+function clear(T: Track, stands: THREE.Box3[], foot: Foot[], x: number, z: number, r: number, rw = r) {
+  for (let i = 0; i < T.S.length; i += 2) if (Math.hypot(T.S[i].x - x, T.S[i].z - z) < T.wall + rw) return false;
   for (const b of stands) if (x > b.min.x - r && x < b.max.x + r && z > b.min.z - r && z < b.max.z + r) return false;
+  for (const b of foot) {
+    const dx = x - b.x;
+    const dz = z - b.z;
+    const c = Math.cos(b.yaw);
+    const s = Math.sin(b.yaw);
+    // into the building's own axes (the inverse of city.ts `corners`)
+    const lx = dx * c - dz * s;
+    const lz = dx * s + dz * c;
+    if (Math.abs(lx) < b.w / 2 + r && Math.abs(lz) < b.d / 2 + r) return false;
+  }
   return true;
 }
 
@@ -96,6 +112,7 @@ export async function applyProps(sc: THREE.Scene, T: Track, circuit: string, q: 
   sc.traverse((o) => {
     if (o.userData.stand) stands.push(new THREE.Box3().setFromObject(o));
   });
+  const foot: Foot[] = (sc.userData.cityFoot as Foot[] | undefined) ?? [];
   const rand = rng(97 + circuit.length);
   const n = T.S.length;
   set.items.forEach((it, k) => {
@@ -104,7 +121,7 @@ export async function applyProps(sc: THREE.Scene, T: Track, circuit: string, q: 
     if (!src) return;
     src.updateMatrixWorld(true);
     const size = new THREE.Box3().setFromObject(src).getSize(new THREE.Vector3());
-    const foot = Math.max(size.x, size.z) / 2;
+    const half = Math.max(size.x, size.z) / 2;
     const want = q === 0 ? it.n[0] : q === 1 ? Math.round((it.n[0] + it.n[1]) / 2) : it.n[1];
     const mats: THREE.Matrix4[] = [];
     const m4 = new THREE.Matrix4();
@@ -113,10 +130,11 @@ export async function applyProps(sc: THREE.Scene, T: Track, circuit: string, q: 
       const p = T.S[Math.floor(rand() * n)];
       const side = rand() < 0.5 ? -1 : 1;
       const s = it.s[0] + rand() * (it.s[1] - it.s[0]);
-      const d = T.wall + it.d[0] + rand() * (it.d[1] - it.d[0]) + foot * s * 0.5;
+      const d = T.wall + it.d[0] + rand() * (it.d[1] - it.d[0]) + (it.trunk ? 0 : half * s * 0.5);
       const x = p.x + p.nx * side * d;
       const z = p.z + p.nz * side * d;
-      if (!clear(T, stands, x, z, Math.max(1, foot * s * 0.8))) continue;
+      const reach = Math.max(1, half * s * 0.8);
+      if (!clear(T, stands, foot, x, z, it.trunk ? reach * 0.85 : reach, it.trunk ?? reach)) continue;
       const rot = it.along ? Math.atan2(p.tx, p.tz) + (side > 0 ? Math.PI : 0) + (rand() - 0.5) * 0.5 : rand() * Math.PI * 2;
       qq.setFromAxisAngle(new THREE.Vector3(0, 1, 0), rot);
       mats.push(m4.clone().compose(new THREE.Vector3(x, -0.05, z), qq, new THREE.Vector3(s, s * (0.85 + rand() * 0.3), s)));

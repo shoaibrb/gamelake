@@ -442,7 +442,8 @@ function signAtlas() {
 /** Load the bakes, lay the city out and add it. Resolves false (drawn towers stay) if a texture fails. */
 export async function buildCity(sc: THREE.Scene, T: Track, q: Quality, alive: () => boolean, look: CityLook = "night"): Promise<boolean> {
   const ld = new THREE.TextureLoader();
-  const ids: StyleId[] = ["apt", "loft", "office"];
+  // by day (Sakura) only the towers keep these facades; the streets are Japanese buildings (japan.ts)
+  const ids: StyleId[] = look === "day" ? ["office"] : ["apt", "loft", "office"];
   let tex: [THREE.Texture, THREE.Texture][];
   try {
     tex = await Promise.all(ids.map((id) => Promise.all([ld.loadAsync(`/drift/city/${id}_a.webp`), ld.loadAsync(`/drift/city/${id}_n.webp`)])));
@@ -455,7 +456,23 @@ export async function buildCity(sc: THREE.Scene, T: Track, q: Quality, alive: ()
   sc.traverse((o) => {
     if (o.userData.stand) stands.push(new THREE.Box3().setFromObject(o));
   });
-  const list = layout(T, stands, q, look);
+  const all = layout(T, stands, q, look);
+  // the footprints, so scenery placed after the city (trees, lamps) keeps out of the buildings
+  sc.userData.cityFoot = all.map((b) => ({ x: b.x, z: b.z, yaw: b.yaw, w: b.w, d: b.d }));
+  const list = look === "day" ? all.filter((b) => b.style === "office") : all;
+  if (look === "day") {
+    const jp = await import("./japan");
+    let jt: Awaited<ReturnType<typeof jp.loadJapanTex>>;
+    try {
+      jt = await jp.loadJapanTex();
+    } catch (e) {
+      console.warn(e);
+      return false;
+    }
+    if (!alive()) return false;
+    const near = nearTrack(T);
+    jp.buildJapan(sc, all.filter((b) => b.style !== "office"), jt, q, (x, z) => near(x, z, 120));
+  }
   ids.forEach((id, k) => {
     const st = STYLES[id];
     const [map, nrm] = tex[k];
@@ -483,8 +500,7 @@ export async function buildCity(sc: THREE.Scene, T: Track, q: Quality, alive: ()
     }
   });
   rooftops(sc, list, q, look);
-  if (look === "day") daySigns(sc, list);
-  else signs(sc, list);
+  if (look !== "day") signs(sc, list);
   return true;
 }
 
@@ -574,90 +590,4 @@ function signs(sc: THREE.Scene, list: Building[]) {
   if (!flat.length) return;
   const mat = new THREE.MeshBasicMaterial({ map: signAtlas(), toneMapped: false, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false });
   sc.add(new THREE.Mesh(mergeGeometries(flat), mat));
-}
-
-/** Sakura's painted shop signs (made-up shop words, no brands): vertical blades in katakana/kanji, banners over shops. */
-const DAY_WORDS = ["ラーメン", "カラオケ", "寿司", "喫茶", "本屋", "居酒屋", "ホテル", "うどん", "薬局", "花屋", "焼肉", "そば", "ゲーム", "文具", "和菓子", "パン"];
-const DAY_COLS: [string, string][] = [
-  ["#e8283c", "#ffffff"],
-  ["#ffd21f", "#1b1b1b"],
-  ["#1f6fe0", "#ffffff"],
-  ["#ffffff", "#d81b2c"],
-  ["#13a36b", "#ffffff"],
-  ["#ff7a1a", "#ffffff"],
-  ["#1b1b1b", "#ffd21f"],
-  ["#f6e7c8", "#7a2416"],
-];
-/** 16 words, each as a vertical blade (left half of a 64 × 256 cell) and a horizontal banner (an 512 × 96 strip). */
-function dayAtlas() {
-  return canvasTex(1024, 1024, (g) => {
-    g.textAlign = "center";
-    g.textBaseline = "middle";
-    DAY_WORDS.forEach((w, i) => {
-      const [bg, fg] = DAY_COLS[i % DAY_COLS.length];
-      // blades: 16 columns of 64 × 512 across the top half
-      const x = i * 64;
-      g.fillStyle = bg;
-      g.fillRect(x, 0, 64, 512);
-      g.strokeStyle = fg;
-      g.lineWidth = 3;
-      g.strokeRect(x + 4, 4, 56, 504);
-      g.fillStyle = fg;
-      g.font = "bold 44px sans-serif";
-      const chars = [...w];
-      const step = 470 / Math.max(chars.length, 2);
-      chars.forEach((ch, k) => g.fillText(ch, x + 32, 26 + step * (k + 0.5)));
-      // banners: two columns of 512 × 64 down the bottom half
-      const bx = (i % 2) * 512;
-      const by = 512 + Math.floor(i / 2) * 64;
-      g.fillStyle = bg;
-      g.fillRect(bx, by, 512, 64);
-      g.fillStyle = fg;
-      g.fillRect(bx, by + 56, 512, 4);
-      g.font = "bold 40px sans-serif";
-      g.fillText(chars.join(" "), bx + 256, by + 30, 480);
-    });
-  });
-}
-
-function daySigns(sc: THREE.Scene, list: Building[]) {
-  const r = rng(909);
-  const parts: THREE.BufferGeometry[] = [];
-  const setUv = (g: THREE.BufferGeometry, u0: number, u1: number, v0: number, v1: number) => {
-    const uv = g.getAttribute("uv") as THREE.BufferAttribute;
-    for (let k = 0; k < uv.count; k++) uv.setXY(k, u0 + uv.getX(k) * (u1 - u0), 1 - (v0 + (1 - uv.getY(k)) * (v1 - v0)));
-  };
-  for (const b of list) {
-    if (!b.front) continue;
-    // a banner over the shop front, facing the track
-    const n = b.w >= 18 ? 2 : 1;
-    for (let i = 0; i < n; i++) {
-      const word = Math.floor(r() * DAY_WORDS.length);
-      const w = 4.5 + r() * 2.5;
-      const g = new THREE.PlaneGeometry(w, w / 8);
-      setUv(g, ((word % 2) * 512) / 1024, ((word % 2) * 512 + 512) / 1024, (512 + Math.floor(word / 2) * 64) / 1024, (512 + Math.floor(word / 2) * 64 + 64) / 1024);
-      const lx = (r() - 0.5) * (b.w - w - 2);
-      g.rotateY(Math.PI).translate(lx, 3.2 + w / 16, -b.d / 2 - 0.12);
-      g.rotateY(b.yaw).translate(b.x, 0, b.z);
-      parts.push(g);
-    }
-    // a vertical blade sign off the wall on most shops, readable from both ways along the street
-    if (r() < 0.8 && b.floors >= 3) {
-      const word = Math.floor(r() * DAY_WORDS.length);
-      const h = 6 + r() * 4;
-      const g = new THREE.PlaneGeometry(h / 6.5, h);
-      setUv(g, (word * 64) / 1024, (word * 64 + 64) / 1024, 0, 512 / 1024);
-      const both = mergeGeometries([g, g.clone().rotateY(Math.PI)]);
-      const lx = (r() < 0.5 ? -1 : 1) * (b.w / 2 - 1.2);
-      both.applyMatrix4(new THREE.Matrix4().makeRotationY(Math.PI / 2).premultiply(new THREE.Matrix4().makeTranslation(lx, 4.4 + h / 2, -b.d / 2 - h / 13 - 0.2)));
-      both.rotateY(b.yaw).translate(b.x, 0, b.z);
-      parts.push(both);
-    }
-  }
-  if (!parts.length) return;
-  const mat = new THREE.MeshStandardMaterial({ map: dayAtlas(), roughness: 0.55, side: THREE.DoubleSide, emissive: 0xffffff, emissiveIntensity: 0.06 });
-  mat.emissiveMap = mat.map;
-  const mesh = new THREE.Mesh(mergeGeometries(parts), mat);
-  mesh.castShadow = true;
-  sc.add(mesh);
 }

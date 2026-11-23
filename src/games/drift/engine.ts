@@ -85,6 +85,10 @@ export type Car = {
   rub: number;
   rubX: number;
   rubZ: number;
+  /** After a knock from another car: extra yaw (rad/s, fades on its own, on top of what the driver steers) and
+   *  seconds of looser grip, so a side or rear-corner hit turns the car and shoves it sideways like a real one. */
+  kw: number;
+  kg: number;
 };
 
 export type Ev =
@@ -117,7 +121,7 @@ export function newCar(T: Track, id: number, k: number, spec: Spec): Car {
     id, spec, x: g.x, z: g.z, h: g.h, vx: 0, vz: 0, w: 0, steer: 0,
     ti: g.i, dist: -(T.len - T.S[g.i].s), lap: 0, lastS: T.S[g.i].s, done: null, off: 0, surf: "road",
     slip: 0, drifting: false, held: 0, combo: 0, mult: 1, idle: 0, score: 0,
-    nitro: 0.25, boosting: false, braking: false, fire: false, stun: 0, hit: 0, best: 0, crashes: 0, stuck: 0, wrongT: 0, dgrace: 0, ghost: 0, deep: false, rub: 0, rubX: 0, rubZ: 0,
+    nitro: 0.25, boosting: false, braking: false, fire: false, stun: 0, hit: 0, best: 0, crashes: 0, stuck: 0, wrongT: 0, dgrace: 0, ghost: 0, deep: false, rub: 0, rubX: 0, rubZ: 0, kw: 0, kg: 0,
   };
 }
 
@@ -149,6 +153,7 @@ export function stepCar(R: Race, c: Car, inp: Input, dt = STEP) {
   const g = (T.def.grip?.[c.surf] ?? GRIP[c.surf]) * c.spec.grip;
   const stun = c.stun > 0;
   if (stun) c.stun = Math.max(0, c.stun - dt);
+  c.kg = Math.max(0, c.kg - dt);
   const live = R.started && c.done === null;
   const thr = live && !stun ? inp.throttle : 0;
   const brk = live ? inp.brake : 0;
@@ -210,7 +215,7 @@ export function stepCar(R: Race, c: Car, inp: Input, dt = STEP) {
     c.vz = Math.cos(vdir) * spd;
   } else {
     // grip: the steering turns the car, the tyres pull the sideways velocity away and carry the speed round
-    const grip = (c.drifting || c.dgrace > 0 ? 3 : 5.4) * g;
+    const grip = (c.drifting || c.dgrace > 0 ? 3 : 5.4) * g * (c.kg > 0 ? 0.45 : 1);
     const yawTarget = c.steer * clamp(vl / 7, -1, 1) * 1.35 * (1 / (1 + Math.max(0, vl - 20) / 55));
     c.w += (yawTarget - c.w) * Math.min(1, dt * 7.5);
     c.h = wrapA(c.h + c.w * dt);
@@ -230,6 +235,12 @@ export function stepCar(R: Race, c: Car, inp: Input, dt = STEP) {
     vs *= kept / sp1;
     c.vx = nfx * vl + nlx * vs;
     c.vz = nfz * vl + nlz * vs;
+  }
+  // a knock's spin turns the body on top of the driver's steering and fades out (tyres scrubbing it away)
+  if (c.kw !== 0) {
+    c.h = wrapA(c.h + c.kw * dt);
+    c.kw *= Math.exp(-KW_FADE * dt);
+    if (Math.abs(c.kw) < 0.02) c.kw = 0;
   }
   c.x += c.vx * dt;
   c.z += c.vz * dt;
@@ -328,6 +339,8 @@ export function respawn(R: Race, c: Car) {
   c.vx = p.tx * 10;
   c.vz = p.tz * 10;
   c.w = 0;
+  c.kw = 0;
+  c.kg = 0;
   c.steer = 0;
   c.stun = 0;
   c.stuck = 0;
@@ -468,11 +481,12 @@ export function collide(R: Race, a: Car, b: Car) {
   a.vz -= (j * nz) / ma;
   b.vx += (j * nx) / mb;
   b.vz += (j * nz) / mb;
-  if (power > 4) {
-    // spin: an off-centre hit turns the car (rear-corner hits most), only for real hits
-    const k = Math.min(1, (power - 4) / 6) * 0.5;
-    spinFrom(a, [cx, cz], -nx, -nz, (j / ma) * k);
-    spinFrom(b, [cx, cz], nx, nz, (j / mb) * k);
+  if (power > 2.5) {
+    // spin: the push's angular impulse about each car's centre (a nudge on the rear corner turns a car most,
+    // a hit square on the bumper or through the middle hardly at all); gentle taps fade in
+    const k = Math.min(1, (power - 2.5) / 5);
+    spinFrom(a, [cx, cz], -nx, -nz, j * k);
+    spinFrom(b, [cx, cz], nx, nz, j * k);
   }
   if (power > 9) {
     crash(R, a, power * 0.6);
@@ -481,12 +495,23 @@ export function collide(R: Race, a: Car, b: Car) {
   if (power > 5) R.ev.push({ t: "bump", a: a.id, b: b.id, power, x: cx, z: cz });
 }
 
-function spinFrom(c: Car, at: [number, number], nx: number, nz: number, k: number) {
+/** Knock spin: how strongly a hit turns a car (1 = a rigid box on ice; tyres take most of it), the most a
+ *  knock can spin a car (rad/s) and how fast that fades: a hard rear-corner hit turns a car ~40–60°, not round. */
+const SPIN_K = 0.5;
+const KW_MAX = 2.6;
+const KW_FADE = 2.8;
+
+function spinFrom(c: Car, at: [number, number], nx: number, nz: number, j: number) {
   const rx = at[0] - c.x;
   const rz = at[1] - c.z;
-  // torque from the push direction (nx,nz) at lever (rx,rz), about the vertical axis
-  const tq = rx * nz - rz * nx;
-  c.w += clamp(tq * k * 0.35, -2.5, 2.5);
+  // angular impulse r × J about the vertical axis, over the body's moment of inertia (a box of 2hl × 2hw).
+  // Heading h grows toward the car's left ((cos h, −sin h)), so a push that makes the struck point move along
+  // the push gives rz·nx − rx·nz > 0 (the rear swings away from whoever hit it)
+  const tq = rz * nx - rx * nz;
+  const I = (c.spec.mass * (4 * c.spec.hl * c.spec.hl + 4 * c.spec.hw * c.spec.hw)) / 12;
+  const dw = (tq * j * SPIN_K) / I;
+  c.kw = clamp(c.kw + dw, -KW_MAX, KW_MAX);
+  c.kg = Math.max(c.kg, Math.min(0.7, Math.abs(dw) * 0.3));
 }
 
 /** Race order: finished cars by time, then by distance. */
