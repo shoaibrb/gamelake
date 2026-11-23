@@ -118,6 +118,8 @@ export function Drift({ locale }: { locale: Locale }) {
     /** Frame-time average (ms) and how long it has been slow / fast, for automatic quality. */
     ft: 16.7,
     slowFor: 0,
+    noWatch: false,
+    qSaved: false,
     fastFor: 0,
     SceneCls: null as typeof import("./scene").DriftScene | null,
     R: null as Race | null,
@@ -471,6 +473,8 @@ export function Drift({ locale }: { locale: Locale }) {
     if (!w.__GL_TEST__) return;
     // end the race at a place, for end-card tests (a software-drawn browser races ~10× slower than real time)
     w.__driftEnd = (place) => finishRef.current(place);
+    // screenshots in a software-drawn browser: keep the resolution where it starts
+    (w as unknown as { __driftNoWatch?: () => void }).__driftNoWatch = () => (g.current.noWatch = true);
     w.__drift = () => {
       const gg = g.current;
       const R = gg.R;
@@ -618,7 +622,7 @@ export function Drift({ locale }: { locale: Locale }) {
         sc.render();
         // automatic quality: while racing, watch the frame time; draw fewer pixels when frames drag, and if
         // that isn't enough step down a quality level (remembered for next time); come back up when it's smooth
-        if (gg.status === "racing" && dt > 0 && dt < 0.25) {
+        if (gg.status === "racing" && dt > 0 && dt < 0.25 && !gg.noWatch) {
           gg.ft += (dt * 1000 - gg.ft) * 0.05;
           if (gg.ft > 21) {
             gg.slowFor += dt;
@@ -630,15 +634,16 @@ export function Drift({ locale }: { locale: Locale }) {
           if (gg.slowFor > 1.5) {
             gg.slowFor = 0;
             gg.ft = 16.7;
-            if (sc.ratio > 0.7) sc.setRatio(sc.ratio * 0.85);
-            else if (gg.q > 0) {
-              gg.q = (gg.q - 1) as Quality;
-              saveQuality(gg.q);
-              rebuildRef.current();
+            // only the resolution changes mid-race (a quality swap recompiles every shader = a freeze), and never
+            // far below the screen's own pixels; still too slow there = the next race starts a level lower
+            if (sc.ratio > sc.minRatio + 0.01) sc.setRatio(sc.ratio * 0.9);
+            else if (gg.q > 0 && !gg.qSaved) {
+              gg.qSaved = true;
+              saveQuality((gg.q - 1) as Quality);
             }
-          } else if (gg.fastFor > 5 && sc.ratio < sc.maxRatio) {
+          } else if (gg.fastFor > 2 && sc.ratio < sc.maxRatio) {
             gg.fastFor = 0;
-            sc.setRatio(sc.ratio * 1.1);
+            sc.setRatio(sc.ratio * 1.12);
           }
         }
       }

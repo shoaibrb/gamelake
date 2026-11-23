@@ -1521,6 +1521,20 @@ clear the wall, the crown only has to stay out of buildings); street cherries ar
 scale they were 11–17 m and poked through buildings). Night (Midnight) is byte-for-byte the old layout. Scenery glbs are meshopt
 (envProps sets `MeshoptDecoder`). Street viewer `/home/claude/tools/drift/jpview/` (esbuild entry.ts into public/_jpview, NEVER
 commit it; shot.py on 8792), test drive `/home/claude/tests/driftenv/sakura2.py` (out/ on 8791).
+Sharp at speed, and Sakura's look (23 Nov 2026, Shoaib: "the car becomes blurry at speed", Sakura "very low quality compared to
+midnight"): the frame watch dropped the resolution to 0.6× whenever frames dragged (busier at speed) and then rebuilt the scene a quality
+level lower mid-race. Now it only lowers the resolution, never under `DriftScene.minRatio` (0.9× of the screen's own pixels, 0.85 on
+phones); still slow there = the NEXT race starts a level lower (`qSaved`, no rebuild mid-race); it climbs back after 2 s of smooth
+frames. The bloom composer renders into an MSAA target (4 samples, 2 on phones: the canvas's own antialias did nothing behind it) and
+follows `setRatio` (`comp.setPixelRatio`). Shadows follow the car in whole texels (no crawling edges). Sakura: a sky-dome environment
+with a far-city band and the sun (glass and paint mirror a real sky), less hemisphere light and a stronger sun, a 96 m shadow box at full
+quality, darker office glass with per-panel variation, darker asphalt, grey concrete pavement (the paving scan read as dirt), the red band
+over the scanned wall, a fine pale catch fence (`catchFence(..., fine)`), a Fuji-shaped mountain, far low ridges, and japan.ts walls with
+contact shade (vertex colour darker toward the street), floor bands and side windows. The sky dome now follows the camera
+(`userData.sky`): at the origin its far side fell past the camera's far plane and a pale polygon showed in the sky. Viewer for both
+circuits: `/home/claude/tools/drift/sceneview/` (esbuild entry.ts into public/_sv, NEVER commit it; serve public/ on 8792; shot.py
+`<circuit> <q> <out> '[[s, off, speed] | [s, o, y, ls, lo, ly]]'`, also prints draw calls / triangles). Teleporting cars there makes smoke:
+shoot chase views before free-camera ones.
 Car knocks (23 Nov 2026, Shoaib: "hits from the side or back should spin cars, not too much, like real physics"): `collide` gives each
 car the real angular impulse r × J / I (I of a 2hl × 2hw box, `SPIN_K` 0.5 for the tyres) as `Car.kw`, a yaw rate on top of the
 driver's steering that fades (`KW_FADE` 2.8, capped `KW_MAX` 2.6), and `kg` seconds of looser grip so the shove carries. The old

@@ -78,16 +78,21 @@ class Builder {
     this.col = [c.r, c.g, c.b];
     return this;
   }
+  /** Contact shade on walls: darker near the street (sunlight never reaches the bottom of a narrow street),
+   *  the baked stand-in for ambient occlusion. Glass, signs and pictures keep their own light. */
+  private shade = true;
   private vert(b: Buf, p: V3, n: V3, u: number, v: number) {
     b.p.push(this.x + p[0] * this.cs + p[2] * this.sn, p[1], this.z - p[0] * this.sn + p[2] * this.cs);
     b.n.push(n[0] * this.cs + n[2] * this.sn, n[1], -n[0] * this.sn + n[2] * this.cs);
     b.uv.push(u, v);
-    b.c.push(this.col[0], this.col[1], this.col[2]);
+    const k = this.shade && Math.abs(n[1]) < 0.5 ? 0.58 + 0.42 * Math.pow(Math.min(1, Math.max(0, p[1]) / 4), 0.65) : 1;
+    b.c.push(this.col[0] * k, this.col[1] * k, this.col[2] * k);
   }
   /** A flat face from corner `o` along U (to the right as seen from outside) and V (up): faces U × V.
    *  `uv` gives the texture rectangle; without it the scan repeats in metres, continuous across faces. */
   face(m: Mat, o: V3, U: V3, V: V3, uv?: [number, number, number, number]) {
     const b = this.bufs[m];
+    this.shade = m !== "glass" && m !== "signs" && m !== "detail";
     const n = norm(cross(U, V));
     let u0: number, u1: number, v0: number, v1: number;
     if (uv) [u0, u1, v0, v1] = uv;
@@ -114,6 +119,7 @@ class Builder {
   /** A triangle (corners counter-clockwise as seen from outside), the scan in metres. */
   tri(m: Mat, a: V3, b2: V3, c: V3, ax: "x" | "z") {
     const b = this.bufs[m];
+    this.shade = true;
     const n = norm(cross(sub(b2, a), sub(c, a)));
     const s = SCALE[m as Tex] ?? 2;
     const k = ax === "x" ? 0 : 2;
@@ -288,6 +294,36 @@ function shophouse(B: Builder, r: R, x0: number, x1: number, z0: number, z1: num
   roofTop(B, r, x0, x1, z0, z1, H, q);
 }
 
+/** A slab edge at each floor line, round the front and both sides: the line that makes a wall read as floors. */
+function floorBands(B: Builder, x0: number, x1: number, z0: number, z1: number, floors: number, fh: number, tint: number, from = 1) {
+  const c = new THREE.Color(tint).multiplyScalar(0.86).getHex();
+  for (let f = from; f < floors; f++) {
+    const y = f * fh;
+    B.color(c).box("concrete", x0 - 0.07, y - 0.1, z0 - 0.07, x1 + 0.07, y + 0.14, z1, "b");
+  }
+  // the parapet's coping
+  B.color(c).box("concrete", x0 - 0.1, floors * fh, z0 - 0.1, x1 + 0.1, floors * fh + 0.2, z1 + 0.1, "");
+}
+
+/** Windows punched in a side wall (x = `xs`, facing `dir` ±1), one or two a floor, with a frame and a sill. */
+function sideWindows(B: Builder, r: R, xs: number, dir: number, z0: number, z1: number, floors: number, fh: number, from: number) {
+  const d = z1 - z0;
+  const n = d > 9 ? 2 : 1;
+  for (let f = from; f < floors; f++) {
+    const y = f * fh + 0.85;
+    for (let i = 0; i < n; i++) {
+      if (r() < 0.15) continue;
+      const cz = z0 + ((i + 0.5) * d) / n;
+      const ww = 1.3;
+      const x = xs + dir * 0.03;
+      // frame, then the glass just in front of the wall, a sill under it
+      B.color(0xd6d8d8).face("plain", [x, y - 0.07, cz + dir * (ww / 2 + 0.07)], [0, 0, -dir * (ww + 0.14)], [0, 1.39, 0]);
+      B.color(pick(r, GLASS)).face("glass", [x + dir * 0.01, y, cz + (dir * ww) / 2], [0, 0, -dir * ww], [0, 1.25, 0]);
+      B.color(0xbfc2c2).box("plain", Math.min(xs, xs + dir * 0.16), y - 0.12, cz - ww / 2 - 0.1, Math.max(xs, xs + dir * 0.16), y - 0.02, cz + ww / 2 + 0.1, "");
+    }
+  }
+}
+
 /** A narrow mixed-use mid-rise: tiled, a window band a floor, a stack of hanging signs down one corner. */
 function midrise(B: Builder, r: R, l: Lot, q: Quality, near: boolean) {
   const x0 = -l.w / 2, x1 = l.w / 2, z0 = -l.d / 2, z1 = l.d / 2;
@@ -310,8 +346,16 @@ function midrise(B: Builder, r: R, l: Lot, q: Quality, near: boolean) {
         B.color(0xcfd3d6).box("plain", mx - 0.05, y, z0 - 0.08, mx + 0.05, y + 1.55, z0 - 0.02, "t");
       }
     }
+    // a frame round the window band and a sill under it
+    B.color(0xc9cccc).box("plain", x0 + 0.42, y - 0.16, z0 - 0.14, x1 - 0.42, y - 0.03, z0, "");
+    B.color(0x55595c).box("plain", x0 + 0.42, y + 1.55, z0 - 0.06, x1 - 0.42, y + 1.62, z0, "");
     // the back and sides get windows too (from the far side of the track)
     B.color(0x7d97ab).face("glass", [x0 + 0.6, y, z1 + 0.03], [w - 1.2, 0, 0], [0, 1.4, 0]);
+  }
+  floorBands(B, x0, x1, z0, z1, floors, 3.1, tint);
+  if (q > 0) {
+    sideWindows(B, r, x0, -1, z0 + 0.5, z1 - 0.5, floors, 3.1, 1);
+    sideWindows(B, r, x1, 1, z0 + 0.5, z1 - 0.5, floors, 3.1, 1);
   }
   if (near) {
     // the sign stack: one hanging blade per floor down the front corner, readable along the street
@@ -371,6 +415,12 @@ function mansion(B: Builder, r: R, l: Lot, q: Quality, near: boolean) {
     const y = f * 2.9 + 0.9;
     B.color(0x7f97a8).face("glass", [x0 + 0.8, y, z1 + 0.02], [l.w - 1.6, 0, 0], [0, 1.2, 0]);
   }
+  if (q > 0) {
+    sideWindows(B, r, x0, -1, z0 + 0.4, z1 - 0.4, floors, 2.9, 0);
+    sideWindows(B, r, x1, 1, z0 + 0.4, z1 - 0.4, floors, 2.9, 0);
+  }
+  const cop = new THREE.Color(tint).multiplyScalar(0.84).getHex();
+  B.color(cop).box("concrete", x0 - 0.1, H + 0.6, z0 - 0.1, x1 + 0.1, H + 0.8, z1 + 0.1, "");
   roofTop(B, r, x0, x1, z0, z1, H + 0.6, q);
 }
 

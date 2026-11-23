@@ -66,37 +66,52 @@ export function buildSakura(sc: THREE.Scene, T: Track, q: Quality = 2) {
     sun.position.set(-760, 600, 560);
     sun.scale.setScalar(260);
     sc.add(sun);
-    // the mountain: a broad cone, blue-grey with a snow cap, hazy with distance
-    const mg = new THREE.ConeGeometry(520, 300, 48, 6, true);
+    // the mountain: a Fuji-shaped lathe (concave flanks, a flat crater top), snow running down its gullies in
+    // fingers, blue-grey rock below fading into the haze toward the foot: far away, so lit by colour only
+    const prof: THREE.Vector2[] = [];
+    for (let i = 0; i <= 28; i++) {
+      const t = i / 28;
+      // radius from the foot (520) to the crater rim (46), the flanks curving in
+      prof.push(new THREE.Vector2(46 + 474 * Math.pow(1 - t, 1.9), -150 + 300 * t));
+    }
+    prof.push(new THREE.Vector2(0, 148));
+    const mg = new THREE.LatheGeometry(prof, 120);
     const pos = mg.getAttribute("position") as THREE.BufferAttribute;
     const col: number[] = [];
-    const rock = new THREE.Color(0x7d8ea6);
-    const snow = new THREE.Color(0xf4f7fb);
+    const rock = new THREE.Color(0x6f8098);
+    const haze = new THREE.Color(0xb7c7d8);
+    const snow = new THREE.Color(0xf2f5fa);
+    const shadeS = new THREE.Color(0xc9d3e2);
     for (let i = 0; i < pos.count; i++) {
       const y = pos.getY(i) / 300 + 0.5;
-      // a ragged snow line
       const a = Math.atan2(pos.getZ(i), pos.getX(i));
-      const line = 0.68 + Math.sin(a * 7) * 0.04 + Math.sin(a * 13) * 0.02;
-      const c = y > line ? snow : rock.clone().lerp(new THREE.Color(0xa9b6c6), 1 - y);
+      // gullies: snow reaches further down in narrow fingers
+      const g = Math.pow(Math.abs(Math.sin(a * 23)), 6) * 0.16 + Math.pow(Math.abs(Math.sin(a * 9 + 1.3)), 8) * 0.1;
+      const line = 0.7 - g + Math.sin(a * 5) * 0.02;
+      // the sun from the left: the right-hand flank a shade darker
+      const lit = 0.82 + 0.18 * Math.cos(a + 0.6);
+      const c = y > line ? snow.clone().lerp(shadeS, 1 - lit) : rock.clone().multiplyScalar(lit).lerp(haze, Math.pow(1 - y, 1.4));
+      // a soft edge at the snow line
+      if (y > line && y < line + 0.03) c.lerp(rock, 0.35);
       col.push(c.r, c.g, c.b);
     }
     mg.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
     const mountain = new THREE.Mesh(mg, new THREE.MeshBasicMaterial({ vertexColors: true, fog: false }));
     mountain.position.set(cx + 200, 120, cz - 1150);
     sc.add(mountain);
-    // low hazy hills all round
+    // low hazy ridges all round, far out and wide: a soft line under the sky, never a blob over the roofs
     const hills: THREE.BufferGeometry[] = [];
-    for (let i = 0; i < 18; i++) {
-      const a = (i / 18) * Math.PI * 2 + rand() * 0.2;
-      const r = 1000 + rand() * 120;
-      const h = 40 + rand() * 70;
-      const g = new THREE.SphereGeometry(1, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2);
-      g.scale(160 + rand() * 120, h, 120);
-      g.rotateY(-a);
+    for (let i = 0; i < 22; i++) {
+      const a = (i / 22) * Math.PI * 2 + rand() * 0.15;
+      const r = 1180 + rand() * 140;
+      const h = 22 + rand() * 34;
+      const g = new THREE.SphereGeometry(1, 32, 10, 0, Math.PI * 2, 0, Math.PI / 2);
+      g.scale(380 + rand() * 260, h, 160);
+      g.rotateY(-a + Math.PI / 2);
       g.translate(cx + Math.cos(a) * r, -2, cz + Math.sin(a) * r);
       hills.push(clean(g));
     }
-    sc.add(new THREE.Mesh(mergeGeometries(hills), new THREE.MeshBasicMaterial({ color: 0x9fb2a6, fog: false, transparent: true, opacity: 0.7 })));
+    sc.add(new THREE.Mesh(mergeGeometries(hills), new THREE.MeshBasicMaterial({ color: 0xa9bccb, fog: false })));
   }
 
   // ground: city pavement, a little green in the gaps
@@ -232,7 +247,11 @@ export function buildSakura(sc: THREE.Scene, T: Track, q: Quality = 2) {
     face.receiveShadow = true;
     sc.add(face);
     sc.add(new THREE.Mesh(strip(T, o - 0.3, o + 0.3, 1.0, 8, 2), capMat));
-    if (q > 0) catchFence(sc, T, s * (T.wall + 0.45), 1.05, 3.4, 0x9aa0a8);
+    // the painted red band stays on top of the scanned concrete (the scan replaces the drawn face)
+    const band = new THREE.Mesh(wallBand(T, o - s * 0.015, 0.72, 0.86), new THREE.MeshStandardMaterial({ color: 0xc8283a, roughness: 0.6, side: THREE.DoubleSide }));
+    band.receiveShadow = true;
+    sc.add(band);
+    if (q > 0) catchFence(sc, T, s * (T.wall + 0.45), 1.05, 3.4, 0xc4c8cd, true);
   }
   const dayBoard = (bg: string, fg: string, word: string) => (g: CanvasRenderingContext2D) => {
     g.fillStyle = bg;

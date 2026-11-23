@@ -109,15 +109,19 @@ export function skyDome(top: number, horizon: number, below: number, radius = 14
   const m = new THREE.Mesh(new THREE.SphereGeometry(radius, 32, 16), mat);
   m.renderOrder = -10;
   m.frustumCulled = false;
+  // the scene keeps it centred on the camera: left at the origin, its far side fell past the camera's far plane
+  // and the plain background showed through as a pale polygon in the sky
+  m.userData.sky = true;
   return m;
 }
 
 /** Catch fences on top of the barriers: see-through wire mesh between steel posts every 6 m. */
-export function catchFence(sc: THREE.Scene, T: Track, o: number, y0: number, y1: number, tint = 0x8a8f99) {
+export function catchFence(sc: THREE.Scene, T: Track, o: number, y0: number, y1: number, tint = 0x8a8f99, fine = false) {
+  // `fine`: thin galvanised wire for daylight (the night weight reads as a dark wall in the sun)
   const wire = canvasTex(64, 64, (g) => {
     g.clearRect(0, 0, 64, 64);
-    g.strokeStyle = "rgba(220,225,235,.9)";
-    g.lineWidth = 2;
+    g.strokeStyle = fine ? "rgba(235,238,242,.75)" : "rgba(220,225,235,.9)";
+    g.lineWidth = fine ? 1.1 : 2;
     for (let i = -64; i < 128; i += 16) {
       g.beginPath();
       g.moveTo(i, 0);
@@ -128,7 +132,7 @@ export function catchFence(sc: THREE.Scene, T: Track, o: number, y0: number, y1:
     }
   });
   wire.repeat.set(1, 1);
-  const mat = new THREE.MeshStandardMaterial({ color: tint, map: wire, alphaMap: wire, transparent: true, alphaTest: 0.25, side: THREE.DoubleSide, metalness: 0.6, roughness: 0.5, depthWrite: false });
+  const mat = new THREE.MeshStandardMaterial({ color: tint, map: wire, alphaMap: wire, transparent: true, alphaTest: fine ? 0.12 : 0.25, side: THREE.DoubleSide, metalness: fine ? 0.25 : 0.6, roughness: 0.5, depthWrite: false, opacity: fine ? 0.7 : 1 });
   const g = wallBand(T, o, y0, y1, 2);
   // wire squares about 0.45 m: stretch the uv to metres
   const uv = g.getAttribute("uv") as THREE.BufferAttribute;

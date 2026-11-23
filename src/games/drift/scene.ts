@@ -27,6 +27,7 @@ export class DriftScene {
   cam: THREE.PerspectiveCamera;
   comp: EffectComposer | null = null;
   bloom: UnrealBloomPass | null = null;
+  private sky: THREE.Object3D | null = null;
   T: Track;
   cars: CarMesh[] = [];
   private smoke: { s: THREE.Sprite; life: number; max: number; vx: number; vy: number; vz: number; grow: number }[] = [];
@@ -60,6 +61,8 @@ export class DriftScene {
   /** Device pixels per CSS pixel now, and the most this quality allows (the game lowers it when frames drag). */
   ratio = 1;
   maxRatio = 1;
+  /** The lowest the frame watch may go: close to the screen's own pixels, so the car never turns soft at speed. */
+  minRatio = 0.9;
 
   constructor(canvas: HTMLCanvasElement, T: Track, looks: CarLook[], opts: SceneOpts) {
     this.T = T;
@@ -69,12 +72,14 @@ export class DriftScene {
     // light quality draws fewer pixels (the browser scales the picture up)
     this.maxRatio = q === 2 ? (opts.phone ? 1.6 : 1.75) : q === 1 ? 1.25 : 1;
     this.ratio = Math.min(window.devicePixelRatio || 1, this.maxRatio);
+    // dropping under the screen's own pixels is what blurred the car at speed: at most a little under 1×
+    this.minRatio = Math.min(this.ratio, Math.min(1, window.devicePixelRatio || 1) * (opts.phone ? 0.85 : 0.9));
     r.setPixelRatio(this.ratio);
     r.toneMapping = THREE.ACESFilmicToneMapping;
     const id = T.def.id;
     const day = id !== "midnight";
     const LOOK: Record<string, { bg: number; fog: [number, number, number]; env: number; hemi: [number, number, number]; sun: [number, number]; sunOff: [number, number, number]; exp: number }> = {
-      sakura: { bg: 0x9cc4ec, fog: [0xc9dcec, 140, 760], env: 0x7fa9d6, hemi: [0xc4dcff, 0x6d6252, 1.25], sun: [0xfff0dc, 3.1], sunOff: [-50, 70, 38], exp: 0.92 },
+      sakura: { bg: 0x9cc4ec, fog: [0xc3d6e8, 130, 720], env: 0x7fa9d6, hemi: [0xc4dcff, 0x5b5146, 0.78], sun: [0xffeed6, 3.7], sunOff: [-50, 62, 38], exp: 0.95 },
     };
     const look = LOOK[id] ?? LOOK.sakura;
     this.sunOff = look.sunOff;
@@ -99,10 +104,35 @@ export class DriftScene {
       env.add(m);
     };
     if (day) {
-      glow(0xdfeeff, 0, 14, 0, 40, 0.2, 40, 1.4);
-      glow(0xfff1d6, -14, 9, 10, 6, 6, 0.2, 4);
-      glow(0x8c8478, 0, -3, 0, 60, 0.2, 60, 0.6);
-      glow(0xffb7cf, 12, 3, -10, 10, 3, 0.2, 0.8);
+      // a sky dome (deep blue overhead, hazy at the horizon), a band of far city round it and the sun: glass
+      // towers and paint mirror a real sky with a skyline in it instead of one flat blue
+      const dome = new THREE.Mesh(
+        new THREE.SphereGeometry(50, 32, 16),
+        new THREE.ShaderMaterial({
+          side: THREE.BackSide,
+          depthWrite: false,
+          vertexShader: "varying vec3 vP; void main(){ vP = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+          fragmentShader: `varying vec3 vP;
+float hh(float x){ return fract(sin(x * 91.7) * 43758.5); }
+void main(){
+  vec3 d = normalize(vP);
+  float up = clamp(d.y, -1.0, 1.0);
+  vec3 sky = mix(vec3(0.80, 0.88, 0.95), vec3(0.26, 0.47, 0.80), pow(max(up, 0.0), 0.55));
+  // far city: blocks of uneven height round the horizon, darker below
+  float a = atan(d.z, d.x) * 22.0;
+  float top = 0.03 + 0.13 * hh(floor(a)) * hh(floor(a * 0.37) + 3.0);
+  vec3 city = mix(vec3(0.33, 0.37, 0.42), vec3(0.55, 0.60, 0.66), smoothstep(-0.05, top, up));
+  vec3 c = up < top ? city : sky;
+  if (up < -0.02) c = mix(vec3(0.30, 0.29, 0.28), vec3(0.18, 0.18, 0.19), clamp(-up * 3.0, 0.0, 1.0));
+  // the sun
+  vec3 sd = normalize(vec3(-0.55, 0.62, 0.42));
+  float s = max(dot(d, sd), 0.0);
+  c += vec3(1.0, 0.93, 0.8) * (pow(s, 400.0) * 30.0 + pow(s, 12.0) * 0.35);
+  gl_FragColor = vec4(c, 1.0);
+}`,
+        }),
+      );
+      env.add(dome);
     } else {
       glow(CYAN, -9, 2.5, 0, 0.3, 0.3, 40, 3);
       glow(PINK, 9, 2.5, 0, 0.3, 0.3, 40, 3);
@@ -112,14 +142,17 @@ export class DriftScene {
     }
     const pm = new THREE.PMREMGenerator(r);
     sc.environment = pm.fromScene(env, 0.02).texture;
-    sc.environmentIntensity = day ? 0.7 : 0.9;
+    sc.environmentIntensity = day ? 0.85 : 0.9;
 
     sc.add(day ? new THREE.HemisphereLight(look.hemi[0], look.hemi[1], look.hemi[2]) : new THREE.HemisphereLight(0x8a96d8, 0x141420, 1.0));
     const sun = new THREE.DirectionalLight(day ? look.sun[0] : 0xc8d8ff, day ? look.sun[1] : 1.6);
     sun.castShadow = q > 0;
     const sm = q === 2 && !opts.phone ? 2048 : 1024;
     sun.shadow.mapSize.set(sm, sm);
-    Object.assign(sun.shadow.camera, { left: -30, right: 30, top: 30, bottom: -30, near: 1, far: 160 });
+    // by day the shadows are what give the street its shape: a wider box (buildings' shadows across the road)
+    const sb = day && q === 2 && !opts.phone ? 48 : 30;
+    Object.assign(sun.shadow.camera, { left: -sb, right: sb, top: sb, bottom: -sb, near: 1, far: 200 });
+    if (day) sun.shadow.normalBias = 0.03;
     sun.shadow.bias = -0.0004;
     sc.add(sun, sun.target);
     this.sun = sun;
@@ -131,6 +164,7 @@ export class DriftScene {
 
     if (day) {
       buildSakura(sc, T, q);
+      this.sky = sc.children.find((o) => o.userData.sky) ?? null;
       if (!opts.reduced && q > 0) this.petals = new Petals(sc, q === 1 ? 90 : 170);
     } else buildNight(sc, T, q);
     // playtest of the scanned surfaces (?playtest=env): swapped in once they load; everyone else never fetches them
@@ -241,7 +275,11 @@ export class DriftScene {
     sc.add(this.sparks);
 
     if (!opts.reduced && q === 2) {
-      const comp = new EffectComposer(r);
+      // the composer draws into its own buffers, where the canvas's antialias does nothing: give them MSAA
+      // (WebGL2) so edges stay clean instead of crawling as the car moves
+      const sz = r.getDrawingBufferSize(new THREE.Vector2());
+      const rt = new THREE.WebGLRenderTarget(Math.max(1, sz.x), Math.max(1, sz.y), { type: THREE.HalfFloatType, samples: opts.phone ? 2 : 4 });
+      const comp = new EffectComposer(r, rt);
       comp.addPass(new RenderPass(sc, this.cam));
       this.bloom = day
         ? new UnrealBloomPass(new THREE.Vector2(256, 256), 0.12, 0.2, 0.985)
@@ -293,10 +331,11 @@ export class DriftScene {
 
   /** Draw at a different resolution (dynamic resolution: the game lowers it when frames run slow). */
   setRatio(k: number) {
-    const r = Math.max(0.6, Math.min(this.maxRatio, Math.min(window.devicePixelRatio || 1, k)));
+    const r = Math.max(this.minRatio, Math.min(this.maxRatio, Math.min(window.devicePixelRatio || 1, k)));
     if (Math.abs(r - this.ratio) < 0.04) return;
     this.ratio = r;
     this.renderer.setPixelRatio(r);
+    this.comp?.setPixelRatio(r);
     const c = this.renderer.domElement;
     this.resize(c.clientWidth, c.clientHeight);
   }
@@ -420,15 +459,31 @@ export class DriftScene {
         this.shake = Math.max(0, this.shake - dt * 2.5);
       }
       this.cam.lookAt(this.camLook);
+      this.sky?.position.copy(this.cam.position);
       this.clock += dt;
       this.petals?.update(dt, this.cam.position.x, this.cam.position.z, this.clock);
       const fov = 60 + Math.min(14, sp * 0.16) + (c.boosting ? 6 : 0);
       this.cam.fov += (fov - this.cam.fov) * Math.min(1, dt * 3);
       this.cam.updateProjectionMatrix();
-      // the shadow camera follows the player
-      if (this.day) this.sun.position.set(c.x + this.sunOff[0], this.sunOff[1], c.z + this.sunOff[2]);
-      else this.sun.position.set(c.x - 25, 60, c.z - 18);
-      this.sun.target.position.set(c.x, 0, c.z);
+      // the shadow camera follows the player, in whole shadow-map texels across the light: a box sliding by
+      // fractions of a texel makes every shadow edge crawl as the car moves
+      const off = this.day ? this.sunOff : [-25, 60, -18];
+      const sh = this.sun.shadow;
+      const tx = (sh.camera.right - sh.camera.left) / sh.mapSize.x;
+      const L = Math.hypot(off[0], off[1], off[2]);
+      const dx = off[0] / L, dy = off[1] / L, dz = off[2] / L;
+      // the light's own right (horizontal) and up axes
+      const rl = Math.hypot(dz, dx) || 1;
+      const rx = dz / rl, rz = -dx / rl;
+      const ux = dy * rz, uy = dz * rx - dx * rz, uz = -dy * rx;
+      const a = Math.round((c.x * rx + c.z * rz) / tx) * tx;
+      const b = Math.round((c.x * ux + c.z * uz) / tx) * tx;
+      // back to the ground plane (y = 0) along the light
+      const px = a * rx + b * ux, py = b * uy, pz = a * rz + b * uz;
+      const kd = -py / dy;
+      const gx = px + dx * kd, gz = pz + dz * kd;
+      this.sun.target.position.set(gx, 0, gz);
+      this.sun.position.set(gx + off[0], off[1], gz + off[2]);
     }
   }
 

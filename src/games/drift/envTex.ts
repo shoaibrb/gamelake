@@ -25,8 +25,9 @@ const LOOKS: Record<string, Partial<Record<"road" | "verge" | "ground" | "wall",
     wall: { set: "concrete", tint: 0x4a4c5a },
   },
   sakura: {
-    road: { set: "asphalt", tint: 0xb8b8bc },
-    verge: { set: "paving", tint: 0xe2e6ec },
+    road: { set: "asphalt", tint: 0x9d9ea4, rough: 0.92 },
+    // pale grey pavement (the paving scan read as brown dirt in the sun)
+    verge: { set: "concrete", tint: 0xc4c6c9 },
     wall: { set: "concrete", tint: 0xf2f0ea },
   },
 };

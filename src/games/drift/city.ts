@@ -315,7 +315,7 @@ gGlass = 0.0;
     vec3 c = mix(vec3(0.16, 0.22, 0.29), vec3(0.24, 0.31, 0.38), h2);
     float mirror = 1.0;
     ${office
-      ? "c = mix(c, vec3(0.30, 0.40, 0.48), 0.5);"
+      ? "c = mix(c, vec3(0.09, 0.14, 0.20), 0.55) * (0.75 + 0.5 * h); mirror = 0.45 + 0.55 * h2;"
       : `if (h < 0.22) { c = mix(vec3(0.86, 0.80, 0.70), vec3(0.93, 0.74, 0.72), step(0.6, h2)); mirror = 0.25; } // curtains
     else if (h < 0.34) { c = vec3(0.90, 0.91, 0.90); mirror = 0.35; } // white blinds
     else if (h > 0.94) { c = vec3(0.05, 0.06, 0.07); mirror = 0.6; } // open, dark inside`}
@@ -328,7 +328,8 @@ gGlass = 0.0;
   }
 }`,
       )
-      .replace("#include <metalnessmap_fragment>", "#include <metalnessmap_fragment>\nmetalnessFactor = mix(metalnessFactor, 0.35, gGlass);")
+      // office curtain walls are dark glass that mirrors the sky like a real tower; homes keep a softer pane
+      .replace("#include <metalnessmap_fragment>", `#include <metalnessmap_fragment>\nmetalnessFactor = mix(metalnessFactor, ${office ? 0.7 : 0.35}, gGlass);`)
       .replace(
         "#include <emissivemap_fragment>",
         `#include <emissivemap_fragment>
