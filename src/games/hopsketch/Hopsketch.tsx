@@ -22,6 +22,7 @@ import { decodePts, encodePts, newId, splitPts, PIECE_CHARS, type Head, type Op,
 import { Painting, type Pt } from "../drawtogether/paint";
 import { choose, cleanAr, endTurn, guessFrom, maskOf, newGame, nextTurn, ROUND_COUNTS, step, TURN_SECONDS, view as viewOf, type Ev, type HS, type HsView } from "./engine";
 import { hsStrings } from "./strings";
+import { loadWords } from "./loadWords";
 import s from "./hopsketch.module.css";
 
 type Mode = "here" | "online";
@@ -486,8 +487,15 @@ export function Hopsketch({ locale, xmas = false }: { locale: Locale; xmas?: boo
   };
 
   /* ---------- same device ---------- */
+  // this language's words come in after the page; a Play pressed before they arrive starts as soon as they do
+  useEffect(() => {
+    void loadWords(locale, xmas);
+  }, [locale, xmas]);
   const startLocal = () => {
     unlock();
+    void loadWords(locale, xmas).then(startLocalNow);
+  };
+  const startLocalNow = () => {
     local.current = newGame(count, locale, Math.floor(Math.random() * 2 ** 31), Date.now(), [], { rounds: laps, seconds: secs, theme: xmas ? "xmas" : undefined });
     // on one device the word pick waits for the artist (no clock while the device is passed round)
     local.current.phaseEnds = Infinity;

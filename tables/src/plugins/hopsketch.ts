@@ -1,5 +1,8 @@
 import { input, newGame, result, snap, step, view, wakeAt, type HS } from "../../../src/games/hopsketch/engine";
+import { registerAllWords } from "../../../src/games/hopsketch/words";
 import { checkChat } from "../../../server/chatFilter";
+
+registerAllWords();
 import type { LivePlugin } from "./types";
 
 /**

@@ -11,8 +11,7 @@
  */
 import type { Locale } from "@/lib/i18n";
 import { cleanHead, MAX_STROKE_CHARS, validPts, type Head, type Op, type OpOut, type Piece } from "../drawtogether/engine";
-import { WORDS } from "./words";
-import { XMAS_WORDS } from "./xmasWords";
+import type { WordList } from "./words";
 
 export const TURN_SECONDS = [60, 80, 100] as const;
 export const ROUND_COUNTS = [1, 2, 3] as const;
@@ -171,8 +170,15 @@ function rnd(s: HS): number {
   return r;
 }
 
+/** The word lists this copy of the engine knows, keyed "<lang>" or "xmas:<lang>". The table registers every language
+ * (`words.ts` `registerAllWords`); a page loads only its own language first (`loadWords`), so the drawing page doesn't
+ * carry twelve word lists in its first scripts. */
+const LISTS: Record<string, WordList> = {};
+export function setWords(key: string, list: WordList): void {
+  LISTS[key] = list;
+}
 function pickWords(s: HS): { w: string; d: Diff }[] {
-  const lists = (s.theme === "xmas" ? XMAS_WORDS : WORDS)[s.lang] ?? WORDS.en;
+  const lists = (s.theme === "xmas" ? LISTS[`xmas:${s.lang}`] ?? LISTS[`xmas:en`] : undefined) ?? LISTS[s.lang] ?? LISTS.en;
   const out: { w: string; d: Diff }[] = [];
   ([0, 1, 2] as Diff[]).forEach((d) => {
     const pool = [lists.e, lists.m, lists.h][d];
