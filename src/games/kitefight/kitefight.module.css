@@ -444,3 +444,59 @@
     animation: none;
   }
 }
+
+/* Phones held sideways (23 Nov 2026, Shoaib: the HUD ran off the bottom). The yard never asks for more height than the screen
+   has (its 420 px floor pushed Pull/Dash and the minimap below the screen), and the HUD tightens so the field stays playable. */
+:global(html.gl-full) .stage {
+  min-height: 0;
+}
+.board {
+  right: max(12px, env(safe-area-inset-right));
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .stage {
+    min-height: 260px;
+  }
+  :global(html.gl-full) .stage {
+    min-height: 0;
+  }
+  .board {
+    top: 8px;
+    zoom: 0.86;
+  }
+  .board li:nth-child(n + 4):not([data-me]) {
+    display: none;
+  }
+  .mini {
+    width: 84px;
+    height: 84px;
+    bottom: max(8px, env(safe-area-inset-bottom));
+  }
+  .talk {
+    bottom: calc(max(8px, env(safe-area-inset-bottom)) + 92px);
+  }
+  .dash,
+  .pull,
+  .blink,
+  .topple {
+    zoom: 0.8;
+  }
+  .coach {
+    top: auto;
+    bottom: calc(max(8px, env(safe-area-inset-bottom)) + 40px);
+    max-width: 52%;
+    font-size: 13px;
+    padding: 6px 12px;
+  }
+  .tip {
+    bottom: 12px;
+    font-size: 12px;
+  }
+  .feed {
+    top: 8px;
+  }
+  .feed div {
+    font-size: 12px;
+    padding: 4px 10px;
+  }
+}
