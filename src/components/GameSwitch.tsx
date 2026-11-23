@@ -228,7 +228,7 @@ export function GameSwitch({ id, locale, v, deck, fallback }: { id: string; loca
       ) : id === "stop" ? (
         <Stop locale={locale} />
       ) : id === "colorbynumber" ? (
-        <ColorByNumber locale={locale} />
+        <ColorByNumber locale={locale} math={v === "colorbynumber-math"} />
       ) : id === "colorlines" ? (
         <ColorLines locale={locale} />
       ) : id === "maze" ? (

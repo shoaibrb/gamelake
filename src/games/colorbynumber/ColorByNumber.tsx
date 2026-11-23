@@ -29,8 +29,9 @@ import { peekPlayLink } from "../shared/playLink";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
 import type { CbnView } from "../../../tables/src/plugins/colorbynumber";
-import { boardOf, dailyPic, DAILY_DIFF, lineCells, nearestOpen, packBits, PIC_IDS, SIZE, unpackBits, type Board, type Diff, type PicFile } from "./engine";
+import { boardOf, dailyPic, DAILY_DIFF, hash, lineCells, nearestOpen, packBits, PIC_IDS, SIZE, sumLabel, SUMS, unpackBits, type Board, type Diff, type PicFile, type Sums } from "./engine";
 import { cbnStrings } from "./strings";
+import { cbnMath } from "./mathStrings";
 import s from "./cbn.module.css";
 
 type Mode = Diff | "daily" | "online";
@@ -38,6 +39,11 @@ type Phase = "menu" | "play";
 type Save = { b: string; s: number };
 
 const PICK = "gl-cbn-pick";
+/** Which sums the maths page shows (plus / minus / times). */
+const SUMS_KEY = "gl-cbn-sums";
+/** On the maths page a square needs this many pixels before its sum can be read, and small screens start zoomed to MATH_CELL. */
+const MATH_MIN = 24;
+const MATH_CELL = 32;
 const PAPER = "#fbf8f1";
 const LINE = "#e5ddcc";
 const SEAT_COLORS = ["#2b2520", "#4fd1c5", "#ff8fb1", "#8fb3ff"];
@@ -104,9 +110,11 @@ function Thumb({ b, bits, size = 72 }: { b: Board; bits?: Uint8Array | null; siz
   return <canvas ref={ref} className={s.thumb} style={{ width: size, height: size }} aria-hidden="true" />;
 }
 
-export function ColorByNumber({ locale }: { locale: Locale }) {
+export function ColorByNumber({ locale, math = false }: { locale: Locale; math?: boolean }) {
   const c = chrome(locale);
   const t = cbnStrings[locale];
+  const m = math ? cbnMath[locale] : null;
+  const [sums, setSums] = useState<Sums>("plus");
   const z = COZY[locale];
   const o = onlineStrings[locale];
   const embedded = !!useEmbed();
@@ -168,6 +176,10 @@ export function ColorByNumber({ locale }: { locale: Locale }) {
     setDailyDone(!!store<Save>(dailyKey())?.b && !!store(`${dailyKey()}-done`));
     const saved = store<Diff>(PICK);
     if (saved && saved in SIZE) setPick(saved);
+    if (math) {
+      const k = store<Sums>(SUMS_KEY);
+      if (k && SUMS.includes(k)) setSums(k);
+    }
     void loadFile().then(setFile);
     const code = new URLSearchParams(window.location.search).get("table");
     if (code) {
@@ -191,6 +203,13 @@ export function ColorByNumber({ locale }: { locale: Locale }) {
   const playPic = online ? (ov?.pic ?? null) : pic;
   const playDiff: Diff = online ? (ov?.d ?? "medium") : mode === "daily" ? DAILY_DIFF : diff;
   const board = useMemo(() => (file && playPic ? boardOf(file, playPic, playDiff) : null), [file, playPic, playDiff]);
+  // the maths page: one sum per square, the same for everyone on this picture and size
+  const labels = useMemo(() => {
+    if (!math || !board) return null;
+    const seed = hash(`${board.id}:${board.n}:${sums}`);
+    return Array.from(board.cells, (k, i) => sumLabel(k + 1, sums, seed, i));
+  }, [math, board, sums]);
+  const minCell = math ? MATH_MIN : 12;
 
   const left = useMemo(() => {
     void ver;
@@ -360,19 +379,19 @@ export function ColorByNumber({ locale }: { locale: Locale }) {
     view.current.fitted = true;
     view.current = { z: 1, x: 0, y: 0, fitted: true };
     const cell = side / board.n;
-    if (cell < 12) {
-      view.current.z = Math.min(board.n / 6, 15 / cell);
+    if (cell < minCell) {
+      view.current.z = Math.min(board.n / 6, (math ? MATH_CELL : 15) / cell);
       const size = side * view.current.z;
       view.current.x = (side - size) / 2;
       view.current.y = (side - size) / 2;
     }
     clampView();
     dirty.current = true;
-  }, [board, side, clampView]);
+  }, [board, side, clampView, minCell, math]);
 
   useEffect(() => {
     dirty.current = true;
-  }, [ver, sel, side, board]);
+  }, [ver, sel, side, board, labels]);
 
   useEffect(() => {
     if (phase !== "play" || !board) return;
@@ -401,7 +420,7 @@ export function ColorByNumber({ locale }: { locale: Locale }) {
       const c1 = Math.min(n - 1, Math.floor((side - x0) / cell));
       const r1 = Math.min(n - 1, Math.floor((side - y0) / cell));
       const selTint = tint(board.colors[sel] ?? "#cccccc", 0.32);
-      const numbers = cell >= 12;
+      const numbers = cell >= minCell;
       const lines = cell >= 5;
       // painted squares a hair bigger so no seam shows between them
       for (let r = r0; r <= r1; r++)
@@ -431,7 +450,7 @@ export function ColorByNumber({ locale }: { locale: Locale }) {
         g.stroke();
       }
       if (numbers) {
-        g.font = `700 ${Math.round(Math.min(cell * 0.5, 20))}px Figtree, system-ui, sans-serif`;
+        g.font = labels ? `700 ${Math.round(Math.min(cell * 0.36, 17))}px Figtree, system-ui, sans-serif` : `700 ${Math.round(Math.min(cell * 0.5, 20))}px Figtree, system-ui, sans-serif`;
         g.textAlign = "center";
         g.textBaseline = "middle";
         for (let r = r0; r <= r1; r++)
@@ -440,7 +459,7 @@ export function ColorByNumber({ locale }: { locale: Locale }) {
             if (painted.current[i]) continue;
             const k = board.cells[i];
             g.fillStyle = k === sel ? "#1f3b2a" : "#8c8273";
-            g.fillText(String(k + 1), x0 + (q + 0.5) * cell, y0 + (r + 0.52) * cell);
+            g.fillText(labels ? labels[i] : String(k + 1), x0 + (q + 0.5) * cell, y0 + (r + 0.52) * cell);
           }
       }
       const ring = (i: number, color: string, w: number) => {
@@ -503,7 +522,7 @@ export function ColorByNumber({ locale }: { locale: Locale }) {
     };
     raf = requestAnimationFrame(frame);
     return () => cancelAnimationFrame(raf);
-  }, [phase, board, side, sel, geom, round.view?.seats, o.hop]);
+  }, [phase, board, side, sel, geom, round.view?.seats, o.hop, labels, minCell]);
 
   // ---- painting --------------------------------------------------------------------------------
   /** Squares waiting to go to the table, per colour (the table checks each against its colour). */
@@ -563,7 +582,8 @@ export function ColorByNumber({ locale }: { locale: Locale }) {
       score: board.cells.length,
       difficulty: `colorbynumber-${daily ? "daily" : playDiff}`,
       daily: daily ? todayKey() : null,
-      ...(taught.current ? { practice: true } : { board: sec }),
+      // the maths page's pictures take longer: they stay off the time boards (the Daily still counts)
+      ...(taught.current || (math && !daily) ? { practice: true } : { board: sec }),
     });
     setProfile({ ...p });
     setGalleryVer((v) => v + 1);
@@ -602,7 +622,7 @@ export function ColorByNumber({ locale }: { locale: Locale }) {
           if (tap && cells.length === 1) {
             flash.current = { i, until: performance.now() + 450 };
             dirty.current = true;
-            say("think", t.hop.wrong(board.cells[i] + 1));
+            say("think", labels && m ? m.wrong(labels[i], board.cells[i] + 1) : t.hop.wrong(board.cells[i] + 1));
             sfx.unflag();
           }
           continue;
@@ -882,7 +902,8 @@ export function ColorByNumber({ locale }: { locale: Locale }) {
     // make sure it can be seen and read: zoom so a square is at least 18 px, centred on it
     const v = view.current;
     touched.current = true;
-    if (side / board.n * v.z < 18) v.z = Math.min(board.n / 6, 18 / (side / board.n));
+    const need = math ? MATH_MIN + 4 : 18;
+    if ((side / board.n) * v.z < need) v.z = Math.min(board.n / 6, need / (side / board.n));
     const c2 = (side / board.n) * v.z;
     v.x = side / 2 - ((i % board.n) + 0.5) * c2;
     v.y = side / 2 - (Math.floor(i / board.n) + 0.5) * c2;
@@ -996,8 +1017,8 @@ export function ColorByNumber({ locale }: { locale: Locale }) {
       {...pk}
       locale={locale}
       kicker={t[pick]}
-      title={t.title}
-      blurb={t.help}
+      title={m ? m.title : t.title}
+      blurb={m ? m.help : t.help}
       hero={
         file ? (
           <div className={s.hero} aria-hidden="true">
@@ -1016,7 +1037,31 @@ export function ColorByNumber({ locale }: { locale: Locale }) {
       diff={pick}
       onDiff={(id) => choose(id as Diff)}
       extra={
-        gallery.length ? (
+        <>
+          {m && (
+            <div className={s.galleryWrap}>
+              <span className={s.galleryLabel}>{m.sums}</span>
+              <div className={s.sums} role="radiogroup" aria-label={m.sums}>
+                {SUMS.map((k) => (
+                  <button
+                    key={k}
+                    type="button"
+                    role="radio"
+                    aria-checked={sums === k}
+                    className={s.sumBtn}
+                    onClick={() => {
+                      setSums(k);
+                      store(SUMS_KEY, k);
+                    }}
+                  >
+                    <b>{m[k]}</b>
+                    <span>{k === "plus" ? "3+4" : k === "minus" ? "9−2" : "3×4 · 12÷2"}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+          {gallery.length ? (
           <div className={s.galleryWrap}>
             <span className={s.galleryLabel}>{t.pictures}</span>
             <div className={s.gallery} role="list">
@@ -1049,7 +1094,8 @@ export function ColorByNumber({ locale }: { locale: Locale }) {
               ))}
             </div>
           </div>
-        ) : undefined
+        ) : null}
+        </>
       }
       cards={[
         { id: "daily", icon: <Icon d={ICONS.cal} />, title: z.daily, sub: t.dailySub, badge: dailyDone ? z.dailyDone : `#${dailyNumber()}`, onClick: () => play("daily") },
@@ -1115,7 +1161,7 @@ export function ColorByNumber({ locale }: { locale: Locale }) {
       stageRef={stage}
       end={end}
       endSkin={endSkin}
-      help={t.help}
+      help={m ? m.help : t.help}
       lesson={lesson}
       teach={phase === "play" && board && totalLeft > 0 ? { onClick: teach, disabled: false } : null}
       overlay={online && phase === "play" && table.phase !== "live" ? <OnlineOverlay table={table} locale={locale} game="colorbynumber" look={cz.online} /> : undefined}
@@ -1123,7 +1169,7 @@ export function ColorByNumber({ locale }: { locale: Locale }) {
       <div {...ctl.rootProps} className={cz.root}>
         <CozyBar
           locale={locale}
-          title={phase === "play" ? picName : t.title}
+          title={phase === "play" ? picName : m ? m.title : t.title}
           mode={phase === "play" && board ? t.progress(board.cells.length, pct) : undefined}
           onMenu={phase === "play" ? peek.open : undefined}
           ctl={ctl}

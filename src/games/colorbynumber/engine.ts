@@ -167,3 +167,39 @@ export function lineCells(n: number, a: number, b: number): number[] {
   }
   return out;
 }
+
+/* ---------- maths pictures (the "math color by number" page): every square shows a sum whose answer is its number ---------- */
+export type Sums = "plus" | "minus" | "times";
+export const SUMS: Sums[] = ["plus", "minus", "times"];
+
+/** The sum shown on square i of a picture, answer n (1-10). At most 4 characters ("81÷9", "17−8"), so it fits a square. Seeded by the picture, size and square: the same for everyone. */
+export function sumLabel(n: number, kind: Sums, seed: number, i: number): string {
+  const r = seeded(seed ^ Math.imul(i + 1, 0x9e3779b1))();
+  const pick = (lo: number, hi: number, x: number) => lo + Math.floor(x * (hi - lo + 1));
+  if (kind === "times") {
+    const pairs: [number, number][] = [];
+    for (let a = 2; a <= n / 2; a++) if (n % a === 0) pairs.push([a, n / a]);
+    if (pairs.length && r < 0.5) {
+      const [a, b] = pairs[Math.floor((r / 0.5) * pairs.length)];
+      return `${a}×${b}`;
+    }
+    const b = pick(2, 9, r < 0.5 ? r / 0.5 : (r - 0.5) / 0.5);
+    return `${n * b}÷${b}`;
+  }
+  if (kind === "minus" && r < 0.5) {
+    const b = pick(1, 9, r / 0.5);
+    return `${n + b}−${b}`;
+  }
+  const x = kind === "minus" ? (r - 0.5) / 0.5 : r;
+  if (n === 1) return x < 0.5 ? "1+0" : "0+1";
+  const a = pick(1, n - 1, x);
+  return `${a}+${n - a}`;
+}
+
+/** Checks a label's arithmetic (the build's self-test and the sims). */
+export function sumValue(label: string): number {
+  const m = /^(\d+)([+−×÷])(\d+)$/.exec(label);
+  if (!m) return NaN;
+  const a = Number(m[1]), b = Number(m[3]);
+  return m[2] === "+" ? a + b : m[2] === "−" ? a - b : m[2] === "×" ? a * b : a / b;
+}

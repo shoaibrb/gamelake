@@ -1,3 +1,8 @@
+import t_how_to_play_color_lines from "./how-to-play-color-lines";
+import t_how_to_play_color_by_number from "./how-to-play-color-by-number";
+import t_how_to_play_categories_game from "./how-to-play-categories-game";
+import t_categories_game_answers from "./categories-game-answers";
+import t_categories_game_ideas from "./categories-game-ideas";
 import t_how_to_play_pool from "./how-to-play-pool";
 import type { TranslatedArticle } from "../types";
 import t_how_to_play_gomoku from "./how-to-play-gomoku";
@@ -480,4 +485,9 @@ export const translations: TranslatedArticle[] = [
   t_escape_room_puzzles,
   t_escape_room_tips,
   t_how_to_play_pool,
+  t_categories_game_ideas,
+  t_categories_game_answers,
+  t_how_to_play_categories_game,
+  t_how_to_play_color_by_number,
+  t_how_to_play_color_lines,
 ];

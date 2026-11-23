@@ -318,8 +318,9 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "Play Color Lines free: move glass balls on a 9 × 9 board and line up five of a colour to clear them. Three levels, a daily board and a 75-move challenge.",
     },
     pl: {
-      title: "Gra w kulki online za darmo",
-      description: "Gra w kulki za darmo: przesuwaj kulki na planszy 9 × 9 i układaj pięć jednego koloru w linii. Trzy poziomy, plansza dnia i wyzwanie na 75 ruchów.",
+      // Ahrefs PL 23 Nov 2026: kulki 101K KD 9, kulki gra 33K, gra w kulki 29K, gra w kulki za darmo 15K, darmowe gry kulki tradycyjne 13K
+      title: "Kulki: gra w kulki online za darmo",
+      description: "Tradycyjne kulki za darmo: przesuwaj kulki na planszy 9 × 9 i układaj pięć jednego koloru w linii. Trzy poziomy, plansza dnia i wyzwanie na 75 ruchów.",
     },
   },
   // Color by Number (23 Nov 2026): US color by number 75K KD 41, JP 塗り絵 44K KD 9, FR coloriage magique 28K KD 0, BR jogo de pintar 7.3K

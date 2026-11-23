@@ -1,3 +1,7 @@
+import t_categories_game_ideas from "./categories-game-ideas";
+import t_how_to_play_color_lines from "./how-to-play-color-lines";
+import t_how_to_play_color_by_number from "./how-to-play-color-by-number";
+import t_how_to_play_categories_game from "./how-to-play-categories-game";
 import type { TranslatedArticle } from "../types";
 import t_how_to_play_pool from "./how-to-play-pool";
 import t_escape_room_puzzles from "./escape-room-puzzles";
@@ -43,4 +47,8 @@ export const translations: TranslatedArticle[] = [
   t_shogi_koma,
   t_igo_rules,
   t_tsume,
+  t_how_to_play_categories_game,
+  t_how_to_play_color_by_number,
+  t_how_to_play_color_lines,
+  t_categories_game_ideas,
 ];

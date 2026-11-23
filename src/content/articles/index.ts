@@ -27,6 +27,8 @@ import gooSquadHowToPlay from "./en/how-to-play-goo-squad";
 import spotDiffHowToPlay from "./en/how-to-play-spot-the-difference";
 import hiddenHowToPlay from "./en/how-to-play-hidden-objects";
 import stopHowToPlay from "./en/how-to-play-categories-game";
+import stopIdeas from "./en/categories-game-ideas";
+import stopAnswers from "./en/categories-game-answers";
 import cbnHowToPlay from "./en/how-to-play-color-by-number";
 import linesHowToPlay from "./en/how-to-play-color-lines";
 import dashHowToPlay from "./en/how-to-play-three-legged-dash";
@@ -307,6 +309,8 @@ export const articles: Article[] = [
   spotDiffHowToPlay,
   hiddenHowToPlay,
   stopHowToPlay,
+  stopIdeas,
+  stopAnswers,
   cbnHowToPlay,
   linesHowToPlay,
   dashHowToPlay,

@@ -55,6 +55,9 @@
   "src/games/cindercove/strings.ts": [
    "ALL"
   ],
+  "src/games/colorbynumber/mathStrings.ts": [
+   "cbnMath"
+  ],
   "src/games/colorbynumber/strings.ts": [
    "cbnStrings"
   ],

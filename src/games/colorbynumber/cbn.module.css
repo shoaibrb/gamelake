@@ -332,3 +332,44 @@
   border-color: #efe7d6;
   --gl-shimmer-bg: #f6f0e4;
 }
+/* the maths page: which sums the squares show */
+.sums {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.sumBtn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 8px 12px;
+  border: 1.5px solid #e5ddcc;
+  border-radius: 12px;
+  background: #fffdf8;
+  color: #2b2520;
+  font: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+.sumBtn b {
+  font-size: 13px;
+  font-weight: 800;
+}
+.sumBtn span {
+  font-size: 12px;
+  font-weight: 700;
+  color: #8c8273;
+  font-variant-numeric: tabular-nums;
+}
+.sumBtn:hover {
+  border-color: #2b2520;
+}
+.sumBtn[aria-checked="true"] {
+  border-color: #2b2520;
+  background: #2b2520;
+  color: #fbf8f1;
+}
+.sumBtn[aria-checked="true"] span {
+  color: #e5ddcc;
+}

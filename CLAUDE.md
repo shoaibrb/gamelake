@@ -1029,7 +1029,12 @@ Figtree); own Cozy frame, upright only (`UPRIGHT`), genre `colouring`.
   at once when the picture is done (view `own` = who painted each square); `{go: 1}` = next picture. The page queues squares PER COLOUR
   (switching colour mid-batch used to send squares under the wrong colour and the table refused them) and resends any square the
   view still shows open. Hops in an empty seat paints a patch every 2–4 s. No online board (`NO_ONLINE_BOARD`).
-- Guide how-to-play-color-by-number (en). Cover `/home/claude/tools/cbn/cover/make.py`. Tests `/home/claude/tools/cbn/plugsim.ts`,
+- Maths page (variant `colorbynumber-math`, 23 Nov 2026; US math color by number 1.3K KD 0, FR coloriage magique cp 10K KD 0): `<ColorByNumber math>`
+  shows a sum on every square whose answer is its number (`sumLabel` in engine.ts, seeded by picture + size + kind, at most 4 characters;
+  kinds plus / minus / times on the start card, `gl-cbn-sums`, words in `mathStrings.ts`); sums show from 24 px a square and small screens
+  start zoomed to 32 px; gallery pictures painted there are practice (off the time boards), the Daily still counts. Variant + guide + quick
+  start written by `/home/claude/tools/cbn/mathvariant.py`. Test `/home/claude/tests/cbn/math.py`.
+- Guide how-to-play-color-by-number (all 12 languages). Cover `/home/claude/tools/cbn/cover/make.py`. Tests `/home/claude/tools/cbn/plugsim.ts`,
   `/home/claude/tests/cbn/play.py` (desktop drags + phone taps a whole Easy picture to the end card, then the Daily; out/ on 8791),
   `sizes.py` (Hard/Normal on phone and 1920, full screen), `net.py` (two browsers on wrangler dev 8788 + pages dev 8790 to both end cards
   and Next picture; pages dev needs `--inspector-port 9231` while the tables Worker runs).
@@ -1054,6 +1059,13 @@ numbers (`/fonts/letterpress.css`); own Cozy frame, upright only (`UPRIGHT`), ge
 - Guide how-to-play-color-lines (en). Cover `/home/claude/tools/lines/cover/make.py`. Tests `/home/claude/tools/lines/plugsim.ts`,
   `/home/claude/tests/lines/play.py pc|ph` (Teach me plays to the end card, out/ on 8791), `net.py` (two browsers on wrangler dev 8788 +
   pages dev 8790, a line-building bot, to both end cards), `fill.py` (throttled phone: the Play fill and an early press on CbN, Stop!, Color Lines).
+
+## Guides for Stop!, Color by Number, Color Lines (23 Nov 2026)
+Shoaib set the 900 rule aside for these ("disregard the 900 rule for now, get all ready"): every game's how-to-play guide is in all 12
+languages (`/home/claude/tools/i18nguides/*_howto.py`, shared writer `common.py`), and the Stop! categories-ideas guide (`categories-game-ideas`,
+de stadt-land-fluss-kategorien 14K, pt temas-para-stop 7K, fr categories-petit-bac, pl panstwa-miasta-kategorie) is in all 12
+(`/home/claude/tools/stop/arts.py` + `ideas_more.py`). `categories-game-answers` (de stadt-land-fluss-loesungen 1.4K: Stadt Land Fluss Tier Name
+Beruf A–Z) is German only: its English source stays `noEn` (the table is German places, not a translation job).
 
 ## Checklist for every new game
 **Online is part of every build (Shoaib, 21 Nov 2026: "for all games, this one and later, online always as part of the build").** A new game

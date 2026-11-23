@@ -1,3 +1,7 @@
+import t_categories_game_ideas from "./categories-game-ideas";
+import t_how_to_play_color_lines from "./how-to-play-color-lines";
+import t_how_to_play_color_by_number from "./how-to-play-color-by-number";
+import t_how_to_play_categories_game from "./how-to-play-categories-game";
 import type { TranslatedArticle } from "../types";
 import t_would_you_rather_questions from "./would-you-rather-questions";
 import t_truth_or_dare_questions_for_couples from "./truth-or-dare-questions-for-couples";
@@ -26,4 +30,8 @@ export const translations: TranslatedArticle[] = [
   t_escape_room_puzzles,
   t_tangram_shapes,
   t_how_to_play_sudoku,
+  t_how_to_play_categories_game,
+  t_how_to_play_color_by_number,
+  t_how_to_play_color_lines,
+  t_categories_game_ideas,
 ];
