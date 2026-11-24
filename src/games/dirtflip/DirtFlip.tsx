@@ -7,10 +7,11 @@
  * the start card; Play fills as it arrives and a press before it's ready is kept.
  */
 
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as RPointerEvent, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as RPointerEvent, type ReactNode } from "react";
 import type { Locale } from "@/lib/i18n";
 import { GameShell, type EndCard } from "../shared/GameShell";
-import { CozyBar, CozyPeek, CozyStart, CozyStat, cozyEnd, cz, COZY, Icon, ICONS, useCozy, useMenuPeek, type PeekProps } from "../shared/cozy/Cozy";
+import { CozyBar, CozyStat, cozyEnd, cz, Icon, ICONS, useCozy, useMenuPeek } from "../shared/cozy/Cozy";
+import { PausePlate, PlateMenu } from "./Menu";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
@@ -28,7 +29,7 @@ import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { peekPlayLink } from "../shared/playLink";
 import { Key, starsOf, timeOf, HZ, type Inputs, type State } from "./engine";
-import { LEVEL_COUNT, PER_WORLD, SPEC_LIST, WORLDS, dailyIndex, levelAt } from "./levels";
+import { LEVEL_COUNT, PER_WORLD, SPEC_LIST, dailyIndex } from "./levels";
 import { dfStrings } from "./strings";
 import type { DFGame, Snap } from "./game";
 import s from "./dirtflip.module.css";
@@ -41,7 +42,6 @@ const QUALITY = "gl-dirtflip-q";
 const dailyKey = () => `gl-dirtflip-daily-${todayKey()}`;
 /** The files the view waits for (also in game.ts as ART; not imported from there: that would pull three.js in). */
 const ART = ["/dirtflip/rider.glb", "/dirtflip/kit.glb", "/dirtflip/mud.webp", "/dirtflip/grass.webp", "/dirtflip/ply.webp"];
-const WORLD_PIC = ["/dirtflip/world-pine.webp", "/dirtflip/world-golden.webp"];
 type Mode = "level" | "daily" | "race";
 type Pop = { key: number; text: string; sub?: string; kind: "flip" | "crash" | "flag" };
 
@@ -62,7 +62,6 @@ const clock = (secs: number) => {
   const r = secs - m * 60;
   return `${m}:${r.toFixed(1).padStart(4, "0")}`;
 };
-const STAR = <path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.3l-5.9 3.2 1.2-6.5L2.5 9.4l6.6-.9z" fill="currentColor" stroke="none" />;
 const FLAG = <path d="M6 21V4M6 4h11l-2 4 2 4H6" />;
 const RESTART = (
   <>
@@ -74,7 +73,6 @@ const SWORDS = <path d="M4 4l9 9M4 4h4M4 4v4M20 4l-9 9M20 4h-4M20 4v4M7 15l-3 3 
 
 export function DirtFlip({ locale }: { locale: Locale }) {
   const t = dfStrings[locale];
-  const z = COZY[locale];
   const o = onlineStrings[locale];
   const embedded = !!useEmbed();
   const [phase, setPhase] = useState<"menu" | "play">("menu");
@@ -190,12 +188,21 @@ export function DirtFlip({ locale }: { locale: Locale }) {
       game.current?.dispose();
       game.current = null;
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // the start card sits on the level it would open
+  // the menu sits on the level it would open, with Hops riding it (his best run, over and over)
   useEffect(() => {
-    if (ready && phase === "menu") game.current?.show(level);
+    if (!ready || phase !== "menu") return;
+    let gone = false;
+    game.current?.show(level);
+    import("./ghosts.json").then((m) => {
+      const g = (m.default as Inputs[])[level];
+      if (!gone && g) game.current?.show(level, g);
+    });
+    return () => {
+      gone = true;
+    };
   }, [ready, phase, level]);
 
   // a press before the view is ready plays as soon as it is
@@ -255,6 +262,10 @@ export function DirtFlip({ locale }: { locale: Locale }) {
   };
   useOnlineClose(toMenu);
   const peek = useMenuPeek(phase === "play", toMenu);
+  const restartRun = () => {
+    peek.close();
+    if (mode === "level") playLevel(level);
+  };
   // the Menu card, and a phone held upright, hold the ride still (a race can't wait)
   const upright = coarse && !land;
   useEffect(() => {
@@ -468,6 +479,7 @@ export function DirtFlip({ locale }: { locale: Locale }) {
     e.preventDefault();
     unlock();
     e.currentTarget.setPointerCapture?.(e.pointerId);
+    e.currentTarget.dataset.on = "";
     pad.current.set(e.pointerId, bit);
     padKeys();
   };
@@ -486,6 +498,7 @@ export function DirtFlip({ locale }: { locale: Locale }) {
   }, []);
   const padUp = (e: RPointerEvent<HTMLButtonElement>) => {
     pad.current.delete(e.pointerId);
+    delete e.currentTarget.dataset.on;
     padKeys();
   };
   const padBtn = (bit: number, label: string, glyph: ReactNode, cls: string) => (
@@ -518,90 +531,37 @@ export function DirtFlip({ locale }: { locale: Locale }) {
     say("think", t.hop.teach);
   };
 
-  // ---- the start card ---------------------------------------------------------------------------------------
+  // ---- the race-plate menu and the pause plate ---------------------------------------------------------------
   const open = (i: number) => i === 0 || stars[SPEC_LIST[i - 1].id] !== undefined;
   const total = Object.values(stars).reduce((a, x) => a + x, 0);
-  const startCard = (pk: PeekProps = {}) => (
-    <CozyStart
-      {...pk}
+  const pickLevel = (i: number) => {
+    setLevel(i);
+    store(PICK, i);
+  };
+  const menu = (
+    <PlateMenu
       locale={locale}
-      kicker={`${total} / ${LEVEL_COUNT * 3} ★`}
-      title={t.title}
-      blurb={t.help}
-      hero={
-        <div className={s.hero}>
-          <span className={s.heroPic} style={{ backgroundImage: `url(${WORLD_PIC[Math.floor(level / PER_WORLD)]})` } as CSSProperties} />
-          <b>
-            {t.worlds[Math.floor(level / PER_WORLD)]} · {t.level(level + 1)}
-          </b>
-          <small>
-            {bests[SPEC_LIST[level].id] !== undefined ? `${t.time} ${clock(bests[SPEC_LIST[level].id])} · ` : ""}
-            {t.starRule(levelAt(level).par[0], levelAt(level).par[1])}
-          </small>
-        </div>
-      }
-      extra={
-        <>
-          <div className={s.worlds} role="tablist" aria-label={t.map}>
-            {Array.from({ length: WORLDS }, (_, w) => (
-              <button key={w} type="button" role="tab" aria-selected={tab === w} className={s.worldTab} data-on={tab === w || undefined} onClick={() => setTab(w)}>
-                {t.worlds[w]}
-              </button>
-            ))}
-          </div>
-          <div className={s.levels} role="radiogroup" aria-label={t.worlds[tab]}>
-            {Array.from({ length: PER_WORLD }, (_, k) => {
-              const i = tab * PER_WORLD + k;
-              const ok = open(i);
-              const n = stars[SPEC_LIST[i].id] ?? 0;
-              return (
-                <button
-                  key={i}
-                  type="button"
-                  role="radio"
-                  aria-checked={level === i}
-                  aria-disabled={!ok || undefined}
-                  aria-label={ok ? `${t.level(i + 1)} · ${n}/3` : `${t.level(i + 1)} · ${t.locked}`}
-                  title={ok ? undefined : t.locked}
-                  className={s.lvl}
-                  data-on={level === i || undefined}
-                  data-lock={!ok || undefined}
-                  onClick={() => {
-                    if (!ok) return;
-                    setLevel(i);
-                    store(PICK, i);
-                  }}
-                >
-                  <b>{ok ? i + 1 : <Icon d={ICONS.lock} size={16} />}</b>
-                  <span className={s.lvlStars} aria-hidden="true">
-                    {[1, 2, 3].map((q) => (
-                      <i key={q} data-on={q <= n || undefined}>
-                        ★
-                      </i>
-                    ))}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </>
-      }
-      cards={[
+      t={t}
+      level={level}
+      tab={tab}
+      setTab={setTab}
+      pick={pickLevel}
+      stars={(i) => stars[SPEC_LIST[i].id] ?? 0}
+      open={open}
+      best={bests[SPEC_LIST[level].id] !== undefined ? clock(bests[SPEC_LIST[level].id]) : null}
+      total={`★ ${total}/${LEVEL_COUNT * 3}`}
+      loading={ready ? null : (progress ?? 0.06)}
+      onRide={() => playLevel(level)}
+      extras={[
         {
-          id: "daily",
-          icon: <Icon d={ICONS.cal} />,
-          title: t.daily,
+          label: t.daily,
           sub: dailyDone && dailyDone > 0 ? t.dailyDone(clock(dailyDone)) : t.dailySub,
+          icon: <Icon d={ICONS.cal} />,
+          off: dailyDone !== null,
           onClick: () => (dailyDone !== null ? undefined : playDaily()),
         },
-        ...(onlineMode(table, embedded, "race", o.race).length
-          ? [{ id: "race", icon: <Icon d={SWORDS} />, title: t.challenge, sub: t.challengeSub, badge: z.online, onClick: playRace }]
-          : []),
+        ...(onlineMode(table, embedded, "race", o.race).length ? [{ label: t.challenge, sub: t.challengeSub, icon: <Icon d={SWORDS} />, onClick: playRace }] : []),
       ]}
-      playLabel={t.play(level + 1)}
-      loading={ready ? null : (progress ?? 0.06)}
-      cardRow
-      onPlay={() => playLevel(level)}
     />
   );
 
@@ -665,7 +625,6 @@ export function DirtFlip({ locale }: { locale: Locale }) {
             ) : undefined
           }
         />
-        {peek.on && <CozyPeek>{startCard(peek.props)}</CozyPeek>}
         <div className={`${cz.body} ${s.field}`}>
           <div ref={stage} className={s.stage} style={hideView ? { filter: "blur(6px)" } : undefined}>
             <div ref={host} className={s.gl} />
@@ -716,23 +675,39 @@ export function DirtFlip({ locale }: { locale: Locale }) {
                 {showPads && (
                   <>
                     <div className={s.padsL}>
-                      {padBtn(Key.Back, t.back, <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7a8 8 0 1 1-2 6" /><path d="M4 4l4 3-3 4" /></svg>, s.lean)}
-                      {padBtn(Key.Fwd, t.fwd, <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 7a8 8 0 1 0 2 6" /><path d="M20 4l-4 3 3 4" /></svg>, s.lean)}
+                      {padBtn(Key.Back, t.back, <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>, s.lean)}
+                      {padBtn(Key.Fwd, t.fwd, <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>, s.lean)}
                     </div>
                     <div className={s.padsR}>
-                      {padBtn(Key.Brake, t.brake, <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>, s.brake)}
-                      {padBtn(Key.Gas, t.gas, <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>, s.gas)}
+                      {padBtn(Key.Brake, t.brake, <span aria-hidden="true">{t.brake}</span>, s.brake)}
+                      {padBtn(Key.Gas, t.gas, <span aria-hidden="true">{t.gas}</span>, s.gas)}
                     </div>
                   </>
                 )}
               </>
             )}
-            {phase === "menu" && (
-              <div className={s.over}>
-                <div className={s.card}>
-                  <div className={s.cardIn}>{startCard()}</div>
-                </div>
-              </div>
+            {phase === "menu" && !failed && menu}
+            {peek.on && (
+              <PausePlate
+                t={t}
+                line={[modeLabel, clock(snap?.secs ?? 0), `${t.flips} ${snap?.flips ?? 0}`]}
+                onResume={peek.close}
+                actions={[
+                  ...(race
+                    ? []
+                    : [
+                        {
+                          label: t.lastFlag,
+                          onClick: () => {
+                            peek.close();
+                            game.current?.toFlag();
+                          },
+                        },
+                      ]),
+                  ...(mode === "level" ? [{ label: t.restart, onClick: restartRun }] : []),
+                  { label: t.map, onClick: () => peek.props.onLeave?.() },
+                ]}
+              />
             )}
           </div>
           {phase === "play" && coarse && !land && <TurnSideways locale={locale} name={t.title} waits={!race} look={{ bg: "linear-gradient(180deg, #13213d, #1f3d73)", ink: "#fff4dc", card: "#13213d", line: "#b6f23a", font: '"Russo One", system-ui, sans-serif' }} />}

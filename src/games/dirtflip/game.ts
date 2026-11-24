@@ -37,8 +37,9 @@ export type Host = {
   onSlow?: (t: Tier) => void;
 };
 export type DFGame = {
-  /** Shows a level with the bike waiting at the start (the start card sits over it). */
-  show: (level: number) => void;
+  /** Shows a level behind the menu: the bike waiting at the start, or with `demo` Hops riding it (his best run,
+   * over and over, silently and without reaching the HUD). */
+  show: (level: number, demo?: Inputs | null) => void;
   /** Starts a run of a level (with Hops' ghost riding beside you when `ghost` is given). */
   start: (level: number, ghost?: Inputs | null) => void;
   /** Back to the last flag (R). */
@@ -931,13 +932,21 @@ export async function mountDF(el: HTMLElement, host: Host, finishWord: string): 
   let gFade = 0;
   let gLean = 0;
   let log: Inputs = [];
+  /** The menu's attract ride: Hops' run played from its inputs, then again from the start. */
+  let demo: Inputs | null = null;
+  let demoI = 0;
+  let demoEnd = 0;
+  const demoKeys = () => {
+    if (!demo || !st) return 0;
+    while (demoI + 1 < demo.length && demo[demoI + 1][0] <= st.t) demoI++;
+    return demo[demoI] && demo[demoI][0] <= st.t ? demo[demoI][1] : 0;
+  };
   let lastKeys = -1;
   let running = false;
   let paused = false;
   let ended = false;
   let acc = 0;
   let lean = 0;
-  let crashT = 0;
   const riderVel = new THREE.Vector3();
   let riderLoose = false;
 
@@ -1067,8 +1076,8 @@ export async function mountDF(el: HTMLElement, host: Host, finishWord: string): 
       acc += dt;
       let n = 0;
       while (acc >= DT && n < 30) {
-        const k = host.keys();
-        if (k !== lastKeys) {
+        const k = demo ? demoKeys() : host.keys();
+        if (!demo && k !== lastKeys) {
           log.push([st.t, k]);
           lastKeys = k;
         }
@@ -1086,7 +1095,7 @@ export async function mountDF(el: HTMLElement, host: Host, finishWord: string): 
     }
     if (st) {
       const b = st.bike;
-      const k = running && !paused ? host.keys() : 0;
+      const k = !running || paused ? 0 : demo ? demoKeys() : host.keys();
       const want = st.crash > 0 ? 0 : ((k & Key.Back) ? 1 : 0) - ((k & Key.Fwd) ? 1 : 0);
       lean += (want - lean) * Math.min(1, dt * 9);
       if (!riderLoose) {
@@ -1096,11 +1105,9 @@ export async function mountDF(el: HTMLElement, host: Host, finishWord: string): 
       }
       if (ev & 2) {
         loosenRider(b);
-        crashT = 0;
-        dfSound.crash();
+        if (!demo) dfSound.crash();
       }
       if (riderLoose) {
-        crashT += dt;
         riderVel.y -= 14 * dt;
         riderNode.position.addScaledVector(riderVel, dt);
         const gy = Math.max(groundY(lv, riderNode.position.x), dirtAt(lv, riderNode.position.x)) + 0.02;
@@ -1114,6 +1121,11 @@ export async function mountDF(el: HTMLElement, host: Host, finishWord: string): 
       }
       placeRig(rig, b, wheelF, wheelR);
       if (gPose) lessonFrame(running && !paused && !st.done ? dt : 0);
+      if (demo) {
+        // the attract ride stays quiet, keeps out of the HUD and starts over a moment after the finish
+        ev = 0;
+        if (st.done && (demoEnd += dt) > 1.4) reset(lvIdx, true);
+      }
       if (ev & 16) dfSound.land(Math.min(1, Math.abs(b.vy) / 8));
       if (ev & 1) dfSound.flip(st.lastFlips);
       if (ev & 4) dfSound.flag();
@@ -1122,14 +1134,16 @@ export async function mountDF(el: HTMLElement, host: Host, finishWord: string): 
         stuckX = b.x;
         stuckFor = 0;
       } else if (!paused) stuckFor += dt;
-      if (running && !paused && !st.done && st.crash === 0) dfSound.engine(Math.hypot(b.vx, b.vy), (k & Key.Gas) !== 0, !b.rg && !b.fg);
+      if (running && !paused && !st.done && st.crash === 0 && !demo) dfSound.engine(Math.hypot(b.vx, b.vy), (k & Key.Gas) !== 0, !b.rg && !b.fg);
       else dfSound.idle();
       if (ev) host.onEvent(ev, st);
-      if (now - snapAt > 100) {
+      if (demo) {
+        /* nothing reaches the HUD */
+      } else if (now - snapAt > 100) {
         snapAt = now;
         host.onSnap(snapNow(st));
       }
-      if (st.done && !ended) {
+      if (st.done && !ended && !demo) {
         ended = true;
         host.onSnap(snapNow(st));
         host.onEnd(st);
@@ -1249,6 +1263,8 @@ export async function mountDF(el: HTMLElement, host: Host, finishWord: string): 
     stuckFor = 0;
     log = [];
     lastKeys = -1;
+    demoI = 0;
+    demoEnd = 0;
     acc = 0;
     ended = false;
     running = run;
@@ -1273,12 +1289,14 @@ export async function mountDF(el: HTMLElement, host: Host, finishWord: string): 
   if ((window as { __GL_TEST__?: boolean }).__GL_TEST__) (window as { __df?: unknown }).__df = { camera, scene, renderer, state: () => st, view, zoom: (w: number, x = 0, y = 0.9) => ((testWide = w), (testAt = [x, y])), ghost: () => (gPose ? { x: gPose[gIdx * P], end: gPose[gEnd * P], on: ghostRig.visible } : null) };
 
   return {
-    show(i) {
+    show(i, d) {
       ghostIn = null;
-      reset(i, false);
+      demo = d ?? null;
+      reset(i, !!demo);
     },
     start(i, g) {
       ghostIn = g ?? null;
+      demo = null;
       reset(i, true);
     },
     toFlag() {

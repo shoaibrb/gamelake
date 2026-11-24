@@ -280,159 +280,41 @@
   -webkit-user-select: none;
   -webkit-touch-callout: none;
   border-radius: 50%;
-  border: 3px solid rgba(255, 244, 220, 0.55);
-  background: rgba(19, 33, 61, 0.68);
-  color: #fff4dc;
+  border: 0;
+  background: rgba(255, 255, 255, 0.84);
+  color: #14263a;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.18);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0;
+  font: 400 clamp(11px, 2.6vh, 14px) / 1 "Russo One", system-ui, sans-serif;
+  text-transform: uppercase;
+  transition: translate 60ms, box-shadow 60ms;
   touch-action: none;
-  -webkit-tap-highlight-color: transparent;
 }
 .pad svg {
-  width: 52%;
-  height: 52%;
+  width: 46%;
+  height: 46%;
   fill: none;
   stroke: currentColor;
-  stroke-width: 2.6;
+  stroke-width: 3;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.pad:active {
-  background: rgba(31, 61, 115, 0.9);
-  scale: 0.94;
+/* held (approved mockup): it sinks a little and gets a yellow ring */
+.pad[data-on] {
+  translate: 0 3px;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.18);
+  outline: 3px solid #ffc93c;
+  outline-offset: 2px;
 }
 .gas {
-  width: clamp(72px, 20vh, 96px);
-  height: clamp(72px, 20vh, 96px);
-  background: #b6f23a;
-  color: #13213d;
-  border-color: rgba(19, 33, 61, 0.35);
-}
-.gas:active {
-  background: #c8ff52;
+  width: clamp(70px, 19vh, 92px);
+  height: clamp(70px, 19vh, 92px);
+  background: #e5482f;
+  color: #fff;
 }
 
-/* the start card over the trail */
-.over {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  padding: 14px;
-  overflow: auto;
-  background: rgba(19, 33, 61, 0.3);
-}
-.over > * {
-  margin: auto;
-}
-.card {
-  position: relative;
-  width: min(880px, 100%);
-  border-radius: 22px;
-  background: #fff4dc;
-  border: 2px solid #b6f23a;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
-  color: #13213d;
-  --cz-ink: #13213d;
-  --cz-sub: #4a5a7a;
-  --cz-line: rgba(19, 33, 61, 0.14);
-  --cz-tool: rgba(19, 33, 61, 0.06);
-  --cz-card: rgba(19, 33, 61, 0.05);
-  --cz-accent: #3f6e00;
-}
-.cardIn {
-  position: relative;
-  padding: 10px;
-  container-type: inline-size;
-}
-.cardIn > * {
-  position: relative;
-  inset: auto;
-}
-.hero {
-  display: grid;
-  gap: 4px;
-}
-.heroPic {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 7;
-  border-radius: 14px;
-  background: #5aa7e8 center / cover no-repeat;
-  box-shadow: inset 0 0 0 2px rgba(19, 33, 61, 0.12);
-}
-.hero b {
-  font: 400 17px/1.2 "Russo One", system-ui, sans-serif;
-}
-.hero small {
-  color: #4a5a7a;
-  font-size: 13px;
-}
-.worlds {
-  display: flex;
-  gap: 6px;
-}
-.worldTab {
-  flex: 0 1 auto;
-  height: 36px;
-  padding: 0 14px;
-  border-radius: 99px;
-  border: 2px solid rgba(19, 33, 61, 0.16);
-  background: #fff;
-  color: #13213d;
-  font: 700 14px/1 system-ui, sans-serif;
-  cursor: pointer;
-}
-.worldTab[data-on] {
-  background: #13213d;
-  border-color: #13213d;
-  color: #fff4dc;
-}
-.levels {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 8px;
-}
-.lvl {
-  min-height: 60px;
-  border-radius: 14px;
-  border: 3px solid transparent;
-  background: #fff;
-  color: #13213d;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  cursor: pointer;
-  box-shadow: 0 0 0 1px rgba(19, 33, 61, 0.12);
-}
-.lvl b {
-  font: 400 20px/1 "Russo One", system-ui, sans-serif;
-}
-.lvl[data-on] {
-  border-color: #b6f23a;
-  box-shadow: 0 0 0 2px #13213d;
-}
-.lvl[data-lock] {
-  background: rgba(19, 33, 61, 0.06);
-  color: rgba(19, 33, 61, 0.45);
-  cursor: not-allowed;
-}
-.lvlStars {
-  display: flex;
-  gap: 1px;
-  font-size: 12px;
-  line-height: 1;
-}
-.lvlStars i {
-  font-style: normal;
-  color: #c9d2e3;
-}
-.lvlStars i[data-on] {
-  color: #f2b705;
-}
 .raceBox {
   display: flex;
   flex-direction: column;
@@ -453,23 +335,5 @@
   }
   .hint {
     top: 30px;
-  }
-  .levels {
-    grid-template-columns: repeat(10, minmax(0, 1fr));
-    gap: 5px;
-  }
-  .lvl {
-    min-height: 46px;
-  }
-  .lvl b {
-    font-size: 16px;
-  }
-  .heroPic {
-    aspect-ratio: 16 / 5;
-  }
-}
-@container (max-width: 520px) {
-  .levels {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }

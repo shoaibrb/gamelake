@@ -1224,6 +1224,13 @@ under the helmet). Own Cozy frame, phones SIDEWAYS only (`TurnSideways` + `lockL
   0 stuck; `wh2.mts` prints wheelie angles. The meadow, verge, firs and props all stand on one ground (`groundAt` in
   game.ts: the dirt with pits bridged, `rim`, easing into a wide average `wide`; the verge in front only falls away
   from the trail) with an earth bank where a pit dips below it. The restart button pulses after 3 s without progress.
+- Menus (24 Nov 2026, Shoaib picked A "Race plate" of the canvas https://claude.ai/artifact/Y7GcKibVP1bLU1xt8SNmK3): no Cozy
+  card. `Menu.tsx` + `menu.module.css` (container units): `PlateMenu` = a yellow number plate (#level, name, world · level · best,
+  total stars) over the live trail, where Hops rides the picked level from `ghosts.json` (`show(level, demo)` in game.ts: replays the
+  inputs silently, nothing reaches the HUD, starts over after the finish), the world's ten levels as flags on a little dirt trail,
+  RIDE (`data-gl-play`, fills while loading) and Daily / Challenge minis; upright frames stack it. `PausePlate` = Menu during a ride:
+  the plate over the frozen ride with Resume (Escape too), Last flag, Start over, Trail map. Phone pads as the approved look mockup:
+  white round ‹ › lean, BRAKE white, GAS coral, a held pad sinks with a yellow ring (`data-on`).
 - Tests: `/home/claude/tests/dirtflip/play.py pc|ph` (level 1 on gas to the end card, out/ on 8791), `daily.py` (Daily one go +
   full-screen corners), `net.py` (two browsers on wrangler dev 8788 + pages dev 8790 to both end cards), `slow.py` (throttled phone:
   start card 1.5 s, ride 5.5 s), `cover.py` (frames for the cover); `/home/claude/tools/dirtflip/plugsim.ts`. Page guides in 12
