@@ -1788,6 +1788,34 @@ span.navIcon {
 .dndTab:active {
   background: rgba(13, 20, 32, 0.9);
 }
+/* sideways phones: a side tab on the edge dnd.ts picked (`data-dnd-tab` r/l, `--dnd-tab-y`), hidden until it is placed */
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 540px) {
+  :global(html.gl-full[data-dnd="1"]) .dndTab {
+    display: none;
+  }
+  :global(html.gl-full[data-dnd="1"][data-dnd-tab]) .dndTab {
+    display: flex;
+    top: var(--dnd-tab-y, 56px);
+    right: env(safe-area-inset-right, 0px);
+    width: 26px;
+    height: 56px;
+    border-radius: 10px 0 0 10px;
+    animation: dndSideIn 0.28s ease-out;
+  }
+  :global(html.gl-full[data-dnd="1"][data-dnd-tab="l"]) .dndTab {
+    right: auto;
+    left: env(safe-area-inset-left, 0px);
+    border-radius: 0 10px 10px 0;
+  }
+  :global(html.gl-full[data-dnd="1"][data-dnd-tab]) .dndTab::after {
+    inset: -8px -2px;
+  }
+}
+@keyframes dndSideIn {
+  from {
+    opacity: 0;
+  }
+}
 @keyframes dndTabIn {
   from {
     translate: 0 -100%;

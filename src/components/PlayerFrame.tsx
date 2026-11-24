@@ -175,6 +175,7 @@ export function PlayerFrame({
       // leaving full screen brings the game's bar back; the next full screen starts with it showing
       delete document.documentElement.dataset.dnd;
       delete document.documentElement.dataset.dndAnim;
+      delete document.documentElement.dataset.dndTab;
       window.removeEventListener("keydown", onKey);
       document.removeEventListener("fullscreenchange", onFs);
     };

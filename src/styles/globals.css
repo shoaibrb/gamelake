@@ -458,3 +458,9 @@ html.gl-full[data-dnd="1"] [data-gl-bar] {
   visibility: hidden !important;
   flex: none !important;
 }
+/* sideways phones: Safari swallows taps near the top there, so the bar folds away completely and the tab sits on a side edge */
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 540px) {
+  html.gl-full[data-dnd="1"] [data-gl-bar] {
+    height: 0 !important;
+  }
+}

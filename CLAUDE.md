@@ -3262,6 +3262,11 @@ game's button or card) and the game takes the rest of the room; a small tab hang
 `.dndTab`, `data-dnd-btn="show"`) brings it back. Outside full screen nothing changes: the bar always shows and the eye isn't drawn
 (`html:not(.gl-full) .gl-dnd-eye`). The site header is never touched. Leaving full screen clears `data-dnd` (PlayerFrame's gl-full
 cleanup) and every new full screen starts with the bar showing: nothing is stored.
+- Phones held sideways (`SIDE_MEDIA` in dnd.ts: coarse pointer, landscape, height ≤ 540): Safari ignores taps in the top
+  30–50 px of a landscape iPhone while its address bar is hidden (WebKit bug 209470: it shows its own toolbar instead; Shoaib, 24 Nov
+  2026: the tab never brought the bar back there). So the bar folds to nothing and the tab is a side tab (26 × 56) on the right edge,
+  or the left, below that zone, at the first spot no visible button of the game overlaps (`placeTab`, again on resize; html
+  `data-dnd-tab` r/l + `--dnd-tab-y`). Upright phones, tablets and computers keep the top-right tab in the 22 px strip.
 - No jitter: the bar folds in ONE step, what sat under it slides with the `translate` property (`setDnd` in src/lib/dnd.ts, FLIP,
   280 ms), then games re-measure once (`gl-relayout` + `resize`). `data-dnd-anim` is an attribute, not a class (games re-measure on
   <html> class changes). PlayerFrame catches taps on `data-dnd-btn` and loads dnd.ts on demand (warmed when idle).
