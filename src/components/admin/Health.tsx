@@ -8,6 +8,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { api } from "@/lib/account";
 import { games } from "@/lib/games";
+import { GAME_TAGS, TAG_LABELS, tagOf, type GameTag, type TagSetting } from "@/lib/gameTags";
 import { when } from "./Insights";
 import s from "./insights.module.css";
 
@@ -15,7 +16,7 @@ export type SiteError = {
   sig: string; msg: string; src: string; stack: string; game: string; page: string; level: string; devices: string; trail: string;
   ver: string; n: number; first_at: number; last_at: number; status: string;
 };
-type HealthData = { errors: SiteError[]; open: number; fixed: number; ignored?: number; newToday: number; off: string[]; debug: { game: string; until: number } | null; crons?: Crons };
+type HealthData = { errors: SiteError[]; open: number; fixed: number; ignored?: number; newToday: number; off: string[]; debug: { game: string; until: number } | null; crons?: Crons; tags?: TagSetting };
 type CronErr = { at: number; error: string };
 type Crons = {
   push_last?: { at: number; sent?: number; failed?: number };
@@ -335,6 +336,8 @@ export function HealthPanel() {
             On = live. Takes about a minute to reach players. Embeds on other sites are not affected.
           </p>
         </section>
+
+        <BadgeCard tags={data?.tags ?? null} busy={busy || !data} set={(game, tag) => post("health/tag", { game, tag })} />
       </div>
 
       <section className={`${s.card} ${s.steps3}`} aria-label="If something goes wrong">
@@ -468,6 +471,54 @@ function CronCard({ crons }: { crons?: Crons }) {
           {errs.map(([k, e]) => `${k} ${ago(e.at)}: ${e.error}`).join("; ")}
         </p>
       )}
+    </section>
+  );
+}
+
+/** Game badges: Playtest / Maintenance / Updating beside a game's name on its cards and page (src/lib/gameTags.ts). */
+function BadgeCard({ tags, busy, set }: { tags: TagSetting | null; busy: boolean; set: (game: string, tag: GameTag | "none" | "auto") => void }) {
+  const [q, setQ] = useState("");
+  const all = [...games].sort((a, b) => a.name.en.localeCompare(b.name.en));
+  const badged = all.filter((g) => tagOf(g.id, g.playtest, tags) || tags?.[g.id] === "none");
+  const found = q ? all.filter((g) => !badged.includes(g) && (g.name.en.toLowerCase().includes(q.toLowerCase()) || g.id.includes(q.toLowerCase()))).slice(0, 8) : [];
+  const row = (g: (typeof games)[number]) => {
+    const own = tags?.[g.id];
+    const value = own ?? "auto";
+    const auto = g.playtest ? "Automatic (Playtest)" : "Automatic (no badge)";
+    return (
+      <div key={g.id} className={s.row}>
+        <span style={{ fontWeight: 600 }}>{g.name.en}</span>
+        <select
+          className={s.search}
+          style={{ width: "auto" }}
+          value={value}
+          disabled={busy}
+          aria-label={`${g.name.en} badge`}
+          onChange={(e) => set(g.id, e.target.value as GameTag | "none" | "auto")}
+        >
+          <option value="auto">{auto}</option>
+          <option value="none">No badge</option>
+          {GAME_TAGS.map((t) => (
+            <option key={t} value={t}>
+              {TAG_LABELS.en[t]}
+            </option>
+          ))}
+        </select>
+      </div>
+    );
+  };
+  return (
+    <section className={s.card} style={{ flex: "1 1 300px" }} aria-label="Game badges">
+      <h2>Game badges</h2>
+      <p className={s.muted} style={{ margin: "0 0 12px" }}>
+        A small label beside the game’s name on its cards and page: Playtest, Maintenance or Updating. The game stays playable.
+      </p>
+      <div className={s.switchList}>{badged.length ? badged.map(row) : <p className={s.muted13}>No game has a badge.</p>}</div>
+      <input className={s.search} style={{ width: "100%", boxSizing: "border-box", margin: "10px 0 6px" }} type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Give another game a badge" aria-label="Find a game to give a badge" />
+      {found.length > 0 && <div className={s.switchList}>{found.map(row)}</div>}
+      <p className={s.muted13} style={{ marginTop: 12 }}>
+        Takes about a minute to reach players, in every language. Automatic = what the code says (new games start as Playtest).
+      </p>
     </section>
   );
 }

@@ -773,6 +773,17 @@ span.navIcon {
   background: var(--splash);
   color: var(--on-splash);
 }
+/* Admin's badges (src/lib/gameTags.ts): Maintenance red, Updating blue; Playtest keeps each look's colour */
+.cardBadge[data-tag="maintenance"],
+.playtestBadge[data-tag="maintenance"] {
+  background: #ff5c5c;
+  color: #1f0707;
+}
+.cardBadge[data-tag="updating"],
+.playtestBadge[data-tag="updating"] {
+  background: #5ab4ff;
+  color: #06182a;
+}
 
 .cardTitle {
   margin: 10px 4px 0;
@@ -1673,7 +1684,7 @@ span.navIcon {
   color: var(--ink-muted);
 }
 
-/* "Playtest" pill after a game's name while it's still being tested (Game.playtest) */
+/* The badge pill after a game's name (Playtest / Maintenance / Updating, GameTagBadge) */
 .playtestBadge {
   display: inline-block;
   vertical-align: middle;

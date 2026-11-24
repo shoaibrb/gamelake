@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 
 import type { PublicAds } from "./adSettings";
+import type { TagSetting } from "./gameTags";
 import type { SupportPieces } from "./supportSettings";
 import type { FeaturedSetting } from "./featured";
 import type { HomeAuto, HomeSetting } from "./homeSpotlight";
@@ -18,19 +19,20 @@ export type SponsorJigsawPic = { id: string; title: string; url: string; src: st
 export type DebugLog = { game: string; until: number };
 /** `adv`: the Advertise page is switched on (Admin › Sponsors), so the footer links to it. `ads` / `cmp`: guide ads and Google's
  * consent banner (Admin › Ads, src/lib/adSettings.ts), null while off. */
-type SiteConfig = { games: Record<string, GameSponsor>; bundles: PublicSponsors["bundles"]; jigsaw: SponsorJigsawPic[]; off: string[]; debug: DebugLog | null; adv: boolean; ads: PublicAds["ads"]; cmp: PublicAds["cmp"]; home: { set: HomeSetting | null; auto: HomeAuto | null }; featured: FeaturedSetting | null; sup: SupportPieces | null };
+type SiteConfig = { games: Record<string, GameSponsor>; bundles: PublicSponsors["bundles"]; jigsaw: SponsorJigsawPic[]; off: string[]; tags: TagSetting; debug: DebugLog | null; adv: boolean; ads: PublicAds["ads"]; cmp: PublicAds["cmp"]; home: { set: HomeSetting | null; auto: HomeAuto | null }; featured: FeaturedSetting | null; sup: SupportPieces | null };
 
-const EMPTY: SiteConfig = { games: {}, bundles: {}, jigsaw: [], off: [], debug: null, adv: false, ads: null, cmp: null, home: { set: null, auto: null }, featured: null, sup: null };
+const EMPTY: SiteConfig = { games: {}, bundles: {}, jigsaw: [], off: [], tags: {}, debug: null, adv: false, ads: null, cmp: null, home: { set: null, auto: null }, featured: null, sup: null };
 let pending: Promise<SiteConfig> | null = null;
 function load(): Promise<SiteConfig> {
   if (!pending)
     pending = fetch("/api/config")
       .then((r) => (r.ok ? r.json() : {}))
-      .then((j: { sponsors?: Partial<SiteConfig>; off?: string[]; debug?: DebugLog | null; adv?: boolean; home?: Partial<SiteConfig["home"]>; featured?: FeaturedSetting | null; sup?: SupportPieces | null } & Partial<PublicAds>) => ({
+      .then((j: { sponsors?: Partial<SiteConfig>; off?: string[]; tags?: TagSetting; debug?: DebugLog | null; adv?: boolean; home?: Partial<SiteConfig["home"]>; featured?: FeaturedSetting | null; sup?: SupportPieces | null } & Partial<PublicAds>) => ({
         games: j.sponsors?.games ?? {},
         bundles: j.sponsors?.bundles ?? {},
         jigsaw: j.sponsors?.jigsaw ?? [],
         off: Array.isArray(j.off) ? j.off : [],
+        tags: j.tags && typeof j.tags === "object" ? j.tags : {},
         debug: j.debug ?? null,
         adv: j.adv === true,
         ads: j.ads ?? null,
@@ -93,6 +95,11 @@ export function useSponsorJigsaw(on: boolean): SponsorJigsawPic[] {
 export function useGameOff(gameId: string): boolean | null {
   const c = useConfig(true);
   return c ? c.off.includes(gameId) : null;
+}
+
+/** The admin's game badges (Admin › Health), null until loaded. */
+export function useGameTags(on = true): TagSetting | null {
+  return useConfig(on)?.tags ?? null;
 }
 
 /** A bundle's sponsor (Daily puzzles, the event, the Valentine's or Christmas pages) while it runs; off in embeds. */

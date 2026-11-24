@@ -1,8 +1,9 @@
-import { categoryNames, type Game, playtestLabel } from "@/lib/games";
+import { categoryNames, type Game } from "@/lib/games";
 import { coverAlt } from "@/lib/gameCovers";
 import { localePath, type Locale } from "@/lib/i18n";
 import { variantCoverUrl, variantHref, type Variant } from "@/lib/variants";
 import { GameArt } from "./GameArt";
+import { GameTagBadge } from "./GameTagBadge";
 import { IntentLink } from "./IntentLink";
 import s from "./site.module.css";
 
@@ -36,7 +37,7 @@ export function GameCard({
         ) : (
           <GameArt art={game.art} alt={coverAlt(locale, (variant ?? game).name[locale])} />
         )}
-        {(badge ?? (game.playtest ? playtestLabel[locale] : undefined)) && <span className={s.cardBadge}>{badge ?? playtestLabel[locale]}</span>}
+        {badge ? <span className={s.cardBadge}>{badge}</span> : <GameTagBadge id={game.id} playtest={game.playtest} locale={locale} className={s.cardBadge} />}
         {players && (
           <span className={s.cardPlayers} title={playersLabel} aria-label={playersLabel}>
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true">

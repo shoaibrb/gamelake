@@ -1183,7 +1183,7 @@ async function handle(ctx: EventContext<Env, string, unknown>, db: D1Database, u
         // home = the home page's spotlight: Admin › Home spotlight rules + the automatic pick (src/lib/homeSpotlight.ts)
         // featured = each category page's picked game and its label (src/lib/featured.ts); none = the most played
         // sup = the supporter program's pieces that show (src/lib/supportSettings.ts), null while it is switched off
-        return { ads: pub.ads, cmp: pub.cmp, sponsors, off: health.off, debug: health.debug, adv, home, featured, sup: publicSupport(support) };
+        return { ads: pub.ads, cmp: pub.cmp, sponsors, off: health.off, debug: health.debug, tags: health.tags, adv, home, featured, sup: publicSupport(support) };
       });
       return json(conf, 200, { "cache-control": "public, max-age=60" });
     }

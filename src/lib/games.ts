@@ -39,12 +39,9 @@ export type Game = {
   embeddable?: boolean;
   /** Contributed games: the maker's name and link, shown on the game page and in the About page credits. */
   credit?: { name: string; url?: string };
-  /** Still being play-tested: a "Playtest" badge on its card and page title (strings in `playtestLabel`). */
+  /** Still being play-tested: a "Playtest" badge on its card and page title (src/lib/gameTags.ts; Admin › Health can
+   *  change or remove it, or give any game a Maintenance / Updating badge). */
   playtest?: true;
-};
-
-export const playtestLabel: Record<Locale, string> = {
-  en: "Playtest", es: "En pruebas", pt: "Em teste", tr: "Test", fr: "En test", de: "Testphase", it: "In prova", pl: "Testy", nl: "Playtest", sv: "Testspel", ja: "テストプレイ", ko: "테스트 중",
 };
 
 /**

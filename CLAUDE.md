@@ -3046,6 +3046,9 @@ promises and failed file loads to POST `/api/err` (≤8 per load, 20 with detail
 `site_errors`, grouped by level + game + message shape + file (kept 30 days, a fixed error that recurs reopens).
 D1 `settings` `games_off` (game ids → `GameOff` shows "Back soon" + three games, 11 locales; embeds untouched) and
 `debug_log` ({game|"*", until}: pages keep their last 30 steps and report warnings); both go out in `/api/config`.
+Game badges (25 Nov 2026, Shoaib): Admin › Health › Game badges gives any game a Playtest / Maintenance / Updating pill beside its
+name on cards and its page, or removes the Playtest that games.ts gives (D1 `settings` `game_tags`, `src/lib/gameTags.ts`, labels in
+12 languages; out in /api/config `tags`; `GameTagBadge` swaps to it once the config is in). The game stays playable.
 Registering sets the visible name to the username (`register` in functions/api; it used to keep the random guest name).
 Admin › Health (perm `health`): each error gets a severity and a Check / Ignore advice from `assess()` in Health.tsx (rules of thumb:
 browser extensions, dropped connections, analytics blocked by ad blockers, ResizeObserver notices = ignore; content-policy reports = low,

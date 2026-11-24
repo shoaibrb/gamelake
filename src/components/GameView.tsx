@@ -1,6 +1,7 @@
 import { IntentLink as Link } from "@/components/IntentLink";
 import { SponsorButton } from "./SponsorButton";
-import { categoryNames, games, type Game, coverImage, playtestLabel } from "@/lib/games";
+import { GameTagBadge } from "./GameTagBadge";
+import { categoryNames, games, type Game, coverImage } from "@/lib/games";
 import { gamesSegment } from "@/lib/gameRoute";
 import { coverAlt } from "@/lib/gameCovers";
 import { getDictionary, locales, localePath, type Locale } from "@/lib/i18n";
@@ -203,7 +204,7 @@ export function GameView({ locale, game, variant }: { locale: Locale; game: Game
               <div className={s.titleRow}>
                 <h1 className={s.gameTitle}>
                   {name}
-                  {game.playtest && <span className={s.playtestBadge}>{playtestLabel[locale]}</span>}
+                  <GameTagBadge id={game.id} playtest={game.playtest} locale={locale} className={s.playtestBadge} />
                 </h1>
               </div>
               <p className={s.muted}>

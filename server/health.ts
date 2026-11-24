@@ -8,11 +8,14 @@
  *
  * Switches (D1 `settings`):
  *   games_off   JSON list of game ids switched off: their pages show "Back soon" instead of the game.
+ *   game_tags   JSON { id: "playtest" | "maintenance" | "updating" | "none" }: the badge beside a game's name
+ *               (src/lib/gameTags.ts); "none" removes the badge games.ts gives.
  *   debug_log   JSON { game: id | "*", until: unix seconds }: those pages also send their last steps
  *               (breadcrumbs) with an error, and warnings, until the time runs out.
  * Both go out in /api/config (cached a minute), so a change reaches players within about a minute.
  */
 import { deviceSummary } from "./contributions";
+import { cleanTags, type TagSetting } from "../src/lib/gameTags";
 
 export const HEALTH_SCHEMA = [
   `CREATE TABLE IF NOT EXISTS site_errors (
@@ -35,7 +38,7 @@ export const HEALTH_SCHEMA = [
 ];
 
 export type DebugLog = { game: string; until: number };
-export type HealthSwitches = { off: string[]; debug: DebugLog | null };
+export type HealthSwitches = { off: string[]; debug: DebugLog | null; tags: TagSetting };
 
 const now = () => Math.floor(Date.now() / 1000);
 const isId = (x: unknown): x is string => typeof x === "string" && /^[a-z0-9]{2,24}$/.test(x);
@@ -43,22 +46,24 @@ const isId = (x: unknown): x is string => typeof x === "string" && /^[a-z0-9]{2,
 export async function readSwitches(db: D1Database): Promise<HealthSwitches> {
   const rows = (
     await db
-      .prepare("SELECT key, value FROM settings WHERE key IN ('games_off', 'debug_log')")
+      .prepare("SELECT key, value FROM settings WHERE key IN ('games_off', 'debug_log', 'game_tags')")
       .all<{ key: string; value: string }>()
       .catch(() => ({ results: [] as { key: string; value: string }[] }))
   ).results ?? [];
   let off: string[] = [];
   let debug: DebugLog | null = null;
+  let tags: TagSetting = {};
   for (const r of rows) {
     try {
       const v = JSON.parse(r.value);
       if (r.key === "games_off" && Array.isArray(v)) off = v.filter(isId);
+      if (r.key === "game_tags") tags = cleanTags(v);
       if (r.key === "debug_log" && v && (isId(v.game) || v.game === "*") && typeof v.until === "number" && v.until > now()) debug = { game: v.game, until: v.until };
     } catch {
       /* bad value: ignore */
     }
   }
-  return { off, debug };
+  return { off, debug, tags };
 }
 
 async function putSetting(db: D1Database, key: string, value: string) {
@@ -178,6 +183,20 @@ export async function healthRoutes(db: D1Database, path: string, method: string,
     else next.delete(b.game);
     await putSetting(db, "games_off", JSON.stringify([...next].sort()));
     return json({ ok: true, off: [...next].sort() });
+  }
+  if (path === "health/tag" && method === "POST") {
+    // b.tag: "playtest" | "maintenance" | "updating" | "none" (no badge), or "auto" (back to games.ts)
+    const { tags } = await readSwitches(db);
+    if (!isId(b.game)) return json({ ok: false, error: "bad_game" }, 400);
+    const next: TagSetting = { ...tags };
+    if (b.tag === "auto") delete next[b.game];
+    else {
+      const one = cleanTags({ [b.game]: b.tag });
+      if (!one[b.game]) return json({ ok: false, error: "bad_tag" }, 400);
+      next[b.game] = one[b.game];
+    }
+    await putSetting(db, "game_tags", JSON.stringify(next));
+    return json({ ok: true, tags: next });
   }
   if (path === "health/debug" && method === "POST") {
     const mins = Number(b.minutes);
