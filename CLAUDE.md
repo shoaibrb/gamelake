@@ -1298,6 +1298,8 @@ level: 2048, the patience games, Mahjong, Word Guess, Crossword, the couples dec
 loading card stays up over it instead of an empty dark box. A new game that has to wait for the browser returns
 `<div data-gl-wait="" style={{ minHeight }} />`, never a bare div. While the card is up and no game root (`data-gl-game`) is on the page,
 the player's round full-screen switch and its 24 px top room are hidden.
+Since 24 Nov 2026 (Shoaib: games showed the old round switch, then swapped in their own bar) that switch and its room show ONLY
+beside a standard-frame game root (`[data-gl-game]:not([data-hop-in])`, site.module.css), so nothing flashes while a game arrives.
 
 ## Hard rule: loading you can see, for every game (Shoaib, 23 Nov 2026)
 Until the whole game is on the player's device they see it loading; nothing ever looks ready while taps go nowhere, and nothing pops

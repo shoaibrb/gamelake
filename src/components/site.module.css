@@ -807,8 +807,10 @@ span.navIcon {
 .player {
   position: relative;
 }
-/* games still in the standard frame keep the round full-screen switch on their top edge: leave it room */
-.player:not(.playerFull):not(.playerBar):not(:has([data-hop-in])):not(:has([data-own-full])):not(:has([data-game-loading])) {
+/* a game in the old standard frame (a GameShell root without its own bar) keeps the round full-screen switch on its top edge:
+   leave it room. Only then: every game now draws its own bar, and keying this on "not own-frame" showed the switch (and the
+   gap) while a game was still arriving, then took it away (24 Nov 2026, Shoaib) */
+.player:not(.playerFull):not(.playerBar):has([data-gl-game]:not([data-hop-in])) {
   padding-top: 24px;
 }
 /* full-screen switch, sitting on the player's top-right corner */
@@ -829,11 +831,9 @@ span.navIcon {
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
-/* a game with its own full-screen button in its HUD (`hopInside`, Pool) keeps just that one */
-.player:not(.playerFull):has([data-hop-in]) > .fullBtn,
-.player:not(.playerFull):has([data-own-full]) > .fullBtn,
-/* the loading card is up (the game isn't on the page yet): no switch floating on it, the game brings its own */
-.player:not(.playerFull):has([data-game-loading]):not(:has([data-gl-game])) > .fullBtn {
+/* on the page the switch shows only for a standard-frame game (above): own-frame games (`hopInside`, Pool, Rooftop) and a
+   game still loading keep their own button, so nothing appears and then vanishes */
+.player:not(.playerFull):not(:has([data-gl-game]:not([data-hop-in]))) > .fullBtn {
   display: none;
 }
 .fullBtn:active {
