@@ -1743,75 +1743,56 @@ span.navIcon {
   filter: brightness(1.08);
 }
 
-/* Distraction-free full screen (src/lib/dnd.ts): with the game's bar hidden, this small tab hanging from the top-right corner
-   brings it back. Full screen only (PlayerFrame draws it then), shown only while the bar is hidden. */
+/* Distraction-free full screen (src/lib/dnd.ts): with the game's bar hidden, this see-through eye floats over the game and
+   brings the bar back. dnd.ts puts it where it covers nothing the game draws (`--dnd-x`, `--dnd-y`; hidden until placed);
+   it fades after a moment so it never gets in the way of the view. */
 .dndTab {
   display: none;
 }
-:global(html.gl-full[data-dnd="1"]) .dndTab {
+:global(html.gl-full[data-dnd="1"][data-dnd-at]) .dndTab {
   display: flex;
   align-items: center;
   justify-content: center;
   position: fixed;
-  z-index: 60;
-  top: env(safe-area-inset-top, 0px);
-  right: calc(12px + env(safe-area-inset-right, 0px));
-  width: 56px;
-  height: 22px;
+  z-index: 2147483000;
+  left: var(--dnd-x);
+  top: var(--dnd-y);
+  width: 40px;
+  height: 40px;
   padding: 0;
-  border: 0;
-  border-radius: 0 0 9px 9px;
-  background: rgba(13, 20, 32, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  background: rgba(13, 20, 32, 0.38);
   color: #fff;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  animation: dndTabIn 0.28s ease-out;
+  opacity: 0.85;
+  animation: dndEyeRest 0.4s ease 2.6s forwards;
+  transition:
+    left 0.25s ease,
+    top 0.25s ease;
 }
 /* a bigger tap target than it looks */
 .dndTab::after {
   content: "";
   position: absolute;
-  inset: 0 -10px;
+  inset: -6px;
+  border-radius: 50%;
 }
+.dndTab:hover,
+.dndTab:focus-visible,
 .dndTab:active {
-  background: rgba(13, 20, 32, 0.9);
+  animation: none;
+  opacity: 1;
+  background: rgba(13, 20, 32, 0.7);
 }
-/* sideways phones: a side tab on the edge dnd.ts picked (`data-dnd-tab` r/l, `--dnd-tab-y`), hidden until it is placed */
-@media (pointer: coarse) and (orientation: landscape) and (max-height: 540px) {
-  :global(html.gl-full[data-dnd="1"]) .dndTab {
-    display: none;
-  }
-  :global(html.gl-full[data-dnd="1"][data-dnd-tab]) .dndTab {
-    display: flex;
-    top: var(--dnd-tab-y, 56px);
-    right: env(safe-area-inset-right, 0px);
-    width: 26px;
-    height: 56px;
-    border-radius: 10px 0 0 10px;
-    animation: dndSideIn 0.28s ease-out;
-  }
-  :global(html.gl-full[data-dnd="1"][data-dnd-tab="l"]) .dndTab {
-    right: auto;
-    left: env(safe-area-inset-left, 0px);
-    border-radius: 0 10px 10px 0;
-  }
-  :global(html.gl-full[data-dnd="1"][data-dnd-tab]) .dndTab::after {
-    inset: -8px -2px;
-  }
-}
-@keyframes dndSideIn {
-  from {
-    opacity: 0;
-  }
-}
-@keyframes dndTabIn {
-  from {
-    translate: 0 -100%;
+@keyframes dndEyeRest {
+  to {
+    opacity: 0.4;
   }
 }
 @media (prefers-reduced-motion: reduce) {
   .dndTab {
-    animation: none;
+    transition: none;
   }
 }

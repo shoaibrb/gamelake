@@ -435,28 +435,19 @@ html[data-app] [data-app-hide] {
 }
 
 /* Distraction-free full screen (src/lib/dnd.ts): the eye in a game's bar shows in full screen only, and hides that bar
-   (`data-gl-bar`); PlayerFrame's tab brings it back. Outside full screen the bar always shows (Shoaib, 24 Nov 2026). */
+   (`data-gl-bar`); PlayerFrame's floating eye brings it back. Outside full screen the bar always shows (Shoaib, 24 Nov 2026). */
 html:not(.gl-full) .gl-dnd-eye {
   display: none !important;
 }
-/* the bar folds to a thin empty strip (not nothing), so the tab that brings it back hangs in its own room and never covers
-   a game's button or card; the game gets the rest of the bar's height */
+/* the bar folds away completely (the floating eye takes no room), so the game gets the bar's whole height */
 html.gl-full[data-dnd="1"] [data-gl-bar] {
   display: block !important;
-  box-sizing: border-box !important;
-  height: calc(22px + env(safe-area-inset-top, 0px)) !important;
+  height: 0 !important;
   min-height: 0 !important;
-  max-height: none !important;
   margin: 0 !important;
   padding: 0 !important;
   border: 0 !important;
   overflow: hidden !important;
   visibility: hidden !important;
   flex: none !important;
-}
-/* sideways phones: Safari swallows taps near the top there, so the bar folds away completely and the tab sits on a side edge */
-@media (pointer: coarse) and (orientation: landscape) and (max-height: 540px) {
-  html.gl-full[data-dnd="1"] [data-gl-bar] {
-    height: 0 !important;
-  }
 }

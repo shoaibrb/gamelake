@@ -4,8 +4,9 @@
  *
  * Land is two RGBA textures of the mat's cells (8 squads, one channel each), blurred up to 3× by FBO passes so it reads
  * as soft goo; only the rectangle that changed is uploaded and blurred again. Trails are drawn every frame on the GPU as
- * soft capsules (MAX blending) into their own field, shaded the same way and laid on top of everyone's land, so your line
- * always shows. The desk and mat are baked once into one texture. Blobs and their shadows are pre-drawn once per squad.
+ * soft capsules (MAX blending) into their own field and joined to their squad's land as ONE goo (`fld`: a + b − ab, so the
+ * line flows out of the land like Paper.io's, no outline or separate layer; Shoaib, 24 Nov 2026), a little lower and paler
+ * than the land. Over another squad's land a line is shaded on top of it, so your line always shows. The desk and mat are baked once into one texture. Blobs and their shadows are pre-drawn once per squad.
  */
 import { CS, N, WW } from "./engine";
 
@@ -65,15 +66,18 @@ void main(){vec2 p=-700.+uv*(ww+1400.);float dm=sdb(p-ww*.5,vec2(ww*.5+46.),34.)
 const FS = `#version 300 es
 precision highp float;in vec2 uv;out vec4 o;
 uniform sampler2D A1,A2,B1,B2,BG,V;uniform vec2 cam,res;uniform float sc,tm,ww,gm;uniform vec3 col[8];uniform vec3 mc;${COMMON}
+const float TK=.9;
 float smp(sampler2D S1,sampler2D S2,vec2 u,int t){return t<4?texture(S1,u)[t]:texture(S2,u)[t-4];}
 void pick(vec4 x,vec4 y,out float m,out int t){m=x.r;t=0;if(x.g>m){m=x.g;t=1;}if(x.b>m){m=x.b;t=2;}if(x.a>m){m=x.a;t=3;}if(y.r>m){m=y.r;t=4;}if(y.g>m){m=y.g;t=5;}if(y.b>m){m=y.b;t=6;}if(y.a>m){m=y.a;t=7;}}
-vec3 shade(vec3 c,sampler2D S1,sampler2D S2,vec2 U,vec2 p,float m,int t,float wob,float thr){float e=1./(3.*170.);
- float hx=smp(S1,S2,U+vec2(e,0),t)-smp(S1,S2,U-vec2(e,0),t),hy=smp(S1,S2,U+vec2(0,e),t)-smp(S1,S2,U-vec2(0,e),t);
+float fld(vec2 u,int t){float a=smp(A1,A2,u,t),b=smp(B1,B2,u,t)*TK;return a+b-a*b;}
+vec3 shade(vec3 c,vec2 U,vec2 p,float m,int t,float wob,float thr,float lt){float e=1./(3.*170.);
+ float hx=fld(U+vec2(e,0),t)-fld(U-vec2(e,0),t),hy=fld(U+vec2(0,e),t)-fld(U-vec2(0,e),t);
  vec3 n=normalize(vec3(-hx*5.,hy*5.,1.));vec3 L=normalize(vec3(-.45,.6,.66)),L2=normalize(vec3(.7,-.3,.6));
  float th=smoothstep(thr,thr+.38,m+wob);float dif=max(dot(n,L),0.);vec3 base=col[t];
  if(t==1)base*=.88+.24*fbm(p*.012+tm*.05);
  if(t==2)base=mix(base,base*vec3(1.05,1.,.85),fbm(p*.02));
  if(t==7)base=mix(base,.5+.5*cos(6.2831*(vec3(0.,.33,.67)+n.x*.9+n.y*.6+fbm(p*.006)*.8)),.32);
+ base=mix(base,vec3(1),lt*.16);
  vec3 s=base*(.5+.62*dif)+base*.12*max(dot(n,L2),0.);
  float tr=t==6?.5:.0;s=mix(c*base*1.25,s,(.55+.45*th)*(1.-tr*(1.-th)));
  float sp=pow(max(dot(n,normalize(L+vec3(0,0,1))),0.),70.)*.95+pow(max(dot(n,normalize(L2+vec3(0,0,1))),0.),30.)*.18;
@@ -97,10 +101,13 @@ void main(){vec2 fc=gl_FragCoord.xy;vec2 p=cam+(fc-res*.5)*vec2(1,-1)/sc;float p
   if(gm>.5){float pe=.7/170.;float pv=(texture(V,U).r*2.+texture(V,U+vec2(pe,0)).r+texture(V,U-vec2(pe,0)).r+texture(V,U+vec2(0,pe)).r+texture(V,U-vec2(0,pe)).r)/6.;
    if(pv>.05){float e2=smoothstep(.25,.65,pv);float st=smoothstep(.4,.6,abs(fract((p.x+p.y)*.03-tm*.6)-.5)*2.);c=mix(c,mix(c*1.1,mc,.32+.16*st),e2);}}
   float wob=.012*sin(tm*2.3+p.x*.012+p.y*.009)+.008*sin(tm*3.1-p.y*.015);float thr=.46,m;int t;
-  pick(texture(A1,U),texture(A2,U),m,t);if(m+wob>thr-.06)c=shade(c,A1,A2,U,p,m,t,wob,thr);
-  vec2 to=vec2(6.,9.)/ww;vec4 t1=texture(B1,U-to),t2=texture(B2,U-to);float ts=max(max(max(t1.r,t1.g),max(t1.b,t1.a)),max(max(t2.r,t2.g),max(t2.b,t2.a)));c*=1.-.5*smoothstep(.2,.6,ts);
-  float mb;int tb;pick(texture(B1,U),texture(B2,U),mb,tb);
-  if(mb>thr-.06){float edge=smoothstep(thr-.01,thr+.02,mb)*(1.-smoothstep(thr+.02,thr+.1,mb));c=mix(c,col[tb]*.45,edge*.9);c=shade(c,B1,B2,U,p,mb,tb,0.,thr+.04);}}
+  pick(texture(A1,U),texture(A2,U),m,t);float mb;int tb;pick(texture(B1,U),texture(B2,U),mb,tb);float tk=mb*TK;
+  vec2 to=vec2(9.,13.)/ww;vec4 t1=texture(B1,U-to),t2=texture(B2,U-to);float ts=max(max(max(t1.r,t1.g),max(t1.b,t1.a)),max(max(t2.r,t2.g),max(t2.b,t2.a)))*TK;
+  bool own=tk>thr-.06&&tb==t;
+  if(own){float a=m;m=fld(U,t);c*=1.-.42*smoothstep(.22,.62,ts)*(1.-smoothstep(.3,.7,a));}
+  else if(m<thr-.06)c*=1.-.42*smoothstep(.22,.62,ts);
+  if(m+wob>thr-.06)c=shade(c,U,p,m,t,wob,thr,own?smoothstep(.15,.6,tk-smp(A1,A2,U,t)):0.);
+  if(tk>thr-.06&&!own){c*=1.-.3*smoothstep(.22,.62,ts);c=shade(c,U,p,fld(U,tb),tb,wob,thr,smoothstep(.15,.6,tk-smp(A1,A2,U,tb)));}}
  float vg=length((fc-res*.5)/res);c*=1.-.28*vg*vg;o=vec4(pow(c,vec3(.97)),1);}`;
 const TVS = `#version 300 es
 in vec2 p;in vec4 sg;in vec4 mk;out vec2 wp;out vec4 s;out vec4 m;uniform float ww;

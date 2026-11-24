@@ -175,7 +175,7 @@ export function PlayerFrame({
       // leaving full screen brings the game's bar back; the next full screen starts with it showing
       delete document.documentElement.dataset.dnd;
       delete document.documentElement.dataset.dndAnim;
-      delete document.documentElement.dataset.dndTab;
+      delete document.documentElement.dataset.dndAt;
       window.removeEventListener("keydown", onKey);
       document.removeEventListener("fullscreenchange", onFs);
     };
@@ -237,13 +237,25 @@ export function PlayerFrame({
       </button>
   );
 
-  const dndTab = full && (
-    <button type="button" className={s.dndTab} data-dnd-btn="show" aria-label={DND_WORDS[locale][1]} title={DND_WORDS[locale][1]}>
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="M6 9l6 6 6-6" />
-      </svg>
-    </button>
-  );
+  // drawn on <body> (above every layer a game makes), never inside the game where a transform or a card could cover it
+  const dndTab =
+    full &&
+    createPortal(
+      <button
+        type="button"
+        className={s.dndTab}
+        data-dnd-btn="show"
+        aria-label={DND_WORDS[locale][1]}
+        title={DND_WORDS[locale][1]}
+        onPointerDown={(e) => e.stopPropagation()}
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" />
+          <circle cx="12" cy="12" r="3" />
+        </svg>
+      </button>,
+      document.body,
+    );
 
   return (
     <div ref={boxRef} className={`${s.player} ${full ? s.playerFull : ""} ${slot ? s.playerBar : ""}`} data-player>

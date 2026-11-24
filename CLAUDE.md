@@ -1951,7 +1951,9 @@ io게임 2.5K + 땅따먹기 2.1K; the titles in gameSeo lead with each market's
   revives, once per `REVIVE_CD_S` 45 s; an enemy pops it), `SHIELD_S` 3 s, Hops' blobs (`think`: rectangle loops, run home when someone
   nears the line, hunt lines and ghosts). Owner changes and events are queued (`takeChanges`, `takeEvents`).
 - `render.ts`: WebGL2 goo (two RGBA occupancy textures blurred to 3×, only the changed rectangle; heightfield gloss, per-squad finishes:
-  glitter, cloud, butter, clear, pearl), trails as GPU capsules on top of every land (your line always shows), the striped claim preview
+  glitter, cloud, butter, clear, pearl), trails as GPU capsules joined to their squad's land as one goo (`fld` = a + b − ab: the line flows out
+  of the land like Paper.io's, a little lower and paler, no outline; Shoaib, 24 Nov 2026) and shaded over others' land, so your
+  line always shows, the striped claim preview
   in your squad's colour, the desk + mat baked once; blobs, names and pop-ups on a 2D canvas. The frame watch only drops the goo to 1×.
 - `GooSquad.tsx` (Cozy kit frame): the mat runs behind the start card (Hops' blobs, camera on one of them). Play = "Finding your room…"
   (1.6 s) then you take a seat in that running room next to a partner; ordinary names (`names.ts`), never "bot" (Shoaib, 22 Nov 2026:
@@ -3273,25 +3275,29 @@ Case files card (18 Nov 2026, Shoaib picked A of three on the canvas https://cla
 (`picked`, opening on the first case this browser hasn't solved) with a shelf of cover tiles under it (`.shelf`/`.tile`, ✓ and stars
 for solved ones, scrolls sideways), so more cases never make the page taller; phones drop the steps list and show a 16:9 picture.
 ## Distraction-free full screen (24 Nov 2026)
-Shoaib approved the mockup ("Yes this is it"): in FULL SCREEN an eye button sits in the game's own bar, right before its
-full-screen button (`DndEye`, `src/games/shared/DndEye.tsx`, labels in `src/lib/dndWords.ts`, 12 locales). A tap hides that bar
-(`html.gl-full[data-dnd="1"] [data-gl-bar]` in globals.css folds it to an empty 22 px strip, not nothing, so the tab never covers a
-game's button or card) and the game takes the rest of the room; a small tab hanging from the top-right corner (PlayerFrame,
-`.dndTab`, `data-dnd-btn="show"`) brings it back. Outside full screen nothing changes: the bar always shows and the eye isn't drawn
-(`html:not(.gl-full) .gl-dnd-eye`). The site header is never touched. Leaving full screen clears `data-dnd` (PlayerFrame's gl-full
-cleanup) and every new full screen starts with the bar showing: nothing is stored.
-- Phones held sideways (`SIDE_MEDIA` in dnd.ts: coarse pointer, landscape, height ≤ 540): Safari ignores taps in the top
-  30–50 px of a landscape iPhone while its address bar is hidden (WebKit bug 209470: it shows its own toolbar instead; Shoaib, 24 Nov
-  2026: the tab never brought the bar back there). So the bar folds to nothing and the tab is a side tab (26 × 56) on the right edge,
-  or the left, below that zone, at the first spot no visible button of the game overlaps (`placeTab`, again on resize; html
-  `data-dnd-tab` r/l + `--dnd-tab-y`). Upright phones, tablets and computers keep the top-right tab in the 22 px strip.
-- No jitter: the bar folds in ONE step, what sat under it slides with the `translate` property (`setDnd` in src/lib/dnd.ts, FLIP,
-  280 ms), then games re-measure once (`gl-relayout` + `resize`). `data-dnd-anim` is an attribute, not a class (games re-measure on
-  <html> class changes). PlayerFrame catches taps on `data-dnd-btn` and loads dnd.ts on demand (warmed when idle).
+Shoaib approved the mockup ("Yes this is it"), then the floating eye (24 Nov 2026: a tab and a 22 px strip broke layouts and sat on
+HUDs): in FULL SCREEN an eye button sits in the game's own bar, right before its full-screen button (`DndEye`,
+`src/games/shared/DndEye.tsx`, labels in `src/lib/dndWords.ts`, 12 locales). A tap folds that bar away completely
+(`html.gl-full[data-dnd="1"] [data-gl-bar]` in globals.css: height 0) and the game takes its room; a see-through round eye (40 px,
+fades to 40% after 2.6 s) floats over the game and brings the bar back (PlayerFrame, `.dndTab`, `data-dnd-btn="show"`, portalled to
+<body> at z-index 2147483000 so nothing can cover it). Outside full screen nothing changes: the bar always shows and the eye isn't
+drawn (`html:not(.gl-full) .gl-dnd-eye`). The site header is never touched. Leaving full screen clears `data-dnd` (PlayerFrame's
+gl-full cleanup) and every new full screen starts with the bar showing: nothing is stored.
+- Where the eye sits (`placeEye` in src/lib/dnd.ts): along the screen's edges (right edge from its middle out, then left, bottom,
+  top), at the first spot that covers nothing the game draws: any element in `[data-player]` or portalled to <body> that is
+  smaller than 30% of the screen and paints (buttons, links, inputs, pictures, canvases such as minimaps, filled, bordered or
+  shadowed boxes, its own text). Big layers (the game's canvas, backdrops) are what it may float over. It keeps its spot while that
+  stays clear and looks again on DOM changes, animation/transition ends and resizes (at most every 500 ms). Sideways phones keep it
+  below the top 56 px (`SIDE_MEDIA`): Safari ignores taps there while its address bar is hidden (WebKit bug 209470).
+  html `data-dnd-at` + `--dnd-x`/`--dnd-y`; hidden until placed.
+- No jitter: the bar folds in ONE step, what sat under it slides with the `translate` property (`setDnd`, FLIP, 280 ms), then games
+  re-measure once (`gl-relayout` + `resize`). `data-dnd-anim` is an attribute, not a class (games re-measure on <html> class
+  changes). PlayerFrame catches taps on `data-dnd-btn` and loads dnd.ts on demand (warmed when idle).
 - The eye is in: the Cozy kit, room frame, Velvet frame, Mini Golf, Hangman, Hopsketch, Gomoku, Star Battle, Tangram, Word Hive,
   Fruit Merge and Escape Room's case-files bar. A new own-frame game puts `<DndEye locale className={its tool class} />` before
   its full-screen button and `data-gl-bar` on its bar. Games whose buttons float over the field (Rooftop, Pool, Penalty, Ragdoll
   Ruckus, Tower Defense) have no bar and no eye.
-- Test: `/home/claude/qa/sweep3.py <port> <out.json> <profiles> [slugs]` (profiles redmi-p, redmi-l, ip13-p, ip13-l, se-l, tab-p; every
-  game page: no eye/tab on the page, eye in full screen, hide, tab covers nothing, canvases not blurrier, back, exit clears it,
-  re-entry shows the bar). Its "not back in place" check flakes under load: rerun those pages alone, or compare screenshots.
+- Test: `/home/claude/qa/sweep3.py <port> <out.json> <profiles> [slugs or ""] [shot dir]` (profiles redmi-p, redmi-l, ip13-p,
+  ip13-l, se-l, tab-p; every game page: no eye on the page, eye in full screen, hide, the floating eye covers nothing painted
+  (sampled with elementsFromPoint), canvases not blurrier, back, exit clears it, re-entry shows the bar). Its "not back in place"
+  check flakes on heavy 3D pages under load: rerun those alone, or compare screenshots.
