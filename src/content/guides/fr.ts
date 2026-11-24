@@ -1666,11 +1666,11 @@ const fr: GuideSet = {
       intro:
         "Joue à Dirt Flip, un jeu de moto gratuit en 3D. Pilote une moto tout-terrain sur une piste de tremplins en bois, de trous, de caisses, de troncs et de tonneaux, du départ jusqu'à l'arche d'arrivée. Penche-toi en arrière et en avant pour retomber sur les deux roues, fais des saltos pour enlever du temps au chrono et gagne jusqu'à trois étoiles sur chacun des 20 niveaux de deux mondes : la Crête des Pins sous le soleil du matin et l'Heure Dorée au coucher du soleil. Une nouvelle piste du jour chaque jour, et un Défi pour faire la course avec un ami sur le même niveau.",
       howTo: [
-        "Garde les gaz pour avancer : le bouton vert sur téléphone, ↑ ou W au clavier. Freine avec l'autre bouton, ↓ ou S.",
-        "Penche-toi en arrière avec ← ou A (la flèche courbe à gauche sur téléphone) et en avant avec → ou D. Au sol tu lèves une roue ; en l'air toute la moto tourne.",
+        "Garde les gaz pour avancer : le bouton corail GAS sur téléphone, ↑ ou W au clavier. Freine avec l'autre bouton, ↓ ou S.",
+        "Penche-toi en arrière avec ← ou A (les boutons ‹ › à gauche sur téléphone) et en avant avec → ou D. En l'air toute la moto tourne ; au sol, penche-toi en arrière en gardant les gaz pour faire une roue arrière et sauter les troncs et les caisses.",
         "Retombe sur les deux roues, sur la terre ou un tremplin. Si la tête ou le dos du pilote touche quelque chose, c'est la chute et tu repars du dernier drapeau jaune.",
         "Chaque tour complet en l'air réussi à l'atterrissage enlève 1,5 seconde à ton temps. Passe l'arche d'arrivée pour finir le niveau.",
-        "Finis vite pour les étoiles : la carte de départ montre les temps pour trois et deux étoiles. Finir un niveau ouvre le suivant.",
+        "Finis vite pour les étoiles : la carte d'arrivée montre les temps pour trois et deux étoiles. Finir un niveau ouvre le suivant.",
       ],
       tips: [
         "Garde les gaz sur les tremplins : un décollage lent tombe avant la réception, dans le trou.",

@@ -1671,11 +1671,11 @@ const en: GuideSet = {
       intro:
         "Play Dirt Flip, a free motorcycle game in 3D. Ride a dirt bike along a trail of wooden ramps, gaps, crates, logs and barrels, from the start line to the finish arch. Lean back and forward to land on both wheels, flip in the air to take time off your clock, and win up to three stars on each of 20 levels in two worlds: Pine Ridge in the morning sun and Golden Hour at sunset. There is a new Daily trail every day, and a Challenge where you race a friend on the same level.",
       howTo: [
-        "Hold gas to ride: the green button on a phone, ↑ or W on a keyboard. Brake with the other button, ↓ or S.",
-        "Lean back with ← or A (the curved arrow on the left on a phone) and forward with → or D. On the ground leaning lifts the front or rear wheel; in the air it turns the whole bike.",
+        "Hold gas to ride: the coral GAS button on a phone, ↑ or W on a keyboard. Brake with the other button, ↓ or S.",
+        "Lean back with ← or A (the ‹ › buttons on the left on a phone) and forward with → or D. In the air leaning turns the whole bike; on the ground, lean back with gas held to pop a wheelie and hop over logs and crates.",
         "Land with both wheels on the dirt or a ramp. If the rider's head or back hits anything, it's a crash and you start again from the last yellow flag you passed.",
         "Every full turn you make in the air and land cleanly takes 1.5 seconds off your time. Cross the finish arch to end the level.",
-        "Finish fast for stars: the start card shows the times for three and two stars on each level. Finishing a level opens the next one.",
+        "Finish fast for stars: the finish card shows each level's times for three and two stars. Finishing a level opens the next one.",
       ],
       tips: [
         "Keep the gas on over the ramps. A slow take-off falls short of the landing and into the pit.",

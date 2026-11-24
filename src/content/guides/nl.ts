@@ -1664,8 +1664,8 @@ const nl: GuideSet = {
       intro:
         "Speel Dirt Flip, een gratis motorspel in 3D. Rijd een crossmotor over een parcours van houten schansen, gaten, kratten, boomstammen en tonnen, van de start tot de finishboog. Leun achterover en naar voren om op beide wielen te landen, maak salto's in de lucht om tijd van je klok te halen en verdien tot drie sterren op elk van de 20 levels in twee werelden: Dennenrug in de ochtendzon en Gouden Uur bij zonsondergang. Elke dag is er een nieuw parcours van de dag en een Uitdaging tegen een vriend op hetzelfde level.",
       howTo: [
-        "Houd gas vast om te rijden: de groene knop op je telefoon, ↑ of W op het toetsenbord. Rem met de andere knop, ↓ of S.",
-        "Leun achterover met ← of A en naar voren met → of D. Op de grond til je een wiel op; in de lucht draait de hele motor.",
+        "Houd gas vast om te rijden: de koraalrode GAS-knop op je telefoon, ↑ of W op het toetsenbord. Rem met de andere knop, ↓ of S.",
+        "Leun achterover met ← of A en naar voren met → of D. In de lucht draait de hele motor; op de grond leun je met gas achterover voor een wheelie en spring je over stammen en kisten.",
         "Land met beide wielen. Raakt het hoofd of de rug van de rijder iets, dan val je en begin je opnieuw bij de laatste gele vlag.",
         "Elke volle draai in de lucht met een nette landing haalt 1,5 seconde van je tijd. Rijd door de finishboog om het level af te maken.",
       ],

@@ -1664,8 +1664,8 @@ const sv: GuideSet = {
       intro:
         "Spela Dirt Flip, ett gratis motorcykelspel i 3D. Kör en crosscykel över en bana med hopp av trä, gropar, lådor, stockar och tunnor, från starten till målbågen. Luta bakåt och framåt för att landa på båda hjulen, gör voltar i luften för att dra av tid från klockan och ta upp till tre stjärnor på var och en av 20 banor i två världar: Tallåsen i morgonsolen och Gyllene timmen i solnedgången. Varje dag finns en ny dagens bana och en Utmaning mot en vän på samma bana.",
       howTo: [
-        "Håll in gasen för att köra: den gröna knappen på telefonen, ↑ eller W på tangentbordet. Bromsa med den andra knappen, ↓ eller S.",
-        "Luta bakåt med ← eller A och framåt med → eller D. På marken lyfter du ett hjul; i luften snurrar hela cykeln.",
+        "Håll in gasen för att köra: den korallröda GAS-knappen på telefonen, ↑ eller W på tangentbordet. Bromsa med den andra knappen, ↓ eller S.",
+        "Luta bakåt med ← eller A och framåt med → eller D. I luften snurrar hela cykeln; på marken lutar du bakåt med gasen inne för att stegra och hoppa över stockar och lådor.",
         "Landa på båda hjulen. Om förarens huvud eller rygg slår i något vurpar du och börjar om vid den senaste gula flaggan.",
         "Varje hel snurr i luften med en ren landning drar av 1,5 sekunder. Kör genom målbågen för att klara banan.",
       ],

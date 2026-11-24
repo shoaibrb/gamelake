@@ -1665,11 +1665,11 @@ const pt: GuideSet = {
       intro:
         "Jogue Dirt Flip, um jogo de moto grátis em 3D. Pilote uma moto de trilha por uma pista de rampas de madeira, buracos, caixotes, troncos e barris, da largada até o arco de chegada. Incline para trás e para frente para cair nas duas rodas, dê mortais no ar para tirar tempo do relógio e ganhe até três estrelas em cada uma das 20 fases de dois mundos: Serra dos Pinheiros sob o sol da manhã e Hora Dourada no pôr do sol. Todo dia tem uma nova trilha do dia e um Desafio para correr contra um amigo na mesma fase.",
       howTo: [
-        "Segure o acelerador para andar: o botão verde no celular, ↑ ou W no teclado. Freie com o outro botão, ↓ ou S.",
-        "Incline para trás com ← ou A (a seta curva da esquerda no celular) e para frente com → ou D. No chão você levanta uma roda; no ar a moto inteira gira.",
+        "Segure o acelerador para andar: o botão coral GAS no celular, ↑ ou W no teclado. Freie com o outro botão, ↓ ou S.",
+        "Incline para trás com ← ou A (os botões ‹ › da esquerda no celular) e para frente com → ou D. No ar a moto inteira gira; no chão, incline para trás segurando o acelerador para empinar e pular troncos e caixotes.",
         "Caia com as duas rodas na terra ou numa rampa. Se a cabeça ou as costas do piloto baterem em algo, é queda e você volta para a última bandeira amarela.",
         "Cada volta completa no ar com um bom pouso tira 1,5 segundo do seu tempo. Passe pelo arco de chegada para terminar a fase.",
-        "Termine rápido para ganhar estrelas: a tela inicial mostra os tempos para três e duas estrelas. Terminar uma fase abre a próxima.",
+        "Termine rápido para ganhar estrelas: a tela de chegada mostra os tempos para três e duas estrelas. Terminar uma fase abre a próxima.",
       ],
       tips: [
         "Mantenha o acelerador nas rampas: decolar devagar faz você cair antes da rampa de pouso, dentro do buraco.",

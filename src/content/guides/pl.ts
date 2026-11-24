@@ -1665,8 +1665,8 @@ const pl: GuideSet = {
       intro:
         "Zagraj w Dirt Flip, darmową grę motocyklową w 3D. Jedź motocyklem crossowym po trasie z drewnianych ramp, dziur, skrzyń, pni i beczek, od startu do łuku mety. Przechylaj się do tyłu i do przodu, żeby lądować na obu kołach, rób salta w powietrzu, żeby odjąć czas, i zdobywaj do trzech gwiazdek na każdym z 20 poziomów w dwóch światach: Sosnowa Grań w porannym słońcu i Złota Godzina o zachodzie. Codziennie jest nowa trasa dnia i Wyzwanie, w którym ścigasz się ze znajomym na tym samym poziomie.",
       howTo: [
-        "Trzymaj gaz, żeby jechać: zielony przycisk na telefonie, ↑ lub W na klawiaturze. Hamuj drugim przyciskiem, ↓ lub S.",
-        "Przechylaj się do tyłu ← lub A, do przodu → lub D. Na ziemi podnosisz koło; w powietrzu obraca się cały motocykl.",
+        "Trzymaj gaz, żeby jechać: koralowy przycisk GAS na telefonie, ↑ lub W na klawiaturze. Hamuj drugim przyciskiem, ↓ lub S.",
+        "Przechylaj się do tyłu ← lub A, do przodu → lub D. W powietrzu obraca się cały motocykl; na ziemi przechyl się do tyłu z wciśniętym gazem, żeby jechać na tylnym kole i przeskakiwać kłody i skrzynie.",
         "Ląduj na obu kołach. Jeśli głowa albo plecy kierowcy w coś uderzą, to upadek i wracasz do ostatniej żółtej flagi.",
         "Każdy pełny obrót w powietrzu z czystym lądowaniem odejmuje 1,5 sekundy. Przejedź pod łukiem mety, żeby skończyć poziom.",
       ],

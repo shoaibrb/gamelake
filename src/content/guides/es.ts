@@ -1665,11 +1665,11 @@ const es: GuideSet = {
       intro:
         "Juega a Dirt Flip, un juego de motos gratis en 3D. Conduce una moto de cross por una pista de rampas de madera, saltos, cajas, troncos y barriles, desde la salida hasta el arco de meta. Inclínate atrás y adelante para caer sobre las dos ruedas, haz volteretas en el aire para restar tiempo y gana hasta tres estrellas en cada uno de los 20 niveles de dos mundos: Cresta de Pinos bajo el sol de la mañana y Hora Dorada al atardecer. Cada día hay una nueva pista del día y un Desafío para correr contra un amigo en el mismo nivel.",
       howTo: [
-        "Mantén el acelerador para avanzar: el botón verde en el móvil, ↑ o W en el teclado. Frena con el otro botón, ↓ o S.",
-        "Inclínate atrás con ← o A (la flecha curva de la izquierda en el móvil) y adelante con → o D. En el suelo levantas una rueda; en el aire gira toda la moto.",
+        "Mantén el acelerador para avanzar: el botón coral GAS en el móvil, ↑ o W en el teclado. Frena con el otro botón, ↓ o S.",
+        "Inclínate atrás con ← o A (los botones ‹ › de la izquierda en el móvil) y adelante con → o D. En el aire gira toda la moto; en el suelo, inclínate atrás con el acelerador pisado para hacer un caballito y saltar troncos y cajas.",
         "Cae con las dos ruedas sobre la tierra o una rampa. Si la cabeza o la espalda del piloto tocan algo, te caes y vuelves a la última bandera amarilla.",
         "Cada vuelta completa en el aire con un buen aterrizaje te quita 1,5 segundos. Cruza el arco de meta para terminar el nivel.",
-        "Termina rápido para ganar estrellas: la tarjeta de inicio muestra los tiempos de tres y dos estrellas. Al terminar un nivel se abre el siguiente.",
+        "Termina rápido para ganar estrellas: la tarjeta de llegada muestra los tiempos de tres y dos estrellas. Al terminar un nivel se abre el siguiente.",
       ],
       tips: [
         "No sueltes el acelerador en las rampas: si despegas despacio te quedas corto y caes al foso.",

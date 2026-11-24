@@ -1665,11 +1665,11 @@ const de: GuideSet = {
       intro:
         "Spiel Dirt Flip, ein kostenloses Motorrad-Spiel in 3D. Fahr ein Crossmotorrad über eine Strecke aus Holzrampen, Lücken, Kisten, Baumstämmen und Fässern vom Start bis zum Zielbogen. Lehn dich nach hinten und vorn, um auf beiden Rädern zu landen, schlag Saltos in der Luft, um Zeit von deiner Uhr abzuziehen, und hol bis zu drei Sterne auf jedem der 20 Level in zwei Welten: Kiefernkamm in der Morgensonne und Goldene Stunde im Sonnenuntergang. Jeden Tag gibt es eine neue Strecke des Tages und ein Duell gegen einen Freund auf demselben Level.",
       howTo: [
-        "Halt Gas, um zu fahren: die grüne Taste am Handy, ↑ oder W auf der Tastatur. Bremsen mit der anderen Taste, ↓ oder S.",
-        "Nach hinten lehnen mit ← oder A (der gebogene Pfeil links am Handy), nach vorn mit → oder D. Am Boden hebst du ein Rad; in der Luft dreht sich das ganze Motorrad.",
+        "Halt Gas, um zu fahren: die korallrote GAS-Taste am Handy, ↑ oder W auf der Tastatur. Bremsen mit der anderen Taste, ↓ oder S.",
+        "Nach hinten lehnen mit ← oder A (die ‹ ›-Tasten links am Handy), nach vorn mit → oder D. In der Luft dreht sich das ganze Motorrad; am Boden lehnst du dich mit Gas nach hinten für einen Wheelie und hüpfst über Stämme und Kisten.",
         "Lande mit beiden Rädern auf der Erde oder einer Rampe. Trifft der Kopf oder Rücken des Fahrers etwas, ist es ein Sturz, und du startest an der letzten gelben Flagge neu.",
         "Jede volle Drehung in der Luft mit sauberer Landung zieht 1,5 Sekunden von deiner Zeit ab. Fahr durch den Zielbogen, um das Level zu beenden.",
-        "Sei schnell für Sterne: Die Startkarte zeigt die Zeiten für drei und zwei Sterne. Ein geschafftes Level öffnet das nächste.",
+        "Sei schnell für Sterne: Die Zielkarte zeigt die Zeiten für drei und zwei Sterne. Ein geschafftes Level öffnet das nächste.",
       ],
       tips: [
         "Bleib auf den Rampen am Gas: Ein langsamer Absprung landet zu kurz und im Graben.",

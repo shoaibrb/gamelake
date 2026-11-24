@@ -1664,8 +1664,8 @@ const it: GuideSet = {
       intro:
         "Gioca a Dirt Flip, un gioco di moto gratis in 3D. Guida una moto da cross su una pista di rampe di legno, fossi, casse, tronchi e barili, dalla partenza all'arco d'arrivo. Inclinati indietro e avanti per atterrare su due ruote, fai salti mortali in aria per togliere tempo al cronometro e conquista fino a tre stelle in ognuno dei 20 livelli di due mondi: Cresta dei Pini al sole del mattino e Ora Dorata al tramonto. Ogni giorno c'è una nuova pista del giorno e una Sfida per correre contro un amico sullo stesso livello.",
       howTo: [
-        "Tieni il gas per andare: il tasto verde sul telefono, ↑ o W sulla tastiera. Frena con l'altro tasto, ↓ o S.",
-        "Inclinati indietro con ← o A e avanti con → o D. A terra sollevi una ruota; in aria gira tutta la moto.",
+        "Tieni il gas per andare: il tasto corallo GAS sul telefono, ↑ o W sulla tastiera. Frena con l'altro tasto, ↓ o S.",
+        "Inclinati indietro con ← o A e avanti con → o D. In aria gira tutta la moto; a terra inclinati indietro tenendo il gas per impennare e saltare tronchi e casse.",
         "Atterra su due ruote. Se la testa o la schiena del pilota toccano qualcosa cadi e riparti dall'ultima bandiera gialla.",
         "Ogni giro completo in aria con un buon atterraggio toglie 1,5 secondi. Passa sotto l'arco d'arrivo per finire il livello.",
       ],

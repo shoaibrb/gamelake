@@ -1664,11 +1664,11 @@ const tr: GuideSet = {
       intro:
         "Dirt Flip'i oyna: 3D, ücretsiz bir motor oyunu. Kros motorunu tahta rampalar, boşluklar, sandıklar, kütükler ve variller arasından başlangıç çizgisinden bitiş kemerine kadar sür. İki tekerin üstüne inmek için geriye ve öne yaslan, havada takla atıp saatinden süre düş, iki dünyadaki 20 bölümün her birinde üç yıldıza kadar kazan: sabah güneşinde Çam Sırtı ve gün batımında Altın Saat. Her gün yeni bir günün pisti ve aynı bölümde bir arkadaşınla yarıştığın bir Kapışma var.",
       howTo: [
-        "İlerlemek için gaza basılı tut: telefonda yeşil düğme, klavyede ↑ ya da W. Diğer düğmeyle, ↓ ya da S ile fren yap.",
-        "← ya da A ile geriye (telefonda soldaki kıvrık ok), → ya da D ile öne yaslan. Yerdeyken bir tekeri kaldırırsın; havada bütün motor döner.",
+        "İlerlemek için gaza basılı tut: telefonda mercan rengi GAS düğmesi, klavyede ↑ ya da W. Diğer düğmeyle, ↓ ya da S ile fren yap.",
+        "← ya da A ile geriye (telefonda soldaki ‹ › düğmeleri), → ya da D ile öne yaslan. Havada bütün motor döner; yerde gaza basarken geriye yaslanırsan şaha kalkar, kütüklerin ve sandıkların üstünden atlarsın.",
         "İki tekerle toprağa ya da rampaya in. Sürücünün başı ya da sırtı bir yere çarparsa düşersin ve geçtiğin son sarı bayraktan devam edersin.",
         "Havada attığın ve temiz indiğin her tam tur süreden 1,5 saniye düşer. Bölümü bitirmek için bitiş kemerinden geç.",
-        "Yıldız için hızlı bitir: başlangıç kartı her bölümde üç ve iki yıldızın sürelerini gösterir. Bir bölümü bitirmek sonrakini açar.",
+        "Yıldız için hızlı bitir: bitiş kartı her bölümde üç ve iki yıldızın sürelerini gösterir. Bir bölümü bitirmek sonrakini açar.",
       ],
       tips: [
         "Rampalarda gazı bırakma: yavaş kalkış inişe yetmez, çukura düşersin.",

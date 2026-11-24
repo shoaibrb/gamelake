@@ -337,3 +337,48 @@
     top: 30px;
   }
 }
+
+/* End card = the menu's race plate: yellow plate with two bolts, dark ink, coral Next button (24 Nov 2026, Shoaib) */
+.plateEnd {
+  display: contents;
+  color: #15120a;
+  --cz-ink: #15120a;
+  --cz-sub: #4a3f22;
+  --cz-card: rgba(255, 255, 255, 0.42);
+  --cz-line: rgba(21, 18, 10, 0.22);
+  --cz-btn: #e5482f;
+  --cz-btn-ink: #fff;
+  --cz-btn-shadow: 0 5px 0 #9d2a17;
+  --cz-accent: #9d2a17;
+  --cz-end: #ffc93c;
+  --cz-end-shadow: 0 8px 0 #b8861a, 0 24px 60px rgba(0, 0, 0, 0.5);
+  --cz-star: #e5482f;
+  --cz-star-off: rgba(21, 18, 10, 0.18);
+  --cz-go-radius: 16px;
+  --splash: #e5482f;
+  --splash-text: #fff;
+  --surface-raised: rgba(255, 255, 255, 0.42);
+  --ink: #15120a;
+  --ink-muted: #4a3f22;
+  --focus-ring: #13213d;
+}
+.plateEnd > * {
+  position: relative;
+}
+.plateEnd > *::before,
+.plateEnd > *::after {
+  content: "";
+  position: absolute;
+  top: 12px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff, #9a8c6a 60%, #5d543e);
+  pointer-events: none;
+}
+.plateEnd > *::before {
+  left: 12px;
+}
+.plateEnd > *::after {
+  right: 12px;
+}

@@ -566,7 +566,16 @@ export function DirtFlip({ locale }: { locale: Locale }) {
   );
 
   const endKicker = mode === "daily" ? t.daily : `${t.worlds[Math.floor(level / PER_WORLD)]} · ${t.level(level + 1)}`;
-  const endSkin = useMemo(() => cozyEnd({ kicker: endKicker }), [endKicker]);
+  // the end card is a race plate like the menu's: yellow plate, dark ink, coral button (`.plateEnd` sets the Cozy colours for it)
+  const endSkin = useMemo(() => {
+    const Base = cozyEnd({ kicker: endKicker });
+    const PlateEnd = (p: Parameters<typeof Base>[0]) => (
+      <div className={s.plateEnd}>
+        <Base {...p} />
+      </div>
+    );
+    return PlateEnd;
+  }, [endKicker]);
   const st = game.current?.state() ?? null;
   const flags = st ? st.lv.flags.map((fx) => (fx - st.lv.start) / (st.lv.finish - st.lv.start)) : [];
   const modeLabel = mode === "daily" ? t.daily : mode === "race" ? o.race : `${t.worlds[Math.floor(level / PER_WORLD)]} · ${t.level(level + 1)}`;
