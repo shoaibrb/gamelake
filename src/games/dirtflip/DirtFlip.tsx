@@ -40,7 +40,7 @@ const PICK = "gl-dirtflip-pick";
 const QUALITY = "gl-dirtflip-q";
 const dailyKey = () => `gl-dirtflip-daily-${todayKey()}`;
 /** The files the view waits for (also in game.ts as ART; not imported from there: that would pull three.js in). */
-const ART = ["/dirtflip/rider.glb", "/dirtflip/kit.glb"];
+const ART = ["/dirtflip/rider.glb", "/dirtflip/kit.glb", "/dirtflip/mud.webp", "/dirtflip/grass.webp", "/dirtflip/ply.webp"];
 const WORLD_PIC = ["/dirtflip/world-pine.webp", "/dirtflip/world-golden.webp"];
 type Mode = "level" | "daily" | "race";
 type Pop = { key: number; text: string; sub?: string; kind: "flip" | "crash" | "flag" };

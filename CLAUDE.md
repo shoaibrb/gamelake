@@ -1203,10 +1203,18 @@ under the helmet). Own Cozy frame, phones SIDEWAYS only (`TurnSideways` + `lockL
   `ghosts.json` once into poses; the ghost starts 1.5 m behind you, rides only the next obstacle (a kicker and its landing count as one,
   at most 26 m), fades out and comes back to where you are. Glowing see-through lime with a depth-only copy drawn first (front surface
   only) and a rim glow. Marked `playtest` and switched off in Admin › Health (games_off) until Shoaib turns it back on.
-- Hands on the grips (24 Nov 2026, Shoaib: the hands phased through the bar): after the clips, `makeArms` (game.ts) runs a two-bone
-  IK per arm so the knuckles sit just over the front of each grip (`GRIP` = the bike mesh's grip rubber, `KNUCKLE` offset) and curls
-  the index bones (`CURL`) round the bar; the ghost's two copies get it too, a crashed rider doesn't. GLTFLoader drops the ":" from
-  Mixamo bone names (`mixamorigLeftArm`). Close-up test `/home/claude/tests/dirtflip/grip.py` (test hooks `__df.zoom(w, x, y)`, `__df.ik(on)`).
+- Cartoon look (24 Nov 2026, Shoaib approved the round-4 mockup "Dirt Flip new look", https://claude.ai/artifact/K7RP1RbNsvBmPKK5xXApWU):
+  every material is MeshToonMaterial (three light steps, `steps`) with ink outlines (`outline`: an inverted hull, BackSide, pushed out
+  along the normals in the vertex shader; skinned meshes get a SkinnedMesh copy on the same skeleton). New bike (CGTrader "Dirtbike Low
+  Poly", royalty free) and Shoaib's Tripo/Mixamo rider, built in Blender on his PC (`moto\v2\asset_build.blend` = the IK rig that
+  bakes ride/back/fwd/cheer + crash from Falling To Roll; `export_build.blend` = the fitted export: wheelbase 1.32, both wheels r 0.37,
+  axles at (±0.66, 0.45), mud in vertex colours). Hands, fingers and the tucked elbows of the forward lean (Shoaib: elbows by the
+  waist, never forward) are BAKED in the clips, so the old arm IK (GRIP/KNUCKLE/CURL) is gone. Scenery: painted Poly Haven textures
+  (mud top and face, grass, plywood) and a painted equirect sky per world (`LOOKS[].sky`, background turned π), procedural instanced
+  firs (`firGeo`), steel-scaffold ramps (instanced tubes) with plywood decks, Poly Haven tyre/crate/barrel props (kit.glb), feather
+  flags. Meadow behind the trail at -z, a verge in front kept below the trail (`lowNear`) so pits still read. Camera: a follow view
+  `YAW` 0.33 rad behind side-on, dist × 0.11 up. ~37 draw calls. Viewer for fast looks without a site build:
+  `/home/claude/tools/dfview/` (esbuild entry.ts into out/_dfview, NEVER commit it; shot.py <lv> <q> <prefix>).
 - Tests: `/home/claude/tests/dirtflip/play.py pc|ph` (level 1 on gas to the end card, out/ on 8791), `daily.py` (Daily one go +
   full-screen corners), `net.py` (two browsers on wrangler dev 8788 + pages dev 8790 to both end cards), `slow.py` (throttled phone:
   start card 1.5 s, ride 5.5 s), `cover.py` (frames for the cover); `/home/claude/tools/dirtflip/plugsim.ts`. Page guides in 12

@@ -1,14 +1,20 @@
-Dirt Flip art
+Dirt Flip art (cartoon look, 24 Nov 2026)
 
 rider.glb
-- Bike: modelled for GameLake in Blender (no outside model). Navy/lime/coral livery.
-- Rider: GameLake's own Rooftop Scramble runner (Rio, our Tripo model rigged with Mixamo), hoodie recoloured coral,
-  GameLake helmet and neck roll modelled in Blender. Poses ride/back/fwd posed for the bike; crash and cheer are the
-  runner's own clips.
+- Bike: "Dirtbike Low Poly" bought on CGTrader (Royalty Free License), recoloured, its rear wheel enlarged to the
+  game's wheel size, mud painted into the vertex colours.
+- Rider: GameLake's own Tripo model, rigged with Mixamo. Poses ride/back/fwd/cheer posed on the bike in Blender;
+  crash made from Mixamo's "Falling To Roll" clip.
 
-kit.glb (scenery)
-- Quaternius, Stylized Nature MegaKit (free version): pines, trees, bushes, rocks, flowers, grass, fern, clover.
-  Licence CC0 1.0 (https://quaternius.com).
-- Kay Lousberg, KayKit Medieval Hexagon Pack 1.0: crates, barrel, clouds, flag. Licence CC0 1.0 (www.kaylousberg.com).
+kit.glb (props: tyre, crate, barrel)
+- Poly Haven models old_tyre, wooden_crate_01, Barrel_01 (CC0 1.0, https://polyhaven.com), textures repainted.
 
-Built from moto_scene.blend (Shoaib's PC, Documents\GameLake\moto) and packed with gltf-transform (meshopt + webp).
+mud.webp, grass.webp, ply.webp
+- Poly Haven textures muddy_tracks, sparse_grass, plywood (CC0 1.0), repainted (cel filter).
+
+sky_pine.webp, sky_gold.webp
+- Poly Haven HDRI alps_field (CC0 1.0), repainted; the Golden Hour sky is the same picture graded warm.
+
+Firs, scaffolding, flags and the finish arch are drawn in code (game.ts).
+Built from moto\v2\asset_build.blend and export_build.blend (Shoaib's PC, Documents\GameLake\moto) and packed
+with gltf-transform (meshopt + webp).

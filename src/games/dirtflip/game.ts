@@ -1,8 +1,10 @@
 /**
  * Dirt Flip's 3D view (three.js, loaded with import() after the start card): the trail built from the level's outline
- * (dirt slab with layered earth on its face, wooden ramps on legs, crates, barrels, logs, flags and the finish arch), the
- * field and hills behind it, the bike and rider (our own model, rider.glb) and the clock that runs the engine at 240 steps
- * a second. The page (DirtFlip.tsx) draws every HUD and card and talks to this through `DFGame`.
+ * (a dirt slab with layered earth on its face, steel-scaffold ramps with plywood decks, crates, barrels, logs, feather
+ * flags and the finish arch), the meadow and cartoon firs round it under a painted sky, the bike and rider (rider.glb)
+ * and the clock that runs the engine at 240 steps a second. Everything is cel-shaded (MeshToonMaterial) with ink
+ * outlines (inverted hulls), the look Shoaib approved on 24 Nov 2026. The page (DirtFlip.tsx) draws every HUD and card
+ * and talks to this through `DFGame`.
  */
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
@@ -15,7 +17,7 @@ import { dfSound } from "./audio";
 import { DT, FRONT, HZ, REAR, Key, groundY, newRun, progressOf, step, timeOf, type Inputs, type Level, type State } from "./engine";
 import { levelAt } from "./levels";
 
-export const ART = ["/dirtflip/rider.glb", "/dirtflip/kit.glb"];
+export const ART = ["/dirtflip/rider.glb", "/dirtflip/kit.glb", "/dirtflip/mud.webp", "/dirtflip/grass.webp", "/dirtflip/ply.webp"];
 // The trail runs between ZF and ZB in depth. The camera looks from +z: the trail's earth face stands on ZB, and the
 // field and scenery are built from ZB outwards and mirrored behind the trail (see mirrored()).
 const ZF = -2.3;
@@ -51,37 +53,43 @@ export type DFGame = {
 };
 
 type Look = {
-  sky: [string, string, string];
+  /** Painted sky (equirectangular), drawn as the background. */
+  sky: string;
   fog: string;
   hemi: [number, number, number];
   sun: [number, number];
   sunDir: [number, number, number];
-  hills: string[];
-  field: string;
+  /** Tints over the painted grass: near the trail, far away. */
+  grass: [string, string];
+  /** Fir tiers, dark to light, and the trunk. */
+  fir: [string, string, string];
   dirt: [string, string, string];
+  flag: string;
 };
 const LOOKS: Look[] = [
   {
-    // Pine Ridge: a clear morning
-    sky: ["#5aa7e8", "#a8d4f3", "#e6f4fb"],
-    fog: "#cfe7f4",
-    hemi: [0xe6f3ff, 0x5c7a3c, 1.3],
-    sun: [0xfff4e2, 2.4],
+    // Pine Ridge: a clear morning in the hills
+    sky: "/dirtflip/sky_pine.webp",
+    fog: "#b9d3e3",
+    hemi: [0xe6f3ff, 0x5c7a3c, 1.25],
+    sun: [0xfff4e2, 2.2],
     sunDir: [-14, 22, 18],
-    hills: ["#c9e1d6", "#a9d3a8", "#7fbf73", "#5fae4a"],
-    field: "#5fae4a",
-    dirt: ["#a8693e", "#7c4a2c", "#5e3621"],
+    grass: ["#ffffff", "#e6f2d0"],
+    fir: ["#123d1c", "#1d5a26", "#5a3a22"],
+    dirt: ["#d9c2a8", "#a8836a", "#7f5f4b"],
+    flag: "#ff6a4a",
   },
   {
     // Golden Hour: the same ridge at sunset
-    sky: ["#2a2f6b", "#ff8f6b", "#ffd2a1"],
-    fog: "#f6b98c",
-    hemi: [0xffd9b8, 0x4a3c3c, 1.05],
-    sun: [0xffb878, 2.7],
+    sky: "/dirtflip/sky_gold.webp",
+    fog: "#e7b48f",
+    hemi: [0xffd9b8, 0x4a3c3c, 1.0],
+    sun: [0xffb878, 2.6],
     sunDir: [-22, 9, 14],
-    hills: ["#c58a86", "#9b7a6a", "#6f8a4a", "#5a8a3c"],
-    field: "#5e8f3e",
-    dirt: ["#b8693a", "#87462a", "#5a3020"],
+    grass: ["#fff2cc", "#ead7a6"],
+    fir: ["#2a3a1c", "#46522a", "#4a2e1c"],
+    dirt: ["#e8c3a2", "#b98a68", "#8c6248"],
+    flag: "#ffb02e",
   },
 ];
 
@@ -104,51 +112,6 @@ function dirtAt(lv: Level, x: number): number {
     if (x >= ax && x <= bx) return bx - ax < 1e-6 ? Math.min(ay, by) : ay + ((x - ax) / (bx - ax)) * (by - ay);
   }
   return d[d.length - 1][1];
-}
-
-function skyTexture(c: [string, string, string]) {
-  const cv = document.createElement("canvas");
-  cv.width = 4;
-  cv.height = 256;
-  const g = cv.getContext("2d")!;
-  const gr = g.createLinearGradient(0, 0, 0, 256);
-  gr.addColorStop(0, c[0]);
-  gr.addColorStop(0.55, c[1]);
-  gr.addColorStop(1, c[2]);
-  g.fillStyle = gr;
-  g.fillRect(0, 0, 4, 256);
-  const t = new THREE.CanvasTexture(cv);
-  t.colorSpace = THREE.SRGBColorSpace;
-  return t;
-}
-
-/** Planks for the wooden ramps: boards across the ramp with dark gaps and a little grain. */
-function plankTexture() {
-  const cv = document.createElement("canvas");
-  cv.width = 128;
-  cv.height = 128;
-  const g = cv.getContext("2d")!;
-  g.fillStyle = "#c98b4e";
-  g.fillRect(0, 0, 128, 128);
-  for (let i = 0; i < 4; i++) {
-    g.fillStyle = i % 2 ? "#c2834a" : "#d0955a";
-    g.fillRect(i * 32, 0, 30, 128);
-    g.fillStyle = "#7a4a26";
-    g.fillRect(i * 32 + 30, 0, 2, 128);
-  }
-  g.globalAlpha = 0.12;
-  g.strokeStyle = "#6b3e1e";
-  for (let k = 0; k < 18; k++) {
-    g.beginPath();
-    const x = (k * 37) % 128;
-    g.moveTo(x, 0);
-    g.bezierCurveTo(x + 4, 40, x - 4, 80, x + 2, 128);
-    g.stroke();
-  }
-  const t = new THREE.CanvasTexture(cv);
-  t.colorSpace = THREE.SRGBColorSpace;
-  t.wrapS = t.wrapT = THREE.RepeatWrapping;
-  return t;
 }
 
 /** The finish banner: GameLake lime on navy with a chequered edge. */
@@ -198,7 +161,95 @@ export async function mountDF(el: HTMLElement, host: Host, finishWord: string): 
 
   // ---- assets ----------------------------------------------------------------------------------------
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
-  const [riderG, kitG] = await Promise.all(ART.map((u) => loader.loadAsync(u)));
+  const texLoader = new THREE.TextureLoader();
+  const tex = (u: string, rep = true) =>
+    texLoader.loadAsync(u).then((t) => {
+      t.colorSpace = THREE.SRGBColorSpace;
+      if (rep) t.wrapS = t.wrapT = THREE.RepeatWrapping;
+      t.anisotropy = host.tier === 2 ? 4 : 1;
+      return t;
+    });
+  const [riderG, kitG, mudTex, grassTex, plyTex] = await Promise.all([
+    loader.loadAsync(ART[0]),
+    loader.loadAsync(ART[1]),
+    tex(ART[2]),
+    tex(ART[3]),
+    tex(ART[4]),
+  ]);
+
+  // ---- the cartoon look ------------------------------------------------------------------------------
+  // Three light steps (shadow, mid, lit) instead of smooth shading, and a dark ink line round the bike, rider and
+  // props: a copy of the mesh drawn from the back, pushed out along its normals.
+  const steps = new THREE.DataTexture(new Uint8Array([105, 165, 225, 255]), 4, 1, THREE.RedFormat);
+  steps.minFilter = steps.magFilter = THREE.NearestFilter;
+  steps.needsUpdate = true;
+  const toon = (p: THREE.MeshToonMaterialParameters) => new THREE.MeshToonMaterial({ gradientMap: steps, ...p });
+  const inkMats = new Map<number, THREE.MeshBasicMaterial>();
+  /** The ink material for a line `w` thick in the mesh's own units. */
+  const ink = (w: number) => {
+    const key = Math.round(w * 1e5);
+    let m = inkMats.get(key);
+    if (m) return m;
+    m = new THREE.MeshBasicMaterial({ color: 0x1a1009, side: THREE.BackSide });
+    m.onBeforeCompile = (sh) => {
+      sh.vertexShader = sh.vertexShader.replace(
+        "#include <project_vertex>",
+        `#ifdef USE_SKINNING
+          transformed += normalize(objectNormal) * ${w.toFixed(5)};
+        #else
+          transformed += normalize(normal) * ${w.toFixed(5)};
+        #endif
+        #include <project_vertex>`,
+      );
+    };
+    m.customProgramCacheKey = () => `ink${key}`;
+    inkMats.set(key, m);
+    return m;
+  };
+  /** Adds the ink line to a mesh (line `w` metres thick at the mesh's scale `scale`). */
+  const outline = (m: THREE.Mesh, w: number, scale = 1) => {
+    const skinned = (m as THREE.SkinnedMesh).isSkinnedMesh;
+    let o: THREE.Mesh;
+    if (skinned) {
+      const sk = m as THREE.SkinnedMesh;
+      const so = new THREE.SkinnedMesh(sk.geometry, ink(w / scale));
+      so.bind(sk.skeleton, sk.bindMatrix);
+      o = so;
+    } else if ((m as THREE.InstancedMesh).isInstancedMesh) {
+      const im = m as THREE.InstancedMesh;
+      const io = new THREE.InstancedMesh(im.geometry, ink(w / scale), im.count);
+      io.instanceMatrix = im.instanceMatrix;
+      o = io;
+    } else o = new THREE.Mesh(m.geometry, ink(w / scale));
+    o.userData.ink = true;
+    o.frustumCulled = m.frustumCulled;
+    o.position.copy(m.position);
+    o.quaternion.copy(m.quaternion);
+    o.scale.copy(m.scale);
+    m.parent?.add(o);
+    return o;
+  };
+  /** The glTF's standard materials as cel-shaded ones (colour, picture and the mud vertex colours kept). */
+  const toToon = (root: THREE.Object3D) => {
+    const made = new Map<THREE.Material, THREE.Material>();
+    root.traverse((o) => {
+      const m = o as THREE.Mesh;
+      if (!m.isMesh) return;
+      const conv = (mt: THREE.Material) => {
+        let t = made.get(mt);
+        if (!t) {
+          const s = mt as THREE.MeshStandardMaterial;
+          t = toon({ color: s.color, map: s.map, vertexColors: !!m.geometry.attributes.color });
+          made.set(mt, t);
+        }
+        return t;
+      };
+      m.material = Array.isArray(m.material) ? m.material.map(conv) : conv(m.material);
+    });
+  };
+  toToon(riderG.scene);
+  toToon(kitG.scene);
+
   const proto = new Map<string, THREE.Object3D>();
   for (const c of [...kitG.scene.children]) proto.set(c.name, c);
   const meshesOf = (name: string): { geo: THREE.BufferGeometry; mat: THREE.Material; m: THREE.Matrix4 }[] => {
@@ -208,32 +259,10 @@ export async function mountDF(el: HTMLElement, host: Host, finishWord: string): 
     const out: { geo: THREE.BufferGeometry; mat: THREE.Material; m: THREE.Matrix4 }[] = [];
     root.traverse((o) => {
       const m = o as THREE.Mesh;
-      if (!m.isMesh) return;
-      const mats = Array.isArray(m.material) ? m.material : [m.material];
-      if (mats.length === 1) out.push({ geo: m.geometry, mat: mats[0], m: m.matrixWorld.clone() });
-      else
-        m.geometry.groups.forEach((g) => {
-          const sub = m.geometry.clone();
-          sub.setIndex(Array.from((m.geometry.index!.array as ArrayLike<number>)).slice(g.start, g.start + g.count));
-          sub.clearGroups();
-          out.push({ geo: sub, mat: mats[g.materialIndex ?? 0], m: m.matrixWorld.clone() });
-        });
+      if (m.isMesh) out.push({ geo: m.geometry, mat: Array.isArray(m.material) ? m.material[0] : m.material, m: m.matrixWorld.clone() });
     });
     return out;
   };
-  // leaves and flowers are cut-outs: keep them two-sided with an alpha test (no sorting)
-  kitG.scene.traverse((o) => {
-    const m = o as THREE.Mesh;
-    if (!m.isMesh) return;
-    for (const mt of Array.isArray(m.material) ? m.material : [m.material]) {
-      const s = mt as THREE.MeshStandardMaterial;
-      if (s.transparent || s.alphaTest > 0) {
-        s.transparent = false;
-        s.alphaTest = 0.5;
-        s.side = THREE.DoubleSide;
-      }
-    }
-  });
 
   // the bike and rider
   const rig = new THREE.Group();
@@ -329,92 +358,30 @@ export async function mountDF(el: HTMLElement, host: Host, finishWord: string): 
   ghostRig.visible = false;
   scene.add(ghostRig);
 
-
-  // ---- hands on the grips -------------------------------------------------------------------------------
-  // The clips were made for another bike, so the hands floated through the bar (24 Nov 2026, Shoaib). After the
-  // clips each frame a two-bone IK bends elbow and shoulder so each palm lands on its grip (the bike mesh's grip
-  // rubber, bike-root units). Leaning clips keep their body; only the arms follow the bar.
-  /** Radians each finger joint closes by (knuckle, middle, tip). */
-  const CURL = [1.1, 1.3, 1.0];
-  /** Where the knuckles go, from the grip's middle (bike units): a little in front of and over the bar. */
-  const KNUCKLE = new THREE.Vector3(0.03, 0.025, 0);
-  const GRIP = [new THREE.Vector3(0.4, 1.25, 0.355), new THREE.Vector3(0.4, 1.25, -0.355)];
-  const _a = new THREE.Vector3(), _b = new THREE.Vector3(), _c = new THREE.Vector3(), _t = new THREE.Vector3();
-  const _p = new THREE.Vector3(), _u = new THREE.Vector3(), _v = new THREE.Vector3(), _ax = new THREE.Vector3();
-  const _q = new THREE.Quaternion(), _pq = new THREE.Quaternion(), _wq = new THREE.Quaternion();
-  /** Turns `bone` by the world rotation `dq` (about its own joint). */
-  function turnWorld(bone: THREE.Object3D, dq: THREE.Quaternion) {
-    bone.getWorldQuaternion(_wq);
-    bone.parent!.getWorldQuaternion(_pq);
-    bone.quaternion.copy(_pq.invert().multiply(dq).multiply(_wq));
-    bone.updateMatrixWorld(true);
+  // ink lines on your own bike and rider (after the ghost copies were made: the ghost has none)
+  {
+    const own: THREE.Mesh[] = [];
+    bikeRoot.traverse((o) => {
+      if ((o as THREE.Mesh).isMesh) own.push(o as THREE.Mesh);
+    });
+    for (const m of own) outline(m, (m as THREE.SkinnedMesh).isSkinnedMesh ? 0.022 : 0.018, (m as THREE.SkinnedMesh).isSkinnedMesh ? riderNode.scale.x : 1).castShadow = false;
   }
-  function makeArms(root: THREE.Object3D, bike: THREE.Object3D) {
-    const side = (lr: string, g: THREE.Vector3) => {
-      const up = root.getObjectByName(`mixamorig${lr}Arm`)!;
-      const lo = root.getObjectByName(`mixamorig${lr}ForeArm`)!;
-      const hand = root.getObjectByName(`mixamorig${lr}Hand`)!;
-      const palm = root.getObjectByName(`mixamorig${lr}HandIndex1`)!;
-      const fingers = [palm, root.getObjectByName(`mixamorig${lr}HandIndex2`)!, root.getObjectByName(`mixamorig${lr}HandIndex3`)!];
-      return { up, lo, hand, palm, fingers, g };
-    };
-    // the rider's left hand holds the grip on its own left (+z here faces the camera; the rider faces +x)
-    const arms = [side("Left", GRIP[1]), side("Right", GRIP[0])];
-    // which grip is nearer each hand is decided once from the bind pose, so a mirrored rig still works
-    root.updateMatrixWorld(true);
-    const ga = bike.localToWorld(GRIP[0].clone()), gb = bike.localToWorld(GRIP[1].clone());
-    const lh = arms[0].hand.getWorldPosition(new THREE.Vector3());
-    if (lh.distanceTo(ga) < lh.distanceTo(gb)) [arms[0].g, arms[1].g] = [GRIP[0], GRIP[1]];
-    return () => {
-      root.updateMatrixWorld(true);
-      for (const { up, lo, hand, palm, fingers, g } of arms) {
-        // close the hand round the bar (the clips leave it open and flat)
-        fingers.forEach((f, i) => f.quaternion.multiply(_q.setFromAxisAngle(_ax.set(1, 0, 0), CURL[i])));
-        bike.localToWorld(_t.copy(g).add(KNUCKLE));
-        for (let pass = 0; pass < 2; pass++) {
-          up.getWorldPosition(_a);
-          lo.getWorldPosition(_b);
-          hand.getWorldPosition(_c);
-          // aim the wrist so the knuckles sit just over the front of the bar: the palm then lies on the grip and the
-          // curled fingers wrap down round its front
-          palm.getWorldPosition(_p);
-          const goal = _u.copy(_t).sub(_p.sub(_c));
-          const la = _a.distanceTo(_b), lb = _b.distanceTo(_c);
-          const d = Math.min(la + lb - 1e-4, Math.max(Math.abs(la - lb) + 1e-4, _a.distanceTo(goal)));
-          // 1) elbow: bend to the angle that puts the wrist at distance d from the shoulder
-          const want = Math.acos(Math.min(1, Math.max(-1, (la * la + lb * lb - d * d) / (2 * la * lb))));
-          const ba = _v.copy(_a).sub(_b).normalize();
-          const bc = _p.copy(_c).sub(_b).normalize();
-          const now = Math.acos(Math.min(1, Math.max(-1, ba.dot(bc))));
-          _ax.crossVectors(bc, ba);
-          if (_ax.lengthSq() < 1e-8) _ax.set(0, 0, 1);
-          _ax.normalize();
-          turnWorld(lo, _q.setFromAxisAngle(_ax, now - want));
-          // 2) shoulder: swing the whole arm so the wrist points at the goal
-          hand.getWorldPosition(_c);
-          _v.copy(_c).sub(_a).normalize();
-          _p.copy(goal).sub(_a).normalize();
-          turnWorld(up, _q.setFromUnitVectors(_v, _p));
-        }
-      }
-    };
-  }
-  const gripArms = makeArms(riderNode, bikeRoot);
-  const ghostArms = ghostRig.children.map((g) => makeArms(g.getObjectByName("GL_Rider")!, g));
 
   // ---- shared materials ---------------------------------------------------------------------------------
-  const plank = plankTexture();
-  const woodMat = new THREE.MeshStandardMaterial({ map: plank, roughness: 0.85 });
-  const legMat = new THREE.MeshStandardMaterial({ color: 0x9c6638, roughness: 0.9 });
-  const dirtMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95 });
-  const fieldMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1 });
-  const hillMats = [0, 1, 2, 3].map(() => new THREE.MeshStandardMaterial({ roughness: 1, side: THREE.DoubleSide }));
-  const navyMat = new THREE.MeshStandardMaterial({ color: 0x13213d, roughness: 0.6 });
-  const limeMat = new THREE.MeshStandardMaterial({ color: 0xb6f23a, roughness: 0.5 });
-  const bannerMat = new THREE.MeshStandardMaterial({ map: bannerTexture(finishWord), roughness: 0.6 });
-  const logMat = new THREE.MeshStandardMaterial({ color: 0x7a4a2a, roughness: 0.9 });
-  const logEnd = new THREE.MeshStandardMaterial({ color: 0xd9b27c, roughness: 0.9 });
-  const pitMat = new THREE.MeshStandardMaterial({ color: 0x3a2416, roughness: 1 });
+  const deckMat = toon({ map: plyTex });
+  const steelMat = toon({ color: 0xc3ccd6 });
+  const mudMat = toon({ map: mudTex, vertexColors: true });
+  const faceMat = toon({ map: mudTex, vertexColors: true });
+  const grassMat = toon({ map: grassTex, vertexColors: true });
+  const firMat = toon({ vertexColors: true });
+  const flagMat = toon({ color: 0xff6a4a, side: THREE.DoubleSide });
+  const poleMat = toon({ color: 0x2b2f38 });
+  const navyMat = toon({ color: 0x13213d });
+  const limeMat = toon({ color: 0xb6f23a });
+  const bannerMat = toon({ map: bannerTexture(finishWord) });
+  const logMat = toon({ color: 0x7a4a2a });
+  const logEnd = toon({ color: 0xd9b27c });
+  const pitMat = toon({ color: 0x3a2416 });
   const lineMat = (() => {
     const cv = document.createElement("canvas");
     cv.width = 32;
@@ -426,37 +393,83 @@ export async function mountDF(el: HTMLElement, host: Host, finishWord: string): 
     }
     const t = new THREE.CanvasTexture(cv);
     t.colorSpace = THREE.SRGBColorSpace;
-    return new THREE.MeshStandardMaterial({ map: t, roughness: 0.8 });
+    return toon({ map: t });
   })();
-
-  // ---- building a level --------------------------------------------------------------------------------
-  // The field, trees, hills and clouds are built on +z and drawn mirrored in depth (`back`, scale.z -1; three.js
-  // flips the face winding for it), so they stand BEHIND the trail, on the far side from the camera.
-  const mirrored = () => {
-    const g = new THREE.Group();
-    g.scale.z = -1;
+  /** A cartoon fir: a trunk and five cone tiers, coloured per vertex (one geometry for every fir, instanced). */
+  const firGeo = (L: Look) => {
+    const parts: THREE.BufferGeometry[] = [];
+    const paint = (g: THREE.BufferGeometry, c: string) => {
+      const col = new THREE.Color(c);
+      const n = g.attributes.position.count;
+      const a = new Float32Array(n * 3);
+      for (let i = 0; i < n; i++) a.set([col.r, col.g, col.b], i * 3);
+      g.setAttribute("color", new THREE.BufferAttribute(a, 3));
+      return g.toNonIndexed();
+    };
+    const trunk = new THREE.CylinderGeometry(0.12, 0.17, 1.1, 7);
+    trunk.translate(0, 0.55, 0);
+    parts.push(paint(trunk, L.fir[2]));
+    for (let k = 0; k < 5; k++) {
+      const r = 1.45 - k * 0.24;
+      const c = new THREE.ConeGeometry(r, 1.5 - k * 0.12, 9);
+      c.translate(0, 1.5 + k * 0.72, 0);
+      parts.push(paint(c, k % 2 ? L.fir[1] : L.fir[0]));
+    }
+    const g = mergeGeometries(parts.map((p) => {
+      p.deleteAttribute("uv");
+      return p;
+    }));
+    g.computeVertexNormals();
     return g;
   };
+
+  // ---- building a level --------------------------------------------------------------------------------
+  // The camera looks from +z: the trail runs between ZF and ZB, the meadow, firs and props behind it stand at -z,
+  // a low verge with a few props lies in front of it.
   let world = new THREE.Group();
-  let back = mirrored();
-  world.add(back);
   scene.add(world);
   let lvIdx = -1;
   let lv: Level = levelAt(0);
   let lookIdx = -1;
+  const skies = new Map<string, Promise<THREE.Texture>>();
 
   const setLook = (i: number) => {
     if (i === lookIdx) return;
     lookIdx = i;
     const L = LOOKS[i];
-    scene.background = skyTexture(L.sky);
-    scene.fog = new THREE.Fog(L.fog, 90, 330);
+    scene.background = new THREE.Color(L.fog);
+    let sky = skies.get(L.sky);
+    if (!sky) {
+      sky = tex(L.sky, false).then((t) => {
+        t.mapping = THREE.EquirectangularReflectionMapping;
+        return t;
+      });
+      skies.set(L.sky, sky);
+    }
+    sky.then((t) => {
+      if (lookIdx === i) scene.background = t;
+    }).catch(() => undefined);
+    scene.backgroundRotation.set(0, Math.PI, 0);
+    scene.fog = new THREE.Fog(L.fog, 70, 260);
     hemi.color.set(L.hemi[0]);
     hemi.groundColor.set(L.hemi[1]);
     hemi.intensity = L.hemi[2];
     sun.color.set(L.sun[0]);
     sun.intensity = L.sun[1];
-    hillMats.forEach((m, k) => m.color.set(L.hills[k]));
+    flagMat.color.set(L.flag);
+  };
+
+  /** The trail's height smoothed over a few metres (for the meadow and anything standing beside the trail). */
+  const smooth = (x: number) => {
+    let hs = 0;
+    for (let k = -3; k <= 3; k++) hs += Math.max(-2, dirtAt(lv, x + k * 3));
+    return hs / 7;
+  };
+  /** The lowest the trail gets within a few metres: the verge in front stays below it, so pits still read. */
+  const lowNear = (x: number) => {
+    let m = Infinity;
+    for (let k = -4; k <= 4; k++) m = Math.min(m, dirtAt(lv, x + k * 1.5));
+    return Math.max(-4.5, m) - 0.7;
   };
 
   function buildLevel(i: number) {
@@ -466,142 +479,142 @@ export async function mountDF(el: HTMLElement, host: Host, finishWord: string): 
     const L = LOOKS[lv.world];
     world.traverse((o) => {
       const m = o as THREE.Mesh;
-      if (m.isMesh || (o as THREE.InstancedMesh).isInstancedMesh) m.geometry?.dispose();
+      if ((m.isMesh || (o as THREE.InstancedMesh).isInstancedMesh) && !o.userData.ink) m.geometry?.dispose();
     });
     scene.remove(world);
     world = new THREE.Group();
-    back = mirrored();
-    world.add(back);
     scene.add(world);
     const rand = rng(hashStr(lv.id));
     const x0 = -20;
     const x1 = lv.finish + 30;
+    const shadows = host.tier > 0;
+    const lite = host.tier === 0;
+    const add = (m: THREE.Mesh, cast = false, line = 0) => {
+      m.castShadow = cast && shadows;
+      m.receiveShadow = shadows;
+      world.add(m);
+      if (line) outline(m, line);
+      return m;
+    };
 
-    // the trail: a slab following the dirt line, its face showing layers of earth
+    // the trail: a slab following the dirt line; packed mud on top, layers of earth on its face
     {
       const d = lv.dirt.slice();
       d.unshift([x0, d[0][1]]);
       d.push([x1, d[d.length - 1][1]]);
-      const pos: number[] = [];
-      const col: number[] = [];
-      const idx: number[] = [];
-      const c0 = new THREE.Color(L.dirt[0]);
-      const c1 = new THREE.Color(L.dirt[1]);
-      const c2 = new THREE.Color(L.dirt[2]);
-      const top = new THREE.Color(L.dirt[0]).offsetHSL(0, -0.05, 0.05);
+      const top = { pos: [] as number[], uv: [] as number[], col: [] as number[], idx: [] as number[] };
+      const face = { pos: [] as number[], uv: [] as number[], col: [] as number[], idx: [] as number[] };
       const BOT = -16;
-      const quad = (a: number, b: number, c: number, e: number) => idx.push(a, b, c, a, c, e);
-      const v = (x: number, y: number, z: number, c: THREE.Color) => {
-        pos.push(x, y, z);
-        col.push(c.r, c.g, c.b);
-        return pos.length / 3 - 1;
+      const v = (g: typeof top, x: number, y: number, z: number, u: number, w: number, c: THREE.Color) => {
+        g.pos.push(x, y, z);
+        g.uv.push(u, w);
+        g.col.push(c.r, c.g, c.b);
+        return g.pos.length / 3 - 1;
       };
-      // layers on the face: bands under the surface
-      const bands = [0, 0.5, 1.6, 3.4, 99];
-      const bandCol = [c0, c1, c2, c1.clone().lerp(c2, 0.5)];
+      const white = new THREE.Color(1, 1, 1);
+      const bands = [0, 0.45, 1.5, 3.4, 99];
+      const bandCol = [new THREE.Color(L.dirt[0]), new THREE.Color(L.dirt[1]), new THREE.Color(L.dirt[2]), new THREE.Color(L.dirt[1]).lerp(new THREE.Color(L.dirt[2]), 0.5)];
       for (let k = 1; k < d.length; k++) {
         const [ax, ay] = d[k - 1];
         const [bx, by] = d[k];
-        // top
-        const t0 = v(ax, ay, ZF, top);
-        const t1 = v(bx, by, ZF, top);
-        const t2 = v(bx, by, ZB, top);
-        const t3 = v(ax, ay, ZB, top);
-        quad(t0, t3, t2, t1);
-        // face (towards the camera, on the near edge ZB), in bands
+        const t0 = v(top, ax, ay, ZF, ax / 3, ZF / 3, white);
+        const t1 = v(top, bx, by, ZF, bx / 3, ZF / 3, white);
+        const t2 = v(top, bx, by, ZB, bx / 3, ZB / 3, white);
+        const t3 = v(top, ax, ay, ZB, ax / 3, ZB / 3, white);
+        top.idx.push(t0, t3, t2, t0, t2, t1);
         for (let bnd = 0; bnd < 4; bnd++) {
           const da = Math.min(bands[bnd + 1], ay - BOT);
           const db = Math.min(bands[bnd + 1], by - BOT);
           const ua = ay - bands[bnd];
           const ub = by - bands[bnd];
-          const la = ay - da;
-          const lb = by - db;
+          const la = Math.max(ay - da, BOT);
+          const lb = Math.max(by - db, BOT);
           if (ua <= la && ub <= lb) continue;
           const cc = bandCol[bnd];
-          const f0 = v(ax, ua, ZB, cc);
-          const f1 = v(bx, ub, ZB, cc);
-          const f2 = v(bx, Math.max(lb, BOT), ZB, cc);
-          const f3 = v(ax, Math.max(la, BOT), ZB, cc);
-          idx.push(f0, f3, f2, f0, f2, f1);
+          const f0 = v(face, ax, ua, ZB, ax / 4, ua / 4, cc);
+          const f1 = v(face, bx, ub, ZB, bx / 4, ub / 4, cc);
+          const f2 = v(face, bx, lb, ZB, bx / 4, lb / 4, cc);
+          const f3 = v(face, ax, la, ZB, ax / 4, la / 4, cc);
+          face.idx.push(f0, f3, f2, f0, f2, f1);
         }
       }
-      const g = new THREE.BufferGeometry();
-      g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
-      g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
-      g.setIndex(idx);
-      g.computeVertexNormals();
-      const m = new THREE.Mesh(g, dirtMat);
-      m.receiveShadow = host.tier > 0;
-      world.add(m);
+      for (const [g, mat] of [[top, mudMat], [face, faceMat]] as const) {
+        const geo = new THREE.BufferGeometry();
+        geo.setAttribute("position", new THREE.Float32BufferAttribute(g.pos, 3));
+        geo.setAttribute("uv", new THREE.Float32BufferAttribute(g.uv, 2));
+        geo.setAttribute("color", new THREE.Float32BufferAttribute(g.col, 3));
+        geo.setIndex(g.idx);
+        geo.computeVertexNormals();
+        add(new THREE.Mesh(geo, mat));
+      }
     }
 
-    // the field behind the trail: follows the trail's height near it, flattens out further back
+    // the meadow: behind the trail it follows the trail's height and flattens out into the distance; in front of it a
+    // verge a little lower than the trail (so the earth face and the pits still show)
     {
-      const zs = [ZB, ZB + 0.6, 4, 8, 14, 24, 40, 70];
       const step = 2;
-      const nx = Math.ceil((x1 - x0 + 60) / step) + 1;
-      const pos: number[] = [];
-      const col: number[] = [];
-      const idx: number[] = [];
-      const fc = new THREE.Color(L.field);
-      const edge = fc.clone().offsetHSL(0, 0.05, 0.06);
-      for (let i2 = 0; i2 < nx; i2++) {
-        const x = x0 - 30 + i2 * step;
-        const h = dirtAt(lv, Math.max(lv.dirt[0][0], Math.min(x, lv.dirt[lv.dirt.length - 1][0])));
-        // smooth the trail height so pits and ramps don't show in the field
-        let hs = 0;
-        for (let k = -3; k <= 3; k++) hs += Math.max(-2, dirtAt(lv, x + k * 3));
-        hs /= 7;
-        zs.forEach((z, j) => {
-          const f = j === 0 ? 0 : Math.min(1, (z - ZB) / 40);
-          const y = j === 0 ? Math.max(h, hs - 0.2) + 0.06 : hs * (1 - f) + (rand() - 0.5) * 0.15 * f;
-          pos.push(x, y, z);
-          const c = j <= 1 ? edge : fc.clone().offsetHSL(0, 0, (rand() - 0.5) * 0.04);
-          col.push(c.r, c.g, c.b);
-        });
-      }
-      const nz = zs.length;
-      for (let i2 = 0; i2 < nx - 1; i2++)
-        for (let j = 0; j < nz - 1; j++) {
-          const a = i2 * nz + j;
-          idx.push(a, a + 1, a + nz + 1, a, a + nz + 1, a + nz);
+      const nx = Math.ceil((x1 - x0 + 80) / step) + 1;
+      const near = new THREE.Color(L.grass[0]);
+      const far = new THREE.Color(L.grass[1]);
+      const strip = (zs: number[], yAt: (x: number, z: number, j: number) => number) => {
+        const pos: number[] = [];
+        const uv: number[] = [];
+        const col: number[] = [];
+        const idx: number[] = [];
+        for (let i2 = 0; i2 < nx; i2++) {
+          const x = x0 - 40 + i2 * step;
+          zs.forEach((z, j) => {
+            pos.push(x, yAt(x, z, j), z);
+            uv.push(x / 5, z / 5);
+            const c = near.clone().lerp(far, Math.min(1, Math.abs(z) / 60)).offsetHSL(0, 0, (rand() - 0.5) * 0.05);
+            col.push(c.r, c.g, c.b);
+          });
         }
-      const g = new THREE.BufferGeometry();
-      g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
-      g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
-      g.setIndex(idx);
-      g.computeVertexNormals();
-      const m = new THREE.Mesh(g, fieldMat);
-      m.receiveShadow = host.tier > 0;
-      back.add(m);
+        const nz = zs.length;
+        // wound so the face looks up whichever way the z list runs
+        const up = zs[1] > zs[0];
+        for (let i2 = 0; i2 < nx - 1; i2++)
+          for (let j = 0; j < nz - 1; j++) {
+            const a = i2 * nz + j;
+            if (up) idx.push(a, a + 1, a + nz + 1, a, a + nz + 1, a + nz);
+            else idx.push(a, a + nz + 1, a + 1, a, a + nz, a + nz + 1);
+          }
+        const g = new THREE.BufferGeometry();
+        g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+        g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
+        g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
+        g.setIndex(idx);
+        g.computeVertexNormals();
+        return g;
+      };
+      const backZ = [ZF, ZF - 0.6, -4, -8, -14, -24, -40, -70, -110];
+      add(new THREE.Mesh(
+        strip(backZ, (x, z, j) => {
+          const h = dirtAt(lv, Math.max(lv.dirt[0][0], Math.min(x, lv.dirt[lv.dirt.length - 1][0])));
+          const hs = smooth(x);
+          const f = j === 0 ? 0 : Math.min(1, (ZF - z) / 40);
+          return j === 0 ? Math.max(h, hs - 0.2) + 0.06 : hs * (1 - f) + (rand() - 0.5) * 0.25 * f;
+        }),
+        grassMat,
+      )).material = grassMat;
+      const frontZ = [ZB, ZB + 1.5, 5, 9, 16, 30];
+      const fm = add(new THREE.Mesh(strip(frontZ, (x) => lowNear(x)), grassMat));
+      fm.material = grassMat;
     }
 
-    // far hills: four layers of soft ridges
-    [70, 110, 160, 230].forEach((z, k) => {
-      const shape = new THREE.Shape();
-      const len = x1 - x0 + 400;
-      const sx = x0 - 200;
-      const amp = [5, 9, 14, 22][k];
-      const base = -4;
-      shape.moveTo(sx, base - 30);
-      for (let x = 0; x <= len; x += 8) {
-        const y = base + amp * (0.55 + 0.45 * Math.sin((x + k * 53) / (28 + k * 14)) * Math.cos((x * 0.37 + k * 17) / (61 + k * 9)));
-        shape.lineTo(sx + x, y);
-      }
-      shape.lineTo(sx + len, base - 30);
-      const g = new THREE.ShapeGeometry(shape, 1);
-      const m = new THREE.Mesh(g, hillMats[3 - k]);
-      m.position.z = z;
-      // the far layers move a little with the camera (parallax), set in the frame loop
-      m.userData.par = 0.25 + k * 0.18;
-      m.userData.x = 0;
-      back.add(m);
-    });
-
-    // wooden ramps: planks along each run, posts down to the dirt
+    // ramps: plywood decks on steel scaffolding (posts at both edges, rails and cross braces between them)
     {
-      const geos: THREE.BufferGeometry[] = [];
-      const legs: THREE.BufferGeometry[] = [];
+      const decks: THREE.BufferGeometry[] = [];
+      const tubes: THREE.Matrix4[] = [];
+      const tube = (a: THREE.Vector3, b: THREE.Vector3) => {
+        const len = a.distanceTo(b);
+        if (len < 0.05) return;
+        const mid = a.clone().add(b).multiplyScalar(0.5);
+        const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), b.clone().sub(a).normalize());
+        tubes.push(new THREE.Matrix4().compose(mid, q, new THREE.Vector3(1, len, 1)));
+      };
+      const Z0 = ZF + 0.45;
+      const Z1 = ZB - 0.45;
       for (const run of lv.wood) {
         const pos: number[] = [];
         const uv: number[] = [];
@@ -611,13 +624,14 @@ export async function mountDF(el: HTMLElement, host: Host, finishWord: string): 
           const [x, y] = run[k];
           if (k > 0) u += Math.hypot(x - run[k - 1][0], y - run[k - 1][1]);
           const n = pos.length / 3;
-          // top surface + the plank's thickness on the front
-          pos.push(x, y, ZF + 0.5, x, y, ZB - 0.5, x, y - 0.14, ZF + 0.5);
-          uv.push(u / 1.2, 0, u / 1.2, 2.2, u / 1.2, 0.05);
+          // deck top, its front edge (the plywood's thickness) and the same on the far side
+          pos.push(x, y, Z0, x, y, Z1, x, y - 0.06, Z1, x, y - 0.06, Z0);
+          uv.push(u / 2.4, 0, u / 2.4, 1.6, u / 2.4, 1.62, u / 2.4, 0.02);
           if (k > 0) {
-            const p = n - 3;
-            idx.push(p, n, n + 1, p, n + 1, p + 1); // top
-            idx.push(p + 2, n + 2, n, p + 2, n, p); // front edge
+            const p = n - 4;
+            idx.push(p, p + 1, n + 1, p, n + 1, n); // top
+            idx.push(p + 1, p + 2, n + 2, p + 1, n + 2, n + 1); // near edge
+            idx.push(p + 3, p, n, p + 3, n, n + 3); // far edge
           }
         }
         const g = new THREE.BufferGeometry();
@@ -625,85 +639,95 @@ export async function mountDF(el: HTMLElement, host: Host, finishWord: string): 
         g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
         g.setIndex(idx);
         g.computeVertexNormals();
-        geos.push(g);
-        // posts every ~1.5 m
-        const x0r = run[0][0];
-        const x1r = run[run.length - 1][0];
-        const nPosts = Math.max(2, Math.round((x1r - x0r) / 1.5) + 1);
-        for (let k = 0; k < nPosts; k++) {
-          const px = x0r + ((x1r - x0r) * k) / (nPosts - 1);
-          // ramp height at px
-          let py = run[0][1];
+        decks.push(g);
+        // scaffolding: a bay every ~1.4 m
+        const xa = run[0][0];
+        const xb = run[run.length - 1][0];
+        const nb = Math.max(1, Math.round((xb - xa) / 1.4));
+        const yAt = (px: number) => {
           for (let q = 1; q < run.length; q++)
             if (px <= run[q][0] + 1e-6) {
               const t = (px - run[q - 1][0]) / Math.max(1e-6, run[q][0] - run[q - 1][0]);
-              py = run[q - 1][1] + t * (run[q][1] - run[q - 1][1]);
-              break;
+              return run[q - 1][1] + t * (run[q][1] - run[q - 1][1]);
             }
-          const gy = dirtAt(lv, px);
-          const hgt = py - 0.12 - gy;
-          if (hgt < 0.2) continue;
-          for (const z of [ZF + 0.75, ZB - 0.75]) {
-            const b = new THREE.BoxGeometry(0.18, hgt, 0.18);
-            b.translate(Math.min(Math.max(px, x0r + 0.12), x1r - 0.12), gy + hgt / 2, z);
-            legs.push(b);
+          return run[run.length - 1][1];
+        };
+        let prev: { x: number; top: number; g: number } | null = null;
+        for (let k = 0; k <= nb; k++) {
+          const px = Math.min(Math.max(xa + ((xb - xa) * k) / nb, xa + 0.06), xb - 0.06);
+          const top = yAt(px) - 0.1;
+          const gy = Math.min(top, dirtAt(lv, px));
+          const here = { x: px, top, g: gy };
+          if (top - gy > 0.25) {
+            for (const z of [Z0, Z1]) tube(new THREE.Vector3(px, gy, z), new THREE.Vector3(px, top, z));
+            tube(new THREE.Vector3(px, top, Z0), new THREE.Vector3(px, top, Z1));
+            // a rail across low down when it's tall
+            if (top - gy > 1.2) tube(new THREE.Vector3(px, gy + 0.35, Z0), new THREE.Vector3(px, gy + 0.35, Z1));
           }
-          // a cross beam under the planks
-          const cb = new THREE.BoxGeometry(0.12, 0.12, ZB - ZF - 1.3);
-          cb.translate(px, py - 0.2, 0);
-          legs.push(cb);
+          if (prev) {
+            for (const z of [Z0, Z1]) {
+              tube(new THREE.Vector3(prev.x, prev.top, z), new THREE.Vector3(px, top, z));
+              const lo = Math.max(prev.g, gy) + 0.3;
+              if (Math.min(prev.top, top) - lo > 0.5) tube(new THREE.Vector3(prev.x, lo, z), new THREE.Vector3(px, Math.min(top, prev.top + 2) - 0.08, z));
+            }
+          }
+          prev = here;
         }
       }
-      if (geos.length) {
-        const m = new THREE.Mesh(mergeGeometries(geos), woodMat);
-        m.castShadow = m.receiveShadow = host.tier > 0;
-        world.add(m);
-      }
-      if (legs.length) {
-        const m = new THREE.Mesh(mergeGeometries(legs), legMat);
-        m.castShadow = host.tier > 0;
-        world.add(m);
+      if (decks.length) add(new THREE.Mesh(mergeGeometries(decks), deckMat), true, 0.025);
+      if (tubes.length) {
+        const cyl = new THREE.CylinderGeometry(0.045, 0.045, 1, 7, 1, true);
+        const im = new THREE.InstancedMesh(cyl, steelMat, tubes.length);
+        tubes.forEach((m, k) => im.setMatrixAt(k, m));
+        add(im, true);
+        outline(im, 0.02);
       }
     }
 
     // crates, barrels and logs on the trail
-    const crateParts = meshesOf("crate_A_big");
-    const barrelParts = meshesOf("barrel");
-    const place = (parts: ReturnType<typeof meshesOf>, mats: THREE.Matrix4[], to: THREE.Group = world) => {
+    const place = (parts: ReturnType<typeof meshesOf>, mats: THREE.Matrix4[], line = 0.03) => {
       for (const p of parts) {
         const im = new THREE.InstancedMesh(p.geo, p.mat, mats.length);
         mats.forEach((m, k) => im.setMatrixAt(k, m.clone().multiply(p.m)));
-        im.castShadow = im.receiveShadow = host.tier > 0;
-        to.add(im);
+        im.castShadow = shadows;
+        im.receiveShadow = shadows;
+        world.add(im);
+        if (line) outline(im, line);
       }
     };
     const crates: THREE.Matrix4[] = [];
     const barrels: THREE.Matrix4[] = [];
     const logs: THREE.BufferGeometry[] = [];
     const logEnds: THREE.BufferGeometry[] = [];
-    const UNIT = 0.21; // the KayKit crate and barrel are 0.21 across
+    // the crate model is 0.83 long, 0.35 high and 0.41 deep; the barrel 0.56 across and 0.88 long
     for (const d of lv.deco) {
       if (d.kind === "crate") {
-        const n = Math.max(1, Math.round(d.w / d.h));
+        const n = Math.max(1, Math.round(d.w / Math.max(0.5, d.h * 1.6)));
         const s = d.w / n;
+        const sx = s / 0.83;
+        const sz = Math.max(sx, 0.8);
+        const nz = Math.max(1, Math.floor((ZB - ZF - 0.6) / (0.41 * sz)));
         for (let k = 0; k < n; k++)
-          for (const z of [-0.85, 0.85]) {
-            const m = new THREE.Matrix4().compose(
+          for (let q = 0; q < nz; q++) {
+            const z = ZF + 0.3 + (q + 0.5) * ((ZB - ZF - 0.6) / nz);
+            crates.push(new THREE.Matrix4().compose(
               new THREE.Vector3(d.x + s * (k + 0.5), d.y, z),
-              new THREE.Quaternion().setFromEuler(new THREE.Euler(0, (rand() - 0.5) * 0.1 + (k % 2) * Math.PI / 2, 0)),
-              new THREE.Vector3(s / UNIT, d.h / UNIT, 1.7 / UNIT),
-            );
-            crates.push(m);
+              new THREE.Quaternion().setFromEuler(new THREE.Euler(0, (rand() - 0.5) * 0.08, 0)),
+              new THREE.Vector3(sx, d.h / 0.35, ((ZB - ZF - 0.6) / nz) / 0.41 * 0.96),
+            ));
           }
       } else if (d.kind === "barrel") {
-        for (const z of [-1.0, 0.25, 1.5])
-          barrels.push(
-            new THREE.Matrix4().compose(
-              new THREE.Vector3(d.x + d.w / 2, d.y + d.h / 2, z),
-              new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.PI / 2, 0, 0)),
-              new THREE.Vector3(d.w / UNIT, 1.2 / UNIT, d.h / UNIT),
-            ),
-          );
+        const s = d.h / 0.56;
+        const len = 0.88 * Math.max(1, d.w / 0.56);
+        const nz = Math.max(1, Math.floor((ZB - ZF - 0.4) / (len + 0.1)));
+        for (let q = 0; q < nz; q++) {
+          const z = ZF + 0.2 + (q + 0.5) * ((ZB - ZF - 0.4) / nz) - len / 2;
+          barrels.push(new THREE.Matrix4().compose(
+            new THREE.Vector3(d.x + d.w / 2, d.y + d.h / 2, z),
+            new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.PI / 2, 0, (rand() - 0.5) * 0.6)),
+            new THREE.Vector3(d.w / 0.56, len / 0.88, s),
+          ));
+        }
       } else if (d.kind === "log") {
         const r = d.w / 2;
         const c = new THREE.CylinderGeometry(r, r, ZB - ZF - 0.6, 14, 1, true);
@@ -718,12 +742,11 @@ export async function mountDF(el: HTMLElement, host: Host, finishWord: string): 
         }
       }
     }
-    if (crates.length) place(crateParts, crates);
-    if (barrels.length) place(barrelParts, barrels);
+    if (crates.length) place(meshesOf("crate"), crates);
+    if (barrels.length) place(meshesOf("barrel"), barrels);
     if (logs.length) {
-      const m = new THREE.Mesh(mergeGeometries(logs), logMat);
-      m.castShadow = host.tier > 0;
-      world.add(m, new THREE.Mesh(mergeGeometries(logEnds), logEnd));
+      add(new THREE.Mesh(mergeGeometries(logs), logMat), true, 0.025);
+      add(new THREE.Mesh(mergeGeometries(logEnds), logEnd));
     }
 
     // pits: a dark floor so a fall reads as a fall
@@ -738,69 +761,86 @@ export async function mountDF(el: HTMLElement, host: Host, finishWord: string): 
       }
     }
 
-    // flags at the checkpoints, the start line and the finish arch
-    const flagParts = meshesOf("flag_yellow");
-    const flagM = lv.flags.map((fx) => new THREE.Matrix4().compose(new THREE.Vector3(fx, dirtAt(lv, fx), ZF + 0.2), new THREE.Quaternion(), new THREE.Vector3(8, 8, 8)));
-    if (flagM.length) place(flagParts, flagM);
+    // feather flags at the checkpoints (behind the trail), and the finish arch
     {
-      // the finish arch stands behind the trail, facing the camera, with a chequered line across the dirt
+      const poles: THREE.BufferGeometry[] = [];
+      const sails: THREE.BufferGeometry[] = [];
+      const sail = new THREE.Shape();
+      sail.moveTo(0, 0.5);
+      sail.lineTo(0, 3.05);
+      sail.quadraticCurveTo(0.42, 3.15, 0.62, 2.75);
+      sail.quadraticCurveTo(0.5, 1.4, 0.34, 0.5);
+      sail.lineTo(0, 0.5);
+      for (const fx of lv.flags) {
+        const fy = dirtAt(lv, fx);
+        const p = new THREE.CylinderGeometry(0.035, 0.035, 3.2, 6);
+        p.translate(fx, fy + 1.6, ZF - 0.35);
+        poles.push(p);
+        const sg = new THREE.ShapeGeometry(sail, 6);
+        sg.translate(fx + 0.03, fy, ZF - 0.35);
+        sails.push(sg);
+      }
+      if (poles.length) {
+        add(new THREE.Mesh(mergeGeometries(poles), poleMat), true);
+        add(new THREE.Mesh(mergeGeometries(sails), flagMat), true, 0.02);
+      }
       const fx = lv.finish;
       const fy = dirtAt(lv, fx);
       const posts: THREE.BufferGeometry[] = [];
       for (const dx of [-2.9, 2.9]) {
         const b = new THREE.BoxGeometry(0.32, 4.8, 0.32);
-        b.translate(fx + dx, fy + 2.4, ZB + 0.5);
+        b.translate(fx + dx, fy + 2.4, ZF - 0.5);
         posts.push(b);
       }
-      const pm = new THREE.Mesh(mergeGeometries(posts), navyMat);
-      pm.castShadow = host.tier > 0;
-      const banner = new THREE.Mesh(new THREE.BoxGeometry(6.2, 1.15, 0.3), [limeMat, limeMat, limeMat, limeMat, bannerMat, navyMat]);
-      banner.position.set(fx, fy + 4.5, ZB + 0.5);
-      banner.castShadow = host.tier > 0;
+      add(new THREE.Mesh(mergeGeometries(posts), navyMat), true, 0.025);
+      const banner = add(new THREE.Mesh(new THREE.BoxGeometry(6.2, 1.15, 0.3), [limeMat, limeMat, limeMat, limeMat, bannerMat, navyMat]), true);
+      banner.position.set(fx, fy + 4.5, ZF - 0.5);
+      outline(banner, 0.025);
       const line = new THREE.Mesh(new THREE.PlaneGeometry(0.8, ZB - ZF), lineMat);
       line.rotation.x = -Math.PI / 2;
       line.position.set(fx, fy + 0.03, 0);
-      // behind the trail (the far side from the camera, where the field lies)
-      pm.position.z = -2 * (ZB + 0.5);
-      banner.position.z = -(ZB + 0.5);
-      world.add(pm, banner, line);
+      world.add(line);
     }
 
-    // scenery: trees and rocks behind, flowers and grass along the edges, clouds far back
-    const scatter = (names: string[], count: number, zMin: number, zMax: number, sMin: number, sMax: number, xs?: number[]) => {
-      const by = new Map<string, THREE.Matrix4[]>();
-      for (let k = 0; k < count; k++) {
-        const name = names[Math.floor(rand() * names.length)];
-        const x = xs ? xs[k % xs.length] + (rand() - 0.5) * 2 : x0 - 20 + rand() * (x1 - x0 + 40);
-        const z = zMin + rand() * (zMax - zMin);
-        // height of the field there
-        let hs = 0;
-        for (let q = -3; q <= 3; q++) hs += Math.max(-2, dirtAt(lv, x + q * 3));
-        hs /= 7;
-        const f = Math.min(1, (z - ZB) / 40);
-        const y = z > ZB ? hs * (1 - f) : dirtAt(lv, x);
-        const s = sMin + rand() * (sMax - sMin);
-        const m = new THREE.Matrix4().compose(new THREE.Vector3(x, y - 0.05, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, rand() * Math.PI * 2, 0)), new THREE.Vector3(s, s, s));
-        if (!by.has(name)) by.set(name, []);
-        by.get(name)!.push(m);
+    // scenery: cartoon firs behind (rows of them in the distance), props on both verges
+    {
+      const firs: THREE.Matrix4[] = [];
+      const span = (x1 - x0) / 100;
+      const firAt = (x: number, z: number, s: number) => {
+        const y = z < ZF ? smooth(x) * (1 - Math.min(1, (ZF - z) / 40)) : lowNear(x);
+        firs.push(new THREE.Matrix4().compose(new THREE.Vector3(x, y - 0.1, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, rand() * 6.28, 0)), new THREE.Vector3(s, s * (0.9 + rand() * 0.35), s)));
+      };
+      const nNear = Math.round(span * (lite ? 16 : 30));
+      for (let k = 0; k < nNear; k++) firAt(x0 - 20 + rand() * (x1 - x0 + 40), -6 - rand() * 22, 0.75 + rand() * 0.6);
+      const nFar = Math.round(span * (lite ? 18 : 40));
+      for (let k = 0; k < nFar; k++) firAt(x0 - 40 + rand() * (x1 - x0 + 80), -30 - rand() * 60, 1.1 + rand() * 0.8);
+      const fg = firGeo(L);
+      const im = new THREE.InstancedMesh(fg, firMat, firs.length);
+      firs.forEach((m, k) => im.setMatrixAt(k, m));
+      im.castShadow = shadows;
+      world.add(im);
+      outline(im, 0.07);
+      // tyres, stumps and mossy rocks along both sides
+      const props: Record<string, THREE.Matrix4[]> = { tyre: [], crate: [], barrel: [] };
+      const nProps = Math.round(span * (lite ? 14 : 26));
+      for (let k = 0; k < nProps; k++) {
+        const kind = (["tyre", "tyre", "crate", "barrel", "tyre"] as const)[Math.floor(rand() * 5)];
+        const front = rand() < 0.35;
+        const x = x0 - 10 + rand() * (x1 - x0 + 20);
+        const z = front ? ZB + 1.2 + rand() * 4 : ZF - 1.2 - rand() * 4;
+        const y = front ? lowNear(x) : Math.max(dirtAt(lv, x), smooth(x) - 0.2);
+        const s = kind === "tyre" ? 1 : 0.9 + rand() * 0.3;
+        const q = kind === "tyre" && rand() < 0.5 ? new THREE.Euler(Math.PI / 2, 0, rand() * 6.28) : new THREE.Euler(0, rand() * 6.28, 0);
+        const lift = kind === "tyre" && q.x !== 0 ? 0 : 0;
+        props[kind].push(new THREE.Matrix4().compose(new THREE.Vector3(x, y + lift, z), new THREE.Quaternion().setFromEuler(q), new THREE.Vector3(s, s, s)));
+        // tyres come in stacks
+        if (kind === "tyre" && q.x !== 0) {
+          const h = 1 + Math.floor(rand() * 3);
+          for (let t = 1; t < h; t++) props.tyre.push(new THREE.Matrix4().compose(new THREE.Vector3(x, y + t * 0.16, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.PI / 2, 0, rand() * 6.28)), new THREE.Vector3(1, 1, 1)));
+        }
       }
-      for (const [name, ms] of by) place(meshesOf(name), ms, back);
-    };
-    const lite = host.tier === 0;
-    const trees = lv.world === 0 ? ["Pine_1", "Pine_2", "Pine_3", "Pine_4", "Pine_5", "Pine_2", "CommonTree_1"] : ["CommonTree_1", "CommonTree_2", "CommonTree_3", "CommonTree_4", "CommonTree_5", "Pine_3"];
-    const span = (x1 - x0) / 100;
-    scatter(trees, Math.round(span * (lite ? 14 : 26)), 7, 34, 0.7, 1.25);
-    scatter(trees, Math.round(span * (lite ? 8 : 16)), 36, 70, 1.0, 1.5);
-    scatter(["Bush_Common", "Bush_Common_Flowers", "Rock_Medium_1", "Rock_Medium_2", "Rock_Medium_3", "Fern_1"], Math.round(span * (lite ? 12 : 24)), 3.4, 9, 0.35, 0.6);
-    if (!lite) scatter(["Flower_3_Group", "Flower_4_Group", "Grass_Common_Tall", "Grass_Common_Short", "Clover_1"], Math.round(span * 40), ZB + 0.4, 4.5, 0.5, 0.8);
-    scatter(["cloud_big", "cloud_small"], Math.round(span * 6) + 3, 120, 200, 7, 12);
-    // clouds float: lift them into the sky after placing
-    back.children.forEach((o) => {
-      const im = o as THREE.InstancedMesh;
-      if (!im.isInstancedMesh) return;
-      const mt = im.material as THREE.MeshStandardMaterial;
-      if (mt.name && /cloud/i.test(mt.name)) im.position.y = 34;
-    });
+      for (const [k, ms] of Object.entries(props)) if (ms.length) place(meshesOf(k), ms, 0.03);
+    }
   }
 
   // ---- the run ----------------------------------------------------------------------------------------
@@ -884,7 +924,7 @@ export async function mountDF(el: HTMLElement, host: Host, finishWord: string): 
     aspect = w / h;
     camera.aspect = aspect;
     // show about 19 m of trail across a wide screen (more as the bike speeds up), a little less height on tall ones
-    camera.fov = aspect >= 1 ? 30 : 42;
+    camera.fov = aspect >= 1 ? 38 : 50;
     camera.updateProjectionMatrix();
   }
   fitCamera();
@@ -892,7 +932,8 @@ export async function mountDF(el: HTMLElement, host: Host, finishWord: string): 
   /** Tests only (`__df.zoom`): metres across the screen, 0 = the game's own framing. */
   let testWide = 0;
   let testAt = [0, 0];
-  let testIk = true;
+  /** How far behind the rider the camera sits (radians round from straight side-on). */
+  const YAW = 0.33;
   const view = () => {
     if (!st) return;
     const b = st.bike;
@@ -908,15 +949,14 @@ export async function mountDF(el: HTMLElement, host: Host, finishWord: string): 
     const ty = testWide ? b.y + testAt[1] : Math.max(dirtAt(lv, bx) + 1.4, b.y + 0.9);
     camLook.x += (tx - camLook.x) * 0.12;
     camLook.y += (ty - camLook.y) * 0.08;
-    camPos.set(camLook.x, camLook.y + dist * 0.12, dist);
+    // a follow camera a little behind the rider and above the trail (the look Shoaib approved, 24 Nov 2026)
+    camPos.set(camLook.x - Math.sin(YAW) * dist, camLook.y + dist * 0.11, Math.cos(YAW) * dist);
     camera.position.copy(camPos);
     camera.lookAt(camLook.x, camLook.y, 0);
     // the shadow box follows the bike
     const L = LOOKS[lookIdx < 0 ? 0 : lookIdx];
     sun.position.set(b.x + L.sunDir[0], b.y + L.sunDir[1], L.sunDir[2]);
     sun.target.position.set(b.x, b.y, 0);
-    // far hills drift slowly (parallax)
-    for (const o of back.children) if (o.userData.par) o.position.x = camLook.x * o.userData.par;
   };
 
   function snapNow(s: State): Snap {
@@ -1012,10 +1052,8 @@ export async function mountDF(el: HTMLElement, host: Host, finishWord: string): 
       }
     }
     mixer.update(dt);
-    if (!riderLoose && testIk) gripArms();
     if (ghostRig.visible) {
       for (const m of gMixers) m.update(dt);
-      for (const f of ghostArms) f();
     }
     view();
     renderer.render(scene, camera);
@@ -1146,7 +1184,7 @@ export async function mountDF(el: HTMLElement, host: Host, finishWord: string): 
   ghostRig.visible = false;
   last = performance.now();
   raf = requestAnimationFrame(frame);
-  if ((window as { __GL_TEST__?: boolean }).__GL_TEST__) (window as { __df?: unknown }).__df = { camera, state: () => st, view, zoom: (w: number, x = 0, y = 0.9) => ((testWide = w), (testAt = [x, y])), ik: (on: boolean) => (testIk = on), ghost: () => (gPose ? { x: gPose[gIdx * P], end: gPose[gEnd * P], on: ghostRig.visible } : null) };
+  if ((window as { __GL_TEST__?: boolean }).__GL_TEST__) (window as { __df?: unknown }).__df = { camera, scene, renderer, state: () => st, view, zoom: (w: number, x = 0, y = 0.9) => ((testWide = w), (testAt = [x, y])), ghost: () => (gPose ? { x: gPose[gIdx * P], end: gPose[gEnd * P], on: ghostRig.visible } : null) };
 
   return {
     show(i) {
