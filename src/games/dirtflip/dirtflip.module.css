@@ -235,6 +235,23 @@
 .flagBtn:hover {
   background: #1f3d73;
 }
+/* the bike hasn't moved on for a few seconds: the button lights up and pulses */
+.flagBtn[data-stuck] {
+  background: #b4f03c;
+  color: #13213d;
+  animation: flagPulse 1.1s ease-in-out infinite;
+}
+@keyframes flagPulse {
+  50% {
+    transform: scale(1.12);
+    box-shadow: 0 0 0 8px rgba(180, 240, 60, 0.25);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flagBtn[data-stuck] {
+    animation: none;
+  }
+}
 
 /* phones: round thumb pads in the bottom corners */
 /* Thumb pads: lean back / forward under the left thumb, brake and a bigger gas under the right. Fully inside the screen

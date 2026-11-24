@@ -1216,6 +1216,14 @@ under the helmet). Own Cozy frame, phones SIDEWAYS only (`TurnSideways` + `lockL
   flags. Meadow behind the trail at -z, a verge in front kept below the trail (`lowNear`) so pits still read. Camera: a follow view
   `YAW` 0.33 rad behind side-on, dist × 0.11 up. ~37 draw calls. Viewer for fast looks without a site build:
   `/home/claude/tools/dfview/` (esbuild entry.ts into out/_dfview, NEVER commit it; shot.py <lv> <q> <prefix>).
+- Fixes of 24 Nov 2026 (Shoaib's playtest): a wheel on a pit's floor (seg k 5) ends the try (pits used to trap the
+  bike for good); a step up is a 0.55 m bank, not a wall; every landing has a 0.9 m level deck on top; leaning forward
+  with the front tyre down does nothing (it stood the bike on its nose). Wheelies: lean back + gas lifts the nose
+  (`WHEELIE_H`, the rider feathers it towards `WHEELIE_A` ~70°, damped), gas alone never does; hard braking dips the
+  nose (`STOPPIE_H`). `/home/claude/tools/dirtflip/flagstart.mts` rides from a standstill at every flag and must say
+  0 stuck; `wh2.mts` prints wheelie angles. The meadow, verge, firs and props all stand on one ground (`groundAt` in
+  game.ts: the dirt with pits bridged, `rim`, easing into a wide average `wide`; the verge in front only falls away
+  from the trail) with an earth bank where a pit dips below it. The restart button pulses after 3 s without progress.
 - Tests: `/home/claude/tests/dirtflip/play.py pc|ph` (level 1 on gas to the end card, out/ on 8791), `daily.py` (Daily one go +
   full-screen corners), `net.py` (two browsers on wrangler dev 8788 + pages dev 8790 to both end cards), `slow.py` (throttled phone:
   start card 1.5 s, ride 5.5 s), `cover.py` (frames for the cover); `/home/claude/tools/dirtflip/plugsim.ts`. Page guides in 12

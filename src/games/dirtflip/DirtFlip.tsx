@@ -709,7 +709,7 @@ export function DirtFlip({ locale }: { locale: Locale }) {
                   </div>
                 )}
                 {!race && (
-                  <button type="button" className={s.flagBtn} onClick={() => game.current?.toFlag()} aria-label={t.lastFlag} title={t.lastFlag}>
+                  <button type="button" className={s.flagBtn} data-stuck={snap?.stuck || undefined} onClick={() => game.current?.toFlag()} aria-label={t.lastFlag} title={t.lastFlag}>
                     <Icon d={RESTART} size={18} />
                   </button>
                 )}

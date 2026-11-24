@@ -23,7 +23,7 @@ export const ART = ["/dirtflip/rider.glb", "/dirtflip/kit.glb", "/dirtflip/mud.w
 const ZF = -2.3;
 const ZB = 2.3;
 
-export type Snap = { secs: number; flips: number; crashes: number; prog: number; flag: number; flags: number; speed: number; done: boolean; air: boolean };
+export type Snap = { secs: number; flips: number; crashes: number; prog: number; flag: number; flags: number; speed: number; done: boolean; air: boolean; stuck: boolean };
 export type Host = {
   tier: Tier;
   touch: boolean;
@@ -459,17 +459,69 @@ export async function mountDF(el: HTMLElement, host: Host, finishWord: string): 
     flagMat.color.set(L.flag);
   };
 
-  /** The trail's height smoothed over a few metres (for the meadow and anything standing beside the trail). */
-  const smooth = (x: number) => {
-    let hs = 0;
-    for (let k = -3; k <= 3; k++) hs += Math.max(-2, dirtAt(lv, x + k * 3));
-    return hs / 7;
+  /**
+   * The ground the meadow, firs and props stand on, sampled every metre from the trail's dirt line:
+   * `rim` = the dirt with its pits filled in (the highest dirt within PIT metres on each side, the lower of the two:
+   * hills, tables and steps keep their shape, a gap's pit is bridged at its edges' height), and `wide` = that rim
+   * averaged over ±WIDE metres, which the meadow eases into as it runs away from the trail.
+   */
+  const PIT = 14;
+  const WIDE = 24;
+  let gx0 = 0;
+  let rim = new Float32Array(1);
+  let wide = new Float32Array(1);
+  let low = new Float32Array(1);
+  const sample = (a: Float32Array, x: number) => {
+    const f = Math.max(0, Math.min(a.length - 1.001, x - gx0));
+    const i = Math.floor(f);
+    return a[i] + (a[i + 1] - a[i]) * (f - i);
   };
-  /** The lowest the trail gets within a few metres: the verge in front stays below it, so pits still read. */
-  const lowNear = (x: number) => {
-    let m = Infinity;
-    for (let k = -4; k <= 4; k++) m = Math.min(m, dirtAt(lv, x + k * 1.5));
-    return Math.max(-4.5, m) - 0.7;
+  function buildGround(xa: number, xb: number) {
+    gx0 = Math.floor(xa);
+    const n = Math.ceil(xb) - gx0 + 1;
+    const d = new Float32Array(n);
+    const first = lv.dirt[0][0];
+    const lastX = lv.dirt[lv.dirt.length - 1][0];
+    for (let i = 0; i < n; i++) d[i] = dirtAt(lv, Math.max(first, Math.min(lastX, gx0 + i)));
+    const left = new Float32Array(n);
+    const right = new Float32Array(n);
+    for (let i = 0; i < n; i++) {
+      let m = -Infinity;
+      for (let k = Math.max(0, i - PIT); k <= i; k++) m = Math.max(m, d[k]);
+      left[i] = m;
+      m = -Infinity;
+      for (let k = i; k <= Math.min(n - 1, i + PIT); k++) m = Math.max(m, d[k]);
+      right[i] = m;
+    }
+    rim = new Float32Array(n);
+    for (let i = 0; i < n; i++) rim[i] = Math.min(left[i], right[i]);
+    low = new Float32Array(n);
+    for (let i = 0; i < n; i++) low[i] = Math.min(d[Math.max(0, i - 1)], d[i], d[Math.min(n - 1, i + 1)]);
+    wide = new Float32Array(n);
+    for (let i = 0; i < n; i++) {
+      let sum = 0;
+      let c = 0;
+      for (let k = Math.max(0, i - WIDE); k <= Math.min(n - 1, i + WIDE); k++) {
+        sum += rim[k];
+        c++;
+      }
+      wide[i] = sum / c;
+    }
+  }
+  /** How far from the trail's edge (metres) the meadow has fully eased into the wide ground. */
+  const EASE = 22;
+  /** Height of the meadow behind the trail (z < ZF) or of the verge in front of it (z > ZB). */
+  const groundAt = (x: number, z: number) => {
+    const back = z < ZB;
+    const dz = back ? Math.max(0, ZF - z) : z - ZB;
+    const t = Math.min(1, dz / EASE);
+    const e = t * t * (3 - 2 * t);
+    // in front the verge sits a little under the trail (pits included) so its earth face and the pits show; behind,
+    // the meadow meets the trail's edge, bridging the pits
+    const near = back ? sample(rim, x) + 0.04 : sample(low, x) - 0.55;
+    // the verge in front never climbs towards the camera (it would hide the trail); it only falls away
+    const far = back ? sample(wide, x) - 0.3 : Math.min(sample(wide, x) - 0.3, near);
+    return near + (far - near) * e;
   };
 
   function buildLevel(i: number) {
@@ -487,6 +539,7 @@ export async function mountDF(el: HTMLElement, host: Host, finishWord: string): 
     const rand = rng(hashStr(lv.id));
     const x0 = -20;
     const x1 = lv.finish + 30;
+    buildGround(x0 - 60, x1 + 60);
     const shadows = host.tier > 0;
     const lite = host.tier === 0;
     const add = (m: THREE.Mesh, cast = false, line = 0) => {
@@ -552,7 +605,7 @@ export async function mountDF(el: HTMLElement, host: Host, finishWord: string): 
     // the meadow: behind the trail it follows the trail's height and flattens out into the distance; in front of it a
     // verge a little lower than the trail (so the earth face and the pits still show)
     {
-      const step = 2;
+      const step = 1;
       const nx = Math.ceil((x1 - x0 + 80) / step) + 1;
       const near = new THREE.Color(L.grass[0]);
       const far = new THREE.Color(L.grass[1]);
@@ -587,19 +640,42 @@ export async function mountDF(el: HTMLElement, host: Host, finishWord: string): 
         g.computeVertexNormals();
         return g;
       };
-      const backZ = [ZF, ZF - 0.6, -4, -8, -14, -24, -40, -70, -110];
-      add(new THREE.Mesh(
-        strip(backZ, (x, z, j) => {
-          const h = dirtAt(lv, Math.max(lv.dirt[0][0], Math.min(x, lv.dirt[lv.dirt.length - 1][0])));
-          const hs = smooth(x);
-          const f = j === 0 ? 0 : Math.min(1, (ZF - z) / 40);
-          return j === 0 ? Math.max(h, hs - 0.2) + 0.06 : hs * (1 - f) + (rand() - 0.5) * 0.25 * f;
-        }),
-        grassMat,
-      )).material = grassMat;
-      const frontZ = [ZB, ZB + 1.5, 5, 9, 16, 30];
-      const fm = add(new THREE.Mesh(strip(frontZ, (x) => lowNear(x)), grassMat));
-      fm.material = grassMat;
+      // rows close together near the trail (where the ground follows it closely), wider apart in the distance
+      const backZ = [ZF, ZF - 0.5, ZF - 1.5, ZF - 3, ZF - 5, ZF - 8, ZF - 12, ZF - 17, ZF - 24, -40, -70, -110];
+      add(new THREE.Mesh(strip(backZ, (x, z) => groundAt(x, z) + (z < -30 ? (rand() - 0.5) * 0.3 : 0)), grassMat));
+      const frontZ = [ZB, ZB + 0.6, ZB + 1.6, ZB + 3, ZB + 5.5, ZB + 9, 16, 30];
+      add(new THREE.Mesh(strip(frontZ, (x, z) => groundAt(x, z)), grassMat));
+      // where the trail runs lower than the meadow behind it (a pit), an earth bank closes the gap between them
+      {
+        const pos: number[] = [];
+        const uv: number[] = [];
+        const col: number[] = [];
+        const idx: number[] = [];
+        const cc = new THREE.Color(L.dirt[1]);
+        for (let x = x0; x < x1; x += 0.5) {
+          const h0 = dirtAt(lv, x);
+          const h1 = dirtAt(lv, x + 0.5);
+          const g0 = groundAt(x, ZF);
+          const g1 = groundAt(x + 0.5, ZF);
+          if (g0 - h0 < 0.05 && g1 - h1 < 0.05) continue;
+          const b = pos.length / 3;
+          for (const [px, py] of [[x, Math.min(h0, g0)], [x + 0.5, Math.min(h1, g1)], [x + 0.5, g1], [x, g0]]) {
+            pos.push(px, py, ZF + 0.01);
+            uv.push(px / 4, py / 4);
+            col.push(cc.r, cc.g, cc.b);
+          }
+          idx.push(b, b + 1, b + 2, b, b + 2, b + 3);
+        }
+        if (idx.length) {
+          const g = new THREE.BufferGeometry();
+          g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+          g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
+          g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
+          g.setIndex(idx);
+          g.computeVertexNormals();
+          add(new THREE.Mesh(g, faceMat));
+        }
+      }
     }
 
     // ramps: plywood decks on steel scaffolding (posts at both edges, rails and cross braces between them)
@@ -807,7 +883,7 @@ export async function mountDF(el: HTMLElement, host: Host, finishWord: string): 
       const firs: THREE.Matrix4[] = [];
       const span = (x1 - x0) / 100;
       const firAt = (x: number, z: number, s: number) => {
-        const y = z < ZF ? smooth(x) * (1 - Math.min(1, (ZF - z) / 40)) : lowNear(x);
+        const y = groundAt(x, z);
         firs.push(new THREE.Matrix4().compose(new THREE.Vector3(x, y - 0.1, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, rand() * 6.28, 0)), new THREE.Vector3(s, s * (0.9 + rand() * 0.35), s)));
       };
       const nNear = Math.round(span * (lite ? 16 : 30));
@@ -828,7 +904,7 @@ export async function mountDF(el: HTMLElement, host: Host, finishWord: string): 
         const front = rand() < 0.35;
         const x = x0 - 10 + rand() * (x1 - x0 + 20);
         const z = front ? ZB + 1.2 + rand() * 4 : ZF - 1.2 - rand() * 4;
-        const y = front ? lowNear(x) : Math.max(dirtAt(lv, x), smooth(x) - 0.2);
+        const y = groundAt(x, z) - 0.03;
         const s = kind === "tyre" ? 1 : 0.9 + rand() * 0.3;
         const q = kind === "tyre" && rand() < 0.5 ? new THREE.Euler(Math.PI / 2, 0, rand() * 6.28) : new THREE.Euler(0, rand() * 6.28, 0);
         const lift = kind === "tyre" && q.x !== 0 ? 0 : 0;
@@ -970,8 +1046,12 @@ export async function mountDF(el: HTMLElement, host: Host, finishWord: string): 
       speed: Math.hypot(s.bike.vx, s.bike.vy),
       done: s.done,
       air: !s.bike.rg && !s.bike.fg,
+      stuck: stuckFor > 3,
     };
   }
+  /** Seconds the bike hasn't got further along (the HUD then points at "back to the last flag"). */
+  let stuckFor = 0;
+  let stuckX = -1e9;
 
   let raf = 0;
   let last = performance.now();
@@ -1038,6 +1118,10 @@ export async function mountDF(el: HTMLElement, host: Host, finishWord: string): 
       if (ev & 1) dfSound.flip(st.lastFlips);
       if (ev & 4) dfSound.flag();
       if (ev & 8) dfSound.finish();
+      if (b.x > stuckX + 0.6 || st.crash > 0 || st.done || !running) {
+        stuckX = b.x;
+        stuckFor = 0;
+      } else if (!paused) stuckFor += dt;
       if (running && !paused && !st.done && st.crash === 0) dfSound.engine(Math.hypot(b.vx, b.vy), (k & Key.Gas) !== 0, !b.rg && !b.fg);
       else dfSound.idle();
       if (ev) host.onEvent(ev, st);
@@ -1161,6 +1245,8 @@ export async function mountDF(el: HTMLElement, host: Host, finishWord: string): 
     if (i !== lvIdx) buildLevel(i);
     attachRider();
     st = newRun(lv);
+    stuckX = -1e9;
+    stuckFor = 0;
     log = [];
     lastKeys = -1;
     acc = 0;

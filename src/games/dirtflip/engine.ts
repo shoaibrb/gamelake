@@ -36,6 +36,13 @@ const MAX_SPIN = 7.2;
 const GAS_SPIN = 2.2;
 const AIR_DRAG = 0.02;
 const ROLL = 0.35; // rolling resistance, m/s²
+/** Wheelies: leaning back puts the rider's weight behind the back axle, so the back tyre's push (which acts below the
+ * centre of mass) lifts the nose. The rider feathers the throttle as the nose nears WHEELIE_A, so holding lean back
+ * holds a wheelie; easing off drops the front. Gas alone keeps the nose down. Hard braking dips the nose. */
+const WHEELIE_H = Number((globalThis as { __WH?: number }).__WH ?? 1.0);
+const WHEELIE_A = Number((globalThis as { __WA?: number }).__WA ?? 1.2);
+const WHEELIE_DAMP = Number((globalThis as { __WD?: number }).__WD ?? 3);
+const STOPPIE_H = Number((globalThis as { __SH?: number }).__SH ?? 0.2);
 export const FLIP_BONUS = 1.5;
 /** Seconds the crash shows before the run goes back to the flag. */
 export const CRASH_S = 1.1;
@@ -48,8 +55,8 @@ export const enum Key {
 }
 
 export type Seg = { ax: number; ay: number; bx: number; by: number; k: number };
-/** What a stretch of track is made of: 0 dirt, 1 wooden ramp, 2 crate, 3 barrel, 4 log. */
-export type Surface = 0 | 1 | 2 | 3 | 4;
+/** What a stretch of track is made of: 0 dirt, 1 wooden ramp, 2 crate, 3 barrel, 4 log, 5 a pit's floor. */
+export type Surface = 0 | 1 | 2 | 3 | 4 | 5;
 
 export type Level = {
   id: string;
@@ -214,6 +221,16 @@ function touch(s: State, px: number, py: number, r: number): { nx: number; ny: n
   return best;
 }
 
+/** A wheel down on a pit's floor: the jump fell short. */
+function inPit(s: State, b: Bike, c: number, sn: number): boolean {
+  for (const lw of [REAR, FRONT]) {
+    const p = bodyPoint(b, lw.x, lw.y, c, sn);
+    const h = touch(s, p.x, p.y, WHEEL_R + 0.02);
+    if (h && h.k === 5) return true;
+  }
+  return false;
+}
+
 function bodyPoint(b: Bike, lx: number, ly: number, c: number, sn: number) {
   return { x: b.x + lx * c - ly * sn, y: b.y + lx * sn + ly * c };
 }
@@ -249,7 +266,7 @@ export function step(s: State, keys: number): void {
   const sn = dsin(b.a);
   const hp = bodyPoint(b, HEAD.x, HEAD.y, c, sn);
   const bp = bodyPoint(b, BACK.x, BACK.y, c, sn);
-  if (touch(s, hp.x, hp.y, HEAD.r) || touch(s, bp.x, bp.y, BACK.r) || b.y < -25) {
+  if (touch(s, hp.x, hp.y, HEAD.r) || touch(s, bp.x, bp.y, BACK.r) || b.y < -25 || inPit(s, b, c, sn)) {
     s.crash = Math.round(CRASH_S * HZ);
     s.crashes++;
     s.ev |= 2;
@@ -291,6 +308,10 @@ function physics(s: State, keys: number, limp: boolean): void {
   const sn = dsin(b.a);
   b.rg = false;
   b.fg = false;
+  let pitch = 0;
+  const leanBack = !limp && (keys & Key.Back) !== 0 && (keys & Key.Fwd) === 0;
+  // how much the rider still pushes for a wheelie: all of it with the nose down, nothing at WHEELIE_A
+  const feather = Math.max(0, Math.min(1, 1 - b.a / WHEELIE_A));
   const gas = !limp && (keys & Key.Gas) !== 0;
   const brake = !limp && (keys & Key.Brake) !== 0;
   for (let wi = 0; wi < 2; wi++) {
@@ -321,10 +342,14 @@ function physics(s: State, keys: number, limp: boolean): void {
     if (wi === 0 && gas) {
       const want = vt < TOP_SPEED ? DRIVE * MASS * (1 - Math.max(0, vt) / TOP_SPEED) * 1.6 : 0;
       ft = Math.min(want, lim);
+      // a wheelie is the clutch popped: the tyre pushes as hard as its grip allows, whatever the speed
+      if (leanBack) pitch += Math.min(DRIVE * MASS * 1.6, lim) * WHEELIE_H * feather;
     }
     if (brake) {
       const stop = -Math.sign(vt) * Math.min(Math.abs(vt) * 60, BRAKE * 0.5 * MASS);
-      ft += Math.max(-lim, Math.min(lim, stop));
+      const fb = Math.max(-lim, Math.min(lim, stop));
+      ft += fb;
+      pitch += fb * STOPPIE_H;
     }
     if (!gas && !brake) ft -= Math.sign(vt) * Math.min(Math.abs(vt) * 20, ROLL * MASS * 0.5);
     const fxw = hit.nx * n + tx * ft;
@@ -363,10 +388,17 @@ function physics(s: State, keys: number, limp: boolean): void {
     }
   }
   if (!limp) {
+    tq += pitch;
+    // up on the back wheel the rider holds the bike steady (and his lean only pushes while the nose is below the
+    // wheelie's height), so a held wheelie settles instead of going over
+    const wheelie = b.rg && !b.fg;
+    if (wheelie && leanBack) tq -= WHEELIE_DAMP * b.w * INERTIA;
     const lean = ((keys & Key.Back) !== 0 ? 1 : 0) - ((keys & Key.Fwd) !== 0 ? 1 : 0);
     if (lean !== 0) {
       const air = !b.rg && !b.fg;
-      tq += lean * (air ? LEAN_AIR : LEAN_GROUND) * INERTIA;
+      // on the ground the rider's weight can bring the nose down but can't lift the back wheel off the dirt: leaning
+      // forward with the front tyre down does nothing (it used to stand the bike on its nose and the rear lost grip)
+      if (air || lean > 0 || !b.fg) tq += lean * (air ? LEAN_AIR : LEAN_GROUND) * INERTIA * (!air && lean > 0 && wheelie ? feather : 1);
     }
     // the rear wheel spinning up in the air turns the bike back a little (as on a real bike)
     if (gas && !b.rg && !b.fg) tq += GAS_SPIN * INERTIA;

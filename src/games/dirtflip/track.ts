@@ -96,8 +96,9 @@ export function buildLevel(spec: LevelSpec): Level {
       case "gap": {
         const [, w, depth = 3.5] = p;
         const floor = base - depth;
+        // the pit's floor is k 5: a wheel down there ends the try (back to the flag), as nobody can ride out of it
         line(x, floor);
-        line(x + w, floor);
+        line(x + w, floor, 5);
         line(x, base);
         break;
       }
@@ -106,10 +107,14 @@ export function buildLevel(spec: LevelSpec): Level {
         const x0 = x;
         const y0 = base;
         line(x, y0 + h, 0, y0);
-        const steps = Math.max(4, Math.round(len / RES));
+        // a short level deck on top: a bike that only just makes it rests its back wheel there and rides on,
+        // instead of hanging on the ramp's top corner
+        const lip = 0.9;
+        line(x0 + lip, y0 + h, 1, y0);
+        const steps = Math.max(4, Math.round((len - lip) / RES));
         for (let j = 1; j <= steps; j++) {
           const t = j / steps;
-          line(x0 + len * t, y0 + h * (1 - t) ** 1.25, 1, y0);
+          line(x0 + lip + (len - lip) * t, y0 + h * (1 - t) ** 1.25, 1, y0);
         }
         deco.push({ kind: "landing", x: x0, y: y0, w: len, h });
         base = y;
@@ -175,7 +180,8 @@ export function buildLevel(spec: LevelSpec): Level {
         break;
       }
       case "step": {
-        line(x, y + p[1]);
+        // a step up is a short steep bank, not a wall: a wheel at a standstill (after a flag) can still climb it
+        line(p[1] > 0 ? x + 0.55 : x, y + p[1]);
         line(x + 0.4, y);
         base = y;
         break;
