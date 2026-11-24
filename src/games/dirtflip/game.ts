@@ -329,6 +329,79 @@ export async function mountDF(el: HTMLElement, host: Host, finishWord: string): 
   ghostRig.visible = false;
   scene.add(ghostRig);
 
+
+  // ---- hands on the grips -------------------------------------------------------------------------------
+  // The clips were made for another bike, so the hands floated through the bar (24 Nov 2026, Shoaib). After the
+  // clips each frame a two-bone IK bends elbow and shoulder so each palm lands on its grip (the bike mesh's grip
+  // rubber, bike-root units). Leaning clips keep their body; only the arms follow the bar.
+  /** Radians each finger joint closes by (knuckle, middle, tip). */
+  const CURL = [1.1, 1.3, 1.0];
+  /** Where the knuckles go, from the grip's middle (bike units): a little in front of and over the bar. */
+  const KNUCKLE = new THREE.Vector3(0.03, 0.025, 0);
+  const GRIP = [new THREE.Vector3(0.4, 1.25, 0.355), new THREE.Vector3(0.4, 1.25, -0.355)];
+  const _a = new THREE.Vector3(), _b = new THREE.Vector3(), _c = new THREE.Vector3(), _t = new THREE.Vector3();
+  const _p = new THREE.Vector3(), _u = new THREE.Vector3(), _v = new THREE.Vector3(), _ax = new THREE.Vector3();
+  const _q = new THREE.Quaternion(), _pq = new THREE.Quaternion(), _wq = new THREE.Quaternion();
+  /** Turns `bone` by the world rotation `dq` (about its own joint). */
+  function turnWorld(bone: THREE.Object3D, dq: THREE.Quaternion) {
+    bone.getWorldQuaternion(_wq);
+    bone.parent!.getWorldQuaternion(_pq);
+    bone.quaternion.copy(_pq.invert().multiply(dq).multiply(_wq));
+    bone.updateMatrixWorld(true);
+  }
+  function makeArms(root: THREE.Object3D, bike: THREE.Object3D) {
+    const side = (lr: string, g: THREE.Vector3) => {
+      const up = root.getObjectByName(`mixamorig${lr}Arm`)!;
+      const lo = root.getObjectByName(`mixamorig${lr}ForeArm`)!;
+      const hand = root.getObjectByName(`mixamorig${lr}Hand`)!;
+      const palm = root.getObjectByName(`mixamorig${lr}HandIndex1`)!;
+      const fingers = [palm, root.getObjectByName(`mixamorig${lr}HandIndex2`)!, root.getObjectByName(`mixamorig${lr}HandIndex3`)!];
+      return { up, lo, hand, palm, fingers, g };
+    };
+    // the rider's left hand holds the grip on its own left (+z here faces the camera; the rider faces +x)
+    const arms = [side("Left", GRIP[1]), side("Right", GRIP[0])];
+    // which grip is nearer each hand is decided once from the bind pose, so a mirrored rig still works
+    root.updateMatrixWorld(true);
+    const ga = bike.localToWorld(GRIP[0].clone()), gb = bike.localToWorld(GRIP[1].clone());
+    const lh = arms[0].hand.getWorldPosition(new THREE.Vector3());
+    if (lh.distanceTo(ga) < lh.distanceTo(gb)) [arms[0].g, arms[1].g] = [GRIP[0], GRIP[1]];
+    return () => {
+      root.updateMatrixWorld(true);
+      for (const { up, lo, hand, palm, fingers, g } of arms) {
+        // close the hand round the bar (the clips leave it open and flat)
+        fingers.forEach((f, i) => f.quaternion.multiply(_q.setFromAxisAngle(_ax.set(1, 0, 0), CURL[i])));
+        bike.localToWorld(_t.copy(g).add(KNUCKLE));
+        for (let pass = 0; pass < 2; pass++) {
+          up.getWorldPosition(_a);
+          lo.getWorldPosition(_b);
+          hand.getWorldPosition(_c);
+          // aim the wrist so the knuckles sit just over the front of the bar: the palm then lies on the grip and the
+          // curled fingers wrap down round its front
+          palm.getWorldPosition(_p);
+          const goal = _u.copy(_t).sub(_p.sub(_c));
+          const la = _a.distanceTo(_b), lb = _b.distanceTo(_c);
+          const d = Math.min(la + lb - 1e-4, Math.max(Math.abs(la - lb) + 1e-4, _a.distanceTo(goal)));
+          // 1) elbow: bend to the angle that puts the wrist at distance d from the shoulder
+          const want = Math.acos(Math.min(1, Math.max(-1, (la * la + lb * lb - d * d) / (2 * la * lb))));
+          const ba = _v.copy(_a).sub(_b).normalize();
+          const bc = _p.copy(_c).sub(_b).normalize();
+          const now = Math.acos(Math.min(1, Math.max(-1, ba.dot(bc))));
+          _ax.crossVectors(bc, ba);
+          if (_ax.lengthSq() < 1e-8) _ax.set(0, 0, 1);
+          _ax.normalize();
+          turnWorld(lo, _q.setFromAxisAngle(_ax, now - want));
+          // 2) shoulder: swing the whole arm so the wrist points at the goal
+          hand.getWorldPosition(_c);
+          _v.copy(_c).sub(_a).normalize();
+          _p.copy(goal).sub(_a).normalize();
+          turnWorld(up, _q.setFromUnitVectors(_v, _p));
+        }
+      }
+    };
+  }
+  const gripArms = makeArms(riderNode, bikeRoot);
+  const ghostArms = ghostRig.children.map((g) => makeArms(g.getObjectByName("GL_Rider")!, g));
+
   // ---- shared materials ---------------------------------------------------------------------------------
   const plank = plankTexture();
   const woodMat = new THREE.MeshStandardMaterial({ map: plank, roughness: 0.85 });
@@ -816,19 +889,23 @@ export async function mountDF(el: HTMLElement, host: Host, finishWord: string): 
   }
   fitCamera();
 
+  /** Tests only (`__df.zoom`): metres across the screen, 0 = the game's own framing. */
+  let testWide = 0;
+  let testAt = [0, 0];
+  let testIk = true;
   const view = () => {
     if (!st) return;
     const b = st.bike;
     const speed = Math.hypot(b.vx, b.vy);
     camLead += ((2.5 + Math.max(-2, Math.min(6, b.vx * 0.32))) - camLead) * 0.04;
-    const wide = (aspect >= 1 ? 19 : 15) + Math.min(7, speed * 0.3);
+    const wide = testWide || (aspect >= 1 ? 19 : 15) + Math.min(7, speed * 0.3);
     // distance so `wide` metres fit across
     const vfov = (camera.fov * Math.PI) / 180;
     const hfov = 2 * Math.atan(Math.tan(vfov / 2) * aspect);
     const dist = wide / 2 / Math.tan(hfov / 2);
     const bx = riderLoose && st.crash > 0 ? b.x : b.x;
-    const tx = bx + camLead;
-    const ty = Math.max(dirtAt(lv, bx) + 1.4, b.y + 0.9);
+    const tx = bx + (testWide ? testAt[0] : camLead);
+    const ty = testWide ? b.y + testAt[1] : Math.max(dirtAt(lv, bx) + 1.4, b.y + 0.9);
     camLook.x += (tx - camLook.x) * 0.12;
     camLook.y += (ty - camLook.y) * 0.08;
     camPos.set(camLook.x, camLook.y + dist * 0.12, dist);
@@ -935,7 +1012,11 @@ export async function mountDF(el: HTMLElement, host: Host, finishWord: string): 
       }
     }
     mixer.update(dt);
-    if (ghostRig.visible) for (const m of gMixers) m.update(dt);
+    if (!riderLoose && testIk) gripArms();
+    if (ghostRig.visible) {
+      for (const m of gMixers) m.update(dt);
+      for (const f of ghostArms) f();
+    }
     view();
     renderer.render(scene, camera);
     // too slow for this screen: a smaller picture now, a lower level next time (never a material swap mid-run)
@@ -1065,7 +1146,7 @@ export async function mountDF(el: HTMLElement, host: Host, finishWord: string): 
   ghostRig.visible = false;
   last = performance.now();
   raf = requestAnimationFrame(frame);
-  if ((window as { __GL_TEST__?: boolean }).__GL_TEST__) (window as { __df?: unknown }).__df = { camera, state: () => st, view, ghost: () => (gPose ? { x: gPose[gIdx * P], end: gPose[gEnd * P], on: ghostRig.visible } : null) };
+  if ((window as { __GL_TEST__?: boolean }).__GL_TEST__) (window as { __df?: unknown }).__df = { camera, state: () => st, view, zoom: (w: number, x = 0, y = 0.9) => ((testWide = w), (testAt = [x, y])), ik: (on: boolean) => (testIk = on), ghost: () => (gPose ? { x: gPose[gIdx * P], end: gPose[gEnd * P], on: ghostRig.visible } : null) };
 
   return {
     show(i) {

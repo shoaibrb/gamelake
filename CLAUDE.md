@@ -1203,6 +1203,10 @@ under the helmet). Own Cozy frame, phones SIDEWAYS only (`TurnSideways` + `lockL
   `ghosts.json` once into poses; the ghost starts 1.5 m behind you, rides only the next obstacle (a kicker and its landing count as one,
   at most 26 m), fades out and comes back to where you are. Glowing see-through lime with a depth-only copy drawn first (front surface
   only) and a rim glow. Marked `playtest` and switched off in Admin › Health (games_off) until Shoaib turns it back on.
+- Hands on the grips (24 Nov 2026, Shoaib: the hands phased through the bar): after the clips, `makeArms` (game.ts) runs a two-bone
+  IK per arm so the knuckles sit just over the front of each grip (`GRIP` = the bike mesh's grip rubber, `KNUCKLE` offset) and curls
+  the index bones (`CURL`) round the bar; the ghost's two copies get it too, a crashed rider doesn't. GLTFLoader drops the ":" from
+  Mixamo bone names (`mixamorigLeftArm`). Close-up test `/home/claude/tests/dirtflip/grip.py` (test hooks `__df.zoom(w, x, y)`, `__df.ik(on)`).
 - Tests: `/home/claude/tests/dirtflip/play.py pc|ph` (level 1 on gas to the end card, out/ on 8791), `daily.py` (Daily one go +
   full-screen corners), `net.py` (two browsers on wrangler dev 8788 + pages dev 8790 to both end cards), `slow.py` (throttled phone:
   start card 1.5 s, ride 5.5 s), `cover.py` (frames for the cover); `/home/claude/tools/dirtflip/plugsim.ts`. Page guides in 12
