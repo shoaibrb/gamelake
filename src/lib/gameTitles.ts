@@ -1722,14 +1722,15 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
   },
   // Dirt Flip: each market's own term (Ahrefs 23 Nov 2026: BR jogo de moto 44K KD 17, US motorcycle games 19K, ES juegos de motos 3.9K,
   // TR motor oyunları 3.7K KD 0, FR jeux de moto 2.7K KD 2, DE motorrad spiele 1.0K KD 0); no trademarked game names
+  // Ahrefs 24 Nov 2026: US dirt bike games 12K KD 61, wheelie games 5.5K; BR jogo de moto de grau 5.3K KD 3 (parent topic jogo de moto)
   dirtflip: {
     en: {
-      title: "Motorcycle Game: Dirt Flip, Free Online in 3D",
-      description: "Play Dirt Flip free: ride a dirt bike over ramps, gaps and crates, flip in the air to cut your time and win three stars on 20 levels. Race a friend, no download.",
+      title: "Motorcycle Game: Dirt Flip, a Free 3D Dirt Bike Game",
+      description: "Play Dirt Flip free: ride a dirt bike over ramps, gaps and crates, pop wheelies, flip in the air to cut your time and win three stars on 20 levels. Race a friend, no download.",
     },
     pt: {
       title: "Jogo de Moto: Dirt Flip Grátis Online em 3D",
-      description: "Jogue Dirt Flip grátis: pilote uma moto de trilha por rampas, buracos e caixotes, dê mortais para baixar o tempo e ganhe três estrelas em 20 fases. Sem download.",
+      description: "Jogue Dirt Flip grátis: pilote uma moto de trilha por rampas, buracos e caixotes, dê grau, faça mortais para baixar o tempo e ganhe três estrelas em 20 fases. Sem download.",
     },
     es: {
       title: "Juegos de Motos: Dirt Flip Gratis Online en 3D",

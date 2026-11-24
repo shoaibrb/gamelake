@@ -1231,6 +1231,12 @@ under the helmet). Own Cozy frame, phones SIDEWAYS only (`TurnSideways` + `lockL
   RIDE (`data-gl-play`, fills while loading) and Daily / Challenge minis; upright frames stack it. `PausePlate` = Menu during a ride:
   the plate over the frozen ride with Resume (Escape too), Last flag, Start over, Trail map. Phone pads as the approved look mockup:
   white round ‹ › lean, BRAKE white, GAS coral, a held pad sinks with a yellow ring (`data-on`).
+- End card (24 Nov 2026, Shoaib): the race plate again (`.plateEnd` in dirtflip.module.css sets the Cozy colours: yellow plate, coral
+  Next). `cozyEnd({ split: true })` (new, any wide game can use it) splits the card in two on every landscape screen up to 900 px
+  tall and tightens it under 430 / 340 px (the shell's reward box and reminder lose their picture), so it fits without scrolling
+  from 568 × 320 up; check with `/home/claude/tests/dirtflip/endfit.py`.
+- SEO (Ahrefs 24 Nov 2026): no guide terms anywhere (questions ≤ 80 in BR/ES/TR/FR/DE/US), so the how-to-play stays English only.
+  Wheelies are in the titles/descriptions instead: US dirt bike games 12K KD 61, wheelie games 5.5K, BR jogo de moto de grau 5.3K.
 - Tests: `/home/claude/tests/dirtflip/play.py pc|ph` (level 1 on gas to the end card, out/ on 8791), `daily.py` (Daily one go +
   full-screen corners), `net.py` (two browsers on wrangler dev 8788 + pages dev 8790 to both end cards), `slow.py` (throttled phone:
   start card 1.5 s, ride 5.5 s), `cover.py` (frames for the cover); `/home/claude/tools/dirtflip/plugsim.ts`. Page guides in 12

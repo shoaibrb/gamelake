@@ -568,7 +568,7 @@ export function DirtFlip({ locale }: { locale: Locale }) {
   const endKicker = mode === "daily" ? t.daily : `${t.worlds[Math.floor(level / PER_WORLD)]} · ${t.level(level + 1)}`;
   // the end card is a race plate like the menu's: yellow plate, dark ink, coral button (`.plateEnd` sets the Cozy colours for it)
   const endSkin = useMemo(() => {
-    const Base = cozyEnd({ kicker: endKicker });
+    const Base = cozyEnd({ kicker: endKicker, split: true });
     const PlateEnd = (p: Parameters<typeof Base>[0]) => (
       <div className={s.plateEnd}>
         <Base {...p} />

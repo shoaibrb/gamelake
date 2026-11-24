@@ -377,11 +377,18 @@ export function CozyStart({
  * The end card in the game's look (GameShell's `endSkin`): kicker, an optional stamp, the title, stars, the game's own lines
  * (`extra`), three numbers, then the shell's XP pills, rewards, the primary button and the secondary + share row, and the foot.
  */
-export function cozyEnd(o: { kicker: string; stamp?: ReactNode; extra?: (p: EndParts) => ReactNode }) {
+export function cozyEnd(o: {
+  kicker: string;
+  stamp?: ReactNode;
+  extra?: (p: EndParts) => ReactNode;
+  /** Wide games: the card splits in two on any landscape screen up to 900 px tall and tightens further on short ones, so it
+   * fits without scrolling (`data-split` rules in cozy.module.css). */
+  split?: boolean;
+}) {
   const CozyEnd = (p: EndParts) => {
     const { end } = p;
     return (
-      <div className={cz.endCard} data-result={end.result}>
+      <div className={cz.endCard} data-result={end.result} data-split={o.split || undefined}>
         {/* two halves (display: contents normally): side by side on a short sideways screen, so the card fits it */}
         <div className={cz.endMain}>
           {o.stamp && <div className={cz.stamp}>{o.stamp}</div>}
