@@ -278,6 +278,14 @@ export function visitSponsor(k: "sv" | "sc" | "sr" | "sw", sponsor: string, plac
   if (k !== "sv") send();
 }
 
+/** A site notification was shown ("nv"), closed ("nc") or its button tapped ("nt"): counted in Admin › Notifications. */
+export function visitNotice(k: "nv" | "nc" | "nt", id: number) {
+  if (!on || staff || !(id > 0)) return;
+  acts.push({ k, g: `n${id}` });
+  dirty = true;
+  if (k !== "nv") send();
+}
+
 /** share · invite · join · quick · rematch */
 export function visitAct(k: "share" | "invite" | "join" | "quick" | "rematch", g = "") {
   if (!on || staff) return;

@@ -16,6 +16,7 @@ import { TabBar } from "./TabBar";
 import { HeaderMe } from "./HeaderMe";
 import { RematchInbox } from "./RematchInbox";
 import { TableNotices } from "./TableNotices";
+import { NoticeWatch } from "./notices/NoticeWatch";
 import { ErrorLogger } from "./ErrorLogger";
 import { NavProgress } from "./NavProgress";
 import { OfflineWatcher } from "./OfflineWatcher";
@@ -181,8 +182,9 @@ export function SiteShell({
             </svg>
             <span className={s.navLabel}>{t.tabs.leaderboard}</span>
           </Link>
-          <Link href={localePath(locale, "me/")} rel="nofollow" className={s.navItem}>
+          <Link href={localePath(locale, "me/")} rel="nofollow" className={s.navItem} style={{ position: "relative" }}>
             <HeaderMe className={s.navIcon} />
+            <span className={s.meDot} aria-hidden="true" />
             <span className={s.navLabel}>{t.tabs.me}</span>
           </Link>
         </nav>
@@ -274,6 +276,7 @@ export function SiteShell({
       <AchievementToast locale={locale} />
       <RematchInbox locale={locale} />
       <TableNotices locale={locale} />
+      <NoticeWatch locale={locale} />
       <ErrorLogger />
       <NavProgress />
       <ConsentBanner locale={locale} />

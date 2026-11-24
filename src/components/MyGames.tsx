@@ -1,5 +1,6 @@
 "use client";
 
+import { NoticeBell } from "./notices/NoticeBell";
 import { IntentLink as Link } from "@/components/IntentLink";
 import { useEffect, useMemo, useState } from "react";
 import { SCORE_EVENT, history, ranks, vsGames, type History, type Ranks } from "@/lib/account";
@@ -312,6 +313,7 @@ export function MyGames({ locale, dailies, hubHref }: { locale: Locale; dailies:
                   <ShieldIcon />
                 </a>
               )}
+              <NoticeBell locale={locale} className={m.iconBtn} />
               <button type="button" className={m.iconBtn} onClick={() => setSettings(true)} aria-label={t.settings} title={t.settings}>
                 <GearIcon />
               </button>

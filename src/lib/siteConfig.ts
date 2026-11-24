@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 
 import type { PublicAds } from "./adSettings";
 import type { TagSetting } from "./gameTags";
+import type { Notice } from "./noticeTypes";
 import type { SupportPieces } from "./supportSettings";
 import type { FeaturedSetting } from "./featured";
 import type { HomeAuto, HomeSetting } from "./homeSpotlight";
@@ -19,15 +20,15 @@ export type SponsorJigsawPic = { id: string; title: string; url: string; src: st
 export type DebugLog = { game: string; until: number };
 /** `adv`: the Advertise page is switched on (Admin › Sponsors), so the footer links to it. `ads` / `cmp`: guide ads and Google's
  * consent banner (Admin › Ads, src/lib/adSettings.ts), null while off. */
-type SiteConfig = { games: Record<string, GameSponsor>; bundles: PublicSponsors["bundles"]; jigsaw: SponsorJigsawPic[]; off: string[]; tags: TagSetting; debug: DebugLog | null; adv: boolean; ads: PublicAds["ads"]; cmp: PublicAds["cmp"]; home: { set: HomeSetting | null; auto: HomeAuto | null }; featured: FeaturedSetting | null; sup: SupportPieces | null };
+type SiteConfig = { games: Record<string, GameSponsor>; bundles: PublicSponsors["bundles"]; jigsaw: SponsorJigsawPic[]; off: string[]; tags: TagSetting; debug: DebugLog | null; adv: boolean; ads: PublicAds["ads"]; cmp: PublicAds["cmp"]; home: { set: HomeSetting | null; auto: HomeAuto | null }; featured: FeaturedSetting | null; sup: SupportPieces | null; notices: Notice[] };
 
-const EMPTY: SiteConfig = { games: {}, bundles: {}, jigsaw: [], off: [], tags: {}, debug: null, adv: false, ads: null, cmp: null, home: { set: null, auto: null }, featured: null, sup: null };
+const EMPTY: SiteConfig = { games: {}, bundles: {}, jigsaw: [], off: [], tags: {}, debug: null, adv: false, ads: null, cmp: null, home: { set: null, auto: null }, featured: null, sup: null, notices: [] };
 let pending: Promise<SiteConfig> | null = null;
 function load(): Promise<SiteConfig> {
   if (!pending)
     pending = fetch("/api/config")
       .then((r) => (r.ok ? r.json() : {}))
-      .then((j: { sponsors?: Partial<SiteConfig>; off?: string[]; tags?: TagSetting; debug?: DebugLog | null; adv?: boolean; home?: Partial<SiteConfig["home"]>; featured?: FeaturedSetting | null; sup?: SupportPieces | null } & Partial<PublicAds>) => ({
+      .then((j: { sponsors?: Partial<SiteConfig>; off?: string[]; tags?: TagSetting; debug?: DebugLog | null; adv?: boolean; home?: Partial<SiteConfig["home"]>; featured?: FeaturedSetting | null; sup?: SupportPieces | null; notices?: Notice[] } & Partial<PublicAds>) => ({
         games: j.sponsors?.games ?? {},
         bundles: j.sponsors?.bundles ?? {},
         jigsaw: j.sponsors?.jigsaw ?? [],
@@ -40,6 +41,7 @@ function load(): Promise<SiteConfig> {
         home: { set: j.home?.set ?? null, auto: j.home?.auto ?? null },
         featured: j.featured && typeof j.featured.cats === "object" ? j.featured : null,
         sup: j.sup && typeof j.sup === "object" ? j.sup : null,
+        notices: Array.isArray(j.notices) ? j.notices : [],
       }))
       .catch(() => EMPTY);
   return pending;

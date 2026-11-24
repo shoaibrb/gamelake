@@ -57,6 +57,8 @@ const hex = (x: unknown, n: number) => (typeof x === "string" && new RegExp(`^[0
 const isId = (x: unknown): x is string => typeof x === "string" && /^[a-z0-9]{2,24}$/.test(x);
 const ACT_KINDS = new Set(["share", "invite", "join", "quick", "rematch"]);
 const SPONSOR_ACTS = new Set(["sv", "sc", "sr", "sw"]);
+/** Site notifications shown / closed / button tapped, game = "n<id>" (server/notices.ts). */
+const NOTICE_ACTS = new Set(["nv", "nc", "nt"]);
 const SPONSOR_SPOT = /^[a-z0-9]{6,12}:(end|button|chip|spot|hub|card|page|puzzle|reward|box):[a-z0-9]{2,24}$/;
 
 /** Cloud and hosting networks: visits from these are machines (scrapers, link checkers, headless browsers), not players. */
@@ -159,6 +161,10 @@ export async function recordVisit(db: D1Database, req: Request, country: string,
     if (SPONSOR_ACTS.has(a?.k)) {
       // sponsor spots seen / clicked, rewards unlocked / worn: "<sponsor>:<place>:<game or bundle>" (server/sponsors.ts report)
       if (typeof a.g === "string" && SPONSOR_SPOT.test(a.g)) stmts.push(db.prepare("INSERT INTO visit_acts (sid, at, day, kind, game) VALUES (?, ?, ?, ?, ?)").bind(sid, t, dayOf(t), a.k, a.g));
+      continue;
+    }
+    if (NOTICE_ACTS.has(a?.k)) {
+      if (typeof a.g === "string" && /^n[0-9]{1,9}$/.test(a.g)) stmts.push(db.prepare("INSERT INTO visit_acts (sid, at, day, kind, game) VALUES (?, ?, ?, ?, ?)").bind(sid, t, dayOf(t), a.k, a.g));
       continue;
     }
     if (!ACT_KINDS.has(a?.k)) continue;

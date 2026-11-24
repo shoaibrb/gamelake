@@ -16,6 +16,7 @@ import { HealthPanel } from "./admin/Health";
 import { SwitchRow } from "./admin/Controls";
 import { SponsorsPanel } from "./admin/Sponsors";
 import { ModerationPanel } from "./admin/Moderation";
+import { NoticesPanel } from "./admin/Notices";
 import { MailPanel } from "./admin/Mail";
 import { HomePanel } from "./admin/Home";
 import { SupportPanel } from "./admin/Support";
@@ -40,15 +41,15 @@ const ago = (t: number) => {
   return `${Math.round(d / 86400)} d ago`;
 };
 
-type Tab = "overview" | "games" | "people" | "health" | "inbox" | "moderation" | "players" | "scores" | "contributions" | "ads" | "developers" | "sponsors" | "support" | "home" | "team";
+type Tab = "overview" | "games" | "people" | "health" | "inbox" | "moderation" | "players" | "scores" | "contributions" | "ads" | "developers" | "sponsors" | "support" | "home" | "team" | "notices";
 /** Which permission opens each tab (server/staff.ts checks the same on every request). */
-const TAB_PERM: Record<Tab, string> = { overview: "overview", games: "overview", people: "overview", health: "health", inbox: "mail", moderation: "moderation", players: "players", scores: "scores", contributions: "contributions", ads: "ads", developers: "developers", sponsors: "sponsors", support: "support", home: "home", team: "staff" };
-const TAB_ORDER: Tab[] = ["overview", "games", "people", "health", "inbox", "moderation", "players", "scores", "contributions", "sponsors", "support", "ads", "developers", "home", "team"];
+const TAB_PERM: Record<Tab, string> = { overview: "overview", games: "overview", people: "overview", health: "health", inbox: "mail", moderation: "moderation", players: "players", scores: "scores", contributions: "contributions", ads: "ads", developers: "developers", sponsors: "sponsors", support: "support", home: "home", team: "staff", notices: "notices" };
+const TAB_ORDER: Tab[] = ["overview", "games", "people", "health", "inbox", "notices", "moderation", "players", "scores", "contributions", "sponsors", "support", "ads", "developers", "home", "team"];
 /** The sidebar: sections grouped by what you're there to do. */
 const NAV: { group: string; tabs: Tab[] }[] = [
   { group: "Insights", tabs: ["overview", "games", "people"] },
   { group: "Live", tabs: ["health", "inbox"] },
-  { group: "Community", tabs: ["moderation", "players", "scores", "contributions"] },
+  { group: "Community", tabs: ["notices", "moderation", "players", "scores", "contributions"] },
   { group: "Partners", tabs: ["sponsors", "support", "ads", "developers"] },
   { group: "Settings", tabs: ["home", "team"] },
 ];
@@ -60,6 +61,7 @@ const TAB_INFO: Record<Tab, [string, string]> = {
   people: ["Players and returns", "Who comes back, how long they stay, and what they share with friends."],
   health: ["Health", "Is anything broken, and what to do about it."],
   inbox: ["Inbox", "hello@gamelake.com. Replies and new emails go out from this address, and answers come back here."],
+  notices: ["Notifications", "Tell players something: behind the bell on Me, as a card in the corner of every page, or both."],
   moderation: ["Moderation", "Chat at private tables: reports, lines the filter stopped, mutes and appeals. Open a player for their case file."],
   players: ["Accounts", "Find a player, rename, ban or delete."],
   scores: ["Scores", "Recent and top scores; remove ones that look wrong."],
@@ -89,6 +91,7 @@ const PERM_INFO: Record<string, [string, string]> = {
   sponsors: ["Sponsors", "Sponsor buttons, logos, looks and card backs on games"],
   staff: ["Team", "Add, change and remove admins and moderators"],
   health: ["Health", "See errors, switch games off for repairs, turn on detailed logging"],
+  notices: ["Notifications", "Send notifications to players (bell on Me, corner card) and see how many saw them"],
   moderation: ["Moderation", "Read chat reports and logs, mute, ban and answer appeals"],
   mail: ["Inbox", "Read and answer hello@gamelake.com, edit the email template"],
   home: ["Home spotlight", "Pick the games at the top of the home and category pages"],
@@ -98,6 +101,12 @@ const PERM_INFO: Record<string, [string, string]> = {
 };
 
 const TAB_ICON: Partial<Record<Tab | "more", ReactNode>> = {
+  notices: (
+    <>
+      <path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8" />
+      <path d="M10.3 21a1.9 1.9 0 0 0 3.4 0" />
+    </>
+  ),
   overview: <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />,
   games: (
     <>
@@ -322,6 +331,7 @@ export function AdminPortal() {
         {personWho && <PersonDrawer who={personWho} onClose={() => setPersonWho(null)} />}
         {tab === "health" && <HealthPanel />}
         {tab === "inbox" && <MailPanel sub={sub} go={(x) => go("inbox", x)} onUnread={setUnreadMail} />}
+        {tab === "notices" && <NoticesPanel />}
         {tab === "moderation" && <ModerationPanel />}
         {tab === "players" && <Players onOpen={setOpenPlayer} />}
         {tab === "scores" && <Scores onOpen={setOpenPlayer} />}

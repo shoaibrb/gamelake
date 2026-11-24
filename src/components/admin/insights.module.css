@@ -1406,3 +1406,64 @@
   font-size: 14px;
   line-height: 1.5;
 }
+
+/* Health: Games (live switch + badge) beside Scheduled jobs; one column below 1100 px */
+.healthGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+@media (max-width: 1099px) {
+  .healthGrid { grid-template-columns: minmax(0, 1fr); }
+}
+.gamesCard { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.gamesHead h2 { margin: 0 0 4px; }
+.gamesHead p { margin: 0; }
+.gamesTools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.gamesTools .search { flex: 1 1 220px; min-width: 0; box-sizing: border-box; }
+.gamesList { max-height: 560px; overflow-y: auto; scrollbar-width: thin; border-top: 1px solid var(--line); }
+.gamesRowHead,
+.gamesRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 170px 56px;
+  gap: 14px;
+  align-items: center;
+}
+.gamesRowHead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 10px 0 8px;
+  background: var(--surface-raised);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  border-bottom: 1px solid var(--line);
+}
+.gamesRowHead span:last-child { text-align: right; }
+.gamesRow { padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.gamesRow .switch { justify-self: end; }
+.gamesName { font-weight: 600; display: flex; align-items: center; gap: 8px; min-width: 0; overflow-wrap: anywhere; }
+.offPill { padding: 2px 8px; border-radius: 9999px; background: rgba(255, 107, 44, 0.16); color: #ff8a5c; font-size: 11px; font-weight: 700; }
+.badgeSel {
+  width: 100%;
+  height: 38px;
+  box-sizing: border-box;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface-sunken);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+}
+.badgeSel:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+@media (max-width: 520px) {
+  .gamesRowHead { display: none; }
+  .gamesRow { grid-template-columns: minmax(0, 1fr) 56px; grid-template-areas: "name live" "badge badge"; row-gap: 8px; }
+  .gamesName { grid-area: name; }
+  .badgeSel { grid-area: badge; }
+  .gamesRow .switch { grid-area: live; }
+}

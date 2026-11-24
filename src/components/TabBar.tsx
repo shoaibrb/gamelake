@@ -96,6 +96,7 @@ export function TabBar({ locale }: { locale: Locale }) {
           >
             {it.icon}
           </svg>
+          {it.href.endsWith("me/") && <span className={s.meDot} aria-hidden="true" />}
           {it.label}
         </Link>
       ))}

@@ -1807,3 +1807,20 @@ span.navIcon {
     transition: none;
   }
 }
+
+/* Orange dot on Me while a notification is new in the bell (NoticeWatch sets html[data-notice]) */
+.meDot {
+  display: none;
+  position: absolute;
+  top: 2px;
+  left: calc(50% + 6px);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--buoy);
+  border: 2px solid var(--surface-raised);
+  pointer-events: none;
+}
+.tab:has(.meDot) { position: relative; }
+.navItem .meDot { top: 4px; left: 28px; }
+:global(html[data-notice]) .meDot { display: block; }

@@ -21,6 +21,7 @@ import { INSIGHTS_MIGRATIONS, INSIGHTS_SCHEMA, countFiltered, countryInsights, c
 import { HEALTH_SCHEMA, healthRoutes, readSwitches, recordError } from "../../server/health";
 import { chatAppeal, moderationRoutes } from "../../server/moderation";
 import { mailRoutes } from "../../server/mail";
+import { NOTICE_SCHEMA, liveNotices, noticeRoutes } from "../../server/notices";
 import { cleanAds, parseAds, publicAds, type AdSettings } from "../../src/lib/adSettings";
 import { FLOOR, advertiseOn, advertiseStats, publicStats, setAdvertise } from "../../server/advertise";
 import { cleanHome, parseHome } from "../../src/lib/homeSettings";
@@ -285,7 +286,7 @@ let ready = false;
  * set-up when it matches. The fingerprint is made from the SQL itself, so adding a table or column changes it
  * and the next copy runs the set-up once: nothing to remember to bump.
  */
-const ALL_SCHEMA = [...SCHEMA, PUSH_SCHEMA, STAFF_SCHEMA, SPONSOR_SCHEMA, ...DEV_SCHEMA, ...CONTRIBUTION_SCHEMA, ...HEALTH_SCHEMA, ...INSIGHTS_SCHEMA, ...SUPPORT_SCHEMA];
+const ALL_SCHEMA = [...SCHEMA, PUSH_SCHEMA, STAFF_SCHEMA, SPONSOR_SCHEMA, ...DEV_SCHEMA, ...CONTRIBUTION_SCHEMA, ...HEALTH_SCHEMA, ...INSIGHTS_SCHEMA, ...SUPPORT_SCHEMA, ...NOTICE_SCHEMA];
 let printMemo: Promise<string> | null = null;
 function schemaPrint() {
   printMemo ??= crypto.subtle
@@ -1175,7 +1176,7 @@ async function handle(ctx: EventContext<Env, string, unknown>, db: D1Database, u
     if (path === "config" && method === "GET") {
       // every page asks for this, so the answer is kept 30 s per data centre (an admin change shows within about a minute)
       const conf = await edgeCached(ctx, `config/${utcDay()}`, 30, async () => {
-        const [ads, sp, health, adv, home, featured, support] = await Promise.all([readAds(db), readSponsors(db), readSwitches(db), advertiseOn(db), readHome(db), readFeatured(db), readSupport(db)]);
+        const [ads, sp, health, adv, home, featured, support, notices] = await Promise.all([readAds(db), readSponsors(db), readSwitches(db), advertiseOn(db), readHome(db), readFeatured(db), readSupport(db), liveNotices(db)]);
         const sponsors = publicSponsors(sp, utcDay());
         // games switched off for repairs and detailed logging (server/health.ts); adv = the Advertise page is switched on
         // ads = guide ads (null while off) and cmp = Google's consent banner (src/lib/adSettings.ts)
@@ -1183,7 +1184,7 @@ async function handle(ctx: EventContext<Env, string, unknown>, db: D1Database, u
         // home = the home page's spotlight: Admin › Home spotlight rules + the automatic pick (src/lib/homeSpotlight.ts)
         // featured = each category page's picked game and its label (src/lib/featured.ts); none = the most played
         // sup = the supporter program's pieces that show (src/lib/supportSettings.ts), null while it is switched off
-        return { ads: pub.ads, cmp: pub.cmp, sponsors, off: health.off, debug: health.debug, tags: health.tags, adv, home, featured, sup: publicSupport(support) };
+        return { ads: pub.ads, cmp: pub.cmp, sponsors, off: health.off, debug: health.debug, tags: health.tags, adv, home, featured, sup: publicSupport(support), notices };
       });
       return json(conf, 200, { "cache-control": "public, max-age=60" });
     }
@@ -1615,6 +1616,9 @@ async function admin(db: D1Database, path: string, method: string, url: URL, req
 
   // ---- moderation: chat reports, stopped lines, mutes, appeals (server/moderation.ts) ----
   if (path === "moderation" || path.startsWith("moderation/")) return await moderationRoutes(db, path, method, url, req, me.username ?? me.id);
+
+  // ---- notifications: the bell on Me and the floating card (server/notices.ts) ----
+  if (path === "notices" || path.startsWith("notices/")) return await noticeRoutes(db, path, method, req, me.username ?? me.id);
 
   // ---- health: errors, games switched off, detailed logging ----
   if (path === "health" || path.startsWith("health/")) return await healthRoutes(db, path, method, url, req);

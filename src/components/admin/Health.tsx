@@ -123,7 +123,6 @@ export function HealthPanel() {
   const [data, setData] = useState<HealthData | null>(null);
   const [failed, setFailed] = useState(false);
   const [openSig, setOpenSig] = useState<string | null>(null);
-  const [q, setQ] = useState("");
   const [dbgGame, setDbgGame] = useState("*");
   const [busy, setBusy] = useState(false);
   const [tables, setTables] = useState<boolean | null>(null);
@@ -157,10 +156,6 @@ export function HealthPanel() {
 
   const sorted = [...games].sort((a, b) => a.name.en.localeCompare(b.name.en));
   const offSet = new Set(data?.off ?? []);
-  // games that are off come first, then the rest by name
-  const shown = sorted
-    .filter((g) => !q || g.name.en.toLowerCase().includes(q.toLowerCase()) || g.id.includes(q.toLowerCase()))
-    .sort((a, b) => Number(offSet.has(b.id)) - Number(offSet.has(a.id)));
   const until = data?.debug ? new Date(data.debug.until * 1000).toLocaleTimeString("en", { hour: "numeric", minute: "2-digit" }).toLowerCase() : "";
   const dot = (ok: boolean | null) => <span className={s.bigDot} style={{ background: ok === false ? "#ff6b2c" : ok ? "#7ee2a8" : "#3a4d68" }} />;
 
@@ -200,7 +195,7 @@ export function HealthPanel() {
       )}
 
       <div className={s.cols}>
-        <section className={`${s.card} ${s.tableBox}`} style={{ flex: "3 1 600px", padding: 0 }} aria-label="Errors">
+        <section className={`${s.card} ${s.tableBox}`} style={{ flex: "1 1 100%", padding: 0 }} aria-label="Errors">
           <div className={s.top} style={{ padding: "18px 20px 10px" }}>
             <h2>Errors in the last 30 days</h2>
             <div className={s.chips}>
@@ -303,41 +298,17 @@ export function HealthPanel() {
           </div>
         </section>
 
+      </div>
+
+      <div className={s.healthGrid}>
+        <GamesCard
+          busy={busy || !data}
+          off={offSet}
+          tags={data?.tags ?? null}
+          setOff={(game, off) => post("health/off", { game, off })}
+          setTag={(game, tag) => post("health/tag", { game, tag })}
+        />
         <CronCard crons={data?.crons} />
-
-        <section className={s.card} style={{ flex: "1 1 300px" }} aria-label="Switch a game off">
-          <h2>Switch a game off</h2>
-          <p className={s.muted} style={{ margin: "0 0 12px" }}>
-            Players see “Back soon, we’re fixing this game” and three other games to play. The rest of the site keeps running.
-          </p>
-          <input className={s.search} style={{ width: "100%", boxSizing: "border-box", marginBottom: 6 }} type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Find a game" aria-label="Find a game" />
-          <div className={s.switchList}>
-            {shown.map((g) => {
-              const off = offSet.has(g.id);
-              return (
-                <div key={g.id} className={s.row}>
-                  <span style={{ fontWeight: 600 }}>{g.name.en}</span>
-                  <button
-                    type="button"
-                    role="switch"
-                    aria-checked={!off}
-                    aria-label={`${g.name.en} live`}
-                    disabled={busy || !data}
-                    className={s.switch}
-                    onClick={() => post("health/off", { game: g.id, off: !off })}
-                  >
-                    <span />
-                  </button>
-                </div>
-              );
-            })}
-          </div>
-          <p className={s.muted13} style={{ marginTop: 12 }}>
-            On = live. Takes about a minute to reach players. Embeds on other sites are not affected.
-          </p>
-        </section>
-
-        <BadgeCard tags={data?.tags ?? null} busy={busy || !data} set={(game, tag) => post("health/tag", { game, tag })} />
       </div>
 
       <section className={`${s.card} ${s.steps3}`} aria-label="If something goes wrong">
@@ -447,7 +418,7 @@ function CronCard({ crons }: { crons?: Crons }) {
   const ix = crons.indexnow_last;
   const errs = Object.entries(crons.cron_errors ?? {}).filter(([, e]) => Date.now() / 1000 - e.at < 7 * 86400);
   return (
-    <section className={s.card} style={{ flex: "1 1 300px", minWidth: 0, overflowWrap: "anywhere" }} aria-label="Scheduled jobs">
+    <section className={s.card} style={{ minWidth: 0, overflowWrap: "anywhere" }} aria-label="Scheduled jobs">
       <h2>Scheduled jobs</h2>
       <p>
         Reminders: {ago(crons.push_last?.at)}
@@ -475,50 +446,78 @@ function CronCard({ crons }: { crons?: Crons }) {
   );
 }
 
-/** Game badges: Playtest / Maintenance / Updating beside a game's name on its cards and page (src/lib/gameTags.ts). */
-function BadgeCard({ tags, busy, set }: { tags: TagSetting | null; busy: boolean; set: (game: string, tag: GameTag | "none" | "auto") => void }) {
+/** One place per game: is it live, and which badge sits beside its name (src/lib/gameTags.ts). */
+function GamesCard({
+  busy,
+  off,
+  tags,
+  setOff,
+  setTag,
+}: {
+  busy: boolean;
+  off: Set<string>;
+  tags: TagSetting | null;
+  setOff: (game: string, off: boolean) => void;
+  setTag: (game: string, tag: GameTag | "none" | "auto") => void;
+}) {
   const [q, setQ] = useState("");
-  const all = [...games].sort((a, b) => a.name.en.localeCompare(b.name.en));
-  const badged = all.filter((g) => tagOf(g.id, g.playtest, tags) || tags?.[g.id] === "none");
-  const found = q ? all.filter((g) => !badged.includes(g) && (g.name.en.toLowerCase().includes(q.toLowerCase()) || g.id.includes(q.toLowerCase()))).slice(0, 8) : [];
-  const row = (g: (typeof games)[number]) => {
-    const own = tags?.[g.id];
-    const value = own ?? "auto";
-    const auto = g.playtest ? "Automatic (Playtest)" : "Automatic (no badge)";
-    return (
-      <div key={g.id} className={s.row}>
-        <span style={{ fontWeight: 600 }}>{g.name.en}</span>
-        <select
-          className={s.search}
-          style={{ width: "auto" }}
-          value={value}
-          disabled={busy}
-          aria-label={`${g.name.en} badge`}
-          onChange={(e) => set(g.id, e.target.value as GameTag | "none" | "auto")}
-        >
-          <option value="auto">{auto}</option>
-          <option value="none">No badge</option>
-          {GAME_TAGS.map((t) => (
-            <option key={t} value={t}>
-              {TAG_LABELS.en[t]}
-            </option>
-          ))}
-        </select>
-      </div>
-    );
+  const [only, setOnly] = useState<"all" | "off" | "badge">("all");
+  const rows = [...games]
+    .map((g) => ({ g, tag: tagOf(g.id, g.playtest, tags), off: off.has(g.id) }))
+    .filter((r) => (only === "off" ? r.off : only === "badge" ? !!r.tag : true))
+    .filter((r) => !q || r.g.name.en.toLowerCase().includes(q.toLowerCase()) || r.g.id.includes(q.toLowerCase()))
+    // switched off first, then badged, then by name
+    .sort((a, b) => Number(b.off) - Number(a.off) || Number(!!b.tag) - Number(!!a.tag) || a.g.name.en.localeCompare(b.g.name.en));
+  const nOff = games.filter((g) => off.has(g.id)).length;
+  const nBadge = games.filter((g) => tagOf(g.id, g.playtest, tags)).length;
+  const pick = (id: string, playtest: boolean | undefined, v: string) => {
+    // choosing what the code already gives clears the override, so a later code change still applies
+    const dflt = playtest ? "playtest" : "none";
+    setTag(id, v === dflt ? "auto" : (v as GameTag | "none"));
   };
   return (
-    <section className={s.card} style={{ flex: "1 1 300px" }} aria-label="Game badges">
-      <h2>Game badges</h2>
-      <p className={s.muted} style={{ margin: "0 0 12px" }}>
-        A small label beside the game’s name on its cards and page: Playtest, Maintenance or Updating. The game stays playable.
-      </p>
-      <div className={s.switchList}>{badged.length ? badged.map(row) : <p className={s.muted13}>No game has a badge.</p>}</div>
-      <input className={s.search} style={{ width: "100%", boxSizing: "border-box", margin: "10px 0 6px" }} type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Give another game a badge" aria-label="Find a game to give a badge" />
-      {found.length > 0 && <div className={s.switchList}>{found.map(row)}</div>}
-      <p className={s.muted13} style={{ marginTop: 12 }}>
-        Takes about a minute to reach players, in every language. Automatic = what the code says (new games start as Playtest).
-      </p>
+    <section className={`${s.card} ${s.gamesCard}`} aria-label="Games">
+      <div className={s.gamesHead}>
+        <div>
+          <h2>Games</h2>
+          <p className={s.muted13}>Switch a game off (players see “Back soon” and three other games) or give it a badge beside its name. Changes reach players within a minute; embeds are not affected.</p>
+        </div>
+      </div>
+      <div className={s.gamesTools}>
+        <input className={s.search} type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Find a game" aria-label="Find a game" />
+        <div className={s.chips} role="group" aria-label="Show">
+          <button type="button" aria-pressed={only === "all"} onClick={() => setOnly("all")}>All {games.length}</button>
+          <button type="button" aria-pressed={only === "off"} onClick={() => setOnly("off")}>Off {nOff}</button>
+          <button type="button" aria-pressed={only === "badge"} onClick={() => setOnly("badge")}>With a badge {nBadge}</button>
+        </div>
+      </div>
+      <div className={s.gamesList}>
+        <div className={s.gamesRowHead} aria-hidden="true">
+          <span>GAME</span>
+          <span>BADGE</span>
+          <span>LIVE</span>
+        </div>
+        {rows.map(({ g, tag, off: isOff }) => (
+          <div key={g.id} className={s.gamesRow} data-off={isOff || undefined}>
+            <span className={s.gamesName}>
+              {g.name.en}
+              {isOff && <span className={s.offPill}>Off</span>}
+            </span>
+            <select className={s.badgeSel} value={tag ?? "none"} disabled={busy} aria-label={`${g.name.en} badge`} onChange={(e) => pick(g.id, g.playtest, e.target.value)}>
+              <option value="none">No badge</option>
+              {GAME_TAGS.map((t) => (
+                <option key={t} value={t}>
+                  {TAG_LABELS.en[t]}
+                </option>
+              ))}
+            </select>
+            <button type="button" role="switch" aria-checked={!isOff} aria-label={`${g.name.en} live`} disabled={busy} className={s.switch} onClick={() => setOff(g.id, !isOff)}>
+              <span />
+            </button>
+          </div>
+        ))}
+        {!rows.length && <p className={s.empty}>No game matches.</p>}
+      </div>
     </section>
   );
 }

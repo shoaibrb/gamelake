@@ -55,6 +55,8 @@ export type Profile = {
   spn?: Record<string, number>;
   /** Sponsored rewards you earned, with their look, kept after the sponsorship ends (reward id → reward). */
   spr?: Record<string, SponsoredReward>;
+  /** Site notifications this player closed (ids), so they stay closed on every device (src/lib/noticeState.ts). */
+  nc?: number[];
 };
 
 const KEY = "gl-profile";
@@ -129,6 +131,7 @@ export function absorbProgress(p: Profile, o: Partial<Profile> | null) {
     for (const [k, v] of Object.entries(o.spn ?? {})) p.spn[k] = Math.max(p.spn[k] ?? 0, Number(v) || 0);
   }
   if (o.spr || p.spr) p.spr = { ...cleanSponsored(o.spr), ...(p.spr ?? {}) };
+  if (o.nc || p.nc) p.nc = Array.from(new Set([...(p.nc ?? []), ...(Array.isArray(o.nc) ? o.nc.filter((x) => Number.isInteger(x)) : [])])).slice(-60);
   p.hats = Array.from(new Set<Hat>([...(p.hats ?? []), ...((o.hats ?? []) as Hat[])]));
   if ((o.dailyLast ?? "") > (p.dailyLast ?? "")) {
     p.dailyLast = o.dailyLast ?? null;

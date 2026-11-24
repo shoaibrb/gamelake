@@ -3034,6 +3034,19 @@ keeps the newest 20, the live one and anything a branch alias points at, deletes
 only; `CF_ACCOUNT_ID` optional); without it nothing happens. Last run in D1 `settings` key `pages_clean`. Sim: `/home/claude/tools/pagesclean/sim.ts`.
 Rollbacks can only go back to those 20 (RUNBOOK.md says so).
 
+## Site notifications (25 Nov 2026)
+Shoaib approved Banner B and Me B of the canvas "GameLake notifications" (https://claude.ai/artifact/QD61HqWhFW6iDjeLyGjx4r) and asked
+for Everyone / Registered players / Visitors. Admin › Community › Notifications (`admin/Notices.tsx`, perm `notices`, API
+`admin/notices*` in `server/notices.ts`, D1 `notices`): kind (news / new game / event / maintenance), words per language (English
+needed; others optional, the rest show English or nothing), a button to a game (its page in each language) or a site path, where (bell
+on Me and/or the corner card), who, from–to; Sent lists shown / closed / taps (visit acts nv/nc/nt, game "n<id>", real visits only),
+Edit, End now, Delete. Running ones go out in /api/config `notices` (`src/lib/noticeTypes.ts` checks them on both sides).
+Site: `NoticeWatch` (SiteShell, idle) puts `html[data-notice]` (orange dot on Me in the header and tab bar, `.meDot`) while one is new
+in the bell, and loads `NoticeFloat` (corner card bottom left, above the tab bar on phones) for the newest banner one: never on a game
+page, in full screen or on Me. Me's bell (`NoticeBell`, beside the gear) opens the list in a `Sheet`. State in `src/lib/noticeState.ts`:
+`gl-notice-closed` / `-seen` / `-shown`; closed ids also ride in the profile (`Profile.nc`), so they stay closed on every device.
+Words in `src/lib/noticeStrings.ts` (12 locales). Privacy page says all this in 12 languages.
+
 ## IndexNow (17 Nov 2026)
 No GitHub Actions any more (Shoaib's account ran out of its 3,000 monthly Actions minutes: the old `indexnow.yml` polled for every
 deploy, ~7 min a push). The tables Worker's cron (every 15 min) calls `indexNow` (`server/indexnow.ts`): a HEAD on the live sitemap,
@@ -3046,7 +3059,8 @@ promises and failed file loads to POST `/api/err` (≤8 per load, 20 with detail
 `site_errors`, grouped by level + game + message shape + file (kept 30 days, a fixed error that recurs reopens).
 D1 `settings` `games_off` (game ids → `GameOff` shows "Back soon" + three games, 11 locales; embeds untouched) and
 `debug_log` ({game|"*", until}: pages keep their last 30 steps and report warnings); both go out in `/api/config`.
-Game badges (25 Nov 2026, Shoaib): Admin › Health › Game badges gives any game a Playtest / Maintenance / Updating pill beside its
+Game badges (25 Nov 2026, Shoaib): Admin › Health › Games (one list: the Live switch and the Badge per game, filters All / Off /
+With a badge; Scheduled jobs beside it) gives any game a Playtest / Maintenance / Updating pill beside its
 name on cards and its page, or removes the Playtest that games.ts gives (D1 `settings` `game_tags`, `src/lib/gameTags.ts`, labels in
 12 languages; out in /api/config `tags`; `GameTagBadge` swaps to it once the config is in). The game stays playable.
 Registering sets the visible name to the username (`register` in functions/api; it used to keep the random guest name).
