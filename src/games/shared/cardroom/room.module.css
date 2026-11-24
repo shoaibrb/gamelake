@@ -237,6 +237,7 @@
   flex-wrap: nowrap !important;
 }
 .acts :global(button) {
+  justify-content: center;
   min-width: 44px !important;
   flex: none !important;
   min-height: 44px;
