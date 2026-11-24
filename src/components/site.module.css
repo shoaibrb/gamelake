@@ -807,12 +807,6 @@ span.navIcon {
 .player {
   position: relative;
 }
-/* a game in the old standard frame (a GameShell root without its own bar) keeps the round full-screen switch on its top edge:
-   leave it room. Only then: every game now draws its own bar, and keying this on "not own-frame" showed the switch (and the
-   gap) while a game was still arriving, then took it away (24 Nov 2026, Shoaib) */
-.player:not(.playerFull):not(.playerBar):has([data-gl-game]:not([data-hop-in])) {
-  padding-top: 24px;
-}
 /* full-screen switch, sitting on the player's top-right corner */
 .fullBtn {
   position: absolute;
@@ -830,11 +824,6 @@ span.navIcon {
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-}
-/* on the page the switch shows only for a standard-frame game (above): own-frame games (`hopInside`, Pool, Rooftop) and a
-   game still loading keep their own button, so nothing appears and then vanishes */
-.player:not(.playerFull):not(:has([data-gl-game]:not([data-hop-in]))) > .fullBtn {
-  display: none;
 }
 .fullBtn:active {
   transform: scale(0.92);

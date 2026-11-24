@@ -257,10 +257,14 @@ export function PlayerFrame({
           slot,
         )
       ) : (
-        <>
-          {fullBtn}
-          {app && full && appExtra}
-        </>
+        // on the page every game draws its own full-screen button in its bar (none uses the old round switch on the frame's edge
+        // any more, 24 Nov 2026): the frame's button is drawn only in full screen (or in the app, where it opens the library)
+        (full || app) && (
+          <>
+            {fullBtn}
+            {app && full && appExtra}
+          </>
+        )
       )}
       {children}
     </div>

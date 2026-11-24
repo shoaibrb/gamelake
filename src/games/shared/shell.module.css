@@ -1,5 +1,4 @@
 .root,
-.hop,
 .stage {
   /* hooks for the phone layout */
 }
@@ -590,15 +589,6 @@ a.endSponsor:focus-visible {
 :global(html.gl-full) .root > :first-child > :global([data-player-tools]:empty) {
   display: none;
 }
-/* the line with Hops, Teach me and the level: one slim row in full screen */
-:global(html.gl-full) .hop {
-  min-height: 40px;
-}
-:global(html.gl-full) .hop > :last-child {
-  flex-direction: row;
-  align-items: center;
-  margin-bottom: 0;
-}
 /* a phone on its side: like a phone held upright, the bar keeps the score and buttons; modes change outside
    full screen (the Android app keeps them, see below) */
 @media (orientation: landscape) and (max-height: 500px) {
@@ -754,9 +744,6 @@ a.endSponsor:focus-visible {
     border-width: 0;
     border-radius: 0;
   }
-  :global(html.gl-full) .hop {
-    min-height: 34px;
-  }
 }
 
 /* the game's own controls under the board (Undo, New game, pads, word lists): no box of their own... */
@@ -900,15 +887,6 @@ a.endSponsor:focus-visible {
 }
 :global(html.gl-full) .topSlim {
   display: flex;
-}
-.hopSlim {
-  padding-right: 104px;
-}
-:global(html.gl-full) .hopSlim {
-  padding-right: 0;
-}
-.hopSlim > :last-child {
-  margin-bottom: 0;
 }
 
 /* a game that draws Hops in its own HUD (`hopInside`): no row above the frame on the page; in the page's full screen

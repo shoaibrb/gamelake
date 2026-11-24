@@ -621,8 +621,13 @@ export function Ruckus({ locale }: { locale: Locale }) {
       window.visualViewport?.removeEventListener("resize", check);
     };
   }, []);
-  /** In and out of the player's full screen: its own button does it (Esc also leaves). */
+  /** In and out of the player's full screen: on the page the player has no button of its own (it asks for full screen);
+   *  in full screen its exit button does it (Esc also leaves). */
   const toggleFull = () => {
+    if (!document.documentElement.classList.contains("gl-full")) {
+      window.dispatchEvent(new Event("gl-want-full"));
+      return;
+    }
     const btn = document.querySelector<HTMLButtonElement>("[data-full-toggle]");
     if (btn) btn.click();
     else window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));

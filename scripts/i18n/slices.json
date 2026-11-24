@@ -307,9 +307,6 @@
   "src/games/shared/AudioMenu.tsx": [
    "NOTE"
   ],
-  "src/games/shared/HopFold.tsx": [
-   "LABELS"
-  ],
   "src/games/shared/IoControls.tsx": [
    "T"
   ],

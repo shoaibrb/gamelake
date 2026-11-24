@@ -34,8 +34,7 @@
   min-height: 0;
   padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
 }
-:global(html.gl-full) .look > :first-child,
-:global(html.gl-full) .look [data-hop-row] {
+:global(html.gl-full) .look > :first-child {
   display: none;
 }
 :global(html.gl-full) :global([data-player]):has(.look) {

@@ -1609,8 +1609,7 @@ button.slot {
    loses its navy padding, the stage its rounded corners, and the case files / lobby fill the height left under the bar.
    (While a case is played the stage is portalled over everything anyway: `.cover`.) */
 /* the frame's own row (with its exit button) goes away: the game's bar has sound, Hops and exit, and the row sat over it */
-:global(html.gl-full) .look > :first-child,
-:global(html.gl-full) .look [data-hop-row] {
+:global(html.gl-full) .look > :first-child {
   display: none;
 }
 :global(html.gl-full) :global([data-player]):has(.look) {

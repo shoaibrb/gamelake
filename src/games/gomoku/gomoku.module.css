@@ -462,9 +462,8 @@
   line-height: 1.35;
   color: #d9cdb6;
 }
-/* full screen: the frame's own bar and Hops' line go away, the game holds every button */
-:global(html.gl-full) .look > :first-child,
-:global(html.gl-full) .look [data-hop-row] {
+/* full screen: the frame's own bar goes away, the game holds every button */
+:global(html.gl-full) .look > :first-child {
   display: none;
 }
 /* edge to edge: the full-screen frame loses its navy padding and the stage its rounded corners; the desk fills the screen,

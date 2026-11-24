@@ -3,7 +3,7 @@
 import { useAudioSync } from "./useAudioSync";
 
 import { useSwipeDown } from "@/lib/useSwipeDown";
-import { TeachButton, type TeachControl } from "./TeachButton";
+import type { TeachControl } from "./TeachButton";
 import { SponsorChip, SponsorEndBrand } from "./SponsorMark";
 import { SceneBackdrop } from "./SceneBackdrop";
 import {
@@ -21,7 +21,6 @@ import ms from "../minesweeper/minesweeper.module.css";
 import { chrome } from "./gameStrings";
 import { dailyNumber } from "./dailies";
 import type { Mood } from "./Mascot";
-import { HopFace } from "./HopFace";
 import { CoachHelp, type CoachInfo } from "./Coach";
 import { lookOf, PeekBar, SeeBoardButton, useEndPeek } from "./EndPeek";
 import { ACH_EVENT } from "./achievements";
@@ -51,10 +50,8 @@ import { useGameId } from "./SponsorContext";
 import s from "./shell.module.css";
 import { ModeSeg } from "./ModeSeg";
 import { HopsBadge } from "@/components/HopsBadge";
-import { HopsBubble } from "./HopsBubble";
 import { RewardUnlock, newRewards } from "./RewardUnlock";
 import dynamic from "next/dynamic";
-import { HopHide, HopShow, useHopFold } from "./HopFold";
 import { HopChipContext } from "./HopChip";
 import { RoomFrame, roomCss, roomEnd, roomQuiet, roomStyle, type RoomSpec } from "./cardroom/RoomFrame";
 import { VelvetFrame, velvetFrameCss, type VelvetFrameSpec } from "./velvet/VelvetFrame";
@@ -242,7 +239,6 @@ export function GameShell(props: Props) {
   const [muted, setMutedState] = useState(false);
   const [music, setMusicState] = useState(false);
   useAudioSync(setMutedState, setMusicState);
-  const [phone, setPhone] = useState(false);
   // the game's own music instead of the old lake tune (games with a soundtrack of their own set it first, in their own effects);
   // declared before the effect that asks for music, so no lake bar ever starts
   useEffect(() => {
@@ -257,13 +253,8 @@ export function GameShell(props: Props) {
   useEffect(() => {
     setMutedState(isMuted());
     setMusicState(isMusicOn());
-    const mq = window.matchMedia("(max-width: 640px)");
-    setPhone(mq.matches);
-    const on = () => setPhone(mq.matches);
-    mq.addEventListener("change", on);
     if (!noMusic) requestMusic();
     return () => {
-      mq.removeEventListener("change", on);
       if (!noMusic) releaseMusic();
     };
   }, [noMusic]);
@@ -309,9 +300,6 @@ export function GameShell(props: Props) {
   const [peeking, setPeeking] = useEndPeek(p.end);
   // the bar that brings the results back wears the end card's colours (read just before it is put aside)
   const [peekLook, setPeekLook] = useState<CSSProperties>();
-
-  // full screen: Hops' line folds away for more room
-  const [hopOff, toggleHop] = useHopFold();
 
   // full screen: the game fills the space under the bar; if it's a little taller than the screen it is
   // shrunk to fit (never stretched), so nothing scrolls
@@ -607,14 +595,12 @@ export function GameShell(props: Props) {
       ref={rootRef}
       data-gl-game
       className={`${ms.root} ${s.root}${p.look ? ` ${p.look}` : ""}`}
-      data-hop-off={hopOff || undefined}
       data-hop-in={p.hopInside || undefined}
       style={p.lookStyle}
     >
       <div className={`${p.hideModes && !p.stats ? `${ms.top} ${s.topSlim}` : ms.top}${p.hopInside ? ` ${s.topIn}` : ""}`}>
         {p.hideModes ? <div ref={segRef} /> : <ModeSeg segRef={segRef} modes={p.modes} mode={p.mode} onMode={p.onMode} label={t.difficulty} />}
         <div className={ms.stats}>
-          {!p.hopInside && <HopShow locale={p.locale} onClick={toggleHop} />}
           <SponsorChip locale={p.locale} />
           {p.stats}
         </div>
@@ -623,24 +609,6 @@ export function GameShell(props: Props) {
         <span data-player-tools />
       </div>
 
-{!p.hopInside && (
-      <div className={`${ms.hopRow} ${s.hop}${p.hideModes && !p.stats ? ` ${s.hopSlim}` : ""}`} data-hop-row>
-        <HopFace mood={p.mood} size={phone ? 34 : 40} />
-        <HopsBubble text={p.quip} more={t.moreBtn} />
-        <div className={ms.playerStrip}>
-          {p.teach && <TeachButton label={t.teachBtn} teach={p.teach} />}
-          <span className={ms.levelPill}>
-            {t.level} <b>{lvl.level}</b>
-          </span>
-          <span className={ms.xpBar} aria-hidden="true">
-            <span
-              style={{ width: `${Math.round((lvl.into / lvl.need) * 100)}%` }}
-            />
-          </span>
-          <HopHide locale={p.locale} onClick={toggleHop} />
-        </div>
-      </div>
-      )}
 
       <div
         ref={p.stageRef}

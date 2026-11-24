@@ -1300,10 +1300,12 @@ thumbnails (`.thumb`, `.rowThumb` marked `data-thumb`) shimmer until their pictu
 load/error listener in <head>, sets `data-in`). 21 games render nothing on the server until the browser deals them (a seed, the saved
 level: 2048, the patience games, Mahjong, Word Guess, Crossword, the couples decks …): their placeholder carries `data-gl-wait`, so the
 loading card stays up over it instead of an empty dark box. A new game that has to wait for the browser returns
-`<div data-gl-wait="" style={{ minHeight }} />`, never a bare div. While the card is up and no game root (`data-gl-game`) is on the page,
-the player's round full-screen switch and its 24 px top room are hidden.
-Since 24 Nov 2026 (Shoaib: games showed the old round switch, then swapped in their own bar) that switch and its room show ONLY
-beside a standard-frame game root (`[data-gl-game]:not([data-hop-in])`, site.module.css), so nothing flashes while a game arrives.
+`<div data-gl-wait="" style={{ minHeight }} />`, never a bare div.
+The old standard frame is gone (24 Nov 2026, Shoaib: games showed the old round switch, then swapped in their own bar; every
+GameShell call passes `room`, `velvet` or `hopInside`): PlayerFrame draws its own button only in full screen (the exit, in the
+game's `data-player-tools` slot or fixed top right) and in the app; on the page only a `data-page-tools` slot (Rooftop) gets one.
+A game asks for full screen with `gl-want-full` (Ruckus's own button does), never by clicking `[data-full-toggle]` on the page.
+GameShell's old Hops line (Hops, level, XP bar) and `HopFold` were deleted with it.
 
 ## Hard rule: loading you can see, for every game (Shoaib, 23 Nov 2026)
 Until the whole game is on the player's device they see it loading; nothing ever looks ready while taps go nowhere, and nothing pops
@@ -1467,9 +1469,7 @@ A new portrait game goes in
 `UPRIGHT`; games that also play well sideways (card tables, Mahjong, Jigsaw, racers, Mini Golf) stay out.
 
 ## Full screen
-Hops' line (Hops, Teach me, level) folds away in full screen for every game (`HopFold.tsx`: hide button at the end of the line, a Hops
-button in the bar brings it back; remembered as `gl-hop-off`, folded by default on a phone on its side). Frames mark it with
-`data-hop-off` on the root and `data-hop-row` on the line (GameShell, Minesweeper, Sudoku, Word Search do). On a phone on its side the bar,
+On a phone on its side the bar,
 gaps and lake frame are thin and games may shrink to 0.48 before the view scrolls.
 The shell's full screen adds `gl-full` to `<html>`. A game that sizes its own board should watch that class (MutationObserver +
 the `gl-relayout` event) and grow the board to the space left (Air Hockey: reserve = top offset + 64 px, larger size caps), so

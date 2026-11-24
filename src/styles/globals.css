@@ -234,10 +234,6 @@ body::before {
   pointer-events: none;
 }
 
-/* full screen: Hops' line folded away (src/games/shared/HopFold.tsx) */
-html.gl-full [data-hop-off] [data-hop-row] {
-  display: none !important;
-}
 /* a game is in full screen: the page under it doesn't scroll */
 html.gl-full,
 html.gl-full body {
