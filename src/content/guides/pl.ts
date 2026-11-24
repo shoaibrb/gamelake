@@ -1185,7 +1185,7 @@ const pl: GuideSet = {
     },
     heartstring: {
       intro:
-        "Heartstring to darmowa platformówka w kooperacji dla dwojga, prosto w przeglądarce. Rosę i Blu, dwa małe duszki-lampiony, łączy jedna świecąca nitka, a każdy dach kończy się dopiero wtedy, gdy oboje dojdziecie do drzwi z lampionem. Grajcie na jednej klawiaturze (WASD i strzałki), na jednym telefonie z przyciskami dla każdego albo online na dwóch telefonach z linkiem. Dwanaście ręcznie zrobionych poziomów, bez pobierania.",
+        "Heartstring to darmowa platformówka w kooperacji dla dwojga, prosto w przeglądarce. Rosę i Blu, dwa małe duszki-lampiony, łączy jedna świecąca nitka, a każdy dach kończy się dopiero wtedy, gdy oboje dojdziecie do drzwi z lampionem. Grajcie na jednej klawiaturze (WASD i strzałki), na jednym telefonie z przyciskami dla każdego albo online na dwóch telefonach z linkiem. 48 ręcznie zrobionych poziomów w czterech światach (Dachy z lampionami, Wieża zegarowa, Śnieżna przełęcz i Noc festynu), bez pobierania.",
       howTo: [
         "Rosa chodzi klawiszami A i D, skacze W i ciągnie S. Blu używa strzałek. Na telefonie każde z was bierze jedną stronę ekranu.",
         "Nitka jest krótka: gdy się napina, zatrzymuje was, a kto stoi na twardym gruncie, trzyma tego w powietrzu.",
@@ -1202,6 +1202,7 @@ const pl: GuideSet = {
         ["Czy możemy grać na dwóch telefonach?", "Tak. Wybierz Online, załóż stół i wyślij partnerowi link: każde gra na swoim telefonie."],
         ["Czy dwie osoby mogą grać na jednym telefonie?", "Tak. W trybie Dwoje graczy każde ma swoje przyciski po swojej stronie ekranu: chodzenie, skok i ciągnięcie."],
         ["Jak zdobyć trzy gwiazdki?", "Zbierzcie wszystkie trzy gwiazdki z poziomu, zanim oboje wejdziecie do drzwi. Do niektórych dociera tylko Rosa albo tylko Blu."],
+        ["Co nowego w Nocy festynu?", "Balony, które wyrzucają cię w górę (trzymaj Skok przy lądowaniu, żeby odbić się wyżej), papierowe lampiony, które na kilka sekund zapalają mosty, i haki: trzymaj Ciągnij w powietrzu, żeby się złapać, a partner przeleci pod tobą."],
       ],
     },
     thisorthat: {

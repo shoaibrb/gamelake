@@ -1188,7 +1188,7 @@ const en: GuideSet = {
     },
     heartstring: {
       intro:
-        "Heartstring is a free co-op platformer for two, right in your browser. Rosa and Blu, two little lantern spirits, are tied together by one glowing string, and every rooftop only opens when you both reach the lantern door. Play on one keyboard (WASD and the arrows), on one phone with a pad set each, or online on two phones with an invite link. Twelve hand-made levels, no download.",
+        "Heartstring is a free co-op platformer for two, right in your browser. Rosa and Blu, two little lantern spirits, are tied together by one glowing string, and every rooftop only opens when you both reach the lantern door. Play on one keyboard (WASD and the arrows), on one phone with a pad set each, or online on two phones with an invite link. 48 hand-made levels in four worlds (Lantern Rooftops, Clockwork Tower, Snowy Pass and Festival Night), no download.",
       howTo: [
         "Rosa moves with A and D, jumps with W and pulls with S. Blu uses the arrow keys. On a phone, each of you takes one side of the screen.",
         "The string is short: when it is tight, it holds you back, and whoever stands on firm ground holds the one in the air.",
@@ -1205,6 +1205,7 @@ const en: GuideSet = {
         ["Can we play on two phones?", "Yes. Pick Online, create a table and send your partner the link: each of you plays on your own phone."],
         ["Can two people play on one phone?", "Yes. In Two players each of you gets a set of buttons on your own side of the screen: move, jump and pull."],
         ["How do I get three stars?", "Collect all three stars in a level before you both step into the door. Some stars sit where only Rosa or only Blu can reach."],
+        ["What's new in Festival Night?", "Balloons that bounce you up (hold Jump as you land for a higher bounce), paper lanterns that light the lantern bridges for a few seconds, and hooks: hold Pull in the air to hang on, then your partner can swing across under you."],
       ],
     },
     thisorthat: {

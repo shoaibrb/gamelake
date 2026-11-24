@@ -1184,7 +1184,7 @@ const sv: GuideSet = {
     },
     heartstring: {
       intro:
-        "Heartstring är ett gratis samarbetsspel för två i webbläsaren, ett plattformsspel där ni hjälps åt. Rosa och Blu, två små lyktandar, hålls ihop av ett enda glödande snöre, och varje hustak öppnas först när ni båda tagit er till lyktdörren. Spela på samma tangentbord (WASD och piltangenterna), på samma mobil med varsin knappsats, eller online på två mobiler med en inbjudningslänk. Tolv handgjorda banor, ingen nedladdning.",
+        "Heartstring är ett gratis samarbetsspel för två i webbläsaren, ett plattformsspel där ni hjälps åt. Rosa och Blu, två små lyktandar, hålls ihop av ett enda glödande snöre, och varje hustak öppnas först när ni båda tagit er till lyktdörren. Spela på samma tangentbord (WASD och piltangenterna), på samma mobil med varsin knappsats, eller online på två mobiler med en inbjudningslänk. 48 handgjorda banor i fyra världar (Lyktornas hustak, Urverkstornet, Snöpasset och Festnatt), ingen nedladdning.",
       howTo: [
         "Rosa går med A och D, hoppar med W och drar med S. Blu använder piltangenterna. På mobil tar ni var sin sida av skärmen.",
         "Snöret är kort: när det är spänt håller det dig tillbaka, och den som står på fast mark håller kvar den som hänger i luften.",
@@ -1201,6 +1201,7 @@ const sv: GuideSet = {
         ["Kan vi spela på två mobiler?", "Ja. Välj Online, skapa ett bord och skicka länken till din kompis: ni spelar på var sin mobil."],
         ["Kan två personer spela på en mobil?", "Ja. I Två spelare får ni var sin uppsättning knappar på er egen sida av skärmen: gå, hoppa och dra."],
         ["Hur får jag tre stjärnor?", "Samla alla tre stjärnorna på en bana innan ni båda går in genom dörren. Vissa stjärnor ligger där bara Rosa eller bara Blu kommer åt."],
+        ["Vad är nytt i Festnatt?", "Ballonger som kastar upp dig (håll in Hoppa när du landar för ett högre studs), papperslyktor som tänder lyktbroarna i några sekunder och krokar: håll in Dra i luften för att hänga kvar, så kan din partner svinga över under dig."],
       ],
     },
     thisorthat: {

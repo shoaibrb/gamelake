@@ -1843,7 +1843,19 @@ stand lifts you on top) and Snowy Pass (`i` ice: slow to start and stop; `~` thi
 back on a restart, `Game.crack`). Look per world (`Level.world`): brass plates, a big clock face and turning gears (`drawBack`) / blue rock
 with snow caps, peaks, pines, northern lights and falling snow. Reeling also lifts a partner hanging just below the edge. Check with
 `W=2 npx tsx /home/claude/tools/hs/sim2.ts` and `W=3 …` (plans in `plans23.ts`); all 36 levels and all their stars must pass (World 1 still
-`sim.ts`). Online: `LEVEL_COUNT` 36, the table's level option offers 1–12 plus 13 and 25 (the first of World 2 and 3).
+`sim.ts`). Online: `LEVEL_COUNT` 48, the table's level option offers 1–12 plus 13, 25 and 37 (the first of World 2, 3 and 4).
+World 4 "Festival Night" (24 Nov 2026, Shoaib approved the mockup https://claude.ai/artifact/2pqTR8HYXCCJvuWLrnctiz): 12 levels (WORLD4,
+`Level.world` 3). Tiles: `o` balloon (solid; landing throws you up `BALLOON` ~3 tiles, `BALLOON_HI` ~4½ when Jump is held as you land),
+`l` paper lantern (touch = every `=` lantern bridge solid for `LIT` 4 s, `Game.lit`, ring on the lantern), `h` hook (Pull in the air
+next to it catches it, `Body.hang`; a hanging lantern holds the string like ground and never moves for it; Pull again after letting go
+of it reels (`hangArm`); Jump lets go (`hangLock` until Pull is released)). Online the hook travels in `Pose.h` (`hookCode`/`hookOf` in
+live.ts) so the partner hangs on both screens. Worlds 1–3 are unchanged: a random-input replay through the old and new engine matched
+over 500K steps. Look (draw.ts `festSky`, `festBack`: plum night, pagoda, stall roofs, lantern strings, rising sky lanterns, fireworks;
+lacquered boards with a red and gold trim). The level design rule learned: the string is 5.2 tiles, so every climb or swing must keep
+the partner within it (hook hang centre ≈ ledge top − 3, landing ledge ≈ hang centre + 4 and ~2.2 to the side, balloon gaps 3–4).
+Levels are written by a grid builder (specs.py + l<n>.json) and proven by a plan sim (plan.ts helpers, w4.ts plans, check.ts: 12/12, every
+star, no deaths); the tools are saved in the project doc `claude/heartstring-world4-tools.md`. Browser check: the plan's key states
+replayed in the page (Festival Gate, Hang On) reach the end card with three stars. Level ids must be unique across worlds (W2 has `swing`).
 Online (16 Nov 2026, invite only, `live.ts` + plugin `tables/src/plugins/heartstring.ts`, option `level` = first level, names via
 `couplePackNames` hs_*): each browser runs the whole level with `Game.only` = its own lantern (only that one is judged for spikes and
 stars) and reports it 15×/s (pose, input bits so the partner's pull and jumps replay, spike count, star mask, in the door); the partner is

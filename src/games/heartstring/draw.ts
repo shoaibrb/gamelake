@@ -3,7 +3,7 @@
  * lanterns, brown stone roofs, glowing pink and blue blocks, and two little lantern spirits tied by a glowing
  * string. Everything is drawn from the level and the engine's own numbers, so what you see is what you touch.
  */
-import { BELT, CLOCK, H, ROPE, THIN, clockPhase, tension, tileOf, W, type Game, type Level } from "./engine";
+import { BELT, CLOCK, H, LIT, ROPE, THIN, clockPhase, tension, tileOf, W, type Game, type Level } from "./engine";
 
 export const ROSA = { core: "#ff6f99", glow: "#ffd1de", deep: "#c23a66" };
 export const BLU = { core: "#4f9bff", glow: "#d7ecff", deep: "#2a5fc0" };
@@ -54,6 +54,7 @@ function rand(seed: number) {
 export function drawSky(c: CanvasRenderingContext2D, w: number, h: number, seed: number, world = 0) {
   if (world === 1) return clockSky(c, w, h, seed);
   if (world === 2) return snowSky(c, w, h, seed);
+  if (world === 3) return festSky(c, w, h, seed);
   roofSky(c, w, h, seed);
 }
 
@@ -206,6 +207,149 @@ function snowSky(c: CanvasRenderingContext2D, w: number, h: number, seed: number
   }
 }
 
+/** World 4, Festival Night: a deep plum night over a festival hill, a pagoda and stall roofs, a warm haze below. */
+function festSky(c: CanvasRenderingContext2D, w: number, h: number, seed: number) {
+  const g = c.createLinearGradient(0, 0, 0, h);
+  g.addColorStop(0, "#0b0a24");
+  g.addColorStop(0.4, "#1d1340");
+  g.addColorStop(0.72, "#4a1f4e");
+  g.addColorStop(0.9, "#8a3a48");
+  g.addColorStop(1, "#c4683e");
+  c.fillStyle = g;
+  c.fillRect(0, 0, w, h);
+  const r = rand(seed + 41);
+  for (let i = 0; i < 90; i++) {
+    c.globalAlpha = 0.2 + r() * 0.6;
+    c.fillStyle = r() < 0.2 ? "#ffd9a8" : "#ffffff";
+    const s = r() < 0.12 ? 2 : 1.1;
+    c.fillRect(r() * w, r() * h * 0.5, s, s);
+  }
+  c.globalAlpha = 1;
+  const m = Math.min(w, h);
+  // a thin crescent low on the left
+  const mx = w * 0.09;
+  const my = h * 0.4;
+  const mr = m * 0.05;
+  c.fillStyle = "#ffe9c4";
+  c.beginPath();
+  c.arc(mx, my, mr, 0, Math.PI * 2);
+  c.fill();
+  c.fillStyle = "#14102f";
+  c.beginPath();
+  c.arc(mx + mr * 0.42, my - mr * 0.18, mr * 0.92, 0, Math.PI * 2);
+  c.fill();
+  // far hill with a pagoda and a row of stall roofs
+  c.fillStyle = "#2a1638";
+  c.beginPath();
+  c.moveTo(0, h);
+  for (let i = 0; i <= 24; i++) c.lineTo((i / 24) * w, h * (0.62 - Math.sin((i / 24) * Math.PI * 1.3 + 0.4) * 0.06));
+  c.lineTo(w, h);
+  c.closePath();
+  c.fill();
+  const px = w * 0.72;
+  const base = h * 0.6;
+  const pw = m * 0.16;
+  c.fillStyle = "#241230";
+  for (let k = 0; k < 5; k++) {
+    const yy = base - k * pw * 0.42;
+    const ww = pw * (1 - k * 0.14);
+    c.fillRect(px - ww * 0.32, yy - pw * 0.3, ww * 0.64, pw * 0.3);
+    c.beginPath();
+    c.moveTo(px - ww * 0.62, yy - pw * 0.26);
+    c.quadraticCurveTo(px - ww * 0.3, yy - pw * 0.34, px, yy - pw * 0.48);
+    c.quadraticCurveTo(px + ww * 0.3, yy - pw * 0.34, px + ww * 0.62, yy - pw * 0.26);
+    c.closePath();
+    c.fill();
+    c.fillStyle = "rgba(255,190,110,0.7)";
+    c.fillRect(px - ww * 0.08, yy - pw * 0.22, ww * 0.16, pw * 0.14);
+    c.fillStyle = "#241230";
+  }
+  c.fillRect(px - 1, base - pw * 2.5, 2, pw * 0.4);
+  // stall roofs along the near ridge, each with a lit front
+  let x = -10;
+  while (x < w + 10) {
+    const sw = (0.07 + r() * 0.06) * w;
+    const top = h * (0.74 + r() * 0.05);
+    c.fillStyle = "#1c0f28";
+    c.fillRect(x, top, sw, h - top);
+    c.fillStyle = r() < 0.5 ? "#5a1f2e" : "#3a2048";
+    c.beginPath();
+    c.moveTo(x - sw * 0.06, top + sw * 0.06);
+    c.lineTo(x + sw / 2, top - sw * 0.22);
+    c.lineTo(x + sw * 1.06, top + sw * 0.06);
+    c.closePath();
+    c.fill();
+    const glow = c.createLinearGradient(0, top + sw * 0.1, 0, top + sw * 0.5);
+    glow.addColorStop(0, "rgba(255,170,90,0.55)");
+    glow.addColorStop(1, "rgba(255,170,90,0)");
+    c.fillStyle = glow;
+    c.fillRect(x + sw * 0.12, top + sw * 0.1, sw * 0.76, sw * 0.4);
+    x += sw + r() * w * 0.02;
+  }
+  // a warm haze where the festival is
+  const hz = c.createLinearGradient(0, h * 0.7, 0, h);
+  hz.addColorStop(0, "rgba(255,150,80,0)");
+  hz.addColorStop(1, "rgba(255,150,80,0.25)");
+  c.fillStyle = hz;
+  c.fillRect(0, h * 0.7, w, h * 0.3);
+  // two strings of round festival lanterns, red and gold, criss-crossing high up
+  for (let k = 0; k < 2; k++) {
+    const y0 = h * (0.08 + k * 0.1);
+    const yEnd = h * (0.22 - k * 0.1);
+    const sag = h * 0.08;
+    const at = (u: number) => y0 + (yEnd - y0) * u + Math.sin(u * Math.PI) * sag;
+    c.strokeStyle = "rgba(20,8,20,0.7)";
+    c.lineWidth = 1.2;
+    c.beginPath();
+    for (let i = 0; i <= 40; i++) (i ? c.lineTo : c.moveTo).call(c, (i / 40) * w, at(i / 40));
+    c.stroke();
+    const n = Math.max(6, Math.round(w / 110));
+    for (let i = 1; i < n; i++) {
+      const u = (i + k * 0.5) / n;
+      const lx = u * w;
+      const ly = at(u);
+      const lr = Math.max(5, m * 0.016);
+      const col = (i + k) % 3 === 0 ? ["#ffd36b", "#c98a1e"] : ["#ff5a4e", "#a3202a"];
+      const gl = c.createRadialGradient(lx, ly + lr * 1.2, 0, lx, ly + lr * 1.2, lr * 4.5);
+      gl.addColorStop(0, "rgba(255,140,80,0.35)");
+      gl.addColorStop(1, "rgba(255,140,80,0)");
+      c.fillStyle = gl;
+      c.fillRect(lx - lr * 4.5, ly - lr * 3.3, lr * 9, lr * 9);
+      paperLantern(c, lx, ly + lr * 1.3, lr, col[0], col[1], 1);
+    }
+  }
+}
+
+/** A round paper lantern: ribbed body, dark caps, a tassel. glow 0..1 lights it from inside. */
+function paperLantern(c: CanvasRenderingContext2D, x: number, y: number, r: number, light: string, deep: string, glow: number) {
+  const rx = r * 1.05;
+  const ry = r;
+  const g = c.createRadialGradient(x - rx * 0.25, y - ry * 0.3, ry * 0.1, x, y, ry * 1.1);
+  g.addColorStop(0, glow > 0.5 ? "#fff1c8" : light);
+  g.addColorStop(0.5, light);
+  g.addColorStop(1, deep);
+  c.fillStyle = g;
+  c.beginPath();
+  c.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
+  c.fill();
+  c.strokeStyle = "rgba(60,10,10,0.35)";
+  c.lineWidth = Math.max(0.8, r * 0.08);
+  for (const f of [-0.55, 0, 0.55]) {
+    c.beginPath();
+    c.ellipse(x + f * rx * 0.25, y, rx * (1 - Math.abs(f) * 0.75), ry * 0.98, 0, 0, Math.PI * 2);
+    c.stroke();
+  }
+  c.fillStyle = "#2a1020";
+  c.fillRect(x - rx * 0.45, y - ry - r * 0.18, rx * 0.9, r * 0.24);
+  c.fillRect(x - rx * 0.45, y + ry - r * 0.06, rx * 0.9, r * 0.24);
+  c.strokeStyle = deep;
+  c.lineWidth = Math.max(1, r * 0.12);
+  c.beginPath();
+  c.moveTo(x, y + ry + r * 0.18);
+  c.lineTo(x, y + ry + r * 0.7);
+  c.stroke();
+}
+
 /** Lantern Rooftops: the sky, moon, far roofs and lantern strings. */
 function roofSky(c: CanvasRenderingContext2D, w: number, h: number, seed: number) {
   const g = c.createLinearGradient(0, 0, 0, h);
@@ -314,6 +458,7 @@ function roofSky(c: CanvasRenderingContext2D, w: number, h: number, seed: number
 
 /** Things that move in the backdrop: turning gears in the tower. Drawn over the cached sky, under the level. */
 export function drawBack(c: CanvasRenderingContext2D, world: number, w: number, h: number, now: number) {
+  if (world === 3) return festBack(c, w, h, now);
   if (world !== 1) return;
   const m = Math.min(w, h);
   const gears: [number, number, number, number][] = [
@@ -322,6 +467,55 @@ export function drawBack(c: CanvasRenderingContext2D, world: number, w: number, 
     [w * 0.92, h * 0.78, m * 0.18, 0.8],
   ];
   for (const [gx, gy, R, sp] of gears) gear(c, gx, gy, R, (now / 4000) * sp, "rgba(120,80,40,0.28)");
+}
+
+/** Festival Night: sky lanterns drifting up and a soft firework now and then, far behind the level. */
+function festBack(c: CanvasRenderingContext2D, w: number, h: number, now: number) {
+  const m = Math.min(w, h);
+  const s = now / 1000;
+  for (let i = 0; i < 9; i++) {
+    const period = 22 + (i % 4) * 5;
+    const u = ((s / period + i * 0.137) % 1 + 1) % 1;
+    const x = (((i * 0.31 + 0.07) % 1) * w) + Math.sin(s * 0.5 + i) * m * 0.02 + u * w * 0.05;
+    const y = h * (0.95 - u * 0.95);
+    const r = m * (0.008 + (i % 3) * 0.003) * (1 - u * 0.4);
+    c.globalAlpha = Math.min(1, (1 - u) * 2.2) * 0.85;
+    const gl = c.createRadialGradient(x, y, 0, x, y, r * 4);
+    gl.addColorStop(0, "rgba(255,170,90,0.45)");
+    gl.addColorStop(1, "rgba(255,170,90,0)");
+    c.fillStyle = gl;
+    c.fillRect(x - r * 4, y - r * 4, r * 8, r * 8);
+    c.fillStyle = "#ffc27a";
+    rr(c, x - r, y - r * 1.3, r * 2, r * 2.6, r * 0.5);
+    c.fill();
+    c.fillStyle = "#fff0c8";
+    c.fillRect(x - r * 0.35, y + r * 0.6, r * 0.7, r * 0.5);
+  }
+  c.globalAlpha = 1;
+  // fireworks: one burst every few seconds, it blooms and fades
+  const every = 3.4;
+  for (let k = 0; k < 2; k++) {
+    const n = Math.floor(s / every - k * 0.5);
+    const into = s / every - k * 0.5 - n;
+    if (into > 0.6) continue;
+    const r0 = rand(n * 7 + k * 31 + 3);
+    const fx = w * (0.15 + r0() * 0.7);
+    const fy = h * (0.12 + r0() * 0.25);
+    const R = m * (0.07 + r0() * 0.06) * Math.min(1, into * 4);
+    const col = ["255,120,150", "255,210,110", "140,200,255", "190,150,255"][Math.floor(r0() * 4)];
+    c.globalAlpha = Math.max(0, 1 - into / 0.6) * 0.8;
+    c.fillStyle = `rgb(${col})`;
+    const rays = 18;
+    for (let q = 0; q < rays; q++) {
+      const a = (q / rays) * Math.PI * 2;
+      for (const f of [0.55, 0.8, 1]) {
+        c.beginPath();
+        c.arc(fx + Math.cos(a) * R * f, fy + Math.sin(a) * R * f + into * m * 0.03 * f, Math.max(1, m * 0.0035 * (1.2 - f * 0.5)), 0, Math.PI * 2);
+        c.fill();
+      }
+    }
+  }
+  c.globalAlpha = 1;
 }
 
 function gear(c: CanvasRenderingContext2D, x: number, y: number, R: number, a: number, col: string) {
@@ -412,6 +606,41 @@ export function drawStatic(c: CanvasRenderingContext2D, lv: Level, t: number) {
           c.fillStyle = "rgba(10,15,40,0.25)";
           c.fillRect(px, py, Math.max(1, t * 0.08), t);
         }
+      } else if (ch === "#" && lv.world === 3) {
+        // dark lacquered festival boards, a red and gold trim on every top edge
+        const top = !solidAt(lv, x, y - 1);
+        c.fillStyle = (x + y) % 2 ? "#3a1f2e" : "#361c2b";
+        c.fillRect(px, py, t + 0.5, t + 0.5);
+        c.fillStyle = "rgba(0,0,0,0.22)";
+        c.fillRect(px, py + t * 0.33, t + 0.5, Math.max(1, t * 0.04));
+        c.fillRect(px, py + t * 0.66, t + 0.5, Math.max(1, t * 0.04));
+        c.fillRect(px + ((x * 5 + y * 3) % 3) * t * 0.33 + t * 0.12, py, Math.max(1, t * 0.04), t * 0.33);
+        if (top) {
+          c.fillStyle = "#b8282e";
+          c.fillRect(px, py, t + 0.5, t * 0.24);
+          c.fillStyle = "#e7b04a";
+          c.fillRect(px, py + t * 0.24, t + 0.5, Math.max(1, t * 0.06));
+          c.fillStyle = "rgba(255,220,170,0.35)";
+          c.fillRect(px, py, t + 0.5, Math.max(1, t * 0.05));
+          // a small gold tassel hangs under every other trim
+          if (x % 2 === 0) {
+            c.fillStyle = "#e7b04a";
+            c.beginPath();
+            c.moveTo(px + t * 0.44, py + t * 0.3);
+            c.lineTo(px + t * 0.56, py + t * 0.3);
+            c.lineTo(px + t * 0.5, py + t * 0.48);
+            c.closePath();
+            c.fill();
+          }
+        }
+        if (!solidAt(lv, x - 1, y)) {
+          c.fillStyle = "rgba(0,0,0,0.28)";
+          c.fillRect(px, py, Math.max(1, t * 0.08), t);
+        }
+        if (!solidAt(lv, x + 1, y)) {
+          c.fillStyle = "rgba(255,170,110,0.12)";
+          c.fillRect(px + t - Math.max(1, t * 0.08), py, Math.max(1, t * 0.08), t);
+        }
       } else if (ch === "i") {
         // ice: clear blue with a white shine
         const gr = c.createLinearGradient(0, py, 0, py + t);
@@ -466,8 +695,8 @@ export function drawStatic(c: CanvasRenderingContext2D, lv: Level, t: number) {
         for (let k = 0; k < 3; k++) {
           const sx = px + (k * t) / 3;
           const g = c.createLinearGradient(0, py + t * 0.3, 0, py + t);
-          g.addColorStop(0, lv.world === 2 ? "#f2fbff" : lv.world === 1 ? "#e8edf2" : "#d9c7d2");
-          g.addColorStop(1, lv.world === 2 ? "#7fb8e6" : lv.world === 1 ? "#5a6470" : "#5e4a5c");
+          g.addColorStop(0, lv.world === 3 ? "#ffe1a8" : lv.world === 2 ? "#f2fbff" : lv.world === 1 ? "#e8edf2" : "#d9c7d2");
+          g.addColorStop(1, lv.world === 3 ? "#8a5a2a" : lv.world === 2 ? "#7fb8e6" : lv.world === 1 ? "#5a6470" : "#5e4a5c");
           c.fillStyle = g;
           c.beginPath();
           c.moveTo(sx + t * 0.02, py + t * 0.85);
@@ -736,6 +965,133 @@ export function drawLive(c: CanvasRenderingContext2D, g: Game, v: View, now: num
         }
       }
   }
+  // World 4 tiles: balloons, paper lanterns, lantern bridges, hooks
+  if (lv.world === 3) {
+    const lit = g.lit / LIT;
+    for (let y = 0; y < lv.h; y++)
+      for (let x = 0; x < lv.w; x++) {
+        const ch = lv.rows[y][x];
+        const px = x * t;
+        const py = y * t;
+        if (ch === "o") {
+          // a festival balloon tied down by its string; squashed for a moment after a bounce
+          const near = g.p.some((b) => Math.abs(b.x + W / 2 - (x + 0.5)) < 0.9 && b.vy < -10 && b.y + H > y - 2);
+          const sq = near ? 0.78 : 1;
+          const bob = Math.sin(now / 520 + x) * t * 0.03;
+          const bx = px + t / 2;
+          const by = py + t * (0.52 + (1 - sq) * 0.2) + bob;
+          const rx = t * 0.5 * (2 - sq);
+          const ry = t * 0.48 * sq;
+          const col = x % 2 ? ["#ff8a6b", "#e23b3b", "#8e1a26"] : ["#ffe08a", "#f2a531", "#a25e10"];
+          const gr = c.createRadialGradient(bx - rx * 0.35, by - ry * 0.4, ry * 0.05, bx, by, ry * 1.1);
+          gr.addColorStop(0, col[0]);
+          gr.addColorStop(0.55, col[1]);
+          gr.addColorStop(1, col[2]);
+          c.fillStyle = gr;
+          c.beginPath();
+          c.ellipse(bx, by, rx, ry, 0, 0, Math.PI * 2);
+          c.fill();
+          c.fillStyle = "rgba(255,255,255,0.55)";
+          c.beginPath();
+          c.ellipse(bx - rx * 0.4, by - ry * 0.45, rx * 0.16, ry * 0.1, -0.6, 0, Math.PI * 2);
+          c.fill();
+          c.fillStyle = col[2];
+          c.beginPath();
+          c.moveTo(bx - t * 0.07, by + ry + t * 0.06);
+          c.lineTo(bx + t * 0.07, by + ry + t * 0.06);
+          c.lineTo(bx, by + ry - t * 0.02);
+          c.closePath();
+          c.fill();
+        } else if (ch === "l") {
+          // a paper lantern on a short post: dim until touched, then it glows and its ring runs down
+          const on = lit > 0;
+          c.fillStyle = "#2a1424";
+          c.fillRect(px + t * 0.46, py + t * 0.62, t * 0.08, t * 0.38);
+          c.fillRect(px + t * 0.3, py + t * 0.94, t * 0.4, t * 0.06);
+          const cxx = px + t / 2;
+          const cyy = py + t * 0.36;
+          if (on) {
+            const gl = c.createRadialGradient(cxx, cyy, 0, cxx, cyy, t * 2.2);
+            gl.addColorStop(0, `rgba(255,190,100,${0.55 * Math.max(0.4, lit)})`);
+            gl.addColorStop(1, "rgba(255,190,100,0)");
+            c.fillStyle = gl;
+            c.fillRect(cxx - t * 2.2, cyy - t * 2.2, t * 4.4, t * 4.4);
+          }
+          paperLantern(c, cxx, cyy, t * 0.28, on ? "#ffb24a" : "#8a4a52", on ? "#e0502e" : "#4a2232", on ? 1 : 0);
+          if (on) {
+            const warn = lit < 0.3 && Math.floor(now / 140) % 2 === 0;
+            c.strokeStyle = warn ? "#ff5f6d" : "#fff0c8";
+            c.lineWidth = Math.max(1.5, t * 0.07);
+            c.beginPath();
+            c.arc(cxx, cyy, t * 0.44, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * lit);
+            c.stroke();
+          }
+        } else if (ch === "=") {
+          // a lantern bridge: a plank with little lights, solid and glowing only while the lanterns are lit
+          if (lit > 0) {
+            const fade = lit < 0.3 && Math.floor(now / 140) % 2 === 0 ? 0.6 : 1;
+            c.globalAlpha = fade;
+            const gr = c.createLinearGradient(0, py, 0, py + t * 0.45);
+            gr.addColorStop(0, "#ffe7b0");
+            gr.addColorStop(1, "#e08a3a");
+            c.fillStyle = gr;
+            rr(c, px + 1, py + 1, t - 2, t * 0.42, t * 0.1);
+            c.fill();
+            c.fillStyle = "rgba(255,190,100,0.25)";
+            c.fillRect(px, py - t * 0.3, t, t * 0.3);
+            c.fillStyle = "#fffbe8";
+            for (const f of [0.25, 0.75]) {
+              c.beginPath();
+              c.arc(px + t * f, py + t * 0.22, t * 0.06, 0, Math.PI * 2);
+              c.fill();
+            }
+            c.globalAlpha = 1;
+          } else {
+            c.strokeStyle = "rgba(255,190,110,0.45)";
+            c.setLineDash([t * 0.1, t * 0.1]);
+            c.lineWidth = Math.max(1, t * 0.05);
+            rr(c, px + 2, py + 2, t - 4, t * 0.38, t * 0.1);
+            c.stroke();
+            c.setLineDash([]);
+            c.fillStyle = "rgba(255,190,110,0.3)";
+            for (const f of [0.25, 0.75]) {
+              c.beginPath();
+              c.arc(px + t * f, py + t * 0.21, t * 0.05, 0, Math.PI * 2);
+              c.fill();
+            }
+          }
+        } else if (ch === "h") {
+          // a brass hook on a short chain from above; it shines while someone hangs on it
+          const used = g.p.some((b) => b.hang && b.hang[0] === x && b.hang[1] === y);
+          c.strokeStyle = "#6a4a2a";
+          c.lineWidth = Math.max(1, t * 0.05);
+          for (let q = 0; q < 2; q++) {
+            c.beginPath();
+            c.ellipse(px + t / 2, py + t * (0.04 + q * 0.1), t * 0.045, t * 0.065, 0, 0, Math.PI * 2);
+            c.stroke();
+          }
+          const cxx = px + t / 2;
+          const cyy = py + t * 0.5;
+          if (used) {
+            const gl = c.createRadialGradient(cxx, cyy, 0, cxx, cyy, t * 0.9);
+            gl.addColorStop(0, "rgba(255,220,140,0.5)");
+            gl.addColorStop(1, "rgba(255,220,140,0)");
+            c.fillStyle = gl;
+            c.fillRect(cxx - t, cyy - t, t * 2, t * 2);
+          }
+          c.strokeStyle = used ? "#ffe39a" : "#d9a64a";
+          c.lineWidth = Math.max(2.5, t * 0.13);
+          c.beginPath();
+          c.arc(cxx, cyy, t * 0.3, 0, Math.PI * 2);
+          c.stroke();
+          c.strokeStyle = "rgba(255,245,210,0.7)";
+          c.lineWidth = Math.max(1, t * 0.045);
+          c.beginPath();
+          c.arc(cxx, cyy, t * 0.3, Math.PI * 1.1, Math.PI * 1.6);
+          c.stroke();
+        }
+      }
+  }
   // stars
   lv.stars.forEach(([sx, sy], i) => {
     if (g.stars[i]) return;
@@ -901,19 +1257,19 @@ function lantern(c: CanvasRenderingContext2D, g: Game, k: number, t: number, now
 export function drawThumb(c: CanvasRenderingContext2D, lv: Level, w: number, h: number) {
   const t = Math.min(w / lv.w, h / lv.h);
   const g = c.createLinearGradient(0, 0, 0, h);
-  const sky = lv.world === 1 ? ["#2e1c12", "#5a3a20"] : lv.world === 2 ? ["#26386a", "#8a8fc0"] : ["#2c1d55", "#5a3260"];
+  const sky = lv.world === 3 ? ["#1d1340", "#8a3a48"] : lv.world === 1 ? ["#2e1c12", "#5a3a20"] : lv.world === 2 ? ["#26386a", "#8a8fc0"] : ["#2c1d55", "#5a3260"];
   g.addColorStop(0, sky[0]);
   g.addColorStop(1, sky[1]);
   c.fillStyle = g;
   c.fillRect(0, 0, w, h);
   c.save();
   c.translate((w - lv.w * t) / 2, (h - lv.h * t) / 2);
-  const stone = lv.world === 1 ? "#8a5e34" : lv.world === 2 ? "#5d6d96" : "#7a4c3e";
+  const stone = lv.world === 3 ? "#7a2a34" : lv.world === 1 ? "#8a5e34" : lv.world === 2 ? "#5d6d96" : "#7a4c3e";
   for (let y = 0; y < lv.h; y++)
     for (let x = 0; x < lv.w; x++) {
       const ch = lv.rows[y][x];
       const col =
-        ch === "#" ? stone : ch === "i" ? "#a8dcf7" : ch === "~" ? "rgba(210,240,255,0.7)" : ch === "<" || ch === ">" ? "#3a3a44" : ch === "s" ? "#ff6f99" : ch === "{" ? "#ffcf6b" : ch === "}" ? "#7fd6ff" : ch === "p" ? "#ff8fb1" : ch === "b" ? "#78beff" : ch === "^" ? "#bfa9bb" : "!@%".includes(ch) ? "#ffc86b" : "xyz".includes(ch) ? "rgba(255,200,107,0.5)" : ch === "*" ? "#ffd76b" : ch === "D" ? "#ffb36b" : null;
+        ch === "#" ? stone : ch === "i" ? "#a8dcf7" : ch === "~" ? "rgba(210,240,255,0.7)" : ch === "<" || ch === ">" ? "#3a3a44" : ch === "s" ? "#ff6f99" : ch === "{" ? "#ffcf6b" : ch === "}" ? "#7fd6ff" : ch === "p" ? "#ff8fb1" : ch === "b" ? "#78beff" : ch === "^" ? "#bfa9bb" : "!@%".includes(ch) ? "#ffc86b" : "xyz".includes(ch) ? "rgba(255,200,107,0.5)" : ch === "*" ? "#ffd76b" : ch === "D" ? "#ffb36b" : ch === "o" ? "#ff6b5a" : ch === "l" ? "#ffb24a" : ch === "=" ? "rgba(255,190,110,0.5)" : ch === "h" ? "#d9a64a" : null;
       if (!col) continue;
       c.fillStyle = col;
       if (ch === "*") {

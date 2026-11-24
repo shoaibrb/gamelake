@@ -13,10 +13,11 @@
  * until someone leaves.
  */
 export const LIVE_HZ = 15;
-export const LEVEL_COUNT = 36;
+export const LEVEL_COUNT = 48;
 
-/** A lantern as reported: position, speed, ground, facing, input bits (1 left, 2 right, 4 jump, 8 pull). */
-export type Pose = { x: number; y: number; vx: number; vy: number; g: 0 | 1; f: 1 | -1; i: number };
+/** A lantern as reported: position, speed, ground, facing, input bits (1 left, 2 right, 4 jump, 8 pull), and the hook it
+ * hangs from (World 4): 0 none, else 1 + (tile y × level width + tile x) × 2 + 1 once Pull was let go of (it reels then). */
+export type Pose = { x: number; y: number; vx: number; vy: number; g: 0 | 1; f: 1 | -1; i: number; h?: number };
 export type HsIn = ({ k: "p"; o: number; s: number; d: 0 | 1; gen: number } & Pose) | { k: "go"; lv: number; gen: number };
 export type HsSnap = { k: "s"; lv: number; gen: number; p: (Pose | null)[]; o: number[]; s: number; done: boolean; t: number };
 
@@ -39,7 +40,7 @@ export function liveInit(now: number, level = 0): HsLive {
   return { lv: Math.max(0, Math.min(LEVEL_COUNT - 1, level)), gen: 1, p: [null, null], o: [0, 0], s: 0, door: [false, false], done: false, t0: now, t: 0 };
 }
 
-/** Level option "1".."12" → index. */
+/** Level option "1".."48" → index. */
 export const levelOf = (v: unknown) => {
   const n = Number(v);
   return Number.isInteger(n) && n >= 1 && n <= LEVEL_COUNT ? n - 1 : 0;
@@ -75,6 +76,7 @@ export function liveInput(m: HsLive, seat: number, d: unknown, now: number) {
     g: msg.g === 1 ? 1 : 0,
     f: msg.f === -1 ? -1 : 1,
     i: fin(msg.i) ? (msg.i as number) & 15 : 0,
+    h: fin(msg.h) ? Math.max(0, Math.min(2 * 30 * 16 + 1, Math.floor(msg.h as number))) : 0,
   };
   // spike counts only go up; stars are joined
   m.o[seat] = Math.max(m.o[seat], Math.min(9999, Math.floor(msg.o as number)));
@@ -95,3 +97,11 @@ export const liveView = (m: HsLive) => ({ lv: m.lv, gen: m.gen, done: m.done });
 /** Input bits of a reported pose → the engine's input. */
 export const bitsToInput = (i: number) => ({ left: !!(i & 1), right: !!(i & 2), jump: !!(i & 4), pull: !!(i & 8) });
 export const inputToBits = (inp: { left: boolean; right: boolean; jump: boolean; pull: boolean }) => (inp.left ? 1 : 0) | (inp.right ? 2 : 0) | (inp.jump ? 4 : 0) | (inp.pull ? 8 : 0);
+
+/** A lantern's hook as reported (`Pose.h`), and back. */
+export const hookCode = (hang: [number, number] | undefined, arm: boolean | undefined, w: number) => (hang ? 1 + (hang[1] * w + hang[0]) * 2 + (arm ? 1 : 0) : 0);
+export function hookOf(h: number | undefined, w: number): { at: [number, number]; arm: boolean } | null {
+  if (!h) return null;
+  const n = Math.floor((h - 1) / 2);
+  return { at: [n % w, Math.floor(n / w)], arm: (h - 1) % 2 === 1 };
+}

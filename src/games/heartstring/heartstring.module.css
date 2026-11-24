@@ -250,10 +250,10 @@
   stroke: #ffe9d6;
   stroke-width: 2;
 }
-/* the three worlds (17 Nov 2026): Lantern Rooftops, Clockwork Tower, Snowy Pass */
+/* the four worlds: Lantern Rooftops, Clockwork Tower, Snowy Pass (17 Nov 2026), Festival Night (24 Nov 2026) */
 .worldTabs {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 10px;
 }
 .worldTab {
@@ -276,6 +276,9 @@
 }
 .worldTab[data-w="2"] {
   background: linear-gradient(135deg, rgba(70, 110, 160, 0.5), rgba(25, 35, 70, 0.6));
+}
+.worldTab[data-w="3"] {
+  background: linear-gradient(135deg, rgba(178, 40, 56, 0.5), rgba(40, 18, 52, 0.62));
 }
 .worldTab[aria-selected="true"] {
   border-color: #ffd36b;
@@ -536,6 +539,7 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .worldTabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 6px;
   }
   .worldTab {
@@ -612,4 +616,7 @@
 }
 .levels[data-world="2"] {
   background: radial-gradient(80% 60% at 80% 0%, rgba(120, 255, 200, 0.1), transparent 70%), linear-gradient(180deg, rgba(40, 60, 110, 0.6), rgba(20, 28, 60, 0.35));
+}
+.levels[data-world="3"] {
+  background: radial-gradient(80% 60% at 80% 0%, rgba(255, 140, 80, 0.14), transparent 70%), linear-gradient(180deg, rgba(90, 24, 52, 0.6), rgba(30, 14, 44, 0.35));
 }

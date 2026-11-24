@@ -1185,7 +1185,7 @@ const es: GuideSet = {
     },
     heartstring: {
       intro:
-        "Heartstring es un juego de plataformas cooperativo gratis para dos, en el navegador. Rosa y Blu, dos espíritus farolillo, están atados por un hilo de luz, y cada tejado solo se supera cuando los dos llegan a la puerta del farolillo. Jueguen en un teclado (WASD y flechas), en un móvil con botones para cada uno o en línea en dos móviles con un enlace. Doce niveles hechos a mano, sin descargas.",
+        "Heartstring es un juego de plataformas cooperativo gratis para dos, en el navegador. Rosa y Blu, dos espíritus farolillo, están atados por un hilo de luz, y cada tejado solo se supera cuando los dos llegan a la puerta del farolillo. Jueguen en un teclado (WASD y flechas), en un móvil con botones para cada uno o en línea en dos móviles con un enlace. 48 niveles hechos a mano en cuatro mundos (Tejados de farolillos, Torre del reloj, Paso nevado y Noche de feria), sin descargas.",
       howTo: [
         "Rosa se mueve con A y D, salta con W y tira con S. Blu usa las flechas. En el móvil, cada uno usa un lado de la pantalla.",
         "El hilo es corto: cuando se tensa, los frena, y quien está en suelo firme sostiene al que está en el aire.",
@@ -1202,6 +1202,7 @@ const es: GuideSet = {
         ["¿Podemos jugar en dos móviles?", "Sí. Elige En línea, crea una mesa y envía el enlace a tu pareja: cada uno juega en su propio móvil."],
         ["¿Pueden jugar dos en un móvil?", "Sí. En Dos jugadores cada uno tiene sus botones en su lado de la pantalla: mover, saltar y tirar."],
         ["¿Cómo consigo tres estrellas?", "Recojan las tres estrellas del nivel antes de entrar los dos por la puerta. Algunas solo las alcanza Rosa o solo Blu."],
+        ["¿Qué hay de nuevo en Noche de feria?", "Globos que te lanzan hacia arriba (mantén Saltar al caer para botar más alto), farolillos de papel que encienden los puentes unos segundos y ganchos: mantén Tirar en el aire para colgarte y tu pareja podrá balancearse por debajo."],
       ],
     },
     thisorthat: {

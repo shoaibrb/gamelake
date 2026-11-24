@@ -1184,7 +1184,7 @@ const tr: GuideSet = {
     },
     heartstring: {
       intro:
-        "Heartstring, tarayıcıda oynanan ücretsiz, iki kişilik ortak bir platform oyunu. İki küçük fener ruhu Rosa ile Blu parlayan tek bir iple birbirine bağlı ve her çatı ancak ikiniz de fenerli kapıya varınca biter. Tek klavyede (WASD ve oklar), herkesin kendi düğmeleriyle tek telefonda ya da davet bağlantısıyla iki telefonda çevrim içi. El yapımı on iki bölüm, indirme yok.",
+        "Heartstring, tarayıcıda oynanan ücretsiz, iki kişilik ortak bir platform oyunu. İki küçük fener ruhu Rosa ile Blu parlayan tek bir iple birbirine bağlı ve her çatı ancak ikiniz de fenerli kapıya varınca biter. Tek klavyede (WASD ve oklar), herkesin kendi düğmeleriyle tek telefonda ya da davet bağlantısıyla iki telefonda çevrim içi. Dört dünyada (Fenerli Çatılar, Saat Kulesi, Karlı Geçit ve Festival Gecesi) el yapımı 48 bölüm, indirme yok.",
       howTo: [
         "Rosa A ve D ile yürür, W ile zıplar, S ile çeker. Blu okları kullanır. Telefonda her biriniz ekranın bir yanını kullanır.",
         "İp kısa: gerilince sizi tutar ve sağlam zeminde duran, havadakini taşır.",
@@ -1201,6 +1201,7 @@ const tr: GuideSet = {
         ["İki telefonda oynayabilir miyiz?", "Evet. Çevrim içi'yi seçin, bir masa açın ve bağlantıyı partnerinize gönderin: herkes kendi telefonunda oynar."],
         ["İki kişi tek telefonda oynayabilir mi?", "Evet. İki oyuncu'da her birinizin ekranın kendi yanında düğmeleri olur: yürü, zıpla ve çek."],
         ["Üç yıldızı nasıl alırım?", "İkiniz de kapıya girmeden önce bölümdeki üç yıldızı toplayın. Bazılarına yalnızca Rosa ya da yalnızca Blu ulaşabilir."],
+        ["Festival Gecesi'nde neler yeni?", "Seni yukarı fırlatan balonlar (daha yükseğe sekmek için inerken Zıpla'yı basılı tut), fener köprülerini birkaç saniye yakan kâğıt fenerler ve kancalar: havadayken tutunmak için Çek'i basılı tut, partnerin altından karşıya sallanabilir."],
       ],
     },
     thisorthat: {

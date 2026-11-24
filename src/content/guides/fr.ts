@@ -1186,7 +1186,7 @@ const fr: GuideSet = {
     },
     heartstring: {
       intro:
-        "Heartstring est un jeu de plateforme coopératif gratuit à deux, dans le navigateur. Rosa et Blu, deux petits esprits-lanternes, sont reliés par un fil lumineux, et chaque toit ne s'ouvre que lorsque vous atteignez tous les deux la porte-lanterne. Jouez sur un clavier (ZQSD et les flèches), sur un téléphone avec des boutons pour chacun, ou en ligne sur deux téléphones avec un lien. Douze niveaux faits main, sans téléchargement.",
+        "Heartstring est un jeu de plateforme coopératif gratuit à deux, dans le navigateur. Rosa et Blu, deux petits esprits-lanternes, sont reliés par un fil lumineux, et chaque toit ne s'ouvre que lorsque vous atteignez tous les deux la porte-lanterne. Jouez sur un clavier (ZQSD et les flèches), sur un téléphone avec des boutons pour chacun, ou en ligne sur deux téléphones avec un lien. 48 niveaux faits main dans quatre mondes (Toits aux lanternes, Tour de l'horloge, Col enneigé et Nuit de fête), sans téléchargement.",
       howTo: [
         "Rosa avance avec Q et D, saute avec Z et tire avec S. Blu utilise les flèches. Sur téléphone, chacun prend un côté de l'écran.",
         "Le fil est court : quand il est tendu, il vous retient, et celui qui a les pieds sur un sol ferme retient celui qui est en l'air.",
@@ -1203,6 +1203,7 @@ const fr: GuideSet = {
         ["Peut-on jouer sur deux téléphones ?", "Oui. Choisis En ligne, crée une table et envoie le lien à ton partenaire : chacun joue sur son téléphone."],
         ["Peut-on jouer à deux sur un téléphone ?", "Oui. En Deux joueurs, chacun a ses boutons de son côté de l'écran : avancer, sauter et tirer."],
         ["Comment obtenir trois étoiles ?", "Ramassez les trois étoiles du niveau avant d'entrer tous les deux dans la porte. Certaines ne sont accessibles qu'à Rosa ou qu'à Blu."],
+        ["Quoi de neuf dans Nuit de fête ?", "Des ballons qui te projettent en l'air (garde Sauter en atterrissant pour rebondir plus haut), des lanternes en papier qui allument les ponts quelques secondes et des crochets : garde Tirer en l'air pour t'y accrocher, et ton partenaire peut se balancer en dessous."],
       ],
     },
     thisorthat: {

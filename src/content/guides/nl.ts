@@ -1184,7 +1184,7 @@ const nl: GuideSet = {
     },
     heartstring: {
       intro:
-        "Heartstring is een gratis coöperatief platformspel voor twee, gewoon in je browser. Rosa en Blu, twee kleine lantaarngeesten, zijn met één gloeiend touwtje aan elkaar vastgebonden, en elk dak gaat pas open als jullie samen bij de lantaarndeur komen. Speel op één toetsenbord (WASD en de pijltjes), op één telefoon met elk een eigen set knoppen, of online op twee telefoons met een uitnodigingslink. Twaalf handgemaakte levels, zonder download.",
+        "Heartstring is een gratis coöperatief platformspel voor twee, gewoon in je browser. Rosa en Blu, twee kleine lantaarngeesten, zijn met één gloeiend touwtje aan elkaar vastgebonden, en elk dak gaat pas open als jullie samen bij de lantaarndeur komen. Speel op één toetsenbord (WASD en de pijltjes), op één telefoon met elk een eigen set knoppen, of online op twee telefoons met een uitnodigingslink. 48 handgemaakte levels in vier werelden (Lantaarndaken, Uurwerktoren, Besneeuwde pas en Feestnacht), zonder download.",
       howTo: [
         "Rosa loopt met A en D, springt met W en trekt met S. Blu gebruikt de pijltjestoetsen. Op een telefoon pakt ieder één kant van het scherm.",
         "Het touwtje is kort: als het strak staat, houdt het je tegen, en wie op vaste grond staat, houdt degene in de lucht vast.",
@@ -1201,6 +1201,7 @@ const nl: GuideSet = {
         ["Kunnen we op twee telefoons spelen?", "Ja. Kies Online, maak een tafel en stuur je maatje de link: ieder speelt op zijn eigen telefoon."],
         ["Kunnen twee mensen op één telefoon spelen?", "Ja. Bij Twee spelers krijgt ieder een set knoppen aan de eigen kant van het scherm: lopen, springen en trekken."],
         ["Hoe haal ik drie sterren?", "Verzamel alle drie de sterren in een level voordat jullie allebei de deur in stappen. Sommige sterren hangen op plekken die alleen Rosa of alleen Blu kan bereiken."],
+        ["Wat is er nieuw in Feestnacht?", "Ballonnen die je omhoog gooien (hou Springen in als je landt voor een hogere stuiter), papieren lantaarns die de lantaarnbruggen een paar seconden laten gloeien, en haken: hou in de lucht Trekken ingedrukt om te blijven hangen, dan kan je partner onder je door naar de overkant slingeren."],
       ],
     },
     thisorthat: {

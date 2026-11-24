@@ -8,14 +8,14 @@ import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
 import { haptic, unlock } from "../shared/sfx";
 import { inDoor, joinStars, newGame, NO_INPUT, parse, restart as backToStart, starMask, step, STEP, starsOf, type Game, type Input, type Level } from "./engine";
-import { bitsToInput, inputToBits, LIVE_HZ, type HsSnap, type Pose } from "./live";
+import { bitsToInput, hookCode, hookOf, inputToBits, LIVE_HZ, type HsSnap, type Pose } from "./live";
 import { useEmbed } from "../shared/EmbedContext";
 import { OnlineBar, OnlineOverlay } from "../shared/Online";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
 import { BLU, drawBack, drawLive, drawSky, drawStatic, drawThumb, makeView, ROSA, type View } from "./draw";
-import { WORLD1, WORLD2, WORLD3 } from "./levels";
+import { WORLD1, WORLD2, WORLD3, WORLD4 } from "./levels";
 import { hsStrings } from "./strings";
 import { useVelvet, velvetCss } from "../shared/velvet/Velvet";
 import s from "./heartstring.module.css";
@@ -32,8 +32,8 @@ type Screen = "levels" | "play";
 type Done = { stars: number; time: number; restarts: number; best: boolean };
 
 const SAVE = "gl-heartstring";
-/** All three worlds in play order (12 levels each): Lantern Rooftops, Clockwork Tower, Snowy Pass. */
-const LEVELS: Level[] = [WORLD1, WORLD2, WORLD3].flatMap((ws, w) => ws.map((l) => parse(l.id, l.rows, w)));
+/** All four worlds in play order (12 levels each): Lantern Rooftops, Clockwork Tower, Snowy Pass, Festival Night. */
+const LEVELS: Level[] = [WORLD1, WORLD2, WORLD3, WORLD4].flatMap((ws, w) => ws.map((l) => parse(l.id, l.rows, w)));
 const PER_WORLD = 12;
 
 function loadSave(): Record<string, number> {
@@ -148,7 +148,7 @@ export function Heartstring({ locale }: { locale: Locale }) {
   const worldStars = (w: number) => LEVELS.slice(w * PER_WORLD, (w + 1) * PER_WORLD).reduce((a, l) => a + (best[l.id] ?? 0), 0);
   const firstOpenWorld = useMemo(() => {
     const i = LEVELS.findIndex((l) => best[l.id] === undefined);
-    return i < 0 ? 2 : Math.floor(i / PER_WORLD);
+    return i < 0 ? 3 : Math.floor(i / PER_WORLD);
   }, [best]);
   const shownWorld = useRef(false);
   useEffect(() => {
@@ -379,7 +379,14 @@ export function Heartstring({ locale }: { locale: Locale }) {
               vel.sfx.pick();
               haptic(12);
             } else if (ev === "crack") vel.sfx.next();
-            else if (ev === "win") finishRef.current(g);
+            else if (ev === "balloon") {
+              vel.sfx.pick();
+              haptic(10);
+            } else if (ev === "lit") vel.sfx.match();
+            else if (ev === "hook") {
+              vel.sfx.tap();
+              haptic(12);
+            } else if (ev === "win") finishRef.current(g);
           }
           if (g.done) break;
         }
@@ -402,13 +409,19 @@ export function Heartstring({ locale }: { locale: Locale }) {
           them.vy = n.rep.vy;
           them.ground = !!n.rep.g;
           them.face = n.rep.f;
+          // World 4: the partner hangs from the hook their own screen says, so the string holds the same here
+          const hk = hookOf(n.rep.h, g.lv.w);
+          if (hk && g.lv.rows[hk.at[1]]?.[hk.at[0]] === "h") {
+            them.hang = hk.at;
+            them.hangArm = hk.arm;
+          } else if (them.hang) them.hang = undefined;
         }
         if (now - n.sentAt > 1000 / LIVE_HZ) {
           n.sentAt = now;
           const inp = read()[n.me];
           sendRef.current({
             t: "live",
-            d: { k: "p", gen: n.gen, x: +mine.x.toFixed(3), y: +mine.y.toFixed(3), vx: +mine.vx.toFixed(2), vy: +mine.vy.toFixed(2), g: mine.ground ? 1 : 0, f: mine.face, i: inputToBits(inp), o: n.myOuch, s: starMask(g), d: inDoor(g, mine) ? 1 : 0 },
+            d: { k: "p", gen: n.gen, x: +mine.x.toFixed(3), y: +mine.y.toFixed(3), vx: +mine.vx.toFixed(2), vy: +mine.vy.toFixed(2), g: mine.ground ? 1 : 0, f: mine.face, i: inputToBits(inp), o: n.myOuch, s: starMask(g), d: inDoor(g, mine) ? 1 : 0, h: hookCode(mine.hang, mine.hangArm, g.lv.w) },
           });
         }
       }
@@ -440,7 +453,7 @@ export function Heartstring({ locale }: { locale: Locale }) {
         skyCache.current = { c: sc, w: cv.width, h: cv.height, world: g.lv.world };
       }
       c.drawImage(skyCache.current.c, 0, 0);
-      if (g.lv.world === 1) {
+      if (g.lv.world === 1 || g.lv.world === 3) {
         c.setTransform(dpr, 0, 0, dpr, 0, 0);
         drawBack(c, g.lv.world, w, h, now);
         c.setTransform(1, 0, 0, 1, 0, 0);

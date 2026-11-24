@@ -1184,7 +1184,7 @@ const it: GuideSet = {
     },
     heartstring: {
       intro:
-        "Heartstring è un platform cooperativo gratis per due, direttamente nel browser. Rosa e Blu, due piccoli spiriti lanterna, sono legati da un filo luminoso, e ogni tetto si supera solo quando arrivate entrambi alla porta della lanterna. Giocate su una tastiera (WASD e frecce), su un telefono con i pulsanti per ognuno o online su due telefoni con un link. Dodici livelli fatti a mano, senza download.",
+        "Heartstring è un platform cooperativo gratis per due, direttamente nel browser. Rosa e Blu, due piccoli spiriti lanterna, sono legati da un filo luminoso, e ogni tetto si supera solo quando arrivate entrambi alla porta della lanterna. Giocate su una tastiera (WASD e frecce), su un telefono con i pulsanti per ognuno o online su due telefoni con un link. 48 livelli fatti a mano in quattro mondi (Tetti delle lanterne, Torre dell'orologio, Passo innevato e Notte di festa), senza download.",
       howTo: [
         "Rosa si muove con A e D, salta con W e tira con S. Blu usa le frecce. Sul telefono ognuno usa un lato dello schermo.",
         "Il filo è corto: quando è teso vi trattiene, e chi sta su un terreno solido regge chi è in aria.",
@@ -1201,6 +1201,7 @@ const it: GuideSet = {
         ["Possiamo giocare su due telefoni?", "Sì. Scegli Online, crea un tavolo e manda il link al tuo compagno: ognuno gioca sul suo telefono."],
         ["Si può giocare in due su un telefono?", "Sì. In Due giocatori ognuno ha i suoi pulsanti sul proprio lato dello schermo: muovi, salta e tira."],
         ["Come prendo tre stelle?", "Raccogliete le tre stelle del livello prima di entrare entrambi nella porta. Alcune le raggiunge solo Rosa o solo Blu."],
+        ["Cosa c'è di nuovo in Notte di festa?", "Palloncini che ti lanciano in alto (tieni premuto Salta quando atterri per rimbalzare più in alto), lanterne di carta che accendono i ponti per qualche secondo e ganci: tieni premuto Tira in aria per appenderti, così il partner può oscillare sotto di te."],
       ],
     },
     thisorthat: {

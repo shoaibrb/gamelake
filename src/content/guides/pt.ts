@@ -1185,7 +1185,7 @@ const pt: GuideSet = {
     },
     heartstring: {
       intro:
-        "Heartstring é um jogo de plataforma cooperativo grátis para dois, direto no navegador. Rosa e Blu, dois espíritos lanterna, estão presos por um fio de luz, e cada telhado só termina quando os dois chegam à porta da lanterna. Joguem num teclado (WASD e setas), num celular com botões para cada um ou online em dois celulares com um link. Doze fases feitas à mão, sem download.",
+        "Heartstring é um jogo de plataforma cooperativo grátis para dois, direto no navegador. Rosa e Blu, dois espíritos lanterna, estão presos por um fio de luz, e cada telhado só termina quando os dois chegam à porta da lanterna. Joguem num teclado (WASD e setas), num celular com botões para cada um ou online em dois celulares com um link. 48 fases feitas à mão em quatro mundos (Telhados de lanternas, Torre do relógio, Passo nevado e Noite de festa), sem download.",
       howTo: [
         "A Rosa anda com A e D, pula com W e puxa com S. O Blu usa as setas. No celular, cada um usa um lado da tela.",
         "O fio é curto: quando estica, segura vocês, e quem está em chão firme segura quem está no ar.",
@@ -1202,6 +1202,7 @@ const pt: GuideSet = {
         ["Dá para jogar em dois celulares?", "Dá. Escolha Online, crie uma mesa e mande o link para sua dupla: cada um joga no próprio celular."],
         ["Duas pessoas podem jogar num celular?", "Podem. Em Dois jogadores cada um tem seus botões no seu lado da tela: andar, pular e puxar."],
         ["Como ganho três estrelas?", "Peguem as três estrelas da fase antes de entrarem os dois na porta. Algumas só a Rosa ou só o Blu alcança."],
+        ["O que há de novo em Noite de festa?", "Balões que jogam vocês para cima (segure Pular ao cair para quicar mais alto), lanternas de papel que acendem as pontes por alguns segundos e ganchos: segure Puxar no ar para se pendurar, e seu par pode balançar por baixo."],
       ],
     },
     thisorthat: {

@@ -1185,7 +1185,7 @@ const de: GuideSet = {
     },
     heartstring: {
       intro:
-        "Heartstring ist ein kostenloses Koop-Jump-'n'-Run für zwei, direkt im Browser. Rosa und Blu, zwei kleine Laternengeister, hängen an einem leuchtenden Faden, und jedes Dach ist erst geschafft, wenn ihr beide die Laternentür erreicht. Spielt an einer Tastatur (WASD und Pfeiltasten), auf einem Handy mit eigenen Knöpfen für jeden oder online auf zwei Handys per Einladungslink. Zwölf handgebaute Level, kein Download.",
+        "Heartstring ist ein kostenloses Koop-Jump-'n'-Run für zwei, direkt im Browser. Rosa und Blu, zwei kleine Laternengeister, hängen an einem leuchtenden Faden, und jedes Dach ist erst geschafft, wenn ihr beide die Laternentür erreicht. Spielt an einer Tastatur (WASD und Pfeiltasten), auf einem Handy mit eigenen Knöpfen für jeden oder online auf zwei Handys per Einladungslink. 48 handgebaute Level in vier Welten (Laternendächer, Uhrwerkturm, Schneepass und Festnacht), kein Download.",
       howTo: [
         "Rosa läuft mit A und D, springt mit W und zieht mit S. Blu nutzt die Pfeiltasten. Auf dem Handy nimmt jeder eine Seite des Bildschirms.",
         "Der Faden ist kurz: Ist er straff, hält er euch zurück, und wer festen Boden unter den Füßen hat, hält den in der Luft.",
@@ -1202,6 +1202,7 @@ const de: GuideSet = {
         ["Können wir auf zwei Handys spielen?", "Ja. Wähl Online, erstell einen Tisch und schick deinem Partner den Link: Jeder spielt auf seinem eigenen Handy."],
         ["Können zwei auf einem Handy spielen?", "Ja. Bei Zwei Spieler hat jeder seine Knöpfe auf seiner Seite des Bildschirms: laufen, springen und ziehen."],
         ["Wie bekomme ich drei Sterne?", "Sammelt alle drei Sterne eines Levels, bevor ihr beide in die Tür geht. Manche erreicht nur Rosa oder nur Blu."],
+        ["Was ist neu in der Festnacht?", "Ballons, die dich hochwerfen (halt Springen beim Landen gedrückt für einen höheren Sprung), Papierlaternen, die die Laternenbrücken ein paar Sekunden leuchten lassen, und Haken: halt in der Luft Ziehen gedrückt, um dich festzuhalten, dann kann dein Partner unter dir hinüberschwingen."],
       ],
     },
     thisorthat: {

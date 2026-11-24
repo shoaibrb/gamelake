@@ -20,6 +20,12 @@
  * World 3, Snowy Pass:
  *   i      ice             solid and slippery: slow to start, slow to stop
  *   ~      thin ice        slippery, and cracks away after THIN seconds under someone (back on a restart)
+ * World 4, Festival Night:
+ *   o      balloon         solid; landing on it bounces you up (about 3 tiles, 4½ holding Jump), no jump needed
+ *   l      paper lantern   touch it to light it: every lantern bridge glows for LIT seconds (touching again tops it up)
+ *   =      lantern bridge  solid only while the lanterns are lit
+ *   h      hook            Pull in the air near it to catch it; you hang there (holding the string) until you Jump off.
+ *                          Pull again while hanging reels the partner in.
  */
 
 export const STEP = 1 / 60;
@@ -36,6 +42,11 @@ export const CLOCK = 1.5;
 export const SPRING = 21;
 export const BELT = 3.2;
 export const THIN = 0.7;
+/** A balloon throws you up about 3 tiles; holding Jump as you land on it, about 4½. */
+export const BALLOON = 15.2;
+export const BALLOON_HI = 18.8;
+export const LIT = 4;
+const HOOK_CD = 0.25;
 const COYOTE = 0.09;
 const JUMP_BUFFER = 0.1;
 
@@ -54,6 +65,13 @@ export type Body = {
   wasJump: boolean;
   /** Thrown by a spring: letting go of jump doesn't cut this flight short. */
   sprung?: boolean;
+  /** Hanging from a hook (its tile), and how long before a hook can be caught again after letting go. */
+  hang?: [number, number];
+  hangCd?: number;
+  /** Pull has been let go of since catching the hook: holding it again now reels the partner in. */
+  hangArm?: boolean;
+  /** Let go of a hook: no catching another until Pull is let go of. */
+  hangLock?: boolean;
 };
 
 export type Level = {
@@ -64,7 +82,7 @@ export type Level = {
   start: [[number, number], [number, number]];
   door: [number, number];
   stars: [number, number][];
-  /** 0 Lantern Rooftops, 1 Clockwork Tower, 2 Snowy Pass (the picture's theme). */
+  /** 0 Lantern Rooftops, 1 Clockwork Tower, 2 Snowy Pass, 3 Festival Night (the picture's theme). */
   world: number;
 };
 
@@ -85,6 +103,8 @@ export type Game = {
   events: string[];
   /** Thin ice: seconds stood on per tile (y * w + x); THIN or more = gone until a restart. */
   crack: Record<number, number>;
+  /** Seconds the lantern bridges stay lit. */
+  lit: number;
 };
 
 export function parse(id: string, rows: string[], world = 0): Level {
@@ -124,6 +144,7 @@ export function newGame(lv: Level): Game {
     reel: -1,
     events: [],
     crack: {},
+    lit: 0,
   };
 }
 
@@ -141,7 +162,8 @@ const PLATES = "123";
 
 /** Is tile c solid for player k (0 Rosa, 1 Blu)? */
 export function solidFor(g: Game, c: string, k: number): boolean {
-  if (c === "#" || c === "<" || c === ">" || c === "s" || c === "i" || c === "~") return true;
+  if (c === "#" || c === "<" || c === ">" || c === "s" || c === "i" || c === "~" || c === "o") return true;
+  if (c === "=") return g.lit > 0;
   if (c === "{") return clockPhase(g) === 0;
   if (c === "}") return clockPhase(g) === 1;
   if (c === "p") return k === 0;
@@ -226,6 +248,7 @@ function updatePlates(g: Game) {
 function respawn(g: Game) {
   g.p = [spawn(...g.lv.start[0]), spawn(...g.lv.start[1])];
   g.crack = {};
+  g.lit = 0;
   g.deaths++;
   g.flash = 0.5;
   g.events.push("ouch");
@@ -245,11 +268,43 @@ export function step(g: Game, inp: [Input, Input]) {
     });
   }
   g.flash = Math.max(0, g.flash - STEP);
+  if (g.lit > 0) {
+    g.lit = Math.max(0, g.lit - STEP);
+    if (g.lit === 0) {
+      g.events.push("unlit");
+      // a bridge that goes out under someone just drops them; one inside a body pushes it out on top
+      g.p.forEach((b, k) => {
+        for (let i = 0; i < 24 && hits(g, b, k); i++) b.y -= 0.05;
+      });
+    }
+  }
   updatePlates(g);
   g.reel = -1;
 
   g.p.forEach((b, k) => {
     const i = inp[k];
+    b.hangCd = Math.max(0, (b.hangCd ?? 0) - STEP);
+    if (!i.pull) b.hangLock = false;
+    if (b.hang) {
+      const fresh = i.jump && !b.wasJump;
+      b.wasJump = i.jump;
+      if (!i.pull) b.hangArm = true;
+      if (fresh) {
+        // Jump lets go: up and off the hook, the way you lean
+        b.hang = undefined;
+        b.hangCd = HOOK_CD;
+        b.hangLock = i.pull;
+        b.vy = -JUMP * 0.85;
+        b.vx = ((i.right ? 1 : 0) - (i.left ? 1 : 0)) * RUN * 0.6;
+        b.coyote = 0;
+        b.buffer = 0;
+        g.events.push(k ? "jumpB" : "jumpA");
+      } else {
+        b.vx = 0;
+        b.vy = 0;
+        return;
+      }
+    }
     const dir = (i.right ? 1 : 0) - (i.left ? 1 : 0);
     if (dir) b.face = dir as 1 | -1;
     const target = dir * RUN;
@@ -277,7 +332,7 @@ export function step(g: Game, inp: [Input, Input]) {
   for (const k of [0, 1]) {
     const me = g.p[k];
     const you = g.p[1 - k];
-    if (!inp[k].pull || !me.ground) continue;
+    if (!inp[k].pull || !(me.ground || (me.hang && me.hangArm))) continue;
     const dx = cx(me) - cx(you);
     const dy = cy(me) - cy(you);
     const d = Math.hypot(dx, dy);
@@ -295,6 +350,10 @@ export function step(g: Game, inp: [Input, Input]) {
 
   // move
   g.p.forEach((b, k) => {
+    if (b.hang) {
+      pinToHook(b);
+      return;
+    }
     const wasGround = b.ground;
     const under = b.ground ? feet(g, b, k) : [];
     const belt = under.some((f) => f[2] === ">") ? BELT : under.some((f) => f[2] === "<") ? -BELT : 0;
@@ -313,6 +372,13 @@ export function step(g: Game, inp: [Input, Input]) {
     }
     if (b.ground) {
       const fs = feet(g, b, k);
+      if (fs.some((f) => f[2] === "o") && b.vy >= 0) {
+        b.vy = -(inp[k].jump ? BALLOON_HI : BALLOON);
+        b.sprung = true;
+        b.ground = false;
+        b.coyote = 0;
+        g.events.push("balloon");
+      }
       if (fs.some((f) => f[2] === "s") && b.vy >= 0) {
         b.vy = -SPRING;
         b.sprung = true;
@@ -330,6 +396,18 @@ export function step(g: Game, inp: [Input, Input]) {
     }
   });
 
+  // hooks: a lantern in the air holding Pull catches a hook it passes
+  g.p.forEach((b, k) => {
+    if (b.hang || b.ground || !inp[k].pull || b.hangLock || (b.hangCd ?? 0) > 0) return;
+    const hk = hookNear(g.lv, b);
+    if (!hk) return;
+    b.hang = hk;
+    b.hangArm = false;
+    b.sprung = false;
+    pinToHook(b);
+    g.events.push("hook");
+  });
+
   // the string: never longer than ROPE. The one standing on something holds, the one in the air swings.
   const [a, b] = g.p;
   const dx = cx(b) - cx(a);
@@ -339,7 +417,12 @@ export function step(g: Game, inp: [Input, Input]) {
     const over = d - ROPE;
     const nx = dx / d;
     const ny = dy / d;
-    const wa = a.ground && !b.ground ? 0 : b.ground && !a.ground ? 1 : 0.5;
+    // a lantern on a hook never moves for the string; else the one standing holds the one in the air
+    const ha = !!a.hang;
+    const hb = !!b.hang;
+    const ga = a.ground || ha;
+    const gb = b.ground || hb;
+    const wa = ha && !hb ? 0 : hb && !ha ? 1 : ga && !gb ? 0 : gb && !ga ? 1 : 0.5;
     const wb = 1 - wa;
     moveAxis(g, a, 0, nx * over * wa, 0);
     moveAxis(g, a, 0, 0, ny * over * wa);
@@ -363,6 +446,11 @@ export function step(g: Game, inp: [Input, Input]) {
       return;
     }
   }
+  for (const p of g.p)
+    if (touches(g, p, "l")) {
+      if (g.lit <= 0) g.events.push("lit");
+      g.lit = LIT;
+    }
   g.lv.stars.forEach(([sx, sy], i) => {
     if (g.stars[i]) return;
     for (const p of judged) {
@@ -378,6 +466,26 @@ export function step(g: Game, inp: [Input, Input]) {
     g.done = true;
     g.events.push("win");
   }
+}
+
+/** The hook a body in the air can catch: its top-middle near the hook's ring. */
+function hookNear(lv: Level, b: Body): [number, number] | undefined {
+  const x = Math.floor(b.x + W / 2);
+  for (const y of [Math.floor(b.y), Math.floor(b.y) - 1, Math.floor(b.y) + 1])
+    for (const hx of [x - 1, x, x + 1])
+      if (tileAt(lv, hx, y) === "h" && Math.abs(b.x + W / 2 - (hx + 0.5)) < 0.6 && Math.abs(b.y - (y + HOOK_DROP)) < 0.6) return [hx, y];
+  return undefined;
+}
+
+/** Where a hanging body sits: centred under the ring, its top a little below the hook tile's middle. */
+export const HOOK_DROP = 0.55;
+function pinToHook(b: Body) {
+  const [hx, hy] = b.hang!;
+  b.x = hx + 0.5 - W / 2;
+  b.y = hy + HOOK_DROP;
+  b.vx = 0;
+  b.vy = 0;
+  b.ground = false;
 }
 
 /** Is this lantern standing in the door? */
