@@ -233,6 +233,13 @@
   background: var(--aw-navy);
   box-sizing: border-box;
 }
+/* full screen: the keyboard reaches both screen edges and runs under the home bar (it stopped short of both) */
+:global(html.gl-full) .col > .kb {
+  width: calc(100% + max(10px, env(safe-area-inset-left)) + max(10px, env(safe-area-inset-right)));
+  margin: 0 calc(-1 * max(10px, env(safe-area-inset-right))) calc(-1 * max(10px, env(safe-area-inset-bottom)))
+    calc(-1 * max(10px, env(safe-area-inset-left)));
+  padding-bottom: calc(12px + env(safe-area-inset-bottom));
+}
 .side .kb {
   width: 100%;
   margin: 0;

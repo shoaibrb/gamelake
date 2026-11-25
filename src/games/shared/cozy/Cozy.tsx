@@ -127,6 +127,7 @@ export function CozyBar({
   stats,
   ctl,
   track,
+  noMusic,
 }: {
   locale: Locale;
   title: string;
@@ -137,6 +138,8 @@ export function CozyBar({
   ctl: ReturnType<typeof useCozy>;
   /** The music this game plays, named in the sound card (Water Sort's looks). */
   track?: string;
+  /** A game without music (word games, thinking games): the sound card shows Sound only. */
+  noMusic?: boolean;
 }) {
   const t = COZY[locale];
   return (
@@ -154,7 +157,7 @@ export function CozyBar({
       </div>
       {stats && <div className={cz.stats}>{stats}</div>}
       <div className={cz.tools}>
-        <AudioMenu locale={locale} className={cz.tool} track={track} />
+        <AudioMenu locale={locale} className={cz.tool} track={track} noMusic={noMusic} />
         <HopChip className={cz.hop} quiet />
         <DndEye locale={locale} className={cz.tool} />
         <button type="button" className={cz.tool} onClick={ctl.toggleFull} aria-label={ctl.full ? t.exitFull : t.full} title={ctl.full ? t.exitFull : t.full}>

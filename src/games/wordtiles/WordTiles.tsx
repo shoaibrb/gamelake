@@ -11,11 +11,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as RPointerEvent } from "react";
 import type { Locale } from "@/lib/i18n";
 import { GameShell, type EndCard } from "../shared/GameShell";
+import { wtSfx } from "./audio";
 import { CozyBar, CozyStart, cozyEnd, cz, Icon, ICONS, useBoxSize, useCozy, useMenuPeek, CozyPeek, type PeekProps } from "../shared/cozy/Cozy";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, type Profile } from "../shared/profile";
-import { haptic, sfx, unlock } from "../shared/sfx";
+import { haptic, unlock } from "../shared/sfx";
 import { addFontCss } from "../shared/fontLink";
 import { useEmbed } from "../shared/EmbedContext";
 import { finishVs } from "../shared/vs";
@@ -151,7 +152,7 @@ export function WordTiles({ locale }: { locale: Locale }) {
     onEmote: (seat, id) => {
       const mine = seat === table.view?.you;
       setEmote({ text: o.emotes[id] ?? "", mine, key: Date.now() });
-      if (!mine) sfx.pop(4);
+      if (!mine) wtSfx.theirs();
       if (emoteTimer.current) clearTimeout(emoteTimer.current);
       emoteTimer.current = setTimeout(() => setEmote(null), 2200);
     },
@@ -265,7 +266,7 @@ export function WordTiles({ locale }: { locale: Locale }) {
     seenLast.current = key;
     setLog((x) => [...x, describe(tv.last!)]);
     if (tv.last.by !== view?.you) {
-      sfx.pop(4);
+      wtSfx.theirs();
       haptic(8);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -311,8 +312,8 @@ export function WordTiles({ locale }: { locale: Locale }) {
       setProfile(r.profile);
       if (result === "won") {
         particles.current?.fireworks();
-        sfx.win();
-      } else if (result === "lost") sfx.boom();
+        wtSfx.won();
+      } else if (result === "lost") wtSfx.lost();
       const title = w.length > 1 ? t.draw : local ? t.winner(t.player(w[0] + 1)) : w[0] === 0 ? t.won : t.lost;
       say(result === "lost" ? "lost" : "win", title);
       const mine = logRef.current.filter((x) => x.by === 0 && x.pts > 0);
@@ -350,8 +351,8 @@ export function WordTiles({ locale }: { locale: Locale }) {
           say("win", fromBy === 0 && mode !== "local" ? t.hop.bingo : t.bingo);
           particles.current?.fireworks();
         }
-        sfx.pop(Math.min(6, l.cells.length));
-      } else sfx.tap();
+        wtSfx.played(l.cells.length);
+      } else wtSfx.slide();
       if (next.over) {
         finish(next);
         return;
@@ -405,11 +406,11 @@ export function WordTiles({ locale }: { locale: Locale }) {
     }
     setPend((x) => [...x, { i, k, l }]);
     setSel(null);
-    sfx.tap();
+    wtSfx.place();
   };
   const takeBack = (i: number) => {
     setPend((x) => x.filter((p) => p.i !== i));
-    sfx.tap();
+    wtSfx.slide();
   };
   const recall = () => {
     setPend([]);
@@ -425,7 +426,7 @@ export function WordTiles({ locale }: { locale: Locale }) {
       }
       return a;
     });
-    sfx.tap();
+    wtSfx.slide();
   };
 
   // drag: the tile follows the finger; let go over a square to place it there
@@ -435,7 +436,7 @@ export function WordTiles({ locale }: { locale: Locale }) {
     if (!myTurn) return;
     if (swapMode) {
       setSwapSel((x) => (x.includes(k) ? x.filter((y) => y !== k) : [...x, k]));
-      sfx.tap();
+      wtSfx.pick();
       return;
     }
     drag.current = { k, x: e.clientX, y: e.clientY, moved: false, el: e.currentTarget as HTMLElement };
@@ -455,7 +456,7 @@ export function WordTiles({ locale }: { locale: Locale }) {
     if (!d) return;
     if (!d.moved) {
       setSel((x) => (x === d.k ? null : d.k));
-      sfx.tap();
+      wtSfx.pick();
       return;
     }
     const hit = document.elementsFromPoint(e.clientX, e.clientY).find((el) => (el as HTMLElement).dataset?.cell !== undefined) as HTMLElement | undefined;
@@ -477,7 +478,7 @@ export function WordTiles({ locale }: { locale: Locale }) {
     if (!c.ok) {
       setMsg(c.err === "word" ? t.err.word((c.bad ?? []).join(", ")) : t.err[c.err]);
       haptic([10, 30, 10]);
-      sfx.tap();
+      wtSfx.nope();
       return;
     }
     const m: Move = { kind: "play", tiles };
@@ -525,7 +526,7 @@ export function WordTiles({ locale }: { locale: Locale }) {
       const line = t.teach(b.main, b.score);
       setLesson(line);
       say("think", line);
-      sfx.flag();
+      wtSfx.bell();
     });
   };
   const applyHint = () => {
@@ -590,7 +591,7 @@ export function WordTiles({ locale }: { locale: Locale }) {
   const choose = (m: Mode) => {
     setPick(m);
     store(PICK, m);
-    sfx.tap();
+    wtSfx.pick();
   };
   const toMenu = () => {
     if (online) table.leave();
@@ -837,6 +838,7 @@ export function WordTiles({ locale }: { locale: Locale }) {
     <GameShell
       locale={locale}
       scene="wordtiles"
+      noMusic
       modes={[{ id: mode, label: modeLabel }]}
       mode={mode}
       onMode={() => {}}
@@ -862,6 +864,7 @@ export function WordTiles({ locale }: { locale: Locale }) {
       <div {...ctl.rootProps} className={cz.root}>
         <CozyBar
           locale={locale}
+          noMusic
           title={t.title}
           mode={phase === "play" ? `${modeLabel} · ${t.tilesLeft(bagN)}` : undefined}
           onMenu={phase === "play" ? peek.open : undefined}

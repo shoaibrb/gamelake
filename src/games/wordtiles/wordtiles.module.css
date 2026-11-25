@@ -7,6 +7,8 @@
   --wt-pink: #ff48b0;
   --wt-yellow: #ffe800;
   --wt-ink: #1d2a6b;
+  /* full screen paints the whole screen (status bar included) in the game's paper, not the kit's default */
+  --cz-full-bg: #f3ece0;
   --cz-ink: var(--wt-ink);
   --cz-sub: #4a5a8f;
   --cz-card: #fffdf6;
@@ -43,6 +45,17 @@
   color: var(--wt-paper);
   border-bottom: 4px solid var(--wt-pink);
   --cz-sub: var(--wt-yellow);
+  /* edge to edge: the bar runs over the root's padding to both sides and the top (it sat as an inset box) */
+  margin: -10px calc(-1 * clamp(8px, 2vw, 18px)) 0;
+  padding: 8px clamp(8px, 2vw, 18px);
+}
+:global(html.gl-full) .look header[data-gl-bar] {
+  margin-top: calc(-1 * (env(safe-area-inset-top) + 10px));
+  padding-top: calc(env(safe-area-inset-top) + 8px);
+  margin-left: calc(-1 * max(10px, env(safe-area-inset-left)));
+  margin-right: calc(-1 * max(10px, env(safe-area-inset-right)));
+  padding-left: max(10px, env(safe-area-inset-left));
+  padding-right: max(10px, env(safe-area-inset-right));
 }
 
 .field {

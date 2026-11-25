@@ -12,13 +12,14 @@ import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties }
 import type { Locale } from "@/lib/i18n";
 import { dailyNumber, todayKey } from "../minesweeper/engine";
 import { GameShell, type EndCard } from "../shared/GameShell";
+import { awSfx } from "./audio";
 import { CozyBar, CozyStart, CozyStat, cozyEnd, cz, COZY, Icon, ICONS, useBoxSize, useCozy, useMenuPeek, CozyPeek, type PeekProps } from "../shared/cozy/Cozy";
 import { peekPlayLink } from "../shared/playLink";
 import { chrome } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
-import { haptic, sfx, unlock } from "../shared/sfx";
+import { haptic, unlock } from "../shared/sfx";
 import { addFontCss } from "../shared/fontLink";
 import { takeDailyLink } from "../shared/dailies";
 import { useEmbed } from "../shared/EmbedContext";
@@ -223,7 +224,7 @@ export function ArrowWords({ locale }: { locale: Locale }) {
     onEmote: (seat, id) => {
       const mine = seat === table.view?.you;
       setEmote({ text: o.emotes[id] ?? "", mine, key: Date.now() });
-      if (!mine) sfx.pop(4);
+      if (!mine) awSfx.nudge();
       if (emoteTimer.current) clearTimeout(emoteTimer.current);
       emoteTimer.current = setTimeout(() => setEmote(null), 2200);
     },
@@ -266,7 +267,7 @@ export function ArrowWords({ locale }: { locale: Locale }) {
   useEffect(() => {
     if (wasCounting.current && !counting && race && view?.status === "playing") {
       say("happy", o.go);
-      sfx.flag();
+      awSfx.bell();
     }
     wasCounting.current = counting;
   }, [counting, race, view?.status, say, o.go]);
@@ -343,7 +344,7 @@ export function ArrowWords({ locale }: { locale: Locale }) {
       }
       const stars = starsFor(h);
       if (stars >= 2) particles.current?.fireworks();
-      sfx.win();
+      awSfx.solved();
       say("win", t.endTitle);
       setTimeout(
         () =>
@@ -418,7 +419,7 @@ export function ArrowWords({ locale }: { locale: Locale }) {
       else {
         setWrong(new Set(bad));
         say("nervous", t.wrong(bad.length));
-        sfx.boom();
+        awSfx.wrong();
       }
     } else if (active && active.cells.every((i) => inp[i])) {
       if (active.cells.every((i) => inp[i] === (grid.cells[i] as { ch: string }).ch)) say("happy", t.hop.ok);
@@ -450,7 +451,7 @@ export function ArrowWords({ locale }: { locale: Locale }) {
       setWrong(w);
     }
     setInput(nx);
-    sfx.tap();
+    awSfx.letter();
     haptic(4);
     const k = active.cells.indexOf(cursor);
     if (k < active.cells.length - 1) setCursor(active.cells[k + 1]);
@@ -475,7 +476,7 @@ export function ArrowWords({ locale }: { locale: Locale }) {
       jamo.current = { cell: cursor, j: toJamo(nx[cursor]) };
     }
     setInput(nx);
-    sfx.tap();
+    awSfx.letter();
     after(nx);
   };
   const mod = (fn: KanaMod) => {
@@ -486,7 +487,7 @@ export function ArrowWords({ locale }: { locale: Locale }) {
     const nx = input.slice();
     nx[i] = v;
     setInput(nx);
-    sfx.tap();
+    awSfx.letter();
     after(nx);
   };
   const back = () => {
@@ -510,7 +511,7 @@ export function ArrowWords({ locale }: { locale: Locale }) {
     if (!rev.has(at)) nx[at] = "";
     setCursor(at);
     setInput(nx);
-    sfx.unflag();
+    awSfx.erase();
     after(nx);
   };
   const flip = () => {
@@ -530,7 +531,7 @@ export function ArrowWords({ locale }: { locale: Locale }) {
         setCursor(i);
         if (wordAt(i, dir) < 0) setDir(dir === "a" ? "d" : "a");
       }
-      sfx.tap();
+      awSfx.pick();
       return;
     }
     if (cl.k === "c" && cl.clues.length) {
@@ -539,7 +540,7 @@ export function ArrowWords({ locale }: { locale: Locale }) {
       const w = grid.words[cl.clues[pickIdx].word];
       setDir(w.dir);
       setCursor(w.cells.find((x) => !input[x]) ?? w.cells[0]);
-      sfx.tap();
+      awSfx.pick();
     }
   };
 
@@ -550,10 +551,10 @@ export function ArrowWords({ locale }: { locale: Locale }) {
     setWrong(new Set(bad));
     if (bad.length) {
       say("nervous", t.wrong(bad.length));
-      sfx.boom();
+      awSfx.wrong();
     } else {
       say("happy", t.hop.good);
-      sfx.flag();
+      awSfx.bell();
     }
   };
   /** Teach me: Hops writes one right letter (the run becomes practice). */
@@ -578,7 +579,7 @@ export function ArrowWords({ locale }: { locale: Locale }) {
       setWrong(w);
     }
     say("think", t.hop.teach);
-    sfx.flag();
+    awSfx.bell();
     save(nx, r, h);
     after(nx, h);
   };
@@ -641,7 +642,7 @@ export function ArrowWords({ locale }: { locale: Locale }) {
   const chooseDiff = (d: Diff) => {
     setPick(d);
     store(PICK, d);
-    sfx.tap();
+    awSfx.pick();
   };
   const press = (m: Mode) => {
     if (!poolReady && m !== "race") {
@@ -698,7 +699,7 @@ export function ArrowWords({ locale }: { locale: Locale }) {
       flow
         ? Math.min((size.w - 8) / C, 30)
         : narrow
-        ? Math.min((size.w - 8) / C, (size.h - kbH - barH - 24) / R)
+        ? Math.min((size.w - 8) / C, (size.h - kbH - barH - 48) / R)
         : Math.min(Math.min(size.w * 0.58, 760) / C, (size.h - 16 - (touch ? kbH : 0)) / R, 92),
     ),
   );
@@ -826,6 +827,7 @@ export function ArrowWords({ locale }: { locale: Locale }) {
     <GameShell
       locale={locale}
       scene="arrowwords"
+      noMusic
       modes={[{ id: mode, label: modeLabel }]}
       mode={mode}
       onMode={() => {}}
@@ -859,6 +861,7 @@ export function ArrowWords({ locale }: { locale: Locale }) {
       <div {...ctl.rootProps} className={`${cz.root} ${s.page}`} data-flow={flow || undefined}>
         <CozyBar
           locale={locale}
+          noMusic
           title={t.title}
           mode={phase === "play" ? (race ? `${o.race} · ${raceLine}` : `${modeLabel} · ${grid ? `${grid.R} × ${grid.C}` : ""}`) : undefined}
           onMenu={phase === "play" ? peek.open : undefined}
@@ -885,9 +888,11 @@ export function ArrowWords({ locale }: { locale: Locale }) {
                 </div>
               ) : size.w > 0 && narrow ? (
                 <div className={s.col}>
-                  {gridEl}
-                  <div className={s.cbWrap}>{clueBar}</div>
+                  {/* the grid sits in the middle of the room above; the clue bar rests on the keyboard, in thumb reach */}
                   <div className={s.grow} />
+                  {gridEl}
+                  <div className={s.grow} />
+                  <div className={s.cbWrap}>{clueBar}</div>
                   {keyboard}
                 </div>
               ) : size.w > 0 ? (

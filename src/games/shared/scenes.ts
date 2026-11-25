@@ -1130,10 +1130,8 @@ export const SCENES: Record<string, Scene> = {
     c: ["#f6ecd6", "#f1e3c6", "#e9d7b3"],
     ink: "#1d5f86",
     a: 0.07,
-    marks: [
-      ["rings", 6, 86, 110, 0],
-      ["rings", 94, 12, 80, 0, 0.05],
-    ],
+    // plain paper: the faint rings read as smudges on the board (25 Nov 2026)
+    marks: [],
   },
   // Color Lines: midnight velvet, faint brass rings at two corners
   colorlines: {
@@ -1151,10 +1149,8 @@ export const SCENES: Record<string, Scene> = {
     tex: "weave",
     ink: "#0078bf",
     a: 0.06,
-    marks: [
-      ["rings", 6, 86, 120, 0],
-      ["rings", 94, 12, 90, 0, 0.05],
-    ],
+    // plain paper: the faint rings read as smudges on the board (25 Nov 2026)
+    marks: [],
   },
   // Word Chain: hanji paper, faint rings of ink at two corners
   wordchain: {

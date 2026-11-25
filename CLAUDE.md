@@ -1259,6 +1259,8 @@ coral, Rammetto One titles + Kalam letters self-hosted in `/fonts/arrowwords.css
   ONE_SHOT, bit appended to DAILY_BITS). Boards TIME (`TIME_GAMES`, `board: secs`). Challenge = race plugin `tables/src/plugins/arrowwords.ts`
   ("first", byLocale): both get the grid from the table's seed; the browser sends its letters, the table counts the right ones and calls it
   done only when all are right (≥ 250 ms a word since the start).
+- No music; its own quiet pencil-on-paper sounds (`audio.ts`, `awSfx`). Phones: the grid sits centred above, the clue bar rests on the
+  keyboard, and in full screen the keyboard runs edge to edge and under the home bar.
 - Guide how-to-play-arrow-words (en), page guides in 12 (`/home/claude/tools/aw/content.py`). Cover `/home/claude/tools/aw/cover/make.py`
   (a real Easy grid). Density/timing checks `/home/claude/tools/aw/t2.mts`, `t3.mts`.
 
@@ -1288,6 +1290,8 @@ shadow, the last move pink; Unbounded + DM Mono self-hosted (`/fonts/wordtiles.c
 - Page guides in 12, gameSeo for the indexed markets, guide how-to-play-word-tiles (en). Cover `/home/claude/wtools/cover/make.py` (a real
   board from the engine, `state.ts`). Tests `/home/claude/tests/wordtiles/play.py pc|ph [port] [locale]` (Teach me's words to the end card),
   `net.py [pages port]` (two browsers on wrangler dev 8798 + pages dev 8799).
+- No music; its own quiet wooden-tile sounds (`audio.ts`, `wtSfx`). The bar runs edge to edge (it sat as an inset box in full screen) and
+  full screen is painted in the game's paper (`--cz-full-bg`).
 
 ## Guides for Stop!, Color by Number, Color Lines (23 Nov 2026)
 Shoaib set the 900 rule aside for these ("disregard the 900 rule for now, get all ready"): every game's how-to-play guide is in all 12
@@ -1497,6 +1501,12 @@ synthesized band `romanceTrack`, picked to suit the game: lounge piano for cards
 the band's code loads on the first bar). GameShell sets it (`gameTrack(useGameId())`) in an effect declared BEFORE the one that asks for
 music, and only when the game hasn't set its own track; the old lake tune plays only for a game missing from `SPECS`. A new game gets
 an entry there (or its own track). Music stays off until the player turns it on. Gomoku, Hangman and Pool stay without music (`noMusic`).
+**HARD RULE: every game has its OWN sound effects (Shoaib, 25 Nov 2026).** New games and revamps make their sounds in their own
+`src/games/<id>/audio.ts` (synth helpers `osc` / `hiss` from `shared/synth.ts`, through `sfxOut`, so the Sound switch mutes them), fitted to
+the game's world (pencil on paper, wooden tiles, a garden, a racetrack); the shared `sfx.tap/pop/flag/boom` are not a game's sound set.
+Never the loud `boom` pop for a loss, a death or a wrong answer: a loss is a quiet settling pair of notes. Word games and quiet puzzles
+keep everything subtle (volumes ≈ 0.03–0.06, soft filters, no sharp attacks) and play NO music (GameShell `noMusic`, `CozyBar noMusic`,
+no `gameMusic` entry): Arrow Words and Word Tiles were the first (`awSfx`, `wtSfx`). Listen to every new sound before release.
 Sound and music start OFF on gamelake.com (Nov 14 2026): `prefs` default `{ sfx: false, music: false }`; embeds (`/embed/<id>/`)
 start with both ON (Shoaib, 14 Nov); a stored choice wins either way. Storage keys `gl-sound-on` / `gl-music-on` ("1" = on, "0" = off). The old `gl-muted` / `gl-music` keys are ignored on purpose: don't bring them back.
 `setMuted` / `setMusic` fire the `gl-audio` window event; `useAudioSync.ts` keeps switches in step (GameShell, `AudioMenu`,
