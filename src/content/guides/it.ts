@@ -140,6 +140,31 @@ const it: GuideSet = {
         ["Posso sfidare un amico?", "Sì. Sfida un amico online: ricevete entrambi gli stessi cinque segnali nello stesso momento e vincono i tocchi più veloci."],
       ],
     },
+    wordtiles: {
+      intro:
+        "Gioca gratis a Tessere di Parole: il classico gioco di parole da tavolo in cui formi parole incrociate con sette tessere. Metti le tessere su una sola riga collegata alle parole già sul tabellone, usa le caselle colorate per raddoppiare o triplicare una lettera o l'intera parola, e usa tutte e sette le tessere in un turno per 50 punti in più. Gioca contro Hops in Facile, Normale o Difficile, passa il telefono in due tenendo nascoste le tessere, oppure gioca online da 2 a 4 persone con un link. Ogni parola viene controllata nel dizionario della lingua della pagina, e il sacchetto si mescola una sola volta all'inizio, allo stesso modo per tutti.",
+      howTo: [
+        "Scegli il livello di Hops, 2 giocatori su un dispositivo o Online, e premi Gioca. Ricevi sette tessere; la prima parola passa sulla stella al centro.",
+        "Trascina le tessere dal leggio al tabellone, oppure tocca una tessera e poi una casella. Tocca una tessera posata per riprenderla. Le tessere di un turno vanno su una riga o una colonna, senza spazi.",
+        "Il pulsante Gioca mostra quanto vale la mossa. Premilo: ogni parola nuova viene controllata e contata, e il leggio si riempie dal sacchetto.",
+        "Bloccato? Cambia qualche tessera (se nel sacchetto ce ne sono almeno sette) o passa. Quando il sacchetto è vuoto e qualcuno usa l'ultima tessera, la partita finisce e vince il punteggio più alto.",
+      ],
+      tips: [
+        "L'azzurro raddoppia la lettera, il blu la triplica, il rosa chiaro raddoppia la parola e il fucsia la triplica. Metti la lettera più preziosa su una casella lettera che forma due parole.",
+        "Le parole corte accostate a un'altra valgono doppio: ogni tessera forma anche una piccola parola incrociata.",
+        "Tieni il leggio equilibrato: circa tre vocali e quattro consonanti. Cambia presto un leggio pieno di lettere doppie.",
+        "Non aprire una casella parola tripla al giocatore dopo di te. Se la mossa ne lascia una a portata, cerca un posto più tranquillo.",
+        "Usare tutte e sette le tessere vale 50 punti in più: tieni lettere comuni come A, E e I e punta a una parola di sette lettere.",
+      ],
+      faq: [
+        ["Come si gioca a Tessere di Parole?", "A turno, forma parole su un tabellone di 15 × 15 con le sette tessere del tuo leggio. Le tessere vanno su una riga collegata alle parole già posate, la prima parola passa sulla stella e ogni parola deve essere nel dizionario. Le caselle colorate moltiplicano i punti, vince il punteggio più alto."],
+        ["A cosa serve il jolly?", "Nel sacchetto ce ne sono due. Il jolly diventa la lettera che scegli quando lo posi, ma vale 0 punti."],
+        ["Quando finisce la partita?", "Quando il sacchetto è vuoto e qualcuno usa l'ultima tessera: guadagna i punti rimasti sui leggii degli altri, che li perdono. Finisce anche dopo sei turni di fila senza punti."],
+        ["Quali parole valgono?", "Quelle dell'elenco di parole della lingua della pagina: parole comuni e le loro forme abituali, di almeno due lettere. Niente nomi propri, abbreviazioni o parolacce."],
+        ["Posso giocare online con gli amici?", "Sì. Premi Online sulla carta iniziale per creare un tavolo e condividere il link, oppure usa la partita rapida. Da 2 a 4 persone, 90 secondi a turno; se il tempo scade passi, e Hops occupa i posti vuoti."],
+        ["È gratis?", "Sì, gratis su telefono e computer, senza account né download."],
+      ],
+    },
     wordchain: {
       intro:
         "Gioca gratis alla catena di parole: di' una parola che inizia con l'ultima lettera della precedente, senza ripetere e entro 15 secondi. Sfida Hops in Facile, Normale o Difficile, passa il telefono tra 2 e 4 giocatori o prova la sfida del giorno: la stessa parola iniziale per tutti e 60 secondi per la catena più lunga.",

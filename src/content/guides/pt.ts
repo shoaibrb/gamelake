@@ -141,6 +141,31 @@ const pt: GuideSet = {
         ["Posso competir com um amigo?", "Sim. Desafie um amigo online: os dois recebem os mesmos cinco sinais ao mesmo tempo e os toques mais rápidos vencem."],
       ],
     },
+    wordtiles: {
+      intro:
+        "Jogue Peças de Letras grátis: o clássico jogo de palavras de tabuleiro em que você forma palavras como numa palavra cruzada com sete peças. Coloque as peças numa linha ligadas às palavras do tabuleiro, use as casas coloridas para dobrar ou triplicar uma letra ou a palavra inteira, e use as sete peças numa jogada para ganhar 50 pontos a mais. Jogue contra o Hops no Fácil, Normal ou Difícil, passe o celular entre dois jogadores com as peças escondidas, ou jogue online de 2 a 4 pessoas por um link. Cada palavra é conferida no dicionário do idioma da página, e o saco é embaralhado uma vez no começo, igual para todos.",
+      howTo: [
+        "Escolha o nível do Hops, 2 jogadores num aparelho ou Online, e toque em Jogar. Você recebe sete peças; a primeira palavra passa pela estrela do centro.",
+        "Arraste peças do suporte para o tabuleiro, ou toque numa peça e depois numa casa. Toque numa peça do tabuleiro para recolhê-la. As peças de uma jogada ficam numa linha ou coluna, sem buracos.",
+        "O botão de jogar mostra quanto a jogada vale. Toque nele: cada palavra nova é conferida e pontuada, e o suporte é completado com peças do saco.",
+        "Sem saída? Troque algumas peças (com pelo menos sete no saco) ou passe. Quando o saco esvazia e alguém usa a última peça, o jogo acaba e vence a maior pontuação.",
+      ],
+      tips: [
+        "Azul-claro dobra a letra, azul-escuro triplica, rosa-claro dobra a palavra e rosa-forte triplica. Ponha sua letra mais valiosa numa casa de letra que forme duas palavras.",
+        "Palavras curtas encostadas em outra pontuam em dobro: cada peça forma também uma palavrinha cruzada.",
+        "Mantenha um bom equilíbrio: cerca de três vogais e quatro consoantes. Troque cedo um suporte cheio de letras repetidas.",
+        "Não abra uma casa de palavra tripla para o próximo jogador. Se a jogada deixar uma ao alcance, procure outro lugar.",
+        "Usar as sete peças vale 50 pontos extras, então guarde letras comuns como A, E e S para montar uma palavra de sete letras.",
+      ],
+      faq: [
+        ["Como se joga Peças de Letras?", "Em turnos, forme palavras num tabuleiro de 15 × 15 com as sete peças do seu suporte. As peças vão numa linha ligadas às palavras que já estão lá, a primeira passa pela estrela do centro e toda palavra precisa estar no dicionário. As casas coloridas multiplicam os pontos e vence quem tiver mais pontos."],
+        ["Para que serve a peça em branco?", "Há duas no saco. Ela pode ser qualquer letra que você escolher ao colocá-la, mas vale 0 ponto."],
+        ["Quando o jogo termina?", "Quando o saco está vazio e alguém usa a última peça: essa pessoa ganha os pontos que sobraram nos suportes dos outros, que os perdem. Também termina após seis jogadas seguidas sem pontos."],
+        ["Quais palavras valem?", "As da lista de palavras do idioma da página: palavras comuns e suas formas usuais, com pelo menos duas letras. Sem nomes, abreviações nem palavrões."],
+        ["Posso jogar online com amigos?", "Sim. Toque em Online no cartão inicial para criar uma mesa e mandar o link, ou use a partida rápida. De 2 a 4 pessoas, 90 segundos por vez; se o tempo acabar você passa, e o Hops ocupa os lugares vazios."],
+        ["É grátis?", "Sim, grátis no celular e no computador, sem conta e sem download."],
+      ],
+    },
     wordchain: {
       intro:
         "Jogue corrente de palavras grátis: diga uma palavra que comece com a última letra da anterior, sem repetir e em até 15 segundos. Jogue contra o Hops no Fácil, Normal ou Difícil, passe o celular entre 2 e 4 jogadores ou tente o desafio diário: a mesma palavra inicial para todos e 60 segundos para fazer a maior corrente.",

@@ -2258,3 +2258,5 @@ Archivo Black (public/fonts/dominorush.css) — SIL Open Font License 1.1, Copyr
 Russo One (public/fonts/dirtflip.css) — SIL Open Font License 1.1, Copyright 2011-2012 Jovanny Lemonad, Reserved Font Name "Russo", via Fontsource.
 Rammetto One (public/fonts/arrowwords.css) — SIL Open Font License 1.1, Copyright 2011 by Sorkin Type Co (www.sorkintype.com), with Reserved Font Name "Rammetto", via Fontsource.
 Kalam (public/fonts/arrowwords.css) — SIL Open Font License 1.1, Copyright 2014 Indian Type Foundry (info@indiantypefoundry.com), via Fontsource.
+Unbounded (public/fonts/wordtiles.css) — SIL Open Font License 1.1, Copyright 2022 The Unbounded Project Authors (https://github.com/googlefonts/unbounded), via Fontsource.
+DM Mono (public/fonts/wordtiles.css) — SIL Open Font License 1.1, Copyright 2020 The DM Mono Project Authors (https://www.github.com/googlefonts/dm-mono), via Fontsource.

@@ -151,6 +151,8 @@ export const TABLE_GAMES = {
   go: { kind: "turn", seats: { min: 2, max: 2 }, turnS: 45, options: { size: { values: ["9", "13", "19"], default: "9", tag: true } } },
   // Word Chain: 2–4 people in the table's language (quick match pairs the same language), 15 s a word, last one standing wins
   wordchain: { kind: "turn", seats: { min: 2, max: 4 }, turnS: 15, byLocale: true },
+  // Word Tiles: 2–4 people, 90 s a turn (running out passes the turn), the table holds the bag and the racks
+  wordtiles: { kind: "turn", seats: { min: 2, max: 4 }, turnS: 90, byLocale: true },
   // Stop! (categories): 2–8 people write at once in the table's language; the table keeps the words hidden until the pens are down
   stop: { kind: "live", seats: { min: 2, max: 8 }, byLocale: true, options: { length: { values: ["3", "5"], default: "3", tag: true } } },
   // Color by Number: 2–4 paint one picture together (co-op, nobody wins); Hops paints a patch now and then in an empty seat

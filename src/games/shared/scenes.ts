@@ -1145,6 +1145,17 @@ export const SCENES: Record<string, Scene> = {
       ["rings", 94, 12, 80, 0, 0.05],
     ],
   },
+  // Word Tiles: riso paper, faint blue rings at two corners
+  wordtiles: {
+    c: ["#f7f3ea", "#efe8d8", "#e6dcc6"],
+    tex: "weave",
+    ink: "#0078bf",
+    a: 0.06,
+    marks: [
+      ["rings", 6, 86, 120, 0],
+      ["rings", 94, 12, 90, 0, 0.05],
+    ],
+  },
   // Word Chain: hanji paper, faint rings of ink at two corners
   wordchain: {
     c: ["#f8efdc", "#ead9b6", "#dcc69b"],

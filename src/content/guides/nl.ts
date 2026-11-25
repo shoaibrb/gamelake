@@ -140,6 +140,31 @@ const nl: GuideSet = {
         ["Kan ik het tegen een vriend opnemen?", "Ja. Daag online een vriend uit: jullie krijgen allebei dezelfde vijf signalen op hetzelfde moment, en de snelste tikken winnen."],
       ],
     },
+    wordtiles: {
+      intro:
+        "Speel Woordtegels gratis online: het klassieke bordspel met woorden waarin je met zeven lettertegels woorden legt zoals in een kruiswoordpuzzel. Leg je tegels in één lijn die aansluit op de woorden op het bord, gebruik de gekleurde vakjes om een letter of het hele woord te verdubbelen of te verdrievoudigen, en leg alle zeven tegels in één beurt voor 50 punten extra. Speel tegen Hops op Makkelijk, Normaal of Moeilijk, geef één telefoon door met z'n tweeën terwijl de tegels verborgen blijven, of speel online met 2 tot 4 mensen via een link. Elk woord wordt gecontroleerd in het woordenboek van de taal van de pagina, en de zak wordt aan het begin één keer geschud, voor iedereen even eerlijk.",
+      howTo: [
+        "Kies het niveau van Hops, 2 spelers op één apparaat of Online, en druk op Spelen. Je krijgt zeven tegels; het eerste woord ligt op de ster in het midden.",
+        "Sleep tegels van je plankje naar het bord, of tik op een tegel en dan op een vakje. Tik op een gelegde tegel om hem terug te nemen. De tegels van één beurt liggen in één rij of kolom, zonder gaten.",
+        "De knop Leggen laat zien wat de zet waard is. Druk erop: elk nieuw woord wordt gecontroleerd en geteld, en je plankje wordt aangevuld uit de zak.",
+        "Vast? Ruil een paar tegels (zolang er minstens zeven in de zak zitten) of pas. Is de zak leeg en legt iemand zijn laatste tegel, dan is het spel voorbij en wint de hoogste score.",
+      ],
+      tips: [
+        "Lichtblauw verdubbelt de letter, donkerblauw verdrievoudigt hem, lichtroze verdubbelt het woord en felroze verdrievoudigt het. Leg je duurste letter op een lettervakje dat twee woorden vormt.",
+        "Korte woorden langs een ander woord tellen dubbel: elke tegel vormt ook een klein dwarswoord.",
+        "Houd je plankje in balans: ongeveer drie klinkers en vier medeklinkers. Ruil een plankje vol dezelfde letters liever vroeg.",
+        "Open geen driedubbel woordvakje voor de volgende speler. Laat je zet er een binnen bereik, zoek dan een rustiger plek.",
+        "Alle zeven tegels in één keer levert 50 punten op: houd veelvoorkomende letters zoals E, N en R en werk naar een woord van zeven letters.",
+      ],
+      faq: [
+        ["Hoe speel je Woordtegels?", "Om de beurt leg je woorden op een bord van 15 × 15 met de zeven tegels op je plankje. De tegels liggen in één lijn en sluiten aan op de woorden op het bord, het eerste woord ligt op de ster en elk woord moet in het woordenboek staan. Gekleurde vakjes vermenigvuldigen de punten, de hoogste score wint."],
+        ["Waar is de blanco tegel voor?", "Er zitten er twee in de zak. Een blanco tegel wordt de letter die je kiest als je hem legt, maar hij is 0 punten waard."],
+        ["Wanneer is het spel afgelopen?", "Als de zak leeg is en iemand zijn laatste tegel legt: die krijgt de punten op de plankjes van de anderen, en zij verliezen ze. Het stopt ook na zes beurten op rij zonder punten."],
+        ["Welke woorden tellen?", "Die uit de woordenlijst van de taal van de pagina: gewone woorden en hun gebruikelijke vormen, van minstens twee letters. Geen namen, afkortingen of scheldwoorden."],
+        ["Kan ik online met vrienden spelen?", "Ja. Druk op Online op de startkaart om een tafel te maken en de link te delen, of gebruik snel spelen. 2 tot 4 mensen, 90 seconden per beurt; is de tijd om, dan pas je, en Hops vult lege plekken."],
+        ["Is het gratis?", "Ja, gratis op telefoon en computer, zonder account of download."],
+      ],
+    },
     wordchain: {
       intro:
         "Speel gratis woordketting: zeg een woord dat begint met de laatste letter van het vorige woord, zonder herhalen en binnen 15 seconden. Speel tegen Hops op Makkelijk, Normaal of Moeilijk, geef één telefoon door aan 2 tot 4 spelers of probeer de dagopdracht: hetzelfde startwoord voor iedereen en 60 seconden voor de langste ketting.",

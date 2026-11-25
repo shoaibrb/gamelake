@@ -39,6 +39,7 @@ import { hidden } from "./hidden";
 import { janggi } from "./janggi";
 import { go } from "./go";
 import { wordchain } from "./wordchain";
+import { wordtiles } from "./wordtiles";
 import { stop } from "./stop";
 import { colorbynumber } from "./colorbynumber";
 import { colorlines } from "./colorlines";
@@ -146,6 +147,7 @@ export const PLUGINS: Record<TableGame, Plugin> = {
   janggi,
   go,
   wordchain,
+  wordtiles,
   stop,
   colorbynumber,
   colorlines,

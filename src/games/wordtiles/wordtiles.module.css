@@ -1,0 +1,542 @@
+/* Riso Print (Shoaib approved the Word Tiles mockup, 25 Nov 2026): cream paper with a blue riso dot grain, riso blue, fluorescent
+   pink and yellow, navy ink. Tiles are yellow with a pink offset shadow; the last move is pink. Unbounded titles, DM Mono numbers. */
+.look {
+  --wt-paper: #f7f3ea;
+  --wt-blue: #0078bf;
+  --wt-blue2: #1d63a8;
+  --wt-pink: #ff48b0;
+  --wt-yellow: #ffe800;
+  --wt-ink: #1d2a6b;
+  --cz-ink: var(--wt-ink);
+  --cz-sub: #4a5a8f;
+  --cz-card: #fffdf6;
+  --cz-line: rgba(29, 42, 107, 0.16);
+  --cz-tool: var(--wt-blue2);
+  --cz-btn: var(--wt-blue);
+  --cz-btn-ink: var(--wt-paper);
+  --cz-btn-shadow: 4px 4px 0 var(--wt-pink);
+  --cz-on: var(--wt-pink);
+  --cz-on-ink: #fff;
+  --cz-accent: var(--wt-pink);
+  --cz-card-a: var(--wt-blue);
+  --cz-card-b: var(--wt-pink);
+  --cz-title: "Unbounded", var(--font-display);
+  --cz-num: "DM Mono", ui-monospace, monospace;
+  --cz-full-bg: var(--wt-paper);
+  --cz-end: var(--wt-paper);
+  --cz-end-shadow: 6px 6px 0 var(--wt-pink), 0 24px 60px rgba(29, 42, 107, 0.3);
+  --cz-star: var(--wt-pink);
+  --cz-star-off: rgba(29, 42, 107, 0.14);
+  --cz-go-radius: 14px;
+  --surface-raised: #fffdf6;
+  --ink: var(--wt-ink);
+  --ink-muted: #4a5a8f;
+  background-color: var(--wt-paper);
+  background-image: radial-gradient(rgba(0, 120, 191, 0.07) 1px, transparent 1.2px);
+  background-size: 5px 5px;
+  color: var(--wt-ink);
+  font-family: Figtree, var(--font-body, system-ui), sans-serif;
+}
+/* the bar in riso blue with a pink rule */
+.look header[data-gl-bar] {
+  background: var(--wt-blue);
+  color: var(--wt-paper);
+  border-bottom: 4px solid var(--wt-pink);
+  --cz-sub: var(--wt-yellow);
+}
+
+.field {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-height: 0;
+  padding: 8px 10px 12px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.field[data-wide] {
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 18px;
+  padding: 12px 16px;
+}
+.grow {
+  flex: 1;
+  min-height: 4px;
+}
+
+/* ---- board ---------------------------------------------------------------------------------------- */
+.board {
+  display: grid;
+  grid-template-columns: repeat(15, var(--c));
+  grid-auto-rows: var(--c);
+  gap: 1px;
+  padding: 3px;
+  background: var(--wt-ink);
+  flex: none;
+  touch-action: manipulation;
+}
+.cell {
+  all: unset;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--wt-paper);
+  color: var(--wt-ink);
+  font: 700 calc(var(--c) * 0.3) Figtree, sans-serif;
+  cursor: pointer;
+  line-height: 1;
+}
+.cell[data-p="1"] {
+  background: #8cc8ea;
+}
+.cell[data-p="2"] {
+  background: var(--wt-blue);
+  color: #fff;
+}
+.cell[data-p="3"] {
+  background: #ffb3dc;
+}
+.cell[data-p="4"] {
+  background: var(--wt-pink);
+  color: #fff;
+}
+.cell[data-p="5"] {
+  background: var(--wt-yellow);
+  color: var(--wt-pink);
+  font-size: calc(var(--c) * 0.55);
+}
+.cell:focus-visible,
+.tile:focus-visible,
+.rtile:focus-visible {
+  outline: 3px solid var(--wt-pink);
+  outline-offset: -2px;
+}
+.cell[data-hint] {
+  background: color-mix(in srgb, var(--wt-yellow) 45%, var(--wt-paper));
+  box-shadow: inset 0 0 0 2px var(--wt-pink);
+}
+.hintL {
+  font: 900 calc(var(--c) * 0.5) Unbounded, sans-serif;
+  color: var(--wt-pink);
+  opacity: 0.8;
+}
+.tile {
+  all: unset;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--wt-yellow);
+  color: var(--wt-ink);
+  border-radius: 3px;
+  font: 900 calc(var(--c) * 0.52) Unbounded, sans-serif;
+  line-height: 1;
+}
+.tile small {
+  position: absolute;
+  right: 1px;
+  bottom: 0;
+  font: 500 calc(var(--c) * 0.26) "DM Mono", monospace;
+}
+.tile[data-fresh] {
+  background: var(--wt-pink);
+  color: #fff;
+}
+.tile[data-blank] {
+  color: var(--wt-blue);
+}
+.tile[data-pend] {
+  cursor: pointer;
+  background: #fff6a0;
+  box-shadow: inset 0 0 0 2px var(--wt-blue);
+  animation: drop 0.16s ease-out;
+}
+@keyframes drop {
+  from {
+    transform: scale(1.25);
+  }
+}
+
+/* ---- scores, status ----------------------------------------------------------------------------------- */
+.scores {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  max-width: 560px;
+}
+.score {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 12px;
+  border: 2px solid var(--wt-blue);
+  font-weight: 800;
+}
+.score span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+}
+.score b {
+  font: 500 22px "DM Mono", monospace;
+}
+.score[data-turn] {
+  background: var(--wt-pink);
+  border-color: var(--wt-pink);
+  color: #fff;
+}
+.status {
+  margin: 0;
+  width: 100%;
+  max-width: 560px;
+  font-size: 13px;
+  line-height: 1.35;
+  min-height: 2.7em;
+}
+.status b {
+  color: var(--wt-pink);
+}
+
+/* ---- rack and buttons ----------------------------------------------------------------------------------- */
+.rack {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  touch-action: none;
+}
+.rtile,
+.slot,
+.dragTile {
+  width: calc(var(--rh) * 0.92);
+  height: var(--rh);
+  border-radius: 9px;
+  flex: none;
+}
+.slot {
+  border: 2px dashed rgba(29, 42, 107, 0.2);
+  box-sizing: border-box;
+}
+.rtile {
+  all: unset;
+  width: calc(var(--rh) * 0.92);
+  height: var(--rh);
+  border-radius: 9px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--wt-yellow);
+  box-shadow: 3px 3px 0 var(--wt-pink);
+  color: var(--wt-ink);
+  font: 900 calc(var(--rh) * 0.44) Unbounded, sans-serif;
+  cursor: grab;
+  touch-action: none;
+  transition: transform 0.12s;
+}
+.rtile small {
+  position: absolute;
+  right: 4px;
+  bottom: 3px;
+  font: 500 calc(var(--rh) * 0.2) "DM Mono", monospace;
+}
+.rtile[data-sel] {
+  transform: translateY(-6px);
+  box-shadow: 3px 3px 0 var(--wt-pink), 0 0 0 3px var(--wt-blue);
+}
+.rtile[data-swap] {
+  transform: translateY(-6px);
+  background: #fff;
+  box-shadow: 3px 3px 0 var(--wt-blue);
+}
+.rtile[data-dragging] {
+  opacity: 0.3;
+}
+.rtile:disabled {
+  cursor: default;
+  filter: saturate(0.7);
+}
+.dragTile {
+  position: fixed;
+  z-index: 50;
+  pointer-events: none;
+  transform: translate(-50%, -60%) rotate(-4deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--wt-yellow);
+  box-shadow: 4px 4px 0 var(--wt-pink);
+  color: var(--wt-ink);
+  font: 900 calc(var(--rh) * 0.44) Unbounded, sans-serif;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 420px;
+}
+.iconBtn,
+.ghostBtn,
+.go {
+  all: unset;
+  box-sizing: border-box;
+  height: 50px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.iconBtn {
+  width: 50px;
+  border: 2px solid var(--wt-blue);
+  color: var(--wt-blue);
+}
+.iconBtn svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ghostBtn {
+  padding: 0 18px;
+  border: 2px solid var(--wt-blue);
+  color: var(--wt-blue);
+  font: 800 15px Figtree, sans-serif;
+}
+.go {
+  padding: 0 26px;
+  min-width: 120px;
+  gap: 8px;
+  background: var(--wt-blue);
+  color: var(--wt-paper);
+  font: 900 16px Unbounded, sans-serif;
+  text-transform: uppercase;
+  box-shadow: 4px 4px 0 var(--wt-pink);
+}
+.go em {
+  font: 500 13px "DM Mono", monospace;
+  font-style: normal;
+  background: var(--wt-yellow);
+  color: var(--wt-ink);
+  border-radius: 6px;
+  padding: 2px 6px;
+}
+.iconBtn:disabled,
+.ghostBtn:disabled,
+.go:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.go:not(:disabled):active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--wt-pink);
+}
+
+/* ---- side column on wide frames ------------------------------------------------------------------------- */
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 300px;
+  flex: none;
+  align-self: stretch;
+  min-height: 0;
+}
+.log {
+  flex: 1;
+  min-height: 80px;
+  display: flex;
+  flex-direction: column;
+  border: 2px solid var(--wt-ink);
+  border-radius: 12px;
+  padding: 8px 10px;
+  background: #fffdf6;
+  overflow: hidden;
+}
+.log h3 {
+  margin: 0 0 4px;
+  font: 900 12px Unbounded, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.log ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-y: auto;
+  flex: 1;
+  font-size: 13px;
+}
+.log li {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 6px;
+  padding: 2px 0;
+  border-bottom: 1px dotted rgba(29, 42, 107, 0.2);
+}
+.log li span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--cz-sub);
+}
+.log li b {
+  font-weight: 800;
+}
+.log li em {
+  font: 500 13px "DM Mono", monospace;
+  font-style: normal;
+  color: var(--wt-pink);
+}
+.log li[data-me] span {
+  color: var(--wt-blue);
+}
+.bag {
+  margin: 6px 0 0;
+  font-size: 13px;
+}
+.bag b {
+  font-family: "DM Mono", monospace;
+}
+.side .rack {
+  --rh: 46px !important;
+}
+.note {
+  margin: 0;
+  font-size: 12px;
+  color: var(--cz-sub);
+}
+
+/* ---- sheets (blank letter, pass the phone) ---------------------------------------------------------------- */
+.sheet {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(29, 42, 107, 0.4);
+}
+.sheetCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  max-width: 380px;
+  padding: 18px;
+  border-radius: 16px;
+  background: var(--wt-paper);
+  box-shadow: 6px 6px 0 var(--wt-pink);
+  text-align: center;
+}
+.sheetCard h3 {
+  margin: 0;
+  font: 900 18px Unbounded, sans-serif;
+}
+.sheetCard p {
+  margin: 0;
+  font-size: 14px;
+}
+.letters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px;
+}
+.letters button {
+  all: unset;
+  width: 38px;
+  height: 40px;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--wt-yellow);
+  box-shadow: 2px 2px 0 var(--wt-pink);
+  font: 900 17px Unbounded, sans-serif;
+  cursor: pointer;
+}
+
+/* ---- start card hero, end card ----------------------------------------------------------------------------- */
+.hero {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 6px 0;
+}
+.heroTile {
+  width: 34px;
+  height: 38px;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--wt-yellow);
+  box-shadow: 3px 3px 0 var(--wt-pink);
+  color: var(--wt-ink);
+  font: 900 18px Unbounded, sans-serif;
+  transform: rotate(var(--r));
+}
+.endScores {
+  margin: 4px 0 8px;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+}
+.endScores li {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 2px solid var(--wt-blue);
+  font-weight: 800;
+}
+.endScores li[data-me] {
+  background: var(--wt-pink);
+  border-color: var(--wt-pink);
+  color: #fff;
+}
+.endScores b {
+  font: 500 18px "DM Mono", monospace;
+}
+
+.dots {
+  position: absolute;
+  right: 14px;
+  top: 10px;
+  width: 30px;
+  height: 8px;
+  background: radial-gradient(circle, var(--wt-pink) 3px, transparent 3.5px) 0 0 / 10px 8px repeat-x;
+  animation: think 0.9s steps(3) infinite;
+}
+@keyframes think {
+  to {
+    background-position: 30px 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tile[data-pend],
+  .dots {
+    animation: none;
+  }
+}

@@ -487,6 +487,33 @@ export const games: Game[] = [
     },
   },
   {
+    id: "wordtiles",
+    art: "wordtiles",
+    category: "word",
+    // The board word game (rack of 7, premium squares). Its brand names are never our name or slug. Ahrefs (projects doc
+    // gamelake-12-market-game-opportunities, 22–23 Nov 2026): FR scrabble en ligne 60K KD 8, NL wordfeud 99K KD 51, DE scrabble online 25K KD 32,
+    // US scrabble online 25K KD 39, SE wordfeud 21K KD 12, PL scrabble online 12K KD 39; generic words (doc gamelake-four-puzzles-seo, 18 Nov):
+    // PL gra w słowa 5.8K KD 8, BR jogo de palavras 3.1K, ES juego de palabras 2.4K, FR jeu de mots 2.3K / jeu de lettres 1.0K KD 6,
+    // DE wortspiele 2.2K KD 1, IT giochi di parole 1.7K, SE ordspel 1.1K KD 0. tr/nl/ja/ko stay out of the index (no thin translations).
+    indexIn: ["en", "es", "pt", "fr", "de", "it", "pl", "sv"],
+    name: { en: "Word Tiles", es: "Fichas de Letras", pt: "Peças de Letras", tr: "Kelime Taşları", fr: "Jeu de Lettres", de: "Wörter Legen", it: "Tessere di Parole", pl: "Słowne Kafelki", nl: "Woordtegels", sv: "Ordbrickor", ja: "ワードタイル", ko: "워드 타일" },
+    slug: { en: "word-tiles", es: "juego-de-palabras", pt: "jogo-de-palavras", tr: "kelime-taslari", fr: "jeu-de-lettres", de: "wortspiel", it: "gioco-di-parole", pl: "gra-w-slowa", nl: "woordtegels", sv: "ordspel", ja: "word-tiles", ko: "word-tiles" },
+    blurb: {
+      en: "Build words on the board from your 7 tiles and land them on the coloured squares. Play Hops, a friend on one phone, or up to 4 online.",
+      es: "Forma palabras en el tablero con tus 7 fichas y llévalas a las casillas de color. Juega contra Hops, con un amigo o hasta 4 en línea.",
+      pt: "Forme palavras no tabuleiro com as suas 7 peças e use as casas coloridas. Jogue contra o Hops, com um amigo ou até 4 online.",
+      tr: "7 taşınla tahtada kelimeler kur, renkli karelere yerleştir. Hops'a, bir arkadaşına ya da çevrim içi 4 kişiye kadar oyna.",
+      fr: "Forme des mots sur le plateau avec tes 7 lettres et vise les cases colorées. Joue contre Hops, à deux ou jusqu'à 4 en ligne.",
+      de: "Leg mit deinen 7 Steinen Wörter aufs Brett und nutz die farbigen Felder. Spiel gegen Hops, zu zweit oder mit bis zu 4 online.",
+      it: "Forma parole sul tabellone con le tue 7 tessere e sfrutta le caselle colorate. Gioca contro Hops, in due o fino a 4 online.",
+      pl: "Układaj słowa na planszy z 7 płytek i trafiaj w kolorowe pola. Graj z Hopsem, z kimś na jednym telefonie albo do 4 osób online.",
+      nl: "Leg woorden op het bord met je 7 tegels en mik op de gekleurde vakjes. Speel tegen Hops, met z'n tweeën of met tot 4 online.",
+      sv: "Lägg ord på brädet med dina 7 brickor och sikta på de färgade rutorna. Spela mot Hops, två på en telefon eller upp till 4 online.",
+      ja: "7枚のタイルで盤に英単語を並べ、色のマスで高得点をねらおう。Hopsや友だちと、オンラインでは4人まで遊べます。",
+      ko: "타일 7개로 판 위에 영어 단어를 만들고 색깔 칸을 노려요. 홉스나 친구와, 온라인에서는 4명까지 해요.",
+    },
+  },
+  {
     id: "stop",
     art: "stop",
     category: "word",

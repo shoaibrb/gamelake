@@ -141,6 +141,31 @@ const pl: GuideSet = {
         ["Czy mogę zmierzyć się ze znajomym?", "Tak. Wyzwij znajomego online: oboje dostajecie te same pięć sygnałów w tej samej chwili, a wygrywają szybsze dotknięcia."],
       ],
     },
+    wordtiles: {
+      intro:
+        "Zagraj za darmo w Słowne Kafelki: klasyczną planszową grę w słowa, w której z siedmiu płytek z literami układasz słowa jak w krzyżówce. Kładź płytki w jednej linii, tak by łączyły się ze słowami na planszy, trafiaj w kolorowe pola, które podwajają albo potrajają literę lub całe słowo, a za wyłożenie wszystkich siedmiu płytek w jednym ruchu dostaniesz 50 punktów premii. Graj z Hopsem na poziomie Łatwym, Normalnym albo Trudnym, podawaj jeden telefon we dwoje z ukrytymi płytkami albo graj online w 2–4 osoby przez link. Każde słowo jest sprawdzane w słowniku języka strony, a worek miesza się raz na początku, tak samo uczciwie dla wszystkich.",
+      howTo: [
+        "Wybierz poziom Hopsa, 2 graczy na jednym urządzeniu albo Online i naciśnij Graj. Dostajesz siedem płytek; pierwsze słowo przechodzi przez gwiazdę na środku.",
+        "Przeciągaj płytki ze stojaka na planszę albo dotknij płytki, a potem pola. Dotknij położonej płytki, by ją zabrać. Płytki z jednego ruchu leżą w jednym rzędzie albo kolumnie, bez przerw.",
+        "Przycisk Ułóż pokazuje, ile jest wart ruch. Naciśnij go: każde nowe słowo jest sprawdzane i liczone, a stojak uzupełnia się z worka.",
+        "Utknąłeś? Wymień kilka płytek (gdy w worku jest ich co najmniej siedem) albo spasuj. Gdy worek jest pusty i ktoś wyłoży ostatnią płytkę, gra się kończy, a wygrywa najwyższy wynik.",
+      ],
+      tips: [
+        "Jasnoniebieskie pole podwaja literę, ciemnoniebieskie ją potraja, jasnoróżowe podwaja słowo, a różowe je potraja. Najcenniejszą literę kładź na polu literowym, które tworzy dwa słowa.",
+        "Krótkie słowa ułożone wzdłuż innego liczą się podwójnie: każda płytka tworzy też małe słowo w poprzek.",
+        "Trzymaj stojak w równowadze: mniej więcej trzy samogłoski i cztery spółgłoski. Stojak pełen powtórzeń wymień wcześnie.",
+        "Nie otwieraj następnemu graczowi pola potrójnego słowa. Jeśli ruch zostawia je w zasięgu, poszukaj spokojniejszego miejsca.",
+        "Wszystkie siedem płytek naraz to 50 punktów więcej: trzymaj częste litery jak A, I i E i celuj w słowo z siedmiu liter.",
+      ],
+      faq: [
+        ["Jak grać w Słowne Kafelki?", "Na zmianę układacie słowa na planszy 15 × 15 z siedmiu płytek na stojaku. Płytki leżą w jednej linii i łączą się ze słowami na planszy, pierwsze słowo przechodzi przez gwiazdę, a każde słowo musi być w słowniku. Kolorowe pola mnożą punkty, wygrywa najwyższy wynik."],
+        ["Do czego służy blank?", "W worku są dwa blanki. Blank staje się literą, którą wybierzesz przy kładzeniu, ale jest wart 0 punktów."],
+        ["Kiedy kończy się gra?", "Gdy worek jest pusty i ktoś wyłoży ostatnią płytkę: dostaje punkty z płytek, które zostały innym, a oni je tracą. Gra kończy się też po sześciu ruchach z rzędu bez punktów."],
+        ["Jakie słowa są dozwolone?", "Słowa z listy słów języka strony: zwykłe słowa i ich częste formy, co najmniej dwuliterowe. Bez imion, skrótów i wulgaryzmów."],
+        ["Czy mogę grać online ze znajomymi?", "Tak. Naciśnij Online na karcie startowej, żeby założyć stół i wysłać link, albo użyj szybkiej gry. 2–4 osoby, 90 sekund na ruch; gdy czas minie, ruch przepada, a puste miejsca zajmuje Hops."],
+        ["Czy to jest darmowe?", "Tak, za darmo na telefonie i komputerze, bez konta i pobierania."],
+      ],
+    },
     wordchain: {
       intro:
         "Zagraj za darmo w łańcuch słów: powiedz słowo zaczynające się na ostatnią literę poprzedniego, bez powtórzeń i w 15 sekund. Graj z Hopsem na poziomie Łatwym, Normalnym lub Trudnym, podawaj telefon między 2 a 4 graczy albo spróbuj wyzwania dnia: to samo słowo startowe dla wszystkich i 60 sekund na najdłuższy łańcuch.",

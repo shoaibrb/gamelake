@@ -141,6 +141,31 @@ const fr: GuideSet = {
         ["Puis-je affronter un ami ?", "Oui. Défiez un ami en ligne : vous recevez tous les deux les cinq mêmes signaux au même moment, et les touches les plus rapides gagnent."],
       ],
     },
+    wordtiles: {
+      intro:
+        "Joue gratuitement au Jeu de Lettres : le grand classique des jeux de mots sur plateau, où tu formes des mots croisés avec sept lettres. Pose tes lettres sur une seule ligne pour rejoindre les mots déjà sur le plateau, vise les cases colorées pour doubler ou tripler une lettre ou le mot entier, et place tes sept lettres d'un coup pour 50 points de bonus. Joue contre Hops en Facile, Normal ou Difficile, passe le téléphone à deux en gardant les lettres cachées, ou joue en ligne de 2 à 4 avec un lien. Chaque mot est vérifié dans le dictionnaire de la langue de la page, et le sac est mélangé une seule fois au départ, de la même façon pour tous.",
+      howTo: [
+        "Choisis le niveau de Hops, 2 joueurs sur un appareil ou En ligne, puis appuie sur Jouer. Tu reçois sept lettres ; le premier mot passe par l'étoile du centre.",
+        "Fais glisser les lettres du chevalet vers le plateau, ou touche une lettre puis une case. Touche une lettre posée pour la reprendre. Les lettres d'un coup vont sur une ligne ou une colonne, sans trou.",
+        "Le bouton Jouer affiche ce que vaut le coup. Appuie : chaque nouveau mot est vérifié et compté, et ton chevalet se remplit depuis le sac.",
+        "Bloqué ? Change quelques lettres (tant qu'il en reste au moins sept dans le sac) ou passe. Quand le sac est vide et que quelqu'un pose sa dernière lettre, la partie s'arrête et le meilleur score gagne.",
+      ],
+      tips: [
+        "Bleu clair double la lettre, bleu foncé la triple, rose clair double le mot et rose vif le triple. Pose ta lettre la plus chère sur une case lettre qui forme deux mots.",
+        "Les petits mots collés le long d'un autre comptent deux fois : chaque lettre forme aussi un petit mot croisé.",
+        "Garde un chevalet équilibré : environ trois voyelles et quatre consonnes. Change tôt un chevalet plein de lettres en double.",
+        "N'ouvre pas une case mot triple au joueur suivant. Si ton coup en laisse une à portée, cherche un endroit plus calme.",
+        "Poser les sept lettres rapporte 50 points de plus : garde des lettres courantes comme E, S et R pour viser un mot de sept lettres.",
+      ],
+      faq: [
+        ["Comment jouer au Jeu de Lettres ?", "Chacun son tour, forme des mots sur un plateau de 15 × 15 avec les sept lettres de ton chevalet. Les lettres se posent sur une ligne et rejoignent les mots déjà posés, le premier mot passe par l'étoile du centre et chaque mot doit être dans le dictionnaire. Les cases colorées multiplient les points, et le meilleur score gagne."],
+        ["À quoi sert le joker ?", "Il y a deux jokers dans le sac. Un joker devient la lettre que tu choisis en le posant, mais il vaut 0 point."],
+        ["Quand la partie se termine-t-elle ?", "Quand le sac est vide et qu'un joueur pose sa dernière lettre : il gagne les points restés sur les chevalets des autres, qui les perdent. Elle s'arrête aussi après six tours de suite sans points."],
+        ["Quels mots sont acceptés ?", "Ceux de la liste de mots de la langue de la page : mots courants et leurs formes habituelles, d'au moins deux lettres. Pas de noms propres, d'abréviations ni de gros mots."],
+        ["Peut-on jouer en ligne avec des amis ?", "Oui. Appuie sur En ligne sur la carte de départ pour créer une table et partager le lien, ou utilise la partie rapide. De 2 à 4 personnes, 90 secondes par tour ; si le temps s'écoule tu passes, et Hops prend les places libres."],
+        ["Est-ce gratuit ?", "Oui, gratuit sur téléphone et ordinateur, sans compte ni téléchargement."],
+      ],
+    },
     wordchain: {
       intro:
         "Joue gratuitement à la chaîne de mots : dis un mot qui commence par la dernière lettre du mot précédent, sans répétition et en moins de 15 secondes. Affronte Hops en Facile, Normal ou Difficile, passe le téléphone entre 2 et 4 joueurs ou tente le défi du jour : le même mot de départ pour tous et 60 secondes pour faire la plus longue chaîne.",

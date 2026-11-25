@@ -141,6 +141,31 @@ const tr: GuideSet = {
         ["Bir arkadaşımla yarışabilir miyim?", "Evet. Arkadaşına çevrim içi meydan oku: ikiniz de aynı beş sinyali aynı anda alırsınız, daha hızlı dokunuşlar kazanır."],
       ],
     },
+    wordtiles: {
+      intro:
+        "Kelime Taşları'nı ücretsiz oyna: yedi harf taşıyla bulmaca gibi kelimeler kurduğun klasik tahta kelime oyunu. Taşlarını tahtadaki kelimelere bağlanan tek bir sıraya diz, renkli karelerle bir harfi ya da bütün kelimeyi iki ya da üç katına çıkar, yedi taşın hepsini bir hamlede kullanıp 50 puan daha kazan. Hops'a karşı Kolay, Normal ya da Zor oyna, taşlar gizli kalarak telefonu iki kişi arasında uzat ya da bir bağlantıyla 2 ila 4 kişi çevrim içi oyna. Her kelime sayfanın dilindeki sözlükle kontrol edilir, torba başta bir kez karıştırılır ve herkes için aynı adalettedir.",
+      howTo: [
+        "Hops'un seviyesini, aynı cihazda 2 oyuncuyu ya da Çevrim içi'yi seç ve Oyna'ya bas. Yedi taş alırsın; ilk kelime ortadaki yıldızdan geçer.",
+        "Taşları ıstakadan tahtaya sürükle ya da bir taşa, sonra bir kareye dokun. Geri almak için tahtadaki taşa dokun. Bir hamledeki taşlar tek satırda ya da sütunda, boşluksuz durur.",
+        "Oyna düğmesi hamlenin kaç puan ettiğini gösterir. Bastığında yeni kelimeler kontrol edilip puanlanır, ıstakan torbadan tamamlanır.",
+        "Takıldın mı? Torbada en az yedi taş varken birkaç taş değiştir ya da pas geç. Torba bitip biri son taşını kullanınca oyun biter, en yüksek puan kazanır.",
+      ],
+      tips: [
+        "Açık mavi harfi iki, koyu mavi üç katına çıkarır; açık pembe kelimeyi iki, koyu pembe üç katına. En değerli harfini iki kelime kuran bir harf karesine koy.",
+        "Başka bir kelimenin yanına uzanan kısa kelimeler iki kez puan alır: her taşın küçük bir çapraz kelime de kurar.",
+        "Istakanı dengeli tut: üç sesli, dört sessiz civarı. Aynı harflerle dolu bir ıstakayı erken değiştir.",
+        "Rakibine üçlü kelime karesi açma. Hamlen birini kolay ulaşılır bırakıyorsa sakin bir yer ara.",
+        "Yedi taşın hepsini kullanmak 50 puan getirir; A, E ve İ gibi yaygın harfleri saklayıp yedi harfli bir kelime kurmaya çalış.",
+      ],
+      faq: [
+        ["Kelime Taşları nasıl oynanır?", "Sırayla, ıstakandaki yedi taşla 15 × 15'lik tahtada kelimeler kurarsın. Taşlar tek sırada olur ve tahtadaki kelimelere bağlanır, ilk kelime ortadaki yıldızdan geçer ve her kelime sözlükte olmalıdır. Renkli kareler puanı katlar, en yüksek puan kazanır."],
+        ["Boş taş ne işe yarar?", "Torbada iki tane var. Koyarken seçtiğin herhangi bir harf olur ama 0 puan değerindedir."],
+        ["Oyun nasıl biter?", "Torba boşken biri son taşını kullanınca biter: diğerlerinin ıstakalarında kalan puanları kazanır, onlar da kaybeder. Üst üste altı puansız hamleden sonra da biter."],
+        ["Hangi kelimeler geçerli?", "Sayfanın dilindeki kelime listesindekiler: en az iki harfli günlük kelimeler ve yaygın halleri. Özel isimler, kısaltmalar ve kaba sözler yok."],
+        ["Arkadaşlarımla çevrim içi oynayabilir miyim?", "Evet. Başlangıç kartında Çevrim içi'ye basıp bir masa kur ve bağlantıyı paylaş ya da hızlı eşleşmeyi kullan. 2 ila 4 kişi, her hamle 90 saniye; süre biterse sıra geçer, boş yerlere Hops oturur."],
+        ["Ücretsiz mi?", "Evet, telefonda ve bilgisayarda ücretsiz; hesap ya da indirme gerekmez."],
+      ],
+    },
     wordchain: {
       intro:
         "Ücretsiz kelime zinciri oyna: bir önceki kelimenin son harfiyle başlayan bir kelime söyle, tekrar etme ve 15 saniye içinde cevap ver. Hops'a karşı Kolay, Normal ya da Zor oyna, telefonu 2–4 oyuncu arasında dolaştır ya da günün meydan okumasını dene: herkese aynı başlangıç kelimesi ve en uzun zincir için 60 saniye.",

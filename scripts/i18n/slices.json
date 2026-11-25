@@ -470,6 +470,9 @@
   "src/games/wordsearch/xmasThemes.ts": [
    "xmasThemes"
   ],
+  "src/games/wordtiles/strings.ts": [
+   "wtStrings"
+  ],
   "src/games/xmasquiz/nyStrings.ts": [
    "nyStrings"
   ],

@@ -141,6 +141,31 @@ const es: GuideSet = {
         ["¿Puedo competir con un amigo?", "Sí. Reta a un amigo online: los dos recibís las mismas cinco señales a la vez y ganan los toques más rápidos."],
       ],
     },
+    wordtiles: {
+      intro:
+        "Juega gratis a Fichas de Letras: el clásico juego de palabras de tablero en el que formas palabras como en un crucigrama con siete fichas. Coloca tus fichas en una línea para que se unan a las palabras del tablero, ponlas en las casillas de color para doblar o triplicar una letra o la palabra entera, y usa las siete fichas en un turno para ganar 50 puntos extra. Juega contra Hops en Fácil, Normal o Difícil, pásate el móvil entre dos jugadores con las fichas ocultas, o juega en línea de 2 a 4 personas con un enlace. Cada palabra se comprueba con el diccionario del idioma de la página, y la bolsa se mezcla una sola vez al empezar, igual de justa para todos.",
+      howTo: [
+        "Elige el nivel de Hops, 2 jugadores en un dispositivo o En línea, y pulsa Jugar. Recibes siete fichas; la primera palabra debe cubrir la estrella del centro.",
+        "Arrastra fichas del atril al tablero, o toca una ficha y luego una casilla. Toca una ficha del tablero para recogerla. Las fichas de un turno van en una fila o una columna, sin huecos.",
+        "El botón de jugar muestra cuánto vale la jugada. Púlsalo: cada palabra nueva se comprueba y se puntúa, y tu atril se rellena desde la bolsa.",
+        "¿Atascado? Cambia algunas fichas (si quedan al menos siete en la bolsa) o pasa. Cuando la bolsa se vacía y alguien usa su última ficha, la partida acaba y gana la puntuación más alta.",
+      ],
+      tips: [
+        "El azul claro dobla la letra, el azul oscuro la triplica, el rosa claro dobla la palabra y el rosa fuerte la triplica. Pon tu letra más valiosa en una casilla de letra que forme dos palabras.",
+        "Las palabras cortas pegadas a otra puntúan doble: cada ficha forma también una pequeña palabra cruzada.",
+        "Mantén un buen equilibrio: unas tres vocales y cuatro consonantes. Cambia pronto un atril lleno de letras repetidas.",
+        "No le abras al rival una casilla de palabra triple. Si tu jugada la deja a su alcance, busca un sitio más tranquilo.",
+        "Usar las siete fichas suma 50 puntos extra, así que guarda letras comunes como E, A o S para formar una palabra de siete letras.",
+      ],
+      faq: [
+        ["¿Cómo se juega a Fichas de Letras?", "Por turnos, forma palabras en un tablero de 15 × 15 con las siete fichas de tu atril. Las fichas van en una línea y deben unirse a las palabras que ya hay, la primera pasa por la estrella del centro y cada palabra debe estar en el diccionario. Las casillas de color multiplican los puntos y gana la puntuación más alta."],
+        ["¿Para qué sirve la ficha en blanco?", "Hay dos en la bolsa. Una ficha en blanco puede ser la letra que elijas al colocarla, pero vale 0 puntos."],
+        ["¿Cuándo termina la partida?", "Cuando la bolsa está vacía y alguien usa su última ficha: gana los puntos que quedan en los atriles de los demás y ellos los pierden. También acaba tras seis turnos seguidos sin puntos."],
+        ["¿Qué palabras valen?", "Las de la lista de palabras del idioma de la página: palabras corrientes y sus formas habituales, de al menos dos letras. Sin nombres propios, abreviaturas ni palabrotas."],
+        ["¿Puedo jugar en línea con amigos?", "Sí. Pulsa En línea en la tarjeta de inicio para crear una mesa y compartir el enlace, o usa la partida rápida. De 2 a 4 personas, 90 segundos por turno; si se acaba el tiempo pasas, y Hops ocupa los asientos vacíos."],
+        ["¿Es gratis?", "Sí, gratis en móvil y ordenador, sin cuenta ni descarga."],
+      ],
+    },
     wordchain: {
       intro:
         "Juega gratis a la cadena de palabras: di una palabra que empiece por la última letra de la anterior, sin repetir y en menos de 15 segundos. Juega contra Hops en Fácil, Normal o Difícil, pasa el móvil entre 2 y 4 jugadores o prueba el reto diario: una palabra inicial para todos y 60 segundos para hacer la cadena más larga.",

@@ -140,6 +140,31 @@ const sv: GuideSet = {
         ["Kan jag tävla mot en kompis?", "Ja. Utmana en kompis online: ni får båda samma fem signaler i samma ögonblick, och de snabbaste trycken vinner."],
       ],
     },
+    wordtiles: {
+      intro:
+        "Spela Ordbrickor gratis online: det klassiska ordspelet på bräde där du lägger ord som i ett korsord med sju bokstavsbrickor. Lägg dina brickor i en rad som ansluter till orden på brädet, använd de färgade rutorna för att dubbla eller tredubbla en bokstav eller hela ordet, och lägg alla sju brickor på en gång för 50 poäng extra. Spela mot Hops på Lätt, Normal eller Svår, skicka en telefon mellan två spelare medan brickorna hålls dolda, eller spela online med 2 till 4 personer via en länk. Varje ord kontrolleras mot ordlistan för sidans språk, och påsen blandas en gång i början, lika rättvist för alla.",
+      howTo: [
+        "Välj Hops nivå, 2 spelare på en enhet eller Online och tryck på Spela. Du får sju brickor; det första ordet ligger på stjärnan i mitten.",
+        "Dra brickor från hållaren till brädet, eller tryck på en bricka och sedan en ruta. Tryck på en lagd bricka för att ta tillbaka den. Brickorna i ett drag ligger i en rad eller kolumn utan luckor.",
+        "Lägg-knappen visar vad draget är värt. Tryck på den: varje nytt ord kontrolleras och räknas, och hållaren fylls på från påsen.",
+        "Fast? Byt några brickor (så länge det finns minst sju i påsen) eller passa. När påsen är tom och någon lägger sin sista bricka är spelet slut och högst poäng vinner.",
+      ],
+      tips: [
+        "Ljusblått dubblar bokstaven, mörkblått tredubblar den, ljusrosa dubblar ordet och knallrosa tredubblar det. Lägg din dyraste bokstav på en bokstavsruta som bildar två ord.",
+        "Korta ord längs ett annat ord räknas dubbelt: varje bricka bildar också ett litet korsande ord.",
+        "Håll hållaren i balans: ungefär tre vokaler och fyra konsonanter. Byt hellre tidigt en hållare full av samma bokstäver.",
+        "Öppna inte en trippelordsruta för nästa spelare. Lämnar draget en inom räckhåll, leta efter en lugnare plats.",
+        "Alla sju brickor på en gång ger 50 poäng extra: spara vanliga bokstäver som E, A och R och sikta på ett ord med sju bokstäver.",
+      ],
+      faq: [
+        ["Hur spelar man Ordbrickor?", "Turvis lägger ni ord på ett bräde på 15 × 15 rutor med de sju brickorna på er hållare. Brickorna ligger i en rad och ansluter till orden på brädet, det första ordet ligger på stjärnan och varje ord måste finnas i ordlistan. Färgade rutor multiplicerar poängen, högst poäng vinner."],
+        ["Vad gör den blanka brickan?", "Det finns två i påsen. En blank bricka blir den bokstav du väljer när du lägger den, men den är värd 0 poäng."],
+        ["När tar spelet slut?", "När påsen är tom och någon lägger sin sista bricka: den spelaren får poängen som är kvar på de andras hållare, och de förlorar dem. Spelet slutar också efter sex drag i rad utan poäng."],
+        ["Vilka ord gäller?", "Orden i ordlistan för sidans språk: vanliga ord och deras vanliga former, minst två bokstäver. Inga namn, förkortningar eller svordomar."],
+        ["Kan jag spela online med vänner?", "Ja. Tryck på Online på startkortet för att skapa ett bord och dela länken, eller använd snabbmatch. 2 till 4 personer, 90 sekunder per drag; tar tiden slut passar du, och Hops fyller tomma platser."],
+        ["Är det gratis?", "Ja, gratis på telefon och dator, utan konto och nedladdning."],
+      ],
+    },
     wordchain: {
       intro:
         "Spela ordkedja gratis: säg ett ord som börjar på sista bokstaven i ordet innan, utan upprepningar och inom 15 sekunder. Spela mot Hops på Lätt, Normal eller Svår, skicka runt en telefon mellan 2 och 4 spelare eller testa dagens utmaning: samma startord för alla och 60 sekunder till den längsta kedjan.",

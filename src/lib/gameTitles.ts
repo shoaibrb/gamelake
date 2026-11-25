@@ -260,6 +260,41 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "Gratis reaktionstest: vänta på grönt och tryck snabbt. Fem försök ger din genomsnittliga reaktionstid i millisekunder. Syn, ljud och sikte.",
     },
   },
+  // Word Tiles (25 Nov 2026): the board word game. Titles carry each market's generic term (brands never: see games.ts)
+  wordtiles: {
+    en: {
+      title: "Word Tiles: Free Online Board Word Game",
+      description: "Play the classic crossword board game free online: build words from 7 tiles, hit the coloured squares, use all 7 for 50 more. Play Hops, a friend on one phone or up to 4 online.",
+    },
+    es: {
+      title: "Juego de Palabras con Fichas: gratis online",
+      description: "Juega gratis al clásico juego de palabras de tablero: forma palabras con 7 fichas y aprovecha las casillas de color. Contra Hops, en un móvil con un amigo o hasta 4 en línea.",
+    },
+    pt: {
+      title: "Jogo de Palavras com Peças: grátis online",
+      description: "Jogue grátis o clássico jogo de palavras de tabuleiro: forme palavras com 7 peças e use as casas coloridas. Contra o Hops, com um amigo no celular ou até 4 online.",
+    },
+    fr: {
+      title: "Jeu de Lettres en ligne gratuit : mots croisés sur plateau",
+      description: "Joue gratuitement au grand jeu de lettres sur plateau : forme des mots avec 7 lettres, vise les cases colorées, pose tout pour 50 points. Contre Hops, à deux ou jusqu'à 4 en ligne.",
+    },
+    de: {
+      title: "Wortspiel online: Wörter legen kostenlos",
+      description: "Das klassische Wortspiel mit Buchstabensteinen kostenlos online: leg Wörter aus 7 Steinen, nutz die farbigen Felder. Gegen Hops, zu zweit am Handy oder mit bis zu 4 online.",
+    },
+    it: {
+      title: "Gioco di Parole con Tessere: gratis online",
+      description: "Gioca gratis al classico gioco di parole da tavolo: forma parole con 7 tessere e sfrutta le caselle colorate. Contro Hops, in due su un telefono o fino a 4 online.",
+    },
+    pl: {
+      title: "Gra w słowa online: układaj słowa za darmo",
+      description: "Klasyczna planszowa gra w słowa za darmo: układaj słowa z 7 płytek i trafiaj w kolorowe pola. Z Hopsem, we dwoje na jednym telefonie albo do 4 osób online.",
+    },
+    sv: {
+      title: "Ordspel online: lägg ord med brickor gratis",
+      description: "Spela det klassiska ordspelet på bräde gratis: lägg ord med 7 brickor och använd de färgade rutorna. Mot Hops, två på en telefon eller upp till 4 online.",
+    },
+  },
   // Word Chain (21 Nov 2026): US word chain game 12K, JP しりとり 11K, KR 끝말잇기 1.3K
   wordchain: {
     en: {

@@ -141,6 +141,31 @@ const de: GuideSet = {
         ["Kann ich gegen Freunde antreten?", "Ja. Fordere online einen Freund heraus: Ihr bekommt beide die gleichen fünf Signale im gleichen Moment, und die schnelleren Tipper gewinnen."],
       ],
     },
+    wordtiles: {
+      intro:
+        "Spiel Wörter Legen kostenlos online: das klassische Brett-Wortspiel, bei dem du mit sieben Buchstabensteinen Wörter wie in einem Kreuzworträtsel legst. Leg deine Steine in eine Reihe, die an die Wörter auf dem Brett anschließt, nutze die farbigen Felder, um einen Buchstaben oder das ganze Wort zu verdoppeln oder zu verdreifachen, und leg alle sieben Steine in einem Zug für 50 Punkte extra. Spiel gegen Hops auf Leicht, Normal oder Schwer, gib ein Handy zu zweit weiter, wobei die Steine verdeckt bleiben, oder spiel mit 2 bis 4 Leuten online über einen Link. Jedes Wort wird im Wörterbuch der Seitensprache geprüft, und der Beutel wird zu Beginn einmal gemischt, für alle gleich fair.",
+      howTo: [
+        "Wähl Hops' Stufe, 2 Spieler auf einem Gerät oder Online und drück Spielen. Du bekommst sieben Steine; das erste Wort liegt auf dem Stern in der Mitte.",
+        "Zieh Steine von deiner Bank aufs Brett, oder tipp einen Stein und dann ein Feld an. Tipp einen gelegten Stein an, um ihn zurückzunehmen. Die Steine eines Zugs liegen in einer Reihe oder Spalte ohne Lücke.",
+        "Der Legen-Knopf zeigt, was der Zug bringt. Drück ihn: Jedes neue Wort wird geprüft und gezählt, und deine Bank wird aus dem Beutel aufgefüllt.",
+        "Festgefahren? Tausch ein paar Steine (solange mindestens sieben im Beutel sind) oder pass. Ist der Beutel leer und legt jemand seinen letzten Stein, endet das Spiel und die meisten Punkte gewinnen.",
+      ],
+      tips: [
+        "Hellblau verdoppelt den Buchstaben, Dunkelblau verdreifacht ihn, Hellrosa verdoppelt das Wort und Pink verdreifacht es. Leg deinen teuersten Buchstaben auf ein Buchstabenfeld, das zwei Wörter bildet.",
+        "Kurze Wörter längs an einem anderen zählen doppelt: Jeder Stein bildet auch ein kleines Querwort.",
+        "Halt deine Bank ausgewogen: etwa drei Vokale und vier Konsonanten. Tausch eine Bank voller gleicher Buchstaben lieber früh.",
+        "Öffne dem nächsten Spieler kein dreifaches Wortfeld. Lässt dein Zug eines in Reichweite, such dir einen ruhigeren Platz.",
+        "Alle sieben Steine bringen 50 Punkte extra: Behalte häufige Buchstaben wie E, N und R und arbeite auf ein Wort mit sieben Buchstaben hin.",
+      ],
+      faq: [
+        ["Wie spielt man Wörter Legen?", "Abwechselnd legt ihr auf einem Brett mit 15 × 15 Feldern Wörter aus den sieben Steinen auf eurer Bank. Die Steine liegen in einer Reihe und schließen an Wörter auf dem Brett an, das erste Wort liegt auf dem Stern, und jedes Wort muss im Wörterbuch stehen. Farbige Felder vervielfachen die Punkte, die meisten Punkte gewinnen."],
+        ["Wofür ist der Joker?", "Im Beutel sind zwei Joker. Ein Joker wird zu dem Buchstaben, den du beim Legen wählst, zählt aber 0 Punkte."],
+        ["Wann endet das Spiel?", "Wenn der Beutel leer ist und jemand seinen letzten Stein legt: Er bekommt die Punkte auf den Bänken der anderen, die sie verlieren. Es endet auch nach sechs Zügen in Folge ohne Punkte."],
+        ["Welche Wörter gelten?", "Die aus der Wortliste der Seitensprache: gebräuchliche Wörter und ihre üblichen Formen mit mindestens zwei Buchstaben. Keine Namen, Abkürzungen oder Schimpfwörter."],
+        ["Kann ich online mit Freunden spielen?", "Ja. Drück Online auf der Startkarte, um einen Tisch zu öffnen und den Link zu teilen, oder nutz das schnelle Spiel. 2 bis 4 Leute, 90 Sekunden pro Zug; läuft die Zeit ab, ist der Zug gepasst, und Hops füllt leere Plätze."],
+        ["Ist es kostenlos?", "Ja, kostenlos auf Handy und Computer, ohne Konto und ohne Download."],
+      ],
+    },
     wordchain: {
       intro:
         "Spiel die Wortkette kostenlos: Sag ein Wort, das mit dem letzten Buchstaben des vorigen Wortes beginnt, ohne Wiederholungen und innerhalb von 15 Sekunden. Spiel gegen Hops auf Leicht, Normal oder Schwer, reich ein Handy unter 2 bis 4 Spielern herum oder versuch die Tagesaufgabe: dasselbe Startwort für alle und 60 Sekunden für die längste Kette.",

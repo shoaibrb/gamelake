@@ -143,6 +143,31 @@ const en: GuideSet = {
         ["Can I race a friend?", "Yes. Challenge a friend online: you both get the same five signals at the same moments, and the faster taps win."],
       ],
     },
+    wordtiles: {
+      intro:
+        "Play Word Tiles free online: the classic board word game where you build words like a crossword from seven letter tiles. Lay your tiles in one line so they join the words already on the board, land them on coloured squares to double or triple a letter or the whole word, and use all seven tiles in one turn for a 50 point bonus. Play Hops on Easy, Normal or Hard, pass one phone between two players with your tiles kept hidden, or play 2 to 4 people online with a friend's link. Every word is checked against the dictionary of the page's language, and the bag is shuffled once at the start, the same fair way for everyone.",
+      howTo: [
+        "Pick Hops' level, 2 players on one device, or Online, and press Play. You get seven tiles; the first word must cover the star in the middle.",
+        "Drag tiles from your rack onto the board, or tap a tile and then a square. Tap a tile on the board to take it back. Tiles in one turn go in one row or one column with no gaps.",
+        "The play button shows what the move is worth. Press it: every new word you made is checked, scored and your rack is filled up from the bag.",
+        "Stuck? Swap some tiles for new ones (while the bag has at least seven) or pass. When the bag is empty and someone plays their last tile, the game ends and the highest score wins.",
+      ],
+      tips: [
+        "Light blue squares double a letter, dark blue triple it, light pink double the word and hot pink triple it. Put your heaviest letter on a letter square that also makes two words.",
+        "Short words that run alongside another word score twice: each of your tiles makes a little cross word too.",
+        "Keep a good mix on your rack: about three vowels and four consonants. Swap away a rack full of the same letters early instead of waiting.",
+        "Don't open a triple word square for the next player. If a move leaves one in easy reach, look for a quieter spot.",
+        "Using all seven tiles earns 50 extra points, so keep common letters like E, S and R and build toward a seven letter word.",
+      ],
+      faq: [
+        ["How do you play Word Tiles?", "Take turns making words on a 15 by 15 board from the seven tiles on your rack. Your tiles go in one line and must join the words already there, the first word crosses the centre star, and every word you make must be in the dictionary. Coloured squares multiply the points, and the highest score at the end wins."],
+        ["What does the blank tile do?", "There are two blanks in the bag. A blank can be any letter you choose when you place it, but it is worth 0 points."],
+        ["How does the game end?", "When the bag is empty and a player uses their last tile, they gain the points left on everyone else's racks and the others lose them. The game also ends after six turns in a row without points, and everyone loses what is left on their rack."],
+        ["Which words are allowed?", "Words from the game's word list for the page's language: everyday words and their common forms, at least two letters. Names, abbreviations and rude words are left out."],
+        ["Can I play Word Tiles online with friends?", "Yes. Press Online on the start card to make a table and share the link, or use Quick match. 2 to 4 people take turns with 90 seconds each; running out of time passes your turn, and Hops fills any empty seat."],
+        ["Is it the same as the famous board game?", "It plays the same way as the well-known crossword board game, with its own board layout, tiles and look made for GameLake. It is free, needs no download and works on phone and computer."],
+      ],
+    },
     wordchain: {
       intro:
         "Play word chain free online: say a word that starts with the last letter of the word before, never repeat a word and answer within 15 seconds. Play against Hops on Easy, Normal or Hard, pass one phone round 2 to 4 players, or try the Daily: one start word for everyone and 60 seconds to make the longest chain you can.",

@@ -97,6 +97,8 @@ const SPECS: Record<string, S> = {
   colorlines: s("dusk", 48, 92, "ep", "bell", "brush", { pad: true }),
   // Word Chain: a plucked harp like a gayageum over a soft rim groove
   wordchain: s("folk", 46, 88, "harp", "none", "rim"),
+  // Word Tiles: a sunny print-shop bossa, vibes over brushes
+  wordtiles: s("bossa", 52, 92, "ep", "bell", "bossa"),
   // Cinder Cove: a warm night by the sea, plucked strings and bells over a soft rim groove
   cindercove: s("drive", 47, 96, "nylon", "bell", "rim", { pad: true }),
   // Huddle Up: a sunny little band, ukulele-like plucks and a whistle over a skipping shaker

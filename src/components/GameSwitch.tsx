@@ -17,7 +17,7 @@ const UPRIGHT = new Set([
   "koikoi",
   "daifugo",
   "karuta",
-  "crossword", "arrowwords", "2048", "blockpuzzle", "nonograms", "wordchain", "stop", "colorbynumber", "colorlines", "maze", "sudoku", "chess", "checkers", "bubbleshooter",
+  "crossword", "arrowwords", "2048", "blockpuzzle", "nonograms", "wordchain", "wordtiles", "stop", "colorbynumber", "colorlines", "maze", "sudoku", "chess", "checkers", "bubbleshooter",
   "penalty", "tictactoe", "wordguess", "wordquad", "flags", "wordsearch", "scramble", "groups", "wordladder", "battleship", "ludo",
   "chinesecheckers", "yutnori", "janggi", "shogi", "go", "connect4", "reversi", "isolation", "brickbreaker", "pinball", "airhockey", "pingpong", "tabletennis", "whackamole", "spacerocks", "rivercrossing", "snake", "yatzy", "morris", "dotsandboxes",
   "farkle", "shutthebox", "bingo",
@@ -56,6 +56,7 @@ const WordHive = dynamic(() => withSlices(import("@/games/wordhive/WordHive")).t
 const Tangram = dynamic(() => withSlices(import("@/games/tangram/Tangram")).then((m) => m.Tangram));
 const Typing = dynamic(() => withSlices(import("@/games/typing/Typing")).then((m) => m.Typing));
 const WordChain = dynamic(() => withSlices(import("@/games/wordchain/WordChain")).then((m) => m.WordChain));
+const WordTiles = dynamic(() => withSlices(import("@/games/wordtiles/WordTiles")).then((m) => m.WordTiles));
 const Stop = dynamic(() => withSlices(import("@/games/stop/Stop")).then((m) => m.Stop));
 const ColorByNumber = dynamic(() => withSlices(import("@/games/colorbynumber/ColorByNumber")).then((m) => m.ColorByNumber));
 const DirtFlip = dynamic(() => withSlices(import("@/games/dirtflip/DirtFlip")).then((m) => m.DirtFlip));
@@ -240,6 +241,8 @@ export function GameSwitch({ id, locale, v, deck, fallback }: { id: string; loca
         <Typing locale={locale} />
       ) : id === "wordchain" ? (
         <WordChain locale={locale} />
+      ) : id === "wordtiles" ? (
+        <WordTiles locale={locale} />
       ) : id === "stop" ? (
         <Stop locale={locale} />
       ) : id === "colorbynumber" ? (
