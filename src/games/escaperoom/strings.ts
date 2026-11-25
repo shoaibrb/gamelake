@@ -420,7 +420,7 @@ const en: ErStrings = {
     ngSafe: [
       "The safe wants four digits.",
       "Under UV, the glass of the gallery's display case has two numbers on it. The guard's notebook says how the thief wrote.",
-      "He wrote backwards, so the mirrored number is his: 2516.",
+      "He wrote backwards, so the mirrored number is his: 4716.",
     ],
     ngFrame: [
       "Each dial on the frame has a symbol above it.",
@@ -450,7 +450,7 @@ const en: ErStrings = {
     ngVault: [
       "The vault wheel wants four digits.",
       "The night log page holds a riddle about codes you've already opened.",
-      "The last figure of the desk drawer (382), the screens (2648), the safe (2516) and the boxes (714): 2864.",
+      "The last figure of the desk drawer (382), the screens (2648), the safe (4716) and the boxes (714): 2864.",
     ],
     ngLevers: [
       "Six levers, each up or down. Only one of you can set them.",
@@ -936,7 +936,7 @@ const es: ErStrings = {
     ngSafe: [
       "La caja fuerte pide cuatro cifras.",
       "Bajo UV, el cristal de la vitrina de la galería tiene dos números. La libreta del vigilante dice cómo escribía el ladrón.",
-      "Escribía al revés, así que el número en espejo es el suyo: 2516.",
+      "Escribía al revés, así que el número en espejo es el suyo: 4716.",
     ],
     ngFrame: [
       "Cada dial del marco tiene un símbolo encima.",
@@ -966,7 +966,7 @@ const es: ErStrings = {
     ngVault: [
       "La rueda de la cámara pide cuatro cifras.",
       "La hoja del registro nocturno tiene un acertijo sobre códigos que ya habéis abierto.",
-      "La última cifra del cajón (382), las pantallas (2648), la caja fuerte (2516) y las cajas (714): 2864.",
+      "La última cifra del cajón (382), las pantallas (2648), la caja fuerte (4716) y las cajas (714): 2864.",
     ],
     ngLevers: [
       "Seis palancas, cada una arriba o abajo. Solo uno de vosotros puede ponerlas.",
@@ -1455,7 +1455,7 @@ const pt: ErStrings = {
     ngSafe: [
       "O cofre pede quatro algarismos.",
       "Sob UV, o vidro da vitrine da galeria tem dois números. O caderno do vigia diz como o ladrão escrevia.",
-      "Ele escrevia ao contrário, então o número espelhado é o dele: 2516.",
+      "Ele escrevia ao contrário, então o número espelhado é o dele: 4716.",
     ],
     ngFrame: [
       "Cada disco da moldura tem um símbolo em cima.",
@@ -1485,7 +1485,7 @@ const pt: ErStrings = {
     ngVault: [
       "O volante do cofre-forte pede quatro algarismos.",
       "A folha do diário noturno tem um enigma sobre códigos que vocês já abriram.",
-      "O último algarismo da gaveta (382), das telas (2648), do cofre (2516) e dos cofres de aluguel (714): 2864.",
+      "O último algarismo da gaveta (382), das telas (2648), do cofre (4716) e dos cofres de aluguel (714): 2864.",
     ],
     ngLevers: [
       "Seis alavancas, cada uma para cima ou para baixo. Só um de vocês pode ajustá-las.",
@@ -1971,7 +1971,7 @@ const tr: ErStrings = {
     ngSafe: [
       "Kasa dört rakam istiyor.",
       "UV altında galerideki vitrinin camında iki sayı var. Bekçinin defteri hırsızın nasıl yazdığını söylüyor.",
-      "Tersten yazıyordu, yani aynalı sayı onun: 2516.",
+      "Tersten yazıyordu, yani aynalı sayı onun: 4716.",
     ],
     ngFrame: [
       "Çerçevedeki her kadranın üstünde bir sembol var.",
@@ -2001,7 +2001,7 @@ const tr: ErStrings = {
     ngVault: [
       "Kasa çarkı dört rakam istiyor.",
       "Gece kayıt defterinin sayfasında daha önce açtığınız kodlarla ilgili bir bilmece var.",
-      "Çekmecenin (382), ekranların (2648), kasanın (2516) ve kiralık kasaların (714) son rakamı: 2864.",
+      "Çekmecenin (382), ekranların (2648), kasanın (4716) ve kiralık kasaların (714) son rakamı: 2864.",
     ],
     ngLevers: [
       "Altı kol, her biri yukarı ya da aşağı. Onları yalnızca biriniz ayarlayabilir.",
@@ -2491,7 +2491,7 @@ const fr: ErStrings = {
     ngSafe: [
       "Le coffre veut quatre chiffres.",
       "Sous UV, la vitre de la vitrine de la galerie porte deux nombres. Le carnet du gardien dit comment le voleur écrivait.",
-      "Il écrivait à l'envers, donc le nombre en miroir est le sien : 2516.",
+      "Il écrivait à l'envers, donc le nombre en miroir est le sien : 4716.",
     ],
     ngFrame: [
       "Chaque molette du cadre a un symbole au-dessus.",
@@ -2521,7 +2521,7 @@ const fr: ErStrings = {
     ngVault: [
       "Le volant de la chambre forte veut quatre chiffres.",
       "La page du registre de nuit contient une énigme sur des codes déjà ouverts.",
-      "Le dernier chiffre du tiroir (382), des écrans (2648), du coffre (2516) et des coffres de dépôt (714) : 2864.",
+      "Le dernier chiffre du tiroir (382), des écrans (2648), du coffre (4716) et des coffres de dépôt (714) : 2864.",
     ],
     ngLevers: [
       "Six leviers, chacun en haut ou en bas. Un seul de vous peut les régler.",
@@ -3013,7 +3013,7 @@ const de: ErStrings = {
     ngSafe: [
       "Der Safe will vier Ziffern.",
       "Unter UV stehen zwei Zahlen auf dem Glas der Galerievitrine. Das Notizbuch des Wächters verrät, wie der Dieb schrieb.",
-      "Er schrieb spiegelverkehrt, also ist die gespiegelte Zahl seine: 2516.",
+      "Er schrieb spiegelverkehrt, also ist die gespiegelte Zahl seine: 4716.",
     ],
     ngFrame: [
       "Über jedem Rädchen am Rahmen steht ein Symbol.",
@@ -3043,7 +3043,7 @@ const de: ErStrings = {
     ngVault: [
       "Das Tresorrad will vier Ziffern.",
       "Die Seite aus dem Nachtbuch enthält ein Rätsel über Codes, die ihr schon geöffnet habt.",
-      "Die letzte Ziffer der Schublade (382), der Bildschirme (2648), des Safes (2516) und der Schließfächer (714): 2864.",
+      "Die letzte Ziffer der Schublade (382), der Bildschirme (2648), des Safes (4716) und der Schließfächer (714): 2864.",
     ],
     ngLevers: [
       "Sechs Hebel, jeder oben oder unten. Nur einer von euch kann sie stellen.",
@@ -3532,7 +3532,7 @@ const it: ErStrings = {
     ngSafe: [
       "La cassaforte vuole quattro cifre.",
       "Sotto UV, il vetro della vetrina della galleria ha due numeri. Il taccuino del custode dice come scriveva il ladro.",
-      "Scriveva al contrario, quindi il numero a specchio è il suo: 2516.",
+      "Scriveva al contrario, quindi il numero a specchio è il suo: 4716.",
     ],
     ngFrame: [
       "Ogni rotella della cornice ha un simbolo sopra.",
@@ -3562,7 +3562,7 @@ const it: ErStrings = {
     ngVault: [
       "La ruota del caveau vuole quattro cifre.",
       "La pagina del registro notturno contiene un indovinello sui codici che avete già aperto.",
-      "L'ultima cifra del cassetto (382), degli schermi (2648), della cassaforte (2516) e delle cassette (714): 2864.",
+      "L'ultima cifra del cassetto (382), degli schermi (2648), della cassaforte (4716) e delle cassette (714): 2864.",
     ],
     ngLevers: [
       "Sei leve, ognuna su o giù. Solo uno di voi può impostarle.",
@@ -4048,7 +4048,7 @@ const ko: ErStrings = {
     ngSafe: [
       "금고는 숫자 네 개를 원해요.",
       "자외선을 비추면 전시실 진열장 유리에 숫자 두 개가 보여요. 도둑이 어떻게 썼는지는 경비원의 수첩에 있어요.",
-      "그는 거꾸로 썼으니 뒤집힌 숫자가 그의 것이에요: 2516.",
+      "그는 거꾸로 썼으니 뒤집힌 숫자가 그의 것이에요: 4716.",
     ],
     ngFrame: [
       "액자의 다이얼마다 위에 기호가 있어요.",
@@ -4078,7 +4078,7 @@ const ko: ErStrings = {
     ngVault: [
       "금고 바퀴는 숫자 네 개를 원해요.",
       "야간 일지 쪽에 이미 연 비밀번호들에 관한 수수께끼가 있어요.",
-      "책상 서랍(382), 화면(2648), 금고(2516), 상자(714)의 마지막 숫자: 2864.",
+      "책상 서랍(382), 화면(2648), 금고(4716), 상자(714)의 마지막 숫자: 2864.",
     ],
     ngLevers: [
       "레버 여섯 개, 각각 위나 아래예요. 한 명만 맞출 수 있어요.",
@@ -4564,7 +4564,7 @@ const ja: ErStrings = {
     ngSafe: [
       "金庫は4桁の数字を求めています。",
       "UVで照らすと、美術館の展示ケースのガラスに数字が2つあります。警備員の手帳に泥棒の書き方が書いてあります。",
-      "泥棒は鏡文字で書いたので、反転した数字が正解：2516。",
+      "泥棒は鏡文字で書いたので、反転した数字が正解：4716。",
     ],
     ngFrame: [
       "額縁のダイヤルの上には、それぞれ記号があります。",
@@ -4594,7 +4594,7 @@ const ja: ErStrings = {
     ngVault: [
       "金庫室のハンドルは4桁の数字を求めています。",
       "夜間記録のページには、もう開けた暗号についてのなぞなぞがあります。",
-      "引き出し（382）、画面（2648）、金庫（2516）、貸金庫（714）の最後の数字：2864。",
+      "引き出し（382）、画面（2648）、金庫（4716）、貸金庫（714）の最後の数字：2864。",
     ],
     ngLevers: [
       "レバーは6本、それぞれ上か下です。設定できるのはひとりだけです。",
@@ -5079,7 +5079,7 @@ const pl: ErStrings = {
     ngSafe: [
       "Sejf chce czterech cyfr.",
       "Pod UV na szybie gabloty w galerii widać dwie liczby. Notes strażnika mówi, jak pisał złodziej.",
-      "Pisał od tyłu, więc liczba w lustrzanym odbiciu jest jego: 2516.",
+      "Pisał od tyłu, więc liczba w lustrzanym odbiciu jest jego: 4716.",
     ],
     ngFrame: [
       "Nad każdym pokrętłem ramy jest symbol.",
@@ -5109,7 +5109,7 @@ const pl: ErStrings = {
     ngVault: [
       "Koło skarbca chce czterech cyfr.",
       "Kartka z nocnego dziennika ma zagadkę o kodach, które już otworzyliście.",
-      "Ostatnia cyfra szuflady (382), ekranów (2648), sejfu (2516) i skrytek (714): 2864.",
+      "Ostatnia cyfra szuflady (382), ekranów (2648), sejfu (4716) i skrytek (714): 2864.",
     ],
     ngLevers: [
       "Sześć dźwigni, każda w górę lub w dół. Ustawić je może tylko jedno z was.",
@@ -5599,7 +5599,7 @@ const nl: ErStrings = {
     ngSafe: [
       "De kluis wil vier cijfers.",
       "Onder uv staan er twee getallen op het glas van de vitrine in de galerij. Het notitieboekje van de bewaker zegt hoe de dief schreef.",
-      "Hij schreef in spiegelschrift, dus het gespiegelde getal is het zijne: 2516.",
+      "Hij schreef in spiegelschrift, dus het gespiegelde getal is het zijne: 4716.",
     ],
     ngFrame: [
       "Boven elke draaiknop op de lijst staat een symbool.",
@@ -5629,7 +5629,7 @@ const nl: ErStrings = {
     ngVault: [
       "Het kluiswiel wil vier cijfers.",
       "De bladzijde uit het nachtlogboek bevat een raadsel over codes die jullie al hebben geopend.",
-      "Het laatste cijfer van de lade (382), de schermen (2648), de kluis (2516) en de kluisjes (714): 2864.",
+      "Het laatste cijfer van de lade (382), de schermen (2648), de kluis (4716) en de kluisjes (714): 2864.",
     ],
     ngLevers: [
       "Zes hendels, elk omhoog of omlaag. Maar één van jullie kan ze zetten.",
@@ -6115,7 +6115,7 @@ const sv: ErStrings = {
     ngSafe: [
       "Kassaskåpet vill ha fyra siffror.",
       "Under UV står två tal på glaset i galleriets monter. Vaktens anteckningsbok säger hur tjuven skrev.",
-      "Han skrev spegelvänt, så det spegelvända talet är hans: 2516.",
+      "Han skrev spegelvänt, så det spegelvända talet är hans: 4716.",
     ],
     ngFrame: [
       "Ovanför varje ratt på ramen finns en symbol.",
@@ -6145,7 +6145,7 @@ const sv: ErStrings = {
     ngVault: [
       "Valvratten vill ha fyra siffror.",
       "Sidan ur nattloggen har en gåta om koder ni redan har öppnat.",
-      "Sista siffran i skrivbordslådan (382), skärmarna (2648), kassaskåpet (2516) och bankfacken (714): 2864.",
+      "Sista siffran i skrivbordslådan (382), skärmarna (2648), kassaskåpet (4716) och bankfacken (714): 2864.",
     ],
     ngLevers: [
       "Sex spakar, var och en upp eller ner. Bara en av er kan ställa dem.",

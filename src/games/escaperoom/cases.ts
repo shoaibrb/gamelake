@@ -790,7 +790,7 @@ const suite: CaseDef = {
 //                             Decoy: the big print's test pattern DUDUD. Lights out, the UV torch drops into the office box
 //  6 ngPlinth  gallery NENWN  UV footprints with no arrows (gallery floor); the office floor plan under UV marks the west
 //                             door as the way in. Read from the other end it would be SESWS
-//  7 ngSafe    office  2516   gallery glass under UV: 2516 written mirrored, and 7043 written plainly (decoy); the guard's
+//  7 ngSafe    office  4716   gallery glass under UV: 4716 written mirrored (no 2 or 5: mirrored they read as each other), and 7043 written plainly (decoy); the guard's
 //                             notebook: "he always wrote backwards"
 //  8 ngFrame   gallery 925    dials eye · sun · crown; office key cabinet under UV: eye over empty hook 9, sun over 2, crown
 //                             over 5. Decoys: moon over hook 7 (not empty), empty hook 11 unmarked
@@ -863,7 +863,7 @@ const gallery: CaseDef = {
       id: "ngSafe",
       room: 1,
       kind: "digits",
-      answer: "2516",
+      answer: "4716",
       needs: ["dark"],
       gives: ["brasskey"],
     },
@@ -949,11 +949,11 @@ const gallery: CaseDef = {
         go: "g_p3",
       },
       {
-        r: [22.17, 43.04, 4.26, 10.92],
+        r: [22.17, 43.04, 3.99, 10.92],
         go: "g_p4",
       },
       {
-        r: [25.88, 42.04, 5.64, 12.5],
+        r: [26.16, 42.04, 5.36, 12.5],
         go: "g_p5",
       },
       {
@@ -977,7 +977,7 @@ const gallery: CaseDef = {
         go: "g_frame",
       },
       {
-        r: [62.73, 50.84, 10.4, 30.77],
+        r: [62.73, 54.91, 10.4, 26.7],
         go: "g_case",
       },
       {
@@ -1161,7 +1161,7 @@ const gallery: CaseDef = {
         img: "g_case_uv",
         when: "dark",
         held: "uv",
-        r: [0.0, 0.0, 100.0, 74.25],
+        r: [0.0, 0.0, 100.0, 100.0],
       },
       ],
       spots: [
@@ -1213,7 +1213,7 @@ const gallery: CaseDef = {
         img: "g_rose_uv",
         when: "dark",
         held: "uv",
-        r: [22.33, 0.0, 77.67, 100.0],
+        r: [0.0, 0.0, 100.0, 100.0],
       },
       ],
       spots: [],

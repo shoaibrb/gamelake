@@ -3469,8 +3469,12 @@ Phones (≤620 px, 21 Nov 2026: 21 of 23 phone visits quit) show Play online and
 (`.plays`, CSS `order` on `.folderBody`); the story and steps follow.
 "Unsolvable" (25 Nov 2026, Shoaib's players): a lock tapped before its `needs` are set opened a pad and the table ignored the
 code in silence; `tapSpot` now says `x.notYet` (12 locales) instead. The night-log riddle no longer says "in the order I met them".
-Still wrong in the ART (listed in the project doc gamelake-escape-room-case4): no UV footprints in `g_rose_uv` (ngPlinth can't be
-read), smeared UV renders, a mirrored safe code where 2 and 5 read alike, unreadable CCTV feeds, overlapping gallery spots.
+Art fixed the same day: the UV close-ups (`g_rose_uv` footprints, `g_case_uv` glass) were cut-outs with patchy alpha from
+build.py's diff (a UV torch relights the whole frame) and the footprints never showed; they ship as whole pictures now (r 0 0 100 100;
+build.py `layer(..., full=state.endswith("_uv"))`). The safe code is 4716 (was 2516: a mirrored 2 and 5 read as each other; never
+use 2 or 5 in mirrored writing). The CCTV feeds are shot close with more colour (feeds3.py: lens 40, 1.55 m out, plaque out of frame),
+o_cctv* re-rendered (the office pano still shows the old feeds, too small to matter). Overlapping gallery taps (g_case under g_p8/g_p9/
+g_frame, g_p4/g_p5) are trimmed in cases.ts and by build.py. Backups of the edited PC files: `*.bak25nov`.
 `/home/claude/tools/er/casecheck.mts <repo> [case]` plays every case through the engine as the page lets people tap (reachable
 spots, seats, hatch, combos, clue layers, wrong codes answered); `/home/claude/tests/er/notyet.py pc|ph` checks the message.
 Case files card (18 Nov 2026, Shoaib picked A of three on the canvas https://claude.ai/artifact/G9JyTuL8ychESnPfKZVfrK): ONE case open
