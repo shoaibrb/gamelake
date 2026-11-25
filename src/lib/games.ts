@@ -490,11 +490,11 @@ export const games: Game[] = [
     id: "wordtiles",
     art: "wordtiles",
     category: "word",
-    // The board word game (rack of 7, premium squares). Its brand names are never our name or slug. Ahrefs (projects doc
-    // gamelake-12-market-game-opportunities, 22–23 Nov 2026): FR scrabble en ligne 60K KD 8, NL wordfeud 99K KD 51, DE scrabble online 25K KD 32,
-    // US scrabble online 25K KD 39, SE wordfeud 21K KD 12, PL scrabble online 12K KD 39; generic words (doc gamelake-four-puzzles-seo, 18 Nov):
-    // PL gra w słowa 5.8K KD 8, BR jogo de palavras 3.1K, ES juego de palabras 2.4K, FR jeu de mots 2.3K / jeu de lettres 1.0K KD 6,
-    // DE wortspiele 2.2K KD 1, IT giochi di parole 1.7K, SE ordspel 1.1K KD 0. tr/nl/ja/ko stay out of the index (no thin translations).
+    // The board word game (rack of 7, premium squares). The two brands people search for are never our name or slug. Ahrefs (project doc
+    // gamelake-12-market-game-opportunities, 22–23 Nov 2026): brand + "online" FR 60K KD 8, NL 99K KD 51, DE 25K KD 32, US 25K KD 39, SE 21K KD 12,
+    // PL 12K KD 39; generic words (doc gamelake-four-puzzles-seo, 18 Nov): PL gra w słowa 5.8K KD 8, BR jogo de palavras 3.1K, ES juego de
+    // palabras 2.4K, FR jeu de mots 2.3K / jeu de lettres 1.0K KD 6, DE wortspiele 2.2K KD 1, IT giochi di parole 1.7K, SE ordspel 1.1K KD 0.
+    // tr/nl/ja/ko stay out of the index (no thin translations).
     indexIn: ["en", "es", "pt", "fr", "de", "it", "pl", "sv"],
     name: { en: "Word Tiles", es: "Fichas de Letras", pt: "Peças de Letras", tr: "Kelime Taşları", fr: "Jeu de Lettres", de: "Wörter Legen", it: "Tessere di Parole", pl: "Słowne Kafelki", nl: "Woordtegels", sv: "Ordbrickor", ja: "ワードタイル", ko: "워드 타일" },
     slug: { en: "word-tiles", es: "juego-de-palabras", pt: "jogo-de-palavras", tr: "kelime-taslari", fr: "jeu-de-lettres", de: "wortspiel", it: "gioco-di-parole", pl: "gra-w-slowa", nl: "woordtegels", sv: "ordspel", ja: "word-tiles", ko: "word-tiles" },

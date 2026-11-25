@@ -77,6 +77,9 @@ ABBREV = {
     "es": {"INCL", "ETC", "APROX", "AV", "SRA", "SRES"}, "pt": {"ETC", "JUN"}, "fr": {"ETC", "CONF", "ENV"},
     "pl": {"ETC", "JUN", "EXT"}, "it": {"ETC", "ECC", "CA"}, "nl": {"DEPT", "ESP", "JUN"},
 }
+# Content rules for every language: nothing about that state or its language, no pork words, no AI names (release-check)
+RULE_BLOCK = re.compile(r"^(ISRAEL|ISRAIL|IZRAEL|HEBRE|HEBRA|EBREO|EBREI|EBRAIC|IBRANI|SIONIS|ZIONIS|SJONIS)|^(CLAUDE|ANTHROPIC|CHATGPT|OPENAI)$"
+                        r"|^(PIGS?|PIGLETS?|PIGGY|PORK|BACON|SALAMI|PEPPERONI|CHORIZO|COTECHINO|PROSCIUTTO|MAIALE|SCHWEIN\w*|CERDOS?|PORCOS?|COCHONS?)$")
 KEEP_ROMAN = {"MIX", "MID", "DIM", "LID", "MILD", "CIVIC", "DID", "MIL", "VID", "CID", "DI", "MI", "LI", "XI", "MIC", "MILL", "ILL", "DILL", "VIVID"}
 
 
@@ -154,7 +157,7 @@ def main():
                 weight[u] = int(n)
         extra = {w for w in site_words(locale) if 2 <= len(w) <= 15}
         def clean(u):
-            if u in bad or pig(u, locale) or u in ABBREV.get(locale, set()):
+            if u in bad or pig(u, locale) or u in ABBREV.get(locale, set()) or RULE_BLOCK.search(u):
                 return False
             for suf in ("S", "ES", "ED", "ER", "EN", "E"):
                 if u.endswith(suf) and u[: -len(suf)] in bad and len(u[: -len(suf)]) >= 3:
