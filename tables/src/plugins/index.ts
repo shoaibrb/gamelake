@@ -34,6 +34,7 @@ import { maze } from "./maze";
 import { arrowwords } from "./arrowwords";
 import { dirtflip } from "./dirtflip";
 import { yutnori } from "./yutnori";
+import { goose } from "./goose";
 import { karuta } from "./karuta";
 import { spotdiff } from "./spotdiff";
 import { hidden } from "./hidden";
@@ -143,6 +144,7 @@ export const PLUGINS: Record<TableGame, Plugin> = {
   arrowwords,
   dirtflip,
   yutnori,
+  goose,
   karuta,
   spotdiff,
   hidden,

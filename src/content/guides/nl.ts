@@ -1752,6 +1752,26 @@ const nl: GuideSet = {
         ["Kan ik tegen een vriend racen?", "Ja. Kies Uitdaging en stuur de link: jullie rijden tegelijk hetzelfde level en wie het eerst finisht wint."],
       ],
     },
+    goose: {
+      intro:
+        "Speel ganzenbord gratis online in 3D. Drieënzestig vakjes slingeren een heuvel op naar het kasteel. Gooi twee dobbelstenen, loop de weg op en race tegen Hops en zijn vrienden naar vakje 63. Ganzen vliegen je verder, en de brug, de herberg, de put, het doolhof, de toren en de storm veranderen je weg. Speel tegen 1 tot 3 tegenstanders, met 2 tot 4 mensen op één apparaat of online met een link.",
+      howTo: [
+        "Tik op Gooien. De stenen rollen op de weg en je pion loopt het totaal, vakje voor vakje.",
+        "Ganzen staan bij vakjes 5, 9, 14, 18, 23, 27, 32, 36, 41, 45, 50, 54 en 59: land je daar, dan vlieg je hetzelfde aantal nog eens.",
+        "Vakje 6 is de brug naar 12, vakje 19 de herberg (één beurt rust), vakje 31 de put: vast tot iemand anders erin valt, of drie beurten.",
+        "Vakje 42 is het doolhof terug naar 30, vakje 52 de toren met twee beurten rust, vakje 58 de storm terug naar 46.",
+        "Land je op een andere pion, dan gaat die terug naar waar jij begon. Wie 63 haalt of passeert, wint.",
+      ],
+      tips: [
+        "Er valt niets te kiezen: de stenen beslissen alles, eerlijk voor iedereen.",
+        "Met meer spelers is de put minder eng: valt iemand erin, dan ben jij vrij.",
+        "Online spelen: kies Online, Speel met een vriend en deel de link. Tot vier spelers.",
+      ],
+      faq: [
+        ["Hoe speel je ganzenbord?", "Gooi twee dobbelstenen en loop het totaal. Ganzen laten je hetzelfde aantal verder vliegen; brug, herberg, put, doolhof, toren en storm veranderen je weg. Wie als eerste 63 haalt, wint."],
+        ["Kan ik online met vrienden spelen?", "Ja: kies Online, Speel met een vriend en stuur de link. 2 tot 4 spelers."],
+      ],
+    },
     isolation: {
       intro:
         "Speel Isolatie gratis online, het bordspel dat ze in Turkije Abluka noemen. Elke beurt heeft twee stappen: zet je stuk één vakje in een van de acht richtingen en blokkeer daarna een leeg vakje voor de rest van het spel. Het bord wordt elke beurt kleiner, en wie aan de beurt is en niet meer kan zetten, verliest. Speel tegen Hops op Makkelijk, Normaal of Moeilijk, met z'n tweeën op één scherm of online via een link. Een wedstrijd is één set of best of drie of vijf.",

@@ -1755,6 +1755,30 @@ const fr: GuideSet = {
         ["C'est quoi la piste du jour ?", "Un niveau par jour, le même pour tous, avec un seul essai. Ton temps va au classement du jour."],
       ],
     },
+    goose: {
+      intro:
+        "Joue gratuitement au jeu de l'oie en ligne et en 3D. Soixante-trois cases montent en spirale sur une île jusqu'au château. Lance deux dés, grimpe la route et fais la course contre Hops et ses amis jusqu'à la case 63. Les oies t'emportent, et le pont, l'hôtellerie, le puits, le labyrinthe, la tour et la tempête changent ta route. Joue contre 1 à 3 adversaires, à 2 à 4 sur un même téléphone, ou en ligne avec un lien.",
+      howTo: [
+        "Appuie sur Lancer les dés. Les deux dés tombent sur la route et ton pion avance du total, case par case.",
+        "Les oies sont sur les cases 5, 9, 14, 18, 23, 27, 32, 36, 41, 45, 50, 54 et 59. Tombe dessus et tu voles à nouveau du même nombre ; une autre oie, et ça continue.",
+        "La case 6 est le pont : passe directement à la 12. La 19 est l'hôtellerie : tu passes un tour. La 31 est le puits : tu restes coincé jusqu'à ce qu'un autre y tombe, ou trois tours.",
+        "La 42 est le labyrinthe et te renvoie à la 30. La 52 est la tour : deux tours enfermé. La 58 est la tempête, retour à la 46.",
+        "Si tu tombes sur la case d'un autre pion, il retourne à la case d'où tu es parti.",
+        "Atteins ou dépasse la 63 pour gagner. Un premier lancer de 6 et 3 saute à la 26, et 5 et 4 à la 53.",
+      ],
+      tips: [
+        "Aucun choix à faire : les dés décident tout et la partie est juste pour tout le monde.",
+        "À plusieurs, le puits fait moins peur : si un autre y tombe, tu es libéré.",
+        "À la fin, chaque lancer compte : atteindre ou dépasser la 63 gagne, mais la 58 cache une tempête.",
+        "Le bouton cible montre tout le plateau pour voir qui approche du château.",
+        "Pour jouer en ligne, choisis En ligne, Jouer avec un ami et partage le lien. Jusqu'à quatre joueurs.",
+      ],
+      faq: [
+        ["Quelles sont les règles du jeu de l'oie ?", "On lance deux dés et on avance. Les oies font avancer à nouveau du même nombre, le pont mène à la 12, l'hôtellerie fait passer un tour, le puits retient jusqu'à ce qu'un autre y tombe, le labyrinthe renvoie à la 30, la tour bloque deux tours et la tempête renvoie à la 46. Le premier à atteindre la 63 gagne."],
+        ["Comment gagner au jeu de l'oie ?", "En étant le premier à atteindre la case 63. Ici, la dépasser compte aussi, donc une partie finit toujours ; la règle classique demande d'y tomber pile et fait reculer l'excédent."],
+        ["Peut-on jouer au jeu de l'oie en ligne avec des amis ?", "Oui. Choisis En ligne, Jouer avec un ami et envoie le lien. De 2 à 4 joueurs ; la table lance les dés pour tout le monde."],
+      ],
+    },
     isolation: {
       intro:
         "Joue gratuitement à l'Isolation en ligne, le jeu de plateau que la Turquie appelle Abluka. Chaque tour a deux étapes : déplace ton pion d'une case dans l'une des huit directions, puis bloque une case vide pour le reste de la partie. Le plateau rétrécit à chaque tour, et celui qui ne peut plus bouger quand vient son tour perd. Affronte Hops en Facile, Normal ou Difficile, joue à deux sur le même écran ou en ligne avec un lien. Un match se joue en une manche ou au meilleur des trois ou cinq.",

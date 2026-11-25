@@ -39,6 +39,7 @@ import lingleHowToPlay from "./en/how-to-play-endless-lingle";
 import arrowHowToPlay from "./en/how-to-play-arrow-words";
 import wordTilesHowToPlay from "./en/how-to-play-word-tiles";
 import isolationHowToPlay from "./en/how-to-play-isolation";
+import gooseHowToPlay from "./en/how-to-play-goose";
 import towerDefenseHowToPlay from "./en/how-to-play-tower-defense";
 import dirtFlipHowToPlay from "./en/how-to-play-dirt-flip";
 import okey101HowToPlay from "./en/how-to-play-101-okey";
@@ -332,6 +333,7 @@ export const articles: Article[] = [
   arrowHowToPlay,
   wordTilesHowToPlay,
   isolationHowToPlay,
+  gooseHowToPlay,
   towerDefenseHowToPlay,
   dirtFlipHowToPlay,
   okey101HowToPlay,

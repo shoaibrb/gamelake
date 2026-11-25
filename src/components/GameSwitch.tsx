@@ -61,6 +61,7 @@ const Stop = dynamic(() => withSlices(import("@/games/stop/Stop")).then((m) => m
 const ColorByNumber = dynamic(() => withSlices(import("@/games/colorbynumber/ColorByNumber")).then((m) => m.ColorByNumber));
 const DirtFlip = dynamic(() => withSlices(import("@/games/dirtflip/DirtFlip")).then((m) => m.DirtFlip));
 const TowerDefense = dynamic(() => withSlices(import("@/games/towerdefense/TowerDefense")).then((m) => m.TowerDefense));
+const Goose = dynamic(() => withSlices(import("@/games/goose/Goose")).then((m) => m.Goose), { ssr: false });
 const Isolation = dynamic(() => withSlices(import("@/games/isolation/Isolation")).then((m) => m.Isolation));
 const ArrowWords = dynamic(() => withSlices(import("@/games/arrowwords/ArrowWords")).then((m) => m.ArrowWords));
 const ColorLines = dynamic(() => withSlices(import("@/games/colorlines/ColorLines")).then((m) => m.ColorLines));
@@ -190,6 +191,8 @@ export function GameSwitch({ id, locale, v, deck, fallback }: { id: string; loca
         <TowerDefense locale={locale} />
       ) : id === "dirtflip" ? (
         <DirtFlip locale={locale} />
+      ) : id === "goose" ? (
+        <Goose locale={locale} />
       ) : id === "isolation" ? (
         <Isolation locale={locale} />
       ) : id === "reversi" ? (

@@ -1329,6 +1329,28 @@ serves the Dutch searchers.
 - Guides: page guides in 12, how-to-play-endless-lingle (en). Cover `/home/claude/tools/lingle/cover/`. Tests
   `/home/claude/tests/lingle/play.py pc|ph` (answers from `ans.ts`, a bonus, a miss, the end card; out/ on 8791), `daily.py`, `net.py`
   (wrangler dev 8788 + pages dev 8790: invite, join by code, both end cards).
+## Goose Road (Game of the Goose, 25 Nov 2026)
+`src/games/goose/` (id `goose`; en Goose Road /games/game-of-the-goose/, fr jeu-de-l-oie, es juego-de-la-oca, it gioco-dell-oca, ja sugoroku
+(ガチョウすごろく), nl ganzenbord …; `indexIn` en/es/fr/it/ja: JP すごろく 13K KD 3, FR jeu de l'oie 3.9K KD 0, ES juego de la oca 2.5K KD 14,
+IT gioco dell'oca 2.1K KD 0; genre `race`). Shoaib approved the 3D board on the canvas "Goose game: 3D board"
+(https://claude.ai/artifact/JqocG5HZwXAvJr278D2ja1) and the playtest; his rule for this game: NO in-game header bar or frame, its own
+HUD like Rooftop Scramble / Ragdoll Ruckus (floating Menu + Hops' face top left, players' chips top middle, whole-board view / AudioMenu
+(no music) / full screen top right, the message and Roll the dice at the bottom), its own start card over the board (vs Hops 1–3 rivals,
+Same device 2–4, Online; Menu during a game reopens it with a ✕).
+- `engine.ts` (pure, shared with the table): classic 63 squares, geese every 4–5 fly on by the roll, bridge 6→12, inn 19 one turn, well 31
+  until someone else falls in or 3 turns, maze 42→30, tower 52 two turns, storm 58 (death) → 46, bump = the pawn there goes to where the
+  roller started, lucky first rolls 6+3→26, 5+4→53. Reaching or PASSING 63 wins (Shoaib, 25 Nov 2026: with the classic exact-63 bounce and
+  death → start he played 20 minutes without winning; a goose flight past 63 also used to bounce onto 59 and loop). Median ~6 rolls each. `roll(g, dice)` returns the steps to animate and plays out skipped turns. Dice only from the
+  caller's random numbers (fair play). Sims `/home/claude/tools/goose/sim.ts`, `loop.ts` (every goose × roll: steps stay short).
+- `scene.ts` (three.js, import() behind the start card): the spiral board, Quaternius CC0 kits + Plewr's goose (`public/goose/`,
+  SOURCE.txt; packed with gltf-transform, nature simplified, meshopt keeps node scales: never reset a clone's transform), static scenery
+  merged per material after dequantizing (~55 draw calls), one canvas atlas for the 63 tile faces (labels per locale), animations on real
+  time (`speed`), the frame watch only lowers the resolution. Dice land on the road squares ahead (on the grass they sank into the hill).
+- Online 2–4: turn plugin `tables/src/plugins/goose.ts` (the table rolls; `{roll: true}`; view `{g, n, ev: {seat, steps, n}}`; a time-out
+  rolls for the seat; Hops = rolls). Pages animate each `ev` in order and snap to the table's state after; the end card waits for the last
+  roll's animation. No leaderboard (pure luck): XP as practice. Sounds `audio.ts` (`gooseSfx`), no music. Cover = a frame of the real
+  scene. Tests `/home/claude/tests/goose/play.py ph|pc` (vs Hops to the end card, out/ on 8791), `net.py` (two browsers, wrangler dev
+  8788 + pages dev 8790). Guide how-to-play-the-game-of-the-goose (en), page guides in 12.
 
 ## Guides for Stop!, Color by Number, Color Lines (23 Nov 2026)
 Shoaib set the 900 rule aside for these ("disregard the 900 rule for now, get all ready"): every game's how-to-play guide is in all 12

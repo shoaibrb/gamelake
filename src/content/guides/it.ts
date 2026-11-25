@@ -1749,6 +1749,29 @@ const it: GuideSet = {
         ["Posso sfidare un amico?", "Sì. Scegli Sfida e manda il link: correte lo stesso livello insieme e vince chi arriva prima."],
       ],
     },
+    goose: {
+      intro:
+        "Gioca gratis al Gioco dell'Oca online e in 3D. Sessantatré caselle salgono a spirale su un'isola fino al castello. Tira due dadi, sali lungo la strada e sfida Hops e i suoi amici fino alla casella 63. Le oche ti fanno volare, mentre il ponte, l'osteria, il pozzo, il labirinto, la torre e la tempesta cambiano la tua strada. Gioca contro 1-3 avversari, in 2-4 sullo stesso telefono o online con un link.",
+      howTo: [
+        "Premi Tira i dadi. I dadi cadono sulla strada e la tua pedina avanza della somma, casella per casella.",
+        "Le oche sono sulle caselle 5, 9, 14, 18, 23, 27, 32, 36, 41, 45, 50, 54 e 59: ci finisci e voli di nuovo dello stesso numero.",
+        "La 6 è il ponte: passi subito alla 12. La 19 è l'osteria: stai fermo un turno. La 31 è il pozzo: resti bloccato finché non ci cade un altro, o per tre turni.",
+        "La 42 è il labirinto e ti rimanda alla 30. La 52 è la torre: due turni chiuso dentro. La 58 è la tempesta, che ti riporta alla 46.",
+        "Se finisci su un'altra pedina, quella torna alla casella da cui sei partito.",
+        "Raggiungi o supera la 63 per vincere. Un primo tiro di 6 e 3 salta alla 26, 5 e 4 alla 53.",
+      ],
+      tips: [
+        "Non ci sono scelte: decidono i dadi, ed è giusto per tutti.",
+        "In tanti il pozzo fa meno paura: se ci cade un altro, sei libero.",
+        "Alla fine ogni tiro conta: raggiungere o superare la 63 vince, ma la 58 nasconde una tempesta.",
+        "Gioca online: scegli Online, Gioca con un amico e condividi il link. Fino a quattro giocatori.",
+      ],
+      faq: [
+        ["Quali sono le regole del Gioco dell'Oca?", "Si tirano due dadi e si avanza. Le oche fanno volare dello stesso numero, il ponte porta alla 12, l'osteria fa stare fermi un turno, il pozzo trattiene, il labirinto rimanda alla 30, la torre blocca due turni e la tempesta riporta alla 46. Vince chi arriva per primo alla 63."],
+        ["Come si vince al Gioco dell'Oca?", "Arrivando per primi alla casella 63. Qui vale anche superarla, così la partita finisce sempre; le regole classiche chiedono di arrivarci esatti."],
+        ["Si può giocare online con gli amici?", "Sì: scegli Online, Gioca con un amico e invia il link. Da 2 a 4 giocatori, e il tavolo tira i dadi per tutti."],
+      ],
+    },
     isolation: {
       intro:
         "Gioca gratis a Isolamento online, il gioco da tavolo che in Turchia si chiama Abluka. Ogni turno ha due passi: muovi la tua pedina di una casella in una delle otto direzioni, poi blocca una casella vuota per il resto della partita. Il tabellone si restringe a ogni turno e perde chi non può muoversi quando tocca a lui. Sfida Hops in Facile, Normale o Difficile, gioca con un amico sullo stesso schermo oppure online con un link. Una partita può essere di un set o al meglio dei tre o dei cinque.",

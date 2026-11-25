@@ -1754,6 +1754,27 @@ const pt: GuideSet = {
         ["O que é a trilha do dia?", "Uma fase por dia, igual para todos, com uma só tentativa. Seu tempo vai para o ranking diário."],
       ],
     },
+    goose: {
+      intro:
+        "Jogue o Jogo do Ganso grátis, online e em 3D. Sessenta e três casas sobem em espiral por uma ilha até o castelo. Jogue dois dados, suba a estrada e corra contra o Hops e seus amigos até a casa 63. Os gansos te levam voando, e a ponte, a pousada, o poço, o labirinto, a torre e a tempestade mudam seu caminho. Jogue contra 1 a 3 rivais, passe o celular entre 2 a 4 pessoas ou mande um link e jogue online.",
+      howTo: [
+        "Toque em Jogar os dados. Os dados caem na estrada e seu peão anda a soma, casa por casa.",
+        "Há gansos nas casas 5, 9, 14, 18, 23, 27, 32, 36, 41, 45, 50, 54 e 59: caia num e voe de novo o mesmo número.",
+        "A 6 é a ponte, para a 12. A 19 é a pousada: uma rodada sem jogar. A 31 é o poço: preso até outro cair, ou três rodadas.",
+        "A 42 é o labirinto, de volta à 30. A 52 é a torre: duas rodadas presas. A 58 é a tempestade, de volta à 46.",
+        "Caiu onde há outro peão? Ele volta para a casa de onde você saiu. Chegue ou passe da 63 para vencer.",
+      ],
+      tips: [
+        "Não há escolhas: os dados decidem tudo e o jogo é justo para todos.",
+        "Com mais jogadores, o poço assusta menos: se outro cair, você sai.",
+        "No fim, cada jogada conta: chegar ou passar da 63 vence, mas a 58 esconde uma tempestade.",
+        "Para jogar online, escolha Online, Jogar com um amigo e mande o link. Até quatro pessoas.",
+      ],
+      faq: [
+        ["Como se joga o Jogo do Ganso?", "Joga-se dois dados e anda-se a soma. Gansos fazem voar o mesmo número de novo; ponte, pousada, poço, labirinto, torre e tempestade mudam o caminho. Vence quem chegar primeiro à 63."],
+        ["Dá para jogar online com amigos?", "Sim: escolha Online, Jogar com um amigo e mande o link. De 2 a 4 jogadores."],
+      ],
+    },
     isolation: {
       intro:
         "Jogue Isolamento grátis online, o jogo de tabuleiro que na Turquia se chama Abluka. Cada turno tem dois passos: mova sua peça uma casa em qualquer uma das oito direções e depois bloqueie uma casa vazia até o fim da partida. O tabuleiro encolhe a cada turno, e perde quem não puder se mover na sua vez. Jogue contra o Hops no Fácil, Normal ou Difícil, com um amigo na mesma tela ou online por um link. Uma partida pode ter um set ou ser melhor de três ou cinco.",

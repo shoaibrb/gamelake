@@ -1753,6 +1753,26 @@ const tr: GuideSet = {
         ["Günün pisti nedir?", "Herkes için aynı olan günde bir bölüm; tek deneme hakkın var. Süren günlük sıralamaya girer."],
       ],
     },
+    goose: {
+      intro:
+        "Kaz Oyunu'nu 3D olarak ücretsiz oyna. Altmış üç kare bir adadaki tepeye sarmal şekilde kaleye çıkar. İki zar at, yolda ilerle ve Hops ile arkadaşlarına karşı 63. kareye koş. Kazlar seni uçurur; köprü, han, kuyu, labirent, kule ve fırtına yolunu değiştirir. 1-3 rakibe karşı, aynı cihazda 2-4 kişi ya da bir bağlantıyla online oyna.",
+      howTo: [
+        "Zar at düğmesine bas. Zarlar yola düşer ve piyonun toplam kadar kare kare ilerler.",
+        "Kazlar 5, 9, 14, 18, 23, 27, 32, 36, 41, 45, 50, 54 ve 59. karelerin yanındadır: oraya gelirsen aynı sayı kadar tekrar uçarsın.",
+        "6 köprüdür ve 12'ye geçirir. 19 handır: bir tur beklersin. 31 kuyudur: başkası düşene ya da üç tur geçene kadar çıkamazsın.",
+        "42 labirent seni 30'a döndürür. 52 kule iki tur kilitler. 58 fırtına seni 46'ya savurur.",
+        "Başka bir piyonun karesine gelirsen o, senin çıktığın kareye döner. 63'e ulaşan ya da geçen kazanır.",
+      ],
+      tips: [
+        "Seçim yok: her şeyi zar belirler, herkes için adil.",
+        "Kalabalık oyunda kuyu daha az korkutur: başkası düşerse kurtulursun.",
+        "Online oynamak için Online, Arkadaşla oyna'yı seç ve bağlantıyı paylaş. Dört kişiye kadar.",
+      ],
+      faq: [
+        ["Kaz Oyunu nasıl oynanır?", "İki zar atılır ve toplam kadar ilerlenir. Kazlar aynı sayı kadar tekrar uçurur; köprü, han, kuyu, labirent, kule ve fırtına yolu değiştirir. 63'e ilk ulaşan kazanır."],
+        ["Arkadaşlarla online oynanır mı?", "Evet: Online, Arkadaşla oyna'yı seç ve bağlantıyı gönder. 2-4 oyuncu."],
+      ],
+    },
     isolation: {
       intro:
         "Abluka oyununu ücretsiz online oyna. Her hamle iki adımdır: taşını sekiz yönden birine bir kare oynat, sonra boş bir kareyi oyunun sonuna kadar kapat. Tahta her hamlede daralır ve sırası geldiğinde hareket edemeyen kaybeder. Hops'a karşı Kolay, Normal ya da Zor seviyede oyna, arkadaşınla aynı ekranda oyna ya da bir bağlantı gönderip online oyna. Maç tek set, 3 set ya da 5 set üzerinden olabilir.",

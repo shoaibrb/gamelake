@@ -151,6 +151,9 @@
   "src/games/gomoku/strings.ts": [
    "gomokuStrings"
   ],
+  "src/games/goose/strings.ts": [
+   "gooseStrings"
+  ],
   "src/games/goosquad/strings.ts": [
    "ALL"
   ],

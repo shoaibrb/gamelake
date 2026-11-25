@@ -1749,6 +1749,26 @@ const sv: GuideSet = {
         ["Kan jag tävla mot en vän?", "Ja. Välj Utmaning och skicka länken: ni kör samma bana samtidigt och den som når målet först vinner."],
       ],
     },
+    goose: {
+      intro:
+        "Spela Gåsspelet gratis online i 3D. Sextiotre rutor slingrar sig uppför en kulle på en ö till slottet. Slå två tärningar, gå uppför vägen och tävla mot Hops och hans vänner till ruta 63. Gässen flyger dig vidare, och bron, värdshuset, brunnen, labyrinten, tornet och stormen ändrar din väg. Spela mot 1–3 motståndare, 2–4 personer på samma enhet eller online med en länk.",
+      howTo: [
+        "Tryck på Slå tärningarna. Tärningarna rullar ut på vägen och din pjäs går summan, ruta för ruta.",
+        "Gäss står vid rutorna 5, 9, 14, 18, 23, 27, 32, 36, 41, 45, 50, 54 och 59: landar du där flyger du samma antal en gång till.",
+        "Ruta 6 är bron till 12, ruta 19 värdshuset (vila ett varv), ruta 31 brunnen: fast tills någon annan ramlar i, eller tre varv.",
+        "Ruta 42 är labyrinten tillbaka till 30, ruta 52 tornet med två varvs vila, ruta 58 stormen tillbaka till 46.",
+        "Landar du på någon annan pjäs går den tillbaka dit du startade. Den som når eller passerar 63 vinner.",
+      ],
+      tips: [
+        "Det finns inget att välja: tärningarna avgör allt, rättvist för alla.",
+        "Med fler spelare är brunnen mindre farlig: ramlar någon i blir du fri.",
+        "Spela online: välj Online, Spela med en vän och dela länken. Upp till fyra spelare.",
+      ],
+      faq: [
+        ["Hur spelar man Gåsspelet?", "Slå två tärningar och gå summan. Gässen låter dig flyga samma antal till; bro, värdshus, brunn, labyrint, torn och storm ändrar vägen. Den som först når 63 vinner."],
+        ["Kan man spela online med vänner?", "Ja: välj Online, Spela med en vän och skicka länken. 2–4 spelare."],
+      ],
+    },
     isolation: {
       intro:
         "Spela Isolering gratis online, brädspelet som i Turkiet heter Abluka. Varje tur har två steg: flytta din pjäs en ruta åt något av de åtta hållen och spärra sedan en tom ruta resten av spelet. Brädet krymper för varje tur, och den som inte kan flytta när det är dennes tur förlorar. Spela mot Hops på Lätt, Normal eller Svår, två på samma skärm eller online via en länk. En match är ett set eller bäst av tre eller fem.",

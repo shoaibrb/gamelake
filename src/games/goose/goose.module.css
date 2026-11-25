@@ -1,0 +1,366 @@
+/* Goose Road: the board fills the game edge to edge; the HUD floats over it (no bar, no frame). */
+.look {
+  --cz-ink: #3b2a1e;
+  --cz-sub: #7a6553;
+  --cz-card: #fdf1dc;
+  --cz-line: rgba(59, 42, 30, 0.16);
+  --cz-tool: rgba(255, 248, 236, 0.9);
+  --cz-btn: #e2473a;
+  --cz-btn-ink: #fff;
+  --cz-btn-shadow: 0 4px 0 #a8291f;
+  --cz-on: #3b2a1e;
+  --cz-on-ink: #fff8ec;
+  --cz-accent: #e2473a;
+  --cz-card-a: #e2473a;
+  --cz-card-b: #3d9b55;
+  --cz-title: Fredoka, system-ui, sans-serif;
+  --cz-num: Fredoka, system-ui, sans-serif;
+  --cz-full-bg: #8fc3ec;
+  --cz-end: #fdf1dc;
+  --cz-end-shadow: 0 6px 0 #d8b98a, 0 24px 60px rgba(30, 40, 60, 0.35);
+  --cz-star: #f2b632;
+  --cz-star-off: rgba(59, 42, 30, 0.15);
+  --cz-go-radius: 18px;
+  --am-bg: #fdf1dc;
+  --am-ink: #3b2a1e;
+  --am-muted: #7a6553;
+  --am-line: rgba(59, 42, 30, 0.16);
+  --am-accent: #e2473a;
+  --am-on: #3d9b55;
+  font-family: Fredoka, system-ui, sans-serif;
+}
+.root.root {
+  padding: 0;
+  gap: 0;
+  background: #8fc3ec;
+  border-radius: var(--scene-radius, 17px);
+  color: #3b2a1e;
+  font-family: Fredoka, system-ui, sans-serif;
+}
+:global(html.gl-full) .root.root {
+  padding: 0;
+  border-radius: 0;
+}
+.board {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+}
+.board canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* ---- HUD ---- */
+.hud {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+  pointer-events: none;
+}
+.top {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: start;
+  gap: 8px;
+}
+.group {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  pointer-events: auto;
+}
+.right {
+  justify-content: flex-end;
+}
+.ico {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 14px;
+  background: rgba(255, 248, 236, 0.9);
+  color: #3b2a1e;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+}
+.icoOn {
+  background: #3b2a1e;
+  color: #fff8ec;
+}
+.hop {
+  width: 44px;
+  height: 44px;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+}
+.chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px 6px 8px;
+  border-radius: 999px;
+  background: rgba(255, 248, 236, 0.9);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  font-size: 14px;
+  white-space: nowrap;
+  transition: transform 0.2s;
+}
+.chip i {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.2);
+}
+.chip b {
+  font-weight: 700;
+}
+.chip span {
+  opacity: 0.65;
+  font-weight: 600;
+}
+.on {
+  outline: 3px solid var(--c);
+  transform: scale(1.06);
+}
+.bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.msg {
+  --who: #3b2a1e;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  max-width: min(560px, 100%);
+  padding: 11px 16px;
+  border-left: 6px solid var(--who);
+  border-radius: 16px;
+  background: #fff8ec;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  font-size: 17px;
+  font-weight: 700;
+  text-align: center;
+  animation: pop 0.35s ease;
+}
+.msg b {
+  color: var(--who);
+  white-space: nowrap;
+}
+@keyframes pop {
+  from {
+    transform: translateY(8px) scale(0.96);
+    opacity: 0.3;
+  }
+}
+.roll {
+  width: min(320px, 80vw);
+  padding: 16px;
+  border: 0;
+  border-radius: 18px;
+  background: #e2473a;
+  color: #fff;
+  font: 700 22px Fredoka, system-ui, sans-serif;
+  box-shadow: 0 5px 0 #a8291f;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.roll:disabled {
+  background: #b9a58a;
+  box-shadow: 0 5px 0 #8f7b61;
+  opacity: 0.85;
+  cursor: default;
+}
+.rollReady {
+  animation: breathe 1.4s ease-in-out infinite;
+}
+@keyframes breathe {
+  50% {
+    transform: scale(1.04);
+  }
+}
+.roll:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #a8291f;
+}
+
+/* ---- the start card and the rules ---- */
+.cardWrap {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  overflow-y: auto;
+}
+.card {
+  position: relative;
+  width: min(420px, 100%);
+  padding: 26px 24px 20px;
+  border-radius: 26px;
+  background: #fdf1dc;
+  box-shadow: 0 6px 0 #d8b98a, 0 24px 60px rgba(30, 40, 60, 0.35);
+  text-align: center;
+  color: #3b2a1e;
+}
+.close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 12px;
+  background: #f3e2c4;
+  color: #3b2a1e;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+}
+.title {
+  margin: 0;
+  font-size: clamp(30px, 8vw, 40px);
+  line-height: 1.05;
+  font-weight: 700;
+}
+.tag {
+  margin: 8px 0 16px;
+  font-weight: 600;
+  opacity: 0.75;
+}
+.modes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.mode {
+  padding: 12px 6px;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  background: #f3e2c4;
+  color: #3b2a1e;
+  font: 700 16px Fredoka, system-ui, sans-serif;
+  cursor: pointer;
+}
+.modeOn {
+  border-color: #3b2a1e;
+  background: #fff8ec;
+}
+.lab {
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+.seg {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.seg button {
+  flex: 1;
+  padding: 11px 0;
+  border: 0;
+  border-radius: 14px;
+  background: #f3e2c4;
+  color: #3b2a1e;
+  font: 700 17px Fredoka, system-ui, sans-serif;
+  cursor: pointer;
+}
+.seg .segOn {
+  background: #3b2a1e;
+  color: #fff8ec;
+}
+.play {
+  width: 100%;
+  padding: 16px;
+  border: 0;
+  border-radius: 18px;
+  background: #e2473a;
+  color: #fff;
+  font: 700 22px Fredoka, system-ui, sans-serif;
+  box-shadow: 0 5px 0 #a8291f;
+  cursor: pointer;
+}
+.play:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #a8291f;
+}
+.online {
+  width: 100%;
+  margin-top: 12px;
+  padding: 13px;
+  border: 2px solid #3d9b55;
+  border-radius: 16px;
+  background: #fff8ec;
+  color: #2c7a41;
+  font: 700 17px Fredoka, system-ui, sans-serif;
+  cursor: pointer;
+}
+.link {
+  margin-top: 12px;
+  border: 0;
+  background: none;
+  color: #3b2a1e;
+  font: 600 15px Fredoka, system-ui, sans-serif;
+  text-decoration: underline;
+  opacity: 0.7;
+  cursor: pointer;
+}
+.rules {
+  text-align: left;
+}
+.rules ul {
+  margin: 10px 0 16px;
+  padding-left: 18px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+/* phones held upright: the players wrap under the buttons */
+@media (max-width: 560px) {
+  .top {
+    grid-template-columns: auto auto;
+    justify-content: space-between;
+  }
+  .chips {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .chip {
+    font-size: 13px;
+    padding: 5px 10px 5px 7px;
+  }
+  .msg {
+    font-size: 15px;
+  }
+  .ico {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* a phone's page: the game ends above the tab bar, so Roll is never under it */
+@media (max-width: 560px) {
+  :global(html:not(.gl-full)) .root.root {
+    height: calc(100svh - 240px);
+    min-height: 460px;
+  }
+}

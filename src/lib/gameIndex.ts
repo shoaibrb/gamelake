@@ -66,6 +66,7 @@ export const GAME_INDEX: Record<string, { c: Category; n: readonly string[] }> =
   "connect4": { c: "board", n: ["4 in a Row","4 en raya","4 em Linha","4 Taş","4 en ligne","Vier in einer Reihe","Cztery w rzędzie","Forza 4","Vier op een rij","Fyra i rad","四目並べ","사목"] },
   "gomoku": { c: "board", n: ["Gomoku","Gomoku","Gomoku","Gomoku","Gomoku","Gomoku","Gomoku","Gomoku","Vijf op een rij","Luffarschack","五目並べ","오목"] },
   "isolation": { c: "board", n: ["Isolation","Aislamiento","Isolamento","Abluka","Isolation","Isolation","Izolacja","Isolamento","Isolatie","Isolering","アイソレーション","아이솔레이션"] },
+  "goose": { c: "board", n: ["Goose Road","Juego de la Oca","Jogo do Ganso","Kaz Oyunu","Jeu de l'oie","Gänsespiel","Gra w gęś","Gioco dell'Oca","Ganzenbord","Gåsspelet","ガチョウすごろく","거위 게임"] },
   "reversi": { c: "board", n: ["Reversi","Reversi","Reversi","Reversi","Reversi","Reversi","Reversi","Othello","Reversi","Reversi","リバーシ","리버시"] },
   "towerdefense": { c: "arcade", n: ["Tower Defense","Tower Defense","Tower Defense","Tower Defense","Tower Defense","Tower Defense","Tower Defense","Tower Defense","Tower Defense","Tower Defense","タワーディフェンス","타워 디펜스"] },
   "spacerocks": { c: "arcade", n: ["Space Rocks","Rocas espaciales","Rochas Espaciais","Uzay Kayaları","Rochers de l'espace","Weltraumfelsen","Asteroidy","Asteroidi","Space Rocks","Space Rocks","隕石シューティング","운석 게임"] },

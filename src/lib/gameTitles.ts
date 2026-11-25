@@ -1838,6 +1838,28 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     },
   },
   // Isolation: Turkey's Abluka (TR abluka oyunu 14K KD 0, abluka zeka oyunu 600)
+  goose: {
+    en: {
+      title: "Game of the Goose Online: Goose Road in 3D",
+      description: "Play the Game of the Goose free online in 3D: roll two dice up a hill island to square 63. Geese fly you on; play Hops, friends on one device or online.",
+    },
+    fr: {
+      title: "Jeu de l'oie en ligne gratuit, en 3D",
+      description: "Joue au jeu de l'oie gratuitement en ligne et en 3D : lance les dés, de l'oie en oie jusqu'à la case 63. Contre Hops, à plusieurs sur un appareil ou en ligne.",
+    },
+    es: {
+      title: "Juego de la Oca online gratis en 3D",
+      description: "Juega al Juego de la Oca gratis online y en 3D: de oca a oca y tiro porque me toca, hasta la casilla 63. Contra Hops, en un mismo móvil u online con amigos.",
+    },
+    it: {
+      title: "Gioco dell'Oca online gratis in 3D",
+      description: "Gioca al Gioco dell'Oca gratis online e in 3D: tira i dadi e sali fino alla casella 63, di oca in oca. Contro Hops, in più persone o online con gli amici.",
+    },
+    ja: {
+      title: "すごろく 無料 | 3Dのガチョウすごろく",
+      description: "無料で遊べる3Dのすごろく。サイコロを2つ振って63マスのゴールを目指します。ガチョウで飛び、井戸や迷路に注意。Hopsと対戦、1台で、オンラインでも。",
+    },
+  },
   isolation: {
     en: {
       title: "Isolation Board Game: Play Free Online",

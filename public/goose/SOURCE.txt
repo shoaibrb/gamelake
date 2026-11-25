@@ -1,0 +1,10 @@
+Goose Road models. All CC0 1.0 (public domain): no credit required, credited anyway.
+
+nature.glb  - Stylized Nature MegaKit (free standard version) by Quaternius, https://quaternius.com (via opengameart.org).
+              Trees, bushes, flowers, grass, mushrooms, fern, rocks. Simplified to ~45% and textures resized to 1024 px webp.
+village.glb - Medieval Village MegaKit (standard) by Quaternius (walls, doors, roofs, chimneys, fence) and
+              Fantasy Props MegaKit (standard) by Quaternius (cart, barrels, bench, bucket, crates). Textures 1024 px webp.
+goose.glb   - Goose by Plewr, https://plewr.itch.io (CC0), exported from goose.blend with Blender and simplified.
+
+Packed with gltf-transform (merge, dedup, resize, webp, simplify for nature only, meshopt). Downloads kept on Shoaib's PC
+in Documents\GameLake\goose.

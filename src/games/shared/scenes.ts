@@ -934,6 +934,16 @@ export const SCENES: Record<string, Scene> = {
       ["rings", 96, 92, 110, 0, 0.05],
     ],
   },
+  // Goose Road: a summer sky over the sea, faint white rings
+  goose: {
+    c: ["#8fc3ec", "#a9d2ee", "#bfe0ea"],
+    ink: "#ffffff",
+    a: 0.08,
+    marks: [
+      ["rings", 4, 8, 120, 0],
+      ["rings", 96, 92, 110, 0, 0.05],
+    ],
+  },
   // Isolation: warm Iznik glaze, faint cobalt rings in two corners
   isolation: {
     c: ["#f1e5c9", "#e5d2ad", "#d9c39a"],

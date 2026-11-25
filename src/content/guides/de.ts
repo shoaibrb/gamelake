@@ -1754,6 +1754,27 @@ const de: GuideSet = {
         ["Was ist die Strecke des Tages?", "Ein Level pro Tag, für alle gleich, mit nur einem Versuch. Deine Zeit kommt in die Tageswertung."],
       ],
     },
+    goose: {
+      intro:
+        "Spiel das Gänsespiel kostenlos online in 3D. Dreiundsechzig Felder winden sich auf einer Insel einen Hügel hinauf bis zur Burg. Würfle mit zwei Würfeln, lauf den Weg hinauf und renn gegen Hops und seine Freunde bis Feld 63. Gänse fliegen dich weiter, Brücke, Wirtshaus, Brunnen, Labyrinth, Turm und Sturm ändern deinen Weg. Gegen 1 bis 3 Gegner, zu zweit bis viert an einem Gerät oder online mit einem Link.",
+      howTo: [
+        "Tippe auf Würfeln. Die Würfel fallen auf den Weg, und deine Figur läuft die Summe, Feld für Feld.",
+        "Gänse stehen bei den Feldern 5, 9, 14, 18, 23, 27, 32, 36, 41, 45, 50, 54 und 59: Landest du dort, fliegst du dieselbe Zahl noch einmal.",
+        "Feld 6 ist die Brücke nach 12, Feld 19 das Wirtshaus (eine Runde aussetzen), Feld 31 der Brunnen: gefangen, bis jemand anders hineinfällt, oder drei Runden.",
+        "Feld 42 ist das Labyrinth zurück auf 30, Feld 52 der Turm mit zwei Runden Pause, Feld 58 der Sturm zurück auf 46.",
+        "Landest du auf einer anderen Figur, geht sie dorthin zurück, wo du losgegangen bist. Wer Feld 63 erreicht oder überschreitet, gewinnt.",
+      ],
+      tips: [
+        "Es gibt nichts zu entscheiden: Die Würfel bestimmen alles, fair für alle.",
+        "Mit vielen Spielern ist der Brunnen halb so schlimm: Fällt jemand hinein, bist du frei.",
+        "Am Ende zählt jeder Wurf: 63 erreichen oder überschreiten gewinnt, aber auf 58 wartet ein Sturm.",
+        "Online spielen: Wähle Online, Mit Freund spielen und teile den Link. Bis zu vier Spieler.",
+      ],
+      faq: [
+        ["Wie geht das Gänsespiel?", "Mit zwei Würfeln würfeln und die Summe laufen. Gänse lassen dich dieselbe Zahl weiterfliegen; Brücke, Wirtshaus, Brunnen, Labyrinth, Turm und Sturm ändern den Weg. Wer zuerst Feld 63 erreicht, gewinnt."],
+        ["Kann man online mit Freunden spielen?", "Ja: Online wählen, Mit Freund spielen und den Link schicken. 2 bis 4 Spieler."],
+      ],
+    },
     isolation: {
       intro:
         "Spiel Isolation kostenlos online, das Brettspiel, das man in der Türkei als Abluka kennt. Jeder Zug hat zwei Schritte: Zieh deine Figur ein Feld in eine der acht Richtungen und sperre dann ein leeres Feld für den Rest des Spiels. Das Brett wird mit jedem Zug kleiner, und wer am Zug nicht mehr ziehen kann, verliert. Spiel gegen Hops auf Leicht, Normal oder Schwer, zu zweit am selben Bildschirm oder online per Link. Ein Match geht über einen Satz oder Best of 3 oder 5.",

@@ -1750,6 +1750,26 @@ const pl: GuideSet = {
         ["Czy mogę ścigać się ze znajomym?", "Tak. Wybierz Wyzwanie i wyślij link: jedziecie ten sam poziom w tej samej chwili, wygrywa pierwszy na mecie."],
       ],
     },
+    goose: {
+      intro:
+        "Zagraj w grę w gęś za darmo online w 3D. Sześćdziesiąt trzy pola wiją się po wzgórzu wyspy aż do zamku. Rzucaj dwiema kostkami, idź drogą w górę i ścigaj się z Hopsem i jego przyjaciółmi do pola 63. Gęsi niosą cię dalej, a most, gospoda, studnia, labirynt, wieża i burza zmieniają drogę. Graj z 1-3 rywalami, w 2-4 osoby na jednym telefonie albo online przez link.",
+      howTo: [
+        "Naciśnij Rzuć kostkami. Kostki spadają na drogę, a pionek idzie o sumę oczek, pole po polu.",
+        "Gęsi stoją przy polach 5, 9, 14, 18, 23, 27, 32, 36, 41, 45, 50, 54 i 59: stań tam, a polecisz jeszcze raz o tę samą liczbę.",
+        "Pole 6 to most na 12, pole 19 to gospoda (jedna kolejka przerwy), pole 31 to studnia: utkniesz, aż ktoś inny wpadnie, albo na trzy kolejki.",
+        "Pole 42 to labirynt z powrotem na 30, pole 52 to wieża na dwie kolejki, pole 58 to burza z powrotem na 46.",
+        "Staniesz na innym pionku? Wraca tam, skąd ruszyłeś. Kto dojdzie do 63 albo dalej, wygrywa.",
+      ],
+      tips: [
+        "Nie ma tu decyzji: wszystko zależy od kostek, uczciwie dla wszystkich.",
+        "Przy większej liczbie graczy studnia mniej straszy: gdy ktoś wpadnie, wychodzisz.",
+        "Online: wybierz Online, Zagraj ze znajomym i wyślij link. Do czterech graczy.",
+      ],
+      faq: [
+        ["Jakie są zasady gry w gęś?", "Rzuca się dwiema kostkami i idzie o sumę. Gęsi pozwalają lecieć dalej o tę samą liczbę; most, gospoda, studnia, labirynt, wieża i burza zmieniają drogę. Wygrywa ten, kto pierwszy dojdzie do 63."],
+        ["Czy można grać online ze znajomymi?", "Tak: wybierz Online, Zagraj ze znajomym i wyślij link. Od 2 do 4 graczy."],
+      ],
+    },
     isolation: {
       intro:
         "Zagraj za darmo w Izolację online, grę planszową znaną w Turcji jako Abluka. Każda tura ma dwa kroki: przesuń pionek o jedno pole w jednym z ośmiu kierunków, a potem zablokuj puste pole do końca gry. Plansza kurczy się z każdą turą, a kto w swojej turze nie może się ruszyć, przegrywa. Graj z Hopsem na poziomie Łatwym, Normalnym lub Trudnym, we dwoje na jednym ekranie albo online przez link. Mecz może mieć jeden set albo trwać do dwóch lub trzech wygranych.",

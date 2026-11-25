@@ -1764,6 +1764,32 @@ const en: GuideSet = {
         ["What is the Daily trail?", "One level a day, the same for everyone, and you get one go at it. Your time goes on the Daily board."],
       ],
     },
+    goose: {
+      intro:
+        "Play Goose Road, the Game of the Goose, free online in 3D. Sixty-three stones spiral up a hill island to the castle at the top. Roll two dice, walk your pawn up the road and race Hops and his friends to square 63. Land on a goose and it scoops your pawn up and flies it on; the bridge, the inn, the well, the maze, the tower and the storm change your road. Play against 1 to 3 rivals played by Hops, pass one phone round with 2 to 4 people, or send a link and play online.",
+      howTo: [
+        "Press Roll the dice (or Space). Two dice tumble onto the road and your pawn walks the total, square by square.",
+        "Geese stand beside squares 5, 9, 14, 18, 23, 27, 32, 36, 41, 45, 50, 54 and 59. Land there and a goose flies you on by the same number again; land on another goose and it carries on.",
+        "Square 6 is the bridge: cross straight to 12. Square 19 is the inn: you rest for a turn. Square 31 is the well: you're stuck until someone else falls in, or three turns pass.",
+        "Square 42 is the maze and sends you back to 30. Square 52 is the tower: two turns locked in. Square 58 is the storm, which blows you back to 46.",
+        "If you land where another pawn stands, it goes back to the square you started your roll from.",
+        "Reach or pass 63 to win: once the dice carry you to the castle, the race is over. A first roll of 6 and 3 jumps to 26, and 5 and 4 jumps to 53.",
+      ],
+      tips: [
+        "There are no choices to make, so enjoy the ride: the dice decide everything, and every game is fair for everyone at the table.",
+        "Watch the well when you're ahead. A rival falling in frees you, so a full table makes the well less scary than a game for two.",
+        "Near the end every roll counts: reaching or passing 63 wins, but square 58 still hides a storm.",
+        "Tap the target button for the whole board, to see who's close to the castle and who's stuck in the tower.",
+        "Play online with friends: choose Online, then Play a friend, and share the link. Up to four people can join, and Hops fills any empty seat.",
+      ],
+      faq: [
+        ["What is the Game of the Goose?", "It's one of the oldest race board games, played across Europe for centuries: 63 squares in a spiral, two dice, geese that let you fly on and hazards like the well, the maze and death (here a storm). In France it's the jeu de l'oie, in Spain the juego de la oca, in Italy the gioco dell'oca, and Japan has its own race games called sugoroku."],
+        ["How do you win the goose game?", "Be the first to reach square 63. On GameLake passing it counts too, so a game always ends; the classic rules ask for an exact roll and send you back the extra squares."],
+        ["What happens on a goose square?", "You fly on by the same number you rolled. If that lands on another goose you fly again, so one good roll can carry you a long way."],
+        ["Is there any skill in it?", "No, it's a game of pure luck, which is why it's loved by families: a child can beat an adult. The dice are fair and nobody, Hops included, can change them."],
+        ["Can I play the Game of the Goose online with friends?", "Yes. Choose Online, then Play a friend, and send the link. Two to four people can play; the table rolls the dice so everyone sees the same game."],
+      ],
+    },
     isolation: {
       intro:
         "Play Isolation free online, the board game Turkey knows as Abluka. Each turn has two steps: move your piece one square in any of the eight directions, then block any empty square for the rest of the game. The board shrinks with every turn, and whoever can't move when their turn comes loses. Play Hops at Easy, Normal or Hard, play a friend on the same screen, or send a link and play online. A match can be one set or the best of three or five.",

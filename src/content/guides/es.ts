@@ -1754,6 +1754,31 @@ const es: GuideSet = {
         ["¿Qué es la pista del día?", "Un nivel al día, igual para todos, con un solo intento. Tu tiempo va a la clasificación diaria."],
       ],
     },
+    goose: {
+      intro:
+        "Juega gratis al Juego de la Oca online y en 3D. Sesenta y tres casillas suben en espiral por una isla hasta el castillo. Tira dos dados, sube por el camino y corre contra Hops y sus amigos hasta la 63. De oca a oca y tiro porque me toca: las ocas te llevan volando, y el puente, la posada, el pozo, el laberinto, la torre y la tormenta cambian tu camino. Juega contra 1 a 3 rivales, pasa el móvil entre 2 a 4 personas o comparte un enlace y juega online.",
+      howTo: [
+        "Pulsa Tirar los dados. Los dos dados caen en el camino y tu ficha avanza la suma, casilla a casilla.",
+        "Hay ocas en las casillas 5, 9, 14, 18, 23, 27, 32, 36, 41, 45, 50, 54 y 59. Si caes en una, vuelas otra vez el mismo número; si llegas a otra oca, sigues volando.",
+        "La 6 es el puente: pasas a la 12. La 19 es la posada: descansas un turno. La 31 es el pozo: no sales hasta que caiga otro o pasen tres turnos.",
+        "La 42 es el laberinto y te devuelve a la 30. La 52 es la torre: dos turnos encerrado. La 58 es la tormenta, que te devuelve a la 46.",
+        "Si caes donde hay otra ficha, esa ficha vuelve a la casilla de la que saliste.",
+        "Para ganar, llega a la 63 o pásala. Una primera tirada de 6 y 3 salta a la 26, y 5 y 4 a la 53.",
+      ],
+      tips: [
+        "No hay decisiones: los dados lo deciden todo y la partida es justa para todos.",
+        "Con muchos jugadores, el pozo asusta menos: si otro cae, quedas libre.",
+        "Al final cada tirada cuenta: llegar o pasar la 63 gana, pero la 58 esconde una tormenta.",
+        "Pulsa el botón de diana para ver todo el tablero y quién está cerca del castillo.",
+        "Para jugar online con amigos, elige Online, Jugar con un amigo y comparte el enlace. Pueden jugar hasta cuatro personas.",
+      ],
+      faq: [
+        ["¿Qué es el Juego de la Oca?", "Es uno de los juegos de carreras más antiguos de Europa: 63 casillas en espiral, dos dados, ocas que te hacen volar y casillas peligrosas como el pozo, el laberinto y la muerte (aquí una tormenta)."],
+        ["¿Cómo se gana al Juego de la Oca?", "Siendo el primero en llegar a la casilla 63. Aquí también vale pasarla, así la partida siempre termina; en las reglas clásicas hay que caer justo y si te pasas retrocedes."],
+        ["¿Qué significa de oca a oca y tiro porque me toca?", "Cuando caes en una oca, vuelas a la siguiente oca tirando de nuevo el mismo número. Aquí la oca te lleva volando esa misma cantidad."],
+        ["¿Se puede jugar online con amigos?", "Sí. Elige Online, Jugar con un amigo y envía el enlace. Juegan de 2 a 4 personas y la mesa tira los dados para todos."],
+      ],
+    },
     isolation: {
       intro:
         "Juega gratis al Aislamiento, el juego de mesa que en Turquía se conoce como Abluka. Cada turno tiene dos pasos: mueve tu ficha una casilla en cualquiera de las ocho direcciones y luego bloquea una casilla vacía para el resto de la partida. El tablero se encoge en cada turno y pierde quien no pueda moverse cuando le toca. Juega contra Hops en Fácil, Normal o Difícil, con un amigo en la misma pantalla u online con un enlace. Una partida puede ser de un set o al mejor de tres o cinco.",
