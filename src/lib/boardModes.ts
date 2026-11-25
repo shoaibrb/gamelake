@@ -34,6 +34,8 @@ const EMH: BoardTab[] = [{ id: "easy" }, { id: "medium" }, { id: "hard" }];
 export const BOARD_TABS: Record<string, BoardTab[]> = {
   // Rooftop Scramble records its races by field size (2–4, 6 or 8 runners), not by a difficulty
   rooftop: [{ id: "easy", label: same("🏃 2–4") }, { id: "medium", label: same("🏃 6") }, { id: "hard", label: same("🏃 8") }],
+  // Endless Lingle: bonus guesses on (medium) or off (hard), the Daily run
+  lingle: [{ id: "medium", label: ENDLESS }, { id: "hard", label: { en: "No bonus", es: "Sin extra", pt: "Sem extra", tr: "Bonussuz", fr: "Sans bonus", de: "Ohne Bonus", pl: "Bez bonusu", it: "Senza bonus", nl: "Zonder bonus", sv: "Utan bonus", ja: "ボーナスなし", ko: "보너스 없음" } }, { id: "daily" }],
   // Word Quad: 4 words is recorded as medium, 8 words as hard
   wordquad: [{ id: "medium", label: WORDS4 }, { id: "hard", label: WORDS8 }, { id: "daily" }],
   // Bingo's paces

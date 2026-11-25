@@ -440,6 +440,29 @@ const en: GuideSet = {
         ["What does suika mean?", "Suika is Japanese for watermelon, which is why the original fruit-merging game is called Suika Game. Fruit Merge plays the same way: merge your way up to the watermelon."],
       ],
     },
+    lingle: {
+      intro: "Play Endless Lingle free online: guess a five-letter word in six tries, then the next one, then the next, until you miss one. Solve a word early and your spare guesses carry over to the next word. Made by Bastiaan Burghardt and played here with his rules.",
+      howTo: [
+        "Type any real five-letter word and press Enter. Green means the right letter in the right spot, gold (with a small dot) means the letter is in the word but somewhere else, grey means it isn't in the word.",
+        "Find the word within six tries and the next word appears right below it. The board keeps every word you've solved, so you can scroll back up.",
+        "Solve a word with guesses to spare and up to three of them carry over to the next word. They show as dashed rows and as +1, +2 or +3 in the Guesses left counter.",
+        "The run ends on the first word you don't find. Your score is how many words you solved in a row.",
+        "Daily run gives everyone the same words today, one try. Switch bonus guesses off on the start card for a harder game, or challenge a friend online on the same words: the longest run wins.",
+      ],
+      tips: [
+        "Solving in three or four tries pays twice: you score sooner and bank spare guesses for a harder word later.",
+        "Open with a word of five different common letters, like CRANE or SLATE, then try five new letters on the second guess.",
+        "When a word is down to a few options, spend one guess on a word that tells them apart instead of guessing them one by one.",
+        "Stuck? Teach me shows a word that fits every clue on the current word. The run then counts as practice.",
+      ],
+      faq: [
+        ["Is Endless Lingle free?", "Yes. Play free in your browser on a phone, tablet or computer, with no download."],
+        ["Who made Endless Lingle?", "Bastiaan Burghardt, an independent maker from the Netherlands. His original is at endlesslingle.com; this version plays by his rules on GameLake."],
+        ["How do bonus guesses work?", "When you solve a word before your sixth try, your unused guesses carry over to the next word, up to three. They're the dashed rows at the bottom of the next word."],
+        ["When does the run end?", "On the first word you don't find in your guesses. The end card shows the word you missed, how many you solved in a row and your best."],
+        ["Can I play with a friend?", "Yes. Choose Challenge on the start card and send the link: you both get the same words, and whoever keeps going longer wins."],
+      ],
+    },
     wordguess: {
       intro:
         "Play Word Guess free online: find the hidden 5-letter word in 6 tries, with colour clues after every guess. A new Daily word every day, plus unlimited practice games from Easy to Hard.",

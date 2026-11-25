@@ -20,6 +20,7 @@ import { jigsaw } from "./jigsaw";
 import type { Plugin } from "./types";
 import { couplePlugins } from "./couples";
 import { wordguess } from "./wordguess";
+import { lingle } from "./lingle";
 import { watersort } from "./watersort";
 import { wordsearch } from "./wordsearch";
 import { spacerocks } from "./spacerocks";
@@ -119,6 +120,7 @@ export const PLUGINS: Record<TableGame, Plugin> = {
   tictactoe,
   reversi,
   wordguess,
+  lingle,
   wordsearch,
   sudoku,
   minesweeper,

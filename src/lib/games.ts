@@ -878,6 +878,34 @@ export const games: Game[] = [
     },
   },
   {
+    id: "lingle",
+    art: "lingle",
+    category: "word",
+    daily: true,
+    // Contributed by Bastiaan Burghardt (endlesslingle.com), rebuilt for GameLake with his look and rules.
+    // Ahrefs 25 Nov 2026 (the numbers are with its gameSeo entry in gameTitles.ts): the searches for this kind of game use a brand name,
+    // which stays out of names and slugs. Indexed in en only (no thin translations, 23 Nov 2026; Word Guess's nl title already serves the
+    // Dutch searchers, so the nl page doesn't compete with it); the other pages play in their language for players.
+    indexIn: ["en"],
+    credit: { name: "Bastiaan Burghardt", url: "https://endlesslingle.com/" },
+    name: { en: "Endless Lingle", es: "Endless Lingle", pt: "Endless Lingle", tr: "Endless Lingle", fr: "Endless Lingle", de: "Endless Lingle", it: "Endless Lingle", pl: "Endless Lingle", nl: "Endless Lingle", sv: "Endless Lingle", ja: "エンドレス・リングル", ko: "엔드리스 링글" },
+    slug: { en: "endless-lingle", es: "endless-lingle", pt: "endless-lingle", tr: "endless-lingle", fr: "endless-lingle", de: "endless-lingle", it: "endless-lingle", pl: "endless-lingle", nl: "endless-lingle", sv: "endless-lingle", ja: "endless-lingle", ko: "endless-lingle" },
+    blurb: {
+      en: "Five-letter words, one after another, until you miss one. Spare guesses carry over to the next word.",
+      es: "Palabras de cinco letras, una tras otra, hasta que falles una. Los intentos que sobran pasan a la siguiente.",
+      pt: "Palavras de cinco letras, uma após a outra, até você errar uma. As tentativas que sobram passam para a próxima.",
+      tr: "Beş harfli kelimeler, biri bitince öteki, ta ki birini kaçırana dek. Kalan denemeler sonraki kelimeye geçer.",
+      fr: "Des mots de cinq lettres, l'un après l'autre, jusqu'à ce que tu en rates un. Les essais en trop passent au suivant.",
+      de: "Wörter mit fünf Buchstaben, eins nach dem anderen, bis du eins verpasst. Übrige Versuche gehen ins nächste Wort mit.",
+      it: "Parole di cinque lettere, una dopo l'altra, finché non ne sbagli una. I tentativi avanzati passano alla parola dopo.",
+      pl: "Pięcioliterowe słowa, jedno po drugim, aż któregoś nie zgadniesz. Niewykorzystane próby przechodzą na kolejne słowo.",
+      nl: "Woorden van vijf letters, het een na het ander, tot je er een mist. Beurten die je overhoudt gaan mee naar het volgende woord.",
+      sv: "Ord med fem bokstäver, det ena efter det andra, tills du missar ett. Försök som blir över följer med till nästa ord.",
+      ja: "5文字のことばを次々に当てていき、外したら終わり。余った回数は次のことばに持ち越せます。",
+      ko: "다섯 글자 단어를 하나씩 계속 맞혀요. 하나라도 놓치면 끝, 남은 기회는 다음 단어로 넘어가요.",
+    },
+  },
+  {
     id: "wordquad",
     art: "wordquad",
     category: "word",

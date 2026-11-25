@@ -1310,6 +1310,26 @@ shadow, the last move pink; Unbounded + DM Mono self-hosted (`/fonts/wordtiles.c
 - No music; its own quiet wooden-tile sounds (`audio.ts`, `wtSfx`). The bar runs edge to edge (it sat as an inset box in full screen) and
   full screen is painted in the game's paper (`--cz-full-bg`).
 
+## Endless Lingle (contributed game, 25 Nov 2026)
+`src/games/lingle/` (id `lingle`, /games/endless-lingle/ in every language; ja エンドレス・リングル, ko 엔드리스 링글). Rebuilt for GameLake from Bastiaan
+Burghardt's endlesslingle.com with his design, structure and mechanics; credited with `credit` in games.ts (one "Made by" line under the
+title, like Poki, and the About page's game credits: Shoaib, 25 Nov 2026: one small mention, not links everywhere). `indexIn: ["en"]`:
+the searches for this kind of game use a brand name (Ahrefs in gameTitles.ts `gameSeo.lingle`), and Word Guess's nl title already
+serves the Dutch searchers.
+- `engine.ts` (pure, shared with the table): Word Guess rows one word after another; a word solved early carries its unused guesses
+  to the next (`MAX_BONUS` 3, dashed rows, counter "base +bonus"); the first miss ends the run; score = words solved in a row,
+  points 100 + 20 × unused guesses a word. Words from Word Guess's lists (`poolOf` = the common 60%, `answerAt` reshuffles every
+  pass from the run's seed), its typing (KanaPad, Hangul jamo) and Teach me (`suggest` + the wg lesson; makes the run practice).
+- Modes: Endless (`lingle-medium`), Bonus off (`lingle-hard`), Daily run (seed `dailySeed(locale, day)`, one try, ONE_SHOT, bit
+  appended to DAILY_BITS), Challenge = score race `tables/src/plugins/lingle.ts` (15 min, `byLocale`; the answers stay on the table,
+  the browser sends each guess, the view shows marks and the answer only once that seat is out). Saves `gl-lingle-run-<l>-<mode>`.
+- Look: the original's dark board (#121212, green #2f7d3b, gold #d6a73a with a dot), Geist (`/fonts/lingle.css`), own Cozy frame,
+  upright only, quiet sounds `audio.ts` (`lgSfx`), no music. Bar stats: a value with its own markup uses `<i>`, never `<span>` (the
+  Cozy bar hides every span in a stat on phones: its label).
+- Guides: page guides in 12, how-to-play-endless-lingle (en). Cover `/home/claude/tools/lingle/cover/`. Tests
+  `/home/claude/tests/lingle/play.py pc|ph` (answers from `ans.ts`, a bonus, a miss, the end card; out/ on 8791), `daily.py`, `net.py`
+  (wrangler dev 8788 + pages dev 8790: invite, join by code, both end cards).
+
 ## Guides for Stop!, Color by Number, Color Lines (23 Nov 2026)
 Shoaib set the 900 rule aside for these ("disregard the 900 rule for now, get all ready"): every game's how-to-play guide is in all 12
 languages (`/home/claude/tools/i18nguides/*_howto.py`, shared writer `common.py`), and the Stop! categories-ideas guide (`categories-game-ideas`,

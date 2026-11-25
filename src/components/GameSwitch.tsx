@@ -18,7 +18,7 @@ const UPRIGHT = new Set([
   "daifugo",
   "karuta",
   "crossword", "arrowwords", "2048", "blockpuzzle", "nonograms", "wordchain", "wordtiles", "stop", "colorbynumber", "colorlines", "maze", "sudoku", "chess", "checkers", "bubbleshooter",
-  "penalty", "tictactoe", "wordguess", "wordquad", "flags", "wordsearch", "scramble", "groups", "wordladder", "battleship", "ludo",
+  "penalty", "tictactoe", "wordguess", "lingle", "wordquad", "flags", "wordsearch", "scramble", "groups", "wordladder", "battleship", "ludo",
   "chinesecheckers", "yutnori", "janggi", "shogi", "go", "connect4", "reversi", "isolation", "brickbreaker", "pinball", "airhockey", "pingpong", "tabletennis", "whackamole", "spacerocks", "rivercrossing", "snake", "yatzy", "morris", "dotsandboxes",
   "farkle", "shutthebox", "bingo",
   "minesweeper", "xmasquiz", "mapquiz", "typing",
@@ -78,6 +78,7 @@ const Nonograms = dynamic(() => withSlices(import("@/games/nonograms/Nonograms")
 const Battleship = dynamic(() => withSlices(import("@/games/battleship/Battleship")).then((m) => m.Battleship));
 const BubbleShooter = dynamic(() => withSlices(import("@/games/bubbleshooter/BubbleShooter")).then((m) => m.BubbleShooter));
 const WordGuess = dynamic(() => withSlices(import("@/games/wordguess/WordGuess")).then((m) => m.WordGuess));
+const Lingle = dynamic(() => withSlices(import("@/games/lingle/Lingle")).then((m) => m.Lingle));
 const WordQuad = dynamic(() => withSlices(import("@/games/wordquad/WordQuad")).then((m) => m.WordQuad));
 const Flags = dynamic(() => withSlices(import("@/games/flags/Flags")).then((m) => m.Flags));
 const MapQuiz = dynamic(() => withSlices(import("@/games/mapquiz/MapQuiz")).then((m) => m.MapQuiz));
@@ -271,6 +272,8 @@ export function GameSwitch({ id, locale, v, deck, fallback }: { id: string; loca
         <WhackAMole locale={locale} />
       ) : id === "wordguess" ? (
         <WordGuess locale={locale} />
+      ) : id === "lingle" ? (
+        <Lingle locale={locale} />
       ) : id === "wordquad" ? (
         <WordQuad locale={locale} />
       ) : id === "flags" ? (

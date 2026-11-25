@@ -1133,6 +1133,13 @@ export const SCENES: Record<string, Scene> = {
     // plain paper: the faint rings read as smudges on the board (25 Nov 2026)
     marks: [],
   },
+  // Endless Lingle: the contributor's near-black table, no motif (the board is busy enough)
+  lingle: {
+    c: ["#1b1b1a", "#141413", "#0e0e0d"],
+    ink: "#d6a73a",
+    a: 0.04,
+    marks: [],
+  },
   // Color Lines: midnight velvet, faint brass rings at two corners
   colorlines: {
     c: ["#262c66", "#161a40", "#0e1130"],

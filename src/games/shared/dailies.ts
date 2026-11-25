@@ -84,6 +84,7 @@ export const DAILY_BITS = [
   "colorlines",
   "dirtflip",
   "arrowwords",
+  "lingle",
 ] as const;
 
 /**
@@ -106,7 +107,7 @@ export const ALL_DAILIES = DAILY_IDS.reduce((m, id) => m | bitOf(id), 0);
  * Score-attack dailies are one attempt a day: finishing counts even without
  * reaching the target (the game itself marks them done either way).
  */
-const ONE_SHOT = new Set<string>(["blockpuzzle", "2048", "bubbleshooter", "wordguess", "spacerocks", "pinball", "whackamole", "dinorun", "hearts", "spades", "batak", "fruitmerge", "applegame", "typing", "maze", "wordchain", "spotdiff", "hidden", "stop", "colorlines", "dirtflip"]);
+const ONE_SHOT = new Set<string>(["blockpuzzle", "2048", "bubbleshooter", "wordguess", "spacerocks", "pinball", "whackamole", "dinorun", "hearts", "spades", "batak", "fruitmerge", "applegame", "typing", "maze", "wordchain", "spotdiff", "hidden", "stop", "colorlines", "dirtflip", "lingle"]);
 
 /** How many days of daily history are kept (enough for the 7-day strip). */
 const KEEP_DAYS = 35;

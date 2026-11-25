@@ -95,6 +95,8 @@ export const TABLE_GAMES = {
   tictactoe: { kind: "turn", seats: { min: 2, max: 2 }, turnS: 30 },
   reversi: { kind: "turn", seats: { min: 2, max: 2 } },
   wordguess: { kind: "race", seats: { min: 2, max: 2 }, race: "first", byLocale: true },
+  // Endless Lingle Challenge: the same words for both (the table keeps them and colours every guess); the longest run wins
+  lingle: { kind: "race", seats: { min: 2, max: 2 }, race: "score", duration: 900, byLocale: true },
   wordsearch: { kind: "race", seats: { min: 2, max: 2 }, race: "first", byLocale: true },
   scramble: { kind: "race", seats: { min: 2, max: 2 }, race: "first", byLocale: true },
   groups: { kind: "race", seats: { min: 2, max: 2 }, race: "first", byLocale: true },

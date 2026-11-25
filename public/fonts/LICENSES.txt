@@ -2260,3 +2260,4 @@ Rammetto One (public/fonts/arrowwords.css) — SIL Open Font License 1.1, Copyri
 Kalam (public/fonts/arrowwords.css) — SIL Open Font License 1.1, Copyright 2014 Indian Type Foundry (info@indiantypefoundry.com), via Fontsource.
 Unbounded (public/fonts/wordtiles.css) — SIL Open Font License 1.1, Copyright 2022 The Unbounded Project Authors (https://github.com/googlefonts/unbounded), via Fontsource.
 DM Mono (public/fonts/wordtiles.css) — SIL Open Font License 1.1, Copyright 2020 The DM Mono Project Authors (https://www.github.com/googlefonts/dm-mono), via Fontsource.
+Geist (public/fonts/lingle.css) — SIL Open Font License 1.1, (C) 2023 Vercel, made in collaboration with basement.studio, via Fontsource.

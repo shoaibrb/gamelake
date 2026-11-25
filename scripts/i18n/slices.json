@@ -206,6 +206,9 @@
   "src/games/koikoi/strings.ts": [
    "koiStrings"
   ],
+  "src/games/lingle/strings.ts": [
+   "lingleStrings"
+  ],
   "src/games/lovetester/strings.ts": [
    "ALL"
   ],

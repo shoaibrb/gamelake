@@ -1,0 +1,394 @@
+/* Endless Lingle: the contributor's look (endlesslingle.com, Bastiaan Burghardt). Near-black table, raised tiles with a
+   glossy face and a darker side, green = right spot, gold = elsewhere (with a small dot, so colour is never the only
+   clue), charcoal = not in the word. Words stack down the board; the dashed rows are the bonus guesses carried over. */
+.look {
+  --lg-correct: #2f7d3b;
+  --lg-present: #d6a73a;
+  --lg-absent: #3a3a38;
+  --lg-edge: #353533;
+  --lg-edge-on: #6e6e6a;
+  --lg-ink: #ebebe8;
+  --lg-muted: #a3a39d;
+  --cz-ink: #ebebe8;
+  --cz-sub: #a3a39d;
+  --cz-card: rgba(40, 40, 38, 0.92);
+  --cz-line: rgba(235, 235, 232, 0.12);
+  --cz-tool: rgba(40, 40, 38, 0.95);
+  --cz-btn: linear-gradient(180deg, #379245, #2f7d3b);
+  --cz-btn-ink: #ffffff;
+  --cz-btn-shadow: 0 4px 0 #1f5527;
+  --cz-on: #ebebe8;
+  --cz-on-ink: #121212;
+  --cz-accent: #4cc25a;
+  --cz-card-a: #2f7d3b;
+  --cz-card-b: #d6a73a;
+  --cz-title: "Geist", var(--font-display);
+  --cz-num: "Geist", var(--font-display);
+  --cz-full-bg: #121212;
+  --cz-end: linear-gradient(180deg, #232322, #171716);
+  --cz-end-shadow: 0 0 0 1px rgba(235, 235, 232, 0.08), 0 24px 60px rgba(0, 0, 0, 0.6);
+  --cz-star: #d6a73a;
+  --cz-star-off: rgba(235, 235, 232, 0.14);
+  --am-bg: #1c1c1b;
+  --am-ink: #ebebe8;
+  --am-muted: #a3a39d;
+  --am-line: rgba(235, 235, 232, 0.14);
+  --am-accent: #4cc25a;
+  --am-on: #2f7d3b;
+  --gl-shimmer-bg: #222221;
+  background: radial-gradient(120% 90% at 50% 0%, #1b1b1a 0%, #121212 55%, #0d0d0c 100%);
+  color: var(--cz-ink);
+}
+
+/* The board scrolls as the words stack up; its top and bottom fade out. */
+.wrap {
+  position: relative;
+  z-index: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(235, 235, 232, 0.18) transparent;
+  padding: 18px 4px;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22px, #000 calc(100% - 22px), transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 22px, #000 calc(100% - 22px), transparent);
+}
+.stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--tile) * 0.62);
+  width: fit-content;
+  margin: auto;
+  min-height: 100%;
+  justify-content: flex-end;
+}
+.word {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--gap) + var(--tile) * 0.08);
+}
+.enter {
+  transform-origin: center top;
+  animation: wordIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+@keyframes wordIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+    clip-path: inset(0 0 100%);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+    clip-path: inset(0 0 -1rem);
+  }
+}
+.label {
+  font: 600 11px/1 "Geist", var(--font-sans);
+  color: var(--lg-muted);
+  opacity: 0.75;
+  letter-spacing: 0.02em;
+}
+.row {
+  display: grid;
+  grid-template-columns: repeat(5, var(--tile));
+  gap: var(--gap);
+}
+
+.tile {
+  --bg: transparent;
+  --fg: var(--lg-ink);
+  --edge: var(--lg-edge);
+  --raise: none;
+  --gloss: none;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--tile);
+  height: var(--tile);
+  border: 2px solid var(--edge);
+  border-radius: calc(var(--tile) * 0.08);
+  background-color: var(--bg);
+  background-image: var(--gloss);
+  box-shadow: var(--raise);
+  color: var(--fg);
+  font: 800 calc(var(--tile) * 0.55) / 1 "Geist", var(--font-sans);
+  text-transform: uppercase;
+}
+.bonusRow {
+  border-style: dashed;
+}
+.typed {
+  --edge: var(--lg-edge-on);
+}
+.ghost {
+  color: rgba(235, 235, 232, 0.4);
+  --edge: rgba(76, 194, 90, 0.6);
+  border-style: dashed;
+}
+.tile[data-mark] {
+  --depth: calc(var(--tile) * 0.08);
+  --gloss: linear-gradient(to bottom, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.03) 50%, rgba(0, 0, 0, 0.08));
+  --raise: 0 var(--depth) 0 var(--side), 0 calc(var(--depth) + 2px) 6px rgba(0, 0, 0, 0.3);
+  --edge: var(--bg);
+}
+.tile[data-mark="correct"] {
+  --bg: var(--lg-correct);
+  --fg: #ffffff;
+  --side: #1c4b23;
+}
+.tile[data-mark="present"] {
+  --bg: var(--lg-present);
+  --fg: #1f1f22;
+  --side: #806423;
+}
+.tile[data-mark="present"]::after {
+  content: "";
+  position: absolute;
+  right: 9%;
+  top: 9%;
+  width: 13%;
+  height: 13%;
+  border-radius: 50%;
+  background: #1f1f22;
+  opacity: 0.5;
+}
+.tile[data-mark="absent"] {
+  --bg: var(--lg-absent);
+  --fg: #ffffff;
+  --side: #2c2c2a;
+  --raise: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 var(--depth) 0 var(--side), 0 calc(var(--depth) + 2px) 6px rgba(0, 0, 0, 0.5);
+}
+
+/* Turning over: the typed look until half way, then the colour */
+.flip {
+  animation: flip 0.46s ease-in-out both;
+}
+.flip::after {
+  animation: dot 0.46s step-end both;
+  animation-delay: inherit;
+}
+@keyframes flip {
+  0% {
+    transform: rotateX(0);
+    background-color: transparent;
+    background-image: none;
+    border-color: var(--lg-edge-on);
+    box-shadow: none;
+    color: var(--lg-ink);
+  }
+  49.9% {
+    transform: rotateX(-90deg);
+    background-color: transparent;
+    background-image: none;
+    border-color: var(--lg-edge-on);
+    box-shadow: none;
+    color: var(--lg-ink);
+  }
+  50% {
+    transform: rotateX(-90deg);
+    background-color: var(--bg);
+    background-image: var(--gloss);
+    border-color: var(--edge);
+    box-shadow: var(--raise);
+    color: var(--fg);
+  }
+  100% {
+    transform: rotateX(0);
+    background-color: var(--bg);
+    background-image: var(--gloss);
+    border-color: var(--edge);
+    box-shadow: var(--raise);
+    color: var(--fg);
+  }
+}
+@keyframes dot {
+  0% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+.pop {
+  animation: pop 0.1s ease-out;
+}
+@keyframes pop {
+  50% {
+    transform: scale(1.08);
+  }
+}
+.bounce {
+  animation: bounce 0.5s ease-out both;
+}
+@keyframes bounce {
+  40% {
+    transform: translateY(-30%);
+  }
+  70% {
+    transform: translateY(5%);
+  }
+}
+.shake {
+  animation: shake 0.5s ease-in-out;
+}
+@keyframes shake {
+  10%,
+  90% {
+    transform: translateX(-1px);
+  }
+  20%,
+  80% {
+    transform: translateX(2px);
+  }
+  30%,
+  50%,
+  70% {
+    transform: translateX(-4px);
+  }
+  40%,
+  60% {
+    transform: translateX(4px);
+  }
+}
+
+.toast {
+  position: sticky;
+  z-index: 3;
+  top: 0;
+  left: 0;
+  right: 0;
+  margin: 0 auto -38px;
+  width: fit-content;
+  max-width: calc(100% - 24px);
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: var(--lg-ink);
+  color: #121212;
+  font: 700 14px "Geist", var(--font-sans);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  animation: toastIn 0.14s ease-out;
+  pointer-events: none;
+}
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+/* Bar: the bonus rows still to use, and a red 0 when the run is over */
+.plus {
+  margin-left: 3px;
+  color: #4cc25a;
+  font-size: 0.62em;
+  vertical-align: 0.5em;
+}
+/* <i>, not <span>: the Cozy bar hides and shrinks every span in a stat (its label) */
+.left {
+  font-style: normal;
+}
+.out {
+  color: #f87171;
+}
+
+/* Keyboard */
+.dock {
+  gap: 8px;
+}
+.kb {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  max-width: 512px;
+  margin: 0 auto;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.kbRow {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+}
+.key {
+  --w: calc((100% - (var(--n) - 1) * 4px) / var(--n));
+  flex: 0 1 var(--w);
+  min-width: 0;
+  max-width: 50px;
+  height: clamp(40px, 7dvh, 54px);
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: #6e6e6a;
+  color: #ffffff;
+  font: 700 15px/1 "Geist", var(--font-sans);
+  text-transform: uppercase;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 0.2s,
+    opacity 0.1s;
+}
+.key:active {
+  opacity: 0.7;
+}
+.key:focus-visible {
+  outline: 2px solid var(--lg-ink);
+  outline-offset: 1px;
+}
+.wide {
+  flex-basis: calc(var(--w) * 1.5 + 2px);
+  max-width: 76px;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+}
+.key[data-mark="correct"] {
+  background: var(--lg-correct);
+}
+.key[data-mark="present"] {
+  background: var(--lg-present);
+  color: #1f1f22;
+}
+.key[data-mark="absent"] {
+  background: var(--lg-absent);
+  color: rgba(255, 255, 255, 0.7);
+}
+.keyTeach {
+  box-shadow: 0 0 0 2px #4cc25a;
+}
+
+/* Start card picture */
+.hero {
+  display: grid;
+  gap: calc(var(--gap) + 2px);
+  justify-content: center;
+}
+
+@media (max-width: 640px) {
+  .wrap {
+    padding: 14px 0;
+  }
+  .kb {
+    gap: 5px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flip,
+  .flip::after,
+  .pop,
+  .bounce,
+  .shake,
+  .enter,
+  .toast {
+    animation: none !important;
+  }
+}

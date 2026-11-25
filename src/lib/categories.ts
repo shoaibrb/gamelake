@@ -439,7 +439,7 @@ export const GENRES: Genre[] = [
     name: { en: "Quiz and trivia", es: "Quiz y trivial", pt: "Quiz e perguntas", tr: "Bilgi yarışmaları", fr: "Quiz", de: "Quiz und Wissen", it: "Quiz", pl: "Quizy", nl: "Quiz en trivia", sv: "Quiz och frågesport", ja: "クイズ・雑学", ko: "퀴즈와 상식" } },
   { id: "grids", category: "word", games: ["crossword", "arrowwords", "wordsearch"],
     name: { en: "Crosswords and word search", es: "Crucigramas y sopas de letras", pt: "Palavras cruzadas e caça-palavras", tr: "Bulmaca ve kelime avı", fr: "Mots croisés et mots mêlés", de: "Kreuzworträtsel und Suchsel", it: "Cruciverba e cerca parole", pl: "Krzyżówki i wykreślanki", nl: "Kruiswoordpuzzels en woordzoekers", sv: "Korsord och ordletare", ja: "クロスワード・ことば探し", ko: "십자말풀이와 단어 찾기" } },
-  { id: "guess", category: "word", games: ["wordguess", "wordquad", "hangman", "groups", "hopsketch"],
+  { id: "guess", category: "word", games: ["wordguess", "lingle", "wordquad", "hangman", "groups", "hopsketch"],
     name: { en: "Guess the word", es: "Adivina la palabra", pt: "Adivinhe a palavra", tr: "Kelimeyi tahmin et", fr: "Devinez le mot", de: "Wörter raten", it: "Indovina la parola", pl: "Zgadnij słowo", nl: "Raad het woord", sv: "Gissa ordet", ja: "ことば当て", ko: "단어 맞히기" } },
   { id: "wordplay", category: "word", games: ["wordhive", "scramble", "wordladder", "wordchain", "wordtiles", "stop", "typing"],
     name: { en: "Letter games", es: "Juegos de letras", pt: "Jogos de letras", tr: "Harf oyunları", fr: "Jeux de lettres", de: "Buchstabenspiele", it: "Giochi di lettere", pl: "Gry z literami", nl: "Letterspellen", sv: "Bokstavsspel", ja: "文字ゲーム", ko: "글자 게임" } },

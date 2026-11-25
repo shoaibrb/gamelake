@@ -382,6 +382,14 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "Gratis woordspel online: raad het woord van 5 letters in 6 beurten. Groen staat goed, goud zit erin maar elders. Elke dag een nieuw woord en vrij oefenen.",
     },
   },
+  // Endless Lingle (25 Nov 2026, Ahrefs US): infinite wordle 67K KD 46, wordle infinite 52K, endless wordle 2.6K KD 75, wordle endless
+  // 1.2K (a brand: the title says what the game is in plain words instead); NL lingo 57K KD 7 + lingo spelen 5.8K KD 0 are Word Guess's (above)
+  lingle: {
+    en: {
+      title: "Endless Lingle: Endless 5-Letter Word Game",
+      description: "Play Endless Lingle free: guess five-letter words one after another until you miss one. Spare guesses carry over. Daily run and online challenge.",
+    },
+  },
   // Arrow Words (25 Nov 2026, Ahrefs): FR mots fléchés 68K (force 1 24K), TR çengel bulmaca 83K (çöz 22K), DE schwedenrätsel online 2.5K,
   // NL zweedse puzzel 7.5K, ES autodefinidos 6.2K, BR palavras cruzadas diretas 1.2K; indexed in those markets + en.
   arrowwords: {

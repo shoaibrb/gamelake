@@ -437,6 +437,25 @@ const pl: GuideSet = {
         ["Czy gra dobiera owoce tak, żebym przegrał?", "Nie. Owoce przychodzą w stałej losowej kolejności, która nigdy nie patrzy na twoją skrzynkę: dobra partia zależy od tego, gdzie je upuszczasz."],
       ],
     },
+    lingle: {
+      intro: "Graj za darmo w Endless Lingle: zgadnij pięcioliterowe słowo w sześciu próbach, potem następne i następne, aż któregoś nie zgadniesz. Jeśli zgadniesz szybko, pozostałe próby przechodzą na kolejne słowo. Autor: Bastiaan Burghardt.",
+      howTo: [
+        "Wpisz prawdziwe pięcioliterowe słowo i naciśnij Enter. Zielony: litera na swoim miejscu. Złoty (z kropką): jest w słowie, ale gdzie indziej. Szary: nie ma jej.",
+        "Zgadnij w sześciu próbach, a następne słowo pojawi się tuż pod spodem. Plansza zachowuje wszystkie zgadnięte słowa.",
+        "Jeśli zostaną próby, maksymalnie trzy przechodzą na kolejne słowo. Widać je jako przerywane rzędy i jako +1, +2 lub +3 w liczniku.",
+        "Gra kończy się na pierwszym słowie, którego nie znajdziesz. Twój wynik to liczba słów zgadniętych z rzędu.",
+      ],
+      tips: [
+        "Zgadnięcie w trzech lub czterech próbach opłaca się podwójnie: szybciej punktujesz i odkładasz próby na trudne słowo.",
+        "Zacznij od słowa z pięciu różnych, popularnych liter, a w drugiej próbie wypróbuj pięć nowych.",
+        "Utknąłeś? „Naucz mnie” pokaże słowo pasujące do wszystkich wskazówek; gra liczy się wtedy jako trening.",
+      ],
+      faq: [
+        ["Czy Endless Lingle jest darmowe?", "Tak. Graj za darmo w przeglądarce na telefonie, tablecie lub komputerze, bez pobierania."],
+        ["Kto stworzył Endless Lingle?", "Bastiaan Burghardt, niezależny twórca z Holandii. Oryginał jest na endlesslingle.com."],
+        ["Jak działają dodatkowe próby?", "Jeśli zgadniesz przed szóstą próbą, niewykorzystane przechodzą na kolejne słowo, maksymalnie trzy."],
+      ],
+    },
     wordguess: {
       intro:
         "Zagraj w Zgadnij słowo online za darmo: odgadnij ukryte pięcioliterowe słowo w 6 próbach, a po każdym strzale dostaniesz kolorowe wskazówki. Codziennie nowe słowo dnia, a do tego bez limitu gier treningowych od łatwych do trudnych.",

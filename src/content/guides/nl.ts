@@ -437,6 +437,27 @@ const nl: GuideSet = {
         ["Kiest het spel fruit zodat ik verlies?", "Nee. Het fruit komt in een vaste willekeurige volgorde die nooit naar je kist kijkt: een goed potje hangt af van waar je laat vallen."],
       ],
     },
+    lingle: {
+      intro: "Speel Endless Lingle gratis: raad een woord van vijf letters in zes beurten, dan het volgende en het volgende, tot je er een mist. Raad je snel, dan gaan je overgebleven beurten mee naar het volgende woord. Gemaakt door Bastiaan Burghardt.",
+      howTo: [
+        "Typ een echt woord van vijf letters en druk op Enter. Groen: letter op de goede plek. Goud (met een stip): zit in het woord, maar elders. Grijs: zit er niet in.",
+        "Raad het woord in zes beurten en het volgende woord verschijnt er direct onder. Het bord bewaart alle woorden die je hebt geraden.",
+        "Houd je beurten over, dan gaan er tot drie mee naar het volgende woord. Je ziet ze als gestippelde rijen en als +1, +2 of +3 in de teller.",
+        "Het potje eindigt bij het eerste woord dat je niet vindt. Je score is hoeveel woorden je op rij hebt geraden.",
+        "De Dagreeks geeft iedereen vandaag dezelfde woorden, één poging. Zet extra beurten uit op het startscherm voor een moeilijker spel, of daag een vriend online uit met dezelfde woorden: de langste reeks wint.",
+      ],
+      tips: [
+        "Raden in drie of vier beurten levert dubbel op: je scoort eerder en spaart beurten voor een lastig woord.",
+        "Begin met een woord van vijf verschillende veelvoorkomende letters en probeer bij je tweede beurt vijf nieuwe.",
+        "Vast? «Leer het me» laat een woord zien dat bij alle hints past; het potje telt dan als oefening.",
+      ],
+      faq: [
+        ["Is Endless Lingle gratis?", "Ja. Speel gratis in de browser op je telefoon, tablet of computer, zonder downloaden."],
+        ["Wie heeft Endless Lingle gemaakt?", "Bastiaan Burghardt, een onafhankelijke maker uit Nederland. Het origineel staat op endlesslingle.com."],
+        ["Hoe werken extra beurten?", "Raad je een woord voor je zesde beurt, dan gaan je ongebruikte beurten mee naar het volgende woord, tot drie."],
+        ["Kan ik tegen een vriend spelen?", "Ja. Kies Uitdaging op het startscherm en stuur de link: jullie krijgen dezelfde woorden en wie het langst doorgaat, wint."],
+      ],
+    },
     wordguess: {
       intro:
         "Speel Woord raden gratis online: raad het verborgen woord van 5 letters in 6 beurten, net als in het bekende woordspel van tv. Na elke gok zie je welke letters goed staan, welke in het woord zitten maar elders, en welke er niet in zitten. Elke dag een nieuw woord, plus onbeperkt oefenen van Makkelijk tot Moeilijk.",

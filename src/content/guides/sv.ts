@@ -436,6 +436,25 @@ const sv: GuideSet = {
         ["Väljer spelet frukt för att jag ska förlora?", "Nej. Frukten kommer i en fast slumpad ordning som aldrig tittar på din låda: en bra omgång beror på var du släpper."],
       ],
     },
+    lingle: {
+      intro: "Spela Endless Lingle gratis: gissa ett ord med fem bokstäver på sex försök, sedan nästa och nästa, tills du missar ett. Klarar du ordet tidigt följer försöken som blir över med till nästa ord. Skapat av Bastiaan Burghardt.",
+      howTo: [
+        "Skriv ett riktigt ord med fem bokstäver och tryck på Enter. Grön: rätt plats. Guld (med en prick): finns i ordet, men på annan plats. Grå: finns inte.",
+        "Hitta ordet på sex försök så dyker nästa ord upp precis under. Brädet sparar alla ord du har klarat.",
+        "Blir försök över följer upp till tre med till nästa ord. De syns som streckade rader och som +1, +2 eller +3 i räknaren.",
+        "Rundan tar slut på det första ordet du inte hittar. Poängen är hur många ord du klarade i rad.",
+      ],
+      tips: [
+        "Att klara ordet på tre eller fyra försök lönar sig dubbelt: du får poäng tidigare och sparar försök till ett svårt ord.",
+        "Börja med ett ord med fem olika vanliga bokstäver och prova fem nya bokstäver i andra försöket.",
+        "Fast? «Lär mig» visar ett ord som passar alla ledtrådar; rundan räknas då som övning.",
+      ],
+      faq: [
+        ["Är Endless Lingle gratis?", "Ja. Spela gratis i webbläsaren på mobil, surfplatta eller dator, utan nedladdning."],
+        ["Vem gjorde Endless Lingle?", "Bastiaan Burghardt, en fristående skapare från Nederländerna. Originalet finns på endlesslingle.com."],
+        ["Hur fungerar bonusförsök?", "Klarar du ett ord före sjätte försöket följer de oanvända försöken med till nästa ord, upp till tre."],
+      ],
+    },
     wordguess: {
       intro:
         "Spela Gissa ordet gratis i webbläsaren: hitta det dolda ordet på fem bokstäver på 6 försök, med färgledtrådar efter varje gissning. Ett nytt dagligt ord varje dag, plus obegränsat med övningsspel från Lätt till Svår.",

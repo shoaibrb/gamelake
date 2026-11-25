@@ -438,6 +438,25 @@ const pt: GuideSet = {
         ["O jogo escolhe a fruta para eu perder?", "Não. As frutas vêm numa ordem aleatória fixa que nunca olha para a sua caixa, então uma boa partida depende de onde você solta."],
       ],
     },
+    lingle: {
+      intro: "Jogue Endless Lingle grátis: adivinhe uma palavra de cinco letras em seis tentativas, depois a próxima e a próxima, até errar uma. Se acertar cedo, as tentativas que sobram passam para a palavra seguinte. Criado por Bastiaan Burghardt.",
+      howTo: [
+        "Digite uma palavra real de cinco letras e toque em Enviar. Verde: letra no lugar certo. Dourado (com um ponto): está na palavra, em outro lugar. Cinza: não está.",
+        "Acerte em seis tentativas e a próxima palavra aparece logo abaixo. O tabuleiro guarda todas as que você resolveu.",
+        "Se sobrarem tentativas, até três passam para a próxima palavra. Elas aparecem como linhas tracejadas e como +1, +2 ou +3 no contador.",
+        "O jogo termina na primeira palavra que você não encontrar. Sua marca é quantas você acertou seguidas.",
+      ],
+      tips: [
+        "Acertar em três ou quatro tentativas rende duas vezes: você pontua antes e guarda tentativas para uma palavra difícil.",
+        "Comece com uma palavra de cinco letras diferentes e comuns, e tente cinco letras novas na segunda tentativa.",
+        "Travou? «Me ensina» mostra uma palavra que combina com todas as pistas; o jogo passa a valer como treino.",
+      ],
+      faq: [
+        ["Endless Lingle é grátis?", "Sim. Jogue grátis no navegador do celular, tablet ou computador, sem download."],
+        ["Quem criou Endless Lingle?", "Bastiaan Burghardt, um criador independente da Holanda. O original está em endlesslingle.com."],
+        ["Como funcionam as tentativas extra?", "Se você acertar antes da sexta tentativa, as que não usou passam para a próxima palavra, até três."],
+      ],
+    },
     wordguess: {
       intro:
         "Jogue Adivinhe a Palavra grátis: descubra a palavra secreta de 5 letras em 6 tentativas, com pistas coloridas a cada palpite. Uma palavra do dia nova todo dia e partidas de treino à vontade.",

@@ -438,6 +438,25 @@ const es: GuideSet = {
         ["¿El juego elige la fruta para que pierda?", "No. La fruta llega en un orden aleatorio fijo que nunca mira tu caja, así que una buena partida depende de dónde la sueltas."],
       ],
     },
+    lingle: {
+      intro: "Juega gratis a Endless Lingle: adivina una palabra de cinco letras en seis intentos, luego la siguiente y la siguiente, hasta que falles una. Si aciertas pronto, los intentos que sobran pasan a la palabra siguiente. Creado por Bastiaan Burghardt.",
+      howTo: [
+        "Escribe una palabra real de cinco letras y pulsa Enviar. Verde: letra en su sitio. Dorado (con un punto): está en la palabra, pero en otro sitio. Gris: no está.",
+        "Acierta en seis intentos y la siguiente palabra aparece debajo. El tablero guarda todas las que resolviste.",
+        "Si te sobran intentos, hasta tres pasan a la siguiente palabra. Se ven como filas discontinuas y como +1, +2 o +3 en el contador.",
+        "La partida termina en la primera palabra que no encuentres. Tu marca es cuántas resolviste seguidas.",
+      ],
+      tips: [
+        "Acertar en tres o cuatro intentos suma dos veces: puntúas antes y guardas intentos para una palabra difícil.",
+        "Empieza con una palabra de cinco letras distintas y comunes, y prueba cinco letras nuevas en el segundo intento.",
+        "¿Atascado? «Enséñame» muestra una palabra que encaja con todas las pistas; la partida pasa a ser de práctica.",
+      ],
+      faq: [
+        ["¿Es gratis Endless Lingle?", "Sí. Juega gratis en el navegador del móvil, la tableta o el ordenador, sin descargas."],
+        ["¿Quién creó Endless Lingle?", "Bastiaan Burghardt, un creador independiente de los Países Bajos. Su original está en endlesslingle.com."],
+        ["¿Cómo funcionan los intentos extra?", "Si aciertas antes del sexto intento, los que no usaste pasan a la siguiente palabra, hasta tres."],
+      ],
+    },
     wordguess: {
       intro:
         "Juega gratis a Adivina la palabra: encuentra la palabra oculta de 5 letras en 6 intentos, con pistas de colores tras cada jugada. Una palabra diaria nueva cada día y partidas de práctica sin límite.",

@@ -17,6 +17,8 @@ export const scoreGames = [
   "blockpuzzle",
   "jigsaw",
   "wordguess",
+  // Endless Lingle: points for words solved in a row (100 a word + 20 for each guess it left)
+  "lingle",
   "wordquad",
   "flags",
   "mapquiz",

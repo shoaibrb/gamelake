@@ -438,6 +438,25 @@ const tr: GuideSet = {
         ["Oyun kaybedeyim diye meyve mi seçiyor?", "Hayır. Meyveler kasana hiç bakmayan sabit, rastgele bir sırayla gelir; iyi bir oyun nereye bıraktığına bağlıdır."],
       ],
     },
+    lingle: {
+      intro: "Endless Lingle'ı ücretsiz oyna: beş harfli kelimeyi altı denemede bul, sonra bir sonrakini, sonra bir sonrakini; ta ki birini kaçırana dek. Erken bulursan kalan denemeler bir sonraki kelimeye geçer. Yapımcı: Bastiaan Burghardt.",
+      howTo: [
+        "Beş harfli gerçek bir kelime yaz ve Gir'e bas. Yeşil: harf doğru yerde. Sarı (noktalı): kelimede var, başka yerde. Gri: kelimede yok.",
+        "Kelimeyi altı denemede bul, sonraki kelime hemen altında belirir. Tahta bulduğun bütün kelimeleri saklar.",
+        "Deneme artarsa en fazla üçü sonraki kelimeye geçer. Kesik çizgili satırlar ve sayaçta +1, +2, +3 olarak görünür.",
+        "Bulamadığın ilk kelimede oyun biter. Puanın arka arkaya kaç kelime bildiğindir.",
+      ],
+      tips: [
+        "Üç dört denemede bulmak iki kez kazandırır: hem erken puan alırsın hem de zor bir kelime için deneme biriktirirsin.",
+        "Beş farklı yaygın harfli bir kelimeyle başla, ikinci denemede beş yeni harf dene.",
+        "Takıldın mı? «Öğret» bütün ipuçlarına uyan bir kelime gösterir; oyun alıştırma sayılır.",
+      ],
+      faq: [
+        ["Endless Lingle ücretsiz mi?", "Evet. Telefonda, tablette ya da bilgisayarda tarayıcıdan ücretsiz oyna, indirme yok."],
+        ["Endless Lingle'ı kim yaptı?", "Hollandalı bağımsız yapımcı Bastiaan Burghardt. Orijinali endlesslingle.com'da."],
+        ["Bonus denemeler nasıl işler?", "Kelimeyi altıncı denemeden önce bulursan kullanmadıkların, en fazla üç tane, sonraki kelimeye geçer."],
+      ],
+    },
     wordguess: {
       intro:
         "Kelime Tahmin'i ücretsiz oyna: gizli 5 harfli kelimeyi 6 denemede bul, her tahminden sonra renkli ipuçları al. Her gün yeni bir günün kelimesi ve sınırsız pratik oyunu.",

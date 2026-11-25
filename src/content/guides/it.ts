@@ -436,6 +436,25 @@ const it: GuideSet = {
         ["Il gioco sceglie la frutta per farmi perdere?", "No. La frutta arriva in un ordine casuale fisso che non guarda mai la tua cassetta: una buona partita dipende da dove la lasci cadere."],
       ],
     },
+    lingle: {
+      intro: "Gioca gratis a Endless Lingle: indovina una parola di cinque lettere in sei tentativi, poi la prossima e la prossima, finché non ne sbagli una. Se indovini presto, i tentativi avanzati passano alla parola dopo. Creato da Bastiaan Burghardt.",
+      howTo: [
+        "Scrivi una vera parola di cinque lettere e premi Invio. Verde: lettera al posto giusto. Oro (con un punto): c'è, ma altrove. Grigio: non c'è.",
+        "Indovina in sei tentativi e la parola successiva compare subito sotto. Il tabellone tiene tutte quelle risolte.",
+        "Se avanzano tentativi, fino a tre passano alla parola dopo. Si vedono come righe tratteggiate e come +1, +2 o +3 nel contatore.",
+        "La partita finisce alla prima parola che non trovi. Il punteggio è quante ne hai indovinate di fila.",
+      ],
+      tips: [
+        "Indovinare in tre o quattro tentativi rende due volte: segni prima e metti da parte tentativi per una parola difficile.",
+        "Inizia con una parola di cinque lettere diverse e comuni, poi prova cinque lettere nuove al secondo tentativo.",
+        "Bloccato? «Insegnami» mostra una parola che rispetta tutti gli indizi; la partita vale come allenamento.",
+      ],
+      faq: [
+        ["Endless Lingle è gratis?", "Sì. Gioca gratis nel browser di telefono, tablet o computer, senza scaricare nulla."],
+        ["Chi ha creato Endless Lingle?", "Bastiaan Burghardt, un creatore indipendente olandese. L'originale è su endlesslingle.com."],
+        ["Come funzionano i tentativi bonus?", "Se indovini prima del sesto tentativo, quelli non usati passano alla parola dopo, fino a tre."],
+      ],
+    },
     wordguess: {
       intro:
         "Gioca a Indovina la parola online gratis: trova la parola nascosta di 5 lettere in 6 tentativi, con indizi a colori dopo ogni tentativo. Ogni giorno una nuova parola del giorno, più partite di allenamento illimitate da Facile a Difficile.",

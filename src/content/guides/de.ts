@@ -438,6 +438,25 @@ const de: GuideSet = {
         ["Wählt das Spiel die Früchte so, dass ich verliere?", "Nein. Die Früchte kommen in einer festen Zufallsreihenfolge, die nie auf deine Kiste schaut: Eine gute Runde hängt davon ab, wo du sie fallen lässt."],
       ],
     },
+    lingle: {
+      intro: "Spiel Endless Lingle kostenlos: Errate ein Wort mit fünf Buchstaben in sechs Versuchen, dann das nächste und das nächste, bis du eins verpasst. Wer früh löst, nimmt übrige Versuche ins nächste Wort mit. Gemacht von Bastiaan Burghardt.",
+      howTo: [
+        "Tippe ein echtes Wort mit fünf Buchstaben und drück Enter. Grün: richtige Stelle. Gold (mit Punkt): im Wort, aber woanders. Grau: nicht im Wort.",
+        "Finde das Wort in sechs Versuchen, und das nächste erscheint direkt darunter. Das Brett behält alle gelösten Wörter.",
+        "Bleiben Versuche übrig, gehen bis zu drei ins nächste Wort mit. Sie erscheinen als gestrichelte Reihen und als +1, +2 oder +3 im Zähler.",
+        "Die Runde endet beim ersten Wort, das du nicht findest. Deine Punktzahl: wie viele Wörter du am Stück gelöst hast.",
+      ],
+      tips: [
+        "In drei oder vier Versuchen zu lösen lohnt doppelt: früher punkten und Versuche für ein schweres Wort sparen.",
+        "Starte mit einem Wort aus fünf verschiedenen häufigen Buchstaben und probier im zweiten Versuch fünf neue.",
+        "Festgefahren? „Zeig's mir“ zeigt ein Wort, das zu allen Hinweisen passt; die Runde zählt dann als Übung.",
+      ],
+      faq: [
+        ["Ist Endless Lingle kostenlos?", "Ja. Spiel kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download."],
+        ["Wer hat Endless Lingle gemacht?", "Bastiaan Burghardt, ein unabhängiger Entwickler aus den Niederlanden. Das Original gibt es auf endlesslingle.com."],
+        ["Wie funktionieren Bonusversuche?", "Löst du ein Wort vor dem sechsten Versuch, gehen die übrigen Versuche ins nächste Wort mit, bis zu drei."],
+      ],
+    },
     wordguess: {
       intro:
         "Spiele Wörter raten kostenlos: Finde das geheime Wort mit 5 Buchstaben in 6 Versuchen, mit Farbhinweisen nach jedem Tipp. Jeden Tag ein neues Tageswort und Trainingsrunden, so oft du willst.",

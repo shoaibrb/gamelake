@@ -438,6 +438,25 @@ const fr: GuideSet = {
         ["Le jeu choisit-il les fruits pour me faire perdre ?", "Non. Les fruits arrivent dans un ordre aléatoire fixe qui ne regarde jamais votre caisse : une bonne partie dépend de l'endroit où vous les lâchez."],
       ],
     },
+    lingle: {
+      intro: "Joue gratuitement à Endless Lingle : trouve un mot de cinq lettres en six essais, puis le suivant, puis le suivant, jusqu'à ce que tu en rates un. Trouve vite et les essais en trop passent au mot suivant. Créé par Bastiaan Burghardt.",
+      howTo: [
+        "Tape un vrai mot de cinq lettres et valide. Vert : lettre bien placée. Doré (avec un point) : dans le mot, mais ailleurs. Gris : absente.",
+        "Trouve le mot en six essais et le suivant apparaît juste en dessous. La grille garde tous les mots trouvés.",
+        "S'il te reste des essais, jusqu'à trois passent au mot suivant. Ils apparaissent en lignes pointillées et en +1, +2 ou +3 au compteur.",
+        "La partie s'arrête au premier mot que tu ne trouves pas. Ton score, c'est le nombre de mots trouvés d'affilée.",
+      ],
+      tips: [
+        "Trouver en trois ou quatre essais rapporte deux fois : tu marques plus tôt et tu mets des essais de côté pour un mot difficile.",
+        "Commence par un mot de cinq lettres différentes et courantes, puis essaie cinq nouvelles lettres au deuxième essai.",
+        "Bloqué ? « Apprends-moi » montre un mot qui colle à tous les indices ; la partie compte alors comme entraînement.",
+      ],
+      faq: [
+        ["Endless Lingle est-il gratuit ?", "Oui. Joue gratuitement dans le navigateur du téléphone, de la tablette ou de l'ordinateur, sans téléchargement."],
+        ["Qui a créé Endless Lingle ?", "Bastiaan Burghardt, un créateur indépendant néerlandais. L'original est sur endlesslingle.com."],
+        ["Comment marchent les essais bonus ?", "Si tu trouves avant le sixième essai, ceux que tu n'as pas utilisés passent au mot suivant, jusqu'à trois."],
+      ],
+    },
     wordguess: {
       intro:
         "Mot mystère est un jeu de lettres gratuit en ligne : trouvez le mot caché de 5 lettres en 6 essais. Après chaque proposition, les couleurs vous disent quelles lettres sont bien placées, mal placées ou absentes, comme dans les jeux de mots télévisés. Un nouveau mot du jour chaque jour, et des parties d'entraînement à volonté.",
