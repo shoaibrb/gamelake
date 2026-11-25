@@ -743,7 +743,8 @@ export function WordTiles({ locale }: { locale: Locale }) {
       {order.map((k) => {
         if (k >= rack.length) return null;
         const l = rack[k];
-        if (used.has(k)) return <span key={k} className={s.slot} />;
+        // one device: the next player's tiles stay face down until they tap that they're ready
+        if (used.has(k) || cover !== null) return <span key={k} className={s.slot} />;
         return (
           <button
             key={k}
