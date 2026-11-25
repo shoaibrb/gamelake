@@ -20,7 +20,20 @@ type HealthData = { errors: SiteError[]; open: number; fixed: number; ignored?: 
 type CronErr = { at: number; error: string };
 type Crons = {
   push_last?: { at: number; sent?: number; failed?: number };
-  indexnow_last?: { at: number; urls?: number; submitted?: number; left?: number; same?: boolean; waiting?: number; error?: string };
+  /** server/indexnow.ts `IndexNowNote` (kept in step by hand: the site build can't read Worker types) */
+  indexnow_last?: {
+    at: number;
+    urls?: number;
+    submitted?: number;
+    left?: number;
+    same?: boolean;
+    waiting?: number;
+    error?: string;
+    total?: number;
+    ok?: { at: number; n: number; via: string };
+    no?: number;
+    why?: string;
+  };
   pages_clean?: { at?: number };
   cron_errors?: Record<string, CronErr>;
 };
@@ -424,18 +437,28 @@ function CronCard({ crons }: { crons?: Crons }) {
         Reminders: {ago(crons.push_last?.at)}
         {crons.push_last ? ` (${crons.push_last.sent ?? 0} sent, ${crons.push_last.failed ?? 0} failed)` : ""}
       </p>
-      <p>
-        IndexNow: {ago(ix?.at)}
-        {ix?.error
-          ? ` (failed: ${ix.error})`
-          : ix?.waiting
-            ? ` (search engines asked us to slow down; ${ix.left ?? 0} pages wait, trying again ${until(ix.waiting)})`
-            : ix?.same
-              ? " (no new pages)"
-              : ix
-                ? ` (${ix.submitted ?? 0} new pages sent${ix.left ? `, ${ix.left} more in the next runs` : ""})`
-                : ""}
-      </p>
+      <div>
+        <p style={{ margin: 0 }}>
+          IndexNow, last run {ago(ix?.at)}:{" "}
+          {ix?.error
+            ? `failed (${ix.error})`
+            : ix?.waiting
+              ? `refused${ix.no && ix.no > 1 ? ` ${ix.no} times in a row` : ""}, nothing sent. ${ix.left ?? 0} pages wait; next try ${until(ix.waiting)}.`
+              : ix?.same
+                ? "no new pages to send."
+                : ix
+                  ? `${ix.submitted ?? 0} pages sent${ix.left ? `, ${ix.left} still to send` : ", nothing left"}.`
+                  : "never ran."}
+        </p>
+        <ul style={{ margin: "6px 0 0", paddingLeft: 18, color: "var(--ink-muted)", fontSize: 13 }}>
+          <li>
+            Last pages accepted:{" "}
+            {ix?.ok ? `${ix.ok.n} pages ${ago(ix.ok.at)} (${ix.ok.via})` : "none recorded since 25 Nov 2026"}
+          </li>
+          <li>Accepted in total: {ix?.total ?? 0} pages</li>
+          {ix?.why && ix.waiting ? <li>Search engine said: {ix.why}</li> : null}
+        </ul>
+      </div>
       {errs.length > 0 && (
         <p>
           Failures this week:{" "}

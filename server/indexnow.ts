@@ -16,7 +16,24 @@ const KEY = "2cf8e35285913b557c41e49598178fc3";
 export const INDEXNOW_SCHEMA = `CREATE TABLE IF NOT EXISTS indexnow_seen (url TEXT PRIMARY KEY)`;
 
 /** Every run leaves `indexnow_last` (when, what it found, or why it failed), shown in Admin › Health. From 17 to 23 Nov
- * 2026 this job failed silently and Bing got no new pages: a failure must never be invisible again. */
+ * 2026 this job failed silently and Bing got no new pages: a failure must never be invisible again.
+ * It also carries a running record across runs (25 Nov 2026, Shoaib: the card only ever said "slow down", never whether
+ * anything had gone out): `total` pages accepted since the record began, `ok` = the last accepted slice {at, n, via},
+ * `no` = refusals in a row and `why` = the engine's own answer to the last one. */
+export type IndexNowNote = {
+  at: number;
+  urls?: number;
+  submitted?: number;
+  left?: number;
+  same?: boolean;
+  waiting?: number;
+  error?: string;
+  total?: number;
+  ok?: { at: number; n: number; via: string };
+  no?: number;
+  why?: string;
+};
+
 export async function indexNow(db: D1Database): Promise<{ checked: boolean; submitted: number }> {
   try {
     return await run(db);
@@ -26,19 +43,38 @@ export async function indexNow(db: D1Database): Promise<{ checked: boolean; subm
   }
 }
 
-async function note(db: D1Database, v: Record<string, unknown>) {
+async function previous(db: D1Database): Promise<IndexNowNote | null> {
+  const r = await db.prepare("SELECT value FROM settings WHERE key = 'indexnow_last'").first<{ value: string }>();
+  try {
+    return r ? (JSON.parse(r.value) as IndexNowNote) : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Writes this run's result, keeping the running record (total, last accepted slice, refusals in a row). */
+async function note(db: D1Database, v: Omit<IndexNowNote, "at">) {
   const now = Math.floor(Date.now() / 1000);
+  const old = await previous(db);
+  const keep = { total: old?.total ?? 0, ok: old?.ok, no: old?.no ?? 0, why: old?.why };
   await db
     .prepare("INSERT INTO settings (key, value, updated_at) VALUES ('indexnow_last', ?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at")
-    .bind(JSON.stringify({ at: now, ...v }), now)
+    .bind(JSON.stringify({ at: now, ...keep, ...v }), now)
     .run();
 }
 
-/** Pages sent per run. Bing turns away big bursts ("too many requests", 23 Nov 2026), so a backlog goes out in
- * slices, English pages first, each slice remembered as soon as it is accepted. */
-const PER_RUN = 500;
-/** After a refusal the job waits this long before asking again (asking every 15 minutes only kept it refused). */
-const WAIT_S = 6 * 3600;
+/** Pages sent per run. Bing turned away 500 at once ("too many requests", 23–25 Nov 2026), so a backlog goes out in
+ * small slices, English pages first, each slice remembered as soon as it is accepted. */
+const PER_RUN = 100;
+/** After a refusal the job waits, doubling each refusal in a row: 1 h, 2 h, 4 h, 8 h, then 12 h (a fixed 6 h only
+ * kept hitting the same wall). An accepted slice resets it. */
+const waitFor = (refusals: number) => Math.min(12, 2 ** Math.max(0, refusals - 1)) * 3600;
+/** Where a slice goes. Any IndexNow engine shares what it gets with the others, so if the shared endpoint refuses,
+ * Bing's own is asked once in the same run. */
+const ENDPOINTS: [string, string][] = [
+  ["api.indexnow.org", "https://api.indexnow.org/indexnow"],
+  ["bing.com", "https://www.bing.com/indexnow"],
+];
 
 async function setting(db: D1Database, key: string, value: string) {
   const at = Math.floor(Date.now() / 1000);
@@ -71,18 +107,29 @@ async function run(db: D1Database): Promise<{ checked: boolean; submitted: numbe
   fresh.sort((x, y) => other(x) - other(y));
   const part = seen.size ? fresh.slice(0, PER_RUN) : fresh;
   let submitted = 0;
+  let via = "";
   if (part.length && seen.size) {
-    const r = await fetch("https://api.indexnow.org/indexnow", {
-      method: "POST",
-      headers: { "content-type": "application/json; charset=utf-8" },
-      body: JSON.stringify({ host: "gamelake.com", key: KEY, keyLocation: `${SITE}/${KEY}.txt`, urlList: part }),
-    });
-    if (r.status === 429) {
-      await setting(db, "indexnow_wait", String(now + WAIT_S));
-      await note(db, { waiting: now + WAIT_S, left: fresh.length });
+    const body = JSON.stringify({ host: "gamelake.com", key: KEY, keyLocation: `${SITE}/${KEY}.txt`, urlList: part });
+    const refused: string[] = [];
+    for (const [name, url] of ENDPOINTS) {
+      const r = await fetch(url, { method: "POST", headers: { "content-type": "application/json; charset=utf-8" }, body });
+      if (r.ok || r.status === 202) {
+        via = name;
+        refused.length = 0;
+        break;
+      }
+      const text = (await r.text().catch(() => "")).replace(/\s+/g, " ").trim().slice(0, 160);
+      refused.push(`${name} ${r.status}${text ? `: ${text}` : ""}`);
+      if (r.status !== 429) throw new Error(`IndexNow: ${refused.join("; ")}`);
+    }
+    if (refused.length) {
+      const old = await previous(db);
+      const no = (old?.no ?? 0) + 1;
+      const until = now + waitFor(no);
+      await setting(db, "indexnow_wait", String(until));
+      await note(db, { waiting: until, left: fresh.length, no, why: refused.join("; ") });
       return { checked: true, submitted: 0 };
     }
-    if (!r.ok && r.status !== 202) throw new Error(`IndexNow answered ${r.status}`);
     submitted = part.length;
   }
   for (let i = 0; i < part.length; i += 100) {
@@ -91,6 +138,11 @@ async function run(db: D1Database): Promise<{ checked: boolean; submitted: numbe
   const left = fresh.length - part.length;
   // the sitemap counts as done only when nothing is left to send; until then the next run sends the next slice
   if (!left) await setting(db, "indexnow_tag", tag);
-  await note(db, { urls: urls.length, submitted, left });
+  if (submitted) {
+    const old = await previous(db);
+    await note(db, { urls: urls.length, submitted, left, total: (old?.total ?? 0) + submitted, ok: { at: now, n: submitted, via }, no: 0, why: undefined });
+  } else {
+    await note(db, { urls: urls.length, submitted, left });
+  }
   return { checked: true, submitted };
 }

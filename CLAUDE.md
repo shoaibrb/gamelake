@@ -3193,6 +3193,10 @@ No GitHub Actions any more (Shoaib's account ran out of its 3,000 monthly Action
 deploy, ~7 min a push). The tables Worker's cron (every 15 min) calls `indexNow` (`server/indexnow.ts`): a HEAD on the live sitemap,
 nothing more when its ETag is unchanged, else submits the URLs not yet in D1 `indexnow_seen` (the first run only records them).
 Last run in D1 `settings` key `indexnow_last`. Don't add GitHub workflows without asking Shoaib.
+Slices and refusals (25 Nov 2026, Shoaib: the card only ever said "slow down"): 100 pages a run (500 kept getting 429), api.indexnow.org first and
+Bing's own endpoint if it refuses; refusals back off 1 h, 2 h, 4 h, 8 h, then 12 h (`waitFor`), an accepted slice resets it. `indexnow_last`
+keeps a running record (`total` accepted since 25 Nov, `ok` = last accepted slice, `no` = refusals in a row, `why` = the engines' answers),
+shown on Health's Scheduled jobs card. Sim: `/home/claude/tools/indexnow/sim.mts`.
 
 ## Health (17 Nov 2026)
 `src/lib/errorLog.ts` (started by `ErrorLogger` in SiteShell, gamelake.com only) reports uncaught errors, failed
