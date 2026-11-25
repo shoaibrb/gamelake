@@ -44,9 +44,14 @@
 .wrap {
   position: relative;
   z-index: 1;
+  /* A column, so the toast floats over the board instead of sitting beside it in the kit's row (it pushed the board left). */
+  flex-direction: column;
+  justify-content: flex-start;
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
+  /* Room for the scrollbar on both sides from the start, so the board never moves when the list grows tall enough to scroll. */
+  scrollbar-gutter: stable both-edges;
   scrollbar-color: rgba(235, 235, 232, 0.18) transparent;
   padding: 18px 4px;
   touch-action: pan-y;
@@ -258,10 +263,13 @@
 .toast {
   position: sticky;
   z-index: 3;
+  order: -1;
+  flex: 0 0 auto;
   top: 0;
-  left: 0;
-  right: 0;
   margin: 0 auto -38px;
+  box-sizing: border-box;
+  height: 38px;
+  line-height: 22px;
   width: fit-content;
   max-width: calc(100% - 24px);
   padding: 8px 14px;
