@@ -1,8 +1,13 @@
 /**
  * Builds a level's track from a list of pieces, left to right. The physics only sees the outline (`segs`);
  * `deco` tells the scene what to draw there (wooden ramps on legs, crates, barrels, logs).
+ *
+ * Only exact arithmetic here (+ − × ÷, dsin/dcos, polynomials): Math.sin, Math.cos, Math.acos and ** give answers
+ * that differ in the last digit between JS engines (and between versions of one engine), and the physics is chaotic
+ * enough that one such digit sends a recorded run (Hops' ghost, a Challenge replayed on the table) into a crash.
  */
 import type { Deco, Level, Seg } from "./engine";
+import { dcos, dsin } from "../minigolf/lake/dmath";
 
 export type Piece =
   | ["flat", number] // length
@@ -62,7 +67,9 @@ export function buildLevel(spec: LevelSpec): Level {
           const steps = Math.max(4, Math.round(w / RES));
           for (let j = 1; j <= steps; j++) {
             const t = j / steps;
-            line(x0 + w * t, y0 + h * Math.sin(Math.PI * t) ** 1.2);
+            // rounded humps with rounded dips between them (a sine to a power met in sharp notches narrower than a
+            // wheel: the bike hung over a saw blade)
+            line(x0 + w * t, y0 + h * (0.5 - 0.5 * dcos(2 * Math.PI * t)));
           }
         }
         base = y;
@@ -75,7 +82,7 @@ export function buildLevel(spec: LevelSpec): Level {
         const steps = Math.max(4, Math.round(len / RES));
         for (let j = 1; j <= steps; j++) {
           const t = j / steps;
-          line(x0 + len * t, y0 + rise * (0.5 - 0.5 * Math.cos(Math.PI * t)));
+          line(x0 + len * t, y0 + rise * (0.5 - 0.5 * dcos(Math.PI * t)));
         }
         base = y;
         break;
@@ -88,7 +95,8 @@ export function buildLevel(spec: LevelSpec): Level {
         const steps = Math.max(4, Math.round(len / RES));
         for (let j = 1; j <= steps; j++) {
           const t = j / steps;
-          line(x0 + len * t, y0 + h * t ** 1.7, 1, y0);
+          // flat at the foot, steepest at the lip (slope 1.7 × h / len)
+          line(x0 + len * t, y0 + h * t * t * (1.3 - 0.3 * t), 1, y0);
         }
         deco.push({ kind: "kicker", x: x0, y: y0, w: len, h });
         break;
@@ -114,7 +122,9 @@ export function buildLevel(spec: LevelSpec): Level {
         const steps = Math.max(4, Math.round((len - lip) / RES));
         for (let j = 1; j <= steps; j++) {
           const t = j / steps;
-          line(x0 + lip + (len - lip) * t, y0 + h * (1 - t) ** 1.25, 1, y0);
+          const u = 1 - t;
+          // steepest at the top (slope 1.25 × h / its length), easing out flat onto the ground
+          line(x0 + lip + (len - lip) * t, y0 + h * u * u * (1.75 - 0.75 * u), 1, y0);
         }
         deco.push({ kind: "landing", x: x0, y: y0, w: len, h });
         base = y;
@@ -125,12 +135,12 @@ export function buildLevel(spec: LevelSpec): Level {
         const x0 = x;
         const y0 = y;
         let steps = Math.round(up / RES);
-        for (let j = 1; j <= steps; j++) line(x0 + (up * j) / steps, y0 + h * (0.5 - 0.5 * Math.cos((Math.PI * j) / steps)));
+        for (let j = 1; j <= steps; j++) line(x0 + (up * j) / steps, y0 + h * (0.5 - 0.5 * dcos((Math.PI * j) / steps)));
         line(x + top, y);
         const x1 = x;
         const down = up * 1.6;
         steps = Math.round(down / RES);
-        for (let j = 1; j <= steps; j++) line(x1 + (down * j) / steps, y0 + h - h * (0.5 - 0.5 * Math.cos((Math.PI * j) / steps)));
+        for (let j = 1; j <= steps; j++) line(x1 + (down * j) / steps, y0 + h - h * (0.5 - 0.5 * dcos((Math.PI * j) / steps)));
         base = y;
         break;
       }
@@ -158,23 +168,23 @@ export function buildLevel(spec: LevelSpec): Level {
         const r = p[0] === "barrel" ? 0.42 : p[1];
         const y0 = y;
         const sink = 0.25;
-        const half = Math.acos(-sink); // angle from the top to where the arc meets the ground
-        const cx = x + 0.8 + r * Math.sin(half);
+        const half = 1.8234765819369754; // acos(−sink), angle from the top to where the arc meets the ground (written out: acos isn't exact everywhere)
+        const cx = x + 0.8 + r * dsin(half);
         const cy = y0 - r * -sink;
-        line(cx - r * Math.sin(half), y0);
+        line(cx - r * dsin(half), y0);
         const n = 12;
         for (let j = 0; j < n; j++) {
           const a0 = Math.PI / 2 + half - (2 * half * j) / n;
           const a1 = Math.PI / 2 + half - (2 * half * (j + 1)) / n;
           segs.push({
-            ax: cx + r * Math.cos(a0),
-            ay: cy + r * Math.sin(a0),
-            bx: cx + r * Math.cos(a1),
-            by: cy + r * Math.sin(a1),
+            ax: cx + r * dcos(a0),
+            ay: cy + r * dsin(a0),
+            bx: cx + r * dcos(a1),
+            by: cy + r * dsin(a1),
             k: p[0] === "barrel" ? 3 : 4,
           });
         }
-        x = cx + r * Math.sin(half);
+        x = cx + r * dsin(half);
         deco.push({ kind: p[0], x: cx - r, y: cy - r, w: 2 * r, h: 2 * r });
         line(x + 0.8, y0);
         break;

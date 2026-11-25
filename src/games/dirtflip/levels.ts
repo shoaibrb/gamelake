@@ -9,7 +9,8 @@ import type { Level } from "./engine";
 export const WORLDS = 2;
 export const PER_WORLD = 10;
 
-// PAR: written by check.ts from the bot's runs (keep the order of SPECS)
+// PAR: from the first bot's runs (24 Nov 2026), kept when the ghosts were remade on 25 Nov (the new bot flips far more
+// than a player would, so its times would make the stars much harder). Keep the order of SPECS.
 const PAR: [number, number][] = [
   [32, 43], [40.5, 54], [38, 51], [54.5, 73], [46.5, 62], [49, 66], [58, 78], [69, 92], [69, 92], [64, 86], [43, 57], [63, 84], [58.5, 78], [59, 79], [61.5, 82], [70, 94], [61, 82], [72.5, 97], [86.5, 115], [87, 116],
 ];

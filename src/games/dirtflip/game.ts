@@ -14,7 +14,7 @@ import { clone as cloneSkinned } from "three/examples/jsm/utils/SkeletonUtils.js
 import { releaseGL } from "../shared/gl";
 import type { Tier } from "../shared/gpuTier";
 import { dfSound } from "./audio";
-import { DT, FRONT, HZ, REAR, Key, groundY, newRun, progressOf, step, timeOf, type Inputs, type Level, type State } from "./engine";
+import { DT, FRONT, HZ, REAR, WHEEL_R, Key, groundY, newRun, progressOf, step, timeOf, type Inputs, type Level, type State } from "./engine";
 import { levelAt } from "./levels";
 
 export const ART = ["/dirtflip/rider.glb", "/dirtflip/kit.glb", "/dirtflip/mud.webp", "/dirtflip/grass.webp", "/dirtflip/ply.webp"];
@@ -104,15 +104,98 @@ const hashStr = (s: string) => {
   return h >>> 0;
 };
 
-/** Height of the dirt line at x. */
-function dirtAt(lv: Level, x: number): number {
-  const d = lv.dirt;
-  for (let i = 1; i < d.length; i++) {
-    const [ax, ay] = d[i - 1];
-    const [bx, by] = d[i];
-    if (x >= ax && x <= bx) return bx - ax < 1e-6 ? Math.min(ay, by) : ay + ((x - ax) / (bx - ax)) * (by - ay);
+/** Height of the dirt line at x (the level's own line, or the drawn one `pts`). */
+function dirtAt(lv: Level, x: number, pts: [number, number][] = lv.dirt): number {
+  const d = pts;
+  if (x <= d[0][0]) return d[0][1];
+  if (x > d[d.length - 1][0]) return d[d.length - 1][1];
+  // the first point at or past x ends the segment that holds it (binary search: the line has thousands of points)
+  let lo = 1;
+  let hi = d.length - 1;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if (d[mid][0] >= x) hi = mid;
+    else lo = mid + 1;
   }
-  return d[d.length - 1][1];
+  const [ax, ay] = d[lo - 1];
+  const [bx, by] = d[lo];
+  return bx - ax < 1e-6 ? Math.min(ay, by) : ay + ((x - ax) / (bx - ax)) * (by - ay);
+}
+
+/** Where the pits are: x ranges of the pit floors (k 5), walls included. */
+const pitsOf = (lv: Level) => lv.segs.filter((g) => g.k === 5).map((g) => [Math.min(g.ax, g.bx), Math.max(g.ax, g.bx)] as const);
+
+/**
+ * The dirt line as it's drawn: the level's line with every hollow narrower than a wheel rounded off to the wheel's
+ * radius (bumps meet in sharp notches, steps in square corners). A wheel can never reach the bottom of those, so
+ * drawn as they are the bike hung in the air over a saw blade; rounded, the tyres sit on the drawn dirt. Pits are
+ * left as they are. The physics keeps its own line (`segs`).
+ */
+function wheelDirt(lv: Level): [number, number][] {
+  const src = lv.dirt;
+  const pits = pitsOf(lv);
+  const H = 0.05;
+  const R = WHEEL_R;
+  const xa = src[0][0];
+  const xb = src[src.length - 1][0];
+  const n = Math.floor((xb - xa) / H) + 1;
+  const f = new Float32Array(n);
+  for (let i = 0; i < n; i++) f[i] = dirtAt(lv, xa + i * H);
+  const w = Math.round(R / H);
+  const arc = new Float32Array(w + 1);
+  for (let j = 0; j <= w; j++) arc[j] = Math.sqrt(Math.max(0, R * R - (j * H) ** 2));
+  // the wheel's centre over each point, then the lowest the wheel's rim reaches
+  const c = new Float32Array(n);
+  for (let i = 0; i < n; i++) {
+    let m = -Infinity;
+    for (let j = -w; j <= w; j++) {
+      const k = i + j;
+      if (k >= 0 && k < n) m = Math.max(m, f[k] + arc[Math.abs(j)]);
+    }
+    c[i] = m;
+  }
+  const inPit = (x: number) => pits.some(([a, b]) => x > a - 1.2 && x < b + 1.2);
+  const g = new Float32Array(n);
+  const changed = new Uint8Array(n);
+  for (let i = 0; i < n; i++) {
+    let m = Infinity;
+    for (let j = -w; j <= w; j++) {
+      const k = i + j;
+      if (k >= 0 && k < n) m = Math.min(m, c[k] - arc[Math.abs(j)]);
+    }
+    g[i] = Math.max(f[i], m);
+    changed[i] = g[i] - f[i] > 0.003 && !inPit(xa + i * H) ? 1 : 0;
+  }
+  // runs of rounded points (padded a little) replace the line's own points there
+  const runs: [number, number][] = [];
+  for (let i = 0; i < n; i++) {
+    if (!changed[i]) continue;
+    let e = i;
+    while (e + 1 < n && changed[e + 1]) e++;
+    const a = Math.max(0, i - 2);
+    const b = Math.min(n - 1, e + 2);
+    if (runs.length && a <= runs[runs.length - 1][1]) runs[runs.length - 1][1] = b;
+    else runs.push([a, b]);
+    i = e;
+  }
+  if (!runs.length) return src;
+  const out: [number, number][] = [];
+  let r = 0;
+  for (let p = 0; p < src.length; p++) {
+    const x = src[p][0];
+    while (r < runs.length && xa + runs[r][1] * H < x) {
+      const [a, b] = runs[r];
+      for (let i = a; i <= b; i += i + 2 <= b ? 2 : 1) out.push([xa + i * H, i === a || i === b ? f[i] : g[i]]);
+      r++;
+    }
+    if (r < runs.length && x >= xa + runs[r][0] * H) continue;
+    out.push(src[p]);
+  }
+  for (; r < runs.length; r++) {
+    const [a, b] = runs[r];
+    for (let i = a; i <= b; i += i + 2 <= b ? 2 : 1) out.push([xa + i * H, i === a || i === b ? f[i] : g[i]]);
+  }
+  return out;
 }
 
 /** The finish banner: GameLake lime on navy with a chequered edge. */
@@ -461,14 +544,17 @@ export async function mountDF(el: HTMLElement, host: Host, finishWord: string): 
   };
 
   /**
-   * The ground the meadow, firs and props stand on, sampled every metre from the trail's dirt line:
-   * `rim` = the dirt with its pits filled in (the highest dirt within PIT metres on each side, the lower of the two:
-   * hills, tables and steps keep their shape, a gap's pit is bridged at its edges' height), and `wide` = that rim
-   * averaged over ±WIDE metres, which the meadow eases into as it runs away from the trail.
+   * The ground the meadow, firs and props stand on, sampled every metre from the drawn dirt line (`vd`):
+   * `rim` = the dirt with its pits bridged at their edges' height (hills, valleys, tables, steps and bumps keep their
+   * shape: closing every hollow up to 14 m wide used to fill valleys and the dips between bumps, and the earth bank
+   * that closes a pit then stood behind them as a big dirt mound or a row of saw teeth), the highest dirt within half
+   * a metre so the meadow's edge never dips under the trail between samples; `low` = the lowest dirt near each sample
+   * (the verge in front follows it so pits still read); and `wide` = rim averaged over ±WIDE metres, which the
+   * meadow eases into as it runs away from the trail.
    */
-  const PIT = 14;
   const WIDE = 24;
   let gx0 = 0;
+  let vd: [number, number][] = [];
   let rim = new Float32Array(1);
   let wide = new Float32Array(1);
   let low = new Float32Array(1);
@@ -480,24 +566,28 @@ export async function mountDF(el: HTMLElement, host: Host, finishWord: string): 
   function buildGround(xa: number, xb: number) {
     gx0 = Math.floor(xa);
     const n = Math.ceil(xb) - gx0 + 1;
-    const d = new Float32Array(n);
-    const first = lv.dirt[0][0];
-    const lastX = lv.dirt[lv.dirt.length - 1][0];
-    for (let i = 0; i < n; i++) d[i] = dirtAt(lv, Math.max(first, Math.min(lastX, gx0 + i)));
-    const left = new Float32Array(n);
-    const right = new Float32Array(n);
-    for (let i = 0; i < n; i++) {
-      let m = -Infinity;
-      for (let k = Math.max(0, i - PIT); k <= i; k++) m = Math.max(m, d[k]);
-      left[i] = m;
-      m = -Infinity;
-      for (let k = i; k <= Math.min(n - 1, i + PIT); k++) m = Math.max(m, d[k]);
-      right[i] = m;
-    }
+    const first = vd[0][0];
+    const lastX = vd[vd.length - 1][0];
+    const at = (x: number) => dirtAt(lv, Math.max(first, Math.min(lastX, x)), vd);
+    const pits = pitsOf(lv).map(([a, b]) => [a, b, at(a - 0.05), at(b + 0.05)] as const);
+    /** The dirt with the pits bridged straight across from edge to edge. */
+    const bridged = (x: number) => {
+      for (const [a, b, ha, hb] of pits) if (x >= a - 0.05 && x <= b + 0.05) return ha + ((x - a) / Math.max(0.1, b - a)) * (hb - ha);
+      return at(x);
+    };
     rim = new Float32Array(n);
-    for (let i = 0; i < n; i++) rim[i] = Math.min(left[i], right[i]);
     low = new Float32Array(n);
-    for (let i = 0; i < n; i++) low[i] = Math.min(d[Math.max(0, i - 1)], d[i], d[Math.min(n - 1, i + 1)]);
+    for (let i = 0; i < n; i++) {
+      const x = gx0 + i;
+      let hi = -Infinity;
+      let lo = Infinity;
+      for (let q = -4; q <= 4; q++) {
+        hi = Math.max(hi, bridged(x + q * 0.125));
+        lo = Math.min(lo, at(x + q * 0.25));
+      }
+      rim[i] = hi;
+      low[i] = lo;
+    }
     wide = new Float32Array(n);
     for (let i = 0; i < n; i++) {
       let sum = 0;
@@ -520,8 +610,10 @@ export async function mountDF(el: HTMLElement, host: Host, finishWord: string): 
     // in front the verge sits a little under the trail (pits included) so its earth face and the pits show; behind,
     // the meadow meets the trail's edge, bridging the pits
     const near = back ? sample(rim, x) + 0.04 : sample(low, x) - 0.55;
-    // the verge in front never climbs towards the camera (it would hide the trail); it only falls away
-    const far = back ? sample(wide, x) - 0.3 : Math.min(sample(wide, x) - 0.3, near);
+    // the verge in front never climbs above the trail towards the camera (it would hide it); by a pit it dips with
+    // the pit and comes back up to the pit's edges further out (it used to stay down: a canyon as deep as the pit cut
+    // right across the field towards the camera, a wall of grass when the camera dropped into it)
+    const far = back ? sample(wide, x) - 0.3 : Math.min(sample(wide, x) - 0.3, sample(rim, x) - 0.55);
     return near + (far - near) * e;
   };
 
@@ -540,6 +632,7 @@ export async function mountDF(el: HTMLElement, host: Host, finishWord: string): 
     const rand = rng(hashStr(lv.id));
     const x0 = -20;
     const x1 = lv.finish + 30;
+    vd = wheelDirt(lv);
     buildGround(x0 - 60, x1 + 60);
     const shadows = host.tier > 0;
     const lite = host.tier === 0;
@@ -553,7 +646,7 @@ export async function mountDF(el: HTMLElement, host: Host, finishWord: string): 
 
     // the trail: a slab following the dirt line; packed mud on top, layers of earth on its face
     {
-      const d = lv.dirt.slice();
+      const d = vd.slice();
       d.unshift([x0, d[0][1]]);
       d.push([x1, d[d.length - 1][1]]);
       const top = { pos: [] as number[], uv: [] as number[], col: [] as number[], idx: [] as number[] };
@@ -568,14 +661,20 @@ export async function mountDF(el: HTMLElement, host: Host, finishWord: string): 
       const white = new THREE.Color(1, 1, 1);
       const bands = [0, 0.45, 1.5, 3.4, 99];
       const bandCol = [new THREE.Color(L.dirt[0]), new THREE.Color(L.dirt[1]), new THREE.Color(L.dirt[2]), new THREE.Color(L.dirt[1]).lerp(new THREE.Color(L.dirt[2]), 0.5)];
+      // the top shares its points between neighbouring pieces, so curves (hills, bumps, tables) shade smoothly; only a
+      // real corner (a pit's wall, a step, the edge of a table) starts new points. One set of points per piece drew
+      // every half-metre piece flat, and the cartoon light steps turned that into stripes and teeth.
+      let prev: [number, number] | null = null;
+      const dir = (k: number) => Math.atan2(d[k][1] - d[k - 1][1], d[k][0] - d[k - 1][0]);
       for (let k = 1; k < d.length; k++) {
         const [ax, ay] = d[k - 1];
         const [bx, by] = d[k];
-        const t0 = v(top, ax, ay, ZF, ax / 3, ZF / 3, white);
+        const smooth = k > 1 && Math.abs(dir(k) - dir(k - 1)) < 0.6 && prev !== null;
+        const [t0, t3] = smooth && prev ? prev : [v(top, ax, ay, ZF, ax / 3, ZF / 3, white), v(top, ax, ay, ZB, ax / 3, ZB / 3, white)];
         const t1 = v(top, bx, by, ZF, bx / 3, ZF / 3, white);
         const t2 = v(top, bx, by, ZB, bx / 3, ZB / 3, white);
-        const t3 = v(top, ax, ay, ZB, ax / 3, ZB / 3, white);
         top.idx.push(t0, t3, t2, t0, t2, t1);
+        prev = [t1, t2];
         for (let bnd = 0; bnd < 4; bnd++) {
           const da = Math.min(bands[bnd + 1], ay - BOT);
           const db = Math.min(bands[bnd + 1], by - BOT);
@@ -654,8 +753,8 @@ export async function mountDF(el: HTMLElement, host: Host, finishWord: string): 
         const idx: number[] = [];
         const cc = new THREE.Color(L.dirt[1]);
         for (let x = x0; x < x1; x += 0.5) {
-          const h0 = dirtAt(lv, x);
-          const h1 = dirtAt(lv, x + 0.5);
+          const h0 = dirtAt(lv, x, vd);
+          const h1 = dirtAt(lv, x + 0.5, vd);
           const g0 = groundAt(x, ZF);
           const g1 = groundAt(x + 0.5, ZF);
           if (g0 - h0 < 0.05 && g1 - h1 < 0.05) continue;
