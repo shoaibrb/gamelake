@@ -48,6 +48,8 @@ export type ErStrings = {
     string
   >;
   needItem: string;
+  /** a lock tapped before something else has happened */
+  notYet: string;
   up: string;
   down: string;
   hatchTitle: string;
@@ -141,7 +143,7 @@ const en: ErStrings = {
           ngNotebook: "The guard's notebook: “He always wrote backwards. Where a key goes missing, he marks its hook.”",
           ngBezel: "A label on the monitor's frame: “CAM 2 faces the sculpture door.”",
           ngBoxShut: "The emergency box is sealed. It opens by itself when the alarm is reset.",
-          ngRiddle: "Torn from the night log: “The drawer that hid my ticket, the screens that watched me, the safe I wrote for, the boxes I emptied. The last figure of each, in the order I met them, turns the wheel.”",
+          ngRiddle: "Torn from the night log: “The drawer that hid my ticket, the screens that watched me, the safe I wrote for, the boxes I emptied. The last figure of each, in just this order, turns the wheel.”",
         },
         steps: [
           "Invite a friend: one of you in the gallery, one in the guard's office.",
@@ -285,6 +287,7 @@ const en: ErStrings = {
     item: "Something fits here",
   },
   needItem: "Pick an item from your bar below.",
+  notYet: "Not yet. Something else has to happen first.",
   up: "Up",
   down: "Down",
   hatchTitle: "The hatch",
@@ -655,7 +658,7 @@ const es: ErStrings = {
           ngNotebook: "La libreta del vigilante: «Siempre escribía al revés. Donde falta una llave, marca su gancho».",
           ngBezel: "Una etiqueta en el marco del monitor: «La CÁM 2 mira hacia la puerta de las esculturas».",
           ngBoxShut: "La caja de emergencia está sellada. Se abre sola cuando se reinicia la alarma.",
-          ngRiddle: "Arrancada del registro nocturno: «El cajón que escondió mi entrada, las pantallas que me vieron, la caja fuerte para la que escribí, las cajas que vacié. La última cifra de cada uno, en el orden en que los encontré, hace girar la rueda».",
+          ngRiddle: "Arrancada del registro nocturno: «El cajón que escondió mi entrada, las pantallas que me vieron, la caja fuerte para la que escribí, las cajas que vacié. La última cifra de cada uno, justo en este orden, hace girar la rueda».",
         },
         steps: [
           "Invita a alguien: uno en la galería, otro en la oficina del vigilante.",
@@ -800,6 +803,7 @@ const es: ErStrings = {
     item: "Aquí encaja algo",
   },
   needItem: "Elige un objeto de tu barra de abajo.",
+  notYet: "Todavía no. Antes tiene que pasar otra cosa.",
   up: "Arriba",
   down: "Abajo",
   hatchTitle: "La trampilla",
@@ -1171,7 +1175,7 @@ const pt: ErStrings = {
           ngNotebook: "O caderno do vigia: “Ele sempre escrevia ao contrário. Onde some uma chave, ele marca o gancho.”",
           ngBezel: "Uma etiqueta na moldura do monitor: “A CÂM 2 fica de frente para a porta das esculturas.”",
           ngBoxShut: "A caixa de emergência está lacrada. Ela abre sozinha quando o alarme é reiniciado.",
-          ngRiddle: "Arrancada do registro noturno: “A gaveta que escondeu meu ingresso, as telas que me viram, o cofre para o qual escrevi, as caixas que esvaziei. O último algarismo de cada um, na ordem em que os encontrei, gira a roda.”",
+          ngRiddle: "Arrancada do registro noturno: “A gaveta que escondeu meu ingresso, as telas que me viram, o cofre para o qual escrevi, as caixas que esvaziei. O último algarismo de cada um, exatamente nesta ordem, gira a roda.”",
         },
         steps: [
           "Convide alguém: um na galeria, outro na sala do vigia.",
@@ -1317,6 +1321,7 @@ const pt: ErStrings = {
     item: "Algo encaixa aqui",
   },
   needItem: "Escolha um item da sua barra abaixo.",
+  notYet: "Ainda não. Outra coisa precisa acontecer antes.",
   up: "Cima",
   down: "Baixo",
   hatchTitle: "A portinhola",
@@ -1689,7 +1694,7 @@ const tr: ErStrings = {
           ngNotebook: "Bekçinin defteri: “Hep tersten yazardı. Bir anahtar kaybolunca kancasına işaret koyar.”",
           ngBezel: "Monitörün çerçevesinde bir etiket: “KAM 2 heykel kapısına bakıyor.”",
           ngBoxShut: "Acil durum kutusu mühürlü. Alarm sıfırlanınca kendiliğinden açılır.",
-          ngRiddle: "Gece kaydından koparılmış: “Biletimi saklayan çekmece, beni izleyen ekranlar, yazı yazdığım kasa, boşalttığım kutular. Her birinin son rakamı, onlarla karşılaştığım sırayla, çarkı döndürür.”",
+          ngRiddle: "Gece kaydından koparılmış: “Biletimi saklayan çekmece, beni izleyen ekranlar, yazı yazdığım kasa, boşalttığım kutular. Her birinin son rakamı, tam bu sırayla, çarkı döndürür.”",
         },
         steps: [
           "Bir arkadaşını davet et: biriniz galeride, diğeriniz bekçi odasında.",
@@ -1833,6 +1838,7 @@ const tr: ErStrings = {
     item: "Buraya bir şey oturuyor",
   },
   needItem: "Alttaki çubuğundan bir eşya seç.",
+  notYet: "Henüz değil. Önce başka bir şey olmalı.",
   up: "Yukarı",
   down: "Aşağı",
   hatchTitle: "Kapakçık",
@@ -2203,7 +2209,7 @@ const fr: ErStrings = {
           ngNotebook: "Le carnet du gardien : « Il écrivait toujours à l'envers. Quand une clé disparaît, il marque son crochet. »",
           ngBezel: "Une étiquette sur le bord de l'écran : « La CAM 2 fait face à la porte des sculptures. »",
           ngBoxShut: "Le boîtier de secours est scellé. Il s'ouvre tout seul quand l'alarme est réarmée.",
-          ngRiddle: "Arrachée au registre de nuit : « Le tiroir qui cachait mon billet, les écrans qui m'ont vu, le coffre pour lequel j'ai écrit, les casiers que j'ai vidés. Le dernier chiffre de chacun, dans l'ordre où je les ai croisés, fait tourner la roue. »",
+          ngRiddle: "Arrachée au registre de nuit : « Le tiroir qui cachait mon billet, les écrans qui m'ont vu, le coffre pour lequel j'ai écrit, les casiers que j'ai vidés. Le dernier chiffre de chacun, exactement dans cet ordre, fait tourner la roue. »",
         },
         steps: [
           "Invite quelqu'un : l'un dans la galerie, l'autre dans le bureau du gardien.",
@@ -2352,6 +2358,7 @@ const fr: ErStrings = {
     item: "Quelque chose s'emboîte ici",
   },
   needItem: "Choisis un objet dans ta barre en bas.",
+  notYet: "Pas encore. Il faut d'abord qu'autre chose se passe.",
   up: "Haut",
   down: "Bas",
   hatchTitle: "La trappe",
@@ -2723,7 +2730,7 @@ const de: ErStrings = {
           ngNotebook: "Das Notizbuch des Wachmanns: „Er schrieb immer rückwärts. Fehlt ein Schlüssel, markiert er dessen Haken.“",
           ngBezel: "Ein Schild am Monitorrahmen: „KAM 2 zeigt zur Skulpturentür.“",
           ngBoxShut: "Der Notfallkasten ist versiegelt. Er öffnet sich von selbst, wenn der Alarm zurückgesetzt wird.",
-          ngRiddle: "Aus dem Nachtbuch gerissen: „Die Schublade, die mein Ticket versteckte, die Bildschirme, die mich sahen, der Safe, für den ich schrieb, die Fächer, die ich leerte. Die letzte Ziffer von jedem, in der Reihenfolge, in der ich ihnen begegnete, dreht das Rad.“",
+          ngRiddle: "Aus dem Nachtbuch gerissen: „Die Schublade, die mein Ticket versteckte, die Bildschirme, die mich sahen, der Safe, für den ich schrieb, die Fächer, die ich leerte. Die letzte Ziffer von jedem, genau in dieser Reihenfolge, dreht das Rad.“",
         },
         steps: [
           "Lade jemanden ein: einer in der Galerie, einer in der Wachstube.",
@@ -2872,6 +2879,7 @@ const de: ErStrings = {
     item: "Hier passt etwas hinein",
   },
   needItem: "Wähl einen Gegenstand aus deiner Leiste unten.",
+  notYet: "Noch nicht. Erst muss etwas anderes passieren.",
   up: "Oben",
   down: "Unten",
   hatchTitle: "Die Klappe",
@@ -3245,7 +3253,7 @@ const it: ErStrings = {
           ngNotebook: "Il taccuino del custode: «Scriveva sempre al contrario. Quando sparisce una chiave, segna il suo gancio.»",
           ngBezel: "Un'etichetta sulla cornice del monitor: «La CAM 2 guarda verso la porta delle sculture.»",
           ngBoxShut: "La cassetta d'emergenza è sigillata. Si apre da sola quando l'allarme viene resettato.",
-          ngRiddle: "Strappata dal registro notturno: «Il cassetto che nascose il mio biglietto, gli schermi che mi videro, la cassaforte per cui scrissi, le cassette che svuotai. L'ultima cifra di ognuno, nell'ordine in cui li incontrai, fa girare la ruota.»",
+          ngRiddle: "Strappata dal registro notturno: «Il cassetto che nascose il mio biglietto, gli schermi che mi videro, la cassaforte per cui scrissi, le cassette che svuotai. L'ultima cifra di ognuno, proprio in quest'ordine, fa girare la ruota.»",
         },
         steps: [
           "Invita qualcuno: uno nella galleria, l'altro nell'ufficio del custode.",
@@ -3390,6 +3398,7 @@ const it: ErStrings = {
     item: "Qui entra qualcosa",
   },
   needItem: "Scegli un oggetto dalla barra in basso.",
+  notYet: "Non ancora. Prima deve succedere qualcos'altro.",
   up: "Su",
   down: "Giù",
   hatchTitle: "Lo sportello",
@@ -3762,7 +3771,7 @@ const ko: ErStrings = {
           ngNotebook: "경비원의 수첩: “그놈은 늘 글씨를 거꾸로 썼다. 열쇠가 사라진 자리에는 그 고리에 표시를 남긴다.”",
           ngBezel: "모니터 테두리의 라벨: “CAM 2는 조각 전시실 문을 향함.”",
           ngBoxShut: "비상 상자가 봉인되어 있어요. 경보를 재설정하면 저절로 열려요.",
-          ngRiddle: "야간 일지에서 찢긴 쪽: “내 표를 숨긴 서랍, 나를 지켜본 화면들, 내가 노린 금고, 내가 비운 상자들. 내가 만난 순서대로 각각의 마지막 숫자가 바퀴를 돌린다.”",
+          ngRiddle: "야간 일지에서 찢긴 쪽: “내 표를 숨긴 서랍, 나를 지켜본 화면들, 내가 노린 금고, 내가 비운 상자들. 각각의 마지막 숫자를 바로 이 순서대로 놓으면 바퀴가 돌아간다.”",
         },
         steps: [
           "친구를 초대하세요: 한 명은 전시실, 한 명은 경비실이에요.",
@@ -3906,6 +3915,7 @@ const ko: ErStrings = {
     item: "여기에 뭔가 맞을 것 같아요",
   },
   needItem: "아래 아이템 바에서 아이템을 고르세요.",
+  notYet: "아직 안 돼요. 먼저 다른 일이 일어나야 해요.",
   up: "위",
   down: "아래",
   hatchTitle: "해치",
@@ -4276,7 +4286,7 @@ const ja: ErStrings = {
           ngNotebook: "警備員の手帳：「あいつはいつも逆さに書いた。鍵がなくなると、そのフックに印をつける」",
           ngBezel: "モニターの枠のラベル：「カメラ2は彫刻室のドアを向いている」",
           ngBoxShut: "非常用ボックスは封印されています。警報をリセットすると自動で開きます。",
-          ngRiddle: "夜間日誌から破られたページ：「私の入場券を隠した引き出し、私を見ていた画面、私が書いた金庫、私が空にした箱。それぞれの最後の数字を、出会った順に並べれば輪が回る」",
+          ngRiddle: "夜間日誌から破られたページ：「私の入場券を隠した引き出し、私を見ていた画面、私が書いた金庫、私が空にした箱。それぞれの最後の数字を、この順のとおりに並べれば輪が回る」",
         },
         steps: [
           "友だちを招待すると、ひとりはギャラリー、ひとりは警備員室に入ります。",
@@ -4421,6 +4431,7 @@ const ja: ErStrings = {
     item: "ここに何かがはまりそう",
   },
   needItem: "下のバーからアイテムを選んでください。",
+  notYet: "まだです。先に別のことが起きる必要があります。",
   up: "上",
   down: "下",
   hatchTitle: "受け渡し口",
@@ -4791,7 +4802,7 @@ const pl: ErStrings = {
           ngNotebook: "Notes strażnika: „Zawsze pisał od tyłu. Gdy znika klucz, zaznacza jego haczyk”.",
           ngBezel: "Naklejka na ramce monitora: „KAM 2 patrzy na drzwi do rzeźb”.",
           ngBoxShut: "Skrzynka awaryjna jest zaplombowana. Otworzy się sama po zresetowaniu alarmu.",
-          ngRiddle: "Wyrwana z dziennika nocnego: „Szuflada, która ukryła mój bilet, ekrany, które mnie widziały, sejf, dla którego pisałem, skrytki, które opróżniłem. Ostatnia cyfra każdego, w kolejności, w jakiej je spotkałem, obraca koło”.",
+          ngRiddle: "Wyrwana z dziennika nocnego: „Szuflada, która ukryła mój bilet, ekrany, które mnie widziały, sejf, dla którego pisałem, skrytki, które opróżniłem. Ostatnia cyfra każdego, dokładnie w tej kolejności, obraca koło”.",
         },
         steps: [
           "Zaproś kogoś: jedno w galerii, drugie w dyżurce strażnika.",
@@ -4935,6 +4946,7 @@ const pl: ErStrings = {
     item: "Tu coś pasuje",
   },
   needItem: "Wybierz przedmiot z paska na dole.",
+  notYet: "Jeszcze nie. Najpierw musi stać się coś innego.",
   up: "Góra",
   down: "Dół",
   hatchTitle: "Klapka",
@@ -5306,7 +5318,7 @@ const nl: ErStrings = {
           ngNotebook: "Het notitieboekje van de bewaker: ‘Hij schreef altijd achterstevoren. Als er een sleutel weg is, zet hij een teken bij het haakje.’",
           ngBezel: "Een label op de rand van het scherm: ‘CAM 2 kijkt naar de beeldendeur.’",
           ngBoxShut: "Het noodkastje is verzegeld. Het gaat vanzelf open als het alarm wordt gereset.",
-          ngRiddle: "Uit het nachtlogboek gescheurd: ‘De la die mijn kaartje verborg, de schermen die mij zagen, de kluis waarvoor ik schreef, de kluisjes die ik leeghaalde. Het laatste cijfer van elk, in de volgorde waarin ik ze tegenkwam, draait het wiel.’",
+          ngRiddle: "Uit het nachtlogboek gescheurd: ‘De la die mijn kaartje verborg, de schermen die mij zagen, de kluis waarvoor ik schreef, de kluisjes die ik leeghaalde. Het laatste cijfer van elk, precies in deze volgorde, draait het wiel.’",
         },
         steps: [
           "Nodig iemand uit: een in de galerij, een in de bewakerskamer.",
@@ -5453,6 +5465,7 @@ const nl: ErStrings = {
     item: "Hier past iets in",
   },
   needItem: "Kies een voorwerp uit je balk onderaan.",
+  notYet: "Nog niet. Eerst moet er iets anders gebeuren.",
   up: "Omhoog",
   down: "Omlaag",
   hatchTitle: "Het luikje",
@@ -5825,7 +5838,7 @@ const sv: ErStrings = {
           ngNotebook: "Vaktens anteckningsbok: ”Han skrev alltid baklänges. När en nyckel saknas märker han dess krok.”",
           ngBezel: "En etikett på skärmens ram: ”KAM 2 är riktad mot skulpturdörren.”",
           ngBoxShut: "Nödskåpet är plomberat. Det öppnas av sig självt när larmet återställs.",
-          ngRiddle: "Utriven ur nattloggen: ”Lådan som gömde min biljett, skärmarna som såg mig, kassaskåpet jag skrev för, facken jag tömde. Den sista siffran i varje, i den ordning jag mötte dem, vrider ratten.”",
+          ngRiddle: "Utriven ur nattloggen: ”Lådan som gömde min biljett, skärmarna som såg mig, kassaskåpet jag skrev för, facken jag tömde. Den sista siffran i varje, precis i den här ordningen, vrider ratten.”",
         },
         steps: [
           "Bjud in någon: en i galleriet, en i vaktens kontor.",
@@ -5969,6 +5982,7 @@ const sv: ErStrings = {
     item: "Något passar här",
   },
   needItem: "Välj en sak i raden längst ner.",
+  notYet: "Inte än. Något annat måste hända först.",
   up: "Upp",
   down: "Ner",
   hatchTitle: "Luckan",

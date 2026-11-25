@@ -467,6 +467,8 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
     if (sp.exit) return setSheet({ k: "final" });
     if (sp.lock) {
       const l = lockOf(sp.lock);
+      // the table ignores a lock whose turn hasn't come (its needs unset): say so here instead of opening a pad that answers nothing
+      if (st && !ready(st, l)) return flash(x.notYet, "info");
       if (l.kind === "item") {
         if (!held) return flash(x.needItem, "info");
         send({ k: "use", i: held, on: l.id });

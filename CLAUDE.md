@@ -3467,6 +3467,12 @@ and scrolls itself, and the frame's own row is hidden (`.look > :first-child`, l
 narrow and off-centre, with the frame's row and a second exit button over the game's bar. Page guide FAQ "Can I play … alone?" (12 locales).
 Phones (≤620 px, 21 Nov 2026: 21 of 23 phone visits quit) show Play online and Play solo side by side right under the case name
 (`.plays`, CSS `order` on `.folderBody`); the story and steps follow.
+"Unsolvable" (25 Nov 2026, Shoaib's players): a lock tapped before its `needs` are set opened a pad and the table ignored the
+code in silence; `tapSpot` now says `x.notYet` (12 locales) instead. The night-log riddle no longer says "in the order I met them".
+Still wrong in the ART (listed in the project doc gamelake-escape-room-case4): no UV footprints in `g_rose_uv` (ngPlinth can't be
+read), smeared UV renders, a mirrored safe code where 2 and 5 read alike, unreadable CCTV feeds, overlapping gallery spots.
+`/home/claude/tools/er/casecheck.mts <repo> [case]` plays every case through the engine as the page lets people tap (reachable
+spots, seats, hatch, combos, clue layers, wrong codes answered); `/home/claude/tests/er/notyet.py pc|ph` checks the message.
 Case files card (18 Nov 2026, Shoaib picked A of three on the canvas https://claude.ai/artifact/G9JyTuL8ychESnPfKZVfrK): ONE case open
 (`picked`, opening on the first case this browser hasn't solved) with a shelf of cover tiles under it (`.shelf`/`.tile`, ✓ and stars
 for solved ones, scrolls sideways), so more cases never make the page taller; phones drop the steps list and show a 16:9 picture.
