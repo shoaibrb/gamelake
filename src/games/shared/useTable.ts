@@ -6,6 +6,7 @@ import { visitAct } from "@/lib/visit";
 import type { Locale } from "@/lib/i18n";
 import {
   hostOf,
+  isTableGame as isTableGameId,
   soloTable,
   validCode,
   WAIT_FOR_PLAYER_S,
@@ -112,6 +113,12 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
   const retryTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const waitTimer = useRef<ReturnType<typeof setInterval> | null>(null);
   const quick = useRef(false);
+  /**
+   * The table this page is at, for the admin's player log (src/lib/visit.ts acts): when we made it (invites only),
+   * whether we came by its link or code (and have sat down yet), how many other people we have seen at it, and
+   * whether its socket has ever opened.
+   */
+  const trail = useRef<{ code: string; made: number; joining: boolean; sat: boolean; seen: number; opened: boolean } | null>(null);
   /** Our own new table is being made (Play a friend): the card says so instead of "looking for a player". */
   const [making, setMaking] = useState(false);
   const cb = useRef({ onNoOpponent, onEmote, onReply, onLive });
@@ -131,6 +138,13 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
     setWaitLeft(null);
   }, []);
 
+  /** Leaving our own invite table before anyone came: say how long we waited (once per table). */
+  const noteGaveUp = useCallback(() => {
+    const tr = trail.current;
+    if (tr && tr.made && !tr.seen) visitAct("gaveup", game, tr.code, String(Math.max(0, Math.round((Date.now() - tr.made) / 1000))));
+    trail.current = null;
+  }, [game]);
+
   const close = useCallback(() => {
     wanted.current = false;
     if (retryTimer.current) clearTimeout(retryTimer.current);
@@ -147,6 +161,7 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
   }, []);
 
   const reset = useCallback(() => {
+    noteGaveUp();
     close();
     stopWaitTimer();
     setWaitedOut(false);
@@ -164,7 +179,7 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
       u.searchParams.delete("table");
       window.history.replaceState(null, "", u.toString());
     }
-  }, [close, stopWaitTimer]);
+  }, [close, noteGaveUp, stopWaitTimer]);
 
   const connect = useCallback(
     (c: string) => {
@@ -180,6 +195,7 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
       ws.current = s;
       let ping: ReturnType<typeof setInterval> | null = null;
       s.onopen = () => {
+        if (trail.current?.code === c) trail.current.opened = true;
         retries.current = 0;
         setConnected(true);
         ping = setInterval(() => s.readyState === WebSocket.OPEN && s.send("ping"), 25000);
@@ -197,6 +213,18 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
           return;
         }
         if (m.t === "state") {
+          const tr = trail.current;
+          if (tr && tr.code === c) {
+            // we got in from a link or code: the friend sat down
+            if (tr.joining && !tr.sat) {
+              tr.sat = true;
+              visitAct("join", game, c);
+            }
+            // someone else sat down at our invite table: how long after we made it
+            const people = m.view.seats.filter((x, i) => x && !x.bot && i !== m.view.you).length;
+            if (tr.made && people > tr.seen) visitAct("friend", game, c, String(Math.max(0, Math.round((Date.now() - tr.made) / 1000))));
+            tr.seen = Math.max(tr.seen, people);
+          }
           skew.current = Date.now() - m.view.now;
           viewRef.current = m.view;
           setView(m.view);
@@ -225,6 +253,9 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
           };
           window.dispatchEvent(new CustomEvent<TableNote>("gl-table-note", { detail: note }));
         } else if (m.t === "error") {
+          if (trail.current?.code === c && trail.current.joining && !trail.current.sat) {
+            visitAct("jfail", game, c, m.error === "full" || m.error === "started" || m.error === "self" ? m.error : "gone");
+          }
           wanted.current = false;
           setProblem(m.error === "full" || m.error === "started" || m.error === "self" ? m.error : "gone");
           reset();
@@ -232,6 +263,12 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
       };
       s.onclose = (e) => {
         if (ping) clearInterval(ping);
+        // a friend's link whose table we couldn't even connect to (said once; the page keeps trying)
+        const tr = trail.current;
+        if (tr && tr.code === c && tr.joining && !tr.opened && !tr.sat && e.code !== 1000 && e.code < 4000) {
+          tr.opened = true;
+          visitAct("jfail", game, c, "socket");
+        }
         // 4003: the seat moved to another tab or device; this page stops trying to get it back
         if (e.code === 4003 && ws.current === s) wanted.current = false;
         if (ws.current !== s || !wanted.current || e.code === 1000 || e.code >= 4000) return;
@@ -257,12 +294,14 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
         quick.current = path === "match";
         // a table for one (Escape Room solo) invites nobody
         const alone = path === "new" && soloTable(game, true, options);
-        if (!alone) visitAct(path === "match" ? "quick" : "invite", game);
+        if (!alone) visitAct(path === "match" ? "quick" : "invite", game, r.code);
+        noteGaveUp();
+        trail.current = { code: r.code, made: path === "new" && !alone ? Date.now() : 0, joining: false, sat: true, seen: 0, opened: false };
         connect(r.code);
         if (path === "new" && !alone) {
           const ask = takeRematch(game);
           if (ask) {
-            visitAct("rematch", game);
+            visitAct("rematch", game, r.code);
             setAsked(ask.names.map((name, i) => ({ name, hat: ask.hats?.[i] ?? "" })));
             void rt("ping", { kind: "rematch", code: r.code, to: ask.to, many: ask.to.length > 1 }).catch(() => setAsked(null));
           }
@@ -314,7 +353,7 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
         setPhase("idle");
       }
     },
-    [connect, game, locale, reset, stopWaitTimer],
+    [connect, game, locale, noteGaveUp, reset, stopWaitTimer],
   );
 
   const quickMatch = useCallback((realOnly = false) => sitDown("match", undefined, undefined, realOnly), [sitDown]);
@@ -336,11 +375,17 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
       if (!validCode(c)) return false;
       setProblem(null);
       setPhase("joining");
+      const by = new URL(window.location.href).searchParams.get("table") === c ? "link" : "code";
+      let said = false;
       try {
         const info = await fetch(`/rt/info/${c}`, { cache: "no-store" }).then(
           (r) => r.json() as Promise<{ ok: boolean; closed?: boolean; game?: string; host?: string | null; options?: TableOptions }>,
         );
         if (!info.ok) {
+          const g = info.game && isTableGameId(info.game) ? info.game : game;
+          visitAct("open", g, c, by);
+          visitAct("jfail", g, c, info.closed ? "closed" : "gone");
+          said = true;
           setProblem("gone");
           reset();
           // an invite for this game that has closed since it was sent: the card names who sent it
@@ -357,9 +402,12 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
           return false;
         }
         setJoinOptions(info.options && typeof info.options === "object" ? info.options : null);
+        visitAct("open", game, c, by);
+        said = true;
         await ensureSession();
         quick.current = false;
-        visitAct("join", game);
+        noteGaveUp();
+        trail.current = { code: c, made: 0, joining: true, sat: false, seen: 0, opened: false };
         connect(c);
         // a typed code: keep it in the address too, so a refresh comes back to the same table
         const u = new URL(window.location.href);
@@ -369,12 +417,15 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
         }
         return true;
       } catch {
+        // the table server didn't answer (or this device couldn't get a session): our side
+        if (!said) visitAct("open", game, c, by);
+        visitAct("jfail", game, c, "unavailable");
         setProblem("unavailable");
         setPhase("idle");
         return false;
       }
     },
-    [connect, game, reset],
+    [connect, game, noteGaveUp, reset],
   );
 
   /**
@@ -387,7 +438,9 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
     try {
       const r = await rt<{ code: string }>("room", { game, locale });
       quick.current = true;
-      visitAct("quick", game);
+      visitAct("quick", game, r.code);
+      noteGaveUp();
+      trail.current = { code: r.code, made: 0, joining: false, sat: true, seen: 0, opened: false };
       connect(r.code);
       return true;
     } catch {
@@ -395,7 +448,7 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
       setPhase("idle");
       return false;
     }
-  }, [connect, game, locale]);
+  }, [connect, game, locale, noteGaveUp]);
 
   const send = useCallback((m: ClientMsg) => {
     const s = ws.current;
@@ -404,14 +457,17 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
 
   // leave politely when the page goes away
   useEffect(() => {
-    const bye = () => close();
+    const bye = () => {
+      noteGaveUp();
+      close();
+    };
     window.addEventListener("pagehide", bye);
     return () => {
       window.removeEventListener("pagehide", bye);
       close();
       if (waitTimer.current) clearInterval(waitTimer.current);
     };
-  }, [close]);
+  }, [close, noteGaveUp]);
 
   // back on the page (a phone woke up, or the host came back from sending the link): reconnect now, not after the back-off
   useEffect(() => {

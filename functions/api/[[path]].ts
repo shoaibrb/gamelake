@@ -17,7 +17,7 @@ import { ANALYTICS_MIGRATIONS, ANALYTICS_SCHEMA, analytics, countryOf, migrateCo
 import { REWARDS, TITLE_ACH, cleanEquip, flairCode } from "../../src/lib/rewards";
 import { BUNDLES, MAX_IMAGE_CHARS, SPONSOR_SCHEMA, cleanDates, cleanHex, cleanLabel, cleanLink, deleteArt, isDay, isGameId, isSponsorId, parseImage, publicSponsors, randomId, readReportToken, readSponsors, reportToken, saveArt, serveArt, sponsorReport, writeSponsors, type Bundle, type Placement, type Sponsor } from "../../server/sponsors";
 import { CONTRIBUTION_KINDS, CONTRIBUTION_SCHEMA, CONTRIBUTION_STATUSES, deviceSummary } from "../../server/contributions";
-import { INSIGHTS_MIGRATIONS, INSIGHTS_SCHEMA, countFiltered, countryInsights, countryList, gameInsights, insights, people, person, recordVisit, sourceList } from "../../server/insights";
+import { INSIGHTS_MIGRATIONS, INSIGHTS_SCHEMA, countFiltered, countryInsights, countryList, gameInsights, groups, insights, invitesByGame, people, person, recordVisit, sourceList } from "../../server/insights";
 import { HEALTH_SCHEMA, healthRoutes, readSwitches, recordError } from "../../server/health";
 import { chatAppeal, moderationRoutes } from "../../server/moderation";
 import { mailRoutes } from "../../server/mail";
@@ -1640,6 +1640,8 @@ async function admin(db: D1Database, path: string, method: string, url: URL, req
     }
     if (path === "insights/countries") return json(await countryList(db, range));
     if (path === "insights/sources") return json(await sourceList(db, range));
+    if (path === "insights/invites") return json(await invitesByGame(db, range));
+    if (path === "insights/groups") return json(await groups(db, range));
     if (path === "insights/country") {
       const cc = (url.searchParams.get("cc") ?? "").toUpperCase();
       // the hidden country (content rule) has no page

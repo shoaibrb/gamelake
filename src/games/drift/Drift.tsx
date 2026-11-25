@@ -12,6 +12,7 @@ import type { Locale } from "@/lib/i18n";
 import { GameShell, type EndCard } from "../shared/GameShell";
 import { CozyBar, cozyEnd, cz, COZY, useBoxSize, useCozy } from "../shared/cozy/Cozy";
 import { MenuClose } from "../shared/MenuClose";
+import { peekPlayLink } from "../shared/playLink";
 import { addFontCss } from "../shared/fontLink";
 import { chrome } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
@@ -343,7 +344,7 @@ export function Drift({ locale }: { locale: Locale }) {
     if (code) {
       beginRef.current("online");
       void table.join(code.toUpperCase());
-    }
+    } else if (peekPlayLink()) beginRef.current("online"); // Together's Invite / Quick match: the online card takes it from here
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -419,7 +420,7 @@ export function Drift({ locale }: { locale: Locale }) {
       /* private mode */
     }
     // a ?table= link opens online play (set up by the effect above); otherwise a race against Hops
-    if (!new URLSearchParams(window.location.search).get("table")) begin("medium");
+    if (!new URLSearchParams(window.location.search).get("table") && !peekPlayLink()) begin("medium");
     else if (!gg.T) gg.T = buildTrack(CIRCUITS[gg.circuit]);
     let off = false;
     // the model car loads before the first scene, so the grid is built with it (the code-built cars only if it fails)

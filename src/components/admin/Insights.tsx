@@ -4,7 +4,7 @@
  * Admin Insights: Overview, Games, Players and returns, and one person's activity (server/insights.ts).
  * Only real people count: someone touched the page, not a data-centre network, not staff or test browsers.
  */
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { api } from "@/lib/account";
 import { categoryNames, games } from "@/lib/games";
 import { coverUrl, type Category } from "@/lib/gameCovers";
@@ -15,6 +15,7 @@ import { useCan } from "./exportAccess";
 import { CHANNELS, CHANNEL_COLOR, classify, pageName, sourceName, type Channel } from "./sources";
 import s from "./insights.module.css";
 import { DrawerBack } from "./DrawerBack";
+import { GroupsView, InviteHealth, PlayerLog, type Act, type Other } from "./Invites";
 
 export type N = number | null;
 type GameRow = { game: string; opened: N; started: N; finished: N; quit: N; left: N; again: N; active: N; q1: N; q5: N; qlong: N };
@@ -861,6 +862,7 @@ export function PeopleInsights({ range, openWho, country, setCountry, openCountr
   const [shown, setShown] = useState(25);
   const [list, setList] = useState<PersonRow[] | null>(null);
   const [who, setWho] = useState<string | null>(openWho ?? null);
+  const [tab, setTab] = useState<"all" | "groups">("all");
   useEffect(() => {
     let live = true;
     const t = setTimeout(() => {
@@ -985,6 +987,8 @@ export function PeopleInsights({ range, openWho, country, setCountry, openCountr
         </section>
       </div>
 
+      <InviteHealth range={range} />
+
       <section className={`${s.card} ${s.tableBox}`} style={{ padding: 20 }} aria-label="Who leaves fast">
         <h2>Who leaves fast</h2>
         <LeaveSummary byLang={d?.byLang} byCountry={d?.byCountry} langName={(k) => LANG_NAME[k] ?? k} />
@@ -1010,12 +1014,25 @@ export function PeopleInsights({ range, openWho, country, setCountry, openCountr
               </button>
             )}
           </h2>
-          <input className={s.search} type="search" value={q} onChange={(e) => (setQ(e.target.value), setShown(25))} placeholder="Find an account by name" aria-label="Find an account" />
+          <div className={s.top} style={{ gap: 8 }}>
+            <div className={s.segPair} role="group" aria-label="Show">
+              <button type="button" aria-pressed={tab === "all"} onClick={() => setTab("all")}>
+                Everyone
+              </button>
+              <button type="button" aria-pressed={tab === "groups"} onClick={() => setTab("groups")}>
+                Groups
+              </button>
+            </div>
+            {tab === "all" && (
+              <input className={s.search} type="search" value={q} onChange={(e) => (setQ(e.target.value), setShown(25))} placeholder="Find an account by name" aria-label="Find an account" />
+            )}
+          </div>
         </div>
-        <p className={s.muted} style={{ marginBottom: 12 }}>
+        {tab === "groups" && <GroupsView range={range} open={setWho} />}
+        <p className={s.muted} style={{ marginBottom: 12 }} hidden={tab !== "all"}>
           Most recent first. Accounts show their name; everyone else is an anonymous browser with a short code.
         </p>
-        <div style={{ overflowX: "auto" }}>
+        <div style={{ overflowX: "auto" }} hidden={tab !== "all"}>
           <table className={s.people}>
             <thead>
               <tr>
@@ -1075,15 +1092,22 @@ type PersonData = {
   user: { id: string; name: string; username: string | null; level: number; country: string | null; created_at: number; seen_at: number } | null;
   visits: { sid: string; day: string; started_at: number; last_at: number; active_s: number; views: number; country: string; device: string; os: string; locale: string; source: string; landing?: string }[];
   rounds: { sid: string; seq: number; game: string; mode: string; opened: number; started: number; result: string; again: number; active_s: number; at: number }[];
-  acts: { sid: string; at: number; kind: string; game: string }[];
+  acts: Act[];
+  /** Other people's acts at the same online tables. */
+  others?: Other[];
 };
 
-const ACT_LABEL: Record<string, string> = { share: "shared", invite: "invited a friend", join: "joined a friend's table", quick: "quick match", rematch: "asked for a rematch" };
-
-export function PersonDrawer({ who, onClose }: { who: string; onClose: () => void }) {
+export function PersonDrawer({ who: first, onClose }: { who: string; onClose: () => void }) {
+  // a name under "Played with" opens that person's log in the same drawer
+  const [who, setWho] = useState(first);
   const [p, setP] = useState<PersonData | null>(null);
   const [err, setErr] = useState(false);
+  const box = useRef<HTMLElement>(null);
+  useEffect(() => setWho(first), [first]);
   useEffect(() => {
+    setP(null);
+    setErr(false);
+    box.current?.scrollTo?.({ top: 0 });
     api<PersonData>(`admin/person?who=${encodeURIComponent(who)}`)
       .then(setP)
       .catch(() => setErr(true));
@@ -1101,7 +1125,7 @@ export function PersonDrawer({ who, onClose }: { who: string; onClose: () => voi
 
   return (
     <div className={s.scrim} onClick={onClose}>
-      <aside className={s.drawer} onClick={(e) => e.stopPropagation()} aria-label="Player activity">
+      <aside ref={box} className={s.drawer} onClick={(e) => e.stopPropagation()} aria-label="Player activity">
         <DrawerBack onClose={onClose} title={p ? title : undefined} />
         <button type="button" className={s.close} onClick={onClose} aria-label="Close">
           ✕
@@ -1147,40 +1171,7 @@ export function PersonDrawer({ who, onClose }: { who: string; onClose: () => voi
                 <p className={s.muted}>{fav.slice(0, 5).map(([g, n]) => `${gameName(g)} (${n})`).join(" · ")}</p>
               </>
             )}
-            <h3>Visits</h3>
-            {p.visits.map((v) => {
-              const rs = p.rounds.filter((r) => r.sid === v.sid).sort((a, b) => a.seq - b.seq);
-              const as = p.acts.filter((a) => a.sid === v.sid);
-              return (
-                <div key={v.sid} className={s.visit}>
-                  <div className={s.top}>
-                    <strong>{new Date(v.started_at * 1000).toLocaleString("en", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</strong>
-                    <span className={s.muted}>
-                      {dur(v.active_s)} active · {v.views} {v.views === 1 ? "page" : "pages"} · from {sourceName(v.source)}
-                      {v.landing ? ` to ${pageName(v.landing)}` : ""}
-                    </span>
-                  </div>
-                  {(rs.length > 0 || as.length > 0) && (
-                    <ul>
-                      {rs.map((r) => (
-                        <li key={r.seq}>
-                          {gameName(r.game)}
-                          {r.mode ? ` (${r.mode})` : ""}: {!r.started ? "opened, didn't play" : r.result === "finish" ? "finished" : "quit"}
-                          {r.again ? ", played again" : ""}
-                          {r.started ? ` · ${dur(r.active_s)}` : ""}
-                        </li>
-                      ))}
-                      {as.map((a, i) => (
-                        <li key={`a${i}`}>
-                          {ACT_LABEL[a.kind] ?? a.kind}
-                          {a.game ? ` (${gameName(a.game)})` : ""}
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-              );
-            })}
+            <PlayerLog me={title} visits={p.visits} rounds={p.rounds} acts={p.acts} others={p.others ?? []} open={setWho} />
             {!p.visits.length && <p className={s.muted}>No visits recorded for this player since tracking started.</p>}
           </>
         )}

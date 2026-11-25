@@ -18,6 +18,10 @@ export const INSIGHTS_MIGRATIONS = [
   `ALTER TABLE visits ADD COLUMN landing TEXT NOT NULL DEFAULT ''`,
   `ALTER TABLE rounds ADD COLUMN taps INTEGER NOT NULL DEFAULT 0`,
   `ALTER TABLE rounds ADD COLUMN menu INTEGER NOT NULL DEFAULT 0`,
+  // the online table an act was about (share, invite, open, join, jfail, friend, gaveup, quick, rematch) and a detail
+  `ALTER TABLE visit_acts ADD COLUMN code TEXT NOT NULL DEFAULT ''`,
+  `ALTER TABLE visit_acts ADD COLUMN info TEXT NOT NULL DEFAULT ''`,
+  `CREATE INDEX IF NOT EXISTS visit_acts_code ON visit_acts (code) WHERE code <> ''`,
 ];
 
 export const INSIGHTS_SCHEMA = [
@@ -55,7 +59,10 @@ const now = () => Math.floor(Date.now() / 1000);
 const dayOf = (t: number) => new Date(t * 1000).toISOString().slice(0, 10);
 const hex = (x: unknown, n: number) => (typeof x === "string" && new RegExp(`^[0-9a-f]{${n}}$`).test(x) ? x : null);
 const isId = (x: unknown): x is string => typeof x === "string" && /^[a-z0-9]{2,24}$/.test(x);
-const ACT_KINDS = new Set(["share", "invite", "join", "quick", "rematch"]);
+const ACT_KINDS = new Set(["share", "invite", "open", "join", "jfail", "friend", "gaveup", "quick", "rematch"]);
+/** A table code (validCode in tableProtocol.ts). */
+const isCode = (x: unknown): x is string => typeof x === "string" && /^[A-HJ-NP-Z2-9]{6}$/.test(x);
+const isInfo = (x: unknown): x is string => typeof x === "string" && /^[a-z0-9]{1,16}$/.test(x);
 const SPONSOR_ACTS = new Set(["sv", "sc", "sr", "sw"]);
 /** Site notifications shown / closed / button tapped, game = "n<id>" (server/notices.ts). */
 const NOTICE_ACTS = new Set(["nv", "nc", "nt"]);
@@ -84,7 +91,7 @@ export async function countFiltered(db: D1Database, kind: string) {
 type VisitBody = {
   sid?: string; c?: number; uid?: string; h?: number; staff?: number; src?: string; lp?: string; loc?: string; views?: number; act?: number;
   plays?: { seq: number; g: string; m: string; op: number; st: number; r: string; ag: number; act: number; at: number; tp?: number; mn?: number }[];
-  acts?: { k: string; g: string }[];
+  acts?: { k: string; g: string; c?: string; i?: string; t?: number }[];
 };
 
 /**
@@ -168,7 +175,13 @@ export async function recordVisit(db: D1Database, req: Request, country: string,
       continue;
     }
     if (!ACT_KINDS.has(a?.k)) continue;
-    stmts.push(db.prepare("INSERT INTO visit_acts (sid, at, day, kind, game) VALUES (?, ?, ?, ?, ?)").bind(sid, t, dayOf(t), a.k, isId(a.g) ? a.g : ""));
+    // when it happened on the page (sent at once, but a batch can wait for the next report)
+    const at = Number.isFinite(Number(a.t)) ? Math.min(t, Math.max(t - 86400, Number(a.t) | 0)) : t;
+    stmts.push(
+      db
+        .prepare("INSERT INTO visit_acts (sid, at, day, kind, game, code, info) VALUES (?, ?, ?, ?, ?, ?, ?)")
+        .bind(sid, at, dayOf(at), a.k, isId(a.g) ? a.g : "", isCode(a.c) ? a.c : "", isInfo(a.i) ? a.i : ""),
+    );
   }
   await db.batch(stmts);
   if (Math.random() < 0.002) {
@@ -645,18 +658,230 @@ export async function person(db: D1Database, who: string) {
       .bind(m[2])
       .all<{ sid: string; day: string; started_at: number; last_at: number; active_s: number; views: number; country: string; device: string; os: string; locale: string; source: string; landing: string; uid: string | null }>()
   ).results ?? [];
-  if (!visits.length) return { who, visits: [], rounds: [], acts: [], user: null };
+  if (!visits.length) return { who, visits: [], rounds: [], acts: [], others: [], user: null };
   const sids = visits.map((v) => v.sid);
   const marks = sids.map(() => "?").join(",");
   const [rounds, acts] = await Promise.all([
     db.prepare(`SELECT sid, seq, day, game, mode, opened, started, result, again, active_s, at FROM rounds WHERE sid IN (${marks}) ORDER BY at DESC LIMIT 500`).bind(...sids).all(),
-    db.prepare(`SELECT sid, at, kind, game FROM visit_acts WHERE sid IN (${marks}) ORDER BY at DESC LIMIT 200`).bind(...sids).all(),
+    db
+      .prepare(`SELECT sid, at, kind, game, code, info FROM visit_acts WHERE sid IN (${marks}) ORDER BY at DESC, rowid DESC LIMIT 400`)
+      .bind(...sids)
+      .all<{ sid: string; at: number; kind: string; game: string; code: string; info: string }>(),
   ]);
   const uid = visits.find((v) => v.uid)?.uid ?? null;
   const user = uid
     ? await db.prepare("SELECT id, name, username, level, country, created_at, seen_at FROM users WHERE id = ?").bind(uid).first()
     : null;
-  return { who, visits, rounds: rounds.results ?? [], acts: acts.results ?? [], user };
+  // everyone else at the same tables (who made it, opened its link, sat down or couldn't get in)
+  const codes = [...new Set((acts.results ?? []).map((a) => a.code).filter(Boolean))].slice(0, 80);
+  const others = codes.length ? await atTables(db, codes, new Set(sids)) : [];
+  return { who, visits, rounds: rounds.results ?? [], acts: acts.results ?? [], others, user };
+}
+
+type TableAct = { who: string; name: string | null; account: boolean; sid: string; at: number; kind: string; game: string; code: string; info: string };
+
+/** Acts at these tables by anyone, with who they were and their name (accounts and guest accounts). `skip` = visits to leave out. */
+async function atTables(db: D1Database, codes: string[], skip: Set<string>): Promise<TableAct[]> {
+  const rows =
+    (
+      await db
+        .prepare(
+          `SELECT ${WHO} AS who, v.uid, a.sid, a.at, a.kind, a.game, a.code, a.info FROM visit_acts a JOIN visits v ON v.sid = a.sid
+           WHERE a.code IN (${codes.map(() => "?").join(",")}) AND v.staff = 0 ORDER BY a.at, a.rowid LIMIT 2000`,
+        )
+        .bind(...codes)
+        .all<{ who: string; uid: string | null; sid: string; at: number; kind: string; game: string; code: string; info: string }>()
+    ).results ?? [];
+  const keep = rows.filter((r) => !skip.has(r.sid));
+  const names = await namesOf(db, keep.map((r) => r.uid));
+  return keep.map(({ uid, ...r }) => ({ ...r, name: uid ? (names.get(uid)?.name ?? null) : null, account: !!(uid && names.get(uid)?.account) }));
+}
+
+/** Names of these accounts (username for real accounts, the guest name otherwise). */
+async function namesOf(db: D1Database, uids: (string | null)[]) {
+  const ids = [...new Set(uids.filter((x): x is string => !!x))];
+  const out = new Map<string, { name: string; account: boolean }>();
+  for (let i = 0; i < ids.length; i += 90) {
+    const part = ids.slice(i, i + 90);
+    const rs =
+      (await db.prepare(`SELECT id, name, username FROM users WHERE id IN (${part.map(() => "?").join(",")})`).bind(...part).all<{ id: string; name: string; username: string | null }>())
+        .results ?? [];
+    for (const r of rs) out.set(r.id, { name: r.username ?? r.name, account: !!r.username });
+  }
+  return out;
+}
+
+/** Why a join failed on our side (a bug or an outage); every other reason is theirs (full, started, closed, own account). */
+export const OUR_FAIL = new Set(["unavailable", "socket"]);
+
+/**
+ * Invites per game (Admin › Players and returns): tables made for friends and what happened to each, from the codes the pages
+ * send since 25 Nov 2026. A table counts as opened when someone else opened its link or typed its code, sat down when they got
+ * a seat, played when they started a round of that game afterwards in the same visit.
+ */
+export async function invitesByGame(db: D1Database, range: number) {
+  const { since } = sinceOf(range);
+  const made =
+    (
+      await db
+        .prepare(
+          `SELECT a.game, a.code, ${WHO} AS who FROM visit_acts a JOIN visits v ON v.sid = a.sid
+           WHERE ${REAL} AND a.day >= ? AND a.kind = 'invite' AND a.code <> '' GROUP BY a.code`,
+        )
+        .bind(since)
+        .all<{ game: string; code: string; who: string }>()
+    ).results ?? [];
+  type Row = { game: string; invites: number; opened: number; sat: number; played: number; ours: number; fails: Record<string, number>; never: number };
+  const games = new Map<string, Row>();
+  if (!made.length) return { range, games: [] as Row[] };
+  const byCode = new Map(made.map((m) => [m.code, m]));
+  const rows: { code: string; who: string; sid: string; at: number; kind: string; info: string; game: string }[] = [];
+  const codes = made.map((m) => m.code);
+  for (let i = 0; i < codes.length; i += 90) {
+    const part = codes.slice(i, i + 90);
+    rows.push(
+      ...((
+        await db
+          .prepare(
+            `SELECT a.code, ${WHO} AS who, a.sid, a.at, a.kind, a.info, a.game FROM visit_acts a JOIN visits v ON v.sid = a.sid
+             WHERE a.code IN (${part.map(() => "?").join(",")}) AND a.kind IN ('open', 'join', 'jfail') AND v.staff = 0`,
+          )
+          .bind(...part)
+          .all<{ code: string; who: string; sid: string; at: number; kind: string; info: string; game: string }>()
+      ).results ?? []),
+    );
+  }
+  // played: a round of that game started in the same visit after sitting down
+  const sat = rows.filter((r) => r.kind === "join");
+  const played = new Set<string>();
+  for (let i = 0; i < sat.length; i += 60) {
+    const part = sat.slice(i, i + 60);
+    const hits =
+      (
+        await db
+          .prepare(
+            `SELECT DISTINCT j.code FROM (${part.map(() => "SELECT ? AS code, ? AS sid, ? AS at, ? AS game").join(" UNION ALL ")}) j
+             JOIN rounds r ON r.sid = j.sid AND r.game = j.game AND r.started = 1 AND r.at >= j.at - 60`,
+          )
+          .bind(...part.flatMap((r) => [r.code, r.sid, r.at, r.game]))
+          .all<{ code: string }>()
+      ).results ?? [];
+    for (const h of hits) played.add(h.code);
+  }
+  const per = new Map<string, { opened: boolean; sat: boolean; fail: string | null }>();
+  for (const r of rows) {
+    const m = byCode.get(r.code);
+    if (!m || r.who === m.who) continue; // the host's own other tab or device doesn't count
+    const p = per.get(r.code) ?? { opened: false, sat: false, fail: null };
+    if (r.kind === "open") p.opened = true;
+    if (r.kind === "join") p.sat = p.opened = true;
+    if (r.kind === "jfail") p.fail = r.info || "error";
+    per.set(r.code, p);
+  }
+  for (const m of made) {
+    const g = games.get(m.game) ?? { game: m.game, invites: 0, opened: 0, sat: 0, played: 0, ours: 0, fails: {}, never: 0 };
+    const p = per.get(m.code);
+    g.invites++;
+    if (!p?.opened) g.never++;
+    if (p?.opened) g.opened++;
+    if (p?.sat) g.sat++;
+    if (p?.sat && played.has(m.code)) g.played++;
+    if (p && !p.sat && p.fail) {
+      g.fails[p.fail] = (g.fails[p.fail] ?? 0) + 1;
+      if (OUR_FAIL.has(p.fail)) g.ours++;
+    }
+    games.set(m.game, g);
+  }
+  return { range, games: [...games.values()].sort((a, b) => b.ours - a.ours || b.invites - a.invites) };
+}
+
+/**
+ * Who played with who (Admin › Players › Groups): people joined by the tables they shared since 25 Nov 2026. "invited" =
+ * the second person got in through the first one's table (link or code), "quick" = met in a quick match or a public room,
+ * "failed" / "opened" = the link reached them but they didn't sit down. Invites nobody else came to are `lonely`.
+ */
+export async function groups(db: D1Database, range: number) {
+  const { since } = sinceOf(range);
+  const rows =
+    (
+      await db
+        .prepare(
+          `SELECT ${WHO} AS who, v.uid, a.at, a.kind, a.game, a.code, a.info FROM visit_acts a JOIN visits v ON v.sid = a.sid
+           WHERE ${REAL} AND a.day >= ? AND a.code <> '' AND a.kind IN ('invite', 'quick', 'join', 'jfail', 'open') ORDER BY a.at LIMIT 20000`,
+        )
+        .bind(since)
+        .all<{ who: string; uid: string | null; at: number; kind: string; game: string; code: string; info: string }>()
+    ).results ?? [];
+  const names = await namesOf(db, rows.map((r) => r.uid));
+  const nameOf = new Map<string, { name: string | null; account: boolean }>();
+  for (const r of rows) if (!nameOf.has(r.who)) nameOf.set(r.who, { name: r.uid ? (names.get(r.uid)?.name ?? null) : null, account: !!(r.uid && names.get(r.uid)?.account) });
+  type Table = { code: string; game: string; host: string | null; quick: Set<string>; sat: Set<string>; failed: Set<string>; opened: Set<string>; at: number; last: number };
+  const tables = new Map<string, Table>();
+  for (const r of rows) {
+    const tb = tables.get(r.code) ?? { code: r.code, game: r.game, host: null, quick: new Set(), sat: new Set(), failed: new Set(), opened: new Set(), at: r.at, last: r.at };
+    tb.last = Math.max(tb.last, r.at);
+    if (r.kind === "invite") tb.host = r.who;
+    else if (r.kind === "quick") tb.quick.add(r.who);
+    else if (r.kind === "join") tb.sat.add(r.who);
+    else if (r.kind === "open") tb.opened.add(r.who);
+    else if (r.kind === "jfail") tb.failed.add(r.who);
+    tables.set(r.code, tb);
+  }
+  type Link = { from: string; to: string; game: string; code: string; at: number; kind: "invited" | "quick" | "failed" | "opened" };
+  const links: Link[] = [];
+  for (const tb of tables.values()) {
+    if (tb.host) {
+      const host = tb.host;
+      for (const p of tb.sat) if (p !== host) links.push({ from: host, to: p, game: tb.game, code: tb.code, at: tb.at, kind: "invited" });
+      for (const p of tb.failed) if (p !== host && !tb.sat.has(p)) links.push({ from: host, to: p, game: tb.game, code: tb.code, at: tb.at, kind: "failed" });
+      for (const p of tb.opened) if (p !== host && !tb.sat.has(p) && !tb.failed.has(p)) links.push({ from: host, to: p, game: tb.game, code: tb.code, at: tb.at, kind: "opened" });
+    } else {
+      const q = [...new Set([...tb.quick, ...tb.sat])];
+      for (let i = 1; i < q.length; i++) links.push({ from: q[0], to: q[i], game: tb.game, code: tb.code, at: tb.at, kind: "quick" });
+    }
+  }
+  // people linked by any of those tables form one group (union-find)
+  const parent = new Map<string, string>();
+  const find = (x: string): string => {
+    let r = x;
+    while (parent.has(r) && parent.get(r) !== r) r = parent.get(r) as string;
+    parent.set(x, r);
+    return r;
+  };
+  for (const l of links) {
+    const a = find(l.from);
+    const b = find(l.to);
+    if (a !== b) parent.set(b, a);
+  }
+  const byRoot = new Map<string, { members: Set<string>; links: Link[]; games: Map<string, number>; tables: Set<string>; last: number }>();
+  for (const l of links) {
+    const r = find(l.from);
+    const g = byRoot.get(r) ?? { members: new Set<string>(), links: [], games: new Map<string, number>(), tables: new Set<string>(), last: 0 };
+    g.members.add(l.from).add(l.to);
+    g.links.push(l);
+    g.games.set(l.game, (g.games.get(l.game) ?? 0) + 1);
+    g.tables.add(l.code);
+    g.last = Math.max(g.last, tables.get(l.code)?.last ?? l.at);
+    byRoot.set(r, g);
+  }
+  const person = (w: string) => ({ who: w, ...(nameOf.get(w) ?? { name: null, account: false }) });
+  const list = [...byRoot.values()]
+    .sort((a, b) => b.last - a.last)
+    .slice(0, 200)
+    .map((g) => ({
+      members: [...g.members].map(person),
+      links: g.links.map((l) => ({ ...l, from: person(l.from), to: person(l.to) })),
+      games: [...g.games.entries()].sort((a, b) => b[1] - a[1]).map(([game]) => game),
+      tables: g.tables.size,
+      last: g.last,
+    }));
+  const linked = new Set(links.map((l) => l.code));
+  const lonely = [...tables.values()]
+    .filter((tb) => tb.host && !linked.has(tb.code))
+    .sort((a, b) => b.last - a.last)
+    .slice(0, 200)
+    .map((tb) => ({ host: person(tb.host as string), game: tb.game, code: tb.code, at: tb.at }));
+  return { range, groups: list, lonely };
 }
 
 /** Every source over the period (Admin › Overview › All sources): people, players, returns, time and the pages they landed on. */

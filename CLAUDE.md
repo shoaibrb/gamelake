@@ -2980,6 +2980,28 @@ The older counters still run: `server/analytics.ts` (`/api/event` daily totals b
 `traffic`, salted daily/monthly visitor ids in `visitor_days`/`visitor_months`, `server/visitors.ts`), used by
 `/api/popular` (the admin's "Older counts" page was removed 17 Nov 2026). No cookies, no stored IPs anywhere.
 
+## Invite tracking and who played with who (25 Nov 2026)
+Shoaib approved the canvas "GameLake admin: better player logs and invite tracking" (https://claude.ai/artifact/QSH3WRd7AvmTy5ySE6rm8D):
+the old player log listed games, then "shared (X)" lines with no time or table, so a failed join looked like a friend who never came.
+- Acts carry the table's code (`visit_acts.code`, `info`; `t` = when on the page): `share` (i: sheet | copy, code when the link is a
+  /t/<code> or ?table= one), `invite` (made a table for friends), `open` (opened a table's link or typed its code; i: link | code),
+  `join` (SAT DOWN: recorded on the first table state, not on the attempt, since 25 Nov), `jfail` (i: unavailable | socket = OUR side,
+  full | started | closed | gone | self = theirs), `friend` (someone sat down at your invite; i: seconds after making it), `gaveup`
+  (left your invite with nobody come; i: seconds waited), `quick`, `rematch`. All sent from `useTable` (`trail` ref) and visit.ts.
+- Admin: the player drawer is a timeline (`PlayerLog` in src/components/admin/Invites.tsx): every table a card with its steps,
+  other people's acts at the same code (`others` from `person()` / `atTables`) and one outcome; "Played with" chips open that
+  person's log in the same drawer. Players › Groups (`groups()`: people linked by shared codes, union-find; invites nobody came
+  to listed apart). Players and returns › "Invites: where friends get lost" (`invitesByGame()`: invites → opened → sat → played,
+  why friends didn't get in, `OUR_FAIL`), with the last two-browser test per game from `src/data/inviteTests.json`.
+- Every online game must enter its online step from Together's `?play=invite|match` links (Online.tsx takes them). Own-frame games
+  that pick their screen themselves check `peekPlayLink()` too: Mini Golf, Drift Racing and Ragdoll Ruckus ignored the link until
+  25 Nov 2026 (the host landed on the course map / garage / title and never got a table).
+- Test: `/home/claude/tests/invite/run.py <base> games.json <out.json> [ids]` (games.json from `list.ts`: every TABLE_GAMES id with
+  its English page and default options): host opens `?play=invite`, friend opens `/t/<code>`, pass = friend seated and host sees two
+  people. Set `D1_FILE` to the local D1 sqlite so it clears the per-account new-table limit between games. Write the results into
+  src/data/inviteTests.json (`{at, games: {id: {ok, note}}}`) with `/home/claude/tests/invite/towrite.py`. Admin views:
+  `/home/claude/tests/admin/seed.py` + `shots.py` (owner `qaowner` via ADMIN_USERNAMES on pages dev, `gl_admin` cookie).
+
 ## Table chat and moderation (18 Nov 2026)
 Typed chat only at private tables (`s.invite`), only for accounts (`x-acct` from functions/rt) with 3 finished online games
 (`scores` mode online, `CHAT_MIN_GAMES`); quick-match tables keep the emotes only. Chat is 13+. Shoaib moderates alone, so the

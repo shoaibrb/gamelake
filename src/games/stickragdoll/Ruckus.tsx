@@ -14,6 +14,7 @@ import { finishVs, readTally } from "../shared/vs";
 import { useTableSize } from "../cards/useTableSize";
 import { useEmbed } from "../shared/EmbedContext";
 import { OnlineBar, OnlineOverlay } from "../shared/Online";
+import { peekPlayLink } from "../shared/playLink";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
@@ -394,7 +395,7 @@ export function Ruckus({ locale }: { locale: Locale }) {
     if (code) {
       begin("online");
       void table.join(code.toUpperCase());
-    } else begin("medium");
+    } else begin(peekPlayLink() ? "online" : "medium"); // Together's Invite / Quick match: the online card takes it from here
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

@@ -1,0 +1,368 @@
+{
+ "at": "2026-11-25",
+ "games": {
+  "2048": {
+   "ok": true
+  },
+  "airhockey": {
+   "ok": true
+  },
+  "applegame": {
+   "ok": true
+  },
+  "backgammon": {
+   "ok": true
+  },
+  "batak": {
+   "ok": true
+  },
+  "battleship": {
+   "ok": true
+  },
+  "belote": {
+   "ok": true
+  },
+  "bingo": {
+   "ok": true
+  },
+  "brickbreaker": {
+   "ok": true
+  },
+  "briscola": {
+   "ok": true
+  },
+  "burraco": {
+   "ok": true
+  },
+  "checkers": {
+   "ok": true
+  },
+  "chess": {
+   "ok": true
+  },
+  "chinesecheckers": {
+   "ok": true
+  },
+  "cindercove": {
+   "ok": true
+  },
+  "colorbynumber": {
+   "ok": true
+  },
+  "colorlines": {
+   "ok": true
+  },
+  "compatibility": {
+   "ok": true
+  },
+  "connect4": {
+   "ok": true
+  },
+  "crazyeights": {
+   "ok": true
+  },
+  "cribbage": {
+   "ok": true
+  },
+  "crossword": {
+   "ok": true
+  },
+  "daifugo": {
+   "ok": true
+  },
+  "datenight": {
+   "ok": true
+  },
+  "deepquestions": {
+   "ok": true
+  },
+  "dinorun": {
+   "ok": true
+  },
+  "dirtflip": {
+   "ok": true
+  },
+  "dominoes": {
+   "ok": true
+  },
+  "dominorush": {
+   "ok": true
+  },
+  "dotsandboxes": {
+   "ok": true
+  },
+  "drawtogether": {
+   "ok": true
+  },
+  "drift": {
+   "ok": true
+  },
+  "duet": {
+   "ok": true
+  },
+  "escaperoom": {
+   "ok": true
+  },
+  "fallinlove": {
+   "ok": true
+  },
+  "farkle": {
+   "ok": true
+  },
+  "fireflychoir": {
+   "ok": true
+  },
+  "firstdate": {
+   "ok": true
+  },
+  "flirty": {
+   "ok": true
+  },
+  "go": {
+   "ok": true
+  },
+  "gomoku": {
+   "ok": true
+  },
+  "goosquad": {
+   "ok": true
+  },
+  "groups": {
+   "ok": true
+  },
+  "hangman": {
+   "ok": true
+  },
+  "hearts": {
+   "ok": true
+  },
+  "heartstring": {
+   "ok": true
+  },
+  "hidden": {
+   "ok": true
+  },
+  "hopsketch": {
+   "ok": true
+  },
+  "hottakes": {
+   "ok": true
+  },
+  "huddleup": {
+   "ok": true
+  },
+  "isolation": {
+   "ok": true
+  },
+  "janggi": {
+   "ok": true
+  },
+  "jigsaw": {
+   "ok": true
+  },
+  "karuta": {
+   "ok": true
+  },
+  "kitefight": {
+   "ok": true
+  },
+  "klaverjassen": {
+   "ok": true
+  },
+  "knowme": {
+   "ok": true
+  },
+  "koikoi": {
+   "ok": true
+  },
+  "longdistance": {
+   "ok": true
+  },
+  "lovelanguage": {
+   "ok": true
+  },
+  "lovetester": {
+   "ok": true
+  },
+  "ludo": {
+   "ok": true
+  },
+  "machiavelli": {
+   "ok": true
+  },
+  "mancala": {
+   "ok": true
+  },
+  "maze": {
+   "ok": true
+  },
+  "memories": {
+   "ok": true
+  },
+  "memory": {
+   "ok": true
+  },
+  "minddial": {
+   "ok": true
+  },
+  "minesweeper": {
+   "ok": true
+  },
+  "minigolf": {
+   "ok": true
+  },
+  "morris": {
+   "ok": true
+  },
+  "mostlikely": {
+   "ok": true
+  },
+  "neverhaveiever": {
+   "ok": true
+  },
+  "nonograms": {
+   "ok": true
+  },
+  "okey": {
+   "ok": true
+  },
+  "okey101": {
+   "ok": true
+  },
+  "penalty": {
+   "ok": true
+  },
+  "pinball": {
+   "ok": true
+  },
+  "pingpong": {
+   "ok": true
+  },
+  "pinochle": {
+   "ok": true
+  },
+  "plump": {
+   "ok": true
+  },
+  "pool": {
+   "ok": true
+  },
+  "reaction": {
+   "ok": true
+  },
+  "redgreen": {
+   "ok": true
+  },
+  "reversi": {
+   "ok": true
+  },
+  "rooftop": {
+   "ok": true
+  },
+  "scala40": {
+   "ok": true
+  },
+  "scopa": {
+   "ok": true
+  },
+  "scramble": {
+   "ok": true
+  },
+  "seesaw": {
+   "ok": true
+  },
+  "shadowtag": {
+   "ok": true
+  },
+  "shogi": {
+   "ok": true
+  },
+  "shutthebox": {
+   "ok": true
+  },
+  "spacerocks": {
+   "ok": true
+  },
+  "spades": {
+   "ok": true
+  },
+  "spotdiff": {
+   "ok": true
+  },
+  "stickragdoll": {
+   "ok": true
+  },
+  "stop": {
+   "ok": true
+  },
+  "sudoku": {
+   "ok": true
+  },
+  "tabletennis": {
+   "ok": true
+  },
+  "thisorthat": {
+   "ok": true
+  },
+  "threelegged": {
+   "ok": true
+  },
+  "tictactoe": {
+   "ok": true
+  },
+  "toepen": {
+   "ok": true
+  },
+  "towerdefense": {
+   "ok": true
+  },
+  "tressette": {
+   "ok": true
+  },
+  "truco": {
+   "ok": true
+  },
+  "truthordare": {
+   "ok": true
+  },
+  "twentyone": {
+   "ok": true
+  },
+  "twotruths": {
+   "ok": true
+  },
+  "typing": {
+   "ok": true
+  },
+  "watersort": {
+   "ok": true
+  },
+  "whackamole": {
+   "ok": true
+  },
+  "wordchain": {
+   "ok": true
+  },
+  "wordguess": {
+   "ok": true
+  },
+  "wordladder": {
+   "ok": true
+  },
+  "wordsearch": {
+   "ok": true
+  },
+  "wouldyourather": {
+   "ok": true
+  },
+  "xmasquiz": {
+   "ok": true
+  },
+  "yatzy": {
+   "ok": true
+  },
+  "yutnori": {
+   "ok": true
+  }
+ }
+}

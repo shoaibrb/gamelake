@@ -1467,3 +1467,23 @@
   .badgeSel { grid-area: badge; }
   .gamesRow .switch { grid-area: live; }
 }
+/* Players: Everyone / Groups */
+.segPair {
+  display: flex;
+  gap: 6px;
+}
+.segPair button {
+  min-height: 36px;
+  padding: 4px 14px;
+  border: 1px solid var(--line);
+  border-radius: 9999px;
+  background: transparent;
+  color: var(--ink);
+  font: 600 13px var(--font-sans);
+  cursor: pointer;
+}
+.segPair button[aria-pressed="true"] {
+  border-color: var(--splash, #c8f53b);
+  background: var(--splash, #c8f53b);
+  color: #0f1826;
+}

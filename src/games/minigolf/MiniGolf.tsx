@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import { takeDailyLink } from "../shared/dailies";
+import { peekPlayLink } from "../shared/playLink";
 import { Lake, type LakeMode } from "./lake/Lake";
 import { type CourseId } from "./lake/courses";
 import { loadCourse, saveCourse } from "./lake/coursePref";
@@ -23,7 +24,8 @@ export function MiniGolf({ locale }: { locale: Locale }) {
   const [hold, setHold] = useState<CourseId | null>(null);
   useEffect(() => {
     setWant(loadCourse());
-    if (new URLSearchParams(window.location.search).get("table")) setWhich({ screen: "party", mode: "online" });
+    // a table link, or Together's Invite / Quick match (?play=): straight to the party's online step (its online card takes the link)
+    if (new URLSearchParams(window.location.search).get("table") || peekPlayLink()) setWhich({ screen: "party", mode: "online" });
     else if (takeDailyLink()) setWhich({ screen: "lake", mode: "daily" });
     else {
       setWhich({ screen: "lake", mode: "easy" });

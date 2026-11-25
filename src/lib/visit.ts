@@ -5,7 +5,8 @@
  * time (tab visible and someone touched, clicked, typed or scrolled in the last minute), and every game round:
  * opened, started, finished or quit, active time, and whether it was a "play again"; where it came from (the linking
  * site, the Android app that opened the link, or a link's utm tags) and the page it started on. Shares, invites, joins,
- * quick matches and rematches are counted too.
+ * quick matches and rematches are counted too, each with the online table's code when there is one, so the admin can
+ * follow an invite from the share to the friend sitting down (or see why they couldn't) and tell who played with who.
  *
  * Nothing is sent until a real person shows up (a tap, click, key, scroll or mouse move), so bots that only
  * load the page count as "no sign of a person". The owner, staff and test browsers send one flag and nothing
@@ -23,7 +24,8 @@ import { reportCopy } from "./copySeen";
 // tp = taps and keys inside the game during the round (how far people get before they leave); mn = left while the start card
 // (a [data-gl-play] button) was still showing
 type Play = { seq: number; g: string; m: string; op: 0 | 1; st: 0 | 1; r: "" | "finish" | "quit"; ag: 0 | 1; act: number; at: number; tp: number; mn: 0 | 1; dirty: boolean };
-type Act = { k: string; g: string };
+// c = the online table's code, i = a detail (how it was shared, why a join failed, seconds waited), t = when (unix seconds)
+type Act = { k: string; g: string; c?: string; i?: string; t: number };
 
 let on = false;
 let sid = "";
@@ -184,13 +186,14 @@ export function startVisit(loc: string) {
   const nav = navigator as Navigator & { share?: (d: ShareData) => Promise<void> };
   if (nav.share) {
     const orig = nav.share.bind(nav);
-    nav.share = (d: ShareData) => orig(d).then(() => visitAct("share"));
+    // (a share the person closed without picking an app rejects, so it isn't counted)
+    nav.share = (d: ShareData) => orig(d).then(() => visitAct("share", "", tableCode(`${d.url ?? ""} ${d.text ?? ""}`), "sheet"));
   }
   const clip = navigator.clipboard;
   if (clip?.writeText) {
     const orig = clip.writeText.bind(clip);
     clip.writeText = (t: string) => {
-      if (/gamelake\.com/.test(t)) visitAct("share");
+      if (/gamelake\.com/.test(t)) visitAct("share", "", tableCode(t), "copy");
       return orig(t);
     };
   }
@@ -273,7 +276,7 @@ export function visitFinish(g: string, mode: string) {
  */
 export function visitSponsor(k: "sv" | "sc" | "sr" | "sw", sponsor: string, place: string, where: string) {
   if (!on || staff || !/^[a-z0-9]{6,12}$/.test(sponsor) || !/^[a-z0-9]{2,24}$/.test(where)) return;
-  acts.push({ k, g: `${sponsor}:${place}:${where}` });
+  acts.push({ k, g: `${sponsor}:${place}:${where}`, t: Math.floor(Date.now() / 1000) });
   dirty = true;
   if (k !== "sv") send();
 }
@@ -281,15 +284,27 @@ export function visitSponsor(k: "sv" | "sc" | "sr" | "sw", sponsor: string, plac
 /** A site notification was shown ("nv"), closed ("nc") or its button tapped ("nt"): counted in Admin › Notifications. */
 export function visitNotice(k: "nv" | "nc" | "nt", id: number) {
   if (!on || staff || !(id > 0)) return;
-  acts.push({ k, g: `n${id}` });
+  acts.push({ k, g: `n${id}`, t: Math.floor(Date.now() / 1000) });
   dirty = true;
   if (k !== "nv") send();
 }
 
-/** share · invite · join · quick · rematch */
-export function visitAct(k: "share" | "invite" | "join" | "quick" | "rematch", g = "") {
+/** A table code in a shared link (/t/<code> or ?table=<code>), or "". */
+function tableCode(text: string): string {
+  const m = /\/t\/([A-HJ-NP-Z2-9]{6})\b|[?&]table=([A-HJ-NP-Z2-9]{6})\b/.exec(text);
+  return m ? (m[1] ?? m[2]) : "";
+}
+
+/**
+ * What happened with sharing and online tables, for the admin's player log and invite numbers:
+ * share (i: sheet | copy) · invite (made a table for friends) · open (opened a table's link or typed its code; i: link | code)
+ * · join (sat down at someone's table) · jfail (couldn't get in; i: the reason) · friend (someone sat down at your table;
+ * i: seconds after you made it) · gaveup (left your table with nobody come; i: seconds waited) · quick · rematch.
+ */
+export type ActKind = "share" | "invite" | "open" | "join" | "jfail" | "friend" | "gaveup" | "quick" | "rematch";
+export function visitAct(k: ActKind, g = "", c = "", i = "") {
   if (!on || staff) return;
-  acts.push({ k, g: g || cur?.g || "" });
+  acts.push({ k, g: g || cur?.g || "", ...(c ? { c } : {}), ...(i ? { i: i.slice(0, 16) } : {}), t: Math.floor(Date.now() / 1000) });
   dirty = true;
   send();
 }
