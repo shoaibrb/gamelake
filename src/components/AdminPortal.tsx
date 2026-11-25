@@ -1178,6 +1178,7 @@ function DevelopersPanel() {
                       <b>{r.title}</b>
                       <small className={s.dim}>
                         {r.category} · {r.languages || r.locale} · {r.name}
+                        {!r.source_url && " · no source code"}
                       </small>
                     </span>
                     <span className={s.qChip} data-st={r.status}>

@@ -369,7 +369,7 @@ export type DevelopersStrings = {
     playUrl: string;
     playUrlHint: string;
     sourceUrl: string;
-    optional: string;
+    sourceHint: string;
     category: string;
     languages: string;
     rights: string;
@@ -382,6 +382,7 @@ export type DevelopersStrings = {
     errors: {
       check: (field: string) => string;
       https: string;
+      repo: string;
       slowDown: string;
       offline: string;
     };
@@ -450,6 +451,7 @@ const en: DevelopersStrings = {
       "No external ads, trackers, analytics or in-app purchases.",
       "Family-friendly: no violence, gambling or adult content.",
       "Original work, or assets you have the right to use (please list licences).",
+      "The full source code in a public repository on GitHub, GitLab, Codeberg or Bitbucket. We rebuild every game we accept, so we can't take a game without it.",
     ],
     getH3: "What you get",
     get: [
@@ -480,7 +482,7 @@ const en: DevelopersStrings = {
     playUrl: "Link to a playable build",
     playUrlHint: "An https link, e.g. itch.io, GitHub Pages or your own site.",
     sourceUrl: "Link to the source code",
-    optional: "optional",
+    sourceHint: "Required: a public repository on GitHub, GitLab, Codeberg or Bitbucket with the game's full source.",
     category: "Category",
     languages: "Languages the game supports",
     rights: "I made this game or have the rights to everything in it, and I agree to the licence above.",
@@ -493,6 +495,7 @@ const en: DevelopersStrings = {
     errors: {
       check: (f) => `Please check this field: ${f}.`,
       https: "Links must start with https://",
+      repo: "Please link a public repository with the game's code, e.g. https://github.com/you/your-game. Profiles, .zip downloads and private repositories don't count.",
       slowDown: "That's a lot of submissions. Please try again in an hour.",
       offline: "We couldn't send it. Check your connection and try again, or write to hello@gamelake.com.",
     },
@@ -543,6 +546,7 @@ const es: DevelopersStrings = {
       "Sin anuncios externos, rastreadores, analítica ni compras dentro del juego.",
       "Aptos para toda la familia: sin violencia, apuestas ni contenido adulto.",
       "Obra original, o recursos que tengas derecho a usar (indica las licencias).",
+      "El código fuente completo en un repositorio público de GitHub, GitLab, Codeberg o Bitbucket. Reconstruimos cada juego que aceptamos, así que sin él no podemos aceptarlo.",
     ],
     getH3: "Qué consigues",
     get: [
@@ -573,7 +577,7 @@ const es: DevelopersStrings = {
     playUrl: "Enlace a una versión jugable",
     playUrlHint: "Un enlace https, por ejemplo itch.io, GitHub Pages o tu propia web.",
     sourceUrl: "Enlace al código fuente",
-    optional: "opcional",
+    sourceHint: "Obligatorio: un repositorio público en GitHub, GitLab, Codeberg o Bitbucket con todo el código del juego.",
     category: "Categoría",
     languages: "Idiomas del juego",
     rights: "He creado este juego o tengo los derechos de todo lo que contiene, y acepto la licencia de arriba.",
@@ -586,6 +590,7 @@ const es: DevelopersStrings = {
     errors: {
       check: (f) => `Revisa este campo: ${f}.`,
       https: "Los enlaces deben empezar por https://",
+      repo: "Enlaza un repositorio público con el código del juego, por ejemplo https://github.com/tu-usuario/tu-juego. Los perfiles, las descargas .zip y los repositorios privados no sirven.",
       slowDown: "Son muchos envíos. Inténtalo de nuevo dentro de una hora.",
       offline: "No hemos podido enviarlo. Revisa tu conexión e inténtalo de nuevo, o escribe a hello@gamelake.com.",
     },
@@ -636,6 +641,7 @@ const pt: DevelopersStrings = {
       "Sem anúncios externos, rastreadores, analytics nem compras no jogo.",
       "Para toda a família: sem violência, apostas ou conteúdo adulto.",
       "Trabalho original, ou recursos que você tem direito de usar (liste as licenças).",
+      "O código-fonte completo em um repositório público no GitHub, GitLab, Codeberg ou Bitbucket. Reconstruímos todo jogo que aceitamos, então sem ele não podemos aceitar o jogo.",
     ],
     getH3: "O que você ganha",
     get: [
@@ -666,7 +672,7 @@ const pt: DevelopersStrings = {
     playUrl: "Link para uma versão jogável",
     playUrlHint: "Um link https, por exemplo itch.io, GitHub Pages ou o seu próprio site.",
     sourceUrl: "Link para o código-fonte",
-    optional: "opcional",
+    sourceHint: "Obrigatório: um repositório público no GitHub, GitLab, Codeberg ou Bitbucket com todo o código do jogo.",
     category: "Categoria",
     languages: "Idiomas do jogo",
     rights: "Eu criei este jogo ou tenho os direitos de tudo o que há nele, e aceito a licença acima.",
@@ -679,6 +685,7 @@ const pt: DevelopersStrings = {
     errors: {
       check: (f) => `Confira este campo: ${f}.`,
       https: "Os links precisam começar com https://",
+      repo: "Coloque o link de um repositório público com o código do jogo, por exemplo https://github.com/voce/seu-jogo. Perfis, downloads .zip e repositórios privados não valem.",
       slowDown: "São muitos envios. Tente de novo daqui a uma hora.",
       offline: "Não conseguimos enviar. Confira sua conexão e tente de novo, ou escreva para hello@gamelake.com.",
     },
@@ -729,6 +736,7 @@ const tr: DevelopersStrings = {
       "Harici reklam, izleyici, analiz aracı ya da uygulama içi satın alma yok.",
       "Aile dostu: şiddet, kumar ya da yetişkin içerik yok.",
       "Özgün çalışma ya da kullanma hakkın olan içerikler (lisansları belirt).",
+      "Oyunun tüm kaynak kodu, GitHub, GitLab, Codeberg ya da Bitbucket'ta herkese açık bir depoda. Kabul ettiğimiz her oyunu yeniden kurduğumuz için kodu olmayan oyunu alamıyoruz.",
     ],
     getH3: "Ne kazanırsın",
     get: [
@@ -759,7 +767,7 @@ const tr: DevelopersStrings = {
     playUrl: "Oynanabilir sürümün bağlantısı",
     playUrlHint: "Bir https bağlantısı; örneğin itch.io, GitHub Pages ya da kendi siten.",
     sourceUrl: "Kaynak kodun bağlantısı",
-    optional: "isteğe bağlı",
+    sourceHint: "Zorunlu: oyunun tüm kodunu içeren, GitHub, GitLab, Codeberg ya da Bitbucket'ta herkese açık bir depo.",
     category: "Kategori",
     languages: "Oyunun desteklediği diller",
     rights: "Bu oyunu ben yaptım ya da içindeki her şeyin haklarına sahibim; yukarıdaki lisansı kabul ediyorum.",
@@ -772,6 +780,7 @@ const tr: DevelopersStrings = {
     errors: {
       check: (f) => `Lütfen bu alanı kontrol et: ${f}.`,
       https: "Bağlantılar https:// ile başlamalı",
+      repo: "Oyunun kodunu içeren herkese açık bir deponun bağlantısını ver; örneğin https://github.com/kullanici-adin/oyunun. Profiller, .zip indirmeleri ve gizli depolar geçmez.",
       slowDown: "Çok fazla gönderim yapıldı. Lütfen bir saat sonra yeniden dene.",
       offline: "Gönderemedik. Bağlantını kontrol edip yeniden dene ya da hello@gamelake.com adresine yaz.",
     },
@@ -822,6 +831,7 @@ const fr: DevelopersStrings = {
       "Sans publicités externes, traceurs, outils d'analyse ni achats intégrés.",
       "Pour toute la famille : pas de violence, de jeux d'argent ni de contenu adulte.",
       "Une création originale, ou des éléments que vous avez le droit d'utiliser (indiquez les licences).",
+      "Le code source complet dans un dépôt public sur GitHub, GitLab, Codeberg ou Bitbucket. Nous reconstruisons chaque jeu accepté : sans le code, nous ne pouvons pas le prendre.",
     ],
     getH3: "Ce que vous y gagnez",
     get: [
@@ -852,7 +862,7 @@ const fr: DevelopersStrings = {
     playUrl: "Lien vers une version jouable",
     playUrlHint: "Un lien https, par exemple itch.io, GitHub Pages ou votre propre site.",
     sourceUrl: "Lien vers le code source",
-    optional: "facultatif",
+    sourceHint: "Obligatoire : un dépôt public sur GitHub, GitLab, Codeberg ou Bitbucket contenant tout le code du jeu.",
     category: "Catégorie",
     languages: "Langues prises en charge",
     rights: "J'ai créé ce jeu ou je détiens les droits sur tout ce qu'il contient, et j'accepte la licence ci-dessus.",
@@ -865,6 +875,7 @@ const fr: DevelopersStrings = {
     errors: {
       check: (f) => `Vérifiez ce champ : ${f}.`,
       https: "Les liens doivent commencer par https://",
+      repo: "Indiquez un dépôt public contenant le code du jeu, par exemple https://github.com/vous/votre-jeu. Les profils, les téléchargements .zip et les dépôts privés ne comptent pas.",
       slowDown: "Beaucoup d'envois d'un coup. Réessayez dans une heure.",
       offline: "L'envoi a échoué. Vérifiez votre connexion et réessayez, ou écrivez à hello@gamelake.com.",
     },
@@ -915,6 +926,7 @@ const de: DevelopersStrings = {
       "Keine externe Werbung, Tracker, Analyse-Tools oder In-App-Käufe.",
       "Familienfreundlich: keine Gewalt, kein Glücksspiel, keine Inhalte für Erwachsene.",
       "Eigene Arbeit oder Inhalte, die du nutzen darfst (bitte Lizenzen angeben).",
+      "Der vollständige Quellcode in einem öffentlichen Repository auf GitHub, GitLab, Codeberg oder Bitbucket. Wir bauen jedes angenommene Spiel neu auf, ohne Code können wir es nicht nehmen.",
     ],
     getH3: "Was du bekommst",
     get: [
@@ -945,7 +957,7 @@ const de: DevelopersStrings = {
     playUrl: "Link zu einer spielbaren Version",
     playUrlHint: "Ein https-Link, z. B. itch.io, GitHub Pages oder deine eigene Website.",
     sourceUrl: "Link zum Quellcode",
-    optional: "optional",
+    sourceHint: "Pflicht: ein öffentliches Repository auf GitHub, GitLab, Codeberg oder Bitbucket mit dem ganzen Code des Spiels.",
     category: "Kategorie",
     languages: "Sprachen des Spiels",
     rights: "Ich habe dieses Spiel gemacht oder besitze die Rechte an allem darin und stimme der Lizenz oben zu.",
@@ -958,6 +970,7 @@ const de: DevelopersStrings = {
     errors: {
       check: (f) => `Bitte prüfe dieses Feld: ${f}.`,
       https: "Links müssen mit https:// beginnen",
+      repo: "Verlinke ein öffentliches Repository mit dem Code des Spiels, z. B. https://github.com/du/dein-spiel. Profile, .zip-Downloads und private Repositorys zählen nicht.",
       slowDown: "Das sind viele Einreichungen. Bitte versuch es in einer Stunde noch einmal.",
       offline: "Senden hat nicht geklappt. Prüfe deine Verbindung und versuch es noch einmal, oder schreib an hello@gamelake.com.",
     },
@@ -1008,6 +1021,7 @@ const pl: DevelopersStrings = {
       "Bez zewnętrznych reklam, trackerów, analityki i zakupów w aplikacji.",
       "Odpowiednie dla całej rodziny: bez przemocy, hazardu i treści dla dorosłych.",
       "Własne dzieło albo materiały, do których masz prawa (podaj licencje).",
+      "Pełny kod źródłowy w publicznym repozytorium na GitHubie, GitLabie, Codebergu lub Bitbuckecie. Każdą przyjętą grę budujemy od nowa, więc bez kodu nie możemy jej przyjąć.",
     ],
     getH3: "Co zyskujesz",
     get: [
@@ -1038,7 +1052,7 @@ const pl: DevelopersStrings = {
     playUrl: "Link do wersji do gry",
     playUrlHint: "Link https, np. itch.io, GitHub Pages albo twoja strona.",
     sourceUrl: "Link do kodu źródłowego",
-    optional: "opcjonalnie",
+    sourceHint: "Wymagane: publiczne repozytorium na GitHubie, GitLabie, Codebergu lub Bitbuckecie z pełnym kodem gry.",
     category: "Kategoria",
     languages: "Języki, które obsługuje gra",
     rights: "Sam zrobiłem tę grę albo mam prawa do wszystkiego, co w niej jest, i zgadzam się na powyższą licencję.",
@@ -1051,6 +1065,7 @@ const pl: DevelopersStrings = {
     errors: {
       check: (f) => `Sprawdź to pole: ${f}.`,
       https: "Linki muszą zaczynać się od https://",
+      repo: "Podaj link do publicznego repozytorium z kodem gry, np. https://github.com/ty/twoja-gra. Profile, pliki .zip i prywatne repozytoria się nie liczą.",
       slowDown: "To sporo zgłoszeń. Spróbuj ponownie za godzinę.",
       offline: "Nie udało się wysłać. Sprawdź połączenie i spróbuj jeszcze raz albo napisz na hello@gamelake.com.",
     },
@@ -1101,6 +1116,7 @@ const it: DevelopersStrings = {
       "Niente pubblicità esterne, tracker, analytics o acquisti in-app.",
       "Adatti a tutta la famiglia: niente violenza, gioco d’azzardo o contenuti per adulti.",
       "Lavoro originale, oppure risorse che hai il diritto di usare (indica le licenze).",
+      "Il codice sorgente completo in un repository pubblico su GitHub, GitLab, Codeberg o Bitbucket. Ricostruiamo ogni gioco che accettiamo, quindi senza codice non possiamo prenderlo.",
     ],
     getH3: "Cosa ottieni",
     get: [
@@ -1131,7 +1147,7 @@ const it: DevelopersStrings = {
     playUrl: "Link a una versione giocabile",
     playUrlHint: "Un link https, ad esempio itch.io, GitHub Pages o il tuo sito.",
     sourceUrl: "Link al codice sorgente",
-    optional: "facoltativo",
+    sourceHint: "Obbligatorio: un repository pubblico su GitHub, GitLab, Codeberg o Bitbucket con tutto il codice del gioco.",
     category: "Categoria",
     languages: "Lingue supportate dal gioco",
     rights: "Ho creato questo gioco o ho i diritti su tutto ciò che contiene, e accetto la licenza qui sopra.",
@@ -1144,6 +1160,7 @@ const it: DevelopersStrings = {
     errors: {
       check: (f) => `Controlla questo campo: ${f}.`,
       https: "I link devono iniziare con https://",
+      repo: "Inserisci il link a un repository pubblico con il codice del gioco, ad esempio https://github.com/tu/il-tuo-gioco. Profili, download .zip e repository privati non valgono.",
       slowDown: "Sono tante proposte. Riprova tra un’ora.",
       offline: "Non siamo riusciti a inviarlo. Controlla la connessione e riprova, oppure scrivi a hello@gamelake.com.",
     },
@@ -1194,6 +1211,7 @@ const ko: DevelopersStrings = {
       "외부 광고, 추적기, 분석 도구, 인앱 결제가 없는 게임.",
       "온 가족이 즐길 수 있는 게임: 폭력, 도박, 성인 콘텐츠 없음.",
       "직접 만든 작품이거나 사용할 권리가 있는 에셋만 쓴 게임(라이선스를 적어 주세요).",
+      "GitHub, GitLab, Codeberg, Bitbucket의 공개 저장소에 올린 게임의 전체 소스 코드. 받아들인 게임은 모두 저희가 다시 만들기 때문에 코드가 없으면 받을 수 없어요.",
     ],
     getH3: "받을 수 있는 것",
     get: [
@@ -1224,7 +1242,7 @@ const ko: DevelopersStrings = {
     playUrl: "플레이할 수 있는 빌드 링크",
     playUrlHint: "https 링크 (예: itch.io, GitHub Pages 또는 내 사이트).",
     sourceUrl: "소스 코드 링크",
-    optional: "선택",
+    sourceHint: "필수: 게임의 전체 코드가 있는 GitHub, GitLab, Codeberg, Bitbucket 공개 저장소.",
     category: "카테고리",
     languages: "게임이 지원하는 언어",
     rights: "이 게임을 직접 만들었거나 그 안의 모든 것에 대한 권리가 있으며, 위의 라이선스에 동의해요.",
@@ -1237,6 +1255,7 @@ const ko: DevelopersStrings = {
     errors: {
       check: (f) => `이 항목을 확인해 주세요: ${f}.`,
       https: "링크는 https://로 시작해야 해요",
+      repo: "게임 코드가 있는 공개 저장소 링크를 넣어 주세요(예: https://github.com/you/your-game). 프로필, .zip 다운로드, 비공개 저장소는 안 돼요.",
       slowDown: "제출이 너무 많아요. 한 시간 뒤에 다시 시도해 주세요.",
       offline: "보내지 못했어요. 연결을 확인하고 다시 시도하거나 hello@gamelake.com으로 메일을 보내 주세요.",
     },
@@ -1287,6 +1306,7 @@ const ja: DevelopersStrings = {
       "外部広告、トラッカー、アクセス解析、アプリ内課金がないこと。",
       "家族みんなで楽しめる内容で、暴力、ギャンブル、アダルト要素がないこと。",
       "オリジナル作品、または使用する権利のある素材（ライセンスを記載してください）。",
+      "ゲームの全ソースコードを GitHub・GitLab・Codeberg・Bitbucket の公開リポジトリで公開していること。採用したゲームはすべて私たちが作り直すため、コードのないゲームは受け付けられません。",
     ],
     getH3: "得られるもの",
     get: [
@@ -1317,7 +1337,7 @@ const ja: DevelopersStrings = {
     playUrl: "遊べるバージョンのリンク",
     playUrlHint: "httpsのリンク（itch.io、GitHub Pages、ご自身のサイトなど）。",
     sourceUrl: "ソースコードのリンク",
-    optional: "任意",
+    sourceHint: "必須:ゲームの全コードを含む、GitHub・GitLab・Codeberg・Bitbucket の公開リポジトリ。",
     category: "カテゴリ",
     languages: "対応言語",
     rights: "このゲームは自分で作ったもの、またはすべてに権利があるものであり、上記のライセンスに同意します。",
@@ -1330,6 +1350,7 @@ const ja: DevelopersStrings = {
     errors: {
       check: (f) => `次の項目をご確認ください：${f}`,
       https: "リンクは https:// から始めてください",
+      repo: "ゲームのコードがある公開リポジトリのリンクを入力してください(例: https://github.com/you/your-game)。プロフィール、.zip のダウンロード、非公開リポジトリは使えません。",
       slowDown: "投稿が多すぎます。1時間ほどあけてからもう一度お試しください。",
       offline: "送信できませんでした。接続を確認してもう一度お試しいただくか、hello@gamelake.com までご連絡ください。",
     },
@@ -1380,6 +1401,7 @@ const nl: DevelopersStrings = {
       "Geen externe advertenties, trackers, analyse of aankopen in het spel.",
       "Geschikt voor het hele gezin: geen geweld, gokken of erotische inhoud.",
       "Eigen werk, of materiaal waarvoor je de rechten hebt (vermeld de licenties).",
+      "De volledige broncode in een openbare repository op GitHub, GitLab, Codeberg of Bitbucket. We bouwen elk spel dat we aannemen opnieuw op, dus zonder code kunnen we het niet nemen.",
     ],
     getH3: "Wat je krijgt",
     get: [
@@ -1410,7 +1432,7 @@ const nl: DevelopersStrings = {
     playUrl: "Link naar een speelbare versie",
     playUrlHint: "Een https-link, bijvoorbeeld itch.io, GitHub Pages of je eigen site.",
     sourceUrl: "Link naar de broncode",
-    optional: "optioneel",
+    sourceHint: "Verplicht: een openbare repository op GitHub, GitLab, Codeberg of Bitbucket met alle code van het spel.",
     category: "Categorie",
     languages: "Talen die het spel ondersteunt",
     rights: "Ik heb dit spel zelf gemaakt of heb de rechten op alles wat erin zit, en ik ga akkoord met de licentie hierboven.",
@@ -1423,6 +1445,7 @@ const nl: DevelopersStrings = {
     errors: {
       check: (f) => `Controleer dit veld: ${f}.`,
       https: "Links moeten beginnen met https://",
+      repo: "Link naar een openbare repository met de code van het spel, bijvoorbeeld https://github.com/jij/jouw-spel. Profielen, .zip-downloads en privérepository's tellen niet.",
       slowDown: "Dat zijn veel inzendingen. Probeer het over een uur opnieuw.",
       offline: "Versturen is niet gelukt. Controleer je verbinding en probeer het opnieuw, of schrijf naar hello@gamelake.com.",
     },
@@ -1473,6 +1496,7 @@ const sv: DevelopersStrings = {
       "Inga externa annonser, spårare, analysverktyg eller köp i appen.",
       "Familjevänligt: inget våld, spelande om pengar eller vuxet innehåll.",
       "Eget verk, eller material du har rätt att använda (ange gärna licenser).",
+      "Hela källkoden i ett offentligt repo på GitHub, GitLab, Codeberg eller Bitbucket. Vi bygger om varje spel vi tar emot, så utan koden kan vi inte ta det.",
     ],
     getH3: "Det här får du",
     get: [
@@ -1503,7 +1527,7 @@ const sv: DevelopersStrings = {
     playUrl: "Länk till en spelbar version",
     playUrlHint: "En https-länk, till exempel itch.io, GitHub Pages eller din egen sajt.",
     sourceUrl: "Länk till källkoden",
-    optional: "valfritt",
+    sourceHint: "Krävs: ett offentligt repo på GitHub, GitLab, Codeberg eller Bitbucket med spelets hela kod.",
     category: "Kategori",
     languages: "Språk som spelet har stöd för",
     rights: "Jag har gjort det här spelet eller har rättigheterna till allt i det, och jag godkänner licensen ovan.",
@@ -1516,6 +1540,7 @@ const sv: DevelopersStrings = {
     errors: {
       check: (f) => `Kontrollera det här fältet: ${f}.`,
       https: "Länkar måste börja med https://",
+      repo: "Länka till ett offentligt repo med spelets kod, till exempel https://github.com/du/ditt-spel. Profiler, .zip-nedladdningar och privata repon räknas inte.",
       slowDown: "Det var många bidrag. Försök igen om en timme.",
       offline: "Det gick inte att skicka. Kontrollera din uppkoppling och försök igen, eller skriv till hello@gamelake.com.",
     },

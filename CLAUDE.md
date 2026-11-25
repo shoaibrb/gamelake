@@ -3430,3 +3430,10 @@ gl-full cleanup) and every new full screen starts with the bar showing: nothing 
   ip13-l, se-l, tab-p; every game page: no eye on the page, eye in full screen, hide, the floating eye covers nothing painted
   (sampled with elementsFromPoint), canvases not blurrier, back, exit clears it, re-entry shows the bar). Its "not back in place"
   check flakes on heavy 3D pages under load: rerun those alone, or compare screenshots.
+
+## Game submissions need source code (25 Nov 2026)
+Shoaib: people sent garbage games with no code to fish for backlinks. The "Link to the source code" field on the For Developers page is
+required and must be a public repository on GitHub, GitLab, Codeberg or Bitbucket (`repoOf` in `src/lib/repoUrl.ts`, used by the form AND
+/api/submissions: owner/name only, stored trimmed to the repo; profiles, .zip/release downloads, other sites refused). The API then opens
+the repo (`repoReachable`, 4 s): 404/410 or a redirect to a sign-in page (private repo) is refused, a timeout or host error goes on to
+review. "What we accept" names the rule (12 locales). Admin › Developers marks older submissions "no source code".

@@ -16,6 +16,7 @@ import { VISITOR_SCHEMA, visitorId } from "../../server/visitors";
 import { ANALYTICS_MIGRATIONS, ANALYTICS_SCHEMA, analytics, countryOf, migrateCounters, recordEvent } from "../../server/analytics";
 import { REWARDS, TITLE_ACH, cleanEquip, flairCode } from "../../src/lib/rewards";
 import { BUNDLES, MAX_IMAGE_CHARS, SPONSOR_SCHEMA, cleanDates, cleanHex, cleanLabel, cleanLink, deleteArt, isDay, isGameId, isSponsorId, parseImage, publicSponsors, randomId, readReportToken, readSponsors, reportToken, saveArt, serveArt, sponsorReport, writeSponsors, type Bundle, type Placement, type Sponsor } from "../../server/sponsors";
+import { repoOf } from "../../src/lib/repoUrl";
 import { CONTRIBUTION_KINDS, CONTRIBUTION_SCHEMA, CONTRIBUTION_STATUSES, deviceSummary } from "../../server/contributions";
 import { INSIGHTS_MIGRATIONS, INSIGHTS_SCHEMA, countFiltered, countryInsights, countryList, gameInsights, groups, insights, invitesByGame, people, person, recordVisit, sourceList } from "../../server/insights";
 import { HEALTH_SCHEMA, healthRoutes, readSwitches, recordError } from "../../server/health";
@@ -417,6 +418,22 @@ function cleanEmail(raw: unknown): string | null {
   return e.length <= 254 && /^[^\s@<>()",;:\\]+@[^\s@<>()",;:\\]+\.[A-Za-z]{2,}$/.test(e) ? e : null;
 }
 /** An https link to a public-looking host, without credentials, at most 300 characters. */
+/**
+ * Whether a submitted repository can be opened by anyone: false when the host says it isn't there (404/410) or sends a
+ * visitor to sign in (a private repository), null when we can't tell (timeout, host down): those go on to review.
+ */
+async function repoReachable(url: string): Promise<boolean | null> {
+  try {
+    const res = await fetch(url, { method: "GET", redirect: "manual", signal: AbortSignal.timeout(4000), headers: { "user-agent": "GameLake submission check (+https://gamelake.com/developers/)" } });
+    res.body?.cancel().catch(() => {});
+    if (res.status === 404 || res.status === 410) return false;
+    if (res.status >= 300 && res.status < 400 && /sign_in|login|signin/i.test(res.headers.get("location") ?? "")) return false;
+    return res.ok || (res.status >= 300 && res.status < 400) ? true : null;
+  } catch {
+    return null;
+  }
+}
+
 function cleanHttpsUrl(raw: unknown): string | null {
   if (typeof raw !== "string") return null;
   const v = raw.trim();
@@ -982,9 +999,9 @@ async function handle(ctx: EventContext<Env, string, unknown>, db: D1Database, u
       if (!description) return badField("description");
       const playUrl = cleanHttpsUrl(b.play_url);
       if (!playUrl) return badField("play_url");
-      const sourceRaw = typeof b.source_url === "string" ? b.source_url.trim() : "";
-      const sourceUrl = sourceRaw ? cleanHttpsUrl(sourceRaw) : null;
-      if (sourceRaw && !sourceUrl) return badField("source_url");
+      // the source code is required, as a public repository on a known code host (not a profile, a zip or a site of their own)
+      const repo = repoOf(b.source_url);
+      if (!repo) return badField("source_url");
       const category = String(b.category ?? "");
       if (!SUBMISSION_CATEGORIES.has(category)) return badField("category");
       const langs = Array.isArray(b.languages) ? [...new Set(b.languages.map(String))] : [];
@@ -993,6 +1010,8 @@ async function handle(ctx: EventContext<Env, string, unknown>, db: D1Database, u
       if (b.consent !== true) return badField("consent");
       const locale = LOCALES.has(String(b.locale)) ? String(b.locale) : "en";
       if (!(await allow(db, `submit:${ip}`, 5, 3600)) || !(await allow(db, "submit:all", 300, 86_400))) return fail(429, "slow_down");
+      if ((await repoReachable(repo.url)) === false) return badField("source_url");
+      const sourceUrl = repo.url;
       await db
         .prepare(
           "INSERT INTO game_submissions (name, email, title, description, play_url, source_url, category, languages, locale, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",

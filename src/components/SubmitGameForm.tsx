@@ -5,6 +5,7 @@ import { categoryNames } from "@/lib/games";
 import { type Category } from "@/lib/gameCovers";
 import { localeNames, locales, type Locale } from "@/lib/i18n";
 import { developersStrings } from "@/lib/developerStrings";
+import { repoOf } from "@/lib/repoUrl";
 import d from "./developers.module.css";
 
 const OTHER: Record<Locale, string> = { en: "Other", es: "Otra", pt: "Outra", tr: "Diğer", fr: "Autre", de: "Andere", it: "Altro", pl: "Inne", nl: "Overig", sv: "Övrigt", ja: "その他", ko: "기타" };
@@ -53,6 +54,10 @@ export function SubmitGameForm({ locale }: { locale: Locale }) {
         return;
       }
     }
+    if (!repoOf(str("source_url"))) {
+      setStatus({ kind: "error", message: `${fieldName.source_url}: ${t.errors.repo}` });
+      return;
+    }
     const body = {
       name: str("name"),
       email: str("email"),
@@ -82,6 +87,7 @@ export function SubmitGameForm({ locale }: { locale: Locale }) {
         return;
       }
       if (res.status === 429) return setStatus({ kind: "error", message: t.errors.slowDown });
+      if (data?.field === "source_url") return setStatus({ kind: "error", message: `${fieldName.source_url}: ${t.errors.repo}` });
       if (data?.field && fieldName[data.field]) return setStatus({ kind: "error", message: t.errors.check(fieldName[data.field]) });
       setStatus({ kind: "error", message: t.errors.offline });
     } catch {
@@ -145,10 +151,9 @@ export function SubmitGameForm({ locale }: { locale: Locale }) {
         <small>{t.playUrlHint}</small>
       </label>
       <label className={d.field}>
-        <span>
-          {t.sourceUrl} <small>({t.optional})</small>
-        </span>
-        <input name="source_url" type="url" maxLength={MAX.url} placeholder="https://" pattern="https://.+" inputMode="url" />
+        {t.sourceUrl}
+        <input name="source_url" type="url" required maxLength={MAX.url} placeholder="https://github.com/…" pattern="https://.+" inputMode="url" />
+        <small>{t.sourceHint}</small>
       </label>
       <fieldset className={`${d.langs} ${d.wide}`}>
         <legend>{t.languages}</legend>
