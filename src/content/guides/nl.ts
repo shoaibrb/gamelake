@@ -391,7 +391,7 @@ const nl: GuideSet = {
     },
     wordguess: {
       intro:
-        "Speel Woord raden gratis online in je browser: vind het verborgen woord van 5 letters in 6 pogingen, met kleurhints na elke gok. Elke dag een nieuw dagelijks woord, plus onbeperkt oefenen van Makkelijk tot Moeilijk. Zo ken je het misschien van Wordle.",
+        "Speel Woord raden gratis online: raad het verborgen woord van 5 letters in 6 beurten, net als in het bekende woordspel van tv. Na elke gok zie je welke letters goed staan, welke in het woord zitten maar elders, en welke er niet in zitten. Elke dag een nieuw woord, plus onbeperkt oefenen van Makkelijk tot Moeilijk.",
       howTo: [
         "Typ een echt woord van 5 letters met het toetsenbord op het scherm (of je eigen toetsenbord) en druk op Enter.",
         "Elke tegel krijgt een kleur: groen betekent dat de letter op de goede plek staat, goud (met een klein puntje) betekent dat de letter in het woord zit maar op een andere plek, en grijs betekent dat de letter helemaal niet in het woord zit.",

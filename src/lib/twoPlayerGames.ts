@@ -100,10 +100,11 @@ export const twoWords: Partial<Record<Locale, Words>> = {
   },
   tr: {
     nav: "İki kişilik oyunlar",
-    title: "İki Kişilik Oyunlar: Ücretsiz Ortak ve 1v1 Oyunlar",
-    description: "Ücretsiz iki kişilik oyunlar: ortak platform oyunları, tek ekranda iki kişilik oyunlar ve çevrimiçi 1v1 düellolar. Tek klavye, tek telefon ya da iki cihaz. İndirme yok.",
+    // Ahrefs TR 25 Nov 2026: iki kişilik oyunlar 67K KD 0 (parent topic), 2 kişilik oyunlar 40K KD 0: the title carries both spellings
+    title: "İki Kişilik Oyunlar: Ücretsiz 2 Kişilik Oyunlar",
+    description: "Ücretsiz 2 kişilik oyunlar: ortak platform oyunları, tek ekranda iki kişilik oyunlar ve online 1v1 düellolar. Tek klavye, tek telefon ya da iki cihaz. İndirme yok.",
     h1: "İki Kişilik Oyunlar",
-    intro: (n) => `İki kişi için ${n} ücretsiz oyun: ortak bölümlerde takım olun, tek klavyeyi ya da telefonu paylaşın veya arkadaşına bir bağlantı gönderip kendi cihazlarınızdan 1v1 oynayın.`,
+    intro: (n) => `${n} ücretsiz 2 kişilik oyun: ortak bölümlerde takım olun, tek klavyeyi ya da telefonu paylaşın veya arkadaşına bir bağlantı gönderip kendi cihazlarınızdan 1v1 oynayın.`,
     coopH2: "İki kişilik ortak oyunlar",
     coopText: "Aynı taraftasınız: her bölüm ikinizi de istiyor, o yüzden konuşarak oynayın.",
     localH2: "Tek ekranda iki kişi",

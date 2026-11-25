@@ -334,6 +334,19 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "Bubble Shooter za darmo online: celuj, odbijaj od ścian i łącz po trzy kulki w kolorze. Niekończące się poziomy, wzmocnienia i poziom dnia.",
     },
   },
+  // Word Guess (25 Nov 2026, Ahrefs): FR motus 12K KD 5 (brand: never in the title; its top result's wording is "trouvez le mot
+  // en 6 essais"), FR jeu trouver des mots avec des lettres gratuit 1.1K; NL lingo 57K KD 7 + lingo spelen 5.8K (brand too),
+  // NL lingo woorden 5 letters 700: the titles describe the game in the words those searchers use.
+  wordguess: {
+    fr: {
+      title: "Mot mystère : trouvez le mot en 6 essais",
+      description: "Jeu de lettres gratuit en ligne : trouvez le mot de 5 lettres en 6 essais. Vert = bien placée, doré = mal placée. Un mot du jour et des parties à volonté.",
+    },
+    nl: {
+      title: "Woord raden: 5 letters in 6 beurten, gratis",
+      description: "Gratis woordspel online: raad het woord van 5 letters in 6 beurten. Groen staat goed, goud zit erin maar elders. Elke dag een nieuw woord en vrij oefenen.",
+    },
+  },
   // Color by Number (23 Nov 2026): US color by number 75K KD 41, JP 塗り絵 44K KD 9, FR coloriage magique 28K KD 0, BR jogo de pintar 7.3K
   colorbynumber: {
     en: {
@@ -2615,8 +2628,9 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "トルコの牌ゲーム、オーケイを無料で。14枚の牌でランとグループを作り、オーケイを上手に使って一番に上がろう。Hopsのボットやオンラインで対戦。",
     },
     ko: {
-      title: "오케이 게임: 숫자 타일 게임 무료 온라인",
-      description: "튀르키예 타일 게임 오케이를 무료로: 타일 14개로 연속과 같은 숫자 묶음을 만들고 오케이를 잘 써서 먼저 끝내세요. 홉스의 봇이나 온라인으로.",
+      // Ahrefs KR 25 Nov 2026: 루미큐브 3.2K KD 8 is a brand with an all-brand SERP; generic words there: 타일 1.4K, 숫자 1.1K
+      title: "오케이: 숫자 타일 러미 게임 무료 온라인",
+      description: "숫자 타일로 즐기는 러미 게임 오케이를 무료로: 타일 14개로 같은 색 연속과 같은 숫자 묶음을 만들고 먼저 끝내세요. 봇과 대결하거나 친구와 온라인으로.",
     },
   },
   golf: {

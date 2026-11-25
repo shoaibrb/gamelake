@@ -392,7 +392,7 @@ const fr: GuideSet = {
     },
     wordguess: {
       intro:
-        "Jouez gratuitement à Mot mystère : trouvez le mot caché de 5 lettres en 6 essais, avec des indices de couleur après chaque proposition. Un nouveau mot du jour chaque jour, et des parties d'entraînement à volonté.",
+        "Mot mystère est un jeu de lettres gratuit en ligne : trouvez le mot caché de 5 lettres en 6 essais. Après chaque proposition, les couleurs vous disent quelles lettres sont bien placées, mal placées ou absentes, comme dans les jeux de mots télévisés. Un nouveau mot du jour chaque jour, et des parties d'entraînement à volonté.",
       howTo: [
         "Tapez un vrai mot de 5 lettres avec le clavier à l'écran (ou celui de l'ordinateur) et appuyez sur Valider.",
         "Chaque case change de couleur : vert signifie que la lettre est bien placée, doré (avec un petit point) qu'elle est dans le mot mais ailleurs, et gris qu'elle n'y est pas.",
