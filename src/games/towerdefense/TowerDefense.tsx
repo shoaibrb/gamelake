@@ -10,7 +10,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import type { Locale } from "@/lib/i18n";
 import { GameShell, type EndCard } from "../shared/GameShell";
-import { CozyBar, CozyPeek, CozyStart, CozyStat, cozyEnd, cz, COZY, Icon, ICONS, useCozy, useMenuPeek, type PeekProps } from "../shared/cozy/Cozy";
+import { CozyBar, CozyStat, cozyEnd, cz, COZY, Icon, ICONS, useCozy, useMenuPeek, type PeekProps } from "../shared/cozy/Cozy";
+import { MenuClose } from "../shared/MenuClose";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
@@ -132,6 +133,11 @@ export function TowerDefense({ locale }: { locale: Locale }) {
   const started = useRef(0);
   const insets = useRef({ top: 0, bottom: 0, left: 0, right: 0 });
   const [wide, setWide] = useState(true);
+  /** The start screen side by side (map | panel) or stacked; the bar drops the title when the frame is tight. */
+  const [menuWide, setMenuWide] = useState(true);
+  const [tight, setTight] = useState(false);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const dockRef = useRef<HTMLDivElement>(null);
   const lastWave = useRef(0);
   const bubbleTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -200,25 +206,34 @@ export function TowerDefense({ locale }: { locale: Locale }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // the HUD's room, so the camera keeps the island clear of it
+  // the room the start panel or the dock takes, so the camera keeps the island clear of it (layout redo, 26 Nov 2026:
+  // nothing floats over the island any more; the panel and the dock sit flush with the frame's edges)
   useEffect(() => {
     const el = stage.current;
     if (!el) return;
     const measure = () => {
       const w = el.clientWidth, h = el.clientHeight;
       const isWide = w >= 820 && w > h * 1.1;
+      const mw = w >= 700 && w > h * 1.05;
       setWide(isWide);
-      // the panels sit over the island's corners (as in the approved mockup), so only part of their width is kept clear
-      // phones in page view: the tray grows by the tab bar's overlap (CSS), so keep the island clear of it too
-      const tab = !document.documentElement.classList.contains("gl-full") && w <= 600 ? 26 : 0;
-      insets.current = isWide ? { top: 6, bottom: 6, left: 226, right: 208 } : { top: 44, bottom: (h > w ? 176 : 118) + tab, left: 4, right: 4 };
+      setMenuWide(mw);
+      setTight(w < 1080);
+      if (phase === "menu") {
+        const p = panelRef.current;
+        insets.current = mw ? { top: 8, bottom: 8, left: 8, right: (p?.offsetWidth ?? w * 0.48) + 8 } : { top: 8, bottom: (p?.offsetHeight ?? h * 0.6) + 8, left: 6, right: 6 };
+      } else {
+        const d = dockRef.current?.offsetHeight ?? (isWide ? 104 : 190);
+        insets.current = isWide ? { top: 46, bottom: d + 6, left: 6, right: 6 } : { top: 8, bottom: d + 58, left: 4, right: 4 };
+      }
       game.current?.resize();
     };
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(el);
+    if (panelRef.current) ro.observe(panelRef.current);
+    if (dockRef.current) ro.observe(dockRef.current);
     return () => ro.disconnect();
-  }, [ready, phase]);
+  }, [ready, phase, wide, menuWide]);
 
   // the start card sits on the map it would open
   useEffect(() => {
@@ -405,16 +420,6 @@ export function TowerDefense({ locale }: { locale: Locale }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [table.available]);
   const peek = useMenuPeek(phase === "play", () => game.current?.setPaused(true));
-  // a sideways row of maps (phones) opens on the map picked
-  useEffect(() => {
-    if (phase !== "menu" && !peek.on) return;
-    for (const row of document.querySelectorAll<HTMLElement>("[data-td-maps]")) {
-      const on = row.querySelector<HTMLElement>("[aria-checked='true']");
-      if (on && row.scrollWidth > row.clientWidth) row.scrollLeft = Math.max(0, on.offsetLeft - row.offsetLeft - 10);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [phase, peek.on, mapI, prog]);
-
   // the Menu card holds the battle still; closing it carries on where it was
   useEffect(() => {
     if (phase === "play") game.current?.setPaused(peek.on);
@@ -663,7 +668,7 @@ export function TowerDefense({ locale }: { locale: Locale }) {
 
   // keys: 1–4 pick a tower, Space sends the wave, P pauses, F fast, Escape lets go
   useEffect(() => {
-    if (phase !== "play") return;
+    if (phase !== "play" || peek.on) return;
     const on = (e: KeyboardEvent) => {
       if (e.target instanceof HTMLElement && /input|textarea/i.test(e.target.tagName)) return;
       const k = TOWER_KINDS[Number(e.key) - 1];
@@ -712,7 +717,7 @@ export function TowerDefense({ locale }: { locale: Locale }) {
   const bonus = snap && snap.wave > 0 ? Math.floor((snap.next * STEP) / 2) : 0;
   const nextSecs = snap ? Math.ceil(snap.next * STEP) : 0;
 
-  const towerCard = (k: TowerKind, small: boolean) => {
+  const towerCard = (k: TowerKind) => {
     const cost = TOWERS[k][0].cost;
     const can = gold >= cost;
     return (
@@ -720,181 +725,258 @@ export function TowerDefense({ locale }: { locale: Locale }) {
         key={k}
         type="button"
         className={s.tcard}
-        data-small={small || undefined}
         data-on={armed === k || undefined}
         data-off={!can || undefined}
         aria-pressed={armed === k}
+        aria-label={`${t.towers[k]} · ${cost} ${t.gold}`}
         onClick={() => pickKind(k)}
         title={t.towerSub[k]}
       >
-        <img src={TOWER_ICON[k]} alt="" width={small ? 52 : 68} height={small ? 52 : 68} />
+        <img src={TOWER_ICON[k]} alt="" width={46} height={46} />
         <b>{t.towers[k]}</b>
         <span className={s.cost}>
-          <Icon d={COIN} size={13} />
+          <Icon d={COIN} size={12} />
           {cost}
         </span>
       </button>
     );
   };
-  const towerPanel = selTower ? (
-    <div className={s.selPanel}>
-      <div className={s.selHead}>
-        <img src={TOWER_ICON[selTower.kind]} alt="" width={44} height={44} />
-        <div>
-          <b>{t.towers[selTower.kind]}</b>
-          <small>
-            {t.level(selTower.lvl + 1)} · {t.towerSub[selTower.kind]}
-          </small>
+  // the selected tower: what it is, what the next level adds, Upgrade (sized to its words; short of gold it says how much) and Sell
+  const selInfo = (() => {
+    if (!selTower) return null;
+    const lv = TOWERS[selTower.kind];
+    const cur = lv[selTower.lvl];
+    const nx = selTower.lvl < 2 ? lv[selTower.lvl + 1] : null;
+    const line = nx
+      ? `${t.range} ${cur.range} → ${nx.range} · ${t.damage} ${cur.dmg} → ${nx.dmg}`
+      : `${t.range} ${cur.range} · ${t.damage} ${cur.dmg}`;
+    const short = nx ? nx.cost - gold : 0;
+    return {
+      head: (
+        <div className={s.selHead}>
+          <img src={TOWER_ICON[selTower.kind]} alt="" width={wide ? 64 : 46} height={wide ? 64 : 46} />
+          <div>
+            <b>
+              {t.towers[selTower.kind]} <span>· {t.level(selTower.lvl + 1)}</span>
+            </b>
+            <small>{line}</small>
+            {wide && <small>{t.towerSub[selTower.kind]}</small>}
+          </div>
+          <button type="button" className={s.x} aria-label={t.close} onClick={() => { setSel(null); game.current?.select(null); }}>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+              <path d="M6 6l12 12M18 6 6 18" />
+            </svg>
+          </button>
         </div>
-        <button type="button" className={s.x} aria-label={t.close} onClick={() => { setSel(null); game.current?.select(null); }}>
-          ×
-        </button>
-      </div>
-      <div className={s.row}>
-        {selTower.lvl < 2 ? (
-          <button type="button" className={s.go} data-off={gold < TOWERS[selTower.kind][selTower.lvl + 1].cost || undefined} onClick={doUpgrade}>
-            {t.upgrade(TOWERS[selTower.kind][selTower.lvl + 1].cost)}
+      ),
+      btns: (
+        <div className={s.selBtns}>
+          {nx ? (
+            <button type="button" className={s.up} data-off={short > 0 || undefined} aria-disabled={short > 0 || undefined} onClick={doUpgrade}>
+              <b>{t.upgradeWord}</b>
+              <span>{short > 0 ? t.needGold(short) : <><Icon d={COIN} size={13} />{nx.cost}</>}</span>
+            </button>
+          ) : (
+            <span className={s.maxed}>{t.maxed}</span>
+          )}
+          <button type="button" className={s.sell} onClick={doSell}>
+            <b>{t.sellWord}</b>
+            <span>+{refund(selTower.kind, selTower.lvl)}</span>
           </button>
-        ) : (
-          <span className={s.maxed}>{t.maxed}</span>
-        )}
-        <button type="button" className={s.ghost} onClick={doSell}>
-          {t.sell(refund(selTower.kind, selTower.lvl))}
-        </button>
-      </div>
-    </div>
+        </div>
+      ),
+    };
+  })();
+  const tip = armed ? t.pickHex : sel && !sel.tower ? t.pickTower : quip;
+  const sendBtn = wavesLeft ? (
+    <button type="button" className={s.send} onClick={sendWave} data-pulse={(snap?.wave === 0 && (st?.towers.length ?? 0) > 0) || undefined}>
+      <Icon d={PLAYI} size={14} />
+      {snap?.wave === 0 ? t.firstWave : t.sendNow(bonus)}
+    </button>
   ) : null;
-  const waveBox = (
-    <div className={s.waveBox}>
-      {snap && (snap.wave > 0 || snap.next > 0) && wavesLeft && (
-        <span className={s.label}>
-          {t.nextWave} · {t.nextIn(nextSecs)}
-        </span>
-      )}
-      {wide && st && wavesLeft && (
-        <ul className={s.next}>
-          {nextCount.map(([k, n]) => (
-            <li key={k}>
-              <img src={ENEMY_ICON[k]} alt="" width={40} height={40} data-boss={k === "boss" || undefined} />
-              <span>
-                {n} × {t.enemies[k]}
-              </span>
-            </li>
-          ))}
-        </ul>
-      )}
-      <div className={s.row}>
-        {wavesLeft && (
-          <button type="button" className={s.go} onClick={sendWave} data-pulse={(snap?.wave === 0 && (st?.towers.length ?? 0) > 0) || undefined}>
-            <Icon d={PLAYI} size={15} />
-            {snap?.wave === 0 ? t.firstWave : idle ? t.sendNow(bonus) : t.sendNow(bonus)}
-          </button>
-        )}
-        <button type="button" className={s.sq} aria-pressed={snap?.speed === 2} aria-label={t.speed} onClick={() => game.current?.setSpeed(snap?.speed === 2 ? 1 : 2)}>
-          <Icon d={FAST} size={16} />
-          <small>×{snap?.speed ?? 1}</small>
+  const speedBtns = (
+    <div className={s.speed} role="group" aria-label={t.speed}>
+      {[1, 2].map((v) => (
+        <button key={v} type="button" aria-pressed={(snap?.speed ?? 1) === v} onClick={() => game.current?.setSpeed(v)}>
+          ×{v}
         </button>
-        {!online && (
-          <button type="button" className={s.sq} aria-pressed={!!snap?.paused} aria-label={snap?.paused ? t.resume : t.pause} onClick={() => game.current?.setPaused(!snap?.paused)}>
-            <Icon d={snap?.paused ? PLAYI : PAUSEI} size={16} />
-          </button>
-        )}
-      </div>
+      ))}
     </div>
   );
+  const pauseBtn = !online ? (
+    <button type="button" className={s.sq} aria-pressed={!!snap?.paused} aria-label={snap?.paused ? t.resume : t.pause} title={snap?.paused ? t.resume : t.pause} onClick={() => game.current?.setPaused(!snap?.paused)}>
+      <Icon d={snap?.paused ? PLAYI : PAUSEI} size={16} />
+    </button>
+  ) : null;
 
-  const startCard = (pk: PeekProps = {}) => (
-    <CozyStart
-      {...pk}
-      locale={locale}
-      kicker={`${totalStars(prog)} / ${MAPS.length * 9} ★`}
-      title={t.title}
-      blurb={t.help}
-      hero={
-        <div className={s.hero}>
-          <span className={s.heroPic} style={{ backgroundImage: `url(/towerdefense/maps/${MAPS[mapI].id}.webp)` } as CSSProperties} />
-          <b>
-            {mapI + 1}. {t.maps[mapI]}
-          </b>
-          <small>{t.waves(MAPS[mapI].waves)}</small>
-          <small className={s.heroWorld} data-world={biomeOf(mapI)}>
-            <b>{t.worlds[WORLD[biomeOf(mapI)]][0]}</b> · {t.worlds[WORLD[biomeOf(mapI)]][1]}
-          </small>
+  // ---- the start screen: the picked map on the island beside a panel flush with the frame; one screen, no scroll ----------
+  const startScreen = (pk: PeekProps = {}) => {
+    const act = (fn: () => void) => () => {
+      pk.onLeave?.();
+      fn();
+    };
+    const id = MAPS[mapI].id;
+    const held3 = prog[id]?.[DK[diff]] ?? 0;
+    const eb = ebest[id]?.[DK[diff]];
+    const ol = onlineMode(table, embedded, "online", o.online).length > 0;
+    const world = t.worlds[WORLD[biomeOf(mapI)]];
+    return (
+      <div className={s.start} data-wide={menuWide || undefined} data-peek={pk.onClose ? "" : undefined}>
+        <div className={s.preview}>
+          {(pk.onClose || !ready) && <span className={s.previewPic} style={{ backgroundImage: `url(/towerdefense/maps/${id}.webp)` } as CSSProperties} />}
+          <span className={s.mapChip}>
+            <i>{mapI + 1}</i>
+            {t.maps[mapI]}
+          </span>
+          <span className={s.chipStars} aria-label={`${held3}/3`}>
+            {[1, 2, 3].map((k) => (
+              <span key={k} data-on={k <= held3 || undefined}>★</span>
+            ))}
+          </span>
         </div>
-      }
-      diffs={(["easy", "medium", "hard"] as Diff[]).map((d) => ({ id: d, label: t[d], sub: t[`${d}Sub` as "easySub"] }))}
-      diff={diff}
-      onDiff={(id) => pickDiff(id as Diff)}
-      extra={
-        <>
-          <span className={cz.label}>{t.map}</span>
-          <div className={s.maps} role="radiogroup" aria-label={t.map} data-td-maps="">
+        <div ref={pk.onClose ? undefined : panelRef} className={s.panel}>
+          {pk.onClose && <MenuClose locale={locale} className={s.close} onClose={pk.onClose} />}
+          <div className={s.head}>
+            <span className={s.kicker} data-world={biomeOf(mapI)}>
+              {world[0]} · {t.waves(MAPS[mapI].waves)}
+            </span>
+            <h2>{t.maps[mapI]}</h2>
+            <p>{world[1]}</p>
+          </div>
+          <div className={s.seg} role="radiogroup" aria-label={z.howHard}>
+            {(["easy", "medium", "hard"] as Diff[]).map((d) => (
+              <button key={d} type="button" role="radio" aria-checked={diff === d} data-on={diff === d || undefined} onClick={() => pickDiff(d)}>
+                <b>{t[d]}</b>
+                <small>{t[`${d}Sub` as "easySub"]}</small>
+              </button>
+            ))}
+          </div>
+          <div className={s.mapsHead}>
+            <span>{t.map}</span>
+            <small>{t.locked}</small>
+          </div>
+          <div className={s.maps} role="radiogroup" aria-label={t.map}>
             {MAPS.map((m, i) => {
               const open = openMap(prog, i);
               const st2 = prog[m.id]?.[DK[diff]] ?? 0;
-              return (
+              return open ? (
                 <button
                   key={m.id}
                   type="button"
                   role="radio"
                   aria-checked={mapI === i}
-                  aria-disabled={!open || undefined}
+                  aria-label={`${i + 1}. ${t.maps[i]} · ${st2}/3 ★`}
                   className={s.mapTile}
                   data-on={mapI === i || undefined}
-                  data-lock={!open || undefined}
-                  title={open ? `${t.maps[i]} · ${t.waves(m.waves)}` : t.locked}
+                  title={`${t.maps[i]} · ${t.waves(m.waves)}`}
                   onClick={() => pickMap(i)}
                 >
                   <span className={s.mapPic} style={{ backgroundImage: `url(/towerdefense/maps/${m.id}.webp)` } as CSSProperties}>
                     <i>{i + 1}</i>
                   </span>
                   <b>{t.maps[i]}</b>
-                  <span className={s.mapStars} aria-label={`${st2}/3`}>
+                  <span className={s.mapStars} aria-hidden="true">
                     {[1, 2, 3].map((k) => (
-                      <span key={k} data-on={k <= st2 || undefined}>
-                        ★
-                      </span>
+                      <span key={k} data-on={k <= st2 || undefined}>★</span>
                     ))}
                   </span>
                 </button>
+              ) : (
+                <span key={m.id} className={s.mapTile} data-lock="" role="radio" aria-checked="false" aria-disabled="true" aria-label={`${i + 1}. ${t.maps[i]} · ${t.locked}`} title={t.locked}>
+                  <span className={s.mapPic}>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+                      <rect x="5" y="11" width="14" height="9" rx="2" />
+                      <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+                    </svg>
+                    <i>{i + 1}</i>
+                  </span>
+                  <b>
+                    {i + 1} · {t.maps[i]}
+                  </b>
+                </span>
               );
             })}
           </div>
-          <p className={s.worldLine} data-world={biomeOf(mapI)}>
-            <b>{t.worlds[WORLD[biomeOf(mapI)]][0]}</b> · {t.worlds[WORLD[biomeOf(mapI)]][1]}
-          </p>
-        </>
-      }
-      cards={[
-        {
-          id: "endless",
-          icon: <Icon d={INF} />,
-          title: t.endless,
-          sub: ebest[MAPS[mapI].id]?.[DK[diff]] ? `${t.endlessSub} ${t.bestHeld(ebest[MAPS[mapI].id]![DK[diff]]!)}` : t.endlessSub,
-          onClick: () => play(true),
-        },
-        ...(onlineMode(table, embedded, "online", o.online).length
-          ? [
-              { id: "online", icon: <Icon d={ICONS.users} />, title: t.coopTitle, sub: t.coopSub, badge: z.online, onClick: playTogether },
-              { id: "race", icon: <Icon d={SWORDS} />, title: t.raceTitle, sub: t.raceSub, badge: z.online, onClick: raceFriend },
-            ]
-          : []),
-      ]}
-      playLabel={t.play(t.maps[mapI])}
-      loading={ready ? null : (progress ?? 0.06)}
-      cardRow
-      onPlay={() => play(false)}
-    />
-  );
+          <div className={s.fill} />
+          <div className={s.goRow}>
+            <button
+              type="button"
+              className={ready ? s.play : `${s.play} gl-fill`}
+              style={ready ? undefined : ({ "--p": progress ?? 0.06 } as CSSProperties)}
+              data-gl-play=""
+              onClick={act(() => play(false))}
+            >
+              <Icon d={PLAYI} size={16} />
+              {t.play(t.maps[mapI])}
+            </button>
+            {held3 > 0 && <span className={s.hold}>{t.youHold(held3)}</span>}
+          </div>
+          <div className={s.modes} data-n={ol ? 3 : 1}>
+            <button type="button" onClick={act(() => play(true))}>
+              <Icon d={INF} size={20} />
+              <span>
+                <b>{t.endless}</b>
+                <small>{eb ? t.bestHeld(eb) : t.endlessSub}</small>
+              </span>
+            </button>
+            {ol && (
+              <>
+                <button type="button" onClick={act(playTogether)}>
+                  <Icon d={ICONS.users} size={20} />
+                  <span>
+                    <b>{t.coopTitle}</b>
+                    <small>{z.online} · {t.coopSub}</small>
+                  </span>
+                </button>
+                <button type="button" onClick={act(raceFriend)}>
+                  <Icon d={SWORDS} size={20} />
+                  <span>
+                    <b>{t.raceTitle}</b>
+                    <small>{z.online} · {t.raceSub}</small>
+                  </span>
+                </button>
+              </>
+            )}
+          </div>
+        </div>
+      </div>
+    );
+  };
 
   const lifeLow = snap ? snap.lives <= Math.ceil(snap.maxLives * 0.3) : false;
+  const rivalText = isRace && rival ? (rival[3] ? t.rivalFell(rival[0]) : `${t.wave} ${rival[4]} · ♥ ${rival[1]}`) : null;
   const stats =
-    phase === "play" && snap && wide ? (
-      <>
-        <CozyStat label={t.lives} value={<span className={s.stat} data-heart="" data-low={lifeLow || undefined}><Icon d={HEART} size={15} />{snap.lives}</span>} />
-        <CozyStat label={t.gold} value={<span className={s.stat} data-gold=""><Icon d={COIN} size={15} />{snap.gold}</span>} />
-        <CozyStat label={t.wave} value={<span className={s.stat}><Icon d={FLAG} size={15} />{waveText(snap, !!st?.endless)}</span>} />
-      </>
+    phase === "play" && snap ? (
+      wide ? (
+        <>
+          <CozyStat label={t.lives} value={<span className={s.stat} data-heart="" data-low={lifeLow || undefined}><Icon d={HEART} size={15} />{snap.lives}</span>} />
+          <CozyStat label={t.gold} value={<span className={s.stat} data-gold=""><Icon d={COIN} size={15} />{snap.gold}</span>} />
+          <CozyStat label={t.wave} value={<span className={s.stat}><Icon d={FLAG} size={15} />{waveText(snap, !!st?.endless)}</span>} />
+          <span className={s.barCtl}>
+            {sendBtn}
+            {speedBtns}
+            {pauseBtn}
+          </span>
+        </>
+      ) : (
+        <span className={s.chips}>
+          <span data-heart="" data-low={lifeLow || undefined} title={t.lives}>
+            <Icon d={HEART} size={14} />
+            {snap.lives}
+          </span>
+          <span data-gold="" title={t.gold}>
+            <Icon d={COIN} size={14} />
+            {snap.gold}
+          </span>
+          <span title={t.wave}>{waveText(snap, !!st?.endless)}</span>
+          {isRace && rival && (
+            <span data-rival="" data-fell={rival[3] ? "" : undefined} title={t.rival}>
+              <Icon d={SWORDS} size={14} />
+              {rival[3] ? `✕ ${rival[0]}` : rival[4]}
+            </span>
+          )}
+        </span>
+      )
     ) : undefined;
 
   return (
@@ -923,16 +1005,19 @@ export function TowerDefense({ locale }: { locale: Locale }) {
       teach={phase === "play" && !isRace ? { onClick: useTeach, disabled: !st || !!st.over } : null}
       overlay={online && phase === "play" && table.phase !== "live" ? <OnlineOverlay table={table} locale={locale} game="towerdefense" look={cz.online} /> : undefined}
     >
-      <div {...ctl.rootProps} className={`${cz.root} ${s.frame}`}>
+      <div {...ctl.rootProps} className={`${cz.root} ${s.frame}`} data-chips={(phase === "play" && !wide) || undefined} data-tight={(phase === "play" && tight) || undefined}>
         <CozyBar
           locale={locale}
           title={t.title}
-          mode={phase === "play" ? `${online ? (isRace ? t.race : t.together) : endless ? `${t.endless} · ${t[st?.diff ?? diff]}` : t[st?.diff ?? diff]} · ${t.maps[st?.map ?? mapI]}` : undefined}
+          mode={
+            phase === "play"
+              ? `${online ? (isRace ? t.race : t.together) : endless ? `${t.endless} · ${t[st?.diff ?? diff]}` : t[st?.diff ?? diff]} · ${t.maps[st?.map ?? mapI]}`
+              : `${totalStars(prog)} / ${MAPS.length * 9} ★`
+          }
           onMenu={phase === "play" ? peek.open : undefined}
           ctl={ctl}
           stats={stats}
         />
-        {peek.on && <CozyPeek>{startCard(peek.props)}</CozyPeek>}
         <div className={`${cz.body} ${s.field}`}>
           <div ref={stage} className={s.stage} data-wide={wide || undefined}>
             <div ref={host} className={s.gl} />
@@ -944,85 +1029,73 @@ export function TowerDefense({ locale }: { locale: Locale }) {
                     +{g.n}
                   </span>
                 ))}
-                {bubble && <div className={s.bubble}>{bubble}</div>}
-                {!wide && snap && (
-                  <div className={s.chips} aria-hidden="true">
-                    <span data-heart="" data-low={lifeLow || undefined}>
-                      <Icon d={HEART} size={15} />
-                      {snap.lives}
-                    </span>
-                    <span data-gold="">
-                      <Icon d={COIN} size={15} />
-                      {snap.gold}
-                    </span>
-                    <span>
-                      <Icon d={FLAG} size={15} />
-                      {waveText(snap, !!st?.endless)}
-                    </span>
-                    {isRace && rival && (
-                      <span data-rival="" data-fell={rival[3] ? "" : undefined}>
+                {wide && (
+                  <div className={s.pills}>
+                    {st && wavesLeft && nextCount.length > 0 && (
+                      <span className={s.pill}>
+                        <img src={ENEMY_ICON[nextCount[0][0]]} alt="" width={26} height={26} />
+                        {t.nextWave}: {nextCount.map(([k, n]) => `${n} × ${t.enemies[k]}`).join(" · ")}
+                        {snap && snap.wave > 0 && snap.next > 0 ? ` · ${t.nextIn(nextSecs)}` : ""}
+                      </span>
+                    )}
+                    {rivalText && (
+                      <span className={s.pill} data-fell={rival?.[3] ? "" : undefined}>
                         <Icon d={SWORDS} size={15} />
-                        {rival[3] ? `✕ ${rival[0]}` : rival[4]}
+                        {t.rival}: {rivalText}
                       </span>
                     )}
                   </div>
                 )}
+                {bubble && <div className={s.bubble}>{bubble}</div>}
                 {snap?.paused && !peek.on && <div className={s.pausedTag}>{t.paused}</div>}
                 {online && (
                   <div className={s.olBar}>
                     <OnlineBar table={table} locale={locale} showTurn={false} coop />
                   </div>
                 )}
-                {wide ? (
-                  <>
-                    <div className={s.left}>
-                      <div className={s.panel}>
-                        <span className={s.label}>
-                          {snap?.wave === 0 ? t.title : snap && st?.endless ? `${t.wave} ${snap.wave}` : t.waveOf(snap?.wave ?? 0, snap?.waves ?? def.waves)}
-                        </span>
-                        {waveBox}
-                        {isRace && rival && (
-                          <div className={s.rival} data-fell={rival[3] ? "" : undefined}>
-                            <Icon d={SWORDS} size={15} />
-                            <b>{t.rival}</b>
-                            <span>
-                              {rival[3] ? t.rivalFell(rival[0]) : `${t.wave} ${rival[4]} · ♥ ${rival[1]}`}
-                            </span>
-                          </div>
+                <div ref={dockRef} className={s.dock} data-wide={wide || undefined}>
+                  {!wide && (
+                    <div className={s.waveCtl}>
+                      {sendBtn}
+                      <span className={s.fill} />
+                      {speedBtns}
+                      {pauseBtn}
+                    </div>
+                  )}
+                  {wide ? (
+                    <>
+                      <div className={s.dockMain}>
+                        {selInfo ? (
+                          <>
+                            {selInfo.head}
+                            {selInfo.btns}
+                          </>
+                        ) : (
+                          <p className={s.tip}>{tip}</p>
                         )}
-                        <p className={s.tip}>{armed ? t.pickHex : sel && !sel.tower ? t.pickTower : quip}</p>
                       </div>
-                    </div>
-                    <div className={s.right}>
-                      <div className={s.panel}>
-                        <span className={s.label}>{t.build}</span>
-                        <div className={s.shop}>{TOWER_KINDS.map((k) => towerCard(k, false))}</div>
-                        {towerPanel}
-                      </div>
-                    </div>
-                  </>
-                ) : (
-                  <div className={s.tray}>
-                    {towerPanel ?? (
-                      <>
-                        <div className={s.trayTop}>
-                          <span className={s.trayTip}>{armed ? t.pickHex : sel && !sel.tower ? t.pickTower : snap && (snap.wave > 0 || snap.next > 0) && wavesLeft ? `${t.nextWave} · ${t.nextIn(nextSecs)}` : t.pickHex}</span>
-                        </div>
-                        <div className={s.shopRow}>{TOWER_KINDS.map((k) => towerCard(k, true))}</div>
-                      </>
-                    )}
-                    {waveBox}
-                  </div>
-                )}
+                      <span className={s.sep} />
+                      <div className={s.shop}>{TOWER_KINDS.map((k) => towerCard(k))}</div>
+                    </>
+                  ) : (
+                    <>
+                      {selInfo ? (
+                        <>
+                          {selInfo.head}
+                          {selInfo.btns}
+                        </>
+                      ) : (
+                        <p className={s.tip}>{snap && (snap.wave > 0 || snap.next > 0) && wavesLeft && !armed && !(sel && !sel.tower) ? `${t.nextWave} · ${t.nextIn(nextSecs)}` : tip}</p>
+                      )}
+                      <span className={s.rule} />
+                      <div className={s.shop}>{TOWER_KINDS.map((k) => towerCard(k))}</div>
+                    </>
+                  )}
+                </div>
+                {peek.on && <div className={s.peekLayer}>{startScreen(peek.props)}</div>}
               </>
             )}
-            {phase === "menu" && (
-              <div className={s.over}>
-                <div className={s.card}>
-                  <div className={s.cardIn}>{startCard()}</div>
-                </div>
-              </div>
-            )}
+            {phase === "menu" && startScreen()}
           </div>
         </div>
       </div>

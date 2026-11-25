@@ -1175,6 +1175,16 @@ Alegreya SC (self-hosted `/fonts/towerdefense.css`). Own Cozy frame; the island 
   Points on frost, rocky edge scenery in the Highlands. Start card: world + rule (`t.worlds`). Map pictures from `view/shot.py
   "map=<i>&bare=1&top=0" 1280x800` → 320 × 200 webp. Test `/home/claude/tests/td/worlds.py pc|ph`.
 - Guide how-to-play-tower-defense (en), page guides in 12 (`/home/claude/tools/td/content/guides.py`).
+- Layout redo (26 Nov 2026, Shoaib approved the canvas "Tower Defense — layout redo", https://claude.ai/artifact/PLLd4FzYtyD8jd29iehyqk):
+  no CozyStart and no floating cards. Start screen (`startScreen`, also the Menu peek in `.peekLayer` with MenuClose) = the island on one
+  side and a cream panel flush with the frame (side by side when the stage is ≥ 700 px and wider than tall, else stacked), 12 maps in a
+  6 × 2 grid (locked = lock tiles), Defend + You hold, Endless / Defend together / Race in one row: fits with no scroll at 1366×768 and
+  390×844. Playing: lives/gold/wave, Send wave, ×1/×2 and pause in the bar on wide frames (`data-tight` < 1080 px hides the title);
+  phones get chips in the bar (no title) and the wave buttons on the island's bottom edge. One dock flush along the bottom: the selected
+  tower (range/damage now → next), Upgrade (sized to its words; short of gold it says "Need N more gold", no stripes) and Sell, plus the
+  four build cards. The camera keeps the island clear of the panel/dock (`insets` from their measured size). `fitCamera` now clears the
+  view offset before measuring: fits in a row used to undo each other, so the island sat under the panels. Test
+  `/home/claude/tests/td/layout.py pc|ph` (out/ on 8791).
 
 ## Dirt Flip (motorcycle game, 24 Nov 2026)
 `src/games/dirtflip/` (id `dirtflip`; slugs on each market's term in games.ts: en motorcycle-game, es juego-de-motos, pt jogo-de-moto, tr

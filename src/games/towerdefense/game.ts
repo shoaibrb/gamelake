@@ -614,9 +614,12 @@ export async function mountTD(el: HTMLElement, host: Host): Promise<TDGame> {
     const tilt = upright ? 0.95 : 0.98; // radians above the horizon
     const dir = upright ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 0, 1);
     camera.fov = upright ? 40 : 32;
+    // measure with no shift: the previous fit's offset would be counted twice, and fits in a row undid each other
+    camera.clearViewOffset();
     camera.updateProjectionMatrix();
     const corners = [
-      [-1.2, -1.2], [COLS + 0.2, -1.2], [-1.2, ROWS + 0.2], [COLS + 0.2, ROWS + 0.2],
+      // a little of the coast on every side too (the near shore used to sit under the dock)
+      [-1.5, -1.2], [COLS + 0.5, -1.2], [-1.5, ROWS + 1.0], [COLS + 0.5, ROWS + 1.0],
     ].map(([c, r]) => new THREE.Vector3(...((): [number, number, number] => { const [ex, ey] = [c + 0.25, (r * Math.sqrt(3)) / 2]; return [ex * S, 0, ey * S]; })()));
     // the usable box in normalised screen space
     const x0 = -1 + (2 * ins.left) / w, x1 = 1 - (2 * ins.right) / w, y0 = -1 + (2 * ins.bottom) / h, y1 = 1 - (2 * ins.top) / h;
