@@ -13,7 +13,7 @@ const Upright = dynamic(() => import("@/games/shared/Upright").then((m) => m.Upr
  * their own card. Games that also play well sideways (card tables, Mahjong, Jigsaw, racers, Mini Golf …) are not listed.
  */
 const UPRIGHT = new Set([
-  "hopsketch",
+  "hopsketch", "goose",
   "koikoi",
   "daifugo",
   "karuta",

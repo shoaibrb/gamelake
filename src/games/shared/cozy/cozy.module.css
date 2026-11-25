@@ -1011,3 +1011,12 @@
     padding: 18px 18px 12px;
   }
 }
+
+/* Hops-fills switch: the site's light ink is unreadable on a Cozy paper card. */
+.online :global([data-ol="hops"]) {
+  color: var(--cz-ink);
+  border-color: color-mix(in srgb, var(--cz-ink) 30%, transparent);
+}
+.online :global([data-ol="hops"]) small {
+  color: var(--cz-sub, var(--cz-ink));
+}

@@ -473,7 +473,7 @@ export function OnlineOverlay({
                 </span>
               </button>
               {!noHops && !peopleOnly && !hopsless && !duel && (
-                <button type="button" role="switch" aria-checked={!realOnly} className={o.hopsSwitch} onClick={flipHops}>
+                <button type="button" role="switch" aria-checked={!realOnly} className={o.hopsSwitch} data-ol="hops" onClick={flipHops}>
                   <span className={o.choiceIcon} aria-hidden="true" data-ol="ico"><HopsBadge size={22} /></span>
                   <span>
                     <b>{t.hopsFill}</b>

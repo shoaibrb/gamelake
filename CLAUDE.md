@@ -1351,6 +1351,9 @@ Same device 2–4, Online; Menu during a game reopens it with a ✕).
   roll's animation. No leaderboard (pure luck): XP as practice. Sounds `audio.ts` (`gooseSfx`), no music. Cover = a frame of the real
   scene. Tests `/home/claude/tests/goose/play.py ph|pc` (vs Hops to the end card, out/ on 8791), `net.py` (two browsers, wrangler dev
   8788 + pages dev 8790). Guide how-to-play-the-game-of-the-goose (en), page guides in 12.
+  Upright only on phones (`UPRIGHT`); the start card scrolls in short frames; low-end (tier 0) drops grass, 40% of the trees and
+  65% of the small plants (same layout, `keep`), touch screens 30% of the small plants. The online card's "Hops fills empty seats"
+  switch takes the Cozy look's ink (`data-ol="hops"` in cozy.module.css: it was light text on cream in every Cozy game).
 
 ## Guides for Stop!, Color by Number, Color Lines (23 Nov 2026)
 Shoaib set the 900 rule aside for these ("disregard the 900 rule for now, get all ready"): every game's how-to-play guide is in all 12

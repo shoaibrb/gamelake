@@ -201,10 +201,15 @@
 .cardWrap {
   position: absolute;
   inset: 0;
-  display: grid;
-  place-items: center;
+  display: flex;
+  flex-direction: column;
   padding: 16px;
   overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.cardWrap > .card {
+  margin: auto;
+  flex: none;
 }
 .card {
   position: relative;

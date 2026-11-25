@@ -518,18 +518,24 @@ export async function createBoard(host: HTMLElement, o: Opts): Promise<Board> {
   const trees = ["CommonTree_3", "CommonTree_4", "CommonTree_5", "CommonTree_1", "Pine_1", "Pine_2"];
   const small = ["Bush_Common_Flowers", "Bush_Common", "Flower_3_Group", "Flower_4_Group", "Grass_Common_Short", "Grass_Common_Tall", "Mushroom_Common", "Fern_1"];
   const rocks = ["Rock_Medium_1", "Rock_Medium_2", "Rock_Medium_3"];
+  // Low-end devices keep the same layout (rnd is drawn the same) but place fewer far props.
+  const keepTree = o.tier === 0 ? 0.6 : 1, keepSmall = o.tier === 0 ? 0.35 : o.touch ? 0.7 : 1;
+  const keep = (i: number, k: number) => k >= 1 || ((i * 2654435761) >>> 0) % 1000 < k * 1000;
   for (let i = 0; i < 560; i++) {
     const r = 6.5 + rnd() * 19, a = rnd() * Math.PI * 2, x = r * Math.cos(a), z = r * Math.sin(a), roll = rnd();
     if (roll < 0.26) {
-      if (freeAt(x, z, 3.6)) put(trees[(rnd() * trees.length) | 0], x, groundY(x, z) - 0.1, z, 0.28 + rnd() * 0.12, rnd() * 6);
+      if (freeAt(x, z, 3.6)) {
+        const n = trees[(rnd() * trees.length) | 0], sc = rnd(), turn = rnd();
+        if (keep(i, keepTree)) put(n, x, groundY(x, z) - 0.1, z, 0.28 + sc * 0.12, turn * 6);
+      }
     } else if (roll < 0.36) {
       if (freeAt(x, z, 2.6)) put(rocks[(rnd() * 3) | 0], x, groundY(x, z) - 0.1, z, 0.32 + rnd() * 0.2, rnd() * 6);
     } else if (freeAt(x, z, 1.6)) {
-      const n = small[(rnd() * small.length) | 0];
-      put(n, x, groundY(x, z), z, n === "Fern_1" ? 0.5 : n === "Mushroom_Common" ? 0.9 : 0.45 + rnd() * 0.2, rnd() * 6);
+      const n = small[(rnd() * small.length) | 0], sc = rnd(), turn = rnd();
+      if (keep(i, keepSmall)) put(n, x, groundY(x, z), z, n === "Fern_1" ? 0.5 : n === "Mushroom_Common" ? 0.9 : 0.45 + sc * 0.2, turn * 6);
     }
   }
-  const grass = o.tier === 0 ? 140 : o.touch ? 260 : 420;
+  const grass = o.tier === 0 ? 0 : o.touch ? 260 : 420;
   for (let i = 0; i < grass; i++) {
     const r = 6.5 + rnd() * 19.5, a = rnd() * Math.PI * 2, x = r * Math.cos(a), z = r * Math.sin(a);
     if (freeAt(x, z, 1.4)) put(rnd() < 0.8 ? "Grass_Common_Short" : "Grass_Wispy_Short", x, groundY(x, z), z, 0.35 + rnd() * 0.2, rnd() * 6);
