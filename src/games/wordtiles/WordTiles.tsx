@@ -118,6 +118,19 @@ export function WordTiles({ locale }: { locale: Locale }) {
   const queued = useRef<Mode | null>(null);
   const online = mode === "online";
   const size = useBoxSize(body, phase === "play");
+  // narrow frames: the board takes the room the scores, status line, online seats, rack and buttons leave
+  const topRef = useRef<HTMLDivElement>(null);
+  const dockRef = useRef<HTMLDivElement>(null);
+  const [around, setAround] = useState(0);
+  useEffect(() => {
+    const els = [topRef.current, dockRef.current].filter(Boolean) as HTMLElement[];
+    if (!els.length) return;
+    const measure = () => setAround(els.reduce((a, e) => a + e.offsetHeight, 0));
+    measure();
+    const ro = new ResizeObserver(measure);
+    els.forEach((e) => ro.observe(e));
+    return () => ro.disconnect();
+  });
 
   useEffect(() => addFontCss(FONTS), []);
 
@@ -649,7 +662,7 @@ export function WordTiles({ locale }: { locale: Locale }) {
       const side = Math.min(size.h - 8, size.w - 320);
       return Math.max(18, Math.floor(side / N));
     }
-    const room = size.h - (RACK_H + 64 + 56 + 46);
+    const room = size.h - (around || RACK_H + 166) - 24;
     return Math.max(18, Math.floor(Math.min(size.w - 4, room) / N));
   })();
   const sq = t.sq;
@@ -857,7 +870,7 @@ export function WordTiles({ locale }: { locale: Locale }) {
         {phase === "menu" ? (
           <div className={cz.body}>{startCard()}</div>
         ) : (
-          <div ref={body} className={`${cz.body} ${s.field}`} data-wide={wide || undefined} data-turn={myTurn || undefined}>
+          <div ref={body} className={`${cz.body} ${s.field}`} data-wide={wide || undefined} data-wt-turn={myTurn || undefined}>
             {!g ? (
               <div data-gl-wait="" style={{ minHeight: 320 }} />
             ) : wide ? (
@@ -876,15 +889,18 @@ export function WordTiles({ locale }: { locale: Locale }) {
               </>
             ) : (
               <>
-                {scoresEl}
+                <div ref={topRef} className={s.part}>
+                  {scoresEl}
+                </div>
                 {boardEl}
-                <p className={s.status} aria-live="polite">
-                  {lastLine} {status}
-                </p>
-                <div className={s.grow} />
-                {online && <OnlineBar table={table} locale={locale} />}
-                {rackEl}
-                {actionsEl}
+                <div ref={dockRef} className={s.part}>
+                  <p className={s.status} aria-live="polite">
+                    {lastLine} {status}
+                  </p>
+                  {online && <OnlineBar table={table} locale={locale} />}
+                  {rackEl}
+                  {actionsEl}
+                </div>
               </>
             )}
             {lang !== dictLocale(locale) || (locale === "ja" || locale === "ko") ? <p className={s.note}>{t.enWords}</p> : null}

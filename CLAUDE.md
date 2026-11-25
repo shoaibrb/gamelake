@@ -1282,7 +1282,7 @@ shadow, the last move pink; Unbounded + DM Mono self-hosted (`/fonts/wordtiles.c
   list once and answers Hops' moves and Teach me. Drag a tile or tap tile then square; tap a placed tile to take it back; a blank asks its
   letter; Play shows the move's points; Swap mode (no tile chosen = Pass). Wide frames: board | scores, last move, move list, bag, rack.
   2 players pass one phone behind a "Pass the phone" card. Boards = vs game wins (`vsGames`); Teach me lights the best word and makes the
-  game practice. Test hooks: `data-wt` on the buttons, `data-turn` on the field.
+  game practice. Test hooks: `data-wt` on the buttons, `data-wt-turn` on the field.
 - Online 2–4: turn plugin `tables/src/plugins/wordtiles.ts` (static imports of the ten dictionaries, ~1.7 MB gzip; the view hides other racks
   and the bag; `onTimeout` = pass; Hops = Normal; `turnS` 90, `byLocale`).
 - Page guides in 12, gameSeo for the indexed markets, guide how-to-play-word-tiles (en). Cover `/home/claude/wtools/cover/make.py` (a real
