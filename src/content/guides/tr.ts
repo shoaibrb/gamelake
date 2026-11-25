@@ -164,6 +164,29 @@ const tr: GuideSet = {
         ["Kelime zincirini arkadaşlarımla online oynayabilir miyim?", "Evet. Başlangıç kartında Çevrimiçi'ne bas, bir masa aç ve bağlantıyı arkadaşlarına gönder ya da kendi dilinde oynayan biriyle eşleşmek için Hızlı eşleşme'yi kullan. 2–4 kişi sırayla oynar; süren biter ya da pes edersen oyun dışı kalırsın, son kalan kazanır. Boş koltuklara Hops oturur."],
       ],
     },
+    arrowwords: {
+      intro:
+        "Çengel bulmacayı ücretsiz ve online çöz: sorular bulmacanın içinde yazar, her soru karesi bir okla tanımladığı kelimeyi gösterir, soldan sağa ya da yukarıdan aşağı. Kolay, Orta ya da Zor seç (9, 11 ve 13 karelik bulmacalar), herkes için aynı olan günün bulmacasını çöz ya da bir arkadaşınla yarış: ikiniz de aynı bulmacayı alırsınız, ilk hatasız bitiren kazanır. Üyelik yok, indirme yok; telefonda da bilgisayarda da oynanır.",
+      howTo: [
+        "Bir kelime seçmek için mavi bir soru karesine ya da beyaz bir kareye dokun. Ok, kelimenin nerede başladığını ve hangi yöne gittiğini gösterir: → soldan sağa, ↓ yukarıdan aşağı.",
+        "Cevabı klavyeyle yaz. Kelimenin kareleri sarıya döner, imleç her harften sonra kendiliğinden ilerler.",
+        "Aynı kareye yeniden dokun ya da boşluğa bas: orada kesişen yatay ve dikey kelime arasında geçersin. Tab bir sonraki kelimeye atlar.",
+        "Bütün kareleri doldur. Bulmaca dolunca oyun kontrol eder: yanlış harflerin üstü kırmızıyla çizilir, hepsi doğruysa bulmaca biter.",
+      ],
+      tips: [
+        "Kısa kelimelerle başla: iki üç harfli cevaplar, onları kesen uzun kelimelere harf verir.",
+        "Türkçe harfler kendi karelerinde yazılır: Ç, Ğ, İ, Ö, Ş ve Ü birer harf sayılır.",
+        "Bilgisayarda Kontrol et düğmesi yanlış harfleri gösterir, ama cevabı söylemez. Tamamen takılmadan önce kullan.",
+        "Hâlâ takıldın mı? Hops'un yüzüne dokun, doğru bir harf yazsın. Bulmaca o zaman alıştırma sayılır.",
+      ],
+      faq: [
+        ["Çengel bulmaca nasıl çözülür?", "Bir soru seç, okunu izle ve kelimeyi okun gösterdiği karelere yaz. Kelimeler klasik bulmacadaki gibi kesişir, her cevap çevresindeki kelimelere yardım eder. Bütün kareleri doğru doldurunca bulmaca biter."],
+        ["Çengel bulmacanın klasik bulmacadan farkı ne?", "Klasik bulmacada sorular numaralı bir listede yazar. Çengel bulmacada sorular bulmacanın kendi karelerindedir ve bir ok cevabın yerini gösterir."],
+        ["Ücretsiz mi?", "Evet. Bütün bulmacalar ücretsiz; üyelik ve indirme yok, telefonda ve bilgisayarda oynanır."],
+        ["Her gün yeni bulmaca var mı?", "Evet. Her gün herkes aynı 9 × 9 bulmacayı alır. Tek hakkın var; bitirirsen günlük serin devam eder."],
+        ["Arkadaşla yarış nasıl oluyor?", "Kapışma'yı seç, bağlantıyı gönder ya da hızlı eşleşmeyi kullan. İkiniz aynı anda aynı bulmacayı alırsınız, ilk hatasız dolduran kazanır."],
+      ],
+    },
     colorlines: {
       intro:
         "Renkli Toplar'ı ücretsiz oyna: 9 × 9 tahtada cam topları kaydır, aynı renkten beş veya daha fazlasını satır, sütun ya da çaprazda yan yana getirip sil ve puan topla. Hiçbir şey silmeyen her hamlede üç yeni top gelir ve tahta yavaş yavaş dolar. Kolay, Normal ya da Zor seç, herkes için aynı olan günlük tahtayı oyna veya bir arkadaşınla aynı toplarla 75 hamlede kapış.",

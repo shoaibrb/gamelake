@@ -164,6 +164,29 @@ const de: GuideSet = {
         ["Kann ich Wortkette online mit Freunden spielen?", "Ja. Tippe auf der Startkarte auf Online, um einen Tisch zu öffnen und deinen Freunden den Link zu schicken, oder nutze Schnelles Spiel, um jemanden zu treffen, der in deiner Sprache spielt. 2 bis 4 Personen sind abwechselnd dran; läuft deine Zeit ab oder gibst du auf, bist du raus, und wer zuletzt übrig ist, gewinnt. Hops setzt sich auf freie Plätze."],
       ],
     },
+    arrowwords: {
+      intro:
+        "Spiel Schwedenrätsel online und kostenlos: Die Fragen stehen direkt im Gitter, und jedes Fragefeld zeigt mit einem Pfeil auf sein Wort, waagerecht oder senkrecht. Wähle Leicht, Mittel oder Schwer (Gitter mit 9, 11 und 13 Feldern), spiel das Tagesrätsel, das für alle gleich ist, oder tritt gegen einen Freund an: Ihr bekommt dasselbe Rätsel, und wer es zuerst fehlerfrei füllt, gewinnt. Ohne Anmeldung, ohne Download, auf Handy und Computer.",
+      howTo: [
+        "Tipp auf ein blaues Fragefeld oder ein weißes Feld, um ein Wort zu wählen. Der Pfeil zeigt, wo das Wort beginnt und in welche Richtung es läuft: → waagerecht, ↓ senkrecht.",
+        "Tipp die Antwort über die Tastatur ein. Die Felder des Worts werden gelb, und der Cursor springt nach jedem Buchstaben weiter.",
+        "Tipp noch einmal auf dasselbe Feld oder drück die Leertaste, um zwischen dem waagerechten und dem senkrechten Wort zu wechseln. Tab springt zum nächsten Wort.",
+        "Füll alle Felder. Ist das Gitter voll, prüft das Spiel es: Falsche Buchstaben werden rot durchgestrichen, ein fehlerfreies Gitter ist gelöst.",
+      ],
+      tips: [
+        "Fang mit den kurzen Wörtern an: Antworten mit zwei oder drei Buchstaben liefern Buchstaben für die langen Wörter, die sie kreuzen.",
+        "Umlaute stehen hier als eigene Buchstaben im Feld: BÄR wird mit Ä geschrieben, nicht mit AE.",
+        "Am Computer streicht Rätsel prüfen falsche Buchstaben an, ohne etwas zu verraten. Nutz es, bevor du ganz festhängst.",
+        "Immer noch fest? Tipp auf Hops' Gesicht, dann trägt er einen richtigen Buchstaben ein. Das Rätsel zählt dann als Übung.",
+      ],
+      faq: [
+        ["Wie funktioniert ein Schwedenrätsel?", "Wähle eine Frage, folge ihrem Pfeil und trag das Wort in die Felder ein, auf die er zeigt. Die Wörter kreuzen sich wie im Kreuzworträtsel, jede Antwort hilft also bei den anderen. Füll alle Felder richtig, um das Rätsel zu lösen."],
+        ["Was ist der Unterschied zum Kreuzworträtsel?", "Beim klassischen Kreuzworträtsel stehen die Fragen nummeriert in einer Liste neben dem Gitter. Beim Schwedenrätsel stehen sie im Gitter selbst, und ein Pfeil zeigt auf das passende Wort."],
+        ["Ist das Schwedenrätsel kostenlos?", "Ja. Alle Rätsel sind kostenlos, ohne Konto und ohne Download, auf Handy und Computer."],
+        ["Gibt es jeden Tag ein neues Rätsel?", "Ja. Jeden Tag bekommen alle dasselbe 9 × 9-Rätsel. Du hast einen Versuch, und wer es löst, hält seine Tagesserie."],
+        ["Wie funktioniert das Duell?", "Wähle Duell, schick den Link oder nutze die Schnellsuche. Ihr bekommt im selben Moment dasselbe Rätsel, und wer es zuerst fehlerfrei füllt, gewinnt."],
+      ],
+    },
     colorlines: {
       intro:
         "Spiel Farbkugeln kostenlos: Schieb Glaskugeln über ein Brett mit 9 × 9 Feldern und bring fünf oder mehr einer Farbe in eine Reihe, Spalte oder Diagonale, damit sie verschwinden und Punkte bringen. Jeder Zug, der nichts abräumt, bringt drei neue Kugeln, und das Brett füllt sich langsam. Wähl Leicht, Normal oder Schwer, spiel das Tagesbrett, das für alle gleich ist, oder fordere Freunde zu 75 Zügen mit denselben Kugeln heraus.",

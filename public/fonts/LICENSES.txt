@@ -2256,3 +2256,5 @@ Rubik (public/fonts/shadowtag.css) — SIL Open Font License 1.1, Copyright 2015
 Alegreya SC (public/fonts/towerdefense.css) — SIL Open Font License 1.1, Copyright 2011 The Alegreya Project Authors (https://github.com/huertatipografica/Alegreya), via Fontsource.
 Archivo Black (public/fonts/dominorush.css) — SIL Open Font License 1.1, Copyright 2017 The Archivo Black Project Authors (https://github.com/Omnibus-Type/ArchivoBlack), via Fontsource.
 Russo One (public/fonts/dirtflip.css) — SIL Open Font License 1.1, Copyright 2011-2012 Jovanny Lemonad, Reserved Font Name "Russo", via Fontsource.
+Rammetto One (public/fonts/arrowwords.css) — SIL Open Font License 1.1, Copyright 2011 by Sorkin Type Co (www.sorkintype.com), with Reserved Font Name "Rammetto", via Fontsource.
+Kalam (public/fonts/arrowwords.css) — SIL Open Font License 1.1, Copyright 2014 Indian Type Foundry (info@indiantypefoundry.com), via Fontsource.

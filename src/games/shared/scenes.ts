@@ -1125,6 +1125,16 @@ export const SCENES: Record<string, Scene> = {
       ["rings", 94, 10, 80, 0, 0.05],
     ],
   },
+  // Arrow Words: a sun-bleached beach towel, faint sea-blue arrows at two corners
+  arrowwords: {
+    c: ["#f6ecd6", "#f1e3c6", "#e9d7b3"],
+    ink: "#1d5f86",
+    a: 0.07,
+    marks: [
+      ["rings", 6, 86, 110, 0],
+      ["rings", 94, 12, 80, 0, 0.05],
+    ],
+  },
   // Color Lines: midnight velvet, faint brass rings at two corners
   colorlines: {
     c: ["#262c66", "#161a40", "#0e1130"],

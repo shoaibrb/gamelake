@@ -164,6 +164,29 @@ const es: GuideSet = {
         ["¿Puedo jugar a la cadena de palabras online con amigos?", "Sí. Pulsa En línea en la tarjeta de inicio para crear una mesa y mandar el enlace a tus amigos, o usa Partida rápida para jugar con alguien que juegue en tu idioma. Juegan de 2 a 4 personas por turnos; si se te acaba el tiempo o te rindes, quedas fuera, y gana el último que queda. Hops ocupa los asientos libres."],
       ],
     },
+    arrowwords: {
+      intro:
+        "Juega gratis a los autodefinidos online: las definiciones están dentro de la cuadrícula, y cada casilla de definición señala con una flecha la palabra que define, en horizontal o en vertical. Elige Fácil, Medio o Difícil (cuadrículas de 9, 11 y 13 casillas), haz el autodefinido del día, el mismo para todos, o reta a un amigo: los dos recibís la misma cuadrícula y gana quien la llene antes sin fallos. Sin cuenta, sin descargas, en el móvil o el ordenador.",
+      howTo: [
+        "Toca una casilla azul (una definición) o cualquier casilla blanca para elegir una palabra. La flecha indica dónde empieza la palabra y hacia dónde va: → horizontal, ↓ vertical.",
+        "Escribe la respuesta con el teclado. Las casillas de la palabra se ponen amarillas y el cursor avanza solo después de cada letra.",
+        "Toca otra vez la misma casilla, o pulsa Espacio, para pasar de la palabra horizontal a la vertical que se cruzan ahí. Tab salta a la palabra siguiente.",
+        "Llena todas las casillas. Cuando la cuadrícula está llena, el juego la revisa: las letras mal se tachan en rojo y una cuadrícula sin fallos está resuelta.",
+      ],
+      tips: [
+        "Empieza por las palabras cortas: las respuestas de dos o tres letras dan letras a las palabras largas que las cruzan.",
+        "Se escribe sin tildes, pero la Ñ tiene su propia casilla: AÑO se escribe con Ñ.",
+        "En el ordenador, Comprobar tacha las letras mal sin revelar nada. Úsalo antes de atascarte del todo.",
+        "¿Sigues atascado? Toca la cara de Hops y escribirá una letra correcta. El autodefinido cuenta entonces como práctica.",
+      ],
+      faq: [
+        ["¿Cómo se juega a los autodefinidos?", "Elige una definición, sigue su flecha y escribe la palabra en las casillas que señala. Las palabras se cruzan como en un crucigrama, así que cada respuesta ayuda con las demás. Llena todas las casillas sin fallos para terminar."],
+        ["¿En qué se diferencia de un crucigrama?", "En el crucigrama las definiciones van numeradas en una lista junto a la cuadrícula. En el autodefinido están dentro de la cuadrícula, y una flecha indica la palabra de cada una."],
+        ["¿Es gratis?", "Sí. Todos los autodefinidos son gratis, sin cuenta ni descargas, en el móvil y en el ordenador."],
+        ["¿Hay un autodefinido nuevo cada día?", "Sí. Cada día todos reciben el mismo de 9 × 9. Tienes un intento, y terminarlo mantiene tu racha diaria."],
+        ["¿Cómo funciona el desafío con un amigo?", "Elige Desafío, manda el enlace o usa la partida rápida. Los dos recibís la misma cuadrícula a la vez y gana quien la llene antes sin fallos."],
+      ],
+    },
     colorlines: {
       intro:
         "Juega gratis a Líneas de colores: mueve bolas de cristal por un tablero de 9 × 9 y alinea cinco o más del mismo color en fila, columna o diagonal para quitarlas y sumar puntos. Cada movimiento que no limpia nada trae tres bolas nuevas, así que el tablero se va llenando. Elige Fácil, Normal o Difícil, juega el tablero del día o reta a un amigo a 75 movimientos con las mismas bolas.",

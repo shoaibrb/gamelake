@@ -136,6 +136,7 @@ export const TABLE_GAMES = {
   typing: { kind: "race", seats: { min: 2, max: 2 }, race: "first", byLocale: true },
   // Maze: the same Normal maze for both, first through the moon gate wins
   maze: { kind: "race", seats: { min: 2, max: 2 }, race: "first" },
+  arrowwords: { kind: "race", seats: { min: 2, max: 2 }, race: "first", byLocale: true },
   // Dirt Flip: the same Pine Ridge level for both, the table replays each run from its keys, first over the line wins
   dirtflip: { kind: "race", seats: { min: 2, max: 2 }, race: "first" },
   // Yut Nori: 2–4 seats, the table throws the sticks

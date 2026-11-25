@@ -347,6 +347,38 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "Gratis woordspel online: raad het woord van 5 letters in 6 beurten. Groen staat goed, goud zit erin maar elders. Elke dag een nieuw woord en vrij oefenen.",
     },
   },
+  // Arrow Words (25 Nov 2026, Ahrefs): FR mots fléchés 68K (force 1 24K), TR çengel bulmaca 83K (çöz 22K), DE schwedenrätsel online 2.5K,
+  // NL zweedse puzzel 7.5K, ES autodefinidos 6.2K, BR palavras cruzadas diretas 1.2K; indexed in those markets + en.
+  arrowwords: {
+    en: {
+      title: "Arrow Words: Free Online Arrow Word Puzzles",
+      description: "Play arrow words free online: the clues sit inside the grid and point at their answers. Easy, Medium and Hard grids, a daily grid and a race with a friend.",
+    },
+    fr: {
+      title: "Mots fléchés gratuits en ligne : force 1 à 3",
+      description: "Mots fléchés gratuits en ligne : suis les flèches et remplis la grille. Force 1, 2 ou 3, une grille du jour et un défi contre un ami. Sans inscription.",
+    },
+    tr: {
+      title: "Çengel Bulmaca Çöz: Ücretsiz Online Bulmaca",
+      description: "Çengel bulmaca çöz, ücretsiz ve üyeliksiz: sorular karelerin içinde, oklar cevabı gösterir. Üç boy, günün bulmacası ve arkadaşınla yarış.",
+    },
+    de: {
+      title: "Schwedenrätsel online kostenlos spielen",
+      description: "Schwedenrätsel online kostenlos: Die Fragen stehen im Gitter, die Pfeile zeigen aufs Wort. Leicht, Mittel, Schwer, ein Tagesrätsel und ein Duell.",
+    },
+    nl: {
+      title: "Zweedse puzzel: gratis online invullen",
+      description: "Gratis Zweedse puzzel online: de omschrijvingen staan in de puzzel en de pijlen wijzen het woord aan. Drie formaten, een dagpuzzel en een duel.",
+    },
+    es: {
+      title: "Autodefinidos gratis online: juega ya",
+      description: "Autodefinidos gratis online: las definiciones están en la cuadrícula y las flechas señalan la palabra. Fácil, Medio, Difícil, uno diario y un desafío.",
+    },
+    pt: {
+      title: "Palavras Cruzadas Diretas: jogue grátis",
+      description: "Palavras cruzadas diretas online grátis: as dicas ficam na grade e as setas mostram a palavra. Fácil, Médio, Difícil, a grade do dia e um desafio.",
+    },
+  },
   // Color by Number (23 Nov 2026): US color by number 75K KD 41, JP 塗り絵 44K KD 9, FR coloriage magique 28K KD 0, BR jogo de pintar 7.3K
   colorbynumber: {
     en: {

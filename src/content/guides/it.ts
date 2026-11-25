@@ -163,6 +163,28 @@ const it: GuideSet = {
         ["Posso giocare a catena di parole online con gli amici?", "Sì. Tocca Online sulla scheda iniziale per aprire un tavolo e mandare il link agli amici, oppure usa Partita veloce per giocare con qualcuno che gioca nella tua lingua. Da 2 a 4 persone giocano a turno; se finisci il tempo o ti arrendi sei fuori, e vince l’ultimo rimasto. Hops prende i posti liberi."],
       ],
     },
+    arrowwords: {
+      intro:
+        "Gioca gratis alle parole a frecce online: le definizioni stanno dentro lo schema, e ogni casella di definizione indica con una freccia la parola che definisce, in orizzontale o in verticale. Scegli Facile, Medio o Difficile (schemi da 9, 11 e 13 caselle), gioca lo schema del giorno, uguale per tutti, o sfida un amico a riempire per primo lo stesso schema. Senza account e senza download, su telefono e computer.",
+      howTo: [
+        "Tocca una casella blu (una definizione) o una casella bianca per scegliere una parola. La freccia mostra dove inizia la parola e in che direzione va: → orizzontale, ↓ verticale.",
+        "Scrivi la risposta con la tastiera. Le caselle della parola diventano gialle e il cursore avanza da solo dopo ogni lettera.",
+        "Tocca di nuovo la stessa casella, o premi Spazio, per passare dalla parola orizzontale alla verticale che si incrociano lì. Tab passa alla parola successiva.",
+        "Riempi tutte le caselle. Quando lo schema è pieno il gioco lo controlla: le lettere sbagliate sono barrate in rosso, e uno schema senza errori è risolto.",
+      ],
+      tips: [
+        "Comincia dalle parole corte: le risposte di due o tre lettere danno lettere alle parole lunghe che le incrociano.",
+        "Si scrive senza accenti: CITTÀ diventa CITTA.",
+        "Al computer, Controlla barra le lettere sbagliate senza svelare niente.",
+        "Ancora bloccato? Tocca il viso di Hops e scriverà una lettera giusta. Lo schema conta allora come allenamento.",
+      ],
+      faq: [
+        ["Come si gioca alle parole a frecce?", "Scegli una definizione, segui la freccia e scrivi la parola nelle caselle che indica. Le parole si incrociano come in un cruciverba, quindi ogni risposta aiuta con le altre."],
+        ["È gratis?", "Sì. Tutti gli schemi sono gratis, senza account e senza download, su telefono e computer."],
+        ["C'è uno schema nuovo ogni giorno?", "Sì. Ogni giorno tutti ricevono lo stesso schema 9 × 9. Hai un tentativo, e finirlo tiene viva la tua serie."],
+        ["Come funziona la sfida?", "Scegli Sfida, manda il link o usa la partita veloce. Ricevete lo stesso schema nello stesso momento e vince chi lo riempie per primo senza errori."],
+      ],
+    },
     colorlines: {
       intro:
         "Gioca gratis a Linee di colori: sposta palline di vetro su un tabellone 9 × 9 e metti in fila cinque o più palline dello stesso colore in riga, colonna o diagonale per toglierle e fare punti. Ogni mossa che non toglie niente fa entrare tre palline nuove, e il tabellone si riempie piano piano. Scegli Facile, Normale o Difficile, gioca il tabellone del giorno o sfida un amico in 75 mosse con le stesse palline.",

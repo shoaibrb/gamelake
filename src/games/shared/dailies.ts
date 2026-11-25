@@ -83,6 +83,7 @@ export const DAILY_BITS = [
   "colorbynumber",
   "colorlines",
   "dirtflip",
+  "arrowwords",
 ] as const;
 
 /**

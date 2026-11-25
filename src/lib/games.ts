@@ -536,6 +536,33 @@ export const games: Game[] = [
     },
   },
   {
+    id: "arrowwords",
+    art: "arrowwords",
+    category: "word",
+    daily: true,
+    // Ahrefs 25 Nov 2026: TR çengel bulmaca 83K KD 24 (+ çöz 22K); FR mots fléchés 68K KD 22 (+ gratuits 29K, force 1 24K, force 2 18K);
+    // NL zweedse puzzel 7.5K KD 0; ES autodefinidos 6.2K KD 0; DE schwedenrätsel online 2.5K (+ schwedenrätsel 1.7K KD 14);
+    // BR palavras cruzadas diretas 1.2K KD 2. Under 900: US arrow words 20, UK arrowords 100, PL krzyżówka panoramiczna 350,
+    // IT parole crociate a schema libero 500; SE korsord 20K is the Crossword's term (no competing page): those pages stay noindex.
+    indexIn: ["en", "fr", "tr", "de", "nl", "es", "pt"],
+    name: { en: "Arrow Words", es: "Autodefinidos", pt: "Palavras Cruzadas Diretas", tr: "Çengel Bulmaca", fr: "Mots fléchés", de: "Schwedenrätsel", it: "Parole a frecce", pl: "Krzyżówka panoramiczna", nl: "Zweedse puzzel", sv: "Pilkorsord", ja: "アローワード", ko: "화살표 낱말퍼즐" },
+    slug: { en: "arrow-words", es: "autodefinidos", pt: "palavras-cruzadas-diretas", tr: "cengel-bulmaca", fr: "mots-fleches", de: "schwedenraetsel", it: "parole-a-frecce", pl: "krzyzowka-panoramiczna", nl: "zweedse-puzzel", sv: "pilkorsord", ja: "arrow-words", ko: "arrow-words" },
+    blurb: {
+      en: "A crossword with the clues inside the grid: follow each arrow and fill in the word. Three sizes, a daily grid and a race against a friend.",
+      es: "Un crucigrama con las definiciones dentro de la cuadrícula: sigue cada flecha y escribe la palabra. Tres tamaños, uno diario y una carrera con un amigo.",
+      pt: "Palavras cruzadas com as dicas dentro da grade: siga cada seta e escreva a palavra. Três tamanhos, uma grade do dia e uma corrida com um amigo.",
+      tr: "Soruları kareların içinde olan bulmaca: oku izle, kelimeyi yaz. Üç boy, günün bulmacası ve arkadaşınla yarış.",
+      fr: "Des mots fléchés gratuits en ligne : suis chaque flèche et remplis le mot. Trois forces, une grille du jour et un défi contre un ami.",
+      de: "Schwedenrätsel online: Die Fragen stehen im Gitter, folge dem Pfeil und trag das Wort ein. Drei Größen, ein Tagesrätsel und ein Duell.",
+      it: "Un cruciverba con le definizioni dentro lo schema: segui la freccia e scrivi la parola. Tre misure, uno schema del giorno e una sfida.",
+      pl: "Krzyżówka z hasłami w środku diagramu: idź za strzałką i wpisz słowo. Trzy rozmiary, krzyżówka dnia i wyzwanie ze znajomym.",
+      nl: "Een Zweedse puzzel online: de omschrijvingen staan in de puzzel, volg de pijl en vul het woord in. Drie formaten, een dagpuzzel en een duel.",
+      sv: "Ett korsord med ledtrådarna inne i rutnätet: följ pilen och fyll i ordet. Tre storlekar, dagens korsord och en tävling mot en vän.",
+      ja: "マスの中にヒントがあるクロスワード。矢印をたどってことばを入れましょう。3つの大きさ、今日のパズル、友だちとの対戦も。",
+      ko: "문제가 칸 안에 있는 낱말퍼즐이에요. 화살표를 따라 낱말을 채워요. 세 가지 크기, 오늘의 퍼즐, 친구와 대결도 있어요.",
+    },
+  },
+  {
     id: "colorlines",
     art: "colorlines",
     category: "puzzle",

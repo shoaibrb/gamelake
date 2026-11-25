@@ -163,6 +163,28 @@ const sv: GuideSet = {
         ["Kan jag spela ordkedja online med vänner?", "Ja. Tryck på Online på startkortet för att öppna ett bord och skicka länken till dina vänner, eller använd Snabbmatch för att möta någon som spelar på ditt språk. 2–4 personer turas om; får du slut på tid eller ger upp åker du ut, och den som är kvar sist vinner. Hops tar de tomma platserna."],
       ],
     },
+    arrowwords: {
+      intro:
+        "Lös pilkorsord gratis online: ledtrådarna står inne i rutnätet, och varje ledtrådsruta pekar med en pil på ordet den beskriver, vågrätt eller lodrätt. Välj Lätt, Medel eller Svår (rutnät med 9, 11 och 13 rutor), lös dagens korsord, samma för alla, eller utmana en vän att fylla samma korsord först. Utan konto och utan nedladdning, på mobil och dator.",
+      howTo: [
+        "Tryck på en blå ledtrådsruta eller en vit ruta för att välja ett ord. Pilen visar var ordet börjar och åt vilket håll det går: → vågrätt, ↓ lodrätt.",
+        "Skriv svaret med tangentbordet. Ordets rutor blir gula och markören flyttar sig själv efter varje bokstav.",
+        "Tryck på samma ruta igen, eller tryck på mellanslag, för att byta mellan det vågräta och det lodräta ordet. Tab hoppar till nästa ord.",
+        "Fyll alla rutor. När rutnätet är fullt rättar spelet det: fel bokstäver stryks över i rött, och ett felfritt korsord är löst.",
+      ],
+      tips: [
+        "Börja med de korta orden: svar på två eller tre bokstäver ger bokstäver till de långa orden som korsar dem.",
+        "Å, Ä och Ö är egna bokstäver i egna rutor.",
+        "På datorn stryker Rätta över fel bokstäver utan att avslöja något.",
+        "Fortfarande fast? Tryck på Hops ansikte så skriver han en rätt bokstav. Korsordet räknas då som träning.",
+      ],
+      faq: [
+        ["Hur löser man ett pilkorsord?", "Välj en ledtråd, följ pilen och skriv ordet i rutorna den pekar på. Orden korsar varandra som i ett vanligt korsord, så varje svar hjälper med de andra."],
+        ["Är det gratis?", "Ja. Alla korsord är gratis, utan konto och utan nedladdning, på mobil och dator."],
+        ["Finns det ett nytt korsord varje dag?", "Ja. Varje dag får alla samma korsord på 9 × 9 rutor. Du har ett försök."],
+        ["Hur fungerar utmaningen?", "Välj Utmaning, skicka länken eller använd snabbmatch. Ni får samma korsord samtidigt, och den som fyller det först utan fel vinner."],
+      ],
+    },
     colorlines: {
       intro:
         "Spela Färgkulor gratis online: flytta glaskulor på ett bräde med 9 × 9 rutor och lägg fem eller fler av samma färg i en rad, kolumn eller diagonal så försvinner de och ger poäng. Varje drag som inte tar bort något släpper in tre nya kulor, så brädet fylls sakta. Välj Lätt, Normal eller Svår, spela dagens bräde som är samma för alla eller utmana en vän på 75 drag med samma kulor.",

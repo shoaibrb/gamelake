@@ -254,7 +254,7 @@ const VS_GAMES = new Set<string>(vsGames);
 const TYPING_MAX = 1800;
 const MODES = new Set(["easy", "medium", "hard", "daily", "solo", "party", "stars", "time", "ms", "endless"]);
 /** Games whose every board is a time (fewest seconds first): Maze ranks the fastest escape on each size and the Daily, Spot the Difference the fastest level. */
-const TIME_GAMES = new Set(["maze", "spotdiff", "hidden", "colorbynumber"]);
+const TIME_GAMES = new Set(["maze", "spotdiff", "hidden", "colorbynumber", "arrowwords"]);
 /** Games whose Daily board alone is a time (fewest seconds first); their other boards are scores or stars. */
 const DAILY_TIME_GAMES = new Set(["dirtflip"]);
 const MAX_SCORE = 1_000_000;

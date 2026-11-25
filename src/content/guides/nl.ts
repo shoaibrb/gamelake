@@ -163,6 +163,29 @@ const nl: GuideSet = {
         ["Kan ik woordketting online spelen met vrienden?", "Ja. Tik op Online op de startkaart om een tafel te openen en je vrienden de link te sturen, of gebruik Snel spelen om iemand te treffen die in jouw taal speelt. 2 tot 4 mensen zijn om de beurt; is je tijd op of geef je op, dan lig je eruit, en wie als laatste over is wint. Hops neemt lege plekken in."],
       ],
     },
+    arrowwords: {
+      intro:
+        "Speel gratis een Zweedse puzzel online: de omschrijvingen staan in de puzzel zelf, en elk omschrijvingsvakje wijst met een pijl naar zijn woord, horizontaal of verticaal. Kies Makkelijk, Gemiddeld of Moeilijk (puzzels van 9, 11 en 13 vakjes), speel de dagpuzzel die voor iedereen gelijk is, of daag een vriend uit: jullie krijgen dezelfde puzzel en wie hem als eerste foutloos invult, wint. Zonder account, zonder download, op telefoon en computer.",
+      howTo: [
+        "Tik op een blauw omschrijvingsvakje of een wit vakje om een woord te kiezen. De pijl toont waar het woord begint en welke kant het op gaat: → horizontaal, ↓ verticaal.",
+        "Typ het antwoord met het toetsenbord. De vakjes van het woord worden geel en de cursor schuift na elke letter vanzelf door.",
+        "Tik nog eens op hetzelfde vakje of druk op de spatiebalk om te wisselen tussen het horizontale en het verticale woord. Tab springt naar het volgende woord.",
+        "Vul alle vakjes in. Is de puzzel vol, dan controleert het spel hem: foute letters worden rood doorgestreept, en een foutloze puzzel is opgelost.",
+      ],
+      tips: [
+        "Begin met de korte woorden: antwoorden van twee of drie letters geven letters aan de lange woorden die ze kruisen.",
+        "De IJ telt hier als twee letters, I en J, elk in een eigen vakje.",
+        "Op de computer streept Puzzel controleren foute letters door zonder iets te verklappen. Gebruik het voordat je helemaal vastzit.",
+        "Zit je nog vast? Tik op het gezicht van Hops en hij vult één goede letter in. De puzzel telt dan als oefening.",
+      ],
+      faq: [
+        ["Hoe werkt een Zweedse puzzel?", "Kies een omschrijving, volg de pijl en vul het woord in de vakjes in waar hij naar wijst. De woorden kruisen elkaar zoals in een kruiswoordpuzzel, dus elk antwoord helpt bij de andere. Vul alle vakjes goed in om de puzzel op te lossen."],
+        ["Wat is het verschil met een kruiswoordpuzzel?", "Bij een kruiswoordpuzzel staan de omschrijvingen genummerd in een lijst naast de puzzel. Bij een Zweedse puzzel staan ze in de puzzel zelf en wijst een pijl het woord aan."],
+        ["Is de Zweedse puzzel gratis?", "Ja. Alle puzzels zijn gratis, zonder account en zonder download, op telefoon en computer."],
+        ["Is er elke dag een nieuwe puzzel?", "Ja. Elke dag krijgt iedereen dezelfde puzzel van 9 × 9. Je hebt één poging, en wie hem oplost, houdt zijn dagreeks vast."],
+        ["Hoe werkt het duel?", "Kies Duel, stuur de link of gebruik Snel spelen. Jullie krijgen tegelijk dezelfde puzzel, en wie hem als eerste foutloos invult, wint."],
+      ],
+    },
     colorlines: {
       intro:
         "Speel Kleurballen gratis online: schuif glazen ballen over een bord van 9 × 9 en zet vijf of meer van één kleur op een rij, in een kolom of diagonaal om ze weg te spelen en punten te scoren. Elke zet die niets wegspeelt, laat drie nieuwe ballen binnen, dus het bord loopt langzaam vol. Kies Makkelijk, Normaal of Moeilijk, speel het dagbord dat voor iedereen gelijk is of daag een vriend uit voor 75 zetten met dezelfde ballen.",

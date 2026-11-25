@@ -7,6 +7,10 @@
   "src/games/applegame/strings.ts": [
    "appleStrings"
   ],
+  "src/games/arrowwords/strings.ts": [
+   "awStrings",
+   "KEYS"
+  ],
   "src/games/backgammon/strings.ts": [
    "bgStrings"
   ],

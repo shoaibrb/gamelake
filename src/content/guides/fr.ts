@@ -164,6 +164,29 @@ const fr: GuideSet = {
         ["Peut-on jouer à la chaîne de mots en ligne avec des amis ?", "Oui. Appuie sur En ligne sur la carte de départ pour créer une table et envoyer le lien à tes amis, ou utilise Partie rapide pour jouer avec quelqu’un qui joue dans ta langue. De 2 à 4 personnes jouent chacune leur tour ; si ton temps est écoulé ou si tu abandonnes, tu es éliminé, et le dernier en jeu gagne. Hops prend les places vides."],
       ],
     },
+    arrowwords: {
+      intro:
+        "Joue gratuitement aux mots fléchés en ligne : les définitions sont dans la grille, et chaque case définition montre d'une flèche le mot qu'elle définit, à l'horizontale ou à la verticale. Choisis la force 1, 2 ou 3 (grilles de 9, 11 et 13 cases), fais la grille du jour, la même pour tout le monde, ou défie un ami : vous recevez la même grille, et le premier qui la remplit sans faute gagne. Sans compte, sans téléchargement, sur téléphone comme sur ordinateur.",
+      howTo: [
+        "Touche une case bleue (une définition) ou n'importe quelle case blanche pour choisir un mot. La flèche indique où le mot commence et dans quel sens il va : → horizontal, ↓ vertical.",
+        "Tape la réponse au clavier. Les cases du mot passent en jaune et le curseur avance tout seul après chaque lettre.",
+        "Touche de nouveau la même case, ou appuie sur Espace, pour passer du mot horizontal au mot vertical qui s'y croisent. Tab passe au mot suivant.",
+        "Remplis toutes les cases. Quand la grille est pleine, le jeu la vérifie : les lettres fausses sont barrées en rouge, et une grille sans faute est terminée.",
+      ],
+      tips: [
+        "Commence par les petits mots : les réponses de deux ou trois lettres donnent des lettres aux mots plus longs qui les croisent.",
+        "Les mots fléchés écrivent sans accents ni cédille : ÉTÉ s'écrit ETE et GARÇON s'écrit GARCON.",
+        "Sur ordinateur, Vérifier la grille barre les lettres fausses sans rien révéler. Sers-t'en avant d'être complètement bloqué.",
+        "Toujours bloqué ? Touche le visage de Hops : il écrit une bonne lettre, mais la grille compte alors comme un entraînement.",
+      ],
+      faq: [
+        ["Comment jouer aux mots fléchés ?", "Choisis une définition, suis sa flèche et écris le mot dans les cases qu'elle désigne. Les mots se croisent comme dans des mots croisés, donc chaque réponse aide à trouver les autres. Remplis toutes les cases sans faute pour finir la grille."],
+        ["Quelle est la différence entre mots fléchés et mots croisés ?", "Dans les mots croisés, les définitions sont dans une liste numérotée à côté de la grille. Dans les mots fléchés, elles sont dans la grille elle-même, et une flèche montre le mot de chacune."],
+        ["Que veut dire force 1, force 2 ou force 3 ?", "C'est la difficulté de la grille. Ici, la force 1 est une grille de 9 × 9 avec une douzaine de mots, la force 2 une grille de 11 × 11 et la force 3 une grille de 13 × 13 avec environ 25 mots."],
+        ["Les mots fléchés sont-ils gratuits ?", "Oui. Toutes les grilles sont gratuites, sans compte ni téléchargement, sur téléphone et sur ordinateur."],
+        ["Y a-t-il une grille du jour ?", "Oui. Chaque jour, tout le monde reçoit la même grille de 9 × 9. Tu as un seul essai, et la finir garde ta série de jours."],
+      ],
+    },
     colorlines: {
       intro:
         "Joue gratuitement à Lignes de couleurs : déplace des boules de verre sur un plateau de 9 × 9 et aligne cinq boules ou plus d'une même couleur en ligne, en colonne ou en diagonale pour les effacer et marquer des points. Chaque coup qui n'efface rien fait entrer trois nouvelles boules, et le plateau se remplit peu à peu. Choisis Facile, Normal ou Difficile, joue le plateau du jour ou défie un ami sur 75 coups avec les mêmes boules.",

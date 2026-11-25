@@ -1242,6 +1242,26 @@ under the helmet). Own Cozy frame, phones SIDEWAYS only (`TurnSideways` + `lockL
   start card 1.5 s, ride 5.5 s), `cover.py` (frames for the cover); `/home/claude/tools/dirtflip/plugsim.ts`. Page guides in 12
   languages (`tools/dirtflip/guides.py`), guide how-to-play-dirt-flip (en).
 
+## Arrow Words (mots fléchés / Schwedenrätsel / çengel bulmaca, 25 Nov 2026)
+`src/games/arrowwords/` (id `arrowwords`; slugs on each market's term in games.ts: en arrow-words, fr mots-fleches (68K, force 1 24K), tr cengel-bulmaca
+(83K, çöz 22K), de schwedenraetsel (online 2.5K), nl zweedse-puzzel (7.5K), es autodefinidos (6.2K), pt palavras-cruzadas-diretas (1.2K);
+`indexIn` those + en; gameSeo titles for them). "Riviera Summer" look of the approved mockup (navy/sea blues, paper squares, sun yellow word,
+coral, Rammetto One titles + Kalam letters self-hosted in `/fonts/arrowwords.css`); own Cozy frame, upright only, genre grids.
+- `engine.ts` (pure, shared with the table): `build(pool, d, seed)` lays words from a clue pool on a 9/11/13 grid (`SIZES`); row 0 and
+  column 0 are edge; each word's clue sits in the square before it (`Cell` k "c" with up to one across + one down clue), letters agree
+  at crossings, no letters touch sideways; leftovers are dark `b`. A `byLetter` index keeps Hard ~130 ms. `isSolved`, `correctCount`,
+  `starsFor(hints)`, `DAILY_DIFF`/`RACE_DIFF` easy.
+- Clues: `bank/<l>.ts` (`WORD|clue` lines, short words to keep grids dense; fr tr de nl es pt en written for GameLake) + the Crossword's
+  banks for all 12 (`pool.ts` loads both per language with `import()`). Answers drop accents where those languages do (fr es pt it) and
+  keep their own letters elsewhere (Ñ Ç Ä Ş Å …); ja katakana (KanaPad), ko Hangul syllables typed as jamo.
+- Page: tap a clue or square, type, Space/second tap flips direction, Tab next word; a full grid is checked (wrong letters red);
+  Check the grid / Hops' letter (= practice). Saves `gl-arrowwords-<mode>-<locale>`, daily `gl-arrowwords-daily-<day>-<locale>` (+`-done`,
+  ONE_SHOT, bit appended to DAILY_BITS). Boards TIME (`TIME_GAMES`, `board: secs`). Challenge = race plugin `tables/src/plugins/arrowwords.ts`
+  ("first", byLocale): both get the grid from the table's seed; the browser sends its letters, the table counts the right ones and calls it
+  done only when all are right (≥ 250 ms a word since the start).
+- Guide how-to-play-arrow-words (en), page guides in 12 (`/home/claude/tools/aw/content.py`). Cover `/home/claude/tools/aw/cover/make.py`
+  (a real Easy grid). Density/timing checks `/home/claude/tools/aw/t2.mts`, `t3.mts`.
+
 ## Guides for Stop!, Color by Number, Color Lines (23 Nov 2026)
 Shoaib set the 900 rule aside for these ("disregard the 900 rule for now, get all ready"): every game's how-to-play guide is in all 12
 languages (`/home/claude/tools/i18nguides/*_howto.py`, shared writer `common.py`), and the Stop! categories-ideas guide (`categories-game-ideas`,

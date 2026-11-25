@@ -164,6 +164,28 @@ const pl: GuideSet = {
         ["Czy mogę grać w łańcuch słów online ze znajomymi?", "Tak. Na karcie startowej wybierz Online, aby otworzyć stół i wysłać znajomym link, albo wybierz Szybka gra, żeby zagrać z kimś, kto gra w twoim języku. Od 2 do 4 osób gra po kolei; gdy skończy ci się czas albo się poddasz, odpadasz, a wygrywa ostatnia osoba w grze. Hops zajmuje wolne miejsca."],
       ],
     },
+    arrowwords: {
+      intro:
+        "Rozwiązuj krzyżówki panoramiczne za darmo online: hasła są w środku diagramu, a każde pole z hasłem pokazuje strzałką słowo, które opisuje, poziomo albo pionowo. Wybierz poziom Łatwa, Średnia lub Trudna (diagramy 9, 11 i 13 pól), rozwiąż krzyżówkę dnia, taką samą dla wszystkich, albo zmierz się ze znajomym: dostajecie tę samą krzyżówkę, a wygrywa ten, kto pierwszy wypełni ją bez błędów. Bez konta i bez pobierania.",
+      howTo: [
+        "Dotknij niebieskiego pola z hasłem albo białego pola, żeby wybrać słowo. Strzałka pokazuje, gdzie słowo się zaczyna i w którą stronę biegnie: → poziomo, ↓ pionowo.",
+        "Wpisz odpowiedź z klawiatury. Pola słowa robią się żółte, a kursor sam przechodzi dalej po każdej literze.",
+        "Dotknij tego samego pola jeszcze raz albo naciśnij spację, żeby przejść między słowem poziomym i pionowym. Tab przechodzi do następnego słowa.",
+        "Wypełnij wszystkie pola. Gdy diagram jest pełny, gra go sprawdza: błędne litery są przekreślone na czerwono, a diagram bez błędów jest rozwiązany.",
+      ],
+      tips: [
+        "Zacznij od krótkich słów: odpowiedzi z dwóch, trzech liter dają litery dłuższym słowom, które je krzyżują.",
+        "Polskie litery wpisuje się w osobnych polach: Ą, Ę, Ł czy Ż to osobne litery.",
+        "Na komputerze przycisk Sprawdź przekreśla błędne litery, ale nic nie zdradza.",
+        "Dalej utknąłeś? Dotknij twarzy Hopsa, a wpisze jedną dobrą literę. Krzyżówka liczy się wtedy jako trening.",
+      ],
+      faq: [
+        ["Jak rozwiązywać krzyżówkę panoramiczną?", "Wybierz hasło, idź za strzałką i wpisz słowo w pola, które wskazuje. Słowa krzyżują się jak w zwykłej krzyżówce, więc każda odpowiedź pomaga w innych."],
+        ["Czy to jest za darmo?", "Tak. Wszystkie krzyżówki są za darmo, bez konta i bez pobierania, na telefonie i komputerze."],
+        ["Czy codziennie jest nowa krzyżówka?", "Tak. Każdego dnia wszyscy dostają tę samą krzyżówkę 9 × 9. Masz jedną próbę."],
+        ["Jak działa wyzwanie?", "Wybierz Wyzwanie, wyślij link albo użyj szybkiej gry. Dostajecie tę samą krzyżówkę w tej samej chwili, a wygrywa, kto pierwszy wypełni ją bez błędów."],
+      ],
+    },
     colorlines: {
       intro:
         "Zagraj w kulki za darmo online: przesuwaj szklane kulki po planszy 9 × 9 i ustawiaj pięć lub więcej kulek jednego koloru w rzędzie, kolumnie albo po skosie, żeby je zbić i zdobyć punkty. Każdy ruch, który niczego nie zbija, wpuszcza trzy nowe kulki, więc plansza powoli się zapełnia. Wybierz poziom Łatwy, Normalny lub Trudny, zagraj planszę dnia albo wyzwij znajomego na 75 ruchów z tymi samymi kulkami.",

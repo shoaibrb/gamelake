@@ -30,6 +30,7 @@ import { applegame } from "./applegame";
 import { reaction } from "./reaction";
 import { typing } from "./typing";
 import { maze } from "./maze";
+import { arrowwords } from "./arrowwords";
 import { dirtflip } from "./dirtflip";
 import { yutnori } from "./yutnori";
 import { karuta } from "./karuta";
@@ -136,6 +137,7 @@ export const PLUGINS: Record<TableGame, Plugin> = {
   reaction,
   typing,
   maze,
+  arrowwords,
   dirtflip,
   yutnori,
   karuta,

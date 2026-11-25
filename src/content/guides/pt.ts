@@ -164,6 +164,29 @@ const pt: GuideSet = {
         ["Posso jogar corrente de palavras online com amigos?", "Sim. Toque em Online no cartão inicial para criar uma mesa e mandar o link aos amigos, ou use Partida rápida para jogar com alguém que joga no seu idioma. De 2 a 4 pessoas jogam por vez; se o tempo acabar ou você desistir, sai do jogo, e vence quem ficar por último. O Hops ocupa os lugares vazios."],
       ],
     },
+    arrowwords: {
+      intro:
+        "Jogue palavras cruzadas diretas grátis online: as dicas ficam dentro da grade, e cada quadro de dica aponta com uma seta a palavra que define, na horizontal ou na vertical. Escolha Fácil, Médio ou Difícil (grades de 9, 11 e 13 casas), faça a grade do dia, igual para todo mundo, ou desafie um amigo: vocês recebem a mesma grade e ganha quem completar primeiro sem erros. Sem cadastro, sem download, no celular ou no computador.",
+      howTo: [
+        "Toque num quadro azul (uma dica) ou em qualquer casa branca para escolher uma palavra. A seta mostra onde a palavra começa e para onde vai: → horizontal, ↓ vertical.",
+        "Digite a resposta no teclado. As casas da palavra ficam amarelas e o cursor avança sozinho depois de cada letra.",
+        "Toque de novo na mesma casa, ou aperte Espaço, para trocar entre a palavra horizontal e a vertical que se cruzam ali. Tab pula para a próxima palavra.",
+        "Preencha todas as casas. Quando a grade fica cheia, o jogo confere: letras erradas ficam riscadas de vermelho, e uma grade sem erros está resolvida.",
+      ],
+      tips: [
+        "Comece pelas palavras curtas: respostas de duas ou três letras dão letras às palavras longas que as cruzam.",
+        "Escreve-se sem acentos, mas o Ç tem sua própria casa: LAÇO se escreve com Ç.",
+        "No computador, Conferir risca as letras erradas sem revelar nada. Use antes de travar de vez.",
+        "Ainda travado? Toque no rosto do Hops e ele escreve uma letra certa. A grade passa a contar como treino.",
+      ],
+      faq: [
+        ["Como jogar palavras cruzadas diretas?", "Escolha uma dica, siga a seta e escreva a palavra nas casas que ela indica. As palavras se cruzam como nas palavras cruzadas comuns, então cada resposta ajuda nas outras. Preencha todas as casas sem erros para terminar."],
+        ["Qual a diferença para as palavras cruzadas comuns?", "Nas palavras cruzadas comuns as dicas ficam numa lista numerada ao lado da grade. Nas diretas elas ficam dentro da própria grade, e uma seta mostra a palavra de cada dica."],
+        ["É grátis?", "Sim. Todas as grades são grátis, sem cadastro e sem download, no celular e no computador."],
+        ["Tem grade nova todo dia?", "Sim. Todo dia todo mundo recebe a mesma grade de 9 × 9. Você tem uma tentativa, e terminar mantém sua sequência diária."],
+        ["Como funciona o desafio com um amigo?", "Escolha Desafio, mande o link ou use a partida rápida. Vocês recebem a mesma grade ao mesmo tempo, e ganha quem completar primeiro sem erros."],
+      ],
+    },
     colorlines: {
       intro:
         "Jogue Linhas de cores grátis: mova bolas de vidro num tabuleiro de 9 × 9 e alinhe cinco ou mais da mesma cor em linha, coluna ou diagonal para limpá-las e marcar pontos. Cada jogada que não limpa nada traz três bolas novas, e o tabuleiro vai enchendo. Escolha Fácil, Normal ou Difícil, jogue o tabuleiro do dia ou desafie um amigo a 75 jogadas com as mesmas bolas.",

@@ -35,6 +35,7 @@ import stopIdeas from "./en/categories-game-ideas";
 import stopAnswers from "./en/categories-game-answers";
 import cbnHowToPlay from "./en/how-to-play-color-by-number";
 import linesHowToPlay from "./en/how-to-play-color-lines";
+import arrowHowToPlay from "./en/how-to-play-arrow-words";
 import isolationHowToPlay from "./en/how-to-play-isolation";
 import towerDefenseHowToPlay from "./en/how-to-play-tower-defense";
 import dirtFlipHowToPlay from "./en/how-to-play-dirt-flip";
@@ -325,6 +326,7 @@ export const articles: Article[] = [
   stopAnswers,
   cbnHowToPlay,
   linesHowToPlay,
+  arrowHowToPlay,
   isolationHowToPlay,
   towerDefenseHowToPlay,
   dirtFlipHowToPlay,

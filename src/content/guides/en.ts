@@ -166,6 +166,29 @@ const en: GuideSet = {
         ["Can I play word chain online with friends?", "Yes. Press Online on the start card to make a table and send your friends the link, or use Quick match to meet someone playing in your language. 2 to 4 people take turns; run out of time or give up and you are out, and the last one standing wins. Hops fills any empty seat."],
       ],
     },
+    arrowwords: {
+      intro:
+        "Play Arrow Words free online: a crossword where the clues sit inside the grid. Every clue square points with an arrow at the word it defines, across or down, so you never hunt for numbers in a list. Pick Easy, Medium or Hard (grids of 9, 11 and 13 squares), play the daily grid that is the same for everyone, or race a friend to fill the same grid first. Fans of the French mots fléchés, the German Schwedenrätsel and the Turkish çengel bulmaca will feel at home.",
+      howTo: [
+        "Tap a blue clue square, or any white square, to pick a word. The arrow shows where the word starts and which way it runs: → across, ↓ down.",
+        "Type the answer with the keyboard. The squares of the word turn yellow, and the cursor moves on by itself after each letter.",
+        "Tap the same square again, or press Space, to switch between the across and the down word that cross there. Tab jumps to the next word.",
+        "Fill every square. When the grid is full the game checks it: wrong letters are crossed in red, and a grid with every letter right is solved.",
+      ],
+      tips: [
+        "Start with the short words: two- and three-letter answers give you letters for the longer words that cross them.",
+        "Every letter belongs to a word in each direction it touches, so a letter you are sure of across is a free start for the word down.",
+        "On a computer, Check the grid crosses out wrong letters without giving anything away. Use it before you are completely stuck.",
+        "Still stuck? Tap Hops' face and he fills in one right letter. The grid then counts as practice and stays off the time boards.",
+      ],
+      faq: [
+        ["What are arrow words?", "Arrow words are crosswords with the clues written inside the grid. Each clue square has an arrow pointing to its answer, across or down. The French call them mots fléchés, Germans Schwedenrätsel, Dutch speakers Zweedse puzzel and Turkish players çengel bulmaca."],
+        ["How do you play?", "Pick a clue, follow its arrow and type the word into the squares it points to. Letters cross like in any crossword, so each answer helps with the words around it. Fill every square correctly to finish the grid."],
+        ["Is it free?", "Yes. Every grid is free on phone and computer, with no account and no download. Sign in only if you want your times on the leaderboards."],
+        ["Is there a new grid every day?", "Yes. The daily grid is a 9 × 9 grid that is the same for everyone that day. You get one go at it, and finishing it keeps your daily streak going."],
+        ["How does the race against a friend work?", "Pick Challenge, send the link or use Quick match. You both get the same grid at the same moment, and the first to fill every square correctly wins."],
+      ],
+    },
     colorlines: {
       intro:
         "Play Color Lines free online: move glass balls around a 9 × 9 board and line up five or more of one colour in a row, a column or a diagonal to clear them and score. Every move that clears nothing lets three new balls in, so the board slowly fills up. Plan your lines, keep the middle open, and see how long you can last. Pick Easy, Normal or Hard, play the daily board that is the same for everyone, or challenge a friend to 75 moves with exactly the same balls.",

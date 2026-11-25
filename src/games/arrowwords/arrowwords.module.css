@@ -1,0 +1,466 @@
+/* Arrow Words "Riviera Summer" (approved mockup 25 Nov 2026): a holiday puzzle magazine on a beach towel. Sea-blue clue
+   squares with white words and yellow arrows, pencil letters on cream, the word being filled sunny yellow, coral buttons,
+   a deep-navy bar with a yellow line. */
+.look {
+  --cz-ink: #17324a;
+  --cz-sub: #4a5f72;
+  --cz-card: #fffaf0;
+  --cz-line: #d8c59c;
+  --cz-tool: #1a5175;
+  --cz-btn: #e8694a;
+  --cz-btn-ink: #fff8ea;
+  --cz-btn-shadow: 0 5px 0 #b4492f;
+  --cz-on: #ffd166;
+  --cz-on-ink: #0e3a57;
+  --cz-accent: #e8694a;
+  --cz-card-a: #0e3a57;
+  --cz-card-b: #e8694a;
+  --cz-title: "Rammetto One", Georgia, serif;
+  --cz-num: "Figtree", var(--font-sans);
+  --cz-full-bg: #f6ecd6;
+  --cz-end: #fff8ea;
+  --cz-end-shadow: 0 0 0 2px #0e3a57, 0 24px 60px rgba(14, 58, 87, 0.35);
+  --cz-star: #ffd166;
+  --cz-star-off: rgba(14, 58, 87, 0.16);
+  --cz-go-radius: 16px;
+  --am-bg: #0e3a57;
+  --am-ink: #fff8ea;
+  --am-muted: #c9d8e4;
+  --am-line: rgba(255, 209, 102, 0.35);
+  --am-accent: #ffd166;
+  --am-on: #0e3a57;
+  --gl-shimmer-bg: #efe0c2;
+  --aw-navy: #0e3a57;
+  --aw-sea: #1d5f86;
+  --aw-blank: #12405e;
+  --aw-paper: #fffaf0;
+  --aw-sun: #ffe08a;
+  --aw-coral: #e8694a;
+  --aw-gold: #ffd166;
+  background: repeating-linear-gradient(90deg, #f6ecd6 0 120px, #f1e3c6 120px 240px);
+  color: var(--cz-ink);
+}
+
+/* the bar runs edge to edge in deep navy with a yellow line */
+.look :global([data-gl-bar]) {
+  --cz-ink: #fff8ea;
+  --cz-sub: #ffd166;
+  --cz-tool: #1a5175;
+  /* stats sit on sea-blue cards: cream numbers on the cream page card were invisible */
+  --cz-card: #1a5175;
+  --cz-line: rgba(255, 209, 102, 0.35);
+  margin: -10px calc(-1 * clamp(8px, 2vw, 18px)) 0;
+  padding: 8px clamp(8px, 2vw, 18px);
+  background: var(--aw-navy);
+  border-bottom: 4px solid var(--aw-gold);
+  color: #fff8ea;
+}
+:global(html.gl-full) .look :global([data-gl-bar]) {
+  margin-top: calc(-1 * (env(safe-area-inset-top) + 10px));
+  padding-top: calc(env(safe-area-inset-top) + 8px);
+  margin-left: calc(-1 * max(10px, env(safe-area-inset-left)));
+  margin-right: calc(-1 * max(10px, env(safe-area-inset-right)));
+  padding-left: max(10px, env(safe-area-inset-left));
+  padding-right: max(10px, env(safe-area-inset-right));
+}
+
+.body {
+  align-items: stretch;
+}
+.col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: 100%;
+}
+.grow {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.wide {
+  display: flex;
+  gap: clamp(24px, 4vw, 48px);
+  width: 100%;
+  height: 100%;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 8px;
+}
+
+/* ---------- the grid ---------- */
+.grid {
+  display: grid;
+  flex: none;
+  outline: 2px solid var(--aw-navy);
+  box-shadow: 0 14px 32px rgba(14, 58, 87, 0.18);
+}
+.grid > * {
+  width: var(--cell);
+  height: var(--cell);
+  box-sizing: border-box;
+  border: 1px solid var(--aw-navy);
+  margin: 0;
+  padding: 0;
+}
+.blank {
+  background: var(--aw-blank);
+}
+.clue {
+  display: flex;
+  flex-direction: column;
+  background: var(--aw-sea);
+  color: #fff8ea;
+  cursor: pointer;
+  font: 700 var(--clue) / 1.12 Figtree, var(--font-sans);
+  overflow: hidden;
+}
+.clue[data-on] {
+  background: var(--aw-coral);
+}
+.q {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  padding: 2px 3px;
+  text-align: center;
+  overflow: hidden;
+}
+.q[data-two] + .q {
+  border-top: 1px solid rgba(255, 248, 234, 0.5);
+}
+.qt {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+.q[data-two] .qt {
+  -webkit-line-clamp: 2;
+}
+.arrow {
+  color: var(--aw-gold);
+  font-weight: 800;
+  font-size: calc(var(--clue) * 1.25);
+  line-height: 1;
+}
+.clue[data-on] .arrow {
+  color: #fff8ea;
+}
+.letter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--aw-paper);
+  color: #24323f;
+  font: 700 var(--lt) / 1 Kalam, "Segoe Print", cursive;
+  cursor: pointer;
+}
+.letter[data-word] {
+  background: var(--aw-sun);
+}
+.letter[data-cur] {
+  box-shadow: inset 0 0 0 max(3px, calc(var(--cell) * 0.05)) var(--aw-coral);
+}
+.letter[data-bad] {
+  color: #c0392b;
+  background-image: linear-gradient(135deg, transparent 46%, rgba(192, 57, 43, 0.55) 47%, rgba(192, 57, 43, 0.55) 53%, transparent 54%);
+}
+.letter[data-rev] {
+  color: var(--aw-sea);
+}
+.letter:focus-visible,
+.clue:focus-visible {
+  outline: 3px solid var(--aw-coral);
+  outline-offset: -3px;
+}
+
+/* ---------- phone: the clue under the grid, then the keyboard ---------- */
+.clueBar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 16px;
+  background: var(--aw-navy);
+  color: #fff8ea;
+}
+.nav {
+  flex: none;
+  width: 40px;
+  height: 48px;
+  border: 0;
+  border-radius: 11px;
+  background: #1a5175;
+  color: #fff8ea;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.cbText {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.cbHead {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: var(--aw-gold);
+}
+.cbClue {
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.15;
+}
+.kb {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  width: calc(100% + 2 * clamp(8px, 2vw, 18px));
+  margin: 0 calc(-1 * clamp(8px, 2vw, 18px)) -10px;
+  padding: 10px 4px 12px;
+  background: var(--aw-navy);
+  box-sizing: border-box;
+}
+.side .kb {
+  width: 100%;
+  margin: 0;
+  border-radius: 16px;
+}
+.kbRow {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+}
+.key {
+  flex: 0 1 34px;
+  min-width: 0;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  border-radius: 9px;
+  background: #fff8ea;
+  color: var(--aw-navy);
+  font: 800 19px Figtree, var(--font-sans);
+  box-shadow: 0 3px 0 #b9a57e;
+  cursor: pointer;
+}
+.key:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #b9a57e;
+}
+.keyWide {
+  flex-basis: 54px;
+  font-size: 17px;
+}
+.keyFlip {
+  flex-basis: 46px;
+  background: var(--aw-gold);
+}
+
+/* ---------- desktop: the clue and the lists beside the grid ---------- */
+.side {
+  flex: 1 1 360px;
+  max-width: 480px;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.now {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 16px;
+  border-bottom: 2px dashed var(--cz-line);
+}
+.nowHead {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  color: #b4492f;
+}
+.nowClue {
+  font: 400 clamp(22px, 2.2vw, 30px) / 1.2 "Rammetto One", Georgia, serif;
+  color: var(--aw-navy);
+}
+.nowTip {
+  font-size: 14px;
+  color: var(--cz-sub);
+}
+.lists {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.lists ul {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.listHead {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: var(--aw-navy);
+}
+.item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 3px 8px;
+  margin-left: -8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #17324a;
+  font: 500 16px/1.35 Figtree, var(--font-sans);
+  cursor: pointer;
+}
+.item[data-done] {
+  color: #6f7f8c;
+  text-decoration: line-through;
+}
+.item[data-on] {
+  background: var(--aw-sun);
+  color: var(--aw-navy);
+  font-weight: 800;
+  text-decoration: none;
+}
+.btns {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.go {
+  height: 48px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--aw-coral);
+  color: #fff8ea;
+  font: 800 16px Figtree, var(--font-sans);
+  box-shadow: 0 4px 0 #b4492f;
+  cursor: pointer;
+}
+.ghostBtn {
+  height: 48px;
+  padding: 0 20px;
+  border: 2px solid var(--aw-navy);
+  border-radius: 14px;
+  background: transparent;
+  color: var(--aw-navy);
+  font: 800 16px Figtree, var(--font-sans);
+  cursor: pointer;
+}
+
+/* ---------- start card art and the grid being set ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: repeat(3, 34px);
+  outline: 2px solid var(--aw-navy);
+  box-shadow: 0 8px 18px rgba(14, 58, 87, 0.2);
+  transform: rotate(-4deg);
+}
+.hero > span {
+  width: 34px;
+  height: 34px;
+  box-sizing: border-box;
+  border: 1px solid var(--aw-navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 700 22px Kalam, cursive;
+}
+.hClue {
+  background: var(--aw-sea);
+  color: var(--aw-gold);
+  font: 800 16px Figtree, var(--font-sans) !important;
+}
+.hOn {
+  background: var(--aw-sun);
+}
+.hL {
+  background: var(--aw-paper);
+}
+.hBlank {
+  background: var(--aw-blank);
+}
+.hCoral {
+  background: var(--aw-coral);
+}
+.setting {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+.ghost {
+  width: min(86vw, 520px);
+  aspect-ratio: 1;
+  border-radius: 6px;
+}
+.raceBox {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .key:active {
+    transform: none;
+  }
+}
+
+/* On a phone's page the frame ends above the tab bar, so the keyboard's last row is never under it. */
+@media (max-width: 640px) and (orientation: portrait) {
+  :global(html:not(.gl-full)) .page.page {
+    height: max(520px, calc(100svh - 240px));
+  }
+}
+
+/* the clue bar takes the row's width (a narrow grid squeezed it and the clue wrapped three lines deep) */
+.cbWrap {
+  width: 100%;
+  max-width: 560px;
+}
+.cbHead {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cbClue {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+/* a race on a narrow screen: everything keeps its size and the frame scrolls (seats under the keyboard) */
+.page[data-flow] {
+  overflow-y: auto;
+}
+.page[data-flow] > * {
+  flex-shrink: 0;
+}
+:global(html:not(.gl-full)) .page.page[data-flow] {
+  height: auto;
+  overflow: visible;
+}

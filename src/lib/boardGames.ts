@@ -6,6 +6,7 @@ export const scoreGames = [
   "sudoku",
   "wordsearch",
   "crossword",
+  "arrowwords",
   "snake",
   "solitaire",
   "spider",
