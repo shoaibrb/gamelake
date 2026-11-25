@@ -1,0 +1,168 @@
+/* The Hardest Game: a floating steel arena at night (the approved 3D render). Navy glass cards with a cyan edge, the
+   jelly cube's coral for buttons, red for fails. The level itself is drawn on the canvas (draw.ts). */
+.look {
+  --cz-ink: #eaf6ff;
+  --cz-sub: #9fb8cf;
+  --cz-card: linear-gradient(180deg, rgba(12, 22, 42, 0.94), rgba(7, 12, 26, 0.94));
+  --cz-line: rgba(120, 205, 255, 0.24);
+  --cz-tool: rgba(255, 255, 255, 0.07);
+  --cz-btn: linear-gradient(180deg, #ff7a86, #ff4d5e 55%, #e0384a);
+  --cz-btn-ink: #fff;
+  --cz-btn-shadow: 0 5px 0 #8f1f2c;
+  --cz-on: #4fd1ff;
+  --cz-on-ink: #06121f;
+  --cz-accent: #4fd1ff;
+  --cz-card-a: #1b3b66;
+  --cz-card-b: #4fd1ff;
+  --cz-title: var(--font-display);
+  --cz-num: var(--font-display);
+  --cz-full-bg: #070c18;
+  --cz-end: linear-gradient(180deg, #0f1c36, #080f20);
+  --cz-end-shadow: 0 0 0 2px rgba(79, 209, 255, 0.32), 0 24px 60px rgba(0, 0, 0, 0.6);
+  --cz-star: #ffd27a;
+  --cz-star-off: rgba(255, 255, 255, 0.14);
+  --cz-go-radius: 12px;
+  background: #070c18;
+  color: #eaf6ff;
+}
+
+.field {
+  position: relative;
+  display: block;
+  padding: 0;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+/* the touch ring: where the finger went down, the knob shows the way it pulls */
+.joy {
+  position: absolute;
+  left: -54px;
+  top: -54px;
+  width: 108px;
+  height: 108px;
+  border-radius: 50%;
+  border: 2px solid rgba(143, 220, 255, 0.5);
+  background: radial-gradient(circle, rgba(79, 209, 255, 0.12), rgba(5, 12, 26, 0.3) 70%);
+  box-shadow: 0 0 24px rgba(79, 209, 255, 0.25);
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.12s;
+}
+.knob {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffa3ab, #ff4d5e 55%, #b1202f);
+  box-shadow: 0 0 18px rgba(255, 77, 94, 0.7);
+}
+
+.hint {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(5, 10, 22, 0.66);
+  color: #b8cde0;
+  font-size: 12.5px;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: hintOut 0.6s ease 6s forwards;
+}
+@keyframes hintOut {
+  to {
+    opacity: 0;
+  }
+}
+
+.fails {
+  font-style: normal;
+  color: #ff8a98;
+}
+
+/* the level picker on the start card */
+.levels {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 56px));
+  justify-content: center;
+  gap: 8px;
+  margin: 4px 0 2px;
+}
+.lvl {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  padding: 8px 0 7px;
+  border: 0;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 0 0 1px rgba(120, 205, 255, 0.22);
+  color: #eaf6ff;
+  cursor: pointer;
+  font: inherit;
+}
+.lvl[data-on] {
+  background: rgba(79, 209, 255, 0.16);
+  box-shadow: inset 0 0 0 2px #4fd1ff, 0 0 14px rgba(79, 209, 255, 0.35);
+}
+.lvl:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+.lvl:focus-visible {
+  outline: 3px solid #4fd1ff;
+  outline-offset: 2px;
+}
+.num {
+  font-family: var(--font-display);
+  font-size: 18px;
+  line-height: 1;
+}
+.stars {
+  display: flex;
+  gap: 2px;
+}
+.stars i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+}
+.stars i[data-on] {
+  background: #ffd27a;
+  box-shadow: 0 0 6px rgba(255, 190, 70, 0.8);
+}
+.fl {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 18px;
+  padding: 1px 5px;
+  border-radius: 9px;
+  background: #3a0f1c;
+  box-shadow: inset 0 0 0 1px rgba(255, 90, 110, 0.5);
+  color: #ffb3bd;
+  font-size: 10.5px;
+  line-height: 15px;
+}
+.lvlName {
+  grid-column: 1 / -1;
+  margin: 4px 0 0;
+  text-align: center;
+  color: #9fb8cf;
+  font-size: 13px;
+}

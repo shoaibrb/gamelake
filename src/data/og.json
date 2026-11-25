@@ -59,6 +59,7 @@
   "/covers/goosquad.webp": "/og/goosquad-eae5ed782a.jpg",
   "/covers/groups.webp": "/og/groups-9805cecae1.jpg",
   "/covers/hangman.webp": "/og/hangman-ccb5882e1e.jpg",
+  "/covers/hardest.webp": "/og/hardest-d41e763641.jpg",
   "/covers/hearts.webp": "/og/hearts-6f763a9d4c.jpg",
   "/covers/heartstring.webp": "/og/heartstring-e29883963a.jpg",
   "/covers/hidden.webp": "/og/hidden-bedbadd7df.jpg",
@@ -165,7 +166,7 @@
   "/covers/yutnori.webp": "/og/yutnori-616a5fbb99.jpg"
  },
  "sets": {
-  "cat-arcade": "/og/set-cat-arcade-fe99fed296.jpg",
+  "cat-arcade": "/og/set-cat-arcade-b9bd362ce4.jpg",
   "cat-board": "/og/set-cat-board-f70ba43e10.jpg",
   "cat-cards": "/og/set-cat-cards-5eec33df72.jpg",
   "cat-io": "/og/set-cat-io-8fc3820b17.jpg",
@@ -242,6 +243,7 @@
   "/covers/goosquad.webp": "d3ddd817af",
   "/covers/groups.webp": "c781f1c640",
   "/covers/hangman.webp": "6aa8064ff2",
+  "/covers/hardest.webp": "da9a83af18",
   "/covers/hearts.webp": "0416bae64c",
   "/covers/heartstring.webp": "1755585e31",
   "/covers/hidden.webp": "ef7652aea9",

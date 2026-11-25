@@ -372,6 +372,31 @@ const en: GuideSet = {
         ["What is bikjang?", "When the two generals face each other on a file with nothing between them. The other side must break it on the next move; if they don't, the game ends on points."],
       ],
     },
+    hardest: {
+      intro:
+        "Play The Hardest Game free online: steer a red cube from the green start pad to the gold finish while blue orbs sweep the floor on fixed patterns. Take every coin on the way, rest on the green pads, and count your fails. No download, and it plays on a computer or a phone.",
+      howTo: [
+        "Pick a level on the start card and press Play. Levels open one after another.",
+        "Move with the arrow keys or WASD. On a phone, put your finger down anywhere and drag the way you want to go; the cube moves while you hold.",
+        "Touching a blue orb is a fail: you go back to the last green pad you reached, and the coins you took since then go back too. A red ghost cube marks the spot.",
+        "Take every gold coin, then reach the gold finish to clear the level. Press R to start the level again at any time.",
+      ],
+      tips: [
+        "Watch before you move. Every orb repeats the same path at the same speed, so a gap that opens once will open again.",
+        "Stand still on a green pad until the orbs line up the way you want, then go in one smooth run.",
+        "Take a coin and head straight back to a safe pad: coins are kept only once you reach a pad with them.",
+        "Use the ghost cubes. A cluster of them shows exactly where your timing is off.",
+        "Diagonal moves are not faster than straight ones, so cut corners only when it shortens the way.",
+        "Stuck? Teach me sends Hops' ghost through the level beside you. Follow it once, then try alone; that run stays off the leaderboard.",
+      ],
+      faq: [
+        ["Is the game really fair?", "Yes. The orbs move on fixed patterns that depend only on time, never on where you are. Every level was cleared by our solver bot with a wider berth round the orbs than you need, so each one can be beaten by skill alone."],
+        ["Do fails cost anything?", "No. Fails are counted, not punished. Clearing a level with no fails earns three stars, with up to three fails two stars, and otherwise one."],
+        ["How many levels are there?", "Ten levels are open in this playtest, from single lanes of orbs to spinning wheels and rings. More worlds are on the way."],
+        ["Can I play it on my phone?", "Yes. Hold your phone upright and the level turns so the start is at the bottom; drag anywhere on the screen to steer."],
+        ["What is the leaderboard?", "The board counts your stars over every level you have cleared, so fewer fails on more levels climbs it."],
+      ],
+    },
     maze: {
       intro:
         "Play a free maze game online: carry the lantern through a hedge maze at night, from the stone lantern in one corner to the glowing moon gate in the other. Every maze has exactly one way out. Pick Easy, Normal or Hard (a dark night where only your lantern lights the way), try the Daily maze or race a friend through the same maze.",

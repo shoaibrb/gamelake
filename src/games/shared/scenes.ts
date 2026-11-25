@@ -1221,6 +1221,16 @@ export const SCENES: Record<string, Scene> = {
       ["rings", 94, 12, 90, 0, 0.05],
     ],
   },
+  // The Hardest Game: the night arena (navy steel, a faint cyan glow at two corners)
+  hardest: {
+    c: ["#0d1a30", "#091326", "#060c19"],
+    ink: "#4fd1ff",
+    a: 0.06,
+    marks: [
+      ["rings", 6, 86, 120, 0],
+      ["rings", 94, 12, 90, 0, 0.05],
+    ],
+  },
   // Maze: a night garden, faint rings of lantern light at two corners
   maze: {
     c: ["#14281e", "#0f1f17", "#0a1611"],

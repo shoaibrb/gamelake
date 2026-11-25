@@ -172,6 +172,9 @@
   "src/games/hangman/words.ts": [
    "EVERYDAY"
   ],
+  "src/games/hardest/strings.ts": [
+   "hardestStrings"
+  ],
   "src/games/hearts/strings.ts": [
    "heartsStrings"
   ],

@@ -49,6 +49,7 @@ export const BOARD_TABS: Record<string, BoardTab[]> = {
   rivercrossing: [{ id: "easy", label: LEVELS(1, 2) }, { id: "medium", label: LEVELS(3, 4) }, { id: "hard", label: LEVELS(5) }, { id: "daily" }],
   // co-op games for two (17 Nov 2026): stars collected over all levels, the fastest escape (seconds, fewest first)
   heartstring: [{ id: "stars", label: STARS }],
+  hardest: [{ id: "stars", label: STARS }],
   // Endless: the most waves held in one game, any map
   towerdefense: [{ id: "stars", label: STARS }, { id: "endless", label: ENDLESS }],
   dirtflip: [{ id: "stars", label: STARS }, { id: "daily" }],

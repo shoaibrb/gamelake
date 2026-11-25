@@ -66,6 +66,7 @@ const Isolation = dynamic(() => withSlices(import("@/games/isolation/Isolation")
 const ArrowWords = dynamic(() => withSlices(import("@/games/arrowwords/ArrowWords")).then((m) => m.ArrowWords));
 const ColorLines = dynamic(() => withSlices(import("@/games/colorlines/ColorLines")).then((m) => m.ColorLines));
 const Maze = dynamic(() => withSlices(import("@/games/maze/Maze")).then((m) => m.Maze));
+const Hardest = dynamic(() => withSlices(import("@/games/hardest/Hardest")).then((m) => m.Hardest));
 const YutNori = dynamic(() => withSlices(import("@/games/yutnori/YutNori")).then((m) => m.YutNori));
 const Janggi = dynamic(() => withSlices(import("@/games/janggi/Janggi")).then((m) => m.Janggi));
 const GoGame = dynamic(() => withSlices(import("@/games/go/Go")).then((m) => m.Go));
@@ -257,6 +258,8 @@ export function GameSwitch({ id, locale, v, deck, fallback }: { id: string; loca
         <ColorLines locale={locale} />
       ) : id === "maze" ? (
         <Maze locale={locale} />
+      ) : id === "hardest" ? (
+        <Hardest locale={locale} />
       ) : id === "yutnori" ? (
         <YutNori locale={locale} />
       ) : id === "janggi" ? (

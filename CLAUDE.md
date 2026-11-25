@@ -1356,6 +1356,28 @@ Same device 2–4, Online; Menu during a game reopens it with a ✕).
   65% of the small plants (same layout, `keep`), touch screens 30% of the small plants. The online card's "Hops fills empty seats"
   switch takes the Cozy look's ink (`data-ol="hops"` in cozy.module.css: it was light text on cream in every Cozy game).
 
+## The Hardest Game (playtest, 26 Nov 2026)
+`src/games/hardest/` (id `hardest`, /games/hardest-game/ in every language, `playtest: true`, `indexIn: ["en"]` until the per-market
+Ahrefs check; Shoaib: build first, SEO after). Names avoid the "World's Hardest Game" brand (ja いちばんむずかしいゲーム, ko 가장 어려운 게임).
+Shoaib's direction: the level IS the game screen (never a view of it from a distance or an angle), with real rendered graphics. The
+look comes from a Blender scene on his PC (`Documents\GameLake\hardest\scene.py`: a metal arena over a cloud sea, Poly Haven CC0);
+the game's sprites were baked there (`sprites.py` → `public/hardest/*.webp`, SOURCE.txt; the orb is drawn procedurally). Cover = a
+crop of the angled render.
+- `engine.ts` (pure, 60 Hz, exact maths, ready for a race plugin): tiles `#` wall, `.` floor, `S` start, `C` checkpoint, `F` finish;
+  orbs on fixed time-only patterns (`line`, `loop`, `orbit`, whole-step cycles; fair play), player square `HALF` 0.27 at `SPEED` 3 t/s,
+  8 ways (diagonals not faster), a fail sends you to the last pad reached and drops the coins carried since (kept = taken to a pad),
+  ghost cubes (`marks`) where you failed; `step(s, bits, pad)`; `replay`; `starsOf` 3/2/1 by fails (0 / ≤3 / more).
+- `levels.ts`: 10 levels (World 1 · Patrol + wheels/rings/loops). Every level must pass the solver bot (BFS over position, time in the
+  cycle and coins, inputs held 6 steps, orbs widened by 0.08: `tools/hardest/check.ts`, outside the repo); its runs are `ghosts.json`
+  (Teach me = Hops' ghost runs the level beside you, practice). Re-run it after any engine or level change.
+- `draw.ts`: one canvas fills the frame, walls run to every edge, cyan lips where floor meets wall, rails faint; upright screens turn
+  the level (start at the bottom, `toLevelBits` maps keys/drags). `Hardest.tsx`: Cozy frame, level picker on the start card, drag
+  anywhere on touch (a ring shows the pull), arrows/WASD, R restarts; save `gl-hardest` {open, best per level, fails}; board
+  `hardest-stars` = stars over all levels (boardModes `stars`). Own sounds `audio.ts`, no music. Test hook (`__GL_TEST__`):
+  `__hg.auto()` plays the solver's run. Test `/home/claude/tests/hardest/play.py pc|ph` (out/ on 8791).
+- Not built yet: online Challenge (same level, fewest fails/time), Daily, worlds 2–4 (40 levels planned), page guides in the other 11
+  languages, SEO.
+
 ## Guides for Stop!, Color by Number, Color Lines (23 Nov 2026)
 Shoaib set the 900 rule aside for these ("disregard the 900 rule for now, get all ready"): every game's how-to-play guide is in all 12
 languages (`/home/claude/tools/i18nguides/*_howto.py`, shared writer `common.py`), and the Stop! categories-ideas guide (`categories-game-ideas`,

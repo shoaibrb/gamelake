@@ -34,6 +34,8 @@ export const scoreGames = [
   "reaction",
   "typing",
   "maze",
+  // The Hardest Game: stars over every level cleared (3 with no fails, 2 with up to 3)
+  "hardest",
   "wordchain",
   "stop",
   "colorbynumber",

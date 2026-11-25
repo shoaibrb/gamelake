@@ -1,0 +1,3 @@
+The Hardest Game's sprites: baked in Blender (Documents\GameLake\hardest\sprites.py on Shoaib's PC) by GameLake, with
+Poly Haven textures (CC0): metal_plate_02 (floor), rusty_metal_02 (walls, recoloured), kloppenheim_02 (lighting HDRI).
+orb.webp is drawn procedurally (no outside source).
