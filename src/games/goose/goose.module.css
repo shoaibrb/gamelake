@@ -58,8 +58,12 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+  padding: 10px 10px 14px;
   pointer-events: none;
+}
+/* The notch and home bar only touch the game in full screen; on the page they'd push the HUD down for nothing. */
+:global(html.gl-full) .hud {
+  padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
 }
 .top {
   display: grid;
