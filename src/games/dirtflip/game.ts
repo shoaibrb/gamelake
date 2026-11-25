@@ -544,24 +544,39 @@ export async function mountDF(el: HTMLElement, host: Host, finishWord: string): 
   };
 
   /**
-   * The ground the meadow, firs and props stand on, sampled every metre from the drawn dirt line (`vd`):
-   * `rim` = the dirt with its pits bridged at their edges' height (hills, valleys, tables, steps and bumps keep their
-   * shape: closing every hollow up to 14 m wide used to fill valleys and the dips between bumps, and the earth bank
-   * that closes a pit then stood behind them as a big dirt mound or a row of saw teeth), the highest dirt within half
-   * a metre so the meadow's edge never dips under the trail between samples; `low` = the lowest dirt near each sample
-   * (the verge in front follows it so pits still read); and `wide` = rim averaged over ±WIDE metres, which the
-   * meadow eases into as it runs away from the trail.
+   * The ground the meadow, firs and props stand on, sampled every metre from the drawn dirt line (`vd`). The trail is a
+   * dirt embankment on that ground, so the grass never copies the trail's own shapes (25 Nov 2026, Shoaib: green
+   * ridges and mounds beside bumps, tables and hills): `base` = the lowest the trail gets within ±BASE_W metres (pits
+   * bridged), averaged over the same reach. It is never above the trail (each average takes in the trail's own height
+   * at x), it follows long climbs and descents, and bumps, tables, kickers and short hills stand up out of it.
+   * `pitLow` = the bottom of a pit near x (the verge in front dips into it so pits still read; 1e6 elsewhere), and
+   * `wide` = base averaged over ±WIDE metres, which the meadow eases into as it runs away from the trail.
    */
+  const BASE_W = 10;
   const WIDE = 24;
   let gx0 = 0;
   let vd: [number, number][] = [];
-  let rim = new Float32Array(1);
+  let base = new Float32Array(1);
   let wide = new Float32Array(1);
-  let low = new Float32Array(1);
+  let pitLow = new Float32Array(1);
+  let verge = new Float32Array(1);
   const sample = (a: Float32Array, x: number) => {
     const f = Math.max(0, Math.min(a.length - 1.001, x - gx0));
     const i = Math.floor(f);
     return a[i] + (a[i + 1] - a[i]) * (f - i);
+  };
+  /** Average of `a` over ±r samples (a running sum). */
+  const boxAvg = (a: Float32Array, r: number) => {
+    const n = a.length;
+    const pre = new Float64Array(n + 1);
+    for (let i = 0; i < n; i++) pre[i + 1] = pre[i] + a[i];
+    const out = new Float32Array(n);
+    for (let i = 0; i < n; i++) {
+      const lo = Math.max(0, i - r);
+      const hi = Math.min(n - 1, i + r);
+      out[i] = (pre[hi + 1] - pre[lo]) / (hi - lo + 1);
+    }
+    return out;
   };
   function buildGround(xa: number, xb: number) {
     gx0 = Math.floor(xa);
@@ -575,29 +590,29 @@ export async function mountDF(el: HTMLElement, host: Host, finishWord: string): 
       for (const [a, b, ha, hb] of pits) if (x >= a - 0.05 && x <= b + 0.05) return ha + ((x - a) / Math.max(0.1, b - a)) * (hb - ha);
       return at(x);
     };
-    rim = new Float32Array(n);
-    low = new Float32Array(n);
+    // the lowest bridged dirt round each metre (a quarter-metre look, so nothing between samples dips under it)
+    const lo = new Float32Array(n);
+    pitLow = new Float32Array(n).fill(1e6); // "no pit here" (finite: samples are interpolated)
     for (let i = 0; i < n; i++) {
       const x = gx0 + i;
-      let hi = -Infinity;
-      let lo = Infinity;
-      for (let q = -4; q <= 4; q++) {
-        hi = Math.max(hi, bridged(x + q * 0.125));
-        lo = Math.min(lo, at(x + q * 0.25));
-      }
-      rim[i] = hi;
-      low[i] = lo;
+      let m = Infinity;
+      for (let q = -2; q <= 2; q++) m = Math.min(m, bridged(x + q * 0.25));
+      lo[i] = m;
+      for (const [a, b] of pits) if (x > a - 1.5 && x < b + 1.5) pitLow[i] = Math.min(pitLow[i], at(Math.max(a, Math.min(b, x))), at((a + b) / 2));
     }
-    wide = new Float32Array(n);
+    // lowest within ±BASE_W, then averaged over ±BASE_W: every value averaged in is ≤ the trail at x
+    const env = new Float32Array(n);
     for (let i = 0; i < n; i++) {
-      let sum = 0;
-      let c = 0;
-      for (let k = Math.max(0, i - WIDE); k <= Math.min(n - 1, i + WIDE); k++) {
-        sum += rim[k];
-        c++;
-      }
-      wide[i] = sum / c;
+      let m = Infinity;
+      for (let k = Math.max(0, i - BASE_W); k <= Math.min(n - 1, i + BASE_W); k++) m = Math.min(m, lo[k]);
+      env[i] = m;
     }
+    base = boxAvg(env, BASE_W);
+    wide = boxAvg(base, WIDE);
+    // the verge's edge in front: under the base, dipping into pits with sloped sides (a 1 m step was a wall of grass)
+    const v = new Float32Array(n);
+    for (let i = 0; i < n; i++) v[i] = Math.min(base[i] - 0.45, pitLow[i] - 0.55);
+    verge = boxAvg(v, 2);
   }
   /** How far from the trail's edge (metres) the meadow has fully eased into the wide ground. */
   const EASE = 22;
@@ -607,13 +622,12 @@ export async function mountDF(el: HTMLElement, host: Host, finishWord: string): 
     const dz = back ? Math.max(0, ZF - z) : z - ZB;
     const t = Math.min(1, dz / EASE);
     const e = t * t * (3 - 2 * t);
-    // in front the verge sits a little under the trail (pits included) so its earth face and the pits show; behind,
-    // the meadow meets the trail's edge, bridging the pits
-    const near = back ? sample(rim, x) + 0.04 : sample(low, x) - 0.55;
-    // the verge in front never climbs above the trail towards the camera (it would hide it); by a pit it dips with
-    // the pit and comes back up to the pit's edges further out (it used to stay down: a canyon as deep as the pit cut
-    // right across the field towards the camera, a wall of grass when the camera dropped into it)
-    const far = back ? sample(wide, x) - 0.3 : Math.min(sample(wide, x) - 0.3, sample(rim, x) - 0.55);
+    const g = sample(base, x);
+    // behind, the meadow runs just under the trail's back edge; in front the verge sits lower, so the earth face shows
+    // the embankment, and by a pit it dips into the pit (only close to the trail, so no canyon runs across the field)
+    const near = back ? g - 0.06 : sample(verge, x);
+    // further out the verge never climbs towards the camera above the ground by the trail (it would hide the trail)
+    const far = back ? sample(wide, x) - 0.3 : Math.min(sample(wide, x) - 0.3, g - 0.45);
     return near + (far - near) * e;
   };
 

@@ -1222,8 +1222,7 @@ under the helmet). Own Cozy frame, phones SIDEWAYS only (`TurnSideways` + `lockL
   (`WHEELIE_H`, the rider feathers it towards `WHEELIE_A` ~70°, damped), gas alone never does; hard braking dips the
   nose (`STOPPIE_H`). `/home/claude/tools/dirtflip/flagstart.mts` rides from a standstill at every flag and must say
   0 stuck; `wh2.mts` prints wheelie angles. The meadow, verge, firs and props all stand on one ground (`groundAt` in
-  game.ts: the dirt with pits bridged, `rim`, easing into a wide average `wide`; the verge in front only falls away
-  from the trail) with an earth bank where a pit dips below it. The restart button pulses after 3 s without progress.
+  game.ts: see the terrain fixes below) with an earth bank where a pit dips below it. The restart button pulses after 3 s without progress.
 - Menus (24 Nov 2026, Shoaib picked A "Race plate" of the canvas https://claude.ai/artifact/Y7GcKibVP1bLU1xt8SNmK3): no Cozy
   card. `Menu.tsx` + `menu.module.css` (container units): `PlateMenu` = a yellow number plate (#level, name, world · level · best,
   total stars) over the live trail, where Hops rides the picked level from `ghosts.json` (`show(level, demo)` in game.ts: replays the
@@ -1247,11 +1246,13 @@ under the helmet). Own Cozy frame, phones SIDEWAYS only (`TurnSideways` + `lockL
     Chrome. PAR kept as it was (the new bot flips far more than a player would; star times are Shoaib's approved
     difficulty). Re-run the bot after ANY change to engine.ts, track.ts or levels.ts, and check flag starts (0 stuck).
   - game.ts draws the dirt as `wheelDirt(lv)`: every hollow narrower than a wheel rounded to WHEEL_R (what a tyre can
-    touch), pits left alone. The meadow's `rim` bridges only pits (k 5 floors), not valleys: the old 14 m closing
-    filled the valley between two hills and the dips between bumps, and the earth bank then stood behind the trail
-    as a big dirt pyramid / saw teeth. The front verge by a pit comes back up to the pit's edge further out (it cut a
-    pit-deep canyon across the whole field). The trail's top shares points between pieces (smooth shading on curves;
-    new points only at real corners). `dirtAt` is a binary search now.
+    touch), pits left alone. The ground (meadow, verge, firs, props) is `base`: the lowest the trail gets within
+    ±10 m (pits bridged), averaged over ±10 m, so it is never above the trail and the trail stands on it as a dirt
+    embankment; bumps, tables, kickers and short hills never show in the grass (Shoaib, second look: "still some
+    elevations you can see"; the old 14 m closing built dirt pyramids / saw teeth behind valleys and bumps). The verge
+    in front sits 0.45 m under `base` and dips into pits with sloped sides only near the trail (`verge`). The trail's
+    top shares points between pieces (smooth shading on curves; new points only at real corners). `dirtAt` is a
+    binary search now.
 - SEO (Ahrefs 24 Nov 2026): no guide terms anywhere (questions ≤ 80 in BR/ES/TR/FR/DE/US), so the how-to-play stays English only.
   Wheelies are in the titles/descriptions instead: US dirt bike games 12K KD 61, wheelie games 5.5K, BR jogo de moto de grau 5.3K.
 - Tests: `/home/claude/tests/dirtflip/play.py pc|ph` (level 1 on gas to the end card, out/ on 8791), `daily.py` (Daily one go +
