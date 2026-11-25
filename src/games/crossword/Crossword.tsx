@@ -25,7 +25,8 @@ import { chrome, extra } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
-import { haptic, sfx, unlock } from "../shared/sfx";
+import { haptic, unlock } from "../shared/sfx";
+import { cwSfx } from "./audio";
 import sh from "../shared/shell.module.css";
 import { keyboards, normalizeKey, valClues, xmasClues } from "./clues";
 import KanaPad, { type KanaMod } from "../shared/KanaPad";
@@ -163,14 +164,14 @@ export function Crossword({ locale, xmas = false, val = false }: { locale: Local
     onEmote: (seat, id) => {
       const mine = seat === table.view?.you;
       setEmote({ text: o.emotes[id] ?? "", mine, key: Date.now() });
-      if (!mine) sfx.pop(4);
+      if (!mine) cwSfx.pop(4);
       if (emoteTimer.current) clearTimeout(emoteTimer.current);
       emoteTimer.current = setTimeout(() => setEmote(null), 2200);
     },
     onReply: (d) => {
       const n = (d as { wrong?: number }).wrong ?? 0;
       say("nervous", o.wrong(n));
-      sfx.unflag();
+      cwSfx.unflag();
       haptic([30, 30, 30]);
     },
   });
@@ -292,7 +293,7 @@ export function Crossword({ locale, xmas = false, val = false }: { locale: Local
   useEffect(() => {
     if (wasCounting.current && !counting && race && view?.status === "playing") {
       say("happy", o.go);
-      sfx.flag();
+      cwSfx.flag();
     }
     wasCounting.current = counting;
   }, [counting, race, view?.status, say, o.go]);
@@ -377,7 +378,7 @@ export function Crossword({ locale, xmas = false, val = false }: { locale: Local
     store(SAVE, null);
     say("win", hop.win[0]);
     setTimeout(() => {
-      sfx.win();
+      cwSfx.win();
       haptic([20, 40, 20, 40, 60]);
       particles.current?.fireworks();
     }, 300);
@@ -438,7 +439,7 @@ export function Crossword({ locale, xmas = false, val = false }: { locale: Local
           60 + e.cells.length * 8,
           "#C8F53B",
         );
-        sfx.cascade(e.cells.length * 3);
+        cwSfx.cascade(e.cells.length * 3);
         say("happy", x.nice);
       }
     }
@@ -479,7 +480,7 @@ export function Crossword({ locale, xmas = false, val = false }: { locale: Local
       w.delete(cursor);
       setWrong(w);
     }
-    sfx.tap();
+    cwSfx.tap();
     haptic(4);
     // advance to the next square in this word
     const k = active.cells.indexOf(cursor);
@@ -519,7 +520,7 @@ export function Crossword({ locale, xmas = false, val = false }: { locale: Local
       setWrong(w);
     }
     setInput(next);
-    sfx.tap();
+    cwSfx.tap();
     haptic(4);
     afterChange(next);
   };
@@ -539,7 +540,7 @@ export function Crossword({ locale, xmas = false, val = false }: { locale: Local
       w.delete(i);
       setWrong(w);
     }
-    sfx.tap();
+    cwSfx.tap();
     afterChange(next);
   };
 
@@ -554,7 +555,7 @@ export function Crossword({ locale, xmas = false, val = false }: { locale: Local
       const nx = input.slice();
       nx[cursor] = fromJamo(j);
       setInput(nx);
-      sfx.unflag();
+      cwSfx.unflag();
       return;
     }
     jamoBuf.current = null;
@@ -569,7 +570,7 @@ export function Crossword({ locale, xmas = false, val = false }: { locale: Local
       }
     }
     setInput(next);
-    sfx.unflag();
+    cwSfx.unflag();
   };
 
   const tapCell = (i: number) => {
@@ -591,10 +592,10 @@ export function Crossword({ locale, xmas = false, val = false }: { locale: Local
     setWrong(w);
     if (w.size) {
       say("nervous", hop.nervous[1]);
-      sfx.unflag();
+      cwSfx.unflag();
     } else {
       say("happy", hop.happy[2]);
-      sfx.flag();
+      cwSfx.flag();
     }
   };
 
@@ -611,7 +612,7 @@ export function Crossword({ locale, xmas = false, val = false }: { locale: Local
     setInput(next);
     setRevealed(new Set(revealed).add(target));
     setHints(hints - 1);
-    sfx.flag();
+    cwSfx.flag();
     afterChange(next);
   };
 
@@ -626,7 +627,7 @@ export function Crossword({ locale, xmas = false, val = false }: { locale: Local
     setDir(l.entry.dir);
     setCursor(l.kind === "recheck" ? l.entry.cells[0] : (l.entry.cells.find((i) => !input[i]) ?? l.entry.cells[0]));
     say("think", text);
-    sfx.flag();
+    cwSfx.flag();
     cells.current[l.entry.cells[0]]?.scrollIntoView({ block: "nearest", behavior: "smooth" });
   };
 

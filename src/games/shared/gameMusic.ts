@@ -38,10 +38,6 @@ const s = (p: keyof typeof P, key: number, bpm: number, comp: RomanceSpec["comp"
 /** Game id → its music. A game not listed here (or with music of its own) never gets the lake music from GameShell. */
 const SPECS: Record<string, S> = {
   // word games: a café trio, each in its own key and tempo
-  wordhive: s("bright", 53, 88, "ep", "flute", "shaker"),
-  typing: s("float", 48, 78, "ep", "none", "rim", { pad: true, upright: true }),
-  wordguess: s("bossa", 52, 84, "piano", "flute", "bossa"),
-  wordsearch: s("folk", 55, 90, "nylon", "whistle", "shaker"),
   // card tables: a lounge after hours
   solitaire: s("jazz", 48, 74, "piano", "none", "brush", { upright: true }),
   spider: s("dusk", 45, 70, "piano", "sax", "brush", { upright: true, minor: true }),
@@ -88,14 +84,12 @@ const SPECS: Record<string, S> = {
   // Hidden Objects plays its look's own track (hidden/looks.ts); this is the fallback
   hidden: s("bright", 60, 108, "piano", "whistle", "shaker", { upright: true }),
   // Stop!: a bouncy game-show combo, electric piano and bells over a shaker
-  stop: s("drive", 52, 112, "ep", "bell", "shaker"),
   // Color by Number: a calm studio afternoon, nylon guitar and a soft flute over a brush groove
   colorbynumber: s("folk", 50, 84, "nylon", "flute", "rim", { pad: true }),
   // Color Lines: a late-night velvet lounge, electric piano and vibes over brushes
   // Arrow Words: a lazy seaside afternoon, nylon guitar and bells over a bossa groove
   colorlines: s("dusk", 48, 92, "ep", "bell", "brush", { pad: true }),
   // Word Chain: a plucked harp like a gayageum over a soft rim groove
-  wordchain: s("folk", 46, 88, "harp", "none", "rim"),
   // Word Tiles: a sunny print-shop bossa, vibes over brushes
   // Cinder Cove: a warm night by the sea, plucked strings and bells over a soft rim groove
   cindercove: s("drive", 47, 96, "nylon", "bell", "rim", { pad: true }),

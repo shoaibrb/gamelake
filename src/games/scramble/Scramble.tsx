@@ -11,7 +11,8 @@ import { chrome } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
-import { haptic, sfx, unlock } from "../shared/sfx";
+import { haptic, unlock } from "../shared/sfx";
+import { scSfx } from "./audio";
 import { isDailyDone, takeDailyLink } from "../shared/dailies";
 import { useEmbed } from "../shared/EmbedContext";
 import { EmoteBubble, OnlineBar, OnlineOverlay, RaceCountdown, RaceStrip, useRaceClock } from "../shared/Online";
@@ -148,7 +149,7 @@ export function Scramble({ locale, xmas = false }: { locale: Locale; xmas?: bool
     onEmote: (seat, id) => {
       const mine = seat === table.view?.you;
       setEmote({ text: o.emotes[id] ?? "", mine, key: Date.now() });
-      if (!mine) sfx.pop(4);
+      if (!mine) scSfx.pop(4);
       if (emoteTimer.current) clearTimeout(emoteTimer.current);
       emoteTimer.current = setTimeout(() => setEmote(null), 2200);
     },
@@ -275,7 +276,7 @@ export function Scramble({ locale, xmas = false }: { locale: Locale; xmas?: bool
   useEffect(() => {
     if (wasCounting.current && !counting && race && view?.status === "playing") {
       say("happy", o.go);
-      sfx.flag();
+      scSfx.flag();
     }
     wasCounting.current = counting;
   }, [counting, race, view?.status, say, o.go]);
@@ -342,7 +343,7 @@ export function Scramble({ locale, xmas = false }: { locale: Locale; xmas?: bool
     }
     say("win", pick(t.nice));
     setTimeout(() => {
-      sfx.win();
+      scSfx.win();
       haptic([20, 40, 20, 40, 60]);
       particles.current?.fireworks();
     }, 350);
@@ -384,7 +385,7 @@ export function Scramble({ locale, xmas = false }: { locale: Locale; xmas?: bool
     const pt = centerOfRow();
     particles.current?.ripple(pt.x, pt.y, 90 + lettersOf(word).length * 10, "#C8F53B");
     particles.current?.burst(pt.x, pt.y);
-    sfx.cascade(lettersOf(word).length * 2);
+    scSfx.cascade(lettersOf(word).length * 2);
     haptic([10, 30, 10]);
     const target = puzzle.words[k];
     const left = done.filter((w) => !w).length;
@@ -406,7 +407,7 @@ export function Scramble({ locale, xmas = false }: { locale: Locale; xmas?: bool
 
   const wrong = (k: number) => {
     setShake(true);
-    sfx.unflag();
+    scSfx.unflag();
     haptic([30, 30, 30]);
     say("nervous", pick(t.wrong));
     busy.current = true;
@@ -450,7 +451,7 @@ export function Scramble({ locale, xmas = false }: { locale: Locale; xmas?: bool
     const next = { ...st, slots: st.slots.map((v, j) => (j === pos ? li : v)) };
     setState(cur, next);
     if (lesson) setLesson(null);
-    sfx.tap();
+    scSfx.tap();
     haptic(4);
     check(next);
   };
@@ -458,7 +459,7 @@ export function Scramble({ locale, xmas = false }: { locale: Locale; xmas?: bool
   const takeBack = (pos: number) => {
     if (!playing || busy.current || st.slots[pos] === null || st.locked[pos]) return;
     setState(cur, { ...st, slots: st.slots.map((v, j) => (j === pos ? null : v)) });
-    sfx.unflag();
+    scSfx.unflag();
   };
 
   const backspace = () => {
@@ -481,7 +482,7 @@ export function Scramble({ locale, xmas = false }: { locale: Locale; xmas?: bool
       [order[i], order[j]] = [order[j], order[i]];
     }
     setState(cur, { ...st, order });
-    sfx.pop(2);
+    scSfx.pop(2);
   };
 
   const skip = () => {
@@ -490,7 +491,7 @@ export function Scramble({ locale, xmas = false }: { locale: Locale; xmas?: bool
     if (nk >= 0 && nk !== cur) {
       setCur(nk);
       setLesson(null);
-      sfx.tap();
+      scSfx.tap();
     }
   };
 
@@ -510,7 +511,7 @@ export function Scramble({ locale, xmas = false }: { locale: Locale; xmas?: bool
     setHints(hints - 1);
     setScore((x) => Math.max(0, x - 30 * MULT[diff]));
     setLesson(null);
-    sfx.flag();
+    scSfx.flag();
     check(next);
   };
 
@@ -524,7 +525,7 @@ export function Scramble({ locale, xmas = false }: { locale: Locale; xmas?: bool
     const text = l.kind === "first" ? t.teach.first(l.letter) : l.kind === "pair" ? t.teach.pair(l.pair!) : t.teach.next(l.letter, l.pos);
     setLesson({ text, li, pos: l.pos, k: cur });
     say("think", text);
-    sfx.flag();
+    scSfx.flag();
   };
 
   keyHandler.current = (e: KeyboardEvent) => {

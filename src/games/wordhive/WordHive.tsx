@@ -13,7 +13,8 @@ import { chrome } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
-import { haptic, sfx, unlock } from "../shared/sfx";
+import { haptic, unlock } from "../shared/sfx";
+import { whSfx } from "./audio";
 import { takeDailyLink, todayKey } from "../shared/dailies";
 import { dailyNumber } from "../minesweeper/engine";
 import { romaji } from "../shared/kana";
@@ -185,7 +186,7 @@ export function WordHive({ locale }: { locale: Locale }) {
     setProfile({ ...p });
     if (mode === "daily") setDailyDone(true);
     store<Save>(KEY(locale, mode, day), { idx, found: newFound, done: true });
-    sfx.win();
+    whSfx.win();
     const box = stage.current?.getBoundingClientRect();
     if (box) particles.current?.burst(box.width / 2, box.height / 2);
     window.setTimeout(() => {
@@ -218,7 +219,7 @@ export function WordHive({ locale }: { locale: Locale }) {
       setShake(true);
       window.setTimeout(() => setShake(false), 380);
       haptic(30);
-      sfx.unflag();
+      whSfx.unflag();
       setWord([]);
       return;
     }
@@ -230,10 +231,10 @@ export function WordHive({ locale }: { locale: Locale }) {
     setLesson(null);
     flash(`${pang ? t.pangram : pick(t.cheer)} +${pts}`, pang ? "gold" : "good");
     if (pang) {
-      sfx.win();
+      whSfx.win();
       haptic([15, 30, 50]);
     } else {
-      sfx.pop();
+      whSfx.pop();
       haptic(12);
     }
     const ns = score + pts;
@@ -247,7 +248,7 @@ export function WordHive({ locale }: { locale: Locale }) {
     if (!hive || end) return;
     unlock();
     setWord((w) => (w.length >= 19 ? w : [...w, ch]));
-    sfx.tap();
+    whSfx.tap();
   };
   const del = () => setWord((w) => w.slice(0, -1));
   const shuffle = () => {
@@ -259,7 +260,7 @@ export function WordHive({ locale }: { locale: Locale }) {
       }
       return n;
     });
-    sfx.snap();
+    whSfx.snap();
   };
 
   // keyboard: letters of the hive, Backspace, Enter, Space shuffles; Japanese types romaji
@@ -416,7 +417,7 @@ export function WordHive({ locale }: { locale: Locale }) {
         <b>{t.title}</b>
         {phase === "play" && <small>{mode === "daily" ? c.dailyTitle(dailyNumber()) : t.practice}</small>}
       </div>
-      <AudioMenu locale={locale} className={s.iconBtn} />
+      <AudioMenu locale={locale} className={s.iconBtn} noMusic />
       <DndEye locale={locale} className={s.iconBtn} />
       <button type="button" className={s.iconBtn} onClick={() => toggleFull(full, touch)} aria-label={full ? t.fullOff : t.fullOn}>
         {full ? icon(<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" />) : icon(<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />)}
@@ -461,6 +462,7 @@ export function WordHive({ locale }: { locale: Locale }) {
 
   return (
     <GameShell
+      noMusic
       locale={locale}
       scene="wordhive"
       modes={[{ id: mode, label: mode === "daily" ? t.daily : t.practice }]}

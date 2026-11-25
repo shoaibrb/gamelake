@@ -12,7 +12,8 @@ import { chrome } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
-import { haptic, sfx, unlock } from "../shared/sfx";
+import { haptic, unlock } from "../shared/sfx";
+import { wqSfx } from "./audio";
 import { takeDailyLink } from "../shared/dailies";
 import sh from "../shared/shell.module.css";
 import { LEN, fits, isWin, keyStates, keyboards, knowledge, letters, normalizeKey, score, suggest, type Mark, type Row, wordText } from "../wordguess/engine";
@@ -315,11 +316,11 @@ export function WordQuad({ locale }: { locale: Locale }) {
     } else store(saveKey(locale, mode), null);
     if (won) {
       particles.current?.fireworks();
-      sfx.win();
+      wqSfx.win();
       haptic([10, 30, 10, 30, 20]);
       say("win", t.wonTitle(N));
     } else {
-      sfx.boom();
+      wqSfx.lose();
       haptic(30);
       say("lost", mode === "daily" ? untilTomorrow() : t.hop.lost);
     }
@@ -334,7 +335,7 @@ export function WordQuad({ locale }: { locale: Locale }) {
       setShakeN((x) => x + 1);
       flash(msg);
       say("think", msg);
-      sfx.unflag();
+      wqSfx.unflag();
       haptic([12, 40, 12]);
     };
     if (cur.length < LEN) return bad(w.tooShort);
@@ -347,14 +348,14 @@ export function WordQuad({ locale }: { locale: Locale }) {
     setCur([]);
     setLesson(null);
     setFlipping(true);
-    for (let i = 0; i < LEN; i++) later(() => sfx.tap(), i * FLIP + FLIP);
+    for (let i = 0; i < LEN; i++) later(() => wqSfx.tap(), i * FLIP + FLIP);
     later(() => {
       setFlipping(false);
       setShown(gs.length);
       const newly = words.map((a, b) => (a === word ? b : -1)).filter((b) => b >= 0);
       const allDone = words.every((a) => gs.includes(a));
       if (newly.length) {
-        sfx.pop(4);
+        wqSfx.pop(4);
         if (!allDone) flash(t.boardDone(newly[0] + 1), 1200);
       }
       if (allDone) return finish(gs, true);
@@ -373,7 +374,7 @@ export function WordQuad({ locale }: { locale: Locale }) {
     if (status !== "playing" || flipping || end) return;
     unlock();
     setCur((x) => (x.length < LEN ? [...x, ch] : x));
-    sfx.tap();
+    wqSfx.tap();
     haptic(4);
   };
   const del = () => {
@@ -461,7 +462,7 @@ export function WordQuad({ locale }: { locale: Locale }) {
     setLesson({ text, word: sg.word, fresh: sg.fresh, board: best });
     setCur([]);
     if (!first) setTeaches((n) => n + 1);
-    sfx.flag();
+    wqSfx.flag();
     say("think", text);
   };
 

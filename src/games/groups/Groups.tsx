@@ -9,7 +9,8 @@ import { chrome } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
-import { haptic, sfx, unlock } from "../shared/sfx";
+import { haptic, unlock } from "../shared/sfx";
+import { grSfx } from "./audio";
 import { isDailyDone, takeDailyLink } from "../shared/dailies";
 import { useEmbed } from "../shared/EmbedContext";
 import { EmoteBubble, OnlineBar, OnlineOverlay, RaceCountdown, RaceStrip, useRaceClock } from "../shared/Online";
@@ -182,7 +183,7 @@ export function Groups({ locale }: { locale: Locale }) {
     onEmote: (seat, id) => {
       const mine = seat === table.view?.you;
       setEmote({ text: o.emotes[id] ?? "", mine, key: Date.now() });
-      if (!mine) sfx.pop(4);
+      if (!mine) grSfx.pop(4);
       if (emoteTimer.current) clearTimeout(emoteTimer.current);
       emoteTimer.current = setTimeout(() => setEmote(null), 2200);
     },
@@ -306,7 +307,7 @@ export function Groups({ locale }: { locale: Locale }) {
   useEffect(() => {
     if (wasCounting.current && !counting && race && view?.status === "playing") {
       say("happy", o.go);
-      sfx.flag();
+      grSfx.flag();
     }
     wasCounting.current = counting;
   }, [counting, race, view?.status, say, o.go]);
@@ -352,7 +353,7 @@ export function Groups({ locale }: { locale: Locale }) {
     if (won) {
       say("win", pick(t.nice));
       setTimeout(() => {
-        sfx.win();
+        grSfx.win();
         haptic([20, 40, 20, 40, 60]);
         particles.current?.fireworks();
       }, 300);
@@ -398,7 +399,7 @@ export function Groups({ locale }: { locale: Locale }) {
     setLesson(null);
     const pt = centerOfBoard();
     particles.current?.ripple(pt.x, pt.y, 160, ["", "#C8F53B", "#1FD1C1", "#FF8A57", "#A08CFF"][g.level]);
-    sfx.cascade(8 + g.level * 2);
+    grSfx.cascade(8 + g.level * 2);
     haptic([10, 30, 10]);
     say("happy", pick(t.nice));
     return nextSolved;
@@ -406,7 +407,7 @@ export function Groups({ locale }: { locale: Locale }) {
 
   const miss = (oneAway: boolean) => {
     setShake(true);
-    sfx.unflag();
+    grSfx.unflag();
     haptic([30, 30, 30]);
     say("nervous", oneAway ? t.oneAway : pick(t.wrong));
     setTimeout(() => setShake(false), 520);
@@ -431,7 +432,7 @@ export function Groups({ locale }: { locale: Locale }) {
     if (sel.includes(w)) setSel(sel.filter((x) => x !== w));
     else if (sel.length < 4) setSel([...sel, w]);
     else return;
-    sfx.tap();
+    grSfx.tap();
     haptic(4);
   };
 
@@ -479,7 +480,7 @@ export function Groups({ locale }: { locale: Locale }) {
     setLesson({ text, word: l.word });
     setSel([l.word]);
     say("think", text);
-    sfx.flag();
+    grSfx.flag();
   };
 
   const modes = [

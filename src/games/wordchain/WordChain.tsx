@@ -19,7 +19,8 @@ import { chrome } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
-import { haptic, sfx, unlock } from "../shared/sfx";
+import { haptic, unlock } from "../shared/sfx";
+import { wcSfx } from "./audio";
 import { takeDailyLink } from "../shared/dailies";
 import { useEmbed } from "../shared/EmbedContext";
 import { EmoteBubble, OnlineBar, OnlineOverlay, useOnlineClose } from "../shared/Online";
@@ -131,7 +132,7 @@ export function WordChain({ locale }: { locale: Locale }) {
     onEmote: (seat, id) => {
       const mine = seat === table.view?.you;
       setEmote({ text: o.emotes[id] ?? "", mine, key: Date.now() });
-      if (!mine) sfx.pop(4);
+      if (!mine) wcSfx.pop(4);
       if (emoteTimer.current) clearTimeout(emoteTimer.current);
       emoteTimer.current = setTimeout(() => setEmote(null), 2200);
     },
@@ -250,7 +251,7 @@ export function WordChain({ locale }: { locale: Locale }) {
     if (!online || !tv) return;
     if (tv.chain.length > seenLinks.current) {
       const w = tv.chain[tv.chain.length - 1];
-      sfx.pop(Math.min(6, Array.from(w.w).length));
+      wcSfx.pop(Math.min(6, Array.from(w.w).length));
       if (w.by !== me) haptic(8);
     }
     seenLinks.current = tv.chain.length;
@@ -292,8 +293,8 @@ export function WordChain({ locale }: { locale: Locale }) {
       if (r) setProfile({ ...p });
       if (won) {
         particles.current?.fireworks();
-        sfx.win();
-      } else sfx.boom();
+        wcSfx.win();
+      } else wcSfx.lose();
       const last = ch.length ? ch[ch.length - 1].w : "";
       let title = t.gaveUp;
       let body = t.lostBody(last);
@@ -342,7 +343,7 @@ export function WordChain({ locale }: { locale: Locale }) {
       const next = [...ch, { w, by }];
       used.current.add(keyOf(w));
       setChain(next);
-      sfx.pop(Math.min(6, Array.from(w).length));
+      wcSfx.pop(Math.min(6, Array.from(w).length));
       if (loses(locale, w)) {
         finishRef.current("n", by, next);
         return;
@@ -394,7 +395,7 @@ export function WordChain({ locale }: { locale: Locale }) {
     if (v !== "ok") {
       setShake((x) => x + 1);
       haptic([10, 30, 10]);
-      sfx.tap();
+      wcSfx.tap();
       say("think", t.why[v]);
       return;
     }
@@ -471,7 +472,7 @@ export function WordChain({ locale }: { locale: Locale }) {
     taught.current = true;
     setLesson(t.teach(w));
     say("think", t.teach(w));
-    sfx.flag();
+    wcSfx.flag();
   };
 
   const giveUp = () => {
@@ -513,7 +514,7 @@ export function WordChain({ locale }: { locale: Locale }) {
   const choose = (m: Mode) => {
     setPick(m);
     store(PICK, m);
-    sfx.tap();
+    wcSfx.tap();
   };
   const toMenu = () => {
     clearHops();
@@ -608,6 +609,7 @@ export function WordChain({ locale }: { locale: Locale }) {
 
   return (
     <GameShell
+      noMusic
       locale={locale}
       scene="wordchain"
       modes={[{ id: mode, label: modeLabel }]}
@@ -634,6 +636,7 @@ export function WordChain({ locale }: { locale: Locale }) {
     >
       <div {...ctl.rootProps} className={cz.root}>
         <CozyBar
+          noMusic
           locale={locale}
           title={t.title}
           mode={phase === "play" ? modeLabel : undefined}

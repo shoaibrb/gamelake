@@ -21,7 +21,8 @@ import { chrome } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
-import { haptic, sfx, unlock } from "../shared/sfx";
+import { haptic, unlock } from "../shared/sfx";
+import { stSfx } from "./audio";
 import { HopFace } from "../shared/HopFace";
 import { takeDailyLink } from "../shared/dailies";
 import { useEmbed } from "../shared/EmbedContext";
@@ -131,7 +132,7 @@ export function Stop({ locale }: { locale: Locale }) {
     onEmote: (seat, id) => {
       const mine = seat === table.view?.you;
       setEmote({ text: o.emotes[id] ?? "", mine, key: Date.now() });
-      if (!mine) sfx.pop(4);
+      if (!mine) stSfx.pop(4);
       setTimeout(() => setEmote(null), 2200);
     },
   });
@@ -269,7 +270,7 @@ export function Stop({ locale }: { locale: Locale }) {
       setStep("pens");
       const t0 = performance.now();
       setStepEnd(t0 + (by < 0 ? 600 : PENS_MS));
-      sfx.boom();
+      stSfx.pens();
       haptic([20, 40, 20]);
       if (by === 1) say("happy", t.hop.stopped);
       else if (by < 0) say("think", t.timeUp);
@@ -365,7 +366,7 @@ export function Stop({ locale }: { locale: Locale }) {
   const nextLetter = () => {
     if (online) {
       table.send({ t: "live", d: { ready: true } });
-      sfx.tap();
+      stSfx.tap();
       return;
     }
     if (!offScore || !rd) return;
@@ -384,7 +385,7 @@ export function Stop({ locale }: { locale: Locale }) {
     if (counted.some(Boolean)) taught.current = true;
     if (r + 1 < rounds.length) {
       startRound(rounds, r + 1, bank, mode);
-      sfx.tap();
+      stSfx.tap();
       return;
     }
     finish(tot, n, best);
@@ -407,8 +408,8 @@ export function Stop({ locale }: { locale: Locale }) {
     setProfile({ ...p });
     if (won) {
       particles.current?.fireworks();
-      sfx.win();
-    } else sfx.boom();
+      stSfx.win();
+    } else stSfx.lose();
     const title = daily ? t.dailyEnd : draw ? t.draw : won ? t.won : t.lost;
     say(won ? "win" : draw ? "happy" : "lost", title);
     setTimeout(
@@ -473,7 +474,7 @@ export function Stop({ locale }: { locale: Locale }) {
     const line = w ? t.teach(t.cats[rd.cats[i]], w) : t.noIdea;
     setLesson(line);
     say("think", line);
-    sfx.flag();
+    stSfx.flag();
     inputs.current[i]?.focus();
   };
 
@@ -502,7 +503,7 @@ export function Stop({ locale }: { locale: Locale }) {
   const choose = (m: Mode) => {
     setPick(m);
     store(PICK, m);
-    sfx.tap();
+    stSfx.tap();
   };
   const toMenu = () => {
     if (online) table.leave();
@@ -569,7 +570,7 @@ export function Stop({ locale }: { locale: Locale }) {
   const strike = (seat: number, i: number) => {
     if (!online) return;
     table.send({ t: "live", d: { x: i, of: seat } });
-    sfx.tap();
+    stSfx.tap();
   };
   const waitingFor = online && ov && cur === "review" ? ov.ready.filter((x) => !x).length : 0;
   const iAmReady = online && ov ? !!ov.ready[me] : false;
@@ -623,6 +624,7 @@ export function Stop({ locale }: { locale: Locale }) {
 
   return (
     <GameShell
+      noMusic
       locale={locale}
       scene="stop"
       modes={[{ id: mode, label: modeLabel }]}
@@ -649,6 +651,7 @@ export function Stop({ locale }: { locale: Locale }) {
     >
       <div {...ctl.rootProps} className={cz.root}>
         <CozyBar
+          noMusic
           locale={locale}
           title={t.title}
           mode={phase === "play" ? `${modeLabel} · ${t.round(roundNo, Math.max(roundsOf, 1))}` : undefined}

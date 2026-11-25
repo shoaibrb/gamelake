@@ -20,7 +20,8 @@ import { chrome } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
-import { haptic, sfx, unlock } from "../shared/sfx";
+import { haptic, unlock } from "../shared/sfx";
+import { wgSfx } from "./audio";
 import {
   LEN,
   ROWS,
@@ -251,7 +252,7 @@ export function WordGuess({ locale }: { locale: Locale }) {
     onEmote: (seat, id) => {
       const mine = seat === table.view?.you;
       setEmote({ text: o.emotes[id] ?? "", mine, key: Date.now() });
-      if (!mine) sfx.pop(4);
+      if (!mine) wgSfx.pop(4);
       if (emoteTimer.current) clearTimeout(emoteTimer.current);
       emoteTimer.current = setTimeout(() => setEmote(null), 2200);
     },
@@ -538,11 +539,11 @@ export function WordGuess({ locale }: { locale: Locale }) {
       if (won) {
         setBounce(true);
         particles.current?.fireworks();
-        sfx.win();
+        wgSfx.win();
         haptic([10, 30, 10, 30, 20]);
         say("win", t.wonTitles[Math.min(n, ROWS) - 1]);
       } else {
-        sfx.boom();
+        wgSfx.lose();
         haptic(30);
         say("lost", mode === "daily" ? untilTomorrow() : t.hop.lost);
         flash(wordText(answer, locale));
@@ -576,7 +577,7 @@ export function WordGuess({ locale }: { locale: Locale }) {
       setShakeN((n) => n + 1);
       flash(msg);
       say("think", msg);
-      sfx.unflag();
+      wgSfx.unflag();
       haptic([12, 40, 12]);
     };
     if (cur.length < LEN) return bad(t.tooShort);
@@ -641,9 +642,9 @@ export function WordGuess({ locale }: { locale: Locale }) {
     row.marks.forEach((m, i) =>
       later(
         () => {
-          if (m === "correct") sfx.pop(i);
-          else if (m === "present") sfx.flag();
-          else sfx.tap();
+          if (m === "correct") wgSfx.pop(i);
+          else if (m === "present") wgSfx.flag();
+          else wgSfx.tap();
         },
         i * FLIP + FLIP,
       ),
@@ -674,7 +675,7 @@ export function WordGuess({ locale }: { locale: Locale }) {
             return;
           }
           if (rs.length >= ROWS) {
-            sfx.boom();
+            wgSfx.lose();
             say("nervous", t.race.youOut);
             return;
           }
@@ -695,7 +696,7 @@ export function WordGuess({ locale }: { locale: Locale }) {
     setShakeN((n) => n + 1);
     flash(msg);
     say("think", msg);
-    sfx.unflag();
+    wgSfx.unflag();
     haptic([12, 40, 12]);
   };
 
@@ -744,7 +745,7 @@ export function WordGuess({ locale }: { locale: Locale }) {
   useEffect(() => {
     if (wasCounting.current && !counting && race && view?.status === "playing") {
       say("happy", o.go);
-      sfx.flag();
+      wgSfx.flag();
     }
     wasCounting.current = counting;
   }, [counting, race, view?.status, say, o.go]);
@@ -761,7 +762,7 @@ export function WordGuess({ locale }: { locale: Locale }) {
       if (status !== "playing" || flipping || end || (race && !raceLive)) return;
       unlock();
       setCur((x) => (x.length < LEN ? [...x, ch] : x));
-      sfx.tap();
+      wgSfx.tap();
       haptic(4);
     },
     [status, flipping, end, race, raceLive],
@@ -843,7 +844,7 @@ export function WordGuess({ locale }: { locale: Locale }) {
       hints: hs,
       teaches,
     });
-    sfx.flag();
+    wgSfx.flag();
     say("happy", t.revealed(a[i], i + 1));
   };
 
@@ -861,7 +862,7 @@ export function WordGuess({ locale }: { locale: Locale }) {
     setLesson({ text, word: sg.word, fresh: sg.fresh });
     setCur([]);
     if (rows.length) setTeaches((n) => n + 1);
-    sfx.flag();
+    wgSfx.flag();
     say("think", text);
   };
 
@@ -927,7 +928,7 @@ export function WordGuess({ locale }: { locale: Locale }) {
       onDiff={(id) => {
         setDiffPick(id as "easy" | "medium" | "hard");
         store(PICK, id);
-        sfx.tap();
+        wgSfx.tap();
       }}
       cards={[
         {
@@ -948,6 +949,7 @@ export function WordGuess({ locale }: { locale: Locale }) {
 
   return (
     <GameShell
+      noMusic
       locale={locale}
       scene="wordsearch"
       modes={[{ id: mode, label: modeLabel }]}
@@ -982,6 +984,7 @@ export function WordGuess({ locale }: { locale: Locale }) {
     >
       <div {...ctl.rootProps} className={cz.root}>
         <CozyBar
+          noMusic
           locale={locale}
           title={TITLE[locale]}
           mode={phase === "play" ? modeLabel : undefined}

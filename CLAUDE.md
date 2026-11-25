@@ -1506,7 +1506,10 @@ an entry there (or its own track). Music stays off until the player turns it on.
 the game's world (pencil on paper, wooden tiles, a garden, a racetrack); the shared `sfx.tap/pop/flag/boom` are not a game's sound set.
 Never the loud `boom` pop for a loss, a death or a wrong answer: a loss is a quiet settling pair of notes. Word games and quiet puzzles
 keep everything subtle (volumes ≈ 0.03–0.06, soft filters, no sharp attacks) and play NO music (GameShell `noMusic`, `CozyBar noMusic`,
-no `gameMusic` entry): Arrow Words and Word Tiles were the first (`awSfx`, `wtSfx`). Listen to every new sound before release.
+no `gameMusic` entry): Arrow Words and Word Tiles were the first (`awSfx`, `wtSfx`); on 25 Nov 2026 every other word game
+followed (own `audio.ts`: Word Guess `wgSfx`, Word Quad `wqSfx`, Crossword `cwSfx`, Word Ladder `wlSfx`, Word Search `wsSfx`, Hangman `hmSfx`,
+Scramble `scSfx`, Groups `grSfx`, Word Hive `whSfx`, Word Chain `wcSfx`, Typing `tySfx`, Stop! `stSfx`; their rooms have no `tune`, the Cozy ones
+pass `noMusic`). `shared/quietNotes.ts` `pent(base, n)` climbs a pentatonic step per good thing. Listen to every new sound before release.
 Sound and music start OFF on gamelake.com (Nov 14 2026): `prefs` default `{ sfx: false, music: false }`; embeds (`/embed/<id>/`)
 start with both ON (Shoaib, 14 Nov); a stored choice wins either way. Storage keys `gl-sound-on` / `gl-music-on` ("1" = on, "0" = off). The old `gl-muted` / `gl-music` keys are ignored on purpose: don't bring them back.
 `setMuted` / `setMusic` fire the `gl-audio` window event; `useAudioSync.ts` keeps switches in step (GameShell, `AudioMenu`,

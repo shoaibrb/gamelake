@@ -23,7 +23,8 @@ import {
   type Hat,
   type Profile,
 } from "../shared/profile";
-import { haptic, sfx, unlock } from "../shared/sfx";
+import { haptic, unlock } from "../shared/sfx";
+import { wsSfx } from "./audio";
 import { dailyNumber } from "../minesweeper/engine";
 import ms from "../minesweeper/minesweeper.module.css";
 import {
@@ -273,7 +274,7 @@ export function WordSearch({ locale, variant }: { locale: Locale; variant?: WsVa
     onEmote: (seat, id) => {
       const mine = seat === table.view?.you;
       setEmote({ text: o.emotes[id] ?? "", mine, key: Date.now() });
-      if (!mine) sfx.pop(4);
+      if (!mine) wsSfx.pop(4);
       if (emoteTimer.current) clearTimeout(emoteTimer.current);
       emoteTimer.current = setTimeout(() => setEmote(null), 2200);
     },
@@ -351,7 +352,7 @@ export function WordSearch({ locale, variant }: { locale: Locale; variant?: WsVa
   useEffect(() => {
     if (wasCounting.current && !counting && race && view?.status === "playing") {
       say("happy", false, o.go);
-      sfx.flag();
+      wsSfx.flag();
     }
     wasCounting.current = counting;
   }, [counting, race, view?.status, say, o.go]);
@@ -501,7 +502,7 @@ export function WordSearch({ locale, variant }: { locale: Locale; variant?: WsVa
   const missed = (cells: number[]) => {
     setMiss(cells);
     setTimeout(() => setMiss(null), 450);
-    sfx.unflag();
+    wsSfx.unflag();
     haptic(12);
     if (Math.random() < 0.3) say("nervous", true);
   };
@@ -567,7 +568,7 @@ export function WordSearch({ locale, variant }: { locale: Locale; variant?: WsVa
       50 + len * 8,
       INKS[order.length % INKS.length],
     );
-    sfx.cascade(len * 3);
+    wsSfx.cascade(len * 3);
     haptic([10, 30, 10]);
 
     if (race) say("happy", true);
@@ -575,7 +576,7 @@ export function WordSearch({ locale, variant }: { locale: Locale; variant?: WsVa
       finish();
       say("win", false);
       setTimeout(() => {
-        sfx.win();
+        wsSfx.win();
         haptic([20, 40, 20, 40, 60]);
         particles.current?.fireworks();
       }, 350);
@@ -589,7 +590,7 @@ export function WordSearch({ locale, variant }: { locale: Locale; variant?: WsVa
     if (status !== "playing" || (race && counting)) return;
     if (pending === null) {
       setPending(i);
-      sfx.tap();
+      wsSfx.tap();
       return;
     }
     if (pending === i) {
@@ -601,7 +602,7 @@ export function WordSearch({ locale, variant }: { locale: Locale; variant?: WsVa
     if (line) submit(line);
     else {
       setPending(i);
-      sfx.tap();
+      wsSfx.tap();
     }
   };
 
@@ -683,7 +684,7 @@ export function WordSearch({ locale, variant }: { locale: Locale; variant?: WsVa
     setHintCell(puzzle.words[k].cells[0]);
     scoreRef.current = Math.max(0, scoreRef.current - 30 * DIFF_MULT[diff]);
     setScore(scoreRef.current);
-    sfx.flag();
+    wsSfx.flag();
     say("think", false, t.hintSay);
   };
 
@@ -703,7 +704,7 @@ export function WordSearch({ locale, variant }: { locale: Locale; variant?: WsVa
     setHintCell(null);
     setLesson({ ...l, text });
     setProfile(noteTeach(profile));
-    sfx.flag();
+    wsSfx.flag();
     say("think", false, text);
   };
 

@@ -18,7 +18,8 @@ import { chrome } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
-import { sfx, unlock } from "../shared/sfx";
+import { unlock } from "../shared/sfx";
+import { tySfx } from "./audio";
 import { takeDailyLink } from "../shared/dailies";
 import { useEmbed } from "../shared/EmbedContext";
 import { EmoteBubble, OnlineBar, OnlineOverlay, RaceCountdown, RaceStrip, useRaceClock, useOnlineClose } from "../shared/Online";
@@ -241,7 +242,7 @@ export function Typing({ locale }: { locale: Locale }) {
     onEmote: (seat, id) => {
       const mine = seat === table.view?.you;
       setEmote({ text: o.emotes[id] ?? "", mine, key: Date.now() });
-      if (!mine) sfx.pop(4);
+      if (!mine) tySfx.pop(4);
       if (emoteTimer.current) clearTimeout(emoteTimer.current);
       emoteTimer.current = setTimeout(() => setEmote(null), 2200);
     },
@@ -279,7 +280,7 @@ export function Typing({ locale }: { locale: Locale }) {
   useEffect(() => {
     if (wasCounting.current && !clock.counting && race && view?.status === "playing") {
       say("happy", o.go);
-      sfx.flag();
+      tySfx.flag();
       input.current?.focus();
     }
     wasCounting.current = clock.counting;
@@ -310,7 +311,7 @@ export function Typing({ locale }: { locale: Locale }) {
       if (sp > prev) store(bestKey(locale, mode), sp);
       const stars = starsOf(locale, k, a);
       if (stars >= 2) particles.current?.fireworks();
-      sfx.win();
+      tySfx.win();
       say(stars === 3 ? "win" : "happy", t.hopGood);
       const top = Object.entries(missed.current)
         .sort((x, y) => y[1] - x[1])
@@ -354,7 +355,7 @@ export function Typing({ locale }: { locale: Locale }) {
       return;
     }
     setLi(li + 1);
-    sfx.pop(2);
+    tySfx.pop(2);
     if (Math.random() < 0.3) say("happy", t.hopLine);
   };
 
@@ -376,7 +377,7 @@ export function Typing({ locale }: { locale: Locale }) {
         misses.current++;
         missed.current[tg[i]] = (missed.current[tg[i]] ?? 0) + 1;
         if (misses.current % 4 === 1) say("nervous", t.hopTypo);
-        sfx.tap();
+        tySfx.tap();
       }
     }
     judged.current = Math.min(upto, tg.length);
@@ -538,7 +539,7 @@ export function Typing({ locale }: { locale: Locale }) {
       onDiff={(id) => {
         setPick(id as Kind);
         store(PICK, id);
-        sfx.tap();
+        tySfx.tap();
       }}
       cards={[
         { id: "daily", icon: <Icon d={ICONS.cal} />, title: z.daily, sub: t.dailySub, badge: dailyDone ? z.dailyDone : `#${dailyNumber()}`, onClick: () => play("daily") },
@@ -550,6 +551,7 @@ export function Typing({ locale }: { locale: Locale }) {
 
   return (
     <GameShell
+      noMusic
       locale={locale}
       scene="typing"
       modes={[{ id: mode, label: modeLabel }]}
@@ -583,6 +585,7 @@ export function Typing({ locale }: { locale: Locale }) {
     >
       <div {...ctl.rootProps} className={cz.root}>
         <CozyBar
+          noMusic
           locale={locale}
           title={t.title}
           mode={phase === "play" ? `${modeLabel} · ${Math.min(li + 1, lines.length || 1)}/${lines.length || 1}` : undefined}

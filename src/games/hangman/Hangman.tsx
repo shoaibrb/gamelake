@@ -13,7 +13,8 @@ import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
 import { AudioMenu } from "../shared/AudioMenu";
-import { haptic, noise, sfx, tone, unlock } from "../shared/sfx";
+import { haptic, unlock } from "../shared/sfx";
+import { hmSfx } from "./audio";
 import { dayBefore, takeDailyLink } from "../shared/dailies";
 import { useEmbed } from "../shared/EmbedContext";
 import { EmoteBubble, OnlineBar, OnlineOverlay } from "../shared/Online";
@@ -182,13 +183,6 @@ const pick = <T,>(xs: T[]) => xs[Math.floor(Math.random() * xs.length)];
 const levelOf = (m: Mode): Level => (m === "easy" || m === "medium" || m === "hard" ? m : DAILY_LEVEL);
 const isLevel = (x: unknown): x is Level => x === "easy" || x === "medium" || x === "hard";
 
-/** The last miss: a creak of the rope and a low thud. */
-function lostSound() {
-  noise(0.35, { from: 900, to: 220, vol: 0.18, delay: 0.5 });
-  tone(150, 0.4, { type: "triangle", vol: 0.16, slide: 0.55, delay: 0.75 });
-  tone(95, 0.35, { type: "sine", vol: 0.14, slide: 0.7, delay: 0.9 });
-}
-
 /** Whether the page's full screen is on (PlayerFrame puts `gl-full` on <html>). */
 function useFull(): boolean {
   const [full, setFull] = useState(false);
@@ -323,7 +317,7 @@ export function Hangman({ locale }: { locale: Locale }) {
     onEmote: (seat, id) => {
       const mine = seat === table.view?.you;
       setEmote({ text: o.emotes[id] ?? "", mine, key: Date.now() });
-      if (!mine) sfx.pop(4);
+      if (!mine) hmSfx.pop(4);
       if (emoteTimer.current) clearTimeout(emoteTimer.current);
       emoteTimer.current = setTimeout(() => setEmote(null), 2200);
     },
@@ -623,7 +617,7 @@ export function Hangman({ locale }: { locale: Locale }) {
     }
     setPrefs(p);
     store<MenuPrefs>(menuKey(locale), p);
-    sfx.tap();
+    hmSfx.tap();
   };
 
   // ---- playing -------------------------------------------------------------------------------
@@ -636,7 +630,7 @@ export function Hangman({ locale }: { locale: Locale }) {
   /** The slots that just turned over flip in, and a little burst over each. */
   const react = (ch: string, positions: number[], missesNow: number, maxNow: number, talk = true) => {
     if (positions.length) {
-      positions.forEach((_, k) => later(() => sfx.pop(k + 2), k * 70));
+      positions.forEach((_, k) => later(() => hmSfx.pop(k + 2), k * 70));
       haptic(8);
       setFresh(positions);
       later(() => {
@@ -649,7 +643,7 @@ export function Hangman({ locale }: { locale: Locale }) {
       }, 160);
       if (talk && positions.length > 1) say("happy", t.hop.hitMany(ch, positions.length));
     } else {
-      sfx.unflag();
+      hmSfx.unflag();
       haptic([14, 40, 14]);
       if (talk && missesNow === maxNow - 1) say("nervous", t.hop.last);
     }
@@ -661,10 +655,10 @@ export function Hangman({ locale }: { locale: Locale }) {
     const m = mode;
     if (won) {
       particles.current?.fireworks();
-      sfx.win();
+      hmSfx.win();
       haptic([10, 30, 10, 30, 20]);
     } else {
-      lostSound();
+      hmSfx.lose();
       haptic([30, 60, 30]);
     }
     if (m === "2p") {
@@ -755,7 +749,7 @@ export function Hangman({ locale }: { locale: Locale }) {
     if (online) {
       if (!myTurn || pending || !pv || pv.g.includes(ch)) return;
       setPending(ch);
-      sfx.tap();
+      hmSfx.tap();
       table.send({ t: "move", m: { letter: ch } });
       return;
     }
@@ -772,7 +766,7 @@ export function Hangman({ locale }: { locale: Locale }) {
     const hidden = [...new Set(letters(word).filter((ch) => !guessed.includes(guessKey(ch))).map(guessKey))];
     if (!hidden.length) return;
     unlock();
-    sfx.flag();
+    hmSfx.flag();
     apply(pick(hidden), true);
   };
 
@@ -788,7 +782,7 @@ export function Hangman({ locale }: { locale: Locale }) {
     const positions = pv.p.map((x, i) => (x && !before.p[i] ? i : -1)).filter((i) => i >= 0);
     const talk = pv.phase === "guess";
     react(pv.last.l, positions, pv.m, pv.max, false);
-    if (pv.phase === "end" && pv.solver === null) lostSound();
+    if (pv.phase === "end" && pv.solver === null) hmSfx.lose();
     if (!talk) return;
     const what = pv.last.auto ? t.party.auto(nameOf(pv.last.seat)) : positions.length ? t.party.hit(pv.last.l, positions.length) : t.party.miss(pv.last.l);
     const next = pv.turn === me ? t.party.yourGuess : t.party.theirGuess(nameOf(pv.turn));
@@ -811,7 +805,7 @@ export function Hangman({ locale }: { locale: Locale }) {
     } else if (pv.phase === "guess" && pv.g.length === 0) {
       clearTimers();
       setFresh([]);
-      sfx.flag();
+      hmSfx.flag();
       say(pv.turn === me ? "idle" : "think", pv.turn === me ? t.party.yourGuess : t.party.theirGuess(nameOf(pv.turn)));
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -875,7 +869,7 @@ export function Hangman({ locale }: { locale: Locale }) {
     const text = t.lesson(sg, cat);
     setLesson({ text, letter: sg.letter });
     setTeaches((n) => n + 1);
-    sfx.flag();
+    hmSfx.flag();
     say("think", text);
   };
 
@@ -886,7 +880,7 @@ export function Hangman({ locale }: { locale: Locale }) {
     const n = w ? letters(w).length : 0;
     if (!w) {
       setSetupErr(true);
-      sfx.unflag();
+      hmSfx.unflag();
       return;
     }
     const hintText = cleanClue(hint);
@@ -901,7 +895,7 @@ export function Hangman({ locale }: { locale: Locale }) {
     setTwo((x) => ({ ...x, phase: "play" }));
     const guesser = two.setter === 1 ? 2 : 1;
     say("idle", `${t.two.guess(guesser)} ${hintText ? t.hop.start(hintText, n) : t.hop.startFree(n)}`);
-    sfx.flag();
+    hmSfx.flag();
   };
   // online: the setter's word goes to the table (checked there too), never to the other players
   const sendWord = (e: FormEvent) => {
@@ -909,14 +903,14 @@ export function Hangman({ locale }: { locale: Locale }) {
     const w = typedWord(secret, locale);
     if (!w) {
       setSetupErr(true);
-      sfx.unflag();
+      hmSfx.unflag();
       return;
     }
     table.send({ t: "move", m: { word: w, clue: cleanClue(hint) } });
     setSecret("");
     setShowSecret(false);
     setSetupErr(false);
-    sfx.flag();
+    hmSfx.flag();
   };
 
   const toggleFull = () => {

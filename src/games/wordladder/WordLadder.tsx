@@ -14,7 +14,8 @@ import { chrome } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
-import { haptic, sfx, unlock } from "../shared/sfx";
+import { haptic, unlock } from "../shared/sfx";
+import { wlSfx } from "./audio";
 import { isDailyDone, takeDailyLink } from "../shared/dailies";
 import { useEmbed } from "../shared/EmbedContext";
 import { EmoteBubble, OnlineBar, OnlineOverlay, RaceCountdown, RaceStrip, useRaceClock } from "../shared/Online";
@@ -216,7 +217,7 @@ export function WordLadder({ locale }: { locale: Locale }) {
     onEmote: (seat, id) => {
       const mine = seat === table.view?.you;
       setEmote({ text: o.emotes[id] ?? "", mine, key: Date.now() });
-      if (!mine) sfx.pop(4);
+      if (!mine) wlSfx.pop(4);
       if (emoteTimer.current) clearTimeout(emoteTimer.current);
       emoteTimer.current = setTimeout(() => setEmote(null), 2200);
     },
@@ -411,7 +412,7 @@ export function WordLadder({ locale }: { locale: Locale }) {
   useEffect(() => {
     if (wasCounting.current && !counting && race && view?.status === "playing" && puzzle) {
       say("happy", `${o.go} ${t.start(puzzle.start, puzzle.target)}`);
-      sfx.flag();
+      wlSfx.flag();
     }
     wasCounting.current = counting;
   }, [counting, race, view?.status, say, o.go, t, puzzle]);
@@ -450,7 +451,7 @@ export function WordLadder({ locale }: { locale: Locale }) {
     } else store(saveKey(locale), null);
     say("win", steps <= puzzle.par ? t.wonPar : t.wonOver);
     later(() => {
-      sfx.win();
+      wlSfx.win();
       haptic([20, 40, 20, 40, 60]);
       particles.current?.fireworks();
     }, 300);
@@ -480,7 +481,7 @@ export function WordLadder({ locale }: { locale: Locale }) {
     setLesson(null);
     setFresh(lad.length - 1);
     climb.current?.scrollTo({ top: 0, behavior: "smooth" });
-    sfx.pop(Math.min(lad.length, 8));
+    wlSfx.pop(Math.min(lad.length, 8));
     haptic(8);
     splashNext();
     const rev = reveals + (opts.revealed ? 1 : 0);
@@ -510,7 +511,7 @@ export function WordLadder({ locale }: { locale: Locale }) {
     const msg = why === "word" ? t.notWord(word) : why === "many" ? t.many : why === "same" ? t.same : t.short;
     flash(msg);
     say("think", msg);
-    sfx.unflag();
+    wlSfx.unflag();
     haptic([12, 40, 12]);
     later(() => setBad(null), 650);
   };
@@ -552,14 +553,14 @@ export function WordLadder({ locale }: { locale: Locale }) {
       const a = letters(cur);
       if (a[sel] === ch) return;
       a[sel] = ch;
-      sfx.tap();
+      wlSfx.tap();
       attempt(a.join(""));
       return;
     }
     const next = [...(typed ?? []), ch].slice(0, L);
     setTyped(next);
     setLesson(null);
-    sfx.tap();
+    wlSfx.tap();
     haptic(4);
     if (next.length === L && attempt(next.join(""))) return;
     if (next.length === L) later(() => setTyped(null), 650);
@@ -573,14 +574,14 @@ export function WordLadder({ locale }: { locale: Locale }) {
       const v = fn(a[sel]);
       if (v === a[sel]) return;
       a[sel] = v;
-      sfx.tap();
+      wlSfx.tap();
       attempt(a.join(""));
       return;
     }
     if (!typed?.length) return;
     const next = [...typed.slice(0, -1), fn(typed[typed.length - 1])];
     setTyped(next);
-    sfx.tap();
+    wlSfx.tap();
     if (next.length === L) attempt(next.join(""));
   };
 
@@ -603,7 +604,7 @@ export function WordLadder({ locale }: { locale: Locale }) {
     unlock();
     setTyped(null);
     setSel((x) => (x === i ? null : i));
-    sfx.tap();
+    wlSfx.tap();
     haptic(4);
   };
 
@@ -621,7 +622,7 @@ export function WordLadder({ locale }: { locale: Locale }) {
     setTyped(null);
     setLesson(null);
     setFresh(-1);
-    sfx.unflag();
+    wlSfx.unflag();
     say("idle", t.undone);
   };
 
@@ -647,7 +648,7 @@ export function WordLadder({ locale }: { locale: Locale }) {
     setSel(pos);
     setLesson({ text, pos, ch: b[pos], from: cur });
     say("think", text);
-    sfx.flag();
+    wlSfx.flag();
   };
 
   // physical keyboard (Japanese: romaji, ka → か)
