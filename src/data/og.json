@@ -17,6 +17,7 @@
   "/covers/briscola.webp": "/og/briscola-222424ee2b.jpg",
   "/covers/bubbleshooter.webp": "/og/bubbleshooter-280239f876.jpg",
   "/covers/burraco.webp": "/og/burraco-d29eff344c.jpg",
+  "/covers/candycounter.webp": "/og/candycounter-3b17422c97.jpg",
   "/covers/checkers.webp": "/og/checkers-c01d1820dc.jpg",
   "/covers/chess.webp": "/og/chess-24874d28c3.jpg",
   "/covers/chinesecheckers.webp": "/og/chinesecheckers-d604ba9c3a.jpg",
@@ -168,7 +169,7 @@
   "/covers/yutnori.webp": "/og/yutnori-616a5fbb99.jpg"
  },
  "sets": {
-  "cat-arcade": "/og/set-cat-arcade-e28fc46b85.jpg",
+  "cat-arcade": "/og/set-cat-arcade-90e288e2ec.jpg",
   "cat-board": "/og/set-cat-board-f70ba43e10.jpg",
   "cat-cards": "/og/set-cat-cards-5eec33df72.jpg",
   "cat-io": "/og/set-cat-io-8fc3820b17.jpg",
@@ -203,6 +204,7 @@
   "/covers/briscola.webp": "4f135ff4e4",
   "/covers/bubbleshooter.webp": "580ece8c7e",
   "/covers/burraco.webp": "7368b30d6a",
+  "/covers/candycounter.webp": "100a0d5195",
   "/covers/checkers.webp": "c107a84247",
   "/covers/chess.webp": "6ac30072fa",
   "/covers/chinesecheckers.webp": "c99036c5d0",

@@ -402,6 +402,14 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "A free space clicker: grow a red dwarf into a blue giant, build real-looking planets, tune their orbits and go supernova. An idle planet clicker that keeps going while you're away.",
     },
   },
+  // Candy Counter (27 Nov 2026): "candy clicker" US 32K KD 7 is another game's title, so it goes in the description; "idle games" and
+  // "clicker games" lead. English only for now (indexIn).
+  candycounter: {
+    en: {
+      title: "Candy Counter: Sweet Shop Idle Clicker Game, Free Online",
+      description: "A free candy clicker idle game: tap for sugar, buy candy machines, put flavours side by side to find 21 mixes and grow a corner stall into an emporium. Keeps going while you're away.",
+    },
+  },
   puddle: {
     en: {
       title: "Puddle to Sea: Idle Clicker Game in 3D, Free Online",

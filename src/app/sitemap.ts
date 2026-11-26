@@ -17,6 +17,7 @@ import { valentineAlternates } from "@/lib/valentine";
 import { parkourAlternates } from "@/lib/parkour";
 import { friendsAlternates } from "@/lib/friendsGames";
 import { twoAlternates } from "@/lib/twoPlayerGames";
+import { idleAlternates } from "@/lib/idleGames";
 import { ioAlternates } from "@/lib/ioGames";
 import { VIEW_CATEGORIES, categoryAlternates } from "@/lib/categories";
 import { variantAlternates, variants } from "@/lib/variants";
@@ -91,6 +92,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...entries(parkourAlternates, 0.8),
     ...entries(friendsAlternates, 0.8),
     ...partialEntries(twoAlternates, 0.8),
+    ...partialEntries(idleAlternates, 0.8),
     ...partialEntries(ioAlternates, 0.8),
     ...entries(developersAlternates, 0.4),
     ...entries(contributeAlternates, 0.3),

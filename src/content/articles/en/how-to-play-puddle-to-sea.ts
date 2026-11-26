@@ -91,7 +91,7 @@ const article: Article = {
     ["Can I play Puddle to Sea on my phone?", "Yes. Tap the cloud, pinch to zoom and drag to turn the valley. The buy bar sits at the bottom of the screen."],
     ["Is the game the same for everyone?", "Yes. Prices, rain and finds follow fixed rules; nothing changes based on how much or how often you play."],
   ],
-  related: ["watermelon-game-tips", "fruit-merge-fruit-order", "logic-puzzles-for-adults"],
+  related: ["best-idle-games", "how-to-play-starseed", "how-to-play-candy-counter"],
 };
 
 export default article;

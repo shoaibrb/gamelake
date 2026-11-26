@@ -58,6 +58,8 @@ import penaltyHowToPlay from "./en/how-to-play-penalty-shootout";
 import hardestHowToPlay from "./en/how-to-play-hardest-game";
 import puddleHowToPlay from "./en/how-to-play-puddle-to-sea";
 import starseedHowToPlay from "./en/how-to-play-starseed";
+import candyHowToPlay from "./en/how-to-play-candy-counter";
+import bestIdleGames from "./en/best-idle-games";
 import dominoesHowToPlay from "./en/how-to-play-dominoes";
 import jigsawBeginners from "./en/how-to-do-a-jigsaw-puzzle";
 import jigsawFaster from "./en/how-to-do-a-jigsaw-puzzle-faster";
@@ -356,6 +358,8 @@ export const articles: Article[] = [
   hardestHowToPlay,
   puddleHowToPlay,
   starseedHowToPlay,
+  candyHowToPlay,
+  bestIdleGames,
   fourInARowOnline,
   seaBattleStrategy,
   seaBattleOnline,

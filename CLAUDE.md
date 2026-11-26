@@ -1511,6 +1511,42 @@ planet maps (Solar System Scope, CC BY 4.0, `public/starseed/SOURCE.txt`, credit
   supernova, System 2), `net.py` (two browsers on wrangler dev 8788 + pages dev 8790 to both end cards). Guide how-to-play-starseed (en),
   page guides in 12 (`/home/claude/tools/starseed/guides.py`).
 
+## Candy Counter (idle clicker 3, sweet shop, 27 Nov 2026)
+`src/games/candycounter/` (id `candycounter`, /games/candy-counter/ in every language, `indexIn: ["en"]`; genre `idle`). Shoaib approved the
+mockups on the canvas "Idle game 3" (839fcb11…, boards Main … NewShop); renamed from Sugarworks (a 2026 board game) / Sugar Rush (a slot game).
+"Candy clicker" (US 32K KD 7) is another game's title: description only (gameSeo). The currency is **sugar**.
+- Art is PRERENDERED in Blender on Shoaib's PC (`Documents\GameLake\starseed\candy\`: candy_render.py = the scene library, prod.py =
+  production; exec in Blender with SRC (candy_render.py's path), OUT, WHAT {plates, sprites}, PONLY / MONLY to redo some; a plate takes up
+  to ~130 s, so one or two a call): 5 stage plates (an empty counter per stage, one camera direction, dollied back) + each machine from three
+  angles (Cycles, shadow catcher, cropped) + meta.json (slots: x, y, pixels a metre, view angle; sprites: anchor, size, ppm, angle).
+  `scene_setup` is wrapped in prod.py to clear the border crop (a sprite's crop once stayed on for plates). `/home/claude/tools/candy/convert.py`
+  writes `public/candycounter/` (plates 1920 + phones 1280 in `m/`, sprites at 0.5 / 0.3, the shadow catcher's faint alpha cleaned, icons
+  `i_<id>`) and `art.json` → `src/games/candycounter/art.ts` (GENERATED, fractions of the 16:9 picture). `comp.py <stage> <order>` composites a
+  check picture. Mix sweets in the book are CSS (conic gradients of the two flavours), not renders.
+- `engine.ts` (pure, shared with the table): 7 machines (taffy strawberry, kettle lemon, gummy orange, lolly blueberry, cotton vanilla, choc,
+  mint), opened by stage; the counter (`row`, slots 2/4/5/7/7 by stage) is an ordered list; neighbours make one of 21 mixes (`MIX_X` ×1.5–3,
+  counted at `MIX_K` 0.5, so ×1.25–2) and EACH machine is multiplied by the mixes on both its sides (`machineRate`); the first time a pair stands
+  together it goes in the book for good (+4% each, `BOOK_BONUS`). Orders (`ORDER_S` ~55 s, `ORDER_LIFE` 20 s, a mix of two flavours the shop
+  has, from the seed) pay 40 s of sugar when the pair is side by side (`canServe`). Rush hour ×5 for 30 s, charged over 150 s. Upgrades pull,
+  helper, sign, recipe, sacks. Emporium at 500B (`stageAt`, ×3 a shop): `newShop` = sugar stars (+50% each), keeps book + upgrades. `bestRow`
+  (all orders ≤ 7!) drives Teach me's "move"; `newMixMove` its "try". Sim `/home/claude/tools/candy/sim.ts` (first new shop ~1.5 h, then ~1 h).
+- Page `CandyCounter.tsx`: plain DOM over the picture (no 3D): the plate covers the scene, the counter sits just above the measured dock,
+  narrow screens scroll sideways along it; machines are buttons (tap = sugar, drag = move along the counter, ←/→ keys move); mix chips on
+  the counter's front; order card, Rush button with its charge ring, the dock (Machines / Shop + the move-to-town button), recipe book,
+  start card. Save `gl-candycounter` + cloud save (`SAVE_GAMES`, privacy pages name it). Board `candycounter-solo` = sugar stars.
+  Test hook `window.__cc` (`st()`, `at(id)`, `give(n)`) with `__GL_TEST__`. Tests `/home/claude/tests/candy/shot.py pc|ph` (out/ on 8791).
+- Challenge: race plugin `tables/src/plugins/candycounter.ts` (score = sugar made in 3 min), log in race.ts (moves "~" + machine + place).
+  Sim `/home/claude/tools/candy/plugsim.ts` (table score = replay).
+- Guides: page guides in 12 (`/home/claude/tools/candy/guides*.py`), how-to-play-candy-counter and best-idle-games (US 4.5K KD 5) in English.
+  Cover from `/home/claude/tools/candy/cover.py` (stage 1 with its four machines).
+
+## Idle games page (27 Nov 2026)
+`src/lib/idleGames.ts` + `IdleGamesView.tsx` (+ idle.module.css): /idle-games/ and one page per market whose term passes 900 (ja houchi-game,
+de idle-games, sv idle-spel, fr jeux-idle, pt jogos-idle, pl gry-idle, es juegos-idle; Ahrefs in the file's header). The three idle games
+as rows (what they grow, their reset), what idle games are, tips, FAQ; the English page links best-idle-games. Footer link where it exists.
+`IDLE_IDS` lists the games: add a new idle game there and in the `idle` genre. A fourth idle game is the cue to ask Shoaib about an idle
+category (the hub-to-category rule).
+
 ## Guides for Stop!, Color by Number, Color Lines (23 Nov 2026)
 Shoaib set the 900 rule aside for these ("disregard the 900 rule for now, get all ready"): every game's how-to-play guide is in all 12
 languages (`/home/claude/tools/i18nguides/*_howto.py`, shared writer `common.py`), and the Stop! categories-ideas guide (`categories-game-ideas`,

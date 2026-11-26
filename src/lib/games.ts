@@ -685,6 +685,30 @@ export const games: Game[] = [
     },
   },
   {
+    id: "candycounter",
+    art: "candycounter",
+    category: "arcade",
+    // Idle clicker 3 (27 Nov 2026, Shoaib approved the mockups). Our own name (Sugarworks and Sugar Rush were taken). It goes after
+    // "candy clicker" (US 32K KD 7, another game's title: description only) and the idle hub's terms. English only for now.
+    indexIn: ["en"],
+    name: { en: "Candy Counter", es: "Candy Counter", pt: "Candy Counter", tr: "Candy Counter", fr: "Candy Counter", de: "Candy Counter", it: "Candy Counter", pl: "Candy Counter", nl: "Candy Counter", sv: "Candy Counter", ja: "キャンディカウンター", ko: "캔디 카운터" },
+    slug: { en: "candy-counter", es: "candy-counter", pt: "candy-counter", tr: "candy-counter", fr: "candy-counter", de: "candy-counter", it: "candy-counter", pl: "candy-counter", nl: "candy-counter", sv: "candy-counter", ja: "candy-counter", ko: "candy-counter" },
+    blurb: {
+      en: "Run a sweet shop: tap for sugar, buy candy machines and put flavours side by side to find 21 mixes. Grow a stall into an emporium.",
+      es: "Lleva una dulcería: toca para sacar azúcar, compra máquinas y junta sabores para descubrir 21 mezclas. Haz de un puesto un emporio.",
+      pt: "Cuide de uma loja de doces: toque para puxar açúcar, compre máquinas e junte sabores para achar 21 misturas. Faça da banquinha um empório.",
+      tr: "Bir şekerci işlet: şeker için dokun, makine al ve tatları yan yana koyup 21 karışım bul. Tezgâhı bir saraya çevir.",
+      fr: "Tiens une confiserie : touche pour le sucre, achète des machines et place les parfums côte à côte pour trouver 21 mélanges.",
+      de: "Führe einen Süßwarenladen: tippe für Zucker, kauf Maschinen und stell Sorten nebeneinander, um 21 Mischungen zu finden.",
+      it: "Gestisci un negozio di dolci: tocca per lo zucchero, compra macchine e metti vicini i gusti per trovare 21 miscele.",
+      pl: "Prowadź sklep ze słodyczami: stukaj po cukier, kupuj maszyny i stawiaj smaki obok siebie, by odkryć 21 mieszanek.",
+      nl: "Run een snoepwinkel: tik voor suiker, koop machines en zet smaken naast elkaar om 21 mengsels te vinden.",
+      sv: "Driv en godisbutik: tryck för socker, köp maskiner och ställ smaker bredvid varandra för att hitta 21 blandningar.",
+      ja: "お菓子屋さんを育てよう。タップで砂糖を集め、機械を買い、味を隣に並べて21のミックスを見つけます。",
+      ko: "과자 가게를 키워요. 탭해서 설탕을 모으고, 기계를 사고, 맛을 나란히 놓아 21가지 믹스를 찾아요.",
+    },
+  },
+  {
     id: "maze",
     art: "maze",
     category: "puzzle",

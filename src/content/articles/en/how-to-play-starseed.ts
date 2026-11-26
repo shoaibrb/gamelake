@@ -108,7 +108,7 @@ const article: Article = {
     ["Can I play Starseed on my phone?", "Yes. Tap to pull in stardust, drag a planet to move its orbit and pinch to zoom. The shop sits at the bottom of the screen."],
     ["Is the game the same for everyone?", "Yes. Prices, comets and alignments follow fixed rules; nothing changes based on how much or how often you play."],
   ],
-  related: ["how-to-play-puddle-to-sea", "watermelon-game-tips", "logic-puzzles-for-adults"],
+  related: ["best-idle-games", "how-to-play-candy-counter", "how-to-play-puddle-to-sea"],
 };
 
 export default article;

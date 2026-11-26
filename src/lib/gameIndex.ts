@@ -33,6 +33,7 @@ export const GAME_INDEX: Record<string, { c: Category; n: readonly (string | 0)[
   "hardest": { c: "arcade", n: ["The Hardest Game","El Juego Más Difícil","O Jogo Mais Difícil","En Zor Oyun","Le Jeu le Plus Dur","Das Schwerste Spiel","Najtrudniejsza Gra","Il Gioco Più Difficile","Het Moeilijkste Spel","Det Svåraste Spelet","いちばんむずかしいゲーム","가장 어려운 게임"] },
   "puddle": { c: "arcade", n: ["Puddle to Sea","Del Charco al Mar","Da Poça ao Mar","Su Birikintisinden Denize","De la Flaque à la Mer","Von der Pfütze zum Meer","Od Kałuży do Morza","Dalla Pozzanghera al Mare","Van Plas tot Zee","Från Pöl till Hav","水たまりから海へ","웅덩이에서 바다로"] },
   "starseed": { c: "arcade", n: ["Starseed",0,0,0,0,0,0,0,0,0,"スターシード","스타시드"] },
+  "candycounter": { c: "arcade", n: ["Candy Counter",0,0,0,0,0,0,0,0,0,"キャンディカウンター","캔디 카운터"] },
   "maze": { c: "puzzle", n: ["Maze","Laberinto","Labirinto","Labirent","Labyrinthe","Labyrinth","Labirynt","Labirinto","Doolhof","Labyrint","迷路","미로찾기"] },
   "sudoku": { c: "puzzle", n: ["Sudoku",0,0,0,0,0,0,0,0,0,"ナンプレ","스도쿠"] },
   "minesweeper": { c: "puzzle", n: ["Minesweeper","Buscaminas","Campo Minado","Mayın Tarlası","Démineur",0,"Saper","Campo minato","Mijnenveger","Minröj","マインスイーパー","지뢰찾기"] },

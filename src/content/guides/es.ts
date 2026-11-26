@@ -370,6 +370,36 @@ const es: GuideSet = {
         ["¿Qué es el bikjang?", "Cuando los dos generales quedan frente a frente en una columna sin nada entre ellos. El otro bando debe romperlo en su jugada; si no, se decide por puntos."],
       ],
     },
+    candycounter: {
+      intro:
+        "Juega gratis a Candy Counter: un juego idle clicker en una tienda de dulces. Empiezas con un puesto de esquina y un mostrador vacío. Toca el mostrador para sacar azúcar, gástalo en máquinas de dulces que hacen azúcar solas y convierte el puesto en dulcería, tienda de caramelos, confitería y por último un emporio. Cada máquina tiene su sabor, y dos máquinas juntas hacen una mezcla: fresa al lado de limón es limonada rosa, chocolate al lado de menta es chocolate con menta. Arrastra las máquinas por el mostrador para encontrar las 21 mezclas, sirve los pedidos, empieza la hora punta y abre una tienda en una ciudad más grande con estrellas de azúcar que duran para siempre. Sin descargas, y las máquinas siguen trabajando mientras no estás.",
+      howTo: [
+        "Pulsa Jugar y toca el mostrador: cada toque saca azúcar. Espacio o Intro en un teclado hacen lo mismo.",
+        "Abre la pestaña Máquinas abajo y compra el gancho de toffee. Hace azúcar cada segundo. Comprarlo otra vez sube su nivel; cada 25 niveles se duplica.",
+        "Cada etapa de la tienda tiene sitio para más máquinas: dos en el puesto, cuatro en la dulcería, cinco en la tienda de caramelos y siete en la confitería.",
+        "Las máquinas juntas hacen una mezcla y las dos producen más. Arrastra una máquina a izquierda o derecha para cambiar sus vecinas. Las etiquetas del mostrador muestran cada mezcla y cuánto multiplica.",
+        "La primera vez que dos sabores se juntan, la mezcla entra en el recetario: +4% de azúcar para siempre, en todas las tiendas que abras.",
+        "De vez en cuando un cliente pide una mezcla. Pon esos dos sabores juntos y toca Servir antes de que se acabe la barra.",
+        "La hora punta se llena mientras juegas. Empiézala para tener cinco veces el azúcar durante 30 segundos. En el emporio puedes abrir una tienda en una ciudad más grande y ganar estrellas de azúcar (+50% de azúcar cada una, para siempre).",
+      ],
+      tips: [
+        "Pon tu máquina más grande entre los dos sabores que mejor mezclan con ella: cada máquina cuenta las mezclas de sus dos lados.",
+        "Chocolate con naranja y chocolate con menta son las mezclas más fuertes. La vainilla mezcla bien con casi todo.",
+        "Prueba parejas nuevas pronto. Cada mezcla del recetario da +4% de azúcar para siempre, aunque luego separes las máquinas.",
+        "Guarda la hora punta para justo después de una gran compra, cuando las máquinas producen más.",
+        "Los pedidos pagan bien: cuando llegue uno, mueve una máquina, sirve y vuelve a colocarla si quieres.",
+        "¿Atascado? Toca a Hops: Teach me te enseña qué máquina mover y adónde, qué pedido servir o la compra que antes se paga sola.",
+      ],
+      faq: [
+        ["¿Qué es un juego idle clicker?", "Un juego en el que empiezas tocando y luego gastas lo que ganas en cosas que siguen ganando solas, así que avanza aunque no estés. En Candy Counter el dinero es azúcar y lo que construyes es una tienda de dulces."],
+        ["¿Cómo funcionan las mezclas?", "Cada máquina tiene un sabor. Dos máquinas juntas en el mostrador hacen una mezcla y las dos producen más: desde ×1,25 en una mezcla suave hasta ×2 en naranja con chocolate o chocolate con menta. Una máquina en medio cuenta las mezclas de sus dos lados."],
+        ["¿Cuántas mezclas hay?", "21: todas las parejas de los siete sabores (fresa, limón, naranja, arándano, vainilla, chocolate y menta). El recetario muestra las que has encontrado."],
+        ["¿Qué conservo al abrir una tienda nueva?", "Las estrellas de azúcar, el recetario y las mejoras de la tienda. El azúcar y las máquinas empiezan de cero, y la tienda nueva crece más rápido."],
+        ["¿Sigue avanzando si cierro el juego?", "Sí. Al volver, tus máquinas habrán hecho azúcar a media velocidad durante hasta ocho horas (más con Sacos de azúcar)."],
+        ["¿Dónde se guarda mi progreso?", "En este navegador cada pocos segundos, y en tu cuenta de GameLake si tienes una, para seguir desde otro dispositivo."],
+        ["¿El juego es igual para todos?", "Sí. Los precios, los pedidos y la hora punta siguen reglas fijas; nada cambia según cuánto o cada cuánto juegues."],
+      ],
+    },
     starseed: {
       intro:
         "Juega gratis a Starseed: un juego idle clicker en un sistema estelar en 3D de aspecto real. Empiezas como una pequeña enana roja. Toca donde quieras y tu estrella atrae polvo estelar; gástalo en mundos que lo extraen solos y mira cómo tu estrella crece hasta estrella amarilla, estrella blanca y gigante azul. Arrastra las órbitas de los mundos hasta que entren en resonancia y se multipliquen entre sí, toca la estrella cuando se alineen para una llamarada ×10, atrapa cometas para ganar potenciadores y hazte supernova para empezar una estrella mayor con semillas estelares que duran para siempre. Los planetas llevan mapas reales de Marte, la Tierra, Saturno, Júpiter y Neptuno. Sin descargas, y tus mundos siguen trabajando mientras no estás.",

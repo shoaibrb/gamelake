@@ -18,6 +18,7 @@ const EXTRA_FOLDERS: Record<string, string[]> = {
   goose: ["/goose/"],
   puddle: ["/puddle/"],
   starseed: ["/starseed/"],
+  candycounter: ["/candycounter/"],
   dirtflip: ["/dirtflip/"],
   minigolf: ["/minigolf/"],
   briscola: ["/cards/napoletane/"],

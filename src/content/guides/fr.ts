@@ -370,6 +370,36 @@ const fr: GuideSet = {
         ["C'est quoi le bikjang ?", "Quand les deux généraux se font face sur une colonne sans rien entre eux. L'autre camp doit rompre ça au coup suivant ; sinon, la partie se joue aux points."],
       ],
     },
+    candycounter: {
+      intro:
+        "Joue gratuitement à Candy Counter : un jeu idle clicker dans une boutique de bonbons. Tu commences avec une petite échoppe et un comptoir vide. Touche le comptoir pour tirer du sucre, dépense-le en machines à bonbons qui font du sucre toutes seules, et fais grandir l'échoppe en boutique, en magasin de bonbons, en confiserie et enfin en palais des douceurs. Chaque machine a son parfum, et deux machines côte à côte font un mélange : fraise à côté de citron donne une limonade rose, chocolat à côté de menthe donne du chocolat menthe. Fais glisser les machines le long du comptoir pour trouver les 21 mélanges, sers les commandes, lance le coup de feu, puis ouvre une boutique dans une plus grande ville avec des étoiles de sucre qui restent pour de bon. Rien à télécharger, et les machines continuent de travailler pendant ton absence.",
+      howTo: [
+        "Appuie sur Jouer et touche le comptoir : chaque touche tire du sucre. Espace ou Entrée au clavier font pareil.",
+        "Ouvre l'onglet Machines en bas et achète le crochet à caramel. Il fait du sucre chaque seconde. L'acheter encore monte son niveau ; tous les 25 niveaux, il double.",
+        "Chaque étape de la boutique a de la place pour plus de machines : deux à l'échoppe, quatre à la boutique, cinq au magasin de bonbons et sept à la confiserie.",
+        "Deux machines voisines font un mélange et produisent toutes les deux plus. Fais glisser une machine à gauche ou à droite pour changer ses voisines. Les étiquettes du comptoir montrent chaque mélange et combien il multiplie.",
+        "La première fois que deux parfums sont côte à côte, le mélange entre dans le livre de recettes : +4 % de sucre pour de bon, dans toutes les boutiques que tu ouvriras.",
+        "De temps en temps, un client demande un mélange. Place ces deux parfums côte à côte et touche Servir avant la fin de la barre.",
+        "Le coup de feu se remplit pendant que tu joues. Lance-le pour cinq fois plus de sucre pendant 30 secondes. Au palais des douceurs, tu peux ouvrir une boutique dans une plus grande ville et gagner des étoiles de sucre (+50 % de sucre chacune, pour de bon).",
+      ],
+      tips: [
+        "Place ta plus grosse machine entre les deux parfums qui se marient le mieux avec elle : chaque machine compte les mélanges de ses deux côtés.",
+        "Orange au chocolat et chocolat menthe sont les mélanges les plus forts. La vanille va bien avec presque tout.",
+        "Essaie de nouvelles paires tôt. Chaque mélange du livre de recettes donne +4 % de sucre pour de bon, même si tu sépares ensuite les machines.",
+        "Garde le coup de feu pour juste après un gros achat, quand tes machines produisent le plus.",
+        "Les commandes paient bien : quand une arrive, déplace une machine, sers, puis remets-la si tu veux.",
+        "Bloqué ? Touche Hops : Teach me montre la machine à déplacer et où, la commande à servir ou l'achat qui se rembourse le plus vite.",
+      ],
+      faq: [
+        ["C'est quoi, un jeu idle clicker ?", "Un jeu où tu commences par toucher l'écran, puis tu dépenses ce que tu gagnes en choses qui continuent de rapporter toutes seules, si bien qu'il avance même quand tu n'es pas là. Dans Candy Counter, l'argent, c'est le sucre, et ce que tu construis, c'est une boutique de bonbons."],
+        ["Comment marchent les mélanges ?", "Chaque machine a un parfum. Deux machines côte à côte sur le comptoir font un mélange, et elles produisent toutes les deux plus : de ×1,25 pour un mélange doux jusqu'à ×2 pour l'orange au chocolat ou le chocolat menthe. Une machine au milieu compte les mélanges de ses deux côtés."],
+        ["Combien y a-t-il de mélanges ?", "21 : toutes les paires des sept parfums (fraise, citron, orange, myrtille, vanille, chocolat et menthe). Le livre de recettes montre ceux que tu as trouvés."],
+        ["Qu'est-ce que je garde en ouvrant une nouvelle boutique ?", "Les étoiles de sucre, le livre de recettes et les améliorations. Le sucre et les machines repartent de zéro, et la nouvelle boutique grandit plus vite."],
+        ["Le jeu continue-t-il quand je le ferme ?", "Oui. À ton retour, tes machines ont fait du sucre à mi-vitesse pendant jusqu'à huit heures (plus avec les Sacs de sucre)."],
+        ["Où ma progression est-elle sauvegardée ?", "Dans ce navigateur toutes les quelques secondes, et sur ton compte GameLake si tu en as un, pour continuer sur un autre appareil."],
+        ["Le jeu est-il le même pour tout le monde ?", "Oui. Les prix, les commandes et le coup de feu suivent des règles fixes ; rien ne change selon combien ou combien de fois tu joues."],
+      ],
+    },
     starseed: {
       intro:
         "Jouez gratuitement à Starseed : un jeu idle clicker dans un système stellaire en 3D plus vrai que nature. Vous commencez en petite naine rouge. Touchez n'importe où et votre étoile attire de la poussière d'étoile ; dépensez-la en mondes qui en extraient tout seuls, et regardez votre étoile devenir étoile jaune, étoile blanche puis géante bleue. Glissez les orbites des mondes jusqu'à la résonance pour qu'ils se multiplient entre eux, touchez l'étoile quand ils s'alignent pour une éruption ×10, attrapez des comètes pour des bonus et devenez supernova pour repartir d'une étoile plus grande avec des graines d'étoile qui restent pour toujours. Les planètes portent les vraies cartes de Mars, de la Terre, de Saturne, de Jupiter et de Neptune. Sans téléchargement, et vos mondes continuent de travailler pendant votre absence.",

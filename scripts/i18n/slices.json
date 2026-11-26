@@ -44,6 +44,9 @@
   "src/games/burraco/strings.ts": [
    "burracoStrings"
   ],
+  "src/games/candycounter/strings.ts": [
+   "candyStrings"
+  ],
   "src/games/checkers/strings.ts": [
    "checkersStrings"
   ],

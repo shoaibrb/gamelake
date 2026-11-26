@@ -369,6 +369,36 @@ const pl: GuideSet = {
         ["Co to jest bikjang?", "Gdy dwaj generałowie stoją naprzeciw siebie na linii bez niczego pomiędzy. Druga strona musi to przerwać w następnym ruchu; jeśli nie, decydują punkty."],
       ],
     },
+    candycounter: {
+      intro:
+        "Zagraj w Candy Counter za darmo online: grę idle clicker w sklepie ze słodyczami. Zaczynasz od budki na rogu i pustej lady. Stukaj w ladę, żeby wyciągać cukier, wydawaj go na maszyny do słodyczy, które same robią cukier, i zmień budkę w sklepik, sklep ze słodyczami, cukiernię, a w końcu w dom słodyczy. Każda maszyna ma swój smak, a dwie maszyny obok siebie tworzą mieszankę: truskawka obok cytryny to różowa lemoniada, czekolada obok mięty to czekolada z miętą. Przeciągaj maszyny po ladzie, żeby znaleźć wszystkie 21 mieszanek, podawaj zamówienia, włączaj godzinę szczytu, a potem otwórz sklep w większym mieście, z cukrowymi gwiazdkami, które zostają na zawsze. Bez pobierania, a maszyny pracują dalej, gdy cię nie ma.",
+      howTo: [
+        "Naciśnij Graj i stuknij ladę: każde stuknięcie wyciąga cukier. Spacja lub Enter na klawiaturze robią to samo.",
+        "Otwórz na dole kartę Maszyny i kup hak do toffi. Robi cukier co sekundę. Kolejny zakup podnosi jego poziom; co 25 poziomów podwaja się.",
+        "Każdy etap sklepu ma miejsce na więcej maszyn: dwie w budce, cztery w sklepiku, pięć w sklepie ze słodyczami i siedem w cukierni.",
+        "Maszyny obok siebie tworzą mieszankę i obie dają więcej. Przeciągnij maszynę w lewo lub w prawo, żeby zmienić jej sąsiadów. Etykiety na ladzie pokazują każdą mieszankę i ile mnoży.",
+        "Gdy dwa smaki pierwszy raz staną obok siebie, mieszanka trafia do książki przepisów: +4% cukru na zawsze, w każdym sklepie, który otworzysz.",
+        "Czasem klient prosi o mieszankę. Postaw te dwa smaki obok siebie i stuknij Podaj, zanim skończy się pasek.",
+        "Godzina szczytu ładuje się w trakcie gry. Włącz ją, żeby przez 30 sekund mieć pięć razy więcej cukru. W domu słodyczy możesz otworzyć sklep w większym mieście i dostać cukrowe gwiazdki (każda +50% cukru, na zawsze).",
+      ],
+      tips: [
+        "Postaw największą maszynę między dwoma smakami, które najlepiej z nią pasują: każda maszyna liczy mieszanki po obu stronach.",
+        "Pomarańcza w czekoladzie i czekolada z miętą to najmocniejsze mieszanki. Wanilia pasuje prawie do wszystkiego.",
+        "Próbuj nowych par wcześnie. Każda mieszanka w książce przepisów daje +4% cukru na zawsze, nawet jeśli potem rozdzielisz maszyny.",
+        "Zostaw godzinę szczytu na moment tuż po dużym zakupie, gdy maszyny dają najwięcej.",
+        "Zamówienia dobrze płacą: gdy przyjdzie jedno, przesuń maszynę, podaj i odstaw ją z powrotem, jeśli chcesz.",
+        "Utknąłeś? Stuknij Hopsa: Teach me pokaże, którą maszynę przesunąć i gdzie, które zamówienie podać albo co zwróci się najszybciej.",
+      ],
+      faq: [
+        ["Czym jest gra idle clicker?", "To gra, w której zaczynasz od stukania, a potem wydajesz zarobek na rzeczy, które same dalej zarabiają, więc gra toczy się, nawet gdy cię nie ma. W Candy Counter pieniądzem jest cukier, a budujesz sklep ze słodyczami."],
+        ["Jak działają mieszanki?", "Każda maszyna ma smak. Dwie maszyny obok siebie na ladzie tworzą mieszankę i obie dają więcej: od ×1,25 przy łagodnej mieszance do ×2 przy pomarańczy w czekoladzie lub czekoladzie z miętą. Maszyna w środku liczy mieszanki po obu stronach."],
+        ["Ile jest mieszanek?", "21: wszystkie pary siedmiu smaków (truskawka, cytryna, pomarańcza, borówka, wanilia, czekolada i mięta). Książka przepisów pokazuje te, które już znalazłeś."],
+        ["Co zostaje, gdy otwieram nowy sklep?", "Cukrowe gwiazdki, książka przepisów i ulepszenia sklepu. Cukier i maszyny zaczynają od zera, a nowy sklep rośnie szybciej."],
+        ["Czy gra toczy się, gdy ją zamknę?", "Tak. Gdy wrócisz, twoje maszyny będą robić cukier z połową prędkości przez maksymalnie osiem godzin (dłużej z Workami cukru)."],
+        ["Gdzie zapisuje się mój postęp?", "Co kilka sekund w tej przeglądarce, a także na twoim koncie GameLake, jeśli je masz, więc możesz grać dalej na innym urządzeniu."],
+        ["Czy gra jest taka sama dla wszystkich?", "Tak. Ceny, zamówienia i godzina szczytu działają według stałych zasad; nic nie zmienia się zależnie od tego, ile i jak często grasz."],
+      ],
+    },
     starseed: {
       intro:
         "Zagraj za darmo w Starseed: grę idle clicker w realistycznie wyglądającym układzie gwiezdnym 3D. Zaczynasz jako mały czerwony karzeł. Stuknij gdziekolwiek, a twoja gwiazda przyciągnie gwiezdny pył; wydawaj go na światy, które same go wydobywają, i patrz, jak twoja gwiazda rośnie w żółtą gwiazdę, białą gwiazdę i niebieskiego olbrzyma. Przeciągaj orbity światów do rezonansu, żeby mnożyły się nawzajem, stuknij gwiazdę, gdy ustawią się w linii, a dostaniesz rozbłysk ×10, łap komety po wzmocnienia i zostań supernową, aby zacząć większą gwiazdę z gwiezdnymi nasionami, które zostają na zawsze. Planety mają prawdziwe mapy Marsa, Ziemi, Saturna, Jowisza i Neptuna. Bez pobierania, a twoje światy pracują dalej, gdy cię nie ma.",

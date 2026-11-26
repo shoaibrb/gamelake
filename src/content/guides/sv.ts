@@ -368,6 +368,36 @@ const sv: GuideSet = {
         ["Vad är bikjang?", "När de två generalerna står mot varandra på en linje utan något emellan. Den andra sidan måste bryta det med nästa drag, annars avgör poängen."],
       ],
     },
+    candycounter: {
+      intro:
+        "Spela Candy Counter gratis online: ett idle clicker-spel i en godisbutik. Du börjar med ett hörnstånd och en tom disk. Tryck på disken för att dra socker, lägg det på godismaskiner som gör socker av sig själva och låt ståndet växa till godisbod, godisbutik, konditori och till sist ett godispalats. Varje maskin har sin egen smak, och två maskiner bredvid varandra gör en blandning: jordgubb bredvid citron blir rosa lemonad, choklad bredvid mint blir mintchoklad. Dra maskinerna längs disken för att hitta alla 21 blandningar, servera beställningar, starta rusningstiden och öppna sedan en butik i en större stad, med sockerstjärnor som stannar för gott. Ingen nedladdning, och maskinerna jobbar vidare medan du är borta.",
+      howTo: [
+        "Tryck på Spela och tryck på disken: varje tryck drar socker. Mellanslag eller Enter på ett tangentbord gör samma sak.",
+        "Öppna fliken Maskiner längst ner och köp kolakroken. Den gör socker varje sekund. Att köpa den igen höjer dess nivå; var 25:e nivå fördubblas den.",
+        "Varje steg av butiken har plats för fler maskiner: två vid ståndet, fyra i godisboden, fem i godisbutiken och sju i konditoriet.",
+        "Maskiner bredvid varandra gör en blandning och båda gör mer. Dra en maskin åt vänster eller höger för att byta grannar. Etiketterna på disken visar varje blandning och hur mycket den mångdubblar.",
+        "Första gången två smaker står bredvid varandra hamnar blandningen i receptboken: +4 % socker för gott, i varje butik du öppnar.",
+        "Då och då vill en kund ha en blandning. Ställ de två smakerna bredvid varandra och tryck på Servera innan stapeln tar slut.",
+        "Rusningstiden fylls medan du spelar. Starta den för fem gånger så mycket socker i 30 sekunder. I godispalatset kan du öppna en butik i en större stad och få sockerstjärnor (+50 % socker var, för gott).",
+      ],
+      tips: [
+        "Ställ din största maskin mellan de två smaker som passar den bäst: varje maskin räknar blandningarna på båda sidor.",
+        "Chokladapelsin och mintchoklad är de starkaste blandningarna. Vanilj passar till nästan allt.",
+        "Prova nya par tidigt. Varje blandning i receptboken ger +4 % socker för gott, även om du flyttar isär maskinerna sedan.",
+        "Spara rusningstiden till precis efter ett stort köp, när maskinerna gör mest.",
+        "Beställningar betalar bra: när en kommer, flytta en maskin, servera och ställ tillbaka den om du vill.",
+        "Fastnat? Tryck på Hops: Teach me visar vilken maskin du ska flytta och vart, vilken beställning du kan servera eller vilket köp som betalar sig snabbast.",
+      ],
+      faq: [
+        ["Vad är ett idle clicker-spel?", "Ett spel där du börjar med att trycka och sedan lägger det du tjänar på saker som fortsätter tjäna av sig själva, så det rullar vidare även när du är borta. I Candy Counter är sockret pengarna och det du bygger är en godisbutik."],
+        ["Hur fungerar blandningar?", "Varje maskin har en smak. Två maskiner bredvid varandra på disken gör en blandning, och båda gör mer: från ×1,25 för en mild blandning upp till ×2 för chokladapelsin eller mintchoklad. En maskin i mitten räknar blandningarna på båda sidor."],
+        ["Hur många blandningar finns det?", "21: alla par av de sju smakerna (jordgubb, citron, apelsin, blåbär, vanilj, choklad och pepparmint). Receptboken visar de du har hittat."],
+        ["Vad behåller jag när jag öppnar en ny butik?", "Sockerstjärnorna, receptboken och butiksförbättringarna. Socker och maskiner börjar om, och den nya butiken växer snabbare."],
+        ["Fortsätter spelet när jag stänger det?", "Ja. När du kommer tillbaka har maskinerna gjort socker i halv fart i upp till åtta timmar (längre med Sockersäckar)."],
+        ["Var sparas mina framsteg?", "I den här webbläsaren med några sekunders mellanrum, och på ditt GameLake-konto om du har ett, så att du kan fortsätta på en annan enhet."],
+        ["Är spelet likadant för alla?", "Ja. Priser, beställningar och rusningstid följer fasta regler; inget ändras efter hur mycket eller hur ofta du spelar."],
+      ],
+    },
     starseed: {
       intro:
         "Spela Starseed gratis: ett idle clicker-spel i ett verklighetstroget stjärnsystem i 3D. Du börjar som en liten röd dvärg. Tryck var som helst så drar din stjärna till sig stjärnstoft; lägg det på världar som utvinner stoft själva och se din stjärna växa till gul stjärna, vit stjärna och blå jätte. Dra världarnas banor i resonans så att de mångdubblar varandra, tryck på stjärnan när de står på rad för en ×10-eruption, fånga kometer för boostar och bli en supernova för att börja om med en större stjärna och stjärnfrön som finns kvar för alltid. Planeterna har riktiga kartor över Mars, jorden, Saturnus, Jupiter och Neptunus. Ingen nedladdning, och dina världar fortsätter arbeta medan du är borta.",

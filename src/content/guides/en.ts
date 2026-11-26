@@ -399,6 +399,36 @@ const en: GuideSet = {
         ["What is the leaderboard?", "The board counts your stars over every level you have cleared, so fewer fails on more levels climbs it."],
       ],
     },
+    candycounter: {
+      intro:
+        "Play Candy Counter free online: an idle clicker game in a sweet shop. You start with a corner stall and an empty counter. Tap the counter to pull sugar, spend it on candy machines that make sugar by themselves, and grow the stall into a sweet shop, a candy store, a confectionery and finally an emporium. Each machine has its own flavour, and machines standing side by side make a mix: strawberry next to lemon is pink lemonade, chocolate next to mint is mint chocolate. Drag the machines along the counter to find all 21 mixes, serve customers' orders, start Rush hour, then open a shop in a bigger town with sugar stars that last for good. No download, and the machines keep working while you are away.",
+      howTo: [
+        "Press Play and tap the counter: every tap pulls sugar. Space or Enter on a keyboard does the same.",
+        "Open the Machines tab in the dock at the bottom and buy the taffy hook. It makes sugar every second. Buying it again raises its level; every 25 levels it doubles.",
+        "Each stage of the shop has room for more machines: two at the corner stall, four at the sweet shop, five at the candy store and seven at the confectionery.",
+        "Machines next to each other make a mix, and both make more. Drag a machine left or right along the counter to change its neighbours. The chips on the counter show each mix and how much it multiplies.",
+        "The first time two flavours stand together, the mix goes in the recipe book: +4% sugar for good, in every shop you open.",
+        "Now and then a customer asks for a mix. Put those two flavours side by side and tap Serve before the bar runs out.",
+        "Rush hour fills as you play. Start it for five times the sugar for 30 seconds. At the emporium you can open a shop in a bigger town for sugar stars (+50% sugar each, for good).",
+      ],
+      tips: [
+        "Put your biggest machine between the two flavours that mix best with it: a machine counts the mixes on both of its sides.",
+        "Chocolate with orange and chocolate with mint are the strongest mixes. Vanilla mixes well with nearly everything.",
+        "Try new pairs early. Every mix in the recipe book is +4% sugar for good, even after you move the machines apart again.",
+        "Save Rush hour for just after a big buy, when your machines make the most.",
+        "Orders pay well: when one comes in, move one machine, serve, and move it back if you like.",
+        "Stuck? Tap Hops: Teach me shows the machine to move and where, the order to serve or the buy that pays back fastest.",
+      ],
+      faq: [
+        ["What is an idle clicker game?", "A game where you start by tapping, then spend what you earn on things that keep earning by themselves, so it keeps going while you are away. In Candy Counter the money is sugar and what you build is a sweet shop."],
+        ["How do mixes work?", "Every machine has a flavour. Two machines side by side on the counter make a mix, and both of them make more: from ×1.25 for a mild mix up to ×2 for chocolate orange or mint chocolate. A machine in the middle counts the mixes on both sides."],
+        ["How many mixes are there?", "21: every pair of the seven flavours (strawberry, lemon, orange, blueberry, vanilla, chocolate and peppermint). The recipe book shows the ones you have found."],
+        ["What do I keep when I open a new shop?", "The sugar stars, the recipe book and the shop upgrades. Sugar and machines start over, and the new shop grows faster."],
+        ["Does it keep going when I close the game?", "Yes. When you come back your machines have made sugar at half speed for up to eight hours (longer with Sugar sacks)."],
+        ["Where is my progress saved?", "In this browser every few seconds, and on your GameLake account if you have one, so you can carry on from another device."],
+        ["Is the game the same for everyone?", "Yes. Prices, orders and rush hour follow fixed rules; nothing changes based on how much or how often you play."],
+      ],
+    },
     starseed: {
       intro:
         "Play Starseed free online: an idle clicker game in a real-looking 3D star system. You start as a small red dwarf. Tap anywhere and your star pulls in stardust; spend it on worlds that mine stardust by themselves, and watch your star grow into a yellow star, a white star and a blue giant. Drag the worlds' orbits into resonance so they multiply each other, tap the star as they line up for a ×10 flare, catch comets for boosts, and go supernova to start a bigger star with starseeds that last for good. The planets wear real maps of Mars, Earth, Saturn, Jupiter and Neptune. No download, and your worlds keep working while you are away.",

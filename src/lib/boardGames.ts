@@ -39,6 +39,8 @@ export const scoreGames = [
   // Puddle to Sea: the widest lake (metres), recorded each time the water reaches a new stage
   "puddle",
   "starseed",
+  // Candy Counter: sugar stars held, recorded at each move to a bigger town
+  "candycounter",
   "wordchain",
   "stop",
   "colorbynumber",

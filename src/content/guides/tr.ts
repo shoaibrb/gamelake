@@ -370,6 +370,36 @@ const tr: GuideSet = {
         ["Bikjang nedir?", "İki generalin arada hiçbir şey olmadan aynı sütunda karşı karşıya gelmesi. Diğer taraf sonraki hamlede bunu bozmalı; bozmazsa oyun puanla biter."],
       ],
     },
+    candycounter: {
+      intro:
+        "Candy Counter'ı ücretsiz oyna: bir şekerci dükkânında geçen bir idle clicker oyunu. Köşede küçük bir tezgâh ve boş bir tezgâh üstüyle başlarsın. Şeker çekmek için tezgâha dokun, kendi kendine şeker yapan şekerleme makinelerine harca ve tezgâhı şekerciye, şeker dükkânına, şekerleme evine ve sonunda bir şekerleme sarayına çevir. Her makinenin kendi tadı vardır ve yan yana duran makineler bir karışım yapar: çileğin yanında limon pembe limonata, çikolatanın yanında nane naneli çikolatadır. 21 karışımın hepsini bulmak için makineleri tezgâhta sürükle, siparişleri servis et, yoğun saati başlat ve kalıcı şeker yıldızlarıyla daha büyük bir şehirde dükkân aç. İndirme yok; sen yokken de makineler çalışmaya devam eder.",
+      howTo: [
+        "Oyna'ya bas ve tezgâha dokun: her dokunuş şeker çeker. Klavyede Boşluk ya da Enter da aynı işi görür.",
+        "Alttaki Makineler sekmesini aç ve karamel kancasını al. Her saniye şeker yapar. Tekrar almak seviyesini artırır; her 25 seviyede ikiye katlanır.",
+        "Dükkânın her aşamasında daha çok makineye yer vardır: tezgâhta iki, şekercide dört, şeker dükkânında beş, şekerleme evinde yedi.",
+        "Yan yana duran makineler bir karışım yapar ve ikisi de daha çok üretir. Komşularını değiştirmek için bir makineyi sola ya da sağa sürükle. Tezgâhtaki etiketler her karışımı ve kaç kat artırdığını gösterir.",
+        "İki tat ilk kez yan yana geldiğinde karışım tarif defterine girer: açtığın her dükkânda kalıcı +%4 şeker.",
+        "Arada bir müşteri bir karışım ister. O iki tadı yan yana koy ve çubuk bitmeden Servis et'e dokun.",
+        "Yoğun saat sen oynadıkça dolar. 30 saniye boyunca beş kat şeker için başlat. Şekerleme sarayında daha büyük bir şehirde dükkân açıp şeker yıldızı kazanabilirsin (her biri kalıcı +%50 şeker).",
+      ],
+      tips: [
+        "En büyük makineni, onunla en iyi karışan iki tadın arasına koy: her makine iki yanındaki karışımları sayar.",
+        "Portakallı çikolata ve naneli çikolata en güçlü karışımlardır. Vanilya neredeyse her şeyle iyi karışır.",
+        "Yeni çiftleri erken dene. Tarif defterindeki her karışım, makineleri sonra ayırsan bile kalıcı +%4 şeker verir.",
+        "Yoğun saati büyük bir alımın hemen sonrasına sakla; makineler o zaman en çok üretir.",
+        "Siparişler iyi öder: biri gelince bir makineyi kaydır, servis et, istersen geri koy.",
+        "Takıldın mı? Hops'a dokun: Teach me hangi makineyi nereye kaydıracağını, hangi siparişi vereceğini ya da parasını en hızlı çıkaracak alımı gösterir.",
+      ],
+      faq: [
+        ["Idle clicker oyunu nedir?", "Dokunarak başladığın, sonra kazandığını kendi kendine kazanmaya devam eden şeylere harcadığın bir oyundur; sen yokken de ilerler. Candy Counter'da para şekerdir ve kurduğun şey bir şekerci dükkânıdır."],
+        ["Karışımlar nasıl çalışır?", "Her makinenin bir tadı vardır. Tezgâhta yan yana duran iki makine bir karışım yapar ve ikisi de daha çok üretir: hafif bir karışımda ×1,25'ten portakallı ya da naneli çikolatada ×2'ye kadar. Ortadaki bir makine iki yanındaki karışımları sayar."],
+        ["Kaç karışım var?", "21: yedi tadın (çilek, limon, portakal, yaban mersini, vanilya, çikolata ve nane) bütün ikilileri. Tarif defteri bulduklarını gösterir."],
+        ["Yeni dükkân açınca neler kalır?", "Şeker yıldızları, tarif defteri ve dükkân geliştirmeleri. Şeker ve makineler sıfırdan başlar ve yeni dükkân daha hızlı büyür."],
+        ["Oyunu kapatınca devam ediyor mu?", "Evet. Döndüğünde makinelerin sekiz saate kadar yarı hızda şeker yapmış olur (Şeker çuvallarıyla daha uzun)."],
+        ["İlerlemem nereye kaydediliyor?", "Birkaç saniyede bir bu tarayıcıya, varsa GameLake hesabına da; böylece başka bir cihazdan devam edebilirsin."],
+        ["Oyun herkes için aynı mı?", "Evet. Fiyatlar, siparişler ve yoğun saat sabit kurallara uyar; ne kadar ya da ne sıklıkla oynadığına göre hiçbir şey değişmez."],
+      ],
+    },
     starseed: {
       intro:
         "Starseed'i ücretsiz oyna: gerçek gibi görünen 3D bir yıldız sisteminde geçen bir idle clicker oyunu. Küçük bir kırmızı cüce olarak başlarsın. Herhangi bir yere dokun, yıldızın yıldız tozu çeksin; tozu kendi kendine toz çıkaran dünyalara harca ve yıldızının sarı yıldıza, beyaz yıldıza ve mavi deve büyüyüşünü izle. Dünyaların yörüngelerini birbirini katlayacak şekilde rezonansa sürükle, hizalandıklarında yıldıza dokunup ×10 patlama al, güçlendirici için kuyruklu yıldız yakala ve kalıcı yıldız tohumlarıyla daha büyük bir yıldıza başlamak için süpernova ol. Gezegenlerde Mars, Dünya, Satürn, Jüpiter ve Neptün'ün gerçek haritaları var. İndirme yok; sen yokken de dünyaların çalışmaya devam eder.",

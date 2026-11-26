@@ -370,6 +370,36 @@ const de: GuideSet = {
         ["Was ist Bikjang?", "Wenn sich die beiden Generäle auf einer Linie ohne etwas dazwischen gegenüberstehen. Die andere Seite muss das im nächsten Zug brechen, sonst entscheiden die Punkte."],
       ],
     },
+    candycounter: {
+      intro:
+        "Spiel Candy Counter kostenlos online: ein Idle-Clicker-Spiel in einem Süßwarenladen. Du fängst mit einem Eckstand und einer leeren Theke an. Tipp auf die Theke, um Zucker zu ziehen, gib ihn für Süßwarenmaschinen aus, die von allein Zucker machen, und lass den Stand zum Bonbonladen, Süßwarenladen, zur Konditorei und schließlich zum Süßwarenkaufhaus wachsen. Jede Maschine hat ihre eigene Sorte, und zwei Maschinen nebeneinander ergeben eine Mischung: Erdbeere neben Zitrone ist rosa Limonade, Schokolade neben Minze ist Minzschokolade. Zieh die Maschinen an der Theke entlang, um alle 21 Mischungen zu finden, serviere Bestellungen, starte den Hochbetrieb und eröffne dann einen Laden in einer größeren Stadt, mit Zuckersternen, die für immer bleiben. Kein Download, und die Maschinen arbeiten weiter, während du weg bist.",
+      howTo: [
+        "Drück auf Spielen und tipp auf die Theke: Jeder Tipp zieht Zucker. Leertaste oder Enter auf der Tastatur tun dasselbe.",
+        "Öffne unten den Reiter Maschinen und kauf den Karamellhaken. Er macht jede Sekunde Zucker. Wieder kaufen hebt seine Stufe; alle 25 Stufen verdoppelt er sich.",
+        "Jede Stufe des Ladens hat Platz für mehr Maschinen: zwei am Eckstand, vier im Bonbonladen, fünf im Süßwarenladen und sieben in der Konditorei.",
+        "Maschinen nebeneinander ergeben eine Mischung, und beide machen mehr. Zieh eine Maschine nach links oder rechts, um ihre Nachbarn zu ändern. Die Schildchen an der Theke zeigen jede Mischung und wie stark sie vervielfacht.",
+        "Wenn zwei Sorten zum ersten Mal nebeneinander stehen, kommt die Mischung ins Rezeptbuch: +4 % Zucker für immer, in jedem Laden, den du eröffnest.",
+        "Ab und zu will ein Kunde eine Mischung. Stell diese zwei Sorten nebeneinander und tipp auf Servieren, bevor der Balken abläuft.",
+        "Der Hochbetrieb füllt sich, während du spielst. Starte ihn für das Fünffache an Zucker für 30 Sekunden. Im Kaufhaus kannst du einen Laden in einer größeren Stadt eröffnen und Zuckersterne bekommen (je +50 % Zucker, für immer).",
+      ],
+      tips: [
+        "Stell deine größte Maschine zwischen die zwei Sorten, die am besten zu ihr passen: Jede Maschine zählt die Mischungen auf beiden Seiten.",
+        "Schoko-Orange und Minzschokolade sind die stärksten Mischungen. Vanille passt zu fast allem.",
+        "Probier früh neue Paare. Jede Mischung im Rezeptbuch gibt +4 % Zucker für immer, auch wenn du die Maschinen danach wieder trennst.",
+        "Heb den Hochbetrieb für direkt nach einem großen Kauf auf, wenn deine Maschinen am meisten machen.",
+        "Bestellungen zahlen gut: Wenn eine kommt, schieb eine Maschine, serviere und stell sie zurück, wenn du willst.",
+        "Kommst du nicht weiter? Tipp auf Hops: Teach me zeigt die Maschine, die du verschieben solltest, und wohin, die Bestellung zum Servieren oder den Kauf, der sich am schnellsten auszahlt.",
+      ],
+      faq: [
+        ["Was ist ein Idle-Clicker-Spiel?", "Ein Spiel, in dem du mit Tippen anfängst und dann das Verdiente für Dinge ausgibst, die von allein weiterverdienen, sodass es auch weiterläuft, wenn du weg bist. In Candy Counter ist das Geld Zucker, und du baust einen Süßwarenladen auf."],
+        ["Wie funktionieren Mischungen?", "Jede Maschine hat eine Sorte. Zwei Maschinen nebeneinander an der Theke ergeben eine Mischung, und beide machen mehr: von ×1,25 bei einer milden Mischung bis ×2 bei Schoko-Orange oder Minzschokolade. Eine Maschine in der Mitte zählt die Mischungen auf beiden Seiten."],
+        ["Wie viele Mischungen gibt es?", "21: alle Paare der sieben Sorten (Erdbeere, Zitrone, Orange, Heidelbeere, Vanille, Schokolade und Pfefferminze). Das Rezeptbuch zeigt die, die du gefunden hast."],
+        ["Was behalte ich, wenn ich einen neuen Laden eröffne?", "Die Zuckersterne, das Rezeptbuch und die Ladenverbesserungen. Zucker und Maschinen fangen von vorn an, und der neue Laden wächst schneller."],
+        ["Läuft das Spiel weiter, wenn ich es schließe?", "Ja. Wenn du zurückkommst, haben deine Maschinen bis zu acht Stunden mit halber Geschwindigkeit Zucker gemacht (mit Zuckersäcken länger)."],
+        ["Wo wird mein Fortschritt gespeichert?", "Alle paar Sekunden in diesem Browser und in deinem GameLake-Konto, falls du eins hast, damit du auf einem anderen Gerät weitermachen kannst."],
+        ["Ist das Spiel für alle gleich?", "Ja. Preise, Bestellungen und Hochbetrieb folgen festen Regeln; nichts ändert sich danach, wie viel oder wie oft du spielst."],
+      ],
+    },
     starseed: {
       intro:
         "Spiel Starseed kostenlos: ein Idle-Clicker-Spiel in einem echt wirkenden 3D-Sternsystem. Du beginnst als kleiner Roter Zwerg. Tippe irgendwohin und dein Stern zieht Sternenstaub an; gib ihn für Welten aus, die von selbst Staub fördern, und sieh zu, wie dein Stern zum Gelben Stern, Weißen Stern und Blauen Riesen wächst. Zieh die Bahnen der Welten in Resonanz, damit sie sich gegenseitig vervielfachen, tippe den Stern an, wenn sie in einer Reihe stehen, für eine ×10-Eruption, fang Kometen für Boosts und werde zur Supernova, um mit Sternsamen, die für immer bleiben, einen größeren Stern zu beginnen. Die Planeten tragen echte Karten von Mars, Erde, Saturn, Jupiter und Neptun. Ohne Download, und deine Welten arbeiten weiter, während du weg bist.",

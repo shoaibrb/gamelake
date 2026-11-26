@@ -444,7 +444,6 @@
   box-sizing: border-box;
   scrollbar-width: none;
   overscroll-behavior-x: contain;
-  scroll-snap-type: x proximity;
   --fl: 0px;
   --fr: 0px;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--fl), #000 calc(100% - var(--fr)), transparent);
@@ -461,7 +460,6 @@
 }
 .slot {
   flex: none;
-  scroll-snap-align: start;
   width: 88px;
   display: flex;
   flex-direction: column;

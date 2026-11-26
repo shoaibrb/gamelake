@@ -369,6 +369,36 @@ const nl: GuideSet = {
         ["Wat is bikjang?", "Als de twee generaals tegenover elkaar staan op een lijn zonder iets ertussen. De andere kant moet dat met de volgende zet breken, anders beslissen de punten."],
       ],
     },
+    candycounter: {
+      intro:
+        "Speel Candy Counter gratis online: een idle clicker-spel in een snoepwinkel. Je begint met een hoekkraampje en een lege toonbank. Tik op de toonbank om suiker te trekken, geef het uit aan snoepmachines die zelf suiker maken en laat het kraampje uitgroeien tot snoepwinkeltje, snoepwinkel, banketbakkerij en uiteindelijk een snoeppaleis. Elke machine heeft een eigen smaak, en twee machines naast elkaar maken een mengsel: aardbei naast citroen is roze limonade, chocolade naast munt is muntchocolade. Sleep de machines langs de toonbank om alle 21 mengsels te vinden, serveer bestellingen, start het spitsuur en open daarna een winkel in een grotere stad, met suikersterren die voorgoed blijven. Geen download, en de machines werken door terwijl je weg bent.",
+      howTo: [
+        "Druk op Spelen en tik op de toonbank: elke tik trekt suiker. Spatie of Enter op een toetsenbord doen hetzelfde.",
+        "Open onderaan het tabblad Machines en koop de toffeehaak. Die maakt elke seconde suiker. Opnieuw kopen verhoogt zijn niveau; elke 25 niveaus verdubbelt hij.",
+        "Elke fase van de winkel heeft plek voor meer machines: twee bij het kraampje, vier in het snoepwinkeltje, vijf in de snoepwinkel en zeven in de banketbakkerij.",
+        "Machines naast elkaar maken een mengsel en allebei maken ze meer. Sleep een machine naar links of rechts om haar buren te veranderen. De labels op de toonbank tonen elk mengsel en hoeveel het vermenigvuldigt.",
+        "De eerste keer dat twee smaken naast elkaar staan, komt het mengsel in het receptenboek: +4% suiker voorgoed, in elke winkel die je opent.",
+        "Af en toe wil een klant een mengsel. Zet die twee smaken naast elkaar en tik op Serveren voordat de balk op is.",
+        "Het spitsuur vult zich terwijl je speelt. Start het voor vijf keer zoveel suiker gedurende 30 seconden. In het snoeppaleis kun je een winkel in een grotere stad openen en suikersterren krijgen (elk +50% suiker, voorgoed).",
+      ],
+      tips: [
+        "Zet je grootste machine tussen de twee smaken die het best bij haar passen: elke machine telt de mengsels aan beide kanten.",
+        "Chocoladesinaasappel en muntchocolade zijn de sterkste mengsels. Vanille past bij bijna alles.",
+        "Probeer vroeg nieuwe paren. Elk mengsel in het receptenboek geeft +4% suiker voorgoed, ook als je de machines daarna weer uit elkaar zet.",
+        "Bewaar het spitsuur voor vlak na een grote aankoop, als je machines het meest maken.",
+        "Bestellingen betalen goed: komt er een binnen, schuif dan een machine, serveer en zet haar terug als je wilt.",
+        "Vast? Tik op Hops: Teach me laat zien welke machine je waarheen moet schuiven, welke bestelling je kunt serveren of welke aankoop zich het snelst terugverdient.",
+      ],
+      faq: [
+        ["Wat is een idle clicker-spel?", "Een spel waarin je begint met tikken en daarna wat je verdient uitgeeft aan dingen die zelf blijven verdienen, zodat het doorgaat als je weg bent. In Candy Counter is suiker het geld en bouw je een snoepwinkel op."],
+        ["Hoe werken mengsels?", "Elke machine heeft een smaak. Twee machines naast elkaar op de toonbank maken een mengsel en allebei maken ze meer: van ×1,25 bij een mild mengsel tot ×2 bij chocoladesinaasappel of muntchocolade. Een machine in het midden telt de mengsels aan beide kanten."],
+        ["Hoeveel mengsels zijn er?", "21: alle paren van de zeven smaken (aardbei, citroen, sinaasappel, bosbes, vanille, chocolade en pepermunt). Het receptenboek toont de mengsels die je hebt gevonden."],
+        ["Wat houd ik als ik een nieuwe winkel open?", "De suikersterren, het receptenboek en de winkelverbeteringen. Suiker en machines beginnen opnieuw, en de nieuwe winkel groeit sneller."],
+        ["Gaat het spel door als ik het sluit?", "Ja. Als je terugkomt, hebben je machines tot acht uur lang op halve snelheid suiker gemaakt (langer met Suikerzakken)."],
+        ["Waar wordt mijn voortgang bewaard?", "Om de paar seconden in deze browser, en op je GameLake-account als je er een hebt, zodat je op een ander apparaat verder kunt."],
+        ["Is het spel voor iedereen hetzelfde?", "Ja. Prijzen, bestellingen en het spitsuur volgen vaste regels; niets verandert naargelang hoeveel of hoe vaak je speelt."],
+      ],
+    },
     starseed: {
       intro:
         "Speel Starseed gratis: een idle clicker game in een echt ogend 3D-sterrenstelsel. Je begint als een kleine rode dwerg. Tik waar je wilt en je ster trekt sterrenstof aan; geef het uit aan werelden die zelf stof winnen en zie je ster uitgroeien tot gele ster, witte ster en blauwe reus. Sleep de banen van de werelden in resonantie zodat ze elkaar vermenigvuldigen, tik op de ster als ze op een rij staan voor een ×10-vlam, vang kometen voor boosts en word een supernova om opnieuw te beginnen met een grotere ster en sterrenzaden die voor altijd blijven. De planeten dragen echte kaarten van Mars, de aarde, Saturnus, Jupiter en Neptunus. Zonder download, en je werelden werken door terwijl je weg bent.",
