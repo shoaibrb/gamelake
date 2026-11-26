@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   "description": "50 preguntas coquetas para tu pareja, de piropos dulces a bromas y citas soñadas, con consejos para coquetear a distancia y un juego gratis para dos.",
   "published": "2026-11-07",
   "updated": "2026-11-07",
-  "answer": "Las mejores **preguntas coquetas para parejas** son cálidas, concretas y un poco pícaras: invitan a un piropo, una risa o un sueño, no a un examen. Aquí tienes 50 para leer en voz alta esta noche, de lo dulce a lo juguetón y lo romántico, y también puedes [jugarlas gratis como juego de cartas](/es/juegos/preguntas-coquetas-para-parejas/) en un solo móvil o desde dos ciudades distintas.",
+  "answer": "Las mejores **preguntas coquetas para parejas** son cálidas, concretas y un poco pícaras: invitan a un piropo, una risa o un sueño, no a un examen. Aquí tienes 50 para leer en voz alta esta noche, de lo dulce a lo juguetón y lo romántico, y también puedes [jugarlas gratis como juego de cartas](/es/juegos/preguntas-coquetas-para-parejas/).",
   "sections": [
     {
       "heading": "50 preguntas coquetas para hacerle a tu pareja",

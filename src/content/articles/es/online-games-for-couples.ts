@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   "description": "15 juegos online gratis para parejas: cooperativos que solo se ganan juntos, juegos rápidos para una cita y clásicos a dos. Un enlace, sin descargas.",
   "published": "2026-11-17",
   "updated": "2026-11-17",
-  "answer": "Los mejores **juegos online para parejas** son los que solo pueden ganar juntos. Empieza con [Ritmo a Dúo](/es/juegos/ritmo-a-duo/), donde uno toca la melodía y el otro la batería; sigue con [Balancín](/es/juegos/balancin/), donde se lanzan el uno al otro hacia los premios, y con [Heartstring](/es/juegos/heartstring/), un juego de plataformas en el que van atados por un mismo hilo. Los tres son gratis, funcionan en el navegador y se conectan con un enlace, así que sirven en el mismo sofá o desde dos ciudades. Aquí tienes 15 ideas, de juegos cooperativos a juegos para conversar y clásicos.",
+  "answer": "Los mejores **juegos online para parejas** son los que solo pueden ganar juntos. Empieza con [Ritmo a Dúo](/es/juegos/ritmo-a-duo/), donde uno toca la melodía y el otro la batería; sigue con [Balancín](/es/juegos/balancin/), donde se lanzan el uno al otro hacia los premios, y con [Heartstring](/es/juegos/heartstring/), un juego de plataformas en el que van atados por un mismo hilo. Los tres son gratis, funcionan en el navegador y se conectan con un enlace. Aquí tienes 15 ideas, de juegos cooperativos a juegos para conversar y clásicos.",
   "sections": [
     {
       "heading": "Juegos cooperativos que solo se ganan en equipo",

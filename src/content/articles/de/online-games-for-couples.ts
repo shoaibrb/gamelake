@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   "description": "15 kostenlose Online-Spiele für Paare: Koop-Spiele, die ihr nur gemeinsam gewinnt, schnelle Spiele fürs Date und Klassiker. Ein Link, kein Download.",
   "published": "2026-11-17",
   "updated": "2026-11-17",
-  "answer": "Die besten **Online-Spiele für Paare** sind die, die ihr nur zusammen gewinnen könnt. Fangt mit [Duett-Rhythmus](/de/spiele/duett-rhythmus/) an, wo einer die Melodie und der andere das Schlagzeug spielt; dann probiert [Wippe](/de/spiele/wippe-spiel/), wo ihr euch gegenseitig zu den Leckereien schleudert, und [Heartstring](/de/spiele/heartstring/), ein Jump 'n' Run, in dem ihr an einer einzigen Schnur hängt. Alle drei sind kostenlos, laufen im Browser und verbinden sich über einen Link, also klappt es auf demselben Sofa genauso wie aus zwei Städten. Hier sind 15 Tipps, von Koop-Spielen über Gesprächsspiele bis zu Klassikern.",
+  "answer": "Die besten **Online-Spiele für Paare** sind die, die ihr nur zusammen gewinnen könnt. Fangt mit [Duett-Rhythmus](/de/spiele/duett-rhythmus/) an, wo einer die Melodie und der andere das Schlagzeug spielt; dann probiert [Wippe](/de/spiele/wippe-spiel/), wo ihr euch gegenseitig zu den Leckereien schleudert, und [Heartstring](/de/spiele/heartstring/), ein Jump 'n' Run, in dem ihr an einer einzigen Schnur hängt. Alle drei sind kostenlos, laufen im Browser und verbinden sich über einen Link. Hier sind 15 Tipps, von Koop-Spielen über Gesprächsspiele bis zu Klassikern.",
   "sections": [
     {
       "heading": "Koop-Spiele, die ihr nur als Team gewinnt",

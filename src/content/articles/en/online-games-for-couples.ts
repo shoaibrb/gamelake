@@ -8,7 +8,7 @@ const article: Article = {
   description: "15 free online games for couples: co-op games you can only win together, quick games for a date night and two-player classics. One link, no download.",
   published: "2026-11-17",
   updated: "2026-11-17",
-  answer: "The best **online games for couples** are the ones you can only win together. Start with [Duet Rhythm](/games/duet-rhythm/), where one of you plays the melody and the other the drums, then try [Seesaw](/games/seesaw-game/), where you launch each other up to the treats, and [Heartstring](/games/heartstring/), a platformer in which you are tied together by one string. All three are free, run in the browser and connect with one link, so they work on the same sofa or from two cities. Below are 15 picks, from co-op games to talk games and classics.",
+  answer: "The best **online games for couples** are the ones you can only win together. Start with [Duet Rhythm](/games/duet-rhythm/), where one of you plays the melody and the other the drums, then try [Seesaw](/games/seesaw-game/), where you launch each other up to the treats, and [Heartstring](/games/heartstring/), a platformer in which you are tied together by one string. All three are free, run in the browser and connect with one link. Below are 15 picks, from co-op games to talk games and classics.",
   sections: [
     {
       heading: "Co-op games you can only win as a team",
