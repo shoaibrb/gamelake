@@ -97,15 +97,18 @@ function DownloadSheet({ locale, game, ready, onClose }: { locale: Locale; game:
   }, [game.id, locale, ready]);
 
   useSwipeDown(box, onClose);
+  // latest onClose without re-running the effect (a parent re-render would steal focus again)
+  const closeRef = useRef(onClose);
+  closeRef.current = onClose;
   useEffect(() => {
     box.current?.querySelector<HTMLElement>("button")?.focus();
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && closeRef.current();
     window.addEventListener("keydown", onKey);
     return () => {
       window.removeEventListener("keydown", onKey);
       abort.current?.abort();
     };
-  }, [onClose]);
+  }, []);
 
   const start = async () => {
     setPhase("busy");

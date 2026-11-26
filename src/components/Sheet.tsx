@@ -32,10 +32,14 @@ export function Sheet({
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
   useSwipeDown(box, onClose, open);
+  // The latest onClose without re-running the effect: callers pass a new arrow every render, and a re-run
+  // focused the sheet again (pages that re-render every second closed selects and threw focus out of inputs).
+  const close = useRef(onClose);
+  close.current = onClose;
   useEffect(() => {
     if (!open) return;
     const back = document.activeElement as HTMLElement | null;
-    const key = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    const key = (e: KeyboardEvent) => e.key === "Escape" && close.current();
     document.addEventListener("keydown", key);
     const html = document.documentElement;
     const was = html.style.overflow;
@@ -46,7 +50,7 @@ export function Sheet({
       html.style.overflow = was;
       back?.focus?.();
     };
-  }, [open, onClose]);
+  }, [open]);
   if (!mounted || !open) return null;
   return createPortal(
     <div className={m.scrim} onClick={onClose}>

@@ -24,12 +24,15 @@ export default function ReportSheet({ locale, game, onClose }: { locale: Locale;
   const signed = typeof window !== "undefined" && !!getAccount()?.user.claimed;
 
   useSwipeDown(box, onClose);
+  // latest onClose without re-running the effect (a parent re-render would steal focus again)
+  const closeRef = useRef(onClose);
+  closeRef.current = onClose;
   useEffect(() => {
     box.current?.querySelector<HTMLElement>("button, textarea")?.focus();
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && closeRef.current();
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [onClose]);
+  }, []);
 
   const submit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
