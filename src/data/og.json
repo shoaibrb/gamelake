@@ -128,6 +128,7 @@
   "/covers/spider.webp": "/og/spider-6b02db60ab.jpg",
   "/covers/spotdiff.webp": "/og/spotdiff-0cd664f65c.jpg",
   "/covers/starbattle.webp": "/og/starbattle-4ee0617c17.jpg",
+  "/covers/starseed.webp": "/og/starseed-6cc3296bb6.jpg",
   "/covers/stickragdoll.webp": "/og/stickragdoll-565551c1b0.jpg",
   "/covers/stop.webp": "/og/stop-bbba163d61.jpg",
   "/covers/sudoku.webp": "/og/sudoku-5359709cba.jpg",
@@ -167,7 +168,7 @@
   "/covers/yutnori.webp": "/og/yutnori-616a5fbb99.jpg"
  },
  "sets": {
-  "cat-arcade": "/og/set-cat-arcade-4046323cc7.jpg",
+  "cat-arcade": "/og/set-cat-arcade-e28fc46b85.jpg",
   "cat-board": "/og/set-cat-board-f70ba43e10.jpg",
   "cat-cards": "/og/set-cat-cards-5eec33df72.jpg",
   "cat-io": "/og/set-cat-io-8fc3820b17.jpg",
@@ -313,6 +314,7 @@
   "/covers/spider.webp": "a1f2d504c1",
   "/covers/spotdiff.webp": "65e60da243",
   "/covers/starbattle.webp": "a0e2bb25f6",
+  "/covers/starseed.webp": "29320815d3",
   "/covers/stickragdoll.webp": "70649954f6",
   "/covers/stop.webp": "509730dd38",
   "/covers/sudoku.webp": "651f2e65d0",

@@ -370,6 +370,38 @@ const de: GuideSet = {
         ["Was ist Bikjang?", "Wenn sich die beiden Generäle auf einer Linie ohne etwas dazwischen gegenüberstehen. Die andere Seite muss das im nächsten Zug brechen, sonst entscheiden die Punkte."],
       ],
     },
+    starseed: {
+      intro:
+        "Spiel Starseed kostenlos: ein Idle-Clicker-Spiel in einem echt wirkenden 3D-Sternsystem. Du beginnst als kleiner Roter Zwerg. Tippe irgendwohin und dein Stern zieht Sternenstaub an; gib ihn für Welten aus, die von selbst Staub fördern, und sieh zu, wie dein Stern zum Gelben Stern, Weißen Stern und Blauen Riesen wächst. Zieh die Bahnen der Welten in Resonanz, damit sie sich gegenseitig vervielfachen, tippe den Stern an, wenn sie in einer Reihe stehen, für eine ×10-Eruption, fang Kometen für Boosts und werde zur Supernova, um mit Sternsamen, die für immer bleiben, einen größeren Stern zu beginnen. Die Planeten tragen echte Karten von Mars, Erde, Saturn, Jupiter und Neptun. Ohne Download, und deine Welten arbeiten weiter, während du weg bist.",
+      howTo: [
+        "Drück auf Spielen und tippe irgendwo auf das System: Jeder Tipp zieht Sternenstaub zu deinem Stern. Leertaste oder Enter auf der Tastatur tun dasselbe.",
+        "Öffne in der Leiste unten den Reiter Welten und kauf eine Felswelt. Sie fördert jede Sekunde Sternenstaub. Eiswelten, Ringwelten, ferne Welten, Ozeanwelten und Gasriesen kommen dazu, während der Stern wächst. Ein Mond verdoppelt die Welt, die er umkreist.",
+        "Zieh eine Welt nach innen oder außen. Wenn zwei benachbarte Bahnen auf 2 : 1 oder 3 : 2 einrasten, wird die Bahn golden und alles, was du erzeugst, wird vervielfacht. Die Resonanz-Tafel zeigt jedes Paar.",
+        "Abgestimmte Welten stehen alle 90 Sekunden in einer Reihe. Tipp genau dann den Stern an für eine ×10-Eruption (×3, wenn du etwas zu früh oder zu spät bist).",
+        "Tippe Kometen an, wenn sie durch das System ziehen: Jeder bringt einen Schwung Sternenstaub und manchmal einen Boost.",
+        "Der Reiter Stern verbessert den Stern selbst: stärkere Tipper, eine Korona, die für dich tippt, mehr Kometen, stärkere Resonanz und längere Abwesenheitszeit.",
+        "Bei 500B Masse kann dein Blauer Riese zur Supernova werden. Du bekommst Sternsamen (je +50 % Staub, für immer) und beginnst ein neues, schnelleres System.",
+      ],
+      tips: [
+        "Stimm früh ab. Schon zwei Welten auf 2 : 1 machen alles 1,5-mal stärker, und jedes weitere Paar vervielfacht erneut.",
+        "Nicht jedes Paar passt auf 2 : 1: Das System hat nur begrenzt Platz. Mischst du 2 : 1 und 3 : 2, passen alle sechs Welten abgestimmt hinein.",
+        "Behalte die Ausrichtungsuhr oben rechts im Blick und halt den Finger bereit: Eine perfekte Eruption verzehnfacht 15 Sekunden lang alles.",
+        "Monde sind günstig für das, was sie bringen. Kauf einen, sobald eine Welt einen großen Teil deines Ertrags liefert.",
+        "Heb Boosts für einen guten Moment auf: eine Sonneneruption direkt nach einem großen Kauf, die Bahnsperre, während du Welten umsortierst.",
+        "Wer etwas über 500B hinaus wartet, bekommt mehr Sternsamen. Mehr Samen machen das nächste System viel schneller.",
+        "Du weißt nicht weiter? Tipp auf Hops: Zeig's mir zeigt den Kometen, die Bahn zum Verschieben oder den Kauf, der sich am schnellsten lohnt.",
+      ],
+      faq: [
+        ["Was ist ein Idle-Clicker-Spiel?", "Ein Spiel, in dem du mit Tippen anfängst und deinen Ertrag dann für Dinge ausgibst, die von selbst weiterverdienen, sodass es weiterläuft, während du weg bist. In Starseed ist das Geld Sternenstaub und was du baust ein Sternsystem."],
+        ["Was ist Bahnresonanz?", "In echten Systemen umkreisen benachbarte Planeten ihren Stern oft in einfachen Verhältnissen, etwa Neptun und Pluto im Verhältnis 3 : 2. In Starseed vervielfachen zwei Welten, deren Bahnen auf 2 : 1 oder 3 : 2 einrasten, deinen ganzen Sternenstaub."],
+        ["Was behalte ich nach einer Supernova?", "Deine Sternsamen, das Leben, das deine Ozeanwelten gefunden haben, deine Boosts und deine Stern-Upgrades. Welten und Staub beginnen neu, und das neue System wächst schneller."],
+        ["Läuft das Spiel weiter, wenn ich es schließe?", "Ja. Wenn du zurückkommst, haben deine Welten bis zu acht Stunden mit halber Geschwindigkeit gefördert (mit Lange Nacht länger)."],
+        ["Kann man Boosts kaufen?", "Nein. Boosts verdient man im Spiel durch Kometen und perfekte Ausrichtungen. In Starseed wird nichts verkauft."],
+        ["Sind die Planeten echt?", "Ihre Oberflächen schon. Die Welten nutzen echte Karten von Mars, Erde, Eris, Saturn, Jupiter, Neptun und Mond von Solar System Scope, beleuchtet von deinem Stern."],
+        ["Wo wird mein Fortschritt gespeichert?", "Alle paar Sekunden in diesem Browser und in deinem GameLake-Konto, falls du eins hast, damit du auf einem anderen Gerät weiterspielen kannst."],
+        ["Ist das Spiel für alle gleich?", "Ja. Preise, Kometen und Ausrichtungen folgen festen Regeln; nichts ändert sich danach, wie viel oder wie oft du spielst."],
+      ],
+    },
     puddle: {
       intro:
         "Spiele Von der Pfütze zum Meer kostenlos online: ein Idle-Klickspiel in einem echt wirkenden 3D-Tal. Tippe auf die Regenwolke, damit es auf eine kleine Pfütze regnet, gib die Tropfen für Nieselregen, Bäche, Flüsse und Wasserfälle aus, die von selbst regnen, und sieh zu, wie aus der Pfütze ein Teich, ein See, ein großer See und schließlich ein Meer wird. Jeder Tropfen bleibt im Tal, Ausgeben macht das Wasser also nie kleiner, und die Kamera fährt jedes Mal weiter zurück. Ohne Download, und das Tal regnet weiter, während du weg bist.",

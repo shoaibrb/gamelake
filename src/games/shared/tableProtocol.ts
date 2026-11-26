@@ -134,6 +134,7 @@ export const TABLE_GAMES = {
   applegame: { kind: "race", seats: { min: 2, max: 2 }, race: "score", duration: 121 },
   // Puddle to Sea: a fresh valley each, 3 minutes of rain, most drops wins (the table replays each log)
   puddle: { kind: "race", seats: { min: 2, max: 2 }, race: "score", duration: 181 },
+  starseed: { kind: "race", seats: { min: 2, max: 2 }, race: "score", duration: 181 },
   // Reaction Time: five signals at fixed moments (at most ~35 s), then a second for the last tap to arrive
   reaction: { kind: "race", seats: { min: 2, max: 2 }, race: "score", duration: 37 },
   // Typing: the same three sentences, first to finish; only people reading the same language are paired

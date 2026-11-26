@@ -11,15 +11,16 @@ import { games } from "../../src/lib/games";
 import { locales } from "../../src/lib/i18n";
 
 const file = path.resolve(__dirname, "../../src/lib/gameIndex.ts");
-const rows = games.map((g) => `  ${JSON.stringify(g.id)}: { c: ${JSON.stringify(g.category)}, n: ${JSON.stringify(locales.map((l) => g.name[l]))} },`);
+// a name the same as the English one is written as 0 (gameNames.ts reads it as the English name): fewer bytes on every page
+const rows = games.map((g) => `  ${JSON.stringify(g.id)}: { c: ${JSON.stringify(g.category)}, n: ${JSON.stringify(locales.map((l, i) => (i && g.name[l] === g.name.en ? 0 : g.name[l])))} },`);
 const text = `import type { Category } from "./gameCovers";
 
 /**
- * Each game's category and its name in every language, in the order of \`locales\` (src/lib/i18n.ts). Written by
+ * Each game's category and its name in every language, in the order of \`locales\` (src/lib/i18n.ts; 0 = the same as English). Written by
  * scripts/games/index.ts from games.ts: change games.ts and run it again (the release check fails while it's stale).
  * Read it through src/lib/gameNames.ts.
  */
-export const GAME_INDEX: Record<string, { c: Category; n: readonly string[] }> = {
+export const GAME_INDEX: Record<string, { c: Category; n: readonly (string | 0)[] }> = {
 ${rows.join("\n")}
 };
 `;

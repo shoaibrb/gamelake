@@ -1,0 +1,8 @@
+Starseed art
+
+Planet, Moon, Sun and Milky Way maps: Solar System Scope (https://www.solarsystemscope.com/textures/), CC BY 4.0,
+based on NASA imagery. Resized to 1024 px (512 px in m/ for phones) and saved as webp. Eris (the ice world) is their
+"fictional" map, tinted in the game. Credited in the game's start card and its page guide.
+
+icon_*.webp: the same maps rendered in Blender (Documents\GameLake\starseed\starseed_render.py), lit by the game's star.
+The cover (public/covers/starseed.webp) is a crop of the blue giant render from the same scene.

@@ -38,6 +38,7 @@ export const scoreGames = [
   "hardest",
   // Puddle to Sea: the widest lake (metres), recorded each time the water reaches a new stage
   "puddle",
+  "starseed",
   "wordchain",
   "stop",
   "colorbynumber",

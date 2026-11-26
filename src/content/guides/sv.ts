@@ -368,6 +368,38 @@ const sv: GuideSet = {
         ["Vad är bikjang?", "När de två generalerna står mot varandra på en linje utan något emellan. Den andra sidan måste bryta det med nästa drag, annars avgör poängen."],
       ],
     },
+    starseed: {
+      intro:
+        "Spela Starseed gratis: ett idle clicker-spel i ett verklighetstroget stjärnsystem i 3D. Du börjar som en liten röd dvärg. Tryck var som helst så drar din stjärna till sig stjärnstoft; lägg det på världar som utvinner stoft själva och se din stjärna växa till gul stjärna, vit stjärna och blå jätte. Dra världarnas banor i resonans så att de mångdubblar varandra, tryck på stjärnan när de står på rad för en ×10-eruption, fånga kometer för boostar och bli en supernova för att börja om med en större stjärna och stjärnfrön som finns kvar för alltid. Planeterna har riktiga kartor över Mars, jorden, Saturnus, Jupiter och Neptunus. Ingen nedladdning, och dina världar fortsätter arbeta medan du är borta.",
+      howTo: [
+        "Tryck på Spela och tryck var som helst i systemet: varje tryck drar stjärnstoft till din stjärna. Mellanslag eller Enter på ett tangentbord gör samma sak.",
+        "Öppna fliken Världar i raden längst ner och köp en klippvärld. Den utvinner stjärnstoft varje sekund. Isvärldar, ringvärldar, fjärran världar, havsvärldar och gasjättar öppnas när stjärnan växer. En måne dubblar världen den kretsar kring.",
+        "Dra en värld inåt eller utåt. När två grannbanor låser sig i 2 : 1 eller 3 : 2 blir banan guldfärgad och allt du skapar mångdubblas. Panelen Resonans visar varje par.",
+        "Stämda världar ställer sig på rad var 90:e sekund. Tryck på stjärnan precis då för en ×10-eruption (×3 om du är lite för tidig eller sen).",
+        "Tryck på kometer när de korsar systemet: varje komet ger en rejäl mängd stjärnstoft och ibland en boost.",
+        "Fliken Stjärna förbättrar själva stjärnan: större tryck, en korona som trycker åt dig, fler kometer, starkare resonans och längre tid borta.",
+        "Vid 500B massa kan din blå jätte bli en supernova. Du får stjärnfrön (+50 % stoft vardera, för alltid) och börjar ett nytt, snabbare system.",
+      ],
+      tips: [
+        "Stäm tidigt. Två världar i 2 : 1 gör redan allt 1,5 gånger starkare, och varje nytt par mångdubblar igen.",
+        "Alla par får inte plats i 2 : 1: systemet har begränsat utrymme. Blandar du 2 : 1 och 3 : 2 får alla sex världar plats stämda.",
+        "Håll koll på linjeringsklockan uppe till höger och ha fingret redo: en perfekt eruption tiodubblar allt i 15 sekunder.",
+        "Månar är billiga för vad de gör. Köp en så fort en värld står för en stor del av din avkastning.",
+        "Spara boostarna till ett bra läge: en Soleruption direkt efter ett stort köp, Banlås medan du flyttar om världar.",
+        "Att vänta lite efter 500B ger fler frön. Fler frön gör nästa system mycket snabbare.",
+        "Vet du inte vad du ska göra? Tryck på Hops: Lär mig visar kometen att fånga, banan att dra eller köpet som betalar sig snabbast.",
+      ],
+      faq: [
+        ["Vad är ett idle clicker-spel?", "Ett spel där du börjar med att trycka och sedan lägger det du tjänar på saker som fortsätter tjäna av sig själva, så att det rullar på medan du är borta. I Starseed är pengarna stjärnstoft och det du bygger är ett stjärnsystem."],
+        ["Vad är banresonans?", "I riktiga system kretsar grannplaneter ofta i enkla förhållanden, som Neptunus och Pluto i 3 : 2. I Starseed mångdubblar två världar vars banor låser sig i 2 : 1 eller 3 : 2 allt ditt stjärnstoft."],
+        ["Vad behåller jag efter en supernova?", "Dina stjärnfrön, livet som dina havsvärldar hittat, dina boostar och dina stjärnuppgraderingar. Världar och stoft börjar om, och det nya systemet växer snabbare."],
+        ["Fortsätter spelet när jag stänger det?", "Ja. När du kommer tillbaka har dina världar utvunnit i halv fart i upp till åtta timmar (längre med Lång natt)."],
+        ["Kan man köpa boostar?", "Nej. Boostar förtjänas i spelet med kometer och perfekta linjeringar. Inget säljs i Starseed."],
+        ["Är planeterna riktiga?", "Deras ytor är det. Världarna använder riktiga kartor över Mars, jorden, Eris, Saturnus, Jupiter, Neptunus och månen från Solar System Scope, upplysta av din egen stjärna."],
+        ["Var sparas mina framsteg?", "I den här webbläsaren med några sekunders mellanrum, och på ditt GameLake-konto om du har ett, så att du kan fortsätta på en annan enhet."],
+        ["Är spelet likadant för alla?", "Ja. Priser, kometer och linjeringar följer fasta regler; inget ändras beroende på hur mycket eller hur ofta du spelar."],
+      ],
+    },
     puddle: {
       intro:
         "Spela Från Pöl till Hav gratis online: ett idle-klickspel i en verklighetstrogen 3D-dal. Tryck på regnmolnet så regnar det på en liten pöl, lägg dropparna på duggregn, bäckar, floder och vattenfall som regnar av sig själva, och se vattnet bli en damm, en sjö, en stor sjö och till sist ett hav. Varje droppe stannar i dalen, så att spendera gör aldrig vattnet mindre, och kameran drar sig längre bakåt varje gång det växer. Ingen nedladdning, och dalen fortsätter regna medan du är borta.",

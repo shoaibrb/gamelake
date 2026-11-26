@@ -661,6 +661,30 @@ export const games: Game[] = [
     },
   },
   {
+    id: "starseed",
+    art: "starseed",
+    category: "arcade",
+    // Idle clicker 2 (26 Nov 2026, Shoaib approved the stage mockups). Our own name; it goes after "planet clicker" (US 98K
+    // KD 7) and "space clicker" (13K KD 5) in its titles. English only until the other markets are checked (no thin translations).
+    indexIn: ["en"],
+    name: { en: "Starseed", es: "Starseed", pt: "Starseed", tr: "Starseed", fr: "Starseed", de: "Starseed", it: "Starseed", pl: "Starseed", nl: "Starseed", sv: "Starseed", ja: "スターシード", ko: "스타시드" },
+    slug: { en: "starseed", es: "starseed", pt: "starseed", tr: "starseed", fr: "starseed", de: "starseed", it: "starseed", pl: "starseed", nl: "starseed", sv: "starseed", ja: "starseed", ko: "starseed" },
+    blurb: {
+      en: "Grow a small red star into a blue giant. Build real-looking worlds, tune their orbits, catch comets, go supernova.",
+      es: "Convierte una pequeña estrella roja en una gigante azul. Crea mundos, afina sus órbitas, atrapa cometas y hazte supernova.",
+      pt: "Faça uma pequena estrela vermelha virar gigante azul. Crie mundos, afine as órbitas, pegue cometas e vire supernova.",
+      tr: "Küçük kırmızı bir yıldızı mavi deve dönüştür. Dünyalar kur, yörüngeleri ayarla, kuyruklu yıldız yakala, süpernova ol.",
+      fr: "Faites d'une petite étoile rouge une géante bleue. Créez des mondes, accordez leurs orbites, attrapez des comètes, devenez supernova.",
+      de: "Mach aus einem kleinen roten Stern einen Blauen Riesen. Baue Welten, stimme ihre Bahnen ab, fang Kometen, werde zur Supernova.",
+      it: "Fai crescere una piccola stella rossa fino a gigante blu. Crea mondi, accorda le orbite, prendi comete, diventa supernova.",
+      pl: "Zrób z małej czerwonej gwiazdy niebieskiego olbrzyma. Twórz światy, zgrywaj orbity, łap komety, zostań supernową.",
+      nl: "Laat een kleine rode ster uitgroeien tot een blauwe reus. Bouw werelden, stem banen af, vang kometen, word een supernova.",
+      sv: "Låt en liten röd stjärna växa till en blå jätte. Bygg världar, stäm banorna, fånga kometer, bli en supernova.",
+      ja: "小さな赤い星を青色巨星に育てよう。惑星を作り、軌道をそろえ、彗星をつかまえ、超新星へ。",
+      ko: "작은 붉은 별을 청색 거성으로 키워요. 행성을 만들고, 궤도를 맞추고, 혜성을 잡고, 초신성이 되세요.",
+    },
+  },
+  {
     id: "maze",
     art: "maze",
     category: "puzzle",

@@ -370,6 +370,38 @@ const es: GuideSet = {
         ["¿Qué es el bikjang?", "Cuando los dos generales quedan frente a frente en una columna sin nada entre ellos. El otro bando debe romperlo en su jugada; si no, se decide por puntos."],
       ],
     },
+    starseed: {
+      intro:
+        "Juega gratis a Starseed: un juego idle clicker en un sistema estelar en 3D de aspecto real. Empiezas como una pequeña enana roja. Toca donde quieras y tu estrella atrae polvo estelar; gástalo en mundos que lo extraen solos y mira cómo tu estrella crece hasta estrella amarilla, estrella blanca y gigante azul. Arrastra las órbitas de los mundos hasta que entren en resonancia y se multipliquen entre sí, toca la estrella cuando se alineen para una llamarada ×10, atrapa cometas para ganar potenciadores y hazte supernova para empezar una estrella mayor con semillas estelares que duran para siempre. Los planetas llevan mapas reales de Marte, la Tierra, Saturno, Júpiter y Neptuno. Sin descargas, y tus mundos siguen trabajando mientras no estás.",
+      howTo: [
+        "Pulsa Jugar y toca donde quieras en el sistema: cada toque atrae polvo estelar a tu estrella. Espacio o Intro en un teclado hacen lo mismo.",
+        "Abre la pestaña Mundos en la barra de abajo y compra un mundo rocoso. Extrae polvo estelar cada segundo. Los mundos helados, con anillos, profundos, oceánicos y los gigantes gaseosos se abren a medida que crece la estrella. Una luna duplica el mundo al que rodea.",
+        "Arrastra un mundo hacia dentro o hacia fuera. Cuando dos órbitas vecinas encajan en 2 : 1 o 3 : 2, la órbita se vuelve dorada y todo lo que produces se multiplica. El panel Resonancia muestra cada pareja.",
+        "Los mundos afinados se alinean cada 90 segundos. Toca la estrella justo entonces para una llamarada ×10 (×3 si te adelantas o te retrasas un poco).",
+        "Toca los cometas cuando crucen el sistema: cada uno da un golpe de polvo estelar y a veces un potenciador.",
+        "La pestaña Estrella mejora la propia estrella: toques más grandes, una corona que toca por ti, más cometas, más resonancia y más tiempo fuera.",
+        "Con 500B de masa tu gigante azul puede hacerse supernova. Ganas semillas estelares (+50% de polvo cada una, para siempre) y empiezas un sistema nuevo y más rápido.",
+      ],
+      tips: [
+        "Afina pronto. Dos mundos en 2 : 1 ya hacen todo 1,5 veces más fuerte, y cada pareja nueva vuelve a multiplicar.",
+        "No todas las parejas caben en 2 : 1: el sistema tiene el espacio que tiene. Mezclando 2 : 1 y 3 : 2 caben los seis mundos afinados.",
+        "Vigila el reloj de alineación arriba a la derecha y ten el dedo listo: una llamarada perfecta multiplica todo por diez durante 15 segundos.",
+        "Las lunas son baratas para lo que hacen. Compra una en cuanto un mundo sea gran parte de tu producción.",
+        "Guarda los potenciadores para un buen momento: una Llamarada solar justo tras una gran compra, Órbitas fijas mientras recolocas mundos.",
+        "Esperar un poco más allá de 500B da más semillas. Más semillas hacen el próximo sistema mucho más rápido.",
+        "¿No sabes qué hacer? Toca a Hops: Enséñame señala el cometa, la órbita que arrastrar o la compra que antes se paga sola.",
+      ],
+      faq: [
+        ["¿Qué es un juego idle clicker?", "Un juego en el que empiezas tocando y luego gastas lo que ganas en cosas que siguen ganando solas, así que avanza aunque no estés. En Starseed el dinero es polvo estelar y lo que construyes es un sistema estelar."],
+        ["¿Qué es la resonancia orbital?", "En los sistemas reales, los planetas vecinos suelen girar en proporciones sencillas, como Neptuno y Plutón en 3 : 2. En Starseed, dos mundos cuyas órbitas encajan en 2 : 1 o 3 : 2 multiplican todo tu polvo estelar."],
+        ["¿Qué conservo tras una supernova?", "Tus semillas estelares, la vida que hallaron tus mundos oceánicos, tus potenciadores y las mejoras de la estrella. Los mundos y el polvo vuelven a empezar y el nuevo sistema crece más rápido."],
+        ["¿Sigue avanzando si cierro el juego?", "Sí. Al volver, tus mundos han extraído a media velocidad durante hasta ocho horas (más con Noche larga)."],
+        ["¿Se pueden comprar potenciadores?", "No. Los potenciadores se ganan jugando, con cometas y alineaciones perfectas. En Starseed no se vende nada."],
+        ["¿Son reales los planetas?", "Sus superficies sí. Los mundos usan mapas reales de Marte, la Tierra, Eris, Saturno, Júpiter, Neptuno y la Luna de Solar System Scope, iluminados por tu estrella."],
+        ["¿Dónde se guarda mi progreso?", "En este navegador cada pocos segundos, y en tu cuenta de GameLake si tienes una, para seguir desde otro dispositivo."],
+        ["¿El juego es igual para todos?", "Sí. Los precios, los cometas y las alineaciones siguen reglas fijas; nada cambia según cuánto o cada cuánto juegues."],
+      ],
+    },
     puddle: {
       intro:
         "Juega gratis a Del Charco al Mar: un juego idle de clics en un valle 3D realista. Toca la nube para que llueva sobre un charco, gasta las gotas en llovizna, arroyos, ríos y cascadas que llueven solos, y mira cómo el agua pasa de charco a estanque, lago, gran lago y por fin mar. Cada gota se queda en el valle, así que gastar nunca encoge el agua, y la cámara se aleja cada vez que crece. Sin descargas, y el valle sigue lloviendo mientras no estás.",

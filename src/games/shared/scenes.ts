@@ -1241,6 +1241,16 @@ export const SCENES: Record<string, Scene> = {
       ["rings", 94, 12, 90, 0, 0.05],
     ],
   },
+  // Starseed: deep space behind the system (the game fills its box; this shows only while it loads)
+  starseed: {
+    c: ["#070b18", "#04060f", "#020309"],
+    ink: "#ffd58a",
+    a: 0.05,
+    marks: [
+      ["rings", 6, 86, 120, 0],
+      ["rings", 94, 12, 90, 0, 0.05],
+    ],
+  },
   // Maze: a night garden, faint rings of lantern light at two corners
   maze: {
     c: ["#14281e", "#0f1f17", "#0a1611"],

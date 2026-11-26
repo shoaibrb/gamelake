@@ -107,6 +107,7 @@ const SPECS: Record<string, S> = {
   maze: s("dusk", 44, 62, "bell", "flute", "none", { pad: true }),
   // Puddle to Sea: rain on a meadow, harp and soft bells over a pad, slow
   puddle: s("dream", 50, 66, "harp", "bell", "none", { pad: true }),
+  starseed: s("dusk", 45, 58, "bell", "flute", "none", { pad: true }),
   sudoku: s("float", 48, 70, "piano", "none", "none", { pad: true }),
   minesweeper: s("drive", 45, 90, "ep", "bell", "rim", { minor: true, pad: true }),
   rivercrossing: s("folk", 50, 84, "harp", "flute", "shaker"),

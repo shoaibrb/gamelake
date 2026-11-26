@@ -370,6 +370,38 @@ const tr: GuideSet = {
         ["Bikjang nedir?", "İki generalin arada hiçbir şey olmadan aynı sütunda karşı karşıya gelmesi. Diğer taraf sonraki hamlede bunu bozmalı; bozmazsa oyun puanla biter."],
       ],
     },
+    starseed: {
+      intro:
+        "Starseed'i ücretsiz oyna: gerçek gibi görünen 3D bir yıldız sisteminde geçen bir idle clicker oyunu. Küçük bir kırmızı cüce olarak başlarsın. Herhangi bir yere dokun, yıldızın yıldız tozu çeksin; tozu kendi kendine toz çıkaran dünyalara harca ve yıldızının sarı yıldıza, beyaz yıldıza ve mavi deve büyüyüşünü izle. Dünyaların yörüngelerini birbirini katlayacak şekilde rezonansa sürükle, hizalandıklarında yıldıza dokunup ×10 patlama al, güçlendirici için kuyruklu yıldız yakala ve kalıcı yıldız tohumlarıyla daha büyük bir yıldıza başlamak için süpernova ol. Gezegenlerde Mars, Dünya, Satürn, Jüpiter ve Neptün'ün gerçek haritaları var. İndirme yok; sen yokken de dünyaların çalışmaya devam eder.",
+      howTo: [
+        "Oyna'ya bas ve sistemde herhangi bir yere dokun: her dokunuş yıldızına yıldız tozu çeker. Klavyede Boşluk ya da Enter da aynısını yapar.",
+        "Alttaki çubukta Dünyalar sekmesini aç ve bir kayalık dünya al. Her saniye yıldız tozu çıkarır. Buz, halkalı, derin, okyanus dünyaları ve gaz devleri yıldız büyüdükçe açılır. Bir ay, etrafında döndüğü dünyayı ikiye katlar.",
+        "Bir dünyayı yörüngesi boyunca içeri ya da dışarı sürükle. İki komşu yörünge 2 : 1 ya da 3 : 2 oranına kilitlenince yörünge altın rengine döner ve ürettiğin her şey katlanır. Rezonans paneli her çifti gösterir.",
+        "Ayarlı dünyalar 90 saniyede bir hizalanır. Tam o anda yıldıza dokun, ×10 patlama gelsin (biraz erken ya da geç kalırsan ×3).",
+        "Sistemi geçen kuyruklu yıldızlara dokun: her biri bir miktar yıldız tozu verir, bazen de güçlendirici düşürür.",
+        "Yıldız sekmesi yıldızın kendisini geliştirir: daha büyük dokunuşlar, senin yerine dokunan bir korona, daha çok kuyruklu yıldız, daha güçlü rezonans ve daha uzun uzak kalma süresi.",
+        "500B kütlede mavi devin süpernova olabilir. Yıldız tohumları kazanırsın (her biri kalıcı +%50 toz) ve daha hızlı, yeni bir sisteme başlarsın.",
+      ],
+      tips: [
+        "Erken ayarla. 2 : 1'deki iki dünya bile her şeyi 1,5 kat güçlendirir ve eklediğin her çift yeniden katlar.",
+        "Her çift 2 : 1 olamaz: sistemin yeri sınırlı. 2 : 1 ile 3 : 2'yi karıştırınca altı dünyanın hepsi ayarlı sığar.",
+        "Sağ üstteki hizalanma saatine göz kulak ol ve parmağını hazır tut: kusursuz bir patlama 15 saniye boyunca her şeyi on katına çıkarır.",
+        "Aylar yaptıkları işe göre ucuzdur. Bir dünya üretiminin büyük kısmı olunca hemen bir ay al.",
+        "Güçlendiricileri iyi bir an için sakla: büyük bir alımdan hemen sonra Güneş patlaması, dünyaları yeniden dizerken Yörünge kilidi.",
+        "500B'yi biraz geçene kadar beklemek daha çok tohum verir. Daha çok tohum, sonraki sistemi çok hızlandırır.",
+        "Ne yapacağını bilemiyor musun? Hops'a dokun: sana yakalanacak kuyruklu yıldızı, sürüklenecek yörüngeyi ya da kendini en hızlı ödeyen alımı gösterir.",
+      ],
+      faq: [
+        ["Idle clicker oyunu nedir?", "Dokunarak başladığın, sonra kazandığını kendi kendine kazanmaya devam eden şeylere harcadığın bir oyun; yani sen yokken de ilerler. Starseed'de para yıldız tozu, kurduğun şey de bir yıldız sistemi."],
+        ["Yörünge rezonansı nedir?", "Gerçek sistemlerde komşu gezegenler çoğu zaman basit oranlarla döner; Neptün ile Plüton 3 : 2 gibi. Starseed'de yörüngeleri 2 : 1 ya da 3 : 2'ye kilitlenen iki dünya tüm yıldız tozunu katlar."],
+        ["Süpernovadan sonra neler kalır?", "Yıldız tohumların, okyanus dünyalarının bulduğu yaşam, güçlendiricilerin ve yıldız geliştirmelerin. Dünyalar ve toz baştan başlar, yeni sistem daha hızlı büyür."],
+        ["Oyunu kapatınca devam ediyor mu?", "Evet. Döndüğünde dünyaların sekiz saate kadar yarı hızla toz çıkarmış olur (Uzun gece ile daha uzun)."],
+        ["Güçlendirici satın alınabiliyor mu?", "Hayır. Güçlendiriciler oyunda kuyruklu yıldızlardan ve kusursuz hizalanmalardan kazanılır. Starseed'de hiçbir şey satılmaz."],
+        ["Gezegenler gerçek mi?", "Yüzeyleri gerçek. Dünyalar Solar System Scope'tan Mars, Dünya, Eris, Satürn, Jüpiter, Neptün ve Ay'ın gerçek haritalarını kullanır ve senin yıldızınla aydınlanır."],
+        ["İlerlemem nerede kaydediliyor?", "Birkaç saniyede bir bu tarayıcıda, varsa GameLake hesabında da; böylece başka bir cihazdan devam edebilirsin."],
+        ["Oyun herkes için aynı mı?", "Evet. Fiyatlar, kuyruklu yıldızlar ve hizalanmalar sabit kurallara uyar; ne kadar ya da ne sıklıkla oynadığına göre hiçbir şey değişmez."],
+      ],
+    },
     puddle: {
       intro:
         "Su Birikintisinden Denize'yi ücretsiz oyna: gerçekçi bir 3D vadide geçen idle tıklama oyunu. Küçük bir su birikintisine yağmur yağdırmak için buluta dokun, damlaları kendiliğinden yağan çisenti, dere, nehir ve şelalelere harca ve suyun gölet, göl, büyük göl ve sonunda deniz olmasını izle. Her damla vadide kalır, yani harcamak suyu küçültmez; su her büyüdüğünde kamera geri çekilir. İndirme yok, sen yokken de vadide yağmur yağar.",

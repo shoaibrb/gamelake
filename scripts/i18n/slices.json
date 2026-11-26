@@ -382,6 +382,9 @@
   "src/games/starbattle/strings.ts": [
    "sbStrings"
   ],
+  "src/games/starseed/strings.ts": [
+   "starseedStrings"
+  ],
   "src/games/stickragdoll/strings.ts": [
    "ruckusStrings"
   ],

@@ -394,6 +394,14 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
   // clicker games 1.6K; BR idle games 1.5K + clicker games 1.5K; PL idle games 1.1K; SE clicker games 2.1K + idle games 1.0K; FR idle game
   // 1.7K; ES idle games 900 KD 13; JP 放置ゲーム 7.5K KD 0 + クリッカーゲーム 4.6K. Under 900: TR 800, IT 700, NL 800, KR 방치형 게임 700.
   // Questions top out at "what are idle games" 250 (US): no guide article. The head term goes to an idle hub once there are four games.
+  // Starseed (26 Nov 2026): "planet clicker" US 98K KD 7 is another game's title, so it goes in the description, not the
+  // title; "space clicker" 13K KD 5 and "idle games" lead. English only for now (indexIn).
+  starseed: {
+    en: {
+      title: "Starseed: Space Idle Clicker Game in 3D, Free Online",
+      description: "A free space clicker: grow a red dwarf into a blue giant, build real-looking planets, tune their orbits and go supernova. An idle planet clicker that keeps going while you're away.",
+    },
+  },
   puddle: {
     en: {
       title: "Puddle to Sea: Idle Clicker Game in 3D, Free Online",

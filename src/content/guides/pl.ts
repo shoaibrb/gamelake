@@ -369,6 +369,38 @@ const pl: GuideSet = {
         ["Co to jest bikjang?", "Gdy dwaj generałowie stoją naprzeciw siebie na linii bez niczego pomiędzy. Druga strona musi to przerwać w następnym ruchu; jeśli nie, decydują punkty."],
       ],
     },
+    starseed: {
+      intro:
+        "Zagraj za darmo w Starseed: grę idle clicker w realistycznie wyglądającym układzie gwiezdnym 3D. Zaczynasz jako mały czerwony karzeł. Stuknij gdziekolwiek, a twoja gwiazda przyciągnie gwiezdny pył; wydawaj go na światy, które same go wydobywają, i patrz, jak twoja gwiazda rośnie w żółtą gwiazdę, białą gwiazdę i niebieskiego olbrzyma. Przeciągaj orbity światów do rezonansu, żeby mnożyły się nawzajem, stuknij gwiazdę, gdy ustawią się w linii, a dostaniesz rozbłysk ×10, łap komety po wzmocnienia i zostań supernową, aby zacząć większą gwiazdę z gwiezdnymi nasionami, które zostają na zawsze. Planety mają prawdziwe mapy Marsa, Ziemi, Saturna, Jowisza i Neptuna. Bez pobierania, a twoje światy pracują dalej, gdy cię nie ma.",
+      howTo: [
+        "Naciśnij Graj i stuknij gdziekolwiek w układzie: każde stuknięcie przyciąga gwiezdny pył do twojej gwiazdy. Spacja lub Enter na klawiaturze działają tak samo.",
+        "Otwórz kartę Światy na pasku na dole i kup skalisty świat. Wydobywa gwiezdny pył co sekundę. Lodowe światy, światy z pierścieniami, dalekie, światy oceanów i gazowe olbrzymy otwierają się, gdy gwiazda rośnie. Księżyc podwaja świat, wokół którego krąży.",
+        "Przeciągnij świat do środka albo na zewnątrz. Gdy dwie sąsiednie orbity zgrają się w 2 : 1 lub 3 : 2, orbita robi się złota, a wszystko, co wytwarzasz, się mnoży. Panel Rezonans pokazuje każdą parę.",
+        "Zgrane światy ustawiają się w linii co 90 sekund. Stuknij gwiazdę dokładnie wtedy, a dostaniesz rozbłysk ×10 (×3, jeśli trochę się spóźnisz lub pospieszysz).",
+        "Stukaj komety, gdy przelatują przez układ: każda daje porcję gwiezdnego pyłu, a czasem wzmocnienie.",
+        "Karta Gwiazda ulepsza samą gwiazdę: mocniejsze stuknięcia, korona, która stuka za ciebie, więcej komet, silniejszy rezonans i dłuższy czas nieobecności.",
+        "Przy masie 500B twój niebieski olbrzym może zostać supernową. Dostajesz gwiezdne nasiona (każde +50% pyłu na zawsze) i zaczynasz nowy, szybszy układ.",
+      ],
+      tips: [
+        "Zgrywaj wcześnie. Już dwa światy w 2 : 1 robią wszystko 1,5 raza mocniejszym, a każda nowa para znowu mnoży.",
+        "Nie każda para zmieści się w 2 : 1: w układzie jest ograniczone miejsce. Mieszając 2 : 1 i 3 : 2, zgrasz wszystkie sześć światów.",
+        "Pilnuj zegara ustawienia w prawym górnym rogu i trzymaj palec w gotowości: idealny rozbłysk mnoży wszystko przez dziesięć przez 15 sekund.",
+        "Księżyce są tanie jak na to, co dają. Kup jeden, gdy tylko jakiś świat stanowi dużą część twojego zysku.",
+        "Trzymaj wzmocnienia na dobry moment: Rozbłysk słoneczny zaraz po dużym zakupie, Blokadę orbit, gdy przestawiasz światy.",
+        "Czekanie trochę dłużej niż do 500B daje więcej nasion. Więcej nasion bardzo przyspiesza następny układ.",
+        "Nie wiesz, co dalej? Stuknij Hopsa: Naucz mnie wskaże kometę, orbitę do przeciągnięcia albo zakup, który zwróci się najszybciej.",
+      ],
+      faq: [
+        ["Czym jest gra idle clicker?", "To gra, w której zaczynasz od stukania, a potem wydajesz zarobek na rzeczy, które same dalej zarabiają, więc gra toczy się, gdy cię nie ma. W Starseed pieniądzem jest gwiezdny pył, a budujesz układ gwiezdny."],
+        ["Czym jest rezonans orbitalny?", "W prawdziwych układach sąsiednie planety często krążą w prostych proporcjach, jak Neptun i Pluton w 3 : 2. W Starseed dwa światy, których orbity zgrały się w 2 : 1 lub 3 : 2, mnożą cały twój gwiezdny pył."],
+        ["Co zostaje po supernowej?", "Twoje gwiezdne nasiona, życie odkryte na światach oceanów, wzmocnienia i ulepszenia gwiazdy. Światy i pył zaczynają od nowa, a nowy układ rośnie szybciej."],
+        ["Czy gra toczy się, gdy ją zamknę?", "Tak. Gdy wrócisz, twoje światy wydobywały z połową prędkości przez maksymalnie osiem godzin (dłużej z Długą nocą)."],
+        ["Czy można kupić wzmocnienia?", "Nie. Wzmocnienia zdobywa się w grze dzięki kometom i idealnym ustawieniom. W Starseed nic się nie sprzedaje."],
+        ["Czy planety są prawdziwe?", "Ich powierzchnie tak. Światy używają prawdziwych map Marsa, Ziemi, Eris, Saturna, Jowisza, Neptuna i Księżyca z Solar System Scope, oświetlonych twoją gwiazdą."],
+        ["Gdzie zapisuje się mój postęp?", "W tej przeglądarce co kilka sekund oraz na twoim koncie GameLake, jeśli je masz, więc możesz grać dalej na innym urządzeniu."],
+        ["Czy gra jest dla wszystkich taka sama?", "Tak. Ceny, komety i ustawienia planet działają według stałych zasad; nic się nie zmienia w zależności od tego, ile i jak często grasz."],
+      ],
+    },
     puddle: {
       intro:
         "Zagraj za darmo w Od Kałuży do Morza: grę idle typu clicker w realistycznej dolinie 3D. Dotykaj chmury, żeby padało na małą kałużę, wydawaj krople na mżawkę, strumienie, rzeki i wodospady, które padają same, i patrz, jak woda staje się stawem, jeziorem, wielkim jeziorem i w końcu morzem. Każda kropla zostaje w dolinie, więc wydawanie nigdy nie zmniejsza wody, a kamera oddala się, gdy rośnie. Bez pobierania, a w dolinie pada, nawet kiedy cię nie ma.",

@@ -368,6 +368,38 @@ const it: GuideSet = {
         ["Cos'è il bikjang?", "Quando i due generali si fronteggiano su una colonna senza niente in mezzo. L'altro schieramento deve romperlo alla mossa seguente; se no, si decide ai punti."],
       ],
     },
+    starseed: {
+      intro:
+        "Gioca gratis a Starseed: un gioco idle clicker in un sistema stellare in 3D dall'aspetto reale. Parti come una piccola nana rossa. Tocca dove vuoi e la tua stella attira polvere di stelle; spendila in mondi che la estraggono da soli e guarda la tua stella crescere fino a stella gialla, stella bianca e gigante blu. Trascina le orbite dei mondi in risonanza perché si moltiplichino a vicenda, tocca la stella quando si allineano per un brillamento ×10, prendi le comete per i bonus e diventa supernova per ripartire da una stella più grande con semi di stella che restano per sempre. I pianeti hanno le vere mappe di Marte, Terra, Saturno, Giove e Nettuno. Niente download, e i tuoi mondi continuano a lavorare mentre non ci sei.",
+      howTo: [
+        "Premi Gioca e tocca dove vuoi nel sistema: ogni tocco attira polvere di stelle verso la tua stella. Spazio o Invio sulla tastiera fanno lo stesso.",
+        "Apri la scheda Mondi nella barra in basso e compra un mondo roccioso. Estrae polvere di stelle ogni secondo. Mondi di ghiaccio, con anelli, lontani, oceano e giganti gassosi si aprono man mano che la stella cresce. Una luna raddoppia il mondo attorno a cui gira.",
+        "Trascina un mondo verso l'interno o l'esterno. Quando due orbite vicine si bloccano su 2 : 1 o 3 : 2, l'orbita diventa dorata e tutto ciò che produci si moltiplica. Il pannello Risonanza mostra ogni coppia.",
+        "I mondi accordati si allineano ogni 90 secondi. Tocca la stella proprio in quel momento per un brillamento ×10 (×3 se sei un po' in anticipo o in ritardo).",
+        "Tocca le comete quando attraversano il sistema: ognuna dà un bel po' di polvere di stelle e a volte un bonus.",
+        "La scheda Stella potenzia la stella stessa: tocchi più forti, una corona che tocca al posto tuo, più comete, risonanza più forte e più tempo lontano.",
+        "A 500B di massa la tua gigante blu può diventare supernova. Ottieni semi di stella (+50% di polvere ciascuno, per sempre) e riparti da un sistema nuovo e più veloce.",
+      ],
+      tips: [
+        "Accorda presto. Già due mondi a 2 : 1 rendono tutto 1,5 volte più forte, e ogni nuova coppia moltiplica ancora.",
+        "Non tutte le coppie stanno a 2 : 1: lo spazio è limitato. Mescolando 2 : 1 e 3 : 2 ci stanno tutti e sei i mondi accordati.",
+        "Tieni d'occhio l'orologio dell'allineamento in alto a destra e il dito pronto: un brillamento perfetto moltiplica tutto per dieci per 15 secondi.",
+        "Le lune costano poco per quello che fanno. Comprane una appena un mondo diventa una grossa parte della tua produzione.",
+        "Tieni i bonus per il momento giusto: un Brillamento subito dopo un grosso acquisto, Orbite bloccate mentre risistemi i mondi.",
+        "Aspettare un po' oltre 500B dà più semi. Più semi rendono il sistema successivo molto più veloce.",
+        "Non sai cosa fare? Tocca Hops: Insegnami indica la cometa da prendere, l'orbita da trascinare o l'acquisto che si ripaga prima.",
+      ],
+      faq: [
+        ["Che cos'è un gioco idle clicker?", "Un gioco in cui inizi toccando e poi spendi ciò che guadagni in cose che continuano a guadagnare da sole, così va avanti anche quando non ci sei. In Starseed la moneta è la polvere di stelle e ciò che costruisci è un sistema stellare."],
+        ["Che cos'è la risonanza orbitale?", "Nei sistemi reali i pianeti vicini girano spesso in rapporti semplici, come Nettuno e Plutone a 3 : 2. In Starseed due mondi con orbite bloccate su 2 : 1 o 3 : 2 moltiplicano tutta la tua polvere di stelle."],
+        ["Cosa tengo dopo una supernova?", "I tuoi semi di stella, la vita scoperta dai mondi oceano, i bonus e i potenziamenti della stella. Mondi e polvere ripartono da zero e il nuovo sistema cresce più in fretta."],
+        ["Il gioco va avanti se lo chiudo?", "Sì. Quando torni, i tuoi mondi hanno estratto a metà velocità per fino a otto ore (di più con Notte lunga)."],
+        ["Si possono comprare i bonus?", "No. I bonus si guadagnano giocando, con le comete e gli allineamenti perfetti. In Starseed non si vende niente."],
+        ["I pianeti sono veri?", "Le loro superfici sì. I mondi usano le vere mappe di Marte, Terra, Eris, Saturno, Giove, Nettuno e Luna di Solar System Scope, illuminate dalla tua stella."],
+        ["Dove vengono salvati i miei progressi?", "In questo browser ogni pochi secondi, e sul tuo account GameLake se ne hai uno, così puoi continuare da un altro dispositivo."],
+        ["Il gioco è uguale per tutti?", "Sì. Prezzi, comete e allineamenti seguono regole fisse; nulla cambia in base a quanto o quanto spesso giochi."],
+      ],
+    },
     puddle: {
       intro:
         "Gioca gratis a Dalla Pozzanghera al Mare: un gioco idle clicker in una valle 3D realistica. Tocca la nuvola per far piovere su una piccola pozzanghera, spendi le gocce in pioggerella, ruscelli, fiumi e cascate che piovono da soli e guarda l'acqua diventare stagno, lago, grande lago e infine mare. Ogni goccia resta nella valle, quindi spendere non riduce mai l'acqua, e la telecamera si allontana ogni volta che cresce. Niente download, e la valle continua a piovere mentre sei via.",

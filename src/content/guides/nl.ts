@@ -369,6 +369,38 @@ const nl: GuideSet = {
         ["Wat is bikjang?", "Als de twee generaals tegenover elkaar staan op een lijn zonder iets ertussen. De andere kant moet dat met de volgende zet breken, anders beslissen de punten."],
       ],
     },
+    starseed: {
+      intro:
+        "Speel Starseed gratis: een idle clicker game in een echt ogend 3D-sterrenstelsel. Je begint als een kleine rode dwerg. Tik waar je wilt en je ster trekt sterrenstof aan; geef het uit aan werelden die zelf stof winnen en zie je ster uitgroeien tot gele ster, witte ster en blauwe reus. Sleep de banen van de werelden in resonantie zodat ze elkaar vermenigvuldigen, tik op de ster als ze op een rij staan voor een ×10-vlam, vang kometen voor boosts en word een supernova om opnieuw te beginnen met een grotere ster en sterrenzaden die voor altijd blijven. De planeten dragen echte kaarten van Mars, de aarde, Saturnus, Jupiter en Neptunus. Zonder download, en je werelden werken door terwijl je weg bent.",
+      howTo: [
+        "Druk op Spelen en tik ergens in het stelsel: elke tik trekt sterrenstof naar je ster. Spatie of Enter op een toetsenbord doen hetzelfde.",
+        "Open het tabblad Werelden in de balk onderaan en koop een rotswereld. Die wint elke seconde sterrenstof. IJswerelden, ringwerelden, verre werelden, oceaanwerelden en gasreuzen gaan open terwijl de ster groeit. Een maan verdubbelt de wereld waar hij omheen draait.",
+        "Sleep een wereld naar binnen of naar buiten. Als twee naburige banen vastklikken op 2 : 1 of 3 : 2, wordt de baan goud en wordt alles wat je maakt vermenigvuldigd. Het paneel Resonantie toont elk paar.",
+        "Afgestemde werelden staan elke 90 seconden op een rij. Tik precies dan op de ster voor een ×10-vlam (×3 als je net iets te vroeg of te laat bent).",
+        "Tik op kometen als ze door het stelsel trekken: elke komeet geeft een flinke hoeveelheid sterrenstof en soms een boost.",
+        "Het tabblad Ster verbetert de ster zelf: sterkere tikken, een corona die voor je tikt, meer kometen, sterkere resonantie en langer tellende tijd weg.",
+        "Bij 500B massa kan je blauwe reus supernova worden. Je krijgt sterrenzaden (elk +50% stof, voor altijd) en begint een nieuw, sneller stelsel.",
+      ],
+      tips: [
+        "Stem vroeg af. Twee werelden op 2 : 1 maken alles al 1,5 keer sterker, en elk nieuw paar vermenigvuldigt opnieuw.",
+        "Niet elk paar past op 2 : 1: er is maar zoveel ruimte. Met een mix van 2 : 1 en 3 : 2 passen alle zes werelden afgestemd.",
+        "Houd de uitlijningsklok rechtsboven in de gaten en houd je vinger klaar: een perfecte vlam vertienvoudigt alles gedurende 15 seconden.",
+        "Manen zijn goedkoop voor wat ze doen. Koop er een zodra een wereld een groot deel van je opbrengst levert.",
+        "Bewaar je boosts voor een goed moment: een Zonnevlam vlak na een grote aankoop, Baanslot terwijl je werelden verplaatst.",
+        "Iets langer wachten dan 500B levert meer zaden op. Meer zaden maken het volgende stelsel veel sneller.",
+        "Weet je niet wat je moet doen? Tik op Hops: Leer het me wijst de komeet, de baan om te slepen of de aankoop die zich het snelst terugbetaalt aan.",
+      ],
+      faq: [
+        ["Wat is een idle clicker game?", "Een spel waarin je begint met tikken en daarna je opbrengst uitgeeft aan dingen die vanzelf blijven verdienen, zodat het doorgaat terwijl je weg bent. In Starseed is het geld sterrenstof en bouw je een sterrenstelsel."],
+        ["Wat is baanresonantie?", "In echte stelsels draaien buurplaneten vaak in eenvoudige verhoudingen, zoals Neptunus en Pluto in 3 : 2. In Starseed vermenigvuldigen twee werelden waarvan de banen op 2 : 1 of 3 : 2 vastklikken al je sterrenstof."],
+        ["Wat houd ik na een supernova?", "Je sterrenzaden, het leven dat je oceaanwerelden vonden, je boosts en je sterverbeteringen. Werelden en stof beginnen opnieuw, en het nieuwe stelsel groeit sneller."],
+        ["Gaat het spel door als ik het sluit?", "Ja. Als je terugkomt, hebben je werelden tot acht uur lang op halve snelheid stof gewonnen (langer met Lange nacht)."],
+        ["Kun je boosts kopen?", "Nee. Boosts verdien je in het spel met kometen en perfecte uitlijningen. In Starseed wordt niets verkocht."],
+        ["Zijn de planeten echt?", "Hun oppervlak wel. De werelden gebruiken echte kaarten van Mars, de aarde, Eris, Saturnus, Jupiter, Neptunus en de maan van Solar System Scope, verlicht door je eigen ster."],
+        ["Waar wordt mijn voortgang bewaard?", "Om de paar seconden in deze browser, en op je GameLake-account als je er een hebt, zodat je op een ander apparaat verder kunt."],
+        ["Is het spel voor iedereen hetzelfde?", "Ja. Prijzen, kometen en uitlijningen volgen vaste regels; niets verandert door hoeveel of hoe vaak je speelt."],
+      ],
+    },
     puddle: {
       intro:
         "Speel Van Plas tot Zee gratis online: een idle klikspel in een echt ogende 3D-vallei. Tik op de regenwolk om het op een klein plasje te laten regenen, geef de druppels uit aan motregen, beekjes, rivieren en watervallen die vanzelf regenen, en zie het water een vijver, een meer, een groot meer en uiteindelijk een zee worden. Elke druppel blijft in de vallei, dus uitgeven maakt het water nooit kleiner, en de camera zoomt telkens verder uit. Geen download, en de vallei blijft regenen terwijl je weg bent.",

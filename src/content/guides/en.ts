@@ -399,6 +399,38 @@ const en: GuideSet = {
         ["What is the leaderboard?", "The board counts your stars over every level you have cleared, so fewer fails on more levels climbs it."],
       ],
     },
+    starseed: {
+      intro:
+        "Play Starseed free online: an idle clicker game in a real-looking 3D star system. You start as a small red dwarf. Tap anywhere and your star pulls in stardust; spend it on worlds that mine stardust by themselves, and watch your star grow into a yellow star, a white star and a blue giant. Drag the worlds' orbits into resonance so they multiply each other, tap the star as they line up for a ×10 flare, catch comets for boosts, and go supernova to start a bigger star with starseeds that last for good. The planets wear real maps of Mars, Earth, Saturn, Jupiter and Neptune. No download, and your worlds keep working while you are away.",
+      howTo: [
+        "Press Play and tap anywhere on the system: every tap pulls stardust into your star. Space or Enter on a keyboard does the same.",
+        "Open the Worlds tab in the dock at the bottom and buy a rocky world. It mines stardust every second. Ice worlds, ringed worlds, deep worlds, ocean worlds and gas giants open as the star grows. A moon doubles the world it circles.",
+        "Drag a world in or out along its orbit. When two neighbouring orbits lock into 2 : 1 or 3 : 2, the orbit turns gold and everything you make is multiplied. The Resonance panel shows each pair.",
+        "Worlds in tune line up every 90 seconds. Tap the star right as they do for a ×10 flare (×3 if you are a little early or late).",
+        "Tap comets as they cross the system: each pays a burst of stardust and sometimes drops a boost.",
+        "The Star tab grows the star itself: bigger taps, a corona that taps for you, more comets, stronger resonance and longer away time.",
+        "At 500B mass your blue giant can go supernova. You get starseeds (+50% stardust each, for good) and start a new, faster system.",
+      ],
+      tips: [
+        "Tune early. Two worlds at 2 : 1 already make everything 1.5 times stronger, and every pair you add multiplies again.",
+        "Not every pair can be 2 : 1: the system only has so much room. Mixing 2 : 1 and 3 : 2 fits all six worlds in tune.",
+        "Watch the alignment clock in the top right and have a finger ready: a perfect flare is ten times everything for 15 seconds.",
+        "Moons are cheap for what they do. Buy one as soon as a world is a big part of your output.",
+        "Keep your boosts for a good moment: a Solar flare right after a big buy, Orbit lock while you rearrange worlds.",
+        "Waiting a little past 500B gives more starseeds. More starseeds make the next system much faster.",
+        "Stuck on what to do next? Tap Hops: Teach me points at the comet to catch, the orbit to drag or the buy that pays back fastest.",
+      ],
+      faq: [
+        ["What is an idle clicker game?", "A game where you start by tapping, then spend what you earn on things that keep earning by themselves, so it keeps going while you are away. In Starseed the money is stardust and what you build is a star system."],
+        ["What is orbital resonance?", "In real systems, neighbouring planets often go round in simple ratios, like Neptune and Pluto at 3 : 2. In Starseed a pair of worlds whose orbits lock into 2 : 1 or 3 : 2 multiplies all your stardust."],
+        ["What do I keep after a supernova?", "Your starseeds, the life your ocean worlds found, your boosts and your star upgrades. Worlds and stardust start over, and the new system grows faster."],
+        ["Does it keep going when I close the game?", "Yes. When you come back your worlds have mined at half speed for up to eight hours (longer with Long night)."],
+        ["Can I buy boosts?", "No. Boosts are earned in the game from comets and perfect alignments. Nothing in Starseed is sold."],
+        ["Are the planets real?", "Their surfaces are. The worlds use real maps of Mars, Earth, Eris, Saturn, Jupiter, Neptune and the Moon from Solar System Scope, lit by your own star."],
+        ["Where is my progress saved?", "In this browser every few seconds, and on your GameLake account if you have one, so you can carry on from another device."],
+        ["Is the game the same for everyone?", "Yes. Prices, comets and alignments follow fixed rules; nothing changes based on how much or how often you play."],
+      ],
+    },
     puddle: {
       intro:
         "Play Puddle to Sea free online: an idle clicker game in a real-looking 3D valley. Tap the rain cloud to rain on a tiny puddle, spend the drops on drizzle, streams, rivers and waterfalls that rain by themselves, and watch the water spread from a puddle to a pond, a lake, a big lake and finally a sea. Every drop you collect stays in the valley, so spending never shrinks the water, and the camera pulls further back each time it grows. No download, and your valley keeps raining while you are away.",

@@ -1478,6 +1478,39 @@ cards). Mockup canvas https://claude.ai/artifact/Eyo92XhKjEQQN8GXDeZ3iG (PuddleG
   Test `/home/claude/tests/puddle/sea.py` (pages dev 8790 with D1: account, sea card, new valley, the phone takes the valley).
 - Cover = a crop of the real Blender render. Guide how-to-play-puddle-to-sea (en), page guides in 12 (`/home/claude/tools/puddle/guides.py`).
 
+## Starseed (idle clicker 2, space, 26 Nov 2026)
+`src/games/starseed/` (id `starseed`, /games/starseed/ in every language, `indexIn: ["en"]`; genre `idle`). Shoaib approved the stage mockups on
+the canvas "Idle game 2: Starseed, start to finish" (https://claude.ai/artifact/Unnu8MAYTVu992Sw4DeYv1) after turning down a flat concept: real
+planet maps (Solar System Scope, CC BY 4.0, `public/starseed/SOURCE.txt`, credited on the start card) rendered in Blender for the mockups
+(`Documents\GameLake\starseed\starseed_render.py`, the cover is a crop of its blue giant render).
+- `engine.ts` (pure, shared with the table): stardust = money, `mass` = all stardust this star pulled in; stages red dwarf / yellow / white /
+  blue giant by mass (`STAGE_AT` 0, 10K, 3M, 1B, 500B), each later system ×`SYS_X` 3. Six worlds in orbit order rocky, ocean, ice, gas (ringed,
+  Saturn map), giant (Jupiter), deep (Neptune); shop order `SHOP_ORDER`; ×1.15 a level, ×2 every 25 levels, a moon doubles a world.
+  Orbits: radius per world (R_MIN 2.6..R_MAX 15, neighbours ≥ ×1.15 apart); a drop snaps to an exact 2 : 1 (radii ×1.587) or 3 : 2 (×1.310)
+  with a neighbour within 3% (`snapOrbit`); tuned pairs multiply everything (×1.5 / ×1.25, Harmony adds). Alignment every `ALIGN_S` 90 s:
+  a tap within 0.35 s = ×10 for 15 s, within 1 s = ×3 (needs a tuned pair). Comets every ~55 s from the seed (`cometGap`), pay 25 s of
+  stardust, ×2 with an ice world, 1 in 6 drops a boost. Boosts (flare ×2 60 s, shower, warp = 1 h, lock = all pairs 3 : 2 for 5 min) are
+  earned only. Ocean worlds find life (24 finds, +3% each, kept). Supernova at 500B (×3 per system): starseeds +50% each
+  (`seedsFor`), keeps finds, boosts, star upgrades. Offline half speed, 8 h (+Long night). Pacing sim `/home/claude/tools/starseed/sim.ts`
+  (a Teach-me player: first supernova ~1.5 h, later ones ~40–80 min).
+- `system.ts` (three.js, import() behind the start card): one small planet shader (lambert from the star + atmosphere rim + Earth's night
+  lights), clouds layer, Saturn's ring, the star as the Sun's map tinted by stage with two additive glows, Milky Way sky + star points,
+  instanced asteroid belt (white star on), comet with a tail pointing away from the star, the alignment beam, supernova flash and shock
+  ring. Tuned worlds go round a whole number of turns per 90 s, so they really line up at −90°. Planets scale up with the view
+  (`planetK`); upright phones look down more steeply. `insets` keeps the system between the HUD's top and its dock. Viewer for looks
+  without a site build: `/home/claude/tools/starseed/view/` (esbuild entry.ts into public/_ssview, NEVER commit it; shot.py on 8792).
+- `Starseed.tsx`: Cozy-kit frame with its own HUD (stardust, stage bars, life book, sound, full screen; resonance panel left with
+  planet icons, alignment clock right; dock with Worlds / Star / Boosts tabs and the Supernova button from blue giant on). Drag a planet
+  to move its orbit (ghost ring gold when it would tune), tap a comet or the dashed ring round it. Save `gl-starseed` every 5 s and on
+  hide, cloud save (`SAVE_GAMES` starseed; privacy pages name it). Board `starseed-solo` = starseeds held (recorded at each supernova).
+  Teach me (`advise`): comet, alignment, supernova, the best orbit move (`bestTune`, a dashed gold ring), else the fastest payback.
+  Test hook `window.__ss` (`at(what)`, `st()`) with `__GL_TEST__`.
+- Challenge: race plugin `tables/src/plugins/starseed.ts` (score = mass in 3 min), `race.ts` log: base-36 time + sign per action,
+  orbits as `~` + world index + radius×1000 + `;`. Sim `/home/claude/tools/starseed/plugsim.ts` (table score = replay).
+- Tests `/home/claude/tests/starseed/play.py pc|ph` (out/ on 8791), `late.py pc|ph` (a saved blue giant: drag into tune, Star tab,
+  supernova, System 2), `net.py` (two browsers on wrangler dev 8788 + pages dev 8790 to both end cards). Guide how-to-play-starseed (en),
+  page guides in 12 (`/home/claude/tools/starseed/guides.py`).
+
 ## Guides for Stop!, Color by Number, Color Lines (23 Nov 2026)
 Shoaib set the 900 rule aside for these ("disregard the 900 rule for now, get all ready"): every game's how-to-play guide is in all 12
 languages (`/home/claude/tools/i18nguides/*_howto.py`, shared writer `common.py`), and the Stop! categories-ideas guide (`categories-game-ideas`,

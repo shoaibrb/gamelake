@@ -370,6 +370,38 @@ const fr: GuideSet = {
         ["C'est quoi le bikjang ?", "Quand les deux généraux se font face sur une colonne sans rien entre eux. L'autre camp doit rompre ça au coup suivant ; sinon, la partie se joue aux points."],
       ],
     },
+    starseed: {
+      intro:
+        "Jouez gratuitement à Starseed : un jeu idle clicker dans un système stellaire en 3D plus vrai que nature. Vous commencez en petite naine rouge. Touchez n'importe où et votre étoile attire de la poussière d'étoile ; dépensez-la en mondes qui en extraient tout seuls, et regardez votre étoile devenir étoile jaune, étoile blanche puis géante bleue. Glissez les orbites des mondes jusqu'à la résonance pour qu'ils se multiplient entre eux, touchez l'étoile quand ils s'alignent pour une éruption ×10, attrapez des comètes pour des bonus et devenez supernova pour repartir d'une étoile plus grande avec des graines d'étoile qui restent pour toujours. Les planètes portent les vraies cartes de Mars, de la Terre, de Saturne, de Jupiter et de Neptune. Sans téléchargement, et vos mondes continuent de travailler pendant votre absence.",
+      howTo: [
+        "Appuyez sur Jouer et touchez n'importe où dans le système : chaque touche attire de la poussière d'étoile vers votre étoile. Espace ou Entrée sur un clavier font pareil.",
+        "Ouvrez l'onglet Mondes dans la barre du bas et achetez un monde rocheux. Il extrait de la poussière d'étoile chaque seconde. Les mondes de glace, à anneaux, lointains, océans et les géantes gazeuses s'ouvrent à mesure que l'étoile grandit. Une lune double le monde autour duquel elle tourne.",
+        "Glissez un monde vers l'intérieur ou l'extérieur. Quand deux orbites voisines se calent en 2 : 1 ou 3 : 2, l'orbite devient dorée et tout ce que vous produisez est multiplié. Le panneau Résonance montre chaque paire.",
+        "Les mondes accordés s'alignent toutes les 90 secondes. Touchez l'étoile au bon moment pour une éruption ×10 (×3 si vous êtes un peu en avance ou en retard).",
+        "Touchez les comètes quand elles traversent le système : chacune rapporte un paquet de poussière d'étoile et parfois un bonus.",
+        "L'onglet Étoile améliore l'étoile elle-même : des touches plus fortes, une couronne qui touche pour vous, plus de comètes, une résonance plus forte et un temps d'absence plus long.",
+        "À 500B de masse, votre géante bleue peut devenir supernova. Vous gagnez des graines d'étoile (+50 % de poussière chacune, pour toujours) et repartez d'un nouveau système plus rapide.",
+      ],
+      tips: [
+        "Accordez tôt. Deux mondes en 2 : 1 rendent déjà tout 1,5 fois plus fort, et chaque nouvelle paire multiplie encore.",
+        "Toutes les paires ne tiennent pas en 2 : 1 : la place est limitée. En mélangeant 2 : 1 et 3 : 2, les six mondes tiennent accordés.",
+        "Gardez un œil sur l'horloge d'alignement en haut à droite et le doigt prêt : une éruption parfaite multiplie tout par dix pendant 15 secondes.",
+        "Les lunes coûtent peu pour ce qu'elles font. Achetez-en une dès qu'un monde pèse lourd dans votre production.",
+        "Gardez vos bonus pour le bon moment : une Éruption solaire juste après un gros achat, Orbites verrouillées pendant que vous réorganisez vos mondes.",
+        "Attendre un peu au-delà de 500B donne plus de graines. Plus de graines rendent le système suivant bien plus rapide.",
+        "Vous ne savez plus quoi faire ? Touchez Hops : Apprends-moi montre la comète à attraper, l'orbite à glisser ou l'achat le plus vite rentabilisé.",
+      ],
+      faq: [
+        ["Qu'est-ce qu'un jeu idle clicker ?", "Un jeu où l'on commence par toucher, puis où l'on dépense ses gains en choses qui continuent de rapporter toutes seules, si bien que le jeu avance pendant votre absence. Dans Starseed, la monnaie est la poussière d'étoile et ce que vous construisez est un système stellaire."],
+        ["Qu'est-ce que la résonance orbitale ?", "Dans les vrais systèmes, des planètes voisines tournent souvent selon des rapports simples, comme Neptune et Pluton en 3 : 2. Dans Starseed, deux mondes dont les orbites se calent en 2 : 1 ou 3 : 2 multiplient toute votre poussière d'étoile."],
+        ["Que garde-t-on après une supernova ?", "Vos graines d'étoile, la vie trouvée par vos mondes océans, vos bonus et les améliorations de l'étoile. Les mondes et la poussière repartent de zéro, et le nouveau système grandit plus vite."],
+        ["Le jeu continue-t-il quand je le ferme ?", "Oui. À votre retour, vos mondes ont extrait à mi-vitesse pendant jusqu'à huit heures (plus avec Longue nuit)."],
+        ["Peut-on acheter des bonus ?", "Non. Les bonus se gagnent en jouant, avec les comètes et les alignements parfaits. Rien n'est vendu dans Starseed."],
+        ["Les planètes sont-elles réelles ?", "Leurs surfaces, oui. Les mondes utilisent les vraies cartes de Mars, de la Terre, d'Éris, de Saturne, de Jupiter, de Neptune et de la Lune de Solar System Scope, éclairées par votre étoile."],
+        ["Où ma progression est-elle enregistrée ?", "Dans ce navigateur toutes les quelques secondes, et sur votre compte GameLake si vous en avez un, pour continuer sur un autre appareil."],
+        ["Le jeu est-il le même pour tout le monde ?", "Oui. Les prix, les comètes et les alignements suivent des règles fixes ; rien ne change selon combien ou à quelle fréquence vous jouez."],
+      ],
+    },
     puddle: {
       intro:
         "Joue gratuitement à De la Flaque à la Mer : un jeu idle clicker dans une vallée 3D réaliste. Touche le nuage pour faire pleuvoir sur une petite flaque, dépense les gouttes en bruine, ruisseaux, rivières et cascades qui pleuvent toutes seules, et regarde l'eau devenir mare, lac, grand lac puis mer. Chaque goutte reste dans la vallée : dépenser ne fait jamais baisser l'eau, et la caméra recule à chaque fois qu'elle grandit. Sans téléchargement, et la vallée continue de pleuvoir pendant ton absence.",
