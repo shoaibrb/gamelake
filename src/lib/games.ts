@@ -642,7 +642,7 @@ export const games: Game[] = [
     category: "arcade",
     // Idle clicker (26 Nov 2026, Shoaib picked the lake concept): a new name nobody searches yet, so English only until
     // the idle/clicker terms are checked per market (the no-thin-translations rule).
-    indexIn: ["en"],
+    indexIn: ["en", "de", "pt", "es", "pl", "sv", "fr", "ja"],
     name: { en: "Puddle to Sea", es: "Del Charco al Mar", pt: "Da Poça ao Mar", tr: "Su Birikintisinden Denize", fr: "De la Flaque à la Mer", de: "Von der Pfütze zum Meer", it: "Dalla Pozzanghera al Mare", pl: "Od Kałuży do Morza", nl: "Van Plas tot Zee", sv: "Från Pöl till Hav", ja: "水たまりから海へ", ko: "웅덩이에서 바다로" },
     slug: { en: "puddle-to-sea", es: "puddle-to-sea", pt: "puddle-to-sea", tr: "puddle-to-sea", fr: "puddle-to-sea", de: "puddle-to-sea", it: "puddle-to-sea", pl: "puddle-to-sea", nl: "puddle-to-sea", sv: "puddle-to-sea", ja: "puddle-to-sea", ko: "puddle-to-sea" },
     blurb: {

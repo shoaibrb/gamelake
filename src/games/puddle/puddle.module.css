@@ -33,6 +33,20 @@
   height: 100%;
   min-height: 0;
 }
+/* the notch and home bar only matter in full screen: on the page the site's header and tab bar already keep clear of
+   them, so the HUD would otherwise sit a notch's height too low (Shoaib, iPhone, 26 Nov 2026) */
+.root {
+  --st: 0px;
+  --sl: 0px;
+  --sr: 0px;
+  --sb: 0px;
+}
+:global(html.gl-full) .root {
+  --st: env(safe-area-inset-top);
+  --sl: env(safe-area-inset-left);
+  --sr: env(safe-area-inset-right);
+  --sb: env(safe-area-inset-bottom);
+}
 .valley {
   position: absolute;
   inset: 0;
@@ -93,16 +107,16 @@
 .tl,
 .tr {
   position: absolute;
-  top: max(14px, env(safe-area-inset-top));
+  top: max(14px, var(--st));
   display: flex;
   gap: 10px;
   pointer-events: auto;
 }
 .tl {
-  left: max(16px, env(safe-area-inset-left));
+  left: max(16px, var(--sl));
 }
 .tr {
-  right: max(16px, env(safe-area-inset-right));
+  right: max(16px, var(--sr));
 }
 .badgeBottom {
   position: absolute;
@@ -137,7 +151,7 @@
 .counter {
   position: absolute;
   left: 50%;
-  top: max(10px, env(safe-area-inset-top));
+  top: max(10px, var(--st));
   transform: translateX(-50%);
   display: flex;
   flex-direction: column;
@@ -183,7 +197,7 @@
 /* the ladder of stages */
 .ladder {
   position: absolute;
-  left: max(22px, env(safe-area-inset-left));
+  left: max(22px, var(--sl));
   top: 100px;
   display: flex;
   flex-direction: column;
@@ -316,7 +330,7 @@
 /* finds and new stages */
 .toasts {
   position: absolute;
-  right: max(16px, env(safe-area-inset-right));
+  right: max(16px, var(--sr));
   top: 96px;
   display: flex;
   flex-direction: column;
@@ -388,7 +402,7 @@
 .bar {
   position: absolute;
   left: 50%;
-  bottom: max(12px, env(safe-area-inset-bottom));
+  bottom: max(12px, var(--sb));
   transform: translateX(-50%);
   max-width: calc(100% - 190px);
   display: flex;
@@ -536,8 +550,8 @@
 /* the storm */
 .storm {
   position: absolute;
-  right: max(18px, env(safe-area-inset-right));
-  bottom: max(16px, env(safe-area-inset-bottom));
+  right: max(18px, var(--sr));
+  bottom: max(16px, var(--sb));
   width: 118px;
   height: 150px;
   border: none;
@@ -817,7 +831,7 @@
     gap: 7px;
   }
   .counter {
-    top: max(70px, calc(env(safe-area-inset-top) + 62px));
+    top: max(70px, calc(var(--st) + 62px));
   }
   .pill {
     height: 54px;
@@ -855,7 +869,7 @@
     right: 0;
     transform: none;
     max-width: none;
-    bottom: max(8px, env(safe-area-inset-bottom));
+    bottom: max(8px, var(--sb));
     padding: 0 8px;
   }
   .slots {
@@ -878,7 +892,7 @@
     height: 34px;
   }
   .storm {
-    bottom: calc(max(8px, env(safe-area-inset-bottom)) + 160px);
+    bottom: calc(max(8px, var(--sb)) + 160px);
     right: 8px;
     transform: scale(0.72);
     transform-origin: bottom right;

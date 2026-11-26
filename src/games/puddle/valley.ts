@@ -726,9 +726,23 @@ export async function mountValley(root: HTMLElement, host: Host, onProgress?: (p
     setFinds(ids) { life.set(ids); },
     zoom(f) { zoomTo = clampZoom(zoomTo * f); },
     cloudAt() {
-      const p = cloud.position.clone().project(camera);
-      const e = cloud.position.clone().add(new THREE.Vector3(cloud.scale.x * 0.8, 0, 0)).project(camera);
-      return { x: (p.x * 0.5 + 0.5) * w, y: (-p.y * 0.5 + 0.5) * h, r: Math.abs(e.x - p.x) * 0.5 * w };
+      // the box round the puffs as they are drawn: each puff's centre on screen, grown by its sprite's half size (measured along
+      // the camera's right, since sprites face it). The group's origin alone sat well above the drawn cloud from a steep camera.
+      cloud.updateMatrixWorld();
+      const right = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0);
+      let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+      const c = new THREE.Vector3(), e = new THREE.Vector3();
+      for (const sp of cloud.children) {
+        sp.getWorldPosition(c);
+        const half = sp.scale.x * cloud.scale.x * 0.36;
+        e.copy(c).addScaledVector(right, half).project(camera);
+        c.project(camera);
+        const px = (c.x * 0.5 + 0.5) * w, py = (-c.y * 0.5 + 0.5) * h, pr = Math.abs(e.x - c.x) * 0.5 * w;
+        x0 = Math.min(x0, px - pr); x1 = Math.max(x1, px + pr); y0 = Math.min(y0, py - pr); y1 = Math.max(y1, py + pr);
+      }
+      // a cloud close to the camera fills the screen: keep the ring a hint round its middle, on screen
+      const r = Math.min(Math.max(x1 - x0, y1 - y0) / 2, Math.min(w, h) * 0.3);
+      return { x: Math.min(w - r, Math.max(r, (x0 + x1) / 2)), y: Math.min(h - r, Math.max(r, (y0 + y1) / 2)), r };
     },
     resize,
     dispose() {

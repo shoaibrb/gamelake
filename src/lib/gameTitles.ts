@@ -390,6 +390,44 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "Play Endless Lingle free: guess five-letter words one after another until you miss one. Spare guesses carry over. Daily run and online challenge.",
     },
   },
+  // Puddle to Sea (Ahrefs 26 Nov 2026): US clicker games 68K KD 55, idle games 30K KD 19, incremental games 7.9K; DE idle games 4.7K +
+  // clicker games 1.6K; BR idle games 1.5K + clicker games 1.5K; PL idle games 1.1K; SE clicker games 2.1K + idle games 1.0K; FR idle game
+  // 1.7K; ES idle games 900 KD 13; JP 放置ゲーム 7.5K KD 0 + クリッカーゲーム 4.6K. Under 900: TR 800, IT 700, NL 800, KR 방치형 게임 700.
+  // Questions top out at "what are idle games" 250 (US): no guide article. The head term goes to an idle hub once there are four games.
+  puddle: {
+    en: {
+      title: "Puddle to Sea: Idle Clicker Game in 3D, Free Online",
+      description: "Tap the rain cloud, grow a puddle into a pond, a lake and the open sea. A free 3D idle clicker game: rain keeps falling while you're away. No download.",
+    },
+    de: {
+      title: "Von der Pfütze zum Meer: Idle-Clicker-Spiel in 3D, kostenlos",
+      description: "Tippe auf die Regenwolke und lass eine Pfütze zum Teich, See und Meer wachsen. Kostenloses Idle-Game in 3D: Es regnet weiter, auch wenn du weg bist.",
+    },
+    pt: {
+      title: "Da Poça ao Mar: jogo idle clicker em 3D grátis",
+      description: "Toque na nuvem de chuva e faça uma poça virar lago e mar aberto. Jogo idle clicker grátis em 3D: a chuva continua caindo mesmo quando você sai.",
+    },
+    es: {
+      title: "Del Charco al Mar: juego idle clicker en 3D gratis",
+      description: "Toca la nube de lluvia y convierte un charco en estanque, lago y mar abierto. Juego idle gratis en 3D: sigue lloviendo aunque no estés. Sin descargas.",
+    },
+    pl: {
+      title: "Od Kałuży do Morza: gra idle clicker 3D za darmo",
+      description: "Stukaj w deszczową chmurę i zamień kałużę w staw, jezioro i otwarte morze. Darmowa gra idle w 3D: deszcz pada dalej, nawet gdy cię nie ma.",
+    },
+    sv: {
+      title: "Från Pöl till Hav: idle clicker-spel i 3D, gratis",
+      description: "Tryck på regnmolnet och låt en vattenpöl växa till damm, sjö och öppet hav. Gratis idle-spel i 3D: det fortsätter regna även när du är borta.",
+    },
+    fr: {
+      title: "De la Flaque à la Mer : jeu idle clicker en 3D gratuit",
+      description: "Touche le nuage de pluie et fais d'une flaque un étang, un lac puis la mer. Jeu idle gratuit en 3D : la pluie continue de tomber même quand tu es absent.",
+    },
+    ja: {
+      title: "水たまりから海へ：3D放置ゲーム・クリッカーゲーム（無料）",
+      description: "雨雲をタップして、水たまりを池、湖、そして海へと育てる無料の3D放置ゲームです。離れている間も雨は降り続けます。ダウンロード不要。",
+    },
+  },
   // The Hardest Game (Ahrefs 26 Nov 2026): US "worlds hardest game" 26K KD 67 is a brand (never our title), generic: the hardest game
   // 3.3K KD 67, hardest game 2.6K, hardest game in the world 2.2K; TR dünyanın en zor oyunu 7.0K KD 0; ES el juego mas dificil del mundo
   // 1.3K KD 19 (MX 1.2K); JP 世界一難しいゲーム 1.1K KD 0; BR jogo mais difícil do mundo 900 KD 0 (+ o jogo … 500). Every other market < 900.
