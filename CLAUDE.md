@@ -1392,7 +1392,12 @@ crop of the angled render.
   `hardest-stars` = stars over all levels (boardModes `stars`). Own sounds `audio.ts`, no music. Test hook (`__GL_TEST__`):
   `__hg.auto()` plays the solver's run. Test `/home/claude/tests/hardest/play.py pc|ph` (out/ on 8791).
   The start card has world tabs (1–4, a world opens with its first level) over that world's 10 levels.
-- Not built yet: online Challenge (same level, fewest fails/time), Daily, page guides in the other 11 languages, SEO.
+- SEO (Ahrefs 26 Nov 2026, terms in gameTitles.ts `gameSeo.hardest`): indexed en/tr/es/pt/ja with slugs on each market's term (tr
+  dunyanin-en-zor-oyunu, es juego-mas-dificil-del-mundo, pt jogo-mais-dificil-do-mundo, ja sekaiichi-muzukashii-game; old slugs 301);
+  "worlds hardest game" 26K is a brand, never in a title (named once in the guide FAQs). Guide how-to-play-hardest-game (diagram kind
+  `hardest`, `HardestDiagram.tsx`, drawn from levels.ts); page guides in 12 (`/home/claude/tools/hardest/guides.py`). Question searches
+  are about hardest VIDEO games (listicles): no other articles.
+- Not built yet: online Challenge (same level, fewest fails/time), Daily.
 
 ## Guides for Stop!, Color by Number, Color Lines (23 Nov 2026)
 Shoaib set the 900 rule aside for these ("disregard the 900 rule for now, get all ready"): every game's how-to-play guide is in all 12
