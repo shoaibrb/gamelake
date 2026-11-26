@@ -692,7 +692,7 @@ async function atTables(db: D1Database, codes: string[], skip: Set<string>): Pro
       await db
         .prepare(
           `SELECT ${WHO} AS who, v.uid, a.sid, a.at, a.kind, a.game, a.code, a.info FROM visit_acts a JOIN visits v ON v.sid = a.sid
-           WHERE a.code IN (${codes.map(() => "?").join(",")}) AND v.staff = 0 ORDER BY a.at, a.rowid LIMIT 2000`,
+           WHERE a.code IN (${codes.map(() => "?").join(",")}) AND a.code <> '' AND v.staff = 0 ORDER BY a.at, a.rowid LIMIT 2000`,
         )
         .bind(...codes)
         .all<{ who: string; uid: string | null; sid: string; at: number; kind: string; game: string; code: string; info: string }>()
@@ -749,7 +749,7 @@ export async function invitesByGame(db: D1Database, range: number) {
         await db
           .prepare(
             `SELECT a.code, ${WHO} AS who, a.sid, a.at, a.kind, a.info, a.game FROM visit_acts a JOIN visits v ON v.sid = a.sid
-             WHERE a.code IN (${part.map(() => "?").join(",")}) AND a.kind IN ('open', 'join', 'jfail') AND v.staff = 0`,
+             WHERE a.code IN (${part.map(() => "?").join(",")}) AND a.code <> '' AND a.kind IN ('open', 'join', 'jfail') AND v.staff = 0`,
           )
           .bind(...part)
           .all<{ code: string; who: string; sid: string; at: number; kind: string; info: string; game: string }>()

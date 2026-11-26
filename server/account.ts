@@ -114,7 +114,7 @@ async function peopleOf(db: D1Database, uid: string): Promise<Person[]> {
     90,
     (m) =>
       `SELECT v.uid, a.code, a.kind, a.game, a.at FROM visit_acts a JOIN visits v ON v.sid = a.sid
-       WHERE a.code IN (${m}) AND v.uid IS NOT NULL AND v.uid <> ? AND v.staff = 0 AND a.kind IN ('invite', 'join', 'open', 'rematch', 'quick') LIMIT 3000`,
+       WHERE a.code IN (${m}) AND a.code <> '' AND v.uid IS NOT NULL AND v.uid <> ? AND v.staff = 0 AND a.kind IN ('invite', 'join', 'open', 'rematch', 'quick') LIMIT 3000`,
     [uid],
   );
   const seen = new Map<string, Set<string>>();
