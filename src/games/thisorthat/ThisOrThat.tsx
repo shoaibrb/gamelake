@@ -456,6 +456,7 @@ export function ThisOrThat({ locale }: { locale: Locale }) {
         tagline={dailyDone ? `${t.introDaily} ${t.dailyDone}` : t.introDaily}
         steps={VSTEPS.thisorthat[locale]}
         play={{ label: t.start, onClick: () => start("daily") }}
+        side={{ title: t.packsBack, onClick: () => toMode("same"), icon: "back" }}
       />
     ) : (
       <VelvetTitle
@@ -477,6 +478,7 @@ export function ThisOrThat({ locale }: { locale: Locale }) {
               }
             : undefined
         }
+        side={!g ? { title: t.dailyTitle(dailyNumber()), sub: dailyDone ? t.dailyPlayed : t.dailySub, onClick: () => toMode("daily"), icon: "sun" } : undefined}
       >
         <VGroup label={t.packTitle}>
           {(["everyday", "date", "travel", "food", "dreams", "mix"] as PackChoice[]).map((p) => (
@@ -674,7 +676,7 @@ export function ThisOrThat({ locale }: { locale: Locale }) {
       endSkin={velvetEnd(locale)}
       look={vel.look}
       lookStyle={vel.style}
-      velvet={{ peek: !online && g ? titleCard : null }}
+      velvet={{ peek: !online && g ? titleCard : null, modeLabel: online ? o.online : mode === "daily" ? t.daily : null }}
       noCoach
       edge
       help={t.help}

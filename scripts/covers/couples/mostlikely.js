@@ -1,39 +1,4 @@
-/* Who's Most Likely: two round characters on a rug pointing at each other, hearts and sparks popping between them. */
+/* mostlikely: drawn in its Velvet look by velvet.py (generated: edit velvet.py and run it again) */
 (window.COUPLE_COVERS = window.COUPLE_COVERS || {}).mostlikely = function () {
-  const HP = "M12 21s-7-4.6-9.3-9C1 8.6 3 5 6.4 5c2 0 3.6 1.1 4.6 2.6C12 6.1 13.6 5 15.6 5 19 5 21 8.6 19.3 12 17 16.4 12 21 12 21z";
-  let o = bgFill("#1E8A82", "#08303A", { light: "#C8F53B", lo: 0.24, lx: 50, ly: 34, vig: 0.32 });
-  o += glowAt(200, 150, 130, "#E6FF8A", 0.25, 34);
-  // floor with a round rug seen in perspective
-  const [fd, fu] = lg("#0F5560", "#06242E");
-  o += fd + `<path d="M0 300 H400 V400 H0Z" fill="${fu}"/><path d="M0 300 H400" stroke="#7FE0D0" stroke-width="3" opacity=".25"/>`;
-  o += `<ellipse cx="200" cy="356" rx="196" ry="44" fill="#5A1E3A"/><ellipse cx="200" cy="350" rx="196" ry="44" fill="#C2527F"/><ellipse cx="200" cy="350" rx="160" ry="34" fill="none" stroke="#FFD2E0" stroke-width="4" opacity=".4" stroke-dasharray="3 12" stroke-linecap="round"/><ellipse cx="200" cy="350" rx="120" ry="25" fill="#D9648F"/>`;
-
-  const person = (cx, face, faceD, shirt, shirtD, dir, armY, armTipY) => {
-    const [bd, bu] = rg(shirt, shirtD, 35, 25, 90), [hd, hu] = rg(face, faceD, 35, 28, 80);
-    let p = ssh(cx, 372, 78, 11, 0.55, 6);
-    // body
-    p += `<path d="M${cx - 56} 372 V312 a56 56 0 0 1 112 0 V372Z" fill="${shirtD}" transform="translate(0 5)"/>` + bd + `<path d="M${cx - 56} 372 V312 a56 56 0 0 1 112 0 V372Z" fill="${bu}"/>`;
-    p += `<path d="M${cx - 42} 296 q10 -16 28 -18" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".35"/>`;
-    // pointing arm: sleeve then hand with an index finger
-    const sx = cx + dir * 40, sy = 306, ex = cx + dir * 100, ey = armTipY;
-    p += `<path d="M${sx} ${sy + 5} L${ex} ${ey + 5}" stroke="${shirtD}" stroke-width="30" stroke-linecap="round"/><path d="M${sx} ${sy} L${ex} ${ey}" stroke="${bu}" stroke-width="30" stroke-linecap="round"/>`;
-    p += `<circle cx="${ex + dir * 6}" cy="${ey + 4}" r="17" fill="${faceD}"/><circle cx="${ex + dir * 6}" cy="${ey}" r="17" fill="${hu}"/>`;
-    p += `<rect x="${dir > 0 ? ex + dir * 6 : ex + dir * 6 - 34}" y="${ey - 7}" width="34" height="13" rx="6.5" fill="${faceD}" transform="translate(0 3)"/><rect x="${dir > 0 ? ex + dir * 6 : ex + dir * 6 - 34}" y="${ey - 7}" width="34" height="13" rx="6.5" fill="${hu}"/>`;
-    // head
-    p += `<circle cx="${cx}" cy="234" r="56" fill="${faceD}" transform="translate(0 6)"/>` + hd + `<circle cx="${cx}" cy="234" r="56" fill="${hu}"/>`;
-    p += `<path d="M${cx - 38} 208 q12 -16 32 -18" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" opacity=".5"/>`;
-    p += `<circle cx="${cx - 19}" cy="230" r="7" fill="#0A1F2B"/><circle cx="${cx + 19}" cy="230" r="7" fill="#0A1F2B"/><circle cx="${cx - 17}" cy="227.5" r="2.4" fill="#fff"/><circle cx="${cx + 21}" cy="227.5" r="2.4" fill="#fff"/>`;
-    p += `<path d="M${cx - 16} 252 q16 16 32 0" fill="none" stroke="#0A1F2B" stroke-width="6" stroke-linecap="round"/>`;
-    p += `<circle cx="${cx - 38}" cy="248" r="8" fill="#FF7AA2" opacity=".5"/><circle cx="${cx + 38}" cy="248" r="8" fill="#FF7AA2" opacity=".5"/>`;
-    return p;
-  };
-  o += person(72, "#D9FF5A", "#8FB51C", "#1FD1C1", "#0C8F83", 1, 0, 258);
-  o += person(328, "#FFF6E8", "#D2BC96", "#F5A623", "#B8730A", -1, 0, 300);
-  o += sparkle(212, 240, 8, "#E6FF8A") + sparkle(188, 330, 8, "#FFFFFF");
-  // heart popping above
-  const hs = 4.4, heart = (dy, c) => `<path transform="translate(${200 - 12 * hs} ${70 - 13 * hs + dy}) scale(${hs})" d="${HP}" fill="${c}"/>`;
-  o += glowAt(200, 72, 50, "#FF7AA2", 0.5, 16) + heart(6, "#B52E58") + heart(0, "#FF7AA2");
-  o += `<path d="M182 56 q4 -9 14 -9" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".6"/>`;
-  o += sparkle(344, 70, 12, "#C8F53B") + sparkle(52, 76, 9, "#FFF6C8", 0.85) + sparkle(356, 170, 6, "#FFF6C8", 0.8) + sparkle(44, 160, 6, "#FFF6C8", 0.7);
-  return o;
+  return `<defs><radialGradient id="mostlikely-rg1" cx="50%" cy="32%" r="78%"><stop offset="0" stop-color="#6a5024" stop-opacity="1"/><stop offset="0.48" stop-color="#4a3418" stop-opacity="1"/><stop offset="1" stop-color="#24190a" stop-opacity="1"/></radialGradient><radialGradient id="mostlikely-rg2" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffd98a" stop-opacity="0.35"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient><filter id="mostlikely-sh3" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#000" flood-opacity="0.45"/></filter><filter id="mostlikely-sh4" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#000" flood-opacity="0.4"/></filter></defs><g transform="scale(0.5555556)"><rect width="720" height="720" fill="url(#mostlikely-rg1)"/><circle cx="360" cy="300" r="300" fill="url(#mostlikely-rg2)"/><g filter="url(#mostlikely-sh3)" transform="rotate(-8 220 380)"><rect x="90" y="220" width="260" height="320" rx="8" fill="#fffdf6"/><rect x="110" y="240" width="220" height="220" rx="4" fill="#ffe2b0"/><svg x="110" y="240" width="220" height="220" viewBox="-110 -110 220 220"><g transform="translate(0 30) scale(1.25)" ><path d="M-62 90 C-62 30 -34 14 0 14 C34 14 62 30 62 90Z" fill="#ff8aa0"/><circle cx="0" cy="-30" r="40" fill="#f5cba0"/><circle cx="-13" cy="-32" r="4.5" fill="#2a1a24"/><circle cx="13" cy="-32" r="4.5" fill="#2a1a24"/><path d="M-12 -14 Q0 -4 12 -14" stroke="#2a1a24" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="-24" cy="-18" r="6" fill="#ff8fa8" opacity=".55"/><circle cx="24" cy="-18" r="6" fill="#ff8fa8" opacity=".55"/></g></svg></g><g filter="url(#mostlikely-sh3)" transform="rotate(7 500 380)"><rect x="370" y="220" width="260" height="320" rx="8" fill="#fffdf6"/><rect x="390" y="240" width="220" height="220" rx="4" fill="#ffd1da"/><svg x="390" y="240" width="220" height="220" viewBox="-110 -110 220 220"><g transform="translate(0 30) scale(1.25)" ><path d="M-62 90 C-62 30 -34 14 0 14 C34 14 62 30 62 90Z" fill="#5fb8d8"/><circle cx="0" cy="-30" r="40" fill="#d9a07a"/><circle cx="-13" cy="-32" r="4.5" fill="#2a1a24"/><circle cx="13" cy="-32" r="4.5" fill="#2a1a24"/><path d="M-12 -14 Q0 -4 12 -14" stroke="#2a1a24" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="-24" cy="-18" r="6" fill="#ff8fa8" opacity=".55"/><circle cx="24" cy="-18" r="6" fill="#ff8fa8" opacity=".55"/></g></svg></g><rect x="170.0" y="200" width="100" height="32" rx="3" fill="#ffc94a" opacity="0.62" transform="rotate(5 220 216)"/><rect x="450.0" y="200" width="100" height="32" rx="3" fill="#ff8aa0" opacity="0.62" transform="rotate(-6 500 216)"/><g filter="url(#mostlikely-sh4)"><path d="M578.0 416.0 L592.3 450.3 L629.4 453.3 L601.1 477.5 L609.7 513.7 L578.0 494.3 L546.3 513.7 L554.9 477.5 L526.6 453.3 L563.7 450.3Z" fill="#ffc94a" /></g><path d="M578.0 440.0 L585.9 459.1 L606.5 460.7 L590.8 474.2 L595.6 494.3 L578.0 483.5 L560.4 494.3 L565.2 474.2 L549.5 460.7 L570.1 459.1Z" fill="#fff0b8" opacity=".6"/><path d="M240 140 C320 70 470 80 520 170" stroke="#fffdf6" stroke-width="9" fill="none" stroke-linecap="round" stroke-dasharray="2 22"/><path d="M498 152 L522 176 L530 142" stroke="#fffdf6" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M120 116 L123.92 126.08 L134 130 L123.92 133.92 L120 144 L116.08 133.92 L106 130 L116.08 126.08Z" fill="#ffc94a" opacity="0.9"/><path d="M630 608 L633.36 616.64 L642 620 L633.36 623.36 L630 632 L626.64 623.36 L618 620 L626.64 616.64Z" fill="#ffc94a" opacity="0.9"/><path d="M100 591 L102.52 597.48 L109 600 L102.52 602.52 L100 609 L97.48 602.52 L91 600 L97.48 597.48Z" fill="#fffdf6" opacity="0.7"/></g>`;
 };

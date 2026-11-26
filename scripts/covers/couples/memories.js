@@ -1,44 +1,4 @@
-/* Our Story: Memory Lane. Three polaroids pegged on a string across a golden-hour lake, the middle one holding a heart. */
+/* memories: drawn in its Velvet look by velvet.py (generated: edit velvet.py and run it again) */
 (window.COUPLE_COVERS = window.COUPLE_COVERS || {}).memories = function () {
-  const H = "M12 21s-7-4.6-9.3-9C1 8.6 3 5 6.4 5c2 0 3.6 1.1 4.6 2.6C12 6.1 13.6 5 15.6 5 19 5 21 8.6 19.3 12 17 16.4 12 21 12 21z";
-  let o = bgFill("#F7A860", "#6A2450", { light: "#FFE2A8", lo: 0.6, lx: 50, ly: 74, vig: 0.3 });
-  o += glowAt(200, 296, 170, "#FFD58A", 0.7, 36);
-  // light rays
-  for (const a of [-50, -28, -8, 12, 32, 52])
-    o += `<path d="M200 296 L${200 + Math.tan((a * Math.PI) / 180) * 300} -4 L${200 + Math.tan(((a + 7) * Math.PI) / 180) * 300} -4Z" fill="#FFE7B8" opacity=".09"/>`;
-  o += `<circle cx="200" cy="300" r="52" fill="#FFF0BC"/><circle cx="200" cy="300" r="52" fill="#FFB86B" opacity=".25"/>`;
-  // lake and distant hills
-  o += `<path d="M0 296 C60 270 110 284 160 292 L240 292 C300 282 350 266 400 290 V300 H0Z" fill="#8E3560"/>`;
-  o += `<rect x="0" y="298" width="400" height="102" fill="#5B2A52"/><rect x="0" y="298" width="400" height="102" fill="#E0668A" opacity=".4"/>`;
-  for (const [y, w] of [[306, 100], [318, 84], [332, 68], [348, 52], [366, 38], [384, 26]])
-    o += `<rect x="${200 - w / 2}" y="${y}" width="${w}" height="5" rx="2.5" fill="#FFD58A" opacity=".8"/>`;
-  o += `<rect x="0" y="296" width="400" height="4" fill="#FFE7A8" opacity=".6"/>`;
-  // the string: quadratic from (-10,50) via (200,190) to (410,50)
-  const sy = (x) => { const t = (x + 10) / 420; return (1 - t) * (1 - t) * 50 + 2 * t * (1 - t) * 190 + t * t * 50; };
-  o += `<path d="M-10 50 Q200 190 410 50" fill="none" stroke="#7A4A2A" stroke-width="6" stroke-linecap="round" opacity=".35" transform="translate(0 5)"/>`;
-  o += `<path d="M-10 50 Q200 190 410 50" fill="none" stroke="#FFF1D6" stroke-width="4.5" stroke-linecap="round"/>`;
-  const frame = (cx, w, rot, photo, inner) => {
-    const top = sy(cx), h = w * 1.22, x = cx - w / 2, y = top;
-    let g = ssh(cx + 12, y + h + 6, w * 0.55, 10, 0.45, 9);
-    g += `<g transform="rotate(${rot} ${cx} ${top})">`;
-    g += `<rect x="${x}" y="${y + 8}" width="${w}" height="${h}" rx="7" fill="#C9A06E"/>`;
-    g += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" fill="#FFF8EC"/>`;
-    g += `<rect x="${x + w * 0.07}" y="${y + w * 0.07}" width="${w * 0.86}" height="${w * 0.86}" rx="3" fill="#E9D3B0"/>`;
-    g += `<clipPath id="pc${cx}"><rect x="${x + w * 0.08}" y="${y + w * 0.08}" width="${w * 0.84}" height="${w * 0.84}" rx="3"/></clipPath>`;
-    g += `<g clip-path="url(#pc${cx})"><rect x="${x}" y="${y}" width="${w}" height="${w}" fill="${photo}"/>${inner(x + w * 0.08, y + w * 0.08, w * 0.84)}<rect x="${x}" y="${y}" width="${w}" height="${w * 0.5}" fill="#fff" opacity=".1"/></g>`;
-    // clothes peg
-    g += `<rect x="${cx - 7}" y="${top - 12}" width="14" height="30" rx="4" fill="#C98A4B"/><rect x="${cx - 7}" y="${top - 12}" width="6" height="30" rx="3" fill="#E8B070"/><rect x="${cx - 8}" y="${top + 2}" width="16" height="4" fill="#7A4A2A"/>`;
-    return g + `</g>`;
-  };
-  o += frame(84, 112, -8, "#8FD0DC", (x, y, s) =>
-    `<rect x="${x}" y="${y}" width="${s}" height="${s * 0.6}" fill="#FFD9A0"/><circle cx="${x + s * 0.62}" cy="${y + s * 0.48}" r="${s * 0.17}" fill="#FFF0BC"/><rect x="${x}" y="${y + s * 0.6}" width="${s}" height="${s * 0.4}" fill="#2F7F95"/><rect x="${x + s * 0.4}" y="${y + s * 0.68}" width="${s * 0.5}" height="5" rx="2.5" fill="#FFE7A8" opacity=".8"/>`);
-  o += frame(316, 112, 8, "#F7B7A3", (x, y, s) =>
-    `<rect x="${x}" y="${y}" width="${s}" height="${s}" fill="#FFC9A8"/><circle cx="${x + s * 0.3}" cy="${y + s * 0.3}" r="${s * 0.14}" fill="#FFF6D8"/><path d="M${x} ${y + s} L${x} ${y + s * 0.7} Q${x + s * 0.3} ${y + s * 0.4} ${x + s * 0.6} ${y + s * 0.7} L${x + s * 0.7} ${y + s}Z" fill="#D2587B"/><path d="M${x + s * 0.4} ${y + s} Q${x + s * 0.7} ${y + s * 0.5} ${x + s} ${y + s * 0.62} V${y + s}Z" fill="#9F3A63"/>`);
-  o += frame(200, 146, 0, "#FFD6D0", (x, y, s) =>
-    glowAt(x + s / 2, y + s / 2, s * 0.3, "#FF8FAE", 0.8, 12) +
-    `<path transform="translate(${x + s / 2 - 12 * 4.3} ${y + s / 2 - 12 * 4.3 + 4}) scale(4.3)" d="${H}" fill="#C42E5E"/><path transform="translate(${x + s / 2 - 12 * 4.3} ${y + s / 2 - 12 * 4.3 - 1}) scale(4.3)" d="${H}" fill="#FF6F91"/><path d="M${x + s * 0.2} ${y + s * 0.34} q4 -9 13 -10" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".6"/>`);
-  // bokeh and sparkles
-  for (const [x, y, r] of [[40, 250, 14], [366, 230, 18], [330, 330, 10], [60, 340, 10]]) o += `<circle cx="${x}" cy="${y}" r="${r}" fill="#FFE7B8" opacity=".25"/>`;
-  o += sparkle(300, 270, 11) + sparkle(98, 262, 8, "#FFF6C8", 0.9) + sparkle(356, 120, 7, "#FFF6C8", 0.85) + sparkle(50, 116, 6, "#FFF6C8", 0.8);
-  return o;
+  return `<defs><radialGradient id="memories-rg1" cx="50%" cy="28%" r="78%"><stop offset="0" stop-color="#5e4632" stop-opacity="1"/><stop offset="0.48" stop-color="#463426" stop-opacity="1"/><stop offset="1" stop-color="#1f1710" stop-opacity="1"/></radialGradient><radialGradient id="memories-rg2" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffe0b0" stop-opacity="0.35"/><stop offset="1" stop-color="#ffe0b0" stop-opacity="0"/></radialGradient><filter id="memories-sh3" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="16" stdDeviation="14" flood-color="#000" flood-opacity="0.45"/></filter></defs><g transform="scale(0.5555556)"><rect width="720" height="720" fill="url(#memories-rg1)"/><circle cx="360" cy="280" r="300" fill="url(#memories-rg2)"/><path d="M-10 150 Q360 260 730 150" stroke="#e8d4b4" stroke-width="4" fill="none"/><g filter="url(#memories-sh3)" transform="rotate(-8 130 186)"><rect x="34" y="186" width="192" height="226" rx="6" fill="#fffaf0"/><rect x="48" y="200" width="164" height="160" rx="3" fill="#ffe8c8"/><circle cx="140" cy="236" r="20" fill="#ffd36b"/><path d="M60 280 C100 268 160 268 200 280 V312 H60Z" fill="#6aa8d8"/><path d="M60 300 C100 292 160 292 200 300 V324 H60Z" fill="#f2dcb0"/><rect x="122" y="160" width="16" height="44" rx="3" fill="#c98a5a"/></g><g filter="url(#memories-sh3)" transform="rotate(3 360 216)"><rect x="264" y="216" width="192" height="226" rx="6" fill="#fffaf0"/><rect x="278" y="230" width="164" height="160" rx="3" fill="#e8f2dc"/><path d="M278 340 L330 270 L360 304 L400 252 L442 340Z" fill="#8fb87a"/><circle cx="410" cy="234" r="14" fill="#fff"/><rect x="352" y="190" width="16" height="44" rx="3" fill="#c98a5a"/></g><g filter="url(#memories-sh3)" transform="rotate(8 590 186)"><rect x="494" y="186" width="192" height="226" rx="6" fill="#fffaf0"/><rect x="508" y="200" width="164" height="160" rx="3" fill="#dfe8f2"/><rect x="516" y="262" width="26" height="70" fill="#a8c4d8"/><rect x="546" y="236" width="30" height="96" fill="#8aa8c4"/><rect x="580" y="272" width="28" height="60" fill="#a8c4d8"/><circle cx="600" cy="236" r="12" fill="#ffd36b"/><rect x="582" y="160" width="16" height="44" rx="3" fill="#c98a5a"/></g><g filter="url(#memories-sh3)"><path d="M80 560 C200 530 300 540 360 570 C420 540 520 530 640 560 V690 C520 662 420 672 360 700 C300 672 200 662 80 690Z" fill="#c98a5a"/><path d="M96 566 C210 540 300 548 352 574 V690 C300 666 210 660 96 680Z" fill="#fffaf0"/><path d="M368 574 C420 548 510 540 624 566 V680 C510 660 420 666 368 690Z" fill="#f6eedf"/></g><rect x="140" y="590" width="80" height="66" rx="3" fill="#a8c4d8" transform="rotate(-4 180 620)"/><path transform="translate(520 626) scale(0.6)" d="M0 -18 C-10 -34 -40 -30 -40 -6 C-40 16 -12 30 0 44 C12 30 40 16 40 -6 C40 -30 10 -34 0 -18Z" fill="#e2465b" /><path d="M110 78 L113.36 86.64 L122 90 L113.36 93.36 L110 102 L106.64 93.36 L98 90 L106.64 86.64Z" fill="#fff6e0" opacity="0.9"/><path d="M620 80 L622.8 87.2 L630 90 L622.8 92.8 L620 100 L617.2 92.8 L610 90 L617.2 87.2Z" fill="#fff6e0" opacity="0.8"/></g>`;
 };

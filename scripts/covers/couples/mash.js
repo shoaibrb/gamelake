@@ -1,39 +1,4 @@
-/* MASH: a sheet of lined notebook paper lying a little crooked on a dark desk: the four MASH letters in
-   inked boxes, a spiral drawn in blue pen, options crossed out in red and the winners circled, a yellow
-   highlighter resting across the corner. */
+/* mash: drawn in its Velvet look by velvet.py (generated: edit velvet.py and run it again) */
 (window.COUPLE_COVERS = window.COUPLE_COVERS || {}).mash = function () {
-  let o = bgFill("#26324A", "#0E1420", { light: "#8FA8D6", lo: 0.2, lx: 30, ly: 20, vig: 0.4 });
-  // the sheet (shadow, page, lines, margin, holes)
-  o += `<g transform="rotate(-4 200 210)">` + ssh(206, 386, 170, 14, 0.5, 10);
-  o += `<rect x="46" y="34" width="318" height="350" rx="10" fill="#D2CAA9" transform="translate(4 8)"/><rect x="46" y="34" width="318" height="350" rx="10" fill="#FFFDF4"/>`;
-  for (let y = 70; y < 380; y += 22) o += `<line x1="46" y1="${y}" x2="364" y2="${y}" stroke="#BCD4EE" stroke-width="2"/>`;
-  o += `<line x1="92" y1="34" x2="92" y2="384" stroke="#F08A9B" stroke-width="3"/>`;
-  for (const y of [80, 200, 320]) o += `<circle cx="66" cy="${y}" r="8" fill="#1A2234"/>`;
-  // MASH boxes
-  "MASH".split("").forEach((ch, k) => {
-    const x = 110 + k * 58, rot = [-5, 4, -3, 6][k];
-    o += `<g transform="rotate(${rot} ${x + 22} 74)"><rect x="${x}" y="50" width="44" height="46" rx="5" fill="#fff" stroke="#1F2A5C" stroke-width="4"/>` + T(x + 22, 79, ch, 34, k === 0 ? "#E2346A" : "#1F2A5C") + `</g>`;
-  });
-  // spiral in blue pen
-  let d = "";
-  const cx = 290, cy = 190;
-  for (let i = 0; i <= 5 * 40; i++) { const a = (i / 40) * Math.PI * 2, r = (i / 200) * 46; d += `${i ? "L" : "M"}${f(cx + r * Math.cos(a))} ${f(cy + r * Math.sin(a))}`; }
-  o += `<path d="${d}" fill="none" stroke="#2A4FD6" stroke-width="3.5" stroke-linecap="round"/>`;
-  // option lines: pen strokes, some crossed out, some circled
-  const row = (x, y, w, state) => {
-    let s = `<path d="M${x} ${y} q${w / 4} -5 ${w / 2} 0 t${w / 2} 0" stroke="#1F2A5C" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/>`;
-    if (state === "x") s += `<path d="M${x - 4} ${y + 1} L${x + w + 4} ${y - 3}" stroke="#E2346A" stroke-width="4" stroke-linecap="round"/>`;
-    if (state === "o") s += `<ellipse cx="${x + w / 2}" cy="${y}" rx="${w / 2 + 14}" ry="15" fill="none" stroke="#E2346A" stroke-width="4" transform="rotate(-3 ${x + w / 2} ${y})"/>`;
-    return s;
-  };
-  o += row(116, 138, 70, "x") + row(116, 160, 84, "o") + row(116, 182, 60, "x") + row(116, 204, 76, "x");
-  o += row(116, 248, 66, "x") + row(116, 270, 80, "x") + row(116, 292, 58, "o") + row(116, 314, 72, "x");
-  o += row(236, 270, 70, "o") + row(236, 292, 84, "x") + row(236, 314, 64, "x");
-  o += `</g>`;
-  // highlighter across the corner
-  o += `<g transform="rotate(32 330 340)">` + ssh(330, 372, 80, 10, 0.4, 6) +
-    `<rect x="250" y="324" width="150" height="34" rx="12" fill="#C9B400"/><rect x="250" y="318" width="150" height="34" rx="12" fill="#FFF27A"/>` +
-    `<rect x="250" y="318" width="52" height="34" rx="12" fill="#1F2A5C"/><rect x="262" y="324" width="34" height="6" rx="3" fill="#fff" opacity=".35"/>` +
-    `<path d="M400 322 l20 13 l-20 13z" fill="#FFE233"/></g>`;
-  return o;
+  return `<defs><radialGradient id="mash-rg1" cx="50%" cy="30%" r="78%"><stop offset="0" stop-color="#f7f2e6" stop-opacity="1"/><stop offset="0.48" stop-color="#efe8d6" stop-opacity="1"/><stop offset="1" stop-color="#d8ccb0" stop-opacity="1"/></radialGradient><filter id="mash-sh2" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#4a3a20" flood-opacity="0.25"/></filter><filter id="mash-sh3" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#4a3a20" flood-opacity="0.25"/></filter></defs><g transform="scale(0.5555556)"><rect width="720" height="720" fill="url(#mash-rg1)"/><g filter="url(#mash-sh2)" transform="rotate(-6 340 380)"><rect x="110" y="110" width="460" height="560" rx="6" fill="#fffdf7"/><g stroke="#a8c8e8" stroke-width="2"><path d="M110 200H570"/><path d="M110 240H570"/><path d="M110 280H570"/><path d="M110 320H570"/><path d="M110 360H570"/><path d="M110 400H570"/><path d="M110 440H570"/><path d="M110 480H570"/><path d="M110 520H570"/><path d="M110 560H570"/><path d="M110 600H570"/><path d="M110 640H570"/></g><path d="M168 110 V670" stroke="#f2a0a8" stroke-width="3"/><circle cx="136" cy="190" r="11" fill="#efe8d6"/><circle cx="136" cy="390" r="11" fill="#efe8d6"/><circle cx="136" cy="590" r="11" fill="#efe8d6"/><rect x="200" y="136" width="66" height="60" rx="6" fill="none" stroke="#2b2f4a" stroke-width="5"/><text x="233" y="186" text-anchor="middle" font-family="Lilita" font-size="52" fill="#e2465b">M</text><rect x="284" y="136" width="66" height="60" rx="6" fill="none" stroke="#2b2f4a" stroke-width="5"/><text x="317" y="186" text-anchor="middle" font-family="Lilita" font-size="52" fill="#e2465b">A</text><rect x="368" y="136" width="66" height="60" rx="6" fill="none" stroke="#2b2f4a" stroke-width="5"/><text x="401" y="186" text-anchor="middle" font-family="Lilita" font-size="52" fill="#e2465b">S</text><rect x="452" y="136" width="66" height="60" rx="6" fill="none" stroke="#2b2f4a" stroke-width="5"/><text x="485" y="186" text-anchor="middle" font-family="Lilita" font-size="52" fill="#e2465b">H</text><path d="M200 260 q30 -16 60 0 t60 0 t60 0" fill="none" stroke="#2b2f4a" stroke-width="5" stroke-linecap="round"/><ellipse cx="260" cy="258" rx="78" ry="26" fill="none" stroke="#e2465b" stroke-width="5" transform="rotate(-4 260 260)"/><path d="M200 340 q30 -16 60 0 t60 0 t60 0" fill="none" stroke="#2b2f4a" stroke-width="5" stroke-linecap="round"/><path d="M190 336 H390" stroke="#e2465b" stroke-width="6" stroke-linecap="round"/><path d="M200 420 q30 -16 60 0 t60 0 t60 0" fill="none" stroke="#2b2f4a" stroke-width="5" stroke-linecap="round"/><ellipse cx="260" cy="418" rx="78" ry="26" fill="none" stroke="#e2465b" stroke-width="5" transform="rotate(-4 260 420)"/><path d="M200 500 q30 -16 60 0 t60 0 t60 0" fill="none" stroke="#2b2f4a" stroke-width="5" stroke-linecap="round"/><path d="M476 420 L476 421 L477 423 L476 425 L476 426 L474 428 L473 429 L471 430 L469 431 L466 431 L464 430 L462 429 L459 428 L457 426 L456 423 L455 420 L455 417 L455 413 L456 410 L458 407 L461 404 L464 402 L468 401 L472 400 L476 401 L480 402 L484 404 L488 407 L491 411 L493 415 L494 420 L494 425 L493 430 L491 435 L488 440 L484 443 L479 446 L473 448 L467 449 L461 448 L455 446 L450 443 L445 438 L441 433 L438 427 L437 420 L437 413 L439 406 L442 400 L446 394 L452 389 L459 385 L466 383 L474 382 L482 383 L489 386 L496 391 L503 396 L507 403 L510 411 L512 420 L512 429 L509 438 L505 446 L500 453 L492 459 L484 463 L475 466 L465 467 L455 465 L446 462 L437 456 L430 449 L425 440 L421 430 L419 420 L420 409 L422 399 L427 389 L434 380 L443 373 L453 368 L464 365 L476 365 L487 366 L498 371 L509 377 L517 386 L524 396 L528 408 L530 420 L529 433 L526 445 L520 456 L512 466 L502 475 L490 480 L477 484 L463 484 L450 482 L437 477 L425 469 L416 459 L408 448 L403 434 L401 420 L402 406 L406 391 L413 378 L422 367 L434 358 L448 351 L462 347 L478 347 L493 349 L508 355 L521 364 L532 375 L540 389 L546 404" stroke="#3b6fd8" stroke-width="6" fill="none" stroke-linecap="round"/></g><g filter="url(#mash-sh3)" transform="rotate(38 560 600)"><rect x="530" y="430" width="44" height="220" rx="6" fill="#ffd36b"/><rect x="530" y="430" width="44" height="30" rx="6" fill="#e2465b"/><rect x="530" y="458" width="44" height="12" fill="#c9c2b0"/><path d="M530 650 L552 700 L574 650Z" fill="#f2d2a8"/><path d="M546 686 L552 700 L558 686Z" fill="#2b2f4a"/></g></g>`;
 };

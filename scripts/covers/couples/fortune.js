@@ -1,23 +1,4 @@
-/* Paper Fortune Teller: an origami fortune teller in four candy colours, pinched open on kraft paper, a fortune slip beside it. */
+/* fortune: drawn in its Velvet look by velvet.py (generated: edit velvet.py and run it again) */
 (window.COUPLE_COVERS = window.COUPLE_COVERS || {}).fortune = function () {
-  const H = "M12 21s-7-4.6-9.3-9C1 8.6 3 5 6.4 5c2 0 3.6 1.1 4.6 2.6C12 6.1 13.6 5 15.6 5 19 5 21 8.6 19.3 12 17 16.4 12 21 12 21z";
-  let o = bgFill("#EBD3B2", "#B8916A", { light: "#FFF6E8", lo: 0.45, lx: 35, ly: 25, vig: 0.28 });
-  for (let i = 0; i < 60; i++) o += `<rect x="${i * 7}" y="0" width="2" height="400" fill="#7A5028" opacity=".04"/>`;
-  const cols = [["#FF8FB1", "#D9577E", "#C24A6F"], ["#B9A2FF", "#8A6BE0", "#7A5BD0"], ["#8FE0C0", "#4FB08C", "#3F9C79"], ["#FFD36B", "#D9A531", "#C9952A"]];
-  const cx = 180, cy = 190, P = 70, g = 22;
-  o += ssh(cx, 340, 140, 14, 0.4, 10);
-  // the open gap with numbers
-  o += `<rect x="${cx - g}" y="${cy - 150}" width="${g * 2}" height="300" rx="8" fill="#5A2F22"/>`;
-  [[-110, "1"], [-40, "2"], [40, "5"], [110, "6"]].forEach(([y, n]) => {
-    o += `<circle cx="${cx}" cy="${cy + y}" r="17" fill="#FFF4E8"/>` + T(cx, cy + y + 6, n, 20, "#7A3A2A");
-  });
-  [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([sx, sy], k) => {
-    const x = cx + sx * (P + 2 + g), y = cy + sy * (P + 2);
-    const [a, b, c] = cols[k];
-    o += `<g transform="translate(${x} ${y})"><path d="M${-P} ${-P}H${P}L0 0Z" fill="${a}"/><path d="M${P} ${-P}V${P}L0 0Z" fill="${b}"/><path d="M${P} ${P}H${-P}L0 0Z" fill="${c}"/><path d="M${-P} ${P}V${-P}L0 0Z" fill="${a}" opacity=".85"/><path d="M${-P} ${-P}L${P} ${P}M${P} ${-P}L${-P} ${P}" stroke="rgba(255,255,255,.4)" stroke-width="1.5"/><rect x="${-P}" y="${-P}" width="${P * 2}" height="${P * 2}" fill="none" stroke="${c}" stroke-width="2"/></g>`;
-  });
-  // fortune slip
-  o += `<g transform="rotate(-8 330 300)">` + ssh(330, 352, 50, 6, 0.3, 5) + `<rect x="276" y="262" width="110" height="74" rx="3" fill="#FFFAF2"/><rect x="290" y="282" width="80" height="7" rx="3.5" fill="#B0233A" opacity=".55"/><rect x="290" y="298" width="62" height="7" rx="3.5" fill="#B0233A" opacity=".35"/><path transform="translate(354 306) scale(1.1)" d="${H}" fill="#E2465B"/></g>`;
-  o += sparkle(352, 70, 12, "#FFFFFF") + sparkle(40, 340, 8, "#FFF6E8", 0.9) + sparkle(370, 200, 7, "#FFFFFF", 0.8);
-  return o;
+  return `<defs><radialGradient id="fortune-rg1" cx="50%" cy="30%" r="78%"><stop offset="0" stop-color="#fbeedd" stop-opacity="1"/><stop offset="0.48" stop-color="#e9d1b2" stop-opacity="1"/><stop offset="1" stop-color="#c8a47c" stop-opacity="1"/></radialGradient><radialGradient id="fortune-rg2" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity="0.45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><filter id="fortune-sh3" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="20" stdDeviation="18" flood-color="#5a3a20" flood-opacity="0.32"/></filter></defs><g transform="scale(0.5555556)"><rect width="720" height="720" fill="url(#fortune-rg1)"/><circle cx="360" cy="330" r="300" fill="url(#fortune-rg2)"/><g filter="url(#fortune-sh3)"><path d="M360 360 L140 360 L140 140Z" fill="#ff9fb8"/><path d="M360 360 L360 140 L140 140Z" fill="#e2708e"/><path d="M360 360 L580 360 L580 140Z" fill="#ffd36b"/><path d="M360 360 L360 140 L580 140Z" fill="#e0aa3a"/><path d="M360 360 L580 360 L580 580Z" fill="#7fd6c8"/><path d="M360 360 L360 580 L580 580Z" fill="#4fae9e"/><path d="M360 360 L140 360 L140 580Z" fill="#b9a3f0"/><path d="M360 360 L360 580 L140 580Z" fill="#8a72c8"/></g><path d="M360 140 V580 M140 360 H580" stroke="#fffaf2" stroke-width="3" opacity=".7"/><path transform="translate(250 300) scale(0.5)" d="M0 -18 C-10 -34 -40 -30 -40 -6 C-40 16 -12 30 0 44 C12 30 40 16 40 -6 C40 -30 10 -34 0 -18Z" fill="#fffaf2" /><path d="M470.0 224.0 L476.9 240.5 L494.7 242.0 L481.1 253.6 L485.3 271.0 L470.0 261.7 L454.7 271.0 L458.9 253.6 L445.3 242.0 L463.1 240.5Z" fill="#fffaf2" /><circle cx="470" cy="470" r="22" fill="#fffaf2"/><path d="M228 452 l26 26 l26 -26 l-26 -26z" fill="#fffaf2"/><path d="M110 106 L113.92 116.08 L124 120 L113.92 123.92 L110 134 L106.08 123.92 L96 120 L106.08 116.08Z" fill="#e2465b" opacity="0.8"/><path d="M620 108 L623.36 116.64 L632 120 L623.36 123.36 L620 132 L616.64 123.36 L608 120 L616.64 116.64Z" fill="#c9a07a" opacity="0.9"/><path d="M630 590 L632.8 597.2 L640 600 L632.8 602.8 L630 610 L627.2 602.8 L620 600 L627.2 597.2Z" fill="#e2465b" opacity="0.7"/></g>`;
 };

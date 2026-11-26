@@ -165,8 +165,11 @@ export function VelvetTitle({
   alone,
   onClose,
   pair,
+  side,
 }: {
   locale: Locale;
+  /** One more way in, drawn like "Partner not with you?" under the title (This or That: today's Daily 5, and back to the packs). */
+  side?: { title: string; sub?: string; onClick: () => void; icon: "sun" | "back" };
   /** The card was opened from Menu over a game in progress: a ✕ (and Escape) back to it. */
   onClose?: () => void;
   title: string;
@@ -212,6 +215,17 @@ export function VelvetTitle({
       </span>
     </button>
   ) : null;
+  const sideBtn = side ? (
+    <button type="button" className={v.alone} onClick={() => { unlock(); side.onClick(); }}>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d={side.icon === "sun" ? "M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" : "M15 18l-6-6 6-6"} />
+      </svg>
+      <span>
+        <b>{side.title}</b>
+        {side.sub && <small>{side.sub}</small>}
+      </span>
+    </button>
+  ) : null;
   return (
     // phones (narrow): Start right under the title, the steps after the options, so the first card is one tap away (Shoaib, 21 Nov 2026:
     // most visitors left before ever seeing a question; the Start button sat two screens down)
@@ -229,6 +243,7 @@ export function VelvetTitle({
           </button>
         )}
         {aloneBtn}
+        {sideBtn}
         {!children && play && (
           <button type="button" className={`${v.go} ${v.heroGo}`} onClick={play.onClick} disabled={play.disabled} data-v-leave>
             {play.label}

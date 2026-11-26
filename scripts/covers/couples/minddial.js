@@ -1,37 +1,4 @@
-/* Mind Dial: a big half-moon dial at sunset, blue to orange, with the scoring wedge glowing where the
-   target is and a lime needle swinging right into it; two speech bubbles with a clue mark float above. */
+/* minddial: drawn in its Velvet look by velvet.py (generated: edit velvet.py and run it again) */
 (window.COUPLE_COVERS = window.COUPLE_COVERS || {}).minddial = function () {
-  let o = bgFill("#2A2650", "#120E22", { light: "#FFB37A", lo: 0.32, lx: 50, ly: 92, vig: 0.34 });
-  o += sparkle(48, 46, 8, "#FFF1D8", 0.85) + sparkle(356, 60, 10, "#FFF1D8") + sparkle(330, 150, 5, "#FFF1D8", 0.6);
-  const cx = 200, cy = 318, R = 170;
-  const P = (v, r) => { const a = Math.PI - (v / 100) * Math.PI; return [cx + r * Math.cos(a), cy - r * Math.sin(a)]; };
-  const wedge = (a, b, r) => { const [x1, y1] = P(a, r), [x2, y2] = P(b, r); return `M${cx} ${cy} L${f(x1)} ${f(y1)} A${r} ${r} 0 0 1 ${f(x2)} ${f(y2)} Z`; };
-  const g = U("dg");
-  o += `<defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3D8FD1"/><stop offset=".5" stop-color="#B37AD6"/><stop offset="1" stop-color="#FF9A5C"/></linearGradient></defs>`;
-  o += ssh(cx, cy + 22, 200, 16, 0.5, 10);
-  // base slab (thickness) and face
-  o += `<path d="${wedge(0, 100, R + 12)}" fill="#0E0A1C" transform="translate(0 12)"/><path d="${wedge(0, 100, R + 12)}" fill="url(#${g})"/>`;
-  o += `<path d="${wedge(0, 100, R - 6)}" fill="#221A3C"/>`;
-  const t = 64;
-  o += glowAt(...P(t, 120), 70, "#FF9A5C", 0.45, 18);
-  o += `<path d="${wedge(t - 18, t + 18, R - 10)}" fill="#FFD166"/><path d="${wedge(t - 11, t + 11, R - 10)}" fill="#FF9A5C"/><path d="${wedge(t - 4, t + 4, R - 10)}" fill="#FF4F6D"/>`;
-  o += `<path d="${wedge(0, 100, 80)}" fill="#2D2450"/>`;
-  for (let k = 0; k <= 20; k++) { const [x1, y1] = P(k * 5, 84), [x2, y2] = P(k * 5, k % 5 ? 92 : 100); o += `<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="#8F80B8" stroke-width="${k % 5 ? 2 : 3}" stroke-linecap="round"/>`; }
-  // needle (with a motion ghost) landing on the bullseye
-  const [gx, gy] = P(40, R - 22), [nx, ny] = P(t, R - 18);
-  o += `<line x1="${cx}" y1="${cy}" x2="${f(gx)}" y2="${f(gy)}" stroke="#D8FF7A" stroke-width="8" stroke-linecap="round" opacity=".18"/>`;
-  o += glowAt(nx, ny, 26, "#D8FF7A", 0.6, 8);
-  o += `<line x1="${cx}" y1="${cy + 4}" x2="${f(nx)}" y2="${f(ny + 4)}" stroke="#0E0A1C" stroke-width="12" stroke-linecap="round" opacity=".5"/>`;
-  o += `<line x1="${cx}" y1="${cy}" x2="${f(nx)}" y2="${f(ny)}" stroke="#D8FF7A" stroke-width="10" stroke-linecap="round"/>`;
-  o += `<circle cx="${f(nx)}" cy="${f(ny)}" r="14" fill="#D8FF7A" stroke="#16122A" stroke-width="4"/><circle cx="${cx}" cy="${cy}" r="22" fill="#D8FF7A" stroke="#16122A" stroke-width="6"/>`;
-  // clue bubbles
-  const bubble = (x, y, w, h, rot, face, side, tail, inner) => {
-    const [bd, bu] = lg(face, side);
-    return `<g transform="rotate(${rot} ${x + w / 2} ${y + h / 2})">` + `<path d="${tail}" fill="${side}" transform="translate(0 6)"/><rect x="${x}" y="${y + 6}" width="${w}" height="${h}" rx="24" fill="${side}"/>` +
-      bd + `<path d="${tail}" fill="${bu}"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="24" fill="${bu}"/>` + inner + `</g>`;
-  };
-  o += bubble(40, 40, 150, 84, -6, "#FFF6EC", "#D8C7B1", "M80 118 l-10 34 l40 -34z",
-    `<rect x="62" y="66" width="90" height="12" rx="6" fill="#1B2240" opacity=".75"/><rect x="62" y="88" width="56" height="12" rx="6" fill="#1B2240" opacity=".35"/>`);
-  o += bubble(232, 70, 124, 80, 7, "#5BA6E6", "#2D6BA8", "M300 144 l14 30 l-40 -30z", T(294, 128, "?", 58, "#FFF6EC"));
-  return o;
+  return `<defs><radialGradient id="minddial-rg1" cx="50%" cy="30%" r="78%"><stop offset="0" stop-color="#3a3060" stop-opacity="1"/><stop offset="0.48" stop-color="#2a1f3f" stop-opacity="1"/><stop offset="1" stop-color="#3d2440" stop-opacity="1"/></radialGradient><radialGradient id="minddial-rg2" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ff9a5c" stop-opacity="0.25"/><stop offset="1" stop-color="#ff9a5c" stop-opacity="0"/></radialGradient><filter id="minddial-sh3" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#000" flood-opacity="0.5"/></filter><filter id="minddial-sh4" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#000" flood-opacity="0.4"/></filter><filter id="minddial-sh5" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#000" flood-opacity="0.4"/></filter></defs><g transform="scale(0.5555556)"><rect width="720" height="720" fill="url(#minddial-rg1)"/><circle cx="360" cy="380" r="300" fill="url(#minddial-rg2)"/><g filter="url(#minddial-sh3)"><path d="M80 470 A280 280 0 0 1 640 470 Z" fill="#fff4ea"/></g><path d="M110.0 470.0 A250 250 0 0 1 143.5 345.0 L264.7 415.0 A110 110 0 0 0 250.0 470.0Z" fill="#7ac0ff"/><path d="M143.5 345.0 A250 250 0 0 1 235.0 253.5 L305.0 374.7 A110 110 0 0 0 264.7 415.0Z" fill="#9fb6ff"/><path d="M235.0 253.5 A250 250 0 0 1 360.0 220.0 L360.0 360.0 A110 110 0 0 0 305.0 374.7Z" fill="#c8a8ff"/><path d="M360.0 220.0 A250 250 0 0 1 485.0 253.5 L415.0 374.7 A110 110 0 0 0 360.0 360.0Z" fill="#ffb0c8"/><path d="M485.0 253.5 A250 250 0 0 1 576.5 345.0 L455.3 415.0 A110 110 0 0 0 415.0 374.7Z" fill="#ffb07a"/><path d="M576.5 345.0 A250 250 0 0 1 610.0 470.0 L470.0 470.0 A110 110 0 0 0 455.3 415.0Z" fill="#ff9a5c"/><path d="M441.6 218.9 A264 264 0 0 1 526.1 264.8 L422.9 392.3 A100 100 0 0 0 390.9 374.9Z" fill="none" stroke="#fff" stroke-width="7" stroke-dasharray="14 10"/><path d="M360 470 L456 268" stroke="#ff9a5c" stroke-width="12" stroke-linecap="round" filter="url(#minddial-sh4)"/><path d="M360 470 L477 279" stroke="#7ac0ff" stroke-width="12" stroke-linecap="round" filter="url(#minddial-sh5)"/><circle cx="360" cy="470" r="34" fill="#1b2240" stroke="#fff4ea" stroke-width="6"/><path d="M0 470 H720 V720 H0Z" fill="#241a38"/><path d="M80 470 H640" stroke="#fff4ea" stroke-width="6"/><path d="M110 126 L113.92 136.08 L124 140 L113.92 143.92 L110 154 L106.08 143.92 L96 140 L106.08 136.08Z" fill="#ffcfa8" opacity="0.9"/><path d="M620 139 L623.08 146.92 L631 150 L623.08 153.08 L620 161 L616.92 153.08 L609 150 L616.92 146.92Z" fill="#cfe4ff" opacity="0.9"/><circle cx="600" cy="600" r="3" fill="#fff4ea" opacity="0.6"/><circle cx="130" cy="610" r="2.5" fill="#fff4ea" opacity="0.6"/></g>`;
 };

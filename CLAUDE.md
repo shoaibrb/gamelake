@@ -3617,3 +3617,8 @@ its link is copied or shared (`noteInvite`; no gaveup before that). Never pass `
 card over it). Done: This or That. Couples games' online card says partner, and Create table = Start (`partnerWords`,
 `onlineWords(locale, game)`, `isPartnerGame` in src/lib/partnerGames.ts; Two Truths and Escape Room stay friend games).
 Test `/home/claude/tests/pair/play.py` (host on a computer, partner on a phone opening /t/<code>: both land in the round).
+No mode picker in the bar once the start card holds every way to play (Shoaib, 26 Nov 2026): `velvet.modeLabel` (string or null) replaces
+the picker; This or That's Daily 5 is a link on its start card (VelvetTitle `side`, sun icon) and the Daily card has "Pick a pack instead".
+Couples covers (26 Nov 2026, Shoaib approved the "Cover direction" page): every couples game's cover is drawn in its own Velvet colours by
+`scripts/covers/couples/velvet.py` (writes couples/<id>.js, incl. thisorthat and drawtogether, which override covers.js); no words on them.
+Edit velvet.py, run it, then render.py <ids> and scripts/og/make.py.

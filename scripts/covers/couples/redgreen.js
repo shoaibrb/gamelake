@@ -1,46 +1,4 @@
-/* Red Flag or Green Flag: a green and a red flag with folded cloth planted on a rolling hill under a moonlit sky, a heart between them */
+/* redgreen: drawn in its Velvet look by velvet.py (generated: edit velvet.py and run it again) */
 (window.COUPLE_COVERS = window.COUPLE_COVERS || {}).redgreen = function () {
-  const HP = "M12 21s-7-4.6-9.3-9C1 8.6 3 5 6.4 5c2 0 3.6 1.1 4.6 2.6C12 6.1 13.6 5 15.6 5 19 5 21 8.6 19.3 12 17 16.4 12 21 12 21z";
-  let o = bgFill("#2A7C8A", "#0A2A35", { light: "#9FE8C4", lo: 0.3, lx: 50, ly: 34, vig: 0.32 });
-  // moon with glow, clouds, stars
-  o += glowAt(200, 110, 110, "#CFFFE2", 0.28, 30) + `<circle cx="200" cy="118" r="62" fill="#EFFFF4" opacity=".1"/>`;
-  const cloud = (x, y, s, c) => `<g transform="translate(${x} ${y}) scale(${s})" fill="${c}"><rect x="0" y="14" width="86" height="22" rx="11"/><circle cx="28" cy="16" r="16"/><circle cx="52" cy="10" r="19"/></g>`;
-  o += cloud(18, 70, 0.9, "#BFF2E0") .replace('fill="#BFF2E0"', 'fill="#BFF2E0" opacity=".3"') + cloud(300, 120, 0.7, "#BFF2E0").replace('fill="#BFF2E0"', 'fill="#BFF2E0" opacity=".25"');
-  o += sparkle(66, 36, 8, "#FFF6C8", 0.85) + sparkle(346, 40, 11, "#FFF6C8") + sparkle(360, 190, 6, "#FFF6C8", 0.7) + sparkle(40, 170, 6, "#FFF6C8", 0.7);
-  // far hills
-  o += `<path d="M-10 300 C40 232 110 236 160 262 C210 236 300 214 410 290 V400 H-10Z" fill="#14665F"/>`;
-  o += `<path d="M-10 300 C40 232 110 236 160 262 C210 236 300 214 410 290" fill="none" stroke="#7FE0B8" stroke-width="3" opacity=".3"/>`;
-  // front hill, lit from above
-  const hill = "M-20 400 V318 C30 262 120 244 200 244 S370 262 420 318 V400Z";
-  const [hd, hu] = rg("#5CE39A", "#0E6B4B", 50, 10, 85);
-  o += ssh(200, 390, 220, 14, 0.4, 8) + `<path d="${hill}" fill="#0A4A38" transform="translate(0 8)"/>` + hd + `<path d="${hill}" fill="${hu}"/>`;
-  o += `<path d="M30 306 C80 266 130 252 200 250 S330 264 372 306" fill="none" stroke="#C8FFD8" stroke-width="5" stroke-linecap="round" opacity=".4"/>`;
-  // grass tufts and flowers
-  for (const [x, y, s] of [[60, 342, 1], [112, 372, 1.2], [176, 336, 0.9], [236, 360, 1.1], [300, 338, 1], [342, 376, 1.2], [28, 380, 0.9]])
-    o += `<path transform="translate(${x} ${y}) scale(${s})" d="M-9 0 q2 -14 5 -17 q1 10 4 17 q2 -12 9 -16 q-1 10 -2 16z" fill="#0B5A40" opacity=".7"/>`;
-  for (const [x, y, c] of [[84, 366, "#FFE29A"], [270, 372, "#FFC2D6"], [324, 350, "#FFE29A"]]) o += `<circle cx="${x}" cy="${y}" r="5" fill="${c}"/><circle cx="${x}" cy="${y}" r="2" fill="#E08A2A"/>`;
-
-  // poles with a gold ball, planted in little mounds
-  const pole = (x) => ssh(x + 14, 300, 26, 5, 0.45, 4) + `<rect x="${x - 5}" y="62" width="10" height="238" rx="5" fill="#C9DAD5"/><rect x="${x - 5}" y="62" width="4" height="238" rx="2" fill="#F4FBF8"/>` +
-    `<circle cx="${x}" cy="58" r="10" fill="#C99512"/><circle cx="${x}" cy="55" r="9" fill="#FFD23F"/><circle cx="${x - 3}" cy="51" r="3" fill="#FFF6C8"/>` +
-    `<ellipse cx="${x}" cy="302" rx="22" ry="8" fill="#0E7A57"/><ellipse cx="${x}" cy="299" rx="22" ry="8" fill="#37C98A"/>`;
-  o += pole(146) + pole(254);
-  // cloth with folds: three darker and two lighter bands clipped to the flag
-  const cloth = (path, base, dark, light, bands) => {
-    const c = U("fc");
-    let s = `<clipPath id="${c}"><path d="${path}"/></clipPath><path d="${path}" fill="${dark}" transform="translate(0 7)"/><path d="${path}" fill="${base}"/><g clip-path="url(#${c})">`;
-    bands.forEach(([x, w, k], i) => (s += `<path d="M${x} 40 q${k} 50 0 150 h${w} q${k} -100 0 -150z" fill="${i % 2 ? light : dark}" opacity="${i % 2 ? 0.2 : 0.28}"/>`));
-    return s + `</g>`;
-  };
-  const gp = "M141 76 C118 62 98 96 70 80 C54 72 40 74 28 80 V170 C40 164 54 162 70 170 C98 186 118 152 141 166 Z";
-  o += cloth(gp, "#2FD16A", "#17803F", "#B8FFD0", [[44, 16, 6], [78, 18, -6], [110, 16, 6]]);
-  o += `<path d="M62 124 l16 16 l30 -34" stroke="#0E5A2C" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".35" transform="translate(0 4)"/><path d="M62 124 l16 16 l30 -34" stroke="#fff" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
-  const rp = "M259 76 C282 62 302 96 330 80 C346 72 360 74 372 80 V170 C360 164 346 162 330 170 C302 186 282 152 259 166 Z";
-  o += cloth(rp, "#FF5A55", "#B02A2E", "#FFC0B8", [[286, 16, 6], [320, 18, -6], [346, 16, 6]]);
-  o += `<path d="M298 106 l34 34 M332 106 l-34 34" stroke="#7A1418" stroke-width="13" stroke-linecap="round" opacity=".35" transform="translate(0 4)"/><path d="M298 106 l34 34 M332 106 l-34 34" stroke="#fff" stroke-width="12" stroke-linecap="round"/>`;
-  // heart between them
-  const hs = 3.4, heart = (dy, c) => `<path transform="translate(${200 - 12 * hs} ${200 - 13 * hs + dy}) scale(${hs})" d="${HP}" fill="${c}"/>`;
-  o += glowAt(200, 200, 40, "#FF7AA2", 0.5, 14) + heart(5, "#C23C68") + heart(0, "#FF7AA2");
-  o += `<path d="M184 188 q4 -8 12 -8" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".6"/>`;
-  return o;
+  return `<defs><radialGradient id="redgreen-rg1" cx="50%" cy="30%" r="78%"><stop offset="0" stop-color="#24503f" stop-opacity="1"/><stop offset="0.48" stop-color="#1a3a2e" stop-opacity="1"/><stop offset="1" stop-color="#0b1a15" stop-opacity="1"/></radialGradient><radialGradient id="redgreen-rg2" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#8fffc0" stop-opacity="0.18"/><stop offset="1" stop-color="#8fffc0" stop-opacity="0"/></radialGradient><filter id="redgreen-sh3" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="16" stdDeviation="14" flood-color="#000" flood-opacity="0.5"/></filter><linearGradient id="redgreen-lg4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8af0b0" stop-opacity="1"/><stop offset="1" stop-color="#2f9a5c" stop-opacity="1"/></linearGradient><linearGradient id="redgreen-lg5" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9a9a" stop-opacity="1"/><stop offset="1" stop-color="#c83c4a" stop-opacity="1"/></linearGradient><radialGradient id="redgreen-rg6" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ff9ec0" stop-opacity="0.4"/><stop offset="1" stop-color="#ff9ec0" stop-opacity="0"/></radialGradient></defs><g transform="scale(0.5555556)"><rect width="720" height="720" fill="url(#redgreen-rg1)"/><circle cx="360" cy="300" r="300" fill="url(#redgreen-rg2)"/><path d="M0 560 C200 520 520 520 720 560 V720 H0Z" fill="#12281f"/><g filter="url(#redgreen-sh3)"><path d="M230 600 L330 170" stroke="#e8d4a8" stroke-width="12" stroke-linecap="round"/><circle cx="332" cy="162" r="13" fill="#ffd36b"/><path d="M490 600 L390 170" stroke="#e8d4a8" stroke-width="12" stroke-linecap="round"/><circle cx="388" cy="162" r="13" fill="#ffd36b"/></g><g filter="url(#redgreen-sh3)"><path d="M322 190 C270 170 220 210 150 190 L176 330 C240 350 280 312 296 330Z" fill="url(#redgreen-lg4)"/></g><path d="M200 262 l26 28 48 -60" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M312 200 C270 186 236 214 176 204" stroke="#fff" stroke-width="5" opacity=".35" fill="none"/><g filter="url(#redgreen-sh3)"><path d="M398 190 C450 170 500 210 570 190 L544 330 C480 350 440 312 424 330Z" fill="url(#redgreen-lg5)"/></g><path d="M462 230 l56 60 M518 230 l-56 60" stroke="#fff" stroke-width="13" stroke-linecap="round"/><path d="M408 200 C450 186 484 214 544 204" stroke="#fff" stroke-width="5" opacity=".35" fill="none"/><circle cx="360" cy="470" r="100" fill="url(#redgreen-rg6)"/><path transform="translate(360 476) scale(1.1)" d="M0 -18 C-10 -34 -40 -30 -40 -6 C-40 16 -12 30 0 44 C12 30 40 16 40 -6 C40 -30 10 -34 0 -18Z" fill="#a8304a" /><path transform="translate(360 470) scale(1.1)" d="M0 -18 C-10 -34 -40 -30 -40 -6 C-40 16 -12 30 0 44 C12 30 40 16 40 -6 C40 -30 10 -34 0 -18Z" fill="#ff6b6b" /><path d="M140 458 L143.36 466.64 L152 470 L143.36 473.36 L140 482 L136.64 473.36 L128 470 L136.64 466.64Z" fill="#f6fff9" opacity="0.9"/><path d="M590 458 L593.36 466.64 L602 470 L593.36 473.36 L590 482 L586.64 473.36 L578 470 L586.64 466.64Z" fill="#f6fff9" opacity="0.9"/><circle cx="110" cy="120" r="3" fill="#cfffe0" opacity="0.6"/><circle cx="620" cy="110" r="3" fill="#cfffe0" opacity="0.6"/><circle cx="600" cy="610" r="2.5" fill="#cfffe0" opacity="0.6"/></g>`;
 };

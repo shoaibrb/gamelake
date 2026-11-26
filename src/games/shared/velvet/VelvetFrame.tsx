@@ -27,6 +27,9 @@ export type VelvetFrameSpec = {
    * (and Escape) back to it; Start or a level in it is a real choice and closes the layer (Shoaib, 22 Nov 2026).
    */
   peek?: ReactNode;
+  /** The words beside the name instead of the mode picker (null = nothing): games whose start card already holds every way
+   * to play (This or That's pair card: Same phone, Two phones and the Daily) need no picker in the bar (Shoaib, 26 Nov 2026). */
+  modeLabel?: string | null;
 };
 
 const MODE: Record<Locale, string> = {
@@ -105,7 +108,9 @@ export function VelvetFrame({
         )}
         <div className={f.titles}>
           <span className={f.title}>{gameName(gameId, locale)}</span>
-          {modes.length > 1 ? (
+          {spec.modeLabel !== undefined ? (
+            spec.modeLabel && <span className={`${f.mode} ${f.modeOne}`}>{spec.modeLabel}</span>
+          ) : modes.length > 1 ? (
             <span className={f.modeWrap}>
               <select className={f.mode} value={mode} onChange={(e) => onMode(e.target.value)} aria-label={MODE[locale]}>
                 {modes.map((m) => (
