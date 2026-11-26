@@ -10,7 +10,7 @@
   -webkit-touch-callout: none;
   -webkit-tap-highlight-color: transparent;
   --cafe-ink: #5b4638;
-  --cafe-muted: #8a7262;
+  --cafe-muted: #7a6455;
   --cafe-card: #fffaf4;
   --cafe-soft: #f2e6d8;
   --cafe-accent: #8a6a58;
@@ -286,7 +286,7 @@
   padding: 12px 22px;
   border: 0;
   border-radius: 999px;
-  background: rgba(138, 106, 88, 0.92);
+  background: rgba(118, 95, 82, 0.96);
   box-shadow: 0 6px 16px rgba(91, 70, 56, 0.18);
   color: #fffaf4;
   font: 600 16px "Fredoka", var(--font-display);

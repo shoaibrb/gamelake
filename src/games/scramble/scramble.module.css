@@ -421,11 +421,11 @@
   margin: 0 0 2px;
   padding: 0;
   background: none;
-  color: #8a7a40;
+  color: #6e6133;
   font: 700 10px var(--font-sans);
 }
 .fridge .count {
-  color: #8a7a40;
+  color: #6e6133;
 }
 .fridge .dot {
   background: rgba(255, 255, 255, 0.6);

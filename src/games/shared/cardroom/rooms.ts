@@ -197,7 +197,7 @@ export const ROOMS: Record<RoomId, { felt: [string, string]; tune?: TableSpec; t
   },
   dominoes: {
     felt: ["#a8723e", "#5a3a1c"],
-    theme: { bar: ["#206c6b", "#18585c"], line: "#ff7a59", ink: "#f7f0dc", muted: "#cfe6e2", card: ["#2a8a8c", "#1a5e62"], serif: '"Baloo 2", system-ui, sans-serif', font: "/fonts/boardroom.css" },
+    theme: { bar: ["#206c6b", "#18585c"], line: "#ff7a59", ink: "#f7f0dc", muted: "#cfe6e2", card: ["#206c6b", "#1a5e62"], serif: '"Baloo 2", system-ui, sans-serif', font: "/fonts/boardroom.css" },
     tune: { key: 50, prog: [[0, "maj"], [5, "maj"], [7, "7"], [0, "maj"]], bpm: 104, meter: 4, comp: "guitar", pat: "strum", bass: "habanera", groove: "bossa", lead: "trumpet", scale: MAJOR, seed: 347, busy: 0.5, gain: 1.65 },
   },
   mancala: {

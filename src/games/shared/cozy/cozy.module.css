@@ -398,7 +398,8 @@
 }
 .diff[data-on] small {
   color: inherit;
-  opacity: 0.8;
+  /* full strength: at 0.8 the caption on a selected tile fell under 4.5:1 (contrast audit, 26 Nov 2026) */
+  opacity: 1;
 }
 .card {
   display: flex;
