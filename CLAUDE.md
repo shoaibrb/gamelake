@@ -2916,7 +2916,7 @@ FAQ additions (23 Nov 2026) follow each market's Ahrefs Questions report (Browse
 `faq_ahrefs.py`, the other 11 languages in `faq_i18n_a.py` / `faq_i18n_b.py`, spliced by `apply_i18n.py` (skips a question already there).
 Every bottom sheet closes with a swipe down: `useSwipeDown(ref, onClose)` (`src/lib/useSwipeDown.ts`); new sheets use it too.
 Horizontal rows never show a scrollbar (`scrollbar-width: none`).
-Shoaib's picks of 13–14 Nov (keep them): above the games home shows only the friend-code box (`JoinWithCode`; the Today strip
+Shoaib's picks of 13–14 Nov (keep them): above the games home shows only the friend-code box (`JoinWithCode`; hidden while only "Same device" is picked, 26 Nov 2026, so the games sit at the top; the Today strip
 lives under the title on My games); game cards fill their grid cell (`.card { height: 100% }`) so rows are even; the filter
 sidebar is sticky 16 px under the header and scrolls on its own when taller than the screen (`overscroll-behavior: contain`,
 thin scrollbar; `.layout` / `.side` in `home.module.css`); home has the same 32 px top gap (`--page-top`) as other pages;

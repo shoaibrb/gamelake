@@ -291,7 +291,8 @@ export function HomeBrowser({
       </aside>
 
       <div className={h.mainCol}>
-        {top}
+        {/* the friend-code box is for online tables: with only "Same device" picked it goes, so the games sit at the top */}
+        {!(f.local && !f.online) && top}
         {!filtered && spotlight}
 
         {/* phones: the filter button, what's on, and the categories in one row that swipes sideways */}
