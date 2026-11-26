@@ -1465,6 +1465,17 @@ cards). Mockup canvas https://claude.ai/artifact/Eyo92XhKjEQQN8GXDeZ3iG (PuddleG
   screen's edges. Animals wander round their own spot (`wander` in creatures.ts), never orbit the lake's middle. A toon
   restyle was tried and turned down ("too shakey"): keep the realistic look. The upgrade row scrolls sideways (wheel too,
   faded edges `data-l`/`data-r`) and ends before the Storm button.
+- New valley (26 Nov 2026, Shoaib picked it over an ending card or more stages): once the water reaches the sea (`canNewValley`,
+  600 m) a card offers a new valley (also a pulsing button under the stage ladder): `newValley` keeps the valley book (finds and
+  their bonus), the widest lake and the time played, adds `SEA_BONUS` +50% rain for good per sea (`State.seas`, `seaMult` in
+  baseRate and tapValue) and starts over from a puddle. Sim (`SEAS=n FOUND=22 npx tsx sim.ts 4 8`): sea in ~6¼ h, then 3¾, 2¾, …
+  1½ h by the fifth valley. The bonus shows on the ladder (computers) or in the drops-a-second pill (phones).
+- The valley follows the account (26 Nov 2026, Shoaib: "on PC I'm at lake, on phone in puddle"): `src/lib/cloudSave.ts` keeps a
+  game's save on a signed-in account (D1 `game_saves`, API `save` GET/PUT, games in `SAVE_GAMES`, ≤ 6 KB, one write per 10 s at
+  most, accounts only, deleted with the account; privacy page says so in 12 languages). Puddle pushes at most once a minute and
+  when hidden (`flushCloud`, keepalive), and on load keeps whichever copy is further (`further`: the later Start over / New
+  valley (`State.born`), then more seas, then more water). Other games can use the same helper (add the id to `SAVE_GAMES`).
+  Test `/home/claude/tests/puddle/sea.py` (pages dev 8790 with D1: account, sea card, new valley, the phone takes the valley).
 - Cover = a crop of the real Blender render. Guide how-to-play-puddle-to-sea (en), page guides in 12 (`/home/claude/tools/puddle/guides.py`).
 
 ## Guides for Stop!, Color by Number, Color Lines (23 Nov 2026)

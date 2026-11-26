@@ -16,6 +16,8 @@ import { cozyEnd, useCozy, ICONS } from "../shared/cozy/Cozy";
 import cz from "../shared/cozy/cozy.module.css";
 import type { Mood } from "../shared/Mascot";
 import { loadProfile, recordGame, noteTeach, type Profile } from "../shared/profile";
+import { loadCloud, saveCloud, flushCloud } from "@/lib/cloudSave";
+import { ACCOUNT_EVENT } from "@/lib/account";
 import { useLoadProgress } from "../shared/loadProgress";
 import { tierFor, saveTier } from "../shared/gpuTier";
 import { No3d } from "../shared/No3d";
@@ -23,7 +25,7 @@ import { addFontCss } from "../shared/fontLink";
 import { unlock, haptic } from "../shared/sfx";
 import {
   SOURCES, SIGHTS, FINDS, STAGE_AT, STORM_S, advise, buyCloud, buySight, buySource, cloudCost, costOf, fmt, fmtWidth, newState,
-  offline, rate, sanitize, stage, step, storm, tap, tapValue, width, baseRate, type Advice, type FindDef, type SightId, type SourceId, type State,
+  offline, rate, sanitize, newValley, canNewValley, seaMult, SEA_BONUS, stage, step, storm, tap, tapValue, width, baseRate, type Advice, type FindDef, type SightId, type SourceId, type State,
 } from "./engine";
 import { puddleSfx as sfx } from "./audio";
 import { EmoteBubble, OnlineOverlay, RaceCountdown, RaceStrip, useRaceClock, useOnlineClose } from "../shared/Online";
@@ -57,12 +59,21 @@ function load(): { st: State; at: number } | null {
   }
 }
 function save(st: State) {
+  const data = { s: st, at: Date.now() };
   try {
-    localStorage.setItem(SAVE, JSON.stringify({ s: st, at: Date.now() }));
+    localStorage.setItem(SAVE, JSON.stringify(data));
   } catch {
     /* storage full or blocked */
   }
+  // a signed-in player's valley follows them to their other devices (src/lib/cloudSave.ts)
+  saveCloud(SAVE_GAME, data);
 }
+const SAVE_GAME = "puddle";
+/** which of two valleys to keep across devices: the later Start over / New valley, then more seas reached, then more water */
+const further = (a: State, b: State) => (a.born !== b.born ? a.born > b.born : a.seas !== b.seas ? a.seas > b.seas : a.total > b.total);
+
+/** a rain multiplier in the page's language: 1.5, 1,5, 2 */
+const fmtMult = (m: number, locale: Locale) => new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(m);
 
 // ------------------------------------------------------------------------------------------------ icons
 const I = (d: ReactNode, size = 40) => (
@@ -151,6 +162,7 @@ export function Puddle({ locale }: { locale: Locale }) {
   const [away, setAway] = useState<number | null>(null);
   const [hint, setHint] = useState<Advice | null>(null);
   const [sure, setSure] = useState(false);
+  const [seaCard, setSeaCard] = useState(false);
   const [cloudAt, setCloudAt] = useState<{ x: number; y: number; r: number } | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [mood, setMood] = useState<Mood>("idle");
@@ -275,8 +287,31 @@ export function Puddle({ locale }: { locale: Locale }) {
         if (queued.current) begin();
       })
       .catch(() => !cancelled && setFailed(true));
+    // the account's copy (another device may be further along): take whichever valley is further, keep both in step
+    const sync = () =>
+      loadCloud<{ s?: unknown; at?: number }>(SAVE_GAME).then((cloud) => {
+        if (cancelled || raceRef.current) return;
+        const theirs = cloud?.s ? sanitize(cloud.s, st.current.seed) : null;
+        if (theirs && further(theirs, st.current)) {
+          st.current = theirs;
+          try {
+            localStorage.setItem(SAVE, JSON.stringify({ s: theirs, at: typeof cloud?.at === "number" ? cloud.at : Date.now() }));
+          } catch {
+            /* storage full or blocked */
+          }
+          lastStage.current = stage(theirs);
+          setHasSave(theirs.total > 0);
+          valley.current?.setWidth(width(theirs), true);
+          valley.current?.setSights(theirs.sights);
+          valley.current?.setFinds(theirs.found);
+          valley.current?.setRain(baseRate(theirs));
+        } else if (st.current.total > 0) saveCloud(SAVE_GAME, { s: st.current, at: Date.now() });
+      });
+    void sync();
+    addEventListener(ACCOUNT_EVENT, sync);
     return () => {
       cancelled = true;
+      removeEventListener(ACCOUNT_EVENT, sync);
       made?.dispose();
       valley.current = null;
     };
@@ -324,6 +359,8 @@ export function Puddle({ locale }: { locale: Locale }) {
         setMood("win");
         setQuip(fill(t.grew, { stage: t.stages[sg].toLowerCase() }));
         record();
+        // the sea: offer a new valley (the card waits a moment so the stage toast is seen first)
+        if (sg === 4) setTimeout(() => setSeaCard(true), 1800);
       }
       if (now - lastSave > 5000) {
         lastSave = now;
@@ -333,7 +370,11 @@ export function Puddle({ locale }: { locale: Locale }) {
       if (c) setCloudAt(c);
       setTick((k) => (k + 1) % 1e9);
     }, 100);
-    const hide = () => document.hidden && !raceRef.current && save(st.current);
+    const hide = () => {
+      if (!document.hidden || raceRef.current) return;
+      save(st.current);
+      flushCloud(SAVE_GAME);
+    };
     document.addEventListener("visibilitychange", hide);
     addEventListener("pagehide", hide);
     return () => {
@@ -489,6 +530,7 @@ export function Puddle({ locale }: { locale: Locale }) {
   };
   const startOver = () => {
     st.current = newState((Math.random() * 2 ** 31) >>> 0);
+    st.current.born = Date.now();
     lastStage.current = 0;
     save(st.current);
     valley.current?.setWidth(width(st.current), true);
@@ -497,6 +539,23 @@ export function Puddle({ locale }: { locale: Locale }) {
     setHasSave(false);
     setPhase("play");
     setMenuOver(false);
+  };
+
+  // a new valley after the sea: the book and the record stay, +SEA_BONUS rain for good, the water starts over
+  const startValley = () => {
+    const n = newValley(st.current, (Math.random() * 2 ** 31) >>> 0);
+    if (n === st.current) return;
+    n.born = Date.now();
+    st.current = n;
+    lastStage.current = 0;
+    save(n);
+    valley.current?.setWidth(width(n), true);
+    valley.current?.setSights([]);
+    setSeaCard(false);
+    setMenuOver(false);
+    sfx.grow();
+    setMood("win");
+    setQuip(fill(t.valleyN, { n: n.seas + 1 }));
   };
 
   // ---- buying
@@ -663,7 +722,10 @@ export function Puddle({ locale }: { locale: Locale }) {
                 </svg>
                 <span className={s.big}>{fmt(g.drops)}</span>
               </div>
-              <div className={s.rate}>{fill(t.perSec, { n: fmt(rate(g)) })}</div>
+              <div className={s.rate}>
+                {fill(t.perSec, { n: fmt(rate(g)) })}
+                {g.seas > 0 && <span className={s.rateBonus}> · {fill(t.rainBonus, { m: fmtMult(seaMult(g), locale) })}</span>}
+              </div>
               {race && (
                 <div className={s.raceBox}>
                   <RaceStrip table={table} locale={locale} />
@@ -706,6 +768,20 @@ export function Puddle({ locale }: { locale: Locale }) {
                   </span>
                 </div>
               ))}
+              {(g.seas > 0 || canNewValley(g)) && (
+                <div className={s.valleyBox}>
+                  {g.seas > 0 && (
+                    <span className={s.valleyTag}>
+                      {fill(t.valleyN, { n: g.seas + 1 })} · {fill(t.rainBonus, { m: fmtMult(seaMult(g), locale) })}
+                    </span>
+                  )}
+                  {canNewValley(g) && (
+                    <button type="button" className={s.valleyBtn} onClick={() => setSeaCard(true)}>
+                      {t.newValley}
+                    </button>
+                  )}
+                </div>
+              )}
               <div className={s.zoom}>
                 <button type="button" className={`${s.rb} ${s.paper} ${s.small}`} aria-label={t.zoomIn} title={t.zoomIn} onClick={() => valley.current?.zoom(0.8)}>
                   <svg width="20" height="20" viewBox="0 0 24 24" stroke={INK} strokeWidth="3.4" strokeLinecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
@@ -860,6 +936,7 @@ export function Puddle({ locale }: { locale: Locale }) {
               <p className={s.sub}>{t.tagline}</p>
               {(hasSave || phase === "play") && (
                 <div className={s.saveLine}>
+                  {g.seas > 0 && <>{fill(t.valleyN, { n: g.seas + 1 })} · </>}
                   <b>{t.stages[sg]}</b> · {fmtWidth(w)} {t.across} · {fmt(g.drops)} {t.drops}
                 </div>
               )}
@@ -895,6 +972,26 @@ export function Puddle({ locale }: { locale: Locale }) {
                   </div>
                 </div>
               )}
+            </div>
+          </div>
+        )}
+        {seaCard && canNewValley(g) && !showCard && (
+          <div className={s.cardWrap} onClick={() => setSeaCard(false)}>
+            <div className={`${s.card} ${s.seaCard}`} role="dialog" aria-label={t.seaTitle} onClick={(e) => e.stopPropagation()}>
+              <svg className={s.seaArt} width="96" height="60" viewBox="0 0 96 60" aria-hidden="true">
+                <circle cx="70" cy="22" r="12" fill="#ffd23f" stroke={INK} strokeWidth="3" />
+                <path d="M3 34c8-6 14-6 22 0s14 6 22 0 14-6 22 0 14 6 24 0v23H3z" fill="#1d8fbf" stroke={INK} strokeWidth="3" strokeLinejoin="round" />
+                <path d="M10 46c6-4 10-4 16 0M40 48c6-4 10-4 16 0M68 45c6-4 10-4 16 0" stroke="#bff3ff" strokeWidth="2.6" fill="none" strokeLinecap="round" />
+              </svg>
+              <h2 className={s.title}>{t.seaTitle}</h2>
+              <p className={s.seaBody}>{t.seaBody}</p>
+              <p className={s.seaNext}>{fill(t.seaNext, { m: fmtMult(1 + (g.seas + 1) * SEA_BONUS, locale) })}</p>
+              <button type="button" className={s.play} onClick={startValley}>
+                {t.newValley}
+              </button>
+              <button type="button" className={s.link} onClick={() => setSeaCard(false)}>
+                {t.keepGrowing}
+              </button>
             </div>
           </div>
         )}

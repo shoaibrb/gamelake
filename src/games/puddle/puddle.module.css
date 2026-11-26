@@ -967,3 +967,69 @@
   min-height: 0;
   border-radius: 0;
 }
+
+/* New valley after the sea: the bonus tag and the button under the stage ladder, and the sea card */
+.valleyBox {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 4px 0 8px;
+  pointer-events: auto;
+}
+.valleyTag {
+  font-family: "Lilita One", system-ui, sans-serif;
+  font-size: 13px;
+  color: #fff;
+  background: rgba(13, 52, 55, 0.72);
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+.valleyBtn {
+  font-family: "Lilita One", system-ui, sans-serif;
+  font-size: 15px;
+  color: var(--ink);
+  background: #ffd23f;
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  padding: 5px 14px;
+  box-shadow: 0 3px 0 var(--ink);
+  cursor: pointer;
+  animation: valleyPulse 2.4s ease-in-out infinite;
+}
+@keyframes valleyPulse {
+  50% { transform: scale(1.06); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .valleyBtn { animation: none; }
+}
+.seaCard {
+  text-align: center;
+}
+.seaArt {
+  display: block;
+  margin: 0 auto 6px;
+}
+.seaBody {
+  margin: 6px 0 4px;
+  line-height: 1.45;
+}
+.seaNext {
+  margin: 0 0 14px;
+  font-family: "Lilita One", system-ui, sans-serif;
+  font-size: 18px;
+  color: #1d6f96;
+}
+/* phones: the ladder is icons only, so the sea bonus rides in the drops-a-second pill instead */
+.rateBonus {
+  display: none;
+}
+@media (max-width: 640px) {
+  .valleyTag {
+    display: none;
+  }
+  .rateBonus {
+    display: inline;
+    color: #ffd23f;
+  }
+}

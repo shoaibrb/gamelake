@@ -102,12 +102,16 @@ export type State = {
   stormLeft: number; // seconds
   t: number; // seconds played
   best: number; // widest lake (m)
+  /** seas reached in earlier valleys: each one is +SEA_BONUS rain for good (newValley) */
+  seas: number;
+  /** when the player last chose Start over / New valley (ms, 0 = the first valley): a later restart wins across devices */
+  born: number;
 };
 
 export function newState(seed: number): State {
   const lv = {} as Record<SourceId, number>;
   for (const s of SOURCES) lv[s.id] = 0;
-  return { v: 1, seed: seed >>> 0, drops: 0, total: 0, taps: 0, cloud: 0, lv, sights: [], found: [], nextFind: 12, charge: 0, stormLeft: 0, t: 0, best: 0.6 };
+  return { v: 1, seed: seed >>> 0, drops: 0, total: 0, taps: 0, cloud: 0, lv, sights: [], found: [], nextFind: 12, charge: 0, stormLeft: 0, t: 0, best: 0.6, seas: 0, born: 0 };
 }
 
 // small deterministic hash
@@ -121,16 +125,30 @@ export const costOf = (s: SourceDef, lv: number) => Math.ceil(s.cost * Math.pow(
 export const cloudCost = (lv: number) => Math.ceil(CLOUD_COST * Math.pow(CLOUD_GROWTH, lv));
 export function sightMult(st: State): number { let m = 1; for (const id of st.sights) m *= SIGHTS.find((s) => s.id === id)!.mult; return m; }
 export const findMult = (st: State) => 1 + st.found.length * FIND_BONUS;
+/** +50% rain for good for every sea reached in an earlier valley */
+export const SEA_BONUS = 0.5;
+export const seaMult = (st: State) => 1 + st.seas * SEA_BONUS;
+/** the sea is reached: the player may start a new valley */
+export const canNewValley = (st: State) => width(st) >= STAGE_AT[4];
+/** Start again from a puddle after reaching the sea: the valley book (and its bonus), the widest lake and the time
+ *  played stay, every sea reached adds SEA_BONUS rain for good, the rest starts over. Same rules for everyone. */
+export function newValley(st: State, seed: number): State {
+  if (!canNewValley(st)) return st;
+  const n = newState(seed);
+  n.found = st.found.slice(); n.best = st.best; n.t = st.t; n.seas = st.seas + 1;
+  n.nextFind = 12;
+  return n;
+}
 export const stormMult = (st: State) => (st.stormLeft > 0 ? STORM_MULT : 1);
 
 /** drops a second from sources and the cloud, without the storm */
 export function baseRate(st: State): number {
   let r = st.cloud * 0.15;
   for (const s of SOURCES) r += st.lv[s.id] * s.rate;
-  return r * sightMult(st) * findMult(st);
+  return r * sightMult(st) * findMult(st) * seaMult(st);
 }
 export const rate = (st: State) => baseRate(st) * stormMult(st);
-export const tapValue = (st: State) => (tapBase(st.cloud) * sightMult(st) * findMult(st) + baseRate(st) * TAP_SHARE) * stormMult(st);
+export const tapValue = (st: State) => (tapBase(st.cloud) * sightMult(st) * findMult(st) * seaMult(st) + baseRate(st) * TAP_SHARE) * stormMult(st);
 export const width = (st: State) => widthOf(st.total);
 export const stage = (st: State) => stageOf(width(st));
 
@@ -210,7 +228,7 @@ export function offline(st: State, away: number): number {
 export type Advice = { kind: "source"; id: SourceId } | { kind: "sight"; id: SightId } | { kind: "cloud" } | { kind: "tap" } | { kind: "storm" };
 export function advise(st: State): Advice {
   if (st.charge >= 1 && st.stormLeft <= 0) return { kind: "storm" };
-  const r = Math.max(0.01, baseRate(st)), mult = sightMult(st) * findMult(st);
+  const r = Math.max(0.01, baseRate(st)), mult = sightMult(st) * findMult(st) * seaMult(st);
   let best: Advice = { kind: "tap" }, bestScore = Infinity;
   const consider = (a: Advice, cost: number, gainPerS: number) => {
     if (gainPerS <= 0) return;
@@ -252,5 +270,6 @@ export function sanitize(raw: unknown, seed: number): State {
   st.nextFind = Math.max(st.taps + 1, Math.floor(num(r.nextFind, 12)));
   st.charge = Math.min(1, num(r.charge)); st.stormLeft = Math.min(STORM_S, num(r.stormLeft));
   st.t = num(r.t); st.best = Math.max(num(r.best, 0.6), widthOf(st.total));
+  st.seas = Math.min(99, Math.floor(num(r.seas))); st.born = num(r.born);
   return st;
 }

@@ -145,6 +145,14 @@ const SCHEMA = [
     PRIMARY KEY (user_id, week)
   )`,
   `CREATE INDEX IF NOT EXISTS xp_weeks_week ON xp_weeks(week)`,
+  // A game's own save for a signed-in account, so progress follows the player between devices (src/lib/cloudSave.ts).
+  `CREATE TABLE IF NOT EXISTS game_saves (
+    user_id TEXT NOT NULL,
+    game TEXT NOT NULL,
+    data TEXT NOT NULL,
+    at INTEGER NOT NULL,
+    PRIMARY KEY (user_id, game)
+  )`,
   // Anonymous daily counters: no user, no IP, nothing personal.
   `CREATE TABLE IF NOT EXISTS counters (
     day TEXT NOT NULL,
@@ -536,6 +544,7 @@ function deleteUserRows(db: D1Database, id: string) {
     db.prepare("DELETE FROM scores WHERE user_id = ?").bind(id),
     db.prepare("DELETE FROM sessions WHERE user_id = ?").bind(id),
     db.prepare("DELETE FROM xp_weeks WHERE user_id = ?").bind(id),
+    db.prepare("DELETE FROM game_saves WHERE user_id = ?").bind(id),
     db.prepare("DELETE FROM staff WHERE user_id = ?").bind(id),
     db.prepare("DELETE FROM pass_resets WHERE user_id = ?").bind(id),
     db.prepare("DELETE FROM admin_log WHERE user_id = ?").bind(id),
@@ -556,6 +565,11 @@ const publicUser = (u: User) => ({
   hat: u.hat,
   level: u.level,
 });
+
+/** Games whose own save follows the account (src/lib/cloudSave.ts), the largest save kept and the shortest gap between writes. */
+const SAVE_GAMES = new Set(["puddle"]);
+const SAVE_MAX = 6000;
+const SAVE_GAP_S = 10;
 
 /** XP never shrinks and badges / owner gifts (`ach`) are never lost when a device saves an older profile. */
 function keepGrown(incoming: unknown, storedText: string | null, storedXp: number) {
@@ -1391,6 +1405,32 @@ async function handle(ctx: EventContext<Env, string, unknown>, db: D1Database, u
         .bind(await sha256(token))
         .run();
       return json({ ok: true }, 200, clearAdminCookie);
+    }
+
+    // a game's save for this account (accounts only: a guest is one device anyway). One row per game, at most one
+    // write every SAVE_GAP_S: the UPDATE only lands when the stored copy is older, so no separate rate-limit write.
+    if (path === "save" && (method === "GET" || method === "PUT")) {
+      if (!user.username) return fail(403, "needs_account");
+      if (method === "GET") {
+        const game = url.searchParams.get("g") ?? "";
+        if (!SAVE_GAMES.has(game)) return fail(400, "bad_game");
+        const row = await db.prepare("SELECT data, at FROM game_saves WHERE user_id = ? AND game = ?").bind(user.id, game).first<{ data: string; at: number }>();
+        return json({ data: row ? JSON.parse(row.data) : null, at: row?.at ?? null });
+      }
+      const b = await body<{ g?: unknown; data?: unknown }>(req);
+      const game = typeof b.g === "string" ? b.g : "";
+      if (!SAVE_GAMES.has(game) || !b.data || typeof b.data !== "object") return fail(400, "bad_save");
+      const text = JSON.stringify(b.data);
+      if (text.length > SAVE_MAX) return fail(400, "too_big");
+      const t = now();
+      await db
+        .prepare(
+          `INSERT INTO game_saves (user_id, game, data, at) VALUES (?, ?, ?, ?)
+           ON CONFLICT (user_id, game) DO UPDATE SET data = excluded.data, at = excluded.at WHERE game_saves.at <= ?`,
+        )
+        .bind(user.id, game, text, t, t - SAVE_GAP_S)
+        .run();
+      return json({ ok: true, at: t });
     }
 
     if (path === "profile" && method === "PUT") {
