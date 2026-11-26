@@ -101,6 +101,39 @@
   gap: 8px;
   margin: 4px 0 2px;
 }
+.worlds {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 2px;
+}
+.world {
+  min-width: 40px;
+  height: 30px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 0 0 1px rgba(120, 205, 255, 0.22);
+  color: #eaf6ff;
+  font: inherit;
+  font-family: var(--font-display);
+  font-size: 15px;
+  cursor: pointer;
+}
+.world[data-on] {
+  background: #4fd1ff;
+  color: #071425;
+  box-shadow: 0 0 14px rgba(79, 209, 255, 0.45);
+}
+.world:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+.world:focus-visible {
+  outline: 3px solid #4fd1ff;
+  outline-offset: 2px;
+}
 .lvl {
   position: relative;
   display: grid;

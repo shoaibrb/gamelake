@@ -1377,16 +1377,22 @@ crop of the angled render.
   orbs on fixed time-only patterns (`line`, `loop`, `orbit`, whole-step cycles; fair play), player square `HALF` 0.27 at `SPEED` 3 t/s,
   8 ways (diagonals not faster), a fail sends you to the last pad reached and drops the coins carried since (kept = taken to a pad),
   ghost cubes (`marks`) where you failed; `step(s, bits, pad)`; `replay`; `starsOf` 3/2/1 by fails (0 / ≤3 / more).
-- `levels.ts`: 10 levels (World 1 · Patrol + wheels/rings/loops). Every level must pass the solver bot (BFS over position, time in the
-  cycle and coins, inputs held 6 steps, orbs widened by 0.08: `tools/hardest/check.ts`, outside the repo); its runs are `ghosts.json`
-  (Teach me = Hops' ghost runs the level beside you, practice). Re-run it after any engine or level change.
+- `levels.ts`: 40 levels, 10 a world (`PER_WORLD`; names in strings `worlds`): 1 Patrol (lanes), 2 Clockwork (arms, wheels,
+  spirals, rings), 3 Labyrinth (walls via `carve`, corridors, guards), 4 Storm (faster, mixed). Helpers `col`, `row`, `go`, `arm`,
+  `ring`, `loop`, `wheel`, `spiral`, `carve`. Keep orb cycles to round numbers (0.5 s steps): the level's period is their LCM and the
+  checkers slow down with it. Checks (outside the repo; re-run after any engine or level change):
+  `tools/hardest/lint.ts` (no orb ever touches a start/checkpoint/finish tile, coins on floor: must say "lint ok"),
+  `tools/hardest/human.ts [id]` ("regular player": plans with inputs held 200 ms and only accepts paths that stay clear even when the
+  whole level runs ±T steps early or late; prints each level's timing window; 26 Nov 2026 all 40 cleared at ±133 ms, the most it
+  tries). `GHOST=<file> T=4,3,2` writes the runs as JSON lines: merged into `ghosts.json` (Teach me = Hops' ghost, practice).
+  `check.ts` (older, frame-exact BFS) is no longer the gate.
 - `draw.ts`: one canvas fills the frame, walls run to every edge, cyan lips where floor meets wall, rails faint; upright screens turn
   the level (start at the bottom, `toLevelBits` maps keys/drags). `Hardest.tsx`: Cozy frame, level picker on the start card, drag
   anywhere on touch (a ring shows the pull), arrows/WASD, R restarts; save `gl-hardest` {open, best per level, fails}; board
   `hardest-stars` = stars over all levels (boardModes `stars`). Own sounds `audio.ts`, no music. Test hook (`__GL_TEST__`):
   `__hg.auto()` plays the solver's run. Test `/home/claude/tests/hardest/play.py pc|ph` (out/ on 8791).
-- Not built yet: online Challenge (same level, fewest fails/time), Daily, worlds 2–4 (40 levels planned), page guides in the other 11
-  languages, SEO.
+  The start card has world tabs (1–4, a world opens with its first level) over that world's 10 levels.
+- Not built yet: online Challenge (same level, fewest fails/time), Daily, page guides in the other 11 languages, SEO.
 
 ## Guides for Stop!, Color by Number, Color Lines (23 Nov 2026)
 Shoaib set the 900 rule aside for these ("disregard the 900 rule for now, get all ready"): every game's how-to-play guide is in all 12

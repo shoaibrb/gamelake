@@ -392,7 +392,7 @@ const en: GuideSet = {
       faq: [
         ["Is the game really fair?", "Yes. The orbs move on fixed patterns that depend only on time, never on where you are. Every level was cleared by our solver bot with a wider berth round the orbs than you need, so each one can be beaten by skill alone."],
         ["Do fails cost anything?", "No. Fails are counted, not punished. Clearing a level with no fails earns three stars, with up to three fails two stars, and otherwise one."],
-        ["How many levels are there?", "Ten levels are open in this playtest, from single lanes of orbs to spinning wheels and rings. More worlds are on the way."],
+        ["How many levels are there?", "Forty levels in four worlds of ten: Patrol (lanes of orbs), Clockwork (wheels, spirals and rings), Labyrinth (walls, corridors and guards) and Storm (faster and busier, everything at once). Clearing a level opens the next."],
         ["Can I play it on my phone?", "Yes. Hold your phone upright and the level turns so the start is at the bottom; drag anywhere on the screen to steer."],
         ["What is the leaderboard?", "The board counts your stars over every level you have cleared, so fewer fails on more levels climbs it."],
       ],

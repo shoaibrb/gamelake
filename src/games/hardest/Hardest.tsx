@@ -17,7 +17,7 @@ import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
 import { unlock } from "../shared/sfx";
 import { FAIL_STEPS, HZ, buildLevel, coinsTaken, newState, starsOf, step, type Level, type State } from "./engine";
-import { LEVELS } from "./levels";
+import { LEVELS, PER_WORLD } from "./levels";
 import { layout, loadSprites, paintFrame, paintStatic, toLevelBits, type Layout, type Sprites } from "./draw";
 import { hgSfx } from "./audio";
 import { hardestStrings } from "./strings";
@@ -207,7 +207,7 @@ export function Hardest({ locale }: { locale: Locale }) {
       () =>
         setEnd({
           result: "won",
-          title: last ? t.allClear : t.cleared,
+          title: (li + 1) % PER_WORLD === 0 ? t.allClear : t.cleared,
           body: t.endBody(fails),
           stars,
           cells: [
@@ -423,19 +423,40 @@ export function Hardest({ locale }: { locale: Locale }) {
     say("think", t.teach);
   };
 
-  const endSkin = useMemo(() => cozyEnd({ kicker: `${t.world} · ${t.level} ${li + 1}` }), [t, li]);
+  const endSkin = useMemo(() => cozyEnd({ kicker: `${t.worlds[Math.floor(li / PER_WORLD)]} · ${t.level} ${li + 1}` }), [t, li]);
   const lv = BUILT[li];
 
   const startCard = (pk: PeekProps = {}) => (
     <CozyStart
       {...pk}
       locale={locale}
-      kicker={t.world}
+      kicker={t.worlds[Math.floor(pick / PER_WORLD)]}
       title={t.title}
       blurb={t.help}
       extra={
         <div className={s.levels} role="radiogroup" aria-label={t.pickLevel}>
+          <div className={s.worlds} role="tablist">
+            {t.worlds.map((w, k) => (
+              <button
+                key={k}
+                type="button"
+                role="tab"
+                aria-selected={Math.floor(pick / PER_WORLD) === k}
+                disabled={k * PER_WORLD > save.open}
+                title={k * PER_WORLD > save.open ? t.locked : w}
+                className={s.world}
+                data-on={Math.floor(pick / PER_WORLD) === k || undefined}
+                onClick={() => {
+                  hgSfx.tap();
+                  setPick(Math.min(save.open, k * PER_WORLD + PER_WORLD - 1));
+                }}
+              >
+                {k + 1}
+              </button>
+            ))}
+          </div>
           {LEVELS.map((d, i) => {
+            if (Math.floor(i / PER_WORLD) !== Math.floor(pick / PER_WORLD)) return null;
             const b = save.best[d.id];
             const locked = i > save.open;
             return (
