@@ -3594,3 +3594,16 @@ required and must be a public repository on GitHub, GitLab, Codeberg or Bitbucke
 /api/submissions: owner/name only, stored trimmed to the repo; profiles, .zip/release downloads, other sites refused). The API then opens
 the repo (`repoReachable`, 4 s): 404/410 or a redirect to a sign-in page (private repo) is refused, a timeout or host error goes on to
 review. "What we accept" names the rule (12 locales). Admin › Developers marks older submissions "no source code".
+
+## Couples games: one start card, a table ready (26 Nov 2026)
+Shoaib approved the canvas "Couples games: one start card, invite code ready" (https://claude.ai/artifact/GYBxE6p2DAUNojXxdsW3EM;
+the other games' boards on its page "Other couples games"). `src/games/shared/velvet/PairStart.tsx`: VelvetTitle's `pair` prop puts
+both ways to play on the start card: Two phones (a private table made as the card shows, `table.ready(2, options)`, with the code,
+Copy link and Send invite; crawlers get a "Get a code" button) and Same phone ("Play here" closes the waiting table). Options changed
+while it waits go to the table (`setOptions`); the two-seat table starts by itself when the partner sits, the card says "{name} is
+here!" and `onJoined` switches the game to its online mode. Phones say phone, computers and tablets say device (pointer coarse and
+short side < 600). On phones the options fold into one line with Change (`summary`). A ready table is logged as an invite only once
+its link is copied or shared (`noteInvite`; no gaveup before that). Never pass `pair` while a round is in progress (Menu lays the
+card over it). Done: This or That. Couples games' online card says partner, and Create table = Start (`partnerWords`,
+`onlineWords(locale, game)`, `isPartnerGame` in src/lib/partnerGames.ts; Two Truths and Escape Room stay friend games).
+Test `/home/claude/tests/pair/play.py` (host on a computer, partner on a phone opening /t/<code>: both land in the round).

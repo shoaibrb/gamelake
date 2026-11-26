@@ -1,5 +1,6 @@
 import type { Locale } from "@/lib/i18n";
 import { couplePackNames } from "@/lib/couplePackNames";
+import { isPartnerGame } from "@/lib/partnerGames";
 
 export type OnlineStrings = {
   online: string;
@@ -1884,6 +1885,30 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
 };
 
 /** An option's value in words: the pill text, and a line saying what it means. */
+/** Couples games: the same online card says "partner" instead of "friend", and "Start" instead of "Create table" (Shoaib, 26 Nov
+ * 2026: "Start" translates cleanly everywhere). Read through `onlineWords(locale, game)`. */
+type PartnerKey = "playFriend" | "playFriendBody" | "inviteTitle" | "waitingFriend" | "haveCodeBody" | "codeGone" | "selfJoin" | "createTable";
+export const partnerWords: Record<Locale, Pick<OnlineStrings, PartnerKey>> = {
+  en: { playFriend: "Play with your partner", playFriendBody: "Get a link or code to send them", inviteTitle: "Invite your partner", waitingFriend: "Waiting for your partner…", haveCodeBody: "Type the code your partner gave you", codeGone: "No open table has that code. Ask your partner for a new one.", selfJoin: "You can't play with yourself! This code is for your partner: you're already at this table on another device.", createTable: "Start" },
+  es: { playFriend: "Jugar con tu pareja", playFriendBody: "Recibe un enlace o código para enviárselo", inviteTitle: "Invita a tu pareja", waitingFriend: "Esperando a tu pareja…", haveCodeBody: "Escribe el código que te dio tu pareja", codeGone: "Ninguna mesa abierta tiene ese código. Pídele uno nuevo a tu pareja.", selfJoin: "¡No puedes jugar contigo! Este código es para tu pareja: ya estás en esta mesa en otro dispositivo.", createTable: "Empezar" },
+  pt: { playFriend: "Jogar com seu par", playFriendBody: "Receba um link ou código para mandar", inviteTitle: "Convide seu par", waitingFriend: "Esperando seu par…", haveCodeBody: "Digite o código que seu par te passou", codeGone: "Nenhuma mesa aberta tem esse código. Peça um novo ao seu par.", selfJoin: "Não dá para jogar com você mesmo! Este código é para o seu par: você já está nesta mesa em outro aparelho.", createTable: "Começar" },
+  tr: { playFriend: "Partnerinle oyna", playFriendBody: "Ona göndermek için bir bağlantı veya kod al", inviteTitle: "Partnerini davet et", waitingFriend: "Partnerin bekleniyor…", haveCodeBody: "Partnerinin verdiği kodu yaz", codeGone: "Bu koda sahip açık masa yok. Partnerinden yenisini iste.", selfJoin: "Kendinle oynayamazsın! Bu kod partnerin için: zaten başka bir cihazda bu masadasın.", createTable: "Başla" },
+  fr: { playFriend: "Jouer avec votre moitié", playFriendBody: "Obtenez un lien ou un code à lui envoyer", inviteTitle: "Invitez votre moitié", waitingFriend: "En attente de votre moitié…", haveCodeBody: "Saisissez le code que votre moitié vous a donné", codeGone: "Aucune table ouverte n'a ce code. Demandez-en un nouveau à votre moitié.", selfJoin: "Vous ne pouvez pas jouer contre vous-même ! Ce code est pour votre moitié : vous êtes déjà à cette table sur un autre appareil.", createTable: "Commencer" },
+  de: { playFriend: "Mit deinem Schatz spielen", playFriendBody: "Hol dir einen Link oder Code zum Schicken", inviteTitle: "Lade deinen Schatz ein", waitingFriend: "Warte auf deinen Schatz…", haveCodeBody: "Gib den Code ein, den dir dein Schatz gegeben hat", codeGone: "Kein offener Tisch hat diesen Code. Bitte deinen Schatz um einen neuen.", selfJoin: "Du kannst nicht gegen dich selbst spielen! Dieser Code ist für deinen Schatz: Du sitzt schon auf einem anderen Gerät an diesem Tisch.", createTable: "Starten" },
+  it: { playFriend: "Gioca con il tuo partner", playFriendBody: "Ricevi un link o un codice da mandargli", inviteTitle: "Invita il tuo partner", waitingFriend: "In attesa del tuo partner…", haveCodeBody: "Scrivi il codice che ti ha dato il tuo partner", codeGone: "Nessun tavolo aperto ha quel codice. Chiedine uno nuovo al tuo partner.", selfJoin: "Non puoi giocare con te stesso! Questo codice è per il tuo partner: sei già a questo tavolo su un altro dispositivo.", createTable: "Inizia" },
+  pl: { playFriend: "Zagraj z drugą połówką", playFriendBody: "Dostaniesz link lub kod do wysłania", inviteTitle: "Zaproś drugą połówkę", waitingFriend: "Czekamy na drugą połówkę…", haveCodeBody: "Wpisz kod od drugiej połówki", codeGone: "Żaden otwarty stół nie ma tego kodu. Poproś drugą połówkę o nowy.", selfJoin: "To nie zadziała! Ten kod jest dla drugiej połówki: ten stół jest już otwarty na twoim innym urządzeniu.", createTable: "Zacznij" },
+  nl: { playFriend: "Speel met je partner", playFriendBody: "Krijg een link of code om te sturen", inviteTitle: "Nodig je partner uit", waitingFriend: "Wachten op je partner…", haveCodeBody: "Typ de code die je partner je gaf", codeGone: "Geen open tafel heeft die code. Vraag je partner om een nieuwe.", selfJoin: "Je kunt niet tegen jezelf spelen! Deze code is voor je partner: je zit al aan deze tafel op een ander apparaat.", createTable: "Starten" },
+  sv: { playFriend: "Spela med din partner", playFriendBody: "Få en länk eller kod att skicka", inviteTitle: "Bjud in din partner", waitingFriend: "Väntar på din partner…", haveCodeBody: "Skriv koden du fick av din partner", codeGone: "Inget öppet bord har den koden. Be din partner om en ny.", selfJoin: "Du kan inte spela mot dig själv! Den här koden är till din partner: du sitter redan vid bordet på en annan enhet.", createTable: "Starta" },
+  ja: { playFriend: "パートナーと遊ぶ", playFriendBody: "送るためのリンクかコードを受け取ります", inviteTitle: "パートナーを招待", waitingFriend: "パートナーを待っています…", haveCodeBody: "パートナーからもらったコードを入力してください", codeGone: "そのコードの開いているテーブルはありません。パートナーに新しいコードをもらってください。", selfJoin: "自分とは遊べません。このコードはパートナー用です。別の端末ですでにこのテーブルにいます。", createTable: "スタート" },
+  ko: { playFriend: "파트너와 하기", playFriendBody: "보낼 링크나 코드를 받아요", inviteTitle: "파트너 초대", waitingFriend: "파트너를 기다리는 중…", haveCodeBody: "파트너에게 받은 코드를 입력하세요", codeGone: "그 코드로 열린 테이블이 없어요. 파트너에게 새 코드를 받아 주세요.", selfJoin: "자기 자신과는 할 수 없어요! 이 코드는 파트너용이에요: 이미 다른 기기에서 이 테이블에 있어요.", createTable: "시작" },
+};
+
+/** The online card's words for this game: couples games say partner (src/lib/partnerGames.ts). */
+export function onlineWords(locale: Locale, game: string): OnlineStrings {
+  const t = onlineStrings[locale];
+  return isPartnerGame(game) ? { ...t, ...partnerWords[locale] } : t;
+}
+
 export function optionText(t: OnlineStrings, key: string, value: string): { pill: string; about: string } {
   if (key === "tc") {
     const [m, i] = value.split("+").map(Number);

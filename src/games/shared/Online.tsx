@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import ms from "../minesweeper/minesweeper.module.css";
-import { fmtTime, onlineStrings, optionLabel, optionText, type OnlineStrings } from "./onlineStrings";
+import { fmtTime, onlineStrings, onlineWords, optionLabel, optionText, type OnlineStrings } from "./onlineStrings";
 import {
   cleanCode,
   defaultOptions,
@@ -186,7 +186,7 @@ export function OnlineOverlay({
   /** The game's own heading for the first screen. */
   heading?: string;
 }) {
-  const t = onlineStrings[locale];
+  const t = onlineWords(locale, game);
   const meta = metaOf(game);
   const [copied, setCopied] = useState<"link" | "code" | null>(null);
   const [picking, setPicking] = useState(false);

@@ -934,3 +934,212 @@
 .a_jar .endCard .endStars svg[data-on] {
   color: #a8576a;
 }
+
+/* ---------- both ways to play, a table ready (PairStart.tsx) ---------- */
+.pair {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pairGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+@container (min-width: 760px) {
+  .pairGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  /* computers: Same phone left, Two phones right (the approved card) */
+  .pairSame {
+    order: -1;
+  }
+}
+.pairTile {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border-radius: calc(var(--v-radius) * 0.75);
+  border: 1.5px solid var(--v-choice-edge);
+  background: var(--v-choice);
+  color: var(--v-panel-ink);
+  min-width: 0;
+}
+.pairTwo {
+  border: 2px solid var(--v-accent);
+  background: color-mix(in srgb, var(--v-accent) 7%, var(--v-choice));
+}
+.pairTwo[data-joined] {
+  border-color: #2fb37a;
+}
+.pairHead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.pairHead svg {
+  width: 26px;
+  height: 26px;
+  flex: none;
+  fill: none;
+  stroke: var(--v-accent);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pairHead b {
+  flex: 1;
+  font-size: 1.08rem;
+  font-weight: 800;
+}
+.pairReady {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.pairReady i,
+.pairWait i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #2fb37a;
+  flex: none;
+}
+.pairWait i {
+  background: var(--v-accent);
+  animation: pairPulse 1.6s ease-in-out infinite;
+}
+@keyframes pairPulse {
+  50% {
+    opacity: 0.3;
+  }
+}
+.pairSub,
+.pairWait {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--v-panel-soft);
+}
+.pairWait {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.78rem;
+}
+.pairArrived {
+  margin: 6px 0;
+  font-size: 1.3rem;
+  font-weight: 800;
+  text-align: center;
+}
+.pairCode {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 8px 7px 12px;
+  border-radius: 10px;
+  border: 1.5px dashed var(--v-accent);
+  background: color-mix(in srgb, var(--v-panel-ink) 4%, transparent);
+}
+.pairCode span {
+  flex: 1;
+  font: 800 1.45rem/1 var(--font-sans, Figtree, system-ui, sans-serif);
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+.pairCopy {
+  appearance: none;
+  cursor: pointer;
+  flex: none;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid var(--v-choice-edge);
+  background: transparent;
+  color: var(--v-panel-ink);
+  font: 700 0.8rem var(--font-sans, Figtree, system-ui, sans-serif);
+}
+.pairTile .go,
+.pairTile .ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 16px;
+}
+.pairTile .go {
+  min-height: 50px;
+}
+.pairTile .go svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pairSame .ghost {
+  margin-top: auto;
+  border: 2px solid var(--v-accent);
+  font-weight: 800;
+}
+/* phones: Same phone is one row (text, then its button) */
+@container (max-width: 759px) {
+  .pairSame {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 12px;
+    row-gap: 2px;
+  }
+  .pairSame .pairHead {
+    grid-column: 1;
+  }
+  .pairSame .pairSub {
+    grid-column: 1;
+    font-size: 0.8rem;
+  }
+  .pairSame .ghost {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    margin: 0;
+  }
+}
+/* the options: one line with Change on phones, open on computers */
+.fold {
+  display: none;
+  align-items: center;
+  gap: 10px;
+}
+.fold b {
+  flex: 1;
+  font-size: 0.95rem;
+}
+.fold .ghost {
+  min-height: 38px;
+}
+@container (max-width: 759px) {
+  .menu[data-pair] .fold {
+    display: flex;
+  }
+  .pairOpts:not([data-open]) {
+    display: none;
+  }
+}
+.pairOpts {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+@container (min-width: 760px) {
+  .title:has(.menu[data-pair]) {
+    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+  }
+}

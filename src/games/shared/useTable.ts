@@ -284,7 +284,7 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
   );
 
   const sitDown = useCallback(
-    async (path: "match" | "new", size?: number, options?: TableOptions, realOnly = false) => {
+    async (path: "match" | "new", size?: number, options?: TableOptions, realOnly = false, ready = false) => {
       setProblem(null);
       setWaitedOut(false);
       setPhase("searching");
@@ -294,9 +294,10 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
         quick.current = path === "match";
         // a table for one (Escape Room solo) invites nobody
         const alone = path === "new" && soloTable(game, true, options);
-        if (!alone) visitAct(path === "match" ? "quick" : "invite", game, r.code);
+        // a table a start card made ready on its own (PairStart) counts as an invite only once it's sent (`noteInvite`)
+        if (!alone && !ready) visitAct(path === "match" ? "quick" : "invite", game, r.code);
         noteGaveUp();
-        trail.current = { code: r.code, made: path === "new" && !alone ? Date.now() : 0, joining: false, sat: true, seen: 0, opened: false };
+        trail.current = { code: r.code, made: path === "new" && !alone && !ready ? Date.now() : 0, joining: false, sat: true, seen: 0, opened: false };
         connect(r.code);
         if (path === "new" && !alone) {
           const ask = takeRematch(game);
@@ -365,6 +366,15 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
   }, [reset]);
   /** A private table for friends; `size` seats for games that allow more than two, and the host's options. */
   const invite = useCallback((size?: number, options?: TableOptions) => sitDown("new", size, options), [sitDown]);
+  /** A private table made ready before anyone asked (the couples start card): no invite in the log until it's sent. */
+  const ready = useCallback((size?: number, options?: TableOptions) => sitDown("new", size, options, false, true), [sitDown]);
+  /** The ready table's link was copied or shared: now it's an invite. */
+  const noteInvite = useCallback(() => {
+    const tr = trail.current;
+    if (!tr || tr.made) return;
+    tr.made = Date.now();
+    visitAct("invite", game, tr.code);
+  }, [game]);
 
   /**
    * Open a table from an invite link (?table=CODE) or a typed code. Returns false if the code isn't for
@@ -533,6 +543,8 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
     quickMatch,
     room,
     invite,
+    ready,
+    noteInvite,
     join,
     leave: reset,
     send,

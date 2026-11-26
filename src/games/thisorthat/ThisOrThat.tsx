@@ -1,6 +1,5 @@
 "use client";
 
-import { setPlayLink } from "../shared/playLink";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import { GameShell, type EndCard } from "../shared/GameShell";
@@ -459,7 +458,26 @@ export function ThisOrThat({ locale }: { locale: Locale }) {
         play={{ label: t.start, onClick: () => start("daily") }}
       />
     ) : (
-      <VelvetTitle locale={locale} title={gameName("thisorthat", locale)} tagline={t.introSame} steps={VSTEPS.thisorthat[locale]} play={{ label: t.start, onClick: () => start("same") }} alone={modes.some((m) => m.id === "online") ? () => { setPlayLink({ kind: "invite" }); toMode("online"); } : undefined}>
+      <VelvetTitle
+        locale={locale}
+        title={gameName("thisorthat", locale)}
+        tagline={t.introSame}
+        steps={VSTEPS.thisorthat[locale]}
+        play={{ label: t.start, onClick: () => start("same") }}
+        pair={
+          // not over a round in progress (Menu lays this card over it): no new table then
+          !g && modes.some((m) => m.id === "online")
+            ? {
+                table,
+                name: gameName("thisorthat", locale),
+                options: { pack, rounds: String(count) },
+                summary: `${t.packs[pack].name} · ${t.rounds(count)}`,
+                onSame: () => start("same"),
+                onJoined: () => toMode("online"),
+              }
+            : undefined
+        }
+      >
         <VGroup label={t.packTitle}>
           {(["everyday", "date", "travel", "food", "dreams", "mix"] as PackChoice[]).map((p) => (
             <VChoice key={p} on={pack === p} onClick={() => { setPack(p); vel.sfx.pick(); }} title={t.packs[p].name} sub={t.packs[p].eg} />

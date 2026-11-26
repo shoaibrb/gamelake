@@ -342,7 +342,11 @@
    "vsStrings"
   ],
   "src/games/shared/onlineStrings.ts": [
-   "onlineStrings"
+   "onlineStrings",
+   "partnerWords"
+  ],
+  "src/games/shared/velvet/PairStart.tsx": [
+   "P"
   ],
   "src/games/shared/velvet/Velvet.tsx": [
    "T"

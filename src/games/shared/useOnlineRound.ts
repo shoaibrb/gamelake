@@ -5,7 +5,7 @@ import type { Locale } from "@/lib/i18n";
 import type { EndCard } from "./GameShell";
 import type { Mood } from "./Mascot";
 import { vsStrings } from "./gameStrings";
-import { fmtTime, onlineStrings } from "./onlineStrings";
+import { fmtTime, onlineWords } from "./onlineStrings";
 import { wonBy, type TableView } from "./tableProtocol";
 import type { Profile } from "./profile";
 import { haptic, sfx } from "./sfx";
@@ -52,7 +52,7 @@ type EndData = {
 const othersHere = (v: TableView) => v.seats.every((p, i) => i === v.you || (!!p && p.here && !p.bot));
 
 export function useOnlineRound({ table, locale, game, active, profile, setProfile, setEnd, say, fireworks, narrate = true, together = false }: Opts) {
-  const o = onlineStrings[locale];
+  const o = onlineWords(locale, game);
   const v = active ? table.view : null;
   const recorded = useRef(0);
   const ended = useRef<{ round: number; card: EndData } | null>(null);

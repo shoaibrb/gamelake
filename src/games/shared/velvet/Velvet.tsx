@@ -6,7 +6,7 @@
  * passes `endSkin={velvetEnd(theme, locale)}` to GameShell and `look={v.online}` to OnlineOverlay.
  */
 import { MenuClose } from "../MenuClose";
-import { useEffect, useMemo, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from "react";
 import type { Locale } from "@/lib/i18n";
 import type { EndParts } from "../GameShell";
 import { setMusicTrack, unlock, type MusicTrack } from "../sfx";
@@ -15,6 +15,7 @@ import type { RomanceSpec } from "./romance";
 import { loadRomance, romanceNow } from "./romanceLazy";
 import { velvetOf, type Motif, type VTheme } from "./themes";
 import { velvetSfx } from "./vsfx";
+import { PairOptionsFold, PairStart, type PairStartProps } from "./PairStart";
 import v from "./velvet.module.css";
 
 export { v as velvetCss };
@@ -163,6 +164,7 @@ export function VelvetTitle({
   emblem,
   alone,
   onClose,
+  pair,
 }: {
   locale: Locale;
   /** The card was opened from Menu over a game in progress: a ✕ (and Escape) back to it. */
@@ -176,8 +178,16 @@ export function VelvetTitle({
   emblem?: ReactNode;
   /** "Partner not with you?": opens the online invite (games with an online mode). */
   alone?: () => void;
+  /** Games with an online mode: both ways to play on the card, a table ready (PairStart.tsx). Replaces `play` and `alone`;
+   * `summary` is the options in one line, shown folded on phones. */
+  pair?: Omit<PairStartProps, "locale"> & { summary?: string };
 }) {
   const t = T[locale];
+  const [optsOpen, setOptsOpen] = useState(false);
+  if (pair) {
+    play = undefined;
+    alone = undefined;
+  }
   const stepList = (cls: string) =>
     steps && steps.length > 0 ? (
       <ol className={cls} aria-label={t.how}>
@@ -212,7 +222,7 @@ export function VelvetTitle({
         <span className={v.kicker}>{kicker ?? t.kicker}</span>
         <h2 className={v.name}>{title}</h2>
         {tagline && <p className={v.tagline}>{tagline}</p>}
-        {stepList(`${v.steps}${children ? ` ${v.stepsWide}` : ""}`)}
+        {stepList(`${v.steps}${children || pair ? ` ${v.stepsWide}` : ""}`)}
         {children && play && (
           <button type="button" className={`${v.go} ${v.heroGo} ${v.quickGo}`} onClick={play.onClick} disabled={play.disabled} data-v-leave>
             {play.label}
@@ -225,7 +235,19 @@ export function VelvetTitle({
           </button>
         )}
       </div>
-      {children && (
+      {pair && (
+        <div className={v.menu} data-pair="">
+          {children && pair.summary && <PairOptionsFold locale={locale} summary={pair.summary} open={optsOpen} onToggle={() => setOptsOpen((o) => !o)} />}
+          {children && (
+            <div className={v.pairOpts} data-open={optsOpen || !pair.summary || undefined}>
+              {children}
+            </div>
+          )}
+          <PairStart locale={locale} {...pair} />
+          {stepList(`${v.steps} ${v.stepsNarrow}`)}
+        </div>
+      )}
+      {children && !pair && (
         <div className={v.menu}>
           {children}
           {play && (
