@@ -375,7 +375,7 @@ export const ROOMS: Record<RoomId, { felt: [string, string]; tune?: TableSpec; t
   // Brick Breaker "Corner Café" (Shoaib picked B, 22 Nov 2026: pleasant for every age): cocoa bar, butter line, Fredoka; café trio from gameMusic
   brickbreaker: {
     felt: ["#F3E8DB", "#E8D9C6"],
-    theme: { bar: ["#765F52", "#6A5144"], line: "#F0D28F", ink: "#FFFAF4", muted: "#F1E2D4", card: ["#765F52", "#6A5144"], serif: '"Fredoka", system-ui, sans-serif', font: "/fonts/huddleup.css" },
+    theme: { bar: ["#765F52", "#6A5144"], line: "#F0D28F", ink: "#FFFAF4", muted: "#F1E2D4", card: ["#6E5749", "#6A5144"], serif: '"Fredoka", system-ui, sans-serif', font: "/fonts/huddleup.css" },
     ownMusic: true,
   },
   // Pinball "Starlit Observatory" (Shoaib picked A, 22 Nov 2026): night-navy bar, brass line, Cinzel; keeps its own pinballMusic

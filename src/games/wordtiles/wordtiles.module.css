@@ -2,7 +2,7 @@
    pink and yellow, navy ink. Tiles are yellow with a pink offset shadow; the last move is pink. Unbounded titles, DM Mono numbers. */
 .look {
   --wt-paper: #f7f3ea;
-  --wt-blue: #0078bf;
+  --wt-blue: #0072b5;
   --wt-blue2: #1d63a8;
   --wt-pink: #ff48b0;
   --wt-yellow: #ffe800;
@@ -14,7 +14,7 @@
   --cz-card: #fffdf6;
   --cz-line: rgba(29, 42, 107, 0.16);
   --cz-tool: var(--wt-blue2);
-  --cz-btn: #0072b5;
+  --cz-btn: var(--wt-blue);
   --cz-btn-ink: var(--wt-paper);
   --cz-btn-shadow: 4px 4px 0 var(--wt-pink);
   --cz-on: var(--wt-pink);
