@@ -1397,7 +1397,7 @@ crop of the angled render.
   "worlds hardest game" 26K is a brand, never in a title (named once in the guide FAQs). Guide how-to-play-hardest-game (diagram kind
   `hardest`, `HardestDiagram.tsx`, drawn from levels.ts); page guides in 12 (`/home/claude/tools/hardest/guides.py`). Question searches
   are about hardest VIDEO games (listicles): no other articles.
-- Not built yet: online Challenge (same level, fewest fails/time), Daily.
+- No online Challenge and no Daily (Shoaib, 26 Nov 2026: an exception to the online rule; a race with no rival on screen adds nothing, and fixed levels make a Daily a repeat). Don't add them.
 
 ## Guides for Stop!, Color by Number, Color Lines (23 Nov 2026)
 Shoaib set the 900 rule aside for these ("disregard the 900 rule for now, get all ready"): every game's how-to-play guide is in all 12
