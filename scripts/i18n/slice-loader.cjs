@@ -17,8 +17,10 @@ function table() {
 
 module.exports = function sliceLoader(source) {
   const rel = path.relative(ROOT, this.resourcePath).split(path.sep).join("/");
+  // every file depends on the list, cut or not: a plain `next build` (no list) used to leave whole-language modules in the
+  // .next cache, and a later `npm run build` reused them (every page ~60 KB heavier until .next was deleted)
+  this.addDependency(BUILT);
   const entry = table()[rel];
   if (!entry) return source;
-  this.addDependency(BUILT);
   return main(source, rel, entry.names, entry.urls, sharedOf(source, rel));
 };

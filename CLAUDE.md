@@ -2783,6 +2783,10 @@ slug go to games.ts (Me › Downloads and /offline/ live in `OfflineLists.tsx` f
 page), the report sheet loads on first open (`ReportSheet.tsx`), the embed bar's words are `embedBarStrings.ts`. The shared
 three.js chunk holds only `three/build`: add-ons (loaders, Pool's area-light tables) stay with the games that import them.
 Find what makes a page heavy: `CHUNK_MAP=/tmp/chunkmap.json npx next build` writes every client file's modules with sizes.
+Measure page weight only from `npm run build` (it runs scripts/i18n/build.mjs first). A bare `npx next build` cuts no game text, so every
+page is ~60 KB heavier: on 26 Nov 2026 that read as "178 pages over budget" when main was really median 398 KB with none over. The slice
+loader now makes every file depend on scripts/i18n/.built.json, so a full build after a bare one no longer reuses whole-language modules
+from the .next cache. When in doubt: `rm -rf .next out` and `npm run build`.
 Game text in the page's language only (22 Nov 2026; median game page 459 → ~397 KB gzip of scripts, up to ~60 KB less): every
 text record (a top-level const keyed by the twelve locales) that only games read is cut per language. `scripts/i18n/analyze.ts`
 finds them (writes `scripts/i18n/slices.json`; the release check runs `--check`, so re-run it when you change who reads a strings
