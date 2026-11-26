@@ -1,5 +1,6 @@
 "use client";
 
+import { cancelChallenge, challengeFriends, postChallenge, takeChallengeWish, takePostWish } from "@/lib/social";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ensureSession, getAccount } from "@/lib/account";
 import { visitAct } from "@/lib/visit";
@@ -119,6 +120,13 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
    * whether its socket has ever opened.
    */
   const trail = useRef<{ code: string; made: number; joining: boolean; sat: boolean; seen: number; opened: boolean } | null>(null);
+  /** Our open challenge (Friends › Post a challenge): when it comes off the list, and who may take it. */
+  const [posted, setPostedState] = useState<{ until: number; scope: 0 | 1 } | null>(null);
+  const postedRef = useRef<{ until: number; scope: 0 | 1 } | null>(null);
+  const setPosted = useCallback((p: { until: number; scope: 0 | 1 } | null) => {
+    postedRef.current = p;
+    setPostedState(p);
+  }, []);
   /** Our own new table is being made (Play a friend): the card says so instead of "looking for a player". */
   const [making, setMaking] = useState(false);
   const cb = useRef({ onNoOpponent, onEmote, onReply, onLive });
@@ -163,6 +171,10 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
   const reset = useCallback(() => {
     noteGaveUp();
     close();
+    // leaving a posted challenge's table takes it off the list too
+    if (postedRef.current) void cancelChallenge().catch(() => null);
+    postedRef.current = null;
+    setPosted(null);
     stopWaitTimer();
     setWaitedOut(false);
     codeRef.current = null;
@@ -179,7 +191,7 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
       u.searchParams.delete("table");
       window.history.replaceState(null, "", u.toString());
     }
-  }, [close, noteGaveUp, stopWaitTimer]);
+  }, [close, noteGaveUp, setPosted, stopWaitTimer]);
 
   const connect = useCallback(
     (c: string) => {
@@ -300,6 +312,17 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
         trail.current = { code: r.code, made: path === "new" && !alone && !ready ? Date.now() : 0, joining: false, sat: true, seen: 0, opened: false };
         connect(r.code);
         if (path === "new" && !alone) {
+          // Friends › Post a challenge: this table goes on the open challenges list; a friend row's Challenge: they get a pop-up
+          const post = takePostWish(game);
+          if (post)
+            void postChallenge(r.code, post.scope)
+              .then((x) => x.until && setPosted({ until: x.until, scope: post.scope }))
+              .catch(() => null);
+          const dare = takeChallengeWish(game);
+          if (dare) {
+            setAsked([{ name: dare.name, hat: "" }]);
+            void challengeFriends(r.code, [dare.to]).catch(() => setAsked(null));
+          }
           const ask = takeRematch(game);
           if (ask) {
             visitAct("rematch", game, r.code);
@@ -354,7 +377,7 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
         setPhase("idle");
       }
     },
-    [connect, game, locale, noteGaveUp, reset, stopWaitTimer],
+    [connect, game, locale, noteGaveUp, reset, setPosted, stopWaitTimer],
   );
 
   const quickMatch = useCallback((realOnly = false) => sitDown("match", undefined, undefined, realOnly), [sitDown]);
@@ -515,6 +538,37 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
     return () => document.removeEventListener("visibilitychange", onVis);
   }, [connect]);
 
+  /**
+   * Play Hops while a posted challenge waits: the socket goes quietly (no "leave"), so the table keeps our seat and the
+   * challenge stays listed; whoever takes it waits on "{host} stepped away" while we get a pop-up (RematchInbox) or a
+   * notification to come back to /t/<code>.
+   */
+  const park = useCallback(() => {
+    wanted.current = false;
+    if (retryTimer.current) clearTimeout(retryTimer.current);
+    const s = ws.current;
+    ws.current = null;
+    try {
+      s?.close(1000, "park");
+    } catch {
+      /* gone already */
+    }
+    trail.current = null;
+    codeRef.current = null;
+    setCode(null);
+    setView(null);
+    setPhase("idle");
+    // the challenge stays listed: only this page's note of it goes
+    postedRef.current = null;
+    setPostedState(null);
+    const u = new URL(window.location.href);
+    if (u.searchParams.has("table")) {
+      u.searchParams.delete("table");
+      window.history.replaceState(null, "", u.toString());
+    }
+    cb.current.onNoOpponent?.();
+  }, []);
+
   /** After signing up at the table: sit down again as the account (the table only lets accounts type). */
   const rejoin = useCallback(() => {
     const c = codeRef.current;
@@ -560,6 +614,9 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
     creating: making && phase === "searching",
     inviteUrl,
     asked,
+    /** Our open challenge while its table waits (Friends › Post a challenge), and Play Hops meanwhile. */
+    posted: phase === "waiting" ? posted : null,
+    park,
     /** The table's code, to read out or type in instead of sending the link. */
     code,
     quickMatch,

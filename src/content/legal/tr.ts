@@ -88,6 +88,15 @@ const tr: LegalSet = {
         ],
       },
       {
+        heading: "Arkadaşlar, meydan okumalar ve bildirimler",
+        body: [
+          "Sohbet etmeden ya da arkadaş eklemeden önce doğduğun yılı sorarız. Yalnızca 13 yaşında ya da büyük olup olmadığını saklarız, yılı asla: hesabında ve bu cihazda (gl-age). 13 yaşından küçüksen sohbet ve arkadaşlar kapalıdır; çevrim içi oyunlar dahil tüm oyunlar çalışmaya devam eder.",
+          "Hesabınla arkadaş ekleyebilirsin. Arkadaşlarını, arkadaşlık isteklerini (yanıtlanmazsa 60 gün sonra silinir), engellediğin oyuncuları ve hangi hesapla ne zaman çevrim içi oynadığını (90 gün sonra silinir; \"birlikte oynadınız\" ve sana kimin istek gönderebileceği için kullanılır) saklarız. Gizlilik seçimlerin (kimin istek gönderebileceği, kimin meydan okuyabileceği, kimin seni çevrim içi görebileceği) hesabınla saklanır. Her şey gizli başlar ve hepsi hesabınla birlikte silinir.",
+          "Paylaştığın açık meydan okumalar oyuncu adın, seviyen ve oyunla birlikte masa sunucumuzda en fazla 10 dakika kalır; başka bir şey saklanmaz. Arkadaşların seni yalnızca GameLake sekmelerinden birinde açıkken ve izin verdiysen çevrim içi görür.",
+          "Bildirimleri açarsan, bir arkadaşının meydan okuması ya da birinin seninkini kabul ettiği haberi sana ulaşabilsin diye tarayıcının push adresini, dilini, saat dilimini ve oturum açtıysan hesabını saklarız. Her push boştur; metni cihazın bizden ister ve biz onu 1 gün saklarız. Senin saatinle 23.00 ile 08.00 arasında göndermeyiz. İstediğin zaman Profil › Ayarlar'dan kapatabilirsin.",
+        ],
+      },
+      {
         heading: "Bize oyun gönderirseniz",
         body: [
           "Geliştiriciler sayfasından bir oyun gönderdiğinizde adınızı ya da stüdyonuzun adını, e-posta adresinizi, oyunun adını, açıklamasını, kategorisini ve dillerini, verdiğiniz bağlantıları, sayfanın dilini ve gönderim zamanını saklarız. Bunları yalnızca oyunu incelemek ve onayınızla bu oyun hakkında size yanıt vermek için kullanırız. Sizi hiçbir e-posta listesine eklemeyiz.",

@@ -146,8 +146,40 @@ const REMINDER = {
 /* "presented by {sponsor}" when the Daily puzzles bundle has a sponsor (the page stores the name) */
 const BY = { en: "Presented by", es: "Presentado por", pt: "Apresentado por", tr: "Sponsor:", fr: "Présenté par", de: "Präsentiert von", pl: "Prezentuje", it: "Presentato da", nl: "Aangeboden door", sv: "Presenteras av", ja: "提供：", ko: "제공:" };
 
+/* A push may also be for a friend's challenge or "took your challenge" (26 Nov 2026): every push is still empty, so
+   the worker asks the server for this subscription's newest unseen note first; none means it is the daily reminder. */
+function nextNote() {
+  return self.registration.pushManager
+    .getSubscription()
+    .then((sub) =>
+      sub
+        ? fetch("/api/push/next", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ endpoint: sub.endpoint }) })
+            .then((r) => (r.ok ? r.json() : {}))
+            .then((j) => j.note || null)
+        : null,
+    )
+    .catch(() => null);
+}
+
 self.addEventListener("push", (e) => {
   e.waitUntil(
+    nextNote().then((note) =>
+      note && note.title
+        ? self.registration.showNotification(String(note.title).slice(0, 80), {
+            body: String(note.body || "").slice(0, 200),
+            icon: "/icon-192.png",
+            badge: "/icon-192.png",
+            tag: String(note.tag || "gl-note"),
+            renotify: true,
+            data: { url: typeof note.url === "string" && note.url.startsWith("/") ? note.url : "/" },
+          })
+        : daily(),
+    ),
+  );
+});
+
+function daily() {
+  return (
     caches
       .open("gl-push")
       .then((c) => c.match("/__gl_push"))
@@ -165,9 +197,9 @@ self.addEventListener("push", (e) => {
           renotify: false,
           data: { url: cfg.url || "/#daily" },
         });
-      }),
+      })
   );
-});
+}
 
 /* The browser can swap or expire a push subscription at any time. Take the new one and tell the server, or
    reminders stop without anyone noticing. */

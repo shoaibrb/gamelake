@@ -63,7 +63,7 @@ export function HomeView({ locale }: { locale: Locale }) {
       local,
       occ: occOf(g.id),
       season: SEASONAL.has(g.id),
-      card: <GameCard game={g} locale={locale} badge={g.daily ? t.nav.daily.toUpperCase() : undefined} players={seatText(min, max)} playersLabel={seatWords(min, max)} />,
+      card: <GameCard game={g} locale={locale} players={seatText(min, max)} playersLabel={seatWords(min, max)} />,
     };
   });
   // variation pages of an occasion (Christmas Word Search …): only in the grid while that occasion is picked

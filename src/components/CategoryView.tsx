@@ -139,13 +139,8 @@ export function CategoryView({
                       key={game.id}
                       game={game}
                       locale={locale}
-                      badge={
-                        game === top
-                          ? w.topBadge
-                          : game.daily
-                            ? t.nav.daily.toUpperCase()
-                            : undefined
-                      }
+                      // the lime DAILY tag went (Shoaib, 26 Nov 2026): it sat on some cards and not others
+                      badge={game === top ? w.topBadge : undefined}
                     />
                   ))}
                 </div>

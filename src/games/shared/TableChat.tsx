@@ -6,6 +6,10 @@ import { useSwipeDown } from "@/lib/useSwipeDown";
 import type { Locale } from "@/lib/i18n";
 import { getAccount, api } from "@/lib/account";
 import { SignUpSheet } from "@/components/SignUpSheet";
+import dynamic from "next/dynamic";
+
+const AgeCheck = dynamic(() => import("@/components/AgeCheck").then((m) => m.AgeCheck), { ssr: false });
+const PlayerCard = dynamic(() => import("@/components/PlayerCard").then((m) => m.PlayerCard), { ssr: false });
 import { chatStrings, muteReason } from "./chatStrings";
 import { CHAT_MAX, metaOf, type ChatNote, type TableGame } from "./tableProtocol";
 import type { TableApi } from "./useTable";
@@ -89,6 +93,8 @@ export function TableChat({ table, locale, colors, inline }: { table: TableApi; 
   const [appealMsg, setAppealMsg] = useState("");
   const [seen, setSeen] = useState(0);
   const [closedDock, setClosedDock] = useState(false);
+  const [aging, setAging] = useState(false);
+  const [card, setCard] = useState<number | null>(null);
   const list = useRef<HTMLDivElement>(null);
   const items = table.chat;
   /** Docked, the chat is open unless you shut it. */
@@ -193,6 +199,16 @@ export function TableChat({ table, locale, colors, inline }: { table: TableApi; 
       </div>
     );
   else if (gate.can === "new") foot = <div className={c.gate}>{t.newbie(gate.games ?? 0, 3)}</div>;
+  else if (gate.can === "age")
+    foot = (
+      <div className={c.gate}>
+        <span>{t.ageGate}</span>
+        <button type="button" className={c.send} onClick={() => setAging(true)}>
+          {t.ageGo}
+        </button>
+      </div>
+    );
+  else if (gate.can === "young") foot = <div className={c.gate}>{t.young}</div>;
   else {
     const until = gate.until ?? 0;
     const held = gate.reason === "auto:reports" && until - Date.now() / 1000 > BAN_S;
@@ -283,7 +299,13 @@ export function TableChat({ table, locale, colors, inline }: { table: TableApi; 
           </div>
           {menu !== null && reporting === null && (
             <div className={c.menu}>
-              <b>{nameOf(menu)}</b>
+              {v.seats[menu]?.id && getAccount()?.user.username ? (
+                <button type="button" className={c.name} onClick={() => setCard(menu)}>
+                  <b>{nameOf(menu)}</b> ›
+                </button>
+              ) : (
+                <b>{nameOf(menu)}</b>
+              )}
               <button
                 type="button"
                 className={c.pill}
@@ -371,11 +393,37 @@ export function TableChat({ table, locale, colors, inline }: { table: TableApi; 
     />
   );
 
+  const extra = (
+    <>
+      {signSheet}
+      {aging && (
+        <AgeCheck
+          locale={locale}
+          open
+          onClose={() => setAging(false)}
+          // the table reads the answer from the account when it seats us again
+          onDone={(a) => a && table.rejoin()}
+        />
+      )}
+      {card !== null && (
+        <PlayerCard
+          locale={locale}
+          id={v.seats[card]?.id ?? null}
+          onClose={() => {
+            setCard(null);
+            setMenu(null);
+          }}
+          onReport={gate.can !== "guest" ? () => setReporting(card) : undefined}
+        />
+      )}
+    </>
+  );
+
   if (inline)
     return (
       <>
         {box}
-        {signSheet}
+        {extra}
       </>
     );
 
@@ -404,7 +452,7 @@ export function TableChat({ table, locale, colors, inline }: { table: TableApi; 
           {box}
         </>
       )}
-      {signSheet}
+      {extra}
     </>
   );
 }

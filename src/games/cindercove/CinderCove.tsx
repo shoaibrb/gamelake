@@ -15,6 +15,7 @@ import { useEmbed } from "../shared/EmbedContext";
 import { lockLandscape, TurnSideways } from "../shared/TurnSideways";
 import { OnlineBar, OnlineOverlay, useOnlineClose } from "../shared/Online";
 import { onlineStrings } from "../shared/onlineStrings";
+import { wantPost } from "@/lib/social";
 import { useTable } from "../shared/useTable";
 import { PairStart } from "../shared/velvet/PairStart";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
@@ -699,7 +700,7 @@ export function CinderCove({ locale }: { locale: Locale }) {
       ) : undefined}
       cards={
         pairOk && !pk.onClose
-          ? [{ id: "race", icon: <Icon d={ICONS.users} />, title: o.quickMatch, sub: o.quickMatchBody, onClick: () => { setPlayLink({ kind: "match" }); playOnline(); } }]
+          ? [{ id: "race", icon: <Icon d={ICONS.users} />, title: o.postOpen, sub: o.postOpenBody, onClick: () => { wantPost("cindercove", 0); setPlayLink({ kind: "invite" }); playOnline(); } }]
           : [
               { id: "two", icon: <Icon d={ICONS.users} />, title: x.twoPlayers, sub: x.twoSub, onClick: () => setPhase("levels") },
               ...(onlineOk ? [{ id: "race", icon: <Icon d={ICONS.users} />, title: o.online, sub: x.onlineSub, badge: o.online, onClick: playOnline }] : []),

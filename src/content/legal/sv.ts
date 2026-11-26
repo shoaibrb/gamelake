@@ -88,6 +88,15 @@ const sv: LegalSet = {
         ],
       },
       {
+        heading: "Vänner, utmaningar och aviseringar",
+        body: [
+          "Innan du chattar eller lägger till vänner frågar vi vilket år du är född. Vi sparar bara om du är 13 eller äldre, aldrig året: på ditt konto och på den här enheten (gl-age). Under 13 betyder ingen chatt och inga vänner; alla spel, även online, fungerar som vanligt.",
+          "Med ett konto kan du lägga till vänner. Vi sparar dina vänner, vänförfrågningar (raderas efter 60 dagar utan svar), spelare du blockerar och vilket konto du spelade online med och när (raderas efter 90 dagar; används för ”ni har spelat tillsammans” och för vem som får skicka förfrågningar). Dina integritetsval (vem som får skicka förfrågningar, utmana dig och se dig online) sparas på ditt konto. Allt börjar privat och allt raderas med ditt konto.",
+          "Öppna utmaningar du lägger upp ligger på vår bordsserver i högst 10 minuter med ditt spelarnamn, din nivå och spelet; inget annat sparas. Vänner ser att du är online bara medan GameLake är öppet i en av dina flikar, och bara om du tillåter det.",
+          "Om du slår på aviseringar sparar vi webbläsarens push-adress, språk och tidszon och, när du är inloggad, ditt konto, så att en väns utmaning eller ett besked om att någon antog din når dig. Varje push är tom; din enhet ber oss om texten, som vi sparar i 1 dag. Vi skickar inga mellan 23 och 8 din tid. Stäng av dem när du vill under Profil › Inställningar.",
+        ],
+      },
+      {
         heading: "Om du skickar in ett spel",
         body: [
           "När du skickar in ett spel via sidan ”För utvecklare” sparar vi ditt namn eller studions namn, din e-postadress, spelets titel, beskrivning, kategori och språk, länkarna du anger, sidans språk och när du skickade in det. Vi använder det bara för att granska spelet och svara dig om det, med ditt samtycke. Vi lägger inte till dig i någon e-postlista.",

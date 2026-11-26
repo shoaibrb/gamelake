@@ -18,6 +18,7 @@ import { REWARDS, TITLE_ACH, cleanEquip, flairCode } from "../../src/lib/rewards
 import { BUNDLES, MAX_IMAGE_CHARS, SPONSOR_SCHEMA, cleanDates, cleanHex, cleanLabel, cleanLink, deleteArt, isDay, isGameId, isSponsorId, parseImage, publicSponsors, randomId, readReportToken, readSponsors, reportToken, saveArt, serveArt, sponsorReport, writeSponsors, type Bundle, type Placement, type Sponsor } from "../../server/sponsors";
 import { repoOf } from "../../src/lib/repoUrl";
 import { CONTRIBUTION_KINDS, CONTRIBUTION_SCHEMA, CONTRIBUTION_STATUSES, deviceSummary } from "../../server/contributions";
+import { SOCIAL_MIGRATIONS, SOCIAL_SCHEMA, deleteSocialRows, nextNote, socialRoutes } from "../../server/social";
 import { INSIGHTS_MIGRATIONS, INSIGHTS_SCHEMA, countFiltered, countryInsights, countryList, gameInsights, groups, insights, invitesByGame, people, person, recordVisit, sourceList } from "../../server/insights";
 import { HEALTH_SCHEMA, healthRoutes, readSwitches, recordError } from "../../server/health";
 import { chatAppeal, moderationRoutes } from "../../server/moderation";
@@ -248,7 +249,7 @@ const PAGES = new Set(["hidden", "home", "duet", "me", "leaderboard", "cat-board
 const LOCALES = new Set(["en", "es", "pt", "tr", "fr", "de", "pl", "it", "nl", "sv", "ja", "ko"]);
 
 /** Columns added after launch; each is applied once and ignored if present. */
-const MIGRATIONS = [`ALTER TABLE push_subs ADD COLUMN fails INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE game_submissions ADD COLUMN note TEXT`, `ALTER TABLE game_submissions ADD COLUMN reviewed_at INTEGER`, `ALTER TABLE embed_sites ADD COLUMN how TEXT NOT NULL DEFAULT 'ref'`, `ALTER TABLE embed_site_state ADD COLUMN partner INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE embed_site_state ADD COLUMN reviewed_at INTEGER`, `ALTER TABLE users ADD COLUMN wall INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE users ADD COLUMN banned INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE users ADD COLUMN country TEXT`, ...ANALYTICS_MIGRATIONS, ...INSIGHTS_MIGRATIONS, ...SUPPORT_MIGRATIONS];
+const MIGRATIONS = [`ALTER TABLE push_subs ADD COLUMN fails INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE game_submissions ADD COLUMN note TEXT`, `ALTER TABLE game_submissions ADD COLUMN reviewed_at INTEGER`, `ALTER TABLE embed_sites ADD COLUMN how TEXT NOT NULL DEFAULT 'ref'`, `ALTER TABLE embed_site_state ADD COLUMN partner INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE embed_site_state ADD COLUMN reviewed_at INTEGER`, `ALTER TABLE users ADD COLUMN wall INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE users ADD COLUMN banned INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE users ADD COLUMN country TEXT`, ...ANALYTICS_MIGRATIONS, ...INSIGHTS_MIGRATIONS, ...SUPPORT_MIGRATIONS, ...SOCIAL_MIGRATIONS];
 
 /** Ad placements the site knows how to render; the admin portal switches them on and off. */
 
@@ -295,7 +296,7 @@ let ready = false;
  * set-up when it matches. The fingerprint is made from the SQL itself, so adding a table or column changes it
  * and the next copy runs the set-up once: nothing to remember to bump.
  */
-const ALL_SCHEMA = [...SCHEMA, PUSH_SCHEMA, STAFF_SCHEMA, SPONSOR_SCHEMA, ...DEV_SCHEMA, ...CONTRIBUTION_SCHEMA, ...HEALTH_SCHEMA, ...INSIGHTS_SCHEMA, ...SUPPORT_SCHEMA, ...NOTICE_SCHEMA];
+const ALL_SCHEMA = [...SCHEMA, PUSH_SCHEMA, STAFF_SCHEMA, SPONSOR_SCHEMA, ...DEV_SCHEMA, ...CONTRIBUTION_SCHEMA, ...HEALTH_SCHEMA, ...INSIGHTS_SCHEMA, ...SUPPORT_SCHEMA, ...NOTICE_SCHEMA, ...SOCIAL_SCHEMA];
 let printMemo: Promise<string> | null = null;
 function schemaPrint() {
   printMemo ??= crypto.subtle
@@ -553,6 +554,7 @@ function deleteUserRows(db: D1Database, id: string) {
     db.prepare("DELETE FROM visit_acts WHERE sid IN (SELECT sid FROM visits WHERE uid = ?)").bind(id),
     db.prepare("DELETE FROM visits WHERE uid = ?").bind(id),
     ...deleteSupportRows(db, id),
+    ...deleteSocialRows(db, id),
     db.prepare("DELETE FROM users WHERE id = ?").bind(id),
   ];
 }
@@ -1186,11 +1188,22 @@ async function handle(ctx: EventContext<Env, string, unknown>, db: D1Database, u
       const tz = Math.max(-840, Math.min(840, Math.round(Number(b.tz) || 0)));
       if (!endpoint) return fail(400, "bad_endpoint");
       if (!(await allow(db, `push:${ip}`, 20, 3600))) return fail(429, "slow_down");
+      // a signed-in browser's notifications also carry its account (friends' challenges reach it); a guest's stay anonymous
+      const who = await currentUser(db, req).catch(() => null);
+      const uid = who?.username && !who.banned ? who.id : null;
       await db
-        .prepare("INSERT INTO push_subs (endpoint, locale, tz, created_at) VALUES (?, ?, ?, ?) ON CONFLICT(endpoint) DO UPDATE SET locale = excluded.locale, tz = excluded.tz")
-        .bind(endpoint, locale, tz, now())
+        .prepare("INSERT INTO push_subs (endpoint, locale, tz, created_at, uid) VALUES (?, ?, ?, ?, ?) ON CONFLICT(endpoint) DO UPDATE SET locale = excluded.locale, tz = excluded.tz, uid = excluded.uid")
+        .bind(endpoint, locale, tz, now(), uid)
         .run();
       return json({ ok: true });
+    }
+    // the service worker, on a push: what to show (a friend's challenge, a taken challenge) or nothing (= the daily reminder)
+    if (path === "push/next" && method === "POST") {
+      const b = await body<{ endpoint: string }>(req);
+      const endpoint = allowedEndpoint(b.endpoint);
+      if (!endpoint) return fail(400, "bad_endpoint");
+      if (!(await allow(db, `pushnext:${ip}`, 60, 3600))) return fail(429, "slow_down");
+      return json({ note: await nextNote(env.DB!, endpoint) });
     }
     if (path === "push/unsubscribe" && method === "POST") {
       const b = await body<{ endpoint: string }>(req);
@@ -1297,14 +1310,15 @@ async function handle(ctx: EventContext<Env, string, unknown>, db: D1Database, u
           .catch(() => {}),
       );
       const row = await db
-        .prepare("SELECT profile, profile_at, wall FROM users WHERE id = ?")
+        .prepare("SELECT profile, profile_at, wall, age FROM users WHERE id = ?")
         .bind(user.id)
-        .first<{ profile: string | null; profile_at: number | null; wall: number | null }>();
+        .first<{ profile: string | null; profile_at: number | null; wall: number | null; age: number | null }>();
       const [team, support] = await Promise.all([staffFor(db, env.ADMIN_USERNAMES, user), supportOf(db, user.id)]);
       return json(
         {
           // `staff` (only ever sent to the person themself) puts the Admin button on their Me page
-          user: { ...publicUser(user), ...(team ? { staff: team.role } : {}) },
+          // `age` (0 not asked, 1 = 13+, 2 = under 13): only to the person themself, for the chat and Friends age check
+          user: { ...publicUser(user), age: row?.age ?? 0, ...(team ? { staff: team.role } : {}) },
           profile: row?.profile ? JSON.parse(row.profile) : null,
           profileAt: row?.profile_at ?? null,
           wall: !!row?.wall,
@@ -1317,6 +1331,9 @@ async function handle(ctx: EventContext<Env, string, unknown>, db: D1Database, u
     }
 
     // ---- the supporter program: to Patreon and back (only while it is switched on, accounts only) ----
+    // friends, the chat age check, privacy choices and blocks (server/social.ts); writes go to the primary
+    if (path === "social" || path.startsWith("social/")) return await socialRoutes(path === "social" && method === "GET" ? db : env.DB!, path, method, req, user, json);
+
     if (path === "support/start" && method === "POST") {
       const b = await body<{ cents: number; back: string; mode: string }>(req);
       const s = await readSupport(db);

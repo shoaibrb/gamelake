@@ -88,6 +88,15 @@ const nl: LegalSet = {
         ],
       },
       {
+        heading: "Vrienden, uitdagingen en meldingen",
+        body: [
+          "Voordat je chat of vrienden toevoegt, vragen we je geboortejaar. We bewaren alleen of je 13 of ouder bent, nooit het jaar: in je account en op dit apparaat (gl-age). Jonger dan 13 betekent geen chat en geen vrienden; alle spellen, ook online, blijven werken.",
+          "Met een account kun je vrienden toevoegen. We bewaren je vrienden, vriendschapsverzoeken (na 60 dagen zonder antwoord gewist), de spelers die je blokkeert en met welk account je wanneer online speelde (na 90 dagen gewist; voor „jullie speelden samen” en om te bepalen wie je verzoeken mag sturen). Je privacykeuzes (wie verzoeken mag sturen, je mag uitdagen en je online ziet) staan in je account. Alles begint privé en alles wordt met je account gewist.",
+          "Open uitdagingen die je plaatst blijven hooguit 10 minuten op onze tafelserver met je spelersnaam, level en het spel; verder wordt niets bewaard. Vrienden zien dat je online bent alleen zolang GameLake open is in een van je tabbladen, en alleen als je dat toestaat.",
+          "Als je meldingen aanzet, bewaren we het pushadres van je browser, je taal en tijdzone en, als je bent ingelogd, je account, zodat de uitdaging van een vriend of een aangenomen uitdaging je bereikt. Elke push is leeg; je apparaat vraagt ons om de tekst, die we 1 dag bewaren. Tussen 23.00 en 8.00 uur jouw tijd sturen we er geen. Zet ze uit wanneer je wilt bij Profiel › Instellingen.",
+        ],
+      },
+      {
         heading: "Als je een spel instuurt",
         body: [
           "Als je een spel instuurt via de pagina Voor ontwikkelaars, slaan we je naam of studionaam op, je e-mailadres, de titel, beschrijving, categorie en talen van het spel, de links die je ons geeft, de taal van de pagina en het moment van insturen. We gebruiken dit alleen om het spel te beoordelen en je daarover te antwoorden, met je toestemming. We zetten je op geen enkele mailinglijst.",

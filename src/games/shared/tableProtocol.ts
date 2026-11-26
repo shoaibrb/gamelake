@@ -552,7 +552,7 @@ export const CHAT_MAX = 200;
  * `guest`: no account yet (sign up to chat); `new`: fewer than 3 online games finished (`games` so far);
  * `muted`: a mute or ban until `until` (s; a held mute waits for a moderator), with the step's `action` id for an appeal.
  */
-export type ChatGate = { can: "ok" | "guest" | "new" | "muted"; games?: number; until?: number; reason?: string; action?: number };
+export type ChatGate = { can: "ok" | "guest" | "new" | "muted" | "age" | "young"; games?: number; until?: number; reason?: string; action?: number };
 
 /** Why a message or report didn't go through, or that a report did. */
 export type ChatNote =

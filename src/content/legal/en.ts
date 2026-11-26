@@ -88,6 +88,15 @@ const en: LegalSet = {
         ],
       },
       {
+        heading: "Friends, challenges and notifications",
+        body: [
+          "Before you can chat or add friends, we ask the year you were born. We keep only whether you are 13 or older, never the year: on your account and on this device (gl-age). Under 13 means no chat and no friends; every game, online games included, still works.",
+          "With an account you can add friends. We keep your friends, friend requests (deleted after 60 days if not answered), the players you block, and which account you played a game with online and when (deleted after 90 days, used for \"you've played together\" and for who may send you requests). Your privacy choices (who can send requests, who can challenge you, who sees you online) are kept with your account. Everything starts private, and all of it is deleted with your account.",
+          "Open challenges you post stay on our table server for up to 10 minutes with your player name, level and the game; nothing else is stored. Friends see that you're online only while GameLake is open in one of your tabs, and only if you allow it.",
+          "If you turn on notifications, we keep your browser's push address, language and time zone and, when you're signed in, your account, so a friend's challenge or someone taking yours can reach you. Every push is empty; your device asks us for the text, which we keep for 1 day. We don't send them between 11 pm and 8 am your time. Turn them off any time in Me › Settings.",
+        ],
+      },
+      {
         heading: "If you submit a game",
         body: [
           "When you send a game through the For developers page, we store your name or studio name, your email address, the game's title, description, category and languages, the links you give us, the language of the page and when you sent it. We use this only to review the game and reply to you about it, with your consent. We don't add you to any mailing list.",

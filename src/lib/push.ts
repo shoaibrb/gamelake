@@ -1,8 +1,9 @@
 /**
- * Daily reminder opt-in: web push with the site's own key. Works on Android,
+ * Notifications: web push with the site's own key (friends' challenges, a taken challenge, the daily puzzles). Works on Android,
  * desktop browsers, and on iPhone once GameLake is added to the Home Screen.
  */
 import { loadSiteConfig } from "./siteConfig";
+import { getAccount } from "./account";
 
 export type PushState = "unsupported" | "ios-install" | "denied" | "off" | "on";
 
@@ -41,12 +42,15 @@ const sameKey = (a: ArrayBuffer | null | undefined, b: Uint8Array) => {
   return x.length === b.length && x.every((v, i) => v === b[i]);
 };
 
-const tellServer = (endpoint: string, locale: string) =>
-  fetch("/api/push/subscribe", {
+// a signed-in browser sends its account, so friends' challenges and "took your challenge" reach this device too
+const tellServer = (endpoint: string, locale: string) => {
+  const acc = getAccount();
+  return fetch("/api/push/subscribe", {
     method: "POST",
-    headers: { "content-type": "application/json" },
+    headers: { "content-type": "application/json", ...(acc?.token ? { authorization: `Bearer ${acc.token}` } : {}) },
     body: JSON.stringify({ endpoint, locale, tz: -new Date().getTimezoneOffset() }),
   });
+};
 
 /**
  * Reminders stop silently when the browser swaps a subscription for a new one, or when the server lost the old

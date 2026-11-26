@@ -88,6 +88,15 @@ const pl: LegalSet = {
         ],
       },
       {
+        heading: "Znajomi, wyzwania i powiadomienia",
+        body: [
+          "Zanim zaczniesz czat lub dodasz znajomych, pytamy o rok urodzenia. Zapisujemy tylko, czy masz co najmniej 13 lat, nigdy sam rok: na koncie i na tym urządzeniu (gl-age). Poniżej 13 lat nie ma czatu ani znajomych; wszystkie gry, także online, działają dalej.",
+          "Z kontem możesz dodawać znajomych. Przechowujemy twoich znajomych, zaproszenia (usuwane po 60 dniach bez odpowiedzi), zablokowanych graczy oraz to, z którym kontem i kiedy grałeś online (usuwane po 90 dniach; służy do „Graliście razem” i do ustalenia, kto może wysłać ci zaproszenie). Twoje ustawienia prywatności (kto może wysyłać zaproszenia, rzucać ci wyzwania i widzieć cię online) są zapisane na koncie. Wszystko zaczyna się prywatnie i wszystko jest usuwane razem z kontem.",
+          "Otwarte wyzwania, które rzucasz, zostają na naszym serwerze stołów najwyżej 10 minut z twoją nazwą gracza, poziomem i grą; nic więcej nie jest zapisywane. Znajomi widzą, że jesteś online, tylko gdy GameLake jest otwarty w jednej z twoich kart, i tylko jeśli na to pozwolisz.",
+          "Jeśli włączysz powiadomienia, zapisujemy adres push przeglądarki, język, strefę czasową i, gdy jesteś zalogowany, twoje konto, aby dotarło do ciebie wyzwanie od znajomego lub wiadomość, że ktoś przyjął twoje. Każdy push jest pusty; urządzenie pyta nas o treść, którą przechowujemy 1 dzień. Nie wysyłamy ich między 23:00 a 8:00 twojego czasu. Wyłączysz je w każdej chwili w Profil › Ustawienia.",
+        ],
+      },
+      {
         heading: "Jeśli zgłaszasz grę",
         body: [
           "Gdy wysyłasz grę przez stronę Dla twórców, zapisujemy twoje imię lub nazwę studia, twój adres e-mail, tytuł, opis, kategorię i języki gry, podane przez ciebie linki, język strony oraz czas wysłania. Używamy tego wyłącznie do oceny gry i odpowiedzi do ciebie, za twoją zgodą. Nie dodajemy cię do żadnej listy mailingowej.",

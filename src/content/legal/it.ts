@@ -88,6 +88,15 @@ const it: LegalSet = {
         ],
       },
       {
+        heading: "Amici, sfide e notifiche",
+        body: [
+          "Prima di chattare o aggiungere amici ti chiediamo l'anno di nascita. Teniamo solo se hai 13 anni o più, mai l'anno: sul tuo account e su questo dispositivo (gl-age). Sotto i 13 anni niente chat né amici; tutti i giochi, anche online, continuano a funzionare.",
+          "Con un account puoi aggiungere amici. Teniamo i tuoi amici, le richieste di amicizia (cancellate dopo 60 giorni senza risposta), i giocatori che blocchi e con quale account hai giocato online e quando (cancellato dopo 90 giorni; serve per \"avete giocato insieme\" e per sapere chi può mandarti richieste). Le tue scelte di privacy (chi può mandarti richieste, chi può sfidarti, chi ti vede online) restano nel tuo account. Tutto parte privato, e tutto viene cancellato con il tuo account.",
+          "Le sfide aperte che lanci restano sul nostro server dei tavoli al massimo 10 minuti con il tuo nome, il livello e il gioco; nient'altro viene salvato. Gli amici vedono che sei online solo mentre GameLake è aperto in una tua scheda, e solo se lo permetti.",
+          "Se attivi le notifiche, teniamo l'indirizzo push del browser, la lingua, il fuso orario e, se hai effettuato l'accesso, il tuo account, perché ti arrivino la sfida di un amico o l'avviso che qualcuno ha accettato la tua. Ogni push è vuoto; il tuo dispositivo ci chiede il testo, che teniamo 1 giorno. Non ne mandiamo tra le 23 e le 8 della tua ora. Disattivale quando vuoi in Profilo › Impostazioni.",
+        ],
+      },
+      {
         heading: "Se proponi un gioco",
         body: [
           "Quando ci invii un gioco tramite la pagina Per sviluppatori, conserviamo il tuo nome o quello del tuo studio, il tuo indirizzo email, il titolo, la descrizione, la categoria e le lingue del gioco, i link che ci fornisci, la lingua della pagina e la data dell’invio. Usiamo questi dati solo per valutare il gioco e risponderti in merito, con il tuo consenso. Non ti aggiungiamo a nessuna mailing list.",

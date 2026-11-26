@@ -88,6 +88,15 @@ const de: LegalSet = {
         ],
       },
       {
+        heading: "Freunde, Herausforderungen und Mitteilungen",
+        body: [
+          "Bevor du chattest oder Freunde hinzufügst, fragen wir nach deinem Geburtsjahr. Wir speichern nur, ob du 13 oder älter bist, nie das Jahr: in deinem Konto und auf diesem Gerät (gl-age). Unter 13 gibt es keinen Chat und keine Freunde; alle Spiele, auch online, funktionieren weiter.",
+          "Mit einem Konto kannst du Freunde hinzufügen. Wir speichern deine Freunde, Freundschaftsanfragen (nach 60 Tagen ohne Antwort gelöscht), die Spieler, die du blockierst, und mit welchem Konto du wann online gespielt hast (nach 90 Tagen gelöscht; für „Ihr habt zusammen gespielt“ und dafür, wer dir Anfragen schicken darf). Deine Privatsphäre-Einstellungen (wer Anfragen schicken, dich herausfordern und dich online sehen darf) bleiben in deinem Konto. Alles startet privat, und alles wird mit deinem Konto gelöscht.",
+          "Offene Herausforderungen, die du stellst, bleiben höchstens 10 Minuten mit deinem Spielernamen, Level und dem Spiel auf unserem Tisch-Server; sonst wird nichts gespeichert. Freunde sehen, dass du online bist, nur solange GameLake in einem deiner Tabs offen ist, und nur wenn du es erlaubst.",
+          "Wenn du Mitteilungen einschaltest, speichern wir die Push-Adresse deines Browsers, Sprache und Zeitzone und, wenn du angemeldet bist, dein Konto, damit dich die Herausforderung eines Freundes oder eine angenommene Herausforderung erreicht. Jeder Push ist leer; dein Gerät fragt uns nach dem Text, den wir 1 Tag aufbewahren. Zwischen 23 und 8 Uhr deiner Zeit schicken wir keine. Ausschalten jederzeit unter Profil › Einstellungen.",
+        ],
+      },
+      {
         heading: "Wenn du uns ein Spiel einreichst",
         body: [
           "Wenn du über die Seite „Für Entwickler“ ein Spiel einreichst, speichern wir deinen Namen oder den Namen deines Studios, deine E-Mail-Adresse, Titel, Beschreibung, Kategorie und Sprachen des Spiels, die angegebenen Links, die Sprache der Seite und den Zeitpunkt. Wir nutzen das nur, um das Spiel zu prüfen und dir mit deiner Einwilligung dazu zu antworten. Wir tragen dich in keinen Newsletter ein.",

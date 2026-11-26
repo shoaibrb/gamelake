@@ -4,10 +4,11 @@ import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import { hadPeopleLately } from "@/games/shared/recentTables";
+import { getAccount } from "@/lib/account";
 
 /** What arrives in the inbox (see /rt/ping). */
 export type InboxNote = {
-  t: "rematch" | "declined";
+  t: "rematch" | "declined" | "challenge" | "taken";
   code: string;
   game?: string;
   many?: boolean;
@@ -26,15 +27,23 @@ function token(): string | null {
   }
 }
 
+const KINDS = new Set(["rematch", "declined", "challenge", "taken"]);
+
 /**
- * Keeps a quiet socket to your inbox on every page while you've played people lately, so a friend's
- * Rematch pops up wherever you are on GameLake. The pop-up itself loads only when a note arrives.
+ * Keeps a quiet socket to your inbox on every page for accounts (friends can challenge them, and their own open
+ * challenge can be taken) and for guests who played people lately, so a Rematch, a friend's challenge or "took your
+ * challenge" pops up wherever you are on GameLake. The pop-up itself loads only when a note arrives. The socket also
+ * shows friends that you're online (unless you turned that off).
  */
 export function RematchInbox({ locale }: { locale: Locale }) {
   const [notes, setNotes] = useState<InboxNote[]>([]);
 
   useEffect(() => {
-    if (location.pathname.startsWith("/embed/") || !hadPeopleLately()) return;
+    if (location.pathname.startsWith("/embed/")) return;
+    if (!getAccount()?.user.username && !hadPeopleLately()) return;
+    // the social bits that ride along: a browser's age answer reaches the account, notifications get linked to it
+    void import("@/lib/social").then((m) => m.syncAge());
+    void import("@/lib/push").then(async (m) => ((await m.pushState()) === "on" ? m.syncPush(document.documentElement.lang || "en") : undefined)).catch(() => null);
     const tok = token();
     if (!tok) return;
     let ws: WebSocket | null = null;
@@ -54,9 +63,9 @@ export function RematchInbox({ locale }: { locale: Locale }) {
         if (e.data === "pong") return;
         try {
           const n = JSON.parse(String(e.data)) as InboxNote;
-          if (n.t !== "rematch" && n.t !== "declined") return;
+          if (!KINDS.has(n.t)) return;
           // already at that table: nothing to ask
-          if (n.t === "rematch" && new URLSearchParams(location.search).get("table") === n.code) return;
+          if (n.t !== "declined" && new URLSearchParams(location.search).get("table") === n.code) return;
           setNotes((x) => [...x.filter((y) => !(y.code === n.code && y.t === n.t)), n].slice(-3));
         } catch {
           /* not a note */

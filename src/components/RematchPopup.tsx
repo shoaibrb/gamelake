@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import { togetherStrings } from "@/lib/togetherStrings";
+import { socialStrings } from "@/lib/socialStrings";
 import { parseFlair } from "@/lib/rewards";
 import { FramedAvatar, nameClass } from "./Flair";
 import type { InboxNote } from "./RematchInbox";
@@ -31,6 +32,7 @@ function line(fn: (n: string) => string, name: string, frame: string) {
 /** The rematch pop-up (and the short "can't play now" note back to the one who asked). */
 export function RematchPopup({ locale, notes, onDone }: { locale: Locale; notes: InboxNote[]; onDone: (n: InboxNote) => void }) {
   const t = togetherStrings[locale];
+  const so = socialStrings[locale];
   const [names, setNames] = useState<Record<string, string>>({});
   useEffect(() => {
     // game names only load when a request comes in, so other pages stay light
@@ -67,19 +69,20 @@ export function RematchPopup({ locale, notes, onDone }: { locale: Locale; notes:
               </button>
             </div>
           );
+        const say = n.t === "challenge" ? so.challengesYou : n.t === "taken" ? so.tookYours : n.many ? t.invitesYou : t.wantsRematch;
         return (
-          <div key={`r${n.code}`} className={p.card} role="alertdialog" aria-label={(n.many ? t.invitesYou : t.wantsRematch)(n.from.name)}>
+          <div key={`r${n.t}${n.code}`} className={p.card} role="alertdialog" aria-label={say(n.from.name)}>
             <FramedAvatar name={n.from.name} frame={fl.frame} avatar={fl.avatar} size="md" />
             <span className={p.text}>
-              <b>{line(n.many ? t.invitesYou : t.wantsRematch, n.from.name, fl.frame)}</b>
+              <b>{line(say, n.from.name, fl.frame)}</b>
               {n.game && names[n.game] && <small>{names[n.game]}</small>}
             </span>
             <span className={p.btns}>
-              <button type="button" className={p.later} onClick={() => decline(n)}>
+              <button type="button" className={p.later} onClick={() => (n.t === "taken" ? onDone(n) : decline(n))}>
                 {t.later}
               </button>
               <a className={p.join} href={`/t/${n.code}`} onClick={() => onDone(n)}>
-                {t.join}
+                {n.t === "rematch" ? t.join : so.playNow}
               </a>
             </span>
           </div>

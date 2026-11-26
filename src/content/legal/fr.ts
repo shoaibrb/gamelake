@@ -88,6 +88,15 @@ const fr: LegalSet = {
         ],
       },
       {
+        heading: "Amis, défis et notifications",
+        body: [
+          "Avant de discuter ou d'ajouter des amis, nous vous demandons votre année de naissance. Nous gardons seulement si vous avez 13 ans ou plus, jamais l'année : sur votre compte et sur cet appareil (gl-age). Moins de 13 ans : pas de chat ni d'amis ; tous les jeux, en ligne compris, restent accessibles.",
+          "Avec un compte, vous pouvez ajouter des amis. Nous gardons vos amis, les demandes d'ami (effacées après 60 jours sans réponse), les joueurs que vous bloquez et avec quel compte vous avez joué en ligne et quand (effacé après 90 jours ; sert pour « vous avez joué ensemble » et pour savoir qui peut vous envoyer des demandes). Vos choix de confidentialité (qui peut vous envoyer des demandes, vous défier, vous voir en ligne) sont gardés avec votre compte. Tout commence en privé, et tout est effacé avec votre compte.",
+          "Les défis ouverts que vous lancez restent sur notre serveur de tables 10 minutes au plus, avec votre nom de joueur, votre niveau et le jeu ; rien d'autre n'est gardé. Vos amis voient que vous êtes en ligne seulement quand GameLake est ouvert dans l'un de vos onglets, et seulement si vous l'autorisez.",
+          "Si vous activez les notifications, nous gardons l'adresse push de votre navigateur, votre langue, votre fuseau horaire et, si vous êtes connecté, votre compte, pour que le défi d'un ami ou un défi relevé vous parvienne. Chaque push est vide ; votre appareil nous demande le texte, que nous gardons 1 jour. Nous n'en envoyons pas entre 23 h et 8 h à votre heure. Désactivez-les quand vous voulez dans Profil › Réglages.",
+        ],
+      },
+      {
         heading: "Si vous nous proposez un jeu",
         body: [
           "Quand vous envoyez un jeu depuis la page Développeurs, nous enregistrons votre nom ou celui de votre studio, votre adresse email, le titre, la description, la catégorie et les langues du jeu, les liens que vous indiquez, la langue de la page et la date d'envoi. Nous les utilisons uniquement pour examiner le jeu et vous répondre à son sujet, avec votre accord. Nous ne vous inscrivons à aucune liste de diffusion.",

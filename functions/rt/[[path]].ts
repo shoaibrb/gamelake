@@ -20,6 +20,7 @@
 import type { Lobby, Table } from "../../tables/src/index";
 import { checkOptions, isTableGame, metaOf, newCode, validCode, TABLE_GAMES, type TableGame } from "../../src/games/shared/tableProtocol";
 import { tableHint, type CfPlace } from "../../server/placement";
+import { canChallenge, friendIds, notify } from "../../server/social";
 
 interface Env {
   DB?: D1Database;
@@ -241,9 +242,76 @@ export const onRequest: PagesFunction<Env> = async ({ request: req, env }) => {
   if (user.banned) return json({ error: "banned" }, 403);
 
   // Each of these wakes table or inbox servers (paid per request): a person gets plenty for real play, a script far fewer.
-  const LIMITS: Record<string, [number, number]> = { new: [30, 600], match: [80, 600], ping: [40, 600], room: [80, 600] };
+  const LIMITS: Record<string, [number, number]> = { new: [30, 600], match: [80, 600], ping: [40, 600], room: [80, 600], challenge: [20, 600], take: [60, 600], online: [60, 600] };
   const lim = LIMITS[path];
   if (lim && !(await allowUser(env.LOBBY, user.id, path, lim[0], lim[1]))) return json({ error: "slow_down" }, 429);
+
+  const db = env.DB;
+  const lobby = env.LOBBY;
+  const board = () => lobby.get(lobby.idFromName("challenges"));
+  const inboxOf = (id: string) => lobby.get(lobby.idFromName(`inbox:${id}`));
+  const blockedOf = async (id: string) =>
+    ((await db.prepare("SELECT uid AS x FROM blocks WHERE by_uid = ? UNION SELECT by_uid AS x FROM blocks WHERE uid = ?").bind(id, id).all<{ x: string }>()).results ?? []).map((r) => r.x);
+  const body = async () => (await req.json().catch(() => ({}))) as Record<string, unknown>;
+
+  // Friends › online dots: which of your friends have GameLake open now (only people who are your friends, and only
+  // those who didn't switch "Show that I'm online" off)
+  if (path === "online") {
+    const q = await body();
+    const want = Array.isArray(q.ids) ? (q.ids as unknown[]).filter((x): x is string => typeof x === "string" && /^[A-Za-z0-9-]{8,64}$/.test(x)).slice(0, 60) : [];
+    const mine = new Set(await friendIds(db, user.id));
+    const ids = want.filter((x) => mine.has(x));
+    if (!ids.length) return json({ online: [] });
+    const hidden = new Set(
+      (
+        (await db.prepare(`SELECT id FROM users WHERE id IN (${ids.map(() => "?").join(",")}) AND prv LIKE '%"o":1%'`).bind(...ids).all<{ id: string }>()).results ?? []
+      ).map((r) => r.id),
+    );
+    const on = await Promise.all(
+      ids.filter((x) => !hidden.has(x)).map((x) => inboxOf(x).fetch("https://lobby/online").then((r) => r.json() as Promise<{ on?: boolean }>).then((r) => (r.on ? x : null)).catch(() => null)),
+    );
+    return json({ online: on.filter(Boolean) });
+  }
+
+  // Open challenges: the list (counts per game, your own, your friends'), post one, cancel yours, take one
+  if (path === "challenges") return board().fetch("https://lobby/ch-list", { method: "POST", body: JSON.stringify({ uid: user.id, friends: await friendIds(db, user.id), blocked: await blockedOf(user.id) }) });
+  if (path === "challenge/cancel") return board().fetch("https://lobby/ch-cancel", { method: "POST", body: JSON.stringify({ uid: user.id }) });
+  if (path === "challenge") {
+    const q = await body();
+    const code = String(q.code ?? "");
+    if (!validCode(code)) return json({ error: "bad_code" }, 400);
+    const r = await tableStub(code).fetch("https://table/info");
+    const t = (await r.json().catch(() => ({}))) as { ok?: boolean; game?: string; locale?: string };
+    if (!t.ok || !t.game || !isTableGame(t.game) || metaOf(t.game).friendsOnly) return json({ error: "gone" }, 404);
+    const scope = q.scope === 1 ? 1 : 0;
+    const entry = { code, game: t.game, uid: user.id, name: user.name, hat: user.hat, level: user.level, scope, locale: t.locale ?? "en" };
+    const res = (await board().fetch("https://lobby/ch-post", { method: "POST", body: JSON.stringify({ entry }) }).then((x) => x.json())) as { ok?: boolean; until?: number };
+    // friends hear about it (accounts only, at most one such note an hour from the same person)
+    if (res.ok && user.username && (await allowUser(lobby, user.id, "posted", 1, 3600))) {
+      const ids = (await friendIds(db, user.id)).slice(0, 200);
+      await Promise.all(ids.map((id) => notify(db, id, "posted", user.name, t.game!, code)));
+    }
+    return json(res);
+  }
+  if (path === "take") {
+    const q = await body();
+    const game = String(q.game ?? "");
+    const code = typeof q.code === "string" && validCode(q.code) ? q.code : undefined;
+    if (!code && !isTableGame(game)) return json({ error: "bad_game" }, 400);
+    const r = (await board()
+      .fetch("https://lobby/ch-take", { method: "POST", body: JSON.stringify({ uid: user.id, game, code, friends: await friendIds(db, user.id), blocked: await blockedOf(user.id) }) })
+      .then((x) => x.json())) as { entry?: { code: string; game: string; uid: string } | null };
+    const e = r.entry;
+    if (!e) return json({ code: null });
+    // the host: a pop-up on any open GameLake tab ("Nova took your challenge"), and a notification if none is open
+    const d = { t: "taken", code: e.code, game: e.game, from: { id: user.id, name: user.name, hat: user.hat }, at: Date.now() };
+    const live = await inboxOf(e.uid)
+      .fetch("https://lobby/push", { method: "POST", body: JSON.stringify({ d, from: user.id, key: `taken:${e.code}`, ttl: 5 * 60_000 }) })
+      .then((x) => x.json() as Promise<{ live?: boolean }>)
+      .catch(() => ({ live: false }));
+    if (!live.live) await notify(db, e.uid, "taken", user.name, e.game, e.code);
+    return json({ code: e.code, game: e.game });
+  }
 
   // Together › Rematch: pop up an invite to a table you just opened on the screens of the people you played;
   // "Not now" sends a short note back to the one who asked
@@ -251,20 +319,32 @@ export const onRequest: PagesFunction<Env> = async ({ request: req, env }) => {
     const p = (await req.json().catch(() => ({}))) as { kind?: string; code?: string; to?: unknown; many?: boolean };
     const to = Array.isArray(p.to) ? [...new Set(p.to.filter((x): x is string => typeof x === "string" && /^[A-Za-z0-9-]{8,64}$/.test(x)))].slice(0, 7) : [];
     const code = String(p.code ?? "");
-    if (!to.length || !validCode(code) || (p.kind !== "rematch" && p.kind !== "declined")) return json({ error: "bad_ping" }, 400);
+    if (!to.length || !validCode(code) || (p.kind !== "rematch" && p.kind !== "declined" && p.kind !== "challenge")) return json({ error: "bad_ping" }, 400);
     const r = await tableStub(code).fetch("https://table/info");
     const info = (await r.json().catch(() => ({}))) as { ok?: boolean; game?: string };
-    if (p.kind === "rematch" && (!info.ok || !info.game)) return json({ error: "gone" }, 404);
+    if ((p.kind === "rematch" || p.kind === "challenge") && (!info.ok || !info.game)) return json({ error: "gone" }, 404);
+    // a challenge goes only to friends who take challenges (Settings › Notifications and privacy), never across a block
+    let targets = to.filter((id) => id !== user.id);
+    if (p.kind === "challenge") {
+      const ok = await Promise.all(targets.map((id) => canChallenge(db, user.id, id)));
+      targets = targets.filter((_, i) => ok[i]);
+      if (!targets.length) return json({ ok: true, live: 0 });
+    }
     const from = { id: user.id, name: user.name, hat: user.hat };
-    const d = p.kind === "rematch" ? { t: "rematch", code, game: info.game, many: !!p.many, from, at: Date.now() } : { t: "declined", code, from, at: Date.now() };
+    const d =
+      p.kind === "declined" ? { t: "declined", code, from, at: Date.now() } : { t: p.kind, code, game: info.game, many: !!p.many, from, at: Date.now() };
     const out = await Promise.all(
-      to
-        .filter((id) => id !== user.id)
+      targets
         .map((id) =>
           env.LOBBY!.get(env.LOBBY!.idFromName(`inbox:${id}`))
             .fetch("https://lobby/push", { method: "POST", body: JSON.stringify({ d, from: user.id, key: `${p.kind}:${code}`, ttl: p.kind === "rematch" ? 10 * 60_000 : 2 * 60_000 }) })
             .then((x) => x.json() as Promise<{ live?: boolean }>)
-            .catch(() => ({ live: false })),
+            .catch(() => ({ live: false }))
+            .then(async (x) => {
+              // a friend with no GameLake tab open hears about a challenge as a notification
+              if (p.kind === "challenge" && !x.live) await notify(db, id, "challenge", user.name, info.game!, code);
+              return x;
+            }),
         ),
     );
     return json({ ok: true, live: out.filter((x) => x.live).length });

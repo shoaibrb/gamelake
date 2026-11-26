@@ -1,6 +1,6 @@
 import { getDictionary, locales, localePath, type Locale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
-import { togetherStrings } from "@/lib/togetherStrings";
+import { socialStrings } from "@/lib/socialStrings";
 import { SiteShell } from "./SiteShell";
 import { Together } from "./Together";
 import s from "./site.module.css";
@@ -13,7 +13,7 @@ export function togetherMetadata(locale: Locale) {
   return {
     ...pageMetadata({
       locale,
-      title: togetherStrings[locale].metaTitle,
+      title: socialStrings[locale].metaTitle,
       description: getDictionary(locale).metaDescription,
       alternates: togetherAlternates,
     }),

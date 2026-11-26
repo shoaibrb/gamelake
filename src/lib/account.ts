@@ -24,6 +24,8 @@ export type AccountUser = {
   staff?: "owner" | "admin" | "moderator";
   /** the person's own Patreon link (from `me`; null = never linked): server/support.ts */
   support?: SupportState | null;
+  /** the chat and Friends age check (from `me`): 0 not asked yet, 1 = 13 or older, 2 = under 13 (server/social.ts) */
+  age?: 0 | 1 | 2;
 };
 export type { SupportState };
 type Stored = { token: string; user: AccountUser };

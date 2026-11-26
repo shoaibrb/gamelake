@@ -88,6 +88,15 @@ const es: LegalSet = {
         ],
       },
       {
+        heading: "Amigos, retos y notificaciones",
+        body: [
+          "Antes de chatear o añadir amigos, te pedimos el año en que naciste. Solo guardamos si tienes 13 años o más, nunca el año: en tu cuenta y en este dispositivo (gl-age). Con menos de 13 no hay chat ni amigos; todos los juegos, también los online, siguen funcionando.",
+          "Con una cuenta puedes añadir amigos. Guardamos tus amigos, las solicitudes de amistad (se borran a los 60 días si nadie responde), los jugadores que bloqueas y con qué cuenta jugaste online y cuándo (se borra a los 90 días; sirve para \"habéis jugado juntos\" y para saber quién puede enviarte solicitudes). Tus opciones de privacidad (quién puede enviarte solicitudes, quién puede retarte, quién te ve conectado) se guardan con tu cuenta. Todo empieza en privado y todo se borra con tu cuenta.",
+          "Los retos abiertos que publicas se quedan en nuestro servidor de mesas hasta 10 minutos con tu nombre, tu nivel y el juego; no se guarda nada más. Tus amigos ven que estás conectado solo mientras GameLake está abierto en una de tus pestañas, y solo si lo permites.",
+          "Si activas las notificaciones, guardamos la dirección push de tu navegador, el idioma y la zona horaria y, si has iniciado sesión, tu cuenta, para que te llegue el reto de un amigo o el aviso de que alguien aceptó el tuyo. Cada push va vacío; tu dispositivo nos pide el texto, que guardamos 1 día. No las enviamos entre las 23:00 y las 8:00 de tu hora. Desactívalas cuando quieras en Perfil › Ajustes.",
+        ],
+      },
+      {
         heading: "Si nos envías un juego",
         body: [
           "Cuando envías un juego desde la página Para desarrolladores, guardamos tu nombre o el de tu estudio, tu email, el título, la descripción, la categoría y los idiomas del juego, los enlaces que nos das, el idioma de la página y cuándo lo enviaste. Solo lo usamos para revisar el juego y responderte sobre él, con tu consentimiento. No te añadimos a ninguna lista de correo.",

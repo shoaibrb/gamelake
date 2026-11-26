@@ -39,6 +39,7 @@ import { refreshHomeAuto } from "../../server/insights";
 import { addAction, AUTO_FILTER, AUTO_NETWORK, AUTO_REPORTS, bannedNetwork, CHAT_MIN_GAMES, cleanChat, ensureChat, FOREVER_S, muteOf, noteNetwork, REPORT_REASONS } from "../../server/chat";
 import { checkChat } from "../../server/chatFilter";
 import { sendDueReminders } from "../../server/push";
+import { cleanSocial } from "../../server/social";
 import { cleanMail, receiveMail, sendWithBinding, type OutMail } from "../../server/mail";
 import { parseMail } from "../../server/mailParse";
 import { PLUGINS } from "./plugins";
@@ -477,6 +478,7 @@ export class Table extends DurableObject<Env> {
     this.fixHost(s);
     s.status = "playing";
     s.round++;
+    if (s.round === 1) this.notePlayedWith(s);
     s.winner = null;
     s.reason = null;
     s.rematch = new Array(s.size).fill(false);
@@ -933,6 +935,16 @@ export class Table extends DurableObject<Env> {
 
   // ---- chat (private tables) ----------------------------------------------------------------------
 
+  /** "People I've played with" (Friends: who may send you a request): every pair of accounts at a table that starts. */
+  private notePlayedWith(s: State) {
+    const db = this.env.DB;
+    const ids = s.seats.filter((p): p is Player => !!p && !p.bot && !!p.acct && !p.uid.startsWith("hop-")).map((p) => p.uid);
+    if (!db || ids.length < 2) return;
+    const at = Math.floor(Date.now() / 1000);
+    const rows = ids.flatMap((a) => ids.filter((b) => b !== a).map((b) => db.prepare("INSERT INTO played_with (a, b, game, at) VALUES (?, ?, ?, ?) ON CONFLICT(a, b) DO UPDATE SET game = excluded.game, at = excluded.at").bind(a, b, s.game, at)));
+    this.ctx.waitUntil(db.batch(rows.slice(0, 56)).then(() => undefined).catch(() => undefined));
+  }
+
   /** Works out whether `p` may type: an account, 3 online games finished, and no mute. Stored with the seat. */
   private async gate(p: Player): Promise<ChatGate> {
     const db = this.env.DB;
@@ -947,6 +959,10 @@ export class Table extends DurableObject<Env> {
       const action = await addAction(db, { uid: p.uid, name: p.name, kind: "held", until, reason: AUTO_NETWORK, by: "auto" });
       return (p.chat = { can: "muted", until, reason: AUTO_NETWORK, action });
     }
+    // the age check (server/social.ts): chat only once the account confirmed 13 or older; under 13 never types
+    const who = await db.prepare("SELECT age FROM users WHERE id = ?").bind(p.uid).first<{ age: number }>().catch(() => null);
+    if (who?.age === 2) return (p.chat = { can: "young" });
+    if (!who?.age) return (p.chat = { can: "age" });
     if (p.chat?.can !== "ok") {
       const r = await db.prepare("SELECT COUNT(*) AS n FROM scores WHERE user_id = ? AND mode = 'online'").bind(p.uid).first<{ n: number }>();
       const games = r?.n ?? 0;
@@ -1263,6 +1279,10 @@ export class Table extends DurableObject<Env> {
 }
 
 /** Quick match: hands the next player the table someone is already waiting at, or a fresh one. */
+/** An open challenge: a private table its host made, listed for anyone (scope 0) or their friends (1). */
+type Challenge = { code: string; game: string; uid: string; name: string; hat: string; level: number; scope: 0 | 1; at: number; locale: string };
+const CH_TTL_MS = 10 * 60_000;
+
 /** A message for someone's inbox (a rematch request, or "can't play now" back to the sender). */
 type InboxNote = { d: Record<string, unknown>; until: number };
 
@@ -1275,6 +1295,10 @@ export class Lobby extends DurableObject<Env> {
     // The same class also runs each person's inbox ("inbox:<uid>"): their open GameLake tabs keep a socket here
     // (hibernated, so idle ones cost nothing) and rematch requests are pushed to it, or kept a while if no tab is open.
     if (url.pathname === "/inbox") return this.openInbox();
+    // Friends' dots: an inbox with an open tab means that person has GameLake open now
+    if (url.pathname === "/online") return json({ on: this.ctx.getWebSockets("inbox").length > 0 });
+    // Open challenges (one object, "challenges"): see the challenge* methods below
+    if (url.pathname.startsWith("/ch-")) return this.challenges(url.pathname, (await req.json().catch(() => ({}))) as Record<string, unknown>);
     if (url.pathname === "/push") return this.push(req);
     // Admin › Inbox: the admin API (already checked the "mail" permission) hands over a rendered email to send
     if (url.pathname === "/mail" && req.method === "POST") {
@@ -1347,6 +1371,77 @@ export class Lobby extends DurableObject<Env> {
     pick[1].held = (pick[1].held ?? 0) + 1;
     await this.ctx.storage.put("rooms", list);
     return json({ code: pick[0], people: pick[1].people });
+  }
+
+  /**
+   * Open challenges (Friends tab). One entry per person: a private table they made and are waiting at (or playing Hops
+   * beside), listed for anyone or for their friends only, for CH_TTL_MS. Take = the longest-waiting entry of a game the
+   * taker may take (never their own, never across a block), or a friend's own entry by its code. `last` keeps when each
+   * game's last challenge was taken, so a quiet game shows a real "played 6 min ago" instead of looking dead.
+   */
+  private async challenges(path: string, b: Record<string, unknown>): Promise<Response> {
+    const now = Date.now();
+    const list = (await this.ctx.storage.get<Record<string, Challenge>>("ch")) ?? {};
+    const last = (await this.ctx.storage.get<Record<string, number>>("last")) ?? {};
+    let dirty = false;
+    for (const [c, e] of Object.entries(list))
+      if (now - e.at > CH_TTL_MS) {
+        delete list[c];
+        dirty = true;
+      }
+    const uid = typeof b.uid === "string" ? b.uid : "";
+    const friends = new Set(Array.isArray(b.friends) ? (b.friends as unknown[]).filter((x): x is string => typeof x === "string").slice(0, 500) : []);
+    const blocked = new Set(Array.isArray(b.blocked) ? (b.blocked as unknown[]).filter((x): x is string => typeof x === "string").slice(0, 500) : []);
+    const mayTake = (e: Challenge) => e.uid !== uid && !blocked.has(e.uid) && (e.scope === 0 || friends.has(e.uid));
+    const save = async () => {
+      await this.ctx.storage.put("ch", list);
+      await this.ctx.storage.put("last", last);
+    };
+    if (path === "/ch-post") {
+      const e = b.entry as Challenge | undefined;
+      if (!e || typeof e.code !== "string" || typeof e.game !== "string" || typeof e.uid !== "string") return json({ error: "bad" }, 400);
+      for (const [c, x] of Object.entries(list)) if (x.uid === e.uid) delete list[c];
+      list[e.code] = { ...e, scope: e.scope === 1 ? 1 : 0, at: now };
+      if (Object.keys(list).length > 20_000) return json({ error: "full" }, 503);
+      await save();
+      return json({ ok: true, until: now + CH_TTL_MS });
+    }
+    if (path === "/ch-cancel") {
+      for (const [c, x] of Object.entries(list)) if (x.uid === uid) delete list[c];
+      await save();
+      return json({ ok: true });
+    }
+    if (path === "/ch-take") {
+      const code = typeof b.code === "string" ? b.code : "";
+      const game = typeof b.game === "string" ? b.game : "";
+      const pick = code
+        ? list[code] && mayTake(list[code])
+          ? list[code]
+          : null
+        : Object.values(list)
+            .filter((e) => e.game === game && mayTake(e))
+            .sort((x, y) => x.at - y.at)[0] ?? null;
+      if (!pick) {
+        if (dirty) await save();
+        return json({ entry: null });
+      }
+      delete list[pick.code];
+      last[pick.game] = now;
+      await save();
+      return json({ entry: pick });
+    }
+    if (path === "/ch-list") {
+      if (dirty) await save();
+      const games: Record<string, number> = {};
+      for (const e of Object.values(list)) if (mayTake(e)) games[e.game] = (games[e.game] ?? 0) + 1;
+      const mine = Object.values(list).find((e) => e.uid === uid) ?? null;
+      const fromFriends = Object.values(list)
+        .filter((e) => friends.has(e.uid) && mayTake(e))
+        .sort((x, y) => y.at - x.at)
+        .slice(0, 6);
+      return json({ games, mine: mine && { ...mine, until: mine.at + CH_TTL_MS }, friends: fromFriends, last, now });
+    }
+    return json({ error: "not_found" }, 404);
   }
 
   private async openInbox(): Promise<Response> {
@@ -1460,6 +1555,7 @@ export default {
         await job("indexnow", () => indexNow(db));
         // chat: lines after 30 days, reports and moderation steps after a year (server/chat.ts)
         await job("chat", () => cleanChat(db));
+        await job("social", () => cleanSocial(db));
         // Admin › Inbox: trash and spam older than 30 days
         await job("mail", () => cleanMail(db));
         // the home page's automatic spotlight (last 7 days per game), at most every 6 hours

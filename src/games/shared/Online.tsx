@@ -22,6 +22,8 @@ import {
 } from "./tableProtocol";
 import type { TableApi } from "./useTable";
 import { takePlayLink } from "./playLink";
+import { wantPost } from "@/lib/social";
+import { getAccount } from "@/lib/account";
 import { togetherStrings } from "@/lib/togetherStrings";
 import o from "./online.module.css";
 import { HopsBadge } from "@/components/HopsBadge";
@@ -189,6 +191,18 @@ export function OnlineOverlay({
   const t = onlineWords(locale, game);
   const meta = metaOf(game);
   const [copied, setCopied] = useState<"link" | "code" | null>(null);
+  // the posted challenge's time left ticks on its waiting card
+  const [nowMs, setNowMs] = useState(() => Date.now());
+  const postedUntil = table.posted?.until;
+  useEffect(() => {
+    if (!postedUntil) return;
+    const id = setInterval(() => setNowMs(Date.now()), 1000);
+    return () => clearInterval(id);
+  }, [postedUntil]);
+  const clock = (ms: number) => {
+    const sec = Math.ceil(ms / 1000);
+    return `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`;
+  };
   const [picking, setPicking] = useState(false);
   /** Invite screen of a game with options: the host's choices so far. */
   const [opts, setOpts] = useState<TableOptions>(() => ({ ...defaultOptions(game, true, locale), ...preset }));
@@ -435,25 +449,34 @@ export function OnlineOverlay({
                   )}
                 </>
               )}
-              {!meta.friendsOnly && (
-                <button type="button" className={`${o.choice} ${closed ? "" : o.choicePrimary}`} data-ol="choice" data-hot={closed ? undefined : ""} onClick={() => void table.quickMatch(realOnly)}>
-                  <span className={o.choiceIcon} aria-hidden="true" data-ol="ico">⚡</span>
-                  <span>
-                    <b>{t.quickMatch}</b>
-                    <small>{t.quickMatchBody}</small>
-                  </span>
-                </button>
-              )}
               {!closed && (
                 <button
                   type="button"
-                  className={`${o.choice} ${meta.friendsOnly ? o.choicePrimary : ""}`} data-ol="choice"
+                  className={`${o.choice} ${o.choicePrimary}`} data-ol="choice" data-hot=""
                   onClick={inviteFriend}
                 >
                   <span className={o.choiceIcon} aria-hidden="true" data-ol="ico">🔗</span>
                   <span>
                     <b>{t.playFriend}</b>
                     <small>{t.playFriendBody}</small>
+                  </span>
+                </button>
+              )}
+              {/* Quick match is gone (26 Nov 2026): strangers meet through open challenges on the Friends tab */}
+              {!meta.friendsOnly && !closed && (
+                <button
+                  type="button"
+                  className={o.choice}
+                  data-ol="choice"
+                  onClick={() => {
+                    wantPost(game, 0);
+                    inviteFriend();
+                  }}
+                >
+                  <span className={o.choiceIcon} aria-hidden="true" data-ol="ico">⚔</span>
+                  <span>
+                    <b>{t.postOpen}</b>
+                    <small>{t.postOpenBody}</small>
                   </span>
                 </button>
               )}
@@ -472,7 +495,7 @@ export function OnlineOverlay({
                   <small>{t.haveCodeBody}</small>
                 </span>
               </button>
-              {!noHops && !peopleOnly && !hopsless && !duel && (
+              {false && !noHops && !peopleOnly && !hopsless && !duel && (
                 <button type="button" role="switch" aria-checked={!realOnly} className={o.hopsSwitch} data-ol="hops" onClick={flipHops}>
                   <span className={o.choiceIcon} aria-hidden="true" data-ol="ico"><HopsBadge size={22} /></span>
                   <span>
@@ -567,10 +590,24 @@ export function OnlineOverlay({
                 )}
               </>
             ) : (
+              table.posted ? (
+              <>
+                <h2 className={o.title} data-ol="title">{t.postedTitle}</h2>
+                <p className={ms.endBody}>{t.postedBody(clock(Math.max(0, table.posted.until - nowMs)))}</p>
+                {/* parking needs the "taken" pop-up or notification, which reach accounts only */}
+                {table.canHops && !hopsless && !!getAccount()?.user.username && (
+                  <button type="button" className={`${o.choice} ${o.choicePrimary}`} data-ol="choice" data-hot="" onClick={table.park}>
+                    <span className={o.choiceIcon} aria-hidden="true" data-ol="ico"><HopsBadge size={22} /></span>
+                    <span><b>{t.hopsMeanwhile}</b></span>
+                  </button>
+                )}
+              </>
+              ) : (
               <>
                 <h2 className={o.title} data-ol="title">{big && view && !isHost ? t.joinedTitle : t.inviteTitle}</h2>
                 <p className={ms.endBody}>{big && view && !isHost ? t.joinedBody(view.seats[hostOf(view)]?.name ?? t.host) : t.inviteBody}</p>
               </>
+              )
             )}
             {!away && (!rematch || showLink) && (table.code ? (
               <div className={o.codeBox} data-ol="code">

@@ -8,7 +8,7 @@ import { localeNames, localePath, locales, type Locale } from "@/lib/i18n";
 import { rememberAppLanguage, useAppMode } from "@/lib/appMode";
 import { AUDIO_EVENT, isMuted, isMusicOn, setMusic, setMuted } from "@/games/shared/sfx";
 import { type Profile } from "@/games/shared/profile";
-import { DailyReminder } from "./DailyReminder";
+import { NotifySwitch, PrivacySettings } from "./SocialSettings";
 import { WallSwitch } from "./WallSwitch";
 import { SupporterSettings } from "./SupporterSettings";
 import { SavedGames } from "./OfflineLists";
@@ -98,9 +98,7 @@ export function SettingsSheet({
             ))}
           </select>
         </label>
-        <div className={m.liBlock}>
-          <DailyReminder locale={locale} compact />
-        </div>
+        <NotifySwitch locale={locale} />
       </div>
 
       {user && (
@@ -118,6 +116,8 @@ export function SettingsSheet({
         </form>
       )}
 
+      {user?.claimed && <PrivacySettings locale={locale} />}
+
       <SavedGames locale={locale} />
 
       {user?.claimed && <SupporterSettings locale={locale} />}
@@ -131,7 +131,12 @@ export function SettingsSheet({
             </p>
             <WallSwitch locale={locale} />
             <div className={m.inlineRow}>
-              <button type="button" className={m.btnGhost} onClick={() => void logout().then(onAccountChange)}>
+              <button type="button" className={m.btnGhost} onClick={() =>
+                  void logout()
+                    // this device's notifications stop carrying the account (no friends' challenges after signing out)
+                    .then(() => import("@/lib/push").then(async (p) => ((await p.pushState()) === "on" ? p.syncPush(locale) : undefined)).catch(() => null))
+                    .then(onAccountChange)
+                }>
                 {a.signOut}
               </button>
               <button

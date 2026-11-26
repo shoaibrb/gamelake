@@ -3020,6 +3020,35 @@ Join (→ `/t/<code>`) and Not now (sends "declined" back: "{name} can't play ri
 Online seats show each person's avatar in their frame with their piece colour as a dot (`.face` in online.module.css); the turn clock
 sits on the chip's top edge. The table keeps flair codes up to 64 characters (`x-hat`; 24 cut "frame~title~avatar").
 
+## Friends, open challenges, the age check, notifications (26 Nov 2026)
+Shoaib approved the canvas "Friends" (https://claude.ai/artifact/QoJun2HKhAaeSPhP1JkxDG; plan in the project doc
+gamelake-friends-build-plan). Players left online games when Quick match found nobody, so:
+- **Quick match is gone** from the online card (Online.tsx): Play a friend, Post an open challenge (⚔, games without
+  `friendsOnly`), enter a code. `?play=match` links and io drop-in rooms still work underneath. Cinder Cove's card posts too.
+- **Friends** replaced "Play together" (nav + tab bar labels; the address stays /together/, `Together.tsx`): code box, Add friend
+  by username, requests, friends online/offline with Challenge, open challenges, Play again. Strings `src/lib/socialStrings.ts`
+  (12 locales), styles `social.module.css` (one lime button a screen; selects draw their own arrow: `Select` in AgeCheck.tsx;
+  placeholders #8fa1b8).
+- **Age check** ("Before you chat", `AgeCheck.tsx`): year asked once before chat or friends; only 13+/under-13 kept (D1 `users.age`
+  1/2, browser `gl-age`; set once, `social/age`; `syncAge` copies a browser's answer to a new account). Tables' chat gate answers
+  `age` / `young` (tables/src/index.ts `gate`). Under 13 = no chat, no friends, every game still works.
+- **Server** `server/social.ts`: tables friends, friend_requests (60 d), blocks, played_with (90 d, written at a table's first
+  round start, `notePlayedWith`), push_notes (1 d), `users.prv` privacy `{r: requests 0 nobody/1 played/2 anyone, c: challenges
+  0 friends/1 nobody, o: online 0 friends/1 nobody}`, default `{r:1,c:0,o:0}`. Routes `social*` in functions/api (account only;
+  every refusal of a request answers "sent", nothing revealed). Player card `PlayerCard.tsx` (tap a name in chat or a friend row).
+- **Open challenges**: Lobby object `challenges` (`/ch-post|cancel|take|list`, 10 min TTL, one per account, scope anyone/friends)
+  behind /rt/challenges, /rt/challenge, /rt/challenge/cancel, /rt/take. Posting = an invite table made from the game page
+  (`wantPost` + `?play=invite`; useTable posts it, `table.posted`); "Play Hops while you wait" = `table.park()` (drops the socket
+  without leaving, so the seat is kept 15 min; accounts only, they get the pop-up). Taking sends the host an inbox note
+  `{t:"taken"}` + a push. A friend's direct challenge = `wantChallenge` + invite table + /rt/ping kind "challenge".
+- **Inbox**: RematchInbox now connects for every signed-in account (online dots come from it: /rt/online, Lobby `/online`), shows
+  `challenge` / `taken` notes (RematchPopup) and links the push subscription to the account (`syncPush`).
+- **Notifications** = one switch in Me › Settings (`NotifySwitch`, SocialSettings.tsx), not only the daily reminder. push_subs has
+  `uid` (subscribe sends the account's token; sign-out re-sends without). Pushes stay empty: sw.js asks POST /api/push/next for the
+  newest unseen note of that subscription's account, none = the daily reminder. Quiet hours 23–08 local.
+- The lime DAILY tag on home/category cards went (it sat on some cards and not others).
+- Privacy page section "Friends, challenges and notifications" in 12 languages (`/home/claude/tools/social/legal.py`).
+
 ## Me and Leaderboard (Nov 14 2026; Me rebuilt 23 Nov 2026)
 Me (`/me/`, `MyGames.tsx` + `meNew.module.css`, strings `meLookStrings.ts`): rebuilt to Shoaib's approved "Me makeover" mockups (phone +
 desktop on https://claude.ai/artifact/8GRMKZ5rAAqP5rvEGZFB5P): a navy hero (avatar in its frame with a pencil = opens Rewards, name as the
