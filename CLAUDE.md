@@ -1404,6 +1404,34 @@ crop of the angled render.
   are about hardest VIDEO games (listicles): no other articles.
 - No online Challenge and no Daily (Shoaib, 26 Nov 2026: an exception to the online rule; a race with no rival on screen adds nothing, and fixed levels make a Daily a repeat). Don't add them.
 
+## Puddle to Sea (idle clicker in 3D, 26 Nov 2026)
+`src/games/puddle/` (id `puddle`, /games/puddle-to-sea/ in every language, `indexIn: ["en"]` until the idle/clicker Ahrefs check; genre
+`idle` "Idle and clicker", category arcade). Shoaib picked it over Frozen Lake and approved the 3D render ("this is beautiful") with
+three asks: the land fills the whole screen (no floating chunk), the camera pulls back as the water grows, and a real game HUD (not
+cards). Mockup canvas https://claude.ai/artifact/Eyo92XhKjEQQN8GXDeZ3iG (PuddleGame.dc.html = the approved HUD direction).
+- `engine.ts` (pure, shared with the table): drops are money AND water: the lake's width follows `total` (every drop ever collected,
+  `WIDTH` log-log curve), so spending never shrinks it; 9 rain sources (×1.15 a level, opened by stage), 9 sights (multipliers, shown in
+  the valley), the cloud (tap levels), 28 finds at seeded tap counts (+3% each), storm ×5 for 30 s (charges over 150 s of play), offline
+  rain at half speed for up to 8 h, `advise` = Teach me (the buy that pays back fastest). Balance (sim `/home/claude/tools/puddle/sim.ts`):
+  pond ~3 min, lake ~16 min, big lake ~1.5 h, sea ~6 h. Fixed rules for everyone (fair play).
+- `valley.ts` (three.js, `import()` on mount behind the start card; never imported elsewhere): a log-polar terrain from 4 cm to 60 km, so
+  land always fills the screen; land and water are one mesh (`y = max(h, waterLevel)`, water painted from depth), two-scale texture
+  tiling blended by distance, tree/fern impostors from a 3 × 8 atlas (baked in Blender on Shoaib's PC, `Documents\GameLake\puddle\`,
+  Poly Haven CC0), a baked canopy tile for far views, props.glb (rocks, log, jetty, stump), sights sized in lake widths on the shore,
+  a cumulus of sprite puffs, instanced rain. Phones load the `_m` copies. Quality `tierFor("gl-puddle-q")`; the frame watch only lowers
+  the resolution. Far views (500 m+) and the sights' models are plain and want a polish pass.
+- `Puddle.tsx`: own HUD (round outlined buttons, Lilita One numbers, drop counter, stage ladder with zoom, upgrade bar with Rain/Valley
+  tabs, storm button, valley book, welcome-back card), start card with Play (fills while the valley loads; an early press is kept),
+  Challenge, How to play, Start over. Save `gl-puddle` ({s, at}) every 5 s and on hide. Board `puddle-solo` = widest lake (m), recorded
+  at each new stage; Teach me makes it practice. Upright only on phones (`UPRIGHT`). Sounds `audio.ts` (no harsh pops), music gameMusic `puddle`.
+- Challenge (race plugin `tables/src/plugins/puddle.ts`, score race 181 s): both get a fresh valley from the table's seed; the page logs
+  every tap, buy and storm with its time (`race.ts`: base-36 time deltas + one sign each, so 3 minutes of fast taps stay under the
+  20,000-character message cap) and sends the whole log; the table replays the new part and scores every drop so far on its own clock.
+  A buy that can't be afforded is skipped, taps over 16/s or actions ahead of the clock void the message. The solo valley is put aside
+  during a race and comes back after. Sim `/home/claude/tools/puddle/plugsim.ts` (page total = table score), test
+  `/home/claude/tests/puddle/net.py` (wrangler dev 8788 + pages dev 8790, both end cards), `play.py pc|ph` (out/ on 8791).
+- Cover = a crop of the real Blender render. Guide how-to-play-puddle-to-sea (en), page guides in 12 (`/home/claude/tools/puddle/guides.py`).
+
 ## Guides for Stop!, Color by Number, Color Lines (23 Nov 2026)
 Shoaib set the 900 rule aside for these ("disregard the 900 rule for now, get all ready"): every game's how-to-play guide is in all 12
 languages (`/home/claude/tools/i18nguides/*_howto.py`, shared writer `common.py`), and the Stop! categories-ideas guide (`categories-game-ideas`,

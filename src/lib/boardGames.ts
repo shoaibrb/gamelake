@@ -36,6 +36,8 @@ export const scoreGames = [
   "maze",
   // The Hardest Game: stars over every level cleared (3 with no fails, 2 with up to 3)
   "hardest",
+  // Puddle to Sea: the widest lake (metres), recorded each time the water reaches a new stage
+  "puddle",
   "wordchain",
   "stop",
   "colorbynumber",

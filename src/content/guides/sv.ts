@@ -368,6 +368,33 @@ const sv: GuideSet = {
         ["Vad är bikjang?", "När de två generalerna står mot varandra på en linje utan något emellan. Den andra sidan måste bryta det med nästa drag, annars avgör poängen."],
       ],
     },
+    puddle: {
+      intro:
+        "Spela Från Pöl till Hav gratis online: ett idle-klickspel i en verklighetstrogen 3D-dal. Tryck på regnmolnet så regnar det på en liten pöl, lägg dropparna på duggregn, bäckar, floder och vattenfall som regnar av sig själva, och se vattnet bli en damm, en sjö, en stor sjö och till sist ett hav. Varje droppe stannar i dalen, så att spendera gör aldrig vattnet mindre, och kameran drar sig längre bakåt varje gång det växer. Ingen nedladdning, och dalen fortsätter regna medan du är borta.",
+      howTo: [
+        "Tryck på Spela och tryck på molnet (eller var som helst i dalen). Varje tryck regnar droppar; på tangentbordet fungerar mellanslag eller Enter också.",
+        "Köp regn som faller av sig självt under fliken Regn: först duggregn och dagg, sedan bäckar, källor, floder, vattenfall, glaciärer, monsuner och tidvatten när vattnet växer.",
+        "Låt även molnet växa: varje nivå gör varje tryck starkare.",
+        "Köp saker till dalen under fliken Dal: stenar, vass, en brygga, ankor, en roddbåt och mer. Allt syns i dalen och gör allt regn starkare.",
+        "När stormknappen är laddad, tryck på den (eller S) för 30 sekunder med fem gånger så mycket regn.",
+        "Stegen till vänster visar pöl, damm, sjö, stor sjö och hav. Zooma med + och −, mushjulet eller två fingrar och dra för att vrida dalen.",
+      ],
+      tips: [
+        "Köp tidigt och ofta: regn som faller av sig självt får vattnet att växa även när du inte trycker.",
+        "Saker till dalen multiplicerar allt och är ofta bättre än en nivå regn till.",
+        "Tryck mycket de första minuterna: i början kommer nästan allt regn från dina tryck.",
+        "Spara stormen till precis efter ett stort regnköp: den multiplicerar allt.",
+        "Tryck ofta för att fylla dalens bok: varje fynd ger 3 % mer regn.",
+        "Vet du inte vad du ska köpa? Tryck på Hops: Lär mig lyser upp köpet som lönar sig snabbast.",
+        "Kom tillbaka senare: medan du är borta regnar det med halv kraft i upp till åtta timmar.",
+      ],
+      faq: [
+        ["Vad är ett idle-klickspel?", "Ett spel där du först trycker och sedan lägger det du tjänar på saker som fortsätter tjäna av sig själva, så att spelet går vidare även när du inte är där. Här är pengarna regndroppar och du bygger en sjö."],
+        ["Blir sjön mindre när jag spenderar droppar?", "Nej. Vattnet växer med alla droppar du någonsin samlat; dropparna du har avgör bara vad du kan köpa."],
+        ["Fortsätter det när jag stänger spelet?", "Ja. När du kommer tillbaka har det regnat med halv kraft i upp till åtta timmar."],
+        ["Vad är dalens bok?", "En samling av 28 fynd: fåglar, fiskar, växter, djur och konstiga saker. De dyker upp när du trycker och varje fynd gör regnet 3 % starkare."],
+      ],
+    },
     maze: {
       intro:
         "Spela labyrint gratis online: bär lyktan genom en häcklabyrint i natten, från stenlyktan i ena hörnet till den lysande måneporten i det andra. Varje labyrint har exakt en väg ut. Välj Lätt, Normal eller Svår (en mörk natt där bara din lykta lyser), testa dagens labyrint eller tävla mot en vän i samma labyrint.",

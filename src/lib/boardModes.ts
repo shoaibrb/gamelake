@@ -50,6 +50,7 @@ export const BOARD_TABS: Record<string, BoardTab[]> = {
   // co-op games for two (17 Nov 2026): stars collected over all levels, the fastest escape (seconds, fewest first)
   heartstring: [{ id: "stars", label: STARS }],
   hardest: [{ id: "stars", label: STARS }],
+  puddle: [{ id: "solo", label: { en: "💧 Widest lake (m)", es: "💧 Lago más ancho (m)", pt: "💧 Lago mais largo (m)", tr: "💧 En geniş göl (m)", fr: "💧 Lac le plus large (m)", de: "💧 Breitester See (m)", pl: "💧 Najszersze jezioro (m)", it: "💧 Lago più largo (m)", nl: "💧 Breedste meer (m)", sv: "💧 Bredast sjö (m)", ja: "💧 いちばん広い湖 (m)", ko: "💧 가장 넓은 호수 (m)" } }],
   // Endless: the most waves held in one game, any map
   towerdefense: [{ id: "stars", label: STARS }, { id: "endless", label: ENDLESS }],
   dirtflip: [{ id: "stars", label: STARS }, { id: "daily" }],

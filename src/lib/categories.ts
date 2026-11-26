@@ -457,6 +457,8 @@ export const GENRES: Genre[] = [
     name: { en: "Fighting games", es: "Juegos de peleas", pt: "Jogos de luta", tr: "Dövüş oyunları", fr: "Jeux de combat", de: "Kampfspiele", it: "Giochi di combattimento", pl: "Gry bijatyki", nl: "Vechtspellen", sv: "Fightingspel", ja: "格闘ゲーム", ko: "격투 게임" } },
   { id: "defense", category: "arcade", games: ["towerdefense"],
     name: { en: "Tower defense", es: "Defensa de torres", pt: "Defesa de torres", tr: "Kule savunma", fr: "Défense de tours", de: "Tower Defense", it: "Difesa delle torri", pl: "Obrona wież", nl: "Torenverdediging", sv: "Tornförsvar", ja: "タワーディフェンス", ko: "타워 디펜스" } },
+  { id: "idle", category: "arcade", games: ["puddle"],
+    name: { en: "Idle and clicker", es: "Idle y clicker", pt: "Idle e clicker", tr: "Idle ve tıklama", fr: "Idle et clicker", de: "Idle und Klicker", it: "Idle e clicker", pl: "Idle i klikanie", nl: "Idle en klikken", sv: "Idle och klick", ja: "放置・クリッカー", ko: "방치형·클리커" } },
   { id: "reflex", category: "arcade", games: ["reaction", "whackamole", "dinorun", "hardest"],
     name: { en: "Quick reflexes", es: "Reflejos rápidos", pt: "Reflexos rápidos", tr: "Hızlı refleksler", fr: "Réflexes", de: "Reaktionsspiele", it: "Riflessi veloci", pl: "Szybki refleks", nl: "Snelle reflexen", sv: "Snabba reflexer", ja: "反射神経ゲーム", ko: "순발력 게임" } },
 ];

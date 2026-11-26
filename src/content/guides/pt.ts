@@ -370,6 +370,33 @@ const pt: GuideSet = {
         ["O que é bikjang?", "Quando os dois generais ficam frente a frente numa coluna sem nada entre eles. O outro lado precisa quebrar isso no lance seguinte; se não, o jogo vai para os pontos."],
       ],
     },
+    puddle: {
+      intro:
+        "Jogue Da Poça ao Mar grátis: um jogo idle de clicar num vale 3D realista. Toque na nuvem para chover numa poça, gaste as gotas com garoa, riachos, rios e cachoeiras que chovem sozinhos e veja a água virar lagoa, lago, grande lago e, por fim, mar. Cada gota fica no vale, então gastar nunca diminui a água, e a câmera se afasta a cada vez que ela cresce. Sem download, e o vale continua chovendo enquanto você está fora.",
+      howTo: [
+        "Toque em Jogar e depois na nuvem (ou em qualquer parte do vale). Cada toque faz chover gotas; no teclado, Espaço ou Enter fazem o mesmo.",
+        "Na aba Chuva, compre chuva que cai sozinha: garoa e orvalho primeiro, depois riachos, nascentes, rios, cachoeiras, degelo, monções e marés conforme a água cresce.",
+        "Aumente também a nuvem: cada nível faz cada toque chover mais.",
+        "Na aba Vale, compre coisas para o vale: pedras, juncos, um píer, patos, um barco e mais. Cada uma aparece no vale e deixa toda a chuva mais forte.",
+        "Quando a tempestade estiver carregada, toque nela (ou S) para 30 segundos com cinco vezes mais chuva.",
+        "A escada à esquerda mostra poça, lagoa, lago, grande lago e mar. Aproxime ou afaste com + e −, a roda do mouse ou dois dedos, e arraste para girar o vale.",
+      ],
+      tips: [
+        "Compre cedo e sempre: a chuva que cai sozinha faz a água crescer mesmo sem você tocar.",
+        "As coisas do vale multiplicam tudo e muitas vezes valem mais que outro nível de chuva.",
+        "Toque bastante nos primeiros minutos: no começo, quase toda a chuva vem dos seus toques.",
+        "Use a tempestade logo depois de comprar muita chuva: ela multiplica tudo.",
+        "Toque bastante para encher o livro do vale: cada achado soma 3% a toda a chuva.",
+        "Na dúvida, toque no Hops: Me ensine destaca a compra que se paga mais rápido.",
+        "Volte depois: enquanto você está fora, o vale chove na metade da velocidade por até oito horas.",
+      ],
+      faq: [
+        ["O que é um jogo idle de clicar?", "Um jogo em que você começa tocando e depois gasta o que ganha em coisas que continuam rendendo sozinhas, então ele avança mesmo quando você não está. Aqui o dinheiro são gotas e o que você constrói é um lago."],
+        ["Gastar gotas diminui o lago?", "Não. A água cresce com todas as gotas que você já juntou; as que você tem só decidem o que pode comprar."],
+        ["Continua quando eu fecho o jogo?", "Sim. Quando você volta, o vale choveu na metade da velocidade por até oito horas."],
+        ["O que é o livro do vale?", "Uma coleção de 28 achados: aves, peixes, plantas, bichos e coisas curiosas. Eles aparecem enquanto você toca e cada um deixa a chuva 3% mais forte."],
+      ],
+    },
     maze: {
       intro:
         "Jogue labirinto grátis online: leve a lanterna por um labirinto de sebes à noite, da lanterna de pedra de um canto até o portão da lua do outro. Todo labirinto tem uma única saída. Escolha Fácil, Normal ou Difícil (uma noite escura em que só a sua lanterna ilumina), tente o labirinto do dia ou dispute com um amigo no mesmo labirinto.",

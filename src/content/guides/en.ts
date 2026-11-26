@@ -399,6 +399,36 @@ const en: GuideSet = {
         ["What is the leaderboard?", "The board counts your stars over every level you have cleared, so fewer fails on more levels climbs it."],
       ],
     },
+    puddle: {
+      intro:
+        "Play Puddle to Sea free online: an idle clicker game in a real-looking 3D valley. Tap the rain cloud to rain on a tiny puddle, spend the drops on drizzle, streams, rivers and waterfalls that rain by themselves, and watch the water spread from a puddle to a pond, a lake, a big lake and finally a sea. Every drop you collect stays in the valley, so spending never shrinks the water, and the camera pulls further back each time it grows. No download, and your valley keeps raining while you are away.",
+      howTo: [
+        "Press Play and tap the cloud (or anywhere on the valley). Every tap rains drops into the water; Space or Enter on a keyboard does the same.",
+        "Open the Rain tab in the bar at the bottom and buy rain that falls by itself: drizzle and morning dew first, then streams, springs, rivers, waterfalls, glacier melt, monsoons and tides as the water grows. Each level of a rain costs a little more than the last.",
+        "Grow the rain cloud too: every level makes each tap rain more.",
+        "Open the Valley tab for sights: stepping stones, reeds, a jetty, ducks, a rowboat and more. Each one appears in the valley and makes all of the rain stronger.",
+        "When the storm button is charged, press it (or S) for 30 seconds of five times the rain.",
+        "Watch the ladder on the left: puddle, pond, lake, big lake, sea. Each step widens the view. Zoom with the + and − buttons, the mouse wheel or two fingers, and drag to turn the valley.",
+      ],
+      tips: [
+        "Buy early and often: rain that falls by itself is what makes the water grow while you are busy elsewhere.",
+        "Sights multiply everything, so a new sight is often a better buy than one more level of rain.",
+        "Keep tapping in the first minutes. Your taps are most of the rain until drizzle and dew take over.",
+        "Save the storm for when you have just bought a lot of rain: it multiplies all of it.",
+        "Tap often to fill the valley book. Each bird, fish or plant you find adds 3% to all the rain.",
+        "Stuck on what to buy? Tap Hops: Teach me lights up the buy that pays for itself the fastest.",
+        "Come back later. While you are away the valley keeps raining at half speed for up to eight hours.",
+      ],
+      faq: [
+        ["What is an idle clicker game?", "A game where you start by tapping, then spend what you earn on things that keep earning by themselves, so the game keeps going while you are away. In Puddle to Sea the money is raindrops and what you build is a lake."],
+        ["Does spending drops make the lake smaller?", "No. The water grows with every drop you have ever collected, so you can spend freely; the drops you hold only decide what you can buy."],
+        ["How big can the water get?", "From a puddle half a metre wide to a sea many kilometres across. Puddle, pond, lake, big lake and sea are the five stages, and the sea keeps growing after that."],
+        ["Does it keep going when I close the game?", "Yes. When you come back, the valley has rained at half its usual speed for up to eight hours while you were away."],
+        ["What is the valley book?", "A collection of 28 finds: birds, fish, plants, animals and odd things like an old anchor. They turn up while you tap, and each one makes all the rain 3% stronger."],
+        ["Where is my progress saved?", "In this browser, every few seconds. If you have a GameLake account your widest lake also goes on the leaderboard."],
+        ["Is the game the same for everyone?", "Yes. Prices, rain and finds follow fixed rules; nothing changes based on how much or how often you play."],
+      ],
+    },
     maze: {
       intro:
         "Play a free maze game online: carry the lantern through a hedge maze at night, from the stone lantern in one corner to the glowing moon gate in the other. Every maze has exactly one way out. Pick Easy, Normal or Hard (a dark night where only your lantern lights the way), try the Daily maze or race a friend through the same maze.",

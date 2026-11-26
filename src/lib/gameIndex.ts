@@ -31,6 +31,7 @@ export const GAME_INDEX: Record<string, { c: Category; n: readonly string[] }> =
   "arrowwords": { c: "word", n: ["Arrow Words","Autodefinidos","Palavras Cruzadas Diretas","Çengel Bulmaca","Mots fléchés","Schwedenrätsel","Krzyżówka panoramiczna","Parole a frecce","Zweedse puzzel","Pilkorsord","アローワード","화살표 낱말퍼즐"] },
   "colorlines": { c: "puzzle", n: ["Color Lines","Líneas de Colores","Linhas de Cores","Renkli Toplar","Lignes de Couleurs","Farbkugeln","Kulki","Linee di Colori","Kleurballen","Färgkulor","カラーライン","컬러 라인"] },
   "hardest": { c: "arcade", n: ["The Hardest Game","El Juego Más Difícil","O Jogo Mais Difícil","En Zor Oyun","Le Jeu le Plus Dur","Das Schwerste Spiel","Najtrudniejsza Gra","Il Gioco Più Difficile","Het Moeilijkste Spel","Det Svåraste Spelet","いちばんむずかしいゲーム","가장 어려운 게임"] },
+  "puddle": { c: "arcade", n: ["Puddle to Sea","Del Charco al Mar","Da Poça ao Mar","Su Birikintisinden Denize","De la Flaque à la Mer","Von der Pfütze zum Meer","Od Kałuży do Morza","Dalla Pozzanghera al Mare","Van Plas tot Zee","Från Pöl till Hav","水たまりから海へ","웅덩이에서 바다로"] },
   "maze": { c: "puzzle", n: ["Maze","Laberinto","Labirinto","Labirent","Labyrinthe","Labyrinth","Labirynt","Labirinto","Doolhof","Labyrint","迷路","미로찾기"] },
   "sudoku": { c: "puzzle", n: ["Sudoku","Sudoku","Sudoku","Sudoku","Sudoku","Sudoku","Sudoku","Sudoku","Sudoku","Sudoku","ナンプレ","스도쿠"] },
   "minesweeper": { c: "puzzle", n: ["Minesweeper","Buscaminas","Campo Minado","Mayın Tarlası","Démineur","Minesweeper","Saper","Campo minato","Mijnenveger","Minröj","マインスイーパー","지뢰찾기"] },

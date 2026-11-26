@@ -368,6 +368,33 @@ const it: GuideSet = {
         ["Cos'è il bikjang?", "Quando i due generali si fronteggiano su una colonna senza niente in mezzo. L'altro schieramento deve romperlo alla mossa seguente; se no, si decide ai punti."],
       ],
     },
+    puddle: {
+      intro:
+        "Gioca gratis a Dalla Pozzanghera al Mare: un gioco idle clicker in una valle 3D realistica. Tocca la nuvola per far piovere su una piccola pozzanghera, spendi le gocce in pioggerella, ruscelli, fiumi e cascate che piovono da soli e guarda l'acqua diventare stagno, lago, grande lago e infine mare. Ogni goccia resta nella valle, quindi spendere non riduce mai l'acqua, e la telecamera si allontana ogni volta che cresce. Niente download, e la valle continua a piovere mentre sei via.",
+      howTo: [
+        "Premi Gioca e tocca la nuvola (o un punto qualsiasi della valle). Ogni tocco fa piovere gocce; sulla tastiera, Spazio o Invio fanno lo stesso.",
+        "Nella scheda Pioggia compra pioggia che cade da sola: prima pioggerella e rugiada, poi ruscelli, sorgenti, fiumi, cascate, ghiacciai, monsoni e maree man mano che l'acqua cresce.",
+        "Fai crescere anche la nuvola: ogni livello rende ogni tocco più forte.",
+        "Nella scheda Valle compra cose per la valle: pietre, canne, un pontile, anatre, una barca e altro. Ognuna compare nella valle e rafforza tutta la pioggia.",
+        "Quando il temporale è carico, premilo (o S) per 30 secondi di pioggia cinque volte più forte.",
+        "La scala a sinistra mostra pozzanghera, stagno, lago, grande lago e mare. Zooma con + e −, la rotella o due dita e trascina per girare la valle.",
+      ],
+      tips: [
+        "Compra presto e spesso: la pioggia che cade da sola fa crescere l'acqua anche quando non tocchi.",
+        "Le cose della valle moltiplicano tutto e spesso valgono più di un altro livello di pioggia.",
+        "Tocca tanto nei primi minuti: all'inizio quasi tutta la pioggia viene dai tuoi tocchi.",
+        "Usa il temporale subito dopo un grosso acquisto di pioggia: moltiplica tutto.",
+        "Tocca spesso per riempire il quaderno: ogni scoperta aggiunge il 3% a tutta la pioggia.",
+        "Non sai cosa comprare? Tocca Hops: Insegnami illumina l'acquisto che si ripaga prima.",
+        "Torna più tardi: mentre sei via, la valle piove a metà velocità fino a otto ore.",
+      ],
+      faq: [
+        ["Che cos'è un gioco idle clicker?", "Un gioco in cui inizi toccando e poi spendi quello che guadagni in cose che continuano a guadagnare da sole, così va avanti anche senza di te. Qui i soldi sono gocce di pioggia e costruisci un lago."],
+        ["Spendere gocce rimpicciolisce il lago?", "No. L'acqua cresce con tutte le gocce raccolte; quelle che hai servono solo a comprare."],
+        ["Va avanti se chiudo il gioco?", "Sì. Quando torni, la valle ha piovuto a metà velocità fino a otto ore."],
+        ["Che cos'è il quaderno della valle?", "Una raccolta di 28 scoperte: uccelli, pesci, piante, animali e oggetti curiosi. Compaiono mentre tocchi e ognuna rende la pioggia più forte del 3%."],
+      ],
+    },
     maze: {
       intro:
         "Gioca gratis a un labirinto online: porta la lanterna in un labirinto di siepi di notte, dalla lanterna di pietra in un angolo fino alla porta della luna nell'altro. Ogni labirinto ha una sola uscita. Scegli Facile, Normale o Difficile (una notte buia in cui solo la tua lanterna fa luce), prova il labirinto del giorno o sfida un amico nello stesso labirinto.",

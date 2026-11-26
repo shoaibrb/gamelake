@@ -370,6 +370,33 @@ const es: GuideSet = {
         ["¿Qué es el bikjang?", "Cuando los dos generales quedan frente a frente en una columna sin nada entre ellos. El otro bando debe romperlo en su jugada; si no, se decide por puntos."],
       ],
     },
+    puddle: {
+      intro:
+        "Juega gratis a Del Charco al Mar: un juego idle de clics en un valle 3D realista. Toca la nube para que llueva sobre un charco, gasta las gotas en llovizna, arroyos, ríos y cascadas que llueven solos, y mira cómo el agua pasa de charco a estanque, lago, gran lago y por fin mar. Cada gota se queda en el valle, así que gastar nunca encoge el agua, y la cámara se aleja cada vez que crece. Sin descargas, y el valle sigue lloviendo mientras no estás.",
+      howTo: [
+        "Pulsa Jugar y toca la nube (o cualquier parte del valle). Cada toque hace llover gotas; en el teclado, Espacio o Intro hacen lo mismo.",
+        "En la pestaña Lluvia compra lluvia que cae sola: primero llovizna y rocío, luego arroyos, manantiales, ríos, cascadas, deshielo, monzones y mareas a medida que crece el agua.",
+        "Haz crecer también la nube: cada nivel hace que cada toque llueva más.",
+        "En la pestaña Valle compra cosas para el valle: piedras, juncos, un embarcadero, patos, un bote y más. Cada una aparece en el valle y hace que toda la lluvia sea más fuerte.",
+        "Cuando el botón de tormenta esté cargado, púlsalo (o S) para 30 segundos con cinco veces más lluvia.",
+        "La escalera de la izquierda muestra charco, estanque, lago, gran lago y mar. Acerca o aleja con + y −, la rueda o dos dedos, y arrastra para girar el valle.",
+      ],
+      tips: [
+        "Compra pronto y a menudo: la lluvia que cae sola hace crecer el agua aunque no toques.",
+        "Las cosas del valle multiplican todo; a menudo valen más que otro nivel de lluvia.",
+        "Toca mucho en los primeros minutos: al principio casi toda la lluvia viene de tus toques.",
+        "Usa la tormenta justo después de comprar mucha lluvia: lo multiplica todo.",
+        "Toca a menudo para llenar el libro del valle: cada hallazgo suma un 3 % a toda la lluvia.",
+        "¿No sabes qué comprar? Toca a Hops: Enséñame ilumina la compra que antes se paga sola.",
+        "Vuelve más tarde: mientras no estás, el valle llueve a media velocidad hasta ocho horas.",
+      ],
+      faq: [
+        ["¿Qué es un juego idle de clics?", "Un juego en el que empiezas tocando y luego gastas lo ganado en cosas que siguen ganando solas, así que avanza aunque no estés. Aquí el dinero son gotas y lo que construyes es un lago."],
+        ["¿Gastar gotas hace el lago más pequeño?", "No. El agua crece con todas las gotas que has juntado; las que tienes solo deciden qué puedes comprar."],
+        ["¿Sigue avanzando si cierro el juego?", "Sí. Al volver, el valle ha llovido a media velocidad hasta ocho horas."],
+        ["¿Qué es el libro del valle?", "Una colección de 28 hallazgos: aves, peces, plantas, animales y cosas curiosas. Aparecen mientras tocas y cada uno hace la lluvia un 3 % más fuerte."],
+      ],
+    },
     maze: {
       intro:
         "Juega gratis a un laberinto online: lleva el farol por un laberinto de setos de noche, desde el farol de piedra de una esquina hasta la puerta de la luna de la otra. Cada laberinto tiene una sola salida. Elige Fácil, Normal o Difícil (una noche oscura en la que solo tu farol ilumina), prueba el laberinto del día o compite con un amigo en el mismo laberinto.",

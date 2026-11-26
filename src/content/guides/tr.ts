@@ -370,6 +370,33 @@ const tr: GuideSet = {
         ["Bikjang nedir?", "İki generalin arada hiçbir şey olmadan aynı sütunda karşı karşıya gelmesi. Diğer taraf sonraki hamlede bunu bozmalı; bozmazsa oyun puanla biter."],
       ],
     },
+    puddle: {
+      intro:
+        "Su Birikintisinden Denize'yi ücretsiz oyna: gerçekçi bir 3D vadide geçen idle tıklama oyunu. Küçük bir su birikintisine yağmur yağdırmak için buluta dokun, damlaları kendiliğinden yağan çisenti, dere, nehir ve şelalelere harca ve suyun gölet, göl, büyük göl ve sonunda deniz olmasını izle. Her damla vadide kalır, yani harcamak suyu küçültmez; su her büyüdüğünde kamera geri çekilir. İndirme yok, sen yokken de vadide yağmur yağar.",
+      howTo: [
+        "Oyna'ya bas ve buluta (ya da vadinin herhangi bir yerine) dokun. Her dokunuş damla yağdırır; klavyede Boşluk veya Enter da olur.",
+        "Alttaki Yağmur sekmesinden kendiliğinden yağan yağmur al: önce çisenti ve çiy, su büyüdükçe dereler, kaynaklar, nehirler, şelaleler, buzul erimesi, musonlar ve gelgit.",
+        "Bulutu da büyüt: her seviye dokunuşları güçlendirir.",
+        "Vadi sekmesinden vadi süsleri al: taşlar, sazlar, iskele, ördekler, kayık ve daha fazlası. Her biri vadide görünür ve tüm yağmuru artırır.",
+        "Fırtına düğmesi dolunca bas (ya da S) ve 30 saniye beş kat yağmur yağsın.",
+        "Soldaki merdiven su birikintisi, gölet, göl, büyük göl ve denizi gösterir. + ve − düğmeleri, fare tekerleği veya iki parmakla yakınlaştır; sürükleyerek vadiyi döndür.",
+      ],
+      tips: [
+        "Erken ve sık al: kendiliğinden yağan yağmur sen dokunmasan da suyu büyütür.",
+        "Vadi süsleri her şeyi çarpar; çoğu zaman bir seviye daha yağmurdan iyidir.",
+        "İlk dakikalarda bol bol dokun: başta yağmurun çoğu dokunuşlarından gelir.",
+        "Fırtınayı çok yağmur aldıktan hemen sonra kullan: hepsini çarpar.",
+        "Vadi defterini doldurmak için sık dokun: her bulgu tüm yağmura %3 ekler.",
+        "Ne alacağını bilemiyor musun? Hops'a dokun: Bana öğret, kendini en çabuk çıkaran alımı gösterir.",
+        "Sonra yine gel: sen yokken vadi sekiz saate kadar yarı hızla yağar.",
+      ],
+      faq: [
+        ["İdle tıklama oyunu nedir?", "Önce dokunarak başladığın, sonra kazandığını kendi kendine kazandıran şeylere harcadığın bir oyun; sen yokken de ilerler. Burada para yağmur damlası, kurduğun şey bir göl."],
+        ["Damla harcamak gölü küçültür mü?", "Hayır. Su, topladığın tüm damlalarla büyür; elindeki damlalar sadece neyi alabileceğini belirler."],
+        ["Oyunu kapatınca devam eder mi?", "Evet. Döndüğünde vadi sekiz saate kadar yarı hızla yağmış olur."],
+        ["Vadi defteri nedir?", "28 bulgudan oluşan bir koleksiyon: kuşlar, balıklar, bitkiler, hayvanlar ve ilginç eşyalar. Dokunurken ortaya çıkarlar ve her biri yağmuru %3 güçlendirir."],
+      ],
+    },
     maze: {
       intro:
         "Ücretsiz online labirent oyna: feneri gece çit labirentinde, bir köşedeki taş fenerden diğer köşedeki parlayan ay kapısına götür. Her labirentin tek bir çıkış yolu vardır. Kolay, Normal ya da Zor seç (sadece fenerinin aydınlattığı karanlık bir gece), günün labirentini dene ya da aynı labirentte bir arkadaşınla yarış.",

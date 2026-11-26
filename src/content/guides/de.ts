@@ -370,6 +370,33 @@ const de: GuideSet = {
         ["Was ist Bikjang?", "Wenn sich die beiden Generäle auf einer Linie ohne etwas dazwischen gegenüberstehen. Die andere Seite muss das im nächsten Zug brechen, sonst entscheiden die Punkte."],
       ],
     },
+    puddle: {
+      intro:
+        "Spiele Von der Pfütze zum Meer kostenlos online: ein Idle-Klickspiel in einem echt wirkenden 3D-Tal. Tippe auf die Regenwolke, damit es auf eine kleine Pfütze regnet, gib die Tropfen für Nieselregen, Bäche, Flüsse und Wasserfälle aus, die von selbst regnen, und sieh zu, wie aus der Pfütze ein Teich, ein See, ein großer See und schließlich ein Meer wird. Jeder Tropfen bleibt im Tal, Ausgeben macht das Wasser also nie kleiner, und die Kamera fährt jedes Mal weiter zurück. Ohne Download, und das Tal regnet weiter, während du weg bist.",
+      howTo: [
+        "Drück auf Spielen und tippe auf die Wolke (oder irgendwo ins Tal). Jeder Tipp lässt Tropfen regnen; auf der Tastatur gehen auch Leertaste und Enter.",
+        "Im Reiter Regen kaufst du Regen, der von selbst fällt: erst Nieselregen und Tau, dann Bäche, Quellen, Flüsse, Wasserfälle, Gletscherschmelze, Monsun und Gezeiten, wenn das Wasser wächst.",
+        "Lass auch die Wolke wachsen: Jede Stufe macht jeden Tipp stärker.",
+        "Im Reiter Tal kaufst du Dinge fürs Tal: Trittsteine, Schilf, einen Steg, Enten, ein Ruderboot und mehr. Alles erscheint im Tal und lässt den ganzen Regen stärker werden.",
+        "Ist der Sturm geladen, drück darauf (oder S): 30 Sekunden lang regnet es fünfmal so stark.",
+        "Die Leiter links zeigt Pfütze, Teich, See, großen See und Meer. Zoome mit + und −, dem Mausrad oder zwei Fingern und ziehe, um das Tal zu drehen.",
+      ],
+      tips: [
+        "Kauf früh und oft: Regen, der von selbst fällt, lässt das Wasser wachsen, auch wenn du nicht tippst.",
+        "Dinge fürs Tal vervielfachen alles und sind oft besser als eine weitere Regenstufe.",
+        "Tippe in den ersten Minuten viel: Am Anfang kommt fast der ganze Regen von deinen Tipps.",
+        "Heb den Sturm für direkt nach einem großen Regenkauf auf: Er vervielfacht alles.",
+        "Tippe oft, um das Talbuch zu füllen: Jeder Fund bringt 3 % mehr Regen.",
+        "Keine Ahnung, was du kaufen sollst? Tippe auf Hops: Zeig's mir leuchtet den Kauf auf, der sich am schnellsten auszahlt.",
+        "Komm später wieder: Während du weg bist, regnet es bis zu acht Stunden mit halber Kraft.",
+      ],
+      faq: [
+        ["Was ist ein Idle-Klickspiel?", "Ein Spiel, in dem du erst tippst und dann das Verdiente für Dinge ausgibst, die von selbst weiterverdienen, sodass es auch ohne dich weitergeht. Hier ist das Geld Regentropfen und du baust einen See."],
+        ["Wird der See kleiner, wenn ich Tropfen ausgebe?", "Nein. Das Wasser wächst mit allen Tropfen, die du je gesammelt hast; die Tropfen in der Hand bestimmen nur, was du kaufen kannst."],
+        ["Geht es weiter, wenn ich das Spiel schließe?", "Ja. Wenn du zurückkommst, hat es bis zu acht Stunden mit halber Kraft geregnet."],
+        ["Was ist das Talbuch?", "Eine Sammlung von 28 Funden: Vögel, Fische, Pflanzen, Tiere und seltsame Dinge. Sie tauchen beim Tippen auf, und jeder macht den Regen 3 % stärker."],
+      ],
+    },
     maze: {
       intro:
         "Spiel kostenlos ein Labyrinth online: Trag die Laterne nachts durch ein Heckenlabyrinth, von der Steinlaterne in einer Ecke zum leuchtenden Mondtor in der anderen. Jedes Labyrinth hat genau einen Weg nach draußen. Wähle Leicht, Normal oder Schwer (eine dunkle Nacht, in der nur deine Laterne leuchtet), probier das Labyrinth des Tages oder tritt gegen einen Freund im selben Labyrinth an.",

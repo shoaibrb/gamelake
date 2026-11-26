@@ -369,6 +369,33 @@ const nl: GuideSet = {
         ["Wat is bikjang?", "Als de twee generaals tegenover elkaar staan op een lijn zonder iets ertussen. De andere kant moet dat met de volgende zet breken, anders beslissen de punten."],
       ],
     },
+    puddle: {
+      intro:
+        "Speel Van Plas tot Zee gratis online: een idle klikspel in een echt ogende 3D-vallei. Tik op de regenwolk om het op een klein plasje te laten regenen, geef de druppels uit aan motregen, beekjes, rivieren en watervallen die vanzelf regenen, en zie het water een vijver, een meer, een groot meer en uiteindelijk een zee worden. Elke druppel blijft in de vallei, dus uitgeven maakt het water nooit kleiner, en de camera zoomt telkens verder uit. Geen download, en de vallei blijft regenen terwijl je weg bent.",
+      howTo: [
+        "Druk op Spelen en tik op de wolk (of ergens in de vallei). Elke tik laat druppels regenen; op een toetsenbord kan het ook met Spatie of Enter.",
+        "Koop in het tabblad Regen regen die vanzelf valt: eerst motregen en dauw, daarna beekjes, bronnen, rivieren, watervallen, smeltende gletsjers, moessons en getijden als het water groeit.",
+        "Laat ook de wolk groeien: elk niveau maakt elke tik sterker.",
+        "Koop in het tabblad Vallei dingen voor de vallei: stapstenen, riet, een steiger, eenden, een roeiboot en meer. Alles verschijnt in de vallei en maakt alle regen sterker.",
+        "Is de storm opgeladen, druk erop (of S) voor 30 seconden vijf keer zoveel regen.",
+        "De ladder links toont plas, vijver, meer, groot meer en zee. Zoom met + en −, het muiswiel of twee vingers en sleep om de vallei te draaien.",
+      ],
+      tips: [
+        "Koop vroeg en vaak: regen die vanzelf valt laat het water groeien, ook als je niet tikt.",
+        "Dingen voor de vallei vermenigvuldigen alles en zijn vaak beter dan nog een niveau regen.",
+        "Tik veel in de eerste minuten: in het begin komt bijna alle regen van je tikken.",
+        "Bewaar de storm voor vlak na een grote regenaankoop: hij vermenigvuldigt alles.",
+        "Tik vaak om het valleiboek te vullen: elke vondst geeft 3% meer regen.",
+        "Weet je niet wat je moet kopen? Tik op Hops: Leer het me licht de aankoop op die zich het snelst terugverdient.",
+        "Kom later terug: terwijl je weg bent regent het tot acht uur lang op halve kracht.",
+      ],
+      faq: [
+        ["Wat is een idle klikspel?", "Een spel waarin je eerst tikt en daarna je opbrengst uitgeeft aan dingen die vanzelf blijven opbrengen, zodat het doorgaat als je er niet bent. Hier is het geld regendruppels en bouw je een meer."],
+        ["Wordt het meer kleiner als ik druppels uitgeef?", "Nee. Het water groeit met alle druppels die je ooit hebt verzameld; de druppels die je hebt bepalen alleen wat je kunt kopen."],
+        ["Gaat het door als ik het spel sluit?", "Ja. Als je terugkomt, heeft het tot acht uur lang op halve kracht geregend."],
+        ["Wat is het valleiboek?", "Een verzameling van 28 vondsten: vogels, vissen, planten, dieren en rare dingen. Ze duiken op terwijl je tikt en elke vondst maakt de regen 3% sterker."],
+      ],
+    },
     maze: {
       intro:
         "Speel gratis een doolhof online: breng de lantaarn 's nachts door een heggendoolhof, van de stenen lantaarn in de ene hoek naar de lichtende maanpoort in de andere. Elk doolhof heeft precies één weg naar buiten. Kies Makkelijk, Normaal of Moeilijk (een donkere nacht waarin alleen je lantaarn licht geeft), probeer het doolhof van de dag of speel tegen een vriend in hetzelfde doolhof.",

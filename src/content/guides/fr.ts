@@ -370,6 +370,33 @@ const fr: GuideSet = {
         ["C'est quoi le bikjang ?", "Quand les deux généraux se font face sur une colonne sans rien entre eux. L'autre camp doit rompre ça au coup suivant ; sinon, la partie se joue aux points."],
       ],
     },
+    puddle: {
+      intro:
+        "Joue gratuitement à De la Flaque à la Mer : un jeu idle clicker dans une vallée 3D réaliste. Touche le nuage pour faire pleuvoir sur une petite flaque, dépense les gouttes en bruine, ruisseaux, rivières et cascades qui pleuvent toutes seules, et regarde l'eau devenir mare, lac, grand lac puis mer. Chaque goutte reste dans la vallée : dépenser ne fait jamais baisser l'eau, et la caméra recule à chaque fois qu'elle grandit. Sans téléchargement, et la vallée continue de pleuvoir pendant ton absence.",
+      howTo: [
+        "Appuie sur Jouer puis touche le nuage (ou n'importe où dans la vallée). Chaque toucher fait pleuvoir des gouttes ; au clavier, Espace ou Entrée font pareil.",
+        "Dans l'onglet Pluie, achète de la pluie qui tombe toute seule : bruine et rosée d'abord, puis ruisseaux, sources, rivières, cascades, fonte des glaciers, moussons et marées à mesure que l'eau grandit.",
+        "Fais aussi grandir le nuage : chaque niveau rend chaque toucher plus fort.",
+        "Dans l'onglet Vallée, achète des choses pour la vallée : pierres, roseaux, ponton, canards, barque et plus. Chacune apparaît dans la vallée et renforce toute la pluie.",
+        "Quand le bouton d'orage est chargé, appuie dessus (ou S) pour 30 secondes de pluie cinq fois plus forte.",
+        "L'échelle à gauche montre flaque, mare, lac, grand lac et mer. Zoome avec + et −, la molette ou deux doigts, et fais glisser pour tourner la vallée.",
+      ],
+      tips: [
+        "Achète tôt et souvent : la pluie qui tombe toute seule fait grandir l'eau même quand tu ne touches pas.",
+        "Les choses de la vallée multiplient tout ; elles valent souvent mieux qu'un niveau de pluie de plus.",
+        "Touche beaucoup dans les premières minutes : au début, presque toute la pluie vient de tes touchers.",
+        "Garde l'orage pour juste après un gros achat de pluie : il multiplie tout.",
+        "Touche souvent pour remplir le carnet : chaque trouvaille ajoute 3 % à toute la pluie.",
+        "Tu ne sais pas quoi acheter ? Touche Hops : Apprends-moi montre l'achat qui se rembourse le plus vite.",
+        "Reviens plus tard : pendant ton absence, la vallée pleut à moitié de sa vitesse jusqu'à huit heures.",
+      ],
+      faq: [
+        ["Qu'est-ce qu'un jeu idle clicker ?", "Un jeu où l'on commence en touchant l'écran, puis on dépense ses gains dans des choses qui rapportent toutes seules : il avance même quand on n'est pas là. Ici, l'argent, ce sont des gouttes, et ce qu'on construit, c'est un lac."],
+        ["Dépenser des gouttes fait-il rétrécir le lac ?", "Non. L'eau grandit avec toutes les gouttes jamais récoltées ; celles que tu as ne servent qu'à acheter."],
+        ["Le jeu continue-t-il quand je le ferme ?", "Oui. À ton retour, la vallée a plu à moitié de sa vitesse pendant jusqu'à huit heures."],
+        ["Qu'est-ce que le carnet de la vallée ?", "Une collection de 28 trouvailles : oiseaux, poissons, plantes, animaux et objets curieux. Elles apparaissent quand tu touches, et chacune rend la pluie 3 % plus forte."],
+      ],
+    },
     maze: {
       intro:
         "Joue gratuitement à un labyrinthe en ligne : mène la lanterne à travers un labyrinthe de haies la nuit, de la lanterne de pierre d'un coin jusqu'à la porte de lune de l'autre. Chaque labyrinthe a une seule sortie. Choisis Facile, Normal ou Difficile (une nuit noire où seule ta lanterne éclaire), essaie le labyrinthe du jour ou affronte un ami dans le même labyrinthe.",

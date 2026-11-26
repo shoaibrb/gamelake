@@ -637,6 +637,30 @@ export const games: Game[] = [
     },
   },
   {
+    id: "puddle",
+    art: "puddle",
+    category: "arcade",
+    // Idle clicker (26 Nov 2026, Shoaib picked the lake concept): a new name nobody searches yet, so English only until
+    // the idle/clicker terms are checked per market (the no-thin-translations rule).
+    indexIn: ["en"],
+    name: { en: "Puddle to Sea", es: "Del Charco al Mar", pt: "Da Poça ao Mar", tr: "Su Birikintisinden Denize", fr: "De la Flaque à la Mer", de: "Von der Pfütze zum Meer", it: "Dalla Pozzanghera al Mare", pl: "Od Kałuży do Morza", nl: "Van Plas tot Zee", sv: "Från Pöl till Hav", ja: "水たまりから海へ", ko: "웅덩이에서 바다로" },
+    slug: { en: "puddle-to-sea", es: "puddle-to-sea", pt: "puddle-to-sea", tr: "puddle-to-sea", fr: "puddle-to-sea", de: "puddle-to-sea", it: "puddle-to-sea", pl: "puddle-to-sea", nl: "puddle-to-sea", sv: "puddle-to-sea", ja: "puddle-to-sea", ko: "puddle-to-sea" },
+    blurb: {
+      en: "Tap the cloud to rain on a puddle. Buy streams, rivers and waterfalls, and watch it grow into a lake, then a sea.",
+      es: "Toca la nube para que llueva sobre un charco. Compra arroyos, ríos y cascadas y mira cómo se vuelve lago y luego mar.",
+      pt: "Toque na nuvem para chover numa poça. Compre riachos, rios e cachoeiras e veja virar lago e depois mar.",
+      tr: "Su birikintisine yağmur için buluta dokun. Dere, nehir ve şelale al; göl, sonra deniz olmasını izle.",
+      fr: "Touche le nuage pour faire pleuvoir sur une flaque. Achète ruisseaux, rivières et cascades : elle devient lac, puis mer.",
+      de: "Tippe auf die Wolke, damit es auf eine Pfütze regnet. Kauf Bäche, Flüsse und Wasserfälle und sieh zu, wie ein See und dann ein Meer daraus wird.",
+      it: "Tocca la nuvola per far piovere su una pozzanghera. Compra ruscelli, fiumi e cascate e guardala diventare lago, poi mare.",
+      pl: "Dotykaj chmury, żeby padało na kałużę. Kupuj strumienie, rzeki i wodospady i patrz, jak staje się jeziorem, a potem morzem.",
+      nl: "Tik op de wolk om het op een plas te laten regenen. Koop beekjes, rivieren en watervallen en zie er een meer en dan een zee van worden.",
+      sv: "Tryck på molnet så regnar det på en pöl. Köp bäckar, floder och vattenfall och se den bli en sjö och sedan ett hav.",
+      ja: "雲をタップして水たまりに雨を。小川や川や滝を買って、湖、そして海へと広げよう。",
+      ko: "구름을 눌러 웅덩이에 비를 내려요. 개울, 강, 폭포를 사서 호수로, 바다로 넓혀 봐요.",
+    },
+  },
+  {
     id: "maze",
     art: "maze",
     category: "puzzle",

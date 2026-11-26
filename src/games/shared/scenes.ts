@@ -1231,6 +1231,16 @@ export const SCENES: Record<string, Scene> = {
       ["rings", 94, 12, 90, 0, 0.05],
     ],
   },
+  // Puddle to Sea: a meadow green behind the valley (the game fills its box; this shows only while it loads)
+  puddle: {
+    c: ["#7da35a", "#6a9150", "#587d44"],
+    ink: "#bff3ff",
+    a: 0.06,
+    marks: [
+      ["rings", 6, 86, 120, 0],
+      ["rings", 94, 12, 90, 0, 0.05],
+    ],
+  },
   // Maze: a night garden, faint rings of lantern light at two corners
   maze: {
     c: ["#14281e", "#0f1f17", "#0a1611"],

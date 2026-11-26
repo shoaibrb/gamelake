@@ -105,6 +105,7 @@
   "/covers/pinochle.webp": "/og/pinochle-df6264e376.jpg",
   "/covers/plump.webp": "/og/plump-259de323fd.jpg",
   "/covers/pool.webp": "/og/pool-867c838a44.jpg",
+  "/covers/puddle.webp": "/og/puddle-6339f979c0.jpg",
   "/covers/pyramid.webp": "/og/pyramid-193868800c.jpg",
   "/covers/reaction.webp": "/og/reaction-218de135cf.jpg",
   "/covers/redgreen.webp": "/og/redgreen-b129a5b81b.jpg",
@@ -166,7 +167,7 @@
   "/covers/yutnori.webp": "/og/yutnori-616a5fbb99.jpg"
  },
  "sets": {
-  "cat-arcade": "/og/set-cat-arcade-b9bd362ce4.jpg",
+  "cat-arcade": "/og/set-cat-arcade-4046323cc7.jpg",
   "cat-board": "/og/set-cat-board-f70ba43e10.jpg",
   "cat-cards": "/og/set-cat-cards-5eec33df72.jpg",
   "cat-io": "/og/set-cat-io-8fc3820b17.jpg",
@@ -289,6 +290,7 @@
   "/covers/pinochle.webp": "f6c3808644",
   "/covers/plump.webp": "90ad7ade82",
   "/covers/pool.webp": "b64bf305d8",
+  "/covers/puddle.webp": "98d4a1ba3a",
   "/covers/pyramid.webp": "4fff9e59ce",
   "/covers/reaction.webp": "ed033e3835",
   "/covers/redgreen.webp": "06923588de",

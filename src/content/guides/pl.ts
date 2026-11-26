@@ -369,6 +369,33 @@ const pl: GuideSet = {
         ["Co to jest bikjang?", "Gdy dwaj generałowie stoją naprzeciw siebie na linii bez niczego pomiędzy. Druga strona musi to przerwać w następnym ruchu; jeśli nie, decydują punkty."],
       ],
     },
+    puddle: {
+      intro:
+        "Zagraj za darmo w Od Kałuży do Morza: grę idle typu clicker w realistycznej dolinie 3D. Dotykaj chmury, żeby padało na małą kałużę, wydawaj krople na mżawkę, strumienie, rzeki i wodospady, które padają same, i patrz, jak woda staje się stawem, jeziorem, wielkim jeziorem i w końcu morzem. Każda kropla zostaje w dolinie, więc wydawanie nigdy nie zmniejsza wody, a kamera oddala się, gdy rośnie. Bez pobierania, a w dolinie pada, nawet kiedy cię nie ma.",
+      howTo: [
+        "Naciśnij Graj i dotykaj chmury (albo dowolnego miejsca w dolinie). Każde dotknięcie to deszcz kropli; na klawiaturze działa też Spacja lub Enter.",
+        "W zakładce Deszcz kupuj deszcz, który pada sam: najpierw mżawkę i rosę, potem strumienie, źródła, rzeki, wodospady, lodowce, monsuny i pływy, gdy woda rośnie.",
+        "Powiększaj też chmurę: każdy poziom sprawia, że dotknięcia dają więcej.",
+        "W zakładce Dolina kupuj rzeczy do doliny: kamienie, trzciny, pomost, kaczki, łódkę i więcej. Każda pojawia się w dolinie i wzmacnia cały deszcz.",
+        "Gdy burza jest naładowana, naciśnij ją (albo S): przez 30 sekund pada pięć razy mocniej.",
+        "Drabinka po lewej pokazuje kałużę, staw, jezioro, wielkie jezioro i morze. Przybliżaj przyciskami + i −, kółkiem myszy lub dwoma palcami, a przeciągaj, żeby obracać dolinę.",
+      ],
+      tips: [
+        "Kupuj wcześnie i często: deszcz, który pada sam, powiększa wodę, nawet gdy nie dotykasz.",
+        "Rzeczy w dolinie mnożą wszystko i często są lepsze niż kolejny poziom deszczu.",
+        "Dotykaj dużo w pierwszych minutach: na początku prawie cały deszcz to twoje dotknięcia.",
+        "Użyj burzy tuż po dużych zakupach deszczu: mnoży wszystko.",
+        "Dotykaj często, żeby zapełnić księgę doliny: każde znalezisko dodaje 3% do deszczu.",
+        "Nie wiesz, co kupić? Dotknij Hopsa: Naucz mnie podświetli zakup, który najszybciej się zwróci.",
+        "Wróć później: kiedy cię nie ma, w dolinie pada z połową siły do ośmiu godzin.",
+      ],
+      faq: [
+        ["Co to jest gra idle typu clicker?", "Gra, w której zaczynasz od klikania, a potem wydajesz zarobek na rzeczy, które zarabiają same, więc gra toczy się nawet bez ciebie. Tu pieniądze to krople deszczu, a budujesz jezioro."],
+        ["Czy wydawanie kropli zmniejsza jezioro?", "Nie. Woda rośnie ze wszystkimi zebranymi kroplami; te, które masz, decydują tylko o zakupach."],
+        ["Czy gra toczy się po zamknięciu?", "Tak. Gdy wrócisz, w dolinie padało z połową siły do ośmiu godzin."],
+        ["Co to jest księga doliny?", "Kolekcja 28 znalezisk: ptaki, ryby, rośliny, zwierzęta i dziwne rzeczy. Pojawiają się, gdy dotykasz, a każde wzmacnia deszcz o 3%."],
+      ],
+    },
     maze: {
       intro:
         "Zagraj za darmo w labirynt online: przenieś latarnię nocą przez labirynt z żywopłotów, od kamiennej latarni w jednym rogu do świecącej księżycowej bramy w drugim. Każdy labirynt ma dokładnie jedno wyjście. Wybierz Łatwy, Normalny lub Trudny (ciemna noc, w której świeci tylko twoja latarnia), spróbuj labiryntu dnia albo zmierz się z przyjacielem w tym samym labiryncie.",

@@ -1,0 +1,940 @@
+/* Puddle to Sea: a game HUD over the full-screen valley (approved mockup "PuddleGame", 26 Nov 2026): chunky outlined
+   numbers in Lilita One, round buttons with a dark ink outline and a drop shadow, an upgrade bar of orbs at the bottom. */
+.look {
+  --ink: #0d3437;
+  --cz-bg: #7da35a;
+  --cz-ink: #0d3437;
+  --cz-paper: #fffbea;
+  --cz-accent: #1d8fbf;
+  --cz-full-bg: #7da35a;
+  --am-bg: #fffbea;
+  --am-ink: #0d3437;
+  --am-muted: #3b6461;
+  --am-line: rgba(13, 52, 55, 0.18);
+  --am-accent: #1d8fbf;
+  --am-on: #1d8fbf;
+  --splash: #1d8fbf;
+  --splash-text: #fff;
+}
+.root {
+  position: relative;
+  width: 100%;
+  height: min(78svh, 760px);
+  min-height: 460px;
+  overflow: hidden;
+  background: #7da35a;
+  font-family: "Lilita One", system-ui, sans-serif;
+  color: var(--ink);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+:global(html.gl-full) .root {
+  height: 100%;
+  min-height: 0;
+}
+.valley {
+  position: absolute;
+  inset: 0;
+}
+.hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.hud button,
+.hud [role="tablist"] {
+  pointer-events: auto;
+}
+
+/* round chunky buttons */
+.rb {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 4px solid var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 -6px 0 rgba(0, 0, 0, 0.18), inset 0 5px 0 rgba(255, 255, 255, 0.45), 0 5px 0 var(--ink);
+  position: relative;
+  cursor: pointer;
+  color: #fff;
+  padding: 0;
+  transition: transform 0.08s;
+}
+.rb:active {
+  transform: translateY(3px);
+  box-shadow: inset 0 -6px 0 rgba(0, 0, 0, 0.18), inset 0 5px 0 rgba(255, 255, 255, 0.45), 0 2px 0 var(--ink);
+}
+.teal {
+  background: #3c8f86;
+}
+.orange {
+  background: #e0803a;
+}
+.paper {
+  background: #fffbea;
+  color: var(--ink);
+}
+.small {
+  width: 42px;
+  height: 42px;
+  border-width: 3px;
+  box-shadow: 0 4px 0 var(--ink);
+}
+.hop {
+  background: #9be15d;
+  pointer-events: auto;
+}
+.tl,
+.tr {
+  position: absolute;
+  top: max(14px, env(safe-area-inset-top));
+  display: flex;
+  gap: 10px;
+  pointer-events: auto;
+}
+.tl {
+  left: max(16px, env(safe-area-inset-left));
+}
+.tr {
+  right: max(16px, env(safe-area-inset-right));
+}
+.badgeBottom {
+  position: absolute;
+  bottom: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 11px;
+  background: #fffbea;
+  border: 3px solid var(--ink);
+  font-family: Nunito, system-ui, sans-serif;
+  font-weight: 900;
+  font-size: 11px;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+/* outlined numbers */
+.big,
+.pop,
+.rungLab b,
+.stormLab,
+.logo {
+  color: #fff;
+  text-shadow: 0 3px 0 var(--ink), 0 -3px 0 var(--ink), 3px 0 0 var(--ink), -3px 0 0 var(--ink), 2px 2px 0 var(--ink), -2px 2px 0 var(--ink), 2px -2px 0 var(--ink), -2px -2px 0 var(--ink), 0 6px 0 var(--ink);
+}
+
+.counter {
+  position: absolute;
+  left: 50%;
+  top: max(10px, env(safe-area-inset-top));
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.pill {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 66px;
+  padding: 0 28px 0 66px;
+  border-radius: 34px;
+  background: linear-gradient(#4cc7e6, #1d8fbf);
+  border: 5px solid var(--ink);
+  box-shadow: inset 0 -9px 0 rgba(0, 40, 70, 0.25), inset 0 6px 0 rgba(255, 255, 255, 0.45), 0 6px 0 var(--ink);
+}
+.drop {
+  position: absolute;
+  left: -14px;
+  top: -14px;
+  width: 66px;
+  height: 80px;
+}
+.big {
+  font-size: 40px;
+  line-height: 1;
+  letter-spacing: 0.5px;
+  min-width: 3.2ch;
+  text-align: center;
+}
+.rate {
+  margin-top: 8px;
+  padding: 4px 14px 3px;
+  border-radius: 12px;
+  background: var(--ink);
+  color: #bff3ff;
+  font-family: Nunito, system-ui, sans-serif;
+  font-weight: 900;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+/* the ladder of stages */
+.ladder {
+  position: absolute;
+  left: max(22px, env(safe-area-inset-left));
+  top: 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+.ladderLine {
+  position: absolute;
+  left: 21px;
+  top: 18px;
+  height: calc(5 * 60px);
+  width: 8px;
+  border-radius: 4px;
+  background: var(--ink);
+  opacity: 0.85;
+}
+.rung {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+}
+.now svg {
+  margin: -9px 0 -9px -9px;
+}
+.med {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 4px solid var(--ink);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 0 var(--ink);
+  background: #bff3ff;
+}
+.later .med {
+  background: #9fb2b0;
+}
+.rungLab {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+  white-space: nowrap;
+}
+.rungLab b {
+  font-weight: 400;
+  font-size: 17px;
+  text-shadow: 0 2px 0 var(--ink), 0 -2px 0 var(--ink), 2px 0 0 var(--ink), -2px 0 0 var(--ink), 0 3px 0 var(--ink);
+}
+.now .rungLab b {
+  font-size: 22px;
+}
+.later .rungLab b {
+  opacity: 0.85;
+}
+.rungLab i {
+  font-style: normal;
+  font-family: Nunito, system-ui, sans-serif;
+  font-weight: 900;
+  font-size: 12px;
+  color: #fff;
+  text-shadow: 0 2px 0 var(--ink), 0 -1px 0 var(--ink), 1px 0 0 var(--ink), -1px 0 0 var(--ink);
+}
+.zoom {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 6px;
+  margin-left: 2px;
+  pointer-events: auto;
+}
+
+/* tap ring on the cloud and the drops that pop out */
+.ring {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 4px dashed rgba(255, 255, 255, 0.9);
+  animation: ringPulse 1.6s ease-in-out infinite;
+}
+.ringLab {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translate(-50%, 10px);
+  white-space: nowrap;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #fffbea;
+  border: 3px solid var(--ink);
+  font-family: Nunito, system-ui, sans-serif;
+  font-weight: 900;
+  font-size: 13px;
+}
+@keyframes ringPulse {
+  50% {
+    transform: translate(-50%, -50%) scale(1.08);
+  }
+}
+.pop {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-size: 26px;
+  color: #bff3ff;
+  animation: popUp 0.9s ease-out forwards;
+  white-space: nowrap;
+}
+.popBig {
+  font-size: 34px;
+  color: #ffd23f;
+}
+@keyframes popUp {
+  0% {
+    transform: translate(-50%, -30%) scale(0.6);
+    opacity: 0;
+  }
+  15% {
+    transform: translate(-50%, -60%) scale(1.1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -190%) scale(1);
+    opacity: 0;
+  }
+}
+
+/* finds and new stages */
+.toasts {
+  position: absolute;
+  right: max(16px, env(safe-area-inset-right));
+  top: 96px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-end;
+}
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 16px 7px 7px;
+  border-radius: 30px;
+  background: #fffbea;
+  border: 4px solid var(--ink);
+  box-shadow: 0 5px 0 var(--ink);
+  animation: toastIn 0.35s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+.toastStage {
+  padding: 8px 20px;
+  background: #ffd23f;
+}
+.toastIc {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #62d3ea;
+  border: 3px solid var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.toastTx {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+.toastTx small {
+  font-family: Nunito, system-ui, sans-serif;
+  font-weight: 900;
+  font-size: 11px;
+  color: #e0803a;
+  text-transform: uppercase;
+}
+.toastStage .toastTx small {
+  color: var(--ink);
+}
+.toastTx b {
+  font-weight: 400;
+  font-size: 19px;
+}
+.rare {
+  font-family: Nunito, system-ui, sans-serif;
+  font-weight: 900;
+  font-size: 11px;
+  color: #fff;
+  background: #8b5cf6;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  padding: 2px 6px;
+}
+@keyframes toastIn {
+  from {
+    transform: translateY(-14px) scale(0.85);
+    opacity: 0;
+  }
+}
+
+/* the upgrade bar */
+.bar {
+  position: absolute;
+  left: 50%;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  max-width: calc(100% - 190px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: auto;
+}
+.tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: -4px;
+  z-index: 1;
+}
+.tabs button {
+  font-family: "Lilita One", system-ui, sans-serif;
+  font-size: 16px;
+  padding: 6px 16px 9px;
+  border-radius: 14px 14px 0 0;
+  border: 3px solid var(--ink);
+  border-bottom: none;
+  background: rgba(13, 52, 55, 0.55);
+  color: #d8f2ef;
+  cursor: pointer;
+}
+.tabs .tabOn {
+  background: rgba(13, 52, 55, 0.78);
+  color: #fff;
+}
+.slots {
+  display: flex;
+  gap: 10px;
+  padding: 14px 18px 8px;
+  border-radius: 28px;
+  background: rgba(13, 52, 55, 0.6);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  overflow-x: auto;
+  max-width: 100%;
+  scrollbar-width: none;
+}
+.slots::-webkit-scrollbar {
+  display: none;
+}
+.slot {
+  flex: none;
+  width: 88px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+.slot:disabled {
+  cursor: default;
+}
+.orb {
+  position: relative;
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  border: 5px solid var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 35%, #e8f3ff, #9fb9d6);
+  box-shadow: inset 0 -8px 0 rgba(0, 0, 0, 0.18), inset 0 6px 0 rgba(255, 255, 255, 0.5), 0 5px 0 var(--ink);
+  transition: transform 0.08s;
+}
+.slot:active:not(:disabled) .orb {
+  transform: translateY(3px);
+}
+.can .orb {
+  background: radial-gradient(circle at 50% 35%, #fff3c4, #f2c14e);
+}
+.locked .orb,
+.owned .orb {
+  background: radial-gradient(circle at 50% 35%, #dfe7e6, #93a5a3);
+}
+.locked,
+.owned {
+  opacity: 0.8;
+}
+.hinted .orb,
+.storm.hinted {
+  animation: hintGlow 1s ease-in-out infinite;
+}
+@keyframes hintGlow {
+  50% {
+    box-shadow: inset 0 -8px 0 rgba(0, 0, 0, 0.18), inset 0 6px 0 rgba(255, 255, 255, 0.5), 0 5px 0 var(--ink), 0 0 0 7px rgba(255, 226, 90, 0.75), 0 0 26px 8px rgba(255, 226, 90, 0.8);
+  }
+}
+.lv {
+  position: absolute;
+  top: -7px;
+  right: -6px;
+  min-width: 28px;
+  height: 28px;
+  border-radius: 14px;
+  background: #ffd23f;
+  border: 4px solid var(--ink);
+  font-size: 14px;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 0 4px;
+}
+.tag {
+  margin-top: -9px;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 28px;
+  padding: 0 9px 0 6px;
+  border-radius: 14px;
+  background: #fffbea;
+  border: 4px solid var(--ink);
+  font-size: 15px;
+  color: var(--ink);
+  box-sizing: border-box;
+  white-space: nowrap;
+}
+.can .tag {
+  background: #9be15d;
+}
+.name {
+  margin-top: 4px;
+  max-width: 88px;
+  font-family: Nunito, system-ui, sans-serif;
+  font-weight: 900;
+  font-size: 12px;
+  line-height: 1.1;
+  color: #fff;
+  text-align: center;
+  text-shadow: 0 2px 0 var(--ink), 0 -1px 0 var(--ink), 1px 0 0 var(--ink), -1px 0 0 var(--ink);
+}
+
+/* the storm */
+.storm {
+  position: absolute;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  width: 118px;
+  height: 150px;
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  pointer-events: auto;
+  font: inherit;
+  color: #fff;
+  border-radius: 50%;
+}
+.storm:disabled {
+  cursor: default;
+}
+.stormRing {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 118px;
+  height: 118px;
+}
+.stormIc {
+  position: absolute;
+  left: 25px;
+  top: 22px;
+  width: 68px;
+  height: 68px;
+}
+.stormReady .stormRing,
+.stormOn .stormRing {
+  filter: drop-shadow(0 0 10px rgba(255, 226, 90, 0.9));
+}
+.stormReady {
+  animation: stormBob 1.4s ease-in-out infinite;
+}
+@keyframes stormBob {
+  50% {
+    transform: translateY(-4px);
+  }
+}
+.stormX {
+  position: absolute;
+  top: 0;
+  right: 2px;
+  min-width: 40px;
+  height: 32px;
+  border-radius: 16px;
+  background: #ffd23f;
+  border: 4px solid var(--ink);
+  color: var(--ink);
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+.stormLab {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 104px;
+  font-size: 24px;
+  text-align: center;
+}
+.stormSub {
+  position: absolute;
+  left: -10px;
+  right: -10px;
+  top: 134px;
+  font-family: Nunito, system-ui, sans-serif;
+  font-weight: 900;
+  font-size: 12px;
+  text-align: center;
+  text-shadow: 0 2px 0 var(--ink), 0 -1px 0 var(--ink), 1px 0 0 var(--ink), -1px 0 0 var(--ink);
+}
+
+/* cards: start, welcome back, book, rules */
+.cardWrap {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(8, 30, 28, 0.32);
+  z-index: 5;
+  overflow: auto;
+}
+.card {
+  position: relative;
+  width: min(440px, 100%);
+  max-height: 100%;
+  overflow: auto;
+  box-sizing: border-box;
+  padding: 26px 24px 22px;
+  border-radius: 28px;
+  background: #fffbea;
+  border: 5px solid var(--ink);
+  box-shadow: 0 8px 0 var(--ink);
+  text-align: center;
+  font-family: Nunito, system-ui, sans-serif;
+  color: var(--ink);
+}
+.bookCard {
+  width: min(720px, 100%);
+}
+.logo {
+  font-family: "Lilita One", system-ui, sans-serif;
+  font-weight: 400;
+  font-size: 42px;
+  line-height: 1.05;
+  margin: 4px 0 6px;
+}
+.title {
+  font-family: "Lilita One", system-ui, sans-serif;
+  font-weight: 400;
+  font-size: 28px;
+  margin: 2px 0 8px;
+}
+.sub {
+  margin: 0 0 14px;
+  font-weight: 800;
+  color: #3b6461;
+}
+.saveLine {
+  margin: -4px 0 14px;
+  font-weight: 800;
+  font-size: 14px;
+  color: #3b6461;
+}
+.saveLine b {
+  color: #1d8fbf;
+}
+.play {
+  width: 100%;
+  min-height: 58px;
+  border-radius: 20px;
+  border: 5px solid var(--ink);
+  background: #9be15d;
+  color: var(--ink);
+  font-family: "Lilita One", system-ui, sans-serif;
+  font-size: 24px;
+  cursor: pointer;
+  box-shadow: inset 0 -7px 0 rgba(0, 0, 0, 0.15), inset 0 5px 0 rgba(255, 255, 255, 0.45), 0 6px 0 var(--ink);
+}
+.play:active {
+  transform: translateY(3px);
+}
+.cardLinks {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 14px;
+}
+.link {
+  background: none;
+  border: none;
+  padding: 6px 4px;
+  font-family: Nunito, system-ui, sans-serif;
+  font-weight: 900;
+  font-size: 14px;
+  color: #1d8fbf;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.sure {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 16px;
+  background: #ffe9e4;
+  border: 3px solid var(--ink);
+}
+.sure p {
+  margin: 0 0 8px;
+  font-weight: 800;
+}
+.sure div {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  align-items: center;
+}
+.danger {
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  background: #ff6b5a;
+  color: #fff;
+  font-family: "Lilita One", system-ui, sans-serif;
+  font-size: 17px;
+  padding: 6px 14px;
+  cursor: pointer;
+}
+.close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 3px solid var(--ink);
+  background: #fff;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--ink);
+}
+.awayGot {
+  font-family: "Lilita One", system-ui, sans-serif;
+  font-size: 44px;
+  color: #1d8fbf;
+  margin: 4px 0 18px;
+}
+.rules {
+  text-align: left;
+  font-weight: 700;
+  line-height: 1.45;
+  padding-left: 22px;
+  margin: 0 0 18px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+  gap: 10px;
+}
+.find {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 6px;
+  border-radius: 16px;
+  background: #fff;
+  border: 3px solid var(--ink);
+  font-size: 13px;
+}
+.find b {
+  font-weight: 900;
+  line-height: 1.15;
+}
+.find small {
+  color: #3b6461;
+  font-weight: 800;
+  font-size: 11px;
+}
+.findIc {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #62d3ea;
+  border: 3px solid var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Lilita One", system-ui, sans-serif;
+  font-size: 22px;
+}
+.unfound {
+  background: #eef3f2;
+}
+.unfound .findIc {
+  background: #c9d3d1;
+}
+
+/* phones: the bar spans the width above the storm; the ladder shrinks to its medals */
+@media (max-width: 640px) {
+  .root {
+    height: calc(100svh - 170px);
+    min-height: 520px;
+  }
+  .rb {
+    width: 46px;
+    height: 46px;
+    border-width: 3px;
+  }
+  .tl,
+  .tr {
+    gap: 7px;
+  }
+  .counter {
+    top: max(70px, calc(env(safe-area-inset-top) + 62px));
+  }
+  .pill {
+    height: 54px;
+    padding: 0 20px 0 54px;
+  }
+  .drop {
+    width: 54px;
+    height: 66px;
+    left: -10px;
+    top: -10px;
+  }
+  .big {
+    font-size: 32px;
+  }
+  .rate {
+    font-size: 12px;
+  }
+  .ladder {
+    top: 150px;
+    left: 10px;
+    gap: 10px;
+    transform: scale(0.82);
+    transform-origin: top left;
+  }
+  .rung:not(.now) .rungLab {
+    display: none;
+  }
+  .toasts {
+    top: 150px;
+    right: 10px;
+    max-width: 62%;
+  }
+  .bar {
+    left: 0;
+    right: 0;
+    transform: none;
+    max-width: none;
+    bottom: max(8px, env(safe-area-inset-bottom));
+    padding: 0 8px;
+  }
+  .slots {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 10px 6px;
+    gap: 6px;
+    margin-right: 0;
+  }
+  .slot {
+    width: 74px;
+  }
+  .orb {
+    width: 62px;
+    height: 62px;
+    border-width: 4px;
+  }
+  .orb svg {
+    width: 34px;
+    height: 34px;
+  }
+  .storm {
+    bottom: calc(max(8px, env(safe-area-inset-bottom)) + 160px);
+    right: 8px;
+    transform: scale(0.72);
+    transform-origin: bottom right;
+  }
+}
+
+/* Challenge: a second, blue button under Play, and the race strip under the drops */
+.challenge {
+  margin-top: 12px;
+  width: 100%;
+  display: grid;
+  gap: 2px;
+  padding: 10px 14px;
+  border-radius: 18px;
+  border: 4px solid var(--ink);
+  background: #3fc0de;
+  color: var(--ink);
+  cursor: pointer;
+  text-align: center;
+  box-shadow: inset 0 -5px 0 rgba(0, 0, 0, 0.14), inset 0 4px 0 rgba(255, 255, 255, 0.4), 0 5px 0 var(--ink);
+}
+.challenge b {
+  font-family: "Lilita One", system-ui, sans-serif;
+  font-size: 19px;
+  font-weight: 400;
+}
+.challenge small {
+  font-size: 13px;
+  font-weight: 700;
+  opacity: 0.85;
+}
+.challenge:active {
+  transform: translateY(3px);
+}
+.raceBox {
+  margin-top: 8px;
+  pointer-events: none;
+  font-family: system-ui, sans-serif;
+  font-size: 13px;
+  min-width: 170px;
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+  padding: 6px 10px;
+  border-radius: 16px;
+  border: 3px solid var(--ink);
+  background: rgba(255, 251, 234, 0.92);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* phones: on the page the valley ends above the tab bar */
+@media (max-width: 640px) {
+  .root {
+    height: calc(100svh - 236px);
+    min-height: 430px;
+  }
+}
+:global(html.gl-full) .root {
+  min-height: 0;
+  border-radius: 0;
+}
