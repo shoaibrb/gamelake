@@ -465,19 +465,41 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
     if (s?.readyState === WebSocket.OPEN) s.send(JSON.stringify(m));
   }, []);
 
-  // leave politely when the page goes away
+  // leave politely when the page goes away; mid-round only drop the socket. A page that goes away mid-round is often
+  // coming back (a reload, or the host tapping their own link in a chat: 26 Nov 2026 that ended a couple's round 20 s in):
+  // the table holds the seat for AWAY_S and the same account walks back into it, so the partner's round goes on.
   useEffect(() => {
-    const bye = () => {
-      noteGaveUp();
-      close();
+    const bye = (e: PageTransitionEvent) => {
+      if (viewRef.current?.status !== "playing") {
+        noteGaveUp();
+        close();
+        return;
+      }
+      if (retryTimer.current) clearTimeout(retryTimer.current);
+      const s = ws.current;
+      ws.current = null;
+      // kept in the back/forward cache: reconnect when it's shown again (pageshow below)
+      wanted.current = e.persisted;
+      try {
+        s?.close(1000, "away");
+      } catch {
+        /* gone already */
+      }
+    };
+    const back = (e: PageTransitionEvent) => {
+      if (!e.persisted || !wanted.current || !codeRef.current || ws.current) return;
+      retries.current = 0;
+      connect(codeRef.current);
     };
     window.addEventListener("pagehide", bye);
+    window.addEventListener("pageshow", back);
     return () => {
       window.removeEventListener("pagehide", bye);
+      window.removeEventListener("pageshow", back);
       close();
       if (waitTimer.current) clearInterval(waitTimer.current);
     };
-  }, [close, noteGaveUp]);
+  }, [close, connect, noteGaveUp]);
 
   // back on the page (a phone woke up, or the host came back from sending the link): reconnect now, not after the back-off
   useEffect(() => {

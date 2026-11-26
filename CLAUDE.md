@@ -766,6 +766,11 @@ the end card switches back to Rematch, `useOnlineRound` `here` effect), and ever
 kept when its socket drops while waiting (phones sleep while the host sends the link; that used to close the table and kill the code):
 it closes when everyone has been away `WAIT_AWAY_MS` (15 min) or after the hour; quick-match tables still free the seat at once.
 `useTable` reconnects as soon as the page is visible again.
+A page that goes away MID-ROUND (pagehide while the view is "playing") only drops its socket, it never sends `leave`
+(26 Nov 2026: a host tapped their own shared link in Messages, the reload sent leave and the 2-player round ended for the
+partner 20 s in): the table holds the seat for `AWAY_S` and the same account walks back in; a page kept in the back/forward
+cache reconnects on `pageshow`. A tab really closed mid-round tells the others after 30 s. Leave buttons and pages outside a
+round still leave at once. Test `/home/claude/tests/selflink/run.py` (host opens its own /t/<code> mid-round) and `close.py`.
 Invited friends (21 Nov 2026, Shoaib: invited friends left within a minute): a private table no longer starts while someone
 seated is away (`someoneAway` in tables/src/index.ts): the host sends the link, their phone drops the socket, and the friend used to
 start a game against an empty chair and get "has left the table" 30 s later. The friend now sees "{host} stepped away" (`away` card in
@@ -3206,6 +3211,8 @@ the old player log listed games, then "shared (X)" lines with no time or table, 
   person's log in the same drawer. Players › Groups (`groups()`: people linked by shared codes, union-find; invites nobody came
   to listed apart). Players and returns › "Invites: where friends get lost" (`invitesByGame()`: invites → opened → sat → played,
   why friends didn't get in, `OUR_FAIL`), with the last two-browser test per game from `src/data/inviteTests.json`.
+  D1 takes at most 100 bound values a query: chunk any `IN (…)` list (the "played" lookup binds 4 a row, so 25 rows a query;
+  at 60 it failed the whole card once 25+ friends had sat down), and `person()` reads the latest 100 visits.
 - Every online game must enter its online step from Together's `?play=invite|match` links (Online.tsx takes them). Own-frame games
   that pick their screen themselves check `peekPlayLink()` too: Mini Golf, Drift Racing and Ragdoll Ruckus ignored the link until
   25 Nov 2026 (the host landed on the course map / garage / title and never got a table).

@@ -659,7 +659,8 @@ export async function person(db: D1Database, who: string) {
       .all<{ sid: string; day: string; started_at: number; last_at: number; active_s: number; views: number; country: string; device: string; os: string; locale: string; source: string; landing: string; uid: string | null }>()
   ).results ?? [];
   if (!visits.length) return { who, visits: [], rounds: [], acts: [], others: [], user: null };
-  const sids = visits.map((v) => v.sid);
+  // rounds and acts of the latest 100 visits: D1 takes at most 100 bound values a query
+  const sids = visits.slice(0, 100).map((v) => v.sid);
   const marks = sids.map(() => "?").join(",");
   const [rounds, acts] = await Promise.all([
     db.prepare(`SELECT sid, seq, day, game, mode, opened, started, result, again, active_s, at FROM rounds WHERE sid IN (${marks}) ORDER BY at DESC LIMIT 500`).bind(...sids).all(),
@@ -754,8 +755,9 @@ export async function invitesByGame(db: D1Database, range: number) {
   // played: a round of that game started in the same visit after sitting down
   const sat = rows.filter((r) => r.kind === "join");
   const played = new Set<string>();
-  for (let i = 0; i < sat.length; i += 60) {
-    const part = sat.slice(i, i + 60);
+  // 4 values a row: D1 takes at most 100 bound values a query (60 rows = 240 made the whole card fail)
+  for (let i = 0; i < sat.length; i += 25) {
+    const part = sat.slice(i, i + 25);
     const hits =
       (
         await db
