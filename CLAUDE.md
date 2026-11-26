@@ -3221,8 +3221,8 @@ and POST `review` {kind young|ask|clear|flag|unflag, note} (D1 `account_reviews`
   "Seems under 13" (`young`, 12 locales in chatStrings), and most regular partners having said under 13. New signs after a decision
   open the box again. Admin › Accounts filters "Flagged" and "Age signs" list them.
 - visits.tz (minutes east of UTC) comes from visit.ts. Privacy page (12 languages) names the time zone and the age checks.
-- Test: `/home/claude/tests/acct/seed.py` (pages dev 8790 with `--binding ADMIN_USERNAMES=qaowner`; chat tables must exist) and
-  `shots.py`.
+- Test: `seed.py` (pages dev 8790 with `--binding ADMIN_USERNAMES=qaowner`; chat tables must exist) and `shots.py`, saved in the
+  project doc `claude/gamelake-account-page-tests.md` (the workspace's /home/claude/tests folder doesn't survive sessions).
 
 ## Supporter program: pay what you want on Patreon (23 Nov 2026, OFF until Shoaib switches it on)
 Shoaib approved the canvas "GameLake Supporter (Patreon) mockups" (https://claude.ai/artifact/8GRMKZ5rAAqP5rvEGZFB5P): no tiers, the
@@ -3350,6 +3350,8 @@ the old player log listed games, then "shared (X)" lines with no time or table, 
   why friends didn't get in, `OUR_FAIL`), with the last two-browser test per game from `src/data/inviteTests.json`.
   D1 takes at most 100 bound values a query: chunk any `IN (…)` list (the "played" lookup binds 4 a row, so 25 rows a query;
   at 60 it failed the whole card once 25+ friends had sat down), and `person()` reads the latest 100 visits.
+  `visit_acts_code` is a PARTIAL index (`WHERE code <> ''`): every query looking codes up must say `AND a.code <> ''` too, or
+  SQLite scans the whole table (27 Nov 2026: the invites card timed out on every load and said "Could not load the invites").
 - Every online game must enter its online step from Together's `?play=invite|match` links (Online.tsx takes them). Own-frame games
   that pick their screen themselves check `peekPlayLink()` too: Mini Golf, Drift Racing and Ragdoll Ruckus ignored the link until
   25 Nov 2026 (the host landed on the course map / garage / title and never got a table).
