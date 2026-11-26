@@ -145,6 +145,29 @@ export function Starseed({ locale }: { locale: Locale }) {
   const topRef = useRef<HTMLDivElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
   const dockRef = useRef<HTMLDivElement>(null);
+  // the card row scrolls sideways when its cards don't fit (a supernova box or a narrow window): faded edges say there's
+  // more, and a mouse wheel over it scrolls it
+  const cardEdges = (el: HTMLElement) => {
+    el.toggleAttribute("data-l", el.scrollLeft > 2);
+    el.toggleAttribute("data-r", el.scrollLeft + el.clientWidth < el.scrollWidth - 2);
+  };
+  const cardsRO = useRef<ResizeObserver | null>(null);
+  const cardsRef = useCallback((el: HTMLDivElement | null) => {
+    cardsRO.current?.disconnect();
+    cardsRO.current = null;
+    if (!el) return;
+    const ro = new ResizeObserver(() => cardEdges(el));
+    ro.observe(el);
+    for (const k of Array.from(el.children)) ro.observe(k);
+    cardsRO.current = ro;
+    el.addEventListener("wheel", (e) => {
+      if (el.scrollWidth <= el.clientWidth || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+      const max = el.scrollWidth - el.clientWidth;
+      if ((e.deltaY < 0 && el.scrollLeft <= 0) || (e.deltaY > 0 && el.scrollLeft >= max - 1)) return;
+      e.preventDefault();
+      el.scrollLeft += e.deltaY;
+    }, { passive: false });
+  }, []);
   const fitRef = useRef<() => void>(() => undefined);
   const embedded = !!useEmbed();
   const o = onlineStrings[locale];
@@ -197,12 +220,9 @@ export function Starseed({ locale }: { locale: Locale }) {
 
   /** what the 3D system should show */
   const lookOf = (g: State): Look => {
-    const tu = new Set<WorldId>();
-    for (const p of pairs(g)) if (p.k !== null) {
-      tu.add(p.a);
-      tu.add(p.b);
-    }
-    return { stage: stage(g), lv: g.lv, r: g.r, moon: g.moon, tuned: [...tu], systems: g.systems };
+    const tu = new Set<WorldId>(), off = new Set<WorldId>();
+    for (const p of pairs(g)) for (const w of [p.a, p.b]) (p.k !== null ? tu : off).add(w);
+    return { stage: stage(g), lv: g.lv, r: g.r, moon: g.moon, tuned: [...tu], full: [...tu].filter((w) => !off.has(w)), systems: g.systems };
   };
   const show = (jump?: boolean) => {
     const g = st.current;
@@ -942,7 +962,7 @@ export function Starseed({ locale }: { locale: Locale }) {
                   </button>
                 ))}
               </div>
-              <div className={s.cards}>
+              <div key={tab} className={s.cards} ref={cardsRef} onScroll={(e) => cardEdges(e.currentTarget)}>
                 {tab < 2 &&
                   cards.map((c) => (
                     <button
@@ -985,7 +1005,8 @@ export function Starseed({ locale }: { locale: Locale }) {
               </div>
               {!race && sg >= 3 && (
                 <button type="button" className={`${s.nova} ${canNova(g) ? s.novaReady : ""} ${hint?.kind === "nova" ? s.hinted : ""}`} onClick={() => canNova(g) && setNovaCard(true)} disabled={!canNova(g)}>
-                  <small>{canNova(g) ? t.novaReady : `${Math.floor(novaFrac * 100)}%`}</small>
+                  <small>{canNova(g) ? t.novaReady : t.goNova}</small>
+                  {!canNova(g) && <em>{Math.floor(novaFrac * 100)}%</em>}
                   <span className={s.novaBar}>
                     <i style={{ width: `${novaFrac * 100}%` }} />
                   </span>

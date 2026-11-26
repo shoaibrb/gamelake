@@ -32,6 +32,8 @@ export type Look = {
   moon: WorldId[];
   /** worlds in a tuned pair (gold orbits, they join the beam) */
   tuned: WorldId[];
+  /** worlds whose every neighbour is in tune with them: full gold orbits (an orbit with an out-of-tune neighbour is pale) */
+  full?: WorldId[];
   systems: number;
 };
 export type System = {
@@ -367,10 +369,10 @@ export async function mountSystem(root: HTMLElement, host: Host, onProgress?: (p
       p.g.visible = p.orbit.visible = on;
       p.moon.visible = on && l.moon.includes(w.id);
       if (on) outer = Math.max(outer, l.r[w.id] + SIZE[w.id] * 2.6 * 1.6);
-      const tunedNow = l.tuned.includes(w.id);
+      const some = l.tuned.includes(w.id), all = some && (l.full ?? l.tuned).includes(w.id);
       const om = p.orbit.material as THREE.LineBasicMaterial;
-      om.color.set(tunedNow ? 0xffd58a : 0x9fb4e0);
-      om.opacity = tunedNow ? 0.55 : 0.22;
+      om.color.set(all ? 0xffd58a : some ? 0xd9c8a8 : 0x9fb4e0);
+      om.opacity = all ? 0.55 : some ? 0.32 : 0.22;
     }
     belt.visible = l.stage >= 2;
     // the belt may run off the edges: the worlds are what must fit

@@ -529,11 +529,23 @@
 }
 .cards {
   flex: 1;
+  min-width: 0;
   display: flex;
   gap: 9px;
   overflow-x: auto;
   scrollbar-width: none;
+  overscroll-behavior-x: contain;
   align-items: stretch;
+  --fl: 0px;
+  --fr: 0px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--fl), #000 calc(100% - var(--fr)), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 var(--fl), #000 calc(100% - var(--fr)), transparent);
+}
+.cards[data-l] {
+  --fl: 34px;
+}
+.cards[data-r] {
+  --fr: 34px;
 }
 .cards::-webkit-scrollbar {
   display: none;
@@ -639,7 +651,7 @@
   }
 }
 .nova {
-  flex: 0 0 150px;
+  flex: 0 0 128px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -655,12 +667,18 @@
 }
 .nova small {
   font-size: 11px;
-  letter-spacing: 0.14em;
+  text-align: center;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   font-weight: 800;
 }
+.nova em {
+  font: 800 18px system-ui, sans-serif;
+  font-style: normal;
+  color: #fff;
+}
 .novaBar {
-  width: 110px;
+  width: 96px;
   height: 4px;
   border-radius: 2px;
   background: rgba(255, 255, 255, 0.14);
