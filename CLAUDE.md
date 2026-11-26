@@ -2496,6 +2496,13 @@ rooms) and keep their shared parts: `predict.ts` (send the heading you fly, `ang
 `io` genre + `ioPage.games`/`COLOUR`/`PATCH`, `indexIn` where only one market searches it. At the end of a session that made new
 scripts, zip tests + tools again (no pictures) into `backups\tools\gl-tools-<date>.zip` and update this note.
 
+## Idle / clicker games: idle first, then clicker (Shoaib, 26 Nov 2026)
+Puddle to Sea is the first of 3–4 idle/clicker games; the hub (and later the category) goes after "idle games" first (US 30K KD 19).
+"Clicker games" (US 68K KD 55, 109K worldwide) is bigger but hard. ANY chat that sees GameLake doing well on "idle games" (top 10 in
+Search Console / Ahrefs, or the hub bringing steady clicks) must go after "clicker games" next: tell Shoaib, put Clicker in the hub's
+title and heading, and add original games for the low-KD clicker theme searches. Numbers and theme list: project doc
+gamelake-idle-clicker-market.
+
 ## Two-player / co-op hub (21 Nov 2026)
 `src/lib/twoPlayerGames.ts` + `TwoPlayerGamesView.tsx` (friends page styles): /2-player-games/ and one page per language on its market's term
 (tr iki-kisilik-oyunlar, pt jogos-cooperativos, es juegos-cooperativos, pl gry-dla-2-osob, de spiele-fuer-2, fr jeux-coop,
