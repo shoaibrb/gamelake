@@ -1253,6 +1253,31 @@
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
+.ol :global([data-ol="card"]),
+.ol :global([data-ol="card"]) p,
+.ol :global([data-ol="optname"]),
+.ol :global([data-ol="cancel"]),
+.ol :global([data-ol="waiting"]) {
+  color: var(--hs-ink);
+}
+/* ink on white paper everywhere on the card (the site's light text vanished on it) */
+.ol :global([data-ol="choice"]),
+.ol :global([data-ol="pill"]),
+.ol :global([data-ol="code"]),
+.ol :global([data-ol="input"]),
+.ol :global([data-ol="ghost"]),
+.ol :global([data-ol="close"]) {
+  background: #fff;
+  color: var(--hs-ink);
+}
+.ol :global([data-ol="choice"]) small,
+.ol :global([data-ol="code"]) small {
+  color: #3d3d3d;
+}
+.ol :global([data-ol="ico"]) {
+  background: var(--hs-yellow);
+  color: var(--hs-ink);
+}
 .ol :global([data-ol="choice"]) {
   border: 3px solid var(--hs-ink);
   border-radius: 0;
@@ -1265,7 +1290,7 @@
   border: 3px solid var(--hs-ink);
   border-radius: 0;
   background: var(--hs-red);
-  color: #fff;
+  color: var(--hs-ink);
   box-shadow: 3px 3px 0 var(--hs-ink);
 }
 .ol :global([data-ol="pill"][aria-checked="true"]) {
@@ -1316,4 +1341,9 @@
 }
 .side > .players li:not(.capRow) {
   padding-block: 2px;
+}
+/* the yellow first choice: ink on yellow (white vanished on it) */
+.ol.ol :global([data-ol="choice"][data-hot]),
+.ol.ol :global([data-ol="choice"][data-hot]) * {
+  color: var(--hs-ink);
 }

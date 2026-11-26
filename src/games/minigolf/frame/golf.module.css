@@ -908,9 +908,34 @@
   background: var(--mg-cream);
   box-shadow: 0 8px 0 var(--mg-ink);
 }
+.ol :global([data-ol="card"]),
+.ol :global([data-ol="card"]) p,
+.ol :global([data-ol="title"]),
+.ol :global([data-ol="optname"]),
+.ol :global([data-ol="cancel"]),
+.ol :global([data-ol="waiting"]) {
+  color: var(--mg-ink);
+}
 .ol :global([data-ol="title"]) {
   font-family: var(--mg-label);
   font-weight: 400;
+}
+/* choices, pills, the code box and input: ink on a tint of the cream (the site's navy text vanished on cream) */
+.ol :global([data-ol="choice"]),
+.ol :global([data-ol="pill"]),
+.ol :global([data-ol="code"]),
+.ol :global([data-ol="input"]),
+.ol :global([data-ol="ghost"]) {
+  background: rgba(43, 26, 18, 0.07);
+  color: var(--mg-ink);
+}
+.ol :global([data-ol="choice"]) small,
+.ol :global([data-ol="code"]) small {
+  color: #5c4232;
+}
+.ol :global([data-ol="ico"]) {
+  background: rgba(43, 26, 18, 0.1);
+  color: var(--mg-ink);
 }
 .ol :global([data-ol="choice"]) {
   border: 2px solid var(--mg-ink);
@@ -930,4 +955,9 @@
   border-radius: 12px;
   background: var(--mg-red);
   color: var(--mg-cream);
+}
+/* the gold first choice: every line on it in ink (the kit's own rule put cream on gold) */
+.ol.ol :global([data-ol="choice"][data-hot]),
+.ol.ol :global([data-ol="choice"][data-hot]) * {
+  color: var(--mg-ink);
 }

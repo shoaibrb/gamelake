@@ -17,6 +17,7 @@ import { HeaderMe } from "./HeaderMe";
 import { RematchInbox } from "./RematchInbox";
 import { TableNotices } from "./TableNotices";
 import { NoticeWatch } from "./notices/NoticeWatch";
+import { FriendWatch } from "./FriendWatch";
 import { ErrorLogger } from "./ErrorLogger";
 import { NavProgress } from "./NavProgress";
 import { OfflineWatcher } from "./OfflineWatcher";
@@ -148,13 +149,14 @@ export function SiteShell({
         <nav className={s.nav} aria-label={landmarks[locale].main}>
           {/* Games menu and Daily went on 16 Nov 2026 (Shoaib): Home's filters browse, the footer links the categories,
               Daily is on Me's Today strip. Each item has the phone tab bar's icon. */}
-          <Link href={localePath(locale, "together/")} className={s.navItem}>
+          <Link href={localePath(locale, "together/")} className={s.navItem} style={{ position: "relative" }}>
             <svg className={s.navIcon} viewBox="0 0 24 24" aria-hidden="true">
               <circle cx="9" cy="8.5" r="3.2" />
               <path d="M3 19.5c.8-3.2 3.1-5 6-5s5.2 1.8 6 5" />
               <circle cx="16.5" cy="9" r="2.6" />
               <path d="M15.6 14.6c2.6-.3 4.6 1.3 5.4 4.4" />
             </svg>
+            <span className={s.frBadge} aria-hidden="true" />
             <span className={s.navLabel}>{t.nav.together}</span>
           </Link>
           {christmasSeason() && (
@@ -277,6 +279,7 @@ export function SiteShell({
       <RematchInbox locale={locale} />
       <TableNotices locale={locale} />
       <NoticeWatch locale={locale} />
+      <FriendWatch />
       <ErrorLogger />
       <NavProgress />
       <ConsentBanner locale={locale} />

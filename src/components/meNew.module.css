@@ -658,3 +658,31 @@
     margin-top: var(--space-4);
   }
 }
+
+/* Friends on Me: the number of new friend requests (FriendWatch: html[data-fr] and the glfr counter) */
+.frBtn {
+  position: relative;
+}
+.frCount {
+  display: none;
+  position: absolute;
+  top: 2px;
+  right: 0;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--buoy);
+  color: var(--on-buoy);
+  font: 800 11px/18px var(--font-sans);
+  text-align: center;
+}
+.frCount::after {
+  content: counter(glfr);
+}
+:global(html[data-fr="many"]) .frCount::after {
+  content: "9+";
+}
+:global(html[data-fr]) .frCount {
+  display: block;
+}

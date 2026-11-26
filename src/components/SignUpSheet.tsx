@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState, type FormEvent, type ReactNode } from "react";
 import { ApiError, claim, login } from "@/lib/account";
 import { accountStrings } from "@/lib/accountStrings";
 import { meStrings } from "@/lib/meStrings";
@@ -14,25 +14,15 @@ const PERK_ICONS = [
   <path key="d" d="M4 5h11v10H4zM2 18h15M18 8h4v11h-4z" />,
 ];
 
-/** Pick a username and password (no email): the guest account becomes a real one and shows on the leaderboards. */
-export function SignUpSheet({
-  locale,
-  open,
-  onClose,
-  onDone,
-}: {
-  locale: Locale;
-  open: boolean;
-  onClose: () => void;
-  onDone: () => void;
-}) {
-  const t = meStrings[locale];
+/** The username and password form, with its switch to signing in (the sign-up sheet and the Friends page's card). */
+export function SignUpForm({ locale, onDone, onMode, after }: { locale: Locale; onDone: () => void; onMode?: (m: "claim" | "login") => void; after?: ReactNode }) {
   const a = accountStrings[locale];
-  const [form, setForm] = useState<"claim" | "login">("claim");
+  const [form, setFormRaw] = useState<"claim" | "login">("claim");
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
+  const setForm = (f: "claim" | "login") => (setFormRaw(f), onMode?.(f));
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
@@ -50,32 +40,8 @@ export function SignUpSheet({
     }
   };
 
-  const title = form === "claim" ? t.signupTitle : t.welcomeBack;
   return (
-    <Sheet open={open} onClose={onClose} title={title} closeLabel={t.close} hideTitle>
-      <div className={m.signHead}>
-        <span className={m.signIcon} aria-hidden="true">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            {PERK_ICONS[0]}
-          </svg>
-        </span>
-        <div>
-          <h2 className={m.signTitle}>{title}</h2>
-          <p className={m.muted}>{form === "claim" ? t.signupSub : a.signIn}</p>
-        </div>
-      </div>
-      {form === "claim" && (
-        <ul className={m.perks}>
-          {t.perks.map((p, i) => (
-            <li key={p}>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                {PERK_ICONS[i]}
-              </svg>
-              {p}
-            </li>
-          ))}
-        </ul>
-      )}
+    <>
       <form className={m.form} onSubmit={submit}>
         <label className={m.field}>
           <span>{a.username}</span>
@@ -113,10 +79,63 @@ export function SignUpSheet({
         <button type="button" className={m.linkBtn} onClick={() => (setForm(form === "claim" ? "login" : "claim"), setErr(""))}>
           {form === "claim" ? `${a.haveAccount} ${a.signIn}` : `${a.newHere} ${a.createAccount}`}
         </button>
-        <button type="button" className={m.quietBtn} onClick={onClose}>
-          {t.notNow}
-        </button>
+        {after}
       </div>
+    </>
+  );
+}
+
+/** Pick a username and password (no email): the guest account becomes a real one and shows on the leaderboards. */
+export function SignUpSheet({
+  locale,
+  open,
+  onClose,
+  onDone,
+}: {
+  locale: Locale;
+  open: boolean;
+  onClose: () => void;
+  onDone: () => void;
+}) {
+  const t = meStrings[locale];
+  const a = accountStrings[locale];
+  const [form, setForm] = useState<"claim" | "login">("claim");
+  const title = form === "claim" ? t.signupTitle : t.welcomeBack;
+  return (
+    <Sheet open={open} onClose={onClose} title={title} closeLabel={t.close} hideTitle>
+      <div className={m.signHead}>
+        <span className={m.signIcon} aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            {PERK_ICONS[0]}
+          </svg>
+        </span>
+        <div>
+          <h2 className={m.signTitle}>{title}</h2>
+          <p className={m.muted}>{form === "claim" ? t.signupSub : a.signIn}</p>
+        </div>
+      </div>
+      {form === "claim" && (
+        <ul className={m.perks}>
+          {t.perks.map((p, i) => (
+            <li key={p}>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                {PERK_ICONS[i]}
+              </svg>
+              {p}
+            </li>
+          ))}
+        </ul>
+      )}
+      <SignUpForm
+        locale={locale}
+        onDone={onDone}
+        onMode={setForm}
+        after={
+          <button type="button" className={m.quietBtn} onClick={onClose}>
+            {t.notNow}
+          </button>
+        }
+      />
     </Sheet>
   );
 }

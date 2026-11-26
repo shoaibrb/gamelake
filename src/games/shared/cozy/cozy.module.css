@@ -752,7 +752,9 @@
 }
 
 /* The online card (Challenge: quick match, invite, waiting) in the game's own colours: pass `look={cz.online}` to OnlineOverlay.
-   Its parts carry data-ol; everything reads the game's --cz-* variables, so every cozy game gets its own card. */
+   Its parts carry data-ol; everything reads the game's --cz-* variables, so every cozy game gets its own card.
+   Choices, pills, the code box and the code input are a tint of the card's own ink laid over the card (26 Nov 2026):
+   on --cz-card some looks put light ink on a light paper and the words vanished (Tower Defense, Word Guess, Water Sort …). */
 :where(.online) {
   background: rgba(10, 10, 12, 0.45);
   -webkit-backdrop-filter: blur(3px);
@@ -774,16 +776,17 @@
 .online :global([data-ol="cancel"]),
 .online :global([data-ol="waiting"]),
 .online :global([data-ol="optname"]) {
-  color: var(--cz-sub);
+  /* a little of the ink in the sub colour: several looks' --cz-sub sat just under 4.5:1 on the card */
+  color: color-mix(in srgb, var(--cz-sub) 70%, var(--cz-ink));
 }
 .online :global([data-ol="close"]),
 .online :global([data-ol="ghost"]) {
-  background: var(--cz-tool);
+  background: color-mix(in srgb, var(--cz-ink) 10%, transparent);
   border: 1px solid var(--cz-line);
   color: var(--cz-ink);
 }
 .online :global([data-ol="choice"]) {
-  background: var(--cz-card);
+  background: color-mix(in srgb, var(--cz-ink) 8%, transparent);
   border: 1px solid var(--cz-line);
   border-radius: 14px;
   color: var(--cz-ink);
@@ -793,11 +796,11 @@
   border-color: var(--cz-accent);
 }
 .online :global([data-ol="choice"]) small {
-  color: var(--cz-sub);
+  color: color-mix(in srgb, var(--cz-sub) 55%, var(--cz-ink));
 }
 /* the setup pills (seats, words, time): unpicked ones on the card's own paper, not the site's navy */
 .online :global([data-ol="pill"]) {
-  background: var(--cz-card);
+  background: color-mix(in srgb, var(--cz-ink) 8%, transparent);
   border: 1px solid var(--cz-line);
   color: var(--cz-ink);
   box-shadow: none;
@@ -823,12 +826,15 @@
   color: var(--cz-btn-ink);
 }
 .online :global([data-ol="code"]) {
-  background: var(--cz-card);
+  background: color-mix(in srgb, var(--cz-ink) 8%, transparent);
   border: 1px dashed var(--cz-accent);
   color: var(--cz-ink);
 }
+.online :global([data-ol="code"]) small {
+  color: color-mix(in srgb, var(--cz-sub) 55%, var(--cz-ink));
+}
 .online :global([data-ol="input"]) {
-  background: var(--cz-card);
+  background: color-mix(in srgb, var(--cz-ink) 8%, transparent);
   border: 2px solid var(--cz-line);
   color: var(--cz-ink);
 }

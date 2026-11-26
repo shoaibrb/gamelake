@@ -3081,6 +3081,23 @@ gamelake-friends-build-plan). Players left online games when Quick match found n
   newest unseen note of that subscription's account, none = the daily reminder. Quiet hours 23–08 local.
 - The lime DAILY tag on home/category cards went (it sat on some cards and not others).
 - Privacy page section "Friends, challenges and notifications" in 12 languages (`/home/claude/tools/social/legal.py`).
+- Round 2 (26 Nov 2026, Shoaib approved boards 12–20 of the Friends canvas):
+  - Join bar E everywhere (`JoinWithCode`: home, Friends, the friends games page): a ticket on the card navy, a deep blue stub
+    with a white ticket icon, six letter boxes drawn over ONE real input (paste and phone keyboards work), lime only on Join.
+  - Friends page: title row with Add friend (a sheet), the join bar, then requests + friends on the left (phones: a row of
+    faces) and open challenges on the right; game tiles are whole buttons with a small "Play now" / "Post one" link, never a
+    stretched button. Signed out = nothing but the sign-up card (`SignUpForm`, split out of SignUpSheet; 6 perks `gatePerks`).
+  - Request counts: `FriendWatch` (SiteShell) → `src/lib/friendCount.ts` asks `social/count?since=` (one indexed COUNT, cached a
+    minute per tab) and sets `html[data-fr]` + `--gl-fr`; the badges on Friends (header, tab bar) and Me's friends icon read the
+    CSS counter `glfr` (globals.css), Me gets the dot. Seen = the Friends page showed them (`gl-fr-seen`, newest request time).
+  - Challenges: a private table that closes (host left, nobody came back) sends `/ch-drop` to the lobby (`dropChallenge`);
+    `/rt/take` checks the table is open with a free seat and tries the next one of that game (5 at most), so nobody lands on a
+    closed table. "Not now" on a taken challenge tells the taker ("can't play right now").
+- Online card contrast (26 Nov 2026, measured on every online game, `/home/claude/tests/olcontrast/scan.py`): in the Cozy kit the
+  choices, pills, code box, input and ghost buttons are a tint of the card's own ink (`color-mix(--cz-ink 8%, transparent)`), never
+  `--cz-card`; the online card's text takes `--ink` (rooms and looks set it); Velvet's button ink and soft text are checked in code
+  (`inkOn`, `softOn`, `src/lib/contrast.ts`), and so is a room's accent ink (`roomStyle`). The player-count buttons carry
+  `data-ol="choice"`. 21 Questions and Seesaw still sit at 4.1–4.4 on a few lines (couples games wait for their own redo).
 
 ## Me and Leaderboard (Nov 14 2026; Me rebuilt 23 Nov 2026)
 Me (`/me/`, `MyGames.tsx` + `meNew.module.css`, strings `meLookStrings.ts`): rebuilt to Shoaib's approved "Me makeover" mockups (phone +

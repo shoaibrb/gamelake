@@ -509,6 +509,8 @@
 }
 .card {
   position: relative;
+  /* the look's own ink (rooms and own looks set --ink): inherited from the page it was the site's light text */
+  color: var(--ink);
 }
 /* keep the centred title clear of the × */
 .card > .title {
@@ -578,7 +580,8 @@
   min-width: 0;
 }
 .codeText small {
-  color: var(--ink-muted);
+  /* the code box's own ink (each look colours the box): the site's muted grey vanished on light papers */
+  color: inherit;
   font: 700 12px var(--font-sans);
   text-transform: uppercase;
   letter-spacing: 0.06em;

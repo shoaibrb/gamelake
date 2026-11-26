@@ -207,6 +207,16 @@ export class Table extends DurableObject<Env> {
   }
   private roomToldAt = 0;
 
+  /** A private table that closes takes its open challenge (if it had one) off the Friends list at once. */
+  private dropChallenge(s: State) {
+    if (!s.invite) return;
+    this.ctx.waitUntil(
+      this.env.LOBBY.get(this.env.LOBBY.idFromName("challenges"))
+        .fetch("https://lobby/ch-drop", { method: "POST", body: JSON.stringify({ code: s.code }) })
+        .catch(() => undefined),
+    );
+  }
+
   /**
    * Keeps the host role with someone still at the table: when the host leaves (or Hops takes over their
    * seat), it moves to the next person round the table, so the table never has to be made again.
@@ -872,7 +882,10 @@ export class Table extends DurableObject<Env> {
     const p = s.seats[seat]!;
     if (s.status === "waiting") {
       s.seats[seat] = null;
-      if (s.seats.every((x) => !x || x.bot)) s.status = "closed";
+      if (s.seats.every((x) => !x || x.bot)) {
+        s.status = "closed";
+        this.dropChallenge(s);
+      }
       else this.noticeLeft(s, p, "code");
       return;
     }
@@ -1196,7 +1209,10 @@ export class Table extends DurableObject<Env> {
       this.broadcast();
       return;
     }
-    if (s.status === "waiting" && (now >= s.createdAt + 60 * 60 * 1000 || this.allAwayUntil(s) <= now)) s.status = "closed";
+    if (s.status === "waiting" && (now >= s.createdAt + 60 * 60 * 1000 || this.allAwayUntil(s) <= now)) {
+      s.status = "closed";
+      this.dropChallenge(s);
+    }
     if ((s.status === "over" || s.status === "closed") && this.ctx.getWebSockets().length === 0) {
       // nobody's here any more: forget the table entirely, but a private table leaves a note for a day so its
       // invite link still lands on the right game ("This table has closed") instead of the home page
@@ -1405,6 +1421,15 @@ export class Lobby extends DurableObject<Env> {
       if (Object.keys(list).length > 20_000) return json({ error: "full" }, 503);
       await save();
       return json({ ok: true, until: now + CH_TTL_MS });
+    }
+    if (path === "/ch-drop") {
+      // the table closed (its host left, or nobody came back): its challenge goes with it
+      const code = typeof b.code === "string" ? b.code : "";
+      if (list[code]) {
+        delete list[code];
+        await save();
+      } else if (dirty) await save();
+      return json({ ok: true });
     }
     if (path === "/ch-cancel") {
       for (const [c, x] of Object.entries(list)) if (x.uid === uid) delete list[c];

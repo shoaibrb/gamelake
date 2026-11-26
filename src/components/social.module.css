@@ -194,29 +194,15 @@
   text-align: center;
 }
 
-/* the Friends tab */
-.top {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 12px;
-  margin-top: var(--space-4);
-}
-@media (min-width: 760px) {
-  .top {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  }
-}
-.addBox {
-  display: grid;
-  grid-template-rows: 1fr auto;
-}
+/* the Friends tab (round 2, Shoaib approved 26 Nov 2026) */
 .add {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 12px;
-  border-radius: var(--radius-lg);
-  background: var(--surface-raised);
+}
+.add .input {
+  flex: 1;
+  min-width: 0;
 }
 .addNote {
   margin: 6px 4px 0;
@@ -332,22 +318,6 @@
   color: #a0b0c3;
   line-height: 1.45;
 }
-.needAcc {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  padding: 16px;
-  border-radius: var(--radius-lg);
-  background: var(--surface-raised);
-}
-.needAcc p {
-  flex: 1;
-  min-width: 220px;
-  margin: 0;
-  color: var(--ink);
-  line-height: 1.45;
-}
 
 /* a friend's challenge and your own */
 .banner {
@@ -425,8 +395,21 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  padding: 0;
+  border: 1.5px solid transparent;
   border-radius: var(--radius-lg);
   background: var(--surface-raised);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.tile:hover {
+  border-color: var(--line);
+}
+.tile:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
 }
 .tileArt {
   position: relative;
@@ -473,13 +456,33 @@
   color: #a0b0c3;
   font-size: 13px;
 }
-.tileBody .out {
-  margin-top: 8px;
+.tileRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
 }
-.allBtn {
-  display: block;
-  width: 100%;
-  margin-top: 12px;
+.tileRow small {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.tileGo,
+.tileAct {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex: none;
+  font: 800 13px var(--font-sans);
+  white-space: nowrap;
+}
+.tileGo {
+  color: var(--splash-text);
+}
+.tileAct {
+  color: var(--ink);
 }
 .quietCard {
   display: flex;
@@ -587,4 +590,273 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+/* page, title row and columns */
+/* div.: beats together.module.css's .page (960 px), whichever file the page loads last */
+div.fpage {
+  max-width: 1120px;
+}
+.titleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.addBtn svg {
+  flex: none;
+}
+@media (max-width: 640px) {
+  .addBtn {
+    width: 44px;
+    padding: 0;
+  }
+  .addBtn span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+}
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  margin-top: 24px;
+}
+.left,
+.right {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+.right {
+  gap: 28px;
+}
+.card {
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: var(--surface-raised);
+}
+.card .sub {
+  margin-top: 0;
+}
+.card .people {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+.card .person {
+  padding: 10px 0;
+  border-radius: 0;
+  background: none;
+  border-bottom: 1px solid #22324a;
+}
+.card .person:last-child {
+  border-bottom: 0;
+}
+.iconOnly {
+  width: 36px;
+  padding: 0;
+}
+.linkBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 14px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--splash-text);
+  font: 800 14px var(--font-sans);
+  cursor: pointer;
+}
+.facesHead .linkBtn {
+  margin: 0;
+  font-size: 13px;
+}
+.bannerHot {
+  border-color: #ff7aa2;
+  background: var(--surface-raised);
+}
+.bannerMine {
+  border-style: dashed;
+}
+
+/* phones: friends as a row of faces; the list shows on wider screens */
+.facesSec {
+  order: -1;
+}
+.facesHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.facesHead .sub {
+  margin: 0;
+}
+.faces {
+  display: flex;
+  gap: 4px;
+  margin: 0;
+  padding: 0 0 4px;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.faces::-webkit-scrollbar {
+  display: none;
+}
+.faces[data-all] {
+  flex-wrap: wrap;
+  overflow: visible;
+}
+.face {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 68px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+.face small {
+  max-width: 64px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font: 700 12px var(--font-sans);
+}
+.face .dot::after {
+  border-color: var(--surface);
+}
+.faceOff {
+  color: #a0b0c3;
+}
+.faceAdd {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 2px dashed #3c5272;
+  border-radius: 50%;
+  color: #a0b0c3;
+}
+.listSec {
+  display: none;
+}
+@media (min-width: 900px) {
+  .cols {
+    grid-template-columns: 340px minmax(0, 1fr);
+    align-items: start;
+    gap: 28px;
+  }
+  .facesSec {
+    display: none;
+  }
+  .listSec {
+    display: block;
+  }
+  .card .people {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* signed out: nothing but the sign-up card */
+.gatePage {
+  display: grid;
+  place-items: center;
+  min-height: calc(100svh - 220px);
+  max-width: none;
+}
+.gate {
+  width: min(420px, 100%);
+  padding: 24px 22px 20px;
+  border: 1.5px solid var(--line);
+  border-radius: 24px;
+  background: var(--surface-raised);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+  text-align: center;
+}
+.gateFaces {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+.gateFaces span {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border: 3px solid var(--surface-raised);
+  border-radius: 50%;
+  color: var(--on-splash);
+  font: 800 19px var(--font-display);
+}
+.gateFaces span:nth-child(2) {
+  width: 58px;
+  height: 58px;
+  margin: 0 -12px;
+  z-index: 1;
+}
+.gateTitle {
+  margin: 0;
+  font: 800 26px / 1.15 var(--font-display);
+}
+.gateSub {
+  margin: 8px auto 16px;
+  max-width: 320px;
+  color: #c9d4e3;
+  line-height: 1.45;
+}
+.gatePerks {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 320px;
+  margin: 0 auto 18px;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+  font-size: 14px;
+}
+.gatePerks li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.gatePerks span {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: rgba(31, 209, 193, 0.18);
+  color: var(--ripple);
+  font-weight: 800;
+  font-size: 13px;
+}
+.gate form {
+  text-align: left;
+}
+.gateNote {
+  margin: 8px 0 0;
+  color: #a0b0c3;
+  font-size: 12.5px;
 }

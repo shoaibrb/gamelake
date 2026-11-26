@@ -453,3 +453,8 @@ html.gl-full[data-dnd="1"] [data-gl-bar] {
   visibility: hidden !important;
   flex: none !important;
 }
+
+/* Friend requests waiting (FriendWatch sets html[data-fr] and --gl-fr): the badges on Friends and Me read this counter */
+html[data-fr] {
+  counter-reset: glfr var(--gl-fr, 0);
+}

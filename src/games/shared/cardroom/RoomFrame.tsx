@@ -8,6 +8,7 @@
  * and the end card in the same wood and brass. The games keep their modes, stats and buttons; this only places them.
  */
 
+import { inkOn } from "@/lib/contrast";
 import { peekPlayLink } from "../playLink";
 import { DndEye } from "../DndEye";
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
@@ -108,6 +109,9 @@ export function roomStyle(room: RoomSpec, data: RoomData): CSSProperties {
       "--cream": t.ink, "--cream-muted": t.muted, "--serif": t.serif,
       "--glass": t.light ? "rgba(255, 255, 255, 0.55)" : "rgba(0, 0, 0, 0.25)",
       "--surface-sunken": t.light ? "#f3e6c8" : `color-mix(in srgb, ${t.card[1]} 80%, #000)`,
+      // the text on the accent (Play, the online card's first choice) must read: a few rooms' bar colour didn't
+      "--on-splash": inkOn(t.line, t.bar[1]),
+      "--cz-btn-ink": inkOn(t.line, t.bar[1]),
     });
   }
   return v as CSSProperties;

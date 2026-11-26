@@ -239,6 +239,13 @@ export async function socialRoutes(db: D1Database, path: string, method: string,
     return json({ prv: p });
   }
 
+  // how many friend requests came in after `since` (seconds): the count on Friends and Me
+  if (path === "social/count" && method === "GET") {
+    const since = Math.max(0, Math.floor(Number(new URL(req.url).searchParams.get("since")) || 0));
+    const row = await db.prepare("SELECT COUNT(*) AS n FROM friend_requests WHERE to_uid = ? AND at > ?").bind(user.id, since).first<{ n: number }>();
+    return json({ n: Math.min(99, row?.n ?? 0) });
+  }
+
   if (path === "social" && method === "GET") {
     const [fr, inc, out, bl] = await Promise.all([
       db.prepare("SELECT b, at FROM friends WHERE a = ? ORDER BY at DESC LIMIT 500").bind(user.id).all<{ b: string; at: number }>(),
@@ -247,6 +254,7 @@ export async function socialRoutes(db: D1Database, path: string, method: string,
       db.prepare("SELECT uid AS id FROM blocks WHERE by_uid = ? LIMIT 500").bind(user.id).all<{ id: string }>(),
     ]);
     const incIds = (inc.results ?? []).map((x) => x.id);
+    const incAt = new Map((inc.results ?? []).map((x) => [x.id, x.at]));
     const played = incIds.length
       ? ((
           await db
@@ -267,7 +275,7 @@ export async function socialRoutes(db: D1Database, path: string, method: string,
       friends: (fr.results ?? []).map((x) => pick(x.b)).filter(Boolean),
       incoming: incIds.map((id) => {
         const c = pick(id);
-        return c && { ...c, game: played.find((p) => p.b === id)?.game ?? null };
+        return c && { ...c, at: incAt.get(id) ?? 0, game: played.find((p) => p.b === id)?.game ?? null };
       }).filter(Boolean),
       outgoing: (out.results ?? []).map((x) => x.id),
       blocked: (bl.results ?? []).map((x) => pick(x.id)).filter(Boolean),

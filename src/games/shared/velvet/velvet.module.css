@@ -783,7 +783,8 @@
   background: color-mix(in srgb, var(--v-bg3) 60%, transparent);
 }
 .online :global([data-ol="card"]) {
-  background: radial-gradient(80% 60% at 50% 0%, var(--v-glow), transparent 70%), linear-gradient(180deg, var(--v-bg2), var(--v-bg3));
+  /* mostly the deepest of the look's colours: on a lighter look (21 Questions) the light ink sat on too light a card */
+  background: radial-gradient(80% 60% at 50% 0%, color-mix(in srgb, var(--v-glow) 40%, transparent), transparent 70%), linear-gradient(180deg, color-mix(in srgb, var(--v-bg2) 30%, var(--v-bg3)), var(--v-bg3));
   color: var(--v-ink);
   border: 1px solid color-mix(in srgb, var(--v-accent) 45%, transparent);
   border-radius: calc(var(--v-radius) + 4px);
@@ -809,6 +810,8 @@
   background: color-mix(in srgb, var(--v-accent) 16%, transparent);
 }
 .online :global([data-ol="choice"]) small,
+.online :global([data-ol="card"]) p,
+.online :global([data-ol="code"]) small,
 .online :global([data-ol="waiting"]),
 .online :global([data-ol="cancel"]) {
   color: var(--v-soft);
@@ -822,6 +825,10 @@
   color: var(--v-on-accent);
   border-radius: var(--v-btn-radius);
   box-shadow: 0 10px 26px color-mix(in srgb, var(--v-accent) 40%, transparent);
+}
+.online :global([data-ol="close"]) {
+  background: color-mix(in srgb, var(--v-ink) 10%, transparent);
+  color: var(--v-ink);
 }
 .online :global([data-ol="ghost"]) {
   background: transparent;
@@ -837,7 +844,7 @@
   border-radius: 12px;
 }
 .online :global([data-ol="optname"]) {
-  color: var(--v-accent);
+  color: var(--v-soft);
 }
 .online :global([data-ol="pill"]) {
   background: var(--v-choice);

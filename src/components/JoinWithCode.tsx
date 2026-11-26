@@ -162,13 +162,20 @@ export function JoinWithCode({ locale }: { locale: Locale }) {
     }
   };
 
+  const code = cleanCode(typed).slice(0, 6);
   return (
     <section className={s.box} aria-labelledby="join-code-title">
-      <div className={s.text}>
-        <h2 id="join-code-title" className={s.title}>
-          {t.title}
-        </h2>
-        <p className={s.body}>{t.body}</p>
+      <div className={s.stub}>
+        <svg className={s.icon} width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v8a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2z" />
+          <path d="M14 6v12" strokeDasharray="2 2.2" />
+        </svg>
+        <div className={s.text}>
+          <h2 id="join-code-title" className={s.title}>
+            {t.title}
+          </h2>
+          <p className={s.body}>{t.body}</p>
+        </div>
       </div>
       <form
         className={s.form}
@@ -177,23 +184,33 @@ export function JoinWithCode({ locale }: { locale: Locale }) {
           void submit();
         }}
       >
-        <input
-          className={s.input}
-          value={typed}
-          onChange={(e) => {
-            setError(null);
-            setTyped(showCode(cleanCode(e.target.value).slice(0, 6)));
-          }}
-          placeholder="K7Q M2X"
-          aria-label={t.label}
-          autoComplete="off"
-          autoCorrect="off"
-          autoCapitalize="characters"
-          spellCheck={false}
-          enterKeyHint="go"
-          maxLength={7}
-        />
-        <button type="submit" className={s.button} disabled={busy || cleanCode(typed).length !== 6}>
+        {/* one real input over six drawn boxes: typing, pasting and phone keyboards all work as usual */}
+        <label className={s.slots}>
+          {[0, 1, 2, 3, 4, 5].map((i) => (
+            <span key={i} className={s.slotWrap}>
+              {i === 3 && <span className={s.dash} aria-hidden="true" />}
+              <span className={s.slot} data-on={i === Math.min(code.length, 5) ? "" : undefined} data-full={code[i] ? "" : undefined} aria-hidden="true">
+                {code[i] ?? "·"}
+              </span>
+            </span>
+          ))}
+          <input
+            className={s.input}
+            value={typed}
+            onChange={(e) => {
+              setError(null);
+              setTyped(showCode(cleanCode(e.target.value).slice(0, 6)));
+            }}
+            aria-label={t.label}
+            autoComplete="off"
+            autoCorrect="off"
+            autoCapitalize="characters"
+            spellCheck={false}
+            enterKeyHint="go"
+            maxLength={7}
+          />
+        </label>
+        <button type="submit" className={s.button} disabled={busy || code.length !== 6}>
           {t.join}
         </button>
       </form>

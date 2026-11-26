@@ -301,8 +301,28 @@ export const onRequest: PagesFunction<Env> = async ({ request: req, env }) => {
     const r = (await board()
       .fetch("https://lobby/ch-take", { method: "POST", body: JSON.stringify({ uid: user.id, game, code, friends: await friendIds(db, user.id), blocked: await blockedOf(user.id) }) })
       .then((x) => x.json())) as { entry?: { code: string; game: string; uid: string } | null };
-    const e = r.entry;
-    if (!e) return json({ code: null });
+    let e = r.entry;
+    // the table must still be there with a free seat: a closed or full one is dropped and, when taking by game, the
+    // next oldest challenge of that game is tried (up to 4), so nobody lands on "This table has closed"
+    let ok = false;
+    for (let tries = 0; e && tries < 5; tries++) {
+      const info = (await tableStub(e.code)
+        .fetch("https://table/info")
+        .then((x) => x.json())
+        .catch(() => ({}))) as { ok?: boolean; open?: boolean };
+      if (info.ok && info.open) {
+        ok = true;
+        break;
+      }
+      if (code || tries === 4) {
+        e = null;
+        break;
+      }
+      e = ((await board()
+        .fetch("https://lobby/ch-take", { method: "POST", body: JSON.stringify({ uid: user.id, game, friends: await friendIds(db, user.id), blocked: await blockedOf(user.id) }) })
+        .then((x) => x.json())) as { entry?: { code: string; game: string; uid: string } | null }).entry ?? null;
+    }
+    if (!e || !ok) return json({ code: null });
     // the host: a pop-up on any open GameLake tab ("Nova took your challenge"), and a notification if none is open
     const d = { t: "taken", code: e.code, game: e.game, from: { id: user.id, name: user.name, hat: user.hat }, at: Date.now() };
     const live = await inboxOf(e.uid)

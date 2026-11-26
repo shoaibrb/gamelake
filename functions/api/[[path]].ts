@@ -1332,7 +1332,7 @@ async function handle(ctx: EventContext<Env, string, unknown>, db: D1Database, u
 
     // ---- the supporter program: to Patreon and back (only while it is switched on, accounts only) ----
     // friends, the chat age check, privacy choices and blocks (server/social.ts); writes go to the primary
-    if (path === "social" || path.startsWith("social/")) return await socialRoutes(path === "social" && method === "GET" ? db : env.DB!, path, method, req, user, json);
+    if (path === "social" || path.startsWith("social/")) return await socialRoutes((path === "social" || path === "social/count") && method === "GET" ? db : env.DB!, path, method, req, user, json);
 
     if (path === "support/start" && method === "POST") {
       const b = await body<{ cents: number; back: string; mode: string }>(req);

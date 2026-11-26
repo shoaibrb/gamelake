@@ -1,92 +1,186 @@
+/* "Join a friend's table" as a ticket (Shoaib approved join bar E, 26 Nov 2026): the site's card navy, a deep blue
+   stub with a white ticket, a perforation between them, six letter boxes and a lime Join button. Lime is only the
+   button. Home, Friends and the friends games page all use it. */
 .box {
+  --stub: var(--deep);
   margin-top: var(--space-6);
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "stub form" "err err";
+  align-items: stretch;
+  border-radius: 18px;
+  background: var(--surface-raised);
+  border: 1.5px solid var(--line);
+  overflow: hidden;
+}
+.stub {
+  grid-area: stub;
+  display: flex;
   align-items: center;
-  gap: var(--space-3) var(--space-6);
-  padding: var(--space-4) var(--space-6);
-  border-radius: var(--radius-xl);
-  background: var(--deep);
+  gap: 18px;
+  min-width: 0;
+  padding: 18px 22px 18px 0;
+}
+.icon {
+  align-self: stretch;
+  box-sizing: content-box;
+  flex: none;
+  width: 24px;
+  height: auto;
+  padding: 0 34px;
+  background: var(--stub);
+  color: var(--ink);
+  margin: -18px 0;
+  border-right: 2px dashed var(--line);
 }
 .text {
   min-width: 0;
 }
 .title {
   margin: 0;
-  font-weight: 700;
+  font-weight: 800;
   font-size: 20px;
   line-height: 1.25;
 }
 .body {
-  margin: 4px 0 0;
+  margin: 3px 0 0;
   color: var(--ink-muted-on-deep);
   font-size: 14px;
 }
 .form {
+  grid-area: form;
   display: flex;
-  gap: 8px;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 22px 18px 0;
 }
-.input {
-  width: 170px;
-  min-height: 52px;
-  padding: 0 12px;
-  border: 0;
-  border-radius: var(--radius-md);
+.slots {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: text;
+}
+.slotWrap {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.dash {
+  width: 10px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--line);
+}
+.slot {
+  width: 44px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
   background: var(--surface-sunken);
-  box-shadow: inset 0 0 0 2px var(--line);
-  color: var(--ink);
-  text-align: center;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
+  border: 1.5px solid #34507a;
+  color: #4d6587;
   font: 800 22px ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
-.input::placeholder {
-  color: var(--ink-muted);
-  opacity: 0.45;
+.slot[data-full] {
+  color: var(--ink);
 }
-.input:focus-visible {
-  outline: none;
-  box-shadow: inset 0 0 0 2px var(--ripple), var(--focus-ring);
+.input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  border: 0;
+  padding: 0;
+  font-size: 16px;
+  cursor: text;
+}
+.slots:focus-within .slot[data-on] {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px rgba(238, 243, 250, 0.2);
 }
 .button {
   min-height: 52px;
-  padding: 0 22px;
+  padding: 0 24px;
   border: 0;
-  border-radius: var(--radius-md);
+  border-radius: 12px;
   background: var(--splash);
   color: var(--on-splash);
-  font: 700 16px var(--font-sans);
-  box-shadow: var(--pop);
+  font: 800 16px var(--font-sans);
+  white-space: nowrap;
   cursor: pointer;
 }
 .button:active:not(:disabled) {
-  transform: translateY(3px);
-  box-shadow: 0 1px 0 var(--splash-press);
+  transform: translateY(2px);
 }
 .button:disabled {
-  opacity: 0.5;
+  opacity: 0.55;
   cursor: default;
 }
+.button:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
 .error {
-  grid-column: 1 / -1;
-  margin: 0;
+  grid-area: err;
+  margin: 0 16px 16px;
   padding: 8px 12px;
   border-radius: var(--radius-md);
   background: rgba(255, 107, 44, 0.16);
   color: var(--ink);
   font-size: 14px;
 }
-@media (max-width: 640px) {
+/* narrower: the stub becomes a strip across the top, the boxes and a full-width Join under the perforation */
+@media (max-width: 900px) {
   .box {
     grid-template-columns: minmax(0, 1fr);
-    padding: var(--space-4);
+    grid-template-areas: "stub" "form" "err";
+  }
+  .stub {
+    padding: 14px 16px;
+    gap: 12px;
+    background: var(--stub);
+    border-bottom: 2px dashed var(--line);
+  }
+  .icon {
+    align-self: center;
+    padding: 0;
+    margin: 0;
+    background: none;
+    border: 0;
+  }
+  .title {
+    font-size: 17px;
+  }
+  .body {
+    font-size: 13px;
   }
   .form {
-    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 14px 16px 16px;
   }
-  .input {
+  .slots,
+  .slotWrap {
+    gap: 6px;
+  }
+  .slotWrap {
     flex: 1 1 0;
-    width: 0;
     min-width: 0;
+  }
+  .slot {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+    max-width: 52px;
+    height: 46px;
+    font-size: 20px;
+  }
+  .button {
+    min-height: 46px;
+    font-size: 15px;
   }
 }

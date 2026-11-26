@@ -386,6 +386,7 @@ export function OnlineOverlay({
                         role="radio"
                         aria-checked={n === size}
                         className={`${o.pill} ${n === size ? o.pillOn : ""}`}
+                        data-ol="pill"
                         onClick={() => setSize(n)}
                       >
                         {n}
@@ -417,6 +418,7 @@ export function OnlineOverlay({
                     key={n}
                     type="button"
                     className={o.size}
+                    data-ol="choice"
                     onClick={() => {
                       saveSetup(game, { size: n });
                       void table.invite(n);

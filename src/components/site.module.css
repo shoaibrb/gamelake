@@ -1824,3 +1824,28 @@ span.navIcon {
 .tab:has(.meDot) { position: relative; }
 .navItem .meDot { top: 4px; left: 28px; }
 :global(html[data-notice]) .meDot { display: block; }
+
+/* Friend requests waiting: the count on Friends (header and tab bar) and a dot on Me. FriendWatch sets
+   html[data-fr] and --gl-fr; the number comes from a CSS counter, so no React re-render is needed. */
+:global(html[data-fr]) .meDot { display: block; }
+.frBadge {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: calc(50% + 4px);
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--buoy);
+  color: var(--on-buoy);
+  border: 2px solid var(--surface);
+  font: 800 11px/14px var(--font-sans);
+  text-align: center;
+  pointer-events: none;
+}
+.frBadge::after { content: counter(glfr); }
+:global(html[data-fr="many"]) .frBadge::after { content: "9+"; }
+:global(html[data-fr]) .frBadge { display: block; }
+.tab:has(.frBadge) { position: relative; }
+.navItem .frBadge { top: 2px; left: 14px; }

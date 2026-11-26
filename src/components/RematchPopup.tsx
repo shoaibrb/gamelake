@@ -78,7 +78,7 @@ export function RematchPopup({ locale, notes, onDone }: { locale: Locale; notes:
               {n.game && names[n.game] && <small>{names[n.game]}</small>}
             </span>
             <span className={p.btns}>
-              <button type="button" className={p.later} onClick={() => (n.t === "taken" ? onDone(n) : decline(n))}>
+              <button type="button" className={p.later} onClick={() => decline(n)}>
                 {t.later}
               </button>
               <a className={p.join} href={`/t/${n.code}`} onClick={() => onDone(n)}>

@@ -1557,7 +1557,7 @@
   background: linear-gradient(90deg, rgba(255, 207, 90, 0.16), rgba(255, 243, 226, 0.03));
 }
 .poster :global([data-ol="choice"][data-hot]) {
-  background: linear-gradient(90deg, #e8352a, #ff7a3c);
+  background: linear-gradient(90deg, #c4170f, #c8361a);
   border-left-color: #ffffff;
   color: #ffffff;
 }
@@ -1575,7 +1575,7 @@
   border: 1.5px solid #ffcf5a;
 }
 .poster :global([data-ol="go"]) {
-  background: linear-gradient(180deg, #ff5a45, #c4170f);
+  background: linear-gradient(180deg, #d42a18, #b3261a);
   color: #ffffff;
   border-radius: 4px;
   text-transform: uppercase;

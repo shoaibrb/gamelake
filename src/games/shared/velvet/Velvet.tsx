@@ -5,6 +5,7 @@
  * with its own music (romance.ts). A game wraps its board in <VelvetRoot>, shows <VelvetTitle> before a round,
  * passes `endSkin={velvetEnd(theme, locale)}` to GameShell and `look={v.online}` to OnlineOverlay.
  */
+import { contrast, inkOn } from "@/lib/contrast";
 import { MenuClose } from "../MenuClose";
 import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from "react";
 import type { Locale } from "@/lib/i18n";
@@ -83,6 +84,13 @@ export function useVelvet(id: string) {
   return { theme, style, sfx, look };
 }
 
+/** Secondary text: the theme's soft colour when it reads on both ends of the card, else the full ink. */
+function softOn(th: VTheme): string {
+  const a = contrast(th.soft, th.bg[1]), b = contrast(th.soft, th.bg[2]);
+  if (a == null || b == null || Math.min(a, b) >= 4.5) return th.soft;
+  return `color-mix(in srgb, ${th.soft} 45%, ${th.ink})`;
+}
+
 export function themeVars(th: VTheme): CSSProperties {
   return {
     "--v-bg1": th.bg[0],
@@ -90,10 +98,10 @@ export function themeVars(th: VTheme): CSSProperties {
     "--v-bg3": th.bg[2],
     "--v-glow": th.glow,
     "--v-accent": th.accent,
-    "--v-on-accent": th.accentInk,
+    "--v-on-accent": inkOn(th.accent, th.accentInk),
     "--v-accent2": th.accent2,
     "--v-ink": th.ink,
-    "--v-soft": th.soft,
+    "--v-soft": softOn(th),
     "--v-card": th.card,
     "--v-card-ink": th.cardInk,
   } as CSSProperties;

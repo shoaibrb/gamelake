@@ -8,7 +8,7 @@ import { api, getAccount, refreshMe } from "./account";
 export type Age = 0 | 1 | 2;
 export type Privacy = { r: 0 | 1 | 2; c: 0 | 1; o: 0 | 1 };
 export type Person = { id: string; name: string; hat: string; level: number; seen: number };
-export type Social = { age: Age; prv: Privacy; friends: Person[]; incoming: (Person & { game: string | null })[]; outgoing: string[]; blocked: Person[] };
+export type Social = { age: Age; prv: Privacy; friends: Person[]; incoming: (Person & { game: string | null; at?: number })[]; outgoing: string[]; blocked: Person[] };
 export type PlayerCard = {
   player: { id: string; name: string; hat: string; level: number };
   friend: boolean;

@@ -9,7 +9,7 @@ import { meLookStrings } from "@/lib/meLookStrings";
 import { retentionStrings } from "@/lib/retentionStrings";
 import { games, type Game } from "@/lib/games";
 import { coverAlt } from "@/lib/gameCovers";
-import { hreflang, localePath, type Locale } from "@/lib/i18n";
+import { getDictionary, hreflang, localePath, type Locale } from "@/lib/i18n";
 import { useRecent } from "@/lib/recent";
 import { useAccount, useSignupPrompt } from "@/lib/useAccount";
 import { useSupport } from "@/lib/useSupport";
@@ -312,6 +312,17 @@ export function MyGames({ locale, dailies, hubHref }: { locale: Locale; dailies:
                 <a href="/admin/" className={m.iconBtn} aria-label={t.admin} title={t.admin}>
                   <ShieldIcon />
                 </a>
+              )}
+              {user?.username && (
+                <Link href={localePath(locale, "together/")} className={`${m.iconBtn} ${m.frBtn}`} aria-label={getDictionary(locale).tabs.together} title={getDictionary(locale).tabs.together}>
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                    <circle cx="9" cy="8.5" r="3.2" />
+                    <path d="M3 19.5c.8-3.2 3.1-5 6-5s5.2 1.8 6 5" />
+                    <circle cx="16.5" cy="9" r="2.6" />
+                    <path d="M15.6 14.6c2.6-.3 4.6 1.3 5.4 4.4" />
+                  </svg>
+                  <span className={m.frCount} aria-hidden="true" />
+                </Link>
               )}
               <NoticeBell locale={locale} className={m.iconBtn} />
               <button type="button" className={m.iconBtn} onClick={() => setSettings(true)} aria-label={t.settings} title={t.settings}>
