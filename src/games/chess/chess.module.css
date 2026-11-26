@@ -274,11 +274,11 @@
 }
 .light .rankLbl,
 .light .fileLbl {
-  color: #88532e;
+  color: #724526;
 }
 .dark .rankLbl,
 .dark .fileLbl {
-  color: #e0c094;
+  color: #f4e3c8;
 }
 .pc {
   position: absolute;

@@ -2,16 +2,16 @@
    terracotta bottom edge, Fredoka titles, warm red-orange buttons. The level itself is drawn on the canvas (draw.ts). */
 .look {
   --cz-ink: #4a2230;
-  --cz-sub: #8a5a5a;
+  --cz-sub: #5c3c3c;
   --cz-card: linear-gradient(180deg, #fff7ec, #ffeedd);
   --cz-line: rgba(217, 138, 106, 0.45);
   --cz-tool: rgba(74, 34, 48, 0.07);
   --cz-btn: linear-gradient(180deg, #f06a4a, #e2543a);
-  --cz-btn-ink: #fff4e6;
+  --cz-btn-ink: #29120d;
   --cz-btn-shadow: 0 5px 0 #a8341f;
   --cz-on: #e2543a;
-  --cz-on-ink: #fff4e6;
-  --cz-accent: #e2543a;
+  --cz-on-ink: #2c100b;
+  --cz-accent: #782d1f;
   --cz-card-a: #ffe2c8;
   --cz-card-b: #ffd6c8;
   --cz-title: "Fredoka", var(--font-display);

@@ -421,16 +421,16 @@
 /* the cozy frame (bar, start card, end card, full screen) in café colours */
 .look {
   --cz-ink: #2d2a26;
-  --cz-sub: #7d7264;
+  --cz-sub: #675d52;
   --cz-card: rgba(255, 250, 242, 0.7);
   --cz-line: rgba(45, 42, 38, 0.14);
   --cz-tool: rgba(255, 250, 242, 0.75);
-  --cz-btn: linear-gradient(180deg, #7e9b70, #6a8560);
+  --cz-btn: linear-gradient(180deg, #627857, #56704c);
   --cz-btn-ink: #fffaf2;
   --cz-btn-shadow: 0 8px 18px rgba(111, 140, 98, 0.32);
   --cz-on: #2d2a26;
   --cz-on-ink: #fffaf2;
-  --cz-accent: #6f8c62;
+  --cz-accent: #4c6143;
   --cz-card-a: #6f8c62;
   --cz-card-b: #d29a3c;
   --cz-title: "Fraunces", Georgia, serif;

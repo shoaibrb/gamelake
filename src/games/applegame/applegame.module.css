@@ -3,16 +3,16 @@
    a green time bar that turns red in the last half minute. */
 .look {
   --cz-ink: #4a2a12;
-  --cz-sub: #8a6440;
+  --cz-sub: #6e5033;
   --cz-card: rgba(255, 250, 238, 0.82);
   --cz-line: rgba(110, 63, 23, 0.16);
   --cz-tool: rgba(255, 250, 238, 0.9);
-  --cz-btn: linear-gradient(180deg, #4cb85a, #3a9a47);
+  --cz-btn: linear-gradient(180deg, #368340, #2f7a39);
   --cz-btn-ink: #fff;
-  --cz-btn-shadow: 0 5px 0 #23682c;
-  --cz-on: #e3262e;
+  --cz-btn-shadow: 0 5px 0 #1a4f21;
+  --cz-on: #ba1d24;
   --cz-on-ink: #fff;
-  --cz-accent: #e3262e;
+  --cz-accent: #a81c22;
   --cz-card-a: #3fa34d;
   --cz-card-b: #e3262e;
   --cz-title: "Lilita One", var(--font-display);

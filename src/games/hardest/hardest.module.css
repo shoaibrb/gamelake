@@ -6,9 +6,9 @@
   --cz-card: linear-gradient(180deg, rgba(12, 22, 42, 0.94), rgba(7, 12, 26, 0.94));
   --cz-line: rgba(120, 205, 255, 0.24);
   --cz-tool: rgba(255, 255, 255, 0.07);
-  --cz-btn: linear-gradient(180deg, #ff7a86, #ff4d5e 55%, #e0384a);
+  --cz-btn: linear-gradient(180deg, #b5575f, #b53743 55%, #9f2835);
   --cz-btn-ink: #fff;
-  --cz-btn-shadow: 0 5px 0 #8f1f2c;
+  --cz-btn-shadow: 0 5px 0 #66161f;
   --cz-on: #4fd1ff;
   --cz-on-ink: #06121f;
   --cz-accent: #4fd1ff;

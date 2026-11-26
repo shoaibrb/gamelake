@@ -4,7 +4,7 @@
    the reader's system fonts (nothing downloaded, like the rest of the site's Korean and Japanese). */
 .look {
   --cz-ink: #1f3a33;
-  --cz-sub: #5d7a70;
+  --cz-sub: #4d655d;
   --cz-card: rgba(255, 253, 247, 0.86);
   --cz-line: rgba(31, 58, 51, 0.14);
   --cz-tool: #fff;
@@ -13,7 +13,7 @@
   --cz-btn-shadow: 0 5px 0 #0f211c;
   --cz-on: #1f3a33;
   --cz-on-ink: #fff;
-  --cz-accent: #2a8a5f;
+  --cz-accent: #216d4b;
   --cz-card-a: #1f3a33;
   --cz-card-b: #e0a91a;
   --cz-full-bg: #dfe9e2;

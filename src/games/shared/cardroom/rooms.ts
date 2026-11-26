@@ -197,7 +197,7 @@ export const ROOMS: Record<RoomId, { felt: [string, string]; tune?: TableSpec; t
   },
   dominoes: {
     felt: ["#a8723e", "#5a3a1c"],
-    theme: { bar: ["#2a8a8c", "#1a5e62"], line: "#ff7a59", ink: "#f7f0dc", muted: "#cfe6e2", card: ["#2a8a8c", "#1a5e62"], serif: '"Baloo 2", system-ui, sans-serif', font: "/fonts/boardroom.css" },
+    theme: { bar: ["#206c6b", "#18585c"], line: "#ff7a59", ink: "#f7f0dc", muted: "#cfe6e2", card: ["#2a8a8c", "#1a5e62"], serif: '"Baloo 2", system-ui, sans-serif', font: "/fonts/boardroom.css" },
     tune: { key: 50, prog: [[0, "maj"], [5, "maj"], [7, "7"], [0, "maj"]], bpm: 104, meter: 4, comp: "guitar", pat: "strum", bass: "habanera", groove: "bossa", lead: "trumpet", scale: MAJOR, seed: 347, busy: 0.5, gain: 1.65 },
   },
   mancala: {
@@ -280,7 +280,7 @@ export const ROOMS: Record<RoomId, { felt: [string, string]; tune?: TableSpec; t
   },
   scramble: {
     felt: ["#cdeadf", "#b4dccd"],
-    theme: { bar: ["#c4473d", "#9a332b"], line: "#ffd166", ink: "#fff7ea", muted: "#ffd9d2", card: ["#c4473d", "#9a332b"], serif: '"Baloo 2", system-ui, sans-serif', font: "/fonts/boardroom.css" },
+    theme: { bar: ["#a83c34", "#8a2d26"], line: "#ffd166", ink: "#fff7ea", muted: "#ffd9d2", card: ["#a83c34", "#8a2d26"], serif: '"Baloo 2", system-ui, sans-serif', font: "/fonts/boardroom.css" },
   },
   scrambleXmas: {
     felt: ["#2c6b45", "#123323"],
@@ -357,7 +357,7 @@ export const ROOMS: Record<RoomId, { felt: [string, string]; tune?: TableSpec; t
   // Whack-a-Mole "County Fair": red-and-gold stall bar, Rye, a fairground polka on accordion and trumpet
   whackamole: {
     felt: ["#2a2048", "#1d1a3a"],
-    theme: { bar: ["#b8282f", "#9a1f26"], line: "#ffe27a", ink: "#fff8ec", muted: "#ffd0c8", card: ["#9a1f26", "#5a1216"], serif: '"Rye", Georgia, serif', font: "/fonts/hangman.css" },
+    theme: { bar: ["#ad252c", "#9a1f26"], line: "#ffe27a", ink: "#fff8ec", muted: "#ffd0c8", card: ["#9a1f26", "#5a1216"], serif: '"Rye", Georgia, serif', font: "/fonts/hangman.css" },
     tune: { key: 57, prog: [[0, "maj"], [0, "maj"], [7, "7"], [7, "7"], [5, "maj"], [0, "maj"], [7, "7"], [0, "maj"]], bpm: 138, meter: 4, comp: "accordion", pat: "offbeat", bass: "oompah", groove: "polka", lead: "trumpet", scale: MAJOR, seed: 241, busy: 0.6, gain: 2.1 },
   },
   // Dino Run "Volcano Sunset": plum bar, amber line, Fredoka; keeps its own gameMusic track (ownMusic)
@@ -369,13 +369,13 @@ export const ROOMS: Record<RoomId, { felt: [string, string]; tune?: TableSpec; t
   // Snake "Sage Garden" (Shoaib picked it, 22 Nov 2026: soft, low contrast): sage bar, honey line, Fraunces; keeps its gameMusic track
   snake: {
     felt: ["#c3cfb3", "#b5c2a4"],
-    theme: { bar: ["#5d7457", "#53684d"], line: "#cdbb8a", ink: "#f4f1e6", muted: "#d6dfcb", card: ["#5d7457", "#43573f"], serif: '"Fraunces", Georgia, serif', font: "/fonts/letterpress.css" },
+    theme: { bar: ["#55694f", "#4b5e46"], line: "#cdbb8a", ink: "#f4f1e6", muted: "#e3e9da", card: ["#55694f", "#43573f"], serif: '"Fraunces", Georgia, serif', font: "/fonts/letterpress.css" },
     ownMusic: true,
   },
   // Brick Breaker "Corner Café" (Shoaib picked B, 22 Nov 2026: pleasant for every age): cocoa bar, butter line, Fredoka; café trio from gameMusic
   brickbreaker: {
     felt: ["#F3E8DB", "#E8D9C6"],
-    theme: { bar: ["#A58572", "#957563"], line: "#F0D28F", ink: "#FFFAF4", muted: "#F1E2D4", card: ["#A58572", "#7E604F"], serif: '"Fredoka", system-ui, sans-serif', font: "/fonts/huddleup.css" },
+    theme: { bar: ["#765F52", "#6A5144"], line: "#F0D28F", ink: "#FFFAF4", muted: "#F1E2D4", card: ["#765F52", "#6A5144"], serif: '"Fredoka", system-ui, sans-serif', font: "/fonts/huddleup.css" },
     ownMusic: true,
   },
   // Pinball "Starlit Observatory" (Shoaib picked A, 22 Nov 2026): night-navy bar, brass line, Cinzel; keeps its own pinballMusic

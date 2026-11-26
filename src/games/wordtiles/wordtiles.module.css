@@ -14,12 +14,12 @@
   --cz-card: #fffdf6;
   --cz-line: rgba(29, 42, 107, 0.16);
   --cz-tool: var(--wt-blue2);
-  --cz-btn: var(--wt-blue);
+  --cz-btn: #0072b5;
   --cz-btn-ink: var(--wt-paper);
   --cz-btn-shadow: 4px 4px 0 var(--wt-pink);
   --cz-on: var(--wt-pink);
-  --cz-on-ink: #fff;
-  --cz-accent: var(--wt-pink);
+  --cz-on-ink: #4b1534;
+  --cz-accent: #bf3684;
   --cz-card-a: var(--wt-blue);
   --cz-card-b: var(--wt-pink);
   --cz-title: "Unbounded", var(--font-display);

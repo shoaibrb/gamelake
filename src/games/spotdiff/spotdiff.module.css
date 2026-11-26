@@ -6,16 +6,16 @@
 }
 .ink {
   --cz-ink: #1d1a16;
-  --cz-sub: #6a6258;
+  --cz-sub: #655d54;
   --cz-card: rgba(255, 253, 245, 0.9);
   --cz-line: rgba(29, 26, 22, 0.18);
   --cz-tool: #fffdf5;
   --cz-btn: #f2c230;
   --cz-btn-ink: #1d1a16;
   --cz-btn-shadow: 3px 3px 0 #1d1a16;
-  --cz-on: #d23a2a;
+  --cz-on: #b23124;
   --cz-on-ink: #fff;
-  --cz-accent: #d23a2a;
+  --cz-accent: #ae3023;
   --cz-card-a: #4a7fc8;
   --cz-card-b: #d23a2a;
   --cz-title: "Lilita One", var(--font-display);

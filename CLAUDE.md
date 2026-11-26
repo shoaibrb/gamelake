@@ -867,6 +867,15 @@ like a swamp. "No animals" means no Hops (or turtles/frogs) dropped into covers 
 (Shoaib, 12 Nov). Each game gets its own high-quality, polished look (like Neon Club, Sunset Arcade, Soft Midnight). Hops stays as
 the mascot beside the games.
 
+## Hard rule: text contrast (Shoaib approved the audit fixes, 26 Nov 2026)
+Every text colour pair passes WCAG AA as WebAIM's checker measures it (https://webaim.org/resources/contrastchecker/): 4.5:1, or 3:1 only
+for 24 px+ (18.66 px+ bold) text and for stars, scores and icons players must read. Small 11–12 px kickers, badges and captions get no
+exception. A game's primary button pair (`--cz-btn` / `--cz-btn-ink`, `--cz-on` / `--cz-on-ink`, a room's `line` / `bar[1]`) must pass on
+every gradient stop: bright or pastel fills keep their colour and take dark text, calm or deep looks deepen the fill. `--cz-accent` and
+`--cz-sub` are used as small text on the start card, so they must pass on its paper too. On the deep #294164 panels secondary text is
+`--ink-muted-on-deep` (#a0b0c3), never `--ink-muted`. Audit, fix list and the approved picks: project docs gamelake-contrast-audit and
+gamelake-contrast-fix-handoff (couples games and the Valentine page were left for their own redo).
+
 ## Hard rule: skill decides, never the player's pattern (Shoaib, 21 Nov 2026)
 GameLake is not an "ad farm" puzzle site. Many puzzle games read how you play (where you leave holes, which pieces you need, how
 close you are to a record) and deal against you so you lose and watch another ad. We never do that: every puzzle, deal and level

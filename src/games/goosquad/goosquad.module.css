@@ -7,11 +7,11 @@
   --cz-line: rgba(36, 88, 75, 0.16);
   --cz-tool: rgba(36, 88, 75, 0.08);
   --cz-btn: linear-gradient(180deg, #f673b0, #ef5aa0);
-  --cz-btn-ink: #ffffff;
+  --cz-btn-ink: #3f1d2d;
   --cz-btn-shadow: 0 5px 0 #c23a7e;
   --cz-on: #22b3cc;
-  --cz-on-ink: #ffffff;
-  --cz-accent: #ef5aa0;
+  --cz-on-ink: #0c3e46;
+  --cz-accent: #c04881;
   --cz-card-a: #ffe1ef;
   --cz-card-b: #d9f6fa;
   --cz-title: "Baloo 2", system-ui, sans-serif;

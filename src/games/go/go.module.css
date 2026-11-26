@@ -3,16 +3,16 @@
    bowls for the prisoners, move numbers on demand. Titles and clocks use the reader's system serif (nothing downloaded). */
 .look {
   --cz-ink: #1d2a24;
-  --cz-sub: #6b7d73;
+  --cz-sub: #5f6f66;
   --cz-card: rgba(255, 255, 255, 0.96);
   --cz-line: #cfdcd2;
   --cz-tool: rgba(255, 255, 255, 0.96);
-  --cz-btn: linear-gradient(180deg, #47a081, #3f8f73);
+  --cz-btn: linear-gradient(180deg, #398168, #33735c);
   --cz-btn-ink: #ffffff;
   --cz-btn-shadow: 0 6px 18px rgba(40, 90, 70, 0.28);
-  --cz-on: #3f8f73;
+  --cz-on: #316f59;
   --cz-on-ink: #ffffff;
-  --cz-accent: #3f8f73;
+  --cz-accent: #34775f;
   --cz-card-a: #3f8f73;
   --cz-card-b: #7fa794;
   --cz-title: "Noto Serif KR", "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", Georgia, serif;

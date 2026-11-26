@@ -7,6 +7,8 @@
   --line: #26364d;
   --ink: #eef3fa;
   --ink-muted: #8fa1b8;
+  /* secondary text on the deep #294164 panels: #8fa1b8 is only 3.91:1 there (contrast audit, 26 Nov 2026) */
+  --ink-muted-on-deep: #a0b0c3;
   --splash: #c8f53b;
   --on-splash: #0f1826;
   --splash-text: #c8f53b;

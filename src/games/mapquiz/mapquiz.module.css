@@ -46,7 +46,7 @@
   font: 700 11px/1 var(--font-sans);
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #7a6440;
+  color: #715d3c;
 }
 .regionSelect {
   min-width: 0;
@@ -106,7 +106,7 @@
 .tries {
   font-size: 12px;
   letter-spacing: 2px;
-  color: #b8443a;
+  color: #b34239;
 }
 /* the chart lies straight on the study's desk: no frame or mount round it (Shoaib, 22 Nov 2026: no container inside the
    game's container) */

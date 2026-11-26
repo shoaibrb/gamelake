@@ -149,7 +149,7 @@
   background: #1e3557;
   font-size: 15px;
   line-height: 1;
-  color: rgba(247, 240, 222, 0.25);
+  color: rgba(247, 240, 222, 0.5);
 }
 .chipStars [data-on] {
   color: #f2c14e;
@@ -344,7 +344,7 @@
   padding: 0 6px 5px;
   font-size: 10px;
   line-height: 10px;
-  color: rgba(36, 48, 74, 0.2);
+  color: rgba(36, 48, 74, 0.45);
 }
 .mapStars [data-on] {
   color: #d99a1e;
