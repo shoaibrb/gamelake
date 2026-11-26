@@ -69,6 +69,12 @@ export function loadSlices(locale: string): Promise<void> {
   return Promise.all(waits).then(() => undefined);
 }
 
+/** Every sliced module loaded so far has this language (false after a client-side switch to another language). */
+export function slicesReady(locale: string): boolean {
+  for (const f of files.values()) if (!f.done.has(locale) && f.load[locale]) return false;
+  return true;
+}
+
 /**
  * next/dynamic loader wrapper: the game's module, then its text in the page's language. A page opened before a release can ask
  * for a language file the new release no longer has: the page reloads once (a page that is itself a reload doesn't, so it

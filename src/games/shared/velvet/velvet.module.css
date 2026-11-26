@@ -940,13 +940,17 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
+  min-width: 0;
+  /* the tiles follow the card's own width: inside a game's narrow column
+     (Love Tester, Mind Dial) two tiles side by side didn't fit */
+  container: pair / inline-size;
 }
 .pairGrid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 10px;
 }
-@container (min-width: 760px) {
+@container pair (min-width: 520px) {
   .pairGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1047,11 +1051,23 @@
   border: 1.5px dashed var(--v-accent);
   background: color-mix(in srgb, var(--v-panel-ink) 4%, transparent);
 }
+.pairCode {
+  flex-wrap: wrap;
+  min-width: 0;
+}
 .pairCode span {
-  flex: 1;
-  font: 800 1.45rem/1 var(--font-sans, Figtree, system-ui, sans-serif);
-  letter-spacing: 0.1em;
+  flex: 1 1 auto;
+  min-width: 0;
+  font: 800 clamp(1.1rem, 6cqi, 1.45rem)/1 var(--font-sans, Figtree, system-ui, sans-serif);
+  letter-spacing: 0.08em;
   white-space: nowrap;
+}
+.pairHead b {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.pairHead {
+  flex-wrap: wrap;
 }
 .pairCopy {
   appearance: none;
@@ -1090,8 +1106,8 @@
   border: 2px solid var(--v-accent);
   font-weight: 800;
 }
-/* phones: Same phone is one row (text, then its button) */
-@container (max-width: 759px) {
+/* narrow cards: Same phone is one row (text, then its button) */
+@container pair (max-width: 519px) {
   .pairSame {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;

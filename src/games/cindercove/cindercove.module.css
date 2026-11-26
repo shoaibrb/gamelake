@@ -318,3 +318,16 @@
     font-size: 22px;
   }
 }
+
+/* the pair card (velvet/PairStart) in this game's colours */
+.pairBox {
+  --v-accent: var(--cz-accent);
+  --v-on-accent: var(--cz-btn-ink);
+  --v-btn-radius: var(--cz-go-radius);
+  --v-radius: 18px;
+  --v-choice: rgba(22, 20, 32, 0.9);
+  --v-choice-edge: rgba(255, 255, 255, 0.14);
+  --v-panel-ink: var(--cz-ink);
+  --v-panel-soft: var(--cz-sub);
+  min-width: 0;
+}

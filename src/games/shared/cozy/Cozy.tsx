@@ -285,6 +285,7 @@ export function CozyStart({
   onPlay,
   loading,
   cardRow,
+  noPlay,
   onClose,
   onLeave,
 }: PeekProps & {
@@ -307,6 +308,8 @@ export function CozyStart({
   loading?: number | null;
   /** On narrow cards the cards sit side by side as small tiles (title only), so a game with several keeps Play in view. */
   cardRow?: boolean;
+  /** The game's `extra` already holds every way to start (a pair card's Play here): no second Play button. */
+  noPlay?: boolean;
 }) {
   const t = COZY[locale];
   const act = (fn: () => void, stay?: boolean) => () => {
@@ -361,7 +364,7 @@ export function CozyStart({
           ));
           return cardRow && cards.length > 1 ? <div className={cz.cardRow}>{list}</div> : list;
         })()}
-        <button
+        {!noPlay && <button
           type="button"
           className={loading != null ? `${cz.go} gl-fill` : cz.go}
           style={loading != null ? ({ "--p": loading } as CSSProperties) : undefined}
@@ -370,7 +373,7 @@ export function CozyStart({
         >
           {icon(ICONS.play, 16)}
           {playLabel ?? t.play}
-        </button>
+        </button>}
       </div>
     </div>
   );

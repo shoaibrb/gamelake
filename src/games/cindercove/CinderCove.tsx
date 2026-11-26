@@ -10,12 +10,13 @@ import { loadProfile, recordGame, type Profile } from "../shared/profile";
 import { haptic, unlock } from "../shared/sfx";
 import { ccSfx } from "./audio";
 import { addFontCss } from "../shared/fontLink";
-import { peekPlayLink } from "../shared/playLink";
+import { peekPlayLink, setPlayLink } from "../shared/playLink";
 import { useEmbed } from "../shared/EmbedContext";
 import { lockLandscape, TurnSideways } from "../shared/TurnSideways";
 import { OnlineBar, OnlineOverlay, useOnlineClose } from "../shared/Online";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
+import { PairStart } from "../shared/velvet/PairStart";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
 import { DRIP, gemMask, inDoor, joinGems, newGame, NO_INPUT, parse, restart as backToStart, starsOf, step, STEP, WICK, type Game, type Input, type Level } from "./engine";
 import { bitsToInput, inputToBits, LIVE_HZ, type CcSnap, type Pose } from "./live";
@@ -668,6 +669,7 @@ export function CinderCove({ locale }: { locale: Locale }) {
   // on one device Menu shows the level list over the level being played
   const levelsPeek = useMenuPeek(phase === "play" && !online, () => undefined);
 
+  const pairOk = onlineOk && !online && phase === "menu";
   const startCard = (pk: PeekProps = {}) => (
     <CozyStart
       {...pk}
@@ -676,10 +678,34 @@ export function CinderCove({ locale }: { locale: Locale }) {
       title={x.title}
       blurb={x.tagline}
       hero={<Hero />}
-      cards={[
-        { id: "two", icon: <Icon d={ICONS.users} />, title: x.twoPlayers, sub: x.twoSub, onClick: () => setPhase("levels") },
-        ...(onlineOk ? [{ id: "race", icon: <Icon d={ICONS.users} />, title: o.online, sub: x.onlineSub, badge: o.online, onClick: playOnline }] : []),
-      ]}
+      // both ways to play with a table code ready (the couples games' card, 26 Nov 2026); not over a round in progress
+      extra={pairOk && !pk.onClose ? (
+        <div className={s.pairBox}>
+          <PairStart
+            locale={locale}
+            table={table}
+            name={x.title}
+            sameSub={x.twoSub}
+            onSame={() => setPhase("levels")}
+            onJoined={() => {
+              game.current = null;
+              net.current.gen = 0;
+              setEnd(null);
+              setMode("online");
+              setPhase("play");
+            }}
+          />
+        </div>
+      ) : undefined}
+      cards={
+        pairOk && !pk.onClose
+          ? [{ id: "race", icon: <Icon d={ICONS.users} />, title: o.quickMatch, sub: o.quickMatchBody, onClick: () => { setPlayLink({ kind: "match" }); playOnline(); } }]
+          : [
+              { id: "two", icon: <Icon d={ICONS.users} />, title: x.twoPlayers, sub: x.twoSub, onClick: () => setPhase("levels") },
+              ...(onlineOk ? [{ id: "race", icon: <Icon d={ICONS.users} />, title: o.online, sub: x.onlineSub, badge: o.online, onClick: playOnline }] : []),
+            ]
+      }
+      noPlay={pairOk && !pk.onClose}
       onPlay={() => setPhase("levels")}
     />
   );

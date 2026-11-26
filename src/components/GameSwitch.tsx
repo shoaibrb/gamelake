@@ -1,10 +1,10 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import type { Locale } from "@/lib/i18n";
 import type { Region } from "@/games/mapquiz/engine";
-import { setSliceLocale, withSlices } from "@/lib/localeSlices";
+import { loadSlices, setSliceLocale, slicesReady, withSlices } from "@/lib/localeSlices";
 
 const Upright = dynamic(() => import("@/games/shared/Upright").then((m) => m.Upright));
 /**
@@ -163,9 +163,43 @@ const TriPeaks = dynamic(() => withSlices(import("@/games/tripeaks/TriPeaks")).t
 const Backgammon = dynamic(() => withSlices(import("@/games/backgammon/Backgammon")).then((m) => m.Backgammon));
 const Cribbage = dynamic(() => withSlices(import("@/games/cribbage/Cribbage")).then((m) => m.Cribbage));
 
-export function GameSwitch({ id, locale, v, deck, fallback }: { id: string; locale: Locale; v?: string; deck: boolean; fallback: ReactNode }) {
+/**
+ * A game already loaded keeps its module when the page moves to another language inside the site (the language menu), so
+ * withSlices never runs again: this waits for the new language's text before the game renders (it crashed reading a record
+ * that held only the first language, 26 Nov 2026).
+ */
+let firstLocale: string | null = null;
+function SliceGate({ locale, fallback, children }: { locale: Locale; fallback: ReactNode; children: ReactNode }) {
+  const [, bump] = useState(0);
+  // only after a switch: the page's first language came in with the game (withSlices), and gating the first render would
+  // differ from the server's HTML. Module-level, because a page in another language mounts a new GameSwitch.
+  if (typeof window !== "undefined" && firstLocale === null) firstLocale = locale;
+  const ready = locale === firstLocale || typeof window === "undefined" || slicesReady(locale);
+  useEffect(() => {
+    if (ready) return;
+    let on = true;
+    loadSlices(locale).then(
+      () => on && bump((n) => n + 1),
+      () => location.reload(),
+    );
+    return () => {
+      on = false;
+    };
+  }, [ready, locale]);
+  return <>{ready ? children : fallback}</>;
+}
+
+export function GameSwitch(props: { id: string; locale: Locale; v?: string; deck: boolean; fallback: ReactNode }) {
   // before any game below loads: its text comes in this language only (withSlices, src/lib/localeSlices.ts)
-  setSliceLocale(locale);
+  setSliceLocale(props.locale);
+  return (
+    <SliceGate locale={props.locale} fallback={props.fallback}>
+      <GameSwitchInner {...props} />
+    </SliceGate>
+  );
+}
+
+function GameSwitchInner({ id, locale, v, deck, fallback }: { id: string; locale: Locale; v?: string; deck: boolean; fallback: ReactNode }) {
   return (
     <>
       {UPRIGHT.has(id) && <Upright locale={locale} />}

@@ -3654,6 +3654,11 @@ one after 50 min (`REMAKE_MS`; tables close an hour after they're made). Phones:
 label; 18 px root padding). Tests: /tmp-free `pairnet.py` (host desktop + partner phone per game) and `quit.py` (Menu → Back to the start).
 No mode picker in the bar once the start card holds every way to play (Shoaib, 26 Nov 2026): `velvet.modeLabel` (string or null) replaces
 the picker; This or That's Daily 5 is a link on its start card (VelvetTitle `side`, sun icon) and the Daily card has "Pick a pack instead".
+The pair card measures its own width (`.pair` is container `pair`: two tiles from 520 px), not the frame's (26 Nov 2026: inside Love
+Tester's and Mind Dial's narrow column the two tiles overflowed). Cinder Cove uses it too (`.pairBox` maps `--v-*` from its `--cz-*`;
+CozyStart `noPlay` drops the second Play; a Quick match card stays for strangers). Language switch inside the site (26 Nov 2026,
+"q.player is not a function"): a game already loaded keeps its module, so withSlices never loaded the new language; `SliceGate` in
+GameSwitch loads it (`slicesReady`) before the game renders, only for a language other than the page's first one.
 Couples covers (26 Nov 2026, Shoaib approved the "Cover direction" page): every couples game's cover is drawn in its own Velvet colours by
 `scripts/covers/couples/velvet.py` (writes couples/<id>.js, incl. thisorthat and drawtogether, which override covers.js); no words on them.
 Edit velvet.py, run it, then render.py <ids> and scripts/og/make.py.
