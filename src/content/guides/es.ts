@@ -396,7 +396,6 @@ const es: GuideSet = {
         ["¿Qué es la resonancia orbital?", "En los sistemas reales, los planetas vecinos suelen girar en proporciones sencillas, como Neptuno y Plutón en 3 : 2. En Starseed, dos mundos cuyas órbitas encajan en 2 : 1 o 3 : 2 multiplican todo tu polvo estelar."],
         ["¿Qué conservo tras una supernova?", "Tus semillas estelares, la vida que hallaron tus mundos oceánicos, tus potenciadores y las mejoras de la estrella. Los mundos y el polvo vuelven a empezar y el nuevo sistema crece más rápido."],
         ["¿Sigue avanzando si cierro el juego?", "Sí. Al volver, tus mundos han extraído a media velocidad durante hasta ocho horas (más con Noche larga)."],
-        ["¿Se pueden comprar potenciadores?", "No. Los potenciadores se ganan jugando, con cometas y alineaciones perfectas. En Starseed no se vende nada."],
         ["¿Son reales los planetas?", "Sus superficies sí. Los mundos usan mapas reales de Marte, la Tierra, Eris, Saturno, Júpiter, Neptuno y la Luna de Solar System Scope, iluminados por tu estrella."],
         ["¿Dónde se guarda mi progreso?", "En este navegador cada pocos segundos, y en tu cuenta de GameLake si tienes una, para seguir desde otro dispositivo."],
         ["¿El juego es igual para todos?", "Sí. Los precios, los cometas y las alineaciones siguen reglas fijas; nada cambia según cuánto o cada cuánto juegues."],

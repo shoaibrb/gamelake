@@ -573,7 +573,10 @@ export function Puddle({ locale }: { locale: Locale }) {
     if (ok) {
       sfx.buy();
       haptic(10);
-      if (kind === "sight") valley.current?.setSights(g.sights);
+      if (kind === "sight") {
+        valley.current?.setSights(g.sights);
+        if (!race) valley.current?.show(id as SightId);
+      }
       if (hint && (hint.kind === kind && (!("id" in hint) || hint.id === id))) setHint(null);
       setTick((k) => k + 1);
     } else sfx.nope();
@@ -633,7 +636,7 @@ export function Puddle({ locale }: { locale: Locale }) {
   const showCard = phase === "menu" || menuOver;
   const raceOk = onlineMode(table, embedded, "race", o.race).length > 0;
 
-  type Slot = { key: string; icon: ReactNode; name: string; lv?: number; cost: number; can: boolean; locked?: string; owned?: boolean; onBuy: () => void; hinted: boolean };
+  type Slot = { key: string; icon: ReactNode; name: string; lv?: number; cost: number; can: boolean; locked?: string; owned?: boolean; onBuy: () => void; onShow?: () => void; hinted: boolean };
   const slots: Slot[] = [];
   if (tab === "rain") {
     slots.push({ key: "cloud", icon: SRC_ICON.cloud, name: t.cloud, lv: g.cloud, cost: cloudCost(g.cloud), can: g.drops >= cloudCost(g.cloud), onBuy: () => buy("cloud"), hinted: hint?.kind === "cloud" });
@@ -659,6 +662,7 @@ export function Puddle({ locale }: { locale: Locale }) {
       slots.push({
         key: si.id, icon: SIGHT_ICON[si.id], name: t.sights[si.id], cost: si.cost, owned, can: open && !owned && g.drops >= si.cost,
         locked: open ? undefined : fill(t.opensAt, { stage: t.stages[si.stage].toLowerCase() }), onBuy: () => buy("sight", si.id),
+        onShow: owned ? () => valley.current?.show(si.id) : undefined,
         hinted: hint?.kind === "sight" && hint.id === si.id,
       });
     }
@@ -843,8 +847,8 @@ export function Puddle({ locale }: { locale: Locale }) {
                     key={sl.key}
                     type="button"
                     className={`${s.slot} ${sl.can ? s.can : ""} ${sl.locked ? s.locked : ""} ${sl.owned ? s.owned : ""} ${sl.hinted ? s.hinted : ""}`}
-                    disabled={!!sl.locked || sl.owned}
-                    onClick={sl.onBuy}
+                    disabled={!!sl.locked || (sl.owned && !sl.onShow)}
+                    onClick={sl.owned ? sl.onShow : sl.onBuy}
                     title={sl.locked ?? (sl.key === "cloud" ? fill(t.aTap, { n: fmt(tapValue(g)) }) : sl.name)}
                   >
                     <span className={s.orb}>

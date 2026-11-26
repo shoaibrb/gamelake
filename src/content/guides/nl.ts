@@ -395,7 +395,6 @@ const nl: GuideSet = {
         ["Wat is baanresonantie?", "In echte stelsels draaien buurplaneten vaak in eenvoudige verhoudingen, zoals Neptunus en Pluto in 3 : 2. In Starseed vermenigvuldigen twee werelden waarvan de banen op 2 : 1 of 3 : 2 vastklikken al je sterrenstof."],
         ["Wat houd ik na een supernova?", "Je sterrenzaden, het leven dat je oceaanwerelden vonden, je boosts en je sterverbeteringen. Werelden en stof beginnen opnieuw, en het nieuwe stelsel groeit sneller."],
         ["Gaat het spel door als ik het sluit?", "Ja. Als je terugkomt, hebben je werelden tot acht uur lang op halve snelheid stof gewonnen (langer met Lange nacht)."],
-        ["Kun je boosts kopen?", "Nee. Boosts verdien je in het spel met kometen en perfecte uitlijningen. In Starseed wordt niets verkocht."],
         ["Zijn de planeten echt?", "Hun oppervlak wel. De werelden gebruiken echte kaarten van Mars, de aarde, Eris, Saturnus, Jupiter, Neptunus en de maan van Solar System Scope, verlicht door je eigen ster."],
         ["Waar wordt mijn voortgang bewaard?", "Om de paar seconden in deze browser, en op je GameLake-account als je er een hebt, zodat je op een ander apparaat verder kunt."],
         ["Is het spel voor iedereen hetzelfde?", "Ja. Prijzen, kometen en uitlijningen volgen vaste regels; niets verandert door hoeveel of hoe vaak je speelt."],

@@ -50,7 +50,7 @@ export type System = {
   nova: () => void;
   zoom: (f: number) => void;
   /** free room at the top and bottom of the view (px), so the system centres between the HUD's bars */
-  insets: (top: number, bottom: number) => void;
+  insets: (top: number, bottom: number, right?: number) => void;
   /** screen position of the star, a planet or the comet (null when not on screen) */
   screenOf: (what: WorldId | "star" | "comet") => { x: number; y: number; r: number } | null;
   dispose: () => void;
@@ -350,7 +350,7 @@ export async function mountSystem(root: HTMLElement, host: Host, onProgress?: (p
   let stage = 0, starR = STAR_R[0], starRTo = STAR_R[0];
   const tint = STAR_TINT[0].clone(), tintTo = STAR_TINT[0].clone();
   let clockSt = 0, clockAt = performance.now(), cometAt = -1, alignLeft = 0;
-  let fit = 6, fitTo = 6, zoomK = 1, zoomTo = 1, insetT = 0, insetB = 0;
+  let fit = 6, fitTo = 6, zoomK = 1, zoomTo = 1, insetT = 0, insetB = 0, insetR = 0;
   let pulseK = 0, beamK = 0, beamWhite = false, novaK = 0;
   let drag: { id: WorldId; ptr: number } | null = null;
 
@@ -410,7 +410,8 @@ export async function mountSystem(root: HTMLElement, host: Host, onProgress?: (p
     const PITCH = w / h < 0.8 ? PITCH_TALL : PITCH_WIDE;
     const room = Math.max(0.3, (h - insetT - insetB) / h);
     const vf = (camera.fov * Math.PI) / 180;
-    const needW = (R * 1.04) / Math.tan(vf / 2) / Math.max(0.3, w / h);
+    const wr = Math.max(0.35, (w - insetR) / w);
+    const needW = (R * 1.04) / Math.tan(vf / 2) / Math.max(0.3, (w * wr) / h);
     const needH = (R * Math.sin(PITCH) * 1.25 + 1.5) / Math.tan(vf / 2) / room;
     const dist = Math.max(needW, needH) * 1.04 + R * Math.cos(PITCH) * 0.35;
     const yaw = st * 0.004;
@@ -418,7 +419,7 @@ export async function mountSystem(root: HTMLElement, host: Host, onProgress?: (p
     camera.lookAt(0, 0, 0);
     camera.far = dist + 500;
     camera.updateProjectionMatrix();
-    if (insetT || insetB) camera.setViewOffset(w, h, 0, (insetB - insetT) / 2, w, h);
+    if (insetT || insetB || insetR) camera.setViewOffset(w, h, insetR / 2, (insetB - insetT) / 2, w, h);
     else camera.clearViewOffset();
     sky.position.copy(camera.position);
     nebula.position.set(-camera.position.x * 0.6, -camera.position.y * 0.6, -camera.position.z * 0.6);
@@ -711,9 +712,10 @@ export async function mountSystem(root: HTMLElement, host: Host, onProgress?: (p
     zoom(f) {
       zoomTo = clampZoom(zoomTo * f);
     },
-    insets(t, b) {
+    insets(t, b, r = 0) {
       insetT = t;
       insetB = b;
+      insetR = r;
     },
     screenOf,
     dispose() {

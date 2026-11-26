@@ -394,7 +394,6 @@ const it: GuideSet = {
         ["Che cos'è la risonanza orbitale?", "Nei sistemi reali i pianeti vicini girano spesso in rapporti semplici, come Nettuno e Plutone a 3 : 2. In Starseed due mondi con orbite bloccate su 2 : 1 o 3 : 2 moltiplicano tutta la tua polvere di stelle."],
         ["Cosa tengo dopo una supernova?", "I tuoi semi di stella, la vita scoperta dai mondi oceano, i bonus e i potenziamenti della stella. Mondi e polvere ripartono da zero e il nuovo sistema cresce più in fretta."],
         ["Il gioco va avanti se lo chiudo?", "Sì. Quando torni, i tuoi mondi hanno estratto a metà velocità per fino a otto ore (di più con Notte lunga)."],
-        ["Si possono comprare i bonus?", "No. I bonus si guadagnano giocando, con le comete e gli allineamenti perfetti. In Starseed non si vende niente."],
         ["I pianeti sono veri?", "Le loro superfici sì. I mondi usano le vere mappe di Marte, Terra, Eris, Saturno, Giove, Nettuno e Luna di Solar System Scope, illuminate dalla tua stella."],
         ["Dove vengono salvati i miei progressi?", "In questo browser ogni pochi secondi, e sul tuo account GameLake se ne hai uno, così puoi continuare da un altro dispositivo."],
         ["Il gioco è uguale per tutti?", "Sì. Prezzi, comete e allineamenti seguono regole fisse; nulla cambia in base a quanto o quanto spesso giochi."],

@@ -143,6 +143,7 @@ export function Starseed({ locale }: { locale: Locale }) {
   const lastFinds = useRef(0);
   const taughtUsed = useRef(false);
   const topRef = useRef<HTMLDivElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
   const dockRef = useRef<HTMLDivElement>(null);
   const fitRef = useRef<() => void>(() => undefined);
   const embedded = !!useEmbed();
@@ -325,7 +326,11 @@ export function Starseed({ locale }: { locale: Locale }) {
         }
         bot = root.bottom - up;
       }
-      sys.current?.insets(Math.max(0, top), Math.max(0, bot));
+      // the start card stands on the right of wide frames: centre the system in the room left of it
+      let right = 0;
+      const card = cardRef.current?.getBoundingClientRect();
+      if (card && card.width && card.left > root.left + root.width * 0.3 && card.top < root.top + root.height / 2) right = root.right - card.left + 24;
+      sys.current?.insets(Math.max(0, top), Math.max(0, bot), right);
     };
     fit();
     fitRef.current = fit;
@@ -974,7 +979,7 @@ export function Starseed({ locale }: { locale: Locale }) {
                         </button>
                       );
                     })}
-                    <p className={s.boostNote}>{BOOSTS.some((b) => g.boosts[b.id] > 0) ? t.boostsNote : t.noBoosts}</p>
+                    {!BOOSTS.some((b) => g.boosts[b.id] > 0) && <p className={s.boostNote}>{t.noBoosts}</p>}
                   </>
                 )}
               </div>
@@ -1074,7 +1079,7 @@ export function Starseed({ locale }: { locale: Locale }) {
         {/* start card (also Menu during play) */}
         {showCard && (
           <div className={`${s.wrap} ${s.startWrap}`}>
-            <div className={`${s.box} ${s.start}`} role="dialog" data-own-scroll="" aria-label={gameName("starseed", locale)}>
+            <div ref={cardRef} className={`${s.box} ${s.start}`} role="dialog" data-own-scroll="" aria-label={gameName("starseed", locale)}>
               {menuOver && (
                 <button type="button" className={s.close} aria-label={t.back} title={t.back} onClick={() => setMenuOver(false)}>
                   ×

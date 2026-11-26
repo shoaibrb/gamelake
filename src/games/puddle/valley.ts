@@ -34,6 +34,8 @@ export type Valley = {
   setRain: (perSecond: number) => void;
   setStorm: (on: boolean) => void;
   setSights: (ids: SightId[]) => void;
+  /** fly the camera to a sight for a few seconds, with a ring round it (just bought, or tapped in the Valley tab) */
+  show: (id: SightId) => void;
   /** the valley book's finds, shown alive in the valley */
   setFinds: (ids: string[]) => void;
   /** zoom by a factor (wheel, pinch, + and −) */
@@ -523,8 +525,24 @@ export async function mountValley(root: HTMLElement, host: Host, onProgress?: (p
       }
       g.userData = { size: id === "heron" ? 0.012 : 0.011, out: id === "heron" ? 0 : 0.6, kind: id === "heron" ? "shore" : "float" };
     } else if (id === "rowboat" || id === "sailboat") {
-      const hull = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 8, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), id === "rowboat" ? wood : white);
+      // an open hull (both sides drawn: from above you look into it), a deck inside it and a rim, so it reads as a boat
+      const hullMat = id === "rowboat" ? new THREE.MeshLambertMaterial({ color: 0xa8743f, side: THREE.DoubleSide }) : new THREE.MeshLambertMaterial({ color: 0xf4f1ea, side: THREE.DoubleSide });
+      const hull = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 8, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), hullMat);
       hull.scale.set(0.5, 0.13, 0.2); hull.position.y = 0.07; g.add(hull);
+      const deck = new THREE.Mesh(new THREE.CircleGeometry(1, 20), new THREE.MeshLambertMaterial({ color: id === "rowboat" ? 0xd9a868 : 0xb08a5c }));
+      deck.rotation.x = -Math.PI / 2; deck.scale.set(0.44, 0.165, 1); deck.position.y = 0.035; g.add(deck);
+      const rim = new THREE.Mesh(new THREE.TorusGeometry(1, 0.05, 6, 28), id === "rowboat" ? new THREE.MeshLambertMaterial({ color: 0x6e4526 }) : new THREE.MeshLambertMaterial({ color: 0x2f5f86 }));
+      rim.rotation.x = Math.PI / 2; rim.scale.set(0.5, 0.2, 0.4); rim.position.y = 0.07; g.add(rim);
+      if (id === "rowboat") {
+        const seatMat = new THREE.MeshLambertMaterial({ color: 0x7a4c2a });
+        for (const x of [-0.16, 0.14]) { const seat = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.025, 0.36), seatMat); seat.position.set(x, 0.07, 0); g.add(seat); }
+        for (const side of [-1, 1]) {
+          const oar = new THREE.Group();
+          const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.62, 6), seatMat); shaft.rotation.x = Math.PI / 2; shaft.position.z = 0.31; oar.add(shaft);
+          const blade = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.012, 0.16), seatMat); blade.position.set(0, 0, 0.6); oar.add(blade);
+          oar.position.set(-0.02, 0.08, side * 0.17); oar.rotation.set(0, side > 0 ? 0.35 : Math.PI - 0.35, -0.12); g.add(oar);
+        }
+      }
       if (id === "sailboat") {
         const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 1), wood); mast.position.y = 0.55; g.add(mast);
         const sail = new THREE.Mesh(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0.012, 0.15, 0), new THREE.Vector3(0.012, 1.0, 0), new THREE.Vector3(0.45, 0.17, 0)]), new THREE.MeshLambertMaterial({ color: 0xfaf6ee, side: THREE.DoubleSide }));
@@ -596,10 +614,12 @@ export async function mountValley(root: HTMLElement, host: Host, onProgress?: (p
   }
   // where each sight sits and how big it is, in lake widths
   const SIGHT: Record<SightId, { at: number; size: number; r: number; float?: boolean }> = {
-    stones: { at: 2.4, size: 0.05, r: 1.0 }, reeds: { at: 0.9, size: 0.1, r: 1.0 }, jetty: { at: 1.35, size: 0.11, r: 1.0 },
-    ducks: { at: 1.9, size: 0.022, r: 0.72, float: true }, rowboat: { at: 1.05, size: 0.03, r: 0.6, float: true },
-    heron: { at: 2.95, size: 0.03, r: 1.0 }, island: { at: 3.7, size: 0.09, r: 0.42, float: true },
-    sailboat: { at: 4.4, size: 0.018, r: 0.55, float: true }, lighthouse: { at: 5.3, size: 0.012, r: 1.02 },
+    // angles keep them on the left and right shores, where they can be seen: the near shore sits under the HUD's dock and
+    // the far middle under the cloud (the camera looks from +z)
+    stones: { at: 3.55, size: 0.08, r: 1.0 }, reeds: { at: 2.85, size: 0.1, r: 1.0 }, jetty: { at: 0.2, size: 0.11, r: 1.0 },
+    ducks: { at: 2.75, size: 0.05, r: 0.62, float: true }, rowboat: { at: 6.0, size: 0.075, r: 0.62, float: true },
+    heron: { at: 3.25, size: 0.06, r: 1.0 }, island: { at: 3.9, size: 0.09, r: 0.42, float: true },
+    sailboat: { at: 5.4, size: 0.045, r: 0.55, float: true }, lighthouse: { at: 4.55, size: 0.026, r: 1.02 },
   };
   function placeSights() {
     const L = waterLevel(W);
@@ -613,6 +633,17 @@ export async function mountValley(root: HTMLElement, host: Host, onProgress?: (p
       o.rotation.y = -a + Math.PI / 2;
       o.visible = id !== "reeds";
     }
+  }
+  // ---- showing a sight: the camera glides over, a gold ring breathes round it, then the view goes back
+  let focus: { id: SightId; t0: number } | null = null;
+  const ring = new THREE.Mesh(new THREE.RingGeometry(0.82, 1, 48), new THREE.MeshBasicMaterial({ color: 0xffd770, transparent: true, opacity: 0, depthWrite: false, depthTest: false, side: THREE.DoubleSide }));
+  ring.rotation.x = -Math.PI / 2; ring.renderOrder = 2; ring.visible = false; scene.add(ring);
+  const FOCUS_S = 4.2;
+  function focusK(t: number) {
+    if (!focus || !sights.has(focus.id)) return 0;
+    const e = t - focus.t0;
+    if (e > FOCUS_S) { focus = null; ring.visible = false; return 0; }
+    return sstep(0, 0.9, e) * (1 - sstep(FOCUS_S - 1, FOCUS_S, e));
   }
   function setSights(ids: SightId[]) {
     for (const id of ids) if (!sights.has(id)) { const o = makeSight(id); sights.set(id, o); sightGroup.add(o); }
@@ -630,10 +661,20 @@ export async function mountValley(root: HTMLElement, host: Host, onProgress?: (p
     const seaK = seaShare(W);
     // the camera pulls back more slowly than the water grows, so the water fills more of the view at every stage, and it
     // tilts up towards the horizon as the lake becomes the sea
-    const D = (2.4 * Math.pow(W, 0.85) + 0.9) * zoomK;
+    let D = (2.4 * Math.pow(W, 0.85) + 0.9) * zoomK;
     const pitch = 0.98 - 0.64 * sstep(-0.2, 3.0, Math.log10(W)) + 0.08 * seaK;
     // at sea the camera stands back on the coast: the beach along the bottom, the open sea out to the horizon
     const tgt = new THREE.Vector3(0, L, W * (0.4 * seaK - 0.06 * (1 - seaK)));
+    const fk = focusK(t);
+    if (fk > 0 && focus) {
+      const o = sights.get(focus.id)!, sz = SIGHT[focus.id].size * thingW(W);
+      tgt.lerp(new THREE.Vector3(o.position.x, L, o.position.z), fk);
+      D = D + (Math.max(sz * 9, D * 0.22) - D) * fk;
+      ring.visible = true;
+      ring.position.set(o.position.x, L + sz * 0.02, o.position.z);
+      ring.scale.setScalar(sz * (1.25 + 0.12 * Math.sin(t * 4)));
+      (ring.material as THREE.MeshBasicMaterial).opacity = 0.85 * fk;
+    }
     camera.position.set(tgt.x + Math.sin(yaw) * Math.cos(pitch) * D, tgt.y + Math.sin(pitch) * D, tgt.z + Math.cos(yaw) * Math.cos(pitch) * D);
     camera.lookAt(tgt);
     camera.near = D * 0.02; camera.far = D * 60; camera.updateProjectionMatrix();
@@ -740,6 +781,10 @@ export async function mountValley(root: HTMLElement, host: Host, onProgress?: (p
     setRain(n) { rainRate = n; },
     setStorm(on) { stormOn = on; },
     setSights,
+    show(id) {
+      if (!sights.has(id)) return;
+      focus = { id, t0: now() - t0 };
+    },
     setFinds(ids) { life.set(ids); },
     zoom(f) { zoomTo = clampZoom(zoomTo * f); },
     cloudAt() {

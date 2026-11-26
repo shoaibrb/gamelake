@@ -394,7 +394,6 @@ const sv: GuideSet = {
         ["Vad är banresonans?", "I riktiga system kretsar grannplaneter ofta i enkla förhållanden, som Neptunus och Pluto i 3 : 2. I Starseed mångdubblar två världar vars banor låser sig i 2 : 1 eller 3 : 2 allt ditt stjärnstoft."],
         ["Vad behåller jag efter en supernova?", "Dina stjärnfrön, livet som dina havsvärldar hittat, dina boostar och dina stjärnuppgraderingar. Världar och stoft börjar om, och det nya systemet växer snabbare."],
         ["Fortsätter spelet när jag stänger det?", "Ja. När du kommer tillbaka har dina världar utvunnit i halv fart i upp till åtta timmar (längre med Lång natt)."],
-        ["Kan man köpa boostar?", "Nej. Boostar förtjänas i spelet med kometer och perfekta linjeringar. Inget säljs i Starseed."],
         ["Är planeterna riktiga?", "Deras ytor är det. Världarna använder riktiga kartor över Mars, jorden, Eris, Saturnus, Jupiter, Neptunus och månen från Solar System Scope, upplysta av din egen stjärna."],
         ["Var sparas mina framsteg?", "I den här webbläsaren med några sekunders mellanrum, och på ditt GameLake-konto om du har ett, så att du kan fortsätta på en annan enhet."],
         ["Är spelet likadant för alla?", "Ja. Priser, kometer och linjeringar följer fasta regler; inget ändras beroende på hur mycket eller hur ofta du spelar."],

@@ -78,7 +78,7 @@ const article: Article = {
           items: [
             "**Pull** makes every tap bigger. **Corona** taps the star for you, two times a second at most.",
             "**Gravity** brings comets more often. **Harmony** makes every tuned pair worth more. **Long night** adds hours to your away time.",
-            "**Boosts** are earned, never bought: comets and perfect flares drop them. Solar flare doubles everything for 60 seconds, Comet shower sends comets every few seconds, Time warp gives an hour of stardust at once, and Orbit lock keeps every orbit in tune for five minutes.",
+            "**Boosts** drop from comets and perfect flares. Solar flare doubles everything for 60 seconds, Comet shower sends comets every few seconds, Time warp gives an hour of stardust at once, and Orbit lock keeps every orbit in tune for five minutes.",
           ],
         },
       ],
@@ -101,7 +101,7 @@ const article: Article = {
     },
   ],
   faq: [
-    ["Is Starseed free?", "Yes. It plays in the browser with no download and no sign-up, and nothing in it is sold. Make an account to carry your system to another device and to put your starseeds on the leaderboard."],
+    ["Is Starseed free?", "Yes. It plays in the browser with no download and no sign-up. Make an account to carry your system to another device and to put your starseeds on the leaderboard."],
     ["Does it keep going when I close the game?", "Yes. Your worlds mine at half speed for up to eight hours while you are away, longer with Long night."],
     ["What do I keep after a supernova?", "Starseeds (+50% stardust each, for good), the life your ocean worlds found, your boosts and your star upgrades."],
     ["Are the planets real?", "Their surfaces are: real maps of Mars, Earth, Eris, Saturn, Jupiter, Neptune and the Moon from Solar System Scope, lit by your own star."],

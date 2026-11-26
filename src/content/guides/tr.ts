@@ -396,7 +396,6 @@ const tr: GuideSet = {
         ["Yörünge rezonansı nedir?", "Gerçek sistemlerde komşu gezegenler çoğu zaman basit oranlarla döner; Neptün ile Plüton 3 : 2 gibi. Starseed'de yörüngeleri 2 : 1 ya da 3 : 2'ye kilitlenen iki dünya tüm yıldız tozunu katlar."],
         ["Süpernovadan sonra neler kalır?", "Yıldız tohumların, okyanus dünyalarının bulduğu yaşam, güçlendiricilerin ve yıldız geliştirmelerin. Dünyalar ve toz baştan başlar, yeni sistem daha hızlı büyür."],
         ["Oyunu kapatınca devam ediyor mu?", "Evet. Döndüğünde dünyaların sekiz saate kadar yarı hızla toz çıkarmış olur (Uzun gece ile daha uzun)."],
-        ["Güçlendirici satın alınabiliyor mu?", "Hayır. Güçlendiriciler oyunda kuyruklu yıldızlardan ve kusursuz hizalanmalardan kazanılır. Starseed'de hiçbir şey satılmaz."],
         ["Gezegenler gerçek mi?", "Yüzeyleri gerçek. Dünyalar Solar System Scope'tan Mars, Dünya, Eris, Satürn, Jüpiter, Neptün ve Ay'ın gerçek haritalarını kullanır ve senin yıldızınla aydınlanır."],
         ["İlerlemem nerede kaydediliyor?", "Birkaç saniyede bir bu tarayıcıda, varsa GameLake hesabında da; böylece başka bir cihazdan devam edebilirsin."],
         ["Oyun herkes için aynı mı?", "Evet. Fiyatlar, kuyruklu yıldızlar ve hizalanmalar sabit kurallara uyar; ne kadar ya da ne sıklıkla oynadığına göre hiçbir şey değişmez."],

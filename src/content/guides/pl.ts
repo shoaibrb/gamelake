@@ -395,7 +395,6 @@ const pl: GuideSet = {
         ["Czym jest rezonans orbitalny?", "W prawdziwych układach sąsiednie planety często krążą w prostych proporcjach, jak Neptun i Pluton w 3 : 2. W Starseed dwa światy, których orbity zgrały się w 2 : 1 lub 3 : 2, mnożą cały twój gwiezdny pył."],
         ["Co zostaje po supernowej?", "Twoje gwiezdne nasiona, życie odkryte na światach oceanów, wzmocnienia i ulepszenia gwiazdy. Światy i pył zaczynają od nowa, a nowy układ rośnie szybciej."],
         ["Czy gra toczy się, gdy ją zamknę?", "Tak. Gdy wrócisz, twoje światy wydobywały z połową prędkości przez maksymalnie osiem godzin (dłużej z Długą nocą)."],
-        ["Czy można kupić wzmocnienia?", "Nie. Wzmocnienia zdobywa się w grze dzięki kometom i idealnym ustawieniom. W Starseed nic się nie sprzedaje."],
         ["Czy planety są prawdziwe?", "Ich powierzchnie tak. Światy używają prawdziwych map Marsa, Ziemi, Eris, Saturna, Jowisza, Neptuna i Księżyca z Solar System Scope, oświetlonych twoją gwiazdą."],
         ["Gdzie zapisuje się mój postęp?", "W tej przeglądarce co kilka sekund oraz na twoim koncie GameLake, jeśli je masz, więc możesz grać dalej na innym urządzeniu."],
         ["Czy gra jest dla wszystkich taka sama?", "Tak. Ceny, komety i ustawienia planet działają według stałych zasad; nic się nie zmienia w zależności od tego, ile i jak często grasz."],

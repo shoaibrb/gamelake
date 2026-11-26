@@ -27,7 +27,6 @@ export type T = {
   maxed: string;
   use: string;
   noBoosts: string;
-  boostsNote: string;
   resonance: string;
   inTune: string;
   offTune: string;
@@ -125,7 +124,6 @@ const en: T = {
   maxed: "Max",
   use: "Use",
   noBoosts: "No boosts yet. Catch comets and hit alignments.",
-  boostsNote: "Boosts are earned, never bought: comets and perfect alignments drop them.",
   resonance: "Resonance",
   inTune: "in tune",
   offTune: "out of tune",
@@ -228,7 +226,6 @@ const es: T = {
   maxed: "Máx.",
   use: "Usar",
   noBoosts: "Aún no tienes potenciadores. Atrapa cometas y acierta alineaciones.",
-  boostsNote: "Los potenciadores se ganan, nunca se compran: los dan los cometas y las alineaciones perfectas.",
   resonance: "Resonancia",
   inTune: "afinadas",
   offTune: "desafinadas",
@@ -331,7 +328,6 @@ const pt: T = {
   maxed: "Máx.",
   use: "Usar",
   noBoosts: "Ainda sem bônus. Pegue cometas e acerte alinhamentos.",
-  boostsNote: "Bônus se ganham, nunca se compram: cometas e alinhamentos perfeitos dão bônus.",
   resonance: "Ressonância",
   inTune: "afinadas",
   offTune: "desafinadas",
@@ -434,7 +430,6 @@ const tr: T = {
   maxed: "Maks.",
   use: "Kullan",
   noBoosts: "Henüz güçlendirici yok. Kuyruklu yıldız yakala, hizalanmaları tuttur.",
-  boostsNote: "Güçlendiriciler kazanılır, asla satın alınmaz: kuyruklu yıldızlar ve kusursuz hizalanmalar verir.",
   resonance: "Rezonans",
   inTune: "ayarlı",
   offTune: "ayarsız",
@@ -537,7 +532,6 @@ const fr: T = {
   maxed: "Max",
   use: "Utiliser",
   noBoosts: "Pas encore de bonus. Attrapez des comètes et réussissez les alignements.",
-  boostsNote: "Les bonus se gagnent, ils ne s'achètent jamais : les comètes et les alignements parfaits en donnent.",
   resonance: "Résonance",
   inTune: "accordées",
   offTune: "désaccordées",
@@ -640,7 +634,6 @@ const de: T = {
   maxed: "Max.",
   use: "Nutzen",
   noBoosts: "Noch keine Boosts. Fang Kometen und triff Ausrichtungen.",
-  boostsNote: "Boosts verdient man, man kauft sie nie: Kometen und perfekte Ausrichtungen bringen sie.",
   resonance: "Resonanz",
   inTune: "abgestimmt",
   offTune: "nicht abgestimmt",
@@ -743,7 +736,6 @@ const it: T = {
   maxed: "Max",
   use: "Usa",
   noBoosts: "Ancora nessun bonus. Prendi le comete e azzecca gli allineamenti.",
-  boostsNote: "I bonus si guadagnano, non si comprano mai: li danno le comete e gli allineamenti perfetti.",
   resonance: "Risonanza",
   inTune: "accordate",
   offTune: "non accordate",
@@ -846,7 +838,6 @@ const pl: T = {
   maxed: "Maks.",
   use: "Użyj",
   noBoosts: "Nie masz jeszcze wzmocnień. Łap komety i trafiaj w ustawienia planet.",
-  boostsNote: "Wzmocnienia się zdobywa, nigdy nie kupuje: dają je komety i idealne ustawienia planet.",
   resonance: "Rezonans",
   inTune: "zgrane",
   offTune: "niezgrane",
@@ -949,7 +940,6 @@ const nl: T = {
   maxed: "Max",
   use: "Gebruik",
   noBoosts: "Nog geen boosts. Vang kometen en raak uitlijningen.",
-  boostsNote: "Boosts verdien je, je koopt ze nooit: kometen en perfecte uitlijningen geven ze.",
   resonance: "Resonantie",
   inTune: "afgestemd",
   offTune: "niet afgestemd",
@@ -1052,7 +1042,6 @@ const sv: T = {
   maxed: "Max",
   use: "Använd",
   noBoosts: "Inga boostar än. Fånga kometer och pricka in linjeringar.",
-  boostsNote: "Boostar förtjänas, de köps aldrig: kometer och perfekta linjeringar ger dem.",
   resonance: "Resonans",
   inTune: "stämda",
   offTune: "ostämda",
@@ -1155,7 +1144,6 @@ const ja: T = {
   maxed: "最大",
   use: "使う",
   noBoosts: "ブーストはまだありません。彗星をつかまえ、整列を決めましょう。",
-  boostsNote: "ブーストは手に入れるもので、買うことはできません。彗星と完璧な整列で手に入ります。",
   resonance: "共鳴",
   inTune: "そろっている",
   offTune: "ずれている",
@@ -1258,7 +1246,6 @@ const ko: T = {
   maxed: "최대",
   use: "사용",
   noBoosts: "아직 부스트가 없어요. 혜성을 잡고 정렬을 맞춰 보세요.",
-  boostsNote: "부스트는 얻는 것이지 사는 것이 아니에요. 혜성과 완벽한 정렬에서 나와요.",
   resonance: "공명",
   inTune: "맞음",
   offTune: "어긋남",
