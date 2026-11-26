@@ -178,7 +178,7 @@ export function wavesFor(def: MapDef): Group[][] {
   return out;
 }
 
-/** Endless: the same recipe carried on with no last wave, a Bone King every 10th wave (one more each ten) on every road.
+/** Endless: the same recipe carried on with no last wave, a Bone Lord every 10th wave (one more each ten) on every road.
  *  Fixed by the map and the wave number alone, like the map's own waves. */
 export function endlessWave(def: MapDef, w: number): Group[] {
   const g = waveGroups(def, w, false);
@@ -188,6 +188,17 @@ export function endlessWave(def: MapDef, w: number): Group[] {
 
 /** Endless skeletons grow tougher past wave 12 on top of the usual per-wave growth. */
 export const endlessHp = (wave: number) => 1 + Math.max(0, wave - 12) * 0.05;
+/** Health growth for a wave. In Endless the Bone Lords grow about a third slower than the rest: more of them come every ten
+ *  waves, and at the full rate even a fully upgraded castle let the wave-20 pair through (26 Nov 2026, Shoaib). */
+export function hpGrowth(kind: EnemyKind, wave: number, endless: boolean): number {
+  if (!endless) return 1 + 0.075 * (wave - 1);
+  if (kind === "boss") return (1 + 0.05 * (wave - 1)) * (1 + Math.max(0, wave - 12) * 0.035);
+  return (1 + 0.075 * (wave - 1)) * endlessHp(wave);
+}
+/** A Bone Lord can't be held: a knight fighting him only slows him to this share of his speed. */
+export const BOSS_HELD_SPEED = 0.5;
+/** …and a knight lets go once he has dragged past this far. */
+const BOSS_DRAG = 0.5;
 
 /** The groups of wave w (1-based) in this game. */
 export function groupsOf(s: { map: number; endless?: boolean }, w: number): Group[] {
@@ -394,7 +405,7 @@ function kill(s: State, e: Enemy) {
 
 function spawn(s: State, kind: EnemyKind, lane: number, wave: number, d = 0) {
   const st = ENEMIES[kind];
-  const hp = Math.round(st.hp * DIFF[s.diff].hp * (1 + 0.075 * (wave - 1)) * (MAPS[s.map].hp ?? 1) * (s.endless ? endlessHp(wave) : 1));
+  const hp = Math.round(st.hp * DIFF[s.diff].hp * hpGrowth(kind, wave, !!s.endless) * (MAPS[s.map].hp ?? 1));
   const l = built(s.map).lanes[lane];
   const [x, y, a] = along(l, d);
   s.enemies.push({ id: s.seq++, kind, lane, d, hp, max: hp, slow: 0, held: 0, raise: Math.round((RAISE_S * 0.6) / STEP), x, y, a });
@@ -437,22 +448,28 @@ export function tick(s: State) {
   const ice = biomeOf(s.map) === "frost" ? ICE_SPEED : 1;
   for (const e of s.enemies) {
     const st = ENEMIES[e.kind];
+    const boss = e.kind === "boss";
     if (e.held) {
       const m = s.men.find((x) => x.foe === e.id && x.hp > 0);
       if (!m) e.held = 0;
+      else if (boss && Math.hypot(m.x - e.x, m.y - e.y) > BOSS_DRAG) {
+        m.foe = 0;
+        e.held = 0;
+      }
     }
-    if (!e.held) {
-      const sp = st.speed * (e.slow > 0 ? 0.55 : 1) * ice;
+    if (!e.held || boss) {
+      const sp = st.speed * (e.slow > 0 ? 0.55 : 1) * ice * (e.held ? BOSS_HELD_SPEED : 1);
       e.d += sp * STEP;
       if (e.slow > 0) e.slow--;
-      // a free knight close by steps in (bosses can't be held)
-      if (e.kind !== "boss")
-        for (const m of s.men)
-          if (m.hp > 0 && !m.foe && m.back === 0 && Math.hypot(m.x - e.x, m.y - e.y) < 0.38) {
-            m.foe = e.id;
-            e.held = m.tower;
-            break;
-          }
+    }
+    if (!e.held) {
+      // a free knight close by steps in (a Bone Lord is only slowed, never stopped)
+      for (const m of s.men)
+        if (m.hp > 0 && !m.foe && m.back === 0 && Math.hypot(m.x - e.x, m.y - e.y) < 0.38) {
+          m.foe = e.id;
+          e.held = m.tower;
+          break;
+        }
     }
     const l = b.lanes[e.lane];
     const [x, y, a] = along(l, e.d);
@@ -490,7 +507,7 @@ export function tick(s: State) {
     const t = s.towers.find((x) => x.id === m.tower);
     if (!t) continue;
     hurt(s, e, TOWERS.knights[t.lvl].dmg * STEP * 3, "man");
-    m.hp -= (e.kind === "warrior" ? 14 : e.kind === "mage" ? 9 : 7) * STEP * 2.2;
+    m.hp -= (e.kind === "boss" ? 18 : e.kind === "warrior" ? 14 : e.kind === "mage" ? 9 : 7) * STEP * 2.2;
     if (m.hp <= 0) {
       m.hp = 0;
       m.foe = 0;

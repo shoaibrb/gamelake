@@ -926,8 +926,9 @@ export async function mountTD(el: HTMLElement, host: Host): Promise<TDGame> {
       const cur = v.obj.scale.x;
       v.obj.scale.setScalar(cur + (target - cur) * Math.min(1, dt * 6));
       const u = units[UNIT_OF[e.kind]];
-      if (e.held) play(v, u, FIGHT[e.kind], false, 1);
-      else play(v, u, WALK[e.kind], false, (e.kind === "rogue" ? 1.1 : 1.15) * (e.slow > 0 ? 0.6 : 1));
+      // a Bone Lord held by a knight still walks, slowed
+      if (e.held && e.kind !== "boss") play(v, u, FIGHT[e.kind], false, 1);
+      else play(v, u, WALK[e.kind], false, (e.kind === "rogue" ? 1.1 : 1.15) * (e.slow > 0 ? 0.6 : 1) * (e.held ? 0.5 : 1));
       v.mixer.update(dt);
     }
     for (const [id, v] of eViews) {

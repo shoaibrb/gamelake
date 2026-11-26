@@ -56,7 +56,7 @@ const article: Article = {
             "**Shield bearers** are slow and tough: arrows, stones and swords lose almost half their damage on them. Magic doesn't.",
             "**Sprinters** run nearly twice as fast. Don't let a long straight road go uncovered.",
             "**Necromancers** raise a fallen skeleton next to them every few seconds. Take them down first.",
-            "**The Bone Lord** comes at the end of The Last Wall. Knights can't stop him, and he costs five lives if he reaches the castle.",
+            "**The Bone Lord** comes at the end of The Last Wall. Knights can't stop him, but while they fight him he walks at half speed. He costs five lives if he reaches the castle.",
           ],
         },
       ],
@@ -108,7 +108,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "Endless keeps the waves coming on any map you have opened: every wave is a little bigger, a Bone King walks in every tenth wave, and the game counts how many waves you held. Race a friend puts you both on the same map against the same endless waves, each with your own castle. The castle that holds more waves wins, so build carefully rather than fast.",
+          text: "Endless keeps the waves coming on any map you have opened: every wave is a little bigger, a Bone Lord walks in every tenth wave (one more every ten waves), and the game counts how many waves you held. Race a friend puts you both on the same map against the same endless waves, each with your own castle. The castle that holds more waves wins, so build carefully rather than fast.",
         },
       ],
     },

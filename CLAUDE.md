@@ -1162,6 +1162,11 @@ Alegreya SC (self-hosted `/fonts/towerdefense.css`). Own Cozy frame; the island 
   carried on, a Bone King every 10th wave, one more each ten) and skeletons grow `endlessHp(wave)` past wave 12; `groupsOf`/`wavesIn`/`held`
   replace direct `wavesFor`/`def.waves` reads. Bests per map and difficulty `gl-td-endless`; board `towerdefense-endless` (API mode
   `endless`, tab "∞ Endless") = waves held. `/home/claude/tools/td/endsim.ts <diff> [lazy]` (a Teach-me player holds ~32 on Normal).
+  Bone Lords (26 Nov 2026, Shoaib: "impossible to kill"; a Teach-me player died at every boss wave, and 21 fully upgraded towers let
+  the wave-20 pair through): Endless bosses grow slower than the rest (`hpGrowth`: 0.05 a wave, +3.5% a wave past 12; skeletons keep
+  0.075 and `endlessHp`), and knights now fight them everywhere: a boss can't be held, but while a knight fights him he walks at
+  `BOSS_HELD_SPEED` 0.5 and hits back for 18 (warriors 14); the knight lets go once he's dragged `BOSS_DRAG` 0.5 away. A Teach-me
+  player now holds 21–64 on Normal by map (was 14–44); the run still ends at a boss wave. Old Endless bests were kept (Shoaib).
 - Race a friend (same day): table option `mode` "race" (hidden from the invite card; the start card's Race card calls
   `table.invite(2, {mode: "race"})`). The live plugin then runs one endless game per seat (`TdLive.games`, logs and speeds per game),
   sends each browser its own game plus the rival's numbers (`TdSnap.o`: held, lives, killed, fell, wave) and decides by waves held
