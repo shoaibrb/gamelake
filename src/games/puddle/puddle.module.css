@@ -401,10 +401,10 @@
 /* the upgrade bar */
 .bar {
   position: absolute;
-  left: 50%;
+  /* ends before the storm button (118 px + its margin) and scrolls sideways when the cards don't fit */
+  left: max(12px, var(--sl));
+  right: calc(max(18px, var(--sr)) + 130px);
   bottom: max(12px, var(--sb));
-  transform: translateX(-50%);
-  max-width: calc(100% - 190px);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -441,13 +441,27 @@
   -webkit-backdrop-filter: blur(6px);
   overflow-x: auto;
   max-width: 100%;
+  box-sizing: border-box;
   scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  --fl: 0px;
+  --fr: 0px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--fl), #000 calc(100% - var(--fr)), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 var(--fl), #000 calc(100% - var(--fr)), transparent);
+}
+.slots[data-l] {
+  --fl: 34px;
+}
+.slots[data-r] {
+  --fr: 34px;
 }
 .slots::-webkit-scrollbar {
   display: none;
 }
 .slot {
   flex: none;
+  scroll-snap-align: start;
   width: 88px;
   display: flex;
   flex-direction: column;
@@ -867,8 +881,6 @@
   .bar {
     left: 0;
     right: 0;
-    transform: none;
-    max-width: none;
     bottom: max(8px, var(--sb));
     padding: 0 8px;
   }

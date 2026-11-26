@@ -119,6 +119,31 @@ export function Puddle({ locale }: { locale: Locale }) {
   const [hasSave, setHasSave] = useState(false);
   const [, setTick] = useState(0);
   const [tab, setTab] = useState<"rain" | "valley">("rain");
+  // the upgrade row scrolls sideways when its cards don't fit: faded edges say there's more, a mouse wheel scrolls it
+  const slotsRO = useRef<ResizeObserver | null>(null);
+  const edgesOf = (el: HTMLElement) => {
+    el.toggleAttribute("data-l", el.scrollLeft > 2);
+    el.toggleAttribute("data-r", el.scrollLeft + el.clientWidth < el.scrollWidth - 2);
+  };
+  const slotsRef = useCallback((el: HTMLDivElement | null) => {
+    slotsRO.current?.disconnect();
+    slotsRO.current = null;
+    if (!el) return;
+    const ro = new ResizeObserver(() => edgesOf(el));
+    ro.observe(el);
+    // cards change size as prices grow: watch them too
+    for (const k of Array.from(el.children)) ro.observe(k);
+    slotsRO.current = ro;
+    // a mouse wheel over the row scrolls it sideways instead of the page (React's wheel handler is passive)
+    el.addEventListener("wheel", (e) => {
+      if (el.scrollWidth <= el.clientWidth || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+      const max = el.scrollWidth - el.clientWidth;
+      if ((e.deltaY < 0 && el.scrollLeft <= 0) || (e.deltaY > 0 && el.scrollLeft >= max - 1)) return;
+      e.preventDefault();
+      el.scrollLeft += e.deltaY;
+    }, { passive: false });
+  }, []);
+  const edges = useCallback((e: React.UIEvent<HTMLDivElement>) => edgesOf(e.currentTarget), []);
   const [pops, setPops] = useState<Pop[]>([]);
   const [toasts, setToasts] = useState<Toast[]>([]);
   const [book, setBook] = useState(false);
@@ -736,7 +761,7 @@ export function Puddle({ locale }: { locale: Locale }) {
                   {t.valley}
                 </button>
               </div>
-              <div className={s.slots}>
+              <div key={tab} className={s.slots} ref={slotsRef} onScroll={edges}>
                 {slots.map((sl) => (
                   <button
                     key={sl.key}

@@ -216,12 +216,16 @@ void main(){
 }
 `;
 
+// Each tree is a picture baked from 8 sides. It faces the camera without rolling with it (its right edge stays level, so
+// trees at the screen's edges don't swing round as the view moves), and it fades between the two nearest baked sides
+// instead of snapping from one to the next (that snap read as the tree spinning).
 const IMP_VS = /* glsl */ `
 attribute vec4 aP;   // x, ground y, z, yaw
 attribute vec4 aK;   // row, quad size, centre height, shrink-when-wet
 uniform float uL, uCamD, uFogN, uFogF;
 uniform vec3 uCam;
-varying vec2 vUv;
+varying vec2 vUv0, vUv1;
+varying float vMix;
 varying float vFog;
 void main(){
   vec3 base = aP.xyz;
@@ -230,11 +234,19 @@ void main(){
   vec3 c = base + vec3(0., aK.z * sz / aK.y, 0.);
   vec3 toCam = uCam - c;
   float az = atan(toCam.x, toCam.z) - aP.w;
-  float col = mod(floor(az / 0.7853982 + .5), 8.);
-  vec3 right = vec3(viewMatrix[0][0], viewMatrix[1][0], viewMatrix[2][0]);
-  vec3 up = vec3(viewMatrix[0][1], viewMatrix[1][1], viewMatrix[2][1]);
+  float f = az / 0.7853982;
+  float c0 = floor(f);
+  vMix = f - c0;
+  c0 = mod(c0, 8.);
+  float c1 = mod(c0 + 1., 8.);
+  vec3 dir = normalize(toCam);
+  vec3 flat2 = vec3(toCam.x, 0., toCam.z);
+  vec3 right = length(flat2) > 1e-4 ? normalize(vec3(flat2.z, 0., -flat2.x)) : vec3(1., 0., 0.);
+  vec3 up = normalize(cross(dir, right));
   vec3 p = c + (right * position.x + up * position.y) * sz;
-  vUv = vec2((col + uv.x) / 8., (2. - aK.x + uv.y) / 3.);
+  float row = (2. - aK.x + uv.y) / 3.;
+  vUv0 = vec2((c0 + uv.x) / 8., row);
+  vUv1 = vec2((c1 + uv.x) / 8., row);
   vFog = smoothstep(uFogN, uFogF, length(toCam));
   gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.);
   if (sz <= 0.0001) gl_Position = vec4(2., 2., 2., 1.);
@@ -244,12 +256,17 @@ const IMP_FS = /* glsl */ `
 precision highp float;
 uniform sampler2D tImp;
 uniform vec3 uHaze;
-varying vec2 vUv;
+varying vec2 vUv0, vUv1;
+varying float vMix;
 varying float vFog;
 void main(){
-  vec4 t = texture2D(tImp, vUv);
+  vec4 a = texture2D(tImp, vUv0), b = texture2D(tImp, vUv1);
+  float m = smoothstep(.2, .8, vMix);
+  vec4 t = mix(a, b, m);
   if (t.a < .5) discard;
-  gl_FragColor = vec4(mix(t.rgb * 1.04, uHaze, vFog), 1.);
+  // colour from whichever side is there at this pixel, so the edges never go dark where one view is empty
+  vec3 col = (a.rgb * a.a * (1. - m) + b.rgb * b.a * m) / max(a.a * (1. - m) + b.a * m, .001);
+  gl_FragColor = vec4(mix(col * 1.04, uHaze, vFog), 1.);
   #include <colorspace_fragment>
 }
 `;

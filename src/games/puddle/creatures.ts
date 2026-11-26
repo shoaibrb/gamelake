@@ -8,6 +8,12 @@
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 
+/** a slow looping path round (hx, hz): two waves on each axis at unrelated speeds, so it never looks like a circle */
+const P0 = new THREE.Vector2(), P1 = new THREE.Vector2(), P2 = new THREE.Vector2();
+function wander(t: number, sp: number, ph: number, amp: number, hx: number, hz: number, out: THREE.Vector2) {
+  const u = t * sp;
+  return out.set(hx + amp * (Math.sin(u + ph) * 0.7 + Math.sin(u * 1.73 + ph * 2.1) * 0.3), hz + amp * (Math.sin(u * 1.31 + ph * 1.7) * 0.7 + Math.cos(u * 2.37 + ph) * 0.3));
+}
 /** the size things on the shore are drawn at: they grow with the lake, then much more slowly once it is the sea */
 export const thingW = (w: number) => (w <= 600 ? w : 600 + (w - 600) * 0.25);
 
@@ -223,11 +229,13 @@ export function makeCreatures(scene: THREE.Scene, field: Field) {
         // the open sea has no shore to measure: sea things keep to a ring round the middle there
         const sr = spec.sea && sea > 0.5 ? W * 0.5 : shore(one, L);
         if (home === "swim" || home === "float" || home === "deep") {
-          const w = (home === "float" ? 0.03 : home === "deep" ? 0.05 : 0.16) * (one.k + 0.6);
-          const th = one.a + ph * 0.1 + t * w;
-          const rr = sr * (home === "deep" ? 0.55 : one.k);
-          o.position.set(Math.cos(th) * rr, L, Math.sin(th) * rr);
-          o.rotation.y = -th - Math.PI / 2 + (home === "float" ? Math.sin(t * 0.3 + ph) * 0.4 : Math.sin(t * 4 + ph) * 0.08);
+          // each wanders round its own spot in the water on a slow looping path (no orbit round the middle), facing where it goes
+          const hr = sr * (home === "deep" ? 0.5 : one.k), amp = sr * (home === "float" ? 0.03 : home === "deep" ? 0.22 : 0.2);
+          const sp = (home === "float" ? 0.05 : home === "deep" ? 0.07 : 0.22) * (0.7 + one.k * 0.6);
+          const hx = Math.cos(one.a) * hr, hz = Math.sin(one.a) * hr;
+          wander(t, sp, ph, amp, hx, hz, P0); wander(t + 0.05, sp, ph, amp, hx, hz, P1);
+          o.position.set(P0.x, L, P0.y);
+          o.rotation.y = Math.atan2(-(P1.y - P0.y), P1.x - P0.x) + (home === "swim" ? Math.sin(t * 5 + ph) * 0.12 : 0);
           if (home === "float") o.position.y = L + Math.sin(t * 1.7 + ph) * 0.004 * s;
           else if (home === "deep") {
             // the whale comes up to breathe now and then
@@ -244,20 +252,27 @@ export function makeCreatures(scene: THREE.Scene, field: Field) {
           if (one.id === "crab") { o.position.x += Math.sin(t * 1.3 + ph) * s * 0.4; o.rotation.y = -a; }
           if (one.id === "robin") o.position.y += Math.max(0, Math.sin(t * 5 + ph)) * s * 0.15;
         } else if (home === "air") {
-          const th = one.a + t * 0.22 * (one.k + 0.6) + ph;
-          const rr = sr * (0.4 + one.k * 0.5);
-          o.position.set(Math.cos(th) * rr, L + W * (one.id === "kingfisher" ? 0.05 : 0.14) + Math.sin(t + ph) * s * 0.4, Math.sin(th) * rr);
-          o.rotation.set(0, -th - Math.PI / 2, -0.25);
+          // birds loop over their stretch of water and shore, banking into the turns
+          const hr = sr * (0.35 + one.k * 0.4), hx = Math.cos(one.a) * hr, hz = Math.sin(one.a) * hr;
+          const sp = 0.16 * (0.7 + one.k * 0.6), amp = sr * 0.35;
+          wander(t, sp, ph, amp, hx, hz, P0); wander(t + 0.05, sp, ph, amp, hx, hz, P1); wander(t + 0.1, sp, ph, amp, hx, hz, P2);
+          o.position.set(P0.x, L + W * (one.id === "kingfisher" ? 0.05 : 0.14) + Math.sin(t + ph) * s * 0.4, P0.y);
+          const h1 = Math.atan2(-(P1.y - P0.y), P1.x - P0.x), h2 = Math.atan2(-(P2.y - P1.y), P2.x - P1.x);
+          let turn = h2 - h1; turn -= Math.round(turn / (Math.PI * 2)) * Math.PI * 2;
+          o.rotation.set(0, h1, Math.max(-0.6, Math.min(0.6, -turn * 6)));
           const f = Math.sin(t * 9 + ph) * 0.7;
           if (one.wl && one.wr) { one.wl.rotation.x = f; one.wr.rotation.x = -f; }
         } else if (home === "hover") {
-          const th = t * 0.7 + ph;
-          const r = sr * 0.92 + Math.sin(th * 2) * s * 2;
-          const a = one.a + Math.sin(th) * 0.08;
-          o.position.set(Math.cos(a) * r, L + s * (1.2 + Math.sin(t * 3 + ph) * 0.3), Math.sin(a) * r);
-          o.rotation.y = -a + Math.cos(th) * 1.4;
-          const f = Math.sin(t * 40 + ph) * 0.35;
-          if (one.wl && one.wr) { one.wl.rotation.x = f; one.wr.rotation.x = -f; }
+          // dragonflies dart about near their reed bed and hang still between darts
+          const hr = sr * 0.95, hx = Math.cos(one.a) * hr, hz = Math.sin(one.a) * hr;
+          const step = Math.floor(t * 0.7 + ph), f = t * 0.7 + ph - step, k = f < 0.25 ? f / 0.25 : 1;
+          const r0 = hash(one.id + step), r1 = hash(one.id + (step + 1)), q0 = hash(one.id + "q" + step), q1 = hash(one.id + "q" + (step + 1));
+          const ax = (r0 - 0.5) * s * 4, az = (q0 - 0.5) * s * 4, bx = (r1 - 0.5) * s * 4, bz = (q1 - 0.5) * s * 4;
+          const e = k * k * (3 - 2 * k);
+          o.position.set(hx + ax + (bx - ax) * e, L + s * (1.2 + Math.sin(t * 3 + ph) * 0.15), hz + az + (bz - az) * e);
+          o.rotation.y = Math.atan2(-(bz - az), bx - ax);
+          const fl = Math.sin(t * 40 + ph) * 0.35;
+          if (one.wl && one.wr) { one.wl.rotation.x = fl; one.wr.rotation.x = -fl; }
         }
       }
     },

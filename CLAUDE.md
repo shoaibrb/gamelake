@@ -1460,6 +1460,11 @@ cards). Mockup canvas https://claude.ai/artifact/Eyo92XhKjEQQN8GXDeZ3iG (PuddleG
   (`under: true`: minnow, trout, pike, salmon, tadpole, whale) swim UNDER the surface: the water is opaque, so they are painted
   over it without a depth test right after the land (land `renderOrder` −0.8, fish −0.5), tinted to the water with caustics, and
   only show when zoomed in (`near` from zoomK). Ducks, swans, otters and seals float; land things move to the coast at sea.
+- Trees (26 Nov 2026, Shoaib: "rotating trees"): the 8-side impostors keep their right edge level (no roll with the camera)
+  and fade between the two nearest baked sides (`IMP_VS`/`IMP_FS`); they used to snap from side to side and swing at the
+  screen's edges. Animals wander round their own spot (`wander` in creatures.ts), never orbit the lake's middle. A toon
+  restyle was tried and turned down ("too shakey"): keep the realistic look. The upgrade row scrolls sideways (wheel too,
+  faded edges `data-l`/`data-r`) and ends before the Storm button.
 - Cover = a crop of the real Blender render. Guide how-to-play-puddle-to-sea (en), page guides in 12 (`/home/claude/tools/puddle/guides.py`).
 
 ## Guides for Stop!, Color by Number, Color Lines (23 Nov 2026)
