@@ -83,8 +83,11 @@
   border-width: 3px;
   box-shadow: 0 4px 0 var(--ink);
 }
-.hop {
-  background: #9be15d;
+.hop,
+.hop:active {
+  background: none;
+  border: 0;
+  box-shadow: none;
   pointer-events: auto;
 }
 .tl,

@@ -244,6 +244,7 @@ export function Puddle({ locale }: { locale: Locale }) {
         valley.current = v;
         v.setWidth(width(st.current), true);
         v.setSights(st.current.sights);
+        v.setFinds(st.current.found);
         v.setRain(baseRate(st.current));
         setReady(true);
         if (queued.current) begin();
@@ -275,6 +276,7 @@ export function Puddle({ locale }: { locale: Locale }) {
         if (was && v.stormLeft <= 0) valley.current?.setStorm(false);
         valley.current?.setWidth(width(v));
         valley.current?.setRain(rate(v));
+        valley.current?.setFinds(v.found);
         if (raceLiveRef.current) sendLog(at >= RACE_S - 0.3);
         const c = valley.current?.cloudAt();
         if (c) setCloudAt(c);
@@ -283,6 +285,7 @@ export function Puddle({ locale }: { locale: Locale }) {
       }
       const g = st.current;
       const wasStorm = g.stormLeft > 0;
+      valley.current?.setFinds(g.found);
       step(g, dt);
       if (wasStorm && g.stormLeft <= 0) valley.current?.setStorm(false);
       valley.current?.setWidth(width(g));
@@ -784,7 +787,7 @@ export function Puddle({ locale }: { locale: Locale }) {
         {/* welcome back */}
         {away !== null && phase === "play" && (
           <div className={s.cardWrap}>
-            <div className={s.card} role="dialog" aria-label={t.away}>
+            <div className={s.card} role="dialog" data-own-scroll="" aria-label={t.away}>
               <h2 className={s.title}>{t.away}</h2>
               <div className={s.awayGot}>{fill(t.awayGot, { n: fmt(away) })}</div>
               <button type="button" className={s.play} onClick={() => setAway(null)}>
@@ -797,7 +800,7 @@ export function Puddle({ locale }: { locale: Locale }) {
         {/* the valley book */}
         {book && (
           <div className={s.cardWrap} onClick={() => setBook(false)}>
-            <div className={`${s.card} ${s.bookCard}`} role="dialog" aria-label={t.book} onClick={(e) => e.stopPropagation()}>
+            <div className={`${s.card} ${s.bookCard}`} role="dialog" data-own-scroll="" aria-label={t.book} onClick={(e) => e.stopPropagation()}>
               <button type="button" className={s.close} aria-label={t.back} onClick={() => setBook(false)}>
                 ×
               </button>
@@ -822,7 +825,7 @@ export function Puddle({ locale }: { locale: Locale }) {
         {/* start card (also Menu during play) */}
         {showCard && (
           <div className={s.cardWrap}>
-            <div className={s.card} role="dialog" aria-label={gameName("puddle", locale)}>
+            <div className={s.card} role="dialog" data-own-scroll="" aria-label={gameName("puddle", locale)}>
               {menuOver && (
                 <button type="button" className={s.close} aria-label={t.back} title={t.back} onClick={() => setMenuOver(false)}>
                   ×
@@ -872,7 +875,7 @@ export function Puddle({ locale }: { locale: Locale }) {
         )}
         {rules && (
           <div className={s.cardWrap} onClick={() => setRules(false)}>
-            <div className={s.card} role="dialog" aria-label={t.howTo} onClick={(e) => e.stopPropagation()}>
+            <div className={s.card} role="dialog" data-own-scroll="" aria-label={t.howTo} onClick={(e) => e.stopPropagation()}>
               <h2 className={s.title}>{t.howTo}</h2>
               <ol className={s.rules}>
                 {t.rules.map((r) => (

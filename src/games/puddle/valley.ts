@@ -12,6 +12,7 @@ import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.j
 import { releaseGL } from "../shared/gl";
 import type { Tier } from "../shared/gpuTier";
 import type { SightId } from "./engine";
+import { makeCreatures, thingW } from "./creatures";
 
 export const ART_DESKTOP = ["/puddle/imp.webp", "/puddle/grass.webp", "/puddle/mud.webp", "/puddle/sand.webp", "/puddle/canopy.webp", "/puddle/props.glb"];
 export const ART_PHONE = ["/puddle/imp_m.webp", "/puddle/grass_m.webp", "/puddle/mud_m.webp", "/puddle/sand_m.webp", "/puddle/canopy_m.webp", "/puddle/props_m.glb"];
@@ -33,6 +34,8 @@ export type Valley = {
   setRain: (perSecond: number) => void;
   setStorm: (on: boolean) => void;
   setSights: (ids: SightId[]) => void;
+  /** the valley book's finds, shown alive in the valley */
+  setFinds: (ids: string[]) => void;
   /** zoom by a factor (wheel, pinch, + and −) */
   zoom: (f: number) => void;
   /** screen position of the cloud's middle (for the tap ring) */
@@ -65,9 +68,27 @@ export function ground(x: number, z: number): number {
   const r = Math.max(1e-4, Math.hypot(x, z)), dx = x / r, dz = z / r, lr = Math.log(r + 0.3);
   const n1 = fbm(dx * 1.4 + 11, dz * 1.4, lr * 0.85);
   const n2 = fbm(dx * 2.6 + 3, dz * 2.6, lr * 2.2 + 5);
-  return SLOPE * r * (1 + 0.3 * n1) + 0.012 * r * n2;
+  let h = SLOPE * r * (1 + 0.3 * n1) + 0.012 * r * n2;
+  // a ring of low hills (r 270–345) keeps the lake from the sea until it tops them at the sea stage (W ≈ 600)
+  const ring = sstep(230, 270, r) * (1 - sstep(345, 380, r));
+  if (ring > 0) h = Math.max(h, RIDGE * ring);
+  // past the hills, towards −z, the land falls away to the sea floor: the open sea the lake grows into
+  const k = sstep(0.3, 0.55, -dz) * sstep(360, 460, r);
+  if (k > 0) h += (SEA - 3 - Math.min(30, Math.max(0, r - 360) * 0.015) - h) * k;
+  return h;
+}
+function sstep(a: number, b: number, x: number) {
+  const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
+  return t * t * (3 - 2 * t);
 }
 export const waterLevel = (w: number) => SLOPE * (w / 2);
+/** sea level: the lake's own level at W = 580; the hills between them top out just above it */
+export const SEA = SLOPE * 290;
+const RIDGE = SEA + 0.6;
+/** the direction of the open sea (−z), as an angle in the x-z plane */
+export const SEA_ANGLE = -Math.PI / 2;
+/** 0 for a puddle up to 1 once the lake has topped the hills and is part of the sea */
+export const seaShare = (w: number) => sstep(560, 700, w);
 
 // ---------------------------------------------------------------- shaders
 const NOISE_GLSL = /* glsl */ `
@@ -87,13 +108,17 @@ vec3 tile(sampler2D t, vec2 xz, float base){
 `;
 
 const LAND_VS = /* glsl */ `
-uniform float uL;
-varying float vH;
+attribute float aSea;
+uniform float uL, uSea;
+varying float vH, vLvl, vSea;
 varying vec3 vW;
 varying vec3 vN;
 void main(){
   vH = position.y;
-  vec3 p = vec3(position.x, max(position.y, uL), position.z);
+  // the open sea stands at sea level even while the lake is still lower behind the hills
+  float lvl = aSea > .5 ? max(uL, uSea) : uL;
+  vLvl = lvl; vSea = aSea;
+  vec3 p = vec3(position.x, max(position.y, lvl), position.z);
   vW = p;
   vN = normal;
   gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.);
@@ -101,12 +126,12 @@ void main(){
 `;
 const LAND_FS = /* glsl */ `
 precision highp float;
-uniform float uL, uW, uCamD, uTime, uStorm;
+uniform float uL, uW, uCamD, uTime, uStorm, uSea, uFogN, uFogF;
 uniform vec3 uCam, uSun, uSky, uHaze, uSunCol;
 uniform sampler2D tGrass, tMud, tSand, tCanopy;
 uniform vec4 uRip[16];
 uniform vec3 uCloud; // x, z, radius
-varying float vH;
+varying float vH, vLvl, vSea;
 varying vec3 vW;
 varying vec3 vN;
 ${NOISE_GLSL}
@@ -114,8 +139,10 @@ ${TILE_GLSL}
 void main(){
   vec2 xz = vW.xz;
   // the shore bands in height (the land rises SLOPE a metre): band ≈ 1.4% of the lake's width across
-  float band = max(.0006, uW * .00085);
-  float above = vH - uL;
+  // the sea (and the lake once it has joined the sea) gets wide sand beaches, rolling waves and whitecaps
+  float seaK = max(vSea, smoothstep(uSea + .2, uSea + 1.4, uL));
+  float band = mix(max(.0006, uW * .00085), .9, seaK);
+  float above = vH - vLvl;
   vec3 grass = tile(tGrass, xz, 3.5) * vec3(.80, 1.12, .70);
   vec3 mud = tile(tMud, xz, 2.2);
   vec3 sand = tile(tSand, xz, 2.6);
@@ -123,7 +150,7 @@ void main(){
   float big = fb(xz / max(6., uCamD * .35));
   grass *= mix(vec3(.92,1.,.86), vec3(1.08,1.04,.92), big);
   // from far away the woods are a canopy (a tile baked from the same scanned trees), with meadows round the water
-  float woods = smoothstep(.38, .55, fb(xz / max(260., uCamD * .5) + 3.)) * smoothstep(uW * .0042, uW * .03, above) * smoothstep(120., 520., uCamD);
+  float woods = smoothstep(.36, .52, fb(xz / max(260., uCamD * .16) + 3.)) * smoothstep(min(uW * .0042, 1.5), min(uW * .03, 9.), above) * smoothstep(120., 520., uCamD);
   vec2 cu = xz / 40.; vec2 cu2 = mat2(.8,.6,-.6,.8) * xz / 97.;
   vec3 canopy = mix(texture2D(tCanopy, cu).rgb, texture2D(tCanopy, cu2).rgb, .45) * vec3(.95,1.08,.9);
   grass = mix(grass, canopy, woods);
@@ -139,14 +166,22 @@ void main(){
   float shade = 1. - .28 * (1. - smoothstep(.55, 1.05, cd)) * (1. + uStorm * .6);
   lit *= shade;
   vec3 col = lit;
-  float depth = uL - vH;
+  float depth = vLvl - vH;
   if (depth > 0.) {
     vec3 V = normalize(uCam - vW);
     // ripples: rings from raindrops and taps, plus a slow swell
     vec2 grad = vec2(0.);
-    float sc = max(.15, uW * .02);
-    grad += vec2(sin(xz.x / sc * 1.7 + uTime * 1.3), cos(xz.y / sc * 1.3 - uTime * 1.1)) * .06;
-    grad += vec2(cos((xz.x + xz.y) / sc * 3.1 + uTime * 2.), sin((xz.x - xz.y) / sc * 2.7 - uTime * 1.7)) * .03;
+    float sc = mix(max(.15, uW * .02), max(1.5, uCamD * .015), seaK);
+    float amp = mix(1., 1.9, seaK);
+    // waves from four slanted directions plus a noisy chop (straight x/z waves read as a grid from far away); they calm
+    // down with distance so the far sea doesn't shimmer
+    float calm = mix(.12, 1., 1. - smoothstep(sc * 30., sc * 140., length(uCam - vW)));
+    vec2 d1 = vec2(.83, .55), d2 = vec2(-.42, .91), d3 = vec2(.96, -.27), d4 = vec2(-.71, -.70);
+    grad += d1 * cos(dot(xz, d1) / sc * 1.7 + uTime * 1.3) * .045 * amp * calm;
+    grad += d2 * cos(dot(xz, d2) / sc * 1.3 - uTime * 1.1) * .04 * amp * calm;
+    grad += d3 * cos(dot(xz, d3) / sc * 2.9 + uTime * 2.) * .02 * amp * calm;
+    grad += d4 * cos(dot(xz, d4) / sc * 3.7 - uTime * 1.7) * .015 * amp * calm;
+    grad += (vec2(fb(xz / (sc * 1.4) + uTime * .05), fb(xz / (sc * 1.4) + 7.3 - uTime * .04)) - .5) * .14 * seaK * calm;
     for (int i = 0; i < 16; i++) {
       vec4 r = uRip[i];
       float age = uTime - r.z;
@@ -157,8 +192,10 @@ void main(){
       grad += normalize(d + 1e-5) * ring * sin((dist - rad) / (r.w * .06)) * .9;
     }
     vec3 wn = normalize(vec3(-grad.x, 1., -grad.y));
-    float k = 1. - exp(-depth / max(.004, uW * .007));
+    float k = 1. - exp(-depth / mix(max(.004, uW * .007), .9, seaK));
     vec3 deep = mix(vec3(.13,.36,.40), vec3(.05,.20,.30), smoothstep(.0, 1., depth / max(.2, uW * .05)));
+    vec3 ocean = mix(vec3(.06,.38,.50), vec3(.02,.12,.27), smoothstep(.0, 1., depth / 6.));
+    deep = mix(deep, ocean, seaK);
     vec3 seen = mix(g * vec3(.62,.80,.78) * shade, deep * shade, k);
     float fres = .02 + .98 * pow(1. - max(dot(wn, V), 0.), 5.);
     vec3 R = reflect(-V, wn);
@@ -167,8 +204,12 @@ void main(){
     col = mix(seen, sky, clamp(fres * .85, 0., .7)) + uSunCol * spec * shade;
     // a thin bright line where water meets land
     col += vec3(.10) * (1. - smoothstep(0., band * .35, depth));
+    // whitecaps out on the sea, and surf where it meets the beach
+    float cap = smoothstep(.70, .86, fb(xz / (sc * 2.6) + vec2(uTime * .06, uTime * .035))) * smoothstep(.3, 3., depth);
+    float surf = (1. - smoothstep(0., band * .5, depth)) * (.55 + .45 * sin(uTime * 1.4 - length(xz) / max(.5, sc) * .6));
+    col = mix(col, vec3(.93,.96,.97) * shade, clamp((cap * .55 + surf * .75) * seaK, 0., .85));
   }
-  float fog = smoothstep(uCamD * 1.4, uCamD * 7.5, length(uCam - vW));
+  float fog = smoothstep(uFogN, uFogF, length(uCam - vW));
   col = mix(col, uHaze, fog);
   gl_FragColor = vec4(col, 1.);
   #include <colorspace_fragment>
@@ -178,7 +219,7 @@ void main(){
 const IMP_VS = /* glsl */ `
 attribute vec4 aP;   // x, ground y, z, yaw
 attribute vec4 aK;   // row, quad size, centre height, shrink-when-wet
-uniform float uL, uCamD;
+uniform float uL, uCamD, uFogN, uFogF;
 uniform vec3 uCam;
 varying vec2 vUv;
 varying float vFog;
@@ -194,7 +235,7 @@ void main(){
   vec3 up = vec3(viewMatrix[0][1], viewMatrix[1][1], viewMatrix[2][1]);
   vec3 p = c + (right * position.x + up * position.y) * sz;
   vUv = vec2((col + uv.x) / 8., (2. - aK.x + uv.y) / 3.);
-  vFog = smoothstep(uCamD * 1.4, uCamD * 7.5, length(toCam));
+  vFog = smoothstep(uFogN, uFogF, length(toCam));
   gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.);
   if (sz <= 0.0001) gl_Position = vec4(2., 2., 2., 1.);
 }
@@ -304,6 +345,22 @@ export async function mountValley(root: HTMLElement, host: Host, onProgress?: (p
       pos[o] = x; pos[o + 1] = ground(x, z); pos[o + 2] = z;
     }
   }
+  // which points belong to the open sea: a flood fill at sea level from the far rim
+  const aSea = new Float32Array(1 + RINGS * SEG);
+  {
+    const at = (i: number, j: number) => 1 + i * SEG + (((j % SEG) + SEG) % SEG);
+    const low = (v: number) => pos[v * 3 + 1] < SEA;
+    const stack: number[] = [];
+    for (let j = 0; j < SEG; j++) { const v = at(RINGS - 1, j); if (low(v)) { aSea[v] = 1; stack.push(v); } }
+    while (stack.length) {
+      const v = stack.pop()!; const i = Math.floor((v - 1) / SEG), j = (v - 1) % SEG;
+      for (const [di, dj] of [[0, 1], [0, -1], [1, 0], [-1, 0], [1, 1], [-1, -1], [1, -1], [-1, 1]]) {
+        const ni = i + di; if (ni < 0 || ni >= RINGS) continue;
+        const n = at(ni, j + dj);
+        if (!aSea[n] && low(n)) { aSea[n] = 1; stack.push(n); }
+      }
+    }
+  }
   const idx: number[] = [];
   for (let j = 0; j < SEG; j++) idx.push(0, 1 + ((j + 1) % SEG), 1 + j);
   for (let i = 0; i < RINGS - 1; i++) for (let j = 0; j < SEG; j++) {
@@ -312,16 +369,19 @@ export async function mountValley(root: HTMLElement, host: Host, onProgress?: (p
   }
   const geo = new THREE.BufferGeometry();
   geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+  geo.setAttribute("aSea", new THREE.BufferAttribute(aSea, 1));
   geo.setIndex(idx);
   geo.computeVertexNormals();
   geo.boundingSphere = new THREE.Sphere(new THREE.Vector3(), RMAX);
   const rip = Array.from({ length: 16 }, () => new THREE.Vector4(0, 0, -99, 0));
   const U = {
-    uL: { value: 0 }, uW: { value: 0.6 }, uCamD: { value: 2 }, uTime: { value: 0 }, uStorm: { value: 0 },
+    uL: { value: 0 }, uW: { value: 0.6 }, uCamD: { value: 2 }, uTime: { value: 0 }, uStorm: { value: 0 }, uSea: { value: SEA }, uFogN: { value: 3 }, uFogF: { value: 15 },
     uCam: { value: new THREE.Vector3() }, uSun: { value: sunDir }, uSky: { value: SKY }, uHaze: { value: HAZE }, uSunCol: { value: SUNC },
     tGrass: { value: tGrass }, tMud: { value: tMud }, tSand: { value: tSand }, tCanopy: { value: tCanopy }, uRip: { value: rip }, uCloud: { value: new THREE.Vector3(0, 0, 1) },
   };
   const land = new THREE.Mesh(geo, new THREE.ShaderMaterial({ uniforms: U, vertexShader: LAND_VS, fragmentShader: LAND_FS }));
+  // drawn before the fish, which are painted over the water without a depth test (they live under its surface)
+  land.renderOrder = -0.8;
   land.frustumCulled = false;
   scene.add(land);
 
@@ -340,6 +400,7 @@ export async function mountValley(root: HTMLElement, host: Host, onProgress?: (p
     const r = fern ? 0.45 * Math.pow(900 / 0.45, rand()) : 7 * Math.pow(30000 / 7, Math.pow(rand(), 0.8));
     const a = rand() * Math.PI * 2, x = Math.cos(a) * r, z = Math.sin(a) * r;
     const k = fern ? KIND[2] : rand() < 0.45 ? KIND[0] : KIND[1];
+    if (r > 330 && ground(x, z) < SEA + 0.8) continue; // the sea floor and its beach
     const height = fern ? 0.25 + rand() * 0.3 : k === KIND[0] ? 8 + rand() * 7 : 4 + rand() * 3.5;
     const s = height / k.H;
     items.push({ r, x, z, y: ground(x, z) - 0.05 * height, yaw: rand() * Math.PI * 2, row: k.row, size: k.size * s, half: (k.H / 2) * s + 0.02 * height, wet: Math.max(0.05, height * 0.12) });
@@ -357,7 +418,7 @@ export async function mountValley(root: HTMLElement, host: Host, onProgress?: (p
   ig.setAttribute("aP", new THREE.InstancedBufferAttribute(aP, 4));
   ig.setAttribute("aK", new THREE.InstancedBufferAttribute(aK, 4));
   ig.instanceCount = items.length;
-  const impMat = new THREE.ShaderMaterial({ uniforms: { tImp: { value: tImp }, uL: U.uL, uCamD: U.uCamD, uCam: U.uCam, uHaze: U.uHaze }, vertexShader: IMP_VS, fragmentShader: IMP_FS });
+  const impMat = new THREE.ShaderMaterial({ uniforms: { tImp: { value: tImp }, uL: U.uL, uCamD: U.uCamD, uCam: U.uCam, uHaze: U.uHaze, uFogN: U.uFogN, uFogF: U.uFogF }, vertexShader: IMP_VS, fragmentShader: IMP_FS });
   const imps = new THREE.Mesh(ig, impMat);
   imps.frustumCulled = false;
   scene.add(imps);
@@ -382,12 +443,13 @@ export async function mountValley(root: HTMLElement, host: Host, onProgress?: (p
     const g = src.geometry.clone(); g.applyMatrix4(src.matrixWorld);
     g.computeBoundingBox(); const bb = g.boundingBox!; const span = Math.max(bb.max.x - bb.min.x, bb.max.z - bb.min.z);
     g.translate(-(bb.min.x + bb.max.x) / 2, -bb.min.y, -(bb.min.z + bb.max.z) / 2); g.scale(1 / span, 1 / span, 1 / span);
-    const im = new THREE.InstancedMesh(g, lamb(src), NR); im.frustumCulled = false;
+    const im = new THREE.InstancedMesh(g, lamb(src), NR); im.frustumCulled = false; im.count = 0;
     const list: { p: THREE.Vector3; s: number; q: THREE.Quaternion; r: number }[] = [];
     for (let i = 0; i < NR; i++) {
       const r = 0.2 * Math.pow(8000 / 0.2, rand());
       const a = rand() * Math.PI * 2, x = Math.cos(a) * r, z = Math.sin(a) * r;
       const s = r * (0.008 + rand() * 0.02);
+      if (r > 330 && ground(x, z) < SEA + 0.4) continue;
       list.push({ p: new THREE.Vector3(x, ground(x, z) - s * 0.25, z), s, q: new THREE.Quaternion().setFromEuler(new THREE.Euler(0, rand() * 6.3, 0)), r });
     }
     list.sort((p, q) => p.r - q.r);
@@ -502,6 +564,8 @@ export async function mountValley(root: HTMLElement, host: Host, onProgress?: (p
   }));
   rain.frustumCulled = false; scene.add(rain);
 
+  const life = makeCreatures(scene, { shoreAt, ground, seaAngle: SEA_ANGLE });
+
   // ---------------------------------------------------------------- state and loop
   let W = 0.6, Wto = 0.6, zoomK = 1, zoomTo = 1, yaw = 0, rainRate = 0.3, stormOn = false, stormK = 0;
   let w = 0, h = 0;
@@ -523,7 +587,7 @@ export async function mountValley(root: HTMLElement, host: Host, onProgress?: (p
   function placeSights() {
     const L = waterLevel(W);
     for (const [id, o] of sights) {
-      const d = SIGHT[id], a = d.at, sr = shoreAt(a, L), size = d.size * W;
+      const d = SIGHT[id], a = d.at, sr = Math.min(shoreAt(a, L), W * 0.62), size = d.size * thingW(W);
       let rr = sr * d.r;
       if (id === "jetty") rr = sr - size * 0.42;
       const x = Math.cos(a) * rr, z = Math.sin(a) * rr;
@@ -546,13 +610,18 @@ export async function mountValley(root: HTMLElement, host: Host, onProgress?: (p
     zoomK += (zoomTo - zoomK) * 0.12;
     stormK += ((stormOn ? 1 : 0) - stormK) * 0.04;
     const L = waterLevel(W);
-    const D = Math.max(1.6, W * 1.9 + 0.8) * zoomK;
-    const pitch = 0.92 - Math.min(0.12, Math.log10(1 + W) * 0.03);
-    const tgt = new THREE.Vector3(0, L, -W * 0.06);
+    const seaK = seaShare(W);
+    // the camera pulls back more slowly than the water grows, so the water fills more of the view at every stage, and it
+    // tilts up towards the horizon as the lake becomes the sea
+    const D = (2.4 * Math.pow(W, 0.85) + 0.9) * zoomK;
+    const pitch = 0.98 - 0.64 * sstep(-0.2, 3.0, Math.log10(W)) + 0.08 * seaK;
+    // at sea the camera stands back on the coast: the beach along the bottom, the open sea out to the horizon
+    const tgt = new THREE.Vector3(0, L, W * (0.4 * seaK - 0.06 * (1 - seaK)));
     camera.position.set(tgt.x + Math.sin(yaw) * Math.cos(pitch) * D, tgt.y + Math.sin(pitch) * D, tgt.z + Math.cos(yaw) * Math.cos(pitch) * D);
     camera.lookAt(tgt);
-    camera.near = D * 0.02; camera.far = D * 40; camera.updateProjectionMatrix();
-    sky.position.copy(camera.position); sky.scale.setScalar(D * 30);
+    camera.near = D * 0.02; camera.far = D * 60; camera.updateProjectionMatrix();
+    sky.position.copy(camera.position); sky.scale.setScalar(D * 50);
+    U.uFogN.value = D * (1.4 + 1.6 * seaK); U.uFogF.value = D * (7.5 + 14 * seaK);
     U.uL.value = L; U.uW.value = W; U.uCamD.value = D; U.uTime.value = t; U.uStorm.value = stormK; U.uCam.value.copy(camera.position);
     const sky0 = new THREE.Color("#7fb0d8").lerp(new THREE.Color("#5a6f86"), stormK * 0.6);
     SKY.copy(sky0); HAZE.copy(new THREE.Color("#c9dbe0").lerp(new THREE.Color("#a8b6c0"), stormK * 0.6));
@@ -571,7 +640,7 @@ export async function mountValley(root: HTMLElement, host: Host, onProgress?: (p
       addRipple(cloud.position.x + Math.cos(a) * d, cloud.position.z + Math.sin(a) * d * 0.7, false);
     }
     // impostors and rocks: draw only what reaches the screen's distance
-    const far = D * 7.5;
+    const far = U.uFogF.value;
     ig.instanceCount = countWithin(far);
     for (const k of rocks) { let n = 0; while (n < k.r.length && k.r[n] < far) n++; k.mesh.count = n; }
     if (Math.abs(L - rockL) > Math.max(0.002, L * 0.02)) { rockL = L; layRocks(); }
@@ -580,6 +649,8 @@ export async function mountValley(root: HTMLElement, host: Host, onProgress?: (p
       placeSights();
       for (const [id, o] of sights) if (SIGHT[id].float) o.position.y += Math.sin(t * 1.6 + o.position.x) * 0.002 * W;
     }
+    // fish show only when the player zooms in close
+    life.update(t, W, L, seaK, 1 - sstep(0.42, 0.75, zoomK));
     renderer.render(scene, camera);
   }
 
@@ -622,7 +693,8 @@ export async function mountValley(root: HTMLElement, host: Host, onProgress?: (p
     if (!p || ptrs.size) { if (ptrs.size < 2) pinch0 = 0; return; }
     if (Math.hypot(e.clientX - p.sx, e.clientY - p.sy) < 10 && performance.now() - p.t < 600) host.onTap(e.clientX, e.clientY);
   };
-  const clampZoom = (z: number) => Math.min(2.6, Math.max(0.45, z));
+  // zooming in far enough to see the finds swimming and walking about
+  const clampZoom = (z: number) => Math.min(2.6, Math.max(0.2, z));
   const onWheel = (e: WheelEvent) => { e.preventDefault(); zoomTo = clampZoom(zoomTo * Math.exp(e.deltaY * 0.0012)); };
   canvas.addEventListener("pointerdown", onDown);
   canvas.addEventListener("pointermove", onMove);
@@ -651,6 +723,7 @@ export async function mountValley(root: HTMLElement, host: Host, onProgress?: (p
     setRain(n) { rainRate = n; },
     setStorm(on) { stormOn = on; },
     setSights,
+    setFinds(ids) { life.set(ids); },
     zoom(f) { zoomTo = clampZoom(zoomTo * f); },
     cloudAt() {
       const p = cloud.position.clone().project(camera);
@@ -662,6 +735,7 @@ export async function mountValley(root: HTMLElement, host: Host, onProgress?: (p
       cancelAnimationFrame(raf); ro.disconnect();
       scene.traverse((o) => { const m = o as THREE.Mesh; m.geometry?.dispose(); const mt = m.material as THREE.Material | THREE.Material[] | undefined; if (Array.isArray(mt)) mt.forEach((x) => x.dispose()); else mt?.dispose(); });
       [tImp, tGrass, tMud, tSand, tCanopy, ctex].forEach((t) => t.dispose());
+      life.dispose();
       releaseGL(renderer);
       canvas.remove();
     },

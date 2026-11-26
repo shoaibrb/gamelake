@@ -1430,6 +1430,16 @@ cards). Mockup canvas https://claude.ai/artifact/Eyo92XhKjEQQN8GXDeZ3iG (PuddleG
   A buy that can't be afforded is skipped, taps over 16/s or actions ahead of the clock void the message. The solo valley is put aside
   during a race and comes back after. Sim `/home/claude/tools/puddle/plugsim.ts` (page total = table score), test
   `/home/claude/tests/puddle/net.py` (wrangler dev 8788 + pages dev 8790, both end cards), `play.py pc|ph` (out/ on 8791).
+- Growth and the sea (26 Nov 2026, Shoaib: "pond and puddle look the same", "sea should connect somewhere", "no 3D creatures"):
+  the camera pulls back slower than the water grows (`D = (2.4·W^0.85 + 0.9)·zoom`, pitch flattens with log W), so every stage
+  fills more of the view. `ground()` has a ring of hills (r 270–345, top `RIDGE` = SEA + 0.6) round the lake and an ocean floor
+  beyond them towards −z (`SEA_ANGLE`); a flood fill from the rim marks the ocean (`aSea`), which shows at sea level from the start.
+  At W ≈ 580 the lake tops the hills and joins it (`seaShare`); the camera then stands on the coast looking out to the horizon.
+  Waves are slanted (straight x/z ones read as a grid from far). Things on the shore grow slower at sea (`thingW`).
+- Finds in 3D (`creatures.ts`, procedural, one merged vertex-colour mesh each): all 28 book finds live in the valley. Fish
+  (`under: true`: minnow, trout, pike, salmon, tadpole, whale) swim UNDER the surface: the water is opaque, so they are painted
+  over it without a depth test right after the land (land `renderOrder` −0.8, fish −0.5), tinted to the water with caustics, and
+  only show when zoomed in (`near` from zoomK). Ducks, swans, otters and seals float; land things move to the coast at sea.
 - Cover = a crop of the real Blender render. Guide how-to-play-puddle-to-sea (en), page guides in 12 (`/home/claude/tools/puddle/guides.py`).
 
 ## Guides for Stop!, Color by Number, Color Lines (23 Nov 2026)
