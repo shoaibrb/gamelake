@@ -14,6 +14,7 @@ type S = {
   time: string;
   best: string;
   pickLevel: string;
+  restart: string;
   locked: string;
   play: string;
   next: string;
@@ -40,6 +41,7 @@ export const hardestStrings: Record<Locale, S> = {
     time: "Time",
     best: "Best",
     pickLevel: "Pick a level",
+    restart: "Start the level again",
     locked: "Clear the one before to open it",
     play: "Play",
     next: "Next level",
@@ -64,6 +66,7 @@ export const hardestStrings: Record<Locale, S> = {
     time: "Tiempo",
     best: "Récord",
     pickLevel: "Elige un nivel",
+    restart: "Empezar el nivel de nuevo",
     locked: "Supera el anterior para abrirlo",
     play: "Jugar",
     next: "Siguiente nivel",
@@ -88,6 +91,7 @@ export const hardestStrings: Record<Locale, S> = {
     time: "Tempo",
     best: "Recorde",
     pickLevel: "Escolha um nível",
+    restart: "Recomeçar a fase",
     locked: "Passe o anterior para abrir",
     play: "Jogar",
     next: "Próximo nível",
@@ -112,6 +116,7 @@ export const hardestStrings: Record<Locale, S> = {
     time: "Süre",
     best: "En iyi",
     pickLevel: "Bir bölüm seç",
+    restart: "Bölümü baştan başlat",
     locked: "Açmak için öncekini geç",
     play: "Oyna",
     next: "Sonraki bölüm",
@@ -136,6 +141,7 @@ export const hardestStrings: Record<Locale, S> = {
     time: "Temps",
     best: "Record",
     pickLevel: "Choisis un niveau",
+    restart: "Recommencer le niveau",
     locked: "Réussis le précédent pour l'ouvrir",
     play: "Jouer",
     next: "Niveau suivant",
@@ -160,6 +166,7 @@ export const hardestStrings: Record<Locale, S> = {
     time: "Zeit",
     best: "Bestwert",
     pickLevel: "Wähl ein Level",
+    restart: "Level neu starten",
     locked: "Schaff erst das davor",
     play: "Spielen",
     next: "Nächstes Level",
@@ -184,6 +191,7 @@ export const hardestStrings: Record<Locale, S> = {
     time: "Tempo",
     best: "Record",
     pickLevel: "Scegli un livello",
+    restart: "Ricomincia il livello",
     locked: "Supera quello prima per aprirlo",
     play: "Gioca",
     next: "Livello successivo",
@@ -208,6 +216,7 @@ export const hardestStrings: Record<Locale, S> = {
     time: "Czas",
     best: "Rekord",
     pickLevel: "Wybierz poziom",
+    restart: "Zacznij poziom od nowa",
     locked: "Przejdź poprzedni, żeby go otworzyć",
     play: "Graj",
     next: "Następny poziom",
@@ -232,6 +241,7 @@ export const hardestStrings: Record<Locale, S> = {
     time: "Tijd",
     best: "Beste",
     pickLevel: "Kies een level",
+    restart: "Level opnieuw beginnen",
     locked: "Haal eerst het vorige",
     play: "Spelen",
     next: "Volgend level",
@@ -256,6 +266,7 @@ export const hardestStrings: Record<Locale, S> = {
     time: "Tid",
     best: "Bäst",
     pickLevel: "Välj en nivå",
+    restart: "Börja om nivån",
     locked: "Klara den förra först",
     play: "Spela",
     next: "Nästa nivå",
@@ -280,6 +291,7 @@ export const hardestStrings: Record<Locale, S> = {
     time: "タイム",
     best: "ベスト",
     pickLevel: "レベルを選ぶ",
+    restart: "ステージをやり直す",
     locked: "前のレベルをクリアすると開きます",
     play: "プレイ",
     next: "次のレベル",
@@ -304,6 +316,7 @@ export const hardestStrings: Record<Locale, S> = {
     time: "시간",
     best: "최고",
     pickLevel: "레벨 고르기",
+    restart: "스테이지 다시 시작",
     locked: "앞 레벨을 깨면 열려요",
     play: "플레이",
     next: "다음 레벨",

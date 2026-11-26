@@ -986,6 +986,32 @@ const tr: GuideSet = {
         ["S nasıl alınır?", "Notaların yaklaşık %94'ünü birlikte vurun. Mükemmel vuruşlar daha çok sayılır, Uyum'u dolu tutmak puanı ikiye katlar."],
       ],
     },
+    hardest: {
+      intro:
+        "Dünyanın en zor oyunu iddiasındaki En Zor Oyun'u ücretsiz oyna: yukarıdan görünen bir kaçma oyunu. Mavi küreler sabit desenlerle zemini tararken kırmızı küpü yeşil başlangıç alanından altın renkli bitişe götür. Bütün paraları topla, yeşil alanlarda dinlen ve dört dünyadaki 40 bölüm boyunca hatalarını say. Fırtına dünyasını bitirebilirsen gerçekten en zor oyun mu, sen karar ver. İndirme yok; bilgisayarda da telefonda da oynanır.",
+      howTo: [
+        "Başlangıç ekranında bir dünya ve bölüm seç, Oyna'ya bas. Bitirdiğin her bölüm bir sonrakini açar.",
+        "Ok tuşları ya da WASD ile hareket et. Telefonda parmağını ekranda istediğin yere koy ve gitmek istediğin yöne sürükle; küp sen tuttukça ilerler, bırakınca durur.",
+        "Mavi bir küreye değmek bir hatadır: ulaştığın son yeşil alana dönersin ve o zamandan beri aldığın paralar da yerine döner. Kırmızı hayalet bir küp o noktayı işaretler.",
+        "Bütün altın paraları al, sonra bölümü bitirmek için altın bitişe ulaş. Bölüme istediğin an baştan başlamak için R'ye ya da çubuktaki yeniden başlat düğmesine bas.",
+      ],
+      tips: [
+        "Hareket etmeden önce izle. Her küre aynı yolu aynı hızla tekrarlar; bir kez açılan boşluk yine açılır.",
+        "Küreler istediğin gibi dizilene kadar yeşil alanda bekle, sonra tek seferde git.",
+        "Parayı aldıktan sonra hemen güvenli bir alana dön: para ancak onunla yeşil bir alana ulaşınca senin olur.",
+        "Bir kürenin karşısına çıkma, onu şeridi boyunca arkadan takip et. Kürenin hemen arkası en güvenli yerdir.",
+        "Hayalet küplerden yararlan. Bir yerde birikmişlerse zamanlaman tam orada aksıyor demektir.",
+        "Çapraz gitmek düz gitmekten hızlı değildir; köşeyi ancak yol gerçekten kısalıyorsa kes.",
+        "Takıldın mı? Öğret düğmesi Hops'un hayaletini yanında bölümden geçirir. Bir kez onu takip et, sonra kendin dene; o oyun sıralamaya sayılmaz.",
+      ],
+      faq: [
+        ["Oyun adil mi?", "Evet. Küreler yalnızca zamana bağlı sabit desenlerle hareket eder, nerede olduğuna asla bakmaz. Her bölüm, her hamlede biraz erken ya da geç kalabilen bir test oyuncusu tarafından bitirildi; yani hepsi beceriyle geçilebilir."],
+        ["Hatalar bir şeye mal olur mu?", "Hayır. Hatalar sayılır, cezalandırılmaz. Hiç hata yapmadan bitirirsen üç yıldız, en fazla üç hatayla iki yıldız, diğer durumlarda bir yıldız kazanırsın."],
+        ["Kaç bölüm var?", "Onarlı dört dünyada kırk bölüm: Devriye, Çarklar, Labirent ve Fırtına."],
+        ["Telefonda oynayabilir miyim?", "Evet. Telefonu dik tut, bölüm başlangıç aşağıda kalacak şekilde döner; yönlendirmek için ekranın herhangi bir yerinde sürükle."],
+        ["Sıralama neyi sayar?", "Bitirdiğin bütün bölümlerde kazandığın yıldızları; daha çok bölümde daha az hata seni yukarı taşır."],
+      ],
+    },
     penalty: {
       intro:
         "Penaltı Atışları, tarayıcında ücretsiz oynanan 3D bir penaltı oyunu. Hops'a karşı beşer atış, sonra ani ölüm: hem vurursun hem kaleyi korursun. Topun içinden kaydırarak şutunu yerleştir, hareketi kıvırarak doksana falsolu gönder ya da erken atlayan kaleciye aşırtma yap. Kalede vurucunun koşusunu oku ve vuruş anında atla. Hops'a karşı Kolay, Normal ya da Zor oyna, ya da bir bağlantıyla arkadaşına karşı çevrim içi oyna. İndirme yok, üyelik yok, para yok: sadece futbol.",

@@ -988,6 +988,32 @@ const fr: GuideSet = {
         ["Comment avoir un S ?", "Réussissez environ 94 % des notes à vous deux. Les coups parfaits comptent le plus, et garder l'Harmonie pleine double le score."],
       ],
     },
+    hardest: {
+      intro:
+        "Joue gratuitement au Jeu le Plus Dur : un jeu d'esquive vu de dessus où tu guides un cube rouge de la zone verte de départ jusqu'à l'arrivée dorée pendant que des sphères bleues balaient le sol selon des trajets fixes. Ramasse toutes les pièces, repose-toi sur les zones vertes et compte tes échecs sur 40 niveaux répartis en quatre mondes. Sans téléchargement, sur ordinateur comme sur téléphone.",
+      howTo: [
+        "Choisis un monde et un niveau sur l'écran de départ, puis appuie sur Jouer. Chaque niveau réussi ouvre le suivant.",
+        "Déplace-toi avec les flèches ou ZQSD. Sur téléphone, pose le doigt n'importe où et fais-le glisser dans la direction voulue ; le cube avance tant que tu tiens et s'arrête quand tu lâches.",
+        "Toucher une sphère bleue est un échec : tu reviens à la dernière zone verte atteinte et les pièces prises depuis reviennent à leur place. Un cube fantôme rouge marque l'endroit.",
+        "Prends toutes les pièces dorées puis rejoins l'arrivée dorée pour réussir le niveau. Appuie sur R ou sur le bouton de redémarrage de la barre pour recommencer le niveau quand tu veux.",
+      ],
+      tips: [
+        "Observe avant de bouger. Chaque sphère répète le même trajet à la même vitesse : un passage qui s'ouvre une fois s'ouvrira encore.",
+        "Reste sur une zone verte jusqu'à ce que les sphères soient placées comme tu veux, puis pars d'une traite.",
+        "Prends une pièce et retourne aussitôt sur une zone sûre : une pièce ne compte que quand tu atteins une zone verte avec elle.",
+        "Suis une sphère dans son couloir au lieu d'aller à sa rencontre. Juste derrière une sphère, c'est l'endroit le plus sûr.",
+        "Sers-toi des cubes fantômes. S'ils s'entassent à un endroit, c'est là que ton timing cloche.",
+        "Aller en diagonale n'est pas plus rapide qu'en ligne droite : coupe un angle seulement si le chemin est vraiment plus court.",
+        "Bloqué ? Apprends-moi envoie le fantôme de Hops dans le niveau à côté de toi. Suis-le une fois, puis essaie seul ; cette partie ne compte pas au classement.",
+      ],
+      faq: [
+        ["Le jeu est-il juste ?", "Oui. Les sphères suivent des trajets fixes qui ne dépendent que du temps, jamais de ta position. Chaque niveau a été réussi par un joueur de test qui peut être un peu en avance ou en retard à chaque mouvement : tous se gagnent à l'adresse."],
+        ["Les échecs coûtent-ils quelque chose ?", "Non. Les échecs sont comptés, pas punis. Sans échec tu gagnes trois étoiles, avec trois échecs au plus deux, sinon une."],
+        ["Combien y a-t-il de niveaux ?", "Quarante niveaux en quatre mondes de dix : Patrouille, Engrenages, Labyrinthe et Tempête."],
+        ["Puis-je jouer sur téléphone ?", "Oui. Tiens le téléphone à la verticale : le niveau pivote pour que le départ soit en bas ; fais glisser le doigt n'importe où pour te diriger."],
+        ["Que compte le classement ?", "Les étoiles gagnées sur tous les niveaux réussis : moins d'échecs sur plus de niveaux te fait monter."],
+      ],
+    },
     penalty: {
       intro:
         "Tirs au but est un jeu de penalty en 3D gratuit dans ton navigateur. Cinq tirs chacun contre Hops, puis mort subite : tu tires et tu gardes les buts. Glisse à travers le ballon pour placer ton tir, courbe ton geste pour l'enrouler en lucarne, ou tente une panenka face à un gardien qui part trop tôt. Dans les buts, lis la course d'élan du tireur et plonge à la frappe. Joue contre Hops en Facile, Normal ou Difficile, ou contre un ami en ligne avec un lien. Sans téléchargement, sans inscription et sans argent : juste du foot.",

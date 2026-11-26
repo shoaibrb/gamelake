@@ -985,6 +985,32 @@ const it: GuideSet = {
         ["Come si prende una S?", "Prendete circa il 94% delle note in due. I perfetti contano di più, e tenere piena l'Armonia raddoppia il punteggio."],
       ],
     },
+    hardest: {
+      intro:
+        "Gioca gratis a Il Gioco Più Difficile: un gioco di schivate visto dall'alto in cui guidi un cubo rosso dalla zona verde di partenza al traguardo dorato mentre sfere blu spazzano il pavimento su percorsi fissi. Prendi tutte le monete, riposati sulle zone verdi e conta i tuoi errori in 40 livelli divisi in quattro mondi. Niente download, su computer e su telefono.",
+      howTo: [
+        "Scegli un mondo e un livello nella schermata iniziale e premi Gioca. Ogni livello superato apre il successivo.",
+        "Muoviti con le frecce o WASD. Sul telefono appoggia il dito dove vuoi e trascinalo nella direzione in cui vuoi andare; il cubo si muove finché tieni premuto e si ferma quando lasci.",
+        "Toccare una sfera blu è un errore: torni all'ultima zona verde raggiunta e le monete prese da allora tornano al loro posto. Un cubo rosso fantasma segna il punto.",
+        "Prendi tutte le monete d'oro e raggiungi il traguardo dorato per superare il livello. Premi R o il pulsante di riavvio nella barra per ricominciare il livello quando vuoi.",
+      ],
+      tips: [
+        "Guarda prima di muoverti. Ogni sfera ripete lo stesso percorso alla stessa velocità: un varco che si apre una volta si riaprirà.",
+        "Resta su una zona verde finché le sfere non sono dove vuoi, poi parti in un'unica corsa.",
+        "Prendi una moneta e torna subito su una zona sicura: la moneta conta solo quando arrivi con lei su una zona verde.",
+        "Segui una sfera lungo la sua corsia invece di andarle incontro. Subito dietro una sfera è il posto più sicuro.",
+        "Usa i cubi fantasma. Dove si accumulano, lì il tuo tempismo sbaglia.",
+        "In diagonale non vai più veloce che in linea retta: taglia gli angoli solo se il percorso è davvero più corto.",
+        "Bloccato? Insegnami manda il fantasma di Hops nel livello accanto a te. Seguilo una volta e poi prova da solo; quella partita non conta in classifica.",
+      ],
+      faq: [
+        ["Il gioco è giusto?", "Sì. Le sfere seguono percorsi fissi che dipendono solo dal tempo, mai da dove ti trovi. Ogni livello è stato superato da un giocatore di prova che può essere un po' in anticipo o in ritardo a ogni mossa: tutti si battono con l'abilità."],
+        ["Gli errori costano qualcosa?", "No. Gli errori si contano, non si puniscono. Senza errori ottieni tre stelle, con al massimo tre errori due, altrimenti una."],
+        ["Quanti livelli ci sono?", "Quaranta livelli in quattro mondi da dieci: Pattuglia, Ingranaggi, Labirinto e Tempesta."],
+        ["Posso giocare sul telefono?", "Sì. Tieni il telefono in verticale e il livello ruota in modo che la partenza sia in basso; trascina in un punto qualsiasi dello schermo per muoverti."],
+        ["Cosa conta la classifica?", "Le stelle che hai vinto in tutti i livelli superati: meno errori in più livelli ti fanno salire."],
+      ],
+    },
     penalty: {
       intro:
         "Calci di rigore è un gioco di rigori in 3D gratis nel browser. Cinque rigori a testa contro Hops, poi ad oltranza: tiri e pari. Scorri attraverso il pallone per piazzare il tiro, curva il gesto per metterla a giro sotto l'incrocio, oppure fai il cucchiaio a un portiere che parte troppo presto. In porta leggi la rincorsa del tiratore e tuffati al tiro. Gioca contro Hops a Facile, Normale o Difficile, oppure online contro un amico con un link. Niente download, niente registrazione e niente soldi: solo calcio.",

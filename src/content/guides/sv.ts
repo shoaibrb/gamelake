@@ -985,6 +985,32 @@ const sv: GuideSet = {
         ["Hur får vi ett S?", "Träffa runt 94 % av tonerna tillsammans. Perfekta träffar räknas mest, och en full Harmoni dubblar poängen."],
       ],
     },
+    hardest: {
+      intro:
+        "Spela Det Svåraste Spelet gratis online: ett undvikarspel sett uppifrån där du styr en röd kub från den gröna startrutan till det gyllene målet medan blå klot sveper över golvet i fasta banor. Ta varje mynt, vila på de gröna rutorna och räkna dina missar genom 40 nivåer i fyra världar. Ingen nedladdning, på datorn och i mobilen.",
+      howTo: [
+        "Välj en värld och en nivå på startskärmen och tryck på Spela. Varje nivå du klarar öppnar nästa.",
+        "Styr med piltangenterna eller WASD. I mobilen sätter du fingret var som helst och drar åt det håll du vill; kuben rör sig så länge du håller kvar och stannar när du släpper.",
+        "Att röra ett blått klot är en miss: du hamnar på den senaste gröna rutan du nådde, och mynten du tagit sedan dess hamnar på sina platser igen. En röd spökkub markerar stället.",
+        "Ta alla guldmynt och nå det gyllene målet för att klara nivån. Tryck på R eller omstartsknappen i listen för att börja om nivån när du vill.",
+      ],
+      tips: [
+        "Titta innan du rör dig. Varje klot upprepar samma bana i samma takt, så en lucka som öppnas en gång öppnas igen.",
+        "Stå kvar på en grön ruta tills kloten står som du vill och gå sedan i ett svep.",
+        "Ta ett mynt och gå direkt tillbaka till en säker ruta: ett mynt räknas först när du når en grön ruta med det.",
+        "Följ efter ett klot i dess bana i stället för att möta det. Precis bakom ett klot är den säkraste platsen.",
+        "Använd spökkuberna. Där de samlas är din tajming fel.",
+        "Snett är inte snabbare än rakt: genskär bara om vägen verkligen blir kortare.",
+        "Fastnat? Lär mig skickar Hops spöke genom nivån bredvid dig. Följ det en gång och försök sedan själv; den rundan räknas inte på topplistan.",
+      ],
+      faq: [
+        ["Är spelet rättvist?", "Ja. Kloten följer fasta banor som bara beror på tiden, aldrig på var du är. Varje nivå har klarats av en testspelare som får vara lite tidig eller sen i varje drag, så alla går att klara med skicklighet."],
+        ["Kostar missar något?", "Nej. Missar räknas, de straffas inte. Utan missar får du tre stjärnor, med högst tre två, annars en."],
+        ["Hur många nivåer finns det?", "Fyrtio nivåer i fyra världar med tio i varje: Patrull, Urverk, Labyrint och Storm."],
+        ["Kan jag spela i mobilen?", "Ja. Håll mobilen upprätt så vrids nivån så att starten är längst ner; dra var som helst på skärmen för att styra."],
+        ["Vad räknar topplistan?", "Dina stjärnor från alla nivåer du klarat: färre missar på fler nivåer tar dig uppåt."],
+      ],
+    },
     penalty: {
       intro:
         "Straffläggning är ett gratis straffspel i 3D i webbläsaren. Fem straffar var mot Hops, sedan sudden death: du skjuter och du står i mål. Svep genom bollen för att placera skottet, böj svepet för att skruva in den i krysset, eller chippa över en målvakt som kastar sig för tidigt. I mål läser du skyttens ansats och kastar dig vid skottet. Spela mot Hops på Lätt, Normal eller Svår, eller online mot en vän med en länk. Ingen nedladdning, inget konto och inga pengar: bara fotboll.",

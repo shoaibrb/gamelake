@@ -988,6 +988,32 @@ const nl: GuideSet = {
         ["Hoe halen we een S?", "Raak samen zo'n 94% van de noten. Perfecte tikken tellen het zwaarst, en een volle Harmonie verdubbelt je score."],
       ],
     },
+    hardest: {
+      intro:
+        "Speel Het Moeilijkste Spel gratis online: een ontwijkspel van bovenaf waarin je een rode kubus van het groene startvak naar de gouden finish stuurt terwijl blauwe bollen in vaste banen over de vloer vegen. Pak elke munt, rust uit op de groene vakken en tel je missers in 40 levels verdeeld over vier werelden. Zonder download, op de computer en op je telefoon.",
+      howTo: [
+        "Kies op het startscherm een wereld en een level en druk op Spelen. Elk level dat je haalt, opent het volgende.",
+        "Beweeg met de pijltjestoetsen of WASD. Op je telefoon zet je je vinger ergens neer en sleep je de kant op die je wilt; de kubus beweegt zolang je vasthoudt en stopt als je loslaat.",
+        "Een blauwe bol raken is een misser: je gaat terug naar het laatste groene vak dat je bereikte, en de munten die je sindsdien pakte gaan ook terug. Een rode spookkubus markeert de plek.",
+        "Pak alle gouden munten en bereik de gouden finish om het level te halen. Druk op R of op de herstartknop in de balk om het level wanneer je wilt opnieuw te beginnen.",
+      ],
+      tips: [
+        "Kijk eerst, ga dan. Elke bol herhaalt dezelfde baan met dezelfde snelheid, dus een opening die één keer opengaat, gaat weer open.",
+        "Blijf op een groen vak staan tot de bollen staan zoals jij wilt en ga dan in één keer.",
+        "Pak een munt en ga meteen terug naar een veilig vak: een munt telt pas als je er een groen vak mee bereikt.",
+        "Volg een bol in zijn baan in plaats van hem tegemoet te lopen. Vlak achter een bol is de veiligste plek.",
+        "Gebruik de spookkubussen. Waar ze zich ophopen, zit je timing ernaast.",
+        "Schuin is niet sneller dan recht: snijd een hoek alleen af als de weg echt korter wordt.",
+        "Vast? Leer het me stuurt Hops' geest naast je door het level. Volg hem één keer en probeer het dan zelf; dat potje telt niet mee voor de ranglijst.",
+      ],
+      faq: [
+        ["Is het spel eerlijk?", "Ja. De bollen volgen vaste banen die alleen van de tijd afhangen, nooit van waar jij bent. Elk level is gehaald door een testspeler die bij elke zet net te vroeg of te laat mag zijn, dus elk level is met vaardigheid te halen."],
+        ["Kosten missers iets?", "Nee. Missers worden geteld, niet bestraft. Zonder missers krijg je drie sterren, met hooguit drie twee, anders één."],
+        ["Hoeveel levels zijn er?", "Veertig levels in vier werelden van tien: Patrouille, Uurwerk, Doolhof en Storm."],
+        ["Kan ik op mijn telefoon spelen?", "Ja. Houd je telefoon rechtop en het level draait zodat de start onderaan staat; sleep ergens op het scherm om te sturen."],
+        ["Wat telt de ranglijst?", "Je sterren uit alle gehaalde levels: minder missers in meer levels brengt je omhoog."],
+      ],
+    },
     penalty: {
       intro:
         "Penaltyserie is een gratis 3D-penaltyspel in je browser. Vijf penalty's per kant tegen Hops, dan sudden death: je schiet en je keept. Veeg door de bal om je schot te plaatsen, buig je veeg om hem met effect in de kruising te krullen, of stift hem over een keeper die te vroeg duikt. In het doel lees je de aanloop van de nemer en duik je bij het schot. Speel tegen Hops op Makkelijk, Normaal of Moeilijk, of online tegen een vriend met een link. Geen download, geen account en geen geld: gewoon voetbal.",

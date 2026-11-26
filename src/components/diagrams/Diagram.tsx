@@ -59,6 +59,7 @@ import { Briscola } from "./BriscolaDiagram";
 import { Duet, Seesaw, TwoTruths, Escape } from "./CoupleDiagrams";
 import { Dash, Huddle } from "./CoopDiagrams";
 import { Goo } from "./GooDiagram";
+import { Hardest } from "./HardestDiagram";
 import { Kites } from "./KiteDiagram";
 import { Fireflies } from "./FireflyDiagram";
 import { Shadows } from "./ShadowDiagram";
@@ -3678,6 +3679,8 @@ export function Diagram({
       return <Huddle d={spec} alt={alt} />;
     case "goo":
       return <Goo d={spec} alt={alt} />;
+    case "hardest":
+      return <Hardest d={spec} alt={alt} />;
     case "kite":
       return <Kites d={spec} alt={alt} />;
     case "firefly":

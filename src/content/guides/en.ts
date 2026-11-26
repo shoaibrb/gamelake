@@ -374,25 +374,27 @@ const en: GuideSet = {
     },
     hardest: {
       intro:
-        "Play The Hardest Game free online: steer a red cube from the green start pad to the gold finish while blue orbs sweep the floor on fixed patterns. Take every coin on the way, rest on the green pads, and count your fails. No download, and it plays on a computer or a phone.",
+        "Play The Hardest Game free online: a top-down dodge game where you steer a red cube from the green start pad to the gold finish while blue orbs sweep the floor on fixed patterns. Take every coin, rest on the green pads and count your fails across 40 levels in four worlds. Is it the hardest game in the world? Clear the Storm world and tell us. No download, and it plays on a computer or a phone.",
       howTo: [
-        "Pick a level on the start card and press Play. Levels open one after another.",
-        "Move with the arrow keys or WASD. On a phone, put your finger down anywhere and drag the way you want to go; the cube moves while you hold.",
+        "Pick a world and a level on the start card and press Play. Each level you clear opens the next, and the first level of a world opens the world.",
+        "Move with the arrow keys or WASD. On a phone, put your finger down anywhere and drag the way you want to go; the cube moves while you hold and stops when you let go.",
         "Touching a blue orb is a fail: you go back to the last green pad you reached, and the coins you took since then go back too. A red ghost cube marks the spot.",
-        "Take every gold coin, then reach the gold finish to clear the level. Press R to start the level again at any time.",
+        "Take every gold coin, then reach the gold finish to clear the level. Press R or the restart button in the bar to start the level again at any time.",
       ],
       tips: [
         "Watch before you move. Every orb repeats the same path at the same speed, so a gap that opens once will open again.",
         "Stand still on a green pad until the orbs line up the way you want, then go in one smooth run.",
         "Take a coin and head straight back to a safe pad: coins are kept only once you reach a pad with them.",
+        "Follow an orb along its lane instead of meeting it head on. The spot just behind an orb is the safest place there is.",
         "Use the ghost cubes. A cluster of them shows exactly where your timing is off.",
         "Diagonal moves are not faster than straight ones, so cut corners only when it shortens the way.",
         "Stuck? Teach me sends Hops' ghost through the level beside you. Follow it once, then try alone; that run stays off the leaderboard.",
       ],
       faq: [
-        ["Is the game really fair?", "Yes. The orbs move on fixed patterns that depend only on time, never on where you are. Every level was cleared by our solver bot with a wider berth round the orbs than you need, so each one can be beaten by skill alone."],
+        ["Is the game really fair?", "Yes. The orbs move on fixed patterns that depend only on time, never on where you are. Every level was cleared by a test player that may be a little early or late on every move, so each one can be beaten by skill alone."],
         ["Do fails cost anything?", "No. Fails are counted, not punished. Clearing a level with no fails earns three stars, with up to three fails two stars, and otherwise one."],
-        ["How many levels are there?", "Forty levels in four worlds of ten: Patrol (lanes of orbs), Clockwork (wheels, spirals and rings), Labyrinth (walls, corridors and guards) and Storm (faster and busier, everything at once). Clearing a level opens the next."],
+        ["How many levels are there?", "Forty levels in four worlds of ten: Patrol (lanes of orbs), Clockwork (wheels, spirals and rings), Labyrinth (walls, corridors and guards) and Storm (faster and busier, everything at once)."],
+        ["Is this the World's Hardest Game?", "No. The Hardest Game is GameLake's own game in the same spirit, with its own 40 levels, look and Teach me ghost."],
         ["Can I play it on my phone?", "Yes. Hold your phone upright and the level turns so the start is at the bottom; drag anywhere on the screen to steer."],
         ["What is the leaderboard?", "The board counts your stars over every level you have cleared, so fewer fails on more levels climbs it."],
       ],

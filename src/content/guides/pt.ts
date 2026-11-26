@@ -987,6 +987,32 @@ const pt: GuideSet = {
         ["Como tirar S?", "Acertem cerca de 94% das notas juntos. Os perfeitos contam mais, e manter a Harmonia cheia dobra a pontuação."],
       ],
     },
+    hardest: {
+      intro:
+        "Jogue de graça O Jogo Mais Difícil: um jogo de desviar visto de cima em que você leva um cubo vermelho da área verde de saída até a chegada dourada enquanto esferas azuis varrem o chão em padrões fixos. Pegue todas as moedas, descanse nas áreas verdes e conte seus erros em 40 fases divididas em quatro mundos. É o jogo mais difícil do mundo? Passe do mundo Tempestade e conte pra gente. Sem download, no computador ou no celular.",
+      howTo: [
+        "Escolha um mundo e uma fase na tela inicial e aperte Jogar. Cada fase vencida libera a próxima.",
+        "Mova com as setas ou WASD. No celular, encoste o dedo em qualquer lugar e arraste para onde quer ir; o cubo anda enquanto você segura e para quando você solta.",
+        "Encostar numa esfera azul é um erro: você volta para a última área verde que alcançou, e as moedas que pegou desde então voltam também. Um cubo vermelho fantasma marca o lugar.",
+        "Pegue todas as moedas douradas e chegue à chegada dourada para vencer a fase. Aperte R ou o botão de reiniciar na barra para recomeçar a fase quando quiser.",
+      ],
+      tips: [
+        "Observe antes de andar. Cada esfera repete o mesmo caminho na mesma velocidade, então um espaço que abre uma vez vai abrir de novo.",
+        "Fique parado numa área verde até as esferas estarem onde você quer e então vá de uma vez.",
+        "Pegue uma moeda e volte direto para uma área segura: a moeda só fica sua quando você chega com ela numa área verde.",
+        "Siga uma esfera pela trilha dela em vez de ir de encontro a ela. Logo atrás de uma esfera é o lugar mais seguro.",
+        "Use os cubos fantasma. Se eles se juntam num ponto, é ali que o seu tempo está errado.",
+        "Andar na diagonal não é mais rápido que em linha reta: corte caminho só quando o trajeto for mesmo mais curto.",
+        "Travou? O Me Ensina manda o fantasma do Hops pela fase ao seu lado. Siga uma vez e depois tente sozinho; essa partida não conta no ranking.",
+      ],
+      faq: [
+        ["O jogo é justo?", "Sim. As esferas seguem padrões fixos que dependem só do tempo, nunca de onde você está. Toda fase foi vencida por um jogador de teste que pode adiantar ou atrasar um pouco cada movimento, então todas dão para passar com habilidade."],
+        ["Os erros custam alguma coisa?", "Não. Os erros são contados, não punidos. Sem erros você ganha três estrelas, com até três erros duas, e senão uma."],
+        ["Quantas fases são?", "Quarenta fases em quatro mundos de dez: Patrulha, Engrenagens, Labirinto e Tempestade."],
+        ["Dá para jogar no celular?", "Sim. Segure o celular em pé e a fase gira para a saída ficar embaixo; arraste em qualquer lugar da tela para mover."],
+        ["O que conta no ranking?", "As estrelas que você ganhou em todas as fases vencidas, então menos erros em mais fases fazem você subir."],
+      ],
+    },
     penalty: {
       intro:
         "Disputa de Pênaltis é um jogo de pênalti em 3D grátis no navegador. Cinco cobranças para cada um contra o Hops e depois morte súbita: você bate e defende. Deslize através da bola para colocar o chute, curve o gesto para mandar com efeito no ângulo ou dê uma cavadinha no goleiro que pula antes. No gol, leia a corrida do batedor e pule na batida. Jogue contra o Hops no Fácil, Normal ou Difícil, ou contra um amigo online com um link. Sem download, sem cadastro e sem dinheiro: é só futebol.",

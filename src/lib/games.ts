@@ -617,10 +617,10 @@ export const games: Game[] = [
     playtest: true,
     art: "hardest",
     category: "arcade",
-    // Playtest (25 Nov 2026, Shoaib: build first, SEO after). Indexed in English only until the Ahrefs check per market.
-    indexIn: ["en"],
+    // Ahrefs 26 Nov 2026 (terms in gameTitles.ts gameSeo.hardest): indexed where the market's own term passes 900.
+    indexIn: ["en", "tr", "es", "pt", "ja"],
     name: { en: "The Hardest Game", es: "El Juego Más Difícil", pt: "O Jogo Mais Difícil", tr: "En Zor Oyun", fr: "Le Jeu le Plus Dur", de: "Das Schwerste Spiel", it: "Il Gioco Più Difficile", pl: "Najtrudniejsza Gra", nl: "Het Moeilijkste Spel", sv: "Det Svåraste Spelet", ja: "いちばんむずかしいゲーム", ko: "가장 어려운 게임" },
-    slug: { en: "hardest-game", es: "hardest-game", pt: "hardest-game", tr: "hardest-game", fr: "hardest-game", de: "hardest-game", it: "hardest-game", pl: "hardest-game", nl: "hardest-game", sv: "hardest-game", ja: "hardest-game", ko: "hardest-game" },
+    slug: { en: "hardest-game", es: "juego-mas-dificil-del-mundo", pt: "jogo-mais-dificil-do-mundo", tr: "dunyanin-en-zor-oyunu", fr: "hardest-game", de: "hardest-game", it: "hardest-game", pl: "hardest-game", nl: "hardest-game", sv: "hardest-game", ja: "sekaiichi-muzukashii-game", ko: "hardest-game" },
     blurb: {
       en: "Steer a red cube through blue orbs that never stop moving. Grab every coin, reach the gold. Count your fails.",
       es: "Guía un cubo rojo entre esferas azules que nunca paran. Recoge cada moneda, llega al oro. Cuenta tus fallos.",

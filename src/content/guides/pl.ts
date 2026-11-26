@@ -986,6 +986,32 @@ const pl: GuideSet = {
         ["Jak zdobyć S?", "Trafcie razem około 94% nut. Idealne trafienia liczą się najbardziej, a pełna Harmonia podwaja wynik."],
       ],
     },
+    hardest: {
+      intro:
+        "Zagraj za darmo w Najtrudniejszą Grę: grę w unikanie widzianą z góry, w której prowadzisz czerwoną kostkę z zielonego pola startu do złotej mety, a niebieskie kule przesuwają się po podłodze stałymi torami. Zbierz wszystkie monety, odpoczywaj na zielonych polach i licz wpadki w 40 poziomach w czterech światach. Bez pobierania, na komputerze i na telefonie.",
+      howTo: [
+        "Wybierz świat i poziom na ekranie startowym i naciśnij Graj. Każdy ukończony poziom otwiera następny.",
+        "Poruszaj się strzałkami albo WASD. Na telefonie połóż palec w dowolnym miejscu i przeciągnij w stronę, w którą chcesz iść; kostka jedzie, dopóki trzymasz, i staje, gdy puścisz.",
+        "Dotknięcie niebieskiej kuli to wpadka: wracasz na ostatnie zielone pole, do którego dotarłeś, a monety zebrane od tamtej pory wracają na miejsce. Czerwona kostka-duch zaznacza to miejsce.",
+        "Zbierz wszystkie złote monety i dotrzyj do złotej mety, żeby ukończyć poziom. Naciśnij R albo przycisk restartu na pasku, żeby w każdej chwili zacząć poziom od nowa.",
+      ],
+      tips: [
+        "Najpierw patrz, potem ruszaj. Każda kula powtarza ten sam tor w tym samym tempie, więc luka, która raz się otworzy, otworzy się znowu.",
+        "Stój na zielonym polu, aż kule ustawią się tak, jak chcesz, a potem idź jednym ciągiem.",
+        "Weź monetę i od razu wracaj na bezpieczne pole: moneta liczy się dopiero wtedy, gdy dotrzesz z nią na zielone pole.",
+        "Idź za kulą jej torem, zamiast wychodzić jej naprzeciw. Tuż za kulą jest najbezpieczniej.",
+        "Korzystaj z kostek-duchów. Tam, gdzie się zbierają, zawodzi twoje wyczucie czasu.",
+        "Ruch po skosie nie jest szybszy niż prosto: ścinaj róg tylko wtedy, gdy droga naprawdę się skraca.",
+        "Utknąłeś? Naucz mnie wysyła ducha Hopsa przez poziom obok ciebie. Przejdź za nim raz, potem spróbuj sam; ta gra nie liczy się do rankingu.",
+      ],
+      faq: [
+        ["Czy gra jest uczciwa?", "Tak. Kule poruszają się stałymi torami zależnymi tylko od czasu, nigdy od tego, gdzie jesteś. Każdy poziom przeszedł gracz testowy, który przy każdym ruchu może się trochę spóźnić albo pospieszyć, więc każdy da się przejść umiejętnościami."],
+        ["Czy wpadki coś kosztują?", "Nie. Wpadki się liczy, a nie karze. Bez wpadek dostajesz trzy gwiazdki, z najwyżej trzema dwie, w innym razie jedną."],
+        ["Ile jest poziomów?", "Czterdzieści poziomów w czterech światach po dziesięć: Patrol, Zębatki, Labirynt i Burza."],
+        ["Czy mogę grać na telefonie?", "Tak. Trzymaj telefon pionowo, a poziom obróci się tak, żeby start był na dole; przeciągaj w dowolnym miejscu ekranu, żeby sterować."],
+        ["Co liczy ranking?", "Gwiazdki zdobyte we wszystkich ukończonych poziomach: mniej wpadek w większej liczbie poziomów przesuwa cię w górę."],
+      ],
+    },
     penalty: {
       intro:
         "Rzuty karne to darmowa gra w karne 3D w przeglądarce. Po pięć strzałów przeciw Hopsowi, potem nagła śmierć: strzelasz i bronisz. Przesuń przez piłkę, by ułożyć strzał, wygnij ruch, by podkręcić ją w okienko, albo zrób podcinkę bramkarzowi, który rzuca się za wcześnie. W bramce czytaj rozbieg strzelca i rzuć się przy strzale. Graj z Hopsem na poziomie Łatwym, Normalnym lub Trudnym albo online ze znajomym przez link. Bez pobierania, bez rejestracji i bez pieniędzy: sam futbol.",

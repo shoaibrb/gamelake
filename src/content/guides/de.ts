@@ -987,6 +987,32 @@ const de: GuideSet = {
         ["Wie bekommen wir ein S?", "Trefft zusammen etwa 94 % der Noten. Perfekte Treffer zählen am meisten, und eine volle Harmonie verdoppelt die Punkte."],
       ],
     },
+    hardest: {
+      intro:
+        "Spiel Das Schwerste Spiel kostenlos online: ein Ausweichspiel von oben, in dem du einen roten Würfel vom grünen Startfeld zum goldenen Ziel steuerst, während blaue Kugeln auf festen Bahnen über den Boden ziehen. Sammle jede Münze, ruh dich auf den grünen Feldern aus und zähl deine Fehlversuche in 40 Levels aus vier Welten. Kein Download, am Computer und auf dem Handy.",
+      howTo: [
+        "Wähl auf dem Startbildschirm eine Welt und ein Level und tipp auf Spielen. Jedes geschaffte Level öffnet das nächste.",
+        "Bewege dich mit den Pfeiltasten oder WASD. Auf dem Handy legst du den Finger irgendwo hin und ziehst in die Richtung, in die du willst; der Würfel fährt, solange du hältst, und bleibt stehen, wenn du loslässt.",
+        "Eine blaue Kugel zu berühren ist ein Fehlversuch: Du landest wieder auf dem letzten grünen Feld, das du erreicht hast, und die Münzen seitdem kehren zurück. Ein roter Geisterwürfel markiert die Stelle.",
+        "Sammle alle goldenen Münzen und erreiche das goldene Ziel, um das Level zu schaffen. Mit R oder dem Neustart-Knopf in der Leiste beginnst du das Level jederzeit neu.",
+      ],
+      tips: [
+        "Schau erst zu, dann los. Jede Kugel wiederholt dieselbe Bahn im selben Tempo; eine Lücke, die einmal aufgeht, geht wieder auf.",
+        "Bleib auf einem grünen Feld stehen, bis die Kugeln so stehen, wie du willst, und lauf dann in einem Zug.",
+        "Nimm eine Münze und geh sofort zurück auf ein sicheres Feld: Eine Münze zählt erst, wenn du damit ein grünes Feld erreichst.",
+        "Folge einer Kugel auf ihrer Bahn, statt ihr entgegenzulaufen. Direkt hinter einer Kugel ist der sicherste Platz.",
+        "Nutze die Geisterwürfel. Wo sie sich häufen, stimmt dein Timing nicht.",
+        "Schräg ist nicht schneller als gerade: Schneide Ecken nur ab, wenn der Weg wirklich kürzer wird.",
+        "Festgefahren? Zeig's mir schickt Hops' Geist neben dir durchs Level. Folge ihm einmal und versuch es dann allein; diese Runde zählt nicht für die Bestenliste.",
+      ],
+      faq: [
+        ["Ist das Spiel fair?", "Ja. Die Kugeln folgen festen Bahnen, die nur von der Zeit abhängen, nie davon, wo du bist. Jedes Level wurde von einem Testspieler geschafft, der bei jedem Zug ein wenig zu früh oder zu spät sein darf; alle sind also mit Geschick zu schaffen."],
+        ["Kosten Fehlversuche etwas?", "Nein. Fehlversuche werden gezählt, nicht bestraft. Ohne Fehlversuch gibt es drei Sterne, mit höchstens drei zwei, sonst einen."],
+        ["Wie viele Levels gibt es?", "Vierzig Levels in vier Welten zu je zehn: Patrouille, Uhrwerk, Labyrinth und Sturm."],
+        ["Kann ich auf dem Handy spielen?", "Ja. Halte das Handy hochkant, dann dreht sich das Level so, dass der Start unten ist; zieh irgendwo auf dem Bildschirm, um zu steuern."],
+        ["Was zählt die Bestenliste?", "Deine Sterne aus allen geschafften Levels: Weniger Fehlversuche in mehr Levels bringen dich nach oben."],
+      ],
+    },
     penalty: {
       intro:
         "Elfmeterschießen ist ein kostenloses 3D-Elfmeterspiel im Browser. Fünf Schüsse pro Seite gegen Hops, dann Sudden Death: Du schießt und du hältst. Wisch durch den Ball, um den Schuss zu platzieren, wisch im Bogen, um ihn mit Effet in den Winkel zu drehen, oder lupf ihn über einen Torwart, der zu früh springt. Im Tor liest du den Anlauf des Schützen und hechtest beim Schuss. Spiel gegen Hops auf Leicht, Normal oder Schwer, oder online mit einem Link gegen Freunde. Kein Download, keine Anmeldung und kein Geld: nur Fußball.",

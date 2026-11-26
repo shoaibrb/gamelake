@@ -987,6 +987,32 @@ const es: GuideSet = {
         ["¿Cómo se saca una S?", "Acertad cerca del 94 % de las notas entre los dos. Los perfectos cuentan más, y mantener la Armonía llena dobla la puntuación."],
       ],
     },
+    hardest: {
+      intro:
+        "Juega gratis a El Juego Más Difícil: un juego de esquivar visto desde arriba en el que llevas un cubo rojo desde la zona verde de salida hasta la meta dorada mientras esferas azules recorren el suelo siguiendo patrones fijos. Recoge todas las monedas, descansa en las zonas verdes y cuenta tus fallos a lo largo de 40 niveles en cuatro mundos. ¿Es el juego más difícil del mundo? Supera el mundo Tormenta y nos cuentas. Sin descargas, en ordenador o en el móvil.",
+      howTo: [
+        "Elige un mundo y un nivel en la pantalla de inicio y pulsa Jugar. Cada nivel que superas abre el siguiente.",
+        "Muévete con las flechas o WASD. En el móvil, apoya el dedo en cualquier parte y arrástralo hacia donde quieras ir; el cubo se mueve mientras mantienes el dedo y se para al soltarlo.",
+        "Tocar una esfera azul es un fallo: vuelves a la última zona verde que alcanzaste y las monedas que cogiste desde entonces vuelven a su sitio. Un cubo rojo fantasma marca el lugar.",
+        "Recoge todas las monedas doradas y llega a la meta dorada para superar el nivel. Pulsa R o el botón de reinicio de la barra para empezar el nivel de nuevo cuando quieras.",
+      ],
+      tips: [
+        "Observa antes de moverte. Cada esfera repite el mismo camino a la misma velocidad, así que un hueco que se abre una vez se volverá a abrir.",
+        "Quédate quieto en una zona verde hasta que las esferas estén donde quieres y luego sal de un tirón.",
+        "Coge una moneda y vuelve directo a una zona segura: una moneda solo cuenta cuando llegas con ella a una zona verde.",
+        "Sigue a una esfera por su carril en lugar de ir hacia ella. Justo detrás de una esfera es el sitio más seguro.",
+        "Usa los cubos fantasma. Si se amontonan en un punto, ahí está el fallo de tu ritmo.",
+        "Moverse en diagonal no es más rápido que en línea recta: corta esquinas solo si el camino es más corto.",
+        "¿Atascado? Enséñame envía el fantasma de Hops por el nivel a tu lado. Síguelo una vez y luego inténtalo solo; esa partida no cuenta para la clasificación.",
+      ],
+      faq: [
+        ["¿El juego es justo?", "Sí. Las esferas siguen patrones fijos que dependen solo del tiempo, nunca de dónde estás. Cada nivel lo superó un jugador de prueba que puede llegar un poco antes o después en cada movimiento, así que todos se ganan con habilidad."],
+        ["¿Los fallos cuestan algo?", "No. Los fallos se cuentan, no se castigan. Sin fallos ganas tres estrellas, con hasta tres fallos dos, y si no, una."],
+        ["¿Cuántos niveles hay?", "Cuarenta niveles en cuatro mundos de diez: Patrulla, Engranajes, Laberinto y Tormenta."],
+        ["¿Puedo jugar en el móvil?", "Sí. Sujeta el móvil en vertical y el nivel gira para que la salida quede abajo; arrastra en cualquier parte de la pantalla para moverte."],
+        ["¿Qué cuenta la clasificación?", "Las estrellas que has ganado en todos los niveles superados, así que menos fallos en más niveles te hacen subir."],
+      ],
+    },
     penalty: {
       intro:
         "Tanda de penaltis es un juego de penaltis en 3D gratis en tu navegador. Cinco tiros cada uno contra Hops y luego muerte súbita: tiras y paras. Desliza a través del balón para colocar el tiro, curva el gesto para meterla con efecto en la escuadra o pica una vaselina si el portero se tira antes. En la portería, lee la carrera del lanzador y lánzate al golpeo. Juega contra Hops en Fácil, Normal o Difícil, o contra un amigo en línea con un enlace. Sin descargas, sin registro y sin dinero: solo fútbol.",

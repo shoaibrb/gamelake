@@ -390,6 +390,31 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "Play Endless Lingle free: guess five-letter words one after another until you miss one. Spare guesses carry over. Daily run and online challenge.",
     },
   },
+  // The Hardest Game (Ahrefs 26 Nov 2026): US "worlds hardest game" 26K KD 67 is a brand (never our title), generic: the hardest game
+  // 3.3K KD 67, hardest game 2.6K, hardest game in the world 2.2K; TR dünyanın en zor oyunu 7.0K KD 0; ES el juego mas dificil del mundo
+  // 1.3K KD 19 (MX 1.2K); JP 世界一難しいゲーム 1.1K KD 0; BR jogo mais difícil do mundo 900 KD 0 (+ o jogo … 500). Every other market < 900.
+  hardest: {
+    en: {
+      title: "The Hardest Game in the World? Play 40 Levels Free",
+      description: "Play The Hardest Game free online: steer a red cube past blue orbs, grab every coin and reach the gold finish. 40 levels in 4 worlds, no download, PC or phone.",
+    },
+    tr: {
+      title: "Dünyanın En Zor Oyunu: 40 bölüm ücretsiz oyna",
+      description: "Dünyanın en zor oyununu ücretsiz oyna: kırmızı küpü mavi kürelerin arasından geçir, bütün paraları al ve altın bitişe ulaş. 4 dünya, 40 bölüm, indirme yok.",
+    },
+    pt: {
+      title: "Jogo mais difícil do mundo: 40 fases grátis",
+      description: "Jogue grátis o jogo mais difícil do mundo: leve o cubo vermelho entre as esferas azuis, pegue todas as moedas e chegue ao ouro. 40 fases, sem download.",
+    },
+    es: {
+      title: "El juego más difícil del mundo: 40 niveles gratis",
+      description: "Juega gratis al juego más difícil del mundo: lleva el cubo rojo entre esferas azules, recoge cada moneda y llega a la meta dorada. 40 niveles, sin descargas.",
+    },
+    ja: {
+      title: "世界一難しいゲーム：無料で遊べる全40ステージ",
+      description: "世界一難しいゲームに無料で挑戦。青い玉をよけて赤いキューブを進め、コインを全部取って金色のゴールへ。4つのワールド・全40ステージ、ダウンロード不要。",
+    },
+  },
   // Arrow Words (25 Nov 2026, Ahrefs): FR mots fléchés 68K (force 1 24K), TR çengel bulmaca 83K (çöz 22K), DE schwedenrätsel online 2.5K,
   // NL zweedse puzzel 7.5K, ES autodefinidos 6.2K, BR palavras cruzadas diretas 1.2K; indexed in those markets + en.
   arrowwords: {

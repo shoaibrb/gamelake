@@ -55,6 +55,7 @@ import fruitOrder from "./en/fruit-merge-fruit-order";
 import poolHowToPlay from "./en/how-to-play-pool";
 import poolRack from "./en/how-to-rack-pool-balls";
 import penaltyHowToPlay from "./en/how-to-play-penalty-shootout";
+import hardestHowToPlay from "./en/how-to-play-hardest-game";
 import dominoesHowToPlay from "./en/how-to-play-dominoes";
 import jigsawBeginners from "./en/how-to-do-a-jigsaw-puzzle";
 import jigsawFaster from "./en/how-to-do-a-jigsaw-puzzle-faster";
@@ -350,6 +351,7 @@ export const articles: Article[] = [
   poolHowToPlay,
   poolRack,
   penaltyHowToPlay,
+  hardestHowToPlay,
   fourInARowOnline,
   seaBattleStrategy,
   seaBattleOnline,

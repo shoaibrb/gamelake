@@ -712,6 +712,24 @@ export type HuddleDiagram = {
  * `lines`: slime lines as cell coordinates in order; `blobs` at cells (`ghost` = a splatted blob's ghost); `stripes`: rows with
  * "x" on the cells a line would claim (the striped preview), in `stripeTeam`'s colour.
  */
+/**
+ * The Hardest Game: a level from levels.ts drawn from the top like the game. `level` = a level id, `at` = the step the
+ * orbs stand at, `paths` draws their dashed routes, `player` the red cube, `route` its way (tile units, centres at .5),
+ * `marks` ghost cubes where fails happened, `rings` gold circles, `crop` = tiles x0, y0, x1, y1, `labels` anywhere.
+ */
+export type HardestDiagram = {
+  kind: "hardest";
+  level: string;
+  at?: number;
+  paths?: boolean;
+  player?: [number, number];
+  route?: [number, number][];
+  marks?: [number, number][];
+  rings?: [number, number][];
+  crop?: [number, number, number, number];
+  labels?: { x: number; y: number; text: string }[];
+};
+
 export type GooDiagram = {
   kind: "goo";
   rows: string[];
@@ -809,6 +827,7 @@ export type DominoDiagram = {
 
 export type DiagramSpec =
   | GooDiagram
+  | HardestDiagram
   | DominoDiagram
   | ShadowDiagram
   | KiteDiagram

@@ -537,6 +537,12 @@ export function Hardest({ locale }: { locale: Locale }) {
                 <CozyStat label={t.fails} value={<i className={s.fails}>{hud.fails}</i>} />
                 <CozyStat label={t.coins} value={`${hud.coins}/${lv.def.coins.length}`} />
                 <CozyStat label={t.time} value={clockOf(hud.secs)} />
+                <button type="button" className={cz.tool} onClick={() => begin(li, true)} aria-label={t.restart} title={t.restart}>
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M4 12a8 8 0 1 0 2.5-5.8" />
+                    <path d="M4 4v5h5" />
+                  </svg>
+                </button>
               </>
             ) : undefined
           }
