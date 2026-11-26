@@ -13,6 +13,7 @@ import { releaseGL } from "../shared/gl";
 import type { Tier } from "../shared/gpuTier";
 import type { SightId } from "./engine";
 import { makeCreatures, thingW } from "./creatures";
+import { sightGeometry } from "./sights";
 
 export const ART_DESKTOP = ["/puddle/imp.webp", "/puddle/grass.webp", "/puddle/mud.webp", "/puddle/sand.webp", "/puddle/canopy.webp", "/puddle/props.glb"];
 export const ART_PHONE = ["/puddle/imp_m.webp", "/puddle/grass_m.webp", "/puddle/mud_m.webp", "/puddle/sand_m.webp", "/puddle/canopy_m.webp", "/puddle/props_m.glb"];
@@ -496,6 +497,7 @@ export async function mountValley(root: HTMLElement, host: Host, onProgress?: (p
   const sights = new Map<SightId, THREE.Object3D>();
   const wood = new THREE.MeshLambertMaterial({ color: 0x8a6440 }), white = new THREE.MeshLambertMaterial({ color: 0xf4f1ea });
   const red = new THREE.MeshLambertMaterial({ color: 0xb8402f }), dark = new THREE.MeshLambertMaterial({ color: 0x2f3a3c });
+  const vcMat = new THREE.MeshLambertMaterial({ vertexColors: true });
   function makeSight(id: SightId): THREE.Object3D {
     const g = new THREE.Group();
     if (id === "jetty" && meshes.pier) {
@@ -504,26 +506,9 @@ export async function mountValley(root: HTMLElement, host: Host, onProgress?: (p
       m.geometry.translate(-(bb.min.x + bb.max.x) / 2, -bb.min.y - (bb.max.y - bb.min.y) * 0.8, -(bb.min.z + bb.max.z) / 2);
       const len = bb.max.z - bb.min.z; m.scale.setScalar(1 / len); g.add(m);
       g.userData = { size: 0.16, out: 0.5, kind: "pier" };
-    } else if (id === "stones") {
-      for (let i = 0; i < 7; i++) {
-        const k = rocks[i % rocks.length]; if (!k) break;
-        const m = new THREE.Mesh(k.mesh.geometry, k.mesh.material); const s = 0.25 + (i % 3) * 0.12;
-        m.scale.setScalar(s * 0.35); m.position.set((i - 3) * 0.13, -s * 0.07, Math.sin(i * 2.1) * 0.08); g.add(m);
-      }
-      g.userData = { size: 0.09, out: 0.0, kind: "shore" };
-    } else if (id === "reeds") {
-      g.userData = { size: 0.1, out: -0.1, kind: "reeds" };
-    } else if (id === "ducks" || id === "heron") {
-      const n = id === "ducks" ? 3 : 1;
-      for (let i = 0; i < n; i++) {
-        const b = new THREE.Group();
-        const body = new THREE.Mesh(new THREE.SphereGeometry(0.5, 12, 8), id === "heron" ? new THREE.MeshLambertMaterial({ color: 0x9aa4aa }) : new THREE.MeshLambertMaterial({ color: 0x6b5a44 }));
-        body.scale.set(1, 0.55, 0.7);
-        const head = new THREE.Mesh(new THREE.SphereGeometry(0.22, 10, 8), id === "heron" ? white : new THREE.MeshLambertMaterial({ color: 0x2d6b3e }));
-        head.position.set(0.42, id === "heron" ? 0.75 : 0.32, 0);
-        b.add(body, head); b.position.set(i * 1.3, 0.1, (i % 2) * 0.9); b.scale.setScalar(0.5); g.add(b);
-      }
-      g.userData = { size: id === "heron" ? 0.012 : 0.011, out: id === "heron" ? 0 : 0.6, kind: id === "heron" ? "shore" : "float" };
+    } else if (id === "stones" || id === "reeds" || id === "ducks" || id === "heron") {
+      g.add(new THREE.Mesh(sightGeometry(id), vcMat));
+      g.userData = { kind: id === "ducks" ? "float" : "shore" };
     } else if (id === "rowboat" || id === "sailboat") {
       // an open hull (both sides drawn: from above you look into it), a deck inside it and a rim, so it reads as a boat
       const hullMat = id === "rowboat" ? new THREE.MeshLambertMaterial({ color: 0xa8743f, side: THREE.DoubleSide }) : new THREE.MeshLambertMaterial({ color: 0xf4f1ea, side: THREE.DoubleSide });
@@ -558,9 +543,8 @@ export async function mountValley(root: HTMLElement, host: Host, onProgress?: (p
       const roof = new THREE.Mesh(new THREE.ConeGeometry(0.08, 0.09, 12), dark); roof.position.y = 0.93; g.add(roof);
       g.userData = { size: 0.003, out: -0.03, kind: "shore" };
     } else if (id === "island") {
-      const mound = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshLambertMaterial({ color: 0x5d7b3c }));
-      mound.scale.set(0.5, 0.08, 0.5); g.add(mound);
-      g.userData = { size: 0.08, out: 0.35, kind: "float" };
+      g.add(new THREE.Mesh(sightGeometry("island"), vcMat));
+      g.userData = { kind: "float" };
     }
     return g;
   }
@@ -616,9 +600,9 @@ export async function mountValley(root: HTMLElement, host: Host, onProgress?: (p
   const SIGHT: Record<SightId, { at: number; size: number; r: number; float?: boolean }> = {
     // angles keep them on the left and right shores, where they can be seen: the near shore sits under the HUD's dock and
     // the far middle under the cloud (the camera looks from +z)
-    stones: { at: 3.55, size: 0.08, r: 1.0 }, reeds: { at: 2.85, size: 0.1, r: 1.0 }, jetty: { at: 0.2, size: 0.11, r: 1.0 },
+    stones: { at: 3.55, size: 0.08, r: 1.0, float: true }, reeds: { at: 2.85, size: 0.1, r: 1.0 }, jetty: { at: 0.2, size: 0.11, r: 1.0 },
     ducks: { at: 2.75, size: 0.05, r: 0.62, float: true }, rowboat: { at: 6.0, size: 0.075, r: 0.62, float: true },
-    heron: { at: 3.25, size: 0.06, r: 1.0 }, island: { at: 3.9, size: 0.09, r: 0.42, float: true },
+    heron: { at: 3.25, size: 0.06, r: 1.0 }, island: { at: 3.9, size: 0.14, r: 0.42, float: true },
     sailboat: { at: 5.4, size: 0.045, r: 0.55, float: true }, lighthouse: { at: 4.55, size: 0.026, r: 1.02 },
   };
   function placeSights() {
@@ -631,7 +615,6 @@ export async function mountValley(root: HTMLElement, host: Host, onProgress?: (p
       o.position.set(x, d.float || id === "jetty" ? L : Math.max(L, ground(x, z)), z);
       o.scale.setScalar(size);
       o.rotation.y = -a + Math.PI / 2;
-      o.visible = id !== "reeds";
     }
   }
   // ---- showing a sight: the camera glides over, a gold ring breathes round it, then the view goes back

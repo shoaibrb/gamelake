@@ -17,24 +17,24 @@ function wander(t: number, sp: number, ph: number, amp: number, hx: number, hz: 
 /** the size things on the shore are drawn at: they grow with the lake, then much more slowly once it is the sea */
 export const thingW = (w: number) => (w <= 600 ? w : 600 + (w - 600) * 0.25);
 
-type V3 = [number, number, number];
-type Part = { g: THREE.BufferGeometry; c: number; p?: V3; s?: V3; r?: V3 };
+export type V3 = [number, number, number];
+export type Part = { g: THREE.BufferGeometry; c: number; p?: V3; s?: V3; r?: V3 };
 type Home = "swim" | "float" | "shore" | "air" | "hover" | "deep";
 type Spec = { home: Home; size: number; n: number; parts: () => Part[]; wings?: number; sea?: boolean; under?: boolean };
 
-const SPH = new THREE.SphereGeometry(1, 20, 14);
-const SPH_LO = new THREE.SphereGeometry(1, 8, 6);
-const CONE = new THREE.ConeGeometry(1, 1, 10);
-const CYL = new THREE.CylinderGeometry(1, 1, 1, 10);
+export const SPH = new THREE.SphereGeometry(1, 20, 14);
+export const SPH_LO = new THREE.SphereGeometry(1, 8, 6);
+export const CONE = new THREE.ConeGeometry(1, 1, 10);
+export const CYL = new THREE.CylinderGeometry(1, 1, 1, 10);
 const BOX = new THREE.BoxGeometry(1, 1, 1);
 const TOR = new THREE.TorusGeometry(1, 0.32, 8, 18);
 const DISC = new THREE.CylinderGeometry(1, 1, 1, 18);
 
-const P = (g: THREE.BufferGeometry, c: number, p: V3 = [0, 0, 0], s: V3 = [1, 1, 1], r: V3 = [0, 0, 0]): Part => ({ g, c, p, s, r });
+export const P = (g: THREE.BufferGeometry, c: number, p: V3 = [0, 0, 0], s: V3 = [1, 1, 1], r: V3 = [0, 0, 0]): Part => ({ g, c, p, s, r });
 const H = Math.PI / 2;
 
 /** merge parts into one geometry with a colour per vertex */
-function build(parts: Part[]): THREE.BufferGeometry {
+export function build(parts: Part[]): THREE.BufferGeometry {
   const m = new THREE.Matrix4(), q = new THREE.Quaternion(), col = new THREE.Color();
   const list = parts.map((pt) => {
     const g = pt.g.index ? pt.g.toNonIndexed() : pt.g.clone();
