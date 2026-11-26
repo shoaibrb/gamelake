@@ -56,13 +56,22 @@ async function networkHash(req: Request, secret: string | undefined): Promise<st
 
 type Me = { id: string; name: string; hat: string; level: number; banned: number; username: string | null };
 
-/** Per-account rate limit on D1's `attempts` table (the same one the API uses; rows older than a day are cleared there). */
-async function allowUser(db: D1Database, key: string, max: number, windowSec: number) {
-  const t = Math.floor(Date.now() / 1000);
-  const row = await db.prepare("SELECT COUNT(*) AS n FROM attempts WHERE key = ? AND at > ?").bind(key, t - windowSec).first<{ n: number }>();
-  if ((row?.n ?? 0) >= max) return false;
-  await db.prepare("INSERT INTO attempts (key, at) VALUES (?, ?)").bind(key, t).run();
-  return true;
+/**
+ * Per-account limit on presses that wake table or inbox servers. Counted by the player's own small counter on the table
+ * server ("limit:<uid>", the Lobby class), never in the database: at ~200k players a database write per press would be
+ * the first thing to slow down. If the counter can't be reached the press is let through (the table server is down then
+ * anyway, and blocking real players is worse than letting a script through for a moment).
+ */
+async function allowUser(lobby: DurableObjectNamespace<Lobby>, uid: string, kind: string, max: number, windowSec: number) {
+  try {
+    const r = await lobby
+      .get(lobby.idFromName(`limit:${uid}`))
+      .fetch("https://lobby/limit", { method: "POST", body: JSON.stringify({ key: kind, max, win: windowSec }) });
+    const j = (await r.json()) as { ok?: boolean };
+    return j.ok !== false;
+  } catch {
+    return true;
+  }
 }
 
 const LOCALES = new Set(["en", "es", "pt", "tr", "fr", "de", "pl", "it", "nl", "sv", "ja", "ko"]);
@@ -92,11 +101,14 @@ async function me(db: D1Database, token: string | null, fresh = false): Promise<
   const now = Date.now();
   const hit = meCache.get(key);
   if (hit && !fresh && now - hit.at < ME_TTL) return hit.me;
+  // the nearest read-only copy first (every online press and table join looks this up); a sign-in from the last few
+  // seconds may not have reached that copy yet, so a miss asks the main database before saying "no session"
+  const sql = "SELECT u.id, u.name, u.hat, u.level, u.banned, u.username FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = ?";
+  const near = (db as D1Database & { withSession?: (c: string) => D1Database }).withSession?.("first-unconstrained");
   const found =
-    (await db
-      .prepare("SELECT u.id, u.name, u.hat, u.level, u.banned, u.username FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = ?")
-      .bind(key)
-      .first<Me>()) ?? null;
+    (near ? await near.prepare(sql).bind(key).first<Me>().catch(() => null) : null) ??
+    (await db.prepare(sql).bind(key).first<Me>()) ??
+    null;
   if (meCache.size > 20_000) meCache.clear();
   meCache.set(key, { at: now, me: found });
   return found;
@@ -231,7 +243,7 @@ export const onRequest: PagesFunction<Env> = async ({ request: req, env }) => {
   // Each of these wakes table or inbox servers (paid per request): a person gets plenty for real play, a script far fewer.
   const LIMITS: Record<string, [number, number]> = { new: [30, 600], match: [80, 600], ping: [40, 600], room: [80, 600] };
   const lim = LIMITS[path];
-  if (lim && !(await allowUser(env.DB, `rt-${path}:${user.id}`, lim[0], lim[1]))) return json({ error: "slow_down" }, 429);
+  if (lim && !(await allowUser(env.LOBBY, user.id, path, lim[0], lim[1]))) return json({ error: "slow_down" }, 429);
 
   // Together › Rematch: pop up an invite to a table you just opened on the screens of the people you played;
   // "Not now" sends a short note back to the one who asked

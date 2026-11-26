@@ -792,6 +792,12 @@ Placement (Stage 1 of "bring data closer to players", 19 Nov 2026): a new table 
 everyone else (Europe, the rest of Asia incl. India and Pakistan, the Middle East, Africa) `weur`; unknown → no hint). Cloudflare honours a hint only on an object's FIRST get() and
 only as best effort, so only `create` uses it (`newTableStub`); every later lookup stays `tableStub(code)`. Lobby objects (queues,
 inboxes, mailer) never get a hint. Check where each hint lands with `GET /rt/probe?hint=…`.
+Main database load (26 Nov 2026, for ~200k players: every write goes to the one D1 primary): the per-player limits on
+new tables / quick match / pings / io rooms are counted in memory by a Lobby object per player (`limit:<uid>`, `/limit`,
+`allowUser` in functions/rt; a miss lets the press through), not in D1 `attempts`; functions/rt's `me()` reads the
+session from the nearest read copy (`withSession("first-unconstrained")`) and asks the primary only on a miss (a sign-in
+from seconds ago); visit.ts sends running totals every `REPORT_MS` 3 min (was 30 s), once 8 s after the first input, and at
+once on hide/pagehide, table acts, sponsor clicks and notices. Keep new per-request writes off D1 the same way.
 Scale (16 Nov 2026, for ~200k players): a new table never takes a code still in use (`create` in `functions/rt` draws again when
 `/init` answers `existed`); sessions are cached 30 s in memory (`meCache`); quick match can run several queues per game
 (Pages env var `LOBBY_SHARDS`, default 1; shard 0 keeps the old lobby name, a request looks round all queues before waiting in a

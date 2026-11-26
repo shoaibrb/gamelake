@@ -1267,6 +1267,9 @@ export class Table extends DurableObject<Env> {
 type InboxNote = { d: Record<string, unknown>; until: number };
 
 export class Lobby extends DurableObject<Env> {
+  /** "limit:<uid>" objects: press times per kind of request, newest window only. */
+  private hits = new Map<string, number[]>();
+
   async fetch(req: Request): Promise<Response> {
     const url = new URL(req.url);
     // The same class also runs each person's inbox ("inbox:<uid>"): their open GameLake tabs keep a socket here
@@ -1278,6 +1281,22 @@ export class Lobby extends DurableObject<Env> {
       const m = (await req.json().catch(() => null)) as OutMail | null;
       if (!m || !Array.isArray(m.to)) return json({ error: "bad" }, 400);
       return json(await sendWithBinding(this.env.EMAIL, m));
+    }
+    // Per-player limits on making tables, quick match, rematch pings and io rooms ("limit:<uid>"; functions/rt asks first).
+    // Kept in memory: a script hammering the limit keeps this object awake, and a person who comes back after it slept
+    // starts again from zero, which only ever errs towards letting real players in. Was a write to the main database on
+    // every press; this way the database never sees it (26 Nov 2026, scaling to ~200k players).
+    if (url.pathname === "/limit" && req.method === "POST") {
+      const q = (await req.json().catch(() => ({}))) as { key?: string; max?: number; win?: number };
+      const max = Math.max(1, Math.min(1000, Number(q.max) | 0));
+      const win = Math.max(1, Math.min(86400, Number(q.win) | 0)) * 1000;
+      if (typeof q.key !== "string" || q.key.length > 40) return json({ error: "bad" }, 400);
+      const now = Date.now();
+      const kept = (this.hits.get(q.key) ?? []).filter((t) => now - t < win);
+      const ok = kept.length < max;
+      if (ok) kept.push(now);
+      this.hits.set(q.key, kept);
+      return json({ ok });
     }
     const b = (await req.json().catch(() => ({}))) as { uid?: string; code?: string; fresh?: string; wait?: number };
     const waiting = await this.ctx.storage.get<{ code: string; uid: string; at: number; wait?: number }>("w");

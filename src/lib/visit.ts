@@ -133,10 +133,15 @@ function touch(e: Event) {
   if (!human) {
     human = true;
     dirty = true;
+    // the visit counts as soon as someone's there, not at the next regular report (short visits never reach it)
+    setTimeout(() => send(), 8000);
   }
 }
 
 /** Start once per page load (gamelake.com only; not embeds, previews or local runs). */
+/** How often a page sends its running totals while someone is on it. */
+const REPORT_MS = 180_000;
+
 export function startVisit(loc: string) {
   if (on || typeof window === "undefined") return;
   const h = location.hostname;
@@ -181,7 +186,10 @@ export function startVisit(loc: string) {
     if (cur) cur.dirty = true;
     dirty = true;
   }, 5000);
-  setInterval(() => send(), 30_000);
+  // Running totals every 3 minutes (was 30 s: at ~200k players that was thousands of writes a second to the one main
+  // database). Leaving the page, table acts, sponsor clicks and notices still send at once, so only the active-seconds of
+  // a tab killed without a "hidden" event can be up to 3 minutes short.
+  setInterval(() => send(), REPORT_MS);
   // shares: the system share sheet, or copying a gamelake.com link
   const nav = navigator as Navigator & { share?: (d: ShareData) => Promise<void> };
   if (nav.share) {
