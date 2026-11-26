@@ -31,7 +31,9 @@ import {
   type TrackId,
 } from "./engine";
 import { ltStrings } from "./strings";
-import { useVelvet, velvetCss } from "../shared/velvet/Velvet";
+import { useVelvet, velvetCss, VelvetQuit } from "../shared/velvet/Velvet";
+import { PairStart } from "../shared/velvet/PairStart";
+import { gameName } from "@/lib/gameNames";
 import l from "./lovetester.module.css";
 
 /**
@@ -475,6 +477,9 @@ export function LoveTester({ locale }: { locale: Locale }) {
         <span className={l.neonSmall}>{x.marquee}</span>
         <h2 className={l.setupTitle}>{x.setupTitle}</h2>
         <p className={l.muted}>{x.setupBody}</p>
+        {art && modes.some((m) => m.id === "online") && (
+          <PairStart locale={locale} table={table} name={gameName("lovetester", locale)} options={{ track }} onSame={startLocal} onJoined={() => toMode("online")} />
+        )}
         <span className={l.group}>{x.names}</span>
         <div className={l.names}>
           {[0, 1].map((k) =>
@@ -508,9 +513,12 @@ export function LoveTester({ locale }: { locale: Locale }) {
             </button>
           ))}
         </div>
-        <button type="button" className={l.go} onClick={startLocal} data-v-leave>
-          {x.start}
-        </button>
+        {!(art && modes.some((m) => m.id === "online")) && (
+          <button type="button" className={l.go} onClick={startLocal} data-v-leave>
+            {x.start}
+          </button>
+        )}
+        {!art && <VelvetQuit locale={locale} onClick={() => toMode("same")} />}
       </div>
       {art && (
         <div className={l.setupArt}>

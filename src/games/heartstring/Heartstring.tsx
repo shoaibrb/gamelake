@@ -17,7 +17,9 @@ import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
 import { BLU, drawBack, drawLive, drawSky, drawStatic, drawThumb, makeView, ROSA, type View } from "./draw";
 import { WORLD1, WORLD2, WORLD3, WORLD4 } from "./levels";
 import { hsStrings } from "./strings";
-import { useVelvet, velvetCss } from "../shared/velvet/Velvet";
+import { useVelvet, velvetCss, VelvetQuit } from "../shared/velvet/Velvet";
+import { PairStart } from "../shared/velvet/PairStart";
+import { gameName } from "@/lib/gameNames";
 import s from "./heartstring.module.css";
 
 /**
@@ -536,8 +538,16 @@ export function Heartstring({ locale }: { locale: Locale }) {
 
   const worldNames = [x.worldName, ...x.worlds2];
   const worldOpen = (w: number) => unlocked(w * PER_WORLD);
+  // the next level to play: the first open one not yet finished (the start card's Same device plays it)
+  const nextLevel = Math.max(0, LEVELS.findIndex((l, i) => unlocked(i) && best[l.id] === undefined));
   const levelsScreen = (
     <div className={s.levels} data-world={world}>
+      {screen === "play" && mode !== "online" && <VelvetQuit locale={locale} onClick={() => setScreen("levels")} />}
+      {screen === "levels" && mode !== "online" && onlineMode(table, embedded, "online", o.online).length > 0 && (
+        <div className={s.pairRow}>
+          <PairStart locale={locale} table={table} name={gameName("heartstring", locale)} options={{ level: String(nextLevel < 12 ? nextLevel + 1 : nextLevel >= 36 ? 37 : nextLevel >= 24 ? 25 : 13) }} onSame={() => start(nextLevel)} onJoined={() => toMode("online")} />
+        </div>
+      )}
       <div className={s.worldTabs} role="tablist" aria-label={x.levels}>
         {worldNames.map((nm, w) => (
           <button

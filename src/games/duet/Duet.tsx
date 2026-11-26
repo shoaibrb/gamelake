@@ -14,6 +14,8 @@ import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
 import { useVelvet, velvetCss, velvetTrackOf } from "../shared/velvet/Velvet";
+import { PairStart } from "../shared/velvet/PairStart";
+import { gameName } from "@/lib/gameNames";
 import { playSong, songTime, type Band } from "./audio";
 import { accuracy, grade, newPlay, press, remote, starsOf, tick, type Grade, type Judge, type Play, type Stats } from "./engine";
 import { BANDS, BLUE, drawBand, drawBandThumb, drawHighways, drawStage, GOLD, layout, PINK, setWords, STAGE_AT, type BandId, type Fx } from "./draw";
@@ -493,6 +495,11 @@ export function Duet({ locale }: { locale: Locale }) {
   /* ---------------- before a song: the setlist ---------------- */
   const songsScreen = (
     <div className={s.songs}>
+      {mode !== "online" && onlineMode(table, embedded, "online", o.online).length > 0 && open(songIdx) && (
+        <div className={s.pairRow}>
+          <PairStart locale={locale} table={table} name={gameName("duet", locale)} options={{ song: String(songIdx + 1), diff }} onSame={() => begin(songIdx, diff)} onJoined={() => toMode("online")} />
+        </div>
+      )}
       <section className={s.hero} style={{ ["--sc" as string]: sp.col } as CSSProperties}>
         <div className={s.cover} aria-hidden="true">
           <span className={s.disc} />
@@ -575,9 +582,11 @@ export function Duet({ locale }: { locale: Locale }) {
               </div>
             ))}
           </div>
-          <button type="button" className={s.go} disabled={!open(songIdx)} onClick={() => begin(songIdx, diff)}>
-            <span aria-hidden="true">▶</span> {x.playTogether}
-          </button>
+          {!(mode !== "online" && onlineMode(table, embedded, "online", o.online).length > 0 && open(songIdx)) && (
+            <button type="button" className={s.go} disabled={!open(songIdx)} onClick={() => begin(songIdx, diff)}>
+              <span aria-hidden="true">▶</span> {x.playTogether}
+            </button>
+          )}
         </div>
       </section>
       <section className={s.list} aria-label={x.setlist}>

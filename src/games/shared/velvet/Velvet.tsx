@@ -23,19 +23,19 @@ export { v as velvetCss };
 /** Self-hosted (public/fonts): no requests to Google. */
 const FONTS = "/fonts/velvet.css";
 
-const T: Record<Locale, { kicker: string; how: string; together: string; alone: string; aloneSub: string }> = {
-  en: { kicker: "A game for two", how: "How it goes", together: "Played together", alone: "Partner not with you?", aloneSub: "Send them a link and play on two phones" },
-  es: { kicker: "Un juego para dos", how: "Cómo se juega", together: "Jugado en pareja", alone: "¿Tu pareja no está contigo?", aloneSub: "Envíale un enlace y jugad en dos móviles" },
-  pt: { kicker: "Um jogo a dois", how: "Como funciona", together: "Jogado a dois", alone: "Seu par não está com você?", aloneSub: "Mande um link e joguem em dois celulares" },
-  tr: { kicker: "İki kişilik bir oyun", how: "Nasıl oynanır", together: "Birlikte oynandı", alone: "Partnerin yanında değil mi?", aloneSub: "Ona bir bağlantı gönder, iki telefonda oynayın" },
-  fr: { kicker: "Un jeu à deux", how: "Comment ça se joue", together: "Joué à deux", alone: "Ton partenaire n'est pas avec toi ?", aloneSub: "Envoie-lui un lien et jouez sur deux téléphones" },
-  de: { kicker: "Ein Spiel zu zweit", how: "So geht's", together: "Zusammen gespielt", alone: "Dein Schatz ist nicht bei dir?", aloneSub: "Schick einen Link und spielt auf zwei Handys" },
-  pl: { kicker: "Gra dla dwojga", how: "Jak grać", together: "Zagrane razem", alone: "Nie ma przy tobie partnera?", aloneSub: "Wyślij link i grajcie na dwóch telefonach" },
-  it: { kicker: "Un gioco per due", how: "Come si gioca", together: "Giocato insieme", alone: "Il tuo partner non è con te?", aloneSub: "Mandagli un link e giocate su due telefoni" },
-  nl: { kicker: "Een spel voor twee", how: "Zo gaat het", together: "Samen gespeeld", alone: "Is je partner niet bij je?", aloneSub: "Stuur een link en speel op twee telefoons" },
-  sv: { kicker: "Ett spel för två", how: "Så går det till", together: "Spelat tillsammans", alone: "Är din partner inte med dig?", aloneSub: "Skicka en länk och spela på två mobiler" },
-  ja: { kicker: "ふたりで遊ぶゲーム", how: "遊び方", together: "いっしょに遊んだ", alone: "相手がそばにいない?", aloneSub: "リンクを送って、2台のスマホで遊べます" },
-  ko: { kicker: "둘이 하는 게임", how: "진행 방법", together: "함께 플레이", alone: "상대가 옆에 없나요?", aloneSub: "링크를 보내고 휴대폰 두 대로 함께해요" },
+const T: Record<Locale, { kicker: string; how: string; together: string; alone: string; aloneSub: string; quit: string }> = {
+  en: { kicker: "A game for two", how: "How it goes", together: "Played together", alone: "Partner not with you?", aloneSub: "Send them a link and play on two phones", quit: "Back to the start" },
+  es: { kicker: "Un juego para dos", how: "Cómo se juega", together: "Jugado en pareja", alone: "¿Tu pareja no está contigo?", aloneSub: "Envíale un enlace y jugad en dos móviles", quit: "Volver al inicio" },
+  pt: { kicker: "Um jogo a dois", how: "Como funciona", together: "Jogado a dois", alone: "Seu par não está com você?", aloneSub: "Mande um link e joguem em dois celulares", quit: "Voltar ao início" },
+  tr: { kicker: "İki kişilik bir oyun", how: "Nasıl oynanır", together: "Birlikte oynandı", alone: "Partnerin yanında değil mi?", aloneSub: "Ona bir bağlantı gönder, iki telefonda oynayın", quit: "Başa dön" },
+  fr: { kicker: "Un jeu à deux", how: "Comment ça se joue", together: "Joué à deux", alone: "Ton partenaire n'est pas avec toi ?", aloneSub: "Envoie-lui un lien et jouez sur deux téléphones", quit: "Retour au début" },
+  de: { kicker: "Ein Spiel zu zweit", how: "So geht's", together: "Zusammen gespielt", alone: "Dein Schatz ist nicht bei dir?", aloneSub: "Schick einen Link und spielt auf zwei Handys", quit: "Zurück zum Start" },
+  pl: { kicker: "Gra dla dwojga", how: "Jak grać", together: "Zagrane razem", alone: "Nie ma przy tobie partnera?", aloneSub: "Wyślij link i grajcie na dwóch telefonach", quit: "Wróć na start" },
+  it: { kicker: "Un gioco per due", how: "Come si gioca", together: "Giocato insieme", alone: "Il tuo partner non è con te?", aloneSub: "Mandagli un link e giocate su due telefoni", quit: "Torna all'inizio" },
+  nl: { kicker: "Een spel voor twee", how: "Zo gaat het", together: "Samen gespeeld", alone: "Is je partner niet bij je?", aloneSub: "Stuur een link en speel op twee telefoons", quit: "Terug naar het begin" },
+  sv: { kicker: "Ett spel för två", how: "Så går det till", together: "Spelat tillsammans", alone: "Är din partner inte med dig?", aloneSub: "Skicka en länk och spela på två mobiler", quit: "Tillbaka till start" },
+  ja: { kicker: "ふたりで遊ぶゲーム", how: "遊び方", together: "いっしょに遊んだ", alone: "相手がそばにいない?", aloneSub: "リンクを送って、2台のスマホで遊べます", quit: "最初に戻る" },
+  ko: { kicker: "둘이 하는 게임", how: "진행 방법", together: "함께 플레이", alone: "상대가 옆에 없나요?", aloneSub: "링크를 보내고 휴대폰 두 대로 함께해요", quit: "처음으로" },
 };
 
 const tracks = new Map<string, MusicTrack>();
@@ -166,10 +166,13 @@ export function VelvetTitle({
   onClose,
   pair,
   side,
+  quit,
 }: {
   locale: Locale;
   /** One more way in, drawn like "Partner not with you?" under the title (This or That: today's Daily 5, and back to the packs). */
   side?: { title: string; sub?: string; onClick: () => void; icon: "sun" | "back" };
+  /** Menu laid this card over a game in progress: leave that game and go back to the start card (both ways to play). */
+  quit?: () => void;
   /** The card was opened from Menu over a game in progress: a ✕ (and Escape) back to it. */
   onClose?: () => void;
   title: string;
@@ -215,8 +218,9 @@ export function VelvetTitle({
       </span>
     </button>
   ) : null;
+  if (quit) side = { title: t.quit, onClick: quit, icon: "back" };
   const sideBtn = side ? (
-    <button type="button" className={v.alone} onClick={() => { unlock(); side.onClick(); }}>
+    <button type="button" className={v.alone} onClick={() => { unlock(); side.onClick(); }} data-v-leave>
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d={side.icon === "sun" ? "M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" : "M15 18l-6-6 6-6"} />
       </svg>
@@ -388,5 +392,19 @@ export function NoteJar({ left, total = 21, label }: { left: number; total?: num
       <path d="M150 62 q14 6 10 20 M150 62 q-4 16 8 22" stroke="#c46a7a" strokeWidth="3" fill="none" />
       <path d="M44 110 V280" stroke="rgba(255,255,255,.55)" strokeWidth="6" strokeLinecap="round" />
     </svg>
+  );
+}
+
+/** "Back to the start" for games with their own start card (Compatibility): Menu laid it over a game in progress. */
+export function VelvetQuit({ locale, onClick }: { locale: Locale; onClick: () => void }) {
+  return (
+    <button type="button" className={v.alone} onClick={() => { unlock(); onClick(); }} data-v-leave>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M15 18l-6-6 6-6" />
+      </svg>
+      <span>
+        <b>{T[locale].quit}</b>
+      </span>
+    </button>
   );
 }

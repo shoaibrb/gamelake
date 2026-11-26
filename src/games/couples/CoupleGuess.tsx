@@ -402,7 +402,7 @@ export function CoupleGuess({ locale, meta, items }: { locale: Locale; meta: Dec
   // the title card, also laid over a round in progress by Menu (VelvetFrame's peek)
   const packs = [...meta.packs.map((p) => ({ id: p.id, name: p.name[locale], eg: p.eg[locale] })), { id: "mix", name: t.mixName, eg: t.allName }];
   const titleCard = (
-    <VelvetTitle locale={locale} title={meta.name[locale]} tagline={meta.intro[locale]} steps={meta.quickstart[locale]} play={{ label: t.start, onClick: start }} alone={modes.some((m) => m.id === "online") ? () => { setPlayLink({ kind: "invite" }); toMode("online"); } : undefined}>
+    <VelvetTitle locale={locale} title={meta.name[locale]} tagline={meta.intro[locale]} steps={meta.quickstart[locale]} play={{ label: t.start, onClick: start }} quit={g ? () => toMode("same") : undefined} pair={!g && modes.some((m) => m.id === "online") ? { table, name: meta.name[locale], options: { pack, ...(meta.rounds.length > 1 ? { rounds: String(count) } : {}) }, summary: [meta.packs.length > 1 ? packs.find((p) => p.id === pack)?.name : null, meta.rounds.length > 1 ? t.rounds(count).split(" · ")[0] : null].filter(Boolean).join(" · ") || undefined, onSame: start, onJoined: () => toMode("online") } : undefined}>
       {meta.packs.length > 1 && (
         <VGroup label={t.packTitle}>
           {packs.map((p) => (

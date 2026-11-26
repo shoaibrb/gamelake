@@ -3639,6 +3639,14 @@ its link is copied or shared (`noteInvite`; no gaveup before that). Never pass `
 card over it). Done: This or That. Couples games' online card says partner, and Create table = Start (`partnerWords`,
 `onlineWords(locale, game)`, `isPartnerGame` in src/lib/partnerGames.ts; Two Truths and Escape Room stay friend games).
 Test `/home/claude/tests/pair/play.py` (host on a computer, partner on a phone opening /t/<code>: both land in the round).
+Rolled out to every couples game with an online mode (26 Nov 2026): the decks (CoupleTalk/Guess via VelvetTitle `pair`), Compatibility,
+Love Tester, Mind Dial and Two Truths (own start cards: `<PairStart>` right under the intro; Mind Dial and Two Truths pass `group={8}`: the
+host sees "{n} at the table" and starts with `table.start(false)`), Draw Together (its start card now sits inside the frame's body,
+not the stage overlay, which slid under the bar), Heartstring/Seesaw (above the world tabs; Same device plays the next level) and Duet
+(top of the setlist). The bar shows no mode picker any more (VelvetFrame names only an online round). Menu over a round has "Back to
+the start" (VelvetTitle `quit`, or `<VelvetQuit>` on own cards) and the Menu layer has 18 px margins. A waiting table is swapped for a fresh
+one after 50 min (`REMAKE_MS`; tables close an hour after they're made). Phones: the card is compact (no kicker, step list or section
+label; 18 px root padding). Tests: /tmp-free `pairnet.py` (host desktop + partner phone per game) and `quit.py` (Menu → Back to the start).
 No mode picker in the bar once the start card holds every way to play (Shoaib, 26 Nov 2026): `velvet.modeLabel` (string or null) replaces
 the picker; This or That's Daily 5 is a link on its start card (VelvetTitle `side`, sun icon) and the Daily card has "Pick a pack instead".
 Couples covers (26 Nov 2026, Shoaib approved the "Cover direction" page): every couples game's cover is drawn in its own Velvet colours by

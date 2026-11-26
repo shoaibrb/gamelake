@@ -18,7 +18,8 @@ import { loadSeen, saveSeen } from "./seen";
 import { coupleStrings } from "./strings";
 import { matchStrings } from "./matchStrings";
 import type { DeckMeta, Item } from "./types";
-import { useVelvet, velvetCss } from "../shared/velvet/Velvet";
+import { useVelvet, velvetCss, VelvetQuit } from "../shared/velvet/Velvet";
+import { PairStart } from "../shared/velvet/PairStart";
 import m from "./match.module.css";
 
 /**
@@ -488,6 +489,9 @@ export function CoupleMatch({ locale, meta, items }: { locale: Locale; meta: Dec
         <span className={m.kick}>{meta.packs.map((p) => p.name[locale]).join(" · ")}</span>
         <h2 className={m.setupTitle}>{meta.name[locale]}</h2>
         <p className={m.muted}>{meta.intro[locale]}</p>
+        {!g && modes.some((md) => md.id === "online") && (
+          <PairStart locale={locale} table={table} name={meta.name[locale]} options={{ pack, ...(meta.rounds.length > 1 ? { rounds: String(count) } : {}) }} onSame={start} onJoined={() => toMode("online")} />
+        )}
         <span className={m.group}>{x.names}</span>
         <div className={m.names}>
           {[0, 1].map((k) => (
@@ -527,9 +531,12 @@ export function CoupleMatch({ locale, meta, items }: { locale: Locale; meta: Dec
             </button>
           ))}
         </div>
-        <button type="button" className={m.go} onClick={start} data-v-leave>
-          {t.start}
-        </button>
+        {!(!g && modes.some((m) => m.id === "online")) && (
+          <button type="button" className={m.go} onClick={start} data-v-leave>
+            {t.start}
+          </button>
+        )}
+        {g && <VelvetQuit locale={locale} onClick={() => toMode("same")} />}
       </div>
     </div>
   );

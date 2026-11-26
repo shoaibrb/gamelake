@@ -689,3 +689,13 @@
     max-height: calc(100svh - 70px);
   }
 }
+
+/* both ways to play over the level list (PairStart): the same paper card as the other couples games */
+.pairRow {
+  margin: 2px 0 16px;
+  padding: 14px;
+  border-radius: 18px;
+  background: var(--v-panel, rgba(0, 0, 0, 0.25));
+  color: var(--v-panel-ink, inherit);
+  container-type: inline-size;
+}

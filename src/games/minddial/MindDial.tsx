@@ -15,7 +15,9 @@ import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
 import { CARDS } from "./cards";
 import { bandOf, CLUE_MAX, deal, GAME_LENGTHS, giverOf, MAX_POINTS, pointsFor, ZONES, type Deal } from "./engine";
 import { mdStrings } from "./strings";
-import { useVelvet, velvetCss } from "../shared/velvet/Velvet";
+import { useVelvet, velvetCss, VelvetQuit } from "../shared/velvet/Velvet";
+import { gameName } from "@/lib/gameNames";
+import { PairStart } from "../shared/velvet/PairStart";
 import d from "./minddial.module.css";
 
 /**
@@ -390,6 +392,9 @@ export function MindDial({ locale }: { locale: Locale }) {
       <div className={d.setupText}>
         <h2 className={d.title}>{x.setupTitle}</h2>
         <p className={d.muted}>{x.setupBody}</p>
+        {!g && modes.some((m) => m.id === "online") && (
+          <PairStart locale={locale} table={table} name={gameName("minddial", locale)} options={{ cards: String(len) }} onSame={start} onJoined={() => toMode("online")} group={8} />
+        )}
         <span className={d.group}>{x.players}</span>
         <div className={d.names}>
           {names.map((nm, k) => (
@@ -423,9 +428,12 @@ export function MindDial({ locale }: { locale: Locale }) {
             </button>
           ))}
         </div>
-        <button type="button" className={d.go} onClick={start} data-v-leave>
-          {x.start}
-        </button>
+        {!(!g && modes.some((m) => m.id === "online")) && (
+          <button type="button" className={d.go} onClick={start} data-v-leave>
+            {x.start}
+          </button>
+        )}
+        {g && <VelvetQuit locale={locale} onClick={() => toMode("same")} />}
       </div>
       <div className={d.setupDial}>
         {endsBar(1)}

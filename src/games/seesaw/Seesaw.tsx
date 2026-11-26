@@ -18,7 +18,9 @@ import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
 import { BLUE, drawBack, drawCharacter, drawLevel, drawSky, drawThumb, makeView, PAIRS, PINK, type Fx, type Pair } from "./draw";
 import { ALL_LEVELS } from "./levels";
 import { HINT_OF, seesawStrings } from "./strings";
-import { useVelvet, velvetCss } from "../shared/velvet/Velvet";
+import { useVelvet, velvetCss, VelvetQuit } from "../shared/velvet/Velvet";
+import { PairStart } from "../shared/velvet/PairStart";
+import { gameName } from "@/lib/gameNames";
 import s from "./seesaw.module.css";
 
 /**
@@ -505,8 +507,16 @@ export function Seesaw({ locale }: { locale: Locale }) {
   };
 
   const worldOpen = (w: number) => unlocked(w * PER_WORLD);
+  // the next level to play: the first open one not yet finished (the start card's Same device plays it)
+  const nextLevel = Math.max(0, LEVELS.findIndex((l, i) => unlocked(i) && best[l.id] === undefined));
   const levelsScreen = (
     <div className={s.levels} data-world={world}>
+      {screen === "play" && mode !== "online" && <VelvetQuit locale={locale} onClick={() => setScreen("levels")} />}
+      {screen === "levels" && mode !== "online" && onlineMode(table, embedded, "online", o.online).length > 0 && (
+        <div className={s.pairRow}>
+          <PairStart locale={locale} table={table} name={gameName("seesaw", locale)} options={{ world: String(world + 1) }} onSame={() => start(nextLevel)} onJoined={() => toMode("online")} />
+        </div>
+      )}
       <div className={s.worldTabs} role="tablist" aria-label={x.levels}>
         {x.worlds.map((nm, w) => (
           <button key={nm} type="button" role="tab" aria-selected={world === w} className={s.worldTab} data-w={w} disabled={!worldOpen(w)} title={worldOpen(w) ? undefined : x.locked} onClick={() => setWorld(w)}>

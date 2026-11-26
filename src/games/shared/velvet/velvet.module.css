@@ -101,7 +101,7 @@
   min-height: clamp(560px, calc(100svh - 230px), 860px);
   display: flex;
   flex-direction: column;
-  padding: clamp(14px, 2.6cqi, 30px);
+  padding: clamp(18px, 2.6cqi, 30px);
   border-radius: inherit;
   overflow: hidden;
   color: var(--v-ink);
@@ -1141,5 +1141,51 @@
 @container (min-width: 760px) {
   .title:has(.menu[data-pair]) {
     grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+  }
+}
+
+/* phones: the start card with both ways to play fits one screen (Shoaib, 26 Nov 2026: "stretches far under"): a shorter hero, no
+   section label or step list, the code, its copy and the invite in two rows */
+@container (max-width: 560px) {
+  .title:has(.menu[data-pair]) {
+    align-content: start;
+    gap: 14px;
+  }
+  .title:has(.menu[data-pair]) .hero {
+    gap: 8px;
+  }
+  .title:has(.menu[data-pair]) .kicker,
+  .menu[data-pair] .stepsNarrow,
+  .menu[data-pair] .groupLabel,
+  .menu[data-pair] .pairTwo .pairSub {
+    display: none;
+  }
+  .title:has(.menu[data-pair]) .name {
+    font-size: clamp(32px, 10cqi, 44px);
+  }
+  .title:has(.menu[data-pair]) .tagline {
+    -webkit-line-clamp: 2;
+    font-size: 14px;
+  }
+  .title:has(.menu[data-pair]) .alone {
+    padding: 6px 12px 6px 8px;
+  }
+  .menu[data-pair] {
+    gap: 10px;
+    padding: 14px;
+    transform: none;
+  }
+  .a_film .menu[data-pair] {
+    padding-top: 20px;
+  }
+  .menu[data-pair] .pairTile {
+    padding: 12px;
+    gap: 8px;
+  }
+  .menu[data-pair] .pairCode span {
+    font-size: 1.25rem;
+  }
+  .menu[data-pair] .pairTile .go {
+    min-height: 44px;
   }
 }

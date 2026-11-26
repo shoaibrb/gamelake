@@ -12,7 +12,9 @@ import { EmoteBubble, OnlineBar, OnlineOverlay } from "../shared/Online";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
-import { useVelvet, velvetCss } from "../shared/velvet/Velvet";
+import { useVelvet, velvetCss, VelvetQuit } from "../shared/velvet/Velvet";
+import { gameName } from "@/lib/gameNames";
+import { PairStart } from "../shared/velvet/PairStart";
 import { awards, LINE_MAX, PACKS, scoreTale, TELLS, type Line, type Pack, type Tale } from "./engine";
 import { ttStrings } from "./strings";
 import t from "./twotruths.module.css";
@@ -548,6 +550,11 @@ export function TwoTruths({ locale }: { locale: Locale }) {
         <h2 className={t.h1}>{x.title}</h2>
         <p className={t.lead}>{x.tagline}</p>
       </div>
+      {!g && modes.some((m) => m.id === "online") && (
+        <div className={t.pairBox}>
+          <PairStart locale={locale} table={table} name={gameName("twotruths", locale)} options={{ pack, tells: String(laps) }} onSame={start} onJoined={() => toMode("online")} group={8} />
+        </div>
+      )}
       <Meter wild seed={3} labels={x.meter} />
       <div className={t.group}>
         <span className={t.groupName}>{x.players}</span>
@@ -592,10 +599,13 @@ export function TwoTruths({ locale }: { locale: Locale }) {
       </div>
       <div className={t.foot}>
         <p className={t.note}>{x.about(Math.max(3, Math.round(total * 1.5)))}</p>
-        <button type="button" className={t.go} onClick={start} data-v-leave>
-          {x.start}
-        </button>
+        {!g && modes.some((m) => m.id === "online") ? null : (
+          <button type="button" className={t.go} onClick={start} data-v-leave>
+            {x.start}
+          </button>
+        )}
       </div>
+      {g && <VelvetQuit locale={locale} onClick={() => toMode("same")} />}
     </div>
   );
 

@@ -32,20 +32,6 @@ export type VelvetFrameSpec = {
   modeLabel?: string | null;
 };
 
-const MODE: Record<Locale, string> = {
-  en: "Mode",
-  es: "Modo",
-  pt: "Modo",
-  tr: "Mod",
-  fr: "Mode",
-  de: "Modus",
-  pl: "Tryb",
-  it: "Modalità",
-  nl: "Modus",
-  sv: "Läge",
-  ja: "モード",
-  ko: "모드",
-};
 
 const isOnline = (id: string) => id === "online" || id === "race";
 
@@ -108,21 +94,12 @@ export function VelvetFrame({
         )}
         <div className={f.titles}>
           <span className={f.title}>{gameName(gameId, locale)}</span>
-          {spec.modeLabel !== undefined ? (
-            spec.modeLabel && <span className={`${f.mode} ${f.modeOne}`}>{spec.modeLabel}</span>
-          ) : modes.length > 1 ? (
-            <span className={f.modeWrap}>
-              <select className={f.mode} value={mode} onChange={(e) => onMode(e.target.value)} aria-label={MODE[locale]}>
-                {modes.map((m) => (
-                  <option key={m.id} value={m.id}>
-                    {m.label}
-                  </option>
-                ))}
-              </select>
-            </span>
-          ) : (
-            label && <span className={`${f.mode} ${f.modeOne}`}>{label}</span>
-          )}
+          {/* every couples game's start card holds the ways to play (PairStart), so the bar only names an online round
+              (Shoaib, 26 Nov 2026: the picker in the bar was redundant); a game may name its own mode (`modeLabel`) */}
+          {(() => {
+            const shown = spec.modeLabel !== undefined ? spec.modeLabel : isOnline(mode) ? label : null;
+            return shown ? <span className={`${f.mode} ${f.modeOne}`}>{shown}</span> : null;
+          })()}
         </div>
         {stats && <div className={f.stats}>{stats}</div>}
         <div className={f.tools}>

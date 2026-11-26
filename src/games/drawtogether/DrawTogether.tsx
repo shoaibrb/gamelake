@@ -1,6 +1,5 @@
 "use client";
 
-import { setPlayLink } from "../shared/playLink";
 import { useCallback, useEffect, useRef, useState, type PointerEvent as RPointerEvent } from "react";
 import type { Locale } from "@/lib/i18n";
 import { GameShell, type EndCard } from "../shared/GameShell";
@@ -1166,7 +1165,14 @@ export function DrawTogether({ locale }: { locale: Locale }) {
       teach={online || intro ? null : { onClick: teach }}
       together
       overlay={
-        intro && !online ? (
+        online && !end ? (
+          <OnlineOverlay table={table} locale={locale} game="drawtogether" intro={t.onlineIntro} look={velvetCss.online} />
+        ) : undefined
+      }
+      below={online ? <OnlineBar table={table} locale={locale} colors={["#C8F53B", "#FFB8C9"]} showTurn={false} coop /> : undefined}
+    >
+      {/* the start card sits inside the frame's body (as an overlay of the whole stage it slid under the bar) */}
+      {intro && !online && (
           <div className={velvetCss.cover}>
             <VelvetRoot theme={vel.theme}>
               <VelvetTitle
@@ -1174,7 +1180,23 @@ export function DrawTogether({ locale }: { locale: Locale }) {
                 onClose={introBack ? () => setIntro(false) : undefined}
                 title={DRAW_TITLE[locale].name}
                 steps={VSTEPS.drawtogether[locale]}
-                alone={modes.some((m) => m.id === "online") ? () => { setPlayLink({ kind: "invite" }); toMode("online"); } : undefined}
+                quit={introBack ? () => setIntroBack(false) : undefined}
+                pair={
+                  !introBack && modes.some((m) => m.id === "online")
+                    ? {
+                        table,
+                        name: DRAW_TITLE[locale].name,
+                        onSame: () => {
+                          vel.sfx.pick();
+                          setIntro(false);
+                        },
+                        onJoined: () => {
+                          toMode("online");
+                          setIntro(false);
+                        },
+                      }
+                    : undefined
+                }
                 play={{
                   label: DRAW_TITLE[locale].go,
                   onClick: () => {
@@ -1186,12 +1208,7 @@ export function DrawTogether({ locale }: { locale: Locale }) {
               />
             </VelvetRoot>
           </div>
-        ) : online && !end ? (
-          <OnlineOverlay table={table} locale={locale} game="drawtogether" intro={t.onlineIntro} look={velvetCss.online} />
-        ) : undefined
-      }
-      below={online ? <OnlineBar table={table} locale={locale} colors={["#C8F53B", "#FFB8C9"]} showTurn={false} coop /> : undefined}
-    >
+      )}
       <div ref={wrapRef} className={s.wrap} data-pver={pver}>
         <div className={`${s.layout} ${side ? s.sideLayout : ""}`}>
           {side && (

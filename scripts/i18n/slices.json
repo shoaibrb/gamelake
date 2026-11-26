@@ -351,9 +351,6 @@
   "src/games/shared/velvet/Velvet.tsx": [
    "T"
   ],
-  "src/games/shared/velvet/VelvetFrame.tsx": [
-   "MODE"
-  ],
   "src/games/shared/velvet/steps.ts": [
    "DRAW_TITLE"
   ],

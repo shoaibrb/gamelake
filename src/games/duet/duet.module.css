@@ -1205,3 +1205,13 @@
     animation: none;
   }
 }
+
+/* both ways to play at the top of the setlist (PairStart) */
+.pairRow {
+  grid-column: 1 / -1;
+  padding: 14px;
+  border-radius: 18px;
+  background: var(--v-panel, rgba(0, 0, 0, 0.25));
+  color: var(--v-panel-ink, inherit);
+  container-type: inline-size;
+}

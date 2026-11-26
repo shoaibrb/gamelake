@@ -457,6 +457,7 @@ export function ThisOrThat({ locale }: { locale: Locale }) {
         steps={VSTEPS.thisorthat[locale]}
         play={{ label: t.start, onClick: () => start("daily") }}
         side={{ title: t.packsBack, onClick: () => toMode("same"), icon: "back" }}
+        quit={g ? () => toMode("same") : undefined}
       />
     ) : (
       <VelvetTitle
@@ -479,6 +480,7 @@ export function ThisOrThat({ locale }: { locale: Locale }) {
             : undefined
         }
         side={!g ? { title: t.dailyTitle(dailyNumber()), sub: dailyDone ? t.dailyPlayed : t.dailySub, onClick: () => toMode("daily"), icon: "sun" } : undefined}
+        quit={g ? () => toMode("same") : undefined}
       >
         <VGroup label={t.packTitle}>
           {(["everyday", "date", "travel", "food", "dreams", "mix"] as PackChoice[]).map((p) => (
