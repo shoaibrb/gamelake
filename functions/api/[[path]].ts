@@ -22,6 +22,8 @@ import { SOCIAL_MIGRATIONS, SOCIAL_SCHEMA, deleteSocialRows, nextNote, socialRou
 import { INSIGHTS_MIGRATIONS, INSIGHTS_SCHEMA, countFiltered, countryInsights, countryList, gameInsights, groups, insights, invitesByGame, people, person, recordVisit, sourceList } from "../../server/insights";
 import { HEALTH_SCHEMA, healthRoutes, readSwitches, recordError } from "../../server/health";
 import { chatAppeal, moderationRoutes } from "../../server/moderation";
+import { ACCOUNT_SCHEMA, accountRoutes } from "../../server/account";
+import { ensureChat } from "../../server/chat";
 import { mailRoutes } from "../../server/mail";
 import { NOTICE_SCHEMA, liveNotices, noticeRoutes } from "../../server/notices";
 import { cleanAds, parseAds, publicAds, type AdSettings } from "../../src/lib/adSettings";
@@ -231,6 +233,7 @@ const DEV_SCHEMA = [
   `CREATE INDEX IF NOT EXISTS admin_log_user ON admin_log(user_id, at)`,
   ...VISITOR_SCHEMA,
   ...ANALYTICS_SCHEMA,
+  ...ACCOUNT_SCHEMA,
 ];
 const SUBMISSION_CATEGORIES = new Set(["puzzle", "word", "board", "cards", "arcade", "other"]);
 const SUBMISSION_STATUSES = new Set(["new", "reviewing", "accepted", "declined"]);
@@ -1318,7 +1321,7 @@ async function handle(ctx: EventContext<Env, string, unknown>, db: D1Database, u
         {
           // `staff` (only ever sent to the person themself) puts the Admin button on their Me page
           // `age` (0 not asked, 1 = 13+, 2 = under 13): only to the person themself, for the chat and Friends age check
-          user: { ...publicUser(user), age: row?.age ?? 0, ...(team ? { staff: team.role } : {}) },
+          user: { ...publicUser(user), age: row?.age === 3 ? 0 : (row?.age ?? 0), ...(row?.age === 3 ? { ageAsk: 1 } : {}), ...(team ? { staff: team.role } : {}) },
           profile: row?.profile ? JSON.parse(row.profile) : null,
           profileAt: row?.profile_at ?? null,
           wall: !!row?.wall,
@@ -1691,6 +1694,10 @@ async function admin(db: D1Database, path: string, method: string, url: URL, req
   }
 
   // ---- moderation: chat reports, stopped lines, mutes, appeals (server/moderation.ts) ----
+  if (path.startsWith("players/")) {
+    const r = await accountRoutes(db, path, method, url, req, me.username ?? me.id, staff.perms);
+    if (r) return r;
+  }
   if (path === "moderation" || path.startsWith("moderation/")) return await moderationRoutes(db, path, method, url, req, me.username ?? me.id);
 
   // ---- notifications: the bell on Me and the floating card (server/notices.ts) ----
@@ -1758,6 +1765,17 @@ async function admin(db: D1Database, path: string, method: string, url: URL, req
     if (filter === "guests") where += ` AND u.username IS NULL AND NOT ${noPlays}`;
     if (filter === "empty") where += ` AND u.username IS NULL AND ${noPlays}`;
     if (filter === "banned") where += " AND u.banned = 1";
+    // the team flagged them for a look (latest flag/unflag is a flag) / an age sign since the team last decided (server/account.ts)
+    if (filter === "flagged")
+      where += ` AND (SELECT kind FROM account_reviews r WHERE r.uid = u.id AND r.kind IN ('flag', 'unflag') ORDER BY r.at DESC, r.id DESC LIMIT 1) = 'flag'`;
+    if (filter === "agesigns") {
+      await ensureChat(db);
+      where += ` AND u.id IN (SELECT uid FROM chat_log WHERE flag = 'age' AND at >= ? UNION SELECT uid FROM chat_reports WHERE reason = 'young' AND at >= ?)
+        AND NOT EXISTS (SELECT 1 FROM account_reviews r WHERE r.uid = u.id AND r.kind IN ('young', 'ask', 'clear')
+          AND r.at >= COALESCE((SELECT MAX(at) FROM chat_log c WHERE c.uid = u.id AND c.flag = 'age'), 0)
+          AND r.at >= COALESCE((SELECT MAX(at) FROM chat_reports c WHERE c.uid = u.id AND c.reason = 'young'), 0))`;
+      args.push(now() - 365 * 86400, now() - 365 * 86400);
+    }
     const rows = await db
       .prepare(
         `SELECT u.id, u.name, u.username, u.level, u.hat, u.banned, u.country, u.created_at, u.seen_at,

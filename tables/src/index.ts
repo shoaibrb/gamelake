@@ -36,6 +36,7 @@ import type { Locale } from "../../src/lib/i18n";
 import { indexNow } from "../../server/indexnow";
 import { cleanPages } from "../../server/pagesClean";
 import { refreshHomeAuto } from "../../server/insights";
+import { ageMention } from "../../server/ageMention";
 import { addAction, AUTO_FILTER, AUTO_NETWORK, AUTO_REPORTS, bannedNetwork, CHAT_MIN_GAMES, cleanChat, ensureChat, FOREVER_S, muteOf, noteNetwork, REPORT_REASONS } from "../../server/chat";
 import { checkChat } from "../../server/chatFilter";
 import { sendDueReminders } from "../../server/push";
@@ -975,7 +976,8 @@ export class Table extends DurableObject<Env> {
     // the age check (server/social.ts): chat only once the account confirmed 13 or older; under 13 never types
     const who = await db.prepare("SELECT age FROM users WHERE id = ?").bind(p.uid).first<{ age: number }>().catch(() => null);
     if (who?.age === 2) return (p.chat = { can: "young" });
-    if (!who?.age) return (p.chat = { can: "age" });
+    // 0 = never answered, 3 = the team asked to answer again (server/account.ts)
+    if (who?.age !== 1) return (p.chat = { can: "age" });
     if (p.chat?.can !== "ok") {
       const r = await db.prepare("SELECT COUNT(*) AS n FROM scores WHERE user_id = ? AND mode = 'online'").bind(p.uid).first<{ n: number }>();
       const games = r?.n ?? 0;
@@ -1040,9 +1042,11 @@ export class Table extends DurableObject<Env> {
     s.chat = [...(s.chat ?? []), item].slice(-CHAT_KEEP);
     this.notice({ t: "chat", m: item });
     // shown lines are logged after they go out (no wait for the table); a failed write is retried once and then reported
+    // a line where someone says they're under 13 is marked for the team (Admin › Players › Age signs); nothing else changes
+    const flag = ageMention(text) !== null ? "age" : "";
     const write = async (): Promise<void> => {
-      if (p.ih) await db.batch([log("", 1), noteNetwork(db, p.uid, p.ih, at)]);
-      else await log("", 1).run();
+      if (p.ih) await db.batch([log(flag, 1), noteNetwork(db, p.uid, p.ih, at)]);
+      else await log(flag, 1).run();
     };
     this.ctx.waitUntil(write().catch(() => write()).then(() => undefined, (e) => console.error("chat_log write failed", s.code, e)));
     await this.ctx.storage.put("s", s);

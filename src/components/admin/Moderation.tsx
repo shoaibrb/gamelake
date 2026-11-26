@@ -50,7 +50,7 @@ const short = (t: number) => {
   return new Date(t * 1000).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
 };
 const untilText = (u: number | null) => (!u ? "" : u - Date.now() / 1000 > FOREVER ? "until lifted" : `until ${stamp(u)}`);
-const REASON: Record<string, string> = { rude: "Rude or hateful", sexual: "Sexual", personal: "Personal info", spam: "Spam or ads", other: "Something else" };
+const REASON: Record<string, string> = { rude: "Rude or hateful", sexual: "Sexual", personal: "Personal info", young: "Seems under 13", spam: "Spam or ads", other: "Something else" };
 const FLAG: Record<string, string> = { words: "Swearing", insult: "Insult", rule: "Content rule", link: "Link", contact: "Contact app", number: "Phone number", personal: "Personal info" };
 const reasonText = (r: string) => (r === "auto:filter" ? "Filter: stopped lines" : r === "auto:reports" ? "Reports from 2 people (waiting for review)" : r === "auto:network" ? "New account on a banned player's network (waiting for review)" : r);
 const KIND: Record<string, string> = { auto: "Auto-mute", held: "Held for review", warn: "Warning", mute: "Mute", ban: "Chat ban", lift: "Lifted", dismiss: "Reports dismissed" };
@@ -318,7 +318,7 @@ function AppealRow({ a, onDone, onWho }: { a: Action; onDone: () => void; onWho:
 }
 
 /** One player: everything kept about their chat, the steps to take, and the case file to print. */
-function CaseFile({ uid, onClose }: { uid: string; onClose: () => void }) {
+export function CaseFile({ uid, onClose }: { uid: string; onClose: () => void }) {
   const canExport = useCanExport();
   const [c, setC] = useState<Case | null>(null);
   const [snap, setSnap] = useState<{ id: number; s: Snapshot | null } | null>(null);

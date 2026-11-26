@@ -55,7 +55,7 @@ export const CHAT_MIN_GAMES = 3;
 export const FOREVER_S = 100 * 365 * 86400;
 
 /** Reasons a player gives when reporting someone. */
-export const REPORT_REASONS = ["rude", "sexual", "personal", "spam", "other"] as const;
+export const REPORT_REASONS = ["rude", "sexual", "personal", "young", "spam", "other"] as const;
 export type ReportReason = (typeof REPORT_REASONS)[number];
 
 /** Reason codes the system writes (shown to the player in their own language); a moderator's own words are kept as written. */

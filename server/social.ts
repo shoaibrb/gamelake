@@ -3,7 +3,8 @@
  * "Friends" mockups, 26 Nov 2026).
  *
  * - Age: the first time someone opens Chat or Friends they confirm their birth year. Only a flag is kept (users.age:
- *   0 not asked, 1 = 13 or older, 2 = under 13), never the year. Once set it can't be changed by the player.
+ *   0 not asked, 1 = 13 or older, 2 = under 13, 3 = the team asked them to answer again), never the year. Once set it can't
+ *   be changed by the player; the team can set under 13 or ask again from Admin › Players (server/account.ts).
  * - Friends: requests need both people 13+, no block either way, and the other person's choice (users.prv.r:
  *   0 nobody, 1 people they've played with (default), 2 anyone). A request both ways = friends.
  * - played_with: written by the tables Worker when a round starts with two or more accounts at it (kept 90 days).
@@ -222,15 +223,16 @@ export async function socialRoutes(db: D1Database, path: string, method: string,
   if (!user.username) return fail(403, "needs_account");
   const b = method === "GET" ? {} : ((await req.json().catch(() => ({}))) as Record<string, unknown>);
   const me = await db.prepare("SELECT age, prv FROM users WHERE id = ?").bind(user.id).first<{ age: number; prv: string }>();
-  const age = me?.age ?? 0;
+  // 3 = the team asked this account to answer again (server/account.ts): it counts as not answered
+  const age = me?.age === 3 ? 0 : (me?.age ?? 0);
 
   // the age check: set once (a later answer never changes it)
   if (path === "social/age" && method === "POST") {
     const flag = b.flag === 1 || b.flag === 2 ? b.flag : ageFlag(Number(b.year));
     if (!flag) return fail(400, "bad_year");
-    if (age === 0) await db.prepare("UPDATE users SET age = ? WHERE id = ? AND age = 0").bind(flag, user.id).run();
+    if (age === 0) await db.prepare("UPDATE users SET age = ? WHERE id = ? AND age IN (0, 3)").bind(flag, user.id).run();
     const row = await db.prepare("SELECT age FROM users WHERE id = ?").bind(user.id).first<{ age: number }>();
-    return json({ age: row?.age ?? flag });
+    return json({ age: row?.age === 3 ? 0 : (row?.age ?? flag) });
   }
 
   if (path === "social/privacy" && method === "PATCH") {

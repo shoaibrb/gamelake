@@ -15,7 +15,7 @@ import { CHAT_MAX, metaOf, type ChatNote, type TableGame } from "./tableProtocol
 import type { TableApi } from "./useTable";
 import c from "./tableChat.module.css";
 
-const REASONS = ["rude", "sexual", "personal", "spam", "other"] as const;
+const REASONS = ["rude", "sexual", "personal", "young", "spam", "other"] as const;
 /** A mute this long is a ban (lifted only by a moderator). */
 const BAN_S = 50 * 365 * 86400;
 /** Games where talking is the game: on a wide screen their chat docks open beside the game, above Trending. */

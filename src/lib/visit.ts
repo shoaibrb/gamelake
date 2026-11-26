@@ -105,6 +105,8 @@ function send(final = false) {
     lp: landing,
     loc: locale,
     views,
+    // the device's time zone (minutes east of UTC), so the team sees play times in the player's own hours
+    tz: -new Date().getTimezoneOffset(),
     act: Math.round(active),
     plays: changed.map((p) => ({ seq: p.seq, g: p.g, m: p.m, op: p.op, st: p.st, r: p.r, ag: p.ag, act: Math.round(p.act), at: p.at, tp: p.tp, mn: p.mn })),
     acts: acts.splice(0, 50),

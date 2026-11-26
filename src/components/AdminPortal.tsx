@@ -22,6 +22,7 @@ import { HomePanel } from "./admin/Home";
 import { SupportPanel } from "./admin/Support";
 import { DrawerBack } from "./admin/DrawerBack";
 import { AccountTools, editScore } from "./admin/AccountTools";
+import { AccountPage } from "./admin/Account";
 import { AdminPerms, useCan, useCanExport } from "./admin/exportAccess";
 
 
@@ -224,6 +225,7 @@ export function AdminPortal() {
     );
 
   const go = (t: Tab, to = "") => {
+    setOpenPlayer(null);
     setTab(t);
     setSub(to);
     setMore(false);
@@ -268,6 +270,17 @@ export function AdminPortal() {
         <NoCount />
       </nav>
       <main className={s.adminMain}>
+        {openPlayer && (
+          <AccountPage
+            id={openPlayer}
+            onClose={() => setOpenPlayer(null)}
+            onOpen={setOpenPlayer}
+            tools={<PlayerTools id={openPlayer} onDeleted={() => setOpenPlayer(null)} />}
+            scores={<PlayerScores id={openPlayer} />}
+          />
+        )}
+        {/* the section stays mounted under an open account, so its search and filters are still there on the way back */}
+        <div style={{ display: openPlayer ? "none" : "contents" }}>
         {!sub && <header className={s.sectionHead}>
           <div>
             <h1>{TAB_INFO[tab][0]}</h1>
@@ -343,7 +356,7 @@ export function AdminPortal() {
         {tab === "home" && <HomePanel />}
         {tab === "team" && <TeamPanel />}
         {me && !me.perms.length && <p className={s.muted}>Your account has no admin sections yet. Ask an owner to give you access.</p>}
-        {openPlayer && <PlayerDrawer id={openPlayer} onClose={() => setOpenPlayer(null)} />}
+        </div>
       </main>
       <nav aria-label="Admin sections" className={s.tabBar}>
         {phoneTabs.map((t) => (
@@ -418,9 +431,9 @@ function Players({ onOpen }: { onOpen: (id: string) => void }) {
       <div className={s.toolbar}>
         <input type="search" placeholder="Search name, username or ID" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search players" />
         <div className={s.pills}>
-          {["all", "accounts", "guests", "empty", "banned"].map((f) => (
+          {["all", "accounts", "guests", "empty", "banned", "flagged", "agesigns"].map((f) => (
             <button key={f} type="button" aria-pressed={filter === f} onClick={() => setFilter(f)}>
-              {f === "empty" ? "Empty guests" : f[0].toUpperCase() + f.slice(1)}
+              {f === "empty" ? "Empty guests" : f === "agesigns" ? "Age signs" : f[0].toUpperCase() + f.slice(1)}
             </button>
           ))}
         </div>
@@ -428,6 +441,8 @@ function Players({ onOpen }: { onOpen: (id: string) => void }) {
       <p className={s.muted}>
         {data ? `${data.total.toLocaleString()} ${filter === "empty" ? "guests with no games" : "players"}` : "Loading…"}
         {filter === "all" && " · guests who never finished a game are under Empty guests"}
+        {filter === "flagged" && " · flagged for a look on their account page"}
+        {filter === "agesigns" && " · said an age under 13 in chat, or reported as under 13, since the team last decided"}
       </p>
       {filter === "empty" && !!data?.emptyIdle && (
         <p>
@@ -474,9 +489,9 @@ function Players({ onOpen }: { onOpen: (id: string) => void }) {
   );
 }
 
-function PlayerDrawer({ id, onClose }: { id: string; onClose: () => void }) {
+/** Account tools on the account page (Admin › Players › one account): rename, reset name, ban, delete, and the owners' tools. */
+function PlayerTools({ id, onDeleted }: { id: string; onDeleted: () => void }) {
   const [d, setD] = useState<{ user: Player; scores: Score[] } | null>(null);
-  const [activity, setActivity] = useState(false);
   const canTools = useCan("accounts");
   const [name, setName] = useState("");
   const [msg, setMsg] = useState("");
@@ -490,11 +505,6 @@ function PlayerDrawer({ id, onClose }: { id: string; onClose: () => void }) {
       .catch(() => setMsg("Player not found."));
   }, [id]);
   useEffect(load, [load]);
-  useEffect(() => {
-    const k = (e: KeyboardEvent) => e.key === "Escape" && onClose();
-    window.addEventListener("keydown", k);
-    return () => window.removeEventListener("keydown", k);
-  }, [onClose]);
 
   const patch = async (body: object, done: string) => {
     try {
@@ -506,84 +516,68 @@ function PlayerDrawer({ id, onClose }: { id: string; onClose: () => void }) {
     }
   };
 
+  if (!d) return <p className={s.muted}>{msg || "Loading…"}</p>;
   return (
-    activity ? (
-      <PersonDrawer who={`u:${id}`} onClose={() => setActivity(false)} />
-    ) : (
-    <div className={s.scrim} onClick={onClose}>
-      <aside className={s.drawer} onClick={(e) => e.stopPropagation()} aria-label="Player">
-        <DrawerBack onClose={onClose} label="Accounts" title={d?.user.name} />
-        <button type="button" className={s.close} onClick={onClose} aria-label="Close">
-          ✕
+    <>
+      <h3>Name</h3>
+      <form
+        className={s.rename}
+        onSubmit={(e: FormEvent) => {
+          e.preventDefault();
+          void patch({ name }, "Renamed.");
+        }}
+      >
+        <input value={name} onChange={(e) => setName(e.target.value)} maxLength={20} aria-label="Nickname" />
+        <button type="submit" className={s.btnGhost}>
+          Rename
         </button>
-        {!d ? (
-          <p className={s.muted}>{msg || "Loading…"}</p>
+        <button type="button" className={s.btnGhost} onClick={() => void patch({ resetName: true }, "Name reset.")}>
+          Reset name
+        </button>
+      </form>
+      <h3>Account</h3>
+      <p className={s.muted}>Banning the account signs them out everywhere and hides them from leaderboards. For chat only, use Warn, Mute or Ban at the top.</p>
+      <div className={s.actions}>
+        {d.user.banned ? (
+          <button type="button" className={s.btnGhost} onClick={() => void patch({ banned: false }, "Unbanned.")}>
+            Unban account
+          </button>
         ) : (
-          <>
-            <h2>
-              {hatEmoji[d.user.hat] || <HopsBadge size={16} />} {d.user.name}
-            </h2>
-            <p className={s.muted}>
-              <Flag code={d.user.country} /> {d.user.username ? `@${d.user.username}` : "Guest"} · Level {d.user.level}
-              {d.user.xp != null && ` (${d.user.xp.toLocaleString()} XP)`} · joined {ago(d.user.created_at)} · seen {ago(d.user.seen_at)}
-              {!!d.user.banned && (
-                <>
-                  {" "}
-                  · <i className={s.ban}>banned</i>
-                </>
-              )}
-            </p>
-            <form
-              className={s.rename}
-              onSubmit={(e: FormEvent) => {
-                e.preventDefault();
-                void patch({ name }, "Renamed.");
-              }}
-            >
-              <input value={name} onChange={(e) => setName(e.target.value)} maxLength={20} aria-label="Nickname" />
-              <button type="submit" className={s.btnGhost}>
-                Rename
-              </button>
-            </form>
-            <div className={s.actions}>
-              <button type="button" className={s.btnGhost} onClick={() => setActivity(true)}>
-                See activity
-              </button>
-              <button type="button" className={s.btnGhost} onClick={() => void patch({ resetName: true }, "Name reset.")}>
-                Reset name
-              </button>
-              {d.user.banned ? (
-                <button type="button" className={s.btnGhost} onClick={() => void patch({ banned: false }, "Unbanned.")}>
-                  Unban
-                </button>
-              ) : (
-                <button type="button" className={s.btnWarn} onClick={() => void patch({ banned: true }, "Banned and signed out. Hidden from leaderboards.")}>
-                  Ban
-                </button>
-              )}
-              <button
-                type="button"
-                className={s.btnDanger}
-                onClick={() => {
-                  if (window.confirm(`Delete ${d.user.name} and all their scores?`))
-                    void api(`admin/players/${id}`, { method: "DELETE" })
-                      .then(onClose)
-                      .catch((e) => setMsg(e instanceof ApiError ? e.code.replace(/_/g, " ") : "Failed"));
-                }}
-              >
-                Delete
-              </button>
-            </div>
-            {msg && <p className={s.msg}>{msg}</p>}
-            {canTools && <AccountTools id={id} claimed={!!d.user.username} have={d.user.ach ?? []} onChanged={load} />}
-            <h3>Recent games</h3>
-            <ScoreList rows={d.scores} onDeleted={load} onEdit={canTools ? (r) => void editScore(id, r.id, r.score, r.won).then((ok) => ok && load()) : undefined} />
-          </>
+          <button type="button" className={s.btnWarn} onClick={() => void patch({ banned: true }, "Banned and signed out. Hidden from leaderboards.")}>
+            Ban account
+          </button>
         )}
-      </aside>
-    </div>
-    )
+        <button
+          type="button"
+          className={s.btnDanger}
+          onClick={() => {
+            if (window.confirm(`Delete ${d.user.name} and all their scores?`))
+              void api(`admin/players/${id}`, { method: "DELETE" })
+                .then(onDeleted)
+                .catch((e) => setMsg(e instanceof ApiError ? e.code.replace(/_/g, " ") : "Failed"));
+          }}
+        >
+          Delete account
+        </button>
+      </div>
+      {msg && <p className={s.msg}>{msg}</p>}
+      {canTools && <AccountTools id={id} claimed={!!d.user.username} have={d.user.ach ?? []} onChanged={load} />}
+    </>
   );
+}
+
+/** Their recent scores, with edit (owners' "accounts" tools) and delete. */
+function PlayerScores({ id }: { id: string }) {
+  const [rows, setRows] = useState<Score[] | null>(null);
+  const canTools = useCan("accounts");
+  const load = useCallback(() => {
+    api<{ user: Player; scores: Score[] }>(`admin/players/${id}`)
+      .then((r) => setRows(r.scores))
+      .catch(() => setRows([]));
+  }, [id]);
+  useEffect(load, [load]);
+  if (!rows) return <p className={s.muted}>Loading…</p>;
+  return <ScoreList rows={rows} onDeleted={load} onEdit={canTools ? (r) => void editScore(id, r.id, r.score, r.won).then((ok) => ok && load()) : undefined} />;
 }
 
 /* ---------------- Scores ---------------- */

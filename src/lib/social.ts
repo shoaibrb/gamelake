@@ -26,6 +26,8 @@ export const SOCIAL_EVENT = "gl-social";
 
 function browserAge(): Age {
   try {
+    // the team asked this account to answer again: this browser's old answer no longer counts
+    if (getAccount()?.user.ageAsk) localStorage.removeItem(AGE_KEY);
     const v = localStorage.getItem(AGE_KEY);
     return v === "1" ? 1 : v === "2" ? 2 : 0;
   } catch {

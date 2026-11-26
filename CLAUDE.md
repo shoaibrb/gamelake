@@ -3204,6 +3204,26 @@ Admin upgrades (23 Nov 2026, Shoaib approved the recommendations):
   table (full screen with DrawerBack on phones): Allow (`reviewed_at`), Mark as partner (`partner`), Archive, Block. Site state lives in
   `embed_site_state` (archived_at, partner, reviewed_at; PUT `admin/embeds/sites` sets any of them).
 
+## Admin › Accounts: one page per player, and age signs (27 Nov 2026)
+Shoaib approved the canvas "Admin: account page" (https://claude.ai/artifact/BNp9cBYNMCnQQFqSS99gqt): opening a player is a full page
+(`src/components/admin/Account.tsx` + `account.module.css`, rendered in place of the section, which stays mounted under it so its
+search/filters survive; phone Back closes it via `useDrawerBack`), not the old side panel. Header (their own age answer, chat state,
+flag; Flag / Warn / Mute / Ban: the last three open Moderation's `CaseFile`), the "Could be under 13" box, tabs Overview (6 tiles, a
+week × hour grid in THEIR time from `visits.tz`, what they play, one timeline of everything, played with most), Games (by game +
+`PlayerScores`), People (everyone played or chatted with, each with their own age answer and how they met), Chat (by table with
+other people's lines; filters age / stopped / contact / reported / with under-13s; needs perm `moderation`), Reports and steps,
+Account tools (`PlayerTools`: rename, ban/delete, the owners' tools). API `server/account.ts`: `admin/players/<id>/overview|people|chat`
+and POST `review` {kind young|ask|clear|flag|unflag, note} (D1 `account_reviews`, also in admin_log).
+- The birth year is never kept (only users.age 0/1/2, now 3 = "the team asked again": the server and `me` report it as 0 with `ageAsk`,
+  the browser drops its `gl-age`, the age check shows again; the tables' chat gate asks unless age is 1).
+- Signs are hints for a person, never automatic: their own words (`server/ageMention.ts`, 12 languages, ages 4–12 and school years;
+  the tables Worker marks such shown lines `chat_log.flag = 'age'`; old lines are read again with it), a report with the new reason
+  "Seems under 13" (`young`, 12 locales in chatStrings), and most regular partners having said under 13. New signs after a decision
+  open the box again. Admin › Accounts filters "Flagged" and "Age signs" list them.
+- visits.tz (minutes east of UTC) comes from visit.ts. Privacy page (12 languages) names the time zone and the age checks.
+- Test: `/home/claude/tests/acct/seed.py` (pages dev 8790 with `--binding ADMIN_USERNAMES=qaowner`; chat tables must exist) and
+  `shots.py`.
+
 ## Supporter program: pay what you want on Patreon (23 Nov 2026, OFF until Shoaib switches it on)
 Shoaib approved the canvas "GameLake Supporter (Patreon) mockups" (https://claude.ai/artifact/8GRMKZ5rAAqP5rvEGZFB5P): no tiers, the
 supporter types any monthly amount ($1 minimum, no maximum), every supporter gets the same perks. Stripe and PayPal don't pay out to

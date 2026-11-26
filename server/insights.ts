@@ -22,6 +22,8 @@ export const INSIGHTS_MIGRATIONS = [
   `ALTER TABLE visit_acts ADD COLUMN code TEXT NOT NULL DEFAULT ''`,
   `ALTER TABLE visit_acts ADD COLUMN info TEXT NOT NULL DEFAULT ''`,
   `CREATE INDEX IF NOT EXISTS visit_acts_code ON visit_acts (code) WHERE code <> ''`,
+  // the device's time zone in minutes east of UTC (27 Nov 2026: the admin's account page shows play times in the player's hours)
+  `ALTER TABLE visits ADD COLUMN tz INTEGER`,
 ];
 
 export const INSIGHTS_SCHEMA = [
@@ -89,7 +91,7 @@ export async function countFiltered(db: D1Database, kind: string) {
 }
 
 type VisitBody = {
-  sid?: string; c?: number; uid?: string; h?: number; staff?: number; src?: string; lp?: string; loc?: string; views?: number; act?: number;
+  sid?: string; c?: number; uid?: string; h?: number; staff?: number; src?: string; lp?: string; loc?: string; views?: number; act?: number; tz?: number;
   plays?: { seq: number; g: string; m: string; op: number; st: number; r: string; ag: number; act: number; at: number; tp?: number; mn?: number }[];
   acts?: { k: string; g: string; c?: string; i?: string; t?: number }[];
 };
@@ -137,16 +139,18 @@ export async function recordVisit(db: D1Database, req: Request, country: string,
   const views = Math.max(0, Math.min(10000, Number(b.views) | 0));
   const act = Math.max(0, Math.min(86400, Number(b.act) | 0));
   const human = b.h ? 1 : 0;
+  const tzn = Number(b.tz);
+  const tz = Number.isInteger(tzn) && tzn >= -720 && tzn <= 840 && tzn % 15 === 0 ? tzn : null;
   const dc = isDataCentre(req) ? 1 : 0;
   const stmts: D1PreparedStatement[] = [
     db
       .prepare(
-        `INSERT INTO visits (sid, vid, uid, day, started_at, last_at, active_s, views, country, device, os, locale, source, landing, human, dc)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-         ON CONFLICT(sid) DO UPDATE SET vid = COALESCE(excluded.vid, vid), uid = COALESCE(excluded.uid, uid), last_at = excluded.last_at,
+        `INSERT INTO visits (sid, vid, uid, day, started_at, last_at, active_s, views, country, device, os, locale, source, landing, human, dc, tz)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+         ON CONFLICT(sid) DO UPDATE SET vid = COALESCE(excluded.vid, vid), uid = COALESCE(excluded.uid, uid), last_at = excluded.last_at, tz = COALESCE(excluded.tz, tz),
            active_s = MAX(active_s, excluded.active_s), views = MAX(views, excluded.views), human = MAX(human, excluded.human), dc = MAX(dc, excluded.dc)`,
       )
-      .bind(sid, vid, uid, dayOf(t), t, t, act, views, country, device ?? "", os ?? "", loc, src, landing, human, dc),
+      .bind(sid, vid, uid, dayOf(t), t, t, act, views, country, device ?? "", os ?? "", loc, src, landing, human, dc, tz),
   ];
   for (const p of (Array.isArray(b.plays) ? b.plays : []).slice(0, 60)) {
     if (!isId(p?.g)) continue;

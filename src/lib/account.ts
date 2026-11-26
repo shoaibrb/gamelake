@@ -26,6 +26,8 @@ export type AccountUser = {
   support?: SupportState | null;
   /** the chat and Friends age check (from `me`): 0 not asked yet, 1 = 13 or older, 2 = under 13 (server/social.ts) */
   age?: 0 | 1 | 2;
+  /** The team asked this account to answer the age check again (server/account.ts). */
+  ageAsk?: 1;
 };
 export type { SupportState };
 type Stored = { token: string; user: AccountUser };
