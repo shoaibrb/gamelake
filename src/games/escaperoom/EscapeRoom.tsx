@@ -50,7 +50,8 @@ import {
   type Msg,
 } from "./engine";
 import { erStrings, type ErStrings } from "./strings";
-import { Pano } from "./Pano";
+import type { Pano as PanoT } from "./Pano";
+import { useLoadProgress } from "../shared/loadProgress";
 import { useFullHeight } from "../shared/edgeFrame";
 import e from "./escaperoom.module.css";
 
@@ -132,6 +133,16 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
   const embedded = !!useEmbed();
   const letters = COMPASS_LETTERS[locale] ?? { N: "N", E: "E", S: "S", W: "W" };
   const [mode, setMode] = useState<Mode>("files");
+  // the 3D viewer (three.js) comes after the case files card, never in the page's first scripts; the room shows a bar until it and the picture are in
+  const [Pano, setPanoMod] = useState<typeof PanoT | null>(null);
+  const [panoShown, setPanoShown] = useState("");
+  useEffect(() => {
+    let on = true;
+    void import("./Pano").then((m) => on && setPanoMod(() => m.Pano));
+    return () => {
+      on = false;
+    };
+  }, []);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [mood, setMood] = useState<Mood>("happy");
   const [quip, setQuip] = useState(x0.tagline);
@@ -546,11 +557,20 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
     (view?.room === 2
       ? x.cases[c.id]?.shared
       : x.cases[c.id]?.rooms[me]) ?? "";
+  const panoSrc = view?.pano ? img(baseOf(view)) : "";
+  const panoLoad = useLoadProgress({ game: "escaperoom", files: panoSrc ? [panoSrc] : [], on: !Pano || (!!view?.pano && panoShown !== view.id) });
   const scene =
     view && st ? (
       view.pano ? (
         <div className={e.scene} key={view.id}>
-          <Pano
+          {(!Pano || panoShown !== view.id) && (
+            <div className={e.panoWait} role="status">
+              <span>{x.opening}</span>
+              <i className="gl-fill" style={{ "--p": panoLoad ?? 0.06 } as CSSProperties} aria-hidden="true" />
+            </div>
+          )}
+          {Pano && <Pano
+            onReady={() => setPanoShown(view.id)}
             className={e.pano}
             glintClass={quiet ? e.glintQuiet : e.glint}
             hotClass={e.glintHot}
@@ -574,7 +594,7 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
             }}
             look={look.current}
             onLook={(l) => (look.current = l)}
-          />
+          />}
           <span className={e.dragHint} aria-hidden="true">
             {x.dragToLook}
           </span>

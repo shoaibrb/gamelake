@@ -1,8 +1,6 @@
 {
  "note": "First-load scripts (gzip KB) per English game page; written by node scripts/weight-check.mjs --update. Lower only, never raise to pass.",
- "threeOk": [
-  "online-escape-room"
- ],
+ "threeOk": [],
  "pages": {
   "2048": 394,
   "21-questions-for-couples": 474,

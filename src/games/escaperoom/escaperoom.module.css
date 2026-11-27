@@ -1770,3 +1770,27 @@ button.slot {
     gap: 6px;
   }
 }
+
+/* the room's picture or the 3D viewer is still on its way: a bar over the scene */
+.panoWait {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+  color: var(--v-ink, #f1ead8);
+  font-size: 15px;
+  pointer-events: none;
+}
+.panoWait i {
+  display: block;
+  width: min(240px, 60vw);
+  height: 6px;
+  border-radius: 3px;
+  background: color-mix(in srgb, currentColor 22%, transparent);
+}
+.panoWait i::after {
+  background: currentColor;
+}

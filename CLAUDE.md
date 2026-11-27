@@ -983,7 +983,8 @@ Budgets:
 - A new game page's first scripts ≤ 480 KB gzip (the shared shell is ~330, so the game's own file gets ~150). Known pages may not grow
   more than 15 KB a release (`scripts/weight-baseline.json`; `--update` only lowers numbers, raising one needs Shoaib's OK).
 - three.js is never in a page's first scripts: the start card is plain React and shows at once; the 3D scene comes in with `import()`
-  started on mount (Pool's `scene.ts`, Rooftop, Mini Golf). Escape Room still does (`threeOk`): fix it in its revamp.
+  started on mount (Pool's `scene.ts`, Rooftop, Mini Golf, Escape Room's `Pano` since 28 Nov 2026: the room shows a bar
+  (`.panoWait`) until the viewer and that view's picture are in).
 - After the start card a game downloads ≤ 500 KB gzip of code, three.js included (Pool, the heaviest, is ~400).
 - Assets: every .glb meshopt-compressed with webp textures (`gltf-transform meshopt` / `webp`); textures webp, ≤ 2048 px (360° panoramas
   only in Escape Room), no PNG/JPEG over 200 KB, no file over 3 MB, environment maps ≤ 2 MB (1k is plenty; a drawn sky + `skyEnvironment`

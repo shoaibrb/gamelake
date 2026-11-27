@@ -67,6 +67,8 @@ export function Pano({ src, layers, spots, onSpot, look, onLook, className, glin
   const tapRef = useRef(onSpot);
   const flyTo = (key: string) => (done: () => void) => (api.current ? api.current.fly(key, done) : done());
   tapRef.current = onSpot;
+  const readyRef = useRef(onReady);
+  readyRef.current = onReady;
   const lookRef = useRef(onLook);
   lookRef.current = onLook;
   const [failed, setFailed] = useState(false);
@@ -139,7 +141,7 @@ export function Pano({ src, layers, spots, onSpot, look, onLook, className, glin
         mat.needsUpdate = true;
         old?.dispose();
         dirty = true;
-        onReady?.();
+        readyRef.current?.();
       };
       im.onerror = () => setFailed(true);
       im.src = url;
