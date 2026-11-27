@@ -4,7 +4,7 @@
  * Lantern Night: an idle clicker about chain reactions (approved 27 Nov 2026, mockup "Lantern Night: idle game 4"). A canal
  * town on festival night: tap one lantern and its glow lights every lantern within reach, which light the next ones. Every
  * lantern lit pays light; buy more lanterns, a longer glow and lamplighters (who keep lighting while you're away); long chains
- * send sky lanterns up, and when the sky is full the festival moves to a new town. The town (town3d.ts, three.js) comes in
+ * send sky lanterns up, and when the sky is full the festival moves to a new town. The town (town2d.ts: Blender-rendered pictures with the lanterns drawn over them) comes in
  * with import() on mount behind the start card; Play fills as it arrives and a press before it's ready is kept.
  */
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
@@ -40,16 +40,15 @@ import { peekPlayLink } from "../shared/playLink";
 import { useEmbed } from "../shared/EmbedContext";
 import { RACE_S, TAP, HIRE, apply, buyCode, clone, decodeLog, encodeAct, upCode, type Act } from "./race";
 import { lanternStrings, fill } from "./strings";
-import type { Scene3D } from "./town3d";
+import type { Scene2D } from "./town2d";
 import s from "./lanternnight.module.css";
 
 const SAVE = "gl-lanternnight";
 const SAVE_GAME = "lanternnight";
 const QUALITY = "gl-lanternnight-q";
-/** The files the town waits for (also listed in town3d.ts; not imported from there, that would pull three.js in). */
-const NAMES = ["cobble", "stone", "roof", "plaster", "cedar", "darkwood", "hinoki", "cobble_n", "stone_n", "roof_n"];
-const ART = NAMES.map((n) => `/lanternnight/${n}.webp`);
-const ART_M = NAMES.map((n) => `/lanternnight/m/${n}.webp`);
+/** The files the town waits for: the lantern sheet and the first town's pictures (wide, or square on upright phones). */
+const ART = ["/lanternnight/lanterns.webp", ...[0, 1, 2].map((l) => `/lanternnight/river_w${l}.webp`)];
+const ART_M = ["/lanternnight/lanterns.webp", ...[0, 1, 2].map((l) => `/lanternnight/river_p${l}.webp`)];
 const TOWN_UPS: UpId[] = ["glow", "bright", "burn", "drum"];
 const HELP_UPS: UpId[] = ["quick", "night"];
 
@@ -120,7 +119,7 @@ export function LanternNight({ locale }: { locale: Locale }) {
   const t = lanternStrings[locale];
   const ctl = useCozy();
   const host = useRef<HTMLDivElement>(null);
-  const sc = useRef<Scene3D | null>(null);
+  const sc = useRef<Scene2D | null>(null);
   const scTown = useRef<TownId>("river");
   const scOwnKey = useRef("");
   const st = useRef<State>(newState(1));
@@ -229,7 +228,7 @@ export function LanternNight({ locale }: { locale: Locale }) {
     table.send({ t: "race", d: { log: raceLog.current } });
   };
 
-  /** what the 3D town should show: the town, the lanterns owned, the sky; `jump` copies every lantern's state at once */
+  /** what the town should show: the town, the lanterns owned, the sky; `jump` copies every lantern's state at once */
   const show = (jump?: boolean) => {
     const g = st.current, v = sc.current;
     if (!v) return;
@@ -308,8 +307,8 @@ export function LanternNight({ locale }: { locale: Locale }) {
     const small = Math.min(screen.width, screen.height) < 600 && touch;
     setPhone(small);
     let cancelled = false;
-    let made: Scene3D | null = null;
-    import("./town3d")
+    let made: Scene2D | null = null;
+    import("./town2d")
       .then((m) =>
         host.current
           ? m.mountTown(host.current, {

@@ -1602,10 +1602,16 @@ amber light, vermilion festival meter, Fraunces (`/fonts/letterpress.css`). The 
   spark (`sparkFrom`, `SPARK_K` 0.25 of its value, +`SPARK_UP` a level of the `burn` upgrade, now "Bright sparks"), chains still
   start only from dark ones, lanterns stay lit `LIT_S` 3 s (was 6). Teach me `advise` (best tap or the buy that pays back fastest, with lookahead). Sim `/home/claude/tools/lantern/sim.ts`
   (first town ~1 h since the 3 s lanterns, was ~1 h 50).
-- `town3d.ts` (three.js, import() behind the start card): the town built in code with Poly Haven CC0 scans (`public/lanternnight/`, phones
-  `m/`), instanced paper lanterns with a small shader, additive glows, pools and reflections, sky lanterns, a sky dome; `fire(order,
-  depth, at, until)` animates a chain; `screenOf` gives WINDOW pixels (the page subtracts the box). Viewer without a site build:
-  `/home/claude/tools/lantern/view/` (esbuild entry.ts into public/_lnview, NEVER commit it; `start=1` = the free lanterns only).
+- `town2d.ts` (canvas 2D, rebuilt 27 Nov 2026 after Shoaib: "the black patch… what you showed me was different from what you
+  built"; the three.js town is gone): each town is three Blender pictures per form (`<town>_<w|p><0..2>.webp`: w 16:9 for
+  computers, p square for upright frames; 0 close, 2 the whole town; no lanterns in them), rendered by `lnrender.py` on Shoaib's PC
+  (`Documents\GameLake\starseed\lantern\game\`, exec with JSON/TOWN/JOBS/OUT; it adds a row of near-bank houses below the lowest
+  lantern each camera sees) from `/tmp/lnplates/towns.json`, which `/home/claude/tools/lantern/plates/gen.ts <repo>` writes with
+  `plates.ts` (the cameras, `PITCH` [0.48, 0.46, 0.36]). Lanterns are drawn from `lanterns.webp` (`lnsprites.py`, every kind lit and
+  dark, packed by `/home/claude/tools/lantern/conv/conv.py`, which also writes `sprites.ts` and converts the plates). `view.ts`
+  projects a spot with a plate's camera, so lanterns, ropes, pools and reflections land where the picture has them. The view takes
+  the closest picture that shows every owned lantern and fades to the next; a tap ANYWHERE lights the nearest owned lantern; drag
+  pans, pinch/wheel zoom in. River lanterns fade under bridges and piers. Re-render and re-run gen.ts + conv.py after changing towns.ts.
 - Page `LanternNight.tsx`: Cozy frame, HUD per the mockup (light + rate over 10 s, festival meter, This chain, Lamplighters, dock tabs
   Lanterns / Town / Helpers, Next festival box → the festival card with the town picker), lantern book, away card. Save `gl-lanternnight`
   + cloud save (`SAVE_GAMES`; privacy pages name it). Board `lanternnight-solo` = festivals finished. Test hook `window.__ln` (`at`, `st`,
