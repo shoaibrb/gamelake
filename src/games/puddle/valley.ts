@@ -80,6 +80,57 @@ export function ground(x: number, z: number): number {
   if (k > 0) h += (SEA - 3 - Math.min(30, Math.max(0, r - 360) * 0.015) - h) * k;
   return h;
 }
+/** a boat's half-beam at x (-0.5 stern … 0.5 bow): widest a little aft of the middle, a square-ish transom, a pointed bow */
+function boatBeam(B: number, x: number) {
+  if (x <= -0.05) return B - (B * 0.32) * ((x + 0.05) / 0.45) ** 2;
+  const u = (x + 0.05) / 0.55;
+  return B * Math.sqrt(Math.max(0, 1 - u * u)) * (1 - 0.15 * u);
+}
+const boatTop = (x: number) => 0.13 + 0.07 * Math.max(0, x) ** 2 * 4 + 0.015 * Math.max(0, -x - 0.3) * 5;
+const boatDepth = (x: number) => 0.13 * Math.sqrt(Math.max(0.05, 1 - Math.max(0, (x - 0.1) / 0.42) ** 2));
+/** the open hull (or a band of it, v0..v1 of the way up its sides) as one surface; outside faces front */
+function boatHull(B: number, v0 = 0, v1 = 1) {
+  const N = 32, M = 14, pos: number[] = [], idx: number[] = [];
+  for (let i = 0; i <= N; i++) {
+    const x = -0.5 + i / N;
+    const b = boatBeam(B, x), top = boatTop(x), d = boatDepth(x);
+    for (let j = 0; j <= M; j++) {
+      const v = v0 + (v1 - v0) * (j / M); // 0 keel … 1 gunwale, both sides: j over -1..1
+      const th = (v * 2 - 1) * (Math.PI / 2);
+      const sn = Math.sin(th), cs = Math.cos(th);
+      pos.push(x, top - d * cs, b * sn * (0.82 + 0.18 * Math.abs(sn)));
+    }
+  }
+  for (let i = 0; i < N; i++)
+    for (let j = 0; j < M; j++) {
+      const a = i * (M + 1) + j, b2 = a + M + 1;
+      idx.push(a, a + 1, b2, a + 1, b2 + 1, b2);
+    }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  geo.setIndex(idx); geo.computeVertexNormals();
+  return geo;
+}
+/** the gunwale on one side, bow to stern */
+function boatSheer(B: number, side: number) {
+  const pts: THREE.Vector3[] = [];
+  for (let i = 0; i <= 24; i++) {
+    const x = -0.5 + i / 24, b = boatBeam(B, x);
+    pts.push(new THREE.Vector3(x, boatTop(x), side * b));
+  }
+  return pts;
+}
+/** the flat stern board */
+function boatTransom(B: number) {
+  const x = -0.5, b = boatBeam(B, x), top = boatTop(x), d = boatDepth(x), pts: THREE.Vector2[] = [];
+  for (let j = 0; j <= 14; j++) {
+    const th = (j / 14 * 2 - 1) * (Math.PI / 2), sn = Math.sin(th);
+    pts.push(new THREE.Vector2(b * sn * (0.82 + 0.18 * Math.abs(sn)), top - d * Math.cos(th)));
+  }
+  const geo = new THREE.ShapeGeometry(new THREE.Shape(pts));
+  geo.rotateY(Math.PI / 2); geo.translate(x, 0, 0);
+  return geo;
+}
 function sstep(a: number, b: number, x: number) {
   const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
   return t * t * (3 - 2 * t);
@@ -510,30 +561,46 @@ export async function mountValley(root: HTMLElement, host: Host, onProgress?: (p
       g.add(new THREE.Mesh(sightGeometry(id), vcMat));
       g.userData = { kind: id === "ducks" ? "float" : "shore" };
     } else if (id === "rowboat" || id === "sailboat") {
-      // an open hull (both sides drawn: from above you look into it), a deck inside it and a rim, so it reads as a boat
-      const hullMat = id === "rowboat" ? new THREE.MeshLambertMaterial({ color: 0xa8743f, side: THREE.DoubleSide }) : new THREE.MeshLambertMaterial({ color: 0xf4f1ea, side: THREE.DoubleSide });
-      const hull = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 8, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), hullMat);
-      hull.scale.set(0.5, 0.13, 0.2); hull.position.y = 0.07; g.add(hull);
-      const deck = new THREE.Mesh(new THREE.CircleGeometry(1, 20), new THREE.MeshLambertMaterial({ color: id === "rowboat" ? 0xd9a868 : 0xb08a5c }));
-      deck.rotation.x = -Math.PI / 2; deck.scale.set(0.44, 0.165, 1); deck.position.y = 0.035; g.add(deck);
-      const rim = new THREE.Mesh(new THREE.TorusGeometry(1, 0.05, 6, 28), id === "rowboat" ? new THREE.MeshLambertMaterial({ color: 0x6e4526 }) : new THREE.MeshLambertMaterial({ color: 0x2f5f86 }));
-      rim.rotation.x = Math.PI / 2; rim.scale.set(0.5, 0.2, 0.4); rim.position.y = 0.07; g.add(rim);
-      if (id === "rowboat") {
-        const seatMat = new THREE.MeshLambertMaterial({ color: 0x7a4c2a });
-        for (const x of [-0.16, 0.14]) { const seat = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.025, 0.36), seatMat); seat.position.set(x, 0.07, 0); g.add(seat); }
+      // a clinker-style open boat: a real hull (pointed bow, square transom, rising sheer), painted outside, wood inside, a
+      // gunwale along the top, thwarts across it; one unit long, bow towards +x, sitting a little down in the water
+      const row = id === "rowboat";
+      const paint = new THREE.MeshLambertMaterial({ color: row ? 0x3d7a6a : 0xf2efe6, side: THREE.FrontSide });
+      const inner = new THREE.MeshLambertMaterial({ color: row ? 0xc8955a : 0xb48a58, side: THREE.BackSide });
+      const trim = new THREE.MeshLambertMaterial({ color: row ? 0x5e3a20 : 0x24557e });
+      const hullG = boatHull(row ? 0.21 : 0.17);
+      const hull = new THREE.Group();
+      hull.add(new THREE.Mesh(hullG, paint), new THREE.Mesh(hullG, inner));
+      // a painted stripe just under the gunwale
+      const band = new THREE.Mesh(boatHull(row ? 0.21 : 0.17, 0.82, 0.93), new THREE.MeshLambertMaterial({ color: row ? 0xf0e8d6 : 0x2f6e9e, side: THREE.FrontSide }));
+      band.scale.setScalar(1.004); hull.add(band);
+      for (const sgn of [-1, 1]) {
+        const rail = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(boatSheer(row ? 0.21 : 0.17, sgn)), 40, 0.012, 6), trim);
+        hull.add(rail);
+      }
+      const transom = new THREE.Mesh(boatTransom(row ? 0.21 : 0.17), new THREE.MeshLambertMaterial({ color: row ? 0x3d7a6a : 0xf2efe6, side: THREE.DoubleSide }));
+      hull.add(transom);
+      const seatMat = new THREE.MeshLambertMaterial({ color: 0x8a5a32 });
+      for (const x of row ? [-0.3, -0.04, 0.22] : [-0.28, 0.0]) {
+        const w = boatBeam(row ? 0.21 : 0.17, x) * 1.9;
+        const seat = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.016, w), seatMat); seat.position.set(x, 0.085, 0); hull.add(seat);
+      }
+      hull.position.y = -0.045; g.add(hull);
+      if (row) {
         for (const side of [-1, 1]) {
           const oar = new THREE.Group();
-          const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.62, 6), seatMat); shaft.rotation.x = Math.PI / 2; shaft.position.z = 0.31; oar.add(shaft);
-          const blade = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.012, 0.16), seatMat); blade.position.set(0, 0, 0.6); oar.add(blade);
-          oar.position.set(-0.02, 0.08, side * 0.17); oar.rotation.set(0, side > 0 ? 0.35 : Math.PI - 0.35, -0.12); g.add(oar);
+          const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.6, 6), seatMat); shaft.rotation.x = Math.PI / 2; shaft.position.z = 0.3; oar.add(shaft);
+          const blade = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.008, 0.14), seatMat); blade.position.set(0, 0, 0.62); oar.add(blade);
+          oar.position.set(-0.04, 0.07, side * 0.19); oar.rotation.set(0, side > 0 ? 0.35 : Math.PI - 0.35, -0.16); g.add(oar);
         }
-      }
-      if (id === "sailboat") {
-        const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 1), wood); mast.position.y = 0.55; g.add(mast);
-        const sail = new THREE.Mesh(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0.012, 0.15, 0), new THREE.Vector3(0.012, 1.0, 0), new THREE.Vector3(0.45, 0.17, 0)]), new THREE.MeshLambertMaterial({ color: 0xfaf6ee, side: THREE.DoubleSide }));
+      } else {
+        const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 0.013, 1.05), wood); mast.position.set(0.12, 0.55, 0); g.add(mast);
+        const boom = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.5), wood); boom.rotation.z = Math.PI / 2; boom.position.set(-0.13, 0.17, 0); g.add(boom);
+        const sail = new THREE.Mesh(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0.12, 0.18, 0), new THREE.Vector3(0.12, 1.05, 0), new THREE.Vector3(-0.37, 0.18, 0)]), new THREE.MeshLambertMaterial({ color: 0xfaf6ee, side: THREE.DoubleSide }));
         sail.geometry.computeVertexNormals(); g.add(sail);
+        const jib = new THREE.Mesh(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0.14, 0.2, 0), new THREE.Vector3(0.13, 0.9, 0), new THREE.Vector3(0.48, 0.12, 0)]), new THREE.MeshLambertMaterial({ color: 0xe9e2d2, side: THREE.DoubleSide }));
+        jib.geometry.computeVertexNormals(); g.add(jib);
       }
-      g.userData = { size: id === "rowboat" ? 0.01 : 0.004, out: 0.12, kind: "float" };
+      g.userData = { kind: "float" };
     } else if (id === "lighthouse") {
       for (let i = 0; i < 5; i++) {
         const seg = new THREE.Mesh(new THREE.CylinderGeometry(0.1 - i * 0.012, 0.106 - i * 0.012, 0.16, 16), i % 2 ? red : white);
@@ -601,9 +668,11 @@ export async function mountValley(root: HTMLElement, host: Host, onProgress?: (p
     // angles keep them on the left and right shores, where they can be seen: the near shore sits under the HUD's dock and
     // the far middle under the cloud (the camera looks from +z)
     stones: { at: 3.55, size: 0.08, r: 1.0, float: true }, reeds: { at: 2.85, size: 0.1, r: 1.0 }, jetty: { at: 0.2, size: 0.11, r: 1.0 },
-    ducks: { at: 2.75, size: 0.05, r: 0.62, float: true }, rowboat: { at: 6.0, size: 0.075, r: 0.62, float: true },
-    heron: { at: 3.25, size: 0.06, r: 1.0 }, island: { at: 3.9, size: 0.14, r: 0.42, float: true },
-    sailboat: { at: 5.4, size: 0.045, r: 0.55, float: true }, lighthouse: { at: 4.55, size: 0.026, r: 1.02 },
+    // to scale with each other (27 Nov 2026, Shoaib): the island is a real island (several boat lengths), the boats are bigger
+    // than any bird or beast, a duck about a quarter of the rowboat, the heron a third of it
+    ducks: { at: 2.75, size: 0.035, r: 0.62, float: true }, rowboat: { at: 6.0, size: 0.085, r: 0.64, float: true },
+    heron: { at: 3.25, size: 0.035, r: 1.0 }, island: { at: 3.9, size: 0.34, r: 0.4, float: true },
+    sailboat: { at: 5.4, size: 0.1, r: 0.55, float: true }, lighthouse: { at: 4.55, size: 0.026, r: 1.02 },
   };
   function placeSights() {
     const L = waterLevel(W);
