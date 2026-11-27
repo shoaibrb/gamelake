@@ -3028,8 +3028,8 @@ must not import `games.ts`, `variants.ts` or the couples deck metas (every game'
 small piece. Covers and alt text come from `src/lib/gameCovers.ts`, game links from `src/lib/gameRoute.ts` (`gameHref`,
 `gamesSegment`), couples ids from `src/games/couples/ids.ts`, the online tables' couples packs from `couples/tableIds.ts`
 (written by scripts/couples/register.ts; the release check runs scripts/couples/check-table.ts). games.ts re-exports the
-first two. `OfflineWatcher` (every page) is its own file and fetches the list of game pages only once offline. Game pages still
-load games.ts through the games themselves (~70 KB gz): next to trim.
+first two. `OfflineWatcher` (every page) is its own file and fetches the list of game pages only once offline. Game pages no
+longer load games.ts (checked 28 Nov 2026: the chunk holding every slug is named by no game page and not by home).
 Caching: `/_next/static/*` is `immutable` for a year (public/_headers; Cloudflare's default 4 h made every later visit re-ask for
 each file), and the service worker shows saved pictures, fonts and 3D files at once and refreshes them in the background (it
 used to ask the network first for every picture; Escape Room's rooms still go network first, their layers must match).
