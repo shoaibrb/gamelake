@@ -3488,6 +3488,10 @@ the old player log listed games, then "shared (X)" lines with no time or table, 
   at 60 it failed the whole card once 25+ friends had sat down), and `person()` reads the latest 100 visits.
   `visit_acts_code` is a PARTIAL index (`WHERE code <> ''`): every query looking codes up must say `AND a.code <> ''` too, or
   SQLite scans the whole table (27 Nov 2026: the invites card timed out on every load and said "Could not load the invites").
+  The real cause of that card's failures (found 27 Nov 2026 on a seeded local D1): D1 refuses compound SELECTs past a few terms
+  ("too many terms in compound SELECT"), and the "played" lookup was a UNION ALL of one SELECT per seat. Never build a query
+  from UNION ALL per row: look rows up with `IN (…)` (≤ 90 values) and match in code. The card's steps report their own failure
+  (`problems`, shown on the card) and admin API errors now carry D1's words to the team (`detail` on ApiError).
 - Every online game must enter its online step from Together's `?play=invite|match` links (Online.tsx takes them). Own-frame games
   that pick their screen themselves check `peekPlayLink()` too: Mini Golf, Drift Racing and Ragdoll Ruckus ignored the link until
   25 Nov 2026 (the host landed on the course map / garage / title and never got a table).
@@ -3569,6 +3573,13 @@ No GitHub Actions any more (Shoaib's account ran out of its 3,000 monthly Action
 deploy, ~7 min a push). The tables Worker's cron (every 15 min) calls `indexNow` (`server/indexnow.ts`): a HEAD on the live sitemap,
 nothing more when its ETag is unchanged, else submits the URLs not yet in D1 `indexnow_seen` (the first run only records them).
 Last run in D1 `settings` key `indexnow_last`. Don't add GitHub workflows without asking Shoaib.
+Cloudflare's addresses are refused (27 Nov 2026): every slice from the Worker got 429 from api.indexnow.org AND bing.com, while
+the same request from a home connection got 200 at once; the count was never the problem. The cron still tries (50 a run, with a
+user-agent), and Admin › Health › Scheduled jobs has "Send 50 now from this browser": the admin's browser asks
+`admin/health/indexnow` for the next 50 pages (`browserSlice`, from the site's own sitemap), sends each as IndexNow's
+single-page GET to www.bing.com (no-cors, 400 ms apart; the answer can't be read) and POSTs what went out back
+(`browserSent`: remembered in `indexnow_seen`, counted in `total`, via "your browser"). While the Worker is refused it also
+runs by itself when Health opens, once every 6 h per browser (`gl-indexnow-auto`). www.bing.com is in the CSP's connect-src.
 Slices and refusals (25 Nov 2026, Shoaib: the card only ever said "slow down"): 100 pages a run (500 kept getting 429), api.indexnow.org first and
 Bing's own endpoint if it refuses; refusals back off 1 h, 2 h, 4 h, 8 h, then 12 h (`waitFor`), an accepted slice resets it. `indexnow_last`
 keeps a running record (`total` accepted since 25 Nov, `ok` = last accepted slice, `no` = refusals in a row, `why` = the engines' answers),

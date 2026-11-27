@@ -527,13 +527,18 @@ const TESTS = tests as unknown as {
 
 export function InviteHealth({ range }: { range: number }) {
   const [d, setD] = useState<InviteRow[] | null>(null);
-  const [err, setErr] = useState(false);
+  const [err, setErr] = useState<string | false>(false);
+  const [problems, setProblems] = useState<string[]>([]);
   const [all, setAll] = useState(false);
   useEffect(() => {
     setD(null);
-    api<{ games: InviteRow[] }>(`admin/insights/invites?range=${range}`)
-      .then((r) => setD(r.games))
-      .catch(() => setErr(true));
+    setErr(false);
+    api<{ games: InviteRow[]; problems?: string[] }>(`admin/insights/invites?range=${range}`)
+      .then((r) => {
+        setD(r.games);
+        setProblems(r.problems ?? []);
+      })
+      .catch((e: { detail?: string; message?: string }) => setErr(e?.detail || e?.message || "unknown"));
   }, [range]);
   const sum = (k: keyof Omit<InviteRow, "game" | "fails">) => (d ?? []).reduce((a, r) => a + r[k], 0);
   const failed = (TESTS.games ? Object.entries(TESTS.games) : []).filter(([, t]) => !t.ok);
@@ -562,7 +567,8 @@ export function InviteHealth({ range }: { range: number }) {
         Every table made for friends, followed from the link to the first round. Counted since 25 Nov 2026 (older invites carry no table code).
         {TESTS.at ? ` Invite test: ${TESTS.games ? Object.keys(TESTS.games).length : 0} online games, last run ${TESTS.at}.` : ""}
       </p>
-      {err && <p className={s.muted}>Could not load the invites.</p>}
+      {err && <p className={s.muted}>Could not load the invites ({err}).</p>}
+      {problems.length > 0 && <p className={s.muted}>Part of this card is missing: {problems.join("; ")}</p>}
       {d && (
         <div className={v.kpis}>
           <div>

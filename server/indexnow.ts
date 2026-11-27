@@ -64,8 +64,12 @@ async function note(db: D1Database, v: Omit<IndexNowNote, "at">) {
 }
 
 /** Pages sent per run. Bing turned away 500 at once ("too many requests", 23–25 Nov 2026), so a backlog goes out in
- * small slices, English pages first, each slice remembered as soon as it is accepted. */
-const PER_RUN = 100;
+ * small slices, English pages first, each slice remembered as soon as it is accepted.
+ * 27 Nov 2026: every engine refused even 100, and also refused from this Worker while the same request from an ordinary
+ * home connection was accepted at once: the refusal is about Cloudflare's shared outgoing addresses, not the count. So
+ * the admin's own browser sends the backlog too (Admin › Health, `BROWSER_SLICE` at a time, see `browserSlice`). */
+const PER_RUN = 50;
+export const BROWSER_SLICE = 50;
 /** After a refusal the job waits, doubling each refusal in a row: 1 h, 2 h, 4 h, 8 h, then 12 h (a fixed 6 h only
  * kept hitting the same wall). An accepted slice resets it. */
 const waitFor = (refusals: number) => Math.min(12, 2 ** Math.max(0, refusals - 1)) * 3600;
@@ -112,7 +116,7 @@ async function run(db: D1Database): Promise<{ checked: boolean; submitted: numbe
     const body = JSON.stringify({ host: "gamelake.com", key: KEY, keyLocation: `${SITE}/${KEY}.txt`, urlList: part });
     const refused: string[] = [];
     for (const [name, url] of ENDPOINTS) {
-      const r = await fetch(url, { method: "POST", headers: { "content-type": "application/json; charset=utf-8" }, body });
+      const r = await fetch(url, { method: "POST", headers: { "content-type": "application/json; charset=utf-8", "user-agent": "GameLake-IndexNow/1.0 (+https://gamelake.com)" }, body });
       if (r.ok || r.status === 202) {
         via = name;
         refused.length = 0;
@@ -145,4 +149,32 @@ async function run(db: D1Database): Promise<{ checked: boolean; submitted: numbe
     await note(db, { urls: urls.length, submitted, left });
   }
   return { checked: true, submitted };
+}
+
+/** The pages still to send, English first (Admin › Health asks for a slice and its browser sends them). */
+export async function browserSlice(db: D1Database, origin = SITE, n = BROWSER_SLICE): Promise<{ key: string; urls: string[]; left: number }> {
+  await db.prepare(INDEXNOW_SCHEMA).run();
+  // the site's own copy of the sitemap (the page asking is on it), the same file the cron reads
+  const res = await fetch(`${origin}/sitemap.xml`, { headers: { "user-agent": "GameLake-IndexNow/1.0" } });
+  if (!res.ok) throw new Error(`sitemap ${res.status}`);
+  const xml = await res.text();
+  const urls = [...new Set([...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim()))].filter((u) => u.startsWith(SITE));
+  const seen = new Set(((await db.prepare("SELECT url FROM indexnow_seen").all<{ url: string }>()).results ?? []).map((r) => r.url));
+  const other = (u: string) => (/^https:\/\/gamelake\.com\/[a-z]{2}\//.test(u) ? 1 : 0);
+  const fresh = urls.filter((u) => !seen.has(u)).sort((x, y) => other(x) - other(y));
+  return { key: KEY, urls: fresh.slice(0, Math.max(1, Math.min(BROWSER_SLICE, n))), left: fresh.length };
+}
+
+/** The admin's browser sent these to Bing: remember them and count them, and stop the Worker's refusal wait. */
+export async function browserSent(db: D1Database, list: unknown): Promise<{ total: number }> {
+  const urls = (Array.isArray(list) ? list : []).filter((u): u is string => typeof u === "string" && u.startsWith(SITE + "/") && u.length < 400).slice(0, BROWSER_SLICE);
+  if (!urls.length) return { total: (await previous(db))?.total ?? 0 };
+  await db.prepare(INDEXNOW_SCHEMA).run();
+  await db.batch(urls.map((u) => db.prepare("INSERT OR IGNORE INTO indexnow_seen (url) VALUES (?)").bind(u)));
+  const now = Math.floor(Date.now() / 1000);
+  const old = await previous(db);
+  const total = (old?.total ?? 0) + urls.length;
+  const left = Math.max(0, (old?.left ?? urls.length) - urls.length);
+  await note(db, { submitted: urls.length, left, total, ok: { at: now, n: urls.length, via: "your browser" }, waiting: undefined, why: undefined, no: old?.no ?? 0 });
+  return { total };
 }

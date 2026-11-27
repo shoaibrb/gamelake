@@ -726,7 +726,18 @@ export const OUR_FAIL = new Set(["unavailable", "socket"]);
  */
 export async function invitesByGame(db: D1Database, range: number) {
   const { since } = sinceOf(range);
-  const made =
+  // Each step reports its own failure instead of failing the whole card (27 Nov 2026: the card said only "Could not load"
+  // four releases in a row and nobody could see why). `problems` names the step and D1's own words.
+  const problems: string[] = [];
+  const step = async <T,>(name: string, fallback: T, fn: () => Promise<T>): Promise<T> => {
+    try {
+      return await fn();
+    } catch (e) {
+      problems.push(`${name}: ${String((e as Error)?.message ?? e).slice(0, 240)}`);
+      return fallback;
+    }
+  };
+  const made = await step("invites", [] as { game: string; code: string; who: string }[], async () =>
     (
       await db
         .prepare(
@@ -735,16 +746,16 @@ export async function invitesByGame(db: D1Database, range: number) {
         )
         .bind(since)
         .all<{ game: string; code: string; who: string }>()
-    ).results ?? [];
+    ).results ?? []);
   type Row = { game: string; invites: number; opened: number; sat: number; played: number; ours: number; fails: Record<string, number>; never: number };
   const games = new Map<string, Row>();
-  if (!made.length) return { range, games: [] as Row[] };
+  if (!made.length) return { range, games: [] as Row[], problems };
   const byCode = new Map(made.map((m) => [m.code, m]));
   const rows: { code: string; who: string; sid: string; at: number; kind: string; info: string; game: string }[] = [];
   const codes = made.map((m) => m.code);
   for (let i = 0; i < codes.length; i += 90) {
     const part = codes.slice(i, i + 90);
-    rows.push(
+    await step("who came", 0, async () => rows.push(
       ...((
         await db
           .prepare(
@@ -753,27 +764,28 @@ export async function invitesByGame(db: D1Database, range: number) {
           )
           .bind(...part)
           .all<{ code: string; who: string; sid: string; at: number; kind: string; info: string; game: string }>()
-      ).results ?? []),
+      ).results ?? [])),
     );
   }
   // played: a round of that game started in the same visit after sitting down
   const sat = rows.filter((r) => r.kind === "join");
   const played = new Set<string>();
-  // 4 values a row: D1 takes at most 100 bound values a query (60 rows = 240 made the whole card fail)
-  for (let i = 0; i < sat.length; i += 25) {
-    const part = sat.slice(i, i + 25);
-    const hits =
+  // Rounds started in those visits, matched here. (A UNION ALL of one SELECT per seat was used until 27 Nov 2026: D1 refuses
+  // compound SELECTs past a few terms, "too many terms in compound SELECT", and the whole card failed with it.)
+  const sids = [...new Set(sat.map((r) => r.sid))];
+  const starts = new Map<string, { game: string; at: number }[]>();
+  for (let i = 0; i < sids.length; i += 90) {
+    const part = sids.slice(i, i + 90);
+    const rs = await step("who played", [] as { sid: string; game: string; at: number }[], async () =>
       (
         await db
-          .prepare(
-            `SELECT DISTINCT j.code FROM (${part.map(() => "SELECT ? AS code, ? AS sid, ? AS at, ? AS game").join(" UNION ALL ")}) j
-             JOIN rounds r ON r.sid = j.sid AND r.game = j.game AND r.started = 1 AND r.at >= j.at - 60`,
-          )
-          .bind(...part.flatMap((r) => [r.code, r.sid, r.at, r.game]))
-          .all<{ code: string }>()
-      ).results ?? [];
-    for (const h of hits) played.add(h.code);
+          .prepare(`SELECT sid, game, at FROM rounds WHERE sid IN (${part.map(() => "?").join(",")}) AND started = 1`)
+          .bind(...part)
+          .all<{ sid: string; game: string; at: number }>()
+      ).results ?? []);
+    for (const r of rs) starts.set(r.sid, [...(starts.get(r.sid) ?? []), { game: r.game, at: r.at }]);
   }
+  for (const j of sat) if ((starts.get(j.sid) ?? []).some((r) => r.game === j.game && r.at >= j.at - 60)) played.add(j.code);
   const per = new Map<string, { opened: boolean; sat: boolean; fail: string | null }>();
   for (const r of rows) {
     const m = byCode.get(r.code);
@@ -798,7 +810,7 @@ export async function invitesByGame(db: D1Database, range: number) {
     }
     games.set(m.game, g);
   }
-  return { range, games: [...games.values()].sort((a, b) => b.ours - a.ours || b.invites - a.invites) };
+  return { range, games: [...games.values()].sort((a, b) => b.ours - a.ours || b.invites - a.invites), problems };
 }
 
 /**

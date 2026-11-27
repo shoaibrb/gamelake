@@ -1,3 +1,4 @@
+import { browserSent, browserSlice } from "./indexnow";
 /**
  * Site health: browser errors grouped by kind, games switched off for repairs, and detailed logging.
  *
@@ -174,7 +175,10 @@ export async function healthOverview(db: D1Database, status: string) {
 export async function healthRoutes(db: D1Database, path: string, method: string, url: URL, req: Request): Promise<Response> {
   const json = (x: unknown, status = 200) => new Response(JSON.stringify(x), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
   if (path === "health" && method === "GET") return json(await healthOverview(db, url.searchParams.get("status") ?? "open"));
+  // IndexNow from the admin's own browser (Cloudflare's shared addresses are refused, see server/indexnow.ts)
+  if (path === "health/indexnow" && method === "GET") return json(await browserSlice(db, url.origin));
   const b = method === "POST" ? ((await req.json().catch(() => ({}))) as Record<string, unknown>) : {};
+  if (path === "health/indexnow" && method === "POST") return json(await browserSent(db, b.urls));
   if (path === "health/off" && method === "POST") {
     const { off } = await readSwitches(db);
     if (!isId(b.game)) return json({ ok: false, error: "bad_game" }, 400);

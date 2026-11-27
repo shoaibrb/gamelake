@@ -458,6 +458,7 @@ function CronCard({ crons }: { crons?: Crons }) {
           <li>Accepted in total: {ix?.total ?? 0} pages</li>
           {ix?.why && ix.waiting ? <li>Search engine said: {ix.why}</li> : null}
         </ul>
+        <BrowserIndexNow refused={!!ix?.waiting} />
       </div>
       {errs.length > 0 && (
         <p>
@@ -466,6 +467,64 @@ function CronCard({ crons }: { crons?: Crons }) {
         </p>
       )}
     </section>
+  );
+}
+
+/** Bing refuses IndexNow from Cloudflare's shared addresses (every slice from the Worker got 429 while the same request
+ * from a home connection was accepted, 27 Nov 2026), so the team's browser sends the backlog: one page at a time, the
+ * single-page form of IndexNow, a short pause between them. The answer can't be read (another site), so a page counts
+ * as sent once its request went out. While the Worker is being refused this runs by itself when Health opens, at most
+ * once every 6 hours per browser. */
+const BING = "https://www.bing.com/indexnow";
+const AUTO_KEY = "gl-indexnow-auto";
+function BrowserIndexNow({ refused }: { refused: boolean }) {
+  const [state, setState] = useState<{ busy: boolean; done: number; of: number; left: number | null; total?: number; err?: string }>({ busy: false, done: 0, of: 0, left: null });
+  const send = useCallback(async () => {
+    setState({ busy: true, done: 0, of: 0, left: null });
+    try {
+      const { key, urls, left } = await api<{ key: string; urls: string[]; left: number }>("admin/health/indexnow");
+      setState((x) => ({ ...x, of: urls.length, left }));
+      const sent: string[] = [];
+      for (const u of urls) {
+        try {
+          await fetch(`${BING}?url=${encodeURIComponent(u)}&key=${key}`, { mode: "no-cors", credentials: "omit", referrerPolicy: "no-referrer" });
+          sent.push(u);
+        } catch {
+          /* blocked by an extension or offline: this page stays for later */
+        }
+        setState((x) => ({ ...x, done: sent.length }));
+        await new Promise((r) => setTimeout(r, 400));
+      }
+      const r = sent.length ? await api<{ total: number }>("admin/health/indexnow", { method: "POST", body: { urls: sent } }) : undefined;
+      setState({ busy: false, done: sent.length, of: urls.length, left: left - sent.length, total: r?.total });
+    } catch (e) {
+      setState((x) => ({ ...x, busy: false, err: String((e as { detail?: string; message?: string })?.detail ?? (e as Error)?.message ?? e) }));
+    }
+  }, []);
+  useEffect(() => {
+    if (!refused) return;
+    try {
+      const last = Number(localStorage.getItem(AUTO_KEY) ?? 0);
+      if (Date.now() - last < 6 * 3600 * 1000) return;
+      localStorage.setItem(AUTO_KEY, String(Date.now()));
+    } catch {
+      return;
+    }
+    void send();
+  }, [refused, send]);
+  return (
+    <p style={{ margin: "8px 0 0", fontSize: 13 }}>
+      <button type="button" className={s.outline} disabled={state.busy} onClick={send}>
+        {state.busy ? `Sending ${state.done} of ${state.of || "…"}` : "Send 50 now from this browser"}
+      </button>{" "}
+      <span style={{ color: "var(--ink-muted)" }}>
+        {state.err
+          ? `Couldn't send: ${state.err}`
+          : !state.busy && state.of
+            ? `${state.done} pages sent to Bing${state.left ? `, ${state.left} still to send` : ", nothing left"}.`
+            : "Bing turns the server away, so your browser sends the pages (also by itself when this page opens)."}
+      </span>
+    </p>
   );
 }
 

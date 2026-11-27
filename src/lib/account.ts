@@ -84,6 +84,8 @@ function setAccount(a: Stored | null) {
 }
 
 export class ApiError extends Error {
+  /** The server's own words for a failure, sent to the team only (admin routes). */
+  detail?: string;
   constructor(
     public status: number,
     public code: string,
@@ -150,7 +152,10 @@ export async function api<T>(
     const code = (data as { error?: string } | null)?.error ?? "offline";
     if (res.status === 503 || data === null) offline = true;
     if (res.status === 401 && code === "no_session") setAccount(null);
-    throw new ApiError(res.status, code);
+    const err = new ApiError(res.status, code);
+    const detail = (data as { detail?: unknown } | null)?.detail;
+    if (typeof detail === "string") err.detail = detail;
+    throw err;
   }
   return data as T;
 }

@@ -1516,7 +1516,14 @@ async function handle(ctx: EventContext<Env, string, unknown>, db: D1Database, u
       const sub = path.slice(6);
       const need = permFor(sub);
       if (need && !staff.perms.includes(need)) return fail(403, "no_permission");
-      return await admin(db, sub, method, url, req, user, staff, env);
+      try {
+        return await admin(db, sub, method, url, req, user, staff, env);
+      } catch (e) {
+        if (e instanceof SyntaxError || (e instanceof Error && e.message === "too large")) throw e;
+        // the team sees the real cause (27 Nov 2026: a bare "server_error" hid a broken card through four releases)
+        console.error(e);
+        return json({ error: "server_error", detail: String((e as Error)?.message ?? e).slice(0, 300) }, 500);
+      }
     }
 
     return fail(404, "not_found");
