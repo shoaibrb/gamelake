@@ -5,7 +5,7 @@
  * with its own music (romance.ts). A game wraps its board in <VelvetRoot>, shows <VelvetTitle> before a round,
  * passes `endSkin={velvetEnd(theme, locale)}` to GameShell and `look={v.online}` to OnlineOverlay.
  */
-import { contrast, inkOn } from "@/lib/contrast";
+import { inkOn, mixHex, overHex, readableOn } from "@/lib/contrast";
 import { MenuClose } from "../MenuClose";
 import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from "react";
 import type { Locale } from "@/lib/i18n";
@@ -84,14 +84,16 @@ export function useVelvet(id: string) {
   return { theme, style, sfx, look };
 }
 
-/** Secondary text: the theme's soft colour when it reads on both ends of the card, else the full ink. */
-function softOn(th: VTheme): string {
-  const a = contrast(th.soft, th.bg[1]), b = contrast(th.soft, th.bg[2]);
-  if (a == null || b == null || Math.min(a, b) >= 4.5) return th.soft;
-  return `color-mix(in srgb, ${th.soft} 45%, ${th.ink})`;
+/** What text on the backdrop can sit on: the three stops, and the top ones under the soft light. */
+function backdrops(th: VTheme): string[] {
+  const glow = th.glow.replace(/,\s*([\d.]+)\s*\)$/, (_, a) => `, ${(+a * 0.6).toFixed(3)})`);
+  return [...th.bg, overHex(glow, th.bg[0]), overHex(glow, th.bg[1])];
 }
 
 export function themeVars(th: VTheme): CSSProperties {
+  const back = backdrops(th);
+  // the option tiles sit on a lighter glass over the backdrop
+  const glass = [...th.bg, ...th.bg.map((b) => mixHex(b, "#ffffff", 0.22))];
   return {
     "--v-bg1": th.bg[0],
     "--v-bg2": th.bg[1],
@@ -101,7 +103,9 @@ export function themeVars(th: VTheme): CSSProperties {
     "--v-on-accent": inkOn(th.accent, th.accentInk),
     "--v-accent2": th.accent2,
     "--v-ink": th.ink,
-    "--v-soft": softOn(th),
+    "--v-soft": readableOn(th.soft, back, th.ink),
+    "--v-kicker": readableOn(th.accent, back, th.ink),
+    "--v-choice-soft": readableOn(th.soft, glass, th.ink),
     "--v-card": th.card,
     "--v-card-ink": th.cardInk,
   } as CSSProperties;

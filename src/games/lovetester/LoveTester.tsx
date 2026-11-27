@@ -1,5 +1,6 @@
 "use client";
 
+import { readableOn } from "@/lib/contrast";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import { GameShell, type EndCard } from "../shared/GameShell";
@@ -47,7 +48,8 @@ type OV = { track: TrackId; phase: "ready" | "play" | "done"; ready: boolean; th
 
 const NAMES_KEY = "gl-cpl-names";
 const COUNT_MS = 3000;
-const LEVEL_COLORS = ["#6fd3ff", "#8ab6d6", "#c78bff", "#ff6f9a", "#ff2d5f", "#ffd1de"];
+// each level's colour, lifted where needed so its name reads on the cabinet's dark panel (4.5:1)
+const LEVEL_COLORS = ["#6fd3ff", "#8ab6d6", "#c78bff", "#ff6f9a", "#ff2d5f", "#ffd1de"].map((c) => readableOn(c, ["#4a0b1e", "#3a0818"], "#ffffff", 4.6));
 
 /** The beat: a soft kick on every beat, a tick between, a bell on the one; scheduled on the audio clock. */
 function scheduleBeats(beats: number[], startPerf: number) {

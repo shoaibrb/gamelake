@@ -880,7 +880,10 @@ exception. A game's primary button pair (`--cz-btn` / `--cz-btn-ink`, `--cz-on` 
 every gradient stop: bright or pastel fills keep their colour and take dark text, calm or deep looks deepen the fill. `--cz-accent` and
 `--cz-sub` are used as small text on the start card, so they must pass on its paper too. On the deep #294164 panels secondary text is
 `--ink-muted-on-deep` (#a0b0c3), never `--ink-muted`. Audit, fix list and the approved picks: project docs gamelake-contrast-audit and
-gamelake-contrast-fix-handoff (couples games and the Valentine page were left for their own redo).
+gamelake-contrast-fix-handoff. Couples games and the Valentine page done 28 Nov 2026: the Velvet kit works out readable text from each
+theme (`readableOn` in src/lib/contrast.ts: `--v-kicker`, `--v-soft`, `--v-choice-soft` checked against every backdrop stop and the glass
+tiles), 21 Questions' rose backdrop deepened, stars still to win are 40% white (3:1). Scan: `/home/claude/tests/cpl/run.py` (out/ on 8791;
+gradient lines such as MASH's ruled paper and Seesaw's sky read as false failures, check the screenshot).
 
 ## Hard rule: skill decides, never the player's pattern (Shoaib, 21 Nov 2026)
 GameLake is not an "ad farm" puzzle site. Many puzzle games read how you play (where you leave holes, which pieces you need, how

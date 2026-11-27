@@ -241,7 +241,7 @@
 }
 .stars i {
   font-style: normal;
-  color: rgba(255, 255, 255, 0.18);
+  color: rgba(255, 255, 255, 0.4);
 }
 .stars i[data-on] {
   color: #ffd36b;
@@ -492,7 +492,7 @@
 }
 .num {
   font: 800 0.8rem/1 var(--font-sans, Figtree, system-ui, sans-serif);
-  color: rgba(251, 238, 254, 0.45);
+  color: rgba(251, 238, 254, 0.62);
   font-variant-numeric: tabular-nums;
   text-align: right;
 }

@@ -108,7 +108,7 @@
   font: 800 12px/1 var(--font-sans, Figtree, sans-serif);
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #b0233a;
+  color: #8a1a2d;
 }
 .title {
   margin: 0;
@@ -155,7 +155,7 @@
   display: flex;
   gap: 12px;
   align-items: center;
-  opacity: 0.55;
+  opacity: 0.8;
   font: 700 22px/1.1 "Caveat", cursive;
   color: #4a2a18;
 }
@@ -176,7 +176,7 @@
   font: 800 14px var(--font-sans, Figtree, sans-serif);
 }
 .steps li[data-done] b {
-  background: #e2465b;
+  background: #c23447;
   color: #fff;
 }
 .steps em {

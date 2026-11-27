@@ -177,7 +177,7 @@
   background: rgba(255, 255, 255, 0.6);
 }
 .letters .red {
-  color: #e2346a;
+  color: #c62a5c;
 }
 .intro {
   flex: 1 1 280px;
@@ -192,7 +192,7 @@
   gap: 4px 12px;
   font-family: "Permanent Marker", var(--font-display, "Bricolage Grotesque"), sans-serif;
   font-size: 16px;
-  color: #e2346a;
+  color: #c62a5c;
 }
 .nameLine input {
   flex: 1 1 200px;
@@ -234,7 +234,7 @@
   font-family: "Permanent Marker", var(--font-display, "Bricolage Grotesque"), sans-serif;
   font-size: 15px;
   letter-spacing: 0.04em;
-  color: #e2346a;
+  color: #c62a5c;
   text-transform: uppercase;
 }
 .dice {
@@ -295,7 +295,7 @@ input.opt:focus {
   font-family: "Permanent Marker", var(--font-display, "Bricolage Grotesque"), sans-serif;
   font-weight: 400;
   font-size: 15px;
-  color: #e2346a;
+  color: #c62a5c;
 }
 .hl {
   background: rgba(255, 242, 122, 0.85);
@@ -359,7 +359,7 @@ input.opt:focus {
   font-family: "Permanent Marker", var(--font-display, "Bricolage Grotesque"), sans-serif;
   font-size: 44px;
   line-height: 1;
-  color: #e2346a;
+  color: #c62a5c;
 }
 
 /* ---------- counting / result ---------- */
@@ -379,7 +379,7 @@ input.opt:focus {
 .magic {
   font-family: "Permanent Marker", var(--font-display, "Bricolage Grotesque"), sans-serif;
   font-size: clamp(20px, 4cqi, 30px);
-  color: #e2346a;
+  color: #c62a5c;
 }
 .skip {
   min-height: 40px;
@@ -413,7 +413,7 @@ input.opt:focus {
 .magicSmall {
   font-family: "Permanent Marker", var(--font-display, "Bricolage Grotesque"), sans-serif;
   font-size: 15px;
-  color: #e2346a;
+  color: #c62a5c;
 }
 .futureTitle {
   margin: 0;

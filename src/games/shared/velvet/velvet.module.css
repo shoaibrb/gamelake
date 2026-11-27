@@ -12,7 +12,7 @@
   --v-btn-radius: 999px;
   --v-panel: rgba(255, 255, 255, 0.07);
   --v-panel-ink: var(--v-ink);
-  --v-panel-soft: var(--v-soft);
+  --v-panel-soft: var(--v-choice-soft, var(--v-soft));
   --v-panel-edge: rgba(255, 255, 255, 0.14);
   --v-choice: rgba(255, 255, 255, 0.06);
   --v-choice-edge: rgba(255, 255, 255, 0.16);
@@ -317,7 +317,7 @@
   font-weight: 800;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--v-accent);
+  color: var(--v-kicker, var(--v-accent));
 }
 .name {
   margin: 0;
@@ -900,7 +900,7 @@
   font-size: 1.2rem;
 }
 .a_jar .menu .go {
-  background: #c46a7a;
+  background: #a55966;
   color: #fff6ef;
   box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.4), 0 0 0 2px #8e4a58, 0 10px 20px rgba(60, 20, 20, 0.3);
 }
@@ -919,7 +919,7 @@
   color: color-mix(in srgb, var(--v-card-ink) 65%, transparent);
 }
 .a_jar .endCard .go {
-  background: #c46a7a;
+  background: #a55966;
   color: #fff6ef;
 }
 .a_jar .endCard .ghost {

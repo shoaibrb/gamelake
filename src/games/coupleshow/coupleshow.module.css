@@ -121,10 +121,10 @@
   box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.3), 0 14px 30px rgba(0, 0, 0, 0.4);
 }
 .pink .desk {
-  background: linear-gradient(180deg, #ff4f86, #2a1030);
+  background: linear-gradient(180deg, #c4386a, #2a1030);
 }
 .blue .desk {
-  background: linear-gradient(180deg, #4f8bff, #2a1030);
+  background: linear-gradient(180deg, #3566cc, #2a1030);
 }
 .pname {
   display: block;
@@ -224,7 +224,7 @@
   font: 800 clamp(14px, 2cqi, 17px)/1.1 var(--font-display, "Bricolage Grotesque"), sans-serif;
   letter-spacing: 0.06em;
   color: #fff;
-  background: radial-gradient(circle at 40% 30%, #ff7a6a, #e0281f 55%, #8a0a06);
+  background: radial-gradient(circle at 40% 18%, #ff7a6a, #d8261d 38%, #8a0a06);
   box-shadow: inset 0 -6px 0 rgba(0, 0, 0, 0.3), 0 0 0 8px #2a2230, 0 0 0 11px #ffcf5a, 0 14px 30px rgba(0, 0, 0, 0.5);
   cursor: pointer;
   margin: 12px 0 4px;
@@ -307,10 +307,10 @@
   border-radius: 14px 14px 4px 4px;
 }
 .nameBox.pink {
-  background: linear-gradient(180deg, #ff4f86, #5a1a46);
+  background: linear-gradient(180deg, #c4386a, #5a1a46);
 }
 .nameBox.blue {
-  background: linear-gradient(180deg, #4f8bff, #2a1a56);
+  background: linear-gradient(180deg, #3566cc, #2a1a56);
 }
 .nameBox span {
   font: 800 11px var(--font-sans, Figtree, sans-serif);

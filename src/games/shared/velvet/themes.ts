@@ -80,8 +80,8 @@ export const VELVET: Record<string, VTheme> = {
   },
   twentyone: {
     arch: "jar",
-    bg: ["#c98b8b", "#a8676f", "#7f4a56"],
-    glow: "rgba(255, 240, 230, 0.4)",
+    bg: ["#975a62", "#844d57", "#683a46"],
+    glow: "rgba(255, 240, 230, 0.22)",
     accent: "#f7ead6",
     accentInk: "#4a2a2a",
     accent2: "#ffd1c4",

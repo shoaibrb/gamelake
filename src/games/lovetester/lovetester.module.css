@@ -83,7 +83,7 @@
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: #fff;
-  background: radial-gradient(120% 140% at 50% 0%, #ff8fb0 0%, #ff2d5f 55%, #c4113f 100%);
+  background: radial-gradient(120% 140% at 50% 0%, #c03f67 0%, #c4123f 55%, #9c0d32 100%);
   box-shadow:
     0 0 0 4px #e9d6dc,
     0 0 0 6px #6b1229,
@@ -167,7 +167,7 @@
   text-transform: uppercase;
 }
 .levels li {
-  opacity: 0.55;
+  opacity: 1;
   white-space: nowrap;
 }
 .levels li.lvOn {

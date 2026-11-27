@@ -225,7 +225,8 @@
 .hudStars i,
 .bigStars i {
   font-style: normal;
-  color: rgba(255, 255, 255, 0.2);
+  /* stars still to win: dim, but readable (3:1) */
+  color: rgba(255, 255, 255, 0.4);
 }
 .cardStars i.on,
 .hudStars i.on {
