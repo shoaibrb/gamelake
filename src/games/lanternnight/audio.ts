@@ -25,6 +25,13 @@ export const lanternSfx = {
     }
     if (n > 8) hiss({ f: 2400, to: 1400, q: 0.8, dur: Math.min(2.4, n * gap * 0.6), vol: 0.012, attack: 0.3, delay: chimes * gap });
   },
+  /** a tap on a lantern that is still lit: one small, quiet chime */
+  spark() {
+    const now = performance.now();
+    if (now - lastChain < 45) return;
+    lastChain = now;
+    osc({ type: "sine", f: note(1046.5, PENT[Math.floor(Math.random() * 5)]), dur: 0.22, vol: 0.012, attack: 0.003 });
+  },
   helper() {
     osc({ type: "sine", f: 98, to: 70, dur: 0.22, vol: 0.035, attack: 0.004 });
   },

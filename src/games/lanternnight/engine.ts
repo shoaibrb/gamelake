@@ -1,7 +1,7 @@
 // Lantern Night: the idle economy. Pure and deterministic (shared with the Challenge table, tables/src/plugins/lanternnight.ts).
 // Light is the money. A tap on an unlit lantern lights it, and every unlit lantern within its reach lights from it, and so
 // on: a chain. Each lantern in a chain pays a little more than the one before. A lit lantern stays lit for a while, then
-// goes dark and can be lit again. Long chains send sky lanterns up; when the sky holds SKY_GOAL the festival moves on to a
+// goes dark and can be lit again; tapping a lit one gives a small spark (every tap pays). Long chains send sky lanterns up; when the sky holds SKY_GOAL the festival moves on to a
 // new town (the glow bonus and the lantern book stay). Lamplighters tap for you. Same fixed rules for everyone: what a
 // lamplighter lights and which design a chain finds come only from the seed and the counters (fair play).
 import { KINDS, TOWNS, spotAt, town, type Kind, type Spot, type TownId } from "./towns";
@@ -41,8 +41,11 @@ export const HELP_S = 6;
 
 export const REACH0 = 1.45;
 export const REACH_UP = 1.15;
-export const LIT_S = 6;
-export const BURN_S = 1.5;
+/** how long a lantern stays lit (Shoaib, 27 Nov 2026: 6 s made you wait between taps) */
+export const LIT_S = 3;
+/** a tap on a lit lantern: this share of its value (Bright sparks adds SPARK_UP a level) */
+export const SPARK_K = 0.25;
+export const SPARK_UP = 0.125;
 /** each lantern in a chain pays this much more than the one before (share of its own value) */
 export const CHAIN_K = 0.02;
 /** the festival's sky: SKY_GOAL lanterns rise as the town gathers light, the last one at the town's goal */
@@ -118,7 +121,8 @@ export const bookMult = (s: State) => 1 + s.found.length * BOOK_BONUS;
 export const mult = (s: State) => Math.pow(1.4, s.up.bright) * townMult(s) * bookMult(s);
 export const kindValue = (s: State, k: Kind) => KIND[k].value * Math.pow(2, Math.floor(s.lv[k] / MILESTONE)) * mult(s);
 export const reach = (s: State) => REACH0 * Math.pow(REACH_UP, s.up.glow);
-export const litFor = (s: State) => LIT_S + BURN_S * s.up.burn;
+export const litFor = (_s: State) => LIT_S;
+export const sparkK = (s: State) => SPARK_K + SPARK_UP * s.up.burn;
 export const helpGap = (s: State) => (s.helpers > 0 ? (HELP_S * Math.pow(0.85, s.up.quick)) / s.helpers : Infinity);
 export const chainK = (s: State) => CHAIN_K + 0.005 * s.up.drum;
 export const goalOf = (s: State) => GOAL0 * Math.pow(GOAL_X, s.towns);
@@ -147,7 +151,7 @@ export const isLit = (s: State, i: number, at = s.st) => s.lit[i] > at;
 // ------------------------------------------------------------------------------------------------ chains
 /** `order` = every lantern the flame passed (lit ones are relit, so a group stays in step); `fresh` = how many of them were dark
  *  (only those pay and count as the chain) */
-export type Chain = { order: number[]; depth: number[]; fresh: number; got: number; sky: number; find: number };
+export type Chain = { order: number[]; depth: number[]; fresh: number; got: number; sky: number; find: number; spark?: boolean };
 /**
  * What a tap on spot `i` would light at time `at` (nothing is changed): the flame spreads to every owned lantern within reach,
  * breadth first; a lantern that is still lit passes it on (and is relit) but pays nothing. `depth` is how many hops from the
@@ -216,11 +220,26 @@ function fire(s: State, i: number, at: number): Chain | null {
   return c;
 }
 
-/** a person's tap on spot i */
+/** a tap on an owned lantern that is still lit: a small spark of its own (it stays lit as it was) */
+export function sparkFrom(s: State, i: number, at = s.st): Chain | null {
+  if (!ownSet(s)[i] || !isLit(s, i, at)) return null;
+  return { order: [i], depth: [0], fresh: 0, got: kindValue(s, town(s.town).spots[i].k) * sparkK(s), sky: 0, find: -1, spark: true };
+}
+/** what a person's tap on spot i would do now: a chain from a dark lantern, a spark from a lit one */
+export const tapFrom = (s: State, i: number, at = s.st) => chainFrom(s, i, at) ?? sparkFrom(s, i, at);
+
+/** a person's tap on spot i (lamplighters only ever start chains) */
 export function tap(s: State, i: number): Chain | null {
   const c = fire(s, i, s.st);
-  if (c) s.taps++;
-  return c;
+  if (c) {
+    s.taps++;
+    return c;
+  }
+  const k = sparkFrom(s, i, s.st);
+  if (!k) return null;
+  gain(s, k.got);
+  s.taps++;
+  return k;
 }
 
 export type HelperTap = { at: number; spot: number; chain: Chain };
@@ -313,7 +332,9 @@ export function estRate(s: State, taps = 0): number {
   const n = g.reduce((a, x) => a + x.size, 0);
   let r = 0;
   for (const x of g) r += Math.min(x.pay / lit, per * (x.size / n) * x.pay);
-  return Math.min(r, all / lit);
+  // your own taps that land on lit lanterns spark (about half of them once chains are going)
+  const spark = taps > 0 ? taps * 0.5 * sparkK(s) * (all / n) : 0;
+  return Math.min(r, all / lit) + spark;
 }
 
 /** light earned while away (s): the lamplighters, at half speed, capped (Long night adds hours) */

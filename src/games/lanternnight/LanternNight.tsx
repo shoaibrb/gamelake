@@ -25,7 +25,7 @@ import { No3d } from "../shared/No3d";
 import { unlock, haptic } from "../shared/sfx";
 import { addFontCss } from "../shared/fontLink";
 import {
-  BOOK_N, KIND, KINDS, MAX_HELPERS, SKY_GOAL, TOWNS, TOWN_BONUS, UPS, advise, buy as buyKind, buyUp, canBuy, canHire, canUp, chainFrom,
+  BOOK_N, KIND, KINDS, MAX_HELPERS, SKY_GOAL, TOWNS, TOWN_BONUS, UPS, advise, buy as buyKind, buyUp, canBuy, canHire, canUp, chainFrom, tapFrom,
   chainK, costOf, festivalDone, fmt, further, helpGap, helperCost, hire, isLit, litFor, moveOn, newState, offline, opened, ownedSpots,
   room, sanitize, skyCount, skyShare, step, tap, upCost, type Advice, type Chain, type HelperTap, type Kind, type State, type TownId,
   type UpId,
@@ -503,13 +503,25 @@ export function LanternNight({ locale }: { locale: Locale }) {
       const probe = clone(raceBase.current);
       const at = Math.max(raceLastT.current, Math.ceil(raceNow() * 10)) / 10;
       if (at > probe.t) step(probe, at - probe.t);
-      c = chainFrom(probe, spot);
-      if (!c || isLit(g, spot) || !raceAct(TAP, spot)) return;
+      c = tapFrom(probe, spot);
+      if (!c || !raceAct(TAP, spot)) return;
     } else {
       c = tap(st.current, spot);
       if (!c) return;
     }
     const g = st.current;
+    if (c.spark) {
+      // a tap on a lit lantern: a small spark of its own (every tap pays; chains still start from dark ones)
+      sc.current?.fire([spot], [0], g.st, g.lit[spot] > g.st ? g.lit[spot] : g.st + litFor(g));
+      sfx.spark();
+      const box = host.current?.getBoundingClientRect();
+      if (box) {
+        const id = ++popId.current;
+        setPops((ps) => [...ps.slice(-5), { id, x: x - box.left, y: y - box.top, n: 0, got: fmt(c.got) }]);
+        setTimeout(() => setPops((ps) => ps.filter((p) => p.id !== id)), 1200);
+      }
+      return;
+    }
     sc.current?.fire(c.order, c.depth, g.st, g.lit[spot] > g.st ? g.lit[spot] : g.st + litFor(g));
     sfx.chain(c.fresh, 0.085);
     if (c.fresh >= 8) haptic(15);
@@ -896,7 +908,7 @@ export function LanternNight({ locale }: { locale: Locale }) {
             {hint?.kind === "tap" && hintAt && <div className={s.tapRing} style={{ left: hintAt.x, top: hintAt.y }} />}
             {pops.map((p) => (
               <div key={p.id} className={s.chainPop} style={{ left: p.x, top: p.y - 24 }} aria-hidden="true">
-                <b>{fill(t.chain, { n: p.n })}</b>
+                {p.n > 0 && <b>{fill(t.chain, { n: p.n })}</b>}
                 <small>+{p.got} {t.light}</small>
               </div>
             ))}

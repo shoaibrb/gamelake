@@ -1592,8 +1592,10 @@ amber light, vermilion festival meter, Fraunces (`/fonts/letterpress.css`). The 
   `chainFrom`: breadth first through owned lanterns within reach; a lit lantern passes the flame on but pays nothing; each fresh lantern
   pays `1 + chainK × n` more; ≥ `SKY_MIN` 40 fresh = a sky lantern (+25%); ≥ 20 sometimes finds a book design (30, +3% each). Festival
   = light gathered ≥ `goalOf` (2B × 1.25 per town); the sky meter is log-scaled (`skyShare`). `moveOn` keeps +50% a town, the book and
-  records. Teach me `advise` (best tap or the buy that pays back fastest, with lookahead). Sim `/home/claude/tools/lantern/sim.ts`
-  (first town ~1 h 50, the 4th ~1 h).
+  records. Every tap pays (27 Nov 2026, Shoaib: "I have to wait till lights are off to click"): a tap on a lit lantern is a
+  spark (`sparkFrom`, `SPARK_K` 0.25 of its value, +`SPARK_UP` a level of the `burn` upgrade, now "Bright sparks"), chains still
+  start only from dark ones, lanterns stay lit `LIT_S` 3 s (was 6). Teach me `advise` (best tap or the buy that pays back fastest, with lookahead). Sim `/home/claude/tools/lantern/sim.ts`
+  (first town ~1 h since the 3 s lanterns, was ~1 h 50).
 - `town3d.ts` (three.js, import() behind the start card): the town built in code with Poly Haven CC0 scans (`public/lanternnight/`, phones
   `m/`), instanced paper lanterns with a small shader, additive glows, pools and reflections, sky lanterns, a sky dome; `fire(order,
   depth, at, until)` animates a chain; `screenOf` gives WINDOW pixels (the page subtracts the box). Viewer without a site build:
