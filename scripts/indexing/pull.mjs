@@ -1,7 +1,7 @@
 // Before every build: what was decided in the admin since the last commit (src/lib/indexPlan.ts, src/content/authors.ts).
 // - index plan steps released in Admin › Search indexing → src/data/indexing/released.json
 // - authors and their guides from Admin › Authors → src/data/authors.json
-// A 404 (a live site older than this script) keeps the committed files. Any other failure on Cloudflare's build machine stops
+// A live site older than this script (404, or the old API's 401) keeps the committed files. Any other failure on Cloudflare's build machine stops
 // the build: building with stale data could put released pages back to noindex or drop an author, and a failed build leaves
 // the live site as it was. Locally the committed files are used.
 import { writeFileSync } from "node:fs";
@@ -15,7 +15,10 @@ for (let i = 0; i < 3 && !data; i++) {
     const timer = setTimeout(() => ctrl.abort(), 10000);
     const res = await fetch(`${url}?b=${Date.now()}`, { signal: ctrl.signal });
     clearTimeout(timer);
-    if (res.status === 404) {
+    // A live site older than this script has no /api/sitedata: it answers 404, or 401 "no_session" (its API asks for a
+    // sign-in on any address it doesn't know). Either way there is nothing released to lose yet.
+    const old = res.status === 404 || (res.status === 401 && (await res.clone().json().catch(() => ({}))).error === "no_session");
+    if (old) {
       console.log("sitedata: not on the live site yet, kept the committed files");
       process.exit(0);
     }
