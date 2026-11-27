@@ -20,6 +20,7 @@ import { idleAlternates } from "@/lib/idleGames";
 import { ioAlternates } from "@/lib/ioGames";
 import { VIEW_CATEGORIES, categoryAlternates } from "@/lib/categories";
 import { variantAlternates, variants } from "@/lib/variants";
+import { variantIndexIn } from "@/lib/variantIndex";
 import { hreflang, locales, localePath, type Locale } from "@/lib/i18n";
 import { siteUrl } from "@/lib/seo";
 import { indexable, pathOf } from "@/lib/indexPlan";
@@ -102,7 +103,12 @@ function allEntries(): MetadataRoute.Sitemap {
       // a game indexed in only some languages lists just those pages
       return g.indexIn ? partialEntries(Object.fromEntries(g.indexIn.map((l) => [l, all[l]])), 0.8) : entries(all, 0.8);
     }),
-    ...variants.flatMap((v) => entries(variantAlternates(v), 0.7)),
+    ...variants.flatMap((v) => {
+      const all = variantAlternates(v);
+      const only = variantIndexIn(v.id);
+      // a variation indexed in only some languages lists just those pages (src/lib/variantIndex.ts)
+      return only ? partialEntries(Object.fromEntries(only.map((l) => [l, all[l]])), 0.7) : entries(all, 0.7);
+    }),
     ...VIEW_CATEGORIES.flatMap((c) => entries(categoryAlternates(c), 0.9)),
     ...entries(dailyAlternates, 0.9),
     ...entries(couplesAlternates, 0.8),

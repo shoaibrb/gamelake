@@ -17,6 +17,7 @@ import { isLocale, prefixedLocales } from "@/lib/i18n";
 import { defaultGameDescription, defaultGameTitle, gameSeoFor } from "@/lib/gameTitles";
 import type { Viewport } from "next";
 import { indexOnly, pageMetadata, partialMetadata, textViewport, viewport } from "@/lib/seo";
+import { variantIndexIn } from "@/lib/variantIndex";
 import { findVariantBySlug, parentOf, variantAlternates, variants } from "@/lib/variants";
 
 /**
@@ -77,13 +78,18 @@ export async function generateMetadata({ params }: { params: Params }) {
   }
   if (found.kind === "variant") {
     const { lang, variant } = found;
-    return pageMetadata({
-      locale: lang,
-      title: `${variant.seo[lang].title} | GameLake`,
-      description: variant.seo[lang].description,
-      alternates: variantAlternates(variant),
-      image: variantImage(variant, coverImage(parentOf(variant), lang), lang),
-    });
+    return indexOnly(
+      pageMetadata({
+        locale: lang,
+        title: `${variant.seo[lang].title} | GameLake`,
+        description: variant.seo[lang].description,
+        alternates: variantAlternates(variant),
+        image: variantImage(variant, coverImage(parentOf(variant), lang), lang),
+      }),
+      lang,
+      variantAlternates(variant),
+      variantIndexIn(variant.id),
+    );
   }
   const { lang, game } = found;
   const seo = gameSeoFor(game.id, lang);

@@ -608,8 +608,9 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "Jogo de pintar grátis: escolha a cor, pinte os números e veja o desenho surgir. 25 desenhos, um novo por dia e pinte com até 4 amigos.",
     },
     tr: {
-      title: "Sayılarla Boyama: Ücretsiz Online Oyna",
-      description: "Sayılarla boyamayı ücretsiz oyna: üç boyutta 25 resim, her gün yeni bir resim ve en çok 4 arkadaşla birlikte boyama. İndirme yok.",
+      // Ahrefs TR 28 Nov 2026: piksel boyama 7.2K KD 0, online colouring games rank 4th and 5th: same game, so it shares the title (no second page)
+      title: "Sayılarla Boyama: Piksel Boyama Oyunu",
+      description: "Sayılarla ve piksel boyamayı ücretsiz oyna: kareleri numarasına göre boya, 25 resim, üç boyut, her gün yeni resim, 4 arkadaşla birlikte.",
     },
     fr: {
       title: "Coloriage magique en ligne : gratuit",

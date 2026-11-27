@@ -927,6 +927,11 @@ Shoaib approved the triage of every sitemap URL against 3 months of Search Conso
   `settings.indexing.notify` (default Shoaib's Gmail, from hello@gamelake.com; again after a week) and the admin tab shows a dot.
   Release in the admin → D1 `settings` key `rebuild` → the cron's `kickRebuild` starts a Pages deployment with `PAGES_TOKEN`
   (no token: the admin says to deploy by hand or push). Undo = "Hold again".
+- Variation pages (28 Nov 2026): `src/lib/variantIndex.ts` says which languages of each variation (`variants.ts`) ask to be indexed:
+  5+ Search Console impressions in 90 days, or the variation's own market (a map pack's country, the market in its Ahrefs note);
+  the rest say noindex, leave the sitemap and hreflang (players keep them). Seasonal pages are `null` (all languages) until mid-January,
+  then decide from the season's numbers. The difficulty pages are NOT duplicates: es "solitario spider 1 palo" outranks the main Spider
+  page (pos 10.8, 1,253 impressions). A new variation needs an entry there (the type check fails without one).
 - `/stockfish/*` (the chess engine's files) answers `X-Robots-Tag: noindex` (public/_headers): Google had indexed /stockfish/.
 
 ## Authors (27 Nov 2026)

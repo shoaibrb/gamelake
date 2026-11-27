@@ -4,6 +4,7 @@ import { GameView, gameAlternates } from "@/components/GameView";
 import { findGameBySlug, games, type Game, coverImage } from "@/lib/games";
 import { gameSeoFor } from "@/lib/gameTitles";
 import { indexOnly, pageMetadata } from "@/lib/seo";
+import { variantIndexIn } from "@/lib/variantIndex";
 import { findVariantBySlug, parentOf, validateVariants, variantAlternates, variants } from "@/lib/variants";
 
 export const dynamicParams = false;
@@ -32,13 +33,18 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const variant = findVariantBySlug("en", slug);
   if (variant) {
     const parent = parentOf(variant);
-    return pageMetadata({
-      locale: "en",
-      title: `${variant.seo.en.title} | GameLake`,
-      description: variant.seo.en.description,
-      alternates: variantAlternates(variant),
-      image: variantImage(variant, coverImage(parent, "en"), "en"),
-    });
+    return indexOnly(
+      pageMetadata({
+        locale: "en",
+        title: `${variant.seo.en.title} | GameLake`,
+        description: variant.seo.en.description,
+        alternates: variantAlternates(variant),
+        image: variantImage(variant, coverImage(parent, "en"), "en"),
+      }),
+      "en",
+      variantAlternates(variant),
+      variantIndexIn(variant.id),
+    );
   }
   const game = findGameBySlug("en", slug);
   if (!game) return {};
