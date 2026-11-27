@@ -8,6 +8,92 @@ import type { Locale } from "./i18n";
  * Trademarks never appear here (CLAUDE.md rule 7).
  */
 export const gameSeo: Record<string, Partial<Record<Locale, { title: string; description: string }>>> = {
+  nonograms: {
+    de: {
+      title: "Nonogramm kostenlos online lösen",
+      description: "Nonogramm kostenlos online: färbe Felder nach den Zahlen am Rand, bis ein Bild entsteht. Leicht, Mittel, Schwer und jeden Tag ein neues Rätsel.",
+    },
+    es: {
+      title: "Nonogramas gratis online: puzles de lógica",
+      description: "Nonogramas gratis online: pinta casillas según los números de los bordes hasta descubrir el dibujo. Fácil, Medio, Difícil y un nonograma diario.",
+    },
+    it: {
+      title: "Nonogram gratis online: puzzle di logica",
+      description: "Nonogram gratis online: colora le caselle seguendo i numeri ai bordi fino a scoprire il disegno. Facile, Medio, Difficile e un puzzle al giorno.",
+    },
+  },
+  freecell: {
+    pt: {
+      title: "FreeCell online grátis: paciência clássica",
+      description: "FreeCell online grátis: a paciência em que quase toda partida tem solução. Quatro células livres, desfazer e dicas, sem baixar nada.",
+    },
+  },
+  solitaire: {
+    tr: {
+      title: "Solitaire Oyna: Ücretsiz Online Kart Oyunu",
+      description: "Solitaire oyna, ücretsiz ve indirmeden: klasik Klondike, 1 veya 3 kart çekme, sınırsız geri alma ve ipucu. Her gün yeni bir dağıtım.",
+    },
+    pt: {
+      title: "Paciência: jogar paciência online grátis",
+      description: "Jogar paciência online grátis: Klondike clássico, virar 1 ou 3 cartas, desfazer à vontade e dicas. Uma nova distribuição todo dia, sem baixar.",
+    },
+  },
+  sudoku: {
+    it: {
+      title: "Sudoku online gratis: gioca nel browser",
+      description: "Sudoku online gratis: Facile, Medio e Difficile, un sudoku nuovo ogni giorno, note e suggerimenti. Gioca nel browser senza scaricare nulla.",
+    },
+    pl: {
+      title: "Sudoku za darmo online bez pobierania",
+      description: "Sudoku za darmo online: poziomy łatwy, średni i trudny, codziennie nowe sudoku, notatki i podpowiedzi. Graj w przeglądarce bez pobierania.",
+    },
+    tr: {
+      title: "Sudoku Oyna: Ücretsiz Online Sudoku",
+      description: "Sudoku oyna, ücretsiz ve indirmeden: Kolay, Orta ve Zor bulmacalar, her gün yeni bir sudoku, not alma ve ipucu.",
+    },
+    es: {
+      title: "Sudoku gratis online: juega sin descargar",
+      description: "Sudoku gratis online: Fácil, Medio y Difícil, un sudoku nuevo cada día, notas y pistas. Juega en el navegador sin descargar nada.",
+    },
+    pt: {
+      title: "Sudoku online grátis: jogue no navegador",
+      description: "Sudoku online grátis: Fácil, Médio e Difícil, um sudoku novo todo dia, anotações e dicas. Jogue no navegador sem baixar nada.",
+    },
+  },
+  jigsaw: {
+    it: {
+      title: "Puzzle online gratis: componi le immagini",
+      description: "Puzzle online gratis nel browser: da 16 a 64 pezzi, un puzzle nuovo ogni giorno e la sfida con un amico. Niente download né registrazione.",
+    },
+    es: {
+      title: "Puzzle online gratis: rompecabezas",
+      description: "Puzzles online gratis en el navegador: de 16 a 64 piezas, un rompecabezas nuevo cada día y reto contra un amigo. Sin descargar nada.",
+    },
+    pt: {
+      title: "Quebra-cabeça online grátis: monte puzzles",
+      description: "Quebra-cabeça online grátis: monte puzzles de 16 a 64 peças no navegador, com quebra-cabeça do dia e desafio contra um amigo. Sem baixar nada.",
+    },
+    pl: {
+      title: "Puzzle online za darmo: układaj obrazki",
+      description: "Puzzle online za darmo w przeglądarce: od 16 do 64 elementów, codzienna układanka i wyzwanie ze znajomym. Bez pobierania i rejestracji.",
+    },
+  },
+  mahjong: {
+    pl: {
+      title: "Mahjong za darmo: gra mahjong online",
+      description: "Mahjong online za darmo: łącz pary wolnych kamieni i oczyść planszę. Poziomy od łatwego do trudnego, codzienna plansza i podpowiedzi, bez pobierania.",
+    },
+    tr: {
+      title: "Mahjong Oyna: Ücretsiz Online Mahjong",
+      description: "Mahjong oyna, ücretsiz ve indirmeden: serbest taşları eşleştir, tahtayı temizle. Kolay, Orta, Zor, günlük tahta ve ipuçları.",
+    },
+  },
+  spider: {
+    es: {
+      title: "Solitario Spider gratis: juega online",
+      description: "Juega al Solitario Spider gratis en el navegador: 1, 2 o 4 palos, deshacer sin límite y pistas. Sin descargar ni registrarte.",
+    },
+  },
   starbattle: {
     en: {
       title: "Star Battle: Free Daily Logic Puzzle Online",
@@ -892,6 +978,14 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     },
   },
   pingpong: {
+    de: {
+      title: "Pingpong Spiel kostenlos online",
+      description: "Pingpong kostenlos online: schlag den Ball gegen Hops von Leicht bis Schwer, zu zweit an einem Gerät oder online gegen einen Freund.",
+    },
+    pt: {
+      title: "Ping Pong online grátis: jogo de ping pong",
+      description: "Ping pong online grátis: rebata a bola contra o computador do Fácil ao Difícil, com um amigo no mesmo aparelho ou online por link.",
+    },
     en: {
       title: "Ping Pong Game: Play Online Free, 1 or 2 Players",
       description: "Play ping pong free online: quick arcade rallies on a pro table. Beat Hops on Easy, Medium or Hard, play a friend on one device, or play online.",
@@ -1543,7 +1637,7 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "Schiffe versenken online mit Freunden: Link schicken, Boote verstecken, abwechselnd schießen. Oder gegen Hops. Kostenlos, ohne Anmeldung.",
     },
     it: {
-      title: "Battaglia navale: gioca online, gratis",
+      title: "Battaglia navale online gratis: sfida un amico",
       description: "Gioca a Battaglia navale online con un amico: manda un link, nascondi le barche e spara a turno. Oppure sfida Hops. Gratis, senza account.",
     },
     pl: {
@@ -2035,6 +2129,22 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     },
   },
   tictactoe: {
+    pt: {
+      title: "Jogo da Velha online grátis: contra o PC ou amigo",
+      description: "Jogo da velha online grátis: jogue contra o computador do Fácil ao Difícil, com um amigo no mesmo aparelho ou por link. Sem baixar nada.",
+    },
+    pl: {
+      title: "Kółko i krzyżyk online za darmo",
+      description: "Kółko i krzyżyk za darmo: graj z komputerem od łatwego do trudnego, we dwoje na jednym urządzeniu albo ze znajomym przez link.",
+    },
+    de: {
+      title: "Tic Tac Toe spielen: kostenlos online",
+      description: "Tic Tac Toe kostenlos spielen: gegen den Computer von Leicht bis Schwer, zu zweit an einem Gerät oder online mit einem Freund per Link.",
+    },
+    it: {
+      title: "Tris online gratis: gioca contro il computer",
+      description: "Tris online gratis: sfida il computer da Facile a Difficile, gioca in due sullo stesso dispositivo o con un amico tramite link.",
+    },
     en: {
       title: "Tic-Tac-Toe Online Multiplayer, Free",
       description: "Play Tic-Tac-Toe online with a friend or a random player, against Hops the turtle, or two players on one screen. Free, no account, no download.",
@@ -2049,6 +2159,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     },
   },
   dominoes: {
+    pt: {
+      title: "Dominó online grátis: jogue contra o computador",
+      description: "Dominó online grátis: jogue contra o computador do Fácil ao Difícil ou com um amigo por link. Partidas rápidas no navegador, sem baixar.",
+    },
     en: {
       title: "Dominoes Online Multiplayer: Play Free",
       description: "Play dominoes online with a friend or a random opponent, or against Hops the turtle. Classic Draw dominoes to 100 points. Free, no account, no download.",
@@ -2067,6 +2181,14 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     },
   },
   checkers: {
+    pl: {
+      title: "Warcaby online za darmo: graj z komputerem",
+      description: "Warcaby online za darmo: graj z komputerem od łatwego do trudnego albo ze znajomym przez link. Podpowiedzi ruchów, bez pobierania.",
+    },
+    it: {
+      title: "Dama online gratis: gioca contro il computer",
+      description: "Dama online gratis: gioca contro il computer da Facile a Difficile o sfida un amico con un link. Suggerimenti sulle mosse, niente download.",
+    },
     pt: {
       title: "Damas online com amigos, grátis",
       description: "Jogue damas online com um amigo ou com alguém aleatório, ou contra o Hops. Mande um link e a partida começa. Grátis, sem cadastro e sem download.",
@@ -2085,6 +2207,14 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     },
   },
   chess: {
+    pl: {
+      title: "Szachy online: gra w szachy z komputerem",
+      description: "Szachy za darmo w przeglądarce: gra w szachy z komputerem od łatwego do trudnego albo ze znajomym przez link. Podpowiedzi ruchów, bez pobierania.",
+    },
+    it: {
+      title: "Chess online gratis: scacchi contro il computer",
+      description: "Scacchi online gratis nel browser: sfida il computer da Facile a Difficile o un amico con un link. Suggerimenti sulle mosse, niente download.",
+    },
     es: {
       title: "Ajedrez online con amigos, gratis",
       description: "Juega al ajedrez online con un amigo: envíale un enlace y la partida empieza. O juega contra Hops en tres niveles. Gratis, sin cuenta ni descargas.",
@@ -2094,12 +2224,12 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "Jogue xadrez online com um amigo: mande um link e a partida começa. Ou jogue contra o Hops em três níveis. Grátis, sem cadastro e sem download.",
     },
     tr: {
-      title: "Online satranç: arkadaşınla ücretsiz oyna",
-      description: "Online satranç oyna: arkadaşına bir bağlantı gönder, oyun hemen başlasın. Ya da Hops'a karşı üç seviyede oyna. Ücretsiz, üyeliksiz ve indirmesiz.",
+      title: "Satranç Oyna: Ücretsiz Online Satranç",
+      description: "Satranç oyna, ücretsiz ve indirmeden: bilgisayara karşı Kolay'dan Zor'a ya da bir arkadaşına link gönder. Hamle ipuçları ve oyun sonrası analiz.",
     },
     fr: {
-      title: "Échecs en ligne gratuit : jouez avec un ami",
-      description: "Jouez aux échecs en ligne avec un ami : envoyez-lui un lien et la partie commence. Ou affrontez Hops sur trois niveaux. Gratuit, sans compte.",
+      title: "Jeu d'échecs en ligne gratuit, seul ou à deux",
+      description: "Jeu d'échecs gratuit en ligne : contre l'ordinateur de Facile à Difficile ou contre un ami avec un lien. Conseils de coups, sans téléchargement.",
     },
     de: {
       title: "Schach online ohne Anmeldung, mit Freunden",
@@ -2157,6 +2287,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     },
   },
   wordsearch: {
+    tr: {
+      title: "Kelime Bul Oyunu: Ücretsiz Kelime Avı",
+      description: "Kelime bul oyunu: harf tablosunda gizli kelimeleri bul ve işaretle. Temalı bulmacalar, Kolay'dan Zor'a ve her gün yeni bir kelime avı.",
+    },
     en: {
       title: "Word Search: Play Free or Race a Friend",
       description: "Free word search with themed puzzles. Play alone, take the Daily, or race a friend online on the same grid: first to find every word wins.",
@@ -3937,8 +4071,8 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "Jouez gratuitement au jeu du serpent : mangez, grandissez et ne vous mordez pas la queue. Sur mobile et ordinateur : battez votre record.",
     },
     de: {
-      title: "Snake: das Schlangenspiel kostenlos",
-      description: "Spiele Snake kostenlos online: fressen, länger werden und nicht in den eigenen Schwanz beißen. Auf Handy und PC: knack deinen Highscore.",
+      title: "Snake spielen: das Schlangenspiel kostenlos",
+      description: "Snake spielen, kostenlos und ohne Download: steuere die Schlange über den Gartenrasen, friss Äpfel und Birnen und werde länger, ohne dich zu beißen.",
     },
     it: {
       title: "Gioco del serpente: Snake gratis online",
