@@ -763,7 +763,9 @@ export function Starseed({ locale }: { locale: Locale }) {
   const fmtSec = (x: number) => `${Math.floor(x / 60)}:${String(Math.max(0, Math.floor(x % 60))).padStart(2, "0")}`;
   const novaFrac = Math.min(1, g.mass / stageAt(g, 4));
 
-  type Card = { key: string; icon: ReactNode; name: string; does: string; lv?: number; cost: string; can: boolean; locked?: boolean; owned?: boolean; onBuy: () => void; hinted: boolean; seed?: boolean };
+  type Card = { key: string; icon: ReactNode; name: string; does: string; lv?: number; cost: string; can: boolean; locked?: boolean; owned?: boolean; onBuy: () => void; hinted: boolean; seed?: boolean;
+    /** a world's moon, bought from a strip on the world's own card (12 cards in a row never fit: half the shop hid off screen) */
+    moon?: { cost: string; can: boolean; onBuy: () => void; hinted: boolean; does: string } };
   const cards: Card[] = [];
   if (tab === 0) {
     let lockedShown = false;
@@ -777,13 +779,10 @@ export function Starseed({ locale }: { locale: Locale }) {
         key: id, icon: <span className={s.pic} style={{ backgroundImage: `url(${ICON[id]})` }} />, name: t.worlds[id],
         does: open ? t.does[id] : fill(t.opensAt, { stage: stName(w.stage) }), lv, cost: fmt(costOf(id, lv)), can: open && canBuyWorld(g, id), locked: !open,
         onBuy: () => buy("world", id), hinted: hint?.kind === "world" && hint.id === id,
+        moon: lv > 0 && !g.moon.includes(id)
+          ? { cost: fmt(moonCost(id)), can: canBuyMoon(g, id), onBuy: () => buy("moon", id), hinted: hint?.kind === "moon" && hint.id === id, does: fill(t.moonDoes, { x: t.worlds[id] }) }
+          : undefined,
       });
-      if (lv > 0 && !g.moon.includes(id)) {
-        cards.push({
-          key: id + "-moon", icon: <span className={s.pic} style={{ backgroundImage: `url(${ICON.moon})` }} />, name: t.moon, does: fill(t.moonDoes, { x: t.worlds[id] }),
-          cost: fmt(moonCost(id)), can: canBuyMoon(g, id), onBuy: () => buy("moon", id), hinted: hint?.kind === "moon" && hint.id === id,
-        });
-      }
     }
   } else if (tab === 1) {
     for (const u of UPS) {
@@ -968,8 +967,8 @@ export function Starseed({ locale }: { locale: Locale }) {
               <div key={tab} className={s.cards} ref={cardsRef} onScroll={(e) => cardEdges(e.currentTarget)}>
                 {tab < 2 &&
                   cards.map((c) => (
+                    <div key={c.key} className={s.slot}>
                     <button
-                      key={c.key}
                       type="button"
                       className={`${s.card} ${c.can ? s.can : ""} ${c.locked ? s.locked : ""} ${c.owned ? s.owned : ""} ${c.hinted ? s.hinted : ""}`}
                       disabled={!!c.locked || c.owned}
@@ -984,6 +983,22 @@ export function Starseed({ locale }: { locale: Locale }) {
                         {!c.owned && !c.locked && <Dust size={12} />} {c.locked ? "" : c.cost}
                       </span>
                     </button>
+                    {c.moon && (
+                      <button
+                        type="button"
+                        className={`${s.moonBtn} ${c.moon.can ? s.can : ""} ${c.moon.hinted ? s.hinted : ""}`}
+                        disabled={!c.moon.can}
+                        onClick={c.moon.onBuy}
+                        title={`${t.moon}: ${c.moon.does}`}
+                        aria-label={`${t.moon}: ${c.moon.does}`}
+                      >
+                        <span className={s.moonPic} style={{ backgroundImage: `url(${ICON.moon})` }} />
+                        <span className={s.moonCost}>
+                          <Dust size={10} /> {c.moon.cost}
+                        </span>
+                      </button>
+                    )}
+                    </div>
                   ))}
                 {tab === 2 && (
                   <>

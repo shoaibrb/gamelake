@@ -550,6 +550,51 @@
 .cards::-webkit-scrollbar {
   display: none;
 }
+/* a world's card and the strip under it that buys its moon; the cards share the row so all six worlds fit */
+.slot {
+  flex: 1 1 0;
+  min-width: 86px;
+  max-width: 150px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.slot > .card {
+  flex: 1 1 auto;
+}
+.moonBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 4px 7px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.045);
+  color: #c3cde3;
+  font: 700 11px system-ui, sans-serif;
+  cursor: pointer;
+  min-width: 0;
+}
+.moonBtn:disabled {
+  cursor: default;
+}
+.moonBtn.can {
+  border-color: rgba(255, 213, 138, 0.65);
+  background: rgba(255, 213, 138, 0.08);
+  color: var(--gold);
+}
+.moonPic {
+  flex: 0 0 16px;
+  height: 16px;
+  background: center / contain no-repeat;
+}
+.moonCost {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  white-space: nowrap;
+}
 .card {
   position: relative;
   flex: 0 0 124px;
@@ -1019,6 +1064,9 @@
   }
   .card {
     flex-basis: 108px;
+  }
+  .slot {
+    flex: 0 0 104px;
   }
   .cDoes {
     display: none;
