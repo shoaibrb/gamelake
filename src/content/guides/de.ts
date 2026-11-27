@@ -453,7 +453,7 @@ const de: GuideSet = {
         ["Was ist Bahnresonanz?", "In echten Systemen umkreisen benachbarte Planeten ihren Stern oft in einfachen Verhältnissen, etwa Neptun und Pluto im Verhältnis 3 : 2. In Starseed vervielfachen zwei Welten, deren Bahnen auf 2 : 1 oder 3 : 2 einrasten, deinen ganzen Sternenstaub."],
         ["Was behalte ich nach einer Supernova?", "Deine Sternsamen, das Leben, das deine Ozeanwelten gefunden haben, deine Boosts und deine Stern-Upgrades. Welten und Staub beginnen neu, und das neue System wächst schneller."],
         ["Läuft das Spiel weiter, wenn ich es schließe?", "Ja. Wenn du zurückkommst, haben deine Welten bis zu acht Stunden mit halber Geschwindigkeit gefördert (mit Lange Nacht länger)."],
-        ["Sind die Planeten echt?", "Ihre Oberflächen schon. Die Welten nutzen echte Karten von Mars, Erde, Eris, Saturn, Jupiter, Neptun und Mond von Solar System Scope, beleuchtet von deinem Stern."],
+        ["Sind die Planeten echt?", "Die Erde schon: Sie nutzt die Karten Blue Marble und Black Marble der NASA, beleuchtet von deinem Stern. Die anderen Welten wurden für GameLake gebaut, nach dem Vorbild von Mars, Saturn, Jupiter, Neptun, einem eisigen Zwergplaneten und dem Mond."],
         ["Wo wird mein Fortschritt gespeichert?", "Alle paar Sekunden in diesem Browser und in deinem GameLake-Konto, falls du eins hast, damit du auf einem anderen Gerät weiterspielen kannst."],
         ["Ist das Spiel für alle gleich?", "Ja. Preise, Kometen und Ausrichtungen folgen festen Regeln; nichts ändert sich danach, wie viel oder wie oft du spielst."],
       ],

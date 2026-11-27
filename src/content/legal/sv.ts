@@ -4,41 +4,58 @@ const sv: LegalSet = {
   updatedLabel: "Senast uppdaterad",
   about: {
     title: "Om GameLake",
-    description: "GameLake är en gratis webbsida med spel i webbläsaren: klassiska pussel-, ord- och brädspel som är anpassade för mobilen, på åtta språk.",
+    description: "GameLake är en gratis sajt med webbläsarspel: {games} spel att spela själv, med vänner online eller på en enhet, på 12 språk.",
     sections: [
       {
-        heading: "Gratis spel som passar perfekt i mobilen",
+        heading: "Vad GameLake är",
         body: [
-          "GameLake är en liten, oberoende spelsida. Alla spel här är våra egna: hittills 24 klassiker, från Patiens, Harpan, FreeCell, Mahjong och Minröj till Sudoku, Korsord, Gissa ordet, Schack, Dam, Fia, Domino, Pussel och Nonogram, och fler är på väg. Logikspelen har en Lär mig-knapp som visar nästa drag och förklarar varför. Spelen fungerar direkt i webbläsaren på mobil, surfplatta eller dator, utan nedladdning och utan registrering.",
-          "Varje spel är utformat för touch i första hand, så det känns som en app i mobilen, men fungerar lika bra med mus och tangentbord.",
+          "GameLake är en gratis spelsajt som körs i webbläsaren på mobil, surfplatta eller dator. Här finns {games} spel, alla gjorda av oss, vart och ett med eget utseende och ljud.",
+          "Kategorier: kortspel, brädspel, pusselspel, ordspel, arkadspel, io-spel och idle-spel, plus spel för par och fester.",
         ],
       },
       {
-        heading: "Möt Hops",
+        heading: "Spela tillsammans",
         body: [
-          "Hops är sköldpaddan som bor vid sjön. Han hejar på dig, svettas när du kommer nära en blåsfisk, spelar mot dig i brädspel och klär upp sig till högtiderna.",
+          "{online} spel kan spelas online. Skicka en länk eller en kod på sex bokstäver till en vän, lägg upp en öppen utmaning eller spela på samma enhet. Kommer ingen tar Hops den tomma platsen.",
+          "Med ett konto kan du lägga till vänner, se vem som är online och chatta vid privata bord (13+).",
         ],
       },
       {
-        heading: "Åtta språk, inte bara översättningar",
+        heading: "Något nytt varje dag",
         body: [
-          "GameLake finns på engelska, spanska, portugisiska, turkiska, franska, tyska, polska och italienska. Ordspelen använder riktiga ordlistor och ledtrådar som är skrivna för varje språk, så ett spanskt korsord är ett riktigt spanskt korsord.",
+          "{daily} spel har en daglig utmaning, samma för alla den dagen. Håll din svit, gå upp i nivå, tjäna belöningar och klättra på topplistorna.",
+        ],
+      },
+      {
+        heading: "Tolv språk",
+        body: [
+          "Engelska, spanska, portugisiska, turkiska, franska, tyska, polska, italienska, nederländska, svenska, japanska och koreanska. Ordspelen använder riktiga ordlistor för varje språk: ett svenskt korsord är verkligen svenskt.",
+        ],
+      },
+      {
+        heading: "Rättvist från grunden",
+        body: [
+          "Skicklighet avgör. Pussel, given och banor kommer bara från spelets regler, aldrig från hur du har spelat, så inget är inställt för att du ska förlora. Fast? Tryck på Hops för Lär mig: han visar nästa drag och varför.",
+          "Spelen visar aldrig reklam. Vissa guidesidor kan göra det.",
         ],
       },
       {
         heading: "Spela som du vill",
         body: [
-          "Du kan spela som gäst utan att fylla i något alls. Dina framsteg sparas på din enhet, och dina poäng visas på topplistorna under ett roligt smeknamn. Vill du behålla dina framsteg på flera enheter kan du skapa ett konto med bara ett användarnamn och ett lösenord.",
+          "Spela som gäst utan att fylla i något. Ett konto kräver bara användarnamn och lösenord, ingen e-post, och sparar dina framsteg på alla enheter. Alla spel kan sparas för att spelas offline.",
         ],
       },
       {
-        heading: "Kontakt",
-        body: ["Idéer, buggar eller frågor? Skriv till hello@gamelake.com. Vi läser allt."],
+        heading: "Vem som driver GameLake",
+        body: [
+          "GameLake drivs av [Escenders](https://escenders.com). Idéer, buggar eller frågor: hello@gamelake.com.",
+        ],
       },
       {
-        heading: "Tack till",
-        body: ["Ordlistorna i Gissa ordet bygger på data om ordfrekvens från wordfreq av Robyn Speer och medarbetare, licensierad under CC BY-SA 4.0.",
-          "Schackanalysen använder [Stockfish](https://stockfishchess.org), en gratis schackmotor som körs i din webbläsare. Stockfish är licensierad under GNU General Public License v3. [Licensen och källkodslänkarna](https://gamelake.com/stockfish/README.txt) finns på vår webbplats."],
+        heading: "Öppen källkod",
+        body: [
+          "Ordlistorna använder data från wordfreq av Robyn Speer med flera (CC BY-SA 4.0). Partianalysen i Schack använder [Stockfish](https://stockfishchess.org) (GNU GPL v3; [licens och källkod](https://gamelake.com/stockfish/README.txt)).",
+        ],
       },
     ],
   },

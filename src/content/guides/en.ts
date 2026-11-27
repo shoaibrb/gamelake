@@ -484,7 +484,7 @@ const en: GuideSet = {
         ["What is orbital resonance?", "In real systems, neighbouring planets often go round in simple ratios, like Neptune and Pluto at 3 : 2. In Starseed a pair of worlds whose orbits lock into 2 : 1 or 3 : 2 multiplies all your stardust."],
         ["What do I keep after a supernova?", "Your starseeds, the life your ocean worlds found, your boosts and your star upgrades. Worlds and stardust start over, and the new system grows faster."],
         ["Does it keep going when I close the game?", "Yes. When you come back your worlds have mined at half speed for up to eight hours (longer with Long night)."],
-        ["Are the planets real?", "Their surfaces are. The worlds use real maps of Mars, Earth, Eris, Saturn, Jupiter, Neptune and the Moon from Solar System Scope, lit by your own star."],
+        ["Are the planets real?", "Earth is: NASA's Blue Marble and Black Marble maps, lit by your own star. The other worlds were built for GameLake, drawn after Mars, Saturn, Jupiter, Neptune, an icy dwarf and the Moon."],
         ["Where is my progress saved?", "In this browser every few seconds, and on your GameLake account if you have one, so you can carry on from another device."],
         ["Is the game the same for everyone?", "Yes. Prices, comets and alignments follow fixed rules; nothing changes based on how much or how often you play."],
       ],

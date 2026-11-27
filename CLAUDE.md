@@ -1527,7 +1527,7 @@ cards). Mockup canvas https://claude.ai/artifact/Eyo92XhKjEQQN8GXDeZ3iG (PuddleG
 ## Starseed (idle clicker 2, space, 26 Nov 2026)
 `src/games/starseed/` (id `starseed`, /games/starseed/ in every language, `indexIn: ["en"]`; genre `idle`). Shoaib approved the stage mockups on
 the canvas "Idle game 2: Starseed, start to finish" (https://claude.ai/artifact/Unnu8MAYTVu992Sw4DeYv1) after turning down a flat concept: real
-planet maps (Solar System Scope, CC BY 4.0, `public/starseed/SOURCE.txt`, credited on the About page, not on the start card: Shoaib, 27 Nov 2026, no credits on games) rendered in Blender for the mockups
+planet maps (27 Nov 2026, Shoaib: no art that needs a credit: Earth from NASA's Blue Marble/Black Marble, public domain; every other map built in Blender by `Documents\GameLake\starseed\ssmaps_build.py`, see `public/starseed/SOURCE.txt`) rendered in Blender for the mockups
 (`Documents\GameLake\starseed\starseed_render.py`, the cover is a crop of its blue giant render).
 - `engine.ts` (pure, shared with the table): stardust = money, `mass` = all stardust this star pulled in; stages red dwarf / yellow / white /
   blue giant by mass (`STAGE_AT` 0, 10K, 3M, 1B, 500B), each later system ×`SYS_X` 3. Six worlds in orbit order rocky, ocean, ice, gas (ringed,

@@ -1,8 +1,12 @@
-Starseed art
+Starseed art (27 Nov 2026). Nothing here needs a credit line.
 
-Planet, Moon, Sun and Milky Way maps: Solar System Scope (https://www.solarsystemscope.com/textures/), CC BY 4.0,
-based on NASA imagery. Resized to 1024 px (512 px in m/ for phones) and saved as webp. Eris (the ice world) is their
-"fictional" map, tinted in the game. Credited in the game's start card and its page guide.
+ocean.webp, night.webp: NASA Earth Observatory, Blue Marble: Next Generation (topography and bathymetry, July 2004,
+Reto Stöckli) and Black Marble 2016. NASA imagery is public domain. Night map darkened so only the city lights remain.
 
-icon_*.webp: the same maps rendered in Blender (Documents\GameLake\starseed\starseed_render.py), lit by the game's star.
-The cover (public/covers/starseed.webp) is a crop of the blue giant render from the same scene.
+Every other map (rocky, clouds, ice, gas, ring, giant, deep, moon, sun, sky) was built for GameLake in Blender:
+procedural shaders rendered by an equirectangular camera from the middle of a sphere
+(Documents\GameLake\starseed\ssmaps_build.py; the ring is drawn in the same session from Blender's noise).
+Resized to 1024 px (sky 2048) and saved as webp; m/ holds half-size copies for phones.
+
+icon_*.webp and the cover (public/covers/starseed.webp, a crop of the blue giant stage): rendered in Blender from these
+maps (Documents\GameLake\starseed\starseed_render2.py, textures in tex2\).

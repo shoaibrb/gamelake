@@ -453,7 +453,7 @@ const fr: GuideSet = {
         ["Qu'est-ce que la résonance orbitale ?", "Dans les vrais systèmes, des planètes voisines tournent souvent selon des rapports simples, comme Neptune et Pluton en 3 : 2. Dans Starseed, deux mondes dont les orbites se calent en 2 : 1 ou 3 : 2 multiplient toute votre poussière d'étoile."],
         ["Que garde-t-on après une supernova ?", "Vos graines d'étoile, la vie trouvée par vos mondes océans, vos bonus et les améliorations de l'étoile. Les mondes et la poussière repartent de zéro, et le nouveau système grandit plus vite."],
         ["Le jeu continue-t-il quand je le ferme ?", "Oui. À votre retour, vos mondes ont extrait à mi-vitesse pendant jusqu'à huit heures (plus avec Longue nuit)."],
-        ["Les planètes sont-elles réelles ?", "Leurs surfaces, oui. Les mondes utilisent les vraies cartes de Mars, de la Terre, d'Éris, de Saturne, de Jupiter, de Neptune et de la Lune de Solar System Scope, éclairées par votre étoile."],
+        ["Les planètes sont-elles réelles ?", "La Terre, oui : elle utilise les cartes Blue Marble et Black Marble de la NASA, éclairées par votre étoile. Les autres mondes ont été créés pour GameLake, d'après Mars, Saturne, Jupiter, Neptune, une planète naine glacée et la Lune."],
         ["Où ma progression est-elle enregistrée ?", "Dans ce navigateur toutes les quelques secondes, et sur votre compte GameLake si vous en avez un, pour continuer sur un autre appareil."],
         ["Le jeu est-il le même pour tout le monde ?", "Oui. Les prix, les comètes et les alignements suivent des règles fixes ; rien ne change selon combien ou à quelle fréquence vous jouez."],
       ],

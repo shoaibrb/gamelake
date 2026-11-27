@@ -3,42 +3,59 @@ import type { LegalSet } from "./types";
 const es: LegalSet = {
   updatedLabel: "Última actualización",
   about: {
-    title: "Acerca de GameLake",
-    description: "GameLake es un sitio de juegos gratis en el navegador: clásicos de lógica, palabras y mesa rehechos para el teléfono, en ocho idiomas.",
+    title: "Sobre GameLake",
+    description: "GameLake es un sitio de juegos gratis en el navegador: {games} juegos para jugar solo, con amigos en línea o en un mismo dispositivo, en 12 idiomas.",
     sections: [
       {
-        heading: "Juegos gratis que se sienten como en casa en tu teléfono",
+        heading: "Qué es GameLake",
         body: [
-          "GameLake es un sitio de juegos pequeño e independiente. Todos los juegos son nuestros: ya hay 24 clásicos, desde Solitario, Spider, FreeCell, Mahjong y Buscaminas hasta Sudoku, Crucigrama, Adivina la palabra, Ajedrez, Damas, Ludo, Dominó, Rompecabezas y Nonogramas, y vienen más. Los juegos de lógica tienen un botón Enséñame que muestra la siguiente jugada y explica por qué. Funcionan directamente en tu navegador, en el teléfono, la tableta o la computadora, sin descargas y sin registro.",
-          "Cada juego está pensado primero para pantallas táctiles, así que en tu teléfono se juega como una app, y funciona igual de bien con ratón y teclado.",
+          "GameLake es un sitio de juegos gratis que funciona en el navegador del móvil, la tableta o el ordenador. Hay {games} juegos, todos hechos por nosotros, cada uno con su propio estilo y sonido.",
+          "Categorías: juegos de cartas, de mesa, de puzles, de palabras, arcade, io e idle, además de juegos para parejas y fiestas.",
         ],
       },
       {
-        heading: "Te presentamos a Hops",
+        heading: "Juega con otros",
         body: [
-          "Hops es la tortuga que vive en el lago. Te anima, suda cuando estás cerca de un pez globo, juega contra ti en los juegos de mesa y se disfraza en las fiestas.",
+          "{online} juegos se pueden jugar en línea. Envía a un amigo un enlace o un código de seis letras, publica un reto abierto o jugad en un mismo dispositivo. Si nadie se une, Hops ocupa el asiento libre.",
+          "Con una cuenta puedes añadir amigos, ver quién está conectado y chatear en mesas privadas (13+).",
         ],
       },
       {
-        heading: "Ocho idiomas, no solo traducciones",
+        heading: "Algo nuevo cada día",
         body: [
-          "GameLake está disponible en inglés, español, portugués, turco, francés, alemán, polaco e italiano. Los juegos de palabras usan listas de palabras y pistas reales escritas para cada idioma, así que un crucigrama en español es un crucigrama en español de verdad.",
+          "{daily} juegos tienen un reto diario, el mismo para todos ese día. Mantén tu racha, sube de nivel, gana recompensas y escala en las clasificaciones.",
+        ],
+      },
+      {
+        heading: "Doce idiomas",
+        body: [
+          "Inglés, español, portugués, turco, francés, alemán, polaco, italiano, neerlandés, sueco, japonés y coreano. Los juegos de palabras usan listas reales de cada idioma: un crucigrama en español es un crucigrama en español.",
+        ],
+      },
+      {
+        heading: "Justo por diseño",
+        body: [
+          "Decide la habilidad. Los puzles, repartos y niveles salen solo de las reglas del juego, nunca de cómo has jugado, así que nada está ajustado para que pierdas. ¿Atascado? Toca a Hops para Enséñame: te muestra la siguiente jugada y por qué.",
+          "Los juegos nunca muestran anuncios. Algunas guías pueden mostrarlos.",
         ],
       },
       {
         heading: "Juega a tu manera",
         body: [
-          "Puedes jugar como invitado sin rellenar nada. Tu progreso se guarda en tu dispositivo y tus puntuaciones aparecen en las clasificaciones con un apodo divertido. Si quieres conservar tu progreso entre dispositivos, puedes crear una cuenta solo con un nombre de usuario y una contraseña.",
+          "Juega como invitado sin rellenar nada. Una cuenta solo necesita usuario y contraseña, sin correo, y guarda tu progreso en todos tus dispositivos. Cualquier juego se puede guardar para jugar sin conexión.",
         ],
       },
       {
-        heading: "Contacto",
-        body: ["¿Ideas, errores o preguntas? Escribe a hello@gamelake.com. Lo leemos todo."],
+        heading: "Quién está detrás",
+        body: [
+          "GameLake lo gestiona [Escenders](https://escenders.com). Ideas, errores o preguntas: hello@gamelake.com.",
+        ],
       },
       {
-        heading: "Créditos",
-        body: ["Las listas de palabras de Adivina la palabra se basan en datos de frecuencia de wordfreq, de Robyn Speer y colaboradores, con licencia CC BY-SA 4.0.",
-          "El análisis de partidas de Ajedrez usa [Stockfish](https://stockfishchess.org), un motor de ajedrez libre que funciona en tu navegador. Stockfish tiene licencia GNU General Public License v3; la [licencia y los enlaces al código fuente](https://gamelake.com/stockfish/README.txt) están en nuestro sitio."],
+        heading: "Avisos de código abierto",
+        body: [
+          "Las listas de palabras usan datos de wordfreq de Robyn Speer y colaboradores (CC BY-SA 4.0). El análisis de partidas de Ajedrez usa [Stockfish](https://stockfishchess.org) (GNU GPL v3; [licencia y código](https://gamelake.com/stockfish/README.txt)).",
+        ],
       },
     ],
   },

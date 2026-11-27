@@ -1,8 +1,7 @@
 /**
- * Starseed's 3D star system (three.js, loaded with import() after the start card is up). The planets are real maps of
- * Mars, Earth (with its clouds and city lights), Eris, Saturn and its rings, Jupiter, Neptune and the Moon from Solar
- * System Scope (CC BY 4.0, see public/starseed/SOURCE.txt), lit by the game's own star with one small shader. The star is
- * the Sun's map tinted by its stage with two additive glows; no post-processing (one pass, a few dozen draw calls).
+ * Starseed's 3D star system (three.js, loaded with import() after the start card is up). Earth is NASA's Blue Marble
+ * and Black Marble (public domain); every other map was built in Blender for GameLake (see public/starseed/SOURCE.txt),
+ * lit by the game's own star with one small shader. The star is its map tinted by its stage with two additive glows; no post-processing (one pass, a few dozen draw calls).
  * Planets go round at whole-number turns per alignment period, so worlds in tune really do line up every 90 s.
  * Nothing here imports another game or site code.
  */

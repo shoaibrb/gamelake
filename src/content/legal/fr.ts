@@ -4,41 +4,58 @@ const fr: LegalSet = {
   updatedLabel: "Dernière mise à jour",
   about: {
     title: "À propos de GameLake",
-    description: "GameLake est un site de jeux gratuits sur navigateur : des classiques de réflexion, de mots et de société repensés pour le mobile, en huit langues.",
+    description: "GameLake est un site de jeux gratuits dans le navigateur : {games} jeux à jouer seul, avec des amis en ligne ou sur un même appareil, en 12 langues.",
     sections: [
       {
-        heading: "Des jeux gratuits faits pour votre téléphone",
+        heading: "Ce qu'est GameLake",
         body: [
-          "GameLake est un petit site de jeux indépendant. Tous les jeux proposés ici sont les nôtres : déjà 24 classiques, du Solitaire, Spider, FreeCell, Mahjong et Démineur au Sudoku, Mots croisés, Mot mystère, Échecs, Dames, Petits chevaux, Dominos, Puzzles et Logimages, et d'autres arrivent bientôt. Les jeux de logique ont un bouton Apprends-moi qui montre le coup suivant et explique pourquoi. Ils fonctionnent directement dans votre navigateur, sur téléphone, tablette ou ordinateur, sans téléchargement ni inscription.",
-          "Chaque jeu est d'abord conçu pour le tactile : il se joue comme une application sur votre téléphone, et fonctionne tout aussi bien avec une souris et un clavier.",
+          "GameLake est un site de jeux gratuits qui tourne dans le navigateur du téléphone, de la tablette ou de l'ordinateur. Il propose {games} jeux, tous faits par nous, chacun avec son style et ses sons.",
+          "Catégories : jeux de cartes, jeux de société, jeux de réflexion, jeux de lettres, arcade, jeux io et jeux idle, plus des jeux pour couples et entre amis.",
         ],
       },
       {
-        heading: "Voici Hops",
+        heading: "Jouer ensemble",
         body: [
-          "Hops est la tortue qui vit sur le lac. Il vous encourage, transpire quand vous approchez d'un poisson-globe, joue contre vous aux jeux de société et se déguise pour les fêtes.",
+          "{online} jeux se jouent en ligne. Envoyez à un ami un lien ou un code de six lettres, publiez un défi ouvert ou jouez sur un même appareil. Si personne ne vient, Hops prend la place libre.",
+          "Avec un compte, vous ajoutez des amis, voyez qui est en ligne et discutez aux tables privées (13 ans et plus).",
         ],
       },
       {
-        heading: "Huit langues, pas seulement des traductions",
+        heading: "Du nouveau chaque jour",
         body: [
-          "GameLake est disponible en anglais, espagnol, portugais, turc, français, allemand, polonais et italien. Les jeux de mots utilisent de vraies listes de mots et des définitions écrites pour chaque langue : des mots croisés en français sont de vrais mots croisés en français.",
+          "{daily} jeux ont un défi du jour, le même pour tout le monde ce jour-là. Gardez votre série, montez de niveau, gagnez des récompenses et grimpez dans les classements.",
         ],
       },
       {
-        heading: "Jouez comme vous voulez",
+        heading: "Douze langues",
         body: [
-          "Vous pouvez jouer en tant qu'invité, sans rien remplir. Votre progression est enregistrée sur votre appareil et vos scores apparaissent dans les classements sous un pseudo amusant. Si vous souhaitez retrouver votre progression sur plusieurs appareils, vous pouvez créer un compte avec simplement un nom d'utilisateur et un mot de passe.",
+          "Anglais, espagnol, portugais, turc, français, allemand, polonais, italien, néerlandais, suédois, japonais et coréen. Les jeux de lettres utilisent de vraies listes de mots pour chaque langue : des mots croisés en français sont vraiment en français.",
         ],
       },
       {
-        heading: "Contact",
-        body: ["Des idées, des bugs ou des questions ? Écrivez à hello@gamelake.com. Nous lisons tous les messages."],
+        heading: "Équitable par principe",
+        body: [
+          "C'est l'habileté qui compte. Puzzles, donnes et niveaux viennent uniquement des règles du jeu, jamais de votre façon de jouer : rien n'est réglé pour vous faire perdre. Bloqué ? Touchez Hops pour Apprends-moi : il montre le coup suivant et explique pourquoi.",
+          "Les jeux n'affichent jamais de publicité. Certaines pages de guides peuvent en afficher.",
+        ],
       },
       {
-        heading: "Crédits",
-        body: ["Les listes de mots de Mot mystère s'appuient sur les données de fréquence de wordfreq, de Robyn Speer et ses contributeurs, sous licence CC BY-SA 4.0.",
-          "L'analyse des parties d'Échecs utilise [Stockfish](https://stockfishchess.org), un moteur d'échecs libre qui tourne dans votre navigateur. Stockfish est sous licence GNU General Public License v3 ; la [licence et les liens vers le code source](https://gamelake.com/stockfish/README.txt) sont sur notre site."],
+        heading: "À votre façon",
+        body: [
+          "Jouez en invité sans rien remplir. Un compte ne demande qu'un nom d'utilisateur et un mot de passe, sans e-mail, et garde votre progression sur tous vos appareils. Chaque jeu peut être enregistré pour jouer hors ligne.",
+        ],
+      },
+      {
+        heading: "Qui gère GameLake",
+        body: [
+          "GameLake est géré par [Escenders](https://escenders.com). Idées, bugs ou questions : hello@gamelake.com.",
+        ],
+      },
+      {
+        heading: "Mentions open source",
+        body: [
+          "Les listes de mots utilisent les données de wordfreq de Robyn Speer et ses contributeurs (CC BY-SA 4.0). L'analyse de parties des Échecs utilise [Stockfish](https://stockfishchess.org) (GNU GPL v3 ; [licence et code source](https://gamelake.com/stockfish/README.txt)).",
+        ],
       },
     ],
   },

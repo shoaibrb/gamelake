@@ -4,41 +4,58 @@ const en: LegalSet = {
   updatedLabel: "Last updated",
   about: {
     title: "About GameLake",
-    description: "GameLake is a free browser games site: classic puzzle, word and board games rebuilt for phones, in eight languages.",
+    description: "GameLake is a free browser games site: {games} games to play alone, with friends online or on one device, in 12 languages.",
     sections: [
       {
-        heading: "Free games that feel at home on your phone",
+        heading: "What GameLake is",
         body: [
-          "GameLake is a small, independent games site. Every game here is our own: 24 classics so far, from Solitaire, Spider, FreeCell, Mahjong and Minesweeper to Sudoku, Crossword, Word Guess, Chess, Checkers, Ludo, Dominoes, Jigsaw puzzles and Nonograms, with more on the way. Logic games have a Teach me button that shows the next move and explains why. They run straight in your browser on phone, tablet or computer, with no download and no sign-up.",
-          "Each game is designed for touch first, so it plays like an app on your phone, and works just as well with a mouse and keyboard.",
+          "GameLake is a free games site that runs in your browser on a phone, tablet or computer. There are {games} games, all built by us, each with its own look and sound.",
+          "Categories: card games, board games, puzzle games, word games, arcade games, io games and idle games, plus games for couples and parties.",
         ],
       },
       {
-        heading: "Meet Hops",
+        heading: "Play together",
         body: [
-          "Hops is the turtle who lives on the lake. He cheers you on, sweats when you're near a pufferfish, plays against you in board games, and dresses up for the holidays.",
+          "{online} games can be played online. Send a friend a link or a six-letter code, post an open challenge, or play on one device. If nobody joins, Hops takes the empty seat.",
+          "With an account you can add friends, see who is online and chat at private tables (13+).",
         ],
       },
       {
-        heading: "Eight languages, not just translations",
+        heading: "Something new every day",
         body: [
-          "GameLake is available in English, Spanish, Portuguese, Turkish, French, German, Polish and Italian. Word games use real word lists and clues written for each language, so a Spanish crossword is a Spanish crossword.",
+          "{daily} games have a daily puzzle, the same for everyone that day. Keep a streak, level up, earn rewards and climb the leaderboards.",
+        ],
+      },
+      {
+        heading: "Twelve languages",
+        body: [
+          "English, Spanish, Portuguese, Turkish, French, German, Polish, Italian, Dutch, Swedish, Japanese and Korean. Word games use real word lists for each language, so a Korean crossword is a Korean crossword.",
+        ],
+      },
+      {
+        heading: "Fair by design",
+        body: [
+          "Skill decides. Puzzles, deals and levels come only from the game's own rules, never from how you've played, so nothing is tuned to make you lose. Stuck? Tap Hops for Teach me: he shows the next move and why.",
+          "Games never show ads. Some guide pages may.",
         ],
       },
       {
         heading: "Play your way",
         body: [
-          "You can play as a guest with nothing to fill in. Your progress is saved on your device and your scores appear on the leaderboards under a fun nickname. If you'd like to keep your progress across devices, you can create an account with just a username and password.",
+          "Play as a guest with nothing to fill in. An account needs only a username and password, no email, and keeps your progress on every device. Any game can be saved for offline play.",
         ],
       },
       {
-        heading: "Contact",
-        body: ["Ideas, bugs or questions? Write to hello@gamelake.com. We read everything."],
+        heading: "Who runs GameLake",
+        body: [
+          "GameLake is run by [Escenders](https://escenders.com). Ideas, bugs or questions: hello@gamelake.com.",
+        ],
       },
       {
-        heading: "Credits",
-        body: ["Word Guess word lists are based on word-frequency data from wordfreq by Robyn Speer and contributors, licensed under CC BY-SA 4.0.",
-          "The Chess game review uses [Stockfish](https://stockfishchess.org), a free chess engine that runs in your browser. Stockfish is licensed under the GNU General Public License v3; the [licence and source links](https://gamelake.com/stockfish/README.txt) are on our site."],
+        heading: "Open-source notices",
+        body: [
+          "Word lists use data from wordfreq by Robyn Speer and contributors (CC BY-SA 4.0). The Chess game review uses [Stockfish](https://stockfishchess.org) (GNU GPL v3; [licence and source](https://gamelake.com/stockfish/README.txt)).",
+        ],
       },
     ],
   },

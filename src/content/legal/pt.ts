@@ -4,41 +4,58 @@ const pt: LegalSet = {
   updatedLabel: "Última atualização",
   about: {
     title: "Sobre o GameLake",
-    description: "O GameLake é um site de jogos grátis no navegador: clássicos de lógica, palavras e tabuleiro refeitos para o celular, em oito idiomas.",
+    description: "O GameLake é um site de jogos grátis no navegador: {games} jogos para jogar sozinho, com amigos online ou no mesmo aparelho, em 12 idiomas.",
     sections: [
       {
-        heading: "Jogos grátis feitos para o seu celular",
+        heading: "O que é o GameLake",
         body: [
-          "O GameLake é um site de jogos pequeno e independente. Todos os jogos daqui são nossos: já são 24 clássicos, de Paciência, Spider, FreeCell, Mahjong e Campo Minado a Sudoku, Palavras Cruzadas, Adivinhe a Palavra, Xadrez, Damas, Ludo, Dominó, Quebra-cabeça e Nonogramas, e vem mais por aí. Os jogos de lógica têm um botão Me ensina que mostra a próxima jogada e explica o porquê. Eles rodam direto no navegador do celular, tablet ou computador, sem download e sem cadastro.",
-          "Cada jogo é pensado primeiro para o toque, então funciona como um app no seu celular, e funciona igualmente bem com mouse e teclado.",
+          "O GameLake é um site de jogos grátis que roda no navegador do celular, tablet ou computador. São {games} jogos, todos feitos por nós, cada um com seu próprio visual e som.",
+          "Categorias: jogos de cartas, de tabuleiro, de quebra-cabeça, de palavras, arcade, io e idle, além de jogos para casais e festas.",
         ],
       },
       {
-        heading: "Conheça o Hops",
+        heading: "Jogue junto",
         body: [
-          "O Hops é a tartaruga que mora no lago. Ele torce por você, fica suando quando você está perto de um baiacu, joga contra você nos jogos de tabuleiro e se fantasia nas datas comemorativas.",
+          "{online} jogos podem ser jogados online. Mande para um amigo um link ou um código de seis letras, publique um desafio aberto ou jogue no mesmo aparelho. Se ninguém entrar, o Hops ocupa o lugar vazio.",
+          "Com uma conta você adiciona amigos, vê quem está online e conversa em mesas privadas (13+).",
         ],
       },
       {
-        heading: "Oito idiomas, não só traduções",
+        heading: "Novidade todo dia",
         body: [
-          "O GameLake está disponível em inglês, espanhol, português, turco, francês, alemão, polonês e italiano. Os jogos de palavras usam listas de palavras e dicas de verdade, escritas para cada idioma, então uma palavra cruzada em português é uma palavra cruzada em português.",
+          "{daily} jogos têm um desafio diário, igual para todos naquele dia. Mantenha a sequência, suba de nível, ganhe recompensas e suba nos rankings.",
         ],
       },
       {
-        heading: "Jogue do seu jeito",
+        heading: "Doze idiomas",
         body: [
-          "Você pode jogar como convidado, sem preencher nada. Seu progresso fica salvo no seu dispositivo e suas pontuações aparecem nos rankings com um apelido divertido. Se quiser manter seu progresso entre dispositivos, você pode criar uma conta só com nome de usuário e senha.",
+          "Inglês, espanhol, português, turco, francês, alemão, polonês, italiano, holandês, sueco, japonês e coreano. Os jogos de palavras usam listas reais de cada idioma: uma cruzadinha em português é uma cruzadinha em português.",
         ],
       },
       {
-        heading: "Contato",
-        body: ["Ideias, bugs ou dúvidas? Escreva para hello@gamelake.com. Lemos tudo."],
+        heading: "Justo de verdade",
+        body: [
+          "Quem decide é a habilidade. Quebra-cabeças, cartas e fases vêm só das regras do jogo, nunca do seu jeito de jogar, então nada é ajustado para você perder. Travou? Toque no Hops para Me ensina: ele mostra a próxima jogada e o porquê.",
+          "Os jogos nunca mostram anúncios. Algumas páginas de guias podem mostrar.",
+        ],
       },
       {
-        heading: "Créditos",
-        body: ["As listas de palavras do Adivinhe a Palavra são baseadas em dados de frequência do wordfreq, de Robyn Speer e colaboradores, sob licença CC BY-SA 4.0.",
-          "A revisão de partidas de Xadrez usa o [Stockfish](https://stockfishchess.org), um motor de xadrez livre que roda no seu navegador. O Stockfish tem licença GNU General Public License v3; a [licença e os links do código-fonte](https://gamelake.com/stockfish/README.txt) estão no nosso site."],
+        heading: "Do seu jeito",
+        body: [
+          "Jogue como convidado sem preencher nada. Uma conta pede só nome de usuário e senha, sem e-mail, e guarda seu progresso em todos os aparelhos. Qualquer jogo pode ser salvo para jogar offline.",
+        ],
+      },
+      {
+        heading: "Quem faz o GameLake",
+        body: [
+          "O GameLake é mantido pela [Escenders](https://escenders.com). Ideias, bugs ou perguntas: hello@gamelake.com.",
+        ],
+      },
+      {
+        heading: "Avisos de código aberto",
+        body: [
+          "As listas de palavras usam dados do wordfreq, de Robyn Speer e colaboradores (CC BY-SA 4.0). A análise de partidas do Xadrez usa o [Stockfish](https://stockfishchess.org) (GNU GPL v3; [licença e código](https://gamelake.com/stockfish/README.txt)).",
+        ],
       },
     ],
   },

@@ -2,7 +2,7 @@ import { legalSet } from "@/content/legal";
 import { hreflang, locales, localePath, type Locale } from "@/lib/i18n";
 import { pageMetadata, siteUrl } from "@/lib/seo";
 import { games } from "@/lib/games";
-import { creditStrings } from "@/lib/developerStrings";
+import { TABLE_GAMES } from "@/games/shared/tableProtocol";
 import { PageTracker } from "./PageTracker";
 import { SiteShell } from "./SiteShell";
 import { SupportOnly } from "./SupportOnly";
@@ -10,11 +10,19 @@ import s from "./site.module.css";
 
 export type LegalKind = "about" | "privacy" | "terms";
 
+/** The About page's {games} {online} {daily}, counted from the game list so they never go stale. */
+const COUNTS: Record<string, string> = {
+  games: String(games.length),
+  online: String(games.filter((g) => g.id in TABLE_GAMES).length),
+  daily: String(games.filter((g) => g.daily).length),
+};
+const fill = (t: string) => t.replace(/\{(games|online|daily)\}/g, (_, k: string) => COUNTS[k]);
+
 export const legalAlternates = (kind: LegalKind) => Object.fromEntries(locales.map((l) => [l, localePath(l, `${kind}/`)])) as Record<Locale, string>;
 
 export function legalMetadata(locale: Locale, kind: LegalKind) {
   const page = legalSet(locale)[kind];
-  return pageMetadata({ locale, title: `${page.title} | GameLake`, description: page.description, alternates: legalAlternates(kind) });
+  return pageMetadata({ locale, title: `${page.title} | GameLake`, description: fill(page.description), alternates: legalAlternates(kind) });
 }
 
 export function LegalView({ locale, kind }: { locale: Locale; kind: LegalKind }) {
@@ -24,7 +32,7 @@ export function LegalView({ locale, kind }: { locale: Locale; kind: LegalKind })
     "@context": "https://schema.org",
     "@type": kind === "about" ? "AboutPage" : "WebPage",
     name: page.title,
-    description: page.description,
+    description: fill(page.description),
     url: `${siteUrl}${localePath(locale, `${kind}/`)}`,
     inLanguage: hreflang[locale],
     ...(page.updated ? { dateModified: page.updated } : {}),
@@ -51,39 +59,14 @@ export function LegalView({ locale, kind }: { locale: Locale; kind: LegalKind })
           {page.sections.map((sec) => {
             const el = (
               <section key={sec.heading}>
-                <h2>{sec.heading}</h2>
+                <h2>{fill(sec.heading)}</h2>
                 {sec.body.map((p) => (
-                  <p key={p}>{withLinks(p)}</p>
+                  <p key={p}>{withLinks(fill(p))}</p>
                 ))}
               </section>
             );
             return sec.onlyWhen === "support" ? <SupportOnly key={sec.heading}>{el}</SupportOnly> : el;
           })}
-          {kind === "about" && (
-            <section>
-              <h2>{creditStrings[locale].gameCredits}</h2>
-              {games
-                .filter((g) => g.credit)
-                .map((g) => (
-                  <p key={g.id}>
-                    {g.name[locale]}: {creditStrings[locale].madeBy}{" "}
-                    {g.credit?.url ? (
-                      <a href={g.credit.url} target="_blank" rel="noopener">
-                        {g.credit.name}
-                      </a>
-                    ) : (
-                      g.credit?.name
-                    )}
-                  </p>
-                ))}
-              {/* CC BY 4.0 needs a visible credit: on the About page rather than the game's start card (Shoaib, 27 Nov 2026) */}
-              <p>
-                <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener">
-                  {creditStrings[locale].assets}
-                </a>
-              </p>
-            </section>
-          )}
         </article>
       </main>
     </SiteShell>

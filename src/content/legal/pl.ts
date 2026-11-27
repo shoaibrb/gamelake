@@ -4,41 +4,58 @@ const pl: LegalSet = {
   updatedLabel: "Ostatnia aktualizacja",
   about: {
     title: "O GameLake",
-    description: "GameLake to darmowy serwis z grami w przeglądarce: klasyczne gry logiczne, słowne i planszowe stworzone z myślą o telefonach, w ośmiu językach.",
+    description: "GameLake to darmowa strona z grami w przeglądarce: {games} gier do grania w pojedynkę, ze znajomymi online lub na jednym urządzeniu, w 12 językach.",
     sections: [
       {
-        heading: "Darmowe gry, które świetnie sprawdzają się na telefonie",
+        heading: "Czym jest GameLake",
         body: [
-          "GameLake to mały, niezależny serwis z grami. Każda gra tutaj jest nasza własna: na razie 24 klasyki, od Pasjansa, Pająka, FreeCella, Mahjonga i Sapera po Sudoku, Krzyżówkę, Zgadnij słowo, Szachy, Warcaby, Chińczyka, Domino, Puzzle i Nonogramy, a kolejne w drodze. W grach logicznych znajdziesz przycisk Naucz mnie, który pokazuje następny ruch i wyjaśnia, dlaczego jest dobry. Działają od razu w przeglądarce na telefonie, tablecie i komputerze, bez pobierania i bez rejestracji.",
-          "Każda gra jest projektowana przede wszystkim pod dotyk, więc na telefonie gra się w nią jak w aplikację, a z myszką i klawiaturą działa tak samo dobrze.",
+          "GameLake to darmowa strona z grami, która działa w przeglądarce na telefonie, tablecie i komputerze. Jest tu {games} gier, wszystkie zrobione przez nas, każda z własnym wyglądem i dźwiękiem.",
+          "Kategorie: gry karciane, planszowe, logiczne, słowne, zręcznościowe, gry io i gry idle, a do tego gry dla par i na imprezy.",
         ],
       },
       {
-        heading: "Poznaj Hopsa",
+        heading: "Grajcie razem",
         body: [
-          "Hops to żółw, który mieszka nad jeziorem. Kibicuje ci, poci się, gdy w pobliżu pojawia się rozdymka, gra z tobą w gry planszowe i zbiera kapelusze, gdy zdobywasz kolejne poziomy.",
+          "W {online} gier można grać online. Wyślij znajomemu link albo sześcioliterowy kod, opublikuj otwarte wyzwanie lub grajcie na jednym urządzeniu. Jeśli nikt nie dołączy, wolne miejsce zajmie Hops.",
+          "Z kontem możesz dodawać znajomych, widzieć, kto jest online, i czatować przy prywatnych stołach (13+).",
         ],
       },
       {
-        heading: "Osiem języków, a nie tylko tłumaczenia",
+        heading: "Codziennie coś nowego",
         body: [
-          "GameLake jest dostępny po angielsku, hiszpańsku, portugalsku, turecku, francusku, niemiecku, polsku i włosku. Gry słowne korzystają z prawdziwych list słów i haseł napisanych osobno dla każdego języka, więc polska krzyżówka to naprawdę polska krzyżówka.",
+          "{daily} gier ma codzienne wyzwanie, tego dnia takie samo dla wszystkich. Utrzymuj serię, zdobywaj poziomy i nagrody, pnij się w rankingach.",
+        ],
+      },
+      {
+        heading: "Dwanaście języków",
+        body: [
+          "Angielski, hiszpański, portugalski, turecki, francuski, niemiecki, polski, włoski, niderlandzki, szwedzki, japoński i koreański. Gry słowne korzystają z prawdziwych list słów każdego języka: polska krzyżówka jest naprawdę po polsku.",
+        ],
+      },
+      {
+        heading: "Uczciwie z założenia",
+        body: [
+          "Decydują umiejętności. Łamigłówki, rozdania i poziomy wynikają tylko z zasad gry, nigdy z tego, jak grasz, więc nic nie jest ustawione tak, żebyś przegrał. Utknąłeś? Dotknij Hopsa, żeby wybrać Naucz mnie: pokaże następny ruch i wyjaśni dlaczego.",
+          "Gry nigdy nie pokazują reklam. Mogą się pojawić na niektórych stronach poradników.",
         ],
       },
       {
         heading: "Graj po swojemu",
         body: [
-          "Możesz grać jako gość, bez wypełniania czegokolwiek. Twoje postępy są zapisywane na twoim urządzeniu, a wyniki pojawiają się w rankingach pod zabawnym pseudonimem. Jeśli chcesz zachować postępy na różnych urządzeniach, możesz założyć konto, podając tylko nazwę użytkownika i hasło.",
+          "Graj jako gość, niczego nie wypełniając. Konto wymaga tylko nazwy użytkownika i hasła, bez e-maila, i zachowuje postępy na wszystkich urządzeniach. Każdą grę można zapisać do grania offline.",
         ],
       },
       {
-        heading: "Kontakt",
-        body: ["Masz pomysły, znalazłeś błąd albo masz pytanie? Napisz na hello@gamelake.com. Czytamy wszystko."],
+        heading: "Kto prowadzi GameLake",
+        body: [
+          "GameLake prowadzi [Escenders](https://escenders.com). Pomysły, błędy lub pytania: hello@gamelake.com.",
+        ],
       },
       {
-        heading: "Podziękowania",
-        body: ["Listy słów do gry Zgadnij słowo powstały na podstawie danych o częstotliwości występowania słów z projektu wordfreq autorstwa Robyn Speer i współtwórców, udostępnionych na licencji CC BY-SA 4.0.",
-          "Analiza partii w Szachach korzysta ze [Stockfisha](https://stockfishchess.org), wolnego silnika szachowego działającego w Twojej przeglądarce. Stockfish jest udostępniany na licencji GNU General Public License v3; [licencja i linki do kodu źródłowego](https://gamelake.com/stockfish/README.txt) są na naszej stronie."],
+        heading: "Informacje o open source",
+        body: [
+          "Listy słów korzystają z danych wordfreq autorstwa Robyn Speer i współtwórców (CC BY-SA 4.0). Analiza partii w Szachach korzysta ze [Stockfish](https://stockfishchess.org) (GNU GPL v3; [licencja i kod](https://gamelake.com/stockfish/README.txt)).",
+        ],
       },
     ],
   },

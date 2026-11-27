@@ -4,41 +4,58 @@ const nl: LegalSet = {
   updatedLabel: "Laatst bijgewerkt",
   about: {
     title: "Over GameLake",
-    description: "GameLake is een gratis website met browserspellen: klassieke puzzel-, woord- en bordspellen, opnieuw gebouwd voor je telefoon, in acht talen.",
+    description: "GameLake is een gratis site met browsergames: {games} spellen om alleen, online met vrienden of op één apparaat te spelen, in 12 talen.",
     sections: [
       {
-        heading: "Gratis spellen die lekker spelen op je telefoon",
+        heading: "Wat GameLake is",
         body: [
-          "GameLake is een kleine, onafhankelijke spellensite. Alle spellen hier zijn van onszelf: tot nu toe 24 klassiekers, van Patience, Spider Solitaire, FreeCell, Mahjong en Mijnenveger tot Sudoku, Kruiswoordpuzzel, Woord raden, Schaken, Dammen, Ludo, Domino, Legpuzzels en Nonogram, en er komen er nog meer aan. Bij logicaspellen vind je een knop Leer het me die de volgende zet laat zien en uitlegt waarom. Je speelt ze gewoon in je browser op telefoon, tablet of computer, zonder download en zonder account.",
-          "Elk spel is eerst voor touchscreens ontworpen, dus het speelt als een app op je telefoon, maar werkt net zo goed met muis en toetsenbord.",
+          "GameLake is een gratis spellensite die in je browser draait op telefoon, tablet of computer. Er zijn {games} spellen, allemaal door ons gemaakt, elk met een eigen look en geluid.",
+          "Categorieën: kaartspellen, bordspellen, puzzelspellen, woordspellen, arcade, io-spellen en idle-spellen, plus spellen voor stellen en feestjes.",
         ],
       },
       {
-        heading: "Maak kennis met Hops",
+        heading: "Samen spelen",
         body: [
-          "Hops is de schildpad die aan het meer woont. Hij moedigt je aan, begint te zweten als je in de buurt van een kogelvis komt, speelt bordspellen tegen je en verkleedt zich voor de feestdagen.",
+          "{online} spellen kun je online spelen. Stuur een vriend een link of een code van zes letters, plaats een open uitdaging of speel samen op één apparaat. Komt er niemand, dan neemt Hops de lege plek.",
+          "Met een account voeg je vrienden toe, zie je wie online is en chat je aan privétafels (13+).",
         ],
       },
       {
-        heading: "Acht talen, meer dan alleen vertalingen",
+        heading: "Elke dag iets nieuws",
         body: [
-          "GameLake is beschikbaar in het Engels, Spaans, Portugees, Turks, Frans, Duits, Pools en Italiaans. Woordspellen gebruiken echte woordenlijsten en omschrijvingen die voor elke taal zijn geschreven, dus een Spaanse kruiswoordpuzzel is echt een Spaanse kruiswoordpuzzel.",
+          "{daily} spellen hebben een dagelijkse puzzel, die dag voor iedereen hetzelfde. Hou je reeks vast, stijg in level, verdien beloningen en klim in de ranglijsten.",
         ],
       },
       {
-        heading: "Speel op jouw manier",
+        heading: "Twaalf talen",
         body: [
-          "Je kunt als gast spelen zonder iets in te vullen. Je voortgang wordt op je apparaat bewaard en je scores verschijnen onder een leuke bijnaam op de ranglijsten. Wil je je voortgang op meerdere apparaten houden, dan maak je een account aan met alleen een gebruikersnaam en wachtwoord.",
+          "Engels, Spaans, Portugees, Turks, Frans, Duits, Pools, Italiaans, Nederlands, Zweeds, Japans en Koreaans. Woordspellen gebruiken echte woordenlijsten per taal: een Nederlandse kruiswoordpuzzel is echt Nederlands.",
         ],
       },
       {
-        heading: "Contact",
-        body: ["Ideeën, bugs of vragen? Mail naar hello@gamelake.com. We lezen alles."],
+        heading: "Eerlijk van opzet",
+        body: [
+          "Vaardigheid beslist. Puzzels, kaarten en levels komen alleen uit de regels van het spel, nooit uit hoe je speelt: niets is zo afgesteld dat je verliest. Vast? Tik op Hops voor Leer het me: hij laat de volgende zet zien en waarom.",
+          "Spellen tonen nooit advertenties. Sommige uitlegpagina's wel.",
+        ],
       },
       {
-        heading: "Bronvermelding",
-        body: ["De woordenlijsten van Woord raden zijn gebaseerd op woordfrequentiedata van wordfreq door Robyn Speer en medewerkers, onder de licentie CC BY-SA 4.0.",
-          "De partijanalyse bij Schaken gebruikt [Stockfish](https://stockfishchess.org), een gratis schaakengine die in je browser draait. Stockfish valt onder de GNU General Public License v3; de [licentie en bronlinks](https://gamelake.com/stockfish/README.txt) staan op onze site."],
+        heading: "Speel zoals jij wilt",
+        body: [
+          "Speel als gast zonder iets in te vullen. Een account vraagt alleen een gebruikersnaam en wachtwoord, geen e-mail, en bewaart je voortgang op al je apparaten. Elk spel kun je opslaan om offline te spelen.",
+        ],
+      },
+      {
+        heading: "Wie GameLake runt",
+        body: [
+          "GameLake wordt gerund door [Escenders](https://escenders.com). Ideeën, bugs of vragen: hello@gamelake.com.",
+        ],
+      },
+      {
+        heading: "Open-source-vermeldingen",
+        body: [
+          "Woordenlijsten gebruiken gegevens van wordfreq door Robyn Speer en bijdragers (CC BY-SA 4.0). De partij-analyse bij Schaken gebruikt [Stockfish](https://stockfishchess.org) (GNU GPL v3; [licentie en broncode](https://gamelake.com/stockfish/README.txt)).",
+        ],
       },
     ],
   },

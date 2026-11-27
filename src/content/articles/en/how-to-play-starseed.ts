@@ -104,7 +104,7 @@ const article: Article = {
     ["Is Starseed free?", "Yes. It plays in the browser with no download and no sign-up. Make an account to carry your system to another device and to put your starseeds on the leaderboard."],
     ["Does it keep going when I close the game?", "Yes. Your worlds mine at half speed for up to eight hours while you are away, longer with Long night."],
     ["What do I keep after a supernova?", "Starseeds (+50% stardust each, for good), the life your ocean worlds found, your boosts and your star upgrades."],
-    ["Are the planets real?", "Their surfaces are: real maps of Mars, Earth, Eris, Saturn, Jupiter, Neptune and the Moon from Solar System Scope, lit by your own star."],
+    ["Are the planets real?", "Earth is: NASA's Blue Marble and Black Marble maps, lit by your own star. The other worlds were built for GameLake, drawn after Mars, Saturn, Jupiter, Neptune, an icy dwarf and the Moon."],
     ["Can I play Starseed on my phone?", "Yes. Tap to pull in stardust, drag a planet to move its orbit and pinch to zoom. The shop sits at the bottom of the screen."],
     ["Is the game the same for everyone?", "Yes. Prices, comets and alignments follow fixed rules; nothing changes based on how much or how often you play."],
   ],

@@ -3,42 +3,59 @@ import type { LegalSet } from "./types";
 const tr: LegalSet = {
   updatedLabel: "Son güncelleme",
   about: {
-    title: "GameLake Hakkında",
-    description: "GameLake ücretsiz bir tarayıcı oyunları sitesi: telefonlar için yeniden yapılmış klasik zeka, kelime ve masa oyunları, sekiz dilde.",
+    title: "GameLake hakkında",
+    description: "GameLake ücretsiz bir tarayıcı oyunları sitesidir: tek başına, arkadaşlarınla çevrim içi ya da aynı cihazda oynayabileceğin {games} oyun, 12 dilde.",
     sections: [
       {
-        heading: "Telefonunda kendini evinde hissettiren ücretsiz oyunlar",
+        heading: "GameLake nedir?",
         body: [
-          "GameLake küçük ve bağımsız bir oyun sitesi. Buradaki her oyun bizim: şimdiden 24 klasik oyun var; Solitaire, Örümcek, FreeCell, Mahjong ve Mayın Tarlası'ndan Sudoku, Bulmaca, Kelime Tahmin, Satranç, Dama, Kızma Birader, Domino, Yapboz ve Nonogram'a kadar. Daha fazlası da yolda. Mantık oyunlarında bir sonraki hamleyi gösterip nedenini anlatan Öğret düğmesi var. Hepsi telefonda, tablette ya da bilgisayarda doğrudan tarayıcında çalışır; indirme yok, kayıt yok.",
-          "Her oyun önce dokunmatik ekran düşünülerek tasarlandı; böylece telefonunda bir uygulama gibi oynanır, fare ve klavyeyle de aynı şekilde sorunsuz çalışır.",
+          "GameLake; telefon, tablet ya da bilgisayarda tarayıcıda çalışan ücretsiz bir oyun sitesidir. Hepsi bizim yaptığımız, her biri kendi görünüşü ve sesiyle {games} oyun var.",
+          "Kategoriler: kart oyunları, masa oyunları, bulmaca oyunları, kelime oyunları, arcade, io ve idle oyunları; ayrıca çiftler ve partiler için oyunlar.",
         ],
       },
       {
-        heading: "Hops ile tanış",
+        heading: "Birlikte oyna",
         body: [
-          "Hops, gölde yaşayan kaplumbağa. Seni destekler, bir balon balığına yaklaştığında terler, masa oyunlarında sana karşı oynar ve bayramlarda kılık değiştirir.",
+          "{online} oyun çevrim içi oynanabilir. Arkadaşına bir bağlantı ya da altı harfli bir kod gönder, açık bir meydan okuma paylaş ya da aynı cihazda oynayın. Kimse katılmazsa boş koltuğa Hops oturur.",
+          "Hesapla arkadaş ekleyebilir, kimin çevrim içi olduğunu görebilir ve özel masalarda sohbet edebilirsin (13+).",
         ],
       },
       {
-        heading: "Sekiz dil, sadece çeviri değil",
+        heading: "Her gün yeni bir şey",
         body: [
-          "GameLake İngilizce, İspanyolca, Portekizce, Türkçe, Fransızca, Almanca, Lehçe ve İtalyanca olarak kullanılabilir. Kelime oyunları her dil için hazırlanmış gerçek kelime listeleri ve ipuçları kullanır; yani İspanyolca bir bulmaca gerçekten İspanyolca bir bulmacadır.",
+          "{daily} oyunun günlük bir bulmacası var, o gün herkes için aynı. Serini sürdür, seviye atla, ödüller kazan ve sıralamalarda yüksel.",
         ],
       },
       {
-        heading: "İstediğin gibi oyna",
+        heading: "On iki dil",
         body: [
-          "Hiçbir şey doldurmadan misafir olarak oynayabilirsin. İlerlemen cihazına kaydedilir ve skorların liderlik tablolarında eğlenceli bir takma adla görünür. İlerlemeni farklı cihazlarda da korumak istersen, yalnızca bir kullanıcı adı ve şifreyle hesap oluşturabilirsin.",
+          "İngilizce, İspanyolca, Portekizce, Türkçe, Fransızca, Almanca, Lehçe, İtalyanca, Felemenkçe, İsveççe, Japonca ve Korece. Kelime oyunları her dilin gerçek kelime listelerini kullanır: Türkçe bulmaca gerçekten Türkçedir.",
         ],
       },
       {
-        heading: "İletişim",
-        body: ["Fikir, hata ya da sorun mu var? hello@gamelake.com adresine yaz. Her şeyi okuyoruz."],
+        heading: "Adil tasarım",
+        body: [
+          "Belirleyen beceridir. Bulmacalar, dağıtılan kartlar ve bölümler yalnızca oyunun kurallarından gelir, nasıl oynadığından asla değil; hiçbir şey kaybetmen için ayarlanmaz. Takıldın mı? Bana öğret için Hops'a dokun: sonraki hamleyi ve nedenini gösterir.",
+          "Oyunlarda asla reklam yoktur. Bazı rehber sayfalarında olabilir.",
+        ],
       },
       {
-        heading: "Teşekkürler",
-        body: ["Kelime Tahmin kelime listeleri, Robyn Speer ve katkıda bulunanların wordfreq kelime sıklığı verilerine dayanır (CC BY-SA 4.0 lisansı).",
-          "Satranç oyun analizi, tarayıcında çalışan özgür bir satranç motoru olan [Stockfish](https://stockfishchess.org) kullanır. Stockfish, GNU General Public License v3 ile lisanslıdır; [lisans ve kaynak kodu bağlantıları](https://gamelake.com/stockfish/README.txt) sitemizde."],
+        heading: "Nasıl istersen",
+        body: [
+          "Hiçbir şey doldurmadan misafir olarak oyna. Hesap için yalnızca kullanıcı adı ve şifre yeter, e-posta gerekmez; ilerlemen her cihazda saklanır. Her oyun çevrim dışı oynamak için kaydedilebilir.",
+        ],
+      },
+      {
+        heading: "GameLake'i kim işletiyor?",
+        body: [
+          "GameLake'i [Escenders](https://escenders.com) işletir. Fikir, hata ya da soru: hello@gamelake.com.",
+        ],
+      },
+      {
+        heading: "Açık kaynak bildirimleri",
+        body: [
+          "Kelime listeleri Robyn Speer ve katkıda bulunanların wordfreq verilerini kullanır (CC BY-SA 4.0). Satranç oyun analizi [Stockfish](https://stockfishchess.org) kullanır (GNU GPL v3; [lisans ve kaynak](https://gamelake.com/stockfish/README.txt)).",
+        ],
       },
     ],
   },
