@@ -1608,12 +1608,18 @@ amber light, vermilion festival meter, Fraunces (`/fonts/letterpress.css`). The 
   8788 + pages dev 8790, both end cards). Cover = a crop of the approved Blender render (`Documents\GameLake\starseed\lantern\`).
   Guides: page guides in 12 (`/home/claude/tools/lantern/guides.py`), how-to-play-lantern-night (en), best-idle-games lists it.
 
-## Idle games page (27 Nov 2026)
-`src/lib/idleGames.ts` + `IdleGamesView.tsx` (+ idle.module.css): /idle-games/ and one page per market whose term passes 900 (ja houchi-game,
-de idle-games, sv idle-spel, fr jeux-idle, pt jogos-idle, pl gry-idle, es juegos-idle; Ahrefs in the file's header). The three idle games
-as rows (what they grow, their reset), what idle games are, tips, FAQ; the English page links best-idle-games. Footer link where it exists.
-`IDLE_IDS` lists the games: add a new idle game there and in the `idle` genre. Lantern Night is the fourth: ask Shoaib about an idle
-category (the hub-to-category rule).
+## Idle games: a category since 27 Nov 2026
+At four idle games Shoaib asked for an idle category page (mockup canvas https://claude.ai/artifact/QrPjA81ARwSbXVtoXCvy3H). `Category` has
+`"idle"` (after io), the four games have `category: "idle"` and the `idle` genre sits in it; `categorySlug.idle` = the page's addresses
+(`idleSegment`), so like io the former hub IS the category page (VIEW_CATEGORIES leaves it out; routes `(en)/idle-games` and `[segment]`).
+Ahrefs 27 Nov 2026 (in src/lib/idleGames.ts): SE and FR search the English term, so they moved to /sv/idle-games/ and /fr/idle-games/
+(301s from idle-spel / jeux-idle); titles carry each market's play terms (US online/free/clicker, JP ブラウザ・PC, BR/PL/ES "idle games").
+The page exists in all 12 languages (breadcrumbs and footers link it) but only the 8 markets over 900 are indexed (`IDLE_INDEXED`,
+`indexOnly`; tr/it/nl/ko say noindex and are left out of hreflang and the sitemap). Page `IdleGamesView.tsx` (io.module.css parts +
+idle.module.css: dusk-violet hero, four-cover patchwork, the away note), words `src/lib/idlePage.ts` (12 locales; steps = quickstart
+lines), hero buttons `IoHeroCta` with `cat="idle"` (pin a game in Admin › Home spotlight › Category pages › Idle games; without a pin
+the most played leads). Share card `cat-idle` (scripts/og/make.py). A new idle game: `IDLE_IDS`, the `idle` genre, `idlePage.games`,
+`COLOUR` and `ORDER` in IdleGamesView (the hub check warns when the genre and IDLE_IDS differ).
 
 ## Guides for Stop!, Color by Number, Color Lines (23 Nov 2026)
 Shoaib set the 900 rule aside for these ("disregard the 900 rule for now, get all ready"): every game's how-to-play guide is in all 12

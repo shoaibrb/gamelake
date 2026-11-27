@@ -161,7 +161,7 @@ export type GameArt =
   | "dominorush"
   | "threelegged";
 
-export type Category = "puzzle" | "word" | "board" | "cards" | "arcade" | "io" | "couples";
+export type Category = "puzzle" | "word" | "board" | "cards" | "arcade" | "io" | "idle" | "couples";
 
 /** Games that have a cover at /public/covers/<art>.webp (drawn by scripts/covers). */
 export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([

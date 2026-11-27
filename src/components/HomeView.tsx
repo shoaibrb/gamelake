@@ -37,7 +37,7 @@ export function HomeView({ locale }: { locale: Locale }) {
   const alternates = Object.fromEntries(
     locales.map((l) => [l, localePath(l)]),
   ) as Record<Locale, string>;
-  const cats: Category[] = ["puzzle", "word", "cards", "board", "arcade", "io"];
+  const cats: Category[] = ["puzzle", "word", "cards", "board", "arcade", "io", "idle"];
   // who can play each game: online tables seat up to `seats.max`; games with a same-device mode take turns on one screen
   const tables = TABLE_GAMES as Record<string, { seats: { max: number } }>;
   const occIds = OCCASIONS.map((o) => ({ id: o.id, ids: new Set(o.ids()) }));

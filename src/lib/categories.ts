@@ -8,9 +8,10 @@ import { isTableGame } from "@/games/shared/tableProtocol";
 /** Category pages, in the order the site lists them. */
 /** io games became a category of their own on 23 Nov 2026 (Shoaib approved it at five io games). Its page is the io games page
  *  (src/lib/ioGames.ts, IoGamesView): same address in every language, so the hub "became" the category and nothing moved. */
-export const CATEGORIES: Category[] = ["board", "cards", "puzzle", "word", "arcade", "io"];
-/** Categories drawn by CategoryView (io has its own page, the former hub). */
-export const VIEW_CATEGORIES: Category[] = CATEGORIES.filter((c) => c !== "io");
+/** Idle games became one too on 27 Nov 2026, at four idle games (its page is the idle games page, src/lib/idleGames.ts). */
+export const CATEGORIES: Category[] = ["board", "cards", "puzzle", "word", "arcade", "io", "idle"];
+/** Categories drawn by CategoryView (io and idle have their own pages, the former hubs). */
+export const VIEW_CATEGORIES: Category[] = CATEGORIES.filter((c) => c !== "io" && c !== "idle");
 /** Every category games can be in, for lists grouped by category (the couples games have the couples hub, not a category page). */
 export const LISTED_CATEGORIES: Category[] = [...CATEGORIES, "couples"];
 
@@ -22,6 +23,10 @@ export const categorySlug: Record<Category, Record<Locale, string>> = {
   word: { en: "word-games", es: "juegos-de-palabras", pt: "jogos-de-palavras", tr: "kelime-oyunlari", fr: "jeux-de-mots", de: "wortspiele", it: "giochi-di-parole", pl: "gry-slowne", nl: "woordspellen", sv: "ordspel", ja: "kotoba-asobi", ko: "word-games" },
   arcade: { en: "arcade-games", es: "juegos-arcade", pt: "jogos-de-arcade", tr: "arcade-oyunlari", fr: "jeux-d-arcade", de: "arcade-spiele", it: "giochi-arcade", pl: "gry-zrecznosciowe", nl: "arcadespellen", sv: "arkadspel", ja: "arcade", ko: "arcade-games" },
   io: { en: "io-games", es: "juegos-io", pt: "jogos-io", tr: "io-oyunlari", fr: "jeux-io", de: "io-spiele", it: "giochi-io", pl: "gry-io", nl: "io-games", sv: "io-spel", ja: "io-game", ko: "io-games" },
+  // Ahrefs 27 Nov 2026: SE, FR, PL, ES search the English "idle games" far more than their own words (se idle spel 0–10,
+  // fr jeux idle 80 vs idle game 1.7K), so SE and FR take it in the address; BR jogos idle 350, PL gry idle 100, ES juegos idle 100
+  // keep their own. tr/it/nl/ko pages are for players only (noindex: under 900).
+  idle: { en: "idle-games", es: "juegos-idle", pt: "jogos-idle", tr: "idle-oyunlar", fr: "idle-games", de: "idle-games", it: "giochi-idle", pl: "gry-idle", nl: "idle-games", sv: "idle-games", ja: "houchi-game", ko: "idle-games" },
   // not a category page: its link is the couples hub (src/lib/couples.ts couplesSegment)
   couples: { en: "couples-games", es: "juegos-para-parejas", pt: "jogos-para-casais", tr: "ciftler-icin-oyunlar", fr: "jeux-pour-couples", de: "spiele-fuer-paare", it: "giochi-per-coppie", pl: "gry-dla-par", nl: "spelletjes-voor-koppels", sv: "spel-for-par", ja: "couple-games", ko: "couples-games" },
 };
@@ -34,6 +39,7 @@ export const categoryPhrase: Record<Category, Record<Locale, string>> = {
   word: { en: "word games", es: "juegos de palabras", pt: "jogos de palavras", tr: "kelime oyunları", fr: "jeux de mots", de: "Wortspiele", it: "giochi di parole", pl: "gry słowne", nl: "woordspellen", sv: "ordspel", ja: "言葉遊びゲーム", ko: "단어 게임" },
   arcade: { en: "arcade games", es: "juegos arcade", pt: "jogos de arcade", tr: "arcade oyunları", fr: "jeux d'arcade", de: "Arcade-Spiele", it: "giochi arcade", pl: "gry zręcznościowe", nl: "arcadespellen", sv: "arkadspel", ja: "アーケードゲーム", ko: "아케이드 게임" },
   io: { en: "io games", es: "juegos io", pt: "jogos io", tr: "io oyunları", fr: "jeux io", de: "io-Spiele", it: "giochi io", pl: "gry io", nl: "io games", sv: "io-spel", ja: "ioゲーム", ko: "io 게임" },
+  idle: { en: "idle games", es: "juegos idle", pt: "jogos idle", tr: "idle oyunlar", fr: "jeux idle", de: "Idle Games", it: "giochi idle", pl: "gry idle", nl: "idle games", sv: "idle games", ja: "放置ゲーム", ko: "방치형 게임" },
   couples: { en: "couples games", es: "juegos para parejas", pt: "jogos para casais", tr: "çiftler için oyunlar", fr: "jeux pour couples", de: "Spiele für Paare", it: "giochi per coppie", pl: "gry dla par", nl: "spelletjes voor koppels", sv: "spel för par", ja: "カップル向けゲーム", ko: "커플 게임" },
 };
 
@@ -457,7 +463,7 @@ export const GENRES: Genre[] = [
     name: { en: "Fighting games", es: "Juegos de peleas", pt: "Jogos de luta", tr: "Dövüş oyunları", fr: "Jeux de combat", de: "Kampfspiele", it: "Giochi di combattimento", pl: "Gry bijatyki", nl: "Vechtspellen", sv: "Fightingspel", ja: "格闘ゲーム", ko: "격투 게임" } },
   { id: "defense", category: "arcade", games: ["towerdefense"],
     name: { en: "Tower defense", es: "Defensa de torres", pt: "Defesa de torres", tr: "Kule savunma", fr: "Défense de tours", de: "Tower Defense", it: "Difesa delle torri", pl: "Obrona wież", nl: "Torenverdediging", sv: "Tornförsvar", ja: "タワーディフェンス", ko: "타워 디펜스" } },
-  { id: "idle", category: "arcade", games: ["puddle", "starseed", "candycounter", "lanternnight"],
+  { id: "idle", category: "idle", games: ["puddle", "starseed", "candycounter", "lanternnight"],
     name: { en: "Idle and clicker", es: "Idle y clicker", pt: "Idle e clicker", tr: "Idle ve tıklama", fr: "Idle et clicker", de: "Idle und Klicker", it: "Idle e clicker", pl: "Idle i klikanie", nl: "Idle en klikken", sv: "Idle och klick", ja: "放置・クリッカー", ko: "방치형·클리커" } },
   { id: "reflex", category: "arcade", games: ["reaction", "whackamole", "dinorun", "hardest"],
     name: { en: "Quick reflexes", es: "Reflejos rápidos", pt: "Reflexos rápidos", tr: "Hızlı refleksler", fr: "Réflexes", de: "Reaktionsspiele", it: "Riflessi veloci", pl: "Szybki refleks", nl: "Snelle reflexen", sv: "Snabba reflexer", ja: "反射神経ゲーム", ko: "순발력 게임" } },

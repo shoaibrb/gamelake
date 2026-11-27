@@ -639,7 +639,7 @@ export const games: Game[] = [
   {
     id: "puddle",
     art: "puddle",
-    category: "arcade",
+    category: "idle",
     // Idle clicker (26 Nov 2026, Shoaib picked the lake concept): a new name nobody searches yet, so English only until
     // the idle/clicker terms are checked per market (the no-thin-translations rule).
     indexIn: ["en", "de", "pt", "es", "pl", "sv", "fr", "ja"],
@@ -663,7 +663,7 @@ export const games: Game[] = [
   {
     id: "starseed",
     art: "starseed",
-    category: "arcade",
+    category: "idle",
     // Idle clicker 2 (26 Nov 2026, Shoaib approved the stage mockups). Our own name; it goes after "planet clicker" (US 98K
     // KD 7) and "space clicker" (13K KD 5) in its titles. English only until the other markets are checked (no thin translations).
     indexIn: ["en"],
@@ -687,7 +687,7 @@ export const games: Game[] = [
   {
     id: "candycounter",
     art: "candycounter",
-    category: "arcade",
+    category: "idle",
     // Idle clicker 3 (27 Nov 2026, Shoaib approved the mockups). Our own name (Sugarworks and Sugar Rush were taken). It goes after
     // "candy clicker" (US 32K KD 7, another game's title: description only) and the idle hub's terms. English only for now.
     indexIn: ["en"],
@@ -711,7 +711,7 @@ export const games: Game[] = [
   {
     id: "lanternnight",
     art: "lanternnight",
-    category: "arcade",
+    category: "idle",
     // Idle clicker 4 (27 Nov 2026, Shoaib approved the mockup "Lantern Night: idle game 4"): chain reactions in a canal town on
     // festival night. Goes after the idle hub's terms; English only for now (no market searches the name).
     indexIn: ["en"],
@@ -3107,5 +3107,6 @@ export const categoryNames: Record<Category, Record<Locale, string>> = {
   cards: { en: "Cards", es: "Cartas", pt: "Cartas", tr: "Kart", fr: "Cartes", de: "Karten", it: "Carte", pl: "Gry karciane", nl: "Kaartspellen", sv: "Kortspel", ja: "トランプゲーム", ko: "카드" },
   arcade: { en: "Arcade", es: "Arcade", pt: "Arcade", tr: "Arcade", fr: "Arcade", de: "Arcade", it: "Arcade", pl: "Gry zręcznościowe", nl: "Arcadespellen", sv: "Arkadspel", ja: "アーケードゲーム", ko: "아케이드" },
   io: { en: "io games", es: "Juegos io", pt: "Jogos io", tr: "io oyunları", fr: "Jeux io", de: "io-Spiele", it: "Giochi io", pl: "Gry io", nl: "io games", sv: "io-spel", ja: "ioゲーム", ko: "io 게임" },
+  idle: { en: "Idle games", es: "Juegos idle", pt: "Jogos idle", tr: "Idle oyunlar", fr: "Jeux idle", de: "Idle Games", it: "Giochi idle", pl: "Gry idle", nl: "Idle games", sv: "Idle games", ja: "放置ゲーム", ko: "방치형 게임" },
   couples: { en: "Couples", es: "Parejas", pt: "Casais", tr: "Çiftler", fr: "Couples", de: "Paare", it: "Per coppie", pl: "Gry dla par", nl: "Voor koppels", sv: "Spel för par", ja: "カップル向けゲーム", ko: "커플" },
 };
