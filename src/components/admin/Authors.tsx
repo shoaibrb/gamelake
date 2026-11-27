@@ -401,6 +401,14 @@ export function AuthorsPanel() {
       .catch(() => setGuides([]));
   }, []);
   useEffect(() => setPage(0), [lang, q, game, show, who]);
+  /** Changes live only in this page until Save: warn before a reload or a closed tab throws them away. */
+  const dirty = !!data && JSON.stringify(data) !== saved;
+  useEffect(() => {
+    if (!dirty) return;
+    const stop = (e: BeforeUnloadEvent) => e.preventDefault();
+    window.addEventListener("beforeunload", stop);
+    return () => window.removeEventListener("beforeunload", stop);
+  }, [dirty]);
 
   const people = data?.people ?? {};
   const nameOf = (i: string) => people[i]?.name ?? i;
@@ -1108,7 +1116,7 @@ export function AuthorsPanel() {
           </div>
 
           {picked.size > 0 && (
-            <div role="region" aria-label="Picked guides" className={x.bulk}>
+            <div role="region" aria-label="Picked guides" className={x.bulk} data-docked={changed ? "" : undefined}>
               <b>{picked.size} picked</b>
               <span>Add</span>
               <select className={x.in} aria-label="Person" value={bulkWho} onChange={(e) => setBulkWho(e.target.value)}>
@@ -1167,6 +1175,18 @@ export function AuthorsPanel() {
     </>
   );
 
+  /** The header's Save is far up once you're deep in the lists: while something is unsaved, it rides along at the bottom too. */
+  const saveDock = changed && (
+    <div role="region" aria-label="Unsaved changes" className={x.saveDock}>
+      <span>
+        <b>Unsaved changes.</b> Nothing changes on the site until you save.
+      </span>
+      <button type="button" className={x.primary} data-small="" disabled={busy || problems.length > 0} onClick={save}>
+        Save changes
+      </button>
+    </div>
+  );
+
   return (
     <div className={x.page}>
       {head && createPortal(headBar, head)}
@@ -1180,6 +1200,7 @@ export function AuthorsPanel() {
       ) : (
         guidesTab
       )}
+      {saveDock}
     </div>
   );
 }
