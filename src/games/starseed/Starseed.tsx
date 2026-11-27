@@ -340,6 +340,9 @@ export function Starseed({ locale }: { locale: Locale }) {
       if (phase === "play" && topRef.current) for (const el of Array.from(topRef.current.querySelectorAll<HTMLElement>(":scope > *, :scope > * > *"))) top = Math.max(top, el.getBoundingClientRect().bottom - root.top);
       if (phase === "play" && dockRef.current) {
         let up = dockRef.current.getBoundingClientRect().top;
+        // phones stack the side panels just above the dock, whose height changes (the Supernova row): 27 Nov 2026 the
+        // alignment card sat hidden behind it
+        host.current!.parentElement!.style.setProperty("--dockH", `${Math.round(root.bottom - up)}px`);
         for (const el of Array.from(host.current!.parentElement!.querySelectorAll<HTMLElement>("[data-ss-low]"))) {
           const r = el.getBoundingClientRect();
           if (r.top > root.top + root.height / 2) up = Math.min(up, r.top);
@@ -1022,7 +1025,7 @@ export function Starseed({ locale }: { locale: Locale }) {
         {/* welcome back */}
         {away !== null && phase === "play" && (
           <div className={s.wrap}>
-            <div className={s.box} role="dialog" aria-label={t.away}>
+            <div className={s.box} role="dialog" data-own-scroll="" aria-label={t.away}>
               <div className={s.k}>{t.away}</div>
               <div className={s.awayGot}>{fill(t.awayGot, { n: fmt(away) })}</div>
               <button type="button" className={s.b1} onClick={() => setAway(null)}>
@@ -1035,7 +1038,7 @@ export function Starseed({ locale }: { locale: Locale }) {
         {/* supernova */}
         {novaCard && canNova(g) && !showCard && (
           <div className={s.wrap} onClick={() => setNovaCard(false)}>
-            <div className={`${s.box} ${s.novaBox}`} role="dialog" aria-label={t.novaTitle} onClick={(e) => e.stopPropagation()}>
+            <div className={`${s.box} ${s.novaBox}`} role="dialog" data-own-scroll="" aria-label={t.novaTitle} onClick={(e) => e.stopPropagation()}>
               <div className={s.k}>{t.stages[3]} · {fmt(g.mass)} {t.mass}</div>
               <h2 className={s.h2}>{t.novaTitle}</h2>
               <p className={s.p}>{t.novaBody}</p>
@@ -1062,7 +1065,7 @@ export function Starseed({ locale }: { locale: Locale }) {
         )}
         {born !== null && (
           <div className={s.wrap} onClick={() => setBorn(null)}>
-            <div className={s.box} role="dialog" aria-label={t.born} onClick={(e) => e.stopPropagation()}>
+            <div className={s.box} role="dialog" data-own-scroll="" aria-label={t.born} onClick={(e) => e.stopPropagation()}>
               <div className={s.k}>{t.born}</div>
               <h2 className={s.h2}>{fill(t.systemN, { n: g.systems + 1 })}</h2>
               <div className={s.seedLine}>
@@ -1079,7 +1082,7 @@ export function Starseed({ locale }: { locale: Locale }) {
         {/* life found on ocean worlds */}
         {book && (
           <div className={s.wrap} onClick={() => setBook(false)}>
-            <div className={`${s.box} ${s.bookBox}`} role="dialog" aria-label={t.life} onClick={(e) => e.stopPropagation()}>
+            <div className={`${s.box} ${s.bookBox}`} role="dialog" data-own-scroll="" aria-label={t.life} onClick={(e) => e.stopPropagation()}>
               <button type="button" className={s.close} aria-label={t.back} onClick={() => setBook(false)}>
                 ×
               </button>
@@ -1160,7 +1163,7 @@ export function Starseed({ locale }: { locale: Locale }) {
         )}
         {rules && (
           <div className={s.wrap} onClick={() => setRules(false)}>
-            <div className={s.box} role="dialog" aria-label={t.howTo} onClick={(e) => e.stopPropagation()}>
+            <div className={s.box} role="dialog" data-own-scroll="" aria-label={t.howTo} onClick={(e) => e.stopPropagation()}>
               <h2 className={s.h2}>{t.howTo}</h2>
               <ol className={s.rules}>
                 {t.rules.map((r) => (

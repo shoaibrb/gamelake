@@ -966,7 +966,7 @@ export function LanternNight({ locale }: { locale: Locale }) {
         {/* welcome back */}
         {away !== null && phase === "play" && (
           <div className={s.wrap}>
-            <div className={s.box} role="dialog" aria-label={t.away}>
+            <div className={s.box} role="dialog" data-own-scroll="" aria-label={t.away}>
               <div className={s.k}>{t.away}</div>
               <div className={s.awayGot}>{fill(t.awayGot, { n: fmt(away) })}</div>
               <button type="button" className={s.b1} onClick={() => setAway(null)}>
@@ -979,7 +979,7 @@ export function LanternNight({ locale }: { locale: Locale }) {
         {/* the festival is complete: take the glow to the next town */}
         {festCard && done && !showCard && (
           <div className={s.wrap} onClick={() => setFestCard(false)}>
-            <div className={`${s.box} ${s.festCard}`} role="dialog" aria-label={t.festDone} onClick={(e) => e.stopPropagation()}>
+            <div className={`${s.box} ${s.festCard}`} role="dialog" data-own-scroll="" aria-label={t.festDone} onClick={(e) => e.stopPropagation()}>
               <button type="button" className={s.close} aria-label={t.back} onClick={() => setFestCard(false)}>
                 ×
               </button>
@@ -1021,7 +1021,7 @@ export function LanternNight({ locale }: { locale: Locale }) {
         {/* the lantern book */}
         {book && (
           <div className={s.wrap} onClick={() => setBook(false)}>
-            <div className={`${s.box} ${s.bookBox}`} role="dialog" aria-label={t.book} onClick={(e) => e.stopPropagation()}>
+            <div className={`${s.box} ${s.bookBox}`} role="dialog" data-own-scroll="" aria-label={t.book} onClick={(e) => e.stopPropagation()}>
               <button type="button" className={s.close} aria-label={t.back} onClick={() => setBook(false)}>
                 ×
               </button>
@@ -1099,7 +1099,7 @@ export function LanternNight({ locale }: { locale: Locale }) {
         )}
         {rules && (
           <div className={s.wrap} onClick={() => setRules(false)}>
-            <div className={s.box} role="dialog" aria-label={t.howTo} onClick={(e) => e.stopPropagation()}>
+            <div className={s.box} role="dialog" data-own-scroll="" aria-label={t.howTo} onClick={(e) => e.stopPropagation()}>
               <h2 className={s.h2}>{t.howTo}</h2>
               <ol className={s.rules}>
                 {t.rules.map((r) => (

@@ -264,6 +264,8 @@
 .bookBtn {
   width: auto;
   display: flex;
+  align-items: center;
+  justify-content: center;
   gap: 7px;
   padding: 0 14px;
   border-radius: 999px;
@@ -795,6 +797,8 @@
   padding: 16px;
   background: rgba(20, 10, 7, 0.5);
   z-index: 6;
+  /* a tall card (the recipe book) must scroll inside, never stretch the frame (27 Nov 2026: the page grew and the shop slid down) */
+  overflow: hidden;
 }
 .startWrap {
   background: radial-gradient(ellipse at 30% 50%, rgba(20, 10, 7, 0.05), rgba(20, 10, 7, 0.6) 70%);

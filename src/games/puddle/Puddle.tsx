@@ -981,7 +981,7 @@ export function Puddle({ locale }: { locale: Locale }) {
         )}
         {seaCard && canNewValley(g) && !showCard && (
           <div className={s.cardWrap} onClick={() => setSeaCard(false)}>
-            <div className={`${s.card} ${s.seaCard}`} role="dialog" aria-label={t.seaTitle} onClick={(e) => e.stopPropagation()}>
+            <div className={`${s.card} ${s.seaCard}`} role="dialog" data-own-scroll="" aria-label={t.seaTitle} onClick={(e) => e.stopPropagation()}>
               <svg className={s.seaArt} width="96" height="60" viewBox="0 0 96 60" aria-hidden="true">
                 <circle cx="70" cy="22" r="12" fill="#ffd23f" stroke={INK} strokeWidth="3" />
                 <path d="M3 34c8-6 14-6 22 0s14 6 22 0 14-6 22 0 14 6 24 0v23H3z" fill="#1d8fbf" stroke={INK} strokeWidth="3" strokeLinejoin="round" />

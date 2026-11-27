@@ -89,8 +89,8 @@ const Star = ({ size = 14 }: { size?: number }) => (
 );
 const BookIcon = () => (
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-    <path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z" />
-    <path d="M4 19V5M9 7h6" />
+    <path d="M12 6.5C10 5 7 4.6 3.5 5v13c3.5-.4 6.5 0 8.5 1.5 2-1.5 5-1.9 8.5-1.5V5c-3.5-.4-6.5 0-8.5 1.5z" strokeLinejoin="round" />
+    <path d="M12 6.5v13" />
   </svg>
 );
 const UP_ICON: Record<UpId, ReactNode> = {
@@ -1004,7 +1004,7 @@ export function CandyCounter({ locale }: { locale: Locale }) {
         {/* welcome back */}
         {away !== null && phase === "play" && (
           <div className={s.wrap}>
-            <div className={s.box} role="dialog" aria-label={t.away}>
+            <div className={s.box} role="dialog" data-own-scroll="" aria-label={t.away}>
               <div className={s.k}>{t.away}</div>
               <div className={s.awayGot}>{fill(t.awayGot, { n: fmt(away) })}</div>
               <button type="button" className={s.b1} onClick={() => setAway(null)}>
@@ -1017,7 +1017,7 @@ export function CandyCounter({ locale }: { locale: Locale }) {
         {/* a shop in a bigger town */}
         {moveCard && canMove(g) && !showCard && (
           <div className={s.wrap} onClick={() => setMoveCard(false)}>
-            <div className={s.box} role="dialog" aria-label={fill(t.moveTitle, { town: nextTown })} onClick={(e) => e.stopPropagation()}>
+            <div className={s.box} role="dialog" data-own-scroll="" aria-label={fill(t.moveTitle, { town: nextTown })} onClick={(e) => e.stopPropagation()}>
               <div className={s.k}>
                 {stName(4)} · {fmt(g.made)} {t.made}
               </div>
@@ -1047,7 +1047,7 @@ export function CandyCounter({ locale }: { locale: Locale }) {
         )}
         {opened !== null && (
           <div className={s.wrap} onClick={() => setOpened(null)}>
-            <div className={s.box} role="dialog" aria-label={t.opened} onClick={(e) => e.stopPropagation()}>
+            <div className={s.box} role="dialog" data-own-scroll="" aria-label={t.opened} onClick={(e) => e.stopPropagation()}>
               <div className={s.k}>{t.opened}</div>
               <h2 className={s.h2}>{town}</h2>
               <div className={s.starLine}>
@@ -1064,7 +1064,7 @@ export function CandyCounter({ locale }: { locale: Locale }) {
         {/* the recipe book */}
         {book && (
           <div className={s.wrap} onClick={() => setBook(false)}>
-            <div className={`${s.box} ${s.bookBox}`} role="dialog" aria-label={t.book} onClick={(e) => e.stopPropagation()}>
+            <div className={`${s.box} ${s.bookBox}`} role="dialog" data-own-scroll="" aria-label={t.book} onClick={(e) => e.stopPropagation()}>
               <button type="button" className={s.close} aria-label={t.back} onClick={() => setBook(false)}>
                 ×
               </button>
@@ -1152,7 +1152,7 @@ export function CandyCounter({ locale }: { locale: Locale }) {
         )}
         {rules && (
           <div className={s.wrap} onClick={() => setRules(false)}>
-            <div className={s.box} role="dialog" aria-label={t.howTo} onClick={(e) => e.stopPropagation()}>
+            <div className={s.box} role="dialog" data-own-scroll="" aria-label={t.howTo} onClick={(e) => e.stopPropagation()}>
               <h2 className={s.h2}>{t.howTo}</h2>
               <ol className={s.rules}>
                 {t.rules.map((r) => (
