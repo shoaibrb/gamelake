@@ -86,7 +86,6 @@ export type T = {
   loading: string;
   startOver: string;
   sure: string;
-  credit: string;
 };
 
 const en: T = {
@@ -188,7 +187,6 @@ const en: T = {
   loading: "Lighting the star…",
   startOver: "Start over",
   sure: "Start a new red dwarf? Everything goes, starseeds too.",
-  credit: "Planet maps: Solar System Scope (CC BY 4.0)",
 };
 
 const es: T = {
@@ -290,7 +288,6 @@ const es: T = {
   loading: "Encendiendo la estrella…",
   startOver: "Empezar de nuevo",
   sure: "¿Empezar con una enana roja nueva? Se pierde todo, también las semillas.",
-  credit: "Mapas de planetas: Solar System Scope (CC BY 4.0)",
 };
 
 const pt: T = {
@@ -392,7 +389,6 @@ const pt: T = {
   loading: "Acendendo a estrela…",
   startOver: "Recomeçar",
   sure: "Começar com uma nova anã vermelha? Tudo se perde, inclusive as sementes.",
-  credit: "Mapas dos planetas: Solar System Scope (CC BY 4.0)",
 };
 
 const tr: T = {
@@ -494,7 +490,6 @@ const tr: T = {
   loading: "Yıldız yanıyor…",
   startOver: "Baştan başla",
   sure: "Yeni bir kırmızı cüceyle başlansın mı? Tohumlar dahil her şey gider.",
-  credit: "Gezegen haritaları: Solar System Scope (CC BY 4.0)",
 };
 
 const fr: T = {
@@ -596,7 +591,6 @@ const fr: T = {
   loading: "L'étoile s'allume…",
   startOver: "Recommencer",
   sure: "Repartir d'une nouvelle naine rouge ? Tout disparaît, graines comprises.",
-  credit: "Cartes des planètes : Solar System Scope (CC BY 4.0)",
 };
 
 const de: T = {
@@ -698,7 +692,6 @@ const de: T = {
   loading: "Der Stern wird entzündet…",
   startOver: "Neu anfangen",
   sure: "Mit einem neuen Roten Zwerg anfangen? Alles geht verloren, auch die Sternsamen.",
-  credit: "Planetenkarten: Solar System Scope (CC BY 4.0)",
 };
 
 const it: T = {
@@ -800,7 +793,6 @@ const it: T = {
   loading: "Si accende la stella…",
   startOver: "Ricomincia",
   sure: "Ripartire da una nuova nana rossa? Si perde tutto, anche i semi.",
-  credit: "Mappe dei pianeti: Solar System Scope (CC BY 4.0)",
 };
 
 const pl: T = {
@@ -902,7 +894,6 @@ const pl: T = {
   loading: "Zapalam gwiazdę…",
   startOver: "Zacznij od nowa",
   sure: "Zacząć od nowego czerwonego karła? Przepadnie wszystko, także nasiona.",
-  credit: "Mapy planet: Solar System Scope (CC BY 4.0)",
 };
 
 const nl: T = {
@@ -1004,7 +995,6 @@ const nl: T = {
   loading: "De ster gaat aan…",
   startOver: "Opnieuw beginnen",
   sure: "Opnieuw beginnen met een rode dwerg? Alles is weg, de zaden ook.",
-  credit: "Planeetkaarten: Solar System Scope (CC BY 4.0)",
 };
 
 const sv: T = {
@@ -1106,7 +1096,6 @@ const sv: T = {
   loading: "Stjärnan tänds…",
   startOver: "Börja om",
   sure: "Börja om med en ny röd dvärg? Allt försvinner, fröna också.",
-  credit: "Planetkartor: Solar System Scope (CC BY 4.0)",
 };
 
 const ja: T = {
@@ -1208,7 +1197,6 @@ const ja: T = {
   loading: "星に火をともしています…",
   startOver: "最初から",
   sure: "新しい赤色矮星から始めますか？星の種も含めてすべて消えます。",
-  credit: "惑星マップ：Solar System Scope（CC BY 4.0）",
 };
 
 const ko: T = {
@@ -1310,7 +1298,6 @@ const ko: T = {
   loading: "별에 불을 붙이는 중…",
   startOver: "처음부터",
   sure: "새 적색 왜성으로 시작할까요? 별의 씨앗까지 모두 사라져요.",
-  credit: "행성 지도: Solar System Scope (CC BY 4.0)",
 };
 
 export const starseedStrings: Record<Locale, T> = { en, es, pt, tr, fr, de, it, pl, nl, sv, ja, ko };

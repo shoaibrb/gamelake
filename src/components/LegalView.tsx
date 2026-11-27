@@ -59,7 +59,7 @@ export function LegalView({ locale, kind }: { locale: Locale; kind: LegalKind })
             );
             return sec.onlyWhen === "support" ? <SupportOnly key={sec.heading}>{el}</SupportOnly> : el;
           })}
-          {kind === "about" && games.some((g) => g.credit) && (
+          {kind === "about" && (
             <section>
               <h2>{creditStrings[locale].gameCredits}</h2>
               {games
@@ -76,6 +76,12 @@ export function LegalView({ locale, kind }: { locale: Locale; kind: LegalKind })
                     )}
                   </p>
                 ))}
+              {/* CC BY 4.0 needs a visible credit: on the About page rather than the game's start card (Shoaib, 27 Nov 2026) */}
+              <p>
+                <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener">
+                  {creditStrings[locale].assets}
+                </a>
+              </p>
             </section>
           )}
         </article>

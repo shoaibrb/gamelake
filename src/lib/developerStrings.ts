@@ -1550,17 +1550,17 @@ const sv: DevelopersStrings = {
 export const developersStrings: Record<Locale, DevelopersStrings> = { en, es, pt, tr, fr, de, pl, it, nl, sv, ja, ko };
 
 /** "Made by <name>" on contributed games' pages, and the heading of the About page's game credits. */
-export const creditStrings: Record<Locale, { madeBy: string; gameCredits: string }> = {
-  en: { madeBy: "Made by", gameCredits: "Game credits" },
-  es: { madeBy: "Creado por", gameCredits: "Créditos de los juegos" },
-  pt: { madeBy: "Criado por", gameCredits: "Créditos dos jogos" },
-  tr: { madeBy: "Yapımcı:", gameCredits: "Oyunların yapımcıları" },
-  fr: { madeBy: "Créé par", gameCredits: "Crédits des jeux" },
-  de: { madeBy: "Gemacht von", gameCredits: "Credits der Spiele" },
-  it: { madeBy: "Creato da", gameCredits: "Crediti del gioco" },
-  pl: { madeBy: "Autor", gameCredits: "Twórcy gry" },
-  nl: { madeBy: "Gemaakt door", gameCredits: "Spelcredits" },
-  sv: { madeBy: "Skapat av", gameCredits: "Medverkande" },
-  ja: { madeBy: "制作", gameCredits: "ゲームクレジット" },
-  ko: { madeBy: "제작", gameCredits: "게임 제작진" },
+export const creditStrings: Record<Locale, { madeBy: string; gameCredits: string; assets: string }> = {
+  en: { madeBy: "Made by", gameCredits: "Game credits", assets: "Starseed · Planet maps: Solar System Scope (CC BY 4.0)" },
+  es: { madeBy: "Creado por", gameCredits: "Créditos de los juegos", assets: "Starseed · Mapas de planetas: Solar System Scope (CC BY 4.0)" },
+  pt: { madeBy: "Criado por", gameCredits: "Créditos dos jogos", assets: "Starseed · Mapas dos planetas: Solar System Scope (CC BY 4.0)" },
+  tr: { madeBy: "Yapımcı:", gameCredits: "Oyunların yapımcıları", assets: "Starseed · Gezegen haritaları: Solar System Scope (CC BY 4.0)" },
+  fr: { madeBy: "Créé par", gameCredits: "Crédits des jeux", assets: "Starseed · Cartes des planètes : Solar System Scope (CC BY 4.0)" },
+  de: { madeBy: "Gemacht von", gameCredits: "Credits der Spiele", assets: "Starseed · Planetenkarten: Solar System Scope (CC BY 4.0)" },
+  it: { madeBy: "Creato da", gameCredits: "Crediti del gioco", assets: "Starseed · Mappe dei pianeti: Solar System Scope (CC BY 4.0)" },
+  pl: { madeBy: "Autor", gameCredits: "Twórcy gry", assets: "Starseed · Mapy planet: Solar System Scope (CC BY 4.0)" },
+  nl: { madeBy: "Gemaakt door", gameCredits: "Spelcredits", assets: "Starseed · Planeetkaarten: Solar System Scope (CC BY 4.0)" },
+  sv: { madeBy: "Skapat av", gameCredits: "Medverkande", assets: "Starseed · Planetkartor: Solar System Scope (CC BY 4.0)" },
+  ja: { madeBy: "制作", gameCredits: "ゲームクレジット", assets: "Starseed · 惑星マップ：Solar System Scope（CC BY 4.0）" },
+  ko: { madeBy: "제작", gameCredits: "게임 제작진", assets: "Starseed · 행성 지도: Solar System Scope (CC BY 4.0)" },
 };

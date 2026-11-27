@@ -756,11 +756,6 @@
   line-height: 1.45;
   color: #9fadca;
 }
-.credit {
-  margin: 4px 0 0;
-  font-size: 11px;
-  color: #a99f8e;
-}
 .saveLine {
   display: flex;
   gap: 10px;

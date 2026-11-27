@@ -1082,7 +1082,6 @@ export function LanternNight({ locale }: { locale: Locale }) {
                   </div>
                 </div>
               )}
-              <p className={s.credit}>{t.credit}</p>
             </div>
           </div>
         )}

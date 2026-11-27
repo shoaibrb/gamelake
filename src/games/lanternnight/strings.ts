@@ -70,7 +70,6 @@ export type T = {
   loading: string;
   startOver: string;
   sure: string;
-  credit: string;
 };
 
 const en: T = {
@@ -161,7 +160,6 @@ const en: T = {
   loading: "Loading the town…",
   startOver: "Start over",
   sure: "Start over from the first town? Your lantern book is lost too.",
-  credit: "Textures: Poly Haven (CC0)",
 };
 
 const es: T = {
@@ -252,7 +250,6 @@ const es: T = {
   loading: "Cargando el pueblo…",
   startOver: "Empezar de nuevo",
   sure: "¿Empezar desde el primer pueblo? También pierdes el libro de faroles.",
-  credit: "Texturas: Poly Haven (CC0)",
 };
 
 const pt: T = {
@@ -343,7 +340,6 @@ const pt: T = {
   loading: "Carregando a cidade…",
   startOver: "Começar de novo",
   sure: "Começar da primeira cidade? O livro de lanternas também se perde.",
-  credit: "Texturas: Poly Haven (CC0)",
 };
 
 const tr: T = {
@@ -434,7 +430,6 @@ const tr: T = {
   loading: "Kasaba yükleniyor…",
   startOver: "Baştan başla",
   sure: "İlk kasabadan baştan başlansın mı? Fener defterin de gider.",
-  credit: "Dokular: Poly Haven (CC0)",
 };
 
 const fr: T = {
@@ -525,7 +520,6 @@ const fr: T = {
   loading: "Chargement de la ville…",
   startOver: "Recommencer",
   sure: "Recommencer depuis la première ville ? Ton carnet des lanternes est perdu aussi.",
-  credit: "Textures : Poly Haven (CC0)",
 };
 
 const de: T = {
@@ -616,7 +610,6 @@ const de: T = {
   loading: "Stadt wird geladen …",
   startOver: "Neu anfangen",
   sure: "In der ersten Stadt neu anfangen? Das Laternenbuch ist dann auch weg.",
-  credit: "Texturen: Poly Haven (CC0)",
 };
 
 const it: T = {
@@ -707,7 +700,6 @@ const it: T = {
   loading: "Carico la città…",
   startOver: "Ricomincia",
   sure: "Ricominciare dalla prima città? Perdi anche il libro delle lanterne.",
-  credit: "Texture: Poly Haven (CC0)",
 };
 
 const pl: T = {
@@ -798,7 +790,6 @@ const pl: T = {
   loading: "Wczytuję miasto…",
   startOver: "Zacznij od nowa",
   sure: "Zacząć od pierwszego miasta? Stracisz też księgę lampionów.",
-  credit: "Tekstury: Poly Haven (CC0)",
 };
 
 const nl: T = {
@@ -889,7 +880,6 @@ const nl: T = {
   loading: "Stad laden…",
   startOver: "Opnieuw beginnen",
   sure: "Opnieuw beginnen in de eerste stad? Je lantaarnboek ben je dan ook kwijt.",
-  credit: "Texturen: Poly Haven (CC0)",
 };
 
 const sv: T = {
@@ -980,7 +970,6 @@ const sv: T = {
   loading: "Laddar staden…",
   startOver: "Börja om",
   sure: "Börja om från första staden? Lyktboken försvinner också.",
-  credit: "Texturer: Poly Haven (CC0)",
 };
 
 const ja: T = {
@@ -1071,7 +1060,6 @@ const ja: T = {
   loading: "町を読み込み中…",
   startOver: "最初から",
   sure: "最初の町からやり直しますか?ちょうちん帳も消えます。",
-  credit: "テクスチャ:Poly Haven(CC0)",
 };
 
 const ko: T = {
@@ -1162,7 +1150,6 @@ const ko: T = {
   loading: "마을을 불러오는 중…",
   startOver: "처음부터",
   sure: "첫 마을부터 다시 시작할까요? 등불 도감도 사라져요.",
-  credit: "텍스처: Poly Haven (CC0)",
 };
 
 export const lanternStrings: Record<Locale, T> = { en, es, pt, tr, fr, de, it, pl, nl, sv, ja, ko };
