@@ -1540,11 +1540,39 @@ mockups on the canvas "Idle game 3" (839fcb11…, boards Main … NewShop); rena
 - Guides: page guides in 12 (`/home/claude/tools/candy/guides*.py`), how-to-play-candy-counter and best-idle-games (US 4.5K KD 5) in English.
   Cover from `/home/claude/tools/candy/cover.py` (stage 1 with its four machines).
 
+## Lantern Night (idle clicker 4, chain reactions, 27 Nov 2026)
+`src/games/lanternnight/` (id `lanternnight`, /games/lantern-night/ in every language, `indexIn: ["en"]`; genre `idle`). Shoaib approved the
+mockup "Lantern Night: idle game 4" (https://claude.ai/artifact/AVLrWFw3qnW2HWBoiCjmMF): a canal town on festival night, night-blue glass HUD,
+amber light, vermilion festival meter, Fraunces (`/fonts/letterpress.css`). The 4th idle game: time to ask Shoaib about an idle category.
+- `towns.ts`: four towns built from a plan (river = Riverside Quay, harbour, steps, maze): spots (kind, x along the water, y across, z up;
+  river lanterns drift on `lane`s, `spotAt`), the order each kind fills (`orderOf`: near bank first), water, bridges, piers, terraces,
+  house rows (`NEAR(y)` = the camera-side row, 1 floor, keep it at quay − 12 or it hides the first lanterns on phones), ropes.
+- `engine.ts` (pure, shared with the table): six kinds (`KIND` value/cost/growth/open/reach; paper 3 and post 1 free), upgrades `UPS` (glow
+  reach ×1.15, bright ×1.4, burn, drum = chain bonus, quick, night), lamplighters (`hire`, a random unlit owned lantern every `helpGap`).
+  `chainFrom`: breadth first through owned lanterns within reach; a lit lantern passes the flame on but pays nothing; each fresh lantern
+  pays `1 + chainK × n` more; ≥ `SKY_MIN` 40 fresh = a sky lantern (+25%); ≥ 20 sometimes finds a book design (30, +3% each). Festival
+  = light gathered ≥ `goalOf` (2B × 1.25 per town); the sky meter is log-scaled (`skyShare`). `moveOn` keeps +50% a town, the book and
+  records. Teach me `advise` (best tap or the buy that pays back fastest, with lookahead). Sim `/home/claude/tools/lantern/sim.ts`
+  (first town ~1 h 50, the 4th ~1 h).
+- `town3d.ts` (three.js, import() behind the start card): the town built in code with Poly Haven CC0 scans (`public/lanternnight/`, phones
+  `m/`), instanced paper lanterns with a small shader, additive glows, pools and reflections, sky lanterns, a sky dome; `fire(order,
+  depth, at, until)` animates a chain; `screenOf` gives WINDOW pixels (the page subtracts the box). Viewer without a site build:
+  `/home/claude/tools/lantern/view/` (esbuild entry.ts into public/_lnview, NEVER commit it; `start=1` = the free lanterns only).
+- Page `LanternNight.tsx`: Cozy frame, HUD per the mockup (light + rate over 10 s, festival meter, This chain, Lamplighters, dock tabs
+  Lanterns / Town / Helpers, Next festival box → the festival card with the town picker), lantern book, away card. Save `gl-lanternnight`
+  + cloud save (`SAVE_GAMES`; privacy pages name it). Board `lanternnight-solo` = festivals finished. Test hook `window.__ln` (`at`, `st`,
+  `owned`, `give`) with `__GL_TEST__`.
+- Challenge: race plugin `tables/src/plugins/lanternnight.ts` (score = light in 3 min on a fresh Riverside Quay), log in race.ts (taps
+  "~" + spot + ";", A–F kinds, G–L upgrades, "*" a lamplighter). Sim `/home/claude/tools/lantern/plugsim.ts` (table = replay).
+- Tests `/home/claude/tests/lantern/play.py pc|ph` (out/ on 8791: taps, buys, Teach me, festival card, next town), `net.py` (wrangler dev
+  8788 + pages dev 8790, both end cards). Cover = a crop of the approved Blender render (`Documents\GameLake\starseed\lantern\`).
+  Guides: page guides in 12 (`/home/claude/tools/lantern/guides.py`), how-to-play-lantern-night (en), best-idle-games lists it.
+
 ## Idle games page (27 Nov 2026)
 `src/lib/idleGames.ts` + `IdleGamesView.tsx` (+ idle.module.css): /idle-games/ and one page per market whose term passes 900 (ja houchi-game,
 de idle-games, sv idle-spel, fr jeux-idle, pt jogos-idle, pl gry-idle, es juegos-idle; Ahrefs in the file's header). The three idle games
 as rows (what they grow, their reset), what idle games are, tips, FAQ; the English page links best-idle-games. Footer link where it exists.
-`IDLE_IDS` lists the games: add a new idle game there and in the `idle` genre. A fourth idle game is the cue to ask Shoaib about an idle
+`IDLE_IDS` lists the games: add a new idle game there and in the `idle` genre. Lantern Night is the fourth: ask Shoaib about an idle
 category (the hub-to-category rule).
 
 ## Guides for Stop!, Color by Number, Color Lines (23 Nov 2026)

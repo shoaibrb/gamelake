@@ -404,6 +404,12 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
   },
   // Candy Counter (27 Nov 2026): "candy clicker" US 32K KD 7 is another game's title, so it goes in the description; "idle games" and
   // "clicker games" lead. English only for now (indexIn).
+  lanternnight: {
+    en: {
+      title: "Lantern Night: Idle Clicker Game in 3D, Free Online",
+      description: "A free 3D idle clicker game about chain reactions: tap one lantern and its glow lights the next. Grow long chains through a canal town on festival night, hire lamplighters and fill the sky.",
+    },
+  },
   candycounter: {
     en: {
       title: "Candy Counter: Sweet Shop Idle Clicker Game, Free Online",

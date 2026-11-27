@@ -110,6 +110,7 @@ const SPECS: Record<string, S> = {
   starseed: s("dusk", 45, 58, "bell", "flute", "none", { pad: true }),
   // Candy Counter: a sweet-shop afternoon, music box and a light waltz over a shaker
   candycounter: s("float", 50, 92, "bell", "flute", "shaker", { pad: true }),
+  lanternnight: s("dusk", 62, 74, "harp", "flute", "rim", { pad: true }),
   sudoku: s("float", 48, 70, "piano", "none", "none", { pad: true }),
   minesweeper: s("drive", 45, 90, "ep", "bell", "rim", { minor: true, pad: true }),
   rivercrossing: s("folk", 50, 84, "harp", "flute", "shaker"),

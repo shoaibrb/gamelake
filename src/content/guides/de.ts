@@ -370,6 +370,33 @@ const de: GuideSet = {
         ["Was ist Bikjang?", "Wenn sich die beiden Generäle auf einer Linie ohne etwas dazwischen gegenüberstehen. Die andere Seite muss das im nächsten Zug brechen, sonst entscheiden die Punkte."],
       ],
     },
+    lanternnight: {
+      intro:
+        "Spiele Lantern Night kostenlos online: ein Idle-Clicker über Kettenreaktionen, in einer 3D-Kanalstadt in der Festnacht. Die Stadt beginnt dunkel, mit ein paar Papierlaternen an einer Schnur und einer Pfostenlaterne am Kai. Tippe auf eine Laterne, und ihr Schein zündet jede Laterne in Reichweite an; die zünden ihre Nachbarn an, und die Flamme läuft weiter. Jede angezündete Laterne bringt Licht, und jede in einer Kette bringt etwas mehr als die davor, also ist ein guter Tipp mehr wert als hundert schnelle. Gib Licht für mehr Laternen, längeren Schein und Anzünder aus, die weitermachen, während du weg bist. Lange Ketten schicken Himmelslaternen hoch, und ist der Himmel voll, zieht das Fest in eine neue Stadt. Kein Download.",
+      howTo: [
+        "Drück auf Spielen und tippe auf eine Laterne. Ihr Schein zündet die Nachbarn an, die zünden die nächsten an: Die Länge der Kette steht über der Stadt.",
+        "Öffne unten den Reiter Laternen und kauf Papierlaternen. Jede kommt neben die anderen an die Schnüre, so werden die Ketten länger. Pfostenlaternen, Brückenlichter, Flusslaternen, Drachenlaternen und die große Laterne öffnen sich, je mehr Licht du sammelst.",
+        "Eine Laterne brennt ein paar Sekunden, geht aus und kann wieder angezündet werden. Eine Laterne, die noch brennt, gibt die Flamme weiter, bringt aber nichts.",
+        "Der Reiter Stadt macht alle Laternen besser: Längerer Schein reicht weiter, Helleres Papier vervielfacht das Licht, Langsame Flamme hält sie länger an und die Festtrommel lässt lange Ketten mehr bringen.",
+        "Unter Helfer stellst du Laternenanzünder ein. Sie zünden alle paar Sekunden eine Laterne an und arbeiten bis zu acht Stunden mit halbem Tempo weiter, während du weg bist.",
+        "Ketten ab 40 Laternen schicken eine Himmelslaterne hoch und bringen ein Viertel mehr. Ist der Himmel voll, tippe auf Nächstes Fest und wähle die nächste Stadt.",
+      ],
+      tips: [
+        "Verbinden sich zwei Laternengruppen nicht, macht eine Stufe Längerer Schein oft eine große Kette daraus.",
+        "Warte, bis die Laternen ausgehen, bevor du wieder tippst: Eine brennende Gruppe bringt nichts.",
+        "Stell früh einen Anzünder ein: Schon einer hält die Stadt am Laufen.",
+        "Drachenlaternen reichen dreimal so weit und tragen die Kette ans andere Ufer.",
+        "Nicht weiter? Tippe auf Hops: Teach me markiert die Laterne für die längste Kette oder den Kauf, der sich am schnellsten auszahlt.",
+      ],
+      faq: [
+        ["Was ist ein Idle-Clicker-Spiel?", "Ein Spiel, in dem du erst tippst und dann das Verdiente für Dinge ausgibst, die von selbst weiterverdienen, sodass es auch ohne dich weitergeht. In Lantern Night ist die Währung Licht."],
+        ["Wie funktionieren Ketten?", "Jede Laterne hat eine Reichweite. Eine brennende Laterne zündet jede dunkle in Reichweite an, eine nach der anderen, und jede bringt etwas mehr als die davor."],
+        ["Was bleibt, wenn das Fest weiterzieht?", "Ein dauerhafter Bonus von 50 % Licht pro geschafftem Fest, dein Laternenbuch und deine Rekorde. Licht, Laternen und Verbesserungen beginnen in einer neu angelegten Stadt von vorn."],
+        ["Was ist das Laternenbuch?", "Ketten ab 20 Laternen finden manchmal ein Laternenmuster. Es gibt 30, und jedes gibt dauerhaft 3 % mehr Licht."],
+        ["Geht es weiter, wenn ich das Spiel schließe?", "Ja, wenn du Anzünder hast: Sie zünden bis zu acht Stunden lang mit halbem Tempo Laternen an (länger mit Lange Nacht)."],
+        ["Kann ich gegen einen Freund spielen?", "Ja. Mit Fordere einen Freund heraus bekommt ihr drei Minuten lang dieselbe Stadt; wer das meiste Licht sammelt, gewinnt."],
+      ],
+    },
     candycounter: {
       intro:
         "Spiel Candy Counter kostenlos online: ein Idle-Clicker-Spiel in einem Süßwarenladen. Du fängst mit einem Eckstand und einer leeren Theke an. Tipp auf die Theke, um Zucker zu ziehen, gib ihn für Süßwarenmaschinen aus, die von allein Zucker machen, und lass den Stand zum Bonbonladen, Süßwarenladen, zur Konditorei und schließlich zum Süßwarenkaufhaus wachsen. Jede Maschine hat ihre eigene Sorte, und zwei Maschinen nebeneinander ergeben eine Mischung: Erdbeere neben Zitrone ist rosa Limonade, Schokolade neben Minze ist Minzschokolade. Zieh die Maschinen an der Theke entlang, um alle 21 Mischungen zu finden, serviere Bestellungen, starte den Hochbetrieb und eröffne dann einen Laden in einer größeren Stadt, mit Zuckersternen, die für immer bleiben. Kein Download, und die Maschinen arbeiten weiter, während du weg bist.",

@@ -399,6 +399,35 @@ const en: GuideSet = {
         ["What is the leaderboard?", "The board counts your stars over every level you have cleared, so fewer fails on more levels climbs it."],
       ],
     },
+    lanternnight: {
+      intro:
+        "Play Lantern Night free online: an idle clicker game about chain reactions, in a 3D canal town on festival night. The town starts dark, with a few paper lanterns on a string and one post lantern on the quay. Tap a lantern and its glow lights every lantern within reach; those light the lanterns near them, and the flame runs on. Every lantern lit pays light, and each one in a chain pays a little more than the one before, so one well-placed tap can be worth more than a hundred quick ones. Spend light on more lanterns, a longer glow and lamplighters who keep lighting while you are away. Long chains send sky lanterns up, and when the sky is full the festival moves to a new town: Harbour Night, Mountain Steps or Canal Maze. No download.",
+      howTo: [
+        "Press Play and tap a lantern. Its glow lights the lanterns next to it, and they light the next ones: the count of a chain shows over the town.",
+        "Open the Lanterns tab in the dock at the bottom and buy paper lanterns. Each one goes on the strings next to the others, so chains grow longer. Post lanterns, bridge lights, river lanterns, kite lanterns and great lanterns open as you gather light.",
+        "A lit lantern burns for a few seconds, then it goes dark and can be lit again. A lantern that is still lit passes the flame on but pays nothing.",
+        "The Town tab makes every lantern better: Longer glow reaches further (a gap of one missing lantern splits a chain in two), Brighter paper multiplies all light, Slow burn keeps them lit longer and Festival drum makes long chains pay more.",
+        "The Helpers tab hires lamplighters. They light a lantern every few seconds on their own, and they keep working at half speed for up to eight hours while you are away.",
+        "Chains of 40 or more lanterns send a sky lantern up and pay a quarter more. The festival meter at the top fills as you gather light; when the sky is full, tap Next festival and pick the next town.",
+      ],
+      tips: [
+        "Tap a lantern at the end of a string, not in the middle: the chain is the same, but you can watch it run.",
+        "When two groups of lanterns don't link, one step of Longer glow often joins them into one big chain. That is usually worth more than more lanterns.",
+        "Wait for the lanterns to burn down before you tap again: tapping a lit group pays nothing.",
+        "Hire a lamplighter early. Even one keeps your town paying while you read the shop.",
+        "Kite lanterns reach three times as far: they carry a chain over the water to the other bank.",
+        "Stuck? Tap Hops: Teach me rings the lantern that starts the longest chain, or lights up the buy that pays back fastest.",
+      ],
+      faq: [
+        ["What is an idle clicker game?", "A game where you start by tapping, then spend what you earn on things that keep earning by themselves, so it keeps going while you are away. In Lantern Night the money is light, and what you build is a town full of lanterns."],
+        ["How do chains work?", "Every lantern has a reach. A lit lantern lights every dark one within its reach, one after another, so one tap can run through the whole town. Each lantern in a chain pays a little more than the one before."],
+        ["What do I keep when the festival moves on?", "A lasting bonus of +50% light for every festival finished, your lantern book and your records. Light, lanterns and upgrades start over in the new town, which has a new layout."],
+        ["What is the lantern book?", "Long chains of 20 lanterns or more sometimes find a lantern design. There are 30 to find, and each adds 3% light for good."],
+        ["Does it keep going when I close the game?", "Yes, if you have lamplighters: when you come back they have lit lanterns at half speed for up to eight hours (longer with Long night)."],
+        ["Where is my progress saved?", "In this browser every few seconds, and on your GameLake account if you have one, so you can carry on from another device."],
+        ["Can I play against a friend?", "Yes. Challenge a friend gives you both the same town for three minutes; whoever gathers the most light wins."],
+      ],
+    },
     candycounter: {
       intro:
         "Play Candy Counter free online: an idle clicker game in a sweet shop. You start with a corner stall and an empty counter. Tap the counter to pull sugar, spend it on candy machines that make sugar by themselves, and grow the stall into a sweet shop, a candy store, a confectionery and finally an emporium. Each machine has its own flavour, and machines standing side by side make a mix: strawberry next to lemon is pink lemonade, chocolate next to mint is mint chocolate. Drag the machines along the counter to find all 21 mixes, serve customers' orders, start Rush hour, then open a shop in a bigger town with sugar stars that last for good. No download, and the machines keep working while you are away.",

@@ -370,6 +370,33 @@ const es: GuideSet = {
         ["¿Qué es el bikjang?", "Cuando los dos generales quedan frente a frente en una columna sin nada entre ellos. El otro bando debe romperlo en su jugada; si no, se decide por puntos."],
       ],
     },
+    lanternnight: {
+      intro:
+        "Juega gratis a Lantern Night: un juego idle clicker de reacciones en cadena, en un pueblo de canales en 3D en noche de fiesta. El pueblo empieza a oscuras, con unos pocos faroles de papel en una cuerda y un farol de poste en el muelle. Toca un farol y su brillo enciende todos los faroles a su alcance; estos encienden los que tienen cerca y la llama sigue corriendo. Cada farol encendido da luz, y cada uno de la cadena da un poco más que el anterior, así que un toque bien elegido vale más que cien rápidos. Gasta la luz en más faroles, más alcance y faroleros que siguen encendiendo mientras no estás. Las cadenas largas suben faroles al cielo y, cuando el cielo se llena, la fiesta pasa a otro pueblo. Sin descargas.",
+      howTo: [
+        "Pulsa Jugar y toca un farol. Su brillo enciende los de al lado, y estos los siguientes: el número de la cadena aparece sobre el pueblo.",
+        "Abre la pestaña Faroles en la barra de abajo y compra faroles de papel. Cada uno va en las cuerdas junto a los demás, así que las cadenas crecen. Los faroles de poste, las luces del puente, los faroles del río, los faroles cometa y el gran farol se abren al reunir luz.",
+        "Un farol encendido arde unos segundos, se apaga y se puede volver a encender. Un farol que sigue encendido pasa la llama, pero no da nada.",
+        "La pestaña Pueblo mejora todos los faroles: Brillo largo llega más lejos, Papel más claro multiplica la luz, Llama lenta los mantiene encendidos y Tambor de fiesta hace que las cadenas largas paguen más.",
+        "La pestaña Ayudantes contrata faroleros. Encienden un farol cada pocos segundos y siguen a media velocidad hasta ocho horas mientras no estás.",
+        "Las cadenas de 40 faroles o más suben un farol al cielo y pagan una cuarta parte más. Cuando el cielo se llena, toca Próxima fiesta y elige el siguiente pueblo.",
+      ],
+      tips: [
+        "Si dos grupos de faroles no se unen, un nivel de Brillo largo suele juntarlos en una gran cadena.",
+        "Espera a que los faroles se apaguen antes de volver a tocar: un grupo encendido no da nada.",
+        "Contrata pronto un farolero: aunque sea uno, el pueblo sigue dando luz.",
+        "Los faroles cometa llegan tres veces más lejos y llevan la cadena a la otra orilla.",
+        "¿Atascado? Toca a Hops: Teach me marca el farol que empieza la cadena más larga o la compra que antes se paga sola.",
+      ],
+      faq: [
+        ["¿Qué es un juego idle clicker?", "Un juego en el que empiezas tocando y luego gastas lo que ganas en cosas que siguen ganando solas, así que avanza aunque no estés. En Lantern Night la moneda es la luz."],
+        ["¿Cómo funcionan las cadenas?", "Cada farol tiene un alcance. Un farol encendido enciende todos los apagados a su alcance, uno tras otro, y cada uno da un poco más que el anterior."],
+        ["¿Qué conservo cuando la fiesta cambia de pueblo?", "Un bonus del 50% de luz por cada fiesta terminada, el libro de faroles y tus récords. Luz, faroles y mejoras empiezan de nuevo en un pueblo con otro trazado."],
+        ["¿Qué es el libro de faroles?", "Las cadenas de 20 faroles o más a veces encuentran un diseño. Hay 30 y cada uno suma un 3% de luz para siempre."],
+        ["¿Sigue avanzando si cierro el juego?", "Sí, si tienes faroleros: encienden faroles a media velocidad hasta ocho horas (más con Noche larga)."],
+        ["¿Puedo jugar contra un amigo?", "Sí. Reta a un amigo os da el mismo pueblo durante tres minutos; gana quien reúna más luz."],
+      ],
+    },
     candycounter: {
       intro:
         "Juega gratis a Candy Counter: un juego idle clicker en una tienda de dulces. Empiezas con un puesto de esquina y un mostrador vacío. Toca el mostrador para sacar azúcar, gástalo en máquinas de dulces que hacen azúcar solas y convierte el puesto en dulcería, tienda de caramelos, confitería y por último un emporio. Cada máquina tiene su sabor, y dos máquinas juntas hacen una mezcla: fresa al lado de limón es limonada rosa, chocolate al lado de menta es chocolate con menta. Arrastra las máquinas por el mostrador para encontrar las 21 mezclas, sirve los pedidos, empieza la hora punta y abre una tienda en una ciudad más grande con estrellas de azúcar que duran para siempre. Sin descargas, y las máquinas siguen trabajando mientras no estás.",

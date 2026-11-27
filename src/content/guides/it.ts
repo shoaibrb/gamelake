@@ -368,6 +368,33 @@ const it: GuideSet = {
         ["Cos'è il bikjang?", "Quando i due generali si fronteggiano su una colonna senza niente in mezzo. L'altro schieramento deve romperlo alla mossa seguente; se no, si decide ai punti."],
       ],
     },
+    lanternnight: {
+      intro:
+        "Gioca gratis a Lantern Night: un gioco idle clicker di reazioni a catena, in una città di canali in 3D in una notte di festa. La città comincia al buio, con qualche lanterna di carta su un filo e una lanterna su palo sulla banchina. Tocca una lanterna e il suo bagliore accende tutte le lanterne a portata; queste accendono quelle vicine e la fiamma corre. Ogni lanterna accesa dà luce, e ognuna della catena dà un po' più della precedente, quindi un tocco ben scelto vale più di cento tocchi veloci. Spendi la luce in lanterne, portata e lampionai che continuano mentre sei via. Le catene lunghe mandano lanterne in cielo e, quando il cielo è pieno, la festa passa in un'altra città. Niente da scaricare.",
+      howTo: [
+        "Premi Gioca e tocca una lanterna. Il suo bagliore accende quelle vicine, che accendono le successive: la lunghezza della catena appare sopra la città.",
+        "Apri la scheda Lanterne in basso e compra lanterne di carta. Ognuna va sui fili accanto alle altre, così le catene si allungano. Lanterne su palo, luci del ponte, lanterne sul fiume, lanterne aquilone e la grande lanterna si aprono raccogliendo luce.",
+        "Una lanterna accesa brucia qualche secondo, si spegne e si può riaccendere. Una lanterna ancora accesa passa la fiamma ma non dà nulla.",
+        "La scheda Città migliora tutte le lanterne: Bagliore lungo arriva più lontano, Carta più chiara moltiplica la luce, Fiamma lenta le tiene accese e Tamburo della festa fa rendere di più le catene lunghe.",
+        "La scheda Aiutanti assume lampionai. Accendono una lanterna ogni pochi secondi e continuano a metà velocità fino a otto ore mentre sei via.",
+        "Le catene di 40 lanterne o più mandano una lanterna in cielo e rendono un quarto in più. Quando il cielo è pieno, tocca Prossima festa e scegli la città successiva.",
+      ],
+      tips: [
+        "Se due gruppi di lanterne non si collegano, un livello di Bagliore lungo spesso li unisce in un'unica grande catena.",
+        "Aspetta che le lanterne si spengano prima di toccare di nuovo: un gruppo acceso non rende nulla.",
+        "Assumi presto un lampionaio: anche uno solo tiene viva la città.",
+        "Le lanterne aquilone arrivano tre volte più lontano e portano la catena sull'altra riva.",
+        "Bloccato? Tocca Hops: Teach me cerchia la lanterna che fa partire la catena più lunga o l'acquisto che si ripaga prima.",
+      ],
+      faq: [
+        ["Cos'è un gioco idle clicker?", "Un gioco in cui cominci toccando e poi spendi ciò che guadagni in cose che continuano a guadagnare da sole, così va avanti anche se non ci sei. In Lantern Night la moneta è la luce."],
+        ["Come funzionano le catene?", "Ogni lanterna ha una portata. Una lanterna accesa accende tutte quelle spente a portata, una dopo l'altra, e ognuna rende un po' più della precedente."],
+        ["Cosa tengo quando la festa cambia città?", "Un bonus del 50% di luce per ogni festa completata, il libro delle lanterne e i tuoi record. Luce, lanterne e potenziamenti ripartono in una città con un'altra pianta."],
+        ["Cos'è il libro delle lanterne?", "Le catene di 20 lanterne o più a volte trovano un disegno. Ce ne sono 30, e ognuno aggiunge il 3% di luce per sempre."],
+        ["Continua se chiudo il gioco?", "Sì, se hai lampionai: accendono lanterne a metà velocità fino a otto ore (di più con Notte lunga)."],
+        ["Posso giocare contro un amico?", "Sì. Sfida un amico vi dà la stessa città per tre minuti; vince chi raccoglie più luce."],
+      ],
+    },
     candycounter: {
       intro:
         "Gioca gratis a Candy Counter: un gioco idle clicker in un negozio di dolci. Parti con un banchetto d'angolo e un bancone vuoto. Tocca il bancone per tirare zucchero, spendilo in macchine per dolci che fanno zucchero da sole e fai crescere il banchetto fino a negozietto, negozio di caramelle, pasticceria e infine emporio. Ogni macchina ha il suo gusto, e due macchine vicine fanno una miscela: fragola accanto a limone è limonata rosa, cioccolato accanto a menta è cioccolato alla menta. Trascina le macchine lungo il bancone per trovare tutte le 21 miscele, servi gli ordini, avvia l'ora di punta e poi apri un negozio in una città più grande con stelle di zucchero che restano per sempre. Niente da scaricare, e le macchine continuano a lavorare mentre sei via.",

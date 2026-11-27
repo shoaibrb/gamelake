@@ -128,7 +128,7 @@ const article: Article = {
     ["Can I play against a friend?", "Yes. Challenge a friend: you both start the same new stall for three minutes, and whoever makes the most sugar wins."],
     ["Is the game the same for everyone?", "Yes. Prices, orders and Rush hour follow fixed rules; nothing changes based on how much or how often you play."],
   ],
-  related: ["best-idle-games", "how-to-play-starseed", "how-to-play-puddle-to-sea"],
+  related: ["best-idle-games", "how-to-play-lantern-night", "how-to-play-starseed", "how-to-play-puddle-to-sea"],
 };
 
 export default article;

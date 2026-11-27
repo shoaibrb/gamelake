@@ -370,6 +370,33 @@ const tr: GuideSet = {
         ["Bikjang nedir?", "İki generalin arada hiçbir şey olmadan aynı sütunda karşı karşıya gelmesi. Diğer taraf sonraki hamlede bunu bozmalı; bozmazsa oyun puanla biter."],
       ],
     },
+    lanternnight: {
+      intro:
+        "Lantern Night'ı ücretsiz oyna: bayram gecesi 3B bir kanal kasabasında geçen, zincirleme tepkimeler üzerine bir idle clicker oyunu. Kasaba karanlık başlar: bir ipte birkaç kâğıt fener ve rıhtımda bir direk feneri. Bir fenere dokun, parıltısı ulaştığı her feneri yakar; onlar da yakınlarındakileri yakar ve alev ilerler. Yanan her fener ışık verir, zincirdeki her fener bir öncekinden biraz daha fazla verir; yani iyi seçilmiş tek bir dokunuş yüz hızlı dokunuştan değerli olabilir. Işığı daha çok fenere, daha uzun parıltıya ve sen yokken de fener yakan fenercilere harca. Uzun zincirler göğe fener gönderir; gök dolunca şenlik yeni bir kasabaya taşınır. İndirme gerekmez.",
+      howTo: [
+        "Oyna'ya bas ve bir fenere dokun. Parıltısı yanındakileri, onlar da sonrakileri yakar: zincirin sayısı kasabanın üstünde görünür.",
+        "Alttaki Fenerler sekmesinden kâğıt fener al. Her biri iplere diğerlerinin yanına gelir, böylece zincirler uzar. Direk fenerleri, köprü ışıkları, nehir fenerleri, uçurtma fenerler ve büyük fener ışık topladıkça açılır.",
+        "Yanan bir fener birkaç saniye yanar, söner ve yeniden yakılabilir. Hâlâ yanan bir fener alevi geçirir ama bir şey kazandırmaz.",
+        "Kasaba sekmesi bütün fenerleri güçlendirir: Uzun parıltı daha uzağa ulaşır, Parlak kâğıt tüm ışığı katlar, Yavaş yanış daha uzun yakar, Bayram davulu uzun zincirleri daha kazançlı yapar.",
+        "Yardımcılar sekmesinden fenerci tutarsın. Birkaç saniyede bir fener yakarlar ve sen yokken sekiz saate kadar yarı hızda çalışırlar.",
+        "40 ve daha uzun zincirler göğe fener gönderir ve dörtte bir fazla kazandırır. Gök dolunca Sonraki şenlik'e dokun ve yeni kasabayı seç.",
+      ],
+      tips: [
+        "İki fener grubu birleşmiyorsa, bir seviye Uzun parıltı çoğu zaman onları tek büyük zincir yapar.",
+        "Yeniden dokunmadan önce fenerlerin sönmesini bekle: yanan bir grup bir şey kazandırmaz.",
+        "Erkenden bir fenerci tut: tek bir tanesi bile kasabayı kazandırmaya devam ettirir.",
+        "Uçurtma fenerler üç kat uzağa ulaşır ve zinciri karşı kıyıya taşır.",
+        "Takıldın mı? Hops'a dokun: Teach me en uzun zinciri başlatan feneri ya da en çabuk kendini ödeyen alımı gösterir.",
+      ],
+      faq: [
+        ["Idle clicker oyunu nedir?", "Önce dokunarak başladığın, sonra kazandığını kendi kendine kazanmaya devam eden şeylere harcadığın bir oyun; sen yokken de ilerler. Lantern Night'ta para birimi ışıktır."],
+        ["Zincirler nasıl çalışır?", "Her fenerin bir menzili vardır. Yanan bir fener menzilindeki her sönük feneri sırayla yakar ve her biri bir öncekinden biraz daha fazla kazandırır."],
+        ["Şenlik taşınınca neler kalır?", "Biten her şenlik için kalıcı %50 ışık bonusu, fener defterin ve rekorların. Işık, fenerler ve geliştirmeler farklı düzenli yeni kasabada sıfırdan başlar."],
+        ["Fener defteri nedir?", "20 ve daha uzun zincirler bazen bir fener deseni bulur. 30 desen vardır, her biri kalıcı olarak %3 ışık ekler."],
+        ["Oyunu kapatınca devam eder mi?", "Evet, fenercilerin varsa: sekiz saate kadar (Uzun gece ile daha fazla) yarı hızda fener yakarlar."],
+        ["Arkadaşıma karşı oynayabilir miyim?", "Evet. Arkadaşına meydan oku ikinize de üç dakikalığına aynı kasabayı verir; en çok ışığı toplayan kazanır."],
+      ],
+    },
     candycounter: {
       intro:
         "Candy Counter'ı ücretsiz oyna: bir şekerci dükkânında geçen bir idle clicker oyunu. Köşede küçük bir tezgâh ve boş bir tezgâh üstüyle başlarsın. Şeker çekmek için tezgâha dokun, kendi kendine şeker yapan şekerleme makinelerine harca ve tezgâhı şekerciye, şeker dükkânına, şekerleme evine ve sonunda bir şekerleme sarayına çevir. Her makinenin kendi tadı vardır ve yan yana duran makineler bir karışım yapar: çileğin yanında limon pembe limonata, çikolatanın yanında nane naneli çikolatadır. 21 karışımın hepsini bulmak için makineleri tezgâhta sürükle, siparişleri servis et, yoğun saati başlat ve kalıcı şeker yıldızlarıyla daha büyük bir şehirde dükkân aç. İndirme yok; sen yokken de makineler çalışmaya devam eder.",

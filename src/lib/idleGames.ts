@@ -26,7 +26,7 @@ export const idleAlternates = Object.fromEntries(idleLocales.map((l) => [l, idle
 export const idleSwitcher = () => Object.fromEntries(locales.map((l) => [l, idlePath(l) ?? localePath(l)])) as Record<Locale, string>;
 
 /** GameLake's idle games, newest last; each with what it grows */
-export const IDLE_IDS = ["puddle", "starseed", "candycounter"] as const;
+export const IDLE_IDS = ["puddle", "starseed", "candycounter", "lanternnight"] as const;
 export const idleGames = (): Game[] => IDLE_IDS.flatMap((id) => games.filter((g) => g.id === id));
 export const idleHref = (l: Locale, g: Game) => localePath(l, `${gamesSegment[l]}/${g.slug[l]}/`);
 
@@ -63,6 +63,7 @@ export const idleWords: Partial<Record<Locale, Words>> = {
       puddle: ["A puddle into a pond, a lake and the open sea, in a 3D valley.", "New valley: +50% rain for good"],
       starseed: ["A red dwarf into a blue giant, with real-looking 3D planets you tune into resonance.", "Supernova: starseeds, +50% each"],
       candycounter: ["A corner candy stall into an emporium; flavours side by side make mixes.", "New town: sugar stars, +50% each"],
+      lanternnight: ["A dark canal town on festival night; one tap lights a chain of lanterns.", "New town: +50% light each"],
     },
     resetLabel: "Reset for a bonus",
     play: "Play",
@@ -101,6 +102,7 @@ export const idleWords: Partial<Record<Locale, Words>> = {
       puddle: ["3D の谷で、水たまりを池、湖、そして海へ。", "新しい谷：雨がずっと +50%"],
       starseed: ["赤色矮星を青色巨星に。本物そっくりの 3D 惑星の軌道をそろえます。", "超新星：スターシード 1つで +50%"],
       candycounter: ["街角の屋台をお菓子の館に。隣り合う味がミックスになります。", "新しい町：シュガースター 1つで +50%"],
+      lanternnight: ["祭りの夜の水路の町。ひとつのタップでちょうちんが連鎖して灯ります。", "新しい町：灯り +50%"],
     },
     resetLabel: "リセットでボーナス",
     play: "遊ぶ",
@@ -139,6 +141,7 @@ export const idleWords: Partial<Record<Locale, Words>> = {
       puddle: ["Eine Pfütze wird zu Teich, See und offenem Meer, in einem 3D-Tal.", "Neues Tal: +50 % Regen für immer"],
       starseed: ["Ein roter Zwerg wird zum Blauen Riesen, mit echt wirkenden 3D-Planeten in Resonanz.", "Supernova: Sternsamen, je +50 %"],
       candycounter: ["Ein Eckstand wird zum Süßwarenkaufhaus; Sorten nebeneinander ergeben Mischungen.", "Neue Stadt: Zuckersterne, je +50 %"],
+      lanternnight: ["Eine dunkle Kanalstadt in der Festnacht; ein Tipp zündet eine Laternenkette an.", "Neue Stadt: je +50 % Licht"],
     },
     resetLabel: "Neustart mit Bonus",
     play: "Spielen",
@@ -177,6 +180,7 @@ export const idleWords: Partial<Record<Locale, Words>> = {
       puddle: ["En pöl blir damm, sjö och öppet hav, i en 3D-dal.", "Ny dal: +50 % regn för gott"],
       starseed: ["En röd dvärg blir en blå jätte, med verklighetstrogna 3D-planeter i resonans.", "Supernova: stjärnfrön, +50 % var"],
       candycounter: ["Ett hörnstånd blir ett godispalats; smaker bredvid varandra blir blandningar.", "Ny stad: sockerstjärnor, +50 % var"],
+      lanternnight: ["En mörk kanalstad på festnatten; ett tryck tänder en kedja av lyktor.", "Ny stad: +50 % ljus var"],
     },
     resetLabel: "Omstart med bonus",
     play: "Spela",
@@ -215,6 +219,7 @@ export const idleWords: Partial<Record<Locale, Words>> = {
       puddle: ["Une flaque devient étang, lac puis mer, dans une vallée en 3D.", "Nouvelle vallée : +50 % de pluie pour de bon"],
       starseed: ["Une naine rouge devient géante bleue, avec des planètes 3D réalistes mises en résonance.", "Supernova : graines d'étoile, +50 % chacune"],
       candycounter: ["Une petite échoppe devient palais des douceurs ; les parfums côte à côte font des mélanges.", "Nouvelle ville : étoiles de sucre, +50 % chacune"],
+      lanternnight: ["Une ville de canaux sombre un soir de fête ; une touche allume une chaîne de lanternes.", "Nouvelle ville : +50 % de lumière chacune"],
     },
     resetLabel: "Recommencer avec un bonus",
     play: "Jouer",
@@ -253,6 +258,7 @@ export const idleWords: Partial<Record<Locale, Words>> = {
       puddle: ["Uma poça vira lagoa, lago e mar aberto, num vale em 3D.", "Novo vale: +50% de chuva para sempre"],
       starseed: ["Uma anã vermelha vira gigante azul, com planetas 3D realistas em ressonância.", "Supernova: sementes estelares, +50% cada"],
       candycounter: ["Uma banquinha de esquina vira empório; sabores lado a lado fazem misturas.", "Nova cidade: estrelas de açúcar, +50% cada"],
+      lanternnight: ["Uma cidade de canais escura em noite de festa; um toque acende uma corrente de lanternas.", "Nova cidade: +50% de luz cada"],
     },
     resetLabel: "Recomeçar com bônus",
     play: "Jogar",
@@ -291,6 +297,7 @@ export const idleWords: Partial<Record<Locale, Words>> = {
       puddle: ["Kałuża staje się stawem, jeziorem i otwartym morzem, w dolinie 3D.", "Nowa dolina: +50% deszczu na zawsze"],
       starseed: ["Czerwony karzeł staje się niebieskim olbrzymem, z realistycznymi planetami 3D w rezonansie.", "Supernowa: gwiezdne nasiona, każde +50%"],
       candycounter: ["Budka na rogu staje się domem słodyczy; smaki obok siebie tworzą mieszanki.", "Nowe miasto: cukrowe gwiazdki, każda +50%"],
+      lanternnight: ["Ciemne miasto kanałów w noc święta; jedno dotknięcie zapala łańcuch lampionów.", "Nowe miasto: każde +50% światła"],
     },
     resetLabel: "Restart z bonusem",
     play: "Graj",
@@ -329,6 +336,7 @@ export const idleWords: Partial<Record<Locale, Words>> = {
       puddle: ["Un charco se vuelve estanque, lago y mar abierto, en un valle en 3D.", "Valle nuevo: +50% de lluvia para siempre"],
       starseed: ["Una enana roja se vuelve gigante azul, con planetas 3D realistas en resonancia.", "Supernova: semillas estelares, +50% cada una"],
       candycounter: ["Un puesto de esquina se vuelve emporio; los sabores juntos hacen mezclas.", "Ciudad nueva: estrellas de azúcar, +50% cada una"],
+      lanternnight: ["Un pueblo de canales a oscuras en noche de fiesta; un toque enciende una cadena de faroles.", "Ciudad nueva: +50% de luz cada una"],
     },
     resetLabel: "Reiniciar con bonificación",
     play: "Jugar",

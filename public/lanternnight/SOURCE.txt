@@ -1,0 +1,3 @@
+Lantern Night textures (cobble, stone, roof, plaster, cedar, darkwood, hinoki and their normal maps):
+Poly Haven (https://polyhaven.com), CC0 1.0 (public domain). Resized and converted to webp for GameLake; m/ holds half-size
+copies for phones. The town, houses, lanterns and their glow are built in code (src/games/lanternnight/town3d.ts).

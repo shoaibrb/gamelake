@@ -31,6 +31,7 @@ import { applegame } from "./applegame";
 import { puddle } from "./puddle";
 import { starseed } from "./starseed";
 import { candycounter } from "./candycounter";
+import { lanternnight } from "./lanternnight";
 import { reaction } from "./reaction";
 import { typing } from "./typing";
 import { maze } from "./maze";
@@ -144,6 +145,7 @@ export const PLUGINS: Record<TableGame, Plugin> = {
   puddle,
   starseed,
   candycounter,
+  lanternnight,
   reaction,
   typing,
   maze,

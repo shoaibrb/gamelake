@@ -215,6 +215,9 @@
   "src/games/koikoi/strings.ts": [
    "koiStrings"
   ],
+  "src/games/lanternnight/strings.ts": [
+   "lanternStrings"
+  ],
   "src/games/lingle/strings.ts": [
    "lingleStrings"
   ],

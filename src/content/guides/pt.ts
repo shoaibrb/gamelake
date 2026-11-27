@@ -370,6 +370,33 @@ const pt: GuideSet = {
         ["O que é bikjang?", "Quando os dois generais ficam frente a frente numa coluna sem nada entre eles. O outro lado precisa quebrar isso no lance seguinte; se não, o jogo vai para os pontos."],
       ],
     },
+    lanternnight: {
+      intro:
+        "Jogue Lantern Night grátis: um jogo idle clicker de reações em cadeia, numa cidade de canais em 3D em noite de festa. A cidade começa escura, com algumas lanternas de papel num varal e uma lanterna de poste no cais. Toque numa lanterna e o brilho dela acende todas as lanternas ao alcance; elas acendem as que estão perto e a chama continua correndo. Cada lanterna acesa dá luz, e cada uma da corrente dá um pouco mais que a anterior, então um toque bem escolhido vale mais que cem rápidos. Gaste luz em mais lanternas, mais alcance e acendedores que continuam acendendo enquanto você está fora. Correntes longas mandam lanternas ao céu e, com o céu cheio, a festa vai para outra cidade. Sem download.",
+      howTo: [
+        "Aperte Jogar e toque numa lanterna. O brilho dela acende as vizinhas, e elas acendem as próximas: o número da corrente aparece sobre a cidade.",
+        "Abra a aba Lanternas na barra de baixo e compre lanternas de papel. Cada uma entra nos varais ao lado das outras, então as correntes crescem. Lanternas de poste, luzes da ponte, lanternas do rio, lanternas pipa e a grande lanterna abrem conforme você junta luz.",
+        "Uma lanterna acesa queima alguns segundos, apaga e pode ser acesa de novo. Uma lanterna ainda acesa passa a chama, mas não dá nada.",
+        "A aba Cidade melhora todas as lanternas: Brilho maior alcança mais longe, Papel mais claro multiplica a luz, Chama lenta as mantém acesas e Tambor da festa faz correntes longas renderem mais.",
+        "A aba Ajudantes contrata acendedores. Eles acendem uma lanterna a cada poucos segundos e continuam a meia velocidade por até oito horas enquanto você está fora.",
+        "Correntes de 40 lanternas ou mais mandam uma lanterna ao céu e rendem um quarto a mais. Com o céu cheio, toque em Próxima festa e escolha a próxima cidade.",
+      ],
+      tips: [
+        "Se dois grupos de lanternas não se ligam, um nível de Brilho maior costuma juntá-los numa corrente grande.",
+        "Espere as lanternas apagarem antes de tocar de novo: um grupo aceso não dá nada.",
+        "Contrate um acendedor cedo: mesmo um só mantém a cidade rendendo.",
+        "Lanternas pipa alcançam três vezes mais longe e levam a corrente para a outra margem.",
+        "Travou? Toque no Hops: o Teach me marca a lanterna que começa a corrente mais longa ou a compra que se paga mais rápido.",
+      ],
+      faq: [
+        ["O que é um jogo idle clicker?", "Um jogo em que você começa tocando e depois gasta o que ganha em coisas que continuam ganhando sozinhas, então ele avança mesmo quando você sai. Em Lantern Night a moeda é a luz."],
+        ["Como funcionam as correntes?", "Cada lanterna tem um alcance. Uma lanterna acesa acende todas as apagadas ao alcance, uma depois da outra, e cada uma dá um pouco mais que a anterior."],
+        ["O que eu guardo quando a festa muda de cidade?", "Um bônus de 50% de luz por festa terminada, o livro de lanternas e seus recordes. Luz, lanternas e melhorias recomeçam numa cidade com outro traçado."],
+        ["O que é o livro de lanternas?", "Correntes de 20 lanternas ou mais às vezes acham um modelo. São 30, e cada um dá 3% de luz para sempre."],
+        ["O jogo continua se eu fechar?", "Sim, se você tiver acendedores: eles acendem lanternas a meia velocidade por até oito horas (mais com Noite longa)."],
+        ["Dá para jogar contra um amigo?", "Sim. Desafie um amigo dá a vocês a mesma cidade por três minutos; ganha quem juntar mais luz."],
+      ],
+    },
     candycounter: {
       intro:
         "Jogue Candy Counter grátis online: um jogo idle clicker numa loja de doces. Você começa com uma banquinha de esquina e um balcão vazio. Toque no balcão para puxar açúcar, gaste em máquinas de doces que fazem açúcar sozinhas e transforme a banquinha numa loja de docinhos, numa loja de doces, numa confeitaria e por fim num empório. Cada máquina tem seu sabor, e duas máquinas lado a lado fazem uma mistura: morango ao lado de limão é limonada rosa, chocolate ao lado de hortelã é chocolate com hortelã. Arraste as máquinas pelo balcão para achar as 21 misturas, sirva os pedidos, comece a hora do rush e abra uma loja numa cidade maior com estrelas de açúcar que valem para sempre. Sem download, e as máquinas continuam trabalhando enquanto você está fora.",

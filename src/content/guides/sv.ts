@@ -368,6 +368,33 @@ const sv: GuideSet = {
         ["Vad är bikjang?", "När de två generalerna står mot varandra på en linje utan något emellan. Den andra sidan måste bryta det med nästa drag, annars avgör poängen."],
       ],
     },
+    lanternnight: {
+      intro:
+        "Spela Lantern Night gratis online: ett idle clicker-spel om kedjereaktioner, i en kanalstad i 3D på festnatten. Staden börjar mörk, med några papperslyktor på ett snöre och en stolplykta på kajen. Tryck på en lykta så tänder dess sken varje lykta inom räckhåll; de tänder sina grannar och lågan springer vidare. Varje tänd lykta ger ljus, och varje lykta i en kedja ger lite mer än den förra, så ett välvalt tryck är värt mer än hundra snabba. Lägg ljuset på fler lyktor, längre sken och lykttändare som fortsätter medan du är borta. Långa kedjor skickar upp himmelslyktor, och när himlen är full flyttar festen till en ny stad. Ingen nedladdning.",
+      howTo: [
+        "Tryck på Spela och sedan på en lykta. Dess sken tänder grannarna, och de tänder nästa: kedjans längd syns över staden.",
+        "Öppna fliken Lyktor längst ner och köp papperslyktor. Varje lykta hamnar på snörena bredvid de andra, så kedjorna blir längre. Stolplyktor, broljus, flytlyktor, draklyktor och den stora lyktan öppnas när du samlar ljus.",
+        "En tänd lykta brinner några sekunder, slocknar och kan tändas igen. En lykta som fortfarande lyser för lågan vidare men ger inget.",
+        "Fliken Staden gör alla lyktor bättre: Längre sken når längre, Ljusare papper multiplicerar ljuset, Långsam låga håller dem tända längre och Festtrumman får långa kedjor att ge mer.",
+        "Under Hjälpare anställer du lykttändare. De tänder en lykta med några sekunders mellanrum och jobbar vidare i halv fart i upp till åtta timmar medan du är borta.",
+        "Kedjor på 40 lyktor eller fler skickar upp en himmelslykta och ger en fjärdedel mer. När himlen är full trycker du på Nästa fest och väljer nästa stad.",
+      ],
+      tips: [
+        "Om två grupper av lyktor inte hänger ihop gör ett steg Längre sken ofta en enda stor kedja av dem.",
+        "Vänta tills lyktorna slocknar innan du trycker igen: en tänd grupp ger inget.",
+        "Anställ en lykttändare tidigt: redan en håller staden igång.",
+        "Draklyktor når tre gånger så långt och för kedjan till andra stranden.",
+        "Fastnat? Tryck på Hops: Teach me ringar in lyktan som startar den längsta kedjan eller köpet som betalar sig snabbast.",
+      ],
+      faq: [
+        ["Vad är ett idle clicker-spel?", "Ett spel där du börjar med att trycka och sedan lägger det du tjänar på saker som tjänar av sig själva, så att det går vidare medan du är borta. I Lantern Night är valutan ljus."],
+        ["Hur fungerar kedjor?", "Varje lykta har ett räckhåll. En tänd lykta tänder varje mörk lykta inom räckhåll, en efter en, och varje ger lite mer än den förra."],
+        ["Vad behåller jag när festen flyttar?", "En bestående bonus på 50 % ljus för varje klar fest, lyktboken och dina rekord. Ljus, lyktor och uppgraderingar börjar om i en stad med en ny planlösning."],
+        ["Vad är lyktboken?", "Kedjor på 20 lyktor eller fler hittar ibland ett lyktmönster. Det finns 30, och varje ger 3 % mer ljus för alltid."],
+        ["Fortsätter det när jag stänger spelet?", "Ja, om du har lykttändare: de tänder lyktor i halv fart i upp till åtta timmar (längre med Lång natt)."],
+        ["Kan jag spela mot en vän?", "Ja. Utmana en vän ger er samma stad i tre minuter; den som samlar mest ljus vinner."],
+      ],
+    },
     candycounter: {
       intro:
         "Spela Candy Counter gratis online: ett idle clicker-spel i en godisbutik. Du börjar med ett hörnstånd och en tom disk. Tryck på disken för att dra socker, lägg det på godismaskiner som gör socker av sig själva och låt ståndet växa till godisbod, godisbutik, konditori och till sist ett godispalats. Varje maskin har sin egen smak, och två maskiner bredvid varandra gör en blandning: jordgubb bredvid citron blir rosa lemonad, choklad bredvid mint blir mintchoklad. Dra maskinerna längs disken för att hitta alla 21 blandningar, servera beställningar, starta rusningstiden och öppna sedan en butik i en större stad, med sockerstjärnor som stannar för gott. Ingen nedladdning, och maskinerna jobbar vidare medan du är borta.",

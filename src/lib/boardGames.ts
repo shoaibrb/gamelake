@@ -41,6 +41,7 @@ export const scoreGames = [
   "starseed",
   // Candy Counter: sugar stars held, recorded at each move to a bigger town
   "candycounter",
+  "lanternnight",
   "wordchain",
   "stop",
   "colorbynumber",

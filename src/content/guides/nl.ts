@@ -369,6 +369,33 @@ const nl: GuideSet = {
         ["Wat is bikjang?", "Als de twee generaals tegenover elkaar staan op een lijn zonder iets ertussen. De andere kant moet dat met de volgende zet breken, anders beslissen de punten."],
       ],
     },
+    lanternnight: {
+      intro:
+        "Speel Lantern Night gratis online: een idle clicker over kettingreacties, in een 3D-grachtenstad op feestavond. De stad begint donker, met een paar papieren lantaarns aan een touw en een paallantaarn op de kade. Tik op een lantaarn en zijn gloed steekt elke lantaarn binnen bereik aan; die steken hun buren aan en de vlam loopt door. Elke lantaarn die aangaat levert licht op, en elke lantaarn in een keten levert iets meer op dan de vorige, dus één goede tik is meer waard dan honderd snelle. Geef licht uit aan meer lantaarns, een langere gloed en opstekers die doorgaan terwijl je weg bent. Lange ketens sturen wensballonnen omhoog, en is de lucht vol, dan trekt het feest naar een nieuwe stad. Geen download.",
+      howTo: [
+        "Druk op Spelen en tik op een lantaarn. Zijn gloed steekt de buren aan, en die de volgende: de lengte van de keten staat boven de stad.",
+        "Open onderaan het tabblad Lantaarns en koop papieren lantaarns. Elke lantaarn komt naast de andere aan de touwen, zo worden ketens langer. Paallantaarns, bruglichten, drijvende lantaarns, vliegerlantaarns en de grote lantaarn gaan open als je licht verzamelt.",
+        "Een lantaarn brandt een paar seconden, gaat uit en kan weer aan. Een lantaarn die nog brandt, geeft de vlam door maar levert niets op.",
+        "Het tabblad Stad maakt alle lantaarns beter: Langere gloed reikt verder, Helderder papier vermenigvuldigt het licht, Trage vlam houdt ze langer aan en de Feesttrom laat lange ketens meer opleveren.",
+        "Bij Helpers neem je lantaarnopstekers aan. Ze steken om de paar seconden een lantaarn aan en werken tot acht uur op halve snelheid door terwijl je weg bent.",
+        "Ketens van 40 lantaarns of meer sturen een wensballon omhoog en leveren een kwart meer op. Is de lucht vol, tik dan op Volgend feest en kies de volgende stad.",
+      ],
+      tips: [
+        "Sluiten twee groepen lantaarns niet aan, dan maakt één stap Langere gloed er vaak één grote keten van.",
+        "Wacht tot de lantaarns uitgaan voor je weer tikt: een brandende groep levert niets op.",
+        "Neem vroeg een opsteker aan: zelfs één houdt de stad aan de praat.",
+        "Vliegerlantaarns reiken drie keer zo ver en brengen de keten naar de overkant.",
+        "Vast? Tik op Hops: Teach me omcirkelt de lantaarn met de langste keten of de aankoop die zich het snelst terugbetaalt.",
+      ],
+      faq: [
+        ["Wat is een idle clicker?", "Een spel waarin je begint met tikken en daarna je verdiensten uitgeeft aan dingen die zelf blijven verdienen, zodat het doorgaat als je weg bent. In Lantern Night is licht het geld."],
+        ["Hoe werken ketens?", "Elke lantaarn heeft een bereik. Een brandende lantaarn steekt elke donkere binnen bereik aan, de een na de ander, en elke levert iets meer op dan de vorige."],
+        ["Wat houd ik als het feest verhuist?", "Een blijvende bonus van 50% licht per voltooid feest, je lantaarnboek en je records. Licht, lantaarns en verbeteringen beginnen opnieuw in een stad met een andere indeling."],
+        ["Wat is het lantaarnboek?", "Ketens van 20 lantaarns of meer vinden soms een ontwerp. Er zijn er 30 en elk geeft voorgoed 3% meer licht."],
+        ["Gaat het door als ik het spel sluit?", "Ja, als je opstekers hebt: ze steken tot acht uur lang op halve snelheid lantaarns aan (langer met Lange nacht)."],
+        ["Kan ik tegen een vriend spelen?", "Ja. Met Daag een vriend uit krijgen jullie drie minuten lang dezelfde stad; wie het meeste licht verzamelt, wint."],
+      ],
+    },
     candycounter: {
       intro:
         "Speel Candy Counter gratis online: een idle clicker-spel in een snoepwinkel. Je begint met een hoekkraampje en een lege toonbank. Tik op de toonbank om suiker te trekken, geef het uit aan snoepmachines die zelf suiker maken en laat het kraampje uitgroeien tot snoepwinkeltje, snoepwinkel, banketbakkerij en uiteindelijk een snoeppaleis. Elke machine heeft een eigen smaak, en twee machines naast elkaar maken een mengsel: aardbei naast citroen is roze limonade, chocolade naast munt is muntchocolade. Sleep de machines langs de toonbank om alle 21 mengsels te vinden, serveer bestellingen, start het spitsuur en open daarna een winkel in een grotere stad, met suikersterren die voorgoed blijven. Geen download, en de machines werken door terwijl je weg bent.",

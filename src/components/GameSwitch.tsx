@@ -13,7 +13,7 @@ const Upright = dynamic(() => import("@/games/shared/Upright").then((m) => m.Upr
  * their own card. Games that also play well sideways (card tables, Mahjong, Jigsaw, racers, Mini Golf …) are not listed.
  */
 const UPRIGHT = new Set([
-  "hopsketch", "goose", "puddle", "starseed", "candycounter",
+  "hopsketch", "goose", "puddle", "starseed", "candycounter", "lanternnight",
   "koikoi",
   "daifugo",
   "karuta",
@@ -70,6 +70,7 @@ const Hardest = dynamic(() => withSlices(import("@/games/hardest/Hardest")).then
 const Puddle = dynamic(() => withSlices(import("@/games/puddle/Puddle")).then((m) => m.Puddle));
 const Starseed = dynamic(() => withSlices(import("@/games/starseed/Starseed")).then((m) => m.Starseed));
 const CandyCounter = dynamic(() => withSlices(import("@/games/candycounter/CandyCounter")).then((m) => m.CandyCounter));
+const LanternNight = dynamic(() => withSlices(import("@/games/lanternnight/LanternNight")).then((m) => m.LanternNight));
 const YutNori = dynamic(() => withSlices(import("@/games/yutnori/YutNori")).then((m) => m.YutNori));
 const Janggi = dynamic(() => withSlices(import("@/games/janggi/Janggi")).then((m) => m.Janggi));
 const GoGame = dynamic(() => withSlices(import("@/games/go/Go")).then((m) => m.Go));
@@ -303,6 +304,8 @@ function GameSwitchInner({ id, locale, v, deck, fallback }: { id: string; locale
         <Starseed locale={locale} />
       ) : id === "candycounter" ? (
         <CandyCounter locale={locale} />
+      ) : id === "lanternnight" ? (
+        <LanternNight locale={locale} />
       ) : id === "yutnori" ? (
         <YutNori locale={locale} />
       ) : id === "janggi" ? (

@@ -709,6 +709,30 @@ export const games: Game[] = [
     },
   },
   {
+    id: "lanternnight",
+    art: "lanternnight",
+    category: "arcade",
+    // Idle clicker 4 (27 Nov 2026, Shoaib approved the mockup "Lantern Night: idle game 4"): chain reactions in a canal town on
+    // festival night. Goes after the idle hub's terms; English only for now (no market searches the name).
+    indexIn: ["en"],
+    name: { en: "Lantern Night", es: "Lantern Night", pt: "Lantern Night", tr: "Lantern Night", fr: "Lantern Night", de: "Lantern Night", it: "Lantern Night", pl: "Lantern Night", nl: "Lantern Night", sv: "Lantern Night", ja: "ランタンナイト", ko: "랜턴 나이트" },
+    slug: { en: "lantern-night", es: "lantern-night", pt: "lantern-night", tr: "lantern-night", fr: "lantern-night", de: "lantern-night", it: "lantern-night", pl: "lantern-night", nl: "lantern-night", sv: "lantern-night", ja: "lantern-night", ko: "lantern-night" },
+    blurb: {
+      en: "Tap one lantern and its glow lights the next ones. Grow long chains through a 3D canal town on festival night and fill the sky.",
+      es: "Toca un farol y su brillo enciende los siguientes. Crea cadenas largas por un pueblo de canales en 3D y llena el cielo.",
+      pt: "Toque numa lanterna e o brilho dela acende as próximas. Faça correntes longas numa cidade de canais em 3D e encha o céu.",
+      tr: "Bir fenere dokun, parıltısı sonrakileri yaksın. 3B kanal kasabasında uzun zincirler kur ve göğü doldur.",
+      fr: "Touche une lanterne et sa lueur allume les suivantes. Fais de longues chaînes dans une ville de canaux en 3D et remplis le ciel.",
+      de: "Tippe auf eine Laterne, ihr Schein zündet die nächsten an. Bilde lange Ketten durch eine 3D-Kanalstadt und füll den Himmel.",
+      it: "Tocca una lanterna e il suo bagliore accende le successive. Crea lunghe catene in una città di canali in 3D e riempi il cielo.",
+      pl: "Dotknij lampionu, a jego blask zapali następne. Buduj długie łańcuchy w mieście kanałów 3D i zapełnij niebo.",
+      nl: "Tik op een lantaarn en zijn gloed steekt de volgende aan. Maak lange ketens door een 3D-grachtenstad en vul de lucht.",
+      sv: "Tryck på en lykta så tänder dess sken nästa. Bygg långa kedjor genom en kanalstad i 3D och fyll himlen.",
+      ja: "ちょうちんをひとつタップすると、光が次々と広がります。祭りの夜の水路の町で長い連鎖をつくり、空を天灯で満たしましょう。",
+      ko: "등불 하나를 누르면 그 빛이 다음 등불을 켜요. 축제 밤 운하 마을에서 긴 연쇄를 만들고 하늘을 채워요.",
+    },
+  },
+  {
     id: "maze",
     art: "maze",
     category: "puzzle",

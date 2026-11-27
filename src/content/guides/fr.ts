@@ -370,6 +370,33 @@ const fr: GuideSet = {
         ["C'est quoi le bikjang ?", "Quand les deux généraux se font face sur une colonne sans rien entre eux. L'autre camp doit rompre ça au coup suivant ; sinon, la partie se joue aux points."],
       ],
     },
+    lanternnight: {
+      intro:
+        "Joue gratuitement à Lantern Night : un jeu idle clicker de réactions en chaîne, dans une ville de canaux en 3D un soir de fête. La ville commence dans le noir, avec quelques lanternes en papier sur une corde et une lanterne sur poteau sur le quai. Touche une lanterne et sa lueur allume toutes les lanternes à sa portée ; elles allument leurs voisines et la flamme court. Chaque lanterne allumée rapporte de la lumière, et chacune dans une chaîne rapporte un peu plus que la précédente : une touche bien placée vaut plus que cent touches rapides. Dépense la lumière en lanternes, en portée et en allumeurs qui continuent pendant ton absence. Les longues chaînes envoient des lanternes au ciel et, quand le ciel est plein, la fête part dans une nouvelle ville. Sans téléchargement.",
+      howTo: [
+        "Appuie sur Jouer et touche une lanterne. Sa lueur allume ses voisines, qui allument les suivantes : la longueur de la chaîne s'affiche au-dessus de la ville.",
+        "Ouvre l'onglet Lanternes en bas et achète des lanternes en papier. Chacune s'ajoute sur les cordes à côté des autres, et les chaînes s'allongent. Lanternes sur poteau, lumières du pont, lanternes flottantes, lanternes cerf-volant et grande lanterne s'ouvrent à mesure que tu gagnes de la lumière.",
+        "Une lanterne allumée brûle quelques secondes, s'éteint et peut être rallumée. Une lanterne encore allumée transmet la flamme, mais ne rapporte rien.",
+        "L'onglet Ville améliore toutes les lanternes : Lueur plus longue porte plus loin, Papier plus clair multiplie la lumière, Flamme lente les garde allumées et Tambour de fête fait rapporter plus aux longues chaînes.",
+        "L'onglet Aides embauche des allumeurs. Ils allument une lanterne toutes les quelques secondes et continuent à mi-vitesse jusqu'à huit heures pendant ton absence.",
+        "Les chaînes de 40 lanternes ou plus envoient une lanterne au ciel et rapportent un quart de plus. Quand le ciel est plein, touche Prochaine fête et choisis la ville suivante.",
+      ],
+      tips: [
+        "Si deux groupes de lanternes ne se relient pas, un niveau de Lueur plus longue suffit souvent à en faire une seule grande chaîne.",
+        "Attends que les lanternes s'éteignent avant de toucher à nouveau : un groupe allumé ne rapporte rien.",
+        "Embauche vite un allumeur : même un seul garde la ville productive.",
+        "Les lanternes cerf-volant portent trois fois plus loin et font passer la chaîne sur l'autre rive.",
+        "Bloqué ? Touche Hops : Teach me entoure la lanterne qui lance la plus longue chaîne ou l'achat qui se rembourse le plus vite.",
+      ],
+      faq: [
+        ["Qu'est-ce qu'un jeu idle clicker ?", "Un jeu où l'on commence par toucher, puis où l'on dépense ses gains dans des choses qui rapportent toutes seules, si bien qu'il avance même en ton absence. Dans Lantern Night, la monnaie est la lumière."],
+        ["Comment marchent les chaînes ?", "Chaque lanterne a une portée. Une lanterne allumée allume toutes les lanternes éteintes à sa portée, l'une après l'autre, et chacune rapporte un peu plus que la précédente."],
+        ["Que garde-t-on quand la fête change de ville ?", "Un bonus durable de 50 % de lumière par fête terminée, ton carnet des lanternes et tes records. Lumière, lanternes et améliorations repartent de zéro dans une ville au tracé différent."],
+        ["Qu'est-ce que le carnet des lanternes ?", "Les chaînes de 20 lanternes ou plus trouvent parfois un modèle. Il y en a 30, et chacun ajoute 3 % de lumière pour de bon."],
+        ["Le jeu continue-t-il quand je le ferme ?", "Oui, si tu as des allumeurs : ils allument des lanternes à mi-vitesse jusqu'à huit heures (plus avec Longue nuit)."],
+        ["Puis-je jouer contre un ami ?", "Oui. Défie un ami vous donne la même ville pendant trois minutes ; celui qui gagne le plus de lumière l'emporte."],
+      ],
+    },
     candycounter: {
       intro:
         "Joue gratuitement à Candy Counter : un jeu idle clicker dans une boutique de bonbons. Tu commences avec une petite échoppe et un comptoir vide. Touche le comptoir pour tirer du sucre, dépense-le en machines à bonbons qui font du sucre toutes seules, et fais grandir l'échoppe en boutique, en magasin de bonbons, en confiserie et enfin en palais des douceurs. Chaque machine a son parfum, et deux machines côte à côte font un mélange : fraise à côté de citron donne une limonade rose, chocolat à côté de menthe donne du chocolat menthe. Fais glisser les machines le long du comptoir pour trouver les 21 mélanges, sers les commandes, lance le coup de feu, puis ouvre une boutique dans une plus grande ville avec des étoiles de sucre qui restent pour de bon. Rien à télécharger, et les machines continuent de travailler pendant ton absence.",

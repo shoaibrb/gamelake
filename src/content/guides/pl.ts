@@ -369,6 +369,33 @@ const pl: GuideSet = {
         ["Co to jest bikjang?", "Gdy dwaj generałowie stoją naprzeciw siebie na linii bez niczego pomiędzy. Druga strona musi to przerwać w następnym ruchu; jeśli nie, decydują punkty."],
       ],
     },
+    lanternnight: {
+      intro:
+        "Zagraj za darmo w Lantern Night: grę idle clicker o reakcjach łańcuchowych, w mieście kanałów 3D w noc święta. Miasto zaczyna w ciemności: kilka papierowych lampionów na sznurku i lampion na słupku przy nabrzeżu. Dotknij lampionu, a jego blask zapali każdy lampion w zasięgu; te zapalą swoich sąsiadów i płomień pobiegnie dalej. Każdy zapalony lampion daje światło, a każdy w łańcuchu daje trochę więcej niż poprzedni, więc jedno dobrze wybrane dotknięcie jest warte więcej niż sto szybkich. Wydawaj światło na lampiony, zasięg i latarników, którzy zapalają dalej, gdy cię nie ma. Długie łańcuchy wysyłają lampiony w niebo, a gdy niebo się zapełni, święto przenosi się do nowego miasta. Bez pobierania.",
+      howTo: [
+        "Naciśnij Graj i dotknij lampionu. Jego blask zapala sąsiednie, a te kolejne: długość łańcucha widać nad miastem.",
+        "Otwórz zakładkę Lampiony na dole i kupuj papierowe lampiony. Każdy trafia na sznurki obok innych, więc łańcuchy rosną. Lampiony na słupku, światła mostu, lampiony na rzece, lampiony latawce i wielki lampion otwierają się, gdy zbierasz światło.",
+        "Zapalony lampion pali się kilka sekund, gaśnie i można go zapalić znowu. Lampion, który wciąż się pali, przekazuje płomień, ale nic nie daje.",
+        "Zakładka Miasto ulepsza wszystkie lampiony: Dłuższy blask sięga dalej, Jaśniejszy papier mnoży światło, Wolny płomień pali się dłużej, a Bęben święta sprawia, że długie łańcuchy dają więcej.",
+        "W zakładce Pomocnicy zatrudniasz latarników. Co kilka sekund zapalają lampion i pracują z połową prędkości do ośmiu godzin, gdy cię nie ma.",
+        "Łańcuchy z 40 lampionów lub dłuższe wysyłają lampion w niebo i dają o jedną czwartą więcej. Gdy niebo jest pełne, dotknij Następne święto i wybierz miasto.",
+      ],
+      tips: [
+        "Jeśli dwie grupy lampionów się nie łączą, jeden poziom Dłuższego blasku często robi z nich jeden wielki łańcuch.",
+        "Poczekaj, aż lampiony zgasną, zanim znowu dotkniesz: zapalona grupa nic nie daje.",
+        "Zatrudnij latarnika wcześnie: nawet jeden utrzymuje miasto w ruchu.",
+        "Lampiony latawce sięgają trzy razy dalej i przenoszą łańcuch na drugi brzeg.",
+        "Utknąłeś? Dotknij Hopsa: Teach me zaznacza lampion, który zaczyna najdłuższy łańcuch, albo zakup, który najszybciej się zwróci.",
+      ],
+      faq: [
+        ["Czym jest gra idle clicker?", "Grą, w której zaczynasz od klikania, a potem wydajesz zarobek na rzeczy, które zarabiają same, więc gra idzie dalej, gdy cię nie ma. W Lantern Night walutą jest światło."],
+        ["Jak działają łańcuchy?", "Każdy lampion ma zasięg. Zapalony lampion zapala każdy zgaszony w zasięgu, jeden po drugim, a każdy daje trochę więcej niż poprzedni."],
+        ["Co zostaje, gdy święto się przenosi?", "Stała premia 50% światła za każde ukończone święto, księga lampionów i twoje rekordy. Światło, lampiony i ulepszenia zaczynają od nowa w mieście o innym układzie."],
+        ["Czym jest księga lampionów?", "Łańcuchy z 20 lampionów lub dłuższe czasem znajdują wzór. Jest ich 30, a każdy daje na stałe 3% więcej światła."],
+        ["Czy gra trwa, gdy ją zamknę?", "Tak, jeśli masz latarników: zapalają lampiony z połową prędkości do ośmiu godzin (dłużej z Długą nocą)."],
+        ["Czy mogę zagrać ze znajomym?", "Tak. Wyzwij znajomego daje wam to samo miasto na trzy minuty; wygrywa ten, kto zbierze więcej światła."],
+      ],
+    },
     candycounter: {
       intro:
         "Zagraj w Candy Counter za darmo online: grę idle clicker w sklepie ze słodyczami. Zaczynasz od budki na rogu i pustej lady. Stukaj w ladę, żeby wyciągać cukier, wydawaj go na maszyny do słodyczy, które same robią cukier, i zmień budkę w sklepik, sklep ze słodyczami, cukiernię, a w końcu w dom słodyczy. Każda maszyna ma swój smak, a dwie maszyny obok siebie tworzą mieszankę: truskawka obok cytryny to różowa lemoniada, czekolada obok mięty to czekolada z miętą. Przeciągaj maszyny po ladzie, żeby znaleźć wszystkie 21 mieszanek, podawaj zamówienia, włączaj godzinę szczytu, a potem otwórz sklep w większym mieście, z cukrowymi gwiazdkami, które zostają na zawsze. Bez pobierania, a maszyny pracują dalej, gdy cię nie ma.",

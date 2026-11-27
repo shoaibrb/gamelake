@@ -12,7 +12,7 @@ const article: Article = {
   published: "2026-11-27",
   updated: "2026-11-27",
   answer:
-    "The best idle games give you **a reason to tap at the start, something new to unlock every few minutes, a reset that makes each run faster, and progress that keeps going while you are away**. The classics of the genre are browser games like the cookie-baking clicker that started the craze in 2013 and the paperclip-making game about an AI; on GameLake you can play **Puddle to Sea**, **Starseed** and **Candy Counter** free in your browser, no download.",
+    "The best idle games give you **a reason to tap at the start, something new to unlock every few minutes, a reset that makes each run faster, and progress that keeps going while you are away**. The classics of the genre are browser games like the cookie-baking clicker that started the craze in 2013 and the paperclip-making game about an AI; on GameLake you can play **Puddle to Sea**, **Starseed**, **Candy Counter** and **Lantern Night** free in your browser, no download.",
   sections: [
     {
       heading: "What makes an idle game good",
@@ -42,11 +42,12 @@ const article: Article = {
             ["[Puddle to Sea](/games/puddle-to-sea/)", "A puddle into a pond, lake and open sea", "A real 3D valley that grows wider as the water rises; sights and animals appear on the shore", "New valley: +50% rain for good"],
             ["[Starseed](/games/starseed/)", "A red dwarf into a blue giant", "Real-looking 3D planets; drag orbits into 2 : 1 and 3 : 2 resonance to multiply everything", "Supernova: starseeds, +50% each"],
             ["[Candy Counter](/games/candy-counter/)", "A corner stall into an emporium", "Flavours side by side make 21 mixes; customers order mixes you have to set up", "New town: sugar stars, +50% each"],
+            ["[Lantern Night](/games/lantern-night/)", "A dark canal town into a festival sky", "One tap lights a chain of lanterns; buy reach so the chains link up", "New town: +50% light for good"],
           ],
         },
         {
           type: "p",
-          text: "All three keep going at half speed for up to eight hours while you are away, save in your browser and on your account, and have a three-minute Challenge to play against a friend. Find them all on the [idle games page](/idle-games/).",
+          text: "All four keep going at half speed for up to eight hours while you are away (Lantern Night once you hire a lamplighter), save in your browser and on your account, and have a three-minute Challenge to play against a friend. Find them all on the [idle games page](/idle-games/).",
         },
       ],
     },
@@ -89,13 +90,13 @@ const article: Article = {
     },
   ],
   faq: [
-    ["What is the best free idle game?", "The classic browser ones are free, and so are all of GameLake's: Puddle to Sea is the calmest, Starseed adds a puzzle with its orbits, and Candy Counter is about putting the right flavours side by side."],
+    ["What is the best free idle game?", "The classic browser ones are free, and so are all of GameLake's: Puddle to Sea is the calmest, Starseed adds a puzzle with its orbits, Candy Counter is about putting the right flavours side by side, and Lantern Night is about one tap that lights a whole town."],
     ["Are idle games and clicker games the same?", "Nearly. Clicker games lean on tapping, idle games on what keeps earning while you are away; most games are both."],
     ["Do idle games keep going when I close them?", "Most do. GameLake's idle games count up to eight hours at half speed while you are away."],
     ["What is an incremental game?", "Another name for the same family: games where numbers grow and each upgrade makes the next one come faster."],
     ["Can I play idle games on my phone?", "Yes. GameLake's idle games play in the phone's browser with taps and drags, no app needed."],
   ],
-  related: ["how-to-play-candy-counter", "how-to-play-starseed", "how-to-play-puddle-to-sea"],
+  related: ["how-to-play-lantern-night", "how-to-play-candy-counter", "how-to-play-starseed", "how-to-play-puddle-to-sea"],
 };
 
 export default article;
