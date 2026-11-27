@@ -32,6 +32,9 @@ import { cleanHome, parseHome } from "../../src/lib/homeSettings";
 import { cleanFeatured, parseFeatured } from "../../src/lib/featuredSettings";
 import type { FeaturedSetting } from "../../src/lib/featured";
 import type { HomeAuto, HomeSetting } from "../../src/lib/homeSpotlight";
+import { indexingRoutes, releasedForBuild } from "../../server/indexWatch";
+import { authorRoutes, photoKey, readAuthors } from "../../server/authors";
+import { isAuthorId } from "../../src/lib/authorsData";
 import { PERMS, STAFF_SCHEMA, cleanPerms, cleanRole, ownerNames, permFor, staffFor, type Staff } from "../../server/staff";
 import { isOwnSite, normalizeHost, siteFromRaw, siteOf } from "../../src/lib/embedHost";
 import { MAX_CENTS, MIN_CENTS, SUPPORT_PIECES, cleanSupport, publicSupport } from "../../src/lib/supportSettings";
@@ -1286,6 +1289,21 @@ async function handle(ctx: EventContext<Env, string, unknown>, db: D1Database, u
     const art = /^sponsor-(?:art|back)\/([a-z0-9:]{2,40})$/.exec(path);
     if (art && method === "GET") return await serveArt(db, art[1]);
 
+    // What each build reads before it starts (scripts/indexing/pull.mjs): the index plan's released steps
+    // (Admin › Search indexing, server/indexWatch.ts) and the guide authors (Admin › Authors, server/authors.ts).
+    // Builds only, a few a day; nothing private in it.
+    if (path === "sitedata" && method === "GET") {
+      // kept 30 s per data centre (a build starts minutes after a change), so nobody can make it a database load
+      const data = await edgeCached(ctx, "sitedata", 30, async () => {
+        const [indexing, authors] = await Promise.all([releasedForBuild(db), readAuthors(db)]);
+        return { indexing, authors };
+      });
+      return json(data, 200, { "cache-control": "no-store" });
+    }
+    // an author's photo (Admin › Authors); the address carries a version, so it is cached for good
+    const ap = /^author-photo\/([a-z0-9-]{1,40})$/.exec(path);
+    if (ap && method === "GET" && isAuthorId(ap[1])) return await serveArt(db, photoKey(ap[1]));
+
     // ---- the supporter program (server/support.ts): Patreon's way back, its webhook and the public wall ----
     if (path === "patreon/back" && method === "GET") {
       if (!patreonReady(env)) return fail(404, "not_found");
@@ -1699,6 +1717,10 @@ async function admin(db: D1Database, path: string, method: string, url: URL, req
     if (r) return r;
   }
   if (path === "moderation" || path.startsWith("moderation/")) return await moderationRoutes(db, path, method, url, req, me.username ?? me.id);
+
+  // ---- Search indexing (the index plan, server/indexWatch.ts) and guide authors (server/authors.ts): perm seo ----
+  if (path === "indexing" || path.startsWith("indexing/")) return await indexingRoutes(db, path, method, req, me.username ?? me.id);
+  if (path === "authors" || path.startsWith("authors/")) return await authorRoutes(db, path, method, req, me.username ?? me.id);
 
   // ---- notifications: the bell on Me and the floating card (server/notices.ts) ----
   if (path === "notices" || path.startsWith("notices/")) return await noticeRoutes(db, path, method, req, me.username ?? me.id);

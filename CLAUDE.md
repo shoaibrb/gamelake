@@ -899,10 +899,50 @@ many of them thin look-alikes (variant pages, low-demand translated guides). Unt
   "once made, all 12 languages" and "900 rule set aside for guides" decisions are paused).
 - No new variant pages, seasonal copies of existing games or translated guides for markets under 900 searches.
 - Games, bug fixes, speed and gameplay work carry on as normal.
-- Pruning (merge/noindex of thin page types) happens once, after the rollout ends, from a list Shoaib approves.
+- Pruning done 27 Nov 2026 from the list Shoaib approved: see "Index plan" below. Held pages come back by its steps only.
 - A new game's other-language pages can stay for players while not being indexed: `indexIn` in games.ts (Shadow Tag is the first).
 Social (Instagram, Pinterest) is handled in its own chat.
 
+## Index plan: what Google may index, and when held pages come back (27 Nov 2026)
+Shoaib approved the triage of every sitemap URL against 3 months of Search Console data (project doc gamelake-index-triage).
+- `src/data/indexing/plan.json` (generated once by `/home/claude/tools/idx/build.ts` from the triage lists; edit by hand now):
+  `merged` (360 guides → a stronger page of the SAME game, never an English how-to-play away, never a page with 30+ impressions:
+  301s written into out/_redirects by `scripts/indexing/redirects.mjs`, which also deletes their built pages; links in guide text
+  go straight to the target; lists, related guides, search and the sitemap leave them out), `noindex` (permanent: translated
+  About/Privacy/Terms/Developers/Contribute = "utility", couples/party/geography guides = "offtopic"), `steps` (held for now:
+  g1–g3 = translated guides with no impressions, 75 a batch, most promising first; then ja, ko, nl, sv = the rest of those
+  languages' pages; their guides and the games built for those markets stay indexed), `watch` (the milestone rules).
+- `src/lib/indexPlan.ts` applies it: `applyPlan` in seo.ts (noindex,follow + hreflang without held versions) and sitemap.ts.
+  Guides published from 14 Nov 2026 were never held (no fair data). New pages are indexed as usual (`indexIn` still rules).
+- Released steps live in D1 `settings` key `indexing` (Admin › Search indexing, perm `seo`). Every build reads them first:
+  `scripts/indexing/pull.mjs` → `/api/sitedata` → `src/data/indexing/released.json` (and the authors). On Cloudflare's build machine a
+  failed fetch stops the build (a 404 = live site older than the script: committed files used), so a release is never undone by
+  a stale build. Commit nothing into released.json by hand.
+- The watcher `server/indexWatch.ts` (tables Worker cron, once a day): Google search visits from D1 `visits` (real people,
+  source google.* or the Google app) vs 8–14 Nov; the next step is due after `notBefore` 8 Dec, a week since the last step, ≥10 a
+  day, not falling (≥85% of the week before), and ≥50% of the old level for guide batches / 100% for languages. Then it emails
+  `settings.indexing.notify` (default Shoaib's Gmail, from hello@gamelake.com; again after a week) and the admin tab shows a dot.
+  Release in the admin → D1 `settings` key `rebuild` → the cron's `kickRebuild` starts a Pages deployment with `PAGES_TOKEN`
+  (no token: the admin says to deploy by hand or push). Undo = "Hold again".
+- `/stockfish/*` (the chess engine's files) answers `X-Robots-Tag: noindex` (public/_headers): Google had indexed /stockfish/.
+
+## Authors (27 Nov 2026)
+Bylines link to an author page ON GameLake (`/authors/<id>/`, `AuthorView.tsx`, ProfilePage + Person with sameAs), not to
+LinkedIn or their site directly (Shoaib asked for the better choice: the page keeps readers and link value here and ties the
+person to their profiles through sameAs and rel="me"). People, links (website, LinkedIn, X, up to 4 others), photo (400² WebP
+in `sponsor_art` key `author:<id>`, served at /api/author-photo/<id>?v=…), "knows about", and who wrote/edited each guide
+(by English slug; defaults for the rest) are edited in Admin › Authors (perm `seo`, D1 `settings` key `authors`, cleaned by
+`src/lib/authorsData.ts` on both sides) and baked in at build (src/data/authors.json via pull.mjs; a save asks for a rebuild).
+Article JSON-LD `author`/`editor` point at the author page's `#person`. `/admin/guides.json` (static, team only) feeds the picker.
+An author with no guides gets a noindex page and stays out of the sitemap.
+
+Roles (27 Nov 2026, Shoaib): each guide names people as Written by, Reviewed by, Edited by and Translated by (per language:
+`Credit.translated[locale]`, shown only on that language's page). Admin › Authors › Guides: open a guide, add people, pick
+each one's role (and the language for a translator); several picked guides take the same people at once; a guide with
+nobody named uses the default. Byline labels `reviewedBy`/`translatedBy` in guideStrings (12 locales). JSON-LD: `author`,
+`editor`, `translator` on the Article, `reviewedBy` on its WebPage (`mainEntityOfPage`). Links show as icons
+(`src/components/ProfileIcons.tsx`: globe, LinkedIn, X, link) on author pages and in the admin; each icon link has an
+aria-label. /admin/guides.json lists each guide's translated languages (`l`).
 ## Hard rule: 900 searches a month (Shoaib, 21 Nov 2026)
 No new game, variant page or guide for a language unless its main term has at least **900 monthly searches in that
 language's market** (Ahrefs, checked before any work starts; note the term, volume and KD in the code next to it).

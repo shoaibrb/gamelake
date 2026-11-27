@@ -1,0 +1,15 @@
+{
+ "v": 1,
+ "people": {
+  "shoaib-anjum": {
+   "name": "Shoaib Anjum",
+   "role": "Guide editor",
+   "bio": "Shoaib Anjum edits GameLake's game guides: the rules, strategies and tips that sit beside each game.",
+   "photo": "",
+   "links": { "website": "https://shoaibanjum.com/", "linkedin": "", "x": "", "other": [] },
+   "knows": []
+  }
+ },
+ "credits": {},
+ "defaults": { "written": [], "edited": ["shoaib-anjum"] }
+}

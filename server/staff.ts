@@ -15,7 +15,7 @@
  * score edits, XP, badges, rewards), every use written to `admin_log`. Its API paths sit under players/ and check it again.
  */
 
-export const PERMS = ["overview", "players", "scores", "developers", "contributions", "ads", "sponsors", "staff", "health", "moderation", "mail", "home", "support", "export", "accounts", "notices"] as const;
+export const PERMS = ["overview", "players", "scores", "developers", "contributions", "ads", "sponsors", "staff", "health", "moderation", "mail", "home", "support", "export", "accounts", "notices", "seo"] as const;
 export type Perm = (typeof PERMS)[number];
 export type Role = "owner" | "admin" | "moderator";
 export type Staff = { role: Role; perms: Perm[] };
@@ -83,5 +83,7 @@ export function permFor(path: string): Perm | null {
   if (path === "home" || path === "featured") return "home";
   if (path === "support" || path.startsWith("support/")) return "support";
   if (path === "notices" || path.startsWith("notices/")) return "notices";
+  // Search indexing (the index plan) and guide authors
+  if (path === "indexing" || path.startsWith("indexing/") || path === "authors" || path.startsWith("authors/")) return "seo";
   return null;
 }

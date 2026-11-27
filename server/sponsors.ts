@@ -49,7 +49,7 @@ export type SponsorSettings = {
 export const isGameId = (x: unknown): x is string => typeof x === "string" && /^[a-z0-9]{2,24}$/.test(x);
 export const isSponsorId = (x: unknown): x is string => typeof x === "string" && /^[a-z0-9]{6,12}$/.test(x);
 /** Art keys: old per-game ones ("<game>", "logo:<game>"), jigsaw pictures, sponsor logos, reward card backs. */
-export const isArtKey = (x: string) => /^(?:[a-z0-9]{2,24}|logo:[a-z0-9]{2,24}|jig:[a-z0-9]{6,16}|slogo:[a-z0-9]{6,12}|rback:[a-z0-9]{2,24})$/.test(x);
+export const isArtKey = (x: string) => /^(?:[a-z0-9]{2,24}|logo:[a-z0-9]{2,24}|jig:[a-z0-9]{6,16}|slogo:[a-z0-9]{6,12}|rback:[a-z0-9]{2,24}|author:[a-z0-9-]{1,40})$/.test(x);
 export const isDay = (x: unknown): x is string => typeof x === "string" && /^\d{4}-\d{2}-\d{2}$/.test(x) && new Date(`${x}T00:00:00Z`).toISOString().slice(0, 10) === x;
 
 /** Dates for the Daily Jigsaw ("YYYY-MM-DD"), cleaned: real dates only, no repeats, sorted, at most 120. */

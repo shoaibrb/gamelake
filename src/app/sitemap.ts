@@ -23,6 +23,9 @@ import { VIEW_CATEGORIES, categoryAlternates } from "@/lib/categories";
 import { variantAlternates, variants } from "@/lib/variants";
 import { hreflang, locales, localePath, type Locale } from "@/lib/i18n";
 import { siteUrl } from "@/lib/seo";
+import { indexable, pathOf } from "@/lib/indexPlan";
+import { creditedAuthors } from "@/components/AuthorView";
+import { authorPath } from "@/lib/authorsData";
 
 export const dynamic = "force-static";
 
@@ -67,7 +70,25 @@ function partialEntries(
   }));
 }
 
+/** The index plan (src/lib/indexPlan.ts): held pages leave the sitemap and every entry's hreflang list. */
+function planned(list: MetadataRoute.Sitemap): MetadataRoute.Sitemap {
+  return list
+    .filter((e) => indexable(pathOf(e.url)))
+    .map((e) => {
+      const langs = e.alternates?.languages as Record<string, string> | undefined;
+      if (!langs) return e;
+      const kept = Object.entries(langs).filter(([, u]) => indexable(pathOf(u)));
+      const { alternates: _drop, ...rest } = e;
+      void _drop;
+      return kept.filter(([k]) => k !== "x-default").length > 1 ? { ...rest, alternates: { languages: Object.fromEntries(kept) } } : rest;
+    });
+}
+
 export default function sitemap(): MetadataRoute.Sitemap {
+  return planned(allEntries());
+}
+
+function allEntries(): MetadataRoute.Sitemap {
   const home = Object.fromEntries(
     locales.map((l) => [l, localePath(l)]),
   ) as Record<Locale, string>;
@@ -97,6 +118,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...entries(developersAlternates, 0.4),
     ...entries(contributeAlternates, 0.3),
     ...["about", "privacy", "terms"].flatMap((k) => entries(page(k), 0.3)),
+    // authors with guides (English pages, src/components/AuthorView.tsx)
+    ...creditedAuthors().flatMap((id) => partialEntries({ en: authorPath(id) }, 0.4)),
     // Guides: English plus whichever translations exist.
     // the index changes when its newest guide does
     ...partialEntries(guidesIndexAlternates(), 0.6, (l) =>

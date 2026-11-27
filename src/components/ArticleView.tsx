@@ -1,7 +1,7 @@
 import { IntentLink as Link } from "@/components/IntentLink";
 import { Fragment, type ReactNode } from "react";
 import { gameOf } from "@/content/articles";
-import { creditsFor, type Person } from "@/content/authors";
+import { creditsFor, type Credits, type Person } from "@/content/authors";
 import type { Block } from "@/content/articles/types";
 import { coverUrl, coverAlt } from "@/lib/gameCovers";
 import { guideStrings } from "@/lib/guideStrings";
@@ -14,6 +14,7 @@ import {
 } from "@/lib/guides";
 import { hreflang, localePath, type Locale } from "@/lib/i18n";
 import { siteUrl } from "@/lib/seo";
+import { mergedInto } from "@/lib/indexPlan";
 import { Diagram } from "./diagrams/Diagram";
 import { GameArt } from "./GameArt";
 import { GuideAd, GuideRail } from "./GuideAd";
@@ -57,7 +58,8 @@ export function Inline({ text }: { text: string }) {
     if (m[1] !== undefined) out.push(<strong key={m.index}>{m[1]}</strong>);
     else
       out.push(
-        <Link key={m.index} href={m[3]}>
+        // a link to a guide merged into another page goes straight there (no 301 hop)
+        <Link key={m.index} href={mergedInto(m[3].split("#")[0]) ?? m[3]}>
           {m[2]}
         </Link>,
       );
@@ -207,35 +209,35 @@ function PlayButton({ article }: { article: LocalizedArticle }) {
   );
 }
 
+/** Bylines link to the person's page on GameLake (their own site and profiles are listed there). */
 function Names({ people }: { people: Person[] }) {
   return people.map((p, i) => (
-    <span key={p.name}>
+    <span key={p.id}>
       {i > 0 && ", "}
-      <a href={p.url} rel="author noopener" target="_blank">
+      <Link href={p.path} rel="author">
         {p.name}
-      </a>
+      </Link>
     </span>
   ));
 }
 
-/** "Written by ..." and/or "Edited by ..."; the team line when nobody is named. */
-function Credits({ credit, t }: { credit: ReturnType<typeof creditsFor>; t: (typeof guideStrings)[Locale] }) {
-  if (!credit.written.length && !credit.edited.length) return <>{t.byTeam}</>;
-  return (
-    <>
-      {credit.written.length > 0 && (
-        <>
-          {t.writtenBy} <Names people={credit.written} />
-        </>
-      )}
-      {credit.written.length > 0 && credit.edited.length > 0 && " · "}
-      {credit.edited.length > 0 && (
-        <>
-          {t.editedBy} <Names people={credit.edited} />
-        </>
-      )}
-    </>
-  );
+/** "Written by … · Reviewed by … · Edited by … · Translated by …"; the team line when nobody is named. */
+function Credits({ credit, t }: { credit: Credits; t: (typeof guideStrings)[Locale] }) {
+  const parts = (
+    [
+      [t.writtenBy, credit.written],
+      [t.reviewedBy, credit.reviewed],
+      [t.editedBy, credit.edited],
+      [t.translatedBy, credit.translated],
+    ] as const
+  ).filter(([, p]) => p.length > 0);
+  if (!parts.length) return <>{t.byTeam}</>;
+  return parts.map(([label, people], i) => (
+    <span key={label}>
+      {i > 0 && " · "}
+      {label} <Names people={people} />
+    </span>
+  ));
 }
 
 /** A strategy guide in any language (English or a translation). */
@@ -256,12 +258,14 @@ export function ArticleView({ article }: { article: LocalizedArticle }) {
     url: siteUrl,
     logo: { "@type": "ImageObject", url: `${siteUrl}/icon-512.png` },
   };
-  const credit = creditsFor(article.source);
+  const credit = creditsFor(article.source, locale);
   const person = (p: Person) => ({
     "@type": "Person",
+    "@id": `${siteUrl}${p.path}#person`,
     name: p.name,
-    url: p.url,
-    ...(p.sameAs ? { sameAs: p.sameAs } : {}),
+    url: `${siteUrl}${p.path}`,
+    ...(p.author.role ? { jobTitle: p.author.role } : {}),
+    ...(p.sameAs.length ? { sameAs: p.sameAs } : {}),
   });
   const jsonLd = [
     {
@@ -270,7 +274,8 @@ export function ArticleView({ article }: { article: LocalizedArticle }) {
       headline: article.title,
       description: article.description,
       url,
-      mainEntityOfPage: url,
+      // reviewedBy belongs to the page (schema.org WebPage), not the article
+      mainEntityOfPage: credit.reviewed.length ? { "@type": "WebPage", "@id": url, reviewedBy: credit.reviewed.map(person) } : url,
       inLanguage: hreflang[locale],
       datePublished: article.published,
       dateModified: article.updated,
@@ -278,6 +283,7 @@ export function ArticleView({ article }: { article: LocalizedArticle }) {
         ? credit.written.map(person)
         : { "@type": "Organization", name: "GameLake", url: siteUrl },
       ...(credit.edited.length ? { editor: credit.edited.map(person) } : {}),
+      ...(credit.translated.length ? { translator: credit.translated.map(person) } : {}),
       publisher,
       ...(cover ? { image: `${siteUrl}${cover}` } : {}),
       about: {

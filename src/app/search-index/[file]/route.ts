@@ -1,6 +1,6 @@
 import { categoryNames, games } from "@/lib/games";
 import { coverUrl } from "@/lib/gameCovers";
-import { localizedArticlePath, localizedArticles } from "@/lib/guides";
+import { listedArticles, localizedArticlePath } from "@/lib/guides";
 import { isLocale, locales } from "@/lib/i18n";
 import { gameHref } from "@/components/GameCard";
 import type { SearchIndex } from "@/lib/search";
@@ -57,7 +57,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ file: s
         };
       }),
     ],
-    guides: localizedArticles(locale).map((a) => ({
+    guides: listedArticles(locale).map((a) => ({
       title: a.title,
       game: names[a.game] ?? "",
       href: localizedArticlePath(a),

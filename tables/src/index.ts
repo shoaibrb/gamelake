@@ -34,6 +34,7 @@ import {
 } from "../../src/games/shared/tableProtocol";
 import type { Locale } from "../../src/lib/i18n";
 import { indexNow } from "../../server/indexnow";
+import { indexWatch, kickRebuild } from "../../server/indexWatch";
 import { cleanPages } from "../../server/pagesClean";
 import { refreshHomeAuto } from "../../server/insights";
 import { ageMention } from "../../server/ageMention";
@@ -1591,6 +1592,10 @@ export default {
         await job("home", () => refreshHomeAuto(db));
         // old Pages deployments (each keeps a live address with its old code): keep the newest 20, delete the rest
         await job("pages", () => cleanPages(db, env.PAGES_TOKEN, env.CF_ACCOUNT_ID));
+        // the index plan (server/indexWatch.ts): once a day, is the next held step due? email the owner if so
+        await job("indexwatch", () => indexWatch(db, env.EMAIL));
+        // a released step or an author change asked for a build: start it (Pages API, same token as the clean-up)
+        await job("rebuild", () => kickRebuild(db, env.PAGES_TOKEN, env.CF_ACCOUNT_ID));
       })(),
     );
   },

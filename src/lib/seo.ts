@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { hreflang, locales, type Locale } from "./i18n";
 import { SHARE_H, SHARE_W, shareForCover, shareForSet, type ShareSet } from "./shareImage";
+import { indexable, pathOf } from "./indexPlan";
 
 export const siteUrl = "https://gamelake.com";
 
@@ -95,7 +96,7 @@ export function partialMetadata(opts: {
   const title = fitTitle(opts.title);
   const description = fitDescription(opts.description);
   const pic = sharePic(opts.article?.image ? { url: opts.article.image, alt: title } : undefined, opts.share, title);
-  return {
+  return applyPlan({
     metadataBase: new URL(siteUrl),
     title: title,
     description: description,
@@ -127,7 +128,7 @@ export function partialMetadata(opts: {
       title: "GameLake",
       statusBarStyle: "black-translucent",
     },
-  };
+  });
 }
 
 /** Metadata for an English-only page: canonical URL, no hreflang alternates. */
@@ -153,7 +154,7 @@ export function englishMetadata(opts: {
  * (still followed, so their links count). No `indexIn` = the metadata as it is.
  */
 export function indexOnly(md: Metadata, locale: Locale, alternates: Record<Locale, string>, indexIn?: Locale[]): Metadata {
-  if (!indexIn) return md;
+  if (!indexIn) return applyPlan(md);
   const kept = locales.filter((l) => indexIn.includes(l));
   const languages =
     kept.length > 1
@@ -162,11 +163,11 @@ export function indexOnly(md: Metadata, locale: Locale, alternates: Record<Local
           ...(kept.includes("en") ? { "x-default": `${siteUrl}${alternates.en}` } : {}),
         }
       : undefined;
-  return {
+  return applyPlan({
     ...md,
     alternates: { canonical: `${siteUrl}${alternates[locale]}`, ...(languages ? { languages } : {}) },
     ...(indexIn.includes(locale) ? {} : { robots: { index: false, follow: true } }),
-  };
+  });
 }
 
 /** Metadata with canonical URL and hreflang alternates for every language version. */
@@ -186,7 +187,7 @@ export function pageMetadata(opts: {
   );
   const title = fitTitle(opts.title);
   const description = fitDescription(opts.description);
-  return {
+  return applyPlan({
     metadataBase: new URL(siteUrl),
     title: title,
     description: description,
@@ -217,5 +218,25 @@ export function pageMetadata(opts: {
       title: "GameLake",
       statusBarStyle: "black-translucent",
     },
-  };
+  });
+}
+
+/**
+ * The index plan (src/lib/indexPlan.ts) on a page's metadata: a held page says noindex (still followed), and every page's
+ * hreflang list leaves out the held versions (a list of one is dropped, and x-default goes when English is held).
+ */
+export function applyPlan(md: Metadata): Metadata {
+  const canonical = md.alternates?.canonical;
+  const own = typeof canonical === "string" ? pathOf(canonical) : null;
+  const langs = md.alternates?.languages as Record<string, string> | undefined;
+  let alternates = md.alternates;
+  if (langs) {
+    const kept = Object.entries(langs).filter(([, u]) => typeof u === "string" && indexable(pathOf(u)));
+    const real = kept.filter(([k]) => k !== "x-default");
+    alternates = { ...md.alternates, languages: real.length > 1 ? Object.fromEntries(kept) : undefined };
+    if (!alternates.languages) delete alternates.languages;
+  }
+  const out: Metadata = { ...md, ...(alternates ? { alternates } : {}) };
+  if (own && !indexable(own)) out.robots = { index: false, follow: true };
+  return out;
 }

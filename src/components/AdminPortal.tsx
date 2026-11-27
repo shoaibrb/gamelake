@@ -17,6 +17,8 @@ import { SwitchRow } from "./admin/Controls";
 import { SponsorsPanel } from "./admin/Sponsors";
 import { ModerationPanel } from "./admin/Moderation";
 import { NoticesPanel } from "./admin/Notices";
+import { IndexingPanel } from "./admin/Indexing";
+import { AuthorsPanel } from "./admin/Authors";
 import { MailPanel } from "./admin/Mail";
 import { HomePanel } from "./admin/Home";
 import { SupportPanel } from "./admin/Support";
@@ -42,16 +44,17 @@ const ago = (t: number) => {
   return `${Math.round(d / 86400)} d ago`;
 };
 
-type Tab = "overview" | "games" | "people" | "health" | "inbox" | "moderation" | "players" | "scores" | "contributions" | "ads" | "developers" | "sponsors" | "support" | "home" | "team" | "notices";
+type Tab = "overview" | "games" | "people" | "health" | "inbox" | "moderation" | "players" | "scores" | "contributions" | "ads" | "developers" | "sponsors" | "support" | "home" | "team" | "notices" | "indexing" | "authors";
 /** Which permission opens each tab (server/staff.ts checks the same on every request). */
-const TAB_PERM: Record<Tab, string> = { overview: "overview", games: "overview", people: "overview", health: "health", inbox: "mail", moderation: "moderation", players: "players", scores: "scores", contributions: "contributions", ads: "ads", developers: "developers", sponsors: "sponsors", support: "support", home: "home", team: "staff", notices: "notices" };
-const TAB_ORDER: Tab[] = ["overview", "games", "people", "health", "inbox", "notices", "moderation", "players", "scores", "contributions", "sponsors", "support", "ads", "developers", "home", "team"];
+const TAB_PERM: Record<Tab, string> = { overview: "overview", games: "overview", people: "overview", health: "health", inbox: "mail", moderation: "moderation", players: "players", scores: "scores", contributions: "contributions", ads: "ads", developers: "developers", sponsors: "sponsors", support: "support", home: "home", team: "staff", notices: "notices", indexing: "seo", authors: "seo" };
+const TAB_ORDER: Tab[] = ["overview", "games", "people", "health", "inbox", "notices", "moderation", "players", "scores", "contributions", "sponsors", "support", "ads", "developers", "indexing", "authors", "home", "team"];
 /** The sidebar: sections grouped by what you're there to do. */
 const NAV: { group: string; tabs: Tab[] }[] = [
   { group: "Insights", tabs: ["overview", "games", "people"] },
   { group: "Live", tabs: ["health", "inbox"] },
   { group: "Community", tabs: ["notices", "moderation", "players", "scores", "contributions"] },
   { group: "Partners", tabs: ["sponsors", "support", "ads", "developers"] },
+  { group: "Search", tabs: ["indexing", "authors"] },
   { group: "Settings", tabs: ["home", "team"] },
 ];
 /** Phones: these sit in the tab bar; everything else is under More. */
@@ -73,6 +76,8 @@ const TAB_INFO: Record<Tab, [string, string]> = {
   developers: ["Developers", "Game submissions and the sites that embed our games."],
   home: ["Home spotlight", "The big game and the four quick games on the home page, and the featured game of each category page: picked here, or automatic."],
   team: ["Team", "Who can use this portal, and what each person may do."],
+  indexing: ["Search indexing", "Pages held out of Google after the November 2026 core update, and when each step comes back. The site checks every day and emails you when it's time."],
+  authors: ["Authors", "The people behind the guides: their page on GameLake, their links, and which guides they wrote or edited."],
 };
 /** The period choices on the insight pages (days; 1 = today). */
 const PERIODS: Partial<Record<Tab, number[]>> = { overview: [1, 7, 30, 90], games: [1, 7, 30, 90], people: [7, 30, 90] };
@@ -99,6 +104,7 @@ const PERM_INFO: Record<string, [string, string]> = {
   support: ["Supporters", "The supporter program's switches and its numbers (connecting Patreon is for owners)"],
   export: ["Export data", "Download reports (PDF/CSV), print case files, sponsor PDFs and share links. Off unless ticked"],
   accounts: ["Account tools", "Make one-time password links, edit scores, give XP, badges and rewards. Off unless ticked"],
+  seo: ["Search", "Search indexing (release held pages) and guide authors"],
 };
 
 const TAB_ICON: Partial<Record<Tab | "more", ReactNode>> = {
@@ -151,6 +157,7 @@ export function AdminPortal() {
   const [newErrors, setNewErrors] = useState(0);
   const [toModerate, setToModerate] = useState(0);
   const [unreadMail, setUnreadMail] = useState(0);
+  const [indexDue, setIndexDue] = useState(false);
   const [more, setMore] = useState(false);
   // back from connecting Patreon (server/support.ts): /admin/?patreon=connected|… opens Supporters with the outcome
   const [patreonBack, setPatreonBack] = useState<string | null>(null);
@@ -180,6 +187,10 @@ export function AdminPortal() {
         if (allowed("inbox"))
           api<{ counts: { unread: number } | null }>("admin/mail?folder=inbox")
             .then((q) => setUnreadMail(q.counts?.unread ?? 0))
+            .catch(() => {});
+        if (allowed("indexing"))
+          api<{ due: boolean }>("admin/indexing/status")
+            .then((q) => setIndexDue(q.due))
             .catch(() => {});
         if (allowed("moderation"))
           api<{ reports: unknown[]; held: unknown[]; appeals: unknown[] }>("admin/moderation")
@@ -244,6 +255,7 @@ export function AdminPortal() {
       {TAB_INFO[t][0]}
       {t === "health" && newErrors > 0 && <span className={s.badge}>{newErrors}</span>}
       {t === "inbox" && unreadMail > 0 && <span className={s.badge}>{unreadMail}</span>}
+      {t === "indexing" && indexDue && <span className={s.badge} title="The next step is due">1</span>}
       {t === "moderation" && toModerate > 0 && <span className={s.badge}>{toModerate}</span>}
     </>
   );
@@ -345,6 +357,8 @@ export function AdminPortal() {
         {tab === "health" && <HealthPanel />}
         {tab === "inbox" && <MailPanel sub={sub} go={(x) => go("inbox", x)} onUnread={setUnreadMail} />}
         {tab === "notices" && <NoticesPanel />}
+        {tab === "indexing" && <IndexingPanel />}
+        {tab === "authors" && <AuthorsPanel />}
         {tab === "moderation" && <ModerationPanel />}
         {tab === "players" && <Players onOpen={setOpenPlayer} />}
         {tab === "scores" && <Scores onOpen={setOpenPlayer} />}

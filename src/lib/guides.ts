@@ -30,6 +30,7 @@ import { games, type Game } from "@/lib/games";
 import { gamesSegment } from "@/lib/gameRoute";
 import { variants } from "./variants";
 import { locales, localePath, type Locale } from "./i18n";
+import { mergedInto } from "./indexPlan";
 
 /** Path segment for the guides in each language: /guides/, /es/guias/, /de/ratgeber/ … */
 export const guidesSegment: Record<Locale, string> = {
@@ -46,6 +47,9 @@ export const guidesSegment: Record<Locale, string> = {
   ja: "guides",
   ko: "guides",
 };
+
+/** Guides merged into another page (src/lib/indexPlan.ts) redirect: lists, related links and search leave them out. */
+const listed = (a: LocalizedArticle) => !mergedInto(localizedArticlePath(a));
 
 /** A guide in one language. `source` is the English slug (equal to `slug` for English). */
 export type LocalizedArticle = Article & { locale: Locale; source: string };
@@ -98,12 +102,17 @@ export function translationOf(source: string, locale: Locale): LocalizedArticle 
 }
 
 export function localizedArticlesForGame(locale: Locale, gameId: string): LocalizedArticle[] {
-  return byLocale[locale].filter((a) => a.game === gameId);
+  return byLocale[locale].filter((a) => a.game === gameId && listed(a));
+}
+
+/** The guides a language lists (index, search): every published guide except the merged ones. */
+export function listedArticles(locale: Locale): LocalizedArticle[] {
+  return byLocale[locale].filter(listed);
 }
 
 /** Games that have guides in `locale`, in the site's game order. */
 export function gamesWithLocalizedGuides(locale: Locale): Game[] {
-  return games.filter((g) => byLocale[locale].some((a) => a.game === g.id));
+  return games.filter((g) => byLocale[locale].some((a) => a.game === g.id && listed(a)));
 }
 
 /** Paths of every existing language version of a guide (hreflang, sitemap). */
@@ -149,9 +158,9 @@ export function guidesIndexSwitcher(): Record<Locale, string> {
 export function relatedGuides(a: LocalizedArticle): { article: LocalizedArticle; english: boolean }[] {
   return a.related.flatMap((slug) => {
     const own = translationOf(slug, a.locale);
-    if (own) return [{ article: own, english: false }];
+    if (own) return listed(own) ? [{ article: own, english: false }] : [];
     const en = translationOf(slug, "en");
-    return en ? [{ article: en, english: a.locale !== "en" }] : [];
+    return en && listed(en) ? [{ article: en, english: a.locale !== "en" }] : [];
   });
 }
 

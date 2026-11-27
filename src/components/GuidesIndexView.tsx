@@ -8,7 +8,7 @@ import {
   guidesIndexPath,
   guidesIndexSwitcher,
   localizedArticlePath,
-  localizedArticles,
+  listedArticles,
   localizedArticlesForGame,
 } from "@/lib/guides";
 import { getDictionary, hreflang, localePath, type Locale } from "@/lib/i18n";
@@ -64,7 +64,7 @@ export function GuidesIndexView({ locale = "en" }: { locale?: Locale }) {
       publisher: { "@type": "Organization", name: "GameLake", url: siteUrl },
       mainEntity: {
         "@type": "ItemList",
-        itemListElement: localizedArticles(locale).map((a, i) => ({
+        itemListElement: listedArticles(locale).map((a, i) => ({
           "@type": "ListItem",
           position: i + 1,
           url: `${siteUrl}${localizedArticlePath(a)}`,
