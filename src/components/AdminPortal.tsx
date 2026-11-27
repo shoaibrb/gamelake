@@ -77,7 +77,7 @@ const TAB_INFO: Record<Tab, [string, string]> = {
   home: ["Home spotlight", "The big game and the four quick games on the home page, and the featured game of each category page: picked here, or automatic."],
   team: ["Team", "Who can use this portal, and what each person may do."],
   indexing: ["Search indexing", "Pages held out of Google after the November 2026 core update, and when each step comes back. The site checks every day and emails you when it's time."],
-  authors: ["Authors", "The people behind the guides: their page on GameLake, their links, and which guides they wrote or edited."],
+  authors: ["Authors", "The people on your guides' bylines. Changes go live about 20 minutes after you save."],
 };
 /** The period choices on the insight pages (days; 1 = today). */
 const PERIODS: Partial<Record<Tab, number[]>> = { overview: [1, 7, 30, 90], games: [1, 7, 30, 90], people: [7, 30, 90] };

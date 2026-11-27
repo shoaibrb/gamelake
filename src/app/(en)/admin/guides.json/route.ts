@@ -1,25 +1,25 @@
 import { gameOf } from "@/content/articles";
-import { localizedArticlePath, localizedArticles, translationOf } from "@/lib/guides";
+import { localizedArticlePath, localizedArticles } from "@/lib/guides";
 import { mergedInto } from "@/lib/indexPlan";
 import { locales } from "@/lib/i18n";
 
 export const dynamic = "force-static";
 
 /**
- * /admin/guides.json: every guide for Admin › Authors' picker (English slug, title, game, number of languages, the translated ones), built at export time.
- * Under /admin/, so functions/admin/_middleware.ts serves it to the team only. Merged guides are left out (they redirect).
+ * /admin/guides.json: every guide for Admin › Authors (English slug, game, and its title in each language it has a page in),
+ * built at export time. Under /admin/, so functions/admin/_middleware.ts serves it to the team only. Merged pages are left out
+ * (they redirect), so a language's list is exactly the guide pages that language has.
  */
 export function GET() {
-  const seen = new Set<string>();
-  const rows: { s: string; t: string; g: string; n: number; l: string[] }[] = [];
+  const rows = new Map<string, { s: string; g: string; t: Record<string, string> }>();
   for (const l of locales) {
     for (const a of localizedArticles(l)) {
-      if (seen.has(a.source) || mergedInto(localizedArticlePath(a))) continue;
-      seen.add(a.source);
-      const has = locales.filter((x) => translationOf(a.source, x));
-      rows.push({ s: a.source, t: a.title, g: gameOf(a).name.en, n: has.length, l: has.filter((x) => x !== "en") });
+      if (mergedInto(localizedArticlePath(a))) continue;
+      const r = rows.get(a.source) ?? { s: a.source, g: gameOf(a).name.en, t: {} };
+      r.t[l] = a.title;
+      rows.set(a.source, r);
     }
   }
-  rows.sort((x, y) => x.g.localeCompare(y.g) || x.t.localeCompare(y.t));
-  return Response.json(rows);
+  const out = [...rows.values()].sort((x, y) => x.g.localeCompare(y.g) || (x.t.en ?? x.s).localeCompare(y.t.en ?? y.s));
+  return Response.json(out);
 }

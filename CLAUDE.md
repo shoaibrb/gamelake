@@ -935,6 +935,12 @@ in `sponsor_art` key `author:<id>`, served at /api/author-photo/<id>?v=…), "kn
 `src/lib/authorsData.ts` on both sides) and baked in at build (src/data/authors.json via pull.mjs; a save asks for a rebuild).
 Article JSON-LD `author`/`editor` point at the author page's `#person`. `/admin/guides.json` (static, team only) feeds the picker.
 An author with no guides gets a noindex page and stays out of the sitemap.
+Admin › Authors page (27 Nov 2026, built to Shoaib's approved mockup https://claude.ai/artifact/R9euQkVesopFX1GRmRcAdG):
+tabs People (list + Profile / Links / Knows about / On guides cards; phones: list, then the person with a back button) and
+Guides (one language at a time: language tiles with "pages · named", search, game, All / Nobody named / With people, 25 a page;
+a row opens to "On every language of this guide" (wrote/reviewed/edited) and "Translated into <language> by"; picked rows take a
+person in one role at once from the sticky bar; phones open a guide in a bottom sheet). Save sits in the admin header slot.
+/admin/guides.json rows are {s, g, t: {locale: title}} (only languages with a live, unmerged page).
 
 Roles (27 Nov 2026, Shoaib): each guide names people as Written by, Reviewed by, Edited by and Translated by (per language:
 `Credit.translated[locale]`, shown only on that language's page). Admin › Authors › Guides: open a guide, add people, pick
