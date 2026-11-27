@@ -37,7 +37,7 @@ export type Game = {
    * Every game we build is embeddable; games pulled from distributors set this to false.
    */
   embeddable?: boolean;
-  /** Contributed games: the maker's name and link, shown on the game page and in the About page credits. */
+  /** Contributed games: the maker's name and link, shown once under the game's title (no other credits anywhere: Shoaib, 27 Nov 2026). */
   credit?: { name: string; url?: string };
   /** Still being play-tested: a "Playtest" badge on its card and page title (src/lib/gameTags.ts; Admin › Health can
    *  change or remove it, or give any game a Maintenance / Updating badge). */

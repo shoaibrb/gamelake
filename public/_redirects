@@ -129,3 +129,18 @@
 /sv/idle-spel /sv/idle-games/ 301
 /fr/jeux-idle/ /fr/idle-games/ 301
 /fr/jeux-idle /fr/idle-games/ 301
+# The Contribute page was removed (27 Nov 2026: 3 views in 90 days, no submissions); "Report a problem" on game pages stays.
+/contribute/ / 301
+/contribute / 301
+/contribute-lines/* / 301
+/es/colaborar/ /es/ 301
+/pt/contribuir/ /pt/ 301
+/tr/katki-yap/ /tr/ 301
+/fr/contribuer/ /fr/ 301
+/de/mitmachen/ /de/ 301
+/it/contribuisci/ /it/ 301
+/pl/wspoltworz/ /pl/ 301
+/nl/bijdragen/ /nl/ 301
+/sv/bidra/ /sv/ 301
+/ja/contribute/ /ja/ 301
+/ko/contribute/ /ko/ 301

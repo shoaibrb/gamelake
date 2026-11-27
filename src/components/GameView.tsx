@@ -10,7 +10,7 @@ import { GameBody } from "./GameBody";
 import { PlayerFrame } from "./PlayerFrame";
 import { OfflineDownloadButton } from "./Offline";
 import { ReportProblemHost, ReportProblemStrip } from "./ReportProblem";
-import { contributeStrings } from "@/lib/contributeStrings";
+import { reportStrings } from "@/lib/reportStrings";
 import { creditStrings } from "@/lib/developerStrings";
 import { Leaderboard } from "./Leaderboard";
 import { boardWords } from "@/lib/boardWords";
@@ -305,7 +305,7 @@ export function GameView({ locale, game, variant }: { locale: Locale; game: Game
                 <p className={s.muted}>{blurb}</p>
               </section>
             )}
-            <ReportProblemStrip strip={contributeStrings[locale].report.strip} button={contributeStrings[locale].report.button} />
+            <ReportProblemStrip strip={reportStrings[locale].strip} button={reportStrings[locale].button} />
             <ReportProblemHost locale={locale} game={{ id: game.id, name: game.name[locale] }} />
             <script
               type="application/ld+json"

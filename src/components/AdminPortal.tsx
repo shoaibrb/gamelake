@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from "react";
-import { createPortal } from "react-dom";
 import { ApiError, api, getAccount } from "@/lib/account";
 import { hatEmoji } from "@/lib/accountStrings";
 import { games } from "@/lib/games";
@@ -25,7 +24,7 @@ import { SupportPanel } from "./admin/Support";
 import { DrawerBack } from "./admin/DrawerBack";
 import { AccountTools, editScore } from "./admin/AccountTools";
 import { AccountPage } from "./admin/Account";
-import { AdminPerms, useCan, useCanExport } from "./admin/exportAccess";
+import { AdminPerms, useCan } from "./admin/exportAccess";
 
 
 
@@ -69,7 +68,7 @@ const TAB_INFO: Record<Tab, [string, string]> = {
   moderation: ["Moderation", "Chat at private tables: reports, lines the filter stopped, mutes and appeals. Open a player for their case file."],
   players: ["Accounts", "Find a player, rename, ban or delete."],
   scores: ["Scores", "Recent and top scores; remove ones that look wrong."],
-  contributions: ["Contributions", "Translation fixes, bug reports, game ideas and corrections sent from the Contribute page and game pages."],
+  contributions: ["Player reports", "Problems players report from game pages: bugs, wrong translations or rules, anything else."],
   sponsors: ["Sponsors", "Who sponsors what, where it shows, and what it earned them. Shown on gamelake.com only, never in embeds."],
   ads: ["Ads", "AdSense on guide pages: switches, ad units, languages and guides left out."],
   support: ["Supporter program", "Keep it hidden until GameLake has the traffic for it. Nothing shows to players while the main switch is off."],
@@ -91,7 +90,7 @@ const PERM_INFO: Record<string, [string, string]> = {
   overview: ["Overview", "Visitors, plays and per-game numbers"],
   players: ["Players", "Find, rename, ban and delete players"],
   scores: ["Scores", "See and delete scores"],
-  contributions: ["Contributions", "Review translation fixes, bug reports and game ideas"],
+  contributions: ["Player reports", "Bugs, translation and rule problems players report"],
   developers: ["Developers", "Game submissions and embed sites"],
   ads: ["Ads", "Ads on guide pages and the consent banner"],
   sponsors: ["Sponsors", "Sponsor buttons, logos, looks and card backs on games"],
@@ -362,7 +361,7 @@ export function AdminPortal() {
         {tab === "moderation" && <ModerationPanel />}
         {tab === "players" && <Players onOpen={setOpenPlayer} />}
         {tab === "scores" && <Scores onOpen={setOpenPlayer} />}
-        {tab === "contributions" && <ContributionsPanel />}
+        {tab === "contributions" && <ReportsPanel />}
         {tab === "ads" && <AdsPanel />}
         {tab === "developers" && <DevelopersPanel />}
         {tab === "sponsors" && <SponsorsPanel />}
@@ -828,21 +827,15 @@ function AdsPanel() {
   );
 }
 
-/* ---------------- Contributions: translation fixes, bugs, ideas ---------------- */
+/* ---------------- Player reports: "Report a problem" from game pages ---------------- */
 
-type Contribution = {
+type Report = {
   id: number;
   kind: string;
   status: string;
-  approved: number;
   locale: string;
-  target: string | null;
   ref: string | null;
-  vote: string | null;
   text: string;
-  original: string | null;
-  current: string | null;
-  mode: string | null;
   email: string | null;
   device: string | null;
   page: string | null;
@@ -853,12 +846,11 @@ type Contribution = {
   user_name: string | null;
   username: string | null;
 };
-const C_KINDS: [string, string][] = [
-  ["translation", "Translations"],
+const R_KINDS: [string, string][] = [
+  ["", "All"],
   ["bug", "Bugs"],
-  ["game_idea", "Game ideas"],
-  ["correction", "Corrections"],
-  ["idea", "Ideas"],
+  ["correction", "Translation and rules"],
+  ["other", "Other"],
 ];
 const C_STATUS: [string, string][] = [
   ["new", "New"],
@@ -866,7 +858,6 @@ const C_STATUS: [string, string][] = [
   ["done", "Done"],
   ["declined", "Won't do"],
 ];
-const C_MODES = ["Alone", "Online with a friend", "Online with anyone", "On one phone together"];
 const C_LANGS: [string, string][] = [
   ["en", "English"],
   ["es", "Spanish"],
@@ -878,26 +869,24 @@ const C_LANGS: [string, string][] = [
   ["it", "Italian"],
   ["nl", "Dutch"],
   ["sv", "Swedish"],
+  ["ja", "Japanese"],
+  ["ko", "Korean"],
 ];
 
-/** Where in the admin header a section puts its own buttons (Contributions' Export). */
+/** Where in the admin header a section puts its own buttons. */
 const HEAD_ACTIONS = "admin-head-actions";
 
-function ContributionsPanel() {
-  const [kind, setKind] = useState("translation");
+function ReportsPanel() {
+  const [kind, setKind] = useState("");
   const [status, setStatus] = useState("new");
   const [lang, setLang] = useState("");
   const [q, setQ] = useState("");
-  const [rows, setRows] = useState<Contribution[] | null>(null);
+  const [rows, setRows] = useState<Report[] | null>(null);
   const [newBy, setNewBy] = useState<Record<string, number>>({});
-  const [exportText, setExportText] = useState("");
-  const canExport = useCanExport();
   const [notes, setNotes] = useState<Record<number, string>>({});
   const [openNote, setOpenNote] = useState<number | null>(null);
-  const [head, setHead] = useState<HTMLElement | null>(null);
-  useEffect(() => setHead(document.getElementById(HEAD_ACTIONS)), []);
   const load = useCallback(() => {
-    api<{ rows: Contribution[]; newByKind: Record<string, number> }>(`admin/contributions?${new URLSearchParams({ kind, status, lang })}`)
+    api<{ rows: Report[]; newByKind: Record<string, number> }>(`admin/contributions?${new URLSearchParams({ kind, status, lang })}`)
       .then((r) => {
         setRows(r.rows);
         setNewBy(r.newByKind);
@@ -906,35 +895,23 @@ function ContributionsPanel() {
   }, [kind, status, lang]);
   useEffect(load, [load]);
   const patch = (id: number, body: Record<string, unknown>) => void api(`admin/contributions/${id}`, { method: "PATCH", body }).then(load);
-  const showExport = () =>
-    void api<{ fixes: Record<string, Record<string, string>> }>("admin/contributions/export").then((r) => setExportText(JSON.stringify(r.fixes, null, 2)));
   const needle = q.trim().toLowerCase();
-  const shown = (rows ?? []).filter(
-    (r) => !needle || [r.text, r.original, r.current, r.ref, r.page, r.target].some((x) => x && x.toLowerCase().includes(needle)),
-  );
+  const shown = (rows ?? []).filter((r) => !needle || [r.text, r.ref, r.page].some((x) => x && x.toLowerCase().includes(needle)));
   const statusName = (k: string) => C_STATUS.find((x) => x[0] === k)?.[1] ?? k;
+  const newAll = Object.values(newBy).reduce((n, x) => n + x, 0);
 
   return (
     <div className={s.contrib}>
-      {head &&
-        canExport &&
-        kind === "translation" &&
-        createPortal(
-          <button type="button" className={s.btnGhost} onClick={showExport}>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M12 4v12M7 11l5 5 5-5M4 20h16" />
-            </svg>
-            Export approved fixes
-          </button>,
-          head,
-        )}
       <div className={s.tabLine} role="tablist" aria-label="Kind">
-        {C_KINDS.map(([k, label]) => (
-          <button key={k} type="button" role="tab" aria-selected={kind === k} onClick={() => setKind(k)}>
-            {label}
-            {!!newBy[k] && <span className={s.count}>{newBy[k]}</span>}
-          </button>
-        ))}
+        {R_KINDS.map(([k, label]) => {
+          const n = k ? newBy[k] : newAll;
+          return (
+            <button key={k || "all"} type="button" role="tab" aria-selected={kind === k} onClick={() => setKind(k)}>
+              {label}
+              {!!n && <span className={s.count}>{n}</span>}
+            </button>
+          );
+        })}
       </div>
       <div className={s.toolbar}>
         <div className={`${s.pills} ${s.wide}`} role="group" aria-label="Status">
@@ -959,28 +936,13 @@ function ContributionsPanel() {
             </option>
           ))}
         </select>
-        <input type="search" className={s.wide} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search text or game" aria-label="Search contributions" style={{ flex: "0 1 260px" }} />
+        <input type="search" className={s.wide} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search text or game" aria-label="Search reports" style={{ flex: "0 1 260px" }} />
         {rows && (
           <span className={`${s.dim} ${s.wide}`} style={{ marginLeft: "auto", fontSize: 13 }}>
             {shown.length} {status ? statusName(status).toLowerCase() : "in all"} · newest first
           </span>
         )}
       </div>
-      {exportText && (
-        <section className={s.card}>
-          <h3 style={{ marginTop: 0 }}>Approved fixes, not yet on the site</h3>
-          <p className={s.muted}>Put these into the locale files by line id (ui:… is the dictionary, qs:game:n is a How to play card line), then mark each Done.</p>
-          <textarea readOnly value={exportText} rows={Math.min(14, exportText.split("\n").length + 1)} style={{ width: "100%", marginTop: 12, fontFamily: "ui-monospace, monospace" }} aria-label="Approved fixes" />
-          <div className={s.actions}>
-            <button type="button" className={s.btn} onClick={() => void navigator.clipboard?.writeText(exportText)}>
-              Copy
-            </button>
-            <button type="button" className={s.btnGhost} onClick={() => setExportText("")}>
-              Close
-            </button>
-          </div>
-        </section>
-      )}
       {!rows ? (
         <p className={s.muted}>Loading…</p>
       ) : shown.length === 0 ? (
@@ -989,35 +951,14 @@ function ContributionsPanel() {
         shown.map((r) => (
           <article key={r.id} className={`${s.card} ${s.item}`}>
             <div className={s.itemHead}>
-              {(r.target || r.locale) && <span className={s.langTag}>{(r.target || r.locale).toUpperCase()}</span>}
-              <strong>{r.kind === "game_idea" ? r.ref : r.page || C_KINDS.find((k) => k[0] === r.kind)?.[1]}</strong>
-              {r.kind === "translation" && r.ref && <span className={s.mono}>{r.ref}</span>}
-              {r.kind === "translation" && r.vote === "ok" && <span className={s.okTag}>Looks good</span>}
+              {r.locale && <span className={s.langTag}>{r.locale.toUpperCase()}</span>}
+              <strong>{r.ref ? gameName(r.ref) : R_KINDS.find((k) => k[0] === r.kind)?.[1]}</strong>
+              {r.page && <span className={s.mono}>{r.page}</span>}
               <span className={s.dim} style={{ marginLeft: "auto", fontSize: 13 }}>
                 {ago(r.created_at)}
               </span>
             </div>
-            {r.kind === "translation" ? (
-              <div className={s.compare}>
-                <div>
-                  <span>English</span>
-                  <span>{r.original}</span>
-                </div>
-                <div>
-                  <span>Now</span>
-                  <span className={r.vote === "fix" ? s.was : undefined}>{r.current}</span>
-                </div>
-                {r.vote === "fix" && (
-                  <div>
-                    <span>Suggested</span>
-                    <span className={s.fix}>{r.text}</span>
-                  </div>
-                )}
-              </div>
-            ) : (
-              <p className={s.itemText}>{r.text}</p>
-            )}
-            {r.kind === "game_idea" && r.mode !== null && <p className={s.muted}>Would play: {C_MODES[Number(r.mode)] ?? r.mode}</p>}
+            <p className={s.itemText}>{r.text}</p>
             {r.note && openNote !== r.id && <p className={s.note}>Note: {r.note}</p>}
             <div className={s.itemFoot}>
               <span className={s.dim} style={{ fontSize: 13 }}>
@@ -1040,10 +981,10 @@ function ContributionsPanel() {
                 <button
                   type="button"
                   className={s.iconBtn}
-                  aria-label="Delete contribution"
-                  title="Delete contribution"
+                  aria-label="Delete report"
+                  title="Delete report"
                   onClick={() => {
-                    if (window.confirm("Delete this contribution?")) void api(`admin/contributions/${r.id}`, { method: "DELETE" }).then(load);
+                    if (window.confirm("Delete this report?")) void api(`admin/contributions/${r.id}`, { method: "DELETE" }).then(load);
                   }}
                 >
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -1055,8 +996,8 @@ function ContributionsPanel() {
                     <button type="button" className={s.btnGhost} onClick={() => patch(r.id, { status: "declined" })}>
                       Won&apos;t do
                     </button>
-                    <button type="button" className={s.btn} onClick={() => patch(r.id, { approve: true })}>
-                      {r.kind === "translation" && r.vote === "fix" ? "Approve fix" : "Start"}
+                    <button type="button" className={s.btn} onClick={() => patch(r.id, { status: "progress" })}>
+                      Start
                     </button>
                   </>
                 ) : (

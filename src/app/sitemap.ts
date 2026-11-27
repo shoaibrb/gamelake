@@ -8,7 +8,6 @@ import {
 } from "@/lib/guides";
 import { dailyAlternates } from "@/components/DailyHubView";
 import { developersAlternates } from "@/components/DevelopersView";
-import { contributeAlternates } from "@/components/ContributeView";
 import { games } from "@/lib/games";
 import { couplesAlternates } from "@/lib/couples";
 import { christmasAlternates } from "@/lib/christmas";
@@ -116,7 +115,6 @@ function allEntries(): MetadataRoute.Sitemap {
     ...partialEntries(idleAlternates, 0.8),
     ...partialEntries(ioAlternates, 0.8),
     ...entries(developersAlternates, 0.4),
-    ...entries(contributeAlternates, 0.3),
     ...["about", "privacy", "terms"].flatMap((k) => entries(page(k), 0.3)),
     // authors with guides (English pages, src/components/AuthorView.tsx)
     ...creditedAuthors().flatMap((id) => partialEntries({ en: authorPath(id) }, 0.4)),

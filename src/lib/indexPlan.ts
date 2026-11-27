@@ -4,7 +4,7 @@
  * The plan (src/data/indexing/plan.json, written from Search Console data and Shoaib's approval) holds:
  * - `merged`: guides folded into a stronger page of the same game. Permanent: a 301 at the edge (scripts/indexing/redirects.mjs
  *   writes them into out/_redirects and removes the old page), never in the sitemap, hreflang or guide lists.
- * - `noindex`: pages kept for players but never for search: translated About/Privacy/Terms/Developers/Contribute pages ("utility"),
+ * - `noindex`: pages kept for players but never for search: translated About/Privacy/Terms/Developers pages ("utility"),
  *   couples/party/geography guides that aren't about playing a game ("offtopic"). Permanent.
  * - `steps`: pages held back for now, brought back in order: translated guides that had no impressions (batches of ~75), then
  *   the paused languages one at a time. A step is released in Admin › Search indexing; every build reads the released steps from

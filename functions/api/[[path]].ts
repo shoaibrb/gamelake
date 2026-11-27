@@ -17,7 +17,7 @@ import { ANALYTICS_MIGRATIONS, ANALYTICS_SCHEMA, analytics, countryOf, migrateCo
 import { REWARDS, TITLE_ACH, cleanEquip, flairCode } from "../../src/lib/rewards";
 import { BUNDLES, MAX_IMAGE_CHARS, SPONSOR_SCHEMA, cleanDates, cleanHex, cleanLabel, cleanLink, deleteArt, isDay, isGameId, isSponsorId, parseImage, publicSponsors, randomId, readReportToken, readSponsors, reportToken, saveArt, serveArt, sponsorReport, writeSponsors, type Bundle, type Placement, type Sponsor } from "../../server/sponsors";
 import { repoOf } from "../../src/lib/repoUrl";
-import { CONTRIBUTION_KINDS, CONTRIBUTION_SCHEMA, CONTRIBUTION_STATUSES, deviceSummary } from "../../server/contributions";
+import { REPORT_KINDS, REPORT_SCHEMA, REPORT_STATUSES, deviceSummary } from "../../server/contributions";
 import { SOCIAL_MIGRATIONS, SOCIAL_SCHEMA, deleteSocialRows, nextNote, socialRoutes } from "../../server/social";
 import { INSIGHTS_MIGRATIONS, INSIGHTS_SCHEMA, countFiltered, countryInsights, countryList, gameInsights, groups, insights, invitesByGame, people, person, recordVisit, sourceList } from "../../server/insights";
 import { HEALTH_SCHEMA, healthRoutes, readSwitches, recordError } from "../../server/health";
@@ -302,7 +302,7 @@ let ready = false;
  * set-up when it matches. The fingerprint is made from the SQL itself, so adding a table or column changes it
  * and the next copy runs the set-up once: nothing to remember to bump.
  */
-const ALL_SCHEMA = [...SCHEMA, PUSH_SCHEMA, STAFF_SCHEMA, SPONSOR_SCHEMA, ...DEV_SCHEMA, ...CONTRIBUTION_SCHEMA, ...HEALTH_SCHEMA, ...INSIGHTS_SCHEMA, ...SUPPORT_SCHEMA, ...NOTICE_SCHEMA, ...SOCIAL_SCHEMA];
+const ALL_SCHEMA = [...SCHEMA, PUSH_SCHEMA, STAFF_SCHEMA, SPONSOR_SCHEMA, ...DEV_SCHEMA, ...REPORT_SCHEMA, ...HEALTH_SCHEMA, ...INSIGHTS_SCHEMA, ...SUPPORT_SCHEMA, ...NOTICE_SCHEMA, ...SOCIAL_SCHEMA];
 let printMemo: Promise<string> | null = null;
 function schemaPrint() {
   printMemo ??= crypto.subtle
@@ -1043,79 +1043,28 @@ async function handle(ctx: EventContext<Env, string, unknown>, db: D1Database, u
       return json({ ok: true });
     }
 
-    // ---- contribute: translation votes and fixes, bugs, game ideas, corrections ----------
-    if (path === "contributions" && method === "POST") {
-      const b = await body<{
-        kind: string; locale: string; target: string; ref: string; vote: string; text: string; original: string; current: string;
-        game: string; mode: string; email: string; page: string; website: string; elapsed: number;
-      }>(req, 8192);
-      // bots: a filled-in honeypot or a form sent within 2 seconds gets a polite "ok" and is dropped
+    // ---- "Report a problem" on game pages (ReportSheet.tsx): bugs, wrong translations or rules, anything else ----
+    // /contributions is the old address: pages still open from before 27 Nov 2026 send there
+    if ((path === "reports" || path === "contributions") && method === "POST") {
+      const b = await body<{ kind: string; locale: string; text: string; game: string; page: string; website: string; elapsed: number }>(req, 8192);
+      // bots: a filled-in honeypot or a report sent within 2 seconds gets a polite "ok" and is dropped
       if ((typeof b.website === "string" && b.website.trim()) || (typeof b.elapsed === "number" && b.elapsed < 2000)) return json({ ok: true });
       const kind = String(b.kind ?? "");
-      if (!CONTRIBUTION_KINDS.has(kind)) return badField("kind");
+      if (!REPORT_KINDS.has(kind)) return badField("kind");
       const locale = LOCALES.has(String(b.locale)) ? String(b.locale) : "en";
-      let target: string | null = null;
-      let ref: string | null = null;
-      let vote: string | null = null;
-      let text = "";
-      let original: string | null = null;
-      let current: string | null = null;
-      let mode: string | null = null;
-      if (kind === "translation") {
-        target = LOCALES.has(String(b.target)) && b.target !== "en" ? String(b.target) : null;
-        if (!target) return badField("target");
-        ref = typeof b.ref === "string" && /^(ui:[\w.]{1,80}|qs:[\w-]{1,40}:[0-2])$/.test(b.ref) ? b.ref : null;
-        if (!ref) return badField("ref");
-        vote = b.vote === "ok" || b.vote === "fix" ? b.vote : null;
-        if (!vote) return badField("vote");
-        if (vote === "fix") {
-          const t = cleanText(b.text, 2, 600, true);
-          if (!t) return badField("text");
-          text = t;
-        }
-        original = cleanText(b.original, 1, 600, true);
-        current = cleanText(b.current, 1, 600, true);
-      } else {
-        const t = cleanText(b.text, 5, 1200, true);
-        if (!t) return badField("text");
-        text = t;
-        if (kind === "bug" || kind === "game_idea" || kind === "correction") {
-          // the game (an id from the picker or a typed name for an idea), up to 160 characters
-          const g = cleanText(b.game, kind === "game_idea" ? 2 : 1, 160);
-          if (!g) return badField("game");
-          ref = g;
-        }
-        if (kind === "game_idea") mode = ["0", "1", "2", "3"].includes(String(b.mode)) ? String(b.mode) : "0";
-      }
-      const emailRaw = typeof b.email === "string" ? b.email.trim() : "";
-      const email = emailRaw ? cleanEmail(emailRaw) : null;
-      if (emailRaw && !email) return badField("email");
+      const text = cleanText(b.text, 5, 1200, true);
+      if (!text) return badField("text");
+      const game = cleanText(b.game, 1, 160);
+      if (!game) return badField("game");
       const user = await currentUser(db, req);
       if (user?.banned) return json({ ok: true });
       if (!(await allow(db, `contrib:${ip}`, 30, 3600)) || !(await allow(db, "contrib:all", 1500, 86_400))) return fail(429, "slow_down");
       const page = typeof b.page === "string" && b.page.startsWith("/") ? b.page.slice(0, 160) : null;
       await db
-        .prepare(
-          "INSERT INTO contributions (kind, locale, target, ref, vote, text, original, current_text, mode, email, user_id, device, page, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-        )
-        .bind(kind, locale, target, ref, vote, text, original, current, mode, email, user && user.username ? user.id : null, deviceSummary(req.headers.get("user-agent") ?? ""), page, now())
+        .prepare("INSERT INTO contributions (kind, locale, ref, text, user_id, device, page, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)")
+        .bind(kind, locale, game, text, user && user.username ? user.id : null, deviceSummary(req.headers.get("user-agent") ?? ""), page, now())
         .run();
       return json({ ok: true });
-    }
-
-    // The Thank-you wall: signed-in players who switched it on and whose contributions staff marked done.
-    if (path === "contributors" && method === "GET") {
-      const rows = await db
-        .prepare(
-          `SELECT u.name AS name, u.hat AS hat,
-                  (SELECT c.kind FROM contributions c WHERE c.user_id = u.id AND c.status = 'done' GROUP BY c.kind ORDER BY COUNT(*) DESC LIMIT 1) AS role
-           FROM users u
-           WHERE u.wall = 1 AND u.username IS NOT NULL AND u.banned = 0
-             AND EXISTS (SELECT 1 FROM contributions c WHERE c.user_id = u.id AND c.status = 'done')
-           ORDER BY u.name COLLATE NOCASE LIMIT 60`,
-        )
-        .all<{ name: string; hat: string; role: string | null }>();
-      return json({ people: (rows.results ?? []).map((r) => ({ name: r.name, hat: r.hat, role: r.role ?? "idea" })) }, 200, { "cache-control": "public, max-age=300" });
     }
 
     // ---- developers: embed loads per host site ---------------------------------
@@ -1331,9 +1280,9 @@ async function handle(ctx: EventContext<Env, string, unknown>, db: D1Database, u
           .catch(() => {}),
       );
       const row = await db
-        .prepare("SELECT profile, profile_at, wall, age FROM users WHERE id = ?")
+        .prepare("SELECT profile, profile_at, age FROM users WHERE id = ?")
         .bind(user.id)
-        .first<{ profile: string | null; profile_at: number | null; wall: number | null; age: number | null }>();
+        .first<{ profile: string | null; profile_at: number | null; age: number | null }>();
       const [team, support] = await Promise.all([staffFor(db, env.ADMIN_USERNAMES, user), supportOf(db, user.id)]);
       return json(
         {
@@ -1342,7 +1291,6 @@ async function handle(ctx: EventContext<Env, string, unknown>, db: D1Database, u
           user: { ...publicUser(user), age: row?.age === 3 ? 0 : (row?.age ?? 0), ...(row?.age === 3 ? { ageAsk: 1 } : {}), ...(team ? { staff: team.role } : {}) },
           profile: row?.profile ? JSON.parse(row.profile) : null,
           profileAt: row?.profile_at ?? null,
-          wall: !!row?.wall,
           // the person's own Patreon link (null when never linked): ad-free, the Me card and the wall switch read it
           support,
         },
@@ -1378,13 +1326,7 @@ async function handle(ctx: EventContext<Env, string, unknown>, db: D1Database, u
     }
 
     if (path === "me" && method === "PATCH") {
-      const b = await body<{ name: string; wall: boolean }>(req);
-      // the Thank-you wall switch (registered accounts only)
-      if (typeof b.wall === "boolean" && b.name === undefined) {
-        if (!user.username) return fail(403, "needs_account");
-        await db.prepare("UPDATE users SET wall = ? WHERE id = ?").bind(b.wall ? 1 : 0, user.id).run();
-        return json({ ok: true, wall: b.wall });
-      }
+      const b = await body<{ name: string }>(req);
       const name = cleanName(b.name);
       if (!name) return fail(400, "bad_name");
       await db
@@ -2002,20 +1944,20 @@ async function admin(db: D1Database, path: string, method: string, url: URL, req
     await db.prepare("DELETE FROM game_submissions WHERE id = ?").bind(Number(subm[1])).run();
     return json({ ok: true });
   }
-  // ---- contributions: the inbox for the Contribute page and "Report a problem" ----------
+  // ---- Admin › Player reports: what players send with "Report a problem" (rows of the contributions table) ----
   if (path === "contributions" && method === "GET") {
     const kind = url.searchParams.get("kind") ?? "";
     const status = url.searchParams.get("status") ?? "";
     const lang = url.searchParams.get("lang") ?? "";
     const where: string[] = [];
     const args: string[] = [];
-    if (CONTRIBUTION_KINDS.has(kind)) (where.push("c.kind = ?"), args.push(kind));
-    if (CONTRIBUTION_STATUSES.has(status)) (where.push("c.status = ?"), args.push(status));
-    if (LOCALES.has(lang)) (where.push("COALESCE(c.target, c.locale) = ?"), args.push(lang));
+    if (REPORT_KINDS.has(kind)) (where.push("c.kind = ?"), args.push(kind));
+    if (REPORT_STATUSES.has(status)) (where.push("c.status = ?"), args.push(status));
+    if (LOCALES.has(lang)) (where.push("c.locale = ?"), args.push(lang));
     const rows = await db
       .prepare(
-        `SELECT c.id, c.kind, c.status, c.approved, c.locale, c.target, c.ref, c.vote, c.text, c.original, c.current_text AS current, c.mode, c.email,
-                c.device, c.page, c.assignee, c.note, c.created_at, c.user_id, u.name AS user_name, u.username AS username
+        `SELECT c.id, c.kind, c.status, c.locale, c.ref, c.text, c.email, c.device, c.page, c.assignee, c.note, c.created_at, c.user_id,
+                u.name AS user_name, u.username AS username
          FROM contributions c LEFT JOIN users u ON u.id = c.user_id
          ${where.length ? `WHERE ${where.join(" AND ")}` : ""} ORDER BY c.created_at DESC LIMIT 200`,
       )
@@ -2026,30 +1968,16 @@ async function admin(db: D1Database, path: string, method: string, url: URL, req
       .all<{ kind: string; n: number }>();
     return json({ rows: rows.results ?? [], newByKind: Object.fromEntries((counts.results ?? []).map((r) => [r.kind, r.n])) });
   }
-  // approved translation fixes not yet applied, as { es: { "ui:footer.about": "…" } } for the locale files
-  if (path === "contributions/export" && method === "GET") {
-    if (!staff.perms.includes("export")) return fail(403, "no_permission");
-    const rows = await db
-      .prepare("SELECT target, ref, text FROM contributions WHERE kind = 'translation' AND vote = 'fix' AND approved = 1 AND status = 'progress' ORDER BY created_at")
-      .all<{ target: string; ref: string; text: string }>();
-    const out: Record<string, Record<string, string>> = {};
-    for (const r of rows.results ?? []) (out[r.target] ??= {})[r.ref] = r.text;
-    return json({ fixes: out });
-  }
   const contrib = /^contributions\/(\d+)$/.exec(path);
   if (contrib && method === "PATCH") {
-    const b = await body<{ status: string; approve: boolean; assign: boolean; note: string }>(req);
+    const b = await body<{ status: string; assign: boolean; note: string }>(req);
     const id = Number(contrib[1]);
     const sets: string[] = [];
     const args: (string | number | null)[] = [];
     if (b.status !== undefined) {
-      if (!CONTRIBUTION_STATUSES.has(String(b.status))) return fail(400, "bad_status");
+      if (!REPORT_STATUSES.has(String(b.status))) return fail(400, "bad_status");
       sets.push("status = ?");
       args.push(String(b.status));
-    }
-    // approving a translation fix queues it for the export; any other kind just moves to "in progress"
-    if (b.approve === true) {
-      sets.push("approved = 1", "status = 'progress'");
     }
     if (b.assign === true) {
       sets.push("assignee = ?");

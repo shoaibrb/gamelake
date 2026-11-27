@@ -1,15 +1,13 @@
 /**
- * Contributions: what visitors send from the Contribute page and the "Report a problem" button on game pages
- * (translation votes and fixes, bugs, game ideas, corrections, ideas). Staff review them in /admin › Contributions.
- *
- * A translation fix is never applied automatically: staff approve it, it joins an export list, and it is put into
- * the locale files by hand and deployed. `user_id` links a contribution to a signed-in account for the Thank-you wall.
+ * Player reports: what players send with "Report a problem" on game pages (a bug, a wrong translation or rule,
+ * anything else). Staff read them in /admin › Player reports. The table keeps its old name and columns from the
+ * Contribute page (removed 27 Nov 2026), so nothing had to move; `user_id` shows whose report it is.
  */
 
-export const CONTRIBUTION_KINDS = new Set(["translation", "bug", "game_idea", "idea", "correction"]);
-export const CONTRIBUTION_STATUSES = new Set(["new", "progress", "done", "declined"]);
+export const REPORT_KINDS = new Set(["bug", "correction", "other"]);
+export const REPORT_STATUSES = new Set(["new", "progress", "done", "declined"]);
 
-export const CONTRIBUTION_SCHEMA = [
+export const REPORT_SCHEMA = [
   `CREATE TABLE IF NOT EXISTS contributions (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     kind TEXT NOT NULL,

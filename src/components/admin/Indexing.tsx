@@ -252,7 +252,7 @@ export function IndexingPanel() {
           </div>
           <div className={x.kpi}>
             <b>{plan.noindex.utility ?? 0}</b>
-            <span>translated About, Privacy, Terms, Developers and Contribute pages</span>
+            <span>translated About, Privacy, Terms and Developers pages</span>
           </div>
           <div className={x.kpi}>
             <b>{permanent + plan.merged.length}</b>

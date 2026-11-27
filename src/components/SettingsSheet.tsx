@@ -9,7 +9,6 @@ import { rememberAppLanguage, useAppMode } from "@/lib/appMode";
 import { AUDIO_EVENT, isMuted, isMusicOn, setMusic, setMuted } from "@/games/shared/sfx";
 import { type Profile } from "@/games/shared/profile";
 import { NotifySwitch, PrivacySettings } from "./SocialSettings";
-import { WallSwitch } from "./WallSwitch";
 import { SupporterSettings } from "./SupporterSettings";
 import { SavedGames } from "./OfflineLists";
 import { Sheet } from "./Sheet";
@@ -129,7 +128,6 @@ export function SettingsSheet({
             <p className={m.muted}>
               {a.signedInAs} <b>@{user.username}</b>
             </p>
-            <WallSwitch locale={locale} />
             <div className={m.inlineRow}>
               <button type="button" className={m.btnGhost} onClick={() =>
                   void logout()

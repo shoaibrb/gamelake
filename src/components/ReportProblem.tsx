@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 import type { Locale } from "@/lib/i18n";
-import c from "./contribute.module.css";
+import c from "./report.module.css";
 
 /** The event the end card's "Report a problem" link sends; the host below opens the sheet. */
 const REPORT_EVENT = "gl:report";

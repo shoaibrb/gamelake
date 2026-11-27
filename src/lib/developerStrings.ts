@@ -1549,7 +1549,7 @@ const sv: DevelopersStrings = {
 
 export const developersStrings: Record<Locale, DevelopersStrings> = { en, es, pt, tr, fr, de, pl, it, nl, sv, ja, ko };
 
-/** "Made by <name>" on contributed games' pages, and the heading of the About page's game credits. */
+/** "Made by <name>" under a contributed game's title. */
 export const creditStrings: Record<Locale, { madeBy: string }> = {
   en: { madeBy: "Made by" },
   es: { madeBy: "Creado por" },

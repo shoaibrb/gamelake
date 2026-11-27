@@ -909,7 +909,7 @@ Shoaib approved the triage of every sitemap URL against 3 months of Search Conso
   `merged` (360 guides → a stronger page of the SAME game, never an English how-to-play away, never a page with 30+ impressions:
   301s written into out/_redirects by `scripts/indexing/redirects.mjs`, which also deletes their built pages; links in guide text
   go straight to the target; lists, related guides, search and the sitemap leave them out), `noindex` (permanent: translated
-  About/Privacy/Terms/Developers/Contribute = "utility", couples/party/geography guides = "offtopic"), `steps` (held for now:
+  About/Privacy/Terms/Developers = "utility", couples/party/geography guides = "offtopic"), `steps` (held for now:
   g1–g3 = translated guides with no impressions, 75 a batch, most promising first; then ja, ko, nl, sv = the rest of those
   languages' pages; their guides and the games built for those markets stay indexed), `watch` (the milestone rules).
 - `src/lib/indexPlan.ts` applies it: `applyPlan` in seo.ts (noindex,follow + hreflang without held versions) and sitemap.ts.
@@ -949,6 +949,18 @@ nobody named uses the default. Byline labels `reviewedBy`/`translatedBy` in guid
 `editor`, `translator` on the Article, `reviewedBy` on its WebPage (`mainEntityOfPage`). Links show as icons
 (`src/components/ProfileIcons.tsx`: globe, LinkedIn, X, link) on author pages and in the admin; each icon link has an
 aria-label. /admin/guides.json lists each guide's translated languages (`l`).
+## About page, and no Contribute page (27 Nov 2026)
+The About page (`about` in `src/content/legal/<locale>.ts`, 12 languages, rendered by `LegalView.tsx`) says what GameLake is: categories,
+online play, dailies, the 12 languages, fair play and Teach me, playing as a guest or offline, who runs it, and a one-line open-source
+notice (wordfreq CC BY-SA, Stockfish GPL: their licences need it). Counts are `{games}`, `{online}`, `{daily}`, filled by LegalView from
+games.ts and TABLE_GAMES, so they never go stale. No credits there (Shoaib: one "Made by" line under a contributed game is enough), and
+the site uses no art that needs a credit line (Starseed's maps are NASA or built in Blender).
+The Contribute page, its forms, translation review, Thank-you wall and `/contribute-lines/` were removed (3 views in 90 days, no
+submissions); old addresses 301 to each language's home (public/_redirects). What stays is "Report a problem" on game pages
+(`ReportProblem.tsx`, `ReportSheet.tsx`, `EndReportLink`; words in `src/lib/reportStrings.ts`, styles `report.module.css`, sender
+`src/lib/report.ts` → POST `/api/reports`, kinds bug / correction (translation or rule) / other). Reports still go into the D1
+`contributions` table and are read in Admin › Player reports (tab id and permission keep the old name `contributions`).
+
 ## Hard rule: 900 searches a month (Shoaib, 21 Nov 2026)
 No new game, variant page or guide for a language unless its main term has at least **900 monthly searches in that
 language's market** (Ahrefs, checked before any work starts; note the term, volume and KD in the code next to it).
@@ -1395,7 +1407,7 @@ shadow, the last move pink; Unbounded + DM Mono self-hosted (`/fonts/wordtiles.c
 ## Endless Lingle (contributed game, 25 Nov 2026)
 `src/games/lingle/` (id `lingle`, /games/endless-lingle/ in every language; ja エンドレス・リングル, ko 엔드리스 링글). Rebuilt for GameLake from Bastiaan
 Burghardt's endlesslingle.com with his design, structure and mechanics; credited with `credit` in games.ts (one "Made by" line under the
-title, like Poki, and the About page's game credits: Shoaib, 25 Nov 2026: one small mention, not links everywhere). `indexIn: ["en"]`:
+title, like Poki: Shoaib, 25 Nov 2026: one small mention, not links everywhere; the About page has no credits since 27 Nov 2026). `indexIn: ["en"]`:
 the searches for this kind of game use a brand name (Ahrefs in gameTitles.ts `gameSeo.lingle`), and Word Guess's nl title already
 serves the Dutch searchers.
 - `engine.ts` (pure, shared with the table): Word Guess rows one word after another; a word solved early carries its unused guesses
@@ -3266,8 +3278,8 @@ every admin API path maps to one permission (`permFor`) and is checked per reque
 to `permFor`; new portal sections go in `NAV`/`TAB_INFO`/`TAB_PERM` in `AdminPortal.tsx`.
 Export (21 Nov 2026, Shoaib: "keep export data disabled for all"): `export` is a permission, not a section. Owners have it;
 nobody else unless an owner ticks it in Team (no role preset includes it). Without it: no Export report (PDF/CSV, `useReport`),
-no Download case file, no sponsor Download PDF / Copy share link, no Export approved fixes (`useCanExport()` from
-`admin/exportAccess.ts`, provided by AdminPortal), the API refuses `sponsors/report?link=1` and `contributions/export`, and
+no Download case file, no sponsor Download PDF / Copy share link (`useCanExport()` from
+`admin/exportAccess.ts`, provided by AdminPortal), the API refuses `sponsors/report?link=1`, and
 printing the admin is blank (`html[data-noexport]` print rule in globals.css). Any new download/print/share-out button in the
 admin goes behind `useCanExport()` and its API behind the `export` check.
 Admin button on Me (21 Nov 2026): `me` and sign-in return `user.staff` (role) to the person themself; Me shows a shield icon

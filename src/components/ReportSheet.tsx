@@ -2,32 +2,33 @@
 
 import { useSwipeDown } from "@/lib/useSwipeDown";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { contributeStrings } from "@/lib/contributeStrings";
-import { CONTRIBUTE_MAX } from "@/lib/contribute";
-import { getAccount } from "@/lib/account";
+import { reportStrings } from "@/lib/reportStrings";
+import { REPORT_MAX, sendReport } from "@/lib/report";
 import type { Locale } from "@/lib/i18n";
-import { Sent, useSend } from "./ContributeForms";
-import c from "./contribute.module.css";
+import c from "./report.module.css";
 
-/** The four problem kinds: the first two are bugs; wrong translation and wrong rule arrive as corrections. */
-const KIND_FOR = ["bug", "bug", "correction", "correction"] as const;
+/** The five problem kinds: the first two are bugs, wrong translation and wrong rule are corrections, the last is anything else. */
+const KIND_FOR = ["bug", "bug", "correction", "correction", "other"] as const;
+
+type Status = { kind: "idle" } | { kind: "sending" } | { kind: "done" } | { kind: "error"; message: string };
 
 /**
- * The "Report a problem" sheet of a game page. Its own file, loaded when someone opens it (ReportProblem.tsx), so
- * game pages don't carry the contribute forms' words in twelve languages.
+ * The "Report a problem" sheet of a game page: what players send lands in Admin › Player reports. Its own file,
+ * loaded when someone opens it (ReportProblem.tsx).
  */
 export default function ReportSheet({ locale, game, onClose }: { locale: Locale; game: { id: string; name: string }; onClose: () => void }) {
-  const t = contributeStrings[locale].report;
-  const { status, send, reset } = useSend(locale);
+  const t = reportStrings[locale];
+  const [status, setStatus] = useState<Status>({ kind: "idle" });
+  const shownAt = useRef(0);
   const [kind, setKind] = useState(0);
   const box = useRef<HTMLDivElement>(null);
-  const signed = typeof window !== "undefined" && !!getAccount()?.user.claimed;
 
   useSwipeDown(box, onClose);
   // latest onClose without re-running the effect (a parent re-render would steal focus again)
   const closeRef = useRef(onClose);
   closeRef.current = onClose;
   useEffect(() => {
+    shownAt.current = performance.now();
     box.current?.querySelector<HTMLElement>("button, textarea")?.focus();
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && closeRef.current();
     window.addEventListener("keydown", onKey);
@@ -36,13 +37,21 @@ export default function ReportSheet({ locale, game, onClose }: { locale: Locale;
 
   const submit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const text = String(new FormData(e.currentTarget).get("text") ?? "").trim();
-    const label = t.kinds[kind];
-    // the kind of problem leads the text, so staff see it at a glance in every tab
-    void send(
-      { kind: KIND_FOR[kind], game: game.id, text: `${label}: ${text}`.slice(0, CONTRIBUTE_MAX.text) },
-      { game: game.name, text: t.what },
-    );
+    const fd = new FormData(e.currentTarget);
+    const text = String(fd.get("text") ?? "").trim();
+    // the kind of problem leads the text, so staff see it at a glance
+    const body = { kind: KIND_FOR[kind], game: game.id, text: `${t.kinds[kind]}: ${text}`.slice(0, REPORT_MAX), locale, page: location.pathname };
+    setStatus({ kind: "sending" });
+    void sendReport({ ...body, website: String(fd.get("website") ?? ""), elapsed: Math.round(performance.now() - shownAt.current) }).then((r) => {
+      if (r.ok) setStatus({ kind: "done" });
+      else if (r.reason === "slow") setStatus({ kind: "error", message: t.errorSlow });
+      else if (r.reason === "field") setStatus({ kind: "error", message: `${t.errorField} ${r.field === "game" ? game.name : t.what}` });
+      else setStatus({ kind: "error", message: t.errorGeneric });
+    });
+  };
+  const again = () => {
+    shownAt.current = performance.now();
+    setStatus({ kind: "idle" });
   };
 
   return (
@@ -55,7 +64,13 @@ export default function ReportSheet({ locale, game, onClose }: { locale: Locale;
         </div>
         {status.kind === "done" ? (
           <>
-            <Sent locale={locale} onAgain={reset} />
+            <div className={c.sent} role="status">
+              <h3>{t.sent}</h3>
+              <p className={c.muted}>{t.sentBody}</p>
+              <button type="button" className={`${c.btn} ${c.btnGhost}`} onClick={again}>
+                {t.again}
+              </button>
+            </div>
             <button type="button" className={`${c.btn} ${c.btnGhost}`} onClick={onClose}>
               {t.close}
             </button>
@@ -71,14 +86,14 @@ export default function ReportSheet({ locale, game, onClose }: { locale: Locale;
             </div>
             <label className={c.field}>
               {t.what}
-              <textarea name="text" required minLength={5} maxLength={CONTRIBUTE_MAX.text - 40} placeholder={t.whatHelp} />
+              <textarea name="text" required minLength={5} maxLength={REPORT_MAX - 40} placeholder={t.whatHelp} />
             </label>
-            <p className={c.hint}>{signed ? t.noteSigned : t.note}</p>
+            <p className={c.hint}>{t.note}</p>
             <div className={c.hp} aria-hidden="true">
               <input name="website" tabIndex={-1} autoComplete="off" />
             </div>
             <button type="submit" className={`${c.btn} ${c.btnPrimary}`} disabled={status.kind === "sending"}>
-              {status.kind === "sending" ? contributeStrings[locale].form.sending : t.send}
+              {status.kind === "sending" ? t.sending : t.send}
             </button>
             {status.kind === "error" && (
               <p className={c.error} role="alert">
