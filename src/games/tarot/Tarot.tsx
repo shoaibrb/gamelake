@@ -951,7 +951,7 @@ export function Tarot({ locale }: { locale: Locale }) {
       overlay={online && phase === "play" && !end && round.view?.status !== "playing" ? <OnlineOverlay table={table} locale={locale} game="tarot" look={cz.online} /> : undefined}
       teach={phase === "play" && !online && myTurn ? { onClick: useTeach, disabled: !!end } : null}
     >
-      <div {...ctl.rootProps} className={cz.root}>
+      <div {...ctl.rootProps} className={`${cz.root} ${s.frame}`}>
         {fascia}
         {peek.on && <CozyPeek>{startCard(peek.props)}</CozyPeek>}
         <div className={`${cz.body} ${s.rail}`}>

@@ -47,6 +47,17 @@
   color: var(--cream);
 }
 
+/* No box inside the frame (Shoaib, 28 Nov 2026): the fascia is the frame's top strip and the walnut rail runs to the frame's
+   other three edges, rounded like every game on the page, square in full screen (.look.look sets --scene-radius: 0 there). */
+.frame.frame {
+  padding: 0;
+  gap: 0;
+  border-radius: var(--scene-radius, 17px);
+}
+:global(html.gl-full) .frame.frame {
+  padding: 0;
+}
+
 /* ---- the fascia (the game's bar) ---- */
 .fascia {
   position: relative;
