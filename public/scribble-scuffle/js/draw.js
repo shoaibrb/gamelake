@@ -312,7 +312,10 @@ function drawDrawScreen(dt) {
   lines.forEach((l, i) => text(l, W / 2, ty + 34 + i * 24, 22, S.teach ? BLUE : PENCIL, 'center', true));
   const dl = daily(), sub = NET.on ? 'online: everyone draws at the same time' : S.party ? 'party brawl: ' + S.party + ' doodles' : isBossRound() ? 'rival ' + (S.streak + 1) + ' is a BOSS!' : 'rival ' + (S.streak + 1);
   wrap(NET.on ? sub : sub + ' · today: draw ' + dl.text + (dl.done ? ' (done)' : ''), Math.min(W - 30, 640), 18).forEach((l, i) => text(l, W / 2, ty + 40 + (lines.length + i) * 22, 18, dl.done ? PENCIL : BLUE, 'center', true));
-  if (!S.strokes.length) text('draw anywhere...', W / 2, H / 2 + 20, Math.max(32, Math.min(W, H) * 0.07), 'rgba(95,88,78,.5)', 'center', false);
+  if (!S.strokes.length) {
+    text('draw anywhere...', W / 2, H / 2 + 20, Math.max(32, Math.min(W, H) * 0.07), 'rgba(95,88,78,.5)', 'center', false);
+    if (BOOK.stamps.length) text(W < 560 ? 'or pick a fighter from your stampbook ↑' : 'or tap the stampbook up top to send a fighter you drew before', W / 2, H / 2 + 56, W < 560 ? 17 : 20, PENCIL, 'center', true);
+  }
 }
 function drawResult() {
   const r = S.result; if (!r) return;
@@ -533,7 +536,8 @@ function drawBook() {
     return;
   }
   const tot = st.reduce((a, x) => [a[0] + x.w, a[1] + x.l], [0, 0]);
-  wrap(st.length + (st.length === 1 ? ' doodle' : ' doodles') + ' · ' + tot[0] + ' wins · ' + tot[1] + ' losses · tap a stamp to fight with it again', W - 110, 19)
+  const pick = S.prev === 'draw' ? 'tap a stamp to send it into this fight' + (NET.on ? ' · ' + Math.max(0, Math.ceil(S.drawT)) + ' s left' : '') : 'tap a stamp to fight with it again';
+  wrap(st.length + (st.length === 1 ? ' doodle' : ' doodles') + ' · ' + tot[0] + ' wins · ' + tot[1] + ' losses · ' + pick, W - 110, 19)
     .forEach((l, i) => text(l, W / 2, HH + 68 + i * 21, 19, PENCIL, 'center', true));
   const cols = W < 520 ? 3 : W < 900 ? 4 : 6, top = HH + 112, gap = 14;
   const cw = Math.min(150, (W - 24 - gap * (cols - 1)) / cols), ch = cw * 1.22;

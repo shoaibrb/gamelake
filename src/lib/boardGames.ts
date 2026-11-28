@@ -62,6 +62,8 @@ export const scoreGames = [
   "golf",
   "tripeaks",
   "hangman",
+  // Scribble Scuffle: the longest run of ladder wins with your own doodles (rivals beaten in a row)
+  "scribble",
   // Goo Squad: the most of the mat a squad held while you were in it (cells)
   "goosquad",
   // Kite Fight: the longest string you held in a run (metres)

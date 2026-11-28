@@ -61,6 +61,7 @@ export const BOARD_TABS: Record<string, BoardTab[]> = {
   cindercove: [{ id: "stars", label: STARS }],
   huddleup: [{ id: "stars", label: STARS }],
   // Goo Squad: one board, the most of the mat your squad held in a run (no difficulty)
+  scribble: [{ id: "solo", label: { en: "Best win streak", es: "Mejor racha", pt: "Melhor sequência", tr: "En uzun galibiyet serisi", fr: "Meilleure série", de: "Beste Siegesserie", pl: "Najdłuższa seria zwycięstw", it: "Migliore serie", nl: "Langste winstreeks", sv: "Längsta vinstsviten", ja: "最長連勝", ko: "최다 연승" } }],
   goosquad: [{ id: "solo", label: { en: "Biggest turf", es: "Mayor terreno", pt: "Maior território", tr: "En büyük alan", fr: "Plus grand territoire", de: "Größtes Gebiet", pl: "Największy teren", it: "Territorio più grande", nl: "Grootste gebied", sv: "Största området", ja: "最大の陣地", ko: "최대 영역" } }],
   // Kite Fight: one board, the longest string you held in a run
   // Firefly Choir: one board, the biggest choir you led in a run

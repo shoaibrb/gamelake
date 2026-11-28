@@ -138,7 +138,7 @@ export function Scribble({ locale }: { locale: Locale }) {
   useEffect(() => {
     const on = (e: MessageEvent) => {
       if (e.origin !== location.origin || e.source !== frame.current?.contentWindow) return;
-      const d = e.data as { scribble?: string; won?: boolean; data?: unknown; d?: unknown } | null;
+      const d = e.data as { scribble?: string; won?: boolean; streak?: number; data?: unknown; d?: unknown } | null;
       if (!d || typeof d !== "object") return;
       if (d.scribble === "full") ctl.toggleFull();
       else if (d.scribble === "online") {
@@ -162,7 +162,10 @@ export function Scribble({ locale }: { locale: Locale }) {
       }
       else if (d.scribble === "round") {
         const p = loadProfile();
-        recordGame(p, { won: !!d.won, score: d.won ? 200 : 0, difficulty: "scribble-solo", daily: null, practice: true });
+        // a ladder win carries the streak so far: that is the "Best win streak" board; losses and party rounds are XP only
+        const streak = Math.floor(Number(d.streak) || 0);
+        const onBoard = !!d.won && streak > 0 && streak <= 999;
+        recordGame(p, { won: !!d.won, score: onBoard ? streak : 0, board: onBoard ? streak : undefined, difficulty: "scribble-solo", daily: null, practice: !onBoard });
         setProfile({ ...p });
       }
     };

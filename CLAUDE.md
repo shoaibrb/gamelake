@@ -1565,7 +1565,12 @@ folder (the framed copy: FRAMED full screen, the round message and "online play 
   a tick, 3–10 KB/s a seat), `/home/claude/tests/scribble/harness.py` + `party.py` (two frames against the bundled plugin, no
   servers: `npx esbuild tables/src/plugins/scribble.ts --bundle --format=iife --global-name=SSP` into /tmp/sshar),
   `net.py` (wrangler dev 8788 + pages dev 8790: invite, join, draw, fight, both end cards, rematch).
-- Not built yet: boards, translations of the game's own text.
+- Stampbook fighters can be picked from the draw screen too (the header book; offline and online until your drawing is sent; online
+  the 20 s clock keeps running in the book and sends what's on the page at 0): `fightWithStamp` keeps the party, `netReady` sends
+  a picked stamp as it is (`S.reuse`, its own size). Guests opening the stampbook get the "Keep your stampbook" sign-up sheet.
+- Board `scribble-solo` = best win streak on the ladder (the frame posts `streak` with a ladder win; party rounds and losses are
+  practice); online rounds go to the Online board from the table.
+- Not built yet: translations of the game's own text.
 - Tests `/home/claude/tests/scribble/play.py` (out/ on 8791, pc + phone: draw, fight, result, stampbook, full screen), sims in `/home/claude/t5/`.
 
 ## Puddle to Sea (idle clicker in 3D, 26 Nov 2026)

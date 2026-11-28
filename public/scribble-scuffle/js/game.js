@@ -28,16 +28,19 @@ function show(mode) { for (const k in PANELS) $(PANELS[k]).classList.toggle('hid
 function goStart() { S.mode = 'start'; S.party = 0; S.fighters = []; S.props = []; S.peels = []; S.fx = []; if (!S.code) S.code = makeCode(); show('start'); }
 function goLobby() { S.mode = 'lobby'; S.fighters = []; S.fx = []; show('lobby'); }
 function goBook() {
-  if (!['start', 'lobby', 'result'].includes(S.mode) || NET.on) { message(NET.on ? 'open the stampbook after the online game' : 'open the stampbook after the fight'); return; }
+  // the draw screen opens it too: tap a stamp to send that fighter instead of drawing (online, until your drawing is in)
+  const ok = ['start', 'lobby', 'result'].includes(S.mode) && !NET.on || S.mode === 'draw' && !S.cur && !(NET.on && NET.sent);
+  if (!ok) { message(NET.on ? 'open the stampbook while you draw, or after the game' : 'open the stampbook after the fight'); return; }
   S.prev = S.mode; S.mode = 'book'; show('book'); if (window.parent !== window) window.parent.postMessage({ scribble: 'bookOpen' }, location.origin);
 }
 function closeBook() { S.mode = S.prev; show(S.mode); }
 // tap a stamp to send that doodle into a new fight
 function fightWithStamp(id) {
   const st = BOOK.stamps.find(x => x.id === id); if (!st) return;
-  if (S.prev !== 'lobby') S.party = 0;
-  beginDraw();
-  S.strokes = mineStrokes(st.s).map(x => ({ color: x.color, pts: x.pts.map(q => q.slice()) }));
+  const strokes = mineStrokes(st.s).map(x => ({ color: x.color, pts: x.pts.map(q => q.slice()) }));
+  if (S.prev === 'draw') { S.mode = 'draw'; show('draw'); }
+  else { if (S.prev !== 'lobby') S.party = 0; beginDraw(); }
+  S.strokes = strokes; S.cur = null;
   S.reuse = true; S.stampId = id; S.reuseZ = st.z || 1;
   ready(false);
 }
@@ -126,7 +129,8 @@ function endRound(w) {
     } else { S.lostStreak = S.streak; S.streak = 0; }
   }
   S.mode = 'ko';
-  if (window.parent !== window) window.parent.postMessage({ scribble: 'round', won: w === 0 }, location.origin);
+  // the page records it: a ladder win sends the streak so far (the "Best win streak" board); party rounds are practice
+  if (window.parent !== window) window.parent.postMessage({ scribble: 'round', won: w === 0, streak: !S.party && w === 0 ? S.streak : 0 }, location.origin);
 }
 function placeOfYou() {
   const F = S.fighters, n = F.length;
@@ -191,7 +195,7 @@ function frame(t) {
   const m = S.mode;
   if (m === 'start') { drawStart(dt); drawMessage(dt, $('copy').getBoundingClientRect().bottom + 36); }
   else if (m === 'lobby') { drawLobby(); drawMessage(dt, $('lGo').getBoundingClientRect().top - 30); }
-  else if (m === 'book') drawBook();
+  else if (m === 'book') { drawBook(); if (S.prev === 'draw' && NET.on) { S.drawT -= dt; if (S.drawT <= 0) { closeBook(); ready(true); } } }
   else if (m === 'draw') {
     if (S.started) { S.drawT -= dt; if (S.drawT <= 0) { S.drawT = 0; ready(true); } }
     if (S.mode === 'draw') { drawDrawScreen(dt); drawMessage(dt, H * 0.62); }
