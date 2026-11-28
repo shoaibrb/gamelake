@@ -1572,6 +1572,9 @@ folder (the framed copy: FRAMED full screen, the round message and "online play 
   used to keep each stroke's first 120 points, so a long scribbled body lost most of its loops. Strokes are now thinned evenly
   along their whole length (`thinPath`: ≤ `STAMP_PTS` 240 a stroke, ≤ `STAMP_TOTAL` 900 a stamp, first and last points kept);
   `unpackStrokes` takes 240 (base.js is a sim file: the sim was regenerated). Stamps saved before that stay cut.
+- Deleting stamps (28 Nov 2026, Shoaib): a × on each stamp's corner turns the stamp into "delete this stamp?" with delete / keep
+  (`S.bookDel`; any other tap cancels); `deleteStamp` keeps the id in `BOOK.gone` (last 120, sent with the account's copy as
+  `gone`), so `mergeBook` never brings a deleted stamp back from another device or the account.
 - Board `scribble-solo` = best win streak on the ladder (the frame posts `streak` with a ladder win; party rounds and losses are
   practice); online rounds go to the Online board from the table.
 - Words in 12 languages (28 Nov 2026): `js/i18n.js` holds the English (`EN` page lines, `XEN` lines the fight code says,

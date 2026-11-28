@@ -528,7 +528,7 @@ function stampEdge(x, y, w, h) {
   side(x, y, x + w, y); side(x + w, y, x + w, y + h); side(x + w, y + h, x, y + h); side(x, y + h, x, y);
   g.closePath();
 }
-const stampBps = new Map();
+const stampBps = new Map(), DEL = '#b22222';
 function drawBook() {
   g.setTransform(DPR, 0, 0, DPR, 0, 0);
   const st = BOOK.stamps, hits = S.stampHits = [];
@@ -539,9 +539,10 @@ function drawBook() {
   }
   const tot = st.reduce((a, x) => [a[0] + x.w, a[1] + x.l], [0, 0]);
   const pick = S.prev === 'draw' ? (NET.on ? Lx('pickThisNet', { s: Math.max(0, Math.ceil(S.drawT)) }) : Lx('pickThis')) : Lx('pickAgain');
-  wrap(Lx(st.length === 1 ? 'bookStat1' : 'bookStat', { n: st.length, w: tot[0], l: tot[1], p: pick }), W - 110, 19)
-    .forEach((l, i) => text(l, W / 2, HH + 68 + i * 21, 19, PENCIL, 'center', true));
-  const cols = W < 520 ? 3 : W < 900 ? 4 : 6, top = HH + 112, gap = 14;
+  const statL = wrap(Lx(st.length === 1 ? 'bookStat1' : 'bookStat', { n: st.length, w: tot[0], l: tot[1], p: pick }), W - 110, 19);
+  statL.forEach((l, i) => text(l, W / 2, HH + 68 + i * 21, 19, PENCIL, 'center', true));
+  // the stamps start under the last line of that note (longer languages wrap to three lines)
+  const cols = W < 520 ? 3 : W < 900 ? 4 : 6, top = Math.max(HH + 112, HH + 68 + statL.length * 21 + 18), gap = 14;
   const cw = Math.min(150, (W - 24 - gap * (cols - 1)) / cols), ch = cw * 1.22;
   const rows = Math.max(1, Math.floor((H - top - 54) / (ch + gap))), per = rows * cols, pages = Math.ceil(st.length / per);
   S.bookPage = clamp(S.bookPage || 0, 0, pages - 1);
@@ -563,7 +564,29 @@ function drawBook() {
     text('·', x + cw / 2, y + ch - 10, 21, PENCIL, 'center', false);
     text(Lx('lossL', { n: m.l }), x + cw / 2 + 6, y + ch - 10, 21, INK, 'left', false);
     g.restore();
-    hits.push({ x, y, w: cw, h: ch, go: () => fightWithStamp(m.id) });
+    // the × in the corner asks first; the stamp's own tap then answers (delete / keep), it never starts a fight
+    if (S.bookDel === m.id) {
+      g.fillStyle = 'rgba(246,241,228,0.93)'; stampEdge(x, y, cw, ch); g.fill();
+      wrap(Lx('delAsk'), cw - 16, 19).forEach((l, j) => text(l, x + cw / 2, y + ch * 0.3 + j * 21, 19, INK, 'center', false));
+      const bw = cw - 28, bh = Math.min(34, ch * 0.2), bx = x + 14;
+      const btn = (by, label, red, go) => {
+        g.lineWidth = 2; g.strokeStyle = red ? DEL : INK; g.fillStyle = red ? 'rgba(178,34,34,0.12)' : 'rgba(31,26,23,0.05)';
+        g.beginPath(); g.rect(bx, by, bw, bh); g.fill(); g.stroke();
+        text(label, x + cw / 2, by + bh * 0.68, fitSize(label, 18, bw - 8), red ? DEL : INK, 'center', false);
+        hits.push({ x: bx, y: by, w: bw, h: bh, go });
+      };
+      btn(y + ch * 0.52, Lx('delYes'), true, () => { S.bookDel = null; stampBps.delete(m.id); deleteStamp(m.id); SFX.pop(); });
+      btn(y + ch * 0.52 + bh + 8, Lx('delNo'), false, () => { S.bookDel = null; });
+      hits.push({ x, y, w: cw, h: ch, go: () => { S.bookDel = null; } });
+    } else {
+      const r2 = 13, cx = x + cw - 6, cy = y + 6;
+      g.fillStyle = PAPER; g.strokeStyle = PENCIL; g.lineWidth = 1.6;
+      g.beginPath(); g.arc(cx, cy, r2, 0, Math.PI * 2); g.fill(); g.stroke();
+      g.strokeStyle = INK; g.lineWidth = 2; g.lineCap = 'round';
+      g.beginPath(); g.moveTo(cx - 5, cy - 5); g.lineTo(cx + 5, cy + 5); g.moveTo(cx + 5, cy - 5); g.lineTo(cx - 5, cy + 5); g.stroke();
+      hits.push({ x: cx - 20, y: cy - 20, w: 40, h: 40, go: () => { S.bookDel = m.id; } });
+      hits.push({ x, y, w: cw, h: ch, go: () => { if (S.bookDel) { S.bookDel = null; return; } fightWithStamp(m.id); } });
+    }
   });
   if (pages > 1) {
     const y = H - 26;

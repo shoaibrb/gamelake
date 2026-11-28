@@ -1,7 +1,7 @@
 'use strict';
 // Scribble Scuffle: stampbook (every doodle you drew, with its wins and losses), rival ladder and the daily drawing prompt. By Shoaib.
 
-const BOOK_KEY = 'scribble-scuffle-book-v1', MAX_STAMPS = 30;
+const BOOK_KEY = 'scribble-scuffle-book-v1', MAX_STAMPS = 30, GONE_MAX = 120;
 const BOOK = (() => {
   let b = null;
   try { b = JSON.parse(localStorage.getItem(BOOK_KEY) || 'null'); } catch (_) {}
@@ -11,6 +11,8 @@ const BOOK = (() => {
   if (Array.isArray(b.mine)) { for (const m of b.mine) if (ok(m) && b.stamps.length < MAX_STAMPS) b.stamps.push({ id: Math.random().toString(36).slice(2, 10), s: m, w: 0, l: 0 }); delete b.mine; }
   for (const x of b.stamps) { x.w = x.w | 0; x.l = x.l | 0; x.t = +x.t || 0; x.z = clamp(+x.z || 1, 0.45, 1.7); x.id = String(x.id).slice(0, 12); }
   delete b.beaten;
+  // stamps deleted here: their ids stay a while so the account's copy can't bring them back
+  b.gone = Array.isArray(b.gone) ? b.gone.filter(x => typeof x === 'string' && /^[a-z0-9]{1,16}$/.test(x)).slice(-GONE_MAX) : [];
   b.best = b.best | 0; b.dailyDone = typeof b.dailyDone === 'string' ? b.dailyDone : '';
   return b;
 })();
@@ -29,14 +31,19 @@ function packBook() {
     if (n > CLOUD_MAX) break;
     st.push(row);
   }
-  return { v: 1, best: BOOK.best, daily: BOOK.dailyDone, st };
+  return { v: 1, best: BOOK.best, daily: BOOK.dailyDone, st, gone: BOOK.gone };
 }
 // the account's copy and this browser's put together: every stamp from both, wins and losses never go down
 function mergeBook(d) {
   if (d && typeof d === 'object' && d.v === 1 && Array.isArray(d.st)) {
+    // a stamp deleted on either side stays deleted
+    if (Array.isArray(d.gone)) for (const id of d.gone.slice(-GONE_MAX)) if (typeof id === 'string' && /^[a-z0-9]{1,16}$/.test(id) && !BOOK.gone.includes(id)) BOOK.gone.push(id);
+    BOOK.gone = BOOK.gone.slice(-GONE_MAX);
+    BOOK.stamps = BOOK.stamps.filter(x => !BOOK.gone.includes(x.id));
     const have = new Map(BOOK.stamps.map(x => [x.id, x]));
     for (const r of d.st.slice(0, MAX_STAMPS)) {
       if (!Array.isArray(r) || typeof r[0] !== 'string' || !/^[a-z0-9]{1,16}$/.test(r[0])) continue;
+      if (BOOK.gone.includes(r[0])) continue;
       const mine = have.get(r[0]);
       if (mine) { mine.w = Math.max(mine.w, r[2] | 0); mine.l = Math.max(mine.l, r[3] | 0); continue; }
       const s = unpackStrokes(r[5]); if (!s) continue;
@@ -81,6 +88,13 @@ function thinPath(p, step) {
   const last = p[p.length - 1], end = [Math.round(last[0]), Math.round(last[1])], prev = out[out.length - 1];
   if (out.length < 2 || end[0] !== prev[0] || end[1] !== prev[1]) out.push(end);
   return out;
+}
+function deleteStamp(id) {
+  const n = BOOK.stamps.length;
+  BOOK.stamps = BOOK.stamps.filter(x => x.id !== id);
+  if (BOOK.stamps.length === n) return;
+  BOOK.gone.push(id); BOOK.gone = BOOK.gone.slice(-GONE_MAX);
+  saveBook();
 }
 function scoreStamp(id, won) {
   const st = BOOK.stamps.find(x => x.id === id); if (!st) return;

@@ -33,7 +33,7 @@ function goBook() {
   if (!ok) { message(Lx(NET.on ? 'bookWhen' : 'bookAfter')); return; }
   S.prev = S.mode; S.mode = 'book'; show('book'); if (window.parent !== window) window.parent.postMessage({ scribble: 'bookOpen' }, location.origin);
 }
-function closeBook() { S.mode = S.prev; show(S.mode); }
+function closeBook() { S.bookDel = null; S.mode = S.prev; show(S.mode); }
 // tap a stamp to send that doodle into a new fight
 function fightWithStamp(id) {
   const st = BOOK.stamps.find(x => x.id === id); if (!st) return;
@@ -252,6 +252,7 @@ cv.addEventListener('pointerdown', e => {
   SFX.unlock();
   if (S.mode === 'book') {
     for (const r of S.stampHits || []) if (e.clientX >= r.x && e.clientX <= r.x + r.w && e.clientY >= r.y && e.clientY <= r.y + r.h) { r.go(); return; }
+    S.bookDel = null;
     return;
   }
   if (S.mode === 'fight' && S.scrib > 0 && !S.scribCur) {

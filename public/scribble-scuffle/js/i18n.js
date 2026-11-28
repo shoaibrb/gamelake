@@ -65,6 +65,7 @@ const EN = {
   pickThis: 'tap a stamp to send it into this fight', pickThisNet: 'tap a stamp to send it into this fight · {s} s left',
   pickAgain: 'tap a stamp to fight with it again', winL: '{n}W', lossL: '{n}L', pageOf: 'page {a} of {b}', prevPage: '‹ back', nextPage: 'more ›',
   bookWhen: 'open the stampbook while you draw, or after the game', bookAfter: 'open the stampbook after the fight',
+  delAsk: 'delete this stamp?', delYes: 'delete', delNo: 'keep',
   // fight lines built from parts (kept here so a language can reorder them)
   comes: 'here comes a {k}!', propPop: '{k}!', outYou: 'you\'re out! {n} doodles left', outX: '{x} is out! {n} doodles left', snack: 'snack! +{n}',
 };
