@@ -48,7 +48,7 @@ const en: LegalSet = {
       {
         heading: "Who runs GameLake",
         body: [
-          "GameLake is run by [Escenders](https://escenders.com). Ideas, bugs or questions: hello@gamelake.com.",
+          "GameLake is independent and makes its own games. Ideas, bugs or questions: hello@gamelake.com.",
         ],
       },
       {
@@ -62,7 +62,7 @@ const en: LegalSet = {
   privacy: {
     title: "Privacy Policy",
     description: "What GameLake stores on your device and our servers, why, how long we keep it, your choices and rights, and how to delete it.",
-    updated: "2026-11-25",
+    updated: "2026-11-29",
     sections: [
       {
         heading: "The short version",
@@ -72,7 +72,7 @@ const en: LegalSet = {
       },
       {
         heading: "Who runs GameLake",
-        body: ["GameLake (gamelake.com) is operated by [Escenders](https://escenders.com), which is responsible for the data described here. Contact: hello@gamelake.com."],
+        body: ["GameLake (gamelake.com) is responsible for the data described here. Contact: hello@gamelake.com."],
       },
       {
         heading: "What is stored on your device",

@@ -265,9 +265,6 @@ export function SiteShell({
               <Link href={localePath(locale, "privacy/")}>{t.footer.privacy}</Link>
               <CookieSettingsLink locale={locale} />
               <Link href={localePath(locale, "terms/")}>{t.footer.terms}</Link>
-              <a href="https://escenders.com" rel="noopener">
-                {t.footer.operated}
-              </a>
             </nav>
           </div>
         </div>

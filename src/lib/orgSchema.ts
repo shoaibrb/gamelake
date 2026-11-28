@@ -46,7 +46,6 @@ export const orgNode = {
     "GameLake (gamelake.com, launched November 2026) designs and programs its own games. It is not connected to gamelake.net or to earlier websites that used the gamelake.com address.",
   knowsLanguage: LANGS,
   founder: { "@type": "Person", "@id": `${siteUrl}/authors/shoaib-anjum/#person`, name: "Shoaib Anjum", url: `${siteUrl}/authors/shoaib-anjum/` },
-  parentOrganization: { "@type": "Organization", name: "Escenders", url: "https://escenders.com" },
   email: "hello@gamelake.com",
   contactPoint: { "@type": "ContactPoint", contactType: "customer support", email: "hello@gamelake.com", availableLanguage: LANGS },
   sameAs: ORG_SAME_AS,

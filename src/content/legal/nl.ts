@@ -48,7 +48,7 @@ const nl: LegalSet = {
       {
         heading: "Wie GameLake runt",
         body: [
-          "GameLake wordt gerund door [Escenders](https://escenders.com). Ideeën, bugs of vragen: hello@gamelake.com.",
+          "GameLake is onafhankelijk en maakt zijn eigen spellen. Ideeën, bugs of vragen: hello@gamelake.com.",
         ],
       },
       {
@@ -62,7 +62,7 @@ const nl: LegalSet = {
   privacy: {
     title: "Privacybeleid",
     description: "Wat GameLake opslaat op je apparaat en onze servers, waarom, hoe lang we het bewaren, je keuzes en rechten, en hoe je alles verwijdert.",
-    updated: "2026-11-25",
+    updated: "2026-11-29",
     sections: [
       {
         heading: "De korte versie",
@@ -72,7 +72,7 @@ const nl: LegalSet = {
       },
       {
         heading: "Wie er achter GameLake zit",
-        body: ["GameLake (gamelake.com) wordt beheerd door [Escenders](https://escenders.com), die verantwoordelijk is voor de gegevens die hier worden beschreven. Contact: hello@gamelake.com."],
+        body: ["GameLake (gamelake.com) is verantwoordelijk voor de gegevens die hier worden beschreven. Contact: hello@gamelake.com."],
       },
       {
         heading: "Wat er op je apparaat wordt opgeslagen",

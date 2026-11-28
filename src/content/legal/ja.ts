@@ -48,7 +48,7 @@ const ja: LegalSet = {
       {
         heading: "運営について",
         body: [
-          "GameLakeは[Escenders](https://escenders.com)が運営しています。アイデア、不具合、質問はhello@gamelake.comまで。",
+          "GameLakeは独立したサイトで、ゲームはすべて自分たちで作っています。アイデア、不具合、質問はhello@gamelake.comまで。",
         ],
       },
       {
@@ -62,7 +62,7 @@ const ja: LegalSet = {
   privacy: {
     title: "プライバシーポリシー",
     description: "GameLakeがお使いの端末とサーバーに保存する情報、その目的と保存期間、選択できることや権利、削除の方法をご案内します。",
-    updated: "2026-11-25",
+    updated: "2026-11-29",
     sections: [
       {
         heading: "かんたんにまとめると",
@@ -72,7 +72,7 @@ const ja: LegalSet = {
       },
       {
         heading: "GameLakeの運営者",
-        body: ["GameLake（gamelake.com）は[Escenders](https://escenders.com)が運営しており、ここに記載したデータの管理責任を負います。お問い合わせ：hello@gamelake.com"],
+        body: ["ここに記載したデータの管理責任はGameLake（gamelake.com）が負います。お問い合わせ：hello@gamelake.com"],
       },
       {
         heading: "お使いの端末に保存される情報",

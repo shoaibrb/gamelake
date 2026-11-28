@@ -16,7 +16,9 @@ names from Ahrefs KR (plan + table in the project doc gamelake-korean-plan), Kor
 (extract.mjs finds locale objects missing nl/sv, translate.py writes them with the API, apply.mjs splices them; run it again after other
 chats add strings). Articles: Dutch and Swedish get ONLY the guides people search for in those markets (Shoaib, 16 Nov: games site, not a
 blog; list and Ahrefs volumes in `scripts/locales/pipeline/gen_articles.py`); every game, its page guide and the UI are fully translated.
-Site operator (legal pages): Escenders (escenders.com). Contact: hello@gamelake.com.
+Site operator: GameLake itself (Shoaib, 29 Nov 2026: Escenders, his content/AI agency, removed from the footer, About, Privacy,
+mail template and schema so GameLake isn't tied to it). His Single Member Company (SECP) registration for GameLake is due early
+Dec 2026: then put its registered name on the Privacy/Terms pages (12 languages) and as `legalName` in orgSchema.ts. Contact: hello@gamelake.com.
 
 **Content rule (Shoaib, 9 Nov 2026): GameLake does not use Israel's name, flag or anything related anywhere (games, data,
 guides, words, pictures), and does not target that audience (no Hebrew locale, no marketing there).** On maps and outlines that
@@ -976,7 +978,7 @@ Shoaib approved the triage of every sitemap URL against 3 months of Search Conso
 Perplexity described GameLake as "made with AI on Gamelake" with single-digit play counts, mixing it up with other "GameLake"
 sites (gamelake.net, the old flash portal once at gamelake.com). `src/lib/orgSchema.ts` is now the ONE place that says who
 GameLake is: `orgNode` (`@id` https://gamelake.com/#org, slogan, founding date, `disambiguatingDescription`, all 12 languages,
-founder = the author page's `#person`, Escenders as parent, contact) and `orgGraph()` (Organization + WebSite + WebPage), printed
+founder = the author page's `#person`, contact; no parent company) and `orgGraph()` (Organization + WebSite + WebPage), printed
 on every language's home page and on the About page. Every other page's `publisher` is `orgRef` (same `@id`), so they all point
 at one entity. Never write a second Organization object for GameLake by hand: import from orgSchema.ts.
 **Standing task: when GameLake gets a new official profile or a better listing, add its exact URL to `ORG_SAME_AS`** (only pages

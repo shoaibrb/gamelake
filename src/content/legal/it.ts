@@ -48,7 +48,7 @@ const it: LegalSet = {
       {
         heading: "Chi gestisce GameLake",
         body: [
-          "GameLake è gestito da [Escenders](https://escenders.com). Idee, bug o domande: hello@gamelake.com.",
+          "GameLake è indipendente e crea i propri giochi. Idee, bug o domande: hello@gamelake.com.",
         ],
       },
       {
@@ -62,7 +62,7 @@ const it: LegalSet = {
   privacy: {
     title: "Informativa sulla privacy",
     description: "Cosa conserva GameLake sul tuo dispositivo e sui nostri server, perché e per quanto tempo, le tue scelte e i tuoi diritti, e come cancellarlo.",
-    updated: "2026-11-25",
+    updated: "2026-11-29",
     sections: [
       {
         heading: "In breve",
@@ -72,7 +72,7 @@ const it: LegalSet = {
       },
       {
         heading: "Chi gestisce GameLake",
-        body: ["GameLake (gamelake.com) è gestito da [Escenders](https://escenders.com), responsabile dei dati descritti qui. Contatto: hello@gamelake.com."],
+        body: ["GameLake (gamelake.com) è responsabile dei dati descritti qui. Contatto: hello@gamelake.com."],
       },
       {
         heading: "Cosa viene salvato sul tuo dispositivo",

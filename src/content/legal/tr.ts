@@ -48,7 +48,7 @@ const tr: LegalSet = {
       {
         heading: "GameLake'i kim işletiyor?",
         body: [
-          "GameLake'i [Escenders](https://escenders.com) işletir. Fikir, hata ya da soru: hello@gamelake.com.",
+          "GameLake bağımsızdır ve kendi oyunlarını yapar. Fikir, hata ya da soru: hello@gamelake.com.",
         ],
       },
       {
@@ -62,7 +62,7 @@ const tr: LegalSet = {
   privacy: {
     title: "Gizlilik Politikası",
     description: "GameLake cihazınızda ve sunucularında neleri, neden ve ne kadar süre saklar; seçimleriniz, haklarınız ve bunları nasıl silebileceğiniz.",
-    updated: "2026-11-25",
+    updated: "2026-11-29",
     sections: [
       {
         heading: "Kısaca",
@@ -72,7 +72,7 @@ const tr: LegalSet = {
       },
       {
         heading: "GameLake'i kim işletiyor",
-        body: ["GameLake (gamelake.com), burada açıklanan verilerden sorumlu olan [Escenders](https://escenders.com) tarafından işletilmektedir. İletişim: hello@gamelake.com."],
+        body: ["Burada açıklanan verilerden GameLake (gamelake.com) sorumludur. İletişim: hello@gamelake.com."],
       },
       {
         heading: "Cihazınızda neler saklanır",

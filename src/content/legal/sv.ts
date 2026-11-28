@@ -48,7 +48,7 @@ const sv: LegalSet = {
       {
         heading: "Vem som driver GameLake",
         body: [
-          "GameLake drivs av [Escenders](https://escenders.com). Idéer, buggar eller frågor: hello@gamelake.com.",
+          "GameLake är oberoende och gör sina egna spel. Idéer, buggar eller frågor: hello@gamelake.com.",
         ],
       },
       {
@@ -62,7 +62,7 @@ const sv: LegalSet = {
   privacy: {
     title: "Integritetspolicy",
     description: "Vad GameLake sparar på din enhet och på våra servrar, varför, hur länge, vilka val och rättigheter du har och hur du raderar det.",
-    updated: "2026-11-25",
+    updated: "2026-11-29",
     sections: [
       {
         heading: "Kort version",
@@ -72,7 +72,7 @@ const sv: LegalSet = {
       },
       {
         heading: "Vem driver GameLake",
-        body: ["GameLake (gamelake.com) drivs av [Escenders](https://escenders.com), som ansvarar för de uppgifter som beskrivs här. Kontakt: hello@gamelake.com."],
+        body: ["GameLake (gamelake.com) ansvarar för de uppgifter som beskrivs här. Kontakt: hello@gamelake.com."],
       },
       {
         heading: "Vad som sparas på din enhet",
