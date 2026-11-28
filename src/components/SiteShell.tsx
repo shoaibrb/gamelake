@@ -29,12 +29,12 @@ import { AchievementToast } from "./AchievementToast";
 import { ConsentBanner, CookieSettingsLink } from "./ConsentBanner";
 import { dailyHubPath } from "@/lib/dailyRoute";
 import { developersPath } from "@/lib/developerStrings";
-import { games, type Game } from "@/lib/games";
-import { gamesSegment } from "@/lib/gameRoute";
 import { type Category } from "@/lib/gameCovers";
 import { HeaderMenu } from "./HeaderMenu";
 import { CouplesHeart } from "./CouplesHeart";
 import { LangFlag } from "./LangFlag";
+import { KindBadge, KIND_ACCENT, KIND_TINT } from "./home/KindIcon";
+import { footerWords } from "@/lib/footerWords";
 import { couplesPath, couplesWords } from "@/lib/couples";
 import { christmasPath, christmasSeason, christmasWords } from "@/lib/christmas";
 import { valentinePath, valentineWords } from "@/lib/valentine";
@@ -101,22 +101,8 @@ const APP_BROWSER_PATHS = locales.flatMap((l) => [
   localePath(l, "terms/"),
 ]);
 
-/** Category links (header Games menu and footer), in this order; each has its own page. */
-const FOOTER_CATEGORIES: Category[] = ["board", "cards", "puzzle", "word", "arcade", "io", "idle"];
-/** Well-known games for the footer's "Popular" line. */
-const POPULAR_IDS = [
-  "chess",
-  "solitaire",
-  "sudoku",
-  "hearts",
-  "mahjong",
-  "backgammon",
-  "wordguess",
-  "spades",
-  "crossword",
-  "dotsandboxes",
-];
-const popular: Game[] = POPULAR_IDS.flatMap((id) => games.filter((g) => g.id === id));
+/** The footer's kinds of game, in the home page's order; couples links its hub. */
+const FOOTER_KINDS: Category[] = ["arcade", "io", "idle", "puzzle", "word", "cards", "board", "couples"];
 
 export function SiteShell({
   locale,
@@ -200,40 +186,73 @@ export function SiteShell({
       {children}
       <footer className={`${s.footer} ${look ? `${ev.ftr} ${ev[look]}` : ""}`} data-app-hide data-build={process.env.NEXT_PUBLIC_BUILD}>
         <div className={s.footerInner}>
-          <div className={s.footerTop}>
+          <div className={s.footTop}>
             <Link href={localePath(locale)} className={s.footerLogo} aria-label={landmarks[locale].home}>
               <span className={s.footerWordmark}>gamelake</span>
             </Link>
-            <nav className={s.footerRow} aria-label={t.search.games}>
-              {FOOTER_CATEGORIES.map((cat) => (
-                <Link key={cat} href={categoryPath(locale, cat)}>
-                  {t.footer.cats[cat]}
-                </Link>
-              ))}
+            <span className={s.footTag}>{t.tagline}</span>
+            <span className={s.footSocial}>
+              <a href="https://www.instagram.com/gamelake_/" rel="noopener me" aria-label="Instagram">
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" /></svg>
+              </a>
+              <a href="https://www.pinterest.com/gamelake_/" rel="noopener me" aria-label="Pinterest">
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9" /><path d="M10.5 20.5l1.6-7.2M12.1 13.3c-.6-1.7.2-4 2.2-4 2.6 0 2.8 4.5.2 5.6-1 .4-1.8-.2-2.1-.9" /></svg>
+              </a>
+            </span>
+          </div>
+          {/* the kinds of game as tiles (29 Nov 2026, Shoaib approved the footer canvas); 9+ split into two even rows */}
+          <nav className={s.footKinds} aria-label={t.search.games} style={{ ["--n" as string]: FOOTER_KINDS.length > 8 ? Math.ceil(FOOTER_KINDS.length / 2) : FOOTER_KINDS.length }}>
+            {FOOTER_KINDS.map((k) => (
+              <Link key={k} href={k === "couples" ? couplesPath(locale) : categoryPath(locale, k)} className={s.footKind} style={{ ["--k" as string]: KIND_ACCENT[k], ["--kt" as string]: KIND_TINT[k] }}>
+                <KindBadge kind={k} size={32} />
+                <span>{k === "couples" ? couplesWords[locale].nav : t.footer.cats[k]}</span>
+              </Link>
+            ))}
+          </nav>
+          <div className={s.footCols}>
+            <nav aria-labelledby="ft-ways">
+              <h2 id="ft-ways" className={s.footHead}>{footerWords[locale].ways}</h2>
               <Link href={dailyHubPath(locale)}>{t.nav.daily}</Link>
-              <Link href={couplesPath(locale)}>{couplesWords[locale].nav}</Link>
+              <Link href={friendsPath(locale)}>{friendsWords[locale].nav}</Link>
+              {twoPath(locale) && <Link href={twoPath(locale)!}>{twoWords[locale]!.nav}</Link>}
+              <Link href={parkourPath(locale)}>{parkourWords[locale].nav}</Link>
+              {hasGuides(locale) && <Link href={guidesIndexPath(locale)}>{guideStrings[locale].guides}</Link>}
+            </nav>
+            <nav aria-labelledby="ft-season">
+              <h2 id="ft-season" className={s.footHead}>{footerWords[locale].season}</h2>
               <Link href={christmasPath(locale)}>{christmasWords[locale].nav}</Link>
               <Link href={newYearPath(locale)}>{newYearWords[locale].nav}</Link>
               <Link href={valentinePath(locale)}>{valentineWords[locale].nav}</Link>
-              <Link href={parkourPath(locale)}>{parkourWords[locale].nav}</Link>
-              <Link href={friendsPath(locale)}>{friendsWords[locale].nav}</Link>
-              {twoPath(locale) && <Link href={twoPath(locale)!}>{twoWords[locale]!.nav}</Link>}
-              {hasGuides(locale) && <Link href={guidesIndexPath(locale)}>{guideStrings[locale].guides}</Link>}
+            </nav>
+            <nav aria-labelledby="ft-site">
+              <h2 id="ft-site" className={s.footHead}>GameLake</h2>
+              <Link href={localePath(locale, "about/")}>{t.footer.about}</Link>
+              <Link href={developersPath(locale)}>{t.footer.developers}</Link>
+              <AdvertiseLink />
+              <SupportLink locale={locale} />
+              <a href="mailto:hello@gamelake.com">{t.footer.contact}</a>
+              <Link href={localePath(locale, "privacy/")}>{t.footer.privacy}</Link>
+              <CookieSettingsLink locale={locale} />
+              <Link href={localePath(locale, "terms/")}>{t.footer.terms}</Link>
             </nav>
           </div>
-          {/* languages live in the footer (like Poki), keeping the header free for games; opens upwards */}
-          <div className={s.footerLangRow}>
+          <div className={s.footerBar}>
+            <span>© {new Date().getFullYear()} GameLake</span>
+            <a href="https://escenders.com" rel="noopener">
+              {t.footer.operated}
+            </a>
+            {/* languages: flag + code, a two-column menu (8 a column) that opens upwards */}
             <HeaderMenu
               className={s.footerLang}
               label={`${LANGUAGE_LABEL[locale]}: ${localeNames[locale]}`}
               summary={
                 <>
                   <LangFlag locale={locale} />
-                  <span>{localeNames[locale]}</span>
+                  <span>{locale.toUpperCase()}</span>
                 </>
               }
             >
-              <nav aria-label={LANGUAGE_LABEL[locale]} className={s.langList}>
+              <nav aria-label={LANGUAGE_LABEL[locale]} className={`${s.langList} ${s.langCols}`}>
                 {locales.map((l) => (
                   <Link
                     key={l}
@@ -249,30 +268,6 @@ export function SiteShell({
                 ))}
               </nav>
             </HeaderMenu>
-          </div>
-          <nav className={s.footerRow} aria-label={t.footer.popular}>
-            <span className={s.footerLabel}>{t.footer.popular}:</span>
-            {popular.map((g) => (
-              <Link key={g.id} href={localePath(locale, `${gamesSegment[locale]}/${g.slug[locale]}/`)}>
-                {g.name[locale]}
-              </Link>
-            ))}
-          </nav>
-          <div className={s.footerBar}>
-            <span>© {new Date().getFullYear()} GameLake</span>
-            <nav className={s.footerRow} aria-label={landmarks[locale].footer}>
-              <Link href={localePath(locale, "about/")}>{t.footer.about}</Link>
-              <Link href={developersPath(locale)}>{t.footer.developers}</Link>
-              <AdvertiseLink />
-              <SupportLink locale={locale} />
-              <a href="mailto:hello@gamelake.com">{t.footer.contact}</a>
-              <Link href={localePath(locale, "privacy/")}>{t.footer.privacy}</Link>
-              <CookieSettingsLink locale={locale} />
-              <Link href={localePath(locale, "terms/")}>{t.footer.terms}</Link>
-              <a href="https://escenders.com" rel="noopener">
-                {t.footer.operated}
-              </a>
-            </nav>
           </div>
         </div>
       </footer>

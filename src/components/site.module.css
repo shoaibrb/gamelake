@@ -1237,10 +1237,6 @@ span.navIcon {
 }
 
 /* Footer */
-.footerLangRow {
-  display: flex;
-  margin: 0 0 var(--space-4);
-}
 .footerLang.menu {
   position: relative;
 }
@@ -1257,8 +1253,8 @@ span.navIcon {
 .footerLang .menuPop {
   top: auto;
   bottom: calc(100% + 8px);
-  left: 0;
-  right: auto;
+  left: auto;
+  right: 0;
   min-width: 220px;
 }
 .footerLang[open] .menuCaret {
@@ -1426,7 +1422,7 @@ span.navIcon {
   text-decoration: none;
 }
 
-/* ---- footer: wordmark + categories, a line of popular games, then the small print ---- */
+/* ---- footer (29 Nov 2026, approved canvas): logo row, the kinds of game as tiles, three columns, then the small print ---- */
 .footerInner {
   max-width: 1360px;
   margin: 0 auto;
@@ -1434,12 +1430,6 @@ span.navIcon {
   gap: 18px;
   font: 500 14px var(--font-sans);
   color: var(--ink-muted);
-}
-.footerTop {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 28px;
 }
 .footerLogo {
   display: inline-flex;
@@ -1478,11 +1468,6 @@ span.navIcon {
   color: var(--ink);
   text-decoration: none;
 }
-.footerLabel {
-  color: var(--ink);
-  font-weight: 600;
-  margin-right: -6px;
-}
 .footerBar {
   padding-top: 14px;
   border-top: 1px solid var(--line);
@@ -1502,11 +1487,6 @@ span.navIcon {
   }
   .footerInner {
     gap: 6px;
-  }
-  .footerTop {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0;
   }
   .footerBar {
     margin-top: 10px;
@@ -1852,5 +1832,153 @@ span.navIcon {
 @media (max-width: 640px) {
   .codeSlot {
     order: 2;
+  }
+}
+
+/* footer parts (29 Nov 2026) */
+.footTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 20px;
+}
+.footTag {
+  font: 600 15px/20px var(--font-sans);
+  color: #a6b5c8;
+}
+.footSocial {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+.footerInner .footSocial a {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+.footerInner .footSocial a:hover {
+  border-color: #3a4d68;
+}
+.footKinds {
+  display: grid;
+  grid-template-columns: repeat(var(--n, 8), minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 6px;
+}
+.footerInner a.footKind {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 52px;
+  padding: 9px 12px 9px 10px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--kt) 0%, var(--surface-raised) 80%);
+  border: 1px solid color-mix(in srgb, var(--k) 38%, var(--surface-raised));
+  color: var(--ink);
+  font: 700 14px/18px var(--font-sans);
+  overflow-wrap: normal;
+}
+.footerInner a.footKind:hover {
+  text-decoration: none;
+  border-color: var(--k);
+}
+.footCols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px 40px;
+  max-width: 1000px;
+  padding: 18px 0 6px;
+}
+.footCols nav {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+.footCols nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  color: #c3cfdd;
+}
+.footHead {
+  margin: 0 0 6px;
+  font: 700 12px/16px var(--font-sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #a6b5c8;
+}
+.footerBar .footerLang {
+  margin-left: auto;
+}
+.langCols {
+  grid-template-rows: repeat(8, auto);
+  grid-auto-flow: column;
+  column-gap: 8px;
+}
+@media (max-width: 1100px) {
+  .footKinds {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .footTag {
+    order: 3;
+    flex-basis: 100%;
+  }
+  .footKinds {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .footKind:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+  .footCols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 16px;
+  }
+  .footCols nav a {
+    min-height: 40px;
+  }
+  .footerLang .menuPop {
+    right: -8px;
+  }
+}
+.footerLang .langCols {
+  grid-auto-columns: minmax(160px, auto);
+}
+.footerLang .langCols .langItem {
+  white-space: nowrap;
+}
+.footCols nav button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #c3cfdd;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+.footCols nav button:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 640px) {
+  .footCols nav button {
+    min-height: 40px;
+  }
+  .footerLang .langCols {
+    grid-auto-columns: minmax(140px, auto);
   }
 }
