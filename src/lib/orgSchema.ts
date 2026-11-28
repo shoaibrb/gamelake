@@ -18,6 +18,12 @@ export const SITE_ID = `${siteUrl}/#site`;
 export const ORG_SAME_AS: string[] = [
   "https://www.instagram.com/gamelake_/",
   "https://www.pinterest.com/gamelake_/",
+  "https://www.producthunt.com/products/gamelake",
+  "https://alternativeto.net/software/gamelake/about/",
+  "https://peerlist.io/soshoaibanjum/project/gamelake",
+  "https://www.indiehackers.com/product/gamelake",
+  "https://www.saashub.com/gamelake",
+  "https://launchbuff.com/products/gamelake-sa5mv8",
 ];
 
 const LANGS = locales.map((l) => hreflang[l]);

@@ -981,8 +981,9 @@ on every language's home page and on the About page. Every other page's `publish
 at one entity. Never write a second Organization object for GameLake by hand: import from orgSchema.ts.
 **Standing task: when GameLake gets a new official profile or a better listing, add its exact URL to `ORG_SAME_AS`** (only pages
 that are GameLake's own and link back to gamelake.com; check the address first, a wrong one does more harm than none).
-Live now: Instagram and Pinterest @gamelake_. Still to confirm and add: AlternativeTo, Product Hunt, Peerlist, SaaSHub, Uneed,
-LaunchBuff and itch.io listings; later Wikidata, Crunchbase, LinkedIn page, YouTube/TikTok/X if made. After a change: Google's
+Live now (29 Nov 2026, URLs from Shoaib): Instagram and Pinterest @gamelake_, Product Hunt, AlternativeTo, Peerlist, Indie Hackers,
+SaaSHub, LaunchBuff. Still to add when Shoaib sends the exact URLs: Uneed, Microlaunch, Fazier, IndieDB, Curlie; later Wikidata,
+Crunchbase, a LinkedIn company page, YouTube/TikTok/X if made. Not personal profiles (shoaibanjum.itch.io is Shoaib's, not GameLake's). After a change: Google's
 Rich Results Test on the home page, then ask Search Console to recrawl it.
 
 ## Authors (27 Nov 2026)
