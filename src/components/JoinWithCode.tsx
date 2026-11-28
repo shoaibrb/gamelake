@@ -120,7 +120,7 @@ const T: Record<Locale, { title: string; body: string; label: string; join: stri
  * "Got a code?" on the home page: someone who was told a table code (not sent the link) types it here
  * and goes through /t/<code>, which opens the right game in the table's language.
  */
-export function JoinWithCode({ locale }: { locale: Locale }) {
+export function JoinWithCode({ locale, stacked }: { locale: Locale; /** the stacked ticket at any width (the header pop-up) */ stacked?: boolean }) {
   const t = T[locale];
   const [online, setOnline] = useState(false);
   const [typed, setTyped] = useState("");
@@ -164,7 +164,7 @@ export function JoinWithCode({ locale }: { locale: Locale }) {
 
   const code = cleanCode(typed).slice(0, 6);
   return (
-    <section className={s.box} aria-labelledby="join-code-title">
+    <section className={`${s.box} ${stacked ? s.stacked : ""}`} aria-labelledby="join-code-title">
       <div className={s.stub}>
         <svg className={s.icon} width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v8a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2z" />

@@ -1849,3 +1849,25 @@ span.navIcon {
 :global(html[data-fr]) .frBadge { display: block; }
 .tab:has(.frBadge) { position: relative; }
 .navItem .frBadge { top: 2px; left: 14px; }
+
+/* Home (29 Nov 2026): the cover wall uses the screen's width, like Poki */
+.mainHome {
+  max-width: 1720px;
+}
+/* the season cards sit straight in the wall's column (hidden ones add no gap) */
+.homeSeasons {
+  display: contents;
+}
+.homeSeasons .homeSeason {
+  margin: 0;
+}
+
+/* "Have a code?" (HeaderCode): beside the search on computers, beside the logo on phones */
+.codeSlot {
+  margin-left: auto;
+}
+@media (max-width: 640px) {
+  .codeSlot {
+    order: 2;
+  }
+}

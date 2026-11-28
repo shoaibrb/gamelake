@@ -1,113 +1,122 @@
 import { categoryNames, games } from "@/lib/games";
 import { coverAlt, coverUrl, type Category } from "@/lib/gameCovers";
-import { gamesSegment } from "@/lib/gameRoute";
+import { gameHref } from "@/lib/gameRoute";
 import { LOCAL_PLAY } from "@/lib/localPlay";
 import { getDictionary, locales, localePath, type Locale } from "@/lib/i18n";
-import { GameCard } from "./GameCard";
 import { InstallCard } from "./Pwa";
 import { PageTracker } from "./PageTracker";
 import { siteUrl } from "@/lib/seo";
 import { hreflang } from "@/lib/i18n";
 import { SiteShell } from "./SiteShell";
-import { JoinWithCode } from "./JoinWithCode";
-import { CategoryIcon, catColors } from "./CategoryIcon";
-import { CouplesHeart } from "./CouplesHeart";
-import { couplesWords } from "@/lib/couples";
-import { HomeBrowser, type BrowseItem } from "./HomeBrowser";
-import { homeStrings } from "@/lib/homeStrings";
+import { couplesPath, couplesWords } from "@/lib/couples";
+import { HomeWall, type WallGame, type WallKind } from "./home/HomeWall";
 import { homeIntro } from "@/lib/homeIntro";
-import { GENRES } from "@/lib/categories";
+import { wallStrings } from "@/lib/wallStrings";
+import { categoryPath, GENRES } from "@/lib/categories";
 import { TABLE_GAMES } from "@/games/shared/tableProtocol";
-import { togetherStrings } from "@/lib/togetherStrings";
 import { OCCASIONS } from "@/lib/occasions";
-import { variantById } from "@/lib/variants";
-import { HomeSpotlight, type SpotGame } from "./HomeSpotlight";
-import { pickSpot, TWO_PLUS } from "@/lib/homeSpotlight";
-import { soloGame } from "@/lib/homeSettings";
-import { popularIds } from "@/lib/popular";
+import { variantById, variantCoverUrl, variantHref } from "@/lib/variants";
+import { TWO_PLUS } from "@/lib/homeSpotlight";
+import { byPopularity, playsOf, popularIds } from "@/lib/popular";
+import { newGameIds } from "@/lib/newGames";
+import previews from "@/data/previews.json";
 import { christmasPath, christmasSeason, christmasWords } from "@/lib/christmas";
 import { newYearPath, newYearWords } from "@/lib/newyear";
 import { IntentLink } from "./IntentLink";
 import s from "./site.module.css";
 
-/** Games with a same-device mode (two or more people on one screen). */
+/** the kinds of game in the order their rows show when there is no play data (io and idle first: few games, easily missed) */
+const KIND_ORDER: Category[] = ["io", "arcade", "idle", "puzzle", "cards", "word", "board", "couples"];
+const CLIPS = new Set<string>((previews as { ids: string[] }).ids);
+const WALL_SIZE = 60;
+/** where the wall's 2 × 2 covers sit (they move the rest along: grid-auto-flow dense fills the gaps) */
+const BIG_AT = new Set([0, 7, 16, 27]);
 
 export function HomeView({ locale }: { locale: Locale }) {
   const t = getDictionary(locale);
-  const alternates = Object.fromEntries(
-    locales.map((l) => [l, localePath(l)]),
-  ) as Record<Locale, string>;
-  const cats: Category[] = ["puzzle", "word", "cards", "board", "arcade", "io", "idle"];
-  // who can play each game: online tables seat up to `seats.max`; games with a same-device mode take turns on one screen
+  const w = wallStrings[locale];
+  const alternates = Object.fromEntries(locales.map((l) => [l, localePath(l)])) as Record<Locale, string>;
   const tables = TABLE_GAMES as Record<string, { seats: { max: number } }>;
   const occIds = OCCASIONS.map((o) => ({ id: o.id, ids: new Set(o.ids()) }));
   const occOf = (id: string) => occIds.filter((o) => o.ids.has(id)).map((o) => o.id);
   // seasonal games: in filtered views only under their occasion (picking Word games shouldn't show a Christmas quiz)
   const SEASONAL = new Set(["xmasquiz"]);
-  // "2" when only two can play (not "2–2"), "2–8" when two to eight can; the full words show on hover and to screen readers
-  const seatText = (min: number, max: number) => (max > 1 ? (min === max ? `${min}` : `${min}–${max}`) : undefined);
-  const seatWords = (min: number, max: number) => (max > 1 ? togetherStrings[locale].players(min, max) : undefined);
-  const items: BrowseItem[] = games.map((g) => {
+  const kindName = (c: Category) => (c === "couples" ? couplesWords[locale].nav : c === "board" ? t.nav.board : categoryNames[c][locale]);
+  const hot = new Set(popularIds.slice(0, 8));
+  const now = Date.now();
+  // the New tag goes on the ten newest games only (more and it stops meaning anything)
+  const freshTag = new Set(newGameIds(now).slice(0, 10));
+  const list: WallGame[] = games.map((g) => {
     const online = !!tables[g.id];
     const local = g.category === "couples" || LOCAL_PLAY.has(g.id);
     const max = Math.max(online ? tables[g.id].seats.max : 1, local ? 2 : 1);
     const min = g.category === "couples" || TWO_PLUS.has(g.id) ? 2 : 1;
-    const genre = GENRES.find((x) => x.games.includes(g.id))?.id ?? null;
+    const plays = playsOf(g.id);
     return {
       id: g.id,
-      cat: g.category,
-      genre,
+      name: g.name[locale],
+      href: gameHref(locale, g),
+      cover: coverUrl(g.art),
+      alt: coverAlt(locale, g.name[locale]),
+      kind: g.category,
+      kindName: kindName(g.category),
+      genre: GENRES.find((x) => x.games.includes(g.id))?.id ?? null,
       min,
       max,
-      online,
-      local,
+      on: online,
+      lo: local,
       occ: occOf(g.id),
-      season: SEASONAL.has(g.id),
-      card: <GameCard game={g} locale={locale} players={seatText(min, max)} playersLabel={seatWords(min, max)} />,
+      ...(SEASONAL.has(g.id) ? { season: true } : {}),
+      ...(g.playtest ? { playtest: true } : {}),
+      seats: w.seats(min, max),
+      ...(plays ? { plays } : {}),
+      ...(freshTag.has(g.id) ? { fresh: true } : hot.has(g.id) ? { hot: true } : {}),
+      ...(CLIPS.has(g.id) ? { clip: `/previews/${g.id}.mp4` } : {}),
     };
   });
-  // variation pages of an occasion (Christmas Word Search …): only in the grid while that occasion is picked
-  const seen = new Set(items.map((i) => i.id));
+  // variation pages of an occasion (Christmas Word Search …): only listed while that occasion is picked
+  const seen = new Set(list.map((g) => g.id));
   for (const o of occIds) {
     for (const id of o.ids) {
       const v = variantById(id);
-      const parent = v && items.find((i) => i.id === v.parent);
-      const game = v && games.find((g) => g.id === v.parent);
-      if (!v || !parent || !game || seen.has(id)) continue;
+      const parent = v && list.find((g) => g.id === v.parent);
+      if (!v || !parent || seen.has(id)) continue;
       seen.add(id);
-      items.push({ ...parent, id, occ: occOf(id), only: true, card: <GameCard game={game} variant={v} locale={locale} players={seatText(parent.min, parent.max)} playersLabel={seatWords(parent.min, parent.max)} /> });
+      list.push({ ...parent, id, name: v.name[locale], href: variantHref(locale, v), cover: variantCoverUrl(v) ?? parent.cover, alt: coverAlt(locale, v.name[locale]), occ: occOf(id), only: true, fresh: undefined, hot: undefined, clip: undefined });
     }
   }
-  const occasions = OCCASIONS.map((o) => ({ id: o.id, label: `${o.emoji} ${o.name[locale]}`, window: o.windows?.[locale] ?? o.window, hub: o.hub?.(locale), order: o.ids() }));
-  const browseCats = [...cats, "couples" as Category].map((c) => ({
-    id: c,
-    name: c === "couples" ? couplesWords[locale].nav : c === "board" ? t.nav.board : categoryNames[c][locale],
-    color: catColors[c],
-    icon: c === "couples" ? <CouplesHeart size={18} /> : <CategoryIcon category={c} />,
-  }));
-  const genreNames = Object.fromEntries(GENRES.filter((x) => items.some((i) => i.genre === x.id)).map((x) => [x.id, x.name[locale]]));
-  const genreCat = Object.fromEntries(GENRES.map((x) => [x.id, x.category])) as Record<string, Category>;
-  // the spotlight's games, in this page's language: Admin › Home spotlight may pin any game; the automatic pick takes only
-  // the ones one person can start alone (`solo`)
-  const spotInfo: Record<string, SpotGame> = Object.fromEntries(
-    games
-      .map((g) => [
-        g.id,
-        {
-          name: g.name[locale],
-          href: localePath(locale, `${gamesSegment[locale]}/${g.slug[locale]}/`),
-          cover: coverUrl(g.art),
-          alt: coverAlt(locale, g.name[locale]),
-          kind: g.category === "board" ? t.nav.board : categoryNames[g.category][locale],
-          ...(soloGame(g.id) ? {} : { duo: true }),
-        },
-      ]),
-  );
-  const firstSpot = pickSpot(null, null, locale, "", popularIds, soloGame);
+  const main = list.filter((g) => !g.only && !g.season);
+  const ranked = byPopularity(main);
+  // the wall: this week's most played games
+  const order = ranked;
+  let shines = 0;
+  const wall = order.slice(0, WALL_SIZE).map((g, i) => {
+    const big = BIG_AT.has(i);
+    const shine = big || (!!g.fresh && i < 30 && shines < 3 && ++shines > 0);
+    return { id: g.id, ...(big ? { big: true } : {}), ...(shine ? { shine: true } : {}) };
+  });
+  const byKind = (c: Category) => main.filter((g) => g.kind === c);
+  // a row: the most played first, then up to two new games, then the rest by plays
+  const rowIds = (c: Category) => {
+    const r = byPopularity(byKind(c));
+    const fresh = r.slice(1).filter((g) => g.fresh).slice(0, 2);
+    return [...r.slice(0, 1), ...fresh, ...r.filter((g, i) => i > 0 && !fresh.includes(g))].map((g) => g.id);
+  };
+  // rows by plays per game this year (a kind with few games isn't buried under one with many), else KIND_ORDER
+  const perGame = (c: Category) => {
+    const gs = byKind(c);
+    return gs.reduce((n, g) => n + (playsOf(g.id) ?? 0), 0) / Math.max(1, gs.length);
+  };
+  const kindsShown = KIND_ORDER.filter((c) => byKind(c).length);
+  const sorted = [...kindsShown].sort((a, b) => perGame(b) - perGame(a) || KIND_ORDER.indexOf(a) - KIND_ORDER.indexOf(b));
+  const kinds: WallKind[] = kindsShown.map((c) => ({ kind: c, name: kindName(c), count: byKind(c).length, href: c === "couples" ? couplesPath(locale) : categoryPath(locale, c) }));
+  const genres = Object.fromEntries(GENRES.filter((x) => main.some((g) => g.genre === x.id)).map((x) => [x.id, x.name[locale]]));
+  const genreKind = Object.fromEntries(GENRES.map((x) => [x.id, x.category])) as Record<string, Category>;
+  const occasions = OCCASIONS.map((o) => ({ id: o.id, label: `${o.emoji} ${o.name[locale]}`, order: o.ids() }));
 
   return (
     <SiteShell locale={locale} alternates={alternates}>
-      <main className={s.main}>
+      <main className={`${s.main} ${s.mainHome}`}>
         <PageTracker page="home" locale={locale} />
         <script
           type="application/ld+json"
@@ -119,45 +128,39 @@ export function HomeView({ locale }: { locale: Locale }) {
           }}
         />
         <h1 className="sr-only">{homeIntro[locale].h1}</h1>
-        <HomeBrowser
+        <HomeWall
           locale={locale}
-          items={items}
-          cats={browseCats}
-          genres={genreNames}
-          genreCat={genreCat}
+          games={list}
+          wall={wall}
+          newIds={newGameIds(now).filter((id) => seen.has(id))}
+          sections={sorted.map((c) => ({ kind: c, ids: rowIds(c) }))}
+          kinds={kinds}
+          genres={genres}
+          genreKind={genreKind}
           occasions={occasions}
-          allTitle={homeStrings[locale].allGames}
-          top={
-            <div className={s.homeTop}>
-              <JoinWithCode locale={locale} />
-            </div>
-          }
-          spotlight={
-            <>
-              {/* From 1 December the visitor's own date (seasonScript: <html data-xmas>, from 26 Dec data-nye) puts the season's
-                  page first on home; builds after the season leave it out (christmasSeason) */}
-              {christmasSeason() && (
-                <>
-                  <IntentLink href={christmasPath(locale)} className={`${s.homeSeason} ${s.homeXmas}`}>
-                    <span aria-hidden="true">🎄</span>
-                    <span>
-                      <b>{christmasWords[locale].nav}</b>
-                      <small>{christmasWords[locale].description}</small>
-                    </span>
-                    <span aria-hidden="true">→</span>
-                  </IntentLink>
-                  <IntentLink href={newYearPath(locale)} className={`${s.homeSeason} ${s.homeNye}`}>
-                    <span aria-hidden="true">🎆</span>
-                    <span>
-                      <b>{newYearWords[locale].nav}</b>
-                      <small>{newYearWords[locale].description}</small>
-                    </span>
-                    <span aria-hidden="true">→</span>
-                  </IntentLink>
-                </>
-              )}
-              <HomeSpotlight locale={locale} first={firstSpot} info={spotInfo} total={games.length} popular={popularIds} />
-            </>
+          before={
+            // From 1 December the visitor's own date (seasonScript: <html data-xmas>, from 26 Dec data-nye) shows the season's
+            // page above the wall; builds after the season leave it out (christmasSeason)
+            christmasSeason() ? (
+              <div className={s.homeSeasons}>
+                <IntentLink href={christmasPath(locale)} className={`${s.homeSeason} ${s.homeXmas}`}>
+                  <span aria-hidden="true">🎄</span>
+                  <span>
+                    <b>{christmasWords[locale].nav}</b>
+                    <small>{christmasWords[locale].description}</small>
+                  </span>
+                  <span aria-hidden="true">→</span>
+                </IntentLink>
+                <IntentLink href={newYearPath(locale)} className={`${s.homeSeason} ${s.homeNye}`}>
+                  <span aria-hidden="true">🎆</span>
+                  <span>
+                    <b>{newYearWords[locale].nav}</b>
+                    <small>{newYearWords[locale].description}</small>
+                  </span>
+                  <span aria-hidden="true">→</span>
+                </IntentLink>
+              </div>
+            ) : undefined
           }
         />
 

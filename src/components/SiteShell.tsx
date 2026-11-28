@@ -23,6 +23,8 @@ import { NavProgress } from "./NavProgress";
 import { OfflineWatcher } from "./OfflineWatcher";
 import { AppLinks } from "./AppMode";
 import { HeaderSearch } from "./HeaderSearch";
+import { HeaderCode } from "./HeaderCode";
+import { headerCodeWords } from "@/lib/headerCodeWords";
 import { AchievementToast } from "./AchievementToast";
 import { ConsentBanner, CookieSettingsLink } from "./ConsentBanner";
 import { dailyHubPath } from "@/lib/dailyRoute";
@@ -144,6 +146,11 @@ export function SiteShell({
           action={localePath(locale)}
           t={{ label: t.searchLabel, placeholder: t.searchPlaceholder, ...t.search }}
         />
+        {!compact && (
+          <div className={s.codeSlot}>
+            <HeaderCode locale={locale} label={headerCodeWords[locale]} />
+          </div>
+        )}
         <nav className={s.nav} aria-label={landmarks[locale].main}>
           {/* Games menu and Daily went on 16 Nov 2026 (Shoaib): Home's filters browse, the footer links the categories,
               Daily is on Me's Today strip. Each item has the phone tab bar's icon. */}

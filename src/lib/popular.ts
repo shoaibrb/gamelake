@@ -7,6 +7,7 @@
 import data from "@/data/popular.json";
 
 const ids: string[] = Array.isArray(data.ids) ? (data.ids as string[]) : [];
+const PLAYS: Record<string, number> = (data as { plays?: Record<string, number> }).plays ?? {};
 const RANK = new Map(ids.map((id, i) => [id, i]));
 
 /** The ranking itself, most played first (empty without data). */
@@ -27,4 +28,10 @@ export function byPopularity<T extends { id: string }>(list: T[]): T[] {
 export function topPlayed<T extends { id: string }>(list: T[]): T | null {
   const top = byPopularity(list)[0];
   return top && RANK.has(top.id) ? top : null;
+}
+
+/** Plays over the last year at the time of the build, two significant figures (only games with 100+). */
+export function playsOf(id: string): number | undefined {
+  const n = PLAYS[id];
+  return typeof n === "number" && n >= 100 ? n : undefined;
 }

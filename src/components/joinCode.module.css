@@ -81,7 +81,12 @@
   background: var(--surface-sunken);
   border: 1.5px solid #34507a;
   color: #4d6587;
-  font: 800 22px ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font:
+    800 22px ui-monospace,
+    "SF Mono",
+    Menlo,
+    Consolas,
+    monospace;
 }
 .slot[data-full] {
   color: var(--ink);
@@ -183,4 +188,54 @@
     min-height: 46px;
     font-size: 15px;
   }
+}
+/* the header pop-up (HeaderCode): always the stacked ticket */
+.box.stacked {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "stub" "form" "err";
+}
+.stacked .stub {
+  padding: 14px 16px;
+  gap: 12px;
+  background: var(--stub);
+  border-bottom: 2px dashed var(--line);
+}
+.stacked .icon {
+  align-self: center;
+  padding: 0;
+  margin: 0;
+  background: none;
+  border: 0;
+}
+.stacked .title {
+  font-size: 17px;
+}
+.stacked .body {
+  font-size: 13px;
+}
+.stacked .form {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  padding: 14px 16px 16px;
+}
+.stacked .slots,
+.stacked .slotWrap {
+  gap: 6px;
+}
+.stacked .slotWrap {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.stacked .slot {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+  max-width: 52px;
+  height: 46px;
+  font-size: 20px;
+}
+.stacked .button {
+  min-height: 46px;
+  font-size: 15px;
 }

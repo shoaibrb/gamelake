@@ -1,0 +1,2 @@
+Moving covers for the home page: 4 s of real play recorded from GameLake's own games in a browser and cut with ffmpeg,
+360 x 360 H.264, no sound. Add a game: record its clip, put <id>.mp4 here and list the id in src/data/previews.json.
