@@ -31,12 +31,17 @@ const BOTS = [
   { name: 'crab', s: () => [ell(150, 190, 66, 36), lin([102, 170], [74, 120], [60, 96], [84, 92], [74, 120]), lin([198, 170], [226, 120], [240, 96], [216, 92], [226, 120]), lin([102, 210], [78, 258]), lin([124, 222], [112, 262]), lin([176, 222], [188, 262]), lin([198, 210], [222, 258])] },
   { name: 'bunny', s: () => [ell(150, 196, 50, 56), circ(150, 108, 34), lin([136, 76], [124, 22], [142, 30], [146, 76]), lin([156, 76], [168, 22], [184, 34], [164, 78]), lin([126, 248], [118, 264]), lin([174, 248], [182, 264])] },
 ];
-const bpOf = (t, color) => analyze(t.s().map(p => ({ color, pts: jit(p) })));
-// avoid: names not to repeat (an array) or one name
-function botBlueprint(color, avoid) {
+// a doodle's strokes, wobbled a little and rounded to tenths (the online table sends them so every page builds the same doodle)
+function botPick(avoid) {
   const no = [].concat(avoid || []), pool = BOTS.filter(t => !no.includes(t.name));
   const t = pick(pool.length ? pool : BOTS);
-  return { bp: bpOf(t, color), name: t.name };
+  return { name: t.name, pts: t.s().map(p => jit(p).map(q => [Math.round(q[0] * 10) / 10, Math.round(q[1] * 10) / 10])) };
+}
+const bpOf = (pts, color) => analyze(pts.map(p => ({ color, pts: p })));
+// avoid: names not to repeat (an array) or one name
+function botBlueprint(color, avoid) {
+  const o = botPick(avoid);
+  return { bp: bpOf(o.pts, color), name: o.name, pts: o.pts };
 }
 
 /* ---------------- names ---------------- */

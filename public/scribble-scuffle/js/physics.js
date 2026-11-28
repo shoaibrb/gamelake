@@ -303,7 +303,7 @@ function knockOut(f) {
   } else {
     addFx(f.cx, Math.max(90, f.top - 30), 'K.O.!', 64, INK, 80);
     SFX.ko(); S.shake = 14;
-    comment((f.side === 0 ? 'you\'re out! ' : nameOf(f.side) + ' is out! ') + alive.length + ' doodles left', 4);
+    comment(outText(f) + alive.length + ' doodles left', 4);
   }
 }
 // banana peels: a flat scribble on the ground

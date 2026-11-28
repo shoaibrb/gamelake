@@ -20,25 +20,7 @@ function saveBook() {
   if (window.parent !== window) window.parent.postMessage({ scribble: 'book', data: packBook() }, location.origin);
 }
 
-/* ---------------- account copy: packed small (the account keeps at most 48,000 characters) ---------------- */
-// a point is two coordinates of two characters each (0–4095); a stroke is its colour digit and its points; strokes split by '.'
-const B64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_', CLOUD_MAX = 46000;
-const enc2 = v => B64[(v >> 6) & 63] + B64[v & 63];
-const packStrokes = st => st.map(x => x.c + x.p.map(q => enc2(clamp(q[0] | 0, 0, 4095)) + enc2(clamp(q[1] | 0, 0, 4095))).join('')).join('.');
-function unpackStrokes(t) {
-  if (typeof t !== 'string' || t.length > 40000 || !/^[01][A-Za-z0-9_.-]*$/.test(t)) return null;
-  const out = [];
-  for (const part of t.split('.').slice(0, 40)) {
-    if (part.length < 1 || (part.length - 1) % 4 || (part[0] !== '0' && part[0] !== '1')) return null;
-    const p = [];
-    for (let i = 1; i < part.length && p.length < 120; i += 4) {
-      const d = j => B64.indexOf(part[j]);
-      p.push([d(i) * 64 + d(i + 1), d(i + 2) * 64 + d(i + 3)]);
-    }
-    out.push({ c: +part[0], p });
-  }
-  return out.length ? out : null;
-}
+/* ---------------- account copy: packed small (the account keeps at most 48,000 characters; packStrokes in base.js) ---------------- */
 function packBook() {
   const st = []; let n = 0;
   for (const x of BOOK.stamps) {
@@ -88,7 +70,6 @@ function scoreStamp(id, won) {
   if (won) st.w++; else st.l++;
   saveBook();
 }
-const mineStrokes = m => m.map(s => ({ color: COLORS[s.c ? 1 : 0], pts: s.p }));
 
 /* ---------------- daily prompt ---------------- */
 const DAILIES = [

@@ -13,20 +13,14 @@ function makeGrain() {
   x.putImageData(im, 0, 0);
   return screenCtx.createPattern(c, 'repeat');
 }
-const PAPER = '#f6f1e4', INK = '#1f1a17', BLUE = '#1d4ed8', PENCIL = '#5f584e';
-const COLORS = [INK, BLUE];
-const TEAM = [BLUE, INK];   // filled with each fighter's ink at fight start
 const FONT = '"Patrick Hand","Comic Sans MS",cursive';
-const SIZE = 260, LW = 4.6, G = 0.55, ROUND_TIME = 45, PARTY_TIME = 60, DRAW_TIME = 20, THR = 7;
-const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
-const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
-const rnd = (a, b) => a + Math.random() * (b - a);
-const pick = a => a[(Math.random() * a.length) | 0];
-function srand(seed) { let s = seed >>> 0; return () => { s = (s + 0x6D2B79F5) >>> 0; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 
 let W = 0, H = 0, DPR = 1, HH = 58;   // HH: height of the game's own paper header
 let isTouch = matchMedia('(pointer: coarse)').matches;
-const view = { s: 1, w: 1100, h: 900, gy: 790 };
+const view = { s: 1, w: 1100, h: 900, gy: 790, ox: 0, oy: 0 };
+// online fights happen on one page size for everyone (the table runs them), drawn centred on each screen
+const NET_W = 820, NET_H = 900;
+let netWorld = false, ME = 0;   // ME: this page's seat (0 off the table)
 let paperCache = null, groundPts = [], hatchPts = [];
 
 function resize() {
@@ -38,8 +32,8 @@ function resize() {
   layoutWorld();
   const r = srand(11);
   groundPts = []; hatchPts = [];
-  for (let x = -20; x <= view.w + 40; x += 36) groundPts.push([x, view.gy + Math.sin(x * 0.04) * 2 + (r() - 0.5) * 3]);
-  for (let x = -10; x < view.w + 30; x += 22 + r() * 14) hatchPts.push([x, view.gy + 12 + r() * 6, 14 + r() * 16]);
+  for (let x = -20 - view.ox / view.s; x <= view.w + 40 + view.ox / view.s; x += 36) groundPts.push([x, view.gy + Math.sin(x * 0.04) * 2 + (r() - 0.5) * 3]);
+  for (let x = -10 - view.ox / view.s; x < view.w + 30 + view.ox / view.s; x += 22 + r() * 14) hatchPts.push([x, view.gy + 12 + r() * 6, 14 + r() * 16]);
   paperCache = document.createElement('canvas');
   paperCache.width = cv.width; paperCache.height = cv.height;
   const p = paperCache.getContext('2d');
@@ -50,8 +44,13 @@ function resize() {
   drawBarH = 0;
 }
 function layoutWorld() {
+  if (netWorld) {
+    const s = Math.min(W / NET_W, H / NET_H);
+    view.s = s; view.w = NET_W; view.h = NET_H; view.gy = NET_H - 110; view.ox = (W - NET_W * s) / 2; view.oy = Math.max(0, H - NET_H * s);
+    return;
+  }
   const s = Math.min(W / (W < H ? 700 : 1100), H / 900);
-  view.s = s; view.w = W / s; view.h = H / s;
+  view.s = s; view.w = W / s; view.h = H / s; view.ox = 0; view.oy = 0;
   view.gy = view.h - 110;
 }
 let drawBarH = 0;

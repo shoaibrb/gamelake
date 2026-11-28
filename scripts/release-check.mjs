@@ -80,6 +80,8 @@ add("INFO", "Changes", `${files.length} files since ${base.slice(0, 7)}`);
   for (const [cmd, label] of [
     ["npx tsx scripts/games/index.ts --check", "Game name index matches games.ts"],
     ["npx tsx scripts/couples/packnames.ts --check", "Online option names match the games' strings"],
+    // Scribble Scuffle's online table runs the page's own fight code, copied by this script
+    ["node scripts/scribble/sim.mjs --check", "Scribble Scuffle's table fight matches the page's"],
     // game text cut per language (src/lib/localeSlices.ts): which records are safe to cut follows the code that reads them
     ["npx tsx scripts/i18n/analyze.ts --check", "Game text cut per language matches who reads it"],
   ]) {

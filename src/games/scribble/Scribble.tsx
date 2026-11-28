@@ -8,14 +8,27 @@
  * (cloudSave, game "scribble"): the account's copy goes into the frame on load and after signing in, the frame puts both
  * together and sends the result back. A guest who opens the stampbook (`{ scribble: "bookOpen" }`) is asked to make a quick
  * account so it isn't lost with this browser ("Not now" holds for the session).
+ *
+ * Online (2–6, live plugin tables/src/plugins/scribble.ts): the frame's "invite a friend" (`{ scribble: "online" }`) opens the
+ * online card here; once the table starts a round the frame is told its seat (`{ scribbleNet }`), the table's snapshots go in
+ * as they come (`{ scribbleLive }`) and the frame's drawing and drops go out (`{ scribble: "net", d }`). The end card, rematch
+ * and leaving are the site's own (useOnlineRound).
  */
 
-import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ACCOUNT_EVENT, getAccount } from "@/lib/account";
 import { cloudReady, flushCloud, loadCloud, saveCloud } from "@/lib/cloudSave";
 import type { Locale } from "@/lib/i18n";
 import { GameShell } from "../shared/GameShell";
-import { useCozy } from "../shared/cozy/Cozy";
+import { cozyEnd, useCozy } from "../shared/cozy/Cozy";
+import cz from "../shared/cozy/cozy.module.css";
+import { addFontCss } from "../shared/fontLink";
+import { OnlineBar, OnlineOverlay, useOnlineClose } from "../shared/Online";
+import { peekPlayLink } from "../shared/playLink";
+import { useTable } from "../shared/useTable";
+import { useOnlineRound } from "../shared/useOnlineRound";
+import type { EndCard } from "../shared/GameShell";
+import type { Mood } from "../shared/Mascot";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
 import { scribbleStrings } from "./strings";
 import s from "./scribble.module.css";
@@ -30,8 +43,69 @@ export function Scribble({ locale }: { locale: Locale }) {
   const [profile, setProfile] = useState<Profile | null>(null);
 
   const [ask, setAsk] = useState(false);
+  const [online, setOnline] = useState(false);
+  const [end, setEnd] = useState<EndCard | null>(null);
+  const [mood, setMood] = useState<Mood>("idle");
+  const [quip, setQuip] = useState(t.quip);
 
-  useEffect(() => setProfile(loadProfile()), []);
+  useEffect(() => {
+    setProfile(loadProfile());
+    addFontCss("/scribble-scuffle/css/font.css");
+  }, []);
+
+  const post = useCallback((m: unknown) => frame.current?.contentWindow?.postMessage(m, location.origin), []);
+  const table = useTable({ game: "scribble", locale, onLive: (d) => post({ scribbleLive: d }) });
+  const sendRef = useRef(table.send);
+  sendRef.current = table.send;
+  const round = useOnlineRound({
+    table,
+    locale,
+    game: "scribble",
+    active: online,
+    profile,
+    setProfile: (p) => setProfile(p),
+    setEnd,
+    say: (m, q) => {
+      setMood(m);
+      setQuip(q);
+    },
+    narrate: false,
+  });
+  const view = round.view;
+  const endSkin = useMemo(() => cozyEnd({ kicker: t.title }), [t.title]);
+
+  // the table started a round: the frame gets its seat and starts the drawing (a rematch is a new round)
+  const seat = online && view && view.status === "playing" ? `${view.you}:${view.seats.length}:${view.round}` : "";
+  const seated = useRef(false);
+  useEffect(() => {
+    if (seat && view) {
+      seated.current = true;
+      setEnd(null);
+      post({ scribbleNet: { on: true, me: view.you, n: view.seats.length, round: view.round } });
+    } else if (!online && seated.current) {
+      seated.current = false;
+      post({ scribbleNet: { on: false } });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [seat, online]);
+
+  const leave = useCallback(() => {
+    table.leave();
+    setOnline(false);
+    setEnd(null);
+  }, [table]);
+  // the online card's × goes back to the game's own start screen
+  useOnlineClose(leave);
+
+  // an invite link (?table=CODE) or a Friends link (?play=…) opens online straight away
+  useEffect(() => {
+    const code = new URLSearchParams(window.location.search).get("table");
+    if (code) {
+      setOnline(true);
+      void table.join(code.toUpperCase());
+    } else if (table.available && peekPlayLink()) setOnline(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [table.available]);
 
   // the account's stampbook into the frame (it merges with this browser's and sends the whole book back to keep)
   const pull = useCallback(async () => {
@@ -64,9 +138,17 @@ export function Scribble({ locale }: { locale: Locale }) {
   useEffect(() => {
     const on = (e: MessageEvent) => {
       if (e.origin !== location.origin || e.source !== frame.current?.contentWindow) return;
-      const d = e.data as { scribble?: string; won?: boolean; data?: unknown } | null;
+      const d = e.data as { scribble?: string; won?: boolean; data?: unknown; d?: unknown } | null;
       if (!d || typeof d !== "object") return;
       if (d.scribble === "full") ctl.toggleFull();
+      else if (d.scribble === "online") {
+        if (table.available === false) return;
+        table.setProblem(null);
+        setEnd(null);
+        setOnline(true);
+      } else if (d.scribble === "net") {
+        if (d.d && typeof d.d === "object") sendRef.current({ t: "live", d: d.d });
+      }
       else if (d.scribble === "book") {
         if (d.data && typeof d.data === "object") saveCloud("scribble", d.data);
       } else if (d.scribble === "bookOpen") {
@@ -86,7 +168,8 @@ export function Scribble({ locale }: { locale: Locale }) {
     };
     window.addEventListener("message", on);
     return () => window.removeEventListener("message", on);
-  }, [ctl.toggleFull]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ctl.toggleFull, table.available]);
 
   // tell the game whether the page is in full screen (its pencil button shows enter or exit)
   useEffect(() => {
@@ -107,13 +190,16 @@ export function Scribble({ locale }: { locale: Locale }) {
       noAudio
       noMusic
       hopInside
-      look={s.look}
-      mood="idle"
-      quip={t.quip}
+      look={`${cz.look} ${s.look}`}
+      mood={mood}
+      quip={quip}
       profile={profile}
       onProfile={setProfile}
-      end={null}
+      end={online ? end : null}
+      endSkin={endSkin}
       help={t.help}
+      overlay={online && table.phase !== "live" ? <OnlineOverlay table={table} locale={locale} game="scribble" intro={t.online} look={cz.online} /> : undefined}
+      below={online && table.phase === "live" ? <OnlineBar table={table} locale={locale} showTurn={false} /> : undefined}
     >
       <div {...ctl.rootProps} className={s.root}>
         {/* the page's full-screen exit goes here and stays hidden: the game's own pencil button (and Escape) leave full screen */}
@@ -127,6 +213,8 @@ export function Scribble({ locale }: { locale: Locale }) {
           onLoad={() => {
             frame.current?.contentWindow?.postMessage({ scribbleFull: ctl.full }, location.origin);
             void pull();
+            // the frame came back (a reload) during a round: seat it again
+            if (seat && view) post({ scribbleNet: { on: true, me: view.you, n: view.seats.length, round: view.round } });
           }}
         />
         {ask && (

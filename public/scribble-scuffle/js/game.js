@@ -10,35 +10,25 @@ const S = {
 };
 
 /* ---------------- commentary ---------------- */
-const COMM = {
-  start: ['and they\'re off!', 'doodles ready... scuffle!', 'pencils out, gloves on!'],
-  head: ['right on the noggin!', 'headshot! that\'ll leave a smudge', 'bonk! straight to the head'],
-  big: ['what a wallop!', 'the whole page felt that one', 'somebody fetch the eraser!'],
-  propHit: ['a scribble from the sky!', 'nobody saw that coming!', 'dropped like a ton of pencil!'],
-  peel: ['banana peel! a classic', 'whoops, slippery!', 'down goes the doodle!'],
-  lucky: ['lucky socks save the day!', 'missed by a pencil hair!'],
-  rage: ['uh oh, somebody\'s angry', 'rage mode! run!'],
-  ko: ['K.O.! that doodle is done', 'and it falls to pieces!', 'erased from the page!'],
-};
 function comment(txt, pri) {
   const c = S.comm;
   if (c && c.t < 110 && (pri || 0) < c.pri) return;
   if (c && c.txt === txt && c.t < 190) return;
   S.comm = { txt, pri: pri || 0, t: 0 };
 }
-const nameOf = side => side === 0 ? 'you' : S.names[side];
+const nameOf = side => side === ME ? 'you' : S.names[side];
 
 /* ---------------- screens ---------------- */
 function say(f, txt, size) { addFx(f.cx, Math.max(70, f.top - 46), txt, size || 40, TEAM[f.side], 70); }
 function message(txt) { S.msg = { txt, t: 0 }; }
 function makeCode() { const A = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', r = new Uint32Array(4); crypto.getRandomValues(r); let c = ''; for (let i = 0; i < 4; i++) c += A[r[i] % A.length]; return c; }
-const inviteLink = () => 'https://gamelake.com/games/scribble-scuffle/?join=' + S.code;
+const inviteLink = () => 'https://gamelake.com/games/scribble-scuffle/';
 const PANELS = { start: 'startui', lobby: 'lobbyui', draw: 'drawui', book: 'bookui', result: 'again' };
 function show(mode) { for (const k in PANELS) $(PANELS[k]).classList.toggle('hide', k !== mode); }
 function goStart() { S.mode = 'start'; S.party = 0; S.fighters = []; S.props = []; S.peels = []; S.fx = []; if (!S.code) S.code = makeCode(); show('start'); }
 function goLobby() { S.mode = 'lobby'; S.fighters = []; S.fx = []; show('lobby'); }
 function goBook() {
-  if (!['start', 'lobby', 'result'].includes(S.mode)) { message('open the stampbook after the fight'); return; }
+  if (!['start', 'lobby', 'result'].includes(S.mode) || NET.on) { message(NET.on ? 'open the stampbook after the online game' : 'open the stampbook after the fight'); return; }
   S.prev = S.mode; S.mode = 'book'; show('book'); if (window.parent !== window) window.parent.postMessage({ scribble: 'bookOpen' }, location.origin);
 }
 function closeBook() { S.mode = S.prev; show(S.mode); }
@@ -54,7 +44,7 @@ function fightWithStamp(id) {
 async function copyInvite(intro) {
   let ok = false;
   try { await navigator.clipboard.writeText(inviteLink()); ok = true; } catch (_) {}
-  message((ok ? (intro ? 'invite link copied!' : 'link copied!') : 'your code is ' + S.code) + ' · online play is coming soon');
+  message((ok ? (intro ? 'invite link copied!' : 'link copied!') : 'your code is ' + S.code) + ' · play online on gamelake.com');
 }
 function beginDraw() {
   S.mode = 'draw'; S.strokes = []; S.cur = null; S.drawT = DRAW_TIME; S.started = false; S.hintI = 0; S.hintT = 0;
@@ -75,6 +65,7 @@ function buildSwatches() {
 /* ---------------- a round ---------------- */
 function ready(auto) {
   if (S.mode !== 'draw') return;
+  if (NET.on) return netReady(auto);
   let ink = 0, blue = 0;
   for (const s of S.strokes) { const L = pathLen(s.pts); ink += L; if (s.color === BLUE) blue += L; }
   if (ink < 40) {
@@ -113,10 +104,9 @@ function ready(auto) {
 }
 function startFight() {
   resize();
-  const n = S.bps.length, sc = n <= 2 ? 1 : n <= 4 ? 0.75 : 0.62;
-  S.fighters = S.bps.map((bp, i) => spawn(bp, i, n, { sc: i ? (S.boss ? 1.3 : sc) : (S.boss ? 1 : sc) * (bp.size || 1) }));
-  for (const f of S.fighters) { measure(f); giveQuirks(f); }
-  for (let i = 1; i < n; i++) S.fighters[i].hidden = true;
+  const n = S.bps.length;
+  S.fighters = spawnAll(S.bps, S.boss);
+  for (let i = 0; i < n; i++) if (i !== ME) S.fighters[i].hidden = true;
   S.props = []; S.peels = []; S.ents = S.fighters.slice(); S.koOrder = []; S.scrib = 2; S.scribCur = null; S.comm = null; S.lowTime = false;
   S.hitStop = 0; S.fx = []; S.clock = S.party ? PARTY_TIME : ROUND_TIME; S.winner = -1; S.over = false; S.timeout = false; S.endT = 0; S.introT = 0; S.result = null;
   show('none');
@@ -180,31 +170,15 @@ function showResult() {
   show('result');
   if (w === 0) SFX.win();
 }
-const nm = side => side === 0 ? 'you' : S.names[side];
+const nm = side => side === ME ? 'you' : S.names[side];
 
 /* ---------------- scribbles you drop mid-fight ---------------- */
 function dropScribble(st) {
   const s = view.s, pts = st.pts;
   if (pts.length < 2 || pathLen(pts) < 18 || S.scrib <= 0) return;
-  const wp = pts.map(q => [q[0] / s, q[1] / s]), b = bbox(wp);
-  if (b.h < 34 && b.w > 50 && b.y1 > view.gy - 80) {   // a flat line on the ground: banana peel
-    const y = view.gy - 3;
-    S.peels.push({ pts: [[b.x0, y], [(b.x0 + b.x1) / 2, y - 6], [b.x1, y]], x0: b.x0, x1: b.x1, life: 720, hit: new Set(), color: st.color });
-    S.scrib--; comment('is that a banana peel?', 3); SFX.pop(); return;
-  }
-  const bp = analyze([{ color: st.color, pts }]);
-  if (!bp) return;
-  bp.eyes = null;
-  let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
-  for (const q of pts) { if (q[0] < x0) x0 = q[0]; if (q[0] > x1) x1 = q[0]; if (q[1] < y0) y0 = q[1]; if (q[1] > y1) y1 = q[1]; }
-  const k = SIZE / Math.max(x1 - x0, y1 - y0, 60), sc = 1 / (k * s), L = pathLen(wp);
-  const kind = L < 150 ? 'pebble' : L < 400 ? 'brick' : 'anvil', massF = kind === 'pebble' ? 0.9 : kind === 'brick' ? 1.6 : 2.6;
-  const cx = (x0 + x1) / 2 / s, cy = Math.min((y0 + y1) / 2 / s, view.gy - (bp.maxY * sc) - 4);
-  const p = spawn(bp, 0, 1, { sc, x: cx, y: cy, prop: true, massF, life: 540 });
-  p.kindName = kind; measure(p);
-  S.props.push(p); S.scrib--;
-  addFx(cx, Math.max(80, cy - 50), kind + '!', 40, st.color, 50);
-  comment('here comes a ' + kind + '!', 3); SFX.whoosh();
+  const wp = pts.map(q => [(q[0] - view.ox) / s, (q[1] - view.oy) / s]);
+  if (NET.on) { NET.send({ k: 'p', c: st.color === BLUE ? 1 : 0, p: wp.slice(0, 400).map(q => [Math.round(q[0]), Math.round(q[1])]) }); S.scrib--; return; }
+  if (dropAt(wp, st.color)) S.scrib--;
 }
 
 /* ---------------- loop ---------------- */
@@ -221,7 +195,8 @@ function frame(t) {
   else if (m === 'draw') {
     if (S.started) { S.drawT -= dt; if (S.drawT <= 0) { S.drawT = 0; ready(true); } }
     if (S.mode === 'draw') { drawDrawScreen(dt); drawMessage(dt, H * 0.62); }
-  } else frameGame(dt);
+  } else if (m === 'netwait') { S.drawT = Math.max(0, S.drawT - dt); drawNetWait(); drawMessage(dt, H * 0.62); }
+  else frameGame(dt);
   drawHeader();
   drawButtons();
   // pencil grain: the paper's tooth eats into every line, then the sheet gets a faint doubled sketch
@@ -233,16 +208,11 @@ function frame(t) {
   screenCtx.globalAlpha = 0.2; screenCtx.drawImage(inkCanvas, 1.4 * DPR, 1 * DPR); screenCtx.globalAlpha = 1;
   screenCtx.drawImage(inkCanvas, 0, 0);
 }
-function bestByHp() {
-  const alive = S.fighters.filter(f => !f.ko).sort((a, b) => b.hp / b.maxHp - a.hp / a.maxHp);
-  if (!alive.length) return -2;
-  if (alive.length > 1 && Math.abs(alive[0].hp / alive[0].maxHp - alive[1].hp / alive[1].maxHp) < 0.005) return -2;
-  return alive[0].side;
-}
 function frameGame(dt) {
   const m = S.mode;
   if (S.comm) { S.comm.t += dt * 60; if (S.comm.t > 190) S.comm = null; }
-  if (m === 'intro') {
+  if (NET.on) netFrame(dt);
+  else if (m === 'intro') {
     S.introT += dt;
     if (S.introT > 4) { S.mode = 'fight'; addFx(view.w / 2, view.h * 0.42, 'FIGHT!', 120, INK, 70); SFX.boing(); comment(pick(COMM.start), 1); }
   } else {
@@ -310,7 +280,7 @@ cv.addEventListener('contextmenu', e => e.preventDefault());
 addEventListener('keydown', e => {
   if (S.mode === 'draw' && (e.ctrlKey || e.metaKey) && e.code === 'KeyZ') { e.preventDefault(); undo(); }
   else if (S.mode === 'draw' && e.code === 'Enter') ready(false);
-  else if (S.mode === 'result' && e.code === 'Enter') beginDraw();
+  else if (S.mode === 'result' && e.code === 'Enter' && !NET.on) beginDraw();
   else if (S.mode === 'book' && e.code === 'Escape') closeBook();
 });
 function undo() { S.cur = null; S.strokes.pop(); }
@@ -332,8 +302,10 @@ if (!FRAMED && !document.fullscreenEnabled) $('full').classList.add('hide');
 $('book').onclick = () => S.mode === 'book' ? closeBook() : goBook();
 $('bBack').onclick = closeBook;
 $('play').onclick = () => { SFX.unlock(); S.party = 0; beginDraw(); };
-$('invite').onclick = () => { goLobby(); copyInvite(true); };
-$('copy').onclick = () => copyInvite(false);
+// on GameLake the page opens its online card (invite a friend, post a challenge, or type a code); the party lobby is for doodles only
+$('invite').onclick = () => { SFX.unlock(); if (FRAMED) window.parent.postMessage({ scribble: 'online' }, location.origin); else { goLobby(); copyInvite(true); } };
+if (FRAMED) { $('copy').textContent = 'party with doodles'; $('lCopy').classList.add('hide'); }
+$('copy').onclick = () => { if (FRAMED) { S.seats = Math.max(3, S.seats); goLobby(); } else copyInvite(false); };
 $('lCopy').onclick = () => copyInvite(false);
 $('lBack').onclick = goStart;
 $('lLess').onclick = () => { S.seats = Math.max(2, S.seats - 1); };

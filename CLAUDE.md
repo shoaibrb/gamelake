@@ -1550,7 +1550,22 @@ folder (the framed copy: FRAMED full screen, the round message and "online play 
   `{scribble:"book", data}` on every save, the page sends `{scribbleBook}` on load and after a new sign-in. A guest who opens the
   stampbook gets the sign-up sheet titled "Keep your stampbook" (SignUpSheet `title`/`sub`; "Not now" = `gl-signup-later` for
   the session). Test `/home/claude/tests/scribble/acct.py` (pages dev 8790 with D1: guest → account → a second browser signs in).
-- Not built yet: online play (the lobby says "coming soon"; empty seats get doodles), boards, translations of the game's own text.
+- Online 2–6 (28 Nov 2026, live plugin `tables/src/plugins/scribble.ts`, hz 20): the frame's "invite a friend" posts
+  `{scribble:"online"}` and Scribble.tsx shows the online card (paper look via `--cz-*` on `s.look`; "party with doodles" on the
+  start card is the offline lobby). When the table starts a round the page posts `{scribbleNet:{on, me, n, round}}`; the
+  frame (`js/net.js`) draws for 20 s on the table's clock and sends `{k:"d", s: packed stamp, z}` (an empty page = Hops' doodle
+  under the player's name). The TABLE builds every doodle and runs the fight with the page's own code: `scripts/scribble/sim.mjs`
+  copies base/geometry/analyze/doodles/physics/quirks/fight.js into `tables/src/plugins/scribbleSim.gen.ts` (re-run it after
+  editing any of them; release-check fails while it's stale). Snapshots carry each piece's centre and angle (×10/×1000), props,
+  peels, clock and events (pop-up words, stars, commentary, sounds); the fighters' shapes (`d`) go once per page, which builds
+  the same doodles (bot doodles are rounded to 0.1 so analyze gives the same pieces) and eases pieces toward the table's.
+  Two mid-fight scribbles a seat (`{k:"p"}`, `makeProp` builds the same prop on every page). Same ink in a 1v1: the second
+  doodle's labels take the other ink. A table woken mid-fight calls the round a draw (the fight isn't stored). End card,
+  rematch and leaving: useOnlineRound + cozyEnd. Tests: `/home/claude/tools/scribble/plugsim.ts` (2 and 6 seats: ~0.2–0.5 ms
+  a tick, 3–10 KB/s a seat), `/home/claude/tests/scribble/harness.py` + `party.py` (two frames against the bundled plugin, no
+  servers: `npx esbuild tables/src/plugins/scribble.ts --bundle --format=iife --global-name=SSP` into /tmp/sshar),
+  `net.py` (wrangler dev 8788 + pages dev 8790: invite, join, draw, fight, both end cards, rematch).
+- Not built yet: boards, translations of the game's own text.
 - Tests `/home/claude/tests/scribble/play.py` (out/ on 8791, pc + phone: draw, fight, result, stampbook, full screen), sims in `/home/claude/t5/`.
 
 ## Puddle to Sea (idle clicker in 3D, 26 Nov 2026)

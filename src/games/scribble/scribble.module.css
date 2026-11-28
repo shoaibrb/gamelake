@@ -2,6 +2,28 @@
 .look {
   --scene-radius: 0;
   background: #f6f1e4;
+  /* the online card and end card on the game's own paper, in pencil and blue ink (Patrick Hand, loaded by the page) */
+  --cz-ink: #1f1a17;
+  --cz-sub: #5f584e;
+  --cz-card: #fffdf6;
+  --cz-line: rgba(31, 26, 23, 0.28);
+  --cz-tool: rgba(31, 26, 23, 0.06);
+  --cz-btn: #1d4ed8;
+  --cz-btn-ink: #ffffff;
+  --cz-btn-shadow: 0 3px 0 #1f1a17;
+  --cz-on: #1d4ed8;
+  --cz-on-ink: #ffffff;
+  --cz-accent: #1d4ed8;
+  --cz-card-a: #fffdf6;
+  --cz-card-b: #f6f1e4;
+  --cz-title: "Patrick Hand", "Comic Sans MS", cursive;
+  --cz-num: "Patrick Hand", "Comic Sans MS", cursive;
+  --cz-full-bg: #f6f1e4;
+  --cz-end: #fffdf6;
+  --cz-end-shadow: 0 0 0 2px #1f1a17, 6px 8px 0 rgba(31, 26, 23, 0.18);
+  --cz-star: #1d4ed8;
+  --cz-star-off: rgba(31, 26, 23, 0.18);
+  --cz-go-radius: 10px;
 }
 .root {
   position: relative;
@@ -9,6 +31,12 @@
   height: clamp(560px, calc(100svh - 190px), 900px);
   overflow: hidden;
   background: #f6f1e4;
+}
+/* phones: the paper ends above the tab bar, so the draw buttons are never under it */
+@media (max-width: 640px) {
+  .root {
+    height: clamp(520px, calc(100svh - 236px), 900px);
+  }
 }
 .frame {
   display: block;

@@ -163,12 +163,12 @@ function introLabels(f, a, title) {
   if (a <= 0) return;
   g.globalAlpha = Math.min(1, a);
   if (S.fighters.length > 2) {
-    const y = Math.max((HH + 150) / view.s, f.top - 22);
+    const y = Math.max((HH + 150 - view.oy) / view.s, f.top - 22);
     text(f.bp.hp + ' HP', f.cx, y, 34, TEAM[f.side], 'center', true);
     text(S.tags[f.side], f.cx, y - 34, 24, PENCIL, 'center', true);
     g.globalAlpha = 1; return;
   }
-  const x = f.cx, minY = (110 + HH) / view.s + (title ? 44 : 0);
+  const x = f.cx, minY = (110 + HH - view.oy) / view.s + (title ? 44 : 0);
   const lines = f.quirks.map(q => q[1]);
   let y = Math.max(minY + 46 + lines.length * 28, f.top - 24 - lines.length * 28);
   const hy = y - lines.length * 28 - 14;
@@ -180,18 +180,19 @@ function introLabels(f, a, title) {
 function drawWorld() {
   const s = view.s;
   const sx = S.shake ? rnd(-S.shake, S.shake) : 0, sy = S.shake ? rnd(-S.shake, S.shake) : 0;
-  g.setTransform(DPR * s, 0, 0, DPR * s, sx * DPR, sy * DPR);
+  g.setTransform(DPR * s, 0, 0, DPR * s, (sx + view.ox) * DPR, (sy + view.oy) * DPR);
   drawGround();
   drawPeels();
   for (const f of S.fighters) if (!f.hidden) drawFighter(f);
   for (const p of S.props) drawFighter(p);
   if (S.mode === 'intro') {
     const F = S.fighters, t = S.introT, party = F.length > 2;
-    introLabels(F[0], (t - 0.3) * 3);
-    for (let i = 1; i < F.length; i++) {
+    introLabels(F[ME], (t - 0.3) * 3);
+    for (let i = 0; i < F.length; i++) {
+      if (i === ME) continue;
       const O = F[i];
       if (O.hidden) sketchIn(O, clamp((t - 1.0) / 1.5, 0, 1));
-      if (t > 2.5) { O.hidden = false; introLabels(O, (t - 2.5) * 3, party ? '' : S.boss ? 'BOSS: ' + S.names[1] + '!' : 'it\'s ' + S.names[1] + '!'); }
+      if (t > 2.5) { O.hidden = false; introLabels(O, (t - 2.5) * 3, party ? '' : S.boss ? 'BOSS: ' + S.names[1] + '!' : 'it\'s ' + S.names[i] + '!'); }
     }
   }
   // name tags with a little hand-drawn arrow
@@ -199,7 +200,7 @@ function drawWorld() {
   if (showTags) for (const f of S.fighters) {
     if (f.ko) continue;
     const t = S.tags[f.side];
-    const y = Math.max((HH + (S.fighters.length > 3 && W < 520 ? 120 : 80)) / view.s, f.top - 34);
+    const y = Math.max((HH + (S.fighters.length > 3 && W < 520 ? 120 : 80) - view.oy) / view.s, f.top - 34);
     text(t, f.cx, y, ts, TEAM[f.side], 'center', true);
     g.strokeStyle = TEAM[f.side]; g.lineWidth = 3; g.lineCap = 'round'; g.beginPath();
     g.moveTo(f.cx - 2, y + 6); g.quadraticCurveTo(f.cx + 5, y + 14, f.cx, y + 22); g.moveTo(f.cx - 6, y + 16); g.lineTo(f.cx, y + 23); g.lineTo(f.cx + 6, y + 17); g.stroke();
@@ -230,7 +231,7 @@ function drawComment() {
   const a = clamp(Math.min(c.t / 8, (190 - c.t) / 30), 0, 1);
   if (a <= 0) return;
   g.setTransform(DPR, 0, 0, DPR, 0, 0);
-  const y = Math.min(H - 16, (view.gy + 64) * view.s);
+  const y = Math.min(H - 16, (view.gy + 64) * view.s + view.oy);
   g.globalAlpha = a;
   text('\u201c' + c.txt + '\u201d', W / 2, y, W < 520 ? 21 : 26, INK, 'center', true);
   g.globalAlpha = 1;
@@ -239,7 +240,7 @@ function drawFightExtras() {
   g.setTransform(DPR, 0, 0, DPR, 0, 0);
   const c = S.scribCur;
   if (c && c.pts.length) { g.lineCap = 'round'; g.lineJoin = 'round'; g.lineWidth = 4.2; g.strokeStyle = c.color; pathPts(c.pts, false); g.stroke(); }
-  if (S.mode === 'fight' && S.scrib > 0 && !S.comm) text('scribbles left: ' + S.scrib + ' · draw on the page to drop stuff!', W / 2, Math.min(H - 14, (view.gy + 64) * view.s), W < 520 ? 17 : 20, PENCIL, 'center', true);
+  if (S.mode === 'fight' && S.scrib > 0 && !S.comm) text('scribbles left: ' + S.scrib + ' · draw on the page to drop stuff!', W / 2, Math.min(H - 14, (view.gy + 64) * view.s + view.oy), W < 520 ? 17 : 20, PENCIL, 'center', true);
 }
 function winsText() { return `you ${S.wins[0]} – ${S.wins[1]} doodles`; }
 function drawHud() {
@@ -247,15 +248,16 @@ function drawHud() {
   if (S.fighters.length > 2) return drawPartyHud();
   const top = HH + 2, mid = W < 520 ? 92 : 130, bw = (W - mid - 32) / 2, bh = 22, by = top + 30;
   for (const f of S.fighters) {
-    const x = f.side ? W - 16 - bw : 16, hpShown = S.mode === 'intro' && f.hidden ? 0 : f.hp;
+    const rt = f.side !== ME, x = rt ? W - 16 - bw : 16, hpShown = S.mode === 'intro' && f.hidden ? 0 : f.hp;
     const ratio = clamp(hpShown / f.maxHp, 0, 1), col = TEAM[f.side];
-    text(S.names[f.side], f.side ? x + bw : x, top + 22, W < 520 ? 21 : 25, col, f.side ? 'right' : 'left', false);
+    text(S.names[f.side], rt ? x + bw : x, top + 22, W < 520 ? 21 : 25, col, rt ? 'right' : 'left', false);
     const fw = bw * ratio;
-    if (fw > 0.5) hatch(f.side ? x + bw - fw : x, by, fw, bh, col, 6, 2.2);
+    if (fw > 0.5) hatch(rt ? x + bw - fw : x, by, fw, bh, col, 6, 2.2);
     skRect(x, by, bw, bh, 17 + f.side * 31, INK, 2.5);
     if (hpShown > 0) text(Math.ceil(f.hp) + ' HP', x + bw / 2, by + bh - 4, 19, INK, 'center', true);
   }
   text(S.mode === 'intro' ? String(ROUND_TIME) : String(Math.max(0, Math.ceil(S.clock))), W / 2, top + 34, 40, INK, 'center', false);
+  if (NET.on) return;
   if (W >= 520) text(winsText(), W / 2, top + 56, 17, PENCIL, 'center', false);
   else text(winsText(), W / 2, by + bh + 22, 17, PENCIL, 'center', true);
 }
@@ -308,8 +310,8 @@ function drawDrawScreen(dt) {
   else { S.hintT += dt; if (S.hintT > 4.5) { S.hintT = 0; S.hintI = (S.hintI + 1) % TIPS.length; } hint = TIPS[S.hintI]; }
   const lines = wrap(hint, Math.min(W - 40, 640), 22);
   lines.forEach((l, i) => text(l, W / 2, ty + 34 + i * 24, 22, S.teach ? BLUE : PENCIL, 'center', true));
-  const dl = daily(), sub = S.party ? 'party brawl: ' + S.party + ' doodles' : isBossRound() ? 'rival ' + (S.streak + 1) + ' is a BOSS!' : 'rival ' + (S.streak + 1);
-  wrap(sub + ' · today: draw ' + dl.text + (dl.done ? ' (done)' : ''), Math.min(W - 30, 640), 18).forEach((l, i) => text(l, W / 2, ty + 40 + (lines.length + i) * 22, 18, dl.done ? PENCIL : BLUE, 'center', true));
+  const dl = daily(), sub = NET.on ? 'online: everyone draws at the same time' : S.party ? 'party brawl: ' + S.party + ' doodles' : isBossRound() ? 'rival ' + (S.streak + 1) + ' is a BOSS!' : 'rival ' + (S.streak + 1);
+  wrap(NET.on ? sub : sub + ' · today: draw ' + dl.text + (dl.done ? ' (done)' : ''), Math.min(W - 30, 640), 18).forEach((l, i) => text(l, W / 2, ty + 40 + (lines.length + i) * 22, 18, dl.done ? PENCIL : BLUE, 'center', true));
   if (!S.strokes.length) text('draw anywhere...', W / 2, H / 2 + 20, Math.max(32, Math.min(W, H) * 0.07), 'rgba(95,88,78,.5)', 'center', false);
 }
 function drawResult() {
@@ -459,12 +461,7 @@ function drawStart(dt) {
   g.setTransform(DPR, 0, 0, DPR, 0, 0);
   const A = H - HH, sub = Math.min(30, W * 0.075);
   wrap('draw a fighter. it comes to life. bonk!', W - 40, sub).forEach((l, i) => text(l, W / 2, HH + A * 0.15 + i * sub * 1.1, sub, PENCIL, 'center', true));
-  const ib = $('invite').getBoundingClientRect(), cy = ib.bottom + 46;
-  text('your code', W / 2, cy - 14, 19, PENCIL, 'center', true);
-  g.setLineDash([7, 7]); skRect(W / 2 - 82, cy - 4, 164, 52, 77, PENCIL, 2); g.setLineDash([]);
-  g.save(); g.translate(W / 2, cy + 38); g.rotate(-0.02);
-  g.font = `44px ${FONT}`; g.textAlign = 'center'; g.fillStyle = BLUE;
-  g.fillText(S.code.split('').join(' '), 0, 0); g.restore();
+  if (!FRAMED) codeBox($('invite').getBoundingClientRect().bottom + 46);
   if (S.wins[0] + S.wins[1] > 0) text(winsText(), W / 2, H - 18, 18, PENCIL, 'center', true);
   if (W >= 340 && H >= 520) {
     if (!startDoodles) startDoodles = [analyze(BOTS[0].s().map(p => ({ color: BLUE, pts: jit(p) }))), analyze(BOTS[6].s().map(p => ({ color: INK, pts: jit(p) })))];
@@ -497,7 +494,7 @@ function codeBox(cy) {
 function drawLobby() {
   g.setTransform(DPR, 0, 0, DPR, 0, 0);
   text('party brawl', W / 2, HH + 40, 34, INK, 'center', true);
-  codeBox(HH + 76);
+  if (!FRAMED) codeBox(HH + 76);
   const sb = $('lLess').getBoundingClientRect();
   text(S.seats + ' doodles', W / 2, sb.top + 32, 30, INK, 'center', true);
   const gb = $('lGo').getBoundingClientRect(), top = sb.bottom + 18, bot = gb.top - 52;
@@ -511,7 +508,7 @@ function drawLobby() {
     text(i ? 'open seat' : 'you', x + cw / 2, y + ch / 2 + 2, i ? 24 : 30, i ? PENCIL : BLUE, 'center', true);
     if (i) text('a doodle fills in', x + cw / 2, y + ch / 2 + 24, 16, PENCIL, 'center', true);
   }
-  if (!S.msg) wrap('online play is coming soon. for now, empty seats get a doodle.', Math.min(W - 40, 560), 18)
+  if (!S.msg) wrap(FRAMED ? 'empty seats get a doodle. to fight friends, go back and tap invite a friend.' : 'online play is on gamelake.com. here, empty seats get a doodle.', Math.min(W - 40, 560), 18)
     .forEach((l, i) => text(l, W / 2, gb.top - 32 + i * 20, 18, PENCIL, 'center', true));
 }
 // postage-stamp edge: a pencil outline with little perforation bites along every side

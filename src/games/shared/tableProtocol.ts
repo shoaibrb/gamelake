@@ -340,6 +340,8 @@ export const TABLE_GAMES = {
   // Cinder Cove: two people, Wick and Drip, one each on their own device; friends by invite or strangers by quick match (Hops can't
   // play a platformer partner, so he never sits in); either of you opens levels from the strip under the game
   cindercove: { kind: "live", seats: { min: 2, max: 2 }, noHops: true },
+  // Scribble Scuffle: 2–6 doodles; everyone draws at once, the table runs the fight; Hops' seats get shape-named doodles
+  scribble: { kind: "live", seats: { min: 2, max: 6 } },
   // mode "race" (each their own castle, same endless waves) is opened from the game's Race card, never picked on the invite card
   towerdefense: { kind: "live", seats: { min: 2, max: 2 }, noHops: true, options: { mode: { values: ["together", "race"], default: "together", hidden: ["race"] } } },
   // Huddle Up: 2–8 friends, one each; Hops can't play it, so a table plays with the people at it
