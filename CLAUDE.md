@@ -3937,3 +3937,16 @@ GameSwitch loads it (`slicesReady`) before the game renders, only for a language
 Couples covers (26 Nov 2026, Shoaib approved the "Cover direction" page): every couples game's cover is drawn in its own Velvet colours by
 `scripts/covers/couples/velvet.py` (writes couples/<id>.js, incl. thisorthat and drawtogether, which override covers.js); no words on them.
 Edit velvet.py, run it, then render.py <ids> and scripts/og/make.py.
+
+## Domain lock: copies of our files don't run (28 Nov 2026)
+`isCopiedHost()` in `src/lib/copySeen.ts` = an http(s) page that isn't one of our hosts, a local run, or a translation/cache
+proxy (`PROXY`: Google Translate serves us as `gamelake-com.translate.goog`; those readers play as normal and are not reported).
+`CopyGuard` (in GameBody, inside GameOff) swaps the game for the "Play on GameLake" card (`embedBlockedStrings`) on a copy, in its
+first effect (server render and hydration always show the game). Embeds are served from gamelake.com, so they are never locked.
+The /api/copyseen endpoint drops proxy hosts too (old pages still report them). No source maps are published and the build
+minifies everything; heavy obfuscation (string arrays, control-flow flattening) was left out on purpose: it would break the
+speed budgets and the build-memory limit. Test: `/home/claude/tests/lock/lock.py <page>` (out/ on 8791; copy, copy-embed,
+translate, ours, local on phone + desktop).
+Embeds wear the site's logo (28 Nov 2026, Shoaib: "embeds still show old logos"): the embed bar and its end-card line use
+`LogoMark` + lowercase "gamelake" like the header (not the round-cropped `HopsBadge`), and the blocked-embed page and the
+copy card show `/icon.svg` (the old play-button-and-waves mark is gone everywhere).

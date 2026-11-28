@@ -1115,6 +1115,8 @@ async function handle(ctx: EventContext<Env, string, unknown>, db: D1Database, u
       const refHost = normalizeHost(req.headers.get("referer"));
       const ua = req.headers.get("user-agent") ?? "";
       if (!host || isOwnSite(host) || /^(localhost|127\.|10\.|192\.168\.)|\.(local|test|localhost)$/.test(host)) return pixel();
+      // translation and cache proxies show our own page to a real reader (pages built before 28 Nov 2026 still report them)
+      if (/(^|\.)(translate\.goog|googleusercontent\.com|translate\.google\.com|translate\.yandex\.(net|com))$/.test(host)) return pixel();
       // a page that names a host must be on that host (else anyone could fill the list with made-up sites)
       if (refHost && refHost !== host) return pixel();
       if (/bot|crawl|spider|slurp|headless|lighthouse|preview/i.test(ua)) return pixel();

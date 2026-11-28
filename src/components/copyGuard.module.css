@@ -1,0 +1,43 @@
+/* CopyGuard: shown instead of the game on a copy of our files (same look as GameOff's "Back soon" card) */
+.wrap {
+  min-height: min(70vh, 560px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 32px 16px;
+  text-align: center;
+  background: var(--surface-raised, #152031);
+  border-radius: var(--radius-lg, 16px);
+}
+.game {
+  margin: 4px 0 0;
+  font-weight: 700;
+}
+.title {
+  margin: 0;
+  max-width: 460px;
+  font-family: var(--font-display, inherit);
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+.body {
+  margin: 0;
+  max-width: 420px;
+  color: var(--ink-muted, #8fa1b8);
+}
+.cta {
+  margin-top: 8px;
+  padding: 11px 20px;
+  border-radius: 999px;
+  background: #c8f53b;
+  color: #0a1f2b;
+  font-weight: 800;
+  text-decoration: none;
+}
+.cta:hover,
+.cta:focus-visible {
+  background: #b4e221;
+}

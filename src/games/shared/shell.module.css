@@ -328,7 +328,10 @@
 
 /* Embedded on another site: the GameLake credit at the foot of the end card */
 .endBrand {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   margin-top: 12px;
   font-size: 13px;
   line-height: 1.4;

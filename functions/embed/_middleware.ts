@@ -76,7 +76,7 @@ ${theme === "light" ? LIGHT : DARK}${theme ? "" : `@media (prefers-color-scheme:
 *{box-sizing:border-box}html,body{height:100%;margin:0}
 body{display:grid;place-items:center;padding:16px;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center}
 main{max-width:420px;padding:28px 22px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
-svg{display:block;margin:0 auto 14px;border-radius:12px}
+img{display:block;margin:0 auto 14px}
 h1{margin:0 0 6px;font-size:20px;line-height:1.25;letter-spacing:-.01em}
 p{margin:0 0 18px;color:var(--muted)}
 .game{margin:0 0 4px;font-weight:700;color:var(--ink)}
@@ -86,7 +86,7 @@ a:hover,a:focus-visible{background:#b4e221}
 </head>
 <body>
 <main>
-<svg width="48" height="48" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#C8F53B"/><path d="M26 12 L48 25 L26 38 Z" fill="#0A1F2B" stroke="#0A1F2B" stroke-width="5" stroke-linejoin="round"/><path d="M10 51 q5.5 -5 11 0 t11 0 t11 0 t11 0" fill="none" stroke="#0A1F2B" stroke-width="4.5" stroke-linecap="round"/></svg>
+<img src="/icon.svg" width="48" height="48" alt="">
 ${game ? `<p class="game">${esc(game.name[lang])}</p>` : ""}
 <h1>${esc(t.title)}</h1>
 <p>${esc(t.body)}</p>
@@ -102,7 +102,7 @@ ${game ? `<p class="game">${esc(game.name[lang])}</p>` : ""}
       "x-robots-tag": "noindex",
       "x-content-type-options": "nosniff",
       "referrer-policy": "strict-origin-when-cross-origin",
-      "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'",
+      "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'",
       "x-embed-blocked": "1",
     },
   });

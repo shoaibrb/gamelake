@@ -8,6 +8,7 @@ import { coverAlt, coverUrl } from "@/lib/gameCovers";
 import { gamesSegment } from "@/lib/gameRoute";
 import { byPopularity } from "@/lib/popular";
 import { GameOff, type OffPick } from "./GameOff";
+import { CopyGuard } from "./CopyGuard";
 import { getDictionary, localePath, type Locale } from "@/lib/i18n";
 import { guideSet } from "@/content/guides";
 import { quickStart } from "@/content/quickstart";
@@ -60,6 +61,7 @@ export function GameBody({ locale, game, variant }: { locale: Locale; game: Game
       }
     >
       <GameOff id={game.id} locale={locale} picks={picks}>
+      <CopyGuard locale={locale} game={game}>
       <div className={lw.wrap}>
       <GameSwitch
         id={game.id}
@@ -84,6 +86,7 @@ export function GameBody({ locale, game, variant }: { locale: Locale; game: Game
       />
       <GameLoading id={game.id} locale={locale} name={title} cover={coverUrl(game.art)} alt={coverAlt(locale, title)} tip={steps?.[0]} />
       </div>
+      </CopyGuard>
       </GameOff>
     </CoachProvider>
     </ScenePackProvider>

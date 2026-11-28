@@ -49,7 +49,7 @@ import { gameTrack } from "./gameMusic";
 import { useGameId } from "./SponsorContext";
 import s from "./shell.module.css";
 import { ModeSeg } from "./ModeSeg";
-import { HopsBadge } from "@/components/HopsBadge";
+import { LogoMark } from "@/components/LogoMark";
 import { RewardUnlock, newRewards } from "./RewardUnlock";
 import dynamic from "next/dynamic";
 import { HopChipContext } from "./HopChip";
@@ -782,7 +782,10 @@ export function EmbedEndBrand({ locale }: { locale: Locale }) {
   const b = embedBarStrings[locale];
   return (
     <a className={s.endBrand} href={embed.homeUrl} target="_blank" rel="noopener">
-      <HopsBadge size={16} /> {b.playedOn} · <b>{b.playMore} ↗</b>
+      <LogoMark size={16} />
+      <span>
+        {b.playedOn} · <b>{b.playMore} ↗</b>
+      </span>
     </a>
   );
 }

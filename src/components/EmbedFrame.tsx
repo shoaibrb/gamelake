@@ -1,6 +1,6 @@
 "use client";
 
-import { HopsBadge } from "./HopsBadge";
+import { LogoMark } from "./LogoMark";
 import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from "react";
 import type { Game } from "@/lib/games";
 import type { Locale } from "@/lib/i18n";
@@ -122,8 +122,8 @@ export function EmbedFrame({ game, variants }: { game: Game; variants: Record<Lo
     <div className={e.root} style={{ "--embed-radius": `${radius}px` } as CSSProperties}>
       <div className={e.bar}>
         <a className={e.brand} href={info.homeUrl} target="_blank" rel="noopener" aria-label="GameLake">
-          <HopsBadge size={20} />
-          <span className={e.word}>GameLake</span>
+          <LogoMark size={20} />
+          <span className={e.word}>gamelake</span>
         </a>
         <span className={e.links}>
           <a href={info.gameUrl} target="_blank" rel="noopener">
