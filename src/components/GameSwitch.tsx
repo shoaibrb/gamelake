@@ -16,6 +16,7 @@ const UPRIGHT = new Set([
   "hopsketch", "goose", "puddle", "starseed", "candycounter", "lanternnight",
   "koikoi",
   "daifugo",
+  "tarot",
   "karuta",
   "crossword", "arrowwords", "2048", "blockpuzzle", "nonograms", "wordchain", "wordtiles", "stop", "colorbynumber", "colorlines", "maze", "sudoku", "chess", "checkers", "bubbleshooter",
   "penalty", "tictactoe", "wordguess", "lingle", "wordquad", "flags", "wordsearch", "scramble", "groups", "wordladder", "battleship", "ludo",
@@ -37,6 +38,7 @@ const TicTacToe = dynamic(() => withSlices(import("@/games/tictactoe/TicTacToe")
 const Connect4 = dynamic(() => withSlices(import("@/games/connect4/Connect4")).then((m) => m.Connect4));
 const Karuta = dynamic(() => withSlices(import("@/games/karuta/Karuta")).then((m) => m.Karuta));
 const Daifugo = dynamic(() => withSlices(import("@/games/daifugo/Daifugo")).then((m) => m.Daifugo));
+const Tarot = dynamic(() => withSlices(import("@/games/tarot/Tarot")).then((m) => m.Tarot));
 const KoiKoi = dynamic(() => withSlices(import("@/games/koikoi/KoiKoi")).then((m) => m.KoiKoi));
 const Gomoku = dynamic(() => withSlices(import("@/games/gomoku/Gomoku")).then((m) => m.Gomoku));
 const Snake = dynamic(() => withSlices(import("@/games/snake/Snake")).then((m) => m.Snake));
@@ -218,6 +220,8 @@ function GameSwitchInner({ id, locale, v, deck, fallback }: { id: string; locale
         <Connect4 locale={locale} />
       ) : id === "daifugo" ? (
         <Daifugo locale={locale} />
+      ) : id === "tarot" ? (
+        <Tarot locale={locale} />
       ) : id === "karuta" ? (
         <Karuta locale={locale} />
       ) : id === "koikoi" ? (

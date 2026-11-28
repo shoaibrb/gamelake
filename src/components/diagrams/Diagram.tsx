@@ -46,6 +46,7 @@ import { Mancala } from "./MancalaDiagram";
 import { Gomoku } from "./GomokuDiagram";
 import { Hanafuda } from "./HanafudaDiagram";
 import { DaifugoCards } from "./DaifugoDiagram";
+import { TarotCards } from "./TarotDiagram";
 import { ShogiBoard } from "./ShogiDiagram";
 import { GoBoard } from "./GoDiagram";
 import { FruitMerge, StarBattle, Tangram, WordHive } from "./PuzzleDiagrams";
@@ -3669,6 +3670,8 @@ export function Diagram({
       return <Hanafuda d={spec} alt={alt} />;
     case "daifugo":
       return <DaifugoCards d={spec} alt={alt} />;
+    case "tarot":
+      return <TarotCards d={spec} alt={alt} />;
     case "shogi":
       return <ShogiBoard d={spec} alt={alt} />;
     case "go":

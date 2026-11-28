@@ -976,6 +976,17 @@ export const SCENES: Record<string, Scene> = {
       ["rings", 94, 92, 110, 0, 0.04],
     ],
   },
+  // French Tarot: a brasserie at night, deep lacquer green with faint gold rings
+  tarot: {
+    c: ["#14261f", "#0c1914", "#2c180e"],
+    tex: "grain",
+    ink: "#c8a25a",
+    a: 0.05,
+    marks: [
+      ["rings", 6, 10, 130, 0],
+      ["rings", 94, 92, 110, 0, 0.04],
+    ],
+  },
   // Koi-Koi: black lacquer with a warm red glow, faint gold rings in two corners
   koikoi: {
     c: ["#2a1512", "#170b09", "#0b0605"],

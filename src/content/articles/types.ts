@@ -97,6 +97,13 @@ export type HanafudaDiagram = {
  * Daifugō / President cards in the game's neon izakaya look: rows of card ids (rank × 4 + suit, rank 0 = 3 … 12 = 2, suit ♠♥♦♣;
  * 52 = Joker, as in daifugo/engine.ts), each row with an optional label; `ring` cards glow pink.
  */
+/** French Tarot cards on green baize (the real card faces): rows of engine ids (tarot/engine.ts), optional row labels, `ring` glows gold. */
+export type TarotDiagram = {
+  kind: "tarot";
+  rows: number[][];
+  labels?: string[];
+  ring?: number[];
+};
 export type DaifugoDiagram = {
   kind: "daifugo";
   rows: number[][];
@@ -887,6 +894,7 @@ export type DiagramSpec =
   | GomokuDiagram
   | HanafudaDiagram
   | DaifugoDiagram
+  | TarotDiagram
   | ShogiDiagram
   | GoDiagram
   | HeartsDiagram

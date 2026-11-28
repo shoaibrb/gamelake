@@ -117,6 +117,7 @@ export const GAME_INDEX: Record<string, { c: Category; n: readonly (string | 0)[
   "koikoi": { c: "cards", n: ["Koi-Koi",0,0,0,0,0,0,0,0,0,"花札 こいこい","하나후다 코이코이"] },
   "karuta": { c: "cards", n: ["Hyakunin Isshu Karuta","Karuta Hyakunin Isshu","Karuta Hyakunin Isshu",0,"Karuta Hyakunin Isshu",0,"Karuta Hyakunin Isshu","Karuta Hyakunin Isshu",0,0,"百人一首","백인일수 카루타"] },
   "daifugo": { c: "cards", n: ["President","Presidente","Presidente","Başkan","Président","Präsident","Prezydent","Presidente","Presidenten",0,"大富豪","대부호"] },
+  "tarot": { c: "cards", n: ["French Tarot","Tarot francés","Tarô francês","Fransız Tarotu","Tarot","Französisches Tarot","Tarot francuski","Tarocchi francesi","Frans tarot","Fransk tarot","フレンチタロット","프렌치 타로"] },
   "scopa": { c: "cards", n: ["Scopa",0,0,0,0,0,0,0,0,0,"スコパ","스코파"] },
   "tressette": { c: "cards", n: ["Tressette",0,0,0,0,0,0,0,0,0,"トレセッテ","트레세테"] },
   "truco": { c: "cards", n: ["Truco",0,0,0,0,0,0,0,0,0,"トゥルーコ","트루코"] },

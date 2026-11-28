@@ -3581,6 +3581,19 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "Play the President card game free online: beat every play, cut the table with an 8, start a revolution and finish first. Three opponents, three levels.",
     },
   },
+  tarot: {
+    // Ahrefs 28 Nov 2026: FR jeu de tarot 66K KD 17, jeux de tarot 8.1K KD 9, jeu de tarot en ligne 15K, jeu de tarot gratuit 33K,
+    // jeu de tarot en ligne gratuit 4 ou 5 joueurs 6.8K, contre l'ordinateur 6.5K; US french tarot 800 KD 19 (English readers think
+    // fortune-telling: the title says card game)
+    fr: {
+      title: "Jeu de tarot gratuit en ligne : à 3, 4 ou 5 joueurs",
+      description: "Joue au tarot gratuitement, contre l'ordinateur ou en ligne avec tes amis, à 3, 4 ou 5 joueurs. Prise, garde, chien, poignée et petit au bout, avec de vraies cartes de tarot.",
+    },
+    en: {
+      title: "French Tarot Card Game: Play Online Free",
+      description: "Play French Tarot, the classic French card game, free online: bid, take the dog and win your contract with 3, 4 or 5 players, against Hops or with friends.",
+    },
+  },
   koikoi: {
     // Ahrefs 21 Nov 2026: JP 花札 58K KD 10, こいこい 10K; US hanafuda 18K KD 42; BR hanafuda 2.9K KD 0; FR hanafuda 1.8K KD 0
     ja: {

@@ -16,6 +16,7 @@ import hanafudaRules from "./en/hanafuda-rules";
 import hanafudaYaku from "./en/hanafuda-yaku";
 import hanafudaCards from "./en/hanafuda-cards";
 import presidentRules from "./en/president-card-game-rules";
+import frenchTarotHowToPlay from "./en/how-to-play-french-tarot";
 import hyakuninList from "./en/hyakunin-isshu-list";
 import hyakuninMemorize from "./en/how-to-memorize-hyakunin-isshu";
 import shogiHowToPlay from "./en/how-to-play-shogi";
@@ -317,6 +318,7 @@ export const articles: Article[] = [
   hanafudaYaku,
   hanafudaCards,
   presidentRules,
+  frenchTarotHowToPlay,
   hyakuninList,
   hyakuninMemorize,
   shogiHowToPlay,

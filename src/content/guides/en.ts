@@ -1787,6 +1787,28 @@ const en: GuideSet = {
         ["Can the 3 of spades beat the Joker?", "Yes: a lone 3 of spades beats a lone Joker, as in many Japanese house rules."],
       ],
     },
+    tarot: {
+      intro:
+        "Play French Tarot free online, the card game France plays at the café table, not the fortune-telling kind. With 78 cards (four suits with a Knight, 21 trumps and the Excuse), one player takes a contract and plays against the others to win the points their oudlers ask for. Play 3, 4 or 5 players against Hops at Easy, Normal or Hard, or online with friends, over 3, 5 or 10 deals.",
+      howTo: [
+        "Each player is dealt the same number of cards (24 with 3 players, 18 with 4, 15 with 5) and a few go face down in the middle: the dog.",
+        "Bid in turn: Petite, Garde, Garde sans or Garde contre, each higher than the last, or pass. The highest bidder is the taker and plays alone against the others (with 5 players they call a King and whoever holds it plays with them).",
+        "With Petite or Garde the taker shows the dog, adds it to their hand and puts the same number of cards aside: no Kings or oudlers. With Garde sans the dog counts for the taker unseen; with Garde contre it goes to the defence.",
+        "Follow the suit led. Without it you must trump, and trump higher than the trumps already played if you can; with no trumps either, play any card. The Excuse can be played at any time and is never lost.",
+        "At the end the taker counts the points in their tricks. The three oudlers (the 1 and 21 of trumps and the Excuse) set the target: 56 points with none, 51 with one, 41 with two, 36 with all three. Make it and every defender pays you; miss it and you pay them.",
+      ],
+      tips: [
+        "Bid on trumps and oudlers: about ten trumps with one or two oudlers is a good Garde with 4 players.",
+        "As a defender, play your Kings and high cards on tricks your side is winning, and keep the taker away from the dog's points.",
+        "Protect the 1 of trumps (the Petit): if it falls to the other side it costs the taker an oudler. Taking the last trick with it is the petit au bout bonus.",
+      ],
+      faq: [
+        ["Is this the fortune-telling tarot?", "No. French Tarot is a trick-taking card game played with a 78-card tarot deck, the way France has played it for centuries. Nothing here reads the future."],
+        ["How are points counted in French Tarot?", "Oudlers and Kings are worth 4.5, Queens 3.5, Knights 2.5, Jacks 1.5 and every other card 0.5, for 91 in all. The taker needs 36 to 56 depending on how many oudlers they won; the score is 25 plus the margin, times the contract (×1, ×2, ×4 or ×6)."],
+        ["What is a handful (poignée)?", "With plenty of trumps you may show them as you play your first card: 10, 13 or 15 trumps with 4 players. It adds 20, 30 or 40 points to whoever wins the deal."],
+        ["How does the 5-player game work?", "Each player gets 15 cards and the dog has 3. The taker calls a King; its holder plays with the taker in secret until the King is played, and they share the win."],
+      ],
+    },
     koikoi: {
       intro:
         "Play Koi-Koi free online, the classic two-player game of hanafuda (Japanese flower cards). Match cards of the same month, collect sets called yaku, and when you make one decide: stop and score, or call koi-koi and play on for more. Play Hops at Easy, Medium or Hard over 3, 6 or 12 months.",

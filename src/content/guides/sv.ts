@@ -1770,6 +1770,28 @@ const sv: GuideSet = {
         ["Vad är en revolution?", "Ett fyrtal vänder på ordningen: 3 blir starkast och 2 svagast, tills nästa revolution."],
       ],
     },
+    tarot: {
+      intro:
+        "Spela fransk tarot gratis, kortspelet från de franska kaféerna, inte spådomstarot. Med 78 kort (fyra färger med riddare, 21 trumf och Excusen) tar en spelare ett kontrakt och spelar mot de andra för att vinna de poäng hans oudlers kräver. Tre, fyra eller fem spelare mot Hops eller online med vänner.",
+      howTo: [
+        "Alla får lika många kort (24 med 3, 18 med 4, 15 med 5) och några ligger dolda i mitten: hunden.",
+        "I tur och ordning bjuder man Petite, Garde, Garde utan eller Garde mot, högre varje gång, eller passar. Den som bjuder högst spelar ensam mot de andra (med 5 kallar hon en kung och den som har den spelar med henne).",
+        "Med Petite eller Garde visar spelföraren hunden, tar upp den och lägger undan lika många kort: inga kungar eller oudlers.",
+        "Följ färg. Utan den måste du trumfa, och trumfa över om du kan; utan trumf spelar du valfritt kort. Excusen får spelas när som helst.",
+        "Till sist räknar spelföraren sina poäng. Oudlers (trumf 1, trumf 21 och Excusen) avgör målet: 56 poäng utan, 51 med en, 41 med två, 36 med alla tre.",
+      ],
+      tips: [
+        "Bjud på trumf och oudlers: ett tiotal trumf med en eller två oudlers är en bra Garde med 4.",
+        "Som försvarare, lägg dina poäng i stick som din sida vinner.",
+        "Skydda trumf 1: hamnar den hos motståndarna förlorar spelföraren en oudler.",
+      ],
+      faq: [
+        ["Är det spådomstarot?", "Nej. Fransk tarot är ett stickspel med 78 kort; här spår ingen framtiden."],
+        ["Hur räknas poängen?", "Oudlers och kungar 4,5, damer 3,5, riddare 2,5, knektar 1,5 och resten 0,5: totalt 91. En giv är värd 25 plus skillnaden, gånger kontraktet."],
+        ["Vad är en handfull?", "Med många trumf kan du visa dem när du spelar ditt första kort: 20, 30 eller 40 poäng till sidan som vinner."],
+        ["Hur spelar man med 5?", "Alla har 15 kort och hunden 3. Spelföraren kallar en kung och den som har den spelar med henne i hemlighet."],
+      ],
+    },
     koikoi: {
       intro:
         "Spela Koi-Koi gratis, tvåmansklassikern med hanafuda (japanska blomkort). Para ihop kort från samma månad, samla kombinationer som kallas yaku och bestäm när du får en ny: stanna och ta poängen, eller säg koi-koi och spela vidare för mer. Möt Hops på Lätt, Medel eller Svår i 3, 6 eller 12 månader.",

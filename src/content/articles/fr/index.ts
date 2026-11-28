@@ -1,4 +1,5 @@
 import t_how_to_play_101_okey from "./how-to-play-101-okey";
+import t_how_to_play_french_tarot from "./how-to-play-french-tarot";
 import t_how_to_play_color_lines from "./how-to-play-color-lines";
 import t_how_to_play_color_by_number from "./how-to-play-color-by-number";
 import t_how_to_play_categories_game from "./how-to-play-categories-game";
@@ -491,4 +492,5 @@ export const translations: TranslatedArticle[] = [
   t_how_to_play_categories_game,
   t_how_to_play_color_by_number,
   t_how_to_play_color_lines,
+  t_how_to_play_french_tarot,
 ];

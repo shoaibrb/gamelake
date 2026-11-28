@@ -1770,6 +1770,28 @@ const it: GuideSet = {
         ["Che cos'è la rivoluzione?", "Giocare un poker inverte l'ordine: il 3 diventa la carta più forte e il 2 la più debole, fino a un'altra rivoluzione."],
       ],
     },
+    tarot: {
+      intro:
+        "Gioca gratis ai tarocchi francesi, il gioco di carte dei caffè di Francia, non i tarocchi divinatori. Con 78 carte (quattro semi con il cavallo, 21 trionfi e la Scusa), un giocatore prende un contratto e gioca contro gli altri per fare i punti che chiedono i suoi oudler. In 3, 4 o 5 contro Hops o online con gli amici.",
+      howTo: [
+        "Ognuno riceve le stesse carte (24 in 3, 18 in 4, 15 in 5) e alcune restano coperte al centro: il cane.",
+        "A turno si dichiara Piccola, Guardia, Guardia senza o Guardia contro, sempre più alto, oppure si passa. Il più alto gioca da solo contro gli altri (in 5 chiama un re e chi lo ha gioca con lui).",
+        "Con Piccola o Guardia il dichiarante scopre il cane, lo prende in mano e scarta lo stesso numero di carte: niente re né oudler.",
+        "Bisogna rispondere al seme. Senza, devi tagliare, e più alto se puoi; senza trionfi, giochi una carta qualsiasi. La Scusa si gioca quando vuoi.",
+        "Alla fine il dichiarante conta i punti. Gli oudler (l'1 e il 21 di trionfo e la Scusa) fissano l'obiettivo: 56 punti senza, 51 con uno, 41 con due, 36 con tre.",
+      ],
+      tips: [
+        "Dichiara su trionfi e oudler: una decina di trionfi con uno o due oudler è una buona Guardia in 4.",
+        "In difesa, carica di punti le prese della tua squadra.",
+        "Proteggi l'1 di trionfo: se cade dall'altra parte, il dichiarante perde un oudler.",
+      ],
+      faq: [
+        ["Sono i tarocchi divinatori?", "No. I tarocchi francesi sono un gioco di prese con un mazzo da 78 carte; qui nessuno legge il futuro."],
+        ["Come si contano i punti?", "Oudler e re valgono 4,5, regine 3,5, cavalli 2,5, fanti 1,5 e le altre 0,5: 91 in tutto. La mano vale 25 più lo scarto, per il contratto."],
+        ["Cos'è una manciata?", "Con molti trionfi puoi mostrarli giocando la prima carta: 20, 30 o 40 punti a chi vince la mano."],
+        ["Come si gioca in 5?", "Ognuno ha 15 carte e il cane 3. Il dichiarante chiama un re e chi lo ha gioca con lui in segreto."],
+      ],
+    },
     koikoi: {
       intro:
         "Gioca gratis a Koi-Koi, il classico per due dell'hanafuda (le carte dei fiori giapponesi). Abbina carte dello stesso mese, raccogli combinazioni chiamate yaku e, quando ne fai una, decidi: fermarti e segnare, o dire koi-koi e continuare per di più. Sfida Hops a livello Facile, Medio o Difficile per 3, 6 o 12 mesi.",

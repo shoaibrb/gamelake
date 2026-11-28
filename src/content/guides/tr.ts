@@ -1771,6 +1771,28 @@ const tr: GuideSet = {
         ["Devrim nedir?", "Dörtlü atmak sıralamayı tersine çevirir: 3 en güçlü, 2 en zayıf kart olur, ta ki yeni bir devrime kadar."],
       ],
     },
+    tarot: {
+      intro:
+        "Fransız Tarotu'nu ücretsiz oyna: fal tarotu değil, Fransa'daki kafe masalarının kart oyunu. 78 kartla (süvarili dört renk, 21 koz ve Excuse) bir oyuncu kontrat alır ve diğerlerine karşı oynayarak oudler'larının istediği puanı toplamaya çalışır. 3, 4 ya da 5 kişi Hops'a karşı veya arkadaşlarınla çevrim içi.",
+      howTo: [
+        "Herkes aynı sayıda kart alır (3 kişide 24, 4'te 18, 5'te 15); birkaç kart ortada kapalı durur: köpek.",
+        "Sırayla Petite, Garde, Garde sans ya da Garde contre teklif edilir, her seferinde daha yüksek, ya da pas geçilir. En yüksek teklif veren tek başına diğerlerine karşı oynar (5 kişide bir papaz çağırır, o kartı tutan onunla oynar).",
+        "Petite veya Garde'da alan köpeği açar, eline alır ve aynı sayıda kartı ayırır: papaz ve oudler olmaz.",
+        "Açılan rengi takip et. Yoksa koz atmalısın, mümkünse daha yüksek; koz da yoksa istediğini oyna. Excuse her zaman oynanabilir.",
+        "Sonunda alan puanlarını sayar. Oudler'lar (koz 1, koz 21 ve Excuse) hedefi belirler: hiç yoksa 56, birle 51, ikiyle 41, üçüyle 36 puan.",
+      ],
+      tips: [
+        "Koz ve oudler'a göre teklif ver: 4 kişide bir iki oudler'la on kadar koz iyi bir Garde'dır.",
+        "Savunmada puanlarını kendi tarafının aldığı ellere ver.",
+        "Koz 1'i koru: karşı tarafa düşerse alan bir oudler kaybeder.",
+      ],
+      faq: [
+        ["Bu fal tarotu mu?", "Hayır. Fransız Tarotu 78 kartlık bir desteyle oynanan bir el alma oyunudur; burada kimse fal bakmaz."],
+        ["Puanlar nasıl sayılır?", "Oudler ve papazlar 4,5, kızlar 3,5, süvariler 2,5, valeler 1,5, diğerleri 0,5: toplam 91. El 25 artı fark, çarpı kontrat değerindedir."],
+        ["Avuç nedir?", "Çok kozun varsa ilk kartını oynarken gösterebilirsin: eli kazanan tarafa 20, 30 veya 40 puan."],
+        ["5 kişi nasıl oynanır?", "Herkesin 15 kartı, köpeğin 3 kartı olur. Alan bir papaz çağırır; o kartı tutan gizlice onunla oynar."],
+      ],
+    },
     koikoi: {
       intro:
         "Hanafuda'nın (Japon çiçek kartları) iki kişilik klasiği Koi-Koi'yi ücretsiz oyna. Aynı ayın kartlarını eşleştir, yaku denen setleri topla ve bir set yaptığında karar ver: durup puanı al ya da koi-koi deyip daha fazlası için devam et. Hops'a karşı Kolay, Orta ya da Zor seviyede 3, 6 veya 12 ay oyna.",

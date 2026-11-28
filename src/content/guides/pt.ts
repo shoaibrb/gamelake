@@ -1772,6 +1772,28 @@ const pt: GuideSet = {
         ["O que é uma revolução?", "Jogar quatro iguais inverte a ordem: o 3 vira a carta mais forte e o 2 a mais fraca, até outra revolução."],
       ],
     },
+    tarot: {
+      intro:
+        "Jogue grátis o tarô francês, o jogo de cartas das mesas de café da França, não o tarô de adivinhação. Com 78 cartas (quatro naipes com cavaleiro, 21 trunfos e a Desculpa), um jogador assume um contrato e joga contra os outros para fazer os pontos que seus oudlers pedem. Jogue com 3, 4 ou 5 contra o Hops ou online com amigos.",
+      howTo: [
+        "Cada jogador recebe as mesmas cartas (24 com 3, 18 com 4, 15 com 5) e algumas ficam viradas no centro: o cachorro.",
+        "Na sua vez aposte Pequena, Guarda, Guarda sem ou Guarda contra, sempre mais alto, ou passe. Quem aposta mais alto é o tomador e joga sozinho contra os outros (com 5, chama um rei e quem o tem joga com ele).",
+        "Com Pequena ou Guarda o tomador mostra o cachorro, junta à mão e separa o mesmo número de cartas: nada de reis nem oudlers.",
+        "Siga o naipe. Sem ele, trunfe, e trunfe mais alto se puder; sem trunfos, jogue qualquer carta. A Desculpa pode ser jogada a qualquer momento.",
+        "No fim o tomador conta seus pontos. Os oudlers (o 1 e o 21 de trunfo e a Desculpa) definem a meta: 56 pontos sem nenhum, 51 com um, 41 com dois, 36 com os três.",
+      ],
+      tips: [
+        "Aposte com trunfos e oudlers: uns dez trunfos com um ou dois oudlers dão uma boa Guarda com 4.",
+        "Na defesa, carregue de pontos as vazas que seu lado ganha.",
+        "Proteja o 1 de trunfo: se cair do outro lado, o tomador perde um oudler.",
+      ],
+      faq: [
+        ["É o tarô de adivinhação?", "Não. O tarô francês é um jogo de vazas com um baralho de 78 cartas; ninguém lê o futuro aqui."],
+        ["Como se contam os pontos?", "Oudlers e reis valem 4,5, damas 3,5, cavaleiros 2,5, valetes 1,5 e o resto 0,5: 91 no total. A mão vale 25 mais a diferença, vezes o contrato."],
+        ["O que é um punhado?", "Com muitos trunfos você pode mostrá-los ao jogar a primeira carta: vale 20, 30 ou 40 pontos para quem ganhar a mão."],
+        ["Como se joga com 5?", "Cada um tem 15 cartas e o cachorro 3. O tomador chama um rei e quem o tem joga com ele em segredo."],
+      ],
+    },
     koikoi: {
       intro:
         "Jogue Koi-Koi grátis, o clássico para dois do hanafuda (as cartas de flores japonesas). Junte cartas do mesmo mês, forme combinações chamadas yaku e, quando fizer uma, decida: parar e marcar ou pedir koi-koi e continuar atrás de mais. Jogue contra o Hops no Fácil, Médio ou Difícil por 3, 6 ou 12 meses.",

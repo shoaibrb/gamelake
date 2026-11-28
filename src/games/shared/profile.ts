@@ -313,7 +313,7 @@ export type GameResult = {
   board?: number;
 };
 
-const VS = new Set(["tictactoe", "connect4", "gomoku", "koikoi", "daifugo", "karuta", "shogi", "go", "chess", "battleship", "checkers", "reversi", "isolation", "ludo", "dominoes", "airhockey", "pingpong", "tabletennis", "mancala", "hearts", "spades", "belote", "chinesecheckers", "batak", "farkle", "okey", "okey101", "backgammon", "yatzy", "dotsandboxes", "cribbage", "memory", "pinochle", "shutthebox", "morris", "truco"]);
+const VS = new Set(["tictactoe", "connect4", "gomoku", "koikoi", "daifugo", "tarot", "karuta", "shogi", "go", "chess", "battleship", "checkers", "reversi", "isolation", "ludo", "dominoes", "airhockey", "pingpong", "tabletennis", "mancala", "hearts", "spades", "belote", "chinesecheckers", "batak", "farkle", "okey", "okey101", "backgammon", "yatzy", "dotsandboxes", "cribbage", "memory", "pinochle", "shutthebox", "morris", "truco"]);
 
 /** "Teach me" was used: count it for the achievement. Returns the updated profile. */
 export function noteTeach(p?: Profile | null): Profile {

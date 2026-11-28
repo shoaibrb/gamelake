@@ -1,0 +1,5 @@
+French Tarot card faces (78): the "Tarot Nouveau" deck published in Paris in 1898, scans from Wikimedia Commons
+(1898 Tarot Nouveau scans), public domain (the artwork's creators died more than 70 years ago).
+Cleaned for GameLake (28 Nov 2026): library stamps, maker's text and a tax stamp
+removed, straightened, rounded corners. m/ = half-size copies for small screens.
+Internal note only: nothing in the game names the deck or a maker (Shoaib, 28 Nov 2026).

@@ -409,6 +409,9 @@
   "src/games/tangram/strings.ts": [
    "tgStrings"
   ],
+  "src/games/tarot/strings.ts": [
+   "tarotStrings"
+  ],
   "src/games/thisorthat/engine.ts": [
    "L"
   ],

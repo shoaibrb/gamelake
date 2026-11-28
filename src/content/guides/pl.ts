@@ -1771,6 +1771,28 @@ const pl: GuideSet = {
         ["Co to jest rewolucja?", "Zagranie czwórki odwraca kolejność: 3 staje się najsilniejszą kartą, a 2 najsłabszą, aż do kolejnej rewolucji."],
       ],
     },
+    tarot: {
+      intro:
+        "Zagraj za darmo we francuskiego tarota, grę karcianą z francuskich kawiarni, a nie tarota do wróżenia. W 78 kart (cztery kolory z kawalerem, 21 atutów i Wymówka) jeden gracz bierze kontrakt i gra przeciw pozostałym, by zdobyć punkty, których żądają jego oudlery. We trzech, czterech lub pięciu z Hopsem albo online ze znajomymi.",
+      howTo: [
+        "Każdy dostaje tyle samo kart (24 we trzech, 18 we czterech, 15 w pięciu), a kilka leży zakrytych na środku: to pies.",
+        "Po kolei licytujecie Małą, Gardę, Gardę bez albo Gardę przeciw, za każdym razem wyżej, albo pasujecie. Najwyższy gra sam przeciw reszcie (w pięciu woła króla i jego posiadacz gra z nim).",
+        "Przy Małej lub Gardzie rozgrywający odkrywa psa, bierze go do ręki i odkłada tyle samo kart: bez królów i oudlerów.",
+        "Trzeba dokładać do koloru. Bez niego musisz przebić atutem, w miarę możliwości wyżej; bez atutów zagraj dowolną kartę. Wymówkę można zagrać zawsze.",
+        "Na końcu rozgrywający liczy punkty. Oudlery (atut 1, atut 21 i Wymówka) ustalają cel: 56 punktów bez żadnego, 51 z jednym, 41 z dwoma, 36 z trzema.",
+      ],
+      tips: [
+        "Licytuj na atutach i oudlerach: około dziesięciu atutów z jednym lub dwoma oudlerami to dobra Garda we czterech.",
+        "W obronie dokładaj punkty do lew, które bierze twoja strona.",
+        "Chroń atutową jedynkę: jeśli trafi do drugiej strony, rozgrywający traci oudlera.",
+      ],
+      faq: [
+        ["Czy to tarot do wróżenia?", "Nie. Francuski tarot to gra w lewy talią 78 kart; nikt tu nie wróży."],
+        ["Jak liczy się punkty?", "Oudlery i króle po 4,5, damy 3,5, kawalerowie 2,5, walety 1,5, reszta po 0,5: razem 91. Rozdanie warte jest 25 plus różnica, razy kontrakt."],
+        ["Co to jest garść?", "Mając dużo atutów, możesz je pokazać przy pierwszej karcie: 20, 30 lub 40 punktów dla strony, która wygra."],
+        ["Jak gra się w pięciu?", "Każdy ma 15 kart, a pies 3. Rozgrywający woła króla, a jego posiadacz gra z nim w tajemnicy."],
+      ],
+    },
     koikoi: {
       intro:
         "Zagraj za darmo w Koi-Koi, klasyczną grę dla dwojga w hanafudę (japońskie karty kwiatowe). Łącz karty z tego samego miesiąca, zbieraj układy zwane yaku, a gdy ułożysz nowy, zdecyduj: zatrzymać się i zapisać punkty czy powiedzieć koi-koi i grać dalej po więcej. Graj z Hopsem na poziomie Łatwy, Średni lub Trudny przez 3, 6 albo 12 miesięcy.",

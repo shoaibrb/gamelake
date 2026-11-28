@@ -1772,6 +1772,28 @@ const de: GuideSet = {
         ["Was ist eine Revolution?", "Ein Vierling dreht die Reihenfolge um: die 3 wird die stärkste Karte und die 2 die schwächste, bis zur nächsten Revolution."],
       ],
     },
+    tarot: {
+      intro:
+        "Spiele kostenlos französisches Tarot, das Kartenspiel der französischen Cafés, nicht das Wahrsage-Tarot. Mit 78 Karten (vier Farben mit Reiter, 21 Trümpfe und die Excuse) übernimmt ein Spieler ein Spiel und spielt gegen die anderen, um die Punkte zu holen, die seine Oudler verlangen. Zu dritt, zu viert oder zu fünft gegen Hops oder online mit Freunden.",
+      howTo: [
+        "Alle bekommen gleich viele Karten (24 zu dritt, 18 zu viert, 15 zu fünft), ein paar liegen verdeckt in der Mitte: der Hund.",
+        "Reihum wird gereizt: Kleine, Garde, Garde ohne oder Garde gegen, jeweils höher, oder Passe. Der Höchste spielt allein gegen die anderen (zu fünft ruft er einen König; wer ihn hat, spielt mit ihm).",
+        "Bei Kleine oder Garde zeigt der Spieler den Hund, nimmt ihn auf und legt gleich viele Karten ab: keine Könige, keine Oudler.",
+        "Farbe muss bedient werden. Ohne sie musst du trumpfen und, wenn möglich, höher trumpfen; ohne Trumpf spielst du eine beliebige Karte. Die Excuse geht immer.",
+        "Am Ende zählt der Spieler seine Punkte. Die Oudler (Trumpf 1, Trumpf 21 und die Excuse) bestimmen das Ziel: 56 Punkte ohne, 51 mit einem, 41 mit zwei, 36 mit allen drei.",
+      ],
+      tips: [
+        "Reize auf Trümpfe und Oudler: etwa zehn Trümpfe mit ein oder zwei Oudlern sind zu viert eine gute Garde.",
+        "In der Verteidigung gib deine Punkte in die Stiche, die deine Seite gewinnt.",
+        "Schütze die Trumpf-1: fällt sie an die andere Seite, verliert der Spieler einen Oudler.",
+      ],
+      faq: [
+        ["Ist das Wahrsage-Tarot?", "Nein. Französisches Tarot ist ein Stichspiel mit 78 Karten; hier sagt niemand die Zukunft voraus."],
+        ["Wie werden die Punkte gezählt?", "Oudler und Könige zählen 4,5, Damen 3,5, Reiter 2,5, Buben 1,5, alle anderen 0,5: zusammen 91. Ein Spiel zählt 25 plus den Abstand, mal dem Spielwert."],
+        ["Was ist eine Poignée?", "Mit vielen Trümpfen darfst du sie beim ersten Ausspielen zeigen: 20, 30 oder 40 Punkte für die Seite, die gewinnt."],
+        ["Wie geht Tarot zu fünft?", "Jeder hat 15 Karten, der Hund 3. Der Spieler ruft einen König; wer ihn hat, spielt heimlich mit ihm."],
+      ],
+    },
     koikoi: {
       intro:
         "Spiel Koi-Koi kostenlos, den Klassiker für zwei aus dem Hanafuda (japanische Blumenkarten). Lege Karten desselben Monats zusammen, sammle Kombinationen namens Yaku und entscheide bei jeder neuen: aufhören und punkten oder Koi-Koi rufen und für mehr weiterspielen. Spiel gegen Hops auf Leicht, Mittel oder Schwer über 3, 6 oder 12 Monate.",

@@ -269,6 +269,33 @@ once, `pending`) / `{next}`; each seat sees the game turned so it is seat 0, oth
 only. On a tight online table (`data-online`) the field never catches taps (`.field { pointer-events: none }`, buttons above it).
 Two-browser tests: `/home/claude/tests/cardsnet/net.py koikoi|daifugo` (the local guest limit lives in D1 `attempts`: clear it between many runs).
 
+## French Tarot (jeu de tarot, 28 Nov 2026)
+`src/games/tarot/` (id `tarot`; en French Tarot /games/french-tarot/, fr Tarot /fr/jeux/jeu-de-tarot/, plain names elsewhere; `indexIn` en + fr:
+Ahrefs FR jeu de tarot 66K KD 17, US french tarot 800, every other market under 900; research in the project doc gamelake-french-tarot).
+Shoaib approved the standalone "Parisian brasserie" look (canvas https://claude.ai/artifact/8LNZ7WgUCxwi9HJADVmEyp; no flags, French by
+textures): its own bar is a lacquered shop-front fascia (`.fascia`, `data-gl-bar`: brass round buttons, HopChip, gilt "Tarot" in
+Playfair small caps, AudioMenu, DndEye, full screen), green baize in a walnut rail, cream enamel plaques, paper cartouches, a Seyès
+notebook score sheet (Caveat), gilt buttons. Fonts boardroom.css + letterpress.css + velvet.css. Own start card (cartouche, Play
+sticky), deal-end cartouche with a Made/Down stamp, match end = `cozyEnd`. Upright on phones (`UPRIGHT`).
+- Cards: the 1898 Tarot Nouveau (public domain), cleaned (stamps, maker's text removed), `public/tarot/<key>.webp` 400 × 720 + `m/` 200 ×
+  360 (srcSet); keys t1–t21, tx, s/h/d/c + 1–10 J C Q K. SOURCE.txt is an internal note: nothing in the game names the deck or a maker
+  (Shoaib's condition). The old cards have no indices: `Face` draws a corner index (trumps a dark badge, suits a cream tag; fr V C D R).
+- `engine.ts` (pure, shared with the table): FFT rules for 3/4/5, ids suit × 14 + rank − 1, trumps 56–76, Excuse 77, points doubled
+  (`pts2`), contracts Petite/Garde/Garde sans/Garde contre (`MULT`), `NEED` 56/51/41/36, dog/écart (`canDiscard`), 5 players call a
+  King (`callOptions`), follow/trump/over-trump (`legalFor`), handfuls, petit au bout, slam, Excuse exchange; play goes to the RIGHT
+  (seat s + 1 is on s's right: `POS` in the page). Bots: bids by `handStrength` (`BID_AT` per level), Easy loose, Normal `heuristic`,
+  Hard samples hidden hands (`guessWorld` + `rollout`, ~2 ms a move; never reads hidden cards). `botStep` = one step for whoever acts.
+  Sims `/home/claude/tools/tarot/sim.ts` (invariants: cards accounted for, scores sum to 0), `plugsim.ts` (plugin 2–5 seats, no leaks).
+- Teach me = the Hard move with its reason (`Why` → `t.teach`), Hops' bid, his discards, his King. Board = vs (`finishVs("tarot")`).
+- Online 2–5: turn plugin `tables/src/plugins/tarot.ts` (a table of 2 plays the three-player game with Hops; option `deals` 3/5/10;
+  moves `{bid}` `{call}` `{discard}` `{card, show}` `{next}`; the view hides other hands, the dog until turned over, the écart (taker
+  only) and the hidden partner until the called King falls; engine seats stay as they are, the page turns the table round `me`).
+- Guides: page guides in 12, en how-to-play-french-tarot, fr regles-du-tarot (the scoring section answers "comment compter les points
+  au tarot"), diagram kind `tarot` (`TarotDiagram.tsx`, the real card faces). Cover `/home/claude/tools/tarot/cover/make.py`.
+  Music gameMusic `tarot` (café musette), own sounds `audio.ts` (`trSfx`). Tests `/home/claude/tests/tarot/play.py pc|ph [locale]
+  [players]` (out/ on 8791, a whole match through the real UI to the end card; `__GL_TEST__` plays Hops' seats fast), `net.py`
+  (wrangler dev 8788 + pages dev 8790, two browsers to both end cards).
+
 ## Reaction Time Test (반응속도 테스트, 21 Nov 2026)
 `src/games/reaction/` (id `reaction`, /games/reaction-time-test/, ko 반응속도 테스트 80K KD 6 + 반응속도 9.7K; "Signal Lab" look, own Cozy frame).
 `engine.ts` (shared with the table): five tries (`TRIES`), seeded waits 1.5–4.5 s and Aim spots (`plan(seed)`), times clamped 100–1500 ms

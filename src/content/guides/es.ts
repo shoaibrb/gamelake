@@ -1772,6 +1772,28 @@ const es: GuideSet = {
         ["¿Qué es una revolución?", "Jugar cuatro iguales invierte el orden: el 3 pasa a ser la más fuerte y el 2 la más débil, hasta otra revolución."],
       ],
     },
+    tarot: {
+      intro:
+        "Juega gratis al tarot francés, el juego de cartas que Francia juega en la mesa del café, no el tarot de adivinación. Con 78 cartas (cuatro palos con caballo, 21 triunfos y la Excusa), un jugador toma un contrato y juega contra los demás para hacer los puntos que piden sus oudlers. Juega a 3, 4 o 5 contra Hops en Fácil, Normal o Difícil, o en línea con amigos.",
+      howTo: [
+        "Cada jugador recibe las mismas cartas (24 a 3, 18 a 4, 15 a 5) y unas pocas quedan boca abajo en el centro: el perro.",
+        "Por turnos se puja Pequeña, Guardia, Guardia sin o Guardia contra, cada vez más alto, o se pasa. Quien puja más alto es el tomador y juega solo contra los demás (a 5 llama a un rey y quien lo tiene juega con él).",
+        "Con Pequeña o Guardia el tomador enseña el perro, lo suma a su mano y aparta las mismas cartas: ni reyes ni oudlers.",
+        "Hay que seguir el palo. Sin él, debes fallar con triunfo y subir por encima del triunfo jugado si puedes; sin triunfos, juega cualquier carta. La Excusa se juega cuando quieras.",
+        "Al final el tomador cuenta sus puntos. Los oudlers (el 1 y el 21 de triunfo y la Excusa) fijan la meta: 56 puntos sin ninguno, 51 con uno, 41 con dos y 36 con los tres.",
+      ],
+      tips: [
+        "Puja con triunfos y oudlers: unos diez triunfos con uno o dos oudlers es una buena Guardia a 4.",
+        "En defensa, carga de puntos las bazas que gana tu lado.",
+        "Protege el 1 de triunfo: si cae en el otro lado, el tomador pierde un oudler.",
+      ],
+      faq: [
+        ["¿Es el tarot de adivinación?", "No. El tarot francés es un juego de bazas con una baraja de 78 cartas; aquí nadie lee el futuro."],
+        ["¿Cómo se cuentan los puntos?", "Oudlers y reyes valen 4,5, reinas 3,5, caballos 2,5, sotas 1,5 y el resto 0,5: 91 en total. La mano vale 25 más la diferencia, por el contrato."],
+        ["¿Qué es un puñado?", "Con muchos triunfos puedes enseñarlos al jugar tu primera carta: suma 20, 30 o 40 puntos a quien gane la mano."],
+        ["¿Cómo se juega a 5?", "Cada uno tiene 15 cartas y el perro 3. El tomador llama a un rey y quien lo tiene juega con él en secreto."],
+      ],
+    },
     koikoi: {
       intro:
         "Juega gratis al Koi-Koi, el clásico para dos del hanafuda (las cartas de flores japonesas). Junta cartas del mismo mes, reúne combinaciones llamadas yaku y, cuando hagas una, decide: plantarte y sumar, o cantar koi-koi y seguir a por más. Juega contra Hops en Fácil, Medio o Difícil durante 3, 6 o 12 meses.",

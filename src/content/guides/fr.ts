@@ -1773,6 +1773,28 @@ const fr: GuideSet = {
         ["Qu'est-ce qu'une révolution ?", "Poser un carré renverse l'ordre : le 3 devient la plus forte et le 2 la plus faible, jusqu'à une autre révolution."],
       ],
     },
+    tarot: {
+      intro:
+        "Joue au tarot gratuitement en ligne, le jeu de cartes des tables de café, à 3, 4 ou 5 joueurs. Avec les 78 cartes (quatre couleurs avec le cavalier, 21 atouts et l'Excuse), un joueur prend et joue contre les autres pour réaliser les points que demandent ses bouts. Joue contre Hops en Facile, Normal ou Difficile, ou en ligne avec tes amis, en 3, 5 ou 10 donnes.",
+      howTo: [
+        "Chacun reçoit le même nombre de cartes (24 à 3 joueurs, 18 à 4, 15 à 5) et quelques-unes vont face cachée au milieu : le chien.",
+        "Chacun parle à son tour : Petite, Garde, Garde sans ou Garde contre, toujours plus haut, ou passe. Le plus fort enchérisseur est le preneur et joue seul contre les autres (à 5, il appelle un roi et celui qui l'a joue avec lui).",
+        "En Petite ou en Garde, le preneur retourne le chien, le prend dans sa main et fait son écart du même nombre de cartes : ni roi ni bout. En Garde sans, le chien compte pour lui sans être vu ; en Garde contre, il va à la défense.",
+        "Il faut fournir à la couleur demandée. Sans elle, tu dois couper, et monter au-dessus des atouts déjà joués si tu peux ; sans atout, tu défausses ce que tu veux. L'Excuse se joue à tout moment et ne se perd jamais.",
+        "À la fin, le preneur compte les points de ses plis. Les trois bouts (le petit, le 21 et l'Excuse) fixent le contrat : 56 points sans bout, 51 avec un, 41 avec deux, 36 avec les trois. S'il réussit, chaque défenseur le paie ; s'il chute, c'est lui qui paie.",
+      ],
+      tips: [
+        "Prends sur tes atouts et tes bouts : une dizaine d'atouts avec un ou deux bouts fait une bonne Garde à 4.",
+        "En défense, charge les plis gagnés par ton camp avec tes rois et tes honneurs, et laisse le moins de points possible au preneur.",
+        "Protège le petit : s'il tombe chez l'adversaire, le preneur perd un bout. Le mener au dernier pli rapporte la prime du petit au bout.",
+      ],
+      faq: [
+        ["Comment compter les points au tarot ?", "Les bouts et les rois valent 4,5 points, les dames 3,5, les cavaliers 2,5, les valets 1,5 et les autres cartes 0,5, soit 91 en tout. Le preneur doit faire 36 à 56 points selon ses bouts ; la donne vaut 25 plus l'écart, multiplié par le contrat (×1, ×2, ×4 ou ×6)."],
+        ["Qu'est-ce qu'une poignée ?", "Avec beaucoup d'atouts, tu peux les montrer en jouant ta première carte : 10, 13 ou 15 atouts à 4 joueurs (simple, double, triple poignée). Elle rapporte 20, 30 ou 40 points au camp qui gagne la donne."],
+        ["Comment joue-t-on au tarot à 5 ?", "Chacun a 15 cartes et le chien en a 3. Le preneur appelle un roi : celui qui l'a joue avec lui, en secret jusqu'à ce que le roi tombe, et ils partagent le gain."],
+        ["Peut-on jouer au tarot gratuitement contre l'ordinateur ?", "Oui : ici tu joues contre Hops à trois niveaux, sans inscription ni téléchargement, ou en ligne avec 2 à 4 amis."],
+      ],
+    },
     koikoi: {
       intro:
         "Jouez gratuitement au Koi-Koi, le grand classique à deux du hanafuda (les cartes à fleurs japonaises). Associez les cartes du même mois, réunissez des combinaisons appelées yaku et, quand vous en faites une, décidez : vous arrêter et marquer, ou annoncer koi-koi et continuer pour plus. Affrontez Hops en Facile, Moyen ou Difficile sur 3, 6 ou 12 mois.",

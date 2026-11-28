@@ -1773,6 +1773,28 @@ const nl: GuideSet = {
         ["Wat is een revolutie?", "Vier gelijke kaarten draaien de volgorde om: 3 wordt de sterkste en 2 de zwakste, tot de volgende revolutie."],
       ],
     },
+    tarot: {
+      intro:
+        "Speel gratis Frans tarot, het kaartspel van de Franse cafés, niet het waarzeg-tarot. Met 78 kaarten (vier kleuren met een ruiter, 21 troeven en de Excuse) neemt één speler een contract en speelt tegen de anderen om de punten te halen die zijn oudlers vragen. Met 3, 4 of 5 tegen Hops of online met vrienden.",
+      howTo: [
+        "Iedereen krijgt evenveel kaarten (24 met 3, 18 met 4, 15 met 5) en een paar liggen dicht in het midden: de hond.",
+        "Om de beurt bied je Petite, Garde, Garde zonder of Garde tegen, steeds hoger, of je past. De hoogste speelt alleen tegen de anderen (met 5 roept hij een heer en wie die heeft, speelt met hem).",
+        "Bij Petite of Garde laat de nemer de hond zien, neemt hem op en legt evenveel kaarten weg: geen heren of oudlers.",
+        "Je moet kleur bekennen. Zonder die kleur moet je troeven, en zo mogelijk overtroeven; zonder troef speel je wat je wilt. De Excuse mag altijd.",
+        "Aan het eind telt de nemer zijn punten. De oudlers (troef 1, troef 21 en de Excuse) bepalen het doel: 56 punten zonder, 51 met één, 41 met twee, 36 met drie.",
+      ],
+      tips: [
+        "Bied op troeven en oudlers: zo'n tien troeven met een of twee oudlers is met 4 een goede Garde.",
+        "Geef in de verdediging je punten mee aan slagen die jouw kant wint.",
+        "Bescherm de troef 1: valt die aan de andere kant, dan verliest de nemer een oudler.",
+      ],
+      faq: [
+        ["Is dit het waarzeg-tarot?", "Nee. Frans tarot is een slagenspel met 78 kaarten; niemand voorspelt hier de toekomst."],
+        ["Hoe tel je de punten?", "Oudlers en heren 4,5, vrouwen 3,5, ruiters 2,5, boeren 1,5 en de rest 0,5: samen 91. Een spel is 25 plus het verschil waard, maal het contract."],
+        ["Wat is een handvol?", "Met veel troeven mag je ze bij je eerste kaart laten zien: 20, 30 of 40 punten voor de kant die wint."],
+        ["Hoe speel je met 5?", "Iedereen heeft 15 kaarten en de hond 3. De nemer roept een heer en wie die heeft, speelt in het geheim met hem."],
+      ],
+    },
     koikoi: {
       intro:
         "Speel gratis Koi-Koi, de klassieker voor twee met hanafuda (Japanse bloemenkaarten). Combineer kaarten van dezelfde maand, verzamel combinaties die yaku heten en kies bij elke nieuwe: stoppen en scoren, of koi-koi roepen en doorspelen voor meer. Speel tegen Hops op Makkelijk, Gemiddeld of Moeilijk over 3, 6 of 12 maanden.",
