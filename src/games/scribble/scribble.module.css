@@ -38,6 +38,12 @@
     height: clamp(520px, calc(100svh - 236px), 900px);
   }
 }
+/* phones play it sideways only: there the paper is the whole visible screen (scrolled to, or in full screen) */
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 540px) {
+  .root {
+    height: 100svh;
+  }
+}
 .frame {
   display: block;
   width: 100%;

@@ -20,6 +20,8 @@ import { ACCOUNT_EVENT, getAccount } from "@/lib/account";
 import { cloudReady, flushCloud, loadCloud, saveCloud } from "@/lib/cloudSave";
 import type { Locale } from "@/lib/i18n";
 import { GameShell } from "../shared/GameShell";
+import { useUprightPhone } from "../shared/edgeFrame";
+import { lockLandscape, TurnSideways } from "../shared/TurnSideways";
 import { cozyEnd, useCozy } from "../shared/cozy/Cozy";
 import cz from "../shared/cozy/cozy.module.css";
 import { addFontCss } from "../shared/fontLink";
@@ -39,6 +41,8 @@ const LATER = "gl-signup-later";
 export function Scribble({ locale }: { locale: Locale }) {
   const t = scribbleStrings[locale];
   const ctl = useCozy();
+  // phones play sideways only (Shoaib, 29 Nov 2026: upright was too cramped to draw and fight in)
+  const upright = useUprightPhone();
   const frame = useRef<HTMLIFrameElement>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
 
@@ -142,7 +146,10 @@ export function Scribble({ locale }: { locale: Locale }) {
       if (e.origin !== location.origin || e.source !== frame.current?.contentWindow) return;
       const d = e.data as { scribble?: string; won?: boolean; streak?: number; data?: unknown; d?: unknown } | null;
       if (!d || typeof d !== "object") return;
-      if (d.scribble === "full") ctl.toggleFull();
+      if (d.scribble === "full") {
+        if (!ctl.full && matchMedia("(pointer: coarse)").matches) lockLandscape();
+        ctl.toggleFull();
+      }
       else if (d.scribble === "online") {
         if (table.available === false) return;
         table.setProblem(null);
@@ -177,7 +184,12 @@ export function Scribble({ locale }: { locale: Locale }) {
     window.addEventListener("message", on);
     return () => window.removeEventListener("message", on);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ctl.toggleFull, table.available]);
+  }, [ctl.toggleFull, ctl.full, table.available]);
+
+  // an offline round waits while the turn card covers the game
+  useEffect(() => {
+    frame.current?.contentWindow?.postMessage({ scribbleHold: upright }, location.origin);
+  }, [upright]);
 
   // tell the game whether the page is in full screen (its pencil button shows enter or exit)
   useEffect(() => {
@@ -220,11 +232,20 @@ export function Scribble({ locale }: { locale: Locale }) {
           allow="clipboard-write; autoplay"
           onLoad={() => {
             frame.current?.contentWindow?.postMessage({ scribbleFull: ctl.full }, location.origin);
+            frame.current?.contentWindow?.postMessage({ scribbleHold: upright }, location.origin);
             void pull();
             // the frame came back (a reload) during a round: seat it again
             if (seat && view) post({ scribbleNet: { on: true, me: view.you, n: view.seats.length, round: view.round } });
           }}
         />
+        {upright && (
+          <TurnSideways
+            locale={locale}
+            name={t.title}
+            waits={!online}
+            look={{ bg: "#f6f1e4", ink: "#1f1a17", card: "#fffdf6", line: "#1d4ed8", font: '"Patrick Hand", "Comic Sans MS", cursive' }}
+          />
+        )}
         {ask && (
           <Suspense fallback={null}>
             <SignUpSheet

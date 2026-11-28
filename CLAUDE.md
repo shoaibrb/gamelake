@@ -1597,6 +1597,9 @@ folder (the framed copy: FRAMED full screen, the round message and "online play 
   screen an eye sits before the full-screen button (`#dnd`, html `.fs`): it folds the header away (`.nobar`, `HH` 0; drawing sizes
   use `HHB`, the header's own height, so they don't change) and a faint eye on the right edge (`#eye`, 40% after 2.6 s) brings it
   back; leaving full screen shows it again. Built inside the frame (the site's DndEye can't reach a canvas in an iframe).
+- Phones play it sideways only (Shoaib, 29 Nov 2026: upright was too cramped): an upright phone gets `TurnSideways` in the paper
+  look, the page posts `{scribbleHold}` so an offline round's clock waits behind it (game.js `held`), the full-screen request locks
+  landscape, and a sideways phone's page view gives the paper the whole screen height.
 - Board `scribble-solo` = best win streak on the ladder (the frame posts `streak` with a ladder win; party rounds and losses are
   practice); online rounds go to the Online board from the table.
 - Words in 12 languages (28 Nov 2026): `js/i18n.js` holds the English (`EN` page lines, `XEN` lines the fight code says,
@@ -2030,7 +2033,7 @@ Pool's own sound). Own-frame games use only `AudioMenu` (one speaker button, see
 Effects and music stay separate switches; music never goes through the effects gain.
 
 ## Sideways-only games (Shoaib, 21 Nov 2026)
-Three-Legged Dash, Huddle Up and Cinder Cove play on a phone held sideways only. While a touch screen is upright during play, the shared
+Three-Legged Dash, Huddle Up, Cinder Cove and Scribble Scuffle play on a phone held sideways only. While a touch screen is upright during play, the shared
 `TurnSideways` card (`src/games/shared/TurnSideways.tsx`, 12 locales, portalled, in the game's colours via `look`) covers the screen;
 same-device play waits behind it (each game stops its own clock: `upright`/`uprightRef`), online can't wait so the card only asks to
 turn. The tap that starts play calls `lockLandscape()` (works where the browser allows it, not on iPhones). Start cards stay usable

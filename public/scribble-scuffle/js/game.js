@@ -194,9 +194,12 @@ function dropScribble(st) {
 
 /* ---------------- loop ---------------- */
 let last = 0, acc = 0;
+// the page's "turn your phone sideways" card is up: an offline round waits behind it (online can't wait)
+let held = false;
+addEventListener('message', e => { if (e.origin === location.origin && e.data && typeof e.data.scribbleHold === 'boolean') held = e.data.scribbleHold; });
 function frame(t) {
   requestAnimationFrame(frame);
-  const dt = Math.min(0.1, (t - last) / 1000 || 0); last = t; S.t += dt;
+  const dt = held && !NET.on ? 0 : Math.min(0.1, (t - last) / 1000 || 0); last = t; S.t += dt;
   g.setTransform(1, 0, 0, 1, 0, 0);
   g.clearRect(0, 0, inkCanvas.width, inkCanvas.height);
   const m = S.mode;
