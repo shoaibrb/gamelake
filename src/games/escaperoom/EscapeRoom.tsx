@@ -931,7 +931,7 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
 
   /* ---------------- cards ---------------- */
   const files = (
-    <div className={e.files}>
+    <div className={e.files} data-gl-menu="">
       <span className={e.kick}>{x.caseFiles}</span>
       {(() => {
         // one case open (the one picked), the others on a shelf under it: the card never grows with the number of cases
