@@ -38,7 +38,7 @@ export type WallGame = {
   season?: boolean;
   playtest?: boolean;
   seats: string;
-  /** plays over the last year (two significant figures), from the build; the page refreshes them from /api/popular */
+  /** plays over the last year, from the build; the page refreshes them from /api/popular */
   plays?: number;
   fresh?: boolean;
   hot?: boolean;
@@ -153,9 +153,20 @@ const SPARK = (
 
 const fmts = new Map<string, Intl.NumberFormat>();
 const fmt = (locale: Locale, n: number) => {
-  if (!fmts.has(locale)) fmts.set(locale, new Intl.NumberFormat(locale, { notation: "compact", maximumFractionDigits: 1 }));
+  if (!fmts.has(locale)) fmts.set(locale, new Intl.NumberFormat(locale));
   return fmts.get(locale)!.format(n);
 };
+const PERSON = (
+  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
+    <circle cx="12" cy="8" r="3.6" />
+    <path d="M5 20.5c1-3.6 3.8-5.6 7-5.6s6 2 7 5.6" />
+  </svg>
+);
+const PLAY = (
+  <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M7 4.5v15l12.5-7.5z" fill="currentColor" />
+  </svg>
+);
 
 function Tile({ g, locale, big, shine, delay }: { g: WallGame; locale: Locale; big?: boolean; shine?: boolean; delay?: number }) {
   const t = wallStrings[locale];
@@ -165,7 +176,7 @@ function Tile({ g, locale, big, shine, delay }: { g: WallGame; locale: Locale; b
       className={`${w.tile} ${big ? w.big : ""}`}
       data-game={g.id}
       data-clip={g.clip}
-      aria-label={g.name}
+      aria-label={[g.name, t.seats(g.min, g.max), g.plays ? t.plays(fmt(locale, g.plays)) : ""].filter(Boolean).join(", ")}
       style={shine ? ({ "--shine-delay": `${delay ?? 0}s` } as React.CSSProperties) : undefined}
     >
       <span className={w.media} data-thumb="">
@@ -195,7 +206,18 @@ function Tile({ g, locale, big, shine, delay }: { g: WallGame; locale: Locale; b
           {g.kindName}
         </span>
         <span className={w.name}>{g.name}</span>
-        <span className={w.meta}>{g.plays ? `${g.seats} · ${t.plays(fmt(locale, g.plays))}` : g.seats}</span>
+        <span className={w.meta}>
+          <span title={t.seats(g.min, g.max)}>
+            {PERSON}
+            {g.min === g.max ? g.min : `${g.min}–${g.max}`}
+          </span>
+          {g.plays ? (
+            <span title={t.plays(fmt(locale, g.plays))}>
+              {PLAY}
+              {fmt(locale, g.plays)}
+            </span>
+          ) : null}
+        </span>
       </span>
       <span className={w.bar} aria-hidden="true" />
     </IntentLink>
@@ -254,7 +276,7 @@ export function HomeWall({
     const hot = new Set(live.ids.slice(0, 8));
     return games.map((g) => {
       const n = live.plays[g.id];
-      return { ...g, plays: typeof n === "number" && n >= 100 ? n : g.plays, hot: !g.fresh && hot.has(g.id) };
+      return { ...g, plays: typeof n === "number" && n > 0 ? n : g.plays, hot: !g.fresh && hot.has(g.id) };
     });
   }, [games, live]);
   const byId = useMemo(() => new Map(all.map((g) => [g.id, g])), [all]);
@@ -284,7 +306,9 @@ export function HomeWall({
     writeUrl(next);
     if (toTop) requestAnimationFrame(() => barRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
   }, []);
-  const flip = (k: Players | "online" | "local") => update({ ...f, [k]: !f[k] });
+  // Online and Same device are two different ways to play: picking one drops the other
+  const flip = (k: Players | "online" | "local") =>
+    update({ ...f, [k]: !f[k], ...(k === "online" && !f.online ? { local: false } : {}), ...(k === "local" && !f.local ? { online: false } : {}) });
   const flipCat = (c: Category, toTop = false) => update({ ...f, cats: f.cats.includes(c) ? f.cats.filter((x) => x !== c) : [...f.cats, c] }, toTop);
 
   const closeMore = useCallback(() => setMore(false), []);

@@ -3,7 +3,7 @@
 import { writeFileSync } from "node:fs";
 
 const cleanPlays = (p) =>
-  Object.fromEntries(Object.entries(p && typeof p === "object" ? p : {}).filter(([k, v]) => /^[a-z0-9-]{1,40}$/.test(k) && Number.isFinite(v) && v >= 100));
+  Object.fromEntries(Object.entries(p && typeof p === "object" ? p : {}).filter(([k, v]) => /^[a-z0-9-]{1,40}$/.test(k) && Number.isFinite(v) && v > 0));
 const url = process.env.POPULAR_URL || "https://gamelake.com/api/popular";
 try {
   const ctrl = new AbortController();

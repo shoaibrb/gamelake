@@ -1193,7 +1193,7 @@ async function handle(ctx: EventContext<Env, string, unknown>, db: D1Database, u
       });
       return json(conf, 200, { "cache-control": "public, max-age=60" });
     }
-    // This week's most played games, ranked by game starts, and each game's plays over the year (rounded). Read before every build
+    // This week's most played games, ranked by game starts, and each game's plays over the year. Read before every build
     // (scripts/popular.mjs) to order category pages; cached for an hour.
     if (path === "popular" && method === "GET") {
       const cache = (caches as unknown as { default: Cache }).default;
@@ -1205,16 +1205,14 @@ async function handle(ctx: EventContext<Env, string, unknown>, db: D1Database, u
         .prepare("SELECT page FROM traffic WHERE kind = 'start' AND day >= ? GROUP BY page ORDER BY SUM(n) DESC LIMIT 300")
         .bind(since)
         .all<{ page: string }>();
-      // plays: game starts over the last year, kept to two significant figures (the home page shows "1.2K plays"), only from 100
+      // plays: game starts over the last year (the home page shows them under each cover's name)
       const all = await db
-        .prepare("SELECT page, SUM(n) AS n FROM traffic WHERE kind = 'start' AND day >= ? GROUP BY page HAVING SUM(n) >= 100")
+        .prepare("SELECT page, SUM(n) AS n FROM traffic WHERE kind = 'start' AND day >= ? GROUP BY page")
         .bind(new Date(Date.now() - 365 * 86400000).toISOString().slice(0, 10))
         .all<{ page: string; n: number }>();
       const plays: Record<string, number> = {};
       for (const r of all.results ?? []) {
-        if (!PAGES.has(r.page)) continue;
-        const k = 10 ** Math.max(0, Math.floor(Math.log10(r.n)) - 1);
-        plays[r.page] = Math.floor(r.n / k) * k;
+        if (PAGES.has(r.page) && r.n > 0) plays[r.page] = r.n;
       }
       const res = json({ updated: utcDay(), ids: (rows.results ?? []).map((r) => r.page).filter((p) => PAGES.has(p)), plays }, 200, {
         "cache-control": "public, max-age=3600",

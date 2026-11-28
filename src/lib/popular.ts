@@ -30,8 +30,8 @@ export function topPlayed<T extends { id: string }>(list: T[]): T | null {
   return top && RANK.has(top.id) ? top : null;
 }
 
-/** Plays over the last year at the time of the build, two significant figures (only games with 100+). */
+/** Plays over the last year at the time of the build. */
 export function playsOf(id: string): number | undefined {
   const n = PLAYS[id];
-  return typeof n === "number" && n >= 100 ? n : undefined;
+  return typeof n === "number" && n > 0 ? n : undefined;
 }
