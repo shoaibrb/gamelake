@@ -1,4 +1,5 @@
 import { IntentLink as Link } from "@/components/IntentLink";
+import { orgRef } from "@/lib/orgSchema";
 import { countLine } from "@/lib/countLine";
 import { coverAlt, coverUrl } from "@/lib/gameCovers";
 import { hreflang, localePath, type Locale } from "@/lib/i18n";
@@ -174,7 +175,7 @@ export function ValentineView({ locale }: { locale: Locale }) {
       description: w.description,
       url,
       inLanguage: hreflang[locale],
-      publisher: { "@type": "Organization", name: "GameLake", url: siteUrl },
+      publisher: orgRef,
       mainEntity: {
         "@type": "ItemList",
         numberOfItems: all.length,

@@ -1,4 +1,5 @@
 import { IntentLink as Link } from "@/components/IntentLink";
+import { orgRef } from "@/lib/orgSchema";
 import {
   couplesAlternates,
   couplesGames,
@@ -66,7 +67,7 @@ export function CouplesView({ locale }: { locale: Locale }) {
       description: w.description,
       url,
       inLanguage: hreflang[locale],
-      publisher: { "@type": "Organization", name: "GameLake", url: siteUrl },
+      publisher: orgRef,
       mainEntity: {
         "@type": "ItemList",
         numberOfItems: all.length,

@@ -1,4 +1,5 @@
 import { IntentLink as Link } from "@/components/IntentLink";
+import { orgRef } from "@/lib/orgSchema";
 import { playersLine } from "@/lib/countLine";
 import type { Game } from "@/lib/games";
 import { coverAlt, coverUrl } from "@/lib/gameCovers";
@@ -79,7 +80,7 @@ export function FriendsGamesView({ locale }: { locale: Locale }) {
       description: w.description,
       url,
       inLanguage: hreflang[locale],
-      publisher: { "@type": "Organization", name: "GameLake", url: siteUrl },
+      publisher: orgRef,
       mainEntity: {
         "@type": "ItemList",
         numberOfItems: listed.length,

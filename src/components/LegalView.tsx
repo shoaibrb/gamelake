@@ -1,4 +1,5 @@
 import { legalSet } from "@/content/legal";
+import { orgGraph, orgRef } from "@/lib/orgSchema";
 import { hreflang, locales, localePath, type Locale } from "@/lib/i18n";
 import { pageMetadata, siteUrl } from "@/lib/seo";
 import { games } from "@/lib/games";
@@ -37,17 +38,14 @@ export function LegalView({ locale, kind }: { locale: Locale; kind: LegalKind })
     inLanguage: hreflang[locale],
     ...(page.updated ? { dateModified: page.updated } : {}),
     isPartOf: { "@type": "WebSite", name: "GameLake", url: siteUrl },
-    publisher: {
-      "@type": "Organization",
-      name: "GameLake",
-      url: siteUrl,
-      parentOrganization: { "@type": "Organization", name: "Escenders", url: "https://escenders.com" },
-    },
+    publisher: orgRef,
   };
+  // The About page carries the full Organization node too (who GameLake is, which profiles are ours)
+  const ld = kind === "about" ? [jsonLd, orgGraph(jsonLd.url, hreflang[locale])] : jsonLd;
   return (
     <SiteShell locale={locale} alternates={legalAlternates(kind)}>
       <PageTracker page="legal" locale={locale} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
       <main className={s.main}>
         <article className={s.legal}>
           <h1>{page.title}</h1>

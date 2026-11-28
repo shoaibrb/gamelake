@@ -1,4 +1,5 @@
 import { IntentLink as Link } from "@/components/IntentLink";
+import { orgRef } from "@/lib/orgSchema";
 import { coverAlt } from "@/lib/gameCovers";
 import { LISTED_CATEGORIES, categoryPath, categoryWords, gamesOfGenre, genresIn } from "@/lib/categories";
 import { ListFilter } from "./ListFilter";
@@ -61,7 +62,7 @@ export function GuidesIndexView({ locale = "en" }: { locale?: Locale }) {
       description: guidesIndexMeta(locale).description,
       url,
       inLanguage: hreflang[locale],
-      publisher: { "@type": "Organization", name: "GameLake", url: siteUrl },
+      publisher: orgRef,
       mainEntity: {
         "@type": "ItemList",
         itemListElement: listedArticles(locale).map((a, i) => ({

@@ -1,4 +1,5 @@
 import { IntentLink as Link } from "@/components/IntentLink";
+import { orgRef } from "@/lib/orgSchema";
 import { countLine } from "@/lib/countLine";
 import { localizedArticlePath, localizedArticlesForGame } from "@/lib/guides";
 import { coverAlt, coverUrl } from "@/lib/gameCovers";
@@ -64,7 +65,7 @@ export function ParkourView({ locale }: { locale: Locale }) {
       description: w.description,
       url,
       inLanguage: hreflang[locale],
-      publisher: { "@type": "Organization", name: "GameLake", url: siteUrl },
+      publisher: orgRef,
       mainEntity: {
         "@type": "ItemList",
         numberOfItems: listed.length,

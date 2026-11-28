@@ -972,6 +972,19 @@ Shoaib approved the triage of every sitemap URL against 3 months of Search Conso
   page (pos 10.8, 1,253 impressions). A new variation needs an entry there (the type check fails without one).
 - `/stockfish/*` (the chess engine's files) answers `X-Robots-Tag: noindex` (public/_headers): Google had indexed /stockfish/.
 
+## Organization schema (29 Nov 2026)
+Perplexity described GameLake as "made with AI on Gamelake" with single-digit play counts, mixing it up with other "GameLake"
+sites (gamelake.net, the old flash portal once at gamelake.com). `src/lib/orgSchema.ts` is now the ONE place that says who
+GameLake is: `orgNode` (`@id` https://gamelake.com/#org, slogan, founding date, `disambiguatingDescription`, all 12 languages,
+founder = the author page's `#person`, Escenders as parent, contact) and `orgGraph()` (Organization + WebSite + WebPage), printed
+on every language's home page and on the About page. Every other page's `publisher` is `orgRef` (same `@id`), so they all point
+at one entity. Never write a second Organization object for GameLake by hand: import from orgSchema.ts.
+**Standing task: when GameLake gets a new official profile or a better listing, add its exact URL to `ORG_SAME_AS`** (only pages
+that are GameLake's own and link back to gamelake.com; check the address first, a wrong one does more harm than none).
+Live now: Instagram and Pinterest @gamelake_. Still to confirm and add: AlternativeTo, Product Hunt, Peerlist, SaaSHub, Uneed,
+LaunchBuff and itch.io listings; later Wikidata, Crunchbase, LinkedIn page, YouTube/TikTok/X if made. After a change: Google's
+Rich Results Test on the home page, then ask Search Console to recrawl it.
+
 ## Authors (27 Nov 2026)
 Bylines link to an author page ON GameLake (`/authors/<id>/`, `AuthorView.tsx`, ProfilePage + Person with sameAs), not to
 LinkedIn or their site directly (Shoaib asked for the better choice: the page keeps readers and link value here and ties the

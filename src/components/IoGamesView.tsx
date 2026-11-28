@@ -1,4 +1,5 @@
 import { IntentLink as Link } from "@/components/IntentLink";
+import { orgRef } from "@/lib/orgSchema";
 import featuredData from "@/data/featured.json";
 import type { FeaturedSetting } from "@/lib/featured";
 import { localizedArticlePath, localizedArticlesForGame } from "@/lib/guides";
@@ -88,7 +89,7 @@ export function IoGamesView({ locale }: { locale: Locale }) {
       description: w.description,
       url,
       inLanguage: hreflang[locale],
-      publisher: { "@type": "Organization", name: "GameLake", url: siteUrl },
+      publisher: orgRef,
       mainEntity: {
         "@type": "ItemList",
         numberOfItems: listed.length,

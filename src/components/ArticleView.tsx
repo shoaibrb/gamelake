@@ -1,4 +1,5 @@
 import { IntentLink as Link } from "@/components/IntentLink";
+import { ORG_ID, orgRef } from "@/lib/orgSchema";
 import { Fragment, type ReactNode } from "react";
 import { gameOf } from "@/content/articles";
 import { creditsFor, type Credits, type Person } from "@/content/authors";
@@ -254,6 +255,7 @@ export function ArticleView({ article }: { article: LocalizedArticle }) {
   const related = relatedGuides(article);
   const publisher = {
     "@type": "Organization",
+    "@id": ORG_ID,
     name: "GameLake",
     url: siteUrl,
     logo: { "@type": "ImageObject", url: `${siteUrl}/icon-512.png` },
@@ -281,7 +283,7 @@ export function ArticleView({ article }: { article: LocalizedArticle }) {
       dateModified: article.updated,
       author: credit.written.length
         ? credit.written.map(person)
-        : { "@type": "Organization", name: "GameLake", url: siteUrl },
+        : orgRef,
       ...(credit.edited.length ? { editor: credit.edited.map(person) } : {}),
       ...(credit.translated.length ? { translator: credit.translated.map(person) } : {}),
       publisher,

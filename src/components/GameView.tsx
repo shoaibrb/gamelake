@@ -1,4 +1,5 @@
 import { IntentLink as Link } from "@/components/IntentLink";
+import { orgRef } from "@/lib/orgSchema";
 import { SponsorButton } from "./SponsorButton";
 import { GameTagBadge } from "./GameTagBadge";
 import { categoryNames, games, type Game, coverImage } from "@/lib/games";
@@ -105,7 +106,7 @@ export function GameView({ locale, game, variant }: { locale: Locale; game: Game
       isAccessibleForFree: true,
       offers: { "@type": "Offer", price: 0, priceCurrency: "USD" },
       ...(cover ? { image: `${siteUrl}${cover}` } : {}),
-      publisher: { "@type": "Organization", name: "GameLake", url: siteUrl },
+      publisher: orgRef,
     },
     ...(guide?.faq.length
       ? [
