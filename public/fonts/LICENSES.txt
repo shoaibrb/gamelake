@@ -2263,3 +2263,4 @@ DM Mono (public/fonts/wordtiles.css) — SIL Open Font License 1.1, Copyright 20
 Geist (public/fonts/lingle.css) — SIL Open Font License 1.1, (C) 2023 Vercel, made in collaboration with basement.studio, via Fontsource.
 Press Start 2P (public/fonts/minesweeper.css) — SIL Open Font License 1.1, Copyright 2012 The Press Start 2P Project Authors (cody@zone38.net), with Reserved Font Name "Press Start 2P", via Fontsource.
 Share Tech Mono (public/fonts/minesweeper.css) — SIL Open Font License 1.1, Copyright (c) 2012 Carrois Type Design, Ralph du Carrois (www.carrois.com), with Reserved Font Name 'Share', via Fontsource.
+Special Elite (public/fonts/hollowhall.css) — Apache License 2.0, Copyright Astigmatic (AOETI), via Fontsource.

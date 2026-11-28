@@ -45,3 +45,7 @@
 # Google indexed /stockfish/ in Nov 2026; noindex takes it out (robots.txt would only stop the crawl, not drop it).
 /stockfish/*
   X-Robots-Tag: noindex
+
+# Playtests: shared by link for testers, never in search.
+/playtest/*
+  X-Robots-Tag: noindex
