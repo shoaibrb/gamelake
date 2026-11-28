@@ -1544,7 +1544,12 @@ folder (the framed copy: FRAMED full screen, the round message and "online play 
 - Size carries into the fight: z = biggest side / (0.6 × the drawing area), 0.45–1.7, scales hp, mass, speed and the fighter's size.
 - Dropping your own scribbles mid-fight hurts you too (on purpose, Shoaib). Replay and slow motion were removed.
 - Stampbook (`book.js`, localStorage `scribble-scuffle-book-v1`): only the player's own drawings, up to 30, each with its wins and losses and
-  its size; a stamp can be fought with again.
+  its size; a stamp can be fought with again. It follows the account: cloudSave game `scribble` (SAVE_GAMES, its own cap
+  `SAVE_MAX_FOR` 48,000 characters; book.js `packBook` packs a point into 4 characters and keeps the newest stamps that fit,
+  `mergeBook` joins the account's copy with the browser's: every stamp from both, wins and losses never go down). The frame sends
+  `{scribble:"book", data}` on every save, the page sends `{scribbleBook}` on load and after a new sign-in. A guest who opens the
+  stampbook gets the sign-up sheet titled "Keep your stampbook" (SignUpSheet `title`/`sub`; "Not now" = `gl-signup-later` for
+  the session). Test `/home/claude/tests/scribble/acct.py` (pages dev 8790 with D1: guest → account → a second browser signs in).
 - Not built yet: online play (the lobby says "coming soon"; empty seats get doodles), boards, translations of the game's own text.
 - Tests `/home/claude/tests/scribble/play.py` (out/ on 8791, pc + phone: draw, fight, result, stampbook, full screen), sims in `/home/claude/t5/`.
 

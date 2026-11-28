@@ -575,8 +575,10 @@ const publicUser = (u: User) => ({
 });
 
 /** Games whose own save follows the account (src/lib/cloudSave.ts), the largest save kept and the shortest gap between writes. */
-const SAVE_GAMES = new Set(["puddle", "starseed", "candycounter", "lanternnight"]);
+const SAVE_GAMES = new Set(["puddle", "starseed", "candycounter", "lanternnight", "scribble"]);
 const SAVE_MAX = 6000;
+// a stampbook keeps up to 30 drawings (packed to ~4 characters a point), so it gets more room than an idle game's numbers
+const SAVE_MAX_FOR: Record<string, number> = { scribble: 48000 };
 const SAVE_GAP_S = 10;
 
 /** XP never shrinks and badges / owner gifts (`ach`) are never lost when a device saves an older profile. */
@@ -1403,7 +1405,7 @@ async function handle(ctx: EventContext<Env, string, unknown>, db: D1Database, u
       const game = typeof b.g === "string" ? b.g : "";
       if (!SAVE_GAMES.has(game) || !b.data || typeof b.data !== "object") return fail(400, "bad_save");
       const text = JSON.stringify(b.data);
-      if (text.length > SAVE_MAX) return fail(400, "too_big");
+      if (text.length > (SAVE_MAX_FOR[game] ?? SAVE_MAX)) return fail(400, "too_big");
       const t = now();
       await db
         .prepare(

@@ -91,16 +91,21 @@ export function SignUpSheet({
   open,
   onClose,
   onDone,
+  title: ownTitle,
+  sub: ownSub,
 }: {
   locale: Locale;
   open: boolean;
   onClose: () => void;
   onDone: () => void;
+  /** a game's own reason to sign up (e.g. "Keep your stampbook"), shown instead of the usual heading */
+  title?: string;
+  sub?: string;
 }) {
   const t = meStrings[locale];
   const a = accountStrings[locale];
   const [form, setForm] = useState<"claim" | "login">("claim");
-  const title = form === "claim" ? t.signupTitle : t.welcomeBack;
+  const title = form === "claim" ? (ownTitle ?? t.signupTitle) : t.welcomeBack;
   return (
     <Sheet open={open} onClose={onClose} title={title} closeLabel={t.close} hideTitle>
       <div className={m.signHead}>
@@ -111,7 +116,7 @@ export function SignUpSheet({
         </span>
         <div>
           <h2 className={m.signTitle}>{title}</h2>
-          <p className={m.muted}>{form === "claim" ? t.signupSub : a.signIn}</p>
+          <p className={m.muted}>{form === "claim" ? (ownSub ?? t.signupSub) : a.signIn}</p>
         </div>
       </div>
       {form === "claim" && (

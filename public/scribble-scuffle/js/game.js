@@ -39,7 +39,7 @@ function goStart() { S.mode = 'start'; S.party = 0; S.fighters = []; S.props = [
 function goLobby() { S.mode = 'lobby'; S.fighters = []; S.fx = []; show('lobby'); }
 function goBook() {
   if (!['start', 'lobby', 'result'].includes(S.mode)) { message('open the stampbook after the fight'); return; }
-  S.prev = S.mode; S.mode = 'book'; show('book');
+  S.prev = S.mode; S.mode = 'book'; show('book'); if (window.parent !== window) window.parent.postMessage({ scribble: 'bookOpen' }, location.origin);
 }
 function closeBook() { S.mode = S.prev; show(S.mode); }
 // tap a stamp to send that doodle into a new fight

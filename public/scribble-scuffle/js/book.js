@@ -9,12 +9,65 @@ const BOOK = (() => {
   const ok = st => Array.isArray(st) && st.every(x => x && Array.isArray(x.p) && (x.c === 0 || x.c === 1));
   b.stamps = Array.isArray(b.stamps) ? b.stamps.filter(x => x && ok(x.s)).slice(0, MAX_STAMPS) : [];
   if (Array.isArray(b.mine)) { for (const m of b.mine) if (ok(m) && b.stamps.length < MAX_STAMPS) b.stamps.push({ id: Math.random().toString(36).slice(2, 10), s: m, w: 0, l: 0 }); delete b.mine; }
-  for (const x of b.stamps) { x.w = x.w | 0; x.l = x.l | 0; x.z = clamp(+x.z || 1, 0.45, 1.7); x.id = String(x.id).slice(0, 12); }
+  for (const x of b.stamps) { x.w = x.w | 0; x.l = x.l | 0; x.t = +x.t || 0; x.z = clamp(+x.z || 1, 0.45, 1.7); x.id = String(x.id).slice(0, 12); }
   delete b.beaten;
   b.best = b.best | 0; b.dailyDone = typeof b.dailyDone === 'string' ? b.dailyDone : '';
   return b;
 })();
-function saveBook() { try { localStorage.setItem(BOOK_KEY, JSON.stringify(BOOK)); } catch (_) {} }
+function saveBook() {
+  try { localStorage.setItem(BOOK_KEY, JSON.stringify(BOOK)); } catch (_) {}
+  // on GameLake the page keeps a copy on the player's account, so the stampbook follows them to every device
+  if (window.parent !== window) window.parent.postMessage({ scribble: 'book', data: packBook() }, location.origin);
+}
+
+/* ---------------- account copy: packed small (the account keeps at most 48,000 characters) ---------------- */
+// a point is two coordinates of two characters each (0–4095); a stroke is its colour digit and its points; strokes split by '.'
+const B64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_', CLOUD_MAX = 46000;
+const enc2 = v => B64[(v >> 6) & 63] + B64[v & 63];
+const packStrokes = st => st.map(x => x.c + x.p.map(q => enc2(clamp(q[0] | 0, 0, 4095)) + enc2(clamp(q[1] | 0, 0, 4095))).join('')).join('.');
+function unpackStrokes(t) {
+  if (typeof t !== 'string' || t.length > 40000 || !/^[01][A-Za-z0-9_.-]*$/.test(t)) return null;
+  const out = [];
+  for (const part of t.split('.').slice(0, 40)) {
+    if (part.length < 1 || (part.length - 1) % 4 || (part[0] !== '0' && part[0] !== '1')) return null;
+    const p = [];
+    for (let i = 1; i < part.length && p.length < 120; i += 4) {
+      const d = j => B64.indexOf(part[j]);
+      p.push([d(i) * 64 + d(i + 1), d(i + 2) * 64 + d(i + 3)]);
+    }
+    out.push({ c: +part[0], p });
+  }
+  return out.length ? out : null;
+}
+function packBook() {
+  const st = []; let n = 0;
+  for (const x of BOOK.stamps) {
+    const row = [x.id, Math.round(x.t / 1000), x.w, x.l, Math.round(x.z * 100), packStrokes(x.s)];
+    n += row[5].length + 40;
+    if (n > CLOUD_MAX) break;
+    st.push(row);
+  }
+  return { v: 1, best: BOOK.best, daily: BOOK.dailyDone, st };
+}
+// the account's copy and this browser's put together: every stamp from both, wins and losses never go down
+function mergeBook(d) {
+  if (d && typeof d === 'object' && d.v === 1 && Array.isArray(d.st)) {
+    const have = new Map(BOOK.stamps.map(x => [x.id, x]));
+    for (const r of d.st.slice(0, MAX_STAMPS)) {
+      if (!Array.isArray(r) || typeof r[0] !== 'string' || !/^[a-z0-9]{1,16}$/.test(r[0])) continue;
+      const mine = have.get(r[0]);
+      if (mine) { mine.w = Math.max(mine.w, r[2] | 0); mine.l = Math.max(mine.l, r[3] | 0); continue; }
+      const s = unpackStrokes(r[5]); if (!s) continue;
+      const x = { id: r[0], t: (+r[1] || 0) * 1000, w: Math.max(0, r[2] | 0), l: Math.max(0, r[3] | 0), z: clamp((+r[4] || 100) / 100, 0.45, 1.7), s };
+      BOOK.stamps.push(x); have.set(x.id, x);
+    }
+    BOOK.stamps.sort((a, b) => b.t - a.t); BOOK.stamps = BOOK.stamps.slice(0, MAX_STAMPS);
+    BOOK.best = Math.max(BOOK.best, d.best | 0);
+    if (typeof d.daily === 'string' && d.daily === today()) BOOK.dailyDone = d.daily;
+  }
+  saveBook();
+}
+addEventListener('message', e => { if (e.origin === location.origin && e.source === window.parent && e.data && 'scribbleBook' in e.data) mergeBook(e.data.scribbleBook); });
 // every drawing becomes a stamp: strokes squeezed into a 260 box, whole numbers only, plus its wins and losses
 function keepFighter(strokes, z) {
   let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
@@ -26,7 +79,7 @@ function keepFighter(strokes, z) {
     return { c: s.color === BLUE ? 1 : 0, p: pts.slice(0, 120) };
   });
   const r = new Uint32Array(2); crypto.getRandomValues(r);
-  const st = { id: r[0].toString(36) + r[1].toString(36), s: out, w: 0, l: 0, z: Math.round(z * 100) / 100 };
+  const st = { id: (r[0].toString(36) + r[1].toString(36)).slice(0, 12), t: Date.now(), s: out, w: 0, l: 0, z: Math.round(z * 100) / 100 };
   BOOK.stamps.unshift(st); BOOK.stamps = BOOK.stamps.slice(0, MAX_STAMPS); saveBook();
   return st.id;
 }
