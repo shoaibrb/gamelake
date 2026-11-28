@@ -88,6 +88,7 @@
 }
 .row {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--space-3);
   padding: var(--space-3);
@@ -327,4 +328,11 @@ a.lrow:hover,
   .tiles {
     grid-template-columns: repeat(6, minmax(0, 1fr));
   }
+}
+
+/* "{name} is busy / offline" under a Play again row */
+.awayNote {
+  flex-basis: 100%;
+  color: var(--ink-muted-on-deep, #a0b0c3);
+  font-size: 0.875rem;
 }

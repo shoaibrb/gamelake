@@ -4065,18 +4065,29 @@ with the game's Hops brain and treats it as Hops everywhere that matters (no res
 can't be made host), but `view()` shows it as a person (no `bot`, no `id`, a `cc`). Every person's seat shows a flag too (`x-cc` from
 functions/rt, `SeatInfo.cc`, `.flag` in Online.tsx), so fillers don't stand out.
 - Where: quick match (functions/rt `/match` → table `/fill` 5–9 s in, takes the table off its queue; not with "real players only"),
-  a public open challenge (`/challenge` scope 0 → `/fill` 5–9 s, drops the listing; waits while the host has parked to play Hops),
-  and fillers' own challenges: Lobby `/ch-list` adds one per game from `botBoard` (D1 `home_auto`: the 8 most played fillable games,
-  then 4 with the lowest finish rate; one or two rotate out every 10 min), `/ch-take` answers `bot: true`, and functions/rt opens a
-  table with the filler seated (`/host-filler`) for the taker.
-- `fillable(game)`: never couples/partner games, friendsOnly, noHops, io rooms (they have named Hops blobs), solo tables or races (Hops
-  can't race); the table also needs a turn plug-in's `bot` (`canFill`). Reversi, for example, has no online Hops move, so no fillers.
+  a public open challenge (`/challenge` scope 0 → `/fill` 5–9 s, drops the listing), and fillers' own challenges: Lobby `/ch-list`
+  shows a count for EVERY fillable game (`botBoard`: the 3 most played games 120–480, the rest of the top 8 24–110, the 6 most quit
+  8–40, others 2–15; seeded per game and 10-minute slot), `/ch-take` takes a real person's challenge first, else answers `bot: true`
+  and functions/rt opens a table with the filler seated (`/host-filler`) for the taker. `/info` names the filler as host.
+- A posted challenge has no code or link (that's Play a friend): the card offers Play Hops while you wait (`table.park()`) and Go back
+  (`table.park(false)` + close; accounts only). A host who parked is still filled at 5–9 s: the filler sits, the game waits
+  (`someoneAway`), and the host gets the "{name} took your challenge" pop-up (`tellTaken` → `inbox:<uid>` `/push`, else `notify`);
+  Play now → /t/<code> seats them back and the game starts. Test `/home/claude/tests/fill/park.py`.
+- `fillable(game)`: never couples/partner games, friendsOnly, noHops, io rooms (they have named Hops blobs) or solo tables; the table also
+  needs a turn plug-in's `bot` (`canFill`). Reversi, for example, has no online Hops move, so no fillers.
+- Races (`raceFillers`): a filler never sees the puzzle. In a "first" race it finishes at its pace (`Race.pace`: mostly 1.02–1.42×,
+  one in five 0.8–1.0×) of the time the quickest person is heading for (4 minutes until they pass 5%, never under 20 s); in a score
+  race it holds 0.6–1.2× the best person's score. Stepped on every race message and by the alarm every 1.5 s.
 - Fillers accept every rematch (their vote is set at the end of each round; 1 person + fillers may rematch), say hi now and then at the
   start, gg at the end, rarely something mid-game, and answer a person's emotes (70%, in kind; at most one filler emote every 6 s).
+  Emotes are emoji only since 29 Nov 2026 (`emotes` in onlineStrings, the same ten in every language; the picker is a 5-wide grid).
+- Friends › Play again: a row whose player has no account (a filler) answers Rematch with "{name} is busy right now" or "… is offline"
+  (`busyNow`/`offlineNow` in togetherStrings) instead of opening a new table.
 - Difficulty: fillers play each game's Hops move (`plugin.bot`), mostly Normal strength. Easy/Hard per filler would need a level in
   each plug-in's `bot`.
 - io finding cards no longer say "You're the first one here" (the people line is left out at 0).
-- Test `/home/claude/tests/fill/run.py` (wrangler dev 8788 + pages dev 8790: quick match, take a filler's challenge, a public challenge).
+- Test `/home/claude/tests/fill/run.py` (wrangler dev 8788 + pages dev 8790: quick match, take a filler's challenge, a public challenge);
+  clear D1 `attempts` in .wrangler between many runs (register is rate-limited).
 
 ## Domain lock: copies of our files don't run (28 Nov 2026)
 `isCopiedHost()` in `src/lib/copySeen.ts` = an http(s) page that isn't one of our hosts, a local run, or a translation/cache

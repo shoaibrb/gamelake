@@ -47,7 +47,8 @@ export function RematchPopup({ locale, notes, onDone }: { locale: Locale; notes:
   const decline = (n: InboxNote) => {
     onDone(n);
     const tok = token();
-    if (!tok) return;
+    // a filler who took your challenge has nobody to tell
+    if (!tok || !n.from.id) return;
     void fetch("/rt/ping", {
       method: "POST",
       headers: { "content-type": "application/json", authorization: `Bearer ${tok}` },

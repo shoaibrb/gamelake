@@ -26,7 +26,7 @@ const COUPLES = new Set<string>([...COUPLE_IDS, "thisorthat", "drawtogether", "l
 export function fillable(game: string): game is TableGame {
   if (!isTableGame(game) || COUPLES.has(game)) return false;
   const m = metaOf(game);
-  return !(m.friendsOnly || m.noHops || m.dropIn || m.solo || m.kind === "race");
+  return !(m.friendsOnly || m.noHops || m.dropIn || m.solo);
 }
 
 /** Flags fillers wear first (people from the places the site's players come from), then the player's own country. */
@@ -112,17 +112,30 @@ export const FILL_EMOTES = { hi: 0, nice: 1, wow: 2, oops: 3, gg: 4, haha: 6 } a
  * with many quits (people who'd leave an empty lobby), among the games fillers can play; a few change every 10 minutes
  * so the list never looks frozen.
  */
-export function botBoard(auto: { id: string; n: number; fin: number }[] | null, now: number, can: (g: string) => boolean): string[] {
+/** How many fillers' challenges each game shows (Friends › Open challenges): every game fillers can play has some, so a
+ *  tile is never empty. The most played games show hundreds, the rest of the popular ones tens, games people quit a lot
+ *  8–40, the others 2–15. The numbers move a little every 10 minutes (seeded by game and time, the same on every
+ *  server copy), like a real list. */
+export function botBoard(auto: { id: string; n: number; fin: number }[] | null, now: number, can: (g: string) => boolean): Record<string, number> {
   const ok = (auto ?? []).filter((g) => can(g.id));
   const popular = [...ok].sort((a, b) => b.n - a.n).slice(0, 8).map((g) => g.id);
   const quits = ok
     .filter((g) => g.n >= 5 && !popular.includes(g.id))
     .sort((a, b) => a.fin - b.fin)
-    .slice(0, 4)
+    .slice(0, 6)
     .map((g) => g.id);
-  // with no numbers yet: the classics
-  const base = popular.length ? [...popular, ...quits] : (Object.keys(TABLE_GAMES) as string[]).filter((g) => can(g) && CLASSICS.includes(g));
-  // every 10 minutes one or two of them have just been taken (a real-looking list)
+  const lead = popular.length ? popular : CLASSICS.filter((g) => can(g));
   const slot = Math.floor(now / 600_000);
-  return base.filter((_, i) => ((i * 7 + slot) % 9) !== 0);
+  const roll = (g: string, lo: number, hi: number) => {
+    let h = 2166136261 ^ slot;
+    for (let i = 0; i < g.length; i++) h = Math.imul(h ^ g.charCodeAt(i), 16777619);
+    return lo + ((h >>> 0) % (hi - lo + 1));
+  };
+  const out: Record<string, number> = {};
+  for (const g of Object.keys(TABLE_GAMES)) {
+    if (!can(g)) continue;
+    const at = lead.indexOf(g);
+    out[g] = at >= 0 && at < 3 ? roll(g, 120, 480) : at >= 0 ? roll(g, 24, 110) : quits.includes(g) ? roll(g, 8, 40) : roll(g, 2, 15);
+  }
+  return out;
 }

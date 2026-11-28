@@ -41,7 +41,7 @@ import { ageMention } from "../../server/ageMention";
 import { addAction, AUTO_FILTER, AUTO_NETWORK, AUTO_REPORTS, bannedNetwork, CHAT_MIN_GAMES, cleanChat, ensureChat, FOREVER_S, muteOf, noteNetwork, REPORT_REASONS } from "../../server/chat";
 import { checkChat } from "../../server/chatFilter";
 import { sendDueReminders } from "../../server/push";
-import { cleanSocial } from "../../server/social";
+import { cleanSocial, notify } from "../../server/social";
 import { cleanMail, receiveMail, sendWithBinding, type OutMail } from "../../server/mail";
 import { parseMail } from "../../server/mailParse";
 import { PLUGINS } from "./plugins";
@@ -126,6 +126,10 @@ type Race = {
   out: boolean[];
   startsAt: number;
   endsAt: number | null;
+  /** Fillers' pace (raceFillers): a "first" race's time as a share of the person's, a score race's share of their
+   *  score; `aim` = the filler's finishing time so far (ms after the start). Null for people's seats. */
+  pace?: (number | null)[];
+  aim?: (number | null)[];
 };
 
 type State = {
@@ -376,7 +380,7 @@ export class Table extends DurableObject<Env> {
         return json(tomb ? { ok: false, closed: true, game: tomb.game, locale: tomb.locale } : { ok: false }, 404);
       }
       if (s.status === "closed") return json({ ok: false, closed: true, game: s.game, locale: s.locale, host: s.host >= 0 ? (s.seats[s.host]?.name ?? null) : null }, 404);
-      const host = s.host >= 0 ? s.seats[s.host] : null;
+      const host = s.host >= 0 ? s.seats[s.host] : (s.seats.find((p) => p?.fill) ?? null);
       return json({
         ok: true,
         game: s.game,
@@ -523,7 +527,7 @@ export class Table extends DurableObject<Env> {
 
   // ---- fillers (persona.ts) -----------------------------------------------------------------------
 
-  /** May fillers sit at this table? Never couples, friends-only, io or race games; turn games need a Hops move. */
+  /** May fillers sit at this table? Never couples, friends-only or io games; turn games need a Hops move. */
   private canFill(s: State): boolean {
     if (s.room || !fillable(s.game)) return false;
     if (metaOf(s.game).kind === "turn") return typeof this.turnPlugin(s).bot === "function";
@@ -548,12 +552,11 @@ export class Table extends DurableObject<Env> {
     s.fillAt = null;
     const people = s.seats.filter((p): p is Player => !!p && !p.bot && !p.gone);
     if (!people.length || !this.canFill(s)) return;
-    // the host parked their seat (playing Hops while they wait): look again shortly, the game starts when they're back
-    if (people.some((p) => p.awaySince)) {
-      if (now < (s.fillUntil ?? 0)) s.fillAt = now + 5000;
-      return;
-    }
     this.seatFillers(s, people[0].cc ?? null);
+    // the host parked their seat (Play Hops while you wait / Go back): the filler waits at the table and the host hears
+    // "{name} took your challenge" on any open tab (or as a notification); the game starts when they're back
+    const filler = s.seats.find((p) => p?.fill);
+    for (const p of people.filter((x) => x.awaySince && x.acct)) this.tellTaken(s, p.uid, filler!);
     // the quick-match queue and the challenge list let go of this table, so nobody else is sent to a full one
     if (s.fillQueue)
       this.ctx.waitUntil(
@@ -562,7 +565,21 @@ export class Table extends DurableObject<Env> {
           .catch(() => undefined),
       );
     if (s.fillCh) this.dropChallenge(s);
-    this.start(s);
+    // someone stepped away: the filler waits with them seated, and the game starts when they're back (join)
+    if (!this.someoneAway(s)) this.start(s);
+  }
+
+  /** "{name} took your challenge": a pop-up on the person's open tabs, else a notification (like functions/rt's take). */
+  private tellTaken(s: State, uid: string, by: Player) {
+    const d = { t: "taken", code: s.code, game: s.game, from: { name: by.name, hat: by.hat }, at: Date.now() };
+    const work = this.env.LOBBY.get(this.env.LOBBY.idFromName(`inbox:${uid}`))
+      .fetch("https://lobby/push", { method: "POST", body: JSON.stringify({ d, from: by.uid, key: `taken:${s.code}`, ttl: 5 * 60_000 }) })
+      .then((r) => r.json() as Promise<{ live?: boolean }>)
+      .then(async (r) => {
+        if (!r.live && this.env.DB) await notify(this.env.DB, uid, "taken", by.name, s.game, s.code);
+      })
+      .catch(() => undefined);
+    this.ctx.waitUntil(work);
   }
 
   /** People who've sent emotes at this table: fillers answer more when spoken to. */
@@ -663,6 +680,9 @@ export class Table extends DurableObject<Env> {
         out: new Array(s.size).fill(false),
         startsAt,
         endsAt: meta.race === "score" ? startsAt + (meta.duration ?? 180) * 1000 : null,
+        // mostly a little slower than the person, now and then quicker (easy-medium with a few hard)
+        pace: s.seats.map((p) => (p?.fill ? (meta.race === "score" ? 0.6 + rand() * 0.6 : rand() < 0.2 ? 0.8 + rand() * 0.2 : 1.02 + rand() * 0.4) : null)),
+        aim: s.seats.map(() => null),
       };
     }
   }
@@ -891,6 +911,8 @@ export class Table extends DurableObject<Env> {
         }
         const out = this.racePlugin(s).act(r.secret, r.mine[seat] ?? undefined, m.d, s.locale, Date.now() - r.startsAt);
         if (!out) return;
+        this.raceFillers(s);
+        if ((s.status as State["status"]) !== "playing") break;
         if (out.mine !== undefined) r.mine[seat] = out.mine;
         if (out.pct !== undefined) r.progress[seat] = Math.max(0, Math.min(100, Math.round(out.pct)));
         if (out.score !== undefined && meta.race === "score") r.scores[seat] = Math.max(0, Math.round(out.score));
@@ -1026,9 +1048,48 @@ export class Table extends DurableObject<Env> {
     s.rematch = rematch;
   }
 
+  /** Fillers in a race follow the person's pace (they never see the puzzle): in a "first" race a filler finishes at its
+   *  share of the time the person is on course for; in a score race it holds its share of the person's score. */
+  private raceFillers(s: State) {
+    const r = s.race;
+    if (!r?.pace || s.status !== "playing") return;
+    const now = Date.now();
+    const t = now - r.startsAt;
+    if (t <= 0) return;
+    const people = s.seats.map((p, i) => (p && !p.bot ? i : -1)).filter((i) => i >= 0);
+    if (!people.length) return;
+    const first = metaOf(s.game).race !== "score";
+    for (let i = 0; i < s.size; i++) {
+      const k = r.pace[i];
+      if (k == null || r.done[i]) continue;
+      if (first) {
+        // where the quickest person is heading: their time so far over their share done (4 minutes until they show any)
+        const pct = Math.max(...people.map((j) => r.progress[j] ?? 0));
+        const guess = pct >= 5 ? (t * 100) / pct : 240_000;
+        const aim = Math.max(20_000, guess * k);
+        const was = r.aim?.[i];
+        const now2 = was == null ? aim : was * 0.8 + aim * 0.2;
+        (r.aim ??= s.seats.map(() => null))[i] = now2;
+        r.progress[i] = Math.min(99, Math.max(r.progress[i] ?? 0, Math.round((t / now2) * 100)));
+        if (t >= now2) {
+          r.done[i] = true;
+          r.times[i] = t;
+          r.progress[i] = 100;
+          this.finish(s, i, "solved");
+          return;
+        }
+      } else {
+        const best = Math.max(...people.map((j) => r.scores[j] ?? 0));
+        r.scores[i] = Math.max(r.scores[i] ?? 0, Math.round(best * k));
+        r.progress[i] = Math.min(100, Math.round(Math.max(...people.map((j) => r.progress[j] ?? 0)) * Math.min(1, k + 0.1)));
+      }
+    }
+  }
+
   /** Score race over: best score wins. */
   private settleScore(s: State) {
     const r = s.race!;
+    this.raceFillers(s);
     const best = Math.max(...r.scores.map((x) => x ?? 0));
     const top = r.scores.map((x, i) => ((x ?? 0) === best ? i : -1)).filter((i) => i >= 0);
     this.finish(s, top.length === 1 ? top[0] : "draw", "score");
@@ -1290,6 +1351,8 @@ export class Table extends DurableObject<Env> {
       for (const p of s.seats) if (p?.awaySince && !p.bot) t.push(p.awaySince + (s.size === 1 ? SOLO_AWAY_MS : AWAY_S * 1000));
       if (s.race?.endsAt) t.push(s.race.endsAt);
       if (s.race && !s.race.endsAt) t.push(s.race.startsAt + 60 * 60 * 1000);
+      // fillers in a race move on their own
+      if (s.race?.pace?.some((k) => k != null)) t.push(Math.max(Date.now() + 1500, s.race.startsAt + 500));
       // a live game without a clock: save what's waiting a little later
       if (s.g !== null && metaOf(s.game).kind === "live") {
         const at = this.livePlugin(s).flushAt?.(s.g);
@@ -1361,7 +1424,10 @@ export class Table extends DurableObject<Env> {
         // a clockless game's timer (or a save) is due: step it like a message would, and tell everyone
         if (at != null && now >= at) this.liveStep(s);
       } else if (s.race) {
-        if (s.race.endsAt && now >= s.race.endsAt) this.settleScore(s);
+        this.raceFillers(s);
+        if ((s.status as State["status"]) !== "playing") {
+          /* a filler finished first */
+        } else if (s.race.endsAt && now >= s.race.endsAt) this.settleScore(s);
         else if (!s.race.endsAt && now >= s.race.startsAt + 60 * 60 * 1000) this.finish(s, "draw", "timeout");
       }
       await this.save();
@@ -1579,7 +1645,7 @@ export class Lobby extends DurableObject<Env> {
     const blocked = new Set(Array.isArray(b.blocked) ? (b.blocked as unknown[]).filter((x): x is string => typeof x === "string").slice(0, 500) : []);
     const mayTake = (e: Challenge) => e.uid !== uid && !blocked.has(e.uid) && (e.scope === 0 || friends.has(e.uid));
     // fillers' own challenges (persona.ts): games with one open now, popular first, then games people quit a lot
-    const bots = new Set(await this.botGames(now));
+    const bots = await this.botGames(now);
     const save = async () => {
       await this.ctx.storage.put("ch", list);
       await this.ctx.storage.put("last", last);
@@ -1620,7 +1686,7 @@ export class Lobby extends DurableObject<Env> {
       if (!pick) {
         if (dirty) await save();
         // nobody real is waiting: a filler's challenge of this game, if one is up (functions/rt opens its table)
-        if (!code && bots.has(game)) {
+        if (!code && bots[game]) {
           last[game] = now;
           await save();
           return json({ entry: null, bot: true });
@@ -1636,7 +1702,7 @@ export class Lobby extends DurableObject<Env> {
       if (dirty) await save();
       const games: Record<string, number> = {};
       for (const e of Object.values(list)) if (mayTake(e)) games[e.game] = (games[e.game] ?? 0) + 1;
-      for (const g of bots) games[g] = (games[g] ?? 0) + 1;
+      for (const [g, n] of Object.entries(bots)) games[g] = (games[g] ?? 0) + n;
       const mine = Object.values(list).find((e) => e.uid === uid) ?? null;
       const fromFriends = Object.values(list)
         .filter((e) => friends.has(e.uid) && mayTake(e))
@@ -1649,7 +1715,7 @@ export class Lobby extends DurableObject<Env> {
 
   /** Last week's most played games and their finish rates (D1 settings `home_auto`), read at most once an hour. */
   private auto: { at: number; games: { id: string; n: number; fin: number }[] | null } = { at: 0, games: null };
-  private async botGames(now: number): Promise<string[]> {
+  private async botGames(now: number): Promise<Record<string, number>> {
     if (now - this.auto.at > 3_600_000) {
       this.auto.at = now;
       const row = await this.env.DB?.prepare("SELECT value FROM settings WHERE key = 'home_auto'").first<{ value: string }>().catch(() => null);

@@ -543,7 +543,7 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
    * challenge stays listed; whoever takes it waits on "{host} stepped away" while we get a pop-up (RematchInbox) or a
    * notification to come back to /t/<code>.
    */
-  const park = useCallback(() => {
+  const park = useCallback((hops = true) => {
     wanted.current = false;
     if (retryTimer.current) clearTimeout(retryTimer.current);
     const s = ws.current;
@@ -566,7 +566,7 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
       u.searchParams.delete("table");
       window.history.replaceState(null, "", u.toString());
     }
-    cb.current.onNoOpponent?.();
+    if (hops) cb.current.onNoOpponent?.();
   }, []);
 
   /** After signing up at the table: sit down again as the account (the table only lets accounts type). */
