@@ -4070,3 +4070,20 @@ translate, ours, local on phone + desktop).
 Embeds wear the site's logo (28 Nov 2026, Shoaib: "embeds still show old logos"): the embed bar and its end-card line use
 `LogoMark` + lowercase "gamelake" like the header (not the round-cropped `HopsBadge`), and the blocked-embed page and the
 copy card show `/icon.svg` (the old play-button-and-waves mark is gone everywhere).
+
+## Quit audit fixes (28–29 Nov 2026)
+From Admin › Games (30 days) and a phone/desktop sweep of the 45 most opened games:
+- Phones in page view: the game's bottom row sat under the fixed tab bar (390 × 844, no browser full screen = every iPhone).
+  `src/lib/fitView.ts` (`keepGameInView`, started by PageTracker) scrolls the page after a tap in `[data-player]` so the game
+  clears `[data-tabbar]` (never past the game's own top). A new home/tab-bar layout must keep `data-tabbar` on the bar.
+- Start-card exits: start cards without `[data-gl-play]` carry `data-gl-menu` (Velvet title + pair card, Escape Room's case
+  files, Hangman, Gomoku), so visit.ts marks a round left there as `menu`. Give any new own start card one of the two.
+- `visitStage(game, stage)` (visit.ts): how far a round got, kept as its mode until a finish (Escape Room `c<n>:<flags>:<newest>`,
+  Christmas Quiz `q<i>/<n>`, talk decks `card<i>/<n>`): Admin › Games › a game › Modes shows where quitters stop. Use it in
+  long games (16 characters).
+- PairStart: `onAlone` ("On your own? Read all the questions", decks open as a list) and `onWait`/`waitLabel` (Draw Together:
+  draw here while the invite table waits; the shared round takes over when the partner sits). Pair-tile buttons take the
+  tile's ink (`.pairTile .ghost.ghost`): the jar look's cream `.ghost` made 21 Questions' Play here blank.
+- Christmas Quiz Timer On/Off (Off = practice, Daily always timed). Chess keeps an unfinished untimed game (`gl-chess-save`).
+- Tests (outside the repo, /home/claude/tests/quit): `scan.py ph|pc` (start-card button contrast by pixel diff), `fit.py`
+  (controls under the tab bar, iPhone profile), `t_pair.py`, `t_draw.py` (pages dev 8790 + tables 8788), `t_xq_chess.py`.
