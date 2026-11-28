@@ -1129,6 +1129,30 @@ const fr: GuideSet = {
         ["Que compte le classement ?", "Les étoiles gagnées sur tous les niveaux réussis : moins d'échecs sur plus de niveaux te fait monter."],
       ],
     },
+    streetfootball: {
+      intro:
+        "Foot de rue est un jeu de foot en 3D gratuit dans ton navigateur : un un contre un sur un terrain au cœur d'un vieil entrepôt. Cours, saute, joue de la tête, reprends le ballon de volée, tacle et remplis ta jauge Super pour une frappe en feu qui renverse l'adversaire. Affronte Hops en Facile, Normal ou Difficile, joue à deux sur un clavier, ou envoie un lien à un ami pour jouer en ligne. Le premier à cinq buts gagne, ou joue 90 secondes ou deux minutes trente. Sans téléchargement ni inscription.",
+      howTo: [
+        "Déplace-toi avec Q et D (ou les flèches) et saute avec Z. Le but que tu attaques est au fond ; le tien est derrière toi.",
+        "Appuie sur Espace pour tirer. Au sol c'est une frappe au but, en l'air une volée. Maintiens vers le but pour une frappe forte et rasante, ou vers l'arrière pour un lob.",
+        "Appuie sur E pour sauter et faire une tête. Une tête en haut du saut envoie le ballon vers le but.",
+        "Appuie sur S pour tacler. Si tu touches le ballon en premier, il part ; si tu ne fais que renverser le joueur, c'est une faute. La deuxième faute vaut un carton jaune, la troisième un rouge, qui donne un but à l'adversaire.",
+        "Ballon derrière toi, appuie sur Espace : à partir de la hauteur du genou c'est un retourné, au sol un pivot qui finit en frappe. En courant en arrière sur un ballon qui roule, tu pivotes avec lui tout seul.",
+        "Chaque bonne touche remplit ta jauge Super. Pleine, ta prochaine frappe ou tête est un Super : le ballon prend feu et renverse celui qu'il touche.",
+      ],
+      tips: [
+        "Ne poursuis pas le ballon jusque dans ta surface : dépasse-le et laisse le pivot le ressortir.",
+        "Garde ton Super pour un ballon devant le but. S'il touche l'adversaire, il tombe, mais le ballon rebondit.",
+        "Ne tacle que si tu arrives le premier sur le ballon. Après deux fautes, tu es à un tacle d'offrir un but.",
+        "Les têtes gagnent les ballons hauts. Saute tôt quand le ballon redescend vers toi.",
+      ],
+      faq: [
+        ["Je peux jouer avec un ami ?", "Oui. Sur ordinateur, choisis 2 joueurs pour partager le clavier (Q D Z E Espace S contre les flèches, / et Entrée). Pour jouer en ligne, envoie à ton ami le lien de la carte de départ : le match commence quand il l'ouvre."],
+        ["Je peux jouer sur mon téléphone ?", "Oui. Tourne le téléphone sur le côté ; les boutons à l'écran servent à bouger, sauter, faire une tête, tacler et tirer."],
+        ["Pourquoi le ballon posé sur le but n'a pas compté ?", "Un but ne compte que si le ballon entre sous la barre. Le dessus de chaque but est fermé par un filet, et le ballon revient en jeu."],
+        ["Le jeu est-il terminé ?", "C'est une version de test : nouvelle et encore en réglage. Si quelque chose cloche, dis-le-nous avec Signaler un problème sous le jeu."],
+      ],
+    },
     penalty: {
       intro:
         "Tirs au but est un jeu de penalty en 3D gratuit dans ton navigateur. Cinq tirs chacun contre Hops, puis mort subite : tu tires et tu gardes les buts. Glisse à travers le ballon pour placer ton tir, courbe ton geste pour l'enrouler en lucarne, ou tente une panenka face à un gardien qui part trop tôt. Dans les buts, lis la course d'élan du tireur et plonge à la frappe. Joue contre Hops en Facile, Normal ou Difficile, ou contre un ami en ligne avec un lien. Sans téléchargement, sans inscription et sans argent : juste du foot.",

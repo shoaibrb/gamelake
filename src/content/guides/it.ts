@@ -1126,6 +1126,30 @@ const it: GuideSet = {
         ["Cosa conta la classifica?", "Le stelle che hai vinto in tutti i livelli superati: meno errori in più livelli ti fanno salire."],
       ],
     },
+    streetfootball: {
+      intro:
+        "Calcio di strada è un gioco di calcio in 3D gratis nel browser: un uno contro uno su un campo dentro un vecchio magazzino. Corri, salta, colpisci di testa, calcia al volo, entra in scivolata e riempi la barra Super per un tiro infuocato che butta giù l'avversario. Sfida Hops a Facile, Normale o Difficile, gioca in due su una tastiera, o manda un link a un amico e giocate online. Vince chi arriva prima a cinque gol, oppure gioca 90 secondi o due minuti e mezzo. Niente download, niente registrazione.",
+      howTo: [
+        "Muoviti con A e D (o le frecce) e salta con W. La porta che attacchi è dall'altra parte; la tua è dietro di te.",
+        "Premi Spazio per calciare. A terra è un tiro in porta, in aria un tiro al volo. Tieni verso la porta per un tiro forte e rasoterra, o all'indietro per un pallonetto.",
+        "Premi E per saltare e colpire di testa. Un colpo di testa in cima al salto manda la palla verso la porta.",
+        "Premi S per la scivolata. Se arrivi prima sulla palla, parte via; se butti giù solo il giocatore, è fallo. Il secondo fallo è un cartellino giallo, il terzo un rosso, che regala un gol agli altri.",
+        "Con la palla dietro di te, premi Spazio: dall'altezza del ginocchio in su fai una rovesciata, a terra una giravolta che finisce in tiro. Correndo all'indietro su una palla che rotola, giri con lei da solo.",
+        "Ogni buon tocco riempie la barra Super. Quando è piena, il prossimo tiro o colpo di testa è un Super: la palla prende fuoco e butta giù chi colpisce.",
+      ],
+      tips: [
+        "Non inseguire la palla fino alla tua porta: superala e lascia che la giravolta la porti fuori.",
+        "Tieni il Super per una palla davanti alla porta. Se colpisce l'avversario lo butta giù, ma la palla rimbalza.",
+        "Entra in scivolata solo se arrivi prima sulla palla. Dopo due falli sei a una scivolata dal regalare un gol.",
+        "I colpi di testa vincono le palle alte. Salta presto quando la palla scende verso di te.",
+      ],
+      faq: [
+        ["Posso giocare con un amico?", "Sì. Al computer scegli 2 giocatori e dividete la tastiera (A D W E Spazio S contro le frecce, / e Invio). Per giocare online manda all'amico il link della schermata iniziale: la partita parte quando lo apre."],
+        ["Posso giocare sul telefono?", "Sì. Gira il telefono in orizzontale; i pulsanti sullo schermo servono per muoverti, saltare, colpire di testa, scivolare e tirare."],
+        ["Perché la palla ferma sopra la porta non è stata gol?", "Il gol vale solo se la palla entra sotto la traversa. La parte alta di ogni porta è chiusa da una rete e la palla torna in gioco."],
+        ["Il gioco è finito?", "È una versione di prova: nuova e ancora in messa a punto. Se qualcosa non va, diccelo con Segnala un problema sotto il gioco."],
+      ],
+    },
     penalty: {
       intro:
         "Calci di rigore è un gioco di rigori in 3D gratis nel browser. Cinque rigori a testa contro Hops, poi ad oltranza: tiri e pari. Scorri attraverso il pallone per piazzare il tiro, curva il gesto per metterla a giro sotto l'incrocio, oppure fai il cucchiaio a un portiere che parte troppo presto. In porta leggi la rincorsa del tiratore e tuffati al tiro. Gioca contro Hops a Facile, Normale o Difficile, oppure online contro un amico con un link. Niente download, niente registrazione e niente soldi: solo calcio.",

@@ -1127,6 +1127,30 @@ const tr: GuideSet = {
         ["Sıralama neyi sayar?", "Bitirdiğin bütün bölümlerde kazandığın yıldızları; daha çok bölümde daha az hata seni yukarı taşır."],
       ],
     },
+    streetfootball: {
+      intro:
+        "Sokak Futbolu, tarayıcında oynanan ücretsiz bir 3D futbol oyunu: eski bir deponun içindeki sahada bire bir maç. Koş, zıpla, kafa vur, topa havada vole vur, kayarak gir ve Süper çubuğunu doldurup rakibi yere seren alevli bir şut çek. Kolay, Normal ya da Zor seviyede Hops'a karşı, tek klavyede iki kişi ya da bir arkadaşına bağlantı gönderip çevrim içi oyna. Beş gole ilk ulaşan kazanır ya da 90 saniye veya iki buçuk dakika oyna. İndirme ve kayıt yok.",
+      howTo: [
+        "A ve D (ya da oklar) ile hareket et, W ile zıpla. Saldırdığın kale karşıda, kendi kalen arkanda.",
+        "Vurmak için Boşluk'a bas. Yerde kaleye şut, havada vole olur. Sert ve yerden şut için kaleye doğru, aşırtma için geriye doğru tut.",
+        "Zıplayıp kafa vurmak için E'ye bas. Zıplamanın tepesinde vurulan kafa topu kaleye gönderir.",
+        "Kaymak için S'ye bas. Topa önce yetişirsen top fırlar; yalnızca oyuncuyu düşürürsen faul olur. İkinci faul sarı, üçüncüsü kırmızı karttır ve rakibe gol verir.",
+        "Top arkandayken Boşluk'a bas: diz hizasından yukarıdaysa röveşata, yerdeyse şutla biten bir dönüş yaparsın. Yuvarlanan topa geri koşarsan kendiliğinden onunla dönersin.",
+        "Her iyi dokunuş Süper çubuğunu doldurur. Dolunca sonraki şutun ya da kafan Süper olur: top alev alır ve çarptığı kişiyi yere serer.",
+      ],
+      tips: [
+        "Topu kendi kale ağzına kadar kovalama: yanından geç, dönüş onu dışarı çıkarsın.",
+        "Süper'i kale önündeki bir top için sakla. Rakibe çarpan Süper onu yere serer ama top geri seker.",
+        "Yalnızca topa önce yetişeceksen kay. İki fauldan sonra hediye gole bir kayma uzaktasın.",
+        "Yüksek topları kafalar kazanır. Top sana doğru inerken erken zıpla.",
+      ],
+      faq: [
+        ["Bir arkadaşımla oynayabilir miyim?", "Evet. Bilgisayarda tek klavyeyi paylaşmak için 2 oyuncu seç (A D W E Boşluk S ile oklar, / ve Enter). Çevrim içi oynamak için başlangıç kartındaki bağlantıyı arkadaşına gönder: açınca maç başlar."],
+        ["Telefonda oynayabilir miyim?", "Evet. Telefonu yan çevir; ekrandaki düğmelerle hareket eder, zıplar, kafa vurur, kayar ve şut çekersin."],
+        ["Kalenin üstünde duran top neden gol sayılmadı?", "Gol yalnızca top üst direğin altından girerse sayılır. Her kalenin üstü filelidir; üstte duran top oyuna geri döner."],
+        ["Oyun bitti mi?", "Bu bir deneme sürümü: yeni ve hâlâ ayarlanıyor. Bir şey tuhaf gelirse oyunun altındaki Sorun bildir ile haber ver."],
+      ],
+    },
     penalty: {
       intro:
         "Penaltı Atışları, tarayıcında ücretsiz oynanan 3D bir penaltı oyunu. Hops'a karşı beşer atış, sonra ani ölüm: hem vurursun hem kaleyi korursun. Topun içinden kaydırarak şutunu yerleştir, hareketi kıvırarak doksana falsolu gönder ya da erken atlayan kaleciye aşırtma yap. Kalede vurucunun koşusunu oku ve vuruş anında atla. Hops'a karşı Kolay, Normal ya da Zor oyna, ya da bir bağlantıyla arkadaşına karşı çevrim içi oyna. İndirme yok, üyelik yok, para yok: sadece futbol.",

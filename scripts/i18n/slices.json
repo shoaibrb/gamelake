@@ -403,6 +403,9 @@
   "src/games/stop/strings.ts": [
    "stopStrings"
   ],
+  "src/games/streetfootball/strings.ts": [
+   "TEXT"
+  ],
   "src/games/sudoku/strings.ts": [
    "own"
   ],

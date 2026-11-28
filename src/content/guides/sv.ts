@@ -1126,6 +1126,30 @@ const sv: GuideSet = {
         ["Vad räknar topplistan?", "Dina stjärnor från alla nivåer du klarat: färre missar på fler nivåer tar dig uppåt."],
       ],
     },
+    streetfootball: {
+      intro:
+        "Gatufotboll är ett gratis 3D-fotbollsspel i webbläsaren: en match en mot en på en plan inne i ett gammalt lagerhus. Spring, hoppa, nicka, volleya bollen i luften, glidtackla och fyll din Super-mätare för ett skott i lågor som fäller motståndaren. Spela mot Hops på Lätt, Normal eller Svår, två spelare på ett tangentbord, eller skicka en länk till en vän och spela online. Först till fem mål vinner, eller spela 90 sekunder eller två och en halv minut. Ingen nedladdning och ingen registrering.",
+      howTo: [
+        "Gå med A och D (eller piltangenterna) och hoppa med W. Målet du anfaller ligger på andra sidan; ditt eget mål är bakom dig.",
+        "Tryck Mellanslag för att skjuta. På marken är det ett skott mot mål, i luften en volley. Håll mot målet för ett hårt, lågt skott, eller bakåt för en lobb.",
+        "Tryck E för att hoppa och nicka. En nick högst upp i hoppet skickar bollen mot målet.",
+        "Tryck S för att glidtackla. Når du bollen först flyger den iväg; fäller du bara spelaren är det en foul. Den andra ger gult kort och den tredje rött, vilket ger motståndaren ett mål.",
+        "Med bollen bakom dig, tryck Mellanslag: från knähöjd och uppåt blir det en cykelspark, på marken en vändning som slutar med ett skott. Springer du bakåt mot en rullande boll vänder du med den av dig själv.",
+        "Varje bra tillslag fyller din Super-mätare. När den är full blir nästa skott eller nick en Super: bollen fattar eld och fäller den den träffar.",
+      ],
+      tips: [
+        "Jaga inte bollen ända in i ditt eget målområde: spring förbi den och låt vändningen ta ut den.",
+        "Spara din Super till en boll framför mål. Träffar den motståndaren faller hen, men bollen studsar tillbaka.",
+        "Glidtackla bara när du når bollen först. Efter två fouls är du en tackling från att ge bort ett mål.",
+        "Nickar vinner de höga bollarna. Hoppa tidigt när bollen faller mot dig.",
+      ],
+      faq: [
+        ["Kan jag spela med en vän?", "Ja. Välj 2 spelare på datorn och dela tangentbordet (A D W E Mellanslag S mot piltangenterna, / och Enter). Online skickar du länken på startkortet till din vän: matchen börjar när hen öppnar den."],
+        ["Kan jag spela på mobilen?", "Ja. Vänd mobilen på sidan; med knapparna på skärmen går, hoppar, nickar, glidtacklar och skjuter du."],
+        ["Varför räknades inte bollen som låg ovanpå målet?", "Ett mål räknas bara när bollen går in under ribban. Ovansidan av varje mål är stängd med ett nät, och bollen rullar tillbaka i spel."],
+        ["Är spelet klart?", "Det är ett speltest: nytt och fortfarande under arbete. Känns något fel, säg till med Rapportera ett problem under spelet."],
+      ],
+    },
     penalty: {
       intro:
         "Straffläggning är ett gratis straffspel i 3D i webbläsaren. Fem straffar var mot Hops, sedan sudden death: du skjuter och du står i mål. Svep genom bollen för att placera skottet, böj svepet för att skruva in den i krysset, eller chippa över en målvakt som kastar sig för tidigt. I mål läser du skyttens ansats och kastar dig vid skottet. Spela mot Hops på Lätt, Normal eller Svår, eller online mot en vän med en länk. Ingen nedladdning, inget konto och inga pengar: bara fotboll.",

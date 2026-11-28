@@ -1806,6 +1806,25 @@ pages dev (and a node sim for anything timed). Games that can't be played agains
    ones worth keeping to Shoaib's computer, `C:\Users\Shoaib\OneDrive\Documents\GameLake` (connected folder;
    screenshots in `screenshots\<game>\`, backups in `backups\`).
 
+## Street Football (playtest, 28 Nov 2026)
+`src/games/streetfootball/` (id `streetfootball`, /games/street-football/ in every language, `playtest: true`, `indexIn: ["en"]` until the per-market
+Ahrefs check; genre sports). A 1v1 3D kickabout in a brick warehouse (Shoaib's playtest artifact 667041fe…, approved "I guess this is alright");
+the big-head kafa topu version comes later. `play/game.js` (plain JS, `mountStreet(root, host)`, three.js via import() behind the start card):
+the court, Tripo/Mixamo players (`public/streetfootball/`, SOURCE.txt; brown and black hair, red you / teal Hops), the ball, Hops' bot (3 levels),
+kicks/volleys/headers/slides/bicycle kicks (Space with the ball behind you from knee height up; on the ground a spin turn), the Super bar
+(fire shot that knocks the other player down), fouls (2nd = yellow, 3rd = red = a free goal), its own HUD (`data-sf` slots: Menu, Hops' face,
+the shared AudioMenu, full screen, names, score, clock, Super meters, keys line, toasts). Inputs are latched (a press between physics steps is
+never lost). Test hooks `window.__st` (sim, endNow, running, score, ball, P) with `__GL_TEST__`.
+`StreetFootball.tsx`: GameShell own frame; start card = How hard, match length (90 s / 2:30 / first to 5), Kick off vs Hops, 2 players (one
+keyboard, computers only) and the friend box: a private table is made AS THE PAGE OPENS (`table.ready(2)`, the PairStart pattern; crawlers
+skipped; swapped after `REMAKE_MS`), with the code, Copy and Send; a `?table=` link joins. End card `fullTime()` (scoreboard, stats, XP, buttons on
+chalk-white paper; the online one shows the seats' names and the host's score). Phones play sideways only, in full screen (Kick off asks for it).
+Online 1v1: live plugin `tables/src/plugins/streetfootball.ts` (hz 0, relay): seat 0 runs the match and sends state ~30/s (`{k:"s"}`), seat 1 runs
+its own player locally and sends its keys as counters (`{k:"i"}`) and is pulled toward the host's ball/players; score, cards and the clock come
+from the host; the table ends the round on the host's `ov` or when a seat turns bot (that person left). Tests `/home/claude/tests/sf/play.py
+<base> pc|ph|up` (start card to the end card), `net.py` (wrangler dev 8788 + pages dev 8790: code, join, both running, the guest's player moves
+on the host, a goal syncs, both end cards; press keys after the kick-off pause), `cover.py` (cover from a staged frame of the real scene).
+
 ## Penalty Shootout (23 Nov 2026)
 `src/games/penalty/` (id `penalty`, /games/penalty-kick/; slugs on each market's term, Ahrefs in games.ts and the project doc
 gamelake-penalty-shootout: US penalty kick online 17K, es/fr/it penalty-shoot-out (13K/12K/5.9K, a term shared with a casino game: the page

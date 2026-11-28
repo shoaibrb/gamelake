@@ -52,6 +52,7 @@ import { colorlines } from "./colorlines";
 import { shogi } from "./shogi";
 import { koikoi } from "./koikoi";
 import { penalty } from "./penalty";
+import { streetfootball } from "./streetfootball";
 import { daifugo } from "./daifugo";
 import { tarot } from "./tarot";
 import { dinorun } from "./dinorun";
@@ -168,6 +169,7 @@ export const PLUGINS: Record<TableGame, Plugin> = {
   shogi,
   koikoi,
   penalty,
+  streetfootball,
   daifugo,
   tarot,
   dinorun,

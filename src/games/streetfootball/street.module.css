@@ -1,0 +1,792 @@
+/* Street Football: a loud street kickabout under a warehouse roof. Chalk-white panels, ink navy, coral (you), teal (the other side),
+   sun yellow; Barlow Condensed for the TV-style score bug. The court fills the box; the HUD sits on its edges, cards over it. */
+.box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: max(320px, calc(100svh - 170px));
+  min-height: 300px;
+  overflow: hidden;
+  background: #0b1620;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  color: #10202e;
+}
+:global(html.gl-full) .box {
+  height: var(--gl-avail-h, 100dvh);
+  min-height: 0;
+  max-height: none;
+  aspect-ratio: auto;
+}
+.look {
+  --sf-ink: #10202e;
+  --sf-paper: #f7f5ef;
+  --sf-a: #c63a26;
+  --sf-a-deep: #8f2216;
+  --sf-b: #0b7f86;
+  --sf-sun: #ffc531;
+  --am-bg: #f7f5ef;
+  --am-ink: #10202e;
+  --am-muted: #4a5866;
+  --am-line: #d8d3c4;
+  --am-accent: #c63a26;
+  --am-on: #10202e;
+  --scene-radius: 0;
+}
+:global(html.gl-full) .look.look {
+  --scene-radius: 0;
+  border-radius: 0;
+}
+
+/* ---------- the game's own element (play/game.js builds its HUD in here) */
+.root {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  font-size: calc(15px * var(--k, 1));
+  font-family: inherit;
+  --ink: #10202e;
+  --paper: #f7f5ef;
+  --a: #c63a26;
+  --b: #0b7f86;
+  --sun: #ffc531;
+}
+.root :global(canvas) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+.root :global(.hud) {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+.root :global(.hud button),
+.root :global(.hud [data-sf="hop"] *),
+.root :global(.hud [data-sf="audio"] *) {
+  pointer-events: auto;
+}
+.root :global(.ib) {
+  width: 2.9em;
+  height: 2.9em;
+  border-radius: 0.75em;
+  border: 0;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 0.2em 0 #b9b4a6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+.root :global(.ib svg) {
+  width: 1.4em;
+  height: 1.4em;
+}
+.root :global(.tl),
+.root :global(.tr) {
+  position: absolute;
+  top: 0.9em;
+  display: flex;
+  gap: 0.55em;
+  align-items: center;
+}
+.root :global(.tl) {
+  left: 0.9em;
+}
+.root :global(.tr) {
+  right: 0.9em;
+}
+.hop {
+  width: 2.9em;
+  height: 2.9em;
+}
+.root :global(.bug) {
+  position: absolute;
+  top: 0.8em;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  border-radius: 0.6em;
+  overflow: hidden;
+  box-shadow: 0 0.4em 1em rgba(0, 0, 0, 0.3);
+  font-family: "Barlow Condensed", system-ui, sans-serif;
+  font-weight: 800;
+  max-width: calc(100% - 15em);
+}
+.root :global(.bug .t) {
+  color: #fff;
+  padding: 0 1em;
+  display: flex;
+  align-items: center;
+  font-size: 1.35em;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 9em;
+}
+.root :global(.bug .a) {
+  background: var(--a);
+}
+.root :global(.bug .b) {
+  background: var(--b);
+}
+.root :global(.bug .s) {
+  background: var(--paper);
+  width: 2.1em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.2em;
+  line-height: 1;
+}
+.root :global(.bug .c) {
+  background: var(--ink);
+  color: var(--sun);
+  padding: 0.3em 0.9em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 5.2em;
+}
+.root :global(.bug .c b) {
+  font-size: 1.8em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.root :global(.bug .c i) {
+  font-style: normal;
+  font-size: 0.72em;
+  color: #cfd8e0;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.root :global(.meter) {
+  position: absolute;
+  bottom: 1.2em;
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  background: rgba(16, 32, 46, 0.86);
+  border-radius: 0.75em;
+  padding: 0.5em 0.8em;
+  font: 800 0.95em "Barlow Condensed", system-ui, sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #fff;
+}
+.root :global(.meter.l) {
+  left: 1.2em;
+}
+.root :global(.meter.r) {
+  right: 1.2em;
+  flex-direction: row-reverse;
+}
+.root :global(.meter .bar) {
+  display: block;
+  width: 8.5em;
+  height: 0.7em;
+  border-radius: 0.4em;
+  background: #2c3e4f;
+  overflow: hidden;
+}
+.root :global(.meter .bar i) {
+  display: block;
+  height: 100%;
+  width: 0;
+  transition: width 0.15s;
+}
+.root :global(.meter .ia) {
+  background: linear-gradient(90deg, var(--sun), #ff6a4d);
+}
+.root :global(.meter .ib2) {
+  background: linear-gradient(90deg, var(--sun), #2fd0d6);
+  margin-left: auto;
+}
+.root :global(.meter.full) {
+  box-shadow: 0 0 0 0.2em var(--sun), 0 0 1.2em var(--sun);
+  animation: sfPulse 1s infinite;
+}
+@keyframes sfPulse {
+  50% {
+    box-shadow: 0 0 0 0.2em var(--sun), 0 0 2.4em var(--sun);
+  }
+}
+.root :global(.keys) {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 1.2em;
+  display: none;
+  gap: 0.45em;
+  align-items: center;
+  background: rgba(247, 245, 239, 0.94);
+  border-radius: 0.75em;
+  padding: 0.45em 0.75em;
+  font-weight: 600;
+  font-size: 0.85em;
+  white-space: nowrap;
+  max-width: calc(100% - 25em);
+  overflow: hidden;
+}
+:global(.playing).root :global(.keys) {
+  display: flex;
+}
+.root :global(kbd) {
+  font: 800 0.95em "Barlow Condensed", system-ui, sans-serif;
+  background: var(--ink);
+  color: #fff;
+  border-radius: 0.35em;
+  padding: 0.1em 0.45em;
+  margin-right: 0.25em;
+}
+.root :global(.card2) {
+  position: absolute;
+  top: 46%;
+  white-space: nowrap;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.4) rotate(-8deg);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.35s cubic-bezier(0.2, 1.6, 0.4, 1), opacity 0.25s;
+  text-align: center;
+  z-index: 6;
+}
+.root :global(.card2.on) {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1) rotate(-6deg);
+}
+.root :global(.card2 i) {
+  display: block;
+  width: 4.2em;
+  height: 6em;
+  margin: 0 auto 0.5em;
+  border-radius: 0.45em;
+  box-shadow: 0 0.6em 1.6em rgba(0, 0, 0, 0.45), inset 0 0 0 0.18em rgba(255, 255, 255, 0.35);
+}
+.root :global(.card2.y i) {
+  background: linear-gradient(160deg, #ffe34d, #f2c200);
+}
+.root :global(.card2.r i) {
+  background: linear-gradient(160deg, #ff4a3d, #c8150c);
+}
+.root :global(.card2 b) {
+  display: inline-block;
+  font: 800 2em/1 "Barlow Condensed", system-ui, sans-serif;
+  color: #fff;
+  background: rgba(10, 14, 20, 0.86);
+  padding: 0.2em 0.55em;
+  border-radius: 0.25em;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.root :global(.cards) {
+  display: inline-flex;
+  gap: 0.18em;
+  margin-left: 0.35em;
+  vertical-align: middle;
+}
+.root :global(.cards u) {
+  display: block;
+  width: 0.55em;
+  height: 0.8em;
+  border-radius: 0.1em;
+}
+.root :global(.cards u.y) {
+  background: #ffd21f;
+}
+.root :global(.cards u.r) {
+  background: #e0281c;
+}
+.root :global(.flash) {
+  position: absolute;
+  top: 34%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.5) rotate(-4deg);
+  opacity: 0;
+  font: 800 7.5em/1 "Barlow Condensed", system-ui, sans-serif;
+  color: #fff;
+  white-space: nowrap;
+  text-transform: uppercase;
+  text-shadow: 0 0.05em 0 var(--ink), 0 0.12em 0.35em rgba(0, 0, 0, 0.45);
+  letter-spacing: 0.03em;
+  transition: transform 0.3s cubic-bezier(0.2, 1.6, 0.4, 1), opacity 0.2s;
+  pointer-events: none;
+}
+.root :global(.flash.on) {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1) rotate(-4deg);
+}
+.root :global(.flash small) {
+  display: block;
+  font-size: 0.28em;
+  letter-spacing: 0.2em;
+  text-align: center;
+  color: var(--sun);
+}
+.root :global(.toast) {
+  position: absolute;
+  top: 5.6em;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--sun);
+  color: var(--ink);
+  font: 800 1em "Barlow Condensed", system-ui, sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.25em 0.9em;
+  border-radius: 999px;
+  opacity: 0;
+  transition: opacity 0.2s;
+  white-space: nowrap;
+}
+.root :global(.toast.on) {
+  opacity: 1;
+}
+.root :global(.pads) {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: none;
+  justify-content: space-between;
+  padding: 0 calc(1em + env(safe-area-inset-right)) calc(0.9em + env(safe-area-inset-bottom)) calc(1em + env(safe-area-inset-left));
+  pointer-events: none;
+}
+.root:global(.touch.playing) :global(.pads) {
+  display: flex;
+}
+.root:global(.touch) :global(.keys) {
+  display: none !important;
+}
+.root:global(.touch) :global(.meter) {
+  bottom: auto;
+  top: 4.8em;
+}
+.root :global(.pads > div) {
+  display: flex;
+  gap: 0.7em;
+  align-items: flex-end;
+}
+.root :global(.pads button) {
+  pointer-events: auto;
+  width: 4.8em;
+  height: 4.8em;
+  border-radius: 50%;
+  border: 0.18em solid rgba(255, 255, 255, 0.9);
+  background: rgba(16, 32, 46, 0.55);
+  color: #fff;
+  font: 800 0.95em "Barlow Condensed", system-ui, sans-serif;
+  text-transform: uppercase;
+  touch-action: none;
+}
+.root :global(.pads .kick) {
+  width: 6em;
+  height: 6em;
+  border: 0;
+  background: var(--a);
+  box-shadow: 0 0.25em 0 #8f2216, inset 0 0 0 0.4em var(--sun);
+  font-size: 1.1em;
+}
+.root :global(button:focus-visible) {
+  outline: 3px solid var(--sun);
+  outline-offset: 2px;
+}
+
+/* ---------- the start card: a chalk-white panel down the right side, the court living behind it */
+.layer {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  display: flex;
+  align-items: stretch;
+  justify-content: flex-end;
+  background: linear-gradient(90deg, rgba(10, 20, 30, 0) 25%, rgba(10, 20, 30, 0.5));
+}
+.card {
+  position: relative;
+  background: #f7f5ef;
+  color: #10202e;
+  width: min(27em, 100%);
+  height: 100%;
+  padding: 1.3em 1.5em calc(1.3em + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 0.85em;
+  overflow: auto;
+  overscroll-behavior: contain;
+  box-shadow: -0.8em 0 2em rgba(0, 0, 0, 0.3);
+  font-size: 15px;
+}
+.kicker {
+  font: 800 13px "Barlow Condensed", system-ui, sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #8f2216;
+}
+.card h1 {
+  margin: 0;
+  font: 800 48px/0.9 "Barlow Condensed", system-ui, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+.card p {
+  margin: 0;
+  color: #34414e;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.lab {
+  font: 800 13px "Barlow Condensed", system-ui, sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #3f4c59;
+  margin-bottom: 0.35em;
+}
+.seg {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.45em;
+}
+.seg button {
+  min-height: 2.9em;
+  border-radius: 0.55em;
+  border: 2px solid #cfcab9;
+  background: #fff;
+  color: #10202e;
+  font: inherit;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.15;
+  padding: 0.35em 0.3em;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.seg button small {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #4a5866;
+}
+.seg button[aria-pressed="true"] {
+  background: #10202e;
+  border-color: #10202e;
+  color: #fff;
+}
+.seg button[aria-pressed="true"] small {
+  color: #c9d3dc;
+}
+.go {
+  min-height: 2.9em;
+  border-radius: 0.6em;
+  border: 0;
+  background: #c63a26;
+  box-shadow: 0 0.22em 0 #8f2216;
+  color: #fff;
+  font: 800 24px "Barlow Condensed", system-ui, sans-serif;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  padding: 0 1.2em;
+}
+.go[data-loading]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: calc(var(--p, 0) * 100%);
+  background: rgba(255, 255, 255, 0.18);
+  transition: width 0.3s;
+}
+.go span {
+  position: relative;
+}
+.go:disabled {
+  background: #7d868e;
+  box-shadow: 0 0.22em 0 #5b6268;
+  cursor: default;
+}
+.side {
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+  padding: 0.65em 0.8em;
+  border-radius: 0.7em;
+  border: 2px solid #cfcab9;
+  background: #fff;
+  color: #10202e;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.side b {
+  display: block;
+  font-size: 15px;
+}
+.side small {
+  display: block;
+  color: #4a5866;
+  font-size: 12.5px;
+}
+.side svg {
+  flex: 0 0 1.8em;
+  width: 1.8em;
+  height: 1.8em;
+  stroke: #10202e;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.friend {
+  border-radius: 0.8em;
+  background: #10202e;
+  color: #f7f5ef;
+  padding: 0.85em 0.95em;
+  display: grid;
+  gap: 0.55em;
+}
+.friend b {
+  font: 800 19px "Barlow Condensed", system-ui, sans-serif;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.friend p {
+  color: #c9d3dc;
+  font-size: 13px;
+}
+.code {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+.code span {
+  flex: 1;
+  font: 800 28px/1 "Barlow Condensed", system-ui, sans-serif;
+  letter-spacing: 0.14em;
+  color: #ffc531;
+}
+.small {
+  border: 0;
+  border-radius: 0.5em;
+  padding: 0.5em 0.85em;
+  background: #f7f5ef;
+  color: #10202e;
+  font: inherit;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+}
+.sun {
+  background: #ffc531;
+}
+.wait {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  font-size: 12.5px;
+  color: #c9d3dc;
+}
+.wait i {
+  width: 0.55em;
+  height: 0.55em;
+  border-radius: 50%;
+  background: #ffc531;
+  animation: sfBlink 1.2s infinite;
+}
+@keyframes sfBlink {
+  50% {
+    opacity: 0.25;
+  }
+}
+.ctl {
+  font-size: 12.5px;
+  color: #34414e;
+  line-height: 1.6;
+}
+.fail {
+  color: #8f2216;
+  font-weight: 700;
+  font-size: 13px;
+}
+/* phones and short boxes: the card takes the whole width and tightens */
+@media (max-width: 640px), (max-height: 520px) {
+  .layer {
+    justify-content: center;
+    background: rgba(10, 20, 30, 0.45);
+  }
+  .card {
+    width: min(32em, 100%);
+    gap: 0.6em;
+    padding: 0.9em 1.1em calc(0.9em + env(safe-area-inset-bottom));
+  }
+  .card h1 {
+    font-size: 36px;
+  }
+  .card > p {
+    display: none;
+  }
+}
+
+/* ---------- the end card: a full-time scoreboard */
+.end {
+  width: min(36em, 94vw);
+  border-radius: 1em;
+  overflow: hidden;
+  background: #f7f5ef;
+  color: #10202e;
+  box-shadow: 0 1.2em 3em rgba(0, 0, 0, 0.4);
+  --splash: #c63a26;
+  --splash-text: #fff;
+  --surface-raised: #ece8dc;
+  --ink: #10202e;
+  --ink-muted: #4a5866;
+  --focus-ring: #10202e;
+  --unlock-bg: #ece8dc;
+}
+.ft {
+  background: #10202e;
+  color: #ffc531;
+  text-align: center;
+  padding: 0.55em;
+  font: 800 17px "Barlow Condensed", system-ui, sans-serif;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+.sc {
+  display: flex;
+}
+.sc div {
+  flex: 1;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 800 24px "Barlow Condensed", system-ui, sans-serif;
+  text-transform: uppercase;
+  padding: 0 0.4em;
+  text-align: center;
+}
+.sc .ea {
+  background: #c63a26;
+}
+.sc .eb {
+  background: #0b7f86;
+}
+.sc .n {
+  flex: 0 0 auto;
+  min-width: 4.2em;
+  color: #10202e;
+  font-size: 56px;
+  line-height: 1.1;
+  background: #f7f5ef;
+}
+.body {
+  padding: 1em 1.4em 1.3em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85em;
+}
+.body h2 {
+  margin: 0;
+  font: 800 34px/1 "Barlow Condensed", system-ui, sans-serif;
+  text-transform: uppercase;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5em;
+}
+.stats div {
+  background: #fff;
+  border-radius: 0.6em;
+  padding: 0.5em 0.65em;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #3f4c59;
+}
+.stats b {
+  display: block;
+  font: 800 28px/1 "Barlow Condensed", system-ui, sans-serif;
+  color: #10202e;
+}
+.row {
+  display: flex;
+  gap: 0.6em;
+  flex-wrap: wrap;
+}
+.row .go {
+  flex: 1 1 10em;
+  font-size: 21px;
+}
+.ghost {
+  min-height: 2.9em;
+  border-radius: 0.6em;
+  border: 2px solid #10202e;
+  background: transparent;
+  color: #10202e;
+  font: inherit;
+  font-weight: 700;
+  padding: 0 1.2em;
+  cursor: pointer;
+}
+.extra {
+  display: grid;
+  gap: 0.6em;
+}
+@media (max-width: 520px) {
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sc .n {
+    font-size: 44px;
+  }
+}
+/* the shell's pieces on chalk-white paper: XP pills in ink, the foot's links readable */
+.end :global([data-skin-badges]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.end :global([data-skin-badges]) > * {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #10202e;
+  color: #f7f5ef;
+  font: 700 12px system-ui, sans-serif;
+}
+.end :global([data-skin-badges]) > :first-child {
+  background: #c63a26;
+  color: #fff;
+}
+.end :global([data-skin-foot]) {
+  border-top-color: rgba(16, 32, 46, 0.12);
+}
+.end :global([data-skin-foot]) :global(a),
+.end :global([data-skin-foot]) :global(button) {
+  color: #10202e;
+}
+/* share: an outlined icon button at the end of the row */
+.row > button[title] {
+  flex: 0 0 auto;
+  width: auto;
+  min-width: 3.2em;
+  min-height: 2.9em;
+  margin: 0;
+  border-radius: 0.6em;
+  border: 2px solid #10202e;
+  background: transparent;
+  color: #10202e;
+}

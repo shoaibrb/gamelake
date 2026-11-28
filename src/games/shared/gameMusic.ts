@@ -127,6 +127,8 @@ const SPECS: Record<string, S> = {
   pingpong: s("bright", 50, 112, "ep", "bell", "rim"),
   // Penalty Shootout: a floodlit terrace anthem, piano and whistle over a pad, driving shaker
   penalty: s("drive", 52, 124, "piano", "whistle", "shaker", { pad: true }),
+  // Street Football: a warehouse groove, plucked strings and a whistle over a shaker
+  streetfootball: s("drive", 55, 112, "nylon", "whistle", "shaker"),
   dirtflip: s("drive", 57, 128, "nylon", "whistle", "shaker"),
   // board games: a quiet study, a cosy parlour
   dominoes: s("bossa", 48, 94, "nylon", "hum", "bossa", { upright: true }),
