@@ -39,7 +39,7 @@ export function makeSim(env: any): any {
     for (const part of t.split('.').slice(0, 40)) {
       if (part.length < 1 || (part.length - 1) % 4 || (part[0] !== '0' && part[0] !== '1')) return null;
       const p = [];
-      for (let i = 1; i < part.length && p.length < 120; i += 4) {
+      for (let i = 1; i < part.length && p.length < 240; i += 4) {
         const d = j => B64.indexOf(part[j]);
         p.push([d(i) * 64 + d(i + 1), d(i + 2) * 64 + d(i + 3)]);
       }

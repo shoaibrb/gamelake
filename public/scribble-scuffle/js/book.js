@@ -50,20 +50,37 @@ function mergeBook(d) {
   saveBook();
 }
 addEventListener('message', e => { if (e.origin === location.origin && e.source === window.parent && e.data && 'scribbleBook' in e.data) mergeBook(e.data.scribbleBook); });
-// every drawing becomes a stamp: strokes squeezed into a 260 box, whole numbers only, plus its wins and losses
+// every drawing becomes a stamp: strokes squeezed into a 260 box, whole numbers only, plus its wins and losses.
+// Long strokes are thinned evenly along their whole length (never cut short: a scribbled body kept only its first
+// loops and came back broken), to at most STAMP_PTS a stroke and STAMP_TOTAL a stamp, so stamps stay small to send.
+const STAMP_PTS = 240, STAMP_TOTAL = 900, STAMP_STEP = 4;
 function keepFighter(strokes, z) {
   let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
   for (const s of strokes) for (const q of s.pts) { if (q[0] < x0) x0 = q[0]; if (q[0] > x1) x1 = q[0]; if (q[1] < y0) y0 = q[1]; if (q[1] > y1) y1 = q[1]; }
   const k = SIZE / Math.max(x1 - x0, y1 - y0, 60);
-  const out = strokes.slice(0, 40).map(s => {
-    const pts = []; let last = null;
-    for (const q of s.pts) { const p = [Math.round((q[0] - x0) * k), Math.round((q[1] - y0) * k)]; if (!last || Math.abs(p[0] - last[0]) + Math.abs(p[1] - last[1]) >= 5) { pts.push(p); last = p; } }
-    return { c: s.color === BLUE ? 1 : 0, p: pts.slice(0, 120) };
-  });
+  const scaled = strokes.slice(0, 40).filter(s => s.pts.length).map(s => ({ c: s.color === BLUE ? 1 : 0, p: s.pts.map(q => [(q[0] - x0) * k, (q[1] - y0) * k]) }));
+  let total = 0; for (const s of scaled) total += pathLen(s.p);
+  const room = Math.max(STAMP_TOTAL - 2 * scaled.length, scaled.length);
+  const step0 = Math.max(STAMP_STEP, total / room);
+  const out = scaled.map(s => ({ c: s.c, p: thinPath(s.p, Math.max(step0, pathLen(s.p) / (STAMP_PTS - 1))) }));
   const r = new Uint32Array(2); crypto.getRandomValues(r);
   const st = { id: (r[0].toString(36) + r[1].toString(36)).slice(0, 12), t: Date.now(), s: out, w: 0, l: 0, z: Math.round(z * 100) / 100 };
   BOOK.stamps.unshift(st); BOOK.stamps = BOOK.stamps.slice(0, MAX_STAMPS); saveBook();
   return st.id;
+}
+// points every `step` along the path (first and last kept, so a closed outline stays closed), rounded to whole numbers
+function thinPath(p, step) {
+  const out = [[Math.round(p[0][0]), Math.round(p[0][1])]];
+  let since = 0;   // path length walked since the last point kept
+  for (let i = 1; i < p.length; i++) {
+    const a = p[i - 1], b = p[i], d = dist(a, b);
+    let t = step - since;
+    while (t <= d && out.length < STAMP_PTS - 1) { const f = t / d; out.push([Math.round(a[0] + (b[0] - a[0]) * f), Math.round(a[1] + (b[1] - a[1]) * f)]); t += step; }
+    since = d - (t - step);
+  }
+  const last = p[p.length - 1], end = [Math.round(last[0]), Math.round(last[1])], prev = out[out.length - 1];
+  if (out.length < 2 || end[0] !== prev[0] || end[1] !== prev[1]) out.push(end);
+  return out;
 }
 function scoreStamp(id, won) {
   const st = BOOK.stamps.find(x => x.id === id); if (!st) return;

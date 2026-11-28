@@ -1568,6 +1568,10 @@ folder (the framed copy: FRAMED full screen, the round message and "online play 
 - Stampbook fighters can be picked from the draw screen too (the header book; offline and online until your drawing is sent; online
   the 20 s clock keeps running in the book and sends what's on the page at 0): `fightWithStamp` keeps the party, `netReady` sends
   a picked stamp as it is (`S.reuse`, its own size). Guests opening the stampbook get the "Keep your stampbook" sign-up sheet.
+- Stamps keep the WHOLE drawing (28 Nov 2026, Shoaib: a saved scribble came back broken in a later fight): `keepFighter`
+  used to keep each stroke's first 120 points, so a long scribbled body lost most of its loops. Strokes are now thinned evenly
+  along their whole length (`thinPath`: ≤ `STAMP_PTS` 240 a stroke, ≤ `STAMP_TOTAL` 900 a stamp, first and last points kept);
+  `unpackStrokes` takes 240 (base.js is a sim file: the sim was regenerated). Stamps saved before that stay cut.
 - Board `scribble-solo` = best win streak on the ladder (the frame posts `streak` with a ladder win; party rounds and losses are
   practice); online rounds go to the Online board from the table.
 - Words in 12 languages (28 Nov 2026): `js/i18n.js` holds the English (`EN` page lines, `XEN` lines the fight code says,
