@@ -2,11 +2,8 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 import { isCopiedHost } from "@/lib/copySeen";
-import { embedBlockedStrings } from "@/lib/developerStrings";
-import { gamesSegment } from "@/lib/gameRoute";
-import { localePath, type Locale } from "@/lib/i18n";
-import { siteUrl } from "@/lib/seo";
-import type { Game } from "@/lib/games";
+import { embedBlockedStrings } from "@/lib/embedBlockedStrings";
+import type { Locale } from "@/lib/i18n";
 import s from "./copyGuard.module.css";
 
 /**
@@ -17,20 +14,21 @@ import s from "./copyGuard.module.css";
  * (a game that imports its scene on mount may still start that download; it never runs). This stops copies, not a determined
  * person who edits the check out of the minified files: nothing in a browser can.
  */
-export function CopyGuard({ locale, game, children }: { locale: Locale; game: Game; children: ReactNode }) {
+/** `path` = the game's page on GameLake (e.g. /games/minesweeper/), worked out on the server by GameBody. */
+export function CopyGuard({ locale, id, name, path, children }: { locale: Locale; id: string; name: string; path: string; children: ReactNode }) {
   const [copied, setCopied] = useState(false);
   useEffect(() => {
     if (isCopiedHost()) setCopied(true);
   }, []);
   if (!copied) return <>{children}</>;
   const t = embedBlockedStrings[locale] ?? embedBlockedStrings.en;
-  const q = new URLSearchParams({ utm_source: "copy", utm_medium: "lock", utm_campaign: game.id });
-  const href = `${siteUrl}${localePath(locale, `${gamesSegment[locale]}/${game.slug[locale]}/`)}?${q}`;
+  const q = new URLSearchParams({ utm_source: "copy", utm_medium: "lock", utm_campaign: id });
+  const href = `https://gamelake.com${path}?${q}`;
   return (
     <div className={s.wrap} role="status">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src="/icon.svg" width={48} height={48} alt="" draggable={false} />
-      <p className={s.game}>{game.name[locale]}</p>
+      <p className={s.game}>{name}</p>
       <h2 className={s.title}>{t.title}</h2>
       <p className={s.body}>{t.body}</p>
       <a className={s.cta} href={href} rel="noopener">

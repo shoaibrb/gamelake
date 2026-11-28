@@ -61,7 +61,7 @@ export function GameBody({ locale, game, variant }: { locale: Locale; game: Game
       }
     >
       <GameOff id={game.id} locale={locale} picks={picks}>
-      <CopyGuard locale={locale} game={game}>
+      <CopyGuard locale={locale} id={game.id} name={title} path={localePath(locale, `${gamesSegment[locale]}/${game.slug[locale]}/`)}>
       <div className={lw.wrap}>
       <GameSwitch
         id={game.id}
