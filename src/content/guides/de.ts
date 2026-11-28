@@ -1130,7 +1130,7 @@ const de: GuideSet = {
     },
     streetfootball: {
       intro:
-        "Straßenfußball ist ein kostenloses 3D-Fußballspiel im Browser: ein Eins gegen Eins auf einem Platz in einer alten Lagerhalle. Lauf, spring, köpf den Ball, nimm ihn volley, grätsch rein und füll deine Super-Leiste für einen Schuss in Flammen, der den Gegner umhaut. Spiel gegen Hops auf Leicht, Normal oder Schwer, zu zweit an einer Tastatur, oder schick einem Freund einen Link und spielt online. Wer zuerst fünf Tore hat, gewinnt, oder spiel 90 Sekunden oder zweieinhalb Minuten. Ohne Download und Anmeldung.",
+        "Straßenfußball ist ein kostenloses 3D-Fußballspiel im Browser: ein Eins gegen Eins auf einem Platz in einer alten Lagerhalle. Lauf, spring, köpf den Ball, nimm ihn volley, grätsch rein und füll deine Super-Leiste für einen Schuss in Flammen, der den Gegner umhaut. Drück auf Spielen und du hast in Sekunden einen Gegner, oder schick einem Freund den Link vom Startbildschirm und spielt online. Ein Spiel dauert 90 Sekunden; bei Gleichstand gewinnt das nächste Tor. Ohne Download und Anmeldung.",
       howTo: [
         "Lauf mit A und D (oder den Pfeiltasten) und spring mit W. Das Tor, auf das du spielst, ist auf der anderen Seite; dein eigenes hinter dir.",
         "Drück die Leertaste zum Schießen. Am Boden ist es ein Torschuss, in der Luft ein Volley. Halte Richtung Tor für einen harten, flachen Schuss oder nach hinten für einen Lupfer.",
@@ -1146,7 +1146,7 @@ const de: GuideSet = {
         "Kopfbälle gewinnen die hohen Bälle. Spring früh, wenn der Ball auf dich herunterfällt.",
       ],
       faq: [
-        ["Kann ich mit einem Freund spielen?", "Ja. Am Computer wählst du 2 Spieler und teilt euch die Tastatur (A D W E Leertaste S gegen die Pfeiltasten, / und Enter). Online schickst du deinem Freund den Link von der Startkarte: Das Spiel beginnt, sobald er ihn öffnet."],
+        ["Kann ich mit einem Freund spielen?", "Ja. Auf dem Startbildschirm liegt ein Link für deinen Freund bereit: Schick ihn ihm, und das Spiel beginnt auf beiden Bildschirmen, sobald er ihn öffnet."],
         ["Kann ich auf dem Handy spielen?", "Ja. Dreh das Handy quer; mit den Tasten auf dem Bildschirm läufst, springst, köpfst, grätschst und schießt du."],
         ["Warum zählte der Ball oben auf dem Tor nicht?", "Ein Tor zählt nur, wenn der Ball unter der Latte hineingeht. Oben ist jedes Tor mit einem Netz geschlossen, und der Ball rollt zurück ins Spiel."],
         ["Ist das Spiel fertig?", "Es ist ein Spieltest: neu und noch in Arbeit. Wenn sich etwas falsch anfühlt, sag es uns mit Problem melden unter dem Spiel."],

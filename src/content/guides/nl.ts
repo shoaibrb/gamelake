@@ -1131,7 +1131,7 @@ const nl: GuideSet = {
     },
     streetfootball: {
       intro:
-        "Straatvoetbal is een gratis 3D-voetbalspel in je browser: een één tegen één op een veldje in een oude loods. Ren, spring, kop de bal, neem hem op de volley, zet een sliding in en vul je Super-balk voor een schot in vuur en vlam dat de ander omver blaast. Speel tegen Hops op Makkelijk, Normaal of Moeilijk, met z'n tweeën op één toetsenbord, of stuur een vriend een link en speel online. Wie het eerst vijf goals maakt, wint, of speel 90 seconden of tweeënhalve minuut. Zonder download en zonder account.",
+        "Straatvoetbal is een gratis 3D-voetbalspel in je browser: een één tegen één op een veldje in een oude loods. Ren, spring, kop de bal, neem hem op de volley, zet een sliding in en vul je Super-balk voor een schot in vuur en vlam dat de ander omver blaast. Druk op Spelen en je hebt binnen seconden een tegenstander, of stuur een vriend de link op het startscherm en speel online. Een wedstrijd duurt 90 seconden; bij gelijkspel wint de volgende goal. Zonder download en zonder account.",
       howTo: [
         "Loop met A en D (of de pijltjes) en spring met W. Het doel waar je op speelt is aan de overkant; je eigen doel ligt achter je.",
         "Druk op Spatie om te schieten. Op de grond is het een schot op doel, in de lucht een volley. Houd richting het doel voor een hard, laag schot, of naar achteren voor een lobje.",
@@ -1147,7 +1147,7 @@ const nl: GuideSet = {
         "Kopballen winnen de hoge ballen. Spring vroeg als de bal naar je toe valt.",
       ],
       faq: [
-        ["Kan ik met een vriend spelen?", "Ja. Kies op de computer 2 spelers en deel het toetsenbord (A D W E Spatie S tegen de pijltjes, / en Enter). Online stuur je je vriend de link op de startkaart: de wedstrijd begint zodra hij hem opent."],
+        ["Kan ik met een vriend spelen?", "Ja. Op het startscherm staat een link klaar voor je vriend: stuur hem door en de wedstrijd begint op beide schermen zodra hij hem opent."],
         ["Kan ik op mijn telefoon spelen?", "Ja. Draai je telefoon op z'n kant; met de knoppen op het scherm loop, spring, kop, slide en schiet je."],
         ["Waarom telde de bal boven op het doel niet?", "Een goal telt alleen als de bal onder de lat door gaat. De bovenkant van elk doel is dicht met een net, en de bal rolt terug in het spel."],
         ["Is het spel af?", "Het is een speltest: nieuw en nog in de maak. Klopt er iets niet, laat het weten met Probleem melden onder het spel."],

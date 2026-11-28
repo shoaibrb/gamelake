@@ -1823,24 +1823,37 @@ pages dev (and a node sim for anything timed). Games that can't be played agains
    ones worth keeping to Shoaib's computer, `C:\Users\Shoaib\OneDrive\Documents\GameLake` (connected folder;
    screenshots in `screenshots\<game>\`, backups in `backups\`).
 
-## Street Football (playtest, 28 Nov 2026)
-`src/games/streetfootball/` (id `streetfootball`, /games/street-football/ in every language, `playtest: true`, `indexIn: ["en"]` until the per-market
-Ahrefs check; genre sports). A 1v1 3D kickabout in a brick warehouse (Shoaib's playtest artifact 667041fe…, approved "I guess this is alright");
-the big-head kafa topu version comes later. `play/game.js` (plain JS, `mountStreet(root, host)`, three.js via import() behind the start card):
-the court, Tripo/Mixamo players (`public/streetfootball/`, SOURCE.txt; brown and black hair, red you / teal Hops), the ball, Hops' bot (3 levels),
-kicks/volleys/headers/slides/bicycle kicks (Space with the ball behind you from knee height up; on the ground a spin turn), the Super bar
-(fire shot that knocks the other player down), fouls (2nd = yellow, 3rd = red = a free goal), its own HUD (`data-sf` slots: Menu, Hops' face,
-the shared AudioMenu, full screen, names, score, clock, Super meters, keys line, toasts). Inputs are latched (a press between physics steps is
-never lost). Test hooks `window.__st` (sim, endNow, running, score, ball, P) with `__GL_TEST__`.
-`StreetFootball.tsx`: GameShell own frame; start card = How hard, match length (90 s / 2:30 / first to 5), Kick off vs Hops, 2 players (one
-keyboard, computers only) and the friend box: a private table is made AS THE PAGE OPENS (`table.ready(2)`, the PairStart pattern; crawlers
-skipped; swapped after `REMAKE_MS`), with the code, Copy and Send; a `?table=` link joins. End card `fullTime()` (scoreboard, stats, XP, buttons on
-chalk-white paper; the online one shows the seats' names and the host's score). Phones play sideways only, in full screen (Kick off asks for it).
-Online 1v1: live plugin `tables/src/plugins/streetfootball.ts` (hz 0, relay): seat 0 runs the match and sends state ~30/s (`{k:"s"}`), seat 1 runs
-its own player locally and sends its keys as counters (`{k:"i"}`) and is pulled toward the host's ball/players; score, cards and the clock come
-from the host; the table ends the round on the host's `ov` or when a seat turns bot (that person left). Tests `/home/claude/tests/sf/play.py
-<base> pc|ph|up` (start card to the end card), `net.py` (wrangler dev 8788 + pages dev 8790: code, join, both running, the guest's player moves
-on the host, a goal syncs, both end cards; press keys after the kick-off pause), `cover.py` (cover from a staged frame of the real scene).
+## Street Football (playtest, 28 Nov 2026; Play + floating HUD 29 Nov 2026)
+`src/games/streetfootball/` (id `streetfootball`, `playtest: true`, genre sports). A 1v1 3D kickabout in a brick warehouse (Shoaib's playtest
+artifact 667041fe…); the big-head kafa topu version and a full STADIUM football game come later. `play/game.js` (plain JS, `mountStreet(root,
+host)`, three.js via import() behind the start screen): court, Tripo/Mixamo players (`public/streetfootball/`, SOURCE.txt; red you / teal the
+other side), ball, the Hops brain (`hops()`, `AIL`), kicks/volleys/headers/slides/bicycle kicks, the Super bar, fouls (2nd yellow, 3rd red = a
+free goal). Inputs are latched. Test hooks `window.__st` (sim, endNow, running, score, ball, P, opt) with `__GL_TEST__`.
+- HUD (Shoaib approved the mockup "Street Football: HUD and screens", artifact 630d46db…, 29 Nov 2026: "like Rooftop Scramble and Ragdoll
+  Ruckus", no bar or side panel): round glass buttons (Menu + Hops' face top left, AudioMenu + full screen top right), the slanted scoreboard
+  top middle (red You plate, chalk scores, ink clock, teal opponent plate with a flag and cards), two 10-segment Super bars low in the corners
+  (sun glow when full), keys line for the first 8 s (`keysOn`), GOAL! as a sun stencil. Phones: thumb pads (◀ ▶ left; big Kick with Slide/
+  Head/Jump round it right), thin Super strips under the scoreboard. No DndEye (floating HUD). Behind the start screen Hops' brain plays BOTH
+  sides, muted (`idleCam`: `out()` is silent, no cards or toasts, goals just reset).
+- Play (Shoaib, 29 Nov 2026): no difficulty, no match length, no same-device mode ("impossible on phone"). Play = "Finding your opponent…"
+  (`findMs` 1.4–3.6 s, also covers loading) → "Opponent found" (flag, name, level) → a 90-s match vs a rival played by Hops' brain at Normal
+  who looks like any other player: `newRival` (rivals.ts) draws from the tables' filler pool (`src/games/shared/persona.ts`, shared with
+  tables/src/persona.ts), a new one every Play, the same one on Rematch. Its matches go to the ONLINE board: `finishVs(…, "online")`, and the
+  browser may post mode online only for `browserOnline` games (boardGames.ts; account.ts `afterGame`, API score POST `BOT_ONLINE`). Board tabs:
+  Online only (`BOARD_TABS.streetfootball = []`). A guest's first finished match of a visit fires `gl-online-signup`.
+- Start screen (`.start`, sized from the box with container units): logo top left with a Controls chip, the friend ticket under the round
+  buttons (a private table made AS THE PAGE OPENS, `table.ready(2)`, crawlers get "Get a code"; swapped after `REMAKE_MS`), one big Play
+  bottom right. Menu mid-match pauses and lays it over the match with a ✕. End screen `fullTime()`: no card, the result over the dimmed court
+  (tape, scoreboard, stat tiles you red / them teal, XP, Rematch / New opponent / Menu / share); phones on their side get a smaller size.
+- Online 1v1 with a friend: live plugin `tables/src/plugins/streetfootball.ts` (hz 0, relay; friendsOnly, no table fillers): seat 0 runs the
+  match and sends state ~30/s, seat 1 sends its keys as counters; score, cards and clock are the host's.
+- SEO (29 Nov 2026, Shoaib: gather the audience for the stadium game): slugs on each market's street-football name (es futbol-callejero, pt
+  futebol-de-rua, tr sokak-futbolu, fr foot-de-rue, de strassenfussball, it calcio-di-strada, pl pilka-uliczna, nl straatvoetbal, sv
+  gatufotboll, ja street-soccer; old /<seg>/street-football/ 301), titles (`gameSeo.streetfootball`) lead with the head football term (US soccer
+  games, BR jogo de futebol, JP サッカーゲーム, TR futbol oyunları …; numbers in games.ts). When the stadium game ships, move the head terms to it
+  or to a football hub BY TITLE ONLY: this page's slugs stay. `indexIn` = the 10 markets over 900 (not pl, ko).
+- Tests `/home/claude/tests/sf/play2.py <base> pc|ph` (Play → finding → match → end → Rematch keeps the rival → Menu), `net.py` (wrangler dev
+  8788 + pages dev 8790: friend's code, both running, a goal syncs, both end cards), `cover.py`.
 
 ## Penalty Shootout (23 Nov 2026)
 `src/games/penalty/` (id `penalty`, /games/penalty-kick/; slugs on each market's term, Ahrefs in games.ts and the project doc

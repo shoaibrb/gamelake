@@ -97,3 +97,9 @@ export const hasBoards = (game: string) => boardGames.has(game);
 export const serverBoards: Record<string, readonly string[]> = {
   escaperoom: ["clockmaker", "sleeper", "suite", "gallery"],
 };
+
+/**
+ * Games whose Play matches you with a rival that looks like any other player, played in the browser (Street Football: Shoaib,
+ * 29 Nov 2026): the browser posts their matches to the Online board, which the table writes for every other game.
+ */
+export const browserOnline = ["streetfootball"] as const;

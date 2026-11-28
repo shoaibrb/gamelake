@@ -44,9 +44,11 @@ const QUEUE = "gl-score-queue";
 export const ACCOUNT_EVENT = "gl-account";
 export const SCORE_EVENT = "gl-score";
 
-import { boardGames } from "./boardGames";
+import { boardGames, browserOnline } from "./boardGames";
 import type { SupportState } from "./supportSettings";
 export { hasBoards, scoreGames, vsGames } from "./boardGames";
+/** Games whose rivals play in the browser: their Online board takes the browser's result. */
+const BROWSER_ONLINE = new Set<string>(browserOnline);
 
 let offline = false;
 let guestPromise: Promise<Stored | null> | null = null;
@@ -222,7 +224,8 @@ export function afterGame(
     void import("@/games/shared/sponsoredRewards").then((m) => m.countSponsoredRound(game)).catch(() => {});
   }
   // online results are decided by the table server; they get their own board later
-  if (embedded || !boardGames.has(game) || mode === "2p" || mode === "online") return;
+  // (a game whose rivals play in the browser posts its own: `browserOnline`)
+  if (embedded || !boardGames.has(game) || mode === "2p" || (mode === "online" && !BROWSER_ONLINE.has(game))) return;
   // a game coached by "Teach me" is practice: it stays off the leaderboards
   if (r.practice) return;
   const item: Pending = {

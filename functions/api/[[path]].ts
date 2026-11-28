@@ -10,7 +10,7 @@ import { openSession, dbUse, withBookmark } from "../../server/d1session";
 import { nameAllowed } from "../../server/names";
 import { allowedEndpoint, sendDueReminders, vapidKeys } from "../../server/push";
 import { isTableGame } from "../../src/games/shared/tableProtocol";
-import { scoreGames, serverBoards, vsGames } from "../../src/lib/boardGames";
+import { browserOnline, scoreGames, serverBoards, vsGames } from "../../src/lib/boardGames";
 import { EMBED_BLOCKS_SCHEMA, embedBlocks, findBlock, invalidateEmbedBlocks } from "../../server/embedBlocks";
 import { VISITOR_SCHEMA, visitorId } from "../../server/visitors";
 import { ANALYTICS_MIGRATIONS, ANALYTICS_SCHEMA, analytics, countryOf, migrateCounters, recordEvent } from "../../server/analytics";
@@ -270,6 +270,8 @@ const VS_GAMES = new Set<string>(vsGames);
 const TYPING_MAX = 1800;
 const MODES = new Set(["easy", "medium", "hard", "daily", "solo", "party", "stars", "time", "ms", "endless"]);
 /** Games whose every board is a time (fewest seconds first): Maze ranks the fastest escape on each size and the Daily, Spot the Difference the fastest level. */
+/** Games whose browser posts their Online board (a rival who looks like a player: `browserOnline` in boardGames). */
+const BOT_ONLINE = new Set<string>(browserOnline);
 const TIME_GAMES = new Set(["maze", "spotdiff", "hidden", "colorbynumber", "arrowwords"]);
 /** Games whose Daily board alone is a time (fewest seconds first); their other boards are scores or stars. */
 const DAILY_TIME_GAMES = new Set(["dirtflip"]);
@@ -1473,7 +1475,7 @@ async function handle(ctx: EventContext<Env, string, unknown>, db: D1Database, u
         !(SCORE_GAMES.has(game) || VS_GAMES.has(game)) ||
         // these boards are written by the table server only (a time the browser reports can't be trusted)
         serverBoards[game] ||
-        !MODES.has(mode) ||
+        !(MODES.has(mode) || (mode === "online" && BOT_ONLINE.has(game))) ||
         !Number.isFinite(score) ||
         score < 0 ||
         score > MAX_SCORE ||

@@ -1131,7 +1131,7 @@ const fr: GuideSet = {
     },
     streetfootball: {
       intro:
-        "Foot de rue est un jeu de foot en 3D gratuit dans ton navigateur : un un contre un sur un terrain au cœur d'un vieil entrepôt. Cours, saute, joue de la tête, reprends le ballon de volée, tacle et remplis ta jauge Super pour une frappe en feu qui renverse l'adversaire. Affronte Hops en Facile, Normal ou Difficile, joue à deux sur un clavier, ou envoie un lien à un ami pour jouer en ligne. Le premier à cinq buts gagne, ou joue 90 secondes ou deux minutes trente. Sans téléchargement ni inscription.",
+        "Foot de rue est un jeu de foot en 3D gratuit dans ton navigateur : un un contre un sur un terrain au cœur d'un vieil entrepôt. Cours, saute, joue de la tête, reprends le ballon de volée, tacle et remplis ta jauge Super pour une frappe en feu qui renverse l'adversaire. Appuie sur Jouer et tu trouves un adversaire en quelques secondes, ou envoie à un ami le lien de l'écran d'accueil pour jouer en ligne. Un match dure 90 secondes ; en cas d'égalité, le prochain but gagne. Sans téléchargement ni inscription.",
       howTo: [
         "Déplace-toi avec Q et D (ou les flèches) et saute avec Z. Le but que tu attaques est au fond ; le tien est derrière toi.",
         "Appuie sur Espace pour tirer. Au sol c'est une frappe au but, en l'air une volée. Maintiens vers le but pour une frappe forte et rasante, ou vers l'arrière pour un lob.",
@@ -1147,7 +1147,7 @@ const fr: GuideSet = {
         "Les têtes gagnent les ballons hauts. Saute tôt quand le ballon redescend vers toi.",
       ],
       faq: [
-        ["Je peux jouer avec un ami ?", "Oui. Sur ordinateur, choisis 2 joueurs pour partager le clavier (Q D Z E Espace S contre les flèches, / et Entrée). Pour jouer en ligne, envoie à ton ami le lien de la carte de départ : le match commence quand il l'ouvre."],
+        ["Je peux jouer avec un ami ?", "Oui. L'écran d'accueil a un lien prêt pour ton ami : envoie-le, et le match commence sur les deux écrans dès qu'il l'ouvre."],
         ["Je peux jouer sur mon téléphone ?", "Oui. Tourne le téléphone sur le côté ; les boutons à l'écran servent à bouger, sauter, faire une tête, tacler et tirer."],
         ["Pourquoi le ballon posé sur le but n'a pas compté ?", "Un but ne compte que si le ballon entre sous la barre. Le dessus de chaque but est fermé par un filet, et le ballon revient en jeu."],
         ["Le jeu est-il terminé ?", "C'est une version de test : nouvelle et encore en réglage. Si quelque chose cloche, dis-le-nous avec Signaler un problème sous le jeu."],

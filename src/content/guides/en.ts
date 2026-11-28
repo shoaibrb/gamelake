@@ -1143,7 +1143,7 @@ const en: GuideSet = {
     },
     streetfootball: {
       intro:
-        "Street Football is a free 3D football game in your browser: a one-against-one kickabout on a court inside an old warehouse. Run, jump, head the ball, volley it out of the air, slide in for it and fill your Super bar for a shot on fire that knocks the other player off their feet. Play Hops on Easy, Normal or Hard, two players on one keyboard, or send a friend a link and play online. First to five goals wins, or play 90 seconds or two and a half minutes. No download and no sign-up.",
+        "Street Football is a free 3D football game in your browser: a one-against-one kickabout on a court inside an old warehouse. Run, jump, head the ball, volley it out of the air, slide in for it and fill your Super bar for a shot on fire that knocks the other player off their feet. Press Play and you're matched with an opponent in seconds, or send a friend the link on the start screen and play online. A match lasts 90 seconds; a draw goes to the next goal. No download and no sign-up.",
       howTo: [
         "Move with A and D (or the arrow keys) and jump with W. The goal you attack is on the far side; your own goal is behind you.",
         "Press Space to kick. On the ground it's a shot at goal, in the air a volley. Hold towards the goal for a hard, low shot, or away from it for a looping chip.",
@@ -1159,7 +1159,7 @@ const en: GuideSet = {
         "Headers win the high balls. Jump early when the ball is dropping towards you.",
       ],
       faq: [
-        ["Can I play with a friend?", "Yes. On a computer pick 2 players to share one keyboard (A D W E Space S against the arrow keys, / and Enter). To play online, send your friend the link on the start card: the match starts when they open it."],
+        ["Can I play with a friend?", "Yes. The start screen has a link ready for your friend: send it, and the match starts on both screens when they open it."],
         ["Can I play on my phone?", "Yes. Turn the phone on its side; the buttons on the screen move, jump, head, slide and kick."],
         ["Why didn't my shot count when it landed on top of the goal?", "Goals only count when the ball goes in under the bar. The top of each goal is closed with a net, so a ball sitting on it rolls back into play."],
         ["Is Street Football finished?", "It's a playtest: new and still being tuned. If something feels off, tell us with Report a problem under the game."],

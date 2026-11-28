@@ -1129,7 +1129,7 @@ const tr: GuideSet = {
     },
     streetfootball: {
       intro:
-        "Sokak Futbolu, tarayıcında oynanan ücretsiz bir 3D futbol oyunu: eski bir deponun içindeki sahada bire bir maç. Koş, zıpla, kafa vur, topa havada vole vur, kayarak gir ve Süper çubuğunu doldurup rakibi yere seren alevli bir şut çek. Kolay, Normal ya da Zor seviyede Hops'a karşı, tek klavyede iki kişi ya da bir arkadaşına bağlantı gönderip çevrim içi oyna. Beş gole ilk ulaşan kazanır ya da 90 saniye veya iki buçuk dakika oyna. İndirme ve kayıt yok.",
+        "Sokak Futbolu, tarayıcında oynanan ücretsiz bir 3D futbol oyunu: eski bir deponun içindeki sahada bire bir maç. Koş, zıpla, kafa vur, topa havada vole vur, kayarak gir ve Süper çubuğunu doldurup rakibi yere seren alevli bir şut çek. Oyna'ya bas, saniyeler içinde bir rakiple eşleş ya da başlangıç ekranındaki bağlantıyı bir arkadaşına gönderip çevrim içi oyna. Maç 90 saniye sürer; berabereyse sıradaki gol kazanır. İndirme ve kayıt yok.",
       howTo: [
         "A ve D (ya da oklar) ile hareket et, W ile zıpla. Saldırdığın kale karşıda, kendi kalen arkanda.",
         "Vurmak için Boşluk'a bas. Yerde kaleye şut, havada vole olur. Sert ve yerden şut için kaleye doğru, aşırtma için geriye doğru tut.",
@@ -1145,7 +1145,7 @@ const tr: GuideSet = {
         "Yüksek topları kafalar kazanır. Top sana doğru inerken erken zıpla.",
       ],
       faq: [
-        ["Bir arkadaşımla oynayabilir miyim?", "Evet. Bilgisayarda tek klavyeyi paylaşmak için 2 oyuncu seç (A D W E Boşluk S ile oklar, / ve Enter). Çevrim içi oynamak için başlangıç kartındaki bağlantıyı arkadaşına gönder: açınca maç başlar."],
+        ["Bir arkadaşımla oynayabilir miyim?", "Evet. Başlangıç ekranında arkadaşın için hazır bir bağlantı var: gönder, o açınca maç iki ekranda da başlar."],
         ["Telefonda oynayabilir miyim?", "Evet. Telefonu yan çevir; ekrandaki düğmelerle hareket eder, zıplar, kafa vurur, kayar ve şut çekersin."],
         ["Kalenin üstünde duran top neden gol sayılmadı?", "Gol yalnızca top üst direğin altından girerse sayılır. Her kalenin üstü filelidir; üstte duran top oyuna geri döner."],
         ["Oyun bitti mi?", "Bu bir deneme sürümü: yeni ve hâlâ ayarlanıyor. Bir şey tuhaf gelirse oyunun altındaki Sorun bildir ile haber ver."],

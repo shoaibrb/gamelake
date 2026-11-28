@@ -3518,6 +3518,50 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "PK戦を無料で。スワイプでカーブをかけて隅へ、キーパーでは跳んでセーブ。Hopsと3段階で対戦、友だちとリアルタイムのオンライン対戦も。",
     },
   },
+  streetfootball: {
+    // Titles lead with each market's head football term (a stadium football game follows: this page gathers that audience
+    // first; numbers next to the game in games.ts). Slugs stay on the street-football names.
+    en: {
+      title: "Street Football: Free 1v1 Soccer Game Online",
+      description: "A free 3D soccer game in your browser: 1v1 street football in a warehouse. Head it, volley it, slide in and fire a super shot. Play now or invite a friend.",
+    },
+    pt: {
+      title: "Jogo de Futebol de Rua 1x1 Online Grátis",
+      description: "Jogo de futebol grátis em 3D no navegador: futebol de rua 1x1 num galpão. Cabeceie, chute de primeira, dê carrinho e solte o super chute. Sem download.",
+    },
+    ja: {
+      title: "サッカーゲーム無料 | ストリートサッカー 1対1",
+      description: "ブラウザで遊べる無料の3Dサッカーゲームです。倉庫のコートで1対1。ヘディング、ボレー、スライディング、スーパーシュートで勝負しましょう。",
+    },
+    tr: {
+      title: "Futbol Oyunları: Sokak Futbolu 1'e 1 Online",
+      description: "Tarayıcıda ücretsiz 3D futbol oyunu: depoda 1'e 1 sokak futbolu. Kafa vur, vole vur, kayarak gir ve süper şut çek. İndirme yok.",
+    },
+    es: {
+      title: "Juegos de Fútbol: Fútbol callejero 1 contra 1 gratis",
+      description: "Juego de fútbol gratis en 3D en el navegador: fútbol callejero 1 contra 1 en un almacén. Cabecea, volea, barre y lanza el súper tiro. Sin descargas.",
+    },
+    fr: {
+      title: "Jeux de Foot : Foot de rue en 1 contre 1 gratuit",
+      description: "Un jeu de foot gratuit en 3D dans ton navigateur : du foot de rue en 1 contre 1 dans un entrepôt. Tête, volée, tacle et super frappe. Sans téléchargement.",
+    },
+    de: {
+      title: "Fußball Spiele: Straßenfußball 1 gegen 1 online",
+      description: "Kostenloses 3D-Fußballspiel im Browser: Straßenfußball 1 gegen 1 in einer Lagerhalle. Köpfen, volley nehmen, grätschen, Superschuss. Ohne Download.",
+    },
+    it: {
+      title: "Giochi di Calcio: Calcio di strada 1 contro 1 gratis",
+      description: "Un gioco di calcio gratis in 3D nel browser: calcio di strada 1 contro 1 in un magazzino. Testa, tiro al volo, scivolata e super tiro. Senza download.",
+    },
+    nl: {
+      title: "Voetbalspelletjes: Straatvoetbal 1 tegen 1 online",
+      description: "Gratis 3D-voetbalspel in je browser: straatvoetbal 1 tegen 1 in een loods. Koppen, volleys, slidings en een superschot. Zonder download.",
+    },
+    sv: {
+      title: "Fotbollsspel: Gatufotboll 1 mot 1 online gratis",
+      description: "Gratis fotbollsspel i 3D i webbläsaren: gatufotboll 1 mot 1 i ett lagerhus. Nicka, volleya, glidtackla och skjut ett superskott. Ingen nedladdning.",
+    },
+  },
   go: {
     // JP 囲碁 28K KD 30, KR 바둑 4.9K KD 65 (project doc gamelake-ja-ko-game-demand)
     ja: {

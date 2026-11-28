@@ -1128,7 +1128,7 @@ const sv: GuideSet = {
     },
     streetfootball: {
       intro:
-        "Gatufotboll är ett gratis 3D-fotbollsspel i webbläsaren: en match en mot en på en plan inne i ett gammalt lagerhus. Spring, hoppa, nicka, volleya bollen i luften, glidtackla och fyll din Super-mätare för ett skott i lågor som fäller motståndaren. Spela mot Hops på Lätt, Normal eller Svår, två spelare på ett tangentbord, eller skicka en länk till en vän och spela online. Först till fem mål vinner, eller spela 90 sekunder eller två och en halv minut. Ingen nedladdning och ingen registrering.",
+        "Gatufotboll är ett gratis 3D-fotbollsspel i webbläsaren: en match en mot en på en plan inne i ett gammalt lagerhus. Spring, hoppa, nicka, volleya bollen i luften, glidtackla och fyll din Super-mätare för ett skott i lågor som fäller motståndaren. Tryck på Spela så hittar du en motståndare på några sekunder, eller skicka länken på startskärmen till en vän och spela online. En match pågår i 90 sekunder; vid lika vinner nästa mål. Ingen nedladdning och ingen registrering.",
       howTo: [
         "Gå med A och D (eller piltangenterna) och hoppa med W. Målet du anfaller ligger på andra sidan; ditt eget mål är bakom dig.",
         "Tryck Mellanslag för att skjuta. På marken är det ett skott mot mål, i luften en volley. Håll mot målet för ett hårt, lågt skott, eller bakåt för en lobb.",
@@ -1144,7 +1144,7 @@ const sv: GuideSet = {
         "Nickar vinner de höga bollarna. Hoppa tidigt när bollen faller mot dig.",
       ],
       faq: [
-        ["Kan jag spela med en vän?", "Ja. Välj 2 spelare på datorn och dela tangentbordet (A D W E Mellanslag S mot piltangenterna, / och Enter). Online skickar du länken på startkortet till din vän: matchen börjar när hen öppnar den."],
+        ["Kan jag spela med en vän?", "Ja. På startskärmen finns en länk redo till din vän: skicka den, så börjar matchen på båda skärmarna när hen öppnar den."],
         ["Kan jag spela på mobilen?", "Ja. Vänd mobilen på sidan; med knapparna på skärmen går, hoppar, nickar, glidtacklar och skjuter du."],
         ["Varför räknades inte bollen som låg ovanpå målet?", "Ett mål räknas bara när bollen går in under ribban. Ovansidan av varje mål är stängd med ett nät, och bollen rullar tillbaka i spel."],
         ["Är spelet klart?", "Det är ett speltest: nytt och fortfarande under arbete. Känns något fel, säg till med Rapportera ett problem under spelet."],

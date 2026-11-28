@@ -1130,7 +1130,7 @@ const pt: GuideSet = {
     },
     streetfootball: {
       intro:
-        "Futebol de rua é um jogo de futebol 3D grátis no seu navegador: um contra um numa quadra dentro de um velho galpão. Corra, pule, cabeceie, chute a bola de primeira, dê carrinho e encha a barra Super para um chute em chamas que derruba o adversário. Jogue contra o Hops no Fácil, Normal ou Difícil, dois jogadores num teclado, ou mande um link para um amigo e jogue online. Vence quem fizer cinco gols, ou jogue 90 segundos ou dois minutos e meio. Sem download e sem cadastro.",
+        "Futebol de rua é um jogo de futebol 3D grátis no seu navegador: um contra um numa quadra dentro de um velho galpão. Corra, pule, cabeceie, chute a bola de primeira, dê carrinho e encha a barra Super para um chute em chamas que derruba o adversário. Toque em Jogar e você encontra um adversário em segundos, ou mande a um amigo o link da tela inicial e joguem online. A partida dura 90 segundos; se empatar, quem marcar primeiro vence. Sem download e sem cadastro.",
       howTo: [
         "Ande com A e D (ou as setas) e pule com W. O gol que você ataca fica do outro lado; o seu fica atrás de você.",
         "Aperte Espaço para chutar. No chão é um chute ao gol; no ar, um voleio. Segure para o gol para um chute forte e rasteiro, ou para trás para uma cavadinha.",
@@ -1146,7 +1146,7 @@ const pt: GuideSet = {
         "As cabeçadas ganham as bolas altas. Pule cedo quando a bola estiver caindo na sua direção.",
       ],
       faq: [
-        ["Posso jogar com um amigo?", "Sim. No computador escolha 2 jogadores para dividir o teclado (A D W E Espaço S contra as setas, / e Enter). Para jogar online, mande o link da tela inicial: a partida começa quando ele abrir."],
+        ["Posso jogar com um amigo?", "Sim. A tela inicial tem um link pronto para o seu amigo: mande e a partida começa nas duas telas quando ele abrir."],
         ["Posso jogar no celular?", "Sim. Vire o celular de lado; os botões na tela servem para andar, pular, cabecear, dar carrinho e chutar."],
         ["Por que a bola em cima do gol não contou?", "O gol só vale se a bola entrar por baixo do travessão. O alto de cada gol é fechado com rede, e a bola volta para o jogo."],
         ["O jogo está pronto?", "É um teste: é novo e ainda está sendo ajustado. Se algo parecer errado, avise em Informar um problema embaixo do jogo."],

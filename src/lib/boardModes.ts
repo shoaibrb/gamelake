@@ -82,6 +82,8 @@ export const BOARD_TABS: Record<string, BoardTab[]> = {
   minigolf: [...EMH, { id: "party", label: PARTY }, { id: "daily" }],
   // Hopsketch has no bots: only the online board
   hopsketch: [],
+  // Street Football: every match is against an opponent (a person or a rival), so only the Online board
+  streetfootball: [],
   // Word Hive and Fruit Merge have no difficulty: the daily and the free game
   wordhive: [{ id: "daily" }, { id: "solo", label: PRACTICE }],
   fruitmerge: [{ id: "solo", label: CLASSIC }, { id: "daily" }],

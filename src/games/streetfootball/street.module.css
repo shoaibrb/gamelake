@@ -1,5 +1,6 @@
-/* Street Football: a loud street kickabout under a warehouse roof. Chalk-white panels, ink navy, coral (you), teal (the other side),
-   sun yellow; Barlow Condensed for the TV-style score bug. The court fills the box; the HUD sits on its edges, cards over it. */
+/* Street Football: a loud street kickabout under a warehouse roof. No bar, no side panel: like Rooftop Scramble and Ragdoll Ruckus the
+   HUD floats over the court (approved mockup, 29 Nov 2026). Ink #10202e, chalk #f7f5ef, red (you) #c63a26, teal (the other side)
+   #0b7f86, sun #ffc531, dark glass; Barlow Condensed (/fonts/rooftop.css). Sizes are in em off --k (play/game.js) or the box (start). */
 .box {
   position: relative;
   width: 100%;
@@ -11,7 +12,9 @@
   touch-action: none;
   -webkit-user-select: none;
   user-select: none;
-  color: #10202e;
+  color: #f7f5ef;
+  container-type: size;
+  font-family: "Barlow Condensed", system-ui, sans-serif;
 }
 :global(html.gl-full) .box {
   height: var(--gl-avail-h, 100dvh);
@@ -20,12 +23,6 @@
   aspect-ratio: auto;
 }
 .look {
-  --sf-ink: #10202e;
-  --sf-paper: #f7f5ef;
-  --sf-a: #c63a26;
-  --sf-a-deep: #8f2216;
-  --sf-b: #0b7f86;
-  --sf-sun: #ffc531;
   --am-bg: #f7f5ef;
   --am-ink: #10202e;
   --am-muted: #4a5866;
@@ -33,6 +30,7 @@
   --am-accent: #c63a26;
   --am-on: #10202e;
   --scene-radius: 0;
+  --card-scrim: radial-gradient(ellipse at 50% 55%, rgba(8, 16, 24, 0.62), rgba(8, 16, 24, 0.9));
 }
 :global(html.gl-full) .look.look {
   --scene-radius: 0;
@@ -45,12 +43,12 @@
   inset: 0;
   overflow: hidden;
   font-size: calc(15px * var(--k, 1));
-  font-family: inherit;
   --ink: #10202e;
-  --paper: #f7f5ef;
-  --a: #c63a26;
-  --b: #0b7f86;
+  --chalk: #f7f5ef;
+  --red: #c63a26;
+  --teal: #0b7f86;
   --sun: #ffc531;
+  --glass: rgba(13, 24, 35, 0.74);
 }
 .root :global(canvas) {
   position: absolute;
@@ -71,14 +69,16 @@
 .root :global(.hud [data-sf="audio"] *) {
   pointer-events: auto;
 }
+/* round glass buttons (Menu, sound, full screen) */
 .root :global(.ib) {
-  width: 2.9em;
-  height: 2.9em;
-  border-radius: 0.75em;
-  border: 0;
-  background: var(--paper);
-  color: var(--ink);
-  box-shadow: 0 0.2em 0 #b9b4a6;
+  width: 3.1em;
+  height: 3.1em;
+  border-radius: 50%;
+  border: 2px solid rgba(247, 245, 239, 0.24);
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: var(--chalk);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -86,170 +86,209 @@
   padding: 0;
 }
 .root :global(.ib svg) {
-  width: 1.4em;
-  height: 1.4em;
+  width: 1.45em;
+  height: 1.45em;
 }
 .root :global(.tl),
 .root :global(.tr) {
   position: absolute;
-  top: 0.9em;
+  top: 1.3em;
   display: flex;
-  gap: 0.55em;
+  gap: 0.65em;
   align-items: center;
 }
 .root :global(.tl) {
-  left: 0.9em;
+  left: 1.5em;
 }
 .root :global(.tr) {
-  right: 0.9em;
+  right: 1.5em;
 }
 .hop {
-  width: 2.9em;
-  height: 2.9em;
+  width: 3.4em;
+  height: 3.4em;
 }
-.root :global(.bug) {
+/* the slanted scoreboard */
+.root :global(.sb) {
   position: absolute;
-  top: 0.8em;
+  top: 1.2em;
   left: 50%;
-  transform: translateX(-50%);
+  translate: -50% 0;
   display: flex;
-  border-radius: 0.6em;
+  align-items: stretch;
+  transform: skewX(-8deg);
+  border-radius: 0.65em;
   overflow: hidden;
-  box-shadow: 0 0.4em 1em rgba(0, 0, 0, 0.3);
-  font-family: "Barlow Condensed", system-ui, sans-serif;
-  font-weight: 800;
-  max-width: calc(100% - 15em);
+  box-shadow: 0 0.4em 0 rgba(0, 0, 0, 0.35), 0 0.65em 1.6em rgba(0, 0, 0, 0.35);
+  max-width: calc(100% - 20em);
 }
-.root :global(.bug .t) {
-  color: #fff;
-  padding: 0 1em;
+.root :global(.sb > *) {
   display: flex;
   align-items: center;
-  font-size: 1.35em;
-  letter-spacing: 0.04em;
+}
+.root :global(.sb > * > *) {
+  transform: skewX(8deg);
+}
+.root :global(.sb .a) {
+  background: var(--red);
+}
+.root :global(.sb .b) {
+  background: var(--teal);
+}
+.root :global(.sb .nm) {
+  padding: 0 1em;
+  font: italic 800 1.6em/1 "Barlow Condensed", system-ui, sans-serif;
   text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #fff;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: 9em;
-}
-.root :global(.bug .a) {
-  background: var(--a);
-}
-.root :global(.bug .b) {
-  background: var(--b);
-}
-.root :global(.bug .s) {
-  background: var(--paper);
-  width: 2.1em;
+  max-width: 7.5em;
   display: flex;
   align-items: center;
-  justify-content: center;
-  font-size: 2.2em;
-  line-height: 1;
+  gap: 0.25em;
 }
-.root :global(.bug .c) {
-  background: var(--ink);
-  color: var(--sun);
-  padding: 0.3em 0.9em;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-width: 5.2em;
-}
-.root :global(.bug .c b) {
-  font-size: 1.8em;
-  line-height: 1;
-  white-space: nowrap;
-}
-.root :global(.bug .c i) {
-  font-style: normal;
-  font-size: 0.72em;
-  color: #cfd8e0;
-  letter-spacing: 0.12em;
-  font-weight: 700;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-.root :global(.meter) {
-  position: absolute;
-  bottom: 1.2em;
-  display: flex;
-  align-items: center;
-  gap: 0.6em;
-  background: rgba(16, 32, 46, 0.86);
-  border-radius: 0.75em;
-  padding: 0.5em 0.8em;
-  font: 800 0.95em "Barlow Condensed", system-ui, sans-serif;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #fff;
-}
-.root :global(.meter.l) {
-  left: 1.2em;
-}
-.root :global(.meter.r) {
-  right: 1.2em;
-  flex-direction: row-reverse;
-}
-.root :global(.meter .bar) {
-  display: block;
-  width: 8.5em;
+.root :global(.sb .fl) {
+  width: 0.95em;
   height: 0.7em;
-  border-radius: 0.4em;
-  background: #2c3e4f;
+  border-radius: 0.1em;
+  object-fit: cover;
+  flex: none;
+}
+.root :global(.sb .n) {
+  background: var(--chalk);
+  color: var(--ink);
+  font: 800 2.65em/1 "Barlow Condensed", system-ui, sans-serif;
+  padding: 0 0.4em;
+  min-width: 1.4em;
+  justify-content: center;
+}
+.root :global(.sb .mid) {
+  background: var(--ink);
+  flex-direction: column;
+  justify-content: center;
+  padding: 0.4em 1.05em 0.35em;
+  min-width: 6em;
+}
+.root :global(.sb .mid b) {
+  font: 800 2em/1 "Barlow Condensed", system-ui, sans-serif;
+  color: var(--sun);
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+.root :global(.sb .mid span) {
+  font: 700 0.75em/1.2 "Barlow Condensed", system-ui, sans-serif;
+  letter-spacing: 0.18em;
+  color: #c9d3dc;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+/* the Super bars low in the corners: ten slanted segments */
+.root :global(.super) {
+  position: absolute;
+  bottom: 1.5em;
+  display: flex;
+  align-items: center;
+  gap: 0.65em;
+  background: var(--glass);
+  border: 2px solid rgba(247, 245, 239, 0.18);
+  border-radius: 0.95em;
+  padding: 0.55em 0.8em;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.root :global(.super.l) {
+  left: 1.5em;
+}
+.root :global(.super.r) {
+  right: 1.5em;
+}
+.root :global(.super b) {
+  font: italic 800 1.2em/1 "Barlow Condensed", system-ui, sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--chalk);
+  white-space: nowrap;
+  max-width: 8em;
   overflow: hidden;
+  text-overflow: ellipsis;
 }
-.root :global(.meter .bar i) {
-  display: block;
-  height: 100%;
-  width: 0;
-  transition: width 0.15s;
+.root :global(.segs) {
+  display: flex;
+  gap: 0.2em;
 }
-.root :global(.meter .ia) {
-  background: linear-gradient(90deg, var(--sun), #ff6a4d);
+.root :global(.segs i) {
+  width: 1em;
+  height: 0.95em;
+  transform: skewX(-14deg);
+  background: rgba(247, 245, 239, 0.16);
+  border-radius: 0.13em;
 }
-.root :global(.meter .ib2) {
-  background: linear-gradient(90deg, var(--sun), #2fd0d6);
-  margin-left: auto;
+.root :global(.segs.r i.f) {
+  background: linear-gradient(#ff7a4d, #c63a26);
 }
-.root :global(.meter.full) {
-  box-shadow: 0 0 0 0.2em var(--sun), 0 0 1.2em var(--sun);
+.root :global(.segs.t i.f) {
+  background: linear-gradient(#3cd0d6, #0b7f86);
+}
+.root :global(.super.ready) {
+  border-color: var(--sun);
+  box-shadow: 0 0 0 0.2em rgba(255, 197, 49, 0.3), 0 0 1.5em rgba(255, 197, 49, 0.45);
   animation: sfPulse 1s infinite;
+}
+.root :global(.super.ready b) {
+  color: var(--sun);
 }
 @keyframes sfPulse {
   50% {
-    box-shadow: 0 0 0 0.2em var(--sun), 0 0 2.4em var(--sun);
+    box-shadow: 0 0 0 0.2em rgba(255, 197, 49, 0.3), 0 0 2.6em rgba(255, 197, 49, 0.6);
   }
 }
+/* the keys line: the first seconds of a match only */
 .root :global(.keys) {
   position: absolute;
   left: 50%;
-  transform: translateX(-50%);
-  bottom: 1.2em;
-  display: none;
-  gap: 0.45em;
-  align-items: center;
-  background: rgba(247, 245, 239, 0.94);
-  border-radius: 0.75em;
-  padding: 0.45em 0.75em;
-  font-weight: 600;
-  font-size: 0.85em;
-  white-space: nowrap;
-  max-width: calc(100% - 25em);
-  overflow: hidden;
-}
-:global(.playing).root :global(.keys) {
+  translate: -50% 0;
+  bottom: 1.6em;
   display: flex;
+  gap: 0.95em;
+  align-items: center;
+  background: var(--glass);
+  border-radius: 0.8em;
+  padding: 0.55em 0.95em;
+  font: 700 1em/1 "Barlow Condensed", system-ui, sans-serif;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  color: var(--chalk);
+  opacity: 0;
+  transition: opacity 0.4s;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.root:global(.playing.keysOn) :global(.keys) {
+  opacity: 1;
 }
 .root :global(kbd) {
-  font: 800 0.95em "Barlow Condensed", system-ui, sans-serif;
-  background: var(--ink);
-  color: #fff;
+  font: 800 0.85em/1 "Barlow Condensed", system-ui, sans-serif;
+  background: var(--chalk);
+  color: var(--ink);
   border-radius: 0.35em;
-  padding: 0.1em 0.45em;
-  margin-right: 0.25em;
+  padding: 0.25em 0.45em;
+  margin-right: 0.35em;
+}
+/* nothing of the match shows behind the start screen */
+.root:not(:global(.playing)) :global(.tl),
+.root:not(:global(.playing)) :global(.sb),
+.root:not(:global(.playing)) :global(.super),
+.root:not(:global(.playing)) :global(.keys) {
+  visibility: hidden;
+}
+.box[data-start] .root :global(.tl),
+.box[data-start] .root :global(.sb),
+.box[data-start] .root :global(.super) {
+  visibility: hidden;
+}
+.box[data-start] .root :global(.pads) {
+  display: none !important;
 }
 .root :global(.card2) {
   position: absolute;
@@ -294,13 +333,12 @@
 .root :global(.cards) {
   display: inline-flex;
   gap: 0.18em;
-  margin-left: 0.35em;
-  vertical-align: middle;
+  margin: 0 0.3em;
 }
 .root :global(.cards u) {
   display: block;
-  width: 0.55em;
-  height: 0.8em;
+  width: 0.45em;
+  height: 0.65em;
   border-radius: 0.1em;
 }
 .root :global(.cards u.y) {
@@ -309,200 +347,355 @@
 .root :global(.cards u.r) {
   background: #e0281c;
 }
+/* GOAL! in sun-yellow stencil */
 .root :global(.flash) {
   position: absolute;
-  top: 34%;
+  top: 40%;
   left: 50%;
-  transform: translate(-50%, -50%) scale(0.5) rotate(-4deg);
+  transform: translate(-50%, -50%) scale(0.5) rotate(-5deg);
   opacity: 0;
-  font: 800 7.5em/1 "Barlow Condensed", system-ui, sans-serif;
-  color: #fff;
+  font: italic 800 8em/0.9 "Barlow Condensed", system-ui, sans-serif;
+  color: var(--sun);
+  -webkit-text-stroke: 0.035em var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 0.06em 0.06em 0 var(--red);
   white-space: nowrap;
   text-transform: uppercase;
-  text-shadow: 0 0.05em 0 var(--ink), 0 0.12em 0.35em rgba(0, 0, 0, 0.45);
-  letter-spacing: 0.03em;
   transition: transform 0.3s cubic-bezier(0.2, 1.6, 0.4, 1), opacity 0.2s;
   pointer-events: none;
+  text-align: center;
 }
 .root :global(.flash.on) {
   opacity: 1;
-  transform: translate(-50%, -50%) scale(1) rotate(-4deg);
+  transform: translate(-50%, -50%) scale(1) rotate(-5deg);
 }
 .root :global(.flash small) {
   display: block;
-  font-size: 0.28em;
+  font: 800 0.22em/1.3 "Barlow Condensed", system-ui, sans-serif;
   letter-spacing: 0.2em;
-  text-align: center;
-  color: var(--sun);
+  color: var(--chalk);
+  -webkit-text-stroke: 0;
+  text-shadow: 0 0.1em 0.4em rgba(0, 0, 0, 0.7);
+  margin-top: 0.4em;
 }
 .root :global(.toast) {
   position: absolute;
-  top: 5.6em;
+  top: 6.4em;
   left: 50%;
   transform: translateX(-50%);
   background: var(--sun);
   color: var(--ink);
-  font: 800 1em "Barlow Condensed", system-ui, sans-serif;
+  font: 800 1.05em "Barlow Condensed", system-ui, sans-serif;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  padding: 0.25em 0.9em;
+  padding: 0.3em 0.95em;
   border-radius: 999px;
   opacity: 0;
   transition: opacity 0.2s;
   white-space: nowrap;
+  box-shadow: 0 0.25em 0 rgba(0, 0, 0, 0.3);
 }
 .root :global(.toast.on) {
   opacity: 1;
 }
+/* phones: round thumb pads in the bottom corners, thin super bars under the scoreboard */
 .root :global(.pads) {
   position: absolute;
-  inset: auto 0 0 0;
+  inset: 0;
   display: none;
-  justify-content: space-between;
-  padding: 0 calc(1em + env(safe-area-inset-right)) calc(0.9em + env(safe-area-inset-bottom)) calc(1em + env(safe-area-inset-left));
   pointer-events: none;
 }
 .root:global(.touch.playing) :global(.pads) {
-  display: flex;
+  display: block;
 }
 .root:global(.touch) :global(.keys) {
-  display: none !important;
-}
-.root:global(.touch) :global(.meter) {
-  bottom: auto;
-  top: 4.8em;
-}
-.root :global(.pads > div) {
-  display: flex;
-  gap: 0.7em;
-  align-items: flex-end;
+  display: none;
 }
 .root :global(.pads button) {
   pointer-events: auto;
-  width: 4.8em;
-  height: 4.8em;
+  position: absolute;
+  width: 4.4em;
+  height: 4.4em;
   border-radius: 50%;
-  border: 0.18em solid rgba(255, 255, 255, 0.9);
-  background: rgba(16, 32, 46, 0.55);
-  color: #fff;
+  border: 2px solid rgba(247, 245, 239, 0.3);
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: var(--chalk);
   font: 800 0.95em "Barlow Condensed", system-ui, sans-serif;
   text-transform: uppercase;
   touch-action: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+.root :global(.pads button:active) {
+  background: rgba(247, 245, 239, 0.3);
+}
+.root :global(.pads svg) {
+  width: 1.8em;
+  height: 1.8em;
+}
+.root :global(.pads .mv button) {
+  bottom: calc(1.1em + env(safe-area-inset-bottom));
+}
+.root :global(.pads .mv button:first-child) {
+  left: calc(1.3em + env(safe-area-inset-left));
+}
+.root :global(.pads .mv button:last-child) {
+  left: calc(6.4em + env(safe-area-inset-left));
+}
+.root :global(.pads .act button) {
+  right: calc(var(--r, 1.2em) + env(safe-area-inset-right));
+  bottom: calc(var(--b, 1em) + env(safe-area-inset-bottom));
 }
 .root :global(.pads .kick) {
   width: 6em;
   height: 6em;
+  background: var(--red);
+  border-color: #ff9a84;
+  box-shadow: 0 0.35em 0 #7d2014;
+  font-size: 1.2em;
+  color: #fff;
+}
+.root :global(.pads .sl) {
+  --r: 8.5em;
+  --b: 0.8em;
+}
+.root :global(.pads .hd) {
+  --r: 7.5em;
+  --b: 6em;
+}
+.root :global(.pads .jp) {
+  --r: 2.2em;
+  --b: 8.6em;
+}
+.root:global(.touch) :global(.super) {
+  bottom: auto;
+  top: 5.6em;
+  padding: 0;
   border: 0;
-  background: var(--a);
-  box-shadow: 0 0.25em 0 #8f2216, inset 0 0 0 0.4em var(--sun);
-  font-size: 1.1em;
+  background: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+  animation: none;
+}
+.root:global(.touch) :global(.super.l) {
+  left: auto;
+  right: 50%;
+  margin-right: 0.6em;
+}
+.root:global(.touch) :global(.super.r) {
+  right: auto;
+  left: 50%;
+  margin-left: 0.6em;
+}
+.root:global(.touch) :global(.super b) {
+  display: none;
+}
+.root:global(.touch) :global(.segs i) {
+  width: 0.65em;
+  height: 0.5em;
+}
+.root:global(.touch) :global(.super.ready .segs i.f) {
+  background: var(--sun);
 }
 .root :global(button:focus-visible) {
   outline: 3px solid var(--sun);
   outline-offset: 2px;
 }
 
-/* ---------- the start card: a chalk-white panel down the right side, the court living behind it */
-.layer {
+/* ---------- the start screen: over the live court (Hops' brain plays both sides behind it) */
+.start {
   position: absolute;
   inset: 0;
   z-index: 7;
-  display: flex;
-  align-items: stretch;
-  justify-content: flex-end;
-  background: linear-gradient(90deg, rgba(10, 20, 30, 0) 25%, rgba(10, 20, 30, 0.5));
+  font-size: clamp(8px, min(1.25cqw, 2.2cqh), 17px);
+  padding: 2.4em 2.6em 2.4em 2.8em;
+  background: linear-gradient(90deg, rgba(8, 16, 24, 0.72) 0%, rgba(8, 16, 24, 0.25) 38%, rgba(8, 16, 24, 0) 55%, rgba(8, 16, 24, 0.35) 100%),
+    linear-gradient(0deg, rgba(8, 16, 24, 0.6), rgba(8, 16, 24, 0) 40%);
 }
-.card {
-  position: relative;
-  background: #f7f5ef;
-  color: #10202e;
-  width: min(27em, 100%);
-  height: 100%;
-  padding: 1.3em 1.5em calc(1.3em + env(safe-area-inset-bottom));
-  display: flex;
-  flex-direction: column;
-  gap: 0.85em;
-  overflow: auto;
-  overscroll-behavior: contain;
-  box-shadow: -0.8em 0 2em rgba(0, 0, 0, 0.3);
-  font-size: 15px;
+.start[data-peek] {
+  background: rgba(8, 16, 24, 0.66);
 }
-.kicker {
-  font: 800 13px "Barlow Condensed", system-ui, sans-serif;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: #8f2216;
-}
-.card h1 {
-  margin: 0;
-  font: 800 48px/0.9 "Barlow Condensed", system-ui, sans-serif;
-  text-transform: uppercase;
-  letter-spacing: 0.01em;
-}
-.card p {
-  margin: 0;
-  color: #34414e;
-  font-size: 14px;
-  line-height: 1.45;
-}
-.lab {
-  font: 800 13px "Barlow Condensed", system-ui, sans-serif;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #3f4c59;
-  margin-bottom: 0.35em;
-}
-.seg {
+.close {
+  position: absolute;
+  top: 1.5em;
+  right: 1.6em;
+  z-index: 3;
+  width: 3.1em;
+  height: 3.1em;
+  border-radius: 50%;
+  border: 2px solid rgba(247, 245, 239, 0.3);
+  background: rgba(13, 24, 35, 0.8);
+  color: #f7f5ef;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.45em;
-}
-.seg button {
-  min-height: 2.9em;
-  border-radius: 0.55em;
-  border: 2px solid #cfcab9;
-  background: #fff;
-  color: #10202e;
-  font: inherit;
-  font-weight: 700;
-  font-size: 14px;
-  line-height: 1.15;
-  padding: 0.35em 0.3em;
+  place-items: center;
   cursor: pointer;
+}
+.box:has(.start[data-peek]) .root :global(.tr) {
+  visibility: hidden;
+}
+.logo {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4em;
+  max-width: 60%;
+}
+.tape {
+  display: inline-block;
+  background: #ffc531;
+  color: #10202e;
+  font: 800 1.35em/1 "Barlow Condensed", system-ui, sans-serif;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  padding: 0.35em 0.65em 0.3em 0.75em;
+  clip-path: polygon(2% 0, 100% 6%, 98% 100%, 0 92%);
+  transform: rotate(-4deg);
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.3);
+}
+.big {
+  margin: 0.05em 0 0.4em;
+  font: italic 800 6.6em/0.86 "Barlow Condensed", system-ui, sans-serif;
+  letter-spacing: -0.01em;
+  color: #f7f5ef;
+  text-transform: uppercase;
+  -webkit-text-stroke: 0.03em #10202e;
+  paint-order: stroke fill;
+  text-shadow: 0.055em 0.055em 0 #c63a26, 0.09em 0.09em 0 #10202e;
+  transform: rotate(-4deg);
+  transform-origin: 0 100%;
+  max-width: 6.4em;
+}
+.ghost {
+  display: inline-flex;
+  gap: 0.55em;
   align-items: center;
   justify-content: center;
-}
-.seg button small {
-  font-size: 11.5px;
-  font-weight: 500;
-  color: #4a5866;
-}
-.seg button[aria-pressed="true"] {
-  background: #10202e;
-  border-color: #10202e;
-  color: #fff;
-}
-.seg button[aria-pressed="true"] small {
-  color: #c9d3dc;
-}
-.go {
-  min-height: 2.9em;
-  border-radius: 0.6em;
-  border: 0;
-  background: #c63a26;
-  box-shadow: 0 0.22em 0 #8f2216;
-  color: #fff;
-  font: 800 24px "Barlow Condensed", system-ui, sans-serif;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
+  background: rgba(13, 24, 35, 0.74);
+  border: 2px solid rgba(247, 245, 239, 0.3);
+  border-radius: 0.75em;
+  padding: 0.55em 1em;
+  font: 800 1.15em/1 "Barlow Condensed", system-ui, sans-serif;
+  letter-spacing: 0.03em;
+  color: #f7f5ef;
   cursor: pointer;
-  position: relative;
-  overflow: hidden;
-  padding: 0 1.2em;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
 }
-.go[data-loading]::before {
+.ghost svg {
+  width: 1.25em;
+  height: 1.25em;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* the friend ticket: right under the round buttons */
+.friendAt {
+  position: absolute;
+  right: 1.75em;
+  top: 6.4em;
+}
+.ticket {
+  display: flex;
+  align-items: stretch;
+  background: #f7f5ef;
+  color: #10202e;
+  border-radius: 0.75em;
+  box-shadow: 0 0.3em 0 rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+  max-width: 100%;
+}
+.stub {
+  background: #0b7f86;
+  color: #fff;
+  padding: 0.6em 0.9em;
+  font: 800 1.05em/1.1 "Barlow Condensed", system-ui, sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-right: 3px dashed rgba(247, 245, 239, 0.55);
+}
+.stub span {
+  font: 700 0.85em/1.2 "Barlow Condensed", system-ui, sans-serif;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+.code {
+  padding: 0.3em 0.75em;
+  font: 800 2.35em/1 "Barlow Condensed", system-ui, sans-serif;
+  letter-spacing: 0.16em;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+.acts {
+  display: flex;
+  gap: 0.4em;
+  align-items: center;
+  padding: 0.4em 0.65em 0.4em 0;
+}
+.acts button {
+  font: 800 1.1em/1 "Barlow Condensed", system-ui, sans-serif;
+  background: #10202e;
+  color: #f7f5ef;
+  border: 2px solid #10202e;
+  border-radius: 0.55em;
+  padding: 0.45em 0.7em;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.acts button.alt {
+  background: transparent;
+  color: #10202e;
+}
+.tmsg {
+  margin: 0;
+  padding: 0.6em 0.9em;
+  font: 700 1em/1.2 "Barlow Condensed", system-ui, sans-serif;
+  color: #10202e;
+  display: flex;
+  align-items: center;
+}
+/* Play: the one big button */
+.play {
+  position: absolute;
+  right: 2.25em;
+  bottom: 2.5em;
+  background: #c63a26;
+  color: #fff;
+  border: 0;
+  border-radius: 0.9em;
+  padding: 0.85em 2.1em 0.75em;
+  box-shadow: 0 0.38em 0 #7d2014, 0 0.75em 1.9em rgba(0, 0, 0, 0.45);
+  transform: skewX(-8deg);
+  cursor: pointer;
+  overflow: hidden;
+  text-align: left;
+}
+.play > * {
+  transform: skewX(8deg);
+  display: block;
+  position: relative;
+}
+.play b {
+  font: italic 800 3em/0.95 "Barlow Condensed", system-ui, sans-serif;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.play small {
+  font: 700 1.05em/1.2 "Barlow Condensed", system-ui, sans-serif;
+  color: #ffe1db;
+  letter-spacing: 0.04em;
+}
+.play[data-loading]::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -510,283 +703,379 @@
   background: rgba(255, 255, 255, 0.18);
   transition: width 0.3s;
 }
-.go span {
-  position: relative;
-}
-.go:disabled {
-  background: #7d868e;
-  box-shadow: 0 0.22em 0 #5b6268;
+.play:disabled {
+  background: #6c757d;
+  box-shadow: 0 0.38em 0 #474e54;
   cursor: default;
 }
-.side {
-  display: flex;
-  align-items: center;
-  gap: 0.75em;
-  padding: 0.65em 0.8em;
-  border-radius: 0.7em;
-  border: 2px solid #cfcab9;
-  background: #fff;
-  color: #10202e;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
+.play:focus-visible,
+.ghost:focus-visible,
+.acts button:focus-visible {
+  outline: 3px solid #ffc531;
+  outline-offset: 3px;
 }
-.side b {
-  display: block;
-  font-size: 15px;
-}
-.side small {
-  display: block;
-  color: #4a5866;
-  font-size: 12.5px;
-}
-.side svg {
-  flex: 0 0 1.8em;
-  width: 1.8em;
-  height: 1.8em;
-  stroke: #10202e;
-  fill: none;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.friend {
-  border-radius: 0.8em;
-  background: #10202e;
-  color: #f7f5ef;
-  padding: 0.85em 0.95em;
+.ctlCard {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
   display: grid;
-  gap: 0.55em;
+  place-items: center;
+  background: rgba(8, 16, 24, 0.6);
 }
-.friend b {
-  font: 800 19px "Barlow Condensed", system-ui, sans-serif;
-  letter-spacing: 0.04em;
+.ctlCard > div {
+  width: min(32em, 90%);
+  background: rgba(13, 24, 35, 0.94);
+  border: 2px solid rgba(247, 245, 239, 0.22);
+  border-radius: 1em;
+  padding: 1.2em 1.4em;
+  display: grid;
+  gap: 0.75em;
+  justify-items: start;
+}
+.ctlCard b {
+  font: italic 800 1.8em/1 "Barlow Condensed", system-ui, sans-serif;
   text-transform: uppercase;
-}
-.friend p {
-  color: #c9d3dc;
-  font-size: 13px;
-}
-.code {
-  display: flex;
-  align-items: center;
-  gap: 0.5em;
-}
-.code span {
-  flex: 1;
-  font: 800 28px/1 "Barlow Condensed", system-ui, sans-serif;
-  letter-spacing: 0.14em;
   color: #ffc531;
 }
-.small {
-  border: 0;
-  border-radius: 0.5em;
-  padding: 0.5em 0.85em;
-  background: #f7f5ef;
-  color: #10202e;
-  font: inherit;
-  font-weight: 700;
-  font-size: 13px;
-  cursor: pointer;
+.ctlCard p {
+  margin: 0;
+  font: 500 1.15em/1.5 system-ui, sans-serif;
+  color: #dfe6ee;
 }
-.sun {
-  background: #ffc531;
-}
-.wait {
-  display: flex;
-  align-items: center;
-  gap: 0.5em;
-  font-size: 12.5px;
-  color: #c9d3dc;
-}
-.wait i {
-  width: 0.55em;
-  height: 0.55em;
-  border-radius: 50%;
-  background: #ffc531;
-  animation: sfBlink 1.2s infinite;
-}
-@keyframes sfBlink {
-  50% {
-    opacity: 0.25;
+/* narrow boxes (a phone held upright on the page): the ticket drops under the logo */
+@container (max-width: 600px) {
+  .start {
+    font-size: clamp(8px, 2.3cqw, 13px);
+    padding: 1.4em;
+  }
+  .friendAt {
+    position: static;
+    margin-top: 1em;
+  }
+  .stub span {
+    display: none;
+  }
+  .play {
+    right: 1.4em;
+    bottom: 1.5em;
   }
 }
-.ctl {
-  font-size: 12.5px;
-  color: #34414e;
-  line-height: 1.6;
-}
-.fail {
-  color: #8f2216;
-  font-weight: 700;
-  font-size: 13px;
-}
-/* phones and short boxes: the card takes the whole width and tightens */
-@media (max-width: 640px), (max-height: 520px) {
-  .layer {
-    justify-content: center;
-    background: rgba(10, 20, 30, 0.45);
+/* short boxes (a phone on its side): the round buttons sit higher, the ticket keeps to one line */
+@container (max-height: 430px) {
+  .friendAt {
+    top: 5.2em;
   }
-  .card {
-    width: min(32em, 100%);
-    gap: 0.6em;
-    padding: 0.9em 1.1em calc(0.9em + env(safe-area-inset-bottom));
-  }
-  .card h1 {
-    font-size: 36px;
-  }
-  .card > p {
+  .stub span {
     display: none;
   }
 }
 
-/* ---------- the end card: a full-time scoreboard */
-.end {
-  width: min(36em, 94vw);
-  border-radius: 1em;
-  overflow: hidden;
-  background: #f7f5ef;
-  color: #10202e;
-  box-shadow: 0 1.2em 3em rgba(0, 0, 0, 0.4);
-  --splash: #c63a26;
-  --splash-text: #fff;
-  --surface-raised: #ece8dc;
-  --ink: #10202e;
-  --ink-muted: #4a5866;
-  --focus-ring: #10202e;
-  --unlock-bg: #ece8dc;
-}
-.ft {
-  background: #10202e;
-  color: #ffc531;
-  text-align: center;
-  padding: 0.55em;
-  font: 800 17px "Barlow Condensed", system-ui, sans-serif;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-}
-.sc {
-  display: flex;
-}
-.sc div {
-  flex: 1;
-  color: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font: 800 24px "Barlow Condensed", system-ui, sans-serif;
-  text-transform: uppercase;
-  padding: 0 0.4em;
-  text-align: center;
-}
-.sc .ea {
-  background: #c63a26;
-}
-.sc .eb {
-  background: #0b7f86;
-}
-.sc .n {
-  flex: 0 0 auto;
-  min-width: 4.2em;
-  color: #10202e;
-  font-size: 56px;
-  line-height: 1.1;
-  background: #f7f5ef;
-}
-.body {
-  padding: 1em 1.4em 1.3em;
+/* ---------- "Finding your opponent…" */
+.finding {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
   display: flex;
   flex-direction: column;
-  gap: 0.85em;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1em;
+  font-size: clamp(9px, min(1.25cqw, 2.2cqh), 17px);
+  background: radial-gradient(ellipse at 50% 50%, rgba(8, 16, 24, 0.55), rgba(8, 16, 24, 0.86));
+  text-align: center;
+  padding: 1em;
 }
-.body h2 {
-  margin: 0;
-  font: 800 34px/1 "Barlow Condensed", system-ui, sans-serif;
+.finding > b {
+  font: italic 800 2.6em/1 "Barlow Condensed", system-ui, sans-serif;
   text-transform: uppercase;
+  color: #f7f5ef;
+  -webkit-text-stroke: 0.025em #10202e;
+  paint-order: stroke fill;
+  text-shadow: 0.05em 0.05em 0 #c63a26;
+}
+.spin {
+  width: 4em;
+  height: 4em;
+  border-radius: 50%;
+  border: 0.4em solid rgba(247, 245, 239, 0.18);
+  border-top-color: #ffc531;
+  animation: sfSpin 0.9s linear infinite;
+}
+@keyframes sfSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spin {
+    animation-duration: 3s;
+  }
+}
+.vs {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  background: rgba(13, 24, 35, 0.86);
+  border: 2px solid #0b7f86;
+  border-radius: 1em;
+  padding: 0.9em 1.4em 0.9em 1em;
+  text-align: left;
+  animation: sfPop 0.35s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+@keyframes sfPop {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+}
+.vs b {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  font: italic 800 2.4em/1 "Barlow Condensed", system-ui, sans-serif;
+  text-transform: uppercase;
+  color: #fff;
+}
+.vs small {
+  display: block;
+  font: 700 1.15em/1.3 "Barlow Condensed", system-ui, sans-serif;
+  letter-spacing: 0.08em;
+  color: #c9d3dc;
+  text-transform: uppercase;
+}
+.face {
+  border-radius: 50%;
+  background: #0b7f86;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font: 800 1.9em/1 "Barlow Condensed", system-ui, sans-serif;
+  width: 1.9em;
+  height: 1.9em;
+  box-shadow: 0 0 0 0.12em #f7f5ef;
+}
+.face:not([data-frame="none"]) {
+  box-shadow: 0 0 0 0.12em #ffc531, 0 0 0.6em rgba(255, 197, 49, 0.5);
+}
+.flag {
+  width: 0.9em;
+  height: 0.65em;
+  object-fit: cover;
+  border-radius: 0.08em;
+}
+
+/* ---------- full time: no card, the result stands in the middle of the dimmed court */
+.end {
+  width: min(48em, 96vw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9em;
+  color: #f7f5ef;
+  font-family: "Barlow Condensed", system-ui, sans-serif;
+  padding: 0.5em 0;
+  --splash: #c63a26;
+  --splash-text: #fff;
+  --surface-raised: rgba(13, 24, 35, 0.86);
+  --ink: #f7f5ef;
+  --ink-muted: #c9d3dc;
+  --focus-ring: #ffc531;
+  --unlock-bg: rgba(13, 24, 35, 0.86);
+}
+.ftTape {
+  background: #ffc531;
+  color: #10202e;
+  font: 800 1.35em/1 "Barlow Condensed", system-ui, sans-serif;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  padding: 0.4em 1em 0.35em 1.2em;
+  transform: rotate(-2deg);
+  clip-path: polygon(2% 0, 100% 6%, 98% 100%, 0 92%);
+}
+.sb {
+  display: flex;
+  align-items: stretch;
+  transform: skewX(-8deg);
+  border-radius: 0.7em;
+  overflow: hidden;
+  box-shadow: 0 0.4em 0 rgba(0, 0, 0, 0.35);
+  max-width: 100%;
+}
+.sb > * {
+  display: flex;
+  align-items: center;
+}
+.sb > * > * {
+  transform: skewX(8deg);
+}
+.sa,
+.sbb {
+  padding: 0 1.1em;
+  font: italic 800 2em/1 "Barlow Condensed", system-ui, sans-serif;
+  text-transform: uppercase;
+  color: #fff;
+  min-width: 0;
+}
+.sa span,
+.sbb span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 7em;
+}
+.sa {
+  background: #c63a26;
+}
+.sbb {
+  background: #0b7f86;
+}
+.sn {
+  background: #f7f5ef;
+  color: #10202e;
+  font: 800 3.6em/1.05 "Barlow Condensed", system-ui, sans-serif;
+  padding: 0 0.4em;
+  min-width: 1.4em;
+  justify-content: center;
+}
+.smid {
+  background: #10202e;
+  color: #ffc531;
+  font: 800 2.4em/1 "Barlow Condensed", system-ui, sans-serif;
+  padding: 0 0.5em;
+}
+.result {
+  margin: 0.1em 0 0;
+  font: italic 800 4.4em/0.9 "Barlow Condensed", system-ui, sans-serif;
+  text-transform: uppercase;
+  -webkit-text-stroke: 0.035em #10202e;
+  paint-order: stroke fill;
+  text-shadow: 0.07em 0.07em 0 #c63a26;
+  transform: rotate(-2deg);
+  text-align: center;
+  color: #f7f5ef;
 }
 .stats {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.5em;
+  gap: 0.6em;
+  width: 100%;
 }
-.stats div {
-  background: #fff;
-  border-radius: 0.6em;
-  padding: 0.5em 0.65em;
-  font-size: 12.5px;
-  font-weight: 600;
-  color: #3f4c59;
+.stats > div {
+  background: rgba(13, 24, 35, 0.8);
+  border: 2px solid rgba(247, 245, 239, 0.16);
+  border-radius: 0.75em;
+  padding: 0.55em 0.6em 0.5em;
+  text-align: center;
+  font: 700 0.85em/1.2 "Barlow Condensed", system-ui, sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #c9d3dc;
 }
 .stats b {
-  display: block;
-  font: 800 28px/1 "Barlow Condensed", system-ui, sans-serif;
-  color: #10202e;
-}
-.row {
   display: flex;
+  justify-content: center;
   gap: 0.6em;
-  flex-wrap: wrap;
+  font: 800 2.2em/1.05 "Barlow Condensed", system-ui, sans-serif;
+  letter-spacing: 0;
 }
-.row .go {
-  flex: 1 1 10em;
-  font-size: 21px;
+.stats i {
+  font-style: normal;
 }
-.ghost {
-  min-height: 2.9em;
-  border-radius: 0.6em;
-  border: 2px solid #10202e;
-  background: transparent;
-  color: #10202e;
-  font: inherit;
-  font-weight: 700;
-  padding: 0 1.2em;
-  cursor: pointer;
+.ra {
+  color: #ff8a6c;
+}
+.rb {
+  color: #5fd6db;
 }
 .extra {
   display: grid;
   gap: 0.6em;
+  justify-items: center;
+  width: 100%;
 }
-@media (max-width: 520px) {
-  .stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .sc .n {
-    font-size: 44px;
-  }
-}
-/* the shell's pieces on chalk-white paper: XP pills in ink, the foot's links readable */
-.end :global([data-skin-badges]) {
+.row {
   display: flex;
+  gap: 0.7em;
   flex-wrap: wrap;
-  gap: 6px;
+  justify-content: center;
+  align-items: center;
+  margin-top: 0.3em;
 }
-.end :global([data-skin-badges]) > * {
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: #10202e;
-  color: #f7f5ef;
-  font: 700 12px system-ui, sans-serif;
+.row .play {
+  position: static;
+  padding: 0.6em 2.2em 0.5em;
 }
-.end :global([data-skin-badges]) > :first-child {
-  background: #c63a26;
-  color: #fff;
+.row .play b {
+  font-size: 2.3em;
 }
-.end :global([data-skin-foot]) {
-  border-top-color: rgba(16, 32, 46, 0.12);
+.row .ghost {
+  padding: 0.75em 1.1em;
 }
-.end :global([data-skin-foot]) :global(a),
-.end :global([data-skin-foot]) :global(button) {
-  color: #10202e;
-}
-/* share: an outlined icon button at the end of the row */
 .row > button[title] {
   flex: 0 0 auto;
   width: auto;
   min-width: 3.2em;
-  min-height: 2.9em;
+  min-height: 3em;
   margin: 0;
-  border-radius: 0.6em;
-  border: 2px solid #10202e;
-  background: transparent;
+  border-radius: 0.75em;
+  border: 2px solid rgba(247, 245, 239, 0.3);
+  background: rgba(13, 24, 35, 0.74);
+  color: #f7f5ef;
+}
+@media (max-width: 560px) {
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .result {
+    font-size: 3.2em;
+  }
+  .sn {
+    font-size: 2.8em;
+  }
+}
+/* a phone on its side: everything a size smaller so the buttons stay on screen */
+@media (max-height: 460px) {
+  .end {
+    font-size: 11px;
+    gap: 0.45em;
+    width: min(60em, 96vw);
+  }
+  .result {
+    font-size: 3em;
+  }
+  .sn {
+    font-size: 2.8em;
+  }
+  .stats b {
+    font-size: 1.7em;
+  }
+  .end :global([data-skin-badges]) > * {
+    padding: 3px 10px;
+    font-size: 12px;
+  }
+}
+/* the shell's pieces on the dark court: XP pills like the mockup's chalk chips */
+.end :global([data-skin-badges]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+}
+.end :global([data-skin-badges]) > * {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #f7f5ef;
   color: #10202e;
+  font: 800 13px "Barlow Condensed", system-ui, sans-serif;
+  letter-spacing: 0.04em;
+}
+.end :global([data-skin-badges]) > :first-child {
+  background: #ffc531;
+}
+.end :global([data-skin-foot]) {
+  border-top-color: rgba(247, 245, 239, 0.16);
+}
+.end :global([data-skin-foot]) :global(a),
+.end :global([data-skin-foot]) :global(button) {
+  color: #f7f5ef;
 }

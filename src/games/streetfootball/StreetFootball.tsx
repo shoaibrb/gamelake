@@ -1,12 +1,16 @@
 "use client";
 
-// Street Football (playtest): a 1v1 kickabout in a warehouse, against Hops, two players on one keyboard, or a friend online.
-// The 3D game (play/game.js) mounts into a plain element after the start card is on screen (speed budgets): Kick off fills with
-// what has arrived and a press before it's ready is kept. The friend's code is made the moment the card shows (Shoaib, 28 Nov
-// 2026: "code should be generated on game open"); when the friend opens the link the match starts on both screens.
+// Street Football (playtest): a 1v1 kickabout in a warehouse. Play finds you an opponent (a rival played by Hops' brain who looks like
+// any other player: Shoaib, 29 Nov 2026, "a new bot disguised as a player unless the player rematches them"); wins count on the Online
+// board. A friend plays you online through the link that's ready the moment the page opens. No same-device play and no difficulty
+// (Shoaib: "impossible on phone", "just straight play"). The floating HUD follows Rooftop Scramble and Ragdoll Ruckus: no bar, no side
+// panel, everything over the court (approved mockup, 29 Nov 2026).
+// The 3D game (play/game.js) mounts into a plain element after the start screen is on screen (speed budgets); Play fills with what
+// has arrived, and "Finding your opponent…" covers whatever is still loading.
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import type { Locale } from "@/lib/i18n";
+import { getAccount } from "@/lib/account";
 import { GameShell, type EndCard, type EndParts } from "../shared/GameShell";
 import type { Mood } from "../shared/Mascot";
 import { loadProfile, type Profile } from "../shared/profile";
@@ -23,6 +27,7 @@ import { TurnSideways, lockLandscape } from "../shared/TurnSideways";
 import { addFontCss } from "../shared/fontLink";
 import { unlock } from "../shared/sfx";
 import { TEXT, fill } from "./strings";
+import { findMs, newRival, type Rival } from "./rivals";
 import s from "./street.module.css";
 
 type Api = {
@@ -34,16 +39,16 @@ type Api = {
   readonly running: boolean;
   readonly score: number[];
 };
-type Ended = { score: number[]; winner: number; who: number; diff: number; len: number; stats: Stats; stats2: Stats };
 type Stats = { s: number; h: number; p: number; t: number };
+type Ended = { score: number[]; winner: number; stats: Stats; stats2: Stats };
 
 const ART = ["/streetfootball/court.glb", "/streetfootball/player.glb", "/streetfootball/ball.glb", "/streetfootball/back.webp", "/streetfootball/floor.webp"];
-const LENS = [90, 150, 0];
-const DIFF_MODE = ["easy", "medium", "hard"] as const;
 /** Crawlers and page checkers run the page too: they get a button instead of a table each. */
 const BOT = /bot|crawl|spider|slurp|headless|lighthouse|preview|pagespeed/i;
 /** A waiting table closes an hour after it is made: swap it for a fresh one before then. */
 const REMAKE_MS = 50 * 60 * 1000;
+/** "Opponent found" stays up this long before the kick-off. */
+const FOUND_MS = 1300;
 
 export function StreetFootball({ locale }: { locale: Locale }) {
   const t = TEXT[locale];
@@ -52,12 +57,10 @@ export function StreetFootball({ locale }: { locale: Locale }) {
   const api = useRef<Api | null>(null);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
-  const [queued, setQueued] = useState(false);
-  const [phase, setPhase] = useState<"menu" | "play">("menu");
+  const [phase, setPhase] = useState<"menu" | "finding" | "found" | "play">("menu");
   const [peek, setPeek] = useState(false);
-  const [diff, setDiff] = useState(1);
-  const [len, setLen] = useState(0);
-  const [two, setTwo] = useState(false);
+  const [ctl, setCtl] = useState(false);
+  const [rival, setRival] = useState<Rival | null>(null);
   const [online, setOnline] = useState(false);
   const [slots, setSlots] = useState<{ hop: HTMLElement | null; audio: HTMLElement | null }>({ hop: null, audio: null });
   const [profile, setProfile] = useState<Profile | null>(null);
@@ -73,17 +76,16 @@ export function StreetFootball({ locale }: { locale: Locale }) {
   const upright = useUprightPhone();
   const fullH = useFullHeight(boxRef, full);
   const progress = useLoadProgress({ game: "streetfootball", files: ART, on: !ready });
+  const timers = useRef<number[]>([]);
+  const clearTimers = () => {
+    timers.current.forEach(clearTimeout);
+    timers.current = [];
+  };
 
   useEffect(() => {
     addFontCss("/fonts/rooftop.css");
     setProfile(loadProfile());
-    try {
-      const raw = JSON.parse(localStorage.getItem("gl-streetfootball-pick") || "{}") as { d?: number; l?: number };
-      if (raw.d === 0 || raw.d === 1 || raw.d === 2) setDiff(raw.d);
-      if (raw.l === 0 || raw.l === 1 || raw.l === 2) setLen(raw.l);
-    } catch {
-      /* private mode */
-    }
+    return clearTimers;
   }, []);
 
   const table = useTable({ game: "streetfootball", locale, onLive: (d) => api.current?.live(d) });
@@ -103,8 +105,9 @@ export function StreetFootball({ locale }: { locale: Locale }) {
       setQuip(text);
     },
   });
+  void round;
 
-  // the 3D game: mounted once, after the start card is on screen
+  // the 3D game: mounted once, after the start screen is on screen
   useEffect(() => {
     const el = rootRef.current;
     if (!el) return;
@@ -147,34 +150,52 @@ export function StreetFootball({ locale }: { locale: Locale }) {
   const onlineRef = useRef(online);
   onlineRef.current = online;
 
-  const kickOffLocal = (who: 1 | 2) => {
+  /** Phones play in full screen on their side: the page box is too small for the court and the thumb pads. */
+  const goFull = () => {
     unlock();
-    // phones play in full screen on their side: the page box is too small for the court and the thumb pads
     if (touch && !fullRef.current) toggleFull(false, true, "landscape");
     else if (touch) lockLandscape();
-    try {
-      localStorage.setItem("gl-streetfootball-pick", JSON.stringify({ d: diff, l: len }));
-    } catch {
-      /* private mode */
-    }
-    setPeek(false);
-    api.current?.pause(false);
-    setEnd(null);
-    setTwo(who === 2);
-    setPhase("play");
-    if (ready && api.current) api.current.start({ diff, len: LENS[len], who, role: "local" });
-    else setQueued(true);
   };
-  // a press before the court was in: kick off as soon as it is
+  const begin = (r: Rival) => {
+    clearTimers();
+    setPeek(false);
+    setEnd(null);
+    setPhase("play");
+    api.current?.pause(false);
+    api.current?.start({ role: "local", diff: 1, len: 90, names: [t.you, r.name], flags: [null, r.cc] });
+  };
+  // Play: a new opponent every time (a rematch keeps the one you just played)
+  const play = () => {
+    goFull();
+    clearTimers();
+    setPeek(false);
+    setEnd(null);
+    api.current?.pause(false);
+    api.current?.menu();
+    const r = newRival(locale, rival?.name);
+    setRival(r);
+    setPhase("finding");
+    timers.current.push(window.setTimeout(() => setPhase((p) => (p === "finding" ? "found" : p)), findMs()));
+  };
+  // found and the court is in: kick off a moment later (a slow load keeps "Finding…" up until it is)
   useEffect(() => {
-    if (ready && queued && api.current) {
-      setQueued(false);
-      api.current.start({ diff, len: LENS[len], who: two ? 2 : 1, role: "local" });
-    }
+    if (phase !== "found" || !ready || !rival) return;
+    const id = window.setTimeout(() => begin(rival), FOUND_MS);
+    return () => clearTimeout(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ready, queued]);
+  }, [phase, ready, rival]);
+  const cancel = () => {
+    clearTimers();
+    setPhase("menu");
+  };
+  const rematch = () => {
+    goFull();
+    if (rival) begin(rival);
+    else play();
+  };
 
   const toMenu = () => {
+    clearTimers();
     setPeek(false);
     setEnd(null);
     setPhase("menu");
@@ -183,17 +204,19 @@ export function StreetFootball({ locale }: { locale: Locale }) {
   };
   const toMenuRef = useRef(toMenu);
   toMenuRef.current = toMenu;
+  const rivalRef = useRef(rival);
+  rivalRef.current = rival;
   const endedRef = useRef<(i: Ended) => void>(() => {});
   endedRef.current = (info: Ended) => {
     ended.current = info;
     const won = info.winner === 0, drew = info.winner < 0;
-    const mode = info.who === 2 ? "2p" : DIFF_MODE[info.diff];
-    const r = finishVs("streetfootball", mode, drew ? "draw" : won ? "won" : "lost", profile);
+    // a match against a rival counts on the Online board, like a match against a person
+    const r = finishVs("streetfootball", "online", drew ? "draw" : won ? "won" : "lost", profile);
     setProfile(r.profile);
-    const title = drew ? t.draw : info.who === 2 ? (won ? t.p1Wins : t.p2Wins) : won ? t.youWin : t.hopsWins;
+    const name = rivalRef.current?.name ?? t.opp;
     setEnd({
-      result: drew ? "draw" : won || info.who === 2 ? "won" : "lost",
-      title,
+      result: drew ? "draw" : won ? "won" : "lost",
+      title: drew ? t.draw : won ? t.youWin : fill(t.theyWin, { n: name }),
       body: `${info.score[0]} – ${info.score[1]}`,
       cells: [
         { label: t.shots, value: String(info.stats.s) },
@@ -204,9 +227,20 @@ export function StreetFootball({ locale }: { locale: Locale }) {
       xp: r.xp,
       hats: r.hats,
       leveled: r.leveled,
-      primary: { label: t.rematch, onClick: () => kickOffLocal(info.who === 2 ? 2 : 1) },
-      secondary: { label: t.menu, onClick: () => toMenuRef.current() },
+      primary: { label: t.rematch, onClick: rematch },
+      secondary: { label: t.newOpp, onClick: play },
     });
+    // a guest's first finished match of the visit: their wins only count with an account (TableNotices draws the card)
+    if (!getAccount()?.user.username) {
+      try {
+        if (!sessionStorage.getItem("gl-signup-later") && !sessionStorage.getItem("gl-ol-signup")) {
+          sessionStorage.setItem("gl-ol-signup", "1");
+          setTimeout(() => window.dispatchEvent(new Event("gl-online-signup")), 2500);
+        }
+      } catch {
+        /* storage off */
+      }
+    }
   };
 
   const closePeek = () => {
@@ -215,7 +249,7 @@ export function StreetFootball({ locale }: { locale: Locale }) {
   };
   useBlockGameKeys(peek, cardRef);
 
-  // ---------- the friend's table: made as the card shows, a fresh one before the hour runs out
+  // ---------- the friend's table: made as the page opens, a fresh one before the hour runs out
   const made = useRef(false);
   const [asked, setAsked] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -259,19 +293,20 @@ export function StreetFootball({ locale }: { locale: Locale }) {
   const people = view ? view.seats.filter((p) => p && !p.bot).length : 0;
   const playingOnline = !!view && view.status === "playing" && people >= 2;
   const roundNo = view?.round ?? 0;
+  const seatNames = view ? [0, 1].map((i) => (i === view.you ? t.you : view.seats[i]?.name || t.opp)) : [t.you, t.opp];
   useEffect(() => {
     if (!playingOnline || !ready || !api.current || !view) return;
+    clearTimers();
     setOnline(true);
     setEnd(null);
     setPeek(false);
     setPhase("play");
     if (touch) lockLandscape();
     const me = view.you;
-    const names = [0, 1].map((i) => (i === me ? t.you : view.seats[i]?.name || t.p2));
-    api.current.start({ role: me === 0 ? "host" : "guest", len: 90, diff: 1, who: 1, names });
+    api.current.start({ role: me === 0 ? "host" : "guest", len: 90, diff: 1, names: seatNames });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [playingOnline, ready, roundNo]);
-  // the online match is over and the table was left (Leave on the end card, or the friend went): back to the start card
+  // the online match is over and the table was left (Leave on the end card, or the friend went): back to the start screen
   useEffect(() => {
     if (online && !view && table.phase === "idle") {
       setOnline(false);
@@ -331,45 +366,47 @@ export function StreetFootball({ locale }: { locale: Locale }) {
 
   const pct = progress == null ? 0 : Math.round(progress * 100);
   const showStart = (phase === "menu" || peek) && !end && !online;
+  const finding = (phase === "finding" || phase === "found") && !online;
 
-  const friendBox = (
-    <section className={s.friend} aria-label={t.friend}>
-      <b>{t.friend}</b>
+  const ticket = (
+    <section className={s.ticket} aria-label={t.friend}>
+      <div className={s.stub}>
+        {t.friend}
+        <span>{t.sendLink}</span>
+      </div>
       {friendName && view?.status !== "playing" ? (
-        <p role="status">{fill(t.arrived, { n: friendName })}</p>
+        <p className={s.tmsg} role="status">
+          {fill(t.arrived, { n: friendName })}
+        </p>
       ) : code && url ? (
         <>
-          <p>{t.friendSub}</p>
-          <div className={s.code}>
-            <span aria-label={code}>{`${code.slice(0, 3)} ${code.slice(3)}`}</span>
-            <button type="button" className={s.small} onClick={copy} aria-live="polite">
+          <div className={s.code} aria-label={code}>
+            {`${code.slice(0, 3)}·${code.slice(3)}`}
+          </div>
+          <div className={s.acts}>
+            <button type="button" onClick={copy} aria-live="polite">
               {copied ? t.copied : t.copy}
             </button>
-            <button type="button" className={`${s.small} ${s.sun}`} onClick={share}>
+            <button type="button" className={s.alt} onClick={share}>
               {t.share}
             </button>
           </div>
-          <p className={s.wait}>
-            <i aria-hidden="true" />
-            {t.waiting}
-          </p>
         </>
       ) : tableFailed ? (
-        <div className={s.code}>
-          <p className={s.fail}>{t.noTable}</p>
-          <button type="button" className={s.small} onClick={makeTable}>
+        <div className={s.acts}>
+          <span className={s.tmsg}>{t.noTable}</span>
+          <button type="button" onClick={makeTable}>
             {t.retry}
           </button>
         </div>
       ) : asked ? (
-        <p className={s.wait}>
-          <i aria-hidden="true" />
-          {t.making}
-        </p>
+        <p className={s.tmsg}>{t.making}</p>
       ) : (
-        <button type="button" className={`${s.small} ${s.sun}`} onClick={makeTable}>
-          {t.getCode}
-        </button>
+        <div className={s.acts}>
+          <button type="button" onClick={makeTable}>
+            {t.getCode}
+          </button>
+        </div>
       )}
     </section>
   );
@@ -378,8 +415,8 @@ export function StreetFootball({ locale }: { locale: Locale }) {
     <GameShell
       locale={locale}
       scene="streetfootball"
-      modes={[{ id: "play", label: t.title }]}
-      mode="play"
+      modes={[{ id: "play", label: t.title }, { id: "online", label: t.friend }]}
+      mode={online ? "online" : "play"}
       onMode={() => {}}
       hideModes
       stats={null}
@@ -389,12 +426,7 @@ export function StreetFootball({ locale }: { locale: Locale }) {
       onProfile={setProfile}
       end={end}
       endSkin={(parts) =>
-        fullTime(
-          parts,
-          online ? null : ended.current,
-          t,
-          online && view ? { score: api.current?.score ?? [0, 0], names: [0, 1].map((i) => (i === view.you ? t.you : view.seats[i]?.name || t.p2)) } : null,
-        )
+        fullTime(parts, online ? null : ended.current, t, online ? api.current?.score ?? [0, 0] : null, online ? seatNames : [t.you, rival?.name ?? t.opp], online ? null : toMenu)
       }
       help={t.controls}
       lesson={null}
@@ -409,6 +441,7 @@ export function StreetFootball({ locale }: { locale: Locale }) {
         ref={boxRef}
         className={s.box}
         data-gl-whole={full || undefined}
+        data-start={showStart || finding || undefined}
         style={full && fullH ? { height: fullH } : undefined}
         onContextMenu={(e) => e.preventDefault()}
       >
@@ -416,60 +449,73 @@ export function StreetFootball({ locale }: { locale: Locale }) {
         {slots.hop && createPortal(<HopChip quiet className={s.hop} />, slots.hop)}
         {slots.audio && createPortal(<AudioMenu locale={locale} className="ib" track={t.track} />, slots.audio)}
         {showStart && (
-          <div className={s.layer}>
-            <div className={s.card} ref={cardRef}>
-              {peek && <MenuClose locale={locale} onClose={closePeek} />}
-              <span className={s.kicker}>{t.street}</span>
-              <h1>{t.title}</h1>
-              <p>{t.tagline}</p>
-              <div>
-                <div className={s.lab}>{t.howHard}</div>
-                <div className={s.seg}>
-                  {t.levels.map(([name, sub], i) => (
-                    <button key={name} type="button" aria-pressed={diff === i} onClick={() => setDiff(i)}>
-                      {name}
-                      <small>{sub}</small>
-                    </button>
-                  ))}
-                </div>
-              </div>
-              <div>
-                <div className={s.lab}>{t.match}</div>
-                <div className={s.seg}>
-                  {t.lens.map((name, i) => (
-                    <button key={name} type="button" aria-pressed={len === i} onClick={() => setLen(i)}>
-                      {name}
-                    </button>
-                  ))}
-                </div>
-              </div>
-              <button
-                type="button"
-                className={s.go}
-                data-gl-play=""
-                data-loading={!ready || undefined}
-                style={{ ["--p" as string]: ready ? 1 : pct / 100 }}
-                onClick={() => kickOffLocal(1)}
-                disabled={failed}
-              >
-                <span>{!ready && queued ? `${t.loading} ${pct}%` : `${t.play} · ${t.vsHops}`}</span>
+          <div className={s.start} ref={cardRef} data-peek={peek || undefined}>
+            {peek && <MenuClose locale={locale} onClose={closePeek} className={s.close} />}
+            <div className={s.logo}>
+              <span className={s.tape}>{t.street}</span>
+              <h1 className={s.big}>{t.title}</h1>
+              <button type="button" className={s.ghost} onClick={() => setCtl(true)}>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="2" y="6" width="20" height="12" rx="3" />
+                  <path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8" />
+                </svg>
+                {t.ctlBtn}
               </button>
-              {!touch && (
-                <button type="button" className={s.side} onClick={() => kickOffLocal(2)} disabled={failed}>
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <circle cx="8" cy="8" r="3" />
-                    <circle cx="16" cy="8" r="3" />
-                    <path d="M3 19c0-3 2.2-5 5-5s5 2 5 5M11 19c0-3 2.2-5 5-5s5 2 5 5" />
-                  </svg>
-                  <span>
-                    <b>{t.twoKb}</b>
-                    <small>{t.twoKbSub}</small>
-                  </span>
-                </button>
-              )}
-              {friendBox}
-              {failed ? <p className={s.fail}>{t.loadFail}</p> : <p className={s.ctl}>{t.controls}</p>}
             </div>
+            <div className={s.friendAt}>{ticket}</div>
+            <button
+              type="button"
+              className={s.play}
+              data-gl-play=""
+              data-loading={!ready || undefined}
+              style={{ ["--p" as string]: ready ? 1 : pct / 100 }}
+              onClick={play}
+              disabled={failed}
+            >
+              <b>{t.play}</b>
+              <small>{failed ? t.loadFail : t.playSub}</small>
+            </button>
+            {ctl && (
+              <div className={s.ctlCard} role="dialog" aria-label={t.ctlBtn} onClick={() => setCtl(false)}>
+                <div onClick={(e) => e.stopPropagation()}>
+                  <b>{t.ctlBtn}</b>
+                  <p>{t.controls}</p>
+                  <button type="button" className={s.ghost} onClick={() => setCtl(false)}>
+                    {t.close}
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+        {finding && rival && (
+          <div className={s.finding} role="status" aria-live="polite">
+            {phase === "finding" || !ready ? (
+              <>
+                <div className={s.spin} aria-hidden="true" />
+                <b>{t.finding}</b>
+                <button type="button" className={s.ghost} onClick={cancel}>
+                  {t.cancel}
+                </button>
+              </>
+            ) : (
+              <>
+                <span className={s.tape}>{t.found}</span>
+                <div className={s.vs}>
+                  <span className={s.face} data-frame={rival.frame}>
+                    {rival.name.replace(/[^\p{L}\p{N}]/gu, "").slice(0, 1).toUpperCase() || "?"}
+                  </span>
+                  <div>
+                    <b>
+                      {/* eslint-disable-next-line @next/next/no-img-element -- static export */}
+                      <img src={`/flags/${rival.cc.toLowerCase()}.svg`} alt="" className={s.flag} />
+                      {rival.name}
+                    </b>
+                    <small>{fill(t.level, { n: rival.level })}</small>
+                  </div>
+                </div>
+              </>
+            )}
           </div>
         )}
       </div>
@@ -480,53 +526,72 @@ export function StreetFootball({ locale }: { locale: Locale }) {
   );
 }
 
-/** Full time: the scoreboard, the numbers, XP and the buttons, on chalk-white paper. */
-function fullTime(parts: EndParts, info: Ended | null, t: (typeof TEXT)["en"], ol: { score: number[]; names: string[] } | null): ReactNode {
+/** Full time: no card, the result stands in the middle of the dimmed court (approved mockup). */
+function fullTime(parts: EndParts, info: Ended | null, t: (typeof TEXT)["en"], olScore: number[] | null, names: string[], menu: (() => void) | null): ReactNode {
   const { end } = parts;
-  const names = ol ? ol.names : info?.who === 2 ? [t.p1, t.p2] : [t.you, t.hops];
-  const board = ol ? ol.score : info?.score;
+  const board = olScore ?? info?.score;
   return (
     <div className={s.end}>
-      <div className={s.ft}>{t.fullTime}</div>
+      <div className={s.ftTape}>{t.fullTime}</div>
       {board && (
-        <div className={s.sc}>
-          <div className={s.ea}>{names[0]}</div>
-          <div className={s.n}>
-            {board[0]} – {board[1]}
+        <div className={s.sb}>
+          <div className={s.sa}>
+            <span>{names[0]}</span>
           </div>
-          <div className={s.eb}>{names[1]}</div>
+          <div className={s.sn}>
+            <span>{board[0]}</span>
+          </div>
+          <div className={s.smid}>
+            <span>–</span>
+          </div>
+          <div className={s.sn}>
+            <span>{board[1]}</span>
+          </div>
+          <div className={s.sbb}>
+            <span>{names[1]}</span>
+          </div>
         </div>
       )}
-      <div className={s.body}>
-        <h2>{end.title}</h2>
-        {!info && end.body && <p>{end.body}</p>}
-        {!ol && end.cells.length > 0 && (
-          <div className={s.stats}>
-            {end.cells.slice(0, 4).map((c) => (
-              <div key={c.label}>
-                <b>{c.value}</b>
-                {c.label}
-              </div>
-            ))}
-          </div>
-        )}
-        <div className={s.extra}>
-          {parts.badges}
-          {parts.rewards}
+      <h2 className={s.result}>{end.title}</h2>
+      {info && (
+        <div className={s.stats}>
+          {[
+            [t.shots, info.stats.s, info.stats2.s],
+            [t.headers, info.stats.h, info.stats2.h],
+            [t.supers, info.stats.p, info.stats2.p],
+            [t.slides, info.stats.t, info.stats2.t],
+          ].map(([label, a, b]) => (
+            <div key={label}>
+              <b>
+                <i className={s.ra}>{a}</i>
+                <i className={s.rb}>{b}</i>
+              </b>
+              {label}
+            </div>
+          ))}
         </div>
-        <div className={s.row}>
-          <button type="button" className={s.go} onClick={end.primary.onClick} autoFocus>
-            {end.primary.label}
-          </button>
-          {end.secondary && (
-            <button type="button" className={s.ghost} onClick={end.secondary.onClick}>
-              {end.secondary.label}
-            </button>
-          )}
-          {parts.share}
-        </div>
-        {parts.foot}
+      )}
+      <div className={s.extra}>
+        {parts.badges}
+        {parts.rewards}
       </div>
+      <div className={s.row}>
+        <button type="button" className={s.play} onClick={end.primary.onClick} autoFocus>
+          <b>{end.primary.label}</b>
+        </button>
+        {end.secondary && (
+          <button type="button" className={s.ghost} onClick={end.secondary.onClick}>
+            {end.secondary.label}
+          </button>
+        )}
+        {menu && (
+          <button type="button" className={s.ghost} onClick={menu}>
+            {t.menu}
+          </button>
+        )}
+        {parts.share}
+      </div>
+      {parts.foot}
     </div>
   );
 }

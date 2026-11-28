@@ -1130,7 +1130,7 @@ const es: GuideSet = {
     },
     streetfootball: {
       intro:
-        "Fútbol callejero es un juego de fútbol 3D gratis en tu navegador: un uno contra uno en una pista dentro de un viejo almacén. Corre, salta, cabecea, volea el balón en el aire, entra en barrida y llena tu barra Súper para un tiro en llamas que derriba al rival. Juega contra Hops en Fácil, Normal o Difícil, dos jugadores en un teclado, o manda un enlace a un amigo y jugad en línea. Gana quien llegue a cinco goles, o juega 90 segundos o dos minutos y medio. Sin descargas ni registro.",
+        "Fútbol callejero es un juego de fútbol 3D gratis en tu navegador: un uno contra uno en una pista dentro de un viejo almacén. Corre, salta, cabecea, volea el balón en el aire, entra en barrida y llena tu barra Súper para un tiro en llamas que derriba al rival. Pulsa Jugar y tendrás rival en segundos, o manda a un amigo el enlace de la pantalla de inicio y jugad en línea. Un partido dura 90 segundos; si hay empate, gana el siguiente gol. Sin descargas ni registro.",
       howTo: [
         "Muévete con A y D (o las flechas) y salta con W. La portería que atacas está al fondo; la tuya, detrás de ti.",
         "Pulsa Espacio para chutar. En el suelo es un tiro a puerta; en el aire, una volea. Mantén hacia la portería para un tiro fuerte y raso, o hacia atrás para una vaselina.",
@@ -1146,7 +1146,7 @@ const es: GuideSet = {
         "Los cabezazos ganan los balones altos. Salta pronto cuando el balón caiga hacia ti.",
       ],
       faq: [
-        ["¿Puedo jugar con un amigo?", "Sí. En el ordenador elige 2 jugadores para compartir teclado (A D W E Espacio S contra las flechas, / e Intro). Para jugar en línea, envía a tu amigo el enlace de la tarjeta de inicio: el partido empieza cuando lo abra."],
+        ["¿Puedo jugar con un amigo?", "Sí. La pantalla de inicio tiene un enlace listo para tu amigo: envíaselo y el partido empieza en las dos pantallas cuando lo abra."],
         ["¿Puedo jugar en el móvil?", "Sí. Pon el móvil en horizontal; los botones de la pantalla sirven para moverse, saltar, cabecear, hacer barrida y chutar."],
         ["¿Por qué no contó el balón que quedó encima de la portería?", "Solo cuenta el gol si el balón entra por debajo del larguero. La parte de arriba está cerrada con red y el balón vuelve al juego."],
         ["¿Está terminado el juego?", "Es una prueba: es nuevo y aún se está ajustando. Si algo no va bien, avísanos con Informar de un problema bajo el juego."],

@@ -18,6 +18,8 @@ import { isMuted, sfxOut, unlock } from "../../shared/sfx";
 const BASE = "/streetfootball/";
 const ICON = {
   menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+  l: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15 5l-8 7 8 7z"/></svg>',
+  r: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 5l8 7-8 7z"/></svg>',
   full: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',
 };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -34,18 +36,18 @@ export function mountStreet(root, host) {
 <canvas aria-label="${esc(t.court)}"></canvas>
 <div class="hud">
   <div class="tl"><button class="ib" data-sf="menu" aria-label="${esc(t.menu)}">${ICON.menu}</button><span data-sf="hop"></span></div>
-  <div class="bug"><div class="t a" data-sf="nA"></div><div class="s" data-sf="sA">0</div><div class="c"><b data-sf="clk">1:30</b><i data-sf="half"></i></div><div class="s" data-sf="sB">0</div><div class="t b" data-sf="nB"></div></div>
+  <div class="sb"><div class="a"><span class="nm" data-sf="nA"></span></div><div class="n"><span data-sf="sA">0</span></div><div class="mid"><b data-sf="clk">1:30</b><span data-sf="half"></span></div><div class="n"><span data-sf="sB">0</span></div><div class="b"><span class="nm" data-sf="nB"></span></div></div>
   <div class="tr"><span data-sf="audio"></span><button class="ib" data-sf="full" aria-label="${esc(t.full)}">${ICON.full}</button></div>
-  <div class="meter l" data-sf="mA">${esc(t.superLbl)} <span class="bar"><i data-sf="mAi" class="ia"></i></span></div>
-  <div class="meter r" data-sf="mB">${esc(t.superLbl)} <span class="bar"><i data-sf="mBi" class="ib2"></i></span></div>
+  <div class="super l" data-sf="mA"><b>${esc(t.superLbl)}</b><span class="segs r" data-sf="mAi"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+  <div class="super r" data-sf="mB"><span class="segs t" data-sf="mBi"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b data-sf="mBn"></b></div>
   <div class="keys" data-sf="keys"></div>
   <div class="toast" data-sf="toast"></div>
   <div class="flash" data-sf="flash"></div>
   <div class="card2" data-sf="card2"><i></i><b data-sf="card2t"></b></div>
 </div>
 <div class="pads">
-  <div><button data-k="l" aria-label="${esc(t.left)}">◀</button><button data-k="r" aria-label="${esc(t.right)}">▶</button></div>
-  <div><button data-k="s">${esc(t.padSlide)}</button><button data-k="h">${esc(t.padHead)}</button><button data-k="j">${esc(t.padJump)}</button><button class="kick" data-k="k">${esc(t.padKick)}</button></div>
+  <div class="mv"><button data-k="l" aria-label="${esc(t.left)}">${ICON.l}</button><button data-k="r" aria-label="${esc(t.right)}">${ICON.r}</button></div>
+  <div class="act"><button class="kick" data-k="k">${esc(t.padKick)}</button><button class="sl" data-k="s">${esc(t.padSlide)}</button><button class="hd" data-k="h">${esc(t.padHead)}</button><button class="jp" data-k="j">${esc(t.padJump)}</button></div>
 </div>`;
   if (touch) root.classList.add("touch");
   const $ = (id) => root.querySelector(`[data-sf="${id}"]`);
@@ -201,6 +203,7 @@ export function mountStreet(root, host) {
     setNames();
     keysLine();
     resetPositions(0);
+    P.forEach((p) => (p.ai = true));
     idleCam = true;
     // every material compiled behind the start card, so the first kick-off doesn't freeze
     const done = () => { if (!dead) { ready = true; host.ready(); } };
@@ -220,8 +223,8 @@ export function mountStreet(root, host) {
   }
   const GETUP_S = 0.34, SL_A = 0.05, SL_B = 1.6, SL_SPD = 2.0, SL_K = 0.62;
   const BR = 0.19, G_B = 10.5, G_P = 31, SPEED = 4.5, JUMP = 8.4, GX = 7.4, GH = 2.1, GD = 1.25, WALL = 8.9;
-  // role: "local" (vs Hops or two on one keyboard), "host" (online seat 0), "guest" (online seat 1)
-  const opt = { diff: 1, len: 90, who: 1, role: "local", names: null };
+  // role: "local" (vs a rival played by Hops' brain), "host" (online seat 0), "guest" (online seat 1)
+  const opt = { diff: 1, len: 90, role: "local", names: null };
 
   // ---------- players
   const P = [];
@@ -312,6 +315,7 @@ export function mountStreet(root, host) {
 
   // ---------- game state
   const ball = { x: 0, y: 3, vx: 0, vy: 0, spin: 0, fire: 0, last: -1 };
+  let idleGoal = 0;
   let over = false, score = [0, 0], clock = 90, running = false, pause = 0, slowmo = 0, golden = false, shake = 0, idleCam = false, goalTimer = 0, frozen = false;
   let kickoffs = 0; // counts kick-offs, so the guest knows when the host reset
   function resetPositions(towards) {
@@ -356,27 +360,18 @@ export function mountStreet(root, host) {
   // presses of the player this page steers, counted so the other page never misses one (a tap between two messages still arrives)
   const myCount = { j: 0, k: 0, s: 0, h: 0 };
   function readInput() {
-    const two = opt.who === 2;
     const me = opt.role === "guest" ? P[1] : P[0];
-    const H = keys.KeyE || (!two && keys.KeyL) || tp.h, L = keys.KeyA || (!two && keys.ArrowLeft) || tp.l, R = keys.KeyD || (!two && keys.ArrowRight) || tp.r;
-    const J = keys.KeyW || (!two && keys.ArrowUp) || tp.j, K = keys.Space || (!two && (keys.KeyK || keys.KeyJ)) || tp.k, S = keys.KeyS || (!two && keys.ArrowDown) || tp.s;
+    const H = keys.KeyE || keys.KeyL || tp.h, L = keys.KeyA || keys.ArrowLeft || tp.l, R = keys.KeyD || keys.ArrowRight || tp.r;
+    const J = keys.KeyW || keys.ArrowUp || tp.j, K = keys.Space || keys.KeyK || keys.KeyJ || tp.k, S = keys.KeyS || keys.ArrowDown || tp.s;
     const hk = (...c) => c.some((x) => x && hits[x]);
     me.want = {
       l: !!L, r: !!R,
-      j: edge("aj", !!J) || hk("KeyW", !two && "ArrowUp") || !!thits.j,
-      k: edge("ak", !!K) || hk("Space", !two && "KeyK", !two && "KeyJ") || !!thits.k,
-      s: edge("as", !!S) || hk("KeyS", !two && "ArrowDown") || !!thits.s,
-      h: edge("ah", !!H) || hk("KeyE", !two && "KeyL") || !!thits.h,
+      j: edge("aj", !!J) || hk("KeyW", "ArrowUp") || !!thits.j,
+      k: edge("ak", !!K) || hk("Space", "KeyK", "KeyJ") || !!thits.k,
+      s: edge("as", !!S) || hk("KeyS", "ArrowDown") || !!thits.s,
+      h: edge("ah", !!H) || hk("KeyE", "KeyL") || !!thits.h,
     };
     for (const e of ["j", "k", "s", "h"]) if (me.want[e]) myCount[e]++;
-    if (two) {
-      const b = P[1];
-      b.want = {
-        l: !!keys.ArrowLeft, r: !!keys.ArrowRight,
-        j: edge("bj", !!keys.ArrowUp) || hk("ArrowUp"), k: edge("bk", !!keys.Enter) || hk("Enter"),
-        s: edge("bs", !!keys.ArrowDown) || hk("ArrowDown"), h: edge("bh", !!(keys.Slash || keys.ShiftRight || keys.Numpad0)) || hk("Slash", "ShiftRight", "Numpad0"),
-      };
-    }
     // the other person's player online: their held keys and any presses not used yet
     if (opt.role !== "local") {
       const o = opt.role === "host" ? P[1] : P[0];
@@ -701,7 +696,8 @@ export function mountStreet(root, host) {
     const was = p.super;
     p.super = Math.min(1, p.super + v);
     if (was < 1 && p.super >= 1) {
-      if (mine(p) || opt.who === 2) toast(opt.who === 2 ? (p.i === 0 ? t.p1Super : t.p2Super) : t.superReady);
+      if (idleCam) return;
+      if (mine(p)) toast(t.superReady);
       sfx.ready();
     }
   }
@@ -846,7 +842,7 @@ export function mountStreet(root, host) {
     }
   }
   let forfeit = -1;
-  function nameOf(i) { return opt.names ? opt.names[i] : i === 0 ? (opt.who === 2 ? t.p1 : t.you) : opt.who === 2 ? t.p2 : t.hops; }
+  function nameOf(i) { return opt.names?.[i] || (mine(P[i] || { i }) ? t.you : t.opp); }
   function showCards() {
     for (const p of P) {
       const el = $(p.i ? "nB" : "nA");
@@ -867,11 +863,12 @@ export function mountStreet(root, host) {
   }
   // a connected slide is a foul (one that wins the ball first isn't); the 2nd is a yellow card, the 3rd a red: a free goal for the other
   function foul(p) {
+    if (idleCam) return;
     p.fouls = (p.fouls || 0) + 1;
     if (p.fouls < 2 || over) return;
     const red = p.fouls >= 3;
     cardShow(p, red);
-    if (!red) toast(mine(p) || opt.who === 2 ? t.oneMore : t.onYellow.replace("{n}", nameOf(p.i)));
+    if (!red) toast(mine(p) ? t.oneMore : t.onYellow.replace("{n}", nameOf(p.i)));
     else {
       // red card: the other player is given a goal, and the sent-off player's cards are wiped clean
       running = false; goalTimer = 99; p.fouls = 0;
@@ -886,7 +883,7 @@ export function mountStreet(root, host) {
     if (P[1 - team].act.defeat) P[1 - team].emote = "defeat";
     slowmo = 1.1; shake = 0.6;
     const f = $("flash");
-    const who = opt.names ? (mine(P[team]) ? t.youScore : t.scores.replace("{n}", nameOf(team))) : team === 0 ? (opt.who === 2 ? t.scores.replace("{n}", t.p1) : t.youScore) : t.scores.replace("{n}", opt.who === 2 ? t.p2 : t.hops);
+    const who = mine(P[team]) ? t.youScore : t.scores.replace("{n}", nameOf(team));
     const small = document.createElement("small");
     small.textContent = who;
     f.replaceChildren(label || t.goal, small);
@@ -901,8 +898,7 @@ export function mountStreet(root, host) {
     goalFx(team, label);
     hud();
     if (opt.role === "host") sendState(true);
-    const lead = opt.len === 0 && score[team] >= 5;
-    if (lead || golden) { over = true; later(end, 2200); }
+    if (golden) { over = true; later(end, 2200); }
   }
 
   // ---------- effects
@@ -1019,7 +1015,7 @@ export function mountStreet(root, host) {
     wake() { unlock(); out(); },
   };
   function out() {
-    if (isMuted()) { if (amb) amb.gain.value = 0; return false; }
+    if (isMuted() || idleCam) { if (amb) amb.gain.value = 0; return false; }
     const o = sfxOut();
     if (!o) return false;
     if (ac !== o.a) {
@@ -1070,49 +1066,55 @@ export function mountStreet(root, host) {
   };
 
   // ---------- HUD
+  const segA = $("mAi").children, segB = $("mBi").children;
+  let lastSeg = "";
   function hud() {
     $("sA").textContent = score[0];
     $("sB").textContent = score[1];
     const c = Math.max(0, Math.ceil(clock));
-    $("clk").textContent = golden ? "⚽" : opt.len ? `${Math.floor(c / 60)}:${String(c % 60).padStart(2, "0")}` : t.firstTo5;
-    if (P.length) {
-      $("mAi").style.width = P[0].super * 100 + "%";
-      $("mBi").style.width = P[1].super * 100 + "%";
-      $("mA").classList.toggle("full", P[0].super >= 1);
-      $("mB").classList.toggle("full", P[1].super >= 1);
-    }
+    $("clk").textContent = golden ? "⚽" : `${Math.floor(c / 60)}:${String(c % 60).padStart(2, "0")}`;
+    if (!P.length) return;
+    const a = Math.floor(P[0].super * 10 + 1e-6), b = Math.floor(P[1].super * 10 + 1e-6), key = a + "," + b;
+    if (key === lastSeg) return;
+    lastSeg = key;
+    for (let i = 0; i < 10; i++) { segA[i].className = i < a ? "f" : ""; segB[i].className = i < b ? "f" : ""; }
+    $("mA").classList.toggle("ready", a >= 10);
+    $("mB").classList.toggle("ready", b >= 10);
   }
   let toastT;
   function toast(s) { const e = $("toast"); e.textContent = s; e.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove("on"), 1400); }
   function setNames() {
     $("nA").replaceChildren(nameOf(0));
     $("nB").replaceChildren(nameOf(1));
+    const flag = opt.flags?.[1];
+    if (flag) { const im = document.createElement("img"); im.src = `/flags/${flag.toLowerCase()}.svg`; im.alt = ""; im.className = "fl"; $("nB").prepend(im); }
+    $("mBn").textContent = nameOf(1);
     showCards();
   }
   function keysLine() {
-    const pairs = opt.who === 2
-      ? [[t.kAD + " " + t.kW, t.p1], ["E", t.kHead], ["SPACE", t.kKick], ["S", t.kSlide], ["← → ↑", t.p2], ["/", t.kHead], ["ENTER", t.kKick], ["↓", t.kSlide]]
-      : [[t.kAD, t.kMove], [t.kW, t.kJump], ["E", t.kHead], ["SPACE", t.kKick], ["S", t.kSlide]];
-    $("keys").replaceChildren(...pairs.flatMap(([key, what]) => { const k = document.createElement("kbd"); k.textContent = key; return [k, what + " "]; }));
+    const pairs = [[t.kAD, t.kMove], [t.kW, t.kJump], ["E", t.kHead], ["SPACE", t.kKick], ["S", t.kSlide]];
+    $("keys").replaceChildren(...pairs.map(([key, what]) => { const sp = document.createElement("span"), k = document.createElement("kbd"); k.textContent = key; sp.append(k, what); return sp; }));
   }
 
   // ---------- flow
   function start(o) {
-    Object.assign(opt, { diff: 1, len: 90, who: 1, role: "local", names: null }, o || {});
+    Object.assign(opt, { diff: 1, len: 90, role: "local", names: null, flags: null }, o || {});
+    idleCam = false;
     sound.wake();
     over = false; forfeit = -1; score = [0, 0]; golden = false; frozen = false;
-    P.forEach((p) => { p.fouls = 0; p.super = 0; p.stats = { s: 0, h: 0, p: 0, t: 0 }; p.ai = false; });
-    P[1].ai = opt.role === "local" && opt.who === 1;
+    P.forEach((p) => { p.fouls = 0; p.super = 0; p.stats = { s: 0, h: 0, p: 0, t: 0 }; p.ai = false; p.spd = 0; p.think = 0; p.want = {}; });
+    P[1].ai = opt.role === "local";
     for (const e of ["j", "k", "s", "h"]) { myCount[e] = 0; remote.c[e] = 0; }
     remote.l = remote.r = 0; remote.pj = remote.pk = remote.ps = remote.ph = 0;
-    clock = opt.len || 9999;
+    clock = opt.len;
     $("half").textContent = t.street;
     setNames();
     keysLine();
     goalTimer = 0;
     resetPositions(0);
-    pause = 1.2; running = true; idleCam = false;
-    root.classList.add("playing");
+    pause = 1.2; running = true;
+    root.classList.add("playing", "keysOn");
+    later(() => root.classList.remove("keysOn"), 8000);
     sfx.whistle();
     hud();
     lastSend = 0;
@@ -1124,14 +1126,16 @@ export function mountStreet(root, host) {
     P.forEach((p) => { p.emote = w < 0 ? null : p.i === w ? "dance" : "defeat"; if (p.emote && p.act[p.emote]) play(p, p.emote, 0.4, 1); });
     sfx.whistle();
     if (opt.role === "host") sendState(true);
-    if (opt.role === "local") host.ended({ score: [...score], winner: w, who: opt.who, diff: opt.diff, len: opt.len, stats: { ...P[0].stats }, stats2: { ...P[1].stats } });
+    if (opt.role === "local") host.ended({ score: [...score], winner: w, stats: { ...P[0].stats }, stats2: { ...P[1].stats } });
   }
   function toMenu() {
     running = false; goalTimer = 0; over = false; frozen = false;
     root.classList.remove("playing");
-    P.forEach((p) => { p.emote = null; p.ai = false; });
+    P.forEach((p) => { p.emote = null; p.ai = true; p.fouls = 0; p.super = 0; });
+    opt.diff = 1;
     resetPositions(0);
     idleCam = true;
+    idleGoal = 0;
   }
 
   // ---------- online: the host's state out, the guest's keys in
@@ -1235,7 +1239,7 @@ export function mountStreet(root, host) {
               if (inL || inR) { goal(inR ? 0 : 1); break; }
             }
           }
-          if (!guest && opt.len && running) {
+          if (!guest && running) {
             clock -= dt;
             if (clock <= 0) {
               clock = 0;
@@ -1251,9 +1255,18 @@ export function mountStreet(root, host) {
         while (acc >= STEP) { acc -= STEP; snap(); P.forEach((p) => { p.want = {}; stepPlayer(p, STEP); }); stepBall(STEP); }
         if (!guest && goalTimer <= 0 && !over) { resetPositions(0); pause = 1; running = true; sfx.whistle(); }
       } else if (idleCam) {
-        // attract mode behind the start card: the ball bounces in the middle
+        // attract mode behind the start screen: Hops' brain plays both sides, quietly (no sound, no cards, no score)
         acc += dt;
-        while (acc >= STEP) { acc -= STEP; snap(); P.forEach((p) => { p.want = {}; stepPlayer(p, STEP); }); stepBall(STEP); if (Math.abs(ball.x) > 6) { ball.x = 0; ball.y = 3; ball.vx = (Math.random() - 0.5) * 6; ball.vy = 4; } }
+        P.forEach((p) => { if (idleGoal <= 0) hops(p, dt); else p.want = {}; });
+        while (acc >= STEP) {
+          acc -= STEP;
+          snap();
+          P.forEach((p) => { p.headCD = (p.headCD || 0) - STEP; stepPlayer(p, STEP); });
+          stepPlayers();
+          stepBall(STEP);
+          if (idleGoal <= 0 && (ball.x < -GX - BR * 0.4 || ball.x > GX + BR * 0.4) && ball.y < roofAt(ball.x)) idleGoal = 1.6;
+        }
+        if (idleGoal > 0 && (idleGoal -= raw) <= 0) { idleGoal = 0; P.forEach((p) => { p.super = 0; p.fouls = 0; }); resetPositions(0); }
       } else {
         acc = 0;
       }

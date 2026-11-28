@@ -1128,7 +1128,7 @@ const it: GuideSet = {
     },
     streetfootball: {
       intro:
-        "Calcio di strada è un gioco di calcio in 3D gratis nel browser: un uno contro uno su un campo dentro un vecchio magazzino. Corri, salta, colpisci di testa, calcia al volo, entra in scivolata e riempi la barra Super per un tiro infuocato che butta giù l'avversario. Sfida Hops a Facile, Normale o Difficile, gioca in due su una tastiera, o manda un link a un amico e giocate online. Vince chi arriva prima a cinque gol, oppure gioca 90 secondi o due minuti e mezzo. Niente download, niente registrazione.",
+        "Calcio di strada è un gioco di calcio in 3D gratis nel browser: un uno contro uno su un campo dentro un vecchio magazzino. Corri, salta, colpisci di testa, calcia al volo, entra in scivolata e riempi la barra Super per un tiro infuocato che butta giù l'avversario. Premi Gioca e trovi un avversario in pochi secondi, oppure manda a un amico il link della schermata iniziale e giocate online. Una partita dura 90 secondi; in parità vince il prossimo gol. Niente download, niente registrazione.",
       howTo: [
         "Muoviti con A e D (o le frecce) e salta con W. La porta che attacchi è dall'altra parte; la tua è dietro di te.",
         "Premi Spazio per calciare. A terra è un tiro in porta, in aria un tiro al volo. Tieni verso la porta per un tiro forte e rasoterra, o all'indietro per un pallonetto.",
@@ -1144,7 +1144,7 @@ const it: GuideSet = {
         "I colpi di testa vincono le palle alte. Salta presto quando la palla scende verso di te.",
       ],
       faq: [
-        ["Posso giocare con un amico?", "Sì. Al computer scegli 2 giocatori e dividete la tastiera (A D W E Spazio S contro le frecce, / e Invio). Per giocare online manda all'amico il link della schermata iniziale: la partita parte quando lo apre."],
+        ["Posso giocare con un amico?", "Sì. La schermata iniziale ha un link pronto per il tuo amico: mandaglielo e la partita parte su entrambi gli schermi quando lo apre."],
         ["Posso giocare sul telefono?", "Sì. Gira il telefono in orizzontale; i pulsanti sullo schermo servono per muoverti, saltare, colpire di testa, scivolare e tirare."],
         ["Perché la palla ferma sopra la porta non è stata gol?", "Il gol vale solo se la palla entra sotto la traversa. La parte alta di ogni porta è chiusa da una rete e la palla torna in gioco."],
         ["Il gioco è finito?", "È una versione di prova: nuova e ancora in messa a punto. Se qualcosa non va, diccelo con Segnala un problema sotto il gioco."],
