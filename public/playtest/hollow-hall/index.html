@@ -102,7 +102,7 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
 <script type="importmap">{"imports":{"three":"/playtest/hollow-hall/three/build/three.module.js","three/addons/":"/playtest/hollow-hall/three/jsm/"}}</script>
 </head>
 <body>
-<div id="ptBadge" aria-label="Playtest build">PLAYTEST · v35</div>
+<div id="ptBadge" aria-label="Playtest build">PLAYTEST · v36</div>
 <canvas id="c"></canvas>
 <div id="vig"></div><div id="flash"></div><div id="black"></div>
 <div id="cross"></div>
@@ -819,12 +819,23 @@ function duck(on, snap) { // dread: the house keeps going but goes muffled and f
 }
 // the reveal: one deep hit you feel in your chest, a low swell of strings, and your body flinches
 function reveal(scream) { duck(false, true); sfx.stinger(); kick = 1; if (scream && time - lastShriek > 3) { lastShriek = time; sfx.shriek(); } } // a scream only when something is in your face
-function audioInit() {
-  ac = new (window.AudioContext || window.webkitAudioContext)();
+let outIn = null, outEnd = null, vconv = null;
+function buildOut() { // master -> gentle compressor -> soft lowpass -> limiter -> speakers. Rebuilt if it ever stalls (see the watchdog at the end)
+  if (outIn) { try { master.disconnect(outIn); } catch (e) {} try { outEnd.disconnect(); } catch (e) {} }
   const lim = ac.createDynamicsCompressor(); lim.threshold.value = -10; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = 0.001; lim.release.value = 0.15; lim.connect(ac.destination);
   const soft = ac.createBiquadFilter(); soft.type = 'lowpass'; soft.frequency.value = 6500; soft.Q.value = 0.5; soft.connect(lim); // nothing sharp gets through
   const comp = ac.createDynamicsCompressor(); comp.threshold.value = -18; comp.ratio.value = 4; comp.connect(soft);
-  master = ac.createGain(); master.gain.value = 1; master.connect(comp);
+  master.connect(comp); outIn = comp; outEnd = lim;
+}
+function healMix() { // filters and the reverb keep state: one broken sample (NaN) poisons them and they go silent. Swap in fresh ones
+  if (muf && amb) { const f = muf.frequency.value; try { amb.disconnect(muf); muf.disconnect(); } catch (e) {} muf = ac.createBiquadFilter(); muf.type = 'lowpass'; muf.frequency.value = Number.isFinite(f) ? f : 18000; muf.Q.value = 0.5; amb.connect(muf); muf.connect(master); }
+  if (vconv && verb) { const b = vconv.buffer; try { verb.disconnect(vconv); vconv.disconnect(); } catch (e) {} vconv = ac.createConvolver(); vconv.buffer = b; verb.connect(vconv); vconv.connect(master); }
+  for (const k in AMB) if (k.endsWith('LP') && AMB[k] && AMB[k.slice(0, -2)]) { const o = AMB[k], g = AMB[k.slice(0, -2)].g, f = o.frequency.value; try { g.disconnect(o); o.disconnect(); } catch (e) {} const n = ac.createBiquadFilter(); n.type = 'lowpass'; n.frequency.value = Number.isFinite(f) ? f : 9000; g.connect(n); n.connect(amb); AMB[k] = n; }
+  buildOut();
+}
+function audioInit() {
+  ac = new (window.AudioContext || window.webkitAudioContext)();
+  master = ac.createGain(); master.gain.value = 1; buildOut();
   const nb = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate); const d = nb.getChannelData(0); let b0 = 0; for (let i = 0; i < d.length; i++) { const w = Math.random() * 2 - 1; b0 = 0.97 * b0 + 0.03 * w; d[i] = w * 0.4 + b0 * 2; }
   ac._noise = nb;
   ac._creak = []; CREAK_MP3.forEach((b64, i) => { const bin = atob(b64), u8 = new Uint8Array(bin.length); for (let k = 0; k < bin.length; k++) u8[k] = bin.charCodeAt(k); ac.decodeAudioData(u8.buffer).then((b) => { ac._creak[i] = b; }).catch(() => {}); });
@@ -833,7 +844,7 @@ function audioInit() {
   { const bin = atob(HEARTBEAT_MP3), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i); ac.decodeAudioData(u8.buffer).then((b) => { ac._beat = b; }).catch(() => {}); }
   const ir = ac.createBuffer(2, ac.sampleRate * 2.6, ac.sampleRate);
   for (let c = 0; c < 2; c++) { const x = ir.getChannelData(c); for (let i = 0; i < x.length; i++) x[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / x.length, 3.5); }
-  const conv = ac.createConvolver(); conv.buffer = ir; verb = ac.createGain(); verb.gain.value = 0.4; verb.connect(conv); conv.connect(master);
+  vconv = ac.createConvolver(); vconv.buffer = ir; verb = ac.createGain(); verb.gain.value = 0.4; verb.connect(vconv); vconv.connect(master);
   // rain on the windows, a low room tone
   // room tone: the air of an empty building. Deep, soft, almost nothing; it slowly breathes in and out
   const brown = ac.createBuffer(2, ac.sampleRate * 6, ac.sampleRate);
@@ -2494,15 +2505,18 @@ document.querySelector('#hud .goal').addEventListener('click', () => { if (state
 $('menu').addEventListener('click', () => { $('over').hidden = true; if ($('menu').textContent.startsWith('Start')) { $('menu').textContent = 'Back to the notice'; begin(); return; } $('start').hidden = false; state = 'menu'; });
 addEventListener('visibilitychange', () => { console.info('visibility', document.visibilityState); if (!document.hidden && ac && state !== 'menu') ac.resume(); }); // never suspend: inside an app frame the page can report 'hidden' for a moment while you are playing, and that cut every sound dead
 setInterval(() => { if (ac && state !== 'menu' && ac.state !== 'running') { console.warn('audio context was', ac.state, '- resuming'); ac.resume(); } }, 500);
-{ let an = null, buf = null, dead = 0, lastT = 0, stall = 0; const dot = document.createElement('div'); dot.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:50;font:11px/1.4 system-ui;color:#e55;background:rgba(0,0,0,.6);padding:3px 6px;border-radius:4px;opacity:0;pointer-events:none;max-width:60vw'; document.body.appendChild(dot);
+{ let an = null, an2 = null, tapped = null, buf = null, dead = 0, lastT = 0, stall = 0, outDead = 0, healAt = -9; const dot = document.createElement('div'); dot.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:50;font:11px/1.4 system-ui;color:#e55;background:rgba(0,0,0,.6);padding:3px 6px;border-radius:4px;opacity:0;pointer-events:none;max-width:60vw'; document.body.appendChild(dot);
   let shownT = 0;
-  setInterval(() => { // playtest only: when the sound cuts out, this says why
+  const peak = (a) => { a.getFloatTimeDomainData(buf); let m = 0, nan = 0; for (const v of buf) { if (!Number.isFinite(v)) nan++; else if (Math.abs(v) > m) m = Math.abs(v); } return [m, nan]; };
+  setInterval(() => { // playtest only: watches the sound going in (master) and coming out (after the limiter); says why it cut and repairs it
     if (!ac || !master || state !== 'play') return; if (!an) { an = ac.createAnalyser(); an.fftSize = 1024; master.connect(an); buf = new Float32Array(1024); }
-    an.getFloatTimeDomainData(buf); let m = 0; for (const v of buf) m = Math.max(m, Math.abs(v));
+    if (tapped !== outEnd) { an2 = ac.createAnalyser(); an2.fftSize = 1024; outEnd.connect(an2); tapped = outEnd; }
+    const [m, nanIn] = peak(an), [m2, nanOut] = peak(an2);
     const clk = ac.currentTime; stall = (ac.state === 'running' && clk - lastT < 0.05) ? stall + 1 : 0; lastT = clk;
-    dead = m < 1e-5 ? dead + 1 : 0;
+    dead = m < 1e-5 && !nanIn ? dead + 1 : 0; outDead = (m > 1e-4 && (m2 < 1e-6 || nanOut)) || nanOut ? outDead + 1 : 0;
     const near = [A.hush && A.hush.ch.root.position.distanceTo(player) < 15 ? 'Hush ' + A.hush.mode : '', A.care && A.care.near < 15 ? 'Hollow' : '', A.spin && A.spin.mode !== 'vent' ? 'Spindle ' + A.spin.mode : ''].filter(Boolean).join(', ');
-    let why = ''; if (ac.state !== 'running') why = 'the browser paused the audio (' + ac.state + ')'; else if (stall >= 2) why = 'the audio clock stopped (computer/browser audio stall)'; else if (dead >= 2) why = 'the game\'s own sound went silent';
+    let why = ''; if (ac.state !== 'running') why = 'the browser paused the audio (' + ac.state + ')'; else if (stall >= 2) why = 'the audio clock stopped (computer/browser audio stall)'; else if (nanIn) why = 'a sound made broken samples (NaN) - repaired'; else if (outDead >= 2) why = 'the output stage went silent - repaired'; else if (dead >= 2) why = 'the game\'s own sound went silent';
+    if ((nanIn || outDead >= 2) && time - healAt > 0.4) { healAt = time; healMix(); }
     if (why) { dot.textContent = '● sound cut: ' + why + (near ? ' · near: ' + near : '') + ' · t ' + Math.round(time); dot.style.opacity = 1; shownT = time; console.warn(dot.textContent); }
     else if (time - shownT > 6) dot.style.opacity = 0; // stays up 6 s so you can read it
   }, 250); }
