@@ -803,7 +803,7 @@ const pt: GuideSet = {
         "Escolha Fácil (9×9, 10 minas), Médio (14×10, 21) ou Difícil (18×12, 36), ou jogue o campo Diário, igual para todos.",
       ],
       tips: [
-        "Comece pelas bordas da areia aberta: um 1 que encosta em um só quadrado fechado quer dizer que aquele quadrado é uma mina.",
+        "Comece pelas bordas da área aberta: um 1 que encosta em um só quadrado fechado quer dizer que aquele quadrado é uma mina.",
         "Se um número já tem todas as minas marcadas, todos os outros quadrados ao redor dele são seguros.",
         "Procure os padrões 1-2-1 e 1-2-2-1 junto às bordas; eles sempre se resolvem do mesmo jeito.",
         "Travou? Toque em Me ensina: o Hops ilumina os números para ler e os quadrados que eles decidem, explica o porquê, e o trevo da sorte salva você uma vez por partida.",

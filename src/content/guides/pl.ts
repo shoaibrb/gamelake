@@ -793,7 +793,7 @@ const pl: GuideSet = {
     },
     minesweeper: {
       intro:
-        "Klasyczny Saper w nowej wersji na telefon: oczyść łąkę, nie wykopując min ukrytych pod polami. Każdą planszę da się rozwiązać samą logiką, więc nigdy nie musisz zgadywać.",
+        "Klasyczny Saper w nowej wersji na telefon: oczyść planszę, nie wykopując min ukrytych pod polami. Każdą planszę da się rozwiązać samą logiką, więc nigdy nie musisz zgadywać.",
       howTo: [
         "Dotknij dowolnego pola, żeby kopać. Pierwsze dotknięcie jest zawsze bezpieczne i zwykle odkrywa spory kawałek pola.",
         "Liczba pokazuje, ile min styka się z tym polem, licząc też po skosie.",

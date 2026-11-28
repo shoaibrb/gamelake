@@ -805,7 +805,7 @@ const nl: GuideSet = {
         "Kies Makkelijk (9×9, 10 mijnen), Gemiddeld (14×10, 21) of Moeilijk (18×12, 36), of speel het Dagveld, voor iedereen hetzelfde.",
       ],
       tips: [
-        "Begin aan de randen van het open zand: een 1 die maar één dicht vakje raakt, betekent dat dat vakje een mijn is.",
+        "Begin aan de randen van het open gebied: een 1 die maar één dicht vakje raakt, betekent dat dat vakje een mijn is.",
         "Heeft een getal al al zijn mijnen gemarkeerd, dan zijn alle andere vakjes eromheen veilig.",
         "Let langs de randen op de patronen 1-2-1 en 1-2-2-1; die lossen altijd op dezelfde manier op.",
         "Vast? Tik op Leer het me: Hops licht de getallen op die je moet lezen en de vakjes die ze bepalen, legt uit waarom, en het klavertje vier redt je één keer per spel.",

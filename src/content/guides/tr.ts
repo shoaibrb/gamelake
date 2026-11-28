@@ -794,7 +794,7 @@ const tr: GuideSet = {
     },
     minesweeper: {
       intro:
-        "Klasik Mayın Tarlası, telefon için yeniden yapıldı: karelerin altına gizlenmiş mayınları kazmadan çayırı temizle. Her tahta yalnızca mantıkla çözülür, yani asla tahmin etmen gerekmez.",
+        "Klasik Mayın Tarlası, telefon için yeniden yapıldı: karelerin altına gizlenmiş mayınları kazmadan tahtayı temizle. Her tahta yalnızca mantıkla çözülür, yani asla tahmin etmen gerekmez.",
       howTo: [
         "Kazmak için herhangi bir kareye dokun. İlk dokunuş her zaman güvenlidir ve genellikle tarlanın büyük bir kısmını açar.",
         "Bir sayı, köşegenler dahil o kareye değen mayın sayısını gösterir.",

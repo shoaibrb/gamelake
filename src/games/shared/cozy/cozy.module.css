@@ -565,9 +565,9 @@
 .endTitle {
   margin: 0;
   font-family: var(--cz-title);
-  font-size: 34px;
+  font-size: var(--cz-end-title-size, 34px);
   font-weight: 700;
-  line-height: 1.02;
+  line-height: var(--cz-end-title-lh, 1.02);
 }
 .endBody {
   margin: 0;

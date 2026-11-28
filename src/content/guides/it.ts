@@ -792,7 +792,7 @@ const it: GuideSet = {
     },
     minesweeper: {
       intro:
-        "Il classico Campo minato, rifatto per il telefono: sgombra il prato senza dissotterrare le mine nascoste sotto le caselle. Ogni campo si risolve solo con la logica, quindi non devi mai tirare a indovinare.",
+        "Il classico Campo minato, rifatto per il telefono: sgombra il campo senza dissotterrare le mine nascoste sotto le caselle. Ogni campo si risolve solo con la logica, quindi non devi mai tirare a indovinare.",
       howTo: [
         "Tocca una casella qualsiasi per scavare. Il primo tocco è sempre sicuro e di solito apre un bel pezzo di campo.",
         "Un numero indica quante mine toccano quella casella, diagonali comprese.",
@@ -801,7 +801,7 @@ const it: GuideSet = {
         "Scegli Facile (9×9, 10 mine), Medio (14×10, 21) o Difficile (18×12, 36), oppure gioca il campo Ogni giorno, uguale per tutti.",
       ],
       tips: [
-        "Parti dai bordi della sabbia scoperta: un 1 che tocca una sola casella chiusa vuol dire che quella casella è una mina.",
+        "Parti dai bordi della zona scoperta: un 1 che tocca una sola casella chiusa vuol dire che quella casella è una mina.",
         "Se un numero ha già tutte le sue mine segnate, ogni altra casella intorno è sicura.",
         "Cerca gli schemi 1-2-1 e 1-2-2-1 lungo i bordi: si risolvono sempre allo stesso modo.",
         "Bloccato? Tocca Insegnami: Hops evidenzia i numeri da leggere e le caselle che decidono, spiega il perché, e il quadrifoglio ti salva una volta per partita.",

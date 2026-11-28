@@ -794,7 +794,7 @@ const de: GuideSet = {
     },
     minesweeper: {
       intro:
-        "Das klassische Minesweeper, neu gebaut fürs Handy: Räum die Wiese ab, ohne die Minen unter den Feldern auszugraben. Jedes Spielfeld lässt sich allein mit Logik lösen, du musst also nie raten.",
+        "Das klassische Minesweeper, neu gebaut fürs Handy: Räum das Spielfeld ab, ohne die Minen unter den Feldern auszugraben. Jedes Spielfeld lässt sich allein mit Logik lösen, du musst also nie raten.",
       howTo: [
         "Tippe auf ein beliebiges Feld, um zu graben. Der erste Tipp ist immer sicher und öffnet meist ein großes Stück des Felds.",
         "Eine Zahl zeigt, wie viele Minen dieses Feld berühren, diagonal mitgezählt.",
@@ -803,7 +803,7 @@ const de: GuideSet = {
         "Wähle Leicht (9×9, 10 Minen), Mittel (14×10, 21) oder Schwer (18×12, 36), oder spiel das Tagesfeld, das für alle gleich ist.",
       ],
       tips: [
-        "Fang an den Rändern des offenen Sands an: Eine 1, die nur ein geschlossenes Feld berührt, heißt, dass dort eine Mine liegt.",
+        "Fang an den Rändern des aufgedeckten Bereichs an: Eine 1, die nur ein geschlossenes Feld berührt, heißt, dass dort eine Mine liegt.",
         "Hat eine Zahl schon alle ihre Minen markiert, sind alle anderen Felder um sie herum sicher.",
         "Achte an den Rändern auf die Muster 1-2-1 und 1-2-2-1; sie lösen sich immer gleich auf.",
         "Kommst du nicht weiter? Tippe auf Lehr mich: Hops lässt die Zahlen leuchten, die du lesen musst, und die Felder, die sie entscheiden, und erklärt warum. Der Glücksklee rettet dich einmal pro Spiel.",

@@ -803,7 +803,7 @@ const es: GuideSet = {
         "Elige Fácil (9×9, 10 minas), Medio (14×10, 21) o Difícil (18×12, 36), o juega el campo Diario, igual para todos.",
       ],
       tips: [
-        "Empieza por los bordes de la arena abierta: un 1 que toca una sola casilla cerrada significa que esa casilla es una mina.",
+        "Empieza por los bordes de la zona abierta: un 1 que toca una sola casilla cerrada significa que esa casilla es una mina.",
         "Si un número ya tiene todas sus minas marcadas, el resto de casillas a su alrededor son seguras.",
         "Busca los patrones 1-2-1 y 1-2-2-1 junto a los bordes; siempre se resuelven igual.",
         "¿Atascado? Toca Enséñame: Hops ilumina los números que hay que leer y las casillas que deciden, te explica por qué, y el trébol de la suerte te salva una vez por partida.",

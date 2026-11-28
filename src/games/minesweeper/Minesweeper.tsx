@@ -1,7 +1,8 @@
 "use client";
 
 import { gameName } from "@/lib/gameNames";
-import { ClockIcon, GameShell, Stat } from "../shared/GameShell";
+import { GameShell } from "../shared/GameShell";
+import { HopChip } from "../shared/HopChip";
 import {
   useCallback,
   useEffect,
@@ -40,7 +41,7 @@ import {
 } from "./engine";
 import { msStrings } from "./strings";
 import s from "./minesweeper.module.css";
-import m from "./meadow.module.css";
+import m from "./arcade.module.css";
 import { isDailyDone, takeDailyLink } from "../shared/dailies";
 import { useEmbed } from "../shared/EmbedContext";
 import type { EndCard } from "../shared/GameShell";
@@ -125,6 +126,11 @@ export function Minesweeper({ locale }: { locale: Locale }) {
   const [combo, setCombo] = useState(1);
   const [ring, setRing] = useState(true);
   const [ringFlash, setRingFlash] = useState(false);
+  // the square being held down (the flag ring fills round it)
+  const [hold, setHold] = useState<number | null>(null);
+  // the board's size from the room it has, and whether it lies on its side (computers)
+  const fieldRef = useRef<HTMLDivElement>(null);
+  const [fit, setFit] = useState<{ cell: number; turned: boolean } | null>(null);
   const [lesson, setLesson] = useState<(Lesson & { text: string }) | null>(
     null,
   );
@@ -526,7 +532,7 @@ export function Minesweeper({ locale }: { locale: Locale }) {
         // Hops' life ring: the pufferfish gets flagged and play continues.
         setRing(false);
         setRingFlash(true);
-        setTimeout(() => setRingFlash(false), 1000);
+        setTimeout(() => setRingFlash(false), 2600);
         const base: Board = {
           ...res.board,
           status: "playing",
@@ -673,8 +679,10 @@ export function Minesweeper({ locale }: { locale: Locale }) {
     press.current.y = e.clientY;
     press.current.id = i;
     if (press.current.timer) clearTimeout(press.current.timer);
+    setHold(i);
     press.current.timer = setTimeout(() => {
       press.current.timer = null;
+      setHold(null);
       press.current.fired = true;
       haptic(25);
       if (tapMode === "flag") doDig(i);
@@ -685,6 +693,7 @@ export function Minesweeper({ locale }: { locale: Locale }) {
   const clearTimer = () => {
     if (press.current.timer) clearTimeout(press.current.timer);
     press.current.timer = null;
+    setHold(null);
   };
 
   const onMove = (e: PointerEvent<HTMLButtonElement>) => {
@@ -706,10 +715,13 @@ export function Minesweeper({ locale }: { locale: Locale }) {
   const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
     const { rows, cols } = board;
     let f = focus;
-    if (e.key === "ArrowRight") f = Math.min(rows * cols - 1, f + 1);
-    else if (e.key === "ArrowLeft") f = Math.max(0, f - 1);
-    else if (e.key === "ArrowDown") f = Math.min(rows * cols - 1, f + cols);
-    else if (e.key === "ArrowUp") f = Math.max(0, f - cols);
+    // on its side the board's rows run across the screen: right/left step a row, up/down a column
+    const across = fit?.turned ? cols : 1;
+    const down = fit?.turned ? 1 : cols;
+    if (e.key === "ArrowRight") f = Math.min(rows * cols - 1, f + across);
+    else if (e.key === "ArrowLeft") f = Math.max(0, f - across);
+    else if (e.key === "ArrowDown") f = Math.min(rows * cols - 1, f + down);
+    else if (e.key === "ArrowUp") f = Math.max(0, f - down);
     else if (e.key === "f" || e.key === "F") {
       doFlag(focus);
       e.preventDefault();
@@ -723,6 +735,42 @@ export function Minesweeper({ locale }: { locale: Locale }) {
     setFocus(f);
     tiles.current[f]?.focus();
   };
+
+  // Size the board from the room it has: on a page, the screen's height less the bars round it; in full screen, the room's
+  // table. It lies on its side when that gives bigger squares (a wide computer screen), so it never floats small in a big
+  // field, and it never runs past the frame's edge on a phone (the old sizing used the window's width).
+  const rows = board.rows;
+  const cols = board.cols;
+  useEffect(() => {
+    const el = fieldRef.current;
+    if (!el) return;
+    const measure = () => {
+      const w = el.clientWidth;
+      if (!w) return;
+      const full = document.documentElement.classList.contains("gl-full");
+      const table = el.closest<HTMLElement>("[data-room-table]");
+      const chrome = 96; // the console and the progress line over the board
+      const h = full && table ? table.clientHeight - chrome - 12 : Math.max(240, window.innerHeight - 330);
+      const up = Math.min(w / cols, h / rows);
+      const side = Math.min(w / rows, h / cols);
+      const turned = rows !== cols && side > up * 1.1;
+      const cell = Math.max(20, Math.min(72, Math.floor(turned ? side : up)));
+      setFit((f) => (f && f.cell === cell && f.turned === turned ? f : { cell, turned }));
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    const mo = new MutationObserver(measure);
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    window.addEventListener("resize", measure);
+    window.addEventListener("gl-relayout", measure);
+    return () => {
+      ro.disconnect();
+      mo.disconnect();
+      window.removeEventListener("resize", measure);
+      window.removeEventListener("gl-relayout", measure);
+    };
+  }, [rows, cols]);
 
   const minesLeft = board.mines - flagsPlaced(board);
   const total = board.cells.length - board.mines;
@@ -747,11 +795,20 @@ export function Minesweeper({ locale }: { locale: Locale }) {
           title: won ? t.won : t.lost,
           body: won ? undefined : t.lostBody,
           stars: won ? endInfo.stars : undefined,
-          cells: [
-            { label: t.score, value: score.toLocaleString() },
-            { label: t.time, value: fmtTime(elapsed) },
-            { label: mode === "daily" ? t.daily : t.streak, value: `🔥 ${mode === "daily" ? (profile?.dailyStreak ?? 0) : (profile?.streak ?? 0)}` },
-          ],
+          // won: time, best and score; lost: time, how much was cleared and the best to beat (the approved cards)
+          cells: won
+            ? [
+                { label: t.time, value: fmtTime(elapsed) },
+                { label: t.best, value: best !== null ? fmtTime(best) : "-" },
+                mode === "daily"
+                  ? { label: t.streak, value: `🔥 ${profile?.dailyStreak ?? 0}` }
+                  : { label: t.score, value: score.toLocaleString() },
+              ]
+            : [
+                { label: t.time, value: fmtTime(elapsed) },
+                { label: t.cleared, value: `${progress}%` },
+                { label: t.best, value: best !== null ? fmtTime(best) : "-" },
+              ],
           xp: endInfo.xp,
           hats: endInfo.hats,
           leveled: endInfo.leveled,
@@ -767,7 +824,7 @@ export function Minesweeper({ locale }: { locale: Locale }) {
   return (
     <GameShell
       locale={locale}
-      room={{ id: "minesweeper", title: gameName("minesweeper", locale), board: true }}
+      room={{ id: "minesweeper", title: gameName("minesweeper", locale), board: true, hopInGame: true }}
       scene="minesweeper"
       modes={modeList.map((m) => ({
         id: m,
@@ -781,25 +838,7 @@ export function Minesweeper({ locale }: { locale: Locale }) {
         if (m === "race") table.setProblem(null);
         newGame(m as Mode);
       }}
-      stats={
-        <>
-          <Stat label={t.mines}>
-            <FlagIcon />
-            <b>{minesLeft}</b>
-          </Stat>
-          <Stat label={t.time}>
-            <ClockIcon />
-            <b>{fmtTime(elapsed)}</b>
-          </Stat>
-          {!race && (
-            <Stat label={t.score} hot={combo > 1}>
-              <span aria-hidden="true">★</span>
-              <b>{score.toLocaleString()}</b>
-              {combo > 1 && <em className={s.comboTag}>×{combo}</em>}
-            </Stat>
-          )}
-        </>
-      }
+      stats={null}
       mood={mood}
       quip={quip}
       profile={profile}
@@ -835,8 +874,9 @@ export function Minesweeper({ locale }: { locale: Locale }) {
               </button>
             </div>
             {!race && (
-              <span className={m.clover} data-gone={ring ? undefined : true} title={t.lifeRing} aria-label={`${t.lifeRing}: ${ring ? 1 : 0}`}>
+              <span className={m.clover} data-gone={ring ? undefined : true} title={t.lifeRing} role="img" aria-label={`${t.lifeRing}: ${ring ? 1 : 0}`}>
                 <Clover size={30} />
+                <b aria-hidden="true">×{ring ? 1 : 0}</b>
               </span>
             )}
           </div>
@@ -844,27 +884,53 @@ export function Minesweeper({ locale }: { locale: Locale }) {
         </>
       }
     >
-      <div className={m.field}>
+      <div
+        className={m.field}
+        ref={fieldRef}
+        style={{ "--board-w": fit ? `${fit.cell * (fit.turned ? rows : cols)}px` : undefined } as CSSProperties}
+      >
+        <div className={m.console}>
+          <span className={m.led} role="img" aria-label={`${t.mines}: ${minesLeft}`}>
+            {lcd(minesLeft)}
+          </span>
+          <HopChip className={m.hop} quiet />
+          <span className={m.led} role="img" aria-label={`${t.time}: ${fmtTime(elapsed)}`}>
+            {lcd(elapsed)}
+          </span>
+        </div>
+        <div className={m.progress} style={{ "--p": `${progress}%` } as CSSProperties} aria-hidden="true">
+          <i />
+          <b>{progress}%</b>
+        </div>
         <div className={m.frame}>
           <div
             className={m.board}
-            style={{ "--cols": board.cols, "--rows": board.rows, ...(hideGrid ? { filter: "blur(10px)" } : {}) } as CSSProperties}
+            data-turned={fit?.turned || undefined}
+            style={
+              {
+                "--cols": fit?.turned ? rows : cols,
+                "--rows": fit?.turned ? cols : rows,
+                "--cell": `${fit?.cell ?? 34}px`,
+                ...(hideGrid ? { filter: "blur(10px)" } : {}),
+              } as CSSProperties
+            }
             aria-hidden={hideGrid || undefined}
             role="grid"
             aria-label={gameName("minesweeper", locale)}
-            aria-rowcount={board.rows}
-            aria-colcount={board.cols}
+            aria-rowcount={fit?.turned ? cols : rows}
+            aria-colcount={fit?.turned ? rows : cols}
             onKeyDown={onKey}
             onContextMenu={(e) => e.preventDefault()}
           >
             {board.cells.map((cell, i) => {
-              const r = Math.floor(i / board.cols) + 1;
-              const c = (i % board.cols) + 1;
+              const br = Math.floor(i / board.cols) + 1;
+              const bc = (i % board.cols) + 1;
+              // on its side, screen row = board column: read out what the player sees
+              const r = fit?.turned ? bc : br;
+              const c = fit?.turned ? br : bc;
               const state = cell.open ? (cell.mine ? (boom === i ? "boom" : "mine") : "open") : cell.flag ? "flag" : "pad";
               const over = board.status === "lost";
               const label = `${t.cell(r, c)}${cell.flag ? `, ${t.flag}` : ""}${cell.open && !cell.mine ? `, ${cell.adj || "0"}` : ""}`;
-              // a few daisies on the grass, the same squares every game of that size
-              const daisy = (i * 37 + board.cols * 11) % 23 === 0;
               return (
                 <button
                   key={i}
@@ -879,13 +945,12 @@ export function Minesweeper({ locale }: { locale: Locale }) {
                   data-tag={lesson && lesson.src.length === 2 ? (lesson.src[0] === i ? "A" : lesson.src[1] === i ? "B" : undefined) : undefined}
                   data-state={state}
                   data-n={cell.open ? cell.adj : undefined}
-                  data-alt={(Math.floor(i / board.cols) + (i % board.cols)) % 2 === 1 ? "" : undefined}
-                  data-daisy={daisy || undefined}
+                  data-hold={hold === i && cell.open === false ? "" : undefined}
                   style={
                     {
                       "--delay": `${delays[i] ?? 0}ms`,
                       "--mine-delay": `${boom !== null && cell.mine && i !== boom ? 200 + ((i * 53) % 900) : 0}ms`,
-                      ...(daisy ? { "--dx": `${30 + ((i * 17) % 40)}%`, "--dy": `${30 + ((i * 29) % 40)}%` } : {}),
+                      "--hold-ms": `${LONG_PRESS_MS}ms`,
                     } as CSSProperties
                   }
                   onPointerDown={onDown(i)}
@@ -913,6 +978,12 @@ export function Minesweeper({ locale }: { locale: Locale }) {
               );
             })}
           </div>
+          {board.status === "ready" && !race && (
+            <div className={m.firstTap} aria-hidden="true">
+              <i />
+              <span>{t.hop.idle[0]}</span>
+            </div>
+          )}
         </div>
       </div>
       <Particles ref={particles} />
@@ -924,9 +995,10 @@ export function Minesweeper({ locale }: { locale: Locale }) {
         ))}
       </div>
       {ringFlash && (
-        <div className={s.ringFlash} role="status">
+        <div className={`${s.ringFlash} ${m.save}`} role="status">
           <Clover size={56} />
           <strong>{t.lifeRingUsed}</strong>
+          <span>{t.lifeRingBody}</span>
         </div>
       )}
       {race && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
@@ -935,6 +1007,12 @@ export function Minesweeper({ locale }: { locale: Locale }) {
       </span>
     </GameShell>
   );
+}
+
+/** A red digital counter: three digits, like the old cabinets (a minus when more flags than mines are down). */
+function lcd(n: number) {
+  const v = Math.max(-99, Math.min(999, Math.round(n)));
+  return v < 0 ? `-${String(-v).padStart(2, "0")}` : String(v).padStart(3, "0");
 }
 
 /** The red pennant on a wooden pole (flags on the field and the Flag button). */
@@ -948,11 +1026,10 @@ function FlagIcon() {
 }
 function Pennant() {
   return (
-    <svg viewBox="0 0 32 32" aria-hidden="true">
-      <ellipse cx="12" cy="28.4" rx="7" ry="2" fill="#3f6b22" opacity=".55" />
-      <path d="M11.5 28 V5" stroke="#5a3a1a" strokeWidth="2.6" strokeLinecap="round" />
-      <path d="M12.6 5 L27 10 L12.6 15.6 Z" fill="#e2483c" />
-      <path d="M12.6 11 L27 10 L12.6 15.6 Z" fill="#b8342a" />
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M7 20.5h10" stroke="#2a2f38" strokeWidth="2.6" strokeLinecap="round" />
+      <path d="M10.5 4v16" stroke="#2a2f38" strokeWidth="2.4" strokeLinecap="round" />
+      <path d="M11.5 3.8h8.5l-3 3.6 3 3.6h-8.5z" fill="#e0352b" />
     </svg>
   );
 }
@@ -963,15 +1040,15 @@ function ShovelIcon() {
     </svg>
   );
 }
-/** A mine: a dark iron ball with studs, lit on the top left. */
+/** A mine: a black ball with spikes and a square glint, like the old cabinets. */
 function MineIcon() {
   return (
-    <svg viewBox="0 0 32 32" aria-hidden="true">
-      <g stroke="#2a2a30" strokeWidth="2.6" strokeLinecap="round">
-        <path d="M16 3v5M16 24v5M3 16h5M24 16h5M6.8 6.8l3.5 3.5M21.7 21.7l3.5 3.5M6.8 25.2l3.5-3.5M21.7 10.3l3.5-3.5" />
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <g stroke="#151a22" strokeWidth="2.2" strokeLinecap="round">
+        <path d="M12 2.5v19M2.5 12h19M5.3 5.3l13.4 13.4M18.7 5.3L5.3 18.7" />
       </g>
-      <circle cx="16" cy="16" r="9.5" fill="#2f3138" />
-      <circle cx="12.6" cy="12.4" r="2.6" fill="#fff" opacity=".55" />
+      <circle cx="12" cy="12" r="6.3" fill="#151a22" />
+      <rect x="8.6" y="8.6" width="2.6" height="2.6" fill="#fff" />
     </svg>
   );
 }

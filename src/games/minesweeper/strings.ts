@@ -107,7 +107,7 @@ const en: MsStrings = {
   won: "Field cleared!",
   lost: "Boom!",
   wonBody: (t) => `You found every mine in ${t}.`,
-  lostBody: "You dug up a mine. Brush off the dirt and try again.",
+  lostBody: "You hit a mine. Shake it off and try again.",
   newBest: "New record!",
   sound: "Sound",
   music: "Music",
@@ -176,8 +176,8 @@ const en: MsStrings = {
     think: ["Hmm… count the numbers.", "A 1 means one mine nearby."],
     nervous: ["Careful… there's one close by.", "Ooh, that was close!", "Tiptoe, tiptoe…"],
     happy: ["Look at that field open up!", "Big clear! Nice one!", "Fantastic!"],
-    win: ["You did it! Picnic time!", "Champion of the meadow!"],
-    lost: ["Oof, muddy boots. Again?", "That mine got us. Rematch?"],
+    win: ["You did it! High score time!", "Champion of the minefield!"],
+    lost: ["Oof, that one went boom. Again?", "That mine got us. Rematch?"],
   },
 };
 
@@ -199,7 +199,7 @@ const es: MsStrings = {
   won: "¡Campo despejado!",
   lost: "¡Bum!",
   wonBody: (t) => `Has encontrado todas las minas en ${t}.`,
-  lostBody: "Has desenterrado una mina. Sacúdete la tierra y vuelve a intentarlo.",
+  lostBody: "Has pisado una mina. Respira hondo y vuelve a intentarlo.",
   newBest: "¡Nuevo récord!",
   sound: "Sonido",
   music: "Música",
@@ -268,8 +268,8 @@ const es: MsStrings = {
     think: ["Mmm… cuenta los números.", "Un 1 significa una mina cerca."],
     nervous: ["Cuidado… hay una muy cerca.", "¡Uf, por poco!", "De puntillas, de puntillas…"],
     happy: ["¡Mira cómo se abre el campo!", "¡Gran despeje!", "¡Fantástico!"],
-    win: ["¡Lo lograste! ¡Hora del pícnic!", "¡Campeón del prado!"],
-    lost: ["Uf, botas llenas de barro. ¿Otra?", "Esa mina nos pilló. ¿Revancha?"],
+    win: ["¡Lo lograste! ¡Récord a la vista!", "¡Campeón del campo minado!"],
+    lost: ["Uf, esa hizo bum. ¿Otra?", "Esa mina nos pilló. ¿Revancha?"],
   },
 };
 
@@ -291,7 +291,7 @@ const pt: MsStrings = {
   won: "Campo limpo!",
   lost: "Bum!",
   wonBody: (t) => `Você achou todas as minas em ${t}.`,
-  lostBody: "Você desenterrou uma mina. Sacuda a terra e tente de novo.",
+  lostBody: "Você acertou uma mina. Respire fundo e tente de novo.",
   newBest: "Novo recorde!",
   sound: "Som",
   music: "Música",
@@ -360,8 +360,8 @@ const pt: MsStrings = {
     think: ["Hmm… conte os números.", "Um 1 quer dizer uma mina perto."],
     nervous: ["Cuidado… tem uma bem perto.", "Ufa, foi por pouco!", "Na pontinha dos pés…"],
     happy: ["Olha o campo se abrindo!", "Que limpeza! Boa!", "Fantástico!"],
-    win: ["Conseguiu! Hora do piquenique!", "Campeão do campo!"],
-    lost: ["Ih, botas sujas de lama. De novo?", "Essa mina nos pegou. Revanche?"],
+    win: ["Conseguiu! Que partida!", "Campeão do campo minado!"],
+    lost: ["Ih, essa explodiu. De novo?", "Essa mina nos pegou. Revanche?"],
   },
 };
 
@@ -383,7 +383,7 @@ const tr: MsStrings = {
   won: "Tarla temizlendi!",
   lost: "Bum!",
   wonBody: (t) => `Bütün mayınları ${t} içinde buldun.`,
-  lostBody: "Bir mayın kazdın. Toprağı silkele ve yeniden dene.",
+  lostBody: "Bir mayına bastın. Derin bir nefes al ve yeniden dene.",
   newBest: "Yeni rekor!",
   sound: "Ses",
   music: "Müzik",
@@ -452,8 +452,8 @@ const tr: MsStrings = {
     think: ["Hmm… sayıları say.", "1 demek, yakında bir mayın var demek."],
     nervous: ["Dikkat… çok yakında bir tane var.", "Ooo, kıl payı!", "Parmak ucunda, parmak ucunda…"],
     happy: ["Tarlanın açılışına bak!", "Büyük temizlik! Harika!", "Muhteşem!"],
-    win: ["Başardın! Piknik zamanı!", "Çayırın şampiyonu!"],
-    lost: ["Off, çizmeler çamur oldu. Bir daha?", "O mayın bizi yakaladı. Rövanş?"],
+    win: ["Başardın! Rekor zamanı!", "Mayın tarlasının şampiyonu!"],
+    lost: ["Off, o bir patladı. Bir daha?", "O mayın bizi yakaladı. Rövanş?"],
   },
 };
 
@@ -475,7 +475,7 @@ const fr: MsStrings = {
   won: "Champ déminé !",
   lost: "Boum !",
   wonBody: (t) => `Tu as trouvé toutes les mines en ${t}.`,
-  lostBody: "Tu as déterré une mine. Secoue la terre et recommence.",
+  lostBody: "Tu as touché une mine. Respire un coup et recommence.",
   newBest: "Nouveau record !",
   sound: "Son",
   music: "Musique",
@@ -544,8 +544,8 @@ const fr: MsStrings = {
     think: ["Hmm… compte les chiffres.", "Un 1 veut dire une mine tout près."],
     nervous: ["Attention… il y en a une tout près.", "Ouh, c'était juste !", "Sur la pointe des pieds…"],
     happy: ["Regarde le champ s'ouvrir !", "Belle ouverture !", "Fantastique !"],
-    win: ["Bravo ! L'heure du pique-nique !", "Champion du pré !"],
-    lost: ["Aïe, les bottes pleines de boue. On rejoue ?", "Cette mine nous a eus. Revanche ?"],
+    win: ["Bravo ! Quelle partie !", "Champion du champ de mines !"],
+    lost: ["Aïe, celle-là a fait boum. On rejoue ?", "Cette mine nous a eus. Revanche ?"],
   },
 };
 
@@ -567,7 +567,7 @@ const de: MsStrings = {
   won: "Feld geräumt!",
   lost: "Bumm!",
   wonBody: (t) => `Du hast alle Minen in ${t} gefunden.`,
-  lostBody: "Du hast eine Mine ausgegraben. Klopf die Erde ab und versuch es noch mal.",
+  lostBody: "Du hast eine Mine erwischt. Kurz durchatmen und noch mal versuchen.",
   newBest: "Neuer Rekord!",
   sound: "Ton",
   music: "Musik",
@@ -636,8 +636,8 @@ const de: MsStrings = {
     think: ["Hmm… zähl die Zahlen.", "Eine 1 heißt: eine Mine in der Nähe."],
     nervous: ["Vorsicht… da ist eine ganz nah.", "Uff, das war knapp!", "Auf Zehenspitzen…"],
     happy: ["Schau, wie das Feld aufgeht!", "Super geräumt!", "Fantastisch!"],
-    win: ["Geschafft! Zeit fürs Picknick!", "Champion der Wiese!"],
-    lost: ["Uff, Matsch an den Stiefeln. Noch mal?", "Die Mine hat uns erwischt. Revanche?"],
+    win: ["Geschafft! Was für eine Runde!", "Champion des Minenfelds!"],
+    lost: ["Uff, die hat Bumm gemacht. Noch mal?", "Die Mine hat uns erwischt. Revanche?"],
   },
 };
 
@@ -659,7 +659,7 @@ const pl: MsStrings = {
   won: "Pole rozminowane!",
   lost: "Bum!",
   wonBody: (t) => `Znalazłeś wszystkie miny w ${t}.`,
-  lostBody: "Wykopałeś minę. Otrzep ziemię i spróbuj jeszcze raz.",
+  lostBody: "Trafiłeś na minę. Weź głęboki oddech i spróbuj jeszcze raz.",
   newBest: "Nowy rekord!",
   sound: "Dźwięk",
   music: "Muzyka",
@@ -728,8 +728,8 @@ const pl: MsStrings = {
     think: ["Hmm… policz liczby.", "1 znaczy jedną minę obok."],
     nervous: ["Ostrożnie… jedna jest tuż obok.", "Uff, było blisko!", "Na paluszkach, na paluszkach…"],
     happy: ["Patrz, jak pole się otwiera!", "Świetne odkrycie!", "Fantastycznie!"],
-    win: ["Udało się! Czas na piknik!", "Mistrz łąki!"],
-    lost: ["Ojej, buty w błocie. Jeszcze raz?", "Ta mina nas dopadła. Rewanż?"],
+    win: ["Udało się! Co za gra!", "Mistrz pola minowego!"],
+    lost: ["Ojej, ta zrobiła bum. Jeszcze raz?", "Ta mina nas dopadła. Rewanż?"],
   },
 };
 
@@ -751,7 +751,7 @@ const it: MsStrings = {
   won: "Campo sminato!",
   lost: "Bum!",
   wonBody: (t) => `Hai trovato tutte le mine in ${t}.`,
-  lostBody: "Hai dissotterrato una mina. Scrollati di dosso la terra e riprova.",
+  lostBody: "Hai preso una mina. Fai un bel respiro e riprova.",
   newBest: "Nuovo record!",
   sound: "Suoni",
   music: "Musica",
@@ -820,8 +820,8 @@ const it: MsStrings = {
     think: ["Mmm… conta i numeri.", "Un 1 vuol dire una mina vicina."],
     nervous: ["Attento… ce n'è una vicinissima.", "Uh, c'è mancato poco!", "In punta di piedi…"],
     happy: ["Guarda come si apre il campo!", "Gran colpo!", "Fantastico!"],
-    win: ["Ce l'hai fatta! Ora di picnic!", "Campione del prato!"],
-    lost: ["Uffa, stivali nel fango. Ancora?", "Quella mina ci ha fregati. Rivincita?"],
+    win: ["Ce l'hai fatta! Che partita!", "Campione del campo minato!"],
+    lost: ["Uffa, quella ha fatto bum. Ancora?", "Quella mina ci ha fregati. Rivincita?"],
   },
 };
 
@@ -843,7 +843,7 @@ const ko: MsStrings = {
   won: "들판 정리 완료!",
   lost: "펑!",
   wonBody: (t) => `${t} 만에 지뢰를 모두 찾았어요.`,
-  lostBody: "지뢰를 파 버렸어요. 흙을 털고 다시 해 봐요.",
+  lostBody: "지뢰를 밟았어요. 숨 한번 고르고 다시 해 봐요.",
   newBest: "신기록!",
   sound: "효과음",
   music: "음악",
@@ -912,8 +912,8 @@ const ko: MsStrings = {
     think: ["음… 숫자를 세어 봐.", "1은 근처에 지뢰가 하나 있다는 뜻이야."],
     nervous: ["조심해… 바로 옆에 있어.", "휴, 아슬아슬했어!", "살금살금…"],
     happy: ["들판이 확 열리네!", "크게 열었다! 좋아!", "멋져!"],
-    win: ["해냈다! 소풍 시간이야!", "들판의 챔피언!"],
-    lost: ["앗, 장화가 진흙투성이. 한 판 더?", "저 지뢰한테 당했네. 다시 할까?"],
+    win: ["해냈다! 최고 기록 각이야!", "지뢰밭의 챔피언!"],
+    lost: ["앗, 그건 펑 했네. 한 판 더?", "저 지뢰한테 당했네. 다시 할까?"],
   },
 };
 
@@ -935,7 +935,7 @@ const ja: MsStrings = {
   won: "野原をクリア！",
   lost: "ドカン！",
   wonBody: (t) => `${t}で地雷をぜんぶ見つけました。`,
-  lostBody: "地雷を掘り当ててしまいました。土をはらって、もう一度どうぞ。",
+  lostBody: "地雷にあたってしまいました。ひと息ついて、もう一度どうぞ。",
   newBest: "新記録！",
   sound: "サウンド",
   music: "BGM",
@@ -1004,8 +1004,8 @@ const ja: MsStrings = {
     think: ["うーん…数字を数えてみて。", "1は、近くに地雷がひとつという意味です。"],
     nervous: ["気をつけて…すぐ近くにあります。", "おっと、あぶなかった！", "そーっと、そーっと…"],
     happy: ["野原がひらけていく！", "大きく開いた！ナイス！", "すばらしい！"],
-    win: ["やったね！ピクニックの時間！", "野原のチャンピオン！"],
-    lost: ["あらら、長ぐつが泥だらけ。もう一回？", "あの地雷にやられた。リベンジする？"],
+    win: ["やったね！記録更新のチャンス！", "地雷原のチャンピオン！"],
+    lost: ["あらら、ドカンといっちゃった。もう一回？", "あの地雷にやられた。リベンジする？"],
   },
 };
 
@@ -1027,7 +1027,7 @@ const nl: MsStrings = {
   won: "Veld geruimd!",
   lost: "Boem!",
   wonBody: (t) => `Je hebt alle mijnen gevonden in ${t}.`,
-  lostBody: "Je hebt een mijn opgegraven. Klop het zand eraf en probeer het opnieuw.",
+  lostBody: "Je raakte een mijn. Even diep ademhalen en probeer het opnieuw.",
   newBest: "Nieuw record!",
   sound: "Geluid",
   music: "Muziek",
@@ -1096,8 +1096,8 @@ const nl: MsStrings = {
     think: ["Hmm… tel de getallen.", "Een 1 betekent één mijn in de buurt."],
     nervous: ["Voorzichtig… er ligt er één heel dichtbij.", "Oei, dat was op het nippertje!", "Op je tenen…"],
     happy: ["Kijk hoe het veld opengaat!", "Mooi geruimd!", "Fantastisch!"],
-    win: ["Gelukt! Tijd voor een picknick!", "Kampioen van de wei!"],
-    lost: ["Oei, modderlaarzen. Nog eens?", "Die mijn had ons te pakken. Revanche?"],
+    win: ["Gelukt! Wat een potje!", "Kampioen van het mijnenveld!"],
+    lost: ["Oei, die ging boem. Nog eens?", "Die mijn had ons te pakken. Revanche?"],
   },
 };
 
@@ -1119,7 +1119,7 @@ const sv: MsStrings = {
   won: "Fältet är röjt!",
   lost: "Pang!",
   wonBody: (t) => `Du hittade alla minor på ${t}.`,
-  lostBody: "Du grävde fram en mina. Borsta av jorden och försök igen.",
+  lostBody: "Du träffade en mina. Andas ut och försök igen.",
   newBest: "Nytt rekord!",
   sound: "Ljud",
   music: "Musik",
@@ -1188,8 +1188,8 @@ const sv: MsStrings = {
     think: ["Hmm… räkna siffrorna.", "En 1:a betyder en mina i närheten."],
     nervous: ["Försiktigt… det finns en alldeles nära.", "Oj, det var nära!", "På tå, på tå…"],
     happy: ["Kolla hur fältet öppnar sig!", "Snyggt röjt!", "Fantastiskt!"],
-    win: ["Du klarade det! Dags för picknick!", "Ängens mästare!"],
-    lost: ["Aj, leriga stövlar. En gång till?", "Den minan fick oss. Revansch?"],
+    win: ["Du klarade det! Vilken runda!", "Minfältets mästare!"],
+    lost: ["Aj, den sa pang. En gång till?", "Den minan fick oss. Revansch?"],
   },
 };
 

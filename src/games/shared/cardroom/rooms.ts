@@ -48,6 +48,9 @@ export interface RoomTheme {
   serif: string;
   font?: string;
   light?: boolean;
+  /** The end card's title font and size when it isn't `serif` (Minesweeper's pixel titles: big serif-size text won't fit). */
+  title?: string;
+  titleSize?: string;
 }
 
 /** `tune` is the table's music (`ownMusic`: the game plays its own soundtrack, e.g. Bubble Shooter's); games that need concentration have none (Shoaib, 21 Nov 2026: Chess, Checkers, Reversi,
@@ -291,9 +294,11 @@ export const ROOMS: Record<RoomId, { felt: [string, string]; tune?: TableSpec; t
     theme: { bar: ["#3a2a1e", "#271b12"], line: "#e8b04a", ink: "#f6eedf", muted: "#d6c6ad", card: ["#3a2a1e", "#271b12"], serif: '"Patrick Hand", cursive', font: "/fonts/mash.css" },
   },
   // puzzles and quizzes (Shoaib approved the "Puzzle and quiz games: own frame" canvas, 21 Nov 2026)
+  // Minesweeper "Arcade Classic" (Shoaib approved the canvas "Minesweeper makeover", 28 Nov 2026): slate cabinet, yellow keys,
+  // red digital counters; the end cards' titles in a pixel font
   minesweeper: {
-    felt: ["#b9e08a", "#5c9a3d"],
-    theme: { bar: ["#2f5d2a", "#244a20"], line: "#f2c94c", ink: "#f4f7e8", muted: "#cde1b8", card: ["#2f5d2a", "#1f4019"], serif: '"Baloo 2", system-ui, sans-serif', font: "/fonts/boardroom.css" },
+    felt: ["#1c2431", "#141a24"],
+    theme: { bar: ["#1c2431", "#161d28"], line: "#f4c430", ink: "#eef2f7", muted: "#a9b6c8", card: ["#232c3b", "#1c2431"], serif: "Rubik, system-ui, sans-serif", font: "/fonts/minesweeper.css", title: '"Press Start 2P", Rubik, monospace', titleSize: "20px" },
     tune: { key: 55, prog: [[0, "add9"], [5, "maj7"], [9, "m7"], [7, "sus"]], bpm: 100, meter: 4, comp: "guitar", pat: "arp", bass: "pluck", groove: "shaker", lead: "whistle", scale: MAJOR, seed: 701, busy: 0.45, gain: 2.0 },
   },
   sudoku: {

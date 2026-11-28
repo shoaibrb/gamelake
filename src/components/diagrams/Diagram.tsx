@@ -765,18 +765,18 @@ function Solitaire({
 
 /* ---------------- Minesweeper ---------------- */
 
-/** Minesweeper numbers on sand, as in the game (meadow.module.css). */
-const MEADOW_NUM: Record<string, string> = { "1": "#2f6fd6", "2": "#2e8b3e", "3": "#d23c2f", "4": "#7b3fb8", "5": "#b5651d", "6": "#1f8a8a", "7": "#3a3a3a", "8": "#7a7266" };
+/** Minesweeper's number colours, as in the game (arcade.module.css). */
+const MINE_NUM: Record<string, string> = { "1": "#1747b5", "2": "#17661f", "3": "#b3201e", "4": "#4a1a8f", "5": "#8a2a00", "6": "#0b6670", "7": "#111111", "8": "#444444" };
 
 function Mines({ d, alt }: { d: MinesDiagram; alt: string }) {
   const S = 34;
   const cols = Math.max(...d.rows.map((r) => r.length));
   const w = cols * S + 8;
   const h = d.rows.length * S + 8;
-  // the game's "Spring Meadow" look: grass squares in a wooden frame, dug squares sand, red pennants
+  // the game's "Arcade Classic" look: raised grey squares in a slate frame, opened squares flat, red flags
   return (
     <Svg alt={alt} viewBox={`0 0 ${w} ${h}`} maxWidth={Math.min(400, w * 1.3)}>
-      <rect width={w} height={h} rx={10} fill="#6b4a2c" />
+      <rect width={w} height={h} rx={10} fill="#1c2431" />
       {d.rows.map((row, r) =>
         row.split("").map((ch, c) => {
           const x = 4 + c * S;
@@ -787,11 +787,13 @@ function Mines({ d, alt }: { d: MinesDiagram; alt: string }) {
           return (
             <g key={`${r},${c}`}>
               {open ? (
-                <rect x={x} y={y} width={S} height={S} fill={(r + c) % 2 ? "#e6cc96" : "#efd9a8"} />
+                <rect x={x} y={y} width={S} height={S} fill="#c4cdd8" stroke="#a2aebd" strokeWidth={1} />
               ) : (
                 <g>
-                  <rect x={x} y={y} width={S} height={S} fill={(r + c) % 2 ? "#8cc95c" : "#9bd36a"} />
-                  <rect x={x} y={y} width={S} height={S * 0.16} fill="#fff" opacity={0.13} />
+                  <rect x={x} y={y} width={S} height={S} fill="#dde3ea" />
+                  <path d={`M${x} ${y + S} V${y} H${x + S}`} fill="none" stroke="#ffffff" strokeWidth={3} />
+                  <path d={`M${x + S} ${y} V${y + S} H${x}`} fill="none" stroke="#8794a6" strokeWidth={3} />
+                  <circle cx={cx} cy={cy} r={1.6} fill="#6e7c91" />
                 </g>
               )}
               {/[1-8]/.test(ch) && (
@@ -801,7 +803,7 @@ function Mines({ d, alt }: { d: MinesDiagram; alt: string }) {
                   textAnchor="middle"
                   fontSize={20}
                   fontWeight={800}
-                  fill={MEADOW_NUM[ch]}
+                  fill={MINE_NUM[ch]}
                 >
                   {ch}
                 </text>
@@ -813,13 +815,13 @@ function Mines({ d, alt }: { d: MinesDiagram; alt: string }) {
                     y1={cy - 10}
                     x2={cx - 4}
                     y2={cy + 10}
-                    stroke="#5a3a1a"
+                    stroke="#2a2f38"
                     strokeWidth={2.5}
                     strokeLinecap="round"
                   />
                   <path
                     d={`M${cx - 4} ${cy - 10} L${cx + 9} ${cy - 5} L${cx - 4} ${cy}`}
-                    fill="#e2483c"
+                    fill="#e0352b"
                   />
                 </g>
               )}

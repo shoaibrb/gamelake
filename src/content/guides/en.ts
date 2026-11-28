@@ -833,7 +833,7 @@ const en: GuideSet = {
     },
     minesweeper: {
       intro:
-        "Classic Minesweeper, rebuilt for phones: clear the meadow without digging up the mines hidden under the squares. Every board can be solved by logic alone, so you never have to guess.",
+        "Classic Minesweeper, rebuilt for phones: clear the board without digging up the mines hidden under the squares. Every board can be solved by logic alone, so you never have to guess.",
       howTo: [
         "Tap any square to dig. Your first tap is always safe and usually opens a big patch of the field.",
         "A number shows how many mines touch that square, including diagonals.",
@@ -842,7 +842,7 @@ const en: GuideSet = {
         "Pick Easy (9×9, 10 mines), Medium (14×10, 21) or Hard (18×12, 36), or play the Daily field that's the same for everyone.",
       ],
       tips: [
-        "Start from the edges of the open sand: a 1 touching only one closed square means that square is a mine.",
+        "Start from the edges of the opened area: a 1 touching only one closed square means that square is a mine.",
         "If a number already has all its mines flagged, every other square around it is safe.",
         "Look for 1-2-1 and 1-2-2-1 patterns along walls; they always resolve the same way.",
         "Stuck? Tap Teach me: Hops lights up the numbers to read and the squares they decide, and explains why, and the lucky clover saves you once per game.",

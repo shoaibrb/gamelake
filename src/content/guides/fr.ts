@@ -795,7 +795,7 @@ const fr: GuideSet = {
     },
     minesweeper: {
       intro:
-        "Le Démineur classique, refait pour les téléphones : dégagez le pré sans déterrer les mines cachées sous les cases. Chaque grille se résout par la seule logique, vous n'avez jamais à deviner.",
+        "Le Démineur classique, refait pour les téléphones : dégagez la grille sans déterrer les mines cachées sous les cases. Chaque grille se résout par la seule logique, vous n'avez jamais à deviner.",
       howTo: [
         "Touchez n'importe quelle case pour creuser. Le premier coup est toujours sans danger et ouvre souvent un grand morceau du champ.",
         "Un chiffre indique combien de mines touchent cette case, diagonales comprises.",
@@ -804,7 +804,7 @@ const fr: GuideSet = {
         "Choisissez Facile (9×9, 10 mines), Moyen (14×10, 21) ou Difficile (18×12, 36), ou jouez le champ du jour, le même pour tous.",
       ],
       tips: [
-        "Partez des bords du sable ouvert : un 1 qui ne touche qu'une case fermée veut dire que cette case est une mine.",
+        "Partez des bords de la zone ouverte : un 1 qui ne touche qu'une case fermée veut dire que cette case est une mine.",
         "Si un chiffre a déjà toutes ses mines marquées, toutes les autres cases autour de lui sont sûres.",
         "Repérez les motifs 1-2-1 et 1-2-2-1 le long des bords : ils se résolvent toujours de la même façon.",
         "Bloqué ? Touchez Apprends-moi : Hops éclaire les chiffres à lire et les cases qu'ils décident, explique pourquoi, et le trèfle porte-bonheur vous sauve une fois par partie.",

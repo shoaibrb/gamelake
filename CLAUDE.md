@@ -539,9 +539,17 @@ Shoaib approved the canvas "Puzzle and quiz games: own frame" (https://claude.ai
 (GameShell `room`, `ROOMS` in cardroom/rooms.ts, track names in cardroom/strings.ts; Sudoku, Flag Quiz, Map Quiz and Christmas Quiz have no music: Shoaib, 21 Nov 2026, no music in quizzes; all of them play upright only (`UPRIGHT`)). Minesweeper, Sudoku and Word Search
 lost their own lake frames (top row, Hops line, own end cards): GameShell now draws bar, start card and end card (`end` = an EndCard built from
 the game's endInfo / raceEnd). minesweeper.module.css stays: GameShell, Coach, ModeSeg, Online and other games still import it.
-- Minesweeper "Spring Meadow": `meadow.module.css` (two-tone grass, sand when dug, coloured numbers in Baloo 2, red pennants, iron mines,
-  daisies on some squares); the life ring is a lucky clover; every lake/pufferfish line in strings, quick start, page guides and articles
-  became meadow/mines in 12 languages. Diagram kind `mines` draws the meadow (orange spiky mines and green ticks stay: the guides name them).
+- Minesweeper "Arcade Classic" (28 Nov 2026, Shoaib picked it over two other directions on the canvas "Minesweeper makeover"; replaces
+  Spring Meadow): `arcade.module.css` (slate room, raised grey tiles with a rivet dot and bevel, flat opened squares, classic number
+  colours, red pennant flags, black spiky mines, red square on the boom). A console over the board: red LED counters (mines left |
+  time, Share Tech Mono) with Hops' face between them, no frame round him (`RoomSpec.hopInGame` drops the bar's HopChip; tapping him is
+  Teach me), then a yellow cleared bar. First tap note over a fresh board, a ring fills while a long press turns into a flag
+  (`data-hold`, `--hold-ms`), the clover save card. Board size from the room left (`fit` effect: ResizeObserver, full screen from the
+  table, page from the window); a non-square board lies on its side when that gives cells 10% bigger (`data-turned`: the grid flows
+  by column, a transpose, so neighbours stay neighbours; arrow keys follow it). End titles in Press Start 2P through the room theme's new
+  `title`/`titleSize` (`--cz-title`, `--cz-end-title-size`); fonts self-hosted in `/fonts/minesweeper.css` (OFL in LICENSES.txt). The
+  online/Challenge card has no Hops face (Shoaib). Diagram kind `mines` draws the arcade tiles (orange spiky mines and green ticks stay:
+  the guides name them). Cover and share picture still show the meadow: redraw them with the next pass.
 - Sudoku "The Puzzle Book": an open hardback (`.book` is a size container: ≥760 px a spread, keys and tools on the left page, the printed
   grid on the right; narrower one page). Givens in Fraunces, your numbers in blue Caveat ink (`/fonts/velvet.css` loaded by the game).
 - Word Search "Botanical Field Notes": paper sheet + pinned notes card (beside the sheet ≥760 px), watercolour washes (`INKS`), Marcellus.

@@ -792,7 +792,7 @@ const sv: GuideSet = {
     },
     minesweeper: {
       intro:
-        "Klassisk Minröjning, ombyggd för mobilen: röj ängen utan att gräva fram minorna som gömmer sig under rutorna. Varje bräde går att lösa med bara logik, så du behöver aldrig gissa.",
+        "Klassisk Minröjning, ombyggd för mobilen: röj brädet utan att gräva fram minorna som gömmer sig under rutorna. Varje bräde går att lösa med bara logik, så du behöver aldrig gissa.",
       howTo: [
         "Tryck på valfri ruta för att gräva. Ditt första tryck är alltid säkert och öppnar oftast en stor del av fältet.",
         "En siffra visar hur många minor som rör rutan, diagonalt inräknat.",
@@ -801,7 +801,7 @@ const sv: GuideSet = {
         "Välj Lätt (9×9, 10 minor), Medel (14×10, 21) eller Svår (18×12, 36), eller spela Dagens fält som är likadant för alla.",
       ],
       tips: [
-        "Börja vid kanterna av den öppna sanden: en 1:a som bara rör en stängd ruta betyder att den rutan är en mina.",
+        "Börja vid kanterna av det öppna området: en 1:a som bara rör en stängd ruta betyder att den rutan är en mina.",
         "Om en siffra redan har alla sina minor flaggade är alla andra rutor runt den säkra.",
         "Leta efter mönstren 1-2-1 och 1-2-2-1 längs kanterna; de löses alltid på samma sätt.",
         "Fastnat? Tryck på Lär mig: Hops tänder siffrorna du ska läsa och rutorna de avgör, förklarar varför, och fyrklövern räddar dig en gång per spel.",

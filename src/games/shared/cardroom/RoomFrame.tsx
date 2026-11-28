@@ -68,6 +68,8 @@ export type RoomSpec = {
   /** Phones play it sideways only (Okey's 15-column rack): an upright phone gets the turn-sideways card while playing, Play
    *  goes full screen on a phone and full screen locks landscape where the browser allows it (Shoaib, 23 Nov 2026). */
   landscape?: boolean;
+  /** The game puts Hops' face in its own HUD (Minesweeper's console between the counters): the bar shows none. */
+  hopInGame?: boolean;
   sides?: { id: string; sub: string; /** the card's icon: SVG shapes on a 24 × 24 stroked grid (like ICONS); people by default */ icon?: ReactNode }[];
 };
 /** `locked` = why an item can't be picked yet (a reward look: "Level 8"); the tile shows it and stays shut. */
@@ -113,6 +115,8 @@ export function roomStyle(room: RoomSpec, data: RoomData): CSSProperties {
       "--on-splash": inkOn(t.line, t.bar[1]),
       "--cz-btn-ink": inkOn(t.line, t.bar[1]),
     });
+    if (t.title) v["--cz-title"] = t.title;
+    if (t.titleSize) Object.assign(v, { "--cz-end-title-size": t.titleSize, "--cz-end-title-lh": "1.45" });
   }
   return v as CSSProperties;
 }
@@ -294,7 +298,7 @@ export function RoomFrame({
             }} aria-label={c.menu} title={c.menu} disabled={showStart}>
             <Icon d={ICONS.menu} />
           </button>
-          <HopChip className={r.hop} quiet />
+          {!room.hopInGame && <HopChip className={r.hop} quiet />}
           <div className={r.titles}>
             <span className={r.title}>{room.title}</span>
             {modeLabel && <span className={r.mode}>{modeLabel}</span>}
