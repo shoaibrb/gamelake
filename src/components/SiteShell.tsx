@@ -11,7 +11,7 @@ import {
 } from "@/lib/i18n";
 import { guideStrings } from "@/lib/guideStrings";
 import { guidesIndexPath, hasGuides } from "@/lib/guides";
-import { InstallCard, ServiceWorker } from "./Pwa";
+import { ServiceWorker } from "./Pwa";
 import { TabBar } from "./TabBar";
 import { HeaderMe } from "./HeaderMe";
 import { RematchInbox } from "./RematchInbox";
@@ -195,9 +195,6 @@ export function SiteShell({
             <span className={s.navLabel}>{t.tabs.me}</span>
           </Link>
         </nav>
-        <div data-app-hide>
-          <InstallCard t={t.install} compact />
-        </div>
       </header>
       <ServiceWorker />
       {children}
