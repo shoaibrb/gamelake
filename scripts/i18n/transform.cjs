@@ -3,7 +3,8 @@
  * language files (build.mjs). A record is a top-level const keyed by the twelve locales ({ en: …, es: … } or { en, es, … }).
  *
  * main(src, rel, names, urls, shared): every record becomes an empty holder (__glReg) and the module says where each language's
- *   file is (__glFile, native import() of /gl/<hash>.js: outside webpack, so its loader script doesn't list them). It also hands
+ *   file is (__glFile, native import() of /gl/<hash>.js: outside webpack, so its loader script doesn't list them; the address is
+ *   absolute because a script served through a proxy (Google Translate) resolves a bare path against about:blank). It also hands
  *   the project modules it imports to its language files (__glShare), so they use the page's copy instead of carrying one.
  * slice(src, rel, names, loc): only what the language's text needs, the records cut to { <loc>: … } and handed to
  *   globalThis.__glFill (src/lib/localeSlices.ts). Its project imports are bridged to the page's copies by build.mjs.
@@ -140,7 +141,7 @@ function main(src, rel, names, urls, shared) {
   const at = headEnd(sf);
   const share = shared.map(([spec], i) => `import * as __glS${i} from ${JSON.stringify(spec)};\n`).join("");
   out = out.slice(0, at) + `\nimport { __glReg as __glReg, __glFile as __glFile, __glShare as __glShare } from "@/lib/localeSlices";\n${share}` + out.slice(at);
-  const loads = LOCALES.map((l) => `  ${l}: () => import(/* webpackIgnore: true */ ${JSON.stringify(urls[l])})`).join(",\n");
+  const loads = LOCALES.map((l) => `  ${l}: () => import(/* webpackIgnore: true */ location.origin + ${JSON.stringify(urls[l])})`).join(",\n");
   const shares = shared.map(([, file], i) => `__glShare(${JSON.stringify(file)}, __glS${i});\n`).join("");
   return out + `\n${shares}__glFile(${JSON.stringify(rel)}, {\n${loads}\n});\n`;
 }

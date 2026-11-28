@@ -3945,7 +3945,8 @@ proxy (`PROXY`: Google Translate serves us as `gamelake-com.translate.goog`; tho
 first effect (server render and hydration always show the game). Embeds are served from gamelake.com, so they are never locked.
 The /api/copyseen endpoint drops proxy hosts too (old pages still report them). No source maps are published and the build
 minifies everything; heavy obfuscation (string arrays, control-flow flattening) was left out on purpose: it would break the
-speed budgets and the build-memory limit. Test: `/home/claude/tests/lock/lock.py <page>` (out/ on 8791; copy, copy-embed,
+speed budgets and the build-memory limit. Pages read through Google Translate (gamelake-com.translate.goog) used to crash ("Application error"): the proxy serves our scripts so a bare import("/gl/…") resolves against about:blank. transform.cjs now loads language files from `location.origin + "/gl/…"` (fixed 28 Nov 2026).
+Test: `/home/claude/tests/lock/lock.py <page>` (out/ on 8791; copy, copy-embed,
 translate, ours, local on phone + desktop).
 Embeds wear the site's logo (28 Nov 2026, Shoaib: "embeds still show old logos"): the embed bar and its end-card line use
 `LogoMark` + lowercase "gamelake" like the header (not the round-cropped `HopsBadge`), and the blocked-embed page and the
