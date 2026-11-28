@@ -80,7 +80,7 @@ export function permFor(path: string): Perm | null {
   if (path === "health" || path.startsWith("health/")) return "health";
   if (path === "moderation" || path.startsWith("moderation/")) return "moderation";
   if (path === "mail" || path.startsWith("mail/")) return "mail";
-  if (path === "home" || path === "featured") return "home";
+  if (path === "wall" || path === "featured") return "home";
   if (path === "support" || path.startsWith("support/")) return "support";
   if (path === "notices" || path.startsWith("notices/")) return "notices";
   // Search indexing (the index plan) and guide authors

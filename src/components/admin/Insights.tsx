@@ -31,7 +31,7 @@ export type InsightsData = {
   sources: { source: string; n: number }[];
   countries: { country: string; n: number }[];
   devices: { game: string; device: string; started: N; quit: N }[];
-  filtered: { idle: N; dc: N; staff: N; bots: N };
+  filtered: { idle: N; dc: N; agents?: N; staff: N; bots: N };
   lengths: { a: N; b: N; c: N; d: N; e: N };
   acts: { kind: string; n: number }[];
   shareTop: { game: string; n: number }[];
@@ -117,17 +117,21 @@ function Filtered({ f, range }: { f: InsightsData["filtered"]; range: number }) 
         <i>·</i>
         <span>{fmt(f.dc)} data-centre visits</span>
         <i>·</i>
+        <span>{fmt(f.agents)} AI agent visits</span>
+        <i>·</i>
         <span>{fmt(f.staff)} page loads from you, staff and tests</span>
         <button type="button" className={s.link} style={{ marginLeft: "auto" }} aria-expanded={how} onClick={() => setHow(!how)}>
           How we count
         </button>
       </div>
-      <div className={s.filteredPhone}>Real people only · {fmt(bots + n0(f.dc) + n0(f.staff))} bot, data-centre and test hits left out</div>
+      <div className={s.filteredPhone}>Real people only · {fmt(bots + n0(f.dc) + n0(f.agents) + n0(f.staff))} bot, agent, data-centre and test hits left out</div>
       {how && (
         <p className={s.how}>
           A visit counts once someone taps, types, scrolls or moves the mouse on a page. Crawlers that say what they are, visits that
           never show a sign of a person, visits from cloud servers (not home, office or mobile networks) and browsers marked as
-          staff or test are left out. A player is an account, else one browser (the gl_v cookie, where allowed), else one visit.
+          staff or test are left out. So are AI agents (a browser an AI runs for someone, like ChatGPT&apos;s agent mode): those that
+          say what they are, and one browser opening the same page 6+ times within half an hour, each time under 10 seconds and
+          never finishing a round. People who tap a ChatGPT link play in their own browser and count as usual. A player is an account, else one browser (the gl_v cookie, where allowed), else one visit.
         </p>
       )}
     </div>

@@ -2701,3 +2701,29 @@ button.tr:hover {
   cursor: pointer;
   width: auto;
 }
+/* Admin › Home spotlight: tabs Game wall | Category pages */
+.homePanel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.homeTabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid #26364d;
+}
+.homeTabs > button {
+  height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: #a6b5c8;
+  font: 600 14px var(--font-sans, Figtree, sans-serif);
+  cursor: pointer;
+}
+.homeTabs > button[aria-selected="true"] {
+  border-bottom-color: #c8f53b;
+  color: #eef3fa;
+  font-weight: 700;
+}

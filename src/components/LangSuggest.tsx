@@ -44,6 +44,7 @@ const busy = () => !!document.querySelector('[role="dialog"], [data-coach]') || 
 export function LangSuggest({ locale }: { locale: Locale }) {
   const [offer, setOffer] = useState<{ loc: Locale; href: string } | null>(null);
   const started = useRef(false);
+  const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -83,6 +84,43 @@ export function LangSuggest({ locale }: { locale: Locale }) {
     };
   }, [locale]);
 
+  // never over the game's own buttons (29 Nov 2026: on phones it sat on Escape Room's Play buttons): when it would cover
+  // one, it moves to the top of the screen; it looks again as the page scrolls
+  useEffect(() => {
+    if (!offer) return;
+    let raf = 0;
+    const place = () => {
+      raf = 0;
+      const card = ref.current;
+      if (!card) return;
+      const hits = (top: boolean) => {
+        const h = card.offsetHeight;
+        const y0 = top ? 8 : card.getBoundingClientRect().bottom - h;
+        const y1 = y0 + h;
+        let n = 0;
+        for (const b of document.querySelectorAll("[data-player] button, [data-player] a, [data-gl-play]")) {
+          const r = b.getBoundingClientRect();
+          if (r.width && r.bottom > y0 && r.top < y1) n++;
+        }
+        return n;
+      };
+      card.removeAttribute("data-at");
+      const below = hits(false);
+      if (below && hits(true) < below) card.setAttribute("data-at", "top");
+    };
+    const ask = () => {
+      if (!raf) raf = requestAnimationFrame(place);
+    };
+    place();
+    window.addEventListener("scroll", ask, { passive: true });
+    window.addEventListener("resize", ask);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", ask);
+      window.removeEventListener("resize", ask);
+    };
+  }, [offer]);
+
   if (!offer) return null;
   const t = LANG_SUGGEST[offer.loc];
   const stay = () => {
@@ -94,7 +132,7 @@ export function LangSuggest({ locale }: { locale: Locale }) {
     setOffer(null);
   };
   return (
-    <aside className={s.card} lang={offer.loc} aria-label={t.title} data-app-hide="">
+    <aside ref={ref} className={s.card} lang={offer.loc} aria-label={t.title} data-app-hide="">
       <div className={s.top}>
         <svg className={s.globe} width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
           <circle cx="12" cy="12" r="9" />

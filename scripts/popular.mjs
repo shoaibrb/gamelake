@@ -40,3 +40,19 @@ try {
 } catch (e) {
   console.log(`featured: kept the saved picks (${e.message})`);
 }
+
+// The home wall's pins from Admin › Home spotlight › Game wall (src/lib/homeWall.ts), baked in so the built page already shows
+// them; the page checks /api/config again for pins made after this build. The API sends only clean settings.
+try {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 8000);
+  const res = await fetch(confUrl, { signal: ctrl.signal });
+  clearTimeout(timer);
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const w = (await res.json()).wall;
+  if (!w || typeof w.rules !== "object" || Array.isArray(w.rules)) throw new Error("no wall pins");
+  writeFileSync(new URL("../src/data/wall.json", import.meta.url), JSON.stringify({ v: 1, rules: w.rules }) + "\n");
+  console.log(`wall: pins for ${Object.keys(w.rules).length} languages`);
+} catch (e) {
+  console.log(`wall: kept the saved pins (${e.message})`);
+}

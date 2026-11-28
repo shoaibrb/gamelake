@@ -9,6 +9,8 @@
  * /previews/; without one it slowly zooms. Filters live in the address (?players=solo,duo&online=1&cat=io,arcade).
  */
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { buildWall, wallRule as wallRule_, type WallRule } from "@/lib/homeWall";
+import { useWallConfig } from "@/lib/siteConfig";
 import type { Category } from "@/lib/gameCovers";
 import type { Locale } from "@/lib/i18n";
 import { wallStrings } from "@/lib/wallStrings";
@@ -48,6 +50,8 @@ export type WallKind = { kind: Category; name: string; count: number; href: stri
 export type WallOccasion = { id: string; label: string; order: string[] };
 type Players = "solo" | "duo" | "group";
 type F = { solo: boolean; duo: boolean; group: boolean; online: boolean; local: boolean; cats: Category[]; genre: string | null; occ: string | null };
+/** covers on the wall (the rest of the games are in the rows below it) */
+const WALL_SIZE = 60;
 const EMPTY: F = { solo: false, duo: false, group: false, online: false, local: false, cats: [], genre: null, occ: null };
 
 function readUrl(kinds: WallKind[], genres: Record<string, string>, occs: WallOccasion[]): F {
@@ -227,7 +231,9 @@ function Tile({ g, locale, big, shine, delay }: { g: WallGame; locale: Locale; b
 export function HomeWall({
   locale,
   games,
-  wall,
+  wallIds,
+  wallRule,
+  wallDay,
   newIds,
   sections,
   kinds,
@@ -238,8 +244,10 @@ export function HomeWall({
 }: {
   locale: Locale;
   games: WallGame[];
-  /** the wall's games in order; `big` ones take 2 × 2 */
-  wall: { id: string; big?: boolean; shine?: boolean }[];
+  /** the automatic order (most played first), the build's pins for this language and the build's day (src/lib/homeWall.ts) */
+  wallIds: string[];
+  wallRule: WallRule | null;
+  wallDay: string;
   newIds: string[];
   /** one row per kind of game, in the order to show them */
   sections: { kind: Category; ids: string[] }[];
@@ -280,6 +288,15 @@ export function HomeWall({
     });
   }, [games, live]);
   const byId = useMemo(() => new Map(all.map((g) => [g.id, g])), [all]);
+  // the wall: the build's pins first (the page as built), then the admin's latest pins for today once /api/config answers
+  const pins = useWallConfig();
+  const [today, setToday] = useState(wallDay);
+  useEffect(() => setToday(new Date().toISOString().slice(0, 10)), []);
+  const wall = useMemo(() => {
+    const rule = pins ? wallRule_(pins, locale) : wallRule;
+    const fresh = new Set(games.filter((g) => g.fresh).map((g) => g.id));
+    return buildWall(wallIds, rule, pins ? today : wallDay, (id) => fresh.has(id), WALL_SIZE);
+  }, [pins, today, wallIds, wallRule, wallDay, locale, games]);
   const kindOf = useMemo(() => new Map(kinds.map((k) => [k.kind, k])), [kinds]);
 
   useEffect(() => {

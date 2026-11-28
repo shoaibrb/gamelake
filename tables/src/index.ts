@@ -36,7 +36,7 @@ import type { Locale } from "../../src/lib/i18n";
 import { indexNow } from "../../server/indexnow";
 import { indexWatch, kickRebuild } from "../../server/indexWatch";
 import { cleanPages } from "../../server/pagesClean";
-import { refreshHomeAuto } from "../../server/insights";
+import { markAgents } from "../../server/insights";
 import { ageMention } from "../../server/ageMention";
 import { addAction, AUTO_FILTER, AUTO_NETWORK, AUTO_REPORTS, bannedNetwork, CHAT_MIN_GAMES, cleanChat, ensureChat, FOREVER_S, muteOf, noteNetwork, REPORT_REASONS } from "../../server/chat";
 import { checkChat } from "../../server/chatFilter";
@@ -1836,6 +1836,8 @@ export default {
             .bind(JSON.stringify({ at, sent, gone, failed, subscribers }), at)
             .run();
         });
+        // AI agents that reopen a page in a loop leave the stats (server/insights.ts)
+        await job("agents", () => markAgents(db));
         // new pages after a release → IndexNow (server/indexnow.ts); records `indexnow_last` itself
         await job("indexnow", () => indexNow(db));
         // chat: lines after 30 days, reports and moderation steps after a year (server/chat.ts)
@@ -1843,8 +1845,6 @@ export default {
         await job("social", () => cleanSocial(db));
         // Admin › Inbox: trash and spam older than 30 days
         await job("mail", () => cleanMail(db));
-        // the home page's automatic spotlight (last 7 days per game), at most every 6 hours
-        await job("home", () => refreshHomeAuto(db));
         // old Pages deployments (each keeps a live address with its old code): keep the newest 20, delete the rest
         await job("pages", () => cleanPages(db, env.PAGES_TOKEN, env.CF_ACCOUNT_ID));
         // the index plan (server/indexWatch.ts): once a day, is the next held step due? email the owner if so

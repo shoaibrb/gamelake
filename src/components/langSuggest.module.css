@@ -77,6 +77,10 @@
     bottom: calc(76px + env(safe-area-inset-bottom));
   }
 }
+.card[data-at="top"] {
+  bottom: auto;
+  top: calc(8px + env(safe-area-inset-top));
+}
 @keyframes rise {
   from {
     opacity: 0;

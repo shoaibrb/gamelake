@@ -18,6 +18,8 @@ import { TABLE_GAMES } from "@/games/shared/tableProtocol";
 import { OCCASIONS } from "@/lib/occasions";
 import { variantById, variantCoverUrl, variantHref } from "@/lib/variants";
 import { TWO_PLUS } from "@/lib/homeSpotlight";
+import { wallRule as wallRuleOf, type WallSetting } from "@/lib/homeWall";
+import wallPins from "@/data/wall.json";
 import { byPopularity, playsOf, popularIds } from "@/lib/popular";
 import { newGameIds } from "@/lib/newGames";
 import previews from "@/data/previews.json";
@@ -29,9 +31,6 @@ import s from "./site.module.css";
 /** the kinds of game in the order their rows show when there is no play data (io and idle first: few games, easily missed) */
 const KIND_ORDER: Category[] = ["io", "arcade", "idle", "puzzle", "cards", "word", "board", "couples"];
 const CLIPS = new Set<string>((previews as { ids: string[] }).ids);
-const WALL_SIZE = 60;
-/** where the wall's 2 × 2 covers sit (they move the rest along: grid-auto-flow dense fills the gaps) */
-const BIG_AT = new Set([0, 7, 16, 27]);
 
 export function HomeView({ locale }: { locale: Locale }) {
   const t = getDictionary(locale);
@@ -88,14 +87,10 @@ export function HomeView({ locale }: { locale: Locale }) {
   }
   const main = list.filter((g) => !g.only && !g.season);
   const ranked = byPopularity(main);
-  // the wall: this week's most played games
-  const order = ranked;
-  let shines = 0;
-  const wall = order.slice(0, WALL_SIZE).map((g, i) => {
-    const big = BIG_AT.has(i);
-    const shine = big || (!!g.fresh && i < 30 && shines < 3 && ++shines > 0);
-    return { id: g.id, ...(big ? { big: true } : {}), ...(shine ? { shine: true } : {}) };
-  });
+  // the wall: this week's most played games, with the admin's pins (Admin › Home spotlight › Game wall, src/lib/homeWall.ts)
+  const wallIds = ranked.map((g) => g.id);
+  const wallRule = wallRuleOf(wallPins as WallSetting, locale);
+  const wallDay = new Date(now).toISOString().slice(0, 10);
   const byKind = (c: Category) => main.filter((g) => g.kind === c);
   // a row: the most played first, then up to two new games, then the rest by plays
   const rowIds = (c: Category) => {
@@ -129,7 +124,9 @@ export function HomeView({ locale }: { locale: Locale }) {
         <HomeWall
           locale={locale}
           games={list}
-          wall={wall}
+          wallIds={wallIds}
+          wallRule={wallRule}
+          wallDay={wallDay}
           newIds={newGameIds(now).filter((id) => seen.has(id))}
           sections={sorted.map((c) => ({ kind: c, ids: rowIds(c) }))}
           kinds={kinds}

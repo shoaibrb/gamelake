@@ -793,7 +793,8 @@ Nederlands?" (in the offered language) + "Stay in English" (in the page's). The 
 address keeps ?table= and #. Rules: never once the person has tapped or typed in the game or pressed Play on the How to play card
 (it waits for the next visit), never while a `[role="dialog"]`, the How to play card or full screen is up (gives up after 20 s), never
 in the app or embeds; "Stay in …" sets `gl-lang-stay` and it never comes back. Strings `src/lib/langSuggestStrings.ts`. No redirect:
-search engines see every language page as it is. Test `/home/claude/tests/toepen/lang.py` (serve out/ on 8791).
+search engines see every language page as it is. The card never covers the game's buttons: if it would at the bottom it
+moves to the top of the screen (`data-at="top"`, checked again on scroll; 29 Nov 2026). Test `/home/claude/tests/toepen/lang.py` (serve out/ on 8791).
 Invite links follow the friend's language (22 Nov 2026): `/t/<code>` sends a visitor to the game page in their browser's language
 (Accept-Language, `visitorLocale` in functions/t/[code].ts) when the site has it; `byLocale` games keep the table's. A table plays the
 same from any language's page. A friend opening an invite after the table started gets `tableStarted` (error "started"), not "full".
@@ -3273,8 +3274,13 @@ icons `home/KindIcon.tsx` (contrast checked). Covers: flame on this week's top 8
 (min–max) and plays (`/api/popular` now returns `plays` = game starts over a year; scripts/popular.mjs bakes them, HomeWall
 refreshes on idle). Clips: `public/previews/<id>.mp4` (360², 4 s, crf 30, listed in `src/data/previews.json`) play after 250 ms
 of hover, or on phones for the cover nearest the screen's middle once scrolling stops (never on save-data/2G/3G or reduced
-motion). Admin › Home spotlight's pins no longer reach the home page (planned: a "Game wall" tab, mockup
-https://claude.ai/artifact/SrQDwz3c2hzNpk9rcE7VWZ). The header's install button went; "Have a code?" sits in the header
+motion). Admin › Home spotlight is two tabs (29 Nov 2026, Shoaib approved the mockup https://claude.ai/artifact/SrQDwz3c2hzNpk9rcE7VWZ):
+Game wall (`admin/Wall.tsx`: the first 21 spots, pin a game, Big/Small, From/Until dates, move a spot earlier/later, per language
+with "Every language" for the rest, Automatic vs My picks + automatic; D1 `settings` key `wall`, API `admin/wall` (perm `home`),
+`src/lib/homeWall.ts` = `cleanWall` + `buildWall`, shared by the API, the build and the page) and Category pages (the featured
+picks). /api/config sends `wall`; scripts/popular.mjs bakes it into `src/data/wall.json`; HomeWall applies the live pins for today
+once the config answers. The old big-game spotlight (`home`, `home_auto`, `pickSpot`, the cron's `refreshHomeAuto`) was deleted.
+The header's install button went; "Have a code?" sits in the header
 (`HeaderCode`, pop-up loaded on press). Footer (approved canvas https://claude.ai/artifact/AsDA1oNRu3UTjj5nGXEKRr): logo + tagline
 + Instagram/Pinterest @gamelake_, the kinds as tiles (`FOOTER_KINDS`; past 8 they split into two even rows via `--n`), columns Ways
 to play / This season / GameLake (`src/lib/footerWords.ts`), © and the language menu (flag + code, two columns of 8, opens upward).
@@ -3599,7 +3605,12 @@ Since 17 Nov 2026 the admin's Overview, Games and Players and returns read first
 POST `/api/visit` → `server/insights.ts` (tables `visits`, `rounds`, `visit_acts`, `filtered`; 400-day cleanup).
 A visit = a tab session (`gl-sid` in sessionStorage). Nothing is sent until a real input (tap, key, scroll, mouse);
 staff/test browsers (`isIgnored`) send only a staff flag; data-centre networks are flagged by `cf.asOrganization`
-(`DC_ORG`; never Cloudflare, Akamai, Fastly or Google LLC: iCloud Private Relay and similar carry real people through those); bot user agents are counted in `filtered`. Only `human = 1 AND dc = 0 AND staff = 0` visits count. A
+(`DC_ORG`; never Cloudflare, Akamai, Fastly or Google LLC: iCloud Private Relay and similar carry real people through those); bot user agents are counted in `filtered`. Only `human = 1 AND dc = 0 AND staff = 0` visits count.
+AI agents (29 Nov 2026: an AI assistant's agent mode reopened Escape Room 20 times in 20 minutes and each counted as a quit) get
+`dc = 2`: at once when the request says what it is (`isAgent`: a Web Bot Auth `Signature-Agent` header or Cloudflare's
+`cf.verifiedBotCategory`), and by the tables cron's `markAgents` (every 15 min over the last 2 h; the first run went back 45 days,
+settings `agents_marked`) when one browser opens the same page 6+ times within 30 min, each under 10 s, none finishing or staying
+longer. People who tap a link in an AI chat use their own browser and count as usual. Admin › Overview's filtered line counts them. A
 person is the account (`uid`), else the random browser id in the first-party cookie `gl_v` (set by the server on
 `/api/visit`, path /api/ only, HttpOnly, 13 months rolling; only when the page sends `c: 1` = no opt-in needed or "yes",
 never with GPC; `c: 0` deletes it; Shoaib chose a cookie over page storage on 17 Nov because Safari cuts page-written
@@ -4022,6 +4033,8 @@ o_cctv* re-rendered (the office pano still shows the old feeds, too small to mat
 g_frame, g_p4/g_p5) are trimmed in cases.ts and by build.py. Backups of the edited PC files: `*.bak25nov`.
 `/home/claude/tools/er/casecheck.mts <repo> [case]` plays every case through the engine as the page lets people tap (reachable
 spots, seats, hatch, combos, clue layers, wrong codes answered); `/home/claude/tests/er/notyet.py pc|ph` checks the message.
+Play solo is the case file's main (gold) button and Play online the second (29 Nov 2026: most visitors arrive alone from search
+and AI chats); the progress stage starts with `s` for solo rounds (`sc1:3:flag`).
 Case files card (18 Nov 2026, Shoaib picked A of three on the canvas https://claude.ai/artifact/G9JyTuL8ychESnPfKZVfrK): ONE case open
 (`picked`, opening on the first case this browser hasn't solved) with a shelf of cover tiles under it (`.shelf`/`.tile`, ✓ and stars
 for solved ones, scrolls sideways), so more cases never make the page taller; phones drop the steps list and show a 16:9 picture.

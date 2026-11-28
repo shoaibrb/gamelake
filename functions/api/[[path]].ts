@@ -28,10 +28,10 @@ import { mailRoutes } from "../../server/mail";
 import { NOTICE_SCHEMA, liveNotices, noticeRoutes } from "../../server/notices";
 import { cleanAds, parseAds, publicAds, type AdSettings } from "../../src/lib/adSettings";
 import { FLOOR, advertiseOn, advertiseStats, publicStats, setAdvertise } from "../../server/advertise";
-import { cleanHome, parseHome } from "../../src/lib/homeSettings";
+import { anyGame } from "../../src/lib/homeSettings";
+import { cleanWall, parseWall, type WallSetting } from "../../src/lib/homeWall";
 import { cleanFeatured, parseFeatured } from "../../src/lib/featuredSettings";
 import type { FeaturedSetting } from "../../src/lib/featured";
-import type { HomeAuto, HomeSetting } from "../../src/lib/homeSpotlight";
 import { indexingRoutes, releasedForBuild } from "../../server/indexWatch";
 import { authorRoutes, photoKey, readAuthors } from "../../server/authors";
 import { isAuthorId } from "../../src/lib/authorsData";
@@ -1181,15 +1181,15 @@ async function handle(ctx: EventContext<Env, string, unknown>, db: D1Database, u
     if (path === "config" && method === "GET") {
       // every page asks for this, so the answer is kept 30 s per data centre (an admin change shows within about a minute)
       const conf = await edgeCached(ctx, `config/${utcDay()}`, 30, async () => {
-        const [ads, sp, health, adv, home, featured, support, notices] = await Promise.all([readAds(db), readSponsors(db), readSwitches(db), advertiseOn(db), readHome(db), readFeatured(db), readSupport(db), liveNotices(db)]);
+        const [ads, sp, health, adv, wall, featured, support, notices] = await Promise.all([readAds(db), readSponsors(db), readSwitches(db), advertiseOn(db), readWall(db), readFeatured(db), readSupport(db), liveNotices(db)]);
         const sponsors = publicSponsors(sp, utcDay());
         // games switched off for repairs and detailed logging (server/health.ts); adv = the Advertise page is switched on
         // ads = guide ads (null while off) and cmp = Google's consent banner (src/lib/adSettings.ts)
         const pub = publicAds(ads);
-        // home = the home page's spotlight: Admin › Home spotlight rules + the automatic pick (src/lib/homeSpotlight.ts)
+        // wall = the home page's wall of covers: Admin › Home spotlight › Game wall pins (src/lib/homeWall.ts)
         // featured = each category page's picked game and its label (src/lib/featured.ts); none = the most played
         // sup = the supporter program's pieces that show (src/lib/supportSettings.ts), null while it is switched off
-        return { ads: pub.ads, cmp: pub.cmp, sponsors, off: health.off, debug: health.debug, tags: health.tags, adv, home, featured, sup: publicSupport(support), notices };
+        return { ads: pub.ads, cmp: pub.cmp, sponsors, off: health.off, debug: health.debug, tags: health.tags, adv, wall, featured, sup: publicSupport(support), notices };
       });
       return json(conf, 200, { "cache-control": "public, max-age=60" });
     }
@@ -1601,18 +1601,10 @@ async function migrateEmbedSites(db: D1Database) {
   }
 }
 
-/** Admin › Home spotlight's rules and the cron's automatic pick, as /api/config sends them. */
-async function readHome(db: D1Database): Promise<{ set: HomeSetting; auto: HomeAuto | null }> {
-  const rows = (await db.prepare("SELECT key, value FROM settings WHERE key IN ('home', 'home_auto')").all<{ key: string; value: string }>()).results ?? [];
-  const val = (k: string) => rows.find((r) => r.key === k)?.value;
-  let auto: HomeAuto | null = null;
-  try {
-    const a = JSON.parse(val("home_auto") ?? "null") as HomeAuto | null;
-    if (a && Array.isArray(a.games)) auto = a;
-  } catch {
-    /* not computed yet */
-  }
-  return { set: parseHome(val("home")), auto };
+/** Admin › Home spotlight › Game wall: pinned games and sizes on the home page's wall (src/lib/homeWall.ts). */
+async function readWall(db: D1Database): Promise<WallSetting> {
+  const row = await db.prepare("SELECT value FROM settings WHERE key = 'wall'").first<{ value: string }>();
+  return parseWall(row?.value, anyGame);
 }
 
 /** Admin › Home spotlight › Category pages: the featured game of each category page. */
@@ -2137,16 +2129,16 @@ async function admin(db: D1Database, path: string, method: string, url: URL, req
     return json({ ok: true, host });
   }
 
-  // ---- home spotlight (src/lib/homeSpotlight.ts) ----
-  if (path === "home" && method === "GET") return json(await readHome(db));
-  if (path === "home" && method === "PUT") {
-    const home = cleanHome(await req.json().catch(() => null));
-    if (typeof home === "string") return fail(400, home);
+  // ---- the home page's game wall (src/lib/homeWall.ts) ----
+  if (path === "wall" && method === "GET") return json({ wall: await readWall(db) });
+  if (path === "wall" && method === "PUT") {
+    const wall = cleanWall(await req.json().catch(() => null), anyGame);
+    if (typeof wall === "string") return fail(400, wall);
     await db
-      .prepare("INSERT INTO settings (key, value, updated_at) VALUES ('home', ?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at")
-      .bind(JSON.stringify(home), now())
+      .prepare("INSERT INTO settings (key, value, updated_at) VALUES ('wall', ?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at")
+      .bind(JSON.stringify(wall), now())
       .run();
-    return json(await readHome(db));
+    return json({ wall: await readWall(db) });
   }
 
   // ---- category pages' featured games (src/lib/featured.ts) ----

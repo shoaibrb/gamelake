@@ -4,7 +4,8 @@
  * visits      one row per tab session: who (anonymous browser id `vid` where allowed, account id `uid`),
  *             day, active seconds, pages, country, device, source, and the flags that keep it out of the
  *             numbers: human = 0 (nobody ever touched the page), dc = 1 (a data-centre network, not a home
- *             or phone connection), staff = 1 (owner, staff, test browsers).
+ *             or phone connection), dc = 2 (an AI agent's browser: see `isAgent` and `markAgents`), staff = 1 (owner,
+ *             staff, test browsers). Everything counted reads `dc = 0`.
  * rounds      one row per game round in a visit: opened (came from opening the page), started, result
  *             (finish / quit / '' = left mid-game without the page saying so), play again, active seconds.
  * visit_acts  shares, invites, joins, quick matches, rematches.
@@ -82,6 +83,61 @@ export function isDataCentre(req: Request): boolean {
   return !!cf?.asOrganization && DC_ORG.test(cf.asOrganization);
 }
 
+/**
+ * An AI agent's browser that says what it is (29 Nov 2026: an AI assistant's agent opened Escape Room 20 times in 20 minutes and
+ * counted as 20 quits). Agent browsers sign their requests (Web Bot Auth: a `Signature-Agent` header naming the agent's
+ * site), and Cloudflare names verified bots and agents in `cf.verifiedBotCategory`. A person who taps a link in an AI chat
+ * uses their own browser and sends neither.
+ */
+export function isAgent(req: Request): boolean {
+  if (req.headers.get("signature-agent")) return true;
+  const cf = (req as Request & { cf?: { verifiedBotCategory?: string } }).cf;
+  return !!cf?.verifiedBotCategory;
+}
+
+/**
+ * Agents that don't say what they are, found by what they do: one browser (`vid`) opening the same page at least
+ * `AGENT_OPENS` times within `AGENT_WINDOW_S` of each visit, at least that many under `AGENT_ACTIVE_S` active
+ * seconds, and none in that half hour either staying longer or finishing a round. People who play finish rounds or stay; this only matches a loop of reopen
+ * and leave. Those visits get dc = 2 and drop out of every count. Runs from the tables cron over the last two hours;
+ * the first run goes back 45 days (settings `agents_marked`).
+ */
+const AGENT_OPENS = 6;
+const AGENT_WINDOW_S = 1800;
+const AGENT_ACTIVE_S = 10;
+const AGENT_WHERE = `v.dc = 0 AND v.staff = 0 AND v.vid IS NOT NULL AND v.landing <> '' AND v.active_s < ${AGENT_ACTIVE_S}
+  AND (SELECT COUNT(*) FROM visits w WHERE w.vid = v.vid AND w.landing = v.landing AND w.staff = 0
+       AND w.started_at BETWEEN v.started_at - ${AGENT_WINDOW_S} AND v.started_at + ${AGENT_WINDOW_S} AND w.active_s < ${AGENT_ACTIVE_S}) >= ${AGENT_OPENS}
+  AND NOT EXISTS (SELECT 1 FROM visits w LEFT JOIN rounds r ON r.sid = w.sid WHERE w.vid = v.vid AND w.landing = v.landing
+       AND w.started_at BETWEEN v.started_at - ${AGENT_WINDOW_S} AND v.started_at + ${AGENT_WINDOW_S} AND (r.result = 'finish' OR w.active_s >= ${AGENT_ACTIVE_S}))`;
+
+export async function markAgents(db: D1Database): Promise<{ marked: number }> {
+  const done = await db.prepare("SELECT value FROM settings WHERE key = 'agents_marked'").first<{ value: string }>();
+  const t = now();
+  let marked = 0;
+  if (!done) {
+    // first run: day by day, so each statement stays small
+    for (let d = 45; d >= 0; d--) {
+      const day = dayOf(t - d * 86400);
+      const r = await db.prepare(`UPDATE visits SET dc = 2 WHERE sid IN (SELECT v.sid FROM visits v WHERE v.day = ? AND ${AGENT_WHERE})`).bind(day).run();
+      marked += r.meta.changes ?? 0;
+    }
+  } else {
+    // the window reaches 30 minutes past a visit, so look back far enough for the last loop to be complete
+    const r = await db
+      .prepare(`UPDATE visits SET dc = 2 WHERE sid IN (SELECT v.sid FROM visits v WHERE v.day >= ? AND v.started_at >= ? AND ${AGENT_WHERE})`)
+      .bind(dayOf(t - 7200), t - 7200)
+      .run();
+    marked = r.meta.changes ?? 0;
+  }
+  const prev = done ? (JSON.parse(done.value) as { total?: number }).total ?? 0 : 0;
+  await db
+    .prepare("INSERT INTO settings (key, value, updated_at) VALUES ('agents_marked', ?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at")
+    .bind(JSON.stringify({ at: t, last: marked, total: prev + marked }), t)
+    .run();
+  return { marked };
+}
+
 export async function countFiltered(db: D1Database, kind: string) {
   await db
     .prepare("INSERT INTO filtered (day, kind, n) VALUES (?, ?, 1) ON CONFLICT(day, kind) DO UPDATE SET n = n + 1")
@@ -141,7 +197,7 @@ export async function recordVisit(db: D1Database, req: Request, country: string,
   const human = b.h ? 1 : 0;
   const tzn = Number(b.tz);
   const tz = Number.isInteger(tzn) && tzn >= -720 && tzn <= 840 && tzn % 15 === 0 ? tzn : null;
-  const dc = isDataCentre(req) ? 1 : 0;
+  const dc = isAgent(req) ? 2 : isDataCentre(req) ? 1 : 0;
   const stmts: D1PreparedStatement[] = [
     db
       .prepare(
@@ -265,9 +321,10 @@ export async function insights(db: D1Database, range: number) {
        FROM rounds r JOIN visits v ON v.sid = r.sid WHERE ${REAL} AND r.day >= ? GROUP BY r.game, v.device`,
       since,
     ),
-    first<{ idle: number; dc: number; staff: number; bots: number }>(
+    first<{ idle: number; dc: number; agents: number; staff: number; bots: number }>(
       `SELECT (SELECT COUNT(*) FROM visits WHERE day >= ?1 AND human = 0 AND staff = 0 AND dc = 0) AS idle,
               (SELECT COUNT(*) FROM visits WHERE day >= ?1 AND dc = 1 AND staff = 0) AS dc,
+              (SELECT COUNT(*) FROM visits WHERE day >= ?1 AND dc = 2 AND staff = 0) AS agents,
               (SELECT COUNT(*) FROM visits WHERE day >= ?1 AND staff = 1) AS staff,
               (SELECT COALESCE(SUM(n), 0) FROM filtered WHERE day >= ?1 AND kind = 'bot') AS bots`,
       since,
@@ -936,35 +993,5 @@ export async function sourceList(db: D1Database, range: number) {
     total: total[0]?.n ?? 0,
     rows: rows.map((r) => ({ ...r, players: pl.get(r.source)?.n ?? 0, rounds: pl.get(r.source)?.rounds ?? 0, prev: pv.get(r.source) ?? 0, landings: lands.get(r.source) ?? [] })),
   };
-}
-
-/**
- * Home spotlight's automatic pick (src/lib/homeSpotlight.ts): per game over the last 7 days, real people only, rounds started,
- * the share finished and the average round. Run by the tables cron at most every 6 hours (`refreshHomeAuto`), never per request.
- */
-export async function homeAuto(db: D1Database): Promise<{ at: number; games: { id: string; n: number; fin: number; sec: number }[] }> {
-  const since = dayOf(now() - 6 * 86400);
-  const rows =
-    (
-      await db
-        .prepare(
-          `SELECT r.game AS id, SUM(r.started) AS n, SUM(r.result = 'finish') AS f, AVG(CASE WHEN r.started = 1 THEN r.active_s END) AS sec
-           FROM rounds r JOIN visits v ON v.sid = r.sid WHERE ${REAL} AND r.day >= ? GROUP BY r.game HAVING n > 0 ORDER BY n DESC LIMIT 60`,
-        )
-        .bind(since)
-        .all<{ id: string; n: number; f: number; sec: number | null }>()
-    ).results ?? [];
-  return { at: now(), games: rows.map((r) => ({ id: r.id, n: r.n, fin: Math.round((r.f / r.n) * 100), sec: Math.round(r.sec ?? 0) })) };
-}
-
-/** Recompute `home_auto` when it is older than 6 hours (called every 15 minutes by the tables cron). */
-export async function refreshHomeAuto(db: D1Database) {
-  const row = await db.prepare("SELECT updated_at FROM settings WHERE key = 'home_auto'").first<{ updated_at: number }>();
-  if (row && now() - row.updated_at < 6 * 3600) return;
-  const auto = await homeAuto(db);
-  await db
-    .prepare("INSERT INTO settings (key, value, updated_at) VALUES ('home_auto', ?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at")
-    .bind(JSON.stringify(auto), auto.at)
-    .run();
 }
 

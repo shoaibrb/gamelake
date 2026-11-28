@@ -215,8 +215,8 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
     if (first) setPicked(first.id);
   }, []);
   const c = st ? caseOf(st.c) : caseOf(picked);
-  // where a round stops: case number, locks and flags so far, the newest one (Admin › Games › Escape Room › Modes)
-  const progress = st ? `c${CASES.findIndex((k) => k.id === st.c) + 1}:${st.f.length}:${st.f[st.f.length - 1] ?? ""}` : "";
+  // where a round stops: s = solo, case number, locks and flags so far, the newest one (Admin › Games › Escape Room › Modes)
+  const progress = st ? `${mode === "solo" ? "s" : ""}c${CASES.findIndex((k) => k.id === st.c) + 1}:${st.f.length}:${st.f[st.f.length - 1] ?? ""}` : "";
   useEffect(() => {
     if (progress) visitStage("escaperoom", progress);
   }, [progress]);
@@ -964,29 +964,12 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
                   <li key={k}>{t}</li>
                 ))}
               </ol>
-              {/* both ways in side by side (phones: right under the case's name; most phone visitors left without seeing that one person can play) */}
+              {/* both ways in side by side (phones: right under the case's name; most phone visitors left without seeing that one person can play).
+                  Solo leads (29 Nov 2026): most visitors arrive alone from search and AI chats */}
               <div className={e.plays}>
                 <button
                   type="button"
                   className={e.go}
-                  onClick={() => {
-                    unlock();
-                    vel.sfx.pick();
-                    if (!onlineMode(table, embedded, "online", o.online).length)
-                      return flash(x.needOnline, "no");
-                    table.setProblem(null);
-                    setPicked(cs.id);
-                    setMode("online");
-                    // phones play the room full screen; ask now, while we have the click (the page frame does the rest)
-                    if (window.matchMedia("(pointer: coarse)").matches)
-                      window.dispatchEvent(new Event("gl-want-full"));
-                  }}
-                >
-                  {x.invite}
-                </button>
-                <button
-                  type="button"
-                  className={`${e.btn} ${e.btnAlt} ${e.soloGo}`}
                   onClick={() => {
                     unlock();
                     vel.sfx.pick();
@@ -1002,6 +985,24 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
                   }}
                 >
                   {x.playSolo}
+                </button>
+                <button
+                  type="button"
+                  className={`${e.btn} ${e.btnAlt} ${e.soloGo}`}
+                  onClick={() => {
+                    unlock();
+                    vel.sfx.pick();
+                    if (!onlineMode(table, embedded, "online", o.online).length)
+                      return flash(x.needOnline, "no");
+                    table.setProblem(null);
+                    setPicked(cs.id);
+                    setMode("online");
+                    // phones play the room full screen; ask now, while we have the click (the page frame does the rest)
+                    if (window.matchMedia("(pointer: coarse)").matches)
+                      window.dispatchEvent(new Event("gl-want-full"));
+                  }}
+                >
+                  {x.invite}
                 </button>
               </div>
               <p className={`${e.soft} ${e.soloNote}`}>{x.soloBlurb}</p>
