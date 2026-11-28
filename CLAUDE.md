@@ -3261,6 +3261,24 @@ passwords are NEVER in git (`android/.gitignore`; `android/keystore.properties` 
 compile/target SDK 36; needs `local.properties` sdk.dir and the SDK: cmdline-tools → `sdkmanager "platforms;android-36" "build-tools;36.0.0"`).
 Bump `versionCode` every upload. Builds go to Shoaib's `Documents\GameLake\android\`, the key backup is in `backups\android\`.
 
+## Home page revamp (29 Nov 2026, Shoaib approved the canvas "GameLake homepage: filters" and the preview)
+`HomeWall.tsx` (client, `src/components/home/`, styles `wall.module.css`, words `src/lib/wallStrings.ts`, 12 locales) replaced
+HomeBrowser/HomeSpotlight/home.module.css/homeStrings (deleted): a Poki-style wall of covers (most played first, big covers at
+spots 0/7/16/27, folded to a few rows by container width with Show more/less), then "New on GameLake" and one row per kind of game
+(most played first, then up to 2 new ones), the kinds strip after the second row. Filters: one slim bar under the header (Solo /
+Duo / 3+, Online and Same device never both, More filters = kinds, genre, occasion; a bottom sheet on phones) that folds into a
+"Filters" tab hanging from the header; kept in the address (`?players=solo,duo&online=1&cat=io&genre=&occasion=`). Kind colours and
+icons `home/KindIcon.tsx` (contrast checked). Covers: flame on this week's top 8 (`popularIds`), New tag on the 10 newest
+(`src/lib/newGames.ts`: ADDED dates, 14 days; add a new game there), a shine sweep on the big ones. Hover = name, kind, players
+(min–max) and plays (`/api/popular` now returns `plays` = game starts over a year; scripts/popular.mjs bakes them, HomeWall
+refreshes on idle). Clips: `public/previews/<id>.mp4` (360², 4 s, crf 30, listed in `src/data/previews.json`) play after 250 ms
+of hover, or on phones for the cover nearest the screen's middle once scrolling stops (never on save-data/2G/3G or reduced
+motion). Admin › Home spotlight's pins no longer reach the home page (planned: a "Game wall" tab, mockup
+https://claude.ai/artifact/SrQDwz3c2hzNpk9rcE7VWZ). The header's install button went; "Have a code?" sits in the header
+(`HeaderCode`, pop-up loaded on press). Footer (approved canvas https://claude.ai/artifact/AsDA1oNRu3UTjj5nGXEKRr): logo + tagline
++ Instagram/Pinterest @gamelake_, the kinds as tiles (`FOOTER_KINDS`; past 8 they split into two even rows via `--n`), columns Ways
+to play / This season / GameLake (`src/lib/footerWords.ts`), © and the language menu (flag + code, two columns of 8, opens upward).
+
 ## Home page (Nov 13 2026)
 `HomeBrowser` (client) filters the server-rendered game cards: How many players (Solo, 2–8; a game matches when
 min ≤ n ≤ max: online seats from `TABLE_GAMES`, same-device games in `LOCAL_PLAY` in `HomeView.tsx`), Online / Same
