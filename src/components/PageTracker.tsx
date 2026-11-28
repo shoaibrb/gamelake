@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { track } from "@/lib/track";
 import { startVisit, visitOpen, visitStart, visitView } from "@/lib/visit";
+import { keepGameInView } from "@/lib/fitView";
 
 /**
  * Counts a page view; on game pages also counts the first tap or key press
@@ -25,7 +26,9 @@ export function PageTracker({ page, locale, game = false }: { page: string; loca
     };
     el.addEventListener("pointerdown", start);
     window.addEventListener("keydown", start);
+    const unfit = keepGameInView(el);
     return () => {
+      unfit();
       el.removeEventListener("pointerdown", start);
       window.removeEventListener("keydown", start);
     };

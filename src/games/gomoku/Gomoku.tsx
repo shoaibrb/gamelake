@@ -1033,7 +1033,7 @@ function StartCard({
     ...(online ? [{ id: "online" as AnyVsMode, label: online }] : []),
   ];
   return (
-    <div className={s.cover}>
+    <div className={s.cover} data-gl-menu="">
       <section className={s.card} aria-labelledby="gm-title">
         {onClose ? (
           <MenuClose locale={locale} onClose={onClose} className={s.cardClose} />

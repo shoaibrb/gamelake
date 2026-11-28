@@ -245,7 +245,7 @@ export function VelvetTitle({
   return (
     // phones (narrow): Start right under the title, the steps after the options, so the first card is one tap away (Shoaib, 21 Nov 2026:
     // most visitors left before ever seeing a question; the Start button sat two screens down)
-    <div className={v.title} data-peek={onClose ? true : undefined}>
+    <div className={v.title} data-peek={onClose ? true : undefined} data-gl-menu="">
       {onClose && <MenuClose locale={locale} className={v.close} onClose={onClose} />}
       <div className={v.hero}>
         {emblem && <div className={v.emblem}>{emblem}</div>}

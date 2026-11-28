@@ -209,7 +209,8 @@ export function startVisit(loc: string) {
   }
   document.addEventListener("visibilitychange", () => document.visibilityState === "hidden" && send(true));
   addEventListener("pagehide", () => {
-    const menu = document.querySelector("[data-player] [data-gl-play]") ? 1 : 0;
+    // a start card is up: its Play ([data-gl-play]) or, on cards without one (Velvet, Escape Room's case files), `data-gl-menu`
+    const menu = document.querySelector("[data-player] [data-gl-play], [data-player] [data-gl-menu]") ? 1 : 0;
     for (const p of plays) if (p.st && !p.r) {
       p.r = "quit";
       if (p === cur) p.mn = menu;

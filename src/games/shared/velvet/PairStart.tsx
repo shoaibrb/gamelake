@@ -155,7 +155,7 @@ export function PairStart({ locale, table, name, options, onSame, sameSub, onJoi
   };
 
   return (
-    <div className={v.pair}>
+    <div className={v.pair} data-gl-menu="">
       <span className={v.groupLabel}>{w.how}</span>
       <div className={v.pairGrid}>
         <section className={`${v.pairTile} ${v.pairTwo}`} aria-label={w.two} data-joined={joined || undefined}>
