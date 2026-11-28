@@ -1242,6 +1242,13 @@ export const SCENES: Record<string, Scene> = {
       ["rings", 94, 12, 90, 0, 0.05],
     ],
   },
+  // Scribble Scuffle: plain paper behind the pencil game (shows only while the frame loads)
+  scribble: {
+    c: ["#f6f1e4", "#f2ecdd", "#eee7d6"],
+    ink: "#1f1a17",
+    a: 0.04,
+    marks: [],
+  },
   // Puddle to Sea: a meadow green behind the valley (the game fills its box; this shows only while it loads)
   puddle: {
     c: ["#7da35a", "#6a9150", "#587d44"],

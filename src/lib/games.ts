@@ -637,6 +637,31 @@ export const games: Game[] = [
     },
   },
   {
+    id: "scribble",
+    playtest: true,
+    art: "scribble",
+    category: "arcade",
+    // Draw-and-fight game (28 Nov 2026, Shoaib's idea; our own name after an Ahrefs check: draw-and-fight terms have ~0
+    // searches everywhere, no game uses the name). English only until it leaves playtest (no thin translations).
+    indexIn: ["en"],
+    name: { en: "Scribble Scuffle", es: "Scribble Scuffle", pt: "Scribble Scuffle", tr: "Scribble Scuffle", fr: "Scribble Scuffle", de: "Scribble Scuffle", it: "Scribble Scuffle", pl: "Scribble Scuffle", nl: "Scribble Scuffle", sv: "Scribble Scuffle", ja: "スクリブル・スカッフル", ko: "스크리블 스커플" },
+    slug: { en: "scribble-scuffle", es: "scribble-scuffle", pt: "scribble-scuffle", tr: "scribble-scuffle", fr: "scribble-scuffle", de: "scribble-scuffle", it: "scribble-scuffle", pl: "scribble-scuffle", nl: "scribble-scuffle", sv: "scribble-scuffle", ja: "scribble-scuffle", ko: "scribble-scuffle" },
+    blurb: {
+      en: "Draw a fighter in 20 seconds. It comes to life and brawls on its own. Pointy bits hit harder, more ink means more HP.",
+      es: "Dibuja un luchador en 20 segundos. Cobra vida y pelea solo. Las puntas pegan más fuerte y más tinta da más vida.",
+      pt: "Desenhe um lutador em 20 segundos. Ele ganha vida e briga sozinho. Pontas batem mais forte, mais tinta dá mais vida.",
+      tr: "20 saniyede bir dövüşçü çiz. Canlanır ve kendi kendine dövüşür. Sivri yerler sert vurur, çok mürekkep çok can demek.",
+      fr: "Dessine un combattant en 20 secondes. Il prend vie et se bagarre tout seul. Les pointes frappent fort, plus d'encre = plus de vie.",
+      de: "Zeichne in 20 Sekunden einen Kämpfer. Er wird lebendig und rauft von selbst. Spitzen treffen härter, mehr Tinte heißt mehr Leben.",
+      it: "Disegna un lottatore in 20 secondi. Prende vita e si azzuffa da solo. Le punte colpiscono più forte, più inchiostro dà più vita.",
+      pl: "Narysuj wojownika w 20 sekund. Ożywa i bije się sam. Ostre końce biją mocniej, więcej tuszu to więcej życia.",
+      nl: "Teken in 20 seconden een vechter. Hij komt tot leven en vecht zelf. Punten slaan harder, meer inkt is meer leven.",
+      sv: "Rita en kämpe på 20 sekunder. Den vaknar till liv och slåss själv. Spetsar slår hårdare, mer bläck ger mer liv.",
+      ja: "20秒でファイターを描こう。命が宿って勝手に戦います。とがった所は強く、インクが多いほど体力アップ。",
+      ko: "20초 안에 파이터를 그려요. 살아 움직이며 스스로 싸워요. 뾰족할수록 세게, 잉크가 많을수록 체력이 높아요.",
+    },
+  },
+  {
     id: "puddle",
     art: "puddle",
     category: "idle",

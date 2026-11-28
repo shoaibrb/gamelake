@@ -1,0 +1,25 @@
+/* Scribble Scuffle: the paper fills the frame edge to edge; the game draws its own pencil HUD inside. */
+.look {
+  --scene-radius: 0;
+  background: #f6f1e4;
+}
+.root {
+  position: relative;
+  width: 100%;
+  height: clamp(560px, calc(100svh - 190px), 900px);
+  overflow: hidden;
+  background: #f6f1e4;
+}
+.frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+:global(html.gl-full) .look.look {
+  --scene-radius: 0;
+  border-radius: 0;
+}
+.tools {
+  display: none;
+}

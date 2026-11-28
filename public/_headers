@@ -49,3 +49,9 @@
 # Playtests: shared by link for testers, never in search.
 /playtest/*
   X-Robots-Tag: noindex
+
+# Scribble Scuffle (playtest, 28 Nov 2026): the game's own page, shown inside /games/scribble-scuffle/ in a frame. Never a page
+# for search, and always fetched fresh (its files carry no hash in their names yet).
+/scribble-scuffle/*
+  X-Robots-Tag: noindex
+  Cache-Control: no-cache

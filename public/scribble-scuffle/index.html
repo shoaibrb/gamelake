@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="author" content="Shoaib">
+<title>Scribble Scuffle</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="css/font.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="c" aria-label="Scribble Scuffle paper"></canvas>
+<div id="hud">
+  <button id="hops" class="pb" data-k="hops" aria-label="Hops: drawing tips" aria-pressed="false">Hops</button>
+  <button id="book" class="pb" data-k="book" aria-label="Stampbook: your doodles">stampbook</button>
+  <button id="mute" class="pb" data-k="sound" aria-label="Sound and music" aria-pressed="false">sound</button>
+  <button id="full" class="pb" data-k="full" aria-label="Full screen">full screen</button>
+</div>
+<div id="startui">
+  <button id="play" class="pb mid" data-k="big">play</button>
+  <button id="invite" class="pb mid" data-k="mid">invite a friend</button>
+  <button id="copy" class="pb mid" data-k="link">copy link</button>
+</div>
+<div id="drawui" class="hide">
+  <div id="sw" role="group" aria-label="Ink colour"></div>
+  <button id="dUndo" class="pb">undo</button>
+  <button id="dClear" class="pb">clear</button>
+  <button id="ready" class="pb" data-k="big">ready!</button>
+</div>
+<div id="lobbyui" class="hide">
+  <button id="lBack" class="pb">back</button>
+  <button id="lCopy" class="pb mid" data-k="link">copy link</button>
+  <button id="lLess" class="pb" aria-label="fewer seats">&minus;</button>
+  <button id="lMore" class="pb" aria-label="more seats">+</button>
+  <button id="lGo" class="pb mid" data-k="big">draw!</button>
+</div>
+<div id="bookui" class="hide">
+  <button id="bBack" class="pb">back</button>
+</div>
+<button id="again" class="pb mid hide" data-k="big">draw again</button>
+
+<script src="js/core.js"></script>
+<script src="js/geometry.js"></script>
+<script src="js/analyze.js"></script>
+<script src="js/doodles.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/physics.js"></script>
+<script src="js/quirks.js"></script>
+<script src="js/draw.js"></script>
+<script src="js/book.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

@@ -11,18 +11,23 @@ import { games } from "../../src/lib/games";
 import { locales } from "../../src/lib/i18n";
 
 const file = path.resolve(__dirname, "../../src/lib/gameIndex.ts");
-// a name the same as the English one is written as 0 (gameNames.ts reads it as the English name): fewer bytes on every page
-const rows = games.map((g) => `  ${JSON.stringify(g.id)}: { c: ${JSON.stringify(g.category)}, n: ${JSON.stringify(locales.map((l, i) => (i && g.name[l] === g.name.en ? 0 : g.name[l])))} },`);
+// One tab-separated row per game: id, category (an index into CATS), then its name in each language ("" = the same as English).
+// Plain strings gzip smaller than an object per game, and this file is in every game page's first scripts.
+const cats = [...new Set(games.map((g) => g.category))];
+for (const g of games) for (const l of locales) if (/[\t\n]/.test(g.name[l])) throw new Error(`${g.id}: a tab or newline in its ${l} name`);
+const rows = games.map((g) => `  ${JSON.stringify([g.id, cats.indexOf(g.category), ...locales.map((l, i) => (i && g.name[l] === g.name.en ? "" : g.name[l]))].join("\t"))},`);
 const text = `import type { Category } from "./gameCovers";
 
 /**
- * Each game's category and its name in every language, in the order of \`locales\` (src/lib/i18n.ts; 0 = the same as English). Written by
- * scripts/games/index.ts from games.ts: change games.ts and run it again (the release check fails while it's stale).
- * Read it through src/lib/gameNames.ts.
+ * Each game's category and its name in every language. Written by scripts/games/index.ts from games.ts: change games.ts and run it
+ * again (the release check fails while it's stale). Read it through src/lib/gameNames.ts.
+ * A row is id, category (index into GAME_CATS), then the names in the order of \`locales\` (src/lib/i18n.ts; "" = the same as English), tab-separated.
  */
-export const GAME_INDEX: Record<string, { c: Category; n: readonly (string | 0)[] }> = {
+export const GAME_CATS: readonly Category[] = ${JSON.stringify(cats)};
+
+export const GAME_ROWS: readonly string[] = [
 ${rows.join("\n")}
-};
+];
 `;
 
 if (process.argv.includes("--check")) {

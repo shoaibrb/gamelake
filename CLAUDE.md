@@ -1529,6 +1529,25 @@ crop of the angled render.
   are about hardest VIDEO games (listicles): no other articles.
 - No online Challenge and no Daily (Shoaib, 26 Nov 2026: an exception to the online rule; a race with no rival on screen adds nothing, and fixed levels make a Daily a repeat). Don't add them.
 
+## Scribble Scuffle (draw-and-fight, playtest, 28 Nov 2026)
+`public/scribble-scuffle/` (id `scribble`, /games/scribble-scuffle/, `playtest: true`, `indexIn: ["en"]`, category arcade, genre fighting
+with Stickman Ragdoll). A static canvas game (plain JS modules, no build step) shown in a same-origin iframe by `src/games/scribble/Scribble.tsx`
+inside GameShell (`edge noCoach noAudio noMusic hopInside hideModes stats={null}`; the game draws its own pencil-on-paper HUD). The page and the
+game talk by postMessage: `{scribble:"full"}` → the frame's full screen (`useCozy().toggleFull`), `{scribble:"round", won}` → `recordGame`
+as practice (no board yet); the page sends `{scribbleFull: bool}` back. A hidden `data-player-tools` span keeps PlayerFrame's exit button out of
+a band in full screen. `/scribble-scuffle/*` is noindex + no-cache (public/_headers). Source of truth while it's a playtest: the files in that
+folder (the framed copy: FRAMED full screen, the round message and "online play is coming soon" lines are only here).
+- You draw a fighter in 20 s; `analyze.js` splits the strokes into pieces and gives each a role from a tree off the torso (head, arm, leg,
+  wing, weapon, spine, part; hair and hats on top are `part`); `physics.js` is puppet physics (Verlet particles per piece, each pinned to its
+  anchor in the parent's frame, posed toward `P.pose`, then fitted back to the drawn shape by a best-fit rotation), so drawings keep their
+  shape and swing whole. Player drawings get no eyes; rivals are shape-named doodles (`doodles.js`).
+- Size carries into the fight: z = biggest side / (0.6 × the drawing area), 0.45–1.7, scales hp, mass, speed and the fighter's size.
+- Dropping your own scribbles mid-fight hurts you too (on purpose, Shoaib). Replay and slow motion were removed.
+- Stampbook (`book.js`, localStorage `scribble-scuffle-book-v1`): only the player's own drawings, up to 30, each with its wins and losses and
+  its size; a stamp can be fought with again.
+- Not built yet: online play (the lobby says "coming soon"; empty seats get doodles), boards, translations of the game's own text.
+- Tests `/home/claude/tests/scribble/play.py` (out/ on 8791, pc + phone: draw, fight, result, stampbook, full screen), sims in `/home/claude/t5/`.
+
 ## Puddle to Sea (idle clicker in 3D, 26 Nov 2026)
 `src/games/puddle/` (id `puddle`, /games/puddle-to-sea/ in every language, `indexIn: ["en"]` until the idle/clicker Ahrefs check; genre
 `idle` "Idle and clicker", category arcade). Shoaib picked it over Frozen Lake and approved the 3D render ("this is beautiful") with
@@ -3080,7 +3099,7 @@ used to ask the network first for every picture; Escape Room's rooms still go ne
 Links that stay on screen 800 ms are fetched ahead on a fast connection in a real browser (`watchVisible` in navWarm.ts, 8 a
 page; never on data saver, slow networks or in Instagram/Facebook/TikTok/Pinterest browsers).
 Game pages (22 Nov 2026, median 812 → 458 KB gzip of scripts): browser code never imports games.ts for a name: `gameName`
-and `categoryOf` come from `src/lib/gameNames.ts`, which reads `src/lib/gameIndex.ts` (names + category only, ~11 KB,
+and `categoryOf` come from `src/lib/gameNames.ts`, which reads `src/lib/gameIndex.ts` (names + category only as one tab-separated row per game, ~11 KB,
 WRITTEN by `npx tsx scripts/games/index.ts` from games.ts: run it after changing a game's name or category; the release
 check fails while it's stale). Covers from gameCovers.ts, links from gameRoute.ts. Only lists that really need every game's
 slug go to games.ts (Me › Downloads and /offline/ live in `OfflineLists.tsx` for that). The online tables' option names

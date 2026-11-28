@@ -320,6 +320,9 @@
   "src/games/scramble/strings.ts": [
    "scrambleStrings"
   ],
+  "src/games/scribble/strings.ts": [
+   "scribbleStrings"
+  ],
   "src/games/seesaw/strings.ts": [
    "ALL"
   ],

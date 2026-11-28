@@ -118,6 +118,7 @@
   "/covers/scopa.webp": "/og/scopa-36348f7f15.jpg",
   "/covers/scramble-christmas.webp": "/og/scramble-christmas-06b871d4de.jpg",
   "/covers/scramble.webp": "/og/scramble-3315c68a36.jpg",
+  "/covers/scribble.webp": "/og/scribble-9e3edd076d.jpg",
   "/covers/seesaw.webp": "/og/seesaw-7af28bfa67.jpg",
   "/covers/shadowtag.webp": "/og/shadowtag-020bf649c9.jpg",
   "/covers/shogi.webp": "/og/shogi-bcced9cdb3.jpg",
@@ -171,7 +172,7 @@
   "/covers/yutnori.webp": "/og/yutnori-616a5fbb99.jpg"
  },
  "sets": {
-  "cat-arcade": "/og/set-cat-arcade-b9bd362ce4.jpg",
+  "cat-arcade": "/og/set-cat-arcade-adff36acf0.jpg",
   "cat-board": "/og/set-cat-board-f70ba43e10.jpg",
   "cat-cards": "/og/set-cat-cards-5eec33df72.jpg",
   "cat-idle": "/og/set-cat-idle-ae6da33ba8.jpg",
@@ -308,6 +309,7 @@
   "/covers/scopa.webp": "c060c598a6",
   "/covers/scramble-christmas.webp": "6b797eb41f",
   "/covers/scramble.webp": "8678ba7792",
+  "/covers/scribble.webp": "c70bdae09e",
   "/covers/seesaw.webp": "f3f2416330",
   "/covers/shadowtag.webp": "1b709289b1",
   "/covers/shogi.webp": "9f66d8e172",
