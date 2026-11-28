@@ -252,6 +252,19 @@ export function visitStart(g: string) {
   }
 }
 
+/**
+ * How far a round has got (a case and its last lock, a level): kept as the round's mode until it finishes, so a quit round
+ * shows WHERE people stopped in Admin › Games › a game › Modes (28 Nov 2026: Escape Room's quitters left no trace of which
+ * lock stopped them). A finish writes its own mode over it. Game progress only, nothing about the person.
+ */
+export function visitStage(g: string, stage: string) {
+  if (!on || staff || !cur || cur.g !== g || !cur.st || cur.r) return;
+  const m = stage.slice(0, 16);
+  if (cur.m === m) return;
+  cur.m = m;
+  cur.dirty = true;
+}
+
 /** A round ended with a result (won or lost: the player saw it through). */
 export function visitFinish(g: string, mode: string) {
   if (!on || staff) return;

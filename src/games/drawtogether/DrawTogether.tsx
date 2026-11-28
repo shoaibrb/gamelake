@@ -126,6 +126,9 @@ export function DrawTogether({ locale }: { locale: Locale }) {
   const o = onlineStrings[locale];
   const embedded = !!useEmbed();
   const [mode, setMode] = useState<Mode>("here");
+  // drawing here while the invite table waits (28 Nov 2026: hosts sat on the start card and left before the partner came)
+  const [waiting, setWaiting] = useState(false);
+  const [copiedWait, setCopiedWait] = useState(false);
   const vel = useVelvet("drawtogether");
   // the title card over the canvas when the game opens (not when joining a table from a link)
   const [intro, setIntro] = useState(true);
@@ -952,6 +955,29 @@ export function DrawTogether({ locale }: { locale: Locale }) {
       say("happy", t.hopsOnline);
     } else toHere();
   };
+  // the partner sat down at the table we kept while drawing here: the shared round takes over (this drawing stays saved here)
+  const waitView = table.view;
+  const waitPartner = !!waitView && waitView.seats.some((p, i) => i !== waitView.you && p && !p.bot);
+  const waitGone = !!waitView && waitView.status !== "waiting" && waitView.status !== "playing";
+  useEffect(() => {
+    if (!waiting || online) return;
+    if (waitPartner) {
+      setWaiting(false);
+      toMode("online");
+    } else if (waitGone || (!waitView && table.phase === "idle")) setWaiting(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [waiting, online, waitPartner, waitGone, waitView, table.phase]);
+  const copyWait = async () => {
+    if (!table.inviteUrl) return;
+    try {
+      await navigator.clipboard.writeText(table.inviteUrl);
+      table.noteInvite();
+      setCopiedWait(true);
+      setTimeout(() => setCopiedWait(false), 1600);
+    } catch {
+      /* clipboard refused */
+    }
+  };
   const modes = [{ id: "here", label: t.here }, ...(onlineMode(table, embedded, "online", o.online) as { id: string; label: string }[])];
 
   /* ---------- controls ---------- */
@@ -1194,6 +1220,12 @@ export function DrawTogether({ locale }: { locale: Locale }) {
                           toMode("online");
                           setIntro(false);
                         },
+                        waitLabel: t.drawWait,
+                        onWait: () => {
+                          vel.sfx.pick();
+                          setWaiting(true);
+                          setIntro(false);
+                        },
                       }
                     : undefined
                 }
@@ -1208,6 +1240,16 @@ export function DrawTogether({ locale }: { locale: Locale }) {
               />
             </VelvetRoot>
           </div>
+      )}
+      {waiting && !online && !intro && table.code && (
+        <div className={s.waitBar} role="status">
+          <i aria-hidden="true" />
+          <span>{t.waiting}</span>
+          <b>{`${table.code.slice(0, 3)} ${table.code.slice(3)}`}</b>
+          <button type="button" onClick={copyWait} aria-live="polite">
+            {copiedWait ? t.copied : t.copyLink}
+          </button>
+        </div>
       )}
       <div ref={wrapRef} className={s.wrap} data-pver={pver}>
         <div className={`${s.layout} ${side ? s.sideLayout : ""}`}>
