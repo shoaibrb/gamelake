@@ -5,6 +5,7 @@
 // the 3D scene comes in with import() started on mount, Kick off fills with what has really arrived (useLoadProgress), and a
 // press before it's ready is kept and plays as soon as it is. The graphics level is picked before play (gpuTier.ts).
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { NO_HELP } from "../shared/HopChip";
 import { createPortal } from "react-dom";
 import type { Locale } from "@/lib/i18n";
 import { GameShell, type EndCard, type EndParts } from "../shared/GameShell";
@@ -141,6 +142,7 @@ export function Penalty({ locale }: { locale: Locale }) {
         if (gone) return;
         made = mountPenalty(el, {
           t,
+          noHelp: NO_HELP[locale],
           tier,
           send: (d) => tableRef.current.send({ t: "live", d }),
           local: (ms) => (Number.isFinite(skewMin.current) ? ms + skewMin.current : tableRef.current.local(ms)),

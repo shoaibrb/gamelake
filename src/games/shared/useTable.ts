@@ -21,6 +21,7 @@ import {
   type TableView,
 } from "./tableProtocol";
 import { noteTable, takeRematch } from "./recentTables";
+import { showEmoteBubble } from "./emoteBubble";
 
 /**
  * idle: not at a table · searching: asking the lobby · waiting: seated, nobody opposite yet
@@ -238,6 +239,18 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
             tr.seen = Math.max(tr.seen, people);
           }
           skew.current = Date.now() - m.view.now;
+          // a guest's first finished online round of the visit: ask them to keep it (TableNotices draws the card)
+          const was = viewRef.current;
+          if (m.view.status === "over" && was?.status === "playing" && !getAccount()?.user.username) {
+            try {
+              if (!sessionStorage.getItem("gl-signup-later") && !sessionStorage.getItem("gl-ol-signup")) {
+                sessionStorage.setItem("gl-ol-signup", "1");
+                setTimeout(() => window.dispatchEvent(new Event("gl-online-signup")), 2500);
+              }
+            } catch {
+              /* storage off */
+            }
+          }
           viewRef.current = m.view;
           setView(m.view);
           if (m.view.status !== "waiting") noteTable(m.view);
@@ -245,7 +258,14 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
             stopWaitTimer();
             setPhase("live");
           } else setPhase("waiting");
-        } else if (m.t === "emote") cb.current.onEmote?.(m.seat, m.id);
+        } else if (m.t === "emote") {
+          // games that draw emotes themselves pass onEmote; every other game gets the shared bubble
+          if (cb.current.onEmote) cb.current.onEmote(m.seat, m.id);
+          else {
+            const v = viewRef.current;
+            showEmoteBubble(m.id, v?.seats[m.seat]?.name ?? "", !!v && m.seat === v.you);
+          }
+        }
         else if (m.t === "reply") cb.current.onReply?.(m.d);
         else if (m.t === "chat") setChat((x) => (x.some((y) => y.id === m.m.id) ? x : [...x, m.m].slice(-60)));
         else if (m.t === "chatlog") setChat((x) => {

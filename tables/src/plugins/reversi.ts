@@ -1,4 +1,4 @@
-import { count, flipsFor, legalMoves, play, start, type Board, type Side } from "../../../src/games/reversi/engine";
+import { botMove, count, flipsFor, legalMoves, play, start, type Board, type Side } from "../../../src/games/reversi/engine";
 import type { TurnPlugin } from "./types";
 
 /**
@@ -42,6 +42,11 @@ export const reversi: TurnPlugin<S, { i: number }> = {
     if (legalMoves(board, side(seat)).length) return { ...base, turn: seat as 0 | 1, passed: next, over: null };
     const c = count(board);
     return { ...base, turn: next, passed: null, over: c[1] === c[2] ? "draw" : c[1] > c[2] ? 0 : 1 };
+  },
+  bot: (s, seat, rand) => {
+    if (s.over !== null || s.turn !== seat || !legalMoves(s.board, side(seat)).length) return null;
+    const i = botMove(s.board, side(seat), "medium", rand);
+    return i >= 0 ? { i } : null;
   },
   result: (s) => (s.over === null ? null : { winner: s.over }),
   view: (s) => ({ board: s.board, n: s.n, last: s.last, flipped: s.flipped, passed: s.passed }),

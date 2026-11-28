@@ -18,6 +18,7 @@ import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, type Profile } from "../shared/profile";
 import { haptic, sfx, unlock } from "../shared/sfx";
 import { HopFace } from "../shared/HopFace";
+import { NO_HELP } from "../shared/HopChip";
 import { AudioMenu } from "../shared/AudioMenu";
 import { finishVs, readTally, type AnyVsMode, type Tally } from "../shared/vs";
 import { useEmbed } from "../shared/EmbedContext";
@@ -686,7 +687,8 @@ export function Gomoku({ locale }: { locale: Locale }) {
                 unlock();
                 if (bubble) return setBubble(null);
                 // against Hops: a hint for this move; otherwise (two players, online) whatever Hops last said
-                if (canTeach && phase === "play" && canPlay) askTeach();
+                if (online && phase === "play") showBubble(NO_HELP[locale]);
+                else if (canTeach && phase === "play" && canPlay) askTeach();
                 else if (quip) showBubble(quip);
               }}
             >

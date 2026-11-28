@@ -726,14 +726,15 @@ export class Table extends DurableObject<Env> {
 
   /**
    * Online results go straight into the site's scores table (mode "online"), written here rather than
-   * by the browser, so they can't be faked. Only games between at least two people count; Hops' seats
-   * and players who'd left before the end are skipped.
+   * by the browser, so they can't be faked. Only games between at least two people (fillers count as people here) count;
+   * Hops' seats and players who'd left before the end are skipped.
    */
   private record(s: State, winner: number | "draw") {
     const db = this.env.DB;
     if (!db) return;
     const people = s.seats.map((p, i) => ({ p, i })).filter(({ p }) => p && !p.bot && !p.uid.startsWith("hop-"));
-    if (people.length < 2) return;
+    // a game against fillers counts like one against people (Shoaib, 29 Nov 2026); Hops himself never does
+    if (people.length < 2 && !(people.length === 1 && s.seats.some((p) => p?.fill))) return;
     const at = Math.floor(Date.now() / 1000);
     const day = new Date().toISOString().slice(0, 10);
     const rows = people.map(({ p, i }) => {

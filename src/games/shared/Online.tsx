@@ -22,7 +22,7 @@ import {
 } from "./tableProtocol";
 import type { TableApi } from "./useTable";
 import { takePlayLink } from "./playLink";
-import { wantPost } from "@/lib/social";
+import { postWished, wantPost } from "@/lib/social";
 import { getAccount } from "@/lib/account";
 import { togetherStrings } from "@/lib/togetherStrings";
 import o from "./online.module.css";
@@ -248,7 +248,9 @@ export function OnlineOverlay({
       const n = link.seats && sizesOf(game).includes(link.seats) ? link.seats : last?.size && sizesOf(game).includes(last.size) ? last.size : undefined;
       const hasOpts = !!meta.options && Object.keys(meta.options).length > 0;
       const o2 = last?.opts && checkOptions(game, last.opts) ? last.opts : undefined;
-      if ((!multi || n) && (!hasOpts || o2)) void table.invite(multi ? n : undefined, o2 ?? opts);
+      // posting a challenge (Friends › Post one) never stops on the setup: the defaults do
+      const posting = postWished(game);
+      if (posting || ((!multi || n) && (!hasOpts || o2))) void table.invite(multi ? (n ?? meta.seats.min) : undefined, o2 ?? opts);
       else {
         if (n) setSize(n);
         if (o2) setOpts(o2);
@@ -472,7 +474,13 @@ export function OnlineOverlay({
                   data-ol="choice"
                   onClick={() => {
                     wantPost(game, 0);
-                    inviteFriend();
+                    // a challenge never asks "How many players?" or the options (that card said "Play a friend" and
+                    // people waited on it thinking they'd posted): the last setup for this game, else the defaults
+                    const last = lastSetup(game);
+                    const multi = sizesOf(game).length > 1;
+                    const n = last?.size && sizesOf(game).includes(last.size) ? last.size : meta.seats.min;
+                    const o2 = last?.opts && checkOptions(game, last.opts) ? last.opts : undefined;
+                    void table.invite(multi ? n : undefined, o2 ?? opts);
                   }}
                 >
                   <span className={o.choiceIcon} aria-hidden="true" data-ol="ico">⚔</span>
@@ -993,7 +1001,7 @@ export function RaceCountdown({ table, locale, game }: { table: TableApi; locale
 }
 
 /** Everyone's progress (or score) during a race, plus the clock in a score race. */
-export function RaceStrip({ table, locale }: { table: TableApi; locale: Locale }) {
+export function RaceStrip({ table, locale, emotes }: { table: TableApi; locale: Locale; emotes?: boolean }) {
   const t = onlineStrings[locale];
   const v = table.view;
   const clock = useRaceClock(table, true);
@@ -1022,6 +1030,12 @@ export function RaceStrip({ table, locale }: { table: TableApi; locale: Locale }
           </div>
         );
       })}
+      {/* races without an OnlineBar (the idle games) still get the emotes */}
+      {emotes && (
+        <div className={o.raceEmote}>
+          <EmotePicker table={table} locale={locale} />
+        </div>
+      )}
     </div>
   );
 }

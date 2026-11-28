@@ -21,6 +21,8 @@ import { AUDIO_EVENT } from "../../shared/sfx";
 export type Host = {
   /** The page's language. */
   t: PenaltyText;
+  /** What Hops says when tapped in an online match (HopChip's NO_HELP). */
+  noHelp: string;
   /** Graphics level picked before play (gpuTier.ts): 0 budget phones, 1 medium, 2 full. */
   tier: Tier;
   /** Online: send a message to the table ({ shot, n } / { dive, e, n }). */
@@ -341,7 +343,7 @@ function nextKick() {
   ui.chip.style.display = you ? "" : "none";
   phase = you ? "aim" : "run";
   resize();
-  ui.teach.disabled = !!ol;
+  ui.teach.disabled = false;
   if (ol) { setupOnline(you); return; }
   if (you) {
     placeKicker(KICK, 0);
@@ -801,6 +803,8 @@ root.addEventListener("pointerdown", onTap);
 
 // Teach me: Hops' face reads the moment for you
 ui.teach.onclick = () => {
+  // against a person Hops doesn't help
+  if (ol) return bubble(host.noHelp);
   teachUsed = true;
   anyTeach = true;
   if (youShoot()) {

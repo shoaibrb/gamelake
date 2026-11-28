@@ -732,7 +732,7 @@ export function Puddle({ locale }: { locale: Locale }) {
               </div>
               {race && (
                 <div className={s.raceBox}>
-                  <RaceStrip table={table} locale={locale} />
+                  <RaceStrip table={table} locale={locale} emotes />
                 </div>
               )}
             </div>

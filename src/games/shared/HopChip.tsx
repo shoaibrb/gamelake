@@ -21,6 +21,24 @@ export type HopChipInfo = {
   teachLabel: string;
   levelLabel: string;
   level: number;
+  /** Set while an online round or a Challenge is on: tapping Hops says this instead of teaching (no help against people). */
+  noHelp?: string | null;
+};
+
+/** What Hops says when tapped during a Challenge or an online round (Shoaib, 29 Nov 2026). */
+export const NO_HELP: Record<string, string> = {
+  en: "Can't help you in a challenge!",
+  es: "¡No puedo ayudarte en un desafío!",
+  pt: "Não posso te ajudar num desafio!",
+  tr: "Kapışmada sana yardım edemem!",
+  fr: "Je ne peux pas t'aider pendant un défi !",
+  de: "Im Duell kann ich dir nicht helfen!",
+  pl: "Nie mogę ci pomóc w wyzwaniu!",
+  it: "Non posso aiutarti in una sfida!",
+  nl: "In een uitdaging kan ik je niet helpen!",
+  sv: "Jag kan inte hjälpa dig i en utmaning!",
+  ja: "対戦中は手伝えないよ！",
+  ko: "대결 중에는 도와줄 수 없어!",
 };
 
 export const HopChipContext = createContext<HopChipInfo | null>(null);
@@ -34,17 +52,23 @@ const SHOW_MS = 6000;
 export function HopChip({ className, quiet }: { className?: string; quiet?: boolean }) {
   const h = useContext(HopChipContext);
   const [open, setOpen] = useState(false);
+  const [noHelp, setNoHelp] = useState(false);
   const asked = useRef(false);
-  const quip = h?.quip ?? "";
+  const said = h?.quip ?? "";
+  const quip = noHelp && h?.noHelp ? h.noHelp : said;
   useEffect(() => {
-    if (!quip) return;
+    if (!said) return;
+    setNoHelp(false);
     const show = !quiet || asked.current;
     asked.current = false;
     setOpen(show);
-  }, [quip, quiet]);
+  }, [said, quiet]);
   // whatever opened it, the bubble closes by itself after a few seconds
   useEffect(() => {
-    if (!open) return;
+    if (!open) {
+      setNoHelp(false);
+      return;
+    }
     const id = window.setTimeout(() => setOpen(false), SHOW_MS);
     return () => window.clearTimeout(id);
   }, [open, quip]);
@@ -55,7 +79,10 @@ export function HopChip({ className, quiet }: { className?: string; quiet?: bool
         type="button"
         className={c.face}
         onClick={() => {
-          if (quiet && h.teach && !h.teach.disabled) {
+          if (h.noHelp) {
+            setNoHelp(true);
+            setOpen(true);
+          } else if (quiet && h.teach && !h.teach.disabled) {
             asked.current = true;
             h.teach.onClick();
             setOpen(true);

@@ -865,7 +865,7 @@ export function Starseed({ locale }: { locale: Locale }) {
                 <div className={s.next}>{nextAt ? fill(t.next, { stage: stName(sg + 1), n: fmt(nextAt) }) : `${fmt(g.mass)} ${t.mass}`}</div>
                 {race && (
                   <div className={s.raceBox}>
-                    <RaceStrip table={table} locale={locale} />
+                    <RaceStrip table={table} locale={locale} emotes />
                   </div>
                 )}
               </div>

@@ -332,6 +332,9 @@
   "src/games/shared/AudioMenu.tsx": [
    "NOTE"
   ],
+  "src/games/shared/HopChip.tsx": [
+   "NO_HELP"
+  ],
   "src/games/shared/IoControls.tsx": [
    "T"
   ],

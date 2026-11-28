@@ -123,6 +123,15 @@ export function wantPost(game: string, scope: 0 | 1) {
     /* blocked: the table is made but not listed */
   }
 }
+/** Is a challenge about to be posted for this game (without using the wish up)? */
+export function postWished(game: string): boolean {
+  try {
+    const w = JSON.parse(sessionStorage.getItem(POST_KEY) ?? "null") as { game: string; at: number } | null;
+    return !!w && w.game === game && Date.now() - w.at <= 5 * 60_000;
+  } catch {
+    return false;
+  }
+}
 export function takePostWish(game: string): { scope: 0 | 1 } | null {
   try {
     const raw = sessionStorage.getItem(POST_KEY);

@@ -874,7 +874,7 @@ export function CandyCounter({ locale }: { locale: Locale }) {
                 )}
                 {race && (
                   <div className={s.raceBox}>
-                    <RaceStrip table={table} locale={locale} />
+                    <RaceStrip table={table} locale={locale} emotes />
                   </div>
                 )}
               </div>

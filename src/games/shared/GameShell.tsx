@@ -52,7 +52,7 @@ import { ModeSeg } from "./ModeSeg";
 import { LogoMark } from "@/components/LogoMark";
 import { RewardUnlock, newRewards } from "./RewardUnlock";
 import dynamic from "next/dynamic";
-import { HopChipContext } from "./HopChip";
+import { HopChipContext, NO_HELP } from "./HopChip";
 import { RoomFrame, roomCss, roomEnd, roomQuiet, roomStyle, type RoomSpec } from "./cardroom/RoomFrame";
 import { VelvetFrame, velvetFrameCss, type VelvetFrameSpec } from "./velvet/VelvetFrame";
 import { cz } from "./cozy/Cozy";
@@ -512,8 +512,18 @@ export function GameShell(props: Props) {
   const lvl = levelFromXp(p.profile?.xp ?? 0);
   const hat = p.profile?.hat ?? "none";
   const hopChip = useMemo(
-    () => ({ mood: p.mood, hat, quip: p.quip, teach: p.teach ?? null, teachLabel: t.teachBtn, levelLabel: t.level, level: lvl.level }),
-    [p.mood, hat, p.quip, p.teach, t.teachBtn, t.level, lvl.level],
+    () => ({
+      mood: p.mood,
+      hat,
+      quip: p.quip,
+      teach: p.teach ?? null,
+      teachLabel: t.teachBtn,
+      levelLabel: t.level,
+      level: lvl.level,
+      // playing people (online or a Challenge): Hops doesn't help
+      noHelp: p.mode === "online" || p.mode === "race" ? NO_HELP[p.locale] : null,
+    }),
+    [p.mood, hat, p.quip, p.teach, t.teachBtn, t.level, lvl.level, p.mode, p.locale],
   );
   const goal = p.profile ? nextHatGoal(p.profile, p.locale, p.together) : null;
 

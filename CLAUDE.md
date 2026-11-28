@@ -4115,6 +4115,16 @@ functions/rt, `SeatInfo.cc`, `.flag` in Online.tsx), so fillers don't stand out.
 - Fillers accept every rematch (their vote is set at the end of each round; 1 person + fillers may rematch), say hi now and then at the
   start, gg at the end, rarely something mid-game, and answer a person's emotes (70%, in kind; at most one filler emote every 6 s).
   Emotes are emoji only since 29 Nov 2026 (`emotes` in onlineStrings, the same ten in every language; the picker is a 5-wide grid).
+- A game against fillers counts on the Online board for the person (`record`: one person + a filler seat is enough; Hops never
+  counts). A guest's first finished online round of a visit opens the sign-up sheet "Keep your online wins" (useTable fires
+  `gl-online-signup`, TableNotices draws SignUpSheet; words `src/lib/onlineSignupStrings.ts`; "Not now" = `gl-signup-later`).
+- Post a challenge never stops on "How many players?"/options (people waited there thinking they'd posted, Drift): it takes the
+  last setup for the game, else the minimum seats and default options (also from Friends › Post one, `postWished`).
+- Connect 4, Tic-Tac-Toe and Reversi have a plugin `bot` (the game's Medium move), so fillers can play them too.
+- Emotes in games that don't draw them (no `onEmote`: Drift, Pool, Penalty, Table Tennis 3D, the co-op games …) show the shared bubble
+  (`src/games/shared/emoteBubble.ts`, from useTable); the idle games' races got the picker (`RaceStrip emotes`).
+- Hops' face during an online round or a Challenge (GameShell mode "online"/"race") says "Can't help you in a challenge!" (`NO_HELP`
+  in HopChip.tsx, 12 locales; Gomoku's and Penalty's own faces too).
 - Friends › Play again: a row whose player has no account (a filler) answers Rematch with "{name} is busy right now" or "… is offline"
   (`busyNow`/`offlineNow` in togetherStrings) instead of opening a new table.
 - Difficulty: fillers play each game's Hops move (`plugin.bot`), mostly Normal strength. Easy/Hard per filler would need a level in

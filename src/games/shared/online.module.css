@@ -870,3 +870,9 @@
   object-fit: cover;
   box-shadow: 0 0 0 1px rgb(0 0 0 / 0.18);
 }
+
+/* the emote button under a race strip (RaceStrip) */
+.raceEmote {
+  display: flex;
+  justify-content: flex-end;
+}

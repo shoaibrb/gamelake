@@ -1,4 +1,4 @@
-import { empty, full, winner, type Cell } from "../../../src/games/tictactoe/engine";
+import { botMove, empty, full, winner, type Cell } from "../../../src/games/tictactoe/engine";
 import type { TurnPlugin } from "./types";
 
 /** Seat 0 plays the bamboo X, seat 1 the rings; the seats take turns going first. */
@@ -21,6 +21,11 @@ export const tictactoe: TurnPlugin<S, { i: number }> = {
       turn: seat === 0 ? 1 : 0,
       over: w ? seat : full(board) ? "draw" : null,
     };
+  },
+  bot: (s, seat, rand) => {
+    if (s.over !== null || s.turn !== seat) return null;
+    const i = botMove(s.board, seat === 0 ? "X" : "O", "medium", rand);
+    return i >= 0 ? { i } : null;
   },
   result: (s) => (s.over === null ? null : { winner: s.over }),
   view: (s) => ({ board: s.board, last: s.last, line: s.line }),
