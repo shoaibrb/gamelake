@@ -1128,6 +1128,30 @@ const es: GuideSet = {
         ["¿Qué cuenta la clasificación?", "Las estrellas que has ganado en todos los niveles superados, así que menos fallos en más niveles te hacen subir."],
       ],
     },
+    streetfootball: {
+      intro:
+        "Fútbol callejero es un juego de fútbol 3D gratis en tu navegador: un uno contra uno en una pista dentro de un viejo almacén. Corre, salta, cabecea, volea el balón en el aire, entra en barrida y llena tu barra Súper para un tiro en llamas que derriba al rival. Juega contra Hops en Fácil, Normal o Difícil, dos jugadores en un teclado, o manda un enlace a un amigo y jugad en línea. Gana quien llegue a cinco goles, o juega 90 segundos o dos minutos y medio. Sin descargas ni registro.",
+      howTo: [
+        "Muévete con A y D (o las flechas) y salta con W. La portería que atacas está al fondo; la tuya, detrás de ti.",
+        "Pulsa Espacio para chutar. En el suelo es un tiro a puerta; en el aire, una volea. Mantén hacia la portería para un tiro fuerte y raso, o hacia atrás para una vaselina.",
+        "Pulsa E para saltar y cabecear. Un cabezazo en lo alto del salto lo manda hacia la portería.",
+        "Pulsa S para hacer una barrida. Si llegas antes al balón, sale disparado; si solo derribas al jugador, es falta. La segunda falta es amarilla y la tercera roja, que da un gol al rival.",
+        "Con el balón detrás, pulsa Espacio: desde la altura de la rodilla haces una chilena; en el suelo, un giro que acaba en tiro. Si corres hacia atrás sobre un balón rodando, giras con él solo.",
+        "Cada buen toque llena tu barra Súper. Cuando está llena, tu siguiente tiro o cabezazo es un Súper: el balón arde y derriba a quien toque.",
+      ],
+      tips: [
+        "No persigas el balón hasta tu propia portería: pásalo y deja que el giro lo saque.",
+        "Guarda el Súper para un balón frente a la portería. Si golpea al rival lo derriba, pero rebota.",
+        "Haz barridas solo si llegas antes al balón. Con dos faltas estás a una de regalar un gol.",
+        "Los cabezazos ganan los balones altos. Salta pronto cuando el balón caiga hacia ti.",
+      ],
+      faq: [
+        ["¿Puedo jugar con un amigo?", "Sí. En el ordenador elige 2 jugadores para compartir teclado (A D W E Espacio S contra las flechas, / e Intro). Para jugar en línea, envía a tu amigo el enlace de la tarjeta de inicio: el partido empieza cuando lo abra."],
+        ["¿Puedo jugar en el móvil?", "Sí. Pon el móvil en horizontal; los botones de la pantalla sirven para moverse, saltar, cabecear, hacer barrida y chutar."],
+        ["¿Por qué no contó el balón que quedó encima de la portería?", "Solo cuenta el gol si el balón entra por debajo del larguero. La parte de arriba está cerrada con red y el balón vuelve al juego."],
+        ["¿Está terminado el juego?", "Es una prueba: es nuevo y aún se está ajustando. Si algo no va bien, avísanos con Informar de un problema bajo el juego."],
+      ],
+    },
     penalty: {
       intro:
         "Tanda de penaltis es un juego de penaltis en 3D gratis en tu navegador. Cinco tiros cada uno contra Hops y luego muerte súbita: tiras y paras. Desliza a través del balón para colocar el tiro, curva el gesto para meterla con efecto en la escuadra o pica una vaselina si el portero se tira antes. En la portería, lee la carrera del lanzador y lánzate al golpeo. Juega contra Hops en Fácil, Normal o Difícil, o contra un amigo en línea con un enlace. Sin descargas, sin registro y sin dinero: solo fútbol.",

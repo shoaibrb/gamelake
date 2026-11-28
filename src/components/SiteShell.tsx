@@ -238,9 +238,6 @@ export function SiteShell({
           </div>
           <div className={s.footerBar}>
             <span>© {new Date().getFullYear()} GameLake</span>
-            <a href="https://escenders.com" rel="noopener">
-              {t.footer.operated}
-            </a>
             {/* languages: flag + code, a two-column menu (8 a column) that opens upwards */}
             <HeaderMenu
               className={s.footerLang}

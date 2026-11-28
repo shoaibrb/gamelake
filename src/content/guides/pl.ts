@@ -1127,6 +1127,30 @@ const pl: GuideSet = {
         ["Co liczy ranking?", "Gwiazdki zdobyte we wszystkich ukończonych poziomach: mniej wpadek w większej liczbie poziomów przesuwa cię w górę."],
       ],
     },
+    streetfootball: {
+      intro:
+        "Piłka uliczna to darmowa gra piłkarska 3D w przeglądarce: mecz jeden na jednego na boisku w starym magazynie. Biegaj, skacz, główkuj, uderzaj z woleja, wchodź wślizgiem i napełnij pasek Super, by oddać płonący strzał, który przewraca rywala. Graj z Hopsem na poziomie Łatwym, Normalnym lub Trudnym, we dwóch na jednej klawiaturze albo wyślij znajomemu link i grajcie online. Wygrywa ten, kto pierwszy strzeli pięć goli, albo graj 90 sekund lub dwie i pół minuty. Bez pobierania i rejestracji.",
+      howTo: [
+        "Poruszaj się klawiszami A i D (lub strzałkami), skacz klawiszem W. Bramka, którą atakujesz, jest po drugiej stronie; twoja jest za tobą.",
+        "Naciśnij Spację, by kopnąć. Na ziemi to strzał na bramkę, w powietrzu wolej. Trzymaj w stronę bramki dla mocnego, płaskiego strzału albo do tyłu dla podcinki.",
+        "Naciśnij E, by skoczyć i zagrać głową. Główka na szczycie skoku kieruje piłkę na bramkę.",
+        "Naciśnij S, by zrobić wślizg. Jeśli pierwszy dosięgniesz piłki, ta wylatuje; jeśli tylko przewrócisz gracza, to faul. Drugi faul to żółta kartka, trzeci czerwona, a rywal dostaje gola.",
+        "Gdy piłka jest za tobą, naciśnij Spację: od wysokości kolan to przewrotka, na ziemi obrót zakończony strzałem. Biegnąc do tyłu na toczącą się piłkę, sam obracasz się razem z nią.",
+        "Każde dobre zagranie napełnia pasek Super. Gdy jest pełny, następny strzał lub główka to Super: piłka płonie i przewraca każdego, w kogo trafi.",
+      ],
+      tips: [
+        "Nie goń piłki aż pod własną bramkę: miń ją i pozwól, by obrót ją wyprowadził.",
+        "Zachowaj Super na piłkę przed bramką. Jeśli trafi rywala, ten upada, ale piłka się odbija.",
+        "Wchodź wślizgiem tylko wtedy, gdy będziesz pierwszy przy piłce. Po dwóch faulach dzieli cię jeden wślizg od gola w prezencie.",
+        "Główki wygrywają górne piłki. Skacz wcześnie, gdy piłka spada w twoją stronę.",
+      ],
+      faq: [
+        ["Czy mogę grać ze znajomym?", "Tak. Na komputerze wybierz 2 graczy i dzielcie klawiaturę (A D W E Spacja S przeciw strzałkom, / i Enter). Online wyślij znajomemu link z karty startowej: mecz zacznie się, gdy go otworzy."],
+        ["Czy mogę grać na telefonie?", "Tak. Obróć telefon poziomo; przyciskami na ekranie biegasz, skaczesz, główkujesz, robisz wślizg i strzelasz."],
+        ["Dlaczego piłka leżąca na bramce nie liczyła się?", "Gol liczy się tylko wtedy, gdy piłka wpadnie pod poprzeczką. Góra każdej bramki jest zamknięta siatką, a piłka wraca do gry."],
+        ["Czy gra jest gotowa?", "To wersja testowa: nowa i wciąż dopracowywana. Jeśli coś jest nie tak, daj znać przez Zgłoś problem pod grą."],
+      ],
+    },
     penalty: {
       intro:
         "Rzuty karne to darmowa gra w karne 3D w przeglądarce. Po pięć strzałów przeciw Hopsowi, potem nagła śmierć: strzelasz i bronisz. Przesuń przez piłkę, by ułożyć strzał, wygnij ruch, by podkręcić ją w okienko, albo zrób podcinkę bramkarzowi, który rzuca się za wcześnie. W bramce czytaj rozbieg strzelca i rzuć się przy strzale. Graj z Hopsem na poziomie Łatwym, Normalnym lub Trudnym albo online ze znajomym przez link. Bez pobierania, bez rejestracji i bez pieniędzy: sam futbol.",

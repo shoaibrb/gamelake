@@ -1,4 +1,5 @@
 import { categoryNames, games } from "@/lib/games";
+import { orgGraph } from "@/lib/orgSchema";
 import { coverAlt, coverUrl, type Category } from "@/lib/gameCovers";
 import { gameHref } from "@/lib/gameRoute";
 import { LOCAL_PLAY } from "@/lib/localPlay";
@@ -121,10 +122,7 @@ export function HomeView({ locale }: { locale: Locale }) {
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify([
-              { "@context": "https://schema.org", "@type": "WebSite", name: "GameLake", url: `${siteUrl}${localePath(locale)}`, inLanguage: hreflang[locale] },
-              { "@context": "https://schema.org", "@type": "Organization", name: "GameLake", url: siteUrl, logo: `${siteUrl}/icon-512.png` },
-            ]).replace(/</g, "\\u003c"),
+            __html: JSON.stringify(orgGraph(`${siteUrl}${localePath(locale)}`, hreflang[locale])).replace(/</g, "\\u003c"),
           }}
         />
         <h1 className="sr-only">{homeIntro[locale].h1}</h1>

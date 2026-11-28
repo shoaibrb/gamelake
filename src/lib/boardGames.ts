@@ -84,7 +84,7 @@ export const scoreGames = [
   "seesaw",
   "escaperoom",
 ] as const;
-export const vsGames = ["threelegged", "tictactoe", "connect4", "gomoku", "chess", "battleship", "checkers", "reversi", "isolation", "ludo", "yutnori", "janggi", "shogi", "go", "dominoes", "airhockey", "pingpong", "tabletennis", "pool", "penalty", "stickragdoll", "mancala", "hearts", "crazyeights", "spades", "belote", "klaverjassen", "toepen", "plump", "chinesecheckers", "batak", "farkle", "okey", "okey101", "backgammon", "yatzy", "dotsandboxes", "cribbage", "memory", "pinochle", "shutthebox", "morris", "truco", "burraco", "scala40", "machiavelli", "briscola", "scopa", "koikoi", "daifugo", "tarot", "karuta", "wordtiles", "tressette", "hopsketch", "xmasquiz", "bingo"] as const;
+export const vsGames = ["threelegged", "tictactoe", "connect4", "gomoku", "chess", "battleship", "checkers", "reversi", "isolation", "ludo", "yutnori", "janggi", "shogi", "go", "dominoes", "airhockey", "pingpong", "tabletennis", "pool", "penalty", "streetfootball", "stickragdoll", "mancala", "hearts", "crazyeights", "spades", "belote", "klaverjassen", "toepen", "plump", "chinesecheckers", "batak", "farkle", "okey", "okey101", "backgammon", "yatzy", "dotsandboxes", "cribbage", "memory", "pinochle", "shutthebox", "morris", "truco", "burraco", "scala40", "machiavelli", "briscola", "scopa", "koikoi", "daifugo", "tarot", "karuta", "wordtiles", "tressette", "hopsketch", "xmasquiz", "bingo"] as const;
 export const boardGames = new Set<string>([...scoreGames, ...vsGames]);
 /** Does this game have leaderboards at all? Games that never send a score show none (no empty Easy/Medium/Hard boards). */
 export const hasBoards = (game: string) => boardGames.has(game);

@@ -102,6 +102,8 @@ function san(s: State, m: Move): string {
   return out;
 }
 
+const SAVE = "gl-chess-save";
+
 export function Chess({ locale }: { locale: Locale }) {
   const c = chrome(locale);
   const v = vsStrings[locale];
@@ -186,7 +188,7 @@ export function Chess({ locale }: { locale: Locale }) {
     if (code) {
       reset("online");
       void table.join(code.toUpperCase());
-    }
+    } else resumeSaved();
     try {
       const t = Number(localStorage.getItem("gl-chess-clock"));
       if (t > 0 && t < TCS.length) {
@@ -207,6 +209,44 @@ export function Chess({ locale }: { locale: Locale }) {
     setMood(m);
     setQuip(text);
   }, []);
+
+  // An unfinished game against Hops or on one device comes back on the next visit (28 Nov 2026: most chess rounds were left
+  // part way; a game is long). Only untimed games: a clock can't be paused fairly. Kept as the moves from the start.
+  const resumeSaved = () => {
+    let sv: { m: AnyVsMode; mv: [number, number, string?][] } | null = null;
+    try {
+      sv = JSON.parse(localStorage.getItem(SAVE) || "null");
+    } catch {
+      sv = null;
+    }
+    if (!sv || !Array.isArray(sv.mv) || !sv.mv.length || sv.m === "online") return;
+    let st = fromFEN(START);
+    const ln: { s: State; m: Move | null; san: string }[] = [{ s: st, m: null, san: "" }];
+    const stk: State[] = [];
+    const hist: string[] = [];
+    for (const [f, t, pr] of sv.mv) {
+      const m = legal(st).find((x) => x.from === f && x.to === t && (x.promo ?? "") === (pr ?? ""));
+      if (!m) return;
+      const n = make(st, m);
+      ln.push({ s: n, m, san: san(st, m) });
+      stk.push(st);
+      hist.push(key(n));
+      st = n;
+    }
+    if (outcome(st, hist).over) return;
+    setMode(sv.m);
+    setTally(readTally(`chess-${sv.m}`));
+    setState(st);
+    setStack(stk);
+    setHistory(hist);
+    setLine(ln);
+    setLast(ln[ln.length - 1].m);
+    try {
+      localStorage.setItem("gl-room-pick-chess", sv.m);
+    } catch {
+      /* not kept */
+    }
+  };
 
   const reset = useCallback(
     (m: AnyVsMode) => {
@@ -263,6 +303,14 @@ export function Chess({ locale }: { locale: Locale }) {
     },
   });
   const online = mode === "online";
+  useEffect(() => {
+    try {
+      if (online || over || tc !== 0 || line.length < 2) localStorage.removeItem(SAVE);
+      else localStorage.setItem(SAVE, JSON.stringify({ m: mode, mv: line.slice(1).map((e) => (e.m!.promo ? [e.m!.from, e.m!.to, e.m!.promo] : [e.m!.from, e.m!.to])) }));
+    } catch {
+      /* storage blocked */
+    }
+  }, [line, mode, over, online, tc]);
   const round = useOnlineRound({
     table,
     locale,

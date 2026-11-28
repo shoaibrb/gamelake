@@ -14,6 +14,7 @@ const EXTRA_FOLDERS: Record<string, string[]> = {
   rooftop: ["/rooftop/"],
   pool: ["/pool/"],
   penalty: ["/penalty/"],
+  streetfootball: ["/streetfootball/"],
   towerdefense: ["/towerdefense/"],
   goose: ["/goose/"],
   puddle: ["/puddle/"],

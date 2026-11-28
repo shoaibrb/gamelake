@@ -1209,7 +1209,7 @@ export function KiteFight({ locale }: { locale: Locale }) {
 
   const findSteps: (string | null)[] =
     mode === "public"
-      ? [x.stepRoom, others === null ? null : x.stepPeople(others), you >= 0 && skyReady ? x.stepSquad(labelOf(you ^ 1)) : null, x.stepGo]
+      ? [x.stepRoom, !others ? null : x.stepPeople(others), you >= 0 && skyReady ? x.stepSquad(labelOf(you ^ 1)) : null, x.stepGo]
       : [x.stepRoom, x.stepSquad(names.current[(follow.current ^ 1) % SEATS] ?? ""), x.stepGo];
   const findingCard = (
     <div className={s.finding} role="status">

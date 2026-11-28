@@ -176,6 +176,8 @@ export const TABLE_GAMES = {
   koikoi: { kind: "turn", seats: { min: 2, max: 2 }, turnS: 40, options: { length: { values: ["3", "6", "12"], default: "6", tag: true } } },
   // Penalty Shootout: 1v1, both choose at once (shot vs dive) with a ~12 s clock (a pending turn gets twice turnS), the table judges with the engine
   penalty: { kind: "live", seats: { min: 2, max: 2 } },
+  // Street Football (playtest): the host's page runs the match, the table relays; friends only (Hops can't take an online seat)
+  streetfootball: { kind: "live", seats: { min: 2, max: 2 }, friendsOnly: true, noHops: true },
   dinorun: { kind: "race", seats: { min: 2, max: 2 }, race: "score", duration: 180 },
   pingpong: { kind: "live", seats: { min: 2, max: 2 } },
   airhockey: { kind: "live", seats: { min: 2, max: 2 } },
@@ -461,6 +463,8 @@ export type SeatInfo = {
   here: boolean;
   /** Hops is playing this seat (an empty seat filled when the game started, or a player who left). */
   bot?: boolean;
+  /** The player's country (two letters, from their connection), shown as a small flag beside the name. */
+  cc?: string;
   /** Turns in a row this player let run out; in a 2-player game Hops covered the first, a second loses. */
   missed?: number;
 };

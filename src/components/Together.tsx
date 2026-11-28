@@ -88,6 +88,7 @@ export function Together({ locale }: { locale: Locale }) {
   const [online, setOnline] = useState<Set<string>>(() => new Set());
   const [ch, setCh] = useState<ChallengeList | null>(null);
   const [recent, setRecent] = useState<RecentTable[]>([]);
+  const [away, setAway] = useState<{ code: string; text: string } | null>(null);
   const [favs, setFavs] = useState<Game[]>([]);
   const [chip, setChip] = useState<"mine" | "most" | "all" | null>(null);
   const [allOpen, setAllOpen] = useState(false);
@@ -188,7 +189,7 @@ export function Together({ locale }: { locale: Locale }) {
 
   const take = async (q: { game?: string; code?: string }) => {
     setMsg("");
-    const r = await takeChallenge(q).catch(() => ({ code: null }));
+    const r = await takeChallenge({ ...q, locale }).catch(() => ({ code: null }));
     if (r.code) location.href = `/t/${r.code}`;
     else {
       setMsg(t.gone);
@@ -569,13 +570,23 @@ export function Together({ locale }: { locale: Locale }) {
                         className={`${x.out} ${x.small}`}
                         href={`${href(g, "invite")}${r.size > 2 ? `&seats=${r.size}` : ""}`}
                         rel="nofollow"
-                        onClick={() => {
+                        onClick={(e) => {
                           const people = r.others.filter((o) => o.id);
                           if (people.length) askRematch({ game: r.game, to: people.map((o) => o.id!), names: people.map((o) => o.name), hats: people.map((o) => o.hat) });
+                          else if (one) {
+                            // nobody at that table can be asked (they had no account): they're busy or gone, like anyone who left
+                            e.preventDefault();
+                            setAway({ code: r.code, text: (Math.random() < 0.5 ? tg.busyNow : tg.offlineNow)(first.name) });
+                          }
                         }}
                       >
                         {one ? tg.rematch : tg.inviteAgain}
                       </a>
+                      {away?.code === r.code && (
+                        <small className={t2.awayNote} role="status">
+                          {away.text}
+                        </small>
+                      )}
                     </li>
                   );
                 })}

@@ -1,5 +1,6 @@
 "use client";
 
+import { visitStage } from "@/lib/visit";
 import { DndEye } from "../shared/DndEye";
 import {
   useEffect,
@@ -214,6 +215,11 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
     if (first) setPicked(first.id);
   }, []);
   const c = st ? caseOf(st.c) : caseOf(picked);
+  // where a round stops: case number, locks and flags so far, the newest one (Admin › Games › Escape Room › Modes)
+  const progress = st ? `c${CASES.findIndex((k) => k.id === st.c) + 1}:${st.f.length}:${st.f[st.f.length - 1] ?? ""}` : "";
+  useEffect(() => {
+    if (progress) visitStage("escaperoom", progress);
+  }, [progress]);
   // each case plays its own quiet track (music stays off until the player turns it on); the gallery keeps only its drone in the dark
   const dark = !!st?.f.includes("dark");
   useEffect(() => {
@@ -931,7 +937,7 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
 
   /* ---------------- cards ---------------- */
   const files = (
-    <div className={e.files}>
+    <div className={e.files} data-gl-menu="">
       <span className={e.kick}>{x.caseFiles}</span>
       {(() => {
         // one case open (the one picked), the others on a shelf under it: the card never grows with the number of cases

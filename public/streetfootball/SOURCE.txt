@@ -1,0 +1,11 @@
+Street Football art (28 Nov 2026)
+
+court.glb  warehouse court props from Poly Haven (CC0): barrel_03, modular_street_seating, metal_trash_can, boombox,
+           plastic_crate_01/02, hanging_industrial_lamp, old_tyre, utility_box_01, wooden_crate_02; goals and nets
+           modelled in Blender for GameLake. Textures cut to 512 px, meshopt.
+back/floor/ceil/sideL/sideR.webp  the warehouse walls, floor and roof, lit and rendered in Blender (Cycles) for GameLake
+           from Poly Haven CC0 textures (brick, concrete, corrugated metal); stored at exposure -1, drawn at x2.
+sky.webp, env.webp  Poly Haven CC0 sky (equirect), cut down.
+ball.glb   Poly Haven CC0 football texture on a sphere.
+player.glb the player character made by Shoaib in Tripo, rigged and animated with Adobe Mixamo (Mixamo animations
+           may be used in games), weights cleaned in Blender. Shirt, trousers, shoes and hair are recoloured in the shader.

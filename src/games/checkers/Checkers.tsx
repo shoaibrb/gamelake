@@ -60,6 +60,7 @@ const blank = (): State => ({ b: new Array(64).fill(0), turn: 1, quiet: 0 });
 type OnlineG = { b: number[]; turn: Side; side: Side; last: Move | null; ply: number; end: string | null };
 
 type View = { b: number[]; ids: number[] };
+const SAVE = "gl-checkers-save";
 type Snap = { state: State; ids: number[]; hist: string[] };
 type Ghost = { id: number; sq: number; v: number };
 
@@ -118,7 +119,7 @@ export function Checkers({ locale }: { locale: Locale }) {
     if (code) {
       reset("online");
       void table.join(code.toUpperCase());
-    }
+    } else resumeSaved();
     try {
       worker.current = new Worker(new URL("./bot.worker.ts", import.meta.url));
     } catch {
@@ -131,6 +132,53 @@ export function Checkers({ locale }: { locale: Locale }) {
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // An unfinished game against Hops or on one device comes back on the next visit (29 Nov 2026: like Chess, most
+  // checkers rounds were left part way). Kept as the position and the repeat history; take-backs start afresh.
+  const resumeSaved = () => {
+    let sv: { m: AnyVsMode; s: State; h: string[] } | null = null;
+    try {
+      sv = JSON.parse(localStorage.getItem(SAVE) || "null");
+    } catch {
+      sv = null;
+    }
+    const ok =
+      sv &&
+      sv.m !== "online" &&
+      ["easy", "medium", "hard", "2p"].includes(sv.m) &&
+      Array.isArray(sv.s?.b) &&
+      sv.s.b.length === 64 &&
+      sv.s.b.every((v) => [-2, -1, 0, 1, 2].includes(v)) &&
+      (sv.s.turn === 1 || sv.s.turn === -1) &&
+      Number.isFinite(sv.s.quiet) &&
+      Array.isArray(sv.h) &&
+      sv.h.length > 1;
+    if (!ok || !sv) return;
+    const st: State = { b: sv.s.b.slice(), turn: sv.s.turn, quiet: sv.s.quiet };
+    const h = sv.h.filter((k) => typeof k === "string").slice(-200);
+    if (outcome(st, h).over || !legal(st).length) return;
+    setMode(sv.m);
+    setTally(readTally(`checkers-${sv.m}`));
+    setState(st);
+    setView({ b: st.b, ids: startIds(st) });
+    setHist(h);
+    if (sv.m === "2p") say("idle", st.turn === 1 ? x.greenTurn : x.woodTurn);
+    else say("idle", v.yourTurn);
+    try {
+      localStorage.setItem("gl-room-pick-checkers", sv.m);
+    } catch {
+      /* not kept */
+    }
+  };
+
+  useEffect(() => {
+    try {
+      if (mode === "online" || over || hist.length < 2) localStorage.removeItem(SAVE);
+      else localStorage.setItem(SAVE, JSON.stringify({ m: mode, s: state, h: hist.slice(-200) }));
+    } catch {
+      /* storage blocked */
+    }
+  }, [state, hist, mode, over]);
 
   const later = (fn: () => void, ms: number) => {
     timers.current.push(setTimeout(fn, ms));

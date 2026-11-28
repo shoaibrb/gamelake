@@ -154,6 +154,7 @@ const HuddleUp = dynamic(() => withSlices(import("@/games/huddleup/HuddleUp")).t
 const ThreeLegged = dynamic(() => withSlices(import("@/games/threelegged/ThreeLegged")).then((m) => m.ThreeLegged));
 const Pool = dynamic(() => withSlices(import("@/games/pool/Pool")));
 const Penalty = dynamic(() => withSlices(import("@/games/penalty/Penalty")).then((m) => m.Penalty));
+const StreetFootball = dynamic(() => withSlices(import("@/games/streetfootball/StreetFootball")).then((m) => m.StreetFootball));
 const Seesaw = dynamic(() => withSlices(import("@/games/seesaw/Seesaw")).then((m) => m.Seesaw));
 const Duet = dynamic(() => withSlices(import("@/games/duet/Duet")).then((m) => m.Duet));
 const MindDial = dynamic(() => withSlices(import("@/games/minddial/MindDial")).then((m) => m.MindDial));
@@ -403,6 +404,8 @@ function GameSwitchInner({ id, locale, v, deck, fallback }: { id: string; locale
         <Pool locale={locale} />
       ) : id === "penalty" ? (
         <Penalty locale={locale} />
+      ) : id === "streetfootball" ? (
+        <StreetFootball locale={locale} />
       ) : id === "seesaw" ? (
         <Seesaw locale={locale} />
       ) : id === "duet" ? (

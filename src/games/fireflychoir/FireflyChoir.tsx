@@ -1179,7 +1179,7 @@ export function FireflyChoir({ locale }: { locale: Locale }) {
   );
 
   const findSteps: (string | null)[] =
-    mode === "public" ? [x.stepRoom, others === null ? null : x.stepPeople(others), x.stepGo] : [x.stepRoom, x.stepGo];
+    mode === "public" ? [x.stepRoom, !others ? null : x.stepPeople(others), x.stepGo] : [x.stepRoom, x.stepGo];
   const findingCard = (
     <div className={s.finding} role="status">
       <div className={s.flyer} aria-hidden="true" style={{ ["--g" as string]: GLOWS[glow] }}>

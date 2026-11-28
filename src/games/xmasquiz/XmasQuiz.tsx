@@ -1,5 +1,6 @@
 "use client";
 
+import { visitStage } from "@/lib/visit";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import { gameName } from "@/lib/gameNames";
@@ -137,6 +138,11 @@ export function XmasQuiz({ locale, pack: fixedPack }: { locale: Locale; pack?: P
   const [mode, setMode] = useState<Mode>("solo");
   const [pack, setPack] = useState<PackChoice>(fixedPack ?? "mix");
   const [count, setCount] = useState(10);
+  // Timer off (28 Nov 2026 audit: most quitters left after 3–10 answers, many hosting the quiz for a room): no clock, every
+  // right answer is worth 100, and the round is practice so the boards stay comparable.
+  const [clock, setClock] = useState(true);
+  const clockRef = useRef(true);
+  clockRef.current = clock;
   const [players, setPlayers] = useState(2);
   const [g, setG] = useState<Local | null>(null);
   const [left, setLeft] = useState(LIMIT);
@@ -234,7 +240,7 @@ export function XmasQuiz({ locale, pack: fixedPack }: { locale: Locale; pack?: P
       setG((cur) => {
         if (!cur || cur.phase !== "ask" || cur.picks[cur.i] !== null) return cur;
         const right = opt === 0;
-        const secs = Math.max(0, (deadline.current - Date.now()) / 1000);
+        const secs = clockRef.current || cur.daily ? Math.max(0, (deadline.current - Date.now()) / 1000) : 0;
         const pts = points(right, secs, LIMIT);
         const picks = cur.picks.slice();
         picks[cur.i] = opt;
@@ -255,16 +261,21 @@ export function XmasQuiz({ locale, pack: fixedPack }: { locale: Locale; pack?: P
     [],
   );
 
+  // how far a round got (Admin › Games › Christmas Quiz › Modes shows where quitters stopped)
+  useEffect(() => {
+    if (g && !online) visitStage("xmasquiz", `q${g.i + 1}/${g.qs.length}`);
+  }, [g?.i, g?.qs.length, online, g]);
+
   // the clock
   useEffect(() => {
-    if (!g || g.phase !== "ask" || online) return;
+    if (!g || g.phase !== "ask" || online || (!clock && !g.daily)) return;
     const id = setInterval(() => {
       const secs = (deadline.current - Date.now()) / 1000;
       setLeft(Math.max(0, secs));
       if (secs <= 0) answer(-1);
     }, 100);
     return () => clearInterval(id);
-  }, [g?.phase, g?.i, online, answer, g]);
+  }, [g?.phase, g?.i, online, answer, g, clock]);
 
   // Hops reacts to a reveal
   useEffect(() => {
@@ -311,7 +322,7 @@ export function XmasQuiz({ locale, pack: fixedPack }: { locale: Locale; pack?: P
       score: sc.reduce((a, b) => a + b, 0) / cur.players,
       difficulty: cur.daily ? "xmasquiz-daily" : cur.players > 1 ? "xmasquiz-party" : "xmasquiz-solo",
       daily: cur.daily && first ? cur.daily : null,
-      practice: !!cur.daily && !first,
+      practice: (!!cur.daily && !first) || (!cur.daily && !clockRef.current),
     });
     if (cur.daily && first) {
       const rec = { r: right, n, pts: sc[0] };
@@ -603,7 +614,7 @@ export function XmasQuiz({ locale, pack: fixedPack }: { locale: Locale; pack?: P
         body = (
           <>
             {board}
-            {question(it, g.qs[g.i], g.players > 1 ? t.turnOf(t.player(who + 1)) : reveal ? "" : `${Math.ceil(left)} s`, reveal ? null : left / LIMIT)}
+            {question(it, g.qs[g.i], g.players > 1 ? t.turnOf(t.player(who + 1)) : reveal || (!clock && !g.daily) ? "" : `${Math.ceil(left)} s`, reveal || (!clock && !g.daily) ? null : left / LIMIT)}
             {answerList(it, order, { picked: g.picks[g.i], reveal, onPick: reveal ? undefined : answer, hint: teachOn && !g.daily })}
             {reveal && verdict(it, g.picks[g.i], g.gained[g.i])}
             {reveal && (
@@ -679,6 +690,7 @@ export function XmasQuiz({ locale, pack: fixedPack }: { locale: Locale; pack?: P
         options: [
           ...(ny ? [] : [{ label: t.packTitle, items: (["mix", ...PACKS] as PackChoice[]).map((id) => ({ id, label: t.packs[id].name })), value: pack, onPick: (id: string) => setPack(id as PackChoice) }]),
           { label: t.countTitle, items: [10, 15, 20].map((n) => ({ id: String(n), label: String(n) })), value: String(count), onPick: (id: string) => setCount(Number(id)) },
+          { label: t.clockTitle, items: [{ id: "on", label: t.clockOn }, { id: "off", label: t.clockOff }], value: clock ? "on" : "off", onPick: (id: string) => setClock(id === "on") },
         ],
         onPlay: (m) => {
           if (m === "solo") {

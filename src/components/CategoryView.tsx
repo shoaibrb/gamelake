@@ -1,4 +1,5 @@
 import { IntentLink as Link } from "@/components/IntentLink";
+import { orgRef } from "@/lib/orgSchema";
 import { countLine } from "@/lib/countLine";
 import type { Category } from "@/lib/games";
 import {
@@ -57,7 +58,7 @@ export function CategoryView({
       description: c.description,
       url,
       inLanguage: hreflang[locale],
-      publisher: { "@type": "Organization", name: "GameLake", url: siteUrl },
+      publisher: orgRef,
       mainEntity: {
         "@type": "ItemList",
         numberOfItems: c.list.length,

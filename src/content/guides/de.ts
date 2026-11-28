@@ -1128,6 +1128,30 @@ const de: GuideSet = {
         ["Was zählt die Bestenliste?", "Deine Sterne aus allen geschafften Levels: Weniger Fehlversuche in mehr Levels bringen dich nach oben."],
       ],
     },
+    streetfootball: {
+      intro:
+        "Straßenfußball ist ein kostenloses 3D-Fußballspiel im Browser: ein Eins gegen Eins auf einem Platz in einer alten Lagerhalle. Lauf, spring, köpf den Ball, nimm ihn volley, grätsch rein und füll deine Super-Leiste für einen Schuss in Flammen, der den Gegner umhaut. Spiel gegen Hops auf Leicht, Normal oder Schwer, zu zweit an einer Tastatur, oder schick einem Freund einen Link und spielt online. Wer zuerst fünf Tore hat, gewinnt, oder spiel 90 Sekunden oder zweieinhalb Minuten. Ohne Download und Anmeldung.",
+      howTo: [
+        "Lauf mit A und D (oder den Pfeiltasten) und spring mit W. Das Tor, auf das du spielst, ist auf der anderen Seite; dein eigenes hinter dir.",
+        "Drück die Leertaste zum Schießen. Am Boden ist es ein Torschuss, in der Luft ein Volley. Halte Richtung Tor für einen harten, flachen Schuss oder nach hinten für einen Lupfer.",
+        "Drück E, um zu springen und zu köpfen. Ein Kopfball oben im Sprung schickt den Ball Richtung Tor.",
+        "Drück S für eine Grätsche. Erreichst du zuerst den Ball, fliegt er weg; triffst du nur den Spieler, ist es ein Foul. Das zweite Foul gibt Gelb, das dritte Rot, und der Gegner bekommt ein Tor.",
+        "Liegt der Ball hinter dir, drück die Leertaste: ab Kniehöhe ein Fallrückzieher über den Kopf, am Boden eine Drehung, die mit einem Schuss endet. Läufst du rückwärts auf einen rollenden Ball, drehst du dich von selbst mit ihm.",
+        "Jede gute Ballberührung füllt deine Super-Leiste. Ist sie voll, ist dein nächster Schuss oder Kopfball ein Super: Der Ball fängt Feuer und haut jeden um, den er trifft.",
+      ],
+      tips: [
+        "Jag den Ball nicht bis vor dein eigenes Tor: Lauf an ihm vorbei und lass die Drehung ihn herausbringen.",
+        "Heb dir den Super für einen Ball vor dem Tor auf. Trifft er den Gegner, fällt der um, aber der Ball prallt ab.",
+        "Grätsch nur, wenn du zuerst am Ball bist. Nach zwei Fouls bist du eine Grätsche von einem geschenkten Tor entfernt.",
+        "Kopfbälle gewinnen die hohen Bälle. Spring früh, wenn der Ball auf dich herunterfällt.",
+      ],
+      faq: [
+        ["Kann ich mit einem Freund spielen?", "Ja. Am Computer wählst du 2 Spieler und teilt euch die Tastatur (A D W E Leertaste S gegen die Pfeiltasten, / und Enter). Online schickst du deinem Freund den Link von der Startkarte: Das Spiel beginnt, sobald er ihn öffnet."],
+        ["Kann ich auf dem Handy spielen?", "Ja. Dreh das Handy quer; mit den Tasten auf dem Bildschirm läufst, springst, köpfst, grätschst und schießt du."],
+        ["Warum zählte der Ball oben auf dem Tor nicht?", "Ein Tor zählt nur, wenn der Ball unter der Latte hineingeht. Oben ist jedes Tor mit einem Netz geschlossen, und der Ball rollt zurück ins Spiel."],
+        ["Ist das Spiel fertig?", "Es ist ein Spieltest: neu und noch in Arbeit. Wenn sich etwas falsch anfühlt, sag es uns mit Problem melden unter dem Spiel."],
+      ],
+    },
     penalty: {
       intro:
         "Elfmeterschießen ist ein kostenloses 3D-Elfmeterspiel im Browser. Fünf Schüsse pro Seite gegen Hops, dann Sudden Death: Du schießt und du hältst. Wisch durch den Ball, um den Schuss zu platzieren, wisch im Bogen, um ihn mit Effet in den Winkel zu drehen, oder lupf ihn über einen Torwart, der zu früh springt. Im Tor liest du den Anlauf des Schützen und hechtest beim Schuss. Spiel gegen Hops auf Leicht, Normal oder Schwer, oder online mit einem Link gegen Freunde. Kein Download, keine Anmeldung und kein Geld: nur Fußball.",

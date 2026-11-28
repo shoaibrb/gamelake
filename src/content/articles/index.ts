@@ -56,6 +56,7 @@ import fruitOrder from "./en/fruit-merge-fruit-order";
 import poolHowToPlay from "./en/how-to-play-pool";
 import poolRack from "./en/how-to-rack-pool-balls";
 import penaltyHowToPlay from "./en/how-to-play-penalty-shootout";
+import streetFootballHowToPlay from "./en/how-to-play-street-football";
 import hardestHowToPlay from "./en/how-to-play-hardest-game";
 import scribbleHowToPlay from "./en/how-to-play-scribble-scuffle";
 import puddleHowToPlay from "./en/how-to-play-puddle-to-sea";
@@ -359,6 +360,7 @@ export const articles: Article[] = [
   poolHowToPlay,
   poolRack,
   penaltyHowToPlay,
+  streetFootballHowToPlay,
   hardestHowToPlay,
   scribbleHowToPlay,
   puddleHowToPlay,

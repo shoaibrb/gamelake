@@ -16,7 +16,9 @@ names from Ahrefs KR (plan + table in the project doc gamelake-korean-plan), Kor
 (extract.mjs finds locale objects missing nl/sv, translate.py writes them with the API, apply.mjs splices them; run it again after other
 chats add strings). Articles: Dutch and Swedish get ONLY the guides people search for in those markets (Shoaib, 16 Nov: games site, not a
 blog; list and Ahrefs volumes in `scripts/locales/pipeline/gen_articles.py`); every game, its page guide and the UI are fully translated.
-Site operator (legal pages): Escenders (escenders.com). Contact: hello@gamelake.com.
+Site operator: GameLake itself (Shoaib, 29 Nov 2026: Escenders, his content/AI agency, removed from the footer, About, Privacy,
+mail template and schema so GameLake isn't tied to it). His Single Member Company (SECP) registration for GameLake is due early
+Dec 2026: then put its registered name on the Privacy/Terms pages (12 languages) and as `legalName` in orgSchema.ts. Contact: hello@gamelake.com.
 
 **Content rule (Shoaib, 9 Nov 2026): GameLake does not use Israel's name, flag or anything related anywhere (games, data,
 guides, words, pictures), and does not target that audience (no Hebrew locale, no marketing there).** On maps and outlines that
@@ -972,6 +974,20 @@ Shoaib approved the triage of every sitemap URL against 3 months of Search Conso
   page (pos 10.8, 1,253 impressions). A new variation needs an entry there (the type check fails without one).
 - `/stockfish/*` (the chess engine's files) answers `X-Robots-Tag: noindex` (public/_headers): Google had indexed /stockfish/.
 
+## Organization schema (29 Nov 2026)
+Perplexity described GameLake as "made with AI on Gamelake" with single-digit play counts, mixing it up with other "GameLake"
+sites (gamelake.net, the old flash portal once at gamelake.com). `src/lib/orgSchema.ts` is now the ONE place that says who
+GameLake is: `orgNode` (`@id` https://gamelake.com/#org, slogan, founding date, `disambiguatingDescription`, all 12 languages,
+founder = the author page's `#person`, contact; no parent company) and `orgGraph()` (Organization + WebSite + WebPage), printed
+on every language's home page and on the About page. Every other page's `publisher` is `orgRef` (same `@id`), so they all point
+at one entity. Never write a second Organization object for GameLake by hand: import from orgSchema.ts.
+**Standing task: when GameLake gets a new official profile or a better listing, add its exact URL to `ORG_SAME_AS`** (only pages
+that are GameLake's own and link back to gamelake.com; check the address first, a wrong one does more harm than none).
+Live now (29 Nov 2026, URLs from Shoaib): Instagram and Pinterest @gamelake_, Product Hunt, AlternativeTo, Peerlist, Indie Hackers,
+SaaSHub, LaunchBuff. Still to add when Shoaib sends the exact URLs: Uneed, Microlaunch, Fazier, IndieDB, Curlie; later Wikidata,
+Crunchbase, a LinkedIn company page, YouTube/TikTok/X if made. Not personal profiles (shoaibanjum.itch.io is Shoaib's, not GameLake's). After a change: Google's
+Rich Results Test on the home page, then ask Search Console to recrawl it.
+
 ## Authors (27 Nov 2026)
 Bylines link to an author page ON GameLake (`/authors/<id>/`, `AuthorView.tsx`, ProfilePage + Person with sameAs), not to
 LinkedIn or their site directly (Shoaib asked for the better choice: the page keeps readers and link value here and ties the
@@ -1805,6 +1821,25 @@ pages dev (and a node sim for anything timed). Games that can't be played agains
    no CI job that commits them): they once made the repo 1.3 GB. Keep them in the cloud workspace, and save the
    ones worth keeping to Shoaib's computer, `C:\Users\Shoaib\OneDrive\Documents\GameLake` (connected folder;
    screenshots in `screenshots\<game>\`, backups in `backups\`).
+
+## Street Football (playtest, 28 Nov 2026)
+`src/games/streetfootball/` (id `streetfootball`, /games/street-football/ in every language, `playtest: true`, `indexIn: ["en"]` until the per-market
+Ahrefs check; genre sports). A 1v1 3D kickabout in a brick warehouse (Shoaib's playtest artifact 667041fe…, approved "I guess this is alright");
+the big-head kafa topu version comes later. `play/game.js` (plain JS, `mountStreet(root, host)`, three.js via import() behind the start card):
+the court, Tripo/Mixamo players (`public/streetfootball/`, SOURCE.txt; brown and black hair, red you / teal Hops), the ball, Hops' bot (3 levels),
+kicks/volleys/headers/slides/bicycle kicks (Space with the ball behind you from knee height up; on the ground a spin turn), the Super bar
+(fire shot that knocks the other player down), fouls (2nd = yellow, 3rd = red = a free goal), its own HUD (`data-sf` slots: Menu, Hops' face,
+the shared AudioMenu, full screen, names, score, clock, Super meters, keys line, toasts). Inputs are latched (a press between physics steps is
+never lost). Test hooks `window.__st` (sim, endNow, running, score, ball, P) with `__GL_TEST__`.
+`StreetFootball.tsx`: GameShell own frame; start card = How hard, match length (90 s / 2:30 / first to 5), Kick off vs Hops, 2 players (one
+keyboard, computers only) and the friend box: a private table is made AS THE PAGE OPENS (`table.ready(2)`, the PairStart pattern; crawlers
+skipped; swapped after `REMAKE_MS`), with the code, Copy and Send; a `?table=` link joins. End card `fullTime()` (scoreboard, stats, XP, buttons on
+chalk-white paper; the online one shows the seats' names and the host's score). Phones play sideways only, in full screen (Kick off asks for it).
+Online 1v1: live plugin `tables/src/plugins/streetfootball.ts` (hz 0, relay): seat 0 runs the match and sends state ~30/s (`{k:"s"}`), seat 1 runs
+its own player locally and sends its keys as counters (`{k:"i"}`) and is pulled toward the host's ball/players; score, cards and the clock come
+from the host; the table ends the round on the host's `ov` or when a seat turns bot (that person left). Tests `/home/claude/tests/sf/play.py
+<base> pc|ph|up` (start card to the end card), `net.py` (wrangler dev 8788 + pages dev 8790: code, join, both running, the guest's player moves
+on the host, a goal syncs, both end cards; press keys after the kick-off pause), `cover.py` (cover from a staged frame of the real scene).
 
 ## Penalty Shootout (23 Nov 2026)
 `src/games/penalty/` (id `penalty`, /games/penalty-kick/; slugs on each market's term, Ahrefs in games.ts and the project doc
@@ -4038,6 +4073,38 @@ Couples covers (26 Nov 2026, Shoaib approved the "Cover direction" page): every 
 `scripts/covers/couples/velvet.py` (writes couples/<id>.js, incl. thisorthat and drawtogether, which override covers.js); no words on them.
 Edit velvet.py, run it, then render.py <ids> and scripts/og/make.py.
 
+## Filler players (29 Nov 2026)
+Shoaib (from Poki's and CrazyGames' data): empty lobbies lose people, so ordinary-looking filler players fill them. `tables/src/persona.ts`:
+`persona(rand, near, taken)` = a name (per country), frame/avatar by level (levels mostly low), a flag (US, GB, AU, CA and EU first; one in
+three from the player's own country; never IL). A filler is a `Player` with `bot: true, fill: true` (uid `hop-<i>`): the table plays it
+with the game's Hops brain and treats it as Hops everywhere that matters (no results written for it, no "played with", never chats,
+can't be made host), but `view()` shows it as a person (no `bot`, no `id`, a `cc`). Every person's seat shows a flag too (`x-cc` from
+functions/rt, `SeatInfo.cc`, `.flag` in Online.tsx), so fillers don't stand out.
+- Where: quick match (functions/rt `/match` → table `/fill` 5–9 s in, takes the table off its queue; not with "real players only"),
+  a public open challenge (`/challenge` scope 0 → `/fill` 5–9 s, drops the listing), and fillers' own challenges: Lobby `/ch-list`
+  shows a count for EVERY fillable game (`botBoard`: the 3 most played games 120–480, the rest of the top 8 24–110, the 6 most quit
+  8–40, others 2–15; seeded per game and 10-minute slot), `/ch-take` takes a real person's challenge first, else answers `bot: true`
+  and functions/rt opens a table with the filler seated (`/host-filler`) for the taker. `/info` names the filler as host.
+- A posted challenge has no code or link (that's Play a friend): the card offers Play Hops while you wait (`table.park()`) and Go back
+  (`table.park(false)` + close; accounts only). A host who parked is still filled at 5–9 s: the filler sits, the game waits
+  (`someoneAway`), and the host gets the "{name} took your challenge" pop-up (`tellTaken` → `inbox:<uid>` `/push`, else `notify`);
+  Play now → /t/<code> seats them back and the game starts. Test `/home/claude/tests/fill/park.py`.
+- `fillable(game)`: never couples/partner games, friendsOnly, noHops, io rooms (they have named Hops blobs) or solo tables; the table also
+  needs a turn plug-in's `bot` (`canFill`). Reversi, for example, has no online Hops move, so no fillers.
+- Races (`raceFillers`): a filler never sees the puzzle. In a "first" race it finishes at its pace (`Race.pace`: mostly 1.02–1.42×,
+  one in five 0.8–1.0×) of the time the quickest person is heading for (4 minutes until they pass 5%, never under 20 s); in a score
+  race it holds 0.6–1.2× the best person's score. Stepped on every race message and by the alarm every 1.5 s.
+- Fillers accept every rematch (their vote is set at the end of each round; 1 person + fillers may rematch), say hi now and then at the
+  start, gg at the end, rarely something mid-game, and answer a person's emotes (70%, in kind; at most one filler emote every 6 s).
+  Emotes are emoji only since 29 Nov 2026 (`emotes` in onlineStrings, the same ten in every language; the picker is a 5-wide grid).
+- Friends › Play again: a row whose player has no account (a filler) answers Rematch with "{name} is busy right now" or "… is offline"
+  (`busyNow`/`offlineNow` in togetherStrings) instead of opening a new table.
+- Difficulty: fillers play each game's Hops move (`plugin.bot`), mostly Normal strength. Easy/Hard per filler would need a level in
+  each plug-in's `bot`.
+- io finding cards no longer say "You're the first one here" (the people line is left out at 0).
+- Test `/home/claude/tests/fill/run.py` (wrangler dev 8788 + pages dev 8790: quick match, take a filler's challenge, a public challenge);
+  clear D1 `attempts` in .wrangler between many runs (register is rate-limited).
+
 ## Domain lock: copies of our files don't run (28 Nov 2026)
 `isCopiedHost()` in `src/lib/copySeen.ts` = an http(s) page that isn't one of our hosts, a local run, or a translation/cache
 proxy (`PROXY`: Google Translate serves us as `gamelake-com.translate.goog`; those readers play as normal and are not reported).
@@ -4051,3 +4118,20 @@ translate, ours, local on phone + desktop).
 Embeds wear the site's logo (28 Nov 2026, Shoaib: "embeds still show old logos"): the embed bar and its end-card line use
 `LogoMark` + lowercase "gamelake" like the header (not the round-cropped `HopsBadge`), and the blocked-embed page and the
 copy card show `/icon.svg` (the old play-button-and-waves mark is gone everywhere).
+
+## Quit audit fixes (28–29 Nov 2026)
+From Admin › Games (30 days) and a phone/desktop sweep of the 45 most opened games:
+- Phones in page view: the game's bottom row sat under the fixed tab bar (390 × 844, no browser full screen = every iPhone).
+  `src/lib/fitView.ts` (`keepGameInView`, started by PageTracker) scrolls the page after a tap in `[data-player]` so the game
+  clears `[data-tabbar]` (never past the game's own top). A new home/tab-bar layout must keep `data-tabbar` on the bar.
+- Start-card exits: start cards without `[data-gl-play]` carry `data-gl-menu` (Velvet title + pair card, Escape Room's case
+  files, Hangman, Gomoku), so visit.ts marks a round left there as `menu`. Give any new own start card one of the two.
+- `visitStage(game, stage)` (visit.ts): how far a round got, kept as its mode until a finish (Escape Room `c<n>:<flags>:<newest>`,
+  Christmas Quiz `q<i>/<n>`, talk decks `card<i>/<n>`): Admin › Games › a game › Modes shows where quitters stop. Use it in
+  long games (16 characters).
+- PairStart: `onAlone` ("On your own? Read all the questions", decks open as a list) and `onWait`/`waitLabel` (Draw Together:
+  draw here while the invite table waits; the shared round takes over when the partner sits). Pair-tile buttons take the
+  tile's ink (`.pairTile .ghost.ghost`): the jar look's cream `.ghost` made 21 Questions' Play here blank.
+- Christmas Quiz Timer On/Off (Off = practice, Daily always timed). Chess keeps an unfinished untimed game (`gl-chess-save`).
+- Tests (outside the repo, /home/claude/tests/quit): `scan.py ph|pc` (start-card button contrast by pixel diff), `fit.py`
+  (controls under the tab bar, iPhone profile), `t_pair.py`, `t_draw.py` (pages dev 8790 + tables 8788), `t_xq_chess.py`.

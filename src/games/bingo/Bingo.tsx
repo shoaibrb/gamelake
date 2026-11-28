@@ -130,6 +130,9 @@ export function Bingo({ locale, xmas = false, ny = false, startCaller = false }:
   const [pace, setPace] = useState<Pace>("normal");
   const [autoDab, setAutoDab] = useState(false);
   const [g, setG] = useState<Local | null>(null);
+  /** A game brought back from the last visit waits behind the start card until Play (no balls called meanwhile). */
+  const [held, setHeld] = useState(false);
+  const saveKey = `gl-bingo-save-${xmas ? "xmas" : ny ? "ny" : "pier"}`;
   const [dabs, setDabs] = useState<Set<number>[]>([]);
   const [teachOn, setTeachOn] = useState(false);
   const [lesson, setLesson] = useState<string | null>(null);
@@ -206,13 +209,58 @@ export function Bingo({ locale, xmas = false, ny = false, startCaller = false }:
     if (code) {
       setMode("online");
       void table.join(code.toUpperCase());
-    }
+    } else if (!startCaller) resumeSaved();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   /* ---------------- playing against Hops ---------------- */
+  // An unfinished game comes back on the next visit (29 Nov 2026: a bingo game is 5+ minutes and most were left part way).
+  const resumeSaved = () => {
+    let sv: { g: Local; d: number[][]; c: number; p: Pace; a: boolean; v: boolean } | null = null;
+    try {
+      sv = JSON.parse(localStorage.getItem(saveKey) || "null");
+    } catch {
+      sv = null;
+    }
+    const cg = sv?.g;
+    const nums = (a: unknown) => Array.isArray(a) && a.every((n) => Number.isInteger(n));
+    if (
+      !sv ||
+      !cg ||
+      (cg.style !== "75" && cg.style !== "90") ||
+      !Array.isArray(cg.mine) || !cg.mine.length || cg.mine.length > 2 || !cg.mine.every(nums) ||
+      !Array.isArray(cg.bots) || cg.bots.length !== 3 || !cg.bots.every(nums) ||
+      !nums(cg.order) || cg.order.length !== BALLS[cg.style] ||
+      !Number.isInteger(cg.k) || cg.k < 1 || cg.k >= cg.order.length ||
+      !Number.isInteger(cg.prize) || cg.prize < 0 || cg.prize >= PRIZES[cg.style].length ||
+      !Array.isArray(cg.winners) || cg.done ||
+      !Array.isArray(sv.d)
+    )
+      return;
+    setStyle(cg.style);
+    setCards(cg.mine.length);
+    if (sv.p === "slow" || sv.p === "normal" || sv.p === "fast") setPace(sv.p);
+    setAutoDab(!!sv.a);
+    setVoice(sv.v !== false);
+    setG({ ...cg, done: false });
+    setDabs(cg.mine.map((_, i) => new Set((sv!.d[i] ?? []).filter((n) => Number.isInteger(n)))));
+    setHeld(true);
+  };
+
+  useEffect(() => {
+    try {
+      if (mode !== "play" || !g || g.done || g.k < 1) {
+        if (!held) localStorage.removeItem(saveKey);
+      } else
+        localStorage.setItem(saveKey, JSON.stringify({ g, d: dabs.map((x) => [...x]), c: cards, p: pace, a: autoDab, v: voice }));
+    } catch {
+      /* storage blocked */
+    }
+  }, [g, dabs, mode, cards, pace, autoDab, voice, held, saveKey]);
+
   const start = () => {
     unlock();
+    setHeld(false);
     setEnd(null);
     setLesson(null);
     const rand = Math.random;
@@ -293,7 +341,7 @@ export function Bingo({ locale, xmas = false, ny = false, startCaller = false }:
 
   // the caller: one ball every few seconds
   useEffect(() => {
-    if (online || mode !== "play" || !g || g.done || end) return;
+    if (online || mode !== "play" || !g || g.done || end || held) return;
     const id = setTimeout(() => {
       setG((cur) => {
         if (!cur || cur.done) return cur;
@@ -318,7 +366,7 @@ export function Bingo({ locale, xmas = false, ny = false, startCaller = false }:
       });
     }, (g.k === 0 ? 1.5 : PACE[pace]) * 1000);
     return () => clearTimeout(id);
-  }, [g, online, mode, pace, end, voice, autoDab, lang, award, finish]);
+  }, [g, online, mode, pace, end, voice, autoDab, lang, award, finish, held]);
 
   useEffect(() => () => {
     if (botTimer.current) clearTimeout(botTimer.current);
@@ -387,6 +435,7 @@ export function Bingo({ locale, xmas = false, ny = false, startCaller = false }:
     if (botTimer.current) clearTimeout(botTimer.current);
     botTimer.current = null;
     setMode(m);
+    setHeld(false);
     setG(null);
     setEnd(null);
     setLesson(null);
@@ -708,10 +757,16 @@ export function Bingo({ locale, xmas = false, ny = false, startCaller = false }:
                       },
                     ],
               onPlay: (md) => {
+                // the game kept from the last visit carries on, unless the player changed its card style or count
+                if (held && md === mode && g && g.style === style && g.mine.length === cards) {
+                  unlock();
+                  setHeld(false);
+                  return;
+                }
                 if (md !== mode) toMode(md as Mode);
                 start();
               },
-              inPlay: mode === "play" && !!g && !g.done && !end,
+              inPlay: mode === "play" && !!g && !g.done && !end && !held,
               ask: mode === "play" && !g && !end,
         }
       }

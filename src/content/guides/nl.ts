@@ -1129,6 +1129,30 @@ const nl: GuideSet = {
         ["Wat telt de ranglijst?", "Je sterren uit alle gehaalde levels: minder missers in meer levels brengt je omhoog."],
       ],
     },
+    streetfootball: {
+      intro:
+        "Straatvoetbal is een gratis 3D-voetbalspel in je browser: een één tegen één op een veldje in een oude loods. Ren, spring, kop de bal, neem hem op de volley, zet een sliding in en vul je Super-balk voor een schot in vuur en vlam dat de ander omver blaast. Speel tegen Hops op Makkelijk, Normaal of Moeilijk, met z'n tweeën op één toetsenbord, of stuur een vriend een link en speel online. Wie het eerst vijf goals maakt, wint, of speel 90 seconden of tweeënhalve minuut. Zonder download en zonder account.",
+      howTo: [
+        "Loop met A en D (of de pijltjes) en spring met W. Het doel waar je op speelt is aan de overkant; je eigen doel ligt achter je.",
+        "Druk op Spatie om te schieten. Op de grond is het een schot op doel, in de lucht een volley. Houd richting het doel voor een hard, laag schot, of naar achteren voor een lobje.",
+        "Druk op E om te springen en te koppen. Een kopbal bovenin je sprong stuurt de bal richting het doel.",
+        "Druk op S voor een sliding. Ben je eerst bij de bal, dan schiet hij weg; haal je alleen de speler neer, dan is het een overtreding. De tweede is geel, de derde rood, en de ander krijgt een goal.",
+        "Ligt de bal achter je, druk dan op Spatie: vanaf kniehoogte een omhaal over je hoofd, op de grond een draai die eindigt in een schot. Ren je achteruit op een rollende bal, dan draai je vanzelf met hem mee.",
+        "Elke goede balaanraking vult je Super-balk. Is hij vol, dan is je volgende schot of kopbal een Super: de bal vat vlam en gooit iedereen die hij raakt omver.",
+      ],
+      tips: [
+        "Jaag de bal niet tot voor je eigen doel: loop erlangs en laat de draai hem eruit halen.",
+        "Bewaar je Super voor een bal voor het doel. Raakt hij de ander, dan valt die om, maar de bal stuitert terug.",
+        "Ga alleen sliden als je eerst bij de bal bent. Na twee overtredingen ben je één sliding verwijderd van een cadeaugoal.",
+        "Kopballen winnen de hoge ballen. Spring vroeg als de bal naar je toe valt.",
+      ],
+      faq: [
+        ["Kan ik met een vriend spelen?", "Ja. Kies op de computer 2 spelers en deel het toetsenbord (A D W E Spatie S tegen de pijltjes, / en Enter). Online stuur je je vriend de link op de startkaart: de wedstrijd begint zodra hij hem opent."],
+        ["Kan ik op mijn telefoon spelen?", "Ja. Draai je telefoon op z'n kant; met de knoppen op het scherm loop, spring, kop, slide en schiet je."],
+        ["Waarom telde de bal boven op het doel niet?", "Een goal telt alleen als de bal onder de lat door gaat. De bovenkant van elk doel is dicht met een net, en de bal rolt terug in het spel."],
+        ["Is het spel af?", "Het is een speltest: nieuw en nog in de maak. Klopt er iets niet, laat het weten met Probleem melden onder het spel."],
+      ],
+    },
     penalty: {
       intro:
         "Penaltyserie is een gratis 3D-penaltyspel in je browser. Vijf penalty's per kant tegen Hops, dan sudden death: je schiet en je keept. Veeg door de bal om je schot te plaatsen, buig je veeg om hem met effect in de kruising te krullen, of stift hem over een keeper die te vroeg duikt. In het doel lees je de aanloop van de nemer en duik je bij het schot. Speel tegen Hops op Makkelijk, Normaal of Moeilijk, of online tegen een vriend met een link. Geen download, geen account en geen geld: gewoon voetbal.",

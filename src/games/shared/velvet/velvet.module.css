@@ -1113,6 +1113,31 @@
   border: 2px solid var(--v-accent);
   font-weight: 800;
 }
+/* "Play here" sits on the tile's own paper, so it takes the tile's ink. Looks restyle .ghost for their dark backdrop
+   (the jar's cream text): on the paper tile that made the button blank (28 Nov 2026, 21 Questions' Same device). */
+.pairAlone {
+  appearance: none;
+  cursor: pointer;
+  display: block;
+  margin: 10px auto 0;
+  padding: 8px 12px;
+  border: 0;
+  background: none;
+  color: var(--v-panel-ink);
+  font: 700 0.9rem/1.3 var(--font-sans, Figtree, system-ui, sans-serif);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.pairAlone:focus-visible {
+  outline: 2px solid var(--v-accent);
+  outline-offset: 2px;
+}
+.pairTile .ghost.ghost {
+  color: var(--v-panel-ink);
+  -webkit-text-fill-color: currentColor;
+  background: var(--v-choice);
+  border-color: var(--v-accent);
+}
 /* narrow cards: Same phone is one row (text, then its button) */
 @container pair (max-width: 519px) {
   .pairSame {

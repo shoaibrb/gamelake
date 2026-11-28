@@ -596,11 +596,18 @@ export function OnlineOverlay({
               <>
                 <h2 className={o.title} data-ol="title">{t.postedTitle}</h2>
                 <p className={ms.endBody}>{t.postedBody(clock(Math.max(0, table.posted.until - nowMs)))}</p>
-                {/* parking needs the "taken" pop-up or notification, which reach accounts only */}
+                {/* a posted challenge is for anyone: no code or link here (that's Play a friend). Leaving its card needs the
+                    "taken" pop-up or notification, which reach accounts only */}
                 {table.canHops && !hopsless && !!getAccount()?.user.username && (
-                  <button type="button" className={`${o.choice} ${o.choicePrimary}`} data-ol="choice" data-hot="" onClick={table.park}>
+                  <button type="button" className={`${o.choice} ${o.choicePrimary}`} data-ol="choice" data-hot="" onClick={() => table.park()}>
                     <span className={o.choiceIcon} aria-hidden="true" data-ol="ico"><HopsBadge size={22} /></span>
                     <span><b>{t.hopsMeanwhile}</b></span>
+                  </button>
+                )}
+                {!!getAccount()?.user.username && (
+                  <button type="button" className={o.choice} data-ol="choice" onClick={() => (table.park(false), closeOnline())}>
+                    <span className={o.choiceIcon} aria-hidden="true" data-ol="ico">←</span>
+                    <span><b>{t.goBack}</b></span>
                   </button>
                 )}
               </>
@@ -611,7 +618,7 @@ export function OnlineOverlay({
               </>
               )
             )}
-            {!away && (!rematch || showLink) && (table.code ? (
+            {!away && !table.posted && (!rematch || showLink) && (table.code ? (
               <div className={o.codeBox} data-ol="code">
                 <span className={o.codeText}>
                   <small>{t.codeLabel}</small>
@@ -630,7 +637,7 @@ export function OnlineOverlay({
                 onFocus={(e) => e.currentTarget.select()}
               />
             ))}
-            {!away && (!rematch || showLink) && (
+            {!away && !table.posted && (!rematch || showLink) && (
               <div className={ms.endActions}>
                 <button type="button" className={ms.ghost} onClick={() => void copy()} data-ol="ghost">
                   {copied === "link" ? t.copied : t.copy}
@@ -641,7 +648,7 @@ export function OnlineOverlay({
               </div>
             )}
             {shownOptions && <OptionPills game={game} t={t} value={shownOptions} onPick={null} />}
-            {!away && !(rematch && !big) && (
+            {!away && !(rematch && !big) && !(table.posted && !big) && (
               <p className={o.waiting} data-ol="waiting">
                 <span className={o.dots} aria-hidden="true" /> {big ? t.atTable(seated, view!.size) : t.waitingFriend}
               </p>
@@ -766,8 +773,8 @@ export function OnlineBar({
   /** The host role only does something at private tables and bigger ones; elsewhere it isn't shown. */
   const hostMatters = !!v.invite || v.size > 2;
   const opts = v.options ?? defaultOptions(v.game);
-  /** Other people at the table, who could be made host. */
-  const people = v.seats.map((p, i) => (i !== v.you && p && !p.bot ? i : -1)).filter((i) => i >= 0);
+  /** Other people at the table, who could be made host (an account or guest with an id: a filler player has none). */
+  const people = v.seats.map((p, i) => (i !== v.you && p && !p.bot && p.id ? i : -1)).filter((i) => i >= 0);
   const specs = metaOf(v.game).options ?? {};
   const hasOptions = Object.keys(specs).length > 0;
   /** Options worth showing during a game (Chess: the time control). */
@@ -800,6 +807,9 @@ export function OnlineBar({
         <span className={o.who}>
           <span className={o.nameLine}>
             <b className={fl ? nameClass(fl.frame) : undefined} style={look ? { color: look.name } : undefined}>{i === v.you ? t.you : p?.bot ? t.hop : (p?.name ?? "…")}</b>
+            {p && !p.bot && p.cc && /^[A-Z]{2}$/.test(p.cc) && (
+              <img className={o.flag} src={`/flags/${p.cc.toLowerCase()}.svg`} alt={p.cc} title={p.cc} width={16} height={12} loading="lazy" />
+            )}
             {fl && <SupporterBadge sup={fl.sup} locale={locale} icon />}
           </span>
           <small>
@@ -930,12 +940,14 @@ export function EmotePicker({ table, locale }: { table: TableApi; locale: Locale
                 className={`${o.emote} ${locked ? o.emoteLocked : ""}`}
                 disabled={locked}
                 title={locked ? rewardsStrings[locale].level(need) : undefined}
+                aria-label={locked ? `${e} · ${rewardsStrings[locale].level(need)}` : undefined}
                 onClick={() => {
                   table.send({ t: "emote", id: i });
                   setOpen(false);
                 }}
               >
-                {locked ? `🔒 ${e.split(" ")[0]} · ${need}` : e}
+                {e}
+                {locked && <small className={o.emoteNeed}>{need}</small>}
               </button>
             );
           })}

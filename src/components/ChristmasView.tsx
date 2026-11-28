@@ -1,4 +1,5 @@
 import { IntentLink as Link } from "@/components/IntentLink";
+import { orgRef } from "@/lib/orgSchema";
 import { countLine } from "@/lib/countLine";
 import { ORNAMENTS, christmasAlternates, christmasAll, christmasEntries, christmasGroups, christmasPath, christmasWords, entryHref, type XEntry } from "@/lib/christmas";
 import { localizedArticlePath, localizedArticlesForGame } from "@/lib/guides";
@@ -192,7 +193,7 @@ export function ChristmasView({ locale }: { locale: Locale }) {
       description: w.description,
       url,
       inLanguage: hreflang[locale],
-      publisher: { "@type": "Organization", name: "GameLake", url: siteUrl },
+      publisher: orgRef,
       mainEntity: {
         "@type": "ItemList",
         numberOfItems: all.length,

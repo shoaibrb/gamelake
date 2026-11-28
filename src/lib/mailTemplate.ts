@@ -38,7 +38,7 @@ export const DEFAULT_TEMPLATE: MailTemplate = {
     { label: "Play together", url: "https://gamelake.com/together/" },
     { label: "Leaderboard", url: "https://gamelake.com/leaderboard/" },
   ],
-  footerNote: "GameLake is run by Escenders.",
+  footerNote: "",
   testTo: "",
 };
 

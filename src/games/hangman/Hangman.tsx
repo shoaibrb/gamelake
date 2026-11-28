@@ -1260,7 +1260,7 @@ export function Hangman({ locale }: { locale: Locale }) {
   /** The menu (approved mockup screen 1): how hard, words from, Play, then the Daily, 2 players and online. */
   const menu = (
     <div className={s.panel}>
-      <div className={s.menu}>
+      <div className={s.menu} data-gl-menu="">
         <div className={s.group} role="radiogroup" aria-label={u.howHard}>
           <span className={s.label}>{u.howHard}</span>
           <div className={s.seg}>

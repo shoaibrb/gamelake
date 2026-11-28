@@ -1141,6 +1141,30 @@ const en: GuideSet = {
         ["How do we get an S?", "Hit about 94% of the notes between you. Perfect hits count most, and keeping Harmony full doubles your score."],
       ],
     },
+    streetfootball: {
+      intro:
+        "Street Football is a free 3D football game in your browser: a one-against-one kickabout on a court inside an old warehouse. Run, jump, head the ball, volley it out of the air, slide in for it and fill your Super bar for a shot on fire that knocks the other player off their feet. Play Hops on Easy, Normal or Hard, two players on one keyboard, or send a friend a link and play online. First to five goals wins, or play 90 seconds or two and a half minutes. No download and no sign-up.",
+      howTo: [
+        "Move with A and D (or the arrow keys) and jump with W. The goal you attack is on the far side; your own goal is behind you.",
+        "Press Space to kick. On the ground it's a shot at goal, in the air a volley. Hold towards the goal for a hard, low shot, or away from it for a looping chip.",
+        "Press E to jump and head the ball. A header at the top of your jump sends it on towards the goal.",
+        "Press S to slide. A slide that reaches the ball first fires it away; one that only takes the player down is a foul. The second foul is a yellow card, the third a red card, which gives the other side a goal.",
+        "With the ball behind you, press Space: from knee height up you do a bicycle kick over your head, on the ground a spin turn that ends in a shot. Run back onto a rolling ball and you spin with it on your own.",
+        "Every good touch fills your Super bar. When it's full, your next kick or header is a Super shot: the ball catches fire and knocks over anyone it hits.",
+      ],
+      tips: [
+        "Don't chase the ball into your own goal mouth: step past it and let the spin turn bring it back out.",
+        "Save your Super for a ball in front of goal. A Super that hits the other player knocks them down, but it bounces back off them.",
+        "Slide only when you'll reach the ball first. After two fouls you're one slide away from giving away a free goal.",
+        "Headers win the high balls. Jump early when the ball is dropping towards you.",
+      ],
+      faq: [
+        ["Can I play with a friend?", "Yes. On a computer pick 2 players to share one keyboard (A D W E Space S against the arrow keys, / and Enter). To play online, send your friend the link on the start card: the match starts when they open it."],
+        ["Can I play on my phone?", "Yes. Turn the phone on its side; the buttons on the screen move, jump, head, slide and kick."],
+        ["Why didn't my shot count when it landed on top of the goal?", "Goals only count when the ball goes in under the bar. The top of each goal is closed with a net, so a ball sitting on it rolls back into play."],
+        ["Is Street Football finished?", "It's a playtest: new and still being tuned. If something feels off, tell us with Report a problem under the game."],
+      ],
+    },
     penalty: {
       intro:
         "Penalty Shootout is a free 3D penalty kick game in your browser. Take five penalties each against Hops, then sudden death: you shoot and you keep goal. Swipe through the ball to place your shot, bend the swipe to curl it into the corner, or chip it over a keeper who dives early. In goal, read the kicker's run-up and dive at the strike. Play Hops on Easy, Normal or Hard, or play a friend online with a link. No download, no sign-up, and no money involved: it is just football.",

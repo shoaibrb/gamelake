@@ -110,7 +110,7 @@ export const onlineFriends = (ids: string[]) => rt<{ online: string[] }>("online
 export const listChallenges = () => rt<ChallengeList>("challenges");
 export const postChallenge = (code: string, scope: 0 | 1) => rt<{ ok?: boolean; until?: number }>("challenge", { code, scope });
 export const cancelChallenge = () => rt<{ ok: boolean }>("challenge/cancel");
-export const takeChallenge = (q: { game?: string; code?: string }) => rt<{ code: string | null; game?: string }>("take", q);
+export const takeChallenge = (q: { game?: string; code?: string; locale?: string }) => rt<{ code: string | null; game?: string }>("take", q);
 /** A direct challenge to friends: the table is already made (an invite table); they get a pop-up or a notification. */
 export const challengeFriends = (code: string, to: string[]) => rt<{ ok: boolean; live: number }>("ping", { kind: "challenge", code, to });
 
