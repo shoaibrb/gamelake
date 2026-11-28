@@ -38,7 +38,7 @@ function netReady(auto) {
   if (NET.sent) return;
   let ink = 0, x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
   for (const s of S.strokes) { ink += pathLen(s.pts); for (const q of s.pts) { if (q[0] < x0) x0 = q[0]; if (q[0] > x1) x1 = q[0]; if (q[1] < y0) y0 = q[1]; if (q[1] > y1) y1 = q[1]; } }
-  if (ink < 40 && !auto) { message('draw something first!'); return; }
+  if (ink < 40 && !auto) { message(Lx('drawSomething')); return; }
   let packed = '', z = 1;
   if (ink >= 40 && analyze(S.strokes)) {
     // a stamp picked from the stampbook goes as it is (its own size); a fresh drawing becomes a new stamp first
@@ -49,7 +49,7 @@ function netReady(auto) {
     let s = st ? st.s : [];
     packed = packStrokes(s);
     while (packed.length > 19000 && s.length > 1) { s = s.slice(0, -1); packed = packStrokes(s); }
-  } else message('empty page! a doodle fights for you this time');
+  } else message(Lx('emptyNet'));
   NET.sent = true; S.cur = null;
   NET.send({ k: 'd', s: packed, z: Math.round(z * 100) / 100 });
   SFX.pop();
@@ -153,9 +153,9 @@ function netOver(w) {
   if (NET.scored !== NET.gen && S.stampId) { NET.scored = NET.gen; scoreStamp(S.stampId, w === ME); }
   const F = S.fighters, n = F.length;
   let head, reason;
-  if (w === ME) { head = n > 2 ? 'you won the brawl!' : 'you win!'; reason = n > 2 ? 'last doodle standing!' : 'your doodle took the page'; }
-  else if (w >= 0) { head = nm(w) + ' wins!'; reason = F[ME] && F[ME].ko ? 'your doodle fell apart into scribbles' : 'they had more HP when time ran out'; }
-  else { head = 'it\'s a tie!'; reason = 'nobody came out on top this time'; }
+  if (w === ME) { head = Lx(n > 2 ? 'wonBrawl' : 'youWin'); reason = Lx(n > 2 ? 'lastStanding' : 'tookPage'); }
+  else if (w >= 0) { head = Lx('xWins', { n: nmT(nm(w)) }); reason = Lx(F[ME] && F[ME].ko ? 'fellApartYou' : 'theyMoreHp'); }
+  else { head = Lx('tie'); reason = Lx('nobodyTop'); }
   S.result = { head, reason, extra: '', xp: '', color: w >= 0 ? TEAM[w] : INK };
   S.mode = 'result'; show('none');
   if (w === ME) SFX.win();
@@ -188,6 +188,6 @@ function netFrame(dt) {
 function drawNetWait() {
   g.setTransform(DPR, 0, 0, DPR, 0, 0);
   const done = NET.got.filter(Boolean).length, n = NET.got.length || NET.n;
-  wrap('your doodle is ready! waiting for the others to finish drawing', Math.min(W - 40, 620), 30).forEach((l, i) => text(l, W / 2, H * 0.38 + i * 34, 30, INK, 'center', true));
-  text(done + ' of ' + n + ' done · ' + Math.ceil(S.drawT) + ' s', W / 2, H * 0.38 + 96, 26, PENCIL, 'center', true);
+  wrap(Lx('waitOthers'), Math.min(W - 40, 620), 30).forEach((l, i) => text(l, W / 2, H * 0.38 + i * 34, 30, INK, 'center', true));
+  text(Lx('doneOf', { a: done, b: n, s: Math.ceil(S.drawT) }), W / 2, H * 0.38 + 96, 26, PENCIL, 'center', true);
 }

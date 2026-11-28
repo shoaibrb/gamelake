@@ -30,7 +30,7 @@ function goLobby() { S.mode = 'lobby'; S.fighters = []; S.fx = []; show('lobby')
 function goBook() {
   // the draw screen opens it too: tap a stamp to send that fighter instead of drawing (online, until your drawing is in)
   const ok = ['start', 'lobby', 'result'].includes(S.mode) && !NET.on || S.mode === 'draw' && !S.cur && !(NET.on && NET.sent);
-  if (!ok) { message(NET.on ? 'open the stampbook while you draw, or after the game' : 'open the stampbook after the fight'); return; }
+  if (!ok) { message(Lx(NET.on ? 'bookWhen' : 'bookAfter')); return; }
   S.prev = S.mode; S.mode = 'book'; show('book'); if (window.parent !== window) window.parent.postMessage({ scribble: 'bookOpen' }, location.origin);
 }
 function closeBook() { S.mode = S.prev; show(S.mode); }
@@ -47,7 +47,7 @@ function fightWithStamp(id) {
 async function copyInvite(intro) {
   let ok = false;
   try { await navigator.clipboard.writeText(inviteLink()); ok = true; } catch (_) {}
-  message((ok ? (intro ? 'invite link copied!' : 'link copied!') : 'your code is ' + S.code) + ' · play online on gamelake.com');
+  message(Lx('playOnline', { m: ok ? Lx(intro ? 'inviteCopied' : 'linkCopied') : Lx('codeIs', { c: S.code }) }));
 }
 function beginDraw() {
   S.mode = 'draw'; S.strokes = []; S.cur = null; S.drawT = DRAW_TIME; S.started = false; S.hintI = 0; S.hintT = 0;
@@ -57,7 +57,7 @@ function beginDraw() {
 }
 function buildSwatches() {
   const sw = $('sw'); sw.textContent = '';
-  ['black ink', 'blue ink'].forEach((name, i) => {
+  [Lx('inkBlack'), Lx('inkBlue')].forEach((name, i) => {
     const b = document.createElement('button'); b.className = 'pb'; b.dataset.k = 'ink' + i; b.textContent = name;
     b.setAttribute('aria-pressed', i === S.color ? 'true' : 'false');
     b.onclick = () => { S.color = i; buildSwatches(); };
@@ -72,11 +72,11 @@ function ready(auto) {
   let ink = 0, blue = 0;
   for (const s of S.strokes) { const L = pathLen(s.pts); ink += L; if (s.color === BLUE) blue += L; }
   if (ink < 40) {
-    message(auto ? 'time\'s up, but the page is empty! try again' : 'draw something first!');
+    message(Lx(auto ? 'emptyAgain' : 'drawSomething'));
     S.started = false; S.drawT = DRAW_TIME; return;
   }
   const bp = analyze(S.strokes);
-  if (!bp) { message('draw something first!'); return; }
+  if (!bp) { message(Lx('drawSomething')); return; }
   // drawn size matters: a tiny doodle stays tiny (quick, fragile), a giant stays giant (heavy, tanky, slow)
   let z = S.reuseZ;
   if (!S.reuse) {
@@ -142,35 +142,36 @@ function placeOfYou() {
   return n - S.koOrder.indexOf(0);
 }
 function whyOut(l) {
-  const L = S.fighters[l], h = L.lastHit, you = l === 0;
-  if (L.cause === 'self') return you ? 'you poked yourself with your own spike' : nameOf(l) + ' poked itself with its own spike';
-  if (h && h.prop) return nameOf(l) + ' got flattened by a scribbled ' + (h.kind || 'rock');
-  if (h && h.head) return nameOf(l) + ' got bonked right on the head';
-  if (h && h.spike) return nameOf(l) + ' got poked one too many times';
-  return nameOf(l) + ' ' + pick(['got squashed flat', 'fell apart into scribbles', (you ? 'are' : 'is') + ' seeing stars now', 'got erased (almost)']);
+  const F = S.fighters[l], h = F.lastHit, you = l === 0;
+  const why = (k, v) => you ? Lx(k + 'You', v) : Lx(k, Object.assign({ n: nmT(nameOf(l)) }, v));
+  if (F.cause === 'self') return why('whySelf');
+  if (h && h.prop) return why('whyFlat', { k: nmT(h.kind || 'rock') });
+  if (h && h.head) return why('whyHead');
+  if (h && h.spike) return why('whyPoke');
+  return why(pick(['whySquash', 'whyApart', 'whyStars', 'whyErase']));
 }
 function showResult() {
   const w = S.winner, F = S.fighters, n = F.length;
   let head, reason = '', extra = '', xp = '';
   if (n > 2) {
     const place = placeOfYou();
-    head = w === 0 ? 'you won the brawl!' : 'you finished #' + place + ' of ' + n;
-    if (w === 0) reason = S.timeout ? 'you had the most HP when time ran out' : 'last doodle standing!';
-    else reason = (w > 0 ? nameOf(w) + ' won the brawl. ' : 'nobody won. ') + (F[0].ko ? whyOut(0) : 'time ran out');
-  } else if (w < 0) { head = 'it\'s a tie!'; reason = 'both doodles ran out of time with the same HP'; }
+    head = w === 0 ? Lx('wonBrawl') : Lx('finished', { p: place, n });
+    if (w === 0) reason = Lx(S.timeout ? 'mostHp' : 'lastStanding');
+    else { const r = F[0].ko ? whyOut(0) : Lx('timeRanOut'); reason = w > 0 ? Lx('otherWon', { n: nmT(nameOf(w)), r }) : Lx('nobodyWon', { r }); }
+  } else if (w < 0) { head = Lx('tie'); reason = Lx('tieWhy'); }
   else {
     const l = 1 - w;
-    head = w === 0 ? (S.boss ? 'boss beaten!' : 'you win!') : nm(1) + ' wins!';
-    reason = S.timeout ? nm(w) + ' had more HP when time ran out' : whyOut(l);
+    head = w === 0 ? Lx(S.boss ? 'bossBeaten' : 'youWin') : Lx('xWins', { n: nmT(nm(1)) });
+    reason = S.timeout ? (w === 0 ? Lx('mostHp') : Lx('hadMoreHp', { n: nmT(nm(w)) })) : whyOut(l);
   }
-  if (w >= 0) { const q = pick(F[w].quirks); if (q) extra = 'secret weapon: ' + q[1]; }
+  if (w >= 0) { const q = pick(F[w].quirks); if (q) extra = Lx('secret', { q: tr(q[1]) }); }
   if (!S.party) {
-    if (w === 0) xp = 'rivals beaten in a row: ' + S.streak + (isBossRound() ? ' · next up: a BOSS!' : '') + (S.dailyNow ? ' · daily drawing done!' : '');
-    else xp = (S.lostStreak ? 'streak over at ' + S.lostStreak + ' · ' : '') + (BOOK.best ? 'best ever: ' + BOOK.best : '');
+    if (w === 0) { xp = Lx('streak', { n: S.streak }); if (isBossRound()) xp = Lx('nextBoss', { s: xp }); if (S.dailyNow) xp = Lx('dailyDone', { s: xp }); }
+    else xp = [S.lostStreak ? Lx('streakOver', { n: S.lostStreak }) : '', BOOK.best ? Lx('bestEver', { n: BOOK.best }) : ''].filter(Boolean).join(' · ');
   }
   S.result = { head, reason, extra, xp, color: w < 0 ? INK : TEAM[w] };
   S.mode = 'result';
-  $('again').textContent = !S.party && w === 0 ? 'next rival' : 'draw again';
+  $('again').textContent = Lx(!S.party && w === 0 ? 'nextRival' : 'again');
   show('result');
   if (w === 0) SFX.win();
 }
@@ -294,7 +295,7 @@ $('ready').onclick = () => { SFX.unlock(); ready(false); };
 $('again').onclick = beginDraw;
 SFX.on = false;   // GameLake rule: sound and music start off
 $('mute').onclick = () => { SFX.unlock(); SFX.on = !SFX.on; $('mute').setAttribute('aria-pressed', SFX.on ? 'true' : 'false'); if (SFX.on) SFX.pop(); };
-$('hops').onclick = () => { S.teach = !S.teach; $('hops').setAttribute('aria-pressed', S.teach ? 'true' : 'false'); if (S.teach && S.mode === 'start') message('hops says: press play, or invite friends with your code'); };
+$('hops').onclick = () => { S.teach = !S.teach; $('hops').setAttribute('aria-pressed', S.teach ? 'true' : 'false'); if (S.teach && S.mode === 'start') message(Lx('hopsStart')); };
 const FRAMED = window.parent !== window;
 let pageFull = false;
 $('full').onclick = () => {
@@ -308,7 +309,10 @@ $('bBack').onclick = closeBook;
 $('play').onclick = () => { SFX.unlock(); S.party = 0; beginDraw(); };
 // on GameLake the page opens its online card (invite a friend, post a challenge, or type a code); the party lobby is for doodles only
 $('invite').onclick = () => { SFX.unlock(); if (FRAMED) window.parent.postMessage({ scribble: 'online' }, location.origin); else { goLobby(); copyInvite(true); } };
-if (FRAMED) { $('copy').textContent = 'party with doodles'; $('lCopy').classList.add('hide'); }
+if (FRAMED) $('lCopy').classList.add('hide');
+relabel();
+// the language's words arrived (i18n.js): buttons and the ink swatches take them
+function relabelAll() { relabel(); if ($('sw').children.length) buildSwatches(); if (S.mode === 'result') $('again').textContent = Lx(!S.party && S.winner === 0 ? 'nextRival' : 'again'); }
 $('copy').onclick = () => { if (FRAMED) { S.seats = Math.max(3, S.seats); goLobby(); } else copyInvite(false); };
 $('lCopy').onclick = () => copyInvite(false);
 $('lBack').onclick = goStart;

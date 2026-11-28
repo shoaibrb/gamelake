@@ -210,7 +210,7 @@ export function Scribble({ locale }: { locale: Locale }) {
         <iframe
           ref={frame}
           className={s.frame}
-          src="/scribble-scuffle/index.html"
+          src={locale === "en" ? "/scribble-scuffle/index.html" : `/scribble-scuffle/index.html?l=${locale}`}
           title={t.frame}
           allow="clipboard-write; autoplay"
           onLoad={() => {

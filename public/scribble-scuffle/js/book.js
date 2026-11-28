@@ -86,7 +86,7 @@ const today = () => { const d = new Date(); return d.getFullYear() + '-' + (d.ge
 function daily() {
   const t = today(); let h = 7; for (const c of t) h = (h * 31 + c.charCodeAt(0)) >>> 0;
   const d = DAILIES[h % DAILIES.length];
-  return { text: d[0], test: d[1], done: BOOK.dailyDone === t };
+  return { text: Lx('daily' + (h % DAILIES.length)), test: d[1], done: BOOK.dailyDone === t };
 }
 
 /* ---------------- ladder: a boss every 5th rival ---------------- */

@@ -1570,7 +1570,14 @@ folder (the framed copy: FRAMED full screen, the round message and "online play 
   a picked stamp as it is (`S.reuse`, its own size). Guests opening the stampbook get the "Keep your stampbook" sign-up sheet.
 - Board `scribble-solo` = best win streak on the ladder (the frame posts `streak` with a ladder win; party rounds and losses are
   practice); online rounds go to the Online board from the table.
-- Not built yet: translations of the game's own text.
+- Words in 12 languages (28 Nov 2026): `js/i18n.js` holds the English (`EN` page lines, `XEN` lines the fight code says,
+  `NAMES` bot and prop names); `js/l/<lang>.js` (`self.SS_LANG = {k, x, n}`) are the other 11 (first written as Python dicts, now edit the
+  files themselves; check them with the project doc `claude/scribble-i18n-check.mjs`: a missing key or a placeholder that
+  differs from English fails). The
+  frame gets `?l=<locale>` from Scribble.tsx and hides the page until that file is in. `Lx(key, vars)` = page lines, `tr(s)` turns
+  a fight-code line into the reader's language at draw time (ids + patterns, cached), `nmT(name)` bot names. The sim files stay
+  English (the table runs them), so never translate inside base/analyze/doodles/physics/quirks/fight.js. `wrap` breaks Japanese per
+  character, `fitSize` shrinks a button label, result title or XP line to fit. A new line in the game = a key in EN and in every dict.
 - Tests `/home/claude/tests/scribble/play.py` (out/ on 8791, pc + phone: draw, fight, result, stampbook, full screen), sims in `/home/claude/t5/`.
 
 ## Puddle to Sea (idle clicker in 3D, 26 Nov 2026)

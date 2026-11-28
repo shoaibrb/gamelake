@@ -165,7 +165,7 @@ function introLabels(f, a, title) {
   if (S.fighters.length > 2) {
     const y = Math.max((HH + 150 - view.oy) / view.s, f.top - 22);
     text(f.bp.hp + ' HP', f.cx, y, 34, TEAM[f.side], 'center', true);
-    text(S.tags[f.side], f.cx, y - 34, 24, PENCIL, 'center', true);
+    text(nmT(S.tags[f.side]), f.cx, y - 34, 24, PENCIL, 'center', true);
     g.globalAlpha = 1; return;
   }
   const x = f.cx, minY = (110 + HH - view.oy) / view.s + (title ? 44 : 0);
@@ -174,7 +174,7 @@ function introLabels(f, a, title) {
   const hy = y - lines.length * 28 - 14;
   if (title) text(title, x, hy - 50, 36, TEAM[f.side], 'center', true);
   text(f.bp.hp + ' HP', x, hy, 48, TEAM[f.side], 'center', true);
-  lines.forEach((l, i) => text('· ' + l + ' ·', x, y - (lines.length - 1 - i) * 28, 26, PENCIL, 'center', true));
+  lines.forEach((l, i) => text('· ' + tr(l) + ' ·', x, y - (lines.length - 1 - i) * 28, 26, PENCIL, 'center', true));
   g.globalAlpha = 1;
 }
 function drawWorld() {
@@ -192,14 +192,14 @@ function drawWorld() {
       if (i === ME) continue;
       const O = F[i];
       if (O.hidden) sketchIn(O, clamp((t - 1.0) / 1.5, 0, 1));
-      if (t > 2.5) { O.hidden = false; introLabels(O, (t - 2.5) * 3, party ? '' : S.boss ? 'BOSS: ' + S.names[1] + '!' : 'it\'s ' + S.names[i] + '!'); }
+      if (t > 2.5) { O.hidden = false; introLabels(O, (t - 2.5) * 3, party ? '' : S.boss ? Lx('bossIs', { n: nmT(S.names[1]) }) : Lx('itsX', { n: nmT(S.names[i]) })); }
     }
   }
   // name tags with a little hand-drawn arrow
   const showTags = S.mode === 'fight' || S.mode === 'ko', ts = S.fighters.length > 2 ? 23 : 28;
   if (showTags) for (const f of S.fighters) {
     if (f.ko) continue;
-    const t = S.tags[f.side];
+    const t = nmT(S.tags[f.side]);
     const y = Math.max((HH + (S.fighters.length > 3 && W < 520 ? 120 : 80) - view.oy) / view.s, f.top - 34);
     text(t, f.cx, y, ts, TEAM[f.side], 'center', true);
     g.strokeStyle = TEAM[f.side]; g.lineWidth = 3; g.lineCap = 'round'; g.beginPath();
@@ -212,7 +212,7 @@ function drawWorld() {
     g.save(); g.translate(e.x, e.y); g.rotate(e.rot);
     const sc = Math.min(1, e.t / 6) * (1 + 0.15 * Math.sin(e.t * 0.5) * a);
     g.scale(sc, sc);
-    text(e.txt, 0, 0, e.size, e.color, 'center', true);
+    text(tr(e.txt), 0, 0, e.size, e.color, 'center', true);
     g.restore(); g.globalAlpha = 1;
   }
 }
@@ -221,7 +221,7 @@ function drawPeels() {
     g.globalAlpha = clamp(pl.life / 60, 0, 1);
     g.strokeStyle = pl.color; g.lineWidth = LW; g.lineCap = 'round'; g.lineJoin = 'round';
     pathPts(pl.pts, false); g.stroke();
-    text('banana peel', (pl.x0 + pl.x1) / 2, view.gy + 34, 20, PENCIL, 'center', true);
+    text(Lx('bananaPeel'), (pl.x0 + pl.x1) / 2, view.gy + 34, 20, PENCIL, 'center', true);
     g.globalAlpha = 1;
   }
 }
@@ -233,16 +233,16 @@ function drawComment() {
   g.setTransform(DPR, 0, 0, DPR, 0, 0);
   const y = Math.min(H - 16, (view.gy + 64) * view.s + view.oy);
   g.globalAlpha = a;
-  text('\u201c' + c.txt + '\u201d', W / 2, y, W < 520 ? 21 : 26, INK, 'center', true);
+  text('\u201c' + tr(c.txt) + '\u201d', W / 2, y, W < 520 ? 21 : 26, INK, 'center', true);
   g.globalAlpha = 1;
 }
 function drawFightExtras() {
   g.setTransform(DPR, 0, 0, DPR, 0, 0);
   const c = S.scribCur;
   if (c && c.pts.length) { g.lineCap = 'round'; g.lineJoin = 'round'; g.lineWidth = 4.2; g.strokeStyle = c.color; pathPts(c.pts, false); g.stroke(); }
-  if (S.mode === 'fight' && S.scrib > 0 && !S.comm) text('scribbles left: ' + S.scrib + ' · draw on the page to drop stuff!', W / 2, Math.min(H - 14, (view.gy + 64) * view.s + view.oy), W < 520 ? 17 : 20, PENCIL, 'center', true);
+  if (S.mode === 'fight' && S.scrib > 0 && !S.comm) text(Lx('scribLeft', { n: S.scrib }), W / 2, Math.min(H - 14, (view.gy + 64) * view.s + view.oy), W < 520 ? 17 : 20, PENCIL, 'center', true);
 }
-function winsText() { return `you ${S.wins[0]} – ${S.wins[1]} doodles`; }
+function winsText() { return Lx('winsLine', { a: S.wins[0], b: S.wins[1] }); }
 function drawHud() {
   g.setTransform(DPR, 0, 0, DPR, 0, 0);
   if (S.fighters.length > 2) return drawPartyHud();
@@ -250,7 +250,7 @@ function drawHud() {
   for (const f of S.fighters) {
     const rt = f.side !== ME, x = rt ? W - 16 - bw : 16, hpShown = S.mode === 'intro' && f.hidden ? 0 : f.hp;
     const ratio = clamp(hpShown / f.maxHp, 0, 1), col = TEAM[f.side];
-    text(S.names[f.side], rt ? x + bw : x, top + 22, W < 520 ? 21 : 25, col, rt ? 'right' : 'left', false);
+    text(nmT(S.names[f.side]), rt ? x + bw : x, top + 22, W < 520 ? 21 : 25, col, rt ? 'right' : 'left', false);
     const fw = bw * ratio;
     if (fw > 0.5) hatch(rt ? x + bw - fw : x, by, fw, bh, col, 6, 2.2);
     skRect(x, by, bw, bh, 17 + f.side * 31, INK, 2.5);
@@ -267,7 +267,7 @@ function drawPartyHud() {
   F.forEach((f, i) => {
     const r = (i / cols) | 0, c = i % cols, x = 16 + c * (bw + gap), by = top + 26 + r * 40;
     const hpShown = S.mode === 'intro' && f.hidden ? 0 : f.hp, col = TEAM[f.side], ratio = clamp(hpShown / f.maxHp, 0, 1);
-    let t = S.tags[f.side]; g.font = `${fs}px ${FONT}`;
+    let t = nmT(S.tags[f.side]); g.font = `${fs}px ${FONT}`;
     while (t.length > 3 && g.measureText(t).width > bw) t = t.slice(0, -2) + '.';
     text(t, x, by - 4, fs, col, 'left', false);
     if (bw * ratio > 0.5) hatch(x, by, bw * ratio, bh, col, 5, 2);
@@ -277,22 +277,18 @@ function drawPartyHud() {
   if (S.mode === 'result') return;
   const cy = top + 26 + rows * 40 + 30;
   text(S.mode === 'intro' ? String(PARTY_TIME) : String(Math.max(0, Math.ceil(S.clock))), W / 2, cy, 36, INK, 'center', true);
-  if (S.mode === 'intro' && S.introT > 2.5) { g.globalAlpha = clamp((S.introT - 2.5) * 3, 0, 1); wrap('party brawl! last doodle standing wins', W - 30, 28).forEach((l, i) => text(l, W / 2, cy + 40 + i * 30, 28, INK, 'center', true)); g.globalAlpha = 1; }
+  if (S.mode === 'intro' && S.introT > 2.5) { g.globalAlpha = clamp((S.introT - 2.5) * 3, 0, 1); wrap(Lx('partyIntro'), W - 30, 28).forEach((l, i) => text(l, W / 2, cy + 40 + i * 30, 28, INK, 'center', true)); g.globalAlpha = 1; }
 }
 function wrap(t, maxW, size) {
   g.font = `${size}px ${FONT}`;
   const out = []; let line = '';
-  for (const w of t.split(' ')) { const tryL = line ? line + ' ' + w : w; if (g.measureText(tryL).width > maxW && line) { out.push(line); line = w; } else line = tryL; }
+  // Japanese has no spaces: it breaks between any two characters
+  const cjk = LANG === 'ja', sep = cjk ? '' : ' ';
+  for (const w of cjk ? Array.from(t) : t.split(' ')) { const tryL = line ? line + sep + w : w; if (g.measureText(tryL).width > maxW && line) { out.push(line); line = w; } else line = tryL; }
   if (line) out.push(line);
   return out;
 }
-const TIPS = [
-  'closed shapes = solid body · lines = floppy limbs',
-  'pointy corners hit harder',
-  'big flat shapes on the sides become wings',
-  'parts must touch, or they fall off!',
-  'more ink = more HP, but slower',
-];
+const TIPS = ['tip0', 'tip1', 'tip2', 'tip3', 'tip4'];
 function drawDrawScreen(dt) {
   g.setTransform(DPR, 0, 0, DPR, 0, 0);
   g.lineCap = 'round'; g.lineJoin = 'round'; g.lineWidth = 4.2;
@@ -305,16 +301,16 @@ function drawDrawScreen(dt) {
   skCircle(W / 2, ty - size * 0.3, size * 0.62, size * 0.52, 9, PENCIL, 2);
   // hints under the timer
   let hint;
-  if (S.teach) hint = 'hops says: ' + teachTip();
-  else if (!S.started) hint = 'draw a fighter! the clock starts with your first line';
-  else { S.hintT += dt; if (S.hintT > 4.5) { S.hintT = 0; S.hintI = (S.hintI + 1) % TIPS.length; } hint = TIPS[S.hintI]; }
+  if (S.teach) hint = Lx('hopsSays', { t: teachTip() });
+  else if (!S.started) hint = Lx('drawFirst');
+  else { S.hintT += dt; if (S.hintT > 4.5) { S.hintT = 0; S.hintI = (S.hintI + 1) % TIPS.length; } hint = Lx(TIPS[S.hintI]); }
   const lines = wrap(hint, Math.min(W - 40, 640), 22);
   lines.forEach((l, i) => text(l, W / 2, ty + 34 + i * 24, 22, S.teach ? BLUE : PENCIL, 'center', true));
-  const dl = daily(), sub = NET.on ? 'online: everyone draws at the same time' : S.party ? 'party brawl: ' + S.party + ' doodles' : isBossRound() ? 'rival ' + (S.streak + 1) + ' is a BOSS!' : 'rival ' + (S.streak + 1);
-  wrap(NET.on ? sub : sub + ' · today: draw ' + dl.text + (dl.done ? ' (done)' : ''), Math.min(W - 30, 640), 18).forEach((l, i) => text(l, W / 2, ty + 40 + (lines.length + i) * 22, 18, dl.done ? PENCIL : BLUE, 'center', true));
+  const dl = daily(), sub = NET.on ? Lx('onlineDraw') : S.party ? Lx('partyN', { n: S.party }) : isBossRound() ? Lx('rivalBoss', { n: S.streak + 1 }) : Lx('rival', { n: S.streak + 1 });
+  wrap(NET.on ? sub : Lx(dl.done ? 'todayDone' : 'today', { s: sub, d: dl.text }), Math.min(W - 30, 640), 18).forEach((l, i) => text(l, W / 2, ty + 40 + (lines.length + i) * 22, 18, dl.done ? PENCIL : BLUE, 'center', true));
   if (!S.strokes.length) {
-    text('draw anywhere...', W / 2, H / 2 + 20, Math.max(32, Math.min(W, H) * 0.07), 'rgba(95,88,78,.5)', 'center', false);
-    if (BOOK.stamps.length) text(W < 560 ? 'or pick a fighter from your stampbook ↑' : 'or tap the stampbook up top to send a fighter you drew before', W / 2, H / 2 + 56, W < 560 ? 17 : 20, PENCIL, 'center', true);
+    text(Lx('drawAny'), W / 2, H / 2 + 20, Math.max(32, Math.min(W, H) * 0.07), 'rgba(95,88,78,.5)', 'center', false);
+    if (BOOK.stamps.length) text(Lx(W < 560 ? 'pickShort' : 'pickLong'), W / 2, H / 2 + 56, W < 560 ? 17 : 20, PENCIL, 'center', true);
   }
 }
 function drawResult() {
@@ -323,13 +319,13 @@ function drawResult() {
   const a = clamp(S.endT * 3, 0, 1); S.endT += 1 / 60;
   g.globalAlpha = a;
   g.save(); g.translate(W / 2, H * 0.3); g.rotate(-0.05);
-  text(r.head, 0, 0, Math.min(84, W * 0.14), r.color, 'center', true);
+  text(r.head, 0, 0, fitSize(r.head, Math.min(84, W * 0.14), W - 40), r.color, 'center', true);
   g.restore();
   const lines = wrap(r.reason, Math.min(W - 40, 700), 28);
   lines.forEach((l, i) => text(l, W / 2, H * 0.3 + 46 + i * 30, 28, INK, 'center', true));
-  if (r.extra) text(r.extra, W / 2, H * 0.3 + 56 + lines.length * 30, 23, PENCIL, 'center', true);
+  if (r.extra) wrap(r.extra, Math.min(W - 40, 700), 23).forEach((l, i) => text(l, W / 2, H * 0.3 + 56 + lines.length * 30 + i * 25, 23, PENCIL, 'center', true));
   // GameLake's end-card extras (XP, streak) and the quiet problem link, in pencil
-  if (r.xp) text(r.xp, W / 2, $('again').getBoundingClientRect().top - 22, 24, INK, 'center', true);
+  if (r.xp) text(r.xp, W / 2, $('again').getBoundingClientRect().top - 22, fitSize(r.xp, 24, W - 30), INK, 'center', true);
   if (r.report) text(r.report, W - 14, H - 12, 17, PENCIL, 'right', true);
   g.globalAlpha = 1;
 }
@@ -417,6 +413,11 @@ addEventListener('pointermove', e => { const t = e.target; hoverEl = t && t.clas
 addEventListener('keydown', e => { if (e.key === 'Tab') keyNav = true; });
 addEventListener('pointerdown', () => { keyNav = false; }, { passive: true });
 const BTNS = [...document.querySelectorAll('.pb')];
+// a label's size so it fits its box (other languages' words run longer than the English ones the buttons were sized for)
+function fitSize(t, fs, maxW) {
+  g.font = `${fs}px ${FONT}`; const w = g.measureText(t).width;
+  return w > maxW ? Math.max(12, Math.floor(fs * maxW / w)) : fs;
+}
 function drawButtons() {
   g.setTransform(DPR, 0, 0, DPR, 0, 0);
   let i = 0;
@@ -435,13 +436,14 @@ function drawButtons() {
       g.beginPath(); g.arc(cx, cy, 10, 0, Math.PI * 2); g.fillStyle = col; g.fill();
       if (el.getAttribute('aria-pressed') === 'true') skCircle(cx, cy, 18, 17, 40 + i, col, 2.2);
     } else if (k === 'link') {
-      text(label, cx, cy + 7, 22, PENCIL, 'center', false);
+      const lf = fitSize(label, 22, b.width + 30);
+      text(label, cx, cy + 7, lf, PENCIL, 'center', false);
       g.strokeStyle = PENCIL; g.lineWidth = 1.6; g.beginPath(); skLine(cx - 44, cy + 12, cx + 44, cy + 11, srand(8), 1.5); g.stroke();
     } else {
       const big = k === 'big', pad = 4;
       if (big) hatch(b.left + pad, b.top + pad, b.width - pad * 2, b.height - pad * 2, 'rgba(29,78,216,.5)', 7, 1.8);
       skRect(b.left + pad, b.top + pad, b.width - pad * 2, b.height - pad * 2, 50 + i * 7, INK, big ? 3 : 2.4);
-      const fs = big ? Math.min(40, b.height * 0.56) : k === 'mid' ? 30 : 23;
+      const fs = fitSize(label, big ? Math.min(40, b.height * 0.56) : k === 'mid' ? 30 : 23, b.width - 14);
       text(label, cx, cy + fs * 0.32, fs, INK, 'center', big);
     }
     if (keyNav && document.activeElement === el) { g.setLineDash([6, 6]); g.strokeStyle = BLUE; g.lineWidth = 2.5; g.strokeRect(b.left - 2, b.top - 2, b.width + 4, b.height + 4); g.setLineDash([]); }
@@ -463,7 +465,7 @@ let startDoodles = null;
 function drawStart(dt) {
   g.setTransform(DPR, 0, 0, DPR, 0, 0);
   const A = H - HH, sub = Math.min(30, W * 0.075);
-  wrap('draw a fighter. it comes to life. bonk!', W - 40, sub).forEach((l, i) => text(l, W / 2, HH + A * 0.15 + i * sub * 1.1, sub, PENCIL, 'center', true));
+  wrap(Lx('tagline'), W - 40, sub).forEach((l, i) => text(l, W / 2, HH + A * 0.15 + i * sub * 1.1, sub, PENCIL, 'center', true));
   if (!FRAMED) codeBox($('invite').getBoundingClientRect().bottom + 46);
   if (S.wins[0] + S.wins[1] > 0) text(winsText(), W / 2, H - 18, 18, PENCIL, 'center', true);
   if (W >= 340 && H >= 520) {
@@ -476,19 +478,19 @@ function drawStart(dt) {
   }
 }
 function teachTip() {
-  if (!S.strokes.length) return 'start with one big closed shape: that\'s the body';
+  if (!S.strokes.length) return Lx('teach0');
   if (!S.tipBp || S.tipN !== S.strokes.length || S.cur) { if (!S.cur) { S.tipBp = analyze(S.strokes); S.tipN = S.strokes.length; } }
-  const bp = S.tipBp; if (!bp) return 'keep drawing!';
-  if (!bp.pieces.some(p => p.kind === 'body')) return 'close a shape so your fighter has a solid body';
-  if (bp.loose) return 'connect the loose bits, or they fall off';
-  if (!bp.legs.length) return 'add legs so it can walk (or don\'t, and it hops)';
-  if (!bp.spikes.length) return 'add a pointy corner: pointy hits harder';
-  return 'looking dangerous. press ready!';
+  const bp = S.tipBp; if (!bp) return Lx('teach1');
+  if (!bp.pieces.some(p => p.kind === 'body')) return Lx('teach2');
+  if (bp.loose) return Lx('teach3');
+  if (!bp.legs.length) return Lx('teach4');
+  if (!bp.spikes.length) return Lx('teach5');
+  return Lx('teach6');
 }
 
 /* ---------------- party lobby and stampbook page ---------------- */
 function codeBox(cy) {
-  text('your code', W / 2, cy - 14, 19, PENCIL, 'center', true);
+  text(Lx('yourCode'), W / 2, cy - 14, 19, PENCIL, 'center', true);
   g.setLineDash([7, 7]); skRect(W / 2 - 82, cy - 4, 164, 52, 77, PENCIL, 2); g.setLineDash([]);
   g.save(); g.translate(W / 2, cy + 38); g.rotate(-0.02);
   g.font = `44px ${FONT}`; g.textAlign = 'center'; g.fillStyle = BLUE;
@@ -496,10 +498,10 @@ function codeBox(cy) {
 }
 function drawLobby() {
   g.setTransform(DPR, 0, 0, DPR, 0, 0);
-  text('party brawl', W / 2, HH + 40, 34, INK, 'center', true);
+  text(Lx('partyTitle'), W / 2, HH + 40, 34, INK, 'center', true);
   if (!FRAMED) codeBox(HH + 76);
   const sb = $('lLess').getBoundingClientRect();
-  text(S.seats + ' doodles', W / 2, sb.top + 32, 30, INK, 'center', true);
+  text(Lx('nDoodles', { n: S.seats }), W / 2, sb.top + 32, 30, INK, 'center', true);
   const gb = $('lGo').getBoundingClientRect(), top = sb.bottom + 18, bot = gb.top - 52;
   const cols = W < 520 ? 2 : 3, rows = Math.ceil(S.seats / cols), gap = 12;
   const cw = Math.min(220, (W - 32 - gap * (cols - 1)) / cols), ch = Math.min(96, (bot - top - gap * (rows - 1)) / rows);
@@ -508,10 +510,10 @@ function drawLobby() {
     const r = (i / cols) | 0, c = i % cols, x = x0 + c * (cw + gap), y = top + r * (ch + gap);
     if (i) g.setLineDash([6, 6]);
     skRect(x, y, cw, ch, 90 + i * 13, i ? PENCIL : BLUE, 2.2); g.setLineDash([]);
-    text(i ? 'open seat' : 'you', x + cw / 2, y + ch / 2 + 2, i ? 24 : 30, i ? PENCIL : BLUE, 'center', true);
-    if (i) text('a doodle fills in', x + cw / 2, y + ch / 2 + 24, 16, PENCIL, 'center', true);
+    text(i ? Lx('openSeat') : Lx('you'), x + cw / 2, y + ch / 2 + 2, i ? 24 : 30, i ? PENCIL : BLUE, 'center', true);
+    if (i) text(Lx('fillsIn'), x + cw / 2, y + ch / 2 + 24, 16, PENCIL, 'center', true);
   }
-  if (!S.msg) wrap(FRAMED ? 'empty seats get a doodle. to fight friends, go back and tap invite a friend.' : 'online play is on gamelake.com. here, empty seats get a doodle.', Math.min(W - 40, 560), 18)
+  if (!S.msg) wrap(Lx(FRAMED ? 'lobbyFramed' : 'lobbyNote'), Math.min(W - 40, 560), 18)
     .forEach((l, i) => text(l, W / 2, gb.top - 32 + i * 20, 18, PENCIL, 'center', true));
 }
 // postage-stamp edge: a pencil outline with little perforation bites along every side
@@ -530,14 +532,14 @@ const stampBps = new Map();
 function drawBook() {
   g.setTransform(DPR, 0, 0, DPR, 0, 0);
   const st = BOOK.stamps, hits = S.stampHits = [];
-  text('stampbook', W / 2, HH + 40, 34, INK, 'center', true);
+  text(Lx('book'), W / 2, HH + 40, 34, INK, 'center', true);
   if (!st.length) {
-    wrap('no stamps yet. every doodle you draw lands here, with its wins and losses.', Math.min(W - 40, 520), 24).forEach((l, i) => text(l, W / 2, H * 0.45 + i * 28, 24, PENCIL, 'center', true));
+    wrap(Lx('bookEmpty'), Math.min(W - 40, 520), 24).forEach((l, i) => text(l, W / 2, H * 0.45 + i * 28, 24, PENCIL, 'center', true));
     return;
   }
   const tot = st.reduce((a, x) => [a[0] + x.w, a[1] + x.l], [0, 0]);
-  const pick = S.prev === 'draw' ? 'tap a stamp to send it into this fight' + (NET.on ? ' · ' + Math.max(0, Math.ceil(S.drawT)) + ' s left' : '') : 'tap a stamp to fight with it again';
-  wrap(st.length + (st.length === 1 ? ' doodle' : ' doodles') + ' · ' + tot[0] + ' wins · ' + tot[1] + ' losses · ' + pick, W - 110, 19)
+  const pick = S.prev === 'draw' ? (NET.on ? Lx('pickThisNet', { s: Math.max(0, Math.ceil(S.drawT)) }) : Lx('pickThis')) : Lx('pickAgain');
+  wrap(Lx(st.length === 1 ? 'bookStat1' : 'bookStat', { n: st.length, w: tot[0], l: tot[1], p: pick }), W - 110, 19)
     .forEach((l, i) => text(l, W / 2, HH + 68 + i * 21, 19, PENCIL, 'center', true));
   const cols = W < 520 ? 3 : W < 900 ? 4 : 6, top = HH + 112, gap = 14;
   const cw = Math.min(150, (W - 24 - gap * (cols - 1)) / cols), ch = cw * 1.22;
@@ -557,16 +559,16 @@ function drawBook() {
       g.setTransform(DPR, 0, 0, DPR, 0, 0);
       g.translate(x + cw / 2, y + ch / 2); g.rotate(((m.id.charCodeAt(0) % 7) - 3) * 0.008); g.translate(-x - cw / 2, -y - ch / 2);
     }
-    text(m.w + 'W', x + cw / 2 - 6, y + ch - 10, 21, BLUE, 'right', false);
+    text(Lx('winL', { n: m.w }), x + cw / 2 - 6, y + ch - 10, 21, BLUE, 'right', false);
     text('·', x + cw / 2, y + ch - 10, 21, PENCIL, 'center', false);
-    text(m.l + 'L', x + cw / 2 + 6, y + ch - 10, 21, INK, 'left', false);
+    text(Lx('lossL', { n: m.l }), x + cw / 2 + 6, y + ch - 10, 21, INK, 'left', false);
     g.restore();
     hits.push({ x, y, w: cw, h: ch, go: () => fightWithStamp(m.id) });
   });
   if (pages > 1) {
     const y = H - 26;
-    text('page ' + (S.bookPage + 1) + ' of ' + pages, W / 2, y + 6, 19, PENCIL, 'center', true);
-    const arrow = (dx, d, ok) => { if (!ok) return; text(d < 0 ? '‹ back' : 'more ›', W / 2 + dx, y + 6, 22, INK, 'center', true); hits.push({ x: W / 2 + dx - 40, y: y - 18, w: 80, h: 34, go: () => { S.bookPage += d; } }); };
+    text(Lx('pageOf', { a: S.bookPage + 1, b: pages }), W / 2, y + 6, 19, PENCIL, 'center', true);
+    const arrow = (dx, d, ok) => { if (!ok) return; text(Lx(d < 0 ? 'prevPage' : 'nextPage'), W / 2 + dx, y + 6, 22, INK, 'center', true); hits.push({ x: W / 2 + dx - 40, y: y - 18, w: 80, h: 34, go: () => { S.bookPage += d; } }); };
     arrow(-120, -1, S.bookPage > 0); arrow(120, 1, S.bookPage < pages - 1);
   }
 }
