@@ -1,7 +1,7 @@
 /* Minesweeper "Arcade Classic" (Shoaib approved the canvas "Minesweeper makeover", 28 Nov 2026): raised metal-grey tiles with
    a sheen and a rivet, flat sunken squares when opened, classic number colours, a console with two red digital counters and
-   Hops' face between them, a yellow Dig / Flag switch. The room frame draws the bar, start card and end card; this file is the
-   console, the board and its dock. The board is sized in code (Minesweeper.tsx `fit`) from the room it has, and lies on its
+   Hops' face between them, a long press or right click flags. The room frame draws the bar, start card and end card; this file is the
+   console and the board (computers: console in a column on the left). The board is sized in code (Minesweeper.tsx `fit`) from the room it has, and lies on its
    side when that makes the squares bigger (computers). */
 
 .field {
@@ -305,62 +305,118 @@
   font: 500 15px/1.45 Rubik, var(--font-sans);
 }
 
-/* ---------- the dock under the field: Dig / Flag and the lucky clover ---------- */
-.dock {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  width: 100%;
-}
-.switch {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  width: min(340px, 100%);
-  padding: 4px;
-  border-radius: 18px;
-  background: #283244;
-}
-.switch button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 50px;
-  padding: 6px 10px;
-  border: 0;
-  border-radius: 14px;
-  background: transparent;
-  color: #eef2f7;
-  font: 800 17px/1.15 Rubik, var(--font-sans);
-  cursor: pointer;
-}
-.switch button[aria-pressed="true"] {
-  background: #f4c430;
-  color: #1c2431;
-}
+/* ---------- the lucky clover: a small mark on the cleared line (phones), a card in the side column (computers) ---------- */
 .clover {
-  position: relative;
-  display: grid;
+  display: inline-grid;
   place-items: center;
-  width: 58px;
-  height: 58px;
-  border-radius: 16px;
-  background: #283244;
   transition:
     opacity 0.3s,
     filter 0.3s;
 }
-.clover b {
-  position: absolute;
-  right: 4px;
-  bottom: 2px;
-  color: #eef2f7;
-  font: 800 12px Rubik, var(--font-sans);
-}
-.clover[data-gone] {
+.clover[data-gone],
+.cloverCard[data-gone] {
   opacity: 0.45;
   filter: grayscale(1);
+}
+
+/* ---------- computers: the console in a column on the left, the board fills the rest (no box round either) ---------- */
+.side {
+  box-sizing: border-box;
+  width: var(--board-w, 100%);
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.field[data-wide] {
+  flex-direction: row;
+  align-items: stretch;
+  gap: 24px;
+  padding: 16px;
+  min-height: 100%;
+}
+.field[data-wide] .side {
+  flex: none;
+  width: 240px;
+  gap: 14px;
+}
+.field[data-wide] .console,
+.field[data-wide] .progress {
+  width: 100%;
+}
+.field[data-wide] .console {
+  gap: 4px;
+  padding: 10px 8px;
+  border-radius: 14px;
+  background: #232c3b;
+}
+.field[data-wide] .led {
+  min-width: 0;
+  padding: 5px 7px;
+  font-size: 24px;
+  letter-spacing: 1px;
+}
+.field[data-wide] .hop,
+.field[data-wide] .hop > button {
+  height: 46px !important;
+  width: 46px;
+}
+.field[data-wide] .hop > button > :first-child {
+  width: 44px !important;
+  height: 44px !important;
+}
+.field[data-wide] .progress {
+  flex-wrap: wrap;
+  row-gap: 6px;
+}
+.field[data-wide] .progress span {
+  flex: 1;
+  color: #a9b6c8;
+  font: 700 12px Rubik, var(--font-sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.field[data-wide] .progress i {
+  order: 3;
+  flex-basis: 100%;
+}
+.field[data-wide] .progress b {
+  color: #eef2f7;
+  font-size: 15px;
+}
+.note {
+  margin: 0;
+  color: #a9b6c8;
+  font: 500 14px/1.45 Rubik, var(--font-sans);
+}
+.note b {
+  color: #eef2f7;
+}
+.cloverCard {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #232c3b;
+  color: #a9b6c8;
+  font: 500 14px/1.35 Rubik, var(--font-sans);
+  transition:
+    opacity 0.3s,
+    filter 0.3s;
+}
+.cloverCard b {
+  display: block;
+  color: #eef2f7;
+  font-weight: 700;
+}
+.field[data-wide] .frame {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 @keyframes dig {

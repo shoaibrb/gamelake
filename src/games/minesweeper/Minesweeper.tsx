@@ -111,7 +111,6 @@ export function Minesweeper({ locale }: { locale: Locale }) {
   const race = mode === "race";
   const embedded = !!useEmbed();
   const [board, setBoard] = useState<Board>(() => emptyBoard(configs.easy));
-  const [tapMode, setTapMode] = useState<"dig" | "flag">("dig");
   const [mood, setMood] = useState<Mood>("idle");
   const [quip, setQuip] = useState(t.hop.idle[0]);
   const [elapsed, setElapsed] = useState(0);
@@ -130,7 +129,7 @@ export function Minesweeper({ locale }: { locale: Locale }) {
   const [hold, setHold] = useState<number | null>(null);
   // the board's size from the room it has, and whether it lies on its side (computers)
   const fieldRef = useRef<HTMLDivElement>(null);
-  const [fit, setFit] = useState<{ cell: number; turned: boolean } | null>(null);
+  const [fit, setFit] = useState<{ cell: number; turned: boolean; wide: boolean } | null>(null);
   const [lesson, setLesson] = useState<(Lesson & { text: string }) | null>(
     null,
   );
@@ -661,15 +660,8 @@ export function Minesweeper({ locale }: { locale: Locale }) {
     });
   };
 
-  const primary = (i: number) => {
-    if (
-      tapMode === "flag" &&
-      board.status === "playing" &&
-      !board.cells[i].open
-    )
-      doFlag(i);
-    else doDig(i);
-  };
+  // a tap digs; a long press (or a right click) flags: no Dig / Flag switch (Shoaib, 28 Nov 2026)
+  const primary = (i: number) => doDig(i);
 
   const onDown = (i: number) => (e: PointerEvent<HTMLButtonElement>) => {
     if (e.button === 2) return;
@@ -685,8 +677,7 @@ export function Minesweeper({ locale }: { locale: Locale }) {
       setHold(null);
       press.current.fired = true;
       haptic(25);
-      if (tapMode === "flag") doDig(i);
-      else doFlag(i);
+      doFlag(i);
     }, LONG_PRESS_MS);
   };
 
@@ -749,13 +740,17 @@ export function Minesweeper({ locale }: { locale: Locale }) {
       if (!w) return;
       const full = document.documentElement.classList.contains("gl-full");
       const table = el.closest<HTMLElement>("[data-room-table]");
-      const chrome = 96; // the console and the progress line over the board
-      const h = full && table ? table.clientHeight - chrome - 12 : Math.max(240, window.innerHeight - 330);
-      const up = Math.min(w / cols, h / rows);
-      const side = Math.min(w / rows, h / cols);
+      // computers: the console sits in a 240 px column on the left and the board takes the rest (the approved PC board);
+      // phones: the console sits over the board
+      const wide = w >= 720;
+      const bw = wide ? w - 240 - 24 - 32 : w;
+      const chrome = wide ? 32 : 96;
+      const h = full && table ? table.clientHeight - chrome : Math.max(240, window.innerHeight - (wide ? 250 : 330));
+      const up = Math.min(bw / cols, h / rows);
+      const side = Math.min(bw / rows, h / cols);
       const turned = rows !== cols && side > up * 1.1;
       const cell = Math.max(20, Math.min(72, Math.floor(turned ? side : up)));
-      setFit((f) => (f && f.cell === cell && f.turned === turned ? f : { cell, turned }));
+      setFit((f) => (f && f.cell === cell && f.turned === turned && f.wide === wide ? f : { cell, turned, wide }));
     };
     measure();
     const ro = new ResizeObserver(measure);
@@ -824,7 +819,7 @@ export function Minesweeper({ locale }: { locale: Locale }) {
   return (
     <GameShell
       locale={locale}
-      room={{ id: "minesweeper", title: gameName("minesweeper", locale), board: true, hopInGame: true }}
+      room={{ id: "minesweeper", title: gameName("minesweeper", locale), board: true, flat: true, hopInGame: true }}
       scene="minesweeper"
       modes={modeList.map((m) => ({
         id: m,
@@ -860,35 +855,21 @@ export function Minesweeper({ locale }: { locale: Locale }) {
         ) : undefined
       }
       below={
-        <>
-          {race && <RaceStrip table={table} locale={locale} />}
-          <div className={m.dock}>
-            <div className={m.switch} role="group" aria-label={t.mode}>
-              <button type="button" aria-pressed={tapMode === "dig"} onClick={() => setTapMode("dig")}>
-                <ShovelIcon />
-                {t.dig}
-              </button>
-              <button type="button" aria-pressed={tapMode === "flag"} onClick={() => setTapMode("flag")}>
-                <FlagIcon />
-                {t.flag}
-              </button>
-            </div>
-            {!race && (
-              <span className={m.clover} data-gone={ring ? undefined : true} title={t.lifeRing} role="img" aria-label={`${t.lifeRing}: ${ring ? 1 : 0}`}>
-                <Clover size={30} />
-                <b aria-hidden="true">×{ring ? 1 : 0}</b>
-              </span>
-            )}
-          </div>
-          {race && <OnlineBar table={table} locale={locale} showTurn={false} />}
-        </>
+        race ? (
+          <>
+            <RaceStrip table={table} locale={locale} />
+            <OnlineBar table={table} locale={locale} showTurn={false} />
+          </>
+        ) : undefined
       }
     >
       <div
         className={m.field}
         ref={fieldRef}
+        data-wide={fit?.wide || undefined}
         style={{ "--board-w": fit ? `${fit.cell * (fit.turned ? rows : cols)}px` : undefined } as CSSProperties}
       >
+        <div className={m.side}>
         <div className={m.console}>
           <span className={m.led} role="img" aria-label={`${t.mines}: ${minesLeft}`}>
             {lcd(minesLeft)}
@@ -898,9 +879,35 @@ export function Minesweeper({ locale }: { locale: Locale }) {
             {lcd(elapsed)}
           </span>
         </div>
-        <div className={m.progress} style={{ "--p": `${progress}%` } as CSSProperties} aria-hidden="true">
-          <i />
+        <div className={m.progress} style={{ "--p": `${progress}%` } as CSSProperties}>
+          {fit?.wide && <span>{t.cleared}</span>}
+          <i aria-hidden="true" />
           <b>{progress}%</b>
+          {!race && !fit?.wide && (
+            <span className={m.clover} data-gone={ring ? undefined : true} title={t.lifeRing} role="img" aria-label={`${t.lifeRing}: ${ring ? 1 : 0}`}>
+              <Clover size={18} />
+            </span>
+          )}
+        </div>
+        {fit?.wide && (
+          <>
+            <p className={m.note}>
+              {t.best}: <b>{best !== null ? fmtTime(best) : "-"}</b>
+            </p>
+            <p className={m.note}>{race ? t.race.help : t.hint}</p>
+            {!race && (
+              <div className={m.cloverCard} data-gone={ring ? undefined : true}>
+                <Clover size={30} />
+                <span>
+                  <b>
+                    {t.lifeRing} ×{ring ? 1 : 0}
+                  </b>
+                  {t.cloverNote}
+                </span>
+              </div>
+            )}
+          </>
+        )}
         </div>
         <div className={m.frame}>
           <div
@@ -1016,27 +1023,12 @@ function lcd(n: number) {
 }
 
 /** The red pennant on a wooden pole (flags on the field and the Flag button). */
-function FlagIcon() {
-  return (
-    <svg width={18} height={18} viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M6 21V3.5" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
-      <path d="M7 4h11l-2.6 4L18 12H7z" fill="#e2483c" />
-    </svg>
-  );
-}
 function Pennant() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <path d="M7 20.5h10" stroke="#2a2f38" strokeWidth="2.6" strokeLinecap="round" />
       <path d="M10.5 4v16" stroke="#2a2f38" strokeWidth="2.4" strokeLinecap="round" />
       <path d="M11.5 3.8h8.5l-3 3.6 3 3.6h-8.5z" fill="#e0352b" />
-    </svg>
-  );
-}
-function ShovelIcon() {
-  return (
-    <svg width={20} height={20} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M14 4 L20 10 L17 13 L11 7 Z M12.5 8.5 L4 17 L7 20 L15.5 11.5" />
     </svg>
   );
 }

@@ -543,13 +543,16 @@ the game's endInfo / raceEnd). minesweeper.module.css stays: GameShell, Coach, M
   Spring Meadow): `arcade.module.css` (slate room, raised grey tiles with a rivet dot and bevel, flat opened squares, classic number
   colours, red pennant flags, black spiky mines, red square on the boom). A console over the board: red LED counters (mines left |
   time, Share Tech Mono) with Hops' face between them, no frame round him (`RoomSpec.hopInGame` drops the bar's HopChip; tapping him is
-  Teach me), then a yellow cleared bar. First tap note over a fresh board, a ring fills while a long press turns into a flag
-  (`data-hold`, `--hold-ms`), the clover save card. Board size from the room left (`fit` effect: ResizeObserver, full screen from the
+  Teach me), then a yellow cleared bar. No Dig / Flag buttons and no dock (Shoaib, 28 Nov 2026): a tap digs, a long press (a ring
+  fills, `data-hold`, `--hold-ms`) or a right click flags. No music (no `tune`, no gameMusic entry). The room is `flat` (no rail or box):
+  computers (field ≥ 720 px, `fit.wide`) get the approved PC board: a 240 px column on the left (console, cleared bar, best, how to
+  flag, the lucky clover card) and the board filling the rest; phones stack the console over the board with a small clover by the %.
+  First tap note over a fresh board, the clover save card. Board size from the room left (`fit` effect: ResizeObserver, full screen from the
   table, page from the window); a non-square board lies on its side when that gives cells 10% bigger (`data-turned`: the grid flows
   by column, a transpose, so neighbours stay neighbours; arrow keys follow it). End titles in Press Start 2P through the room theme's new
   `title`/`titleSize` (`--cz-title`, `--cz-end-title-size`); fonts self-hosted in `/fonts/minesweeper.css` (OFL in LICENSES.txt). The
   online/Challenge card has no Hops face (Shoaib). Diagram kind `mines` draws the arcade tiles (orange spiky mines and green ticks stay:
-  the guides name them). Cover and share picture still show the meadow: redraw them with the next pass.
+  the guides name them). Cover = a crop of the real Easy board in full screen (no Hops), og redrawn.
 - Sudoku "The Puzzle Book": an open hardback (`.book` is a size container: ≥760 px a spread, keys and tools on the left page, the printed
   grid on the right; narrower one page). Givens in Fraunces, your numbers in blue Caveat ink (`/fonts/velvet.css` loaded by the game).
 - Word Search "Botanical Field Notes": paper sheet + pinned notes card (beside the sheet ≥760 px), watercolour washes (`INKS`), Marcellus.
@@ -3198,8 +3201,7 @@ automatic pick: the tables cron's `refreshHomeAuto` (server/insights.ts, at most
 rounds, % finished, average seconds) and `autoPick` takes the most played games one person can start alone with 5+ rounds and half
 finished. Both go out in /api/config `home`; the built page shows the build-time popular order until it answers. Games that need two
 people (`TWO_PLUS`, couples) never show. Test: `/home/claude/tests/spot/run.py` (routes /api/config: none, auto, pinned).
-Minesweeper: Dig/Flag are icon buttons
-(`.iconSwitch`) and there is no New game button (Play again or a mode starts a board).
+Minesweeper: no Dig/Flag buttons (long press or right click flags) and no New game button (Play again or a mode starts a board).
 Desktop header (16 Nov 2026, Shoaib approved the mockup; Couples pill removed 17 Nov: only seasonal pills now, Christmas/New Year by
 `christmasSeason()`, Valentine's 15 Jan–15 Feb (pt 20 May–13 Jun) by `seasonScript` → `<html data-val>`): Play together ·
 Leaderboard · Me, each with the tab bar's icon (`.navItem`/`.navIcon`/`.navLabel`); Me shows your avatar in its frame (`HeaderMe`, loads

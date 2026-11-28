@@ -295,11 +295,10 @@ export const ROOMS: Record<RoomId, { felt: [string, string]; tune?: TableSpec; t
   },
   // puzzles and quizzes (Shoaib approved the "Puzzle and quiz games: own frame" canvas, 21 Nov 2026)
   // Minesweeper "Arcade Classic" (Shoaib approved the canvas "Minesweeper makeover", 28 Nov 2026): slate cabinet, yellow keys,
-  // red digital counters; the end cards' titles in a pixel font
+  // red digital counters; the end cards' titles in a pixel font. No music (Shoaib, 28 Nov 2026: a thinking game)
   minesweeper: {
     felt: ["#1c2431", "#141a24"],
     theme: { bar: ["#1c2431", "#161d28"], line: "#f4c430", ink: "#eef2f7", muted: "#a9b6c8", card: ["#232c3b", "#1c2431"], serif: "Rubik, system-ui, sans-serif", font: "/fonts/minesweeper.css", title: '"Press Start 2P", Rubik, monospace', titleSize: "20px" },
-    tune: { key: 55, prog: [[0, "add9"], [5, "maj7"], [9, "m7"], [7, "sus"]], bpm: 100, meter: 4, comp: "guitar", pat: "arp", bass: "pluck", groove: "shaker", lead: "whistle", scale: MAJOR, seed: 701, busy: 0.45, gain: 2.0 },
   },
   sudoku: {
     felt: ["#7a5236", "#3a2618"],

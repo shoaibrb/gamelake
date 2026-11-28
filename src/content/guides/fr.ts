@@ -799,7 +799,7 @@ const fr: GuideSet = {
       howTo: [
         "Touchez n'importe quelle case pour creuser. Le premier coup est toujours sans danger et ouvre souvent un grand morceau du champ.",
         "Un chiffre indique combien de mines touchent cette case, diagonales comprises.",
-        "Quand vous êtes sûr qu'une case cache une mine, faites un appui long (ou passez en mode Drapeau) pour planter un drapeau.",
+        "Quand vous êtes sûr qu'une case cache une mine, faites un appui long (ou clic droit sur ordinateur) pour planter un drapeau.",
         "Ouvrez toutes les cases sûres pour dégager le champ. Déterrer une mine termine la partie.",
         "Choisissez Facile (9×9, 10 mines), Moyen (14×10, 21) ou Difficile (18×12, 36), ou jouez le champ du jour, le même pour tous.",
       ],

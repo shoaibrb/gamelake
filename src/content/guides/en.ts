@@ -837,7 +837,7 @@ const en: GuideSet = {
       howTo: [
         "Tap any square to dig. Your first tap is always safe and usually opens a big patch of the field.",
         "A number shows how many mines touch that square, including diagonals.",
-        "When you're sure a square hides a mine, long-press it (or switch to Flag mode) to plant a flag.",
+        "When you're sure a square hides a mine, long-press it (or right-click on a computer) to plant a flag.",
         "Open every safe square to clear the field. Digging up a mine ends the game.",
         "Pick Easy (9×9, 10 mines), Medium (14×10, 21) or Hard (18×12, 36), or play the Daily field that's the same for everyone.",
       ],

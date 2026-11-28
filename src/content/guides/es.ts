@@ -798,7 +798,7 @@ const es: GuideSet = {
       howTo: [
         "Toca cualquier casilla para cavar. El primer toque siempre es seguro y suele abrir un buen trozo del campo.",
         "Un número indica cuántas minas tocan esa casilla, contando las diagonales.",
-        "Cuando estés seguro de que una casilla esconde una mina, mantenla pulsada (o cambia al modo Bandera) para clavar una bandera.",
+        "Cuando estés seguro de que una casilla esconde una mina, mantenla pulsada (o haz clic derecho en el ordenador) para clavar una bandera.",
         "Abre todas las casillas seguras para despejar el campo. Desenterrar una mina termina la partida.",
         "Elige Fácil (9×9, 10 minas), Medio (14×10, 21) o Difícil (18×12, 36), o juega el campo Diario, igual para todos.",
       ],

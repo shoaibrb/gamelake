@@ -114,7 +114,6 @@ const SPECS: Record<string, S> = {
   candycounter: s("float", 50, 92, "bell", "flute", "shaker", { pad: true }),
   lanternnight: s("dusk", 62, 74, "harp", "flute", "rim", { pad: true }),
   sudoku: s("float", 48, 70, "piano", "none", "none", { pad: true }),
-  minesweeper: s("drive", 45, 90, "ep", "bell", "rim", { minor: true, pad: true }),
   rivercrossing: s("folk", 50, 84, "harp", "flute", "shaker"),
   memory: s("dream", 55, 82, "bell", "bell", "none", { pad: true }),
   // arcade games without a soundtrack of their own
