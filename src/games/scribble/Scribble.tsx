@@ -94,6 +94,8 @@ export function Scribble({ locale }: { locale: Locale }) {
     setOnline(false);
     setEnd(null);
   }, [table]);
+  const leaveRef = useRef(leave);
+  leaveRef.current = leave;
   // the online card's × goes back to the game's own start screen
   useOnlineClose(leave);
 
@@ -146,6 +148,9 @@ export function Scribble({ locale }: { locale: Locale }) {
         table.setProblem(null);
         setEnd(null);
         setOnline(true);
+      } else if (d.scribble === "leave") {
+        // the frame's Menu during an online round: leave the table (the frame goes back to its start screen)
+        leaveRef.current();
       } else if (d.scribble === "net") {
         if (d.d && typeof d.d === "object") sendRef.current({ t: "live", d: d.d });
       }

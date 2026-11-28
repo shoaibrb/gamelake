@@ -24,7 +24,13 @@ function message(txt) { S.msg = { txt, t: 0 }; }
 function makeCode() { const A = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', r = new Uint32Array(4); crypto.getRandomValues(r); let c = ''; for (let i = 0; i < 4; i++) c += A[r[i] % A.length]; return c; }
 const inviteLink = () => 'https://gamelake.com/games/scribble-scuffle/';
 const PANELS = { start: 'startui', lobby: 'lobbyui', draw: 'drawui', book: 'bookui', result: 'again' };
-function show(mode) { for (const k in PANELS) $(PANELS[k]).classList.toggle('hide', k !== mode); }
+function show(mode) { for (const k in PANELS) $(PANELS[k]).classList.toggle('hide', k !== mode); $('menu').classList.toggle('hide', mode === 'start'); }
+// Menu: back to the start screen from anywhere (a round in progress is dropped; online, the page leaves the table and that brings us back)
+function goMenu() {
+  if (NET.on) { if (FRAMED) window.parent.postMessage({ scribble: 'leave' }, location.origin); return; }
+  S.bookDel = null; S.cur = null; S.scribCur = null; S.msg = null; S.comm = null; S.reuse = false;
+  goStart();
+}
 function goStart() { S.mode = 'start'; S.party = 0; S.fighters = []; S.props = []; S.peels = []; S.fx = []; if (!S.code) S.code = makeCode(); show('start'); }
 function goLobby() { S.mode = 'lobby'; S.fighters = []; S.fx = []; show('lobby'); }
 function goBook() {
@@ -82,7 +88,7 @@ function ready(auto) {
   if (!S.reuse) {
     let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
     for (const s of S.strokes) for (const q of s.pts) { if (q[0] < x0) x0 = q[0]; if (q[0] > x1) x1 = q[0]; if (q[1] < y0) y0 = q[1]; if (q[1] > y1) y1 = q[1]; }
-    z = clamp(Math.max(x1 - x0, y1 - y0) / (0.6 * Math.min(W, H - HH)), 0.45, 1.7);
+    z = clamp(Math.max(x1 - x0, y1 - y0) / (0.6 * Math.min(W, H - HHB)), 0.45, 1.7);
     S.stampId = keepFighter(S.strokes, z);
   }
   S.reuse = false;
@@ -305,6 +311,24 @@ $('full').onclick = () => {
 };
 addEventListener('message', e => { if (e.origin === location.origin && e.data && typeof e.data.scribbleFull === 'boolean') pageFull = e.data.scribbleFull; });
 if (!FRAMED && !document.fullscreenEnabled) $('full').classList.add('hide');
+$('menu').onclick = goMenu;
+// distraction-free (full screen only): hide the header, the eye on the right edge brings it back; leaving full screen shows it again
+let eyeAt = 0;
+function setBar(hide) {
+  const root = document.documentElement;
+  if (root.classList.contains('nobar') === hide) return;
+  root.classList.toggle('nobar', hide); eyeAt = performance.now(); resize();
+  (hide ? $('eye') : $('dnd')).focus({ preventScroll: true });
+}
+function syncFull() {
+  const on = !!document.fullscreenElement || pageFull;
+  document.documentElement.classList.toggle('fs', on);
+  if (!on) setBar(false);
+}
+$('dnd').onclick = () => setBar(true);
+$('eye').onclick = () => setBar(false);
+addEventListener('message', e => { if (e.origin === location.origin && e.data && typeof e.data.scribbleFull === 'boolean') syncFull(); });
+document.addEventListener('fullscreenchange', syncFull);
 $('book').onclick = () => S.mode === 'book' ? closeBook() : goBook();
 $('bBack').onclick = closeBook;
 $('play').onclick = () => { SFX.unlock(); S.party = 0; beginDraw(); };

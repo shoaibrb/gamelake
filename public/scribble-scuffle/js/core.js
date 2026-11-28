@@ -15,7 +15,7 @@ function makeGrain() {
 }
 const FONT = '"Patrick Hand","Comic Sans MS",cursive';
 
-let W = 0, H = 0, DPR = 1, HH = 58;   // HH: height of the game's own paper header
+let W = 0, H = 0, DPR = 1, HH = 58, HHB = 58;   // HH: room the game's own paper header takes now (0 while hidden), HHB: its height
 let isTouch = matchMedia('(pointer: coarse)').matches;
 const view = { s: 1, w: 1100, h: 900, gy: 790, ox: 0, oy: 0 };
 // online fights happen on one page size for everyone (the table runs them), drawn centred on each screen
@@ -27,7 +27,8 @@ function resize() {
   DPR = Math.min(2, window.devicePixelRatio || 1);
   W = innerWidth; H = innerHeight;
   cv.width = inkCanvas.width = Math.round(W * DPR); cv.height = inkCanvas.height = Math.round(H * DPR);
-  HH = W < 520 ? 50 : 58; document.documentElement.style.setProperty('--hh', HH + 'px');
+  HHB = W < 520 ? 50 : 58; HH = document.documentElement.classList.contains('nobar') ? 0 : HHB;
+  document.documentElement.style.setProperty('--hh', HH + 'px');
   if (!grainPattern) grainPattern = makeGrain();
   layoutWorld();
   const r = srand(11);

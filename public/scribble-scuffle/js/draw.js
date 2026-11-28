@@ -395,13 +395,27 @@ function iconBook(cx, cy) {
   g.beginPath(); for (const y of [6.5, 11.5, 16.5]) { g.moveTo(3, y); g.lineTo(8, y); } g.moveTo(10, 8); g.lineTo(17, 8); g.moveTo(10, 12); g.lineTo(16, 12); g.stroke();
   g.restore();
 }
+function iconMenu(cx, cy) {
+  g.save(); g.translate(cx - 12, cy - 12); g.strokeStyle = INK; g.lineWidth = 2.4; g.lineCap = 'round'; g.beginPath();
+  for (const y of [6.5, 12, 17.5]) { g.moveTo(5, y); g.lineTo(19, y + (y === 12 ? 0.6 : -0.4)); }
+  g.stroke(); g.restore();
+}
+function iconEye(cx, cy, off) {
+  g.save(); g.translate(cx - 12, cy - 12); g.strokeStyle = INK; g.lineWidth = 2.2; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath();
+  g.moveTo(2.5, 12); g.quadraticCurveTo(12, 3, 21.5, 12); g.quadraticCurveTo(12, 21, 2.5, 12); g.stroke();
+  g.beginPath(); g.arc(12, 12, 3.2, 0, Math.PI * 2); g.stroke();
+  if (off) { g.beginPath(); g.moveTo(4, 20); g.lineTo(20, 4); g.stroke(); }
+  g.restore();
+}
 function drawHeader() {
+  if (!HH) return;
   g.setTransform(DPR, 0, 0, DPR, 0, 0);
   const hb = $('hops').getBoundingClientRect(), cy = HH / 2;
   drawHopsSketch(hb.left + 3, hb.top + 3, hb.width - 6, S.teach);
   let ts = W < 520 ? 28 : 36;
   const room = $('book').getBoundingClientRect().left - hb.right - 18;
   g.font = `${ts}px ${FONT}`; const tw = g.measureText('Scribble Scuffle').width;
+  if (room < 70) return;   // full screen on a narrow phone: the eye takes the title's place
   if (tw > room) ts = Math.max(16, ts * room / tw);
   g.save(); g.translate(hb.right + 10, cy + ts * 0.32); g.rotate(-0.025);
   g.font = `${ts}px ${FONT}`; g.textAlign = 'left'; g.fillStyle = INK; g.fillText('Scribble', 0, 0);
@@ -429,6 +443,14 @@ function drawButtons() {
     g.save(); g.translate(cx, cy); if (hot) { g.rotate(-0.03); g.scale(1.04, 1.04); } g.translate(-cx, -cy);
     if (k === 'hops') { /* drawn with the header */ }
     else if (k === 'sound') { skCircle(cx, cy, 19, 18, 31, INK, 2); iconSound(cx, cy, SFX.on); }
+    else if (k === 'menu') { skCircle(cx, cy, 19, 18, 29, INK, 2); iconMenu(cx, cy); }
+    else if (k === 'dnd') { skCircle(cx, cy, 19, 18, 33, INK, 2); iconEye(cx, cy, true); }
+    else if (k === 'eye') {
+      // see-through so it never hides the fight; fades back after a moment
+      const a = clamp(1 - (performance.now() - eyeAt - 2600) / 400, 0.4, 1);
+      g.globalAlpha = hot ? 1 : a; g.beginPath(); g.arc(cx, cy, 19, 0, Math.PI * 2); g.fillStyle = 'rgba(246,241,228,.75)'; g.fill();
+      skCircle(cx, cy, 19, 18, 35, INK, 2); iconEye(cx, cy, false); g.globalAlpha = 1;
+    }
     else if (k === 'book') { skCircle(cx, cy, 19, 18, 43, INK, 2); iconBook(cx, cy); }
     else if (k === 'full') { skCircle(cx, cy, 19, 18, 37, INK, 2); iconFull(cx, cy, !!document.fullscreenElement || (typeof pageFull !== 'undefined' && pageFull)); }
     else if (k === 'ink0' || k === 'ink1') {

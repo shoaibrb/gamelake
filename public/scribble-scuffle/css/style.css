@@ -6,10 +6,17 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--paper);color:var
 canvas{position:fixed;left:0;top:0;width:100%;height:100%;display:block;touch-action:none}
 .hide{display:none!important}
 .pb{position:fixed;margin:0;padding:0;border:0;background:none;color:transparent;font:inherit;cursor:pointer;touch-action:manipulation;outline:none}
-#hops{left:6px;top:calc(var(--hh)/2 - 23px);width:46px;height:46px}
+#menu{left:6px;top:calc(var(--hh)/2 - 23px);width:46px;height:46px}
+#hops{left:56px;top:calc(var(--hh)/2 - 23px);width:46px;height:46px}
 #mute,#full{top:calc(var(--hh)/2 - 23px);width:46px;height:46px}
 #full{right:8px}#mute{right:58px}
 #book{top:calc(var(--hh)/2 - 23px);right:108px;width:46px;height:46px}
+#menu.hide+#hops{left:6px}
+/* distraction-free: the eye shows only in full screen; it folds the header away and a faint eye on the right edge brings it back */
+#dnd{top:calc(var(--hh)/2 - 23px);right:58px;width:46px;height:46px;display:none}
+html.fs #dnd{display:block}html.fs #mute{right:108px}html.fs #book{right:158px}
+#eye{right:max(6px,env(safe-area-inset-right));top:50%;transform:translateY(-50%);width:44px;height:44px;display:none}
+html.fs.nobar #eye{display:block}html.nobar #hud{display:none}
 .mid{left:50%;transform:translate(-50%,-50%)}
 #play{top:calc(var(--hh) + (100% - var(--hh))*.34);width:min(300px,72vw);height:84px}
 #invite{top:calc(var(--hh) + (100% - var(--hh))*.54);width:min(280px,68vw);height:60px}

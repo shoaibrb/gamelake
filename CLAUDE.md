@@ -1575,6 +1575,11 @@ folder (the framed copy: FRAMED full screen, the round message and "online play 
 - Deleting stamps (28 Nov 2026, Shoaib): a × on each stamp's corner turns the stamp into "delete this stamp?" with delete / keep
   (`S.bookDel`; any other tap cancels); `deleteStamp` keeps the id in `BOOK.gone` (last 120, sent with the account's copy as
   `gone`), so `mergeBook` never brings a deleted stamp back from another device or the account.
+- Menu and distraction-free (28 Nov 2026, Shoaib): the header has a Menu button (☰, left, hidden on the start screen) that goes
+  back to the start screen from anywhere (`goMenu`; online it posts `{scribble:"leave"}` and the page leaves the table). In full
+  screen an eye sits before the full-screen button (`#dnd`, html `.fs`): it folds the header away (`.nobar`, `HH` 0; drawing sizes
+  use `HHB`, the header's own height, so they don't change) and a faint eye on the right edge (`#eye`, 40% after 2.6 s) brings it
+  back; leaving full screen shows it again. Built inside the frame (the site's DndEye can't reach a canvas in an iframe).
 - Board `scribble-solo` = best win streak on the ladder (the frame posts `streak` with a ladder win; party rounds and losses are
   practice); online rounds go to the Online board from the table.
 - Words in 12 languages (28 Nov 2026): `js/i18n.js` holds the English (`EN` page lines, `XEN` lines the fight code says,

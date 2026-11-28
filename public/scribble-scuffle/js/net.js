@@ -43,7 +43,7 @@ function netReady(auto) {
   if (ink >= 40 && analyze(S.strokes)) {
     // a stamp picked from the stampbook goes as it is (its own size); a fresh drawing becomes a new stamp first
     if (S.reuse) z = S.reuseZ || 1;
-    else { z = clamp(Math.max(x1 - x0, y1 - y0) / (0.6 * Math.min(W, H - HH)), 0.45, 1.7); S.stampId = keepFighter(S.strokes, z); }
+    else { z = clamp(Math.max(x1 - x0, y1 - y0) / (0.6 * Math.min(W, H - HHB)), 0.45, 1.7); S.stampId = keepFighter(S.strokes, z); }
     S.reuse = false;
     const st = BOOK.stamps.find(x => x.id === S.stampId);
     let s = st ? st.s : [];

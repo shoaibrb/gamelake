@@ -14,6 +14,7 @@ const EN = {
   you: 'you', theName: 'the {n}', giantName: 'the giant {n}',
   // header and buttons
   hops: 'Hops', hopsLabel: 'Hops: drawing tips', book: 'stampbook', bookLabel: 'Stampbook: your doodles', sound: 'sound',
+  menu: 'menu', menuLabel: 'Back to the start', dndHide: 'Hide game toolbar', dndShow: 'Show game toolbar',
   soundLabel: 'Sound and music', full: 'full screen', fullLabel: 'Full screen', play: 'play', invite: 'invite a friend',
   copy: 'copy link', partyCopy: 'party with doodles', undo: 'undo', clear: 'clear', ready: 'ready!', back: 'back',
   fewer: 'fewer seats', more: 'more seats', go: 'draw!', again: 'draw again', nextRival: 'next rival', inkGroup: 'Ink colour',
@@ -134,6 +135,7 @@ function trRaw(s) {
 function relabel() {
   const set = (id, key, label) => { const el = document.getElementById(id); if (!el) return; if (key) el.textContent = Lx(key); if (label) el.setAttribute('aria-label', Lx(label)); };
   set('hops', 'hops', 'hopsLabel'); set('book', 'book', 'bookLabel'); set('mute', 'sound', 'soundLabel'); set('full', 'full', 'fullLabel');
+  set('menu', 'menu', 'menuLabel'); set('dnd', null, 'dndHide'); set('eye', null, 'dndShow');
   set('play', 'play'); set('invite', 'invite'); set('copy', window.parent !== window ? 'partyCopy' : 'copy'); set('dUndo', 'undo'); set('dClear', 'clear');
   set('ready', 'ready'); set('lBack', 'back'); set('lCopy', 'copy'); set('lLess', null, 'fewer'); set('lMore', null, 'more'); set('lGo', 'go');
   set('bBack', 'back'); set('sw', null, 'inkGroup'); set('c', null, 'paper');
