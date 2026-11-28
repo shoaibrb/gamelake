@@ -557,8 +557,8 @@ export function HomeWall({
             </button>
           </div>
         ) : (
-          <div className={w.barRow}>
-            <button type="button" className={`${w.chip} ${w.unfold}`} aria-expanded="false" onClick={() => setBar(true)}>
+          <div className={w.tabRow}>
+            <button type="button" className={w.unfold} aria-expanded="false" onClick={() => setBar(true)}>
               <Svg>{ICON.more}</Svg>
               {t.filters}
               {picked > 0 && <span className={w.badge}>{picked}</span>}
