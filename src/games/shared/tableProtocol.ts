@@ -463,6 +463,8 @@ export type SeatInfo = {
   here: boolean;
   /** Hops is playing this seat (an empty seat filled when the game started, or a player who left). */
   bot?: boolean;
+  /** The player's country (two letters, from their connection), shown as a small flag beside the name. */
+  cc?: string;
   /** Turns in a row this player let run out; in a 2-player game Hops covered the first, a second loses. */
   missed?: number;
 };

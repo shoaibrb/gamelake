@@ -45,6 +45,7 @@ import { cleanSocial } from "../../server/social";
 import { cleanMail, receiveMail, sendWithBinding, type OutMail } from "../../server/mail";
 import { parseMail } from "../../server/mailParse";
 import { PLUGINS } from "./plugins";
+import { botBoard, FILL_EMOTES, fillable, persona } from "./persona";
 import type { LivePlugin, RacePlugin, TableCtx, TurnPlugin } from "./plugins/types";
 
 export interface Env {
@@ -85,7 +86,16 @@ type Player = {
   chat?: ChatGate;
   /** Keyed hash of the network they joined from (accounts only, from functions/rt), for the ban-evasion check. */
   ih?: string;
+  /** Country from their connection (two letters; never shown for IL), for the flag beside their name. */
+  cc?: string;
+  /** A filler player (tables/src/persona.ts): played by Hops' brain like `bot`, shown to people as a person. */
+  fill?: boolean;
 };
+
+/** Countries whose flag a seat never shows (content rule). */
+const NO_FLAG = new Set(["IL"]);
+/** A filler that hasn't found the table's person here keeps trying this long (a host who parked to play Hops comes back). */
+const FILL_TRY_MS = 10 * 60_000;
 
 /** A public io room in a room list: people in it, its size, when it last reported, and seats handed out since then. */
 type RoomEntry = { people: number; size: number; at: number; held?: number };
@@ -146,6 +156,12 @@ type State = {
   /** Private tables: the last chat lines, and the next line's number. */
   chat?: ChatItem[];
   chatN?: number;
+  /** Fillers (persona.ts): when they sit down if nobody else has, the quick-match queue to take the table off, whether the
+   *  table is a posted challenge, and when to stop trying. */
+  fillAt?: number | null;
+  fillQueue?: string;
+  fillCh?: boolean;
+  fillUntil?: number;
 };
 
 const json = (data: unknown, status = 200) =>
@@ -372,6 +388,28 @@ export class Table extends DurableObject<Env> {
         options: s.options,
       });
     }
+    // Fillers: functions/rt asks a quick-match table or a public challenge to seat one if nobody has come by `at`
+    if (url.pathname === "/fill" && req.method === "POST") {
+      const s = await this.load();
+      const b = (await req.json().catch(() => ({}))) as { ms?: number; queue?: string; challenge?: boolean };
+      if (!s || s.status !== "waiting" || !this.canFill(s)) return json({ ok: false });
+      s.fillAt = Date.now() + Math.max(3000, Math.min(20_000, Number(b.ms) || 6000));
+      s.fillUntil = Date.now() + FILL_TRY_MS;
+      if (typeof b.queue === "string" && b.queue.length < 80) s.fillQueue = b.queue;
+      if (b.challenge) s.fillCh = true;
+      await this.save();
+      return json({ ok: true });
+    }
+    // A filler's own open challenge was taken (Lobby /ch-take): the filler waits here for the one who took it
+    if (url.pathname === "/host-filler" && req.method === "POST") {
+      const s = await this.load();
+      const b = (await req.json().catch(() => ({}))) as { near?: string };
+      if (!s || s.status !== "waiting" || !this.canFill(s) || s.seats.some((p) => p)) return json({ ok: false });
+      this.seatFillers(s, typeof b.near === "string" ? b.near : null, s.size - 1);
+      s.host = 0;
+      await this.save();
+      return json({ ok: true });
+    }
     if (url.pathname === "/ws") return this.join(req);
     return new Response("not found", { status: 404 });
   }
@@ -448,6 +486,8 @@ export class Table extends DurableObject<Env> {
       if (loc) p.loc = loc as Locale;
       const ih = req.headers.get("x-ih");
       p.ih = ih && /^[A-Za-z0-9_-]{24}$/.test(ih) ? ih : undefined;
+      const cc = (req.headers.get("x-cc") ?? "").toUpperCase();
+      p.cc = /^[A-Z]{2}$/.test(cc) && !NO_FLAG.has(cc) && cc !== "XX" && cc !== "T1" ? cc : undefined;
       if (s.invite) await this.gate(p).catch(() => undefined);
     }
     // one live connection per player: a new tab replaces the old one
@@ -481,6 +521,107 @@ export class Table extends DurableObject<Env> {
     return ok();
   }
 
+  // ---- fillers (persona.ts) -----------------------------------------------------------------------
+
+  /** May fillers sit at this table? Never couples, friends-only, io or race games; turn games need a Hops move. */
+  private canFill(s: State): boolean {
+    if (s.room || !fillable(s.game)) return false;
+    if (metaOf(s.game).kind === "turn") return typeof this.turnPlugin(s).bot === "function";
+    return true;
+  }
+
+  /** Puts `n` fillers in the empty seats (at most), dressed near the country of the table's first person. */
+  private seatFillers(s: State, near: string | null, n = s.size) {
+    const taken = s.seats.map((p) => p?.name ?? "");
+    for (let i = 0; i < s.size && n > 0; i++) {
+      if (s.seats[i]) continue;
+      const f = persona(rand, near, taken);
+      taken.push(f.name);
+      s.seats[i] = { uid: `hop-${i}`, name: f.name, hat: f.hat, level: f.level, cc: f.cc, awaySince: null, bot: true, fill: true };
+      n--;
+    }
+  }
+
+  /** The filler time came: a person is here and nobody else came, so fillers take the empty seats and the game starts. */
+  private fillNow(s: State) {
+    const now = Date.now();
+    s.fillAt = null;
+    const people = s.seats.filter((p): p is Player => !!p && !p.bot && !p.gone);
+    if (!people.length || !this.canFill(s)) return;
+    // the host parked their seat (playing Hops while they wait): look again shortly, the game starts when they're back
+    if (people.some((p) => p.awaySince)) {
+      if (now < (s.fillUntil ?? 0)) s.fillAt = now + 5000;
+      return;
+    }
+    this.seatFillers(s, people[0].cc ?? null);
+    // the quick-match queue and the challenge list let go of this table, so nobody else is sent to a full one
+    if (s.fillQueue)
+      this.ctx.waitUntil(
+        this.env.LOBBY.get(this.env.LOBBY.idFromName(s.fillQueue))
+          .fetch("https://lobby/cancel", { method: "POST", body: JSON.stringify({ code: s.code }) })
+          .catch(() => undefined),
+      );
+    if (s.fillCh) this.dropChallenge(s);
+    this.start(s);
+  }
+
+  /** People who've sent emotes at this table: fillers answer more when spoken to. */
+  private emotesIn = 0;
+  private fillerSaid = 0;
+  /** `base` chance, or `talk` once a person here has used emotes. */
+  private chance(_s: State, base: number, talk: number) {
+    return rand() < (this.emotesIn > 0 ? talk : base);
+  }
+  /** A filler's emote, a moment later (never more than one every 6 s from all fillers together). */
+  private fillerEmote(seat: number, id: number, ms: number) {
+    setTimeout(() => {
+      const s = this.s;
+      if (!s || !s.seats[seat]?.fill || (s.seats[seat]!.level < (EMOTE_LEVELS[id] ?? 0))) return;
+      if (Date.now() - this.fillerSaid < 6000) return;
+      this.fillerSaid = Date.now();
+      for (const w of this.ctx.getWebSockets()) {
+        try {
+          w.send(JSON.stringify({ t: "emote", seat, id } satisfies ServerMsg));
+        } catch {
+          /* gone */
+        }
+      }
+    }, ms);
+  }
+  /** A new round: a filler sometimes says hi first; in a long game, once in a while something about the play. */
+  private fillerHello(s: State) {
+    const fills = s.seats.map((p, i) => (p?.fill ? i : -1)).filter((i) => i >= 0);
+    if (!fills.length) return;
+    const who = fills[Math.floor(rand() * fills.length)];
+    if (s.round === 1 && rand() < 0.4) this.fillerEmote(who, FILL_EMOTES.hi, 1500 + rand() * 2500);
+    if (rand() < 0.3) {
+      const round = s.round;
+      const at = 40_000 + rand() * 80_000;
+      setTimeout(() => {
+        if (this.s?.round !== round || this.s.status !== "playing") return;
+        this.fillerEmote(who, [FILL_EMOTES.nice, FILL_EMOTES.wow, FILL_EMOTES.oops, FILL_EMOTES.haha][Math.floor(rand() * 4)], 0);
+      }, at);
+    }
+  }
+  /** A person sent an emote: a filler answers most of the time (in kind), now and then not at all. */
+  private fillerReply(s: State, id: number) {
+    const fills = s.seats.map((p, i) => (p?.fill ? i : -1)).filter((i) => i >= 0);
+    if (!fills.length) return;
+    this.emotesIn++;
+    if (rand() > 0.7) return;
+    const back: Record<number, number[]> = {
+      0: [FILL_EMOTES.hi],
+      1: [FILL_EMOTES.haha, FILL_EMOTES.nice],
+      2: [FILL_EMOTES.haha, FILL_EMOTES.oops],
+      3: [FILL_EMOTES.haha],
+      4: [FILL_EMOTES.gg],
+      5: [FILL_EMOTES.oops, FILL_EMOTES.hi],
+      6: [FILL_EMOTES.haha],
+    };
+    const list = back[id] ?? [FILL_EMOTES.haha, FILL_EMOTES.wow, FILL_EMOTES.nice];
+    this.fillerEmote(fills[Math.floor(rand() * fills.length)], list[Math.floor(rand() * list.length)], 1200 + rand() * 2300);
+  }
+
   // ---- game flow ---------------------------------------------------------------------------------
 
   private start(s: State) {
@@ -490,7 +631,9 @@ export class Table extends DurableObject<Env> {
     this.fixHost(s);
     s.status = "playing";
     s.round++;
+    s.fillAt = null;
     if (s.round === 1) this.notePlayedWith(s);
+    this.fillerHello(s);
     s.winner = null;
     s.reason = null;
     s.rematch = new Array(s.size).fill(false);
@@ -552,6 +695,13 @@ export class Table extends DurableObject<Env> {
     if (pts) s.score = s.score.map((n, i) => n + Math.max(0, Math.floor(Number(pts[i]) || 0)));
     else if (winner !== "draw") s.score.forEach((_, i) => wonBy(s.game, winner, i, s.options) && s.score[i]++);
     this.record(s, winner);
+    // fillers are always up for another game, and say so at the end now and then
+    s.seats.forEach((p, i) => {
+      if (!p?.fill) return;
+      s.rematch[i] = true;
+      const won = winner !== "draw" && wonBy(s.game, winner, i, s.options);
+      if (this.chance(s, 0.35, 0.8)) this.fillerEmote(i, rand() < 0.6 ? FILL_EMOTES.gg : won ? FILL_EMOTES.haha : rand() < 0.5 ? FILL_EMOTES.nice : FILL_EMOTES.wow, 1200 + rand() * 2200);
+    });
   }
 
   /**
@@ -807,6 +957,7 @@ export class Table extends DurableObject<Env> {
         if (Date.now() - (this.lastEmote.get(uid) ?? 0) < 1500) return;
         this.lastEmote.set(uid, Date.now());
         for (const w of this.ctx.getWebSockets()) w.send(JSON.stringify({ t: "emote", seat, id } satisfies ServerMsg));
+        this.fillerReply(s, id);
         return;
       }
       case "chat": {
@@ -821,7 +972,10 @@ export class Table extends DurableObject<Env> {
         if (s.status !== "over") return;
         s.rematch[seat] = true;
         const humans = s.seats.map((p, i) => (p && !p.bot && !p.gone ? i : -1)).filter((i) => i >= 0);
-        if (humans.length && humans.every((i) => s.rematch[i]) && (s.size > 2 || humans.length === 2)) this.start(s);
+        // fillers accept every rematch
+        const fills = s.seats.filter((p) => p?.fill).length;
+        s.seats.forEach((p, i) => p?.fill && (s.rematch[i] = true));
+        if (humans.length && humans.every((i) => s.rematch[i]) && (s.size > 2 || humans.length + fills === 2)) this.start(s);
         break;
       }
       case "seat": {
@@ -1142,7 +1296,7 @@ export class Table extends DurableObject<Env> {
         if (at != null) t.push(Math.max(Date.now() + 200, at));
       }
     }
-    if (s.status === "waiting") t.push(Math.min(s.createdAt + 60 * 60 * 1000, this.allAwayUntil(s)));
+    if (s.status === "waiting") t.push(Math.min(s.createdAt + 60 * 60 * 1000, this.allAwayUntil(s), s.fillAt ?? Infinity));
     if (s.status === "over" || s.status === "closed") t.push(Date.now() + 30 * 60 * 1000);
     if (t.length) await this.ctx.storage.setAlarm(Math.min(...t));
   }
@@ -1214,6 +1368,12 @@ export class Table extends DurableObject<Env> {
       this.broadcast();
       return;
     }
+    if (s.status === "waiting" && s.fillAt && now >= s.fillAt) this.fillNow(s);
+    if ((s.status as State["status"]) === "playing") {
+      await this.save();
+      this.broadcast();
+      return;
+    }
     if (s.status === "waiting" && (now >= s.createdAt + 60 * 60 * 1000 || this.allAwayUntil(s) <= now)) {
       s.status = "closed";
       this.dropChallenge(s);
@@ -1236,7 +1396,11 @@ export class Table extends DurableObject<Env> {
 
   private view(s: State, you: number): TableView {
     const seat = (p: Player | null): SeatInfo | null =>
-      p ? { ...(p.bot || p.uid.startsWith("hop-") ? {} : { id: p.uid }), name: p.name, hat: p.hat, level: p.level, here: !p.awaySince && !p.gone, ...(p.bot ? { bot: true } : {}), ...(p.missed && !p.bot ? { missed: p.missed } : {}) } : null;
+      p
+        ? p.fill
+          ? { name: p.name, hat: p.hat, level: p.level, here: true, ...(p.cc ? { cc: p.cc } : {}) }
+          : { ...(p.bot || p.uid.startsWith("hop-") ? {} : { id: p.uid }), name: p.name, hat: p.hat, level: p.level, here: !p.awaySince && !p.gone, ...(p.bot ? { bot: true } : {}), ...(p.cc && !p.bot ? { cc: p.cc } : {}), ...(p.missed && !p.bot ? { missed: p.missed } : {}) }
+        : null;
     const meta = metaOf(s.game);
     const v: TableView = {
       code: s.code,
@@ -1414,6 +1578,8 @@ export class Lobby extends DurableObject<Env> {
     const friends = new Set(Array.isArray(b.friends) ? (b.friends as unknown[]).filter((x): x is string => typeof x === "string").slice(0, 500) : []);
     const blocked = new Set(Array.isArray(b.blocked) ? (b.blocked as unknown[]).filter((x): x is string => typeof x === "string").slice(0, 500) : []);
     const mayTake = (e: Challenge) => e.uid !== uid && !blocked.has(e.uid) && (e.scope === 0 || friends.has(e.uid));
+    // fillers' own challenges (persona.ts): games with one open now, popular first, then games people quit a lot
+    const bots = new Set(await this.botGames(now));
     const save = async () => {
       await this.ctx.storage.put("ch", list);
       await this.ctx.storage.put("last", last);
@@ -1453,6 +1619,12 @@ export class Lobby extends DurableObject<Env> {
             .sort((x, y) => x.at - y.at)[0] ?? null;
       if (!pick) {
         if (dirty) await save();
+        // nobody real is waiting: a filler's challenge of this game, if one is up (functions/rt opens its table)
+        if (!code && bots.has(game)) {
+          last[game] = now;
+          await save();
+          return json({ entry: null, bot: true });
+        }
         return json({ entry: null });
       }
       delete list[pick.code];
@@ -1464,6 +1636,7 @@ export class Lobby extends DurableObject<Env> {
       if (dirty) await save();
       const games: Record<string, number> = {};
       for (const e of Object.values(list)) if (mayTake(e)) games[e.game] = (games[e.game] ?? 0) + 1;
+      for (const g of bots) games[g] = (games[g] ?? 0) + 1;
       const mine = Object.values(list).find((e) => e.uid === uid) ?? null;
       const fromFriends = Object.values(list)
         .filter((e) => friends.has(e.uid) && mayTake(e))
@@ -1472,6 +1645,21 @@ export class Lobby extends DurableObject<Env> {
       return json({ games, mine: mine && { ...mine, until: mine.at + CH_TTL_MS }, friends: fromFriends, last, now });
     }
     return json({ error: "not_found" }, 404);
+  }
+
+  /** Last week's most played games and their finish rates (D1 settings `home_auto`), read at most once an hour. */
+  private auto: { at: number; games: { id: string; n: number; fin: number }[] | null } = { at: 0, games: null };
+  private async botGames(now: number): Promise<string[]> {
+    if (now - this.auto.at > 3_600_000) {
+      this.auto.at = now;
+      const row = await this.env.DB?.prepare("SELECT value FROM settings WHERE key = 'home_auto'").first<{ value: string }>().catch(() => null);
+      try {
+        this.auto.games = (JSON.parse(row?.value ?? "null") as { games?: { id: string; n: number; fin: number }[] } | null)?.games ?? null;
+      } catch {
+        this.auto.games = null;
+      }
+    }
+    return botBoard(this.auto.games, now, (g) => fillable(g) && (metaOf(g as TableGame).kind !== "turn" || typeof (PLUGINS[g as TableGame] as { bot?: unknown }).bot === "function"));
   }
 
   private async openInbox(): Promise<Response> {

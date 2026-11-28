@@ -4057,6 +4057,27 @@ Couples covers (26 Nov 2026, Shoaib approved the "Cover direction" page): every 
 `scripts/covers/couples/velvet.py` (writes couples/<id>.js, incl. thisorthat and drawtogether, which override covers.js); no words on them.
 Edit velvet.py, run it, then render.py <ids> and scripts/og/make.py.
 
+## Filler players (29 Nov 2026)
+Shoaib (from Poki's and CrazyGames' data): empty lobbies lose people, so ordinary-looking filler players fill them. `tables/src/persona.ts`:
+`persona(rand, near, taken)` = a name (per country), frame/avatar by level (levels mostly low), a flag (US, GB, AU, CA and EU first; one in
+three from the player's own country; never IL). A filler is a `Player` with `bot: true, fill: true` (uid `hop-<i>`): the table plays it
+with the game's Hops brain and treats it as Hops everywhere that matters (no results written for it, no "played with", never chats,
+can't be made host), but `view()` shows it as a person (no `bot`, no `id`, a `cc`). Every person's seat shows a flag too (`x-cc` from
+functions/rt, `SeatInfo.cc`, `.flag` in Online.tsx), so fillers don't stand out.
+- Where: quick match (functions/rt `/match` → table `/fill` 5–9 s in, takes the table off its queue; not with "real players only"),
+  a public open challenge (`/challenge` scope 0 → `/fill` 5–9 s, drops the listing; waits while the host has parked to play Hops),
+  and fillers' own challenges: Lobby `/ch-list` adds one per game from `botBoard` (D1 `home_auto`: the 8 most played fillable games,
+  then 4 with the lowest finish rate; one or two rotate out every 10 min), `/ch-take` answers `bot: true`, and functions/rt opens a
+  table with the filler seated (`/host-filler`) for the taker.
+- `fillable(game)`: never couples/partner games, friendsOnly, noHops, io rooms (they have named Hops blobs), solo tables or races (Hops
+  can't race); the table also needs a turn plug-in's `bot` (`canFill`). Reversi, for example, has no online Hops move, so no fillers.
+- Fillers accept every rematch (their vote is set at the end of each round; 1 person + fillers may rematch), say hi now and then at the
+  start, gg at the end, rarely something mid-game, and answer a person's emotes (70%, in kind; at most one filler emote every 6 s).
+- Difficulty: fillers play each game's Hops move (`plugin.bot`), mostly Normal strength. Easy/Hard per filler would need a level in
+  each plug-in's `bot`.
+- io finding cards no longer say "You're the first one here" (the people line is left out at 0).
+- Test `/home/claude/tests/fill/run.py` (wrangler dev 8788 + pages dev 8790: quick match, take a filler's challenge, a public challenge).
+
 ## Domain lock: copies of our files don't run (28 Nov 2026)
 `isCopiedHost()` in `src/lib/copySeen.ts` = an http(s) page that isn't one of our hosts, a local run, or a translation/cache
 proxy (`PROXY`: Google Translate serves us as `gamelake-com.translate.goog`; those readers play as normal and are not reported).

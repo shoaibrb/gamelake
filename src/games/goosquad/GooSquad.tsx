@@ -1091,7 +1091,7 @@ export function GooSquad({ locale }: { locale: Locale }) {
   // what the finding card can say: in a public room only what the table has told us (who else is there, your squad)
   const findSteps: (string | null)[] =
     mode === "public"
-      ? [x.stepRoom, others === null ? null : x.stepPeople(others), you >= 0 && matReady ? x.stepSquad(x.squads[you >> 1], labelOf(you ^ 1)) : null, x.stepGo]
+      ? [x.stepRoom, !others ? null : x.stepPeople(others), you >= 0 && matReady ? x.stepSquad(x.squads[you >> 1], labelOf(you ^ 1)) : null, x.stepGo]
       : [x.stepSquad(x.squads[meTeam], mateName), x.stepGo];
   const findingCard = (
     <div className={s.finding} role="status">

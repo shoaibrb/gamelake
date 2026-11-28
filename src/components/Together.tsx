@@ -188,7 +188,7 @@ export function Together({ locale }: { locale: Locale }) {
 
   const take = async (q: { game?: string; code?: string }) => {
     setMsg("");
-    const r = await takeChallenge(q).catch(() => ({ code: null }));
+    const r = await takeChallenge({ ...q, locale }).catch(() => ({ code: null }));
     if (r.code) location.href = `/t/${r.code}`;
     else {
       setMsg(t.gone);

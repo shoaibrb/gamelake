@@ -766,8 +766,8 @@ export function OnlineBar({
   /** The host role only does something at private tables and bigger ones; elsewhere it isn't shown. */
   const hostMatters = !!v.invite || v.size > 2;
   const opts = v.options ?? defaultOptions(v.game);
-  /** Other people at the table, who could be made host. */
-  const people = v.seats.map((p, i) => (i !== v.you && p && !p.bot ? i : -1)).filter((i) => i >= 0);
+  /** Other people at the table, who could be made host (an account or guest with an id: a filler player has none). */
+  const people = v.seats.map((p, i) => (i !== v.you && p && !p.bot && p.id ? i : -1)).filter((i) => i >= 0);
   const specs = metaOf(v.game).options ?? {};
   const hasOptions = Object.keys(specs).length > 0;
   /** Options worth showing during a game (Chess: the time control). */
@@ -800,6 +800,9 @@ export function OnlineBar({
         <span className={o.who}>
           <span className={o.nameLine}>
             <b className={fl ? nameClass(fl.frame) : undefined} style={look ? { color: look.name } : undefined}>{i === v.you ? t.you : p?.bot ? t.hop : (p?.name ?? "…")}</b>
+            {p && !p.bot && p.cc && /^[A-Z]{2}$/.test(p.cc) && (
+              <img className={o.flag} src={`/flags/${p.cc.toLowerCase()}.svg`} alt={p.cc} title={p.cc} width={16} height={12} loading="lazy" />
+            )}
             {fl && <SupporterBadge sup={fl.sup} locale={locale} icon />}
           </span>
           <small>

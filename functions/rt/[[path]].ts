@@ -21,6 +21,7 @@ import type { Lobby, Table } from "../../tables/src/index";
 import { checkOptions, isTableGame, metaOf, newCode, validCode, TABLE_GAMES, type TableGame } from "../../src/games/shared/tableProtocol";
 import { tableHint, type CfPlace } from "../../server/placement";
 import { canChallenge, friendIds, notify } from "../../server/social";
+import { fillable } from "../../tables/src/persona";
 
 interface Env {
   DB?: D1Database;
@@ -173,6 +174,9 @@ export const onRequest: PagesFunction<Env> = async ({ request: req, env }) => {
     // only signed-up accounts can type, so only they get the network check
     const ih = user.username ? await networkHash(req, env.IP_KEY).catch(() => null) : null;
     if (ih) headers.set("x-ih", ih);
+    // the country beside the name at the table (the table leaves out IL, the content rule)
+    const cc = (req as unknown as { cf?: { country?: string } }).cf?.country;
+    if (cc && /^[A-Z]{2}$/.test(cc)) headers.set("x-cc", cc);
     return tableStub(ws[1]).fetch("https://table/ws", { headers });
   }
 
@@ -286,6 +290,11 @@ export const onRequest: PagesFunction<Env> = async ({ request: req, env }) => {
     const scope = q.scope === 1 ? 1 : 0;
     const entry = { code, game: t.game, uid: user.id, name: user.name, hat: user.hat, level: user.level, scope, locale: t.locale ?? "en" };
     const res = (await board().fetch("https://lobby/ch-post", { method: "POST", body: JSON.stringify({ entry }) }).then((x) => x.json())) as { ok?: boolean; until?: number };
+    // a public challenge: fillers (tables/src/persona.ts) start taking it 5 s in if nobody else has
+    if (res.ok && scope === 0 && fillable(t.game))
+      await tableStub(code)
+        .fetch("https://table/fill", { method: "POST", body: JSON.stringify({ ms: 5000 + Math.random() * 4000, challenge: true }) })
+        .catch(() => null);
     // friends hear about it (accounts only, at most one such note an hour from the same person)
     if (res.ok && user.username && (await allowUser(lobby, user.id, "posted", 1, 3600))) {
       const ids = (await friendIds(db, user.id)).slice(0, 200);
@@ -300,8 +309,28 @@ export const onRequest: PagesFunction<Env> = async ({ request: req, env }) => {
     if (!code && !isTableGame(game)) return json({ error: "bad_game" }, 400);
     const r = (await board()
       .fetch("https://lobby/ch-take", { method: "POST", body: JSON.stringify({ uid: user.id, game, code, friends: await friendIds(db, user.id), blocked: await blockedOf(user.id) }) })
-      .then((x) => x.json())) as { entry?: { code: string; game: string; uid: string } | null };
+      .then((x) => x.json())) as { entry?: { code: string; game: string; uid: string } | null; bot?: boolean };
     let e = r.entry;
+    // a filler's challenge: open a table with the filler already sitting at it, for this player to join
+    if (!e && r.bot && isTableGame(game) && fillable(game)) {
+      const loc = LOCALES.has(String(q.locale ?? "")) ? String(q.locale) : "en";
+      for (let tries = 0; tries < 3; tries++) {
+        const c = newCode();
+        const stub = tableStub(c);
+        const init = (await stub
+          .fetch("https://table/init", { method: "POST", body: JSON.stringify({ code: c, game, locale: loc }) })
+          .then((x) => x.json())
+          .catch(() => ({}))) as { ok?: boolean; existed?: boolean };
+        if (!init.ok || init.existed) continue;
+        const cc = (req as unknown as { cf?: { country?: string } }).cf?.country ?? null;
+        const sat = (await stub
+          .fetch("https://table/host-filler", { method: "POST", body: JSON.stringify({ near: cc }) })
+          .then((x) => x.json())
+          .catch(() => ({}))) as { ok?: boolean };
+        if (sat.ok) return json({ code: c, game });
+      }
+      return json({ code: null });
+    }
     // the table must still be there with a free seat: a closed or full one is dropped and, when taking by game, the
     // next oldest challenge of that game is tried (up to 4), so nobody lands on "This table has closed"
     let ok = false;
@@ -436,7 +465,14 @@ export const onRequest: PagesFunction<Env> = async ({ request: req, env }) => {
       method: "POST",
       body: JSON.stringify({ uid: user.id, fresh, wait: Number(b.wait) || undefined }),
     });
-    return json(await r.json(), r.status);
+    const out = (await r.json()) as { code?: string; host?: boolean };
+    // waiting at a new table: a filler (tables/src/persona.ts) sits down 5–9 s in if nobody else has, unless the
+    // player asked for real people only (the longer wait)
+    if (r.ok && out.host && out.code === fresh && !b.wait && fillable(game))
+      await tableStub(fresh)
+        .fetch("https://table/fill", { method: "POST", body: JSON.stringify({ ms: 5000 + Math.random() * 4000, queue: lobbyName(game, locale, start) }) })
+        .catch(() => null);
+    return json(out, r.status);
   }
   if (path === "room") {
     if (!metaOf(game).dropIn) return json({ error: "not_drop_in" }, 400);

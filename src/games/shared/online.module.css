@@ -841,3 +841,13 @@
   text-underline-offset: 3px;
   cursor: pointer;
 }
+
+/* a player's country beside their name (seat chips) */
+.flag {
+  flex: none;
+  width: 16px;
+  height: 12px;
+  border-radius: 2px;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.18);
+}
