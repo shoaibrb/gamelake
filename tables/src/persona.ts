@@ -34,10 +34,10 @@ const FLAGS: [string, number][] = [
   ["US", 22], ["GB", 12], ["AU", 7], ["CA", 7], ["DE", 7], ["FR", 6], ["NL", 5], ["SE", 4], ["ES", 5], ["IT", 5], ["PL", 4],
   ["IE", 3], ["BE", 3], ["DK", 2], ["NO", 2], ["FI", 2], ["AT", 2], ["CH", 2], ["PT", 3], ["NZ", 2],
 ];
-/** A country that never gets a flag here (content rule: no Israel anywhere). */
+/** A country that never gets a flag here (the site's content rule). */
 const NO_FLAG = new Set(["IL"]);
 
-/** Ordinary names and handles per country (no brands, nothing rude, nothing Israel-related). */
+/** Ordinary names and handles per country (no brands, nothing rude, the content rules). */
 const NAMES: Record<string, string[]> = {
   en: [
     "Jake", "Emily", "Tyler_M", "Hannah", "Ryan", "Chloe", "Ethan", "Olivia", "Mason", "Grace", "Liam", "Abby", "Connor", "Megan", "Logan", "Lily",
