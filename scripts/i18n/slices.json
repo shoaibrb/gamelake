@@ -337,6 +337,9 @@
    "rvStrings",
    "reversiUi"
   ],
+  "src/games/riftpatrol/strings.ts": [
+   "TEXT"
+  ],
   "src/games/rivercrossing/strings.ts": [
    "rcStrings"
   ],

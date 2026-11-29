@@ -1304,6 +1304,13 @@ export const SCENES: Record<string, Scene> = {
       ["rings", 94, 12, 90, 0, 0.05],
     ],
   },
+  // Rift Patrol: the dusk street (shows only while the 3D loads)
+  riftpatrol: {
+    c: ["#2a1d4a", "#211741", "#1a1230"],
+    ink: "#b46bff",
+    a: 0.05,
+    marks: [],
+  },
   // Armory Range: the range's dark concrete behind the canvas (shows only while the frame loads)
   armory: {
     c: ["#1b1d21", "#16171a", "#111214"],

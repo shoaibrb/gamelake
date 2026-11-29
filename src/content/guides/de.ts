@@ -1259,6 +1259,27 @@ const de: GuideSet = {
         ["Kann ich gegen einen Freund spielen?", "Ja. Fordere einen Freund gibt euch beiden zwei Minuten lang dieselben Gegner und dieselbe Leihwaffe; Kills, Kopftreffer und ein schneller Abschluss mit viel HP entscheiden."],
       ],
     },
+    riftpatrol: {
+      intro:
+        "Spiel Rift Patrol kostenlos: ein Rail-Shooter, in dem Monster aus einem Riss über einer Straße strömen. Die Kamera läuft von selbst; du zielst und schießt. Jedes Monster zeigt vor dem Angriff einen Ring, und zwischen den Wellen musst du auf die Spalten schießen, um den Riss zu schließen. Rette weggeschleifte Menschen und hol dir Leben zurück. Karte 1 endet mit dem Brutalen König.",
+      howTo: [
+        "Drück auf Spielen: Die Kamera geht bis zum ersten Riss.",
+        "Zielen und klicken zum Schießen, auf dem Handy tippen. Sechs Schuss: R, Rechtsklick oder Nachladen.",
+        "Schieß jedes Monster, bevor sein Ring rot wird, sonst verlierst du ein Leben.",
+        "Schieß nach jeder Welle alle leuchtenden Spalten, bevor die Zeit abläuft.",
+      ],
+      tips: [
+        "Ziel auf den Kopf: doppelter Schaden und der Rausch füllt sich.",
+        "Schieß nie auf Menschen.",
+        "Erledige zuerst den Kobold, der jemanden wegschleift.",
+        "Lade in ruhigen Momenten nach.",
+      ],
+      faq: [
+        ["Ist Rift Patrol kostenlos?", "Ja. Es läuft im Browser, ohne Download und ohne Anmeldung."],
+        ["Wie bekomme ich Leben zurück?", "Schieß den Kobold, der jemanden wegschleift: Die Person flieht und du bekommst ein Leben."],
+        ["Wie besiege ich den Brutalen König?", "Schieß auf seine leuchtenden Augen, wenn er die Keule hebt, und schließ die Spalten seines Risses für doppelten Schaden."],
+      ],
+    },
     hardest: {
       intro:
         "Spiel Das Schwerste Spiel kostenlos online: ein Ausweichspiel von oben, in dem du einen roten Würfel vom grünen Startfeld zum goldenen Ziel steuerst, während blaue Kugeln auf festen Bahnen über den Boden ziehen. Sammle jede Münze, ruh dich auf den grünen Feldern aus und zähl deine Fehlversuche in 40 Levels aus vier Welten. Kein Download, am Computer und auf dem Handy.",

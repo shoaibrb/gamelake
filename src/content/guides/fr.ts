@@ -1260,6 +1260,27 @@ const fr: GuideSet = {
         ["Puis-je jouer contre un ami ?", "Oui. Défie un ami vous donne les mêmes ennemis et la même arme prêtée pendant deux minutes ; les éliminations, les tirs à la tête et une fin rapide avec de la vie font la différence."],
       ],
     },
+    riftpatrol: {
+      intro:
+        "Joue gratuitement à Rift Patrol : un jeu de tir sur rails où des monstres sortent d'une faille ouverte au-dessus d'une rue. La caméra avance toute seule ; tu vises et tu tires. Chaque monstre montre un cercle avant de frapper, et entre les vagues il faut tirer sur les fissures pour refermer la faille. Sauve les gens qu'on traîne et regagne des vies. La carte 1 se termine par le Roi Brute.",
+      howTo: [
+        "Appuie sur Jouer : la caméra avance jusqu'à la première faille.",
+        "Vise et clique pour tirer, ou touche l'écran sur mobile. Six balles : R, clic droit ou Recharger.",
+        "Tire sur chaque monstre avant que son cercle devienne rouge, sinon tu perds une vie.",
+        "Après chaque vague, tire sur toutes les fissures brillantes avant la fin du temps.",
+      ],
+      tips: [
+        "Vise la tête : double dégâts et la Rage se remplit.",
+        "Ne tire jamais sur les gens.",
+        "Abats d'abord le diablotin qui traîne quelqu'un.",
+        "Recharge pendant les moments calmes.",
+      ],
+      faq: [
+        ["Rift Patrol est-il gratuit ?", "Oui. Il se joue dans le navigateur, sans téléchargement ni inscription."],
+        ["Comment regagner des vies ?", "Abats le diablotin qui traîne une personne : elle s'enfuit et tu regagnes une vie."],
+        ["Comment battre le Roi Brute ?", "Tire dans ses yeux brillants quand il lève la masse et referme les fissures de sa faille pour doubler tes dégâts."],
+      ],
+    },
     hardest: {
       intro:
         "Joue gratuitement au Jeu le Plus Dur : un jeu d'esquive vu de dessus où tu guides un cube rouge de la zone verte de départ jusqu'à l'arrivée dorée pendant que des sphères bleues balaient le sol selon des trajets fixes. Ramasse toutes les pièces, repose-toi sur les zones vertes et compte tes échecs sur 40 niveaux répartis en quatre mondes. Sans téléchargement, sur ordinateur comme sur téléphone.",

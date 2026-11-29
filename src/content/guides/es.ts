@@ -1259,6 +1259,27 @@ const es: GuideSet = {
         ["¿Puedo jugar contra un amigo?", "Sí. Desafía a un amigo os da a los dos los mismos enemigos y la misma arma prestada durante dos minutos; ganan las bajas, los tiros a la cabeza y terminar rápido y con vida."],
       ],
     },
+    riftpatrol: {
+      intro:
+        "Juega gratis a Rift Patrol: un shooter sobre raíles en el que los monstruos salen de una grieta abierta sobre una calle. La cámara avanza sola; tú apuntas y disparas. Cada monstruo muestra un anillo antes de atacar, y entre oleadas hay que disparar a las grietas para sellarlas. Salva a la gente que arrastran y recupera vidas. El mapa 1 termina con el Rey Bruto.",
+      howTo: [
+        "Pulsa Jugar: la cámara avanza hasta la primera grieta.",
+        "Apunta y haz clic para disparar, o toca en el móvil. Tienes seis balas: R, clic derecho o el botón Recargar.",
+        "Dispara a cada monstruo antes de que su anillo se ponga rojo o perderás una vida.",
+        "Tras cada oleada, dispara a todas las grietas brillantes antes de que acabe el tiempo para sellar la grieta.",
+      ],
+      tips: [
+        "Apunta a la cabeza: hace el doble de daño y llena la Furia.",
+        "Nunca dispares a la gente.",
+        "Abate primero al diablillo que arrastra a alguien.",
+        "Recarga en los momentos tranquilos.",
+      ],
+      faq: [
+        ["¿Rift Patrol es gratis?", "Sí. Se juega en el navegador, sin descargas ni registro."],
+        ["¿Cómo recupero vidas?", "Dispara al diablillo que arrastra a una persona: la persona huye y recuperas una vida."],
+        ["¿Cómo venzo al Rey Bruto?", "Dispara a sus ojos brillantes cuando levanta la maza y sella las grietas de su portal para hacerle daño doble."],
+      ],
+    },
     hardest: {
       intro:
         "Juega gratis a El Juego Más Difícil: un juego de esquivar visto desde arriba en el que llevas un cubo rojo desde la zona verde de salida hasta la meta dorada mientras esferas azules recorren el suelo siguiendo patrones fijos. Recoge todas las monedas, descansa en las zonas verdes y cuenta tus fallos a lo largo de 40 niveles en cuatro mundos. ¿Es el juego más difícil del mundo? Supera el mundo Tormenta y nos cuentas. Sin descargas, en ordenador o en el móvil.",

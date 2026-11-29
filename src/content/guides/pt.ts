@@ -1259,6 +1259,27 @@ const pt: GuideSet = {
         ["Posso jogar contra um amigo?", "Sim. Desafie um amigo dá aos dois os mesmos inimigos e a mesma arma emprestada por dois minutos; vencem os abates, os tiros na cabeça e terminar rápido e com vida."],
       ],
     },
+    riftpatrol: {
+      intro:
+        "Jogue Rift Patrol grátis: um jogo de tiro sobre trilhos em que monstros saem de uma fenda aberta sobre uma rua. A câmera anda sozinha; você mira e atira. Cada monstro mostra um anel antes de atacar, e entre as ondas é preciso atirar nas rachaduras para fechar a fenda. Salve as pessoas arrastadas e ganhe vidas. O mapa 1 termina com o Rei Bruto.",
+      howTo: [
+        "Toque em Jogar: a câmera vai até a primeira fenda.",
+        "Mire e clique para atirar, ou toque no celular. São seis balas: R, botão direito ou Recarregar.",
+        "Atire em cada monstro antes do anel ficar vermelho ou você perde uma vida.",
+        "Depois de cada onda, atire em todas as rachaduras brilhantes antes do tempo acabar.",
+      ],
+      tips: [
+        "Mire na cabeça: dano dobrado e enche a Fúria.",
+        "Nunca atire nas pessoas.",
+        "Derrube primeiro o diabinho que arrasta alguém.",
+        "Recarregue nos momentos calmos.",
+      ],
+      faq: [
+        ["Rift Patrol é grátis?", "Sim. Roda no navegador, sem download nem cadastro."],
+        ["Como ganho vidas?", "Atire no diabinho que arrasta uma pessoa: ela foge e você ganha uma vida."],
+        ["Como venço o Rei Bruto?", "Atire nos olhos brilhantes quando ele ergue a maça e feche as rachaduras do portal para causar dano dobrado."],
+      ],
+    },
     hardest: {
       intro:
         "Jogue de graça O Jogo Mais Difícil: um jogo de desviar visto de cima em que você leva um cubo vermelho da área verde de saída até a chegada dourada enquanto esferas azuis varrem o chão em padrões fixos. Pegue todas as moedas, descanse nas áreas verdes e conte seus erros em 40 fases divididas em quatro mundos. É o jogo mais difícil do mundo? Passe do mundo Tempestade e conte pra gente. Sem download, no computador ou no celular.",

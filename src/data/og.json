@@ -119,6 +119,7 @@
   "/covers/reaction.webp": "/og/reaction-218de135cf.jpg",
   "/covers/redgreen.webp": "/og/redgreen-e2c356b925.jpg",
   "/covers/reversi.webp": "/og/reversi-065aed5628.jpg",
+  "/covers/riftpatrol.webp": "/og/riftpatrol-0458aa483d.jpg",
   "/covers/rivercrossing.webp": "/og/rivercrossing-48fd94c593.jpg",
   "/covers/rooftop.webp": "/og/rooftop-5894dcefee.jpg",
   "/covers/scala40.webp": "/og/scala40-243ca99f5c.jpg",
@@ -180,7 +181,7 @@
   "/covers/yutnori.webp": "/og/yutnori-616a5fbb99.jpg"
  },
  "sets": {
-  "cat-arcade": "/og/set-cat-arcade-248226da78.jpg",
+  "cat-arcade": "/og/set-cat-arcade-fcd8faf7d0.jpg",
   "cat-board": "/og/set-cat-board-f70ba43e10.jpg",
   "cat-cards": "/og/set-cat-cards-5eec33df72.jpg",
   "cat-idle": "/og/set-cat-idle-ae6da33ba8.jpg",
@@ -320,6 +321,7 @@
   "/covers/reaction.webp": "ed033e3835",
   "/covers/redgreen.webp": "b9c01916eb",
   "/covers/reversi.webp": "14c7ec6cab",
+  "/covers/riftpatrol.webp": "3c44830296",
   "/covers/rivercrossing.webp": "e5e2844275",
   "/covers/rooftop.webp": "b7112ac31b",
   "/covers/scala40.webp": "6b789e6491",

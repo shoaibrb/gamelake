@@ -1,0 +1,648 @@
+/* Rift Patrol: a dusk street under a violet rift, rendered at a retro height and scaled up with sharp pixels. The HUD floats over
+   the street (no bar): round glass buttons, lives as hearts, rounds as shells, the Rush meter. Night #1a1230, cream #f4efff, rift
+   violet #b46bff (dark ink #1a0b2e on it), warning amber #ffd23f. Press Start 2P for short call-outs (Latin only; ja/ko fall back),
+   Rubik for reading. Sizes are em off the box (a size container). */
+.box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: max(320px, calc(100svh - 170px));
+  min-height: 300px;
+  overflow: hidden;
+  background: #1a1230;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  color: #f4efff;
+  container-type: size;
+  font-family: "Rubik", var(--font-body, system-ui), sans-serif;
+  font-size: clamp(10px, min(1.85cqw, 4cqh), 20px);
+}
+:global(html.gl-full) .box {
+  height: var(--gl-avail-h, 100dvh);
+  min-height: 0;
+  max-height: none;
+  aspect-ratio: auto;
+}
+.look {
+  --am-bg: #251a44;
+  --am-ink: #f4efff;
+  --am-muted: #c9bfe3;
+  --am-line: rgba(255, 255, 255, 0.16);
+  --am-accent: #b46bff;
+  --am-on: #b46bff;
+  --scene-radius: 0;
+  --card-scrim: radial-gradient(ellipse at 50% 55%, rgba(26, 18, 48, 0.55), rgba(26, 18, 48, 0.92));
+}
+:global(html.gl-full) .look.look {
+  --scene-radius: 0;
+  border-radius: 0;
+}
+:global([data-bleed]) .box {
+  border-radius: 0;
+}
+
+.gl,
+.ov {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.gl {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+.ov[data-aim] {
+  cursor: none;
+}
+@media (pointer: coarse) {
+  .ov[data-aim] {
+    cursor: default;
+  }
+}
+
+/* round glass buttons */
+.rb {
+  width: 2.8em;
+  height: 2.8em;
+  min-width: 40px;
+  min-height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(26, 18, 48, 0.62);
+  color: #f4efff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  backdrop-filter: blur(4px);
+}
+.rb svg {
+  width: 1.3em;
+  height: 1.3em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.rb:focus-visible,
+.go:focus-visible,
+.ghost:focus-visible,
+.reload:focus-visible {
+  outline: 3px solid #ffd23f;
+  outline-offset: 2px;
+}
+/* PlayerFrame's own exit button would sit here in full screen: the game's button already does it */
+.slot {
+  display: none;
+}
+.tl,
+.tr {
+  position: absolute;
+  top: 0.65em;
+  z-index: 5;
+  display: flex;
+  gap: 0.6em;
+  align-items: center;
+}
+.tl {
+  left: 0.8em;
+}
+.tr {
+  right: 0.8em;
+}
+
+.lives {
+  display: flex;
+  gap: 0.3em;
+  padding: 0.45em 0.7em;
+  border-radius: 999px;
+  background: rgba(26, 18, 48, 0.62);
+}
+.lives span {
+  width: 1.05em;
+  height: 0.95em;
+  background: rgba(255, 255, 255, 0.22);
+  clip-path: polygon(50% 100%, 6% 52%, 0 30%, 8% 8%, 28% 0, 50% 16%, 72% 0, 92% 8%, 100% 30%, 94% 52%);
+}
+.lives span[data-on] {
+  background: #ff5a6e;
+}
+
+.top {
+  position: absolute;
+  top: 0.65em;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2em;
+  text-shadow: 0 2px 0 #000;
+  pointer-events: none;
+  max-width: 46%;
+}
+.area {
+  font-size: 0.75em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #e6dcff;
+  white-space: nowrap;
+}
+.score {
+  font-family: "Press Start 2P", "Rubik", monospace;
+  font-size: 1.35em;
+  font-weight: 400;
+  color: #fff;
+}
+.mult {
+  font-family: "Press Start 2P", "Rubik", monospace;
+  font-size: 0.7em;
+  color: #ffd23f;
+}
+.bossBar {
+  display: block;
+  width: 16em;
+  max-width: 100%;
+  height: 0.8em;
+  border: 2px solid #000;
+  background: #3a1020;
+}
+.bossBar i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(#ff6a3a, #d22a10);
+  transition: width 0.15s;
+}
+
+.bl,
+.br {
+  position: absolute;
+  bottom: 0.8em;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+}
+.bl {
+  left: 0.8em;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3em;
+  pointer-events: none;
+}
+.br {
+  right: 0.8em;
+}
+.rushLbl {
+  font-family: "Press Start 2P", "Rubik", monospace;
+  font-size: 0.6em;
+  color: #9ff5ff;
+  text-shadow: 0 2px 0 #000;
+}
+.rush {
+  display: block;
+  width: 9em;
+  height: 0.7em;
+  border: 2px solid #000;
+  background: rgba(26, 18, 48, 0.7);
+}
+.rush i {
+  display: block;
+  height: 100%;
+  background: #6fd8ff;
+}
+.rush[data-on] i {
+  background: #9ff5ff;
+  animation: rushBlink 0.4s steps(2) infinite;
+}
+@keyframes rushBlink {
+  50% {
+    background: #ffffff;
+  }
+}
+
+.ammo {
+  display: flex;
+  gap: 0.25em;
+  padding: 0.5em 0.6em;
+  border-radius: 0.6em;
+  background: rgba(26, 18, 48, 0.62);
+}
+.ammo span {
+  width: 0.55em;
+  height: 1.5em;
+  border-radius: 0.28em 0.28em 0.1em 0.1em;
+  background: rgba(255, 255, 255, 0.18);
+}
+.ammo span[data-on] {
+  background: linear-gradient(#ffe18a 0 32%, #c98a2a 32%);
+}
+.ammo[data-low] {
+  box-shadow: 0 0 0 2px #ff5a6e;
+}
+.reload {
+  font: 700 0.95em "Rubik", sans-serif;
+  padding: 0.75em 1.1em;
+  border-radius: 999px;
+  border: 0;
+  background: #b46bff;
+  color: #1a0b2e;
+  cursor: pointer;
+  min-height: 44px;
+}
+.reload[data-want] {
+  animation: want 0.6s ease-in-out infinite alternate;
+}
+.reload[data-busy] {
+  background: #6b5a8c;
+  color: #f4efff;
+}
+@keyframes want {
+  to {
+    transform: scale(1.1);
+  }
+}
+@media (pointer: fine) {
+  .reload {
+    display: none;
+  }
+}
+
+.seal {
+  position: absolute;
+  top: 6.2em;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4em;
+  pointer-events: none;
+}
+.seal b {
+  font-family: "Press Start 2P", "Rubik", monospace;
+  font-weight: 400;
+  font-size: 0.7em;
+  line-height: 1.5;
+  color: #9ff5ff;
+  text-shadow: 0 2px 0 #000, 0 0 10px #2e8cff;
+  text-align: center;
+  max-width: 80cqw;
+}
+.seal span {
+  display: block;
+  width: 12em;
+  height: 0.45em;
+  background: rgba(0, 0, 0, 0.5);
+}
+.seal i {
+  display: block;
+  height: 100%;
+  background: #9ff5ff;
+}
+
+.toast {
+  position: absolute;
+  top: 31%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  font-family: "Press Start 2P", "Rubik", monospace;
+  font-size: 0.8em;
+  line-height: 1.5;
+  color: #ffd23f;
+  text-shadow: 0 3px 0 #000;
+  text-align: center;
+  pointer-events: none;
+  animation: toastIn 0.25s ease-out;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6em;
+  max-width: 80%;
+}
+.toast small {
+  font-family: "Rubik", sans-serif;
+  font-weight: 700;
+  font-size: 0.75em;
+  color: #f4efff;
+}
+.toast[data-k="saved"],
+.toast[data-k="sealed"] {
+  color: #9ff5ff;
+}
+.toast[data-k="taken"],
+.toast[data-k="dontShoot"],
+.toast[data-k="hurt"] {
+  color: #ff8a96;
+}
+.toast[data-k="boss"] {
+  font-size: 1.3em;
+  color: #ff7a4a;
+}
+@keyframes toastIn {
+  from {
+    transform: translateX(-50%) scale(1.4);
+    opacity: 0;
+  }
+}
+
+/* buttons */
+.go {
+  position: relative;
+  overflow: hidden;
+  border: 0;
+  cursor: pointer;
+  border-radius: 0.5em;
+  padding: 0.8em 2.2em;
+  background: #b46bff;
+  color: #1a0b2e;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25em;
+  box-shadow: 0 0.3em 0 #6a2dbd;
+  min-height: 48px;
+}
+.go b {
+  font-family: "Press Start 2P", "Rubik", monospace;
+  font-weight: 400;
+  font-size: 1.15em;
+  position: relative;
+}
+.go small {
+  font: 700 0.8em "Rubik", sans-serif;
+  position: relative;
+}
+.go[data-loading] {
+  background: #4a3a72;
+  color: #f4efff;
+}
+.go[data-loading]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: calc(var(--p, 0) * 100%);
+  background: #7a54c0;
+  transition: width 0.3s;
+}
+.go:disabled {
+  cursor: default;
+}
+.ghost {
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.06);
+  color: #f4efff;
+  border-radius: 999px;
+  padding: 0.65em 1.2em;
+  font: 700 0.9em "Rubik", sans-serif;
+  cursor: pointer;
+  min-height: 44px;
+}
+
+/* start screen: over the street, which plays by itself behind it */
+.start {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
+  gap: 1em 2em;
+  padding: 3.8em 2.4em 2em;
+  background: linear-gradient(90deg, rgba(26, 18, 48, 0.92) 0%, rgba(26, 18, 48, 0.75) 48%, rgba(26, 18, 48, 0.25) 100%);
+  overflow: auto;
+}
+.logo {
+  align-self: center;
+}
+.kicker {
+  margin: 0 0 0.6em;
+  font-size: 0.75em;
+  letter-spacing: 0.14em;
+  color: #d9c8ff;
+  font-weight: 700;
+}
+.big {
+  margin: 0;
+  font-family: "Press Start 2P", "Rubik", monospace;
+  font-weight: 400;
+  font-size: 2.6em;
+  line-height: 1.15;
+  color: #fff;
+  text-shadow: 0.08em 0.08em 0 #6a2dbd, 0 0 0.6em rgba(180, 107, 255, 0.6);
+}
+.sub {
+  margin: 0.9em 0 0;
+  font-size: 1.05em;
+  line-height: 1.4;
+  max-width: 26em;
+}
+.best {
+  display: inline-block;
+  margin-top: 0.9em;
+  padding: 0.35em 0.8em;
+  border-radius: 999px;
+  background: rgba(255, 210, 63, 0.16);
+  color: #ffe58a;
+  font-weight: 700;
+  font-size: 0.85em;
+}
+.how {
+  align-self: center;
+  margin: 0;
+  padding: 1.1em 1.3em 1.1em 2.4em;
+  border-radius: 0.8em;
+  background: rgba(26, 18, 48, 0.78);
+  border: 1px solid rgba(180, 107, 255, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 0.6em;
+  font-size: 0.88em;
+  line-height: 1.4;
+}
+.how .keys {
+  list-style: none;
+  margin-left: -1.2em;
+  color: #d9c8ff;
+  font-size: 0.92em;
+}
+.start .go {
+  grid-column: 1;
+  justify-self: start;
+}
+@container (max-width: 620px) {
+  .start {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto;
+    padding: 3.6em 1.2em 1.2em;
+    background: rgba(26, 18, 48, 0.82);
+  }
+  .big {
+    font-size: 1.8em;
+  }
+}
+@container (max-height: 360px) {
+  .start {
+    padding-top: 3.4em;
+    gap: 0.6em 1.4em;
+  }
+  .big {
+    font-size: 1.9em;
+  }
+  .sub {
+    font-size: 0.9em;
+  }
+  .how {
+    font-size: 0.8em;
+    gap: 0.35em;
+    padding: 0.8em 1em 0.8em 2em;
+  }
+}
+
+/* pause */
+.pause {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  display: grid;
+  place-items: center;
+  background: rgba(26, 18, 48, 0.7);
+}
+.pauseCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.8em;
+  padding: 2em 2.4em 1.8em;
+  border-radius: 1em;
+  background: #251a44;
+  border: 1px solid rgba(180, 107, 255, 0.4);
+  min-width: 15em;
+}
+.pauseCard h2 {
+  margin: 0 0 0.4em;
+  font-family: "Press Start 2P", "Rubik", monospace;
+  font-weight: 400;
+  font-size: 1.1em;
+  text-align: center;
+}
+.closeX {
+  position: absolute;
+  top: 0.6em;
+  right: 0.6em;
+}
+
+/* end card */
+.end {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 1.6em;
+  padding: 2em;
+  border-radius: 1em;
+  background: #251a44;
+  color: #f4efff;
+  border: 1px solid rgba(180, 107, 255, 0.4);
+  width: min(760px, 94vw);
+  max-height: 92svh;
+  overflow: auto;
+  --splash: #b46bff;
+  --splash-text: #1a0b2e;
+  --ink: #f4efff;
+  --surface-raised: #33255a;
+  --unlock-bg: #33255a;
+  --focus-ring: #ffd23f;
+}
+.endLeft {
+  align-self: center;
+}
+.result {
+  margin: 0;
+  font-family: "Press Start 2P", "Rubik", monospace;
+  font-weight: 400;
+  font-size: 1.6em;
+  line-height: 1.3;
+  color: #ff8a96;
+}
+.end[data-won] .result {
+  color: #9ff5ff;
+}
+.endBody {
+  margin: 0.8em 0 0;
+  font-size: 1.1em;
+  font-weight: 700;
+}
+.endBody em {
+  font-style: normal;
+  color: #ffe58a;
+  margin-left: 0.4em;
+}
+.endRight {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9em;
+}
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5em;
+}
+.tiles div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2em;
+  padding: 0.6em 0.7em;
+  border-radius: 0.6em;
+  background: #33255a;
+}
+.tiles span {
+  font-size: 0.75em;
+  color: #d9c8ff;
+}
+.tiles b {
+  font-size: 1.25em;
+}
+.endRight .go {
+  align-self: stretch;
+}
+.three {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  align-items: center;
+}
+.extra:empty {
+  display: none;
+}
+@media (max-width: 640px), (max-height: 430px) {
+  .end {
+    grid-template-columns: 1fr;
+    padding: 1em;
+    gap: 0.7em;
+    font-size: 14px;
+  }
+  .result {
+    font-size: 1.2em;
+  }
+  .tiles {
+    margin-top: 0.6em;
+  }
+  .tiles div {
+    padding: 0.35em 0.5em;
+  }
+  .tiles b {
+    font-size: 1.05em;
+  }
+}
+@media (max-height: 430px) and (orientation: landscape) {
+  .end {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  }
+}

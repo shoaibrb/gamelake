@@ -1260,6 +1260,27 @@ const nl: GuideSet = {
         ["Kan ik tegen een vriend spelen?", "Ja. Daag een vriend uit geeft jullie allebei twee minuten lang dezelfde tegenstanders en hetzelfde leenwapen; kills, hoofdschoten en een snelle finish met veel HP beslissen."],
       ],
     },
+    riftpatrol: {
+      intro:
+        "Speel Rift Patrol gratis: een rail shooter waarin monsters uit een scheur boven een straat stromen. De camera loopt vanzelf; jij richt en schiet. Elk monster toont een ring voordat het toeslaat, en tussen de golven schiet je op de barsten om de scheur te sluiten. Red meegesleurde mensen en krijg levens terug. Kaart 1 eindigt met de Brute Koning.",
+      howTo: [
+        "Druk op Spelen: de camera loopt naar de eerste scheur.",
+        "Richt en klik om te schieten, of tik op je telefoon. Zes kogels: R, rechtermuisknop of Herladen.",
+        "Schiet elk monster voordat zijn ring rood wordt, anders verlies je een leven.",
+        "Schiet na elke golf alle gloeiende barsten voordat de tijd op is.",
+      ],
+      tips: [
+        "Richt op het hoofd: dubbele schade en de woede vult zich.",
+        "Schiet nooit op mensen.",
+        "Schakel eerst het duiveltje uit dat iemand meesleurt.",
+        "Herlaad in rustige momenten.",
+      ],
+      faq: [
+        ["Is Rift Patrol gratis?", "Ja. Het draait in je browser, zonder download of account."],
+        ["Hoe krijg ik levens terug?", "Schiet het duiveltje dat iemand meesleurt: die persoon rent weg en je krijgt een leven terug."],
+        ["Hoe versla ik de Brute Koning?", "Schiet op zijn gloeiende ogen als hij de knots heft en sluit de barsten in zijn scheur voor dubbele schade."],
+      ],
+    },
     hardest: {
       intro:
         "Speel Het Moeilijkste Spel gratis online: een ontwijkspel van bovenaf waarin je een rode kubus van het groene startvak naar de gouden finish stuurt terwijl blauwe bollen in vaste banen over de vloer vegen. Pak elke munt, rust uit op de groene vakken en tel je missers in 40 levels verdeeld over vier werelden. Zonder download, op de computer en op je telefoon.",

@@ -6,6 +6,7 @@ export const ADDED: Record<string, string> = {
   tarot: "2026-11-28",
   scribble: "2026-11-28",
   armory: "2026-11-29",
+  riftpatrol: "2026-11-30",
   lanternnight: "2026-11-27",
   candycounter: "2026-11-27",
   starseed: "2026-11-26",

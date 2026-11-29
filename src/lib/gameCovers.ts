@@ -31,6 +31,7 @@ export type GameArt =
   | "hardest"
   | "scribble"
   | "armory"
+  | "riftpatrol"
   | "puddle"
   | "starseed"
   | "candycounter"
@@ -175,7 +176,7 @@ export type Category = "puzzle" | "word" | "board" | "cards" | "arcade" | "io" |
 
 /** Games that have a cover at /public/covers/<art>.webp (drawn by scripts/covers). */
 export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
-  "crossword", "arrowwords", "sudoku", "minesweeper", "chess", "shogi", "go", "snake", "tictactoe", "wordsearch", "connect4", "gomoku", "isolation", "goose", "towerdefense", "dirtflip", "starbattle", "wordhive", "tangram", "fruitmerge", "applegame", "spotdiff", "hidden", "reaction", "typing", "maze", "hardest", "scribble", "armory", "puddle", "starseed", "candycounter", "lanternnight", "wordchain", "wordtiles", "stop", "colorbynumber", "colorlines", "footballgrid", "guessfootballer", "footballbingo", "footballquiz", "gkquiz", "goalkeeper", "koikoi", "daifugo", "tarot", "karuta", "yutnori", "janggi",
+  "crossword", "arrowwords", "sudoku", "minesweeper", "chess", "shogi", "go", "snake", "tictactoe", "wordsearch", "connect4", "gomoku", "isolation", "goose", "towerdefense", "dirtflip", "starbattle", "wordhive", "tangram", "fruitmerge", "applegame", "spotdiff", "hidden", "reaction", "typing", "maze", "hardest", "scribble", "armory", "riftpatrol", "puddle", "starseed", "candycounter", "lanternnight", "wordchain", "wordtiles", "stop", "colorbynumber", "colorlines", "footballgrid", "guessfootballer", "footballbingo", "footballquiz", "gkquiz", "goalkeeper", "koikoi", "daifugo", "tarot", "karuta", "yutnori", "janggi",
   "solitaire", "spider", "freecell", "mahjong", "2048", "battleship", "bubbleshooter", "blockpuzzle",
   "checkers", "jigsaw", "wordguess", "lingle", "wordquad", "flags", "mapquiz", "reversi", "ludo", "watersort", "nonograms", "dominoes",
   "spacerocks",

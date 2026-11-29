@@ -1257,6 +1257,27 @@ const sv: GuideSet = {
         ["Kan jag spela mot en vän?", "Ja. Utmana en vän ger er båda samma fiender och samma lånevapen i två minuter; kills, huvudskott och att klara det snabbt med mycket hälsa avgör."],
       ],
     },
+    riftpatrol: {
+      intro:
+        "Spela Rift Patrol gratis: ett rälsskjutspel där monster väller ut ur en reva över en gata. Kameran går av sig själv; du siktar och skjuter. Varje monster visar en ring innan det slår, och mellan vågorna skjuter du sprickorna för att stänga revan. Rädda människor som släpas iväg och få liv tillbaka. Karta 1 slutar med Den Brutale Kungen.",
+      howTo: [
+        "Tryck på Spela: kameran går fram till den första revan.",
+        "Sikta och klicka för att skjuta, eller tryck på telefonen. Sex skott: R, högerklick eller Ladda om.",
+        "Skjut varje monster innan dess ring blir röd, annars förlorar du ett liv.",
+        "Skjut alla glödande sprickor efter varje våg innan tiden tar slut.",
+      ],
+      tips: [
+        "Sikta på huvudet: dubbel skada och ruset fylls.",
+        "Skjut aldrig på människor.",
+        "Fäll först den imp som släpar iväg någon.",
+        "Ladda om i lugna stunder.",
+      ],
+      faq: [
+        ["Är Rift Patrol gratis?", "Ja. Det körs i webbläsaren, utan nedladdning eller konto."],
+        ["Hur får jag liv tillbaka?", "Skjut den imp som släpar en människa: personen springer iväg och du får ett liv."],
+        ["Hur besegrar jag Den Brutale Kungen?", "Skjut hans glödande ögon när han lyfter klubban och stäng sprickorna i hans reva för dubbel skada."],
+      ],
+    },
     hardest: {
       intro:
         "Spela Det Svåraste Spelet gratis online: ett undvikarspel sett uppifrån där du styr en röd kub från den gröna startrutan till det gyllene målet medan blå klot sveper över golvet i fasta banor. Ta varje mynt, vila på de gröna rutorna och räkna dina missar genom 40 nivåer i fyra världar. Ingen nedladdning, på datorn och i mobilen.",

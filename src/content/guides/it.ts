@@ -1257,6 +1257,27 @@ const it: GuideSet = {
         ["Posso giocare contro un amico?", "Sì. Sfida un amico dà a entrambi gli stessi nemici e la stessa arma in prestito per due minuti; vincono abbattimenti, colpi alla testa e una fine rapida con tanta vita."],
       ],
     },
+    riftpatrol: {
+      intro:
+        "Gioca gratis a Rift Patrol: uno sparatutto su binari in cui i mostri escono da una frattura aperta sopra una strada. La telecamera avanza da sola; tu miri e spari. Ogni mostro mostra un anello prima di colpire, e tra le ondate devi sparare alle crepe per chiudere la frattura. Salva chi viene trascinato e riguadagna vite. La mappa 1 finisce con il Re Bruto.",
+      howTo: [
+        "Premi Gioca: la telecamera arriva alla prima frattura.",
+        "Mira e fai clic per sparare, o tocca sul telefono. Sei colpi: R, clic destro o Ricarica.",
+        "Spara a ogni mostro prima che il suo anello diventi rosso, o perdi una vita.",
+        "Dopo ogni ondata spara a tutte le crepe luminose prima che scada il tempo.",
+      ],
+      tips: [
+        "Mira alla testa: danno doppio e la Furia si riempie.",
+        "Non sparare mai alle persone.",
+        "Abbatti prima il diavoletto che trascina qualcuno.",
+        "Ricarica nei momenti tranquilli.",
+      ],
+      faq: [
+        ["Rift Patrol è gratis?", "Sì. Si gioca nel browser, senza download né registrazione."],
+        ["Come riguadagno vite?", "Spara al diavoletto che trascina una persona: lei scappa e riguadagni una vita."],
+        ["Come batto il Re Bruto?", "Spara ai suoi occhi luminosi quando alza la mazza e chiudi le crepe della sua frattura per fare danno doppio."],
+      ],
+    },
     hardest: {
       intro:
         "Gioca gratis a Il Gioco Più Difficile: un gioco di schivate visto dall'alto in cui guidi un cubo rosso dalla zona verde di partenza al traguardo dorato mentre sfere blu spazzano il pavimento su percorsi fissi. Prendi tutte le monete, riposati sulle zone verdi e conta i tuoi errori in 40 livelli divisi in quattro mondi. Niente download, su computer e su telefono.",

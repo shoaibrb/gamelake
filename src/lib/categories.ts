@@ -461,7 +461,7 @@ export const GENRES: Genre[] = [
     name: { en: "io games", es: "Juegos io", pt: "Jogos io", tr: "io oyunları", fr: "Jeux io", de: "io-Spiele", it: "Giochi io", pl: "Gry io", nl: "io-games", sv: "io-spel", ja: "ioゲーム", ko: "io 게임" } },
   { id: "fighting", category: "arcade", games: ["stickragdoll", "scribble"],
     name: { en: "Fighting games", es: "Juegos de peleas", pt: "Jogos de luta", tr: "Dövüş oyunları", fr: "Jeux de combat", de: "Kampfspiele", it: "Giochi di combattimento", pl: "Gry bijatyki", nl: "Vechtspellen", sv: "Fightingspel", ja: "格闘ゲーム", ko: "격투 게임" } },
-  { id: "shooting", category: "arcade", games: ["armory"],
+  { id: "shooting", category: "arcade", games: ["armory", "riftpatrol"],
     name: { en: "Shooting games", es: "Juegos de disparos", pt: "Jogos de tiro", tr: "Nişancı oyunları", fr: "Jeux de tir", de: "Schießspiele", it: "Giochi di tiro", pl: "Gry strzelanki", nl: "Schietspellen", sv: "Skjutspel", ja: "シューティングゲーム", ko: "슈팅 게임" } },
   { id: "defense", category: "arcade", games: ["towerdefense"],
     name: { en: "Tower defense", es: "Defensa de torres", pt: "Defesa de torres", tr: "Kule savunma", fr: "Défense de tours", de: "Tower Defense", it: "Difesa delle torri", pl: "Obrona wież", nl: "Torenverdediging", sv: "Tornförsvar", ja: "タワーディフェンス", ko: "타워 디펜스" } },

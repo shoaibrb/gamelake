@@ -536,6 +536,33 @@ const en: GuideSet = {
         ["Can I play against a friend?", "Yes. Challenge a friend gives you both the same crew and the same loaner gun for two minutes; kills, headshots and a fast, healthy clear decide who wins."],
       ],
     },
+    riftpatrol: {
+      intro:
+        "Play Rift Patrol free online: a light-gun rail shooter where monsters pour through a rift torn open over a city street. The camera walks you down the street on rails; you aim and shoot. Every monster shows a ring before it strikes, green, then yellow, then red, so the skill is in picking who to drop first. Between waves the rift cracks: shoot every glowing crack to seal it, and the faster you seal it the bigger the bonus. Imps grab people and drag them towards the rift; shoot the imp and the person runs free and you get a life back. Headshots fill Rift Rush, which slows time for a few seconds. Map 1, Downtown, ends with the Brute King. No download, and it plays on a computer or a phone held sideways.",
+      howTo: [
+        "Press Play. The camera walks up to 4th Street, where the first rift is open.",
+        "Aim with the mouse and click to shoot, or tap where you want to shoot on a phone. You have six rounds: press R, right click or the Reload button to reload.",
+        "Every monster's ring shrinks and turns from green to yellow to red. Shoot it before it goes red, or it strikes and you lose a life. You have five.",
+        "Casters throw fireballs: shoot the fireball out of the air. Brutes take six hits, or three to the head.",
+        "When a wave is down the rift cracks. Shoot all the glowing cracks before the timer runs out and the rift shrinks; three sets seal it. Miss one and the next wave is bigger.",
+        "At the end of the street the Brute King steps out. When he raises his mace, shoot his glowing eyes twice to stagger him; seal the cracks on his rift to make him take double damage.",
+      ],
+      tips: [
+        "Aim for the head: a headshot does double damage, pays double and fills Rift Rush.",
+        "Keep hitting: every five hits in a row raise your multiplier, up to ×5. A miss or a hit on you resets it.",
+        "Never shoot people. It costs a life and points.",
+        "An imp dragging someone is worth 500 points and a life: drop it first.",
+        "Reload in the quiet moments, before a wave, not when a ring is red.",
+        "Seal each rift fast: the bonus starts at 4,000 and drops every second.",
+      ],
+      faq: [
+        ["Is Rift Patrol free?", "Yes. It runs in your browser on gamelake.com with no download and no sign-up, on a computer, tablet or phone."],
+        ["How do I seal a rift?", "After each wave, glowing cracks appear on the rift's edge. Shoot all of them before the timer runs out. If you miss, another, bigger wave comes through."],
+        ["How do I get lives back?", "Save someone: when an imp drags a person towards the rift, shoot the imp. The person runs free and you get one life back, up to five."],
+        ["How do I beat the Brute King?", "Shoot his glowing eyes when he raises his mace (two eye hits stagger him and stop the slam), shoot the imps he calls, and seal the cracks on his rift so he takes double damage."],
+        ["Can I play on a phone?", "Yes. Hold the phone sideways and tap to shoot; the Reload button sits at the bottom right."],
+      ],
+    },
     hardest: {
       intro:
         "Play The Hardest Game free online: a top-down dodge game where you steer a red cube from the green start pad to the gold finish while blue orbs sweep the floor on fixed patterns. Take every coin, rest on the green pads and count your fails across 40 levels in four worlds. Is it the hardest game in the world? Clear the Storm world and tell us. No download, and it plays on a computer or a phone.",

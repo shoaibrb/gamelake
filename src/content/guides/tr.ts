@@ -1258,6 +1258,27 @@ const tr: GuideSet = {
         ["Bir arkadaşıma karşı oynayabilir miyim?", "Evet. Arkadaşına meydan oku ikinize de iki dakikalığına aynı düşmanları ve aynı ödünç silahı verir; indirmeler, kafadan vuruşlar ve hızlı, canlı bitirmek kazandırır."],
       ],
     },
+    riftpatrol: {
+      intro:
+        "Rift Patrol'ü ücretsiz oyna: bir caddenin üstünde açılan yarıktan canavarların aktığı raylı bir nişancı oyunu. Kamera kendiliğinden ilerler; sen nişan alıp ateş edersin. Her canavar saldırmadan önce bir halka gösterir; dalgaların arasında yarığı kapatmak için çatlakları vurman gerekir. Sürüklenen insanları kurtar, can kazan. Harita 1 Kaba Kral ile biter.",
+      howTo: [
+        "Oyna'ya bas: kamera ilk yarığa kadar yürür.",
+        "Nişan al ve ateş etmek için tıkla, telefonda dokun. Altı mermin var: R, sağ tık veya Doldur.",
+        "Her canavarı halkası kırmızıya dönmeden vur, yoksa bir can kaybedersin.",
+        "Her dalgadan sonra süre bitmeden parlayan tüm çatlakları vur.",
+      ],
+      tips: [
+        "Kafaya nişan al: iki kat hasar verir ve Öfke'yi doldurur.",
+        "Asla insanları vurma.",
+        "Önce birini sürükleyen iblisi indir.",
+        "Sakin anlarda doldur.",
+      ],
+      faq: [
+        ["Rift Patrol ücretsiz mi?", "Evet. Tarayıcıda oynanır, indirme veya kayıt gerekmez."],
+        ["Nasıl can kazanırım?", "Bir insanı sürükleyen iblisi vur: kişi kaçar ve bir can kazanırsın."],
+        ["Kaba Kral'ı nasıl yenerim?", "Topuzu kaldırınca parlayan gözlerini vur ve çift hasar için yarığındaki çatlakları kapat."],
+      ],
+    },
     hardest: {
       intro:
         "Dünyanın en zor oyunu iddiasındaki En Zor Oyun'u ücretsiz oyna: yukarıdan görünen bir kaçma oyunu. Mavi küreler sabit desenlerle zemini tararken kırmızı küpü yeşil başlangıç alanından altın renkli bitişe götür. Bütün paraları topla, yeşil alanlarda dinlen ve dört dünyadaki 40 bölüm boyunca hatalarını say. Fırtına dünyasını bitirebilirsen gerçekten en zor oyun mu, sen karar ver. İndirme yok; bilgisayarda da telefonda da oynanır.",

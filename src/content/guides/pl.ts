@@ -1258,6 +1258,27 @@ const pl: GuideSet = {
         ["Czy mogę zagrać przeciwko znajomemu?", "Tak. Rzuć wyzwanie znajomemu daje wam obojgu tych samych wrogów i tę samą pożyczoną broń na dwie minuty; decydują zabicia, strzały w głowę i szybkie ukończenie z dużą ilością zdrowia."],
       ],
     },
+    riftpatrol: {
+      intro:
+        "Zagraj za darmo w Rift Patrol: strzelankę na szynach, w której potwory wychodzą ze szczeliny otwartej nad ulicą. Kamera jedzie sama; ty celujesz i strzelasz. Każdy potwór pokazuje pierścień przed atakiem, a między falami trzeba strzelać w pęknięcia, żeby zamknąć szczelinę. Ratuj ciągniętych ludzi i odzyskuj życia. Mapa 1 kończy się walką z Królem Brutalem.",
+      howTo: [
+        "Naciśnij Graj: kamera dojdzie do pierwszej szczeliny.",
+        "Celuj i klikaj, żeby strzelać, albo dotykaj ekranu telefonu. Masz sześć naboi: R, prawy przycisk lub Przeładuj.",
+        "Strzel w każdego potwora, zanim jego pierścień zrobi się czerwony, inaczej stracisz życie.",
+        "Po każdej fali strzel we wszystkie świecące pęknięcia, zanim skończy się czas.",
+      ],
+      tips: [
+        "Celuj w głowę: podwójne obrażenia i szał rośnie.",
+        "Nigdy nie strzelaj do ludzi.",
+        "Najpierw powal diablika, który kogoś ciągnie.",
+        "Przeładowuj w spokojnych chwilach.",
+      ],
+      faq: [
+        ["Czy Rift Patrol jest darmowy?", "Tak. Działa w przeglądarce, bez pobierania i rejestracji."],
+        ["Jak odzyskać życie?", "Strzel w diablika, który ciągnie człowieka: ta osoba ucieka, a ty odzyskujesz życie."],
+        ["Jak pokonać Króla Brutala?", "Strzelaj w jego świecące oczy, kiedy unosi buzdygan, i zamknij pęknięcia jego szczeliny, żeby zadawać podwójne obrażenia."],
+      ],
+    },
     hardest: {
       intro:
         "Zagraj za darmo w Najtrudniejszą Grę: grę w unikanie widzianą z góry, w której prowadzisz czerwoną kostkę z zielonego pola startu do złotej mety, a niebieskie kule przesuwają się po podłodze stałymi torami. Zbierz wszystkie monety, odpoczywaj na zielonych polach i licz wpadki w 40 poziomach w czterech światach. Bez pobierania, na komputerze i na telefonie.",
