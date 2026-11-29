@@ -399,7 +399,8 @@ function shoot() {
   recoil = 1; flashT = 0.05;
   SFX.shot(t);
   const scoped = SNIPER.has(modelOf(t));
-  if (scoped) { scopeT = SCOPE_S; SFX.crack(); }
+  if (scoped) SFX.crack();
+  let headKill = false;
   const pellets = T.pellets || 1;
   const dmg = (perShot(t) / pellets) * dmgMult() * (boost ? PERFECT : 1);
   const spread = pellets > 1 ? Math.max(16, L.range.h * 0.045) : 0;
@@ -422,12 +423,13 @@ function shoot() {
       e.hp -= d; e.flash = 0.08; left--; hitAny = true;
       if (e.hp > 0) floaters.push({ x: px, y: head ? b.top - 6 : py, txt: fmt(d), col: head ? "#ffd36b" : blocked ? "#9aa3ad" : "#f2efe8", t: 0, big: head });
       if (head) SFX.head(); else if (blocked) SFX.block(); else SFX.hit();
-      if (e.hp <= 0) kill(e, head, scoped && head && full && pellets === 1);
+      if (e.hp <= 0) { kill(e, head, scoped && head && full && pellets === 1); if (head) headKill = true; }
       else if (e.st !== "fire" && !blocked && d > e.max * 0.08) { e.prev = e.st; e.st = "hit"; e.t = 0; e.warn = Math.max(0, e.warn - 0.25); }
     }
     tracers.push({ x0: mz.x, y0: mz.y, x: px, y: py, t: scoped ? 0.12 : 0.07 });
   }
   if (!hitAny) fx.push({ k: "dust", x: cross.x, y: cross.y, t: 0 });
+  if (scoped && headKill) scopeT = SCOPE_S; // the quickscope zoom only on a headshot that kills, never on every shot
   if (mag <= 0) startReload(); // an empty mag reloads by itself
 }
 // reload: R, the Reload button, or an empty mag starts it; a second press in the gold ends it at once (a perfect reload: this

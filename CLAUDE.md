@@ -1951,7 +1951,7 @@ until the Ahrefs check. A static canvas game (plain JS module `js/game.js`, no b
   menu. Tuned with `tools/armory/econ2.mjs` (kills ~85% of coins while playing; t8 ~14 min, t10 ~33 min).
 - Ammo tab (Option A of the canvas): Heavy Rounds (×1.1 a level, doubles every 10), Extended Mags (+10%), Quick Hands (−6%, max 17),
   Hollow Tips (headshot ×2 + 0.25); `S.ammo`, costs `base · grow^level`.
-- Sniper quickscope (Hawkeye, Longshot, Anvil): every shot zooms the range toward the crosshair for 0.22 s with a scope ring and
+- Sniper quickscope (Hawkeye, Longshot, Anvil): only a headshot that kills zooms the range toward the crosshair for 0.22 s (Shoaib, 29 Nov 2026: no zoom on every shot) with a scope ring and
   reticle (the gun fades); a one-shot headshot kill (full-HP enemy, killed by one head shot) gives 0.34 s of slow motion (×0.25,
   at most every 3 s), a white flash, the ONE SHOT stamp, a low boom and a bell (synth sounds: `tone`, `noise`).
 - Screens: the start menu (`drawMenu`, design space 1600×850 / 390×794 scaled into L.mk) over a blurred copy of the range: Play
