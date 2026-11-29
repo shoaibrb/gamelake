@@ -4174,6 +4174,9 @@ functions/rt, `SeatInfo.cc`, `.flag` in Online.tsx), so fillers don't stand out.
 - A Durable Object alarm can wake a few ms before its time: `fillNow` runs within `FILL_SLACK_MS` (250 ms) of `fillAt`. The strict
   `now >= fillAt` left some posted challenges waiting for good (29 Nov 2026: the "some games bots never join" report). Test every
   fillable game with `/home/claude/tests/fill/postall.py <list> 0 1` (one browser: several at once delay local alarms).
+- Taking a challenge never lands on a table whose host has left the page (`/info` `away`): `/rt/take` drops it, tries the next one, and
+  for a fillable game falls back to a filler's table (29 Nov 2026, Shoaib: Penalty challenges listed that nobody could join).
+  Tests `/home/claude/tests/fill/takeall.py <list>` (every game), `stale.py` (host left).
 - Test `/home/claude/tests/fill/run.py` (wrangler dev 8788 + pages dev 8790: quick match, take a filler's challenge, a public challenge);
   clear D1 `attempts` in .wrangler between many runs (register is rate-limited).
 

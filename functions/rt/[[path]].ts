@@ -312,7 +312,7 @@ export const onRequest: PagesFunction<Env> = async ({ request: req, env }) => {
       .then((x) => x.json())) as { entry?: { code: string; game: string; uid: string } | null; bot?: boolean };
     let e = r.entry;
     // a filler's challenge: open a table with the filler already sitting at it, for this player to join
-    if (!e && r.bot && isTableGame(game) && fillable(game)) {
+    const fillerTable = async (): Promise<string | null> => {
       const loc = LOCALES.has(String(q.locale ?? "")) ? String(q.locale) : "en";
       for (let tries = 0; tries < 3; tries++) {
         const c = newCode();
@@ -327,22 +327,26 @@ export const onRequest: PagesFunction<Env> = async ({ request: req, env }) => {
           .fetch("https://table/host-filler", { method: "POST", body: JSON.stringify({ near: cc }) })
           .then((x) => x.json())
           .catch(() => ({}))) as { ok?: boolean };
-        if (sat.ok) return json({ code: c, game });
+        if (sat.ok) return c;
       }
-      return json({ code: null });
-    }
-    // the table must still be there with a free seat: a closed or full one is dropped and, when taking by game, the
-    // next oldest challenge of that game is tried (up to 4), so nobody lands on "This table has closed"
+      return null;
+    };
+    const canFill = !code && isTableGame(game) && fillable(game);
+    if (!e && r.bot && canFill) return json({ code: await fillerTable(), game });
+    // the table must still be there with a free seat and its host at it: a closed or full one, or one whose host left the
+    // page (the taker would wait for them for good: 29 Nov 2026, Penalty), is dropped and, when taking by game, the next
+    // oldest challenge of that game is tried (up to 4), then a filler's
     let ok = false;
     for (let tries = 0; e && tries < 5; tries++) {
       const info = (await tableStub(e.code)
         .fetch("https://table/info")
         .then((x) => x.json())
-        .catch(() => ({}))) as { ok?: boolean; open?: boolean };
-      if (info.ok && info.open) {
+        .catch(() => ({}))) as { ok?: boolean; open?: boolean; away?: boolean };
+      if (info.ok && info.open && !info.away) {
         ok = true;
         break;
       }
+      if (info.ok && info.away) void board().fetch("https://lobby/ch-drop", { method: "POST", body: JSON.stringify({ code: e.code }) }).catch(() => null);
       if (code || tries === 4) {
         e = null;
         break;
@@ -351,6 +355,7 @@ export const onRequest: PagesFunction<Env> = async ({ request: req, env }) => {
         .fetch("https://lobby/ch-take", { method: "POST", body: JSON.stringify({ uid: user.id, game, friends: await friendIds(db, user.id), blocked: await blockedOf(user.id) }) })
         .then((x) => x.json())) as { entry?: { code: string; game: string; uid: string } | null }).entry ?? null;
     }
+    if ((!e || !ok) && canFill) return json({ code: await fillerTable(), game });
     if (!e || !ok) return json({ code: null });
     // the host: a pop-up on any open GameLake tab ("Nova took your challenge"), and a notification if none is open
     const d = { t: "taken", code: e.code, game: e.game, from: { id: user.id, name: user.name, hat: user.hat }, at: Date.now() };

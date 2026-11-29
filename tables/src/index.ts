@@ -389,6 +389,8 @@ export class Table extends DurableObject<Env> {
         locale: s.locale,
         size: s.size,
         open: s.status === "waiting" && s.seats.some((x) => !x),
+        /** someone seated has stepped away (a challenge's host who left the page): a taker would wait for them */
+        away: s.status === "waiting" && this.someoneAway(s),
         status: s.status,
         host: host?.name ?? null,
         options: s.options,
