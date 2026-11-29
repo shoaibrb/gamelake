@@ -67,7 +67,7 @@ const article: Article = {
       ],
     },
   ],
-  related: ["how-to-play-football-bingo", "how-to-play-guess-the-footballer", "how-to-play-penalty-shootout"],
+  related: ["football-quiz-questions", "how-to-play-football-bingo", "how-to-play-guess-the-footballer", "how-to-play-penalty-shootout"],
   faq: [
     ["Where do the questions come from?", "They are made from Wikidata's free data on players at clubs of the five big European leagues, and from Wikipedia's lists of World Cup and Champions League winners."],
     ["Is there a new quiz every day?", "Yes, ten new penalties at midnight, the same for everyone."],

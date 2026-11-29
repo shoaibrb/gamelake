@@ -40,6 +40,7 @@ import fgridHowToPlay from "./en/how-to-play-football-grid";
 import gtfHowToPlay from "./en/how-to-play-guess-the-footballer";
 import fbingoHowToPlay from "./en/how-to-play-football-bingo";
 import fquizHowToPlay from "./en/how-to-play-football-quiz";
+import fquizQuestions from "./en/football-quiz-questions";
 import lingleHowToPlay from "./en/how-to-play-endless-lingle";
 import arrowHowToPlay from "./en/how-to-play-arrow-words";
 import wordTilesHowToPlay from "./en/how-to-play-word-tiles";
@@ -347,6 +348,7 @@ export const articles: Article[] = [
   gtfHowToPlay,
   fbingoHowToPlay,
   fquizHowToPlay,
+  fquizQuestions,
   lingleHowToPlay,
   arrowHowToPlay,
   wordTilesHowToPlay,
