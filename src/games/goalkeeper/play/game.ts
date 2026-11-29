@@ -57,10 +57,13 @@ export type GkApi = {
 };
 
 const HOME_Z = -0.35;
-const CAM = new THREE.Vector3(0.5, 4.2, 6.6);
+const CAM = new THREE.Vector3(0, 4.2, 6.6);
 const LOOK = new THREE.Vector3(0, 1.0, -11);
+/** The keeper's boots sit ~31° under the camera's level: the frame's bottom edge stays below them (with grass to spare) on every shape. */
+const FEET_DEG = 36;
 
 export function mountGoalkeeper(canvas: HTMLCanvasElement, host: GkHost): GkApi {
+  const look = LOOK.clone();
   const tier = host.tier;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: tier > 0, powerPreference: "high-performance" });
   let ratio = Math.min(window.devicePixelRatio, tier === 0 ? 1 : host.small || tier === 1 ? 1.5 : 2);
@@ -73,7 +76,7 @@ export function mountGoalkeeper(canvas: HTMLCanvasElement, host: GkHost): GkApi 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 900);
   camera.position.copy(CAM);
-  camera.lookAt(LOOK);
+  camera.lookAt(look);
   const stadium = buildStadium(scene, { tier, small: host.small, board: host.board });
   // reflections: the floodlights on wet grass, gloves and posts
   const pmrem = new THREE.PMREMGenerator(renderer);
@@ -94,16 +97,15 @@ export function mountGoalkeeper(canvas: HTMLCanvasElement, host: GkHost): GkApi 
   );
   ballMesh.castShadow = true;
   scene.add(ballMesh);
-  // a soft streak behind a struck ball
-  const TRAIL = 16;
+  // a short streak behind a struck ball: each point fades out TRAIL_S after the ball passed it, so nothing is left lying on the pitch
+  const TRAIL = 10;
+  const TRAIL_S = 0.09;
+  const spinAxis = new THREE.Vector3();
   const trailPos = new Float32Array(TRAIL * 3);
+  const trailAge = new Float32Array(TRAIL).fill(9);
   const trailGeo = new THREE.BufferGeometry();
   trailGeo.setAttribute("position", new THREE.BufferAttribute(trailPos, 3));
   const trailCol = new Float32Array(TRAIL * 3);
-  for (let i = 0; i < TRAIL; i++) {
-    const k = (1 - i / TRAIL) * 0.55;
-    trailCol.set([k, k * 0.95, k * 0.9], i * 3);
-  }
   trailGeo.setAttribute("color", new THREE.BufferAttribute(trailCol, 3));
   const trail = new THREE.Line(trailGeo, new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
   trail.frustumCulled = false;
@@ -203,7 +205,7 @@ export function mountGoalkeeper(canvas: HTMLCanvasElement, host: GkHost): GkApi 
     ballMesh.position.set(shot.from.x, BALL_R, shot.from.z);
     ballMesh.rotation.set(0, 0, 0);
     ballMesh.visible = true;
-    trail.visible = false;
+    clearTrail();
     ring.visible = false;
     committed = false;
     queued = null;
@@ -281,8 +283,8 @@ export function mountGoalkeeper(canvas: HTMLCanvasElement, host: GkHost): GkApi 
       gkSfx("goal");
       if (keeper && !keeper.plan) keeper.react("miss");
     } else if (out === "caught") gkSfx("catch");
-    else if (out === "saved") gkSfx(st.best?.how === "fingertip" ? "tip" : "parry");
-    else gkSfx(out === "post" ? "post" : "wide");
+    else if (out === "saved") gkSfx("cheer");
+    else gkSfx("wide");
   }
 
   /** The ball for this frame: sub-steps against the frame, the net and the keeper's body. */
@@ -349,20 +351,58 @@ export function mountGoalkeeper(canvas: HTMLCanvasElement, host: GkHost): GkApi 
       }
     }
     ballMesh.position.set(b.p.x, b.p.y, b.p.z);
-    // roll the ball with its speed and spin
+    // on the grass it rolls without slipping (turns |v| / r about the axis across its path); in the air it turns with its spin
     const sp = Math.hypot(b.v.x, b.v.z);
-    ballMesh.rotation.x += (b.v.z / BALL_R) * dt * 0.5 + b.w.x * dt * 0.2;
-    ballMesh.rotation.z -= (b.v.x / BALL_R) * dt * 0.5 + b.w.y * dt * 0.1;
-    if (sp > 3) pushTrail();
+    if (b.p.y <= BALL_R + 0.02) {
+      if (sp > 1e-3) {
+        spinAxis.set(b.v.z / sp, 0, -b.v.x / sp);
+        ballMesh.rotateOnWorldAxis(spinAxis, (sp / BALL_R) * dt);
+      }
+    } else {
+      const w = Math.hypot(b.w.x, b.w.y, b.w.z);
+      if (w < 3 && sp > 1e-3) {
+        // a struck ball with little side spin still turns over a little in flight
+        spinAxis.set(b.v.z / sp, 0, -b.v.x / sp);
+        ballMesh.rotateOnWorldAxis(spinAxis, (sp / BALL_R) * dt * 0.08);
+      }
+      if (w > 1e-3) {
+        spinAxis.set(b.w.x / w, b.w.y / w, b.w.z / w);
+        ballMesh.rotateOnWorldAxis(spinAxis, w * dt);
+      }
+    }
+    // the streak only follows the struck shot on its way in: nothing after a touch, a bounce or the goal line
+    if (!s.best && !s.verdict && b.p.z < -0.2 && Math.hypot(b.v.x, b.v.y, b.v.z) > 9) pushTrail();
   }
   const rank = (t: Touch) => ({ catch: 6, grab: 6, scoop: 6, fingertip: 4, parry: 3, block: 2 })[t.how];
+  function clearTrail() {
+    trailAge.fill(9);
+    trail.visible = false;
+  }
   function pushTrail() {
+    // a fresh line starts at the ball, never from where the last shot's points were
+    if (!trail.visible) for (let i = 0; i < TRAIL; i++) trailPos.set([ballMesh.position.x, ballMesh.position.y, ballMesh.position.z], i * 3);
     trailPos.copyWithin(3, 0, (TRAIL - 1) * 3);
+    trailAge.copyWithin(1, 0, TRAIL - 1);
     trailPos[0] = ballMesh.position.x;
     trailPos[1] = ballMesh.position.y;
     trailPos[2] = ballMesh.position.z;
+    trailAge[0] = 0;
     trailGeo.attributes.position.needsUpdate = true;
     trail.visible = true;
+  }
+  function fadeTrail(dt: number) {
+    if (!trail.visible) return;
+    let any = false;
+    for (let i = 0; i < TRAIL; i++) {
+      trailAge[i] += dt;
+      const k = Math.max(0, 1 - trailAge[i] / TRAIL_S) * (1 - i / TRAIL) * 0.4;
+      if (k > 0) any = true;
+      trailCol[i * 3] = k;
+      trailCol[i * 3 + 1] = k * 0.95;
+      trailCol[i * 3 + 2] = k * 0.9;
+    }
+    trailGeo.attributes.color.needsUpdate = true;
+    if (!any) trail.visible = false;
   }
 
   // ---------------------------------------------------------------- the computer's keeper (attract mode, tests)
@@ -474,6 +514,11 @@ export function mountGoalkeeper(canvas: HTMLCanvasElement, host: GkHost): GkApi 
     const hf = THREE.MathUtils.degToRad(68);
     camera.fov = THREE.MathUtils.clamp(THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(hf / 2) / camera.aspect)), 38, 60);
     camera.updateProjectionMatrix();
+    // wide, short frames (phones on their side) have a narrow view top to bottom: tilt down so the keeper's feet stay in
+    const run = CAM.z - LOOK.z;
+    const base = THREE.MathUtils.radToDeg(Math.atan((CAM.y - LOOK.y) / run));
+    const pitch = Math.max(base, FEET_DEG - camera.fov / 2);
+    look.set(LOOK.x, CAM.y - Math.tan(THREE.MathUtils.degToRad(pitch)) * run, LOOK.z);
   }
   const ro = new ResizeObserver(resize);
   ro.observe(canvas);
@@ -559,6 +604,7 @@ export function mountGoalkeeper(canvas: HTMLCanvasElement, host: GkHost): GkApi 
       keeper.capture(dt);
     }
     stepBall(dt);
+    fadeTrail(dt);
     if (st?.verdict) {
       st.afterT += dt;
       if (st.afterT > 1.7 && st.afterT - dt <= 1.7) {
@@ -571,7 +617,7 @@ export function mountGoalkeeper(canvas: HTMLCanvasElement, host: GkHost): GkApi 
     // the camera breathes a little; a goal shakes it
     shake *= Math.exp(-dt * 6);
     camera.position.set(CAM.x + Math.sin(clock * 0.31) * 0.05 + (Math.random() - 0.5) * shake, CAM.y + Math.sin(clock * 0.43) * 0.03 + (Math.random() - 0.5) * shake, CAM.z);
-    camera.lookAt(LOOK);
+    camera.lookAt(look);
     if (ring.visible) ring.lookAt(camera.position);
     stadium.update(dt, clock, camera);
     if (!draw) return;

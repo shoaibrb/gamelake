@@ -28,6 +28,7 @@ const EXTRA_FOLDERS: Record<string, string[]> = {
   tressette: ["/cards/napoletane/"],
   truco: ["/cards/napoletane/"],
   tarot: ["/tarot/"],
+  goalkeeper: ["/goalkeeper/"],
 };
 
 /**

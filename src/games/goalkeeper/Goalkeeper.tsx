@@ -37,7 +37,7 @@ import {
 } from "./engine";
 import type { GkApi, GkEvent } from "./play/game";
 import { TEXT, fill, type GkText } from "./strings";
-import { ambience } from "./audio";
+import { ambience, gkSfx } from "./audio";
 import s from "./goalkeeper.module.css";
 
 const ART = ["/goalkeeper/keeper.glb", "/goalkeeper/kicker.glb", "/goalkeeper/grass_n.webp", "/goalkeeper/concrete.webp"];
@@ -66,14 +66,6 @@ export function Goalkeeper({ locale }: { locale: Locale }) {
   const [run, setRun] = useState<Run | null>(null);
   const [riv, setRiv] = useState<Run | null>(null);
   const [shooter, setShooter] = useState<Shot | null>(null);
-  // the shooter's card shows as he steps up, then gets out of the way after 2 s
-  const [cardOn, setCardOn] = useState(false);
-  useEffect(() => {
-    if (!shooter) return;
-    setCardOn(true);
-    const id = window.setTimeout(() => setCardOn(false), 2000);
-    return () => window.clearTimeout(id);
-  }, [shooter]);
   const [pop, setPop] = useState<Pop | null>(null);
   const [teach, setTeach] = useState(false);
   const [online, setOnline] = useState(false);
@@ -274,6 +266,7 @@ export function Goalkeeper({ locale }: { locale: Locale }) {
     api.current?.attract(false);
     api.current?.hold(false);
     ambience(true);
+    gkSfx("whistle");
     shootNext(r);
   };
 
@@ -385,6 +378,7 @@ export function Goalkeeper({ locale }: { locale: Locale }) {
   // ---------- the run is over
   const finish = (r: Run) => {
     ambience(false);
+    gkSfx("whistle");
     if (r.best > best) {
       setBest(r.best);
       setNewBest(true);
@@ -535,16 +529,6 @@ export function Goalkeeper({ locale }: { locale: Locale }) {
     </div>
   ) : null;
 
-  const shooterCard = (sh: Shot, next = false) => (
-    <div className={s.card}>
-      <span className={s.no}>{sh.n + 1}</span>
-      <span className={s.cardText}>
-        <b>{next ? fill(t.next, { name: t.kinds[sh.kind][0] }) : t.kinds[sh.kind][0]}</b>
-        <span>{t.kinds[sh.kind][1]}</span>
-      </span>
-    </div>
-  );
-
   const hud = playing ? (
     <>
       <div className={s.tl}>
@@ -578,9 +562,7 @@ export function Goalkeeper({ locale }: { locale: Locale }) {
             Array.from({ length: GOALS_OUT }, (_, i) => <span key={i} data-on={i < goalsLeft || undefined} />)}
         </div>
         {multOf(run!.streak) > 1 && <span className={s.streak}>{fill(t.streak, { n: multOf(run!.streak) })}</span>}
-        {shooter && cardOn && !pop && <div className={s.desk}>{shooterCard(shooter)}</div>}
       </div>
-      {shooter && cardOn && !pop && <div className={s.br}>{shooterCard(shooter)}</div>}
       {first && !pop && (
         <p className={s.how}>
           <span className={s.touchOnly}>{t.swipe}</span>

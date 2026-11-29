@@ -242,52 +242,6 @@
   font: 800 0.95em/1.2 "Barlow Condensed", system-ui, sans-serif;
   letter-spacing: 0.04em;
 }
-.desk {
-  display: none;
-  flex-basis: 100%;
-}
-.br {
-  position: absolute;
-  right: 0.9em;
-  bottom: 0.8em;
-  z-index: 4;
-  max-width: 20em;
-  pointer-events: none;
-}
-.card {
-  display: flex;
-  align-items: center;
-  gap: 0.6em;
-  padding: 0.45em 0.7em;
-  border-radius: 0.9em;
-  background: rgba(10, 18, 22, 0.85);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-}
-.no {
-  flex: 0 0 2em;
-  height: 2em;
-  border-radius: 0.65em;
-  background: #203038;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font: 800 1em "Barlow Condensed", system-ui, sans-serif;
-}
-.cardText {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-  min-width: 0;
-}
-.cardText b {
-  font-weight: 700;
-  font-size: 0.85em;
-}
-.cardText span {
-  font-weight: 500;
-  font-size: 0.72em;
-  color: #c4d0d4;
-}
 .how {
   position: absolute;
   left: 0;
@@ -313,17 +267,10 @@
     display: none;
   }
 }
-/* computers: the shooter's card sits with the goals on the left (the mockup), the right stays clear */
 @container (min-width: 1000px) {
   .bl {
     flex-direction: row;
     max-width: 22em;
-  }
-  .desk {
-    display: block;
-  }
-  .br {
-    display: none;
   }
 }
 

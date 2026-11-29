@@ -2,13 +2,82 @@ import { hiss, noiseBuffer, osc } from "../shared/synth";
 import { sfxOut } from "../shared/sfx";
 
 /**
+ * Recorded sounds (generated for GameLake with ElevenLabs, public/goalkeeper/snd, SOURCE.txt there). They load only once the Sound
+ * switch is on (the first sound asked for starts the download); until they're in, the synthesized ones below play instead.
+ */
+const SND = ["kick", "dive", "catch", "parry", "tip", "block", "post", "net", "whistle", "goalcrowd", "savecrowd", "ooh", "ambience"] as const;
+type Snd = (typeof SND)[number];
+const bufs: Partial<Record<Snd, AudioBuffer>> = {};
+let loading = false;
+function loadBank(a: AudioContext) {
+  if (loading) return;
+  loading = true;
+  for (const n of SND)
+    fetch(`/goalkeeper/snd/${n}.mp3`)
+      .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(r.status)))
+      .then((b) => a.decodeAudioData(b))
+      .then((b) => {
+        bufs[n] = b;
+        if (n === "ambience" && wantBed) startBed();
+      })
+      .catch(() => {});
+}
+/** Plays a recording if it's in (returns false otherwise). */
+function play(n: Snd, vol: number, delay = 0, rate = 1): boolean {
+  const s = sfxOut();
+  if (!s) return false;
+  loadBank(s.a);
+  const b = bufs[n];
+  if (!b) return false;
+  const src = s.a.createBufferSource();
+  src.buffer = b;
+  src.playbackRate.value = rate * (0.97 + Math.random() * 0.06);
+  const g = s.a.createGain();
+  g.gain.value = vol;
+  src.connect(g).connect(s.out);
+  src.start(s.a.currentTime + delay);
+  return true;
+}
+function rec(k: GkSound): boolean {
+  switch (k) {
+    case "kick":
+      return play("kick", 0.9);
+    case "pass":
+      return play("kick", 0.55, 0, 1.15);
+    case "dive":
+      return play("dive", 0.55);
+    case "catch":
+      return play("catch", 0.85) && (play("savecrowd", 0.45, 0.12), true);
+    case "parry":
+      return play("parry", 0.8);
+    case "tip":
+      return play("tip", 0.75);
+    case "block":
+      return play("block", 0.85);
+    case "cheer":
+      return play("savecrowd", 0.45, 0.08);
+    case "post":
+      return play("post", 0.7);
+    case "goal":
+      return play("net", 0.75) && (play("goalcrowd", 0.5, 0.1), true);
+    case "wide":
+      return play("ooh", 0.5, 0.1);
+    case "whistle":
+      return play("whistle", 0.4);
+    default:
+      return false;
+  }
+}
+
+/**
  * Goalkeeper's own sounds (no music: you're listening for the strike). A wet night under the lights: rain and a murmuring crowd
  * underneath, the thump of a struck ball, the swish of a dive, the slap of a glove, a post's ring, the net and the crowd when it
  * goes in, an "ooh" when it goes wide. All synthesized through the shared output, so the Sound switch mutes them.
  */
-export type GkSound = "kick" | "pass" | "dive" | "catch" | "parry" | "tip" | "block" | "post" | "goal" | "wide" | "whistle" | "out";
+export type GkSound = "kick" | "pass" | "dive" | "catch" | "parry" | "tip" | "block" | "post" | "goal" | "wide" | "cheer" | "whistle" | "out";
 
 export function gkSfx(k: GkSound) {
+  if (rec(k)) return;
   switch (k) {
     case "kick":
       osc({ f: 140, to: 60, dur: 0.12, type: "sine", vol: 0.16 });
@@ -52,6 +121,9 @@ export function gkSfx(k: GkSound) {
     case "wide":
       crowd(0.14, 1.3, 520);
       break;
+    case "cheer":
+      crowd(0.16, 1.2, 440);
+      break;
     case "whistle":
       osc({ f: 2050, to: 2200, dur: 0.2, type: "sine", vol: 0.025 });
       break;
@@ -84,18 +156,45 @@ function crowd(peak: number, dur: number, f: number) {
   src.stop(t + dur + 0.05);
 }
 
-/** Rain and a far crowd under everything, while the game is on screen. */
-let bed: { stop: () => void } | null = null;
+/** Rain and a far crowd under everything, while the game is on screen: the recorded loop once it's in, a synthesized bed until then. */
+let bed: { stop: () => void; rec?: boolean } | null = null;
+let wantBed = false;
 export function ambience(on: boolean) {
+  wantBed = on;
   if (!on) {
     bed?.stop();
     bed = null;
     return;
   }
   if (bed) return;
+  startBed();
+}
+function startBed() {
   const s = sfxOut();
   if (!s) return;
   const { a, out } = s;
+  loadBank(a);
+  const loop = bufs.ambience;
+  if (bed?.rec || (bed && !loop)) return;
+  if (loop) {
+    bed?.stop();
+    const src = a.createBufferSource();
+    src.buffer = loop;
+    src.loop = true;
+    const g = a.createGain();
+    g.gain.value = 0.0001;
+    g.gain.setTargetAtTime(0.5, a.currentTime, 0.8);
+    src.connect(g).connect(out);
+    src.start(a.currentTime, Math.random() * loop.duration);
+    bed = {
+      rec: true,
+      stop() {
+        g.gain.setTargetAtTime(0.0001, a.currentTime, 0.2);
+        src.stop(a.currentTime + 0.8);
+      },
+    };
+    return;
+  }
   const mk = (type: BiquadFilterType, f: number, q: number, vol: number) => {
     const src = a.createBufferSource();
     src.buffer = noiseBuffer(a);

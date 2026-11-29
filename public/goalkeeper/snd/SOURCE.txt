@@ -1,0 +1,3 @@
+Goalkeeper sound effects, generated for GameLake with ElevenLabs (Sound Effects v3) on GameLake's paid account, 30 Nov 2026.
+Cut, levelled and encoded (mono MP3) for the game; ambience.mp3 is a 10 s seamless loop.
+kick, dive, catch, parry, tip, block (glove and body), post, net, whistle, goalcrowd, savecrowd, ooh (crowd), ambience (rain and crowd).
