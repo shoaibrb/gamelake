@@ -246,24 +246,24 @@ function winsText() { return Lx('winsLine', { a: S.wins[0], b: S.wins[1] }); }
 function drawHud() {
   g.setTransform(DPR, 0, 0, DPR, 0, 0);
   if (S.fighters.length > 2) return drawPartyHud();
-  const top = HH + 2, mid = W < 520 ? 92 : 130, bw = (W - mid - 32) / 2, bh = 22, by = top + 30;
+  const top = HH + 2, mid = CW < 520 ? 92 : 130, bw = (CW - mid - 32) / 2, bh = 22, by = top + 30;
   for (const f of S.fighters) {
-    const rt = f.side !== ME, x = rt ? W - 16 - bw : 16, hpShown = S.mode === 'intro' && f.hidden ? 0 : f.hp;
+    const rt = f.side !== ME, x = rt ? CW - 16 - bw : 16, hpShown = S.mode === 'intro' && f.hidden ? 0 : f.hp;
     const ratio = clamp(hpShown / f.maxHp, 0, 1), col = TEAM[f.side];
-    text(nmT(S.names[f.side]), rt ? x + bw : x, top + 22, W < 520 ? 21 : 25, col, rt ? 'right' : 'left', false);
+    text(nmT(S.names[f.side]), rt ? x + bw : x, top + 22, CW < 520 ? 21 : 25, col, rt ? 'right' : 'left', false);
     const fw = bw * ratio;
     if (fw > 0.5) hatch(rt ? x + bw - fw : x, by, fw, bh, col, 6, 2.2);
     skRect(x, by, bw, bh, 17 + f.side * 31, INK, 2.5);
     if (hpShown > 0) text(Math.ceil(f.hp) + ' HP', x + bw / 2, by + bh - 4, 19, INK, 'center', true);
   }
-  text(S.mode === 'intro' ? String(ROUND_TIME) : String(Math.max(0, Math.ceil(S.clock))), W / 2, top + 34, 40, INK, 'center', false);
+  text(S.mode === 'intro' ? String(ROUND_TIME) : String(Math.max(0, Math.ceil(S.clock))), CW / 2, top + 34, 40, INK, 'center', false);
   if (NET.on) return;
-  if (W >= 520) text(winsText(), W / 2, top + 56, 17, PENCIL, 'center', false);
-  else text(winsText(), W / 2, by + bh + 22, 17, PENCIL, 'center', true);
+  if (W >= 520) text(winsText(), CW / 2, top + 56, 17, PENCIL, 'center', false);
+  else text(winsText(), CW / 2, by + bh + 22, 17, PENCIL, 'center', true);
 }
 function drawPartyHud() {
-  const F = S.fighters, n = F.length, top = HH + 2, rows = W < 520 && n > 3 ? 2 : 1, cols = Math.ceil(n / rows), gap = 10;
-  const bw = (W - 32 - gap * (cols - 1)) / cols, bh = 14, fs = W < 520 ? 16 : 19;
+  const F = S.fighters, n = F.length, top = HH + 2, rows = CW < 520 && n > 3 ? 2 : 1, cols = Math.ceil(n / rows), gap = 10;
+  const bw = (CW - 32 - gap * (cols - 1)) / cols, bh = 14, fs = CW < 520 ? 16 : 19;
   F.forEach((f, i) => {
     const r = (i / cols) | 0, c = i % cols, x = 16 + c * (bw + gap), by = top + 26 + r * 40;
     const hpShown = S.mode === 'intro' && f.hidden ? 0 : f.hp, col = TEAM[f.side], ratio = clamp(hpShown / f.maxHp, 0, 1);
@@ -276,8 +276,8 @@ function drawPartyHud() {
   });
   if (S.mode === 'result') return;
   const cy = top + 26 + rows * 40 + 30;
-  text(S.mode === 'intro' ? String(PARTY_TIME) : String(Math.max(0, Math.ceil(S.clock))), W / 2, cy, 36, INK, 'center', true);
-  if (S.mode === 'intro' && S.introT > 2.5) { g.globalAlpha = clamp((S.introT - 2.5) * 3, 0, 1); wrap(Lx('partyIntro'), W - 30, 28).forEach((l, i) => text(l, W / 2, cy + 40 + i * 30, 28, INK, 'center', true)); g.globalAlpha = 1; }
+  text(S.mode === 'intro' ? String(PARTY_TIME) : String(Math.max(0, Math.ceil(S.clock))), CW / 2, cy, 36, INK, 'center', true);
+  if (S.mode === 'intro' && S.introT > 2.5) { g.globalAlpha = clamp((S.introT - 2.5) * 3, 0, 1); wrap(Lx('partyIntro'), CW - 30, 28).forEach((l, i) => text(l, CW / 2, cy + 40 + i * 30, 28, INK, 'center', true)); g.globalAlpha = 1; }
 }
 function wrap(t, maxW, size) {
   g.font = `${size}px ${FONT}`;
@@ -296,21 +296,24 @@ function drawDrawScreen(dt) {
   // timer
   const left = Math.max(0, S.drawT), n = Math.ceil(left), urgent = S.started && left <= 5;
   const jx = urgent ? rnd(-2, 2) : 0, size = urgent ? 74 + (1 - (left % 1)) * 10 : 64;
-  const ty = HH + 54;
-  text(String(n), W / 2 + jx, ty, size, urgent ? BLUE : INK, 'center', true);
-  skCircle(W / 2, ty - size * 0.3, size * 0.62, size * 0.52, 9, PENCIL, 2);
+  // online the clock sits in the round pill beside ready! (drawRoundPill), so the hints move up
+  const ty = NET.on ? HH + 40 : HH + 54;
+  if (!NET.on) {
+    text(String(n), CW / 2 + jx, ty, size, urgent ? BLUE : INK, 'center', true);
+    skCircle(CW / 2, ty - size * 0.3, size * 0.62, size * 0.52, 9, PENCIL, 2);
+  }
   // hints under the timer
   let hint;
   if (S.teach) hint = Lx('hopsSays', { t: teachTip() });
   else if (!S.started) hint = Lx('drawFirst');
   else { S.hintT += dt; if (S.hintT > 4.5) { S.hintT = 0; S.hintI = (S.hintI + 1) % TIPS.length; } hint = Lx(TIPS[S.hintI]); }
-  const lines = wrap(hint, Math.min(W - 40, 640), 22);
-  lines.forEach((l, i) => text(l, W / 2, ty + 34 + i * 24, 22, S.teach ? BLUE : PENCIL, 'center', true));
+  const lines = wrap(hint, Math.min(CW - 40, 640), 22);
+  lines.forEach((l, i) => text(l, CW / 2, ty + 34 + i * 24, 22, S.teach ? BLUE : PENCIL, 'center', true));
   const dl = daily(), sub = NET.on ? Lx('onlineDraw') : S.party ? Lx('partyN', { n: S.party }) : isBossRound() ? Lx('rivalBoss', { n: S.streak + 1 }) : Lx('rival', { n: S.streak + 1 });
-  wrap(NET.on ? sub : Lx(dl.done ? 'todayDone' : 'today', { s: sub, d: dl.text }), Math.min(W - 30, 640), 18).forEach((l, i) => text(l, W / 2, ty + 40 + (lines.length + i) * 22, 18, dl.done ? PENCIL : BLUE, 'center', true));
+  wrap(NET.on ? sub : Lx(dl.done ? 'todayDone' : 'today', { s: sub, d: dl.text }), Math.min(CW - 30, 640), 18).forEach((l, i) => text(l, CW / 2, ty + 40 + (lines.length + i) * 22, 18, dl.done ? PENCIL : BLUE, 'center', true));
   if (!S.strokes.length) {
-    text(Lx('drawAny'), W / 2, H / 2 + 20, Math.max(32, Math.min(W, H) * 0.07), 'rgba(95,88,78,.5)', 'center', false);
-    if (BOOK.stamps.length) text(Lx(W < 560 ? 'pickShort' : 'pickLong'), W / 2, H / 2 + 56, W < 560 ? 17 : 20, PENCIL, 'center', true);
+    text(Lx('drawAny'), CW / 2, H / 2 + 20, Math.max(32, Math.min(W, H) * 0.07), 'rgba(95,88,78,.5)', 'center', false);
+    if (BOOK.stamps.length) text(Lx(W < 560 ? 'pickShort' : 'pickLong'), CW / 2, H / 2 + 56, W < 560 ? 17 : 20, PENCIL, 'center', true);
   }
 }
 function drawResult() {
@@ -318,15 +321,15 @@ function drawResult() {
   g.setTransform(DPR, 0, 0, DPR, 0, 0);
   const a = clamp(S.endT * 3, 0, 1); S.endT += 1 / 60;
   g.globalAlpha = a;
-  g.save(); g.translate(W / 2, H * 0.3); g.rotate(-0.05);
-  text(r.head, 0, 0, fitSize(r.head, Math.min(84, W * 0.14), W - 40), r.color, 'center', true);
+  g.save(); g.translate(CW / 2, H * 0.3); g.rotate(-0.05);
+  text(r.head, 0, 0, fitSize(r.head, Math.min(84, W * 0.14), CW - 40), r.color, 'center', true);
   g.restore();
-  const lines = wrap(r.reason, Math.min(W - 40, 700), 28);
-  lines.forEach((l, i) => text(l, W / 2, H * 0.3 + 46 + i * 30, 28, INK, 'center', true));
-  if (r.extra) wrap(r.extra, Math.min(W - 40, 700), 23).forEach((l, i) => text(l, W / 2, H * 0.3 + 56 + lines.length * 30 + i * 25, 23, PENCIL, 'center', true));
+  const lines = wrap(r.reason, Math.min(CW - 40, 700), 28);
+  lines.forEach((l, i) => text(l, CW / 2, H * 0.3 + 46 + i * 30, 28, INK, 'center', true));
+  if (r.extra) wrap(r.extra, Math.min(CW - 40, 700), 23).forEach((l, i) => text(l, CW / 2, H * 0.3 + 56 + lines.length * 30 + i * 25, 23, PENCIL, 'center', true));
   // GameLake's end-card extras (XP, streak) and the quiet problem link, in pencil
-  if (r.xp) text(r.xp, W / 2, $('again').getBoundingClientRect().top - 22, fitSize(r.xp, 24, W - 30), INK, 'center', true);
-  if (r.report) text(r.report, W - 14, H - 12, 17, PENCIL, 'right', true);
+  if (r.xp) text(r.xp, CW / 2, $('again').getBoundingClientRect().top - 22, fitSize(r.xp, 24, CW - 30), INK, 'center', true);
+  if (r.report) text(r.report, CW - 14, H - 12, 17, PENCIL, 'right', true);
   g.globalAlpha = 1;
 }
 
@@ -344,8 +347,8 @@ function drawMessage(dt, y) {
   const a = clamp(2.8 - S.msg.t, 0, 1);
   if (a <= 0) { S.msg = null; return; }
   g.setTransform(DPR, 0, 0, DPR, 0, 0);
-  g.globalAlpha = a; g.save(); g.translate(W / 2, y); g.rotate(-0.03);
-  wrap(S.msg.txt, Math.min(W - 40, 620), 30).forEach((l, i) => text(l, 0, i * 32, 30, BLUE, 'center', true));
+  g.globalAlpha = a; g.save(); g.translate(CW / 2, y); g.rotate(-0.03);
+  wrap(S.msg.txt, Math.min(CW - 40, 620), 30).forEach((l, i) => text(l, 0, i * 32, 30, BLUE, 'center', true));
   g.restore(); g.globalAlpha = 1;
 }
 // Hops, sketched in coloured pencil (lime face, teal shell) instead of the flat logo tile
@@ -412,6 +415,7 @@ function drawHeader() {
   g.setTransform(DPR, 0, 0, DPR, 0, 0);
   const hb = $('hops').getBoundingClientRect(), cy = HH / 2;
   drawHopsSketch(hb.left + 3, hb.top + 3, hb.width - 6, S.teach);
+  if (NET.on) return;   // online the name tags take the title's place (drawNetHud)
   let ts = W < 520 ? 28 : 36;
   const room = $('book').getBoundingClientRect().left - hb.right - 18;
   g.font = `${ts}px ${FONT}`; const tw = g.measureText('Scribble Scuffle').width;
@@ -451,6 +455,7 @@ function drawButtons() {
       g.globalAlpha = hot ? 1 : a; g.beginPath(); g.arc(cx, cy, 19, 0, Math.PI * 2); g.fillStyle = 'rgba(246,241,228,.75)'; g.fill();
       skCircle(cx, cy, 19, 18, 35, INK, 2); iconEye(cx, cy, false); g.globalAlpha = 1;
     }
+    else if (k === 'chat' || k === 'emote' || k === 'table') drawNetButton(k, b, cx, cy);
     else if (k === 'book') { skCircle(cx, cy, 19, 18, 43, INK, 2); iconBook(cx, cy); }
     else if (k === 'full') { skCircle(cx, cy, 19, 18, 37, INK, 2); iconFull(cx, cy, !!document.fullscreenElement || (typeof pageFull !== 'undefined' && pageFull)); }
     else if (k === 'ink0' || k === 'ink1') {

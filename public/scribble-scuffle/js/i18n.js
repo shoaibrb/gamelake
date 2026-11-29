@@ -15,6 +15,7 @@ const EN = {
   // header and buttons
   hops: 'Hops', hopsLabel: 'Hops: drawing tips', book: 'stampbook', bookLabel: 'Stampbook: your doodles', sound: 'sound',
   menu: 'menu', menuLabel: 'Back to the start', dndHide: 'Hide game toolbar', dndShow: 'Show game toolbar',
+  chat: 'chat', chatLabel: 'Open the chat', emoteLabel: 'Quick reactions', tableLabel: 'Table: invite or leave', roundN: 'round {n}',
   soundLabel: 'Sound and music', full: 'full screen', fullLabel: 'Full screen', play: 'play', invite: 'invite a friend',
   copy: 'copy link', partyCopy: 'party with doodles', undo: 'undo', clear: 'clear', ready: 'ready!', back: 'back',
   fewer: 'fewer seats', more: 'more seats', go: 'draw!', again: 'draw again', nextRival: 'next rival', inkGroup: 'Ink colour',

@@ -32,3 +32,13 @@ html.fs.nobar #eye{display:block}html.nobar #hud{display:none}
 #lLess,#lMore{top:calc(var(--hh) + 196px);width:48px;height:46px}
 #lLess{left:calc(50% - 130px)}#lMore{left:calc(50% + 82px)}
 #lGo{bottom:max(14px,env(safe-area-inset-bottom));transform:translate(-50%,0);width:min(240px,60vw);height:70px}
+/* online (the GameLake page seats this frame at a table): chat, reactions and the table menu sit bottom left, undo and clear after them */
+#netui{display:none}html.net #netui{display:block}
+#nChat{left:10px;bottom:max(12px,env(safe-area-inset-bottom));width:100px;height:48px}
+#nEmote,#nTable{bottom:max(13px,env(safe-area-inset-bottom));width:46px;height:46px}
+#nEmote{left:116px}#nTable{left:166px}
+html.net #dUndo{left:232px}html.net #dClear{left:316px}
+html.net.nochat #nChat{display:none}html.net.nochat #nEmote{left:10px}html.net.nochat #nTable{left:60px}
+html.net.nochat #dUndo{left:126px}html.net.nochat #dClear{left:210px}
+/* narrow (a phone on its side): the chat button is just its icon */
+@media (max-width:700px){#nChat{width:46px}#nEmote{left:62px}#nTable{left:112px}html.net #dUndo{left:176px}html.net #dClear{left:260px}}

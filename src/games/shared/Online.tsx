@@ -24,7 +24,7 @@ import type { TableApi } from "./useTable";
 import { takePlayLink } from "./playLink";
 import { postWished, wantPost } from "@/lib/social";
 import { getAccount } from "@/lib/account";
-import { togetherStrings } from "@/lib/togetherStrings";
+import { rematchWords } from "./rematchWords";
 import o from "./online.module.css";
 import { HopsBadge } from "@/components/HopsBadge";
 import { FRAME_LOOK, parseFlair } from "@/lib/rewards";
@@ -590,7 +590,7 @@ export function OnlineOverlay({
   /** A friend who opened the link while the host's phone was away from the page: the table waits for them. */
   const hostSeat = view && !isHost ? view.seats[hostOf(view)] : null;
   const away = !!friend && !rematch && !!hostSeat && !hostSeat.here && !hostSeat.bot ? hostSeat.name : null;
-  const tg = togetherStrings[locale];
+  const tg = rematchWords[locale];
 
   return (
     <div className={`${ms.end} ${o.onBoard}${look ? ` ${look}` : ""}`} role="dialog" aria-label={friend ? t.inviteTitle : t.looking}>

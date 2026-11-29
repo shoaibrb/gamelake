@@ -21,11 +21,13 @@ const view = { s: 1, w: 1100, h: 900, gy: 790, ox: 0, oy: 0 };
 // online fights happen on one page size for everyone (the table runs them), drawn centred on each screen
 const NET_W = 820, NET_H = 900;
 let netWorld = false, ME = 0;   // ME: this page's seat (0 off the table)
+// online: the GameLake page's chat notepad covers the right PADR px; the drawing and the fight keep to the room left (CW)
+let PADR = 0, CW = 0;
 let paperCache = null, groundPts = [], hatchPts = [];
 
 function resize() {
   DPR = Math.min(2, window.devicePixelRatio || 1);
-  W = innerWidth; H = innerHeight;
+  W = innerWidth; H = innerHeight; CW = Math.max(200, W - PADR);
   cv.width = inkCanvas.width = Math.round(W * DPR); cv.height = inkCanvas.height = Math.round(H * DPR);
   HHB = W < 520 ? 50 : 58; HH = document.documentElement.classList.contains('nobar') ? 0 : HHB;
   document.documentElement.style.setProperty('--hh', HH + 'px');
@@ -46,8 +48,8 @@ function resize() {
 }
 function layoutWorld() {
   if (netWorld) {
-    const s = Math.min(W / NET_W, H / NET_H);
-    view.s = s; view.w = NET_W; view.h = NET_H; view.gy = NET_H - 110; view.ox = (W - NET_W * s) / 2; view.oy = Math.max(0, H - NET_H * s);
+    const s = Math.min(CW / NET_W, H / NET_H);
+    view.s = s; view.w = NET_W; view.h = NET_H; view.gy = NET_H - 110; view.ox = (CW - NET_W * s) / 2; view.oy = Math.max(0, H - NET_H * s);
     return;
   }
   const s = Math.min(W / (W < H ? 700 : 1100), H / 900);

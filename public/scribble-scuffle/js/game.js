@@ -213,6 +213,7 @@ function frame(t) {
   else frameGame(dt);
   drawHeader();
   drawButtons();
+  drawNetHud();
   // pencil grain: the paper's tooth eats into every line, then the sheet gets a faint doubled sketch
   g.setTransform(1, 0, 0, 1, 0, 0);
   g.globalCompositeOperation = 'destination-out'; g.fillStyle = grainPattern; g.fillRect(0, 0, inkCanvas.width, inkCanvas.height);
@@ -340,7 +341,7 @@ $('invite').onclick = () => { SFX.unlock(); if (FRAMED) window.parent.postMessag
 if (FRAMED) $('lCopy').classList.add('hide');
 relabel();
 // the language's words arrived (i18n.js): buttons and the ink swatches take them
-function relabelAll() { relabel(); if ($('sw').children.length) buildSwatches(); if (S.mode === 'result') $('again').textContent = Lx(!S.party && S.winner === 0 ? 'nextRival' : 'again'); }
+function relabelAll() { relabel(); netLabels(); if ($('sw').children.length) buildSwatches(); if (S.mode === 'result') $('again').textContent = Lx(!S.party && S.winner === 0 ? 'nextRival' : 'again'); }
 $('copy').onclick = () => { if (FRAMED) { S.seats = Math.max(3, S.seats); goLobby(); } else copyInvite(false); };
 $('lCopy').onclick = () => copyInvite(false);
 $('lBack').onclick = goStart;

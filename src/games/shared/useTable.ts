@@ -120,6 +120,8 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
    * whether we came by its link or code (and have sat down yet), how many other people we have seen at it, and
    * whether its socket has ever opened.
    */
+  /** A guest's sign-up ask waiting for a moment between rounds. */
+  const signupDue = useRef(false);
   const trail = useRef<{ code: string; made: number; joining: boolean; sat: boolean; seen: number; opened: boolean } | null>(null);
   /** Our open challenge (Friends › Post a challenge): when it comes off the list, and who may take it. */
   const [posted, setPostedState] = useState<{ until: number; scope: 0 | 1 } | null>(null);
@@ -245,11 +247,20 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
             try {
               if (!sessionStorage.getItem("gl-signup-later") && !sessionStorage.getItem("gl-ol-signup")) {
                 sessionStorage.setItem("gl-ol-signup", "1");
-                setTimeout(() => window.dispatchEvent(new Event("gl-online-signup")), 2500);
+                signupDue.current = true;
               }
             } catch {
               /* storage off */
             }
+          }
+          // the sheet waits for a moment between rounds: shown over a new round it covered the game (29 Nov 2026,
+          // Scribble Scuffle: a quick rematch opened it over the drawing time and every stroke went to its backdrop)
+          if (signupDue.current && m.view.status === "over" && was?.status === "playing") {
+            setTimeout(() => {
+              if (!signupDue.current || viewRef.current?.status === "playing") return;
+              signupDue.current = false;
+              window.dispatchEvent(new Event("gl-online-signup"));
+            }, 2500);
           }
           viewRef.current = m.view;
           setView(m.view);

@@ -1620,6 +1620,20 @@ folder (the framed copy: FRAMED full screen, the round message and "online play 
   English (the table runs them), so never translate inside base/analyze/doodles/physics/quirks/fight.js. `wrap` breaks Japanese per
   character, `fitSize` shrinks a button label, result title or XP line to fit. A new line in the game = a key in EN and in every dict.
 - Tests `/home/claude/tests/scribble/play.py` (out/ on 8791, pc + phone: draw, fight, result, stampbook, full screen), sims in `/home/claude/t5/`.
+- Online layout C2 (29 Nov 2026, Shoaib approved the mockup "Multiplayer chat and players": everything inside the game frame, nothing
+  under or beside it; no OnlineBar). The frame draws it: players as compact pencil tags in the header between Hops and the stampbook
+  (initial in the seat's tint, dashed while drawing, a tick when done, your score; names drop when room runs short: `drawSeatTags`
+  fit tiers), a `round N · 0:SS` pill beside ready (the big timer is skipped online), emote/chat bubbles over the board (3.5 s), and
+  three pencil buttons bottom left (`#netui`: chat with an unread badge, reactions, table). Another seat's tick shows 4–14 s into the
+  round (`seatDone`), never at once, so fillers don't read as bots. The page (Scribble.tsx) sends `scribbleSeats`, `scribbleSay`,
+  `scribbleChat` (chat allowed?) and `scribblePad`; the frame posts `{scribble:"chat"|"emote"|"table", x, y}`. Chat = a lined notepad
+  over the board's right (`.pad`, `TableChat inline`); the frame narrows its fight/draw area by its width (`PADR`, `CW` in core.js).
+  Reactions and the table menu (Copy link, Start next for the host, Leave) are small cards at the button. Tests in the project doc
+  `claude/gamelake-scribble-scuffle.md` (fill.py = a 6-seat filler table, two.py, rematch.py).
+- useTable (all games): a guest's "Keep your online wins" sign-up sheet opens only BETWEEN rounds (`signupDue`); it used to open 2.5 s
+  after a round ended even when the rematch had started, and its scrim then took every tap (Scribble's round 2 couldn't be drawn).
+- The online card's rematch lines are `src/games/shared/rematchWords.ts` (not togetherStrings: that put the Friends page's words on
+  every online game page).
 
 ## Puddle to Sea (idle clicker in 3D, 26 Nov 2026)
 `src/games/puddle/` (id `puddle`, /games/puddle-to-sea/ in every language, `indexIn: ["en"]` until the idle/clicker Ahrefs check; genre

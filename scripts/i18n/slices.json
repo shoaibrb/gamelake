@@ -381,6 +381,9 @@
    "onlineStrings",
    "partnerWords"
   ],
+  "src/games/shared/rematchWords.ts": [
+   "rematchWords"
+  ],
   "src/games/shared/velvet/PairStart.tsx": [
    "P"
   ],
