@@ -212,6 +212,27 @@ const de: GuideSet = {
         ["Wie funktioniert das Duell?", "Wähle Duell, schick den Link oder nutze die Schnellsuche. Ihr bekommt im selben Moment dasselbe Rätsel, und wer es zuerst fehlerfrei füllt, gewinnt."],
       ],
     },
+    guessfootballer: {
+      intro:
+        "Spiel Errate den Fußballer kostenlos: Jeden Tag wartet ein Mystery-Spieler in einer Scouting-Akte, und du hast 8 Versuche, ihn zu finden. Jeder Name, den du eingibst, liefert fünf Hinweise: Land, Liga, Verein, Position und Jahrgang. Grün heißt gleich, Orange heißt nah, und Pfeile zeigen, ob er jünger oder älter ist. Jeden Tag gibt es einen neuen Spieler für alle, im Modus Unbegrenzt spielst du weiter, und MATCH SPIELEN setzt dich gegen einen Gegner, der denselben Spieler sucht: Weniger Versuche gewinnen.",
+      howTo: [
+        "Tippe den Namen eines Fußballers und wähle ihn aus der Liste. In der Akte sind nur Spieler von Vereinen der Premier League, LaLiga, Serie A, Bundesliga und Ligue 1.",
+        "Lies die fünf Felder. Grün mit ✓ ist ein Treffer. Orange heißt nah: gleiche Konföderation, höchstens 2 Jahre Unterschied oder ein Verein, für den der Mystery-Spieler früher spielte.",
+        "Das Jahrgangsfeld hat einen Pfeil: nach oben heißt später geboren, nach unten früher.",
+        "Du hast 8 Versuche. Hops gibt dir zwei Tipps am Tag: erst die Rückennummer, dann den ersten Buchstaben des Namens auf dem Trikot.",
+      ],
+      tips: [
+        "Fang mit einem bekannten Spieler aus einer großen Liga an: Ein Versuch verrät Liga, Position und ungefähres Alter.",
+        "Ist die Liga grün, probiere Spieler verschiedener Vereine dieser Liga und achte aufs Vereinsfeld: Orange heißt, er spielte dort.",
+        "Die Position ist richtig oder falsch: Wähle Versuche, die auch die unsichere Position prüfen.",
+        "Im Match zählt die Zeit nur bei gleich vielen Versuchen: Denk vor jedem Namen nach.",
+      ],
+      faq: [
+        ["Wie spielt man Errate den Fußballer?", "Gib einen Fußballer aus den fünf großen europäischen Ligen ein, und das Spiel zeigt, wie nah er am Mystery-Spieler ist: Land, Liga, Verein, Position und Jahrgang. Finde ihn in 8 Versuchen."],
+        ["Woher kommt die Spielerliste?", "Aus Wikidata, der freien Wissensdatenbank: über 2.000 Spieler mit aktuellem Verein in den fünf großen Ligen."],
+        ["Ist es kostenlos?", "Ja, auf Handy und Computer ohne Download. MATCH SPIELEN findet in Sekunden einen Gegner."],
+      ],
+    },
     footballgrid: {
       intro:
         "Spiele Football Grid kostenlos: Fußball Tic Tac Toe, bei dem jedes Feld eine Frage ist. Jede Zeile und jede Spalte ist ein Land, ein Verein oder ein Erfolg wie der WM-Titel, und du nennst einen Fußballer, der zu beidem passt. Jeden Tag gibt es ein neues Raster für alle, je seltener deine Antworten, desto besser dein Ergebnis, und MATCH SPIELEN stellt dich in einem 1 gegen 1 gegen einen Gegner, bei dem drei Felder in einer Reihe gewinnen.",

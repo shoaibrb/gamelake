@@ -214,6 +214,28 @@ const en: GuideSet = {
         ["How does the race against a friend work?", "Pick Challenge, send the link or use Quick match. You both get the same grid at the same moment, and the first to fill every square correctly wins."],
       ],
     },
+    guessfootballer: {
+      intro:
+        "Play Guess the Footballer free online: a daily football guessing game where one mystery player waits in a scout file and you have 8 guesses to find him. Every name you try comes back with five clues: his nation, his league, his club, his position and the year he was born. Green means the same, amber means close, and arrows tell you whether the mystery player is older or younger. A new player comes out every day for everyone, Unlimited lets you keep going, and PLAY A MATCH puts you against an opponent hunting the same player, where fewer guesses wins.",
+      howTo: [
+        "Type a footballer's name and pick him from the list. Only players at clubs of the Premier League, LaLiga, Serie A, Bundesliga and Ligue 1 are in the file, so the mystery player plays in one of those leagues.",
+        "Read the five tiles. Green with a tick is a match. Amber means close: the same confederation (for nation), born within two years, or a club the mystery player once played for.",
+        "The Born tile has an arrow: up means the mystery player was born later than your guess, down means earlier. Use it to narrow the age.",
+        "You have 8 guesses. Hops can give you two hints a day: first his shirt number, then the first letter of the name on his shirt. A hinted daily still counts, but only as practice on the board.",
+      ],
+      tips: [
+        "Start with a well-known player from a big league: one guess can tell you the league, the position and roughly the age at once.",
+        "Once the league is green, switch to players of that league from different clubs, then use the club tile: amber means he once played there.",
+        "Position is either right or wrong, so pick guesses that also test the position you are unsure about.",
+        "In a match the clock matters only when you both find him in the same number of guesses: think before every name, not faster.",
+      ],
+      faq: [
+        ["How do you play Guess the Footballer?", "Type any footballer from the five big European leagues and the game shows how close he is to today's mystery player: nation, league, club, position and birth year. Green is the same, amber is close and arrows show whether the answer is older or younger. Find him in 8 guesses."],
+        ["Where does the player list come from?", "From Wikidata, the free knowledge base: over 2,000 players with a current club in the Premier League, LaLiga, Serie A, Bundesliga or Ligue 1, best known first. The mystery player is always one of the better-known names."],
+        ["What does an amber club tile mean?", "The mystery player played for that club before. The club tile turns green only for his current club."],
+        ["Is it free, and who is my opponent?", "It is free on phone and computer with no download. PLAY A MATCH finds an opponent in seconds and you both hunt the same player; Play a friend gives you a code to send to someone you know."],
+      ],
+    },
     footballgrid: {
       intro:
         "Play Football Grid free online: a football tic tac toe where every square is a question. Each row and each column is a country, a club or a feat such as winning the World Cup, and you name a footballer who fits both. A new grid comes out every day for everyone, the rarer your answers the better your score, and PLAY A MATCH puts you against an opponent in a 1v1 where three squares in a row wins.",

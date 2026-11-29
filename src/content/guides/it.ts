@@ -210,6 +210,27 @@ const it: GuideSet = {
         ["Come funziona la sfida?", "Scegli Sfida, manda il link o usa la partita veloce. Ricevete lo stesso schema nello stesso momento e vince chi lo riempie per primo senza errori."],
       ],
     },
+    guessfootballer: {
+      intro:
+        "Gioca gratis a Indovina il Calciatore: ogni giorno un giocatore misterioso aspetta in una scheda dell'osservatore e hai 8 tentativi per trovarlo. Ogni nome che provi dà cinque indizi: paese, campionato, club, ruolo e anno di nascita. Verde è uguale, arancione è vicino e le frecce dicono se è più giovane o più vecchio. Un giocatore nuovo ogni giorno per tutti, la modalità illimitata per continuare, e GIOCA UNA PARTITA ti mette contro un avversario che cerca lo stesso giocatore: vince chi usa meno tentativi.",
+      howTo: [
+        "Scrivi il nome di un calciatore e sceglilo dall'elenco. Ci sono solo giocatori dei club di Premier League, LaLiga, Serie A, Bundesliga e Ligue 1.",
+        "Leggi le cinque caselle. Verde con ✓ è giusto. Arancione è vicino: stessa confederazione, nato entro 2 anni o un club in cui ha giocato.",
+        "La casella dell'anno ha una freccia: in su è nato dopo, in giù prima.",
+        "Hai 8 tentativi. Hops ti dà due indizi al giorno: prima il numero di maglia, poi l'iniziale del nome sulla maglia.",
+      ],
+      tips: [
+        "Inizia con un giocatore famoso di un grande campionato: un tentativo può darti campionato, ruolo ed età.",
+        "Quando il campionato è verde, prova giocatori di club diversi di quel campionato e guarda la casella del club: arancione vuol dire che ci ha giocato.",
+        "Il ruolo è giusto o sbagliato: scegli tentativi che verifichino anche il ruolo in dubbio.",
+        "In partita il tempo conta solo a parità di tentativi: pensa prima di ogni nome.",
+      ],
+      faq: [
+        ["Come si gioca a Indovina il Calciatore?", "Scrivi un calciatore dei cinque grandi campionati europei e il gioco mostra quanto è vicino al misterioso: paese, campionato, club, ruolo e anno di nascita. Trovalo in 8 tentativi."],
+        ["Da dove viene l'elenco dei giocatori?", "Da Wikidata, la base di conoscenza libera: oltre 2.000 giocatori con un club attuale nei cinque grandi campionati."],
+        ["È gratis?", "Sì, su telefono e computer, senza download. GIOCA UNA PARTITA trova un avversario in pochi secondi."],
+      ],
+    },
     footballgrid: {
       intro:
         "Gioca gratis a Football Grid: un tris del calcio in cui ogni casella è una domanda. Ogni riga e ogni colonna è un paese, un club o un'impresa come vincere il Mondiale, e devi trovare un calciatore che vada bene per entrambe. Ogni giorno esce una griglia nuova per tutti, più le risposte sono rare più il punteggio è alto, e GIOCA UNA PARTITA ti mette contro un avversario in un 1 contro 1 dove vince chi fa tris.",

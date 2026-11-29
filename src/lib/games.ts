@@ -1756,6 +1756,32 @@ export const games: Game[] = [
     },
   },
   {
+    id: "guessfootballer",
+    art: "guessfootballer",
+    category: "arcade",
+    daily: true,
+    // SEO (Ahrefs, Wojciech workspace, 29 Nov 2026): UK guess the footballer 5.6K KD 0, ES adivina el jugador 3.3K, BR
+    // adivinhe o jogador 1.5K, TR futbolcu bilme oyunu 1.5K; US searches it under another game's brand (5.6K):
+    // never in a name or slug. The rest are under 900: their pages work but aren't indexed. Player data: Wikidata (CC0).
+    indexIn: ["en", "es", "pt", "tr"],
+    name: { en: "Guess the Footballer", es: "Adivina el Jugador", pt: "Adivinhe o Jogador", tr: "Futbolcu Bilme Oyunu", fr: "Devine le Footballeur", de: "Errate den Fußballer", it: "Indovina il Calciatore", pl: "Zgadnij Piłkarza", nl: "Raad de Voetballer", sv: "Gissa Fotbollsspelaren", ja: "サッカー選手当てクイズ", ko: "축구 선수 맞히기" },
+    slug: { en: "guess-the-footballer", es: "adivina-el-jugador", pt: "adivinhe-o-jogador", tr: "futbolcu-bilme-oyunu", fr: "devine-le-footballeur", de: "errate-den-fussballer", it: "indovina-il-calciatore", pl: "zgadnij-pilkarza", nl: "raad-de-voetballer", sv: "gissa-fotbollsspelaren", ja: "guess-the-footballer", ko: "guess-the-footballer" },
+    blurb: {
+      en: "Find today's mystery footballer in 8 guesses. Every name you try tells you how close you are: nation, league, club, position and the year he was born.",
+      es: "Encuentra al futbolista misterioso de hoy en 8 intentos. Cada nombre te dice lo cerca que estás: país, liga, club, posición y año de nacimiento.",
+      pt: "Descubra o jogador misterioso de hoje em 8 palpites. Cada nome mostra o quanto você está perto: país, liga, clube, posição e ano de nascimento.",
+      tr: "Bugünün gizemli futbolcusunu 8 tahminde bul. Her isim ne kadar yakın olduğunu söyler: ülke, lig, kulüp, mevki ve doğum yılı.",
+      fr: "Trouve le footballeur mystère du jour en 8 essais. Chaque nom te dit si tu chauffes : pays, ligue, club, poste et année de naissance.",
+      de: "Finde den heutigen Mystery-Fußballer in 8 Versuchen. Jeder Name zeigt, wie nah du dran bist: Land, Liga, Verein, Position und Jahrgang.",
+      it: "Trova il calciatore misterioso di oggi in 8 tentativi. Ogni nome ti dice quanto sei vicino: paese, campionato, club, ruolo e anno di nascita.",
+      pl: "Znajdź dzisiejszego tajemniczego piłkarza w 8 próbach. Każde nazwisko mówi, jak blisko jesteś: kraj, liga, klub, pozycja i rok urodzenia.",
+      nl: "Vind de mysteriespeler van vandaag in 8 pogingen. Elke naam vertelt hoe dichtbij je bent: land, competitie, club, positie en geboortejaar.",
+      sv: "Hitta dagens mystiska fotbollsspelare på 8 gissningar. Varje namn visar hur nära du är: land, liga, klubb, position och födelseår.",
+      ja: "今日のなぞのサッカー選手を8回以内で当てよう。名前を入れるたびに、国・リーグ・クラブ・ポジション・生まれ年がどれだけ近いかがわかります。",
+      ko: "오늘의 미스터리 축구 선수를 8번 안에 맞혀요. 이름을 넣을 때마다 국가, 리그, 클럽, 포지션, 출생 연도가 얼마나 가까운지 알려 줘요.",
+    },
+  },
+  {
     id: "footballgrid",
     art: "footballgrid",
     category: "arcade",

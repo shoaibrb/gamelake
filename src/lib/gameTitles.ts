@@ -3518,6 +3518,25 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "PK戦を無料で。スワイプでカーブをかけて隅へ、キーパーでは跳んでセーブ。Hopsと3段階で対戦、友だちとリアルタイムのオンライン対戦も。",
     },
   },
+  guessfootballer: {
+    // Each market's own term (Ahrefs in games.ts): guess the footballer, adivina el jugador, adivinhe o jogador, futbolcu bilme oyunu.
+    en: {
+      title: "Guess the Footballer: Daily Football Guessing Game",
+      description: "Guess the footballer in 8 tries, free in your browser. Every guess shows his nation, league, club, position and age. A new mystery player every day, unlimited play and 1v1 matches.",
+    },
+    es: {
+      title: "Adivina el Jugador: juego diario de fútbol gratis",
+      description: "Adivina el jugador de fútbol en 8 intentos, gratis en el navegador. Cada intento te dice país, liga, club, posición y edad. Un futbolista nuevo cada día y partidos 1 contra 1.",
+    },
+    pt: {
+      title: "Adivinhe o Jogador: jogo diário de futebol grátis",
+      description: "Adivinhe o jogador de futebol em 8 palpites, grátis no navegador. Cada palpite mostra país, liga, clube, posição e idade. Um jogador novo todo dia e partidas 1 contra 1.",
+    },
+    tr: {
+      title: "Futbolcu Bilme Oyunu: Günlük Futbolcu Tahmin Oyunu",
+      description: "Futbolcuyu 8 tahminde bil, tarayıcında ücretsiz. Her tahmin ülke, lig, kulüp, mevki ve yaşı gösterir. Her gün yeni bir gizemli oyuncu ve 1'e 1 maçlar.",
+    },
+  },
   footballgrid: {
     // Each market's term for this kind of game (Ahrefs in games.ts): football tic tac toe, soccer grid, morpion foot, jogo da velha.
     en: {

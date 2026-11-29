@@ -1910,6 +1910,31 @@ keyboard), anything ≥ 1.2× wider than tall puts the grid left (sized from the
   `window.__fg` with `__GL_TEST__`), `net.py` (wrangler dev 8788 + pages dev 8790: invite, join, a whole match on both screens).
   Grid checks `/home/claude/fgdata/sim/grids.ts`. Cover `/home/claude/fgdata/cover/make.py` (the canvas generator's board).
 
+## Guess the Footballer (29 Nov 2026)
+`src/games/guessfootballer/` (id `guessfootballer`; en /games/guess-the-footballer/, es adivina-el-jugador, pt adivinhe-o-jogador, tr futbolcu-bilme-oyunu,
+local names/slugs elsewhere; `indexIn` en/es/pt/tr; Ahrefs in games.ts: UK guess the footballer 5.6K KD 0, ES adivina el jugador 3.3K, BR 1.5K, TR
+1.5K; US "football wordle" 5.6K is another game's brand, never in a name or slug). Shoaib turned down look A ("repetitive") and approved look B
+"Scout File" of the canvas "Guess the Footballer: looks and screens" (https://claude.ai/artifact/2hFTKvo2op6PjY72suAjkD) with its contrast fixed:
+a cream scout file (paper clip, red stamp "N OF 8 LEFT" / green "CASE CLOSED") on a navy desk, Archivo + IBM Plex Mono self-hosted
+(`/fonts/guessfootballer.css`). Own frame, no music, own paper sounds (`audio.ts`). Phones stack (file, search with results popping up over the
+file, hint + PLAY A MATCH); a container ≥ 760 px and wider than tall puts the file left and a 400 px column right (search + results, hint, legend
+paper, PLAY A MATCH).
+- `engine.ts` (pure, shared with the table): 8 guesses (`GUESSES`), five clues per guess (`clue`: nation y / c = same confederation; league y/x;
+  club y = current, c = a club of his past (`Row[6]`); position y/x; born y / c within 2 years, `dir` = answer born later (1) or earlier (-1)),
+  `dailyAnswer` (shuffled walk per lap over the 260 best known, from `DAILY_FROM` 2026-11-29), `seededAnswer` (top 420), `hintOf` (Hops: shirt
+  number, then first letter of the shirt name; a hinted daily is practice), `botGuess` (a fan following the clues, fame-weighted, skill),
+  `matchWinner`. The page's `decide` ends a match early once nobody can catch up.
+- Data: `public/guessfootballer/players.json` (+ `names.ja/ko.json`, SOURCE.txt) is GENERATED from Wikidata (CC0) by a fetch that runs in the
+  built-in browser on query.wikidata.org (the sandbox can't reach Wikidata; Blender's Python on Shoaib's PC timed out) and `build.py`; both are in
+  the project doc `claude/guessfootballer-data.md`. Clubs = the 96 of the 2026–27 big-five seasons (`clubs2627.json` on the PC in
+  `Documents\GameLake\gtf`). Home nations EN/SC/WA/NIR (names in `HOME`). Rebuilding the data changes every daily: only with a new `DAILY_FROM`.
+- Modes: Daily (one a day, `gl-gtf-daily-<day>`, board `guessfootballer-daily` = (9 − guesses) × 100), Unlimited (practice), PLAY A MATCH (persona
+  rival from `newRival`, same mystery player, rival guesses every 6–15 s; counts on the Online board via `browserOnline`), Play a friend = race
+  plugin `tables/src/plugins/guessfootballer.ts` (score race 300 s: the table holds the answer and returns each clue; score `gfScore` = fewer
+  guesses, then quicker; ≥ 700 ms a guess).
+- Tests `/home/claude/tests/gtf/play.py pc|ph` (out/ on 8791: two wrong names, the answer from `__gf.answer()`, then a match to the end card),
+  `net.py` (wrangler dev 8788 + pages dev 8790, two browsers). Cover drawn by `cover.html` (in the data doc). Guide how-to-play-guess-the-footballer.
+
 ## Penalty Shootout (23 Nov 2026)
 `src/games/penalty/` (id `penalty`, /games/penalty-kick/; slugs on each market's term, Ahrefs in games.ts and the project doc
 gamelake-penalty-shootout: US penalty kick online 17K, es/fr/it penalty-shoot-out (13K/12K/5.9K, a term shared with a casino game: the page

@@ -210,6 +210,27 @@ const sv: GuideSet = {
         ["Hur fungerar utmaningen?", "Välj Utmaning, skicka länken eller använd snabbmatch. Ni får samma korsord samtidigt, och den som fyller det först utan fel vinner."],
       ],
     },
+    guessfootballer: {
+      intro:
+        "Spela Gissa Fotbollsspelaren gratis: varje dag väntar en mystisk spelare i ett scoutrapport och du har 8 gissningar på dig att hitta honom. Varje namn du testar ger fem ledtrådar: land, liga, klubb, position och födelseår. Grönt är samma, orange är nära och pilar visar om han är yngre eller äldre. En ny spelare varje dag för alla, Obegränsat för att fortsätta, och SPELA EN MATCH ställer dig mot en motståndare som letar efter samma spelare: färst gissningar vinner.",
+      howTo: [
+        "Skriv en fotbollsspelares namn och välj honom i listan. Bara spelare i klubbar i Premier League, LaLiga, Serie A, Bundesliga och Ligue 1 finns med.",
+        "Läs de fem rutorna. Grönt med ✓ är rätt. Orange är nära: samma konfederation, född inom 2 år eller en klubb han spelat i.",
+        "Födelseårsrutan har en pil: uppåt betyder född senare, nedåt tidigare.",
+        "Du har 8 gissningar. Hops ger två ledtrådar om dagen: först tröjnumret, sedan första bokstaven i namnet på tröjan.",
+      ],
+      tips: [
+        "Börja med en känd spelare från en stor liga: en gissning kan visa liga, position och ålder.",
+        "När ligan är grön, testa spelare från olika klubbar i den ligan och titta på klubbrutan: orange betyder att han spelat där.",
+        "Positionen är rätt eller fel: välj gissningar som också testar den position du är osäker på.",
+        "I en match räknas tiden bara om ni behövde lika många gissningar: tänk före varje namn.",
+      ],
+      faq: [
+        ["Hur spelar man Gissa Fotbollsspelaren?", "Skriv en spelare från de fem stora europeiska ligorna så visar spelet hur nära han är den mystiska spelaren: land, liga, klubb, position och födelseår. Hitta honom på 8 gissningar."],
+        ["Var kommer spelarlistan ifrån?", "Från Wikidata, den fria kunskapsbasen: över 2 000 spelare med en nuvarande klubb i de fem stora ligorna."],
+        ["Är det gratis?", "Ja, på mobil och dator utan nedladdning. SPELA EN MATCH hittar en motståndare på några sekunder."],
+      ],
+    },
     footballgrid: {
       intro:
         "Spela Football Grid gratis: luffarschack med fotboll där varje ruta är en fråga. Varje rad och varje kolumn är ett land, en klubb eller en bedrift som att vinna VM, och du nämner en fotbollsspelare som passar båda. Varje dag kommer ett nytt rutnät för alla, ju ovanligare svar desto bättre poäng, och SPELA EN MATCH ställer dig mot en motståndare i en 1 mot 1 där tre i rad vinner.",

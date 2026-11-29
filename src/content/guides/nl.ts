@@ -211,6 +211,27 @@ const nl: GuideSet = {
         ["Hoe werkt het duel?", "Kies Duel, stuur de link of gebruik Snel spelen. Jullie krijgen tegelijk dezelfde puzzel, en wie hem als eerste foutloos invult, wint."],
       ],
     },
+    guessfootballer: {
+      intro:
+        "Speel gratis Raad de Voetballer: elke dag wacht er een mysteriespeler in een scoutingdossier en je hebt 8 pogingen om hem te vinden. Elke naam die je probeert geeft vijf hints: land, competitie, club, positie en geboortejaar. Groen is gelijk, oranje is dichtbij en pijlen vertellen of hij jonger of ouder is. Elke dag een nieuwe speler voor iedereen, Onbeperkt om door te spelen, en SPEEL EEN DUEL zet je tegenover een tegenstander die dezelfde speler zoekt: minder pogingen wint.",
+      howTo: [
+        "Typ de naam van een voetballer en kies hem uit de lijst. Alleen spelers van clubs uit de Premier League, LaLiga, Serie A, Bundesliga en Ligue 1 staan erin.",
+        "Lees de vijf vakjes. Groen met ✓ is raak. Oranje is dichtbij: dezelfde confederatie, hooguit 2 jaar verschil of een club waar hij eerder speelde.",
+        "Het jaarvakje heeft een pijl: omhoog is later geboren, omlaag eerder.",
+        "Je hebt 8 pogingen. Hops geeft twee hints per dag: eerst het rugnummer, dan de eerste letter van de naam op zijn shirt.",
+      ],
+      tips: [
+        "Begin met een bekende speler uit een grote competitie: één poging laat competitie, positie en leeftijd zien.",
+        "Is de competitie groen, probeer dan spelers van verschillende clubs daaruit en let op het clubvakje: oranje betekent dat hij er speelde.",
+        "De positie is goed of fout: kies pogingen die ook de twijfelpositie testen.",
+        "In een duel telt de tijd alleen bij evenveel pogingen: denk na voor elke naam.",
+      ],
+      faq: [
+        ["Hoe speel je Raad de Voetballer?", "Typ een voetballer uit de vijf grote Europese competities en het spel laat zien hoe dichtbij hij is: land, competitie, club, positie en geboortejaar. Vind hem in 8 pogingen."],
+        ["Waar komt de spelerslijst vandaan?", "Uit Wikidata, de vrije kennisbank: meer dan 2.000 spelers met een huidige club in de vijf grote competities."],
+        ["Is het gratis?", "Ja, op telefoon en computer, zonder download. SPEEL EEN DUEL vindt binnen seconden een tegenstander."],
+      ],
+    },
     footballgrid: {
       intro:
         "Speel gratis Football Grid: voetbal boter-kaas-en-eieren waarin elk vakje een vraag is. Elke rij en elke kolom is een land, een club of een prestatie zoals het WK winnen, en jij noemt een voetballer die bij allebei past. Elke dag verschijnt er een nieuw rooster voor iedereen, hoe zeldzamer je antwoorden hoe beter je score, en SPEEL EEN WEDSTRIJD zet je tegenover een tegenstander in een 1 tegen 1 waarin drie op een rij wint.",

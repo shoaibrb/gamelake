@@ -212,6 +212,27 @@ const pt: GuideSet = {
         ["Como funciona o desafio com um amigo?", "Escolha Desafio, mande o link ou use a partida rápida. Vocês recebem a mesma grade ao mesmo tempo, e ganha quem completar primeiro sem erros."],
       ],
     },
+    guessfootballer: {
+      intro:
+        "Jogue Adivinhe o Jogador grátis: um jogo diário de futebol em que um jogador misterioso espera numa ficha de olheiro e você tem 8 palpites para descobrir quem é. Cada nome que você tenta traz cinco pistas: país, liga, clube, posição e ano de nascimento. Verde é igual, âmbar é perto e as setas dizem se o misterioso é mais novo ou mais velho. Todo dia sai um jogador novo para todos, o modo ilimitado deixa você continuar e JOGAR UMA PARTIDA coloca você contra um adversário atrás do mesmo jogador: vence quem usar menos palpites.",
+      howTo: [
+        "Digite o nome de um jogador e escolha na lista. Só estão jogadores de clubes da Premier League, LaLiga, Serie A, Bundesliga e Ligue 1.",
+        "Leia as cinco casas. Verde com ✓ é acerto. Âmbar é perto: mesma confederação, nascido com até 2 anos de diferença ou um clube onde o misterioso já jogou.",
+        "A casa do ano tem uma seta: para cima, o misterioso nasceu depois; para baixo, antes.",
+        "Você tem 8 palpites. O Hops dá duas dicas por dia: primeiro o número da camisa, depois a primeira letra do nome na camisa. Um diário com dicas vale como treino.",
+      ],
+      tips: [
+        "Comece com um jogador famoso de uma liga grande: um palpite pode mostrar a liga, a posição e a idade aproximada.",
+        "Quando a liga ficar verde, tente jogadores dessa liga de clubes diferentes e olhe a casa do clube: âmbar quer dizer que ele já jogou lá.",
+        "A posição só acerta ou erra: escolha palpites que também testem a posição em dúvida.",
+        "Numa partida o tempo só conta se os dois acharem com o mesmo número de palpites: pense antes de cada nome.",
+      ],
+      faq: [
+        ["Como se joga Adivinhe o Jogador?", "Digite qualquer jogador das cinco grandes ligas europeias e o jogo mostra o quanto ele está perto do misterioso: país, liga, clube, posição e ano de nascimento. Descubra em 8 palpites."],
+        ["De onde vem a lista de jogadores?", "Do Wikidata, a base de conhecimento livre: mais de 2.000 jogadores com clube atual nas cinco grandes ligas, dos mais conhecidos para os menos."],
+        ["É grátis e quem é meu adversário?", "É grátis no celular e no computador, sem download. JOGAR UMA PARTIDA acha um adversário em segundos e Jogar com um amigo dá um código para enviar."],
+      ],
+    },
     footballgrid: {
       intro:
         "Jogue Football Grid de graça: um jogo da velha do futebol em que cada casa é uma pergunta. Cada linha e cada coluna é um país, um clube ou uma conquista como ganhar a Copa, e você diz um jogador que sirva nas duas. Todo dia sai um tabuleiro novo para todo mundo, quanto mais raras as respostas melhor a sua pontuação, e JOGAR UMA PARTIDA coloca você contra um adversário num 1 contra 1 em que vence quem fizer três em linha.",

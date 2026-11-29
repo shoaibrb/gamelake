@@ -212,6 +212,27 @@ const tr: GuideSet = {
         ["Arkadaşla yarış nasıl oluyor?", "Kapışma'yı seç, bağlantıyı gönder ya da hızlı eşleşmeyi kullan. İkiniz aynı anda aynı bulmacayı alırsınız, ilk hatasız dolduran kazanır."],
       ],
     },
+    guessfootballer: {
+      intro:
+        "Futbolcu Bilme Oyunu'nu ücretsiz oyna: bir gözlemci dosyasında gizemli bir futbolcu seni bekliyor ve onu bulmak için 8 tahmin hakkın var. Denediğin her isim beş ipucu verir: ülke, lig, kulüp, mevki ve doğum yılı. Yeşil aynı, turuncu yakın demek; oklar gizemli oyuncunun daha genç mi yaşlı mı olduğunu söyler. Her gün herkes için yeni bir oyuncu çıkar, Sınırsız modda devam edebilirsin, MAÇ OYNA ise seni aynı oyuncuyu arayan bir rakiple eşleştirir: daha az tahminle bulan kazanır.",
+      howTo: [
+        "Bir futbolcu adı yaz ve listeden seç. Dosyada yalnızca Premier Lig, LaLiga, Serie A, Bundesliga ve Ligue 1 kulüplerindeki oyuncular var.",
+        "Beş kareye bak. Tikli yeşil eşleşme demek. Turuncu yakın demek: aynı konfederasyon, 2 yıl içinde doğmuş ya da gizemli oyuncunun eskiden oynadığı bir kulüp.",
+        "Doğum karesinde ok var: yukarı ise gizemli oyuncu daha sonra, aşağı ise daha önce doğmuş.",
+        "8 tahmin hakkın var. Hops günde iki ipucu verir: önce forma numarası, sonra formadaki ismin ilk harfi. İpuçlu günlük oyun antrenman sayılır.",
+      ],
+      tips: [
+        "Büyük bir ligden ünlü bir oyuncuyla başla: tek tahmin ligi, mevkiyi ve yaklaşık yaşı gösterebilir.",
+        "Lig yeşil olunca o ligden farklı kulüplerin oyuncularını dene ve kulüp karesine bak: turuncu, orada oynadığı anlamına gelir.",
+        "Mevki ya doğrudur ya yanlış: emin olmadığın mevkiyi de deneyen tahminler seç.",
+        "Maçta süre yalnızca ikiniz aynı sayıda tahminle bulursanız önemlidir: her isimden önce düşün.",
+      ],
+      faq: [
+        ["Futbolcu bilme oyunu nasıl oynanır?", "Beş büyük Avrupa liginden herhangi bir futbolcu yaz; oyun onun gizemli oyuncuya ne kadar yakın olduğunu gösterir: ülke, lig, kulüp, mevki ve doğum yılı. 8 tahminde bul."],
+        ["Oyuncu listesi nereden geliyor?", "Özgür bilgi tabanı Wikidata'dan: beş büyük ligde güncel kulübü olan 2.000'den fazla oyuncu, en tanınmışlar önce."],
+        ["Ücretsiz mi, rakibim kim?", "Telefonda ve bilgisayarda ücretsiz, indirme yok. MAÇ OYNA saniyeler içinde rakip bulur, Arkadaşınla oyna ise gönderebileceğin bir kod verir."],
+      ],
+    },
     footballgrid: {
       intro:
         "Football Grid'i ücretsiz oyna: her karenin bir soru olduğu futbol XOX'u. Her satır ve sütun bir ülke, bir kulüp ya da Dünya Kupası kazanmak gibi bir başarı; ikisine de uyan bir futbolcu yazıyorsun. Her gün herkes için yeni bir tablo çıkar, cevapların ne kadar nadirse puanın o kadar iyi olur, MAÇ YAP ise seni üçü yan yana yapanın kazandığı 1'e 1 bir maçta bir rakiple eşleştirir.",

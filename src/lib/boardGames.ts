@@ -4,6 +4,7 @@
 export const scoreGames = [
   // Football Grid: the Daily is a score (1000 minus rarity); its matches go to the Online board (browserOnline + the table)
   "footballgrid",
+  "guessfootballer",
   "minesweeper",
   "sudoku",
   "wordsearch",
@@ -104,4 +105,4 @@ export const serverBoards: Record<string, readonly string[]> = {
  * Games whose Play matches you with a rival that looks like any other player, played in the browser (Street Football: Shoaib,
  * 29 Nov 2026): the browser posts their matches to the Online board, which the table writes for every other game.
  */
-export const browserOnline = ["streetfootball", "footballgrid"] as const;
+export const browserOnline = ["streetfootball", "footballgrid", "guessfootballer"] as const;

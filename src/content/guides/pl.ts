@@ -211,6 +211,27 @@ const pl: GuideSet = {
         ["Jak działa wyzwanie?", "Wybierz Wyzwanie, wyślij link albo użyj szybkiej gry. Dostajecie tę samą krzyżówkę w tej samej chwili, a wygrywa, kto pierwszy wypełni ją bez błędów."],
       ],
     },
+    guessfootballer: {
+      intro:
+        "Zagraj za darmo w Zgadnij Piłkarza: codziennie w teczce skauta czeka tajemniczy piłkarz, a ty masz 8 prób, żeby go znaleźć. Każde wpisane nazwisko daje pięć wskazówek: kraj, liga, klub, pozycja i rok urodzenia. Zielony to to samo, pomarańczowy to blisko, a strzałki mówią, czy jest młodszy, czy starszy. Codziennie nowy piłkarz dla wszystkich, tryb bez limitu, a ZAGRAJ MECZ stawia cię przeciw rywalowi szukającemu tego samego piłkarza: wygrywa mniej prób.",
+      howTo: [
+        "Wpisz nazwisko piłkarza i wybierz go z listy. W teczce są tylko piłkarze klubów Premier League, LaLigi, Serie A, Bundesligi i Ligue 1.",
+        "Przeczytaj pięć pól. Zielony z ✓ to trafienie. Pomarańczowy to blisko: ta sama konfederacja, urodzony do 2 lat różnicy albo klub, w którym kiedyś grał.",
+        "Pole roku ma strzałkę: w górę znaczy urodzony później, w dół wcześniej.",
+        "Masz 8 prób. Hops daje dwie podpowiedzi dziennie: numer na koszulce, a potem pierwszą literę nazwiska.",
+      ],
+      tips: [
+        "Zacznij od znanego piłkarza z dużej ligi: jedna próba pokaże ligę, pozycję i wiek.",
+        "Gdy liga jest zielona, próbuj piłkarzy z różnych klubów tej ligi i patrz na pole klubu: pomarańczowy znaczy, że tam grał.",
+        "Pozycja jest trafiona albo nie: wybieraj próby, które sprawdzą też niepewną pozycję.",
+        "W meczu czas liczy się tylko przy tej samej liczbie prób: myśl przed każdym nazwiskiem.",
+      ],
+      faq: [
+        ["Jak grać w Zgadnij Piłkarza?", "Wpisz piłkarza z pięciu największych lig Europy, a gra pokaże, jak blisko jest tajemniczego: kraj, liga, klub, pozycja i rok urodzenia. Znajdź go w 8 próbach."],
+        ["Skąd jest lista piłkarzy?", "Z Wikidata, wolnej bazy wiedzy: ponad 2000 piłkarzy z obecnym klubem w pięciu wielkich ligach."],
+        ["Czy to za darmo?", "Tak, na telefonie i komputerze, bez pobierania. ZAGRAJ MECZ znajdzie rywala w kilka sekund."],
+      ],
+    },
     footballgrid: {
       intro:
         "Zagraj za darmo w Football Grid: piłkarskie kółko i krzyżyk, w którym każde pole to pytanie. Każdy wiersz i każda kolumna to kraj, klub albo osiągnięcie, na przykład mistrzostwo świata, a ty podajesz piłkarza, który pasuje do obu. Codziennie wychodzi nowa plansza dla wszystkich, im rzadsze odpowiedzi, tym lepszy wynik, a ZAGRAJ MECZ stawia cię przeciw rywalowi w meczu 1 na 1, w którym wygrywają trzy pola w rzędzie.",

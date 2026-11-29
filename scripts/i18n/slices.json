@@ -175,6 +175,10 @@
   "src/games/groups/strings.ts": [
    "groupsStrings"
   ],
+  "src/games/guessfootballer/strings.ts": [
+   "TEXT",
+   "HOME"
+  ],
   "src/games/hangman/Hangman.tsx": [
    "TITLE"
   ],

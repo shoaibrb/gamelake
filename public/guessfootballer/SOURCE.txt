@@ -1,0 +1,8 @@
+players.json, names.ja.json, names.ko.json: built 29 Nov 2026 from Wikidata (CC0): association football players
+(P106 Q937857, male) with an open membership (P54) of one of the 96 clubs of the 2026–27 Premier League, La Liga,
+Serie A, Bundesliga and Ligue 1, born 1985 or later, with their English, Japanese and Korean labels, birth year (P569),
+country for sport (P1532) or single citizenship (P27), position (P413), shirt number (P1618) and earlier memberships
+of the same clubs. The current club is the open membership with the latest start; players with a later start elsewhere
+are left out. Sorted by how many Wikipedia languages cover them (most known first). Names the site's content rules
+don't allow are left out. The fetch runs in a browser on query.wikidata.org; the build script is saved with the
+project's tools.

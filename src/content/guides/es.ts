@@ -212,6 +212,27 @@ const es: GuideSet = {
         ["¿Cómo funciona el desafío con un amigo?", "Elige Desafío, manda el enlace o usa la partida rápida. Los dos recibís la misma cuadrícula a la vez y gana quien la llene antes sin fallos."],
       ],
     },
+    guessfootballer: {
+      intro:
+        "Juega gratis a Adivina el Jugador: un juego diario de fútbol en el que un futbolista misterioso te espera en una ficha de ojeador y tienes 8 intentos para encontrarlo. Cada nombre que pruebas te da cinco pistas: país, liga, club, posición y año de nacimiento. Verde es igual, ámbar es cerca y las flechas dicen si el misterioso es más joven o mayor. Cada día sale un jugador nuevo para todos, el modo ilimitado te deja seguir y JUGAR UN PARTIDO te enfrenta a un rival que busca al mismo jugador: gana quien use menos intentos.",
+      howTo: [
+        "Escribe el nombre de un futbolista y elígelo de la lista. Solo están los jugadores de clubes de la Premier League, LaLiga, la Serie A, la Bundesliga y la Ligue 1.",
+        "Lee las cinco casillas. Verde con un ✓ es acierto. Ámbar es cerca: misma confederación, nacido con 2 años de diferencia o un club en el que jugó el misterioso.",
+        "La casilla del año lleva una flecha: arriba, el misterioso nació después; abajo, antes.",
+        "Tienes 8 intentos. Hops te da dos pistas al día: primero el dorsal y luego la primera letra del nombre de su camiseta. Un diario con pistas cuenta como práctica.",
+      ],
+      tips: [
+        "Empieza por un jugador famoso de una gran liga: un solo intento puede darte la liga, la posición y la edad aproximada.",
+        "Cuando la liga esté en verde, prueba jugadores de esa liga de clubes distintos y fíjate en la casilla del club: ámbar significa que jugó allí.",
+        "La posición acierta o falla, así que elige intentos que también comprueben la posición que dudas.",
+        "En un partido el tiempo solo cuenta si los dos lo encontráis en los mismos intentos: piensa antes de cada nombre.",
+      ],
+      faq: [
+        ["¿Cómo se juega a Adivina el Jugador?", "Escribe cualquier futbolista de las cinco grandes ligas europeas y el juego te muestra lo cerca que está del misterioso: país, liga, club, posición y año de nacimiento. Encuéntralo en 8 intentos."],
+        ["¿De dónde sale la lista de jugadores?", "De Wikidata, la base de conocimiento libre: más de 2.000 jugadores con club actual en las cinco grandes ligas, de más a menos conocidos."],
+        ["¿Es gratis y quién es mi rival?", "Es gratis en móvil y ordenador, sin descargas. JUGAR UN PARTIDO te encuentra un rival en segundos y Jugar con un amigo te da un código para enviar."],
+      ],
+    },
     footballgrid: {
       intro:
         "Juega gratis a Football Grid: un tres en raya de fútbol en el que cada casilla es una pregunta. Cada fila y cada columna es un país, un club o un logro como ganar el Mundial, y tienes que nombrar a un futbolista que encaje en las dos. Cada día sale una cuadrícula nueva para todos, cuanto más raras tus respuestas mejor puntuación, y JUGAR UN PARTIDO te enfrenta a un rival en un 1 contra 1 donde gana quien haga tres en raya.",

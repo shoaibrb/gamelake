@@ -37,6 +37,7 @@ import stopAnswers from "./en/categories-game-answers";
 import cbnHowToPlay from "./en/how-to-play-color-by-number";
 import linesHowToPlay from "./en/how-to-play-color-lines";
 import fgridHowToPlay from "./en/how-to-play-football-grid";
+import gtfHowToPlay from "./en/how-to-play-guess-the-footballer";
 import lingleHowToPlay from "./en/how-to-play-endless-lingle";
 import arrowHowToPlay from "./en/how-to-play-arrow-words";
 import wordTilesHowToPlay from "./en/how-to-play-word-tiles";
@@ -341,6 +342,7 @@ export const articles: Article[] = [
   cbnHowToPlay,
   linesHowToPlay,
   fgridHowToPlay,
+  gtfHowToPlay,
   lingleHowToPlay,
   arrowHowToPlay,
   wordTilesHowToPlay,

@@ -212,6 +212,27 @@ const fr: GuideSet = {
         ["Y a-t-il une grille du jour ?", "Oui. Chaque jour, tout le monde reçoit la même grille de 9 × 9. Tu as un seul essai, et la finir garde ta série de jours."],
       ],
     },
+    guessfootballer: {
+      intro:
+        "Joue gratuitement à Devine le Footballeur : chaque jour, un joueur mystère t'attend dans une fiche de recruteur et tu as 8 essais pour le trouver. Chaque nom tenté donne cinq indices : pays, ligue, club, poste et année de naissance. Vert c'est pareil, orange c'est proche, et les flèches disent s'il est plus jeune ou plus vieux. Un nouveau joueur chaque jour pour tout le monde, un mode illimité pour continuer, et JOUER UN MATCH t'oppose à un adversaire qui cherche le même joueur : le moins d'essais gagne.",
+      howTo: [
+        "Tape le nom d'un footballeur et choisis-le dans la liste. Seuls les joueurs des clubs de Premier League, LaLiga, Serie A, Bundesliga et Ligue 1 sont dans la fiche.",
+        "Lis les cinq cases. Vert avec ✓ : identique. Orange : proche (même confédération, né à 2 ans près, ou un club où le mystère a joué).",
+        "La case de l'année a une flèche : vers le haut, le mystère est né plus tard ; vers le bas, plus tôt.",
+        "Tu as 8 essais. Hops donne deux indices par jour : le numéro de maillot, puis la première lettre du nom sur le maillot.",
+      ],
+      tips: [
+        "Commence par un joueur connu d'une grande ligue : un seul essai peut donner la ligue, le poste et l'âge.",
+        "Quand la ligue est verte, essaie des joueurs de clubs différents de cette ligue et regarde la case club : orange veut dire qu'il y a joué.",
+        "Le poste est juste ou faux : choisis des essais qui testent aussi le poste dont tu doutes.",
+        "En match, le temps ne compte qu'à égalité d'essais : réfléchis avant chaque nom.",
+      ],
+      faq: [
+        ["Comment jouer à Devine le Footballeur ?", "Tape un footballeur des cinq grands championnats européens et le jeu montre à quel point il est proche du joueur mystère : pays, ligue, club, poste et année de naissance. Trouve-le en 8 essais."],
+        ["D'où vient la liste des joueurs ?", "De Wikidata, la base de connaissances libre : plus de 2 000 joueurs avec un club actuel dans les cinq grandes ligues."],
+        ["C'est gratuit ?", "Oui, sur téléphone et ordinateur, sans téléchargement. JOUER UN MATCH trouve un adversaire en quelques secondes."],
+      ],
+    },
     footballgrid: {
       intro:
         "Joue gratuitement à Football Grid : un morpion foot où chaque case est une question. Chaque ligne et chaque colonne est un pays, un club ou un exploit comme gagner la Coupe du monde, et tu dois trouver un footballeur qui colle aux deux. Une nouvelle grille sort chaque jour pour tout le monde, plus tes réponses sont rares plus ton score est bon, et JOUER UN MATCH t'oppose à un adversaire en 1 contre 1 où trois cases alignées gagnent.",
