@@ -1926,16 +1926,19 @@ until the Ahrefs check. A static canvas game (plain JS module `js/game.js`, no b
   drawn with the Blender camera (`proj`, `meta.range`: f, 4° pitch, eye 1.75 m, shift). Side walls have doorways at every lane: the crew
   walks in through them when the wall is on screen. Computers see the 16:9 part, phones a taller, slightly zoomed slice.
 - The gun in hand (29 Nov 2026, Shoaib approved the canvas https://claude.ai/artifact/Ab9sFeLjA8URahppPRPQp9 after the end-on
-  view looked squashed): big, a half view from the side, close to the eye. A POSE GRID per gun (`img/p/pc<art>_<vi><ui>.webp`,
-  7 u × 3 v spots of a 16:9 frame; `ph<art>_…` 5 × 3 of a 1.841-tall frame for phones; `meta.pose[pc|ph]` = {a, u, v, g: {art:
-  {"<vi><ui>": {b: box, mz: muzzle}}}} in frame fractions). Each pose: grip low-right of the spot (`DX`, `PY`, `RISE`; right of
-  centre the grip moves left, `BEND`, so the gun turns instead of sliding off), turned so the barrel aims at the spot 2.6 m out, 4°
-  cant; pistols sit closer and lower. The game shows the nearest pose (a little sticky) and slides it by (crosshair − spot) so the
-  muzzle is always on the aim point (HARD RULE kept: the gun follows the crosshair everywhere, never bent shots); a pose change
-  crossfades 90 ms. The frame = the range's width, bottom-aligned. Rendered on Shoaib's PC (RTX 4060 Ti, OptiX):
-  `Documents\GameLake\armory\pose\` = pose.py + guns2.py + models.py + render2.py, `run.bat` (background Blender, SAMP 24,
-  ~4 s a pose, ~2 h for all; Pillow comes from `EXTRA_PATH`, the user's site-packages), writes cropped WebPs + pose.json; the
-  repo copy is built by `tools/armory/posemeta.py`. Re-render after any change to a gun.
+  view looked squashed): big, a half view from the side, close to the eye. ONE pose per gun (Shoaib, 29 Nov 2026: the 7 × 3
+  grid of turning poses blinked when aiming left/right; "it can stay at its angle and move with the crosshair"):
+  `img/p/pc<art>_00.webp` (16:9 frame, spot u 0.5 v 0.3) and `ph<art>_00.webp` (1.841-tall frame, spot u 0.5 v 0.5); `meta.pose[pc|ph]`
+  = {a, u, v, g: {art: {"00": {b: box, mz: muzzle}}}} in frame fractions. The pose: grip low-right of the spot, the barrel turned to
+  the spot 2.6 m out, 4° cant; pistols closer and lower. The game slides it by (crosshair − spot), so the barrel's line runs through
+  the crosshair (tracers fly from the muzzle), capped `GUN_RIGHT` 0.2 / `GUN_DOWN` 0.16 so it never leaves the screen; a new gun's
+  picture replaces the last one only once it has loaded (no blink). Renders run past the frame (`MR`/`MB` 0.6/0.45 pc, 0.75/0.45
+  phone) so a slide never shows a cut edge. The crosshair can't go above the highest head any enemy shows (`aimTop`: every kind in
+  every lane, 4% margin). The frame = the range's width, bottom-aligned. Rendered on Shoaib's PC (RTX 4060 Ti, OptiX):
+  `Documents\GameLake\armory\pose\` = pose.py + guns2.py + models.py + render2.py, `run7.bat` (background Blender, SAMP 24,
+  ~2 s a gun, all 96 in ~3 min; Pillow from `EXTRA_PATH`), writes cropped WebPs + pose.json; the repo copy is built by
+  `tools/armory/posemeta.py`. Re-render after any change to a gun. Never kill blender.exe by image name: it closes Shoaib's
+  open Blender (and the MCP bridge) too.
 - Reload: per-model mags and reload times (`MAG`, `RELOAD`), the ring round the crosshair (`drawCrossRing`): orange when under a
   quarter, filling while reloading with a gold mark (`GOLD` per model, `GOLD_W` 0.13); R / the phones' Reload button / ammo box click
   / an empty mag starts it, a press in the gold = perfect (mag full at once, ×1.25 damage for that mag), outside = 0.6 s jam. Damage

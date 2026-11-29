@@ -117,7 +117,7 @@ async function loadAll() {
   META = await (await fetch("./meta.json")).json();
   // crew sheets: only the kinds this mission sends; the rest load in the background
   const kinds = new Set(["grunt", ...missionPlan(S.mission).map((p) => p.kind)]);
-  const names = ["range", "layer0", "layer1", "layer2", ...[...kinds].map((k) => "e_" + k), "box_locked", "box_ready", "p/" + (innerWidth >= 700 && innerWidth > innerHeight * 1.1 ? "pc" : "ph") + artOf(S.hand) + "_1" + (innerWidth >= 700 && innerWidth > innerHeight * 1.1 ? "3" : "2"), ...new Set([S.hand, ...S.rack].filter(Boolean).map((t) => "g" + artOf(t)))];
+  const names = ["range", "layer0", "layer1", "layer2", ...[...kinds].map((k) => "e_" + k), "box_locked", "box_ready", "p/" + (innerWidth >= 700 && innerWidth > innerHeight * 1.1 ? "pc" : "ph") + artOf(S.hand) + "_00", ...new Set([S.hand, ...S.rack].filter(Boolean).map((t) => "g" + artOf(t)))];
   let done = 0;
   await Promise.all(names.map((n) => new Promise((res) => {
     const im = img(n);
@@ -653,7 +653,22 @@ cv.addEventListener("wheel", (ev) => { if (menuOn() && !overlay && M.row) { mScr
 function setCross(p) {
   const r = L.range;
   const y = touchAim ? p.y - Math.min(80, r.h * 0.14) : p.y; // a finger never hides what it aims at
-  cross = { x: Math.max(r.x + 4, Math.min(r.x + r.w - 4, p.x)), y: Math.max(r.y + 4, Math.min(r.y + r.h - 4, y)), on: true };
+  cross = { x: Math.max(r.x + 4, Math.min(r.x + r.w - 4, p.x)), y: Math.max(aimTop(), Math.min(r.y + r.h - 4, y)), on: true };
+}
+// the crosshair never goes above the highest head any enemy can show (nothing to hit up there, and a higher aim
+// would lift the gun out of its picture)
+let aimTopAt = null;
+function aimTop() {
+  if (aimTopAt && aimTopAt.L === L) return aimTopAt.y;
+  let y = Infinity;
+  for (const kind of Object.keys(KINDS)) {
+    if (!META.enemies[kind]) continue;
+    for (const ly of LANE_Y) y = Math.min(y, box({ kind, x: 0, y: ly }).top);
+  }
+  const r = L.range;
+  y = Math.max(r.y + 4, (isFinite(y) ? y : r.y) - r.h * 0.04);
+  aimTopAt = { L, y };
+  return y;
 }
 addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
@@ -717,7 +732,6 @@ function update(dt) {
   // the gun follows the crosshair across the range, a few frames behind it, as if held
   const r = L.range, gt = gunTarget();
   gunU += (gt.x - gunU) * Math.min(1, dt * 40); gunV += (gt.y - gunV) * Math.min(1, dt * 40);
-  poseFade = Math.max(0, poseFade - dt / 0.09);
   armK += ((sheet ? 1 : 0) - armK) * Math.min(1, dt * 14);
   if (coinPop) { coinPop.t += dt; if (coinPop.t > 1.6) coinPop = null; }
   if (relFx) { relFx.t += dt; if (relFx.t > 0.9) relFx = null; }
@@ -921,7 +935,8 @@ function gunFrame() {
   const r = L.range, P = META.pose[prof()], F = r.w, Fh = F * P.a;
   return { F, Fh, left: r.x, top: r.y + r.h - Fh };
 }
-let gunU = 0.5, gunV = 0.45, poseKey = null, posePrev = null, poseFade = 0;
+let gunU = 0.5, gunV = 0.45, poseKey = null;
+const GUN_RIGHT = 0.2, GUN_DOWN = 0.16; // frame fractions
 function gunTarget() {
   const r = L.range, f = gunFrame();
   const ax = cross.on ? cross.x : r.x + r.w / 2, ay = cross.on ? cross.y : r.y + r.h * 0.45;
@@ -944,18 +959,18 @@ function gunPose(key) {
   }
   const m = P.g[k.art][k.vi + "" + k.ui];
   const kick = recoil * f.F * 0.006;
-  const ox = f.left + (gunU - P.u[k.ui]) * f.F + kick * 1.4, oy = f.top + (gunV - P.v[k.vi]) * f.Fh + kick;
+  // the picture slides with the crosshair, but never so far right or down that the gun leaves the screen
+  const dx = Math.min(GUN_RIGHT, gunU - P.u[k.ui]), dy = Math.min(GUN_DOWN, gunV - P.v[k.vi]);
+  const ox = f.left + dx * f.F + kick * 1.4, oy = f.top + dy * f.Fh + kick;
   return { k, im: poseImg(k.art, k.vi + "" + k.ui), x: ox + m.b[0] * f.F, y: oy + m.b[1] * f.Fh, w: m.b[2] * f.F, h: m.b[3] * f.Fh, muzzle: { x: ox + m.mz[0] * f.F, y: oy + m.mz[1] * f.Fh } };
 }
 function drawGun() {
-  const g = gunPose(), k = g.k;
-  if (!poseKey || poseKey.art !== k.art || poseKey.p !== k.p) { poseKey = k; posePrev = null; poseFade = 0; }
-  else if (poseKey.vi !== k.vi || poseKey.ui !== k.ui) { if (ready(g.im)) { posePrev = poseKey; poseKey = k; poseFade = 1; } }
-  const cur = poseKey === k ? g : gunPose(poseKey);
-  const a0 = ctx.globalAlpha;
-  if (posePrev && poseFade > 0) { const pg = gunPose(posePrev); if (ready(pg.im)) ctx.drawImage(pg.im, pg.x, pg.y, pg.w, pg.h); ctx.globalAlpha = a0 * (1 - poseFade); }
-  if (ready(cur.im)) ctx.drawImage(cur.im, cur.x, cur.y, cur.w, cur.h);
-  ctx.globalAlpha = a0;
+  // one pose per gun: it keeps its angle and slides with the crosshair (the muzzle stays on the aim point). Until a new
+  // gun's picture is in, the last one that was drawn stays on screen, so nothing blinks.
+  let g = gunPose();
+  if (ready(g.im)) poseKey = g.k;
+  else if (poseKey && poseKey.p === g.k.p) g = gunPose(poseKey);
+  if (ready(g.im)) ctx.drawImage(g.im, g.x, g.y, g.w, g.h);
   if (flashT > 0) {
     const plasma = seriesOf(S.hand) >= 2;
     const R = (14 + MODELS[modelOf(S.hand)].len * 26) * Math.max(0.7, gunFrame().F / 1300);
