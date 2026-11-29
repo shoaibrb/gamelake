@@ -10,7 +10,7 @@ import {
   type CSSProperties,
 } from "react";
 import type { Locale } from "@/lib/i18n";
-import { GameShell, Stat, type EndCard } from "../shared/GameShell";
+import { GameShell, type EndCard } from "../shared/GameShell";
 import { chrome, vsStrings } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
@@ -20,11 +20,9 @@ import { finishVs, readTally, type AnyVsMode, type Tally } from "../shared/vs";
 import { useEmbed } from "../shared/EmbedContext";
 import { EmoteBubble, OnlineBar, OnlineOverlay } from "../shared/Online";
 import { SeatPlates } from "../shared/SeatPlates";
-import { PlateStack } from "../shared/PlateStack";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
-import sh from "../shared/shell.module.css";
 import {
   botMove,
   count,
@@ -39,7 +37,9 @@ import {
   type Level,
   type Side,
 } from "./engine";
-import { rvStrings } from "./strings";
+import { reversiUi, rvStrings } from "./strings";
+import { DiscArt } from "./Disc";
+import { ReversiStart } from "./ReversiStart";
 import s from "./reversi.module.css";
 
 function pick<T>(l: T[]) {
@@ -54,7 +54,11 @@ const BLACK = "#3A4652";
 const WHITE = "#F4F6F7";
 
 /** What the table server sends for a Reversi game (see tables/src/plugins/reversi.ts). */
-type OnlineGame = { board: Board; n: number; last: number | null; flipped: number[]; passed: number | null };
+type OnlineGame = { board: Board; n: number; last: number | null; flipped: number[]; passed: number | null; moves?: string[]; resigned?: number | null };
+/** One position to go back to with Undo. */
+type Snap = { board: Board; turn: Side; last: number | null; log: string[] };
+/** A pass in the move list. */
+const PASS = "--";
 const EMPTY: Board = new Array(64).fill(0);
 
 const name = (i: number) =>
@@ -65,6 +69,7 @@ export function Reversi({ locale }: { locale: Locale }) {
   const v = vsStrings[locale];
   const r = rvStrings[locale];
   const o = onlineStrings[locale];
+  const ui = reversiUi[locale];
   const embedded = !!useEmbed();
   const [mode, setMode] = useState<AnyVsMode>("easy");
   const [board, setBoard] = useState<Board>(start);
@@ -72,6 +77,13 @@ export function Reversi({ locale }: { locale: Locale }) {
   const [busy, setBusy] = useState(false);
   const [over, setOver] = useState(false);
   const [last, setLast] = useState<number | null>(null);
+  /** The moves so far as squares ("d3"), PASS for a pass: the move list. */
+  const [log, setLog] = useState<string[]>([]);
+  /** Positions to go back to: before each of your moves (vs Hops), before every move (2 players). */
+  const [stack, setStack] = useState<Snap[]>([]);
+  const [resignArmed, setResignArmed] = useState(false);
+  /** The side that just had to pass (the card above the buttons), until the next disc goes down. */
+  const [passBy, setPassBy] = useState<Side | null>(null);
   const [wave, setWave] = useState<{ n: number; order: number[] }>({
     n: 0,
     order: [],
@@ -192,6 +204,10 @@ export function Reversi({ locale }: { locale: Locale }) {
       setBusy(false);
       setOver(false);
       setLast(null);
+      setLog([]);
+      setStack([]);
+      setResignArmed(false);
+      setPassBy(null);
       setWave({ n: 0, order: [] });
       setLesson(null);
       setEnd(null);
@@ -211,10 +227,15 @@ export function Reversi({ locale }: { locale: Locale }) {
     };
   };
 
-  const finish = (b: Board) => {
+  /** The game is over: by the count, or because `resigned` gave up (the other side wins). */
+  const finish = (b: Board, resigned: Side | null = null) => {
     setOver(true);
     setBusy(false);
-    const n = count(b);
+    setResignArmed(false);
+    setPassBy(null);
+    const counted = count(b);
+    // a resignation decides it whatever the count: the winner gets the board's discs in the end card all the same
+    const n = resigned === null ? counted : resigned === 1 ? { 1: 0, 2: 1 } : { 1: 1, 2: 0 };
     const result: "won" | "lost" | "draw" =
       n[1] === n[2]
         ? "draw"
@@ -256,16 +277,20 @@ export function Reversi({ locale }: { locale: Locale }) {
           result: result === "draw" ? "draw" : result,
           title,
           body:
-            result === "draw"
-              ? v.drawBody
-              : mode === "2p"
-                ? undefined
-                : result === "won"
-                  ? v.winBody
-                  : v.loseBody,
+            resigned !== null
+              ? mode === "2p"
+                ? `${ui.resigned(resigned === 1 ? r.p1 : r.p2)}.`
+                : `${ui.youResigned}. ${v.loseBody}`
+              : result === "draw"
+                ? v.drawBody
+                : mode === "2p"
+                  ? undefined
+                  : result === "won"
+                    ? v.winBody
+                    : v.loseBody,
           cells: [
-            { label: mode === "2p" ? r.p1 : r.you, value: String(n[1]) },
-            { label: mode === "2p" ? r.p2 : "Hops", value: String(n[2]) },
+            { label: mode === "2p" ? r.p1 : r.you, value: String(counted[1]) },
+            { label: mode === "2p" ? r.p2 : "Hops", value: String(counted[2]) },
             { label: v.wins, value: String(res.tally.w) },
           ],
           xp: res.xp,
@@ -283,6 +308,8 @@ export function Reversi({ locale }: { locale: Locale }) {
     moveNo.current++;
     setBoard(nb);
     setLast(i);
+    setLog((l) => [...l, name(i)]);
+    setPassBy(null);
     setWave({ n: moveNo.current, order: flipped });
     setLesson(null);
     setBusy(true);
@@ -341,6 +368,8 @@ export function Reversi({ locale }: { locale: Locale }) {
       // `next` has no move: it passes and `who` goes again
       sfx.unflag();
       setTurn(who);
+      setLog((l) => [...l, PASS]);
+      setPassBy(next);
       if (mode === "2p") {
         say(
           "think",
@@ -377,8 +406,6 @@ export function Reversi({ locale }: { locale: Locale }) {
   });
   const view = round.view;
   const g = view?.g as OnlineGame | undefined;
-  /** Seat 0 plays black, seat 1 white. */
-  const mySide: Side = view?.you === 1 ? 2 : 1;
   const shown: Board = online ? (g?.board?.length === 64 ? g.board : EMPTY) : board;
   const shownTurn: Side = online ? (view?.turn === 1 ? 2 : 1) : turn;
   const shownOver = online ? view?.status !== "playing" : over;
@@ -432,6 +459,8 @@ export function Reversi({ locale }: { locale: Locale }) {
       return;
     }
     if (!canPlay || !moves.has(i)) return;
+    setStack((st) => [...st, { board, turn, last, log }].slice(-80));
+    setResignArmed(false);
     const flipped = place(i, turn, board);
     if (mode === "2p") return;
     if (isCorner(i)) say("nervous", pick(r.quips.cornerYours));
@@ -479,6 +508,42 @@ export function Reversi({ locale }: { locale: Locale }) {
     });
   };
 
+  const undo = () => {
+    if (!stack.length || over || busy || mode === "hard") return;
+    const prev = stack[stack.length - 1];
+    gen.current++;
+    setStack(stack.slice(0, -1));
+    setBoard(prev.board);
+    setTurn(prev.turn);
+    setLast(prev.last);
+    setLog(prev.log);
+    setPassBy(null);
+    setWave({ n: ++moveNo.current, order: [] });
+    setLesson(null);
+    setResignArmed(false);
+    sfx.unflag();
+    say("idle", mode === "2p" ? (prev.turn === 1 ? v.p1Turn : v.p2Turn) : v.yourTurn);
+  };
+
+  const resign = () => {
+    unlock();
+    if (online) {
+      if (view?.status !== "playing" || !g) return;
+    } else if (over || busy || log.length < 1) return;
+    if (!resignArmed) {
+      setResignArmed(true);
+      later(() => setResignArmed(false), 3000);
+      return;
+    }
+    setResignArmed(false);
+    if (online) {
+      table.send({ t: "act", d: { resign: true } });
+      return;
+    }
+    gen.current++;
+    finish(board, mode === "2p" ? turn : 1);
+  };
+
   const modes: { id: AnyVsMode; label: string }[] = [
     { id: "easy", label: c.easy },
     { id: "medium", label: c.medium },
@@ -487,15 +552,7 @@ export function Reversi({ locale }: { locale: Locale }) {
     ...(onlineMode(table, embedded, "online", o.online) as { id: AnyVsMode; label: string }[]),
   ];
   const n = count(shown);
-  /** Online, the counters say whose discs they are. */
-  const sideLabel = (sd: Side) =>
-    online && view
-      ? sd === mySide
-        ? r.you
-        : round.nameOf(view.you === 0 ? 1 : 0)
-      : sd === 1
-        ? r.black
-        : r.white;
+  const foeName = online && view ? round.nameOf(view.you === 0 ? 1 : 0) : "Hops";
   const turnName = online
     ? view?.status === "playing"
       ? view.turn === view.you
@@ -509,15 +566,130 @@ export function Reversi({ locale }: { locale: Locale }) {
       : turn === 1
         ? v.yourTurn
         : v.hopTurn;
+  const moveList = online ? (g?.moves ?? []) : log;
+  /** The newest real move (a pass is never highlighted). */
+  let nowAt = moveList.length - 1;
+  while (nowAt >= 0 && moveList[nowAt] === PASS) nowAt--;
+  const rows: { n: number; a: string; b?: string; at: number }[] = [];
+  for (let k = 0; k < moveList.length; k += 2) rows.push({ n: k / 2 + 1, a: moveList[k], b: moveList[k + 1], at: k });
+  const mv = (m: string) => (m === PASS ? ui.pass : m);
+  const moveNumber = Math.floor(moveList.length / 2) + 1;
+  const places = shownOver ? 0 : legalMoves(shown, shownTurn).length;
+  const filled = n[1] + n[2];
+  const ended = online ? view?.status === "over" : over;
 
-  /** Online plates: seat 0 plays black (side 1), seat 1 white; each shows its disc and how many it has. */
-  const plateDisc = (seat: number) => <DiscIcon side={seat === 0 ? 1 : 2} />;
-  const plateCount = (seat: number) => <b>{n[seat === 0 ? 1 : 2]}</b>;
+  // the move list follows the newest move (down the column; along the line on phones)
+  const movesBox = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = movesBox.current;
+    if (el) {
+      el.scrollTop = el.scrollHeight;
+      el.scrollLeft = el.scrollWidth;
+    }
+  }, [moveList.length]);
+
+  /** Who just had to pass, in words: the card (computers) and the line (phones). */
+  const passNote: { title: string; sub: string; short: string } | null = (() => {
+    if (online) {
+      if (!g || !view || view.status !== "playing" || g.passed === null) return null;
+      return g.passed === view.you
+        ? { title: ui.youPassTitle, sub: ui.goesAgain(foeName), short: ui.youPassShort }
+        : { title: ui.passTitle(foeName), sub: ui.again, short: ui.passShort(foeName) };
+    }
+    if (over || passBy === null) return null;
+    if (mode === "2p") {
+      const who = passBy === 1 ? r.p1 : r.p2;
+      return { title: ui.passTitle(who), sub: ui.again, short: ui.passShort(who) };
+    }
+    return passBy === 2
+      ? { title: ui.passTitle("Hops"), sub: ui.again, short: ui.passShort("Hops") }
+      : { title: ui.youPassTitle, sub: ui.goesAgain("Hops"), short: ui.youPassShort };
+  })();
+
+  const countOf = (side: Side) => (
+    <span className={s.count} role="img" aria-label={ui.discs(n[side])}>
+      <DiscArt black={side === 1} />
+      <b>{n[side]}</b>
+    </span>
+  );
+  /** A player's strip on the board's edge (vs Hops and on one device; online the table's plates). */
+  const strip = (who: "them" | "me") => {
+    const side: Side = who === "me" ? 1 : 2;
+    const active = !over && !end && turn === side;
+    const label = mode === "2p" ? (side === 1 ? r.black : r.white) : who === "me" ? ui.you : "Hops";
+    const level = mode === "easy" ? c.easy : mode === "medium" ? c.medium : c.hard;
+    const sub = active ? (who === "them" && mode !== "2p" ? ui.thinking : v.yourTurn) : mode !== "2p" && who === "them" ? level : "";
+    return (
+      <div className={`${s.player} ${active ? s.playerOn : ""}`} data-who={who}>
+        <span className={s.avatar} aria-hidden="true">
+          <DiscArt black={side === 1} />
+        </span>
+        <span className={s.pName}>
+          <span className={s.pLine}>
+            <b>{label}</b>
+          </span>
+          {sub && <small className={active ? s.pTurn : s.pSub}>{sub}</small>}
+        </span>
+        {countOf(side)}
+      </div>
+    );
+  };
+  /** Online: seat 0 plays black, seat 1 white. */
+  const seatSide = (seat: number): Side => (seat === 0 ? 1 : 2);
+  const plates =
+    online && view
+      ? (who: "them" | "me") => (
+          <SeatPlates
+            className={s.strip}
+            table={table}
+            locale={locale}
+            colors={[BLACK, WHITE]}
+            who={who}
+            piece={() => null}
+            stat={(seat) => countOf(seatSide(seat))}
+          />
+        )
+      : null;
+
+  const ctl = (label: string, icon: string, onClick: () => void, opts: { disabled?: boolean; on?: boolean; main?: boolean; mid?: boolean } = {}) => (
+    <button
+      type="button"
+      className={`${s.ctl} ${opts.on ? s.ctlOn : ""} ${opts.main ? s.ctlMain : ""} ${opts.mid ? s.ctlMid : ""}`}
+      onClick={onClick}
+      disabled={opts.disabled}
+    >
+      <Ico d={icon} />
+      <span>{label}</span>
+    </button>
+  );
+  const resignCtl = (mid: boolean) =>
+    ctl(resignArmed ? ui.sure : ui.resign, "M5 21V4h11l-2 4 2 4H5", resign, {
+      disabled: online ? !(view?.status === "playing" && g) : over || busy || log.length < 1,
+      on: resignArmed,
+      mid,
+    });
+  /** The buttons at the foot of the column (phones: the row under the board): no dock under the game. */
+  const ctls = online ? (
+    view?.status === "playing" && g ? <div className={s.ctls}>{resignCtl(true)}</div> : null
+  ) : (
+    <div className={s.ctls}>
+      {ctl(v.undo, "M9 14L4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3", undo, { disabled: !stack.length || over || busy || mode === "hard" })}
+      {resignCtl(false)}
+      {ctl(c.newGame, "M3 12a9 9 0 1 0 3-6.7M3 4v5h5", () => reset(mode), { main: over })}
+    </div>
+  );
+  const passIcon = <Ico d="M5 12h14M13 6l6 6-6 6" color="#ffb44a" size={20} />;
 
   return (
     <GameShell
       locale={locale}
-      room={{ id: "reversi", title: gameName("reversi", locale), board: true }}
+      room={{
+        id: "reversi",
+        title: gameName("reversi", locale),
+        board: true,
+        flat: true,
+        startScreen: (api) => <ReversiStart api={api} locale={locale} title={gameName("reversi", locale)} />,
+      }}
       scene="chess"
       modes={modes}
       mode={mode}
@@ -528,39 +700,15 @@ export function Reversi({ locale }: { locale: Locale }) {
         reset(m as AnyVsMode);
       }}
       stats={
-        online ? (
-          <span className="sr-only" aria-live="polite">
-            {shownOver ? "" : turnName}
+        online || mode === "2p" ? null : (
+          <span className={s.tally} aria-label={`${v.wins} ${tally.w}, ${v.losses} ${tally.l}, ${v.draws} ${tally.d}`}>
+            <small>{v.wins}</small>
+            <b>{tally.w}</b>
+            <small>· {v.losses}</small>
+            <b>{tally.l}</b>
+            <small>· {v.draws}</small>
+            <b>{tally.d}</b>
           </span>
-        ) : (
-        <>
-          <span className="sr-only" aria-live="polite">
-            {shownOver ? "" : turnName}
-          </span>
-          <Stat label={sideLabel(1)}>
-            <span
-              className={`${s.chip} ${!shownOver && shownTurn === 1 ? s.chipOn : ""}`}
-            >
-              <DiscIcon side={1} />
-              <b>{n[1]}</b>
-            </span>
-          </Stat>
-          <Stat label={sideLabel(2)}>
-            <span
-              className={`${s.chip} ${!shownOver && shownTurn === 2 ? s.chipOn : ""}`}
-            >
-              <DiscIcon side={2} />
-              <b>{n[2]}</b>
-            </span>
-          </Stat>
-          <span className={s.tally}>
-            <Stat label={`${v.wins} / ${v.losses} / ${v.draws}`}>
-              <span className={sh.score3}>
-                <b>{tally.w}</b>–<b>{tally.l}</b>–<b>{tally.d}</b>
-              </span>
-            </Stat>
-          </span>
-        </>
         )
       }
       mood={mood}
@@ -573,69 +721,119 @@ export function Reversi({ locale }: { locale: Locale }) {
       lesson={online ? null : (lesson?.text ?? null)}
       teach={!online ? { onClick: useTeach, disabled: !canPlay } : null}
       overlay={online && !end ? <OnlineOverlay table={table} locale={locale} game="reversi" /> : undefined}
-      below={
-        online ? (
-          <OnlineBar table={table} locale={locale} colors={[BLACK, WHITE]} plates />
-        ) : (
-        <div className={sh.controls}>
-                    <button data-newgame type="button" className={sh.btn} onClick={() => reset(mode)}>
-            {c.newGame}
-          </button>
-        </div>
-        )
-      }
+      below={online ? <OnlineBar table={table} locale={locale} colors={[BLACK, WHITE]} plates /> : null}
     >
       <DiscDefs />
-      <PlateStack on={online && table.phase === "live"} top={<SeatPlates className={s.plates} table={table} locale={locale} colors={[BLACK, WHITE]} who="them" piece={plateDisc} stat={plateCount} />} bottom={<SeatPlates className={s.plates} table={table} locale={locale} colors={[BLACK, WHITE]} who="me" piece={plateDisc} stat={plateCount} />}>
-      <div className={`${s.wrap} ${online && table.phase === "live" ? s.withPlates : ""}`}>
-        <div
-          ref={boardRef}
-          className={s.board}
-          role="grid"
-          aria-label={gameName("reversi", locale)}
-        >
-          {shown.map((d, i) => {
-            const legal = moves.has(i);
-            const k = shownWave.order.indexOf(i);
-            return (
-              <button
-                key={i}
-                type="button"
-                role="gridcell"
-                aria-label={`${name(i)}${d ? ` ${d === 1 ? r.black : r.white}` : ""}`}
-                aria-disabled={!legal}
-                className={`${s.tile} ${legal ? s.legal : ""} ${shownLast === i ? s.last : ""} ${!online && lesson?.move === i ? s.teachGo : ""} ${!online && lesson?.avoid === i ? s.teachAvoid : ""}`}
-                onClick={() => tap(i)}
-              >
-                {d !== 0 && (
-                  <Disc
-                    key={
-                      k >= 0
-                        ? `f${shownWave.n}`
-                        : shownLast === i
-                          ? `p${shownWave.n}`
-                          : "s"
-                    }
-                    side={d}
-                    flip={k >= 0}
-                    placed={shownLast === i}
-                    delay={FLIP0 + k * STEP}
-                  />
-                )}
-                {legal && (
-                  <span
-                    className={`${s.dot} ${shownTurn === 1 ? s.dotBlack : s.dotWhite}`}
-                  />
-                )}
-              </button>
-            );
-          })}
+      <span className="sr-only" aria-live="polite">
+        {shownOver ? "" : turnName}
+      </span>
+      <div className={s.layout}>
+        <div className={s.game}>
+          <div className={s.col}>
+            {plates ? plates("them") : strip("them")}
+            <div className={s.boardWrap}>
+              <div ref={boardRef} className={s.board} role="grid" aria-label={gameName("reversi", locale)}>
+                {shown.map((d, i) => {
+                  const legal = moves.has(i);
+                  const k = shownWave.order.indexOf(i);
+                  return (
+                    <button
+                      key={i}
+                      type="button"
+                      role="gridcell"
+                      aria-label={`${name(i)}${d ? ` ${d === 1 ? r.black : r.white}` : ""}`}
+                      aria-disabled={!legal}
+                      className={`${s.tile} ${legal ? s.legal : ""} ${shownLast === i ? s.last : ""} ${!online && lesson?.move === i ? s.teachGo : ""} ${!online && lesson?.avoid === i ? s.teachAvoid : ""}`}
+                      onClick={() => tap(i)}
+                    >
+                      {i % 8 === 0 && (
+                        <span className={s.rank} aria-hidden="true">
+                          {8 - Math.floor(i / 8)}
+                        </span>
+                      )}
+                      {i >= 56 && (
+                        <span className={s.file} aria-hidden="true">
+                          {String.fromCharCode(97 + (i % 8))}
+                        </span>
+                      )}
+                      {d !== 0 && (
+                        <Disc
+                          key={k >= 0 ? `f${shownWave.n}` : shownLast === i ? `p${shownWave.n}` : "s"}
+                          side={d}
+                          flip={k >= 0}
+                          placed={shownLast === i}
+                          delay={FLIP0 + k * STEP}
+                        />
+                      )}
+                      {legal && <span className={`${s.dot} ${shownTurn === 1 ? s.dotBlack : s.dotWhite}`} />}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+            {plates ? plates("me") : strip("me")}
+          </div>
+          <aside className={s.side} aria-label={ui.moves}>
+            <div className={s.sideHead}>
+              <small className={s.headFull}>{ui.moveLine(moveNumber, places)}</small>
+              <small className={s.headShort}>{ui.moveNo(moveNumber)}</small>
+              <b>{ended ? (end?.title ?? "") : turnName || "—"}</b>
+            </div>
+            <div className={s.score}>
+              <div className={s.scoreLine}>
+                <span>
+                  {r.black} {n[1]}
+                </span>
+                <span>{ui.left(64 - filled)}</span>
+                <span>
+                  {r.white} {n[2]}
+                </span>
+              </div>
+              <div className={s.scoreBar} aria-hidden="true">
+                <i style={{ width: `${filled ? (100 * n[1]) / filled : 50}%` }} />
+                <b />
+              </div>
+            </div>
+            <div ref={movesBox} className={s.moves}>
+              {rows.map((row) => (
+                <span key={row.n} className={s.mv}>
+                  <i>{row.n}.</i>
+                  <span className={`${s.mvBtn} ${row.at === nowAt ? s.mvNow : ""}`}>{mv(row.a)}</span>
+                  {row.b !== undefined && <span className={`${s.mvBtn} ${row.at + 1 === nowAt ? s.mvNow : ""}`}>{mv(row.b)}</span>}
+                </span>
+              ))}
+            </div>
+            {passNote && (
+              <div className={s.passCard} role="status">
+                {passIcon}
+                <span>
+                  <b>{passNote.title}</b>
+                  <small>{passNote.sub}</small>
+                </span>
+              </div>
+            )}
+            {passNote && (
+              <div className={s.passLine} role="status">
+                {passIcon}
+                <b>{passNote.short}</b>
+                <small>· {passNote.sub}</small>
+              </div>
+            )}
+            {ctls}
+          </aside>
         </div>
       </div>
-      </PlateStack>
       {online && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
       <Particles ref={particles} />
     </GameShell>
+  );
+}
+
+function Ico({ d, color = "currentColor", size = 18 }: { d: string; color?: string; size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={d} />
+    </svg>
   );
 }
 
@@ -666,14 +864,6 @@ function Disc({
         </svg>
       </span>
     </span>
-  );
-}
-
-function DiscIcon({ side }: { side: Side }) {
-  return (
-    <svg className={s.icon} viewBox="0 0 100 100" aria-hidden="true">
-      <use href={side === 1 ? "#rv-black" : "#rv-white"} />
-    </svg>
   );
 }
 

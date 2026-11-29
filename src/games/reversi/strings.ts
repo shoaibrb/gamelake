@@ -567,3 +567,133 @@ export const rvStrings: Record<Locale, ReversiStrings> = {
     },
   },
 };
+
+/** Words for the standalone layout (Shoaib approved the canvas "Reversi: start, game, online and chat", 30 Nov 2026). */
+export type ReversiUi = {
+  you: string;
+  playBlack: string;
+  vsHops: string;
+  getCode: string;
+  twoHere: string;
+  moves: string;
+  /** The move number alone (the phone's line of moves). */
+  moveNo: (n: number) => string;
+  /** The column's heading: move number and how many places the side to move can play. */
+  moveLine: (n: number, places: number) => string;
+  /** Under the count bar: squares still empty. */
+  left: (n: number) => string;
+  discs: (n: number) => string;
+  pass: string;
+  resign: string;
+  sure: string;
+  youResigned: string;
+  resigned: (name: string) => string;
+  thinking: string;
+  /** The pass card: someone else had no move. */
+  passTitle: (name: string) => string;
+  passShort: (name: string) => string;
+  again: string;
+  /** The pass card when you had no move. */
+  youPassTitle: string;
+  youPassShort: string;
+  goesAgain: (name: string) => string;
+};
+
+export const reversiUi: Record<Locale, ReversiUi> = {
+  en: {
+    you: "You", playBlack: "You play black", vsHops: "vs Hops", getCode: "Get a code", twoHere: "2 players on this device", moves: "Moves",
+    moveNo: (n) => `Move ${n}`, moveLine: (n, p) => `Move ${n} · ${p === 1 ? "1 place" : `${p} places`} to play`,
+    left: (n) => `${n} squares left`, discs: (n) => `${n} discs`, pass: "pass",
+    resign: "Resign", sure: "Sure? Tap again", youResigned: "You resigned", resigned: (n) => `${n} resigned`, thinking: "Thinking…",
+    passTitle: (n) => `${n} has no move and passes`, passShort: (n) => `${n} passes`, again: "Your turn again.",
+    youPassTitle: "You have no move and pass", youPassShort: "You pass", goesAgain: (n) => `${n} goes again.`,
+  },
+  es: {
+    you: "Tú", playBlack: "Juegas con negras", vsHops: "contra Hops", getCode: "Obtener un código", twoHere: "2 jugadores en este dispositivo", moves: "Jugadas",
+    moveNo: (n) => `Jugada ${n}`, moveLine: (n, p) => `Jugada ${n} · ${p === 1 ? "1 casilla" : `${p} casillas`} para jugar`,
+    left: (n) => `Quedan ${n} casillas`, discs: (n) => `${n} fichas`, pass: "pasa",
+    resign: "Rendirse", sure: "¿Seguro? Toca otra vez", youResigned: "Te rendiste", resigned: (n) => `Rendición: ${n}`, thinking: "Pensando…",
+    passTitle: (n) => `${n} no puede jugar y pasa`, passShort: (n) => `${n} pasa`, again: "Te toca otra vez.",
+    youPassTitle: "No puedes jugar y pasas", youPassShort: "Pasas", goesAgain: (n) => `${n} vuelve a jugar.`,
+  },
+  pt: {
+    you: "Você", playBlack: "Você joga de pretas", vsHops: "contra o Hops", getCode: "Pegar um código", twoHere: "2 jogadores neste aparelho", moves: "Lances",
+    moveNo: (n) => `Lance ${n}`, moveLine: (n, p) => `Lance ${n} · ${p === 1 ? "1 casa" : `${p} casas`} para jogar`,
+    left: (n) => `Faltam ${n} casas`, discs: (n) => `${n} peças`, pass: "passa",
+    resign: "Desistir", sure: "Certeza? Toque de novo", youResigned: "Você desistiu", resigned: (n) => `Desistência: ${n}`, thinking: "Pensando…",
+    passTitle: (n) => `${n} não tem jogada e passa`, passShort: (n) => `${n} passa`, again: "Sua vez de novo.",
+    youPassTitle: "Você não tem jogada e passa", youPassShort: "Você passa", goesAgain: (n) => `${n} joga de novo.`,
+  },
+  tr: {
+    you: "Sen", playBlack: "Siyahla oynuyorsun", vsHops: "Hops'a karşı", getCode: "Kod al", twoHere: "Bu cihazda 2 oyuncu", moves: "Hamleler",
+    moveNo: (n) => `Hamle ${n}`, moveLine: (n, p) => `Hamle ${n} · oynanabilecek ${p} kare`,
+    left: (n) => `${n} boş kare`, discs: (n) => `${n} taş`, pass: "pas",
+    resign: "Pes et", sure: "Emin misin? Tekrar dokun", youResigned: "Pes ettin", resigned: (n) => `${n} pes etti`, thinking: "Düşünüyor…",
+    passTitle: (n) => `${n} oynayamıyor, pas geçiyor`, passShort: (n) => `${n} pas geçti`, again: "Yine sıra sende.",
+    youPassTitle: "Hamlen yok, pas geçiyorsun", youPassShort: "Pas geçtin", goesAgain: (n) => `${n} yine oynuyor.`,
+  },
+  fr: {
+    you: "Vous", playBlack: "Vous jouez les noirs", vsHops: "contre Hops", getCode: "Obtenir un code", twoHere: "2 joueurs sur cet appareil", moves: "Coups",
+    moveNo: (n) => `Coup ${n}`, moveLine: (n, p) => `Coup ${n} · ${p === 1 ? "1 case jouable" : `${p} cases jouables`}`,
+    left: (n) => `${n} cases libres`, discs: (n) => `${n} pions`, pass: "passe",
+    resign: "Abandonner", sure: "Sûr ? Touchez encore", youResigned: "Vous avez abandonné", resigned: (n) => `Abandon : ${n}`, thinking: "Réfléchit…",
+    passTitle: (n) => `${n} ne peut pas jouer et passe`, passShort: (n) => `${n} passe`, again: "À vous de rejouer.",
+    youPassTitle: "Vous ne pouvez pas jouer et passez", youPassShort: "Vous passez", goesAgain: (n) => `${n} rejoue.`,
+  },
+  de: {
+    you: "Du", playBlack: "Du spielst Schwarz", vsHops: "gegen Hops", getCode: "Code holen", twoHere: "2 Spieler an diesem Gerät", moves: "Züge",
+    moveNo: (n) => `Zug ${n}`, moveLine: (n, p) => `Zug ${n} · ${p === 1 ? "1 Feld" : `${p} Felder`} spielbar`,
+    left: (n) => `${n} Felder frei`, discs: (n) => `${n} Steine`, pass: "passt",
+    resign: "Aufgeben", sure: "Sicher? Nochmal tippen", youResigned: "Du hast aufgegeben", resigned: (n) => `${n} hat aufgegeben`, thinking: "Denkt nach…",
+    passTitle: (n) => `${n} kann nicht ziehen und passt`, passShort: (n) => `${n} passt`, again: "Du bist wieder dran.",
+    youPassTitle: "Du kannst nicht ziehen und passt", youPassShort: "Du passt", goesAgain: (n) => `${n} ist wieder dran.`,
+  },
+  it: {
+    you: "Tu", playBlack: "Giochi con il nero", vsHops: "contro Hops", getCode: "Ottieni un codice", twoHere: "2 giocatori su questo dispositivo", moves: "Mosse",
+    moveNo: (n) => `Mossa ${n}`, moveLine: (n, p) => `Mossa ${n} · ${p === 1 ? "1 casella giocabile" : `${p} caselle giocabili`}`,
+    left: (n) => `${n} caselle libere`, discs: (n) => `${n} pedine`, pass: "passa",
+    resign: "Abbandona", sure: "Sicuro? Tocca di nuovo", youResigned: "Hai abbandonato", resigned: (n) => `${n} ha abbandonato`, thinking: "Sta pensando…",
+    passTitle: (n) => `${n} non può muovere e passa`, passShort: (n) => `${n} passa`, again: "Tocca di nuovo a te.",
+    youPassTitle: "Non puoi muovere e passi", youPassShort: "Passi", goesAgain: (n) => `${n} gioca di nuovo.`,
+  },
+  pl: {
+    you: "Ty", playBlack: "Grasz czarnymi", vsHops: "z Hopsem", getCode: "Pobierz kod", twoHere: "2 graczy na tym urządzeniu", moves: "Ruchy",
+    moveNo: (n) => `Ruch ${n}`, moveLine: (n, p) => `Ruch ${n} · pola do zagrania: ${p}`,
+    left: (n) => `Wolne pola: ${n}`, discs: (n) => `Pionki: ${n}`, pass: "pas",
+    resign: "Poddaj się", sure: "Na pewno? Dotknij jeszcze raz", youResigned: "Poddajesz się", resigned: (n) => `${n} poddaje się`, thinking: "Myśli…",
+    passTitle: (n) => `${n} nie ma ruchu i pasuje`, passShort: (n) => `${n} pasuje`, again: "Znowu twój ruch.",
+    youPassTitle: "Nie masz ruchu i pasujesz", youPassShort: "Pasujesz", goesAgain: (n) => `${n} gra znowu.`,
+  },
+  nl: {
+    you: "Jij", playBlack: "Jij speelt met zwart", vsHops: "tegen Hops", getCode: "Code krijgen", twoHere: "2 spelers op dit apparaat", moves: "Zetten",
+    moveNo: (n) => `Zet ${n}`, moveLine: (n, p) => `Zet ${n} · ${p === 1 ? "1 vakje" : `${p} vakjes`} om te spelen`,
+    left: (n) => `Nog ${n} vakjes`, discs: (n) => `${n} schijven`, pass: "past",
+    resign: "Opgeven", sure: "Zeker? Tik nog eens", youResigned: "Je hebt opgegeven", resigned: (n) => `${n} heeft opgegeven`, thinking: "Denkt na…",
+    passTitle: (n) => `${n} kan niet zetten en past`, passShort: (n) => `${n} past`, again: "Jij bent weer aan de beurt.",
+    youPassTitle: "Je kunt niet zetten en past", youPassShort: "Je past", goesAgain: (n) => `${n} is weer aan de beurt.`,
+  },
+  sv: {
+    you: "Du", playBlack: "Du spelar svart", vsHops: "mot Hops", getCode: "Hämta en kod", twoHere: "2 spelare på den här enheten", moves: "Drag",
+    moveNo: (n) => `Drag ${n}`, moveLine: (n, p) => `Drag ${n} · ${p === 1 ? "1 ruta" : `${p} rutor`} att spela`,
+    left: (n) => `${n} rutor kvar`, discs: (n) => `${n} brickor`, pass: "pass",
+    resign: "Ge upp", sure: "Säker? Tryck igen", youResigned: "Du gav upp", resigned: (n) => `${n} gav upp`, thinking: "Tänker…",
+    passTitle: (n) => `${n} kan inte lägga och passar`, passShort: (n) => `${n} passar`, again: "Din tur igen.",
+    youPassTitle: "Du kan inte lägga och passar", youPassShort: "Du passar", goesAgain: (n) => `${n} lägger igen.`,
+  },
+  ja: {
+    you: "あなた", playBlack: "あなたは黒", vsHops: "Hopsと対戦", getCode: "コードを受け取る", twoHere: "この端末で2人で遊ぶ", moves: "棋譜",
+    moveNo: (n) => `${n}手目`, moveLine: (n, p) => `${n}手目 · 打てる場所 ${p}`,
+    left: (n) => `空き ${n}マス`, discs: (n) => `${n}枚`, pass: "パス",
+    resign: "投了", sure: "本当に？もう一度タップ", youResigned: "あなたが投了しました", resigned: (n) => `${n}が投了しました`, thinking: "考え中…",
+    passTitle: (n) => `${n}は打てないのでパスします`, passShort: (n) => `${n}はパス`, again: "もう一度あなたの番です。",
+    youPassTitle: "打てる場所がないのでパスします", youPassShort: "あなたはパス", goesAgain: (n) => `もう一度${n}の番です。`,
+  },
+  ko: {
+    you: "나", playBlack: "나는 흑", vsHops: "Hops와 대결", getCode: "코드 받기", twoHere: "이 기기에서 2명이 하기", moves: "기보",
+    moveNo: (n) => `${n}수`, moveLine: (n, p) => `${n}수 · 둘 수 있는 곳 ${p}`,
+    left: (n) => `빈칸 ${n}`, discs: (n) => `돌 ${n}개`, pass: "패스",
+    resign: "기권", sure: "정말요? 한 번 더 누르세요", youResigned: "기권했어요", resigned: (n) => `${n}님이 기권했어요`, thinking: "생각 중…",
+    passTitle: (n) => `${n}님은 둘 곳이 없어 패스해요`, passShort: (n) => `${n}님 패스`, again: "다시 내 차례예요.",
+    youPassTitle: "둘 곳이 없어 패스해요", youPassShort: "나는 패스", goesAgain: (n) => `다시 ${n}님 차례예요.`,
+  },
+};

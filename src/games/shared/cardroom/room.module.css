@@ -807,61 +807,61 @@
 /* Dominoes and Chess (approved mockups, 30 Nov 2026): on phones the bar stays ONE row, offline and online:
    name and mode left, then the score and the round buttons */
 @media (max-width: 640px) {
-  .room:is([data-room="dominoes"], [data-room="chess"], [data-room="checkers"]) > .bar,
-  .room:is([data-room="dominoes"], [data-room="chess"], [data-room="checkers"]) > .bar:has(.online > *) {
+  .room:is([data-room="dominoes"], [data-room="chess"], [data-room="checkers"], [data-room="reversi"]) > .bar,
+  .room:is([data-room="dominoes"], [data-room="chess"], [data-room="checkers"], [data-room="reversi"]) > .bar:has(.online > *) {
     grid-template-columns: minmax(0, 1fr) auto auto;
     grid-template-areas: "brand stats tools";
     gap: 6px;
     padding: 8px;
   }
-  .room:is([data-room="dominoes"], [data-room="chess"], [data-room="checkers"]) > .bar .acts {
+  .room:is([data-room="dominoes"], [data-room="chess"], [data-room="checkers"], [data-room="reversi"]) > .bar .acts {
     display: none;
   }
-  .room:is([data-room="dominoes"], [data-room="chess"], [data-room="checkers"]) > .bar .brand,
-  .room:is([data-room="dominoes"], [data-room="chess"], [data-room="checkers"]) > .bar .tools {
+  .room:is([data-room="dominoes"], [data-room="chess"], [data-room="checkers"], [data-room="reversi"]) > .bar .brand,
+  .room:is([data-room="dominoes"], [data-room="chess"], [data-room="checkers"], [data-room="reversi"]) > .bar .tools {
     gap: 5px;
   }
-  .room:is([data-room="dominoes"], [data-room="chess"], [data-room="checkers"]) > .bar .tool,
-  .room:is([data-room="dominoes"], [data-room="chess"], [data-room="checkers"]) > .bar .online :global([class*="barTool"]) {
+  .room:is([data-room="dominoes"], [data-room="chess"], [data-room="checkers"], [data-room="reversi"]) > .bar .tool,
+  .room:is([data-room="dominoes"], [data-room="chess"], [data-room="checkers"], [data-room="reversi"]) > .bar .online :global([class*="barTool"]) {
     width: 40px;
     min-width: 40px;
     height: 40px;
   }
-  .room:is([data-room="dominoes"], [data-room="chess"], [data-room="checkers"]) > .bar .title {
+  .room:is([data-room="dominoes"], [data-room="chess"], [data-room="checkers"], [data-room="reversi"]) > .bar .title {
     font-size: 18px;
   }
   /* online on a phone (the mockup): no Hops (he can't help in a match) and no score pill (the score is in the
      line under the name), so the name keeps its room beside the round buttons */
-  .room:is([data-room="dominoes"], [data-room="chess"], [data-room="checkers"]) > .bar:has(.online > *) .hop,
-  .room:is([data-room="dominoes"], [data-room="chess"], [data-room="checkers"]) > .bar:has(.online > *) :global([data-bar-score]) {
+  .room:is([data-room="dominoes"], [data-room="chess"], [data-room="checkers"], [data-room="reversi"]) > .bar:has(.online > *) .hop,
+  .room:is([data-room="dominoes"], [data-room="chess"], [data-room="checkers"], [data-room="reversi"]) > .bar:has(.online > *) :global([data-bar-score]) {
     display: none;
   }
   /* the score keeps its pill, tight */
-  .room:is([data-room="dominoes"], [data-room="chess"], [data-room="checkers"]) > .bar .stats > :global(span) {
+  .room:is([data-room="dominoes"], [data-room="chess"], [data-room="checkers"], [data-room="reversi"]) > .bar .stats > :global(span) {
     padding: 0 9px;
     border-radius: 999px;
     background: rgba(0, 0, 0, 0.18);
   }
-  .room:is([data-room="dominoes"], [data-room="chess"], [data-room="checkers"]) > .bar .stats :global(span > span) {
+  .room:is([data-room="dominoes"], [data-room="chess"], [data-room="checkers"], [data-room="reversi"]) > .bar .stats :global(span > span) {
     gap: 5px;
   }
 }
 
 /* Dominoes: the frame clips its strips cleanly to its rounded corners (overflow alone left a hairline of the
    strips' colour round the curve) */
-.room:is([data-room="dominoes"], [data-room="chess"], [data-room="checkers"]) {
+.room:is([data-room="dominoes"], [data-room="chess"], [data-room="checkers"], [data-room="reversi"]) {
   clip-path: inset(0 round var(--scene-radius, 18px));
 }
 
 /* Dominoes' bar buttons as in the approved mockup: a faint white outline on a light dark wash (not the accent
    outline other rooms use); full screen stays solid coral, an active button (chat open) stays coral */
-.room:is([data-room="dominoes"], [data-room="chess"], [data-room="checkers"]) > .bar .tool:not(.fullBtn),
-.room:is([data-room="dominoes"], [data-room="chess"], [data-room="checkers"]) > .bar .online :global([class*="barTool"]:not([data-on])) {
+.room:is([data-room="dominoes"], [data-room="chess"], [data-room="checkers"], [data-room="reversi"]) > .bar .tool:not(.fullBtn),
+.room:is([data-room="dominoes"], [data-room="chess"], [data-room="checkers"], [data-room="reversi"]) > .bar .online :global([class*="barTool"]:not([data-on])) {
   border: 1px solid rgba(255, 255, 255, 0.14);
   background: rgba(0, 0, 0, 0.12);
 }
-.room:is([data-room="dominoes"], [data-room="chess"], [data-room="checkers"]) > .bar .stats > :global(span),
-.room:is([data-room="dominoes"], [data-room="chess"], [data-room="checkers"]) > .bar .online :global([data-bar-score]) {
+.room:is([data-room="dominoes"], [data-room="chess"], [data-room="checkers"], [data-room="reversi"]) > .bar .stats > :global(span),
+.room:is([data-room="dominoes"], [data-room="chess"], [data-room="checkers"], [data-room="reversi"]) > .bar .online :global([data-bar-score]) {
   border: 0;
   border-radius: 999px;
   background: rgba(0, 0, 0, 0.18);
@@ -869,7 +869,7 @@
 
 /* Chess on a phone (its approved mockup): no score pill in the bar, the name keeps the room */
 @media (max-width: 640px) {
-  .room:is([data-room="chess"], [data-room="checkers"]) > .bar .stats {
+  .room:is([data-room="chess"], [data-room="checkers"], [data-room="reversi"]) > .bar .stats {
     display: none;
   }
 }
@@ -877,19 +877,19 @@
 /* Chess with the chat open (page view): the felt hugs the board, so the chat takes the rest of the frame (no empty felt between
    them); the board's side is chess.module.css's: the frame's height less the two 52 px strips */
 @media (min-width: 641px) {
-  :global(html:not(.gl-full)) .room:is([data-room="chess"], [data-room="checkers"]) .rail[data-flat]:has(> .chatSlot:not(:empty)) {
+  :global(html:not(.gl-full)) .room:is([data-room="chess"], [data-room="checkers"], [data-room="reversi"]) .rail[data-flat]:has(> .chatSlot:not(:empty)) {
     --chat-bs: calc(clamp(480px, calc(100dvh - 306px), 680px) - 104px);
   }
-  :global(html:not(.gl-full)) .room:is([data-room="chess"], [data-room="checkers"]) .rail[data-flat]:has(> .chatSlot:not(:empty)) > .felt {
+  :global(html:not(.gl-full)) .room:is([data-room="chess"], [data-room="checkers"], [data-room="reversi"]) .rail[data-flat]:has(> .chatSlot:not(:empty)) > .felt {
     flex: 0 1 var(--chat-bs);
   }
-  :global(html:not(.gl-full)) .room:is([data-room="chess"], [data-room="checkers"]) .rail[data-flat] > .chatSlot:not(:empty) {
+  :global(html:not(.gl-full)) .room:is([data-room="chess"], [data-room="checkers"], [data-room="reversi"]) .rail[data-flat] > .chatSlot:not(:empty) {
     flex: 1 1 280px;
     width: auto;
   }
 }
 @media (min-width: 1100px) {
-  :global(html:not(.gl-full)) .room:is([data-room="chess"], [data-room="checkers"]) .rail[data-flat]:has(> .chatSlot:not(:empty)) {
+  :global(html:not(.gl-full)) .room:is([data-room="chess"], [data-room="checkers"], [data-room="reversi"]) .rail[data-flat]:has(> .chatSlot:not(:empty)) {
     --t: calc((clamp(320px, 27vw, 408px) - 24px) / 3);
     --chat-bs: calc(max(250px, 2 * var(--t) + 12px) + 3 * var(--t) + 38px - 65px - 104px);
   }

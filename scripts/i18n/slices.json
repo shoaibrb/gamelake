@@ -331,7 +331,8 @@
    "reactionStrings"
   ],
   "src/games/reversi/strings.ts": [
-   "rvStrings"
+   "rvStrings",
+   "reversiUi"
   ],
   "src/games/rivercrossing/strings.ts": [
    "rcStrings"

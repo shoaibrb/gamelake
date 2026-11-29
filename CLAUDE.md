@@ -521,6 +521,13 @@ Each has its own track (`rooms.ts` tunes, names in `ROOM_STRINGS.tracks`, RMS ~0
   Undo / Resign / New game (online: Resign alone in the middle cell; the plugin takes `act {resign: true}`). No draw offers (Shoaib).
   Your checkers are BLACK (were teal) and Hops' ivory: strings in 12 languages, page guides, the three articles × 9 languages and the
   `checkers` diagram (red/cream board, mahogany rim with a gold line) say black. Disc art in `Disc.tsx`. Upright only; corners square on phones.
+- Reversi (30 Nov 2026, Shoaib approved the canvas "Reversi: start, game, online and chat",
+  https://claude.ai/artifact/6EfHKcmyjkr85KTVYVHAPA; built like Checkers): room `flat`, own start screen `ReversiStart.tsx`, strips on
+  the board's edges with each side's disc count (`DiscArt` in Disc.tsx; online the plates' stat, no piece), a column with the count
+  bar, the move list (squares a1–h8 as the game names them, "--" = a pass, small letters/numbers on the board; online the table keeps
+  it, `log` in the plugin), the pass card ("Hops has no move and passes", `passBy`; phones a line) and Undo / Resign / New game
+  (online: Resign alone in the middle cell; the plugin takes `act {resign: true}`). Undo vs Hops goes back to before your last move,
+  never on Hard. A placed disc's pop has no opacity (an opacity animation flattened the 3D and a new white disc showed black).
 - 4 in a Row: a moulded blue board: the discs sit BEHIND `.face` (holes cut with a CSS mask: hole pattern on the content box + the
   margin ring, `mask-composite: add, exclude`), each hole's bevel is `.hole::before`; flat ridged discs, red = you, yellow = Hops
   (`.lime`/`.orange` class names kept; the ridges are on `.disc`/`.ghost` only because the bar's turn dot reuses the colours). Guides,

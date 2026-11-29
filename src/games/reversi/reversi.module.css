@@ -1,24 +1,178 @@
-/* Green felt with dark grid lines; glossy black and white discs (as on the cover). */
-.wrap {
+/* Reversi's standalone layout (Shoaib approved the canvas "Reversi: start, game, online and chat", 30 Nov 2026), built like Chess'
+   and Checkers': ONE piece from the bar down, nothing boxed inside the frame. Computers: the players' strips (with their disc counts)
+   on the board's top and bottom edges and a full-height column on the right with the count bar, the moves, the pass card and the
+   buttons. Phones: strip, board, strip, a line of moves (or the pass) and a row of buttons, edge to edge. The board keeps its
+   green felt, dark grid lines and glossy black and white discs. */
+.layout {
+  /* the board's side: the frame's height less the two 52 px strips, or the width less the column (the room's table is the container) */
+  --gh: clamp(480px, calc(100dvh - 306px), 680px);
+  --side-min: 300px;
+  --bs: min(calc(var(--gh) - 104px), calc(100cqw - var(--side-min)));
+  --plate-r: 0px;
   position: relative;
   z-index: 1;
-  width: min(100%, 760px, max(320px, calc(100dvh - 300px)));
-  margin: 4px auto;
+  width: 100%;
+  color: var(--cream);
+}
+.game {
+  display: flex;
+  height: var(--gh);
+}
+.col {
+  flex: none;
+  width: var(--bs);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 0;
+}
+/* Computers with the cover column beside the game: the frame (bar 65 px + this) ends exactly where the column's five rows of covers
+   end, as Dominoes does (the ad spot: 2 rows, at least 250 px; then 3 rows; 12 px gaps, 14 px between; the column is
+   clamp(320px, 27vw, 408px) wide, gamePage.module.css), so its top AND bottom line up with the side covers */
+@media (min-width: 1100px) {
+  .layout {
+    --t: calc((clamp(320px, 27vw, 408px) - 24px) / 3);
+    --gh: calc(max(250px, 2 * var(--t) + 12px) + 3 * var(--t) + 38px - 65px);
+  }
+}
+/* full screen: the room the frame has */
+:global(html.gl-full) [data-room-table] .layout {
+  --gh: var(--room-h, 100dvh);
+}
+/* the chat open beside the table (online, page view) takes the moves column's place, as in the mockup; in full screen there is
+   room for both */
+:global(html:not(.gl-full) [data-flat]:has(> [data-room-chat]:not(:empty))) .layout {
+  --side-min: 0px;
+}
+:global(html:not(.gl-full) [data-flat]:has(> [data-room-chat]:not(:empty))) .side {
+  display: none;
+}
+
+/* ---- the players' strips, on the board's edges ---- */
+.player,
+.strip {
+  flex: none;
+  min-width: 0;
+}
+.player {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 52px;
+  padding: 0 14px 0 10px;
+  background: linear-gradient(180deg, var(--card-a), var(--card-b));
+}
+.strip {
+  border: 0;
+  border-radius: 0;
+}
+.player[data-who="them"].playerOn {
+  box-shadow: inset 0 -3px 0 var(--brass);
+}
+.player[data-who="me"].playerOn {
+  box-shadow: inset 0 3px 0 var(--brass);
+}
+.avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.25);
+}
+.avatarW {
+  background: #efe4cc;
+}
+.avatarB {
+  background: #3a2a1e;
+}
+.playerOn .avatar {
+  box-shadow: 0 0 0 2px var(--brass);
+}
+.pName {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1px;
+  line-height: 1.2;
+}
+.pLine {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+  white-space: nowrap;
+}
+.pLine b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font: 700 15px/1.2 var(--font-sans);
+}
+.pSub {
+  color: var(--cream-muted);
+  font: 600 12px var(--font-sans);
+}
+.pTurn {
+  color: var(--brass);
+  font: 800 11px var(--font-sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+
+/* ---- the board: no rim of its own, it fills its place between the strips ---- */
+.boardWrap {
+  position: relative;
+  flex: none;
+  width: var(--bs);
 }
 .board {
   position: relative;
+  z-index: 1;
   display: grid;
-  grid-template-columns: repeat(8, 1fr);
-  grid-template-rows: repeat(8, 1fr);
-  gap: 0;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-template-rows: repeat(8, minmax(0, 1fr));
+  width: 100%;
   aspect-ratio: 1;
-  /* the grid itself is the field: no raised rim or plinth round it inside the frame (Shoaib, 22 Nov 2026) */
-  padding: 0;
-  border-radius: 4px;
+  overflow: hidden;
+  container: rvboard / inline-size;
+  user-select: none;
+  -webkit-user-select: none;
   background:
     radial-gradient(120% 90% at 46% 30%, rgba(120, 230, 170, 0.22), transparent 60%),
     linear-gradient(160deg, #2e9e6b 0%, #17734c 55%, #0c5236 100%);
 }
+/* the outer lines: left of the first column and top of the first row */
+.board::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-left: 1.5px solid rgba(6, 44, 28, 0.85);
+  border-top: 1.5px solid rgba(6, 44, 28, 0.85);
+  pointer-events: none;
+  z-index: 2;
+}
+/* the board's letters and numbers, small, inside the edge squares */
+.rank,
+.file {
+  position: absolute;
+  z-index: 1;
+  color: rgba(244, 236, 214, 0.5);
+  font: 700 max(9px, 1.9cqw) / 1 var(--font-sans);
+  pointer-events: none;
+}
+.rank {
+  left: 4%;
+  top: 3%;
+}
+.file {
+  right: 5%;
+  bottom: 3%;
+}
+
 .tile {
   position: relative;
   min-width: 0;
@@ -110,6 +264,7 @@
   box-shadow: 0 0 12px rgba(255, 107, 44, 0.85);
 }
 
+
 /* discs: two faces, white on the back */
 .disc {
   position: absolute;
@@ -149,26 +304,6 @@
   animation-name: placedWhite;
 }
 
-/* counters in the top bar */
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 3px 8px 3px 4px;
-  border-radius: 999px;
-  box-shadow: inset 0 0 0 2px transparent;
-  transition: box-shadow 0.2s;
-}
-.chipOn {
-  box-shadow: inset 0 0 0 2px var(--splash);
-}
-.tally {
-  display: contents;
-}
-.icon {
-  width: 24px;
-  height: 24px;
-}
 
 @keyframes toWhite {
   0% {
@@ -192,24 +327,21 @@
     transform: rotateY(360deg) scale(1);
   }
 }
+/* no opacity in these: an opacity animation flattens the disc's 3D, and a white disc then shows its black face */
 @keyframes placed {
   from {
-    transform: scale(1.5);
-    opacity: 0;
+    transform: scale(0.3);
   }
   to {
     transform: none;
-    opacity: 1;
   }
 }
 @keyframes placedWhite {
   from {
-    transform: rotateY(180deg) scale(1.5);
-    opacity: 0;
+    transform: rotateY(180deg) scale(0.3);
   }
   to {
     transform: rotateY(180deg);
-    opacity: 1;
   }
 }
 @keyframes dot {
@@ -231,21 +363,7 @@
   }
 }
 
-@media (max-width: 640px) {
-  .wrap {
-    width: min(100%, max(320px, calc(100dvh - 400px)));
-  }
-  .board {
-    border-radius: 14px;
-  }
-  .tally {
-    display: none;
-  }
-  .icon {
-    width: 20px;
-    height: 20px;
-  }
-}
+
 @media (prefers-reduced-motion: reduce) {
   .toWhite,
   .toBlack,
@@ -257,22 +375,665 @@
   }
 }
 
-/* Full screen: the board takes the room the frame actually has (--room-w / --room-h, measured by RoomFrame on the table). */
-:global(html.gl-full) [data-room-table] .wrap {
-  width: min(calc(var(--room-w, 600px) - 24px), calc(var(--room-h, 700px) - 60px));
+/* a strip's (and a plate's) disc count */
+.count {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 7px;
 }
-/* online: the players' plates above and below the board */
-.plates {
-  --plates-w: 620px;
+.count svg {
+  width: 22px;
+  height: 22px;
+  overflow: visible;
 }
-.withPlates {
-  width: min(100%, 760px, max(320px, calc(100dvh - 300px)));
+.count b {
+  font: 800 20px var(--font-sans);
+  font-variant-numeric: tabular-nums;
 }
-:global(html.gl-full) [data-room-table] .withPlates {
-  width: min(calc(var(--room-w, 600px) - 24px), calc(var(--room-h, 700px) - 190px));
+
+/* ---- the column on the right: the count bar, the moves, the pass card, the buttons ---- */
+.side {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  container: rvside / inline-size;
+  background: linear-gradient(180deg, var(--card-a), var(--card-b));
+  border-left: 1px solid color-mix(in srgb, var(--brass) 40%, transparent);
 }
-@media (max-width: 640px) {
-  .withPlates {
-    width: min(100%, max(320px, calc(100dvh - 400px)));
+.sideHead {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 16px 18px 12px;
+  border-bottom: 1px solid color-mix(in srgb, var(--brass) 18%, transparent);
+}
+.sideHead small {
+  color: var(--brass);
+  font: 800 11px var(--font-sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.headShort {
+  display: none;
+}
+.sideHead b {
+  font: 700 21px/1.2 var(--serif);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* the count bar: black's share of the discs on the board, white's the rest */
+.score {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 18px 4px;
+}
+.scoreLine {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font: 800 13px var(--font-sans);
+}
+.scoreLine span:nth-child(2) {
+  color: var(--cream-muted);
+}
+.scoreBar {
+  display: flex;
+  height: 10px;
+  border-radius: 999px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+.scoreBar i {
+  background: linear-gradient(180deg, #3a444d, #0e1418);
+  transition: width 0.4s ease;
+}
+.scoreBar b {
+  flex: 1;
+  background: linear-gradient(180deg, #ffffff, #d2d8dd);
+}
+.moves {
+  display: grid;
+  grid-template-columns: 40px 84px 84px;
+  font-variant-numeric: tabular-nums;
+  align-content: end;
+  align-items: center;
+  row-gap: 2px;
+  column-gap: 4px;
+  flex: 1;
+  min-height: 0;
+  padding: 10px 18px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  font: 600 15px var(--font-sans);
+}
+.mv {
+  display: contents;
+}
+.mv i {
+  color: var(--cream-muted);
+  font-style: normal;
+}
+.mvBtn {
+  justify-self: start;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+.mvNow {
+  background: color-mix(in srgb, var(--brass) 22%, transparent);
+  color: #fff6dc;
+}
+.noMoves {
+  grid-column: 1 / -1;
+  color: var(--cream-muted);
+}
+/* the column's heading already says Moves: no second word under it before the first move (phones keep it in their line) */
+@media (min-width: 641px) {
+  .noMoves {
+    display: none;
   }
+}
+
+/* ---- someone has to pass: a card above the buttons (computers), a line under the board (phones) ---- */
+.passCard {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 18px 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 2px dashed #ffb44a;
+  background: rgba(255, 180, 74, 0.1);
+}
+.passCard > span,
+.passLine {
+  display: flex;
+  line-height: 1.25;
+}
+.passCard > span {
+  flex-direction: column;
+}
+.passCard b,
+.passLine b {
+  color: #ffe2b8;
+  font: 800 15px var(--font-sans);
+}
+.passCard small {
+  color: var(--cream-muted);
+  font: 600 13px var(--font-sans);
+}
+.passLine {
+  display: none;
+}
+
+/* ---- the buttons at the foot of the column, and the move arrows ---- */
+.ctls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding: 12px 18px 16px;
+  border-top: 1px solid color-mix(in srgb, var(--brass) 18%, transparent);
+}
+/* online: Resign alone, in the middle cell (never stretched across the column) */
+.ctlMid {
+  grid-column: 2;
+}
+.ctl {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(0, 0, 0, 0.16);
+  color: var(--cream);
+  cursor: pointer;
+}
+.ctl {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+  height: 60px;
+  padding: 0 4px;
+  border-radius: 12px;
+  font: 700 12px var(--font-sans);
+  letter-spacing: -0.01em;
+}
+.ctl span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ctl:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.ctlOn {
+  border-color: transparent;
+  background: #ff6b2c;
+  color: #fff;
+}
+.ctlMain {
+  border-color: transparent;
+  background: var(--brass);
+  color: #0c2218;
+}
+
+@media (max-width: 640px) {
+  .layout {
+    --bs: 100cqw;
+  }
+  .game {
+    flex-direction: column;
+    height: auto;
+  }
+  .col {
+    width: 100%;
+  }
+  .side {
+    flex: none;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    border-left: 0;
+    border-top: 1px solid color-mix(in srgb, var(--brass) 18%, transparent);
+  }
+  .sideHead {
+    justify-content: center;
+    padding: 0 0 0 12px;
+    border: 0;
+    background: rgba(0, 0, 0, 0.28);
+  }
+  .sideHead b,
+  .headFull {
+    display: none;
+  }
+  .headShort {
+    display: block;
+  }
+  .sideHead small {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+  }
+  .passCard,
+  .score {
+    display: none;
+  }
+  /* a pass: the line says so instead of the moves (the approved mockup) */
+  .passLine {
+    display: flex;
+    grid-column: 1 / -1;
+    align-items: center;
+    gap: 8px;
+    height: 40px;
+    padding: 0 12px;
+    background: rgba(255, 180, 74, 0.14);
+    border-top: 2px dashed #ffb44a;
+    font: 700 14px var(--font-sans);
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .passLine small {
+    color: var(--cream-muted);
+    font: 700 14px var(--font-sans);
+  }
+  .side:has(.passLine) .sideHead,
+  .side:has(.passLine) .moves {
+    display: none;
+  }
+  .moves {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 40px;
+    padding: 0 12px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+    scrollbar-width: none;
+    background: rgba(0, 0, 0, 0.28);
+    font-size: 14px;
+    /* the line follows the newest move: older ones fade out at its left edge instead of being cut */
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 18px);
+    mask-image: linear-gradient(90deg, transparent 0, #000 18px);
+  }
+  .moves::-webkit-scrollbar {
+    display: none;
+  }
+  .mv {
+    display: inline-flex;
+    gap: 4px;
+  }
+  .mvBtn {
+    padding: 1px 6px;
+  }
+  .ctls {
+    grid-column: 1 / -1;
+    gap: 6px;
+    padding: 8px 8px 10px;
+  }
+  .ctl {
+    height: 58px;
+    font-size: 12px;
+  }
+  /* full screen on a phone: the board as big as the room under the bar allows, the rest centred */
+  :global(html.gl-full) [data-room-table] .layout {
+    --bs: min(100cqw, calc(var(--room-h, 100dvh) - 104px - 40px - 76px));
+  }
+  :global(html.gl-full) [data-room-table] .game {
+    height: var(--room-h, 100dvh);
+    justify-content: center;
+  }
+  :global(html.gl-full) [data-room-table] .col {
+    align-items: center;
+  }
+  :global(html.gl-full) [data-room-table] .col > * {
+    width: var(--bs);
+  }
+}
+
+/* the room's table is the container the board measures itself against */
+:global([data-room-table]):has(.layout) {
+  container-type: inline-size;
+}
+.avatar svg {
+  width: 82%;
+  height: 82%;
+  overflow: visible;
+}
+.avatar {
+  background: rgba(0, 0, 0, 0.25);
+}
+
+/* ---- the start screen, drawn on the game (approved mockup, 30 Nov 2026; built like Dominoes') ---- */
+.start {
+  position: absolute;
+  inset: 0;
+  container: cstart / size;
+  overflow: hidden;
+  color: var(--cream);
+  font-family: var(--font-sans);
+}
+.startScene {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 45%, #2b6146 0%, #163a29 55%, #07170f 100%);
+}
+.startScene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(6, 24, 15, 0.9) 0%, rgba(6, 24, 15, 0.55) 38%, rgba(6, 24, 15, 0) 62%);
+}
+.startBoard {
+  position: absolute;
+  left: 63.5%;
+  top: 51%;
+  width: min(48cqh, 36cqw);
+  aspect-ratio: 1;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-template-rows: repeat(8, minmax(0, 1fr));
+  transform: translate(-50%, -50%) rotate(-7deg);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.55), 0 0 0 8px #0b2216, 0 0 0 10px var(--brass);
+}
+.startBoard {
+  background: linear-gradient(160deg, #2e9e6b 0%, #17734c 55%, #0c5236 100%);
+}
+.startSq {
+  position: relative;
+  display: grid;
+  place-items: center;
+  box-shadow:
+    inset -1.5px -1.5px 0 rgba(6, 44, 28, 0.85),
+    inset -2.5px -2.5px 0 rgba(120, 220, 160, 0.12);
+}
+.startDisc {
+  width: 86%;
+  height: 86%;
+  overflow: visible;
+}
+.startHead {
+  position: absolute;
+  left: 32px;
+  top: 28px;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+.startTag {
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--brass);
+  color: #0c2218;
+  font: 800 12px var(--font-sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.startTitle {
+  margin: 0;
+  font: 800 clamp(56px, 11cqh, 76px) / 0.95 var(--serif);
+  text-shadow: 0 4px 0 rgba(0, 0, 0, 0.35);
+}
+.startHint {
+  margin: 0;
+  color: var(--cream-muted);
+  font: 500 15px/1.45 var(--font-sans);
+}
+.startTools {
+  position: absolute;
+  right: 24px;
+  top: 24px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 14px;
+}
+.startRound {
+  display: flex;
+  gap: 10px;
+}
+.roundBtn {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(6, 24, 15, 0.55);
+  color: var(--cream);
+  cursor: pointer;
+}
+.roundOn {
+  border: 0;
+  background: var(--brass);
+  color: #0c2218;
+}
+.ticket {
+  display: flex;
+  align-items: stretch;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  font-family: var(--font-sans);
+}
+.ticketText {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  padding: 8px 16px;
+  background: linear-gradient(180deg, var(--rail-a), var(--rail-b));
+  border: 1px solid color-mix(in srgb, var(--brass) 40%, transparent);
+  border-right: 0;
+  border-radius: 12px 0 0 12px;
+  color: var(--cream);
+  text-align: left;
+}
+.ticketText b {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.ticketText small {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--cream-muted);
+}
+.ticketGo {
+  display: grid;
+  place-items: center;
+  padding: 0 18px;
+  font-size: 15px;
+  font-weight: 800;
+  white-space: nowrap;
+  background: var(--cream);
+  color: #0c2218;
+}
+.startChoices {
+  position: absolute;
+  left: 32px;
+  top: 190px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.choiceGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.choiceLabel {
+  font: 800 12px var(--font-sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cream-muted);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chip,
+.twoHere {
+  height: 46px;
+  padding: 0 18px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(6, 24, 15, 0.6);
+  color: var(--cream);
+  font: 800 16px var(--font-sans);
+  cursor: pointer;
+}
+.chip[aria-checked="true"] {
+  border-color: transparent;
+  background: var(--brass);
+  color: #0c2218;
+}
+.twoHere {
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 16px;
+  font-size: 15px;
+  font-weight: 700;
+}
+.chip:focus-visible,
+.twoHere:focus-visible,
+.roundBtn:focus-visible,
+.ticket:focus-visible,
+.bigPlay:focus-visible {
+  outline: 3px solid #fff8e8;
+  outline-offset: 3px;
+}
+.bigPlay {
+  position: absolute;
+  right: 36px;
+  bottom: 34px;
+  width: 300px;
+  height: 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border: 0;
+  border-radius: 18px;
+  background: var(--brass);
+  color: #0c2218;
+  box-shadow: 0 7px 0 #9c7f33, 0 14px 30px rgba(0, 0, 0, 0.4);
+  transform: rotate(-1.5deg);
+  cursor: pointer;
+  font-family: var(--font-sans);
+}
+.bigPlay b {
+  font: 800 50px / 1 var(--serif);
+  text-transform: uppercase;
+}
+.bigPlay small {
+  font-size: 15px;
+  font-weight: 800;
+}
+/* phones (and any narrow frame): one column, the board in the middle, Play along the bottom */
+@container cstart (max-width: 640px) {
+  .startScene::after {
+    background: linear-gradient(180deg, rgba(6, 24, 15, 0.55) 0%, rgba(6, 24, 15, 0.15) 30%, rgba(6, 24, 15, 0.1) 45%, rgba(6, 24, 15, 0.8) 62%);
+  }
+  .startBoard {
+    left: 50%;
+    top: 37%;
+    width: min(150px, 22cqh);
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.55), 0 0 0 6px #0b2216, 0 0 0 8px var(--brass);
+  }
+  .startHead {
+    left: 16px;
+    top: 16px;
+    gap: 4px;
+  }
+  .startTitle {
+    font-size: 46px;
+  }
+  .startHint {
+    display: none;
+  }
+  .startTools {
+    left: 16px;
+    right: 12px;
+    top: 14px;
+  }
+  .roundBtn {
+    width: 44px;
+    height: 44px;
+  }
+  .ticket {
+    align-self: stretch;
+    margin: 76px 4px 0 0;
+    min-height: 58px;
+  }
+  .ticketText {
+    flex: 1;
+  }
+  .ticketText b {
+    font-size: 14px;
+  }
+  .ticketText small {
+    font-size: 13px;
+  }
+  .startChoices {
+    left: 16px;
+    right: 16px;
+    top: auto;
+    bottom: 124px;
+    gap: 12px;
+  }
+  .chip {
+    height: 44px;
+    padding: 0 12px;
+    font-size: 15px;
+  }
+  .twoHere {
+    height: auto;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: 14px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .bigPlay {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    width: auto;
+    height: 92px;
+  }
+  .bigPlay b {
+    font-size: 44px;
+  }
+}
+
+/* the bar's record against Hops: "Wins 1 · Losses 0 · Draws 2" in one pill (the mockup) */
+.tally {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 14px;
+  white-space: nowrap;
+}
+.tally small {
+  color: var(--cream-muted);
+  font: 600 12px var(--font-sans);
+}
+.tally b {
+  font: 800 16px var(--font-sans);
 }
