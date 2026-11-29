@@ -236,6 +236,50 @@ const en: GuideSet = {
         ["Is it free, and who is my opponent?", "It is free on phone and computer with no download. PLAY A MATCH finds an opponent in seconds and you both hunt the same player; Play a friend gives you a code to send to someone you know."],
       ],
     },
+    footballbingo: {
+      intro:
+        "Play Football Bingo free online: a fast football sticker game where a player is called every 7 seconds and you stick him on an album page of 16 slots. Each slot asks for something: a club he has played for, his country, the league he plays in now, his position, the decade he was born in, or a trophy such as the World Cup or the Champions League. Fill the whole page before your 3 lives run out. A new album page comes out every day for everyone, Unlimited pages let you keep going, and PLAY A MATCH puts you against an opponent with the same page and the same pack: the first to fill it wins.",
+      howTo: [
+        "Open the pack. The LED board shows the sticker being called, its 7-second clock and how many stickers have come out of the 24 in the pack.",
+        "Drag the sticker onto a slot he fits, or tap the slot. A club slot counts if he plays there now or played there before; a league slot is the league he plays in now.",
+        "A wrong slot tears one of your 3 lives and the sticker stays in your hand, so you can still put him somewhere right. Too slow and he goes back to the bottom of the pack; the second time he's gone for good.",
+        "Two swaps send a sticker back at once, for the ones that fit nothing still open. Every right sticker in a row raises your streak (x2 after two, up to x5), and a full page scores a bonus for every life left.",
+      ],
+      tips: [
+        "Fill the narrow slots first: a decade or a position fits many players, but a small club or a trophy fits few. Save the wide slots for the stickers that fit nothing else.",
+        "Every slot on the page has at least one player of its own in the pack, so a slot that looks impossible will get its sticker.",
+        "A wrong slot keeps the clock running: if you're not sure, a swap costs less than a life.",
+        "In a match, speed matters more than score: the first to fill the page wins, so place the obvious stickers at once.",
+      ],
+      faq: [
+        ["How do you play football bingo?", "A footballer is called every 7 seconds and you stick him on a slot of your album page that he fits: a club, a country, a league, a position, a decade or a trophy. Fill all 16 slots before your 3 lives run out."],
+        ["Is there a new football bingo every day?", "Yes. The daily album page and its pack are the same for everyone that day, and you get one go at it. Unlimited pages are always open as practice."],
+        ["Where do the players come from?", "From Wikidata, the free knowledge base: players with a current club in the Premier League, LaLiga, Serie A, Bundesliga or Ligue 1, best known first. Trophy slots use Wikipedia's lists of World Cup and Champions League winners."],
+        ["Is it free, and who do I play against?", "It is free on phone and computer with no download. PLAY A MATCH finds an opponent in seconds with the same page and pack; Play a friend gives you a code to send to someone you know."],
+      ],
+    },
+    footballquiz: {
+      intro:
+        "Play Football Quiz free online: a penalty shootout where every kick is a question about footballers. The four answers sit in the four corners of the goal; pick the right one and you score, pick a wrong one and the keeper saves it. Questions cover the clubs a player has played for, his country, the league he plays in now, his position, who is the oldest, who plays for a club now, and who has won the World Cup or the Champions League. Take today's ten kicks, or PLAY A MATCH: five kicks each, then sudden death, and on your opponent's kick you dive by answering first.",
+      howTo: [
+        "Read the question on the panel and tap the answer in the corner you want to shoot into. On a computer you can also press 1 to 4.",
+        "You have 8 seconds a kick. A right answer is a goal, a wrong answer or no answer is saved by the keeper.",
+        "In a match you take turns. On your opponent's kick the question is theirs: answer it right before they do and you save it. A wrong answer doesn't stop them.",
+        "After five kicks each the higher score wins. If it's level, sudden death: one kick each until one scores and the other doesn't.",
+      ],
+      tips: [
+        "Club questions count every club a player has played for in the big five leagues, not just his current one.",
+        "For league questions, think of where he plays now: a player who moved last summer belongs to his new league.",
+        "On your opponent's kick speed is everything: answer the moment you know it.",
+        "Who is the oldest? questions reward a rough sense of age: players who were famous ten years ago are usually the answer.",
+      ],
+      faq: [
+        ["How does the football quiz shootout work?", "Every penalty is a question with four answers in the goal's corners. The right answer scores and a wrong one is saved. In a match you take five kicks each, then sudden death."],
+        ["Is there a new football quiz every day?", "Yes. Today's ten kicks are the same questions for everyone, and you get one go a day. Practice shootouts are always open."],
+        ["What kind of football questions are there?", "Clubs a player has played for, his country, the league he plays in now, his position, a club's current player, the oldest of four, and World Cup or Champions League winners. Players come from Wikidata (current squads of the five big leagues)."],
+        ["Is it free, and who do I play against?", "It is free on phone and computer with no download. PLAY A MATCH finds an opponent in seconds; Play a friend gives you a code to send to someone you know."],
+      ],
+    },
     footballgrid: {
       intro:
         "Play Football Grid free online: a football tic tac toe where every square is a question. Each row and each column is a country, a club or a feat such as winning the World Cup, and you name a footballer who fits both. A new grid comes out every day for everyone, the rarer your answers the better your score, and PLAY A MATCH puts you against an opponent in a 1v1 where three squares in a row wins.",

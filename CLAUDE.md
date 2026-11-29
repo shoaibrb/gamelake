@@ -1975,6 +1975,36 @@ paper, PLAY A MATCH).
 - Tests `/home/claude/tests/gtf/play.py pc|ph` (out/ on 8791: two wrong names, the answer from `__gf.answer()`, then a match to the end card),
   `net.py` (wrangler dev 8788 + pages dev 8790, two browsers). Cover drawn by `cover.html` (in the data doc). Guide how-to-play-guess-the-footballer.
 
+## Football Bingo and Football Quiz (29 Nov 2026)
+Built to the approved canvas "Football Bingo and Quiz" (https://claude.ai/artifact/Xz7aNpWLGHVNnStNP8q13x; Shoaib: "Build as you show me
+the mockups"): Bingo = look "Floodlit Album" (artboards Bingo2_Phone / Bingo2_PC), Quiz = look "Twilight Shootout" (Quiz2_Phone /
+Quiz2_PC). Both open straight on today's game (no start card), own frame (GameShell `edge noCoach noAudio noMusic hopInside hideModes
+stats={null}`), own sounds, no music, phones stack, a container ≥ 900 px and wider than tall takes the PC artboard. Both use Guess the
+Footballer's players.json; `public/footballbingo/feats.json` adds the World Cup / Champions League bits (Football Grid's list, joined by
+name; -1 = unknown, never dealt or asked; SOURCE.txt). PLAY A MATCH = a persona rival (`newRival`), Online board (`browserOnline`);
+Play a friend = score-race plugins. Fonts self-hosted (`/fonts/footballbingo.css` Anton + Chakra Petch, `/fonts/footballquiz.css` Teko +
+Rubik). Covers drawn from `/home/claude/fbtools/cover/` (bingo.html, quiz.html, shot.py: served from public/ so the fonts load).
+- Bingo (`src/games/footballbingo/`, id `footballbingo`, en /games/football-bingo/, `indexIn` en: UK football bingo 27K KD 17):
+  `engine.ts` (pure, shared with the table): a page of 16 slots (6 clubs with 12+ of the best-known 420 players, 4 countries, a
+  league, 2 positions, a decade, 2 trophies) and a pack of 24 from the seed (`deal`: every slot gets a player of its own, then 8 more
+  who fit something). `fits`: club = now or before, league = now. 7 s a sticker (`CALL_MS`), wrong slot = a life (3) and the sticker
+  stays, too slow = back to the bottom of the pack once, gone the second time; 2 swaps; streak multiplier to x5; a full page scores
+  300 a life left. `botStep` = the rival / Hops (a bot at skill 0.86 fills ~60% of pages: `/tmp/bsim.ts` style).
+  Page: drag the foil sticker onto a slot (pointer capture + elementFromPoint on `[data-slot]`) or tap a slot; Space swaps. Daily
+  `gl-fbingo-daily-<day>` = the steps (opening the pack counts), board `footballbingo-daily` = score. Online: race plugin
+  `tables/src/plugins/footballbingo.ts` (pub = the deal; the browser sends each step; the table replays, refuses puts under 250 ms
+  apart and a "late" before its sticker's 7 s; score `bingoScore`: full page first, else slots, then score; 420 s).
+- Quiz (`src/games/footballquiz/`, id `footballquiz`, en /games/football-quiz/, `indexIn` en fr de it pt es nl): `engine.ts`
+  `questions(pre, seed, n)` (kinds club / nation / league / pos / plays / oldest / wc / cl, four answers, never the same subject twice),
+  `kick` (5 each then sudden death, decided as soon as nobody can catch up), `botAnswer` (the rival's chance per kind and 2.2–6.4 s).
+  Your kick: 8 s (`SHOT_MS`), right = goal. Their kick: you save it by answering right before their answer lands; a wrong answer
+  doesn't stop them. Daily = 10 kicks vs the keeper (`gl-fquiz-daily-<day>` = picks), board `footballquiz-daily` = goals × 100.
+  Online: race plugin `tables/src/plugins/footballquiz.ts` (the answers stay on the table, pub = questions without `right`; `{i, pick}`
+  in order, ≥ 500 ms apart, -1 only after the kick's clock; the view's `res` tells the page goal or saved; score `fqScore`; 180 s).
+- Tests: `/home/claude/tests/fb/play.py ph|pc` (Bingo daily with a drag, then a match, to the end cards; `window.__fb.fit()`),
+  `quiz.py ph|pc` (daily 10 kicks, then a match; `window.__fq.right()`), `/home/claude/fbtools/plugsim.ts` (both plugins).
+  Guides: page guides in 12, en how-to-play-football-bingo and how-to-play-football-quiz.
+
 ## Penalty Shootout (23 Nov 2026)
 `src/games/penalty/` (id `penalty`, /games/penalty-kick/; slugs on each market's term, Ahrefs in games.ts and the project doc
 gamelake-penalty-shootout: US penalty kick online 17K, es/fr/it penalty-shoot-out (13K/12K/5.9K, a term shared with a casino game: the page

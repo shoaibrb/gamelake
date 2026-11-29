@@ -87,6 +87,8 @@ export const BOARD_TABS: Record<string, BoardTab[]> = {
   // Football Grid: the Daily (1000 minus rarity) and matches against opponents (the Online board)
   footballgrid: [{ id: "daily" }],
   guessfootballer: [{ id: "daily" }],
+  footballbingo: [{ id: "daily" }],
+  footballquiz: [{ id: "daily" }],
   // Word Hive and Fruit Merge have no difficulty: the daily and the free game
   wordhive: [{ id: "daily" }, { id: "solo", label: PRACTICE }],
   fruitmerge: [{ id: "solo", label: CLASSIC }, { id: "daily" }],

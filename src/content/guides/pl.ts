@@ -232,6 +232,44 @@ const pl: GuideSet = {
         ["Czy to za darmo?", "Tak, na telefonie i komputerze, bez pobierania. ZAGRAJ MECZ znajdzie rywala w kilka sekund."],
       ],
     },
+    footballbingo: {
+      intro:
+        "Zagraj za darmo w Piłkarskie Bingo: co 7 sekund wypada naklejka z piłkarzem, a ty przyklejasz ją na stronę albumu z 16 polami. Każde pole czegoś wymaga: klubu, w którym grał, kraju, ligi, w której gra teraz, pozycji, dekady urodzenia albo trofeum jak mistrzostwo świata czy Liga Mistrzów. Wypełnij stronę, zanim stracisz 3 życia. Codziennie jest nowa strona dla wszystkich, a ZAGRAJ MECZ stawia cię przeciw rywalowi z tą samą stroną i paczką.",
+      howTo: [
+        "Otwórz paczkę. Tablica LED pokazuje aktualną naklejkę, jej 7-sekundowy zegar i ile z 24 naklejek już wypadło.",
+        "Przeciągnij naklejkę na pasujące pole albo dotknij pola. Klub liczy się, jeśli gra tam teraz lub grał wcześniej; liga to obecna.",
+        "Złe pole drze jedno z 3 żyć. Za wolno i naklejka wraca na spód paczki; za drugim razem odpada.",
+        "Dwie zamiany od razu odsyłają naklejkę. Każda dobra naklejka z rzędu podnosi serię do x5.",
+      ],
+      tips: [
+        "Najpierw wypełniaj trudne pola: mały klub albo trofeum pasuje do niewielu piłkarzy.",
+        "Każde pole ma w paczce co najmniej jednego swojego piłkarza.",
+        "Złe pole nie zatrzymuje zegara: w razie wątpliwości zamiana kosztuje mniej niż życie.",
+      ],
+      faq: [
+        ["Jak grać w piłkarskie bingo?", "Co 7 sekund wypada piłkarz, a ty przyklejasz go na pasujące pole: klub, kraj, liga, pozycja, dekada albo trofeum. Wypełnij 16 pól, zanim stracisz 3 życia."],
+        ["Czy codziennie jest nowe bingo?", "Tak. Strona dnia jest taka sama dla wszystkich i masz jedną próbę."],
+      ],
+    },
+    footballquiz: {
+      intro:
+        "Zagraj za darmo w Quiz Piłkarski: serię rzutów karnych, w której każdy strzał to pytanie o piłkarzy. Cztery odpowiedzi są w czterech rogach bramki; dobra to gol, zła i bramkarz broni. Pytania dotyczą klubów, reprezentacji, lig, pozycji, wieku, kadr oraz zwycięzców mistrzostw świata i Ligi Mistrzów. Wykonaj dzisiejsze dziesięć karnych albo zagraj mecz: po pięć strzałów, potem nagła śmierć.",
+      howTo: [
+        "Przeczytaj pytanie i dotknij odpowiedzi w rogu, w który chcesz strzelić. Na komputerze działają też klawisze 1–4.",
+        "Masz 8 sekund na strzał. Dobra odpowiedź to gol, zła lub brak to obrona.",
+        "W meczu strzelacie na zmianę. Przy strzale rywala odpowiedz dobrze przed nim, a obronisz.",
+        "Po pięciu strzałach wygrywa ten, kto strzelił więcej; przy remisie nagła śmierć.",
+      ],
+      tips: [
+        "Pytania o kluby liczą wszystkie kluby, w których grał.",
+        "Liga to ta, w której gra teraz.",
+        "Przy strzale rywala liczy się szybkość.",
+      ],
+      faq: [
+        ["Jak działają karne w quizie?", "Każdy karny to pytanie z czterema odpowiedziami w rogach. Dobra to gol, zła to obrona."],
+        ["Czy codziennie jest nowy quiz?", "Tak, dziesięć tych samych karnych dla wszystkich, jedna próba dziennie."],
+      ],
+    },
     footballgrid: {
       intro:
         "Zagraj za darmo w Football Grid: piłkarskie kółko i krzyżyk, w którym każde pole to pytanie. Każdy wiersz i każda kolumna to kraj, klub albo osiągnięcie, na przykład mistrzostwo świata, a ty podajesz piłkarza, który pasuje do obu. Codziennie wychodzi nowa plansza dla wszystkich, im rzadsze odpowiedzi, tym lepszy wynik, a ZAGRAJ MECZ stawia cię przeciw rywalowi w meczu 1 na 1, w którym wygrywają trzy pola w rzędzie.",

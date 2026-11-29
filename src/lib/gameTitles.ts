@@ -3537,6 +3537,44 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "Futbolcuyu 8 tahminde bil, tarayıcında ücretsiz. Her tahmin ülke, lig, kulüp, mevki ve yaşı gösterir. Her gün yeni bir gizemli oyuncu ve 1'e 1 maçlar.",
     },
   },
+  footballbingo: {
+    // UK football bingo 27K KD 17, US 2.4K (Ahrefs in games.ts).
+    en: {
+      title: "Football Bingo: Daily Football Sticker Bingo Game",
+      description: "Football bingo, free in your browser: a footballer every 7 seconds, stick him on a slot he fits (club, country, league, trophy) and fill the album page. A new card every day and 1v1 matches.",
+    },
+  },
+  footballquiz: {
+    // Each market's own term (Ahrefs in games.ts): football quiz, quiz foot, fußball quiz, quiz calcio, quiz de futebol, quiz de fútbol, voetbal quiz.
+    en: {
+      title: "Football Quiz: Penalty Shootout Football Trivia",
+      description: "A football quiz played as a penalty shootout, free in your browser: every kick is a question, pick the right corner to score. Ten new questions every day and 1v1 shootouts.",
+    },
+    fr: {
+      title: "Quiz Foot : séance de tirs au but en questions",
+      description: "Un quiz foot en séance de tirs au but, gratuit dans le navigateur : chaque tir est une question, choisis le bon coin pour marquer. Dix questions par jour et des duels en 1 contre 1.",
+    },
+    de: {
+      title: "Fußball Quiz: Elfmeterschießen mit Fragen",
+      description: "Ein Fußball-Quiz als Elfmeterschießen, kostenlos im Browser: Jeder Schuss ist eine Frage, wähl die richtige Ecke. Zehn neue Fragen jeden Tag und 1-gegen-1-Duelle.",
+    },
+    it: {
+      title: "Quiz Calcio: rigori a domande sui calciatori",
+      description: "Un quiz sul calcio giocato ai rigori, gratis nel browser: ogni tiro è una domanda, scegli l'angolo giusto per segnare. Dieci domande nuove ogni giorno e sfide 1 contro 1.",
+    },
+    pt: {
+      title: "Quiz de Futebol: disputa de pênaltis com perguntas",
+      description: "Um quiz de futebol em disputa de pênaltis, grátis no navegador: cada cobrança é uma pergunta, escolha o canto certo para marcar. Dez perguntas novas por dia e duelos 1 contra 1.",
+    },
+    es: {
+      title: "Quiz de Fútbol: tanda de penaltis con preguntas",
+      description: "Un quiz de fútbol en tanda de penaltis, gratis en el navegador: cada tiro es una pregunta, elige la esquina correcta para marcar. Diez preguntas nuevas cada día y duelos 1 contra 1.",
+    },
+    nl: {
+      title: "Voetbal Quiz: strafschoppen met vragen",
+      description: "Een voetbalquiz als strafschoppenserie, gratis in je browser: elk schot is een vraag, kies de goede hoek om te scoren. Elke dag tien nieuwe vragen en 1-tegen-1-duels.",
+    },
+  },
   footballgrid: {
     // Each market's term for this kind of game (Ahrefs in games.ts): football tic tac toe, soccer grid, morpion foot, jogo da velha.
     en: {

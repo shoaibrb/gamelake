@@ -231,6 +231,44 @@ const it: GuideSet = {
         ["È gratis?", "Sì, su telefono e computer, senza download. GIOCA UNA PARTITA trova un avversario in pochi secondi."],
       ],
     },
+    footballbingo: {
+      intro:
+        "Gioca gratis al Bingo del Calcio: ogni 7 secondi esce una figurina di un calciatore e tu la attacchi su una pagina d'album di 16 caselle. Ogni casella chiede qualcosa: una squadra in cui ha giocato, il suo paese, il campionato in cui gioca ora, il ruolo, il decennio di nascita o un trofeo come i Mondiali o la Champions. Completa la pagina prima di perdere le 3 vite. Ogni giorno c'è una pagina nuova per tutti, e GIOCA UNA PARTITA ti mette contro un avversario con la stessa pagina e lo stesso pacchetto.",
+      howTo: [
+        "Apri il pacchetto. Il tabellone LED mostra la figurina chiamata, il suo cronometro di 7 secondi e quante delle 24 figurine sono uscite.",
+        "Trascina la figurina in una casella giusta o tocca la casella. Una squadra vale se ci gioca ora o ci ha giocato; il campionato è quello attuale.",
+        "Una casella sbagliata strappa una delle 3 vite. Troppo lento e la figurina torna in fondo al pacchetto; la seconda volta sparisce.",
+        "Due cambi rimandano subito indietro una figurina. Ogni figurina giusta di fila alza la serie fino a x5.",
+      ],
+      tips: [
+        "Riempi prima le caselle difficili: una squadra piccola o un trofeo vanno bene per pochi giocatori.",
+        "Ogni casella ha almeno un giocatore suo nel pacchetto.",
+        "Una casella sbagliata non ferma il cronometro: nel dubbio, un cambio costa meno di una vita.",
+      ],
+      faq: [
+        ["Come si gioca al bingo del calcio?", "Ogni 7 secondi esce un calciatore e lo attacchi in una casella giusta: squadra, paese, campionato, ruolo, decennio o trofeo. Riempi le 16 caselle prima di perdere 3 vite."],
+        ["C'è un bingo nuovo ogni giorno?", "Sì. La pagina del giorno è uguale per tutti e hai un tentativo."],
+      ],
+    },
+    footballquiz: {
+      intro:
+        "Gioca gratis al Quiz Calcio: una serie di rigori in cui ogni tiro è una domanda sui calciatori. Le quattro risposte sono nei quattro angoli della porta; quella giusta è gol, una sbagliata la para il portiere. Le domande riguardano squadre, nazionali, campionati, ruoli, età, rose e vincitori dei Mondiali o della Champions. Tira i dieci rigori di oggi o gioca una partita: cinque tiri a testa, poi ad oltranza.",
+      howTo: [
+        "Leggi la domanda e tocca la risposta nell'angolo in cui vuoi tirare. Al computer puoi premere anche da 1 a 4.",
+        "Hai 8 secondi a tiro. Giusta è gol, sbagliata o nessuna è parata.",
+        "In partita tirate a turno. Sul tiro dell'avversario, rispondi giusto prima di lui e lo pari.",
+        "Dopo cinque tiri vince chi segna di più; in parità, ad oltranza.",
+      ],
+      tips: [
+        "Le domande sulle squadre contano tutte quelle in cui ha giocato.",
+        "Il campionato è quello in cui gioca adesso.",
+        "Sul tiro dell'avversario conta la velocità.",
+      ],
+      faq: [
+        ["Come funzionano i rigori del quiz?", "Ogni rigore è una domanda con quattro risposte negli angoli. Giusta è gol, sbagliata è parata."],
+        ["C'è un quiz nuovo ogni giorno?", "Sì, dieci rigori uguali per tutti, un tentativo al giorno."],
+      ],
+    },
     footballgrid: {
       intro:
         "Gioca gratis a Football Grid: un tris del calcio in cui ogni casella è una domanda. Ogni riga e ogni colonna è un paese, un club o un'impresa come vincere il Mondiale, e devi trovare un calciatore che vada bene per entrambe. Ogni giorno esce una griglia nuova per tutti, più le risposte sono rare più il punteggio è alto, e GIOCA UNA PARTITA ti mette contro un avversario in un 1 contro 1 dove vince chi fa tris.",

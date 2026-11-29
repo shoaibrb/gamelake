@@ -232,6 +232,44 @@ const nl: GuideSet = {
         ["Is het gratis?", "Ja, op telefoon en computer, zonder download. SPEEL EEN DUEL vindt binnen seconden een tegenstander."],
       ],
     },
+    footballbingo: {
+      intro:
+        "Speel gratis Voetbalbingo: elke 7 seconden komt er een voetbalsticker en die plak je op een albumpagina met 16 vakken. Elk vak vraagt iets: een club waar hij heeft gespeeld, zijn land, de competitie waarin hij nu speelt, zijn positie, het decennium waarin hij geboren is of een prijs zoals het WK of de Champions League. Vul de pagina voordat je 3 levens op zijn. Elke dag is er een nieuwe pagina voor iedereen, en SPEEL EEN WEDSTRIJD zet je tegenover een tegenstander met dezelfde pagina en hetzelfde pakje.",
+      howTo: [
+        "Open het pakje. Het ledbord toont de sticker die aan de beurt is, zijn klok van 7 seconden en hoeveel van de 24 stickers er al geweest zijn.",
+        "Sleep de sticker naar een vak waar hij past of tik op het vak. Een club telt als hij er nu speelt of eerder speelde; de competitie is die van nu.",
+        "Een verkeerd vak scheurt een van je 3 levens. Te langzaam en de sticker gaat onderaan het pakje; de tweede keer is hij weg.",
+        "Twee ruilbeurten sturen een sticker meteen terug. Elke goede sticker op rij verhoogt je reeks tot x5.",
+      ],
+      tips: [
+        "Vul eerst de moeilijke vakken: een kleine club of een prijs past bij weinig spelers.",
+        "Elk vak heeft minstens één eigen speler in het pakje.",
+        "Een verkeerd vak stopt de klok niet: twijfel je, dan kost ruilen minder dan een leven.",
+      ],
+      faq: [
+        ["Hoe speel je voetbalbingo?", "Elke 7 seconden komt er een voetballer en plak je hem op een vak waar hij past: club, land, competitie, positie, decennium of prijs. Vul alle 16 vakken voordat je 3 levens op zijn."],
+        ["Is er elke dag een nieuwe bingo?", "Ja. De pagina van de dag is voor iedereen hetzelfde en je hebt één poging."],
+      ],
+    },
+    footballquiz: {
+      intro:
+        "Speel gratis de Voetbalquiz: een strafschoppenserie waarin elk schot een vraag over voetballers is. De vier antwoorden staan in de vier hoeken van het doel; het goede is een goal, een fout antwoord houdt de keeper tegen. Er zijn vragen over clubs, landen, competities, posities, leeftijd, selecties en winnaars van het WK of de Champions League. Neem de tien strafschoppen van vandaag of speel een wedstrijd: vijf schoten elk, dan sudden death.",
+      howTo: [
+        "Lees de vraag en tik op het antwoord in de hoek waarin je wilt schieten. Op een computer kan het ook met 1 tot 4.",
+        "Je hebt 8 seconden per schot. Goed is een goal, fout of geen antwoord is gekeerd.",
+        "In een wedstrijd schieten jullie om de beurt. Bij het schot van de tegenstander houd je hem als je eerder goed antwoordt.",
+        "Na vijf schoten wint wie het vaakst scoorde; bij gelijkspel sudden death.",
+      ],
+      tips: [
+        "Clubvragen tellen alle clubs waar hij gespeeld heeft.",
+        "De competitie is waar hij nu speelt.",
+        "Bij het schot van de tegenstander telt alleen snelheid.",
+      ],
+      faq: [
+        ["Hoe werkt de strafschoppenserie van de quiz?", "Elke strafschop is een vraag met vier antwoorden in de hoeken. Goed is een goal, fout is gekeerd."],
+        ["Is er elke dag een nieuwe quiz?", "Ja, tien dezelfde strafschoppen voor iedereen, één poging per dag."],
+      ],
+    },
     footballgrid: {
       intro:
         "Speel gratis Football Grid: voetbal boter-kaas-en-eieren waarin elk vakje een vraag is. Elke rij en elke kolom is een land, een club of een prestatie zoals het WK winnen, en jij noemt een voetballer die bij allebei past. Elke dag verschijnt er een nieuw rooster voor iedereen, hoe zeldzamer je antwoorden hoe beter je score, en SPEEL EEN WEDSTRIJD zet je tegenover een tegenstander in een 1 tegen 1 waarin drie op een rij wint.",

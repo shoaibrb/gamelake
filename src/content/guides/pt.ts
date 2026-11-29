@@ -233,6 +233,44 @@ const pt: GuideSet = {
         ["É grátis e quem é meu adversário?", "É grátis no celular e no computador, sem download. JOGAR UMA PARTIDA acha um adversário em segundos e Jogar com um amigo dá um código para enviar."],
       ],
     },
+    footballbingo: {
+      intro:
+        "Jogue Bingo de Futebol grátis: a cada 7 segundos sai uma figurinha de jogador e você cola numa página de álbum com 16 espaços. Cada espaço pede algo: um clube em que ele jogou, o país, a liga em que joga agora, a posição, a década em que nasceu ou um título como a Copa do Mundo ou a Champions. Complete a página antes de perder as 3 vidas. Todo dia há uma página nova para todos, e JOGAR UMA PARTIDA coloca você contra um adversário com a mesma página e o mesmo pacote.",
+      howTo: [
+        "Abra o pacote. O painel de LED mostra a figurinha da vez, o relógio de 7 segundos e quantas das 24 já saíram.",
+        "Arraste a figurinha para um espaço em que ela se encaixe ou toque no espaço. Clube vale se ele joga lá agora ou já jogou; a liga é a atual.",
+        "Espaço errado rasga uma das 3 vidas. Demorou, a figurinha volta para o fundo do pacote; na segunda vez ela sai.",
+        "Duas trocas devolvem uma figurinha na hora. Cada acerto seguido aumenta a sequência até x5.",
+      ],
+      tips: [
+        "Preencha primeiro os espaços difíceis: um clube pequeno ou um título servem para poucos jogadores.",
+        "Todo espaço tem pelo menos um jogador próprio no pacote.",
+        "Espaço errado não para o relógio: na dúvida, uma troca custa menos que uma vida.",
+      ],
+      faq: [
+        ["Como se joga o bingo de futebol?", "A cada 7 segundos sai um jogador e você cola num espaço em que ele se encaixe: clube, país, liga, posição, década ou título. Complete os 16 espaços antes de perder 3 vidas."],
+        ["Tem bingo novo todo dia?", "Sim. A página do dia é igual para todos e você tem uma tentativa."],
+      ],
+    },
+    footballquiz: {
+      intro:
+        "Jogue Quiz de Futebol grátis: uma disputa de pênaltis em que cada cobrança é uma pergunta sobre jogadores. As quatro respostas ficam nos cantos do gol; acertou é gol, errou o goleiro defende. Há perguntas de clubes, seleções, ligas, posições, idade, elencos e campeões da Copa do Mundo ou da Champions. Bata os dez pênaltis de hoje ou jogue uma partida: cinco cobranças para cada um e depois alternadas.",
+      howTo: [
+        "Leia a pergunta e toque na resposta no canto onde quer chutar. No computador, aperte de 1 a 4.",
+        "Você tem 8 segundos por cobrança. Acertou é gol; errou ou não respondeu é defesa.",
+        "Na partida vocês se alternam. Na cobrança do adversário, responda certo antes dele e você defende.",
+        "Depois de cinco cobranças vence quem marcou mais; empatou, alternadas.",
+      ],
+      tips: [
+        "Perguntas de clube contam todos os clubes em que ele jogou.",
+        "A liga é onde ele joga agora.",
+        "Na cobrança do adversário, velocidade é tudo.",
+      ],
+      faq: [
+        ["Como funciona o quiz de pênaltis?", "Cada pênalti é uma pergunta com quatro respostas nos cantos. Acertou é gol, errou é defesa."],
+        ["Tem quiz novo todo dia?", "Sim, dez pênaltis iguais para todos, uma tentativa por dia."],
+      ],
+    },
     footballgrid: {
       intro:
         "Jogue Football Grid de graça: um jogo da velha do futebol em que cada casa é uma pergunta. Cada linha e cada coluna é um país, um clube ou uma conquista como ganhar a Copa, e você diz um jogador que sirva nas duas. Todo dia sai um tabuleiro novo para todo mundo, quanto mais raras as respostas melhor a sua pontuação, e JOGAR UMA PARTIDA coloca você contra um adversário num 1 contra 1 em que vence quem fizer três em linha.",

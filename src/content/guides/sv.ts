@@ -231,6 +231,44 @@ const sv: GuideSet = {
         ["Är det gratis?", "Ja, på mobil och dator utan nedladdning. SPELA EN MATCH hittar en motståndare på några sekunder."],
       ],
     },
+    footballbingo: {
+      intro:
+        "Spela Fotbollsbingo gratis: var 7:e sekund kommer en fotbollsbild och du klistrar den på en albumsida med 16 rutor. Varje ruta vill ha något: en klubb han har spelat i, hans land, ligan han spelar i nu, hans position, decenniet han föddes eller en titel som VM eller Champions League. Fyll sidan innan dina 3 liv är slut. Varje dag finns en ny sida för alla, och SPELA EN MATCH ställer dig mot en motståndare med samma sida och samma paket.",
+      howTo: [
+        "Öppna paketet. Ledtavlan visar bilden som ropas upp, dess klocka på 7 sekunder och hur många av de 24 bilderna som kommit.",
+        "Dra bilden till en ruta där han passar eller tryck på rutan. En klubb räknas om han spelar där nu eller har spelat där; ligan är den nuvarande.",
+        "Fel ruta river ett av dina 3 liv. För långsam och bilden går längst ner i paketet; andra gången är den borta.",
+        "Två byten skickar tillbaka en bild direkt. Varje rätt bild i rad höjer din svit upp till x5.",
+      ],
+      tips: [
+        "Fyll de svåra rutorna först: en liten klubb eller en titel passar få spelare.",
+        "Varje ruta har minst en egen spelare i paketet.",
+        "Fel ruta stoppar inte klockan: är du osäker kostar ett byte mindre än ett liv.",
+      ],
+      faq: [
+        ["Hur spelar man fotbollsbingo?", "Var 7:e sekund kommer en fotbollsspelare och du klistrar honom på en ruta där han passar: klubb, land, liga, position, decennium eller titel. Fyll alla 16 rutor innan 3 liv är slut."],
+        ["Finns det ett nytt bingo varje dag?", "Ja. Dagens sida är samma för alla och du har ett försök."],
+      ],
+    },
+    footballquiz: {
+      intro:
+        "Spela Fotbollsquiz gratis: en straffsparksläggning där varje straff är en fråga om fotbollsspelare. De fyra svaren sitter i målets fyra hörn; rätt svar är mål, fel svar räddar målvakten. Frågorna handlar om klubbar, landslag, ligor, positioner, ålder, trupper och vinnare av VM eller Champions League. Skjut dagens tio straffar eller spela en match: fem straffar var, sedan sudden death.",
+      howTo: [
+        "Läs frågan och tryck på svaret i hörnet du vill skjuta i. På en dator går även 1 till 4.",
+        "Du har 8 sekunder per straff. Rätt är mål, fel eller inget svar är räddat.",
+        "I en match turas ni om. På motståndarens straff räddar du om du svarar rätt före hen.",
+        "Efter fem straffar vinner den som gjort flest mål; vid lika blir det sudden death.",
+      ],
+      tips: [
+        "Klubbfrågor räknar alla klubbar han har spelat i.",
+        "Ligan är den han spelar i nu.",
+        "På motståndarens straff är snabbhet allt.",
+      ],
+      faq: [
+        ["Hur fungerar quizets straffar?", "Varje straff är en fråga med fyra svar i hörnen. Rätt är mål, fel är räddat."],
+        ["Finns det ett nytt quiz varje dag?", "Ja, tio samma straffar för alla, ett försök om dagen."],
+      ],
+    },
     footballgrid: {
       intro:
         "Spela Football Grid gratis: luffarschack med fotboll där varje ruta är en fråga. Varje rad och varje kolumn är ett land, en klubb eller en bedrift som att vinna VM, och du nämner en fotbollsspelare som passar båda. Varje dag kommer ett nytt rutnät för alla, ju ovanligare svar desto bättre poäng, och SPELA EN MATCH ställer dig mot en motståndare i en 1 mot 1 där tre i rad vinner.",

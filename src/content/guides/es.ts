@@ -233,6 +233,44 @@ const es: GuideSet = {
         ["¿Es gratis y quién es mi rival?", "Es gratis en móvil y ordenador, sin descargas. JUGAR UN PARTIDO te encuentra un rival en segundos y Jugar con un amigo te da un código para enviar."],
       ],
     },
+    footballbingo: {
+      intro:
+        "Juega gratis al Bingo de Fútbol: cada 7 segundos sale un cromo de futbolista y tienes que pegarlo en una página de álbum de 16 huecos. Cada hueco pide algo: un club en el que ha jugado, su país, la liga en la que juega ahora, su posición, la década en que nació o un título como el Mundial o la Champions. Completa la página antes de perder tus 3 vidas. Cada día hay una página nueva para todos, y JUGAR UNA PARTIDA te enfrenta a un rival con la misma página y el mismo sobre.",
+      howTo: [
+        "Abre el sobre. El marcador LED muestra el cromo que sale, su reloj de 7 segundos y cuántos de los 24 cromos han salido.",
+        "Arrastra el cromo a un hueco donde encaje o toca el hueco. Un club cuenta si juega ahí ahora o jugó antes; la liga es la de ahora.",
+        "Un hueco equivocado rompe una de tus 3 vidas. Si tardas, el cromo vuelve al fondo del sobre; la segunda vez desaparece.",
+        "Dos cambios devuelven un cromo al sobre al instante. Cada acierto seguido sube tu racha hasta x5.",
+      ],
+      tips: [
+        "Llena primero los huecos difíciles: un club pequeño o un título encajan con pocos jugadores.",
+        "Cada hueco tiene al menos un jugador propio en el sobre.",
+        "Un hueco equivocado no para el reloj: si dudas, un cambio cuesta menos que una vida.",
+      ],
+      faq: [
+        ["¿Cómo se juega al bingo de fútbol?", "Cada 7 segundos sale un futbolista y lo pegas en un hueco donde encaje: club, país, liga, posición, década o título. Completa los 16 huecos antes de perder 3 vidas."],
+        ["¿Hay un bingo nuevo cada día?", "Sí. La página del día es igual para todos y tienes un intento."],
+      ],
+    },
+    footballquiz: {
+      intro:
+        "Juega gratis al Quiz de Fútbol: una tanda de penaltis en la que cada tiro es una pregunta sobre futbolistas. Las cuatro respuestas están en las esquinas de la portería; acierta y marcas, falla y para el portero. Hay preguntas de clubes, selecciones, ligas, posiciones, edades, plantillas y campeones del Mundial o de la Champions. Tira los diez penaltis de hoy o juega un partido: cinco tiros cada uno y luego muerte súbita.",
+      howTo: [
+        "Lee la pregunta y toca la respuesta en la esquina a la que quieres tirar. En el ordenador también puedes pulsar del 1 al 4.",
+        "Tienes 8 segundos por tiro. Acierto es gol; fallo o nada es parada.",
+        "En un partido os turnáis. En el tiro del rival, responde bien antes que él y lo paras.",
+        "Tras cinco tiros cada uno gana el que más marque; si hay empate, muerte súbita.",
+      ],
+      tips: [
+        "Las preguntas de clubes cuentan todos los clubes en los que ha jugado.",
+        "La liga es donde juega ahora.",
+        "En el tiro del rival, la rapidez lo es todo.",
+      ],
+      faq: [
+        ["¿Cómo funciona la tanda del quiz?", "Cada penalti es una pregunta con cuatro respuestas en las esquinas. Acierto es gol, fallo es parada."],
+        ["¿Hay un quiz nuevo cada día?", "Sí, diez penaltis iguales para todos, un intento al día."],
+      ],
+    },
     footballgrid: {
       intro:
         "Juega gratis a Football Grid: un tres en raya de fútbol en el que cada casilla es una pregunta. Cada fila y cada columna es un país, un club o un logro como ganar el Mundial, y tienes que nombrar a un futbolista que encaje en las dos. Cada día sale una cuadrícula nueva para todos, cuanto más raras tus respuestas mejor puntuación, y JUGAR UN PARTIDO te enfrenta a un rival en un 1 contra 1 donde gana quien haga tres en raya.",

@@ -84,6 +84,8 @@ export const GAME_ROWS: readonly string[] = [
   "penalty\t3\tPenalty Shootout\tTanda de penaltis\tDisputa de Pênaltis\tPenaltı Atışları\tTirs au but\tElfmeterschießen\tRzuty karne\tCalci di rigore\tPenaltyserie\tStraffläggning\tPK戦\t승부차기",
   "streetfootball\t3\tStreet Football\tFútbol callejero\tFutebol de rua\tSokak Futbolu\tFoot de rue\tStraßenfußball\tPiłka uliczna\tCalcio di strada\tStraatvoetbal\tGatufotboll\tストリートサッカー\t스트리트 축구",
   "guessfootballer\t3\tGuess the Footballer\tAdivina el Jugador\tAdivinhe o Jogador\tFutbolcu Bilme Oyunu\tDevine le Footballeur\tErrate den Fußballer\tZgadnij Piłkarza\tIndovina il Calciatore\tRaad de Voetballer\tGissa Fotbollsspelaren\tサッカー選手当てクイズ\t축구 선수 맞히기",
+  "footballbingo\t3\tFootball Bingo\tBingo de Fútbol\tBingo de Futebol\tFutbol Tombalası\tBingo Foot\tFußball-Bingo\tPiłkarskie Bingo\tBingo del Calcio\tVoetbalbingo\tFotbollsbingo\tサッカービンゴ\t축구 빙고",
+  "footballquiz\t3\tFootball Quiz\tQuiz de Fútbol\tQuiz de Futebol\tFutbol Bilgi Yarışması\tQuiz Foot\tFußball-Quiz\tQuiz Piłkarski\tQuiz Calcio\tVoetbalquiz\tFotbollsquiz\tサッカークイズ\t축구 퀴즈",
   "footballgrid\t3\tFootball Grid\t\t\t\t\t\t\t\t\t\tフットボールグリッド\t풋볼 그리드",
   "brickbreaker\t3\tBrick Breaker\t\tQuebra-Blocos\tBlok Kırma\tCasse-briques\t\tŁamacz cegieł\tRompi mattoni\t\t\tブロック崩し\t벽돌깨기",
   "pinball\t3\tPinball\t\t\t\tFlipper\tFlipper\tFlipper\tFlipper\tFlipperkast\tFlipper\tピンボール\t핀볼",

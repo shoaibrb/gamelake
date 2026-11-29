@@ -233,6 +233,44 @@ const fr: GuideSet = {
         ["C'est gratuit ?", "Oui, sur téléphone et ordinateur, sans téléchargement. JOUER UN MATCH trouve un adversaire en quelques secondes."],
       ],
     },
+    footballbingo: {
+      intro:
+        "Joue au Bingo Foot gratuitement : toutes les 7 secondes, une vignette de footballeur sort et tu la colles sur une page d'album de 16 cases. Chaque case demande quelque chose : un club où il a joué, son pays, le championnat où il joue aujourd'hui, son poste, la décennie de sa naissance ou un trophée comme la Coupe du monde ou la Ligue des champions. Remplis la page avant de perdre tes 3 vies. Chaque jour, une nouvelle page pour tout le monde, et JOUER UN MATCH t'oppose à un adversaire avec la même page et le même paquet.",
+      howTo: [
+        "Ouvre le paquet. Le panneau LED montre la vignette appelée, son chrono de 7 secondes et combien des 24 vignettes sont sorties.",
+        "Glisse la vignette sur une case où elle va, ou touche la case. Un club compte s'il y joue ou y a joué ; le championnat est celui d'aujourd'hui.",
+        "Une mauvaise case déchire une de tes 3 vies. Trop lent, la vignette retourne au fond du paquet ; la deuxième fois, elle disparaît.",
+        "Deux échanges renvoient une vignette tout de suite. Chaque bonne vignette d'affilée fait monter ta série jusqu'à x5.",
+      ],
+      tips: [
+        "Remplis d'abord les cases difficiles : un petit club ou un trophée vont à peu de joueurs.",
+        "Chaque case a au moins un joueur à elle dans le paquet.",
+        "Une mauvaise case n'arrête pas le chrono : dans le doute, un échange coûte moins qu'une vie.",
+      ],
+      faq: [
+        ["Comment jouer au bingo foot ?", "Toutes les 7 secondes, un footballeur sort et tu le colles sur une case qui lui va : club, pays, championnat, poste, décennie ou trophée. Remplis les 16 cases avant de perdre 3 vies."],
+        ["Y a-t-il un nouveau bingo chaque jour ?", "Oui. La page du jour est la même pour tous et tu as un essai."],
+      ],
+    },
+    footballquiz: {
+      intro:
+        "Joue au Quiz Foot gratuitement : une séance de tirs au but où chaque tir est une question sur les footballeurs. Les quatre réponses sont dans les coins du but ; la bonne, c'est but, une mauvaise, le gardien l'arrête. Les questions portent sur les clubs d'un joueur, sa sélection, son championnat actuel, son poste, l'âge, les effectifs et les vainqueurs de la Coupe du monde ou de la Ligue des champions. Tire les dix penaltys du jour ou joue un match : cinq tirs chacun, puis mort subite.",
+      howTo: [
+        "Lis la question et touche la réponse dans le coin où tu veux tirer. Sur ordinateur, appuie aussi sur 1 à 4.",
+        "Tu as 8 secondes par tir. Bonne réponse, c'est but ; mauvaise ou aucune, c'est arrêté.",
+        "En match, chacun son tour. Sur le tir de l'adversaire, réponds juste avant lui et tu l'arrêtes.",
+        "Après cinq tirs chacun, le plus de buts gagne ; à égalité, mort subite.",
+      ],
+      tips: [
+        "Les questions de club comptent tous les clubs où il a joué.",
+        "Le championnat, c'est celui où il joue aujourd'hui.",
+        "Sur le tir de l'adversaire, la vitesse fait tout.",
+      ],
+      faq: [
+        ["Comment marche la séance de tirs au but du quiz ?", "Chaque penalty est une question à quatre réponses dans les coins. Bonne réponse, c'est but ; mauvaise, c'est arrêté."],
+        ["Y a-t-il un nouveau quiz chaque jour ?", "Oui, dix tirs identiques pour tous, un essai par jour."],
+      ],
+    },
     footballgrid: {
       intro:
         "Joue gratuitement à Football Grid : un morpion foot où chaque case est une question. Chaque ligne et chaque colonne est un pays, un club ou un exploit comme gagner la Coupe du monde, et tu dois trouver un footballeur qui colle aux deux. Une nouvelle grille sort chaque jour pour tout le monde, plus tes réponses sont rares plus ton score est bon, et JOUER UN MATCH t'oppose à un adversaire en 1 contre 1 où trois cases alignées gagnent.",

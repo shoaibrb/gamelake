@@ -791,6 +791,24 @@ export const SCENES: Record<string, Scene> = {
       ["football", 96, 10, 70, 30],
     ],
   },
+  // Football Bingo: a night stadium under floodlights
+  footballbingo: {
+    c: ["#080f26", "#0d1838", "#060b1d"],
+    blobs: [[50, 8, 360, "rgba(255, 214, 140, 0.10)"]],
+    marks: [
+      ["football", 4, 92, 100, -8],
+      ["football", 96, 10, 70, 30],
+    ],
+  },
+  // Football Quiz: twilight over the stadium
+  footballquiz: {
+    c: ["#140b36", "#33175e", "#18223f"],
+    blobs: [[50, 8, 360, "rgba(255, 179, 107, 0.12)"]],
+    marks: [
+      ["football", 4, 92, 100, -8],
+      ["football", 96, 10, 70, 30],
+    ],
+  },
   // Penalty Shootout: a floodlit night pitch, amber floodlight glow
   penalty: {
     c: ["#050912", "#0d2a1b", "#070d18"],

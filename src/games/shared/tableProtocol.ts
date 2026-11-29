@@ -179,6 +179,8 @@ export const TABLE_GAMES = {
   // Football Grid: a 1v1 match of names; the table judges every name against the player list
   footballgrid: { kind: "turn", seats: { min: 2, max: 2 }, turnS: 25 },
   guessfootballer: { kind: "race", seats: { min: 2, max: 2 }, race: "score", duration: 300 },
+  footballbingo: { kind: "race", seats: { min: 2, max: 2 }, race: "score", duration: 420 },
+  footballquiz: { kind: "race", seats: { min: 2, max: 2 }, race: "score", duration: 180 },
   colorlines: { kind: "race", seats: { min: 2, max: 2 }, race: "score", duration: 900 },
   // Shogi: 1v1, a minute a move (resigning is an act)
   shogi: { kind: "turn", seats: { min: 2, max: 2 }, turnS: 60 },

@@ -38,6 +38,8 @@ import cbnHowToPlay from "./en/how-to-play-color-by-number";
 import linesHowToPlay from "./en/how-to-play-color-lines";
 import fgridHowToPlay from "./en/how-to-play-football-grid";
 import gtfHowToPlay from "./en/how-to-play-guess-the-footballer";
+import fbingoHowToPlay from "./en/how-to-play-football-bingo";
+import fquizHowToPlay from "./en/how-to-play-football-quiz";
 import lingleHowToPlay from "./en/how-to-play-endless-lingle";
 import arrowHowToPlay from "./en/how-to-play-arrow-words";
 import wordTilesHowToPlay from "./en/how-to-play-word-tiles";
@@ -343,6 +345,8 @@ export const articles: Article[] = [
   linesHowToPlay,
   fgridHowToPlay,
   gtfHowToPlay,
+  fbingoHowToPlay,
+  fquizHowToPlay,
   lingleHowToPlay,
   arrowHowToPlay,
   wordTilesHowToPlay,

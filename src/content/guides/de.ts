@@ -233,6 +233,44 @@ const de: GuideSet = {
         ["Ist es kostenlos?", "Ja, auf Handy und Computer ohne Download. MATCH SPIELEN findet in Sekunden einen Gegner."],
       ],
     },
+    footballbingo: {
+      intro:
+        "Spiel Fußball-Bingo kostenlos: Alle 7 Sekunden kommt ein Fußballer-Sticker, und du klebst ihn auf eine Albumseite mit 16 Feldern. Jedes Feld will etwas: einen Verein, für den er gespielt hat, sein Land, seine aktuelle Liga, seine Position, das Jahrzehnt seiner Geburt oder einen Titel wie die WM oder die Champions League. Füll die Seite, bevor deine 3 Leben weg sind. Jeden Tag gibt es eine neue Seite für alle, und MATCH SPIELEN stellt dich gegen einen Gegner mit derselben Seite und demselben Päckchen.",
+      howTo: [
+        "Öffne das Päckchen. Die LED-Tafel zeigt den aktuellen Sticker, seine 7-Sekunden-Uhr und wie viele der 24 Sticker schon dran waren.",
+        "Zieh den Sticker auf ein passendes Feld oder tippe das Feld an. Ein Verein zählt, wenn er dort spielt oder gespielt hat; die Liga ist die aktuelle.",
+        "Ein falsches Feld zerreißt eines deiner 3 Leben. Zu langsam, und der Sticker geht ans Ende des Päckchens; beim zweiten Mal ist er weg.",
+        "Zwei Tausche schicken einen Sticker sofort zurück. Jeder richtige Sticker in Folge erhöht deine Serie bis x5.",
+      ],
+      tips: [
+        "Füll zuerst die schweren Felder: Ein kleiner Verein oder ein Titel passt zu wenigen Spielern.",
+        "Jedes Feld hat mindestens einen eigenen Spieler im Päckchen.",
+        "Ein falsches Feld stoppt die Uhr nicht: Im Zweifel kostet ein Tausch weniger als ein Leben.",
+      ],
+      faq: [
+        ["Wie spielt man Fußball-Bingo?", "Alle 7 Sekunden kommt ein Fußballer, und du klebst ihn auf ein passendes Feld: Verein, Land, Liga, Position, Jahrzehnt oder Titel. Füll alle 16 Felder, bevor 3 Leben weg sind."],
+        ["Gibt es jeden Tag ein neues Bingo?", "Ja. Die Tagesseite ist für alle gleich, und du hast einen Versuch."],
+      ],
+    },
+    footballquiz: {
+      intro:
+        "Spiel das Fußball-Quiz kostenlos: ein Elfmeterschießen, bei dem jeder Schuss eine Frage über Fußballer ist. Die vier Antworten stehen in den vier Ecken des Tors; die richtige ist ein Tor, eine falsche hält der Torwart. Gefragt wird nach Vereinen, Nationalteams, Ligen, Positionen, Alter, Kadern und WM- oder Champions-League-Siegern. Schieß die zehn Elfer des Tages oder spiel ein Match: fünf Schüsse für jeden, dann Sudden Death.",
+      howTo: [
+        "Lies die Frage und tippe die Antwort in der Ecke an, in die du schießen willst. Am Computer gehen auch die Tasten 1 bis 4.",
+        "Du hast 8 Sekunden pro Schuss. Richtig ist Tor, falsch oder keine Antwort ist gehalten.",
+        "Im Match schießt ihr abwechselnd. Beim Schuss des Gegners hältst du, wenn du vor ihm richtig antwortest.",
+        "Nach fünf Schüssen gewinnt, wer mehr trifft; bei Gleichstand Sudden Death.",
+      ],
+      tips: [
+        "Vereinsfragen zählen alle Vereine, für die er gespielt hat.",
+        "Die Liga ist die, in der er jetzt spielt.",
+        "Beim Schuss des Gegners zählt nur Tempo.",
+      ],
+      faq: [
+        ["Wie funktioniert das Elfmeterschießen im Quiz?", "Jeder Elfer ist eine Frage mit vier Antworten in den Ecken. Richtig ist Tor, falsch ist gehalten."],
+        ["Gibt es jeden Tag ein neues Quiz?", "Ja, zehn gleiche Elfer für alle, ein Versuch am Tag."],
+      ],
+    },
     footballgrid: {
       intro:
         "Spiele Football Grid kostenlos: Fußball Tic Tac Toe, bei dem jedes Feld eine Frage ist. Jede Zeile und jede Spalte ist ein Land, ein Verein oder ein Erfolg wie der WM-Titel, und du nennst einen Fußballer, der zu beidem passt. Jeden Tag gibt es ein neues Raster für alle, je seltener deine Antworten, desto besser dein Ergebnis, und MATCH SPIELEN stellt dich in einem 1 gegen 1 gegen einen Gegner, bei dem drei Felder in einer Reihe gewinnen.",

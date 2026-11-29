@@ -233,6 +233,44 @@ const tr: GuideSet = {
         ["Ücretsiz mi, rakibim kim?", "Telefonda ve bilgisayarda ücretsiz, indirme yok. MAÇ OYNA saniyeler içinde rakip bulur, Arkadaşınla oyna ise gönderebileceğin bir kod verir."],
       ],
     },
+    footballbingo: {
+      intro:
+        "Futbol Tombalası'nı ücretsiz oyna: her 7 saniyede bir futbolcu çıkartması çıkar ve onu 16 yuvalı bir albüm sayfasına yapıştırırsın. Her yuva bir şey ister: oynadığı bir kulüp, ülkesi, şu an oynadığı lig, mevkisi, doğduğu on yıl ya da Dünya Kupası veya Şampiyonlar Ligi gibi bir kupa. 3 canın bitmeden sayfayı doldur. Her gün herkes için yeni bir sayfa var; MAÇ OYNA seni aynı sayfa ve aynı paketle bir rakibin karşısına çıkarır.",
+      howTo: [
+        "Paketi aç. LED tabelada çıkan çıkartma, 7 saniyelik süresi ve 24 çıkartmanın kaçının çıktığı görünür.",
+        "Çıkartmayı uyduğu bir yuvaya sürükle ya da yuvaya dokun. Kulüp, şu an ya da daha önce oynadıysa sayılır; lig şu anki ligidir.",
+        "Yanlış yuva 3 canından birini yırtar. Geç kalırsan çıkartma paketin sonuna döner; ikinci kez gelirse çıkar.",
+        "İki değiştirme hakkı çıkartmayı hemen geri yollar. Arka arkaya her doğru seriyi x5'e kadar artırır.",
+      ],
+      tips: [
+        "Önce zor yuvaları doldur: küçük bir kulüp ya da bir kupa az oyuncuya uyar.",
+        "Her yuvanın pakette en az bir kendi oyuncusu vardır.",
+        "Yanlış yuva süreyi durdurmaz: emin değilsen değiştirmek bir candan ucuzdur.",
+      ],
+      faq: [
+        ["Futbol tombalası nasıl oynanır?", "Her 7 saniyede bir futbolcu çıkar ve onu uyduğu bir yuvaya yapıştırırsın: kulüp, ülke, lig, mevki, on yıl ya da kupa. 3 canın bitmeden 16 yuvayı doldur."],
+        ["Her gün yeni bir sayfa var mı?", "Evet. Günün sayfası herkes için aynıdır ve bir hakkın vardır."],
+      ],
+    },
+    footballquiz: {
+      intro:
+        "Futbol Bilgi Yarışması'nı ücretsiz oyna: her atışın futbolcularla ilgili bir soru olduğu bir penaltı serisi. Dört cevap kalenin dört köşesindedir; doğruyu seçersen gol, yanlışı seçersen kaleci kurtarır. Sorular kulüpler, milli takımlar, ligler, mevkiler, yaş, kadrolar ve Dünya Kupası ya da Şampiyonlar Ligi şampiyonları üzerinedir. Bugünün on penaltısını at ya da maç oyna: herkese beş atış, sonra ani ölüm.",
+      howTo: [
+        "Soruyu oku ve atmak istediğin köşedeki cevaba dokun. Bilgisayarda 1–4 tuşlarını da kullanabilirsin.",
+        "Her atış için 8 saniyen var. Doğru cevap gol, yanlış ya da cevapsız kurtarış.",
+        "Maçta sırayla atarsınız. Rakibin atışında, ondan önce doğru cevaplarsan kurtarırsın.",
+        "Beşer atıştan sonra çok gol atan kazanır; eşitlikte ani ölüm.",
+      ],
+      tips: [
+        "Kulüp soruları oynadığı tüm kulüpleri sayar.",
+        "Lig, şu an oynadığı ligdir.",
+        "Rakibin atışında hız her şeydir.",
+      ],
+      faq: [
+        ["Penaltılı bilgi yarışması nasıl oynanır?", "Her penaltı köşelerde dört cevabı olan bir sorudur. Doğru gol, yanlış kurtarış."],
+        ["Her gün yeni sorular var mı?", "Evet, herkes için aynı on penaltı, günde bir hak."],
+      ],
+    },
     footballgrid: {
       intro:
         "Football Grid'i ücretsiz oyna: her karenin bir soru olduğu futbol XOX'u. Her satır ve sütun bir ülke, bir kulüp ya da Dünya Kupası kazanmak gibi bir başarı; ikisine de uyan bir futbolcu yazıyorsun. Her gün herkes için yeni bir tablo çıkar, cevapların ne kadar nadirse puanın o kadar iyi olur, MAÇ YAP ise seni üçü yan yana yapanın kazandığı 1'e 1 bir maçta bir rakiple eşleştirir.",

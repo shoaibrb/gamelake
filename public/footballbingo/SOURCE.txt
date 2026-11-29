@@ -1,0 +1,4 @@
+feats.json: built 29 Nov 2026 from the two player lists already on the site. For each player of
+/guessfootballer/players.json (Wikidata, CC0) it holds the winner bits of the same name in /footballgrid/players.json
+(1 = World Cup winner, 2 = Champions League / European Cup winner, from English Wikipedia's winner categories: facts
+only), or -1 when the name isn't in that list. Football Bingo deals only players whose bits are known.

@@ -2370,3 +2370,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 Archivo and IBM Plex Mono (public/fonts/guessfootballer/)
 Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo); Copyright 2017 IBM Corp.
 This Font Software is licensed under the SIL Open Font License, Version 1.1 (see the full licence text above), via Fontsource.
+
+Anton (public/fonts/footballbingo.css), Copyright 2020 The Anton Project Authors (https://github.com/googlefonts/AntonFont), and
+Teko (public/fonts/footballquiz.css), Copyright 2014 Indian Type Foundry (info@indiantypefoundry.com): SIL Open Font License 1.1
+(see the full licence text above), via Fontsource. Chakra Petch and Rubik are listed above.

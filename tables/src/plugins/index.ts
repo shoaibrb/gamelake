@@ -51,6 +51,8 @@ import { colorbynumber } from "./colorbynumber";
 import { colorlines } from "./colorlines";
 import { footballgrid } from "./footballgrid";
 import { guessfootballer } from "./guessfootballer";
+import { footballbingo } from "./footballbingo";
+import { footballquiz } from "./footballquiz";
 import { shogi } from "./shogi";
 import { koikoi } from "./koikoi";
 import { penalty } from "./penalty";
@@ -170,6 +172,8 @@ export const PLUGINS: Record<TableGame, Plugin> = {
   colorlines,
   footballgrid,
   guessfootballer,
+  footballbingo,
+  footballquiz,
   shogi,
   koikoi,
   penalty,
