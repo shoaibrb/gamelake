@@ -4301,6 +4301,15 @@ From Admin › Games (30 days) and a phone/desktop sweep of the 45 most opened g
 - Christmas Quiz "Read aloud" (side card `host`, mode `host`): the host reads a question, Show the answer, Next; See all
   questions lists them with answers; Print portals a copy under <body> (`data-gl-print-me`) and sets html `data-gl-print`
   (print rule in globals.css). Reading to the end, See all or Print records `xmasquiz-host` as practice.
+- Question of the day (29 Nov 2026): every talk and guess deck's start card (VelvetTitle `today`) and the reader list show one card
+  of that deck a day (`DailyQuestion.tsx`, `dailyCard`: shuffled walk per lap, the player's own day, nothing on the server render),
+  with "A new one in …" and Remind me (the 9 am push, opening the deck's page). ComeBack says "A new question of the day tomorrow"
+  on the decks' end cards.
+- Christmas page: a third button "Read the quiz aloud to your group" opens the quiz at `#host` (Read aloud at once; RoomFrame's
+  `linkedIn` skips the start card for `#host`).
+- Escape Room: Play solo / Play online pressed before the page knows whether the table server answers (`table.available` null,
+  the first 1–2 s on a slow phone, and every press replayed by earlyTap) used to say "Online play isn't available" and drop the
+  press; `begin()` now keeps it and runs it when the answer comes.
 - Tests (outside the repo, /home/claude/tests/quit): `scan.py ph|pc` (start-card button contrast by pixel diff), `fit.py`
   (controls under the tab bar, iPhone profile), `t_pair.py`, `t_draw.py` (pages dev 8790 + tables 8788), `t_xq_chess.py`.
 

@@ -261,6 +261,11 @@ export function ChristmasView({ locale }: { locale: Locale }) {
                     <span aria-hidden="true">🔔</span> {w.xm.cta2}
                   </Link>
                 )}
+                {quiz && (
+                  <Link href={`${entryHref(locale, quiz)}#host`} className={x.ghost}>
+                    <span aria-hidden="true">📣</span> {w.xm.cta3}
+                  </Link>
+                )}
               </div>
               <BundleBrand id="xmas" place="page" locale={locale} className={x.sponsor} />
               <OccasionClock

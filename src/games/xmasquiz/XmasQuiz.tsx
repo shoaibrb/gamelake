@@ -199,6 +199,11 @@ export function XmasQuiz({ locale, pack: fixedPack }: { locale: Locale; pack?: P
     if (code) {
       setMode("online");
       void table.join(code.toUpperCase());
+    } else if (window.location.hash === "#host") {
+      // the Christmas page's "Read the quiz aloud" button opens Read aloud straight away
+      window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
+      setMode("host");
+      startHost();
     } else if (!ny && takeDailyLink()) {
       setMode("daily");
     }

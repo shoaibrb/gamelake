@@ -296,6 +296,36 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
     toastN.current++;
     setToast({ t, k, n: toastN.current });
   };
+  /** Play solo / Play online. Until the page knows whether the table server answers (`table.available` is null for
+   *  the first second or two on a slow phone) the press is kept and played as soon as it does: a tap on the case file
+   *  right after the page showed used to answer "Online play isn't available" and lose the press (29 Nov 2026). */
+  const wanted = useRef<{ kind: "solo" | "online"; id: string } | null>(null);
+  const begin = (kind: "solo" | "online", id: string) => {
+    if (table.available === null && !embedded) {
+      wanted.current = { kind, id };
+      setPicked(id);
+      if (kind === "solo") setMode("solo");
+      return;
+    }
+    wanted.current = null;
+    if (!onlineMode(table, embedded, "online", o.online).length) {
+      setMode("files");
+      return flash(x.needOnline, "no");
+    }
+    table.setProblem(null);
+    setPicked(id);
+    if (kind === "solo") {
+      setRoom(0);
+      setMode("solo");
+      void table.invite(1, { case: id, solo: "1" });
+    } else setMode("online");
+  };
+  useEffect(() => {
+    const w = wanted.current;
+    if (w && table.available !== null) begin(w.kind, w.id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [table.available]);
+
   useEffect(() => {
     if (!toast) return;
     const id = setTimeout(() => setToast(null), 2600);
@@ -973,15 +1003,10 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
                   onClick={() => {
                     unlock();
                     vel.sfx.pick();
-                    if (!onlineMode(table, embedded, "online", o.online).length)
-                      return flash(x.needOnline, "no");
-                    table.setProblem(null);
-                    setPicked(cs.id);
-                    setRoom(0);
-                    setMode("solo");
-                    void table.invite(1, { case: cs.id, solo: "1" });
+                    // phones play the room full screen; ask now, while we have the click (the page frame does the rest)
                     if (window.matchMedia("(pointer: coarse)").matches)
                       window.dispatchEvent(new Event("gl-want-full"));
+                    begin("solo", cs.id);
                   }}
                 >
                   {x.playSolo}
@@ -992,14 +1017,9 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
                   onClick={() => {
                     unlock();
                     vel.sfx.pick();
-                    if (!onlineMode(table, embedded, "online", o.online).length)
-                      return flash(x.needOnline, "no");
-                    table.setProblem(null);
-                    setPicked(cs.id);
-                    setMode("online");
-                    // phones play the room full screen; ask now, while we have the click (the page frame does the rest)
                     if (window.matchMedia("(pointer: coarse)").matches)
                       window.dispatchEvent(new Event("gl-want-full"));
+                    begin("online", cs.id);
                   }}
                 >
                   {x.invite}

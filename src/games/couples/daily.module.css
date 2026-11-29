@@ -1,0 +1,59 @@
+/* Question of the day on a deck's start card, in the game's own Velvet colours (the same tint as "Partner not with you?") */
+.box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 46ch;
+  margin-top: 4px;
+  padding: 12px 14px;
+  border: 1px solid color-mix(in srgb, var(--v-accent) 45%, transparent);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--v-accent) 9%, transparent);
+  color: var(--v-ink);
+  text-align: left;
+}
+.kicker {
+  font: 800 0.74rem/1.2 var(--font-sans, Figtree, system-ui, sans-serif);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--v-kicker, var(--v-ink));
+}
+.q {
+  margin: 0;
+  font: 600 clamp(1rem, 2.4cqi, 1.15rem) / 1.35 var(--v-title-font, var(--font-sans, Figtree, system-ui, sans-serif));
+}
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  font-size: 0.82rem;
+  line-height: 1.3;
+  color: var(--v-soft, var(--v-ink));
+}
+.btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid color-mix(in srgb, var(--v-ink) 35%, transparent);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--v-ink);
+  font: 700 0.85rem/1 var(--font-sans, Figtree, system-ui, sans-serif);
+  cursor: pointer;
+}
+.btn:focus-visible {
+  outline: 3px solid var(--v-accent2, var(--v-accent));
+  outline-offset: 2px;
+}
+.btn:disabled {
+  opacity: 0.6;
+}
+.err {
+  font-size: 0.8rem;
+  color: var(--v-ink);
+}

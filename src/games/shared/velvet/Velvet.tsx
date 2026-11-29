@@ -179,8 +179,11 @@ export function VelvetTitle({
   pair,
   side,
   quit,
+  today,
 }: {
   locale: Locale;
+  /** A card under the tagline (the decks' question of the day). */
+  today?: ReactNode;
   /** One more way in, drawn like "Partner not with you?" under the title (This or That: today's Daily 5, and back to the packs). */
   side?: { title: string; sub?: string; onClick: () => void; icon: "sun" | "back" };
   /** Menu laid this card over a game in progress: leave that game and go back to the start card (both ways to play). */
@@ -252,6 +255,7 @@ export function VelvetTitle({
         <span className={v.kicker}>{kicker ?? t.kicker}</span>
         <h2 className={v.name}>{title}</h2>
         {tagline && <p className={v.tagline}>{tagline}</p>}
+        {today}
         {stepList(`${v.steps}${children || pair ? ` ${v.stepsWide}` : ""}`)}
         {children && play && (
           <button type="button" className={`${v.go} ${v.heroGo} ${v.quickGo}`} onClick={play.onClick} disabled={play.disabled} data-v-leave>

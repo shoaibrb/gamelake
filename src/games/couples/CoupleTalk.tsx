@@ -20,6 +20,7 @@ import { loadSeen, saveSeen } from "./seen";
 import { coupleStrings } from "./strings";
 import type { DeckMeta, Item } from "./types";
 import s from "./couples.module.css";
+import { DailyQuestion } from "./DailyQuestion";
 import { useVelvet, VelvetRoot, VelvetTitle, VGroup, VChoice, velvetEnd, velvetCss, NoteJar } from "../shared/velvet/Velvet";
 
 type Mode = "same" | "online";
@@ -287,7 +288,7 @@ export function CoupleTalk({ locale, meta, items }: { locale: Locale; meta: Deck
   // the title card, also laid over a deck in progress by Menu (VelvetFrame's peek)
   const packs = [...meta.packs.map((p) => ({ id: p.id, name: p.name[locale], eg: p.eg[locale] })), { id: "mix", name: meta.fixed ? t.allName : t.mixName, eg: meta.fixed ? "" : t.allName }];
   const titleCard = (
-    <VelvetTitle locale={locale} title={meta.name[locale]} tagline={meta.intro[locale]} steps={meta.quickstart[locale]} play={{ label: x.start, onClick: start }} quit={g ? () => toMode("same") : undefined} pair={!g && modes.some((m) => m.id === "online") ? { table, name: meta.name[locale], options: { pack, ...(meta.rounds.length > 1 && !meta.fixed ? { rounds: String(count) } : {}) }, summary: [meta.packs.length > 1 ? packs.find((p) => p.id === pack)?.name : null, !meta.fixed && meta.rounds.length > 1 ? t.talk.size(count) : null].filter(Boolean).join(" · ") || undefined, onSame: start, onAlone: () => { start(); setList(true); setAloneOff(true); }, onJoined: () => toMode("online") } : undefined} emblem={jar ? <NoteJar left={21} /> : undefined}>
+    <VelvetTitle today={<DailyQuestion locale={locale} deck={meta.id} items={items} />} locale={locale} title={meta.name[locale]} tagline={meta.intro[locale]} steps={meta.quickstart[locale]} play={{ label: x.start, onClick: start }} quit={g ? () => toMode("same") : undefined} pair={!g && modes.some((m) => m.id === "online") ? { table, name: meta.name[locale], options: { pack, ...(meta.rounds.length > 1 && !meta.fixed ? { rounds: String(count) } : {}) }, summary: [meta.packs.length > 1 ? packs.find((p) => p.id === pack)?.name : null, !meta.fixed && meta.rounds.length > 1 ? t.talk.size(count) : null].filter(Boolean).join(" · ") || undefined, onSame: start, onAlone: () => { start(); setList(true); setAloneOff(true); }, onJoined: () => toMode("online") } : undefined} emblem={jar ? <NoteJar left={21} /> : undefined}>
       {meta.packs.length > 1 && (
         <VGroup label={t.packTitle}>
           {packs.map((p) => (
@@ -320,6 +321,7 @@ export function CoupleTalk({ locale, meta, items }: { locale: Locale; meta: Deck
           {reader && (
             <div className={s.readerHead}>
               <h2>{x.listTitle(g.rounds.length)}</h2>
+              <DailyQuestion locale={locale} deck={meta.id} items={items} />
               <button type="button" className={s.go} onClick={() => { setList(false); setReader(false); vel.sfx.pick(); }}>
                 {x.asGame}
               </button>

@@ -130,7 +130,7 @@ export function roomEnd(kicker: string) {
 function linkedIn() {
   if (typeof window === "undefined") return false;
   const q = new URLSearchParams(window.location.search);
-  return q.has("table") || q.has("play") || window.location.hash === "#daily";
+  return q.has("table") || q.has("play") || window.location.hash === "#daily" || window.location.hash === "#host";
 }
 
 export function RoomFrame({
