@@ -2727,3 +2727,38 @@ button.tr:hover {
   color: #eef3fa;
   font-weight: 700;
 }
+
+/* Admin › Pages (approved mockup): Export after the period on computers; on phones the period is a full-width switch under the title */
+.headWide .headActions {
+  order: 3;
+}
+.headWide > :first-child {
+  flex: 1;
+}
+@media (max-width: 760px) {
+  .headWide {
+    flex-wrap: wrap;
+  }
+  .headWide .headActions {
+    order: 0;
+  }
+  .headWide .periodPick {
+    display: none;
+  }
+  .headWide .periodSeg {
+    display: flex;
+    order: 5;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 3px;
+  }
+  .headWide .periodSeg button {
+    flex: 1;
+    padding: 8px 0;
+    font-size: 13px;
+  }
+  .headWide h1 {
+    font-size: 30px;
+    line-height: 36px;
+  }
+}

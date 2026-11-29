@@ -9,6 +9,8 @@
  * rounds      one row per game round in a visit: opened (came from opening the page), started, result
  *             (finish / quit / '' = left mid-game without the page saying so), play again, active seconds.
  * visit_acts  shares, invites, joins, quick matches, rematches.
+ * page_views  every page seen in a visit, in order (n = 1 is the page it arrived on), with its own active seconds and what
+ *             it is (kind + ref): Admin › Pages. Kept 100 days (the longest period there is 90).
  * filtered    daily count of requests dropped as bots by their user agent.
  * Rows older than 400 days are deleted.
  */
@@ -56,6 +58,13 @@ export const INSIGHTS_SCHEMA = [
   `CREATE INDEX IF NOT EXISTS visit_acts_day ON visit_acts (day)`,
   `CREATE INDEX IF NOT EXISTS visit_acts_sid ON visit_acts (sid)`,
   `CREATE TABLE IF NOT EXISTS filtered (day TEXT NOT NULL, kind TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, kind))`,
+  `CREATE TABLE IF NOT EXISTS page_views (
+    sid TEXT NOT NULL, n INTEGER NOT NULL, day TEXT NOT NULL, at INTEGER NOT NULL,
+    path TEXT NOT NULL, kind TEXT NOT NULL, ref TEXT NOT NULL DEFAULT '', locale TEXT NOT NULL DEFAULT 'en', active_s INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (sid, n)
+  )`,
+  `CREATE INDEX IF NOT EXISTS page_views_day ON page_views (day, path)`,
+  `CREATE INDEX IF NOT EXISTS page_views_ref ON page_views (ref, day) WHERE ref <> ''`,
 ];
 
 const now = () => Math.floor(Date.now() / 1000);
@@ -150,7 +159,11 @@ type VisitBody = {
   sid?: string; c?: number; uid?: string; h?: number; staff?: number; src?: string; lp?: string; loc?: string; views?: number; act?: number; tz?: number;
   plays?: { seq: number; g: string; m: string; op: number; st: number; r: string; ag: number; act: number; at: number; tp?: number; mn?: number }[];
   acts?: { k: string; g: string; c?: string; i?: string; t?: number }[];
+  pg?: { n: number; p: string; k: string; r: string; at: number; act: number }[];
 };
+/** Page kinds (src/lib/visit.ts visitView): guide, game, category, home, hub, other. */
+const PAGE_KINDS = new Set(["g", "p", "c", "h", "u", "o"]);
+const PAGE_PATH = /^\/[\w\-.~%/]{0,99}$/;
 
 /**
  * The browser id cookie: random, first-party, HttpOnly, sent only to /api/ (never with pages, games or pictures),
@@ -243,6 +256,20 @@ export async function recordVisit(db: D1Database, req: Request, country: string,
         .bind(sid, at, dayOf(at), a.k, isId(a.g) ? a.g : "", isCode(a.c) ? a.c : "", isInfo(a.i) ? a.i : ""),
     );
   }
+  for (const g of (Array.isArray(b.pg) ? b.pg : []).slice(0, 40)) {
+    if (!PAGE_KINDS.has(g?.k) || typeof g.p !== "string" || !PAGE_PATH.test(g.p)) continue;
+    const n = Math.max(1, Math.min(100000, Number(g.n) | 0));
+    const at = Math.min(t, Math.max(t - 86400, Number(g.at) | 0));
+    const ref = typeof g.r === "string" && /^[a-z0-9-]{1,100}$/.test(g.r) ? g.r : "";
+    stmts.push(
+      db
+        .prepare(
+          `INSERT INTO page_views (sid, n, day, at, path, kind, ref, locale, active_s) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+           ON CONFLICT(sid, n) DO UPDATE SET active_s = MAX(active_s, excluded.active_s)`,
+        )
+        .bind(sid, n, dayOf(at), at, g.p, g.k, ref, loc, Math.max(0, Math.min(86400, Number(g.act) | 0))),
+    );
+  }
   await db.batch(stmts);
   if (Math.random() < 0.002) {
     const cut = dayOf(t - 400 * 86400);
@@ -252,6 +279,7 @@ export async function recordVisit(db: D1Database, req: Request, country: string,
         db.prepare("DELETE FROM visit_acts WHERE day < ?").bind(cut),
         db.prepare("DELETE FROM visits WHERE day < ?").bind(cut),
         db.prepare("DELETE FROM filtered WHERE day < ?").bind(cut),
+        db.prepare("DELETE FROM page_views WHERE day < ?").bind(dayOf(t - 100 * 86400)),
       ])
       .catch(() => {});
   }
@@ -995,3 +1023,76 @@ export async function sourceList(db: D1Database, range: number) {
   };
 }
 
+
+
+/* ------------------------------------------------------------------ Admin › Pages */
+
+/** A page view the visitor left from at once: no page after it, no game started after it, under 10 active seconds. */
+const LEFT = `NOT EXISTS (SELECT 1 FROM page_views q WHERE q.sid = p.sid AND q.n > p.n)
+  AND NOT EXISTS (SELECT 1 FROM rounds r WHERE r.sid = p.sid AND r.started = 1 AND r.at >= p.at) AND p.active_s < 10`;
+/** Went on to start a game in the same visit (on this page or a later one). */
+const PLAYED = `EXISTS (SELECT 1 FROM rounds r WHERE r.sid = p.sid AND r.started = 1 AND r.at >= p.at)`;
+const PV = `FROM page_views p JOIN visits v ON v.sid = p.sid WHERE ${REAL}`;
+
+/** Every page opened in the period: views, people, arrivals, time, left at once, then played. */
+export async function pagesList(db: D1Database, range: number) {
+  const { since, prevSince } = sinceOf(range);
+  const { all } = runner(db);
+  const totals = (where: string) =>
+    `SELECT COUNT(*) AS views, COUNT(DISTINCT ${WHO}) AS people, SUM(p.kind = 'g') AS guides,
+            COUNT(DISTINCT CASE WHEN p.kind = 'g' THEN p.path END) AS guidePages, SUM(p.kind = 'g' AND ${PLAYED}) AS guidePlayed
+     ${PV} AND ${where}`;
+  const [rows, now, prev] = await Promise.all([
+    all<{ path: string; kind: string; ref: string; locale: string; views: number; people: number; land: number; act: number; left: number; played: number }>(
+      `SELECT p.path, MAX(p.kind) AS kind, MAX(p.ref) AS ref, MAX(p.locale) AS locale, COUNT(*) AS views, COUNT(DISTINCT ${WHO}) AS people,
+              SUM(p.n = 1) AS land, CAST(AVG(p.active_s) AS INTEGER) AS act, SUM(${LEFT}) AS left, SUM(${PLAYED}) AS played
+       ${PV} AND p.day >= ? GROUP BY p.path ORDER BY views DESC LIMIT 5000`,
+      since,
+    ),
+    all<{ views: number; people: number; guides: number; guidePages: number; guidePlayed: number }>(totals("p.day >= ?"), since),
+    all<{ views: number; people: number; guides: number; guidePages: number; guidePlayed: number }>(totals("p.day >= ? AND p.day < ?"), prevSince, since),
+  ]);
+  return { range, since, rows, now: now[0] ?? null, prev: prev[0] ?? null };
+}
+
+/** One page: views a day, where its readers came from, what they did next, and the same page in other languages. */
+export async function pageDetail(db: D1Database, path: string, range: number, game: string) {
+  const { since } = sinceOf(range);
+  const { all } = runner(db);
+  const [days, from, next, info] = await Promise.all([
+    all<{ d: string; n: number }>(`SELECT p.day AS d, COUNT(*) AS n ${PV} AND p.day >= ? AND p.path = ? GROUP BY p.day ORDER BY p.day`, since, path),
+    // a page reached from another GameLake page came from inside; the page a visit arrived on keeps the visit's source
+    all<{ source: string; n: number }>(
+      `SELECT CASE WHEN p.n = 1 THEN v.source ELSE '@inside' END AS source, COUNT(*) AS n ${PV} AND p.day >= ? AND p.path = ? GROUP BY 1 ORDER BY n DESC LIMIT 200`,
+      since,
+      path,
+    ),
+    all<{ views: number; act: number; played: number; game: number; other: number; guide: number; page: number }>(
+      `SELECT COUNT(*) AS views, CAST(AVG(p.active_s) AS INTEGER) AS act, SUM(${PLAYED}) AS played,
+              SUM(EXISTS (SELECT 1 FROM rounds r WHERE r.sid = p.sid AND r.started = 1 AND r.at >= p.at AND r.game = ?)) AS game,
+              SUM(${PLAYED} AND NOT EXISTS (SELECT 1 FROM rounds r WHERE r.sid = p.sid AND r.started = 1 AND r.at >= p.at AND r.game = ?)) AS other,
+              SUM(NOT ${PLAYED} AND EXISTS (SELECT 1 FROM page_views q WHERE q.sid = p.sid AND q.n > p.n AND q.kind = 'g')) AS guide,
+              SUM(NOT ${PLAYED} AND NOT EXISTS (SELECT 1 FROM page_views q WHERE q.sid = p.sid AND q.n > p.n AND q.kind = 'g')
+                  AND EXISTS (SELECT 1 FROM page_views q WHERE q.sid = p.sid AND q.n > p.n)) AS page
+       ${PV} AND p.day >= ? AND p.path = ?`,
+      game,
+      game,
+      since,
+      path,
+    ),
+    all<{ kind: string; ref: string }>(`SELECT p.kind, p.ref FROM page_views p WHERE p.day >= ? AND p.path = ? LIMIT 1`, since, path),
+  ]);
+  const kind = info[0]?.kind ?? "";
+  const ref = info[0]?.ref ?? "";
+  const langs = ref
+    ? await all<{ locale: string; path: string; n: number }>(
+        `SELECT p.locale, MAX(p.path) AS path, COUNT(*) AS n FROM page_views p JOIN visits v ON v.sid = p.sid
+         WHERE ${REAL} AND p.ref = ? AND p.ref <> '' AND p.day >= ? AND p.kind = ? AND p.path <> ? GROUP BY p.locale ORDER BY n DESC`,
+        ref,
+        since,
+        kind,
+        path,
+      )
+    : [];
+  return { range, path, days, from, next: next[0] ?? null, langs };
+}

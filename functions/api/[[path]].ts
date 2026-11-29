@@ -19,7 +19,7 @@ import { BUNDLES, MAX_IMAGE_CHARS, SPONSOR_SCHEMA, cleanDates, cleanHex, cleanLa
 import { repoOf } from "../../src/lib/repoUrl";
 import { REPORT_KINDS, REPORT_SCHEMA, REPORT_STATUSES, deviceSummary } from "../../server/contributions";
 import { SOCIAL_MIGRATIONS, SOCIAL_SCHEMA, deleteSocialRows, nextNote, socialRoutes } from "../../server/social";
-import { INSIGHTS_MIGRATIONS, INSIGHTS_SCHEMA, countFiltered, countryInsights, countryList, gameInsights, groups, insights, invitesByGame, people, person, recordVisit, sourceList } from "../../server/insights";
+import { INSIGHTS_MIGRATIONS, INSIGHTS_SCHEMA, countFiltered, countryInsights, countryList, gameInsights, groups, insights, invitesByGame, pageDetail, pagesList, people, person, recordVisit, sourceList } from "../../server/insights";
 import { HEALTH_SCHEMA, healthRoutes, readSwitches, recordError } from "../../server/health";
 import { chatAppeal, moderationRoutes } from "../../server/moderation";
 import { ACCOUNT_SCHEMA, accountRoutes } from "../../server/account";
@@ -1707,6 +1707,13 @@ async function admin(db: D1Database, path: string, method: string, url: URL, req
       return json(await gameInsights(db, id, range));
     }
     if (path === "insights/countries") return json(await countryList(db, range));
+    if (path === "insights/pages") return json(await pagesList(db, range));
+    if (path === "insights/page") {
+      const p = url.searchParams.get("path") ?? "";
+      const g = url.searchParams.get("game") ?? "";
+      if (!/^\/[\w\-.~%/]{0,99}$/.test(p) || (g && !/^[a-z0-9]{2,24}$/.test(g))) return fail(400, "bad_page");
+      return json(await pageDetail(db, p, range, g));
+    }
     if (path === "insights/sources") return json(await sourceList(db, range));
     if (path === "insights/invites") return json(await invitesByGame(db, range));
     if (path === "insights/groups") return json(await groups(db, range));

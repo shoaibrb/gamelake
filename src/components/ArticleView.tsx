@@ -327,7 +327,7 @@ export function ArticleView({ article }: { article: LocalizedArticle }) {
 
   return (
     <SiteShell locale={locale} alternates={articleSwitcher(article.source)}>
-      <PageTracker page="guide" locale={locale} />
+      <PageTracker page="guide" locale={locale} item={article.source} />
       <main className={g.main}>
         <article className={g.article}>
           <nav aria-label={t.breadcrumb} className={g.crumbs}>

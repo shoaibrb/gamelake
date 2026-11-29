@@ -3670,6 +3670,17 @@ rematch / join (`useTable`). Admin API `insights?range=`, `people?q=`, `person?w
 "Who leaves fast" (21 Nov 2026) on Players and returns: per page language and per country (top 12, per visit): visits, share under
 1 min, share that played, quit rate of started rounds (`byLang`/`byCountry` from `leaving()` in insights()); a translation problem
 shows as one language far worse than the rest.
+Pages (29 Nov 2026, Shoaib approved the mockup "Admin: Pages", https://claude.ai/artifact/KfUUkndqQTDJAksWpRGxi3; build it as drawn):
+Admin › Insights › Pages (`src/components/admin/Pages.tsx` + `pages.module.css`, perm `overview`) = every page people opened, with
+views, people, arrived here (the visit's first page), avg active time, left at once (no later page, no game started, under 10 s) and
+then played (a round started at or after the page in the same visit); the side panel (phones: a bottom sheet) has views a day, where
+readers came from (a page reached from another GameLake page = Inside GameLake), what they did next and the same guide/game in other
+languages. Data: `visitView(page, game, item)` (PageTracker's `item` = a guide's English slug) keeps one entry per page seen with its
+own active seconds and sends changed ones as `pg`; D1 `page_views` (sid, n = place in the visit kept in sessionStorage `gl-pvn`,
+kind g/p/c/h/u/o, ref, path, locale, active_s), kept 100 days; API `insights/pages`, `insights/page?path=&game=`. Titles: games and
+categories from games.ts, guides from /admin/guides.json (rows now carry the game id `i`), hubs from `PAGE_NAMES` in Pages.tsx (a new
+PageTracker page name goes there). Test: `/home/claude/tests/pages/seed.py <local D1 sqlite>` + `shots.py` (pages dev 8790 with
+`--d1 DB=<id> --binding ADMIN_USERNAMES=qaowner`).
 Detail pages (17 Nov 2026, boards 13–16 of the admin canvas): `src/components/admin/Detail.tsx` = one game (`#games/<id>`, from the Games
 side panel's "All details"), every country (`#people/countries`) and one country (`#people/countries/<CC>`); API `insights/game`,
 `insights/countries`, `insights/country` (perm `overview`, the hidden country refused), `people?country=` filters the Players list (chip).

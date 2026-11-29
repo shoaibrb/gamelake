@@ -26,6 +26,9 @@ import { reportCopy } from "./copySeen";
 type Play = { seq: number; g: string; m: string; op: 0 | 1; st: 0 | 1; r: "" | "finish" | "quit"; ag: 0 | 1; act: number; at: number; tp: number; mn: 0 | 1; dirty: boolean };
 // c = the online table's code, i = a detail (how it was shared, why a join failed, seconds waited), t = when (unix seconds)
 type Act = { k: string; g: string; c?: string; i?: string; t: number };
+// one page seen in this visit: n = its place in the visit (1 = the page the visit arrived on), p = path, k = kind
+// (g guide, p game, c category, h home, u hub, o other), r = what it is (guide's English slug, game id, category, hub), at = when
+type Pg = { n: number; p: string; k: string; r: string; at: number; act: number; dirty: boolean };
 
 let on = false;
 let sid = "";
@@ -42,6 +45,8 @@ let landing = "";
 let locale = "en";
 const plays: Play[] = [];
 const acts: Act[] = [];
+const pages: Pg[] = [];
+let page: Pg | null = null;
 let cur: Play | null = null;
 let armed: (() => void) | null = null;
 
@@ -95,7 +100,8 @@ function send(final = false) {
   }
   if (!human && !final) return;
   const changed = plays.filter((p) => p.dirty);
-  if (!dirty && !changed.length && !acts.length && !final) return;
+  const seen = pages.filter((p) => p.dirty);
+  if (!dirty && !changed.length && !seen.length && !acts.length && !final) return;
   const body = {
     sid,
     c: allowed ? 1 : 0,
@@ -109,9 +115,11 @@ function send(final = false) {
     tz: -new Date().getTimezoneOffset(),
     act: Math.round(active),
     plays: changed.map((p) => ({ seq: p.seq, g: p.g, m: p.m, op: p.op, st: p.st, r: p.r, ag: p.ag, act: Math.round(p.act), at: p.at, tp: p.tp, mn: p.mn })),
+    pg: seen.map((p) => ({ n: p.n, p: p.p, k: p.k, r: p.r, at: p.at, act: Math.round(p.act) })),
     acts: acts.splice(0, 50),
   };
   changed.forEach((p) => (p.dirty = false));
+  seen.forEach((p) => (p.dirty = false));
   dirty = false;
   beacon(body);
 }
@@ -186,6 +194,10 @@ export function startVisit(loc: string) {
     active += 5;
     if (cur && cur.st && !cur.r) cur.act += 5;
     if (cur) cur.dirty = true;
+    if (page) {
+      page.act += 5;
+      page.dirty = true;
+    }
     dirty = true;
   }, 5000);
   // Running totals every 3 minutes (was 30 s: at ~200k players that was thousands of writes a second to the one main
@@ -220,11 +232,27 @@ export function startVisit(loc: string) {
   });
 }
 
-/** A page was seen. */
-export function visitView() {
+/** Page kinds for Admin › Pages: the tracker's page names that are hubs (lists of games) and other site pages. */
+const HUBS = new Set(["daily", "io", "idle", "parkour", "twoplayer", "friends", "couples", "christmas", "newyear", "valentine", "guides"]);
+
+/**
+ * A page was seen: `kind` is the tracker's page name ("guide", "home", "cat-board", a game id …), `ref` the guide's
+ * English slug on guide pages. Each page keeps its own active seconds, so the admin sees how long people stay on it
+ * and whether they went on to play. Its place in the visit survives full page loads (sessionStorage `gl-pvn`).
+ */
+export function visitView(kind = "", game = false, ref = "") {
   if (!on || staff) return;
   views++;
   dirty = true;
+  if (!kind) return;
+  const n = Number(store("s", "gl-pvn") ?? 0) + 1;
+  store("s", "gl-pvn", String(n));
+  const path = location.pathname.startsWith("/t/") ? "/t/" : location.pathname.slice(0, 100);
+  const k = game ? "p" : kind === "guide" ? "g" : kind === "home" ? "h" : kind.startsWith("cat-") ? "c" : HUBS.has(kind) ? "u" : "o";
+  const r = game ? kind : kind === "guide" ? ref : kind.startsWith("cat-") ? kind.slice(4) : kind;
+  page = { n, p: path, k, r: r.slice(0, 100), at: Math.floor(Date.now() / 1000), act: 0, dirty: true };
+  pages.push(page);
+  if (pages.length > 40) pages.shift();
 }
 
 function newPlay(g: string, op: 0 | 1, ag: 0 | 1): Play {

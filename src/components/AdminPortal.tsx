@@ -11,6 +11,7 @@ import s from "./admin.module.css";
 import { HopsBadge } from "@/components/HopsBadge";
 import { CountriesPage, CountryDetail, GameDetail, SourcesPage, isGameId } from "./admin/Detail";
 import { GamesInsights, InsightsOverview, PeopleInsights, PersonDrawer } from "./admin/Insights";
+import { PagesInsights } from "./admin/Pages";
 import { HealthPanel } from "./admin/Health";
 import { SwitchRow } from "./admin/Controls";
 import { SponsorsPanel } from "./admin/Sponsors";
@@ -43,13 +44,13 @@ const ago = (t: number) => {
   return `${Math.round(d / 86400)} d ago`;
 };
 
-type Tab = "overview" | "games" | "people" | "health" | "inbox" | "moderation" | "players" | "scores" | "contributions" | "ads" | "developers" | "sponsors" | "support" | "home" | "team" | "notices" | "indexing" | "authors";
+type Tab = "overview" | "games" | "pages" | "people" | "health" | "inbox" | "moderation" | "players" | "scores" | "contributions" | "ads" | "developers" | "sponsors" | "support" | "home" | "team" | "notices" | "indexing" | "authors";
 /** Which permission opens each tab (server/staff.ts checks the same on every request). */
-const TAB_PERM: Record<Tab, string> = { overview: "overview", games: "overview", people: "overview", health: "health", inbox: "mail", moderation: "moderation", players: "players", scores: "scores", contributions: "contributions", ads: "ads", developers: "developers", sponsors: "sponsors", support: "support", home: "home", team: "staff", notices: "notices", indexing: "seo", authors: "seo" };
-const TAB_ORDER: Tab[] = ["overview", "games", "people", "health", "inbox", "notices", "moderation", "players", "scores", "contributions", "sponsors", "support", "ads", "developers", "indexing", "authors", "home", "team"];
+const TAB_PERM: Record<Tab, string> = { overview: "overview", games: "overview", pages: "overview", people: "overview", health: "health", inbox: "mail", moderation: "moderation", players: "players", scores: "scores", contributions: "contributions", ads: "ads", developers: "developers", sponsors: "sponsors", support: "support", home: "home", team: "staff", notices: "notices", indexing: "seo", authors: "seo" };
+const TAB_ORDER: Tab[] = ["overview", "games", "pages", "people", "health", "inbox", "notices", "moderation", "players", "scores", "contributions", "sponsors", "support", "ads", "developers", "indexing", "authors", "home", "team"];
 /** The sidebar: sections grouped by what you're there to do. */
 const NAV: { group: string; tabs: Tab[] }[] = [
-  { group: "Insights", tabs: ["overview", "games", "people"] },
+  { group: "Insights", tabs: ["overview", "games", "pages", "people"] },
   { group: "Live", tabs: ["health", "inbox"] },
   { group: "Community", tabs: ["notices", "moderation", "players", "scores", "contributions"] },
   { group: "Partners", tabs: ["sponsors", "support", "ads", "developers"] },
@@ -61,6 +62,7 @@ const PHONE_TABS: Tab[] = ["overview", "games", "inbox", "health"];
 const TAB_INFO: Record<Tab, [string, string]> = {
   overview: ["Overview", "Real people only. Bots, data-centre traffic, your own visits and test runs are left out."],
   games: ["Games", "What people open, play, finish and quit. Click a game for the details."],
+  pages: ["Pages", "Every page people opened: how many times, how long they stayed and whether they went on to play."],
   people: ["Players and returns", "Who comes back, how long they stay, and what they share with friends."],
   health: ["Health", "Is anything broken, and what to do about it."],
   inbox: ["Inbox", "hello@gamelake.com. Replies and new emails go out from this address, and answers come back here."],
@@ -79,7 +81,7 @@ const TAB_INFO: Record<Tab, [string, string]> = {
   authors: ["Authors", "The people on your guides' bylines. Changes go live about 20 minutes after you save."],
 };
 /** The period choices on the insight pages (days; 1 = today). */
-const PERIODS: Partial<Record<Tab, number[]>> = { overview: [1, 7, 30, 90], games: [1, 7, 30, 90], people: [7, 30, 90] };
+const PERIODS: Partial<Record<Tab, number[]>> = { overview: [1, 7, 30, 90], games: [1, 7, 30, 90], pages: [1, 7, 30, 90], people: [7, 30, 90] };
 const periodName = (n: number) => (n === 1 ? "Today" : `${n} days`);
 const isTab = (x: string): x is Tab => (TAB_ORDER as string[]).includes(x);
 /** Only detail pages that exist: a known game under Games, the country list or one country under Players and returns. */
@@ -114,6 +116,12 @@ const TAB_ICON: Partial<Record<Tab | "more", ReactNode>> = {
     </>
   ),
   overview: <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />,
+  pages: (
+    <>
+      <path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" />
+      <path d="M14 3v6h6M8 13h8M8 17h5" />
+    </>
+  ),
   games: (
     <>
       <rect x="3" y="3" width="7" height="7" rx="2" />
@@ -152,7 +160,7 @@ export function AdminPortal() {
   const [peopleCountry, setPeopleCountry] = useState("");
   const [personWho, setPersonWho] = useState<string | null>(null);
   const [me, setMe] = useState<{ role: string; perms: string[] } | null>(null);
-  const [ranges, setRanges] = useState<Partial<Record<Tab, number>>>({ overview: 7, games: 7, people: 30 });
+  const [ranges, setRanges] = useState<Partial<Record<Tab, number>>>({ overview: 7, games: 7, pages: 7, people: 30 });
   const [newErrors, setNewErrors] = useState(0);
   const [toModerate, setToModerate] = useState(0);
   const [unreadMail, setUnreadMail] = useState(0);
@@ -292,7 +300,7 @@ export function AdminPortal() {
         )}
         {/* the section stays mounted under an open account, so its search and filters are still there on the way back */}
         <div style={{ display: openPlayer ? "none" : "contents" }}>
-        {!sub && <header className={s.sectionHead}>
+        {!sub && <header className={`${s.sectionHead} ${tab === "pages" ? s.headWide : ""}`}>
           <div>
             <h1>{TAB_INFO[tab][0]}</h1>
             <p>{TAB_INFO[tab][1]}</p>
@@ -318,6 +326,7 @@ export function AdminPortal() {
           )}
         </header>}
         {tab === "overview" && !sub && <InsightsOverview range={range} onGo={(t, g) => (setGamePick(g ?? null), go(t))} openSources={() => go("overview", "sources")} />}
+        {tab === "pages" && <PagesInsights range={range} />}
         {tab === "overview" && sub === "sources" && <SourcesPage period={{ range, setRange, options: periods }} back={() => go("overview")} />}
         {tab === "games" && !sub && <GamesInsights range={range} initial={gamePick} health={() => go("health")} open={(id) => (setGamePick(id), go("games", id))} />}
         {tab === "games" && sub && (

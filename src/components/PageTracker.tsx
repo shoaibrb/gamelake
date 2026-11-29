@@ -7,13 +7,13 @@ import { keepGameInView } from "@/lib/fitView";
 
 /**
  * Counts a page view; on game pages also counts the first tap or key press
- * inside the game as a "start".
+ * inside the game as a "start". `item` names what the page is about where the page name doesn't (a guide's English slug).
  */
-export function PageTracker({ page, locale, game = false }: { page: string; locale: string; game?: boolean }) {
+export function PageTracker({ page, locale, game = false, item = "" }: { page: string; locale: string; game?: boolean; item?: string }) {
   useEffect(() => {
     track(page, "view", locale);
     startVisit(locale);
-    visitView();
+    visitView(page, game, item);
     if (!game) return;
     visitOpen(page);
     const el = document.querySelector("[data-player]");
@@ -32,6 +32,6 @@ export function PageTracker({ page, locale, game = false }: { page: string; loca
       el.removeEventListener("pointerdown", start);
       window.removeEventListener("keydown", start);
     };
-  }, [page, locale, game]);
+  }, [page, locale, game, item]);
   return null;
 }
