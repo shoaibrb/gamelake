@@ -44,6 +44,7 @@ const PAGE_NAMES: Record<string, string> = {
   daily: "Daily puzzles",
   io: "io games",
   idle: "Idle games",
+  football: "Football games",
   parkour: "Parkour games",
   twoplayer: "2 player games",
   friends: "Games with friends",

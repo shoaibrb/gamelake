@@ -3595,54 +3595,54 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     },
   },
   streetfootball: {
-    // Titles lead with each market's head football term, English with 1 on 1 soccer (a stadium football game follows: this page
-    // gathers that audience first; Ahrefs numbers next to the game in games.ts).
+    // Titles lead with the game's own name and "1v1" (29 Nov 2026): the head football terms (サッカーゲーム, futbol oyunları …)
+    // belong to the football games hub now (src/lib/footballHub.ts), so the two pages don't compete. English stays on 1 on 1 soccer.
     en: {
       title: "1v1 Soccer: Play 1 on 1 Soccer Online Free",
       description: "1 on 1 soccer in 3D, free in your browser: street football in a warehouse. Head it, volley it, slide in and fire a super shot. Find an opponent in seconds or invite a friend.",
     },
     pt: {
-      title: "Jogo de Futebol de Rua 1x1 Online Grátis",
+      title: "Futebol de Rua 1x1: Jogue Online Grátis em 3D",
       description: "Jogo de futebol grátis em 3D no navegador: futebol de rua 1x1 num galpão. Cabeceie, chute de primeira, dê carrinho e solte o super chute. Sem download.",
     },
     ja: {
-      title: "サッカーゲーム無料 | ストリートサッカー 1対1",
+      title: "ストリートサッカー 1対1 | 無料の3D対戦",
       description: "ブラウザで遊べる無料の3Dサッカーゲームです。倉庫のコートで1対1。ヘディング、ボレー、スライディング、スーパーシュートで勝負しましょう。",
     },
     tr: {
-      title: "Futbol Oyunları: Sokak Futbolu 1'e 1 Online",
+      title: "Sokak Futbolu: 1'e 1 Online 3D Maç",
       description: "Tarayıcıda ücretsiz 3D futbol oyunu: depoda 1'e 1 sokak futbolu. Kafa vur, vole vur, kayarak gir ve süper şut çek. İndirme yok.",
     },
     es: {
-      title: "Juegos de Fútbol: Fútbol callejero 1 contra 1 gratis",
+      title: "Fútbol callejero 1 contra 1: partido online gratis en 3D",
       description: "Juego de fútbol gratis en 3D en el navegador: fútbol callejero 1 contra 1 en un almacén. Cabecea, volea, barre y lanza el súper tiro. Sin descargas.",
     },
     fr: {
-      title: "Jeux de Foot : Foot de rue en 1 contre 1 gratuit",
+      title: "Foot de rue en 1 contre 1 : match en ligne gratuit en 3D",
       description: "Un jeu de foot gratuit en 3D dans ton navigateur : du foot de rue en 1 contre 1 dans un entrepôt. Tête, volée, tacle et super frappe. Sans téléchargement.",
     },
     de: {
-      title: "Fußball Spiele: Straßenfußball 1 gegen 1 online",
+      title: "Straßenfußball 1 gegen 1: kostenloses 3D-Match online",
       description: "Kostenloses 3D-Fußballspiel im Browser: Straßenfußball 1 gegen 1 in einer Lagerhalle. Köpfen, volley nehmen, grätschen, Superschuss. Ohne Download.",
     },
     it: {
-      title: "Giochi di Calcio: Calcio di strada 1 contro 1 gratis",
+      title: "Calcio di strada 1 contro 1: partita online gratis in 3D",
       description: "Un gioco di calcio gratis in 3D nel browser: calcio di strada 1 contro 1 in un magazzino. Testa, tiro al volo, scivolata e super tiro. Senza download.",
     },
     nl: {
-      title: "Voetbalspelletjes: Straatvoetbal 1 tegen 1 online",
+      title: "Straatvoetbal 1 tegen 1: gratis 3D-wedstrijd online",
       description: "Gratis 3D-voetbalspel in je browser: straatvoetbal 1 tegen 1 in een loods. Koppen, volleys, slidings en een superschot. Zonder download.",
     },
     sv: {
-      title: "Fotbollsspel: Gatufotboll 1 mot 1 online gratis",
+      title: "Gatufotboll 1 mot 1: gratis 3D-match online",
       description: "Gratis fotbollsspel i 3D i webbläsaren: gatufotboll 1 mot 1 i ett lagerhus. Nicka, volleya, glidtackla och skjut ett superskott. Ingen nedladdning.",
     },
     pl: {
-      title: "Gry piłkarskie: Piłka nożna 1 na 1 online za darmo",
+      title: "Piłka uliczna 1 na 1: darmowy mecz online w 3D",
       description: "Darmowa gra piłka nożna w 3D w przeglądarce: piłka uliczna 1 na 1 w magazynie. Główka, wolej, wślizg i superstrzał. Bez pobierania.",
     },
     ko: {
-      title: "축구게임 무료: 1대1 스트리트 축구 온라인",
+      title: "스트리트 축구 1대1: 무료 3D 온라인 대결",
       description: "브라우저에서 바로 하는 무료 3D 축구게임이에요. 창고 코트에서 1대1. 헤딩, 발리, 슬라이딩, 슈퍼 슛으로 겨뤄요. 설치 없이 바로.",
     },
   },

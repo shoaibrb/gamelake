@@ -1773,6 +1773,18 @@ amber light, vermilion festival meter, Fraunces (`/fonts/letterpress.css`). The 
   8788 + pages dev 8790, both end cards). Cover = a crop of the approved Blender render (`Documents\GameLake\starseed\lantern\`).
   Guides: page guides in 12 (`/home/claude/tools/lantern/guides.py`), how-to-play-lantern-night (en), best-idle-games lists it.
 
+## Football games hub (29 Nov 2026)
+Shoaib approved the canvas "GameLake football games hub" (https://claude.ai/artifact/3tVKyWyoRqWotmVSgLe9o5) and asked for "football first,
+sports later". `src/lib/footballHub.ts` (ids, addresses, nav names; no games.ts import, so GameView can use it) + `src/lib/footballPage.ts`
+(the page's words, 12 languages) + `FootballGamesView.tsx` / `FootballWall.tsx` (client chips) / `football.module.css`. Addresses on each
+market's head term (en football-games, es juegos-de-futbol, pt jogos-de-futebol, tr futbol-oyunlari, fr jeux-de-foot, de fussball-spiele,
+it giochi-di-calcio, pl gry-pilkarskie, nl voetbalspelletjes, sv fotbollsspel, ja/ko soccer-game); every market passes 900 (Ahrefs in
+footballHub.ts), so all 12 are indexed. The hub owns the head terms: Street Football's titles lead with its own name since. The cover wall is
+3/4/6 columns and `bigFor(n)` picks how many covers are big so the rows end full. Football games' breadcrumbs point at the hub (GameView
+`crumbPath`), the footer's Ways to play links it, share card set `football`. A new football game: add it to `FOOTBALL_IDS` (and `PITCH_IDS`
+if it's played on the pitch) and its line/time/pick in every language of footballPage.ts; Free Kick and Goalkeeper show as "Coming soon"
+cards (`soonGames`) until they ship. A sports page (US sports games) comes later, once there's depth beyond football.
+
 ## Idle games: a category since 27 Nov 2026
 At four idle games Shoaib asked for an idle category page (mockup canvas https://claude.ai/artifact/QrPjA81ARwSbXVtoXCvy3H). `Category` has
 `"idle"` (after io), the four games have `category: "idle"` and the `idle` genre sits in it; `categorySlug.idle` = the page's addresses

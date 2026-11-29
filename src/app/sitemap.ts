@@ -17,6 +17,7 @@ import { parkourAlternates } from "@/lib/parkour";
 import { friendsAlternates } from "@/lib/friendsGames";
 import { twoAlternates } from "@/lib/twoPlayerGames";
 import { idleAlternates } from "@/lib/idleGames";
+import { footballAlternates } from "@/lib/footballHub";
 import { ioAlternates } from "@/lib/ioGames";
 import { VIEW_CATEGORIES, categoryAlternates } from "@/lib/categories";
 import { variantAlternates, variants } from "@/lib/variants";
@@ -119,6 +120,7 @@ function allEntries(): MetadataRoute.Sitemap {
     ...entries(friendsAlternates, 0.8),
     ...partialEntries(twoAlternates, 0.8),
     ...partialEntries(idleAlternates, 0.8),
+    ...entries(footballAlternates, 0.8),
     ...partialEntries(ioAlternates, 0.8),
     ...entries(developersAlternates, 0.4),
     ...["about", "privacy", "terms"].flatMap((k) => entries(page(k), 0.3)),

@@ -20,6 +20,8 @@ import { IoGamesView, ioMetadata } from "@/components/IoGamesView";
 import { ioLocales, ioSegment } from "@/lib/ioGames";
 import { twoLocales, twoSegment } from "@/lib/twoPlayerGames";
 import { IdleGamesView, idleMetadata } from "@/components/IdleGamesView";
+import { FootballGamesView, footballMetadata } from "@/components/FootballGamesView";
+import { footballSegment } from "@/lib/footballHub";
 import { idleLocales, idleSegment } from "@/lib/idleGames";
 import { dailySegment } from "@/lib/dailyRoute";
 import { guideLocales, guidesIndexAlternates, guidesSegment } from "@/lib/guides";
@@ -68,11 +70,12 @@ export function generateStaticParams() {
   const two = twoLocales.filter((l) => l !== "en").map((lang) => ({ lang, segment: twoSegment[lang]! }));
   const io = ioLocales.filter((l) => l !== "en").map((lang) => ({ lang, segment: ioSegment[lang]! }));
   const idle = idleLocales.filter((l) => l !== "en").map((lang) => ({ lang, segment: idleSegment[lang]! }));
-  return [...daily, ...guides, ...developers, ...cats, ...couples, ...christmas, ...newyear, ...valentine, ...parkour, ...friends, ...two, ...io, ...idle];
+  const football = prefixedLocales.map((lang) => ({ lang, segment: footballSegment[lang] }));
+  return [...daily, ...guides, ...developers, ...cats, ...couples, ...christmas, ...newyear, ...valentine, ...parkour, ...friends, ...two, ...io, ...idle, ...football];
 }
 
 type Resolved =
-  | { lang: Locale; page: "daily" | "guides" | "developers" | "couples" | "christmas" | "newyear" | "valentine" | "parkour" | "friends" | "two" | "io" | "idle" }
+  | { lang: Locale; page: "daily" | "guides" | "developers" | "couples" | "christmas" | "newyear" | "valentine" | "parkour" | "friends" | "two" | "io" | "idle" | "football" }
   | { lang: Locale; page: "category"; category: Category }
   | null;
 
@@ -90,6 +93,7 @@ async function resolve(params: Params): Promise<Resolved> {
   if (segment === twoSegment[lang]) return { lang, page: "two" };
   if (segment === ioSegment[lang]) return { lang, page: "io" };
   if (segment === idleSegment[lang]) return { lang, page: "idle" };
+  if (segment === footballSegment[lang]) return { lang, page: "football" };
   const category = categoryFromSlug(lang, segment);
   if (category) return { lang, page: "category", category };
   if (segment === guidesSegment[lang] && guideLocales().includes(lang))
@@ -111,6 +115,7 @@ export async function generateMetadata({ params }: { params: Params }) {
   if (r.page === "two") return twoMetadata(r.lang);
   if (r.page === "io") return ioMetadata(r.lang);
   if (r.page === "idle") return idleMetadata(r.lang);
+  if (r.page === "football") return footballMetadata(r.lang);
   if (r.page === "category") return categoryMetadata(r.lang, r.category);
   return partialMetadata({
     locale: r.lang,
@@ -132,6 +137,7 @@ export default async function LocaleSegmentPage({ params }: { params: Params }) 
   if (r.page === "two") return <TwoPlayerGamesView locale={r.lang} />;
   if (r.page === "io") return <IoGamesView locale={r.lang} />;
   if (r.page === "idle") return <IdleGamesView locale={r.lang} />;
+  if (r.page === "football") return <FootballGamesView locale={r.lang} />;
   if (r.page === "category") return <CategoryView locale={r.lang} category={r.category} />;
   return r.page === "daily" ? (
     <DailyHubView locale={r.lang} />

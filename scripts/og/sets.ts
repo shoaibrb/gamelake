@@ -12,6 +12,7 @@ import { VAL_BALLOONS } from "../../src/lib/valentine";
 import { PARKOUR_IDS, PARKOUR_MORE } from "../../src/lib/parkour";
 import { friendsGames } from "../../src/lib/friendsGames";
 import { IO_IDS, IO_MORE } from "../../src/lib/ioGames";
+import { FOOTBALL_IDS } from "../../src/lib/footballHub";
 
 const cover = (id: string): string | null => {
   const g = games.find((x) => x.id === id);
@@ -32,6 +33,7 @@ const sets: Record<string, string[]> = {
   two: five(["cindercove", "threelegged", "huddleup", "heartstring", "seesaw", "chess", "pool"]),
   parkour: five([...PARKOUR_IDS, ...PARKOUR_MORE]),
   io: five([...IO_IDS, ...IO_MORE]),
+  football: five([...FOOTBALL_IDS]),
 };
 for (const c of CATEGORIES) sets[`cat-${c}`] = five(inCat(c));
 

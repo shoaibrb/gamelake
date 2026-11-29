@@ -29,6 +29,7 @@ import { siteUrl } from "@/lib/seo";
 import { gameHref } from "@/lib/gameRoute";
 import { SiteShell } from "./SiteShell";
 import { categoryPath } from "@/lib/categories";
+import { footballNav, footballPath, isFootball } from "@/lib/footballHub";
 import { coupleIds } from "@/lib/coupleGames";
 
 /** Couples games have no winner: their tips heading says so. */
@@ -93,6 +94,9 @@ export function GameView({ locale, game, variant }: { locale: Locale; game: Game
   const ownCover = vCover && baseCover ? { ...baseCover, url: vCover, alt: coverAlt(locale, variant!.name[locale]) } : baseCover;
   // a variation page (e.g. Spider 4 suits) has its own name, pitch, guide and URL; the rest is the game's
   const name = variant ? variant.name[locale] : game.name[locale];
+  // football games sit under the football hub (footballHub.ts); the rest under their category
+  const crumbPath = isFootball(game.id) ? footballPath(locale) : categoryPath(locale, game.category);
+  const crumbName = isFootball(game.id) ? footballNav[locale] : getDictionary(locale).footer.cats[game.category];
   const blurb = variant ? variant.blurb[locale] : game.blurb[locale];
   const guide = gs.games[variant ? variant.id : game.id];
   const alternates = variant ? variantAlternates(variant) : gameAlternates(game);
@@ -154,8 +158,8 @@ export function GameView({ locale, game, variant }: { locale: Locale; game: Game
         {
           "@type": "ListItem",
           position: 2,
-          name: getDictionary(locale).footer.cats[game.category],
-          item: `${siteUrl}${categoryPath(locale, game.category)}`,
+          name: crumbName,
+          item: `${siteUrl}${crumbPath}`,
         },
         ...(variant
           ? [
@@ -250,7 +254,7 @@ export function GameView({ locale, game, variant }: { locale: Locale; game: Game
             <div className={gp.head}>
               <nav className={gp.crumbs} aria-label={guideStrings[locale].breadcrumb}>
                 <Link href={localePath(locale)}>GameLake</Link> ›{" "}
-                <Link href={categoryPath(locale, game.category)}>{getDictionary(locale).footer.cats[game.category]}</Link>
+                <Link href={crumbPath}>{crumbName}</Link>
                 {variant && (
                   <>
                     {" "}› <Link href={gameAlternates(game)[locale]}>{game.name[locale]}</Link>

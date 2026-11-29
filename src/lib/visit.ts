@@ -233,7 +233,7 @@ export function startVisit(loc: string) {
 }
 
 /** Page kinds for Admin › Pages: the tracker's page names that are hubs (lists of games) and other site pages. */
-const HUBS = new Set(["daily", "io", "idle", "parkour", "twoplayer", "friends", "couples", "christmas", "newyear", "valentine", "guides"]);
+const HUBS = new Set(["daily", "io", "idle", "football", "parkour", "twoplayer", "friends", "couples", "christmas", "newyear", "valentine", "guides"]);
 
 /**
  * A page was seen: `kind` is the tracker's page name ("guide", "home", "cat-board", a game id …), `ref` the guide's

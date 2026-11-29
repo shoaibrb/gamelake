@@ -1761,7 +1761,8 @@ export const games: Game[] = [
     // futbol oyunu 5.2K KD 1, ES juegos de futbol 9.7K KD 22, MX 8.2K KD 16, FR jeux de foot 5.2K KD 12 + jeu de foot 2.2K KD 8,
     // DE fußball spiele 4.5K KD 33 (mostly fixtures), IT giochi di calcio 4.3K KD 3 + giochi calcio 2.4K KD 3, NL voetbal
     // spelletjes 1.4K KD 18, KR 축구게임 1.1K KD 3, SE fotbollsspel 1.1K KD 0, PL gry piłka nożna / gry piłkarskie 900 KD 0.
-    // Other slugs stay on the street names so the hub can have the head-term addresses later.
+    // Other slugs stay on the street names; the head terms and their addresses went to the football games hub on 29 Nov 2026
+    // (src/lib/footballHub.ts), and the titles lead with the street name since.
     indexIn: ["en", "pt", "ja", "tr", "es", "fr", "de", "it", "pl", "nl", "sv", "ko"],
     name: { en: "Street Football", es: "Fútbol callejero", pt: "Futebol de rua", tr: "Sokak Futbolu", fr: "Foot de rue", de: "Straßenfußball", it: "Calcio di strada", pl: "Piłka uliczna", nl: "Straatvoetbal", sv: "Gatufotboll", ja: "ストリートサッカー", ko: "스트리트 축구" },
     slug: { en: "1v1-soccer", es: "futbol-callejero", pt: "futebol-de-rua", tr: "sokak-futbolu", fr: "foot-de-rue", de: "strassenfussball", it: "calcio-di-strada", pl: "pilka-uliczna", nl: "straatvoetbal", sv: "gatufotboll", ja: "street-soccer", ko: "street-football" },
