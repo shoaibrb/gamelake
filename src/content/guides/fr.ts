@@ -1208,6 +1208,35 @@ const fr: GuideSet = {
         ["Comment avoir un S ?", "Réussissez environ 94 % des notes à vous deux. Les coups parfaits comptent le plus, et garder l'Harmonie pleine double le score."],
       ],
     },
+    armory: {
+      intro:
+        "Joue gratuitement à Armory Range : un jeu de tir à la première personne où tu montes une armurerie et nettoies un stand de tir. Achète des armes, lâche une arme sur sa jumelle pour l'améliorer et passe d'un petit pistolet à des fusils à lunette, une mitrailleuse à bande et un minigun : 16 modèles en trois séries, puis des étoiles à l'infini. Sur le stand, l'arme tire toute seule tant que le viseur est sur une cible : tout se joue sur où tu vises et quand tu recharges. Les tirs à la tête rapportent double, les séries multiplient tes pièces et la caisse de ravitaillement offre une arme toutes les quelques minutes. Sans téléchargement, sur ordinateur ou mobile.",
+      howTo: [
+        "Appuie sur Jouer pour lancer la mission suivante. Les ennemis entrent par les portes et se cachent derrière les caisses et les barils.",
+        "Vise avec la souris, ou en glissant le doigt sur mobile. L'arme tire seule tant que le viseur est sur quelqu'un ; un clic ou le bouton maintenu tire aussi.",
+        "L'anneau de chaque ennemi se remplit avant qu'il te tire dessus. Abats d'abord celui dont l'anneau est presque plein et garde ta barre de vie au-dessus de zéro.",
+        "Appuie sur R (ou Recharger sur mobile) pour recharger. Rappuie quand la barre est dans la marque dorée pour un rechargement parfait : chargeur plein d'un coup et plus de dégâts jusqu'à ce qu'il soit vide.",
+        "Ouvre l'Armurerie (le bouton en haut, ou E) pour acheter des armes. Lâche une arme sur sa jumelle pour monter d'un niveau et touche une arme pour la prendre en main. Chaque arme du râtelier rapporte aussi des pièces.",
+        "L'onglet Munitions vend balles lourdes, chargeurs étendus, mains rapides et pointes creuses. Termine les missions pour des pièces et jusqu'à trois étoiles, et rejoue celles que tu as gagnées.",
+      ],
+      tips: [
+        "Vise la tête : un tir à la tête fait double dégâts et une élimination à la tête rapporte double.",
+        "Garde ta série : chaque trio d'éliminations sans être touché augmente ton multiplicateur de pièces, jusqu'à ×2,5.",
+        "Fusionne une paire avant de racheter : les prix montent à chaque arme achetée, la fusion est gratuite.",
+        "Ouvre la caisse de ravitaillement dès qu'elle tremble : elle donne une arme gratuite, parfois d'un niveau au-dessus.",
+        "Les boucliers arrêtent les tirs au corps : attends la tête ou prends un fusil de précision.",
+        "Au fusil de précision, un tir mortel à la tête zoome sur le stand, et un tir unique ralentit le temps un instant.",
+        "Recharge entre les vagues, pas en plein combat, et vise la marque dorée à chaque fois.",
+      ],
+      faq: [
+        ["Armory Range est-il gratuit ?", "Oui. Il se joue dans le navigateur sur gamelake.com, sans téléchargement ni inscription, sur ordinateur, tablette ou mobile."],
+        ["Comment améliorer une arme ?", "Lâche une arme sur une autre du même niveau à l'armurerie. La paire devient une arme du niveau suivant, avec plus de dégâts et plus de pièces par seconde."],
+        ["Combien y a-t-il d'armes ?", "Seize modèles, du pistolet Pip au minigun Spinner, en trois séries : Field, Mk II à anneau doré et Mk III à anneau cyan. Après le niveau 48, les armes gagnent des étoiles."],
+        ["Je garde mes pièces si j'échoue ?", "Oui. Chaque élimination paie tout de suite et reste à toi, victoire ou défaite. Réussir la mission ajoute un bonus et jusqu'à trois étoiles."],
+        ["Le jeu rapporte-t-il quand je ne joue pas ?", "Oui. Ton râtelier continue de rapporter à moitié du rythme pendant deux heures au plus, jeu fermé."],
+        ["Faut-il cliquer pour tirer ?", "Non. L'arme tire seule tant que le viseur est sur une cible : tu te concentres sur la visée, la tête et le rechargement."],
+      ],
+    },
     hardest: {
       intro:
         "Joue gratuitement au Jeu le Plus Dur : un jeu d'esquive vu de dessus où tu guides un cube rouge de la zone verte de départ jusqu'à l'arrivée dorée pendant que des sphères bleues balaient le sol selon des trajets fixes. Ramasse toutes les pièces, repose-toi sur les zones vertes et compte tes échecs sur 40 niveaux répartis en quatre mondes. Sans téléchargement, sur ordinateur comme sur téléphone.",

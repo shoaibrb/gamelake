@@ -1207,6 +1207,35 @@ const es: GuideSet = {
         ["¿Cómo se saca una S?", "Acertad cerca del 94 % de las notas entre los dos. Los perfectos cuentan más, y mantener la Armonía llena dobla la puntuación."],
       ],
     },
+    armory: {
+      intro:
+        "Juega gratis a Armory Range: un juego de armas en primera persona en el que montas una armería y limpias un campo de tiro de enemigos. Compra armas, suelta un arma sobre su gemela para mejorarla y sube de una pistola pequeña a rifles con mira, una ametralladora de cinta y una minigun: 16 modelos en tres series y después estrellas sin fin. En el campo el arma dispara sola mientras la mira está sobre un objetivo, así que la habilidad está en dónde apuntas y cuándo recargas. Los tiros a la cabeza pagan el doble, las rachas multiplican tus monedas y la caja de suministros te da un arma gratis cada pocos minutos. Sin descargas, en ordenador o móvil.",
+      howTo: [
+        "Pulsa Jugar para empezar la siguiente misión. Los enemigos entran por las puertas y se cubren tras cajas y barriles.",
+        "Apunta con el ratón o arrastrando el dedo en el móvil. El arma dispara sola mientras la mira está sobre alguien; un clic o mantener el botón también dispara.",
+        "El anillo de cada enemigo se llena antes de que te dispare. Abate primero al que tenga el anillo casi lleno y no dejes que tu barra de vida llegue a cero.",
+        "Pulsa R (o Recargar en el móvil) para recargar. Pulsa otra vez cuando la barra esté en la marca dorada para una recarga perfecta: cargador lleno al instante y más daño hasta vaciarlo.",
+        "Abre la Armería (el botón de arriba o E) para comprar armas. Suelta un arma sobre su gemela para subir de nivel y toca un arma para llevarla en la mano. Cada arma del estante también da monedas.",
+        "La pestaña de Munición vende balas pesadas, cargadores ampliados, manos rápidas y puntas huecas. Completa misiones para ganar monedas y hasta tres estrellas, y repite las que ya has superado.",
+      ],
+      tips: [
+        "Apunta a la cabeza: hace el doble de daño y una baja a la cabeza paga el doble.",
+        "Mantén la racha: cada tres bajas sin recibir daño sube tu multiplicador de monedas, hasta ×2,5.",
+        "Mejora una pareja antes de volver a comprar: los precios suben con cada arma que compras y fusionar no cuesta nada.",
+        "Abre la caja de suministros en cuanto tiemble: da un arma gratis, a veces de un nivel más.",
+        "Los escudos bloquean los tiros al cuerpo: espera a ver la cabeza o usa un francotirador.",
+        "Con un francotirador, un tiro mortal a la cabeza acerca la vista, y uno de un solo disparo ralentiza el tiempo un instante.",
+        "Recarga entre oleadas, no en mitad del combate, e intenta acertar siempre la marca dorada.",
+      ],
+      faq: [
+        ["¿Armory Range es gratis?", "Sí. Se juega en el navegador en gamelake.com, sin descargas ni registro, en ordenador, tableta o móvil."],
+        ["¿Cómo mejoro un arma?", "Suelta un arma sobre otra del mismo nivel en la armería. La pareja se convierte en un arma del nivel siguiente, con más daño y más monedas por segundo."],
+        ["¿Cuántas armas hay?", "Dieciséis modelos, de la pistola Pip a la minigun Spinner, en tres series: Field, Mk II con anillo dorado y Mk III con anillo cian. Pasado el nivel 48, las armas ganan estrellas."],
+        ["¿Conservo las monedas si fallo una misión?", "Sí. Cada baja paga al momento y te la quedas, ganes o pierdas. Completar una misión añade un bonus y hasta tres estrellas."],
+        ["¿Gana monedas mientras no juego?", "Sí. Tu estante sigue ganando a mitad de ritmo hasta dos horas con el juego cerrado."],
+        ["¿Tengo que hacer clic para disparar?", "No. El arma dispara sola mientras la mira está sobre un objetivo, así que puedes centrarte en apuntar, buscar la cabeza y recargar."],
+      ],
+    },
     hardest: {
       intro:
         "Juega gratis a El Juego Más Difícil: un juego de esquivar visto desde arriba en el que llevas un cubo rojo desde la zona verde de salida hasta la meta dorada mientras esferas azules recorren el suelo siguiendo patrones fijos. Recoge todas las monedas, descansa en las zonas verdes y cuenta tus fallos a lo largo de 40 niveles en cuatro mundos. ¿Es el juego más difícil del mundo? Supera el mundo Tormenta y nos cuentas. Sin descargas, en ordenador o en el móvil.",

@@ -1206,6 +1206,35 @@ const tr: GuideSet = {
         ["S nasıl alınır?", "Notaların yaklaşık %94'ünü birlikte vurun. Mükemmel vuruşlar daha çok sayılır, Uyum'u dolu tutmak puanı ikiye katlar."],
       ],
     },
+    armory: {
+      intro:
+        "Armory Range'i ücretsiz oyna: bir cephanelik kurup atış alanını düşmanlardan temizlediğin birinci şahıs silah oyunu. Silah satın al, bir silahı ikizinin üstüne bırakarak yükselt ve küçük bir tabancadan dürbünlü tüfeklere, şeritli makineliye ve minigun'a çık: üç seride 16 model, sonra sonsuz yıldızlar. Alanda nişangâhın bir hedefin üstündeyken silah kendiliğinden ateş eder; yani beceri nereye nişan aldığında ve ne zaman şarjör değiştirdiğinde. Kafadan vuruşlar iki kat kazandırır, seriler paranı katlar ve ikmal kutusu birkaç dakikada bir bedava silah verir. İndirme yok, bilgisayarda ve telefonda oynanır.",
+      howTo: [
+        "Sıradaki görevi başlatmak için Oyna'ya bas. Düşmanlar kapılardan girer ve sandıklarla varillerin arkasına siper alır.",
+        "Fareyle ya da telefonda parmağını sürükleyerek nişan al. Nişangâh birinin üstündeyken silah kendiliğinden ateş eder; tıklamak ya da düğmeyi basılı tutmak da ateş eder.",
+        "Her düşmanın halkası sana ateş etmeden önce dolar. Önce halkası dolmak üzere olanı indir ve can çubuğunun sıfıra düşmesine izin verme.",
+        "Şarjör değiştirmek için R'ye (telefonda Şarjör'e) bas. Çubuk altın işaretteyken tekrar basarsan kusursuz değişim olur: şarjör anında dolar ve bitene kadar daha çok hasar verir.",
+        "Silah almak için Cephanelik'i aç (üstteki düğme ya da E). Bir silahı ikizinin üstüne bırakıp bir üst seviyeye çıkar, eline almak için bir silaha dokun. Raftaki her silah da para kazandırır.",
+        "Mühimmat sekmesinde ağır mermi, uzatılmış şarjör, hızlı eller ve oyuk uçlu mermi satılır. Görevleri bitirerek para ve en fazla üç yıldız kazan, geçtiğin görevleri yeniden oyna.",
+      ],
+      tips: [
+        "Kafaya nişan al: kafadan vuruş iki kat hasar verir, kafadan indirmek iki kat para getirir.",
+        "Seriyi sürdür: hasar almadan yapılan her üç indirme para çarpanını artırır, en fazla ×2,5.",
+        "Yeniden almadan önce bir çifti birleştir: aldığın her silahla fiyatlar artar, birleştirmek ise bedava.",
+        "İkmal kutusu sallanınca hemen aç: bedava bir silah verir, bazen bir seviye üstünü.",
+        "Kalkanlar gövde atışlarını durdurur: kafanın görünmesini bekle ya da keskin nişancı tüfeği kullan.",
+        "Keskin nişancı tüfeğiyle öldüren bir kafa atışı görüntüyü yakınlaştırır, tek atışlık olanı ise zamanı bir an yavaşlatır.",
+        "Şarjörü dalgaların arasında değiştir, çatışmanın ortasında değil, ve her seferinde altın işareti tutturmaya çalış.",
+      ],
+      faq: [
+        ["Armory Range ücretsiz mi?", "Evet. gamelake.com'da tarayıcıda oynanır; indirme ve kayıt gerekmez, bilgisayarda, tablette ya da telefonda çalışır."],
+        ["Bir silahı nasıl yükseltirim?", "Cephanelikte bir silahı aynı seviyedeki başka bir silahın üstüne bırak. Çift, daha çok hasar veren ve saniyede daha çok para kazandıran bir üst seviye silaha dönüşür."],
+        ["Kaç silah var?", "Pip tabancasından Spinner minigun'a on altı model, üç seride: Field, altın halkalı Mk II ve camgöbeği halkalı Mk III. 48. seviyeden sonra silahlar yıldız kazanır."],
+        ["Görevi kaybedersem paramı tutar mıyım?", "Evet. Her indirme anında ödenir ve kazansan da kaybetsen de sende kalır. Görevi bitirmek bir bonus ve en fazla üç yıldız ekler."],
+        ["Oynamazken para kazanır mıyım?", "Evet. Oyun kapalıyken rafın iki saate kadar yarı hızda kazanmaya devam eder."],
+        ["Ateş etmek için tıklamam gerekiyor mu?", "Hayır. Nişangâh bir hedefin üstündeyken silah kendiliğinden ateş eder; sen nişan almaya, kafaya ve şarjöre odaklanırsın."],
+      ],
+    },
     hardest: {
       intro:
         "Dünyanın en zor oyunu iddiasındaki En Zor Oyun'u ücretsiz oyna: yukarıdan görünen bir kaçma oyunu. Mavi küreler sabit desenlerle zemini tararken kırmızı küpü yeşil başlangıç alanından altın renkli bitişe götür. Bütün paraları topla, yeşil alanlarda dinlen ve dört dünyadaki 40 bölüm boyunca hatalarını say. Fırtına dünyasını bitirebilirsen gerçekten en zor oyun mu, sen karar ver. İndirme yok; bilgisayarda da telefonda da oynanır.",

@@ -1207,6 +1207,35 @@ const pt: GuideSet = {
         ["Como tirar S?", "Acertem cerca de 94% das notas juntos. Os perfeitos contam mais, e manter a Harmonia cheia dobra a pontuação."],
       ],
     },
+    armory: {
+      intro:
+        "Jogue Armory Range grátis: um jogo de tiro em primeira pessoa em que você monta um arsenal e limpa um estande de tiro de inimigos. Compre armas, solte uma arma sobre a gêmea para melhorá-la e suba de uma pistola pequena até rifles com luneta, uma metralhadora de fita e uma minigun: 16 modelos em três séries e depois estrelas sem fim. No estande a arma atira sozinha enquanto a mira está num alvo, então a habilidade está em onde você mira e quando recarrega. Tiros na cabeça pagam o dobro, sequências multiplicam suas moedas e a caixa de suprimentos dá uma arma grátis a cada poucos minutos. Sem download, no computador ou no celular.",
+      howTo: [
+        "Toque em Jogar para começar a próxima missão. Os inimigos entram pelas portas e se escondem atrás de caixas e barris.",
+        "Mire com o mouse ou arrastando o dedo no celular. A arma atira sozinha enquanto a mira está em alguém; um clique ou segurar o botão também atira.",
+        "O anel de cada inimigo enche antes de ele atirar em você. Derrube primeiro quem estiver com o anel quase cheio e não deixe sua barra de vida zerar.",
+        "Aperte R (ou Recarregar no celular) para recarregar. Aperte de novo quando a barra estiver na marca dourada para uma recarga perfeita: pente cheio na hora e mais dano até ele acabar.",
+        "Abra o Arsenal (o botão no topo ou E) para comprar armas. Solte uma arma sobre a gêmea para subir de nível e toque numa arma para segurá-la. Cada arma da prateleira também rende moedas.",
+        "A aba Munição vende balas pesadas, pentes estendidos, mãos rápidas e pontas ocas. Conclua missões para ganhar moedas e até três estrelas, e jogue de novo as que já venceu.",
+      ],
+      tips: [
+        "Mire na cabeça: causa o dobro de dano, e uma eliminação na cabeça paga o dobro.",
+        "Mantenha a sequência: a cada três eliminações sem levar dano o multiplicador de moedas sobe, até ×2,5.",
+        "Junte um par antes de comprar de novo: os preços sobem a cada arma comprada e juntar não custa nada.",
+        "Abra a caixa de suprimentos assim que ela tremer: dá uma arma grátis, às vezes um nível acima.",
+        "Escudos bloqueiam tiros no corpo: espere a cabeça aparecer ou use um rifle de precisão.",
+        "Com um rifle de precisão, um tiro fatal na cabeça aproxima a visão, e um de um tiro só desacelera o tempo por um instante.",
+        "Recarregue entre as ondas, não no meio do combate, e tente acertar sempre a marca dourada.",
+      ],
+      faq: [
+        ["Armory Range é grátis?", "Sim. Roda no navegador em gamelake.com, sem download nem cadastro, no computador, tablet ou celular."],
+        ["Como melhoro uma arma?", "Solte uma arma sobre outra do mesmo nível no arsenal. O par vira uma arma do nível seguinte, com mais dano e mais moedas por segundo."],
+        ["Quantas armas existem?", "Dezesseis modelos, da pistola Pip à minigun Spinner, em três séries: Field, Mk II com anel dourado e Mk III com anel ciano. Depois do nível 48 as armas ganham estrelas."],
+        ["Fico com as moedas se perder uma missão?", "Sim. Cada eliminação paga na hora e você fica com ela, ganhando ou perdendo. Concluir a missão soma um bônus e até três estrelas."],
+        ["Ganho moedas quando não estou jogando?", "Sim. Sua prateleira continua rendendo pela metade por até duas horas com o jogo fechado."],
+        ["Preciso clicar para atirar?", "Não. A arma atira sozinha enquanto a mira está num alvo, então você pode se concentrar em mirar, acertar a cabeça e recarregar."],
+      ],
+    },
     hardest: {
       intro:
         "Jogue de graça O Jogo Mais Difícil: um jogo de desviar visto de cima em que você leva um cubo vermelho da área verde de saída até a chegada dourada enquanto esferas azuis varrem o chão em padrões fixos. Pegue todas as moedas, descanse nas áreas verdes e conte seus erros em 40 fases divididas em quatro mundos. É o jogo mais difícil do mundo? Passe do mundo Tempestade e conte pra gente. Sem download, no computador ou no celular.",

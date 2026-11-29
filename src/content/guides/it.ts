@@ -1205,6 +1205,35 @@ const it: GuideSet = {
         ["Come si prende una S?", "Prendete circa il 94% delle note in due. I perfetti contano di più, e tenere piena l'Armonia raddoppia il punteggio."],
       ],
     },
+    armory: {
+      intro:
+        "Gioca gratis ad Armory Range: uno sparatutto in prima persona in cui costruisci un'armeria e ripulisci un poligono di tiro dai nemici. Compra armi, rilascia un'arma sulla sua gemella per potenziarla e passa da una piccola pistola a fucili con mirino, una mitragliatrice a nastro e una minigun: 16 modelli in tre serie, poi stelle all'infinito. Sul poligono l'arma spara da sola finché il mirino è su un bersaglio: conta dove miri e quando ricarichi. I colpi alla testa rendono il doppio, le serie moltiplicano le monete e la cassa dei rifornimenti regala un'arma ogni pochi minuti. Senza download, su computer o telefono.",
+      howTo: [
+        "Premi Gioca per iniziare la missione successiva. I nemici entrano dalle porte e si riparano dietro casse e barili.",
+        "Mira con il mouse o trascinando il dito sul telefono. L'arma spara da sola finché il mirino è su qualcuno; anche un clic o il tasto tenuto premuto sparano.",
+        "L'anello di ogni nemico si riempie prima che ti spari. Abbatti prima chi ha l'anello quasi pieno e non lasciare che la barra della vita arrivi a zero.",
+        "Premi R (o Ricarica sul telefono) per ricaricare. Premi di nuovo quando la barra è nel segno dorato per una ricarica perfetta: caricatore pieno all'istante e più danni finché non si svuota.",
+        "Apri l'Armeria (il pulsante in alto o E) per comprare armi. Rilascia un'arma sulla sua gemella per salire di livello e tocca un'arma per impugnarla. Ogni arma nella rastrelliera fa guadagnare monete.",
+        "La scheda Munizioni vende proiettili pesanti, caricatori estesi, mani rapide e punte cave. Completa le missioni per monete e fino a tre stelle, e rigioca quelle già superate.",
+      ],
+      tips: [
+        "Mira alla testa: un colpo alla testa fa il doppio dei danni e un'uccisione alla testa rende il doppio.",
+        "Tieni viva la serie: ogni tre uccisioni senza essere colpito il moltiplicatore di monete sale, fino a ×2,5.",
+        "Unisci una coppia prima di comprare ancora: i prezzi salgono a ogni arma comprata, unire è gratis.",
+        "Apri la cassa dei rifornimenti appena trema: dà un'arma gratis, a volte di un livello più alto.",
+        "Gli scudi fermano i colpi al corpo: aspetta la testa o usa un fucile di precisione.",
+        "Con un fucile di precisione, un colpo mortale alla testa avvicina la vista, e un colpo solo rallenta il tempo per un attimo.",
+        "Ricarica tra un'ondata e l'altra, non in pieno scontro, e cerca sempre il segno dorato.",
+      ],
+      faq: [
+        ["Armory Range è gratis?", "Sì. Si gioca nel browser su gamelake.com, senza download né registrazione, su computer, tablet o telefono."],
+        ["Come potenzio un'arma?", "Rilascia un'arma su un'altra dello stesso livello in armeria. La coppia diventa un'arma del livello successivo, con più danni e più monete al secondo."],
+        ["Quante armi ci sono?", "Sedici modelli, dalla pistola Pip alla minigun Spinner, in tre serie: Field, Mk II con anello dorato e Mk III con anello ciano. Oltre il livello 48 le armi guadagnano stelle."],
+        ["Tengo le monete se fallisco una missione?", "Sì. Ogni uccisione paga subito e resta tua, che tu vinca o perda. Completare la missione aggiunge un bonus e fino a tre stelle."],
+        ["Guadagno mentre non gioco?", "Sì. La rastrelliera continua a guadagnare a metà velocità fino a due ore con il gioco chiuso."],
+        ["Devo cliccare per sparare?", "No. L'arma spara da sola finché il mirino è su un bersaglio, così puoi concentrarti su mira, testa e ricarica."],
+      ],
+    },
     hardest: {
       intro:
         "Gioca gratis a Il Gioco Più Difficile: un gioco di schivate visto dall'alto in cui guidi un cubo rosso dalla zona verde di partenza al traguardo dorato mentre sfere blu spazzano il pavimento su percorsi fissi. Prendi tutte le monete, riposati sulle zone verdi e conta i tuoi errori in 40 livelli divisi in quattro mondi. Niente download, su computer e su telefono.",

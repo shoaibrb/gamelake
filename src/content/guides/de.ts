@@ -1207,6 +1207,35 @@ const de: GuideSet = {
         ["Wie bekommen wir ein S?", "Trefft zusammen etwa 94 % der Noten. Perfekte Treffer zählen am meisten, und eine volle Harmonie verdoppelt die Punkte."],
       ],
     },
+    armory: {
+      intro:
+        "Spiel Armory Range kostenlos: ein Ego-Shooter, in dem du eine Waffenkammer aufbaust und einen Schießstand von Gegnern räumst. Kauf Waffen, leg eine Waffe auf ihren Zwilling, um sie aufzurüsten, und steig von einer kleinen Pistole zu Gewehren mit Zielfernrohr, einem gurtgespeisten MG und einer Minigun auf: 16 Modelle in drei Serien, danach endlos Sterne. Auf dem Stand feuert die Waffe von selbst, solange das Fadenkreuz auf einem Ziel liegt; es kommt also darauf an, wohin du zielst und wann du nachlädst. Kopftreffer zahlen doppelt, Serien vervielfachen deine Münzen, und die Nachschubkiste gibt alle paar Minuten eine Gratiswaffe. Ohne Download, am Computer oder Handy.",
+      howTo: [
+        "Drück auf Spielen, um die nächste Mission zu starten. Gegner kommen durch die Türen und gehen hinter Kisten und Fässern in Deckung.",
+        "Ziel mit der Maus oder wisch auf dem Handy mit dem Finger. Die Waffe feuert von selbst, solange das Fadenkreuz auf jemandem liegt; ein Klick oder gedrückte Maustaste feuert auch.",
+        "Der Ring jedes Gegners füllt sich, bevor er auf dich schießt. Schalte zuerst aus, wessen Ring fast voll ist, und halte deine Lebensleiste über null.",
+        "Drück R (oder Nachladen auf dem Handy) zum Nachladen. Drück noch einmal, während der Balken in der goldenen Marke ist, für perfektes Nachladen: sofort volles Magazin und mehr Schaden, bis es leer ist.",
+        "Öffne die Waffenkammer (Knopf oben oder E), um Waffen zu kaufen. Leg eine Waffe auf ihren Zwilling für die nächste Stufe und tippe eine Waffe an, um sie in die Hand zu nehmen. Jede Waffe im Ständer bringt auch Münzen.",
+        "Im Tab Munition gibt es schwere Patronen, erweiterte Magazine, schnelle Hände und Hohlspitz. Schaffe Missionen für Münzen und bis zu drei Sterne und spiel geschaffte Missionen erneut.",
+      ],
+      tips: [
+        "Ziel auf den Kopf: Kopftreffer machen doppelten Schaden, und ein Kopftreffer-Kill zahlt doppelt.",
+        "Halte die Serie: Je drei Kills ohne Treffer erhöhen deinen Münzmultiplikator, bis ×2,5.",
+        "Kombinier ein Paar, bevor du neu kaufst: Die Preise steigen mit jeder gekauften Waffe, Kombinieren kostet nichts.",
+        "Öffne die Nachschubkiste, sobald sie wackelt: Sie gibt eine Gratiswaffe, manchmal eine Stufe höher.",
+        "Schilde halten Körpertreffer ab: Warte auf den Kopf oder nimm ein Scharfschützengewehr.",
+        "Mit dem Scharfschützengewehr zoomt ein tödlicher Kopftreffer heran, und ein One-Shot verlangsamt kurz die Zeit.",
+        "Lade zwischen den Wellen nach, nicht mitten im Gefecht, und triff jedes Mal die goldene Marke.",
+      ],
+      faq: [
+        ["Ist Armory Range kostenlos?", "Ja. Es läuft im Browser auf gamelake.com, ohne Download und Anmeldung, am Computer, Tablet oder Handy."],
+        ["Wie rüste ich eine Waffe auf?", "Leg in der Waffenkammer eine Waffe auf eine andere derselben Stufe. Das Paar wird zu einer Waffe der nächsten Stufe mit mehr Schaden und mehr Münzen pro Sekunde."],
+        ["Wie viele Waffen gibt es?", "Sechzehn Modelle, von der Pistole Pip bis zur Minigun Spinner, in drei Serien: Field, Mk II mit goldenem Ring und Mk III mit cyanfarbenem Ring. Ab Stufe 48 sammeln Waffen Sterne."],
+        ["Behalte ich Münzen, wenn eine Mission scheitert?", "Ja. Jeder Kill zahlt sofort und bleibt dir, ob du gewinnst oder verlierst. Eine geschaffte Mission bringt einen Bonus und bis zu drei Sterne."],
+        ["Verdiene ich, während ich nicht spiele?", "Ja. Dein Ständer verdient bis zu zwei Stunden lang mit halbem Tempo weiter, während das Spiel geschlossen ist."],
+        ["Muss ich zum Schießen klicken?", "Nein. Die Waffe feuert von selbst, solange das Fadenkreuz auf einem Ziel liegt; du konzentrierst dich aufs Zielen, Kopftreffer und Nachladen."],
+      ],
+    },
     hardest: {
       intro:
         "Spiel Das Schwerste Spiel kostenlos online: ein Ausweichspiel von oben, in dem du einen roten Würfel vom grünen Startfeld zum goldenen Ziel steuerst, während blaue Kugeln auf festen Bahnen über den Boden ziehen. Sammle jede Münze, ruh dich auf den grünen Feldern aus und zähl deine Fehlversuche in 40 Levels aus vier Welten. Kein Download, am Computer und auf dem Handy.",

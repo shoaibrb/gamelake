@@ -484,6 +484,35 @@ const en: GuideSet = {
         ["What is bikjang?", "When the two generals face each other on a file with nothing between them. The other side must break it on the next move; if they don't, the game ends on points."],
       ],
     },
+    armory: {
+      intro:
+        "Play Armory Range free online: a first-person gun game where you build an armory and clear a shooting range of crew. Buy guns, drop a gun on its twin to upgrade it, and climb from a small pistol to scoped rifles, a belt-fed machine gun and a minigun: 16 models in three series, then stars without end. On the range the gun fires by itself while your crosshair is on a target, so the skill is in where you aim and when you reload. Headshots pay double, kill streaks multiply your coins, and the supply box drops a free gun every few minutes. No download, and it plays on a computer or a phone.",
+      howTo: [
+        "Press Play to start the next mission. Crew walk in through the doors and take cover behind the crates and barrels.",
+        "Aim with the mouse, or drag a finger on a phone. The gun fires on its own while the crosshair is on someone; a click or a held mouse button fires too.",
+        "Each crew member's ring fills before they shoot at you. Take down the one whose ring is nearly full first, and keep your HP bar above zero until the whole crew is down.",
+        "Press R (or Reload on a phone) to reload. Press again while the bar is in the gold mark for a perfect reload: a full magazine at once and more damage until it runs out.",
+        "Open the Armory (the button at the top, or E) to buy guns. Drop a gun on its twin to make the next tier, and tap a gun to put it in your hand. Every gun in the rack earns coins too.",
+        "The Ammo tab sells Heavy Rounds, Extended Mags, Quick Hands and Hollow Tips. Clear missions for coins and up to three stars, and replay any mission you have beaten.",
+      ],
+      tips: [
+        "Aim for the head. A headshot does double damage, and a headshot kill pays double coins.",
+        "Keep a streak going: every three kills without being hit adds to your coin multiplier, up to ×2.5.",
+        "Upgrade a pair before you buy again. Prices climb with every gun you buy, while a merge costs nothing.",
+        "Open the supply box as soon as it shakes: it gives a free gun, sometimes one tier higher than the shop's.",
+        "Shields block body shots. Wait for the head, or switch to a sniper for those.",
+        "With a sniper, a headshot that kills zooms the range in; a one-shot headshot slows time for a moment.",
+        "Reload between waves, not in the middle of a fight, and try for the gold mark every time.",
+      ],
+      faq: [
+        ["Is Armory Range free?", "Yes. It runs in your browser on gamelake.com with no download and no sign-up, on a computer, tablet or phone."],
+        ["How do I upgrade a gun?", "Drop a gun on another gun of the same tier in the Armory. The pair becomes one gun of the next tier, with more damage and more coins a second."],
+        ["How many guns are there?", "Sixteen models, from the Pip pistol to the Spinner minigun, each in three series: Field, Mk II with a gold ring and Mk III with a cyan ring. Past the 48th tier, guns earn stars."],
+        ["Do I keep coins when I fail a mission?", "Yes. Every kill pays at once and you keep it, win or lose. Clearing a mission adds a bonus and up to three stars."],
+        ["Does it earn while I'm away?", "Yes. Your rack keeps earning at half its rate for up to two hours while the game is closed."],
+        ["Do I have to keep clicking to shoot?", "No. The gun fires on its own while the crosshair is on a target, so you can focus on aiming, headshots and reloading."],
+      ],
+    },
     hardest: {
       intro:
         "Play The Hardest Game free online: a top-down dodge game where you steer a red cube from the green start pad to the gold finish while blue orbs sweep the floor on fixed patterns. Take every coin, rest on the green pads and count your fails across 40 levels in four worlds. Is it the hardest game in the world? Clear the Storm world and tell us. No download, and it plays on a computer or a phone.",

@@ -1208,6 +1208,35 @@ const nl: GuideSet = {
         ["Hoe halen we een S?", "Raak samen zo'n 94% van de noten. Perfecte tikken tellen het zwaarst, en een volle Harmonie verdubbelt je score."],
       ],
     },
+    armory: {
+      intro:
+        "Speel Armory Range gratis: een first-person schietspel waarin je een wapenkamer opbouwt en een schietbaan vrijmaakt van tegenstanders. Koop wapens, laat een wapen op zijn tweeling vallen om het te upgraden en klim van een klein pistool naar geweren met kijker, een machinegeweer met patroonband en een minigun: 16 modellen in drie series, daarna eindeloos sterren. Op de baan vuurt het wapen vanzelf zolang je vizier op een doelwit staat, dus het draait om waar je richt en wanneer je herlaadt. Hoofdschoten leveren dubbel op, reeksen vermenigvuldigen je munten en de bevoorradingskist geeft om de paar minuten een gratis wapen. Zonder download, op computer of telefoon.",
+      howTo: [
+        "Druk op Spelen om de volgende missie te beginnen. Tegenstanders komen door de deuren binnen en dekken zich achter kisten en vaten.",
+        "Richt met de muis of sleep met je vinger op een telefoon. Het wapen vuurt vanzelf zolang het vizier op iemand staat; een klik of ingedrukte knop vuurt ook.",
+        "De ring van elke tegenstander loopt vol voordat hij op je schiet. Schakel eerst uit wie zijn ring bijna vol heeft en houd je levensbalk boven nul.",
+        "Druk op R (of Herladen op een telefoon) om te herladen. Druk nog eens als de balk in het gouden vak staat voor perfect herladen: meteen een vol magazijn en meer schade tot het leeg is.",
+        "Open de Wapenkamer (de knop bovenaan of E) om wapens te kopen. Laat een wapen op zijn tweeling vallen voor het volgende niveau en tik een wapen aan om het vast te houden. Elk wapen in het rek levert ook munten op.",
+        "Het tabblad Munitie verkoopt zware kogels, grotere magazijnen, snelle handen en hollepuntkogels. Haal missies voor munten en tot drie sterren, en speel gehaalde missies opnieuw.",
+      ],
+      tips: [
+        "Richt op het hoofd: een hoofdschot doet dubbele schade en een hoofdschot-kill levert dubbel op.",
+        "Houd je reeks vast: elke drie kills zonder geraakt te worden verhogen je muntvermenigvuldiger, tot ×2,5.",
+        "Voeg een paar samen voordat je opnieuw koopt: prijzen stijgen met elk gekocht wapen, samenvoegen kost niets.",
+        "Open de bevoorradingskist zodra hij schudt: hij geeft een gratis wapen, soms een niveau hoger.",
+        "Schilden houden lichaamsschoten tegen: wacht op het hoofd of pak een sluipschuttersgeweer.",
+        "Met een sluipschuttersgeweer zoomt een dodelijk hoofdschot in, en een kill in één schot vertraagt de tijd even.",
+        "Herlaad tussen de golven, niet midden in een gevecht, en mik elke keer op het gouden vak.",
+      ],
+      faq: [
+        ["Is Armory Range gratis?", "Ja. Het speelt in je browser op gamelake.com, zonder download of account, op computer, tablet of telefoon."],
+        ["Hoe upgrade ik een wapen?", "Laat in de wapenkamer een wapen op een ander van hetzelfde niveau vallen. Het paar wordt één wapen van het volgende niveau, met meer schade en meer munten per seconde."],
+        ["Hoeveel wapens zijn er?", "Zestien modellen, van het pistool Pip tot de minigun Spinner, in drie series: Field, Mk II met gouden ring en Mk III met cyaan ring. Na niveau 48 verdienen wapens sterren."],
+        ["Houd ik munten als een missie mislukt?", "Ja. Elke kill betaalt meteen en blijft van jou, of je nu wint of verliest. Een gehaalde missie geeft een bonus en tot drie sterren."],
+        ["Verdien ik als ik niet speel?", "Ja. Je rek blijft tot twee uur lang op halve snelheid verdienen terwijl het spel dicht is."],
+        ["Moet ik klikken om te schieten?", "Nee. Het wapen vuurt vanzelf zolang het vizier op een doelwit staat, zodat jij je op richten, hoofdschoten en herladen richt."],
+      ],
+    },
     hardest: {
       intro:
         "Speel Het Moeilijkste Spel gratis online: een ontwijkspel van bovenaf waarin je een rode kubus van het groene startvak naar de gouden finish stuurt terwijl blauwe bollen in vaste banen over de vloer vegen. Pak elke munt, rust uit op de groene vakken en tel je missers in 40 levels verdeeld over vier werelden. Zonder download, op de computer en op je telefoon.",

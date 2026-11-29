@@ -1206,6 +1206,35 @@ const pl: GuideSet = {
         ["Jak zdobyć S?", "Trafcie razem około 94% nut. Idealne trafienia liczą się najbardziej, a pełna Harmonia podwaja wynik."],
       ],
     },
+    armory: {
+      intro:
+        "Zagraj za darmo w Armory Range: strzelankę z perspektywy pierwszej osoby, w której budujesz zbrojownię i czyścisz strzelnicę z wrogów. Kupuj broń, upuszczaj broń na jej bliźniaka, żeby ją ulepszyć, i przejdź od małego pistoletu do karabinów z lunetą, karabinu maszynowego na taśmę i minigana: 16 modeli w trzech seriach, a potem gwiazdki bez końca. Na strzelnicy broń strzela sama, dopóki celownik jest na celu, więc liczy się, gdzie celujesz i kiedy przeładowujesz. Strzały w głowę płacą podwójnie, serie mnożą monety, a skrzynia z zaopatrzeniem co kilka minut daje darmową broń. Bez pobierania, na komputerze i telefonie.",
+      howTo: [
+        "Naciśnij Graj, żeby zacząć kolejną misję. Wrogowie wchodzą drzwiami i chowają się za skrzyniami i beczkami.",
+        "Celuj myszą albo przeciągając palcem na telefonie. Broń strzela sama, dopóki celownik jest na kimś; kliknięcie lub przytrzymany przycisk też strzela.",
+        "Pierścień każdego wroga wypełnia się, zanim do ciebie strzeli. Najpierw powal tego, czyj pierścień jest prawie pełny, i nie pozwól, żeby pasek zdrowia spadł do zera.",
+        "Naciśnij R (lub Przeładuj na telefonie), żeby przeładować. Naciśnij jeszcze raz, gdy pasek jest w złotym polu, a przeładowanie będzie idealne: pełny magazynek od razu i większe obrażenia, aż się skończy.",
+        "Otwórz Zbrojownię (przycisk u góry albo E), żeby kupować broń. Upuść broń na jej bliźniaka, żeby wejść poziom wyżej, i dotknij broni, żeby wziąć ją do ręki. Każda broń na stojaku też zarabia monety.",
+        "Zakładka Amunicja sprzedaje ciężkie naboje, powiększone magazynki, szybkie ręce i pociski z wydrążonym czubkiem. Kończ misje dla monet i maksymalnie trzech gwiazdek, a ukończone możesz powtarzać.",
+      ],
+      tips: [
+        "Celuj w głowę: strzał w głowę zadaje podwójne obrażenia, a zabicie strzałem w głowę płaci podwójnie.",
+        "Trzymaj serię: co trzy zabicia bez otrzymania trafienia rośnie mnożnik monet, do ×2,5.",
+        "Połącz parę, zanim kupisz kolejną: ceny rosną z każdą kupioną bronią, a łączenie nic nie kosztuje.",
+        "Otwieraj skrzynię z zaopatrzeniem, gdy tylko zacznie drżeć: daje darmową broń, czasem poziom wyżej.",
+        "Tarcze zatrzymują strzały w tułów: poczekaj na głowę albo weź karabin snajperski.",
+        "Ze snajperką zabójczy strzał w głowę przybliża widok, a zabicie jednym strzałem na chwilę spowalnia czas.",
+        "Przeładowuj między falami, nie w środku walki, i zawsze celuj w złote pole.",
+      ],
+      faq: [
+        ["Czy Armory Range jest darmowe?", "Tak. Działa w przeglądarce na gamelake.com, bez pobierania i rejestracji, na komputerze, tablecie i telefonie."],
+        ["Jak ulepszyć broń?", "Upuść broń na inną z tego samego poziomu w zbrojowni. Para staje się bronią kolejnego poziomu, z większymi obrażeniami i większym zarobkiem na sekundę."],
+        ["Ile jest broni?", "Szesnaście modeli, od pistoletu Pip do minigana Spinner, w trzech seriach: Field, Mk II ze złotym pierścieniem i Mk III z cyjanowym. Po poziomie 48 broń zdobywa gwiazdki."],
+        ["Czy zachowuję monety, gdy przegram misję?", "Tak. Każde zabicie płaci od razu i zostaje u ciebie, czy wygrasz, czy przegrasz. Ukończenie misji dodaje premię i do trzech gwiazdek."],
+        ["Czy zarabiam, kiedy nie gram?", "Tak. Stojak zarabia dalej z połową szybkości przez maksymalnie dwie godziny, gdy gra jest zamknięta."],
+        ["Czy muszę klikać, żeby strzelać?", "Nie. Broń strzela sama, dopóki celownik jest na celu, więc możesz skupić się na celowaniu, głowach i przeładowaniu."],
+      ],
+    },
     hardest: {
       intro:
         "Zagraj za darmo w Najtrudniejszą Grę: grę w unikanie widzianą z góry, w której prowadzisz czerwoną kostkę z zielonego pola startu do złotej mety, a niebieskie kule przesuwają się po podłodze stałymi torami. Zbierz wszystkie monety, odpoczywaj na zielonych polach i licz wpadki w 40 poziomach w czterech światach. Bez pobierania, na komputerze i na telefonie.",

@@ -1205,6 +1205,35 @@ const sv: GuideSet = {
         ["Hur får vi ett S?", "Träffa runt 94 % av tonerna tillsammans. Perfekta träffar räknas mest, och en full Harmoni dubblar poängen."],
       ],
     },
+    armory: {
+      intro:
+        "Spela Armory Range gratis: ett förstapersonsspel med vapen där du bygger ett vapenförråd och rensar en skjutbana från fiender. Köp vapen, släpp ett vapen på sin tvilling för att uppgradera det och klättra från en liten pistol till gevär med kikarsikte, en bandmatad kulspruta och en minigun: 16 modeller i tre serier och sedan stjärnor utan slut. På banan skjuter vapnet av sig självt medan siktet är på ett mål, så det handlar om var du siktar och när du laddar om. Huvudskott ger dubbelt, sviter multiplicerar dina mynt och förrådslådan ger ett gratisvapen med några minuters mellanrum. Ingen nedladdning, på dator eller mobil.",
+      howTo: [
+        "Tryck på Spela för att starta nästa uppdrag. Fiender kommer in genom dörrarna och tar skydd bakom lådor och tunnor.",
+        "Sikta med musen eller dra med fingret på mobilen. Vapnet skjuter av sig självt medan siktet är på någon; ett klick eller nedhållen knapp skjuter också.",
+        "Varje fiendes ring fylls innan hen skjuter på dig. Fäll först den vars ring nästan är full och håll din hälsomätare över noll.",
+        "Tryck på R (eller Ladda om på mobilen) för att ladda om. Tryck igen när mätaren är i det guldfärgade fältet för en perfekt omladdning: fullt magasin direkt och mer skada tills det är tomt.",
+        "Öppna Vapenförrådet (knappen högst upp eller E) för att köpa vapen. Släpp ett vapen på sin tvilling för nästa nivå och tryck på ett vapen för att ta det i handen. Varje vapen i stället tjänar också mynt.",
+        "Fliken Ammunition säljer tunga kulor, större magasin, snabba händer och hålspetskulor. Klara uppdrag för mynt och upp till tre stjärnor, och spela om dem du har klarat.",
+      ],
+      tips: [
+        "Sikta på huvudet: ett huvudskott gör dubbel skada och en huvudskottskill ger dubbelt.",
+        "Håll svitten vid liv: var tredje kill utan att bli träffad höjer din myntmultiplikator, upp till ×2,5.",
+        "Slå ihop ett par innan du köper igen: priserna stiger med varje köpt vapen, att slå ihop kostar ingenting.",
+        "Öppna förrådslådan så fort den skakar: den ger ett gratisvapen, ibland en nivå högre.",
+        "Sköldar stoppar kroppsskott: vänta på huvudet eller ta ett prickskyttegevär.",
+        "Med prickskyttegevär zoomar ett dödande huvudskott in, och en kill med ett enda skott saktar ner tiden en stund.",
+        "Ladda om mellan vågorna, inte mitt i striden, och sikta på det guldfärgade fältet varje gång.",
+      ],
+      faq: [
+        ["Är Armory Range gratis?", "Ja. Det spelas i webbläsaren på gamelake.com, utan nedladdning eller konto, på dator, surfplatta eller mobil."],
+        ["Hur uppgraderar jag ett vapen?", "Släpp ett vapen på ett annat av samma nivå i vapenförrådet. Paret blir ett vapen på nästa nivå, med mer skada och fler mynt per sekund."],
+        ["Hur många vapen finns det?", "Sexton modeller, från pistolen Pip till minigunen Spinner, i tre serier: Field, Mk II med guldring och Mk III med cyanring. Efter nivå 48 samlar vapnen stjärnor."],
+        ["Behåller jag mynten om ett uppdrag misslyckas?", "Ja. Varje kill betalar direkt och är din, vare sig du vinner eller förlorar. Ett klarat uppdrag ger en bonus och upp till tre stjärnor."],
+        ["Tjänar jag när jag inte spelar?", "Ja. Ditt ställ fortsätter att tjäna i halv takt i upp till två timmar medan spelet är stängt."],
+        ["Måste jag klicka för att skjuta?", "Nej. Vapnet skjuter av sig självt medan siktet är på ett mål, så du kan fokusera på att sikta, huvudskott och omladdning."],
+      ],
+    },
     hardest: {
       intro:
         "Spela Det Svåraste Spelet gratis online: ett undvikarspel sett uppifrån där du styr en röd kub från den gröna startrutan till det gyllene målet medan blå klot sveper över golvet i fasta banor. Ta varje mynt, vila på de gröna rutorna och räkna dina missar genom 40 nivåer i fyra världar. Ingen nedladdning, på datorn och i mobilen.",
