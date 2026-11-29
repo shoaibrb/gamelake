@@ -65,9 +65,9 @@ const article: TranslatedArticle = {
                 paths: [["3,2", "5,4"]],
                 captures: ["4,3"],
               },
-              alt: "Un pion turquoise avec une case vide derrière lui. Un pion ivoire saute par-dessus en diagonale et le prend.",
+              alt: "Un pion noir avec une case vide derrière lui. Un pion ivoire saute par-dessus en diagonale et le prend.",
               caption:
-                "En prise : la case derrière le pion turquoise est vide, l'ivoire peut donc le sauter.",
+                "En prise : la case derrière le pion noir est vide, l'ivoire peut donc le sauter.",
             },
             {
               diagram: {
@@ -84,7 +84,7 @@ const article: TranslatedArticle = {
                 ],
                 highlight: ["5,4"],
               },
-              alt: "Le même pion turquoise, avec cette fois un second pion turquoise sur la case en diagonale derrière lui : le pion ivoire n'a nulle part où atterrir.",
+              alt: "Le même pion noir, avec cette fois un second pion noir sur la case en diagonale derrière lui : le pion ivoire n'a nulle part où atterrir.",
               caption:
                 "Couvert : un second pion occupe la case d'arrivée, la prise est impossible.",
             },
@@ -118,9 +118,9 @@ const article: TranslatedArticle = {
                 paths: [["5,4", "4,3"]],
                 highlight: ["5,4"],
               },
-              alt: "Le turquoise avance un pion dans le trou entre deux pions ivoire, où l'un d'eux sera obligé de le prendre.",
+              alt: "Le noir avance un pion dans le trou entre deux pions ivoire, où l'un d'eux sera obligé de le prendre.",
               caption:
-                "Étape 1 : le turquoise avance exprès. Le seul coup légal de l'ivoire est de le prendre.",
+                "Étape 1 : le noir avance exprès. Le seul coup légal de l'ivoire est de le prendre.",
             },
             {
               diagram: {
@@ -138,9 +138,9 @@ const article: TranslatedArticle = {
                 paths: [["6,5", "4,3", "2,5"]],
                 captures: ["5,4", "3,4"],
               },
-              alt: "Après la prise forcée de l'ivoire, sa pièce a atterri devant un pion turquoise. Le turquoise fait une prise double et enlève deux pions ivoire.",
+              alt: "Après la prise forcée de l'ivoire, sa pièce a atterri devant un pion noir. Le noir fait une prise double et enlève deux pions ivoire.",
               caption:
-                "Étape 2 : l'ivoire a dû atterrir juste devant le pion arrière du turquoise, qui prend deux pièces d'un coup. Un pion donné, deux pris.",
+                "Étape 2 : l'ivoire a dû atterrir juste devant le pion arrière du noir, qui prend deux pièces d'un coup. Un pion donné, deux pris.",
             },
           ],
         },

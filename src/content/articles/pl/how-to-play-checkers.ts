@@ -18,7 +18,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Do warcabów służy ta sama plansza co do szachów: 64 pola w 8 rzędach po 8, na przemian ciemne i jasne. Używa się wyłącznie **32 ciemnych pól**. Każdy gracz ma 12 płaskich, okrągłych pionów w swoim kolorze, czyli razem jest **24 piony**. W tradycyjnych zestawach bywają białe i czarne; na GameLake grasz turkusowymi pionami, Hops gra w kolorze kości słoniowej, a piony stoją na ciemnych, śliwkowych polach.",
+          text: "Do warcabów służy ta sama plansza co do szachów: 64 pola w 8 rzędach po 8, na przemian ciemne i jasne. Używa się wyłącznie **32 ciemnych pól**. Każdy gracz ma 12 płaskich, okrągłych pionów w swoim kolorze, czyli razem jest **24 piony**. W tradycyjnych zestawach bywają białe i czarne; na GameLake grasz czarnymi pionami, Hops gra w kolorze kości słoniowej, a piony stoją na ciemnych, śliwkowych polach.",
         },
         {
           type: "p",
@@ -54,7 +54,7 @@ const article: TranslatedArticle = {
             ],
             sides: true,
           },
-          alt: "Plansza do warcabów na początku partii. Dwanaście pionów w kolorze kości słoniowej zajmuje ciemne pola trzech górnych rzędów, a dwanaście turkusowych ciemne pola trzech dolnych rzędów. Dwa środkowe rzędy są puste, a pole w lewym dolnym rogu jest ciemne.",
+          alt: "Plansza do warcabów na początku partii. Dwanaście pionów w kolorze kości słoniowej zajmuje ciemne pola trzech górnych rzędów, a dwanaście czarnych ciemne pola trzech dolnych rzędów. Dwa środkowe rzędy są puste, a pole w lewym dolnym rogu jest ciemne.",
           caption:
             "Pozycja startowa: po 12 pionów na ciemnych polach, dwa puste rzędy pośrodku i ciemne pole w lewym dolnym rogu każdego gracza.",
         },
@@ -68,7 +68,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Według oficjalnych zasad zaczyna gracz grający **ciemniejszymi pionami**. W luźnych partiach często wybiera się kolor albo rzuca monetą, a potem gra na zmianę. Na GameLake zawsze zaczyna turkus, a ze znajomym możesz zagrać rewanż tyle razy, ile chcesz.",
+          text: "Według oficjalnych zasad zaczyna gracz grający **ciemniejszymi pionami**. W luźnych partiach często wybiera się kolor albo rzuca monetą, a potem gra na zmianę. Na GameLake zawsze zaczynają czarne, a ze znajomym możesz zagrać rewanż tyle razy, ile chcesz.",
         },
       ],
     },
@@ -98,7 +98,7 @@ const article: TranslatedArticle = {
                 highlight: ["5,2"],
                 dots: ["4,1", "4,3"],
               },
-              alt: "Turkusowy pion z dwiema limonkowymi kropkami na dwóch ciemnych polach po przekątnej przed nim.",
+              alt: "Czarny pion z dwiema limonkowymi kropkami na dwóch ciemnych polach po przekątnej przed nim.",
               caption:
                 "Pion ma najwyżej dwa ruchy: o jedno pole po przekątnej do przodu, w lewo lub w prawo.",
             },
@@ -118,7 +118,7 @@ const article: TranslatedArticle = {
                 paths: [["5,2", "3,4"]],
                 captures: ["4,3"],
               },
-              alt: "Turkusowy pion przeskakuje po przekątnej przez pion w kolorze kości słoniowej, który stoi tuż przed nim, i ląduje na wolnym polu za nim. Przeskoczony pion jest otoczony pomarańczową obwódką.",
+              alt: "Czarny pion przeskakuje po przekątnej przez pion w kolorze kości słoniowej, który stoi tuż przed nim, i ląduje na wolnym polu za nim. Przeskoczony pion jest otoczony pomarańczową obwódką.",
               caption:
                 "Bicie: przeskocz przez pion przeciwnika na wolne pole tuż za nim. Zbity pion znika z planszy.",
             },
@@ -176,7 +176,7 @@ const article: TranslatedArticle = {
                 ],
                 paths: [["1,2", "0,1"]],
               },
-              alt: "Turkusowy pion o rząd od drugiej strony planszy przesuwa się po przekątnej na górny rząd.",
+              alt: "Czarny pion o rząd od drugiej strony planszy przesuwa się po przekątnej na górny rząd.",
               caption: "Dojdź do ostatniego rzędu, a twój pion zostanie damką.",
             },
             {
@@ -194,7 +194,7 @@ const article: TranslatedArticle = {
                 ],
                 dots: ["3,2", "3,4", "5,2", "5,4"],
               },
-              alt: "Turkusowa damka pośrodku planszy z limonkowymi kropkami na wszystkich czterech polach po przekątnych wokół niej.",
+              alt: "Czarna damka pośrodku planszy z limonkowymi kropkami na wszystkich czterech polach po przekątnych wokół niej.",
               caption:
                 "Damka rusza się o jedno pole w każdym z czterech kierunków po przekątnej.",
             },
@@ -225,9 +225,9 @@ const article: TranslatedArticle = {
             ],
             highlight: ["1,6"],
           },
-          alt: "Przeciwnik ma jeden pion w kolorze kości słoniowej w prawym górnym rogu. Oba pola przed nim zajmują turkusowe piony, a pole, na które mógłby skoczyć, też jest zajęte, więc nie może się ruszyć.",
+          alt: "Przeciwnik ma jeden pion w kolorze kości słoniowej w prawym górnym rogu. Oba pola przed nim zajmują czarne piony, a pole, na które mógłby skoczyć, też jest zajęte, więc nie może się ruszyć.",
           caption:
-            "Ruch ma kość słoniowa, ale jej ostatni pion jest zablokowany: oba pola przed nim są zajęte i nie może też bić. Wygrywa turkus.",
+            "Ruch ma kość słoniowa, ale jej ostatni pion jest zablokowany: oba pola przed nim są zajęte i nie może też bić. Wygrywają czarne.",
         },
         {
           type: "p",
@@ -267,7 +267,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Kto zaczyna w warcabach?",
-      "Według oficjalnych zasad zaczyna gracz ciemniejszymi pionami (zwykle czarnymi). Przy luźnej grze często się umawia albo rzuca monetą. Na GameLake zaczyna turkus.",
+      "Według oficjalnych zasad zaczyna gracz ciemniejszymi pionami (zwykle czarnymi). Przy luźnej grze często się umawia albo rzuca monetą. Na GameLake zaczynają czarne.",
     ],
     [
       "Czy pionki w warcabach mogą chodzić do tyłu?",

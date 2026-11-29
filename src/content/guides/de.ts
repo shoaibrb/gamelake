@@ -2179,7 +2179,7 @@ const de: GuideSet = {
       intro:
         "Spiele Dame online kostenlos gegen Hops, die Schildkröte, in drei Stufen oder gegen einen Freund am selben Bildschirm. Gespielt wird die klassische 8×8-Dame nach englischen Regeln (amerikanische Dame): Schlagpflicht, Mehrfachsprünge und gekrönte Damen. Dame kannst du auch online mit Freunden spielen: Schick einen Link, und dein Freund ist vom Handy oder Computer aus dabei.",
       howTo: [
-        "Du spielst die türkisen Steine unten und fängst an; Hops spielt die elfenbeinfarbenen. Die Steine stehen nur auf den dunklen pflaumenfarbenen Feldern.",
+        "Du spielst die schwarzen Steine unten und fängst an; Hops spielt die elfenbeinfarbenen. Die Steine stehen nur auf den dunkelroten Feldern.",
         "Tippe einen Stein an und dann ein leuchtendes Feld, oder ziehe ihn einfach. Ein normaler Stein zieht ein Feld schräg nach vorn.",
         "Spring schräg über einen gegnerischen Stein auf das leere Feld dahinter, um ihn zu schlagen. Wenn du schlagen kannst, musst du, und du springst weiter, solange es geht. Steine, die schlagen müssen, bekommen einen gestrichelten orangen Ring.",
         "Erreicht ein Stein die letzte Reihe, wird er zur Dame. Damen ziehen und schlagen schräg vorwärts und rückwärts, jeweils ein Feld.",

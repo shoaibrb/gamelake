@@ -2183,7 +2183,7 @@ const es: GuideSet = {
       intro:
         "Juega a las damas online gratis contra Hops, la tortuga, en tres niveles, o contra un amigo en la misma pantalla. Jugamos las damas clásicas de 8×8 con reglas inglesas (damas americanas): comer es obligatorio, hay capturas múltiples y coronación. También puedes jugar a las damas online con un amigo: envíale un enlace y entra desde cualquier móvil u ordenador.",
       howTo: [
-        "Tú juegas con las fichas turquesas de abajo y empiezas; Hops juega con las de color marfil. Las fichas solo se colocan en las casillas oscuras de color ciruela.",
+        "Tú juegas con las fichas negras de abajo y empiezas; Hops juega con las de color marfil. Las fichas solo se colocan en las casillas rojas oscuras.",
         "Toca una ficha y luego una casilla brillante, o arrástrala. Un peón avanza una casilla en diagonal hacia delante.",
         "Salta en diagonal sobre una ficha rival hasta la casilla vacía de detrás para comerla. Si puedes comer, es obligatorio, y sigues saltando mientras puedas. Las fichas que deben comer llevan un aro naranja discontinuo.",
         "Al llegar a la última fila, tu ficha corona y se convierte en dama, que avanza y retrocede en diagonal de una casilla en una.",

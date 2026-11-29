@@ -37,9 +37,9 @@ const article: TranslatedArticle = {
             paths: [["6,1", "4,3", "2,5", "0,3"]],
             captures: ["5,2", "3,4", "1,4"],
           },
-          alt: "Turkusowy pionek w lewym dolnym rogu bije po kolei trzy kremowe pionki: dwa razy w górę i w prawo, potem w górę i w lewo na ostatni rząd, gdzie zostaje damką.",
+          alt: "Czarny pionek w lewym dolnym rogu bije po kolei trzy kremowe pionki: dwa razy w górę i w prawo, potem w górę i w lewo na ostatni rząd, gdzie zostaje damką.",
           caption:
-            "Bicie potrójne. Turkusowy zbija trzy kremowe pionki jednym ruchem, w ostatnim skoku zmienia kierunek i staje na ostatnim rzędzie, żeby zostać damką.",
+            "Bicie potrójne. Czarny zbija trzy kremowe pionki jednym ruchem, w ostatnim skoku zmienia kierunek i staje na ostatnim rzędzie, żeby zostać damką.",
         },
         {
           type: "h3",
@@ -87,9 +87,9 @@ const article: TranslatedArticle = {
             ],
             crosses: ["5,4"],
           },
-          alt: "Dwa turkusowe pionki mają przed sobą po ukosie kremowy pionek z wolnym polem za nim, więc oba mogą bić. Trzeci turkusowy pionek za nimi ma zwykły ruch oznaczony krzyżykiem, bo jest zabroniony.",
+          alt: "Dwa czarne pionki mają przed sobą po ukosie kremowy pionek z wolnym polem za nim, więc oba mogą bić. Trzeci czarny pionek za nimi ma zwykły ruch oznaczony krzyżykiem, bo jest zabroniony.",
           caption:
-            "Turkusowy może bić każdym z zaznaczonych pionków i sam wybiera którym. Zwykły ruch, jak ten z krzyżykiem, jest zabroniony, dopóki dostępne jest bicie.",
+            "Czarny może bić każdym z zaznaczonych pionków i sam wybiera którym. Zwykły ruch, jak ten z krzyżykiem, jest zabroniony, dopóki dostępne jest bicie.",
         },
         {
           type: "h3",
@@ -132,7 +132,7 @@ const article: TranslatedArticle = {
                 dots: ["2,3", "2,5"],
                 crosses: ["5,2"],
               },
-              alt: "Turkusowy pionek z kremowym pionkiem po ukosie za sobą. Pionek może iść na dwa pola przed sobą, ale pole do bicia do tyłu jest przekreślone.",
+              alt: "Czarny pionek z kremowym pionkiem po ukosie za sobą. Pionek może iść na dwa pola przed sobą, ale pole do bicia do tyłu jest przekreślone.",
               caption:
                 "Zwykły pionek nie bije do tyłu: dozwolone są tylko dwa ruchy do przodu.",
             },
@@ -152,7 +152,7 @@ const article: TranslatedArticle = {
                 paths: [["3,4", "5,2"]],
                 captures: ["4,3"],
               },
-              alt: "Ta sama pozycja, ale zamiast zwykłego pionka stoi turkusowa damka. Damka skacze do tyłu nad kremowym pionkiem i go zbija.",
+              alt: "Ta sama pozycja, ale zamiast zwykłego pionka stoi czarna damka. Damka skacze do tyłu nad kremowym pionkiem i go zbija.",
               caption:
                 "Damka może: ta sama pozycja, ale teraz bicie do tyłu jest możliwe (i obowiązkowe).",
             },

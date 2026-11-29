@@ -2174,7 +2174,7 @@ const pl: GuideSet = {
       intro:
         "Zagraj w warcaby online za darmo z żółwiem Hopsem na trzech poziomach trudności albo ze znajomym na jednym ekranie. To klasyczne warcaby angielskie 8×8 z przymusowym biciem, biciem wielokrotnym i damkami, stworzone z myślą o telefonach. Możesz też zagrać w warcaby online ze znajomym: wyślij link, a on dołączy z dowolnego telefonu lub komputera.",
       howTo: [
-        "Grasz turkusowymi pionkami na dole i zaczynasz pierwszy, a Hops gra kremowymi. Pionki stoją tylko na ciemnych, śliwkowych polach.",
+        "Grasz czarnymi pionkami na dole i zaczynasz pierwszy, a Hops gra kremowymi. Pionki stoją tylko na ciemnoczerwonych polach.",
         "Stuknij pionek, a potem jedno z podświetlonych pól albo po prostu go przeciągnij. Zwykły pionek rusza się o jedno pole po skosie do przodu.",
         "Przeskocz po skosie przez pionek przeciwnika na puste pole za nim, żeby go zbić. Jeśli możesz bić, musisz, i bijesz dalej, dopóki się da. Pionki, które muszą bić, mają pomarańczową przerywaną obwódkę.",
         "Gdy dojdziesz do ostatniego rzędu, pionek zostaje damką. Damka porusza się i bije po skosie do przodu i do tyłu, ale o jedno pole.",

@@ -2173,7 +2173,7 @@ const sv: GuideSet = {
       intro:
         "Spela dam online gratis mot sköldpaddan Hops på tre nivåer, eller mot en vän på samma skärm. Klassisk amerikansk dam på 8×8 rutor (engelsk draughts) med slagtvång, flerslag och damer, byggt för mobilen. Du kan också spela dam online med en vän: skicka en länk så går de med från vilken mobil eller dator som helst.",
       howTo: [
-        "Du spelar de turkosa brickorna längst ner och börjar; Hops spelar de elfenbensvita. Brickorna står bara på de mörka plommonfärgade rutorna.",
+        "Du spelar de svarta brickorna längst ner och börjar; Hops spelar de elfenbensvita. Brickorna står bara på de mörkröda rutorna.",
         "Tryck på en bricka och sedan på en av de lysande rutorna, eller dra den dit. En vanlig bricka går en ruta diagonalt framåt.",
         "Hoppa diagonalt över en motståndarbricka till den tomma rutan bakom den för att ta den. Kan du ta en bricka måste du göra det, och du fortsätter hoppa så länge du kan. Brickor som måste hoppa får en streckad orange ring.",
         "Kommer du till den bortre raden blir brickan dam. Damer går och hoppar diagonalt både framåt och bakåt, en ruta i taget.",

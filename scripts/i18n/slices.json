@@ -51,7 +51,8 @@
    "candyStrings"
   ],
   "src/games/checkers/strings.ts": [
-   "checkersStrings"
+   "checkersStrings",
+   "checkersUi"
   ],
   "src/games/chess/strings.ts": [
    "chessOnline",

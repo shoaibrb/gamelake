@@ -130,6 +130,12 @@ export function make(s: State, m: Move): State {
 
 export const key = (s: State) => `${s.turn}:${s.b.join(",")}`;
 
+/** The square's number in checkers notation: 1–32 over the dark squares, counted from the top-left as the board is drawn. */
+export const squareNo = (sq: number) => rowOf(sq) * 4 + (colOf(sq) >> 1) + 1;
+/** A move as checkers players write it: "22-18", or "18x11" for a jump ("26x17x10" for a double). */
+export const notation = (m: Move) =>
+  m.caps.length ? [m.from, ...m.path].map(squareNo).join("x") : `${squareNo(m.from)}-${squareNo(to(m))}`;
+
 export type Outcome =
   | { over: false }
   | {

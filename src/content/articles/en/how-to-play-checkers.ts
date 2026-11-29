@@ -17,7 +17,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "Checkers (called draughts in Britain) uses the same board as chess: 64 squares in 8 rows of 8, alternating dark and light. Only the **32 dark squares** are ever used. Each player has 12 flat, round pieces in their own colour, so there are **24 pieces** in all. Sets in the US are often red and black; on GameLake you play the teal checkers and Hops the turtle plays ivory, and the pieces stand on the dark plum squares.",
+          text: "Checkers (called draughts in Britain) uses the same board as chess: 64 squares in 8 rows of 8, alternating dark and light. Only the **32 dark squares** are ever used. Each player has 12 flat, round pieces in their own colour, so there are **24 pieces** in all. Sets in the US are often red and black; on GameLake you play the black checkers and Hops the turtle plays ivory, and the pieces stand on the dark plum squares.",
         },
         {
           type: "p",
@@ -53,7 +53,7 @@ const article: Article = {
             ],
             sides: true,
           },
-          alt: "A checkers board at the start of a game. Twelve ivory pieces fill the dark squares of the top three rows and twelve teal pieces fill the dark squares of the bottom three rows. The two middle rows are empty, and the bottom-left corner square is dark.",
+          alt: "A checkers board at the start of a game. Twelve ivory pieces fill the dark squares of the top three rows and twelve black pieces fill the dark squares of the bottom three rows. The two middle rows are empty, and the bottom-left corner square is dark.",
           caption:
             "The starting position: 12 pieces each on the dark squares, two empty rows in the middle, and a dark square in each player's bottom-left corner.",
         },
@@ -67,7 +67,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "Under the official American rules, the player with the **darker pieces moves first**. In casual games plenty of families just pick a colour or flip a coin, then take turns. On GameLake, teal always moves first, and against a friend you can rematch as many times as you like.",
+          text: "Under the official American rules, the player with the **darker pieces moves first**. In casual games plenty of families just pick a colour or flip a coin, then take turns. On GameLake, black always moves first, and against a friend you can rematch as many times as you like.",
         },
       ],
     },
@@ -97,7 +97,7 @@ const article: Article = {
                 highlight: ["5,2"],
                 dots: ["4,1", "4,3"],
               },
-              alt: "A teal man with two lime dots on the two dark squares diagonally in front of it.",
+              alt: "A black man with two lime dots on the two dark squares diagonally in front of it.",
               caption:
                 "A man has at most two moves: one square diagonally forward, left or right.",
             },
@@ -117,7 +117,7 @@ const article: Article = {
                 paths: [["5,2", "3,4"]],
                 captures: ["4,3"],
               },
-              alt: "A teal man jumps diagonally over a ivory piece that is right in front of it and lands on the empty square beyond. The ivory piece is circled in orange.",
+              alt: "A black man jumps diagonally over a ivory piece that is right in front of it and lands on the empty square beyond. The ivory piece is circled in orange.",
               caption:
                 "A capture: jump over the enemy piece onto the empty square right behind it. The jumped piece is removed.",
             },
@@ -175,7 +175,7 @@ const article: Article = {
                 ],
                 paths: [["1,2", "0,1"]],
               },
-              alt: "A teal man one row from the far side moves diagonally onto the top row.",
+              alt: "A black man one row from the far side moves diagonally onto the top row.",
               caption: "Reach the far row and your man is crowned king.",
             },
             {
@@ -193,7 +193,7 @@ const article: Article = {
                 ],
                 dots: ["3,2", "3,4", "5,2", "5,4"],
               },
-              alt: "A teal king in the middle of the board with lime dots on all four diagonal squares around it.",
+              alt: "A black king in the middle of the board with lime dots on all four diagonal squares around it.",
               caption:
                 "A king moves one square in any of the four diagonal directions.",
             },
@@ -224,9 +224,9 @@ const article: Article = {
             ],
             highlight: ["1,6"],
           },
-          alt: "Ivory has one man left near the top right. Both squares in front of it hold teal pieces, and the square it would jump to is also taken, so it cannot move.",
+          alt: "Ivory has one man left near the top right. Both squares in front of it hold black pieces, and the square it would jump to is also taken, so it cannot move.",
           caption:
-            "Ivory to move, but its last man is blocked: both squares in front are taken and it can't jump either. Teal wins.",
+            "Ivory to move, but its last man is blocked: both squares in front are taken and it can't jump either. Black wins.",
         },
         {
           type: "p",
@@ -266,7 +266,7 @@ const article: Article = {
     ],
     [
       "Which colour goes first in checkers?",
-      "Under the official rules, the darker pieces (usually black) move first. Casual players often just agree or flip a coin. On GameLake, teal moves first.",
+      "Under the official rules, the darker pieces (usually black) move first. Casual players often just agree or flip a coin. On GameLake, black moves first.",
     ],
     [
       "Can checkers pieces move backwards?",

@@ -65,9 +65,9 @@ const article: TranslatedArticle = {
                 paths: [["3,2", "5,4"]],
                 captures: ["4,3"],
               },
-              alt: "Arkası boş olan turkuaz bir taş. Fildişi bir taş onun üzerinden çapraz atlayıp onu alıyor.",
+              alt: "Arkası boş olan siyah bir taş. Fildişi bir taş onun üzerinden çapraz atlayıp onu alıyor.",
               caption:
-                "Açıkta: turkuaz taşın arkasındaki kare boş, bu yüzden fildişi onu alabilir.",
+                "Açıkta: siyah taşın arkasındaki kare boş, bu yüzden fildişi onu alabilir.",
             },
             {
               diagram: {
@@ -84,7 +84,7 @@ const article: TranslatedArticle = {
                 ],
                 highlight: ["5,4"],
               },
-              alt: "Aynı turkuaz taş, bu kez çapraz arkasındaki karede ikinci bir turkuaz taşla. Fildişi taşın inecek yeri yok.",
+              alt: "Aynı siyah taş, bu kez çapraz arkasındaki karede ikinci bir siyah taşla. Fildişi taşın inecek yeri yok.",
               caption:
                 "Arkalı: ikinci bir taş iniş karesini dolduruyor, bu yüzden alma imkânsız.",
             },
@@ -118,9 +118,9 @@ const article: TranslatedArticle = {
                 paths: [["5,4", "4,3"]],
                 highlight: ["5,4"],
               },
-              alt: "Turkuaz bir taşını iki fildişi taşın arasındaki boşluğa ilerletiyor; fildişi taşlardan biri onu almak zorunda kalacak.",
+              alt: "Siyah bir taşını iki fildişi taşın arasındaki boşluğa ilerletiyor; fildişi taşlardan biri onu almak zorunda kalacak.",
               caption:
-                "1. adım: turkuaz bilerek ileri çıkıyor. Fildişinin tek geçerli hamlesi onu almak.",
+                "1. adım: siyah bilerek ileri çıkıyor. Fildişinin tek geçerli hamlesi onu almak.",
             },
             {
               diagram: {
@@ -138,9 +138,9 @@ const article: TranslatedArticle = {
                 paths: [["6,5", "4,3", "2,5"]],
                 captures: ["5,4", "3,4"],
               },
-              alt: "Fildişinin zorunlu almasından sonra taşı turkuaz bir taşın önüne inmiş. Turkuaz çifte atlayarak iki fildişi taş alıyor.",
+              alt: "Fildişinin zorunlu almasından sonra taşı siyah bir taşın önüne inmiş. Siyah çifte atlayarak iki fildişi taş alıyor.",
               caption:
-                "2. adım: fildişi, turkuazın arkadaki taşının tam önüne inmek zorunda kaldı ve turkuaz çifte atlıyor. Bir taş verildi, iki taş alındı.",
+                "2. adım: fildişi, siyahın arkadaki taşının tam önüne inmek zorunda kaldı ve siyah çifte atlıyor. Bir taş verildi, iki taş alındı.",
             },
           ],
         },
@@ -191,7 +191,7 @@ const article: TranslatedArticle = {
             ],
             highlight: ["7,6", "6,7", "0,1", "1,0"],
           },
-          alt: "İki turkuaz dama ve bir fildişi dama olan bir dama tahtası. Sağ alt ve sol üst köşelerdeki iki kare çifti işaretli; fildişi dama sağ alttaki çiftte duruyor.",
+          alt: "İki siyah dama ve bir fildişi dama olan bir dama tahtası. Sağ alt ve sol üst köşelerdeki iki kare çifti işaretli; fildişi dama sağ alttaki çiftte duruyor.",
           caption:
             "İki çift köşe işaretli. Fildişinin yalnız daması bunlardan birine kaçmış; orada iki kare arasında ileri geri gidebilir.",
         },

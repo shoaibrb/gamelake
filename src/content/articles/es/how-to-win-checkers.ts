@@ -65,9 +65,9 @@ const article: TranslatedArticle = {
                 paths: [["3,2", "5,4"]],
                 captures: ["4,3"],
               },
-              alt: "Un peón turquesa con una casilla vacía detrás. Una ficha marfil salta por encima en diagonal y lo come.",
+              alt: "Un peón negro con una casilla vacía detrás. Una ficha marfil salta por encima en diagonal y lo come.",
               caption:
-                "Al descubierto: la casilla de detrás del peón turquesa está vacía, así que el marfil puede comérselo.",
+                "Al descubierto: la casilla de detrás del peón negro está vacía, así que el marfil puede comérselo.",
             },
             {
               diagram: {
@@ -84,7 +84,7 @@ const article: TranslatedArticle = {
                 ],
                 highlight: ["5,4"],
               },
-              alt: "El mismo peón turquesa, ahora con otro peón turquesa en la casilla que tiene detrás en diagonal, así que la ficha marfil no tiene dónde caer.",
+              alt: "El mismo peón negro, ahora con otro peón negro en la casilla que tiene detrás en diagonal, así que la ficha marfil no tiene dónde caer.",
               caption:
                 "Cubierto: un segundo peón ocupa la casilla de aterrizaje, así que el salto es imposible.",
             },
@@ -118,9 +118,9 @@ const article: TranslatedArticle = {
                 paths: [["5,4", "4,3"]],
                 highlight: ["5,4"],
               },
-              alt: "Las turquesas avanzan un peón al hueco entre dos fichas marfil, donde una de ellas tendrá que comérselo.",
+              alt: "Las negras avanzan un peón al hueco entre dos fichas marfil, donde una de ellas tendrá que comérselo.",
               caption:
-                "Paso 1: las turquesas avanzan a propósito. El único movimiento legal del marfil es comer.",
+                "Paso 1: las negras avanzan a propósito. El único movimiento legal del marfil es comer.",
             },
             {
               diagram: {
@@ -138,9 +138,9 @@ const article: TranslatedArticle = {
                 paths: [["6,5", "4,3", "2,5"]],
                 captures: ["5,4", "3,4"],
               },
-              alt: "Después del salto obligatorio del marfil, su ficha ha caído delante de un peón turquesa. Las turquesas hacen un salto doble y comen dos fichas marfil.",
+              alt: "Después del salto obligatorio del marfil, su ficha ha caído delante de un peón negro. Las negras hacen un salto doble y comen dos fichas marfil.",
               caption:
-                "Paso 2: el marfil tuvo que caer justo delante de la ficha de atrás de las turquesas, que hacen un salto doble. Una ficha entregada, dos comidas.",
+                "Paso 2: el marfil tuvo que caer justo delante de la ficha de atrás de las negras, que hacen un salto doble. Una ficha entregada, dos comidas.",
             },
           ],
         },
@@ -191,7 +191,7 @@ const article: TranslatedArticle = {
             ],
             highlight: ["7,6", "6,7", "0,1", "1,0"],
           },
-          alt: "Un tablero de damas con dos damas turquesa y una dama marfil. Están marcadas las dos parejas de casillas de las esquinas inferior derecha y superior izquierda; la dama marfil está en la pareja de abajo a la derecha.",
+          alt: "Un tablero de damas con dos damas negras y una dama marfil. Están marcadas las dos parejas de casillas de las esquinas inferior derecha y superior izquierda; la dama marfil está en la pareja de abajo a la derecha.",
           caption:
             "Las dos esquinas dobles están marcadas. La dama solitaria del marfil se ha refugiado en una, donde puede ir y venir entre dos casillas.",
         },

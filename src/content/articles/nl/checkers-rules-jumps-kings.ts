@@ -37,9 +37,9 @@ const article: TranslatedArticle = {
             paths: [["6,1", "4,3", "2,5", "0,3"]],
             captures: ["5,2", "3,4", "1,4"],
           },
-          alt: "Een turquoise schijf linksonder slaat drie ivoorkleurige stukken achter elkaar: twee keer schuin omhoog naar rechts, daarna schuin omhoog naar links tot op de bovenste rij, waar hij dam wordt.",
+          alt: "Een zwarte schijf linksonder slaat drie ivoorkleurige stukken achter elkaar: twee keer schuin omhoog naar rechts, daarna schuin omhoog naar links tot op de bovenste rij, waar hij dam wordt.",
           caption:
-            "Een driedubbele slag. Turquoise slaat drie ivoorkleurige stukken in één zet, wisselt bij de laatste sprong van richting en landt op de overkant om dam te worden.",
+            "Een driedubbele slag. Zwart slaat drie ivoorkleurige stukken in één zet, wisselt bij de laatste sprong van richting en landt op de overkant om dam te worden.",
         },
         {
           type: "h3",
@@ -87,9 +87,9 @@ const article: TranslatedArticle = {
             ],
             crosses: ["5,4"],
           },
-          alt: "Twee turquoise schijven hebben allebei schuin voor zich een ivoorkleurig stuk met een leeg vakje erachter, dus beide kunnen slaan. Een derde turquoise schijf erachter heeft een gewone zet die met een kruisje is doorgestreept omdat die niet is toegestaan.",
+          alt: "Twee zwarte schijven hebben allebei schuin voor zich een ivoorkleurig stuk met een leeg vakje erachter, dus beide kunnen slaan. Een derde zwarte schijf erachter heeft een gewone zet die met een kruisje is doorgestreept omdat die niet is toegestaan.",
           caption:
-            "Turquoise kan slaan met allebei de omcirkelde schijven en kiest zelf welke. Een gewone zet, zoals die met het kruisje, mag niet zolang er een slag mogelijk is.",
+            "Zwart kan slaan met allebei de omcirkelde schijven en kiest zelf welke. Een gewone zet, zoals die met het kruisje, mag niet zolang er een slag mogelijk is.",
         },
         {
           type: "h3",
@@ -132,7 +132,7 @@ const article: TranslatedArticle = {
                 dots: ["2,3", "2,5"],
                 crosses: ["5,2"],
               },
-              alt: "Een turquoise schijf met een ivoorkleurig stuk schuin achter zich. De schijf kan naar de twee vakjes voor hem, maar het vakje voor de slag achteruit is doorgestreept.",
+              alt: "Een zwarte schijf met een ivoorkleurig stuk schuin achter zich. De schijf kan naar de twee vakjes voor hem, maar het vakje voor de slag achteruit is doorgestreept.",
               caption:
                 "Een schijf kan niet achteruit slaan: alleen de twee zetten vooruit zijn toegestaan.",
             },
@@ -152,7 +152,7 @@ const article: TranslatedArticle = {
                 paths: [["3,4", "5,2"]],
                 captures: ["4,3"],
               },
-              alt: "Dezelfde stelling, maar nu met een turquoise dam in plaats van een schijf. De dam springt achteruit over het ivoorkleurige stuk en slaat het.",
+              alt: "Dezelfde stelling, maar nu met een zwarte dam in plaats van een schijf. De dam springt achteruit over het ivoorkleurige stuk en slaat het.",
               caption:
                 "Een dam kan dat wel: dezelfde stelling, maar nu is de slag achteruit mogelijk (en verplicht).",
             },

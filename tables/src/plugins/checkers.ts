@@ -1,18 +1,21 @@
-import { botMove, initial, key, legal, make, outcome, type Move, type Side, type State } from "../../../src/games/checkers/engine";
+import { botMove, initial, key, legal, make, notation, outcome, type Move, type Side, type State } from "../../../src/games/checkers/engine";
 import type { TurnPlugin } from "./types";
 
 /**
- * Seat `first` plays green (side 1, moves first); seats swap each round.
+ * Seat `first` plays black (side 1, moves first); seats swap each round.
  * `hist` holds the positions since the last capture or man move: earlier ones can never come back,
  * so the repetition check needs nothing older and the stored state stays small.
+ * `log` is the game's moves in checkers notation ("22-18", "18x11"), for the move list.
  */
+type Reason = "captured" | "blocked" | "quiet" | "repeat" | "resign";
 type S = {
   s: State;
   hist: string[];
   first: 0 | 1;
   last: Move | null;
   ply: number;
-  end: { winner: number | "draw"; reason: "captured" | "blocked" | "quiet" | "repeat" } | null;
+  log?: string[];
+  end: { winner: number | "draw"; reason: Reason } | null;
 };
 
 const seatOf = (st: S, side: Side) => (side === 1 ? st.first : st.first === 0 ? 1 : 0);
@@ -23,7 +26,7 @@ export const checkers: TurnPlugin<S, { from: number; path: number[] }> = {
   kind: "turn",
   init: (_n, _r, round) => {
     const s = initial();
-    return { s, hist: [key(s)], first: round % 2 === 1 ? 0 : 1, last: null, ply: 0, end: null };
+    return { s, hist: [key(s)], first: round % 2 === 1 ? 0 : 1, last: null, ply: 0, log: [], end: null };
   },
   turn: (st) => (st.end ? null : seatOf(st, st.s.turn)),
   move(st, seat, m) {
@@ -43,8 +46,14 @@ export const checkers: TurnPlugin<S, { from: number; path: number[] }> = {
       first: st.first,
       last: mv,
       ply: st.ply + 1,
+      log: [...(st.log ?? []), notation(mv)].slice(-400),
       end: o.over ? { winner: o.winner === 0 ? "draw" : seatOf(st, o.winner), reason: o.reason } : null,
     };
+  },
+  /** At any time: `{ resign: true }` ends the game, the other seat wins. */
+  act(st, seat, d) {
+    if (st.end || (d as { resign?: unknown } | null)?.resign !== true) return null;
+    return { ...st, end: { winner: seat === 0 ? 1 : 0, reason: "resign" } };
   },
   result: (st) => (st.end ? { winner: st.end.winner } : null),
   view: (st, seat) => ({
@@ -53,7 +62,9 @@ export const checkers: TurnPlugin<S, { from: number; path: number[] }> = {
     side: seat === st.first ? 1 : -1,
     last: st.last,
     ply: st.ply,
+    moves: st.log ?? [],
     end: st.end?.reason ?? null,
+    by: st.end?.reason === "resign" ? (st.end.winner === 0 ? 1 : 0) : null,
   }),
   bot: (st, seat) => {
     if (st.end || seatOf(st, st.s.turn) !== seat) return null;

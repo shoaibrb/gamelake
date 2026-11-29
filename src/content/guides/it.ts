@@ -2176,7 +2176,7 @@ const it: GuideSet = {
       intro:
         "Gioca a dama online gratis contro Hops la tartaruga, in tre livelli, oppure contro un amico sullo stesso schermo. È la dama classica 8×8 all’americana (English draughts), con presa obbligatoria, prese multiple e dame, pensata per il telefono. Puoi anche giocare a dama online con un amico: mandagli un link e si collega da qualsiasi telefono o computer.",
       howTo: [
-        "Tu giochi con le pedine verde acqua in basso e muovi per primo; Hops gioca con quelle avorio. Le pedine stanno sempre e solo sulle caselle scure color prugna.",
+        "Tu giochi con le pedine nere in basso e muovi per primo; Hops gioca con quelle avorio. Le pedine stanno sempre e solo sulle caselle rosso scuro.",
         "Tocca una pedina, poi una delle caselle luminose, oppure trascinala. Una pedina normale si muove di una casella in diagonale in avanti.",
         "Salta in diagonale sopra una pedina avversaria, fino alla casella vuota dietro di lei, per catturarla. Se puoi catturare, devi farlo, e continui a saltare finché puoi. Le pedine che devono saltare hanno un anello arancione tratteggiato.",
         "Se arrivi all’ultima riga, la tua pedina diventa dama. Le dame si muovono e saltano in diagonale, avanti e indietro, di una casella alla volta.",

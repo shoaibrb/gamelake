@@ -1121,9 +1121,10 @@ const sqOf = (k: string) => k.split(",").map(Number) as [number, number];
 
 /** A checker as in the game: ridged teal ("g", you) or ivory ("w", Hops), a gold crown for kings. */
 function CheckersPiece({ cx, cy, ch }: { cx: number; cy: number; ch: string }) {
-  const teal = ch === "g" || ch === "G";
+  // "g" is the player's black checker (the letter is older than the colour), "w" Hops' ivory one
+  const black = ch === "g" || ch === "G";
   const king = ch === "G" || ch === "W";
-  const [face, edge, ridge] = teal ? ["#22B3A5", "#127A70", "#1A968A"] : ["#F4EBD6", "#B9A57E", "#D9C9A3"];
+  const [face, edge, ridge] = black ? ["#2c2c30", "#050506", "#3c3c42"] : ["#F4EBD6", "#B9A57E", "#D9C9A3"];
   return (
     <g>
       <circle cx={cx + 1} cy={cy + 4} r={16} fill="#1b0f2e" opacity={0.35} />
@@ -1137,7 +1138,7 @@ function CheckersPiece({ cx, cy, ch }: { cx: number; cy: number; ch: string }) {
         strokeWidth={2.2}
         strokeLinecap="round"
         fill="none"
-        opacity={teal ? 0.6 : 0.9}
+        opacity={black ? 0.4 : 0.9}
       />
       {king && (
         <path
@@ -1178,7 +1179,9 @@ function Checkers({
         width={8 * S + 10}
         height={8 * S + 10}
         rx={8}
-        fill="#2a1c45"
+        fill="#2a1712"
+        stroke="#c9a24a"
+        strokeWidth={2}
       />
       {Array.from({ length: 64 }, (_, i) => {
         const r = Math.floor(i / 8);
@@ -1190,7 +1193,7 @@ function Checkers({
             y={top + r * S}
             width={S}
             height={S}
-            fill={(r + c) % 2 ? "#5b3a78" : "#f6e9f0"}
+            fill={(r + c) % 2 ? "#962a23" : "#f2e4c4"}
           />
         );
       })}
@@ -1300,7 +1303,7 @@ function Checkers({
           <text x={w / 2} y={16} fill={C.muted}>
             {t.top}
           </text>
-          <text x={w / 2} y={h - 7} fill="#5FD8C8">
+          <text x={w / 2} y={h - 7} fill={C.text}>
             {t.bottom}
           </text>
         </g>

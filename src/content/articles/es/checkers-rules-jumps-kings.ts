@@ -37,9 +37,9 @@ const article: TranslatedArticle = {
             paths: [["6,1", "4,3", "2,5", "0,3"]],
             captures: ["5,2", "3,4", "1,4"],
           },
-          alt: "Un peón turquesa abajo a la izquierda salta tres fichas marfil seguidas: dos veces hacia arriba a la derecha y luego hacia arriba a la izquierda hasta la fila de arriba, donde corona.",
+          alt: "Un peón negro abajo a la izquierda salta tres fichas marfil seguidas: dos veces hacia arriba a la derecha y luego hacia arriba a la izquierda hasta la fila de arriba, donde corona.",
           caption:
-            "Un salto triple. Las turquesas saltan tres fichas marfil en un solo movimiento, cambian de dirección en el último salto y llegan a la última fila para coronar.",
+            "Un salto triple. Las negras saltan tres fichas marfil en un solo movimiento, cambian de dirección en el último salto y llegan a la última fila para coronar.",
         },
         {
           type: "h3",
@@ -87,9 +87,9 @@ const article: TranslatedArticle = {
             ],
             crosses: ["5,4"],
           },
-          alt: "Dos peones turquesa tienen cada uno una ficha marfil delante en diagonal con una casilla vacía detrás, así que los dos pueden saltar. Un tercer peón turquesa, detrás de ellos, tiene un movimiento normal marcado con una cruz porque no está permitido.",
+          alt: "Dos peones negros tienen cada uno una ficha marfil delante en diagonal con una casilla vacía detrás, así que los dos pueden saltar. Un tercer peón negro, detrás de ellos, tiene un movimiento normal marcado con una cruz porque no está permitido.",
           caption:
-            "Las turquesas pueden comer con cualquiera de las dos fichas marcadas y eligen cuál. Un movimiento normal, como el tachado, no está permitido mientras haya un salto posible.",
+            "Las negras pueden comer con cualquiera de las dos fichas marcadas y eligen cuál. Un movimiento normal, como el tachado, no está permitido mientras haya un salto posible.",
         },
         {
           type: "h3",
@@ -132,7 +132,7 @@ const article: TranslatedArticle = {
                 dots: ["2,3", "2,5"],
                 crosses: ["5,2"],
               },
-              alt: "Un peón turquesa con una ficha marfil detrás en diagonal. El peón puede ir a las dos casillas de delante, pero la casilla del salto hacia atrás está tachada.",
+              alt: "Un peón negro con una ficha marfil detrás en diagonal. El peón puede ir a las dos casillas de delante, pero la casilla del salto hacia atrás está tachada.",
               caption:
                 "Un peón no puede comer hacia atrás: solo se permiten los dos movimientos hacia delante.",
             },
@@ -152,7 +152,7 @@ const article: TranslatedArticle = {
                 paths: [["3,4", "5,2"]],
                 captures: ["4,3"],
               },
-              alt: "La misma posición con una dama turquesa en lugar de un peón. La dama salta hacia atrás por encima de la ficha marfil y la come.",
+              alt: "La misma posición con una dama negra en lugar de un peón. La dama salta hacia atrás por encima de la ficha marfil y la come.",
               caption:
                 "La dama sí puede: misma posición, pero ahora el salto hacia atrás es una captura (y es obligatoria).",
             },

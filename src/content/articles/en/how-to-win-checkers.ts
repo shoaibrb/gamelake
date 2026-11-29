@@ -64,9 +64,9 @@ const article: Article = {
                 paths: [["3,2", "5,4"]],
                 captures: ["4,3"],
               },
-              alt: "A teal man with an empty square behind it. A ivory piece jumps over it diagonally and captures it.",
+              alt: "A black man with an empty square behind it. A ivory piece jumps over it diagonally and captures it.",
               caption:
-                "Hanging: the square behind the teal man is empty, so ivory can jump it.",
+                "Hanging: the square behind the black man is empty, so ivory can jump it.",
             },
             {
               diagram: {
@@ -83,7 +83,7 @@ const article: Article = {
                 ],
                 highlight: ["5,4"],
               },
-              alt: "The same teal man, now with a second teal man on the square diagonally behind it, so the ivory piece has nowhere to land.",
+              alt: "The same black man, now with a second black man on the square diagonally behind it, so the ivory piece has nowhere to land.",
               caption:
                 "Backed up: a second man fills the landing square, so the jump is impossible.",
             },
@@ -117,9 +117,9 @@ const article: Article = {
                 paths: [["5,4", "4,3"]],
                 highlight: ["5,4"],
               },
-              alt: "Teal moves a man forward into the gap between two ivory pieces, where one of them will have to jump it.",
+              alt: "Black moves a man forward into the gap between two ivory pieces, where one of them will have to jump it.",
               caption:
-                "Step 1: teal steps forward on purpose. Ivory's only legal move is to jump it.",
+                "Step 1: black steps forward on purpose. Ivory's only legal move is to jump it.",
             },
             {
               diagram: {
@@ -137,9 +137,9 @@ const article: Article = {
                 paths: [["6,5", "4,3", "2,5"]],
                 captures: ["5,4", "3,4"],
               },
-              alt: "After ivory's forced jump, its piece has landed in front of a teal man. Teal double jumps, capturing two ivory pieces.",
+              alt: "After ivory's forced jump, its piece has landed in front of a black man. Black double jumps, capturing two ivory pieces.",
               caption:
-                "Step 2: ivory had to land right in front of teal's back piece, and teal double jumps. One piece given, two taken.",
+                "Step 2: ivory had to land right in front of black's back piece, and black double jumps. One piece given, two taken.",
             },
           ],
         },
@@ -190,7 +190,7 @@ const article: Article = {
             ],
             highlight: ["7,6", "6,7", "0,1", "1,0"],
           },
-          alt: "A checkers board with two teal kings and one ivory king. The two pairs of squares in the bottom-right and top-left corners are highlighted; the ivory king sits in the bottom-right pair.",
+          alt: "A checkers board with two black kings and one ivory king. The two pairs of squares in the bottom-right and top-left corners are highlighted; the ivory king sits in the bottom-right pair.",
           caption:
             "The two double corners are highlighted. Ivory's lone king has run into one, where it can step back and forth between two squares.",
         },

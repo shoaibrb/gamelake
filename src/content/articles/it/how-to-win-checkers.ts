@@ -65,9 +65,9 @@ const article: TranslatedArticle = {
                 paths: [["3,2", "5,4"]],
                 captures: ["4,3"],
               },
-              alt: "Una pedina verde acqua con una casa vuota dietro di sé. Un pezzo avorio la salta in diagonale e la cattura.",
+              alt: "Una pedina nera con una casa vuota dietro di sé. Un pezzo avorio la salta in diagonale e la cattura.",
               caption:
-                "Scoperta: la casa dietro la pedina verde acqua è vuota, quindi l'avorio può mangiarla.",
+                "Scoperta: la casa dietro la pedina nera è vuota, quindi l'avorio può mangiarla.",
             },
             {
               diagram: {
@@ -84,7 +84,7 @@ const article: TranslatedArticle = {
                 ],
                 highlight: ["5,4"],
               },
-              alt: "La stessa pedina verde acqua, ora con una seconda pedina verde acqua sulla casa in diagonale dietro di lei, così il pezzo avorio non ha dove atterrare.",
+              alt: "La stessa pedina nera, ora con una seconda pedina nera sulla casa in diagonale dietro di lei, così il pezzo avorio non ha dove atterrare.",
               caption:
                 "Coperta: una seconda pedina occupa la casa di atterraggio, quindi la presa è impossibile.",
             },
@@ -118,9 +118,9 @@ const article: TranslatedArticle = {
                 paths: [["5,4", "4,3"]],
                 highlight: ["5,4"],
               },
-              alt: "Il verde acqua avanza una pedina nel varco tra due pezzi avorio, dove uno dei due sarà costretto a mangiarla.",
+              alt: "Il nero avanza una pedina nel varco tra due pezzi avorio, dove uno dei due sarà costretto a mangiarla.",
               caption:
-                "Passo 1: il verde acqua avanza apposta. L'unica mossa legale dell'avorio è mangiarla.",
+                "Passo 1: il nero avanza apposta. L'unica mossa legale dell'avorio è mangiarla.",
             },
             {
               diagram: {
@@ -138,9 +138,9 @@ const article: TranslatedArticle = {
                 paths: [["6,5", "4,3", "2,5"]],
                 captures: ["5,4", "3,4"],
               },
-              alt: "Dopo la presa obbligata dell'avorio, il suo pezzo è atterrato davanti a una pedina verde acqua. Il verde acqua fa una presa doppia e cattura due pezzi avorio.",
+              alt: "Dopo la presa obbligata dell'avorio, il suo pezzo è atterrato davanti a una pedina nera. Il nero fa una presa doppia e cattura due pezzi avorio.",
               caption:
-                "Passo 2: l'avorio ha dovuto atterrare proprio davanti al pezzo di rincalzo del verde acqua, che fa la presa doppia. Un pezzo ceduto, due presi.",
+                "Passo 2: l'avorio ha dovuto atterrare proprio davanti al pezzo di rincalzo del nero, che fa la presa doppia. Un pezzo ceduto, due presi.",
             },
           ],
         },
@@ -191,7 +191,7 @@ const article: TranslatedArticle = {
             ],
             highlight: ["7,6", "6,7", "0,1", "1,0"],
           },
-          alt: "Una scacchiera con due dame verde acqua e una dama avorio. Le due coppie di case negli angoli in basso a destra e in alto a sinistra sono evidenziate; la dama avorio è nella coppia in basso a destra.",
+          alt: "Una scacchiera con due dame nere e una dama avorio. Le due coppie di case negli angoli in basso a destra e in alto a sinistra sono evidenziate; la dama avorio è nella coppia in basso a destra.",
           caption:
             "I due angoli doppi sono evidenziati. La dama avorio, rimasta sola, è corsa in uno di essi, dove può spostarsi avanti e indietro tra due case.",
         },

@@ -37,9 +37,9 @@ const article: TranslatedArticle = {
             paths: [["6,1", "4,3", "2,5", "0,3"]],
             captures: ["5,2", "3,4", "1,4"],
           },
-          alt: "Una pedina verde acqua in basso a sinistra salta tre pezzi avorio di fila: due volte in alto a destra, poi in alto a sinistra fino all'ultima riga, dove diventa dama.",
+          alt: "Una pedina nera in basso a sinistra salta tre pezzi avorio di fila: due volte in alto a destra, poi in alto a sinistra fino all'ultima riga, dove diventa dama.",
           caption:
-            "Un salto triplo. Il verde acqua salta tre pezzi avorio in una sola mossa, cambia direzione all'ultimo salto e atterra sull'ultima riga per diventare dama.",
+            "Un salto triplo. Il nero salta tre pezzi avorio in una sola mossa, cambia direzione all'ultimo salto e atterra sull'ultima riga per diventare dama.",
         },
         {
           type: "h3",
@@ -87,9 +87,9 @@ const article: TranslatedArticle = {
             ],
             crosses: ["5,4"],
           },
-          alt: "Due pedine verde acqua hanno ciascuna un pezzo avorio in diagonale davanti e una casella vuota dietro, quindi entrambe possono saltare. Una terza pedina dietro di loro ha una mossa normale segnata con una croce perché non è permessa.",
+          alt: "Due pedine nere hanno ciascuna un pezzo avorio in diagonale davanti e una casella vuota dietro, quindi entrambe possono saltare. Una terza pedina dietro di loro ha una mossa normale segnata con una croce perché non è permessa.",
           caption:
-            "Il verde acqua può catturare con una qualsiasi delle due pedine cerchiate e sceglie quale. Una mossa normale, come quella barrata, non è permessa finché c'è una presa disponibile.",
+            "Il nero può catturare con una qualsiasi delle due pedine cerchiate e sceglie quale. Una mossa normale, come quella barrata, non è permessa finché c'è una presa disponibile.",
         },
         {
           type: "h3",
@@ -132,7 +132,7 @@ const article: TranslatedArticle = {
                 dots: ["2,3", "2,5"],
                 crosses: ["5,2"],
               },
-              alt: "Una pedina verde acqua con un pezzo avorio in diagonale dietro di sé. La pedina può andare nelle due caselle davanti, mentre la casella del salto all'indietro è barrata.",
+              alt: "Una pedina nera con un pezzo avorio in diagonale dietro di sé. La pedina può andare nelle due caselle davanti, mentre la casella del salto all'indietro è barrata.",
               caption:
                 "Una pedina non può catturare all'indietro: sono permesse solo le due mosse in avanti.",
             },
@@ -152,7 +152,7 @@ const article: TranslatedArticle = {
                 paths: [["3,4", "5,2"]],
                 captures: ["4,3"],
               },
-              alt: "La stessa posizione, ma con una dama verde acqua al posto della pedina. La dama salta all'indietro sul pezzo avorio e lo cattura.",
+              alt: "La stessa posizione, ma con una dama nera al posto della pedina. La dama salta all'indietro sul pezzo avorio e lo cattura.",
               caption:
                 "Una dama può: stessa posizione, ma ora il salto all'indietro è una cattura (e obbligatoria).",
             },

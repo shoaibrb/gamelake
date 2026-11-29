@@ -18,7 +18,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "La dama usa la stessa scacchiera degli scacchi: 64 caselle in 8 file da 8, alternate chiare e scure. Si usano solo le **32 caselle scure**. Ogni giocatore ha 12 pedine rotonde e piatte del proprio colore, quindi in tutto ci sono **24 pedine**. Nei set tradizionali spesso sono bianche e nere o rosse e nere; su GameLake giochi con le pedine verde acqua e la tartaruga Hops gioca con quelle avorio, e le pedine stanno sulle caselle scure color prugna.",
+          text: "La dama usa la stessa scacchiera degli scacchi: 64 caselle in 8 file da 8, alternate chiare e scure. Si usano solo le **32 caselle scure**. Ogni giocatore ha 12 pedine rotonde e piatte del proprio colore, quindi in tutto ci sono **24 pedine**. Nei set tradizionali spesso sono bianche e nere o rosse e nere; su GameLake giochi con le pedine nere e la tartaruga Hops gioca con quelle avorio, e le pedine stanno sulle caselle scure color prugna.",
         },
         {
           type: "p",
@@ -54,7 +54,7 @@ const article: TranslatedArticle = {
             ],
             sides: true,
           },
-          alt: "Una scacchiera da dama a inizio partita. Dodici pedine avorio occupano le caselle scure delle prime tre file in alto e dodici pedine verde acqua quelle delle ultime tre file in basso. Le due file centrali sono vuote e la casella in basso a sinistra è scura.",
+          alt: "Una scacchiera da dama a inizio partita. Dodici pedine avorio occupano le caselle scure delle prime tre file in alto e dodici pedine nere quelle delle ultime tre file in basso. Le due file centrali sono vuote e la casella in basso a sinistra è scura.",
           caption:
             "La posizione iniziale: 12 pedine a testa sulle caselle scure, due file vuote al centro e una casella scura nell'angolo in basso a sinistra di ciascun giocatore.",
         },
@@ -68,7 +68,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Secondo le regole ufficiali americane, muove per primo chi ha le **pedine più scure**. Nelle partite tra amici e in famiglia di solito si sceglie un colore o si tira una monetina, poi ci si alterna. Nelle regole italiane, invece, comincia chi gioca con le pedine bianche. Su GameLake muove sempre per prima la verde acqua e, se sfidi un amico, puoi chiedere la rivincita quante volte vuoi.",
+          text: "Secondo le regole ufficiali americane, muove per primo chi ha le **pedine più scure**. Nelle partite tra amici e in famiglia di solito si sceglie un colore o si tira una monetina, poi ci si alterna. Nelle regole italiane, invece, comincia chi gioca con le pedine bianche. Su GameLake muove sempre per primo il nero e, se sfidi un amico, puoi chiedere la rivincita quante volte vuoi.",
         },
       ],
     },
@@ -98,7 +98,7 @@ const article: TranslatedArticle = {
                 highlight: ["5,2"],
                 dots: ["4,1", "4,3"],
               },
-              alt: "Una pedina verde acqua con due puntini verde lime sulle due caselle scure in diagonale davanti a lei.",
+              alt: "Una pedina nera con due puntini verde lime sulle due caselle scure in diagonale davanti a lei.",
               caption:
                 "Una pedina ha al massimo due mosse: una casella in diagonale in avanti, a sinistra o a destra.",
             },
@@ -118,7 +118,7 @@ const article: TranslatedArticle = {
                 paths: [["5,2", "3,4"]],
                 captures: ["4,3"],
               },
-              alt: "Una pedina verde acqua salta in diagonale una pedina avorio che ha proprio davanti e atterra sulla casella libera subito dopo. La pedina avorio è cerchiata in arancione.",
+              alt: "Una pedina nera salta in diagonale una pedina avorio che ha proprio davanti e atterra sulla casella libera subito dopo. La pedina avorio è cerchiata in arancione.",
               caption:
                 "Una presa: salta la pedina avversaria fino alla casella libera subito dietro. La pedina saltata viene tolta.",
             },
@@ -176,7 +176,7 @@ const article: TranslatedArticle = {
                 ],
                 paths: [["1,2", "0,1"]],
               },
-              alt: "Una pedina verde acqua a una fila dal lato opposto si sposta in diagonale sulla fila più in alto.",
+              alt: "Una pedina nera a una fila dal lato opposto si sposta in diagonale sulla fila più in alto.",
               caption: "Arriva sull'ultima fila e la tua pedina diventa dama.",
             },
             {
@@ -194,7 +194,7 @@ const article: TranslatedArticle = {
                 ],
                 dots: ["3,2", "3,4", "5,2", "5,4"],
               },
-              alt: "Una dama verde acqua al centro della scacchiera con puntini verde lime sulle quattro caselle diagonali intorno a lei.",
+              alt: "Una dama nera al centro della scacchiera con puntini verde lime sulle quattro caselle diagonali intorno a lei.",
               caption:
                 "Una dama si muove di una casella in ciascuna delle quattro direzioni diagonali.",
             },
@@ -225,9 +225,9 @@ const article: TranslatedArticle = {
             ],
             highlight: ["1,6"],
           },
-          alt: "L'avorio ha una sola pedina rimasta, in alto a destra. Le due caselle davanti a lei sono occupate da pedine verde acqua e anche la casella dove atterrerebbe saltando è occupata, quindi non può muovere.",
+          alt: "L'avorio ha una sola pedina rimasta, in alto a destra. Le due caselle davanti a lei sono occupate da pedine nere e anche la casella dove atterrerebbe saltando è occupata, quindi non può muovere.",
           caption:
-            "Tocca all'avorio, ma la sua ultima pedina è bloccata: le due caselle davanti sono occupate e non può nemmeno saltare. Vince il verde acqua.",
+            "Tocca all'avorio, ma la sua ultima pedina è bloccata: le due caselle davanti sono occupate e non può nemmeno saltare. Vince il nero.",
         },
         {
           type: "p",
@@ -267,7 +267,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Quale colore comincia a dama?",
-      "Secondo le regole ufficiali americane, muovono per prime le pedine più scure (di solito nere); nelle regole italiane comincia chi ha le bianche. Tra amici ci si mette d'accordo o si tira una monetina. Su GameLake comincia la verde acqua.",
+      "Secondo le regole ufficiali americane, muovono per prime le pedine più scure (di solito nere); nelle regole italiane comincia chi ha le bianche. Tra amici ci si mette d'accordo o si tira una monetina. Su GameLake comincia il nero.",
     ],
     [
       "Le pedine della dama possono muoversi all'indietro?",

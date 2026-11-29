@@ -1,6 +1,5 @@
 "use client";
 
-import { UndoIcon } from "../shared/UndoIcon";
 import {
   useCallback,
   useEffect,
@@ -11,7 +10,7 @@ import {
 } from "react";
 import type { Locale } from "@/lib/i18n";
 import { gameName } from "@/lib/gameNames";
-import { GameShell, Stat, type EndCard } from "../shared/GameShell";
+import { GameShell, type EndCard } from "../shared/GameShell";
 import { chrome, vsStrings } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
@@ -21,11 +20,9 @@ import { finishVs, readTally, type AnyVsMode, type Tally } from "../shared/vs";
 import { useEmbed } from "../shared/EmbedContext";
 import { EmoteBubble, OnlineBar, OnlineOverlay } from "../shared/Online";
 import { SeatPlates } from "../shared/SeatPlates";
-import { PlateStack } from "../shared/PlateStack";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
-import sh from "../shared/shell.module.css";
 import {
   botMove,
   colOf,
@@ -35,9 +32,11 @@ import {
   key,
   legal,
   make,
+  notation,
   outcome,
   rowOf,
   sideOf,
+  squareNo,
   teach,
   to,
   type Lesson,
@@ -46,7 +45,9 @@ import {
   type Side,
   type State,
 } from "./engine";
-import { checkersStrings } from "./strings";
+import { checkersStrings, checkersUi } from "./strings";
+import { CheckersStart } from "./CheckersStart";
+import { Disc } from "./Disc";
 import s from "./checkers.module.css";
 
 function pick<T>(l: T[]) {
@@ -59,17 +60,18 @@ const startIds = (st: State) => st.b.map((v, i) => (v ? i : -1));
 /** The board while waiting for an opponent: no pieces at all. */
 const blank = (): State => ({ b: new Array(64).fill(0), turn: 1, quiet: 0 });
 /** The game as the table server sends it (tables/src/plugins/checkers.ts). */
-type OnlineG = { b: number[]; turn: Side; side: Side; last: Move | null; ply: number; end: string | null };
+type OnlineG = { b: number[]; turn: Side; side: Side; last: Move | null; ply: number; moves?: string[]; end: string | null; by?: number | null };
 
 type View = { b: number[]; ids: number[] };
 const SAVE = "gl-checkers-save";
-type Snap = { state: State; ids: number[]; hist: string[] };
+type Snap = { state: State; ids: number[]; hist: string[]; log: string[] };
 type Ghost = { id: number; sq: number; v: number };
 
 export function Checkers({ locale }: { locale: Locale }) {
   const c = chrome(locale);
   const v = vsStrings[locale];
   const x = checkersStrings[locale];
+  const ui = checkersUi[locale];
   const o = onlineStrings[locale];
   const embedded = !!useEmbed();
   const [mode, setMode] = useState<AnyVsMode>("easy");
@@ -79,6 +81,10 @@ export function Checkers({ locale }: { locale: Locale }) {
     return { b: st.b, ids: startIds(st) };
   });
   const [hist, setHist] = useState<string[]>(() => [key(initial())]);
+  /** The game's moves in checkers notation, for the move list (offline; online the table keeps them). */
+  const [log, setLog] = useState<string[]>([]);
+  /** Resigning takes a second tap. */
+  const [resignArmed, setResignArmed] = useState(false);
   const [stack, setStack] = useState<Snap[]>([]);
   const [sel, setSel] = useState<number | null>(null);
   const [drag, setDrag] = useState<{ dx: number; dy: number } | null>(null);
@@ -138,7 +144,7 @@ export function Checkers({ locale }: { locale: Locale }) {
   // An unfinished game against Hops or on one device comes back on the next visit (29 Nov 2026: like Chess, most
   // checkers rounds were left part way). Kept as the position and the repeat history; take-backs start afresh.
   const resumeSaved = () => {
-    let sv: { m: AnyVsMode; s: State; h: string[] } | null = null;
+    let sv: { m: AnyVsMode; s: State; h: string[]; l?: string[] } | null = null;
     try {
       sv = JSON.parse(localStorage.getItem(SAVE) || "null");
     } catch {
@@ -164,6 +170,7 @@ export function Checkers({ locale }: { locale: Locale }) {
     setState(st);
     setView({ b: st.b, ids: startIds(st) });
     setHist(h);
+    setLog(Array.isArray(sv.l) ? sv.l.filter((k) => typeof k === "string" && k.length < 40).slice(-400) : []);
     if (sv.m === "2p") say("idle", st.turn === 1 ? x.greenTurn : x.woodTurn);
     else say("idle", v.yourTurn);
     try {
@@ -176,11 +183,11 @@ export function Checkers({ locale }: { locale: Locale }) {
   useEffect(() => {
     try {
       if (mode === "online" || over || hist.length < 2) localStorage.removeItem(SAVE);
-      else localStorage.setItem(SAVE, JSON.stringify({ m: mode, s: state, h: hist.slice(-200) }));
+      else localStorage.setItem(SAVE, JSON.stringify({ m: mode, s: state, h: hist.slice(-200), l: log.slice(-400) }));
     } catch {
       /* storage blocked */
     }
-  }, [state, hist, mode, over]);
+  }, [state, hist, log, mode, over]);
 
   const later = (fn: () => void, ms: number) => {
     timers.current.push(setTimeout(fn, ms));
@@ -202,6 +209,8 @@ export function Checkers({ locale }: { locale: Locale }) {
       setState(st);
       setView({ b: st.b, ids: startIds(st) });
       setHist([key(st)]);
+      setLog([]);
+      setResignArmed(false);
       setStack([]);
       setSel(null);
       setDrag(null);
@@ -270,7 +279,15 @@ export function Checkers({ locale }: { locale: Locale }) {
   const finish = (n: State, h: string[]) => {
     const o = outcome(n, h);
     if (!o.over) return false;
+    endGame(o.winner, x.reason[o.reason]);
+    return true;
+  };
+
+  /** The game is over (by the rules or a resignation): the result, Hops and the end card. */
+  const endGame = (winner: Side | 0, why: string) => {
+    const o = { winner };
     setOver(true);
+    setResignArmed(false);
     const result: "won" | "lost" | "draw" =
       o.winner === 0
         ? "draw"
@@ -309,7 +326,7 @@ export function Checkers({ locale }: { locale: Locale }) {
         setEnd({
           result: mode === "2p" && o.winner !== 0 ? "won" : result,
           title,
-          body: `${x.reason[o.reason]}. ${result === "won" ? (mode === "2p" ? "" : v.winBody) : result === "lost" ? v.loseBody : v.drawBody}`.trim(),
+          body: `${why}. ${result === "won" ? (mode === "2p" ? "" : v.winBody) : result === "lost" ? v.loseBody : v.drawBody}`.trim(),
           cells: [
             { label: v.wins, value: String(r.tally.w) },
             { label: v.losses, value: String(r.tally.l) },
@@ -322,7 +339,26 @@ export function Checkers({ locale }: { locale: Locale }) {
         }),
       1300,
     );
-    return true;
+  };
+
+  const resign = () => {
+    if (online) {
+      if (round.view?.status !== "playing" || !og) return;
+    } else if (over || busy || log.length < 1) return;
+    if (!resignArmed) {
+      setResignArmed(true);
+      later(() => setResignArmed(false), 3000);
+      return;
+    }
+    setResignArmed(false);
+    if (online) {
+      table.send({ t: "act", d: { resign: true } });
+      return;
+    }
+    reqId.current++;
+    setThinking(false);
+    if (mode === "2p") endGame(state.turn === 1 ? -1 : 1, ui.resigned(state.turn === 1 ? x.green : x.wood));
+    else endGame(-1, ui.youResigned);
   };
 
   /** Play a move: slide the piece hop by hop, splash each captured piece, then commit. */
@@ -370,7 +406,7 @@ export function Checkers({ locale }: { locale: Locale }) {
               pt.x,
               pt.y,
               30,
-              side === 1 ? "#8FF0E4" : "#FFF6E2",
+              side === 1 ? "#c8c8cc" : "#FFF6E2",
             );
             sfx.pop(side === 1 ? 2 : 5);
             haptic(8);
@@ -401,9 +437,10 @@ export function Checkers({ locale }: { locale: Locale }) {
           return;
         }
         const h = [...hist, key(n)];
-        setStack((st) => [...st, { state, ids: view.ids, hist }]);
+        setStack((st) => [...st, { state, ids: view.ids, hist, log }]);
         setState(n);
         setHist(h);
+        setLog((l) => [...l, notation(m)]);
         setView({ b: n.b, ids: vi });
         setLast(m);
         setBusy(false);
@@ -614,6 +651,7 @@ export function Checkers({ locale }: { locale: Locale }) {
     setState(prev.state);
     setView({ b: prev.state.b, ids: prev.ids });
     setHist(prev.hist);
+    setLog(prev.log);
     setLast(null);
     setSel(null);
     setLesson(null);
@@ -671,20 +709,129 @@ export function Checkers({ locale }: { locale: Locale }) {
         ? v.yourTurn
         : v.hopTurn;
   const lessonPath = lesson ? lesson.move.path : [];
-  // seat colours for the bar: whoever has teal this round shows teal
-  const seat0Teal = !rv || (rv.you === 0) === (mySide === 1);
-  const seatColors = seat0Teal ? ["#22B3A5", "#F1E6CC"] : ["#F1E6CC", "#22B3A5"];
+  // seat colours for the bar: whoever has black this round shows black
+  const seat0Black = !rv || (rv.you === 0) === (mySide === 1);
+  const seatColors = seat0Black ? ["#1e1e22", "#F1E6CC"] : ["#F1E6CC", "#1e1e22"];
   const lastSquares = last ? [last.from, ...last.path] : [];
-  /** Online plates: how many pieces each side has left. */
-  const piecesLeft = (seat: number) => {
-    const side = seat === rv?.you ? mySide : -mySide;
-    return <b>{view.b.filter((p) => sideOf(p) === side).length}</b>;
+  /** The one jump there is (captures are a must): its landing square glows and the card names it. */
+  const forcedOne = forced && moves.length === 1 ? moves[0] : null;
+  const moveList = online ? (og?.moves ?? []) : log;
+  const blackLeft = view.b.filter((p) => p > 0).length;
+  const ivoryLeft = view.b.filter((p) => p < 0).length;
+  /** The side at the bottom of the screen. */
+  const meSide: Side = online ? mySide : 1;
+
+  // the move list follows the newest move (down the column; along the line on phones)
+  const movesBox = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = movesBox.current;
+    if (el) {
+      el.scrollTop = el.scrollHeight;
+      el.scrollLeft = el.scrollWidth;
+    }
+  }, [moveList.length]);
+
+  /** The other side's checkers a side has taken: a small stack and the count. */
+  const takenBy = (side: Side) => {
+    if (!view.b.some(Boolean)) return null;
+    const n = 12 - view.b.filter((p) => sideOf(p) === -side).length;
+    if (n <= 0) return null;
+    return (
+      <span className={s.taken} role="img" aria-label={ui.taken(n)}>
+        {Array.from({ length: Math.min(n, 6) }, (_, k) => (
+          <span key={k} className={s.takenPc}>
+            <Disc v={-side} className="" />
+          </span>
+        ))}
+        <em>{n}</em>
+      </span>
+    );
   };
+  /** A player's strip on the board's edge (vs Hops and on one device; online the table's plates). */
+  const strip = (who: "them" | "me") => {
+    const side: Side = who === "me" ? meSide : meSide === 1 ? -1 : 1;
+    const active = !online && !over && !end && state.turn === side;
+    const label = online || mode === "2p" ? (side === 1 ? x.green : x.wood) : who === "me" ? ui.you : "Hops";
+    const level = mode === "easy" ? c.easy : mode === "medium" ? c.medium : c.hard;
+    const sub = active ? (who === "them" && mode !== "2p" ? ui.thinking : v.yourTurn) : !online && mode !== "2p" && who === "them" ? level : "";
+    return (
+      <div className={`${s.player} ${active ? s.playerOn : ""}`} data-who={who}>
+        <span className={s.avatar} aria-hidden="true">
+          <Disc v={side} className="" />
+        </span>
+        <span className={s.pName}>
+          <span className={s.pLine}>
+            <b>{label}</b>
+          </span>
+          {sub && <small className={active ? s.pTurn : s.pSub}>{sub}</small>}
+        </span>
+        {takenBy(side)}
+      </div>
+    );
+  };
+  const seatSide = (seat: number): Side => (rv && seat === rv.you ? mySide : mySide === 1 ? -1 : 1);
+  const plates =
+    online && rv
+      ? (who: "them" | "me") => (
+          <SeatPlates
+            className={s.strip}
+            table={table}
+            locale={locale}
+            colors={seatColors}
+            who={who}
+            piece={(seat) => (
+              <span className={s.plateDisc}>
+                <Disc v={seatSide(seat)} className="" />
+              </span>
+            )}
+            stat={(seat) => takenBy(seatSide(seat))}
+          />
+        )
+      : null;
+
+  const ctl = (label: string, icon: string, onClick: () => void, opts: { disabled?: boolean; on?: boolean; main?: boolean; mid?: boolean } = {}) => (
+    <button
+      type="button"
+      className={`${s.ctl} ${opts.on ? s.ctlOn : ""} ${opts.main ? s.ctlMain : ""} ${opts.mid ? s.ctlMid : ""}`}
+      onClick={onClick}
+      disabled={opts.disabled}
+    >
+      <Ico d={icon} />
+      <span>{label}</span>
+    </button>
+  );
+  const resignCtl = (mid: boolean) =>
+    ctl(resignArmed ? ui.sure : ui.resign, "M5 21V4h11l-2 4 2 4H5", resign, {
+      disabled: online ? !(rv?.status === "playing" && og) : over || busy || log.length < 1,
+      on: resignArmed,
+      mid,
+    });
+  /** The buttons at the foot of the column (phones: the row under the board): no dock under the game. */
+  const ctls = online ? (
+    rv?.status === "playing" && og ? <div className={s.ctls}>{resignCtl(true)}</div> : null
+  ) : (
+    <div className={s.ctls}>
+      {ctl(v.undo, "M9 14L4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3", undo, { disabled: !stack.length || over || busy || thinking || mode === "hard" })}
+      {resignCtl(false)}
+      {ctl(c.newGame, "M3 12a9 9 0 1 0 3-6.7M3 4v5h5", () => reset(mode), { main: over })}
+    </div>
+  );
+  const jumpIcon = <Ico d="M5 17c3-9 11-9 14 0M15 15l4 2 1-4" color="#ff9a52" size={20} />;
+  const showMust = myTurn && forced;
+  const rows: { n: number; a: string; b?: string }[] = [];
+  for (let k = 0; k < moveList.length; k += 2) rows.push({ n: k / 2 + 1, a: moveList[k], b: moveList[k + 1] });
+  const ended = online ? rv?.status === "over" : over;
 
   return (
     <GameShell
       locale={locale}
-      room={{ id: "checkers", title: gameName("checkers", locale), board: true }}
+      room={{
+        id: "checkers",
+        title: gameName("checkers", locale),
+        board: true,
+        flat: true,
+        startScreen: (api) => <CheckersStart api={api} locale={locale} title={gameName("checkers", locale)} />,
+      }}
       scene="sudoku"
       modes={modes}
       mode={mode}
@@ -694,20 +841,15 @@ export function Checkers({ locale }: { locale: Locale }) {
         reset(m as AnyVsMode);
       }}
       stats={
-        online ? null : (
-        <>
-          <span className={sh.turn}>
-            <span
-              className={`${sh.turnDot} ${state.turn === 1 ? s.dotT : s.dotI}`}
-            />
-            {turnLabel || "—"}
+        online || mode === "2p" ? null : (
+          <span className={s.tally} aria-label={`${v.wins} ${tally.w}, ${v.losses} ${tally.l}, ${v.draws} ${tally.d}`}>
+            <small>{v.wins}</small>
+            <b>{tally.w}</b>
+            <small>· {v.losses}</small>
+            <b>{tally.l}</b>
+            <small>· {v.draws}</small>
+            <b>{tally.d}</b>
           </span>
-          <Stat label={`${v.wins} / ${v.losses} / ${v.draws}`}>
-            <span className={sh.score3}>
-              <b>{tally.w}</b>–<b>{tally.l}</b>–<b>{tally.d}</b>
-            </span>
-          </Stat>
-        </>
         )
       }
       mood={mood}
@@ -720,201 +862,143 @@ export function Checkers({ locale }: { locale: Locale }) {
       lesson={lesson?.text}
       teach={!online ? { onClick: useTeach, disabled: !myTurn } : null}
       overlay={online && !end ? <OnlineOverlay table={table} locale={locale} game="checkers" /> : undefined}
-      below={
-        online ? (
-          <OnlineBar table={table} locale={locale} colors={seatColors} plates />
-        ) : (
-        <div className={sh.controls}>
-          <button aria-label={v.undo} data-tip={v.undo}
-            type="button"
-            className={sh.btn}
-            onClick={undo}
-            disabled={
-              !stack.length || over || busy || thinking || mode === "hard"
-            }
-          >
-            <UndoIcon />
-          </button>
-                    <button data-newgame type="button" className={sh.btn} onClick={() => reset(mode)}>
-            {c.newGame}
-          </button>
-        </div>
-        )
-      }
+      below={online ? <OnlineBar table={table} locale={locale} colors={seatColors} plates /> : null}
     >
-      <PlateStack on={online && table.phase === "live"} top={<SeatPlates className={s.plates} table={table} locale={locale} colors={seatColors} who="them" stat={piecesLeft} />} bottom={<SeatPlates className={s.plates} table={table} locale={locale} colors={seatColors} who="me" stat={piecesLeft} />}>
-      <div
-        ref={boardRef}
-        className={`${s.board} ${online && table.phase === "live" ? s.withPlates : ""}`}
-        role="grid"
-        aria-label={x.board}
-        onPointerDown={onDown}
-        onPointerMove={onMove}
-        onPointerUp={onUp}
-        onPointerCancel={() => {
-          dragRef.current = null;
-          setDrag(null);
-        }}
-      >
-        {Array.from({ length: 64 }, (_, d) => {
-          const i = disp(d);
-          if (!isDark(i))
-            return (
-              <span
-                key={i}
-                className={`${s.sq} ${s.light}`}
-                style={{ "--k": i % 3 } as CSSProperties}
-              />
-            );
-          const t = targets.find((m) => to(m) === i);
-          const p = view.b[i];
-          const cls = [
-            s.sq,
-            s.dark,
-            sel === i ? s.sel : "",
-            lastSquares.includes(i) ? s.last : "",
-            lesson && lesson.move.from === i ? s.teachSrc : "",
-            lessonPath.includes(i) ? s.teachTo : "",
-          ].join(" ");
-          return (
-            <button
-              key={i}
-              type="button"
-              role="gridcell"
-              className={cls}
-              aria-label={`${String.fromCharCode(97 + colOf(i))}${8 - rowOf(i)}${p ? ` ${sideOf(p) === 1 ? x.green : x.wood}${isKing(p) ? " ♛" : ""}` : ""}`}
-              onClick={(e) => {
-                // pointer input is handled on the board; this is for keyboard players
-                if (e.detail === 0) choose(i);
-              }}
-            >
-              {t && <span className={t.caps.length ? s.ring : s.dot} />}
-              {forced && movable.has(i) && sel !== i && (
-                <span key={nudge} className={s.must} />
-              )}
-            </button>
-          );
-        })}
-        <div className={s.pieces} aria-hidden="true">
-          {view.b.map((p, i) => {
-            if (!p) return null;
-            const pid = view.ids[i];
-            const dragging = drag && sel === i;
-            return (
-              <span
-                key={pid}
-                className={`${s.piece} ${dragging ? s.dragging : ""} ${sel === i ? s.lifted : ""}`}
-                style={
-                  {
-                    "--r": rowOf(disp(i)),
-                    "--c": colOf(disp(i)),
-                    "--dx": `${dragging ? drag.dx : 0}px`,
-                    "--dy": `${dragging ? drag.dy : 0}px`,
-                  } as CSSProperties
-                }
+      <div className={s.layout}>
+        <div className={s.game}>
+          <div className={s.col}>
+            {plates ? plates("them") : strip("them")}
+            <div className={s.boardWrap}>
+              <div
+                ref={boardRef}
+                className={s.board}
+                role="grid"
+                aria-label={x.board}
+                onPointerDown={onDown}
+                onPointerMove={onMove}
+                onPointerUp={onUp}
+                onPointerCancel={() => {
+                  dragRef.current = null;
+                  setDrag(null);
+                }}
               >
-                <Disc v={p} seed={pid} />
-              </span>
-            );
-          })}
-          {ghosts.map((g) => (
-            <span
-              key={`g${g.id}`}
-              className={`${s.piece} ${s.ghost}`}
-              style={
-                { "--r": rowOf(disp(g.sq)), "--c": colOf(disp(g.sq)) } as CSSProperties
-              }
-            >
-              <Disc v={g.v} seed={g.id} />
-            </span>
-          ))}
+                {Array.from({ length: 64 }, (_, d) => {
+                  const i = disp(d);
+                  if (!isDark(i)) return <span key={i} className={`${s.sq} ${s.light}`} />;
+                  const t = targets.find((m) => to(m) === i) ?? (forcedOne && sel === null && to(forcedOne) === i ? forcedOne : undefined);
+                  const p = view.b[i];
+                  const cls = [
+                    s.sq,
+                    s.dark,
+                    sel === i ? s.sel : "",
+                    lastSquares.includes(i) ? s.last : "",
+                    lesson && lesson.move.from === i ? s.teachSrc : "",
+                    lessonPath.includes(i) ? s.teachTo : "",
+                  ].join(" ");
+                  return (
+                    <button
+                      key={i}
+                      type="button"
+                      role="gridcell"
+                      className={cls}
+                      aria-label={`${squareNo(i)}${p ? ` ${sideOf(p) === 1 ? x.green : x.wood}${isKing(p) ? " ♛" : ""}` : ""}`}
+                      onClick={(e) => {
+                        // pointer input is handled on the board; this is for keyboard players
+                        if (e.detail === 0) choose(i);
+                      }}
+                    >
+                      <span className={s.num} aria-hidden="true">
+                        {squareNo(i)}
+                      </span>
+                      {t && <span className={t.caps.length ? s.ring : s.dot} />}
+                      {forced && movable.has(i) && sel !== i && <span key={nudge} className={s.must} />}
+                    </button>
+                  );
+                })}
+                <div className={s.pieces} aria-hidden="true">
+                  {view.b.map((p, i) => {
+                    if (!p) return null;
+                    const pid = view.ids[i];
+                    const dragging = drag && sel === i;
+                    return (
+                      <span
+                        key={pid}
+                        className={`${s.piece} ${dragging ? s.dragging : ""} ${sel === i ? s.lifted : ""}`}
+                        style={
+                          {
+                            "--r": rowOf(disp(i)),
+                            "--c": colOf(disp(i)),
+                            "--dx": `${dragging ? drag.dx : 0}px`,
+                            "--dy": `${dragging ? drag.dy : 0}px`,
+                          } as CSSProperties
+                        }
+                      >
+                        <Disc v={p} />
+                      </span>
+                    );
+                  })}
+                  {ghosts.map((g) => (
+                    <span
+                      key={`g${g.id}`}
+                      className={`${s.piece} ${s.ghost}`}
+                      style={{ "--r": rowOf(disp(g.sq)), "--c": colOf(disp(g.sq)) } as CSSProperties}
+                    >
+                      <Disc v={g.v} />
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+            {plates ? plates("me") : strip("me")}
+          </div>
+          <aside className={s.side} aria-label={ui.moves}>
+            <div className={s.sideHead}>
+              <small className={s.headFull}>{ui.moveLine(Math.floor(moveList.length / 2) + 1, blackLeft, ivoryLeft)}</small>
+              <small className={s.headShort}>{ui.moveNo(Math.floor(moveList.length / 2) + 1)}</small>
+              <b>{ended ? (end?.title ?? "") : turnLabel || "—"}</b>
+            </div>
+            <div ref={movesBox} className={s.moves}>
+              {rows.map((r) => (
+                <span key={r.n} className={s.mv}>
+                  <i>{r.n}.</i>
+                  <span className={`${s.mvBtn} ${r.b === undefined && (r.n - 1) * 2 === moveList.length - 1 ? s.mvNow : ""}`}>{r.a}</span>
+                  {r.b !== undefined && <span className={`${s.mvBtn} ${r.n * 2 === moveList.length ? s.mvNow : ""}`}>{r.b}</span>}
+                </span>
+              ))}
+            </div>
+            {showMust && (
+              <div className={s.mustCard} role="status">
+                {jumpIcon}
+                <span>
+                  <b>{ui.mustTitle}</b>
+                  <small>
+                    {ui.mustBody}
+                    {forcedOne ? ` ${ui.mustTake(notation(forcedOne))}.` : ""}
+                  </small>
+                </span>
+              </div>
+            )}
+            {showMust && (
+              <div className={s.mustLine} role="status">
+                {jumpIcon}
+                <b>{ui.mustTitle}</b>
+                {forcedOne && <small>· {ui.mustTake(notation(forcedOne))}</small>}
+              </div>
+            )}
+            {ctls}
+          </aside>
         </div>
       </div>
-      </PlateStack>
       {online && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
       <Particles ref={particles} />
     </GameShell>
   );
 }
 
-/* ---------------- Pieces: ridged checkers, teal (you) and ivory (Hops), as on the cover ---------------- */
-
-const FACE = {
-  teal: { top: "#8FF0E4", mid: "#22B3A5", edge: "#127A70", ridge: "#1A968A", hi: 0.75 },
-  ivory: { top: "#FFFFFF", mid: "#F1E6CC", edge: "#B9A57E", ridge: "#D9C9A3", hi: 0.9 },
-};
-
-function Disc({ v, seed }: { v: number; seed: number }) {
-  const king = isKing(v);
-  const P = v > 0 ? FACE.teal : FACE.ivory;
-  const id = v > 0 ? "gl-ck-teal" : "gl-ck-ivory";
-  void seed;
+function Ico({ d, color = "currentColor", size = 18 }: { d: string; color?: string; size?: number }) {
   return (
-    <svg viewBox="0 0 100 100" className={`${s.disc} ${king ? s.king : ""}`}>
-      <defs>
-        <radialGradient id={id} cx=".36" cy=".3" r=".8">
-          <stop offset="0" stopColor={P.top} />
-          <stop offset="1" stopColor={P.mid} />
-        </radialGradient>
-        <linearGradient id="gl-ck-gold" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#ffe48a" />
-          <stop offset="1" stopColor="#f0a020" />
-        </linearGradient>
-      </defs>
-      <ellipse cx="52" cy="60" rx="41" ry="38" fill="#1b0f2e" opacity=".4" />
-      {/* the edge (thickness), with its ridges, then the face with two grooves */}
-      <circle cx="50" cy="57" r="40" fill={P.edge} />
-      <circle cx="50" cy="54.5" r="40" fill="none" stroke={P.ridge} strokeWidth="2" opacity=".7" />
-      <circle cx="50" cy="52" r="40" fill="none" stroke={P.ridge} strokeWidth="2" opacity=".7" />
-      <circle cx="50" cy="50" r="40" fill={`url(#${id})`} />
-      <circle cx="50" cy="50" r="29" fill="none" stroke={P.ridge} strokeWidth="2.8" />
-      <circle cx="50" cy="50" r="19" fill="none" stroke={P.ridge} strokeWidth="2" opacity=".7" />
-      <path d="M22 38 A31 31 0 0 1 44 20" stroke="#fff" strokeOpacity={P.hi} strokeWidth="4.5" fill="none" strokeLinecap="round" />
-      {king && (
-        <g>
-          <path
-            d="M28 62 L24 36 L38 48 L50 30 L62 48 L76 36 L72 62 Z"
-            fill="url(#gl-ck-gold)"
-            stroke="#8a5300"
-            strokeWidth="2.5"
-            strokeLinejoin="round"
-          />
-          <rect
-            x="28"
-            y="60"
-            width="44"
-            height="8"
-            rx="3"
-            fill="url(#gl-ck-gold)"
-            stroke="#8a5300"
-            strokeWidth="2.5"
-          />
-          <circle
-            cx="50"
-            cy="30"
-            r="4"
-            fill="#ff7aa8"
-            stroke="#8a5300"
-            strokeWidth="1.5"
-          />
-          <circle
-            cx="24"
-            cy="36"
-            r="3.2"
-            fill="#5fd8f0"
-            stroke="#8a5300"
-            strokeWidth="1.5"
-          />
-          <circle
-            cx="76"
-            cy="36"
-            r="3.2"
-            fill="#5fd8f0"
-            stroke="#8a5300"
-            strokeWidth="1.5"
-          />
-        </g>
-      )}
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={d} />
     </svg>
   );
 }

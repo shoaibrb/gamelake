@@ -37,9 +37,9 @@ const article: TranslatedArticle = {
             paths: [["6,1", "4,3", "2,5", "0,3"]],
             captures: ["5,2", "3,4", "1,4"],
           },
-          alt: "Sol alttaki turkuaz bir taş art arda üç fildişi taşın üzerinden atlıyor: iki kez sağ yukarı, sonra sol yukarı giderek en üst sıraya çıkıyor ve orada dama oluyor.",
+          alt: "Sol alttaki siyah bir taş art arda üç fildişi taşın üzerinden atlıyor: iki kez sağ yukarı, sonra sol yukarı giderek en üst sıraya çıkıyor ve orada dama oluyor.",
           caption:
-            "Üçlü atlama. Turkuaz tek hamlede üç fildişi taşı alıyor, son atlamada yön değiştiriyor ve karşı sıraya inip dama oluyor.",
+            "Üçlü atlama. Siyah tek hamlede üç fildişi taşı alıyor, son atlamada yön değiştiriyor ve karşı sıraya inip dama oluyor.",
         },
         {
           type: "h3",
@@ -87,9 +87,9 @@ const article: TranslatedArticle = {
             ],
             crosses: ["5,4"],
           },
-          alt: "İki turkuaz taşın her birinin çapraz önünde bir fildişi taş ve arkasında boş bir kare var, yani ikisi de atlayabilir. Arkalarındaki üçüncü turkuaz taşın normal hamlesi, izin verilmediği için çarpıyla işaretli.",
+          alt: "İki siyah taşın her birinin çapraz önünde bir fildişi taş ve arkasında boş bir kare var, yani ikisi de atlayabilir. Arkalarındaki üçüncü siyah taşın normal hamlesi, izin verilmediği için çarpıyla işaretli.",
           caption:
-            "Turkuaz, halkalı taşlardan biriyle alabilir ve hangisini seçeceğine kendisi karar verir. Alma varken çarpılı olan gibi normal bir hamleye izin yoktur.",
+            "Siyah, halkalı taşlardan biriyle alabilir ve hangisini seçeceğine kendisi karar verir. Alma varken çarpılı olan gibi normal bir hamleye izin yoktur.",
         },
         {
           type: "h3",
@@ -132,7 +132,7 @@ const article: TranslatedArticle = {
                 dots: ["2,3", "2,5"],
                 crosses: ["5,2"],
               },
-              alt: "Çapraz arkasında bir fildişi taş olan turkuaz bir taş. Taş önündeki iki kareye gidebiliyor, ama geriye atlayacağı kare çarpıyla işaretli.",
+              alt: "Çapraz arkasında bir fildişi taş olan siyah bir taş. Taş önündeki iki kareye gidebiliyor, ama geriye atlayacağı kare çarpıyla işaretli.",
               caption:
                 "Taş geriye doğru alamaz: yalnızca iki ileri hamleye izin vardır.",
             },
@@ -152,7 +152,7 @@ const article: TranslatedArticle = {
                 paths: [["3,4", "5,2"]],
                 captures: ["4,3"],
               },
-              alt: "Aynı konum, ama taş yerine turkuaz bir dama var. Dama fildişi taşın üzerinden geriye atlayıp onu alıyor.",
+              alt: "Aynı konum, ama taş yerine siyah bir dama var. Dama fildişi taşın üzerinden geriye atlayıp onu alıyor.",
               caption:
                 "Dama alabilir: aynı konum, ama artık geriye atlamak bir almadır (ve zorunludur).",
             },

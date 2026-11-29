@@ -2183,7 +2183,7 @@ const fr: GuideSet = {
       intro:
         "Jouez aux dames en ligne gratuitement contre Hops la tortue sur trois niveaux, ou contre un ami sur le même écran. Ici, ce sont les dames classiques sur 8×8 aux règles anglaises (dames américaines) : prise obligatoire, rafles et pions couronnés. Vous pouvez aussi jouer aux dames en ligne avec un ami : envoyez-lui un lien et il vous rejoint depuis son téléphone ou son ordinateur.",
       howTo: [
-        "Vous jouez les pions turquoise en bas et commencez ; Hops joue les pions ivoire. Les pièces se placent uniquement sur les cases foncées couleur prune.",
+        "Vous jouez les pions noirs en bas et commencez ; Hops joue les pions ivoire. Les pièces se placent uniquement sur les cases rouge foncé.",
         "Touchez une pièce puis une case lumineuse, ou faites-la glisser. Un pion avance d'une case en diagonale vers l'avant.",
         "Sautez en diagonale par-dessus une pièce adverse jusqu'à la case vide derrière pour la prendre. Si vous pouvez prendre, c'est obligatoire, et vous continuez tant que c'est possible. Les pièces qui doivent prendre ont un anneau orange en pointillés.",
         "Arrivé sur la dernière rangée, le pion devient dame : elle avance et recule en diagonale, d'une case à la fois.",

@@ -56,7 +56,7 @@ export const diagramStrings: Record<Locale, DiagramStrings> = {
     mancala: { you: "Your store", foe: "Hops' store" },
     checkers: {
       top: "Ivory (Hops) moves down the board",
-      bottom: "Teal (you) moves up and goes first",
+      bottom: "Black (you) moves up and goes first",
     },
     jigsaw: {
       corner: "Corner",
@@ -106,7 +106,7 @@ export const diagramStrings: Record<Locale, DiagramStrings> = {
     mancala: { you: "Tu almacén", foe: "Almacén de Hops" },
     checkers: {
       top: "Marfil (Hops) baja por el tablero",
-      bottom: "Turquesa (tú) sube y sale primero",
+      bottom: "Negras (tú) suben y salen primero",
     },
     jigsaw: {
       corner: "Esquina",
@@ -156,7 +156,7 @@ export const diagramStrings: Record<Locale, DiagramStrings> = {
     mancala: { you: "Seu depósito", foe: "Depósito do Hops" },
     checkers: {
       top: "Marfim (Hops) desce o tabuleiro",
-      bottom: "Turquesa (você) sobe e começa",
+      bottom: "Pretas (você) sobem e começam",
     },
     jigsaw: {
       corner: "Canto",
@@ -206,7 +206,7 @@ export const diagramStrings: Record<Locale, DiagramStrings> = {
     mancala: { you: "Senin hazinen", foe: "Hops'un hazinesi" },
     checkers: {
       top: "Fildişi (Hops) aşağı doğru ilerler",
-      bottom: "Turkuaz (sen) yukarı çıkar, önce oynar",
+      bottom: "Siyah (sen) yukarı çıkar, önce oynar",
     },
     jigsaw: {
       corner: "Köşe",
@@ -256,7 +256,7 @@ export const diagramStrings: Record<Locale, DiagramStrings> = {
     mancala: { you: "Votre grenier", foe: "Grenier de Hops" },
     checkers: {
       top: "Ivoire (Hops) descend le plateau",
-      bottom: "Turquoise (vous) monte et commence",
+      bottom: "Noirs (vous) montent et commencent",
     },
     jigsaw: {
       corner: "Coin",
@@ -306,7 +306,7 @@ export const diagramStrings: Record<Locale, DiagramStrings> = {
     mancala: { you: "Dein Speicher", foe: "Hops' Speicher" },
     checkers: {
       top: "Elfenbein (Hops) zieht nach unten",
-      bottom: "Türkis (du) zieht nach oben und beginnt",
+      bottom: "Schwarz (du) zieht nach oben und beginnt",
     },
     jigsaw: {
       corner: "Ecke",
@@ -356,7 +356,7 @@ export const diagramStrings: Record<Locale, DiagramStrings> = {
     mancala: { you: "Il tuo deposito", foe: "Il deposito di Hops" },
     checkers: {
       top: "Avorio (Hops) scende lungo la scacchiera",
-      bottom: "Verde acqua (tu) sale e muove per primo",
+      bottom: "Nero (tu) sale e muove per primo",
     },
     jigsaw: {
       corner: "Angolo",
@@ -406,7 +406,7 @@ export const diagramStrings: Record<Locale, DiagramStrings> = {
     mancala: { you: "Twój magazyn", foe: "Magazyn Hopsa" },
     checkers: {
       top: "Kremowe (Hops) idą w dół planszy",
-      bottom: "Turkusowe (ty) idą w górę i ruszają pierwsze",
+      bottom: "Czarne (ty) idą w górę i ruszają pierwsze",
     },
     jigsaw: {
       corner: "Róg",
@@ -456,7 +456,7 @@ export const diagramStrings: Record<Locale, DiagramStrings> = {
     mancala: { you: "Jouw kalaha", foe: "Kalaha van Hops" },
     checkers: {
       top: "Ivoor (Hops) beweegt omlaag over het bord",
-      bottom: "Turkoois (jij) beweegt omhoog en begint",
+      bottom: "Zwart (jij) beweegt omhoog en begint",
     },
     jigsaw: {
       corner: "Hoek",
@@ -506,7 +506,7 @@ export const diagramStrings: Record<Locale, DiagramStrings> = {
     mancala: { you: "Din skål", foe: "Hops skål" },
     checkers: {
       top: "Elfenben (Hops) rör sig nedåt på brädet",
-      bottom: "Turkos (du) rör sig uppåt och börjar",
+      bottom: "Svart (du) rör sig uppåt och börjar",
     },
     jigsaw: {
       corner: "Hörn",
@@ -556,7 +556,7 @@ export const diagramStrings: Record<Locale, DiagramStrings> = {
     mancala: { you: "あなたのストア", foe: "Hopsのストア" },
     checkers: {
       top: "アイボリー（Hops）は下へ進みます",
-      bottom: "ティール（あなた）は上へ進み、先攻です",
+      bottom: "黒（あなた）は上へ進み、先攻です",
     },
     jigsaw: {
       corner: "角",
@@ -606,7 +606,7 @@ export const diagramStrings: Record<Locale, DiagramStrings> = {
     mancala: { you: "내 창고", foe: "홉스의 창고" },
     checkers: {
       top: "아이보리(홉스)는 아래로 움직여요",
-      bottom: "청록(나)은 위로 움직이고 먼저 해요",
+      bottom: "검정(나)은 위로 움직이고 먼저 해요",
     },
     jigsaw: {
       corner: "모서리",

@@ -514,6 +514,13 @@ Each has its own track (`rooms.ts` tunes, names in `ROOM_STRINGS.tracks`, RMS ~0
   (same formula as Dominoes, `--gh` in chess.module.css), so top and bottom line up. Online chat on a computer replaces the column
   (the felt hugs the board: rules at the end of room.module.css). Upright only. Sounds: ElevenLabs recordings in
   `public/chess/snd/` (SOURCE.txt), loaded once Sound is on, synth until then (`sounds.ts`).
+- Checkers (30 Nov 2026, Shoaib approved the canvas "Checkers: start, game, online and chat",
+  https://claude.ai/artifact/LhL2xvsWV7G5sJdUyM9HwB; built like Chess): room `flat`, own start screen `CheckersStart.tsx`, strips on the
+  board's edges, a column with the move list (checkers notation `notation`/`squareNo` in engine.ts, square numbers 1–32 drawn on the
+  board; online the table keeps the list, `log` in the plugin), the "You must jump" card (phones: a line instead of the moves) and
+  Undo / Resign / New game (online: Resign alone in the middle cell; the plugin takes `act {resign: true}`). No draw offers (Shoaib).
+  Your checkers are BLACK (were teal) and Hops' ivory: strings in 12 languages, page guides, the three articles × 9 languages and the
+  `checkers` diagram (red/cream board, mahogany rim with a gold line) say black. Disc art in `Disc.tsx`. Upright only; corners square on phones.
 - 4 in a Row: a moulded blue board: the discs sit BEHIND `.face` (holes cut with a CSS mask: hole pattern on the content box + the
   margin ring, `mask-composite: add, exclude`), each hole's bevel is `.hole::before`; flat ridged discs, red = you, yellow = Hops
   (`.lime`/`.orange` class names kept; the ridges are on `.disc`/`.ghost` only because the bar's turn dot reuses the colours). Guides,
@@ -521,7 +528,7 @@ Each has its own track (`rooms.ts` tunes, names in `ROOM_STRINGS.tracks`, RMS ~0
 - Mancala "Village Rain": carved warm wood, dark round pits (height = width ÷ 0.4 on the 100 × 40 board), glass stones in THREE colours
   (amber, sea-glass teal, pearl: Shoaib "2–3 colours are enough"). Ludo: classic red/green/yellow/blue, flat tokens (`TokenArt`), no lily
   pads; the start area is a "yard" (base/Haus/écurie/boet/陣地… per language). Sea Battle "Night Watch": a parchment sea chart, labels
-  "Your waters" etc. Checkers: red and cream squares, mahogany frame (pieces stay teal/cream: the guides name them). Backgammon:
+  "Your waters" etc. Checkers: red and cream squares (see the Checkers line below). Backgammon:
   mahogany case, green field, cream/red points (checkers stay green/wood: guides and diagrams name them).
 - Covers: one scene each, rendered from the canvas generator (`/home/claude/tools/boards/covers/themes.py`, `LOCAL=1`), not covers.js.
 - Ludo and Sea Battle articles (21 Nov 2026): yards/bases, red token (you), green token, sea charts and waters in every language

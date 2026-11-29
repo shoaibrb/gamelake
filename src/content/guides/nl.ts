@@ -2176,7 +2176,7 @@ const nl: GuideSet = {
       intro:
         "Speel gratis dammen online in je browser: tegen Hops de schildpad op drie niveaus, of tegen een vriend op hetzelfde scherm. Het is klassiek Amerikaans dammen (checkers) op een bord van 8×8, met verplicht slaan, meervoudig slaan en dammen, gemaakt voor telefoons. Het internationale damspel wordt op 10×10 gespeeld, dus de regels wijken iets af. Je kunt ook online dammen met een vriend: stuur een link en je vriend doet mee vanaf elke telefoon of computer.",
       howTo: [
-        "Je speelt met de turquoise stenen onderaan en begint zelf; Hops speelt met ivoorkleurige stenen. Stenen staan alleen op de donkere pruimkleurige velden.",
+        "Je speelt met de zwarte stenen onderaan en begint zelf; Hops speelt met ivoorkleurige stenen. Stenen staan alleen op de donkerrode velden.",
         "Tik op een steen en dan op een van de oplichtende velden, of sleep de steen gewoon. Een gewone steen zet één veld diagonaal vooruit.",
         "Spring diagonaal over een steen van de tegenstander naar het lege veld erachter om hem te slaan. Kun je slaan, dan moet je dat ook doen, en je blijft springen zolang het kan. Stenen die moeten slaan krijgen een oranje stippellijn eromheen.",
         "Bereik de overkant en je steen wordt gekroond tot dam. Een dam beweegt en slaat diagonaal vooruit en achteruit, steeds één veld per keer.",
