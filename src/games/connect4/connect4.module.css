@@ -335,3 +335,15 @@
 :global(html.gl-full) [data-room-table] .wrap {
   width: min(calc(var(--room-w, 560px) - 40px), calc((var(--room-h, 700px) - 120px) * 7 / 6.6));
 }
+/* online: the players' plates sit above and below the board, so the board leaves them room */
+.withPlates {
+  gap: 10px;
+  --plates-w: 560px;
+}
+.withPlates .wrap {
+  width: min(100%, 560px, max(300px, calc((100dvh - 540px) * 7 / 6.6)));
+  margin-bottom: 18px;
+}
+:global(html.gl-full) [data-room-table] .withPlates .wrap {
+  width: min(calc(var(--room-w, 560px) - 40px), calc((var(--room-h, 700px) - 250px) * 7 / 6.6));
+}

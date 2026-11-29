@@ -12,6 +12,7 @@ import { haptic, sfx, unlock } from "../shared/sfx";
 import { finishVs, readTally, type AnyVsMode, type Tally } from "../shared/vs";
 import { useEmbed } from "../shared/EmbedContext";
 import { EmoteBubble, OnlineBar, OnlineOverlay } from "../shared/Online";
+import { SeatPlates } from "../shared/SeatPlates";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
@@ -1149,6 +1150,43 @@ export function Chess({ locale }: { locale: Locale }) {
     );
   };
 
+  /** Online, between the board and the review: the players' plates (avatar, flag, level, king, captures, clock). */
+  const seatColor = (seat: number): Color => (rv && seat === rv.you ? myColor : myColor === "w" ? "b" : "w");
+  const plates =
+    online && rv && !review
+      ? (who: "them" | "me") => (
+          <SeatPlates
+            table={table}
+            locale={locale}
+            colors={seatColors}
+            who={who}
+            piece={(seat) => (
+              <span className={`${s.avatar} ${s.plateKing} ${seatColor(seat) === "w" ? s.avatarW : s.avatarB}`}>
+                <Piece p={seatColor(seat) === "w" ? "K" : "k"} />
+              </span>
+            )}
+            stat={(seat) => {
+              const c1 = seatColor(seat);
+              const empty = !board.b.some(Boolean);
+              const mine = capturedOf(board.b, c1);
+              const theirs = empty ? { gone: [] as string[], material: mine.material } : capturedOf(board.b, c1 === "w" ? "b" : "w");
+              const lead = mine.material - theirs.material;
+              return (
+                <span className={s.taken} aria-hidden="true">
+                  {theirs.gone.map((g, k) => (
+                    <span key={k} className={s.takenPc}>
+                      <Piece p={g} />
+                    </span>
+                  ))}
+                  {lead > 0 && <em>+{lead}</em>}
+                </span>
+              );
+            }}
+            clock={(seat) => (clockOn ? fmtClock(timeLeft(seatColor(seat))) : null)}
+          />
+        )
+      : null;
+
   /** The piece on board square `i` slides in from where it was (the last move, and the rook when castling). */
   const slideFor = (i: number) => {
     if (!anim || drag) return null;
@@ -1204,7 +1242,7 @@ export function Chess({ locale }: { locale: Locale }) {
     </div>
   ) : online ? (
     <>
-      <OnlineBar table={table} locale={locale} colors={seatColors} />
+      <OnlineBar table={table} locale={locale} colors={seatColors} plates />
       {rv?.status === "playing" && og ? (
         <div className={`${s.ctls} ${s.ctls2}`}>
           {drawCtl}
@@ -1287,6 +1325,7 @@ export function Chess({ locale }: { locale: Locale }) {
         reset(m as AnyVsMode);
       }}
       stats={
+        online ? null : (
         <>
           <span className={sh.turn}>
             <span className={`${sh.turnDot} ${shown.turn === "w" ? s.dotW : s.dotB}`} />
@@ -1298,6 +1337,7 @@ export function Chess({ locale }: { locale: Locale }) {
             </span>
           </Stat>
         </>
+        )
       }
       mood={mood}
       quip={quip}
@@ -1321,7 +1361,7 @@ export function Chess({ locale }: { locale: Locale }) {
             </b>
           </div>
         )}
-        {bar(top)}
+        {plates ? <div className={s.plateRow} style={{ gridArea: "top" }}>{plates("them")}</div> : bar(top)}
         <div className={s.boardWrap}>
           <div
             ref={boardRef}
@@ -1421,7 +1461,7 @@ export function Chess({ locale }: { locale: Locale }) {
             )}
           </div>
         </div>
-        {bar(bottom)}
+        {plates ? <div className={s.plateRow} style={{ gridArea: "bot" }}>{plates("me")}</div> : bar(bottom)}
         <div className={`${s.side} ${sans.length || review ? "" : s.sideEmpty}`}>
           {summary}
           {opening && <p className={s.opening}>{opening}</p>}

@@ -12,6 +12,7 @@ import { haptic, sfx, unlock } from "../shared/sfx";
 import { finishVs, readTally, type AnyVsMode, type Tally } from "../shared/vs";
 import { useEmbed } from "../shared/EmbedContext";
 import { EmoteBubble, OnlineBar, OnlineOverlay } from "../shared/Online";
+import { SeatPlates } from "../shared/SeatPlates";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
@@ -1234,6 +1235,12 @@ export function Backgammon({ locale }: { locale: Locale }) {
   })();
 
   const opp1 = mode === "2p" ? x.wood : online ? themName : o.hop;
+  /** Online plates: each player's pip count (you always play the green side here). */
+  const pipsOf = (seat: number) => (
+    <>
+      {x.pips} <b>{pips(g.b[seat === rv?.you ? 0 : 1])}</b>
+    </>
+  );
   const whose = (side: Side) => (side === 0 ? (mode === "2p" ? x.green : x.you) : opp1);
 
 
@@ -1270,6 +1277,7 @@ export function Backgammon({ locale }: { locale: Locale }) {
         reset(m as AnyVsMode);
       }}
       stats={
+        online ? null : (
         <>
           <span className={sh.turn}>
             <span className={`${sh.turnDot} ${actor === 0 ? s.dotG : s.dotW}`} />
@@ -1282,6 +1290,7 @@ export function Backgammon({ locale }: { locale: Locale }) {
             </span>
           </Stat>
         </>
+        )
       }
       mood={mood}
       quip={quip}
@@ -1296,13 +1305,14 @@ export function Backgammon({ locale }: { locale: Locale }) {
       below={
         <>
           <div className={`${sh.controls} ${s.controls}`}>{controls}</div>
-          {online && <OnlineBar table={table} locale={locale} colors={seatColors} />}
+          {online && <OnlineBar table={table} locale={locale} colors={seatColors} plates />}
         </>
       }
     >
+      {online && <SeatPlates className={s.plates} table={table} locale={locale} colors={seatColors} who="them" stat={pipsOf} />}
       <div
         ref={wrapRef}
-        className={s.wrap}
+        className={`${s.wrap} ${online ? s.withPlates : ""}`}
         style={{ "--u": `${u}px` } as CSSProperties}
         role="group"
         aria-label={x.board}
@@ -1468,6 +1478,7 @@ export function Backgammon({ locale }: { locale: Locale }) {
         )}
 
       </div>
+      {online && <SeatPlates className={s.plates} table={table} locale={locale} colors={seatColors} who="me" stat={pipsOf} />}
       {online && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
       <Particles ref={particles} />
     </GameShell>

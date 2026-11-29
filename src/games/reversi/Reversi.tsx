@@ -19,6 +19,7 @@ import { haptic, sfx, unlock } from "../shared/sfx";
 import { finishVs, readTally, type AnyVsMode, type Tally } from "../shared/vs";
 import { useEmbed } from "../shared/EmbedContext";
 import { EmoteBubble, OnlineBar, OnlineOverlay } from "../shared/Online";
+import { SeatPlates } from "../shared/SeatPlates";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
@@ -508,6 +509,10 @@ export function Reversi({ locale }: { locale: Locale }) {
         ? v.yourTurn
         : v.hopTurn;
 
+  /** Online plates: seat 0 plays black (side 1), seat 1 white; each shows its disc and how many it has. */
+  const plateDisc = (seat: number) => <DiscIcon side={seat === 0 ? 1 : 2} />;
+  const plateCount = (seat: number) => <b>{n[seat === 0 ? 1 : 2]}</b>;
+
   return (
     <GameShell
       locale={locale}
@@ -522,6 +527,11 @@ export function Reversi({ locale }: { locale: Locale }) {
         reset(m as AnyVsMode);
       }}
       stats={
+        online ? (
+          <span className="sr-only" aria-live="polite">
+            {shownOver ? "" : turnName}
+          </span>
+        ) : (
         <>
           <span className="sr-only" aria-live="polite">
             {shownOver ? "" : turnName}
@@ -550,6 +560,7 @@ export function Reversi({ locale }: { locale: Locale }) {
             </Stat>
           </span>
         </>
+        )
       }
       mood={mood}
       quip={quip}
@@ -563,7 +574,7 @@ export function Reversi({ locale }: { locale: Locale }) {
       overlay={online && !end ? <OnlineOverlay table={table} locale={locale} game="reversi" /> : undefined}
       below={
         online ? (
-          <OnlineBar table={table} locale={locale} colors={[BLACK, WHITE]} />
+          <OnlineBar table={table} locale={locale} colors={[BLACK, WHITE]} plates />
         ) : (
         <div className={sh.controls}>
                     <button data-newgame type="button" className={sh.btn} onClick={() => reset(mode)}>
@@ -574,7 +585,8 @@ export function Reversi({ locale }: { locale: Locale }) {
       }
     >
       <DiscDefs />
-      <div className={s.wrap}>
+      {online && <SeatPlates className={s.plates} table={table} locale={locale} colors={[BLACK, WHITE]} who="them" piece={plateDisc} stat={plateCount} />}
+      <div className={`${s.wrap} ${online ? s.withPlates : ""}`}>
         <div
           ref={boardRef}
           className={s.board}
@@ -619,6 +631,7 @@ export function Reversi({ locale }: { locale: Locale }) {
           })}
         </div>
       </div>
+      {online && <SeatPlates className={s.plates} table={table} locale={locale} colors={[BLACK, WHITE]} who="me" piece={plateDisc} stat={plateCount} />}
       {online && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
       <Particles ref={particles} />
     </GameShell>

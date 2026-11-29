@@ -21,6 +21,7 @@ import sh from "../shared/shell.module.css";
 import { finishVs, readTally, type AnyVsMode, type Tally, type VsMode } from "../shared/vs";
 import { useEmbed } from "../shared/EmbedContext";
 import { EmoteBubble, OnlineBar, OnlineOverlay } from "../shared/Online";
+import { SeatPlates } from "../shared/SeatPlates";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
@@ -919,6 +920,12 @@ export function Ludo({ locale }: { locale: Locale }) {
       d.small = true;
     });
   }
+  /** Online plates: how many of each player's tokens are home. */
+  const tokensHome = (seat: number) => (
+    <b>
+      {(online ? (oTokens ?? og?.tokens ?? []) : game.tokens)[seat]?.filter((p) => p >= HOME).length ?? 0}/4
+    </b>
+  );
   const movableFrom = new Set((online ? (oCanPick ? oMoves : []) : moves).map((m) => m.from));
   const hintTarget = hint
     ? tokenXY(game.players[game.cur].seat, hint.move.token, hint.move.to)
@@ -962,6 +969,7 @@ export function Ludo({ locale }: { locale: Locale }) {
         toSetup(m as AnyVsMode);
       }}
       stats={
+        online ? null : (
         <>
           <span className={sh.turn}>
             <span
@@ -986,6 +994,7 @@ export function Ludo({ locale }: { locale: Locale }) {
             </Stat>
           )}
         </>
+        )
       }
       mood={mood}
       quip={quip}
@@ -996,7 +1005,7 @@ export function Ludo({ locale }: { locale: Locale }) {
       help={t.help}
       lesson={online ? null : (hint?.text ?? null)}
       teach={!online ? { onClick: toggleTeach, on: teachOn } : null}
-      below={online ? <OnlineBar table={table} locale={locale} colors={COLORS} /> : undefined}
+      below={online ? <OnlineBar table={table} locale={locale} colors={COLORS} plates /> : undefined}
       overlay={
         online ? (
           end ? null : (
@@ -1005,7 +1014,8 @@ export function Ludo({ locale }: { locale: Locale }) {
         ) : null
       }
     >
-      <div className={s.wrap}>
+      {online && og && <SeatPlates className={s.plates} table={table} locale={locale} colors={COLORS} who="them" stat={tokensHome} />}
+      <div className={`${s.wrap} ${online ? s.withPlates : ""}`}>
         <div ref={boardRef} className={s.board}>
           <Board players={bPlayers} />
           {/* the sponsor's logo in the home square, under the tokens */}
@@ -1109,6 +1119,7 @@ export function Ludo({ locale }: { locale: Locale }) {
           )}
         </div>
       </div>
+      {online && og && <SeatPlates className={s.plates} table={table} locale={locale} colors={COLORS} who="me" stat={tokensHome} />}
       {online && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
       <Particles ref={particles} />
     </GameShell>

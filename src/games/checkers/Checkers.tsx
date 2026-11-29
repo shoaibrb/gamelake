@@ -20,6 +20,7 @@ import { haptic, sfx, unlock } from "../shared/sfx";
 import { finishVs, readTally, type AnyVsMode, type Tally } from "../shared/vs";
 import { useEmbed } from "../shared/EmbedContext";
 import { EmoteBubble, OnlineBar, OnlineOverlay } from "../shared/Online";
+import { SeatPlates } from "../shared/SeatPlates";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
@@ -673,6 +674,11 @@ export function Checkers({ locale }: { locale: Locale }) {
   const seat0Teal = !rv || (rv.you === 0) === (mySide === 1);
   const seatColors = seat0Teal ? ["#22B3A5", "#F1E6CC"] : ["#F1E6CC", "#22B3A5"];
   const lastSquares = last ? [last.from, ...last.path] : [];
+  /** Online plates: how many pieces each side has left. */
+  const piecesLeft = (seat: number) => {
+    const side = seat === rv?.you ? mySide : -mySide;
+    return <b>{view.b.filter((p) => sideOf(p) === side).length}</b>;
+  };
 
   return (
     <GameShell
@@ -687,6 +693,7 @@ export function Checkers({ locale }: { locale: Locale }) {
         reset(m as AnyVsMode);
       }}
       stats={
+        online ? null : (
         <>
           <span className={sh.turn}>
             <span
@@ -700,6 +707,7 @@ export function Checkers({ locale }: { locale: Locale }) {
             </span>
           </Stat>
         </>
+        )
       }
       mood={mood}
       quip={quip}
@@ -713,7 +721,7 @@ export function Checkers({ locale }: { locale: Locale }) {
       overlay={online && !end ? <OnlineOverlay table={table} locale={locale} game="checkers" /> : undefined}
       below={
         online ? (
-          <OnlineBar table={table} locale={locale} colors={seatColors} />
+          <OnlineBar table={table} locale={locale} colors={seatColors} plates />
         ) : (
         <div className={sh.controls}>
           <button aria-label={v.undo} data-tip={v.undo}
@@ -733,9 +741,10 @@ export function Checkers({ locale }: { locale: Locale }) {
         )
       }
     >
+      {online && <SeatPlates className={s.plates} table={table} locale={locale} colors={seatColors} who="them" stat={piecesLeft} />}
       <div
         ref={boardRef}
-        className={s.board}
+        className={`${s.board} ${online ? s.withPlates : ""}`}
         role="grid"
         aria-label={x.board}
         onPointerDown={onDown}
@@ -820,6 +829,7 @@ export function Checkers({ locale }: { locale: Locale }) {
           ))}
         </div>
       </div>
+      {online && <SeatPlates className={s.plates} table={table} locale={locale} colors={seatColors} who="me" stat={piecesLeft} />}
       {online && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
       <Particles ref={particles} />
     </GameShell>

@@ -692,3 +692,51 @@
     min-height: 0;
   }
 }
+
+/* an online table's score, reactions, chat and table menu (OnlineBar `plates`), before the sound button */
+.online {
+  display: contents;
+}
+/* the table chat beside the table on a computer (TableChat `slot`); empty, it takes no room */
+.rail {
+  display: flex;
+  align-items: stretch;
+}
+.rail > .felt {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.chatSlot {
+  position: relative;
+  flex: none;
+  display: flex;
+  width: 320px;
+  margin-left: 10px;
+  min-height: 0;
+}
+.chatSlot:empty {
+  display: none;
+}
+.rail[data-flat] > .chatSlot {
+  margin-left: 0;
+}
+/* a phone at an online table: the bar's buttons (score, reactions, chat, table, sound, full screen) take a row of their
+   own under the game's name, so the name never gets squeezed */
+@media (max-width: 640px) {
+  .bar:has(.online > *) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "brand"
+      "tools"
+      "stats"
+      "acts";
+  }
+  .bar:has(.online > *) .tools {
+    justify-content: flex-end;
+    gap: 6px;
+  }
+  .bar:has(.online > *) .stats:empty,
+  .bar:has(.online > *) .acts:empty {
+    display: none;
+  }
+}

@@ -19,6 +19,7 @@ import { haptic, sfx, tone, unlock } from "../shared/sfx";
 import { finishVs, readTally, type AnyVsMode, type Tally } from "../shared/vs";
 import { useEmbed } from "../shared/EmbedContext";
 import { EmoteBubble, OnlineBar, OnlineOverlay } from "../shared/Online";
+import { SeatPlates } from "../shared/SeatPlates";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
@@ -815,6 +816,10 @@ export function Mancala({ locale }: { locale: Locale }) {
   const cells = Array.from({ length: 14 }, (_, i) => i);
   const handSlot = frame?.hand ? slot(frame.hand.at, me) : null;
 
+  /** Online plates: seat n plays side n; the stones are shared, so each plate shows its store instead of a piece. */
+  const noPiece = () => null;
+  const storeCount = (seat: number) => <b>{shown[storeOf(seat as Side)]}</b>;
+
   return (
     <GameShell
       locale={locale}
@@ -829,6 +834,11 @@ export function Mancala({ locale }: { locale: Locale }) {
         reset(m as Mode);
       }}
       stats={
+        online ? (
+          <span className="sr-only" aria-live="polite">
+            {shownOver ? "" : turnName}
+          </span>
+        ) : (
         <>
           <span className="sr-only" aria-live="polite">
             {shownOver ? "" : turnName}
@@ -853,6 +863,7 @@ export function Mancala({ locale }: { locale: Locale }) {
             </span>
           )}
         </>
+        )
       }
       mood={mood}
       quip={quip}
@@ -874,6 +885,7 @@ export function Mancala({ locale }: { locale: Locale }) {
             table={table}
             locale={locale}
             colors={["#F0B44A", "#3FA9A1"]}
+            plates
           />
         ) : (
           <div className={sh.controls}>
@@ -888,7 +900,8 @@ export function Mancala({ locale }: { locale: Locale }) {
         )
       }
     >
-      <div className={`${s.wrap}`}>
+      <div className={`${s.wrap} ${online ? s.withPlates : ""}`}>
+        {online && <SeatPlates className={s.plates} table={table} locale={locale} colors={["#F0B44A", "#3FA9A1"]} who="them" piece={noPiece} stat={storeCount} />}
         <div
           ref={boardRef}
           className={s.board}
@@ -985,6 +998,7 @@ export function Mancala({ locale }: { locale: Locale }) {
             {mode === "daily" ? t.daily.title : `${t.p2} ↑ · ${t.p1} ↓`}
           </p>
         )}
+        {online && <SeatPlates className={s.plates} table={table} locale={locale} colors={["#F0B44A", "#3FA9A1"]} who="me" piece={noPiece} stat={storeCount} />}
       </div>
       {online && (
         <EmoteBubble

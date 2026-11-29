@@ -855,3 +855,37 @@
     --bw: min(calc(var(--room-h, 700px) - 40px), calc(var(--room-w, 900px) - 320px));
   }
 }
+/* online: the players' plates (SeatPlates) in the bars' places above and below the board */
+.plateRow {
+  --plates-w: 100%;
+  min-width: 0;
+}
+.plateKing {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+}
+.plateKing .piece {
+  width: 24px;
+  height: 24px;
+}
+.plateRow .taken {
+  max-width: 120px;
+  overflow: hidden;
+}
+/* online on a computer: the plates sit right above and below the board (the move list keeps the side column) */
+@media (min-width: 900px) {
+  .layout:has(.plateRow) {
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-areas: "eval top moves" "eval board moves" "eval bot moves";
+  }
+}
+/* the room's table measures the board's room, so the chat beside it (online) never pushes the board out of the frame */
+:global([data-room-table]):has(.layout) {
+  container-type: inline-size;
+}
+@media (min-width: 900px) {
+  .layout {
+    --bw: min(600px, max(320px, calc(100dvh - 390px)), calc(100cqw - 290px));
+  }
+}

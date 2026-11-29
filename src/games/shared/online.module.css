@@ -876,3 +876,100 @@
   display: flex;
   justify-content: flex-end;
 }
+
+/* ---------- an online table in a frame's bar (OnlineBar `plates`) ---------- */
+.barTool {
+  position: relative;
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--splash) 35%, transparent);
+  border-radius: 12px;
+  background: var(--glass, rgba(0, 0, 0, 0.2));
+  color: var(--ink);
+  cursor: pointer;
+}
+.barTool[data-on] {
+  background: var(--splash);
+  color: var(--on-splash, #0f1826);
+}
+.barTool:focus-visible {
+  outline: 3px solid var(--splash);
+  outline-offset: 2px;
+}
+.barScore {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--glass, rgba(0, 0, 0, 0.2));
+  color: var(--ink);
+  font: 800 17px var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.barScore i {
+  font-style: normal;
+  color: var(--ink-muted);
+}
+.emoteDown {
+  top: calc(100% + 8px);
+  bottom: auto;
+  left: auto;
+  right: 0;
+}
+.tableMenu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  min-width: 200px;
+  padding: 6px;
+  border-radius: 14px;
+  border: 1px solid var(--line, #26364d);
+  background: var(--surface-raised);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+.tableMenu button {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--ink);
+  font: 700 14px var(--font-sans);
+  text-align: left;
+  cursor: pointer;
+}
+.tableMenu button:hover,
+.tableMenu button:focus-visible {
+  background: color-mix(in srgb, var(--ink) 10%, transparent);
+}
+.menuLabel {
+  padding: 8px 12px 2px;
+  color: var(--ink-muted);
+  font: 700 11px var(--font-sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.tableMenu .menuLeave {
+  margin-top: 4px;
+  border-top: 1px solid var(--line, #26364d);
+  border-radius: 0 0 10px 10px;
+}
+.plateStrip {
+  margin-top: 8px;
+}
+/* phones: the score leaves the bar's tight row (the plates still show who is ahead) */
+@media (max-width: 640px) {
+  .barScore {
+    display: none;
+  }
+}

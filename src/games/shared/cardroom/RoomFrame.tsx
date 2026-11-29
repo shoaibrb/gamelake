@@ -34,6 +34,7 @@ import { lazyTrack } from "../lazyTrack";
 import r from "./room.module.css";
 import { TurnExit } from "../TurnExit";
 import { useTurnHeld } from "../turnHold";
+import { RoomSlotsContext } from "../roomSlots";
 
 export { r as roomCss };
 
@@ -288,7 +289,13 @@ export function RoomFrame({
     return () => ro.disconnect();
   }, []);
 
+  // the online table's score, chat and menu in the bar, and its chat panel beside the table (OnlineBar `plates`)
+  const [toolsEl, setToolsEl] = useState<HTMLElement | null>(null);
+  const [chatEl, setChatEl] = useState<HTMLElement | null>(null);
+  const slots = useMemo(() => ({ tools: toolsEl, chat: chatEl }), [toolsEl, chatEl]);
+
   return (
+    <RoomSlotsContext.Provider value={slots}>
     <div {...ctl.rootProps} className={r.room} data-room={room.id}>
       <header className={r.bar} data-gl-bar>
         <div className={r.brand}>
@@ -307,6 +314,7 @@ export function RoomFrame({
         {!showStart && stats ? <div className={r.stats}>{stats}</div> : null}
         {!showStart && room.barBelow && below ? <div className={r.acts}>{below}</div> : null}
         <div className={r.tools}>
+          {!showStart && <span ref={setToolsEl} className={r.online} data-room-online="" />}
           <AudioMenu locale={locale} className={r.tool} track={t.tracks[room.id]} noMusic={roomQuiet(data)} />
           <DndEye locale={locale} className={r.tool} />
           <button type="button" className={`${r.tool} ${r.fullBtn}`} onClick={() => toggleFull(ctl.full, touch, room.landscape ? "landscape" : "portrait")} aria-label={ctl.full ? c.exitFull : c.full} title={ctl.full ? c.exitFull : c.full}>
@@ -454,6 +462,7 @@ export function RoomFrame({
             </div>
           )}
         </div>
+        <aside ref={setChatEl} className={r.chatSlot} data-room-chat="" />
       </div>
 
       {!room.barBelow && below ? <div className={r.dock}>{below}</div> : null}
@@ -481,5 +490,6 @@ export function RoomFrame({
           document.body,
         )}
     </div>
+    </RoomSlotsContext.Provider>
   );
 }

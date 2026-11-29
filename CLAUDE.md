@@ -771,6 +771,26 @@ Shoaib: the chip row ran off both edges), 9 region maps (`scripts/mapquiz/build.
 from Natural Earth admin-1, names checked in `scripts/mapquiz/pack-names.json`; each pack is a variant page `mapquiz-<pack>`, and the
 page language's own pack comes right after World in the chips). Both games share `src/games/shared/useTypingView.ts` for typing on phones.
 
+## Online tables in the game's own frame: plates, bar tools, chat beside the table (29 Nov 2026)
+Shoaib approved the mockups "Board games batch 1: players and chat inside the frame" (https://claude.ai/artifact/9SJfwddsi6YvSADYmjGa3t),
+Scribble Scuffle's C2 applied to board games. Done for Chess, Checkers, Backgammon, 4 in a Row, Reversi, Tic-Tac-Toe, Dots and Boxes,
+Mancala, Gomoku and Ludo; the other online games (card games, arcade …) still use the old strip, in batches of 10.
+- `SeatPlates` (`src/games/shared/SeatPlates.tsx`, `seatPlates.module.css`): `who="them"` above the board, `who="me"` below; avatar in
+  its frame, name, flag, Lv (or "Your turn" / thinking dots), the game's `piece(seat)` (null = none, default a dot in `colors`),
+  `stat(seat)` (pips, pieces, store, boxes, tokens home, captures), `clock(seat)` (Chess's own clock; else the turn clock on the active
+  plate). The active plate glows in `--splash`. A chat line from someone pops up under their plate while the chat is shut
+  (`chatOpen.now` in `roomSlots.ts`). Colours from the frame's look (--card-a/b, --ink, --ink-muted, --splash).
+- `OnlineBar plates`: no seat chips; the match score, reactions (`EmotePicker down`), chat (`TableChat bar slot`) and the ⋯ table menu
+  (`TableMenu`: start next game, make host, Leave) are portalled into the frame's bar through `RoomSlotsContext` (RoomFrame provides
+  `tools` = `[data-room-online]` before the sound button, and `chat` = `[data-room-chat]`, an aside beside the felt; Gomoku provides its
+  own bar slot and no chat slot, so its chat drops down from the bar). Only notices and between-games settings stay under the game.
+- The chat panel opens beside the table on a computer (`.slotted`, absolute in the slot so it never makes the table taller); on a phone
+  it is a sheet portalled to <body> (the shell's scaled box traps fixed layers) in the frame's colours read off the bar button.
+- Phones: a room bar at an online table puts its buttons on a row under the name (room.module.css `.bar:has(.online > *)`).
+- Each game hides its own vs-Hops stats online (`stats={online ? null : …}`) and shrinks its board to leave the plates room
+  (`.withPlates` / `.plates` rules in its CSS, page and full screen). Test: `/home/claude/t/b1/cap2.py <slugs>` (wrangler dev 8788 +
+  pages dev 8790; host desktop opens the chat, friend phone opens the sheet).
+
 ## Online tables
 Online play (57 games in `TABLE_GAMES`, Nov 14 2026: turn games, races, score races, real-time Ping Pong, Table Tennis 3D, Air Hockey, Drift Racing and the Mini Golf party) runs on the `gamelake-tables` Worker in
 `tables/` (Durable Objects, bound to Pages as TABLE and LOBBY; site side in `functions/rt/`). The same Worker's cron

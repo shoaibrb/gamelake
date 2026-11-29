@@ -352,3 +352,14 @@
 :global(html.gl-full) [data-room-table] .stone {
   --sz: max(11px, calc(var(--mw) * 0.035));
 }
+/* online: the players' plates above and below the board */
+.withPlates {
+  gap: 12px;
+  min-height: 0;
+}
+.plates {
+  --plates-w: 760px;
+}
+:global(html.gl-full) [data-room-table] .withPlates {
+  --mw: min(calc(var(--room-w, 860px) - 32px), calc((var(--room-h, 600px) - 280px) * 2.5));
+}

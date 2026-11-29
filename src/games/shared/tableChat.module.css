@@ -374,3 +374,39 @@
   font-size: 11px;
   line-height: 1.4;
 }
+
+/* in a frame's bar (OnlineBar `plates`): the frame's own round button, the unread count on its corner */
+.barBtn {
+  position: relative;
+}
+.barBtn[data-on] {
+  background: var(--splash);
+  color: var(--on-splash, #0f1826);
+}
+.corner {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  font-size: 11px;
+  line-height: 18px;
+  box-sizing: border-box;
+}
+/* beside the table in a frame (RoomFrame's slot): fills it, never makes the table taller */
+.slotted {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  border-radius: 14px;
+  box-shadow: none;
+}
+/* opened from a frame's bar with no slot beside the table (Gomoku): it drops down from the bar */
+@media (min-width: 641px) {
+  .drop {
+    top: calc(100% + 8px);
+    bottom: auto;
+  }
+}

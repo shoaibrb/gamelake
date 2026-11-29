@@ -12,6 +12,7 @@ import { haptic, sfx, unlock } from "../shared/sfx";
 import { finishVs, readTally, type AnyVsMode, type Tally } from "../shared/vs";
 import { useEmbed } from "../shared/EmbedContext";
 import { EmoteBubble, OnlineBar, OnlineOverlay } from "../shared/Online";
+import { SeatPlates } from "../shared/SeatPlates";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
@@ -19,6 +20,9 @@ import sh from "../shared/shell.module.css";
 import { at, botMove, COLS, dropRow, empty, full, ROWS, teach, winLine, type Disc, type Grid, type Lesson } from "./engine";
 import { c4Strings } from "./strings";
 import s from "./connect4.module.css";
+
+/** Seat colours online: the first player drops red, the second yellow. */
+const C4_SEATS = ["#E2392B", "#F4B526"];
 
 function pick<T>(l: T[]) {
   return l[Math.floor(Math.random() * l.length)];
@@ -309,6 +313,7 @@ export function Connect4({ locale }: { locale: Locale }) {
         reset(m as AnyVsMode, 1);
       }}
       stats={
+        online ? null : (
         <>
           <span className={sh.turn}>
             <span className={`${sh.turnDot} ${dotDisc === 1 ? s.lime : s.orange}`} />
@@ -320,6 +325,7 @@ export function Connect4({ locale }: { locale: Locale }) {
             </span>
           </Stat>
         </>
+        )
       }
       mood={mood}
       quip={quip}
@@ -333,11 +339,12 @@ export function Connect4({ locale }: { locale: Locale }) {
       overlay={online && !end ? <OnlineOverlay table={table} locale={locale} game="connect4" /> : undefined}
       below={
         online ? (
-          <OnlineBar table={table} locale={locale} colors={["#E2392B", "#F4B526"]} />
+          <OnlineBar table={table} locale={locale} colors={C4_SEATS} plates />
         ) : undefined
       }
     >
-      <div className={s.stage}>
+      <div className={`${s.stage} ${online ? s.withPlates : ""}`}>
+        {online && <SeatPlates table={table} locale={locale} colors={C4_SEATS} who="them" />}
         <div className={s.wrap}>
           <div className={s.preview} aria-hidden="true">
             {Array.from({ length: COLS }, (_, col) => (
@@ -380,6 +387,7 @@ export function Connect4({ locale }: { locale: Locale }) {
             <span className={s.face} aria-hidden="true" />
           </div>
         </div>
+        {online && <SeatPlates table={table} locale={locale} colors={C4_SEATS} who="me" />}
       </div>
       {online && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
       <Particles ref={particles} />

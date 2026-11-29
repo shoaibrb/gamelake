@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
+import { useRoomSlots } from "./roomSlots";
 import type { Locale } from "@/lib/i18n";
 import ms from "../minesweeper/minesweeper.module.css";
 import { fmtTime, onlineStrings, onlineWords, optionLabel, optionText, type OnlineStrings } from "./onlineStrings";
@@ -777,6 +779,7 @@ export function OnlineBar({
   showTurn = true,
   coop = false,
   ownChat = false,
+  plates = false,
 }: {
   table: TableApi;
   locale: Locale;
@@ -785,9 +788,13 @@ export function OnlineBar({
   showTurn?: boolean;
   /** Co-op games (the pair wins or loses together): no score between the two seats. */
   coop?: boolean;
+  /** The game draws the players as plates on the board's edges (SeatPlates): no seat chips here, and the score,
+   *  reactions, chat and table menu go in the frame's bar (RoomSlots), the chat panel beside the table. */
+  plates?: boolean;
   /** The game shows the table chat in its own sheet (Escape Room): no second Chat button here. */
   ownChat?: boolean;
 }) {
+  const slots = useRoomSlots();
   const t = onlineStrings[locale];
   const achNames = retentionStrings[locale].ach.items;
   const v = table.view;
@@ -872,6 +879,49 @@ export function OnlineBar({
     );
   };
 
+  if (plates) {
+    const notes: ReactNode[] = [];
+    if (!table.connected) notes.push(t.reconnecting);
+    else if (away && v.status === "playing") notes.push(t.away(away.name));
+    if (v.status === "playing" && v.size === 2 && v.seats[v.you]?.missed === 1) notes.push(t.missedOnce);
+    if (hostNote) notes.push(hostNote);
+    const tools = (
+      <>
+        {two && !coop && (
+          <span className={o.barScore} aria-label={t.tableScore}>
+            <b>{v.score[v.you]}</b>
+            <i aria-hidden="true">–</i>
+            <b>{v.score[order[1]]}</b>
+          </span>
+        )}
+        <EmotePicker table={table} locale={locale} className={o.barTool} down />
+        {v.chat && !ownChat && <TableChat table={table} locale={locale} colors={colors} slot={slots?.chat} bar={o.barTool} />}
+        <TableMenu table={table} locale={locale} className={o.barTool} people={hostMatters && isHost ? people : []} startNext={isHost && v.status === "over" && v.size > 2} />
+      </>
+    );
+    const strip = (
+      <>
+        {notes.map((n, i) => (
+          <p key={i} className={o.notice} role="status">
+            {n}
+          </p>
+        ))}
+        {hasOptions && v.status === "over" && v.invite && (
+          <div className={o.settings}>
+            <span className={o.optName} data-ol="optname">{t.settings}</span>
+            <OptionPills game={v.game} t={t} value={opts} onPick={isHost ? (k, val) => table.setOptions({ [k]: val }) : null} />
+          </div>
+        )}
+      </>
+    );
+    return (
+      <>
+        {slots?.tools ? createPortal(tools, slots.tools) : <div className={o.actions}>{tools}</div>}
+        {(notes.length > 0 || (hasOptions && v.status === "over" && v.invite)) && <div className={`${o.bar} ${o.plateStrip}`}>{strip}</div>}
+      </>
+    );
+  }
+
   return (
     <div className={o.bar}>
       {two ? (
@@ -943,8 +993,57 @@ export function OnlineBar({
   );
 }
 
+/** The table's menu (⋯ in a frame's bar): hand the host role on, start the next game, leave. */
+function TableMenu({ table, locale, className, people, startNext }: { table: TableApi; locale: Locale; className: string; people: number[]; startNext: boolean }) {
+  const t = onlineStrings[locale];
+  const v = table.view;
+  const [open, setOpen] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const off = (e: PointerEvent) => {
+      if (!box.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const key = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("pointerdown", off);
+    document.addEventListener("keydown", key);
+    return () => {
+      document.removeEventListener("pointerdown", off);
+      document.removeEventListener("keydown", key);
+    };
+  }, [open]);
+  if (!v) return null;
+  return (
+    <div className={o.emoteBox} ref={box}>
+      <button type="button" className={className} aria-label={t.tableScore} title={t.tableScore} aria-expanded={open} data-on={open ? "" : undefined} onClick={() => setOpen((x) => !x)}>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
+          <path d="M5 12h.01M12 12h.01M19 12h.01" />
+        </svg>
+      </button>
+      {open && (
+        <div className={o.tableMenu} role="menu">
+          {startNext && (
+            <button type="button" role="menuitem" onClick={() => (setOpen(false), table.start())}>
+              {t.startNext}
+            </button>
+          )}
+          {people.length > 0 && <span className={o.menuLabel}>{t.makeHost}</span>}
+          {people.map((i) => (
+            <button key={i} type="button" role="menuitem" aria-label={t.makeHostOf(v.seats[i]?.name ?? "")} onClick={() => (setOpen(false), table.makeHost(i))}>
+              {v.seats[i]?.name}
+            </button>
+          ))}
+          <button type="button" role="menuitem" className={o.menuLeave} onClick={table.leave}>
+            {t.leave}
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
 /** The quick emotes: one smiley button that opens them as a small grid over the game (like chess.com). */
-export function EmotePicker({ table, locale }: { table: TableApi; locale: Locale }) {
+export function EmotePicker({ table, locale, className, down }: { table: TableApi; locale: Locale; className?: string; down?: boolean }) {
   const t = onlineStrings[locale];
   const v = table.view;
   const [open, setOpen] = useState(false);
@@ -966,7 +1065,7 @@ export function EmotePicker({ table, locale }: { table: TableApi; locale: Locale
   const level = v.seats[v.you]?.level ?? 1;
   return (
     <div className={o.emoteBox} ref={box}>
-      <button type="button" className={o.roundBtn} aria-label={t.quickChat} title={t.quickChat} aria-expanded={open} onClick={() => setOpen((x) => !x)}>
+      <button type="button" className={className ?? o.roundBtn} aria-label={t.quickChat} title={t.quickChat} aria-expanded={open} data-on={open && className ? "" : undefined} onClick={() => setOpen((x) => !x)}>
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="9" />
           <path d="M8.5 14.5a4.5 4.5 0 0 0 7 0" />
@@ -974,7 +1073,7 @@ export function EmotePicker({ table, locale }: { table: TableApi; locale: Locale
         </svg>
       </button>
       {open && (
-        <div className={o.emoteGrid} role="group" aria-label={t.quickChat}>
+        <div className={`${o.emoteGrid} ${down ? o.emoteDown : ""}`} role="group" aria-label={t.quickChat}>
           {t.emotes.map((e, i) => {
             // the last few unlock with levels (Me → Rewards); the table checks the level too
             const need = EMOTE_LEVELS[i] ?? 0;

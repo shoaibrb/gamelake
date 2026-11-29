@@ -13,6 +13,7 @@ import { hiss } from "../shared/synth";
 import { finishVs, readTally, type AnyVsMode, type Tally } from "../shared/vs";
 import { useEmbed } from "../shared/EmbedContext";
 import { EmoteBubble, OnlineBar, OnlineOverlay } from "../shared/Online";
+import { SeatPlates } from "../shared/SeatPlates";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
@@ -286,6 +287,7 @@ export function TicTacToe({ locale }: { locale: Locale }) {
         reset(m as AnyVsMode, "X");
       }}
       stats={
+        online ? null : (
         <>
           <span className={sh.turn}>
             {shownTurn === "X" ? <XMark size={18} /> : <Ring size={18} />}
@@ -300,6 +302,7 @@ export function TicTacToe({ locale }: { locale: Locale }) {
             </span>
           </Stat>
         </>
+        )
       }
       mood={mood}
       quip={quip}
@@ -313,11 +316,12 @@ export function TicTacToe({ locale }: { locale: Locale }) {
       overlay={online && !end ? <OnlineOverlay table={table} locale={locale} game="tictactoe" /> : undefined}
       below={
         online ? (
-          <OnlineBar table={table} locale={locale} colors={["#ffffff", "#f6d36b"]} />
+          <OnlineBar table={table} locale={locale} colors={TTT_SEATS} plates />
         ) : undefined
       }
     >
-      <div className={s.board}>
+      {online && <SeatPlates className={s.plates} table={table} locale={locale} colors={TTT_SEATS} who="them" piece={plateMark} />}
+      <div className={`${s.board} ${online ? s.withPlates : ""}`}>
         <div className={s.cells} role="grid" aria-label={gameName("tictactoe", locale)}>
         <div className={s.grid} aria-hidden="true">
           {[1, 2].map((k) => (
@@ -346,11 +350,16 @@ export function TicTacToe({ locale }: { locale: Locale }) {
         ))}
         </div>
       </div>
+      {online && <SeatPlates className={s.plates} table={table} locale={locale} colors={TTT_SEATS} who="me" piece={plateMark} />}
       {online && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
       <Particles ref={particles} />
     </GameShell>
   );
 }
+
+/** Online seat colours: seat 0 chalks X in white, seat 1 O in yellow. */
+const TTT_SEATS = ["#ffffff", "#f6d36b"];
+const plateMark = (seat: number) => (seat === 0 ? <XMark size={22} /> : <Ring size={22} />);
 
 /** A chalk X: two white strokes drawn one after the other (the chalkboard look, 21 Nov 2026). The chalk grain is a fixed
  *  picture used as a mask (tictactoe.module.css): a live SVG noise filter made phones slow to show a mark. */

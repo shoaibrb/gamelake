@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
 import { createPortal } from "react-dom";
 import { useSwipeDown } from "@/lib/useSwipeDown";
 import type { Locale } from "@/lib/i18n";
@@ -14,6 +14,7 @@ import { chatStrings, muteReason } from "./chatStrings";
 import { CHAT_MAX, metaOf, type ChatNote, type TableGame } from "./tableProtocol";
 import type { TableApi } from "./useTable";
 import c from "./tableChat.module.css";
+import { chatOpen } from "./roomSlots";
 
 const REASONS = ["rude", "sexual", "personal", "young", "spam", "other"] as const;
 /** A mute this long is a ban (lifted only by a moderator). */
@@ -70,7 +71,23 @@ function usePhone(): boolean {
  * the game's corner on a computer and a bottom sheet on a phone, so the page never grows. Talk games (`docks`) open it
  * docked beside the game on wide screens. While it's shut, a new line pops up over the button for a few seconds.
  */
-export function TableChat({ table, locale, colors, inline }: { table: TableApi; locale: Locale; colors: string[]; inline?: boolean }) {
+export function TableChat({
+  table,
+  locale,
+  colors,
+  inline,
+  slot,
+  bar,
+}: {
+  table: TableApi;
+  locale: Locale;
+  colors: string[];
+  inline?: boolean;
+  /** A frame's own place for the chat beside the table (RoomFrame): it opens there on a computer, a sheet on a phone. */
+  slot?: HTMLElement | null;
+  /** The button sits in a frame's bar: an icon with this class, the unread count on its corner, no bubble over it. */
+  bar?: string;
+}) {
   const t = chatStrings[locale];
   const v = table.view;
   // `inline`: always open inside a game's own sheet (Escape Room's full-screen stage hides the bar under the game)
@@ -80,6 +97,8 @@ export function TableChat({ table, locale, colors, inline }: { table: TableApi; 
   const [open, setOpen] = useState(false);
   const [toast, setToast] = useState<{ id: number; name: string; text: string } | null>(null);
   const panel = useRef<HTMLDivElement>(null);
+  /** The frame's colours, read off the bar button, for a sheet that lives under <body>. */
+  const sheetLook = useRef<CSSProperties>({});
   useSwipeDown(panel, () => setOpen(false), open && phone && !dock);
   const [text, setText] = useState("");
   const [hidden, setHidden] = useState<Set<number>>(() => new Set());
@@ -99,6 +118,15 @@ export function TableChat({ table, locale, colors, inline }: { table: TableApi; 
   const items = table.chat;
   /** Docked, the chat is open unless you shut it. */
   const shown = inline || (dock ? !closedDock : open);
+  /** A frame's slot beside the table, used instead of a panel over the corner on a computer. */
+  const side = !dock && !inline && slot && !phone ? slot : null;
+  useEffect(() => {
+    if (!bar) return;
+    chatOpen.now = shown;
+    return () => {
+      chatOpen.now = false;
+    };
+  }, [bar, shown]);
 
   useEffect(() => {
     const el = list.current;
@@ -252,7 +280,16 @@ export function TableChat({ table, locale, colors, inline }: { table: TableApi; 
 
   const n = note && note.n.k !== "muted" ? noteText(note.n) : null;
 
-  const toggle = () => {
+  const toggle = (e: { currentTarget: HTMLElement }) => {
+    if (bar) {
+      const cs = getComputedStyle(e.currentTarget);
+      const look: Record<string, string> = {};
+      for (const k of ["--surface-raised", "--surface", "--ink", "--ink-muted", "--splash", "--on-splash", "--line", "--font-sans"]) {
+        const val = cs.getPropertyValue(k).trim();
+        if (val) look[k] = val;
+      }
+      sheetLook.current = look as CSSProperties;
+    }
     if (dock) setClosedDock((x) => !x);
     else setOpen((x) => !x);
     setToast(null);
@@ -265,8 +302,8 @@ export function TableChat({ table, locale, colors, inline }: { table: TableApi; 
     .filter(Boolean)
     .join(", ");
   const box = (
-    <section ref={panel} className={`${c.panel} ${dock ? c.docked : ""} ${inline ? c.inline : ""}`} aria-label={t.title} role={dock || inline ? undefined : "dialog"}>
-      {phone && !dock && !inline && <span className={c.grab} aria-hidden="true" />}
+    <section ref={panel} className={`${c.panel} ${dock ? c.docked : ""} ${side ? c.slotted : ""} ${bar && !side && !dock ? c.drop : ""} ${inline ? c.inline : ""}`} aria-label={t.title} role={dock || inline ? undefined : "dialog"}>
+      {phone && !dock && !inline && !side && <span className={c.grab} aria-hidden="true" />}
       {!inline && (
       <div className={c.head}>
         <b>{t.title}</b>
@@ -429,29 +466,48 @@ export function TableChat({ table, locale, colors, inline }: { table: TableApi; 
 
   return (
     <>
-      <button type="button" className={`${c.btn} ${shown ? c.on : ""}`} aria-label={t.title} aria-expanded={shown} onClick={toggle}>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <button
+        type="button"
+        className={bar ? `${bar} ${c.barBtn}` : `${c.btn} ${shown ? c.on : ""}`}
+        aria-label={!shown && unread > 0 ? `${t.title} (${unread})` : t.title}
+        title={bar ? t.title : undefined}
+        aria-expanded={shown}
+        data-on={bar && shown ? "" : undefined}
+        onClick={toggle}
+      >
+        <svg width={bar ? 20 : 18} height={bar ? 20 : 18} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z" />
         </svg>
-        <span>{t.title}</span>
+        {!bar && <span>{t.title}</span>}
         {!shown && unread > 0 && (
-          <span className={c.badge} aria-hidden="true">
+          <span className={`${c.badge} ${bar ? c.corner : ""}`} aria-hidden="true">
             {unread}
           </span>
         )}
       </button>
-      {toast && !shown && (
+      {toast && !shown && !bar && (
         <p key={toast.id} className={c.toast} role="status">
           <b>{toast.name}</b> {hidden.has(items[items.length - 1]?.seat ?? -1) ? t.hidden : toast.text}
         </p>
       )}
       {shown && dock && createPortal(box, dock)}
-      {shown && !dock && (
+      {shown && side && createPortal(box, side)}
+      {shown && !dock && !side && !(bar && phone) && (
         <>
           {phone && <div className={c.scrim} onClick={() => setOpen(false)} aria-hidden="true" />}
           {box}
         </>
       )}
+      {/* a frame's bar sits inside the game's scaled box, which would trap a fixed sheet: on a phone it goes to <body>
+          in the frame's own colours */}
+      {shown && bar && phone && !dock &&
+        createPortal(
+          <div style={sheetLook.current}>
+            <div className={c.scrim} onClick={() => setOpen(false)} aria-hidden="true" />
+            {box}
+          </div>,
+          document.body,
+        )}
       {extra}
     </>
   );

@@ -448,3 +448,30 @@
     width: min(calc(var(--room-w, 900px) - 220px), calc(var(--room-h, 700px) - 36px));
   }
 }
+/* online: the players' plates above and below the board */
+.plates {
+  --plates-w: 720px;
+  margin: 6px auto;
+}
+.wrap.withPlates {
+  width: min(100%, 520px, max(280px, calc(100dvh - 560px)));
+}
+@media (min-width: 700px) {
+  .wrap.withPlates {
+    width: 100%;
+  }
+  .withPlates .board {
+    width: min(500px, calc(100% - 180px), max(300px, calc(100dvh - 520px)));
+  }
+}
+:global(html.gl-full) [data-room-table] .wrap.withPlates {
+  width: min(calc(var(--room-w, 600px) - 16px), calc(var(--room-h, 700px) - 290px));
+}
+@media (min-width: 700px) {
+  :global(html.gl-full) [data-room-table] .wrap.withPlates {
+    width: 100%;
+  }
+  :global(html.gl-full) [data-room-table] .withPlates .board {
+    width: min(calc(var(--room-w, 900px) - 220px), calc(var(--room-h, 700px) - 170px));
+  }
+}

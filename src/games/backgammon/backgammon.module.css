@@ -427,3 +427,14 @@
 :global(html.gl-full) [data-room-table] .wrap {
   width: min(calc(var(--room-w, 860px) - 24px), calc((var(--room-h, 700px) - 40px) * 1.328));
 }
+/* online: the players' plates above and below the board */
+.plates {
+  --plates-w: 720px;
+  margin: 6px auto;
+}
+.wrap.withPlates {
+  width: min(100%, 820px, max(360px, calc((100dvh - 470px) * 1.328)));
+}
+:global(html.gl-full) [data-room-table] .wrap.withPlates {
+  width: min(calc(var(--room-w, 860px) - 24px), calc((var(--room-h, 700px) - 170px) * 1.328));
+}

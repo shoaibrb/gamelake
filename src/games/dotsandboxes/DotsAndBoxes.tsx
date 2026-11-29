@@ -21,6 +21,7 @@ import sh from "../shared/shell.module.css";
 import { finishVs, readTally, type AnyVsMode, type Tally, type VsMode } from "../shared/vs";
 import { useEmbed } from "../shared/EmbedContext";
 import { EmoteBubble, OnlineBar, OnlineOverlay } from "../shared/Online";
+import { SeatPlates } from "../shared/SeatPlates";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
@@ -898,6 +899,14 @@ export function DotsAndBoxes({ locale }: { locale: Locale }) {
             : t.turnOf(nameFor(curPi));
 
   const showBoard = !online || !!og;
+  /** Online plates: each player's pen stroke between two dots. */
+  const plateLine = (seat: number) => (
+    <svg width="28" height="14" viewBox="0 0 28 14" aria-hidden="true">
+      <circle cx="3" cy="7" r="2.5" fill="currentColor" />
+      <circle cx="25" cy="7" r="2.5" fill="currentColor" />
+      <path d="M6 7h16" stroke={COLORS[seat % 4]} strokeWidth="3.5" strokeLinecap="round" />
+    </svg>
+  );
   const trailLines = trail ? trail.lines.filter((l) => bLines[l] >= 0) : [];
 
   return (
@@ -931,6 +940,7 @@ export function DotsAndBoxes({ locale }: { locale: Locale }) {
         toSetup(m as AnyVsMode);
       }}
       stats={
+        online ? null : (
         <>
           <span className={sh.turn}>
             <span className={sh.turnDot} style={{ background: curPi >= 0 ? COLORS[charOf(curPi) % 4] : "var(--surface-raised)" }} />
@@ -944,6 +954,7 @@ export function DotsAndBoxes({ locale }: { locale: Locale }) {
             </Stat>
           )}
         </>
+        )
       }
       mood={mood}
       quip={quip}
@@ -956,7 +967,7 @@ export function DotsAndBoxes({ locale }: { locale: Locale }) {
       teach={!online ? { onClick: useTeach, disabled: !myTurn, busy: teachBusy } : null}
       below={
         online ? (
-          <OnlineBar table={table} locale={locale} colors={COLORS} />
+          <OnlineBar table={table} locale={locale} colors={COLORS} plates />
         ) : (
           <div className={sh.controls}>
             <button data-newgame type="button" className={sh.btn} onClick={() => toSetup(mode)}>
@@ -977,7 +988,8 @@ export function DotsAndBoxes({ locale }: { locale: Locale }) {
       }
     >
       <div className={s.wrap}>
-        {showBoard && (
+        {online && showBoard && <SeatPlates className={s.plates} table={table} locale={locale} colors={COLORS} who="them" piece={plateLine} stat={(i) => <b>{boardScores[i]}</b>} />}
+        {showBoard && !online && (
           <div className={`${s.bars} ${nPlayers > 2 ? s.barsMany : ""}`}>
             {Array.from({ length: nPlayers }, (_, i) => (
               <div
@@ -1026,6 +1038,7 @@ export function DotsAndBoxes({ locale }: { locale: Locale }) {
             />
           )}
         </div>
+        {online && showBoard && <SeatPlates className={s.plates} table={table} locale={locale} colors={COLORS} who="me" piece={plateLine} stat={(i) => <b>{boardScores[i]}</b>} />}
       </div>
       {online && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
       <Particles ref={particles} />

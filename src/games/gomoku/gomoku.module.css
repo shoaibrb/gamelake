@@ -1106,3 +1106,65 @@
     animation: none;
   }
 }
+
+/* ---- online (Shoaib approved the "Board games batch 1" mockups, 29 Nov 2026): plates above and below the board,
+   the table's score, reactions, chat and menu in the bar ---- */
+.olTools {
+  display: contents;
+  --splash: #c2352b;
+  --on-splash: #f4eddd;
+  --ink: #f2e8d5;
+  --ink-muted: #cbbfa8;
+  --glass: rgba(244, 237, 221, 0.06);
+  --surface-raised: #2a241d;
+  --line: rgba(244, 237, 221, 0.18);
+}
+.olPlates {
+  --plates-w: 620px;
+  --card-a: rgba(244, 237, 221, 0.07);
+  --card-b: rgba(244, 237, 221, 0.04);
+  --ink: #f2e8d5;
+  --ink-muted: #cbbfa8;
+  --splash: #c2352b;
+  --splash-text: #f08a7f;
+  --on-splash: #f4eddd;
+  --line: rgba(244, 237, 221, 0.14);
+  flex: none;
+}
+.root:has(.olPlates) .paper {
+  width: min(100%, max(280px, calc(100dvh - 470px)), 820px);
+}
+:global(html.gl-full) .root:has(.olPlates) .paper {
+  width: min(100cqw, 100cqh);
+}
+/* the table chat beside the board on a computer (TableChat `slot`); empty, it takes no room */
+.olRow {
+  display: contents;
+}
+/* only while the chat is open does the row exist (the short wide layout places .area itself) */
+.olRow:has(.olChat > *) {
+  display: flex;
+  gap: 12px;
+  flex: 1 1 auto;
+  min-height: 0;
+  grid-column: 2;
+  grid-row: 2 / span 3;
+}
+.olRow > .area {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.olChat {
+  --surface-raised: #2a241d;
+  --ink: #f2e8d5;
+  --ink-muted: #cbbfa8;
+  --splash: #c2352b;
+  --on-splash: #f4eddd;
+  --line: rgba(244, 237, 221, 0.18);
+  position: relative;
+  flex: none;
+  width: 320px;
+}
+.olChat:empty {
+  display: none;
+}

@@ -5,6 +5,7 @@ import { DndEye } from "../shared/DndEye";
 import {
   useCallback,
   useEffect,
+  useMemo,
   useRef,
   useState,
   type ReactNode,
@@ -23,6 +24,8 @@ import { AudioMenu } from "../shared/AudioMenu";
 import { finishVs, readTally, type AnyVsMode, type Tally } from "../shared/vs";
 import { useEmbed } from "../shared/EmbedContext";
 import { EmoteBubble, OnlineBar, OnlineOverlay } from "../shared/Online";
+import { SeatPlates } from "../shared/SeatPlates";
+import { RoomSlotsContext } from "../shared/roomSlots";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
@@ -72,6 +75,10 @@ export function Gomoku({ locale }: { locale: Locale }) {
   const rootRef = useRef<HTMLDivElement>(null);
   /** Hops' bubble over his button: only when tapped (a hint or what he last said), gone after a few seconds. */
   const [bubble, setBubble] = useState<string | null>(null);
+  /** Online: the score, reactions, chat and table menu sit in the game's own bar (OnlineBar `plates`). */
+  const [toolsEl, setToolsEl] = useState<HTMLElement | null>(null);
+  const [chatEl, setChatEl] = useState<HTMLElement | null>(null);
+  const slots = useMemo(() => ({ tools: toolsEl, chat: chatEl }), [toolsEl, chatEl]);
   const bubbleTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const showBubble = (text: string) => {
     setBubble(text);
@@ -594,6 +601,12 @@ export function Gomoku({ locale }: { locale: Locale }) {
             ? v.twoPlayer
             : o.online;
 
+  /** Online plates: your stone and the other one, as on the old plates. */
+  const plateStone = (seat: number) => {
+    const st = seat === view?.you ? myStone : other(myStone);
+    return <span className={`${s.chip} ${st === 1 ? s.ink : s.red}`} aria-hidden="true" />;
+  };
+
   const plate = (p: Plate, k: number) => (
     <div className={`${s.plate} ${p.active ? s.plateOn : ""}`} data-side={k}>
       <span
@@ -616,6 +629,7 @@ export function Gomoku({ locale }: { locale: Locale }) {
   );
 
   return (
+    <RoomSlotsContext.Provider value={slots}>
     <GameShell
       locale={locale}
       scene="gomoku"
@@ -654,7 +668,7 @@ export function Gomoku({ locale }: { locale: Locale }) {
       }
       below={
         online && phase === "play" ? (
-          <OnlineBar table={table} locale={locale} colors={[INK, VERMILION]} />
+          <OnlineBar table={table} locale={locale} colors={[INK, VERMILION]} plates />
         ) : undefined
       }
     >
@@ -710,6 +724,7 @@ export function Gomoku({ locale }: { locale: Locale }) {
             {phase !== "menu" && <span>{levelName}</span>}
           </span>
           <span className={s.barGap} aria-hidden="true" />
+          {online && phase === "play" && <span ref={setToolsEl} className={s.olTools} />}
           <AudioMenu locale={locale} className={s.barBtn} noMusic />
           {!online && (
             <button
@@ -733,6 +748,9 @@ export function Gomoku({ locale }: { locale: Locale }) {
             {fullScreen ? <ExitIcon /> : <FullIcon />}
           </button>
         </div>
+        {online && phase === "play" ? (
+          <SeatPlates className={s.olPlates} table={table} locale={locale} colors={[INK, VERMILION]} who="them" piece={plateStone} />
+        ) : (
         <header className={s.hud}>
           {plate(plates[0], 0)}
           <div className={s.mid} aria-live="polite">
@@ -742,7 +760,9 @@ export function Gomoku({ locale }: { locale: Locale }) {
           </div>
           {plate(plates[1], 1)}
         </header>
+        )}
 
+        <div className={s.olRow}>
         <div className={s.area}>
           <div className={s.paper}>
             <div
@@ -842,7 +862,12 @@ export function Gomoku({ locale }: { locale: Locale }) {
             </div>
           </div>
         </div>
+        {online && phase === "play" && <aside ref={setChatEl} className={s.olChat} />}
+        </div>
 
+        {online && phase === "play" && (
+          <SeatPlates className={s.olPlates} table={table} locale={locale} colors={[INK, VERMILION]} who="me" piece={plateStone} />
+        )}
         <p className={s.hint} aria-live="polite">
           {pending !== null && canPlay
             ? g.tapAgain
@@ -918,6 +943,7 @@ export function Gomoku({ locale }: { locale: Locale }) {
       )}
       <Particles ref={particles} />
     </GameShell>
+    </RoomSlotsContext.Provider>
   );
 }
 
