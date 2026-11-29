@@ -1,7 +1,8 @@
 "use client";
 
 import { SeatPlates } from "../shared/SeatPlates";
-import { PlateStack } from "../shared/PlateStack";
+import sp from "../shared/seatPlates.module.css";
+import { DominoStart } from "./DominoStart";
 import {
   useCallback,
   useEffect,
@@ -130,6 +131,17 @@ export function Dominoes({ locale }: { locale: Locale }) {
   const [emote, setEmote] = useState<{ text: string; mine: boolean; key: number } | null>(null);
   const emoteTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [block, setBlock] = useState(false);
+  // the rules picked on the start screen, dealt by its Play
+  const [nextBlock, setNextBlock] = useState(false);
+  // a phone's bar (the mockup) puts the match score in the line under the name instead of the boneyard
+  const [narrow, setNarrow] = useState(false);
+  useEffect(() => {
+    const q = window.matchMedia("(max-width: 640px)");
+    const on = () => setNarrow(q.matches);
+    on();
+    q.addEventListener("change", on);
+    return () => q.removeEventListener("change", on);
+  }, []);
   // a fixed deal for the server render (so hydration matches); the real one is dealt on mount
   const [localSt, setSt] = useState<State>(() => sortHand(deal(false, () => 0.5)));
   const [score, setScore] = useState<[number, number]>([0, 0]);
@@ -222,6 +234,7 @@ export function Dominoes({ locale }: { locale: Locale }) {
       /* storage unavailable */
     }
     newMatch("easy", b);
+    setNextBlock(b);
     setReady(true);
     // opened from an invite link: go straight to that table
     const code = new URLSearchParams(window.location.search).get("table");
@@ -784,15 +797,7 @@ export function Dominoes({ locale }: { locale: Locale }) {
     sfx.flag();
   };
 
-  const toggleRules = () => {
-    const b = !block;
-    try {
-      localStorage.setItem(RULES_KEY, b ? "block" : "draw");
-    } catch {
-      /* storage unavailable */
-    }
-    newMatch(mode, b);
-  };
+
 
   /* ------------------------------ view ------------------------------ */
 
@@ -804,7 +809,10 @@ export function Dominoes({ locale }: { locale: Locale }) {
   const tw = Math.max(
     28,
     Math.min(
-      size.w > 600 ? 58 : 44,
+      // a big table (full screen, a tall window) gets bigger tiles
+      size.w > 600 ? (size.h > 480 ? 84 : 60) : 46,
+      // a short table keeps its room: the hand never takes more than about a quarter of it
+      Math.max(36, Math.floor(size.h / 4)),
       Math.floor((size.hand - gap * (perRow - 1)) / perRow),
     ),
   );
@@ -836,7 +844,13 @@ export function Dominoes({ locale }: { locale: Locale }) {
 
   // online: a domino back and how many each seat holds, on its plate
   const plateTile = () => <Tile a={0} b={0} vert back className={s.plateTile} />;
-  const plateHand = (seat: number) => x.inHand(st.hands[seat === view?.you ? 0 : 1].length);
+  const handCount = (n: number) => (
+    <>
+      <span className={s.handFull}>{x.inHand(n)}</span>
+      <span className={s.handNum} aria-hidden="true">{n}</span>
+    </>
+  );
+  const plateHand = (seat: number) => handCount(st.hands[seat === view?.you ? 0 : 1].length);
 
   const handEl = (
         <div ref={handRef} className={s.hand} role="group" aria-label={x.hand}>
@@ -884,29 +898,8 @@ export function Dominoes({ locale }: { locale: Locale }) {
           })}
         </div>
   );
-  const topRow = (
-        <div className={`${s.topRow} ${online ? s.topRowOl : ""}`}>
-          {!online && (
-          <div
-            className={s.hopHand}
-            aria-label={online ? x.theirHand(oppName, st.hands[1].length) : x.hopHand(st.hands[1].length)}
-            role="img"
-          >
-            <div className={s.backs}>
-              {st.hands[1].map((t, i) => (
-                <span
-                  key={t}
-                  className={s.backSlot}
-                  style={{ "--i": i } as CSSProperties}
-                >
-                  <Tile a={0} b={0} vert back className={s.back} />
-                </span>
-              ))}
-            </div>
-            <b className={s.count}>{st.hands[1].length}</b>
-          </div>
-          )}
-          {!block ? (
+  // the boneyard sits in the table's top-right corner (the approved mockups), the "Block" tag there in block games
+  const boneEl = !block ? (
             <button
               type="button"
               className={`${s.bone} ${needDraw ? s.boneGo : ""} ${lesson?.bone ? s.boneTeach : ""}`}
@@ -932,13 +925,89 @@ export function Dominoes({ locale }: { locale: Locale }) {
             </button>
           ) : (
             <span className={s.blockTag}>{x.blockRules}</span>
-          )}
-        </div>
+          );
+  // against Hops: his strip on top (his tiles face down) and yours under the hand, built like the online plates
+  const myTurnNow = !online && !st.over && !roundEnd && !end && st.turn === 0;
+  const hopStrip = (
+    <div className={`${sp.row} ${s.strip}`} data-who="them">
+      <div className={sp.plate} data-active={!online && !st.over && !roundEnd && !end && st.turn === 1 ? true : undefined}>
+        <span className={sp.face} aria-hidden="true">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/hop/face-idle.svg" alt="" width={36} height={36} className={s.hopFace} />
+        </span>
+        <span className={sp.who}>
+          <span className={sp.name}>
+            <b>{x.hop}</b>
+          </span>
+          <small className={sp.lv}>{modes.find((m) => m.id === mode)?.label}</small>
+        </span>
+        <span
+          className={s.hopBacks}
+          aria-label={x.hopHand(st.hands[1].length)}
+          role="img"
+        >
+          {st.hands[1].map((tt, i) => (
+            <span key={tt} className={s.backSlot} style={{ "--i": i } as CSSProperties}>
+              <Tile a={0} b={0} vert back className={s.back} />
+            </span>
+          ))}
+        </span>
+        <span className={sp.stat}>{handCount(st.hands[1].length)}</span>
+      </div>
+    </div>
+  );
+  const youStrip = (
+    <div className={`${sp.row} ${s.strip}`} data-who="me">
+      <div className={sp.plate} data-active={myTurnNow || undefined}>
+        <span className={sp.face} aria-hidden="true">
+          <span className={sp.disc} style={{ background: "#e9a46a" }} />
+        </span>
+        <span className={sp.who}>
+          <span className={sp.name}>
+            <b>{x.you}</b>
+          </span>
+          {myTurnNow ? <small className={sp.turn}>{turnLabel}</small> : <small className={sp.lv}>{turnLabel}</small>}
+        </span>
+        <span className={sp.piece}>{plateTile()}</span>
+        <span className={sp.stat}>{handCount(st.hands[0].length)}</span>
+      </div>
+    </div>
   );
   return (
     <GameShell
       locale={locale}
-      room={{ id: "dominoes", title: gameName("dominoes", locale), board: true, modeSub: online ? `${x.target(target).toLowerCase()} · ${x.boneyard.toLowerCase()} ${st.bone.length}` : undefined }}
+      room={{
+        id: "dominoes",
+        title: gameName("dominoes", locale),
+        board: true,
+        flat: true,
+        modeSub: online
+          ? narrow
+            ? `${shownScore[0]}–${shownScore[1]} · ${x.target(target).toLowerCase()}`
+            : `${x.target(target).toLowerCase()} · ${x.boneyard.toLowerCase()} ${st.bone.length}`
+          : `${block ? x.blockRules : x.drawRules} · ${x.target(target).toLowerCase()}`,
+        onPlay: (m) => {
+          setBlock(nextBlock);
+          try {
+            localStorage.setItem(RULES_KEY, nextBlock ? "block" : "draw");
+          } catch {
+            /* storage unavailable */
+          }
+          newMatch(m as Level, nextBlock);
+        },
+        inPlay: !online && !end && nextBlock === block,
+        startScreen: (api) => (
+          <DominoStart
+            api={api}
+            locale={locale}
+            title={gameName("dominoes", locale)}
+            target={targetFor((api.pick as Level) ?? mode)}
+            block={nextBlock}
+            onRules={setNextBlock}
+            Tile={Tile}
+          />
+        ),
+      }}
       scene="mahjong"
       modes={modes}
       mode={online ? "online" : mode}
@@ -950,20 +1019,13 @@ export function Dominoes({ locale }: { locale: Locale }) {
         } else newMatch(m as Level, block);
       }}
       stats={online ? null : (
-        <>
-          <span className={sh.turn}>
-            <span
-              className={`${sh.turnDot} ${st.turn === 0 ? s.dotYou : s.dotHop}`}
-            />
-            {turnLabel}
+        <Stat label={`${x.you} / ${oppName} · ${x.target(target)}`}>
+          <span className={`${sh.score3} ${s.score}`}>
+            <span className={s.scoreName}>{x.you}</span>
+            <b>{shownScore[0]}</b>–<b>{shownScore[1]}</b>
+            <span className={s.scoreName}>{oppName}</span>
           </span>
-          <Stat label={`${x.you} / ${oppName} · ${x.target(target)}`}>
-            <span className={sh.score3}>
-              <b>{shownScore[0]}</b>–<b>{shownScore[1]}</b>
-            </span>
-            <small className={s.toGo}>/{target}</small>
-          </Stat>
-        </>
+        </Stat>
       )}
       mood={mood}
       quip={quip}
@@ -1076,41 +1138,14 @@ export function Dominoes({ locale }: { locale: Locale }) {
         )
         )
       }
-      below={
-        online ? (
-          <OnlineBar table={table} locale={locale} colors={["#C8F53B", "#FFB36B"]} plates />
-        ) : (
-        <div className={sh.controls}>
-          <button
-            type="button"
-            className={`${sh.btn} ${s.rulesBtn}`}
-            onClick={toggleRules}
-            aria-label={`${x.rules}: ${block ? x.blockRules : x.drawRules}`}
-          >
-            <small>{x.rules}</small>
-            {block ? x.blockRules : x.drawRules}
-          </button>
-                    <button data-newgame
-            type="button"
-            className={sh.btn}
-            onClick={() => newMatch(mode, block)}
-          >
-            {c.newGame}
-          </button>
-        </div>
-        )
-      }
+      below={online ? <OnlineBar table={table} locale={locale} colors={["#C8F53B", "#FFB36B"]} plates /> : null}
     >
       <div className={s.game}>
-
-        {!online && topRow}
-        <PlateStack
-          on={online && table.phase === "live"}
-          top={<SeatPlates className={s.plates} table={table} locale={locale} colors={["#C8F53B", "#FFB36B"]} who="them" piece={plateTile} stat={plateHand} />}
-          bottom={<SeatPlates className={s.plates} table={table} locale={locale} colors={["#C8F53B", "#FFB36B"]} who="me" piece={plateTile} stat={plateHand} />}
-          className={s.olStack}
-        >
-        <div className={online ? s.olBoard : s.olPlain}>
+        {online ? (
+          <SeatPlates className={s.strip} table={table} locale={locale} colors={["#C8F53B", "#FFB36B"]} who="them" piece={plateTile} stat={plateHand} />
+        ) : (
+          hopStrip
+        )}
         <div
           ref={tableRef}
           className={s.table}
@@ -1177,13 +1212,14 @@ export function Dominoes({ locale }: { locale: Locale }) {
               </button>
             );
           })}
+          <div className={s.boneCorner}>{boneEl}</div>
         </div>
-        {online && topRow}
-        {online && handEl}
-        </div>
-        </PlateStack>
-
-        {!online && handEl}
+        <div className={s.ledge}>{handEl}</div>
+        {online ? (
+          <SeatPlates className={s.strip} table={table} locale={locale} colors={["#C8F53B", "#FFB36B"]} who="me" piece={plateTile} stat={plateHand} />
+        ) : (
+          youStrip
+        )}
       </div>
       {online && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
       <Particles ref={particles} />

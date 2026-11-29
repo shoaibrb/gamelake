@@ -770,3 +770,99 @@
     display: none;
   }
 }
+
+/* a game's own start screen (RoomSpec.startScreen): drawn on the game, edge to edge; the bar and the card stay away */
+/* it covers the WHOLE frame, bar included, so the frame keeps the size it has in play: the bar keeps its room
+   (hidden), the table under it keeps its height, and the screen is laid over both */
+.room[data-own-start] > .bar {
+  visibility: hidden;
+}
+/* nothing of the frame's own colour under the start screen: its rounded corners meet the page cleanly */
+.room[data-own-start] {
+  background: none;
+}
+.room[data-own-start] .rail,
+.room[data-own-start] .felt {
+  position: static;
+}
+.ownStart {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  min-width: 0;
+  min-height: 0;
+}
+.felt:has(> .ownStart) .table {
+  filter: none;
+}
+/* a flat room's chat runs along the frame's edge: square, not a rounded card */
+.rail[data-flat] > .chatSlot > * {
+  border-radius: 0;
+  /* only the accent edge along the table: the frame's own edge needs no line (it showed round the corner) */
+  border-top: 0;
+  border-right: 0;
+  border-bottom: 0;
+}
+
+/* Dominoes (approved mockup, 30 Nov 2026): on phones its bar stays ONE row, offline and online:
+   name and mode left, then the score and the round buttons */
+@media (max-width: 640px) {
+  .room[data-room="dominoes"] > .bar,
+  .room[data-room="dominoes"] > .bar:has(.online > *) {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-areas: "brand stats tools";
+    gap: 6px;
+    padding: 8px;
+  }
+  .room[data-room="dominoes"] > .bar .acts {
+    display: none;
+  }
+  .room[data-room="dominoes"] > .bar .brand,
+  .room[data-room="dominoes"] > .bar .tools {
+    gap: 5px;
+  }
+  .room[data-room="dominoes"] > .bar .tool,
+  .room[data-room="dominoes"] > .bar .online :global([class*="barTool"]) {
+    width: 40px;
+    min-width: 40px;
+    height: 40px;
+  }
+  .room[data-room="dominoes"] > .bar .title {
+    font-size: 18px;
+  }
+  /* online on a phone (the mockup): no Hops (he can't help in a match) and no score pill (the score is in the
+     line under the name), so the name keeps its room beside the round buttons */
+  .room[data-room="dominoes"] > .bar:has(.online > *) .hop,
+  .room[data-room="dominoes"] > .bar:has(.online > *) :global([data-bar-score]) {
+    display: none;
+  }
+  /* the score keeps its pill, tight */
+  .room[data-room="dominoes"] > .bar .stats > :global(span) {
+    padding: 0 9px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.18);
+  }
+  .room[data-room="dominoes"] > .bar .stats :global(span > span) {
+    gap: 5px;
+  }
+}
+
+/* Dominoes: the frame clips its strips cleanly to its rounded corners (overflow alone left a hairline of the
+   strips' colour round the curve) */
+.room[data-room="dominoes"] {
+  clip-path: inset(0 round var(--scene-radius, 18px));
+}
+
+/* Dominoes' bar buttons as in the approved mockup: a faint white outline on a light dark wash (not the accent
+   outline other rooms use); full screen stays solid coral, an active button (chat open) stays coral */
+.room[data-room="dominoes"] > .bar .tool:not(.fullBtn),
+.room[data-room="dominoes"] > .bar .online :global([class*="barTool"]:not([data-on])) {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(0, 0, 0, 0.12);
+}
+.room[data-room="dominoes"] > .bar .stats > :global(span),
+.room[data-room="dominoes"] > .bar .online :global([data-bar-score]) {
+  border: 0;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.18);
+}

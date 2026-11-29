@@ -288,6 +288,9 @@ export function TableChat({
         const val = cs.getPropertyValue(k).trim();
         if (val) look[k] = val;
       }
+      // Send, Sign up and your own lines take the frame's accent, as in the panel beside the table on a computer
+      const accent = cs.getPropertyValue("--accent").trim() || look["--splash"];
+      if (accent) look["--accent"] = accent;
       sheetLook.current = look as CSSProperties;
     }
     if (dock) setClosedDock((x) => !x);

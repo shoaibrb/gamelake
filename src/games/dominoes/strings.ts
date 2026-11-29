@@ -22,6 +22,8 @@ export type DominoStrings = {
   boneLeft: (n: number) => string;
   /** The plate's count: "6 in hand". */
   inHand: (n: number) => string;
+  /** The online ticket on the start screen: its button. */
+  getCode: string;
   rules: string;
   drawRules: string;
   blockRules: string;
@@ -80,6 +82,7 @@ export const dominoStrings: Record<Locale, DominoStrings> = {
     boneyard: "Boneyard",
     boneLeft: (n) => `${n} left in the boneyard`,
     inHand: (n) => `${n} in hand`,
+    getCode: "Get a code",
     rules: "Rules",
     drawRules: "Draw",
     blockRules: "Block",
@@ -159,6 +162,7 @@ export const dominoStrings: Record<Locale, DominoStrings> = {
     boneyard: "Pozo",
     boneLeft: (n) => `Quedan ${n} en el pozo`,
     inHand: (n) => `${n} en mano`,
+    getCode: "Obtener un código",
     rules: "Reglas",
     drawRules: "Robar",
     blockRules: "Bloqueo",
@@ -238,6 +242,7 @@ export const dominoStrings: Record<Locale, DominoStrings> = {
     boneyard: "Monte",
     boneLeft: (n) => `${n} no monte`,
     inHand: (n) => `${n} na mão`,
+    getCode: "Pegar um código",
     rules: "Regras",
     drawRules: "Comprar",
     blockRules: "Bloqueio",
@@ -316,6 +321,7 @@ export const dominoStrings: Record<Locale, DominoStrings> = {
     boneyard: "Pazar",
     boneLeft: (n) => `Pazarda ${n} taş kaldı`,
     inHand: (n) => `Elde ${n}`,
+    getCode: "Kod al",
     rules: "Kurallar",
     drawRules: "Çekmeli",
     blockRules: "Bloklu",
@@ -392,6 +398,7 @@ export const dominoStrings: Record<Locale, DominoStrings> = {
     boneyard: "Pioche",
     boneLeft: (n) => `${n} dans la pioche`,
     inHand: (n) => `${n} en main`,
+    getCode: "Obtenir un code",
     rules: "Règles",
     drawRules: "Pioche",
     blockRules: "Bloqué",
@@ -472,6 +479,7 @@ export const dominoStrings: Record<Locale, DominoStrings> = {
     boneyard: "Talon",
     boneLeft: (n) => `${n} im Talon`,
     inHand: (n) => `${n} auf der Hand`,
+    getCode: "Code holen",
     rules: "Regeln",
     drawRules: "Ziehen",
     blockRules: "Block",
@@ -551,6 +559,7 @@ export const dominoStrings: Record<Locale, DominoStrings> = {
     boneyard: "Pozzo",
     boneLeft: (n) => `${n} nel pozzo`,
     inHand: (n) => `${n} in mano`,
+    getCode: "Ottieni un codice",
     rules: "Regole",
     drawRules: "Pesca",
     blockRules: "Blocco",
@@ -630,6 +639,7 @@ export const dominoStrings: Record<Locale, DominoStrings> = {
     boneyard: "Stos",
     boneLeft: (n) => `Na stosie zostało: ${n}`,
     inHand: (n) => `${n} w ręce`,
+    getCode: "Pobierz kod",
     rules: "Zasady",
     drawRules: "Z dobieraniem",
     blockRules: "Blokada",
@@ -709,6 +719,7 @@ export const dominoStrings: Record<Locale, DominoStrings> = {
     boneyard: "Voorraad",
     boneLeft: (n) => `Nog ${n} in de voorraad`,
     inHand: (n) => `${n} in de hand`,
+    getCode: "Code krijgen",
     rules: "Regels",
     drawRules: "Pakken",
     blockRules: "Blokkeren",
@@ -788,6 +799,7 @@ export const dominoStrings: Record<Locale, DominoStrings> = {
     boneyard: "Dragbunke",
     boneLeft: (n) => `${n} kvar i dragbunken`,
     inHand: (n) => `${n} på hand`,
+    getCode: "Hämta en kod",
     rules: "Regler",
     drawRules: "Dra",
     blockRules: "Block",
@@ -867,6 +879,7 @@ export const dominoStrings: Record<Locale, DominoStrings> = {
     boneyard: "山札",
     boneLeft: (n) => `山札の残り：${n}枚`,
     inHand: (n) => `手札 ${n}`,
+    getCode: "コードを受け取る",
     rules: "ルール",
     drawRules: "ドロー",
     blockRules: "ブロック",
@@ -946,6 +959,7 @@ export const dominoStrings: Record<Locale, DominoStrings> = {
     boneyard: "더미",
     boneLeft: (n) => `더미에 ${n}개 남음`,
     inHand: (n) => `손패 ${n}`,
+    getCode: "코드 받기",
     rules: "규칙",
     drawRules: "뽑기",
     blockRules: "블록",

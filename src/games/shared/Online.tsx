@@ -888,7 +888,7 @@ export function OnlineBar({
     const tools = (
       <>
         {two && !coop && (
-          <span className={o.barScore} aria-label={t.tableScore}>
+          <span className={o.barScore} data-bar-score aria-label={t.tableScore}>
             <b>{v.score[v.you]}</b>
             <i aria-hidden="true">–</i>
             <b>{v.score[order[1]]}</b>

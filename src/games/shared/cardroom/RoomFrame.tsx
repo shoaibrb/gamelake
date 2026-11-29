@@ -74,6 +74,23 @@ export type RoomSpec = {
   /** The game puts Hops' face in its own HUD (Minesweeper's console between the counters): the bar shows none. */
   hopInGame?: boolean;
   sides?: { id: string; sub: string; /** the card's icon: SVG shapes on a 24 × 24 stroked grid (like ICONS); people by default */ icon?: ReactNode }[];
+  /** The game draws its own start screen on the game itself (Dominoes, Shoaib approved 30 Nov 2026, like Street Football and
+   *  Rooftop Scramble): no bar and no card while it shows. Without it the room's start card shows as before. */
+  startScreen?: (api: RoomStartApi) => ReactNode;
+};
+/** What a game's own start screen gets from the frame: the difficulty pick, Play, the online card, Menu's way back. */
+export type RoomStartApi = {
+  modes: { id: string; label: string }[];
+  pick: string;
+  choose: (id: string) => void;
+  play: () => void;
+  /** null: no online mode here (embeds, no table server) */
+  goOnline: (() => void) | null;
+  /** opened from Menu over a hand in progress: show a ✕ back to it */
+  peek: boolean;
+  close: () => void;
+  full: boolean;
+  toggleFull: () => void;
 };
 /** `locked` = why an item can't be picked yet (a reward look: "Level 8"); the tile shows it and stays shut. */
 export type RoomOption = { label: string; items: { id: string; label: string; locked?: string }[]; value: string; onPick: (id: string) => void };
@@ -298,7 +315,7 @@ export function RoomFrame({
 
   return (
     <RoomSlotsContext.Provider value={slots}>
-    <div {...ctl.rootProps} className={r.room} data-room={room.id}>
+    <div {...ctl.rootProps} className={r.room} data-room={room.id} data-own-start={showStart && room.startScreen ? "" : undefined}>
       <header className={r.bar} data-gl-bar>
         <div className={r.brand}>
           <button type="button" className={r.tool} onClick={() => {
@@ -330,7 +347,22 @@ export function RoomFrame({
           <div ref={tableRef} className={r.table} data-room-table data-board={room.board || undefined} data-landscape={room.landscape || undefined} inert={showStart || undefined}>
             {children}
           </div>
-          {showStart && (
+          {showStart && room.startScreen && (
+            <div className={r.ownStart}>
+              {room.startScreen({
+                modes: plain.map((m) => ({ id: m.id, label: m.label })),
+                pick,
+                choose,
+                play,
+                goOnline: online ? () => go("online") : null,
+                peek,
+                close: () => setOpen(false),
+                full: ctl.full,
+                toggleFull: () => toggleFull(ctl.full, touch, room.landscape ? "landscape" : "portrait"),
+              })}
+            </div>
+          )}
+          {showStart && !room.startScreen && (
             <div className={r.startLayer}>
               <section ref={startRef} className={r.start} aria-label={room.title} onKeyDown={peek ? (e) => e.stopPropagation() : undefined}>
                 {peek && <MenuClose locale={locale} className={r.close} onClose={() => setOpen(false)} />}
