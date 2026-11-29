@@ -10,7 +10,13 @@ import { siteUrl } from "@/lib/seo";
 import { hreflang } from "@/lib/i18n";
 import { SiteShell } from "./SiteShell";
 import { couplesPath, couplesWords } from "@/lib/couples";
-import { HomeWall, type WallGame, type WallKind } from "./home/HomeWall";
+import { HomeWall, type WallGame, type WallHub, type WallKind } from "./home/HomeWall";
+import { homeHubs } from "@/lib/homeHubs";
+import { FOOTBALL_IDS, footballNav, footballPath } from "@/lib/footballHub";
+import { parkourEntries, parkourMore, parkourPath, parkourWords } from "@/lib/parkour";
+import { twoGroups, twoPath, twoWords } from "@/lib/twoPlayerGames";
+import { dailyHubPath } from "@/lib/dailyRoute";
+import { DAILY_IDS } from "@/games/shared/dailies";
 import { homeIntro } from "@/lib/homeIntro";
 import { wallStrings } from "@/lib/wallStrings";
 import { categoryPath, GENRES } from "@/lib/categories";
@@ -111,6 +117,27 @@ export function HomeView({ locale }: { locale: Locale }) {
   const kinds: WallKind[] = kindsShown.map((c) => ({ kind: c, name: kindName(c), count: byKind(c).length, href: c === "couples" ? couplesPath(locale) : categoryPath(locale, c) }));
   const genres = Object.fromEntries(GENRES.filter((x) => main.some((g) => g.genre === x.id)).map((x) => [x.id, x.name[locale]]));
   const genreKind = Object.fromEntries(GENRES.map((x) => [x.id, x.category])) as Record<string, Category>;
+  // "More ways to play": the hub pages, each shown with the cover of its most played game (30 Nov 2026)
+  const hw = homeHubs[locale];
+  const coverOf = (ids: readonly string[]) => {
+    const g = byPopularity(main.filter((x) => ids.includes(x.id)))[0];
+    return g?.cover ? { cover: g.cover, alt: g.alt } : null;
+  };
+  const two = twoGroups();
+  const twoIds = [...two.coop, ...two.local, ...two.duel].map((x) => x.game.id);
+  const pkIds = [...parkourEntries(), ...parkourMore()].map((e) => e.game.id);
+  const hubList: (Omit<WallHub, "cover" | "alt"> & { ids: readonly string[] })[] = [
+    { id: "football", name: footballNav[locale], line: hw.football(FOOTBALL_IDS.length), href: footballPath(locale), accent: "#3ecf6e", ids: FOOTBALL_IDS },
+    ...(twoPath(locale) && twoWords[locale]
+      ? [{ id: "two", name: twoWords[locale]!.nav, line: hw.two(twoIds.length), href: twoPath(locale)!, accent: "#ff7aa8", ids: twoIds }]
+      : []),
+    { id: "parkour", name: parkourWords[locale].nav, line: hw.parkour(pkIds.length), href: parkourPath(locale), accent: "#ffb547", ids: pkIds },
+    { id: "daily", name: t.nav.daily, line: hw.daily(DAILY_IDS.length), href: dailyHubPath(locale), accent: "#59c3ff", ids: DAILY_IDS },
+  ];
+  const hubs: WallHub[] = hubList.flatMap(({ ids, ...h }) => {
+    const c = coverOf(ids);
+    return c ? [{ ...h, ...c }] : [];
+  });
   const occasions = OCCASIONS.map((o) => ({ id: o.id, label: `${o.emoji} ${o.name[locale]}`, order: o.ids() }));
 
   return (
@@ -137,6 +164,7 @@ export function HomeView({ locale }: { locale: Locale }) {
           genres={genres}
           genreKind={genreKind}
           occasions={occasions}
+          hubs={{ title: hw.title, items: hubs }}
           before={
             // From 1 December the visitor's own date (seasonScript: <html data-xmas>, from 26 Dec data-nye) shows the season's
             // page above the wall; builds after the season leave it out (christmasSeason)

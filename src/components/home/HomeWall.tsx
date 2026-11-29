@@ -47,6 +47,8 @@ export type WallGame = {
   clip?: string;
 };
 export type WallKind = { kind: Category; name: string; count: number; href: string };
+/** a hub page linked from the "More ways to play" strip (football, 2 player, parkour, daily) */
+export type WallHub = { id: string; name: string; line: string; href: string; cover: string; alt: string; accent: string };
 export type WallOccasion = { id: string; label: string; order: string[] };
 type Players = "solo" | "duo" | "group";
 type F = { solo: boolean; duo: boolean; group: boolean; online: boolean; local: boolean; cats: Category[]; genre: string | null; occ: string | null };
@@ -245,6 +247,7 @@ export function HomeWall({
   genres,
   genreKind,
   occasions,
+  hubs,
   before,
 }: {
   locale: Locale;
@@ -263,6 +266,8 @@ export function HomeWall({
   /** each genre's kind of game: with kinds picked, only their genres are offered */
   genreKind: Record<string, Category>;
   occasions: WallOccasion[];
+  /** hub pages linked after the kinds of game (real links, so crawlers follow them) */
+  hubs?: { title: string; items: WallHub[] };
   /** shown above the wall (the season's cards in December) */
   before?: ReactNode;
 }) {
@@ -691,6 +696,25 @@ export function HomeWall({
                     {t.kinds}
                   </h2>
                   <div className={w.kinds}>{kinds.map((k) => kindCard(k))}</div>
+                </section>
+              )}
+              {i === 1 && hubs && hubs.items.length > 0 && (
+                <section className={w.kindsSec} aria-labelledby="gl-hubs">
+                  <h2 id="gl-hubs" className={w.title}>
+                    {hubs.title}
+                  </h2>
+                  <div className={w.hubs}>
+                    {hubs.items.map((h) => (
+                      <IntentLink key={h.id} href={h.href} className={w.hub} style={{ "--k": h.accent } as React.CSSProperties} data-hub={h.id}>
+                        {/* eslint-disable-next-line @next/next/no-img-element -- static export, no image optimizer */}
+                        <img className={w.hubCover} src={h.cover} alt="" width={56} height={56} loading="lazy" decoding="async" />
+                        <span className={w.kindText}>
+                          <span className={w.kindTitle}>{h.name}</span>
+                          <span className={w.kindCount}>{h.line}</span>
+                        </span>
+                      </IntentLink>
+                    ))}
+                  </div>
                 </section>
               )}
             </Fragment>

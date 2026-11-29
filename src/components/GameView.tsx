@@ -30,6 +30,7 @@ import { gameHref } from "@/lib/gameRoute";
 import { SiteShell } from "./SiteShell";
 import { categoryPath } from "@/lib/categories";
 import { footballNav, footballPath, isFootball } from "@/lib/footballHub";
+import { homeHubs } from "@/lib/homeHubs";
 import { coupleIds } from "@/lib/coupleGames";
 
 /** Couples games have no winner: their tips heading says so. */
@@ -183,9 +184,13 @@ export function GameView({ locale, game, variant }: { locale: Locale; game: Game
 
   // covers beside and under the game: same kind first (most played), then the most played of the rest
   const pool = byPopularity(games.filter((g) => g.id !== game.id && !g.playtest));
-  const near = [...pool.filter((g) => g.category === game.category), ...pool.filter((g) => g.category !== game.category)];
-  const side = near.slice(0, 9);
-  const inRect = near.slice(9, 15);
+  // football games show the other football games first, and "See all" goes to the football hub (30 Nov 2026)
+  const football = isFootball(game.id);
+  const sameKind = (g: Game) => (football ? isFootball(g.id) : g.category === game.category);
+  const near = [...pool.filter(sameKind), ...pool.filter((g) => !sameKind(g))];
+  // the 300×250 spot shows first: on football pages it holds the other football games
+  const side = football ? near.slice(6, 15) : near.slice(0, 9);
+  const inRect = football ? near.slice(0, 6) : near.slice(9, 15);
   const wall = pool.filter((g) => !side.includes(g) && !inRect.includes(g)).slice(0, 10);
   const freshIds = newGameIds();
   const fresh = new Set(freshIds.slice(0, 10));
@@ -235,7 +240,11 @@ export function GameView({ locale, game, variant }: { locale: Locale; game: Game
             <div id="gl-chat-dock" className={s.chatDock} />
             <div className={gp.sideHead}>
               <h2>{p.playNext}</h2>
-              <Link href={categoryPath(locale, game.category)}>{w.seeAll}</Link>
+              {football ? (
+                <Link href={footballPath(locale)}>{homeHubs[locale].allFootball}</Link>
+              ) : (
+                <Link href={categoryPath(locale, game.category)}>{w.seeAll}</Link>
+              )}
             </div>
             {/* ad spot 300×250 (p1): GameLake's own covers until Admin › Ads switches it on */}
             <div className={`${gp.spot} ${gp.spotRect}`}>

@@ -841,3 +841,58 @@
     }
   }
 }
+
+/* ---------- more ways to play: links to the hub pages (football, 2 player, parkour, daily) ---------- */
+.hubs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+@container (max-width: 899px) {
+  .hubs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container (max-width: 559px) {
+  .hubs {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 240px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin: 0 calc(-1 * var(--space-4));
+    padding: 0 var(--space-4);
+  }
+}
+.hub {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 84px;
+  padding: 0 14px 0 12px;
+  border-radius: 16px;
+  border: 1px solid color-mix(in srgb, var(--k) 38%, var(--surface-raised));
+  background: linear-gradient(135deg, color-mix(in srgb, var(--k) 20%, var(--surface-raised)) 0%, var(--surface-raised) 78%);
+  text-decoration: none;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+.hub:hover {
+  transform: translateY(-2px);
+  border-color: var(--k);
+}
+.hub:focus-visible {
+  outline: 3px solid var(--splash);
+  outline-offset: 2px;
+}
+.hubCover {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  object-fit: cover;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--k) 60%, transparent);
+}
+.hub .kindCount {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
