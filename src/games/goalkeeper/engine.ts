@@ -87,7 +87,7 @@ export type Shot = {
   /** The body's read: -1 = his hips open to your left, 1 = to your right. `honest` = the shot goes that way. */
   tell: -1 | 1;
   honest: boolean;
-  /** Side-foot (pass clip) or laces (kick clip). */
+  /** Side-foot (the "penalty" clip: longer run-up) or laces (the "jogstrike" clip). */
   foot: "side" | "laces";
   /** km/h at launch, for the pop-up. */
   kmh: number;

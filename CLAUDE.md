@@ -2079,8 +2079,13 @@ the mechanics and accuracy), keeper wears no. 1, shooter a red shirt, different 
   globals WHO/BASE/OUT: clips merged as NLA tracks, scale/location fcurves cleaned (Hips keeps location), shirt hue recoloured, the
   "1" ray-cast-painted onto the texture, hair as a vertex attribute `_HAIR` the shader tints) → `npx @gltf-transform/cli@4 resample`
   + `meshopt` → `public/goalkeeper/keeper.glb` / `kicker.glb` (SOURCE.txt). The rig has no Middle finger bones (Index/Ring/Thumb).
-  Keeper clips: idle, step, catch, diveR, diveL, lowL, lowR, scoop, miss (a high jump), defeat; shooter: idle, backL/backR (walks
-  back), run, kick, pass.
+  Keeper clips: idle, step, catch, diveR, diveL, lowL, lowR, scoop, miss (a high jump), defeat; shooter: idle, backL/backR (backward
+  jogs), jogstrike (2 strides + laces, Mixamo "Strike Foward Jog"), penalty (longer run-up + side-foot, "Soccer Penalty Kick"),
+  pass (unused). Both strike clips carry their OWN run-up: play one of them from the mark (29 Nov 2026 fix: the old code played a
+  strike clip as the "run" and then another strike, so he kicked air, ran again and kicked). The backward jog moves the root at the
+  clip's own speed (measured per loop), never a made-up speed (that was the glide). Builder now `build_char_v2.py`: 2048 px
+  textures, the number projected in the T-pose between the shoulder blades (the old one sat in his shorts). Check clips with the
+  clip viewer `/home/claude/gk/clip/` (sheet.py, back.py) before wiring them.
 - `engine.ts` (pure, shared with the table): `shotFor(seed, n)` (kinds power/place/curl/trick/poach/long, harder with n; `solve`
   finds the launch so the flight with drag, Magnus and knuckle wobble crosses at `aim`; `tell`/`honest` = where his hips point),
   `fly`, `frame` (posts, bar, net), `passAt(shot, z)` (where/when it crosses a plane in front of the line), `contact` (capsules from
@@ -2093,6 +2098,11 @@ the mechanics and accuracy), keeper wears no. 1, shooter a red shirt, different 
   at full stretch; `capture` builds the body capsules each frame), `kicker.ts` (walks back, waits, runs up with the hips' tell,
   strikes on the clip's fastest toe frame), `game.ts` (`mountGoalkeeper(canvas, host)`: input, ball sub-steps at 480 Hz, verdicts,
   attract mode behind the start screen, `teach` ring, `pause`, test hooks `__gk` and `diveTo`/`auto`).
+- Aim assist (29 Nov 2026, Shoaib: "you go past the ball"): a swipe or key sends him that way and `snap` in game.ts aims his gloves
+  at where the ball will really be when it's on that side (within 55 degrees of his line or 1.4 m of the point); a wrong side stays
+  wrong. After the strike, with time to spare he waits and goes so he meets the ball (going at once on slow balls landed him before
+  it arrived). After full stretch a dive is held to 0.25 m past where he met the ball. Check with `/home/claude/gk/view/swipe.py
+  <seed> 0 20 <reaction s>` (a player swiping the right way: 20/16/13 of 20 at 0.15/0.25/0.35 s).
 - Timing rule (the heart of the game): a dive chosen BEFORE the strike is queued and starts when the ball is struck, timed to meet
   it at the gloves' plane (a read of the run-up; a wrong read is still wrong); after the strike he goes at once, up to ~40% quicker
   when the ball is already close, never more. Check with `/home/claude/gk/view/human.py <seed> <from> <to> <reaction s> <aim error m>`

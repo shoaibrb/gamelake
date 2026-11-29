@@ -148,7 +148,7 @@ export class Keeper {
     // time to full stretch: further takes longer (a top-corner stretch about 0.6 s)
     const dist = Math.hypot(T.x - (move === "catch" ? 0 : 0.2 * Math.sign(T.x)), T.y - 1.05);
     const reachIn =
-      move === "catch" ? 0.24 : move === "jump" ? 0.4 : move === "scoop" ? 0.34 : THREE.MathUtils.clamp(0.24 + 0.1 * dist, 0.3, 0.68);
+      move === "catch" ? 0.22 : move === "jump" ? 0.34 : move === "scoop" ? 0.3 : THREE.MathUtils.clamp(0.18 + 0.065 * dist, 0.24, 0.42);
     const local = new THREE.Vector3(Pr.x + dx, Pr.y + dy, r.hands.z + dz);
     const at = local.clone().applyMatrix4(this.a.root.matrixWorld);
     return { move, clip, reachIn, clipReach: r.t, roll, dx, dy, dz, at };
@@ -158,10 +158,11 @@ export class Keeper {
   go(plan: Plan) {
     this.stepping = null;
     this.plan = plan;
+    this.reachHip = null;
     this.since = 0;
     this.act = plan.move;
     // a quick reach plays the wind-up faster; a long wind-up is also entered part way, so the stretch lands on time
-    const rate = THREE.MathUtils.clamp(plan.clipReach / plan.reachIn, 0.7, 2.2);
+    const rate = THREE.MathUtils.clamp(plan.clipReach / plan.reachIn, 0.7, 2.6);
     const at = Math.max(0, plan.clipReach - rate * plan.reachIn);
     this.a.play(plan.clip, { fade: at > 0 ? 0.1 : 0.06, speed: rate, at });
   }
@@ -214,6 +215,22 @@ export class Keeper {
     }
     a.update(dt);
     a.root.updateMatrixWorld(true);
+    // after full stretch a dive's clip keeps sliding sideways a long way (the clip's own landing roll): hold him to about 0.5 m
+    // past where he met the ball, so he lands by the ball, not two metres beyond it
+    if (this.plan && (this.plan.move === "dive" || this.plan.move === "low")) {
+      const act = a.actions[this.plan.clip];
+      const inv = new THREE.Matrix4().copy(a.root.matrixWorld).invert();
+      const hx = a.boneWorld("Hips", new THREE.Vector3()).applyMatrix4(inv).x - a.aim.position.x;
+      if (act && act.time >= this.plan.clipReach) {
+        if (this.reachHip === null) this.reachHip = hx;
+        const side = this.reach[this.plan.clip].side;
+        const over = (hx - this.reachHip) * side - 0.25;
+        if (over > 0) {
+          a.aim.position.x -= over * side;
+          a.root.updateMatrixWorld(true);
+        }
+      }
+    } else this.reachHip = null;
     // the shuffle clip carries its own sideways travel while the root slides too: cancel the clip's so the hips follow the root
     if (this.stepping || this.act === "step") {
       const inv = new THREE.Matrix4().copy(a.root.matrixWorld).invert();
@@ -227,6 +244,7 @@ export class Keeper {
     }
   }
   private hips0: number | null = null;
+  private reachHip: number | null = null;
 
   /** Read the body from the skeleton: call once a frame after update; `parts(f)` mixes last frame's and this frame's. */
   capture(dt: number) {
