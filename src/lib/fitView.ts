@@ -1,5 +1,5 @@
 /**
- * Phones, game page (not full screen): the game sits under the page's header and "Back to games", so its bottom row
+ * Phones, game page (not full screen): the game sits under the page's header, so its bottom row
  * (Hangman's Z–M keys, Crossword's Check, Pool's Spin, Mahjong's Undo …) lay under the fixed tab bar until the player
  * thought to scroll (28 Nov 2026 audit: 30+ of the 45 most played games on a 390 × 844 phone). The header scrolls away on
  * phones, so a little scroll is all it takes: after a tap in the game, if the game would fit between the top of the screen

@@ -1091,36 +1091,6 @@ span.navIcon {
   border-radius: 12px;
   overflow: hidden;
 }
-.back {
-  /* a small pill: only the pill is tappable, never the whole row (it sits in a column that stretches its children) */
-  align-self: flex-start;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  height: 36px;
-  padding: 0 14px 0 9px;
-  border-radius: 18px;
-  background: var(--surface-raised);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  font-weight: 700;
-  font-size: 14px;
-  text-decoration: none;
-  white-space: nowrap;
-  -webkit-tap-highlight-color: transparent;
-}
-.back:hover {
-  border-color: rgba(255, 255, 255, 0.22);
-}
-.back:active {
-  transform: scale(0.96);
-}
-/* phones: a tighter gap under the pill (the game is its own container, so the pill keeps its own row above it) */
-@media (max-width: 640px) {
-  .back {
-    margin-bottom: -8px;
-  }
-}
-
 /* Install (PWA) */
 .installSlot {
   margin-top: var(--space-8);

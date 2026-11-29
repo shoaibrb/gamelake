@@ -95,6 +95,8 @@ type Player = {
 /** Countries whose flag a seat never shows (content rule). */
 const NO_FLAG = new Set(["IL"]);
 /** A filler that hasn't found the table's person here keeps trying this long (a host who parked to play Hops comes back). */
+/** An alarm can fire a moment before its time: a filler this close to due sits down. */
+const FILL_SLACK_MS = 250;
 const FILL_TRY_MS = 10 * 60_000;
 
 /** A public io room in a room list: people in it, its size, when it last reported, and seats handed out since then. */
@@ -1435,7 +1437,8 @@ export class Table extends DurableObject<Env> {
       this.broadcast();
       return;
     }
-    if (s.status === "waiting" && s.fillAt && now >= s.fillAt) this.fillNow(s);
+    // an alarm may wake a few ms early: a filler due now sits down now (the strict check left tables waiting for good)
+    if (s.status === "waiting" && s.fillAt && now >= s.fillAt - FILL_SLACK_MS) this.fillNow(s);
     if ((s.status as State["status"]) === "playing") {
       await this.save();
       this.broadcast();

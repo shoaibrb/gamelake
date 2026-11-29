@@ -204,6 +204,8 @@ export function OnlineOverlay({
     return `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`;
   };
   const [picking, setPicking] = useState(false);
+  /** Posting an open challenge: the card asks only how many players (fillers take every seat nobody takes). */
+  const [posting, setPosting] = useState(false);
   /** Invite screen of a game with options: the host's choices so far. */
   const [opts, setOpts] = useState<TableOptions>(() => ({ ...defaultOptions(game, true, locale), ...preset }));
   const [size, setSize] = useState(meta.seats.min);
@@ -289,6 +291,14 @@ export function OnlineOverlay({
   const hasOptions = !!meta.options && Object.keys(meta.options).length > 0;
   /** Opened from an invite whose table has closed: name who sent it and lead with inviting them back. */
   const closed = table.closedInvite;
+  const post = (n: number | undefined) => {
+    const last = lastSetup(game);
+    const o2 = last?.opts && checkOptions(game, last.opts) ? last.opts : undefined;
+    if (n) saveSetup(game, { size: n, opts: last?.opts });
+    wantPost(game, 0);
+    setPosting(false);
+    void table.invite(n, o2 ?? opts);
+  };
   const inviteFriend = () => (meta.seats.max > meta.seats.min || hasOptions ? setPicking(true) : void table.invite());
 
   if (phase === "idle")
@@ -300,8 +310,8 @@ export function OnlineOverlay({
               <path d="M6 6l12 12M18 6L6 18" />
             </svg>
           </button>
-          <h2 className={o.title} data-ol="title">{picking ? (hasOptions ? t.playFriend : t.seatsTitle) : entering ? t.codeTitle : closed ? t.closedTitle(closed.host) : title}</h2>
-          {!picking && !entering && (closed ? <p className={ms.endBody}>{t.closedBody(closed.host)}</p> : intro && <p className={ms.endBody}>{intro}</p>)}
+          <h2 className={o.title} data-ol="title">{posting ? t.postOpen : picking ? (hasOptions ? t.playFriend : t.seatsTitle) : entering ? t.codeTitle : closed ? t.closedTitle(closed.host) : title}</h2>
+          {!picking && !posting && !entering && (closed ? <p className={ms.endBody}>{t.closedBody(closed.host)}</p> : intro && <p className={ms.endBody}>{intro}</p>)}
           {((problem && !(closed && !picking && !entering)) || badCode) && (
             <p className={o.problem} role="alert">
               {badCode
@@ -375,6 +385,33 @@ export function OnlineOverlay({
                 {t.cancel}
               </button>
             </form>
+          ) : posting ? (
+            <>
+              <div className={o.optGroup} role="radiogroup" aria-label={t.seatsTitle}>
+                <span className={o.optName} data-ol="optname">{t.seatsTitle}</span>
+                <div className={o.pills}>
+                  {sizesOf(game).map((n) => (
+                    <button
+                      key={n}
+                      type="button"
+                      role="radio"
+                      aria-checked={n === size}
+                      className={`${o.pill} ${n === size ? o.pillOn : ""}`}
+                      data-ol="pill"
+                      onClick={() => setSize(n)}
+                    >
+                      {n}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <button type="button" className={`${ms.play} ${o.create}`} data-ol="go" data-post-go="" onClick={() => post(size)}>
+                {t.postOpen}
+              </button>
+              <button type="button" className={o.cancel} data-ol="cancel" onClick={() => setPosting(false)}>
+                {t.cancel}
+              </button>
+            </>
           ) : picking && hasOptions ? (
             <>
               {sizesOf(game).length > 1 && (
@@ -473,14 +510,15 @@ export function OnlineOverlay({
                   className={o.choice}
                   data-ol="choice"
                   onClick={() => {
-                    wantPost(game, 0);
-                    // a challenge never asks "How many players?" or the options (that card said "Play a friend" and
-                    // people waited on it thinking they'd posted): the last setup for this game, else the defaults
+                    // a challenge asks only "How many players?" (games with a choice); the options are the last
+                    // ones used for this game, else the defaults
                     const last = lastSetup(game);
-                    const multi = sizesOf(game).length > 1;
-                    const n = last?.size && sizesOf(game).includes(last.size) ? last.size : meta.seats.min;
-                    const o2 = last?.opts && checkOptions(game, last.opts) ? last.opts : undefined;
-                    void table.invite(multi ? n : undefined, o2 ?? opts);
+                    if (sizesOf(game).length > 1) {
+                      setSize(last?.size && sizesOf(game).includes(last.size) ? last.size : meta.seats.min);
+                      setPosting(true);
+                      return;
+                    }
+                    post(undefined);
                   }}
                 >
                   <span className={o.choiceIcon} aria-hidden="true" data-ol="ico">⚔</span>

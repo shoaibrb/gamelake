@@ -180,6 +180,10 @@ function Tile({ g, locale, big, shine, delay }: { g: WallGame; locale: Locale; b
       className={`${w.tile} ${big ? w.big : ""}`}
       data-game={g.id}
       data-clip={g.clip}
+      // a long press on a phone shows the cover's name and clip, not the browser's link menu
+      onContextMenu={(e) => {
+        if (window.matchMedia("(pointer: coarse)").matches) e.preventDefault();
+      }}
       aria-label={[g.name, t.seats(g.min, g.max), g.plays ? t.plays(fmt(locale, g.plays)) : ""].filter(Boolean).join(", ")}
       style={shine ? ({ "--shine-delay": `${delay ?? 0}s` } as React.CSSProperties) : undefined}
     >

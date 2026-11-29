@@ -162,22 +162,6 @@ export function GameView({ locale, game, variant }: { locale: Locale; game: Game
       <main className={s.main}>
         <div className={s.gameLayout} data-game-layout>
           <div className={s.gameMain}>
-            <Link href={localePath(locale)} className={s.back}>
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M15 5 L8 12 L15 19" />
-              </svg>
-              {t.backToGames}
-            </Link>
             <PlayerFrame
               locale={locale}
               appExtra={

@@ -1085,7 +1085,7 @@ title and category line (`OfflineDownloadButton place="title"` in `.titleActs`, 
 deal runs; in the app's full screen it stays in the bar (`place="bar"`). Nothing floats on a game's edge: a game whose HUD is always on
 screen marks its slot `data-player-tools data-page-tools` and PlayerFrame puts the full-screen button there on the page too (Rooftop
 Scramble). Own-frame games (`noCoach` + `noAudio`) show no line under the game (GameShell's footer row): help lives on the start card
-and in How to play below; controls belong inside the game. Phones: "Back to games" has its own row above the game.
+and in How to play below; controls belong inside the game. No "Back to games" pill above the game (removed 29 Nov 2026, Shoaib).
 **No container inside the container (Shoaib, 21 Nov 2026: "dino game is a container inside its container, that's wrong").** The
 play field IS the frame's table: it fills it edge to edge, with no border, ring, rounded box or padding of its own inside the frame
 (Dino Run, Whack-a-Mole had gold rings). Where the field has a fixed shape, the table hugs it (`min-height: 0`), and in full screen
@@ -4164,6 +4164,16 @@ functions/rt, `SeatInfo.cc`, `.flag` in Online.tsx), so fillers don't stand out.
 - Difficulty: fillers play each game's Hops move (`plugin.bot`), mostly Normal strength. Easy/Hard per filler would need a level in
   each plug-in's `bot`.
 - io finding cards no longer say "You're the first one here" (the people line is left out at 0).
+- Posting a challenge asks only "How many players?" for games with a choice (`posting` in Online.tsx, `post(n)`; options are the
+  last ones used, else the defaults), and fillers take every seat nobody takes (29 Nov 2026, Shoaib).
+- Hops at the table in the real-time duels whose browsers play their own end (Air Hockey, Ping Pong, Table Tennis 3D):
+  `tables/src/plugins/liveBots.ts` plays every seat in `ctx.bots` through the same messages a browser sends, so the referee judges
+  him like a person (29 Nov 2026: fillers sat there and never moved). Medium: a reaction delay per possession (Air Hockey, 1 in 5
+  slow), misses that grow with the rally (Ping Pong, Table Tennis). Any new live game whose plugin doesn't play `ctx.bots` itself
+  needs the same before fillers can sit at it.
+- A Durable Object alarm can wake a few ms before its time: `fillNow` runs within `FILL_SLACK_MS` (250 ms) of `fillAt`. The strict
+  `now >= fillAt` left some posted challenges waiting for good (29 Nov 2026: the "some games bots never join" report). Test every
+  fillable game with `/home/claude/tests/fill/postall.py <list> 0 1` (one browser: several at once delay local alarms).
 - Test `/home/claude/tests/fill/run.py` (wrangler dev 8788 + pages dev 8790: quick match, take a filler's challenge, a public challenge);
   clear D1 `attempts` in .wrangler between many runs (register is rate-limited).
 
