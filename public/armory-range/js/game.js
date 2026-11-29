@@ -938,7 +938,7 @@ function gunFrame() {
   return { F, Fh, left: r.x, top: r.y + r.h - Fh };
 }
 let gunU = 0.5, gunV = 0.45, poseKey = null;
-const GUN_RIGHT = 0.2, GUN_DOWN = 0.16; // frame fractions
+const GUN_RIGHT = 0.2, GUN_DOWN = 0.16, GUN_K = 0.8; // frame fractions
 function gunTarget() {
   const r = L.range, f = gunFrame();
   const ax = cross.on ? cross.x : r.x + r.w / 2, ay = cross.on ? cross.y : r.y + r.h * 0.45;
@@ -951,6 +951,30 @@ function nearest(list, x, cur) { // nearest grid value, with a little stickiness
 }
 function poseImg(art, k) { return img("p/" + prof() + art + "_" + k); }
 function wantPoses(art) { const P = META.pose[prof()]; for (let vi = 0; vi < P.v.length; vi++) for (let ui = 0; ui < P.u.length; ui++) poseImg(art, "" + vi + ui); }
+// The pose is drawn a little smaller than rendered (GUN_K). It shrinks about a point on the barrel's line, so the line
+// still runs through the crosshair: the muzzle itself when it can, else further back along the line, just far enough that
+// the render's cut edges (right and bottom) stay off screen at the furthest the gun slides left or up.
+const shrinkAt = new Map();
+function shrunk(m0, su, sv, f) {
+  const key = m0;
+  let c = shrinkAt.get(key);
+  if (!c || c.L !== L) {
+    const K = GUN_K, mz = m0.mz, b = m0.b, R = b[0] + b[2], B = b[1] + b[3];
+    const minDx = -su, minDy = Math.min(0, (aimTop() - f.top) / f.Fh - sv);
+    let lam = 1;
+    const need = (edge, minD, s0, m) => {
+      if (edge + minD < 1) return; // already on screen before: nothing to hide
+      const want = (1.01 - minD - K * edge) / (1 - K); // the anchor coordinate that keeps it off screen
+      if (m - s0 > 1e-4) lam = Math.max(lam, (want - s0) / (m - s0));
+    };
+    need(R, minDx, su, mz[0]);
+    need(B, minDy, sv, mz[1]);
+    const ax = su + lam * (mz[0] - su), ay = sv + lam * (mz[1] - sv);
+    c = { L, m: { b: [ax + K * (b[0] - ax), ay + K * (b[1] - ay), K * b[2], K * b[3]], mz: [ax + K * (mz[0] - ax), ay + K * (mz[1] - ay)] } };
+    shrinkAt.set(key, c);
+  }
+  return c.m;
+}
 function gunPose(key) {
   const P = META.pose[prof()], art = artOf(S.hand), f = gunFrame();
   let k = key;
@@ -959,7 +983,8 @@ function gunPose(key) {
     const vi = nearest(P.v, gunV, cu ? cu.vi : null), ui = nearest(P.u, gunU, cu ? cu.ui : null);
     k = { art, p: prof(), vi, ui };
   }
-  const m = P.g[k.art][k.vi + "" + k.ui];
+  const m0 = P.g[k.art][k.vi + "" + k.ui];
+  const m = shrunk(m0, P.u[k.ui], P.v[k.vi], f);
   const kick = recoil * f.F * 0.006;
   // the picture slides with the crosshair, but never so far right or down that the gun leaves the screen
   const dx = Math.min(GUN_RIGHT, gunU - P.u[k.ui]), dy = Math.min(GUN_DOWN, gunV - P.v[k.vi]);
