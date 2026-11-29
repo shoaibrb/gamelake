@@ -147,41 +147,29 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Il cruciverba di GameLake è un mini a schema libero: le parole si incrociano su una griglia aperta e le definizioni sono dirette o da completare, senza trucchi enigmistici. Ecco come si gioca:",
+          text: "Il cruciverba di GameLake è sempre uno schema pieno di 9×9, come quelli che gli appassionati conoscono: ogni casella bianca fa parte di una parola orizzontale e di una verticale, e le definizioni sono dirette o da completare, senza trabocchetti criptici. Ecco come si gioca:",
         },
         {
           type: "diagram",
-          diagram: {
-            kind: "crossword",
-            rows: [
-              "GATTO#",
-              "R#####",
-              "ALBERO",
-              "N#####",
-              "O#####",
-            ],
-            active: ["0,0", "1,0", "2,0", "3,0", "4,0"],
-            cursor: "1,0",
-            wrong: ["4,0"],
-          },
-          alt: "Uno schema libero. GATTO corre in alto e ALBERO a metà griglia. Le caselle di 1 verticale, che parte dalla G di GATTO e incrocia la A di ALBERO, sono evidenziate, con la seconda casella selezionata. L'ultima casella della colonna è segnata come sbagliata in rosso.",
-          caption:
-            "1 verticale è selezionata e le sue lettere si incrociano con GATTO e ALBERO. Controlla ha segnalato in rosso l'ultima lettera: la risposta giusta era un'altra.",
+          diagram: { kind: "crossword", rows: ["#ZOO##TOP", "NOR.##E..", "ENT.#AR..", "TAO#.IR##", "##DA...##", "##OR.#BLU", "..EA#.IAN", "..S##.LTO", "IRA##NEO#"], active: ["4,2", "4,3", "4,4", "4,5", "4,6"], cursor: "4,4", wrong: ["6,2"] },
+          alt: "Uno schema di cruciverba 9×9 con caselle nere, riempito in parte. Una parola orizzontale è evidenziata in giallo con la casella vuota successiva in rosa, e una lettera di un'altra parola è rossa con un segno rosso nell'angolo.",
+          caption: "Le caselle gialle sono la parola in cui sei e quella rosa è dove va la prossima lettera. Controlla ha segnato una lettera sbagliata: diventa rossa e ha un segno nell'angolo.",
         },
         {
           type: "ul",
           items: [
-            "**Tocca una casella e scrivi.** Tocca di nuovo la stessa casella per passare da orizzontale a verticale. La definizione attuale compare sopra la tastiera.",
-            "**Spostati tra le definizioni** con le frecce accanto alla definizione, oppure con Tab e Invio da tastiera.",
-            "**Controlla** segna in rosso le lettere sbagliate senza rivelare la risposta. Usalo prima di Rivela.",
-            "**Rivela** inserisce una lettera corretta. Ne hai tre per ogni schema.",
-            "**Dimensioni:** Facile ha 5 parole in una griglia fino a 7×7, Medio 8 parole fino a 9×9 e Difficile 12 parole fino a 11×11. **Ogni giorno** c'è uno schema Medio uguale per tutti, che cambia a mezzanotte.",
-            "**Stelle:** tre se risolvi senza rivelare nulla entro il tempo di riferimento (1:30 in Facile, 3:20 in Medio, 6:00 in Difficile); due con al massimo due lettere rivelate entro il doppio del tempo di riferimento.",
+            "**Tocca una casella e scrivi.** Tocca di nuovo la stessa casella per passare da Orizzontali a Verticali. La definizione attuale compare sopra lo schema, o accanto sul computer.",
+            "**Passa da una definizione all'altra** con le frecce accanto alla definizione, o con Tab e Invio sulla tastiera.",
+            "**Controlla** segna in rosso le lettere sbagliate senza dare la risposta. Usalo prima di Rivela.",
+            "**Rivela** riempie la casella in cui sei, e **Matita** scrive le lettere in grigio finché non sei sicuro.",
+            "**Livelli:** Facile, Medio e Difficile usano lo stesso schema pieno di 9×9; nei livelli più difficili cambiano solo le parole, più rare, e le definizioni, più furbe. Il **cruciverba del giorno** è uno schema Medio, uguale per tutti, che cambia a mezzanotte.",
+            "**Stelle:** tre se risolvi senza rivelare nulla entro il tempo di riferimento (5:00 su Facile, 8:00 su Medio, 12:00 su Difficile); due con al massimo due rivelazioni entro il doppio di quel tempo.",
+            "**Con un amico:** Gioca con un amico ti dà un codice della stanza. In Sfida fate a gara sullo stesso schema; in Insieme riempite uno schema solo, fianco a fianco.",
           ],
         },
         {
           type: "p",
-          text: "Le definizioni sono scritte separatamente per ognuna delle sei lingue di GameLake, quindi il cruciverba in italiano è uno schema a sé, non una traduzione.",
+          text: "Le definizioni sono scritte separatamente per ognuna delle dodici lingue di GameLake, quindi il cruciverba in italiano è uno schema a sé, non una traduzione.",
         },
       ],
     },
@@ -218,7 +206,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Su GameLake c'è un cruciverba gratuito ogni giorno?",
-      "Sì. Il mini Cruciverba del giorno è gratuito, cambia a mezzanotte ed è uguale per tutti i giocatori. Puoi anche giocare quanti schemi vuoi in Facile, Medio e Difficile.",
+      "Sì. Il cruciverba del giorno è gratuito, cambia a mezzanotte ed è uguale per tutti i giocatori. Puoi anche giocare quanti schemi vuoi in Facile, Medio e Difficile.",
     ],
   ],
   related: [

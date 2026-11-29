@@ -82,7 +82,7 @@ const article: TranslatedArticle = {
       heading: "Como melhorar nas palavras cruzadas",
       blocks: [
         { type: "p", text: "Faça uma cruzadinha por dia. As palavras cruzadas repetem sempre as mesmas palavras úteis (ASA, OCA, ERA, ANO, ARA), e o hábito diário ensina essas palavras rápido. Leia as respostas das dicas que você errou: na semana seguinte elas virão na hora. Nosso [guia passo a passo de palavras cruzadas](/pt/guias/como-fazer-palavras-cruzadas/) reúne as palavras curtas que todo jogador acaba aprendendo." },
-        { type: "tip", text: "As [palavras cruzadas diárias do GameLake](/pt/jogos/palavras-cruzadas/) trazem um quadro novo por dia, o mesmo para todo mundo. Verificar marca as letras erradas, Revelar preenche uma letra (três por quadro), e menos revelações e menos tempo valem mais estrelas." },
+        { type: "tip", text: "As [palavras cruzadas diárias do GameLake](/pt/jogos/palavras-cruzadas/) trazem um quadro novo por dia, o mesmo para todo mundo. Conferir marca as letras erradas, Revelar preenche uma letra, e menos revelações e menos tempo valem mais estrelas." },
       ],
     },
   ],

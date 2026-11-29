@@ -151,46 +151,33 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "La mini-grille du jour de GameLake",
+      heading: "La grille du jour de GameLake",
       blocks: [
         {
           type: "p",
-          text: "Les mots croisés de GameLake sont une mini-grille libre et accessible : les mots se croisent sur une grille ouverte, avec des définitions simples, sans pièges de mots croisés « cryptés ». Voici comment on y joue :",
+          text: "Les mots croisés de GameLake sont toujours une grille pleine de 9×9, comme les amateurs les connaissent : chaque case blanche appartient à un mot horizontal et à un mot vertical, et les définitions sont directes ou à compléter, sans pièges cryptiques. Voici comment on joue :",
         },
         {
           type: "diagram",
-          diagram: {
-            kind: "crossword",
-            rows: [
-              "##S#####",
-              "##I#.###",
-              "TIGRE###",
-              "##N#.###",
-              "##ETOILE",
-              "####.###",
-            ],
-            active: ["1,4", "2,4", "3,4", "4,4", "5,4"],
-            cursor: "1,4",
-            wrong: ["0,2", "1,2"],
-          },
-          alt: "Une grille de mots croisés libre. TIGRE est placé horizontalement au milieu et ETOILE en bas. Les cases du 2 vertical, qui croise le E de TIGRE et le O d'ETOILE, sont teintées, et sa case du haut est sélectionnée. Dans le 1 vertical, les lettres S, I, G, N, E ont été tapées, et le S et le I sont marqués faux en rouge.",
-          caption:
-            "Le 2 vertical (« Gros fruit juteux ») est sélectionné, et le E de TIGRE et le O d'ETOILE sont déjà en place. Vérifier a signalé deux lettres dans le 1 vertical : le grand oiseau blanc, c'est CYGNE, pas SIGNE.",
+          diagram: { kind: "crossword", rows: ["#BAS##BOF", "VAS.##A..", "INS..LL..", "ACE#.ON##", "##MA...##", "##BI.#ALU", "..EL..ION", "..E##.RNE", "IDE##REG#"], active: ["4,2", "4,3", "4,4", "4,5", "4,6"], cursor: "4,4", wrong: ["6,2"] },
+          alt: "Une grille de mots croisés de 9×9 avec des cases noires, en partie remplie. Un mot horizontal est surligné en jaune avec la case vide suivante en rose, et une lettre d'un autre mot est en rouge avec un fanion rouge dans son coin.",
+          caption: "Les cases jaunes sont le mot où vous êtes et la case rose est celle de votre prochaine lettre. Vérifier a signalé une lettre fausse : elle passe en rouge avec un fanion dans son coin.",
         },
         {
           type: "ul",
           items: [
-            "**Touchez une case et tapez.** Touchez de nouveau la même case pour passer d'horizontal à vertical. La définition en cours s'affiche au-dessus du clavier.",
-            "**Passez d'une définition à l'autre** avec les flèches à côté de la définition, ou Tab et Entrée au clavier.",
-            "**Vérifier** marque en rouge les lettres fausses sans donner la réponse. Utilisez-le avant Révéler.",
-            "**Révéler** remplit une lettre juste. Vous en avez trois par grille.",
-            "**Tailles :** Facile place 5 mots dans une grille de 7×7 au plus, Moyen 8 mots jusqu'à 9×9, et Difficile 12 mots jusqu'à 11×11. La **grille du jour** est une grille Moyen, la même pour tous, qui change à minuit.",
-            "**Étoiles :** trois si vous finissez sans rien révéler dans le temps de référence (1 min 30 en Facile, 3 min 20 en Moyen, 6 min en Difficile) ; deux avec au plus deux lettres révélées en moins du double de ce temps.",
+            "**Touchez une case et tapez.** Touchez-la de nouveau pour passer d'Horizontalement à Verticalement. La définition en cours s'affiche au-dessus de la grille, ou à côté sur ordinateur.",
+            "**Passez d'une définition à l'autre** avec les flèches à côté de la définition, ou avec Tab et Entrée au clavier.",
+            "**Vérifier** signale en rouge les lettres fausses sans donner la réponse. Utilisez-le avant Révéler.",
+            "**Révéler** remplit la case où vous êtes, et **Crayon** écrit les lettres en gris tant que vous n'êtes pas sûr.",
+            "**Niveaux :** Facile, Moyen et Difficile utilisent la même grille pleine de 9×9 ; les niveaux plus durs n'ont que des mots plus rares et des définitions plus malignes. La **grille du jour** est une grille Moyen, la même pour tous, qui change à minuit.",
+            "**Étoiles :** trois pour une grille finie sans révélation dans le temps de référence (5:00 en Facile, 8:00 en Moyen, 12:00 en Difficile) ; deux pour deux révélations au plus en deux fois ce temps.",
+            "**Avec un ami :** Jouer avec un ami vous donne un code de salle. En Défi, vous faites la course sur la même grille ; en Ensemble, vous remplissez une seule grille côte à côte.",
           ],
         },
         {
           type: "p",
-          text: "Les définitions sont écrites séparément pour chacune des six langues de GameLake : les mots croisés en français sont une grille à part entière, pas une traduction.",
+          text: "Les définitions sont écrites séparément pour chacune des douze langues de GameLake : les mots croisés en français sont une grille à part entière, pas une traduction.",
         },
       ],
     },
@@ -227,7 +214,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Y a-t-il des mots croisés du jour gratuits sur GameLake ?",
-      "Oui. La mini-grille du jour est gratuite, change à minuit et est la même pour tous les joueurs. Vous pouvez aussi jouer à volonté en Facile, Moyen et Difficile.",
+      "Oui. La grille du jour est gratuite, change à minuit et est la même pour tous les joueurs. Vous pouvez aussi jouer autant de grilles que vous voulez en Facile, Moyen et Difficile.",
     ],
   ],
   related: [

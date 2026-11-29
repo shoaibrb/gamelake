@@ -727,99 +727,60 @@ export function crosswordNumbers(rows: string[]): Record<string, number> {
   return out;
 }
 
-/** The "Morning Paper" look of the game: newsprint, black squares, the word in pale yellow, the square in marigold, red pencil. */
+/** The "Highlighter" look of the game: an ink frame, white squares, ink black squares, the word you're in in yellow, the square you're on in pink, wrong letters in red with a corner flag. */
 export function Crossword({ d, alt }: { d: CrosswordDiagram; alt: string }) {
   const rows = d.rows.length;
   const cols = d.rows[0].length;
   const S = 44;
-  const pad = 8;
-  const W = cols * S + pad * 2;
-  const H = rows * S + pad * 2;
+  const gap = 2;
+  const frame = 3;
+  const shadow = 8;
+  const gw = cols * S + (cols - 1) * gap + frame * 2;
+  const gh = rows * S + (rows - 1) * gap + frame * 2;
+  const pad = 10;
+  const W = gw + pad * 2 + shadow;
+  const H = gh + pad * 2 + shadow;
   const nums = crosswordNumbers(d.rows);
   const active = new Set(d.active ?? []);
   const wrong = new Set(d.wrong ?? []);
+  const ink = "#15171c";
+  const at = (n: number) => pad + frame + n * (S + gap);
   return (
-    <Svg alt={alt} viewBox={`0 0 ${W} ${H}`} maxWidth={Math.min(400, W)}>
-      <rect width={W} height={H} rx={14} fill="#e9e2d0" />
-      {d.blocks && (
-        <rect
-          x={pad - 3}
-          y={pad - 3}
-          width={cols * S + 6}
-          height={rows * S + 6}
-          fill="#1d1d1b"
-          stroke="#1d1d1b"
-          strokeWidth={3}
-        />
-      )}
+    <Svg alt={alt} viewBox={`0 0 ${W} ${H}`} maxWidth={Math.min(420, W)}>
+      <rect width={W} height={H} rx={14} fill="#f3f3ef" />
+      <rect x={pad + shadow} y={pad + shadow} width={gw} height={gh} rx={6} fill={ink} />
+      <rect x={pad} y={pad} width={gw} height={gh} rx={6} fill={ink} />
       {d.rows.map((row, r) =>
         Array.from(row).map((ch, c) => {
           const k = `${r},${c}`;
-          const x = pad + c * S;
-          const y = pad + r * S;
-          if (ch === "#")
-            return d.blocks ? (
-              <rect
-                key={k}
-                x={x}
-                y={y}
-                width={S}
-                height={S}
-                fill="#1d1d1b"
-                stroke="#1d1d1b"
-                strokeWidth={2}
-              />
-            ) : null;
-          const fill =
-            d.cursor === k ? "#f6c94c" : active.has(k) ? "#fff1a8" : "#fbf8f0";
+          const x = at(c);
+          const y = at(r);
+          if (ch === "#") return null;
+          const fill = d.cursor === k ? "#ff8cc6" : active.has(k) ? "#fff27a" : "#ffffff";
+          const bad = wrong.has(k);
           return (
             <g key={k}>
-              <rect
-                x={x + 1}
-                y={y + 1}
-                width={S - 2}
-                height={S - 2}
-                rx={d.blocks ? 0 : 5}
-                fill={fill}
-                stroke="#1d1d1b"
-                strokeWidth={2}
-              />
+              <rect x={x} y={y} width={S} height={S} rx={2} fill={fill} />
               {nums[k] && (
-                <text
-                  x={x + 5}
-                  y={y + 14}
-                  fontSize={12}
-                  fontWeight={700}
-                  fill="#1d1d1b"
-                >
+                <text x={x + 4} y={y + 13} fontSize={11} fontWeight={600} fill={d.cursor === k ? ink : "#4a4f59"}>
                   {nums[k]}
                 </text>
               )}
               {ch !== "." && (
                 <text
                   x={x + S / 2}
-                  y={y + S / 2 + 4}
+                  y={y + S / 2 + 3}
                   dy="0.35em"
                   textAnchor="middle"
-                  fontSize={22}
-                  fontWeight={800}
-                  fontFamily="Georgia, 'Times New Roman', serif"
-                  fill={wrong.has(k) ? "#c8402e" : "#1d1d1b"}
+                  fontSize={24}
+                  fontWeight={700}
+                  fontFamily="'Schibsted Grotesk', system-ui, sans-serif"
+                  fill={bad ? "#b3261e" : ink}
                 >
                   {ch}
                 </text>
               )}
-              {wrong.has(k) && (
-                <line
-                  x1={x + 9}
-                  y1={y + S - 9}
-                  x2={x + S - 9}
-                  y2={y + 9}
-                  stroke="#c8402e"
-                  strokeWidth={2.5}
-                  strokeLinecap="round"
-                />
-              )}
+              {bad && <path d={`M${x + S - 11} ${y}H${x + S}V${y + 11}Z`} fill="#b3261e" />}
             </g>
           );
         }),

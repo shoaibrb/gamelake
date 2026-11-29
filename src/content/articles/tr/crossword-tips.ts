@@ -82,7 +82,7 @@ const article: TranslatedArticle = {
       heading: "Bulmacada nasıl gelişilir",
       blocks: [
         { type: "p", text: "Her gün küçük bir bulmaca çöz. Bulmacalar aynı kullanışlı kelimeleri tekrar tekrar kullanır (ATA, ANA, OBA, ALA, ARI) ve günlük alışkanlık bunları çabuk öğretir. Bilemediğin ipuçlarının cevaplarını oku: gelecek hafta hemen aklına gelirler. [Adım adım bulmaca rehberimiz](/tr/rehberler/bulmaca-nasil-cozulur/) her bulmacacının öğrendiği kısa kelimeleri toplar." },
-        { type: "tip", text: "[GameLake Günlük Bulmaca](/tr/oyunlar/bulmaca/) her gün herkes için aynı olan yeni bir bulmaca sunar. Kontrol et yanlış harfleri işaretler, Göster bir harf doldurur (bulmaca başına üç), daha az gösterme ve daha kısa süre daha çok yıldız kazandırır." },
+        { type: "tip", text: "[GameLake Günlük Bulmaca](/tr/oyunlar/bulmaca/) her gün herkes için aynı olan yeni bir bulmaca sunar. Kontrol et yanlış harfleri işaretler, Göster bir harf doldurur, daha az gösterme ve daha kısa süre daha çok yıldız kazandırır." },
       ],
     },
   ],

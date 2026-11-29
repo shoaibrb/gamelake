@@ -82,7 +82,7 @@ const article: TranslatedArticle = {
       heading: "Comment progresser aux mots croisés",
       blocks: [
         { type: "p", text: "Faites une petite grille chaque jour. Les mots croisés réutilisent sans cesse les mêmes mots pratiques (ÈRE, ÉTÉ, ÂNE, OSE, IRE, ÉMU), et l'habitude quotidienne vous les apprend vite. Lisez les réponses des définitions manquées : la semaine suivante, elles viendront tout de suite. Notre [guide pas à pas des mots croisés](/fr/guides/comment-faire-des-mots-croises/) liste les mots courts que tout cruciverbiste finit par connaître." },
-        { type: "tip", text: "Les [mots croisés du jour de GameLake](/fr/jeux/mots-croises/) proposent une nouvelle grille chaque jour, la même pour tous. Vérifier signale les lettres fausses, Révéler en remplit une (trois par grille), et moins de révélations et un temps plus court rapportent plus d'étoiles." },
+        { type: "tip", text: "Les [mots croisés du jour de GameLake](/fr/jeux/mots-croises/) proposent une nouvelle grille chaque jour, la même pour tous. Vérifier signale les lettres fausses, Révéler en remplit une, et moins de révélations et un temps plus court rapportent plus d'étoiles." },
       ],
     },
   ],

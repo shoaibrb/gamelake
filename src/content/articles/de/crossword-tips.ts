@@ -82,7 +82,7 @@ const article: TranslatedArticle = {
       heading: "So wirst du besser im Kreuzworträtsel",
       blocks: [
         { type: "p", text: "Löse jeden Tag ein kleines Rätsel. Kreuzworträtsel verwenden immer wieder dieselben praktischen Wörter (AAL, EGEL, IGEL, OASE, ARIE, UHU), und die tägliche Gewohnheit bringt sie dir schnell bei. Lies die Lösungen der Fragen, die du nicht wusstest: Nächste Woche fallen sie dir sofort ein. Unsere [Schritt-für-Schritt-Anleitung zum Kreuzworträtsel](/de/ratgeber/kreuzwortraetsel-loesen/) listet die kurzen Wörter, die jeder Rätselfreund lernt." },
-        { type: "tip", text: "Das [tägliche Kreuzworträtsel von GameLake](/de/spiele/kreuzwortraetsel/) bringt jeden Tag ein neues Rätsel, für alle dasselbe. Prüfen markiert falsche Buchstaben, Aufdecken trägt einen ein (drei pro Rätsel), und weniger Aufdecken und eine kürzere Zeit bringen mehr Sterne." },
+        { type: "tip", text: "Das [tägliche Kreuzworträtsel von GameLake](/de/spiele/kreuzwortraetsel/) bringt jeden Tag ein neues Rätsel, für alle dasselbe. Prüfen markiert falsche Buchstaben, Aufdecken trägt einen ein, und weniger Aufdecken und eine kürzere Zeit bringen mehr Sterne." },
       ],
     },
   ],

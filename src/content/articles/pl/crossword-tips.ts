@@ -85,7 +85,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "[Krzyżówka dnia na GameLake](/pl/gry/krzyzowki/) to nowa łamigłówka każdego dnia, taka sama dla wszystkich. Sprawdź zaznacza błędne litery, Odkryj wpisuje jedną (trzy na krzyżówkę), a im mniej odkryć i krótszy czas, tym więcej gwiazdek.",
+          text: "[Krzyżówka dnia na GameLake](/pl/gry/krzyzowki/) to nowa łamigłówka każdego dnia, taka sama dla wszystkich. Sprawdź zaznacza błędne litery, Odkryj wpisuje jedną, a im mniej odkryć i krótszy czas, tym więcej gwiazdek.",
         },
       ],
     },

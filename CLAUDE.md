@@ -4321,3 +4321,9 @@ Morning Paper game for every page except the Christmas and Valentine variants (t
 - Saves `gl-cw9-save-<l>`, solved `gl-cw9-solved-<l>-<d>`, settings `gl-cw9-set` (skip filled, jump, show mistakes, timer), pick
   `gl-cw9-pick`, best times `gl-cw9-best-<d>`; boards `crossword-easy|medium|hard` + daily (score: base by difficulty + time bonus − revealed letters). Fonts Instrument Serif + Schibsted Grotesk
   self-hosted (`/fonts/crossword.css`).
+- The Christmas and Valentine pages still run the old game (`Crossword.tsx`, `CrosswordSwitch` loads one or the other): Shoaib left
+  them as they are (29 Nov 2026: hardly played or searched). Don't revamp them unless he asks.
+- Cover = a real Medium grid of the English library drawn in the Highlighter look by `/home/claude/tools/cw2/articles_cover/cover/gen.py
+  <grid index> <letters typed>` (38 4 now; covers.js `crosswordN` is the old newspaper art, not used). The guide diagram kind `crossword`
+  draws the same look (GridDiagrams.tsx; `blocks` is ignored now, "#" is always a black square); the articles' "GameLake's crossword"
+  section (how-to-do-a-crossword-puzzle, 10 languages) is written by `articles_cover/apply.py` from `texts.py`.

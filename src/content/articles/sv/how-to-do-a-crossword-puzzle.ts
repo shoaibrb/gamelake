@@ -154,46 +154,33 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "Så löser du GameLakes dagliga minikorsord",
+      heading: "Så löser du GameLakes dagliga korsord",
       blocks: [
         {
           type: "p",
-          text: "GameLakes korsord är ett vänligt, fritt minikorsord: orden korsar varandra på ett öppet rutnät, och ledtrådarna är raka definitioner och ord som saknas, utan kryptiska trick. Så här spelas det:",
+          text: "GameLakes korsord är alltid ett fullt 9×9-rutnät, så som korsordsvänner känner det: varje vit ruta hör till både ett vågrätt och ett lodrätt ord, och ledtrådarna är raka förklaringar eller luckor att fylla i, utan kluriga ordlekar. Så här spelar du:",
         },
         {
           type: "diagram",
-          diagram: {
-            kind: "crossword",
-            rows: [
-              "##ZEBRA",
-              ".###A##",
-              "STRAND#",
-              ".#E#.##",
-              ".#S#.##",
-              "##T####",
-            ],
-            active: ["1,0", "2,0", "3,0", "4,0"],
-            cursor: "1,0",
-            wrong: ["4,2"],
-          },
-          alt: "Ett fritt korsordsrutnät. ZEBRA går vågrätt överst och STRAND vågrätt i mitten. Rutorna i 3 lodrätt, som korsar S i STRAND, är färgade och dess översta ruta är markerad. I 5 lodrätt har bokstäverna R, E, S, T skrivits in och S är markerat som fel i rött.",
-          caption:
-            "3 lodrätt (”Räven raskar över ___”) är markerad, och S från STRAND ligger redan på plats. Kontrollera har flaggat S i 5 lodrätt: ”inte smutsig” är RENT, inte REST.",
+          diagram: { kind: "crossword", rows: ["#DUM##STO", "LUTA##...", "ÖGONB....", "KAM#RY...", "###.O.###", "....N#LUT", "....ERESA", "...##ÅTER", "AGG##DAL#"], active: ["3,4", "3,5", "3,6", "3,7", "3,8"], cursor: "3,6", wrong: ["6,4"] },
+          alt: "Ett korsord på 9×9 med svarta rutor, delvis ifyllt. Ett vågrätt ord är markerat i gult med nästa tomma ruta i rosa, och en bokstav i ett annat ord är röd med en röd flagga i hörnet.",
+          caption: "De gula rutorna är ordet du står i och den rosa rutan är där nästa bokstav hamnar. Kontrollera har markerat en bokstav som fel: den blir röd och får en flagga i hörnet.",
         },
         {
           type: "ul",
           items: [
-            "**Tryck på en ruta och skriv.** Tryck på samma ruta igen för att växla mellan vågrätt och lodrätt. Den aktuella ledtråden visas ovanför tangentbordet.",
-            "**Flytta mellan ledtrådar** med pilarna bredvid ledtråden, eller med Tab och Enter på ett tangentbord.",
-            "**Kontrollera** markerar felaktiga bokstäver med rött utan att avslöja svaret. Använd den före Avslöja.",
-            "**Avslöja** fyller i en rätt bokstav. Du får tre per pussel.",
-            "**Storlekar:** Lätt rymmer 5 ord i ett rutnät på upp till 7×7, Medel 8 ord upp till 9×9 och Svår 12 ord upp till 11×11. **Dagligen** är ett Medel-pussel som är detsamma för alla och byts vid midnatt.",
-            "**Stjärnor:** tre för att lösa utan avslöjade bokstäver inom måltiden (1:30 på Lätt, 3:20 på Medel, 6:00 på Svår) och två för högst två avslöjanden inom dubbla måltiden.",
+            "**Tryck på en ruta och skriv.** Tryck på samma ruta igen för att byta mellan vågrätt och lodrätt. Ledtråden du står på visas ovanför rutnätet, eller bredvid på en dator.",
+            "**Byt ledtråd** med pilarna bredvid ledtråden, eller med Tab och Enter på tangentbordet.",
+            "**Kontrollera** markerar fel bokstäver i rött utan att avslöja svaret. Använd det före Visa.",
+            "**Visa** fyller i rutan du står på, och med **Blyerts** skriver du bokstäver i grått när du är osäker.",
+            "**Nivåer:** Lätt, Medel och Svår använder samma fulla 9×9-rutnät; på de svårare nivåerna är bara orden ovanligare och ledtrådarna listigare. **Dagens korsord** är ett rutnät på Medel, samma för alla, och byts vid midnatt.",
+            "**Stjärnor:** tre om du löser det utan att visa något inom normaltiden (5:00 på Lätt, 8:00 på Medel, 12:00 på Svår); två om du visar högst två rutor inom dubbla normaltiden.",
+            "**Med en vän:** Spela med en vän ger dig en rumskod. I Utmaning tävlar ni på samma rutnät; i Tillsammans fyller ni ett rutnät sida vid sida.",
           ],
         },
         {
           type: "p",
-          text: "Ledtrådarna skrivs separat för vart och ett av GameLakes sex språk, så det svenska eller tyska korsordet är ett eget pussel och ingen översättning.",
+          text: "Ledtrådarna skrivs separat för vart och ett av GameLakes tolv språk, så det svenska eller tyska korsordet är ett eget pussel och ingen översättning.",
         },
       ],
     },
@@ -230,7 +217,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Finns det ett gratis dagligt korsord på GameLake?",
-      "Ja. Det dagliga minikorsordet (Dagligen) är gratis, byts vid midnatt och är detsamma för alla spelare. Du kan också spela obegränsat med Lätt, Medel och Svår.",
+      "Ja. Dagens korsord är gratis, byts vid midnatt och är detsamma för alla spelare. Du kan också spela hur många rutnät du vill på Lätt, Medel och Svår.",
     ],
   ],
   related: [

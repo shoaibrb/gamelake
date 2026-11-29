@@ -140,46 +140,33 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "Jak rozwiązywać codzienną minikrzyżówkę GameLake",
+      heading: "Jak rozwiązywać codzienną krzyżówkę GameLake",
       blocks: [
         {
           type: "p",
-          text: "Krzyżówka w GameLake to przyjazna minikrzyżówka o swobodnym układzie: słowa krzyżują się na otwartej siatce, a definicje to zwykłe opisy i uzupełnienia, bez szarad. Tak wygląda gra:",
+          text: "Krzyżówka GameLake to zawsze pełna siatka 9×9, taka, jaką znają miłośnicy krzyżówek: każde białe pole należy do hasła poziomego i pionowego, a definicje są proste lub do uzupełnienia, bez zagadkowych sztuczek. Tak się w nią gra:",
         },
         {
           type: "diagram",
-          diagram: {
-            kind: "crossword",
-            rows: [
-              "##ŻABA##",
-              "####R###",
-              "##KOZA##",
-              "##O#E###",
-              "##R#G###",
-              "##A#####",
-            ],
-            active: ["0,4", "1,4", "2,4", "3,4", "4,4"],
-            cursor: "0,4",
-            wrong: ["3,2"],
-          },
-          alt: "Swobodna siatka krzyżówki. ŻABA biegnie u góry, a KOZA w środku. Kratki hasła 2 pionowo, które schodzi z litery B w ŻABA i krzyżuje się z literą Z w KOZA, są podświetlone, a jego górna kratka jest zaznaczona. W haśle 3 pionowo wpisano litery K, O, R, A, a O jest oznaczone na czerwono jako błędne.",
-          caption:
-            "Zaznaczona jest definicja 2 pionowo („Skraj jeziora, gdzie kończy się woda”), a litera Z z hasła KOZA jest już na miejscu. Sprawdzenie wskazało O w haśle 3 pionowo: ptak, który znosi jaja, to KURA, nie KORA.",
+          diagram: { kind: "crossword", rows: ["NASZ#LAT#", "AKT.#UP..", "STE.#DA..", "##R..#R..", "##OS...##", "..W#..T##", "..EP#.URA", "..NA#.RAN", "#SYN#TAKI"], active: ["4,2", "4,3", "4,4", "4,5", "4,6"], cursor: "4,4", wrong: ["6,2"] },
+          alt: "Siatka krzyżówki 9×9 z czarnymi polami, częściowo wypełniona. Jedno hasło poziome jest zaznaczone na żółto, a następne puste pole na różowo; jedna litera w innym haśle jest czerwona i ma czerwony znaczek w rogu.",
+          caption: "Żółte pola to hasło, w którym jesteś, a różowe to miejsce na następną literę. Sprawdź oznaczyło jedną literę jako błędną: robi się czerwona i dostaje znaczek w rogu.",
         },
         {
           type: "ul",
           items: [
-            "**Stuknij kratkę i pisz.** Stuknij tę samą kratkę ponownie, żeby przełączyć między poziomem a pionem. Aktualna definicja widnieje nad klawiaturą.",
-            "**Przechodź między definicjami** strzałkami obok definicji albo klawiszami Tab i Enter na klawiaturze.",
-            "**Sprawdź** zaznacza błędne litery na czerwono, nie zdradzając odpowiedzi. Użyj tego przed opcją Odkryj.",
-            "**Odkryj** wpisuje jedną poprawną literę. Na jedną krzyżówkę masz trzy takie podpowiedzi.",
-            "**Rozmiary:** Łatwy mieści 5 haseł w siatce do 7×7, Średni 8 haseł do 9×9, a Trudny 12 haseł do 11×11. **Codzienna** to krzyżówka na poziomie średnim, taka sama dla wszystkich, zmieniająca się o północy.",
-            "**Gwiazdki:** trzy za rozwiązanie bez odkrywania liter w czasie wzorcowym (1:30 na poziomie łatwym, 3:20 na średnim, 6:00 na trudnym); dwie za najwyżej dwie odkryte litery w czasie do dwukrotności wzorcowego.",
+            "**Dotknij pola i pisz.** Dotknij tego samego pola jeszcze raz, by przejść z poziomu do pionu. Bieżąca definicja jest nad siatką, a na komputerze obok niej.",
+            "**Przechodź między definicjami** strzałkami obok definicji albo klawiszami Tab i Enter.",
+            "**Sprawdź** zaznacza na czerwono błędne litery, nie zdradzając odpowiedzi. Użyj go przed Odkryj.",
+            "**Odkryj** wypełnia pole, na którym jesteś, a **Ołówek** wpisuje litery na szaro, gdy nie masz pewności.",
+            "**Poziomy:** Łatwy, Średni i Trudny używają tej samej pełnej siatki 9×9; na trudniejszych poziomach są tylko rzadsze słowa i podchwytliwsze definicje. **Krzyżówka dnia** to siatka na poziomie Średnim, taka sama dla wszystkich, zmienia się o północy.",
+            "**Gwiazdki:** trzy za rozwiązanie bez odkrywania w czasie bazowym (5:00 na Łatwym, 8:00 na Średnim, 12:00 na Trudnym); dwie za najwyżej dwa odkrycia w podwójnym czasie bazowym.",
+            "**Ze znajomym:** Zagraj ze znajomym daje ci kod pokoju. W Wyzwaniu ścigacie się na tej samej siatce, a w trybie Razem wypełniacie jedną siatkę wspólnie.",
           ],
         },
         {
           type: "p",
-          text: "Definicje powstają osobno dla każdego z sześciu języków GameLake, więc polska krzyżówka to osobna łamigłówka, a nie tłumaczenie.",
+          text: "Definicje powstają osobno dla każdego z dwunastu języków GameLake, więc polska krzyżówka to osobna łamigłówka, a nie tłumaczenie.",
         },
       ],
     },
@@ -216,7 +203,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Czy w GameLake jest darmowa codzienna krzyżówka?",
-      "Tak. Codzienna minikrzyżówka jest darmowa, zmienia się o północy i jest taka sama dla wszystkich graczy. Możesz też grać bez limitu w łatwe, średnie i trudne krzyżówki.",
+      "Tak. Krzyżówka dnia jest darmowa, zmienia się o północy i jest taka sama dla wszystkich graczy. Możesz też grać bez limitu w łatwe, średnie i trudne siatki.",
     ],
   ],
   related: [

@@ -84,7 +84,7 @@ const article: Article = {
         },
         {
           type: "tip",
-          text: "The [GameLake daily crossword](/games/crossword/) is a new puzzle every day, the same for everyone. Check marks wrong letters, Reveal fills one in (three per puzzle), and fewer reveals and a quicker time earn more stars.",
+          text: "The [GameLake daily crossword](/games/crossword/) is a new puzzle every day, the same for everyone. Check marks wrong letters, Reveal fills one in, and fewer reveals and a quicker time earn more stars.",
         },
       ],
     },

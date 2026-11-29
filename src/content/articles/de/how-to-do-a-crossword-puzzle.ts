@@ -149,46 +149,33 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "Das tägliche Mini-Kreuzworträtsel bei GameLake",
+      heading: "Das tägliche Kreuzworträtsel bei GameLake",
       blocks: [
         {
           type: "p",
-          text: "Das Kreuzworträtsel von GameLake ist ein freundliches, frei geformtes Mini-Rätsel: Die Wörter kreuzen sich auf einem offenen Gitter, und die Fragen sind einfache Umschreibungen ohne Um-die-Ecke-Denken. So wird gespielt:",
+          text: "Das Kreuzworträtsel von GameLake ist immer ein volles 9×9-Gitter, wie Rätselfreunde es kennen: Jedes weiße Feld gehört zu einem waagerechten und einem senkrechten Wort, und die Fragen sind direkte Umschreibungen oder Lückentexte, ohne Um-die-Ecke-Tricks. So wird gespielt:",
         },
         {
           type: "diagram",
-          diagram: {
-            kind: "crossword",
-            rows: [
-              "##BLUME",
-              "#.###E#",
-              "#.#.#H#",
-              "REIHER#",
-              "#.#.###",
-              "#.#####",
-            ],
-            active: ["1,1", "2,1", "3,1", "4,1", "5,1"],
-            cursor: "1,1",
-            wrong: ["2,5"],
-          },
-          alt: "Ein frei geformtes Kreuzworträtsel. BLUME läuft oben waagerecht und REIHER waagerecht durch die Mitte. Die Kästchen von 3 senkrecht, das durch das erste E von REIHER läuft, sind eingefärbt, das oberste ist ausgewählt. In 2 senkrecht stehen die Buchstaben M, E, H, R, und das H ist rot als falsch markiert.",
-          caption:
-            "3 senkrecht („Funkelt am Nachthimmel“) ist ausgewählt, das E aus REIHER steht schon. Prüfen hat das H in 2 senkrecht markiert: Großes Salzwasser ist das MEER, nicht MEHR.",
+          diagram: { kind: "crossword", rows: ["ABER##RUF", "LIGA##...", "BOOT.#...", "###S.S...", "#ST.....#", "...M.R###", "...#.ETIO", "...##NASS", "GEN##DUTT"], active: ["4,1", "4,2", "4,3", "4,4", "4,5", "4,6", "4,7"], cursor: "4,3", wrong: ["6,5"] },
+          alt: "Ein 9×9-Kreuzworträtsel mit schwarzen Feldern, teilweise ausgefüllt. Ein waagerechtes Wort ist gelb markiert, das nächste leere Feld rosa, und ein Buchstabe in einem anderen Wort ist rot mit einer roten Ecke.",
+          caption: "Die gelben Felder sind das Wort, in dem du gerade bist, und das rosa Feld ist der Platz für deinen nächsten Buchstaben. Prüfen hat einen Buchstaben als falsch markiert: Er wird rot und bekommt eine rote Ecke.",
         },
         {
           type: "ul",
           items: [
-            "**Tippe auf ein Kästchen und schreib.** Tippst du dasselbe Kästchen nochmal an, wechselst du zwischen waagerecht und senkrecht. Die aktuelle Frage steht über der Tastatur.",
-            "**Zwischen Fragen wechseln** kannst du mit den Pfeilen neben der Frage oder mit Tab und Enter auf der Tastatur.",
+            "**Tippe auf ein Feld und schreib.** Tippe noch einmal auf dasselbe Feld, um zwischen Waagerecht und Senkrecht zu wechseln. Die aktuelle Frage steht über dem Gitter, am Computer daneben.",
+            "**Wechsle zwischen den Fragen** mit den Pfeilen neben der Frage oder mit Tab und Enter auf der Tastatur.",
             "**Prüfen** markiert falsche Buchstaben rot, ohne die Lösung zu verraten. Nutze es vor Aufdecken.",
-            "**Aufdecken** trägt einen richtigen Buchstaben ein. Du hast drei pro Rätsel.",
-            "**Größen:** Leicht hat 5 Wörter in einem Gitter bis 7×7, Mittel 8 Wörter bis 9×9 und Schwer 12 Wörter bis 11×11. Das **Tagesrätsel** ist ein Rätsel der Stufe Mittel, für alle gleich, und wechselt um Mitternacht.",
-            "**Sterne:** drei, wenn du ohne Aufdecken innerhalb der Richtzeit fertig wirst (1:30 bei Leicht, 3:20 bei Mittel, 6:00 bei Schwer), zwei bei höchstens zweimal Aufdecken innerhalb der doppelten Richtzeit.",
+            "**Aufdecken** füllt das Feld aus, auf dem du stehst, und mit **Bleistift** schreibst du Buchstaben grau, solange du unsicher bist.",
+            "**Stufen:** Leicht, Mittel und Schwer nutzen dasselbe volle 9×9-Gitter; auf den schwereren Stufen sind nur die Wörter seltener und die Fragen kniffliger. Das **Tägliche** ist ein Gitter auf Mittel, für alle gleich, und wechselt um Mitternacht.",
+            "**Sterne:** drei, wenn du ohne Aufdecken in der Richtzeit löst (5:00 auf Leicht, 8:00 auf Mittel, 12:00 auf Schwer); zwei für höchstens zweimal Aufdecken in der doppelten Richtzeit.",
+            "**Mit einem Freund:** Mit Freund spielen gibt dir einen Raumcode. Im Duell löst ihr um die Wette dasselbe Gitter, bei Zusammen füllt ihr ein Gitter gemeinsam.",
           ],
         },
         {
           type: "p",
-          text: "Die Fragen sind für jede der sechs Sprachen von GameLake eigens geschrieben. Das deutsche Kreuzworträtsel ist also ein eigenes Rätsel und keine Übersetzung.",
+          text: "Die Fragen sind für jede der zwölf Sprachen von GameLake eigens geschrieben. Das deutsche Kreuzworträtsel ist also ein eigenes Rätsel und keine Übersetzung.",
         },
       ],
     },
@@ -225,7 +212,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Gibt es bei GameLake ein kostenloses tägliches Kreuzworträtsel?",
-      "Ja. Das tägliche Mini-Kreuzworträtsel ist kostenlos, wechselt um Mitternacht und ist für alle gleich. Außerdem kannst du unbegrenzt Rätsel in Leicht, Mittel und Schwer spielen.",
+      "Ja. Das tägliche Kreuzworträtsel ist kostenlos, wechselt um Mitternacht und ist für alle gleich. Außerdem kannst du so viele Gitter in Leicht, Mittel und Schwer spielen, wie du willst.",
     ],
   ],
   related: [

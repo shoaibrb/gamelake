@@ -146,46 +146,33 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "GameLake'in günlük mini bulmacasını çözmek",
+      heading: "GameLake'in günlük bulmacasını çözmek",
       blocks: [
         {
           type: "p",
-          text: "GameLake'in bulmacası dostça, serbest biçimli bir minidir: kelimeler açık bir tabloda birbirini keser ve sorular, şifreli numaralar olmadan düz tanımlardır. Şöyle oynanır:",
+          text: "GameLake'in bulmacası her zaman dolu bir 9×9 ızgaradır, bulmaca severlerin bildiği türden: her beyaz kare hem soldan sağa hem yukarıdan aşağı bir kelimeye aittir, sorular ise doğrudan tanımlar ve boşluk doldurmalardır, şifreli oyunlar yoktur. Şöyle oynanır:",
         },
         {
           type: "diagram",
-          diagram: {
-            kind: "crossword",
-            rows: [
-              "###.#.#",
-              "###.#.#",
-              "SATRANC",
-              "#.#.#.#",
-              "##BULUT",
-              "###.#.#",
-            ],
-            active: ["0,5", "1,5", "2,5", "3,5", "4,5", "5,5"],
-            cursor: "0,5",
-            wrong: ["2,6"],
-          },
-          alt: "Serbest biçimli bir bulmaca tablosu. Ortada SATRANC, altında BULUT yazılmış. SATRANC'ın N'sini ve BULUT'un U'sunu kesen 2 numaralı dikey cevabın kareleri renkli, en üstteki karesi seçili. SATRANC'ın son harfi C kırmızıyla yanlış olarak işaretli.",
-          caption:
-            "2 numara yukarıdan aşağı (\"Baraj yapan kemirgen\") seçili; SATRANÇ'tan gelen N ve BULUT'tan gelen U zaten yerinde. Kontrol et, 3 numara soldan sağadaki C'yi işaretledi: SATRANÇ, Ç ile yazılır.",
+          diagram: { kind: "crossword", rows: ["DAMA#ALAY", "İNAT#....", "KALAB....", "##AM.#...", "###AHİ###", "...#ALA##", "....EAMAN", "....#VİDA", "TANE#ERİL"], active: ["3,2", "3,3", "3,4"], cursor: "3,4", wrong: ["6,4"] },
+          alt: "Siyah kareli, kısmen doldurulmuş 9×9 bir bulmaca ızgarası. Soldan sağa bir kelime sarıyla işaretli, sıradaki boş kare pembe; başka bir kelimedeki bir harf kırmızı ve köşesinde kırmızı bir işaret var.",
+          caption: "Sarı kareler içinde olduğun kelime, pembe kare ise sıradaki harfin gideceği yer. Kontrol et bir harfi yanlış işaretledi: harf kırmızıya döner ve köşesine bir işaret gelir.",
         },
         {
           type: "ul",
           items: [
-            "**Bir kareye dokun ve yaz.** Soldan sağa ile yukarıdan aşağı arasında geçmek için aynı kareye yeniden dokun. Geçerli soru klavyenin üstünde görünür.",
-            "Sorunun yanındaki oklarla ya da klavyede Tab ve Enter ile **sorular arasında gez**.",
-            "**Kontrol et** yanlış harfleri cevabı ele vermeden kırmızıyla işaretler. Göster'den önce onu kullan.",
-            "**Göster** doğru bir harfi doldurur. Her bulmacada üç hakkın var.",
-            "**Boyutlar:** Kolay 7×7'ye kadar bir tabloya 5 kelime, Orta 9×9'a kadar 8 kelime, Zor 11×11'e kadar 12 kelime sığdırır. **Günlük**, herkes için aynı olan ve gece yarısı değişen bir Orta bulmacadır.",
-            "**Yıldızlar:** par süresi içinde (Kolay'da 1:30, Orta'da 3:20, Zor'da 6:00) hiç Göster kullanmadan çözersen üç, par süresinin iki katı içinde en fazla iki Göster ile çözersen iki yıldız.",
+            "**Bir kareye dokun ve yaz.** Soldan sağa ile yukarıdan aşağı arasında geçmek için aynı kareye yeniden dokun. Bulunduğun soru ızgaranın üstünde, bilgisayarda ise yanında görünür.",
+            "**Sorular arasında geç**: sorunun yanındaki oklarla ya da klavyede Tab ve Enter ile.",
+            "**Kontrol et** cevabı vermeden yanlış harfleri kırmızıyla işaretler. Göster'den önce onu kullan.",
+            "**Göster** bulunduğun kareyi doldurur, **Kurşun kalem** ise emin olmadığın harfleri gri yazar.",
+            "**Seviyeler:** Kolay, Orta ve Zor aynı dolu 9×9 ızgarayı kullanır; zor seviyelerde yalnızca kelimeler daha nadir, sorular daha kurnazdır. **Günlük** bulmaca herkes için aynı olan ve gece yarısı değişen bir Orta ızgaradır.",
+            "**Yıldızlar:** hiç göstermeden hedef sürenin içinde çözersen üç (Kolay'da 5:00, Orta'da 8:00, Zor'da 12:00); en fazla iki gösterme ile hedef sürenin iki katı içinde çözersen iki.",
+            "**Bir arkadaşla:** Arkadaşınla oyna sana bir oda kodu verir. Düello'da aynı ızgarada yarışırsınız; Birlikte'de tek bir ızgarayı yan yana doldurursunuz.",
           ],
         },
         {
           type: "p",
-          text: "Sorular GameLake'in altı dilinin her biri için ayrı yazılır, yani Türkçe bulmaca bir çeviri değil, kendi bulmacasıdır. Türkçe klavyede Ç, Ğ, İ, Ö, Ş ve Ü için ayrı tuşlar vardır; şapkasız ya da noktasız yazılan bir harf yanlış sayılır.",
+          text: "Sorular GameLake'in on iki dilinin her biri için ayrı yazılır, yani Türkçe bulmaca bir çeviri değil, kendi bulmacasıdır. Türkçe klavyede Ç, Ğ, İ, Ö, Ş ve Ü için ayrı tuşlar vardır; şapkasız ya da noktasız yazılan bir harf yanlış sayılır.",
         },
       ],
     },
@@ -222,7 +209,7 @@ const article: TranslatedArticle = {
     ],
     [
       "GameLake'te ücretsiz günlük bulmaca var mı?",
-      "Evet. Günlük mini bulmaca ücretsizdir, gece yarısı değişir ve her oyuncu için aynıdır. Ayrıca sınırsız Kolay, Orta ve Zor bulmaca da oynayabilirsin.",
+      "Evet. Günlük bulmaca ücretsizdir, gece yarısı değişir ve her oyuncu için aynıdır. Ayrıca istediğin kadar Kolay, Orta ve Zor ızgara da çözebilirsin.",
     ],
   ],
   related: [

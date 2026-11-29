@@ -144,46 +144,33 @@ const article: Article = {
       ],
     },
     {
-      heading: "Doing GameLake's daily mini crossword",
+      heading: "Doing GameLake's daily crossword",
       blocks: [
         {
           type: "p",
-          text: "GameLake's crossword is a friendly free-form mini: words cross each other on an open grid, and the clues are straight definitions and fill-in-the-blanks, with no cryptic tricks. Here's how it plays:",
+          text: "GameLake's crossword is always a full 9×9 grid, the kind crossword fans know: every white square belongs to an across word and a down word, and the clues are straight definitions and fill-in-the-blanks, with no cryptic tricks. Here's how it plays:",
         },
         {
           type: "diagram",
-          diagram: {
-            kind: "crossword",
-            rows: [
-              "##CAMEL",
-              ".###E##",
-              "TURTLE#",
-              ".#E#.##",
-              ".#A#.##",
-              "##D####",
-            ],
-            active: ["1,0", "2,0", "3,0", "4,0"],
-            cursor: "1,0",
-            wrong: ["4,2"],
-          },
-          alt: "A free-form crossword grid. CAMEL runs across the top and TURTLE across the middle. The squares of 3-Down, which crosses the T of TURTLE, are tinted, with its top square highlighted as selected. In 5-Down the letters R, E, A, D have been typed and the A is marked wrong in red.",
-          caption:
-            '3-Down ("Twinkle, twinkle, little ___") is selected, and the T from TURTLE is already in place. Check has flagged the A in 5-Down: tall grass at the water\'s edge is REED, not READ.',
+          diagram: { kind: "crossword", rows: ["##TOO#PRO", "ABORT#...", "WAREH....", "EYE#EA..#", "###.R.###", "#...W#SPA", "....ETION", "...#SANDY", "TEE#EGG##"], active: ["3,4", "3,5", "3,6", "3,7"], cursor: "3,6", wrong: ["6,4"] },
+          alt: "A 9×9 crossword grid with black squares, partly filled in. One across word is highlighted yellow with the next empty square in pink, and one letter in another word is red with a red flag in its corner.",
+          caption: "The yellow squares are the word you're in and the pink square is where your next letter goes. Check has marked one letter wrong: it turns red and gets a flag in its corner.",
         },
         {
           type: "ul",
           items: [
-            "**Tap a square and type.** Tap the same square again to switch between Across and Down. The current clue shows above the keyboard.",
+            "**Tap a square and type.** Tap the same square again to switch between Across and Down. The clue you're on shows above the grid, or beside it on a computer.",
             "**Move between clues** with the arrows beside the clue, or Tab and Enter on a keyboard.",
             "**Check** marks any wrong letters in red without giving the answer away. Use it before Reveal.",
-            "**Reveal** fills in one correct letter. You get three per puzzle.",
-            "**Sizes:** Easy fits 5 words in a grid up to 7×7, Medium 8 words up to 9×9, and Hard 12 words up to 11×11. The **Daily** is a Medium puzzle that's the same for everyone and changes at midnight.",
-            "**Stars:** three for solving with no reveals inside the par time (1:30 on Easy, 3:20 on Medium, 6:00 on Hard); two for at most two reveals within twice the par time.",
+            "**Reveal** fills in the square you're on, and **Pencil** writes letters in grey while you're not sure.",
+            "**Levels:** Easy, Medium and Hard all use the same full 9×9 grid; harder levels only use rarer words and trickier clues. The **Daily** is a Medium grid that's the same for everyone and changes at midnight.",
+            "**Stars:** three for solving with no reveals inside the par time (5:00 on Easy, 8:00 on Medium, 12:00 on Hard); two for at most two reveals within twice the par time.",
+            "**With a friend:** Play a friend gives you a room code. In Challenge you race through the same grid; in Together you fill one grid side by side.",
           ],
         },
         {
           type: "p",
-          text: "Clues are written separately for each of GameLake's six languages, so the Spanish or German crossword is its own puzzle, not a translation.",
+          text: "Clues are written separately for each of GameLake's twelve languages, so the Spanish or German crossword is its own puzzle, not a translation.",
         },
       ],
     },
@@ -220,7 +207,7 @@ const article: Article = {
     ],
     [
       "Is there a free daily crossword on GameLake?",
-      "Yes. The Daily mini crossword is free, changes at midnight and is the same for every player. You can also play unlimited Easy, Medium and Hard puzzles.",
+      "Yes. The Daily crossword is free, changes at midnight and is the same for every player. You can also play as many Easy, Medium and Hard grids as you like.",
     ],
   ],
   related: [

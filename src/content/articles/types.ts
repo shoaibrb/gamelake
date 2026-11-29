@@ -428,11 +428,11 @@ export type WordSearchDiagram = {
 export type CrosswordDiagram = {
   kind: "crossword";
   rows: string[];
-  /** Draw "#" as black squares (a newspaper-style grid) instead of leaving it empty. */
+  /** Older specs set this; every grid now draws "#" as a black square, as the game does. */
   blocks?: boolean;
-  /** Squares of the word being solved (pale yellow), as "r,c". */
+  /** Squares of the word being solved (highlighter yellow), as "r,c". */
   active?: string[];
-  /** The selected square (marigold). */
+  /** The selected square (pink). */
   cursor?: string;
   /** Letters marked wrong by Check (red). */
   wrong?: string[];

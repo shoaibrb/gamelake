@@ -82,7 +82,7 @@ const article: TranslatedArticle = {
       heading: "Cómo mejorar en los crucigramas",
       blocks: [
         { type: "p", text: "Haz un crucigrama pequeño cada día. Los crucigramas repiten una y otra vez las mismas palabras útiles (ARA, ASA, ALA, OCA, ERA), y el hábito diario te las enseña rápido. Lee las respuestas de las pistas que fallaste: la semana que viene te saldrán solas. Nuestra [guía paso a paso del crucigrama](/es/guias/como-hacer-un-crucigrama/) reúne las palabras cortas que todo aficionado acaba aprendiendo." },
-        { type: "tip", text: "El [crucigrama diario de GameLake](/es/juegos/crucigrama/) trae un crucigrama nuevo cada día, el mismo para todos. Comprobar marca las letras erróneas, Revelar te da una letra (tres por crucigrama), y cuantas menos revelaciones y menos tiempo, más estrellas." },
+        { type: "tip", text: "El [crucigrama diario de GameLake](/es/juegos/crucigrama/) trae un crucigrama nuevo cada día, el mismo para todos. Comprobar marca las letras erróneas, Revelar te da una letra, y cuantas menos revelaciones y menos tiempo, más estrellas." },
       ],
     },
   ],

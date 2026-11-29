@@ -154,41 +154,29 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "As palavras cruzadas do GameLake são uma minicruzadinha livre e simpática: as palavras se cruzam numa grade aberta, e as dicas são definições diretas e frases para completar, sem pegadinhas. Veja como funciona:",
+          text: "As palavras cruzadas do GameLake são sempre um quadro completo de 9×9, do jeito que os fãs conhecem: cada casa branca faz parte de uma palavra na horizontal e de uma na vertical, e as dicas são definições diretas ou de completar, sem pegadinhas. É assim que se joga:",
         },
         {
           type: "diagram",
-          diagram: {
-            kind: "crossword",
-            rows: [
-              "##TIGRE",
-              ".###A##",
-              "LONTRA#",
-              ".###S##",
-              ".###A##",
-            ],
-            active: ["1,0", "2,0", "3,0", "4,0"],
-            cursor: "1,0",
-            wrong: ["3,4"],
-          },
-          alt: "Uma grade de palavras cruzadas livre. TIGRE fica na horizontal, em cima, e LONTRA na horizontal, no meio. Os quadrados da 3 Vertical, que cruza o L de LONTRA, estão coloridos, com o quadrado de cima destacado como selecionado. Na 2 Vertical foram digitadas as letras G, A, R, S, A, e o S está marcado como errado em vermelho.",
-          caption:
-            "A 3 Vertical (\"Terra cercada de água\") está selecionada, e o L de LONTRA já está no lugar. O Verificar marcou o S da 2 Vertical: a ave pernalta que pesca é GARÇA, com Ç, e não GARSA.",
+          diagram: { kind: "crossword", rows: ["#BEM##MEL", "#AS.#GA..", "MIC.#ET..", "ELA#.AR##", "SE.......", "##DI.#CRU", "..ER#.UDA", "..LE#.LE#", "AZO##MAR#"], active: ["4,0", "4,1", "4,2", "4,3", "4,4", "4,5", "4,6", "4,7", "4,8"], cursor: "4,2", wrong: ["6,2"] },
+          alt: "Um quadro de palavras cruzadas de 9×9 com casas pretas, preenchido em parte. Uma palavra horizontal está marcada em amarelo com a próxima casa vazia em rosa, e uma letra de outra palavra está em vermelho com uma marca vermelha no canto.",
+          caption: "As casas amarelas são a palavra em que você está e a casa rosa é onde vai a próxima letra. Conferir marcou uma letra errada: ela fica vermelha e ganha uma marca no canto.",
         },
         {
           type: "ul",
           items: [
-            "**Toque num quadrado e digite.** Toque de novo no mesmo quadrado para alternar entre Horizontais e Verticais. A dica atual aparece acima do teclado.",
+            "**Toque numa casa e digite.** Toque de novo na mesma casa para trocar entre Horizontais e Verticais. A dica atual aparece acima do quadro, ou ao lado dele no computador.",
             "**Passe de uma dica para outra** com as setas ao lado da dica, ou com Tab e Enter no teclado.",
-            "**Verificar** marca em vermelho as letras erradas sem entregar a resposta. Use antes de Revelar.",
-            "**Revelar** preenche uma letra certa. Você tem três por jogo.",
-            "**Tamanhos:** o Fácil encaixa 5 palavras numa grade de até 7×7, o Médio 8 palavras em até 9×9, e o Difícil 12 palavras em até 11×11. O **Diário** é um jogo Médio, igual para todo mundo, que muda à meia-noite.",
-            "**Estrelas:** três por resolver sem revelar nada dentro do tempo-par (1:30 no Fácil, 3:20 no Médio, 6:00 no Difícil); duas por revelar no máximo duas letras dentro do dobro do tempo-par.",
+            "**Conferir** marca as letras erradas em vermelho sem entregar a resposta. Use antes de Revelar.",
+            "**Revelar** preenche a casa em que você está, e **Lápis** escreve as letras em cinza enquanto você não tem certeza.",
+            "**Níveis:** Fácil, Normal e Difícil usam o mesmo quadro completo de 9×9; os níveis mais difíceis só trazem palavras mais raras e dicas mais espertas. O **Diário** é um quadro Normal, igual para todos, que muda à meia-noite.",
+            "**Estrelas:** três por resolver sem revelar nada dentro do tempo de referência (5:00 no Fácil, 8:00 no Normal, 12:00 no Difícil); duas por revelar no máximo duas casas em até o dobro desse tempo.",
+            "**Com um amigo:** Jogar com um amigo te dá um código de sala. No Desafio vocês disputam o mesmo quadro; no Juntos vocês preenchem um quadro só, lado a lado.",
           ],
         },
         {
           type: "p",
-          text: "As dicas são escritas separadamente para cada um dos seis idiomas do GameLake, então as palavras cruzadas em português são um jogo próprio, e não uma tradução.",
+          text: "As dicas são escritas separadamente para cada um dos doze idiomas do GameLake, então as palavras cruzadas em português são um jogo próprio, e não uma tradução.",
         },
       ],
     },
@@ -225,7 +213,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Tem palavras cruzadas diárias grátis no GameLake?",
-      "Tem. A minicruzadinha Diária é grátis, muda à meia-noite e é igual para todos os jogadores. Você também pode jogar Fácil, Médio e Difícil à vontade.",
+      "Tem. As palavras cruzadas Diárias são grátis, mudam à meia-noite e são iguais para todos os jogadores. Você também pode jogar quantos quadros quiser no Fácil, Normal e Difícil.",
     ],
   ],
   related: [

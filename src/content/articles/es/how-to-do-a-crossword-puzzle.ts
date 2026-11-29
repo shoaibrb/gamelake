@@ -148,46 +148,33 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "El minicrucigrama diario de GameLake",
+      heading: "El crucigrama diario de GameLake",
       blocks: [
         {
           type: "p",
-          text: "El crucigrama de GameLake es un minicrucigrama sencillo de forma libre: las palabras se cruzan en una cuadrícula abierta, y las definiciones son directas, sin trucos crípticos. Así se juega:",
+          text: "El crucigrama de GameLake es siempre una cuadrícula completa de 9×9, como las de toda la vida: cada casilla blanca forma parte de una palabra horizontal y de una vertical, y las definiciones son directas o de completar, sin trampas crípticas. Así se juega:",
         },
         {
           type: "diagram",
-          diagram: {
-            kind: "crossword",
-            rows: [
-              "##TIGRE",
-              "####A##",
-              "##MAR##",
-              "##.#S##",
-              "##.#A##",
-              "##.####",
-            ],
-            active: ["2,2", "3,2", "4,2", "5,2"],
-            cursor: "3,2",
-            wrong: ["3,4"],
-          },
-          alt: "Una cuadrícula de crucigrama de forma libre. TIGRE va en horizontal arriba y MAR en horizontal en el centro. Las casillas del 3 vertical, que empieza en la M de MAR, están coloreadas, con su segunda casilla seleccionada. En el 2 vertical se han escrito las letras G, A, R, S, A, y la S está marcada en rojo como incorrecta.",
-          caption:
-            "El 3 vertical (\"Mueble para comer\") está seleccionado, y la M de MAR ya está puesta. Comprobar ha marcado la S del 2 vertical: el ave zancuda que pesca es la GARZA, con Z.",
+          diagram: { kind: "crossword", rows: ["##SIN#SAL", "ADOBE#...", "CAPAC....", "AR.#E..##", "###.S.###", "##..I#PRO", "....EELAR", "...#ACASO", "PAR#DON##"], active: ["3,0", "3,1", "3,2"], cursor: "3,2", wrong: ["6,4"] },
+          alt: "Una cuadrícula de crucigrama de 9×9 con casillas negras, rellena en parte. Una palabra horizontal está resaltada en amarillo con la siguiente casilla vacía en rosa, y una letra de otra palabra está en rojo con una marca roja en la esquina.",
+          caption: "Las casillas amarillas son la palabra en la que estás y la rosa es donde va tu próxima letra. Comprobar ha marcado una letra errónea: se pone roja y lleva una marca en la esquina.",
         },
         {
           type: "ul",
           items: [
-            "**Toca una casilla y escribe.** Vuelve a tocar la misma casilla para cambiar entre horizontal y vertical. La definición activa aparece encima del teclado.",
-            "**Pasa de una definición a otra** con las flechas junto a la definición, o con Tab y Enter en el teclado.",
-            "**Comprobar** marca en rojo las letras incorrectas sin darte la respuesta. Úsalo antes que Revelar.",
-            "**Revelar** pone una letra correcta. Tienes tres por crucigrama.",
-            "**Tamaños:** Fácil mete 5 palabras en una cuadrícula de hasta 7×7, Medio 8 palabras hasta 9×9 y Difícil 12 palabras hasta 11×11. El **Diario** es un crucigrama Medio, igual para todos, que cambia a medianoche.",
-            "**Estrellas:** tres si lo resuelves sin revelar nada dentro del tiempo par (1:30 en Fácil, 3:20 en Medio y 6:00 en Difícil); dos si revelas como mucho dos letras y tardas menos del doble del tiempo par.",
+            "**Toca una casilla y escribe.** Vuelve a tocarla para pasar de Horizontales a Verticales. La definición actual aparece encima de la cuadrícula, o a su lado en el ordenador.",
+            "**Pasa de una definición a otra** con las flechas junto a la definición, o con Tab e Intro en el teclado.",
+            "**Comprobar** marca en rojo las letras erróneas sin darte la respuesta. Úsalo antes de Revelar.",
+            "**Revelar** rellena la casilla en la que estás, y **Lápiz** escribe las letras en gris mientras no estás seguro.",
+            "**Niveles:** Fácil, Normal y Difícil usan la misma cuadrícula completa de 9×9; los niveles más difíciles solo traen palabras menos comunes y definiciones más astutas. El **Diario** es una cuadrícula Normal, igual para todos, que cambia a medianoche.",
+            "**Estrellas:** tres por resolverlo sin revelar nada dentro del tiempo de referencia (5:00 en Fácil, 8:00 en Normal, 12:00 en Difícil); dos por revelar como mucho dos casillas en el doble de ese tiempo.",
+            "**Con un amigo:** Jugar con un amigo te da un código de sala. En Desafío competís en la misma cuadrícula; en Juntos rellenáis una sola cuadrícula a la vez.",
           ],
         },
         {
           type: "p",
-          text: "Las definiciones se escriben por separado para cada uno de los seis idiomas de GameLake, así que el crucigrama en español es un pasatiempo propio, no una traducción.",
+          text: "Las definiciones se escriben por separado para cada uno de los doce idiomas de GameLake, así que el crucigrama en español es un pasatiempo propio, no una traducción.",
         },
       ],
     },
@@ -224,7 +211,7 @@ const article: TranslatedArticle = {
     ],
     [
       "¿Hay un crucigrama diario gratis en GameLake?",
-      "Sí. El minicrucigrama Diario es gratis, cambia a medianoche y es el mismo para todos los jugadores. También puedes jugar crucigramas ilimitados en Fácil, Medio y Difícil.",
+      "Sí. El crucigrama Diario es gratis, cambia a medianoche y es el mismo para todos los jugadores. También puedes jugar todas las cuadrículas que quieras en Fácil, Normal y Difícil.",
     ],
   ],
   related: [

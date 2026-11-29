@@ -160,46 +160,33 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "De dagelijkse minipuzzel van GameLake",
+      heading: "De dagelijkse puzzel van GameLake",
       blocks: [
         {
           type: "p",
-          text: "De kruiswoordpuzzel van GameLake is een vriendelijke mini in vrije vorm: woorden kruisen elkaar op een open raster, en de omschrijvingen zijn gewone definities en zinnen om aan te vullen, zonder cryptische trucjes. Zo werkt het:",
+          text: "De kruiswoordpuzzel van GameLake is altijd een vol 9×9-raster, zoals puzzelaars dat kennen: elk wit vakje hoort bij een horizontaal en een verticaal woord, en de omschrijvingen zijn gewone uitleg of zinnen om aan te vullen, zonder cryptische trucs. Zo speel je:",
         },
         {
           type: "diagram",
-          diagram: {
-            kind: "crossword",
-            rows: [
-              "##WATER",
-              ".###R##",
-              "ANTIEK#",
-              ".#O#.##",
-              ".#E#.##",
-              "##N####",
-            ],
-            active: ["1,0", "2,0", "3,0", "4,0"],
-            cursor: "1,0",
-            wrong: ["4,2"],
-          },
-          alt: "Een kruiswoordraster in vrije vorm. WATER loopt horizontaal bovenaan en ANTIEK in het midden. De vakjes van 3 verticaal, dat de A van ANTIEK kruist, zijn gekleurd en het bovenste vakje is geselecteerd. In 5 verticaal zijn de letters T, O, E, N getypt en de E is rood als fout gemarkeerd.",
-          caption:
-            "3 verticaal (“Beter één vogel in de ___ dan tien in de lucht”) is geselecteerd en de A uit ANTIEK staat er al. Controleer heeft de E in 5 verticaal aangewezen: “Klank met een bepaalde hoogte” is TOON, niet TOEN.",
+          diagram: { kind: "crossword", rows: ["KOP##PAD#", "APE.#AA..", "RAR.#KN..", "##S..#K..", "##OR...##", "..N#..A##", "..AN#.GEN", "..EE#.EDE", "#ELK##REE"], active: ["4,2", "4,3", "4,4", "4,5", "4,6"], cursor: "4,4", wrong: ["6,2"] },
+          alt: "Een kruiswoordraster van 9×9 met zwarte vakjes, deels ingevuld. Eén horizontaal woord is geel gemarkeerd met het volgende lege vakje in roze, en één letter in een ander woord is rood met een rood vlaggetje in de hoek.",
+          caption: "De gele vakjes zijn het woord waar je in zit en het roze vakje is waar je volgende letter komt. Controleren heeft één letter fout gerekend: die wordt rood en krijgt een vlaggetje in de hoek.",
         },
         {
           type: "ul",
           items: [
-            "**Tik op een vakje en typ.** Tik nog een keer op hetzelfde vakje om te wisselen tussen horizontaal en verticaal. De huidige omschrijving staat boven het toetsenbord.",
-            "**Ga naar een andere omschrijving** met de pijltjes naast de omschrijving, of met Tab en Enter op een toetsenbord.",
-            "**Controleer** markeert foute letters in het rood zonder het antwoord te verklappen. Gebruik het voordat je Onthul gebruikt.",
-            "**Onthul** vult één juiste letter in. Je krijgt er drie per puzzel.",
-            "**Formaten:** Makkelijk heeft 5 woorden in een raster tot 7×7, Gemiddeld 8 woorden tot 9×9 en Moeilijk 12 woorden tot 11×11. De puzzel onder **Dagelijks** is een Gemiddelde puzzel die voor iedereen hetzelfde is en om middernacht wisselt.",
-            "**Sterren:** drie voor oplossen zonder onthullingen binnen de richttijd (1:30 bij Makkelijk, 3:20 bij Gemiddeld, 6:00 bij Moeilijk); twee voor hooguit twee onthullingen binnen tweemaal de richttijd.",
+            "**Tik op een vakje en typ.** Tik nog eens op hetzelfde vakje om te wisselen tussen horizontaal en verticaal. De omschrijving waar je bent staat boven het raster, of ernaast op een computer.",
+            "**Ga naar een andere omschrijving** met de pijlen naast de omschrijving, of met Tab en Enter op het toetsenbord.",
+            "**Controleren** maakt foute letters rood zonder het antwoord te verklappen. Gebruik het vóór Onthullen.",
+            "**Onthullen** vult het vakje in waar je op staat, en met **Potlood** schrijf je letters in grijs als je nog twijfelt.",
+            "**Niveaus:** Makkelijk, Gemiddeld en Moeilijk gebruiken hetzelfde volle 9×9-raster; op de moeilijkere niveaus zijn alleen de woorden zeldzamer en de omschrijvingen slimmer. De **puzzel van vandaag** is een raster op Gemiddeld, voor iedereen hetzelfde, en verandert om middernacht.",
+            "**Sterren:** drie als je hem zonder onthullen binnen de richttijd oplost (5:00 op Makkelijk, 8:00 op Gemiddeld, 12:00 op Moeilijk); twee voor hooguit twee keer onthullen binnen twee keer de richttijd.",
+            "**Met een vriend:** Speel met een vriend geeft je een kamercode. Bij Uitdaging race je door hetzelfde raster; bij Samen vul je één raster naast elkaar in.",
           ],
         },
         {
           type: "p",
-          text: "De omschrijvingen worden voor elk van de zes talen van GameLake apart geschreven. De Spaanse of Duitse kruiswoordpuzzel is dus een eigen puzzel, geen vertaling.",
+          text: "De omschrijvingen worden voor elk van de twaalf talen van GameLake apart geschreven. De Spaanse of Duitse kruiswoordpuzzel is dus een eigen puzzel, geen vertaling.",
         },
       ],
     },
@@ -236,7 +223,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Is er een gratis dagelijkse kruiswoordpuzzel op GameLake?",
-      "Ja. De minipuzzel onder Dagelijks is gratis, verandert om middernacht en is voor elke speler hetzelfde. Je kunt ook onbeperkt Makkelijke, Gemiddelde en Moeilijke puzzels spelen.",
+      "Ja. De puzzel van vandaag is gratis, verandert om middernacht en is voor elke speler hetzelfde. Je kunt ook zoveel Makkelijke, Gemiddelde en Moeilijke rasters spelen als je wilt.",
     ],
   ],
   related: [
