@@ -4297,3 +4297,27 @@ From Admin › Games (30 days) and a phone/desktop sweep of the 45 most opened g
 - Christmas Quiz Timer On/Off (Off = practice, Daily always timed). Chess keeps an unfinished untimed game (`gl-chess-save`).
 - Tests (outside the repo, /home/claude/tests/quit): `scan.py ph|pc` (start-card button contrast by pixel diff), `fit.py`
   (controls under the tab bar, iPhone profile), `t_pair.py`, `t_draw.py` (pages dev 8790 + tables 8788), `t_xq_chess.py`.
+
+## Crossword "Highlighter" (29 Nov 2026)
+Shoaib approved look C "Highlighter" of the canvas https://claude.ai/artifact/Fh7mFriaKPRwMPmfQRsGhA (start, invite, game, menu and end screens,
+phone and desktop; build exactly as shown) and asked for a standalone game whose grid is ALWAYS full, Easy to Hard; only the words decide
+the difficulty. `src/games/crossword/CrosswordFull.tsx` (+ `full.module.css`, `fullStrings.ts` in 12 languages, `grid.ts`) replaced the old
+Morning Paper game for every page except the Christmas and Valentine variants (they still use `Crossword.tsx`; GameSwitch picks).
+- Grids: every one is a 9 × 9 square with symmetric black squares where every white square sits in an across AND a down word. They are
+  GENERATED offline, never at runtime: `src/games/crossword/lib/<l>.json` = `{easy, medium, hard: [81-char codes, "#" = black], clues}`
+  (50 per difficulty; ja, ko and tr 30 (Shoaib's pick), pl 36–45). `loadLibrary(locale)` imports one language. Easy = common words, Medium = a wider
+  list, Hard = rarer words first. Daily = today's Medium grid (`todayIndex`, shuffled walk per lap from `DAILY_FROM` 2026-12-01).
+- The filler and its word lists live outside the repo: `/home/claude/tools/cw2/` (`fill.py`: templates + backtracking, reuse spreading;
+  `build_lib.py <l> [e m h] [seed] [--patch] [--strict]`: words from wordchain's lists + the crossword/arrow-word banks + `clues/<l>.tsv`
+  (WORD<TAB>clue, "-" bans a word) − `stop/<l>.txt`; `trim.py <l> <n>` keeps the n grids per difficulty that need the fewest new clues;
+  `export.py <l>` writes the repo file and fails on an unclued word or an answer inside its clue). Rules learned: English is filtered
+  against GCIDE; pl nl sv tr it drop words more common in English (wordfreq); tr drops inflected forms; ja plays katakana words of
+  3–5 (small kana count as big, blacks 30–42%), ko Hangul syllables 2–4 (blacks 40–52%). Every grid word must have a clue written for
+  GameLake: no answer inside its clue, content rules applied (no pork, Israel, gambling, alcohol, sexual or slur words, no names).
+  Back the tools up to Shoaib's PC (`Documents\GameLake\backups\tools\`) when you change them.
+- Online 2: live plugin `tables/src/plugins/crossword.ts` (imports all 12 libraries): `mode` challenge (each seat its own letters, the
+  table counts right squares, first fully right grid wins; Hops fills a square every 5–8 s unless `hops` "0") or together (one shared
+  grid, cursors relayed, winner "draw"); messages `{go:1}`, `{l:[i, ch]}`, `{c:i}`, `{k:1}`.
+- Saves `gl-cw9-save-<l>`, solved `gl-cw9-solved-<l>-<d>`, settings `gl-cw9-set` (skip filled, jump, show mistakes, timer), pick
+  `gl-cw9-pick`, best times `gl-cw9-best-<d>`; boards `crossword-easy|medium|hard` + daily (score: base by difficulty + time bonus − revealed letters). Fonts Instrument Serif + Schibsted Grotesk
+  self-hosted (`/fonts/crossword.css`).

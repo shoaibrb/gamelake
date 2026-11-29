@@ -91,7 +91,18 @@ export const TABLE_GAMES = {
     turnS: 90,
     options: { tc: { values: ["1+0", "3+2", "5+0", "10+0", "10+5", "30+0"], default: "10+5", tag: true } },
   },
-  crossword: { kind: "race", seats: { min: 2, max: 2 }, race: "first", byLocale: true },
+  // the full-grid crossword (29 Nov 2026): Challenge (own copies, first right grid wins) or Together (one shared grid)
+  crossword: {
+    kind: "live",
+    seats: { min: 2, max: 2 },
+    byLocale: true,
+    friendsOnly: true,
+    options: {
+      mode: { values: ["challenge", "together"], default: "challenge" },
+      diff: { values: ["easy", "medium", "hard"], default: "medium" },
+      hops: { values: ["1", "0"], default: "1" },
+    },
+  },
   tictactoe: { kind: "turn", seats: { min: 2, max: 2 }, turnS: 30 },
   reversi: { kind: "turn", seats: { min: 2, max: 2 } },
   wordguess: { kind: "race", seats: { min: 2, max: 2 }, race: "first", byLocale: true },

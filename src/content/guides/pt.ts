@@ -1625,13 +1625,13 @@ const pt: GuideSet = {
     },
     crossword: {
       intro:
-        "Palavras cruzadas grátis: uma minicruzadinha nova todo dia e jogos ilimitados no Fácil, Médio e Difícil. Dicas curtas e simpáticas em português, para resolver em poucos minutos no celular ou no computador.",
+        "Palavras cruzadas diárias grátis numa grade 9×9 completa, e novas grades quando quiser, em Fácil, Normal e Difícil. A grade está sempre cheia; o nível só muda a dificuldade das palavras e das dicas. Resolva sozinho, dispute com um amigo na mesma grade ou preencham uma juntos.",
       howTo: [
-        "Toque num quadrado para selecioná-lo e digite as letras no teclado da tela ou no teclado do computador.",
-        "Toque de novo no mesmo quadrado para alternar entre Horizontais e Verticais. A dica atual aparece acima do teclado.",
-        "Use as setas ao lado da dica, ou Tab e Enter, para pular para a próxima.",
-        "Verificar marca em vermelho as letras erradas. Revelar preenche uma letra, e você pode usar três por jogo.",
-        "Preencha a grade inteira corretamente para resolver. Quanto menos letras reveladas e mais rápido, mais estrelas você ganha.",
+        "Escolha Fácil, Normal ou Difícil e toque em Jogar. Todos os níveis têm a mesma grade 9×9 completa; os mais difíceis usam palavras mais raras e dicas mais espertas.",
+        "Toque num quadrado e digite com o teclado da tela ou o seu. Toque no mesmo quadrado de novo para trocar entre horizontal e vertical.",
+        "A dica da palavra em que você está aparece acima da grade (ao lado, no computador). Use as setas, ou Tab e Enter, para ir à próxima dica.",
+        "Conferir marca em vermelho as letras erradas, Revelar preenche o quadrado em que você está e Lápis escreve em cinza enquanto você não tem certeza. Toque no relógio para pausar: a grade some até você voltar.",
+        "Preencha todos os quadrados corretamente para terminar. Jogar com um amigo dá um código: no Desafio cada um resolve a mesma grade e vence o mais rápido; no Juntos vocês preenchem uma grade lado a lado.",
       ],
       tips: [
         "Comece pelas dicas de que você tem certeza; as letras que se cruzam facilitam muito o resto.",

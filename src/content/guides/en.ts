@@ -1638,13 +1638,13 @@ const en: GuideSet = {
     },
     crossword: {
       intro:
-        "A free daily mini crossword plus unlimited new puzzles in Easy, Medium and Hard. Short, friendly clues in your own language, solved in a few minutes on your phone or computer.",
+        "A free daily crossword on a full 9×9 grid, plus new puzzles whenever you want, in Easy, Medium and Hard. The grid is always full; the level only changes how hard the words and clues are. Solve it alone, race a friend on the same grid or fill one grid together.",
       howTo: [
-        "Tap a square to select it, then type letters with the on-screen keyboard or your physical keyboard.",
-        "Tap the same square again to switch between Across and Down. The current clue is shown above the keyboard.",
-        "Use the arrows next to the clue, or Tab and Enter, to jump to the next clue.",
-        "Check marks any wrong letters in red. Reveal fills in one letter; you get three per puzzle.",
-        "Fill the whole grid correctly to solve it. Fewer reveals and a faster time earn more stars.",
+        "Pick Easy, Medium or Hard and press Play. Every level is the same full 9×9 grid; harder levels use rarer words and slyer clues.",
+        "Tap a square and type with the on-screen keys or your keyboard. Tap the same square again to switch between Across and Down.",
+        "The clue for the word you're in is shown above the grid (beside it on a computer). Use its arrows, or Tab and Enter, to jump to the next clue.",
+        "Check marks wrong letters in red, Reveal fills in the square you're on, and Pencil writes letters in grey while you're unsure. Tap the clock to pause: the grid hides until you're back.",
+        "Fill every square correctly to finish. Play a friend gives you a room code: in Challenge you each solve the same grid and the fastest wins, in Together you fill one grid side by side.",
       ],
       tips: [
         "Start with the clues you're sure of; crossing letters make the rest much easier.",
@@ -1656,7 +1656,7 @@ const en: GuideSet = {
         ["Is the crossword free?", "Yes, completely free in your browser with no download or account needed."],
         ["Which languages are the clues in?", "All twelve of GameLake's languages: English, Spanish, Portuguese, Turkish, French, German, Polish, Italian, Dutch, Swedish, Japanese and Korean. Each version has its own words and clues, not translations."],
         ["How do you start a crossword puzzle?", "Read all the clues once, then fill in the ones you're sure of, starting with short words and fill-in-the-blank clues. Every answer gives you letters for the words that cross it, so the grid gets easier as you go."],
-        ["How can I get better at crossword puzzles?", "Play a little every day: the Daily mini takes a few minutes. Learn the short words that crosswords use again and again, use Check before Reveal so you still find the answer yourself, and move up from Easy to Hard when Easy feels quick."],
+        ["How can I get better at crossword puzzles?", "Play a little every day: the Daily takes a few minutes on Easy. Learn the short words that crosswords use again and again, use Check before Reveal so you still find the answer yourself, and move up from Easy to Hard when Easy feels quick."],
       ],
     },
     bubbleshooter: {

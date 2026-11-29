@@ -1625,13 +1625,13 @@ const de: GuideSet = {
     },
     crossword: {
       intro:
-        "Ein kostenloses Mini-Kreuzworträtsel jeden Tag, dazu unbegrenzt neue Rätsel in Leicht, Mittel und Schwer. Kurze, freundliche Hinweise in deiner Sprache, in wenigen Minuten auf Handy oder Computer gelöst.",
+        "Ein kostenloses Kreuzworträtsel jeden Tag auf einem vollen 9×9-Gitter, dazu neue Rätsel, wann du willst, in Leicht, Mittel und Schwer. Das Gitter ist immer voll; die Stufe ändert nur, wie schwer Wörter und Hinweise sind. Löse es allein, tritt auf demselben Gitter gegen einen Freund an oder füllt eines gemeinsam aus.",
       howTo: [
-        "Tippe auf ein Feld, um es auszuwählen, und gib die Buchstaben über die Bildschirmtastatur oder deine normale Tastatur ein.",
-        "Tippe nochmal auf dasselbe Feld, um zwischen Waagerecht und Senkrecht zu wechseln. Der aktuelle Hinweis steht über der Tastatur.",
-        "Mit den Pfeilen neben dem Hinweis oder mit Tab und Enter springst du zum nächsten Hinweis.",
-        "Prüfen markiert falsche Buchstaben rot. Aufdecken trägt einen Buchstaben ein, das geht dreimal pro Rätsel.",
-        "Füll das ganze Gitter richtig aus, um das Rätsel zu lösen. Je weniger du aufdeckst und je schneller du bist, desto mehr Sterne gibt es.",
+        "Wähle Leicht, Mittel oder Schwer und tippe auf Spielen. Jede Stufe hat dasselbe volle 9×9-Gitter; die schweren nutzen seltenere Wörter und kniffligere Hinweise.",
+        "Tippe auf ein Feld und schreib mit der Bildschirmtastatur oder deiner eigenen. Tippe dasselbe Feld nochmal an, um zwischen Waagerecht und Senkrecht zu wechseln.",
+        "Der Hinweis zum aktuellen Wort steht über dem Gitter (am Computer daneben). Mit den Pfeilen oder Tab und Enter springst du zum nächsten.",
+        "Prüfen markiert falsche Buchstaben rot, Aufdecken füllt das Feld, auf dem du stehst, und Bleistift schreibt grau, solange du unsicher bist. Tippe auf die Uhr für eine Pause: Das Gitter bleibt verdeckt, bis du zurück bist.",
+        "Füll jedes Feld richtig aus, um fertig zu werden. Mit Freund spielen gibt dir einen Tischcode: Im Duell löst jeder dasselbe Gitter und der Schnellste gewinnt, bei Zusammen füllt ihr ein Gitter Seite an Seite.",
       ],
       tips: [
         "Fang mit den Hinweisen an, bei denen du dir sicher bist. Die Kreuzungsbuchstaben machen den Rest viel leichter.",

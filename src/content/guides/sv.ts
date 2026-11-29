@@ -1623,13 +1623,13 @@ const sv: GuideSet = {
     },
     crossword: {
       intro:
-        "Ett gratis dagligt minikorsord plus obegränsat med nya korsord i Lätt, Medel och Svår. Korta, vänliga ledtrådar på ditt eget språk, som du löser på några minuter i mobilen eller datorn.",
+        "Ett gratis korsord varje dag på ett fullt 9×9-rutnät, och nya korsord när du vill, i Lätt, Medel och Svår. Rutnätet är alltid fullt; nivån ändrar bara hur svåra orden och ledtrådarna är. Lös det själv, tävla mot en vän på samma rutnät eller fyll i ett tillsammans.",
       howTo: [
-        "Tryck på en ruta för att markera den och skriv sedan bokstäver med tangentbordet på skärmen eller ditt vanliga tangentbord.",
-        "Tryck på samma ruta igen för att växla mellan vågrätt och lodrätt. Den aktuella ledtråden visas ovanför tangentbordet.",
-        "Använd pilarna bredvid ledtråden, eller Tab och Enter, för att hoppa till nästa ledtråd.",
-        "Kontrollera markerar felaktiga bokstäver med rött. Visa fyller i en bokstav, och du får tre per korsord.",
-        "Fyll i hela rutnätet rätt för att lösa korsordet. Färre hjälpbokstäver och snabbare tid ger fler stjärnor.",
+        "Välj Lätt, Medel eller Svår och tryck på Spela. Varje nivå har samma fulla 9×9-rutnät; de svårare har ovanligare ord och knepigare ledtrådar.",
+        "Tryck på en ruta och skriv med tangenterna på skärmen eller ditt eget tangentbord. Tryck på samma ruta igen för att växla mellan vågrätt och lodrätt.",
+        "Ledtråden till ordet du står i visas ovanför rutnätet (bredvid på datorn). Med pilarna, eller Tab och Enter, går du till nästa.",
+        "Kontrollera färgar fel bokstäver röda, Visa fyller i rutan du står i och Blyerts skriver grått medan du är osäker. Tryck på klockan för att pausa: rutnätet döljs tills du är tillbaka.",
+        "Fyll i varje ruta rätt för att bli klar. Spela med en vän ger dig en bordskod: i Utmaning löser ni samma rutnät var för sig och den snabbaste vinner, i Tillsammans fyller ni i ett rutnät sida vid sida.",
       ],
       tips: [
         "Börja med ledtrådarna du är säker på. Korsande bokstäver gör resten mycket enklare.",

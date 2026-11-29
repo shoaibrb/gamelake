@@ -1624,13 +1624,13 @@ const pl: GuideSet = {
     },
     crossword: {
       intro:
-        "Krzyżówka dnia za darmo w przeglądarce: codzienna mini krzyżówka i bez limitu nowych łamigłówek na poziomie łatwym, średnim i trudnym. Krótkie, przyjazne hasła w twoim języku, do rozwiązania w kilka minut na telefonie lub komputerze.",
+        "Darmowa krzyżówka każdego dnia na pełnej siatce 9×9 i nowe krzyżówki, kiedy tylko chcesz, na poziomach Łatwy, Średni i Trudny. Siatka jest zawsze pełna, a poziom zmienia tylko trudność haseł i podpowiedzi. Rozwiązuj sam, ścigaj się ze znajomym na tej samej siatce albo wypełniajcie ją razem.",
       howTo: [
-        "Dotknij pola, żeby je zaznaczyć, i wpisuj litery z klawiatury na ekranie albo fizycznej.",
-        "Dotknij tego samego pola jeszcze raz, żeby przełączyć się między poziomem a pionem. Aktualne hasło widzisz nad klawiaturą.",
-        "Strzałkami obok hasła albo klawiszami Tab i Enter przeskoczysz do następnego hasła.",
-        "Sprawdź zaznacza błędne litery na czerwono. Odkryj wstawia jedną literę, masz ich trzy na łamigłówkę.",
-        "Wypełnij całą siatkę poprawnie, żeby rozwiązać krzyżówkę. Im mniej odkryć i krótszy czas, tym więcej gwiazdek.",
+        "Wybierz Łatwy, Średni lub Trudny i dotknij Graj. Każdy poziom ma tę samą pełną siatkę 9×9; trudniejsze mają rzadsze słowa i bardziej podchwytliwe podpowiedzi.",
+        "Dotknij kratki i pisz klawiaturą na ekranie albo swoją. Dotknij tej samej kratki jeszcze raz, żeby przełączyć poziomo i pionowo.",
+        "Podpowiedź do słowa, w którym jesteś, widać nad siatką (na komputerze obok). Strzałkami albo Tab i Enter przejdziesz do następnej.",
+        "Sprawdź zaznacza na czerwono złe litery, Odkryj wypełnia kratkę, w której jesteś, a Ołówek pisze na szaro, gdy nie masz pewności. Dotknij zegara, żeby zrobić pauzę: siatka się chowa, dopóki nie wrócisz.",
+        "Wypełnij poprawnie wszystkie kratki, żeby skończyć. Zagraj ze znajomym daje kod stołu: w Wyzwaniu każdy rozwiązuje tę samą siatkę i wygrywa najszybszy, w trybie Razem wypełniacie jedną siatkę ramię w ramię.",
       ],
       tips: [
         "Zacznij od haseł, których jesteś pewien. Krzyżujące się litery bardzo ułatwiają resztę.",

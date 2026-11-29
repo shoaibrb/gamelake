@@ -1626,13 +1626,13 @@ const nl: GuideSet = {
     },
     crossword: {
       intro:
-        "Een gratis dagelijkse mini-kruiswoordpuzzel plus onbeperkt nieuwe puzzels in Makkelijk, Gemiddeld en Moeilijk. Korte, vriendelijke omschrijvingen in je eigen taal, in een paar minuten op te lossen op je telefoon of computer.",
+        "Elke dag een gratis kruiswoordpuzzel op een vol 9×9-rooster, en nieuwe puzzels wanneer je wilt, in Makkelijk, Gemiddeld en Moeilijk. Het rooster is altijd vol; het niveau verandert alleen hoe moeilijk de woorden en omschrijvingen zijn. Los hem alleen op, neem het op hetzelfde rooster op tegen een vriend of vul er samen een in.",
       howTo: [
-        "Tik op een vakje om het te selecteren en typ dan letters met het schermtoetsenbord of je eigen toetsenbord.",
-        "Tik nog eens op hetzelfde vakje om te wisselen tussen horizontaal en verticaal. De huidige omschrijving staat boven het toetsenbord.",
-        "Gebruik de pijltjes naast de omschrijving, of Tab en Enter, om naar de volgende omschrijving te springen.",
-        "Controleren markeert foute letters rood. Onthullen vult één letter in; je krijgt er drie per puzzel.",
-        "Vul het hele rooster goed in om de puzzel op te lossen. Minder onthullingen en een snellere tijd leveren meer sterren op.",
+        "Kies Makkelijk, Gemiddeld of Moeilijk en tik op Spelen. Elk niveau heeft hetzelfde volle 9×9-rooster; de moeilijkere gebruiken zeldzamere woorden en slimmere omschrijvingen.",
+        "Tik op een vakje en typ met de toetsen op het scherm of je eigen toetsenbord. Tik nog eens op hetzelfde vakje om te wisselen tussen horizontaal en verticaal.",
+        "De omschrijving van het woord waarin je zit, staat boven het rooster (op de computer ernaast). Met de pijltjes, of Tab en Enter, ga je naar de volgende.",
+        "Controleren kleurt foute letters rood, Onthullen vult het vakje waarin je staat en Potlood schrijft grijs zolang je twijfelt. Tik op de klok om te pauzeren: het rooster verdwijnt tot je terug bent.",
+        "Vul elk vakje goed in om klaar te zijn. Speel met een vriend geeft je een tafelcode: bij Uitdaging lossen jullie elk hetzelfde rooster op en wint de snelste, bij Samen vul je één rooster zij aan zij.",
       ],
       tips: [
         "Begin met de omschrijvingen waar je zeker van bent; kruisende letters maken de rest veel makkelijker.",

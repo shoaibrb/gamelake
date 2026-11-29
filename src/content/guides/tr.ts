@@ -1624,13 +1624,13 @@ const tr: GuideSet = {
     },
     crossword: {
       intro:
-        "Her gün yeni bir günlük mini bulmaca, ayrıca Kolay, Orta ve Zor seviyelerde sınırsız yeni bulmaca. Kendi dilinde kısa ve samimi ipuçları; telefonunda ya da bilgisayarında birkaç dakikada çözülür.",
+        "Her gün dolu dolu 9×9 ızgarada ücretsiz bir bulmaca, istediğin zaman da yenileri: Kolay, Orta ve Zor. Izgara hep dolu; seviye yalnızca kelimelerin ve ipuçlarının zorluğunu değiştirir. Tek başına çöz, aynı ızgarada bir arkadaşınla yarış ya da birlikte doldurun.",
       howTo: [
-        "Seçmek için bir kareye dokun, sonra ekran klavyesiyle ya da kendi klavyenle harfleri yaz.",
-        "Soldan sağa ile yukarıdan aşağı arasında geçmek için aynı kareye tekrar dokun. Geçerli ipucu klavyenin üstünde görünür.",
-        "Sonraki ipucuna atlamak için ipucunun yanındaki okları ya da Tab ve Enter tuşlarını kullan.",
-        "Kontrol et, yanlış harfleri kırmızıyla işaretler. Göster tek bir harfi doldurur; her bulmacada üç hakkın var.",
-        "Bulmacayı çözmek için bütün tabloyu doğru doldur. Ne kadar az Göster kullanır ve ne kadar hızlı bitirirsen o kadar çok yıldız kazanırsın.",
+        "Kolay, Orta ya da Zor'u seç ve Oyna'ya bas. Her seviyede aynı dolu 9×9 ızgara var; zor seviyeler az bilinen kelimeler ve kurnaz ipuçları kullanır.",
+        "Bir kareye dokun ve ekrandaki ya da kendi klavyenle yaz. Aynı kareye tekrar dokunarak soldan sağa ile yukarıdan aşağı arasında geçiş yap.",
+        "Bulunduğun kelimenin ipucu ızgaranın üstünde (bilgisayarda yanında) görünür. Oklarla ya da Tab ve Enter ile sonraki ipucuna geç.",
+        "Kontrol et yanlış harfleri kırmızıyla gösterir, Göster bulunduğun kareyi doldurur, Kurşun kalem emin olmadığın harfleri gri yazar. Duraklatmak için saate dokun: geri gelene kadar ızgara gizlenir.",
+        "Bitirmek için bütün kareleri doğru doldur. Arkadaşınla oyna sana bir masa kodu verir: Düello'da ikiniz aynı ızgarayı çözer, en hızlı kazanır; Birlikte'de tek ızgarayı yan yana doldurursunuz.",
       ],
       tips: [
         "Emin olduğun ipuçlarıyla başla; kesişen harfler gerisini çok kolaylaştırır.",

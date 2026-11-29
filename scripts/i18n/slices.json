@@ -90,6 +90,12 @@
   "src/games/cribbage/strings.ts": [
    "cribbageStrings"
   ],
+  "src/games/crossword/CrosswordFull.tsx": [
+   "FULL"
+  ],
+  "src/games/crossword/fullStrings.ts": [
+   "fullStrings"
+  ],
   "src/games/crossword/strings.ts": [
    "crosswordTeach"
   ],

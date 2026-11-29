@@ -1626,13 +1626,13 @@ const fr: GuideSet = {
     },
     crossword: {
       intro:
-        "Une mini grille de mots croisés gratuite chaque jour, et des grilles illimitées en Facile, Moyen et Difficile. Des définitions courtes et accessibles, écrites en français, à résoudre en quelques minutes sur téléphone ou ordinateur.",
+        "Une grille de mots croisés gratuite chaque jour, pleine en 9×9, et de nouvelles grilles quand tu veux, en Facile, Moyen et Difficile. La grille est toujours pleine : le niveau change seulement la difficulté des mots et des définitions. Résous-la seul, affronte un ami sur la même grille ou remplissez-en une ensemble.",
       howTo: [
-        "Touchez une case pour la sélectionner, puis tapez les lettres avec le clavier à l'écran ou celui de votre ordinateur.",
-        "Touchez à nouveau la même case pour passer d'Horizontalement à Verticalement. La définition en cours s'affiche au-dessus du clavier.",
-        "Utilisez les flèches à côté de la définition, ou Tab et Entrée, pour passer à la définition suivante.",
-        "Vérifier signale en rouge les lettres fausses. Révéler dévoile une lettre ; vous en avez trois par grille.",
-        "Remplissez toute la grille sans erreur pour la résoudre. Moins vous révélez de lettres et plus vous êtes rapide, plus vous gagnez d'étoiles.",
+        "Choisis Facile, Moyen ou Difficile et appuie sur Jouer. Chaque niveau a la même grille 9×9 pleine ; les plus durs utilisent des mots plus rares et des définitions plus malicieuses.",
+        "Touche une case et écris avec le clavier de l'écran ou le tien. Touche la même case une deuxième fois pour passer d'horizontal à vertical.",
+        "La définition du mot en cours s'affiche au-dessus de la grille (à côté sur ordinateur). Ses flèches, ou Tab et Entrée, passent à la suivante.",
+        "Vérifier marque en rouge les lettres fausses, Révéler remplit la case où tu es et Crayon écrit en gris quand tu hésites. Touche le chrono pour faire une pause : la grille se cache jusqu'à ton retour.",
+        "Remplis toutes les cases correctement pour finir. Jouer avec un ami te donne un code : en Défi chacun résout la même grille et le plus rapide gagne, en Ensemble vous remplissez une seule grille côte à côte.",
       ],
       tips: [
         "Commencez par les définitions dont vous êtes sûr : les lettres croisées facilitent beaucoup la suite.",

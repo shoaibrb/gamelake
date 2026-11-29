@@ -1623,13 +1623,13 @@ const it: GuideSet = {
     },
     crossword: {
       intro:
-        "Gioca a cruciverba online gratis: ogni giorno un nuovo schema mini, con tanti altri schemi in Facile, Medio e Difficile. Definizioni brevi e simpatiche nella tua lingua, da risolvere in pochi minuti su telefono o computer.",
+        "Un cruciverba gratis ogni giorno su uno schema 9×9 pieno, e nuovi schemi quando vuoi, in Facile, Medio e Difficile. Lo schema è sempre pieno: il livello cambia solo quanto sono difficili parole e definizioni. Risolvilo da solo, sfida un amico sullo stesso schema o riempitene uno insieme.",
       howTo: [
-        "Tocca una casella per selezionarla, poi scrivi le lettere con la tastiera a schermo o con quella fisica.",
-        "Tocca di nuovo la stessa casella per passare da orizzontale a verticale. La definizione attuale compare sopra la tastiera.",
-        "Usa le frecce accanto alla definizione, oppure Tab e Invio, per passare a quella successiva.",
-        "Controlla segna in rosso le lettere sbagliate. Rivela inserisce una lettera: ne hai tre per ogni schema.",
-        "Riempi tutta la griglia nel modo giusto per risolvere lo schema. Meno lettere rivelate e tempi più rapidi ti fanno guadagnare più stelle.",
+        "Scegli Facile, Medio o Difficile e tocca Gioca. Ogni livello ha lo stesso schema 9×9 pieno; quelli più difficili usano parole più rare e definizioni più furbe.",
+        "Tocca una casella e scrivi con la tastiera sullo schermo o con la tua. Tocca di nuovo la stessa casella per passare da orizzontale a verticale.",
+        "La definizione della parola in cui sei compare sopra lo schema (di fianco sul computer). Con le frecce, o Tab e Invio, passi alla successiva.",
+        "Controlla segna in rosso le lettere sbagliate, Rivela riempie la casella in cui sei e Matita scrive in grigio quando non sei sicuro. Tocca l'orologio per la pausa: lo schema resta nascosto finché non torni.",
+        "Riempi bene tutte le caselle per finire. Gioca con un amico ti dà un codice: in Sfida ognuno risolve lo stesso schema e vince il più veloce, in Insieme ne riempite uno fianco a fianco.",
       ],
       tips: [
         "Parti dalle definizioni di cui sei sicuro: le lettere che si incrociano rendono tutto il resto molto più facile.",

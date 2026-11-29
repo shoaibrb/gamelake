@@ -45,7 +45,7 @@ const Snake = dynamic(() => withSlices(import("@/games/snake/Snake")).then((m) =
 const Chess = dynamic(() => withSlices(import("@/games/chess/Chess")).then((m) => m.Chess));
 const Checkers = dynamic(() => withSlices(import("@/games/checkers/Checkers")).then((m) => m.Checkers));
 const Dominoes = dynamic(() => withSlices(import("@/games/dominoes/Dominoes")).then((m) => m.Dominoes));
-const Crossword = dynamic(() => withSlices(import("@/games/crossword/Crossword")).then((m) => m.Crossword));
+const CrosswordSwitch = dynamic(() => import("@/games/crossword/CrosswordSwitch").then((m) => m.CrosswordSwitch));
 const Solitaire = dynamic(() => withSlices(import("@/games/solitaire/Solitaire")).then((m) => m.Solitaire));
 const Spider = dynamic(() => withSlices(import("@/games/spider/Spider")).then((m) => m.Spider));
 const FreeCell = dynamic(() => withSlices(import("@/games/freecell/FreeCell")).then((m) => m.FreeCell));
@@ -330,7 +330,7 @@ function GameSwitchInner({ id, locale, v, deck, fallback }: { id: string; locale
       ) : id === "ludo" ? (
         <Ludo locale={locale} />
       ) : id === "crossword" ? (
-        <Crossword locale={locale} xmas={v === "crossword-christmas"} val={v === "crossword-valentine"} />
+        <CrosswordSwitch locale={locale} variant={v} />
       ) : id === "whackamole" ? (
         <WhackAMole locale={locale} />
       ) : id === "wordguess" ? (

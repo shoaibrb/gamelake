@@ -1625,13 +1625,13 @@ const es: GuideSet = {
     },
     crossword: {
       intro:
-        "Un minicrucigrama diario gratis y crucigramas nuevos ilimitados en Fácil, Medio y Difícil. Definiciones cortas y sencillas en tu idioma, para resolver en pocos minutos en el móvil o el ordenador.",
+        "Un crucigrama diario gratis en una cuadrícula 9×9 completa, y crucigramas nuevos cuando quieras, en Fácil, Normal y Difícil. La cuadrícula siempre está llena; el nivel solo cambia lo difíciles que son las palabras y las pistas. Resuélvelo solo, compite con un amigo en la misma cuadrícula o rellenad una juntos.",
       howTo: [
-        "Toca una casilla para seleccionarla y escribe las letras con el teclado de la pantalla o con el teclado físico.",
-        "Vuelve a tocar la misma casilla para cambiar entre horizontal y vertical. La definición activa aparece encima del teclado.",
-        "Usa las flechas junto a la definición, o las teclas Tab y Enter, para saltar a la siguiente.",
-        "Comprobar marca en rojo las letras incorrectas. Revelar te descubre una letra, y tienes tres por crucigrama.",
-        "Rellena toda la cuadrícula correctamente para resolverlo. Cuantas menos letras reveles y más rápido vayas, más estrellas ganarás.",
+        "Elige Fácil, Normal o Difícil y pulsa Jugar. Todos los niveles tienen la misma cuadrícula 9×9 completa; los más difíciles usan palabras más raras y pistas más pícaras.",
+        "Toca una casilla y escribe con el teclado de la pantalla o el tuyo. Toca la misma casilla otra vez para cambiar entre horizontal y vertical.",
+        "La pista de la palabra en la que estás aparece encima de la cuadrícula (al lado en el ordenador). Usa sus flechas, o Tab y Enter, para pasar a la siguiente.",
+        "Comprobar marca en rojo las letras mal puestas, Revelar rellena la casilla en la que estás y Lápiz escribe en gris mientras dudas. Toca el reloj para pausar: la cuadrícula se oculta hasta que vuelvas.",
+        "Rellena bien todas las casillas para terminar. Jugar con un amigo te da un código: en Desafío cada uno resuelve la misma cuadrícula y gana el más rápido; en Juntos rellenáis una sola codo con codo.",
       ],
       tips: [
         "Empieza por las definiciones que tengas claras: las letras que se cruzan te pondrán el resto mucho más fácil.",
