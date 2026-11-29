@@ -258,6 +258,30 @@ const en: GuideSet = {
         ["Is it free, and who do I play against?", "It is free on phone and computer with no download. PLAY A MATCH finds an opponent in seconds with the same page and pack; Play a friend gives you a code to send to someone you know."],
       ],
     },
+    goalkeeper: {
+      intro:
+        "Play Goalkeeper free online: you stand in goal under the floodlights on a rainy night and a line of shooters take their turn at you. Each one runs up differently, and the run-up is your best clue: a long run-up means power, a slow one means a placed shot or a chip, a run at an angle bends the ball away. Dive, catch, scoop a low ball off the grass or tip a top-corner shot round the post. Three goals and your run is over. PLAY finds you an opponent who keeps goal against the very same shots: whoever saves more wins.",
+      howTo: [
+        "On a phone, hold it sideways and swipe from the keeper towards where the ball is going: the longer the swipe, the further he stretches. A short tap makes him stand big for a shot straight at him.",
+        "On a computer, press the arrow keys or W A S D (two together for a corner, for example up and left), click the spot in the goal you want to cover, or press Space to stay big.",
+        "You can commit before the ball is struck: he picks his side and goes the moment the shooter kicks it. Wait until after the kick and he goes at once, a little faster when the ball is already close, but only so far.",
+        "Two gloves on the ball hold it: a catch, a diving catch or a low scoop. One glove or a fingertip pushes it away. A push past the post or over the bar is still a save.",
+        "Every save is worth 100 points; a held ball adds 30, a fingertip save 50 and a top-corner save 50. Saves in a row raise the streak multiplier up to five times.",
+      ],
+      tips: [
+        "Watch the shooter's hips in the last steps. Most of the time they point where the ball goes, but the Trickster's lie: against him, wait for the kick.",
+        "Low shots near the post are the hardest to reach. Against the Poacher, go down early rather than late.",
+        "Long-range shots wobble and dip at the end. Don't dive on the first sight of the ball: give it a moment.",
+        "A ball you can't hold is better pushed wide than back into the middle. Aim your dive a little outside the ball's line.",
+        "Daily save has fifteen shots, the same for everyone. Hops can mark where each shot will cross the line, but that turns your run into practice.",
+      ],
+      faq: [
+        ["How do you play the goalkeeper game?", "Swipe (on a phone) or use the arrow keys or a click (on a computer) to dive towards where the shot is going, and tap or press Space to stand big. Save as many shots in a row as you can; three goals end your run."],
+        ["Is there a new goalkeeper challenge every day?", "Yes. Daily save gives everyone the same fifteen shots, once a day, and your points go on the daily leaderboard."],
+        ["Who do I play against?", "PLAY finds you an opponent who faces exactly the same shots as you; whoever makes more saves wins and the result counts on the Online board. Play a friend gives you a code to send to someone you know."],
+        ["Is it free?", "Yes. Goalkeeper is free on phone and computer, with no download and no sign-up needed to play."],
+      ],
+    },
     footballquiz: {
       intro:
         "Play Football Quiz free online: a penalty shootout where every kick is a question about footballers. The four answers sit in the four corners of the goal; pick the right one and you score, pick a wrong one and the keeper saves it. Questions cover the clubs a player has played for, his country, the league he plays in now, his position, who is the oldest, who plays for a club now, and who has won the World Cup or the Champions League. Take today's ten kicks, or PLAY A MATCH: five kicks each, then sudden death, and on your opponent's kick you dive by answering first.",

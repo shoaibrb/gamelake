@@ -252,6 +252,30 @@ const es: GuideSet = {
         ["¿Hay un bingo nuevo cada día?", "Sí. La página del día es igual para todos y tienes un intento."],
       ],
     },
+    goalkeeper: {
+      intro:
+        "Juega gratis a Portero online: estás bajo los palos con los focos encendidos en una noche de lluvia y una fila de lanzadores te tira uno tras otro. Cada uno corre de forma distinta y la carrera es tu mejor pista: una carrera larga significa potencia, una lenta un tiro colocado o una vaselina, una carrera en diagonal abre el balón hacia fuera. Lánzate, atrapa, blocá un balón raso o desvía a córner un tiro a la escuadra. Tres goles y tu partida termina. JUGAR te busca un rival que defiende exactamente los mismos tiros: gana quien pare más.",
+      howTo: [
+        "En el móvil, ponlo en horizontal y desliza desde el portero hacia donde va el balón: cuanto más largo el gesto, más se estira. Un toque corto le hace quedarse grande para un tiro al cuerpo.",
+        "En el ordenador, pulsa las flechas o W A S D (dos a la vez para una esquina, por ejemplo arriba e izquierda), haz clic en el punto de la portería que quieres cubrir o pulsa Espacio para quedarte grande.",
+        "Puedes decidir antes del disparo: elige su lado y sale en el momento en que el lanzador golpea. Si esperas al golpeo, sale al instante, algo más rápido si el balón ya está cerca, pero solo hasta cierto punto.",
+        "Dos guantes sobre el balón lo atrapan: blocaje, blocaje en estirada o blocaje abajo. Un guante o la punta de los dedos lo despejan. Un despeje fuera del poste o por encima del larguero sigue siendo parada.",
+        "Cada parada vale 100 puntos; un balón atrapado suma 30, una parada con la punta de los dedos 50 y una a la escuadra 50. Las paradas seguidas suben el multiplicador de racha hasta cinco veces.",
+      ],
+      tips: [
+        "Mira las caderas del lanzador en los últimos pasos. Casi siempre apuntan adonde va el balón, pero las del Pillo engañan: contra él, espera al golpeo.",
+        "Los tiros rasos junto al poste son los más difíciles de alcanzar. Contra el Cazagoles, tírate pronto, no tarde.",
+        "Los tiros lejanos tiemblan y caen al final. No te lances al primer vistazo: dale un instante.",
+        "Si no puedes atraparlo, mejor despejarlo fuera que al centro. Apunta tu estirada un poco por fuera de la trayectoria.",
+        "La Parada del día tiene quince tiros, los mismos para todos. Hops puede marcar por dónde cruza cada tiro la línea, pero entonces tu partida cuenta como práctica.",
+      ],
+      faq: [
+        ["¿Cómo se juega al juego de portero?", "Desliza (en el móvil) o usa las flechas o un clic (en el ordenador) para lanzarte hacia donde va el tiro, y toca o pulsa Espacio para quedarte grande. Para tantos tiros seguidos como puedas; tres goles terminan la partida."],
+        ["¿Hay un reto de portero nuevo cada día?", "Sí. La Parada del día da a todos los mismos quince tiros, una vez al día, y tus puntos van a la clasificación diaria."],
+        ["¿Contra quién juego?", "JUGAR te busca un rival que se enfrenta exactamente a los mismos tiros; gana quien hace más paradas y el resultado cuenta en la clasificación online. Jugar con un amigo te da un código para enviarlo a alguien que conozcas."],
+        ["¿Es gratis?", "Sí. Portero es gratis en el móvil y el ordenador, sin descargas ni registro para jugar."],
+      ],
+    },
     footballquiz: {
       intro:
         "Juega gratis al Quiz de Fútbol: una tanda de penaltis en la que cada tiro es una pregunta sobre futbolistas. Las cuatro respuestas están en las esquinas de la portería; acierta y marcas, falla y para el portero. Hay preguntas de clubes, selecciones, ligas, posiciones, edades, plantillas y campeones del Mundial o de la Champions. Tira los diez penaltis de hoy o juega un partido: cinco tiros cada uno y luego muerte súbita.",

@@ -1,0 +1,795 @@
+/* Goalkeeper, look "Last Line" (approved canvas "Goalkeeper: screens and HUD", 29 Nov 2026): a rainy floodlit night, no bar, round
+   glass buttons and a scoreboard over the pitch. Night #0a1216, chalk #f2f5f2, keeper orange #ff8a2a (ink on it #160a02), the
+   other side sky #7fd6ff, glass rgba(10,18,22,.84); Barlow Condensed (/fonts/rooftop.css) for numbers and titles. Sizes are em
+   off the box (a size container): the mockup's 844 × 390 phone frame is 15.6 px a em. */
+.box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: max(320px, calc(100svh - 170px));
+  min-height: 300px;
+  overflow: hidden;
+  background: #0a1216;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  color: #f2f5f2;
+  container-type: size;
+  font-family: var(--font-body, system-ui), sans-serif;
+  font-size: clamp(10px, min(1.85cqw, 4cqh), 20px);
+}
+:global(html.gl-full) .box {
+  height: var(--gl-avail-h, 100dvh);
+  min-height: 0;
+  max-height: none;
+  aspect-ratio: auto;
+}
+.look {
+  --am-bg: #122028;
+  --am-ink: #f2f5f2;
+  --am-muted: #b9c6cb;
+  --am-line: rgba(255, 255, 255, 0.16);
+  --am-accent: #ff8a2a;
+  --am-on: #ff8a2a;
+  --scene-radius: 0;
+  --card-scrim: radial-gradient(ellipse at 50% 55%, rgba(10, 18, 22, 0.55), rgba(10, 18, 22, 0.9));
+}
+:global(html.gl-full) .look.look {
+  --scene-radius: 0;
+  border-radius: 0;
+}
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+.box * {
+  box-sizing: border-box;
+}
+.box button {
+  font-family: inherit;
+}
+
+/* ---------- round glass buttons in the corners */
+.rb {
+  width: 2.8em;
+  height: 2.8em;
+  min-width: 40px;
+  min-height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(10, 18, 22, 0.6);
+  color: #f2f5f2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  backdrop-filter: blur(4px);
+}
+.rb svg {
+  width: 1.3em;
+  height: 1.3em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.rb:focus-visible,
+.play:focus-visible,
+.alt:focus-visible,
+.ghost:focus-visible {
+  outline: 3px solid #7fd6ff;
+  outline-offset: 2px;
+}
+.hop {
+  background: rgba(10, 18, 22, 0.6);
+}
+.hop[aria-pressed="true"] {
+  border-color: #ff8a2a;
+  box-shadow: 0 0 0 2px #ff8a2a;
+}
+.tl,
+.tr {
+  position: absolute;
+  top: 0.65em;
+  z-index: 5;
+  display: flex;
+  gap: 0.6em;
+}
+.tl {
+  left: 0.8em;
+}
+.tr {
+  right: 0.8em;
+}
+.slot {
+  display: none;
+}
+
+/* ---------- the scoreboard (top middle) */
+.board {
+  position: absolute;
+  top: 0.65em;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  display: flex;
+  border-radius: 0.9em;
+  overflow: hidden;
+  background: rgba(10, 18, 22, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  pointer-events: none;
+}
+.me,
+.them {
+  padding: 0.3em 1em 0.25em;
+  min-width: 6.2em;
+  display: flex;
+  flex-direction: column;
+}
+.me {
+  border-bottom: 3px solid #ff8a2a;
+}
+.them {
+  border-bottom: 3px solid #7fd6ff;
+  text-align: right;
+  align-items: flex-end;
+}
+.who {
+  font-weight: 700;
+  font-size: 0.72em;
+  letter-spacing: 0.08em;
+  color: #ffb37a;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  max-width: 9em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+}
+.them .who,
+.whoThem {
+  color: #a9e4ff;
+}
+.flag {
+  width: 1.2em;
+  height: 0.85em;
+  object-fit: cover;
+  border-radius: 2px;
+  flex: none;
+}
+.num {
+  font: 800 1.55em/1 "Barlow Condensed", system-ui, sans-serif;
+}
+.num small {
+  font: 600 0.45em system-ui, sans-serif;
+  color: #b9c6cb;
+}
+.num em {
+  font-style: normal;
+  font-size: 0.5em;
+  color: #0a1216;
+  background: #a9e4ff;
+  border-radius: 0.3em;
+  padding: 0 0.3em;
+  vertical-align: middle;
+}
+.mid {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 0 0.8em;
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+}
+.mid span {
+  font-weight: 600;
+  font-size: 0.65em;
+  color: #b9c6cb;
+}
+.mid b {
+  font: 800 1.4em/1 "Barlow Condensed", system-ui, sans-serif;
+}
+.strip {
+  position: absolute;
+  top: 4.4em;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  width: min(30em, 70%);
+}
+
+/* ---------- goals left, streak, the shooter (bottom) */
+.bl {
+  position: absolute;
+  left: 0.9em;
+  bottom: 0.8em;
+  z-index: 4;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65em;
+  max-width: 45%;
+  pointer-events: none;
+}
+.goals {
+  display: flex;
+  gap: 0.32em;
+}
+.goals span {
+  width: 1.3em;
+  height: 1.3em;
+  border-radius: 0.38em;
+  border: 2px dashed rgba(255, 255, 255, 0.45);
+}
+.goals span[data-on] {
+  background: #ff8a2a;
+  border: 0;
+}
+.streak {
+  padding: 0.2em 0.65em;
+  border-radius: 999px;
+  background: #ff8a2a;
+  color: #160a02;
+  font: 800 0.95em/1.2 "Barlow Condensed", system-ui, sans-serif;
+  letter-spacing: 0.04em;
+}
+.desk {
+  display: none;
+  flex-basis: 100%;
+}
+.br {
+  position: absolute;
+  right: 0.9em;
+  bottom: 0.8em;
+  z-index: 4;
+  max-width: 20em;
+  pointer-events: none;
+}
+.card {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0.45em 0.7em;
+  border-radius: 0.9em;
+  background: rgba(10, 18, 22, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+.no {
+  flex: 0 0 2em;
+  height: 2em;
+  border-radius: 0.65em;
+  background: #203038;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 800 1em "Barlow Condensed", system-ui, sans-serif;
+}
+.cardText {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.cardText b {
+  font-weight: 700;
+  font-size: 0.85em;
+}
+.cardText span {
+  font-weight: 500;
+  font-size: 0.72em;
+  color: #c4d0d4;
+}
+.how {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 4em;
+  margin: 0;
+  z-index: 3;
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.85em;
+  color: #e3ebec;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
+  pointer-events: none;
+}
+.keysOnly {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .keysOnly {
+    display: inline;
+  }
+  .touchOnly {
+    display: none;
+  }
+}
+/* computers: the shooter's card sits with the goals on the left (the mockup), the right stays clear */
+@container (min-width: 1000px) {
+  .bl {
+    flex-direction: row;
+    max-width: 22em;
+  }
+  .desk {
+    display: block;
+  }
+  .br {
+    display: none;
+  }
+}
+
+/* ---------- a save, a goal, a miss */
+.pop {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 27%;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5em;
+  pointer-events: none;
+  animation: gkPop 0.32s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+.popTitle {
+  transform: rotate(-5deg);
+  padding: 0.05em 0.45em 0;
+  background: #ff8a2a;
+  color: #160a02;
+  font: 800 4.4em/1 "Barlow Condensed", system-ui, sans-serif;
+  letter-spacing: 0.04em;
+  box-shadow: 0 0.2em 0.6em rgba(0, 0, 0, 0.45);
+}
+.pop[data-kind="goal"] .popTitle {
+  background: #f2f5f2;
+  color: #0a1216;
+}
+.pop[data-kind="miss"] .popTitle {
+  background: rgba(10, 18, 22, 0.88);
+  color: #a9e4ff;
+  font-size: 3em;
+}
+.popSub {
+  margin-top: 0.2em;
+  font: 800 1.5em/1 "Barlow Condensed", system-ui, sans-serif;
+  letter-spacing: 0.06em;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+}
+.chips {
+  display: flex;
+  gap: 0.5em;
+}
+.chips span {
+  padding: 0.25em 0.65em;
+  border-radius: 999px;
+  background: rgba(10, 18, 22, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  font-weight: 700;
+  font-size: 0.82em;
+}
+@keyframes gkPop {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- start screen (and Menu over a run) */
+.start {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  background:
+    repeating-linear-gradient(104deg, transparent 0 14px, rgba(200, 225, 235, 0.06) 14px 15px),
+    linear-gradient(90deg, rgba(10, 18, 22, 0.94) 0%, rgba(10, 18, 22, 0.7) 38%, rgba(10, 18, 22, 0.1) 62%, rgba(10, 18, 22, 0.5) 100%);
+}
+.start[data-peek] {
+  background: linear-gradient(90deg, rgba(10, 18, 22, 0.96) 0%, rgba(10, 18, 22, 0.8) 45%, rgba(10, 18, 22, 0.45) 100%);
+}
+.close {
+  position: absolute;
+  top: 0.65em;
+  right: 0.8em;
+  z-index: 2;
+}
+.logo {
+  position: absolute;
+  top: 1.9em;
+  left: 2.55em;
+  width: min(21em, 44%);
+}
+.kicker {
+  margin: 0;
+  font: 700 0.78em/1 "Barlow Condensed", system-ui, sans-serif;
+  letter-spacing: 0.24em;
+  color: #ff8a2a;
+}
+.big {
+  margin: 0.1em 0 0;
+  font: 800 4.1em/0.9 "Barlow Condensed", system-ui, sans-serif;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.sub {
+  margin: 0.55em 0 0;
+  font-weight: 500;
+  font-size: 0.9em;
+  line-height: 1.4;
+  color: #d3dde0;
+}
+.best {
+  margin-top: 0.65em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.4em 0.7em;
+  border-radius: 999px;
+  background: rgba(10, 18, 22, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-weight: 600;
+  font-size: 0.78em;
+}
+.best svg {
+  width: 1.2em;
+  height: 1.2em;
+  fill: none;
+  stroke: #ff8a2a;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.acts {
+  position: absolute;
+  left: 2.55em;
+  bottom: 1.4em;
+  width: min(21em, 44%);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+}
+.play {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: center;
+  align-items: center;
+  column-gap: 0.7em;
+  min-height: 3.6em;
+  padding: 0.35em 1em;
+  border: 0;
+  border-radius: 1em;
+  background: #ff8a2a;
+  color: #160a02;
+  font: 800 1.8em/1 "Barlow Condensed", system-ui, sans-serif;
+  letter-spacing: 0.06em;
+  box-shadow: 0 0.6em 1.9em rgba(255, 138, 42, 0.35);
+  cursor: pointer;
+}
+.play svg {
+  width: 0.7em;
+  height: 0.7em;
+  fill: #160a02;
+  grid-row: 1;
+}
+.play small {
+  grid-column: 1 / -1;
+  font: 700 0.42em/1.2 system-ui, sans-serif;
+  letter-spacing: 0.02em;
+  color: #3a1d06;
+  position: relative;
+}
+.play[data-loading]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: calc(var(--p, 0) * 100%);
+  background: rgba(255, 255, 255, 0.28);
+  transition: width 0.3s;
+}
+.play:disabled {
+  background: #6c757d;
+  color: #fff;
+  box-shadow: none;
+  cursor: default;
+}
+.play:disabled svg {
+  fill: #fff;
+}
+.play:disabled small {
+  color: #fff;
+}
+.two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5em;
+}
+.alt {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45em;
+  min-height: 2.8em;
+  padding: 0.3em 0.5em;
+  border-radius: 0.9em;
+  background: rgba(18, 30, 36, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #f2f5f2;
+  font-weight: 700;
+  font-size: 0.9em;
+  cursor: pointer;
+  text-align: left;
+}
+.alt span {
+  display: flex;
+  flex-direction: column;
+}
+.alt small {
+  font-weight: 500;
+  font-size: 0.78em;
+  color: #b9c6cb;
+}
+.alt svg {
+  width: 1.1em;
+  height: 1.1em;
+  flex: none;
+  fill: none;
+  stroke: #7fd6ff;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.alt:disabled {
+  cursor: default;
+  color: #c4d0d4;
+}
+
+/* ---------- finding your opponent */
+.finding {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1em;
+  background: radial-gradient(ellipse at 50% 50%, rgba(10, 18, 22, 0.55), rgba(10, 18, 22, 0.9));
+  text-align: center;
+  padding: 1em;
+}
+.finding b {
+  font: 800 1.6em/1.1 "Barlow Condensed", system-ui, sans-serif;
+  letter-spacing: 0.03em;
+}
+.spin {
+  width: 3.4em;
+  height: 3.4em;
+  border-radius: 50%;
+  border: 0.35em solid rgba(242, 245, 242, 0.18);
+  border-top-color: #ff8a2a;
+  animation: gkSpin 0.9s linear infinite;
+}
+@keyframes gkSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.vs {
+  display: flex;
+  align-items: center;
+  gap: 0.9em;
+  text-align: left;
+}
+.vs b {
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+}
+.vs small {
+  font-weight: 600;
+  color: #b9c6cb;
+}
+.face {
+  border-radius: 50%;
+  background: #1d5b74;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font: 800 1.9em/1 "Barlow Condensed", system-ui, sans-serif;
+  width: 1.9em;
+  height: 1.9em;
+  box-shadow: 0 0 0 0.12em #7fd6ff;
+}
+.ghost {
+  min-height: 2.6em;
+  padding: 0.4em 1.1em;
+  border-radius: 0.9em;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: transparent;
+  color: #f2f5f2;
+  font-weight: 700;
+  font-size: 0.85em;
+  cursor: pointer;
+}
+
+/* ---------- full time */
+.end {
+  width: min(52em, 94vw);
+  max-height: 100%;
+  overflow: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 1.8em;
+  padding: 1.6em;
+  color: #f2f5f2;
+  font-size: clamp(11px, 1.6vmin, 16px);
+  background: linear-gradient(180deg, rgba(10, 18, 22, 0.92), rgba(10, 18, 22, 0.96));
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 1.2em;
+}
+.endLeft,
+.endRight {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6em;
+  min-width: 0;
+}
+.result {
+  margin: 0.1em 0 0;
+  font: 800 3.6em/0.95 "Barlow Condensed", system-ui, sans-serif;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.endBody {
+  margin: 0;
+  font-weight: 500;
+  color: #d3dde0;
+}
+.vsBox {
+  margin-top: 0.4em;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.8em;
+  border-radius: 1em;
+  background: rgba(18, 30, 36, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  text-align: center;
+}
+.vsBox > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+.vsBox b {
+  font: 800 3em/1 "Barlow Condensed", system-ui, sans-serif;
+}
+.vsBox i {
+  font: 800 1.1em "Barlow Condensed", system-ui, sans-serif;
+  font-style: normal;
+  color: #b9c6cb;
+}
+.vsBox .dim {
+  color: #cfd8db;
+}
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5em;
+}
+.tiles > div {
+  padding: 0.6em 0.8em;
+  border-radius: 0.9em;
+  background: rgba(18, 30, 36, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.tiles span {
+  font-weight: 600;
+  font-size: 0.8em;
+  color: #b9c6cb;
+}
+.tiles b {
+  font: 800 1.7em/1.1 "Barlow Condensed", system-ui, sans-serif;
+}
+.tiles b.small {
+  font-size: 1.25em;
+  line-height: 1.3;
+}
+.tiles em {
+  font: 700 0.42em system-ui, sans-serif;
+  color: #ffb37a;
+  vertical-align: middle;
+}
+.extra:empty {
+  display: none;
+}
+.end .play {
+  min-height: 2.2em;
+  font-size: 1.6em;
+  display: flex;
+}
+.three {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5em;
+}
+.three > * {
+  min-height: 2.8em;
+}
+@media (max-width: 560px) {
+  .end {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- the online card in the game's colours */
+.olLook {
+  --card-bg: #122028;
+  --ink: #f2f5f2;
+  --ink-muted: #b9c6cb;
+  --splash: #ff8a2a;
+  --splash-text: #160a02;
+  --surface-raised: #1a2c36;
+  background: rgba(10, 18, 22, 0.6);
+}
+.olLook [data-ol="card"] {
+  background: #122028;
+  color: #f2f5f2;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+}
+.olLook [data-ol="title"] { color: #f2f5f2; }
+.olLook p,
+.olLook [data-ol="cancel"],
+.olLook [data-ol="waiting"],
+.olLook [data-ol="optname"] { color: #b9c6cb; }
+.olLook [data-ol="close"],
+.olLook [data-ol="ghost"],
+.olLook [data-ol="choice"],
+.olLook [data-ol="pill"] {
+  background: #1a2c36;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #f2f5f2;
+  box-shadow: none;
+}
+.olLook [data-ol="choice"] small { color: #b9c6cb; }
+.olLook [data-ol="ico"] { background: #0a1216; color: #7fd6ff; }
+.olLook [data-ol="choice"][data-hot],
+.olLook [data-ol="go"],
+.olLook [data-ol="pill"][aria-checked="true"] {
+  background: #ff8a2a;
+  border-color: transparent;
+  color: #160a02;
+}
+.olLook [data-ol="choice"][data-hot] small { color: #3a1d06; }
+.olLook [data-ol="code"] { background: #0a1216; border: 1px dashed rgba(255, 255, 255, 0.4); color: #f2f5f2; }
+.olLook [data-ol="code"] small { color: #b9c6cb; }
+.olLook [data-ol="input"] { background: #0a1216; border: 2px solid rgba(255, 255, 255, 0.25); color: #f2f5f2; }
+.olLook.olLook [data-ol="input"]::placeholder { color: #9aa9ae; opacity: 1; }
+.olLook [data-ol="hops"] { color: #f2f5f2; border-color: rgba(255, 255, 255, 0.25); }
+.olLook [data-ol="hops"] small { color: #b9c6cb; }
+
+/* Phones, on the game's page: the game runs to the screen's edges (data-bleed), so its screen is square there. */
+@media (max-width: 640px) {
+  :global([data-bleed]) .box {
+    border-radius: 0;
+  }
+}

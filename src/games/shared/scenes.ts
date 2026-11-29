@@ -783,6 +783,14 @@ export const SCENES: Record<string, Scene> = {
     ],
   },
   // Guess the Footballer: a navy desk under a lamp
+  goalkeeper: {
+    c: ["#0a1216", "#122028", "#0a1216"],
+    blobs: [[50, 6, 380, "rgba(255, 138, 42, 0.08)"]],
+    marks: [
+      ["football", 4, 92, 100, -8],
+      ["football", 96, 10, 70, 30],
+    ],
+  },
   guessfootballer: {
     c: ["#0f1a2e", "#14213a", "#0b1424"],
     blobs: [[50, 8, 360, "rgba(243, 236, 220, 0.08)"]],

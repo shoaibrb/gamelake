@@ -1138,7 +1138,8 @@ export function RaceCountdown({ table, locale, game }: { table: TableApi; locale
 }
 
 /** Everyone's progress (or score) during a race, plus the clock in a score race. */
-export function RaceStrip({ table, locale, emotes }: { table: TableApi; locale: Locale; emotes?: boolean }) {
+/** `scoreOf`: score races whose table score packs a tie-break show the number people should see (Goalkeeper: saves). */
+export function RaceStrip({ table, locale, emotes, scoreOf = (n: number) => n }: { table: TableApi; locale: Locale; emotes?: boolean; scoreOf?: (n: number) => number }) {
   const t = onlineStrings[locale];
   const v = table.view;
   const clock = useRaceClock(table, true);
@@ -1163,7 +1164,7 @@ export function RaceStrip({ table, locale, emotes }: { table: TableApi; locale: 
             <span className={o.raceBar}>
               <span style={{ width: `${Math.round(pct)}%`, background: SEAT_COLORS[order.indexOf(i) % SEAT_COLORS.length] }} />
             </span>
-            {r.mode === "score" && <b>{(r.scores[i] ?? 0).toLocaleString(locale)}</b>}
+            {r.mode === "score" && <b>{scoreOf(r.scores[i] ?? 0).toLocaleString(locale)}</b>}
           </div>
         );
       })}

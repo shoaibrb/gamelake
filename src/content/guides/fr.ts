@@ -252,6 +252,30 @@ const fr: GuideSet = {
         ["Y a-t-il un nouveau bingo chaque jour ?", "Oui. La page du jour est la même pour tous et tu as un essai."],
       ],
     },
+    goalkeeper: {
+      intro:
+        "Joue gratuitement à Gardien de but en ligne : tu gardes la cage sous les projecteurs par une nuit de pluie et une file de tireurs vient te défier l'un après l'autre. Chacun prend son élan à sa façon, et l'élan est ton meilleur indice : un long élan, c'est la puissance ; un élan lent, un tir placé ou un piqué ; une course en biais enroule le ballon vers l'extérieur. Plonge, capte, ramasse un ballon au ras du sol ou détourne en corner une frappe en pleine lucarne. Trois buts et ta partie s'arrête. JOUER te trouve un adversaire qui garde sa cage face aux mêmes tirs : celui qui arrête le plus gagne.",
+      howTo: [
+        "Sur mobile, tiens-le à l'horizontale et glisse du gardien vers l'endroit où part le ballon : plus le geste est long, plus il s'étire. Une touche brève le fait rester grand pour un tir sur lui.",
+        "Sur ordinateur, appuie sur les flèches ou Z Q S D (deux ensemble pour un coin, par exemple haut et gauche), clique sur le point du but à couvrir ou appuie sur Espace pour rester grand.",
+        "Tu peux te décider avant la frappe : il choisit son côté et part au moment où le tireur frappe. Si tu attends la frappe, il part tout de suite, un peu plus vite quand le ballon est déjà proche, mais pas au-delà.",
+        "Deux gants sur le ballon le gardent : prise, prise en plongeon ou ballon ramassé au sol. Un seul gant ou le bout des doigts le repousse. Repousser à côté du poteau ou au-dessus de la barre reste un arrêt.",
+        "Chaque arrêt vaut 100 points ; un ballon capté ajoute 30, un arrêt du bout des doigts 50 et un arrêt dans la lucarne 50. Les arrêts d'affilée font monter le multiplicateur de série jusqu'à cinq fois.",
+      ],
+      tips: [
+        "Regarde les hanches du tireur dans les derniers pas. Elles indiquent presque toujours où part le ballon, mais celles du Filou mentent : contre lui, attends la frappe.",
+        "Les tirs à ras de terre près du poteau sont les plus durs à atteindre. Contre le Renard, descends tôt plutôt que tard.",
+        "Les tirs de loin flottent et plongent à la fin. Ne plonge pas dès que tu vois le ballon : laisse-lui un instant.",
+        "Un ballon que tu ne peux pas capter vaut mieux repoussé sur le côté que remis au centre. Vise un peu à l'extérieur de sa trajectoire.",
+        "L'Arrêt du jour compte quinze tirs, les mêmes pour tout le monde. Hops peut montrer où chaque tir franchit la ligne, mais ta partie devient alors un entraînement.",
+      ],
+      faq: [
+        ["Comment jouer au jeu de gardien de but ?", "Glisse (sur mobile) ou utilise les flèches ou un clic (sur ordinateur) pour plonger vers l'endroit où part le tir, et touche ou appuie sur Espace pour rester grand. Arrête le plus de tirs d'affilée possible ; trois buts mettent fin à la partie."],
+        ["Y a-t-il un nouveau défi de gardien chaque jour ?", "Oui. L'Arrêt du jour donne à tout le monde les mêmes quinze tirs, une fois par jour, et tes points vont au classement du jour."],
+        ["Contre qui je joue ?", "JOUER te trouve un adversaire qui affronte exactement les mêmes tirs que toi ; celui qui fait le plus d'arrêts gagne et le résultat compte au classement en ligne. Jouer avec un ami te donne un code à envoyer à quelqu'un que tu connais."],
+        ["C'est gratuit ?", "Oui. Gardien de but est gratuit sur mobile et ordinateur, sans téléchargement ni inscription pour jouer."],
+      ],
+    },
     footballquiz: {
       intro:
         "Joue au Quiz Foot gratuitement : une séance de tirs au but où chaque tir est une question sur les footballeurs. Les quatre réponses sont dans les coins du but ; la bonne, c'est but, une mauvaise, le gardien l'arrête. Les questions portent sur les clubs d'un joueur, sa sélection, son championnat actuel, son poste, l'âge, les effectifs et les vainqueurs de la Coupe du monde ou de la Ligue des champions. Tire les dix penaltys du jour ou joue un match : cinq tirs chacun, puis mort subite.",

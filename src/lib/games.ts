@@ -1859,6 +1859,32 @@ export const games: Game[] = [
     },
   },
   {
+    id: "goalkeeper",
+    art: "goalkeeper",
+    category: "arcade",
+    daily: true,
+    // SEO (Ahrefs, 29 Nov 2026): US goalkeeper games 1.1K KD 2. The other markets search their own
+    // football words, not a keeper game: their pages work for players but aren't indexed (900 rule). Characters: Tripo models,
+    // Mixamo animations; stadium textures Poly Haven (CC0).
+    indexIn: ["en"],
+    name: { en: "Goalkeeper", es: "Portero", pt: "Goleiro", tr: "Kaleci", fr: "Gardien de but", de: "Torwart", it: "Portiere", pl: "Bramkarz", nl: "Keeper", sv: "Målvakt", ja: "ゴールキーパー", ko: "골키퍼" },
+    slug: { en: "goalkeeper-game", es: "juego-de-portero", pt: "jogo-de-goleiro", tr: "kaleci-oyunu", fr: "jeu-de-gardien", de: "torwart-spiel", it: "gioco-del-portiere", pl: "gra-bramkarz", nl: "keeper-spel", sv: "malvakt-spel", ja: "goalkeeper", ko: "goalkeeper" },
+    blurb: {
+      en: "Keep goal in the rain under the floodlights. Read each shooter's run-up, dive, catch, tip it round the post. Three goals and you're out.",
+      es: "Defiende la portería bajo la lluvia y los focos. Lee la carrera de cada lanzador, lánzate, atrapa o desvíala al poste. Tres goles y estás fuera.",
+      pt: "Defenda o gol na chuva, sob os refletores. Leia a corrida de cada batedor, pule, agarre ou mande para fora. Três gols e você está fora.",
+      tr: "Yağmurda, projektörler altında kaleyi koru. Her şutörün koşusunu oku, uç, tut ya da direğin yanından çel. Üç gol yersen biter.",
+      fr: "Garde ta cage sous la pluie et les projecteurs. Lis l'élan de chaque tireur, plonge, capte ou détourne en corner. Trois buts et c'est fini.",
+      de: "Halte dein Tor im Regen unter Flutlicht. Lies den Anlauf jedes Schützen, hechte, fang ihn oder lenk ihn um den Pfosten. Nach drei Toren ist Schluss.",
+      it: "Difendi la porta sotto la pioggia e i riflettori. Leggi la rincorsa di ogni tiratore, tuffati, blocca o devia sul palo. Tre gol e sei fuori.",
+      pl: "Broń bramki w deszczu przy jupiterach. Czytaj rozbieg każdego strzelca, rzucaj się, łap albo wybijaj obok słupka. Trzy gole i koniec.",
+      nl: "Houd je doel schoon in de regen onder de lichtmasten. Lees de aanloop van elke schutter, duik, vang of tik hem langs de paal. Drie tegengoals en je bent eruit.",
+      sv: "Stå i mål i regnet under strålkastarna. Läs varje skytts ansats, kasta dig, fånga eller styr runt stolpen. Tre mål och du är ute.",
+      ja: "雨のナイター、ゴールを守るのはあなた。キッカーの助走を読んで跳び、キャッチやポストの外へはじき出そう。3失点で終わりです。",
+      ko: "비 내리는 조명 아래 골문을 지켜요. 키커의 도움닫기를 읽고 몸을 던져 잡거나 골대 밖으로 쳐내세요. 세 골을 먹으면 끝이에요.",
+    },
+  },
+  {
     id: "footballgrid",
     art: "footballgrid",
     category: "arcade",

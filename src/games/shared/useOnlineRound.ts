@@ -29,6 +29,8 @@ type Opts = {
   narrate?: boolean;
   /** Couples games: played together, so nobody wins or loses (also when the partner leaves). */
   together?: boolean;
+  /** Score races whose table score packs a tie-break (Goalkeeper: saves × 100000 + points): the number people should see. */
+  scoreOf?: (n: number) => number;
 };
 
 /**
@@ -51,7 +53,7 @@ type EndData = {
 /** Every other seat at the table has its person back (not left, not played by Hops). */
 const othersHere = (v: TableView) => v.seats.every((p, i) => i === v.you || (!!p && p.here && !p.bot));
 
-export function useOnlineRound({ table, locale, game, active, profile, setProfile, setEnd, say, fireworks, narrate = true, together = false }: Opts) {
+export function useOnlineRound({ table, locale, game, active, profile, setProfile, setEnd, say, fireworks, narrate = true, together = false, scoreOf = (n) => n }: Opts) {
   const o = onlineWords(locale, game);
   const v = active ? table.view : null;
   const recorded = useRef(0);
@@ -88,8 +90,10 @@ export function useOnlineRound({ table, locale, game, active, profile, setProfil
     const wname = typeof w === "number" ? nameOf(w) : "";
     const race = v.race;
     const solveTime = typeof w === "number" ? race?.times?.[w] : null;
-    const myScore = race?.scores?.[v.you] ?? null;
-    const winScore = typeof w === "number" ? (race?.scores?.[w] ?? null) : null;
+    const myRaw = race?.scores?.[v.you];
+    const winRaw = typeof w === "number" ? race?.scores?.[w] : undefined;
+    const myScore = myRaw == null ? null : scoreOf(myRaw);
+    const winScore = winRaw == null ? null : scoreOf(winRaw);
     const leaver = v.seats.findIndex((p, i) => i !== v.you && p && !p.here && !p.bot);
     let why = "";
     // nobody missing any more (this page is the one who came back with the link): no "left" line

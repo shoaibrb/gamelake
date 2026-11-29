@@ -10,11 +10,11 @@ import { localePath, locales, type Locale } from "./i18n";
  * terms until the hub shipped; they lead with its own name now, so the two pages don't compete.
  * A new football game goes in FOOTBALL_IDS (and its two words in footballPage.ts).
  */
-export const FOOTBALL_IDS = ["penalty", "streetfootball", "footballgrid", "guessfootballer", "footballbingo", "footballquiz"] as const;
+export const FOOTBALL_IDS = ["penalty", "goalkeeper", "streetfootball", "footballgrid", "guessfootballer", "footballbingo", "footballquiz"] as const;
 export type FootballId = (typeof FOOTBALL_IDS)[number];
 export const isFootball = (id: string): id is FootballId => (FOOTBALL_IDS as readonly string[]).includes(id);
 /** the games you play on the pitch; the rest are trivia */
-export const PITCH_IDS: readonly FootballId[] = ["penalty", "streetfootball"];
+export const PITCH_IDS: readonly FootballId[] = ["penalty", "goalkeeper", "streetfootball"];
 
 export const footballSegment: Record<Locale, string> = {
   en: "football-games",

@@ -168,6 +168,9 @@
   "src/games/go/strings.ts": [
    "goStrings"
   ],
+  "src/games/goalkeeper/strings.ts": [
+   "TEXT"
+  ],
   "src/games/golf/strings.ts": [
    "golfStrings"
   ],

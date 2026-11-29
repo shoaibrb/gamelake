@@ -252,6 +252,30 @@ const pt: GuideSet = {
         ["Tem bingo novo todo dia?", "Sim. A página do dia é igual para todos e você tem uma tentativa."],
       ],
     },
+    goalkeeper: {
+      intro:
+        "Jogue Goleiro grátis online: você fica no gol sob os refletores numa noite de chuva e uma fila de batedores chuta em você, um de cada vez. Cada um corre de um jeito e a corrida é a sua melhor pista: corrida longa quer dizer força, corrida lenta um chute colocado ou uma cavadinha, corrida na diagonal faz a bola curvar para fora. Pule, agarre, pegue a bola rasteira na grama ou espalme para escanteio um chute no ângulo. Três gols e a sua partida acaba. JOGAR acha um adversário que defende exatamente os mesmos chutes: vence quem defender mais.",
+      howTo: [
+        "No celular, deite o aparelho e deslize do goleiro para onde a bola vai: quanto mais longo o gesto, mais ele se estica. Um toque curto faz ele fechar o gol para um chute no meio.",
+        "No computador, use as setas ou W A S D (duas juntas para um canto, por exemplo cima e esquerda), clique no ponto do gol que quer cobrir ou aperte Espaço para fechar o gol.",
+        "Você pode decidir antes do chute: ele escolhe o lado e sai no momento em que o batedor chuta. Se esperar o chute, ele sai na hora, um pouco mais rápido quando a bola já está perto, mas só até certo ponto.",
+        "Duas luvas na bola seguram: encaixe, encaixe no pulo ou bola rasteira agarrada. Uma luva ou a ponta dos dedos manda a bola para longe. Mandar pela linha de fundo ou por cima do travessão também é defesa.",
+        "Cada defesa vale 100 pontos; bola segura soma 30, defesa na ponta dos dedos 50 e defesa no ângulo 50. Defesas seguidas aumentam o multiplicador da sequência até cinco vezes.",
+      ],
+      tips: [
+        "Olhe o quadril do batedor nos últimos passos. Quase sempre aponta para onde a bola vai, mas o do Malandro engana: contra ele, espere o chute.",
+        "Chutes rasteiros perto da trave são os mais difíceis de alcançar. Contra o Artilheiro, caia cedo e não tarde.",
+        "Chutes de longe tremem e caem no fim. Não pule no primeiro olhar: dê um instante.",
+        "Se não der para segurar, é melhor mandar para fora do que devolver para o meio. Mire o pulo um pouco por fora da linha da bola.",
+        "A Defesa do dia tem quinze chutes, os mesmos para todos. O Hops pode marcar onde cada chute cruza a linha, mas aí a sua partida vira treino.",
+      ],
+      faq: [
+        ["Como se joga o jogo de goleiro?", "Deslize (no celular) ou use as setas ou um clique (no computador) para pular na direção do chute, e toque ou aperte Espaço para fechar o gol. Defenda o máximo de chutes seguidos que puder; três gols encerram a partida."],
+        ["Tem um desafio de goleiro novo todo dia?", "Sim. A Defesa do dia dá a todo mundo os mesmos quinze chutes, uma vez por dia, e os seus pontos vão para o ranking diário."],
+        ["Contra quem eu jogo?", "JOGAR acha um adversário que enfrenta exatamente os mesmos chutes que você; vence quem fizer mais defesas e o resultado conta no ranking online. Jogar com um amigo te dá um código para mandar a alguém que você conhece."],
+        ["É grátis?", "Sim. Goleiro é grátis no celular e no computador, sem download e sem cadastro para jogar."],
+      ],
+    },
     footballquiz: {
       intro:
         "Jogue Quiz de Futebol grátis: uma disputa de pênaltis em que cada cobrança é uma pergunta sobre jogadores. As quatro respostas ficam nos cantos do gol; acertou é gol, errou o goleiro defende. Há perguntas de clubes, seleções, ligas, posições, idade, elencos e campeões da Copa do Mundo ou da Champions. Bata os dez pênaltis de hoje ou jogue uma partida: cinco cobranças para cada um e depois alternadas.",

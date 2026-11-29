@@ -250,6 +250,30 @@ const sv: GuideSet = {
         ["Finns det ett nytt bingo varje dag?", "Ja. Dagens sida är samma för alla och du har ett försök."],
       ],
     },
+    goalkeeper: {
+      intro:
+        "Spela Målvakt gratis online: du står i mål under strålkastarna en regnig kväll och en skytt efter en annan försöker överlista dig. Varje skytt tar ansats på sitt eget sätt och ansatsen är din bästa ledtråd: en lång ansats betyder kraft, en lugn ett placerat skott eller en chip, en sned ansats skruvar bollen utåt. Kasta dig, fånga, plocka upp en låg boll från gräset eller styr ett skott mot krysset runt stolpen. Tre mål och din omgång är slut. SPELA hittar en motståndare som räddar exakt samma skott: den som räddar flest vinner.",
+      howTo: [
+        "På mobilen håller du den på sidan och sveper från målvakten mot dit bollen ska: ju längre svep, desto längre sträcker han sig. Ett kort tryck får honom att göra sig stor för ett skott rakt på honom.",
+        "På datorn trycker du på piltangenterna eller W A S D (två samtidigt för ett hörn, till exempel upp och vänster), klickar på stället i målet du vill täcka eller trycker på mellanslag för att göra dig stor.",
+        "Du kan bestämma dig före skottet: han väljer sida och kastar sig i samma ögonblick som skytten sparkar. Väntar du in skottet går han direkt, lite snabbare när bollen redan är nära, men bara till en gräns.",
+        "Två handskar på bollen håller den: fångad, fångad i flygen eller plockad från marken. En handske eller fingertopparna boxar bort den. Styrd utanför stolpen eller över ribban är också en räddning.",
+        "Varje räddning ger 100 poäng; en fångad boll ger 30 till, en fingertoppsräddning 50 och en räddning i krysset 50. Räddningar i rad höjer svitens multiplikator upp till fem gånger.",
+      ],
+      tips: [
+        "Titta på skyttens höfter de sista stegen. Oftast pekar de dit bollen går, men Skojarens ljuger: mot honom väntar du in skottet.",
+        "Låga skott vid stolpen är svårast att nå. Mot Målgöraren går du ner tidigt, inte sent.",
+        "Distansskott fladdrar och dyker i slutet. Kasta dig inte vid första anblicken av bollen: ge den ett ögonblick.",
+        "En boll du inte kan hålla är bättre att styra ut åt sidan än tillbaka in i mitten. Sikta ditt kast lite utanför bollens bana.",
+        "Dagens räddning har femton skott, samma för alla. Hops kan visa var varje skott passerar linjen, men då räknas din omgång som träning.",
+      ],
+      faq: [
+        ["Hur spelar man målvaktsspelet?", "Svep (på mobilen) eller använd piltangenterna eller ett klick (på datorn) för att kasta dig mot dit skottet går, och tryck eller använd mellanslag för att göra dig stor. Rädda så många skott i rad som du kan; tre mål avslutar omgången."],
+        ["Finns det en ny målvaktsutmaning varje dag?", "Ja. Dagens räddning ger alla samma femton skott en gång om dagen, och dina poäng hamnar på dagens topplista."],
+        ["Vem spelar jag mot?", "SPELA hittar en motståndare som får exakt samma skott som du; den som gör flest räddningar vinner och resultatet räknas på onlinetopplistan. Spela med en vän ger dig en kod att skicka till någon du känner."],
+        ["Är det gratis?", "Ja. Målvakt är gratis på mobil och dator, utan nedladdning och utan konto."],
+      ],
+    },
     footballquiz: {
       intro:
         "Spela Fotbollsquiz gratis: en straffsparksläggning där varje straff är en fråga om fotbollsspelare. De fyra svaren sitter i målets fyra hörn; rätt svar är mål, fel svar räddar målvakten. Frågorna handlar om klubbar, landslag, ligor, positioner, ålder, trupper och vinnare av VM eller Champions League. Skjut dagens tio straffar eller spela en match: fem straffar var, sedan sudden death.",

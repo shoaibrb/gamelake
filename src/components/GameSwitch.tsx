@@ -69,6 +69,7 @@ const Isolation = dynamic(() => withSlices(import("@/games/isolation/Isolation")
 const ArrowWords = dynamic(() => withSlices(import("@/games/arrowwords/ArrowWords")).then((m) => m.ArrowWords));
 const GuessFootballer = dynamic(() => withSlices(import("@/games/guessfootballer/GuessFootballer")).then((m) => m.GuessFootballer));
 const FootballBingo = dynamic(() => withSlices(import("@/games/footballbingo/FootballBingo")).then((m) => m.FootballBingo));
+const Goalkeeper = dynamic(() => withSlices(import("@/games/goalkeeper/Goalkeeper")).then((m) => m.Goalkeeper));
 const FootballQuiz = dynamic(() => withSlices(import("@/games/footballquiz/FootballQuiz")).then((m) => m.FootballQuiz));
 const FootballGrid = dynamic(() => withSlices(import("@/games/footballgrid/FootballGrid")).then((m) => m.FootballGrid));
 const ColorLines = dynamic(() => withSlices(import("@/games/colorlines/ColorLines")).then((m) => m.ColorLines));
@@ -308,6 +309,8 @@ function GameSwitchInner({ id, locale, v, deck, fallback }: { id: string; locale
         <FootballGrid locale={locale} />
       ) : id === "footballbingo" ? (
         <FootballBingo locale={locale} />
+      ) : id === "goalkeeper" ? (
+        <Goalkeeper locale={locale} />
       ) : id === "footballquiz" ? (
         <FootballQuiz locale={locale} />
       ) : id === "guessfootballer" ? (

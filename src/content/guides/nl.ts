@@ -251,6 +251,30 @@ const nl: GuideSet = {
         ["Is er elke dag een nieuwe bingo?", "Ja. De pagina van de dag is voor iedereen hetzelfde en je hebt één poging."],
       ],
     },
+    goalkeeper: {
+      intro:
+        "Speel Keeper gratis online: je staat op een regenachtige avond onder de lichtmasten in het doel en de ene schutter na de andere probeert het tegen je. Elke schutter neemt anders een aanloop en die aanloop is je beste aanwijzing: een lange aanloop betekent kracht, een rustige een geplaatst schot of een stiftje, een schuine aanloop draait de bal naar buiten. Duik, vang, pluk een lage bal van het gras of tik een schot in de kruising langs de paal. Drie tegengoals en je beurt is voorbij. SPELEN zoekt een tegenstander die precies dezelfde schoten moet stoppen: wie meer redt, wint.",
+      howTo: [
+        "Houd je telefoon liggend en veeg van de keeper naar waar de bal heen gaat: hoe langer de veeg, hoe verder hij zich strekt. Een korte tik laat hem groot blijven voor een schot recht op hem af.",
+        "Op de computer druk je op de pijltjes of W A S D (twee tegelijk voor een hoek, bijvoorbeeld omhoog en links), klik je op de plek in het doel die je wilt dekken of druk je op de spatiebalk om groot te blijven.",
+        "Je kunt kiezen vóór het schot: hij kiest zijn kant en duikt op het moment dat de schutter trapt. Wacht je het schot af, dan gaat hij meteen, iets sneller als de bal al dichtbij is, maar niet onbeperkt.",
+        "Twee handschoenen op de bal houden hem vast: gevangen, in de duik gevangen of laag van de grond geplukt. Eén handschoen of de vingertoppen duwen hem weg. Langs de paal of over de lat getikt is ook een redding.",
+        "Elke redding is 100 punten waard; een gevangen bal geeft 30 extra, een redding met de vingertoppen 50 en een redding uit de kruising 50. Reddingen op rij verhogen de reeksvermenigvuldiger tot vijf keer.",
+      ],
+      tips: [
+        "Let in de laatste passen op de heupen van de schutter. Meestal wijzen ze waar de bal heen gaat, maar die van de Bluffer liegen: wacht bij hem het schot af.",
+        "Lage schoten naast de paal zijn het moeilijkst te halen. Ga tegen de Goaltjesdief vroeg naar beneden, niet laat.",
+        "Afstandsschoten fladderen en zakken aan het eind. Duik niet bij de eerste blik op de bal: geef hem even.",
+        "Een bal die je niet kunt vangen, tik je beter opzij dan terug in het midden. Mik je duik iets buiten de lijn van de bal.",
+        "De Redding van de dag heeft vijftien schoten, voor iedereen dezelfde. Hops kan laten zien waar elk schot de lijn passeert, maar dan telt je beurt als oefening.",
+      ],
+      faq: [
+        ["Hoe speel je het keepersspel?", "Veeg (op je telefoon) of gebruik de pijltjes of een klik (op de computer) om naar het schot te duiken, en tik of druk op de spatiebalk om groot te blijven. Stop zoveel schoten op rij als je kunt; drie tegengoals beëindigen je beurt."],
+        ["Is er elke dag een nieuwe keepersuitdaging?", "Ja. De Redding van de dag geeft iedereen één keer per dag dezelfde vijftien schoten, en je punten gaan naar de dagranglijst."],
+        ["Tegen wie speel ik?", "SPELEN zoekt een tegenstander die precies dezelfde schoten krijgt als jij; wie meer reddingen heeft, wint, en de uitslag telt op de online ranglijst. Speel met een vriend geeft je een code om naar iemand te sturen die je kent."],
+        ["Is het gratis?", "Ja. Keeper is gratis op telefoon en computer, zonder download en zonder account om te spelen."],
+      ],
+    },
     footballquiz: {
       intro:
         "Speel gratis de Voetbalquiz: een strafschoppenserie waarin elk schot een vraag over voetballers is. De vier antwoorden staan in de vier hoeken van het doel; het goede is een goal, een fout antwoord houdt de keeper tegen. Er zijn vragen over clubs, landen, competities, posities, leeftijd, selecties en winnaars van het WK of de Champions League. Neem de tien strafschoppen van vandaag of speel een wedstrijd: vijf schoten elk, dan sudden death.",

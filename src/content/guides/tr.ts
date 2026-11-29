@@ -252,6 +252,30 @@ const tr: GuideSet = {
         ["Her gün yeni bir sayfa var mı?", "Evet. Günün sayfası herkes için aynıdır ve bir hakkın vardır."],
       ],
     },
+    goalkeeper: {
+      intro:
+        "Kaleci'yi ücretsiz online oyna: yağmurlu bir gecede projektörlerin altında kaledesin ve bir sıra şutör sırayla sana vuruyor. Her biri farklı koşar ve koşu senin en iyi ipucun: uzun koşu güç demek, yavaş koşu plase ya da aşırtma, çapraz koşu topun dışa kavis yapması. Uç, tut, yerden gelen topu kucakla ya da doksana giden şutu direğin yanından çel. Üç gol yersen oyun biter. OYNA sana aynı şutlara karşı kaleyi koruyan bir rakip bulur: daha çok kurtaran kazanır.",
+      howTo: [
+        "Telefonda yan tut ve kaleciden topun gittiği yere doğru kaydır: hareket ne kadar uzunsa o kadar uzanır. Kısa bir dokunuş, üstüne gelen şut için yerinde kalıp büyümesini sağlar.",
+        "Bilgisayarda ok tuşlarına ya da W A S D'ye bas (köşe için ikisi birden, örneğin yukarı ve sol), kalede kapatmak istediğin noktaya tıkla ya da yerinde kalmak için Boşluk'a bas.",
+        "Şuttan önce karar verebilirsin: kaleci tarafını seçer ve şutör vurduğu anda çıkar. Vuruşu beklersen hemen çıkar; top çok yakındaysa biraz daha hızlı, ama bir yere kadar.",
+        "İki eldiven topu tutar: tutuş, uçarak tutuş ya da yerden alma. Tek eldiven ya da parmak ucu topu iter. Direğin yanından ya da üst direğin üstünden çelmek de kurtarıştır.",
+        "Her kurtarış 100 puan; tutulan top 30, parmak ucu kurtarışı 50, doksan kurtarışı 50 puan ekler. Üst üste kurtarışlar seri çarpanını beş katına kadar yükseltir.",
+      ],
+      tips: [
+        "Son adımlarda şutörün kalçasına bak. Çoğu zaman topun gideceği yeri gösterir ama Çakal'ınki yalan söyler: ona karşı vuruşu bekle.",
+        "Direğin dibine giden yerden şutlar en zor ulaşılanlardır. Golcü'ye karşı geç değil erken yat.",
+        "Uzaktan şutlar titrer ve sonda düşer. Topu ilk gördüğün an uçma: bir an bekle.",
+        "Tutamayacağın topu ortaya değil dışarı çelmek daha iyi. Uçuşunu topun çizgisinin biraz dışına yönelt.",
+        "Günün kurtarışında herkes için aynı on beş şut var. Hops her şutun çizgiyi geçeceği yeri gösterebilir ama o zaman oyunun antrenman sayılır.",
+      ],
+      faq: [
+        ["Kaleci oyunu nasıl oynanır?", "Şutun gittiği yere doğru uçmak için kaydır (telefonda) ya da ok tuşlarını veya tıklamayı kullan (bilgisayarda); yerinde kalmak için dokun ya da Boşluk'a bas. Üst üste olabildiğince çok şut kurtar; üç gol oyunu bitirir."],
+        ["Her gün yeni bir kaleci görevi var mı?", "Evet. Günün kurtarışı herkese günde bir kez aynı on beş şutu verir ve puanın günlük sıralamaya girer."],
+        ["Kime karşı oynuyorum?", "OYNA sana seninle tam olarak aynı şutlara karşı oynayan bir rakip bulur; daha çok kurtaran kazanır ve sonuç online sıralamaya sayılır. Arkadaşınla oyna, tanıdığın birine göndereceğin bir kod verir."],
+        ["Ücretsiz mi?", "Evet. Kaleci telefonda ve bilgisayarda ücretsizdir; oynamak için indirme ya da üyelik gerekmez."],
+      ],
+    },
     footballquiz: {
       intro:
         "Futbol Bilgi Yarışması'nı ücretsiz oyna: her atışın futbolcularla ilgili bir soru olduğu bir penaltı serisi. Dört cevap kalenin dört köşesindedir; doğruyu seçersen gol, yanlışı seçersen kaleci kurtarır. Sorular kulüpler, milli takımlar, ligler, mevkiler, yaş, kadrolar ve Dünya Kupası ya da Şampiyonlar Ligi şampiyonları üzerinedir. Bugünün on penaltısını at ya da maç oyna: herkese beş atış, sonra ani ölüm.",

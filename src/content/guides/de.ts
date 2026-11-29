@@ -252,6 +252,30 @@ const de: GuideSet = {
         ["Gibt es jeden Tag ein neues Bingo?", "Ja. Die Tagesseite ist für alle gleich, und du hast einen Versuch."],
       ],
     },
+    goalkeeper: {
+      intro:
+        "Spiel Torwart kostenlos online: Du stehst an einem regnerischen Abend unter Flutlicht im Tor, und ein Schütze nach dem anderen probiert es gegen dich. Jeder läuft anders an, und der Anlauf ist dein bester Hinweis: ein langer Anlauf heißt Wucht, ein langsamer einen platzierten Schuss oder einen Lupfer, ein schräger Anlauf dreht den Ball nach außen. Hechte, fang, nimm einen flachen Ball vom Rasen auf oder lenk einen Schuss in den Winkel um den Pfosten. Nach drei Toren ist deine Runde vorbei. SPIELEN sucht dir einen Gegner, der genau dieselben Schüsse hält: Wer mehr hält, gewinnt.",
+      howTo: [
+        "Am Handy halte es quer und wische vom Torwart dorthin, wo der Ball hinfliegt: Je länger die Bewegung, desto weiter streckt er sich. Ein kurzes Tippen lässt ihn sich für einen Schuss auf den Mann breit machen.",
+        "Am Computer drück die Pfeiltasten oder W A S D (zwei zusammen für eine Ecke, zum Beispiel oben und links), klick auf die Stelle im Tor, die du abdecken willst, oder drück die Leertaste, um dich breit zu machen.",
+        "Du kannst dich vor dem Schuss entscheiden: Er wählt seine Seite und springt in dem Moment, in dem der Schütze schießt. Wartest du den Schuss ab, springt er sofort, etwas schneller, wenn der Ball schon nah ist, aber nur bis zu einer Grenze.",
+        "Zwei Handschuhe am Ball halten ihn fest: gefangen, im Flug gefangen oder flach aufgenommen. Ein Handschuh oder die Fingerspitzen lenken ihn weg. Am Pfosten vorbei oder über die Latte gelenkt ist trotzdem eine Parade.",
+        "Jede Parade bringt 100 Punkte; ein gefangener Ball 30 mehr, eine Parade mit den Fingerspitzen 50 und eine aus dem Winkel 50. Paraden am Stück heben den Serienmultiplikator bis auf das Fünffache.",
+      ],
+      tips: [
+        "Achte in den letzten Schritten auf die Hüfte des Schützen. Meist zeigt sie, wohin der Ball geht, aber beim Schlitzohr lügt sie: Gegen ihn wartest du den Schuss ab.",
+        "Flache Schüsse neben den Pfosten sind am schwersten zu erreichen. Gegen den Knipser gehst du früh runter, nicht spät.",
+        "Fernschüsse flattern und senken sich am Ende. Spring nicht beim ersten Blick auf den Ball: Gib ihm einen Moment.",
+        "Einen Ball, den du nicht festhalten kannst, lenkst du besser zur Seite als zurück in die Mitte. Zieh deinen Sprung ein Stück außen an der Flugbahn vorbei.",
+        "Die Parade des Tages hat fünfzehn Schüsse, für alle dieselben. Hops kann zeigen, wo jeder Schuss die Linie überquert, dann zählt deine Runde aber als Training.",
+      ],
+      faq: [
+        ["Wie spielt man das Torwart-Spiel?", "Wisch (am Handy) oder nutze die Pfeiltasten oder einen Klick (am Computer), um in Richtung des Schusses zu hechten, und tipp oder drück die Leertaste, um dich breit zu machen. Halte so viele Schüsse am Stück wie möglich; drei Gegentore beenden die Runde."],
+        ["Gibt es jeden Tag eine neue Torwart-Aufgabe?", "Ja. Die Parade des Tages gibt allen einmal am Tag dieselben fünfzehn Schüsse, und deine Punkte kommen auf die Tages-Bestenliste."],
+        ["Gegen wen spiele ich?", "SPIELEN sucht dir einen Gegner, der genau dieselben Schüsse bekommt wie du; wer mehr Paraden schafft, gewinnt, und das Ergebnis zählt auf der Online-Bestenliste. Mit Freund spielen gibt dir einen Code, den du jemandem schickst, den du kennst."],
+        ["Ist es kostenlos?", "Ja. Torwart ist am Handy und am Computer kostenlos, ohne Download und ohne Anmeldung."],
+      ],
+    },
     footballquiz: {
       intro:
         "Spiel das Fußball-Quiz kostenlos: ein Elfmeterschießen, bei dem jeder Schuss eine Frage über Fußballer ist. Die vier Antworten stehen in den vier Ecken des Tors; die richtige ist ein Tor, eine falsche hält der Torwart. Gefragt wird nach Vereinen, Nationalteams, Ligen, Positionen, Alter, Kadern und WM- oder Champions-League-Siegern. Schieß die zehn Elfer des Tages oder spiel ein Match: fünf Schüsse für jeden, dann Sudden Death.",

@@ -251,6 +251,30 @@ const pl: GuideSet = {
         ["Czy codziennie jest nowe bingo?", "Tak. Strona dnia jest taka sama dla wszystkich i masz jedną próbę."],
       ],
     },
+    goalkeeper: {
+      intro:
+        "Graj za darmo w Bramkarza online: stoisz w bramce przy jupiterach w deszczowy wieczór, a kolejni strzelcy próbują cię pokonać jeden po drugim. Każdy nabiega inaczej, a rozbieg to twoja najlepsza wskazówka: długi rozbieg oznacza siłę, wolny strzał plasowany albo podcinkę, rozbieg pod kątem podkręca piłkę na zewnątrz. Rzucaj się, łap, zbieraj płaskie piłki z murawy albo wybijaj strzał w okienko obok słupka. Trzy gole i twoja gra się kończy. GRAJ znajduje ci rywala, który broni dokładnie tych samych strzałów: wygrywa ten, kto obroni więcej.",
+      howTo: [
+        "Na telefonie trzymaj go poziomo i przesuń palcem od bramkarza w stronę, w którą leci piłka: im dłuższy ruch, tym dalej się wyciąga. Krótkie dotknięcie sprawia, że się powiększa przy strzale w środek.",
+        "Na komputerze naciśnij strzałki albo W A S D (dwie naraz na róg, na przykład w górę i w lewo), kliknij miejsce w bramce, które chcesz zasłonić, albo naciśnij Spację, żeby się powiększyć.",
+        "Możesz zdecydować przed strzałem: bramkarz wybiera stronę i rusza w chwili, gdy strzelec kopie piłkę. Jeśli poczekasz na strzał, rusza od razu, trochę szybciej, gdy piłka jest już blisko, ale tylko do pewnej granicy.",
+        "Dwie rękawice na piłce ją łapią: chwyt, chwyt w locie albo piłka zebrana z ziemi. Jedna rękawica albo końcówki palców ją odbijają. Wybicie obok słupka albo nad poprzeczką to też obrona.",
+        "Każda obrona to 100 punktów; złapana piłka dodaje 30, obrona końcówkami palców 50, a obrona w okienku 50. Obrony z rzędu podnoszą mnożnik serii aż do pięciu razy.",
+      ],
+      tips: [
+        "Patrz na biodra strzelca w ostatnich krokach. Zwykle pokazują, gdzie poleci piłka, ale biodra Cwaniaka kłamią: przeciw niemu czekaj na strzał.",
+        "Płaskie strzały przy słupku najtrudniej sięgnąć. Przeciw Lisowi pola karnego kładź się wcześnie, nie późno.",
+        "Strzały z dystansu drgają i opadają na końcu. Nie rzucaj się przy pierwszym spojrzeniu na piłkę: daj jej chwilę.",
+        "Piłkę, której nie złapiesz, lepiej wybić na bok niż z powrotem w środek. Celuj w skok trochę na zewnątrz toru lotu.",
+        "Obrona dnia ma piętnaście strzałów, takich samych dla wszystkich. Hops może pokazać, gdzie każdy strzał przetnie linię, ale wtedy twoja gra liczy się jako trening.",
+      ],
+      faq: [
+        ["Jak się gra w grę bramkarz?", "Przesuń palcem (na telefonie) albo użyj strzałek lub kliknięcia (na komputerze), żeby rzucić się w stronę strzału, a dotknij albo naciśnij Spację, żeby się powiększyć. Broń jak najwięcej strzałów z rzędu; trzy gole kończą grę."],
+        ["Czy codziennie jest nowe wyzwanie dla bramkarza?", "Tak. Obrona dnia daje wszystkim te same piętnaście strzałów raz dziennie, a twoje punkty trafiają do dziennego rankingu."],
+        ["Z kim gram?", "GRAJ znajduje ci rywala, który dostaje dokładnie te same strzały co ty; wygrywa ten, kto obroni więcej, a wynik liczy się w rankingu online. Zagraj ze znajomym daje ci kod do wysłania komuś, kogo znasz."],
+        ["Czy to jest darmowe?", "Tak. Bramkarz jest darmowy na telefonie i komputerze, bez pobierania i bez rejestracji."],
+      ],
+    },
     footballquiz: {
       intro:
         "Zagraj za darmo w Quiz Piłkarski: serię rzutów karnych, w której każdy strzał to pytanie o piłkarzy. Cztery odpowiedzi są w czterech rogach bramki; dobra to gol, zła i bramkarz broni. Pytania dotyczą klubów, reprezentacji, lig, pozycji, wieku, kadr oraz zwycięzców mistrzostw świata i Ligi Mistrzów. Wykonaj dzisiejsze dziesięć karnych albo zagraj mecz: po pięć strzałów, potem nagła śmierć.",

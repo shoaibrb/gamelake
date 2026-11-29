@@ -1817,7 +1817,7 @@ footballHub.ts), so all 12 are indexed. The hub owns the head terms: Street Foot
 3/4/6 columns and `bigFor(n)` picks how many covers are big so the rows end full. Football games' breadcrumbs point at the hub (GameView
 `crumbPath`), the footer's Ways to play links it, share card set `football`. A new football game: add it to `FOOTBALL_IDS` (and `PITCH_IDS`
 if it's played on the pitch) and its line/time/pick in every language of footballPage.ts; Free Kick and Goalkeeper show as "Coming soon"
-cards (`soonGames`) until they ship. A sports page (US sports games) comes later, once there's depth beyond football.
+cards (`soonGames`) until they ship (Goalkeeper shipped 29 Nov 2026; Free Kick is still to come). A sports page (US sports games) comes later, once there's depth beyond football.
 
 ## Idle games: a category since 27 Nov 2026
 At four idle games Shoaib asked for an idle category page (mockup canvas https://claude.ai/artifact/QrPjA81ARwSbXVtoXCvy3H). `Category` has
@@ -2068,6 +2068,44 @@ Rubik). Covers drawn from `/home/claude/fbtools/cover/` (bingo.html, quiz.html, 
   Shoaib, 29 Nov 2026: a quiz guide is fine where the traffic is real).
 Phones (29 Nov 2026, Shoaib: landscape broke their layouts): Football Grid, Guess the Footballer, Football Bingo and Football Quiz are in
 `UPRIGHT` and square their corners on the page (`[data-bleed]` rule at the end of each module.css), edge to edge.
+
+## Goalkeeper (29 Nov 2026)
+`src/games/goalkeeper/` (id `goalkeeper`, en /games/goalkeeper-game/ on US goalkeeper games 1.1K KD 2; `indexIn: ["en"]`, local names and slugs
+elsewhere; genre sports, in the football hub's `FOOTBALL_IDS` + `PITCH_IDS`). Built to the approved canvas "Goalkeeper: screens and HUD"
+(https://claude.ai/artifact/Qp3USY59L9Cb92divpy2dW, look "Last Line": rainy floodlit night, keeper orange #ff8a2a, the other side sky
+#7fd6ff, Barlow Condensed from /fonts/rooftop.css). Shoaib: single player, not a clone of Penalty Shootout, no celebrations (focus on
+the mechanics and accuracy), keeper wears no. 1, shooter a red shirt, different hair colours, use every keeper animation.
+- Characters: Shoaib's Tripo models + Mixamo clips, built in Blender on his PC (`Downloads\GOALIE GAME\build\tools\build_char.py`,
+  globals WHO/BASE/OUT: clips merged as NLA tracks, scale/location fcurves cleaned (Hips keeps location), shirt hue recoloured, the
+  "1" ray-cast-painted onto the texture, hair as a vertex attribute `_HAIR` the shader tints) → `npx @gltf-transform/cli@4 resample`
+  + `meshopt` → `public/goalkeeper/keeper.glb` / `kicker.glb` (SOURCE.txt). The rig has no Middle finger bones (Index/Ring/Thumb).
+  Keeper clips: idle, step, catch, diveR, diveL, lowL, lowR, scoop, miss (a high jump), defeat; shooter: idle, backL/backR (walks
+  back), run, kick, pass.
+- `engine.ts` (pure, shared with the table): `shotFor(seed, n)` (kinds power/place/curl/trick/poach/long, harder with n; `solve`
+  finds the launch so the flight with drag, Magnus and knuckle wobble crosses at `aim`; `tell`/`honest` = where his hips point),
+  `fly`, `frame` (posts, bar, net), `passAt(shot, z)` (where/when it crosses a plane in front of the line), `contact` (capsules from
+  the keeper's bones: two gloves together or a scoop/catch hold it; otherwise a push bent towards the pitch (palms face out), a
+  fingertip steers it round the post/over the bar), `record`/`pointsFor` (100 a save, +30 held, +50 fingertip, +50 top corner,
+  streak ×1–×5), `rivalRun` (the persona rival's run on the same shots, skill from his level). Fair play: shots from seed + number only.
+- `play/` (three.js, `import()` after the start card): `stadium.ts` (pitch shader, goal + net with bulge, LED boards with the
+  game's name, stands with an instanced crowd, floodlights, rain), `actor.ts` (glb + mixer + hair tint), `keeper.ts` (measures each
+  clip's reach on load; `planFor(x, y)` picks the clip and bends it with an `aim` group (roll/dx/dy/dz) so the gloves reach the point
+  at full stretch; `capture` builds the body capsules each frame), `kicker.ts` (walks back, waits, runs up with the hips' tell,
+  strikes on the clip's fastest toe frame), `game.ts` (`mountGoalkeeper(canvas, host)`: input, ball sub-steps at 480 Hz, verdicts,
+  attract mode behind the start screen, `teach` ring, `pause`, test hooks `__gk` and `diveTo`/`auto`).
+- Timing rule (the heart of the game): a dive chosen BEFORE the strike is queued and starts when the ball is struck, timed to meet
+  it at the gloves' plane (a read of the run-up; a wrong read is still wrong); after the strike he goes at once, up to ~40% quicker
+  when the ball is already close, never more. Check with `/home/claude/gk/view/human.py <seed> <from> <to> <reaction s> <aim error m>`
+  (viewer: esbuild `/home/claude/gk/view/entry.ts` into public/_gkview, NEVER commit it; serve public/ on 8792): a 0.15 s reaction
+  saves ~65%, 0.25 s ~50%, 0.35 s ~30%; `batch.py` (the perfect reader, ~70%), `seq2.py` (contact sheets of one shot).
+- Page `Goalkeeper.tsx`: start screen (PLAY = persona rival from `newRival`, Online board via `browserOnline`; Daily save = 15 shots
+  from `gk-daily-<day>`, one go, board `goalkeeper-daily` = points, Hops' ring (the only help, daily only) makes it practice; Play a
+  friend = race plugin `tables/src/plugins/goalkeeper.ts`: same seed for both, the table scores the verdicts it gets in order, ≥2.4 s a
+  shot), HUD over the pitch (Menu, Hops in the daily, AudioMenu Sound only, full screen, scoreboard YOU | SHOT | rival, goals left,
+  streak, shooter card with his kind and tell line), save/goal pop-ups, full-time card. Phones play sideways only (`TurnSideways`
+  from the first screen; Play goes full screen landscape). Own sounds `audio.ts` (crowd and rain bed `ambience`), no music.
+- Tests `/home/claude/tests/gk/play.py pc|ph [daily]` (out/ on 8791; `__gkp.api().auto(true)` keeps goal). Cover = a frame of the
+  real scene (`/home/claude/gk/view/cover.py t0 5 73`, crop + grade). Guide how-to-play-goalkeeper (en), page guides in 12.
 
 ## Penalty Shootout (23 Nov 2026)
 `src/games/penalty/` (id `penalty`, /games/penalty-kick/; slugs on each market's term, Ahrefs in games.ts and the project doc

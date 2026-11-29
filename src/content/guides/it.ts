@@ -250,6 +250,30 @@ const it: GuideSet = {
         ["C'è un bingo nuovo ogni giorno?", "Sì. La pagina del giorno è uguale per tutti e hai un tentativo."],
       ],
     },
+    goalkeeper: {
+      intro:
+        "Gioca gratis a Portiere online: sei tra i pali sotto i riflettori in una notte di pioggia e una fila di tiratori ti calcia contro, uno dopo l'altro. Ognuno prende la rincorsa a modo suo e la rincorsa è il tuo indizio migliore: una rincorsa lunga vuol dire potenza, una lenta un tiro piazzato o un cucchiaio, una rincorsa di sbieco fa girare il pallone verso l'esterno. Tuffati, blocca, raccogli un pallone rasoterra o devia sul palo un tiro all'incrocio. Tre gol e la tua partita finisce. GIOCA ti trova un avversario che difende la porta contro gli stessi identici tiri: vince chi para di più.",
+      howTo: [
+        "Sul telefono, tienilo in orizzontale e scorri dal portiere verso dove va il pallone: più lungo il gesto, più si allunga. Un tocco breve lo fa restare grande per un tiro centrale.",
+        "Sul computer, premi le frecce o W A S D (due insieme per un angolo, per esempio su e sinistra), fai clic sul punto della porta da coprire o premi Spazio per farti grande.",
+        "Puoi decidere prima del tiro: sceglie il lato e parte nel momento in cui il tiratore calcia. Se aspetti il tiro parte subito, un po' più veloce quando il pallone è già vicino, ma solo fino a un certo punto.",
+        "Due guanti sul pallone lo trattengono: presa, presa in tuffo o pallone basso raccolto. Un guanto solo o la punta delle dita lo respingono. Deviare oltre il palo o sopra la traversa resta una parata.",
+        "Ogni parata vale 100 punti; un pallone trattenuto ne aggiunge 30, una parata con la punta delle dita 50 e una all'incrocio 50. Le parate di fila alzano il moltiplicatore della serie fino a cinque volte.",
+      ],
+      tips: [
+        "Guarda i fianchi del tiratore negli ultimi passi. Quasi sempre indicano dove va il pallone, ma quelli del Furbo mentono: contro di lui aspetta il tiro.",
+        "I tiri rasoterra vicino al palo sono i più difficili da raggiungere. Contro il Bomber d'area scendi presto, non tardi.",
+        "I tiri da lontano ballano e scendono alla fine. Non tuffarti appena vedi il pallone: dagli un attimo.",
+        "Un pallone che non puoi trattenere è meglio respingerlo di lato che rimetterlo in mezzo. Mira il tuffo un po' all'esterno della traiettoria.",
+        "La Parata del giorno ha quindici tiri, uguali per tutti. Hops può segnare dove ogni tiro supera la linea, ma allora la tua partita conta come allenamento.",
+      ],
+      faq: [
+        ["Come si gioca al gioco del portiere?", "Scorri (sul telefono) o usa le frecce o un clic (sul computer) per tuffarti verso dove va il tiro, e tocca o premi Spazio per farti grande. Para quanti più tiri di fila puoi; tre gol chiudono la partita."],
+        ["C'è una nuova sfida da portiere ogni giorno?", "Sì. La Parata del giorno dà a tutti gli stessi quindici tiri, una volta al giorno, e i tuoi punti vanno nella classifica del giorno."],
+        ["Contro chi gioco?", "GIOCA ti trova un avversario che affronta esattamente gli stessi tiri; vince chi fa più parate e il risultato conta nella classifica online. Gioca con un amico ti dà un codice da mandare a qualcuno che conosci."],
+        ["È gratis?", "Sì. Portiere è gratis su telefono e computer, senza download e senza registrazione per giocare."],
+      ],
+    },
     footballquiz: {
       intro:
         "Gioca gratis al Quiz Calcio: una serie di rigori in cui ogni tiro è una domanda sui calciatori. Le quattro risposte sono nei quattro angoli della porta; quella giusta è gol, una sbagliata la para il portiere. Le domande riguardano squadre, nazionali, campionati, ruoli, età, rose e vincitori dei Mondiali o della Champions. Tira i dieci rigori di oggi o gioca una partita: cinque tiri a testa, poi ad oltranza.",

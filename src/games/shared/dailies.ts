@@ -89,6 +89,7 @@ export const DAILY_BITS = [
   "guessfootballer",
   "footballbingo",
   "footballquiz",
+  "goalkeeper",
 ] as const;
 
 /**

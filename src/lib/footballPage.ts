@@ -26,7 +26,7 @@ export type FootballPageWords = {
   triviaH2: string;
   triviaSub: string;
   soon: string;
-  soonGames: [[string, string], [string, string]];
+  soonGames: [string, string][];
   tableH2: string;
   /** Game · Kind · One game · Pick it if */
   heads: [string, string, string, string];
@@ -63,7 +63,6 @@ export const footballPage: Record<Locale, FootballPageWords> = {
     soon: "Coming soon",
     soonGames: [
       ["Free Kick", "Curl it round the wall from every spot on the pitch."],
-      ["Goalkeeper", "Read the shooter and save as many as you can."],
     ],
     tableH2: "Which football game should you play first?",
     heads: ["Game", "Kind", "One game", "Pick it if you want"],
@@ -94,6 +93,7 @@ export const footballPage: Record<Locale, FootballPageWords> = {
     moreH2: "More sports games",
     games: {
       penalty: { line: "Swipe to shoot, dive to save. Five kicks, then sudden death.", time: "2 min", pick: "quick action on a phone" },
+      goalkeeper: { line: "Dive across your goal to save shot after shot. Three goals and you're out.", time: "2–4 min", pick: "quick reflexes on a phone or PC" },
       streetfootball: { line: "1v1 street football: volleys, headers and slide tackles.", time: "90 s", pick: "a real match against someone" },
       footballgrid: { line: "Football tic tac toe: name a player for each club and country.", time: "3–5 min", pick: "to prove you know players" },
       guessfootballer: { line: "Eight guesses, with nation, league, club, position and age clues.", time: "2 min", pick: "a daily guessing puzzle" },
@@ -120,7 +120,6 @@ export const footballPage: Record<Locale, FootballPageWords> = {
     soon: "Muy pronto",
     soonGames: [
       ["Tiro libre", "Rodea la barrera con efecto desde cualquier punto del campo."],
-      ["Portero", "Lee al lanzador y para todo lo que puedas."],
     ],
     tableH2: "¿Con qué juego de fútbol empezar?",
     heads: ["Juego", "Tipo", "Una partida", "Elígelo si quieres"],
@@ -151,6 +150,7 @@ export const footballPage: Record<Locale, FootballPageWords> = {
     moreH2: "Más juegos de deportes",
     games: {
       penalty: { line: "Desliza para tirar y lánzate para parar. Cinco tiros y luego muerte súbita.", time: "2 min", pick: "acción rápida en el móvil" },
+      goalkeeper: { line: "Lánzate de palo a palo y para tiro tras tiro. Tres goles y estás fuera.", time: "2–4 min", pick: "reflejos rápidos en el móvil o el PC" },
       streetfootball: { line: "Fútbol callejero 1 contra 1: voleas, cabezazos y entradas.", time: "90 s", pick: "un partido de verdad contra alguien" },
       footballgrid: { line: "Tres en raya de fútbol: un jugador para cada club y país.", time: "3–5 min", pick: "demostrar que conoces jugadores" },
       guessfootballer: { line: "Ocho intentos con pistas de país, liga, club, posición y edad.", time: "2 min", pick: "un reto diario de adivinar" },
@@ -177,7 +177,6 @@ export const footballPage: Record<Locale, FootballPageWords> = {
     soon: "Em breve",
     soonGames: [
       ["Falta", "Faça a bola contornar a barreira de qualquer ponto do campo."],
-      ["Goleiro", "Leia o batedor e defenda o máximo que puder."],
     ],
     tableH2: "Por qual jogo de futebol começar?",
     heads: ["Jogo", "Tipo", "Uma partida", "Escolha se você quer"],
@@ -208,6 +207,7 @@ export const footballPage: Record<Locale, FootballPageWords> = {
     moreH2: "Mais jogos de esporte",
     games: {
       penalty: { line: "Deslize para chutar e pule para defender. Cinco cobranças e depois morte súbita.", time: "2 min", pick: "ação rápida no celular" },
+      goalkeeper: { line: "Voe de trave a trave e defenda chute após chute. Três gols e você está fora.", time: "2–4 min", pick: "reflexos rápidos no celular ou no PC" },
       streetfootball: { line: "Futebol de rua 1x1: voleios, cabeçadas e carrinhos.", time: "90 s", pick: "uma partida de verdade contra alguém" },
       footballgrid: { line: "Jogo da velha do futebol: um jogador para cada clube e país.", time: "3–5 min", pick: "provar que você conhece jogadores" },
       guessfootballer: { line: "Oito palpites com dicas de país, liga, clube, posição e idade.", time: "2 min", pick: "um desafio diário de adivinhar" },
@@ -234,7 +234,6 @@ export const footballPage: Record<Locale, FootballPageWords> = {
     soon: "Yakında",
     soonGames: [
       ["Serbest vuruş", "Sahanın her noktasından barajın etrafından falso ver."],
-      ["Kaleci", "Şutörü oku ve kurtarabildiğin kadar kurtar."],
     ],
     tableH2: "Hangi futbol oyunuyla başlamalı?",
     heads: ["Oyun", "Tür", "Bir oyun", "Şunu istiyorsan seç"],
@@ -265,6 +264,7 @@ export const footballPage: Record<Locale, FootballPageWords> = {
     moreH2: "Daha fazla spor oyunu",
     games: {
       penalty: { line: "Kaydırarak şut çek, atlayarak kurtar. Beş vuruş, sonra altın gol.", time: "2 dk", pick: "telefonda hızlı aksiyon" },
+      goalkeeper: { line: "Kalende uçarak şut üstüne şut kurtar. Üç gol yersen biter.", time: "2–4 dk", pick: "telefonda ya da bilgisayarda hızlı refleksler" },
       streetfootball: { line: "1'e 1 sokak futbolu: vole, kafa ve kayarak müdahale.", time: "90 sn", pick: "birine karşı gerçek bir maç" },
       footballgrid: { line: "Futbol XOX: her kulüp ve ülkeye uyan bir futbolcu söyle.", time: "3–5 dk", pick: "futbolcuları bildiğini göstermek" },
       guessfootballer: { line: "Ülke, lig, kulüp, mevki ve yaş ipuçlarıyla sekiz tahmin.", time: "2 dk", pick: "günlük bir tahmin bulmacası" },
@@ -291,7 +291,6 @@ export const footballPage: Record<Locale, FootballPageWords> = {
     soon: "Bientôt",
     soonGames: [
       ["Coup franc", "Enroule le ballon autour du mur depuis chaque point du terrain."],
-      ["Gardien", "Lis le tireur et arrête tout ce que tu peux."],
     ],
     tableH2: "Par quel jeu de foot commencer ?",
     heads: ["Jeu", "Type", "Une partie", "Choisis-le si tu veux"],
@@ -322,6 +321,7 @@ export const footballPage: Record<Locale, FootballPageWords> = {
     moreH2: "Plus de jeux de sport",
     games: {
       penalty: { line: "Glisse pour tirer, plonge pour arrêter. Cinq tirs, puis mort subite.", time: "2 min", pick: "de l'action rapide sur mobile" },
+      goalkeeper: { line: "Plonge d'un poteau à l'autre et arrête tir après tir. Trois buts et c'est fini.", time: "2–4 min", pick: "des réflexes rapides sur mobile ou PC" },
       streetfootball: { line: "Foot de rue en 1 contre 1 : volées, têtes et tacles.", time: "90 s", pick: "un vrai match contre quelqu'un" },
       footballgrid: { line: "Morpion foot : un joueur pour chaque club et chaque pays.", time: "3–5 min", pick: "prouver que tu connais les joueurs" },
       guessfootballer: { line: "Huit essais, avec des indices de pays, championnat, club, poste et âge.", time: "2 min", pick: "un défi du jour à deviner" },
@@ -348,7 +348,6 @@ export const footballPage: Record<Locale, FootballPageWords> = {
     soon: "Bald",
     soonGames: [
       ["Freistoß", "Zirkle den Ball von jeder Stelle des Platzes um die Mauer."],
-      ["Torwart", "Lies den Schützen und halte so viele Bälle wie möglich."],
     ],
     tableH2: "Mit welchem Fußballspiel anfangen?",
     heads: ["Spiel", "Art", "Ein Spiel", "Nimm es, wenn du willst"],
@@ -379,6 +378,7 @@ export const footballPage: Record<Locale, FootballPageWords> = {
     moreH2: "Mehr Sportspiele",
     games: {
       penalty: { line: "Wischen zum Schießen, hechten zum Halten. Fünf Schüsse, dann K.-o.", time: "2 Min.", pick: "schnelle Action auf dem Handy" },
+      goalkeeper: { line: "Hechte von Pfosten zu Pfosten und halte Schuss um Schuss. Nach drei Toren ist Schluss.", time: "2–4 Min.", pick: "schnelle Reflexe am Handy oder PC" },
       streetfootball: { line: "Straßenfußball 1 gegen 1: Volleys, Kopfbälle und Grätschen.", time: "90 Sek.", pick: "ein echtes Match gegen jemanden" },
       footballgrid: { line: "Fußball-Tic-Tac-Toe: ein Spieler für jeden Verein und jedes Land.", time: "3–5 Min.", pick: "zu zeigen, dass du Spieler kennst" },
       guessfootballer: { line: "Acht Versuche mit Hinweisen zu Land, Liga, Verein, Position und Alter.", time: "2 Min.", pick: "ein tägliches Rätsel" },
@@ -405,7 +405,6 @@ export const footballPage: Record<Locale, FootballPageWords> = {
     soon: "In arrivo",
     soonGames: [
       ["Punizione", "Aggira la barriera con l'effetto da ogni punto del campo."],
-      ["Portiere", "Leggi il tiratore e para tutto quello che puoi."],
     ],
     tableH2: "Da quale gioco di calcio cominciare?",
     heads: ["Gioco", "Tipo", "Una partita", "Sceglilo se vuoi"],
@@ -436,6 +435,7 @@ export const footballPage: Record<Locale, FootballPageWords> = {
     moreH2: "Altri giochi sportivi",
     games: {
       penalty: { line: "Scorri per tirare, tuffati per parare. Cinque tiri, poi a oltranza.", time: "2 min", pick: "azione veloce sul telefono" },
+      goalkeeper: { line: "Tuffati da palo a palo e para tiro dopo tiro. Tre gol e sei fuori.", time: "2–4 min", pick: "riflessi rapidi su telefono o PC" },
       streetfootball: { line: "Calcio di strada 1 contro 1: volée, colpi di testa e scivolate.", time: "90 s", pick: "una vera partita contro qualcuno" },
       footballgrid: { line: "Tris del calcio: un calciatore per ogni squadra e nazione.", time: "3–5 min", pick: "dimostrare che conosci i calciatori" },
       guessfootballer: { line: "Otto tentativi con indizi su nazione, campionato, squadra, ruolo ed età.", time: "2 min", pick: "un indovinello del giorno" },
@@ -462,7 +462,6 @@ export const footballPage: Record<Locale, FootballPageWords> = {
     soon: "Wkrótce",
     soonGames: [
       ["Rzut wolny", "Podkręć piłkę obok muru z każdego miejsca na boisku."],
-      ["Bramkarz", "Czytaj strzelca i broń, ile się da."],
     ],
     tableH2: "Od której gry piłkarskiej zacząć?",
     heads: ["Gra", "Rodzaj", "Jedna gra", "Wybierz, jeśli chcesz"],
@@ -493,6 +492,7 @@ export const footballPage: Record<Locale, FootballPageWords> = {
     moreH2: "Więcej gier sportowych",
     games: {
       penalty: { line: "Przesuń, żeby strzelić, rzuć się, żeby obronić. Pięć strzałów, potem dogrywka.", time: "2 min", pick: "szybkiej akcji na telefonie" },
+      goalkeeper: { line: "Rzucaj się od słupka do słupka i broń strzał za strzałem. Trzy gole i koniec.", time: "2–4 min", pick: "szybki refleks na telefonie lub PC" },
       streetfootball: { line: "Piłka uliczna 1 na 1: wolejki, główki i wślizgi.", time: "90 s", pick: "prawdziwego meczu z kimś" },
       footballgrid: { line: "Piłkarskie kółko i krzyżyk: piłkarz do każdego klubu i kraju.", time: "3–5 min", pick: "pokazać, że znasz piłkarzy" },
       guessfootballer: { line: "Osiem prób z podpowiedziami: kraj, liga, klub, pozycja i wiek.", time: "2 min", pick: "codziennej zagadki" },
@@ -519,7 +519,6 @@ export const footballPage: Record<Locale, FootballPageWords> = {
     soon: "Binnenkort",
     soonGames: [
       ["Vrije trap", "Draai de bal om de muur heen vanaf elke plek op het veld."],
-      ["Keeper", "Lees de schutter en houd zoveel ballen tegen als je kunt."],
     ],
     tableH2: "Met welk voetbalspel begin je?",
     heads: ["Spel", "Soort", "Eén potje", "Kies het als je wilt"],
@@ -550,6 +549,7 @@ export const footballPage: Record<Locale, FootballPageWords> = {
     moreH2: "Meer sportspellen",
     games: {
       penalty: { line: "Veeg om te schieten, duik om te keepen. Vijf schoten, dan sudden death.", time: "2 min", pick: "snelle actie op je telefoon" },
+      goalkeeper: { line: "Duik van paal naar paal en stop schot na schot. Drie tegengoals en je bent eruit.", time: "2–4 min", pick: "snelle reflexen op telefoon of pc" },
       streetfootball: { line: "Straatvoetbal 1 tegen 1: volleys, koppen en slidings.", time: "90 s", pick: "een echte wedstrijd tegen iemand" },
       footballgrid: { line: "Voetbal-boter-kaas-en-eieren: een speler voor elke club en elk land.", time: "3–5 min", pick: "te laten zien dat je spelers kent" },
       guessfootballer: { line: "Acht pogingen met hints over land, competitie, club, positie en leeftijd.", time: "2 min", pick: "een dagelijkse raadpuzzel" },
@@ -576,7 +576,6 @@ export const footballPage: Record<Locale, FootballPageWords> = {
     soon: "Kommer snart",
     soonGames: [
       ["Frispark", "Skruva bollen runt muren från varje plats på planen."],
-      ["Målvakt", "Läs skytten och rädda så många du kan."],
     ],
     tableH2: "Vilket fotbollsspel ska du börja med?",
     heads: ["Spel", "Sort", "En omgång", "Välj det om du vill ha"],
@@ -607,6 +606,7 @@ export const footballPage: Record<Locale, FootballPageWords> = {
     moreH2: "Fler sportspel",
     games: {
       penalty: { line: "Svep för att skjuta, kasta dig för att rädda. Fem straffar, sedan sudden death.", time: "2 min", pick: "snabb action på mobilen" },
+      goalkeeper: { line: "Kasta dig mellan stolparna och rädda skott efter skott. Tre mål och du är ute.", time: "2–4 min", pick: "snabba reflexer på mobil eller dator" },
       streetfootball: { line: "Gatufotboll 1 mot 1: volleys, nickar och glidtacklingar.", time: "90 s", pick: "en riktig match mot någon" },
       footballgrid: { line: "Fotbolls-luffarschack: en spelare till varje klubb och land.", time: "3–5 min", pick: "att visa att du kan spelarna" },
       guessfootballer: { line: "Åtta gissningar med ledtrådar om land, liga, klubb, position och ålder.", time: "2 min", pick: "en daglig gissningsgåta" },
@@ -633,7 +633,6 @@ export const footballPage: Record<Locale, FootballPageWords> = {
     soon: "近日公開",
     soonGames: [
       ["フリーキック", "ピッチのどこからでも、壁をかわして曲げて決めます。"],
-      ["ゴールキーパー", "キッカーを読んで、できるだけ多く止めます。"],
     ],
     tableH2: "どのサッカーゲームから遊ぶ？",
     heads: ["ゲーム", "種類", "1回の長さ", "こんな人に"],
@@ -664,6 +663,7 @@ export const footballPage: Record<Locale, FootballPageWords> = {
     moreH2: "ほかのスポーツゲーム",
     games: {
       penalty: { line: "スワイプでシュート、ダイブでセーブ。5本のあとはサドンデス。", time: "2分", pick: "スマホでさっと遊びたい" },
+      goalkeeper: { line: "ゴールを守ってシュートを止め続けます。3失点で終わりです。", time: "2〜4分", pick: "スマホやPCで反射神経を試したい人" },
       streetfootball: { line: "1対1のストリートサッカー。ボレー、ヘディング、スライディング。", time: "90秒", pick: "だれかと本気の試合をしたい" },
       footballgrid: { line: "サッカー版三目並べ。クラブと国に合う選手を答えます。", time: "3～5分", pick: "選手の知識を試したい" },
       guessfootballer: { line: "国・リーグ・クラブ・ポジション・年齢のヒントで8回まで推理。", time: "2分", pick: "毎日の推理クイズ" },
@@ -690,7 +690,6 @@ export const footballPage: Record<Locale, FootballPageWords> = {
     soon: "곧 나와요",
     soonGames: [
       ["프리킥", "경기장 어디서든 벽을 돌아가게 감아 차요."],
-      ["골키퍼", "키커를 읽고 최대한 많이 막아요."],
     ],
     tableH2: "어떤 축구게임부터 할까요?",
     heads: ["게임", "종류", "한 판", "이런 분께"],
@@ -721,6 +720,7 @@ export const footballPage: Record<Locale, FootballPageWords> = {
     moreH2: "다른 스포츠 게임",
     games: {
       penalty: { line: "밀어서 슛, 몸을 날려 선방. 다섯 번 차고 나면 서든데스.", time: "2분", pick: "휴대폰으로 빠른 액션" },
+      goalkeeper: { line: "골문을 지키며 슈팅을 계속 막아요. 세 골을 먹으면 끝이에요.", time: "2~4분", pick: "휴대폰이나 PC에서 빠른 반사 신경" },
       streetfootball: { line: "1대1 스트리트 축구: 발리, 헤딩, 슬라이딩.", time: "90초", pick: "누군가와 진짜 경기" },
       footballgrid: { line: "축구 틱택토: 클럽과 나라에 맞는 선수를 대요.", time: "3~5분", pick: "선수 지식 뽐내기" },
       guessfootballer: { line: "나라·리그·클럽·포지션·나이 힌트로 여덟 번 추리해요.", time: "2분", pick: "매일 하는 추리 퀴즈" },
