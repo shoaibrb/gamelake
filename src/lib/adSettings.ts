@@ -20,9 +20,10 @@ export type GuideSlot = (typeof GUIDE_SLOTS)[number];
  *   p1 300×250 at the top of the cover column beside the game (phones: between the cover rows)
  *   p2 728×90 under the row of covers, 760 px and wider
  *   p3 300×600 in the rail beside the guide, 1100 px and wider
+ *   p4 160×600 left of the game, 1800 px and wider (Shoaib approved, 29 Nov 2026: a 32 px gap from the game's edge)
  * Each spot shows GameLake's own covers or the daily banner until it's switched on with a unit ID.
  */
-export const GAME_SLOTS = ["p1", "p2", "p3"] as const;
+export const GAME_SLOTS = ["p1", "p2", "p3", "p4"] as const;
 export type GameSlot = (typeof GAME_SLOTS)[number];
 export const AD_SLOTS = [...GUIDE_SLOTS, ...GAME_SLOTS] as const;
 export type AdSlot = (typeof AD_SLOTS)[number];
@@ -90,6 +91,7 @@ export function defaultAds(): AdSettings {
       p1: { on: false, id: "" },
       p2: { on: false, id: "" },
       p3: { on: false, id: "" },
+      p4: { on: false, id: "" },
     },
     offLocales: [],
     exclude: [],

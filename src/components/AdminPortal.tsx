@@ -696,6 +696,7 @@ const GAME_SLOT_INFO: [AdSlot, string, string][] = [
   ["p1", "Beside the game · 300×250", "Top of the cover column beside the game; on phones between the two rows of covers, below the game and its title. Shows covers while off."],
   ["p2", "Under the covers · 728×90", "Under the row of covers below the title. Screens 761 px and wider. Shows the daily puzzles banner while off."],
   ["p3", "Rail · 300×600", "Beside the quick answer and guide, above the leaderboard. Screens 1100 px and wider. Shows more games while off."],
+  ["p4", "Left of the game · 160×600", "A slim column left of the game, 32 px from its edge. Screens 1800 px and wider only (never on phones, tablets or laptops). Shows game covers while off."],
 ];
 const AD_LANGS: [string, string][] = [
   ["en", "English"],

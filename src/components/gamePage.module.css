@@ -38,12 +38,15 @@
 /* computers: covers beside the game and in the row show their name on hover, as in the mockup; the rail's always */
 @media (hover: hover) and (pointer: fine) {
   .side .name,
+  .left .name,
   .wall .name {
     opacity: 0;
     transition: opacity 0.15s ease;
   }
   .side .tile:hover .name,
   .side .tile:focus-visible .name,
+  .left .tile:hover .name,
+  .left .tile:focus-visible .name,
   .wall .tile:hover .name,
   .wall .tile:focus-visible .name {
     opacity: 1;
@@ -136,6 +139,42 @@
   line-height: 14px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
+}
+
+/* Very wide screens (1800 px and up, Shoaib approved 29 Nov 2026): a slim column left of the game, ad spot p4
+   160×600 or four covers while it's off; 32 px between the game and each side so a tap meant for the game's
+   own buttons never lands on an ad. Narrower screens never show it. */
+.left {
+  display: none;
+}
+.leftCovers {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 600px;
+}
+@media (min-width: 1800px) {
+  .top {
+    grid-template-columns: 160px minmax(0, 1fr) clamp(320px, 27vw, 408px);
+    column-gap: 32px;
+  }
+  .play {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .left {
+    display: block;
+    grid-column: 1;
+    grid-row: 1;
+    width: 160px;
+  }
+  .side {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .title {
+    grid-column: 2 / -1;
+  }
 }
 
 /* An ad spot: its size is kept, and it holds GameLake's own covers or banner until ads run there */
@@ -299,14 +338,6 @@ html[lang="ko"] .kicker {
   font-size: 16px;
   line-height: 1.6;
 }
-.byline {
-  margin: 10px 0 0 !important;
-  font-size: 13px !important;
-  color: var(--ink-muted);
-}
-.byline a {
-  color: var(--ink);
-}
 .facts {
   margin: 0;
   display: grid;
@@ -400,6 +431,17 @@ html[lang="ko"] .kicker {
   .top {
     margin-top: 0;
     gap: 18px;
+  }
+  /* the game runs past the page's side padding to the screen's edges (option A, 29 Nov 2026); the frames
+     square their corners under [data-bleed] (shell, Draw Together, Ruckus, Rooftop) */
+  .play {
+    margin-inline: calc(-1 * var(--space-4));
+  }
+  /* a swipe on the game scrolls the page down to the title and guides: start cards, menus and lists inside the
+     game hand the swipe on to the page once they're at their end (they stop it with overscroll-behavior: contain
+     everywhere else, and in full screen). Games whose own play is a drag (Pool, Draw Together …) keep their swipes. */
+  :global(html:not(.gl-full)) .play :global(*) {
+    overscroll-behavior-y: auto !important;
   }
   .title {
     grid-template-columns: 48px minmax(0, 1fr) auto auto;

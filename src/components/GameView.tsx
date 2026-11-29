@@ -54,7 +54,6 @@ import { wallStrings } from "@/lib/wallStrings";
 import { byPopularity } from "@/lib/popular";
 import { newGameIds } from "@/lib/newGames";
 import { dailyHubPath } from "@/lib/dailyRoute";
-import { creditsFor } from "@/content/authors";
 import { TABLE_GAMES } from "@/games/shared/tableProtocol";
 import { LOCAL_PLAY } from "@/lib/localPlay";
 import { TWO_PLUS } from "@/lib/homeSpotlight";
@@ -190,12 +189,11 @@ export function GameView({ locale, game, variant }: { locale: Locale; game: Game
   // the rail: more of the same kind (the mockup's "More sports games"), else the newest games
   const more = near.slice(15).filter((g) => !wall.includes(g) && g.category === game.category);
   const sky = (more.length >= 8 ? more : [...more, ...newest.filter((g) => !more.includes(g)), ...pool.filter((g) => !more.includes(g) && !newest.includes(g) && !wall.includes(g) && !side.includes(g) && !inRect.includes(g))]).slice(0, 8);
+  const left = pool.filter((g) => !side.includes(g) && !inRect.includes(g) && !wall.includes(g) && !sky.includes(g)).slice(0, 4);
   const dailies = DAILY_IDS.slice(0, 3).map((id) => gameName(id, locale)).join(", ");
   const ad = guideStrings[locale].advertisement;
   const p = gamePageStrings[locale];
   const w = wallStrings[locale];
-  const credit = creditsFor(`how-to-play-${game.id}`, locale);
-  const editors = credit.edited.length ? credit.edited : credit.reviewed;
 
   const tile = (g: Game) => (
     <Link key={g.id} href={gameHref(locale, g)} className={gp.tile} data-game={g.id} data-thumb="">
@@ -207,10 +205,10 @@ export function GameView({ locale, game, variant }: { locale: Locale; game: Game
 
   return (
     <SiteShell locale={locale} alternates={alternates} compact>
-      <main className={s.main}>
+      <main className={`${s.main} ${s.mainHome}`}>
         <div className={gp.top} data-game-layout>
           {/* first child: TableChat measures it to dock talk games' chat in the side column beside it */}
-          <div className={gp.play}>
+          <div className={gp.play} data-bleed="">
             <PlayerFrame
               locale={locale}
               appExtra={
@@ -222,6 +220,12 @@ export function GameView({ locale, game, variant }: { locale: Locale; game: Game
               <GameBody locale={locale} game={game} variant={variant} />
             </PlayerFrame>
           </div>
+          {/* very wide screens: a slim column left of the game, ad spot 160×600 (p4), covers while it's off */}
+          <aside className={gp.left} aria-label={p.playNext}>
+            <GameAd slot="p4" locale={locale} label={ad}>
+              <div className={gp.leftCovers}>{left.map(tile)}</div>
+            </GameAd>
+          </aside>
           <aside className={gp.side} aria-label={p.playNext}>
             {/* talk games dock their table chat here, above the covers, on wide screens (TableChat) */}
             <div id="gl-chat-dock" className={s.chatDock} />
@@ -326,19 +330,6 @@ export function GameView({ locale, game, variant }: { locale: Locale; game: Game
             <section className={gp.answer}>
               <p className={gp.kicker}>{p.quick}</p>
               <p>{guide?.intro ?? blurb}</p>
-              {editors.length > 0 && (
-                <p className={gp.byline}>
-                  {guideStrings[locale].editedBy}{" "}
-                  {editors.map((e, i) => (
-                    <span key={e.id}>
-                      {i > 0 && ", "}
-                      <Link href={e.path} rel="author">
-                        {e.name}
-                      </Link>
-                    </span>
-                  ))}
-                </p>
-              )}
             </section>
             <section className={s.panel}>
               <h2>{p.facts}</h2>

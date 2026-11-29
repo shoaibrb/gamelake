@@ -3600,12 +3600,21 @@ GameView.tsx + `gamePage.module.css`, words `src/lib/gamePageStrings.ts` (12 loc
 Computers: the game with a cover column beside it (`.side`: talk games' chat dock, ad spot p1 300×250 holding six covers, nine
 covers), the title row (cover, breadcrumb, h1, players · online · daily · languages, then Download, the report flag
 (`ReportProblemButton`) and the sponsor's button at the end), a row of ten covers, ad spot p2 728×90 holding the daily banner,
-then quick answer (guide intro + "Edited by" from authors.json defaults), key facts, how to play, tips, questions, guides beside a
+then quick answer (guide intro; no byline: Shoaib, 29 Nov 2026, bylines stay on guides only), key facts, how to play, tips, questions, guides beside a
 300 px rail (ad spot p3 300×600 holding "More like this" covers, then the leaderboard). Under 1100 px the cover column moves under
 the title; phones put Download and the flag as round icons beside the name and the sponsor's button on its own row. Names on the
 covers beside the game and in the row show on hover on computers (as in the mockup) and always on touch screens.
 Ad spots: Admin › Ads › "Ads on game pages" (`AdSettings.games`) + slots p1–p3 with their unit IDs (`GAME_SLOTS`, `GameAd` in
 GuideAd.tsx); off, or without an ID, a spot shows its covers/banner. The privacy page says game pages may show ads around the game.
+
+Wider and to the edges (29 Nov 2026, Shoaib approved the mockups): game pages use home's width (`.mainHome`, 1720 px), so the
+game grows on big monitors; at 1800 px and up a slim left column (`.left`) holds ad spot p4 160×600 (four covers while off),
+32 px between the game and each side (Google punishes ads where taps meant for the game land). Phones (≤640): the game runs to
+the screen's edges (`.play` with `data-bleed`, negative side margins) and every frame squares its corners there
+(`:global([data-bleed])` rules in shell.module.css, drawtogether, ruckus, rooftoprush/playtest); a swipe on the game scrolls the
+page (`overscroll-behavior-y: auto` inside `.play` in page view), except where the game's own play is a drag or it catches touch
+moves (Kite Fight, Rooftop, and still Color by Number, Spot the Difference, Hidden Objects, Water Sort, Go, French Tarot).
+Test `/home/claude/tests/bleed/` (scan.py corners, dragall.py swipes, left.py the wide layout).
 
 ## Ads on guide pages and Google's consent banner (20 Nov 2026)
 Shoaib: ads ONLY on guide pages (en /guides/ and every translated guide path); never on the home page, game pages, inside games, in

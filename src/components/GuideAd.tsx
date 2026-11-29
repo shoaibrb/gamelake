@@ -170,6 +170,7 @@ const GAME_SIZE: Record<GameSlot, [number, number, number]> = {
   p1: [300, 250, 0],
   p2: [728, 90, 761],
   p3: [300, 600, 1100],
+  p4: [160, 600, 1800],
 };
 
 /**

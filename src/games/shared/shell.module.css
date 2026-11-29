@@ -919,3 +919,13 @@ a.endSponsor:focus-visible {
 :global(html.gl-full) :global([data-player]):has(.root[data-hop-in]) {
   padding: 0;
 }
+/* Phones, on the game's page: the game runs to the screen's edges (gamePage.module.css .play, data-bleed), so its frame is square
+   there too, or the page's navy shows in its corners (Shoaib approved option A, 29 Nov 2026). */
+@media (max-width: 640px) {
+  :global(html:not(.gl-full)) :global([data-bleed]) .root:has(> .stageEdge),
+  :global(html:not(.gl-full)) :global([data-bleed]) .stage.stageEdge {
+    border-radius: 0;
+    border-width: 0;
+    --scene-radius: 0;
+  }
+}

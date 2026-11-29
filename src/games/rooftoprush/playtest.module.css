@@ -38,3 +38,10 @@
   place-items: center;
   background: radial-gradient(ellipse at 50% 30%, #6fb3d6, #2a6f93 60%, #0a1f2b);
 }
+/* Phones, on the game's page: the game runs to the screen's edges (gamePage.module.css .play, data-bleed), so its frame is square
+   there too, or the page's navy shows in its corners (Shoaib approved option A, 29 Nov 2026). */
+@media (max-width: 640px) {
+  :global(html:not(.gl-full)) :global([data-bleed]) .stage {
+    border-radius: 0;
+  }
+}
