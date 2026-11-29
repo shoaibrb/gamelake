@@ -10,7 +10,10 @@ import { GameArt } from "./GameArt";
 import { GameBody } from "./GameBody";
 import { PlayerFrame } from "./PlayerFrame";
 import { OfflineDownloadButton } from "./Offline";
-import { ReportProblemHost, ReportProblemStrip } from "./ReportProblem";
+import { ReportProblemButton, ReportProblemHost } from "./ReportProblem";
+import { GameAd } from "./GuideAd";
+import { gameName } from "@/lib/gameNames";
+import { DAILY_IDS } from "@/games/shared/dailies";
 import { reportStrings } from "@/lib/reportStrings";
 import { creditStrings } from "@/lib/developerStrings";
 import { Leaderboard } from "./Leaderboard";
@@ -23,7 +26,7 @@ import { localizedArticlePath, localizedArticlesForGame } from "@/lib/guides";
 import { coverUrl } from "@/lib/gameCovers";
 import { hreflang } from "@/lib/i18n";
 import { siteUrl } from "@/lib/seo";
-import { gameHref } from "./GameCard";
+import { gameHref } from "@/lib/gameRoute";
 import { SiteShell } from "./SiteShell";
 import { categoryPath } from "@/lib/categories";
 import { coupleIds } from "@/lib/coupleGames";
@@ -45,6 +48,16 @@ const TIPS_TOGETHER: Record<Locale, string> = {
 };
 const TOGETHER = new Set<string>([...coupleIds, "thisorthat", "drawtogether"]);
 import s from "./site.module.css";
+import gp from "./gamePage.module.css";
+import { gamePageStrings } from "@/lib/gamePageStrings";
+import { wallStrings } from "@/lib/wallStrings";
+import { byPopularity } from "@/lib/popular";
+import { newGameIds } from "@/lib/newGames";
+import { dailyHubPath } from "@/lib/dailyRoute";
+import { creditsFor } from "@/content/authors";
+import { TABLE_GAMES } from "@/games/shared/tableProtocol";
+import { LOCAL_PLAY } from "@/lib/localPlay";
+import { TWO_PLUS } from "@/lib/homeSpotlight";
 import { hasBoards } from "@/lib/boardGames";
 import { variantAlternates, variantCoverUrl, variantHref, variantsOf, type Variant } from "@/lib/variants";
 
@@ -75,7 +88,6 @@ export function gameAlternates(game: Game) {
 
 export function GameView({ locale, game, variant }: { locale: Locale; game: Game; variant?: Variant }) {
   const t = getDictionary(locale);
-  const next = games.filter((g) => g.id !== game.id).slice(0, 6);
   const gs = guideSet(locale);
   const vCover = variantCoverUrl(variant);
   const baseCover = coverImage(game, locale);
@@ -90,6 +102,13 @@ export function GameView({ locale, game, variant }: { locale: Locale; game: Game
   const articles = localizedArticlesForGame(locale, game.id);
   const url = `${siteUrl}${alternates[locale]}`;
   const cover = vCover ?? coverUrl(game.art);
+  // players, as the home page counts them: online seats, same-device play, solo unless it needs two
+  const tables = TABLE_GAMES as Record<string, { seats: { min?: number; max: number } }>;
+  const online = !!tables[game.id];
+  const local = game.category === "couples" || LOCAL_PLAY.has(game.id);
+  const maxP = Math.max(online ? tables[game.id].seats.max : 1, local ? 2 : 1);
+  const minP = game.category === "couples" || TWO_PLUS.has(game.id) ? 2 : 1;
+  const seats = wallStrings[locale].seats(minP, maxP);
   // Structured data: the game itself, its FAQ and the breadcrumb trail.
   const jsonLd = [
     {
@@ -105,6 +124,8 @@ export function GameView({ locale, game, variant }: { locale: Locale; game: Game
       operatingSystem: "Any",
       isAccessibleForFree: true,
       offers: { "@type": "Offer", price: 0, priceCurrency: "USD" },
+      numberOfPlayers: { "@type": "QuantitativeValue", minValue: minP, maxValue: maxP },
+      playMode: maxP > 1 ? (minP > 1 ? "MultiPlayer" : ["SinglePlayer", "MultiPlayer"]) : "SinglePlayer",
       ...(cover ? { image: `${siteUrl}${cover}` } : {}),
       publisher: orgRef,
     },
@@ -157,11 +178,39 @@ export function GameView({ locale, game, variant }: { locale: Locale; game: Game
     },
   ];
 
+  // covers beside and under the game: same kind first (most played), then the most played of the rest
+  const pool = byPopularity(games.filter((g) => g.id !== game.id && !g.playtest));
+  const near = [...pool.filter((g) => g.category === game.category), ...pool.filter((g) => g.category !== game.category)];
+  const side = near.slice(0, 9);
+  const inRect = near.slice(9, 15);
+  const wall = pool.filter((g) => !side.includes(g) && !inRect.includes(g)).slice(0, 10);
+  const freshIds = newGameIds();
+  const fresh = new Set(freshIds.slice(0, 10));
+  const newest = freshIds.map((id) => pool.find((g) => g.id === id)).filter((g): g is Game => !!g);
+  // the rail: more of the same kind (the mockup's "More sports games"), else the newest games
+  const more = near.slice(15).filter((g) => !wall.includes(g) && g.category === game.category);
+  const sky = (more.length >= 8 ? more : [...more, ...newest.filter((g) => !more.includes(g)), ...pool.filter((g) => !more.includes(g) && !newest.includes(g) && !wall.includes(g) && !side.includes(g) && !inRect.includes(g))]).slice(0, 8);
+  const dailies = DAILY_IDS.slice(0, 3).map((id) => gameName(id, locale)).join(", ");
+  const ad = guideStrings[locale].advertisement;
+  const p = gamePageStrings[locale];
+  const w = wallStrings[locale];
+  const credit = creditsFor(`how-to-play-${game.id}`, locale);
+  const editors = credit.edited.length ? credit.edited : credit.reviewed;
+
+  const tile = (g: Game) => (
+    <Link key={g.id} href={gameHref(locale, g)} className={gp.tile} data-game={g.id} data-thumb="">
+      <GameArt art={g.art} alt={coverAlt(locale, g.name[locale])} />
+      {fresh.has(g.id) && <span className={gp.newTag}>{w.newTag}</span>}
+      <span className={gp.name} aria-hidden="true">{g.name[locale]}</span>
+    </Link>
+  );
+
   return (
     <SiteShell locale={locale} alternates={alternates} compact>
       <main className={s.main}>
-        <div className={s.gameLayout} data-game-layout>
-          <div className={s.gameMain}>
+        <div className={gp.top} data-game-layout>
+          {/* first child: TableChat measures it to dock talk games' chat in the side column beside it */}
+          <div className={gp.play}>
             <PlayerFrame
               locale={locale}
               appExtra={
@@ -172,77 +221,162 @@ export function GameView({ locale, game, variant }: { locale: Locale; game: Game
             >
               <GameBody locale={locale} game={game} variant={variant} />
             </PlayerFrame>
-            <div className={s.titleBlock}>
-              {ownCover && (
-                // the game's own picture, so search engines show this game's cover for this page
-                // eslint-disable-next-line @next/next/no-img-element -- static export, no image optimizer
-                <img
-                  className={s.titleCover}
-                  src={ownCover.url}
-                  alt={ownCover.alt}
-                  width={ownCover.width}
-                  height={ownCover.height}
-                  loading="lazy"
-                  decoding="async"
-                />
-              )}
-              <div className={s.titleRow}>
-                <h1 className={s.gameTitle}>
-                  {name}
-                  <GameTagBadge id={game.id} playtest={game.playtest} locale={locale} className={s.playtestBadge} />
-                </h1>
-              </div>
-              <p className={s.muted}>
-                <Link href={categoryPath(locale, game.category)} className={s.catLink}>
-                  {getDictionary(locale).footer.cats[game.category]}
-                </Link>{" "}
-                · {blurb}
-              </p>
-              {game.credit && (
-                <p className={s.muted}>
-                  {creditStrings[locale].madeBy}{" "}
-                  {game.credit.url ? (
-                    <a href={game.credit.url} target="_blank" rel="noopener">
-                      {game.credit.name}
-                    </a>
-                  ) : (
-                    game.credit.name
-                  )}
-                </p>
-              )}
-              {/* Download (and the sponsor's button while a deal runs) sit with the title, so nothing sits on the game's own edge */}
-              <div className={s.titleActs}>
-                <OfflineDownloadButton locale={locale} game={game} place="title" />
-                <SponsorButton locale={locale} gameId={game.id} />
-              </div>
-              {guide && <p className={s.intro}>{guide.intro}</p>}
-              {siblings.length > 0 && (
-                <nav className={s.variants} aria-label={otherWays[locale]}>
-                  <span className={s.variantsLabel}>{otherWays[locale]}</span>
-                  <Link
-                    href={gameAlternates(game)[locale]}
-                    className={s.variantPill}
-                    aria-current={variant ? undefined : "page"}
-                  >
-                    {game.name[locale]}
-                  </Link>
-                  {siblings.map((v) => (
-                    <Link
-                      key={v.id}
-                      href={variantHref(locale, v)}
-                      className={s.variantPill}
-                      aria-current={variant?.id === v.id ? "page" : undefined}
-                    >
-                      {v.name[locale]}
-                    </Link>
-                  ))}
-                </nav>
-              )}
+          </div>
+          <aside className={gp.side} aria-label={p.playNext}>
+            {/* talk games dock their table chat here, above the covers, on wide screens (TableChat) */}
+            <div id="gl-chat-dock" className={s.chatDock} />
+            <div className={gp.sideHead}>
+              <h2>{p.playNext}</h2>
+              <Link href={categoryPath(locale, game.category)}>{w.seeAll}</Link>
             </div>
-            {hasBoards(game.id) && <Leaderboard locale={locale} game={game.id} t={boardWords(locale)} />}
-            {/* a variation's visits count for its game (analytics and sponsor reports are per game) */}
+            {/* ad spot 300×250 (p1): GameLake's own covers until Admin › Ads switches it on */}
+            <div className={`${gp.spot} ${gp.spotRect}`}>
+              <GameAd slot="p1" locale={locale} label={ad}>
+                <div className={gp.grid3}>{inRect.map(tile)}</div>
+              </GameAd>
+            </div>
+            <div className={gp.grid3}>{side.map(tile)}</div>
+          </aside>
+          <div className={gp.title}>
+            {ownCover && (
+              // the game's own picture, so search engines show this game's cover for this page
+              // eslint-disable-next-line @next/next/no-img-element -- static export, no image optimizer
+              <img className={gp.cover} src={ownCover.url} alt={ownCover.alt} width={ownCover.width} height={ownCover.height} decoding="async" />
+            )}
+            <div className={gp.head}>
+              <nav className={gp.crumbs} aria-label={guideStrings[locale].breadcrumb}>
+                <Link href={localePath(locale)}>GameLake</Link> ›{" "}
+                <Link href={categoryPath(locale, game.category)}>{getDictionary(locale).footer.cats[game.category]}</Link>
+                {variant && (
+                  <>
+                    {" "}› <Link href={gameAlternates(game)[locale]}>{game.name[locale]}</Link>
+                  </>
+                )}
+              </nav>
+              <h1 className={gp.h1}>
+                {name}
+                <GameTagBadge id={game.id} playtest={game.playtest} locale={locale} className={s.playtestBadge} />
+              </h1>
+              <p className={gp.meta}>
+                {seats}
+                {online ? ` · ${w.online}` : ""}
+                {game.daily ? ` · ${p.daily}` : ""}
+                {` · ${p.langsVal(locales.length)}`}
+              </p>
+            </div>
+            {/* Download, the report flag, then the sponsor's button while a deal runs (it joins at the end) */}
+            <div className={gp.acts}>
+              <OfflineDownloadButton locale={locale} game={game} place="title" />
+              <ReportProblemButton label={reportStrings[locale].button} />
+              <SponsorButton locale={locale} gameId={game.id} />
+            </div>
+            {(game.credit || siblings.length > 0) && (
+              <div className={gp.below}>
+                {game.credit && (
+                  <p className={s.muted} style={{ margin: "12px 0 0" }}>
+                    {creditStrings[locale].madeBy}{" "}
+                    {game.credit.url ? (
+                      <a href={game.credit.url} target="_blank" rel="noopener">
+                        {game.credit.name}
+                      </a>
+                    ) : (
+                      game.credit.name
+                    )}
+                  </p>
+                )}
+                {siblings.length > 0 && (
+                  <nav className={s.variants} aria-label={otherWays[locale]}>
+                    <span className={s.variantsLabel}>{otherWays[locale]}</span>
+                    <Link href={gameAlternates(game)[locale]} className={s.variantPill} aria-current={variant ? undefined : "page"}>
+                      {game.name[locale]}
+                    </Link>
+                    {siblings.map((v) => (
+                      <Link key={v.id} href={variantHref(locale, v)} className={s.variantPill} aria-current={variant?.id === v.id ? "page" : undefined}>
+                        {v.name[locale]}
+                      </Link>
+                    ))}
+                  </nav>
+                )}
+              </div>
+            )}
+          </div>
+        </div>
+
+        <section className={gp.wall} aria-labelledby="gl-also">
+          <h2 id="gl-also" className={gp.wallHead}>
+            {p.alsoPlayed}
+          </h2>
+          {wall.map(tile)}
+        </section>
+
+        {/* ad spot 728×90 (p2), computers only: the daily banner until ads run on game pages */}
+        <div className={`${gp.spot} ${gp.spotLeader} ${gp.leader}`}>
+          <GameAd slot="p2" locale={locale} label={ad}>
+            <Link href={dailyHubPath(locale)} className={gp.daily}>
+              {p.dailyBanner(dailies)} <b>{p.dailyGo} →</b>
+            </Link>
+          </GameAd>
+        </div>
+
+        <div className={gp.cols}>
+          <div className={gp.body}>
+            {/* PageTracker: a variation's visits count for its game (analytics and sponsor reports are per game) */}
             <PageTracker page={game.id} locale={locale} game />
             <LangSuggest locale={locale} />
+            <section className={gp.answer}>
+              <p className={gp.kicker}>{p.quick}</p>
+              <p>{guide?.intro ?? blurb}</p>
+              {editors.length > 0 && (
+                <p className={gp.byline}>
+                  {guideStrings[locale].editedBy}{" "}
+                  {editors.map((e, i) => (
+                    <span key={e.id}>
+                      {i > 0 && ", "}
+                      <Link href={e.path} rel="author">
+                        {e.name}
+                      </Link>
+                    </span>
+                  ))}
+                </p>
+              )}
+            </section>
+            <section className={s.panel}>
+              <h2>{p.facts}</h2>
+              <dl className={gp.facts}>
+                <div>
+                  <dt>{w.players}</dt>
+                  <dd>{seats}</dd>
+                </div>
+                <div>
+                  <dt>{p.online}</dt>
+                  <dd>{online ? p.onlineYes : p.onlineNo}</dd>
+                </div>
+                <div>
+                  <dt>{p.kind}</dt>
+                  <dd>
+                    <Link href={categoryPath(locale, game.category)}>{getDictionary(locale).footer.cats[game.category]}</Link>
+                  </dd>
+                </div>
+                {game.daily && (
+                  <div>
+                    <dt>{p.daily}</dt>
+                    <dd>{p.dailyYes}</dd>
+                  </div>
+                )}
+                <div>
+                  <dt>{p.device}</dt>
+                  <dd>{p.deviceVal}</dd>
+                </div>
+                <div>
+                  <dt>{p.price}</dt>
+                  <dd>{p.priceVal}</dd>
+                </div>
+                <div>
+                  <dt>{p.langs}</dt>
+                  <dd>{p.langsVal(locales.length)}</dd>
+                </div>
+              </dl>
+            </section>
             {guide ? (
               <>
                 {/* "Full rules" on the first-time How to play card scrolls here (html's scroll-padding keeps it below the header) and focuses it */}
@@ -262,6 +396,15 @@ export function GameView({ locale, game, variant }: { locale: Locale; game: Game
                     ))}
                   </ul>
                 </section>
+                <section className={s.panel}>
+                  <h2>{gs.labels.faq}</h2>
+                  {guide.faq.map(([q, a]) => (
+                    <details key={q} className={s.faq}>
+                      <summary>{q}</summary>
+                      <p>{a}</p>
+                    </details>
+                  ))}
+                </section>
                 {articles.length > 0 && (
                   <section className={s.panel}>
                     <h2>{guideStrings[locale].guides}</h2>
@@ -274,15 +417,6 @@ export function GameView({ locale, game, variant }: { locale: Locale; game: Game
                     </ul>
                   </section>
                 )}
-                <section className={s.panel}>
-                  <h2>{gs.labels.faq}</h2>
-                  {guide.faq.map(([q, a]) => (
-                    <details key={q} className={s.faq}>
-                      <summary>{q}</summary>
-                      <p>{a}</p>
-                    </details>
-                  ))}
-                </section>
               </>
             ) : (
               <section className={s.panel}>
@@ -290,38 +424,27 @@ export function GameView({ locale, game, variant }: { locale: Locale; game: Game
                 <p className={s.muted}>{blurb}</p>
               </section>
             )}
-            <ReportProblemStrip strip={reportStrings[locale].strip} button={reportStrings[locale].button} />
-            <ReportProblemHost locale={locale} game={{ id: game.id, name: game.name[locale] }} />
-            <script
-              type="application/ld+json"
-              dangerouslySetInnerHTML={{
-                __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-              }}
-            />
           </div>
-          <aside className={s.aside} aria-label={t.trending}>
-            {/* talk games dock their table chat here, above Trending, on wide screens (TableChat) */}
-            <div id="gl-chat-dock" className={s.chatDock} />
-            <h2 className={s.sectionTitle} style={{ fontSize: 22 }}>
-              {t.trending}
-            </h2>
-            {next.map((g) => (
-              <Link key={g.id} href={gameHref(locale, g)} className={s.row} data-game={g.id}>
-                <span className={s.rowThumb} data-thumb="">
-                  <GameArt art={g.art} alt={coverAlt(locale, g.name[locale])} />
-                </span>
-                <span>
-                  <strong style={{ display: "block", fontSize: 15 }}>
-                    {g.name[locale]}
-                  </strong>
-                  <span className={s.muted} style={{ fontSize: 12 }}>
-                    {categoryNames[g.category][locale]}
-                  </span>
-                </span>
-              </Link>
-            ))}
+          <aside className={gp.rail}>
+            {/* ad spot 300×600 (p3), computers only: the newest games until ads run on game pages */}
+            <div className={`${gp.spot} ${gp.spotSky}`}>
+              <GameAd slot="p3" locale={locale} label={ad}>
+                <div className={gp.skyFill}>
+                  <h2 className={gp.railHead}>{p.more}</h2>
+                  <div className={gp.grid2}>{sky.map(tile)}</div>
+                </div>
+              </GameAd>
+            </div>
+            {hasBoards(game.id) && <Leaderboard locale={locale} game={game.id} t={boardWords(locale)} />}
           </aside>
         </div>
+        <ReportProblemHost locale={locale} game={{ id: game.id, name: game.name[locale] }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
       </main>
     </SiteShell>
   );

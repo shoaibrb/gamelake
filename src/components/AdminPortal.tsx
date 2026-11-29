@@ -6,7 +6,7 @@ import { ApiError, api, getAccount } from "@/lib/account";
 import { hatEmoji } from "@/lib/accountStrings";
 import { games } from "@/lib/games";
 import { setIgnored } from "@/lib/consent";
-import { adPath, type AdSettings, type GuideSlot } from "@/lib/adSettings";
+import { adPath, type AdSettings, type AdSlot } from "@/lib/adSettings";
 import s from "./admin.module.css";
 import { HopsBadge } from "@/components/HopsBadge";
 import { CountriesPage, CountryDetail, GameDetail, SourcesPage, isGameId } from "./admin/Detail";
@@ -675,13 +675,18 @@ function Scores({ onOpen }: { onOpen: (id: string) => void }) {
   );
 }
 
-/* ---------------- Ads: guide pages only (src/lib/adSettings.ts) ---------------- */
+/* ---------------- Ads: guide pages and the spots around the game on game pages (src/lib/adSettings.ts) ---------------- */
 
-const AD_SLOT_INFO: [GuideSlot, string, string][] = [
+const AD_SLOT_INFO: [AdSlot, string, string][] = [
   ["g1", "Slot 1 · in-article", "After the 2nd section of every guide with 3 sections or more."],
   ["g2", "Slot 2 · in-article", "After the 5th section, only in long guides (6 sections or more)."],
   ["g3", "Slot 3 · end of guide", "After the questions, before More guides."],
   ["rail", "Side rail · 300×600", "Wide screens only (1440 px and up), in the margin beside the article. Stays in view while reading."],
+];
+const GAME_SLOT_INFO: [AdSlot, string, string][] = [
+  ["p1", "Beside the game · 300×250", "Top of the cover column beside the game; on phones between the two rows of covers, below the game and its title. Shows covers while off."],
+  ["p2", "Under the covers · 728×90", "Under the row of covers below the title. Screens 761 px and wider. Shows the daily puzzles banner while off."],
+  ["p3", "Rail · 300×600", "Beside the quick answer and guide, above the leaderboard. Screens 1100 px and wider. Shows more games while off."],
 ];
 const AD_LANGS: [string, string][] = [
   ["en", "English"],
@@ -719,12 +724,12 @@ function AdsPanel() {
     try {
       const r = await api<{ ads: AdSettings }>("admin/ads", { method: "PUT", body: ads });
       setAds(r.ads);
-      setMsg("Saved. Guide pages pick it up within a minute.");
+      setMsg("Saved. Pages pick it up within a minute.");
     } catch (x) {
       setMsg(x instanceof ApiError ? (AD_ERRORS[x.code] ?? "Couldn't save.") : "Couldn't save.");
     }
   };
-  const setSlot = (k: GuideSlot, v: Partial<{ on: boolean; id: string }>) => setAds({ ...ads, slots: { ...ads.slots, [k]: { ...ads.slots[k], ...v } } });
+  const setSlot = (k: AdSlot, v: Partial<{ on: boolean; id: string }>) => setAds({ ...ads, slots: { ...ads.slots, [k]: { ...ads.slots[k], ...v } } });
   const addExclude = () => {
     const p = adPath(add);
     if (!p) return setMsg(AD_ERRORS.bad_path);
@@ -738,9 +743,15 @@ function AdsPanel() {
       <div className={s.adSwitches}>
         <SwitchRow
           title="Ads on guide pages"
-          hint="Master switch. Ads only ever show on guides: never on the home page, game pages, inside games or in embeds."
+          hint="Master switch for the four guide placements below."
           on={ads.enabled}
           onChange={(on) => setAds({ ...ads, enabled: on })}
+        />
+        <SwitchRow
+          title="Ads on game pages"
+          hint="Master switch for the three spots around the game. Never inside a game, on the home page, in embeds or in the app."
+          on={ads.games}
+          onChange={(on) => setAds({ ...ads, games: on })}
         />
         <SwitchRow
           title="Test mode"
@@ -760,18 +771,27 @@ function AdsPanel() {
         <input value={ads.client} placeholder="ca-pub-1234567890123456" onChange={(e) => setAds({ ...ads, client: e.target.value })} />
       </label>
 
-      <h3>Placements</h3>
+      {(
+        [
+          ["Guide pages", AD_SLOT_INFO],
+          ["Game pages", GAME_SLOT_INFO],
+        ] as const
+      ).map(([head, info]) => (
+        <div key={head}>
+      <h3>{head}</h3>
       <div className={s.slots}>
-        {AD_SLOT_INFO.map(([k, title, hint]) => (
+        {info.map(([k, title, hint]) => (
           <div key={k} className={s.slot}>
             <SwitchRow title={title} hint={hint} on={ads.slots[k].on} onChange={(on) => setSlot(k, { on })} />
             <input className={s.slotId} value={ads.slots[k].id} placeholder="Ad unit ID" inputMode="numeric" aria-label={`${title} ad unit ID`} onChange={(e) => setSlot(k, { id: e.target.value })} />
           </div>
         ))}
       </div>
+        </div>
+      ))}
 
       <h3>Languages</h3>
-      <p className={s.muted}>Guides in a language that&apos;s switched off show no ads.</p>
+      <p className={s.muted}>Guides and game pages in a language that&apos;s switched off show no ads.</p>
       <div className={s.langs}>
         {AD_LANGS.map(([l, name]) => {
           const on = !ads.offLocales.includes(l);
@@ -783,13 +803,13 @@ function AdsPanel() {
         })}
       </div>
 
-      <h3>Guides without ads</h3>
-      <p className={s.muted}>Paste a guide&apos;s address. Each language&apos;s page is its own address.</p>
+      <h3>Pages without ads</h3>
+      <p className={s.muted}>Paste a guide&apos;s or game page&apos;s address. Each language&apos;s page is its own address.</p>
       <div className={s.addRow}>
         <input
           value={add}
           placeholder="https://gamelake.com/guides/backgammon-strategy/"
-          aria-label="Guide address"
+          aria-label="Page address"
           onChange={(e) => setAdd(e.target.value)}
           onKeyDown={(e) => {
             if (e.key === "Enter") {

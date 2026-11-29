@@ -1,0 +1,449 @@
+/* The game page, layout A of the canvas "GameLake game page: new layout" (Shoaib approved, 29 Nov 2026):
+   the game with a column of covers beside it (an ad spot at its top), the title with Download / report / sponsor,
+   a row of covers, a 728×90 spot, then the answer, facts and guide beside a 300 px rail.
+   Ad spots hold covers or the daily banner until ads run there, so the page never looks empty. */
+
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(320px, 27vw, 408px);
+  gap: 20px;
+  align-items: start;
+  margin-top: 16px;
+}
+.play {
+  min-width: 0;
+}
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+.sideHead {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.sideHead h2 {
+  margin: 0;
+  font-size: 20px;
+}
+.sideHead a {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--splash-text, var(--splash));
+  text-decoration: none;
+}
+/* computers: covers beside the game and in the row show their name on hover, as in the mockup; the rail's always */
+@media (hover: hover) and (pointer: fine) {
+  .side .name,
+  .wall .name {
+    opacity: 0;
+    transition: opacity 0.15s ease;
+  }
+  .side .tile:hover .name,
+  .side .tile:focus-visible .name,
+  .wall .tile:hover .name,
+  .wall .tile:focus-visible .name {
+    opacity: 1;
+  }
+}
+.skyFill {
+  box-sizing: border-box;
+  min-height: 600px;
+  padding: 18px 14px;
+  border-radius: 16px;
+  background: var(--surface-raised);
+}
+.grid3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+/* A cover tile, as on the home page: the name always shows on a dark strip at the bottom */
+.tile {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--surface-raised);
+  color: var(--ink);
+  text-decoration: none;
+  -webkit-touch-callout: none;
+}
+.tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.25s ease;
+}
+.tile:not([data-in]):has(> img) {
+  background-image: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.07) 45%, rgba(255, 255, 255, 0.13) 50%, rgba(255, 255, 255, 0.07) 55%, transparent 70%);
+  background-size: 250% 100%;
+  background-repeat: no-repeat;
+  animation: tileSweep 1.6s ease-in-out infinite;
+}
+@keyframes tileSweep {
+  from {
+    background-position: 130% 0;
+  }
+  to {
+    background-position: -30% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tile:not([data-in]):has(> img) {
+    animation: none;
+  }
+}
+.tile:hover img {
+  transform: scale(1.05);
+}
+.tile:focus-visible {
+  outline: 3px solid var(--focus-ring, var(--splash));
+  outline-offset: 2px;
+}
+.name {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 22px 8px 7px;
+  background: linear-gradient(rgba(5, 9, 16, 0), rgba(5, 9, 16, 0.92));
+  color: #eef3fa;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 15px;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.newTag {
+  position: absolute;
+  top: 7px;
+  left: 7px;
+  padding: 3px 8px;
+  border-radius: 9999px;
+  background: linear-gradient(100deg, #ffd15a, #ff8a4c);
+  color: #0f1826;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 14px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* An ad spot: its size is kept, and it holds GameLake's own covers or banner until ads run there */
+.spot {
+  position: relative;
+}
+.spotRect {
+  min-height: 250px;
+}
+.spotSky {
+  min-height: 600px;
+}
+.spotLeader {
+  width: 728px;
+  max-width: 100%;
+  min-height: 90px;
+  margin: 0 auto;
+}
+.daily {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 90px;
+  padding: 0 20px;
+  border-radius: 16px;
+  background: var(--surface-raised);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 16px;
+  text-decoration: none;
+}
+.daily b {
+  color: var(--splash-text, var(--splash));
+  white-space: nowrap;
+}
+.daily:hover {
+  box-shadow: inset 0 0 0 2px var(--splash);
+}
+
+/* Title: cover, breadcrumb, name, one line of facts; Download, report and the sponsor's button under it
+   (the sponsor's button joins at the end, so the other two never move) */
+.title {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  column-gap: 16px;
+  align-items: center;
+  grid-column: 1 / -1;
+  margin-top: 4px;
+}
+.cover {
+  grid-row: 1;
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
+  object-fit: cover;
+}
+.head {
+  min-width: 0;
+}
+.crumbs {
+  margin: 0 0 2px;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+.crumbs a {
+  color: var(--ink-muted);
+  text-decoration: none;
+}
+.crumbs a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+.h1 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin: 0;
+  font-size: clamp(26px, 3.2vw, 34px);
+  font-weight: 800;
+  line-height: 1.12;
+}
+.meta {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+.acts {
+  grid-column: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+.below {
+  grid-column: 2;
+}
+
+/* Covers in one row: ten on a computer, six on a phone */
+.wall {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 24px;
+}
+/* the mockup shows the row without a heading: the heading stays for screen readers and search */
+.wallHead {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.leader {
+  margin-top: 24px;
+}
+
+/* Answer, facts and guide beside the 300 px rail */
+.cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 24px;
+  align-items: start;
+  margin-top: 24px;
+}
+.body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.rail {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+.answer {
+  padding: 20px 24px;
+  border-radius: var(--radius-lg);
+  background: var(--surface-raised);
+}
+.kicker {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ff9a6b;
+}
+html[lang="ja"] .kicker,
+html[lang="ko"] .kicker {
+  letter-spacing: 0.02em;
+}
+.answer > p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+}
+.byline {
+  margin: 10px 0 0 !important;
+  font-size: 13px !important;
+  color: var(--ink-muted);
+}
+.byline a {
+  color: var(--ink);
+}
+.facts {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px 20px;
+}
+.facts dt {
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+.facts dd {
+  margin: 2px 0 0;
+  font-weight: 700;
+  font-size: 15px;
+}
+.facts dd a {
+  color: inherit;
+}
+.railHead {
+  margin: 0 0 10px;
+  font-size: 16px;
+}
+.grid2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+/* Narrower computers: the cover column moves under the title */
+@media (max-width: 1099px) {
+  .top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .side {
+    order: 3;
+  }
+  .play {
+    order: 1;
+  }
+  .title {
+    order: 2;
+  }
+  .sideHead {
+    display: flex;
+  }
+  .side > .grid3 {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .side .spot {
+    order: 2;
+    align-self: center;
+    width: 300px;
+    max-width: 100%;
+  }
+  .side > .grid3 {
+    order: 1;
+  }
+  .side > .grid3 > :nth-child(n + 7) {
+    display: none;
+  }
+  .wall {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .wall > a:nth-of-type(n + 7) {
+    display: none;
+  }
+  .cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .spotSky {
+    display: none;
+  }
+}
+/* The title sits right under the game on narrow screens (the cover column is moved after it in the DOM order) */
+@media (max-width: 1099px) {
+  .top {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+/* Phones: the game first and to the screen's edges; the title row has round icons beside the name, the
+   sponsor's button gets its own row; covers three across */
+@media (max-width: 760px) {
+  .leader {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  .top {
+    margin-top: 0;
+    gap: 18px;
+  }
+  .title {
+    grid-template-columns: 48px minmax(0, 1fr) auto auto;
+    column-gap: 10px;
+    row-gap: 12px;
+    margin-top: 0;
+  }
+  .cover {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+  }
+  .crumbs {
+    display: none;
+  }
+  .h1 {
+    font-size: 22px;
+  }
+  .meta {
+    font-size: 13px;
+  }
+  /* the buttons join the title's grid: Download and the flag beside the name, the sponsor across under it */
+  .acts {
+    display: contents;
+  }
+  .acts > a {
+    grid-column: 1 / -1;
+    justify-content: center;
+  }
+  .below {
+    grid-column: 1 / -1;
+  }
+  .side > .grid3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .wall {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .answer {
+    padding: 16px;
+  }
+}

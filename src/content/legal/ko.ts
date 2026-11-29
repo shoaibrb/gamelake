@@ -149,7 +149,7 @@ const ko: LegalSet = {
       {
         heading: "가이드 페이지의 광고",
         body: [
-          "저희 공략 가이드에는 Google AdSense(Google Ireland Limited 및 Google LLC)의 광고가 나올 수 있습니다. 게임, 게임 페이지, 홈페이지에는 광고가 나오지 않습니다. 가이드 페이지에서 Google과 광고 파트너는 광고를 보여 주고, 노출 횟수를 제한하고, 광고 성과를 측정하고, 부정행위를 막기 위해, 그리고 이용자가 허용한 경우 관심사에 맞는 광고를 고르기 위해 쿠키와 비슷한 기술을 사용할 수 있습니다. 이때 Google은 별도의 개인정보 처리자로서 행동합니다. Google이 데이터를 사용하는 방식은 [policies.google.com/technologies/partner-sites](https://policies.google.com/technologies/partner-sites)에서 확인할 수 있습니다.",
+          "저희 공략 가이드에는 Google AdSense(Google Ireland Limited 및 Google LLC)의 광고가 나올 수 있습니다. 게임 자체와 홈페이지에는 광고가 나오지 않습니다. 게임 페이지에서는 게임 주변(옆, 게임 목록 아래, 가이드 옆)에 광고가 나올 수 있지만 게임 안에는 나오지 않으며, 이 항목에서 가이드 페이지에 대해 설명한 내용이 게임 페이지에도 똑같이 적용됩니다. 가이드 페이지에서 Google과 광고 파트너는 광고를 보여 주고, 노출 횟수를 제한하고, 광고 성과를 측정하고, 부정행위를 막기 위해, 그리고 이용자가 허용한 경우 관심사에 맞는 광고를 고르기 위해 쿠키와 비슷한 기술을 사용할 수 있습니다. 이때 Google은 별도의 개인정보 처리자로서 행동합니다. Google이 데이터를 사용하는 방식은 [policies.google.com/technologies/partner-sites](https://policies.google.com/technologies/partner-sites)에서 확인할 수 있습니다.",
           "EU/EEA, 영국, 스위스에서는 목적과 광고 파트너를 보여 주는 Google의 동의 메시지로 동의를 여쭙니다. 동의하거나, 거부하거나, 직접 선택할 수 있으며, 하단의 \"쿠키 설정\"에서 언제든지 마음을 바꿀 수 있습니다. 거부하더라도 가이드 페이지에는 이용자를 프로파일링하기 위해 쿠키를 사용하지 않는 기본 광고가 나올 수 있습니다. 미국에서는 가이드 페이지에서 Google이 보여 주는 개인정보 링크나 [myadcenter.google.com](https://myadcenter.google.com)에서 언제든지 맞춤 광고를 끌 수 있습니다.",
         ],
       },

@@ -1,12 +1,13 @@
 "use client";
 
 /**
- * AdSense units on guide pages only (Shoaib, 20 Nov 2026; the approved canvas "GameLake guide ads and consent banner").
- * Nothing renders and Google's script never loads unless Admin › Ads has guide ads on, the page's language is on and the
- * page isn't excluded (src/lib/adSettings.ts). Never used on the home page, game pages, inside games or in embeds.
+ * AdSense units on guide pages (Shoaib, 20 Nov 2026; the approved canvas "GameLake guide ads and consent banner") and in
+ * the three spots around the game on game pages (GameAd, layout A of 29 Nov 2026). Nothing renders and Google's script
+ * never loads unless Admin › Ads has that kind of page and that spot on, the page's language is on and the page isn't
+ * excluded (src/lib/adSettings.ts). Never inside games, on the home page, in embeds or in the app.
  */
-import { useEffect, useRef } from "react";
-import { adPath, type GuideSlot } from "@/lib/adSettings";
+import { useEffect, useRef, type ReactNode } from "react";
+import { adPath, type AdSlot, type GameSlot, type GuideSlot } from "@/lib/adSettings";
 import { useGuideAdSettings } from "@/lib/siteConfig";
 import { localePath, type Locale } from "@/lib/i18n";
 import { useSupport } from "@/lib/useSupport";
@@ -61,12 +62,15 @@ function Unit({
   slot,
   label,
   rail,
+  size,
   locale,
 }: {
   cfg: Settings;
-  slot: GuideSlot;
+  slot: AdSlot;
   label: string;
   rail?: boolean;
+  /** A fixed size (game-page spots): width × height of the unit. */
+  size?: [number, number];
   locale: Locale;
 }) {
   const ref = useRef<HTMLModElement>(null);
@@ -83,6 +87,20 @@ function Unit({
       /* blocked by an ad blocker: the box stays empty */
     }
   }, [cfg.client, id]);
+  if (size)
+    return (
+      <div className={s.fixed} data-ad-slot-name={slot}>
+        <span className={s.label}>{label}</span>
+        <ins
+          ref={ref}
+          className="adsbygoogle"
+          style={{ display: "inline-block", width: size[0], height: size[1] }}
+          data-ad-client={cfg.client}
+          data-ad-slot={id}
+          data-adtest={cfg.test ? "on" : undefined}
+        />
+      </div>
+    );
   return (
     <div className={rail ? s.rail : s.ad} data-ad-slot-name={slot}>
       <span className={s.label}>{label}</span>
@@ -145,4 +163,33 @@ export function GuideRail({
       <Unit cfg={cfg} slot="rail" label={label} rail locale={locale} />
     </aside>
   );
+}
+
+const GAME_SIZE: Record<GameSlot, [number, number, number]> = {
+  // width, height, the narrowest window it shows on (the spot's own CSS hides it below that)
+  p1: [300, 250, 0],
+  p2: [728, 90, 761],
+  p3: [300, 600, 1100],
+};
+
+/**
+ * A spot around the game on a game page: the AdSense unit while Admin › Ads has game-page ads and this spot on,
+ * else GameLake's own covers or banner (children), so the page never looks empty.
+ */
+export function GameAd({
+  slot,
+  locale,
+  label,
+  children,
+}: {
+  slot: GameSlot;
+  locale: Locale;
+  label: string;
+  children: ReactNode;
+}) {
+  const cfg = useAllowed(locale);
+  const [w, h, min] = GAME_SIZE[slot];
+  const fits = typeof window !== "undefined" && window.matchMedia(`(min-width: ${min}px)`).matches;
+  if (!cfg?.slots[slot] || !fits) return <>{children}</>;
+  return <Unit cfg={cfg} slot={slot} label={label} size={[w, h]} locale={locale} />;
 }

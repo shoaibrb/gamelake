@@ -149,7 +149,7 @@ const ja: LegalSet = {
       {
         heading: "ガイドページの広告",
         body: [
-          "攻略ガイドのページには、Google AdSense（Google Ireland LimitedおよびGoogle LLC）の広告が表示されることがあります。ゲーム、ゲームページ、トップページに広告が表示されることはありません。ガイドページでは、Googleとその広告パートナーが、広告の配信、表示回数の制限、効果の測定、不正の防止のため、また同意した場合は興味に合った広告を選ぶために、Cookieや類似の技術を使うことがあります。この処理についてはGoogleが独立した管理者となります。Googleによるデータの使い方は[policies.google.com/technologies/partner-sites](https://policies.google.com/technologies/partner-sites)で確認できます。",
+          "攻略ガイドのページには、Google AdSense（Google Ireland LimitedおよびGoogle LLC）の広告が表示されることがあります。ゲームそのものとトップページに広告が表示されることはありません。ゲームページでは、ゲームのまわり（横、ゲームの列の下、遊び方の横）に表示されることがありますが、ゲームの中には表示されません。このセクションのガイドページについての説明は、ゲームページにも同じように当てはまります。ガイドページでは、Googleとその広告パートナーが、広告の配信、表示回数の制限、効果の測定、不正の防止のため、また同意した場合は興味に合った広告を選ぶために、Cookieや類似の技術を使うことがあります。この処理についてはGoogleが独立した管理者となります。Googleによるデータの使い方は[policies.google.com/technologies/partner-sites](https://policies.google.com/technologies/partner-sites)で確認できます。",
           "EU/EEA、英国、スイスでは、目的と広告パートナーを示したGoogleのメッセージで同意を確認します。同意する、拒否する、項目を選ぶのいずれかを選べ、フッターの「Cookie設定」からいつでも変更できます。拒否した場合も、ガイドページには、プロファイリングにCookieを使わないシンプルな広告が表示されることがあります。米国では、Googleがガイドページに表示するプライバシーリンク、またはいつでも[myadcenter.google.com](https://myadcenter.google.com)から、パーソナライズ広告をオフにできます。",
         ],
       },

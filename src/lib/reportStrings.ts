@@ -1,8 +1,8 @@
 import type { Locale } from "./i18n";
 
-/** Words of the "Report a problem" sheet on game pages (ReportSheet.tsx) and the strip under the page guide. */
+/** Words of the "Report a problem" sheet on game pages (ReportSheet.tsx) and the flag button under the game's title. */
 export type ReportStrings = {
-  title: string; button: string; strip: string; kinds: [string, string, string, string, string]; what: string; whatHelp: string;
+  title: string; button: string; kinds: [string, string, string, string, string]; what: string; whatHelp: string;
   note: string; send: string; close: string; sending: string; sent: string; sentBody: string; again: string;
   errorGeneric: string; errorSlow: string; errorField: string;
 };
@@ -11,7 +11,6 @@ export const reportStrings: Record<Locale, ReportStrings> = {
   en: {
     title: "Report a problem",
     button: "Report a problem",
-    strip: "Something not working in this game?",
     kinds: ["Does not work", "Looks wrong", "Wrong translation", "Wrong rule", "Something else"],
     what: "What happened?",
     whatHelp: "What did you tap, and what did you expect?",
@@ -29,7 +28,6 @@ export const reportStrings: Record<Locale, ReportStrings> = {
   es: {
     title: "Avisar de un problema",
     button: "Avisar de un problema",
-    strip: "¿Algo no funciona en este juego?",
     kinds: ["No funciona", "Se ve mal", "Traducción incorrecta", "Regla incorrecta", "Otra cosa"],
     what: "¿Qué pasó?",
     whatHelp: "¿Qué tocaste y qué esperabas?",
@@ -47,7 +45,6 @@ export const reportStrings: Record<Locale, ReportStrings> = {
   pt: {
     title: "Avisar de um problema",
     button: "Avisar de um problema",
-    strip: "Algo não funciona neste jogo?",
     kinds: ["Não funciona", "Parece errado", "Tradução errada", "Regra errada", "Outra coisa"],
     what: "O que aconteceu?",
     whatHelp: "O que você tocou e o que esperava?",
@@ -65,7 +62,6 @@ export const reportStrings: Record<Locale, ReportStrings> = {
   tr: {
     title: "Sorun bildir",
     button: "Sorun bildir",
-    strip: "Bu oyunda bir şey çalışmıyor mu?",
     kinds: ["Çalışmıyor", "Yanlış görünüyor", "Yanlış çeviri", "Yanlış kural", "Başka bir şey"],
     what: "Ne oldu?",
     whatHelp: "Neye dokundun, ne bekliyordun?",
@@ -83,7 +79,6 @@ export const reportStrings: Record<Locale, ReportStrings> = {
   fr: {
     title: "Signaler un problème",
     button: "Signaler un problème",
-    strip: "Quelque chose ne marche pas dans ce jeu ?",
     kinds: ["Ne marche pas", "S'affiche mal", "Mauvaise traduction", "Mauvaise règle", "Autre chose"],
     what: "Que s'est-il passé ?",
     whatHelp: "Qu'avez-vous touché, et que pensiez-vous voir ?",
@@ -101,7 +96,6 @@ export const reportStrings: Record<Locale, ReportStrings> = {
   de: {
     title: "Problem melden",
     button: "Problem melden",
-    strip: "Etwas funktioniert in diesem Spiel nicht?",
     kinds: ["Funktioniert nicht", "Sieht falsch aus", "Falsche Übersetzung", "Falsche Regel", "Etwas anderes"],
     what: "Was ist passiert?",
     whatHelp: "Worauf hast du getippt, und was hast du erwartet?",
@@ -119,7 +113,6 @@ export const reportStrings: Record<Locale, ReportStrings> = {
   pl: {
     title: "Zgłoś problem",
     button: "Zgłoś problem",
-    strip: "Coś nie działa w tej grze?",
     kinds: ["Nie działa", "Wygląda źle", "Złe tłumaczenie", "Zła zasada", "Coś innego"],
     what: "Co się stało?",
     whatHelp: "Co kliknąłeś i czego się spodziewałeś?",
@@ -137,7 +130,6 @@ export const reportStrings: Record<Locale, ReportStrings> = {
   it: {
     title: "Segnala un problema",
     button: "Segnala un problema",
-    strip: "Qualcosa non funziona in questo gioco?",
     kinds: ["Non funziona", "Sembra sbagliato", "Traduzione sbagliata", "Regola sbagliata", "Altro"],
     what: "Cosa è successo?",
     whatHelp: "Cosa hai toccato e cosa ti aspettavi?",
@@ -155,7 +147,6 @@ export const reportStrings: Record<Locale, ReportStrings> = {
   nl: {
     title: "Probleem melden",
     button: "Probleem melden",
-    strip: "Werkt er iets niet in dit spel?",
     kinds: ["Werkt niet", "Ziet er raar uit", "Foute vertaling", "Foute regel", "Iets anders"],
     what: "Wat gebeurde er?",
     whatHelp: "Waar tikte je op en wat verwachtte je?",
@@ -173,7 +164,6 @@ export const reportStrings: Record<Locale, ReportStrings> = {
   sv: {
     title: "Rapportera ett problem",
     button: "Rapportera ett problem",
-    strip: "Funkar något inte i det här spelet?",
     kinds: ["Fungerar inte", "Ser fel ut", "Fel översättning", "Fel regel", "Något annat"],
     what: "Vad hände?",
     whatHelp: "Vad tryckte du på, och vad förväntade du dig?",
@@ -191,7 +181,6 @@ export const reportStrings: Record<Locale, ReportStrings> = {
   ja: {
     title: "問題を報告",
     button: "問題を報告",
-    strip: "このゲームで困っていることはありますか？",
     kinds: ["動かない", "表示がおかしい", "翻訳が違う", "ルールが違う", "その他"],
     what: "何が起きましたか？",
     whatHelp: "どこを押して、どうなると思いましたか？",
@@ -209,7 +198,6 @@ export const reportStrings: Record<Locale, ReportStrings> = {
   ko: {
     title: "문제 신고",
     button: "문제 신고",
-    strip: "이 게임에서 뭔가 제대로 안 되나요?",
     kinds: ["작동하지 않아요", "화면이 이상해요", "번역이 틀렸어요", "규칙이 틀렸어요", "기타"],
     what: "무슨 일이 있었나요?",
     whatHelp: "무엇을 눌렀고, 어떻게 될 거라고 생각했나요?",

@@ -713,8 +713,7 @@ span.navIcon {
 }
 /* until its picture is in, a thumbnail is a skeleton with a light sweeping across it (data-in: thumbScript in earlyTap.ts) */
 
-.thumb:not([data-in]):has(> img),
-.rowThumb:not([data-in]):has(> img) {
+.thumb:not([data-in]):has(> img) {
   background-color: var(--surface-raised);
   background-image: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.07) 45%, rgba(255, 255, 255, 0.13) 50%, rgba(255, 255, 255, 0.07) 55%, transparent 70%);
   background-size: 250% 100%;
@@ -730,8 +729,7 @@ span.navIcon {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .thumb:not([data-in]):has(> img),
-  .rowThumb:not([data-in]):has(> img) {
+  .thumb:not([data-in]):has(> img) {
     animation: none;
   }
 }
@@ -798,21 +796,6 @@ span.navIcon {
   color: var(--ink-muted);
 }
 
-/* Game page */
-.gameLayout {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-6);
-  align-items: flex-start;
-  margin-top: var(--space-6);
-}
-.gameMain {
-  flex: 999 1 600px;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
 /* the game is its own container on the page (Shoaib, 21 Nov 2026: no navy box round it); Download and the
    sponsor's button sit with the title (.titleActs) */
 .player {
@@ -907,52 +890,6 @@ span.navIcon {
   gap: 12px;
   padding: var(--space-6);
 }
-/* Title block on a game page: the game's cover sits at the right, text wraps around it */
-.titleActs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 14px;
-}
-.titleActs:empty {
-  display: none;
-}
-.titleBlock::after {
-  content: "";
-  display: block;
-  clear: both;
-}
-.titleCover {
-  float: right;
-  width: 112px;
-  height: 112px;
-  margin: 2px 0 8px 16px;
-  border-radius: var(--radius-lg);
-  object-fit: cover;
-  box-shadow: 0 4px 0 var(--surface-sunken);
-}
-@media (max-width: 640px) {
-  .titleCover {
-    width: 84px;
-    height: 84px;
-    margin-left: 12px;
-  }
-}
-.titleRow {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 12px;
-}
-.gameTitle {
-  font-size: clamp(28px, 4vw, 36px);
-  font-weight: 800;
-  line-height: 1.15;
-}
-/* the line under a game's title (category · blurb) needs air between it and the title */
-.titleBlock .titleRow + .muted {
-  margin-top: 8px;
-}
 .panel {
   background: var(--surface-raised);
   border-radius: var(--radius-lg);
@@ -961,12 +898,6 @@ span.navIcon {
 .panel h2 {
   font-size: 22px;
   margin-bottom: 8px;
-}
-.intro {
-  margin: 10px 0 0;
-  max-width: 720px;
-  font-size: 16px;
-  line-height: 1.55;
 }
 /* a game's variations (Spider 4 suits, Turn 3, Hard, for Kids): pills under the intro */
 .variants {
@@ -1067,29 +998,6 @@ span.navIcon {
   position: sticky;
   top: 16px;
   z-index: 2;
-}
-.aside {
-  flex: 1 1 300px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-.row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 8px;
-  border-radius: 18px;
-  background: var(--surface-raised);
-  color: var(--ink);
-  text-decoration: none;
-}
-.rowThumb {
-  flex: none;
-  width: 64px;
-  height: 64px;
-  border-radius: 12px;
-  overflow: hidden;
 }
 /* Install (PWA) */
 .installSlot {

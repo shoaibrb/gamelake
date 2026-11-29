@@ -71,7 +71,7 @@ export function OfflineDownloadButton({ locale, game, place }: { locale: Locale;
         type="button"
         className={place === "title" ? `${o.titleBtn} ${ready ? o.titleReady : ""}` : `${o.cornerBtn} ${o.barBtn} ${ready ? o.cornerReady : ""}`}
         onClick={() => setOpen(true)}
-        aria-label={place === "title" ? undefined : ready ? t.ready : t.download}
+        aria-label={ready ? t.ready : t.download}
         title={ready ? t.ready : t.download}
       >
         {ready ? <CheckIcon /> : <DownloadIcon />}

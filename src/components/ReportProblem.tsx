@@ -26,17 +26,13 @@ export function ReportProblemHost({ locale, game }: { locale: Locale; game: { id
   return open ? <ReportSheet locale={locale} game={game} onClose={() => setOpen(false)} /> : null;
 }
 
-/** "Something not working in this game? Report a problem": the quiet line after the page's guide (words from the page). */
-export function ReportProblemStrip({ strip, button }: { strip: string; button: string }) {
+/** The round flag button beside Download under a game's title: opens the report sheet (its words are its label). */
+export function ReportProblemButton({ label, className }: { label: string; className?: string }) {
   return (
-    <div className={c.reportStrip}>
-      <span>{strip}</span>
-      <button type="button" className={c.reportLink} onClick={() => window.dispatchEvent(new Event(REPORT_EVENT))}>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M5 21V4M5 4h11l-2 4 2 4H5" />
-        </svg>
-        {button}
-      </button>
-    </div>
+    <button type="button" className={`${c.reportIcon} ${className ?? ""}`} aria-label={label} title={label} onClick={() => window.dispatchEvent(new Event(REPORT_EVENT))}>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M5 21V4M5 4h11l-2 4 2 4H5" />
+      </svg>
+    </button>
   );
 }

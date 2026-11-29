@@ -3594,6 +3594,19 @@ site makes it look desperate"; he switches it on in Admin › Partners › Suppo
   all true: early access to new games, supporter-only looks, the next-game vote. Never show any of it in the Android app (store payment
   rules): every piece carries `data-app-hide`.
 
+## Game page layout A and its ad spots (29 Nov 2026)
+Shoaib approved layout A of the canvas "GameLake game page: new layout" (https://claude.ai/artifact/6FKqMJj9483GHpzN1HkCL8);
+GameView.tsx + `gamePage.module.css`, words `src/lib/gamePageStrings.ts` (12 locales). Build what the canvas shows, nothing more.
+Computers: the game with a cover column beside it (`.side`: talk games' chat dock, ad spot p1 300×250 holding six covers, nine
+covers), the title row (cover, breadcrumb, h1, players · online · daily · languages, then Download, the report flag
+(`ReportProblemButton`) and the sponsor's button at the end), a row of ten covers, ad spot p2 728×90 holding the daily banner,
+then quick answer (guide intro + "Edited by" from authors.json defaults), key facts, how to play, tips, questions, guides beside a
+300 px rail (ad spot p3 300×600 holding "More like this" covers, then the leaderboard). Under 1100 px the cover column moves under
+the title; phones put Download and the flag as round icons beside the name and the sponsor's button on its own row. Names on the
+covers beside the game and in the row show on hover on computers (as in the mockup) and always on touch screens.
+Ad spots: Admin › Ads › "Ads on game pages" (`AdSettings.games`) + slots p1–p3 with their unit IDs (`GAME_SLOTS`, `GameAd` in
+GuideAd.tsx); off, or without an ID, a spot shows its covers/banner. The privacy page says game pages may show ads around the game.
+
 ## Ads on guide pages and Google's consent banner (20 Nov 2026)
 Shoaib: ads ONLY on guide pages (en /guides/ and every translated guide path); never on the home page, game pages, inside games, in
 embeds or the app; no rewarded/full-screen (H5 Games) ads for now. Approved canvas "GameLake guide ads and consent banner"

@@ -1,6 +1,6 @@
 /**
- * Ads on guide pages (Shoaib, 20 Nov 2026): AdSense units only on /guides/ and the translated guide pages, never on the
- * home page, game pages, inside games or in embeds. Admin › Partners › Ads edits these settings (D1 `settings` key `ads`);
+ * Ads (Shoaib, 20 Nov 2026 for guides, 29 Nov 2026 for game pages): AdSense units on guide pages and, around the
+ * game, on game pages; never on the home page, inside games, in embeds or in the app. Admin › Partners › Ads edits these settings (D1 `settings` key `ads`);
  * the site reads the public part from /api/config. No imports: the API (functions/api) uses it too.
  *
  * Slots (the approved canvas "GameLake guide ads and consent banner"):
@@ -15,6 +15,17 @@
 
 export const GUIDE_SLOTS = ["g1", "g2", "g3", "rail"] as const;
 export type GuideSlot = (typeof GUIDE_SLOTS)[number];
+/**
+ * Game pages (layout A, Shoaib approved 29 Nov 2026), around the game and never inside it:
+ *   p1 300×250 at the top of the cover column beside the game (phones: between the cover rows)
+ *   p2 728×90 under the row of covers, 760 px and wider
+ *   p3 300×600 in the rail beside the guide, 1100 px and wider
+ * Each spot shows GameLake's own covers or the daily banner until it's switched on with a unit ID.
+ */
+export const GAME_SLOTS = ["p1", "p2", "p3"] as const;
+export type GameSlot = (typeof GAME_SLOTS)[number];
+export const AD_SLOTS = [...GUIDE_SLOTS, ...GAME_SLOTS] as const;
+export type AdSlot = (typeof AD_SLOTS)[number];
 
 export const AD_LOCALES = [
   "en",
@@ -35,13 +46,15 @@ export type AdSettings = {
   v: 2;
   /** Master switch for guide ads. */
   enabled: boolean;
+  /** Master switch for the ad spots on game pages. */
+  games: boolean;
   /** Google's test ads (data-adtest="on"): layout checks without real impressions or clicks. */
   test: boolean;
   /** Google's consent banner in place of GameLake's own (EU, UK, Switzerland). */
   cmp: boolean;
   client: string;
-  slots: Record<GuideSlot, { on: boolean; id: string }>;
-  /** Languages whose guides show no ads. */
+  slots: Record<AdSlot, { on: boolean; id: string }>;
+  /** Languages whose pages (guides and games) show no ads. */
   offLocales: string[];
   /** Guide pages that show no ads, as paths ("/guides/backgammon-strategy/"). */
   exclude: string[];
@@ -52,7 +65,8 @@ export type PublicAds = {
   ads: {
     client: string;
     test: boolean;
-    slots: Partial<Record<GuideSlot, string>>;
+    /** Only the slots of the page kinds switched on (guide slots while guide ads are on, game slots while game ads are on). */
+    slots: Partial<Record<AdSlot, string>>;
     offLocales: string[];
     exclude: string[];
   } | null;
@@ -64,6 +78,7 @@ export function defaultAds(): AdSettings {
   return {
     v: 2,
     enabled: false,
+    games: false,
     test: false,
     cmp: false,
     client: "ca-pub-9795946633198707",
@@ -72,6 +87,9 @@ export function defaultAds(): AdSettings {
       g2: { on: true, id: "1930868535" },
       g3: { on: true, id: "1519357885" },
       rail: { on: true, id: "3379681577" },
+      p1: { on: false, id: "" },
+      p2: { on: false, id: "" },
+      p3: { on: false, id: "" },
     },
     offLocales: [],
     exclude: [],
@@ -112,7 +130,7 @@ export function cleanAds(b: unknown): AdSettings | AdError {
     x.slots && typeof x.slots === "object" ? x.slots : {}
   ) as Record<string, { on?: unknown; id?: unknown } | undefined>;
   const slots = {} as AdSettings["slots"];
-  for (const k of GUIDE_SLOTS) {
+  for (const k of AD_SLOTS) {
     const v = inSlots[k] ?? {};
     const id = typeof v.id === "string" ? v.id.trim() : "";
     if (id && !/^\d{6,20}$/.test(id)) return "bad_slot";
@@ -133,6 +151,7 @@ export function cleanAds(b: unknown): AdSettings | AdError {
   return {
     v: 2,
     enabled: x.enabled === true,
+    games: x.games === true,
     test: x.test === true,
     cmp: x.cmp === true,
     client,
@@ -156,10 +175,13 @@ export function parseAds(raw: string | null | undefined): AdSettings {
 }
 
 export function publicAds(s: AdSettings): PublicAds {
-  const slots: Partial<Record<GuideSlot, string>> = {};
-  for (const k of GUIDE_SLOTS)
-    if (s.slots[k].on && s.slots[k].id) slots[k] = s.slots[k].id;
-  const live = s.enabled && !!s.client && Object.keys(slots).length > 0;
+  const slots: Partial<Record<AdSlot, string>> = {};
+  const add = (ks: readonly AdSlot[]) => {
+    for (const k of ks) if (s.slots[k].on && s.slots[k].id) slots[k] = s.slots[k].id;
+  };
+  if (s.enabled) add(GUIDE_SLOTS);
+  if (s.games) add(GAME_SLOTS);
+  const live = !!s.client && Object.keys(slots).length > 0;
   return {
     ads: live
       ? {
