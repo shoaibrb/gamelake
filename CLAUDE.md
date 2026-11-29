@@ -2003,7 +2003,10 @@ Rubik). Covers drawn from `/home/claude/fbtools/cover/` (bingo.html, quiz.html, 
   in order, ≥ 500 ms apart, -1 only after the kick's clock; the view's `res` tells the page goal or saved; score `fqScore`; 180 s).
 - Tests: `/home/claude/tests/fb/play.py ph|pc` (Bingo daily with a drag, then a match, to the end cards; `window.__fb.fit()`),
   `quiz.py ph|pc` (daily 10 kicks, then a match; `window.__fq.right()`), `/home/claude/fbtools/plugsim.ts` (both plugins).
-  Guides: page guides in 12, en how-to-play-football-bingo and how-to-play-football-quiz.
+  Guides: page guides in 12, en how-to-play-football-bingo and how-to-play-football-quiz; en football-quiz-questions (UK 5.4K KD 9;
+  Shoaib, 29 Nov 2026: a quiz guide is fine where the traffic is real).
+Phones (29 Nov 2026, Shoaib: landscape broke their layouts): Football Grid, Guess the Footballer, Football Bingo and Football Quiz are in
+`UPRIGHT` and square their corners on the page (`[data-bleed]` rule at the end of each module.css), edge to edge.
 
 ## Penalty Shootout (23 Nov 2026)
 `src/games/penalty/` (id `penalty`, /games/penalty-kick/; slugs on each market's term, Ahrefs in games.ts and the project doc

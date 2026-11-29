@@ -1215,3 +1215,10 @@
 .end [data-skin-foot] a {
   color: #3d4a3a;
 }
+
+/* Phones, on the game's page: the game runs to the screen's edges (data-bleed), so its screen is square there. */
+@media (max-width: 640px) {
+  :global([data-bleed]) .fg {
+    border-radius: 0;
+  }
+}

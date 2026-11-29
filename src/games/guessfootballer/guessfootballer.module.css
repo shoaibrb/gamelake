@@ -1034,3 +1034,10 @@
 .olLook [data-ol="input"]:focus { border-color: #1b2433; }
 .olLook [data-ol="hops"] { color: #1b2433; border-color: rgba(27, 36, 51, 0.3); }
 .olLook [data-ol="hops"] small { color: #4a4f5a; }
+
+/* Phones, on the game's page: the game runs to the screen's edges (data-bleed), so its screen is square there. */
+@media (max-width: 640px) {
+  :global([data-bleed]) .gf {
+    border-radius: 0;
+  }
+}

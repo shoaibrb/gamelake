@@ -23,6 +23,7 @@ const UPRIGHT = new Set([
   "chinesecheckers", "yutnori", "janggi", "shogi", "go", "connect4", "reversi", "isolation", "brickbreaker", "pinball", "airhockey", "pingpong", "tabletennis", "whackamole", "spacerocks", "rivercrossing", "snake", "yatzy", "morris", "dotsandboxes",
   "farkle", "shutthebox", "bingo",
   "minesweeper", "xmasquiz", "mapquiz", "typing",
+  "footballgrid", "guessfootballer", "footballbingo", "footballquiz",
 ]);
 
 /**
