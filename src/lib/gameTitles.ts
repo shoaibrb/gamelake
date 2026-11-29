@@ -3518,6 +3518,25 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "PK戦を無料で。スワイプでカーブをかけて隅へ、キーパーでは跳んでセーブ。Hopsと3段階で対戦、友だちとリアルタイムのオンライン対戦も。",
     },
   },
+  footballgrid: {
+    // Each market's term for this kind of game (Ahrefs in games.ts): football tic tac toe, soccer grid, morpion foot, jogo da velha.
+    en: {
+      title: "Football Tic Tac Toe: Daily Football Grid Game",
+      description: "Football tic tac toe, free in your browser: name a player who fits his row and column in today's football grid, then play a 1v1 soccer grid match. Three in a row wins.",
+    },
+    de: {
+      title: "Fußball Tic Tac Toe: Tägliches Fußball-Raster",
+      description: "Fußball Tic Tac Toe kostenlos im Browser: Nenne zu jedem Feld einen Spieler, der zu Zeile und Spalte passt. Jeden Tag ein neues Raster und 1-gegen-1-Matches.",
+    },
+    pt: {
+      title: "Jogo da Velha do Futebol: Tabuleiro Diário Grátis",
+      description: "Jogo da velha do futebol grátis no navegador: diga um jogador que sirva na linha e na coluna. Um tabuleiro novo todo dia e partidas 1 contra 1.",
+    },
+    fr: {
+      title: "Morpion Foot : la grille foot du jour",
+      description: "Morpion foot gratuit dans ton navigateur : trouve un joueur qui colle à sa ligne et à sa colonne. Une nouvelle grille chaque jour et des matchs en 1 contre 1.",
+    },
+  },
   streetfootball: {
     // Titles lead with each market's head football term, English with 1 on 1 soccer (a stadium football game follows: this page
     // gathers that audience first; Ahrefs numbers next to the game in games.ts).

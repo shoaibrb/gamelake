@@ -1756,6 +1756,34 @@ export const games: Game[] = [
     },
   },
   {
+    id: "footballgrid",
+    art: "footballgrid",
+    category: "arcade",
+    daily: true,
+    // SEO (Ahrefs, Wojciech workspace, 29 Nov 2026; project doc gamelake-football-opportunities): the game is searched as
+    // football tic tac toe: UK 7.4K KD 19, DE fußball tic tac toe 5.2K KD 25, BR jogo da velha futebol 2.1K KD 0, FR morpion
+    // foot 1.6K KD 0 (+ tic tac toe foot 1.0K), US soccer tic tac toe 800 KD 22 + soccer grid 2.0K KD 19, UK football grid 1.4K
+    // KD 26 ("Tiki-Taka-Toe" is another site's name: never ours). ES tres en raya futbol 800 and IT tris calcio 700 are under
+    // the 900 rule: their pages work but aren't indexed. Player data: Wikidata (CC0) and Wikipedia's winner lists (facts only).
+    indexIn: ["en", "de", "pt", "fr"],
+    name: { en: "Football Grid", es: "Football Grid", pt: "Football Grid", tr: "Football Grid", fr: "Football Grid", de: "Football Grid", it: "Football Grid", pl: "Football Grid", nl: "Football Grid", sv: "Football Grid", ja: "フットボールグリッド", ko: "풋볼 그리드" },
+    slug: { en: "football-tic-tac-toe", es: "tres-en-raya-futbol", pt: "jogo-da-velha-futebol", tr: "football-grid", fr: "morpion-foot", de: "fussball-tic-tac-toe", it: "tris-calcio", pl: "football-grid", nl: "football-grid", sv: "football-grid", ja: "football-grid", ko: "football-grid" },
+    blurb: {
+      en: "Name a footballer for every square: he must fit his row and his column. A new grid every day, or play a 1v1 match where three in a row wins.",
+      es: "Nombra un futbolista para cada casilla: debe encajar en su fila y su columna. Una cuadrícula nueva cada día, o un partido 1 contra 1 a tres en raya.",
+      pt: "Diga um jogador para cada casa: ele tem de servir na linha e na coluna. Um tabuleiro novo todo dia, ou uma partida 1 contra 1 de jogo da velha.",
+      tr: "Her kareye bir futbolcu yaz: hem satırına hem sütununa uymalı. Her gün yeni bir tablo ya da üçü yan yana yapanın kazandığı 1'e 1 maç.",
+      fr: "Trouve un footballeur pour chaque case : il doit coller à sa ligne et à sa colonne. Une grille par jour, ou un match en 1 contre 1 façon morpion.",
+      de: "Nenne für jedes Feld einen Fußballer, der zu Zeile und Spalte passt. Jeden Tag ein neues Raster oder ein 1-gegen-1-Match: drei in einer Reihe gewinnen.",
+      it: "Trova un calciatore per ogni casella: deve andare bene per la riga e la colonna. Una griglia nuova ogni giorno, o una sfida 1 contro 1 a tris.",
+      pl: "Podaj piłkarza do każdego pola: musi pasować do wiersza i kolumny. Codziennie nowa plansza albo mecz 1 na 1, w którym wygrywają trzy w rzędzie.",
+      nl: "Noem een voetballer voor elk vakje: hij moet bij zijn rij en kolom passen. Elke dag een nieuw rooster, of een 1-tegen-1 waarin drie op een rij wint.",
+      sv: "Nämn en fotbollsspelare för varje ruta: han måste passa raden och kolumnen. Ett nytt rutnät varje dag, eller en 1 mot 1-match där tre i rad vinner.",
+      ja: "すべてのマスに、行と列の両方に合うサッカー選手を入れよう。毎日新しいグリッド、または3つ並べたら勝ちの1対1対戦。",
+      ko: "모든 칸에 행과 열에 모두 맞는 축구 선수를 넣어요. 매일 새 그리드, 또는 세 칸을 이으면 이기는 1대1 대결.",
+    },
+  },
+  {
     id: "brickbreaker",
     art: "brickbreaker",
     category: "arcade",

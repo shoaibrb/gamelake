@@ -82,6 +82,7 @@ export const GAME_ROWS: readonly string[] = [
   "pool\t3\tPool\tBillar\tSinuca\tBilardo\tBillard\tBillard\tBilard\tBiliardo\t\tBiljard\tビリヤード\t당구",
   "penalty\t3\tPenalty Shootout\tTanda de penaltis\tDisputa de Pênaltis\tPenaltı Atışları\tTirs au but\tElfmeterschießen\tRzuty karne\tCalci di rigore\tPenaltyserie\tStraffläggning\tPK戦\t승부차기",
   "streetfootball\t3\tStreet Football\tFútbol callejero\tFutebol de rua\tSokak Futbolu\tFoot de rue\tStraßenfußball\tPiłka uliczna\tCalcio di strada\tStraatvoetbal\tGatufotboll\tストリートサッカー\t스트리트 축구",
+  "footballgrid\t3\tFootball Grid\t\t\t\t\t\t\t\t\t\tフットボールグリッド\t풋볼 그리드",
   "brickbreaker\t3\tBrick Breaker\t\tQuebra-Blocos\tBlok Kırma\tCasse-briques\t\tŁamacz cegieł\tRompi mattoni\t\t\tブロック崩し\t벽돌깨기",
   "pinball\t3\tPinball\t\t\t\tFlipper\tFlipper\tFlipper\tFlipper\tFlipperkast\tFlipper\tピンボール\t핀볼",
   "whackamole\t3\tWhack-a-Mole\tGolpea al topo\tAcerte a Toupeira\tKöstebek Vurma\tTape-taupe\tHau den Maulwurf\tUderz kreta\tAcchiappa la talpa\tMollen meppen\t\tもぐらたたき\t두더지 게임",

@@ -1,0 +1,7 @@
+players.json, names.ja.json, names.ko.json: built 29 Nov 2026 by the Football Grid data script (saved with the project's tools) from
+- Wikidata (CC0): association football players (P106 Q937857) who were members (P54, every rank) of 48 clubs, with their
+  English, Japanese and Korean labels, birth years (P569), country for sport (P1532) or single citizenship (P27);
+- English Wikipedia's categories "FIFA World Cup–winning players", "UEFA Champions League–winning players" and
+  "European Cup winning players" (membership only: facts, no text).
+Players are sorted by how many Wikipedia languages cover them (most known first). Re-run the fetch on Shoaib's PC
+(Documents\GameLake\fgrid) and the build script to refresh. Names the site's content rules don't allow are left out.

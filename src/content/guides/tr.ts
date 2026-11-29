@@ -212,6 +212,28 @@ const tr: GuideSet = {
         ["Arkadaşla yarış nasıl oluyor?", "Kapışma'yı seç, bağlantıyı gönder ya da hızlı eşleşmeyi kullan. İkiniz aynı anda aynı bulmacayı alırsınız, ilk hatasız dolduran kazanır."],
       ],
     },
+    footballgrid: {
+      intro:
+        "Football Grid'i ücretsiz oyna: her karenin bir soru olduğu futbol XOX'u. Her satır ve sütun bir ülke, bir kulüp ya da Dünya Kupası kazanmak gibi bir başarı; ikisine de uyan bir futbolcu yazıyorsun. Her gün herkes için yeni bir tablo çıkar, cevapların ne kadar nadirse puanın o kadar iyi olur, MAÇ YAP ise seni üçü yan yana yapanın kazandığı 1'e 1 bir maçta bir rakiple eşleştirir.",
+      howTo: [
+        "Boş bir kareye dokun. Sütunun üstündeki ve satırın başındaki rozetler oyuncunun neye uyması gerektiğini söyler: forma renklerinde bir kulüp, bir ülke bayrağı ya da bir kupa.",
+        "Bir isim yaz ve listeden seç. Kulüpte oynamışsa (kariyerinin herhangi bir anında), ülkeyi temsil ediyorsa ya da kupayı kazandıysa sayılır.",
+        "Günlük tablo dokuz kare için on iki hak verir: yanlış isim bir hak götürür, her oyuncu yalnızca bir kez kullanılır.",
+        "MAÇ YAP bir rakip bulur. Sırayla oynarsınız: boş bir kareye dokun ve onu almak için bir oyuncu yaz. Yanlış isim ya da 20 saniye sessizlik sırayı geçirir; üçü yan yana yapan (ya da en çok kareyi alan) kazanır.",
+      ],
+      tips: [
+        "En iyi bildiğin kareden başla. Doldurduğun her kare tabloyu açar, zor kareler için hak saklarsın.",
+        "Çok kulüp değiştirmiş oyuncuları düşün: bol transferli bir golcü aynı anda iki kulübe uyabilir.",
+        "Nadirlik, aynı ismi seçen oyuncuların oranıdır. Ünlü bir isim güvenlidir; unutulmuş biri daha iyi puan getirir.",
+        "Maçta ortadaki kare dört çizgide yer alır: erkenden al ve kendi karene koşmadan önce rakibin ihtiyaç duyduğu kareyi kapat.",
+      ],
+      faq: [
+        ["Futbol XOX nasıl oynanır?", "Her kare bir satırla bir sütunun kesiştiği yerdedir. İkisine de uyan bir futbolcu yaz, örneğin Real Madrid'de oynamış bir Brezilyalı. Günlük tabloda dokuz kareyi doldurursun; maçta iki oyuncu sırayla kare alır, üçü yan yana kazanır."],
+        ["Oyuncu listesi nereden geliyor?", "Wikidata'dan ve Wikipedia'daki Dünya Kupası ve Şampiyonlar Ligi şampiyonları listelerinden: 48 büyük kulüpte oynamış 23.000'den fazla futbolcu."],
+        ["Yüzde ne anlama geliyor?", "Bugün o kare için o futbolcuyu seçen oyuncuların oranını gösterir. %5 ve altı nadirdir; nadirlik puanın tüm kareleri toplar (kaçan kare 100): düşük olan iyidir."],
+        ["Ücretsiz mi, rakibim kim?", "Telefonda ve bilgisayarda ücretsiz, indirme yok. MAÇ YAP saniyeler içinde rakip bulur, Arkadaşınla oyna ise gönderebileceğin bir kod verir."],
+      ],
+    },
     colorlines: {
       intro:
         "Renkli Toplar'ı ücretsiz oyna: 9 × 9 tahtada cam topları kaydır, aynı renkten beş veya daha fazlasını satır, sütun ya da çaprazda yan yana getirip sil ve puan topla. Hiçbir şey silmeyen her hamlede üç yeni top gelir ve tahta yavaş yavaş dolar. Kolay, Normal ya da Zor seç, herkes için aynı olan günlük tahtayı oyna veya bir arkadaşınla aynı toplarla 75 hamlede kapış.",

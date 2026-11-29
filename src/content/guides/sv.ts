@@ -210,6 +210,28 @@ const sv: GuideSet = {
         ["Hur fungerar utmaningen?", "Välj Utmaning, skicka länken eller använd snabbmatch. Ni får samma korsord samtidigt, och den som fyller det först utan fel vinner."],
       ],
     },
+    footballgrid: {
+      intro:
+        "Spela Football Grid gratis: luffarschack med fotboll där varje ruta är en fråga. Varje rad och varje kolumn är ett land, en klubb eller en bedrift som att vinna VM, och du nämner en fotbollsspelare som passar båda. Varje dag kommer ett nytt rutnät för alla, ju ovanligare svar desto bättre poäng, och SPELA EN MATCH ställer dig mot en motståndare i en 1 mot 1 där tre i rad vinner.",
+      howTo: [
+        "Tryck på en tom ruta. Märkena överst i kolumnen och först i raden säger vad spelaren behöver: en klubb i sina tröjfärger, ett lands flagga eller en pokal.",
+        "Skriv ett namn och välj honom i listan. Han räknas om han spelade för klubben (någon gång i karriären), representerar landet eller vann titeln.",
+        "Dagens rutnät ger tolv försök för nio rutor: ett fel namn kostar ett försök och varje spelare får bara användas en gång.",
+        "SPELA EN MATCH hittar en motståndare. Ni turas om: tryck på en ledig ruta och nämn en spelare för att ta den. Fel namn eller 20 sekunders tystnad lämnar över draget, och tre i rad (eller flest rutor) vinner.",
+      ],
+      tips: [
+        "Börja med rutan du kan bäst. Varje fylld ruta öppnar rutnätet och sparar försök till de svåra.",
+        "Tänk på spelare som bytt klubb ofta: en resande anfallare passar ofta två klubbar samtidigt.",
+        "Sällsynthet är andelen spelare som valde samma namn. En stjärna är säker, en bortglömd ger bättre poäng.",
+        "I en match ligger mittrutan i fyra rader: ta den tidigt och blockera rutan din motståndare behöver innan du jagar din egen.",
+      ],
+      faq: [
+        ["Hur spelar man fotbollsluffarschack?", "Varje ruta ligger där en rad och en kolumn möts. Nämn en fotbollsspelare som passar båda, till exempel en brasilianare som spelat i Real Madrid. I dagens rutnät fyller du alla nio; i en match tar två spelare rutor i tur och ordning och tre i rad vinner."],
+        ["Var kommer spelarlistan ifrån?", "Från Wikidata och Wikipedias listor över VM- och Champions League-vinnare: över 23 000 fotbollsspelare som spelat i de 48 största klubbarna."],
+        ["Vad betyder procenten?", "Den visar hur många av dagens spelare som valde den spelaren för rutan. 5 % eller mindre är sällsynt, och din sällsynthet lägger ihop alla rutor (100 för en missad): lägre är bättre."],
+        ["Är det gratis, och vem är min motståndare?", "Det är gratis på mobil och dator, utan nedladdning. SPELA EN MATCH hittar en motståndare på några sekunder, och Spela med en vän ger dig en kod att skicka."],
+      ],
+    },
     colorlines: {
       intro:
         "Spela Färgkulor gratis online: flytta glaskulor på ett bräde med 9 × 9 rutor och lägg fem eller fler av samma färg i en rad, kolumn eller diagonal så försvinner de och ger poäng. Varje drag som inte tar bort något släpper in tre nya kulor, så brädet fylls sakta. Välj Lätt, Normal eller Svår, spela dagens bräde som är samma för alla eller utmana en vän på 75 drag med samma kulor.",

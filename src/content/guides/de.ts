@@ -212,6 +212,28 @@ const de: GuideSet = {
         ["Wie funktioniert das Duell?", "Wähle Duell, schick den Link oder nutze die Schnellsuche. Ihr bekommt im selben Moment dasselbe Rätsel, und wer es zuerst fehlerfrei füllt, gewinnt."],
       ],
     },
+    footballgrid: {
+      intro:
+        "Spiele Football Grid kostenlos: Fußball Tic Tac Toe, bei dem jedes Feld eine Frage ist. Jede Zeile und jede Spalte ist ein Land, ein Verein oder ein Erfolg wie der WM-Titel, und du nennst einen Fußballer, der zu beidem passt. Jeden Tag gibt es ein neues Raster für alle, je seltener deine Antworten, desto besser dein Ergebnis, und MATCH SPIELEN stellt dich in einem 1 gegen 1 gegen einen Gegner, bei dem drei Felder in einer Reihe gewinnen.",
+      howTo: [
+        "Tippe auf ein leeres Feld. Die Abzeichen über der Spalte und am Anfang der Zeile sagen, was der Spieler braucht: einen Verein in seinen Trikotfarben, eine Landesflagge oder einen Pokal.",
+        "Gib einen Namen ein und wähle ihn aus der Liste. Er zählt, wenn er für den Verein spielte (irgendwann in seiner Karriere), das Land vertritt oder den Titel gewann.",
+        "Das Tagesraster gibt dir zwölf Versuche für neun Felder: Ein falscher Name kostet einen Versuch, und jeder Spieler darf nur einmal vorkommen.",
+        "MATCH SPIELEN sucht einen Gegner. Ihr seid abwechselnd dran: Tippe auf ein freies Feld und nenne einen Spieler, um es zu holen. Ein falscher Name oder 20 Sekunden Stille geben den Zug ab, und drei in einer Reihe (oder die meisten Felder) gewinnen.",
+      ],
+      tips: [
+        "Fang mit dem Feld an, das du am besten kennst. Jedes gefüllte Feld öffnet das Raster und spart Versuche für die schweren.",
+        "Denk an Spieler, die oft gewechselt haben: Ein viel gereister Stürmer passt oft zu zwei Vereinen zugleich.",
+        "Die Seltenheit ist der Anteil der Spieler, die denselben Namen wählten. Ein Star ist sicher, ein vergessener bringt mehr.",
+        "Im Match liegt das mittlere Feld in vier Reihen: Nimm es früh und blocke das Feld, das dein Gegner braucht, bevor du dein eigenes jagst.",
+      ],
+      faq: [
+        ["Wie spielt man Fußball Tic Tac Toe?", "Jedes Feld liegt dort, wo sich eine Zeile und eine Spalte kreuzen. Nenne einen Fußballer, der zu beidem passt, etwa einen Brasilianer, der bei Real Madrid spielte. Im Tagesraster füllst du alle neun Felder; im Match holen zwei Spieler abwechselnd Felder, drei in einer Reihe gewinnen."],
+        ["Woher kommt die Spielerliste?", "Aus Wikidata und den Listen der Welt- und Champions-League-Sieger der Wikipedia: über 23.000 Fußballer, die für die 48 größten Vereine spielten."],
+        ["Was bedeutet die Prozentzahl?", "Sie zeigt, wie viele Spieler heute diesen Fußballer für das Feld gewählt haben. 5 % oder weniger gelten als selten, und deine Seltenheit zählt alle Felder zusammen (100 für ein verpasstes): niedriger ist besser."],
+        ["Ist es kostenlos, und wer ist mein Gegner?", "Es ist kostenlos auf Handy und Computer, ohne Download. MATCH SPIELEN findet in Sekunden einen Gegner, und Mit Freund spielen gibt dir einen Code zum Verschicken."],
+      ],
+    },
     colorlines: {
       intro:
         "Spiel Farbkugeln kostenlos: Schieb Glaskugeln über ein Brett mit 9 × 9 Feldern und bring fünf oder mehr einer Farbe in eine Reihe, Spalte oder Diagonale, damit sie verschwinden und Punkte bringen. Jeder Zug, der nichts abräumt, bringt drei neue Kugeln, und das Brett füllt sich langsam. Wähl Leicht, Normal oder Schwer, spiel das Tagesbrett, das für alle gleich ist, oder fordere Freunde zu 75 Zügen mit denselben Kugeln heraus.",

@@ -214,6 +214,28 @@ const en: GuideSet = {
         ["How does the race against a friend work?", "Pick Challenge, send the link or use Quick match. You both get the same grid at the same moment, and the first to fill every square correctly wins."],
       ],
     },
+    footballgrid: {
+      intro:
+        "Play Football Grid free online: a football tic tac toe where every square is a question. Each row and each column is a country, a club or a feat such as winning the World Cup, and you name a footballer who fits both. A new grid comes out every day for everyone, the rarer your answers the better your score, and PLAY A MATCH puts you against an opponent in a 1v1 where three squares in a row wins.",
+      howTo: [
+        "Tap an empty square. The badges at the top of its column and the start of its row tell you what the player needs: a club in its kit colours, a country flag, or a trophy for a feat.",
+        "Type a name and pick him from the list. A player counts when he played for the club (at any time in his career), represents the country, or won the trophy.",
+        "The daily grid gives you twelve guesses for nine squares: a wrong name uses a guess, and each player can only be used once.",
+        "PLAY A MATCH finds an opponent. You take turns: tap a free square and name a player to claim it. A wrong name or 20 seconds of silence passes the turn, and three squares in a row (or the most squares) wins.",
+      ],
+      tips: [
+        "Start with the square you know best. Every square you fill opens the grid up, and you keep spare guesses for the hard ones.",
+        "Think of players who moved around: one well-travelled striker can fit two clubs or a club and a country at once.",
+        "Rarity is the share of players who picked the same name. A famous answer is safe; a forgotten one scores better.",
+        "In a match, the middle square sits in four lines: take it early, and block a square your opponent needs before chasing your own.",
+      ],
+      faq: [
+        ["How do you play football tic tac toe?", "Each square sits where a row meets a column. Name a footballer who fits both: for example a Brazilian who played for Real Madrid. In the daily grid you fill all nine squares; in a match two players take turns claiming squares, and three in a row wins."],
+        ["Where does the player list come from?", "From Wikidata and Wikipedia's lists of World Cup and Champions League winners: over 23,000 footballers who played for the 48 biggest clubs. If a name is missing, the list only has players of those clubs."],
+        ["What does the percentage mean?", "It shows how many of today's players picked that footballer for that square. 5% or less is marked rare, and your rarity score adds up every square (100 for a missed one): lower is better."],
+        ["Is it free, and who is my opponent?", "It is free on phone and computer with no download. PLAY A MATCH finds you an opponent in seconds, and Play a friend gives you a code to send to someone you know."],
+      ],
+    },
     colorlines: {
       intro:
         "Play Color Lines free online: move glass balls around a 9 × 9 board and line up five or more of one colour in a row, a column or a diagonal to clear them and score. Every move that clears nothing lets three new balls in, so the board slowly fills up. Plan your lines, keep the middle open, and see how long you can last. Pick Easy, Normal or Hard, play the daily board that is the same for everyone, or challenge a friend to 75 moves with exactly the same balls.",

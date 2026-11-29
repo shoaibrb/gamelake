@@ -211,6 +211,28 @@ const pl: GuideSet = {
         ["Jak działa wyzwanie?", "Wybierz Wyzwanie, wyślij link albo użyj szybkiej gry. Dostajecie tę samą krzyżówkę w tej samej chwili, a wygrywa, kto pierwszy wypełni ją bez błędów."],
       ],
     },
+    footballgrid: {
+      intro:
+        "Zagraj za darmo w Football Grid: piłkarskie kółko i krzyżyk, w którym każde pole to pytanie. Każdy wiersz i każda kolumna to kraj, klub albo osiągnięcie, na przykład mistrzostwo świata, a ty podajesz piłkarza, który pasuje do obu. Codziennie wychodzi nowa plansza dla wszystkich, im rzadsze odpowiedzi, tym lepszy wynik, a ZAGRAJ MECZ stawia cię przeciw rywalowi w meczu 1 na 1, w którym wygrywają trzy pola w rzędzie.",
+      howTo: [
+        "Dotknij pustego pola. Odznaki nad kolumną i na początku wiersza mówią, czego potrzeba: klubu w barwach koszulki, flagi kraju albo trofeum.",
+        "Wpisz nazwisko i wybierz je z listy. Liczy się, jeśli grał w klubie (kiedykolwiek w karierze), reprezentuje kraj albo zdobył trofeum.",
+        "Plansza dnia daje dwanaście prób na dziewięć pól: złe nazwisko zabiera próbę, a każdego piłkarza można użyć raz.",
+        "ZAGRAJ MECZ znajduje przeciwnika. Gracie na zmianę: dotknij wolnego pola i podaj piłkarza, żeby je zająć. Złe nazwisko albo 20 sekund ciszy oddaje ruch, a wygrywają trzy w rzędzie (albo więcej pól).",
+      ],
+      tips: [
+        "Zacznij od pola, które znasz najlepiej. Każde wypełnione pole otwiera planszę i zostawia próby na trudne.",
+        "Pomyśl o piłkarzach, którzy często zmieniali kluby: wędrowny napastnik może pasować do dwóch klubów naraz.",
+        "Rzadkość to odsetek graczy, którzy wybrali to samo nazwisko. Gwiazda jest pewna, zapomniany zawodnik daje więcej.",
+        "W meczu środkowe pole leży w czterech liniach: zajmij je wcześnie i zablokuj pole potrzebne rywalowi, zanim zaczniesz własną linię.",
+      ],
+      faq: [
+        ["Jak grać w piłkarskie kółko i krzyżyk?", "Każde pole leży na skrzyżowaniu wiersza i kolumny. Podaj piłkarza pasującego do obu, na przykład Brazylijczyka z Realu Madryt. Na planszy dnia wypełniasz dziewięć pól; w meczu dwóch graczy zajmuje pola na zmianę i wygrywają trzy w rzędzie."],
+        ["Skąd jest lista piłkarzy?", "Z Wikidanych i list zwycięzców mistrzostw świata i Ligi Mistrzów z Wikipedii: ponad 23 000 piłkarzy, którzy grali w 48 największych klubach."],
+        ["Co znaczy procent?", "Pokazuje, ilu dzisiejszych graczy wybrało tego piłkarza do tego pola. 5% lub mniej to rzadki wybór, a twoja rzadkość sumuje wszystkie pola (100 za pudło): im mniej, tym lepiej."],
+        ["Czy to darmowe i kto jest moim rywalem?", "Gra jest darmowa na telefonie i komputerze, bez pobierania. ZAGRAJ MECZ znajduje rywala w kilka sekund, a Zagraj ze znajomym daje kod do wysłania."],
+      ],
+    },
     colorlines: {
       intro:
         "Zagraj w kulki za darmo online: przesuwaj szklane kulki po planszy 9 × 9 i ustawiaj pięć lub więcej kulek jednego koloru w rzędzie, kolumnie albo po skosie, żeby je zbić i zdobyć punkty. Każdy ruch, który niczego nie zbija, wpuszcza trzy nowe kulki, więc plansza powoli się zapełnia. Wybierz poziom Łatwy, Normalny lub Trudny, zagraj planszę dnia albo wyzwij znajomego na 75 ruchów z tymi samymi kulkami.",

@@ -165,6 +165,8 @@ export const TABLE_GAMES = {
   stop: { kind: "live", seats: { min: 2, max: 8 }, byLocale: true, options: { length: { values: ["3", "5"], default: "3", tag: true } } },
   // Color by Number: 2–4 paint one picture together (co-op, nobody wins); Hops paints a patch now and then in an empty seat
   colorbynumber: { kind: "live", seats: { min: 2, max: 4 }, options: { diff: { values: ["easy", "medium", "hard"], default: "medium", tag: true } } },
+  // Football Grid: a 1v1 match of names; the table judges every name against the player list
+  footballgrid: { kind: "turn", seats: { min: 2, max: 2 }, turnS: 25 },
   colorlines: { kind: "race", seats: { min: 2, max: 2 }, race: "score", duration: 900 },
   // Shogi: 1v1, a minute a move (resigning is an act)
   shogi: { kind: "turn", seats: { min: 2, max: 2 }, turnS: 60 },

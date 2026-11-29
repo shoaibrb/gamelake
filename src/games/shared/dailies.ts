@@ -85,6 +85,7 @@ export const DAILY_BITS = [
   "dirtflip",
   "arrowwords",
   "lingle",
+  "footballgrid",
 ] as const;
 
 /**

@@ -210,6 +210,28 @@ const it: GuideSet = {
         ["Come funziona la sfida?", "Scegli Sfida, manda il link o usa la partita veloce. Ricevete lo stesso schema nello stesso momento e vince chi lo riempie per primo senza errori."],
       ],
     },
+    footballgrid: {
+      intro:
+        "Gioca gratis a Football Grid: un tris del calcio in cui ogni casella è una domanda. Ogni riga e ogni colonna è un paese, un club o un'impresa come vincere il Mondiale, e devi trovare un calciatore che vada bene per entrambe. Ogni giorno esce una griglia nuova per tutti, più le risposte sono rare più il punteggio è alto, e GIOCA UNA PARTITA ti mette contro un avversario in un 1 contro 1 dove vince chi fa tris.",
+      howTo: [
+        "Tocca una casella vuota. Gli stemmi in cima alla colonna e all'inizio della riga dicono cosa serve: un club nei colori della maglia, la bandiera di un paese o un trofeo.",
+        "Scrivi un nome e sceglilo dalla lista. Vale se ha giocato nel club (in qualsiasi momento della carriera), rappresenta il paese o ha vinto il trofeo.",
+        "La griglia del giorno dà dodici tentativi per nove caselle: un nome sbagliato costa un tentativo e ogni giocatore si usa una volta sola.",
+        "GIOCA UNA PARTITA trova un avversario. Giocate a turno: tocca una casella libera e nomina un giocatore per prenderla. Un nome sbagliato o 20 secondi di silenzio passano il turno, e vince chi fa tris (o ha più caselle).",
+      ],
+      tips: [
+        "Parti dalla casella che conosci meglio. Ogni casella riempita apre la griglia e ti lascia tentativi per quelle difficili.",
+        "Pensa ai giocatori che hanno cambiato tante squadre: un attaccante giramondo può andare bene per due club insieme.",
+        "La rarità è la quota di giocatori che ha scelto lo stesso nome. Un campione famoso è sicuro; uno dimenticato vale di più.",
+        "In partita la casella centrale sta su quattro linee: prendila presto e blocca quella che serve all'avversario prima di cercare la tua.",
+      ],
+      faq: [
+        ["Come si gioca al tris del calcio?", "Ogni casella sta dove si incrociano una riga e una colonna. Nomina un calciatore che vada bene per entrambe, per esempio un brasiliano che ha giocato nel Real Madrid. Nella griglia del giorno riempi le nove caselle; in partita due giocatori si alternano e vince il tris."],
+        ["Da dove arriva la lista dei giocatori?", "Da Wikidata e dalle liste dei campioni del Mondiale e della Champions di Wikipedia: oltre 23.000 calciatori passati dai 48 club più grandi."],
+        ["Cosa vuol dire la percentuale?", "Mostra quanti giocatori di oggi hanno scelto quel calciatore per quella casella. Il 5% o meno è raro, e la tua rarità somma tutte le caselle (100 per una mancata): più è bassa, meglio è."],
+        ["È gratis, e chi è il mio avversario?", "È gratis su telefono e computer, senza download. GIOCA UNA PARTITA ti trova un avversario in pochi secondi e Gioca con un amico ti dà un codice da mandare."],
+      ],
+    },
     colorlines: {
       intro:
         "Gioca gratis a Linee di colori: sposta palline di vetro su un tabellone 9 × 9 e metti in fila cinque o più palline dello stesso colore in riga, colonna o diagonale per toglierle e fare punti. Ogni mossa che non toglie niente fa entrare tre palline nuove, e il tabellone si riempie piano piano. Scegli Facile, Normale o Difficile, gioca il tabellone del giorno o sfida un amico in 75 mosse con le stesse palline.",

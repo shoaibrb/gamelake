@@ -211,6 +211,28 @@ const nl: GuideSet = {
         ["Hoe werkt het duel?", "Kies Duel, stuur de link of gebruik Snel spelen. Jullie krijgen tegelijk dezelfde puzzel, en wie hem als eerste foutloos invult, wint."],
       ],
     },
+    footballgrid: {
+      intro:
+        "Speel gratis Football Grid: voetbal boter-kaas-en-eieren waarin elk vakje een vraag is. Elke rij en elke kolom is een land, een club of een prestatie zoals het WK winnen, en jij noemt een voetballer die bij allebei past. Elke dag verschijnt er een nieuw rooster voor iedereen, hoe zeldzamer je antwoorden hoe beter je score, en SPEEL EEN WEDSTRIJD zet je tegenover een tegenstander in een 1 tegen 1 waarin drie op een rij wint.",
+      howTo: [
+        "Tik op een leeg vakje. De badges boven de kolom en aan het begin van de rij vertellen wat de speler nodig heeft: een club in zijn shirtkleuren, de vlag van een land of een trofee.",
+        "Typ een naam en kies hem uit de lijst. Hij telt als hij voor de club speelde (ergens in zijn loopbaan), het land vertegenwoordigt of de prijs won.",
+        "Het dagrooster geeft twaalf pogingen voor negen vakjes: een foute naam kost een poging en elke speler mag maar één keer.",
+        "SPEEL EEN WEDSTRIJD zoekt een tegenstander. Om de beurt tik je op een vrij vakje en noem je een speler om het te pakken. Een foute naam of 20 seconden stilte geeft de beurt weg, en drie op een rij (of de meeste vakjes) wint.",
+      ],
+      tips: [
+        "Begin met het vakje dat je het best kent. Elk gevuld vakje opent het rooster en spaart pogingen voor de moeilijke.",
+        "Denk aan spelers die vaak van club wisselden: een rondreizende spits past vaak bij twee clubs tegelijk.",
+        "Zeldzaamheid is het deel van de spelers dat dezelfde naam koos. Een ster is veilig, een vergeten naam scoort beter.",
+        "In een wedstrijd ligt het middelste vakje in vier lijnen: pak het vroeg en blokkeer het vakje dat je tegenstander nodig heeft.",
+      ],
+      faq: [
+        ["Hoe speel je voetbal boter-kaas-en-eieren?", "Elk vakje ligt waar een rij en een kolom elkaar kruisen. Noem een voetballer die bij allebei past, bijvoorbeeld een Braziliaan die bij Real Madrid speelde. In het dagrooster vul je alle negen; in een wedstrijd pakken twee spelers om de beurt vakjes en wint drie op een rij."],
+        ["Waar komt de spelerslijst vandaan?", "Uit Wikidata en de lijsten van WK- en Champions League-winnaars op Wikipedia: meer dan 23.000 voetballers die voor de 48 grootste clubs speelden."],
+        ["Wat betekent het percentage?", "Het laat zien hoeveel spelers van vandaag die voetballer voor dat vakje kozen. 5% of minder is zeldzaam, en je zeldzaamheid telt alle vakjes op (100 voor een gemist vakje): lager is beter."],
+        ["Is het gratis, en wie is mijn tegenstander?", "Het is gratis op telefoon en computer, zonder download. SPEEL EEN WEDSTRIJD vindt binnen seconden een tegenstander, en Speel met een vriend geeft je een code om te sturen."],
+      ],
+    },
     colorlines: {
       intro:
         "Speel Kleurballen gratis online: schuif glazen ballen over een bord van 9 × 9 en zet vijf of meer van één kleur op een rij, in een kolom of diagonaal om ze weg te spelen en punten te scoren. Elke zet die niets wegspeelt, laat drie nieuwe ballen binnen, dus het bord loopt langzaam vol. Kies Makkelijk, Normaal of Moeilijk, speel het dagbord dat voor iedereen gelijk is of daag een vriend uit voor 75 zetten met dezelfde ballen.",

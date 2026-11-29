@@ -84,6 +84,8 @@ export const BOARD_TABS: Record<string, BoardTab[]> = {
   hopsketch: [],
   // Street Football: every match is against an opponent (a person or a rival), so only the Online board
   streetfootball: [],
+  // Football Grid: the Daily (1000 minus rarity) and matches against opponents (the Online board)
+  footballgrid: [{ id: "daily" }],
   // Word Hive and Fruit Merge have no difficulty: the daily and the free game
   wordhive: [{ id: "daily" }, { id: "solo", label: PRACTICE }],
   fruitmerge: [{ id: "solo", label: CLASSIC }, { id: "daily" }],

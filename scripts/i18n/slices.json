@@ -133,6 +133,9 @@
   "src/games/flags/strings.ts": [
    "flagStrings"
   ],
+  "src/games/footballgrid/strings.ts": [
+   "TEXT"
+  ],
   "src/games/fortune/strings.ts": [
    "ALL"
   ],

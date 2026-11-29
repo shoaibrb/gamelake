@@ -212,6 +212,28 @@ const es: GuideSet = {
         ["¿Cómo funciona el desafío con un amigo?", "Elige Desafío, manda el enlace o usa la partida rápida. Los dos recibís la misma cuadrícula a la vez y gana quien la llene antes sin fallos."],
       ],
     },
+    footballgrid: {
+      intro:
+        "Juega gratis a Football Grid: un tres en raya de fútbol en el que cada casilla es una pregunta. Cada fila y cada columna es un país, un club o un logro como ganar el Mundial, y tienes que nombrar a un futbolista que encaje en las dos. Cada día sale una cuadrícula nueva para todos, cuanto más raras tus respuestas mejor puntuación, y JUGAR UN PARTIDO te enfrenta a un rival en un 1 contra 1 donde gana quien haga tres en raya.",
+      howTo: [
+        "Toca una casilla vacía. Las insignias de arriba de su columna y del principio de su fila te dicen qué necesita el jugador: un club con los colores de su camiseta, la bandera de un país o un trofeo.",
+        "Escribe un nombre y elígelo de la lista. Vale si jugó en el club (en cualquier momento de su carrera), representa al país o ganó el trofeo.",
+        "La cuadrícula diaria te da doce intentos para nueve casillas: un nombre equivocado gasta un intento y cada jugador solo se puede usar una vez.",
+        "JUGAR UN PARTIDO busca un rival. Jugáis por turnos: toca una casilla libre y nombra a un jugador para ganarla. Un nombre equivocado o 20 segundos sin responder pasan el turno, y gana quien haga tres en raya (o tenga más casillas).",
+      ],
+      tips: [
+        "Empieza por la casilla que mejor conozcas. Cada una que llenas abre la cuadrícula y te guarda intentos para las difíciles.",
+        "Piensa en jugadores que cambiaron mucho de equipo: un delantero viajero puede valer para dos clubes a la vez.",
+        "La rareza es el porcentaje de jugadores que eligió el mismo nombre. Un famoso es seguro; uno olvidado puntúa mejor.",
+        "En un partido, la casilla del centro está en cuatro líneas: tómala pronto y bloquea la que necesita tu rival antes de buscar la tuya.",
+      ],
+      faq: [
+        ["¿Cómo se juega al tres en raya de fútbol?", "Cada casilla está donde se cruzan una fila y una columna. Nombra a un futbolista que encaje en las dos, por ejemplo un brasileño que jugó en el Real Madrid. En la cuadrícula diaria llenas las nueve; en un partido dos jugadores se turnan y gana el tres en raya."],
+        ["¿De dónde sale la lista de jugadores?", "De Wikidata y de las listas de campeones del Mundial y de la Champions de Wikipedia: más de 23 000 futbolistas que jugaron en los 48 clubes más grandes."],
+        ["¿Qué significa el porcentaje?", "Muestra cuántos jugadores de hoy eligieron a ese futbolista para esa casilla. Un 5 % o menos se marca como raro, y tu rareza suma todas las casillas (100 por una fallada): cuanto más baja, mejor."],
+        ["¿Es gratis y quién es mi rival?", "Es gratis en el móvil y en el ordenador, sin descargas. JUGAR UN PARTIDO te encuentra un rival en segundos y Jugar con un amigo te da un código para enviar."],
+      ],
+    },
     colorlines: {
       intro:
         "Juega gratis a Líneas de colores: mueve bolas de cristal por un tablero de 9 × 9 y alinea cinco o más del mismo color en fila, columna o diagonal para quitarlas y sumar puntos. Cada movimiento que no limpia nada trae tres bolas nuevas, así que el tablero se va llenando. Elige Fácil, Normal o Difícil, juega el tablero del día o reta a un amigo a 75 movimientos con las mismas bolas.",

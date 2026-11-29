@@ -773,6 +773,15 @@ export const SCENES: Record<string, Scene> = {
       ["football", 96, 10, 70, 30],
     ],
   },
+  // Football Grid: a sunny pitch, mown stripes, chalk lines
+  footballgrid: {
+    c: ["#123f24", "#1f6b3a", "#0f3520"],
+    blobs: [[50, 8, 360, "rgba(255, 216, 74, 0.10)"]],
+    marks: [
+      ["football", 4, 92, 100, -8],
+      ["football", 96, 10, 70, 30],
+    ],
+  },
   // Penalty Shootout: a floodlit night pitch, amber floodlight glow
   penalty: {
     c: ["#050912", "#0d2a1b", "#070d18"],

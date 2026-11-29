@@ -49,6 +49,7 @@ import { wordtiles } from "./wordtiles";
 import { stop } from "./stop";
 import { colorbynumber } from "./colorbynumber";
 import { colorlines } from "./colorlines";
+import { footballgrid } from "./footballgrid";
 import { shogi } from "./shogi";
 import { koikoi } from "./koikoi";
 import { penalty } from "./penalty";
@@ -166,6 +167,7 @@ export const PLUGINS: Record<TableGame, Plugin> = {
   stop,
   colorbynumber,
   colorlines,
+  footballgrid,
   shogi,
   koikoi,
   penalty,

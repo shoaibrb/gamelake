@@ -66,6 +66,7 @@ const TowerDefense = dynamic(() => withSlices(import("@/games/towerdefense/Tower
 const Goose = dynamic(() => withSlices(import("@/games/goose/Goose")).then((m) => m.Goose), { ssr: false });
 const Isolation = dynamic(() => withSlices(import("@/games/isolation/Isolation")).then((m) => m.Isolation));
 const ArrowWords = dynamic(() => withSlices(import("@/games/arrowwords/ArrowWords")).then((m) => m.ArrowWords));
+const FootballGrid = dynamic(() => withSlices(import("@/games/footballgrid/FootballGrid")).then((m) => m.FootballGrid));
 const ColorLines = dynamic(() => withSlices(import("@/games/colorlines/ColorLines")).then((m) => m.ColorLines));
 const Maze = dynamic(() => withSlices(import("@/games/maze/Maze")).then((m) => m.Maze));
 const Hardest = dynamic(() => withSlices(import("@/games/hardest/Hardest")).then((m) => m.Hardest));
@@ -298,6 +299,8 @@ function GameSwitchInner({ id, locale, v, deck, fallback }: { id: string; locale
         <ColorByNumber locale={locale} math={v === "colorbynumber-math"} />
       ) : id === "arrowwords" ? (
         <ArrowWords locale={locale} />
+      ) : id === "footballgrid" ? (
+        <FootballGrid locale={locale} />
       ) : id === "colorlines" ? (
         <ColorLines locale={locale} />
       ) : id === "maze" ? (

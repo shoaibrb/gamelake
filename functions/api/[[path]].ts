@@ -100,6 +100,8 @@ const EMPTY_GUESTS_SQL = (() => {
 })();
 
 const SCHEMA = [
+  // Football Grid: how many people named each player in each square of a day's grid (rarity). No people, only counts.
+  `CREATE TABLE IF NOT EXISTS fgrid_picks (day TEXT NOT NULL, cell INTEGER NOT NULL, p INTEGER NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, cell, p))`,
   `CREATE TABLE IF NOT EXISTS users (
     id TEXT PRIMARY KEY,
     name TEXT NOT NULL,
@@ -251,7 +253,7 @@ const PUSH_SCHEMA = `CREATE TABLE IF NOT EXISTS push_subs (
   )`;
 
 const EVENT_KINDS = new Set(["view", "start", "finish"]);
-const PAGES = new Set(["streetfootball", "hidden", "home", "duet", "me", "leaderboard", "cat-board", "cat-cards", "cat-puzzle", "cat-word", "cat-arcade", "battleship", "solitaire", "spider", "freecell", "mahjong", "2048", "minesweeper", "sudoku", "wordsearch", "crossword", "snake", "tictactoe", "connect4", "gomoku", "koikoi", "daifugo", "tarot", "karuta", "shogi", "go", "chess", "bubbleshooter", "blockpuzzle", "checkers", "jigsaw", "wordguess", "lingle", "wordquad", "flags", "mapquiz", "reversi", "isolation", "goose", "towerdefense", "dirtflip", "ludo", "watersort", "nonograms", "starbattle", "wordhive", "tangram", "fruitmerge", "applegame", "spotdiff", "reaction", "typing", "maze", "hardest", "puddle", "starseed", "candycounter", "lanternnight", "wordchain", "wordtiles", "stop", "colorbynumber", "colorlines", "yutnori", "janggi", "dominoes", "spacerocks", "minigolf", "pool", "penalty", "brickbreaker", "pinball", "whackamole", "fireworks", "airhockey", "dinorun", "pingpong", "tabletennis", "drift", "rooftop", "stickragdoll", "scribble", "mancala", "scramble", "groups", "hearts", "crazyeights", "spades", "pyramid", "belote", "klaverjassen", "toepen", "plump", "chinesecheckers", "batak", "farkle", "okey", "okey101", "wordladder", "rivercrossing", "golf", "tripeaks", "backgammon", "hangman", "yatzy", "dotsandboxes", "cribbage", "memory", "pinochle", "shutthebox", "morris", "truco", "burraco", "scala40", "machiavelli", "briscola", "scopa", "tressette", "thisorthat", "drawtogether", "hopsketch", "xmasquiz", "bingo", "datenight", "deepquestions", "fallinlove", "firstdate", "flirty", "hottakes", "knowme", "longdistance", "memories", "mostlikely", "neverhaveiever", "redgreen", "truthordare", "wouldyourather", "lovelanguage", "compatibility", "twentyone", "lovetester", "minddial", "mash", "fortune", "coupleshow", "twotruths", "escaperoom", "heartstring", "cindercove", "huddleup", "goosquad", "kitefight", "fireflychoir", "shadowtag", "dominorush", "threelegged", "seesaw", "daily", "couples", "christmas", "newyear", "valentine", "parkour", "io", "friends", "twoplayer", "idle", "guide", "guides", "legal", "contribute", "developers"]);
+const PAGES = new Set(["streetfootball", "hidden", "home", "duet", "me", "leaderboard", "cat-board", "cat-cards", "cat-puzzle", "cat-word", "cat-arcade", "battleship", "solitaire", "spider", "freecell", "mahjong", "2048", "minesweeper", "sudoku", "wordsearch", "crossword", "snake", "tictactoe", "connect4", "gomoku", "koikoi", "daifugo", "tarot", "karuta", "shogi", "go", "chess", "bubbleshooter", "blockpuzzle", "checkers", "jigsaw", "wordguess", "lingle", "wordquad", "flags", "mapquiz", "reversi", "isolation", "goose", "towerdefense", "dirtflip", "ludo", "watersort", "nonograms", "starbattle", "wordhive", "tangram", "fruitmerge", "applegame", "spotdiff", "reaction", "typing", "maze", "hardest", "puddle", "starseed", "candycounter", "lanternnight", "wordchain", "wordtiles", "stop", "colorbynumber", "colorlines", "footballgrid", "yutnori", "janggi", "dominoes", "spacerocks", "minigolf", "pool", "penalty", "brickbreaker", "pinball", "whackamole", "fireworks", "airhockey", "dinorun", "pingpong", "tabletennis", "drift", "rooftop", "stickragdoll", "scribble", "mancala", "scramble", "groups", "hearts", "crazyeights", "spades", "pyramid", "belote", "klaverjassen", "toepen", "plump", "chinesecheckers", "batak", "farkle", "okey", "okey101", "wordladder", "rivercrossing", "golf", "tripeaks", "backgammon", "hangman", "yatzy", "dotsandboxes", "cribbage", "memory", "pinochle", "shutthebox", "morris", "truco", "burraco", "scala40", "machiavelli", "briscola", "scopa", "tressette", "thisorthat", "drawtogether", "hopsketch", "xmasquiz", "bingo", "datenight", "deepquestions", "fallinlove", "firstdate", "flirty", "hottakes", "knowme", "longdistance", "memories", "mostlikely", "neverhaveiever", "redgreen", "truthordare", "wouldyourather", "lovelanguage", "compatibility", "twentyone", "lovetester", "minddial", "mash", "fortune", "coupleshow", "twotruths", "escaperoom", "heartstring", "cindercove", "huddleup", "goosquad", "kitefight", "fireflychoir", "shadowtag", "dominorush", "threelegged", "seesaw", "daily", "couples", "christmas", "newyear", "valentine", "parkour", "io", "friends", "twoplayer", "idle", "guide", "guides", "legal", "contribute", "developers"]);
 const LOCALES = new Set(["en", "es", "pt", "tr", "fr", "de", "pl", "it", "nl", "sv", "ja", "ko"]);
 
 /** Columns added after launch; each is applied once and ignored if present. */
@@ -1108,6 +1110,33 @@ async function handle(ctx: EventContext<Env, string, unknown>, db: D1Database, u
         );
       await db.batch(stmts);
       return json({ ok: true, blocked: false });
+    }
+
+    // ---- Football Grid: how often each player was named in each square of a day's grid (the rarity on the squares) ----------
+    // Only counts per day, square and player are kept; nothing about who named them. Players are indexes into the
+    // game's player list (public/footballgrid/players.json, version in `v`).
+    if (path === "fgrid" && method === "GET") {
+      const day = url.searchParams.get("day") ?? "";
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) return json({ error: "day" }, 400);
+      const c = await edgeCached(ctx, `fgrid/${day}`, 60, async () => {
+        const r = await db.prepare("SELECT cell, p, n FROM fgrid_picks WHERE day = ? ORDER BY n DESC LIMIT 4000").bind(day).all<{ cell: number; p: number; n: number }>();
+        return (r.results ?? []).map((x) => [x.cell, x.p, x.n]);
+      });
+      return json({ c });
+    }
+    if (path === "fgrid" && method === "POST") {
+      const b = (await req.json().catch(() => null)) as { day?: unknown; cell?: unknown; p?: unknown } | null;
+      const day = typeof b?.day === "string" ? b.day : "";
+      const cell = Number(b?.cell), p = Number(b?.p);
+      const today = utcDay();
+      const near = [today, new Date(Date.now() - 86_400_000).toISOString().slice(0, 10), new Date(Date.now() + 86_400_000).toISOString().slice(0, 10)];
+      if (!near.includes(day) || !Number.isInteger(cell) || cell < 0 || cell > 8 || !Number.isInteger(p) || p < 0 || p > 60000) return json({ error: "bad" }, 400);
+      if (/bot|crawl|spider|headless/i.test(req.headers.get("user-agent") ?? "")) return json({ ok: true });
+      if (!(await allow(db, `fgrid:${ip}:${day}`, 12, 86_400))) return json({ ok: true });
+      const stmts = [db.prepare("INSERT INTO fgrid_picks (day, cell, p, n) VALUES (?, ?, ?, 1) ON CONFLICT(day, cell, p) DO UPDATE SET n = n + 1").bind(day, cell, p)];
+      if (Math.random() < 0.01) stmts.push(db.prepare("DELETE FROM fgrid_picks WHERE day < ?").bind(new Date(Date.now() - 45 * 86_400_000).toISOString().slice(0, 10)));
+      await db.batch(stmts);
+      return json({ ok: true });
     }
 
     // ---- copies of our game files running on someone else's server --------------------------

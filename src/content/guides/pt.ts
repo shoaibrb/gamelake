@@ -212,6 +212,28 @@ const pt: GuideSet = {
         ["Como funciona o desafio com um amigo?", "Escolha Desafio, mande o link ou use a partida rápida. Vocês recebem a mesma grade ao mesmo tempo, e ganha quem completar primeiro sem erros."],
       ],
     },
+    footballgrid: {
+      intro:
+        "Jogue Football Grid de graça: um jogo da velha do futebol em que cada casa é uma pergunta. Cada linha e cada coluna é um país, um clube ou uma conquista como ganhar a Copa, e você diz um jogador que sirva nas duas. Todo dia sai um tabuleiro novo para todo mundo, quanto mais raras as respostas melhor a sua pontuação, e JOGAR UMA PARTIDA coloca você contra um adversário num 1 contra 1 em que vence quem fizer três em linha.",
+      howTo: [
+        "Toque numa casa vazia. Os escudos no alto da coluna e no começo da linha dizem o que o jogador precisa: um clube nas cores da camisa, a bandeira de um país ou um troféu.",
+        "Digite um nome e escolha na lista. Vale se ele jogou no clube (em qualquer fase da carreira), defende o país ou ganhou o troféu.",
+        "O tabuleiro diário dá doze tentativas para nove casas: um nome errado gasta uma tentativa e cada jogador só pode ser usado uma vez.",
+        "JOGAR UMA PARTIDA acha um adversário. Vocês jogam por vez: toque numa casa livre e diga um jogador para ganhá-la. Nome errado ou 20 segundos sem resposta passam a vez, e vence quem fizer três em linha (ou tiver mais casas).",
+      ],
+      tips: [
+        "Comece pela casa que você conhece melhor. Cada casa preenchida abre o tabuleiro e guarda tentativas para as difíceis.",
+        "Pense em jogadores que rodaram muito: um centroavante viajado pode servir para dois clubes ao mesmo tempo.",
+        "A raridade é a parte dos jogadores que escolheu o mesmo nome. Um craque famoso é seguro; um esquecido pontua melhor.",
+        "Na partida, a casa do meio está em quatro linhas: pegue cedo e bloqueie a casa de que o adversário precisa antes de buscar a sua.",
+      ],
+      faq: [
+        ["Como se joga o jogo da velha do futebol?", "Cada casa fica onde uma linha cruza uma coluna. Diga um jogador que sirva nas duas, por exemplo um brasileiro que jogou no Real Madrid. No tabuleiro diário você preenche as nove; numa partida dois jogadores se revezam e vence quem fizer três em linha."],
+        ["De onde vem a lista de jogadores?", "Do Wikidata e das listas de campeões da Copa e da Champions da Wikipédia: mais de 23 mil jogadores que passaram pelos 48 maiores clubes."],
+        ["O que é a porcentagem?", "Mostra quantos jogadores de hoje escolheram aquele nome para a casa. 5% ou menos é raro, e a sua raridade soma todas as casas (100 por uma perdida): quanto menor, melhor."],
+        ["É grátis e quem é o meu adversário?", "É grátis no celular e no computador, sem download. JOGAR UMA PARTIDA acha um adversário em segundos e Jogar com um amigo dá um código para mandar."],
+      ],
+    },
     colorlines: {
       intro:
         "Jogue Linhas de cores grátis: mova bolas de vidro num tabuleiro de 9 × 9 e alinhe cinco ou mais da mesma cor em linha, coluna ou diagonal para limpá-las e marcar pontos. Cada jogada que não limpa nada traz três bolas novas, e o tabuleiro vai enchendo. Escolha Fácil, Normal ou Difícil, jogue o tabuleiro do dia ou desafie um amigo a 75 jogadas com as mesmas bolas.",

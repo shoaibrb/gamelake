@@ -212,6 +212,28 @@ const fr: GuideSet = {
         ["Y a-t-il une grille du jour ?", "Oui. Chaque jour, tout le monde reçoit la même grille de 9 × 9. Tu as un seul essai, et la finir garde ta série de jours."],
       ],
     },
+    footballgrid: {
+      intro:
+        "Joue gratuitement à Football Grid : un morpion foot où chaque case est une question. Chaque ligne et chaque colonne est un pays, un club ou un exploit comme gagner la Coupe du monde, et tu dois trouver un footballeur qui colle aux deux. Une nouvelle grille sort chaque jour pour tout le monde, plus tes réponses sont rares plus ton score est bon, et JOUER UN MATCH t'oppose à un adversaire en 1 contre 1 où trois cases alignées gagnent.",
+      howTo: [
+        "Touche une case vide. Les écussons en haut de la colonne et au début de la ligne disent ce qu'il faut : un club à ses couleurs, le drapeau d'un pays ou un trophée.",
+        "Tape un nom et choisis-le dans la liste. Il compte s'il a joué au club (à n'importe quel moment de sa carrière), représente le pays ou a gagné le trophée.",
+        "La grille du jour donne douze essais pour neuf cases : un mauvais nom coûte un essai et chaque joueur ne sert qu'une fois.",
+        "JOUER UN MATCH trouve un adversaire. Vous jouez chacun votre tour : touche une case libre et nomme un joueur pour la prendre. Un mauvais nom ou 20 secondes de silence passent le tour, et trois cases alignées (ou le plus de cases) gagnent.",
+      ],
+      tips: [
+        "Commence par la case que tu connais le mieux. Chaque case remplie ouvre la grille et garde des essais pour les difficiles.",
+        "Pense aux joueurs qui ont beaucoup bougé : un attaquant globe-trotteur peut coller à deux clubs à la fois.",
+        "La rareté, c'est la part des joueurs qui ont choisi le même nom. Une star est sûre ; un oublié rapporte plus.",
+        "En match, la case du milieu est dans quatre lignes : prends-la tôt, et bloque la case dont ton adversaire a besoin avant de viser la tienne.",
+      ],
+      faq: [
+        ["Comment jouer au morpion foot ?", "Chaque case est au croisement d'une ligne et d'une colonne. Trouve un footballeur qui colle aux deux, par exemple un Brésilien passé par le Real Madrid. Dans la grille du jour tu remplis les neuf cases ; en match, deux joueurs prennent des cases à tour de rôle et trois alignées gagnent."],
+        ["D'où vient la liste des joueurs ?", "De Wikidata et des listes de vainqueurs de la Coupe du monde et de la Ligue des champions de Wikipédia : plus de 23 000 footballeurs passés par les 48 plus grands clubs."],
+        ["Que veut dire le pourcentage ?", "Il montre combien de joueurs du jour ont choisi ce footballeur pour cette case. 5 % ou moins, c'est rare, et ta rareté additionne toutes les cases (100 pour une case ratée) : plus c'est bas, mieux c'est."],
+        ["C'est gratuit, et qui est mon adversaire ?", "C'est gratuit sur mobile et ordinateur, sans téléchargement. JOUER UN MATCH te trouve un adversaire en quelques secondes et Jouer avec un ami te donne un code à envoyer."],
+      ],
+    },
     colorlines: {
       intro:
         "Joue gratuitement à Lignes de couleurs : déplace des boules de verre sur un plateau de 9 × 9 et aligne cinq boules ou plus d'une même couleur en ligne, en colonne ou en diagonale pour les effacer et marquer des points. Chaque coup qui n'efface rien fait entrer trois nouvelles boules, et le plateau se remplit peu à peu. Choisis Facile, Normal ou Difficile, joue le plateau du jour ou défie un ami sur 75 coups avec les mêmes boules.",
