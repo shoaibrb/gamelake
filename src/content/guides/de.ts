@@ -295,6 +295,28 @@ const de: GuideSet = {
         ["Gibt es jeden Tag ein neues Quiz?", "Ja, zehn gleiche Elfer für alle, ein Versuch am Tag."],
       ],
     },
+    gkquiz: {
+      intro:
+        "Spiel das Allgemeinwissen-Quiz kostenlos online: zehn Fragen am Tag zu Wissenschaft, Geschichte, Geografie, Kunst und Büchern, Sport, Natur, Essen und Weltraum. Jede Frage hat vier Antworten und 15 Sekunden; eine richtige Antwort bringt 100 Punkte und bis zu 50 mehr für Tempo, und danach erscheint ein kurzer Fakt. Das Quiz des Tages ist für alle gleich und wechselt um Mitternacht, Übungsrunden sind immer offen, und MATCH SPIELEN bringt dich gegen einen Gegner mit denselben zehn Fragen.",
+      howTo: [
+        "Lies die Frage und tipp eine der vier Antworten an, bevor die Zeit abläuft. Am Computer gehen auch die Tasten 1 bis 4.",
+        "Eine richtige Antwort bringt 100 Punkte und bis zu 50 mehr für Tempo. Falsch oder keine Antwort bringt nichts.",
+        "Nach jeder Antwort wird die richtige grün, und ein kurzer Fakt erscheint. Tipp auf Weiter für die nächste Frage.",
+        "Einmal am Tag kann Hops im Quiz des Tages oder in einer Übungsrunde zwei falsche Antworten streichen. Richtig mit seiner Hilfe zählt die Hälfte.",
+      ],
+      tips: [
+        "Antworte, sobald du sicher bist: Der Tempo-Bonus sinkt jede Sekunde, und über zehn Fragen macht das viel aus.",
+        "Lies alle vier Antworten, bevor du tippst. Die falschen sehen richtig aus, etwa ein Nachbarland oder ein Maler derselben Zeit.",
+        "Heb dir Hops' Hilfe für ein schweres Thema auf: Es gibt sie nur einmal am Tag.",
+        "Das Register am Computer (oder die Endkarte am Handy) zeigt, welche Themen du richtig hattest. Üb die anderen in Übungsrunden.",
+      ],
+      faq: [
+        ["Wie funktioniert das Allgemeinwissen-Quiz?", "Jeden Tag gibt es zehn Fragen aus acht Themen mit je vier Antworten und 15 Sekunden. Eine richtige Antwort bringt 100 Punkte plus bis zu 50 für Tempo, das Maximum sind also 1.500."],
+        ["Gibt es jeden Tag neue Quizfragen?", "Ja. Die zehn Fragen des Tages sind für alle gleich und wechseln um Mitternacht. Die 200 Fragen kommen in jeder Runde in neuer Reihenfolge, du siehst also wochenlang keine doppelt."],
+        ["Kann ich mit Freunden spielen?", "Ja. Mit Freunden spielen gibt dir einen Code und einen Link; ihr bekommt dieselben zehn Fragen, auch in verschiedenen Sprachen, und mehr Punkte gewinnen."],
+        ["Wer schreibt die Fragen?", "Sie sind für GameLake geschrieben und mit Nachschlagewerken geprüft, mit einem kurzen Fakt zu jeder Antwort. Jede Frage gibt es in allen zwölf Sprachen der Seite."],
+      ],
+    },
     footballgrid: {
       intro:
         "Spiele Football Grid kostenlos: Fußball Tic Tac Toe, bei dem jedes Feld eine Frage ist. Jede Zeile und jede Spalte ist ein Land, ein Verein oder ein Erfolg wie der WM-Titel, und du nennst einen Fußballer, der zu beidem passt. Jeden Tag gibt es ein neues Raster für alle, je seltener deine Antworten, desto besser dein Ergebnis, und MATCH SPIELEN stellt dich in einem 1 gegen 1 gegen einen Gegner, bei dem drei Felder in einer Reihe gewinnen.",

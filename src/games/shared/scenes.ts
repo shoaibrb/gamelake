@@ -817,6 +817,15 @@ export const SCENES: Record<string, Scene> = {
       ["football", 96, 10, 70, 30],
     ],
   },
+  // General Knowledge Quiz: the encyclopedia's paper on a dark desk, a question mark at the edges
+  gkquiz: {
+    c: ["#1b1a17", "#2a2823", "#16150f"],
+    blobs: [[50, 8, 360, "rgba(244, 241, 234, 0.08)"]],
+    marks: [
+      ["question", 4, 92, 100, -8],
+      ["question", 96, 10, 70, 16],
+    ],
+  },
   // Penalty Shootout: a floodlit night pitch, amber floodlight glow
   penalty: {
     c: ["#050912", "#0d2a1b", "#070d18"],

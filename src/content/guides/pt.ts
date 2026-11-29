@@ -295,6 +295,28 @@ const pt: GuideSet = {
         ["Tem quiz novo todo dia?", "Sim, dez pênaltis iguais para todos, uma tentativa por dia."],
       ],
     },
+    gkquiz: {
+      intro:
+        "Jogue grátis as perguntas de conhecimentos gerais: dez perguntas por dia de ciência, história, geografia, arte e livros, esporte, natureza, comida e espaço. Cada pergunta tem quatro respostas e 15 segundos; um acerto vale 100 pontos e até 50 a mais pela rapidez, e depois de cada uma aparece uma curiosidade. O quiz de hoje é o mesmo para todos e muda à meia-noite, as rodadas de treino estão sempre abertas e JOGAR UMA PARTIDA coloca você contra um adversário nas mesmas dez perguntas.",
+      howTo: [
+        "Leia a pergunta e toque numa das quatro respostas antes de o tempo acabar. No computador você também pode apertar de 1 a 4.",
+        "Um acerto vale 100 pontos e até 50 a mais pela rapidez. Errar ou não responder não soma nada.",
+        "Depois de cada resposta, a certa fica verde e aparece uma curiosidade. Toque em Próxima para seguir.",
+        "Uma vez por dia o Hops pode cortar duas respostas erradas no quiz de hoje ou numa rodada de treino. Um acerto com a ajuda dele vale metade.",
+      ],
+      tips: [
+        "Responda assim que tiver certeza: o bônus de rapidez cai a cada segundo e faz diferença em dez perguntas.",
+        "Leia as quatro respostas antes de tocar. As erradas parecem certas, como um país vizinho ou um pintor da mesma época.",
+        "Guarde a ajuda do Hops para um tema difícil: ela só vem uma vez por dia.",
+        "O índice no computador (ou o cartão final no celular) mostra em que temas você acertou. Treine os que errou.",
+      ],
+      faq: [
+        ["Como funciona o quiz de conhecimentos gerais?", "Cada dia tem dez perguntas de oito temas, com quatro respostas e 15 segundos para escolher. Um acerto vale 100 pontos mais até 50 pela rapidez, então o máximo é 1.500."],
+        ["Tem perguntas novas todo dia?", "Sim. As dez perguntas de hoje são as mesmas para todos e mudam à meia-noite. As 200 perguntas são percorridas numa ordem nova a cada volta, então nenhuma se repete por semanas."],
+        ["Dá para jogar com um amigo?", "Sim. Jogar com um amigo dá um código e um link; vocês recebem as mesmas dez perguntas, mesmo jogando em idiomas diferentes, e mais pontos vencem."],
+        ["Quem escreve as perguntas?", "Elas são escritas para o GameLake e conferidas em obras de referência, com uma curiosidade para cada resposta. Cada pergunta existe nos doze idiomas do site."],
+      ],
+    },
     footballgrid: {
       intro:
         "Jogue Football Grid de graça: um jogo da velha do futebol em que cada casa é uma pergunta. Cada linha e cada coluna é um país, um clube ou uma conquista como ganhar a Copa, e você diz um jogador que sirva nas duas. Todo dia sai um tabuleiro novo para todo mundo, quanto mais raras as respostas melhor a sua pontuação, e JOGAR UMA PARTIDA coloca você contra um adversário num 1 contra 1 em que vence quem fizer três em linha.",

@@ -166,6 +166,9 @@
   "src/games/g2048/strings.ts": [
    "g2048Strings"
   ],
+  "src/games/gkquiz/strings.ts": [
+   "TEXT"
+  ],
   "src/games/go/strings.ts": [
    "goStrings"
   ],

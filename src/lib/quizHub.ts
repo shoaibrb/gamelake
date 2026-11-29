@@ -10,11 +10,12 @@ import { localePath, locales, type Locale } from "./i18n";
  * Every market passes 900, so all 12 are indexed.
  * A new quiz game goes in QUIZ_IDS (and its words in quizPage.ts).
  */
-export const QUIZ_IDS = ["flags", "mapquiz", "footballquiz", "guessfootballer", "footballgrid", "footballbingo", "xmasquiz"] as const;
+export const QUIZ_IDS = ["gkquiz", "flags", "mapquiz", "footballquiz", "guessfootballer", "footballgrid", "footballbingo", "xmasquiz"] as const;
 export type QuizId = (typeof QUIZ_IDS)[number];
 export const isQuiz = (id: string): id is QuizId => (QUIZ_IDS as readonly string[]).includes(id);
 /** what kind each quiz is: the wall's chips */
-export const QUIZ_KIND: Record<QuizId, "geo" | "football" | "party"> = {
+export const QUIZ_KIND: Record<QuizId, "trivia" | "geo" | "football" | "party"> = {
+  gkquiz: "trivia",
   flags: "geo",
   mapquiz: "geo",
   footballquiz: "football",
@@ -25,9 +26,9 @@ export const QUIZ_KIND: Record<QuizId, "geo" | "football" | "party"> = {
 };
 /**
  * Variation pages shown on the wall after the games (each with its parent's kind): only ones with a cover of their own, and a count
- * that lets the wall's rows end full (7 games + 2 = 9 tiles, one big: 12 cells at 3, 4 and 6 columns; see bigFor).
+ * that lets the wall's rows end full (8 games + 1 = 9 tiles, one big: 12 cells at 3, 4 and 6 columns; see bigFor).
  */
-export const QUIZ_VARIANTS = ["xmasquiz-newyear", "xmasquiz-emoji"] as const;
+export const QUIZ_VARIANTS = ["xmasquiz-newyear"] as const;
 
 export const quizSegment: Record<Locale, string> = {
   en: "quiz-games",

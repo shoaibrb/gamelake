@@ -22,7 +22,7 @@ export type QuizPageWords = {
   card: { label: string; q: string; a: [string, string, string, string]; note: string };
   show: string;
   /** All · Daily · Geography · Football · Party */
-  chips: [string, string, string, string, string];
+  chips: [string, string, string, string, string, string];
   newTag: string;
   dailyTag: string;
   todayH2: string;
@@ -72,7 +72,7 @@ export const quizPage: Record<Locale, QuizPageWords> = {
     stats: ["quiz games", "new every day", "languages"],
     card: { label: "QUESTION 3 OF 10", q: "Canberra is the capital of which country?", a: ["Australia", "Austria", "New Zealand", "Canada"], note: "New questions every day" },
     show: "Show",
-    chips: ["All", "Daily", "Geography", "Football", "Party"],
+    chips: ["All", "Daily", "Trivia", "Geography", "Football", "Party"],
     newTag: "New",
     dailyTag: "Daily",
     todayH2: "Today's quizzes",
@@ -136,6 +136,7 @@ export const quizPage: Record<Locale, QuizPageWords> = {
     games: {
       flags: { line: "Name the flag, or the capital, in levels of 10: get 8 right to go on. The daily flag is guessed from its outline in 6 tries.", time: "2 min", if: "You like geography", friend: "Solo", today: "Today's flag" },
       mapquiz: { line: "Find each country on the map: the world, 9 regions, or your own country's provinces and states.", time: "5 min", if: "You want to learn the map", friend: "Solo", today: "Today's map" },
+      gkquiz: { line: "Ten general knowledge questions a day from eight topics, with a fact after every answer.", time: "3 min", if: "You like a bit of everything", friend: "Race a friend online", today: "Today's 10" },
       footballquiz: { line: "A penalty shootout where every kick is a question. Answer right to score; answer before your rival to save.", time: "3 min", if: "You want a quick duel", friend: "Online shootout", today: "10 kicks" },
       guessfootballer: { line: "Find the mystery player in 8 guesses. Every guess shows if his nation, league, club, position and age are close.", time: "3 min", if: "You follow football", friend: "Race a friend online", today: "Player of the day" },
       footballgrid: { line: "Name a player for every square, where club meets club, country or trophy. The rarer your pick, the better your score.", time: "5 min", if: "You want a harder puzzle", friend: "Online match", today: "Today's grid" },
@@ -154,7 +155,7 @@ export const quizPage: Record<Locale, QuizPageWords> = {
     stats: ["juegos de quiz", "nuevos cada día", "idiomas"],
     card: { label: "PREGUNTA 3 DE 10", q: "¿De qué país es capital Canberra?", a: ["Australia", "Austria", "Nueva Zelanda", "Canadá"], note: "Preguntas nuevas cada día" },
     show: "Mostrar",
-    chips: ["Todos", "Diarios", "Geografía", "Fútbol", "Fiesta"],
+    chips: ["Todos", "Diarios", "Cultura general", "Geografía", "Fútbol", "Fiesta"],
     newTag: "Nuevo",
     dailyTag: "Diario",
     todayH2: "Los quiz de hoy",
@@ -218,6 +219,7 @@ export const quizPage: Record<Locale, QuizPageWords> = {
     games: {
       flags: { line: "Adivina la bandera o la capital en niveles de 10: acierta 8 para avanzar. La bandera del día se adivina por su silueta en 6 intentos.", time: "2 min", if: "Te gusta la geografía", friend: "Solo", today: "Bandera del día" },
       mapquiz: { line: "Encuentra cada país en el mapa: el mundo, 9 regiones o las provincias de tu propio país.", time: "5 min", if: "Quieres aprender el mapa", friend: "Solo", today: "Mapa del día" },
+      gkquiz: { line: "Diez preguntas de cultura general al día sobre ocho temas, con un dato curioso tras cada respuesta.", time: "3 min", if: "Te gusta un poco de todo", friend: "Reta a un amigo online", today: "Las 10 de hoy" },
       footballquiz: { line: "Una tanda de penaltis en la que cada tiro es una pregunta. Acierta para marcar; responde antes que tu rival para parar.", time: "3 min", if: "Quieres un duelo rápido", friend: "Tanda online", today: "10 penaltis" },
       guessfootballer: { line: "Encuentra al jugador misterioso en 8 intentos. Cada intento dice si su país, liga, club, posición y edad se acercan.", time: "3 min", if: "Sigues el fútbol", friend: "Carrera online", today: "Jugador del día" },
       footballgrid: { line: "Nombra un jugador para cada casilla, donde se cruzan club, país o título. Cuanto más rara la respuesta, mejor.", time: "5 min", if: "Quieres un reto más difícil", friend: "Partida online", today: "Cuadrícula del día" },
@@ -236,7 +238,7 @@ export const quizPage: Record<Locale, QuizPageWords> = {
     stats: ["jogos de quiz", "novos todo dia", "idiomas"],
     card: { label: "PERGUNTA 3 DE 10", q: "Canberra é a capital de qual país?", a: ["Austrália", "Áustria", "Nova Zelândia", "Canadá"], note: "Perguntas novas todo dia" },
     show: "Mostrar",
-    chips: ["Todos", "Diários", "Geografia", "Futebol", "Festa"],
+    chips: ["Todos", "Diários", "Conhecimentos gerais", "Geografia", "Futebol", "Festa"],
     newTag: "Novo",
     dailyTag: "Diário",
     todayH2: "Os quiz de hoje",
@@ -300,6 +302,7 @@ export const quizPage: Record<Locale, QuizPageWords> = {
     games: {
       flags: { line: "Acerte a bandeira ou a capital em níveis de 10: acerte 8 para avançar. A bandeira do dia é adivinhada pelo contorno em 6 tentativas.", time: "2 min", if: "Você gosta de geografia", friend: "Sozinho", today: "Bandeira do dia" },
       mapquiz: { line: "Ache cada país no mapa: o mundo, 9 regiões ou os estados do seu próprio país.", time: "5 min", if: "Você quer aprender o mapa", friend: "Sozinho", today: "Mapa do dia" },
+      gkquiz: { line: "Dez perguntas de conhecimentos gerais por dia sobre oito temas, com uma curiosidade depois de cada resposta.", time: "3 min", if: "Você gosta de um pouco de tudo", friend: "Desafie um amigo online", today: "As 10 de hoje" },
       footballquiz: { line: "Uma disputa de pênaltis em que cada chute é uma pergunta. Acerte para marcar; responda antes do rival para defender.", time: "3 min", if: "Você quer um duelo rápido", friend: "Pênaltis online", today: "10 cobranças" },
       guessfootballer: { line: "Descubra o jogador misterioso em 8 palpites. Cada palpite mostra se país, liga, clube, posição e idade estão perto.", time: "3 min", if: "Você acompanha futebol", friend: "Corrida online", today: "Jogador do dia" },
       footballgrid: { line: "Diga um jogador para cada casa, onde clube cruza com clube, país ou título. Quanto mais rara a resposta, melhor.", time: "5 min", if: "Você quer um desafio maior", friend: "Partida online", today: "Grade do dia" },
@@ -318,7 +321,7 @@ export const quizPage: Record<Locale, QuizPageWords> = {
     stats: ["quiz oyunu", "her gün yeni", "dil"],
     card: { label: "SORU 3 / 10", q: "Canberra hangi ülkenin başkentidir?", a: ["Avustralya", "Avusturya", "Yeni Zelanda", "Kanada"], note: "Her gün yeni sorular" },
     show: "Göster",
-    chips: ["Hepsi", "Günlük", "Coğrafya", "Futbol", "Parti"],
+    chips: ["Hepsi", "Günlük", "Genel kültür", "Coğrafya", "Futbol", "Parti"],
     newTag: "Yeni",
     dailyTag: "Günlük",
     todayH2: "Bugünün yarışmaları",
@@ -382,6 +385,7 @@ export const quizPage: Record<Locale, QuizPageWords> = {
     games: {
       flags: { line: "10 soruluk seviyelerde bayrağı ya da başkenti bil: geçmek için 8 doğru. Günün bayrağını 6 denemede şeklinden bul.", time: "2 dk", if: "Coğrafyayı seviyorsan", friend: "Tek başına", today: "Günün bayrağı" },
       mapquiz: { line: "Her ülkeyi haritada bul: dünya, 9 bölge ya da kendi ülkenin illeri.", time: "5 dk", if: "Haritayı öğrenmek istiyorsan", friend: "Tek başına", today: "Günün haritası" },
+      gkquiz: { line: "Sekiz konudan günde on genel kültür sorusu; her cevaptan sonra kısa bir bilgi.", time: "3 dk", if: "Her şeyden biraz seviyorsan", friend: "Online arkadaş yarışı", today: "Bugünün 10 sorusu" },
       footballquiz: { line: "Her şutun bir soru olduğu penaltı atışları. Doğru cevapla gol at; rakibinden önce cevapla kurtar.", time: "3 dk", if: "Hızlı bir düello istiyorsan", friend: "Online penaltılar", today: "10 şut" },
       guessfootballer: { line: "Gizemli oyuncuyu 8 tahminde bul. Her tahmin ülke, lig, kulüp, mevki ve yaşın yakın olup olmadığını gösterir.", time: "3 dk", if: "Futbolu takip ediyorsan", friend: "Online yarış", today: "Günün oyuncusu" },
       footballgrid: { line: "Kulübün kulüp, ülke ya da kupayla kesiştiği her kareye bir oyuncu yaz. Cevap ne kadar nadirse puan o kadar iyi.", time: "5 dk", if: "Daha zor bir bulmaca istiyorsan", friend: "Online maç", today: "Günün tablosu" },
@@ -400,7 +404,7 @@ export const quizPage: Record<Locale, QuizPageWords> = {
     stats: ["jeux de quiz", "nouveaux chaque jour", "langues"],
     card: { label: "QUESTION 3 SUR 10", q: "Canberra est la capitale de quel pays ?", a: ["Australie", "Autriche", "Nouvelle-Zélande", "Canada"], note: "Nouvelles questions chaque jour" },
     show: "Afficher",
-    chips: ["Tous", "Quotidiens", "Géographie", "Foot", "Fête"],
+    chips: ["Tous", "Quotidiens", "Culture générale", "Géographie", "Foot", "Fête"],
     newTag: "Nouveau",
     dailyTag: "Du jour",
     todayH2: "Les quiz du jour",
@@ -464,6 +468,7 @@ export const quizPage: Record<Locale, QuizPageWords> = {
     games: {
       flags: { line: "Trouvez le drapeau ou la capitale par niveaux de 10 : 8 bonnes réponses pour avancer. Le drapeau du jour se devine à sa silhouette en 6 essais.", time: "2 min", if: "Vous aimez la géographie", friend: "Seul", today: "Drapeau du jour" },
       mapquiz: { line: "Trouvez chaque pays sur la carte : le monde, 9 régions ou les départements de votre pays.", time: "5 min", if: "Vous voulez apprendre la carte", friend: "Seul", today: "Carte du jour" },
+      gkquiz: { line: "Dix questions de culture générale par jour sur huit thèmes, avec une anecdote après chaque réponse.", time: "3 min", if: "Vous aimez un peu de tout", friend: "Défiez un ami en ligne", today: "Les 10 du jour" },
       footballquiz: { line: "Une séance de tirs au but où chaque tir est une question. Bonne réponse pour marquer ; répondez avant l'autre pour arrêter.", time: "3 min", if: "Vous voulez un duel rapide", friend: "Tirs au but en ligne", today: "10 tirs" },
       guessfootballer: { line: "Trouvez le joueur mystère en 8 essais. Chaque essai montre si pays, championnat, club, poste et âge sont proches.", time: "3 min", if: "Vous suivez le foot", friend: "Course en ligne", today: "Joueur du jour" },
       footballgrid: { line: "Citez un joueur pour chaque case, où un club croise un club, un pays ou un trophée. Plus la réponse est rare, mieux c'est.", time: "5 min", if: "Vous voulez plus difficile", friend: "Match en ligne", today: "Grille du jour" },
@@ -482,7 +487,7 @@ export const quizPage: Record<Locale, QuizPageWords> = {
     stats: ["Quizspiele", "jeden Tag neu", "Sprachen"],
     card: { label: "FRAGE 3 VON 10", q: "Canberra ist die Hauptstadt welches Landes?", a: ["Australien", "Österreich", "Neuseeland", "Kanada"], note: "Jeden Tag neue Fragen" },
     show: "Zeigen",
-    chips: ["Alle", "Täglich", "Geografie", "Fußball", "Party"],
+    chips: ["Alle", "Täglich", "Allgemeinwissen", "Geografie", "Fußball", "Party"],
     newTag: "Neu",
     dailyTag: "Täglich",
     todayH2: "Die Quiz von heute",
@@ -546,6 +551,7 @@ export const quizPage: Record<Locale, QuizPageWords> = {
     games: {
       flags: { line: "Errate Flagge oder Hauptstadt in Levels zu 10: 8 richtig und es geht weiter. Die Tagesflagge errätst du an ihrem Umriss in 6 Versuchen.", time: "2 Min.", if: "Du magst Geografie", friend: "Allein", today: "Flagge des Tages" },
       mapquiz: { line: "Finde jedes Land auf der Karte: die Welt, 9 Regionen oder die Bundesländer deines eigenen Landes.", time: "5 Min.", if: "Du willst die Karte lernen", friend: "Allein", today: "Karte des Tages" },
+      gkquiz: { line: "Zehn Fragen zum Allgemeinwissen am Tag aus acht Themen, mit einem Fakt nach jeder Antwort.", time: "3 Min.", if: "Du magst von allem etwas", friend: "Gegen Freunde online", today: "Die 10 von heute" },
       footballquiz: { line: "Ein Elfmeterschießen, bei dem jeder Schuss eine Frage ist. Richtig antworten zum Treffen, schneller sein zum Halten.", time: "3 Min.", if: "Du willst ein schnelles Duell", friend: "Elfmeterschießen online", today: "10 Schüsse" },
       guessfootballer: { line: "Finde den gesuchten Spieler in 8 Versuchen. Jeder Tipp zeigt, ob Land, Liga, Verein, Position und Alter nah dran sind.", time: "3 Min.", if: "Du verfolgst Fußball", friend: "Online-Rennen", today: "Spieler des Tages" },
       footballgrid: { line: "Nenne für jedes Feld einen Spieler, wo Verein auf Verein, Land oder Titel trifft. Je seltener die Antwort, desto besser.", time: "5 Min.", if: "Du willst es schwerer", friend: "Online-Match", today: "Raster des Tages" },
@@ -564,7 +570,7 @@ export const quizPage: Record<Locale, QuizPageWords> = {
     stats: ["giochi a quiz", "nuovi ogni giorno", "lingue"],
     card: { label: "DOMANDA 3 DI 10", q: "Canberra è la capitale di quale paese?", a: ["Australia", "Austria", "Nuova Zelanda", "Canada"], note: "Domande nuove ogni giorno" },
     show: "Mostra",
-    chips: ["Tutti", "Giornalieri", "Geografia", "Calcio", "Festa"],
+    chips: ["Tutti", "Giornalieri", "Cultura generale", "Geografia", "Calcio", "Festa"],
     newTag: "Nuovo",
     dailyTag: "Del giorno",
     todayH2: "I quiz di oggi",
@@ -628,6 +634,7 @@ export const quizPage: Record<Locale, QuizPageWords> = {
     games: {
       flags: { line: "Indovina bandiera o capitale in livelli da 10: 8 giuste per andare avanti. La bandiera del giorno si indovina dalla sagoma in 6 tentativi.", time: "2 min", if: "Ti piace la geografia", friend: "Da solo", today: "Bandiera del giorno" },
       mapquiz: { line: "Trova ogni paese sulla mappa: il mondo, 9 regioni o le regioni del tuo paese.", time: "5 min", if: "Vuoi imparare la mappa", friend: "Da solo", today: "Mappa del giorno" },
+      gkquiz: { line: "Dieci domande di cultura generale al giorno su otto temi, con una curiosità dopo ogni risposta.", time: "3 min", if: "Ti piace un po' di tutto", friend: "Sfida un amico online", today: "Le 10 di oggi" },
       footballquiz: { line: "Una serie di rigori in cui ogni tiro è una domanda. Rispondi giusto per segnare; prima dell'avversario per parare.", time: "3 min", if: "Vuoi un duello veloce", friend: "Rigori online", today: "10 tiri" },
       guessfootballer: { line: "Trova il calciatore misterioso in 8 tentativi. Ogni tentativo mostra se nazione, campionato, club, ruolo ed età sono vicini.", time: "3 min", if: "Segui il calcio", friend: "Gara online", today: "Calciatore del giorno" },
       footballgrid: { line: "Scrivi un giocatore per ogni casella, dove un club incrocia un club, un paese o un trofeo. Più rara la risposta, meglio è.", time: "5 min", if: "Vuoi una sfida più dura", friend: "Partita online", today: "Griglia del giorno" },
@@ -646,7 +653,7 @@ export const quizPage: Record<Locale, QuizPageWords> = {
     stats: ["gier quizowych", "nowe codziennie", "języków"],
     card: { label: "PYTANIE 3 Z 10", q: "Canberra jest stolicą którego kraju?", a: ["Australia", "Austria", "Nowa Zelandia", "Kanada"], note: "Nowe pytania codziennie" },
     show: "Pokaż",
-    chips: ["Wszystkie", "Codzienne", "Geografia", "Piłka nożna", "Impreza"],
+    chips: ["Wszystkie", "Codzienne", "Wiedza ogólna", "Geografia", "Piłka nożna", "Impreza"],
     newTag: "Nowość",
     dailyTag: "Dzienny",
     todayH2: "Dzisiejsze quizy",
@@ -710,6 +717,7 @@ export const quizPage: Record<Locale, QuizPageWords> = {
     games: {
       flags: { line: "Zgaduj flagę lub stolicę w poziomach po 10: 8 dobrych, by przejść dalej. Flagę dnia zgadujesz po zarysie w 6 próbach.", time: "2 min", if: "Lubisz geografię", friend: "Sam", today: "Flaga dnia" },
       mapquiz: { line: "Znajdź każdy kraj na mapie: świat, 9 regionów albo województwa twojego kraju.", time: "5 min", if: "Chcesz poznać mapę", friend: "Sam", today: "Mapa dnia" },
+      gkquiz: { line: "Dziesięć pytań z wiedzy ogólnej dziennie z ośmiu tematów, z ciekawostką po każdej odpowiedzi.", time: "3 min", if: "Lubisz wszystkiego po trochu", friend: "Wyścig ze znajomym online", today: "Dzisiejsze 10" },
       footballquiz: { line: "Seria rzutów karnych, w której każdy strzał to pytanie. Dobra odpowiedź to gol; odpowiedz przed rywalem, by obronić.", time: "3 min", if: "Chcesz szybkiego pojedynku", friend: "Karne online", today: "10 strzałów" },
       guessfootballer: { line: "Znajdź tajemniczego piłkarza w 8 próbach. Każda próba pokazuje, czy kraj, liga, klub, pozycja i wiek są blisko.", time: "3 min", if: "Śledzisz piłkę nożną", friend: "Wyścig online", today: "Piłkarz dnia" },
       footballgrid: { line: "Wpisz piłkarza do każdego pola, gdzie klub krzyżuje się z klubem, krajem lub trofeum. Im rzadsza odpowiedź, tym lepiej.", time: "5 min", if: "Chcesz trudniejszej zagadki", friend: "Mecz online", today: "Plansza dnia" },
@@ -728,7 +736,7 @@ export const quizPage: Record<Locale, QuizPageWords> = {
     stats: ["quizspellen", "elke dag nieuw", "talen"],
     card: { label: "VRAAG 3 VAN 10", q: "Canberra is de hoofdstad van welk land?", a: ["Australië", "Oostenrijk", "Nieuw-Zeeland", "Canada"], note: "Elke dag nieuwe vragen" },
     show: "Toon",
-    chips: ["Alle", "Dagelijks", "Aardrijkskunde", "Voetbal", "Feest"],
+    chips: ["Alle", "Dagelijks", "Algemene kennis", "Aardrijkskunde", "Voetbal", "Feest"],
     newTag: "Nieuw",
     dailyTag: "Dagelijks",
     todayH2: "De quizzen van vandaag",
@@ -792,6 +800,7 @@ export const quizPage: Record<Locale, QuizPageWords> = {
     games: {
       flags: { line: "Raad de vlag of hoofdstad in levels van 10: 8 goed om verder te gaan. De dagvlag raad je aan de omtrek in 6 pogingen.", time: "2 min", if: "Je houdt van aardrijkskunde", friend: "Alleen", today: "Vlag van de dag" },
       mapquiz: { line: "Vind elk land op de kaart: de wereld, 9 regio's of de provincies van je eigen land.", time: "5 min", if: "Je wilt de kaart leren", friend: "Alleen", today: "Kaart van de dag" },
+      gkquiz: { line: "Elke dag tien vragen over algemene kennis uit acht onderwerpen, met een weetje na elk antwoord.", time: "3 min", if: "Je houdt van een beetje van alles", friend: "Online tegen een vriend", today: "De 10 van vandaag" },
       footballquiz: { line: "Een strafschoppenserie waarin elk schot een vraag is. Goed antwoord om te scoren; eerder dan je tegenstander om te redden.", time: "3 min", if: "Je wilt een snel duel", friend: "Strafschoppen online", today: "10 schoten" },
       guessfootballer: { line: "Vind de geheime speler in 8 pogingen. Elke gok laat zien of land, competitie, club, positie en leeftijd dichtbij zitten.", time: "3 min", if: "Je volgt voetbal", friend: "Online race", today: "Speler van de dag" },
       footballgrid: { line: "Noem een speler voor elk vak, waar club en club, land of prijs elkaar kruisen. Hoe zeldzamer het antwoord, hoe beter.", time: "5 min", if: "Je wilt een moeilijkere puzzel", friend: "Online wedstrijd", today: "Raster van de dag" },
@@ -810,7 +819,7 @@ export const quizPage: Record<Locale, QuizPageWords> = {
     stats: ["quizspel", "nya varje dag", "språk"],
     card: { label: "FRÅGA 3 AV 10", q: "Canberra är huvudstad i vilket land?", a: ["Australien", "Österrike", "Nya Zeeland", "Kanada"], note: "Nya frågor varje dag" },
     show: "Visa",
-    chips: ["Alla", "Dagliga", "Geografi", "Fotboll", "Fest"],
+    chips: ["Alla", "Dagliga", "Allmänbildning", "Geografi", "Fotboll", "Fest"],
     newTag: "Nytt",
     dailyTag: "Dagens",
     todayH2: "Dagens quiz",
@@ -874,6 +883,7 @@ export const quizPage: Record<Locale, QuizPageWords> = {
     games: {
       flags: { line: "Gissa flaggan eller huvudstaden i nivåer om 10: 8 rätt för att gå vidare. Dagens flagga gissas på konturen på 6 försök.", time: "2 min", if: "Du gillar geografi", friend: "Ensam", today: "Dagens flagga" },
       mapquiz: { line: "Hitta varje land på kartan: världen, 9 regioner eller ditt eget lands län.", time: "5 min", if: "Du vill lära dig kartan", friend: "Ensam", today: "Dagens karta" },
+      gkquiz: { line: "Tio frågor i allmänbildning om dagen från åtta ämnen, med ett faktum efter varje svar.", time: "3 min", if: "Du gillar lite av allt", friend: "Tävla mot en vän online", today: "Dagens 10" },
       footballquiz: { line: "En straffsparksläggning där varje skott är en fråga. Svara rätt för att göra mål; före motståndaren för att rädda.", time: "3 min", if: "Du vill ha en snabb duell", friend: "Straffar online", today: "10 skott" },
       guessfootballer: { line: "Hitta den hemliga spelaren på 8 gissningar. Varje gissning visar om land, liga, klubb, position och ålder är nära.", time: "3 min", if: "Du följer fotboll", friend: "Kapplöpning online", today: "Dagens spelare" },
       footballgrid: { line: "Nämn en spelare för varje ruta, där klubb möter klubb, land eller titel. Ju ovanligare svar, desto bättre.", time: "5 min", if: "Du vill ha något svårare", friend: "Match online", today: "Dagens rutnät" },
@@ -892,7 +902,7 @@ export const quizPage: Record<Locale, QuizPageWords> = {
     stats: ["クイズゲーム", "毎日新しい問題", "言語"],
     card: { label: "第3問 / 10問", q: "キャンベラはどの国の首都でしょう？", a: ["オーストラリア", "オーストリア", "ニュージーランド", "カナダ"], note: "毎日新しい問題" },
     show: "表示",
-    chips: ["すべて", "デイリー", "地理", "サッカー", "パーティー"],
+    chips: ["すべて", "デイリー", "雑学", "地理", "サッカー", "パーティー"],
     newTag: "新作",
     dailyTag: "デイリー",
     todayH2: "今日のクイズ",
@@ -956,6 +966,7 @@ export const quizPage: Record<Locale, QuizPageWords> = {
     games: {
       flags: { line: "10問ずつのレベルで国旗や首都を当てます。8問正解で次へ。今日の国旗は形だけを見て6回以内に当てます。", time: "2分", if: "地理が好き", friend: "ひとり", today: "今日の国旗" },
       mapquiz: { line: "地図上で国を探します。世界、9つの地域、または日本の都道府県も。", time: "5分", if: "地図を覚えたい", friend: "ひとり", today: "今日の地図" },
+      gkquiz: { line: "8つのジャンルから毎日10問の雑学クイズ。答えるたびに豆知識がつきます。", time: "3分", if: "いろいろな話題が好き", friend: "友だちとオンライン対戦", today: "今日の10問" },
       footballquiz: { line: "1本ごとに問題が出るPK戦。正解でゴール、相手より先に答えればセーブです。", time: "3分", if: "サクッと対戦したい", friend: "オンラインPK戦", today: "10本のPK" },
       guessfootballer: { line: "8回以内に謎の選手を当てます。答えるたびに国、リーグ、クラブ、ポジション、年齢が近いかわかります。", time: "3分", if: "サッカーをよく見る", friend: "オンラインで競争", today: "今日の選手" },
       footballgrid: { line: "クラブとクラブ、国、タイトルが交わるマスに選手を入れます。珍しい答えほど高得点。", time: "5分", if: "難しいパズルがしたい", friend: "オンライン対戦", today: "今日のグリッド" },
@@ -974,7 +985,7 @@ export const quizPage: Record<Locale, QuizPageWords> = {
     stats: ["퀴즈 게임", "매일 새 문제", "개 언어"],
     card: { label: "10문제 중 3번", q: "캔버라는 어느 나라의 수도일까요?", a: ["오스트레일리아", "오스트리아", "뉴질랜드", "캐나다"], note: "매일 새로운 문제" },
     show: "보기",
-    chips: ["전체", "데일리", "지리", "축구", "파티"],
+    chips: ["전체", "데일리", "상식", "지리", "축구", "파티"],
     newTag: "신작",
     dailyTag: "데일리",
     todayH2: "오늘의 퀴즈",
@@ -1038,6 +1049,7 @@ export const quizPage: Record<Locale, QuizPageWords> = {
     games: {
       flags: { line: "10문제씩 레벨마다 국기나 수도를 맞힙니다. 8개를 맞히면 다음 레벨. 오늘의 국기는 모양만 보고 6번 안에 맞힙니다.", time: "2분", if: "지리를 좋아한다면", friend: "혼자", today: "오늘의 국기" },
       mapquiz: { line: "지도에서 나라를 찾으세요. 세계, 9개 지역, 또는 대한민국 시·도까지.", time: "5분", if: "지도를 익히고 싶다면", friend: "혼자", today: "오늘의 지도" },
+      gkquiz: { line: "여덟 분야에서 매일 10문제가 나오는 상식 퀴즈. 답할 때마다 짧은 상식이 나와요.", time: "3분", if: "이것저것 다 좋아한다면", friend: "친구와 온라인 대결", today: "오늘의 10문제" },
       footballquiz: { line: "한 번 찰 때마다 문제가 나오는 승부차기. 맞히면 골, 상대보다 먼저 답하면 선방입니다.", time: "3분", if: "빠른 대결을 원한다면", friend: "온라인 승부차기", today: "10번의 킥" },
       guessfootballer: { line: "8번 안에 수수께끼 선수를 맞히세요. 답할 때마다 나라, 리그, 클럽, 포지션, 나이가 가까운지 알려 줍니다.", time: "3분", if: "축구를 즐겨 본다면", friend: "온라인 경주", today: "오늘의 선수" },
       footballgrid: { line: "클럽과 클럽, 나라, 우승이 만나는 칸마다 선수를 쓰세요. 드문 답일수록 점수가 좋습니다.", time: "5분", if: "더 어려운 퍼즐을 원한다면", friend: "온라인 대결", today: "오늘의 그리드" },

@@ -23,7 +23,7 @@ const UPRIGHT = new Set([
   "chinesecheckers", "yutnori", "janggi", "shogi", "go", "connect4", "reversi", "isolation", "brickbreaker", "pinball", "airhockey", "pingpong", "tabletennis", "whackamole", "spacerocks", "rivercrossing", "snake", "yatzy", "morris", "dotsandboxes",
   "farkle", "shutthebox", "bingo",
   "minesweeper", "xmasquiz", "mapquiz", "typing",
-  "footballgrid", "guessfootballer", "footballbingo", "footballquiz",
+  "footballgrid", "guessfootballer", "footballbingo", "footballquiz", "gkquiz",
 ]);
 
 /**
@@ -71,6 +71,7 @@ const GuessFootballer = dynamic(() => withSlices(import("@/games/guessfootballer
 const FootballBingo = dynamic(() => withSlices(import("@/games/footballbingo/FootballBingo")).then((m) => m.FootballBingo));
 const Goalkeeper = dynamic(() => withSlices(import("@/games/goalkeeper/Goalkeeper")).then((m) => m.Goalkeeper));
 const FootballQuiz = dynamic(() => withSlices(import("@/games/footballquiz/FootballQuiz")).then((m) => m.FootballQuiz));
+const GkQuiz = dynamic(() => withSlices(import("@/games/gkquiz/GkQuiz")).then((m) => m.GkQuiz));
 const FootballGrid = dynamic(() => withSlices(import("@/games/footballgrid/FootballGrid")).then((m) => m.FootballGrid));
 const ColorLines = dynamic(() => withSlices(import("@/games/colorlines/ColorLines")).then((m) => m.ColorLines));
 const Maze = dynamic(() => withSlices(import("@/games/maze/Maze")).then((m) => m.Maze));
@@ -313,6 +314,8 @@ function GameSwitchInner({ id, locale, v, deck, fallback }: { id: string; locale
         <Goalkeeper locale={locale} />
       ) : id === "footballquiz" ? (
         <FootballQuiz locale={locale} />
+      ) : id === "gkquiz" ? (
+        <GkQuiz locale={locale} />
       ) : id === "guessfootballer" ? (
         <GuessFootballer locale={locale} />
       ) : id === "colorlines" ? (

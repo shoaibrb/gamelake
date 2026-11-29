@@ -294,6 +294,28 @@ const nl: GuideSet = {
         ["Is er elke dag een nieuwe quiz?", "Ja, tien dezelfde strafschoppen voor iedereen, één poging per dag."],
       ],
     },
+    gkquiz: {
+      intro:
+        "Speel de algemene kennis quiz gratis online: elke dag tien vragen over wetenschap, geschiedenis, aardrijkskunde, kunst en boeken, sport, natuur, eten en ruimte. Elke vraag heeft vier antwoorden en 15 seconden; een goed antwoord levert 100 punten op en tot 50 extra voor snelheid, en na elke vraag zie je een weetje. De quiz van vandaag is voor iedereen gelijk en wisselt om middernacht, oefenrondes staan altijd open, en SPEEL EEN WEDSTRIJD zet je tegenover een tegenstander met dezelfde tien vragen.",
+      howTo: [
+        "Lees de vraag en tik op een van de vier antwoorden voor de tijd om is. Op een computer kun je ook 1 tot 4 indrukken.",
+        "Een goed antwoord levert 100 punten op en tot 50 extra voor snelheid. Fout of geen antwoord levert niets op.",
+        "Na elk antwoord kleurt het goede groen en verschijnt een weetje. Tik op Volgende voor de volgende vraag.",
+        "Eén keer per dag kan Hops twee foute antwoorden wegstrepen in de quiz van vandaag of een oefenronde. Goed met zijn hulp telt half.",
+      ],
+      tips: [
+        "Antwoord zodra je het zeker weet: de snelheidsbonus zakt elke seconde, en over tien vragen scheelt dat veel.",
+        "Lees alle vier de antwoorden voor je tikt. De foute lijken goed, zoals een buurland of een schilder uit dezelfde tijd.",
+        "Bewaar de hulp van Hops voor een lastig onderwerp: je krijgt die maar één keer per dag.",
+        "Het register op de computer (of de eindkaart op je telefoon) laat zien welke onderwerpen je goed had. Oefen de rest.",
+      ],
+      faq: [
+        ["Hoe werkt de algemene kennis quiz?", "Elke dag zijn er tien vragen uit acht onderwerpen, met vier antwoorden en 15 seconden. Een goed antwoord is 100 punten plus tot 50 voor snelheid, dus het maximum is 1.500."],
+        ["Is er elke dag een nieuwe quiz?", "Ja. De tien vragen van vandaag zijn voor iedereen gelijk en wisselen om middernacht. De 200 vragen komen elke ronde in een nieuwe volgorde, dus je ziet wekenlang geen vraag terug."],
+        ["Kan ik met een vriend spelen?", "Ja. Speel met een vriend geeft je een code en een link; jullie krijgen dezelfde tien vragen, ook in verschillende talen, en de meeste punten winnen."],
+        ["Wie schrijft de vragen?", "Ze zijn geschreven voor GameLake en gecontroleerd in naslagwerken, met een weetje bij elk antwoord. Elke vraag staat in alle twaalf talen van de site."],
+      ],
+    },
     footballgrid: {
       intro:
         "Speel gratis Football Grid: voetbal boter-kaas-en-eieren waarin elk vakje een vraag is. Elke rij en elke kolom is een land, een club of een prestatie zoals het WK winnen, en jij noemt een voetballer die bij allebei past. Elke dag verschijnt er een nieuw rooster voor iedereen, hoe zeldzamer je antwoorden hoe beter je score, en SPEEL EEN WEDSTRIJD zet je tegenover een tegenstander in een 1 tegen 1 waarin drie op een rij wint.",

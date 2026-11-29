@@ -293,6 +293,28 @@ const it: GuideSet = {
         ["C'è un quiz nuovo ogni giorno?", "Sì, dieci rigori uguali per tutti, un tentativo al giorno."],
       ],
     },
+    gkquiz: {
+      intro:
+        "Gioca gratis al quiz di cultura generale: dieci domande al giorno di scienza, storia, geografia, arte e libri, sport, natura, cibo e spazio. Ogni domanda ha quattro risposte e 15 secondi; una risposta giusta vale 100 punti e fino a 50 in più per la velocità, e dopo ognuna compare una curiosità. Il quiz di oggi è uguale per tutti e cambia a mezzanotte, i round di allenamento sono sempre aperti e GIOCA UNA PARTITA ti mette contro un avversario sulle stesse dieci domande.",
+      howTo: [
+        "Leggi la domanda e tocca una delle quattro risposte prima che scada il tempo. Al computer puoi anche premere da 1 a 4.",
+        "Una risposta giusta vale 100 punti e fino a 50 in più per la velocità. Sbagliare o non rispondere non dà punti.",
+        "Dopo ogni risposta, quella giusta diventa verde e compare una curiosità. Tocca Avanti per la domanda dopo.",
+        "Una volta al giorno Hops può togliere due risposte sbagliate nel quiz di oggi o in un allenamento. Una risposta giusta con il suo aiuto vale la metà.",
+      ],
+      tips: [
+        "Rispondi appena sei sicuro: il bonus velocità cala ogni secondo e su dieci domande si sente.",
+        "Leggi tutte e quattro le risposte prima di toccare. Quelle sbagliate sembrano giuste, come un paese vicino o un pittore della stessa epoca.",
+        "Tieni l'aiuto di Hops per un tema difficile: ce l'hai una sola volta al giorno.",
+        "L'indice al computer (o la carta finale sul telefono) mostra in quali temi hai indovinato. Allenati su quelli sbagliati.",
+      ],
+      faq: [
+        ["Come funziona il quiz di cultura generale?", "Ogni giorno ci sono dieci domande da otto temi, con quattro risposte e 15 secondi per scegliere. Una risposta giusta vale 100 punti più fino a 50 per la velocità, quindi il massimo è 1.500."],
+        ["C'è un quiz nuovo ogni giorno?", "Sì. Le dieci domande di oggi sono uguali per tutti e cambiano a mezzanotte. Le 200 domande passano in un ordine nuovo a ogni giro, quindi non ne rivedrai una per settimane."],
+        ["Posso giocare con un amico?", "Sì. Gioca con un amico ti dà un codice e un link; avrete le stesse dieci domande, anche in lingue diverse, e vince chi fa più punti."],
+        ["Chi scrive le domande?", "Sono scritte per GameLake e controllate su opere di consultazione, con una curiosità per ogni risposta. Ogni domanda esiste in tutte le dodici lingue del sito."],
+      ],
+    },
     footballgrid: {
       intro:
         "Gioca gratis a Football Grid: un tris del calcio in cui ogni casella è una domanda. Ogni riga e ogni colonna è un paese, un club o un'impresa come vincere il Mondiale, e devi trovare un calciatore che vada bene per entrambe. Ogni giorno esce una griglia nuova per tutti, più le risposte sono rare più il punteggio è alto, e GIOCA UNA PARTITA ti mette contro un avversario in un 1 contro 1 dove vince chi fa tris.",

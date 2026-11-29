@@ -59,7 +59,7 @@ export function QuizGamesView({ locale }: { locale: Locale }) {
   const nameOf = (id: string) => games.find((g) => g.id === id)?.name[locale] ?? id;
   const fill = (s: string) => s.replace(/\{(\w+)\}/g, (m, id: string) => ((QUIZ_IDS as readonly string[]).includes(id) ? nameOf(id) : m));
   const gw = (g: Game) => p.games[g.id as QuizId];
-  const kindName = { geo: p.chips[2], football: p.chips[3], party: p.chips[4] };
+  const kindName = { trivia: p.chips[2], geo: p.chips[3], football: p.chips[4], party: p.chips[5] };
   const kindOf = (id: QuizId) => kindName[QUIZ_KIND[id]];
   const vars = QUIZ_VARIANTS.flatMap((id) => variants.filter((v) => v.id === id));
   const wallItems: Omit<WallTile, "big">[] = [
@@ -110,7 +110,7 @@ export function QuizGamesView({ locale }: { locale: Locale }) {
   };
   const cards: Card[] = [
     ...list.map((g) => ({ key: g.id, game: g.id, href: href(locale, g), img: coverUrl(g.art), name: g.name[locale], line: gw(g).line, time: gw(g).time, modes: modesOf(g) })),
-    ...(nyv && xq
+    ...(nyv && xq && list.length % 2
       ? [{ key: nyv.id, game: xq.id, href: variantHref(locale, nyv), img: variantCoverUrl(nyv) ?? coverUrl(xq.art), name: nyv.name[locale], line: nyv.blurb[locale], time: gw(xq).time, modes: modesOf(xq, false) }]
       : []),
   ];
@@ -212,7 +212,7 @@ export function QuizGamesView({ locale }: { locale: Locale }) {
 
         <div className={q.inner}>
           <section className={q.wallSec} aria-label={p.h1}>
-            <FootballWall tiles={tiles} chips={p.chips} show={p.show} keys={["all", "daily", "geo", "football", "party"]} />
+            <FootballWall tiles={tiles} chips={p.chips} show={p.show} keys={["all", "daily", "trivia", "geo", "football", "party"]} />
           </section>
 
           <section className={q.sec} aria-labelledby="qz-today">

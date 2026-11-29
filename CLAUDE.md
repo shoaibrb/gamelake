@@ -4683,3 +4683,27 @@ Morning Paper game for every page except the Christmas and Valentine variants (t
   section (how-to-do-a-crossword-puzzle, 10 languages) is written by `articles_cover/apply.py` from `texts.py`.
 - Home hover clip `public/previews/crossword.mp4` = the real game being typed (`articles_cover/preview/rec.py`: out/ on 8791,
   frames of the grid while it types the across answers, then ffmpeg to 4 s 360²).
+
+## General Knowledge Quiz (30 Nov 2026)
+`src/games/gkquiz/` (id `gkquiz`; en /games/general-knowledge-quiz/, slugs on each market's head term in games.ts with the Ahrefs numbers;
+`indexIn` en fr de es tr it pt ja pl nl, sv and ko under 900). Look B "Pocket Encyclopedia" of the approved canvas "General Knowledge Quiz:
+looks and screens" (https://claude.ai/artifact/B8W2YG71rb9WUnMFiMUoUu): off-white paper #f4f1ea, black Fraunces type, a colour stripe per topic
+(`CAT_COLOR`), ruled answer rows with lettered circles, three columns on wide frames (`@container gk (min-width: 860px) and
+(min-aspect-ratio: 6/5)`). Own frame, no music, own paper sounds (`audio.ts` `gkSfx`), upright only (`UPRIGHT`).
+- Bank: 200 questions in the SAME order in all 12 languages (`bank/<l>.json`, rows [question, right, wrong ×3, fact], 25 per topic in
+  `CATS` order: science history geography art sport nature food space), written for GameLake, universal (no word-play questions), content
+  rules applied. Built by `/home/claude/tools/gk/build.py <repo>/src/games/gkquiz/bank` from `tools/gk/bank/<l>.py` (checks 200 × 6, four
+  distinct answers, a content scan). Same order everywhere = friends in different languages race the same questions; the table needs no text.
+  Changing a row's place changes every daily: only with a new `DAILY_FROM`.
+- `engine.ts` (pure, shared with the table): `dailyRound(day)` (shuffled walk per lap from `DAILY_FROM` 2026-12-01), `seededRound` (≤ 2 a
+  topic), answer order `o` per question from the seed, `points` 100 + up to 50 for speed in `Q_MS` 15 s (a hinted answer half), `crossOut`
+  (Hops' hint: two wrong answers, once per daily or practice round, never in a match), `botAnswer` (the rival's chance per topic), `gkScore`.
+- Modes: Daily (one go; a question is saved as a miss the moment it shows, so leaving to look it up doesn't help; `gl-gkquiz-daily-<day>`,
+  board `gkquiz-daily`), Practice (`gkquiz-medium`, practice), PLAY A MATCH (persona rival `newRival`, Online board via `browserOnline`),
+  Play a friend = race plugin `tables/src/plugins/gkquiz.ts` (score race 200 s; `pub` = the questions and their order, the browser sends
+  `{i, pick}`, ≥ 600 ms apart, the next question's clock starts `SHOW_MS` 3000 after an answer = the page's `REVEAL_MS`). Known trade-off: the
+  answer order is public, so a modified page could read which is right.
+- Quiz hub: QUIZ_IDS + kind `trivia` (new first chip after Daily in quizPage.ts, 12 languages); the wall keeps 9 tiles (xmasquiz-emoji left
+  the wall) and the New Year card only shows when the quiz count is odd. Cover drawn by `/home/claude/tools/gk/cover/` (_gkcover.html + shot.py,
+  served from public/ for the fonts). Guide how-to-play-general-knowledge-quiz (en), page guides in 12 (`/home/claude/tools/gk/guides.py`,
+  `splice.py`). Test hook `window.__gk` with `__GL_TEST__`.

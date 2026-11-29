@@ -294,6 +294,28 @@ const pl: GuideSet = {
         ["Czy codziennie jest nowy quiz?", "Tak, dziesięć tych samych karnych dla wszystkich, jedna próba dziennie."],
       ],
     },
+    gkquiz: {
+      intro:
+        "Zagraj za darmo w quiz wiedzy ogólnej: dziesięć pytań dziennie z nauki, historii, geografii, sztuki i książek, sportu, przyrody, jedzenia i kosmosu. Każde pytanie ma cztery odpowiedzi i 15 sekund; dobra odpowiedź to 100 punktów i do 50 więcej za szybkość, a po każdej pojawia się ciekawostka. Dzisiejszy quiz jest taki sam dla wszystkich i zmienia się o północy, rundy treningowe są zawsze otwarte, a ZAGRAJ MECZ stawia cię przeciw rywalowi z tymi samymi dziesięcioma pytaniami.",
+      howTo: [
+        "Przeczytaj pytanie i dotknij jednej z czterech odpowiedzi, zanim skończy się czas. Na komputerze możesz też wciskać klawisze 1–4.",
+        "Dobra odpowiedź to 100 punktów i do 50 więcej za szybkość. Zła albo brak odpowiedzi nic nie daje.",
+        "Po każdej odpowiedzi dobra robi się zielona i pojawia się ciekawostka. Dotknij Dalej, by przejść do kolejnej.",
+        "Raz dziennie Hops może skreślić dwie złe odpowiedzi w dzisiejszym quizie albo w treningu. Trafienie z jego pomocą liczy się za pół.",
+      ],
+      tips: [
+        "Odpowiadaj, gdy tylko masz pewność: premia za szybkość spada co sekundę i przez dziesięć pytań robi różnicę.",
+        "Przeczytaj wszystkie cztery odpowiedzi przed dotknięciem. Złe wyglądają na dobre, jak sąsiedni kraj albo malarz z tej samej epoki.",
+        "Zostaw pomoc Hopsa na trudny temat: masz ją tylko raz dziennie.",
+        "Indeks na komputerze (albo karta końcowa na telefonie) pokazuje, które tematy ci poszły. Trenuj te, w których się pomyliłeś.",
+      ],
+      faq: [
+        ["Jak działa quiz wiedzy ogólnej?", "Codziennie jest dziesięć pytań z ośmiu tematów, każde z czterema odpowiedziami i 15 sekundami. Dobra odpowiedź to 100 punktów plus do 50 za szybkość, więc maksimum to 1500."],
+        ["Czy codziennie są nowe pytania?", "Tak. Dzisiejsze dziesięć pytań jest takich samych dla wszystkich i zmienia się o północy. 200 pytań przechodzi w nowej kolejności w każdej rundzie, więc przez tygodnie nie zobaczysz powtórki."],
+        ["Czy mogę zagrać ze znajomym?", "Tak. Zagraj ze znajomym daje kod i link; dostajecie te same dziesięć pytań, nawet w różnych językach, a wygrywa więcej punktów."],
+        ["Kto pisze pytania?", "Są napisane dla GameLake i sprawdzone w źródłach, z ciekawostką do każdej odpowiedzi. Każde pytanie jest we wszystkich dwunastu językach strony."],
+      ],
+    },
     footballgrid: {
       intro:
         "Zagraj za darmo w Football Grid: piłkarskie kółko i krzyżyk, w którym każde pole to pytanie. Każdy wiersz i każda kolumna to kraj, klub albo osiągnięcie, na przykład mistrzostwo świata, a ty podajesz piłkarza, który pasuje do obu. Codziennie wychodzi nowa plansza dla wszystkich, im rzadsze odpowiedzi, tym lepszy wynik, a ZAGRAJ MECZ stawia cię przeciw rywalowi w meczu 1 na 1, w którym wygrywają trzy pola w rzędzie.",

@@ -9,6 +9,7 @@ export type TodayItem = { id: string; href: string; img: string | null; name: st
 
 /** Each quiz's own record of today's daily (written by the game as soon as today's round is played). */
 const KEY: Record<string, string> = {
+  gkquiz: "gl-gkquiz-daily-",
   flags: "gl-flags-daily-",
   mapquiz: "gl-mapquiz-daily-",
   footballgrid: "gl-fgrid-daily-",

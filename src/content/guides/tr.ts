@@ -295,6 +295,28 @@ const tr: GuideSet = {
         ["Her gün yeni sorular var mı?", "Evet, herkes için aynı on penaltı, günde bir hak."],
       ],
     },
+    gkquiz: {
+      intro:
+        "Genel kültür sorularını ücretsiz oyna: her gün bilim, tarih, coğrafya, sanat ve kitaplar, spor, doğa, yemek ve uzaydan on soru. Her sorunun dört şıkkı ve 15 saniyesi var; doğru cevap 100 puan ve hız için 50 puana kadar fazlası getirir, her sorudan sonra kısa bir bilgi çıkar. Bugünün yarışması herkes için aynıdır ve gece yarısı değişir, alıştırma turları her zaman açıktır, MAÇ OYNA ise seni aynı on soruda bir rakiple karşılaştırır.",
+      howTo: [
+        "Soruyu oku ve süre bitmeden dört şıktan birine dokun. Bilgisayarda 1–4 tuşlarını da kullanabilirsin.",
+        "Doğru cevap 100 puan ve hız için 50 puana kadar daha getirir. Yanlış cevap ya da cevapsız soru puan getirmez.",
+        "Her cevaptan sonra doğru şık yeşile döner ve kısa bir bilgi çıkar. Sonraki soru için Sonraki'ye dokun.",
+        "Günde bir kez Hops, bugünün yarışmasında ya da alıştırmada iki yanlış şıkkı eleyebilir. Onun yardımıyla bilinen soru yarım puan getirir.",
+      ],
+      tips: [
+        "Emin olduğun anda cevapla: hız bonusu her saniye düşer ve on soruda fark yaratır.",
+        "Dokunmadan önce dört şıkkı da oku. Yanlışlar doğru gibi görünür: komşu bir ülke ya da aynı dönemden bir ressam gibi.",
+        "Hops'un yardımını zorlandığın bir konuya sakla: günde yalnızca bir kez var.",
+        "Bilgisayardaki dizin (telefonda bitiş kartı) hangi konularda bildiğini gösterir. Kaçırdıklarında alıştırma yap.",
+      ],
+      faq: [
+        ["Genel kültür yarışması nasıl oynanır?", "Her gün sekiz konudan on soru gelir; her birinin dört şıkkı ve 15 saniyesi vardır. Doğru cevap 100 puan ve hız için 50 puana kadar fazlası getirir, yani en yüksek puan 1.500'dür."],
+        ["Her gün yeni sorular var mı?", "Evet. Bugünün on sorusu herkes için aynıdır ve gece yarısı değişir. 200 soru her turda yeni bir sırayla gelir, bu yüzden haftalarca aynı soruyu görmezsin."],
+        ["Arkadaşımla oynayabilir miyim?", "Evet. Arkadaşınla oyna sana bir kod ve bağlantı verir; farklı dillerde oynasanız da ikiniz aynı on soruyu alırsınız ve çok puan alan kazanır."],
+        ["Soruları kim yazıyor?", "Sorular GameLake için yazıldı ve kaynak eserlerle kontrol edildi; her cevabın kısa bir bilgisi var. Her soru sitenin on iki dilinde de bulunur."],
+      ],
+    },
     footballgrid: {
       intro:
         "Football Grid'i ücretsiz oyna: her karenin bir soru olduğu futbol XOX'u. Her satır ve sütun bir ülke, bir kulüp ya da Dünya Kupası kazanmak gibi bir başarı; ikisine de uyan bir futbolcu yazıyorsun. Her gün herkes için yeni bir tablo çıkar, cevapların ne kadar nadirse puanın o kadar iyi olur, MAÇ YAP ise seni üçü yan yana yapanın kazandığı 1'e 1 bir maçta bir rakiple eşleştirir.",

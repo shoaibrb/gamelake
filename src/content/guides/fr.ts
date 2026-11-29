@@ -295,6 +295,28 @@ const fr: GuideSet = {
         ["Y a-t-il un nouveau quiz chaque jour ?", "Oui, dix tirs identiques pour tous, un essai par jour."],
       ],
     },
+    gkquiz: {
+      intro:
+        "Joue gratuitement au quiz de culture générale : dix questions par jour de sciences, histoire, géographie, arts et livres, sport, nature, cuisine et espace. Chaque question a quatre réponses et 15 secondes ; une bonne réponse rapporte 100 points et jusqu'à 50 de plus pour la vitesse, et après chacune une anecdote s'affiche. Le quiz du jour est le même pour tout le monde et change à minuit, les parties d'entraînement sont toujours ouvertes et JOUER UN MATCH t'oppose à un adversaire sur les mêmes dix questions.",
+      howTo: [
+        "Lis la question et touche l'une des quatre réponses avant la fin du temps. Sur ordinateur, tu peux aussi appuyer sur 1 à 4.",
+        "Une bonne réponse rapporte 100 points et jusqu'à 50 de plus pour la vitesse. Une mauvaise réponse ou pas de réponse ne rapporte rien.",
+        "Après chaque réponse, la bonne passe au vert et une anecdote s'affiche. Touche Suivante pour continuer.",
+        "Une fois par jour, Hops peut barrer deux mauvaises réponses dans le quiz du jour ou une partie d'entraînement. Une bonne réponse avec son aide rapporte moitié moins.",
+      ],
+      tips: [
+        "Réponds dès que tu es sûr : le bonus de vitesse baisse chaque seconde et ça compte sur dix questions.",
+        "Lis les quatre réponses avant de toucher. Les mauvaises ont l'air justes, comme un pays voisin ou un peintre de la même époque.",
+        "Garde l'aide de Hops pour un thème difficile : tu ne l'as qu'une fois par jour.",
+        "L'index sur ordinateur (ou la carte de fin sur mobile) montre les thèmes réussis. Entraîne-toi sur ceux que tu as ratés.",
+      ],
+      faq: [
+        ["Comment marche le quiz de culture générale ?", "Chaque jour, dix questions de huit thèmes, avec quatre réponses et 15 secondes pour choisir. Une bonne réponse vaut 100 points plus jusqu'à 50 pour la vitesse, donc le maximum est 1 500."],
+        ["Y a-t-il un nouveau quiz chaque jour ?", "Oui. Les dix questions du jour sont les mêmes pour tous et changent à minuit. Les 200 questions passent dans un nouvel ordre à chaque tour, tu ne reverras donc pas la même avant des semaines."],
+        ["Peut-on jouer avec un ami ?", "Oui. Jouer avec un ami te donne un code et un lien ; vous avez les mêmes dix questions, même dans deux langues différentes, et le plus de points gagne."],
+        ["Qui écrit les questions ?", "Elles sont écrites pour GameLake et vérifiées dans des ouvrages de référence, avec une anecdote pour chaque réponse. Chaque question existe dans les douze langues du site."],
+      ],
+    },
     footballgrid: {
       intro:
         "Joue gratuitement à Football Grid : un morpion foot où chaque case est une question. Chaque ligne et chaque colonne est un pays, un club ou un exploit comme gagner la Coupe du monde, et tu dois trouver un footballeur qui colle aux deux. Une nouvelle grille sort chaque jour pour tout le monde, plus tes réponses sont rares plus ton score est bon, et JOUER UN MATCH t'oppose à un adversaire en 1 contre 1 où trois cases alignées gagnent.",

@@ -304,6 +304,28 @@ const en: GuideSet = {
         ["Is it free, and who do I play against?", "It is free on phone and computer with no download. PLAY A MATCH finds an opponent in seconds; Play a friend gives you a code to send to someone you know."],
       ],
     },
+    gkquiz: {
+      intro:
+        "Play the General Knowledge Quiz free online: ten questions a day on science, history, geography, art and books, sport, nature, food and space. Every question has four answers and 15 seconds on the clock, a right answer scores 100 points plus up to 50 for speed, and after each one you get a short fact to remember. Today's quiz is the same for everyone and changes at midnight, practice rounds are always open, and PLAY A MATCH puts you against an opponent on the same ten questions.",
+      howTo: [
+        "Read the question and tap one of the four answers before the clock runs out. On a computer you can also press 1 to 4.",
+        "A right answer scores 100 points and up to 50 more for speed. A wrong answer or no answer scores nothing.",
+        "After each answer the right one turns green and a short fact appears. Tap Next for the following question.",
+        "Once a day Hops can cross out two wrong answers in today's quiz or a practice round. A question you get right with his help scores half.",
+      ],
+      tips: [
+        "Answer the moment you're sure: the speed bonus falls every second, and it adds up over ten questions.",
+        "Read all four answers before you tap. Wrong answers are written to look right, such as a neighbouring country or a famous painter of the same time.",
+        "Save Hops' help for a topic you find hard: you only get it once a day.",
+        "The index on a computer (or the end card on a phone) shows which topics you got right. Play practice rounds on the ones you missed.",
+      ],
+      faq: [
+        ["How does the General Knowledge Quiz work?", "Each day has ten questions from eight topics, with four answers each and 15 seconds to choose. A right answer scores 100 points plus up to 50 for speed, so the best score is 1,500."],
+        ["Is there a new quiz every day?", "Yes. Today's ten questions are the same for everyone and change at midnight your time. The 200 questions are walked in a new order each lap, so you won't see one again for weeks."],
+        ["Can I play general knowledge questions with a friend?", "Yes. Play a friend gives you a code and a link; you both get the same ten questions, even if you play in different languages, and the most points win. PLAY A MATCH finds you an opponent in seconds."],
+        ["Who writes the questions?", "They are written for GameLake and checked against standard references, with a short fact for every answer. Each question exists in all twelve languages of the site."],
+      ],
+    },
     footballgrid: {
       intro:
         "Play Football Grid free online: a football tic tac toe where every square is a question. Each row and each column is a country, a club or a feat such as winning the World Cup, and you name a footballer who fits both. A new grid comes out every day for everyone, the rarer your answers the better your score, and PLAY A MATCH puts you against an opponent in a 1v1 where three squares in a row wins.",

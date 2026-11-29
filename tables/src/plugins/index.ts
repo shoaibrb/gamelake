@@ -53,6 +53,7 @@ import { footballgrid } from "./footballgrid";
 import { guessfootballer } from "./guessfootballer";
 import { footballbingo } from "./footballbingo";
 import { footballquiz } from "./footballquiz";
+import { gkquiz } from "./gkquiz";
 import { goalkeeper } from "./goalkeeper";
 import { shogi } from "./shogi";
 import { koikoi } from "./koikoi";
@@ -176,6 +177,7 @@ export const PLUGINS: Record<TableGame, Plugin> = {
   guessfootballer,
   footballbingo,
   footballquiz,
+  gkquiz,
   goalkeeper,
   shogi,
   koikoi,

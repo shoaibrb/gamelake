@@ -182,6 +182,7 @@ export const TABLE_GAMES = {
   goalkeeper: { kind: "race", seats: { min: 2, max: 2 }, race: "score", duration: 360 },
   footballbingo: { kind: "race", seats: { min: 2, max: 2 }, race: "score", duration: 420 },
   footballquiz: { kind: "race", seats: { min: 2, max: 2 }, race: "score", duration: 180 },
+  gkquiz: { kind: "race", seats: { min: 2, max: 2 }, race: "score", duration: 200 },
   colorlines: { kind: "race", seats: { min: 2, max: 2 }, race: "score", duration: 900 },
   // Shogi: 1v1, a minute a move (resigning is an act)
   shogi: { kind: "turn", seats: { min: 2, max: 2 }, turnS: 60 },

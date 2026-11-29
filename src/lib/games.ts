@@ -1863,6 +1863,36 @@ export const games: Game[] = [
     },
   },
   {
+    id: "gkquiz",
+    art: "gkquiz",
+    category: "word",
+    daily: true,
+    original: true,
+    // SEO (Ahrefs, Wojciech workspace, 29 Nov 2026; project doc gamelake-quiz-category-research): UK general knowledge quiz
+    // 48K KD 0, FR quiz culture générale 31K KD 23, DE allgemeinwissen quiz 21K KD 6, ES preguntas de cultura general 18K
+    // KD 1, TR genel kültür soruları 18K KD 0, IT quiz cultura generale 11K KD 0, BR perguntas de conhecimentos gerais
+    // 7.8K, JP 雑学クイズ 7.0K, PL quiz wiedzy ogólnej 3.3K, NL algemene kennis quiz 1.4K. SE allmänbildning quiz 450 and
+    // KR (nothing) are under 900: their pages work but aren't indexed. 200 questions written for GameLake, the same in
+    // every language (bank/<locale>.json).
+    indexIn: ["en", "fr", "de", "es", "tr", "it", "pt", "ja", "pl", "nl"],
+    name: { en: "General Knowledge Quiz", es: "Preguntas de Cultura General", pt: "Quiz de Conhecimentos Gerais", tr: "Genel Kültür Soruları", fr: "Quiz de Culture Générale", de: "Allgemeinwissen-Quiz", it: "Quiz di Cultura Generale", pl: "Quiz Wiedzy Ogólnej", nl: "Algemene Kennis Quiz", sv: "Allmänbildningsquiz", ja: "雑学クイズ", ko: "상식 퀴즈" },
+    slug: { en: "general-knowledge-quiz", es: "preguntas-de-cultura-general", pt: "perguntas-de-conhecimentos-gerais", tr: "genel-kultur-sorulari", fr: "quiz-culture-generale", de: "allgemeinwissen-quiz", it: "quiz-cultura-generale", pl: "quiz-wiedzy-ogolnej", nl: "algemene-kennis-quiz", sv: "allmanbildning-quiz", ja: "zatsugaku-quiz", ko: "general-knowledge-quiz" },
+    blurb: {
+      en: "Ten questions a day on science, history, geography, art, sport, nature, food and space. Quicker right answers score more; play today's quiz, a match or a friend.",
+      es: "Diez preguntas al día de ciencia, historia, geografía, arte, deporte, naturaleza, comida y espacio. Cuanto antes aciertes, más puntos: juega el quiz de hoy, una partida o contra un amigo.",
+      pt: "Dez perguntas por dia de ciência, história, geografia, arte, esporte, natureza, comida e espaço. Quanto mais rápido acertar, mais pontos: jogue o quiz de hoje, uma partida ou com um amigo.",
+      tr: "Bilim, tarih, coğrafya, sanat, spor, doğa, yemek ve uzaydan her gün on soru. Hızlı doğru cevap daha çok puan getirir: bugünün yarışmasını, bir maçı ya da arkadaşınla oyna.",
+      fr: "Dix questions par jour de sciences, histoire, géographie, arts, sport, nature, cuisine et espace. Plus tu réponds vite, plus tu marques : joue le quiz du jour, un match ou contre un ami.",
+      de: "Zehn Fragen am Tag zu Wissenschaft, Geschichte, Geografie, Kunst, Sport, Natur, Essen und Weltraum. Schnelle richtige Antworten bringen mehr Punkte: Quiz des Tages, Match oder gegen Freunde.",
+      it: "Dieci domande al giorno di scienza, storia, geografia, arte, sport, natura, cibo e spazio. Più rispondi in fretta, più punti fai: gioca il quiz di oggi, una partita o contro un amico.",
+      pl: "Dziesięć pytań dziennie z nauki, historii, geografii, sztuki, sportu, przyrody, jedzenia i kosmosu. Szybkie trafienia dają więcej punktów: dzisiejszy quiz, mecz albo gra ze znajomym.",
+      nl: "Elke dag tien vragen over wetenschap, geschiedenis, aardrijkskunde, kunst, sport, natuur, eten en ruimte. Sneller goed is meer punten: speel de quiz van vandaag, een wedstrijd of tegen een vriend.",
+      sv: "Tio frågor om dagen om vetenskap, historia, geografi, konst, sport, natur, mat och rymden. Snabba rätta svar ger mer poäng: spela dagens quiz, en match eller mot en vän.",
+      ja: "科学・歴史・地理・芸術・スポーツ・自然・食べ物・宇宙から毎日10問。早く正解するほど高得点。今日のクイズ、対戦、友だちとの勝負で遊べます。",
+      ko: "과학, 역사, 지리, 예술, 스포츠, 자연, 음식, 우주에서 매일 10문제. 빨리 맞힐수록 점수가 높아요. 오늘의 퀴즈, 대결, 친구와 대결로 즐겨 보세요.",
+    },
+  },
+  {
     id: "goalkeeper",
     art: "goalkeeper",
     category: "arcade",

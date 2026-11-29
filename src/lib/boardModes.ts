@@ -91,6 +91,7 @@ export const BOARD_TABS: Record<string, BoardTab[]> = {
   guessfootballer: [{ id: "daily" }],
   footballbingo: [{ id: "daily" }],
   footballquiz: [{ id: "daily" }],
+  gkquiz: [{ id: "daily" }],
   goalkeeper: [{ id: "daily" }],
   // Word Hive and Fruit Merge have no difficulty: the daily and the free game
   wordhive: [{ id: "daily" }, { id: "solo", label: PRACTICE }],

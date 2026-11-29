@@ -3585,6 +3585,49 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "Football bingo, free in your browser: a footballer every 7 seconds, stick him on a slot he fits (club, country, league, trophy) and fill the album page. A new card every day and 1v1 matches.",
     },
   },
+  gkquiz: {
+    // Each market's head term (Ahrefs in games.ts): general knowledge quiz, quiz culture générale, allgemeinwissen quiz, preguntas de cultura general, genel kültür soruları …
+    en: {
+      title: "General Knowledge Quiz: 10 Daily Trivia Questions",
+      description: "A free general knowledge quiz in your browser: ten new questions every day on science, history, geography, art, sport, nature, food and space, with a fact after each answer. Practice rounds and 1v1 matches.",
+    },
+    fr: {
+      title: "Quiz de Culture Générale : 10 questions par jour",
+      description: "Un quiz de culture générale gratuit dans le navigateur : dix nouvelles questions chaque jour (sciences, histoire, géographie, arts, sport, nature, cuisine, espace) et une anecdote après chaque réponse. Entraînement et duels.",
+    },
+    de: {
+      title: "Allgemeinwissen Quiz: 10 neue Fragen jeden Tag",
+      description: "Ein kostenloses Allgemeinwissen-Quiz im Browser: jeden Tag zehn neue Fragen zu Wissenschaft, Geschichte, Geografie, Kunst, Sport, Natur, Essen und Weltraum, mit einem Fakt nach jeder Antwort. Übungsrunden und Duelle.",
+    },
+    es: {
+      title: "Preguntas de Cultura General: quiz diario gratis",
+      description: "Preguntas de cultura general gratis en el navegador: diez nuevas cada día de ciencia, historia, geografía, arte, deporte, naturaleza, comida y espacio, con un dato curioso tras cada respuesta. Práctica y duelos 1 contra 1.",
+    },
+    tr: {
+      title: "Genel Kültür Soruları: Her Gün 10 Yeni Soru",
+      description: "Tarayıcında ücretsiz genel kültür soruları: bilim, tarih, coğrafya, sanat, spor, doğa, yemek ve uzaydan her gün on yeni soru, her cevaptan sonra kısa bir bilgi. Alıştırma turları ve birebir maçlar.",
+    },
+    it: {
+      title: "Quiz di Cultura Generale: 10 domande al giorno",
+      description: "Un quiz di cultura generale gratis nel browser: dieci domande nuove ogni giorno su scienza, storia, geografia, arte, sport, natura, cibo e spazio, con una curiosità dopo ogni risposta. Allenamento e sfide 1 contro 1.",
+    },
+    pt: {
+      title: "Perguntas de Conhecimentos Gerais: Quiz Diário",
+      description: "Perguntas de conhecimentos gerais grátis no navegador: dez novas por dia de ciência, história, geografia, arte, esporte, natureza, comida e espaço, com uma curiosidade depois de cada resposta. Treino e duelos 1 contra 1.",
+    },
+    ja: {
+      title: "雑学クイズ：毎日10問の無料クイズ",
+      description: "ブラウザで遊べる無料の雑学クイズ。科学・歴史・地理・芸術・スポーツ・自然・食べ物・宇宙から毎日10問、答えるたびに豆知識つき。練習ラウンドや1対1の対戦も。",
+    },
+    pl: {
+      title: "Quiz Wiedzy Ogólnej: 10 pytań każdego dnia",
+      description: "Darmowy quiz wiedzy ogólnej w przeglądarce: codziennie dziesięć nowych pytań z nauki, historii, geografii, sztuki, sportu, przyrody, jedzenia i kosmosu, z ciekawostką po każdej odpowiedzi. Treningi i pojedynki 1 na 1.",
+    },
+    nl: {
+      title: "Algemene Kennis Quiz: elke dag 10 nieuwe vragen",
+      description: "Een gratis algemene kennis quiz in je browser: elke dag tien nieuwe vragen over wetenschap, geschiedenis, aardrijkskunde, kunst, sport, natuur, eten en ruimte, met een weetje na elk antwoord. Oefenrondes en 1-tegen-1-duels.",
+    },
+  },
   footballquiz: {
     // Each market's own term (Ahrefs in games.ts): football quiz, quiz foot, fußball quiz, quiz calcio, quiz de futebol, quiz de fútbol, voetbal quiz.
     en: {

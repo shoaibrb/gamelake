@@ -293,6 +293,28 @@ const sv: GuideSet = {
         ["Finns det ett nytt quiz varje dag?", "Ja, tio samma straffar för alla, ett försök om dagen."],
       ],
     },
+    gkquiz: {
+      intro:
+        "Spela allmänbildningsquizet gratis online: tio frågor om dagen om vetenskap, historia, geografi, konst och böcker, sport, natur, mat och rymden. Varje fråga har fyra svar och 15 sekunder; ett rätt svar ger 100 poäng och upp till 50 till för snabbheten, och efter varje fråga visas ett kort faktum. Dagens quiz är lika för alla och byts vid midnatt, övningsrundor är alltid öppna och SPELA EN MATCH ställer dig mot en motståndare med samma tio frågor.",
+      howTo: [
+        "Läs frågan och tryck på ett av de fyra svaren innan tiden tar slut. På en dator kan du också trycka 1 till 4.",
+        "Ett rätt svar ger 100 poäng och upp till 50 till för snabbhet. Fel eller inget svar ger inget.",
+        "Efter varje svar blir det rätta grönt och ett kort faktum visas. Tryck på Nästa för nästa fråga.",
+        "En gång om dagen kan Hops stryka två fel svar i dagens quiz eller en övningsrunda. Rätt med hans hjälp ger halva poängen.",
+      ],
+      tips: [
+        "Svara så fort du är säker: snabbhetsbonusen sjunker varje sekund och det märks över tio frågor.",
+        "Läs alla fyra svaren innan du trycker. De felaktiga ser rätt ut, som ett grannland eller en målare från samma tid.",
+        "Spara Hops hjälp till ett svårt ämne: du får den bara en gång om dagen.",
+        "Registret på datorn (eller slutkortet i mobilen) visar vilka ämnen du hade rätt på. Öva på resten.",
+      ],
+      faq: [
+        ["Hur fungerar allmänbildningsquizet?", "Varje dag finns tio frågor från åtta ämnen, med fyra svar och 15 sekunder. Ett rätt svar ger 100 poäng plus upp till 50 för snabbhet, så det högsta är 1 500."],
+        ["Finns det ett nytt quiz varje dag?", "Ja. Dagens tio frågor är lika för alla och byts vid midnatt. De 200 frågorna kommer i ny ordning varje varv, så du ser ingen igen på flera veckor."],
+        ["Kan jag spela med en vän?", "Ja. Spela med en vän ger dig en kod och en länk; ni får samma tio frågor, även på olika språk, och flest poäng vinner."],
+        ["Vem skriver frågorna?", "De är skrivna för GameLake och kontrollerade mot uppslagsverk, med ett faktum till varje svar. Varje fråga finns på alla tolv språk på sajten."],
+      ],
+    },
     footballgrid: {
       intro:
         "Spela Football Grid gratis: luffarschack med fotboll där varje ruta är en fråga. Varje rad och varje kolumn är ett land, en klubb eller en bedrift som att vinna VM, och du nämner en fotbollsspelare som passar båda. Varje dag kommer ett nytt rutnät för alla, ju ovanligare svar desto bättre poäng, och SPELA EN MATCH ställer dig mot en motståndare i en 1 mot 1 där tre i rad vinner.",

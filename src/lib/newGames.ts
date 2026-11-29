@@ -21,6 +21,7 @@ export const ADDED: Record<string, string> = {
   guessfootballer: "2026-11-29",
   footballbingo: "2026-11-29",
   footballquiz: "2026-11-29",
+  gkquiz: "2026-11-30",
   goalkeeper: "2026-11-29",
   footballgrid: "2026-11-29",
   colorbynumber: "2026-11-23",

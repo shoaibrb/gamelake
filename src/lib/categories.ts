@@ -441,7 +441,7 @@ export const GENRES: Genre[] = [
     name: { en: "Colouring games", es: "Juegos para colorear", pt: "Jogos de pintar", tr: "Boyama oyunları", fr: "Coloriages", de: "Malspiele", it: "Giochi da colorare", pl: "Kolorowanki", nl: "Kleurspellen", sv: "Målarspel", ja: "塗り絵ゲーム", ko: "색칠 게임" } },
   { id: "geography", category: "puzzle", games: ["flags", "mapquiz"],
     name: { en: "Flags and geography", es: "Banderas y geografía", pt: "Bandeiras e geografia", tr: "Bayraklar ve coğrafya", fr: "Drapeaux et géographie", de: "Flaggen und Geografie", it: "Bandiere e geografia", pl: "Flagi i geografia", nl: "Vlaggen en aardrijkskunde", sv: "Flaggor och geografi", ja: "国旗と地理", ko: "국기와 지리" } },
-  { id: "quiz", category: "word", games: ["xmasquiz"],
+  { id: "quiz", category: "word", games: ["gkquiz", "xmasquiz"],
     name: { en: "Quiz and trivia", es: "Quiz y trivial", pt: "Quiz e perguntas", tr: "Bilgi yarışmaları", fr: "Quiz", de: "Quiz und Wissen", it: "Quiz", pl: "Quizy", nl: "Quiz en trivia", sv: "Quiz och frågesport", ja: "クイズ・雑学", ko: "퀴즈와 상식" } },
   { id: "grids", category: "word", games: ["crossword", "arrowwords", "wordsearch"],
     name: { en: "Crosswords and word search", es: "Crucigramas y sopas de letras", pt: "Palavras cruzadas e caça-palavras", tr: "Bulmaca ve kelime avı", fr: "Mots croisés et mots mêlés", de: "Kreuzworträtsel und Suchsel", it: "Cruciverba e cerca parole", pl: "Krzyżówki i wykreślanki", nl: "Kruiswoordpuzzels en woordzoekers", sv: "Korsord och ordletare", ja: "クロスワード・ことば探し", ko: "십자말풀이와 단어 찾기" } },
