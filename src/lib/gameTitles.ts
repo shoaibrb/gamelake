@@ -3587,6 +3587,8 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
   },
   gkquiz: {
     // Each market's head term (Ahrefs in games.ts): general knowledge quiz, quiz culture générale, allgemeinwissen quiz, preguntas de cultura general, genel kültür soruları …
+    // 30 Nov 2026: de title also carries quizfragen (24K KD 6) and wissensquiz (3.9K), pl "quizy wiedzy ogólnej (najnowsze)" 7.8K + 3.1K KD 0;
+    // the question-list searches go to the guide general-knowledge-questions (en es tr it de fr nl pt ja).
     en: {
       title: "General Knowledge Quiz: 10 Daily Trivia Questions",
       description: "A free general knowledge quiz in your browser: ten new questions every day on science, history, geography, art, sport, nature, food and space, with a fact after each answer. Practice rounds and 1v1 matches.",
@@ -3596,8 +3598,8 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "Un quiz de culture générale gratuit dans le navigateur : dix nouvelles questions chaque jour (sciences, histoire, géographie, arts, sport, nature, cuisine, espace) et une anecdote après chaque réponse. Entraînement et duels.",
     },
     de: {
-      title: "Allgemeinwissen Quiz: 10 neue Fragen jeden Tag",
-      description: "Ein kostenloses Allgemeinwissen-Quiz im Browser: jeden Tag zehn neue Fragen zu Wissenschaft, Geschichte, Geografie, Kunst, Sport, Natur, Essen und Weltraum, mit einem Fakt nach jeder Antwort. Übungsrunden und Duelle.",
+      title: "Allgemeinwissen Quiz: 10 neue Quizfragen jeden Tag",
+      description: "Ein kostenloses Wissensquiz im Browser: jeden Tag zehn neue Quizfragen aus Wissenschaft, Geschichte, Geografie, Kunst, Sport, Natur, Essen und Weltraum, mit einem Fakt nach jeder Antwort. Übungsrunden und Duelle.",
     },
     es: {
       title: "Preguntas de Cultura General: quiz diario gratis",
@@ -3620,7 +3622,7 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "ブラウザで遊べる無料の雑学クイズ。科学・歴史・地理・芸術・スポーツ・自然・食べ物・宇宙から毎日10問、答えるたびに豆知識つき。練習ラウンドや1対1の対戦も。",
     },
     pl: {
-      title: "Quiz Wiedzy Ogólnej: 10 pytań każdego dnia",
+      title: "Quizy Wiedzy Ogólnej: 10 nowych pytań każdego dnia",
       description: "Darmowy quiz wiedzy ogólnej w przeglądarce: codziennie dziesięć nowych pytań z nauki, historii, geografii, sztuki, sportu, przyrody, jedzenia i kosmosu, z ciekawostką po każdej odpowiedzi. Treningi i pojedynki 1 na 1.",
     },
     nl: {

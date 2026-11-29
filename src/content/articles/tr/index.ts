@@ -1,3 +1,4 @@
+import t_general_knowledge_questions from "./general-knowledge-questions";
 import t_how_to_play_101_okey from "./how-to-play-101-okey";
 import t_categories_game_ideas from "./categories-game-ideas";
 import t_how_to_play_color_lines from "./how-to-play-color-lines";
@@ -247,6 +248,7 @@ import t_watermelon_game_tips from "./watermelon-game-tips";
 import t_fruit_merge_fruit_order from "./fruit-merge-fruit-order";
 
 export const translations: TranslatedArticle[] = [
+  t_general_knowledge_questions,
   t_how_to_play_101_okey,
   t_how_to_solve_star_battle,
   t_logic_puzzles_for_adults,

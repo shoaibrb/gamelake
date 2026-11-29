@@ -1,3 +1,4 @@
+import t_general_knowledge_questions from "./general-knowledge-questions";
 import t_how_to_play_101_okey from "./how-to-play-101-okey";
 import t_categories_game_ideas from "./categories-game-ideas";
 import t_how_to_play_color_lines from "./how-to-play-color-lines";
@@ -32,6 +33,7 @@ import t_tsume from "./tsume-shogi-toha";
 import t_igo_rules from "./igo-rules";
 
 export const translations: TranslatedArticle[] = [
+  t_general_knowledge_questions,
   t_how_to_play_101_okey,
   t_how_to_play_pool,
   t_escape_room_puzzles,

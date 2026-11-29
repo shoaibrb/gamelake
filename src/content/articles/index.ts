@@ -43,6 +43,7 @@ import fquizHowToPlay from "./en/how-to-play-football-quiz";
 import gkquizHowToPlay from "./en/how-to-play-general-knowledge-quiz";
 import gkHowToPlay from "./en/how-to-play-goalkeeper";
 import fquizQuestions from "./en/football-quiz-questions";
+import gkQuestions from "./en/general-knowledge-questions";
 import lingleHowToPlay from "./en/how-to-play-endless-lingle";
 import arrowHowToPlay from "./en/how-to-play-arrow-words";
 import wordTilesHowToPlay from "./en/how-to-play-word-tiles";
@@ -355,6 +356,7 @@ export const articles: Article[] = [
   gkquizHowToPlay,
   gkHowToPlay,
   fquizQuestions,
+  gkQuestions,
   lingleHowToPlay,
   arrowHowToPlay,
   wordTilesHowToPlay,
