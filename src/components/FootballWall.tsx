@@ -7,12 +7,22 @@ import f from "./football.module.css";
 export type WallTile = { id: string; href: string; img: string | null; alt: string; name: string; meta: string; big: boolean; tag: string; kinds: string[] };
 
 /**
- * The football hub's cover wall with its chips (All / On the pitch / Trivia / Daily). Every tile is in the server's HTML; a chip
+ * The football hub's cover wall with its chips (All / On the pitch / Trivia / Daily; the quiz hub passes its own keys). Every tile is in the server's HTML; a chip
  * only hides the others. The grid is 3, 4 or 6 columns wide and the page picks how many covers are big so the rows end full
  * (bigFor in footballHub.ts).
  */
-export function FootballWall({ tiles, chips, show }: { tiles: WallTile[]; chips: [string, string, string, string]; show: string }) {
-  const keys = ["all", "pitch", "trivia", "daily"];
+export function FootballWall({
+  tiles,
+  chips,
+  show,
+  keys = ["all", "pitch", "trivia", "daily"],
+}: {
+  tiles: WallTile[];
+  chips: readonly string[];
+  show: string;
+  /** the chips' filter keys, in the same order as their names (the quiz hub has its own) */
+  keys?: string[];
+}) {
   const [on, setOn] = useState("all");
   return (
     <>

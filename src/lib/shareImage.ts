@@ -13,7 +13,7 @@ const covers = og.covers as Record<string, string>;
 const sets = og.sets as Record<string, string>;
 
 /** Pages about many games; anything else (Together, Leaderboard, legal pages …) uses "home". */
-export type ShareSet = "home" | "daily" | "christmas" | "newyear" | "valentine" | "couples" | "friends" | "two" | "parkour" | "io" | "football" | `cat-${string}`;
+export type ShareSet = "home" | "daily" | "christmas" | "newyear" | "valentine" | "couples" | "friends" | "two" | "parkour" | "io" | "football" | "quiz" | `cat-${string}`;
 
 /** The share card for a cover ("/covers/pool.webp" or a full URL to it), or null if none was drawn. */
 export function shareForCover(url: string | undefined | null): string | null {

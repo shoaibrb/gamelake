@@ -1837,6 +1837,18 @@ footballHub.ts), so all 12 are indexed. The hub owns the head terms: Street Foot
 if it's played on the pitch) and its line/time/pick in every language of footballPage.ts; Free Kick and Goalkeeper show as "Coming soon"
 cards (`soonGames`) until they ship (Goalkeeper shipped 29 Nov 2026; Free Kick is still to come). A sports page (US sports games) comes later, once there's depth beyond football.
 
+## Quiz games hub (30 Nov 2026)
+Shoaib approved the canvas "GameLake quiz games page" (https://claude.ai/artifact/V8YkMcUuqbjoDrum2nUTjE; redone to the football page's level,
+no marquee bulbs). `src/lib/quizHub.ts` (QUIZ_IDS, kinds geo/football/party, the two variation pages on the wall, addresses, nav names) +
+`src/lib/quizPage.ts` (words, 12 languages; `{flags}`, `{footballquiz}` … in the prose are filled with that game's name in the page's
+language, so a renamed game never leaves an old name in the text) + `QuizGamesView.tsx` / `QuizToday.tsx` (client: today's rounds marked
+"Played" from each quiz's own daily key, the countdown) / `quiz.module.css`; the wall is `FootballWall` with its own `keys`. Addresses:
+en quiz-games, tr bilgi-yarismasi, pl quizy, every other language quiz (Ahrefs in quizHub.ts: the plain word is the head term in every
+market, all pass 900, all 12 indexed). Breadcrumb GameLake › Quiz games (the quizzes sit in three categories). Linked from home's "More ways
+to play" strip (5 hubs where the language has the 2-player page: one row on wide walls, a scroll row below 1100 px) and the footer's Ways
+to play. Share card set `quiz`. A new quiz game: QUIZ_IDS + QUIZ_KIND, its words in every language of quizPage.ts, and its daily key in
+QuizToday's KEY. Keep the wall at a tile count bigFor can end full (9 now: 12 cells).
+
 ## Idle games: a category since 27 Nov 2026
 At four idle games Shoaib asked for an idle category page (mockup canvas https://claude.ai/artifact/QrPjA81ARwSbXVtoXCvy3H). `Category` has
 `"idle"` (after io), the four games have `category: "idle"` and the `idle` genre sits in it; `categorySlug.idle` = the page's addresses

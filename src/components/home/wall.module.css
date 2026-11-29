@@ -842,19 +842,16 @@
   }
 }
 
-/* ---------- more ways to play: links to the hub pages (football, 2 player, parkour, daily) ---------- */
+/* ---------- more ways to play: links to the hub pages (football, 2 player, parkour, quiz, daily) ---------- */
 .hubs {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
   gap: 10px;
 }
-@container (max-width: 899px) {
-  .hubs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@container (max-width: 559px) {
+/* one even row on wide walls (4 or 5 hubs, by language); narrower walls scroll them in one row */
+@container (max-width: 1099px) {
   .hubs {
-    grid-template-columns: none;
-    grid-auto-flow: column;
     grid-auto-columns: 240px;
     overflow-x: auto;
     scrollbar-width: none;

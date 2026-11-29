@@ -1,6 +1,6 @@
 /**
  * Words for home's "More ways to play" strip (30 Nov 2026, Shoaib approved): links to the hub pages (football games,
- * 2 player games, parkour, daily puzzles) right after the kinds of game, so people and crawlers find them from home,
+ * 2 player games, parkour, daily puzzles, quiz games) right after the kinds of game, so people and crawlers find them from home,
  * not only from the footer. The hub names come from each hub's own file; this holds the heading and the short lines.
  */
 import type { Locale } from "./i18n";
@@ -11,6 +11,7 @@ type Words = {
   two: (n: number) => string;
   parkour: (n: number) => string;
   daily: (n: number) => string;
+  quiz: (n: number) => string;
   /** the game page's link to the football hub beside "Play next" */
   allFootball: string;
 };
@@ -22,6 +23,7 @@ export const homeHubs: Record<Locale, Words> = {
     two: (n) => `${n} games to play with a friend`,
     parkour: (n) => `${n} games: run, jump, flip`,
     daily: (n) => `${n} new puzzles every day`,
+    quiz: (n) => `${n} quizzes: flags, maps, football`,
     allFootball: "All football games",
   },
   es: {
@@ -30,6 +32,7 @@ export const homeHubs: Record<Locale, Words> = {
     two: (n) => `${n} juegos para jugar con un amigo`,
     parkour: (n) => `${n} juegos: corre, salta, gira`,
     daily: (n) => `${n} puzles nuevos cada día`,
+    quiz: (n) => `${n} quiz: banderas, mapas, fútbol`,
     allFootball: "Todos los juegos de fútbol",
   },
   pt: {
@@ -38,6 +41,7 @@ export const homeHubs: Record<Locale, Words> = {
     two: (n) => `${n} jogos para jogar com um amigo`,
     parkour: (n) => `${n} jogos: corra, pule, gire`,
     daily: (n) => `${n} desafios novos todo dia`,
+    quiz: (n) => `${n} quiz: bandeiras, mapas, futebol`,
     allFootball: "Todos os jogos de futebol",
   },
   tr: {
@@ -46,6 +50,7 @@ export const homeHubs: Record<Locale, Words> = {
     two: (n) => `Arkadaşınla oynayacağın ${n} oyun`,
     parkour: (n) => `${n} oyun: koş, zıpla, takla at`,
     daily: (n) => `Her gün ${n} yeni bulmaca`,
+    quiz: (n) => `${n} yarışma: bayrak, harita, futbol`,
     allFootball: "Tüm futbol oyunları",
   },
   fr: {
@@ -54,6 +59,7 @@ export const homeHubs: Record<Locale, Words> = {
     two: (n) => `${n} jeux à jouer avec un ami`,
     parkour: (n) => `${n} jeux : cours, saute, fais des figures`,
     daily: (n) => `${n} nouveaux défis chaque jour`,
+    quiz: (n) => `${n} quiz : drapeaux, cartes, foot`,
     allFootball: "Tous les jeux de foot",
   },
   de: {
@@ -62,6 +68,7 @@ export const homeHubs: Record<Locale, Words> = {
     two: (n) => `${n} Spiele für dich und einen Freund`,
     parkour: (n) => `${n} Spiele: rennen, springen, flippen`,
     daily: (n) => `${n} neue Rätsel jeden Tag`,
+    quiz: (n) => `${n} Quiz: Flaggen, Karten, Fußball`,
     allFootball: "Alle Fußballspiele",
   },
   it: {
@@ -70,6 +77,7 @@ export const homeHubs: Record<Locale, Words> = {
     two: (n) => `${n} giochi da fare con un amico`,
     parkour: (n) => `${n} giochi: corri, salta, ribaltati`,
     daily: (n) => `${n} nuovi rompicapi ogni giorno`,
+    quiz: (n) => `${n} quiz: bandiere, mappe, calcio`,
     allFootball: "Tutti i giochi di calcio",
   },
   pl: {
@@ -78,6 +86,7 @@ export const homeHubs: Record<Locale, Words> = {
     two: (n) => `${n} gier do grania ze znajomym`,
     parkour: (n) => `${n} gier: biegaj, skacz, rób salta`,
     daily: (n) => `${n} nowych łamigłówek każdego dnia`,
+    quiz: (n) => `${n} quizów: flagi, mapy, piłka`,
     allFootball: "Wszystkie gry piłkarskie",
   },
   nl: {
@@ -86,6 +95,7 @@ export const homeHubs: Record<Locale, Words> = {
     two: (n) => `${n} spellen om met een vriend te spelen`,
     parkour: (n) => `${n} spellen: rennen, springen, flippen`,
     daily: (n) => `${n} nieuwe puzzels elke dag`,
+    quiz: (n) => `${n} quizzen: vlaggen, kaarten, voetbal`,
     allFootball: "Alle voetbalspelletjes",
   },
   sv: {
@@ -94,6 +104,7 @@ export const homeHubs: Record<Locale, Words> = {
     two: (n) => `${n} spel att spela med en vän`,
     parkour: (n) => `${n} spel: spring, hoppa, volta`,
     daily: (n) => `${n} nya pussel varje dag`,
+    quiz: (n) => `${n} quiz: flaggor, kartor, fotboll`,
     allFootball: "Alla fotbollsspel",
   },
   ja: {
@@ -102,6 +113,7 @@ export const homeHubs: Record<Locale, Words> = {
     two: (n) => `友だちと遊べる${n}個のゲーム`,
     parkour: (n) => `${n}個のゲーム：走る、跳ぶ、宙返り`,
     daily: (n) => `毎日${n}個の新しいパズル`,
+    quiz: (n) => `${n}個のクイズ：国旗、地図、サッカー`,
     allFootball: "サッカーゲームをすべて見る",
   },
   ko: {
@@ -110,6 +122,7 @@ export const homeHubs: Record<Locale, Words> = {
     two: (n) => `친구와 함께하는 게임 ${n}개`,
     parkour: (n) => `게임 ${n}개: 달리고, 뛰고, 뒤집기`,
     daily: (n) => `매일 새로운 퍼즐 ${n}개`,
+    quiz: (n) => `퀴즈 ${n}개: 국기, 지도, 축구`,
     allFootball: "모든 축구게임",
   },
 };

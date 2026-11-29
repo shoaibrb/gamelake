@@ -12,6 +12,7 @@ import { SiteShell } from "./SiteShell";
 import { couplesPath, couplesWords } from "@/lib/couples";
 import { HomeWall, type WallGame, type WallHub, type WallKind } from "./home/HomeWall";
 import { homeHubs } from "@/lib/homeHubs";
+import { QUIZ_IDS, quizNav, quizPath } from "@/lib/quizHub";
 import { FOOTBALL_IDS, footballNav, footballPath } from "@/lib/footballHub";
 import { parkourEntries, parkourMore, parkourPath, parkourWords } from "@/lib/parkour";
 import { twoGroups, twoPath, twoWords } from "@/lib/twoPlayerGames";
@@ -132,6 +133,7 @@ export function HomeView({ locale }: { locale: Locale }) {
       ? [{ id: "two", name: twoWords[locale]!.nav, line: hw.two(twoIds.length), href: twoPath(locale)!, accent: "#ff7aa8", ids: twoIds }]
       : []),
     { id: "parkour", name: parkourWords[locale].nav, line: hw.parkour(pkIds.length), href: parkourPath(locale), accent: "#ffb547", ids: pkIds },
+    { id: "quiz", name: quizNav[locale], line: hw.quiz(QUIZ_IDS.length), href: quizPath(locale), accent: "#ffe45c", ids: QUIZ_IDS },
     { id: "daily", name: t.nav.daily, line: hw.daily(DAILY_IDS.length), href: dailyHubPath(locale), accent: "#59c3ff", ids: DAILY_IDS },
   ];
   const hubs: WallHub[] = hubList.flatMap(({ ids, ...h }) => {
