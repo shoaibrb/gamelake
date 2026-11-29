@@ -10,21 +10,22 @@ export type Move = "catch" | "jump" | "scoop" | "dive" | "low";
 type Reach = { t: number; hands: THREE.Vector3; side: number; dur: number };
 
 const PARTS: [string, string, number, Part["kind"], 0 | 1][] = [
+  // radii measured off the skinned mesh (80% of its skin inside each capsule), so the ball never shows inside him
   ["LeftHand", "LeftHandIndex1", 0.095, "hand", 0],
   ["RightHand", "RightHandIndex1", 0.095, "hand", 1],
-  ["LeftForeArm", "LeftHand", 0.058, "arm", 0],
-  ["RightForeArm", "RightHand", 0.058, "arm", 1],
-  ["LeftArm", "LeftForeArm", 0.066, "arm", 0],
-  ["RightArm", "RightForeArm", 0.066, "arm", 1],
-  ["Head", "HeadTop_End", 0.11, "head", 0],
-  ["Hips", "Spine2", 0.165, "body", 0],
-  ["Spine2", "Neck", 0.15, "body", 0],
-  ["LeftUpLeg", "LeftLeg", 0.088, "leg", 0],
-  ["RightUpLeg", "RightLeg", 0.088, "leg", 1],
-  ["LeftLeg", "LeftFoot", 0.062, "leg", 0],
-  ["RightLeg", "RightFoot", 0.062, "leg", 1],
-  ["LeftFoot", "LeftToeBase", 0.05, "leg", 0],
-  ["RightFoot", "RightToeBase", 0.05, "leg", 1],
+  ["LeftForeArm", "LeftHand", 0.064, "arm", 0],
+  ["RightForeArm", "RightHand", 0.064, "arm", 1],
+  ["LeftArm", "LeftForeArm", 0.08, "arm", 0],
+  ["RightArm", "RightForeArm", 0.08, "arm", 1],
+  ["Head", "HeadTop_End", 0.115, "head", 0],
+  ["Hips", "Spine2", 0.19, "body", 0],
+  ["Spine2", "Neck", 0.17, "body", 0],
+  ["LeftUpLeg", "LeftLeg", 0.135, "leg", 0],
+  ["RightUpLeg", "RightLeg", 0.135, "leg", 1],
+  ["LeftLeg", "LeftFoot", 0.095, "leg", 0],
+  ["RightLeg", "RightFoot", 0.095, "leg", 1],
+  ["LeftFoot", "LeftToeBase", 0.065, "leg", 0],
+  ["RightFoot", "RightToeBase", 0.065, "leg", 1],
 ];
 
 export type Plan = {
@@ -83,9 +84,20 @@ export class Keeper {
       }
       this.reach[name] = { t: bt, hands: bh, side: Math.sign(bh.x) || 1, dur };
     }
+    // the shuffle's own sideways travel per loop and the idle stance's hips: the shuffle is played at the speed its feet step
+    const sd = a.clips.step?.duration ?? 1;
+    const [s0] = a.sample("step", 0, ["Hips"]);
+    const [s1] = a.sample("step", sd - 0.001, ["Hips"]);
+    this.stepRate = Math.max(0.3, Math.abs(s1.x - s0.x)) / sd;
+    this.idleHip = a.sample("idle", 0, ["Hips"])[0].x;
     this.toSpot(this.spot.x, true);
     a.play("idle", { loop: true, fade: 0 });
   }
+  /** metres a second the shuffle clip's hips move sideways at speed 1, and the idle stance's hips (root space) */
+  private stepRate = 1;
+  private idleHip = 0;
+  /** after a shuffle, the seconds left while the idle fades in and the travel cancel eases off */
+  private settle = 0;
 
   /** Root-space x of a world x (he faces -z, so his root's +x is the world's -x). */
   private lx(wx: number) {
@@ -103,10 +115,16 @@ export class Keeper {
     const d = x - from;
     this.spot.x = x;
     if (Math.abs(d) < 0.08) return;
-    this.stepping = { from, to: x, t: 0, dur: Math.min(0.9, 0.22 + Math.abs(d) * 0.32) };
+    // slow and even: a keeper edges across his line, he doesn't dart (the feet step exactly as fast as he moves)
+    this.stepping = { from, to: x, t: -this.getUp, dur: Math.min(1.8, 0.55 + Math.abs(d) * 0.5) };
+    this.stepDir = d > 0 ? 1 : -1;
+    this.hips0 = this.idleHip;
+    if (this.stepping.t >= 0) this.startStep();
+  }
+  private startStep() {
     this.act = "step";
     // the clip moves him to his own right (world +x): forwards for +x, backwards for -x
-    this.a.play("step", { loop: true, fade: 0.12, speed: d > 0 ? 1.4 : -1.4, at: d > 0 ? 0 : this.a.clips.step.duration - 0.001 });
+    this.a.play("step", { loop: true, fade: 0.25, speed: 0.01 * this.stepDir, at: this.stepDir > 0 ? 0 : this.a.clips.step.duration - 0.001 });
   }
 
   /**
@@ -169,15 +187,33 @@ export class Keeper {
 
   /** Back to the set position for the next shot (snaps the dive's travel back to his spot). */
   reset() {
+    const a = this.a;
+    // where his body is now (after a dive he may be lying by the post): he gets up there and shuffles back, never pops to his spot
+    a.root.updateMatrixWorld(true);
+    const hips = a.boneWorld("Hips", new THREE.Vector3());
+    const wasDown = !!this.plan || this.act === "down";
     this.plan = null;
     this.holding = false;
+    this.grip0 = null;
     this.act = "set";
     this.stepping = null;
-    this.a.aim.position.set(0, 0, 0);
-    this.a.aim.rotation.set(0, 0, 0);
-    this.a.root.position.set(this.spot.x, 0, this.spot.z);
-    this.a.play("idle", { loop: true, fade: 0 });
+    this.settle = 0;
+    this.hips0 = null;
+    a.aim.position.set(0, 0, 0);
+    a.aim.rotation.set(0, 0, 0);
+    // he faces -z: his root's +x is the world's -x
+    const x = wasDown && Number.isFinite(hips.x) ? THREE.MathUtils.clamp(hips.x + this.idleHip, -3.6, 3.6) : this.spot.x;
+    a.root.position.set(x, 0, this.spot.z);
+    a.play("idle", { loop: true, fade: wasDown ? 0.5 : 0 });
+    this.getUp = wasDown ? 0.55 : 0;
+    // while he gets up the idle fades in from the dive: the cancel keeps his hips where they were
+    if (wasDown) {
+      this.hips0 = this.idleHip;
+      this.settle = 0.7;
+    }
   }
+  /** seconds he still needs to get up before he can shuffle */
+  private getUp = 0;
 
   /** A reaction clip (beaten, or the defeat at the end). */
   react(name: "miss" | "defeat") {
@@ -190,13 +226,20 @@ export class Keeper {
     const a = this.a;
     if (this.stepping) {
       const s = this.stepping;
+      const t0 = s.t;
       s.t += dt;
-      const k = Math.min(1, s.t / s.dur);
+      if (t0 < 0 && s.t >= 0) this.startStep();
+      const k = Math.max(0, Math.min(1, s.t / s.dur));
       a.root.position.x = s.from + (s.to - s.from) * (k * k * (3 - 2 * k));
+      // the root's speed right now (smoothstep's slope) sets how fast the feet step
+      const v = (Math.abs(s.to - s.from) / s.dur) * 6 * k * (1 - k);
+      const act = a.actions.step;
+      if (act) act.timeScale = this.stepDir * Math.max(0.12, v / this.stepRate);
       if (k >= 1) {
         this.stepping = null;
         this.act = "set";
-        a.play("idle", { loop: true, fade: 0.15 });
+        this.settle = 0.35;
+        a.play("idle", { loop: true, fade: 0.3 });
       }
     }
     if (this.plan) {
@@ -232,11 +275,14 @@ export class Keeper {
       }
     } else this.reachHip = null;
     // the shuffle clip carries its own sideways travel while the root slides too: cancel the clip's so the hips follow the root
-    if (this.stepping || this.act === "step") {
+    if (this.settle > 0 && !(this.stepping && this.stepping.t >= 0)) this.settle = this.plan ? 0 : Math.max(0, this.settle - dt);
+    if (this.stepping || this.act === "step" || this.settle > 0) {
       const inv = new THREE.Matrix4().copy(a.root.matrixWorld).invert();
       const hx = a.boneWorld("Hips", new THREE.Vector3()).applyMatrix4(inv).x - a.aim.position.x;
       if (this.hips0 === null) this.hips0 = hx;
-      a.aim.position.x = -(hx - this.hips0);
+      // while the idle fades back in the cancel eases off with it, so nothing jumps when it stops
+      const f = this.stepping ? 1 : Math.min(1, this.settle / 0.35);
+      a.aim.position.x = -(hx - this.hips0) * f;
       a.root.updateMatrixWorld(true);
     } else if (this.hips0 !== null) {
       this.hips0 = null;
@@ -244,6 +290,7 @@ export class Keeper {
     }
   }
   private hips0: number | null = null;
+  private stepDir = 1;
   private reachHip: number | null = null;
 
   /** Read the body from the skeleton: call once a frame after update; `parts(f)` mixes last frame's and this frame's. */
@@ -263,7 +310,7 @@ export class Keeper {
       const side = i === 0 ? "Left" : "Right";
       const a1 = a.boneWorld(`${side}HandIndex1`, new THREE.Vector3()), r1 = a.boneWorld(`${side}HandRing1`, new THREE.Vector3());
       const k = a1.add(r1).multiplyScalar(0.5);
-      pts[i * 2 + 1] = { x: h.x + (k.x - h.x) * 2.2, y: h.y + (k.y - h.y) * 2.2, z: h.z + (k.z - h.z) * 2.2 };
+      pts[i * 2 + 1] = { x: h.x + (k.x - h.x) * 2.0, y: h.y + (k.y - h.y) * 2.0, z: h.z + (k.z - h.z) * 2.0 };
     }
     // the head capsule needs a top: the head bone and 18 cm up its own axis if the rig has no top bone
     this.prev = this.cur.length ? this.cur : pts;
@@ -293,9 +340,37 @@ export class Keeper {
     return out;
   }
 
+  /** The glove (or both) holding the ball, and where the ball sits in that glove's own frame: set by `grip` on the catch. */
+  private grip0: { bones: string[]; off: THREE.Vector3 } | null = null;
+  /** Take the ball where it is now: it stays at that spot in the glove(s) that took it, through the landing. */
+  grip(at: THREE.Vector3, side: 0 | 1 | undefined, both: boolean) {
+    const a = this.a;
+    const bones = both || side === undefined ? ["LeftHand", "RightHand"] : [side === 0 ? "LeftHand" : "RightHand"];
+    const m = this.gripMatrix(bones);
+    // sit snugly in the glove: never further from the wrist(s) than the palm reaches
+    const wrist = new THREE.Vector3().setFromMatrixPosition(m);
+    const d = at.clone().sub(wrist);
+    if (d.length() > 0.24) d.setLength(0.24);
+    this.grip0 = { bones, off: wrist.add(d).applyMatrix4(m.invert()) };
+    void a;
+  }
+  private gripMatrix(bones: string[]) {
+    const a = this.a;
+    if (bones.length === 1) {
+      const b = a.bones[bones[0]];
+      b?.updateWorldMatrix(true, false);
+      return (b ?? a.body).matrixWorld.clone();
+    }
+    // both gloves: a frame at their middle, turned with the body
+    const l = a.boneWorld("LeftHand", new THREE.Vector3()), r = a.boneWorld("RightHand", new THREE.Vector3());
+    const q = a.body.getWorldQuaternion(new THREE.Quaternion());
+    return new THREE.Matrix4().compose(l.add(r).multiplyScalar(0.5), q, new THREE.Vector3(1, 1, 1));
+  }
+
   /** Where the ball sits in his gloves (world). */
   hold(v: THREE.Vector3) {
     const a = this.a;
+    if (this.grip0) return v.copy(this.grip0.off).applyMatrix4(this.gripMatrix(this.grip0.bones));
     const l = a.boneWorld("LeftHandIndex1", new THREE.Vector3());
     const r = a.boneWorld("RightHandIndex1", new THREE.Vector3());
     v.copy(l).add(r).multiplyScalar(0.5);

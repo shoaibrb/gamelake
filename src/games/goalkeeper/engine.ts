@@ -375,6 +375,9 @@ export type Touch = {
   how: "catch" | "grab" | "scoop" | "fingertip" | "parry" | "block";
   part: Part["kind"];
   speed: number;
+  /** the glove that took it (0 left, 1 right), and whether both were on it: where the ball sits while he holds it */
+  side?: 0 | 1;
+  both?: boolean;
 };
 
 const sub = (a: V3, b: V3): V3 => ({ x: a.x - b.x, y: a.y - b.y, z: a.z - b.z });
@@ -390,14 +393,16 @@ export function closest(p: V3, a: V3, b: V3): { c: V3; t: number } {
 }
 
 /** How fast a ball (relative to the gloves) can still be held: set and stay-big catches hold the most, a full stretch the least. */
-const HOLD: Record<Act, number> = { set: 27, step: 24, catch: 28, dive: 19, low: 21, scoop: 25, jump: 15, down: 12 };
+const HOLD: Record<Act, number> = { set: 27, step: 24, catch: 28, dive: 21, low: 22, scoop: 25, jump: 17, down: 12 };
 
 /**
  * The ball against the keeper for one sub-step. Hands take a ball firmly when both gloves are on it and it isn't too quick for the
  * move he's making; otherwise it's pushed away: off the fingertips (the outer end of one glove), a parry (palm or wrist), a block
  * (anything else). Returns null when nothing touched.
  */
-export function contact(b: Ball, parts: Part[], act: Act): Touch | null {
+/** `quiet`: right after a touch the same impulse must not fire again, but the ball still can't pass through any part: it's only
+ * pushed out and loses the speed it had into him. */
+export function contact(b: Ball, parts: Part[], act: Act, quiet = false): Touch | null {
   let best: { part: Part; c: V3; t: number; depth: number } | null = null;
   for (const part of parts) {
     const { c, t } = closest(b.p, part.a, part.b);
@@ -417,6 +422,11 @@ export function contact(b: Ball, parts: Part[], act: Act): Touch | null {
     b.p.x = c.x + n.x * (part.r + BALL_R); b.p.y = c.y + n.y * (part.r + BALL_R); b.p.z = c.z + n.z * (part.r + BALL_R);
     return null;
   }
+  if (quiet) {
+    b.v.x -= 1.15 * vn * n.x; b.v.y -= 1.15 * vn * n.y; b.v.z -= 1.15 * vn * n.z;
+    b.p.x = c.x + n.x * (part.r + BALL_R); b.p.y = c.y + n.y * (part.r + BALL_R); b.p.z = c.z + n.z * (part.r + BALL_R);
+    return null;
+  }
   const speed = len(rel);
   // both gloves on it (hands close together), or the palm of one with the other right beside it?
   const hands = parts.filter((x) => x.kind === "hand");
@@ -425,8 +435,10 @@ export function contact(b: Ball, parts: Part[], act: Act): Touch | null {
   const palm = part.kind === "hand" && t <= 0.62;
   const together = (onBall.length === 2 && gap < 0.42) || (palm && onBall.length >= 1 && gap < 0.3);
   const low = b.p.y < 0.42;
-  if ((part.kind === "hand" || (part.kind === "arm" && (act === "scoop" || act === "catch"))) && speed < HOLD[act] && (together || (act === "scoop" && low) || (act === "catch" && speed < 16))) {
-    return { how: act === "scoop" ? "scoop" : act === "dive" || act === "low" || act === "jump" ? "grab" : "catch", part: part.kind, speed };
+  // a dive, low save or jump that meets the ball with the palm (or both gloves) holds it: the clip shows a grab, so the ball stays
+  const reach = act === "dive" || act === "low" || act === "jump";
+  if ((part.kind === "hand" || (part.kind === "arm" && (act === "scoop" || act === "catch"))) && speed < HOLD[act] && (together || (reach && palm) || (act === "scoop" && low) || (act === "catch" && speed < 16))) {
+    return { how: act === "scoop" ? "scoop" : reach ? "grab" : "catch", part: part.kind, speed, side: part.side, both: onBall.length === 2 && gap < 0.42 };
   }
   // pushed away. A keeper's palms, forearms and chest face the pitch, so the ball comes off them back out rather than skidding
   // along a glove into the net: the push is bent towards the pitch. Fingertips only get a side of it: they steer it round the
@@ -454,6 +466,9 @@ export function contact(b: Ball, parts: Part[], act: Act): Touch | null {
   const tv = sub(rv, { x: m.x * rn, y: m.y * rn, z: m.z * rn });
   const f = tip ? 0.1 : 0.3;
   b.v.x -= tv.x * f; b.v.y -= tv.y * f; b.v.z -= tv.z * f;
+  // a keeper is solid: a ball that hits his body, arms or palms comes back out, it never carries on into the net through him.
+  // Only fingertips let it go on (round the post, over the bar).
+  if (!tip && b.v.z > 0) b.v.z = -Math.max(0.8, b.v.z * 0.35);
   b.w.x *= 0.3; b.w.y *= 0.3; b.w.z *= 0.3;
   b.wob = 0;
   b.p.x = c.x + n.x * (part.r + BALL_R); b.p.y = c.y + n.y * (part.r + BALL_R); b.p.z = c.z + n.z * (part.r + BALL_R);
