@@ -130,5 +130,7 @@ export default {
 "AMMO": "AMMUNITION",
 "Challenge": "Utmaning",
 "CHALLENGE A FRIEND": "UTMANA EN VÄN",
-"CHALLENGE": "UTMANING"
+"CHALLENGE": "UTMANING",
+"Drag here to aim": "Dra här för att sikta",
+"The gun fires by itself when you're on a target": "Vapnet skjuter av sig självt när du siktar på ett mål"
 };

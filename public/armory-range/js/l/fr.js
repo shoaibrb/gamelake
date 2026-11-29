@@ -130,5 +130,7 @@ export default {
 "AMMO": "MUNITIONS",
 "Challenge": "Défi",
 "CHALLENGE A FRIEND": "DÉFIE UN AMI",
-"CHALLENGE": "DÉFI"
+"CHALLENGE": "DÉFI",
+"Drag here to aim": "Glisse ici pour viser",
+"The gun fires by itself when you're on a target": "L'arme tire toute seule quand tu es sur une cible"
 };

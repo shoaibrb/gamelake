@@ -130,5 +130,7 @@ export default {
 "AMMO": "MUNITIE",
 "Challenge": "Uitdaging",
 "CHALLENGE A FRIEND": "DAAG EEN VRIEND UIT",
-"CHALLENGE": "UITDAGING"
+"CHALLENGE": "UITDAGING",
+"Drag here to aim": "Sleep hier om te richten",
+"The gun fires by itself when you're on a target": "Het wapen schiet vanzelf als je op een doelwit richt"
 };

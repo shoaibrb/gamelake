@@ -130,5 +130,7 @@ export default {
 "AMMO": "탄약",
 "Challenge": "도전",
 "CHALLENGE A FRIEND": "친구에게 도전",
-"CHALLENGE": "도전"
+"CHALLENGE": "도전",
+"Drag here to aim": "여기를 드래그해서 조준",
+"The gun fires by itself when you're on a target": "조준이 적에게 닿으면 총이 알아서 쏴요"
 };

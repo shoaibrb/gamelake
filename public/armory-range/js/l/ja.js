@@ -130,5 +130,7 @@ export default {
 "AMMO": "弾薬",
 "Challenge": "対戦",
 "CHALLENGE A FRIEND": "友だちと対戦",
-"CHALLENGE": "対戦"
+"CHALLENGE": "対戦",
+"Drag here to aim": "ここをドラッグして狙う",
+"The gun fires by itself when you're on a target": "照準が敵に合うと自動で撃ちます"
 };

@@ -130,5 +130,7 @@ export default {
 "AMMO": "AMUNICJA",
 "Challenge": "Wyzwanie",
 "CHALLENGE A FRIEND": "RZUĆ WYZWANIE ZNAJOMEMU",
-"CHALLENGE": "WYZWANIE"
+"CHALLENGE": "WYZWANIE",
+"Drag here to aim": "Przeciągnij tutaj, aby celować",
+"The gun fires by itself when you're on a target": "Broń strzela sama, gdy celujesz w cel"
 };

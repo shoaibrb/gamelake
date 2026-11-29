@@ -130,5 +130,7 @@ export default {
 "AMMO": "MÜHİMMAT",
 "Challenge": "Kapışma",
 "CHALLENGE A FRIEND": "ARKADAŞINA MEYDAN OKU",
-"CHALLENGE": "KAPIŞMA"
+"CHALLENGE": "KAPIŞMA",
+"Drag here to aim": "Nişan almak için burada sürükle",
+"The gun fires by itself when you're on a target": "Hedefin üzerindeyken silah kendiliğinden ateş eder"
 };

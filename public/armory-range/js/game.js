@@ -648,7 +648,8 @@ cv.addEventListener("pointerdown", (ev) => {
   if (rangeAt(p) && mode === "play" && !paused) {
     // a mouse fires on click as well as on its own; a finger only aims (the gun fires by itself on a target)
     touchAim = ev.pointerType !== "mouse";
-    setCross(p); firing = !touchAim;
+    if (touchAim) { padStart(p); return; } // a finger drags the crosshair like a trackpad, from wherever it is
+    setCross(p); firing = true;
     if (firing && fireCd <= 0) { shoot(); fireCd = 1 / TIERS[S.hand].rate; }
     return;
   }
@@ -665,7 +666,8 @@ cv.addEventListener("pointermove", (ev) => {
   if (mDrag) { menuMove(p); return; }
   if (drag) { drag.x = p.x; drag.y = p.y; if (Math.hypot(p.x - drag.sx, p.y - drag.sy) > 8) drag.moved = true; return; }
   if (!play) return;
-  if (rangeAt(p) && (ev.pointerType === "mouse" || touchAim)) { touchAim = ev.pointerType !== "mouse"; setCross(p); }
+  if (touchAim && pad && ev.pointerType !== "mouse") { padMove(p); return; }
+  if (rangeAt(p) && ev.pointerType === "mouse") setCross(p);
   else if (ev.pointerType === "mouse") cross.on = false;
 });
 const up = (ev) => {
@@ -678,15 +680,75 @@ const up = (ev) => {
     else if (to !== null) dropOn(drag.from, to);
     drag = null;
   }
-  touchAim = false; // the crosshair stays where the finger left it, and keeps firing on whatever walks into it
+  touchAim = false; pad = null; // the crosshair stays where the finger left it, and keeps firing on whatever walks into it
 };
 cv.addEventListener("pointerup", up);
 cv.addEventListener("pointercancel", up);
 cv.addEventListener("wheel", (ev) => { if (menuOn() && !overlay && M.row) { mScroll = (mScroll || 0) + (ev.deltaX || ev.deltaY) / L.mk.k; ev.preventDefault(); } }, { passive: false });
 function setCross(p) {
   const r = L.range;
-  const y = touchAim ? p.y - Math.min(80, r.h * 0.14) : p.y; // a finger never hides what it aims at
-  cross = { x: Math.max(r.x + 4, Math.min(r.x + r.w - 4, p.x)), y: Math.max(aimTop(), Math.min(r.y + r.h - 4, y)), on: true };
+  cross = { x: Math.max(r.x + 4, Math.min(r.x + r.w - 4, p.x)), y: Math.max(aimTop(), Math.min(r.y + r.h - 4, p.y)), on: true };
+}
+// ---- phones: the finger is a trackpad (it moves the crosshair by how far it slides, so the hand never covers the
+// range), with a light aim assist: near an enemy the crosshair slows down and drifts a little toward the head
+let pad = null;
+const PAD_SENS = 1.2;
+function padStart(p) {
+  const r = L.range;
+  if (!cross.on) setCross({ x: r.x + r.w / 2, y: r.y + r.h * 0.55 });
+  pad = { x: p.x, y: p.y };
+}
+function padMove(p) {
+  let dx = (p.x - pad.x) * PAD_SENS, dy = (p.y - pad.y) * PAD_SENS;
+  pad.x = p.x; pad.y = p.y;
+  const moved = Math.hypot(dx, dy);
+  if (!moved) return;
+  const t = assistTarget();
+  if (t) {
+    dx *= 0.55; dy *= 0.55;
+    const pull = Math.min(t.d, moved * 0.3);
+    dx += ((t.x - cross.x) / t.d) * pull; dy += ((t.y - cross.y) / t.d) * pull;
+  }
+  setCross({ x: cross.x + dx, y: cross.y + dy });
+  if (!S.pad) { padTrip += moved; if (padTrip > 160) { S.pad = 1; tipFade = 1; save(); } }
+}
+function assistTarget() { // the nearest head within reach of the crosshair
+  let best = null;
+  for (const e of enemies) {
+    if (e.st === "die" || Math.abs(e.x) > WALL_X + 0.4) continue;
+    const b = box(e), R = Math.max(26, b.w * 1.6), d = Math.hypot(b.gx - cross.x, b.head - cross.y);
+    if (d > 0.5 && d < R && (!best || d < best.d) && !hiddenAt(e, b.gx, b.head)) best = { x: b.gx, y: b.head, d };
+  }
+  return best;
+}
+// first time on a touch screen: show where the aim pad is, once, until the player has dragged with it
+let padTrip = 0, tipFade = 0, tipT = 0, touchSeen = false;
+addEventListener("pointerdown", (e) => { if (e.pointerType === "touch") touchSeen = true; }, true);
+function drawPadTip(dt) {
+  if (S.pad && tipFade <= 0) return;
+  if (!touchSeen || mode !== "play" || paused || overlay || sheet || duel) return;
+  if (S.pad) tipFade = Math.max(0, tipFade - dt * 2);
+  tipT += dt;
+  const a = S.pad ? tipFade : Math.min(1, tipT * 2);
+  const r = L.range;
+  const feet = box({ kind: "grunt", x: 0, y: LANE_Y[0] }).gy;
+  const top = Math.max(r.y + r.h * 0.6, Math.min(feet + 14, r.y + r.h - 70)), bot = r.y + r.h - 8, h = bot - top;
+  ctx.save(); ctx.globalAlpha = a;
+  rr(r.x + 10, top, r.w - 20, h, 14); ctx.fillStyle = "rgba(240,160,80,.10)"; ctx.fill();
+  ctx.setLineDash([7, 6]); ctx.strokeStyle = "rgba(240,160,80,.75)"; ctx.lineWidth = 2; ctx.stroke(); ctx.setLineDash([]);
+  const cy = top + h / 2, k = (Math.sin(tipT * 2.2) + 1) / 2, x0 = r.x + r.w * 0.32, x1 = r.x + r.w * 0.62, tx = x0 + (x1 - x0) * k;
+  ctx.strokeStyle = "rgba(240,160,80,.9)"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x0, cy); ctx.lineTo(tx, cy); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(tx, cy, 17, 20, 0, 0, 7); ctx.fillStyle = "rgba(255,255,255,.28)"; ctx.fill();
+  ctx.strokeStyle = "#fff"; ctx.lineWidth = 2; ctx.stroke();
+  const s = lt("Drag here to aim"), s2 = lt("The gun fires by itself when you're on a target");
+  const ty = Math.max(top - 34, r.y + 70);
+  ctx.font = "800 17px Saira, system-ui"; const w1 = ctx.measureText(s).width;
+  ctx.font = "600 13px Saira, system-ui"; const w2 = Math.min(r.w - 40, ctx.measureText(s2).width);
+  const bw = Math.max(w1, w2) + 28;
+  rr(r.x + r.w / 2 - bw / 2, ty - 20, bw, 50, 12); ctx.fillStyle = "rgba(14,15,18,.85)"; ctx.fill();
+  text(s, r.x + r.w / 2, ty - 1, 17, "#f0a050", "center", 800);
+  text(s2, r.x + r.w / 2, ty + 18, 13, "#f2efe8", "center", 600);
+  ctx.restore();
 }
 // the crosshair never goes above the highest head any enemy can show (nothing to hit up there, and a higher aim
 // would lift the gun out of its picture)
@@ -932,6 +994,7 @@ function drawRange() {
   }
   ctx.restore();
   drawRangeHud();
+  drawPadTip(dtDraw);
   if (mode === "play" && !paused && cross.on && !overlay && !(sheet && (!L.wide || cross.x > L.panel.x - (1 - armK) * L.panel.w))) { drawCross(); drawCrossRing(); }
 }
 function drawEnemy(e) {
@@ -1785,9 +1848,9 @@ function menuUp(p) {
 }
 
 // ---------------------------------------------------------------- loop
-let last = performance.now();
+let last = performance.now(), dtDraw = 0;
 function frame(now) {
-  const rdt = Math.min(0.05, (now - last) / 1000); last = now;
+  const rdt = Math.min(0.05, (now - last) / 1000); last = now; dtDraw = rdt;
   const dt = slowT > 0 ? rdt * SLOW_K : rdt; slowT = Math.max(0, slowT - rdt); // a one-shot kill slows the range for a moment
   if (!overlay || overlay.k !== "unlock") update(dt);
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
@@ -1824,6 +1887,6 @@ function frame(now) {
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") { save(); if (AC) AC.suspend(); } else if (AC && (S.sound || S.music)) AC.resume(); });
   let framedTest = false;
   try { framedTest = !!parent.__GL_TEST__; } catch { /* another origin */ }
-  if (TEST || window.__GL_TEST__ || framedTest) window.__ar = { setCross(x, y) { cross = { x, y, on: true }; }, scope() { scopeT = SCOPE_S * 0.5; }, stampAt(x, y) { stamp = { t: 0.2, x, y }; }, reload: reloadPress, get st() { return { mag, relT, relDur, jamT, boost, streak, paused, curM, total, tab, run, scopeT, slowT, coins: S.coins }; }, pause(v) { paused = v; }, tab(v) { tab = v; }, buyAmmo, end: endMission, S, box: (e) => box(e), proj, rect: () => L, gun: () => gunPose(), get mode() { return mode; }, get enemies() { return enemies; }, start: startMission, winNow() { plan = []; enemies.forEach((e) => { e.st = "die"; e.t = 2; }); }, give(t) { const i = emptySlot(); if (i >= 0) S.rack[i] = t; }, coins(n) { S.coins = n; }, get overlay() { return overlay; }, close() { overlay = null; }, sheet(v) { sheet = v; }, boxNow() { S.crateAt = 0; } };
+  if (TEST || window.__GL_TEST__ || framedTest) window.__ar = { setCross(x, y) { cross = { x, y, on: true }; }, get cross() { return cross; }, get pad() { return S.pad; }, scope() { scopeT = SCOPE_S * 0.5; }, stampAt(x, y) { stamp = { t: 0.2, x, y }; }, reload: reloadPress, get st() { return { mag, relT, relDur, jamT, boost, streak, paused, curM, total, tab, run, scopeT, slowT, coins: S.coins }; }, pause(v) { paused = v; }, tab(v) { tab = v; }, buyAmmo, end: endMission, S, box: (e) => box(e), proj, rect: () => L, gun: () => gunPose(), get mode() { return mode; }, get enemies() { return enemies; }, start: startMission, winNow() { plan = []; enemies.forEach((e) => { e.st = "die"; e.t = 2; }); }, give(t) { const i = emptySlot(); if (i >= 0) S.rack[i] = t; }, coins(n) { S.coins = n; }, get overlay() { return overlay; }, close() { overlay = null; }, sheet(v) { sheet = v; }, boxNow() { S.crateAt = 0; } };
   requestAnimationFrame(frame);
 })();
