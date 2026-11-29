@@ -81,46 +81,16 @@ export function mountGoalkeeper(canvas: HTMLCanvasElement, host: GkHost): GkApi 
   scene.environment = env;
   pmrem.dispose();
 
-  // ---------------------------------------------------------------- the ball: a modern white match ball, drawn
-  const ballCanvas = document.createElement("canvas");
-  ballCanvas.width = 512;
-  ballCanvas.height = 256;
-  {
-    const g = ballCanvas.getContext("2d")!;
-    g.fillStyle = "#f3f4f2";
-    g.fillRect(0, 0, 512, 256);
-    // swooping panels in deep navy and orange, seams in grey
-    for (let i = 0; i < 4; i++) {
-      const x = i * 128;
-      g.fillStyle = i % 2 ? "#13243a" : "#ff7a1a";
-      g.beginPath();
-      g.moveTo(x + 10, 60);
-      g.bezierCurveTo(x + 70, 20, x + 110, 90, x + 120, 128);
-      g.bezierCurveTo(x + 90, 110, x + 50, 150, x + 18, 120);
-      g.closePath();
-      g.fill();
-      g.beginPath();
-      g.moveTo(x + 70, 200);
-      g.bezierCurveTo(x + 100, 170, x + 130, 230, x + 160, 196);
-      g.lineTo(x + 150, 224);
-      g.bezierCurveTo(x + 120, 250, x + 90, 210, x + 70, 200);
-      g.fill();
-    }
-    g.strokeStyle = "rgba(90,96,100,0.55)";
-    g.lineWidth = 2;
-    for (let i = 0; i < 6; i++) {
-      g.beginPath();
-      g.moveTo(i * 86, 0);
-      g.bezierCurveTo(i * 86 + 40, 90, i * 86 - 30, 170, i * 86 + 20, 256);
-      g.stroke();
-    }
-  }
-  const ballTex = new THREE.CanvasTexture(ballCanvas);
+  // ---------------------------------------------------------------- the ball
+  // the match ball: 12 navy pentagons ringed in orange on white panels, seams as grooves (drawn for GameLake, see SOURCE.txt)
+  const tl = new THREE.TextureLoader();
+  const ballTex = tl.load("/goalkeeper/ball.webp");
   ballTex.colorSpace = THREE.SRGBColorSpace;
-  ballTex.anisotropy = 4;
+  ballTex.anisotropy = 8;
+  const ballNrm = tl.load("/goalkeeper/ball_n.webp");
   const ballMesh = new THREE.Mesh(
-    new THREE.SphereGeometry(BALL_R, 32, 20),
-    new THREE.MeshStandardMaterial({ map: ballTex, roughness: 0.32, metalness: 0, envMapIntensity: 0.8 }),
+    new THREE.SphereGeometry(BALL_R, 48, 32),
+    new THREE.MeshStandardMaterial({ map: ballTex, normalMap: ballNrm, normalScale: new THREE.Vector2(0.8, 0.8), roughness: 0.38, metalness: 0, envMapIntensity: 0.8 }),
   );
   ballMesh.castShadow = true;
   scene.add(ballMesh);
@@ -163,7 +133,7 @@ export function mountGoalkeeper(canvas: HTMLCanvasElement, host: GkHost): GkApi 
   let loaded = 0;
   const one = <T,>(p: Promise<T>) => p.then((x) => (host.progress(0.15 + 0.35 * ++loaded), x));
   host.progress(0.1);
-  Promise.all([one(Actor.load("/goalkeeper/keeper.glb?v=1", 1.9)), one(Actor.load("/goalkeeper/kicker.glb?v=1", 1.82))])
+  Promise.all([one(Actor.load("/goalkeeper/keeper.glb?v=2", 1.9)), one(Actor.load("/goalkeeper/kicker.glb?v=2", 1.82))])
     .then(async ([ka, sa]) => {
       if (!alive) {
         ka.dispose();
@@ -247,7 +217,7 @@ export function mountGoalkeeper(canvas: HTMLCanvasElement, host: GkHost): GkApi 
    * the moment the ball is struck, timed to meet it (a wrong read is still wrong). After the strike he goes at once, and when the
    * ball is already close he throws himself quicker (down to about 60% of his usual time), but no further.
    */
-  let queued: { x: number; y: number; at: number } | null = null;
+  let queued: { x: number; y: number; at: number; why: "player" | "auto" } | null = null;
   function dive(x: number, y: number, why: "player" | "auto" = "player") {
     if (!keeper || !st || committed || st.verdict) return;
     if (why === "player" && !inputOn) return;
@@ -255,16 +225,46 @@ export function mountGoalkeeper(canvas: HTMLCanvasElement, host: GkHost): GkApi 
     committed = true;
     host.event({ t: "dive", move: keeper.planFor(x, y).move, early: !st.live });
     if (!st.live) {
-      queued = { x, y, at: -1 };
+      queued = { x, y, at: -1, why };
       return;
     }
-    go(x, y);
+    go(x, y, why);
   }
-  function go(x: number, y: number) {
+  /**
+   * The player picks a side and a height; the keeper goes for the ball. When the ball is on the way to roughly where he went
+   * (the same side, within 55 degrees of his line, or within 1.4 m of the point), his gloves are aimed at where the ball will
+   * really be, not at the far corner of the swipe: a right read is a save as long as he gets there in time. A wrong side stays
+   * wrong.
+   */
+  function snap(x: number, y: number): { x: number; y: number } {
+    if (!keeper || !st) return { x, y };
+    const c = st.crossed ?? crossPoint(st.shot);
+    if (Math.abs(c.x) > HALF_W + 0.35 || c.y > GOAL_H + 0.3) return { x, y };
+    let m = { x: c.x, y: c.y };
+    for (let k = 0; k < 2; k++) {
+      const pl = keeper.planFor(m.x, m.y);
+      const q = passAt(st.shot, pl.at.z);
+      if (q) m = { x: q.x, y: q.y };
+    }
+    const kx = keeper.a.root.position.x, ky = 1.05;
+    const a1 = Math.atan2(y - ky, x - kx), a2 = Math.atan2(m.y - ky, m.x - kx);
+    const da = Math.abs(Math.atan2(Math.sin(a1 - a2), Math.cos(a1 - a2)));
+    const sameSide = Math.sign(x - kx) === Math.sign(m.x - kx) || Math.abs(m.x - kx) < 0.7 || Math.abs(x - kx) < 0.7;
+    if ((sameSide && da < 0.96) || Math.hypot(x - m.x, y - m.y) < 1.4) return { x: m.x, y: Math.max(0.12, m.y) };
+    return { x, y };
+  }
+  function go(x0: number, y0: number, why: "player" | "auto" = "player") {
     if (!keeper || !st) return;
+    const { x, y } = why === "player" ? snap(x0, y0) : { x: x0, y: y0 };
     const plan = keeper.planFor(x, y);
     const m = passAt(st.shot, plan.at.z);
     const left = st.strikeAt + (m ? m.t : flightTime(st.shot)) - clock;
+    // with time to spare he waits and goes so his gloves get there with the ball (going at once on a slow ball had him land
+    // before it arrived); short of time he throws himself quicker, down to about 60% of his usual time, but no further
+    if (left > plan.reachIn + 0.03) {
+      queued = { x, y, at: clock + left - plan.reachIn, why: "auto" };
+      return;
+    }
     if (left < plan.reachIn) plan.reachIn = Math.max(plan.reachIn * 0.62, left);
     keeper.go(plan);
     gkSfx("dive");
@@ -522,7 +522,8 @@ export function mountGoalkeeper(canvas: HTMLCanvasElement, host: GkHost): GkApi 
           ring.visible = true;
         }
         if (queued && keeper) {
-          const pl = keeper.planFor(queued.x, queued.y);
+          const sp = queued.why === "player" ? snap(queued.x, queued.y) : queued;
+          const pl = keeper.planFor(sp.x, sp.y);
           const m = passAt(st.shot, pl.at.z);
           queued.at = clock + Math.max(0.05, (m ? m.t : flightTime(st.shot)) - pl.reachIn);
         }
@@ -546,7 +547,7 @@ export function mountGoalkeeper(canvas: HTMLCanvasElement, host: GkHost): GkApi 
       if (queued && queued.at >= 0 && clock >= queued.at && st?.live) {
         const q = queued;
         queued = null;
-        go(q.x, q.y);
+        go(q.x, q.y, q.why);
       }
       if (attractOn || auto) autoKeeper();
       keeper.update(dt);
@@ -632,6 +633,7 @@ export function mountGoalkeeper(canvas: HTMLCanvasElement, host: GkHost): GkApi 
       stadium.dispose();
       env.dispose();
       ballTex.dispose();
+      ballNrm.dispose();
       ballMesh.geometry.dispose();
       (ballMesh.material as THREE.Material).dispose();
       trailGeo.dispose();

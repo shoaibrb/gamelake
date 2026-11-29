@@ -1,9 +1,10 @@
 Goalkeeper art (internal note).
 
 keeper.glb, kicker.glb: characters made by Shoaib in Tripo (GameLake's own), rigged and animated with Adobe Mixamo animations
-(royalty-free for games). Built in Blender on Shoaib's PC (Downloads\GOALIE GAME\build\tools\build_char.py): shirts recoloured
-(keeper orange with a painted number 1, shooter red), hair masks, clips merged as NLA tracks; packed with gltf-transform
-(resample + meshopt) and webp textures.
+(royalty-free for games). Built in Blender on Shoaib's PC (Downloads\GOALIE GAME\build\tools\build_char_v2.py): shirts recoloured
+(keeper orange with the number 1 painted between the shoulder blades, shooter red), hair masks, 2048 px textures, clips merged as
+NLA tracks; packed with gltf-transform (resample + meshopt) and webp textures.
 
-grass_n.webp: normal map from Poly Haven "sparse_grass" (CC0). concrete.webp: Poly Haven "brushed_concrete" (CC0).
-Everything else (pitch, goal, net, stands, crowd, boards, rain, ball) is drawn in code (play/stadium.ts, play/game.ts).
+grass.webp, grass_n.webp: ambientCG "Grass005" (CC0), colour and normal, 1024 px. concrete.webp: ambientCG "Concrete034" (CC0).
+ball.webp, ball_n.webp: drawn for GameLake by a script (a truncated icosahedron: navy pentagons ringed in orange, seam grooves).
+Everything else (pitch lines and stripes, goal, net, stands, crowd, boards, rain) is drawn in code (play/stadium.ts).

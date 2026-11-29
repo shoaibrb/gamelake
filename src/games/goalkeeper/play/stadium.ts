@@ -58,20 +58,28 @@ export function buildStadium(scene: THREE.Scene, o: StadiumOpts): Stadium {
 
   // ---------------------------------------------------------------- the pitch
   const grassN = tex.load("/goalkeeper/grass_n.webp");
+  // a scanned short-cut lawn (ambientCG Grass005, CC0): the blades' colour, tiled in two sizes so no repeat shows
+  const grassC = tex.load("/goalkeeper/grass.webp");
+  grassC.wrapS = grassC.wrapT = THREE.RepeatWrapping;
+  grassC.colorSpace = THREE.SRGBColorSpace;
+  grassC.anisotropy = o.tier === 2 ? 8 : 4;
+  keep(grassC);
   grassN.wrapS = grassN.wrapT = THREE.RepeatWrapping;
   grassN.anisotropy = o.tier === 2 ? 8 : 4;
   keep(grassN);
   const pitchMat = keep(new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.62, metalness: 0, envMapIntensity: 0.45, normalMap: grassN, normalScale: new THREE.Vector2(0.55, 0.55) }));
   pitchMat.onBeforeCompile = (sh) => {
+    sh.uniforms.uGrass = { value: grassC };
     sh.vertexShader = sh.vertexShader
       .replace("void main() {", "varying vec3 vWp;\nvoid main() {")
       .replace("#include <worldpos_vertex>", "#include <worldpos_vertex>\n vWp = (modelMatrix * vec4(transformed, 1.0)).xyz;");
     // the uv for the normal map comes from the world position (2 m a repeat)
-    sh.vertexShader = sh.vertexShader.replace("#include <uv_vertex>", "#include <uv_vertex>\n#ifdef USE_NORMALMAP\n vNormalMapUv = (modelMatrix * vec4(position, 1.0)).xz / 2.0;\n#endif");
+    sh.vertexShader = sh.vertexShader.replace("#include <uv_vertex>", "#include <uv_vertex>\n#ifdef USE_NORMALMAP\n vNormalMapUv = (modelMatrix * vec4(position, 1.0)).xz / 1.7;\n#endif");
     sh.fragmentShader = sh.fragmentShader
       .replace(
         "void main() {",
         `varying vec3 vWp;
+uniform sampler2D uGrass;
 float glH(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float glN(vec2 p){ vec2 i = floor(p), f = fract(p); vec2 u = f*f*(3.-2.*f);
   return mix(mix(glH(i), glH(i+vec2(1,0)), u.x), mix(glH(i+vec2(0,1)), glH(i+vec2(1,1)), u.x), u.y); }
@@ -91,6 +99,11 @@ void main() {`,
   float n1 = glN(q * 0.11), n2 = glN(q * 0.9 + 7.3), n3 = glN(q * 3.1);
   vec3 g = mix(vec3(0.036, 0.112, 0.043), vec3(0.050, 0.140, 0.055), band);
   g *= 0.86 + 0.22 * n1 + 0.08 * n2 + 0.05 * n3;
+  // the blades: the scan's own light and shade (two tile sizes, mixed), kept to the night palette above
+  vec3 t1 = texture2D(uGrass, q / 1.7).rgb, t2 = texture2D(uGrass, q / 6.3 + 0.37).rgb;
+  vec3 blades = mix(t1, t2, 0.35);
+  float bl = dot(blades, vec3(0.3, 0.59, 0.11));
+  g *= mix(vec3(1.0), blades / max(0.08, bl) * 0.55 + 0.45, 0.6) * (0.55 + 1.3 * bl);
   // the goalmouth is worn
   float worn = exp(-pow(q.x / 4.2, 2.) - pow((q.y + 2.2) / 3.0, 2.));
   g = mix(g, vec3(0.085, 0.10, 0.055), worn * (0.55 + 0.3 * n2));
@@ -109,8 +122,9 @@ void main() {`,
   L *= 0.82 + 0.18 * n3;
   diffuseColor.rgb = mix(g, vec3(0.78, 0.80, 0.78), L);
   // puddles: darker, glassy
-  float pud = smoothstep(0.7, 0.8, glN(q * 0.55 + 3.1) * 0.7 + n2 * 0.3) * (1. - L) * (1. - worn * 0.5);
-  diffuseColor.rgb *= 1. - 0.18 * pud;`,
+  // a wet sheen, not patches: a few small puddles, and only near the goal where the boots churn it
+  float pud = smoothstep(0.86, 0.92, glN(q * 0.8 + 3.1) * 0.7 + n2 * 0.3) * (1. - L) * worn;
+  diffuseColor.rgb *= 1. - 0.12 * pud;`,
       )
       .replace(
         "#include <roughnessmap_fragment>",
@@ -118,7 +132,7 @@ void main() {`,
   roughnessFactor = mix(roughnessFactor, 0.16, pud);
   roughnessFactor = mix(roughnessFactor, 0.5, L);`,
       )
-      .replace("#include <normal_fragment_maps>", "#include <normal_fragment_maps>\n normal = normalize(mix(normal, normalize(vNormal), clamp(length(vViewPosition) / 60., 0., 1.) * 0.9 + pud * 0.9));");
+      .replace("#include <normal_fragment_maps>", "#include <normal_fragment_maps>\n normal = normalize(mix(normal, normalize(vNormal), clamp(length(vViewPosition) / 80., 0., 1.) * 0.8 + pud * 0.9));");
   };
   const pitchGeo = keep(new THREE.PlaneGeometry(PITCH_W + 30, PITCH_L + 40, 1, 1));
   pitchGeo.rotateX(-Math.PI / 2);
@@ -249,32 +263,33 @@ void main() {`,
 
   // ---------------------------------------------------------------- LED boards round the pitch
   const boardCanvas = document.createElement("canvas");
-  boardCanvas.width = 2048;
-  boardCanvas.height = 64;
+  boardCanvas.width = 4096;
+  boardCanvas.height = 128;
   {
     const g = boardCanvas.getContext("2d")!;
-    const grad = g.createLinearGradient(0, 0, 0, 64);
-    grad.addColorStop(0, "#0b1a22");
-    grad.addColorStop(1, "#05090c");
+    const grad = g.createLinearGradient(0, 0, 0, 128);
+    grad.addColorStop(0, "#0d1e28");
+    grad.addColorStop(1, "#04080b");
     g.fillStyle = grad;
-    g.fillRect(0, 0, 2048, 64);
+    g.fillRect(0, 0, 4096, 128);
     const words = ["GAMELAKE", o.board.toUpperCase(), "GAMELAKE.COM", o.board.toUpperCase()];
     let x = 30;
-    g.font = "800 40px 'Barlow Condensed', 'Arial Narrow', sans-serif";
+    g.font = "800 84px 'Barlow Condensed', 'Arial Narrow', sans-serif";
     g.textBaseline = "middle";
     for (let i = 0; i < 8; i++) {
       const w = words[i % words.length];
+      if (x > 4000) break;
       g.fillStyle = i % 2 ? "#ff8a2a" : "#e8f2f5";
-      g.fillText(w, x, 34);
-      x += g.measureText(w).width + 46;
+      g.fillText(w, x, 68);
+      x += g.measureText(w).width + 96;
       g.fillStyle = "#7fd6ff";
-      g.fillRect(x - 28, 26, 10, 10);
+      g.fillRect(x - 58, 56, 20, 20);
     }
   }
   const boardTex = keep(new THREE.CanvasTexture(boardCanvas));
   boardTex.wrapS = THREE.RepeatWrapping;
   boardTex.colorSpace = THREE.SRGBColorSpace;
-  boardTex.anisotropy = 4;
+  boardTex.anisotropy = 8;
   const boardMat = keep(new THREE.MeshBasicMaterial({ map: boardTex, toneMapped: false }));
   const boards: THREE.BufferGeometry[] = [];
   const boardRun = (x0: number, z0: number, x1: number, z1: number) => {
@@ -347,10 +362,11 @@ void main() {`,
 
   // the crowd: one quad per seat, a figure from a drawn atlas (coats, hoods, scarves), swaying a little
   const crowdCanvas = document.createElement("canvas");
-  crowdCanvas.width = 512;
-  crowdCanvas.height = 64;
+  crowdCanvas.width = 1024;
+  crowdCanvas.height = 128;
   {
     const g = crowdCanvas.getContext("2d")!;
+    g.scale(2, 2);
     const coats = ["#1d2a3a", "#3a1416", "#2a2f36", "#5b1a1a", "#14303a", "#3b3f44", "#7a1f22", "#22262b"];
     for (let i = 0; i < 8; i++) {
       const x0 = i * 64;
