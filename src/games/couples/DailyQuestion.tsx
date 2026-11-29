@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import type { Locale } from "@/lib/i18n";
+import { gameName } from "@/lib/gameNames";
 import { enablePush, pushState, type PushState } from "@/lib/push";
 import { dailyNumber, todayKey } from "../shared/dailies";
 import { useEmbed } from "../shared/EmbedContext";
@@ -89,7 +90,7 @@ export function DailyQuestion({ locale, deck, items }: { locale: Locale; deck: s
     setBusy(true);
     setErr("");
     try {
-      setPush(await enablePush(locale, window.location.pathname));
+      setPush(await enablePush(locale, window.location.pathname, { deck: gameName(deck, locale) }));
     } catch {
       setErr(t.error);
     } finally {

@@ -30,10 +30,14 @@ export async function pushState(): Promise<PushState> {
  * Remember the player's language and where a tap should open, for the service worker, and the Daily puzzles
  * sponsor's name while that bundle runs (the reminder then says "presented by …"; admin › Sponsors › Bundles).
  */
-async function rememberTarget(locale: string, url: string) {
-  const sponsor = (await loadSiteConfig()).bundles.daily?.name ?? "";
+/** What the 9 am reminder is about: the daily puzzles, or a couples deck's question of the day (`deck` = its name). */
+export type PushTopic = { deck: string };
+
+async function rememberTarget(locale: string, url: string, topic?: PushTopic) {
+  const sponsor = topic ? "" : ((await loadSiteConfig()).bundles.daily?.name ?? "");
   const c = await caches.open("gl-push");
-  await c.put("/__gl_push", new Response(JSON.stringify({ locale, url, ...(sponsor ? { sponsor } : {}) }), { headers: { "content-type": "application/json" } }));
+  const cfg = { locale, url, ...(sponsor ? { sponsor } : {}), ...(topic ? { kind: "question", deck: topic.deck.slice(0, 60) } : {}) };
+  await c.put("/__gl_push", new Response(JSON.stringify(cfg), { headers: { "content-type": "application/json" } }));
 }
 
 const sameKey = (a: ArrayBuffer | null | undefined, b: Uint8Array) => {
@@ -74,7 +78,7 @@ export async function syncPush(locale: string): Promise<void> {
   }
 }
 
-export async function enablePush(locale: string, url: string): Promise<PushState> {
+export async function enablePush(locale: string, url: string, topic?: PushTopic): Promise<PushState> {
   const perm = await Notification.requestPermission();
   if (perm !== "granted") return perm === "denied" ? "denied" : "off";
   const reg = (await navigator.serviceWorker.getRegistration()) ?? (await navigator.serviceWorker.register("/sw.js"));
@@ -88,7 +92,7 @@ export async function enablePush(locale: string, url: string): Promise<PushState
     sub = null;
   }
   sub = sub ?? (await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: bytes }));
-  await rememberTarget(locale, url);
+  await rememberTarget(locale, url, topic);
   const res = await tellServer(sub.endpoint, locale);
   if (!res.ok) throw new Error("subscribe failed");
   return "on";

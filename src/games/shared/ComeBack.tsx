@@ -91,7 +91,7 @@ export function ComeBack({ locale, win = false, best = false }: { locale: Locale
     setBusy(true);
     setErr("");
     try {
-      setPush(await enablePush(locale, deck ? window.location.pathname : dailyHubPath(locale)));
+      setPush(await (deck ? enablePush(locale, window.location.pathname, { deck: gameName(id, locale) }) : enablePush(locale, dailyHubPath(locale))));
     } catch {
       setErr(t.error);
     } finally {

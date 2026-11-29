@@ -4342,6 +4342,9 @@ From Admin › Games (30 days) and a phone/desktop sweep of the 45 most opened g
   of that deck a day (`DailyQuestion.tsx`, `dailyCard`: shuffled walk per lap, the player's own day, nothing on the server render),
   with "A new one in …" and Remind me (the 9 am push, opening the deck's page). ComeBack says "A new question of the day tomorrow"
   on the decks' end cards.
+- The 9 am reminder turned on from a couples deck (its question of the day or its end card) says "Today's question for you two" with
+  the deck's name and opens that deck (`enablePush(locale, url, { deck })` stores `kind: "question"` + the name in the gl-push cache;
+  `QUESTION` in public/sw.js, 12 locales). Turning it on anywhere else switches it back to the daily puzzles.
 - Christmas page: a third button "Read the quiz aloud to your group" opens the quiz at `#host` (Read aloud at once; RoomFrame's
   `linkedIn` skips the start card for `#host`).
 - Escape Room: Play solo / Play online pressed before the page knows whether the table server answers (`table.available` null,

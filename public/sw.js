@@ -143,6 +143,21 @@ const REMINDER = {
   ja: ["今日のパズルが届きました", "今日のクロスワードやナンプレが待っています。連続記録をつなげよう！"],
   ko: ["오늘의 퍼즐이 도착했어요", "오늘의 십자말풀이와 스도쿠가 기다리고 있어요. 연속 기록을 이어 가세요!"],
 };
+/* A couples deck's question of the day ({deck} = the deck's name, stored by the page when Remind me was pressed there) */
+const QUESTION = {
+  en: ["Today's question for you two", "{deck}: a new question is waiting. Ask it together."],
+  es: ["La pregunta de hoy para los dos", "{deck}: os espera una pregunta nueva. Hacedla juntos."],
+  pt: ["A pergunta de hoje para vocês dois", "{deck}: uma pergunta nova está esperando. Façam juntos."],
+  tr: ["İkiniz için bugünün sorusu", "{deck}: yeni bir soru sizi bekliyor. Birlikte sorun."],
+  fr: ["La question du jour pour vous deux", "{deck} : une nouvelle question vous attend. Posez-la ensemble."],
+  de: ["Die Frage des Tages für euch zwei", "{deck}: Eine neue Frage wartet. Stellt sie euch zusammen."],
+  pl: ["Pytanie dnia dla was dwojga", "{deck}: czeka nowe pytanie. Zadajcie je sobie razem."],
+  it: ["La domanda di oggi per voi due", "{deck}: vi aspetta una nuova domanda. Fatevela insieme."],
+  nl: ["De vraag van vandaag voor jullie twee", "{deck}: er wacht een nieuwe vraag. Stel hem samen."],
+  sv: ["Dagens fråga för er två", "{deck}: en ny fråga väntar. Ställ den tillsammans."],
+  ja: ["ふたりへの今日の質問", "{deck}：新しい質問が届いています。ふたりで話してみましょう。"],
+  ko: ["두 사람을 위한 오늘의 질문", "{deck}: 새 질문이 기다리고 있어요. 함께 이야기해 보세요."],
+};
 /* "presented by {sponsor}" when the Daily puzzles bundle has a sponsor (the page stores the name) */
 const BY = { en: "Presented by", es: "Presentado por", pt: "Apresentado por", tr: "Sponsor:", fr: "Présenté par", de: "Präsentiert von", pl: "Prezentuje", it: "Presentato da", nl: "Aangeboden door", sv: "Presenteras av", ja: "提供：", ko: "제공:" };
 
@@ -186,7 +201,9 @@ function daily() {
       .then((r) => (r ? r.json() : {}))
       .catch(() => ({}))
       .then((cfg) => {
-        const [title, text] = REMINDER[cfg.locale] || REMINDER.en;
+        const q = cfg.kind === "question" && typeof cfg.deck === "string" && cfg.deck;
+        const [title, line] = (q ? QUESTION : REMINDER)[cfg.locale] || (q ? QUESTION : REMINDER).en;
+        const text = q ? line.replace("{deck}", q.slice(0, 60)) : line;
         const by = typeof cfg.sponsor === "string" && cfg.sponsor ? `\n${BY[cfg.locale] || BY.en} ${cfg.sponsor.slice(0, 40)}` : "";
         const body = text + by;
         return self.registration.showNotification(title, {
@@ -195,7 +212,7 @@ function daily() {
           badge: "/icon-192.png",
           tag: "gl-daily",
           renotify: false,
-          data: { url: cfg.url || "/#daily" },
+          data: { url: typeof cfg.url === "string" && cfg.url.startsWith("/") ? cfg.url : "/#daily" },
         });
       })
   );
