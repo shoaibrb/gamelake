@@ -1007,7 +1007,13 @@ function gunPose(key) {
   const kick = recoil * f.F * 0.006;
   // the picture slides with the crosshair, but never so far right or down that the gun leaves the screen
   const dx = Math.min(GUN_RIGHT, gunU - P.u[k.ui]), dy = Math.min(GUN_DOWN, gunV - P.v[k.vi]);
-  const ox = f.left + dx * f.F + kick * 1.4, oy = f.top + dy * f.Fh + kick;
+  let ox = f.left + dx * f.F + kick * 1.4, oy = f.top + dy * f.Fh + kick;
+  // keep at least 60% of the gun on screen: the caps above are frame fractions, and a tall phone frame made them far too big
+  const r = L.range, gw = m.b[2] * f.F, gh = m.b[3] * f.Fh;
+  const maxX = r.x + r.w - gw * 0.6 - m.b[0] * f.F, maxY = r.y + r.h - gh * 0.6 - m.b[1] * f.Fh;
+  const minY = f.top + kick; // never above its resting place
+  if (ox > maxX) ox = Math.max(f.left + kick * 1.4, maxX);
+  if (oy > maxY) oy = Math.max(minY, maxY);
   return { k, im: poseImg(k.art, k.vi + "" + k.ui), x: ox + m.b[0] * f.F, y: oy + m.b[1] * f.Fh, w: m.b[2] * f.F, h: m.b[3] * f.Fh, muzzle: { x: ox + m.mz[0] * f.F, y: oy + m.mz[1] * f.Fh } };
 }
 function drawGun() {

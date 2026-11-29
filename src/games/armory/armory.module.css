@@ -60,6 +60,9 @@
 }
 :global(html.gl-full) .root {
   height: 100%;
+  /* the canvas sits in a frame, which gets no safe areas of its own: keep its HUD clear of the notch and the home bar */
+  box-sizing: border-box;
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
 }
 .tools {
   display: none;
