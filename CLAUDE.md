@@ -4314,7 +4314,8 @@ Morning Paper game for every page except the Christmas and Valentine variants (t
   against GCIDE; pl nl sv tr it drop words more common in English (wordfreq); tr drops inflected forms; ja plays katakana words of
   3–5 (small kana count as big, blacks 30–42%), ko Hangul syllables 2–4 (blacks 40–52%). Every grid word must have a clue written for
   GameLake: no answer inside its clue, content rules applied (no pork, Israel, gambling, alcohol, sexual or slur words, no names).
-  Back the tools up to Shoaib's PC (`Documents\GameLake\backups\tools\`) when you change them.
+  The tools (cw2 with its clue files, stop lists, the cover/clip/article scripts under `articles_cover/`) are backed up on Shoaib's
+  PC as `Documents\GameLake\backups\tools\cw2-tools-2026-11-29.zip` (unzip into /home/claude/tools); zip a new one when you change them.
 - Online 2: live plugin `tables/src/plugins/crossword.ts` (imports all 12 libraries): `mode` challenge (each seat its own letters, the
   table counts right squares, first fully right grid wins; Hops fills a square every 5–8 s unless `hops` "0") or together (one shared
   grid, cursors relayed, winner "draw"); messages `{go:1}`, `{l:[i, ch]}`, `{c:i}`, `{k:1}`.
