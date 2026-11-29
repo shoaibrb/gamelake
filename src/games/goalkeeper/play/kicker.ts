@@ -96,45 +96,24 @@ export class Kicker {
     // standing at his mark, his body is where the strike clip's first frame has it
     this.standOff.set(hs0.x - hi.x, 0, hs0.z - hi.z);
     const mark = this.strikeRoot.clone().add(rot(this.standOff, this.yaw));
-    // the jog back: from beside the ball to the mark, whichever backward jog keeps him facing the ball most
-    let from = ball.clone().addScaledVector(dir, -0.5).add(rot(new THREE.Vector3(-0.45, 0, 0), this.yaw));
-    // already on the pitch after the last shot: he jogs back from where he is (never pops to a new spot)
-    const was = a.root.visible && this.phase !== "gone" ? this.hipsW() : null;
-    const wasYaw = a.root.rotation.y;
-    if (was && was.distanceTo(from) < 9) from = was.clone();
-    const want = mark.clone().sub(from);
-    want.y = 0;
-    let best: { clip: "backL" | "backR"; yaw: number; err: number } | null = null;
-    for (const c of ["backL", "backR"] as const) {
-      const d = this.jog[c].d;
-      // body yaw that sends this clip's travel along `want`
-      const y = Math.atan2(want.x, want.z) - Math.atan2(d.x, d.z);
-      const err = Math.abs(Math.atan2(Math.sin(y - this.yaw), Math.cos(y - this.yaw)));
-      if (!best || err < best.err) best = { clip: c, yaw: y, err };
-    }
-    const b = best!;
-    const speed = this.jog[b.clip].d.length() / this.jog[b.clip].dur;
-    a.root.position.sub(this.applied);
-    this.applied.set(0, 0, 0);
-    a.aim.position.set(0, 0, 0);
-    a.root.position.copy(from);
-    a.root.rotation.set(0, b.yaw, 0);
-    this.yawIn = was ? { from: wasYaw, t: 0 } : null;
-    if (was) a.root.rotation.y = wasYaw;
+    // he starts standing at his mark behind the ball, facing his run-up (every shot: no jog back between shots)
+    a.aim.position.copy(this.standOff);
+    a.root.rotation.set(0, this.yaw, 0);
+    a.root.position.copy(mark).sub(rot(this.standOff, this.yaw));
     a.root.visible = true;
-    this.walk = { from, to: from.clone().add(want), dur: Math.max(0.3, want.length() / Math.max(0.3, speed)), t: 0, clip: b.clip, yaw: b.yaw };
+    this.applied.set(0, 0, 0);
+    this.fix.set(0, 0, 0);
+    this.walk = null;
     this.turn = null;
+    this.yawIn = null;
     this.hips0 = null;
-    this.phase = "back";
+    this.phase = "wait";
     this.t = 0;
     this.struck = false;
     this.slowAt = shot.stutter ? tHit * 0.45 : -1;
-    a.play(b.clip, { loop: true, fade: was ? 0.3 : 0 });
+    a.play("idle", { loop: true, fade: 0 });
     a.update(0);
     a.root.updateMatrixWorld(true);
-    // carry on from where his body was: the jump between them glides away
-    this.fix.set(0, 0, 0);
-    if (was) this.fix.copy(was).sub(this.hipsW()).setY(0);
   }
 
   update(dt: number) {

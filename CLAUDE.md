@@ -2143,6 +2143,17 @@ the mechanics and accuracy), keeper wears no. 1, shooter a red shirt, different 
   wrong. After the strike, with time to spare he waits and goes so he meets the ball (going at once on slow balls landed him before
   it arrived). After full stretch a dive is held to 0.25 m past where he met the ball. Check with `/home/claude/gk/view/swipe.py
   <seed> 0 20 <reaction s>` (a player swiping the right way: 20/16/13 of 20 at 0.15/0.25/0.35 s).
+- Holding and solidity (29 Nov 2026, Shoaib: "shows the grab but the ball bounces off", "the ball phased through him"): a dive, low
+  save or jump that meets the ball with a palm under `HOLD` holds it (`contact` → grab with `side`/`both`); `Keeper.grip` keeps the ball
+  at that spot in that glove's own frame through the landing. Body capsules (`PARTS`) are measured off the skin (80% inside). A ball off
+  his body, arms or palms never carries on towards the goal (only fingertips do), and inside the 50 ms after a touch, or after the
+  verdict, `contact(..., quiet)` still keeps it out of him. Check with `/home/claude/gk/phase/phase.py <seed> <from> <to> <reaction>
+  <aim error> [fps]` (closest the ball centre gets to his skin; a goal under ~0.07 = through him).
+- Every shot from the penalty spot, both players on their spots (Shoaib, 29 Nov 2026: no jog back and no keeper shuffle between
+  shots; the kinds differ in pace, spin, height and target). `Kicker.setup` puts him standing at his mark (phase "wait"), `Keeper.reset`
+  sets the keeper on his spot. After the strike the shooter stays where his follow-through left him (`cancelTo`). Two-handed catches
+  hold the ball between the palms (`Keeper.palm`), a one-handed dive grab in that glove. `/home/claude/gk/view/kdbg.py` prints hip
+  jumps over 0.13 m a frame (should print none).
 - Timing rule (the heart of the game): a dive chosen BEFORE the strike is queued and starts when the ball is struck, timed to meet
   it at the gloves' plane (a read of the run-up; a wrong read is still wrong); after the strike he goes at once, up to ~40% quicker
   when the ball is already close, never more. Check with `/home/claude/gk/view/human.py <seed> <from> <to> <reaction s> <aim error m>`
