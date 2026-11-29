@@ -94,6 +94,13 @@ export type ChessUi = {
   next: string;
   last: string;
   done: string;
+  /** the start screen (approved mockup, 30 Nov 2026) and the side column */
+  playWhite: string;
+  tapHint: string;
+  clockLabel: string;
+  opening: string;
+  twoHere: string;
+  getCode: string;
 };
 
 export const chessUi: Record<Locale, ChessUi> = {
@@ -116,6 +123,7 @@ export const chessUi: Record<Locale, ChessUi> = {
     },
     better: (m) => `Better was ${m}.`,
     first: "First move", prev: "Previous move", next: "Next move", last: "Last move", done: "Done",
+    playWhite: "You play white", tapHint: "Tap a piece, then a highlighted square, or drag it there.", clockLabel: "Clock", opening: "Opening", twoHere: "2 players on this device", getCode: "Get a code",
   },
   es: {
     you: "Tú", flip: "Girar tablero", moves: "Jugadas", evalBar: (v) => `Posición: ${v} (más es bueno para las blancas)`,
@@ -136,6 +144,7 @@ export const chessUi: Record<Locale, ChessUi> = {
     },
     better: (m) => `Era mejor ${m}.`,
     first: "Primera jugada", prev: "Jugada anterior", next: "Jugada siguiente", last: "Última jugada", done: "Listo",
+    playWhite: "Juegas con blancas", tapHint: "Toca una pieza y luego una casilla marcada, o arrástrala.", clockLabel: "Reloj", opening: "Apertura", twoHere: "2 jugadores en este dispositivo", getCode: "Obtener un código",
   },
   pt: {
     you: "Você", flip: "Virar tabuleiro", moves: "Lances", evalBar: (v) => `Posição: ${v} (mais é bom para as brancas)`,
@@ -156,6 +165,7 @@ export const chessUi: Record<Locale, ChessUi> = {
     },
     better: (m) => `Melhor era ${m}.`,
     first: "Primeiro lance", prev: "Lance anterior", next: "Próximo lance", last: "Último lance", done: "Pronto",
+    playWhite: "Você joga de brancas", tapHint: "Toque numa peça e depois numa casa destacada, ou arraste-a.", clockLabel: "Relógio", opening: "Abertura", twoHere: "2 jogadores neste aparelho", getCode: "Pegar um código",
   },
   tr: {
     you: "Sen", flip: "Tahtayı çevir", moves: "Hamleler", evalBar: (v) => `Konum: ${v} (artı beyaz için iyi)`,
@@ -176,6 +186,7 @@ export const chessUi: Record<Locale, ChessUi> = {
     },
     better: (m) => `${m} daha iyiydi.`,
     first: "İlk hamle", prev: "Önceki hamle", next: "Sonraki hamle", last: "Son hamle", done: "Tamam",
+    playWhite: "Beyazlarla oynuyorsun", tapHint: "Bir taşa, sonra işaretli bir kareye dokun ya da taşı sürükle.", clockLabel: "Saat", opening: "Açılış", twoHere: "Bu cihazda 2 oyuncu", getCode: "Kod al",
   },
   fr: {
     you: "Vous", flip: "Retourner", moves: "Coups", evalBar: (v) => `Position : ${v} (plus est bon pour les blancs)`,
@@ -196,6 +207,7 @@ export const chessUi: Record<Locale, ChessUi> = {
     },
     better: (m) => `${m} était meilleur.`,
     first: "Premier coup", prev: "Coup précédent", next: "Coup suivant", last: "Dernier coup", done: "Terminé",
+    playWhite: "Vous jouez les blancs", tapHint: "Touchez une pièce, puis une case en surbrillance, ou faites-la glisser.", clockLabel: "Pendule", opening: "Ouverture", twoHere: "2 joueurs sur cet appareil", getCode: "Obtenir un code",
   },
   de: {
     you: "Du", flip: "Brett drehen", moves: "Züge", evalBar: (v) => `Stellung: ${v} (plus ist gut für Weiß)`,
@@ -216,6 +228,7 @@ export const chessUi: Record<Locale, ChessUi> = {
     },
     better: (m) => `Besser war ${m}.`,
     first: "Erster Zug", prev: "Vorheriger Zug", next: "Nächster Zug", last: "Letzter Zug", done: "Fertig",
+    playWhite: "Du spielst Weiß", tapHint: "Tippe eine Figur an, dann ein markiertes Feld, oder zieh sie dorthin.", clockLabel: "Uhr", opening: "Eröffnung", twoHere: "2 Spieler an diesem Gerät", getCode: "Code holen",
   },
   it: {
     you: "Tu", flip: "Ruota scacchiera", moves: "Mosse", evalBar: (v) => `Posizione: ${v} (il più va bene per il bianco)`,
@@ -236,6 +249,7 @@ export const chessUi: Record<Locale, ChessUi> = {
     },
     better: (m) => `Meglio era ${m}.`,
     first: "Prima mossa", prev: "Mossa precedente", next: "Mossa successiva", last: "Ultima mossa", done: "Fatto",
+    playWhite: "Giochi con il bianco", tapHint: "Tocca un pezzo, poi una casella evidenziata, oppure trascinalo lì.", clockLabel: "Orologio", opening: "Apertura", twoHere: "2 giocatori su questo dispositivo", getCode: "Ottieni un codice",
   },
   pl: {
     you: "Ty", flip: "Obróć planszę", moves: "Ruchy", evalBar: (v) => `Pozycja: ${v} (plus to przewaga białych)`,
@@ -256,6 +270,7 @@ export const chessUi: Record<Locale, ChessUi> = {
     },
     better: (m) => `Lepszy był ruch ${m}.`,
     first: "Pierwszy ruch", prev: "Poprzedni ruch", next: "Następny ruch", last: "Ostatni ruch", done: "Gotowe",
+    playWhite: "Grasz białymi", tapHint: "Dotknij figury, potem podświetlonego pola, albo przeciągnij ją tam.", clockLabel: "Zegar", opening: "Debiut", twoHere: "2 graczy na tym urządzeniu", getCode: "Pobierz kod",
   },
   nl: {
     you: "Jij", flip: "Bord draaien", moves: "Zetten", evalBar: (v) => `Stelling: ${v} (plus is goed voor wit)`,
@@ -276,6 +291,7 @@ export const chessUi: Record<Locale, ChessUi> = {
     },
     better: (m) => `Beter was ${m}.`,
     first: "Eerste zet", prev: "Vorige zet", next: "Volgende zet", last: "Laatste zet", done: "Klaar",
+    playWhite: "Jij speelt met wit", tapHint: "Tik op een stuk en dan op een gemarkeerd vakje, of sleep het erheen.", clockLabel: "Klok", opening: "Opening", twoHere: "2 spelers op dit apparaat", getCode: "Code krijgen",
   },
   sv: {
     you: "Du", flip: "Vänd brädet", moves: "Drag", evalBar: (v) => `Ställning: ${v} (plus är bra för vit)`,
@@ -296,6 +312,7 @@ export const chessUi: Record<Locale, ChessUi> = {
     },
     better: (m) => `Bättre var ${m}.`,
     first: "Första draget", prev: "Föregående drag", next: "Nästa drag", last: "Sista draget", done: "Klar",
+    playWhite: "Du spelar vit", tapHint: "Tryck på en pjäs och sedan på en markerad ruta, eller dra dit den.", clockLabel: "Klocka", opening: "Öppning", twoHere: "2 spelare på den här enheten", getCode: "Hämta en kod",
   },
   ja: {
     you: "あなた", flip: "盤を反転", moves: "手順", evalBar: (v) => `形勢：${v}（プラスは白が有利）`,
@@ -316,6 +333,7 @@ export const chessUi: Record<Locale, ChessUi> = {
     },
     better: (m) => `おすすめは${m}でした。`,
     first: "最初の手", prev: "前の手", next: "次の手", last: "最後の手", done: "完了",
+    playWhite: "あなたは白", tapHint: "駒をタップして、光っているマスをタップします。ドラッグでも動かせます。", clockLabel: "持ち時間", opening: "定跡", twoHere: "この端末で2人で遊ぶ", getCode: "コードを受け取る",
   },
   ko: {
     you: "나", flip: "판 뒤집기", moves: "기보", evalBar: (v) => `형세: ${v} (플러스면 흰색 유리)`,
@@ -336,6 +354,7 @@ export const chessUi: Record<Locale, ChessUi> = {
     },
     better: (m) => `${m}이(가) 더 좋았어요.`,
     first: "처음 수", prev: "이전 수", next: "다음 수", last: "마지막 수", done: "완료",
+    playWhite: "나는 흰색", tapHint: "말을 누르고 표시된 칸을 누르거나 끌어 옮기세요.", clockLabel: "시계", opening: "오프닝", twoHere: "이 기기에서 2명이 하기", getCode: "코드 받기",
   },
 };
 

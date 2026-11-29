@@ -1,0 +1,4 @@
+Chess sound effects, generated for GameLake with ElevenLabs (Sound Effects v3) on GameLake's paid account, 30 Nov 2026.
+Picked from four takes each, cut, levelled and encoded (mono MP3) for the game.
+move (a wooden piece set down), capture (a piece knocked aside), check (a firm knock), promote (a short chime),
+clock (a chess clock's button), lowtime (two clock clicks), illegal (a dull thud).

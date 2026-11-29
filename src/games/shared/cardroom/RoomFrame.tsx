@@ -86,6 +86,8 @@ export type RoomStartApi = {
   play: () => void;
   /** null: no online mode here (embeds, no table server) */
   goOnline: (() => void) | null;
+  /** null: no "2 players on this device" mode */
+  goTwo: (() => void) | null;
   /** opened from Menu over a hand in progress: show a ✕ back to it */
   peek: boolean;
   close: () => void;
@@ -355,6 +357,7 @@ export function RoomFrame({
                 choose,
                 play,
                 goOnline: online ? () => go("online") : null,
+                goTwo: two ? () => go("2p") : null,
                 peek,
                 close: () => setOpen(false),
                 full: ctl.full,

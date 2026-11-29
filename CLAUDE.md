@@ -505,7 +505,15 @@ Cinzel, Bebas Neue, Baloo 2, Marcellus; OFL in LICENSES.txt); Lilita One from ap
 Each has its own track (`rooms.ts` tunes, names in `ROOM_STRINGS.tracks`, RMS ~0.028). Setup steps live on the start card: Backgammon
 (match length, cube), Ludo (players 2–4); the old in-board boxes are gone. Teach me is Hops' face (never a bulb button).
 - Chess: Celtic pieces (lichess-org/lila `public/piece/celtic`, MIT, Maurizio Monge) filled solid white #f7f2e8 / black #3d3935, as
-  `/public/chess/celtic/{w,b}{P,N,B,R,Q,K}.svg` (`Piece` is an <img>); maple #e0c094 / walnut #88532e squares in a walnut rim.
+  `/public/chess/celtic/{w,b}{P,N,B,R,Q,K}.svg` (`Piece` is an <img>); maple #e0c094 / walnut #88532e squares.
+  Standalone layout (30 Nov 2026, Shoaib approved the canvas "Chess: start, game, online and chat",
+  https://claude.ai/artifact/1LU4SgdbgVTrGqWm26VfZt; build exactly that): room `flat`, own start screen `ChessStart.tsx`
+  (`RoomSpec.startScreen`; `RoomStartApi.goTwo` = 2 players), no rim or box: the 52 px player strips sit on the board's top and
+  bottom edges (online: `SeatPlates className={s.strip}`), a full-height column on the right (opening, moves, arrows, buttons),
+  phones stacked edge to edge (strip, board, strip, a moves line, 5 buttons). On computers the frame's height = the cover column's
+  (same formula as Dominoes, `--gh` in chess.module.css), so top and bottom line up. Online chat on a computer replaces the column
+  (the felt hugs the board: rules at the end of room.module.css). Upright only. Sounds: ElevenLabs recordings in
+  `public/chess/snd/` (SOURCE.txt), loaded once Sound is on, synth until then (`sounds.ts`).
 - 4 in a Row: a moulded blue board: the discs sit BEHIND `.face` (holes cut with a CSS mask: hole pattern on the content box + the
   margin ring, `mask-composite: add, exclude`), each hole's bevel is `.hole::before`; flat ridged discs, red = you, yellow = Hops
   (`.lime`/`.orange` class names kept; the ridges are on `.disc`/`.ghost` only because the bar's turn dot reuses the colours). Guides,

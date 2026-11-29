@@ -3,7 +3,7 @@
 import { gameName } from "@/lib/gameNames";
 import { memo, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as RPointerEvent } from "react";
 import type { Locale } from "@/lib/i18n";
-import { GameShell, Stat, type EndCard } from "../shared/GameShell";
+import { GameShell, type EndCard } from "../shared/GameShell";
 import { chrome, extra, vsStrings } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
@@ -13,10 +13,10 @@ import { finishVs, readTally, type AnyVsMode, type Tally } from "../shared/vs";
 import { useEmbed } from "../shared/EmbedContext";
 import { EmoteBubble, OnlineBar, OnlineOverlay } from "../shared/Online";
 import { SeatPlates } from "../shared/SeatPlates";
+import { ChessStart } from "./ChessStart";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
-import sh from "../shared/shell.module.css";
 import { analyse, assess, botMove, colorOf, explain, fromFEN, inCheck, key, kingSq, legal, make, name, outcome, START, teach, type Color, type Lesson, type Move, type State } from "./engine";
 import { chessOnline, chessTeach, chessUi, chessWhy } from "./strings";
 import { stockfishReview, type SfEval } from "./stockfish";
@@ -813,6 +813,13 @@ export function Chess({ locale }: { locale: Locale }) {
   const canPickClock = !online && !over && line.length === 1;
   /** Online, before the first move: the table's time control where the picker would be. */
   const onlineTc = online && og?.tc && og.ply === 0 && round.view?.status === "playing" ? og.tc : null;
+  const pickClock = (t: number) => {
+    setTc(t);
+    setClock(fullClock(t));
+    try {
+      localStorage.setItem("gl-chess-clock", String(t));
+    } catch {}
+  };
   const cycleClock = () => {
     const t = (tc + 1) % TCS.length;
     setTc(t);
@@ -1057,21 +1064,6 @@ export function Chess({ locale }: { locale: Locale }) {
   const boardLast = browsing ? line[atPly].m : shownLast;
   const checkSq = board.b.some(Boolean) && inCheck(board) ? kingSq(board.b, board.turn) : -1;
   const rv = round.view;
-  const turnLabel = online
-    ? rv?.status === "playing"
-      ? rv.turn === rv.you
-        ? v.yourTurn
-        : o.theirTurn(round.nameOf(rv.turn))
-      : ""
-    : over
-      ? ""
-      : mode === "2p"
-        ? state.turn === "w"
-          ? x.white
-          : x.black
-        : state.turn === "w"
-          ? v.yourTurn
-          : v.hopTurn;
   // seat colours for the bar: whoever has white this round shows ivory
   const seat0White = !rv || (rv.you === 0) === (myColor === "w");
   const seatColors = seat0White ? ["#f3ead2", "#3d3935"] : ["#3d3935", "#f3ead2"];
@@ -1114,23 +1106,23 @@ export function Chess({ locale }: { locale: Locale }) {
     const left = timeLeft(who);
     const picker = canPickClock && who === bottom;
     return (
-      <div key={who} className={`${s.player} ${active ? s.playerOn : ""}`} style={{ gridArea: who === top ? "top" : "bot" }}>
+      <div key={who} className={`${s.player} ${active ? s.playerOn : ""}`} data-who={who === top ? "them" : "me"}>
         <span className={`${s.avatar} ${who === "w" ? s.avatarW : s.avatarB}`} aria-hidden="true">
           <Piece p={who === "w" ? "K" : "k"} />
         </span>
         <span className={s.pName}>
           <span className={s.pLine}>
             <b>{label}</b>
-            {sub && <small>{sub}</small>}
           </span>
-          <span className={s.taken} aria-hidden="true">
+          {active && !busy && mode !== "2p" && !online ? <small className={s.pTurn}>{v.yourTurn}</small> : sub ? <small className={s.pSub}>{sub}</small> : null}
+        </span>
+        <span className={s.taken} aria-hidden="true">
             {theirs.gone.map((g, k) => (
               <span key={k} className={s.takenPc}>
                 <Piece p={g} />
               </span>
             ))}
             {lead > 0 && <em>+{lead}</em>}
-          </span>
         </span>
         {busy && <span className={s.dots} aria-hidden="true"><i /><i /><i /></span>}
         {picker ? (
@@ -1156,6 +1148,7 @@ export function Chess({ locale }: { locale: Locale }) {
     online && rv && !review
       ? (who: "them" | "me") => (
           <SeatPlates
+            className={s.strip}
             table={table}
             locale={locale}
             colors={seatColors}
@@ -1235,23 +1228,21 @@ export function Chess({ locale }: { locale: Locale }) {
   const drawLabel = online && og?.draw === "mine" ? ui.drawOffered : online && og?.draw === "theirs" ? ui.accept : ui.offerDraw;
   const drawCtl = ctl(drawLabel, I_DRAW, offerDraw, { disabled: !playing || drawWait || (online && og?.draw === "mine") || plies < 2 });
   const resignCtl = ctl(resignArmed ? ui.sure : ui.resign, I_RESIGN, resign, { disabled: !playing || plies < 1, on: resignArmed });
-  const below = review ? (
-    <div className={s.ctls}>
+  /** The buttons at the foot of the side column (phones: the row under the board): no dock under the game. */
+  const ctls = review ? (
+    <div className={`${s.ctls} ${s.ctlsReview}`}>
       {nav}
       {ctl(ui.done, "M5 12l5 5L20 7", endReview, { main: true })}
     </div>
   ) : online ? (
-    <>
-      <OnlineBar table={table} locale={locale} colors={seatColors} plates />
-      {rv?.status === "playing" && og ? (
-        <div className={`${s.ctls} ${s.ctls2}`}>
-          {drawCtl}
-          {resignCtl}
-        </div>
-      ) : rv?.status === "over" && line.length > 2 ? (
-        <div className={`${s.ctls} ${s.ctls2}`}>{ctl(ui.review, I_REVIEW, startReview, { main: true })}</div>
-      ) : null}
-    </>
+    rv?.status === "playing" && og ? (
+      <div className={`${s.ctls} ${s.ctls2}`}>
+        {drawCtl}
+        {resignCtl}
+      </div>
+    ) : rv?.status === "over" && line.length > 2 ? (
+      <div className={`${s.ctls} ${s.ctls2}`}>{ctl(ui.review, I_REVIEW, startReview, { main: true })}</div>
+    ) : null
   ) : (
     <div className={s.ctls}>
       {ctl(v.undo, I_UNDO, undo, { disabled: !stack.length || over || thinking || mode === "hard" || !!TCS[tc] })}
@@ -1261,6 +1252,7 @@ export function Chess({ locale }: { locale: Locale }) {
       {ctl(c.newGame, I_NEW, () => reset(mode), { main: over })}
     </div>
   );
+  const below = online ? <OnlineBar table={table} locale={locale} colors={seatColors} plates /> : null;
   /** Move-list entries: a move number before each white move (and before a black first move when joined midway). */
   const listEntries = sans.map((m, k) => {
     const ply = lineBase + k;
@@ -1314,7 +1306,16 @@ export function Chess({ locale }: { locale: Locale }) {
   return (
     <GameShell
       locale={locale}
-      room={{ id: "chess", title: gameName("chess", locale), board: true }}
+      room={{
+        id: "chess",
+        title: gameName("chess", locale),
+        board: true,
+        flat: true,
+        modeSub: online ? [og?.tc ? ui.clock(og.tc.base / 60000, og.tc.inc / 1000) : "", opening ?? ""].filter(Boolean).join(" · ") : clockName,
+        startScreen: (api) => (
+          <ChessStart api={api} locale={locale} title={gameName("chess", locale)} tc={tc} clockName={clockName} onClock={pickClock} />
+        ),
+      }}
       scene="chess"
       modes={modes}
       mode={mode}
@@ -1325,18 +1326,15 @@ export function Chess({ locale }: { locale: Locale }) {
         reset(m as AnyVsMode);
       }}
       stats={
-        online ? null : (
-        <>
-          <span className={sh.turn}>
-            <span className={`${sh.turnDot} ${shown.turn === "w" ? s.dotW : s.dotB}`} />
-            {turnLabel || "—"}
+        online || mode === "2p" ? null : (
+          <span className={s.tally} aria-label={`${v.wins} ${tally.w}, ${v.losses} ${tally.l}, ${v.draws} ${tally.d}`}>
+            <small>{v.wins}</small>
+            <b>{tally.w}</b>
+            <small>· {v.losses}</small>
+            <b>{tally.l}</b>
+            <small>· {v.draws}</small>
+            <b>{tally.d}</b>
           </span>
-          <Stat label={`${v.wins} / ${v.losses} / ${v.draws}`}>
-            <span className={sh.score3}>
-              <b>{tally.w}</b>–<b>{tally.l}</b>–<b>{tally.d}</b>
-            </span>
-          </Stat>
-        </>
         )
       }
       mood={mood}
@@ -1351,7 +1349,11 @@ export function Chess({ locale }: { locale: Locale }) {
       overlay={online && !end && !review ? <OnlineOverlay table={table} locale={locale} game="chess" /> : undefined}
       below={below}
     >
-      <div className={s.layout}>
+      <div className={`${s.layout} ${showEval ? s.withEval : ""}`}>
+       <div className={s.game}>
+        <div className={s.col}>
+        {plates ? plates("them") : bar(top)}
+        <div className={s.boardRow}>
         {showEval && (
           <div className={`${s.evalBar} ${flip ? s.evalFlip : ""}`} role="img" aria-label={ui.evalBar(evalText)}>
             <span className={s.evalBlack} style={{ flexGrow: 100 - whiteShare }} />
@@ -1361,7 +1363,6 @@ export function Chess({ locale }: { locale: Locale }) {
             </b>
           </div>
         )}
-        {plates ? <div className={s.plateRow} style={{ gridArea: "top" }}>{plates("them")}</div> : bar(top)}
         <div className={s.boardWrap}>
           <div
             ref={boardRef}
@@ -1461,15 +1462,22 @@ export function Chess({ locale }: { locale: Locale }) {
             )}
           </div>
         </div>
-        {plates ? <div className={s.plateRow} style={{ gridArea: "bot" }}>{plates("me")}</div> : bar(bottom)}
-        <div className={`${s.side} ${sans.length || review ? "" : s.sideEmpty}`}>
+        </div>
+        {plates ? plates("me") : bar(bottom)}
+        </div>
+        <aside className={s.side} aria-label={ui.moves}>
           {summary}
-          {opening && <p className={s.opening}>{opening}</p>}
-          <div ref={movesBox} className={s.moves} aria-label={ui.moves}>
+          <div className={s.sideHead}>
+            <small>{opening ? ui.opening : ui.moves}</small>
+            {opening && <b>{opening}</b>}
+          </div>
+          <div ref={movesBox} className={s.moves}>
             {sans.length === 0 ? <span className={s.noMoves}>{ui.moves}</span> : listEntries}
           </div>
           {!review && sans.length > 0 && <div className={s.navRow}>{nav}</div>}
-        </div>
+          {ctls}
+        </aside>
+       </div>
       </div>
       {online && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
       <Particles ref={particles} />

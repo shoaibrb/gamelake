@@ -1,69 +1,84 @@
-/* Walnut and maple (approved board-games canvas, 21 Nov 2026), Celtic pieces. The board with its player bars, the move list and (on desktop) the evaluation bar. */
+/* Walnut and maple (approved board-games canvas, 21 Nov 2026), Celtic pieces. The layout is the approved mockup "Chess: start, game,
+   online and chat" (30 Nov 2026): ONE piece from the bar down, nothing boxed inside the frame. Computers: the players' strips on the
+   board's top and bottom edges, the evaluation bar beside the board, and a full-height column on the right with the opening, the
+   moves, the move arrows and the buttons. Phones: strip, board, strip, a line of moves and a row of buttons, edge to edge. */
 .layout {
-  --bw: min(100%, 600px, max(320px, calc(100dvh - 330px)));
+  /* the board's side: the frame's height less the two 52 px strips, or the width less the column (the room's table is the container) */
+  --gh: clamp(480px, calc(100dvh - 306px), 680px);
+  --ew: 0px;
+  --side-min: 260px;
+  --bs: min(calc(var(--gh) - 104px), calc(100cqw - var(--ew) - var(--side-min)));
+  --plate-r: 0px;
   position: relative;
   z-index: 1;
-  display: grid;
-  grid-template-columns: var(--bw);
-  grid-template-areas: "top" "board" "bot" "moves";
-  justify-content: center;
-  gap: 6px;
   width: 100%;
-  margin: 2px auto 6px;
   color: var(--cream);
 }
-@media (max-width: 640px) {
+.withEval {
+  --ew: 22px;
+}
+.game {
+  display: flex;
+  height: var(--gh);
+}
+.col {
+  flex: none;
+  width: calc(var(--bs) + var(--ew));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 0;
+}
+.boardRow {
+  display: flex;
+  flex: none;
+}
+/* Computers with the cover column beside the game: the frame (bar 65 px + this) ends exactly where the column's five rows of covers
+   end, as Dominoes does (the ad spot: 2 rows, at least 250 px; then 3 rows; 12 px gaps, 14 px between; the column is
+   clamp(320px, 27vw, 408px) wide, gamePage.module.css), so its top AND bottom line up with the side covers */
+@media (min-width: 1100px) {
   .layout {
-    --bw: min(100%, max(320px, calc(100dvh - 360px)));
-    gap: 4px;
-  }
-  .player {
-    height: 36px;
-  }
-  /* clear of the board's drop shadow */
-  .boardWrap {
-    margin-bottom: 10px;
-  }
-  /* no move yet: no empty strip under the board */
-  .side.sideEmpty {
-    display: none;
-  }
-  .avatar {
-    width: 30px;
-    height: 30px;
-    border-radius: 9px;
-  }
-  .avatar .piece {
-    width: 24px;
-    height: 24px;
+    --t: calc((clamp(320px, 27vw, 408px) - 24px) / 3);
+    --gh: calc(max(250px, 2 * var(--t) + 12px) + 3 * var(--t) + 38px - 65px);
   }
 }
-/* desktop: the evaluation bar on the left, the players and the moves in a panel on the right */
-@media (min-width: 900px) {
-  .layout {
-    --bw: min(600px, max(320px, calc(100dvh - 390px)), calc(100vw - 560px));
-    grid-template-columns: 26px var(--bw) 220px;
-    grid-template-rows: auto minmax(0, 1fr) auto;
-    grid-template-areas: "eval board top" "eval board moves" "eval board bot";
-    column-gap: 14px;
-    row-gap: 8px;
-  }
-  .player {
-    padding: 8px 10px;
-    height: auto;
-    border-radius: 12px;
-    background: rgba(24, 14, 8, 0.55);
-  }
+/* full screen: the room the frame has */
+:global(html.gl-full) [data-room-table] .layout {
+  --gh: var(--room-h, 100dvh);
+}
+/* the chat open beside the table (online, page view) takes the moves column's place, as in the mockup; in full screen there is
+   room for both */
+:global(html:not(.gl-full) [data-flat]:has(> [data-room-chat]:not(:empty))) .layout {
+  --side-min: 0px;
+}
+:global(html:not(.gl-full) [data-flat]:has(> [data-room-chat]:not(:empty))) .side {
+  display: none;
 }
 
-/* ---- player bars ---- */
+
+/* ---- the players' strips, on the board's edges ---- */
+.player,
+.strip {
+  flex: none;
+  min-width: 0;
+}
 .player {
   display: flex;
   align-items: center;
   gap: 10px;
-  min-width: 0;
-  height: 42px;
-  padding: 0 4px;
+  height: 52px;
+  padding: 0 14px 0 10px;
+  background: linear-gradient(180deg, var(--card-a), var(--card-b));
+}
+.strip {
+  border: 0;
+  border-radius: 0;
+}
+.player[data-who="them"].playerOn {
+  box-shadow: inset 0 -3px 0 var(--brass);
+}
+.player[data-who="me"].playerOn {
+  box-shadow: inset 0 3px 0 var(--brass);
 }
 .avatar {
   flex: none;
@@ -71,12 +86,12 @@
   place-items: center;
   width: 38px;
   height: 38px;
-  border-radius: 12px;
-  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.18);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.25);
 }
 .avatar .piece {
-  width: 30px;
-  height: 30px;
+  width: 28px;
+  height: 28px;
 }
 .avatarW {
   background: #efe4cc;
@@ -85,9 +100,7 @@
   background: #3a2a1e;
 }
 .playerOn .avatar {
-  box-shadow:
-    inset 0 -3px 0 rgba(0, 0, 0, 0.18),
-    0 0 0 3px var(--brass);
+  box-shadow: 0 0 0 2px var(--brass);
 }
 .pName {
   flex: 1;
@@ -96,6 +109,7 @@
   flex-direction: column;
   justify-content: center;
   gap: 1px;
+  line-height: 1.2;
 }
 .pLine {
   display: flex;
@@ -107,17 +121,25 @@
 .pLine b {
   overflow: hidden;
   text-overflow: ellipsis;
-  font: 700 14px/1.2 var(--font-sans);
+  font: 700 15px/1.2 var(--font-sans);
 }
-.pLine small {
+.pSub {
   color: var(--cream-muted);
   font: 600 12px var(--font-sans);
 }
+.pTurn {
+  color: var(--brass);
+  font: 800 11px var(--font-sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
 .taken {
+  flex: none;
   display: flex;
   align-items: center;
   height: 17px;
   min-width: 0;
+  max-width: 34%;
   overflow: hidden;
 }
 .taken:empty {
@@ -171,17 +193,11 @@
   }
 }
 
-/* ---- the board ---- */
+/* ---- the board: no rim of its own, it fills its place between the strips ---- */
 .boardWrap {
-  grid-area: board;
   position: relative;
-  padding: clamp(6px, 1.6%, 12px);
-  border-radius: 12px;
-  background: linear-gradient(155deg, #7a4f30, #4a2c18 60%, #3a2212);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 220, 170, 0.35),
-    inset 0 0 0 1px color-mix(in srgb, var(--brass) 45%, transparent),
-    0 14px 26px rgba(0, 0, 0, 0.45);
+  flex: none;
+  width: var(--bs);
 }
 .board {
   position: relative;
@@ -190,13 +206,11 @@
   grid-template-rows: repeat(8, minmax(0, 1fr));
   width: 100%;
   aspect-ratio: 1;
-  border-radius: 6px;
   overflow: hidden;
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
   -webkit-touch-callout: none;
-  box-shadow: 0 0 0 1px rgba(40, 20, 8, 0.6);
 }
 .dragging,
 .dragging .sq {
@@ -374,13 +388,6 @@
   width: 100%;
   height: 100%;
 }
-.dotW {
-  background: #f2ead6;
-  box-shadow: inset 0 0 0 1px #5c4a2c;
-}
-.dotB {
-  background: #2a1a10;
-}
 /* "Teach me": an orange arrow (drawn on the board) and a soft orange glow on both squares */
 .teachSrc::after,
 .teachTo::after {
@@ -397,15 +404,14 @@
   }
 }
 
-/* ---- evaluation bar (desktop, against Hops) ---- */
+/* ---- evaluation bar (computers, against Hops and in the review): right beside the board ---- */
 .evalBar {
-  grid-area: eval;
   position: relative;
-  display: none;
+  flex: none;
+  display: flex;
   flex-direction: column;
-  border-radius: 6px;
-  overflow: hidden;
-  box-shadow: 0 0 0 2px #3a2416;
+  width: var(--ew);
+  background: #1b120b;
 }
 .evalFlip {
   flex-direction: column-reverse;
@@ -425,7 +431,9 @@
   left: 0;
   right: 0;
   text-align: center;
-  font: 800 10px/1 var(--font-sans);
+  font: 800 9px/1 var(--font-sans);
+  letter-spacing: -0.04em;
+  white-space: nowrap;
 }
 .evalLow {
   bottom: 5px;
@@ -433,63 +441,66 @@
 .evalHigh {
   top: 5px;
 }
-@media (min-width: 900px) {
-  .evalBar {
-    display: flex;
-  }
-}
 
-/* ---- move list: a strip on phones, two columns on desktop ---- */
-/* the move list with the opening name above it and the review summary */
+/* ---- the column on the right: the opening, the moves, the arrows, the buttons ---- */
 .side {
-  grid-area: moves;
+  flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  min-width: 0;
+  container: chside / inline-size;
+  background: linear-gradient(180deg, var(--card-a), var(--card-b));
+  border-left: 1px solid var(--brass-line);
 }
-.opening {
-  margin: 0 4px;
+.sideHead {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 16px 18px 12px;
+  border-bottom: 1px solid color-mix(in srgb, var(--brass) 18%, transparent);
+}
+.sideHead small {
+  color: var(--brass);
+  font: 800 11px var(--font-sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.sideHead b {
+  font: 400 21px/1.2 var(--serif);
   overflow: hidden;
-  color: var(--cream-muted);
-  font: 600 12px var(--font-sans);
-  white-space: nowrap;
   text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .moves {
-  display: flex;
+  display: grid;
+  grid-template-columns: 36px 96px 96px;
+  align-content: start;
   align-items: center;
-  gap: 10px;
-  min-width: 0;
-  height: 30px;
-  padding: 0 10px;
-  overflow-x: auto;
-  overflow-y: hidden;
-  white-space: nowrap;
-  scrollbar-width: none;
-  border-radius: 10px;
-  background: rgba(24, 14, 8, 0.78);
-  box-shadow: inset 0 0 0 1px rgba(242, 230, 205, 0.08);
-  font: 600 13px var(--font-sans);
-}
-.moves::-webkit-scrollbar {
-  display: none;
+  row-gap: 2px;
+  column-gap: 4px;
+  flex: 1;
+  min-height: 0;
+  padding: 10px 18px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  font: 600 15px var(--font-sans);
 }
 .mv {
-  display: inline-flex;
-  gap: 4px;
+  display: contents;
 }
 .mv i {
-  color: #a88c66;
+  color: var(--cream-muted);
   font-style: normal;
 }
 .mvBtn {
-  padding: 1px 5px;
+  justify-self: start;
+  padding: 3px 8px;
   border: 0;
   border-radius: 6px;
   background: transparent;
   color: inherit;
   font: inherit;
+  text-align: left;
   cursor: pointer;
 }
 .mvBtn sup {
@@ -498,11 +509,11 @@
   font-weight: 800;
 }
 .mvNow {
-  background: var(--brass);
-  color: #1f140c;
+  background: color-mix(in srgb, var(--brass) 22%, transparent);
+  color: #fff1cf;
 }
 .mvGap {
-  display: none;
+  display: block;
 }
 .mvBtn.g_best,
 .mvBtn.g_good {
@@ -514,8 +525,8 @@
 }
 .mvBtn.mvNow.g_best,
 .mvBtn.mvNow.g_good {
-  background: var(--brass);
-  color: #1f140c;
+  background: color-mix(in srgb, var(--brass) 22%, transparent);
+  color: #fff1cf;
 }
 .mvBtn.mvNow.g_inaccuracy,
 .mvBtn.mvNow.g_mistake,
@@ -523,39 +534,13 @@
   box-shadow: 0 0 0 2px var(--cream);
 }
 .noMoves {
-  color: #a88c66;
+  grid-column: 1 / -1;
+  color: var(--cream-muted);
 }
-@media (min-width: 900px) {
-  .moves {
-    display: grid;
-    grid-template-columns: 2.4em 1fr 1fr;
-    align-content: start;
-    align-items: center;
-    row-gap: 2px;
-    column-gap: 4px;
-    flex: 1;
-    min-height: 0;
-    height: auto;
-    padding: 10px;
-    overflow-x: hidden;
-    overflow-y: auto;
-    background: rgba(24, 14, 8, 0.55);
-    border-radius: 12px;
-  }
-  .side {
-    contain: size;
-  }
-  .mv {
-    display: contents;
-  }
-  .mvGap {
-    display: block;
-  }
-  .mvBtn {
-    text-align: left;
-  }
+/* the column's heading already says Moves: no second word under it before the first move (phones keep it in their line) */
+@media (min-width: 641px) {
   .noMoves {
-    grid-column: 1 / -1;
+    display: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -750,36 +735,39 @@
   white-space: nowrap;
 }
 
-/* ---- buttons under the board, and move-list stepping ---- */
+/* ---- the buttons at the foot of the column, and the move arrows ---- */
 .ctls {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 6px;
-  width: min(100%, 600px);
-  margin: 8px auto 0;
+  gap: 8px;
+  padding: 12px 18px 16px;
+  border-top: 1px solid color-mix(in srgb, var(--brass) 18%, transparent);
 }
 .ctls2 {
-  grid-template-columns: repeat(auto-fit, minmax(0, 170px));
-  justify-content: center;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.ctlsReview {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) 1.6fr;
 }
 .ctl,
-.ctls .navBtn {
-  height: 52px;
-  border-radius: 14px;
+.navBtn {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(0, 0, 0, 0.16);
+  color: var(--cream);
+  cursor: pointer;
 }
 .ctl {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 3px;
+  gap: 4px;
   min-width: 0;
+  height: 60px;
   padding: 0 4px;
-  border: 0;
-  background: #3a2416;
-  color: var(--cream);
+  border-radius: 12px;
   font: 700 12px var(--font-sans);
-  cursor: pointer;
+  letter-spacing: -0.01em;
 }
 .ctl span {
   max-width: 100%;
@@ -793,27 +781,35 @@
   cursor: default;
 }
 .ctlOn {
+  border-color: transparent;
   background: #ff6b2c;
   color: #fff;
 }
 .ctlMain {
+  border-color: transparent;
   background: var(--brass);
   color: #1f140c;
 }
 .navRow {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 6px;
+  gap: 8px;
+  padding: 0 18px 12px;
 }
 .navBtn {
   display: grid;
   place-items: center;
   height: 36px;
-  border: 0;
   border-radius: 10px;
-  background: #3a2416;
-  color: var(--cream);
-  cursor: pointer;
+}
+/* a narrow column: the buttons go in two rows */
+@container chside (max-width: 380px) {
+  .ctls:not(.ctls2):not(.ctlsReview) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .ctl {
+    height: 52px;
+  }
 }
 .askBtns button {
   width: auto;
@@ -826,18 +822,113 @@
   background: var(--brass);
 }
 
+/* ---- phones: strip, board, strip, a line of moves, a row of buttons; the game runs edge to edge ---- */
 @media (max-width: 640px) {
+  .layout {
+    --ew: 0px;
+    --bs: 100cqw;
+  }
+  .game {
+    flex-direction: column;
+    height: auto;
+  }
+  .col {
+    width: 100%;
+  }
+  .evalBar {
+    display: none;
+  }
+  .side {
+    flex: none;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    border-left: 0;
+    border-top: 1px solid color-mix(in srgb, var(--brass) 18%, transparent);
+  }
+  .side > .summary {
+    grid-column: 1 / -1;
+  }
+  .sideHead {
+    justify-content: center;
+    max-width: 34vw;
+    padding: 0 0 0 12px;
+    border: 0;
+    background: rgba(0, 0, 0, 0.25);
+  }
+  .sideHead small {
+    display: none;
+  }
+  .sideHead b {
+    color: var(--brass);
+    font: 800 10px var(--font-sans);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .sideHead:not(:has(b)) {
+    display: none;
+  }
+  .sideHead:not(:has(b)) + .moves {
+    grid-column: 1 / -1;
+  }
+  .moves {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 40px;
+    padding: 0 12px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+    scrollbar-width: none;
+    background: rgba(0, 0, 0, 0.25);
+    font-size: 14px;
+  }
+  .moves::-webkit-scrollbar {
+    display: none;
+  }
+  .mv {
+    display: inline-flex;
+    gap: 4px;
+  }
+  .mvGap {
+    display: none;
+  }
+  .mvBtn {
+    padding: 1px 6px;
+  }
+  .navRow {
+    display: none;
+  }
+  .ctls {
+    grid-column: 1 / -1;
+    gap: 6px;
+    padding: 8px 8px 10px;
+  }
+  .ctls:not(.ctls2):not(.ctlsReview) {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .ctl {
+    height: 58px;
+    font-size: 12px;
+  }
   .clock {
     min-width: 58px;
     padding: 4px 8px;
     font-size: 16px;
   }
-  .navRow {
-    display: none;
+  /* full screen on a phone: the board as big as the room under the bar allows, the rest centred */
+  :global(html.gl-full) [data-room-table] .layout {
+    --bs: min(100cqw, calc(var(--room-h, 100dvh) - 104px - 40px - 76px));
   }
-  .ctl {
-    height: 48px;
-    font-size: 11px;
+  :global(html.gl-full) [data-room-table] .game {
+    height: var(--room-h, 100dvh);
+    justify-content: center;
+  }
+  :global(html.gl-full) [data-room-table] .col {
+    align-items: center;
+  }
+  :global(html.gl-full) [data-room-table] .col > * {
+    width: var(--bs);
   }
 }
 /* online, before the first move: the table's time control, not a button */
@@ -846,65 +937,345 @@
   cursor: default;
 }
 
-/* Full screen: the board takes the room the frame actually has (--room-w / --room-h, measured by RoomFrame on the table). */
-:global(html.gl-full) [data-room-table] .layout {
-  --bw: min(calc(var(--room-w, 600px) - 16px), calc(var(--room-h, 700px) - 170px));
-}
-@media (min-width: 900px) {
-  :global(html.gl-full) [data-room-table] .layout {
-    --bw: min(calc(var(--room-h, 700px) - 40px), calc(var(--room-w, 900px) - 320px));
-  }
-}
-/* online: the players' plates (SeatPlates) in the bars' places above and below the board */
-.plateRow {
-  --plates-w: 100%;
-  min-width: 0;
+/* the room's table is the container the board measures itself against */
+:global([data-room-table]):has(.layout) {
+  container-type: inline-size;
 }
 .plateKing {
   width: 30px;
   height: 30px;
-  border-radius: 9px;
+  border-radius: 50%;
 }
 .plateKing .piece {
   width: 24px;
   height: 24px;
 }
-.plateRow .taken {
+.strip .taken {
   max-width: 120px;
+}
+
+
+/* ---- the start screen, drawn on the game (approved mockup, 30 Nov 2026; built like Dominoes') ---- */
+.start {
+  position: absolute;
+  inset: 0;
+  container: cstart / size;
   overflow: hidden;
+  color: var(--cream);
+  font-family: var(--font-sans);
 }
-/* online on a computer: the plates sit right above and below the board (the move list keeps the side column) */
-@media (min-width: 900px) {
-  .layout:has(.plateRow) {
-    grid-template-rows: auto minmax(0, 1fr) auto;
-    grid-template-areas: "eval top moves" "eval board moves" "eval bot moves";
+.startScene {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 45%, #5a3a24 0%, #3a2414 55%, #1f140c 100%);
+}
+.startScene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(20, 12, 6, 0.9) 0%, rgba(20, 12, 6, 0.55) 38%, rgba(20, 12, 6, 0) 62%);
+}
+.startBoard {
+  position: absolute;
+  left: 63.5%;
+  top: 51%;
+  width: min(48cqh, 36cqw);
+  aspect-ratio: 1;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-template-rows: repeat(8, minmax(0, 1fr));
+  transform: translate(-50%, -50%) rotate(-7deg);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.55), 0 0 0 8px #3a2414;
+}
+.startBoard > span {
+  position: relative;
+}
+.startBoard img {
+  position: absolute;
+  inset: 6%;
+  width: 88%;
+  height: 88%;
+}
+.startHead {
+  position: absolute;
+  left: 32px;
+  top: 28px;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+.startTag {
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--brass);
+  color: #2a1a10;
+  font: 800 12px var(--font-sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.startTitle {
+  margin: 0;
+  font: 400 clamp(56px, 12cqh, 84px) / 0.95 var(--serif);
+  text-shadow: 0 4px 0 rgba(0, 0, 0, 0.35);
+}
+.startHint {
+  margin: 0;
+  color: var(--cream-muted);
+  font: 500 15px/1.45 var(--font-sans);
+}
+.startTools {
+  position: absolute;
+  right: 24px;
+  top: 24px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 14px;
+}
+.startRound {
+  display: flex;
+  gap: 10px;
+}
+.roundBtn {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(20, 12, 6, 0.55);
+  color: var(--cream);
+  cursor: pointer;
+}
+.roundOn {
+  border: 0;
+  background: var(--brass);
+  color: #2a1a10;
+}
+.ticket {
+  display: flex;
+  align-items: stretch;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  font-family: var(--font-sans);
+}
+.ticketText {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  padding: 8px 16px;
+  background: linear-gradient(180deg, #3d2819, #2a1a10);
+  border: 1px solid color-mix(in srgb, var(--brass) 40%, transparent);
+  border-right: 0;
+  border-radius: 12px 0 0 12px;
+  color: var(--cream);
+  text-align: left;
+}
+.ticketText b {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.ticketText small {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--cream-muted);
+}
+.ticketGo {
+  display: grid;
+  place-items: center;
+  padding: 0 18px;
+  font-size: 15px;
+  font-weight: 800;
+  white-space: nowrap;
+  background: #f6ecd6;
+  color: #2a1a10;
+}
+.startChoices {
+  position: absolute;
+  left: 32px;
+  top: 190px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.choiceGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.choiceLabel {
+  font: 800 12px var(--font-sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cream-muted);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chip,
+.twoHere {
+  height: 46px;
+  padding: 0 18px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(20, 12, 6, 0.6);
+  color: var(--cream);
+  font: 800 16px var(--font-sans);
+  cursor: pointer;
+}
+.chip[aria-checked="true"] {
+  border-color: transparent;
+  background: var(--brass);
+  color: #2a1a10;
+}
+.twoHere {
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 16px;
+  font-size: 15px;
+  font-weight: 700;
+}
+.chip:focus-visible,
+.twoHere:focus-visible,
+.roundBtn:focus-visible,
+.ticket:focus-visible,
+.bigPlay:focus-visible {
+  outline: 3px solid #fff8e8;
+  outline-offset: 3px;
+}
+.bigPlay {
+  position: absolute;
+  right: 36px;
+  bottom: 34px;
+  width: 300px;
+  height: 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border: 0;
+  border-radius: 18px;
+  background: var(--brass);
+  color: #2a1a10;
+  box-shadow: 0 7px 0 #b88c42, 0 14px 30px rgba(0, 0, 0, 0.4);
+  transform: rotate(-1.5deg);
+  cursor: pointer;
+  font-family: var(--font-sans);
+}
+.bigPlay b {
+  font: 400 50px / 1 var(--serif);
+  text-transform: uppercase;
+}
+.bigPlay small {
+  font-size: 15px;
+  font-weight: 800;
+}
+/* phones (and any narrow frame): one column, the board in the middle, Play along the bottom */
+@container cstart (max-width: 640px) {
+  .startScene::after {
+    background: linear-gradient(180deg, rgba(20, 12, 6, 0.55) 0%, rgba(20, 12, 6, 0.15) 30%, rgba(20, 12, 6, 0.1) 45%, rgba(20, 12, 6, 0.8) 62%);
+  }
+  .startBoard {
+    left: 50%;
+    top: 37%;
+    width: min(150px, 22cqh);
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.55), 0 0 0 6px #3a2414;
+  }
+  .startHead {
+    left: 16px;
+    top: 16px;
+    gap: 4px;
+  }
+  .startTitle {
+    font-size: 52px;
+  }
+  .startHint {
+    display: none;
+  }
+  .startTools {
+    left: 16px;
+    right: 12px;
+    top: 14px;
+  }
+  .roundBtn {
+    width: 44px;
+    height: 44px;
+  }
+  .ticket {
+    align-self: stretch;
+    margin: 76px 4px 0 0;
+    min-height: 58px;
+  }
+  .ticketText {
+    flex: 1;
+  }
+  .ticketText b {
+    font-size: 14px;
+  }
+  .ticketText small {
+    font-size: 13px;
+  }
+  .startChoices {
+    left: 16px;
+    right: 16px;
+    top: auto;
+    bottom: 124px;
+    gap: 12px;
+  }
+  .chip {
+    height: 44px;
+    padding: 0 12px;
+    font-size: 15px;
+  }
+  .twoHere {
+    height: auto;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: 14px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .bigPlay {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    width: auto;
+    height: 92px;
+  }
+  .bigPlay b {
+    font-size: 44px;
   }
 }
-/* the room's table measures the board's room, so the chat beside it (online) never pushes the board out of the frame */
-:global([data-room-table]):has(.layout) {
-  container-type: inline-size;
+
+/* the bar's record against Hops: "Wins 1 · Losses 0 · Draws 2" in one pill (the mockup) */
+.tally {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 14px;
+  white-space: nowrap;
 }
-@media (min-width: 900px) {
-  .layout {
-    --bw: min(600px, max(320px, calc(100dvh - 390px)), calc(100cqw - 290px));
-  }
+.tally small {
+  color: var(--cream-muted);
+  font: 600 12px var(--font-sans);
 }
-/* the plates join the board as one piece (29 Nov 2026): no gap, the rim squared where they meet */
-.layout:has(.plateRow) {
-  row-gap: 0;
-}
-.layout:has(.plateRow) .boardWrap {
-  margin-bottom: 0;
-  border-radius: 0;
-}
-.plateRow {
-  --plate-r: 12px;
-}
-:global(html.gl-full) [data-room-table] .layout:has(.plateRow) {
-  --bw: min(calc(var(--room-w, 600px) - 16px), calc(var(--room-h, 700px) - 150px));
-}
-@media (min-width: 900px) {
-  :global(html.gl-full) [data-room-table] .layout:has(.plateRow) {
-    --bw: min(calc(var(--room-h, 700px) - 140px), calc(var(--room-w, 900px) - 320px));
-  }
+.tally b {
+  font: 800 16px var(--font-sans);
 }
