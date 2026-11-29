@@ -334,6 +334,24 @@
 .dock:not(:has(> * > *)) {
   display: none;
 }
+/* online notices float over the table's bottom as a toast (the approved mockups have no bar under the game) */
+.dock:has(> [data-ol="strip"]:only-child) {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.dock > [data-ol="strip"]:only-child {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  z-index: 6;
+  width: max-content;
+  max-width: min(92%, 560px);
+  margin: 0;
+  translate: -50% 0;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
 .dock {
   padding: 8px 12px 10px;
   background: linear-gradient(180deg, var(--wal-b), var(--wal-deep));

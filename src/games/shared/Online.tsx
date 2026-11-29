@@ -917,7 +917,7 @@ export function OnlineBar({
     return (
       <>
         {slots?.tools ? createPortal(tools, slots.tools) : <div className={o.actions}>{tools}</div>}
-        {(notes.length > 0 || (hasOptions && v.status === "over" && v.invite)) && <div className={`${o.bar} ${o.plateStrip}`}>{strip}</div>}
+        {(notes.length > 0 || (hasOptions && v.status === "over" && v.invite)) && <div className={`${o.bar} ${o.plateStrip}`} data-ol="strip">{strip}</div>}
       </>
     );
   }

@@ -1030,6 +1030,24 @@
 /* ---- online tables in the Cozy frame (29 Nov 2026): the table's tools in the bar, the chat beside the board, the
    players' plates on the board's edges, all in the game's own colours ---- */
 .olTools,
+/* online notices float over the board as a toast, never a bar under the game */
+.dock:has(> [data-ol="strip"]:only-child) {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.dock > [data-ol="strip"]:only-child {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  z-index: 6;
+  width: max-content;
+  max-width: min(92%, 560px);
+  margin: 0;
+  translate: -50% 0;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
 .olChat,
 .plates {
   --ink: var(--cz-ink);

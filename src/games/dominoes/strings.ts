@@ -20,6 +20,8 @@ export type DominoStrings = {
   hopHand: (n: number) => string;
   boneyard: string;
   boneLeft: (n: number) => string;
+  /** The plate's count: "6 in hand". */
+  inHand: (n: number) => string;
   rules: string;
   drawRules: string;
   blockRules: string;
@@ -77,6 +79,7 @@ export const dominoStrings: Record<Locale, DominoStrings> = {
     hopHand: (n) => `Hops has ${n} tile${n === 1 ? "" : "s"}`,
     boneyard: "Boneyard",
     boneLeft: (n) => `${n} left in the boneyard`,
+    inHand: (n) => `${n} in hand`,
     rules: "Rules",
     drawRules: "Draw",
     blockRules: "Block",
@@ -155,6 +158,7 @@ export const dominoStrings: Record<Locale, DominoStrings> = {
     hopHand: (n) => `Hops tiene ${n} ficha${n === 1 ? "" : "s"}`,
     boneyard: "Pozo",
     boneLeft: (n) => `Quedan ${n} en el pozo`,
+    inHand: (n) => `${n} en mano`,
     rules: "Reglas",
     drawRules: "Robar",
     blockRules: "Bloqueo",
@@ -233,6 +237,7 @@ export const dominoStrings: Record<Locale, DominoStrings> = {
     hopHand: (n) => `Hops tem ${n} peça${n === 1 ? "" : "s"}`,
     boneyard: "Monte",
     boneLeft: (n) => `${n} no monte`,
+    inHand: (n) => `${n} na mão`,
     rules: "Regras",
     drawRules: "Comprar",
     blockRules: "Bloqueio",
@@ -310,6 +315,7 @@ export const dominoStrings: Record<Locale, DominoStrings> = {
     hopHand: (n) => `Hops'un ${n} taşı var`,
     boneyard: "Pazar",
     boneLeft: (n) => `Pazarda ${n} taş kaldı`,
+    inHand: (n) => `Elde ${n}`,
     rules: "Kurallar",
     drawRules: "Çekmeli",
     blockRules: "Bloklu",
@@ -385,6 +391,7 @@ export const dominoStrings: Record<Locale, DominoStrings> = {
     hopHand: (n) => `Hops a ${n} domino${n === 1 ? "" : "s"}`,
     boneyard: "Pioche",
     boneLeft: (n) => `${n} dans la pioche`,
+    inHand: (n) => `${n} en main`,
     rules: "Règles",
     drawRules: "Pioche",
     blockRules: "Bloqué",
@@ -464,6 +471,7 @@ export const dominoStrings: Record<Locale, DominoStrings> = {
     hopHand: (n) => `Hops hat ${n} Stein${n === 1 ? "" : "e"}`,
     boneyard: "Talon",
     boneLeft: (n) => `${n} im Talon`,
+    inHand: (n) => `${n} auf der Hand`,
     rules: "Regeln",
     drawRules: "Ziehen",
     blockRules: "Block",
@@ -542,6 +550,7 @@ export const dominoStrings: Record<Locale, DominoStrings> = {
     hopHand: (n) => `Hops ha ${n} tessere`,
     boneyard: "Pozzo",
     boneLeft: (n) => `${n} nel pozzo`,
+    inHand: (n) => `${n} in mano`,
     rules: "Regole",
     drawRules: "Pesca",
     blockRules: "Blocco",
@@ -620,6 +629,7 @@ export const dominoStrings: Record<Locale, DominoStrings> = {
     hopHand: (n) => `Hops – kostki: ${n}`,
     boneyard: "Stos",
     boneLeft: (n) => `Na stosie zostało: ${n}`,
+    inHand: (n) => `${n} w ręce`,
     rules: "Zasady",
     drawRules: "Z dobieraniem",
     blockRules: "Blokada",
@@ -698,6 +708,7 @@ export const dominoStrings: Record<Locale, DominoStrings> = {
     hopHand: (n) => `Hops heeft ${n} ${n === 1 ? "steen" : "stenen"}`,
     boneyard: "Voorraad",
     boneLeft: (n) => `Nog ${n} in de voorraad`,
+    inHand: (n) => `${n} in de hand`,
     rules: "Regels",
     drawRules: "Pakken",
     blockRules: "Blokkeren",
@@ -776,6 +787,7 @@ export const dominoStrings: Record<Locale, DominoStrings> = {
     hopHand: (n) => `Hops har ${n} ${n === 1 ? "bricka" : "brickor"}`,
     boneyard: "Dragbunke",
     boneLeft: (n) => `${n} kvar i dragbunken`,
+    inHand: (n) => `${n} på hand`,
     rules: "Regler",
     drawRules: "Dra",
     blockRules: "Block",
@@ -854,6 +866,7 @@ export const dominoStrings: Record<Locale, DominoStrings> = {
     hopHand: (n) => `Hopsのタイル：${n}枚`,
     boneyard: "山札",
     boneLeft: (n) => `山札の残り：${n}枚`,
+    inHand: (n) => `手札 ${n}`,
     rules: "ルール",
     drawRules: "ドロー",
     blockRules: "ブロック",
@@ -932,6 +945,7 @@ export const dominoStrings: Record<Locale, DominoStrings> = {
     hopHand: (n) => `홉스의 패 ${n}개`,
     boneyard: "더미",
     boneLeft: (n) => `더미에 ${n}개 남음`,
+    inHand: (n) => `손패 ${n}`,
     rules: "규칙",
     drawRules: "뽑기",
     blockRules: "블록",

@@ -40,6 +40,8 @@ export { r as roomCss };
 
 export type RoomSpec = {
   id: RoomId;
+  /** Extra words after the mode in the bar's subtitle ("to 100 · boneyard 14"); the game's live state, so it may change. */
+  modeSub?: string;
   /** The game's name, in the page's language. */
   title: string;
   /** The game's `below` (Undo, New game …) goes in the bar instead of under the table (the patience games). */
@@ -273,7 +275,7 @@ export function RoomFrame({
     }
   };
 
-  const modeLabel = current?.label ?? "";
+  const modeLabel = [current?.label ?? "", room.modeSub ?? ""].filter(Boolean).join(" · ");
   // The room the table really has, for boards that size themselves in full screen (--room-w / --room-h on the table;
   // only read under html.gl-full, where the table's height is fixed, so it never feeds back into itself).
   const tableRef = useRef<HTMLDivElement>(null);

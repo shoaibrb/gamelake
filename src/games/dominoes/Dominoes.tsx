@@ -836,8 +836,54 @@ export function Dominoes({ locale }: { locale: Locale }) {
 
   // online: a domino back and how many each seat holds, on its plate
   const plateTile = () => <Tile a={0} b={0} vert back className={s.plateTile} />;
-  const plateHand = (seat: number) => `× ${st.hands[seat === view?.you ? 0 : 1].length}`;
+  const plateHand = (seat: number) => x.inHand(st.hands[seat === view?.you ? 0 : 1].length);
 
+  const handEl = (
+        <div ref={handRef} className={s.hand} role="group" aria-label={x.hand}>
+          {hand.map((t) => {
+            const can = canPlay.has(t);
+            const dragging = drag && drag.t === t;
+            const teachIt = lesson?.move?.t === t;
+            return (
+              <button
+                key={t}
+                type="button"
+                className={[
+                  s.handTile,
+                  can ? s.can : "",
+                  sel === t ? s.sel : "",
+                  teachIt ? s.teach : "",
+                  dragging ? s.dragging : "",
+                  freshHand === t ? s.drawn : "",
+                ].join(" ")}
+                style={
+                  {
+                    width: tw,
+                    height: tw * 2,
+                    "--dx": `${dragging ? drag.dx : 0}px`,
+                    "--dy": `${dragging ? drag.dy : 0}px`,
+                  } as CSSProperties
+                }
+                aria-label={name(t)}
+                aria-disabled={!can}
+                onPointerDown={(ev) => onDown(ev, t)}
+                onPointerMove={onMove}
+                onPointerUp={onUp}
+                onPointerCancel={() => {
+                  dragRef.current = null;
+                  setDrag(null);
+                }}
+                onClick={(ev) => {
+                  // pointer input is handled above; this is for keyboard players
+                  if (ev.detail === 0) tap(t);
+                }}
+              >
+                <Tile a={TILES[t][0]} b={TILES[t][1]} vert />
+              </button>
+            );
+          })}
+        </div>
+  );
   const topRow = (
         <div className={`${s.topRow} ${online ? s.topRowOl : ""}`}>
           {!online && (
@@ -892,7 +938,7 @@ export function Dominoes({ locale }: { locale: Locale }) {
   return (
     <GameShell
       locale={locale}
-      room={{ id: "dominoes", title: gameName("dominoes", locale), board: true }}
+      room={{ id: "dominoes", title: gameName("dominoes", locale), board: true, modeSub: online ? `${x.target(target).toLowerCase()} · ${x.boneyard.toLowerCase()} ${st.bone.length}` : undefined }}
       scene="mahjong"
       modes={modes}
       mode={online ? "online" : mode}
@@ -1064,6 +1110,7 @@ export function Dominoes({ locale }: { locale: Locale }) {
           bottom={<SeatPlates className={s.plates} table={table} locale={locale} colors={["#C8F53B", "#FFB36B"]} who="me" piece={plateTile} stat={plateHand} />}
           className={s.olStack}
         >
+        <div className={online ? s.olBoard : s.olPlain}>
         <div
           ref={tableRef}
           className={s.table}
@@ -1132,52 +1179,11 @@ export function Dominoes({ locale }: { locale: Locale }) {
           })}
         </div>
         {online && topRow}
+        {online && handEl}
+        </div>
         </PlateStack>
 
-        <div ref={handRef} className={s.hand} role="group" aria-label={x.hand}>
-          {hand.map((t) => {
-            const can = canPlay.has(t);
-            const dragging = drag && drag.t === t;
-            const teachIt = lesson?.move?.t === t;
-            return (
-              <button
-                key={t}
-                type="button"
-                className={[
-                  s.handTile,
-                  can ? s.can : "",
-                  sel === t ? s.sel : "",
-                  teachIt ? s.teach : "",
-                  dragging ? s.dragging : "",
-                  freshHand === t ? s.drawn : "",
-                ].join(" ")}
-                style={
-                  {
-                    width: tw,
-                    height: tw * 2,
-                    "--dx": `${dragging ? drag.dx : 0}px`,
-                    "--dy": `${dragging ? drag.dy : 0}px`,
-                  } as CSSProperties
-                }
-                aria-label={name(t)}
-                aria-disabled={!can}
-                onPointerDown={(ev) => onDown(ev, t)}
-                onPointerMove={onMove}
-                onPointerUp={onUp}
-                onPointerCancel={() => {
-                  dragRef.current = null;
-                  setDrag(null);
-                }}
-                onClick={(ev) => {
-                  // pointer input is handled above; this is for keyboard players
-                  if (ev.detail === 0) tap(t);
-                }}
-              >
-                <Tile a={TILES[t][0]} b={TILES[t][1]} vert />
-              </button>
-            );
-          })}
-        </div>
+        {!online && handEl}
       </div>
       {online && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
       <Particles ref={particles} />

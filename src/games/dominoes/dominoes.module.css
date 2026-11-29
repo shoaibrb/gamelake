@@ -497,6 +497,26 @@
 .olStack .table {
   align-self: stretch;
 }
+.olPlain {
+  display: contents;
+}
+/* online: the table and your hand are one piece, the plates on its edges */
+.olBoard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  align-self: stretch;
+  min-height: 0;
+  background: rgba(6, 40, 50, 0.22);
+}
+.olBoard .table {
+  flex: 1 1 auto;
+  margin: 0 8px;
+}
+.olBoard .hand {
+  padding: 10px 8px 10px;
+}
 /* the table has no height of its own: the stack's middle must grow */
 .olStack > :nth-child(2) {
   flex: 1 1 auto;
