@@ -9,7 +9,7 @@ import io from "./io.module.css";
 
 /**
  * The io (and idle) page's two hero buttons on the category's featured game (src/lib/featured.ts): the most played io game, or the one
- * picked in Admin › Home spotlight › Category pages, with its label above the buttons.
+ * picked in Admin › Home spotlight › Home rows (a kind's row), with its label above the buttons.
  */
 export function IoHeroCta({
   locale,

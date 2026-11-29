@@ -3295,7 +3295,12 @@ Game wall (`admin/Wall.tsx`: the first 21 spots, pin a game, Big/Small, From/Unt
 with "Every language" for the rest, Automatic vs My picks + automatic; D1 `settings` key `wall`, API `admin/wall` (perm `home`),
 `src/lib/homeWall.ts` = `cleanWall` + `buildWall`, shared by the API, the build and the page) and Category pages (the featured
 picks). /api/config sends `wall`; scripts/popular.mjs bakes it into `src/data/wall.json`; HomeWall applies the live pins for today
-once the config answers. The old big-game spotlight (`home`, `home_auto`, `pickSpot`, the cron's `refreshHomeAuto`) was deleted.
+once the config answers. Tab Home rows (Shoaib, 29 Nov 2026, replaced the Category pages tab): the same editor
+(`Spots` in Wall.tsx) for the first `ROW_SPOTS` 10 covers of "New on GameLake" (any game may be pinned) and of each kind's row
+(only that kind's games), per language; D1 `settings` key `rows` (`RowsSetting`, `cleanRows`/`buildRow`/`rowRule` in homeWall.ts,
+row checks `isRow`/`fitsRow` in homeSettings.ts), API `admin/rows` (perm `home`), /api/config `rows`, baked into
+`src/data/rows.json` by scripts/popular.mjs; HomeWall applies the live pins. A kind's row also holds its category page's top
+game and label (the old featured picks, key `featured`, every language). The old big-game spotlight (`home`, `home_auto`, `pickSpot`, the cron's `refreshHomeAuto`) was deleted.
 The header's install button went; "Have a code?" sits in the header
 (`HeaderCode`, pop-up loaded on press). Footer (approved canvas https://claude.ai/artifact/AsDA1oNRu3UTjj5nGXEKRr): logo + tagline
 + Instagram/Pinterest @gamelake_, the kinds as tiles (`FOOTER_KINDS`; past 8 they split into two even rows via `--n`), columns Ways

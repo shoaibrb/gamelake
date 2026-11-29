@@ -1,5 +1,5 @@
 /**
- * Admin › Home spotlight › Category pages: checking the picks the admin sends (src/lib/featured.ts has the rest). Imports the
+ * Admin › Home spotlight › Home rows (a kind's row): checking the picks the admin sends (src/lib/featured.ts has the rest). Imports the
  * full games list, so it stays out of browser code: only functions/api, the admin and the pages' server build use it.
  */
 import { CATEGORIES } from "./categories";

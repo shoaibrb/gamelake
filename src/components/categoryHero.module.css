@@ -186,7 +186,7 @@
     flex-basis: 100%;
   }
 }
-/* A game picked in Admin › Home spotlight › Category pages: its label on the card's head line and as a tag on the cover. */
+/* A game picked in Admin › Home spotlight › Home rows (a kind's row): its label on the card's head line and as a tag on the cover. */
 .cardHead[data-pick] {
   color: var(--cat-accent);
 }

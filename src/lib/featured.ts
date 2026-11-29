@@ -1,6 +1,6 @@
 /**
  * The featured game of each category page (Shoaib, 23 Nov 2026): this week's most played game by default, or a game picked in
- * Admin › Home spotlight › Category pages when something new comes out, with a label saying why it's there ("New on GameLake",
+ * Admin › Home spotlight › Home rows (a kind's row) when something new comes out, with a label saying why it's there ("New on GameLake",
  * "Only on GameLake" …). No imports: the API, the admin, the pages' server build and the browser all use it.
  * The build bakes the pick in (scripts/popular.mjs saves /api/config's `featured` to src/data/featured.json), and the page checks
  * /api/config once more in the browser, so a pick made between two releases still shows within a minute.

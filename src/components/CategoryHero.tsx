@@ -12,7 +12,7 @@ import g from "./guides.module.css";
 /**
  * The banner on every category page (16 Nov 2026, Shoaib: "be consistent", like the parkour page): the category's own
  * sky with one motif, the badge, title and intro, and this week's most played game in the category (or the game picked
- * in Admin › Home spotlight › Category pages, src/lib/featured.ts) with its Play button, plus the next four (src/lib/popular.ts). Without play data it shows the category's first game and no ranking.
+ * in Admin › Home spotlight › Home rows (a kind's row), src/lib/featured.ts) with its Play button, plus the next four (src/lib/popular.ts). Without play data it shows the category's first game and no ranking.
  */
 const THEME: Record<Category, { top: string; mid: string; accent: string }> = {
   board: { top: "#3a2a12", mid: "#6b4a1c", accent: "#ffc93c" },

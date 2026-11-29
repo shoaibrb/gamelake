@@ -29,7 +29,7 @@ const today = () => new Date().toISOString().slice(0, 10);
 
 /**
  * The featured card of a category page (src/lib/featured.ts): this week's most played game, or the game picked in Admin ›
- * Home spotlight › Category pages with its label ("New on GameLake" …). `built` is the pick baked in at build time, so the
+ * Home spotlight › Home rows (a kind's row) with its label ("New on GameLake" …). `built` is the pick baked in at build time, so the
  * HTML is right without a request; once /api/config answers, a pick made (or ended) since the build takes its place.
  */
 export function CategoryFeature({

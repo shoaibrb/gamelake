@@ -56,3 +56,18 @@ try {
 } catch (e) {
   console.log(`wall: kept the saved pins (${e.message})`);
 }
+
+// The home rows' pins from Admin › Home spotlight › Home rows (src/lib/homeWall.ts), baked in the same way.
+try {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 8000);
+  const res = await fetch(confUrl, { signal: ctrl.signal });
+  clearTimeout(timer);
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const r = (await res.json()).rows;
+  if (!r || typeof r.rules !== "object" || Array.isArray(r.rules)) throw new Error("no row pins");
+  writeFileSync(new URL("../src/data/rows.json", import.meta.url), JSON.stringify({ v: 1, rules: r.rules }) + "\n");
+  console.log(`rows: pins for ${Object.keys(r.rules).length} languages`);
+} catch (e) {
+  console.log(`rows: kept the saved pins (${e.message})`);
+}

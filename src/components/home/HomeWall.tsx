@@ -9,8 +9,8 @@
  * /previews/; without one it slowly zooms. Filters live in the address (?players=solo,duo&online=1&cat=io,arcade).
  */
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { buildWall, wallRule as wallRule_, type WallRule } from "@/lib/homeWall";
-import { useWallConfig } from "@/lib/siteConfig";
+import { buildRow, buildWall, rowRule, wallRule as wallRule_, type WallRule } from "@/lib/homeWall";
+import { useRowsConfig, useWallConfig } from "@/lib/siteConfig";
 import type { Category } from "@/lib/gameCovers";
 import type { Locale } from "@/lib/i18n";
 import { wallStrings } from "@/lib/wallStrings";
@@ -236,6 +236,7 @@ export function HomeWall({
   wallDay,
   newIds,
   sections,
+  rowRules,
   kinds,
   genres,
   genreKind,
@@ -251,6 +252,8 @@ export function HomeWall({
   newIds: string[];
   /** one row per kind of game, in the order to show them */
   sections: { kind: Category; ids: string[] }[];
+  /** the build's row pins for this language, by row ("new" or a kind; src/lib/homeWall.ts) */
+  rowRules: Record<string, WallRule>;
   kinds: WallKind[];
   genres: Record<string, string>;
   /** each genre's kind of game: with kinds picked, only their genres are offered */
@@ -297,6 +300,16 @@ export function HomeWall({
     const fresh = new Set(games.filter((g) => g.fresh).map((g) => g.id));
     return buildWall(wallIds, rule, pins ? today : wallDay, (id) => fresh.has(id), WALL_SIZE);
   }, [pins, today, wallIds, wallRule, wallDay, locale, games]);
+  // the rows: the build's pins, then the admin's latest for today (a kind's row takes only its own games; "new" any game)
+  const rowPins = useRowsConfig();
+  const rows = useMemo(() => {
+    const day = rowPins ? today : wallDay;
+    const ruleOf = (k: string) => (rowPins ? rowRule(rowPins, locale, k) : (rowRules[k] ?? null));
+    return {
+      newIds: buildRow(newIds, ruleOf("new"), day, new Set(wallIds)),
+      sections: sections.map((x) => ({ ...x, ids: buildRow(x.ids, ruleOf(x.kind), day) })),
+    };
+  }, [rowPins, today, wallDay, locale, rowRules, newIds, sections, wallIds]);
   const kindOf = useMemo(() => new Map(kinds.map((k) => [k.kind, k])), [kinds]);
 
   useEffect(() => {
@@ -551,7 +564,7 @@ export function HomeWall({
     </>
   );
 
-  const catSections = sections.filter((s) => kindOf.has(s.kind));
+  const catSections = rows.sections.filter((s) => kindOf.has(s.kind));
   return (
     <div ref={rootRef} className={w.root}>
       {/* the flame's colours, defined once for every tile */}
@@ -656,7 +669,7 @@ export function HomeWall({
           </section>
           {row(
             "new",
-            newIds,
+            rows.newIds,
             <div className={w.head}>
               <span className={w.newBadge} aria-hidden="true">
                 {SPARK}

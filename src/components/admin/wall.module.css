@@ -33,7 +33,8 @@
 }
 .lang select,
 .pick input,
-.field input {
+.field input,
+.field select {
   height: 36px;
   padding: 0 10px;
   box-sizing: border-box;
@@ -374,4 +375,57 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
     grid-auto-rows: 72px;
   }
+}
+
+/* Home rows: one line of ten covers, the row picker above it, the category page's big game under it */
+.rowGrid {
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  grid-auto-rows: auto;
+}
+.rowGrid .tile {
+  aspect-ratio: 1;
+}
+.rowTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pinCount {
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: #c8f53b;
+  color: #0d1420;
+  font: 700 11px/18px var(--font-sans, Figtree, sans-serif);
+  text-align: center;
+}
+.catPage {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  background: #152031;
+}
+.catRow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.catRow select {
+  width: 100%;
+}
+@media (max-width: 900px) {
+  .rowGrid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .catRow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.seg[aria-pressed="true"] .pinCount {
+  background: #0f1826;
+  color: #c8f53b;
 }

@@ -20,6 +20,34 @@ export const WALL_EMPTY: WallSetting = { v: 1, rules: {} };
 
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 
+/** Checks one rule's spots: 0 ≤ spot < n, each game once, dates in order. `sizes` keeps Big/Small (the wall only). */
+function cleanRule(x: unknown, n: number, fits: (id: string) => boolean, sizes: boolean): WallRule | string | null {
+  const r = x as { mode?: unknown; spots?: unknown } | null;
+  if (!r || typeof r !== "object" || typeof r.spots !== "object" || !r.spots || Array.isArray(r.spots)) return "bad_request";
+  const spots: Record<string, WallSpot> = {};
+  const seen = new Set<string>();
+  for (const [k, v] of Object.entries(r.spots as Record<string, unknown>)) {
+    const i = Number(k);
+    if (!Number.isInteger(i) || i < 0 || i >= n) return "bad_spot";
+    const s = v as Record<string, unknown> | null;
+    if (!s || typeof s !== "object") return "bad_request";
+    const g = s.g == null || s.g === "" ? undefined : typeof s.g === "string" && fits(s.g) ? s.g : null;
+    if (g === null) return "bad_game";
+    if (g && seen.has(g)) return "same_game";
+    if (g) seen.add(g);
+    const big = sizes && typeof s.big === "boolean" ? s.big : undefined;
+    const from = s.from ? String(s.from) : undefined;
+    const to = s.to ? String(s.to) : undefined;
+    if ((from && !DAY.test(from)) || (to && !DAY.test(to)) || (from && to && from > to)) return "bad_dates";
+    // a size that's the automatic one anyway isn't kept
+    const bigKept = big !== undefined && big !== BIG_AT.has(i) ? big : undefined;
+    if (!g && bigKept === undefined) continue;
+    spots[i] = { ...(g ? { g } : {}), ...(bigKept !== undefined ? { big: bigKept } : {}), ...(from ? { from } : {}), ...(to ? { to } : {}) };
+  }
+  const mode = r.mode === "auto" ? "auto" : "mix";
+  return Object.keys(spots).length || mode === "auto" ? { mode, spots } : null;
+}
+
 /** Checks what the admin sends (or what the database holds). Returns the clean setting or an error code. */
 export function cleanWall(raw: unknown, isGame: (id: string) => boolean): WallSetting | string {
   const b = raw as { rules?: unknown } | null;
@@ -27,30 +55,9 @@ export function cleanWall(raw: unknown, isGame: (id: string) => boolean): WallSe
   const rules: Record<string, WallRule> = {};
   for (const [loc, r] of Object.entries(b.rules as Record<string, unknown>)) {
     if (!(WALL_LOCALES as readonly string[]).includes(loc)) return "bad_locale";
-    const x = r as { mode?: unknown; spots?: unknown } | null;
-    if (!x || typeof x !== "object" || typeof x.spots !== "object" || !x.spots || Array.isArray(x.spots)) return "bad_request";
-    const spots: Record<string, WallSpot> = {};
-    const seen = new Set<string>();
-    for (const [k, v] of Object.entries(x.spots as Record<string, unknown>)) {
-      const i = Number(k);
-      if (!Number.isInteger(i) || i < 0 || i >= WALL_SPOTS) return "bad_spot";
-      const s = v as Record<string, unknown> | null;
-      if (!s || typeof s !== "object") return "bad_request";
-      const g = s.g == null || s.g === "" ? undefined : typeof s.g === "string" && isGame(s.g) ? s.g : null;
-      if (g === null) return "bad_game";
-      if (g && seen.has(g)) return "same_game";
-      if (g) seen.add(g);
-      const big = typeof s.big === "boolean" ? s.big : undefined;
-      const from = s.from ? String(s.from) : undefined;
-      const to = s.to ? String(s.to) : undefined;
-      if ((from && !DAY.test(from)) || (to && !DAY.test(to)) || (from && to && from > to)) return "bad_dates";
-      // a size that's the automatic one anyway isn't kept
-      const bigKept = big !== undefined && big !== BIG_AT.has(i) ? big : undefined;
-      if (!g && bigKept === undefined) continue;
-      spots[i] = { ...(g ? { g } : {}), ...(bigKept !== undefined ? { big: bigKept } : {}), ...(from ? { from } : {}), ...(to ? { to } : {}) };
-    }
-    const mode = x.mode === "auto" ? "auto" : "mix";
-    if (Object.keys(spots).length || mode === "auto") rules[loc] = { mode, spots };
+    const rule = cleanRule(r, WALL_SPOTS, isGame, true);
+    if (typeof rule === "string") return rule;
+    if (rule) rules[loc] = rule;
   }
   return { v: 1, rules };
 }
@@ -101,5 +108,68 @@ export function buildWall(
     const shine = big || (fresh(id) && i < 30 && shines < 3 && ++shines > 0);
     out.push({ id, ...(big ? { big: true as const } : {}), ...(shine ? { shine: true as const } : {}) });
   }
+  return out;
+}
+
+/**
+ * The home page's rows ("New on GameLake" and one per kind of game; Admin › Home spotlight › Home rows): the first ROW_SPOTS
+ * covers of each row, pinned or automatic, per language like the wall. Row keys: "new" or a category id.
+ */
+export const ROW_SPOTS = 10;
+export type RowsSetting = { v: 1; rules: Record<string, Record<string, WallRule>> };
+export const ROWS_EMPTY: RowsSetting = { v: 1, rules: {} };
+
+/** `fits(row, id)`: may this game go in this row (new: any game; a kind's row: that kind's games). */
+export function cleanRows(raw: unknown, isRow: (key: string) => boolean, fits: (row: string, id: string) => boolean): RowsSetting | string {
+  const b = raw as { rules?: unknown } | null;
+  if (!b || typeof b.rules !== "object" || !b.rules || Array.isArray(b.rules)) return "bad_request";
+  const rules: Record<string, Record<string, WallRule>> = {};
+  for (const [loc, rows] of Object.entries(b.rules as Record<string, unknown>)) {
+    if (!(WALL_LOCALES as readonly string[]).includes(loc)) return "bad_locale";
+    if (!rows || typeof rows !== "object" || Array.isArray(rows)) return "bad_request";
+    const out: Record<string, WallRule> = {};
+    for (const [key, r] of Object.entries(rows as Record<string, unknown>)) {
+      if (!isRow(key)) return "bad_row";
+      const rule = cleanRule(r, ROW_SPOTS, (id) => fits(key, id), false);
+      if (typeof rule === "string") return rule;
+      if (rule) out[key] = rule;
+    }
+    if (Object.keys(out).length) rules[loc] = out;
+  }
+  return { v: 1, rules };
+}
+
+export function parseRows(raw: string | null | undefined, isRow: (key: string) => boolean, fits: (row: string, id: string) => boolean): RowsSetting {
+  try {
+    const x = cleanRows(raw ? JSON.parse(raw) : null, isRow, fits);
+    return typeof x === "string" ? ROWS_EMPTY : x;
+  } catch {
+    return ROWS_EMPTY;
+  }
+}
+
+/** A row's rule in this language: its own, else every language's. */
+export const rowRule = (set: RowsSetting | null | undefined, locale: string, key: string): WallRule | null => set?.rules[locale]?.[key] ?? set?.rules["*"]?.[key] ?? null;
+
+/**
+ * A row in order: `ids` = its automatic order; a pin takes its spot when the game is in `pool` (the games that may show:
+ * the row's own for a kind, any game for "new") and leaves its automatic place. Pins past the row's end go last.
+ */
+export function buildRow(ids: readonly string[], rule: WallRule | null, day: string, pool: ReadonlySet<string> = new Set(ids)): string[] {
+  const pinAt = new Map<number, string>();
+  if (rule && rule.mode === "mix") {
+    for (const [k, s] of Object.entries(rule.spots)) if (s.g && pool.has(s.g) && live(s, day)) pinAt.set(Number(k), s.g);
+  }
+  if (!pinAt.size) return [...ids];
+  const pinned = new Set(pinAt.values());
+  const rest = ids.filter((id) => !pinned.has(id));
+  const out: string[] = [];
+  const total = rest.length + pinAt.size;
+  for (let i = 0, j = 0; i < total; i++) {
+    const id = pinAt.get(i) ?? rest[j++];
+    if (id) out.push(id);
+    pinAt.delete(i);
+  }
+  for (const id of [...pinAt.entries()].sort((a, b) => a[0] - b[0]).map((e) => e[1])) out.push(id);
   return out;
 }

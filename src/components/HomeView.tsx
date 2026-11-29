@@ -18,7 +18,8 @@ import { TABLE_GAMES } from "@/games/shared/tableProtocol";
 import { OCCASIONS } from "@/lib/occasions";
 import { variantById, variantCoverUrl, variantHref } from "@/lib/variants";
 import { TWO_PLUS } from "@/lib/homeSpotlight";
-import { wallRule as wallRuleOf, type WallSetting } from "@/lib/homeWall";
+import { rowRule, wallRule as wallRuleOf, type RowsSetting, type WallRule, type WallSetting } from "@/lib/homeWall";
+import rowPins from "@/data/rows.json";
 import wallPins from "@/data/wall.json";
 import { byPopularity, playsOf, popularIds } from "@/lib/popular";
 import { newGameIds } from "@/lib/newGames";
@@ -91,6 +92,8 @@ export function HomeView({ locale }: { locale: Locale }) {
   const wallIds = ranked.map((g) => g.id);
   const wallRule = wallRuleOf(wallPins as WallSetting, locale);
   const wallDay = new Date(now).toISOString().slice(0, 10);
+  // the rows' pins from the build (Admin › Home spotlight › Home rows); the page applies newer ones from /api/config
+  const rowRules = (keys: string[]) => Object.fromEntries(keys.map((k) => [k, rowRule(rowPins as RowsSetting, locale, k)]).filter(([, r]) => r)) as Record<string, WallRule>;
   const byKind = (c: Category) => main.filter((g) => g.kind === c);
   // a row: the most played first, then up to two new games, then the rest by plays
   const rowIds = (c: Category) => {
@@ -129,6 +132,7 @@ export function HomeView({ locale }: { locale: Locale }) {
           wallDay={wallDay}
           newIds={newGameIds(now).filter((id) => seen.has(id))}
           sections={sorted.map((c) => ({ kind: c, ids: rowIds(c) }))}
+          rowRules={rowRules(["new", ...sorted])}
           kinds={kinds}
           genres={genres}
           genreKind={genreKind}
