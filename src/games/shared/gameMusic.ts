@@ -144,7 +144,6 @@ const SPECS: Record<string, S> = {
   // Go: slow bells and a breathy flute over a pad, like a quiet tea room
   go: s("float", 45, 54, "bell", "flute", "none", { pad: true }),
   janggi: s("dusk", 43, 64, "nylon", "none", "none", { pad: true }),
-  connect4: s("drive", 50, 100, "ep", "bell", "rim"),
   okey: s("dusk", 50, 92, "nylon", "flute", "rim", { minor: true }),
 };
 

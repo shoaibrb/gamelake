@@ -71,6 +71,9 @@ export type RoomSpec = {
   /** Phones play it sideways only (Okey's 15-column rack): an upright phone gets the turn-sideways card while playing, Play
    *  goes full screen on a phone and full screen locks landscape where the browser allows it (Shoaib, 23 Nov 2026). */
   landscape?: boolean;
+  /** No bar strip (4 in a Row, Shoaib approved its canvas 30 Nov 2026): the bar's round buttons float over the game's corners and
+   *  its stats sit in the top middle; the name stays for screen readers only. The game leaves room for them at its top. */
+  floatBar?: boolean;
   /** The game puts Hops' face in its own HUD (Minesweeper's console between the counters): the bar shows none. */
   hopInGame?: boolean;
   sides?: { id: string; sub: string; /** the card's icon: SVG shapes on a 24 × 24 stroked grid (like ICONS); people by default */ icon?: ReactNode }[];
@@ -318,7 +321,7 @@ export function RoomFrame({
   return (
     <RoomSlotsContext.Provider value={slots}>
     <div {...ctl.rootProps} className={r.room} data-room={room.id} data-own-start={showStart && room.startScreen ? "" : undefined}>
-      <header className={r.bar} data-gl-bar>
+      <header className={r.bar} data-gl-bar data-float={room.floatBar || undefined}>
         <div className={r.brand}>
           <button type="button" className={r.tool} onClick={() => {
               setFromMenu(true);

@@ -76,7 +76,8 @@
    "linesStrings"
   ],
   "src/games/connect4/strings.ts": [
-   "c4Strings"
+   "c4Strings",
+   "c4Ui"
   ],
   "src/games/couples/matchStrings.ts": [
    "ALL"

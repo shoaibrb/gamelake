@@ -191,7 +191,7 @@ export const ROOMS: Record<RoomId, { felt: [string, string]; tune?: TableSpec; t
   connect4: {
     felt: ["#ffd76f", "#f2a52a"],
     theme: { bar: ["#2448b0", "#172f78"], line: "#ffc533", ink: "#ffffff", muted: "#c9d6ff", card: ["#2448b0", "#172f78"], serif: '"Lilita One", system-ui, sans-serif', font: "/fonts/applegame.css" },
-    tune: { key: 57, prog: [[0, "add9"], [7, "add9"], [9, "m7"], [5, "add9"]], bpm: 112, meter: 4, comp: "ep", pat: "offbeat", bass: "pluck", groove: "shaker", lead: "whistle", scale: MAJOR, seed: 331, busy: 0.55, gain: 1.26 },
+    // no music (Shoaib, 30 Nov 2026): a calm thinking game with its own soft sounds
   },
   battleship: {
     felt: ["#1e4b63", "#0b2333"],

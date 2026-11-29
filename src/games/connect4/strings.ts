@@ -240,3 +240,118 @@ export const c4Strings: Record<Locale, C4Strings> = {
     },
   },
 };
+
+/** The standalone layout's words (Shoaib approved the canvas "4 in a Row: start, game, online and chat", 30 Nov 2026). */
+export type C4Ui = {
+  you: string;
+  p1: string;
+  p2: string;
+  /** under the title on the start screen */
+  tagline: string;
+  vsHops: string;
+  twoHere: string;
+  playOnline: string;
+  /** under the turn line: what to do now */
+  dropRed: string;
+  dropYellow: string;
+  wait: string;
+  /** a tube's label for screen readers */
+  left: (n: number) => string;
+  resign: string;
+  sure: string;
+  youResigned: string;
+  resigned: (name: string) => string;
+  /** the online plaque: game number, then you and them */
+  game: (n: number) => string;
+  youShort: string;
+  them: string;
+  /** a finished game, waiting for the end card */
+  over: string;
+};
+
+export const c4Ui: Record<Locale, C4Ui> = {
+  en: {
+    you: "You", p1: "Player 1", p2: "Player 2", tagline: "Drop your red discs. Line up four before Hops does.", vsHops: "vs Hops",
+    twoHere: "2 players on this device", playOnline: "Play a friend online", dropRed: "Tap a column to drop a red disc.",
+    dropYellow: "Tap a column to drop a yellow disc.", wait: "Wait for their disc to drop.", left: (n) => `${n} discs left`,
+    resign: "Resign", sure: "Sure? Tap again", youResigned: "You resigned", resigned: (n) => `${n} resigned`, game: (n) => `Game ${n}`,
+    youShort: "You", them: "Them", over: "Game over",
+  },
+  es: {
+    you: "Tú", p1: "Jugador 1", p2: "Jugador 2", tagline: "Suelta tus fichas rojas. Haz cuatro en raya antes que Hops.", vsHops: "contra Hops",
+    twoHere: "2 jugadores en este dispositivo", playOnline: "Juega con un amigo en línea", dropRed: "Toca una columna para soltar una ficha roja.",
+    dropYellow: "Toca una columna para soltar una ficha amarilla.", wait: "Espera a que caiga su ficha.", left: (n) => `Quedan ${n} fichas`,
+    resign: "Rendirse", sure: "¿Seguro? Toca otra vez", youResigned: "Te rendiste", resigned: (n) => `Rendición: ${n}`, game: (n) => `Partida ${n}`,
+    youShort: "Tú", them: "Rival", over: "Fin de la partida",
+  },
+  pt: {
+    you: "Você", p1: "Jogador 1", p2: "Jogador 2", tagline: "Solte suas peças vermelhas. Faça quatro em linha antes do Hops.", vsHops: "contra o Hops",
+    twoHere: "2 jogadores neste aparelho", playOnline: "Jogue com um amigo online", dropRed: "Toque numa coluna para soltar uma peça vermelha.",
+    dropYellow: "Toque numa coluna para soltar uma peça amarela.", wait: "Espere a peça dele cair.", left: (n) => `Faltam ${n} peças`,
+    resign: "Desistir", sure: "Certeza? Toque de novo", youResigned: "Você desistiu", resigned: (n) => `Desistência: ${n}`, game: (n) => `Partida ${n}`,
+    youShort: "Você", them: "Rival", over: "Fim de jogo",
+  },
+  tr: {
+    you: "Sen", p1: "1. oyuncu", p2: "2. oyuncu", tagline: "Kırmızı pullarını bırak. Hops'tan önce dörtlü yap.", vsHops: "Hops'a karşı",
+    twoHere: "Bu cihazda 2 oyuncu", playOnline: "Bir arkadaşla çevrim içi oyna", dropRed: "Kırmızı pul bırakmak için bir sütuna dokun.",
+    dropYellow: "Sarı pul bırakmak için bir sütuna dokun.", wait: "Onun pulunun düşmesini bekle.", left: (n) => `${n} pul kaldı`,
+    resign: "Pes et", sure: "Emin misin? Tekrar dokun", youResigned: "Pes ettin", resigned: (n) => `${n} pes etti`, game: (n) => `${n}. oyun`,
+    youShort: "Sen", them: "Rakip", over: "Oyun bitti",
+  },
+  fr: {
+    you: "Toi", p1: "Joueur 1", p2: "Joueur 2", tagline: "Lâche tes jetons rouges. Aligne-en quatre avant Hops.", vsHops: "contre Hops",
+    twoHere: "2 joueurs sur cet appareil", playOnline: "Joue avec un ami en ligne", dropRed: "Touche une colonne pour lâcher un jeton rouge.",
+    dropYellow: "Touche une colonne pour lâcher un jeton jaune.", wait: "Attends que son jeton tombe.", left: (n) => `Il reste ${n} jetons`,
+    resign: "Abandonner", sure: "Sûr ? Touche encore", youResigned: "Tu as abandonné", resigned: (n) => `${n} a abandonné`, game: (n) => `Partie ${n}`,
+    youShort: "Toi", them: "Rival", over: "Partie finie",
+  },
+  de: {
+    you: "Du", p1: "Spieler 1", p2: "Spieler 2", tagline: "Wirf deine roten Steine ein. Bilde vier in einer Reihe vor Hops.", vsHops: "gegen Hops",
+    twoHere: "2 Spieler an diesem Gerät", playOnline: "Online mit Freunden spielen", dropRed: "Tippe auf eine Spalte, um einen roten Stein einzuwerfen.",
+    dropYellow: "Tippe auf eine Spalte, um einen gelben Stein einzuwerfen.", wait: "Warte, bis sein Stein fällt.", left: (n) => `Noch ${n} Steine`,
+    resign: "Aufgeben", sure: "Sicher? Nochmal tippen", youResigned: "Du hast aufgegeben", resigned: (n) => `${n} hat aufgegeben`, game: (n) => `Spiel ${n}`,
+    youShort: "Du", them: "Gegner", over: "Spiel vorbei",
+  },
+  pl: {
+    you: "Ty", p1: "Gracz 1", p2: "Gracz 2", tagline: "Wrzucaj czerwone krążki. Ułóż cztery w rzędzie przed Hopsem.", vsHops: "z Hopsem",
+    twoHere: "2 graczy na tym urządzeniu", playOnline: "Zagraj ze znajomym online", dropRed: "Stuknij kolumnę, by wrzucić czerwony krążek.",
+    dropYellow: "Stuknij kolumnę, by wrzucić żółty krążek.", wait: "Poczekaj, aż spadnie jego krążek.", left: (n) => `Zostało krążków: ${n}`,
+    resign: "Poddaj się", sure: "Na pewno? Stuknij znowu", youResigned: "Poddałeś się", resigned: (n) => `${n} się poddaje`, game: (n) => `Gra ${n}`,
+    youShort: "Ty", them: "Rywal", over: "Koniec gry",
+  },
+  it: {
+    you: "Tu", p1: "Giocatore 1", p2: "Giocatore 2", tagline: "Lascia cadere le pedine rosse. Fai quattro in fila prima di Hops.", vsHops: "contro Hops",
+    twoHere: "2 giocatori su questo dispositivo", playOnline: "Gioca con un amico online", dropRed: "Tocca una colonna per far cadere una pedina rossa.",
+    dropYellow: "Tocca una colonna per far cadere una pedina gialla.", wait: "Aspetta che cada la sua pedina.", left: (n) => `Restano ${n} pedine`,
+    resign: "Arrenditi", sure: "Sicuro? Tocca ancora", youResigned: "Ti sei arreso", resigned: (n) => `${n} si è arreso`, game: (n) => `Partita ${n}`,
+    youShort: "Tu", them: "Rivale", over: "Partita finita",
+  },
+  nl: {
+    you: "Jij", p1: "Speler 1", p2: "Speler 2", tagline: "Laat je rode schijven vallen. Maak vier op een rij vóór Hops.", vsHops: "tegen Hops",
+    twoHere: "2 spelers op dit apparaat", playOnline: "Speel online met een vriend", dropRed: "Tik op een kolom om een rode schijf te laten vallen.",
+    dropYellow: "Tik op een kolom om een gele schijf te laten vallen.", wait: "Wacht tot zijn schijf valt.", left: (n) => `Nog ${n} schijven`,
+    resign: "Opgeven", sure: "Zeker? Tik nog eens", youResigned: "Je gaf op", resigned: (n) => `${n} gaf op`, game: (n) => `Spel ${n}`,
+    youShort: "Jij", them: "Zij", over: "Spel voorbij",
+  },
+  sv: {
+    you: "Du", p1: "Spelare 1", p2: "Spelare 2", tagline: "Släpp dina röda brickor. Få fyra i rad före Hops.", vsHops: "mot Hops",
+    twoHere: "2 spelare på den här enheten", playOnline: "Spela med en vän online", dropRed: "Tryck på en kolumn för att släppa en röd bricka.",
+    dropYellow: "Tryck på en kolumn för att släppa en gul bricka.", wait: "Vänta tills deras bricka faller.", left: (n) => `${n} brickor kvar`,
+    resign: "Ge upp", sure: "Säker? Tryck igen", youResigned: "Du gav upp", resigned: (n) => `${n} gav upp`, game: (n) => `Parti ${n}`,
+    youShort: "Du", them: "Motståndare", over: "Spelet är slut",
+  },
+  ja: {
+    you: "あなた", p1: "プレイヤー1", p2: "プレイヤー2", tagline: "赤いコマを落として、Hopsより先に4つ並べよう。", vsHops: "Hopsと対戦",
+    twoHere: "この端末で2人プレイ", playOnline: "友だちとオンライン対戦", dropRed: "列をタップして赤いコマを落とします。",
+    dropYellow: "列をタップして黄色いコマを落とします。", wait: "相手のコマが落ちるのを待ちましょう。", left: (n) => `残り${n}枚`,
+    resign: "投了", sure: "本当に？もう一度タップ", youResigned: "投了しました", resigned: (n) => `${n}が投了しました`, game: (n) => `第${n}局`,
+    youShort: "あなた", them: "相手", over: "ゲーム終了",
+  },
+  ko: {
+    you: "나", p1: "플레이어 1", p2: "플레이어 2", tagline: "빨간 칩을 떨어뜨려 Hops보다 먼저 네 개를 이어요.", vsHops: "Hops와 대결",
+    twoHere: "이 기기에서 2인 플레이", playOnline: "친구와 온라인으로 하기", dropRed: "열을 눌러 빨간 칩을 떨어뜨려요.",
+    dropYellow: "열을 눌러 노란 칩을 떨어뜨려요.", wait: "상대 칩이 떨어질 때까지 기다려요.", left: (n) => `${n}개 남음`,
+    resign: "기권", sure: "정말요? 한 번 더 누르세요", youResigned: "기권했어요", resigned: (n) => `${n} 님이 기권했어요`, game: (n) => `${n}번째 판`,
+    youShort: "나", them: "상대", over: "게임 끝",
+  },
+};

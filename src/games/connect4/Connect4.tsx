@@ -1,25 +1,28 @@
 "use client";
 
 import { gameName } from "@/lib/gameNames";
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import type { Locale } from "@/lib/i18n";
-import { GameShell, Stat, type EndCard } from "../shared/GameShell";
+import { GameShell, type EndCard } from "../shared/GameShell";
 import { chrome, extra, vsStrings } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
-import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, type Profile } from "../shared/profile";
-import { haptic, sfx, unlock } from "../shared/sfx";
+import { haptic, unlock } from "../shared/sfx";
 import { finishVs, readTally, type AnyVsMode, type Tally } from "../shared/vs";
 import { useEmbed } from "../shared/EmbedContext";
-import { EmoteBubble, OnlineBar, OnlineOverlay } from "../shared/Online";
-import { SeatPlates } from "../shared/SeatPlates";
-import { PlateStack } from "../shared/PlateStack";
+import { EmoteBubble, OnlineBar, OnlineOverlay, useTick } from "../shared/Online";
+import { HopFace } from "../shared/HopFace";
+import { chatOpen } from "../shared/roomSlots";
+import { equippedOf } from "../shared/profile";
+import { FramedAvatar, nameClass } from "@/components/Flair";
+import { FRAME_LOOK, parseFlair } from "@/lib/rewards";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
-import sh from "../shared/shell.module.css";
 import { at, botMove, COLS, dropRow, empty, full, ROWS, teach, winLine, type Disc, type Grid, type Lesson } from "./engine";
-import { c4Strings } from "./strings";
+import { c4Strings, c4Ui } from "./strings";
+import { c4Sfx } from "./audio";
+import { C4Start } from "./C4Start";
 import s from "./connect4.module.css";
 
 /** Seat colours online: the first player drops red, the second yellow. */
@@ -34,6 +37,7 @@ export function Connect4({ locale }: { locale: Locale }) {
   const v = vsStrings[locale];
   const x = extra.connect4[locale];
   const o = onlineStrings[locale];
+  const ui = c4Ui[locale];
   const embedded = !!useEmbed();
   const [mode, setMode] = useState<AnyVsMode>("medium");
   const [grid, setGrid] = useState<Grid>(empty);
@@ -49,9 +53,9 @@ export function Connect4({ locale }: { locale: Locale }) {
   const [profile, setProfile] = useState<Profile | null>(null);
   const [tally, setTally] = useState<Tally>({ w: 0, l: 0, d: 0 });
   const [end, setEnd] = useState<EndCard | null>(null);
-  const particles = useRef<ParticlesHandle>(null);
-  const stage = useRef<HTMLDivElement>(null);
-  const board = useRef<HTMLDivElement>(null);
+  /** Undo: the boards before each of your moves (vs Hops; every move with 2 players). */
+  const [stack, setStack] = useState<{ grid: Grid; turn: 1 | 2; last: number | null }[]>([]);
+  const [resignArmed, setResignArmed] = useState(false);
   const [emote, setEmote] = useState<{ text: string; mine: boolean; key: number } | null>(null);
   const emoteTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -70,7 +74,7 @@ export function Connect4({ locale }: { locale: Locale }) {
     onEmote: (seat, id) => {
       const mine = seat === table.view?.you;
       setEmote({ text: o.emotes[id] ?? "", mine, key: Date.now() });
-      if (!mine) sfx.pop(4);
+      if (!mine) c4Sfx.theirs();
       if (emoteTimer.current) clearTimeout(emoteTimer.current);
       emoteTimer.current = setTimeout(() => setEmote(null), 2200);
     },
@@ -101,20 +105,12 @@ export function Connect4({ locale }: { locale: Locale }) {
       setLast(null);
       setLesson(null);
       setEnd(null);
+      setStack([]);
       setTally(readTally(`connect4-${m}`));
       say("idle", m === "2p" ? v.p1Turn : m === "online" ? o.pickTitle : pick(v.hop.idle));
     },
     [say, v, o],
   );
-
-  const pointOf = (i: number) => {
-    const b = board.current?.getBoundingClientRect();
-    const st = stage.current?.getBoundingClientRect();
-    if (!b || !st) return { x: 0, y: 0 };
-    const r = Math.floor(i / COLS);
-    const col = i % COLS;
-    return { x: b.left - st.left + ((col + 0.5) * b.width) / COLS, y: b.top - st.top + ((r + 0.5) * b.height) / ROWS };
-  };
 
   const finish = (g: Grid, w: number[] | null) => {
     setOver(true);
@@ -122,21 +118,24 @@ export function Connect4({ locale }: { locale: Locale }) {
     const r = finishVs("connect4", mode, result, profile);
     setProfile(r.profile);
     setTally(r.tally);
+    // quiet sounds after the last disc has landed: no fireworks, no boom (Shoaib, 30 Nov 2026)
     if (w) {
       setLine(w);
       if (result === "won") {
         setTimeout(() => {
-          sfx.win();
-          haptic([20, 40, 20, 40, 60]);
-          particles.current?.fireworks();
+          c4Sfx.won();
+          haptic([20, 40, 20]);
         }, 380);
         if (mode !== "2p") say("lost", pick(v.hop.lost));
       } else {
-        sfx.boom();
-        haptic([60, 40, 120]);
+        setTimeout(() => c4Sfx.lost(), 380);
+        haptic(40);
         say("win", pick(v.hop.win));
       }
-    } else say("think", v.drawBody);
+    } else {
+      setTimeout(() => c4Sfx.draw(), 380);
+      say("think", v.drawBody);
+    }
     const title = !w ? v.draw : mode === "2p" ? (g[w[0]] === 1 ? v.p1Wins : v.p2Wins) : g[w[0]] === 1 ? v.youWin : v.hopWins;
     const next: 1 | 2 = starter === 1 ? 2 : 1;
     setTimeout(
@@ -168,14 +167,8 @@ export function Connect4({ locale }: { locale: Locale }) {
     setGrid(g);
     setLast(i);
     setLesson(null);
-    // splash where it lands, after the fall
-    const delay = 120 + r * 45;
-    setTimeout(() => {
-      const pt = pointOf(i);
-      particles.current?.ripple(pt.x, pt.y, 36, who === 1 ? "#E2392B" : "#F4B526");
-      sfx.pop(who === 1 ? 2 : 5);
-      haptic(12);
-    }, delay);
+    c4Sfx.drop(r, who === 1 || mode === "2p");
+    setTimeout(() => haptic(10), 120 + r * 45);
     const w = winLine(g);
     if (w || full(g)) finish(g, w);
     else setTurn(who === 1 ? 2 : 1);
@@ -200,8 +193,13 @@ export function Connect4({ locale }: { locale: Locale }) {
       if (canPlay && dropRow(shown, col) >= 0) table.send({ t: "move", m: { col } });
       return;
     }
-    if (over || dropRow(grid, col) < 0) return;
+    if (over) return;
     if (mode !== "2p" && turn !== 1) return;
+    if (dropRow(grid, col) < 0) {
+      c4Sfx.full();
+      return;
+    }
+    setStack((st) => [...st.slice(-40), { grid, turn, last }]);
     drop(col, turn);
     if (mode === "2p") say("idle", turn === 1 ? v.p2Turn : v.p1Turn);
     else {
@@ -231,7 +229,38 @@ export function Connect4({ locale }: { locale: Locale }) {
     const text = c4Strings[locale].teach[l.kind](l.move + 1, l.avoid === null ? 0 : (l.avoid % COLS) + 1);
     setLesson({ ...l, text });
     say("think", text);
-    sfx.flag();
+    c4Sfx.bell();
+  };
+
+  // Undo: back to before your last move (vs Hops: his reply too); never on Hard, never online
+  const canUndo = !online && !over && stack.length > 0 && mode !== "hard" && (mode === "2p" || turn === 1);
+  const undo = () => {
+    unlock();
+    if (!canUndo) return;
+    const prev = stack[stack.length - 1];
+    setStack(stack.slice(0, -1));
+    setGrid(prev.grid);
+    setTurn(prev.turn);
+    setLast(prev.last);
+    setLesson(null);
+    c4Sfx.undo();
+    if (mode === "2p") say("idle", prev.turn === 1 ? v.p1Turn : v.p2Turn);
+  };
+  const newGame = () => {
+    unlock();
+    c4Sfx.clear();
+    reset(mode, 1);
+  };
+  const resign = () => {
+    unlock();
+    if (!online || view?.status !== "playing") return;
+    if (!resignArmed) {
+      setResignArmed(true);
+      setTimeout(() => setResignArmed(false), 3000);
+      return;
+    }
+    setResignArmed(false);
+    table.send({ t: "act", d: { resign: true } });
   };
 
   const modes: { id: AnyVsMode; label: string }[] = [
@@ -255,10 +284,10 @@ export function Connect4({ locale }: { locale: Locale }) {
     },
     setEnd,
     say,
-    fireworks: () => particles.current?.fireworks(),
+    sounds: { won: c4Sfx.won, lost: c4Sfx.lost },
   });
   const view = round.view;
-  const g = view?.g as { grid: number[]; last: number | null; line: number[] | null } | undefined;
+  const g = view?.g as { grid: number[]; last: number | null; line: number[] | null; resigned?: number | null } | undefined;
   const myDisc: Disc = view?.you === 1 ? 2 : 1;
   const shown: Grid = online ? (g?.grid?.length === ROWS * COLS ? (g.grid as Grid) : empty()) : grid;
   const shownLast = online ? (g?.last ?? null) : last;
@@ -273,12 +302,8 @@ export function Connect4({ locale }: { locale: Locale }) {
     const i = g.last;
     const who = g.grid[i] ?? 1;
     const r = Math.floor(i / COLS);
-    setTimeout(() => {
-      const pt = pointOf(i);
-      particles.current?.ripple(pt.x, pt.y, 36, who === 1 ? "#E2392B" : "#F4B526");
-      sfx.pop(who === 1 ? 2 : 5);
-      haptic(12);
-    }, 120 + r * 45);
+    c4Sfx.drop(r, who === myDisc);
+    setTimeout(() => haptic(10), 120 + r * 45);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [online, g?.last, view?.round]);
 
@@ -288,7 +313,6 @@ export function Connect4({ locale }: { locale: Locale }) {
   const canPlay = online
     ? round.myTurn
     : !over && (mode === "2p" || turn === 1);
-  const dotDisc: Disc = online ? onlineTurn : turn;
   const ghostDisc: Disc = online ? myDisc : turn;
   const showLesson = canTeach && !!lesson;
   const holeTeach = (i: number) => {
@@ -300,10 +324,186 @@ export function Connect4({ locale }: { locale: Locale }) {
     return "";
   };
 
+  // ---- the two sides: you (or player 1) on the left, the other on the right ----
+  useTick(online && view?.status === "playing", 500);
+  const live = online && !!view && table.phase === "live";
+  const played = (d: Disc) => shown.filter((x) => x === d).length;
+  const leftDisc: Disc = online ? myDisc : 1;
+  const rightDisc: Disc = leftDisc === 1 ? 2 : 1;
+  const nowDisc: Disc | null = online ? (view?.status === "playing" ? onlineTurn : null) : over ? null : turn;
+  const clock = live && view?.turnEnds ? Math.max(0, Math.ceil((table.local(view.turnEnds) - Date.now()) / 1000)) : null;
+  // a line from the other player while the chat is shut: a bubble over their name for a few seconds
+  const lastChat = table.chat[table.chat.length - 1];
+  const [bubble, setBubble] = useState<{ text: string; id: number } | null>(null);
+  useEffect(() => {
+    if (!live || !lastChat || lastChat.seat === view?.you || chatOpen.now || Date.now() - lastChat.at > 10_000) return;
+    setBubble({ text: lastChat.text, id: lastChat.id });
+    const id = setTimeout(() => setBubble(null), 4000);
+    return () => clearTimeout(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lastChat]);
+  const eq = profile ? equippedOf(profile) : null;
+  type Who = { cap: ReactNode; name: string; nameClass?: string; nameColor?: string; flag?: string; sub: string; active: boolean };
+  const seatWho = (seat: number, disc: Disc): Who => {
+    const p = view?.seats[seat];
+    const me = seat === view?.you;
+    const fl = p && !p.bot ? parseFlair(p.hat) : null;
+    const look = fl ? FRAME_LOOK[fl.frame] : undefined;
+    const active = nowDisc === disc;
+    const name = me ? o.you : p?.bot ? o.hop : (p?.name ?? "…");
+    const sub = active ? [me ? v.yourTurn : "", clock !== null ? `0:${String(clock).padStart(2, "0")}` : ""].filter(Boolean).join(" · ") : p?.bot ? "" : `Lv ${p?.level ?? 1}`;
+    return {
+      cap: p?.bot ? <HopFace mood="idle" size={64} /> : fl && p ? <FramedAvatar name={p.name} frame={fl.frame} avatar={fl.avatar} size="sm" /> : <span className={`${s.capDisc} ${disc === 1 ? s.lime : s.orange}`} />,
+      name,
+      nameClass: fl ? nameClass(fl.frame) : undefined,
+      nameColor: look?.name,
+      flag: p && !p.bot && p.cc && /^[A-Z]{2}$/.test(p.cc) ? p.cc : undefined,
+      sub,
+      active,
+    };
+  };
+  const discCap = (d: Disc) => <span className={`${s.capDisc} ${d === 1 ? s.lime : s.orange}`} />;
+  const sides: [Who, Who] = live
+    ? [seatWho(view!.you, leftDisc), seatWho(view!.you === 0 ? 1 : 0, rightDisc)]
+    : mode === "2p"
+      ? [
+          { cap: discCap(1), name: ui.p1, sub: turn === 1 && !over ? v.yourTurn : "", active: nowDisc === 1 },
+          { cap: discCap(2), name: ui.p2, sub: turn === 2 && !over ? v.yourTurn : "", active: nowDisc === 2 },
+        ]
+      : [
+          {
+            cap: <FramedAvatar name={ui.you} frame={eq?.frame ?? "none"} avatar={eq?.avatar ?? "letter"} size="sm" />,
+            name: ui.you,
+            sub: turn === 1 && !over ? v.yourTurn : "",
+            active: nowDisc === 1,
+          },
+          {
+            cap: <HopFace mood={mood} size={64} />,
+            name: "Hops",
+            sub: turn === 2 && !over ? v.hopTurn : (modes.find((m) => m.id === mode)?.label ?? ""),
+            active: nowDisc === 2,
+          },
+        ];
+  const side = (w: Who, d: Disc) => (
+    <div className={s.side}>
+      <span className={`${s.cap} ${w.active ? s.capOn : ""}`} aria-hidden="true">
+        {w.cap}
+      </span>
+      <div className={`${s.tube} ${w.active ? s.tubeOn : ""}`} role="img" aria-label={`${w.name}: ${ui.left(21 - played(d))}`}>
+        {Array.from({ length: Math.max(0, 21 - played(d)) }, (_, k) => (
+          <span key={k} className={`${s.coin} ${d === 1 ? s.coinRed : s.coinYel}`} />
+        ))}
+      </div>
+    </div>
+  );
+  const nameOf = (w: Who, right: boolean) => (
+    <div className={`${s.who} ${right ? s.whoR : ""}`}>
+      {right && bubble && live && (
+        <p key={bubble.id} className={s.bubble} role="status">
+          {bubble.text}
+        </p>
+      )}
+      <span className={s.whoName}>
+        {!right && w.flag && <img src={`/flags/${w.flag.toLowerCase()}.svg`} alt={w.flag} width={20} height={14} loading="lazy" />}
+        <b className={w.nameClass} style={w.nameColor ? { color: w.nameColor } : undefined}>
+          {w.name}
+        </b>
+        {right && w.flag && <img src={`/flags/${w.flag.toLowerCase()}.svg`} alt={w.flag} width={20} height={14} loading="lazy" />}
+      </span>
+      {w.sub && (w.active ? <span className={s.tag}>{w.sub}</span> : <span className={s.whoSub}>{w.sub}</span>)}
+    </div>
+  );
+
+  // what to do now, under the board
+  const lineSmall = online
+    ? view?.status === "playing"
+      ? view.turn === view.you
+        ? myDisc === 1 ? ui.dropRed : ui.dropYellow
+        : ui.wait
+      : g?.resigned != null ? (g.resigned === view?.you ? ui.youResigned : ui.resigned(round.nameOf(g.resigned))) : ""
+    : over
+      ? ""
+      : mode === "2p"
+        ? turn === 1 ? ui.dropRed : ui.dropYellow
+        : turn === 1 ? ui.dropRed : "";
+  const lineBig = turnLabel || ((online ? view?.status === "over" : over) ? ui.over : "");
+
+  // the scoreboard plaque in the floating bar
+  const modeLabel = modes.find((m) => m.id === mode)?.label ?? "";
+  const plaque = live ? (
+    <div className={s.plaque}>
+      <span className={s.plaqueTitle}>{ui.game(view!.round ?? 1)}</span>
+      <span className={s.cell}>
+        <b>{view!.score[view!.you] ?? 0}</b>
+        <small>{ui.youShort}</small>
+      </span>
+      <span className={s.cell}>
+        <b>{view!.score[view!.you === 0 ? 1 : 0] ?? 0}</b>
+        <small>{ui.them}</small>
+      </span>
+    </div>
+  ) : online ? null : mode === "2p" ? (
+    <div className={s.plaque}>
+      <span className={s.plaqueTitle}>{modeLabel}</span>
+    </div>
+  ) : (
+    <div className={s.plaque}>
+      <span className={s.plaqueTitle}>{modeLabel}</span>
+      <span className={s.cell}>
+        <b>{tally.w}</b>
+        <small>{v.wins}</small>
+      </span>
+      <span className={s.cell}>
+        <b>{tally.l}</b>
+        <small>{v.losses}</small>
+      </span>
+      <span className={s.cell}>
+        <b>{tally.d}</b>
+        <small>{v.draws}</small>
+      </span>
+    </div>
+  );
+
+  const icon = (d: string) => (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={d} />
+    </svg>
+  );
+  const buttons = online ? (
+    live && view?.status === "playing" ? (
+      <div className={s.btns}>
+        <button type="button" className={`${s.btn} ${resignArmed ? s.btnOn : ""}`} onClick={resign}>
+          {icon("M5 21V4h11l-2 4 2 4H5")}
+          {resignArmed ? ui.sure : ui.resign}
+        </button>
+      </div>
+    ) : null
+  ) : (
+    <div className={s.btns}>
+      {mode !== "hard" && (
+        <button type="button" className={s.btn} onClick={undo} disabled={!canUndo}>
+          {icon("M9 14L4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3")}
+          {v.undo}
+        </button>
+      )}
+      <button type="button" className={s.btn} onClick={newGame}>
+        {icon("M3 12a9 9 0 1 0 3-6.7M3 4v5h5")}
+        {c.newGame}
+      </button>
+    </div>
+  );
+
   return (
     <GameShell
       locale={locale}
-      room={{ id: "connect4", title: gameName("connect4", locale), board: true }}
+      room={{
+        id: "connect4",
+        title: gameName("connect4", locale),
+        board: true,
+        flat: true,
+        floatBar: true,
+        startScreen: (api) => <C4Start api={api} locale={locale} title={gameName("connect4", locale)} />,
+      }}
       scene="connect4"
       modes={modes}
       mode={mode}
@@ -313,85 +513,79 @@ export function Connect4({ locale }: { locale: Locale }) {
         seenLast.current = null;
         reset(m as AnyVsMode, 1);
       }}
-      stats={
-        online ? null : (
-        <>
-          <span className={sh.turn}>
-            <span className={`${sh.turnDot} ${dotDisc === 1 ? s.lime : s.orange}`} />
-            {turnLabel || "—"}
-          </span>
-          <Stat label={`${v.wins} / ${v.losses} / ${v.draws}`}>
-            <span className={sh.score3}>
-              <b>{tally.w}</b>–<b>{tally.l}</b>–<b>{tally.d}</b>
-            </span>
-          </Stat>
-        </>
-        )
-      }
+      stats={plaque}
       mood={mood}
       quip={quip}
       profile={profile}
       onProfile={setProfile}
-      stageRef={stage}
       end={end}
       help={x.help}
       lesson={canTeach ? (lesson?.text ?? null) : null}
       teach={canTeach ? { onClick: useTeach, disabled: over || turn !== 1 } : null}
       overlay={online && !end ? <OnlineOverlay table={table} locale={locale} game="connect4" /> : undefined}
-      below={
-        online ? (
-          <OnlineBar table={table} locale={locale} colors={C4_SEATS} plates />
-        ) : undefined
-      }
+      below={online ? <OnlineBar table={table} locale={locale} colors={C4_SEATS} plates /> : undefined}
     >
-      <div className={`${s.stage} ${online && table.phase === "live" ? s.withPlates : ""}`}>
-        <PlateStack on={online && table.phase === "live"} pin board={`.${s.frame}`} top={<SeatPlates table={table} locale={locale} colors={C4_SEATS} who="them" />} bottom={<SeatPlates table={table} locale={locale} colors={C4_SEATS} who="me" />}>
-        <div className={s.wrap}>
-          <div className={s.preview} aria-hidden="true">
-            {Array.from({ length: COLS }, (_, col) => (
-              <span
-                key={col}
-                className={`${s.ghost} ${ghostDisc === 1 ? s.lime : s.orange} ${hover === col && canPlay ? s.ghostOn : ""} ${showLesson && lesson?.move === col ? s.ghostTeach : ""}`}
-              />
-            ))}
-          </div>
-          <div ref={board} className={s.frame} role="grid" aria-label={gameName("connect4", locale)} onPointerLeave={() => setHover(null)}>
-            {Array.from({ length: COLS }, (_, col) => (
-              <button
-                key={col}
-                type="button"
-                className={`${s.col} ${showLesson && lesson?.move === col ? s.teachCol : ""}`}
-                aria-label={`${col + 1}`}
-                disabled={!canPlay || dropRow(shown, col) < 0}
-                onClick={() => tap(col)}
-                onPointerEnter={() => setHover(col)}
-              >
-                {Array.from({ length: ROWS }, (_, r) => {
-                  const i = at(r, col);
-                  const d = shown[i];
-                  return (
+      <div className={s.layout}>
+        <div className={s.scene}>
+          <div className={s.play}>
+            <div className={s.row}>
+              {side(sides[0], leftDisc)}
+              <div className={s.wrap}>
+                <div className={s.preview} aria-hidden="true">
+                  {Array.from({ length: COLS }, (_, col) => (
                     <span
-                      key={r}
-                      className={`${s.hole} ${showLesson ? holeTeach(i) : ""} ${shownLine?.includes(i) ? s.winHole : ""}`}
+                      key={col}
+                      className={`${s.ghost} ${ghostDisc === 1 ? s.lime : s.orange} ${hover === col && canPlay ? s.ghostOn : ""} ${showLesson && lesson?.move === col ? s.ghostTeach : ""}`}
+                    />
+                  ))}
+                </div>
+                <div className={s.frame} role="grid" aria-label={gameName("connect4", locale)} onPointerLeave={() => setHover(null)}>
+                  {Array.from({ length: COLS }, (_, col) => (
+                    <button
+                      key={col}
+                      type="button"
+                      className={`${s.col} ${showLesson && lesson?.move === col ? s.teachCol : ""}`}
+                      aria-label={`${col + 1}`}
+                      disabled={!canPlay || dropRow(shown, col) < 0}
+                      onClick={() => tap(col)}
+                      onPointerEnter={() => setHover(col)}
                     >
-                      {d !== 0 && (
-                        <span
-                          className={`${s.disc} ${d === 1 ? s.lime : s.orange} ${shownLast === i ? s.falling : ""} ${shownLine?.includes(i) ? s.winDisc : ""}`}
-                          style={{ "--fall": `${-(r + 1) * 112}%`, "--t": `${180 + r * 45}ms` } as CSSProperties}
-                        />
-                      )}
-                    </span>
-                  );
-                })}
-              </button>
-            ))}
-            <span className={s.face} aria-hidden="true" />
+                      {Array.from({ length: ROWS }, (_, r) => {
+                        const i = at(r, col);
+                        const d = shown[i];
+                        return (
+                          <span key={r} className={`${s.hole} ${showLesson ? holeTeach(i) : ""} ${shownLine?.includes(i) ? s.winHole : ""}`}>
+                            {d !== 0 && (
+                              <span
+                                className={`${s.disc} ${d === 1 ? s.lime : s.orange} ${shownLast === i ? s.falling : ""} ${shownLine?.includes(i) ? s.winDisc : ""}`}
+                                style={{ "--fall": `${-(r + 1) * 112}%`, "--t": `${180 + r * 45}ms` } as CSSProperties}
+                              />
+                            )}
+                          </span>
+                        );
+                      })}
+                    </button>
+                  ))}
+                  <span className={s.face} aria-hidden="true" />
+                </div>
+              </div>
+              {side(sides[1], rightDisc)}
+            </div>
+            <div className={s.names}>
+              {nameOf(sides[0], false)}
+              {nameOf(sides[1], true)}
+            </div>
+          </div>
+          <div className={s.foot}>
+            <div className={s.line} aria-live="polite">
+              {lineBig && <b>{lineBig}</b>}
+              {lineSmall && <small>{lineSmall}</small>}
+            </div>
+            {buttons}
           </div>
         </div>
-        </PlateStack>
       </div>
       {online && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
-      <Particles ref={particles} />
     </GameShell>
   );
 }

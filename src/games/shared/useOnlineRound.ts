@@ -25,6 +25,8 @@ type Opts = {
   say: (m: Mood, text: string) => void;
   /** Fireworks for a win (the game's own particles). */
   fireworks?: () => void;
+  /** The game's own quiet win and loss sounds, in place of the shared ones (cozy games: no sharp boom). */
+  sounds?: { won: () => void; lost: () => void };
   /** Hops narrates whose turn it is (turn games). Default true. */
   narrate?: boolean;
   /** Couples games: played together, so nobody wins or loses (also when the partner leaves). */
@@ -53,7 +55,7 @@ type EndData = {
 /** Every other seat at the table has its person back (not left, not played by Hops). */
 const othersHere = (v: TableView) => v.seats.every((p, i) => i === v.you || (!!p && p.here && !p.bot));
 
-export function useOnlineRound({ table, locale, game, active, profile, setProfile, setEnd, say, fireworks, narrate = true, together = false, scoreOf = (n) => n }: Opts) {
+export function useOnlineRound({ table, locale, game, active, profile, setProfile, setEnd, say, fireworks, sounds, narrate = true, together = false, scoreOf = (n) => n }: Opts) {
   const o = onlineWords(locale, game);
   const v = active ? table.view : null;
   const recorded = useRef(0);
@@ -108,13 +110,15 @@ export function useOnlineRound({ table, locale, game, active, profile, setProfil
       if (why) say("think", why);
     } else if (result === "won") {
       setTimeout(() => {
-        sfx.win();
+        if (sounds) sounds.won();
+        else sfx.win();
         haptic([20, 40, 20, 40, 60]);
         fireworks?.();
       }, 380);
       say("lost", why || o.youWin);
     } else if (result === "lost") {
-      sfx.boom();
+      if (sounds) sounds.lost();
+      else sfx.boom();
       haptic([60, 40, 120]);
       say("win", why || o.theyWin(wname));
     } else say("think", why || vsStrings[locale].draw);

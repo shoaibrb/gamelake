@@ -528,7 +528,16 @@ Each has its own track (`rooms.ts` tunes, names in `ROOM_STRINGS.tracks`, RMS ~0
   it, `log` in the plugin), the pass card ("Hops has no move and passes", `passBy`; phones a line) and Undo / Resign / New game
   (online: Resign alone in the middle cell; the plugin takes `act {resign: true}`). Undo vs Hops goes back to before your last move,
   never on Hard. A placed disc's pop has no opacity (an opacity animation flattened the 3D and a new white disc showed black).
-- 4 in a Row: a moulded blue board: the discs sit BEHIND `.face` (holes cut with a CSS mask: hole pattern on the content box + the
+- 4 in a Row (30 Nov 2026, Shoaib approved the canvas "4 in a Row: start, game, online and chat",
+  https://claude.ai/artifact/TBkbqW8yW7bNCJc3M7jZGm; a layout of its own, not Chess's strips + column): room `flat` + `floatBar`
+  (new RoomSpec flag: no bar strip, the bar's round buttons float in the corners, the game's stats = a scoreboard plaque top middle,
+  phones put the plaque on a second row), own start screen `C4Start.tsx` (centred title, How hard, a round red PLAY disc, 2 players /
+  online chips, the board rising from the bottom edge). The board stands between two clear tubes with each side's discs still to play
+  (an avatar caps each tube, names under them; online the seat's avatar, flag, Lv and turn clock, a chat bubble while the chat is shut;
+  no SeatPlates), then the turn line and Undo / New game (online: Resign; the plugin takes `act {resign: true}`). Undo never on Hard.
+  No music (no `tune`, no gameMusic entry), no confetti or fireworks, its own soft sounds `audio.ts` (`c4Sfx`; a loss is two settling
+  notes, never `boom`); `useOnlineRound` takes `sounds` for that. Tests `/home/claude/t/c4/play.py pc|ph|pcfull|phfull`, `net.py`.
+- 4 in a Row's board: a moulded blue board: the discs sit BEHIND `.face` (holes cut with a CSS mask: hole pattern on the content box + the
   margin ring, `mask-composite: add, exclude`), each hole's bevel is `.hole::before`; flat ridged discs, red = you, yellow = Hops
   (`.lime`/`.orange` class names kept; the ridges are on `.disc`/`.ghost` only because the bar's turn dot reuses the colours). Guides,
   articles (3 × 8 languages) and the `connect4` diagram say red/yellow.
