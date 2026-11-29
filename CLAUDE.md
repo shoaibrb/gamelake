@@ -1895,13 +1895,36 @@ until the Ahrefs check. A static canvas game (plain JS module `js/game.js`, no b
   cover (`hiddenAt`, quarter-res alpha masks). Enemies live in metres (`x`, lane `y`: `LANE_Y` 6.0/9.4/17.6 between the cover rows) and are
   drawn with the Blender camera (`proj`, `meta.range`: f, 4° pitch, eye 1.75 m, shift). Side walls have doorways at every lane: the crew
   walks in through them when the wall is on screen. Computers see the 16:9 part, phones a taller, slightly zoomed slice.
-- The gun in hand (29 Nov 2026, Shoaib approved the mockup https://claude.ai/artifact/EEDRvfYwk7T1SBWoyEbX8e): a first-person render
-  per art tier (`img/v1–v48.webp`, `meta.view[n]` = {x, y, w, h, mz} in base widths from the top-left of the 16:9 frame the gun was
-  posed in: `render2.py` MODE=view frames the WHOLE gun (overscan up to 2.6 × 3.2 frames), posed just right of and below the
-  middle (env GY 0.15, GZ 0.26 of its distance) and aimed at the frame's middle 5 m out). HARD RULE (Shoaib asked three times): the
-  gun follows the crosshair ALL the way, anywhere on the range: `gunTarget` puts the frame's middle exactly ON the crosshair (no
-  factor, no clamp; eased in `update`), so the barrel always lines up with the aim point and bullets never look bent; no hands, no
-  rotation. Tracers run from the muzzle to the crosshair; only Thumper and Breacher spread. No crack lines: a hit is the red edge only.
+- The gun in hand (29 Nov 2026, Shoaib approved the canvas https://claude.ai/artifact/Ab9sFeLjA8URahppPRPQp9 after the end-on
+  view looked squashed): big, a half view from the side, close to the eye. A POSE GRID per gun (`img/p/pc<art>_<vi><ui>.webp`,
+  7 u × 3 v spots of a 16:9 frame; `ph<art>_…` 5 × 3 of a 1.841-tall frame for phones; `meta.pose[pc|ph]` = {a, u, v, g: {art:
+  {"<vi><ui>": {b: box, mz: muzzle}}}} in frame fractions). Each pose: grip low-right of the spot (`DX`, `PY`, `RISE`; right of
+  centre the grip moves left, `BEND`, so the gun turns instead of sliding off), turned so the barrel aims at the spot 2.6 m out, 4°
+  cant; pistols sit closer and lower. The game shows the nearest pose (a little sticky) and slides it by (crosshair − spot) so the
+  muzzle is always on the aim point (HARD RULE kept: the gun follows the crosshair everywhere, never bent shots); a pose change
+  crossfades 90 ms. The frame = the range's width, bottom-aligned. Rendered on Shoaib's PC (RTX 4060 Ti, OptiX):
+  `Documents\GameLake\armory\pose\` = pose.py + guns2.py + models.py + render2.py, `run.bat` (background Blender, SAMP 24,
+  ~4 s a pose, ~2 h for all; Pillow comes from `EXTRA_PATH`, the user's site-packages), writes cropped WebPs + pose.json; the
+  repo copy is built by `tools/armory/posemeta.py`. Re-render after any change to a gun.
+- Reload: per-model mags and reload times (`MAG`, `RELOAD`), the ring round the crosshair (`drawCrossRing`): orange when under a
+  quarter, filling while reloading with a gold mark (`GOLD` per model, `GOLD_W` 0.13); R / the phones' Reload button / ammo box click
+  / an empty mag starts it, a press in the gold = perfect (mag full at once, ×1.25 damage for that mag), outside = 0.6 s jam. Damage
+  is ×1.35 over the steady-fire figure to pay for reload time.
+- Firing: the gun fires by itself while the crosshair is on a live target (`aimOnTarget`, 0.12 s grace); a mouse click/hold fires
+  too; a finger only aims (it never wastes rounds on walls). Phones' only action button is Reload.
+- Coins (29 Nov 2026, Shoaib: "shooting targets has no reward"): every kill pays at once (5 · 1.14^(m−1) · kind pay), ×2 headshot,
+  × streak (`streakMult`: +0.25 every 3 kills without taking a hit, up to ×2.5); failing keeps every coin; clearing adds the bonus
+  (half on a replay) and 1–3 stars (HP > 50 / 80). `S.mission` = next uncleared, `S.stars`, beaten missions replay from the start
+  menu. Tuned with `tools/armory/econ2.mjs` (kills ~85% of coins while playing; t8 ~14 min, t10 ~33 min).
+- Ammo tab (Option A of the canvas): Heavy Rounds (×1.1 a level, doubles every 10), Extended Mags (+10%), Quick Hands (−6%, max 17),
+  Hollow Tips (headshot ×2 + 0.25); `S.ammo`, costs `base · grow^level`.
+- Sniper quickscope (Hawkeye, Longshot, Anvil): every shot zooms the range toward the crosshair for 0.22 s with a scope ring and
+  reticle (the gun fades); a one-shot headshot kill (full-HP enemy, killed by one head shot) gives 0.34 s of slow motion (×0.25,
+  at most every 3 s), a white flash, the ONE SHOT stamp, a low boom and a bell (synth sounds: `tone`, `noise`).
+- Screens: the start menu (`drawMenu`, design space 1600×850 / 390×794 scaled into L.mk) over a blurred copy of the range: Play
+  (next mission), Armory, Supply, the hero gun, a drag/wheel-scrolled row of mission cards (stars, Replay · +pay, NEXT, locked).
+  Menu (top-left) or Escape pauses a mission: the same menu with Resume and an ✕. End cards (`drawEndCard`): FAILED (coins you keep,
+  a "Replay Mission N" link) / CLEARED (stars, bonus).
 - Optics and finish (29 Nov 2026, Shoaib: "scopes need to be actual scopes", better texture quality): `guns2.py` `scope()` = rubber
   eyecup round a domed coated lens, knurled power ring, turret saddle with knurled caps and white index lines, hollow objective bell
   with its lens set back, clamp rings with screws (`shell()` = open turned part, `lathe(ridge=)` = knurling); `reddot()` = an open
@@ -1910,7 +1933,8 @@ until the Ahrefs check. A static canvas game (plain JS module `js/game.js`, no b
   (`peel`), stippled polymer (`stipple`); a studio of glossy-only softboxes + gradient sky gives metal and glass something to reflect.
 - The armory is shut by default (Shoaib: more range on screen): computers open it from ARMORY in the top bar (or E / Tab) as a drawer
   from the right (the range beside it still plays), phones from the dock's ARMORY button as a sheet; the red count (`todo()`) = pairs to
-  upgrade + a ready box + an affordable gun. When a gun is affordable and the armory is shut, a Buy prompt floats bottom-left over the
+  upgrade + a ready box + an affordable gun + an affordable ammo upgrade. Tabs Guns | Ammo. When a gun is affordable and the armory is
+  shut, a Buy prompt floats beside the ammo box (above it on phones) over the
   range (`drawPrompt`, `L.prompt`). The Buy button (`drawBuy`): lit orange with a sweep and pulse when affordable, steel with a fill bar
   and "N more coins" while saving, "Rack full · Upgrade a pair first" when there's no slot.
 - Crew: grunt, runner, shield, heavy, boss, warning rings before every shot, headshots ×2, shields block body shots. Sheets `e_<kind>`
@@ -1920,8 +1944,8 @@ until the Ahrefs check. A static canvas game (plain JS module `js/game.js`, no b
 - Art scripts (outside the repo, saved in the project docs as `claude/armory-blender-*.py` and `claude/armory-tools-2.md`): range2.py
   (plate + position pass), g2/guns2.py + models.py + render2.py (guns), box/box.py, chars.py (crew), pack_range.py, pack2.py, econ.mjs.
 - Save `gl-armory-v1` (localStorage only for now; cloudSave later). Test hooks with `?test=1` / `__GL_TEST__`: `window.__ar` (box, proj,
-  gun, start, winNow, give, coins, sheet, boxNow). Tests `/home/claude/tests/armory/look.py pc|ph` (out of public/ on 8795), `play.py`,
-  `shoot.py`, `merge.py`.
+  gun, start(m), winNow, give, coins, sheet, boxNow, reload, st, pause, tab, buyAmmo, end). Tests `/home/claude/tests/armory/flow.py pc|ph`
+  (public/ on 8798: menu, hover kills, reload, pause, end cards, ammo tab).
 - Not yet: 12-language in-game text (English canvas for the playtest), cloud save, online/Challenge, Daily, board, guide.
 
 ## Street Football (playtest, 28 Nov 2026; Play + floating HUD 29 Nov 2026)

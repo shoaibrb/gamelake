@@ -43,8 +43,28 @@ function tier(t) {
   return (TC[t] = { ...m, name: m.name + SERIES[Math.min(2, se)].tag + (st ? " ★" + st : ""), series: Math.min(2, se), stars: st });
 }
 const TIERS = new Proxy({}, { get: (_, k) => tier(+k) });
-// economy, tuned with a simulated steady player: the top Field gun in about half an hour of play, Mk III over weeks
-const dps = (t) => 30 * Math.pow(2, t - 1);
+// magazines and reloads per model; the gold mark of the active reload sits in a different spot for each
+const MAG = [12, 15, 6, 30, 30, 30, 8, 8, 30, 20, 30, 10, 5, 5, 60, 100];
+const RELOAD = [1.1, 1.1, 1.6, 1.3, 1.4, 1.3, 2.0, 2.0, 1.6, 1.6, 1.6, 1.8, 2.2, 2.4, 2.6, 2.8];
+const GOLD = [0.5, 0.55, 0.62, 0.48, 0.52, 0.46, 0.6, 0.56, 0.5, 0.58, 0.54, 0.6, 0.64, 0.66, 0.5, 0.45];
+const GOLD_W = 0.13, PERFECT = 1.25, JAM = 0.6;
+const SNIPER = new Set([11, 12, 13]); // Hawkeye, Longshot, Anvil: they quickscope
+// ammo upgrades: coins buy levels that work with every gun and stay when a gun is traded up
+const AMMO = [
+  { id: "dmg", name: "HEAVY ROUNDS", what: "Every gun hits harder", base: 60, grow: 1.75, icon: "bolt" },
+  { id: "mag", name: "EXTENDED MAGS", what: "More rounds before a reload", base: 40, grow: 1.7, icon: "mag" },
+  { id: "rel", name: "QUICK HANDS", what: "Faster reloads", base: 40, grow: 1.7, icon: "clock", max: 17 },
+  { id: "head", name: "HOLLOW TIPS", what: "Headshots hit harder", base: 90, grow: 1.8, icon: "target" },
+];
+const lvl = (id) => (S.ammo && S.ammo[id]) | 0;
+const dmgMult = (L = lvl("dmg")) => Math.pow(1.1, L) * Math.pow(2, Math.floor(L / 10)); // every 10 levels doubles it
+const headMult = (L = lvl("head")) => 2 + 0.25 * L;
+const magOf = (t, L = lvl("mag")) => Math.max(1, Math.round(MAG[modelOf(t)] * (1 + 0.1 * L)));
+const relOf = (t, L = lvl("rel")) => RELOAD[modelOf(t)] * Math.max(0.35, Math.pow(0.94, L));
+const ammoCost = (a) => Math.round(a.base * Math.pow(a.grow, lvl(a.id)));
+// economy, tuned with a simulated steady player (tools/armory/econ2.mjs): kills pay most of the coins while you play, the rack
+// keeps paying when you don't. Damage is a third over the steady-fire figure to make up for the time spent reloading.
+const dps = (t) => 30 * 1.35 * Math.pow(2, t - 1);
 const perShot = (t) => dps(t) / TIERS[t].rate;
 const income = (t) => 0.12 * Math.pow(1.5, t - 1);
 const SLOTS = 12;
@@ -63,12 +83,15 @@ const DOOR_X = 11.4, WALL_X = 9.4;
 
 // ---------------------------------------------------------------- save
 const KEY = "gl-armory-v1";
-const fresh = () => ({ coins: 30, rack: [1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], hand: 1, best: 1, bb: 0, mission: 1, last: Date.now(), sound: false, music: false, crateAt: Date.now() + 60000, kills: 0 });
+// mission = the next mission you haven't cleared; stars = best stars per cleared mission
+const fresh = () => ({ coins: 30, rack: [1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], hand: 1, best: 1, bb: 0, mission: 1, last: Date.now(), sound: false, music: false, crateAt: Date.now() + 60000, kills: 0, ammo: {}, stars: {} });
 let S = fresh();
 try {
   const raw = localStorage.getItem(KEY);
   if (raw) S = Object.assign(fresh(), JSON.parse(raw));
 } catch { /* storage blocked: play without saving */ }
+if (!S.ammo || typeof S.ammo !== "object") S.ammo = {};
+if (!S.stars || typeof S.stars !== "object") S.stars = {};
 if (!Array.isArray(S.rack) || S.rack.length !== SLOTS) S.rack = fresh().rack;
 S.rack = S.rack.map((t) => Math.max(0, t | 0));
 const save = () => {
@@ -88,13 +111,13 @@ function wantGuns() { // every gun you own and the next one up
   const have = new Set([S.hand, ...S.rack].filter(Boolean).map(artOf));
   have.add(artOf(Math.max(S.best, S.hand, ...S.rack) + 1));
   have.forEach((a) => img("g" + a));
-  new Set([S.hand, ...S.rack].filter(Boolean).map(artOf)).forEach((a) => img("v" + a)); // the first-person pictures of guns you own
+  wantPoses(artOf(S.hand)); // the first-person poses of the gun in hand (others load when equipped)
 }
 async function loadAll() {
   META = await (await fetch("./meta.json")).json();
   // crew sheets: only the kinds this mission sends; the rest load in the background
   const kinds = new Set(["grunt", ...missionPlan(S.mission).map((p) => p.kind)]);
-  const names = ["range", "layer0", "layer1", "layer2", ...[...kinds].map((k) => "e_" + k), "box_locked", "box_ready", "v" + artOf(S.hand), ...new Set([S.hand, ...S.rack].filter(Boolean).map((t) => "g" + artOf(t)))];
+  const names = ["range", "layer0", "layer1", "layer2", ...[...kinds].map((k) => "e_" + k), "box_locked", "box_ready", "p/" + (innerWidth >= 700 && innerWidth > innerHeight * 1.1 ? "pc" : "ph") + artOf(S.hand) + "_1" + (innerWidth >= 700 && innerWidth > innerHeight * 1.1 ? "3" : "2"), ...new Set([S.hand, ...S.rack].filter(Boolean).map((t) => "g" + artOf(t)))];
   let done = 0;
   await Promise.all(names.map((n) => new Promise((res) => {
     const im = img(n);
@@ -152,7 +175,30 @@ const SFX = {
   click: () => play("click", { vol: 0.4, jitter: 0.02 }),
   start: () => play("start", { vol: 0.5, jitter: 0 }),
   win: () => play("win", { vol: 0.55, jitter: 0 }),
+  // made on the spot: reload clicks, the perfect-reload chime, the jam, the sniper's crack and the one-shot bell
+  magOut: () => { noise(0.05, 0.35, 2400); setTimeout(() => noise(0.04, 0.25, 900), 70); },
+  magIn: () => { noise(0.04, 0.4, 1800); setTimeout(() => { noise(0.03, 0.45, 3000); tone(220, 0.06, "square", 0.05); }, 90); },
+  perfect: () => { noise(0.03, 0.45, 3000); tone(1320, 0.35, "sine", 0.12); tone(1980, 0.3, "sine", 0.06, 0.03); },
+  jam: () => { tone(110, 0.16, "square", 0.08, 0, 70); noise(0.08, 0.3, 500); },
+  crack: () => { play("g6", { vol: 0.35, rate: 0.82 }); noise(0.12, 0.25, 4000); },
+  oneShot: () => { tone(70, 0.6, "sine", 0.35, 0, 40); setTimeout(() => { tone(1568, 1.1, "sine", 0.12); tone(3136, 0.8, "sine", 0.05); tone(2350, 0.9, "sine", 0.03); }, 60); },
 };
+function tone(f, dur, type = "sine", vol = 0.1, delay = 0, slide = 0) {
+  if (!S.sound || !ac()) return;
+  const t0 = AC.currentTime + delay, o = AC.createOscillator(), g = AC.createGain();
+  o.type = type; o.frequency.setValueAtTime(f, t0); if (slide) o.frequency.exponentialRampToValueAtTime(slide, t0 + dur);
+  g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + 0.005); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  o.connect(g).connect(MASTER); o.start(t0); o.stop(t0 + dur + 0.02);
+}
+let NOISE = null;
+function noise(dur, vol = 0.3, hp = 1000) {
+  if (!S.sound || !ac()) return;
+  if (!NOISE) { NOISE = AC.createBuffer(1, AC.sampleRate * 0.5, AC.sampleRate); const d = NOISE.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+  const s = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain(), t0 = AC.currentTime;
+  s.buffer = NOISE; f.type = "highpass"; f.frequency.value = hp;
+  g.gain.setValueAtTime(vol, t0); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  s.connect(f).connect(g).connect(MASTER); s.start(t0); s.stop(t0 + dur + 0.02);
+}
 let track = null, trackName = "";
 function music() {
   const want = !S.music ? "" : mode === "play" ? "m_mission" : "m_armory";
@@ -170,6 +216,7 @@ function music() {
 // ---------------------------------------------------------------- layout
 let W = 0, H = 0, DPR = 1, L = {};
 let sheet = false; // phones: the armory is a sheet that opens on tap
+let tab = "guns"; // the armory's tabs: guns | ammo
 function layout() {
   DPR = Math.min(window.devicePixelRatio || 1, 2);
   W = cv.clientWidth; H = cv.clientHeight;
@@ -216,19 +263,25 @@ function layout() {
     l.arm = { x: l.snd.x - 10 - 142, y: 5, w: 142, h: 40 };
   } else {
     l.buy = { x: p.x + pad, y: by, w: p.w - pad * 2, h: rowH };
-    const d = l.dock, bw = 92;
+    const d = l.dock, bw = 70;
     l.box = { x: d.x + d.w - 10 - bw, y: d.y + 9, w: bw, h: d.h - 18 };
-    l.arm = { x: d.x + 10, y: d.y + 9, w: d.w - 30 - bw, h: d.h - 18 };
+    l.reload = { x: l.box.x - 8 - bw, y: d.y + 9, w: bw, h: d.h - 18 };
+    l.arm = { x: d.x + 10, y: d.y + 9, w: l.reload.x - 8 - (d.x + 10), h: d.h - 18 };
   }
+  l.menuBtn = { x: 6, y: 5, w: 40, h: 40 };
+  l.tabs = { guns: { x: p.x + pad, y: p.y + (wide ? 12 : 18), w: 78, h: 34 }, ammo: { x: p.x + pad + 82, y: p.y + (wide ? 12 : 18), w: 78, h: 34 } };
+  // the start menu is drawn in a fixed design space (1600×850 on computers, 390×794 on phones) scaled to fit under the bar
+  const dw = wide ? 1600 : 390, dh = wide ? 850 : 794;
+  const k = Math.min(W / dw, (H - bar) / dh);
+  l.mk = { k, ox: (W - dw * k) / 2, oy: bar + (H - bar - dh * k) / 2, dw, dh };
   // range: the plate (16:9 below, headroom above) fitted to cover and held to the bottom
   const r = l.range, R = META.range;
   // computers see the 16:9 lower part; phones a taller slice, zoomed a little, with the bench tucked under the dock
   const s = wide ? Math.max(r.w / R.w, r.h / (R.h * 0.66)) : Math.max(r.w / (R.w * 0.42), r.h / (R.h * 0.9));
   l.img = { s, ox: r.x + (r.w - R.w * s) * 0.5, oy: r.y + r.h - R.h * s * (wide ? 0.97 : 0.94) };
   l.start = { x: r.x + r.w / 2 - 110, y: r.y + r.h * 0.5, w: 220, h: 58 };
-  // the gun's frame: the 16:9 screen its first-person picture was posed in, its bottom-right on the range's
-  l.G = wide ? Math.min(r.w * 0.64, r.h * 1.2) : Math.max(r.w * 1.1, r.h * 0.58);
   L = l;
+  buildBlur();
 }
 // world → screen with the Blender camera (x right, y forward, z up, metres)
 function proj(x, y, z) {
@@ -248,9 +301,19 @@ function visXRange(y) {
 }
 
 // ---------------------------------------------------------------- game state
-let mode = "idle"; // idle | play | won | lost
+let mode = "idle"; // idle (the start menu) | play | won | lost
+let paused = false; // Menu during a mission: the start menu over a frozen range
+let curM = 1, total = 0; // the mission being played (a cleared one when replaying) and its crew count
 let enemies = [], plan = [], spawnT = 0, hp = 100, pot = 0, fx = [], floaters = [], hurtT = 0, shake = 0;
-let cross = { x: 0, y: 0, on: false }, firing = false, fireCd = 0, recoil = 0, flashT = 0, tracers = [], gunDX = 0, gunDY = 0, armK = 0;
+// magazine and reload: relT counts up while reloading (-1 = not); a press in the gold ends it at once and the mag hits harder
+let mag = 0, magT = 0, relT = -1, relDur = 1, jamT = 0, boost = false, relFx = null;
+// pay: every kill pays at once; headshots double it, a streak of kills without taking a hit multiplies it
+let streak = 0, run = null, coinPop = null, autoT = 0;
+// sniper quickscope: a short zoom on every shot; a one-shot headshot kill slows time for a moment
+let scopeT = 0, slowT = 0, slowCd = 0, stamp = null;
+const SCOPE_S = 0.22, SLOW_S = 0.34, SLOW_K = 0.25;
+const streakMult = () => Math.min(2.5, 1 + 0.25 * Math.floor(streak / 3));
+let cross = { x: 0, y: 0, on: false }, firing = false, fireCd = 0, recoil = 0, flashT = 0, tracers = [], armK = 0;
 let drag = null, overlay = null, toast = null, pulseT = 0, sndOpen = false, flyer = null, boxAnim = 0, shakeClock = 0;
 let full = false;
 
@@ -276,13 +339,18 @@ const hpScale = (m) => Math.pow(1.26, m - 1);
 const payScale = (m) => Math.pow(1.14, m - 1);
 const maxAlive = (m) => Math.min(5, 2 + Math.floor(m / 5));
 
-function startMission(waited) {
-  if (mode === "play") return;
-  plan = missionPlan(S.mission);
-  const need = [...new Set(plan.map((p) => "e_" + p.kind))].map(img);
-  if (!waited && need.some((im) => !ready(im))) { toastMsg("Loading the crew…"); Promise.all(need.map((im) => im.decode().catch(() => {}))).then(() => startMission(true)); return; }
-  enemies = []; spawnT = 0.8; hp = 100; pot = 0; fx = []; hurtT = 0;
-  mode = "play"; sheet = false;
+const starsFor = (m) => S.stars[m] || (m < S.mission ? 1 : 0); // missions cleared before stars existed count one
+function startMission(m, waited) {
+  if (typeof m !== "number") m = S.mission;
+  if (mode === "play" && !paused) return;
+  const p = missionPlan(m);
+  const need = [...new Set(p.map((x) => "e_" + x.kind))].map(img);
+  if (!waited && need.some((im) => !ready(im))) { toastMsg("Loading the crew…"); Promise.all(need.map((im) => im.decode().catch(() => {}))).then(() => startMission(m, true)); return; }
+  curM = m; plan = p; total = p.length;
+  enemies = []; spawnT = 0.8; hp = 100; pot = 0; fx = []; hurtT = 0; floaters = []; tracers = [];
+  mag = magOf(S.hand); magT = S.hand; relT = -1; jamT = 0; boost = false; streak = 0; scopeT = 0; slowT = 0; stamp = null;
+  run = { kills: 0, heads: 0, killPay: 0, headPay: 0, streakPay: 0, bestMult: 1, coins: 0 };
+  mode = "play"; paused = false; sheet = false; overlay = null;
   SFX.start();
 }
 function spawn(p) {
@@ -295,7 +363,7 @@ function spawn(p) {
   const x0 = p.side < 0 ? -Math.min(DOOR_X, -e0 + 1.2) : Math.min(DOOR_X, e1 + 1.2);
   const e = {
     kind: p.kind, lane, y, x: x0, dir: -p.side,
-    hp: k.hp * hpScale(S.mission), max: k.hp * hpScale(S.mission),
+    hp: k.hp * hpScale(curM), max: k.hp * hpScale(curM),
     st: "walk", t: 0, warn: 0, hit: 0, flash: 0, shots: 0,
   };
   e.target = v0 + (v1 - v0) * (0.18 + 0.64 * p.r);
@@ -321,13 +389,19 @@ function frameOf(e) {
   return Math.floor(e.t * (e.kind === "runner" ? 13 : 9)) % m.walk;
 }
 
+// can the gun fire right now? (it can't while reloading or jammed)
+const canFire = () => relT < 0 && jamT <= 0 && mag > 0;
 function shoot() {
   const t = S.hand;
   const T = TIERS[t];
+  if (!canFire()) { if (mag <= 0 && relT < 0 && jamT <= 0) startReload(); return; }
+  mag--;
   recoil = 1; flashT = 0.05;
   SFX.shot(t);
+  const scoped = SNIPER.has(modelOf(t));
+  if (scoped) { scopeT = SCOPE_S; SFX.crack(); }
   const pellets = T.pellets || 1;
-  const dmg = perShot(t) / pellets;
+  const dmg = (perShot(t) / pellets) * dmgMult() * (boost ? PERFECT : 1);
   const spread = pellets > 1 ? Math.max(16, L.range.h * 0.045) : 0;
   const mz = gunPose().muzzle;
   let hitAny = false;
@@ -341,18 +415,47 @@ function shoot() {
       if (px < b.gx - b.w / 2 || px > b.gx + b.w / 2 || py < b.top || py > b.gy) continue;
       if (hiddenAt(e, px, py)) continue; // cover in front takes the round
       const head = py < b.head;
-      let d = dmg * (head ? 2 : 1);
+      const full = e.hp >= e.max;
+      let d = dmg * (head ? headMult() : 1);
       let blocked = false;
       if (e.kind === "shield" && !head) { d *= 0.15; blocked = true; }
       e.hp -= d; e.flash = 0.08; left--; hitAny = true;
-      floaters.push({ x: px, y: head ? b.top - 6 : py, txt: fmt(d), col: head ? "#ffd36b" : blocked ? "#9aa3ad" : "#f2efe8", t: 0, big: head });
+      if (e.hp > 0) floaters.push({ x: px, y: head ? b.top - 6 : py, txt: fmt(d), col: head ? "#ffd36b" : blocked ? "#9aa3ad" : "#f2efe8", t: 0, big: head });
       if (head) SFX.head(); else if (blocked) SFX.block(); else SFX.hit();
-      if (e.hp <= 0) kill(e, head);
+      if (e.hp <= 0) kill(e, head, scoped && head && full && pellets === 1);
       else if (e.st !== "fire" && !blocked && d > e.max * 0.08) { e.prev = e.st; e.st = "hit"; e.t = 0; e.warn = Math.max(0, e.warn - 0.25); }
     }
-    tracers.push({ x0: mz.x, y0: mz.y, x: px, y: py, t: 0.07 });
+    tracers.push({ x0: mz.x, y0: mz.y, x: px, y: py, t: scoped ? 0.12 : 0.07 });
   }
   if (!hitAny) fx.push({ k: "dust", x: cross.x, y: cross.y, t: 0 });
+  if (mag <= 0) startReload(); // an empty mag reloads by itself
+}
+// reload: R, the Reload button, or an empty mag starts it; a second press in the gold ends it at once (a perfect reload: this
+// mag hits a quarter harder), a press outside the gold jams the gun for a moment and then the reload carries on
+function startReload() {
+  if (mode !== "play" || relT >= 0 || jamT > 0 || mag >= magOf(S.hand)) return false;
+  relT = 0; relDur = relOf(S.hand); boost = false; SFX.magOut(); return true;
+}
+function reloadPress() {
+  if (mode !== "play" || paused || overlay) return;
+  if (relT < 0) { startReload(); return; }
+  if (jamT > 0) return;
+  const k = relT / relDur, g0 = GOLD[modelOf(S.hand)];
+  if (k >= g0 && k <= g0 + GOLD_W) { finishReload(true); relFx = { k: "perfect", t: 0 }; SFX.perfect(); }
+  else if (k > 0.04) { jamT = JAM; relFx = { k: "jam", t: 0 }; SFX.jam(); }
+}
+function finishReload(perfect) {
+  mag = magOf(S.hand); magT = S.hand; relT = -1; boost = !!perfect;
+  if (!perfect) SFX.magIn();
+}
+function aimOnTarget() {
+  const { x, y } = cross;
+  for (const e of enemies) {
+    if (e.st === "die" || Math.abs(e.x) > WALL_X + 0.4) continue;
+    const b = box(e);
+    if (x >= b.gx - b.w / 2 && x <= b.gx + b.w / 2 && y >= b.top && y <= b.gy && !hiddenAt(e, x, y)) return true;
+  }
+  return false;
 }
 // is this screen point on an enemy covered by a layer in front of its lane?
 const MASK = {};
@@ -373,31 +476,45 @@ function buildMasks() { // a quarter-resolution alpha map of each layer, for hit
     MASK[i] = m;
   });
 }
-function kill(e, head) {
+function kill(e, head, oneShot) {
   e.st = "die"; e.t = 0;
-  const pay = Math.round(4 * payScale(S.mission) * KINDS[e.kind].pay * (head ? 1.25 : 1));
-  pot += pay; S.kills++;
+  // pay lands at once: base by kind and mission, ×2 for a headshot, × the streak
+  const base = 5 * payScale(curM) * KINDS[e.kind].pay;
+  streak++;
+  const sm = streakMult(), hm = head ? 2 : 1, pay = Math.round(base * hm * sm);
+  S.coins += pay; pot += pay; S.kills++;
+  if (run) {
+    run.kills++; if (head) run.heads++;
+    run.killPay += base; run.headPay += head ? base : 0; run.streakPay += base * hm * (sm - 1); run.coins += pay;
+    run.bestMult = Math.max(run.bestMult, sm);
+  }
+  coinPop = { amt: (coinPop && coinPop.t < 0.8 ? coinPop.amt : 0) + pay, t: 0 };
   const b = box(e);
-  floaters.push({ x: b.gx, y: b.top - 20, txt: "+" + fmt(pay), col: "#ffd36b", t: 0, coin: true });
-  SFX.down();
+  floaters.push({ x: b.gx, y: b.top - 26, txt: "+" + fmt(pay), sub: head ? "HEADSHOT ×2" : sm > 1 ? "KILL ×" + sm : "KILL", col: "#ffd36b", t: 0, coin: true, big: oneShot });
+  SFX.down(); SFX.coin();
+  if (oneShot) {
+    e.flash = 0.5; e.white = 1;
+    if (slowCd <= 0) { slowT = SLOW_S; slowCd = 3; stamp = { t: 0, x: b.gx, y: Math.max(L.range.y + 60, b.top - 120) }; SFX.oneShot(); }
+  }
 }
 
 function endMission(won) {
   mode = won ? "won" : "lost";
-  firing = false;
-  let paid = 0;
+  firing = false; relT = -1; jamT = 0; scopeT = 0; slowT = 0;
+  const m = curM, r = run || { kills: 0, heads: 0, killPay: 0, headPay: 0, streakPay: 0, bestMult: 1, coins: 0 };
+  let bonus = 0, stars = 0;
+  const replay = m < S.mission;
   if (won) {
-    const bonus = Math.round(25 * payScale(S.mission) * (S.mission % 10 === 0 ? 3 : 1));
-    paid = pot + bonus;
-    S.coins += paid;
-    overlay = { k: "won", m: S.mission, kills: pot, bonus };
-    S.mission++;
+    bonus = Math.round(25 * payScale(m) * (m % 10 === 0 ? 3 : 1) * (replay ? 0.5 : 1));
+    S.coins += bonus;
+    stars = hp > 80 ? 3 : hp > 50 ? 2 : 1;
+    S.stars[m] = Math.max(S.stars[m] || 0, stars);
+    if (m === S.mission) S.mission++;
     SFX.win();
-  } else {
-    overlay = { k: "lost", m: S.mission, lost: pot };
   }
+  overlay = { k: won ? "won" : "lost", m, replay, ...r, bonus, stars, down: r.kills, total, hp };
   save();
-  post({ armory: "round", won, mission: overlay.m });
+  post({ armory: "round", won, mission: m });
 }
 
 // ---------------------------------------------------------------- armory
@@ -455,7 +572,7 @@ function dropOn(from, to) {
   if (to === "hand") { S.hand = ft; S.rack[from] = tt; }
   else if (from === "hand") { S.hand = tt; S.rack[to] = ft; }
   else { S.rack[to] = ft; S.rack[from] = tt; }
-  SFX.click(); save();
+  SFX.click(); save(); wantGuns();
 }
 function bestRack() { let bi = -1; S.rack.forEach((t, i) => { if (t > 0 && (bi < 0 || t > S.rack[bi])) bi = i; }); return bi; }
 function hasPair() { const n = {}; for (const t of [S.hand, ...S.rack]) if (t) { if (n[t]) return true; n[t] = 1; } return false; }
@@ -466,7 +583,7 @@ const inR = (p, r) => r && p.x >= r.x && p.x <= r.x + r.w && p.y >= r.y && p.y <
 const panelOn = () => sheet;
 // on computers the range beside the open armory still plays; on phones the sheet covers it
 const rangeAt = (p) => inR(p, L.range) && !(sheet && (!L.wide || inR(p, L.panel)));
-const slotAt = (p) => { if (!panelOn()) return null; if (inR(p, L.hand)) return "hand"; const i = L.slots.findIndex((r) => inR(p, r)); return i >= 0 ? i : null; };
+const slotAt = (p) => { if (!panelOn() || tab !== "guns") return null; if (inR(p, L.hand)) return "hand"; const i = L.slots.findIndex((r) => inR(p, r)); return i >= 0 ? i : null; };
 function pos(e) { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
 let touchAim = false;
 function toggleArmory(v) { sheet = v === undefined ? !sheet : v; SFX.click(); }
@@ -478,59 +595,77 @@ cv.addEventListener("pointerdown", (ev) => {
   if (inR(p, L.full)) { post({ armory: "full" }); return; }
   if (sndOpen) { sndTap(p); return; }
   if (overlay) { overlayTap(p); return; }
-  if (L.wide && inR(p, L.arm)) { toggleArmory(); return; }
-  if (!L.wide && !sheet) {
-    if (inR(p, L.arm)) { toggleArmory(true); return; }
-    if (inR(p, L.box)) { openBox(); return; }
-  }
+  if (mode === "play" && !paused && inR(p, L.menuBtn)) { paused = true; firing = false; mScroll = null; SFX.click(); return; }
   if (sheet) {
     if (inR(p, L.close)) { toggleArmory(false); return; }
     if (!L.wide && p.y < L.panel.y) { toggleArmory(false); return; }
+    if (inR(p, L.tabs.guns)) { tab = "guns"; SFX.click(); return; }
+    if (inR(p, L.tabs.ammo)) { tab = "ammo"; SFX.click(); return; }
+    if (tab === "ammo") { const a = (L.ammoBtns || []).find((r) => inR(p, r)); if (a) buyAmmo(a.id); return; }
+  }
+  if (L.wide && !menuOn() && inR(p, L.arm)) { toggleArmory(); return; }
+  if (menuOn() && !(sheet && (inR(p, L.panel) || !L.wide))) { if (menuDown(p)) return; }
+  if (!L.wide && !sheet && !menuOn()) {
+    if (inR(p, L.arm)) { toggleArmory(true); return; }
+    if (inR(p, L.box)) { openBox(); return; }
+    if (inR(p, L.reload)) { reloadPress(); return; }
   }
   if (!sheet && L.prompt && inR(p, L.prompt)) { buy(); return; }
-  if (rangeAt(p)) {
-    if (mode === "play") {
-      touchAim = ev.pointerType !== "mouse";
-      setCross(p); firing = true;
-      if (fireCd <= 0) { shoot(); fireCd = 1 / TIERS[S.hand].rate; }
-    } else if (inR(p, L.start)) startMission();
+  if (mode === "play" && !paused && L.ammoBox && inR(p, L.ammoBox) && ev.pointerType === "mouse") { reloadPress(); return; }
+  if (rangeAt(p) && mode === "play" && !paused) {
+    // a mouse fires on click as well as on its own; a finger only aims (the gun fires by itself on a target)
+    touchAim = ev.pointerType !== "mouse";
+    setCross(p); firing = !touchAim;
+    if (firing && fireCd <= 0) { shoot(); fireCd = 1 / TIERS[S.hand].rate; }
     return;
   }
-  if (!panelOn()) return;
+  if (!panelOn() || tab !== "guns") return;
   if (inR(p, L.buy)) { buy(); return; }
   if (L.wide && inR(p, L.box)) { openBox(); return; }
-  const s = slotAt(p);
-  if (s !== null && (s === "hand" || S.rack[s] > 0)) drag = { from: s, x: p.x, y: p.y, sx: p.x, sy: p.y, moved: false };
+  const sl = slotAt(p);
+  if (sl !== null && (sl === "hand" || S.rack[sl] > 0)) drag = { from: sl, x: p.x, y: p.y, sx: p.x, sy: p.y, moved: false };
 });
 cv.addEventListener("pointermove", (ev) => {
   const p = pos(ev);
-  cv.classList.toggle("ui", !rangeAt(p) || mode !== "play" || !!overlay || sndOpen || (L.prompt && !sheet && inR(p, L.prompt)));
+  const play = mode === "play" && !paused;
+  cv.classList.toggle("ui", !rangeAt(p) || !play || !!overlay || sndOpen || (L.prompt && !sheet && inR(p, L.prompt)));
+  if (mDrag) { menuMove(p); return; }
   if (drag) { drag.x = p.x; drag.y = p.y; if (Math.hypot(p.x - drag.sx, p.y - drag.sy) > 8) drag.moved = true; return; }
-  if (rangeAt(p) && (ev.pointerType === "mouse" || firing)) { touchAim = ev.pointerType !== "mouse"; setCross(p); }
+  if (!play) return;
+  if (rangeAt(p) && (ev.pointerType === "mouse" || touchAim)) { touchAim = ev.pointerType !== "mouse"; setCross(p); }
   else if (ev.pointerType === "mouse") cross.on = false;
 });
 const up = (ev) => {
   const p = pos(ev);
   firing = false;
+  if (mDrag) { menuUp(ev.type === "pointerup" ? p : null); return; }
   if (drag) {
     const to = slotAt(p);
     if (!drag.moved) { if (drag.from !== "hand") dropOn(drag.from, "hand"); } // a tap on a rack gun equips it
     else if (to !== null) dropOn(drag.from, to);
     drag = null;
   }
-  if (ev.pointerType !== "mouse") cross.on = mode === "play" && cross.on;
+  touchAim = false; // the crosshair stays where the finger left it, and keeps firing on whatever walks into it
 };
 cv.addEventListener("pointerup", up);
 cv.addEventListener("pointercancel", up);
+cv.addEventListener("wheel", (ev) => { if (menuOn() && !overlay && M.row) { mScroll = (mScroll || 0) + (ev.deltaX || ev.deltaY) / L.mk.k; ev.preventDefault(); } }, { passive: false });
 function setCross(p) {
   const r = L.range;
   const y = touchAim ? p.y - Math.min(80, r.h * 0.14) : p.y; // a finger never hides what it aims at
   cross = { x: Math.max(r.x + 4, Math.min(r.x + r.w - 4, p.x)), y: Math.max(r.y + 4, Math.min(r.y + r.h - 4, y)), on: true };
 }
 addEventListener("keydown", (e) => {
-  if (e.key === "Escape") { sndOpen = false; sheet = false; }
+  if (e.key === "Escape") {
+    if (sndOpen || sheet) { sndOpen = false; sheet = false; }
+    else if (mode === "play") { paused = !paused; firing = false; mScroll = null; }
+  }
   if ((e.key === "Tab" || e.key === "e" || e.key === "E") && !overlay) { toggleArmory(); e.preventDefault(); }
-  if (e.key === " " || e.key === "Enter") { if (overlay) overlayTap(null); else if (mode !== "play") startMission(); e.preventDefault(); }
+  if ((e.key === "r" || e.key === "R") && !e.repeat) reloadPress();
+  if (e.key === " " || e.key === "Enter") {
+    if (overlay) overlayTap(null); else if (paused) paused = false; else if (mode !== "play") startMission(S.mission);
+    e.preventDefault();
+  }
 });
 function sndTap(p) {
   const c = L.sndCard;
@@ -551,7 +686,12 @@ function overlayTap(p) {
     overlay = null; return;
   }
   if (o.k === "away") { overlay = null; return; }
-  if (o.k === "won" || o.k === "lost") { overlay = null; mode = "idle"; enemies = []; if (hitBtn.id === "go") startMission(); else sheet = true; }
+  if (o.k === "won" || o.k === "lost") {
+    overlay = null; mode = "idle"; enemies = []; mScroll = null;
+    if (hitBtn.id === "go") startMission(o.k === "won" ? S.mission : o.m);
+    else if (hitBtn.id === "replay") startMission(hitBtn.m);
+    else { sheet = true; tab = "guns"; }
+  }
 }
 
 // ---------------------------------------------------------------- parent page
@@ -573,19 +713,29 @@ function update(dt) {
   if (boxReady() && panelOn() && shakeClock > 1.6) { shakeClock = 0; SFX.shake(); }
   tracers = tracers.filter((tr) => (tr.t -= dt) > 0);
   fx = fx.filter((f) => (f.t += dt) < 0.4);
-  floaters = floaters.filter((f) => (f.t += dt) < 0.9);
+  floaters = floaters.filter((f) => (f.t += dt) < (f.coin ? 1.4 : 0.9));
   // the gun follows the crosshair across the range, a few frames behind it, as if held
   const r = L.range, gt = gunTarget();
-  gunDX += (gt.x - gunDX) * Math.min(1, dt * 40); gunDY += (gt.y - gunDY) * Math.min(1, dt * 40);
+  gunU += (gt.x - gunU) * Math.min(1, dt * 40); gunV += (gt.y - gunV) * Math.min(1, dt * 40);
+  poseFade = Math.max(0, poseFade - dt / 0.09);
   armK += ((sheet ? 1 : 0) - armK) * Math.min(1, dt * 14);
+  if (coinPop) { coinPop.t += dt; if (coinPop.t > 1.6) coinPop = null; }
+  if (relFx) { relFx.t += dt; if (relFx.t > 0.9) relFx = null; }
+  if (stamp) { stamp.t += dt; if (stamp.t > 1.3) stamp = null; }
+  slowCd = Math.max(0, slowCd - dt); scopeT = Math.max(0, scopeT - dt);
   music();
-  if (mode !== "play") return;
+  if (mode !== "play" || paused) return;
   fireCd -= dt;
-  if (firing && fireCd <= 0 && !overlay && !(sheet && !L.wide)) { shoot(); fireCd += 1 / TIERS[S.hand].rate; if (fireCd < 0) fireCd = 0; }
+  if (magT !== S.hand) { mag = magOf(S.hand); magT = S.hand; relT = -1; jamT = 0; boost = false; } // a gun swapped in comes loaded
+  if (jamT > 0) jamT -= dt;
+  else if (relT >= 0) { relT += dt; if (relT >= relDur) finishReload(false); }
+  // the gun fires on its own while the crosshair sits on a target (a held button or finger fires too)
+  if (cross.on && aimOnTarget()) autoT = 0.12; else autoT -= dt;
+  if ((firing || autoT > 0) && fireCd <= 0 && !overlay && !(sheet && !L.wide)) { shoot(); fireCd += 1 / TIERS[S.hand].rate; if (fireCd < 0) fireCd = 0; }
   spawnT -= dt;
   const alive = enemies.filter((e) => e.st !== "die").length;
-  if (plan.length && spawnT <= 0 && alive < maxAlive(S.mission)) { spawn(plan.shift()); spawnT = 0.9 + Math.random() * 1.2; }
-  const wm = 0.85 - Math.min(0.3, S.mission * 0.008); // the warning gets a little shorter as missions climb
+  if (plan.length && spawnT <= 0 && alive < maxAlive(curM)) { spawn(plan.shift()); spawnT = 0.9 + Math.random() * 1.2; }
+  const wm = 0.85 - Math.min(0.3, curM * 0.008); // the warning gets a little shorter as missions climb
   for (const e of enemies) {
     const k = KINDS[e.kind];
     e.t += dt; e.flash = Math.max(0, e.flash - dt);
@@ -604,7 +754,7 @@ function update(dt) {
       e.shotT -= dt;
       if (e.shotT <= 0 && e.shots > 0) {
         e.shots--; e.shotT = 0.16;
-        hp -= k.dmg; hurtT = 0.35; shake = 1; e.muzzle = 0.06;
+        hp -= k.dmg; hurtT = 0.35; shake = 1; e.muzzle = 0.06; streak = 0;
         SFX.enemy(); setTimeout(SFX.hurt, 60);
         if (hp <= 0) { hp = 0; endMission(false); return; }
       }
@@ -673,6 +823,8 @@ function drawRange() {
   ctx.beginPath(); ctx.rect(r.x, r.y, r.w, r.h); ctx.clip();
   const sh = shake > 0 ? (Math.random() - 0.5) * 8 * shake : 0;
   ctx.translate(sh, sh * 0.6);
+  const zk = scopeK();
+  if (zk > 0) { const z = 1 + 0.65 * zk; ctx.translate(cross.x, cross.y); ctx.scale(z, z); ctx.translate(-cross.x, -cross.y); }
   ctx.drawImage(IMG.range, L.img.ox, L.img.oy, R.w * s, R.h * s);
   // far lane first; after each lane, whatever stands in front of it
   for (let lane = 2; lane >= 0; lane--) {
@@ -682,6 +834,7 @@ function drawRange() {
     if (ready(im)) ctx.drawImage(im, L.img.ox + lay.x * s, L.img.oy + lay.y * s, lay.w * s, lay.h * s);
   }
   for (const e of enemies) if (e.st !== "die") drawEnemyHud(e);
+  if (zk > 0) ctx.setTransform(DPR, 0, 0, DPR, 0, 0); // the scope zooms the range, never tracers, the gun or the HUD
   // tracers + impacts
   for (const tr of tracers) {
     const a = tr.t / 0.07;
@@ -696,11 +849,22 @@ function drawRange() {
   }
   for (const f of floaters) {
     if (f.panel) continue;
-    ctx.globalAlpha = 1 - f.t / 0.9;
-    text(f.txt, f.x, f.y - f.t * 40, f.big ? 22 : f.coin ? 19 : 16, f.col, "center", 800, "Saira Condensed");
+    const life = f.coin ? 1.4 : 0.9;
+    ctx.globalAlpha = Math.max(0, 1 - f.t / life);
+    const y = f.y - f.t * (f.coin ? 26 : 40);
+    if (f.coin) {
+      const sz = f.big ? 40 : f.sub && f.sub !== "KILL" ? 34 : 28;
+      ctx.font = `800 ${sz}px 'Saira Condensed', system-ui`; const w = ctx.measureText(f.txt).width;
+      coinIcon(f.x - w / 2 - sz * 0.32, y, sz * 0.3); text(f.txt, f.x - w / 2 + sz * 0.05, y, sz, f.col, "left", 800, "Saira Condensed");
+      if (f.sub) text(f.sub, f.x, y + sz * 0.72, Math.round(sz * 0.45), "#f2efe8", "center", 800, "Saira Condensed");
+    } else text(f.txt, f.x, y, f.big ? 22 : 16, f.col, "center", 800, "Saira Condensed");
     ctx.globalAlpha = 1;
   }
+  ctx.globalAlpha = Math.max(0.05, 1 - zk * 1.4);
   drawGun();
+  ctx.globalAlpha = 1;
+  drawScope();
+  drawStamp();
   if (hurtT > 0) {
     const g = ctx.createRadialGradient(r.x + r.w / 2, r.y + r.h / 2, Math.min(r.w, r.h) * 0.3, r.x + r.w / 2, r.y + r.h / 2, Math.max(r.w, r.h) * 0.75);
     g.addColorStop(0, "rgba(180,20,20,0)"); g.addColorStop(1, `rgba(180,20,20,${hurtT * 1.4})`);
@@ -708,7 +872,7 @@ function drawRange() {
   }
   ctx.restore();
   drawRangeHud();
-  if (mode === "play" && cross.on && !overlay && !(sheet && (!L.wide || cross.x > L.panel.x - (1 - armK) * L.panel.w))) drawCross();
+  if (mode === "play" && !paused && cross.on && !overlay && !(sheet && (!L.wide || cross.x > L.panel.x - (1 - armK) * L.panel.w))) { drawCross(); drawCrossRing(); }
 }
 function drawEnemy(e) {
   const m = META.enemies[e.kind];
@@ -749,32 +913,52 @@ function drawEnemyHud(e) {
     if (w > 0.7) { const p = 0.5 + 0.5 * Math.sin(performance.now() / 60); ctx.fillStyle = `rgba(255,90,60,${0.25 + p * 0.35})`; ctx.beginPath(); ctx.arc(cx, cy, rad * 0.55, 0, 7); ctx.fill(); }
   }
 }
-// the gun in hand: a first-person render of it (seen from behind, low on the right). The whole frame it was posed in slides
-// with the crosshair, so the gun stays upright and its muzzle keeps pointing at the crosshair wherever it goes.
+// the gun in hand: a grid of first-person renders per gun (pose.json): for each crosshair spot of the grid the gun was posed
+// big, low and to the right, turned about its grip so the barrel's line runs to that spot. The nearest pose is shown and slid
+// the last bit to the crosshair, so the muzzle always points at the aim point; switching poses crossfades.
+const prof = () => (L.wide ? "pc" : "ph");
 function gunFrame() {
-  const r = L.range, G = L.G, Gh = G * 9 / 16;
-  return { G, Gh, left: r.x + r.w - G, top: r.y + r.h - Gh };
+  const r = L.range, P = META.pose[prof()], F = r.w, Fh = F * P.a;
+  return { F, Fh, left: r.x, top: r.y + r.h - Fh };
 }
+let gunU = 0.5, gunV = 0.45, poseKey = null, posePrev = null, poseFade = 0;
 function gunTarget() {
-  // the picture was posed aiming at its frame's middle: put that middle on the crosshair, so the gun follows it anywhere on
-  // the range, upright, muzzle on the aim point (the renders hold the whole gun, so no cut edge ever shows)
   const r = L.range, f = gunFrame();
   const ax = cross.on ? cross.x : r.x + r.w / 2, ay = cross.on ? cross.y : r.y + r.h * 0.45;
-  return { x: ax - (f.left + f.G / 2), y: ay - (f.top + f.Gh / 2) };
+  return { x: (ax - f.left) / f.F, y: (ay - f.top) / f.Fh };
 }
-function gunPose() {
-  const a = artOf(S.hand), m = META.view[a], im = IMG["v" + a] || img("v" + a), f = gunFrame();
-  const kick = recoil * f.G * 0.01;
-  const ox = f.left + gunDX + kick * 1.2, oy = f.top + gunDY + kick;
-  return { im, x: ox + m.x * f.G, y: oy + m.y * f.G, w: m.w * f.G, h: m.h * f.G, muzzle: { x: ox + m.mz[0] * f.G, y: oy + m.mz[1] * f.G } };
+function nearest(list, x, cur) { // nearest grid value, with a little stickiness so it doesn't flicker on a boundary
+  let bi = 0; for (let i = 1; i < list.length; i++) if (Math.abs(list[i] - x) < Math.abs(list[bi] - x)) bi = i;
+  if (cur != null && cur !== bi && Math.abs(list[cur] - x) - Math.abs(list[bi] - x) < 0.012) return cur;
+  return bi;
+}
+function poseImg(art, k) { return img("p/" + prof() + art + "_" + k); }
+function wantPoses(art) { const P = META.pose[prof()]; for (let vi = 0; vi < P.v.length; vi++) for (let ui = 0; ui < P.u.length; ui++) poseImg(art, "" + vi + ui); }
+function gunPose(key) {
+  const P = META.pose[prof()], art = artOf(S.hand), f = gunFrame();
+  let k = key;
+  if (!k) {
+    const cu = poseKey && poseKey.art === art && poseKey.p === prof() ? poseKey : null;
+    const vi = nearest(P.v, gunV, cu ? cu.vi : null), ui = nearest(P.u, gunU, cu ? cu.ui : null);
+    k = { art, p: prof(), vi, ui };
+  }
+  const m = P.g[k.art][k.vi + "" + k.ui];
+  const kick = recoil * f.F * 0.006;
+  const ox = f.left + (gunU - P.u[k.ui]) * f.F + kick * 1.4, oy = f.top + (gunV - P.v[k.vi]) * f.Fh + kick;
+  return { k, im: poseImg(k.art, k.vi + "" + k.ui), x: ox + m.b[0] * f.F, y: oy + m.b[1] * f.Fh, w: m.b[2] * f.F, h: m.b[3] * f.Fh, muzzle: { x: ox + m.mz[0] * f.F, y: oy + m.mz[1] * f.Fh } };
 }
 function drawGun() {
-  const g = gunPose();
-  if (!ready(g.im)) return;
-  ctx.drawImage(g.im, g.x, g.y, g.w, g.h);
+  const g = gunPose(), k = g.k;
+  if (!poseKey || poseKey.art !== k.art || poseKey.p !== k.p) { poseKey = k; posePrev = null; poseFade = 0; }
+  else if (poseKey.vi !== k.vi || poseKey.ui !== k.ui) { if (ready(g.im)) { posePrev = poseKey; poseKey = k; poseFade = 1; } }
+  const cur = poseKey === k ? g : gunPose(poseKey);
+  const a0 = ctx.globalAlpha;
+  if (posePrev && poseFade > 0) { const pg = gunPose(posePrev); if (ready(pg.im)) ctx.drawImage(pg.im, pg.x, pg.y, pg.w, pg.h); ctx.globalAlpha = a0 * (1 - poseFade); }
+  if (ready(cur.im)) ctx.drawImage(cur.im, cur.x, cur.y, cur.w, cur.h);
+  ctx.globalAlpha = a0;
   if (flashT > 0) {
     const plasma = seriesOf(S.hand) >= 2;
-    const R = (14 + MODELS[modelOf(S.hand)].len * 26) * Math.max(0.7, L.G / 1100);
+    const R = (14 + MODELS[modelOf(S.hand)].len * 26) * Math.max(0.7, gunFrame().F / 1300);
     const gr = ctx.createRadialGradient(g.muzzle.x, g.muzzle.y, 0, g.muzzle.x, g.muzzle.y, R);
     gr.addColorStop(0, plasma ? "rgba(200,255,255,1)" : "rgba(255,245,210,1)");
     gr.addColorStop(0.35, plasma ? "rgba(95,227,242,.85)" : "rgba(255,180,70,.85)");
@@ -794,53 +978,171 @@ function drawCross() {
 }
 function drawRangeHud() {
   const r = L.range;
-  if (mode === "play") {
-    const w = Math.min(240, r.w * 0.46);
-    rr(r.x + 12, r.y + 12, w, 40, 10); ctx.fillStyle = "rgba(14,15,17,.82)"; ctx.fill();
-    text("HP", r.x + 24, r.y + 32, 14, "#c9c4b8", "left", 700);
-    rr(r.x + 50, r.y + 26, w - 50, 12, 6); ctx.fillStyle = "#2a2d33"; ctx.fill();
-    rr(r.x + 50, r.y + 26, ((w - 50) * hp) / 100, 12, 6); ctx.fillStyle = hp > 40 ? "#6fbf73" : "#d9443a"; ctx.fill();
-    const left = plan.length + enemies.filter((e) => e.st !== "die").length;
-    const mw = Math.min(150, r.w * 0.4);
-    rr(r.x + r.w - mw - 12, r.y + 12, mw, 40, 10); ctx.fillStyle = "rgba(14,15,17,.82)"; ctx.fill();
-    text("Mission " + S.mission, r.x + r.w - mw, r.y + 25, 13, "#c9c4b8", "left", 600);
-    text(left + " left", r.x + r.w - mw, r.y + 41, 16, "#f2efe8", "left", 800, "Saira Condensed");
-    if (pot > 0) { coinIcon(r.x + r.w - 52, r.y + 41, 6); text(fmt(pot), r.x + r.w - 42, r.y + 41, 14, "#ffd36b", "left", 800, "Saira Condensed"); }
-  } else if (mode === "idle" && !overlay && !(sheet && !L.wide)) {
-    const boss = S.mission % 10 === 0;
-    const vw = sheet ? r.w - L.panel.w : r.w, pw = Math.min(300, vw - 32), ph = 150, px = r.x + vw / 2 - pw / 2, py = r.y + r.h * 0.42 - ph * 0.72;
-    rr(px, py, pw, ph, 16); ctx.fillStyle = "rgba(14,15,17,.86)"; ctx.fill();
-    ctx.strokeStyle = boss ? "#e0b65c" : "rgba(217,118,43,.8)"; ctx.lineWidth = 2; ctx.stroke();
-    text(boss ? "Boss mission" : "Mission " + S.mission, px + pw / 2, py + 30, 15, boss ? "#e0b65c" : "#ffb27a", "center", 700);
-    text(boss ? "The Warden" : missionLine(S.mission), px + pw / 2, py + 62, 26, "#f2efe8", "center", 800, "Saira Condensed");
-    L.start = { x: px + 30, y: py + 86, w: pw - 60, h: 50 };
-    btn(L.start, "Start mission");
+  if (mode !== "play") return;
+  // HP, top left
+  const w = Math.min(240, r.w * 0.4);
+  rr(r.x + 12, r.y + 12, w, 40, 10); ctx.fillStyle = "rgba(14,15,17,.82)"; ctx.fill();
+  text("HP", r.x + 24, r.y + 32, 14, "#c9c4b8", "left", 700);
+  rr(r.x + 50, r.y + 26, w - 50, 12, 6); ctx.fillStyle = "#2a2d33"; ctx.fill();
+  rr(r.x + 50, r.y + 26, ((w - 50) * hp) / 100, 12, 6); ctx.fillStyle = hp > 40 ? "#6fbf73" : "#d9443a"; ctx.fill();
+  // mission progress, top right
+  const down = run ? run.kills : 0;
+  const mw = Math.min(L.wide ? 250 : 160, r.w * 0.42), mx = r.x + r.w - mw - 12;
+  rr(mx, r.y + 12, mw, 40, 10); ctx.fillStyle = "rgba(14,15,17,.82)"; ctx.fill();
+  text((curM < S.mission ? "Replay " : "Mission ") + curM, mx + 12, r.y + 25, L.wide ? 13 : 12, "#c9c4b8", "left", 600);
+  text(down + " / " + total + (L.wide ? " down" : ""), mx + mw - 12, r.y + 25, L.wide ? 17 : 15, "#f2efe8", "right", 800, "Saira Condensed");
+  rr(mx + 12, r.y + 38, mw - 24, 6, 3); ctx.fillStyle = "#343843"; ctx.fill();
+  rr(mx + 12, r.y + 38, (mw - 24) * Math.min(1, down / Math.max(1, total)), 6, 3); ctx.fillStyle = "#e07a2c"; ctx.fill();
+  // streak badge, top middle
+  if (streak >= 3) {
+    const sm = streakMult(), lab = "×" + (sm % 1 ? sm.toFixed(2).replace(/0$/, "") : sm), sub = L.wide ? "streak · " + streak + " kills, no hit taken" : "streak";
+    ctx.font = "600 13px Saira, system-ui"; const sw = ctx.measureText(sub).width;
+    ctx.font = "800 24px 'Saira Condensed', system-ui"; const lw = ctx.measureText(lab).width;
+    const bw = 38 + 8 + lw + 10 + sw + 16, bx = r.x + r.w / 2 - bw / 2, by = r.y + (L.wide ? 12 : L.prompt ? 124 : 58), bh = 40;
+    rr(bx, by, bw, bh, 20); ctx.fillStyle = "rgba(14,15,17,.84)"; ctx.fill(); ctx.strokeStyle = "rgba(255,211,107,.5)"; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.beginPath(); ctx.arc(bx + 21, by + 20, 15, 0, 7); ctx.fillStyle = "#e07a2c"; ctx.fill();
+    icon("bolt", bx + 21, by + 20, 16, "#1a1205");
+    text(lab, bx + 44, by + 21, 24, "#ffd36b", "left", 800, "Saira Condensed");
+    text(sub, bx + 44 + lw + 10, by + 21, 13, "#a9a397", "left", 600);
   }
+  drawAmmo();
+}
+// rounds left in the bottom-left corner (tap it, or press R, to reload)
+function drawAmmo() {
+  const r = L.range, n = magOf(S.hand), left = relT >= 0 ? 0 : mag;
+  const pw = L.wide ? 210 : 132, ph = L.wide ? 82 : 58, x = r.x + 12, y = r.y + r.h - ph - 12;
+  L.ammoBox = { x, y, w: pw, h: ph };
+  rr(x, y, pw, ph, 12); ctx.fillStyle = "rgba(14,15,17,.74)"; ctx.fill();
+  const big = L.wide ? 44 : 30, low = left <= n * 0.25;
+  const col = boost ? "#ffd36b" : relT >= 0 || jamT > 0 ? "#a9a397" : low ? "#e07a2c" : "#f2efe8";
+  ctx.font = `800 ${big}px 'Saira Condensed', system-ui`; const nw = ctx.measureText(relT >= 0 ? "—" : String(left)).width;
+  text(relT >= 0 ? "—" : String(left), x + 14, y + big * 0.62, big, col, "left", 800, "Saira Condensed");
+  text("/ " + n, x + 18 + nw, y + big * 0.7, L.wide ? 20 : 15, "#a9a397", "left", 700, "Saira Condensed");
+  if (L.wide) { // R key hint
+    const kx = x + pw - 76, ky = y + 14;
+    rr(kx, ky, 22, 22, 5); ctx.strokeStyle = "#6b6a66"; ctx.lineWidth = 1.2; ctx.stroke();
+    text("R", kx + 11, ky + 12, 13, "#f2efe8", "center", 700);
+    text("reload", kx + 28, ky + 12, 12, "#a9a397", "left", 600);
+  }
+  // one tick per round (squeezed when the mag is big)
+  const tx = x + 14, tw = pw - 28, ty = y + ph - (L.wide ? 22 : 16), th = L.wide ? 12 : 8;
+  const cnt = Math.min(n, 40), gap = cnt > 24 ? 1 : 2, bw = (tw - gap * (cnt - 1)) / cnt;
+  for (let i = 0; i < cnt; i++) {
+    const on = i < Math.round((left / n) * cnt);
+    ctx.fillStyle = on ? (boost ? "#ffd36b" : "#f2efe8") : "rgba(255,255,255,.18)"; ctx.fillRect(tx + i * (bw + gap), ty, Math.max(1, bw), th);
+  }
+  if (relT >= 0) { ctx.fillStyle = "rgba(255,255,255,.55)"; ctx.fillRect(tx, ty + th + 3, tw * Math.min(1, relT / relDur), 2); }
+}
+// round icons drawn with strokes (no emoji, no files)
+function icon(kind, x, y, s, col, lw = 2) {
+  ctx.save(); ctx.translate(x - s / 2, y - s / 2); ctx.scale(s / 24, s / 24);
+  ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = (lw * 24) / s; ctx.lineCap = "round"; ctx.lineJoin = "round";
+  ctx.beginPath();
+  if (kind === "bolt") { ctx.moveTo(13, 3); ctx.lineTo(5, 14); ctx.lineTo(11, 14); ctx.lineTo(10, 21); ctx.lineTo(18, 10); ctx.lineTo(12, 10); ctx.closePath(); ctx.fill(); }
+  else if (kind === "play") { ctx.moveTo(7, 5); ctx.lineTo(19, 12); ctx.lineTo(7, 19); ctx.closePath(); ctx.stroke(); }
+  else if (kind === "menu") { ctx.moveTo(4, 6); ctx.lineTo(20, 6); ctx.moveTo(4, 12); ctx.lineTo(20, 12); ctx.moveTo(4, 18); ctx.lineTo(20, 18); ctx.stroke(); }
+  else if (kind === "x") { ctx.moveTo(6, 6); ctx.lineTo(18, 18); ctx.moveTo(18, 6); ctx.lineTo(6, 18); ctx.stroke(); }
+  else if (kind === "lock") { ctx.roundRect(5, 11, 14, 9, 2); ctx.moveTo(8, 11); ctx.lineTo(8, 8); ctx.arc(12, 8, 4, Math.PI, 0); ctx.lineTo(16, 11); ctx.stroke(); }
+  else if (kind === "replay") { ctx.arc(12, 12, 8, Math.PI * 1.25, Math.PI * 2.95); ctx.moveTo(4, 4); ctx.lineTo(4, 9); ctx.lineTo(9, 9); ctx.stroke(); }
+  else if (kind === "crate") { ctx.roundRect(3, 7, 18, 13, 1.5); ctx.moveTo(3, 12); ctx.lineTo(21, 12); ctx.moveTo(9, 7); ctx.lineTo(9, 4); ctx.lineTo(15, 4); ctx.lineTo(15, 7); ctx.stroke(); }
+  else if (kind === "mag") { ctx.roundRect(8, 3, 8, 18, 2); ctx.moveTo(8, 8); ctx.lineTo(16, 8); ctx.moveTo(8, 13); ctx.lineTo(16, 13); ctx.stroke(); }
+  else if (kind === "clock") { ctx.arc(12, 12, 8, 0, 7); ctx.moveTo(12, 8); ctx.lineTo(12, 12); ctx.lineTo(15, 14); ctx.stroke(); }
+  else if (kind === "target") { ctx.arc(12, 12, 8, 0, 7); ctx.moveTo(15, 12); ctx.arc(12, 12, 3, 0, 7); ctx.stroke(); }
+  else if (kind === "up") { ctx.moveTo(12, 19); ctx.lineTo(12, 5); ctx.moveTo(6, 11); ctx.lineTo(12, 5); ctx.lineTo(18, 11); ctx.stroke(); }
+  else if (kind === "reload") { ctx.arc(12, 12, 7.5, -Math.PI * 0.35, Math.PI * 1.45); ctx.moveTo(18.5, 3.5); ctx.lineTo(18.2, 8.6); ctx.lineTo(13.2, 8.2); ctx.stroke(); }
+  ctx.restore();
+}
+function starIcon(x, y, s, on) {
+  ctx.beginPath();
+  for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + (i * Math.PI) / 5, rad = i % 2 ? s * 0.22 : s * 0.5; ctx.lineTo(x + Math.cos(a) * rad, y + Math.sin(a) * rad); }
+  ctx.closePath();
+  if (on) { ctx.fillStyle = "#ffd36b"; ctx.fill(); } else { ctx.strokeStyle = "#6b6a66"; ctx.lineWidth = 1.4; ctx.stroke(); }
+}
+// the reload ring round the crosshair: low ammo, reloading with its gold mark, perfect, jammed
+function drawCrossRing() {
+  const { x, y } = cross, R = 30;
+  const arc = (a0, a1, col, w, alpha = 1) => { ctx.globalAlpha = alpha; ctx.strokeStyle = col; ctx.lineWidth = w; ctx.lineCap = "round"; ctx.beginPath(); ctx.arc(x, y, R, -Math.PI / 2 + a0 * Math.PI * 2, -Math.PI / 2 + a1 * Math.PI * 2); ctx.stroke(); ctx.globalAlpha = 1; };
+  const n = magOf(S.hand);
+  if (jamT > 0) { arc(0, 1, "#e5534b", 4, 0.25); arc(0, jamT / JAM, "#e5534b", 4); text("JAMMED", x, y + R + 22, 16, "#e5534b", "center", 800, "Saira Condensed"); return; }
+  if (relT >= 0) {
+    const k = Math.min(1, relT / relDur), g0 = GOLD[modelOf(S.hand)];
+    arc(0, 1, "#ffffff", 4, 0.14); arc(0, k, "#ffffff", 4); arc(g0, g0 + GOLD_W, "#ffd36b", 7);
+    const a = -Math.PI / 2 + k * Math.PI * 2;
+    ctx.strokeStyle = "#fff"; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(x + Math.cos(a) * (R - 8), y + Math.sin(a) * (R - 8)); ctx.lineTo(x + Math.cos(a) * (R + 8), y + Math.sin(a) * (R + 8)); ctx.stroke();
+    text(L.wide ? "R again in the gold" : "Reload again in the gold", x, y + R + 22, 13, "#f2efe8", "center", 600);
+    return;
+  }
+  if (relFx && relFx.k === "perfect") { const a = 1 - relFx.t / 0.9; arc(0, 1, "#ffd36b", 5, a); arc(0, 1, "#ffd36b", 2, a * 0.4); ctx.globalAlpha = a; text("PERFECT · +25%", x, y + R + 24, 18, "#ffd36b", "center", 800, "Saira Condensed"); ctx.globalAlpha = 1; return; }
+  if (mag <= n * 0.25) { arc(0, 1, "#ffffff", 3, 0.12); arc(0, mag / n, "#e07a2c", 4); }
+}
+function drawPop() {
+  if (!coinPop || mode !== "play") return;
+  ctx.globalAlpha = Math.max(0, 1 - Math.max(0, coinPop.t - 1) / 0.6);
+  ctx.font = "800 22px 'Saira Condensed', system-ui"; const cw = ctx.measureText(fmt(S.coins)).width;
+  text("+" + fmt(coinPop.amt), (mode === "play" ? 88 : 42) + cw + 8, 20 - Math.min(1, coinPop.t * 4) * 2, 18, "#6fcf6f", "left", 800, "Saira Condensed");
+  ctx.globalAlpha = 1;
+}
+// sniper scope: the view zooms toward the crosshair for an instant on every shot, a black ring and a reticle with it
+const scopeK = () => (scopeT > 0 ? Math.sin(Math.PI * (1 - scopeT / SCOPE_S)) : 0);
+function drawScope() {
+  const k = scopeK(); if (k <= 0.01) return;
+  const r = L.range, { x, y } = cross, R = Math.min(r.w, r.h) * (0.62 - 0.14 * k);
+  ctx.save(); ctx.beginPath(); ctx.rect(r.x, r.y, r.w, r.h); ctx.clip();
+  ctx.globalAlpha = Math.min(1, k * 1.6);
+  ctx.fillStyle = "#050506"; ctx.beginPath(); ctx.rect(r.x, r.y, r.w, r.h); ctx.arc(x, y, R, 0, Math.PI * 2, true); ctx.fill("evenodd");
+  const g = ctx.createRadialGradient(x, y, R * 0.72, x, y, R); g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(0,0,0,.85)");
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, R, 0, 7); ctx.fill();
+  ctx.strokeStyle = "rgba(10,10,12,.9)"; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(x - R, y); ctx.lineTo(x - 10, y); ctx.moveTo(x + 10, y); ctx.lineTo(x + R, y); ctx.moveTo(x, y - R); ctx.lineTo(x, y - 10); ctx.moveTo(x, y + 10); ctx.lineTo(x, y + R); ctx.stroke();
+  for (let i = 1; i <= 4; i++) { ctx.beginPath(); ctx.moveTo(x - 5, y + i * R * 0.12); ctx.lineTo(x + 5, y + i * R * 0.12); ctx.stroke(); }
+  ctx.fillStyle = "#e5534b"; ctx.beginPath(); ctx.arc(x, y, 2.5, 0, 7); ctx.fill();
+  ctx.restore();
+}
+function drawStamp() {
+  if (!stamp) return;
+  const t = stamp.t, a = t < 1 ? 1 : 1 - (t - 1) / 0.3, s = t < 0.12 ? 1.6 - (t / 0.12) * 0.6 : 1;
+  if (t < 0.1) { ctx.fillStyle = `rgba(255,255,255,${0.28 * (1 - t / 0.1)})`; ctx.fillRect(L.range.x, L.range.y, L.range.w, L.range.h); }
+  ctx.save(); ctx.globalAlpha = Math.max(0, a); ctx.translate(stamp.x, stamp.y); ctx.scale(s, s); ctx.rotate(-0.06);
+  ctx.font = "800 46px 'Saira Condensed', system-ui"; const w = ctx.measureText("ONE SHOT").width + 30;
+  rr(-w / 2, -28, w, 56, 8); ctx.strokeStyle = "#ffd36b"; ctx.lineWidth = 3; ctx.stroke(); ctx.fillStyle = "rgba(14,15,17,.6)"; ctx.fill();
+  text("ONE SHOT", 0, 2, 46, "#ffd36b", "center", 800, "Saira Condensed");
+  ctx.restore();
 }
 function missionLine(m) {
   const pl = missionPlan(m);
   const kinds = new Set(pl.map((p) => p.kind));
-  return pl.length + " targets" + (kinds.has("heavy") ? " · heavies" : kinds.has("shield") ? " · shields" : kinds.has("runner") ? " · runners" : "");
+  return pl.length + " crew" + (kinds.has("heavy") ? " · heavies" : kinds.has("shield") ? " · shields" : kinds.has("runner") ? " · runners" : "");
+}
+// what a mission pays if every one of its crew goes down with body shots, plus the clear bonus (a replay: half the bonus)
+function missionPay(m) {
+  const pl = missionPlan(m), replay = m < S.mission;
+  return pl.reduce((a, p) => a + 5 * payScale(m) * KINDS[p.kind].pay, 0) + 25 * payScale(m) * (m % 10 === 0 ? 3 : 1) * (replay ? 0.5 : 1);
 }
 function drawTop() {
-  ctx.fillStyle = "#17181b"; ctx.fillRect(0, 0, W, L.bar);
-  ctx.fillStyle = "#d9762b"; ctx.fillRect(0, L.bar - 2, W, 2);
-  coinIcon(24, 25, 11);
-  text(fmt(S.coins), 42, 19, 22, "#f2efe8", "left", 800, "Saira Condensed");
+  const inMenu = menuOn() && !overlay;
+  if (!inMenu) { ctx.fillStyle = "#17181b"; ctx.fillRect(0, 0, W, L.bar); ctx.fillStyle = "#d9762b"; ctx.fillRect(0, L.bar - 2, W, 2); }
+  let x0 = 24;
+  if (mode === "play" && !paused) { // Menu pauses the mission and shows the start menu over it
+    const b = L.menuBtn; rr(b.x, b.y, b.w, b.h, 10); ctx.fillStyle = "#24262b"; ctx.fill(); icon("menu", b.x + 20, b.y + 20, 20, "#f2efe8");
+    x0 = 70;
+  }
+  coinIcon(x0, 25, 11);
+  text(fmt(S.coins), x0 + 18, 19, 22, "#f2efe8", "left", 800, "Saira Condensed");
   const inc = rackIncome();
-  text("+" + (inc < 10 ? inc.toFixed(1) : fmt(inc)) + " / sec", 42, 37, 12, "#c9c4b8", "left", 600);
-  if (W > 760) text("Armory Range", W / 2, 25, 22, "#f2efe8", "center", 800, "Saira Condensed");
-  if (L.wide) armButton(L.arm, 22);
+  text("+" + (inc < 10 ? inc.toFixed(1) : fmt(inc)) + " / sec" + (inMenu && L.wide ? " from your rack" : ""), x0 + 18, 37, 12, "#c9c4b8", "left", 600);
+  drawPop();
+  if (W > 760 && !inMenu) text("Armory Range", W / 2, 25, 22, "#f2efe8", "center", 800, "Saira Condensed");
+  if (L.wide && !inMenu) armButton(L.arm, 22);
   // one speaker button: opens a card with Music and Sound
   const s = L.snd;
-  rr(s.x, s.y, s.w, s.h, 10); ctx.fillStyle = sndOpen ? "#33373e" : "#24262b"; ctx.fill();
+  rr(s.x, s.y, s.w, s.h, 10); ctx.fillStyle = sndOpen ? "#33373e" : inMenu ? "rgba(21,23,27,.8)" : "#24262b"; ctx.fill();
   ctx.strokeStyle = "#f2efe8"; ctx.lineWidth = 2; ctx.lineJoin = "round";
   const cx = s.x + 12, cy = s.y + 20;
   ctx.beginPath(); ctx.moveTo(cx, cy - 4); ctx.lineTo(cx + 4, cy - 4); ctx.lineTo(cx + 9, cy - 9); ctx.lineTo(cx + 9, cy + 9); ctx.lineTo(cx + 4, cy + 4); ctx.lineTo(cx, cy + 4); ctx.closePath(); ctx.stroke();
   if (S.sound || S.music) { ctx.beginPath(); ctx.arc(cx + 11, cy, 6, -0.8, 0.8); ctx.stroke(); }
   else { ctx.beginPath(); ctx.moveTo(cx + 13, cy - 5); ctx.lineTo(cx + 21, cy + 5); ctx.moveTo(cx + 21, cy - 5); ctx.lineTo(cx + 13, cy + 5); ctx.stroke(); }
   const f = L.full;
-  rr(f.x, f.y, f.w, f.h, 10); ctx.fillStyle = "#24262b"; ctx.fill();
+  rr(f.x, f.y, f.w, f.h, 10); ctx.fillStyle = inMenu ? "rgba(21,23,27,.8)" : "#24262b"; ctx.fill();
   const a = 9, fx0 = f.x + 11, fy0 = f.y + 11, fx1 = f.x + f.w - 11, fy1 = f.y + f.h - 11;
   ctx.beginPath();
   if (!full) { ctx.moveTo(fx0, fy0 + a); ctx.lineTo(fx0, fy0); ctx.lineTo(fx0 + a, fy0); ctx.moveTo(fx1 - a, fy0); ctx.lineTo(fx1, fy0); ctx.lineTo(fx1, fy0 + a); ctx.moveTo(fx0, fy1 - a); ctx.lineTo(fx0, fy1); ctx.lineTo(fx0 + a, fy1); ctx.moveTo(fx1 - a, fy1); ctx.lineTo(fx1, fy1); ctx.lineTo(fx1, fy1 - a); }
@@ -867,6 +1169,7 @@ function todo() {
   for (const t of [S.hand, ...S.rack]) if (t) { n[t] = (n[t] || 0) + 1; if (n[t] === 2) k++; }
   if (boxReady()) k++;
   if (S.coins >= price() && emptySlot() >= 0) k++;
+  if (AMMO.some((a) => S.coins >= ammoCost(a) && !(a.max && lvl(a.id) >= a.max))) k++;
   return k;
 }
 function armButton(b, icon) {
@@ -887,13 +1190,18 @@ function armButton(b, icon) {
     text(String(k), cx, cy + 1, 13, "#fff", "center", 800, "Saira Condensed");
   }
 }
-// phones: a dock under the range with the Armory button and the supply box; the armory opens over the range as a sheet
+// phones: a dock under the range with Armory, Reload and the supply box; the armory opens over the range as a sheet
 function drawDock() {
-  if (L.wide) return;
+  if (L.wide || menuOn()) return;
   const d = L.dock;
   ctx.fillStyle = "#15171b"; ctx.fillRect(d.x, d.y, d.w, d.h);
   ctx.fillStyle = "#c4652a"; ctx.fillRect(d.x, d.y, d.w, 2);
-  armButton(L.arm, 34);
+  armButton(L.arm, 30);
+  const b = L.reload, busy = relT >= 0 || jamT > 0;
+  rr(b.x, b.y, b.w, b.h, 12); ctx.fillStyle = busy ? "#33373e" : "#24262b"; ctx.fill(); ctx.strokeStyle = "rgba(255,255,255,.14)"; ctx.lineWidth = 1.2; ctx.stroke();
+  if (relT >= 0) { ctx.save(); rr(b.x, b.y, b.w, b.h, 12); ctx.clip(); ctx.fillStyle = "rgba(255,255,255,.12)"; ctx.fillRect(b.x, b.y, b.w * Math.min(1, relT / relDur), b.h); const g0 = GOLD[modelOf(S.hand)]; ctx.fillStyle = "rgba(255,211,107,.45)"; ctx.fillRect(b.x + b.w * g0, b.y + b.h - 6, b.w * GOLD_W, 6); ctx.restore(); }
+  icon("reload", b.x + b.w / 2, b.y + b.h * 0.4, 22, "#f2efe8", 2.2);
+  text("RELOAD", b.x + b.w / 2, b.y + b.h * 0.8, 11, "#f2efe8", "center", 700);
   drawBox();
 }
 function drawBox() {
@@ -967,12 +1275,12 @@ function drawBuy(r) {
 // over the range: a floating prompt when a new gun is affordable and the armory is shut
 function drawPrompt() {
   L.prompt = null;
-  if (sheet || overlay || emptySlot() < 0 || S.coins < price()) return;
+  if (sheet || overlay || menuOn() || emptySlot() < 0 || S.coins < price()) return;
   const r = L.range, t = buyTier(), name = TIERS[t].name;
   const bob = Math.sin(performance.now() / 300) * 3;
   ctx.font = "800 18px 'Saira Condensed', system-ui";
   const label = "Buy " + name, w = Math.min(r.w - 24, Math.max(ctx.measureText(label).width, 70) + 64 + 76 + 26), h = 56;
-  const x = r.x + 12, y = r.y + r.h - h - 12 + bob;
+  const ab = L.ammoBox, x = L.wide && ab ? ab.x + ab.w + 12 : r.x + r.w / 2 - w / 2, y = (L.wide ? r.y + r.h - h - 12 : r.y + 60) + bob; // phones: under the HP and mission panels, clear of the gun
   L.prompt = { x, y, w, h };
   ctx.save(); ctx.shadowColor = "rgba(224,122,44,.45)"; ctx.shadowBlur = 22;
   rr(x, y, w, h, 14); const g = ctx.createLinearGradient(0, y, 0, y + h); g.addColorStop(0, "#232630"); g.addColorStop(1, "#191b21"); ctx.fillStyle = g; ctx.fill(); ctx.restore();
@@ -1000,20 +1308,29 @@ function drawPanel() {
   ctx.shadowColor = "transparent";
   ctx.fillStyle = "#c4652a";
   if (L.wide) ctx.fillRect(p.x, p.y, 2, p.h); else { rr(p.x, p.y, p.w, 2, 1); ctx.fill(); rr(p.x + p.w / 2 - 22, p.y + 8, 44, 5, 3); ctx.fillStyle = "#3a3e48"; ctx.fill(); }
-  const ty = p.y + (L.wide ? 24 : 30);
-  text("Armory", p.x + 14, ty, 22, "#f2efe8", "left", 800, "Saira Condensed");
-  text("Drop a gun on its twin to upgrade", p.x + 14, ty + 19, 12, "#a9a397", "left", 600);
+  // tabs: Guns | Ammo
+  const T = L.tabs;
+  rr(T.guns.x - 4, T.guns.y - 4, T.ammo.x + T.ammo.w - T.guns.x + 8, T.guns.h + 8, 12); ctx.fillStyle = "#15171b"; ctx.fill();
+  for (const id of ["guns", "ammo"]) {
+    const r = T[id];
+    if (tab === id) { rr(r.x, r.y, r.w, r.h, 9); ctx.fillStyle = "#343843"; ctx.fill(); }
+    text(id.toUpperCase(), r.x + r.w / 2, r.y + r.h / 2 + 1, 17, tab === id ? "#f2efe8" : "#a9a397", "center", 800, "Saira Condensed");
+  }
+  const ammoReady = AMMO.some((a) => S.coins >= ammoCost(a) && !(a.max && lvl(a.id) >= a.max));
+  if (ammoReady && tab !== "ammo") { ctx.beginPath(); ctx.arc(T.ammo.x + T.ammo.w - 6, T.ammo.y + 6, 4.5, 0, 7); ctx.fillStyle = "#e5534b"; ctx.fill(); }
   const c = L.close;
+  if (L.wide && p.w > 380) text(tab === "guns" ? "Drop a gun on its twin" : "Works with every gun", T.ammo.x + T.ammo.w + 14, T.ammo.y + T.ammo.h / 2 + 1, 12, "#a9a397", "left", 600);
   rr(c.x, c.y, c.w, c.h, 9); ctx.fillStyle = "#262930"; ctx.fill();
   ctx.strokeStyle = "#cfc9bd"; ctx.lineWidth = 2.2; ctx.beginPath();
   ctx.moveTo(c.x + 12, c.y + 12); ctx.lineTo(c.x + c.w - 12, c.y + c.h - 12); ctx.moveTo(c.x + c.w - 12, c.y + 12); ctx.lineTo(c.x + 12, c.y + c.h - 12); ctx.stroke();
+  if (tab === "ammo") { drawAmmoTab(); ctx.restore(); return; }
   // hand
   const h = L.hand;
   rr(h.x, h.y, h.w, h.h, 12); ctx.fillStyle = "#2e3239"; ctx.fill(); ctx.strokeStyle = "#d9762b"; ctx.lineWidth = 2; ctx.stroke();
   const gi = { x: h.x + 6, y: h.y + 4, w: Math.min(150, h.w * 0.38), h: h.h - 8 };
   if (!(drag && drag.from === "hand")) gunIcon(S.hand, gi);
   text(h.w > 380 ? "In hand · drag a better gun here" : "In hand", gi.x + gi.w + 10, h.y + h.h * 0.32, 12, "#a9a397", "left", 600);
-  fitText(TIERS[S.hand].name + " · " + fmt(dps(S.hand)) + " dmg/s", gi.x + gi.w + 10, h.y + h.h * 0.64, Math.min(20, h.h * 0.3), h.w - gi.w - 50, "#f2efe8", "left", 800, "Saira Condensed");
+  fitText(TIERS[S.hand].name + " · " + fmt(dps(S.hand) * dmgMult()) + " dmg/s", gi.x + gi.w + 10, h.y + h.h * 0.64, Math.min(20, h.h * 0.3), h.w - gi.w - 50, "#f2efe8", "left", 800, "Saira Condensed");
   tierBadge(S.hand, h.x + h.w - 18, h.y + 18);
   // slots
   const over = drag && drag.moved ? slotAt(drag) : null;
@@ -1050,8 +1367,68 @@ function drawPanel() {
   ctx.restore();
   if (drag && drag.moved) gunIcon(dragT, { x: drag.x - 60, y: drag.y - 40, w: 120, h: 80 }, 0.9);
 }
+// the Ammo tab: four upgrades bought with coins; each works with every gun and stays when a gun is traded up
+function ammoNow(a, L0) {
+  const t = S.hand;
+  if (a.id === "dmg") return "×" + dmgMult(L0).toFixed(2) + (L0 === lvl(a.id) ? " damage" : "");
+  if (a.id === "mag") return (L0 === lvl(a.id) ? MODELS[modelOf(t)].name + " " : "") + magOf(t, L0) + (L0 === lvl(a.id) ? " rounds" : "");
+  if (a.id === "rel") return relOf(t, L0).toFixed(2) + " s" + (L0 === lvl(a.id) ? " reload" : "");
+  return "×" + headMult(L0).toFixed(2) + (L0 === lvl(a.id) ? " on the head" : "");
+}
+function buyAmmo(id) {
+  const a = AMMO.find((x) => x.id === id); if (!a) return;
+  if (a.max && lvl(id) >= a.max) { toastMsg("Already as fast as it gets"); return; }
+  const c = ammoCost(a);
+  if (S.coins < c) { toastMsg("Not enough coins"); return; }
+  S.coins -= c; S.ammo[id] = lvl(id) + 1; SFX.merge();
+  if (id === "mag" && mode === "play" && relT < 0) mag = Math.min(magOf(S.hand), mag + 1);
+  save();
+}
+function drawAmmoTab() {
+  const p = L.panel, pad = 14, y0 = L.hand.y, y1 = p.y + p.h - pad;
+  const note = 46, gap = 10, ch = Math.min(118, (y1 - y0 - note - gap * 4) / 4), w = p.w - pad * 2;
+  L.ammoBtns = [];
+  AMMO.forEach((a, i) => {
+    const x = p.x + pad, y = y0 + i * (ch + gap), L0 = lvl(a.id), max = a.max && L0 >= a.max;
+    rr(x, y, w, ch, 14); ctx.fillStyle = "#15171b"; ctx.fill(); ctx.strokeStyle = "rgba(255,255,255,.07)"; ctx.lineWidth = 1; ctx.stroke();
+    const is = Math.min(46, ch * 0.45);
+    rr(x + 12, y + ch / 2 - is / 2, is, is, 12); ctx.fillStyle = "#2a2d34"; ctx.fill();
+    icon(a.icon, x + 12 + is / 2, y + ch / 2, is * 0.52, "#ffd36b", 2);
+    const bw = Math.min(124, w * 0.3), bh = Math.min(56, ch - 20), bx = x + w - bw - 12, by = y + ch / 2 - bh / 2;
+    const tx = x + 12 + is + 12, tw = bx - tx - 8;
+    ctx.font = "800 20px 'Saira Condensed', system-ui"; const nw = Math.min(tw - 40, ctx.measureText(a.name).width);
+    fitText(a.name, tx, y + ch * 0.2, 20, tw - 44, "#f2efe8", "left", 800, "Saira Condensed");
+    text("Lv " + L0, tx + nw + 8, y + ch * 0.2 + 1, 12, "#a9a397", "left", 600);
+    if (ch > 96) fitText(a.what, tx, y + ch * 0.41, 13, tw, "#a9a397", "left", 600);
+    const ny = ch > 96 ? y + ch * 0.61 : y + ch * 0.47;
+    const now = ammoNow(a, L0), nxt = max ? "max" : ammoNow(a, L0 + 1);
+    ctx.font = "600 14px Saira, system-ui"; const w1 = ctx.measureText(now).width;
+    fitText(now, tx, ny, 14, tw * 0.62, "#f2efe8", "left", 600);
+    text("→", tx + Math.min(w1, tw * 0.62) + 6, ny, 14, "#e07a2c", "left", 700);
+    fitText(nxt, tx + Math.min(w1, tw * 0.62) + 24, ny, 14, tw - Math.min(w1, tw * 0.62) - 24, "#f2efe8", "left", 700);
+    // pips toward the next tenth level (the damage doubles there)
+    const py = y + ch - Math.max(14, ch * 0.16), pw = (tw - 9 * 3) / 10;
+    for (let k = 0; k < 10; k++) { rr(tx + k * (pw + 3), py, pw, 5, 2.5); ctx.fillStyle = k < L0 % 10 || (max && true) ? "#e07a2c" : "#3a3e48"; ctx.fill(); }
+    const c = ammoCost(a), can = !max && S.coins >= c;
+    rr(bx, by, bw, bh, 12);
+    if (can) { ctx.fillStyle = "#e07a2c"; ctx.fill(); }
+    else { ctx.fillStyle = "#2a2d34"; ctx.fill(); ctx.strokeStyle = "#4a4f5a"; ctx.lineWidth = 1; ctx.stroke(); }
+    if (max) text("MAX", bx + bw / 2, by + bh / 2 + 1, 20, "#a9a397", "center", 800, "Saira Condensed");
+    else {
+      text(can ? "UPGRADE" : fmt(c), bx + bw / 2 + (can ? 0 : 8), by + bh * 0.36, can ? 19 : 15, can ? "#1a1205" : "#f2efe8", "center", 800, "Saira Condensed");
+      if (can) { coinIcon(bx + bw / 2 - 22, by + bh * 0.72, 6); text(fmt(c), bx + bw / 2 - 12, by + bh * 0.72, 13, "#1a1205", "left", 700); }
+      else { coinIcon(bx + bw / 2 - 18 - ctx.measureText(fmt(c)).width / 2, by + bh * 0.36, 6); text(fmt(c - S.coins) + " more", bx + bw / 2, by + bh * 0.72, 12, "#a9a397", "center", 600); }
+    }
+    L.ammoBtns.push({ id: a.id, x: bx, y: by, w: bw, h: bh });
+  });
+  const ny = y0 + 4 * (ch + gap);
+  rr(p.x + pad, ny, w, note, 12); ctx.fillStyle = "rgba(255,211,107,.08)"; ctx.fill(); ctx.strokeStyle = "rgba(255,211,107,.25)"; ctx.lineWidth = 1; ctx.stroke();
+  icon("up", p.x + pad + 22, ny + note / 2, 18, "#ffd36b");
+  fitText("Every 10 levels of Heavy Rounds doubles the damage.", p.x + pad + 42, ny + note / 2, 13, w - 54, "#a9a397", "left", 600);
+}
 function drawOverlay() {
   const o = overlay; if (!o) return;
+  if (o.k === "won" || o.k === "lost") { drawEndCard(o); return; }
   ctx.fillStyle = "rgba(8,9,11,.72)"; ctx.fillRect(0, L.bar, W, H - L.bar);
   const cw = Math.min(380, W - 32);
   const ch = o.k === "unlock" ? 380 : 300;
@@ -1064,30 +1441,13 @@ function drawOverlay() {
     ctx.fillStyle = g; ctx.fillRect(x, y, cw, 280);
     text("Tier " + t + (st ? " · star " + st : se ? " · " + SERIES[se].tag.trim() + " series" : " · new gun"), W / 2, y + 30, 14, st ? "#ffd36b" : SERIES[se].ring || TIERS[t].col, "center", 700);
     fitText(TIERS[t].name, W / 2, y + 62, 40, cw - 40, "#f2efe8", "center", 800, "Saira Condensed");
-    text(TIERS[t].kind, W / 2, y + 92, 14, "#a9a397", "center", 600);
+    text(TIERS[t].kind + " · " + magOf(t) + "-round mag", W / 2, y + 92, 14, "#a9a397", "center", 600);
     gunIcon(t, { x: x + 30, y: y + 100, w: cw - 60, h: 140 });
-    text(fmt(dps(t)) + " dmg/s  ·  +" + fmt(income(t)) + " coins/s on the rack", W / 2, y + 262, 14, "#f2efe8", "center", 600);
+    text(fmt(dps(t) * dmgMult()) + " dmg/s  ·  +" + fmt(income(t)) + " coins/s on the rack", W / 2, y + 262, 14, "#f2efe8", "center", 600);
     const b1 = { id: "equip", x: x + 24, y: y + ch - 100, w: cw - 48, h: 52 };
     const b2 = { id: "keep", x: x + 24, y: y + ch - 42, w: cw - 48, h: 30 };
     if (o.slot === "hand") { b1.id = "ok"; btn(b1, "Nice"); o.btns.push(b1); }
     else { btn(b1, "Equip it"); text("Keep it on the rack", W / 2, b2.y + 14, 14, "#c9c4b8", "center", 600); o.btns.push(b1, b2); }
-  } else if (o.k === "won") {
-    text(o.m % 10 === 0 ? "Boss down" : "Range cleared", W / 2, y + 44, 34, "#f2efe8", "center", 800, "Saira Condensed");
-    text("Mission " + o.m, W / 2, y + 76, 14, "#a9a397", "center", 600);
-    coinIcon(W / 2 - 60, y + 130, 14); text("+" + fmt(o.kills + o.bonus), W / 2 - 38, y + 130, 34, "#ffd36b", "left", 800, "Saira Condensed");
-    text("Kill pay " + fmt(o.kills) + "  ·  clear bonus " + fmt(o.bonus), W / 2, y + 168, 13, "#c9c4b8", "center", 600);
-    const b1 = { id: "go", x: x + 24, y: y + ch - 100, w: cw - 48, h: 52 }; btn(b1, "Next mission");
-    const b2 = { id: "rack", x: x + 24, y: y + ch - 42, w: cw - 48, h: 30 }; text("Back to the armory", W / 2, b2.y + 14, 14, "#c9c4b8", "center", 600);
-    o.btns.push(b1, b2);
-  } else if (o.k === "lost") {
-    text("Pinned down", W / 2, y + 44, 34, "#f2efe8", "center", 800, "Saira Condensed");
-    text("Mission " + o.m, W / 2, y + 76, 14, "#a9a397", "center", 600);
-    text(o.lost ? "This run's " + fmt(o.lost) + " kill pay is lost." : "No pay this run.", W / 2, y + 118, 15, "#f2efe8", "center", 600);
-    text("Your coins, guns and income are safe.", W / 2, y + 142, 14, "#a9a397", "center", 600);
-    text("Tip: drop whoever's ring is closing first.", W / 2, y + 168, 13, "#ffb27a", "center", 600);
-    const b1 = { id: "go", x: x + 24, y: y + ch - 100, w: cw - 48, h: 52 }; btn(b1, "Try again");
-    const b2 = { id: "rack", x: x + 24, y: y + ch - 42, w: cw - 48, h: 30 }; text("Upgrade first", W / 2, b2.y + 14, 14, "#c9c4b8", "center", 600);
-    o.btns.push(b1, b2);
   } else if (o.k === "away") {
     text("Welcome back", W / 2, y + 48, 32, "#f2efe8", "center", 800, "Saira Condensed");
     text("Your rack kept earning while you were away", W / 2, y + 84, 14, "#a9a397", "center", 600);
@@ -1095,6 +1455,73 @@ function drawOverlay() {
     const b1 = { id: "ok", x: x + 24, y: y + ch - 80, w: cw - 48, h: 52 }; btn(b1, "Collect");
     o.btns.push(b1);
   }
+}
+// mission end: failed keeps every coin earned; cleared adds the bonus and stars. Laid out at 560 wide and scaled to fit.
+function drawEndCard(o) {
+  if (BLUR) { ctx.drawImage(BLUR, 0, 0, W, H); ctx.fillStyle = "rgba(10,11,13,.62)"; ctx.fillRect(0, 0, W, H); }
+  else { ctx.fillStyle = "rgba(8,9,11,.85)"; ctx.fillRect(0, L.bar, W, H - L.bar); }
+  const won = o.k === "won", col = won ? "#6fcf6f" : "#e5534b";
+  const hint = !won && S.mission > 1 && o.m === S.mission ? S.mission - 1 : 0;
+  const rows = [["Kills", String(o.kills), o.killPay], ["Headshots ×2", String(o.heads), o.headPay], ["Best streak", "×" + o.bestMult, o.streakPay]];
+  if (won) rows.push([o.replay ? "Replay bonus" : "Mission bonus", "", o.bonus]);
+  const CW = 560, CH = 180 + (won ? 70 : 36) + 76 + rows.length * 40 + 12 + 18 + 70 + 34;
+  const k = Math.min(1, (W - 24) / CW, (H - L.bar - 20) / CH);
+  const ox = W / 2 - (CW * k) / 2, oy = L.bar + (H - L.bar) / 2 - (CH * k) / 2;
+  ctx.save(); ctx.translate(ox, oy); ctx.scale(k, k);
+  ctx.save(); ctx.shadowColor = "rgba(0,0,0,.5)"; ctx.shadowBlur = 50; ctx.shadowOffsetY = 24;
+  rr(0, 0, CW, CH, 22); ctx.fillStyle = "#1f2227"; ctx.fill(); ctx.restore();
+  rr(0, 0, CW, CH, 22); ctx.strokeStyle = "rgba(255,255,255,.12)"; ctx.lineWidth = 1; ctx.stroke();
+  let y = 46;
+  text((o.m % 10 === 0 ? "BOSS MISSION " : "MISSION ") + o.m, CW / 2, y, 14, col, "center", 700);
+  text(won ? "CLEARED" : "FAILED", CW / 2, y + 40, 56, col, "center", 800, "Saira Condensed");
+  text(won ? "All " + o.total + " crew down" : "You took down " + o.down + " of " + o.total, CW / 2, y + 82, 17, "#a9a397", "center", 600);
+  y += 108;
+  rr(34, y, CW - 68, 10, 5); ctx.fillStyle = "#343843"; ctx.fill();
+  rr(34, y, (CW - 68) * (won ? 1 : Math.min(1, o.down / Math.max(1, o.total))), 10, 5); ctx.fillStyle = col; ctx.fill();
+  y += 26;
+  const btns = [];
+  if (won) {
+    for (let i = 0; i < 3; i++) starIcon(CW / 2 - 44 + i * 44, y + 20, 36, i < o.stars);
+    text(o.stars >= 3 ? "Full marks" : o.stars === 2 ? "Third star: finish with more than 80% HP" : "More stars: finish with more HP left", CW / 2, y + 54, 14, "#a9a397", "center", 600);
+    y += 70;
+  } else {
+    if (hint) {
+      const s1 = "Short on coins? ", s2 = "Replay Mission " + hint, s3 = " pays +" + fmt(missionPay(hint)) + ".";
+      ctx.font = "600 15px Saira, system-ui"; const w1 = ctx.measureText(s1).width, w2 = ctx.measureText(s2).width, w3 = ctx.measureText(s3).width;
+      const x0 = CW / 2 - (w1 + w2 + w3) / 2;
+      text(s1, x0, y + 14, 15, "#a9a397", "left", 600); text(s2, x0 + w1, y + 14, 15, "#ffd36b", "left", 600); text(s3, x0 + w1 + w2, y + 14, 15, "#a9a397", "left", 600);
+      ctx.fillStyle = "#ffd36b"; ctx.fillRect(x0 + w1, y + 24, w2, 1.5);
+      btns.push({ id: "replay", m: hint, x: x0 + w1 - 6, y: y - 4, w: w2 + 12, h: 36 });
+    } else text("Your coins, guns and income are safe.", CW / 2, y + 14, 15, "#a9a397", "center", 600);
+    y += 36;
+  }
+  // coins box
+  const bh = 76 + rows.length * 40 + 12;
+  rr(34, y, CW - 68, bh, 16); ctx.fillStyle = "#15171b"; ctx.fill();
+  const totalPaid = o.coins + (won ? o.bonus : 0);
+  ctx.font = "800 50px 'Saira Condensed', system-ui"; const tw = ctx.measureText("+" + fmt(totalPaid)).width;
+  coinIcon(CW / 2 - tw / 2 - 12, y + 36, 16); text("+" + fmt(totalPaid), CW / 2 - tw / 2 + 12, y + 38, 50, "#ffd36b", "left", 800, "Saira Condensed");
+  text(won ? "Coins earned" : "Coins you keep", CW / 2, y + 70, 14, "#a9a397", "center", 600);
+  let ry = y + 84;
+  for (const [a, b, c] of rows) {
+    ctx.fillStyle = "rgba(255,255,255,.08)"; ctx.fillRect(52, ry, CW - 104, 1);
+    text(a, 52, ry + 20, 17, "#a9a397", "left", 600);
+    text(b, CW - 172, ry + 20, 17, "#f2efe8", "right", 600);
+    text("+" + fmt(c), CW - 52, ry + 20, 17, "#ffd36b", "right", 700);
+    ry += 40;
+  }
+  y += bh + 18;
+  // buttons
+  const b1 = { id: "go", x: 34, y, w: won ? 270 : 238, h: 70 }, b2 = { id: "rack", x: 34 + b1.w + 12, y, w: CW - 68 - b1.w - 12, h: 70 };
+  rr(b1.x, b1.y, b1.w, b1.h, 14); ctx.fillStyle = "#e07a2c"; ctx.fill();
+  fitText(won ? "NEXT · MISSION " + S.mission : "TRY AGAIN", b1.x + b1.w / 2, b1.y + 36, 26, b1.w - 20, "#1a1205", "center", 800, "Saira Condensed");
+  rr(b2.x, b2.y, b2.w, b2.h, 14); ctx.strokeStyle = "rgba(255,255,255,.22)"; ctx.lineWidth = 1.5; ctx.stroke();
+  const td = todo();
+  text("ARMORY", b2.x + b2.w / 2, b2.y + (td && !won ? 28 : 36), 22, "#f2efe8", "center", 800, "Saira Condensed");
+  if (td && !won) text(td + (td === 1 ? " thing" : " things") + " waiting", b2.x + b2.w / 2, b2.y + 52, 13, "#ffd36b", "center", 600);
+  btns.push(b1, b2);
+  ctx.restore();
+  o.btns = btns.map((b) => ({ ...b, x: ox + b.x * k, y: oy + b.y * k, w: b.w * k, h: b.h * k }));
 }
 function drawToast() {
   if (!toast) return;
@@ -1106,15 +1533,196 @@ function drawToast() {
   ctx.globalAlpha = 1;
 }
 
+// ---------------------------------------------------------------- start menu (also the pause menu: Menu during a mission)
+// drawn in a fixed design space (L.mk) over a dimmed, blurred copy of the range
+let BLUR = null, mScroll = null, mDrag = null, M = {};
+function buildBlur() {
+  if (!ready(IMG.range) || !W) return;
+  const c = BLUR || document.createElement("canvas"), s = 8;
+  c.width = Math.max(1, Math.round(W / s)); c.height = Math.max(1, Math.round(H / s));
+  const g = c.getContext("2d"), R = META.range;
+  g.fillStyle = "#15171b"; g.fillRect(0, 0, c.width, c.height); g.imageSmoothingQuality = "high";
+  g.drawImage(IMG.range, L.img.ox / s, L.img.oy / s, (R.w * L.img.s) / s, (R.h * L.img.s) / s);
+  BLUR = c;
+}
+const menuOn = () => mode === "idle" || paused;
+function toMenu(p) { const k = L.mk; return { x: (p.x - k.ox) / k.k, y: (p.y - k.oy) / k.k }; }
+function mRect(id, x, y, w, h) { M[id] = { x, y, w, h }; return M[id]; }
+function mBtn(r, label, sub, kind) {
+  const primary = kind === "primary";
+  ctx.save();
+  if (primary) { ctx.shadowColor = "rgba(224,122,44,.35)"; ctx.shadowBlur = 30; ctx.shadowOffsetY = 10; }
+  rr(r.x, r.y, r.w, r.h, primary ? 16 : 14);
+  ctx.fillStyle = primary ? "#e07a2c" : "rgba(21,23,27,.82)"; ctx.fill();
+  ctx.restore();
+  if (!primary) { rr(r.x, r.y, r.w, r.h, 14); ctx.strokeStyle = kind === "gold" ? "rgba(255,211,107,.45)" : "rgba(255,255,255,.18)"; ctx.lineWidth = 1.5; ctx.stroke(); }
+  return primary;
+}
+function drawMenuBg() {
+  if (BLUR) { ctx.imageSmoothingEnabled = true; ctx.drawImage(BLUR, 0, 0, W, H); }
+  else { ctx.fillStyle = "#15171b"; ctx.fillRect(0, 0, W, H); }
+  const g = L.wide ? ctx.createLinearGradient(0, 0, W, 0) : ctx.createLinearGradient(0, 0, 0, H);
+  if (L.wide) { g.addColorStop(0, "rgba(15,16,19,.93)"); g.addColorStop(0.46, "rgba(15,16,19,.62)"); g.addColorStop(1, "rgba(15,16,19,.3)"); }
+  else { g.addColorStop(0, "rgba(15,16,19,.9)"); g.addColorStop(0.4, "rgba(15,16,19,.55)"); g.addColorStop(0.78, "rgba(15,16,19,.93)"); g.addColorStop(1, "rgba(15,16,19,.96)"); }
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+}
+function heroGun(cx, cy, w, ang) {
+  const t = S.hand, im = img("g" + artOf(t)); if (!ready(im)) return;
+  const h = (im.height / im.width) * w, now = performance.now() / 1000;
+  const turn = 0.94 + 0.06 * Math.cos(now * 0.6), bob = Math.sin(now * 1.1) * 4;
+  const glow = ctx.createRadialGradient(cx, cy + h * 0.55, 4, cx, cy + h * 0.55, w * 0.42);
+  glow.addColorStop(0, "rgba(224,122,44,.3)"); glow.addColorStop(1, "rgba(224,122,44,0)");
+  ctx.save(); ctx.translate(cx, cy + h * 0.55); ctx.scale(1, 0.16); ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(0, 0, w * 0.42, 0, 7); ctx.fill(); ctx.restore();
+  ctx.save(); ctx.translate(cx, cy + bob); ctx.rotate(ang + Math.sin(now * 0.6) * 0.012); ctx.scale(turn, 1);
+  ctx.shadowColor = "rgba(0,0,0,.55)"; ctx.shadowBlur = 30; ctx.shadowOffsetY = 26;
+  ctx.drawImage(im, -w / 2, -h / 2, w, h);
+  ctx.restore();
+}
+function gunCaption(x, y, size, center) {
+  const t = S.hand, T = TIERS[t];
+  ctx.font = `800 ${size}px 'Saira Condensed', system-ui`; const nw = ctx.measureText(T.name.toUpperCase()).width;
+  const sub = L.wide ? (T.series ? SERIES[T.series].tag.trim() : "Field") + " · " + fmt(dps(t) * dmgMult()) + " dmg/s · " + magOf(t) + "-round mag" : fmt(dps(t) * dmgMult()) + " dmg/s";
+  ctx.font = `600 ${L.wide ? 17 : 13}px Saira, system-ui`; const sw = ctx.measureText(sub).width;
+  const br = size * 0.45, total = br * 2 + 12 + nw + 14 + sw;
+  let x0 = center ? x - total / 2 : x;
+  ctx.beginPath(); ctx.arc(x0 + br, y, br, 0, 7); ctx.fillStyle = T.col; ctx.fill();
+  const ring = SERIES[T.series].ring; if (ring) { ctx.lineWidth = 2.5; ctx.strokeStyle = ring; ctx.stroke(); }
+  text(String(t), x0 + br, y + 1, br * 0.95, "#12140e", "center", 800, "Saira Condensed");
+  text(T.name.toUpperCase(), x0 + br * 2 + 12, y + 2, size, "#f2efe8", "left", 800, "Saira Condensed");
+  text(sub, x0 + br * 2 + 12 + nw + 14, y + 2, L.wide ? 17 : 13, "#a9a397", "left", 600);
+}
+function missionCard(m, x, y, w, h, small) {
+  const next = m === S.mission, locked = m > S.mission, st = starsFor(m);
+  rr(x, y, w, h, 14);
+  ctx.fillStyle = next ? "rgba(224,122,44,.16)" : "rgba(21,23,27,.82)"; ctx.fill();
+  ctx.strokeStyle = next ? "#e07a2c" : "rgba(255,255,255,.12)"; ctx.lineWidth = next ? 2 : 1; ctx.stroke();
+  const ink = locked ? "#8d8a84" : "#f2efe8", nsz = small ? 24 : 28;
+  const boss = m % 10 === 0;
+  text(String(m), x + 14, y + 12 + nsz * 0.5, nsz, ink, "left", 800, "Saira Condensed");
+  if (boss) text("BOSS", x + w - 12, y + 12 + nsz * 0.5, small ? 11 : 12, locked ? "#8d8a84" : "#e0b65c", "right", 700);
+  const fs = small ? 11 : 13, mid = y + h * 0.56, bot = y + h - 16;
+  if (locked) { icon("lock", x + 23, mid, 18, "#8d8a84"); text("Beat " + (m - 1) + " first", x + 14, bot, fs, "#8d8a84", "left", 600); }
+  else if (next) { text("NEXT", x + 14, mid, fs, "#e07a2c", "left", 700); text(missionPlan(m).length + " crew · +" + fmt(missionPay(m)), x + 14, bot, fs, "#a9a397", "left", 600); }
+  else {
+    for (let i = 0; i < 3; i++) starIcon(x + 22 + i * 18, mid, 15, i < st);
+    icon("replay", x + 21, bot, 14, "#a9a397"); text("Replay · +" + fmt(missionPay(m)), x + 32, bot, fs, "#a9a397", "left", 600);
+  }
+}
+function drawMenu() {
+  if (!menuOn()) return;
+  drawMenuBg();
+  const mk = L.mk, wide = L.wide;
+  M = { rowN: M.rowN };
+  ctx.save(); ctx.translate(mk.ox, mk.oy); ctx.scale(mk.k, mk.k);
+  const resume = paused, nextM = S.mission;
+  if (wide) {
+    text("GAMELAKE", 96, 80, 15, "#e07a2c", "left", 600);
+    text("ARMORY", 92, 150, 112, "#f2efe8", "left", 800, "Saira Condensed");
+    text("RANGE", 92, 247, 112, "#f2efe8", "left", 800, "Saira Condensed");
+    text("Clear the range, earn coins, and turn", 96, 318, 20, "#a9a397", "left", 400);
+    text("two of a gun into a better one.", 96, 346, 20, "#a9a397", "left", 400);
+    const pb = mRect("play", 96, 390, 440, 96); mBtn(pb, "", "", "primary");
+    icon(resume ? "play" : "play", pb.x + 46, pb.y + 48, 34, "#1a1205", 2.6);
+    text(resume ? "RESUME" : "PLAY", pb.x + 84, pb.y + 38, 42, "#1a1205", "left", 800, "Saira Condensed");
+    text(resume ? "Mission " + curM + " · " + (run ? run.kills : 0) + " of " + total + " down" : (nextM % 10 === 0 ? "Boss mission " : "Mission ") + nextM + " · " + missionPlan(nextM).length + " crew", pb.x + 84, pb.y + 70, 16, "#1a1205", "left", 600);
+    const ab = mRect("arm", 96, 504, 213, 64), sb = mRect("box", 323, 504, 213, 64);
+    mBtn(ab); text("ARMORY", ab.x + ab.w / 2, ab.y + 33, 24, "#f2efe8", "center", 800, "Saira Condensed");
+    badge(ab.x + ab.w - 2, ab.y + 2, todo());
+    const rdy = boxReady(); mBtn(sb, "", "", "gold");
+    icon("crate", sb.x + 44, sb.y + 32, 24, "#ffd36b");
+    text(rdy ? "SUPPLY READY" : "SUPPLY " + clock((S.crateAt - Date.now()) / 1000), sb.x + 62, sb.y + 33, 22, rdy ? "#ffd36b" : "#c2ad85", "left", 800, "Saira Condensed");
+    heroGun(1120, 250, 820, -0.07);
+    gunCaption(1120, 470, 46, true);
+    // missions
+    text("MISSIONS", 96, 644, 22, "#f2efe8", "left", 800, "Saira Condensed");
+    let got = 0; for (let m = 1; m < S.mission; m++) got += starsFor(m);
+    text("Replay any cleared mission for coins · " + got + " of " + (S.mission - 1) * 3 + " stars", 212, 645, 15, "#a9a397", "left", 600);
+    missionRow(96, 668, 1504 - 96, 150, 124, 14, false);
+    if (resume) { const xb = mRect("x", 1600 - 40 - 56, 28, 56, 56); rr(xb.x, xb.y, xb.w, xb.h, 14); ctx.fillStyle = "rgba(21,23,27,.82)"; ctx.fill(); ctx.strokeStyle = "rgba(255,255,255,.18)"; ctx.lineWidth = 1.5; ctx.stroke(); icon("x", xb.x + 28, xb.y + 28, 26, "#f2efe8", 2.4); }
+  } else {
+    text("GAMELAKE", 195, 46, 12, "#e07a2c", "center", 600);
+    fitText("ARMORY RANGE", 195, 92, 64, 354, "#f2efe8", "center", 800, "Saira Condensed");
+    heroGun(195, 228, 360, -0.08);
+    gunCaption(195, 330, 30, true);
+    const pb = mRect("play", 18, 400, 354, 84); mBtn(pb, "", "", "primary");
+    ctx.font = "800 36px 'Saira Condensed'"; const lw = ctx.measureText(resume ? "RESUME" : "PLAY").width;
+    const sub = resume ? "Mission " + curM + " · " + (run ? run.kills : 0) + " of " + total : "Mission " + nextM + " · " + missionPlan(nextM).length + " crew";
+    ctx.font = "600 14px Saira"; const sw2 = Math.max(lw, ctx.measureText(sub).width);
+    const gx = pb.x + pb.w / 2 - (40 + sw2) / 2;
+    icon("play", gx + 14, pb.y + 42, 28, "#1a1205", 2.6);
+    text(resume ? "RESUME" : "PLAY", gx + 40, pb.y + 34, 36, "#1a1205", "left", 800, "Saira Condensed");
+    text(sub, gx + 40, pb.y + 62, 14, "#1a1205", "left", 600);
+    const ab = mRect("arm", 18, 498, 171, 56), sb = mRect("box", 201, 498, 171, 56);
+    mBtn(ab); text("ARMORY", ab.x + ab.w / 2, ab.y + 29, 21, "#f2efe8", "center", 800, "Saira Condensed"); badge(ab.x + ab.w - 2, ab.y + 2, todo());
+    const rdy = boxReady(); mBtn(sb, "", "", "gold"); icon("crate", sb.x + 36, sb.y + 28, 20, "#ffd36b");
+    text(rdy ? "SUPPLY" : clock((S.crateAt - Date.now()) / 1000), sb.x + 54, sb.y + 29, 19, rdy ? "#ffd36b" : "#c2ad85", "left", 800, "Saira Condensed");
+    text("MISSIONS", 18, 610, 19, "#f2efe8", "left", 800, "Saira Condensed");
+    missionRow(18, 630, 354, 118, 110, 10, true);
+    if (resume) { const xb = mRect("x", 390 - 18 - 44, 22, 44, 44); rr(xb.x, xb.y, xb.w, xb.h, 12); ctx.fillStyle = "rgba(21,23,27,.82)"; ctx.fill(); ctx.strokeStyle = "rgba(255,255,255,.18)"; ctx.lineWidth = 1.5; ctx.stroke(); icon("x", xb.x + 22, xb.y + 22, 22, "#f2efe8", 2.4); }
+  }
+  ctx.restore();
+}
+function badge(cx, cy, k) {
+  if (!k) return;
+  ctx.beginPath(); ctx.arc(cx, cy, 13, 0, 7); ctx.fillStyle = "#15171b"; ctx.fill();
+  ctx.beginPath(); ctx.arc(cx, cy, 11, 0, 7); ctx.fillStyle = "#e5534b"; ctx.fill();
+  text(String(k), cx, cy + 1, 13, "#fff", "center", 800, "Saira Condensed");
+}
+// cleared missions, the next one, and one locked: a row that drags (and wheels) sideways
+function missionRow(x, y, vw, cw, ch, gap, small) {
+  const n = S.mission + 1, full = n * (cw + gap) - gap, max = Math.max(0, full - vw);
+  if (mScroll === null || M.rowN !== n) mScroll = max; // open on the newest
+  M.rowN = n;
+  mScroll = Math.max(0, Math.min(max, mScroll));
+  M.row = { x, y, w: vw, h: ch, cw, gap, n, max };
+  ctx.save(); ctx.beginPath(); ctx.rect(x - 4, y - 4, vw + 8, ch + 8); ctx.clip();
+  for (let i = 0; i < n; i++) {
+    const cx = x + i * (cw + gap) - mScroll;
+    if (cx + cw < x - 4 || cx > x + vw + 4) continue;
+    missionCard(i + 1, cx, y, cw, ch, small);
+  }
+  ctx.restore();
+  // fades at the edges show there's more to drag to
+  if (mScroll > 1) { const g = ctx.createLinearGradient(x - 4, 0, x + 40, 0); g.addColorStop(0, "rgba(15,16,19,.95)"); g.addColorStop(1, "rgba(15,16,19,0)"); ctx.fillStyle = g; ctx.fillRect(x - 4, y - 4, 44, ch + 8); }
+  if (mScroll < max - 1) { const g = ctx.createLinearGradient(x + vw + 4, 0, x + vw - 40, 0); g.addColorStop(0, "rgba(15,16,19,.95)"); g.addColorStop(1, "rgba(15,16,19,0)"); ctx.fillStyle = g; ctx.fillRect(x + vw - 40, y - 4, 44, ch + 8); }
+}
+function menuDown(p) {
+  const q = toMenu(p);
+  if (inR(q, M.x)) { paused = false; SFX.click(); return true; }
+  if (inR(q, M.play)) { SFX.click(); if (paused) paused = false; else startMission(S.mission); return true; }
+  if (inR(q, M.arm)) { toggleArmory(true); return true; }
+  if (inR(q, M.box)) { openBox(); return true; }
+  if (inR(q, M.row)) { mDrag = { x0: q.x, s0: mScroll, moved: false }; return true; }
+  return false;
+}
+function menuMove(p) {
+  if (!mDrag) return;
+  const q = toMenu(p);
+  if (Math.abs(q.x - mDrag.x0) > 8) mDrag.moved = true;
+  if (mDrag.moved) mScroll = mDrag.s0 - (q.x - mDrag.x0);
+}
+function menuUp(p) {
+  if (!mDrag) return;
+  const d = mDrag; mDrag = null;
+  if (d.moved || !p) return;
+  const q = toMenu(p), R = M.row;
+  const i = Math.floor((q.x - R.x + mScroll) / (R.cw + R.gap)), within = (q.x - R.x + mScroll) % (R.cw + R.gap) <= R.cw;
+  const m = i + 1;
+  if (!within || m < 1 || m > S.mission) { if (m === S.mission + 1) toastMsg("Clear mission " + S.mission + " first"); return; }
+  SFX.click();
+  if (paused) { paused = false; mode = "idle"; enemies = []; }
+  startMission(m);
+}
+
 // ---------------------------------------------------------------- loop
 let last = performance.now();
 function frame(now) {
-  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  const rdt = Math.min(0.05, (now - last) / 1000); last = now;
+  const dt = slowT > 0 ? rdt * SLOW_K : rdt; slowT = Math.max(0, slowT - rdt); // a one-shot kill slows the range for a moment
   if (!overlay || overlay.k !== "unlock") update(dt);
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   ctx.clearRect(0, 0, W, H);
-  drawRange();
-  drawPrompt();
+  if (menuOn()) drawMenu(); else { drawRange(); drawPrompt(); }
   drawDock();
   drawPanel();
   drawTop();
@@ -1145,6 +1753,6 @@ function frame(now) {
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") { save(); if (AC) AC.suspend(); } else if (AC && (S.sound || S.music)) AC.resume(); });
   let framedTest = false;
   try { framedTest = !!parent.__GL_TEST__; } catch { /* another origin */ }
-  if (TEST || window.__GL_TEST__ || framedTest) window.__ar = { S, box: (e) => box(e), proj, rect: () => L, gun: () => gunPose(), get mode() { return mode; }, get enemies() { return enemies; }, start: startMission, winNow() { plan = []; enemies.forEach((e) => { e.st = "die"; e.t = 2; }); }, give(t) { const i = emptySlot(); if (i >= 0) S.rack[i] = t; }, coins(n) { S.coins = n; }, get overlay() { return overlay; }, close() { overlay = null; }, sheet(v) { sheet = v; }, boxNow() { S.crateAt = 0; } };
+  if (TEST || window.__GL_TEST__ || framedTest) window.__ar = { setCross(x, y) { cross = { x, y, on: true }; }, scope() { scopeT = SCOPE_S * 0.5; }, stampAt(x, y) { stamp = { t: 0.2, x, y }; }, reload: reloadPress, get st() { return { mag, relT, relDur, jamT, boost, streak, paused, curM, total, tab, run, scopeT, slowT, coins: S.coins }; }, pause(v) { paused = v; }, tab(v) { tab = v; }, buyAmmo, end: endMission, S, box: (e) => box(e), proj, rect: () => L, gun: () => gunPose(), get mode() { return mode; }, get enemies() { return enemies; }, start: startMission, winNow() { plan = []; enemies.forEach((e) => { e.st = "die"; e.t = 2; }); }, give(t) { const i = emptySlot(); if (i >= 0) S.rack[i] = t; }, coins(n) { S.coins = n; }, get overlay() { return overlay; }, close() { overlay = null; }, sheet(v) { sheet = v; }, boxNow() { S.crateAt = 0; } };
   requestAnimationFrame(frame);
 })();
