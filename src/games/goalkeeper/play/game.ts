@@ -57,8 +57,8 @@ export type GkApi = {
 };
 
 const HOME_Z = -0.35;
-const CAM = new THREE.Vector3(0, 3.6, 6.2);
-const LOOK = new THREE.Vector3(0, 0.4, -11);
+const CAM = new THREE.Vector3(0.5, 4.2, 6.6);
+const LOOK = new THREE.Vector3(0, 1.0, -11);
 
 export function mountGoalkeeper(canvas: HTMLCanvasElement, host: GkHost): GkApi {
   const tier = host.tier;
@@ -470,8 +470,8 @@ export function mountGoalkeeper(canvas: HTMLCanvasElement, host: GkHost): GkApi 
     const w = canvas.clientWidth || 1, h = canvas.clientHeight || 1;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    // the whole goal mouth and the shooter: about 74° across, never under 38° tall
-    const hf = THREE.MathUtils.degToRad(74);
+    // the whole goal mouth and the shooter: about 68° across, never under 38° tall
+    const hf = THREE.MathUtils.degToRad(68);
     camera.fov = THREE.MathUtils.clamp(THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(hf / 2) / camera.aspect)), 38, 60);
     camera.updateProjectionMatrix();
   }

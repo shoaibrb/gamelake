@@ -2154,6 +2154,12 @@ the mechanics and accuracy), keeper wears no. 1, shooter a red shirt, different 
   sets the keeper on his spot. After the strike the shooter stays where his follow-through left him (`cancelTo`). Two-handed catches
   hold the ball between the palms (`Keeper.palm`), a one-handed dive grab in that glove. `/home/claude/gk/view/kdbg.py` prints hip
   jumps over 0.13 m a frame (should print none).
+- Camera, page and start screen (30 Nov 2026, Shoaib approved the screenshots): `CAM` (0.5, 4.2, 6.6) looking at (0, 1, -11), 68° across,
+  so the shooter stands clear above the crossbar and never behind the keeper. On a computer's game page the box is as tall as the
+  covers column beside it (`useSideHeight` in src/games/shared/, reads GameView's `[data-game-side]`; any game can use it). Play is a
+  slanted sports button bottom right (`.go`, like Street Football's), Daily save / Play a friend a compact row bottom left; Menu's ✕
+  sits in the row with sound and full screen, and the HUD is hidden under the start screen. The shooter's card shows for 2 s a shot
+  (`cardOn`). Players have a cool floodlight rim (actor.ts), the grass is less saturated and wetter.
 - Timing rule (the heart of the game): a dive chosen BEFORE the strike is queued and starts when the ball is struck, timed to meet
   it at the gloves' plane (a read of the run-up; a wrong read is still wrong); after the strike he goes at once, up to ~40% quicker
   when the ball is already close, never more. Check with `/home/claude/gk/view/human.py <seed> <from> <to> <reaction s> <aim error m>`

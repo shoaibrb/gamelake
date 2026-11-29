@@ -42,7 +42,9 @@ export class Actor {
         mat.transparent = false;
         mat.side = THREE.FrontSide;
         mat.metalness = 0;
-        mat.roughness = 0.72;
+        mat.roughness = 0.64;
+        mat.envMapIntensity = 0.7;
+        if (mat.map) mat.map.anisotropy = 8;
         mat.onBeforeCompile = (sh) => {
           sh.uniforms.uHair = a.hair;
           sh.vertexShader = sh.vertexShader
@@ -58,6 +60,13 @@ export class Actor {
     float k = smoothstep(0.35, 0.8, vHair) * (1. - smoothstep(0.05, 0.16, lum));
     diffuseColor.rgb = mix(diffuseColor.rgb, uHair * (0.45 + 9. * lum), k); }`,
             );
+          // a cool rim from the floodlights behind, so the players stand off the dark stands; the rain's damp sheen on the kit
+          sh.fragmentShader = sh.fragmentShader.replace(
+            "#include <aomap_fragment>",
+            `{ float fr = pow(1. - abs(dot(normal, normalize(vViewPosition))), 3.);
+    totalEmissiveRadiance += vec3(0.42, 0.5, 0.6) * fr * (0.18 + 0.5 * dot(diffuseColor.rgb, vec3(0.3, 0.59, 0.11))); }
+  #include <aomap_fragment>`,
+          );
         };
         mat.needsUpdate = true;
       }

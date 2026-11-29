@@ -67,7 +67,7 @@ export function buildStadium(scene: THREE.Scene, o: StadiumOpts): Stadium {
   grassN.wrapS = grassN.wrapT = THREE.RepeatWrapping;
   grassN.anisotropy = o.tier === 2 ? 8 : 4;
   keep(grassN);
-  const pitchMat = keep(new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.62, metalness: 0, envMapIntensity: 0.45, normalMap: grassN, normalScale: new THREE.Vector2(0.55, 0.55) }));
+  const pitchMat = keep(new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.52, metalness: 0, envMapIntensity: 0.6, normalMap: grassN, normalScale: new THREE.Vector2(0.85, 0.85) }));
   pitchMat.onBeforeCompile = (sh) => {
     sh.uniforms.uGrass = { value: grassC };
     sh.vertexShader = sh.vertexShader
@@ -104,6 +104,8 @@ void main() {`,
   vec3 blades = mix(t1, t2, 0.35);
   float bl = dot(blades, vec3(0.3, 0.59, 0.11));
   g *= mix(vec3(1.0), blades / max(0.08, bl) * 0.55 + 0.45, 0.6) * (0.55 + 1.3 * bl);
+  // a real lawn under lights is less saturated than paint, and a little yellower where it's thin
+  g = mix(vec3(dot(g, vec3(0.3, 0.59, 0.11))), g, 0.8) * vec3(1.03, 1.0, 0.94);
   // the goalmouth is worn
   float worn = exp(-pow(q.x / 4.2, 2.) - pow((q.y + 2.2) / 3.0, 2.));
   g = mix(g, vec3(0.085, 0.10, 0.055), worn * (0.55 + 0.3 * n2));
@@ -120,7 +122,7 @@ void main() {`,
   L = max(L, glLine(length(q - vec2(0., -${PITCH_L / 2})) - 9.15, w));
   L = max(L, abs(q.x) < ${PITCH_W / 2}. ? glLine(q.y + ${PITCH_L}., w) : 0.);
   L *= 0.82 + 0.18 * n3;
-  diffuseColor.rgb = mix(g, vec3(0.78, 0.80, 0.78), L);
+  diffuseColor.rgb = mix(g, vec3(0.7, 0.72, 0.7), L);
   // puddles: darker, glassy
   // a wet sheen, not patches: a few small puddles, and only near the goal where the boots churn it
   float pud = smoothstep(0.86, 0.92, glN(q * 0.8 + 3.1) * 0.7 + n2 * 0.3) * (1. - L) * worn;
@@ -142,7 +144,7 @@ void main() {`,
   scene.add(pitch);
 
   // ---------------------------------------------------------------- the goal and its net
-  const white = keep(new THREE.MeshStandardMaterial({ color: 0xf4f6f8, roughness: 0.3, metalness: 0.05 }));
+  const white = keep(new THREE.MeshStandardMaterial({ color: 0xf4f6f8, roughness: 0.24, metalness: 0.08, envMapIntensity: 1.1 }));
   const dark = keep(new THREE.MeshStandardMaterial({ color: 0x8c949a, roughness: 0.5, metalness: 0.5 }));
   const frameParts: THREE.BufferGeometry[] = [];
   for (const sx of [-1, 1]) {
@@ -162,7 +164,7 @@ void main() {`,
   const rods: THREE.BufferGeometry[] = [];
   const rod = (a: THREE.Vector3, b: THREE.Vector3) => {
     const d = b.clone().sub(a);
-    const g = new THREE.CylinderGeometry(0.014, 0.014, d.length(), 6);
+    const g = new THREE.CylinderGeometry(0.022, 0.022, d.length(), 8);
     g.translate(0, d.length() / 2, 0);
     g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.clone().normalize()));
     g.translate(a.x, a.y, a.z);

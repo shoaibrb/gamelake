@@ -230,7 +230,7 @@ export function GameView({ locale, game, variant }: { locale: Locale; game: Game
               <div className={gp.leftCovers}>{left.map(tile)}</div>
             </GameAd>
           </aside>
-          <aside className={gp.side} aria-label={p.playNext}>
+          <aside className={gp.side} aria-label={p.playNext} data-game-side="">
             {/* talk games dock their table chat here, above the covers, on wide screens (TableChat) */}
             <div id="gl-chat-dock" className={s.chatDock} />
             <div className={gp.sideHead}>

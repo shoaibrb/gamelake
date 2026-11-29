@@ -400,11 +400,8 @@
 .start[data-peek] {
   background: linear-gradient(90deg, rgba(10, 18, 22, 0.96) 0%, rgba(10, 18, 22, 0.8) 45%, rgba(10, 18, 22, 0.45) 100%);
 }
-.close {
-  position: absolute;
-  top: 0.65em;
-  right: 0.8em;
-  z-index: 2;
+.closeX {
+  color: #f2f5f2;
 }
 .logo {
   position: absolute;
@@ -454,8 +451,8 @@
 .acts {
   position: absolute;
   left: 2.55em;
-  bottom: 1.4em;
-  width: min(21em, 44%);
+  bottom: 2.2em;
+  right: 22em;
   display: flex;
   flex-direction: column;
   gap: 0.5em;
@@ -463,11 +460,11 @@
 .play {
   position: relative;
   overflow: hidden;
-  display: grid;
-  grid-template-columns: auto auto;
+  display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
-  column-gap: 0.7em;
+  gap: 0.25em;
   min-height: 3.6em;
   padding: 0.35em 1em;
   border: 0;
@@ -483,10 +480,9 @@
   width: 0.7em;
   height: 0.7em;
   fill: #160a02;
-  grid-row: 1;
+  flex: none;
 }
 .play small {
-  grid-column: 1 / -1;
   font: 700 0.42em/1.2 system-ui, sans-serif;
   letter-spacing: 0.02em;
   color: #3a1d06;
@@ -513,8 +509,8 @@
   color: #fff;
 }
 .two {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: 0.5em;
 }
 .alt {
@@ -523,8 +519,8 @@
   justify-content: center;
   gap: 0.45em;
   min-height: 2.8em;
-  padding: 0.3em 0.5em;
-  border-radius: 0.9em;
+  padding: 0.35em 1em;
+  border-radius: 0.7em;
   background: rgba(18, 30, 36, 0.88);
   border: 1px solid rgba(255, 255, 255, 0.16);
   color: #f2f5f2;
@@ -792,4 +788,79 @@
   :global([data-bleed]) .box {
     border-radius: 0;
   }
+}
+
+/* Play on the start screen: one big slanted sports button over the pitch, bottom right (like Street Football's) */
+.go {
+  position: absolute;
+  right: 2.4em;
+  bottom: 2.2em;
+  z-index: 1;
+  min-width: 13em;
+  max-width: 19em;
+  padding: 0.75em 2.2em 0.7em 1.6em;
+  border: 0;
+  border-radius: 0.8em;
+  background: linear-gradient(180deg, #ff9a42, #ff7f1c);
+  color: #160a02;
+  box-shadow: 0 0.36em 0 #a44a0b, 0 0.8em 2em rgba(0, 0, 0, 0.5);
+  transform: skewX(-8deg);
+  overflow: hidden;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+.go > * {
+  position: relative;
+  display: block;
+  transform: skewX(8deg);
+}
+.go b {
+  font: italic 800 3.1em/0.95 "Barlow Condensed", system-ui, sans-serif;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.go small {
+  margin-top: 0.15em;
+  font: 700 1em/1.2 "Barlow Condensed", system-ui, sans-serif;
+  letter-spacing: 0.03em;
+  color: #3a1d06;
+}
+.go::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0.9em;
+  width: 0.5em;
+  height: 100%;
+  background: rgba(22, 10, 2, 0.14);
+  box-shadow: -0.9em 0 0 rgba(22, 10, 2, 0.08);
+}
+.go:hover {
+  transform: skewX(-8deg) translateY(-0.08em);
+}
+.go:active {
+  transform: skewX(-8deg) translateY(0.24em);
+  box-shadow: 0 0.12em 0 #a44a0b, 0 0.4em 1.2em rgba(0, 0, 0, 0.45);
+}
+.go[data-loading]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: calc(var(--p, 0) * 100%);
+  background: rgba(255, 255, 255, 0.28);
+  transition: width 0.3s;
+}
+.go:disabled {
+  background: #6c757d;
+  color: #fff;
+  box-shadow: 0 0.36em 0 #474e54;
+  cursor: default;
+}
+.go:disabled small {
+  color: #fff;
+}
+.go:focus-visible {
+  outline: 3px solid #7fd6ff;
+  outline-offset: 3px;
 }

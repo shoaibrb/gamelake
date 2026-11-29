@@ -23,6 +23,7 @@ import { HopFace } from "../shared/HopFace";
 import { useLoadProgress } from "../shared/loadProgress";
 import { saveTier, tierFor, type Tier } from "../shared/gpuTier";
 import { finishVs } from "../shared/vs";
+import { useSideHeight } from "../shared/useSideHeight";
 import { MenuClose, useBlockGameKeys } from "../shared/MenuClose";
 import { TurnSideways, lockLandscape } from "../shared/TurnSideways";
 import { addFontCss } from "../shared/fontLink";
@@ -65,6 +66,14 @@ export function Goalkeeper({ locale }: { locale: Locale }) {
   const [run, setRun] = useState<Run | null>(null);
   const [riv, setRiv] = useState<Run | null>(null);
   const [shooter, setShooter] = useState<Shot | null>(null);
+  // the shooter's card shows as he steps up, then gets out of the way after 2 s
+  const [cardOn, setCardOn] = useState(false);
+  useEffect(() => {
+    if (!shooter) return;
+    setCardOn(true);
+    const id = window.setTimeout(() => setCardOn(false), 2000);
+    return () => window.clearTimeout(id);
+  }, [shooter]);
   const [pop, setPop] = useState<Pop | null>(null);
   const [teach, setTeach] = useState(false);
   const [online, setOnline] = useState(false);
@@ -83,6 +92,7 @@ export function Goalkeeper({ locale }: { locale: Locale }) {
   const { touch } = useSideways();
   const upright = useUprightPhone();
   const fullH = useFullHeight(boxRef, full);
+  const sideH = useSideHeight(boxRef, full);
   const progress = useLoadProgress({ game: "goalkeeper", files: ART, on: !ready });
   const day = useMemo(() => todayKey(), []);
   const [dailyDone, setDailyDone] = useState(false);
@@ -568,9 +578,9 @@ export function Goalkeeper({ locale }: { locale: Locale }) {
             Array.from({ length: GOALS_OUT }, (_, i) => <span key={i} data-on={i < goalsLeft || undefined} />)}
         </div>
         {multOf(run!.streak) > 1 && <span className={s.streak}>{fill(t.streak, { n: multOf(run!.streak) })}</span>}
-        {shooter && !pop && <div className={s.desk}>{shooterCard(shooter)}</div>}
+        {shooter && cardOn && !pop && <div className={s.desk}>{shooterCard(shooter)}</div>}
       </div>
-      {shooter && !pop && <div className={s.br}>{shooterCard(shooter)}</div>}
+      {shooter && cardOn && !pop && <div className={s.br}>{shooterCard(shooter)}</div>}
       {first && !pop && (
         <p className={s.how}>
           <span className={s.touchOnly}>{t.swipe}</span>
@@ -634,22 +644,19 @@ export function Goalkeeper({ locale }: { locale: Locale }) {
         className={s.box}
         data-gl-whole={full || undefined}
         data-start={showStart || finding || undefined}
-        style={full && fullH ? { height: fullH } : undefined}
+        style={full && fullH ? { height: fullH } : sideH ? { height: sideH, aspectRatio: "auto", maxHeight: "none" } : undefined}
         onContextMenu={(e) => e.preventDefault()}
       >
         <canvas ref={canvasRef} className={s.canvas} aria-label={t.title} />
-        {hud}
+        {!showStart && hud}
         {showStart && (
           <div className={s.start} ref={cardRef} data-peek={peek || undefined}>
-            {peek ? (
-              <MenuClose locale={locale} onClose={closePeek} className={s.close} />
-            ) : (
-              <div className={s.tr}>
-                <AudioMenu locale={locale} className={s.rb} noMusic />
-                {fullBtn}
-                <span data-player-tools="" className={s.slot} />
-              </div>
-            )}
+            <div className={s.tr}>
+              <AudioMenu locale={locale} className={s.rb} noMusic />
+              {fullBtn}
+              <span data-player-tools="" className={s.slot} />
+              {peek && <MenuClose locale={locale} onClose={closePeek} className={`${s.rb} ${s.closeX}`} />}
+            </div>
             <div className={s.logo}>
               <p className={s.kicker}>{t.kicker}</p>
               <h1 className={s.big}>{t.title}</h1>
@@ -663,22 +670,19 @@ export function Goalkeeper({ locale }: { locale: Locale }) {
                 </span>
               )}
             </div>
+            <button
+              type="button"
+              className={s.go}
+              data-gl-play=""
+              data-loading={!ready || undefined}
+              style={{ ["--p" as string]: ready ? 1 : pct / 100 } as CSSProperties}
+              onClick={() => play(false)}
+              disabled={failed}
+            >
+              <b>{t.play}</b>
+              <small>{failed ? t.loadFail : ready ? t.playSub : t.loading}</small>
+            </button>
             <div className={s.acts}>
-              <button
-                type="button"
-                className={s.play}
-                data-gl-play=""
-                data-loading={!ready || undefined}
-                style={{ ["--p" as string]: ready ? 1 : pct / 100 } as CSSProperties}
-                onClick={() => play(false)}
-                disabled={failed}
-              >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M7 4.5v15l12.5-7.5z" />
-                </svg>
-                {t.play}
-                <small>{failed ? t.loadFail : ready ? t.playSub : t.loading}</small>
-              </button>
               <div className={s.two}>
                 <button type="button" className={s.alt} onClick={playDaily} disabled={dailyDone || failed}>
                   <svg viewBox="0 0 24 24" aria-hidden="true">
