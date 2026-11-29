@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { setPlayLink } from "../shared/playLink";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n";
@@ -21,8 +22,10 @@ import { coupleStrings } from "./strings";
 import { GuessResults } from "../thisorthat/GuessResults";
 import type { DeckMeta, Item } from "./types";
 import s from "./couples.module.css";
-import { DailyQuestion } from "./DailyQuestion";
 import { useVelvet, VelvetRoot, VelvetTitle, VGroup, VChoice, velvetEnd, velvetCss } from "../shared/velvet/Velvet";
+
+// the question of the day draws nothing on the server; its push code loads after the page
+const DailyQuestion = dynamic(() => import("./DailyQuestion").then((m) => m.DailyQuestion), { ssr: false });
 
 type Mode = "same" | "online";
 type Phase = "pick" | "guess" | "pass" | "reveal";

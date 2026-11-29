@@ -20,7 +20,7 @@ type Status = { kind: "idle" } | { kind: "sending" } | { kind: "done" } | { kind
  * "Submit your game" on the developers page. Posts to /api/submissions, which validates
  * every field again, rate-limits per IP and stores the entry for the owner to review.
  */
-export function SubmitGameForm({ locale }: { locale: Locale }) {
+export function SubmitGameForm({ locale, locked = false, takes }: { locale: Locale; locked?: boolean; takes?: string }) {
   const t = developersStrings[locale].form;
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const formRef = useRef<HTMLFormElement>(null);
@@ -97,12 +97,12 @@ export function SubmitGameForm({ locale }: { locale: Locale }) {
 
   if (status.kind === "done")
     return (
-      <div className={`${d.cardBox} ${d.done}`} role="status">
+      <div className={d.done} role="status">
         <h3>{t.successTitle}</h3>
         <p>{t.successBody}</p>
         <button
           type="button"
-          className={d.codeBtn}
+          className={d.secondary}
           onClick={() => {
             shownAt.current = performance.now();
             setStatus({ kind: "idle" });
@@ -114,7 +114,8 @@ export function SubmitGameForm({ locale }: { locale: Locale }) {
     );
 
   return (
-    <form ref={formRef} className={`${d.cardBox} ${d.form}`} onSubmit={submit} noValidate={false}>
+    <form ref={formRef} onSubmit={submit} noValidate={false}>
+      <fieldset className={d.form} disabled={locked} data-locked={locked || undefined}>
       <label className={d.field}>
         {t.name}
         <input name="name" required maxLength={MAX.name} autoComplete="name" />
@@ -183,7 +184,7 @@ export function SubmitGameForm({ locale }: { locale: Locale }) {
         </label>
       </div>
       <div className={`${d.submitRow} ${d.wide}`}>
-        <button type="submit" className={d.copy} disabled={status.kind === "sending"}>
+        <button type="submit" className={d.primaryTeal} disabled={status.kind === "sending"}>
           {status.kind === "sending" ? t.sending : t.submit}
         </button>
         {status.kind === "error" && (
@@ -191,7 +192,9 @@ export function SubmitGameForm({ locale }: { locale: Locale }) {
             {status.message}
           </p>
         )}
+        {takes && status.kind !== "error" && <span className={d.takes}>{takes}</span>}
       </div>
+      </fieldset>
     </form>
   );
 }

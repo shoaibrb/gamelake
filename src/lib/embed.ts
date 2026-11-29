@@ -145,7 +145,7 @@ const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").repl
  * The code people paste into their site. The text link under the frame is a plain,
  * followed "GameLake" link (brand anchor only, never keywords).
  */
-export function embedSnippet(game: Game, o: EmbedOptions, size: EmbedSize): string {
+export function embedSnippet(game: Pick<Game, "id" | "name">, o: EmbedOptions, size: EmbedSize): string {
   const src = embedSrc(game.id, o);
   const title = `${game.name[o.lang]} – GameLake`;
   const r = `border-radius:${o.radius}px`;

@@ -4199,6 +4199,18 @@ gl-full cleanup) and every new full screen starts with the bar showing: nothing 
   (sampled with elementsFromPoint), canvases not blurrier, back, exit clears it, re-entry shows the bar). Its "not back in place"
   check flakes on heavy 3D pages under load: rerun those alone, or compare screenshots.
 
+## For Developers page (29 Nov 2026)
+Rebuilt to Shoaib's approved canvas "For Developers page redesign" (https://claude.ai/artifact/5nDfDsgiyTGAacvVALfYTS): ChatGPT sent the
+page more visits than any game (68 in 30 days), mostly game makers looking for a place to publish, and most left without playing.
+`DevelopersView.tsx` = hero with an embed picture (a blog window showing Solitaire, real covers, the snippet, a "Made by you" tag), two choice
+cards (Embed / Publish, the publish card says up front that public source code is needed and most games aren't a fit), "See what you'd be
+embedding" (8 covers to play), the embed studio (`EmbedStudio.tsx`: search + category chips + list on the left, theme/size/language/accent/
+transparent, a cover preview with "Try it live" (the real embed only loads on that tap) and the code with Copy; the Embed dialog on game
+pages is gone), the publish section (5 steps, `PublishCheck.tsx`: six things to tick, the form's fieldset stays disabled until all six
+are), what you get / good to know / licence, and 4 questions (FAQPage data). Words in `src/lib/developerPageStrings.ts` (12 locales, `{n}`
+games and `{l}` languages filled from the data); the form, licence and embed rules stay in developerStrings.ts. Test
+`/home/claude/tests/dev/play.py` (out/ on 8791: pick a game, Light, the code, Try it live, the form unlocks).
+
 ## Game submissions need source code (25 Nov 2026)
 Shoaib: people sent garbage games with no code to fish for backlinks. The "Link to the source code" field on the For Developers page is
 required and must be a public repository on GitHub, GitLab, Codeberg or Bitbucket (`repoOf` in `src/lib/repoUrl.ts`, used by the form AND
