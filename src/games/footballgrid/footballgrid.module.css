@@ -1128,7 +1128,7 @@
   font-weight: 700;
 }
 
-/* the online card in the game's colours */
+/* the online card in the game's colours: every part on the cream paper with dark ink (the site's navy tiles hid their words) */
 .olLook {
   --card-bg: #fbf9f2;
   --ink: #10200f;
@@ -1136,15 +1136,66 @@
   --splash: #13233a;
   --splash-text: #ffffff;
   --surface-raised: #efe9da;
+  background: rgba(10, 20, 12, 0.5);
 }
 .olLook [data-ol="card"] {
   background: #fbf9f2;
   color: #10200f;
+  border: 1px solid #d9d2bf;
+  border-radius: 22px;
 }
-.olLook [data-ol="go"] {
+.olLook [data-ol="title"] { color: #10200f; }
+.olLook p,
+.olLook [data-ol="cancel"],
+.olLook [data-ol="waiting"],
+.olLook [data-ol="optname"] { color: #3d4a3a; }
+.olLook [data-ol="close"],
+.olLook [data-ol="ghost"] {
+  background: #efe9da;
+  border: 1px solid #d9d2bf;
+  color: #13233a;
+}
+.olLook [data-ol="choice"] {
+  background: #efe9da;
+  border: 1px solid #d9d2bf;
+  border-radius: 14px;
+  color: #10200f;
+  box-shadow: none;
+}
+.olLook [data-ol="choice"]:hover { border-color: #1d6b37; }
+.olLook [data-ol="choice"] small { color: #3d4a3a; }
+.olLook [data-ol="ico"] { background: #dfe8d6; color: #1d6b37; }
+.olLook [data-ol="pill"] {
+  background: #efe9da;
+  border: 1px solid #d9d2bf;
+  color: #10200f;
+  box-shadow: none;
+}
+.olLook [data-ol="choice"][data-hot],
+.olLook [data-ol="go"],
+.olLook [data-ol="pill"][aria-checked="true"] {
   background: #ffd84a;
+  border-color: transparent;
   color: #10200f;
 }
+.olLook [data-ol="choice"][data-hot] small { color: #3d3a1a; }
+.olLook [data-ol="choice"][data-hot] [data-ol="ico"] { background: rgba(16, 32, 15, 0.12); color: #10200f; }
+.olLook [data-ol="code"] {
+  background: #efe9da;
+  border: 1px dashed #1d6b37;
+  color: #10200f;
+}
+.olLook [data-ol="code"] small { color: #3d4a3a; }
+.olLook [data-ol="input"] {
+  background: #ffffff;
+  border: 2px solid #d9d2bf;
+  color: #10200f;
+}
+.olLook.olLook [data-ol="input"]::placeholder { color: #5b6658; opacity: 1; }
+.olLook [data-ol="input"]:focus { border-color: #1d6b37; }
+.olLook [data-ol="hops"] { color: #10200f; border-color: rgba(16, 32, 15, 0.3); }
+.olLook [data-ol="hops"] small { color: #3d4a3a; }
+
 /* the shell's parts on the cream end card */
 .end [data-skin-badges] > span:first-child {
   color: #1d6b37;
