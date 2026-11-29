@@ -20,6 +20,7 @@ import { finishVs, readTally, type AnyVsMode, type Tally } from "../shared/vs";
 import { useEmbed } from "../shared/EmbedContext";
 import { EmoteBubble, OnlineBar, OnlineOverlay } from "../shared/Online";
 import { SeatPlates } from "../shared/SeatPlates";
+import { PlateStack } from "../shared/PlateStack";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
@@ -585,7 +586,7 @@ export function Reversi({ locale }: { locale: Locale }) {
       }
     >
       <DiscDefs />
-      {online && <SeatPlates className={s.plates} table={table} locale={locale} colors={[BLACK, WHITE]} who="them" piece={plateDisc} stat={plateCount} />}
+      <PlateStack on={online} top={<SeatPlates className={s.plates} table={table} locale={locale} colors={[BLACK, WHITE]} who="them" piece={plateDisc} stat={plateCount} />} bottom={<SeatPlates className={s.plates} table={table} locale={locale} colors={[BLACK, WHITE]} who="me" piece={plateDisc} stat={plateCount} />}>
       <div className={`${s.wrap} ${online ? s.withPlates : ""}`}>
         <div
           ref={boardRef}
@@ -631,7 +632,7 @@ export function Reversi({ locale }: { locale: Locale }) {
           })}
         </div>
       </div>
-      {online && <SeatPlates className={s.plates} table={table} locale={locale} colors={[BLACK, WHITE]} who="me" piece={plateDisc} stat={plateCount} />}
+      </PlateStack>
       {online && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
       <Particles ref={particles} />
     </GameShell>

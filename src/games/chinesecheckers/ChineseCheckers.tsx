@@ -1,5 +1,7 @@
 "use client";
 
+import { SeatPlates } from "../shared/SeatPlates";
+import { PlateStack } from "../shared/PlateStack";
 import {
   useCallback,
   useEffect,
@@ -844,6 +846,13 @@ export function ChineseCheckers({ locale }: { locale: Locale }) {
 
   const owners = [-1, -1, -1, -1, -1, -1];
   players.forEach((p) => (owners[p.camp] = p.char));
+  // online: each seat's marble and how many of its marbles are home, on its plate
+  const plateMarble = (seat: number) => (
+    <span className={s.plateMarble}>
+      <MarbleArt char={seat} />
+    </span>
+  );
+  const plateHome = (seat: number) => (og ? `${t.home} ${homeOf(shown.board, seat, og.camps[seat] ?? 0)}/${MARBLES}` : null);
   const charOf = (pi: number) => players[pi]?.char ?? pi;
   const nameFor = (pi: number) => (online ? oName(pi) : nameOf(game, pi));
 
@@ -902,7 +911,7 @@ export function ChineseCheckers({ locale }: { locale: Locale }) {
         if (m === "online") table.setProblem(null);
         toSetup(m as AnyVsMode);
       }}
-      stats={
+      stats={online ? null : (
         <>
           <span className={sh.turn}>
             <span
@@ -919,7 +928,7 @@ export function ChineseCheckers({ locale }: { locale: Locale }) {
             </Stat>
           )}
         </>
-      }
+      )}
       mood={mood}
       quip={quip}
       profile={profile}
@@ -931,7 +940,7 @@ export function ChineseCheckers({ locale }: { locale: Locale }) {
       teach={!online ? { onClick: useTeach, disabled: !myTurn } : null}
       below={
         online ? (
-          <OnlineBar table={table} locale={locale} colors={COLORS} />
+          <OnlineBar table={table} locale={locale} colors={COLORS} plates />
         ) : (
           <div className={sh.controls}>
             <button data-newgame type="button" className={sh.btn} onClick={() => toSetup(mode)}>
@@ -951,7 +960,12 @@ export function ChineseCheckers({ locale }: { locale: Locale }) {
         ) : null
       }
     >
-      <div className={s.wrap}>
+      <div className={`${s.wrap} ${og ? s.withPlates : ""}`}>
+        <PlateStack
+          on={!!og}
+          top={<SeatPlates className={s.plates} table={table} locale={locale} colors={COLORS} who="them" piece={plateMarble} stat={plateHome} />}
+          bottom={<SeatPlates className={s.plates} table={table} locale={locale} colors={COLORS} who="me" piece={plateMarble} stat={plateHome} />}
+        >
         <div
           ref={boardRef}
           className={s.board}
@@ -1066,6 +1080,7 @@ export function ChineseCheckers({ locale }: { locale: Locale }) {
               />
             ))}
         </div>
+        </PlateStack>
       </div>
       {online && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
       <Particles ref={particles} />

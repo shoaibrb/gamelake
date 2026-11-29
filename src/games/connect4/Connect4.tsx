@@ -13,6 +13,7 @@ import { finishVs, readTally, type AnyVsMode, type Tally } from "../shared/vs";
 import { useEmbed } from "../shared/EmbedContext";
 import { EmoteBubble, OnlineBar, OnlineOverlay } from "../shared/Online";
 import { SeatPlates } from "../shared/SeatPlates";
+import { PlateStack } from "../shared/PlateStack";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
@@ -344,7 +345,7 @@ export function Connect4({ locale }: { locale: Locale }) {
       }
     >
       <div className={`${s.stage} ${online ? s.withPlates : ""}`}>
-        {online && <SeatPlates table={table} locale={locale} colors={C4_SEATS} who="them" />}
+        <PlateStack on={online} pin board={`.${s.frame}`} top={<SeatPlates table={table} locale={locale} colors={C4_SEATS} who="them" />} bottom={<SeatPlates table={table} locale={locale} colors={C4_SEATS} who="me" />}>
         <div className={s.wrap}>
           <div className={s.preview} aria-hidden="true">
             {Array.from({ length: COLS }, (_, col) => (
@@ -387,7 +388,7 @@ export function Connect4({ locale }: { locale: Locale }) {
             <span className={s.face} aria-hidden="true" />
           </div>
         </div>
-        {online && <SeatPlates table={table} locale={locale} colors={C4_SEATS} who="me" />}
+        </PlateStack>
       </div>
       {online && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
       <Particles ref={particles} />

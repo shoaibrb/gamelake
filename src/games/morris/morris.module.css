@@ -376,3 +376,16 @@
 :global(html.gl-full) [data-room-table] .board {
   width: 100%;
 }
+/* online: the plates on the board's edges (PlateStack) */
+.plates {
+  --plate-r: 18px;
+}
+.board.withPlates {
+  width: min(100%, max(300px, calc(100dvh - 440px)), 520px);
+}
+:global(html.gl-full) [data-room-table] .wrap:has(.withPlates) {
+  width: min(calc(var(--room-w, 600px) - 24px), calc(var(--room-h, 700px) - 130px));
+}
+:global(html.gl-full) [data-room-table] .board.withPlates {
+  width: min(100%, calc(var(--room-h, 700px) - 140px));
+}

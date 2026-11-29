@@ -1168,3 +1168,32 @@
 .olChat:empty {
   display: none;
 }
+/* online: the plates and the paper as one piece (PlateStack) */
+.olStack {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.olStack .area {
+  align-self: stretch;
+}
+.olPlates {
+  --plate-r: 6px;
+}
+:global(html.gl-full) .olStack > :nth-child(2) {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+:global(html.gl-full) .olStack .area {
+  flex: 1 1 auto;
+}
+@media (min-aspect-ratio: 4/3) and (max-height: 560px) {
+  .olStack {
+    grid-column: 2;
+    grid-row: 2 / span 3;
+  }
+}
+/* the plates are pinned to the paper's edges; the area keeps their room above and below it */
+.olStack .area {
+  padding-block: 52px;
+  box-sizing: border-box;
+}

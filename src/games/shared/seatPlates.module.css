@@ -2,12 +2,24 @@
    --ink, --ink-muted, --splash and --on-splash; other frames fall back to the site's surfaces. */
 .row {
   container-type: inline-size;
+  position: relative;
   display: flex;
-  gap: 8px;
   width: 100%;
-  max-width: var(--plates-w, 640px);
   margin: 0 auto;
   box-sizing: border-box;
+  /* the plates sit on the board's edge as one strip with it (Shoaib, 29 Nov 2026: no floating cards, no gaps):
+     square where they meet the board, the board's own corner radius on the outside */
+  border: 1px solid var(--line, rgba(255, 255, 255, 0.14));
+  background: var(--plate-bg, linear-gradient(180deg, var(--card-a, var(--surface-raised)), var(--card-b, var(--surface-raised))));
+  color: var(--ink);
+}
+.row[data-who="them"] {
+  border-bottom: 0;
+  border-radius: var(--plate-r, 14px) var(--plate-r, 14px) 0 0;
+}
+.row[data-who="me"] {
+  border-top: 0;
+  border-radius: 0 0 var(--plate-r, 14px) var(--plate-r, 14px);
 }
 .plate {
   position: relative;
@@ -16,22 +28,56 @@
   display: flex;
   align-items: center;
   gap: 9px;
-  min-height: 52px;
-  padding: 6px 10px 6px 6px;
+  height: 52px;
+  padding: 0 10px 0 7px;
   box-sizing: border-box;
-  border-radius: 14px;
-  border: 1px solid var(--line, rgba(255, 255, 255, 0.14));
-  background: linear-gradient(180deg, var(--card-a, var(--surface-raised)), var(--card-b, var(--surface-raised)));
   color: var(--ink);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
   font-family: var(--font-sans);
-  transition: box-shadow 200ms, border-color 200ms;
+  transition: box-shadow 200ms, background-color 200ms;
 }
+.plate + .plate {
+  border-left: 1px solid var(--line, rgba(255, 255, 255, 0.14));
+}
+/* whose turn: a bar in the accent along the board's edge and a soft wash */
 .plate[data-active] {
-  border-color: var(--splash);
-  box-shadow:
-    0 0 0 2px var(--splash),
-    0 0 22px color-mix(in srgb, var(--splash) 40%, transparent);
+  background-color: color-mix(in srgb, var(--splash) 13%, transparent);
+}
+.row[data-who="them"] .plate[data-active] {
+  box-shadow: inset 0 -3px 0 var(--splash);
+}
+.row[data-who="me"] .plate[data-active] {
+  box-shadow: inset 0 3px 0 var(--splash);
+}
+/* a stack: the plates take exactly the board's width and place (PlateStack measures the board) */
+.stack {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+}
+.stack > .row {
+  flex: none;
+  width: var(--pw, 100%);
+  max-width: none;
+  margin: 0 0 0 var(--px, 0px);
+}
+.mid > :first-child {
+  margin-top: 0;
+}
+.mid > :last-child {
+  margin-bottom: 0;
+}
+.stack:not([data-fit]) > .row {
+  visibility: hidden;
+}
+.mid {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  min-height: 0;
 }
 .plate[data-gone] .face {
   opacity: 0.45;
@@ -139,7 +185,9 @@
   box-shadow: 0 0 0 1.5px rgba(0, 0, 0, 0.45);
 }
 .stat {
-  flex: none;
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
   color: var(--ink-muted);
   font-size: 13px;
   font-weight: 600;
@@ -230,4 +278,22 @@
   .stat {
     display: none;
   }
+}
+/* pinned: the rows sit on the board's edges wherever it is (the board's margins make their room) */
+.stack[data-pin] > .row {
+  position: absolute;
+  z-index: 2;
+  left: var(--px, 0px);
+  margin: 0;
+}
+.stack[data-pin] > .row[data-who="them"] {
+  top: var(--ty, 0px);
+}
+.stack[data-pin] > .row[data-who="me"] {
+  top: var(--by, 0px);
+}
+/* a stack fills its parent's width whatever the parent aligns (the board inside keeps its own size and place) */
+.stack {
+  align-self: stretch;
+  justify-self: stretch;
 }

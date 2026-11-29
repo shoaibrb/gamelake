@@ -1027,3 +1027,64 @@
 .online :global([data-ol="hops"]) small {
   color: var(--cz-sub, var(--cz-ink));
 }
+/* ---- online tables in the Cozy frame (29 Nov 2026): the table's tools in the bar, the chat beside the board, the
+   players' plates on the board's edges, all in the game's own colours ---- */
+.olTools,
+.olChat,
+.plates {
+  --ink: var(--cz-ink);
+  --ink-muted: color-mix(in srgb, var(--cz-sub) 70%, var(--cz-ink));
+  --splash: var(--cz-accent);
+  --splash-text: var(--cz-accent);
+  --on-splash: var(--cz-accent-ink, #fff);
+  --line: var(--cz-line);
+  --glass: var(--cz-tool);
+  --surface-raised: var(--cz-end);
+  --surface: var(--cz-end);
+}
+.olTools {
+  display: contents;
+}
+.olTools button:not([data-on]) {
+  background: var(--cz-tool);
+  box-shadow: inset 0 0 0 1px var(--cz-line);
+  border-color: transparent;
+}
+.plates {
+  --plate-bg: var(--cz-card);
+}
+/* the row holding the board and, while it's open, the chat beside it (a computer) */
+.olRow {
+  display: flex;
+  align-self: stretch;
+  flex: 1 1 auto;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+.olRow > :first-child {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+}
+.olChat {
+  position: relative;
+  flex: none;
+  display: flex;
+  width: 320px;
+  min-height: 0;
+}
+.olChat:empty {
+  display: none;
+}
+@media (max-width: 640px) {
+  .bar:has(.olTools > *) {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+  .bar:has(.olTools > *) .brand {
+    min-width: min(100%, 150px);
+  }
+}

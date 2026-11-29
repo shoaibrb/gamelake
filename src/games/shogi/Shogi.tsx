@@ -11,6 +11,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import { GameShell, type EndCard } from "../shared/GameShell";
+import { SeatPlates } from "../shared/SeatPlates";
+import { PlateStack } from "../shared/PlateStack";
+import { RoomSlotsContext, useSlotEls } from "../shared/roomSlots";
 import { CozyBar, CozyStart, CozyStat, cozyEnd, cz, Icon, ICONS, useBoxSize, useCozy, useMenuPeek, CozyPeek, type PeekProps } from "../shared/cozy/Cozy";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
@@ -149,6 +152,7 @@ export function Shogi({ locale, tsume = false }: { locale: Locale; tsume?: boole
     key: number;
   } | null>(null);
   const ctl = useCozy();
+  const { slots, setTools, setChat } = useSlotEls();
   const stage = useRef<HTMLDivElement>(null);
   const body = useRef<HTMLDivElement>(null);
   const particles = useRef<ParticlesHandle>(null);
@@ -725,11 +729,11 @@ export function Shogi({ locale, tsume = false }: { locale: Locale; tsume?: boole
   const bottom: Side = flip ? GOTE : SENTE;
   // wide frames: hands on the left, the kifu on the right, as in the mockup; narrow ones stack a strip, the board, a strip
   const wideBoard = Math.min(size.h - 12, size.w - 2 * 170 - 2 * 18, 680);
-  const wide = size.w >= 700 && wideBoard >= 300;
+  const wide = !online && size.w >= 700 && wideBoard >= 300;
   const sideW = Math.max(170, Math.min(250, (size.w - wideBoard) / 2 - 18));
   const stripH = 54;
   // online on a narrow screen the seats sit under the board, so Resign moves into your strip and the kifu line goes
-  const narrowBoard = Math.max(220, Math.min(size.w - 4, size.h - stripH * 2 - 24 - (online ? 0 : 56 + 30)));
+  const narrowBoard = Math.max(220, Math.min(size.w - 4, online ? size.h - 2 * 52 - 8 : size.h - stripH * 2 - 24 - 56 - 30));
   const boardW = wide ? wideBoard : narrowBoard;
   const hist = g.hist;
   const histLen = hist.length;
@@ -1085,7 +1089,13 @@ export function Shogi({ locale, tsume = false }: { locale: Locale; tsume?: boole
     />
   );
 
+  // online: each seat's mark (▲ sente, △ gote) and pieces in hand on its plate (yours can be tapped to drop)
+  const sideOfSeat = (seat: number): Side => (tv && seat === tv.sente ? SENTE : GOTE);
+  const plateMark = (seat: number) => <span className={s.plateMark}>{sideOfSeat(seat) === SENTE ? "▲" : "△"}</span>;
+  const plateHand = (seat: number) => handRow(sideOfSeat(seat), true);
+
   return (
+    <RoomSlotsContext.Provider value={slots}>
     <GameShell
       locale={locale}
       scene="shogi"
@@ -1122,6 +1132,7 @@ export function Shogi({ locale, tsume = false }: { locale: Locale; tsume?: boole
           mode={phase === "play" ? modeLabel : undefined}
           onMenu={phase === "play" ? peek.open : undefined}
           ctl={ctl}
+          slot={online && phase === "play" ? setTools : undefined}
           stats={phase === "play" && wide ? <CozyStat label={t.moves} value={g.ply} /> : undefined}
         />
         {peek.on && <CozyPeek>{menu === "tsume" ? tsumeCard(peek.props) : vsCard(peek.props)}</CozyPeek>}
@@ -1135,7 +1146,9 @@ export function Shogi({ locale, tsume = false }: { locale: Locale; tsume?: boole
           </div>
         ) : (
           <>
-            <div ref={body} className={`${cz.body} ${s.field}`}>
+            <div className={cz.body}>
+              <div className={cz.olRow}>
+              <div ref={body} className={s.field}>
               {size.w > 0 &&
                 (wide ? (
                   <div className={s.wide}>
@@ -1174,6 +1187,20 @@ export function Shogi({ locale, tsume = false }: { locale: Locale; tsume?: boole
                     </aside>
                   </div>
                 ) : (
+                  online ? (
+                    <PlateStack
+                      top={<SeatPlates className={`${cz.plates} ${s.plates}`} table={table} locale={locale} colors={["#f0cf8e", "#8a5a28"]} who="them" piece={plateMark} stat={plateHand} />}
+                      bottom={
+                        <SeatPlates className={`${cz.plates} ${s.plates}`} table={table} locale={locale} colors={["#f0cf8e", "#8a5a28"]} who="me" piece={plateMark} stat={plateHand}>
+                          <button type="button" className={`${s.resign} ${s.mini}`} onClick={doResign} disabled={!live}>
+                            {sure ? `${t.resign}?` : t.resign}
+                          </button>
+                        </SeatPlates>
+                      }
+                    >
+                      {boardSvg}
+                    </PlateStack>
+                  ) : (
                   <div className={s.narrow} style={{ width: boardW }}>
                     {card(top, true)}
                     {boardSvg}
@@ -1191,11 +1218,15 @@ export function Shogi({ locale, tsume = false }: { locale: Locale; tsume?: boole
                       </div>
                     )}
                   </div>
+                  )
                 ))}
+              </div>
+              {online && <aside ref={setChat} className={cz.olChat} />}
+              </div>
             </div>
             {online && (
               <div className={cz.dock}>
-                <OnlineBar table={table} locale={locale} colors={["#f0cf8e", "#8a5a28"]} />
+                <OnlineBar table={table} locale={locale} colors={["#f0cf8e", "#8a5a28"]} plates />
               </div>
             )}
           </>
@@ -1204,5 +1235,6 @@ export function Shogi({ locale, tsume = false }: { locale: Locale; tsume?: boole
       {online && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
       <Particles ref={particles} />
     </GameShell>
+    </RoomSlotsContext.Provider>
   );
 }

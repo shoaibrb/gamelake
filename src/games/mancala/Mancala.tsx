@@ -20,6 +20,7 @@ import { finishVs, readTally, type AnyVsMode, type Tally } from "../shared/vs";
 import { useEmbed } from "../shared/EmbedContext";
 import { EmoteBubble, OnlineBar, OnlineOverlay } from "../shared/Online";
 import { SeatPlates } from "../shared/SeatPlates";
+import { PlateStack } from "../shared/PlateStack";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
@@ -901,7 +902,7 @@ export function Mancala({ locale }: { locale: Locale }) {
       }
     >
       <div className={`${s.wrap} ${online ? s.withPlates : ""}`}>
-        {online && <SeatPlates className={s.plates} table={table} locale={locale} colors={["#F0B44A", "#3FA9A1"]} who="them" piece={noPiece} stat={storeCount} />}
+        <PlateStack on={online} top={<SeatPlates className={s.plates} table={table} locale={locale} colors={["#F0B44A", "#3FA9A1"]} who="them" piece={noPiece} stat={storeCount} />} bottom={<SeatPlates className={s.plates} table={table} locale={locale} colors={["#F0B44A", "#3FA9A1"]} who="me" piece={noPiece} stat={storeCount} />}>
         <div
           ref={boardRef}
           className={s.board}
@@ -998,7 +999,7 @@ export function Mancala({ locale }: { locale: Locale }) {
             {mode === "daily" ? t.daily.title : `${t.p2} ↑ · ${t.p1} ↓`}
           </p>
         )}
-        {online && <SeatPlates className={s.plates} table={table} locale={locale} colors={["#F0B44A", "#3FA9A1"]} who="me" piece={noPiece} stat={storeCount} />}
+        </PlateStack>
       </div>
       {online && (
         <EmoteBubble

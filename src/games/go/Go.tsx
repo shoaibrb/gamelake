@@ -11,6 +11,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import { GameShell, type EndCard } from "../shared/GameShell";
+import { SeatPlates } from "../shared/SeatPlates";
+import { PlateStack } from "../shared/PlateStack";
+import { RoomSlotsContext, useSlotEls } from "../shared/roomSlots";
 import { CozyBar, CozyStart, CozyStat, cozyEnd, cz, Icon, ICONS, useBoxSize, useCozy, useMenuPeek, CozyPeek, type PeekProps } from "../shared/cozy/Cozy";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
@@ -135,6 +138,7 @@ export function Go({ locale }: { locale: Locale }) {
   const [coarse, setCoarse] = useState(false);
   const [emote, setEmote] = useState<{ text: string | null; mine: boolean; key: number } | null>(null);
   const ctl = useCozy();
+  const { slots, setTools, setChat } = useSlotEls();
   const stage = useRef<HTMLDivElement>(null);
   const body = useRef<HTMLDivElement>(null);
   const particles = useRef<ParticlesHandle>(null);
@@ -513,10 +517,11 @@ export function Go({ locale }: { locale: Locale }) {
   const py = (i: number) => M + rowOf(g, i) * U;
   // wide frames: player cards and bowls on the left, the game panel on the right, as in the mockup; narrow ones stack
   const wideBoard = Math.min(box.h - 12, box.w - 2 * 200 - 2 * 18, 720);
-  const wide = box.w >= 700 && wideBoard >= 300;
+  const wide = !online && box.w >= 700 && wideBoard >= 300;
   const sideW = Math.max(200, Math.min(270, (box.w - wideBoard) / 2 - 18));
   const stripH = 54;
-  const narrowBoard = Math.max(220, Math.min(box.w - 4, box.h - stripH * 2 - 24 - (online ? 0 : 56)));
+  // online: the players' plates (52 px each) sit on the board's edges
+  const narrowBoard = Math.max(220, Math.min(box.w - 4, online ? box.h - 2 * 52 - 8 : box.h - stripH * 2 - 24 - 56));
   const boardW = wide ? wideBoard : narrowBoard;
   // when each stone on the board was played (for move numbers and stable keys)
   const placed = useMemo(() => {
@@ -760,7 +765,13 @@ export function Go({ locale }: { locale: Locale }) {
     />
   );
 
+  // online: each seat's stone and prisoners on its plate
+  const sideOfSeat = (seat: number): Side => (tv && seat === tv.black ? BLACK : WHITE);
+  const plateStone = (seat: number) => <StoneArt side={sideOfSeat(seat)} size={20} />;
+  const plateCaps = (seat: number) => `${t.prisoners} ${g.cap[sideOfSeat(seat)]}`;
+
   return (
+    <RoomSlotsContext.Provider value={slots}>
     <GameShell
       locale={locale}
       scene="go"
@@ -796,6 +807,7 @@ export function Go({ locale }: { locale: Locale }) {
           mode={phase === "play" ? modeLabel : undefined}
           onMenu={phase === "play" ? peek.open : undefined}
           ctl={ctl}
+          slot={online && phase === "play" ? setTools : undefined}
           stats={phase === "play" && wide ? <CozyStat label={t.moves} value={g.ply} /> : undefined}
         />
         {peek.on && <CozyPeek>{startCard(peek.props)}</CozyPeek>}
@@ -805,7 +817,9 @@ export function Go({ locale }: { locale: Locale }) {
           </div>
         ) : (
           <>
-            <div ref={body} className={`${cz.body} ${s.field}`}>
+            <div className={cz.body}>
+              <div className={cz.olRow}>
+              <div ref={body} className={s.field}>
               {box.w > 0 &&
                 (wide ? (
                   <div className={s.wide}>
@@ -851,6 +865,23 @@ export function Go({ locale }: { locale: Locale }) {
                     </aside>
                   </div>
                 ) : (
+                  online ? (
+                    <PlateStack
+                      top={<SeatPlates className={cz.plates} table={table} locale={locale} colors={["#1c1f20", "#fdfdfb"]} who="them" piece={plateStone} stat={plateCaps} />}
+                      bottom={
+                        <SeatPlates className={cz.plates} table={table} locale={locale} colors={["#1c1f20", "#fdfdfb"]} who="me" piece={plateStone} stat={plateCaps}>
+                          <button type="button" className={`${s.soft} ${s.mini}`} onClick={() => place(PASS)} disabled={!canAct}>
+                            {t.pass}
+                          </button>
+                          <button type="button" className={`${s.resign} ${s.mini}`} onClick={doResign} disabled={!live}>
+                            {sure ? `${t.resign}?` : t.resign}
+                          </button>
+                        </SeatPlates>
+                      }
+                    >
+                      {boardSvg}
+                    </PlateStack>
+                  ) : (
                   <div className={s.narrow} style={{ width: boardW }}>
                     {card(top, true)}
                     {boardSvg}
@@ -863,11 +894,15 @@ export function Go({ locale }: { locale: Locale }) {
                       </div>
                     )}
                   </div>
+                  )
                 ))}
+              </div>
+              {online && <aside ref={setChat} className={cz.olChat} />}
+              </div>
             </div>
             {online && (
               <div className={cz.dock}>
-                <OnlineBar table={table} locale={locale} colors={["#1c1f20", "#fdfdfb"]} />
+                <OnlineBar table={table} locale={locale} colors={["#1c1f20", "#fdfdfb"]} plates />
               </div>
             )}
           </>
@@ -876,5 +911,6 @@ export function Go({ locale }: { locale: Locale }) {
       {online && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
       <Particles ref={particles} />
     </GameShell>
+    </RoomSlotsContext.Provider>
   );
 }

@@ -181,3 +181,15 @@
     animation: none;
   }
 }
+/* online: the players' plates on the edges of the seas (PlateStack) */
+.olStack {
+  margin: 0 auto;
+}
+.plates {
+  --plate-r: 14px;
+}
+.mini {
+  min-height: 36px;
+  padding: 0 10px;
+  font-size: 13px;
+}

@@ -386,3 +386,13 @@
     animation: none;
   }
 }
+/* online: the plates (SeatPlates) carry the pieces in hand */
+.plates .hand {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.plateMark {
+  color: var(--cz-ink);
+  font-size: 16px;
+}

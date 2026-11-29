@@ -11,6 +11,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import type { Locale } from "@/lib/i18n";
 import { GameShell, type EndCard } from "../shared/GameShell";
+import { SeatPlates } from "../shared/SeatPlates";
+import { PlateStack } from "../shared/PlateStack";
+import { RoomSlotsContext, useSlotEls } from "../shared/roomSlots";
 import { CozyBar, CozyStart, CozyStat, cozyEnd, cz, COZY, Icon, ICONS, useBoxSize, useCozy, useMenuPeek, CozyPeek, type PeekProps } from "../shared/cozy/Cozy";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
@@ -123,6 +126,7 @@ export function YutNori({ locale }: { locale: Locale }) {
   const [end, setEnd] = useState<EndCard | null>(null);
   const [emote, setEmote] = useState<{ text: string | null; mine: boolean; key: number } | null>(null);
   const ctl = useCozy();
+  const { slots, setTools, setChat } = useSlotEls();
   const stage = useRef<HTMLDivElement>(null);
   const body = useRef<HTMLDivElement>(null);
   const particles = useRef<ParticlesHandle>(null);
@@ -528,8 +532,10 @@ export function YutNori({ locale }: { locale: Locale }) {
 
   // ---- drawing -----------------------------------------------------------------------------------
   const wide = size.w > size.h * 1.25;
-  const panelMin = wide ? 0 : 236;
-  const boardPx = Math.max(200, Math.floor(wide ? Math.min(size.h - 8, size.w * 0.6) : Math.min(size.w - 4, size.h - panelMin)));
+  // online the players' plates (52 px each) sit on the board's edges and leave the panel
+  const plateRoom = online ? 2 * 52 : 0;
+  const panelMin = wide ? 0 : online ? 150 : 236;
+  const boardPx = Math.max(200, Math.floor(wide ? Math.min(size.h - 8 - plateRoom, size.w * 0.6) : Math.min(size.w - 4, size.h - panelMin - plateRoom)));
 
   const walking = walk ? walk.path[walk.i] : null;
   // pieces drawn on the board: every stack once, with its size; the walking stack follows its path
@@ -628,6 +634,7 @@ export function YutNori({ locale }: { locale: Locale }) {
   const throwLabel = sticks && !sticks.tumbling && sticks.v !== 0 ? sticks.v : null;
   const panel = (
     <div className={s.panel} data-wide={wide || undefined}>
+      {!online && (
       <div className={s.plates}>
         {Array.from({ length: count }, (_, seat) => {
           const waiting = waitingOf(seat);
@@ -654,6 +661,7 @@ export function YutNori({ locale }: { locale: Locale }) {
           );
         })}
       </div>
+      )}
       <button type="button" className={s.mat} onClick={doThrow} disabled={!canThrow} aria-label={t.throwSticks}>
         <span className={s.sticks} data-tumble={showSticks.tumbling || undefined} key={showSticks.key}>
           {showSticks.flat.map((f, i) => (
@@ -689,6 +697,30 @@ export function YutNori({ locale }: { locale: Locale }) {
       </button>
     </div>
   );
+
+  // online: each seat's pieces home and the ones still waiting (yours can be tapped to bring one on), on its plate
+  const plateStat = (seat: number) => {
+    const waiting = waitingOf(seat);
+    const enter = seat === g.turn && canAct ? moveOf(firstWaiting(seat)) : null;
+    return (
+      <span className={s.plateStat}>
+        {t.homeOf(homeOf(seat), g.pieces[seat]?.length ?? 4)}
+        <button
+          type="button"
+          className={s.tray}
+          disabled={!enter}
+          data-can={!!enter || undefined}
+          data-armed={(enter && armed === enter.piece) || undefined}
+          onClick={() => enter && tapPiece(enter.piece)}
+          aria-label={`${t.waiting} ${waiting}`}
+        >
+          {Array.from({ length: waiting }, (_, i) => (
+            <i key={i} style={{ background: COLORS[seat] }} />
+          ))}
+        </button>
+      </span>
+    );
+  };
 
   // Menu lays the start card over the game; ✕ / Escape go back to it (Shoaib, 22 Nov 2026)
   const peek = useMenuPeek(phase === "play", toMenu);
@@ -760,6 +792,7 @@ export function YutNori({ locale }: { locale: Locale }) {
   );
 
   return (
+    <RoomSlotsContext.Provider value={slots}>
     <GameShell
       locale={locale}
       scene="yutnori"
@@ -792,8 +825,9 @@ export function YutNori({ locale }: { locale: Locale }) {
           mode={phase === "play" ? modeLabel : undefined}
           onMenu={phase === "play" ? peek.open : undefined}
           ctl={ctl}
+          slot={online && phase === "play" ? setTools : undefined}
           stats={
-            phase === "play" ? (
+            phase === "play" && !online ? (
               <>
                 <CozyStat label={nameOf(online ? me : 0)} value={`${homeOf(online ? me : 0)}/${g.pieces[online ? me : 0]?.length ?? 4}`} />
                 {count === 2 && <CozyStat label={nameOf(online ? 1 - me : 1)} value={`${homeOf(online ? 1 - me : 1)}/${g.pieces[online ? 1 - me : 1]?.length ?? 4}`} />}
@@ -808,17 +842,29 @@ export function YutNori({ locale }: { locale: Locale }) {
           </div>
         ) : (
           <>
-            <div ref={body} className={`${cz.body} ${s.field}`} data-wide={wide || undefined}>
+            <div className={cz.body}>
+            <div className={cz.olRow}>
+            <div ref={body} className={s.field} data-wide={wide || undefined}>
               {size.w > 0 && (
                 <>
-                  {board}
+                  <PlateStack
+                    on={online}
+                    top={<SeatPlates className={`${cz.plates} ${s.seatPlates}`} table={table} locale={locale} colors={COLORS} who="them" stat={plateStat} />}
+                    bottom={<SeatPlates className={`${cz.plates} ${s.seatPlates}`} table={table} locale={locale} colors={COLORS} who="me" stat={plateStat} />}
+                    flatten={false}
+                  >
+                    {board}
+                  </PlateStack>
                   {panel}
                 </>
               )}
             </div>
+            {online && <aside ref={setChat} className={cz.olChat} />}
+            </div>
+            </div>
             {online && (
               <div className={cz.dock}>
-                <OnlineBar table={table} locale={locale} colors={COLORS} />
+                <OnlineBar table={table} locale={locale} colors={COLORS} plates />
               </div>
             )}
           </>
@@ -827,6 +873,7 @@ export function YutNori({ locale }: { locale: Locale }) {
       {online && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
       <Particles ref={particles} />
     </GameShell>
+    </RoomSlotsContext.Provider>
   );
 }
 

@@ -8,10 +8,13 @@
  * racks; each seat sees only its own tiles). Own frame (Cozy kit). Drag a tile onto the board, or tap a tile and then a square.
  */
 
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as RPointerEvent } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as RPointerEvent, type ReactNode } from "react";
 import type { Locale } from "@/lib/i18n";
 import { GameShell, type EndCard } from "../shared/GameShell";
 import { wtSfx } from "./audio";
+import { SeatPlates } from "../shared/SeatPlates";
+import { PlateStack } from "../shared/PlateStack";
+import { RoomSlotsContext, useSlotEls } from "../shared/roomSlots";
 import { CozyBar, CozyStart, cozyEnd, cz, Icon, ICONS, useBoxSize, useCozy, useMenuPeek, CozyPeek, type PeekProps } from "../shared/cozy/Cozy";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
@@ -107,6 +110,7 @@ export function WordTiles({ locale }: { locale: Locale }) {
   const [emote, setEmote] = useState<{ text: string | null; mine: boolean; key: number } | null>(null);
   const emoteTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const ctl = useCozy();
+  const { slots, setTools, setChat } = useSlotEls();
   const stage = useRef<HTMLDivElement>(null);
   const body = useRef<HTMLDivElement>(null);
   const boardRef = useRef<HTMLDivElement>(null);
@@ -657,14 +661,17 @@ export function WordTiles({ locale }: { locale: Locale }) {
   // ---- layout ---------------------------------------------------------------------------------------
   const wide = size.w >= 760 && size.w > size.h;
   const RACK_H = Math.min(64, Math.max(44, Math.floor((wide ? 360 : size.w) / 7.6)));
+  // online the players' plates (52 px each) sit on the board's edges, each seat with its riso colour
+  const SEAT_COLS = ["#0078bf", "#ff48b0", "#00a95c", "#ffb511"];
+  const plateRoom = online ? 2 * 52 : 0;
   const cellPx = (() => {
     if (!size.w || !size.h) return 22;
     if (wide) {
-      const side = Math.min(size.h - 8, size.w - 320);
+      const side = Math.min(size.h - 8 - plateRoom, size.w - 320);
       return Math.max(18, Math.floor(side / N));
     }
-    const room = size.h - (around || RACK_H + 166) - 24;
-    return Math.max(18, Math.floor(Math.min(size.w - 4, room) / N));
+    const room = size.h - (around || RACK_H + 166) - 24 - plateRoom;
+    return Math.max(online ? 14 : 18, Math.floor(Math.min(size.w - 4, room) / N));
   })();
   const sq = t.sq;
   const bagN = g?.bagN ?? 0;
@@ -728,6 +735,15 @@ export function WordTiles({ locale }: { locale: Locale }) {
     </div>
   );
 
+  const plated = (el: ReactNode) => (
+    <PlateStack
+      on={online}
+      top={<SeatPlates className={`${cz.plates} ${s.plates}`} table={table} locale={locale} colors={SEAT_COLS} who="them" stat={(i) => <b className={s.plateScore}>{g?.scores[i] ?? 0}</b>} />}
+      bottom={<SeatPlates className={`${cz.plates} ${s.plates}`} table={table} locale={locale} colors={SEAT_COLS} who="me" stat={(i) => <b className={s.plateScore}>{g?.scores[i] ?? 0}</b>} />}
+    >
+      {el}
+    </PlateStack>
+  );
   const scoresEl = g && (
     <div className={s.scores}>
       {g.scores.map((v, i) => (
@@ -835,6 +851,7 @@ export function WordTiles({ locale }: { locale: Locale }) {
   );
 
   return (
+    <RoomSlotsContext.Provider value={slots}>
     <GameShell
       locale={locale}
       scene="wordtiles"
@@ -869,24 +886,27 @@ export function WordTiles({ locale }: { locale: Locale }) {
           mode={phase === "play" ? `${modeLabel} · ${t.tilesLeft(bagN)}` : undefined}
           onMenu={phase === "play" ? peek.open : undefined}
           ctl={ctl}
+          slot={online && phase === "play" ? setTools : undefined}
         />
         {peek.on && <CozyPeek>{startCard(peek.props)}</CozyPeek>}
         {phase === "menu" ? (
           <div className={cz.body}>{startCard()}</div>
         ) : (
-          <div ref={body} className={`${cz.body} ${s.field}`} data-wide={wide || undefined} data-wt-turn={myTurn || undefined}>
+          <div className={cz.body}>
+          <div className={cz.olRow}>
+          <div ref={body} className={s.field} data-wide={wide || undefined} data-wt-turn={myTurn || undefined}>
             {!g ? (
               <div data-gl-wait="" style={{ minHeight: 320 }} />
             ) : wide ? (
               <>
-                {boardEl}
+                {plated(boardEl)}
                 <aside className={s.side}>
-                  {scoresEl}
+                  {!online && scoresEl}
                   <p className={s.status} aria-live="polite">
                     {lastLine} {status}
                   </p>
                   {logEl}
-                  {online && <OnlineBar table={table} locale={locale} />}
+                  {online && <OnlineBar table={table} locale={locale} plates />}
                   {rackEl}
                   {actionsEl}
                 </aside>
@@ -894,14 +914,14 @@ export function WordTiles({ locale }: { locale: Locale }) {
             ) : (
               <>
                 <div ref={topRef} className={s.part}>
-                  {scoresEl}
+                  {!online && scoresEl}
                 </div>
-                {boardEl}
+                {plated(boardEl)}
                 <div ref={dockRef} className={s.part}>
                   <p className={s.status} aria-live="polite">
                     {lastLine} {status}
                   </p>
-                  {online && <OnlineBar table={table} locale={locale} />}
+                  {online && <OnlineBar table={table} locale={locale} plates />}
                   {rackEl}
                   {actionsEl}
                 </div>
@@ -946,6 +966,9 @@ export function WordTiles({ locale }: { locale: Locale }) {
             )}
             {thinking && <span className={s.dots} aria-hidden="true" />}
           </div>
+          {online && <aside ref={setChat} className={cz.olChat} />}
+          </div>
+          </div>
         )}
         {ghost && rack[ghost.k] !== undefined && (
           <span className={s.dragTile} style={{ left: ghost.x, top: ghost.y, "--rh": `${RACK_H}px` } as CSSProperties} aria-hidden="true">
@@ -956,6 +979,7 @@ export function WordTiles({ locale }: { locale: Locale }) {
       {online && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
       <Particles ref={particles} />
     </GameShell>
+    </RoomSlotsContext.Provider>
   );
 }
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext } from "react";
+import { createContext, useContext, useMemo, useState } from "react";
 
 /**
  * Where an online table's parts go inside a game's own frame (Shoaib approved the "Board games batch 1" mockups,
@@ -15,3 +15,11 @@ export const useRoomSlots = () => useContext(RoomSlotsContext);
 
 /** While the table chat is open, the plates leave a new line to the chat (no bubble). Set by TableChat. */
 export const chatOpen = { now: false };
+
+/** A frame of its own (the Cozy kit, Gomoku): the two slot elements and the context value to provide. */
+export function useSlotEls() {
+  const [tools, setTools] = useState<HTMLElement | null>(null);
+  const [chat, setChat] = useState<HTMLElement | null>(null);
+  const slots = useMemo<RoomSlots>(() => ({ tools, chat }), [tools, chat]);
+  return { slots, setTools, setChat };
+}

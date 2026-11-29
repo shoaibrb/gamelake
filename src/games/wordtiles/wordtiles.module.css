@@ -557,3 +557,11 @@
     animation: none;
   }
 }
+/* online: the players' plates on the board's edges (PlateStack), each with its score */
+.plates {
+  --plate-r: 4px;
+}
+.plateScore {
+  color: var(--cz-ink);
+  font: 700 17px "Unbounded", var(--font-sans);
+}

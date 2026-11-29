@@ -1,5 +1,7 @@
 "use client";
 
+import { SeatPlates } from "../shared/SeatPlates";
+import { PlateStack } from "../shared/PlateStack";
 import { UndoIcon } from "../shared/UndoIcon";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent as RPointerEvent } from "react";
 import type { Locale } from "@/lib/i18n";
@@ -690,6 +692,15 @@ export function Morris({ locale }: { locale: Locale }) {
   const seat0White = !rv || (rv.you === 0) === (mySide === 1);
   const seatColors = seat0White ? ["#ece6da", "#26292c"] : ["#26292c", "#ece6da"];
 
+  /** Online: each seat's stone and what it has left to place (or on the board), on its plate. */
+  const sideOfSeat = (seat: number): Side => (rv && seat === rv.you ? mySide : mySide === 1 ? -1 : 1);
+  const plateStone = (seat: number) => <span className={`${s.barStone} ${sideOfSeat(seat) === 1 ? s.white : s.black}`} />;
+  const plateLeft = (seat: number) => {
+    const sd = sideOfSeat(seat);
+    const n = st.hand[sd === 1 ? 0 : 1];
+    return n > 0 ? x.toPlace(n) : x.onBoard(stonesOf(st, sd));
+  };
+
   /** A player strip above or below the board: who, what's left to place, how many are on the board. */
   const bar = (side: Side) => {
     let label: string;
@@ -781,7 +792,7 @@ export function Morris({ locale }: { locale: Locale }) {
         if (m === "online") table.setProblem(null);
         reset(m as AnyVsMode, !noFly);
       }}
-      stats={
+      stats={online ? null : (
         <>
           <span className={sh.turn}>
             <span className={`${sh.turnDot} ${st.turn === 1 ? s.dotW : s.dotB}`} />
@@ -793,7 +804,7 @@ export function Morris({ locale }: { locale: Locale }) {
             </span>
           </Stat>
         </>
-      }
+      )}
       mood={mood}
       quip={quip}
       profile={profile}
@@ -806,7 +817,7 @@ export function Morris({ locale }: { locale: Locale }) {
       overlay={online && !end ? <OnlineOverlay table={table} locale={locale} game="morris" /> : undefined}
       below={
         online ? (
-          <OnlineBar table={table} locale={locale} colors={seatColors} />
+          <OnlineBar table={table} locale={locale} colors={seatColors} plates />
         ) : (
           <div className={`${sh.controls} ${s.controls}`}>
             <button aria-label={v.undo} data-tip={v.undo}
@@ -826,10 +837,15 @@ export function Morris({ locale }: { locale: Locale }) {
     >
       <StoneDefs />
       <div className={s.wrap}>
-        {bar(topSide)}
+        {!online && bar(topSide)}
+        <PlateStack
+          on={online}
+          top={<SeatPlates className={s.plates} table={table} locale={locale} colors={seatColors} who="them" piece={plateStone} stat={plateLeft} />}
+          bottom={<SeatPlates className={s.plates} table={table} locale={locale} colors={seatColors} who="me" piece={plateStone} stat={plateLeft} />}
+        >
         <div
           ref={boardRef}
-          className={`${s.board} ${drag ? s.dragging : ""} ${removing ? s.removing : ""}`}
+          className={`${s.board} ${online ? s.withPlates : ""} ${drag ? s.dragging : ""} ${removing ? s.removing : ""}`}
           role="group"
           aria-label={x.board}
           data-phase={dataPhase}
@@ -934,7 +950,8 @@ export function Morris({ locale }: { locale: Locale }) {
             ))}
           </div>
         </div>
-        {bar(topSide === 1 ? -1 : 1)}
+        </PlateStack>
+        {!online && bar(topSide === 1 ? -1 : 1)}
       </div>
       {online && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
       <Particles ref={particles} />

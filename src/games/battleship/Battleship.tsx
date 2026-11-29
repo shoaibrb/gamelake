@@ -1,5 +1,7 @@
 "use client";
 
+import { SeatPlates } from "../shared/SeatPlates";
+import { PlateStack } from "../shared/PlateStack";
 import {
   useCallback,
   useEffect,
@@ -477,8 +479,8 @@ export function Battleship({ locale }: { locale: Locale }) {
   const small = phone ? Math.max(120, Math.min(160, Math.floor(W * 0.4))) : 0;
   const bigSize = Math.floor(
     phone
-      ? Math.min(W - 12, size.avail - small - 270, full ? 720 : 420)
-      : Math.min((W - 40) / 2, size.avail - (full ? 220 : 300), full ? 900 : 440),
+      ? Math.min(W - 12, size.avail - small - 270 - (online ? 104 : 0), full ? 720 : 420)
+      : Math.min((W - 40) / 2, size.avail - (full ? 220 : 300) - (online ? 104 : 0), full ? 900 : 440),
   );
   const big = Math.max(250, bigSize);
   const mineSize = phone ? small : big;
@@ -509,6 +511,9 @@ export function Battleship({ locale }: { locale: Locale }) {
       ? Math.max(0, Math.ceil((table.local(view.turnEnds) - Date.now()) / 1000))
       : null;
   const placingControls = !online ? phase === "place" : live && og.phase === "place" && !iPlaced && view.status === "playing";
+  // online: ships still afloat on each seat's plate (no piece: the seas are told apart by their place)
+  const noPiece = () => null;
+  const plateShips = (seat: number) => `${t.boatsLeft}: ${seat === view?.you ? afloat(shownMine) : theirAfloat}`;
 
   return (
     <GameShell
@@ -524,7 +529,7 @@ export function Battleship({ locale }: { locale: Locale }) {
           goOnline();
         } else begin(m as Level);
       }}
-      stats={
+      stats={online ? null : (
         <span className={sh.score3}>
           <Stat label={v.wins}>
             <b>{tally.w}</b>
@@ -533,7 +538,7 @@ export function Battleship({ locale }: { locale: Locale }) {
             <b>{tally.l}</b>
           </Stat>
         </span>
-      }
+      )}
       mood={mood}
       quip={quip}
       profile={profile}
@@ -548,17 +553,7 @@ export function Battleship({ locale }: { locale: Locale }) {
       below={
         online ? (
           <>
-            {placingControls && (
-              <div className={sh.controls}>
-                <button type="button" className={sh.btn} onClick={() => setDraft(randomFleet())}>
-                  🔀 {t.shuffle}
-                </button>
-                <button type="button" className={`${sh.btn} ${s.go}`} onClick={lockIn}>
-                  ⚓ {t.lockIn}
-                </button>
-              </div>
-            )}
-            <OnlineBar table={table} locale={locale} colors={["#C8F53B", "#FF8A57"]} />
+            <OnlineBar table={table} locale={locale} colors={["#C8F53B", "#FF8A57"]} plates />
           </>
         ) : phase === "place" ? (
           <div className={sh.controls}>
@@ -602,6 +597,25 @@ export function Battleship({ locale }: { locale: Locale }) {
       }
     >
       <div ref={wrap} className={s.wrap}>
+        <PlateStack
+          on={live}
+          className={s.olStack}
+          top={<SeatPlates className={s.plates} table={table} locale={locale} colors={["#C8F53B", "#FF8A57"]} who="them" piece={noPiece} stat={plateShips} />}
+          bottom={
+            <SeatPlates className={s.plates} table={table} locale={locale} colors={["#C8F53B", "#FF8A57"]} who="me" piece={noPiece} stat={plateShips}>
+              {placingControls && (
+                <>
+                  <button type="button" className={`${sh.btn} ${s.mini}`} onClick={() => setDraft(randomFleet())}>
+                    🔀 {t.shuffle}
+                  </button>
+                  <button type="button" className={`${sh.btn} ${s.go} ${s.mini}`} onClick={lockIn}>
+                    ⚓ {t.lockIn}
+                  </button>
+                </>
+              )}
+            </SeatPlates>
+          }
+        >
         {size.w > 0 &&
           (shownPhase === "place" ? (
             <div className={s.col}>
@@ -673,6 +687,7 @@ export function Battleship({ locale }: { locale: Locale }) {
               )}
             </div>
           ))}
+        </PlateStack>
       </div>
       {online && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
       <Particles ref={particles} />

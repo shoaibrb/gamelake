@@ -25,6 +25,7 @@ import { finishVs, readTally, type AnyVsMode, type Tally } from "../shared/vs";
 import { useEmbed } from "../shared/EmbedContext";
 import { EmoteBubble, OnlineBar, OnlineOverlay } from "../shared/Online";
 import { SeatPlates } from "../shared/SeatPlates";
+import { PlateStack } from "../shared/PlateStack";
 import { RoomSlotsContext } from "../shared/roomSlots";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
@@ -748,9 +749,7 @@ export function Gomoku({ locale }: { locale: Locale }) {
             {fullScreen ? <ExitIcon /> : <FullIcon />}
           </button>
         </div>
-        {online && phase === "play" ? (
-          <SeatPlates className={s.olPlates} table={table} locale={locale} colors={[INK, VERMILION]} who="them" piece={plateStone} />
-        ) : (
+        {online && phase === "play" ? null : (
         <header className={s.hud}>
           {plate(plates[0], 0)}
           <div className={s.mid} aria-live="polite">
@@ -762,6 +761,15 @@ export function Gomoku({ locale }: { locale: Locale }) {
         </header>
         )}
 
+        <PlateStack
+          on={online && phase === "play"}
+          pin
+          room={false}
+          board={`.${s.paper}`}
+          className={s.olStack}
+          top={<SeatPlates className={s.olPlates} table={table} locale={locale} colors={[INK, VERMILION]} who="them" piece={plateStone} />}
+          bottom={<SeatPlates className={s.olPlates} table={table} locale={locale} colors={[INK, VERMILION]} who="me" piece={plateStone} />}
+        >
         <div className={s.olRow}>
         <div className={s.area}>
           <div className={s.paper}>
@@ -864,10 +872,7 @@ export function Gomoku({ locale }: { locale: Locale }) {
         </div>
         {online && phase === "play" && <aside ref={setChatEl} className={s.olChat} />}
         </div>
-
-        {online && phase === "play" && (
-          <SeatPlates className={s.olPlates} table={table} locale={locale} colors={[INK, VERMILION]} who="me" piece={plateStone} />
-        )}
+        </PlateStack>
         <p className={s.hint} aria-live="polite">
           {pending !== null && canPlay
             ? g.tapAgain

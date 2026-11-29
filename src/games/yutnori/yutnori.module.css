@@ -426,3 +426,19 @@
     animation: none;
   }
 }
+/* online: the players' plates on the board's edges, with each seat's pieces home and waiting */
+.plateStat {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.plateStat .tray {
+  min-height: 20px;
+}
+.plateStat .tray i {
+  width: 12px;
+  height: 12px;
+}
+.seatPlates {
+  --plate-r: 8px;
+}

@@ -13,6 +13,7 @@ import { finishVs, readTally, type AnyVsMode, type Tally } from "../shared/vs";
 import { useEmbed } from "../shared/EmbedContext";
 import { EmoteBubble, OnlineBar, OnlineOverlay } from "../shared/Online";
 import { SeatPlates } from "../shared/SeatPlates";
+import { PlateStack } from "../shared/PlateStack";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
@@ -1309,7 +1310,7 @@ export function Backgammon({ locale }: { locale: Locale }) {
         </>
       }
     >
-      {online && <SeatPlates className={s.plates} table={table} locale={locale} colors={seatColors} who="them" stat={pipsOf} />}
+      <PlateStack on={online} top={<SeatPlates className={s.plates} table={table} locale={locale} colors={seatColors} who="them" stat={pipsOf} />} bottom={<SeatPlates className={s.plates} table={table} locale={locale} colors={seatColors} who="me" stat={pipsOf} />}>
       <div
         ref={wrapRef}
         className={`${s.wrap} ${online ? s.withPlates : ""}`}
@@ -1478,7 +1479,7 @@ export function Backgammon({ locale }: { locale: Locale }) {
         )}
 
       </div>
-      {online && <SeatPlates className={s.plates} table={table} locale={locale} colors={seatColors} who="me" stat={pipsOf} />}
+      </PlateStack>
       {online && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
       <Particles ref={particles} />
     </GameShell>

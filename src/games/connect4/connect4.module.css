@@ -340,10 +340,10 @@
   gap: 10px;
   --plates-w: 560px;
 }
-.withPlates .wrap {
-  width: min(100%, 560px, max(300px, calc((100dvh - 540px) * 7 / 6.6)));
+.withPlates .wrap.wrap {
+  width: min(100%, 560px, max(300px, calc((100dvh - 600px) * 7 / 6.6)));
   margin-bottom: 18px;
 }
-:global(html.gl-full) [data-room-table] .withPlates .wrap {
+:global(html.gl-full) [data-room-table] .withPlates .wrap.wrap {
   width: min(calc(var(--room-w, 560px) - 40px), calc((var(--room-h, 700px) - 250px) * 7 / 6.6));
 }

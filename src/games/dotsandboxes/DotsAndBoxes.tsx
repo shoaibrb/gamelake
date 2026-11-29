@@ -22,6 +22,7 @@ import { finishVs, readTally, type AnyVsMode, type Tally, type VsMode } from "..
 import { useEmbed } from "../shared/EmbedContext";
 import { EmoteBubble, OnlineBar, OnlineOverlay } from "../shared/Online";
 import { SeatPlates } from "../shared/SeatPlates";
+import { PlateStack } from "../shared/PlateStack";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
@@ -988,7 +989,7 @@ export function DotsAndBoxes({ locale }: { locale: Locale }) {
       }
     >
       <div className={s.wrap}>
-        {online && showBoard && <SeatPlates className={s.plates} table={table} locale={locale} colors={COLORS} who="them" piece={plateLine} stat={(i) => <b>{boardScores[i]}</b>} />}
+        <PlateStack on={online && showBoard} top={<SeatPlates className={s.plates} table={table} locale={locale} colors={COLORS} who="them" piece={plateLine} stat={(i) => <b>{boardScores[i]}</b>} />} bottom={<SeatPlates className={s.plates} table={table} locale={locale} colors={COLORS} who="me" piece={plateLine} stat={(i) => <b>{boardScores[i]}</b>} />}>
         {showBoard && !online && (
           <div className={`${s.bars} ${nPlayers > 2 ? s.barsMany : ""}`}>
             {Array.from({ length: nPlayers }, (_, i) => (
@@ -1038,7 +1039,7 @@ export function DotsAndBoxes({ locale }: { locale: Locale }) {
             />
           )}
         </div>
-        {online && showBoard && <SeatPlates className={s.plates} table={table} locale={locale} colors={COLORS} who="me" piece={plateLine} stat={(i) => <b>{boardScores[i]}</b>} />}
+        </PlateStack>
       </div>
       {online && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
       <Particles ref={particles} />

@@ -258,14 +258,15 @@
 }
 /* online: the players' plates above and below the paper */
 .plates {
-  margin: 0 auto 8px;
-}
-.board + .plates {
-  margin: 10px auto 0;
 }
 .wrap:has(.plates) {
   width: min(100%, 560px, max(280px, calc(100dvh - 530px)));
 }
 :global(html.gl-full) [data-room-table] .wrap:has(.plates) {
   width: min(calc(var(--room-w, 560px) - 32px), calc(var(--room-h, 700px) - 170px));
+}
+
+/* inside the plates stack (online) the board must keep the wrap's width */
+.board {
+  width: 100%;
 }

@@ -430,7 +430,6 @@
 /* online: the players' plates above and below the board */
 .plates {
   --plates-w: 720px;
-  margin: 6px auto;
 }
 .wrap.withPlates {
   width: min(100%, 820px, max(360px, calc((100dvh - 470px) * 1.328)));

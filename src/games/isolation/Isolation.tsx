@@ -1,5 +1,7 @@
 "use client";
 
+import { SeatPlates } from "../shared/SeatPlates";
+import { PlateStack } from "../shared/PlateStack";
 import { gameName } from "@/lib/gameNames";
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import type { Locale } from "@/lib/i18n";
@@ -432,6 +434,10 @@ export function Isolation({ locale }: { locale: Locale }) {
     </div>
   );
 
+  // online: seat n plays side n; its token and ways out on its plate
+  const plateToken = (seat: number) => <span className={`${s.token} ${seat === 0 ? s.turq : s.cobalt}`} />;
+  const plateReach = (seat: number) => r.reach(reachOf(seat as Side));
+
   const phase = shown?.phase ?? "move";
   const cells = shown?.cells ?? new Array(CELLS).fill(0);
   const lastBlock = shown?.last?.block ?? -1;
@@ -474,7 +480,7 @@ export function Isolation({ locale }: { locale: Locale }) {
         seen.current = "";
         newMatch(m as AnyVsMode);
       }}
-      stats={
+      stats={online ? null : (
         <>
           <span className="sr-only" aria-live="polite">
             {canPlay ? (phase === "move" ? r.doMove : r.doBlock) : ""}
@@ -494,7 +500,7 @@ export function Isolation({ locale }: { locale: Locale }) {
             </Stat>
           </span>
         </>
-      }
+      )}
       mood={mood}
       quip={quip}
       profile={profile}
@@ -505,11 +511,16 @@ export function Isolation({ locale }: { locale: Locale }) {
       lesson={online ? null : (lesson?.text ?? null)}
       teach={!online ? { onClick: useTeach, disabled: !canPlay } : null}
       overlay={online && !end ? <OnlineOverlay table={table} locale={locale} game="isolation" /> : undefined}
-      below={online ? <OnlineBar table={table} locale={locale} colors={[TURQ, COBALT]} /> : undefined}
+      below={online ? <OnlineBar table={table} locale={locale} colors={[TURQ, COBALT]} plates /> : undefined}
     >
       <div className={s.wrap}>
-        <div className={s.layout}>
-          <div className={s.top}>{plate(them)}</div>
+        <div className={`${s.layout} ${online ? s.olLayout : ""}`}>
+          {!online && <div className={s.top}>{plate(them)}</div>}
+          <PlateStack
+            on={online}
+            top={<SeatPlates className={s.plates} table={table} locale={locale} colors={[TURQ, COBALT]} who="them" piece={plateToken} stat={plateReach} />}
+            bottom={<SeatPlates className={s.plates} table={table} locale={locale} colors={[TURQ, COBALT]} who="me" piece={plateToken} stat={plateReach} />}
+          >
           <div className={s.boardBox}>
             <div ref={boardRef} className={`${s.board} ${phase === "block" && canPlay ? s.blocking : ""}`} role="grid" aria-label={gameName("isolation", locale)}>
               {Array.from({ length: CELLS }, (_, d) => {
@@ -557,7 +568,8 @@ export function Isolation({ locale }: { locale: Locale }) {
               )}
             </div>
           </div>
-          <div className={s.bottom}>{plate(me)}</div>
+          </PlateStack>
+          {!online && <div className={s.bottom}>{plate(me)}</div>}
         </div>
         <p className={s.steps} aria-hidden="true">
           <span className={phase === "move" ? s.stepOn : ""}>

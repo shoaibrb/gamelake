@@ -22,6 +22,7 @@ import { finishVs, readTally, type AnyVsMode, type Tally, type VsMode } from "..
 import { useEmbed } from "../shared/EmbedContext";
 import { EmoteBubble, OnlineBar, OnlineOverlay } from "../shared/Online";
 import { SeatPlates } from "../shared/SeatPlates";
+import { PlateStack } from "../shared/PlateStack";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
@@ -1014,7 +1015,7 @@ export function Ludo({ locale }: { locale: Locale }) {
         ) : null
       }
     >
-      {online && og && <SeatPlates className={s.plates} table={table} locale={locale} colors={COLORS} who="them" stat={tokensHome} />}
+      <PlateStack on={online && !!og} pin board={`.${s.board}`} extra={4} top={<SeatPlates className={s.plates} table={table} locale={locale} colors={COLORS} who="them" stat={tokensHome} />} bottom={<SeatPlates className={s.plates} table={table} locale={locale} colors={COLORS} who="me" stat={tokensHome} />}>
       <div className={`${s.wrap} ${online ? s.withPlates : ""}`}>
         <div ref={boardRef} className={s.board}>
           <Board players={bPlayers} />
@@ -1119,7 +1120,7 @@ export function Ludo({ locale }: { locale: Locale }) {
           )}
         </div>
       </div>
-      {online && og && <SeatPlates className={s.plates} table={table} locale={locale} colors={COLORS} who="me" stat={tokensHome} />}
+      </PlateStack>
       {online && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
       <Particles ref={particles} />
     </GameShell>

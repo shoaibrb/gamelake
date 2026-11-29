@@ -404,3 +404,16 @@
     --bw: min(calc(var(--room-w, 900px) - 470px), calc(var(--room-h, 700px) - 90px));
   }
 }
+/* online: one column, the plates on the board's edges (PlateStack) */
+.layout.olLayout {
+  --bw: min(100cqw, 690px, max(280px, calc(100dvh - 440px)));
+  grid-template-columns: var(--bw);
+  justify-content: center;
+  gap: 0;
+}
+:global(html.gl-full) [data-room-table] .layout.olLayout {
+  --bw: min(calc(var(--room-w, 600px) - 24px), calc(var(--room-h, 700px) - 210px));
+}
+.plates {
+  --plate-r: 8px;
+}

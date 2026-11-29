@@ -11,6 +11,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import type { Locale } from "@/lib/i18n";
 import { GameShell, type EndCard } from "../shared/GameShell";
+import { SeatPlates } from "../shared/SeatPlates";
+import { PlateStack } from "../shared/PlateStack";
+import { RoomSlotsContext, useSlotEls } from "../shared/roomSlots";
 import { CozyBar, CozyStart, CozyStat, cozyEnd, cz, COZY, Icon, ICONS, useBoxSize, useCozy, useMenuPeek, CozyPeek, type PeekProps } from "../shared/cozy/Cozy";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
@@ -112,6 +115,7 @@ export function Janggi({ locale }: { locale: Locale }) {
   const [secs, setSecs] = useState(0);
   const [emote, setEmote] = useState<{ text: string | null; mine: boolean; key: number } | null>(null);
   const ctl = useCozy();
+  const { slots, setTools, setChat } = useSlotEls();
   const stage = useRef<HTMLDivElement>(null);
   const body = useRef<HTMLDivElement>(null);
   const particles = useRef<ParticlesHandle>(null);
@@ -439,7 +443,7 @@ export function Janggi({ locale }: { locale: Locale }) {
     return [M + f * U, M + r * U];
   };
   const plateH = 52;
-  const boardW = Math.max(220, Math.min(size.w - 8, ((size.h - plateH * 2 - 24) * W) / HGT));
+  const boardW = Math.max(220, Math.min(size.w - 8, ((size.h - plateH * 2 - (online ? 8 : 24)) * W) / HGT));
   // the move list (기보) sits beside the board when the frame has room for it (computers), as in the mockup
   const logW = Math.min(300, size.w - boardW - 32);
   const showLog = logW >= 200;
@@ -479,6 +483,31 @@ export function Janggi({ locale }: { locale: Locale }) {
       </span>
     </div>
   );
+
+  // online: each seat's general seal and the pieces it has taken, on its plate
+  const sideOfSeat = (seat: number): Side => (tv && seat === tv.cho ? CHO : HAN);
+  const seatCols = tv?.cho === 1 ? [RED, GREEN] : [GREEN, RED];
+  const plateSeal = (seat: number) => {
+    const sd = sideOfSeat(seat);
+    return (
+      <span className={s.seal} style={{ color: sd === CHO ? GREEN : RED }}>
+        {HANJA[K][sd]}
+      </span>
+    );
+  };
+  const plateTaken = (seat: number) => {
+    const sd = sideOfSeat(seat);
+    return (
+      <span className={s.taken} aria-label={t.taken}>
+        {sd === HAN && <small className={s.bonus}>+1.5 </small>}
+        {g.taken[sd].map((tp, k) => (
+          <i key={k} style={{ color: sd === CHO ? RED : GREEN }}>
+            {HANJA[tp][1 - sd]}
+          </i>
+        ))}
+      </span>
+    );
+  };
 
   const modeLabel = online ? o.online : mode === "2p" ? t.two : t[mode];
   const winnerSide = g.over?.winner ?? CHO;
@@ -559,6 +588,7 @@ export function Janggi({ locale }: { locale: Locale }) {
   );
 
   return (
+    <RoomSlotsContext.Provider value={slots}>
     <GameShell
       locale={locale}
       scene="janggi"
@@ -591,8 +621,9 @@ export function Janggi({ locale }: { locale: Locale }) {
           mode={phase === "play" ? modeLabel : undefined}
           onMenu={phase === "play" ? peek.open : undefined}
           ctl={ctl}
+          slot={online && phase === "play" ? setTools : undefined}
           stats={
-            phase === "play" ? (
+            phase === "play" && !online ? (
               <>
                 <CozyStat label={t.moves} value={Math.ceil(g.ply / 2)} />
                 <CozyStat label={t.time} value={`${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}`} />
@@ -607,11 +638,24 @@ export function Janggi({ locale }: { locale: Locale }) {
           </div>
         ) : (
           <>
-            <div ref={body} className={`${cz.body} ${s.field}`}>
+            <div className={cz.body}>
+              <div className={cz.olRow}>
+              <div ref={body} className={s.field}>
               {size.w > 0 && (
                 <div className={s.row}>
                 <div className={s.col} style={{ width: boardW }}>
-                  {plate(top)}
+                  {!online && plate(top)}
+                  <PlateStack
+                    on={online}
+                    top={<SeatPlates className={cz.plates} table={table} locale={locale} colors={seatCols} who="them" piece={plateSeal} stat={plateTaken} />}
+                    bottom={
+                      <SeatPlates className={cz.plates} table={table} locale={locale} colors={seatCols} who="me" piece={plateSeal} stat={plateTaken}>
+                        <button type="button" className={`${s.pass} ${s.mini}`} onClick={() => play(null)} disabled={!canAct || !canPass(g)}>
+                          {t.pass}
+                        </button>
+                      </SeatPlates>
+                    }
+                  >
                   <svg className={s.board} viewBox={`0 0 ${W} ${HGT}`} style={{ width: boardW, height: (boardW * HGT) / W }} role="grid" aria-label={t.title}>
                     <defs>
                       <linearGradient id="jg-wood" x1="0" y1="0" x2="1" y2="1">
@@ -682,12 +726,15 @@ export function Janggi({ locale }: { locale: Locale }) {
                       return <rect key={`a${i}`} x={x - 5} y={y - 5} width="10" height="10" fill="transparent" onClick={() => tapPoint(i)} className={canAct ? s.hit : undefined} role="gridcell" aria-label={g.b[i] ? t.pieces[typeOf(g.b[i])] : undefined} />;
                     })}
                   </svg>
-                  <div className={s.bottomRow}>
-                    {plate(bottom)}
-                    <button type="button" className={s.pass} onClick={() => play(null)} disabled={!canAct || !canPass(g)}>
-                      {t.pass}
-                    </button>
-                  </div>
+                  </PlateStack>
+                  {!online && (
+                    <div className={s.bottomRow}>
+                      {plate(bottom)}
+                      <button type="button" className={s.pass} onClick={() => play(null)} disabled={!canAct || !canPass(g)}>
+                        {t.pass}
+                      </button>
+                    </div>
+                  )}
                 </div>
                 {showLog && (
                   <aside className={s.log} style={{ width: logW, maxHeight: (boardW * HGT) / W + plateH * 2 + 16 }} aria-label={t.log}>
@@ -704,10 +751,13 @@ export function Janggi({ locale }: { locale: Locale }) {
                 )}
                 </div>
               )}
+              </div>
+              {online && <aside ref={setChat} className={cz.olChat} />}
+              </div>
             </div>
             {online && (
               <div className={cz.dock}>
-                <OnlineBar table={table} locale={locale} colors={tv?.cho === 1 ? [RED, GREEN] : [GREEN, RED]} />
+                <OnlineBar table={table} locale={locale} colors={seatCols} plates />
               </div>
             )}
           </>
@@ -716,5 +766,6 @@ export function Janggi({ locale }: { locale: Locale }) {
       {online && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
       <Particles ref={particles} />
     </GameShell>
+    </RoomSlotsContext.Provider>
   );
 }

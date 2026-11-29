@@ -1,5 +1,7 @@
 "use client";
 
+import { SeatPlates } from "../shared/SeatPlates";
+import { PlateStack } from "../shared/PlateStack";
 import {
   useCallback,
   useEffect,
@@ -832,6 +834,10 @@ export function Dominoes({ locale }: { locale: Locale }) {
   const deal_ = online ? (og?.deal ?? 1) : round;
   const waitingNext = live && og.phase === "between" && og.ready[me];
 
+  // online: a domino back and how many each seat holds, on its plate
+  const plateTile = () => <Tile a={0} b={0} vert back className={s.plateTile} />;
+  const plateHand = (seat: number) => `× ${st.hands[seat === view?.you ? 0 : 1].length}`;
+
   return (
     <GameShell
       locale={locale}
@@ -846,7 +852,7 @@ export function Dominoes({ locale }: { locale: Locale }) {
           goOnline();
         } else newMatch(m as Level, block);
       }}
-      stats={
+      stats={online ? null : (
         <>
           <span className={sh.turn}>
             <span
@@ -861,7 +867,7 @@ export function Dominoes({ locale }: { locale: Locale }) {
             <small className={s.toGo}>/{target}</small>
           </Stat>
         </>
-      }
+      )}
       mood={mood}
       quip={quip}
       profile={profile}
@@ -975,7 +981,7 @@ export function Dominoes({ locale }: { locale: Locale }) {
       }
       below={
         online ? (
-          <OnlineBar table={table} locale={locale} colors={["#C8F53B", "#FFB36B"]} />
+          <OnlineBar table={table} locale={locale} colors={["#C8F53B", "#FFB36B"]} plates />
         ) : (
         <div className={sh.controls}>
           <button
@@ -1000,6 +1006,7 @@ export function Dominoes({ locale }: { locale: Locale }) {
     >
       <div className={s.game}>
         <div className={s.topRow}>
+          {!online && (
           <div
             className={s.hopHand}
             aria-label={online ? x.theirHand(oppName, st.hands[1].length) : x.hopHand(st.hands[1].length)}
@@ -1018,6 +1025,7 @@ export function Dominoes({ locale }: { locale: Locale }) {
             </div>
             <b className={s.count}>{st.hands[1].length}</b>
           </div>
+          )}
           {!block ? (
             <button
               type="button"
@@ -1047,6 +1055,12 @@ export function Dominoes({ locale }: { locale: Locale }) {
           )}
         </div>
 
+        <PlateStack
+          on={online}
+          top={<SeatPlates className={s.plates} table={table} locale={locale} colors={["#C8F53B", "#FFB36B"]} who="them" piece={plateTile} stat={plateHand} />}
+          bottom={<SeatPlates className={s.plates} table={table} locale={locale} colors={["#C8F53B", "#FFB36B"]} who="me" piece={plateTile} stat={plateHand} />}
+          className={s.olStack}
+        >
         <div
           ref={tableRef}
           className={s.table}
@@ -1114,6 +1128,7 @@ export function Dominoes({ locale }: { locale: Locale }) {
             );
           })}
         </div>
+        </PlateStack>
 
         <div ref={handRef} className={s.hand} role="group" aria-label={x.hand}>
           {hand.map((t) => {

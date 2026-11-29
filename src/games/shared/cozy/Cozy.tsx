@@ -128,9 +128,12 @@ export function CozyBar({
   ctl,
   track,
   noMusic,
+  slot,
 }: {
   locale: Locale;
   title: string;
+  /** Online: where the table's score, reactions, chat and menu go (OnlineBar `plates`), before the sound button. */
+  slot?: (el: HTMLElement | null) => void;
   /** The mode being played; with `onMenu` it becomes a pill that goes back to the start card. */
   mode?: string;
   onMenu?: () => void;
@@ -157,6 +160,7 @@ export function CozyBar({
       </div>
       {stats && <div className={cz.stats}>{stats}</div>}
       <div className={cz.tools}>
+        {slot && <span ref={slot} className={cz.olTools} data-room-online="" />}
         <AudioMenu locale={locale} className={cz.tool} track={track} noMusic={noMusic} />
         <HopChip className={cz.hop} quiet />
         <DndEye locale={locale} className={cz.tool} />

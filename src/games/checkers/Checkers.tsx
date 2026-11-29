@@ -21,6 +21,7 @@ import { finishVs, readTally, type AnyVsMode, type Tally } from "../shared/vs";
 import { useEmbed } from "../shared/EmbedContext";
 import { EmoteBubble, OnlineBar, OnlineOverlay } from "../shared/Online";
 import { SeatPlates } from "../shared/SeatPlates";
+import { PlateStack } from "../shared/PlateStack";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
@@ -741,7 +742,7 @@ export function Checkers({ locale }: { locale: Locale }) {
         )
       }
     >
-      {online && <SeatPlates className={s.plates} table={table} locale={locale} colors={seatColors} who="them" stat={piecesLeft} />}
+      <PlateStack on={online} top={<SeatPlates className={s.plates} table={table} locale={locale} colors={seatColors} who="them" stat={piecesLeft} />} bottom={<SeatPlates className={s.plates} table={table} locale={locale} colors={seatColors} who="me" stat={piecesLeft} />}>
       <div
         ref={boardRef}
         className={`${s.board} ${online ? s.withPlates : ""}`}
@@ -829,7 +830,7 @@ export function Checkers({ locale }: { locale: Locale }) {
           ))}
         </div>
       </div>
-      {online && <SeatPlates className={s.plates} table={table} locale={locale} colors={seatColors} who="me" stat={piecesLeft} />}
+      </PlateStack>
       {online && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
       <Particles ref={particles} />
     </GameShell>

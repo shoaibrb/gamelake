@@ -773,12 +773,22 @@ page language's own pack comes right after World in the chips). Both games share
 
 ## Online tables in the game's own frame: plates, bar tools, chat beside the table (29 Nov 2026)
 Shoaib approved the mockups "Board games batch 1: players and chat inside the frame" (https://claude.ai/artifact/9SJfwddsi6YvSADYmjGa3t),
-Scribble Scuffle's C2 applied to board games. Done for Chess, Checkers, Backgammon, 4 in a Row, Reversi, Tic-Tac-Toe, Dots and Boxes,
-Mancala, Gomoku and Ludo; the other online games (card games, arcade …) still use the old strip, in batches of 10.
+Scribble Scuffle's C2 applied to board games. Batch 1: Chess, Checkers, Backgammon, 4 in a Row, Reversi, Tic-Tac-Toe, Dots and Boxes,
+Mancala, Gomoku, Ludo. Batch 2 (approved "Board games batch 2" mockups): Go, Shogi, Janggi, Nine Men's Morris, Chinese Checkers (3+
+players share the top row), Sea Battle, Dominoes, Isolation, Yut Nori, Word Tiles. The other online games (card games, arcade …) still
+use the old strip, in batches of 10.
+- HARD RULE (Shoaib, 29 Nov 2026: plates floated as misaligned cards, went under the frame on PC and overlapped the board on phones):
+  the plates are ATTACHED to the board as one piece, never separate panels. `PlateStack` (`src/games/shared/PlateStack.tsx`:
+  `top`, `bottom`, `on`, `board` selector, `flatten`) measures the board and gives both plate rows exactly its width and place; the
+  other players' row sits on its top edge, yours on its bottom edge, square where they touch it, the board's own corner radius
+  outside (`--plate-r`, read off the board, whose corners it squares). Plates are 52 px tall; a game's board sizing leaves 104 px
+  for them online. Cozy-kit games get the bar slot with `CozyBar slot`, the chat aside with `cz.olRow` + `cz.olChat` and plate
+  colours with `cz.plates` (`useSlotEls()` + `RoomSlotsContext.Provider`). Check with `/home/claude/t/fit/probe.py <slugs>` (pc,
+  phone, pc and phone full screen: plates = board width, no gaps, inside the table and the screen).
 - `SeatPlates` (`src/games/shared/SeatPlates.tsx`, `seatPlates.module.css`): `who="them"` above the board, `who="me"` below; avatar in
   its frame, name, flag, Lv (or "Your turn" / thinking dots), the game's `piece(seat)` (null = none, default a dot in `colors`),
   `stat(seat)` (pips, pieces, store, boxes, tokens home, captures), `clock(seat)` (Chess's own clock; else the turn clock on the active
-  plate). The active plate glows in `--splash`. A chat line from someone pops up under their plate while the chat is shut
+  plate). The active plate gets a `--splash` bar along the board's edge and a soft wash. A chat line from someone pops up under their plate while the chat is shut
   (`chatOpen.now` in `roomSlots.ts`). Colours from the frame's look (--card-a/b, --ink, --ink-muted, --splash).
 - `OnlineBar plates`: no seat chips; the match score, reactions (`EmotePicker down`), chat (`TableChat bar slot`) and the ⋯ table menu
   (`TableMenu`: start next game, make host, Leave) are portalled into the frame's bar through `RoomSlotsContext` (RoomFrame provides

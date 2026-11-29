@@ -14,6 +14,7 @@ import { finishVs, readTally, type AnyVsMode, type Tally } from "../shared/vs";
 import { useEmbed } from "../shared/EmbedContext";
 import { EmoteBubble, OnlineBar, OnlineOverlay } from "../shared/Online";
 import { SeatPlates } from "../shared/SeatPlates";
+import { PlateStack } from "../shared/PlateStack";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
@@ -320,7 +321,7 @@ export function TicTacToe({ locale }: { locale: Locale }) {
         ) : undefined
       }
     >
-      {online && <SeatPlates className={s.plates} table={table} locale={locale} colors={TTT_SEATS} who="them" piece={plateMark} />}
+      <PlateStack on={online} top={<SeatPlates className={s.plates} table={table} locale={locale} colors={TTT_SEATS} who="them" piece={plateMark} />} bottom={<SeatPlates className={s.plates} table={table} locale={locale} colors={TTT_SEATS} who="me" piece={plateMark} />}>
       <div className={`${s.board} ${online ? s.withPlates : ""}`}>
         <div className={s.cells} role="grid" aria-label={gameName("tictactoe", locale)}>
         <div className={s.grid} aria-hidden="true">
@@ -350,7 +351,7 @@ export function TicTacToe({ locale }: { locale: Locale }) {
         ))}
         </div>
       </div>
-      {online && <SeatPlates className={s.plates} table={table} locale={locale} colors={TTT_SEATS} who="me" piece={plateMark} />}
+      </PlateStack>
       {online && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
       <Particles ref={particles} />
     </GameShell>

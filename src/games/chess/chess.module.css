@@ -889,3 +889,22 @@
     --bw: min(600px, max(320px, calc(100dvh - 390px)), calc(100cqw - 290px));
   }
 }
+/* the plates join the board as one piece (29 Nov 2026): no gap, the rim squared where they meet */
+.layout:has(.plateRow) {
+  row-gap: 0;
+}
+.layout:has(.plateRow) .boardWrap {
+  margin-bottom: 0;
+  border-radius: 0;
+}
+.plateRow {
+  --plate-r: 12px;
+}
+:global(html.gl-full) [data-room-table] .layout:has(.plateRow) {
+  --bw: min(calc(var(--room-w, 600px) - 16px), calc(var(--room-h, 700px) - 150px));
+}
+@media (min-width: 900px) {
+  :global(html.gl-full) [data-room-table] .layout:has(.plateRow) {
+    --bw: min(calc(var(--room-h, 700px) - 140px), calc(var(--room-w, 900px) - 320px));
+  }
+}
