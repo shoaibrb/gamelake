@@ -1841,7 +1841,7 @@ artifact 667041fe…); the big-head kafa topu version and a full STADIUM footbal
 host)`, three.js via import() behind the start screen): court, Tripo/Mixamo players (`public/streetfootball/`, SOURCE.txt; red you / teal the
 other side), ball, the Hops brain (`hops()`, `AIL`), kicks/volleys/headers/slides/bicycle kicks, the Super bar, fouls (2nd yellow, 3rd red = a
 free goal). Inputs are latched. Test hooks `window.__st` (sim, endNow, running, score, ball, P, opt) with `__GL_TEST__`.
-- HUD (Shoaib approved the mockup "Street Football: HUD and screens", artifact 630d46db…, 29 Nov 2026: "like Rooftop Scramble and Ragdoll
+- No Hops in the HUD (Shoaib, 29 Nov 2026: redundant, no Teach me in a match). HUD (Shoaib approved the mockup "Street Football: HUD and screens", artifact 630d46db…, 29 Nov 2026: "like Rooftop Scramble and Ragdoll
   Ruckus", no bar or side panel): round glass buttons (Menu + Hops' face top left, AudioMenu + full screen top right), the slanted scoreboard
   top middle (red You plate, chalk scores, ink clock, teal opponent plate with a flag and cards), two 10-segment Super bars low in the corners
   (sun glow when full), keys line for the first 8 s (`keysOn`), GOAL! as a sun stencil. Phones: thumb pads (◀ ▶ left; big Kick with Slide/
@@ -1859,11 +1859,14 @@ free goal). Inputs are latched. Test hooks `window.__st` (sim, endNow, running, 
   (tape, scoreboard, stat tiles you red / them teal, XP, Rematch / New opponent / Menu / share); phones on their side get a smaller size.
 - Online 1v1 with a friend: live plugin `tables/src/plugins/streetfootball.ts` (hz 0, relay; friendsOnly, no table fillers): seat 0 runs the
   match and sends state ~30/s, seat 1 sends its keys as counters; score, cards and clock are the host's.
-- SEO (29 Nov 2026, Shoaib: gather the audience for the stadium game): slugs on each market's street-football name (es futbol-callejero, pt
-  futebol-de-rua, tr sokak-futbolu, fr foot-de-rue, de strassenfussball, it calcio-di-strada, pl pilka-uliczna, nl straatvoetbal, sv
-  gatufotboll, ja street-soccer; old /<seg>/street-football/ 301), titles (`gameSeo.streetfootball`) lead with the head football term (US soccer
-  games, BR jogo de futebol, JP サッカーゲーム, TR futbol oyunları …; numbers in games.ts). When the stadium game ships, move the head terms to it
-  or to a football hub BY TITLE ONLY: this page's slugs stay. `indexIn` = the 10 markets over 900 (not pl, ko).
+- SEO (Ahrefs, Wojciech workspace, 29 Nov 2026; Shoaib: gather the audience for the stadium game): the street-football names have
+  no searches of their own (US 300; FR "foot de rue" is the cartoon Foot 2 Rue; BR "x1 futebol" the real sport), so en is
+  /games/1v1-soccer/ on "1 on 1 soccer" 1.9K KD 0 + "1v1 soccer" 800 KD 0 (old /games/street-football/ 301s), and every other
+  market's title (`gameSeo.streetfootball`) leads with its head term (JP サッカーゲーム 40K KD 1, TR futbol oyunları 15K KD 0, IT giochi
+  di calcio 4.3K KD 3, SE fotbollsspel 1.1K KD 0, PL gry piłkarskie 900 KD 0, KR 축구게임 1.1K KD 3 …; table in games.ts). Indexed in
+  all 12. Other slugs stay on the street names: when the stadium game ships, a football hub takes the head-term ADDRESSES and the
+  head terms move there by title. Saved for the big-head version: head soccer 38K KD 25, kafa topu 7.3K KD 1 (both game brands:
+  don't name a page after them), football heads 450 KD 5, cabezones 800 KD 2. Penalty terms belong to Penalty Shootout.
 - Tests `/home/claude/tests/sf/play2.py <base> pc|ph` (Play → finding → match → end → Rematch keeps the rival → Menu), `net.py` (wrangler dev
   8788 + pages dev 8790: friend's code, both running, a goal syncs, both end cards), `cover.py`.
 
@@ -2045,8 +2048,10 @@ Effects and music stay separate switches; music never goes through the effects g
 Three-Legged Dash, Huddle Up, Cinder Cove and Scribble Scuffle play on a phone held sideways only. While a touch screen is upright during play, the shared
 `TurnSideways` card (`src/games/shared/TurnSideways.tsx`, 12 locales, portalled, in the game's colours via `look`) covers the screen;
 same-device play waits behind it (each game stops its own clock: `upright`/`uprightRef`), online can't wait so the card only asks to
-turn. The tap that starts play calls `lockLandscape()` (works where the browser allows it, not on iPhones). Start cards stay usable
-upright. A new landscape game uses the same pair; upright-only games use `Upright` / `UPRIGHT` instead.
+turn. The tap that starts play calls `lockLandscape()` (works where the browser allows it, not on iPhones). HARD RULE (Shoaib, 29 Nov
+2026: a sideways game opened upright "looks broken"): the card shows from the first screen, start card included, whenever a phone is
+upright, never only during play (Street Football, Drift, Dirt Flip, Huddle Up, Cinder Cove, Three-Legged Dash, Scribble Scuffle and the
+`landscape` card rooms). Thumb pads are sized off the screen's short side (`svh`), never off a HUD scale, ≥ 64 px a button with gaps. A new landscape game uses the same pair; upright-only games use `Upright` / `UPRIGHT` instead.
 Turning a phone in full screen (21 Nov 2026, iPhones showed only the sky of all three): iOS fires resize BEFORE the new layout, so a height
 measured on resize kept the upright one. `useCozy` now uses `useFullHeight` (edgeFrame.ts), which follows the stage with a ResizeObserver and
 looks again 120/350/800 ms after resize/orientationchange. Never size a full-screen root from a resize event alone. Test:

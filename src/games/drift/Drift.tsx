@@ -1198,7 +1198,7 @@ export function Drift({ locale }: { locale: Locale }) {
         )}
       </div>
       <Particles ref={particles} />
-      {upright && playing && !peek && (
+      {upright && !peek && (
         <TurnSideways locale={locale} name={gameName("drift", locale)} waits={!online} look={{ bg: "linear-gradient(180deg, #0b0820, #1c0f3a 60%, #3a1050)", ink: "#f4f1ff", card: "#140d2b", line: "#ff3da5", font: '"Michroma", system-ui, sans-serif' }} />
       )}
     </GameShell>

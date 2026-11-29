@@ -3519,11 +3519,11 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     },
   },
   streetfootball: {
-    // Titles lead with each market's head football term (a stadium football game follows: this page gathers that audience
-    // first; numbers next to the game in games.ts). Slugs stay on the street-football names.
+    // Titles lead with each market's head football term, English with 1 on 1 soccer (a stadium football game follows: this page
+    // gathers that audience first; Ahrefs numbers next to the game in games.ts).
     en: {
-      title: "Street Football: Free 1v1 Soccer Game Online",
-      description: "A free 3D soccer game in your browser: 1v1 street football in a warehouse. Head it, volley it, slide in and fire a super shot. Play now or invite a friend.",
+      title: "1v1 Soccer: Play 1 on 1 Soccer Online Free",
+      description: "1 on 1 soccer in 3D, free in your browser: street football in a warehouse. Head it, volley it, slide in and fire a super shot. Find an opponent in seconds or invite a friend.",
     },
     pt: {
       title: "Jogo de Futebol de Rua 1x1 Online Grátis",
@@ -3560,6 +3560,14 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     sv: {
       title: "Fotbollsspel: Gatufotboll 1 mot 1 online gratis",
       description: "Gratis fotbollsspel i 3D i webbläsaren: gatufotboll 1 mot 1 i ett lagerhus. Nicka, volleya, glidtackla och skjut ett superskott. Ingen nedladdning.",
+    },
+    pl: {
+      title: "Gry piłkarskie: Piłka nożna 1 na 1 online za darmo",
+      description: "Darmowa gra piłka nożna w 3D w przeglądarce: piłka uliczna 1 na 1 w magazynie. Główka, wolej, wślizg i superstrzał. Bez pobierania.",
+    },
+    ko: {
+      title: "축구게임 무료: 1대1 스트리트 축구 온라인",
+      description: "브라우저에서 바로 하는 무료 3D 축구게임이에요. 창고 코트에서 1대1. 헤딩, 발리, 슬라이딩, 슈퍼 슛으로 겨뤄요. 설치 없이 바로.",
     },
   },
   go: {

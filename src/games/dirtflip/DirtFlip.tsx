@@ -719,7 +719,7 @@ export function DirtFlip({ locale }: { locale: Locale }) {
               />
             )}
           </div>
-          {phase === "play" && coarse && !land && <TurnSideways locale={locale} name={t.title} waits={!race} look={{ bg: "linear-gradient(180deg, #13213d, #1f3d73)", ink: "#fff4dc", card: "#13213d", line: "#b6f23a", font: '"Russo One", system-ui, sans-serif' }} />}
+          {coarse && !land && <TurnSideways locale={locale} name={t.title} waits={!race} look={{ bg: "linear-gradient(180deg, #13213d, #1f3d73)", ink: "#fff4dc", card: "#13213d", line: "#b6f23a", font: '"Russo One", system-ui, sans-serif' }} />}
         </div>
         {race && phase === "play" && (
           <div className={cz.dock}>

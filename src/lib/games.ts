@@ -1728,14 +1728,18 @@ export const games: Game[] = [
     playtest: true,
     art: "streetfootball",
     category: "arcade",
-    // SEO (29 Nov 2026, Shoaib: a full stadium football game comes later, so gather that audience now): slugs on each market's own
-    // name for street football (they stay when the stadium game comes), titles in gameTitles.ts lead with the market's head football
-    // term. Ahrefs (project docs gamelake-beat-poki-2026-11-28, gamelake-12-market-game-opportunities): US soccer games 91K KD 71,
-    // BR jogo de futebol 60K KD 28, JP サッカーゲーム 40K KD 1, TR futbol oyunları 15K KD 0, ES juegos de futbol 9.7K KD 22,
-    // FR jeux de foot 5.2K KD 8, DE 4.5K KD 28, IT giochi di calcio 4.3K KD 3, NL 1.4K, SE 1.1K KD 0. PL and KR under 900: not indexed.
-    indexIn: ["en", "pt", "ja", "tr", "es", "fr", "de", "it", "nl", "sv"],
+    // SEO (Ahrefs, Wojciech workspace, 29 Nov 2026; a full stadium football game comes later, so this page gathers the football
+    // audience now and a football hub takes the head terms when that game ships). The street-football names have no searches of
+    // their own (US street football 300, FR foot de rue = the cartoon Foot 2 Rue, BR x1 futebol = the real-life sport, TR sokak
+    // futbolu 80), so: en is on "1 on 1 soccer" 1.9K KD 0 + "1v1 soccer" 800 KD 0 (portals' game searches); every other title
+    // leads with its market's head term: JP サッカーゲーム 40K KD 1, BR jogo de futebol 60K KD 31, TR futbol oyunları 15K KD 0 +
+    // futbol oyunu 5.2K KD 1, ES juegos de futbol 9.7K KD 22, MX 8.2K KD 16, FR jeux de foot 5.2K KD 12 + jeu de foot 2.2K KD 8,
+    // DE fußball spiele 4.5K KD 33 (mostly fixtures), IT giochi di calcio 4.3K KD 3 + giochi calcio 2.4K KD 3, NL voetbal
+    // spelletjes 1.4K KD 18, KR 축구게임 1.1K KD 3, SE fotbollsspel 1.1K KD 0, PL gry piłka nożna / gry piłkarskie 900 KD 0.
+    // Other slugs stay on the street names so the hub can have the head-term addresses later.
+    indexIn: ["en", "pt", "ja", "tr", "es", "fr", "de", "it", "pl", "nl", "sv", "ko"],
     name: { en: "Street Football", es: "Fútbol callejero", pt: "Futebol de rua", tr: "Sokak Futbolu", fr: "Foot de rue", de: "Straßenfußball", it: "Calcio di strada", pl: "Piłka uliczna", nl: "Straatvoetbal", sv: "Gatufotboll", ja: "ストリートサッカー", ko: "스트리트 축구" },
-    slug: { en: "street-football", es: "futbol-callejero", pt: "futebol-de-rua", tr: "sokak-futbolu", fr: "foot-de-rue", de: "strassenfussball", it: "calcio-di-strada", pl: "pilka-uliczna", nl: "straatvoetbal", sv: "gatufotboll", ja: "street-soccer", ko: "street-football" },
+    slug: { en: "1v1-soccer", es: "futbol-callejero", pt: "futebol-de-rua", tr: "sokak-futbolu", fr: "foot-de-rue", de: "strassenfussball", it: "calcio-di-strada", pl: "pilka-uliczna", nl: "straatvoetbal", sv: "gatufotboll", ja: "street-soccer", ko: "street-football" },
     blurb: {
       en: "A 1v1 kickabout in a warehouse: head it, volley it, slide in and fire a super shot. Find an opponent in seconds or send a friend a link.",
       es: "Un 1 contra 1 en un almacén: cabecea, volea, entra en barrida y lanza un súper tiro. Encuentra rival en segundos o envía un enlace a un amigo.",

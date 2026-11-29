@@ -457,7 +457,7 @@ export function RoomFrame({
       </div>
 
       {!room.barBelow && below ? <div className={r.dock}>{below}</div> : null}
-      {room.landscape && upright && !showStart && (
+      {room.landscape && upright && (
         <TurnSideways
           locale={locale}
           name={room.title}

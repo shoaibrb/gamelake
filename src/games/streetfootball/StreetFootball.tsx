@@ -18,7 +18,6 @@ import { useTable } from "../shared/useTable";
 import { useOnlineRound } from "../shared/useOnlineRound";
 import { toggleFull, useFull, useFullHeight, useSideways, useUprightPhone } from "../shared/edgeFrame";
 import { AudioMenu } from "../shared/AudioMenu";
-import { HopChip } from "../shared/HopChip";
 import { useLoadProgress } from "../shared/loadProgress";
 import { saveTier, tierFor, type Tier } from "../shared/gpuTier";
 import { finishVs } from "../shared/vs";
@@ -62,7 +61,7 @@ export function StreetFootball({ locale }: { locale: Locale }) {
   const [ctl, setCtl] = useState(false);
   const [rival, setRival] = useState<Rival | null>(null);
   const [online, setOnline] = useState(false);
-  const [slots, setSlots] = useState<{ hop: HTMLElement | null; audio: HTMLElement | null }>({ hop: null, audio: null });
+  const [slots, setSlots] = useState<{ audio: HTMLElement | null }>({ audio: null });
   const [profile, setProfile] = useState<Profile | null>(null);
   const [end, setEnd] = useState<EndCard | null>(null);
   const ended = useRef<Ended | null>(null);
@@ -124,7 +123,7 @@ export function StreetFootball({ locale }: { locale: Locale }) {
           touch: coarse,
           ready: () => {
             setReady(true);
-            setSlots({ hop: el.querySelector<HTMLElement>('[data-sf="hop"]'), audio: el.querySelector<HTMLElement>('[data-sf="audio"]') });
+            setSlots({ audio: el.querySelector<HTMLElement>('[data-sf="audio"]') });
           },
           failed: () => setFailed(true),
           send: (d: unknown) => tableRef.current.send({ t: "live", d }),
@@ -450,7 +449,6 @@ export function StreetFootball({ locale }: { locale: Locale }) {
         onContextMenu={(e) => e.preventDefault()}
       >
         <div ref={rootRef} className={s.root} />
-        {slots.hop && createPortal(<HopChip quiet className={s.hop} />, slots.hop)}
         {slots.audio && createPortal(<AudioMenu locale={locale} className="ib" track={t.track} />, slots.audio)}
         {showStart && (
           <div className={s.start} ref={cardRef} data-peek={peek || undefined}>
@@ -523,7 +521,7 @@ export function StreetFootball({ locale }: { locale: Locale }) {
           </div>
         )}
       </div>
-      {touch && upright && (phase === "play" || online) && (
+      {touch && upright && (
         <TurnSideways locale={locale} name={t.title} waits={!online} look={{ bg: "#0b1620", ink: "#f7f5ef", card: "#10202e", line: "#ffc531" }} />
       )}
     </GameShell>

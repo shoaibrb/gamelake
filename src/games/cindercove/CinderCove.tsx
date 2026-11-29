@@ -650,7 +650,7 @@ export function CinderCove({ locale }: { locale: Locale }) {
             </>
           )}
         </div>
-        {showGame && coarse && !land && (
+        {coarse && !land && (
           <TurnSideways locale={locale} name={x.title} waits={!online} look={{ bg: "linear-gradient(180deg, #111632, #28315e 60%, #3b3566)", ink: "#f4efe6", card: "#1c1a2a", line: "#ff9a4a", font: '"Lilita One", system-ui, sans-serif' }} />
         )}
       </div>

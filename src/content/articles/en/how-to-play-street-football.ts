@@ -27,7 +27,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "On a phone, turn it on its side and use the round buttons on the screen: move on the left, Kick, Jump, Head and Slide on the right. Press **Play** and you are matched with an opponent in a few seconds, or send a friend the link on the start screen. [Play Street Football](/games/street-football/) now.",
+          text: "On a phone, turn it on its side and use the round buttons on the screen: move on the left, Kick, Jump, Head and Slide on the right. Press **Play** and you are matched with an opponent in a few seconds, or send a friend the link on the start screen. [Play Street Football](/games/1v1-soccer/) now.",
         },
       ],
     },

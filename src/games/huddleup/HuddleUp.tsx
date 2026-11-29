@@ -745,7 +745,7 @@ export function HuddleUp({ locale }: { locale: Locale }) {
           <canvas ref={canvasRef} className={s.canvas} role="img" aria-label={x.title} />
           {showGame && coarse && land && pads2}
         </div>
-        {showGame && coarse && !land && (
+        {coarse && !land && (
           <TurnSideways locale={locale} name={x.title} waits={!online} look={{ bg: "linear-gradient(180deg, #ffe2b8, #ffb08a 60%, #ff9a84)", ink: "#4a2230", card: "#fff4e6", line: "#4a2230", font: '"Fredoka", system-ui, sans-serif' }} />
         )}
       </div>

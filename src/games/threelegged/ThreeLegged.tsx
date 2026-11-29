@@ -833,7 +833,7 @@ export function ThreeLegged({ locale }: { locale: Locale }) {
           {showGame && coarse && land && pads2}
           {showGame && breakCard}
         </div>
-        {showGame && coarse && !land && (
+        {coarse && !land && (
           <TurnSideways locale={locale} name={x.title} waits={!online} look={{ bg: "linear-gradient(180deg, #8fd0f5, #aee0f8 55%, #62bb52 55.2%, #4aa64a)", ink: "#1f2a44", card: "#fff", line: "#1f2a44", font: '"Baloo 2", system-ui, sans-serif' }} />
         )}
       </div>

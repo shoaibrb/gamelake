@@ -35,7 +35,7 @@ export function mountStreet(root, host) {
   root.innerHTML = `
 <canvas aria-label="${esc(t.court)}"></canvas>
 <div class="hud">
-  <div class="tl"><button class="ib" data-sf="menu" aria-label="${esc(t.menu)}">${ICON.menu}</button><span data-sf="hop"></span></div>
+  <div class="tl"><button class="ib" data-sf="menu" aria-label="${esc(t.menu)}">${ICON.menu}</button></div>
   <div class="sb"><div class="a"><span class="nm" data-sf="nA"></span></div><div class="n"><span data-sf="sA">0</span></div><div class="mid"><b data-sf="clk">1:30</b><span data-sf="half"></span></div><div class="n"><span data-sf="sB">0</span></div><div class="b"><span class="nm" data-sf="nB"></span></div></div>
   <div class="tr"><span data-sf="audio"></span><button class="ib" data-sf="full" aria-pressed="false" aria-label="${esc(t.full)}">${ICON.full}</button></div>
   <div class="super l" data-sf="mA"><b>${esc(t.superLbl)}</b><span class="segs r" data-sf="mAi"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>

@@ -413,18 +413,24 @@
 .root:global(.touch) :global(.keys) {
   display: none;
 }
+/* Thumb pads are sized off the screen's short side, not the HUD's --k (Shoaib, 29 Nov 2026: on a phone they were small and
+   crammed): one unit ≈ 16 px on a 390 px tall phone; moves 74 px, actions 64 px, Kick 96 px, with clear gaps between them. */
+.root :global(.pads) {
+  font-size: clamp(13px, 4.1svh, 20px);
+}
 .root :global(.pads button) {
   pointer-events: auto;
   position: absolute;
-  width: 4.4em;
-  height: 4.4em;
+  width: 4em;
+  height: 4em;
   border-radius: 50%;
-  border: 2px solid rgba(247, 245, 239, 0.3);
+  border: 2px solid rgba(247, 245, 239, 0.34);
   background: var(--glass);
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
   color: var(--chalk);
-  font: 800 0.95em "Barlow Condensed", system-ui, sans-serif;
+  font-family: "Barlow Condensed", system-ui, sans-serif;
+  font-weight: 800;
   text-transform: uppercase;
   touch-action: none;
   display: flex;
@@ -436,41 +442,46 @@
   background: rgba(247, 245, 239, 0.3);
 }
 .root :global(.pads svg) {
-  width: 1.8em;
-  height: 1.8em;
+  width: 1.7em;
+  height: 1.7em;
 }
 .root :global(.pads .mv button) {
-  bottom: calc(1.1em + env(safe-area-inset-bottom));
+  width: 4.6em;
+  height: 4.6em;
+  bottom: calc(1.4em + env(safe-area-inset-bottom));
 }
 .root :global(.pads .mv button:first-child) {
-  left: calc(1.3em + env(safe-area-inset-left));
+  left: calc(1.4em + env(safe-area-inset-left));
 }
 .root :global(.pads .mv button:last-child) {
-  left: calc(6.4em + env(safe-area-inset-left));
+  left: calc(7.3em + env(safe-area-inset-left));
 }
 .root :global(.pads .act button) {
-  right: calc(var(--r, 1.2em) + env(safe-area-inset-right));
-  bottom: calc(var(--b, 1em) + env(safe-area-inset-bottom));
+  right: calc(var(--r, 1.4em) + env(safe-area-inset-right));
+  bottom: calc(var(--b, 1.4em) + env(safe-area-inset-bottom));
 }
 .root :global(.pads .kick) {
-  width: 6em;
-  height: 6em;
+  /* its own em is 1.15 units: 5.2em = 6 units */
+  width: 5.2em;
+  height: 5.2em;
   background: var(--red);
   border-color: #ff9a84;
-  box-shadow: 0 0.35em 0 #7d2014;
-  font-size: 1.2em;
+  box-shadow: 0 0.3em 0 #7d2014;
+  font-size: 1.15em;
   color: #fff;
+  --r: 1.05em;
+  --b: 1.05em;
 }
 .root :global(.pads .sl) {
   --r: 8.5em;
-  --b: 0.8em;
+  --b: 1.2em;
 }
 .root :global(.pads .hd) {
-  --r: 7.5em;
-  --b: 6em;
+  --r: 7.6em;
+  --b: 6.6em;
 }
 .root :global(.pads .jp) {
-  --r: 2.2em;
+  --r: 2.4em;
   --b: 8.6em;
 }
 .root:global(.touch) :global(.super) {
