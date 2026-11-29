@@ -539,6 +539,14 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
   // The Hardest Game (Ahrefs 26 Nov 2026): US "worlds hardest game" 26K KD 67 is a brand (never our title), generic: the hardest game
   // 3.3K KD 67, hardest game 2.6K, hardest game in the world 2.2K; TR dünyanın en zor oyunu 7.0K KD 0; ES el juego mas dificil del mundo
   // 1.3K KD 19 (MX 1.2K); JP 世界一難しいゲーム 1.1K KD 0; BR jogo mais difícil do mundo 900 KD 0 (+ o jogo … 500). Every other market < 900.
+  armory: {
+    // Ahrefs 29 Nov 2026: US gun games 21K KD 67 (+ gun game 8.3K KD 72): the name leads, the head term follows. The other
+    // markets' terms (games.ts) wait until the game's own text is translated.
+    en: {
+      title: "Armory Range: Gun Game, Upgrade Guns and Shoot",
+      description: "A free first-person gun game: buy guns, put two of the same gun together to make a better one, from a pistol to a minigun, and clear the range with headshots and perfect reloads. No download.",
+    },
+  },
   hardest: {
     en: {
       title: "The Hardest Game in the World? Play 40 Levels Free",

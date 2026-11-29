@@ -69,6 +69,7 @@ import puddleHowToPlay from "./en/how-to-play-puddle-to-sea";
 import starseedHowToPlay from "./en/how-to-play-starseed";
 import candyHowToPlay from "./en/how-to-play-candy-counter";
 import lanternHowToPlay from "./en/how-to-play-lantern-night";
+import armoryHowToPlay from "./en/how-to-play-armory-range";
 import bestIdleGames from "./en/best-idle-games";
 import dominoesHowToPlay from "./en/how-to-play-dominoes";
 import jigsawBeginners from "./en/how-to-do-a-jigsaw-puzzle";
@@ -379,6 +380,7 @@ export const articles: Article[] = [
   starseedHowToPlay,
   candyHowToPlay,
   lanternHowToPlay,
+  armoryHowToPlay,
   bestIdleGames,
   fourInARowOnline,
   seaBattleStrategy,
