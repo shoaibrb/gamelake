@@ -4748,3 +4748,5 @@ looks and screens" (https://claude.ai/artifact/B8W2YG71rb9WUnMFiMUoUu): off-whit
   knowledge quiz" word for word (UK daily general knowledge quiz 400 KD 16, daily quiz uk 2.7K). Don't chase "quiz of the day" (UK 55K, KD 35,
   branded: quizoftheday.co.uk owns it). (2) Ask Shoaib, then request indexing in Search Console (built-in browser) for the game page in its
   indexed languages and the guide in its 9 languages; Google takes only a handful of manual requests a day. Delete this line when done.
+- Tools backup (bank builder, guides, cover, question guide gen.py, tests): `Documents\GameLake\backups\tools\gk-tools-2026-11-30.zip`
+  on Shoaib's PC; unzip into /home/claude (the workspace's tools/ and tests/ folders don't survive sessions).
