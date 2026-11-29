@@ -307,29 +307,34 @@ export function mountGoalkeeper(canvas: HTMLCanvasElement, host: GkHost): GkApi 
       } else if (hit === "net") {
         stadium.netHit(new THREE.Vector3(b.p.x, b.p.y, b.p.z), Math.min(1.3, Math.hypot(b.v.x, b.v.y, b.v.z) / 6 + 0.5));
       }
-      if (!s.verdict && b.t - s.lastTouch > 0.05) {
+      {
         const parts = keeper.parts((i + 1) / n);
-        if (testing && b.p.z < 0.4)
+        if (testing && b.p.z < 0.4 && !s.verdict)
           for (const q of parts) {
             const g = Math.hypot(b.p.x - closest(b.p, q.a, q.b).c.x, b.p.y - closest(b.p, q.a, q.b).c.y, b.p.z - closest(b.p, q.a, q.b).c.z) - q.r - BALL_R;
             if (g < near.d) near = { d: g, kind: q.kind, t: b.t, y: b.p.y, z: b.p.z };
           }
-        const tch = contact(b, parts, keeper.act);
-        if (tch) {
+        // right after a touch, and once the shot is decided, the ball still can't pass through him
+        const tch = b.t - s.lastTouch <= 0.05 ? contact(b, parts, keeper.act, true) : contact(b, parts, keeper.act);
+        if (tch && s.verdict) {
+          s.lastTouch = b.t;
+          if (tch.how === "catch" || tch.how === "grab" || tch.how === "scoop") contact(b, parts, keeper.act, true);
+        } else if (tch) {
           s.lastTouch = b.t;
           s.touched = tch;
           if (!s.best || rank(tch) > rank(s.best)) s.best = tch;
           if (tch.how === "catch" || tch.how === "grab" || tch.how === "scoop") {
             if (b.p.z > BALL_R) {
               decide("spilled");
+              contact(b, parts, keeper.act, true);
             } else {
               s.held = true;
               keeper.holding = true;
+              keeper.grip(new THREE.Vector3(b.p.x, b.p.y, b.p.z), tch.side, !!tch.both || tch.how !== "grab");
               decide("caught");
+              break;
             }
-            break;
-          }
-          gkSfx(tch.how === "fingertip" ? "tip" : tch.how === "block" ? "block" : "parry");
+          } else gkSfx(tch.how === "fingertip" ? "tip" : tch.how === "block" ? "block" : "parry");
         }
       }
       // over the goal line
