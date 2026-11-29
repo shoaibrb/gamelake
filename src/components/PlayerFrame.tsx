@@ -195,7 +195,11 @@ export function PlayerFrame({
     }
     const sel = full ? "[data-player-tools]" : "[data-player-tools][data-page-tools]";
     const find = () => {
-      const el = box.querySelector<HTMLElement>(sel);
+      // the game's own slot (in its HUD or bar) comes after the shell's row in the page: the last one wins. An own-frame game
+      // hides the shell's row in full screen, so without a slot of its own the button sits there unseen and the game's own
+      // full-screen button is the way out (never a band or a floating button over the game)
+      const all = box.querySelectorAll<HTMLElement>(sel);
+      const el = all.length ? all[all.length - 1] : null;
       setSlot((cur) => (cur === el ? cur : el));
     };
     find();

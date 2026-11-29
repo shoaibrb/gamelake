@@ -1091,6 +1091,15 @@ play field IS the frame's table: it fills it edge to edge, with no border, ring,
 (Dino Run, Whack-a-Mole had gold rings). Where the field has a fixed shape, the table hugs it (`min-height: 0`), and in full screen
 it fills the width and trims only scenery that never holds play (Dino Run trims the top of its sky), or stands in a background
 that matches its own art (Whack-a-Mole's stall in the night sky).
+**HARD RULE: no game uses the old full-screen style, and nothing squashes a game in full screen (Shoaib, 29 Nov 2026: Street
+Football showed the old band with a second exit button over its HUD and was shrunk, "the game's own full screen is rendered
+useless").** Every game owns its full screen: it passes `room=`, `velvet=` or `hopInside` to GameShell, draws its own full-screen
+button (enter AND exit: `toggleFull` / `gl-want-full` / `gl-want-exit`, the Cozy bar or a `data-player-tools` slot in its own HUD), and
+in full screen fills the screen edge to edge at its real size. shell.module.css does the rest for every `hopInside` game at once (the
+shell's row never shows, the player frame adds no padding, no scaling); PlayerFrame puts its exit into the game's own LAST
+`[data-player-tools]` slot, so it never draws a band or a floating button. `node scripts/games/fullscreen.mjs` (in the release check)
+fails a game that breaks this; `/home/claude/tests/fsrule/scan.py ph|pu|pc [slugs]` (out/ on 8791) checks every game page in full screen
+(no shell row, root = the whole screen, no second exit button).
 **HARD RULE: full screen has NO rounded corners (Shoaib, 21 Nov 2026).** In full screen every game (new games and revamps) fills the
 screen edge to edge with square corners: no `border-radius` on the root, the scene layer or any wrapper while `html.gl-full` is set
 (`--scene-radius: 0`, `.look.look` rules), or the navy page colour leaks through the corners. Check a full-screen phone and desktop

@@ -102,6 +102,8 @@
 }
 .root :global(.tr) {
   right: 1.5em;
+  /* sound and full screen stay usable over the start screen and the end screen (the start sits at z 7) */
+  z-index: 9;
 }
 .hop {
   width: 3.4em;
@@ -1078,4 +1080,15 @@
 .end :global([data-skin-foot]) :global(a),
 .end :global([data-skin-foot]) :global(button) {
   color: #f7f5ef;
+}
+
+/* the game's own full-screen button: in full screen it shows the exit corners and is the only way out (no shell band) */
+.root :global([data-sf="full"] .fout) {
+  display: none;
+}
+:global(html.gl-full) .root :global([data-sf="full"] .fin) {
+  display: none;
+}
+:global(html.gl-full) .root :global([data-sf="full"] .fout) {
+  display: inline;
 }

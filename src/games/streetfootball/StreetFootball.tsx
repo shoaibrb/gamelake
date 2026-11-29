@@ -147,6 +147,10 @@ export function StreetFootball({ locale }: { locale: Locale }) {
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+  // the HUD's full-screen button says whether it leaves or enters
+  useEffect(() => {
+    rootRef.current?.querySelector('[data-sf="full"]')?.setAttribute("aria-pressed", full ? "true" : "false");
+  }, [full, ready]);
   const onlineRef = useRef(online);
   onlineRef.current = online;
 

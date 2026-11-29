@@ -84,6 +84,8 @@ add("INFO", "Changes", `${files.length} files since ${base.slice(0, 7)}`);
     ["node scripts/scribble/sim.mjs --check", "Scribble Scuffle's table fight matches the page's"],
     // game text cut per language (src/lib/localeSlices.ts): which records are safe to cut follows the code that reads them
     ["npx tsx scripts/i18n/analyze.ts --check", "Game text cut per language matches who reads it"],
+    // HARD RULE: every game owns its full screen (own bar/HUD and button, no shell row, nothing squashed)
+    ["node scripts/games/fullscreen.mjs", "Every game owns its full screen"],
   ]) {
     const r2 = run(cmd);
     add(r2.status === 0 ? "PASS" : "FAIL", label, r2.status === 0 ? "" : (r2.stdout || r2.stderr).trim());

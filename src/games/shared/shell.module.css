@@ -897,3 +897,25 @@ a.endSponsor:focus-visible {
 :global(html:not(.gl-full)) .topIn {
   display: none;
 }
+
+/* HARD RULE (Shoaib, 29 Nov 2026: Street Football's full screen showed the old band with a second exit button over the game and
+   squashed it): a game with its own bar or HUD (`hopInside`: every own-frame game) owns full screen outright. The shell's row
+   never shows there, the player frame adds no padding or navy round it, and the game fills the screen edge to edge at its real size
+   (no scaling). Its own full-screen button leaves full screen (`gl-want-exit` / `toggleFull`); PlayerFrame's exit goes into the
+   game's own `[data-player-tools]` slot when it has one and is hidden otherwise. scripts/games/fullscreen.ts checks every game (release check). */
+:global(html.gl-full) .root[data-hop-in] {
+  height: 100%;
+  max-height: none;
+  gap: 0;
+  border-radius: 0;
+}
+:global(html.gl-full) .root[data-hop-in] > .topIn {
+  display: none;
+}
+:global(html.gl-full) .root[data-hop-in] > .stage {
+  flex: 1 1 auto;
+  border-radius: 0;
+}
+:global(html.gl-full) :global([data-player]):has(.root[data-hop-in]) {
+  padding: 0;
+}

@@ -20,7 +20,7 @@ const ICON = {
   menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
   l: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15 5l-8 7 8 7z"/></svg>',
   r: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 5l8 7-8 7z"/></svg>',
-  full: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',
+  full: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path class="fin" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="fout" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>',
 };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
@@ -37,7 +37,7 @@ export function mountStreet(root, host) {
 <div class="hud">
   <div class="tl"><button class="ib" data-sf="menu" aria-label="${esc(t.menu)}">${ICON.menu}</button><span data-sf="hop"></span></div>
   <div class="sb"><div class="a"><span class="nm" data-sf="nA"></span></div><div class="n"><span data-sf="sA">0</span></div><div class="mid"><b data-sf="clk">1:30</b><span data-sf="half"></span></div><div class="n"><span data-sf="sB">0</span></div><div class="b"><span class="nm" data-sf="nB"></span></div></div>
-  <div class="tr"><span data-sf="audio"></span><button class="ib" data-sf="full" aria-label="${esc(t.full)}">${ICON.full}</button></div>
+  <div class="tr"><span data-sf="audio"></span><button class="ib" data-sf="full" aria-pressed="false" aria-label="${esc(t.full)}">${ICON.full}</button></div>
   <div class="super l" data-sf="mA"><b>${esc(t.superLbl)}</b><span class="segs r" data-sf="mAi"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
   <div class="super r" data-sf="mB"><span class="segs t" data-sf="mBi"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b data-sf="mBn"></b></div>
   <div class="keys" data-sf="keys"></div>
