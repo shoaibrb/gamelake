@@ -558,7 +558,7 @@ export function GuessFootballer({ locale }: { locale: Locale }) {
           {hintText.map((h) => (
             <p key={h}>
               <span className={s.hopsMini}>
-                <HopFace mood="think" />
+                <HopFace mood="think" size={24} />
               </span>
               {h}
             </p>
@@ -615,7 +615,7 @@ export function GuessFootballer({ locale }: { locale: Locale }) {
   const hintBtn = !online && !inMatch && (
     <button type="button" className={s.hint} onClick={hint} disabled={!canHint}>
       <span className={s.hops}>
-        <HopFace mood="think" />
+        <HopFace mood="think" size={36} />
       </span>
       <span>
         <b>{t.hintFrom}</b>

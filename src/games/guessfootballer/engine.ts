@@ -152,7 +152,9 @@ export function hintOf(pre: Pre, run: Run, step: number): { kind: "num" | "lette
   const r = pre.db.p[run.a];
   const last = surname(r[0]);
   if (step === 0 && r[5] > 0) return { kind: "num", v: String(r[5]) };
-  return { kind: "letter", v: last.slice(0, 1).toUpperCase() };
+  // No shirt number known: the second hint gives two letters, so it never repeats the first.
+  const n = step > 0 && !(r[5] > 0) ? 2 : 1;
+  return { kind: "letter", v: last.slice(0, n).toUpperCase() };
 }
 
 /** The name a player goes by on a shirt: the surname with its particles, or the one name he uses. */
