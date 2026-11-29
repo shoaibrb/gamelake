@@ -4744,3 +4744,7 @@ looks and screens" (https://claude.ai/artifact/B8W2YG71rb9WUnMFiMUoUu): off-whit
   cultura generale 5.6K KD 0, FR 20 questions de culture générale avec réponse 7.4K KD 0, NL algemene kennis vragen 6.9K KD 0, BR perguntas
   de conhecimentos gerais 7.8K KD 17, JP 常識クイズ 6.8K KD 0 + 一般常識クイズ 6.3K KD 0 (the game holds 雑学クイズ 7.0K KD 0). No pl guide (only
   game-intent terms: quizy wiedzy ogólnej najnowsze 7.8K KD 0, now in the pl title). A new guide question must be checked against the bank.
+- TO DO with the next release that touches this game (left open 30 Nov 2026): (1) en description in gameSeo.gkquiz says "a daily general
+  knowledge quiz" word for word (UK daily general knowledge quiz 400 KD 16, daily quiz uk 2.7K). Don't chase "quiz of the day" (UK 55K, KD 35,
+  branded: quizoftheday.co.uk owns it). (2) Ask Shoaib, then request indexing in Search Console (built-in browser) for the game page in its
+  indexed languages and the guide in its 9 languages; Google takes only a handful of manual requests a day. Delete this line when done.
