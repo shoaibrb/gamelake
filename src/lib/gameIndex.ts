@@ -34,6 +34,7 @@ export const GAME_ROWS: readonly string[] = [
   "colorlines\t2\tColor Lines\tLíneas de Colores\tLinhas de Cores\tRenkli Toplar\tLignes de Couleurs\tFarbkugeln\tKulki\tLinee di Colori\tKleurballen\tFärgkulor\tカラーライン\t컬러 라인",
   "hardest\t3\tThe Hardest Game\tEl Juego Más Difícil\tO Jogo Mais Difícil\tEn Zor Oyun\tLe Jeu le Plus Dur\tDas Schwerste Spiel\tNajtrudniejsza Gra\tIl Gioco Più Difficile\tHet Moeilijkste Spel\tDet Svåraste Spelet\tいちばんむずかしいゲーム\t가장 어려운 게임",
   "scribble\t3\tScribble Scuffle\t\t\t\t\t\t\t\t\t\tスクリブル・スカッフル\t스크리블 스커플",
+  "armory\t3\tArmory Range\t\t\t\t\t\t\t\t\t\tアーモリー・レンジ\t아머리 레인지",
   "puddle\t4\tPuddle to Sea\tDel Charco al Mar\tDa Poça ao Mar\tSu Birikintisinden Denize\tDe la Flaque à la Mer\tVon der Pfütze zum Meer\tOd Kałuży do Morza\tDalla Pozzanghera al Mare\tVan Plas tot Zee\tFrån Pöl till Hav\t水たまりから海へ\t웅덩이에서 바다로",
   "starseed\t4\tStarseed\t\t\t\t\t\t\t\t\t\tスターシード\t스타시드",
   "candycounter\t4\tCandy Counter\t\t\t\t\t\t\t\t\t\tキャンディカウンター\t캔디 카운터",

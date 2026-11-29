@@ -1269,6 +1269,13 @@ export const SCENES: Record<string, Scene> = {
       ["rings", 94, 12, 90, 0, 0.05],
     ],
   },
+  // Armory Range: the range's dark concrete behind the canvas (shows only while the frame loads)
+  armory: {
+    c: ["#1b1d21", "#16171a", "#111214"],
+    ink: "#d9762b",
+    a: 0.04,
+    marks: [],
+  },
   // Scribble Scuffle: plain paper behind the pencil game (shows only while the frame loads)
   scribble: {
     c: ["#f6f1e4", "#f2ecdd", "#eee7d6"],

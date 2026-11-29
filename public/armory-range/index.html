@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Armory Range</title>
+<link rel="stylesheet" href="/fonts/footballgrid.css">
+<style>
+html,body{margin:0;height:100%;background:#141518;overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:none}
+canvas{display:block;width:100%;height:100%;cursor:none}
+canvas.ui{cursor:default}
+#load{position:fixed;inset:0;display:grid;place-items:center;color:#c9c4b8;font:600 15px Saira,system-ui,sans-serif;background:#141518}
+#load b{display:block;font:800 34px 'Saira Condensed',system-ui,sans-serif;color:#f2efe8;letter-spacing:.5px;text-align:center}
+#load i{display:block;margin:14px auto 0;width:180px;height:6px;border-radius:3px;background:#2a2d33;overflow:hidden}
+#load i::after{content:"";display:block;height:100%;width:var(--p,8%);background:#d9762b;transition:width .2s}
+</style>
+</head>
+<body>
+<div id="load"><div><b>Armory Range</b><i id="bar"></i></div></div>
+<canvas id="c" aria-label="Armory Range game"></canvas>
+<script type="module" src="./js/game.js"></script>
+</body>
+</html>

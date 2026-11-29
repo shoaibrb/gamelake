@@ -73,6 +73,7 @@ const Maze = dynamic(() => withSlices(import("@/games/maze/Maze")).then((m) => m
 const Hardest = dynamic(() => withSlices(import("@/games/hardest/Hardest")).then((m) => m.Hardest));
 const Puddle = dynamic(() => withSlices(import("@/games/puddle/Puddle")).then((m) => m.Puddle));
 const Scribble = dynamic(() => withSlices(import("@/games/scribble/Scribble")).then((m) => m.Scribble));
+const Armory = dynamic(() => withSlices(import("@/games/armory/Armory")).then((m) => m.Armory));
 const Starseed = dynamic(() => withSlices(import("@/games/starseed/Starseed")).then((m) => m.Starseed));
 const CandyCounter = dynamic(() => withSlices(import("@/games/candycounter/CandyCounter")).then((m) => m.CandyCounter));
 const LanternNight = dynamic(() => withSlices(import("@/games/lanternnight/LanternNight")).then((m) => m.LanternNight));
@@ -314,6 +315,8 @@ function GameSwitchInner({ id, locale, v, deck, fallback }: { id: string; locale
         <Puddle locale={locale} />
       ) : id === "scribble" ? (
         <Scribble locale={locale} />
+      ) : id === "armory" ? (
+        <Armory locale={locale} />
       ) : id === "starseed" ? (
         <Starseed locale={locale} />
       ) : id === "candycounter" ? (
