@@ -3,6 +3,7 @@
   "/covers/2048.webp": "/og/2048-40be2ee4f1.jpg",
   "/covers/airhockey.webp": "/og/airhockey-7c89644af7.jpg",
   "/covers/applegame.webp": "/og/applegame-d189acd609.jpg",
+  "/covers/armory.webp": "/og/armory-ed70359b47.jpg",
   "/covers/arrowwords.webp": "/og/arrowwords-b606d2da16.jpg",
   "/covers/backgammon.webp": "/og/backgammon-87e638077f.jpg",
   "/covers/batak.webp": "/og/batak-9be00fa801.jpg",
@@ -175,7 +176,7 @@
   "/covers/yutnori.webp": "/og/yutnori-616a5fbb99.jpg"
  },
  "sets": {
-  "cat-arcade": "/og/set-cat-arcade-adff36acf0.jpg",
+  "cat-arcade": "/og/set-cat-arcade-248226da78.jpg",
   "cat-board": "/og/set-cat-board-f70ba43e10.jpg",
   "cat-cards": "/og/set-cat-cards-5eec33df72.jpg",
   "cat-idle": "/og/set-cat-idle-ae6da33ba8.jpg",
@@ -197,6 +198,7 @@
   "/covers/2048.webp": "5a0f44744e",
   "/covers/airhockey.webp": "38d331a5ef",
   "/covers/applegame.webp": "babda40877",
+  "/covers/armory.webp": "f5299a1a22",
   "/covers/arrowwords.webp": "b78c67bf96",
   "/covers/backgammon.webp": "4dcc0830a2",
   "/covers/batak.webp": "27bdcd853e",

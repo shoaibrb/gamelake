@@ -1,0 +1,35 @@
+/* Armory Range: the canvas fills the frame edge to edge; the game draws its own HUD, armory and cards inside. */
+.look {
+  --scene-radius: 0;
+  background: #141518;
+  --cz-full-bg: #141518;
+}
+.root {
+  position: relative;
+  width: 100%;
+  height: clamp(560px, calc(100svh - 190px), 900px);
+  overflow: hidden;
+  background: #141518;
+}
+/* phones: the range and the armory stacked, ending above the tab bar */
+@media (max-width: 640px) {
+  .root {
+    height: clamp(600px, calc(100svh - 132px), 900px);
+  }
+}
+.frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+:global(html.gl-full) .look.look {
+  --scene-radius: 0;
+  border-radius: 0;
+}
+:global(html.gl-full) .root {
+  height: 100%;
+}
+.tools {
+  display: none;
+}

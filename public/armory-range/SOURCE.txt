@@ -1,0 +1,6 @@
+Armory Range art (internal note; nothing in the game names a maker).
+- Guns (img/g*.webp side views, img/fp*.webp first-person views) and the shooting range (img/range.webp): modelled, textured
+  and rendered for GameLake in Blender (Cycles), 29 Nov 2026. The Blender scripts are kept outside the repo (project docs, armory-blender).
+- The crew (img/e_*.webp sprite sheets): bodies and skeleton from Quaternius "Universal Base Characters" (Standard, CC0 1.0),
+  poses from Quaternius "Universal Animation Library" (Standard, CC0 1.0); all clothing, armour, masks, helmets, shields and
+  sidearms modelled for GameLake on top, own materials, rendered in the same Blender setup. CC0: no credit required.

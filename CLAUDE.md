@@ -1843,6 +1843,31 @@ pages dev (and a node sim for anything timed). Games that can't be played agains
    ones worth keeping to Shoaib's computer, `C:\Users\Shoaib\OneDrive\Documents\GameLake` (connected folder;
    screenshots in `screenshots\<game>\`, backups in `backups\`).
 
+## Armory Range (playtest, 29 Nov 2026)
+`public/armory-range/` (id `armory`, /games/armory-range/ in every language, `playtest: true`, `indexIn: ["en"]`, category arcade, new
+genre `shooting` (the FPS joins it later)). Shoaib's brief: a game like Poki's Stick Merge but our own (never the word "merge" or anything
+that sounds like a rip-off), first person with just the gun, an adult look (the toy/robot looks were rejected). Working name until the
+Ahrefs check. A static canvas game (plain JS module `js/game.js`, no build step) in a same-origin iframe from `src/games/armory/Armory.tsx`
+inside GameShell (`edge noCoach noAudio noMusic hopInside hideModes stats={null}`), like Scribble Scuffle: `{armory:"full"}` → the frame's
+full screen, `{armory:"round", won, mission}` → `recordGame` as practice (no board yet); the page sends `{armoryFull}` back. Noindex +
+no-cache in public/_headers.
+- Loop: the Armory (12 slots + In hand): Buy (tier max(1, best−3), price 18·1.6^(tier−1)·1.14^buys), drop a gun on its twin = next tier
+  (8 tiers: Pip, Six-Shot, Buzz, Thumper, Ranger, Longshot, Spinner, Ion Lancer; dps 30·2.2^(t−1)), tap = equip, a free crate every 90 s,
+  every gun on the rack + the hand pays income 0.5·2.35^(t−1)/s, half of it for up to 2 h away ("Welcome back"). Missions: seeded from
+  the mission number only (`missionPlan`, fair play), hp ×1.27 a mission, pay ×1.23, boss "The Warden" every 10th. Crew: grunt, runner
+  (crosses and leaves, never shoots), shield (body hits ×0.15, go for the head), heavy, boss (bursts of 3). Every shooter WARNS: a ring
+  fills round its head (red past 70%) before it fires; hits stagger and push the ring back. HP 100; losing costs only that run's kill
+  pay ("Pinned down"; coins, guns and income are never touched). Headshots ×2. Hold to fire on the range; touch aims 80 px above the finger.
+- Art: Blender renders baked to WebP (`img/`, ~640 KB in all; SOURCE.txt). Guns and range modelled for GameLake; the crew = Quaternius
+  CC0 base body + animation library with our own gear on top. Sprite sheets `e_<kind>.webp` (frames walk ×8 (runner 6), aim, hit ×2,
+  die ×5; walk frames face left, flipped for right) and `meta.json` (cell size, ground line, `pxm` px per metre, gun muzzle points).
+  World: lanes at 7.5/11/16 m, `K_IMG` 1197 image px per metre at 1 m, horizon 0.386 of the plate (from the Blender camera).
+  Regenerate with the scripts in the project docs (claude/armory-blender-*.py).
+- Sound synthesised (WebAudio), off until the speaker button turns it on (`gl-armory-v1.sound`). Save `gl-armory-v1` (localStorage only
+  for now; cloudSave later). Test hooks with `?test=1` / `__GL_TEST__`: `window.__ar`. Tests `/home/claude/tests/armory/play.py`,
+  `shoot.py "" pc|ph` (aims at the closest ring and clears mission 1), `merge.py` (drag a twin, equip from the card, buy).
+- Not yet: the 12-language in-game text (English canvas for the playtest), cloud save, online/Challenge, Daily, board, guide.
+
 ## Street Football (playtest, 28 Nov 2026; Play + floating HUD 29 Nov 2026)
 `src/games/streetfootball/` (id `streetfootball`, `playtest: true`, genre sports). A 1v1 3D kickabout in a brick warehouse (Shoaib's playtest
 artifact 667041fe…); the big-head kafa topu version and a full STADIUM football game come later. `play/game.js` (plain JS, `mountStreet(root,

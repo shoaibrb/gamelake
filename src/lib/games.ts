@@ -662,6 +662,31 @@ export const games: Game[] = [
     },
   },
   {
+    id: "armory",
+    playtest: true,
+    art: "armory",
+    category: "arcade",
+    // First-person range + armory where two guns of a tier make the next (29 Nov 2026, Shoaib's brief: like Poki's Stick Merge
+    // but our own idea, no "merge" naming, an adult look). Working name until the Ahrefs check; English only while it's a playtest.
+    indexIn: ["en"],
+    name: { en: "Armory Range", es: "Armory Range", pt: "Armory Range", tr: "Armory Range", fr: "Armory Range", de: "Armory Range", it: "Armory Range", pl: "Armory Range", nl: "Armory Range", sv: "Armory Range", ja: "アーモリー・レンジ", ko: "아머리 레인지" },
+    slug: { en: "armory-range", es: "armory-range", pt: "armory-range", tr: "armory-range", fr: "armory-range", de: "armory-range", it: "armory-range", pl: "armory-range", nl: "armory-range", sv: "armory-range", ja: "armory-range", ko: "armory-range" },
+    blurb: {
+      en: "Upgrade guns in your armory, then clear the range. Every target warns before it fires, so pick who to drop first.",
+      es: "Mejora armas en tu armería y limpia el campo de tiro. Cada objetivo avisa antes de disparar: elige a quién abatir primero.",
+      pt: "Melhore armas no seu arsenal e limpe o estande de tiro. Cada alvo avisa antes de atirar: escolha quem derrubar primeiro.",
+      tr: "Cephanende silahları yükselt, sonra atış alanını temizle. Her hedef ateş etmeden önce uyarır: önce kimi indireceğini seç.",
+      fr: "Améliore les armes de ton armurerie, puis nettoie le stand de tir. Chaque cible prévient avant de tirer : choisis qui abattre d'abord.",
+      de: "Rüste Waffen in deiner Waffenkammer auf und räum den Schießstand. Jedes Ziel warnt vor dem Schuss: Wähl, wen du zuerst ausschaltest.",
+      it: "Potenzia le armi della tua armeria e ripulisci il poligono. Ogni bersaglio avvisa prima di sparare: scegli chi abbattere per primo.",
+      pl: "Ulepszaj broń w zbrojowni i oczyść strzelnicę. Każdy cel ostrzega przed strzałem: wybierz, kogo powalić pierwszego.",
+      nl: "Upgrade wapens in je wapenkamer en ruim de schietbaan op. Elk doelwit waarschuwt voor het schiet: kies wie je eerst uitschakelt.",
+      sv: "Uppgradera vapen i ditt vapenförråd och rensa skjutbanan. Varje mål varnar innan det skjuter: välj vem du fäller först.",
+      ja: "武器庫で銃をアップグレードして射撃場を制圧。敵は撃つ前に必ず合図するので、先に倒す相手を選ぼう。",
+      ko: "무기고에서 총을 업그레이드하고 사격장을 정리해요. 모든 적은 쏘기 전에 신호를 보내니 먼저 쓰러뜨릴 상대를 골라요.",
+    },
+  },
+  {
     id: "puddle",
     art: "puddle",
     category: "idle",
