@@ -86,3 +86,20 @@
 .ny .verdict { background: #16163d; }
 .ny .verdict p { color: #d6d3f5; }
 @media (prefers-reduced-motion: reduce) { .card::before { animation: none; } }
+
+/* Read aloud: the host's view (one question with a reveal, or the whole list), printable on white */
+.host { display: flex; flex-direction: column; gap: 12px; }
+.hostBar { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+.ghostBtn { min-height: 40px; padding: 6px 14px; border: 2px solid rgba(242, 193, 78, 0.7); border-radius: 12px; background: rgba(18, 26, 61, 0.85); color: #fff4e0; font: inherit; font-weight: 800; font-size: 0.92rem; cursor: pointer; }
+.ghostBtn:focus-visible { outline: 3px solid #ffd36b; outline-offset: 2px; }
+.hostList { margin: 0; padding: 14px 16px 14px 36px; display: flex; flex-direction: column; gap: 12px; border-radius: 16px; background: rgba(18, 26, 61, 0.92); border: 2px solid rgba(242, 193, 78, 0.5); color: #eef6ee; }
+.hostList li { padding-left: 4px; }
+.hostQ { margin: 0 0 4px; font-weight: 800; font-size: 1rem; line-height: 1.35; }
+.hostA { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; color: #c9cfe8; font-size: 0.9rem; }
+.hostRight { color: #ffd36b; font-weight: 800; }
+.printOnly { display: none; }
+@media print {
+  .hostList { display: flex !important; background: #fff; color: #000; border: 0; box-shadow: none; }
+  .hostA { color: #222; }
+  .hostRight { color: #000; text-decoration: underline; }
+}

@@ -275,6 +275,8 @@
 
 /* Talk decks: every card as a list, and the bar for someone reading on their own (from the 3rd card). */
 .allList { display: flex; flex-direction: column; gap: 10px; width: min(560px, 100%); align-self: center; }
+.readerHead { display: flex; flex-direction: column; gap: 10px; align-items: stretch; text-align: center; }
+.readerHead h2 { margin: 0; font: 700 clamp(1.3rem, 4.5vw, 1.7rem)/1.2 var(--v-title-font, var(--font-sans, Figtree, system-ui, sans-serif)); color: var(--v-ink); }
 .allList ol { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
 .allList li button { appearance: none; width: 100%; display: flex; gap: 12px; align-items: baseline; text-align: start; padding: 12px 14px; border: 0; border-radius: var(--v-radius, 12px); background: var(--v-card); color: var(--v-card-ink); font: 600 1rem/1.35 var(--v-title-font, var(--font-sans, Figtree, system-ui, sans-serif)); cursor: pointer; }
 .allList li button span { flex: none; min-width: 1.6em; color: color-mix(in srgb, var(--v-card-ink) 60%, transparent); font-weight: 800; }

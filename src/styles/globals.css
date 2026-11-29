@@ -458,3 +458,9 @@ html.gl-full[data-dnd="1"] [data-gl-bar] {
 html[data-fr] {
   counter-reset: glfr var(--gl-fr, 0);
 }
+
+/* Print just one part of a page (Christmas Quiz's Read aloud list, portalled under <body>): html[data-gl-print] is set right before window.print() */
+@media print {
+  html[data-gl-print] body > *:not([data-gl-print-me]) { display: none !important; }
+  html[data-gl-print] body > [data-gl-print-me] { display: block !important; }
+}

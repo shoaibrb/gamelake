@@ -2,6 +2,7 @@
 
 import { visitStage } from "@/lib/visit";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import type { Locale } from "@/lib/i18n";
 import { gameName } from "@/lib/gameNames";
 import { GameShell, type EndCard } from "../shared/GameShell";
@@ -28,7 +29,7 @@ import s from "./xmasquiz.module.css";
  * everyone) and online for 2–8 (everyone answers the same question at once; the table scores).
  * Texts per language in ./q/<locale>.ts, loaded only for the page's language.
  */
-type Mode = "solo" | "party" | "daily" | "online";
+type Mode = "solo" | "party" | "daily" | "online" | "host";
 type Phase = "pass" | "ask" | "reveal";
 type Local = {
   qs: number[];
@@ -145,6 +146,10 @@ export function XmasQuiz({ locale, pack: fixedPack }: { locale: Locale; pack?: P
   clockRef.current = clock;
   const [players, setPlayers] = useState(2);
   const [g, setG] = useState<Local | null>(null);
+  // Read aloud (29 Nov 2026 audit: AI answers send people looking for a quiz to run at a party): a host reads each
+  // question to the room and shows the answer; the whole list can be printed
+  const [hq, setHq] = useState<{ qs: number[]; orders: number[][]; i: number; shown: boolean; all: boolean } | null>(null);
+  const hostDone = useRef(false);
   const [left, setLeft] = useState(LIMIT);
   const [teachOn, setTeachOn] = useState(false);
   const [lesson, setLesson] = useState<string | null>(null);
@@ -224,7 +229,26 @@ export function XmasQuiz({ locale, pack: fixedPack }: { locale: Locale; pack?: P
     say("happy", t.hopsStart);
   };
 
+  const startHost = () => {
+    unlock();
+    setEnd(null);
+    setLesson(null);
+    const qs = pickQuestions(pack, count, Math.random, loadSeen());
+    saveSeen(qs);
+    setHq({ qs, orders: qs.map(() => answerOrder(Math.random)), i: 0, shown: false, all: false });
+    hostDone.current = false;
+    say("happy", t.hostSub);
+  };
+  // reading every question to the room is a finished quiz (practice: no score to rank)
+  const hostFinish = () => {
+    if (hostDone.current) return;
+    hostDone.current = true;
+    recordGame(profile ?? loadProfile(), { won: true, score: count * 10, difficulty: "xmasquiz-host", daily: null, practice: true });
+    setProfile(loadProfile());
+  };
+
   const toMode = (m: Mode) => {
+    if (m !== "host") setHq(null);
     if (online && m !== "online") table.leave();
     if (m === "online") table.setProblem(null);
     setMode(m);
@@ -233,6 +257,7 @@ export function XmasQuiz({ locale, pack: fixedPack }: { locale: Locale; pack?: P
     setLesson(null);
     say("happy", m === "online" ? o.pickTitle : t.hopsStart);
     if (m === "daily") setDailyDone(readDaily(todayKey()));
+    if (m === "host") startHost();
   };
 
   const answer = useCallback(
@@ -446,6 +471,7 @@ export function XmasQuiz({ locale, pack: fixedPack }: { locale: Locale; pack?: P
   const modes = [
     { id: "solo", label: t.solo },
     { id: "party", label: t.party },
+    { id: "host", label: t.host },
     ...(ny ? [] : [{ id: "daily", label: t.daily, daily: true, done: !!dailyDone }]),
     ...(onlineMode(table, embedded, "online", o.online) as { id: string; label: string }[]),
   ];
@@ -534,6 +560,74 @@ export function XmasQuiz({ locale, pack: fixedPack }: { locale: Locale; pack?: P
 
   if (!items) {
     body = null;
+  } else if (mode === "host") {
+    if (hq) {
+      const id = hq.qs[hq.i];
+      const it = items[id];
+      const last = hq.i + 1 >= hq.qs.length;
+      counter = t.qOf(hq.i + 1, hq.qs.length);
+      const printList = (
+        <ol className={s.hostList}>
+          {hq.qs.map((q, k) => {
+            const item = items[q];
+            return (
+              <li key={q}>
+                <p className={s.hostQ}>{packOf(q) === "emoji" ? `${t.emojiAsk} ${item[0]}` : item[0]}</p>
+                <p className={s.hostA}>
+                  {hq.orders[k].map((o, n) => (
+                    <span key={n} className={o === 0 ? s.hostRight : undefined}>
+                      {LETTERS[n]}. {item[1 + o]}
+                    </span>
+                  ))}
+                </p>
+              </li>
+            );
+          })}
+        </ol>
+      );
+      body = (
+        <div className={s.host}>
+          <div className={s.hostBar}>
+            <button type="button" className={s.ghostBtn} onClick={() => { setHq({ ...hq, all: !hq.all }); if (!hq.all) hostFinish(); }}>
+              {hq.all ? t.oneByOne : t.allQs}
+            </button>
+            <button type="button" className={s.ghostBtn} onClick={() => {
+                hostFinish();
+                const root = document.documentElement;
+                root.setAttribute("data-gl-print", "");
+                window.addEventListener("afterprint", () => root.removeAttribute("data-gl-print"), { once: true });
+                window.print();
+              }}>
+              {t.print}
+            </button>
+          </div>
+          {!hq.all && (
+            <>
+              {question(it, id, t.qOf(hq.i + 1, hq.qs.length), null)}
+              {answerList(it, hq.orders[hq.i], { picked: null, reveal: hq.shown })}
+              {hq.shown && it[5] && (
+                <div className={s.verdict}>
+                  <small>{t.fact}</small>
+                  <p>{it[5]}</p>
+                </div>
+              )}
+              {hq.shown ? (
+                <button type="button" className={s.go} onClick={() => { sfx.pop(3); if (last) { hostFinish(); setHq({ ...hq, all: true }); } else setHq({ ...hq, i: hq.i + 1, shown: false }); }}>
+                  {last ? t.allQs : t.next}
+                </button>
+              ) : (
+                <button type="button" className={s.go} onClick={() => { sfx.flag(); setHq({ ...hq, shown: true }); }}>
+                  {t.showAnswer}
+                </button>
+              )}
+            </>
+          )}
+          {hq.all && printList}
+          {/* the copy that prints: straight under <body>, so no frame around the game can clip it */}
+          {createPortal(<div className={s.printOnly} data-gl-print-me="">{printList}</div>, document.body)}
+        </div>
+      );
+    }
   } else if (!online) {
     if (!g) {
       body =
@@ -692,13 +786,14 @@ export function XmasQuiz({ locale, pack: fixedPack }: { locale: Locale; pack?: P
           { label: t.countTitle, items: [10, 15, 20].map((n) => ({ id: String(n), label: String(n) })), value: String(count), onPick: (id: string) => setCount(Number(id)) },
           { label: t.clockTitle, items: [{ id: "on", label: t.clockOn }, { id: "off", label: t.clockOff }], value: clock ? "on" : "off", onPick: (id: string) => setClock(id === "on") },
         ],
+        sides: [{ id: "host", sub: t.hostSub, icon: <path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM6 11a6 6 0 0 0 12 0M12 17v4M8 21h8" /> }],
         onPlay: (m) => {
           if (m === "solo") {
             setMode("solo");
             start("solo");
           } else toMode(m as Mode);
         },
-        inPlay: !!g && !end,
+        inPlay: (!!g || (mode === "host" && !!hq)) && !end,
       }}
       scene={ny ? "newyear" : "xmasquiz"}
       sceneGame={ny ? "newyear" : undefined}
@@ -708,9 +803,11 @@ export function XmasQuiz({ locale, pack: fixedPack }: { locale: Locale; pack?: P
       stats={
         <>
           <span className={s.count}>{counter || t.packs[pack].name}</span>
-          <span className={s.pts}>
-            {ptsNow} {t.points}
-          </span>
+          {mode !== "host" && (
+            <span className={s.pts}>
+              {ptsNow} {t.points}
+            </span>
+          )}
         </>
       }
       mood={mood}

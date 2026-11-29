@@ -25,6 +25,28 @@ import { useVelvet, VelvetRoot, VelvetTitle, VGroup, VChoice, velvetEnd, velvetC
 type Mode = "same" | "online";
 const rnd = Math.random;
 
+/** Came from an assistant's answer or a search (hosts and utm tags): most of these people read alone and came for the questions. */
+const READER_FROM = /(chatgp|perplexity|gemini|copilot|claud|bard|you\.com|google|bing|duckduckgo|yahoo|yandex|ecosia|naver|brave)/i;
+function cameToRead(): boolean {
+  try {
+    const q = new URLSearchParams(location.search);
+    if (q.get("table") || q.get("play")) return false;
+    const utm = q.get("utm_source") ?? "";
+    let host = "";
+    try {
+      host = document.referrer ? new URL(document.referrer).hostname : "";
+    } catch {
+      host = "";
+    }
+    if (host.endsWith("gamelake.com")) return false;
+    return READER_FROM.test(utm) || READER_FROM.test(host);
+  } catch {
+    return false;
+  }
+}
+/** Reading this many questions in the list counts as a finished deck. */
+const READ_DONE = 10;
+
 /** A deck you read aloud: one card at a time, you take turns reading, both answer. */
 export function CoupleTalk({ locale, meta, items }: { locale: Locale; meta: DeckMeta; items: Item[] }) {
   const t = coupleStrings(locale);
@@ -49,6 +71,11 @@ export function CoupleTalk({ locale, meta, items }: { locale: Locale; meta: Deck
   // every card of the deck as a list (people from AI answers often came for the questions, not a game of cards)
   const [list, setList] = useState(false);
   const [aloneOff, setAloneOff] = useState(false);
+  // opened straight on the list (a reader): the list then leads with the way into the card game
+  const [reader, setReader] = useState(false);
+  const read = useRef<Set<number>>(new Set());
+  const readDone = useRef(false);
+  const listRef = useRef<HTMLOListElement>(null);
 
   const say = useCallback((m: Mood, text: string) => {
     setMood(m);
@@ -80,6 +107,11 @@ export function CoupleTalk({ locale, meta, items }: { locale: Locale; meta: Deck
     if (code) {
       setMode("online");
       void table.join(code.toUpperCase());
+    } else if (!embedded && cameToRead()) {
+      start();
+      setList(true);
+      setAloneOff(true);
+      setReader(true);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -100,6 +132,8 @@ export function CoupleTalk({ locale, meta, items }: { locale: Locale; meta: Deck
     saveSeen(meta.id, rounds.map((r) => r.id));
     setG({ rounds, i: 0 });
     setList(false);
+    read.current = new Set();
+    readDone.current = false;
     say("happy", x.startHint);
   };
 
@@ -113,7 +147,9 @@ export function CoupleTalk({ locale, meta, items }: { locale: Locale; meta: Deck
   };
 
   const finishLocal = (n: number) => {
-    const r = recordGame(profile ?? loadProfile(), { won: true, score: 100 + n * 10, difficulty: `${meta.id}-same`, daily: null, practice: false });
+    // the list already counted this deck as read: no second finish
+    const r = readDone.current ? { xpGained: 0, newHats: [], leveledUp: false } : recordGame(profile ?? loadProfile(), { won: true, score: 100 + n * 10, difficulty: `${meta.id}-same`, daily: null, practice: false });
+    readDone.current = true;
     setProfile(loadProfile());
     vel.sfx.done();
     haptic([20, 40, 20]);
@@ -145,6 +181,28 @@ export function CoupleTalk({ locale, meta, items }: { locale: Locale; meta: Deck
   useEffect(() => {
     if (g) visitStage(meta.id, `card${g.i + 1}/${g.rounds.length}`);
   }, [g?.i, g?.rounds.length, meta.id, g]);
+
+  // reading the list counts: 10 questions seen (or the whole deck, if shorter) is a finished deck,
+  // recorded quietly so the reader isn't interrupted by an end card
+  useEffect(() => {
+    const ol = listRef.current;
+    if (!list || !g || !ol || typeof IntersectionObserver === "undefined") return;
+    const need = Math.min(READ_DONE, g.rounds.length);
+    const io = new IntersectionObserver(
+      (es) => {
+        for (const e of es) if (e.isIntersecting) read.current.add(Number((e.target as HTMLElement).dataset.k));
+        if (!readDone.current && read.current.size >= need) {
+          readDone.current = true;
+          recordGame(profile ?? loadProfile(), { won: true, score: 100 + read.current.size * 10, difficulty: `${meta.id}-same`, daily: null, practice: false });
+          setProfile(loadProfile());
+        }
+      },
+      { threshold: 0.6 },
+    );
+    ol.querySelectorAll("li").forEach((li) => io.observe(li));
+    return () => io.disconnect();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [list, g?.rounds]);
 
   const goNext = () => {
     if (!g) return;
@@ -259,10 +317,18 @@ export function CoupleTalk({ locale, meta, items }: { locale: Locale; meta: Deck
       };
       body = list ? (
         <div className={s.allList}>
+          {reader && (
+            <div className={s.readerHead}>
+              <h2>{x.listTitle(g.rounds.length)}</h2>
+              <button type="button" className={s.go} onClick={() => { setList(false); setReader(false); vel.sfx.pick(); }}>
+                {x.asGame}
+              </button>
+            </div>
+          )}
           <p className={s.mini}>{x.listHint}</p>
-          <ol>
+          <ol ref={listRef}>
             {g.rounds.map((r, k) => (
-              <li key={r.id}>
+              <li key={r.id} data-k={k}>
                 <button type="button" aria-current={k === g.i || undefined} onClick={() => { setG({ ...g, i: k }); setList(false); vel.sfx.pick(); }}>
                   <span>{k + 1}</span>
                   {textsOf(items[r.id], locale)[0]}
