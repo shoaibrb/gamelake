@@ -1234,6 +1234,7 @@ const pt: GuideSet = {
         ["Fico com as moedas se perder uma missão?", "Sim. Cada eliminação paga na hora e você fica com ela, ganhando ou perdendo. Concluir a missão soma um bônus e até três estrelas."],
         ["Ganho moedas quando não estou jogando?", "Sim. Sua prateleira continua rendendo pela metade por até duas horas com o jogo fechado."],
         ["Preciso clicar para atirar?", "Não. A arma atira sozinha enquanto a mira está num alvo, então você pode se concentrar em mirar, acertar a cabeça e recarregar."],
+        ["Posso jogar contra um amigo?", "Sim. Desafie um amigo dá aos dois os mesmos inimigos e a mesma arma emprestada por dois minutos; vencem os abates, os tiros na cabeça e terminar rápido e com vida."],
       ],
     },
     hardest: {

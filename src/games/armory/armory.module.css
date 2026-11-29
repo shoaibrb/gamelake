@@ -3,6 +3,37 @@
   --scene-radius: 0;
   background: #141518;
   --cz-full-bg: #141518;
+  /* the Challenge's online card and end card take the range's colours */
+  --cz-bg: #141518;
+  --cz-ink: #f2efe8;
+  --cz-paper: #1f2227;
+  --cz-accent: #f0a050;
+  --cz-sub: #c9c4b8;
+  --cz-btn: linear-gradient(180deg, #f5a14c, #c75f1a);
+  --cz-btn-ink: #1a1205;
+  --cz-on: #f0a050;
+  --cz-on-ink: #1a1205;
+  --cz-card: rgba(28, 30, 35, 0.96);
+  --cz-line: rgba(242, 239, 232, 0.16);
+  --cz-tool: rgba(28, 30, 35, 0.92);
+  --cz-title: "Saira Condensed", system-ui, sans-serif;
+  --cz-num: "Saira Condensed", system-ui, sans-serif;
+  --cz-end: linear-gradient(180deg, #23262c, #16181c);
+  --cz-star: #ffd36b;
+  --cz-star-off: rgba(255, 255, 255, 0.14);
+  --splash: #f0a050;
+  --splash-text: #1a1205;
+  --surface-raised: #23262c;
+  --ink: #f2efe8;
+  --muted: #c9c4b8;
+}
+/* the Challenge's score strip, under the range's health bar */
+.raceBox {
+  position: absolute;
+  left: 12px;
+  top: 112px;
+  z-index: 3;
+  max-width: min(420px, calc(100% - 24px));
 }
 .root {
   position: relative;

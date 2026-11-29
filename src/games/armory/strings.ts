@@ -1,6 +1,6 @@
 import type { Locale } from "@/lib/i18n";
 
-/* Armory Range: the few words the page around the game needs (the game itself is drawn in English for this playtest). */
+/* Armory Range: the few words the page around the game needs (the game draws its own words from public/armory-range/js/l/). */
 export const armoryStrings: Record<Locale, { title: string; help: string; frame: string }> = {
   en: { title: "Armory Range", help: "Upgrade your guns in the armory, then clear the range. Every target warns before it fires.", frame: "Armory Range game" },
   es: { title: "Armory Range", help: "Mejora tus armas en la armería y limpia el campo de tiro. Cada objetivo avisa antes de disparar.", frame: "Juego Armory Range" },

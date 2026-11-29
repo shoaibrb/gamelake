@@ -361,6 +361,8 @@ export const TABLE_GAMES = {
   cindercove: { kind: "live", seats: { min: 2, max: 2 }, noHops: true },
   // Scribble Scuffle: 2–6 doodles; everyone draws at once, the table runs the fight; Hops' seats get shape-named doodles
   scribble: { kind: "live", seats: { min: 2, max: 6 } },
+  // Armory Range Challenge: the same crew and loaner gun for both, most points in 2 minutes (kills, headshots, a clear bonus)
+  armory: { kind: "race", seats: { min: 2, max: 2 }, race: "score", duration: 150 },
   // mode "race" (each their own castle, same endless waves) is opened from the game's Race card, never picked on the invite card
   towerdefense: { kind: "live", seats: { min: 2, max: 2 }, noHops: true, options: { mode: { values: ["together", "race"], default: "together", hidden: ["race"] } } },
   // Huddle Up: 2–8 friends, one each; Hops can't play it, so a table plays with the people at it

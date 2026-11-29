@@ -579,7 +579,7 @@ const publicUser = (u: User) => ({
 });
 
 /** Games whose own save follows the account (src/lib/cloudSave.ts), the largest save kept and the shortest gap between writes. */
-const SAVE_GAMES = new Set(["puddle", "starseed", "candycounter", "lanternnight", "scribble"]);
+const SAVE_GAMES = new Set(["puddle", "starseed", "candycounter", "lanternnight", "scribble", "armory"]);
 const SAVE_MAX = 6000;
 // a stampbook keeps up to 30 drawings (packed to ~4 characters a point), so it gets more room than an idle game's numbers
 const SAVE_MAX_FOR: Record<string, number> = { scribble: 48000 };

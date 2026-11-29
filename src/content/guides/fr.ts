@@ -1235,6 +1235,7 @@ const fr: GuideSet = {
         ["Je garde mes pièces si j'échoue ?", "Oui. Chaque élimination paie tout de suite et reste à toi, victoire ou défaite. Réussir la mission ajoute un bonus et jusqu'à trois étoiles."],
         ["Le jeu rapporte-t-il quand je ne joue pas ?", "Oui. Ton râtelier continue de rapporter à moitié du rythme pendant deux heures au plus, jeu fermé."],
         ["Faut-il cliquer pour tirer ?", "Non. L'arme tire seule tant que le viseur est sur une cible : tu te concentres sur la visée, la tête et le rechargement."],
+        ["Puis-je jouer contre un ami ?", "Oui. Défie un ami vous donne les mêmes ennemis et la même arme prêtée pendant deux minutes ; les éliminations, les tirs à la tête et une fin rapide avec de la vie font la différence."],
       ],
     },
     hardest: {

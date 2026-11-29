@@ -1235,6 +1235,7 @@ const nl: GuideSet = {
         ["Houd ik munten als een missie mislukt?", "Ja. Elke kill betaalt meteen en blijft van jou, of je nu wint of verliest. Een gehaalde missie geeft een bonus en tot drie sterren."],
         ["Verdien ik als ik niet speel?", "Ja. Je rek blijft tot twee uur lang op halve snelheid verdienen terwijl het spel dicht is."],
         ["Moet ik klikken om te schieten?", "Nee. Het wapen vuurt vanzelf zolang het vizier op een doelwit staat, zodat jij je op richten, hoofdschoten en herladen richt."],
+        ["Kan ik tegen een vriend spelen?", "Ja. Daag een vriend uit geeft jullie allebei twee minuten lang dezelfde tegenstanders en hetzelfde leenwapen; kills, hoofdschoten en een snelle finish met veel HP beslissen."],
       ],
     },
     hardest: {

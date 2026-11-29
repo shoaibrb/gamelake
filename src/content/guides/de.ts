@@ -1234,6 +1234,7 @@ const de: GuideSet = {
         ["Behalte ich Münzen, wenn eine Mission scheitert?", "Ja. Jeder Kill zahlt sofort und bleibt dir, ob du gewinnst oder verlierst. Eine geschaffte Mission bringt einen Bonus und bis zu drei Sterne."],
         ["Verdiene ich, während ich nicht spiele?", "Ja. Dein Ständer verdient bis zu zwei Stunden lang mit halbem Tempo weiter, während das Spiel geschlossen ist."],
         ["Muss ich zum Schießen klicken?", "Nein. Die Waffe feuert von selbst, solange das Fadenkreuz auf einem Ziel liegt; du konzentrierst dich aufs Zielen, Kopftreffer und Nachladen."],
+        ["Kann ich gegen einen Freund spielen?", "Ja. Fordere einen Freund gibt euch beiden zwei Minuten lang dieselben Gegner und dieselbe Leihwaffe; Kills, Kopftreffer und ein schneller Abschluss mit viel HP entscheiden."],
       ],
     },
     hardest: {

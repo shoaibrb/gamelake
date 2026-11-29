@@ -1232,6 +1232,7 @@ const sv: GuideSet = {
         ["Behåller jag mynten om ett uppdrag misslyckas?", "Ja. Varje kill betalar direkt och är din, vare sig du vinner eller förlorar. Ett klarat uppdrag ger en bonus och upp till tre stjärnor."],
         ["Tjänar jag när jag inte spelar?", "Ja. Ditt ställ fortsätter att tjäna i halv takt i upp till två timmar medan spelet är stängt."],
         ["Måste jag klicka för att skjuta?", "Nej. Vapnet skjuter av sig självt medan siktet är på ett mål, så du kan fokusera på att sikta, huvudskott och omladdning."],
+        ["Kan jag spela mot en vän?", "Ja. Utmana en vän ger er båda samma fiender och samma lånevapen i två minuter; kills, huvudskott och att klara det snabbt med mycket hälsa avgör."],
       ],
     },
     hardest: {

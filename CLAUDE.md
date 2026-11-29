@@ -1899,14 +1899,14 @@ pages dev (and a node sim for anything timed). Games that can't be played agains
    ones worth keeping to Shoaib's computer, `C:\Users\Shoaib\OneDrive\Documents\GameLake` (connected folder;
    screenshots in `screenshots\<game>\`, backups in `backups\`).
 
-## Armory Range (playtest, 29 Nov 2026)
-`public/armory-range/` (id `armory`, /games/armory-range/ in every language, `playtest: true`, `indexIn: ["en"]`, category arcade, new
+## Armory Range (29 Nov 2026; live and in 12 languages 30 Nov 2026)
+`public/armory-range/` (id `armory`, /games/armory-range/; tr silah-oyunu, pt jogo-de-arma, es juego-de-pistolas, fr jeu-de-tir, it
+gioco-sparatutto, pl strzelanka (old armory-range addresses 301); `indexIn` en tr pt ja ko es pl it fr, titles in gameSeo; category arcade,
 genre `shooting` (the FPS joins it later)). Shoaib's brief: a game like Poki's Stick Merge but our own (never the word "merge" or anything
-that sounds like a rip-off), first person with just the gun and the hand, an adult look (the toy/robot looks were rejected). Working name
-until the Ahrefs check. A static canvas game (plain JS module `js/game.js`, no build step) in a same-origin iframe from
+that sounds like a rip-off), first person with just the gun and the hand, an adult look (the toy/robot looks were rejected). A static canvas game (plain JS module `js/game.js`, no build step) in a same-origin iframe from
 `src/games/armory/Armory.tsx` inside GameShell (`edge noCoach noAudio noMusic hopInside hideModes stats={null}`), like Scribble Scuffle:
-`{armory:"full"}` → the frame's full screen, `{armory:"round", won, mission}` → `recordGame` as practice (no board yet); the page sends
-`{armoryFull}` back. Noindex + no-cache in public/_headers.
+`{armory:"full"}` → the frame's full screen, `{armory:"round", won, mission}` → `recordGame`; the page sends `{armoryFull}` back.
+The frame itself is noindex + no-cache in public/_headers.
 - Guns: 16 models (Pip, Warden, Six-Shot, Buzz, Hornet, Wasp, Thumper, Breacher, Ranger, Marshal, Viper, Hawkeye, Longshot, Anvil,
   Reaper, Spinner) × three series (Field, Mk II black + gold ring, Mk III gunmetal/carbon/lit + cyan ring) = 48 art tiers, then tiers go
   on for ever with ★n stars on the Mk III art (`MODELS`, `SERIES`, `modelOf`, `seriesOf`, `starsOf`, `artOf`, cached `tier(t)`). Drop a
@@ -1982,7 +1982,20 @@ until the Ahrefs check. A static canvas game (plain JS module `js/game.js`, no b
 - Save `gl-armory-v1` (localStorage only for now; cloudSave later). Test hooks with `?test=1` / `__GL_TEST__`: `window.__ar` (box, proj,
   gun, start(m), winNow, give, coins, sheet, boxNow, reload, st, pause, tab, buyAmmo, end). Tests `/home/claude/tests/armory/flow.py pc|ph`
   (public/ on 8798: menu, hover kills, reload, pause, end cards, ammo tab).
-- Not yet: 12-language in-game text (English canvas for the playtest), cloud save, online/Challenge, Daily, board, guide.
+- Words: `lt(english, vars)` in game.js; English is the key, `js/l/<lang>.js` (ES module, `export default {...}`) gives the other 11,
+  loaded before the game starts from `?l=<locale>` (Armory.tsx passes it). A new line in the game = `lt("...")` + its key in all 11
+  files (Saira has no CJK: ja/ko fall back to the system font). Gun names stay English everywhere.
+- Account save: the frame posts `{armory: "save", data}` on every save (cloudSave game `armory`, SAVE_GAMES), the page sends the
+  account's copy `{armorySave}` on load and sign-in, the frame keeps whichever is further (`further`: best gun, missions, coins).
+- Board `armory-solo` = missions cleared, recorded when a mission is cleared for the first time (replays and losses are practice).
+- Challenge (race plugin `tables/src/plugins/armory.ts`, score race 150 s): the menu's CHALLENGE button (shown when the page says
+  `{armoryOnline}`) posts `{armory: "challenge"}`; the page opens the online card, and when the race starts sends `{armoryDuel:
+  {seed}}`: the frame stashes the player's hand and ammo, gives both players the loaner `DUEL_T` 8 against mission 15's size
+  (`DUEL_M`, crew from `missionPlan(15, seed)`), pays no coins and saves nothing, and posts `{armory: "duel", kills, heads, hp,
+  done}` after every kill and at the end. The table only lets the counts grow (≤ 15 crew, ≤ 2.5 kills a second) and scores
+  `armoryScore` (100 a kill, +50 a headshot, a clear adds 3 a point of health and up to 600 for speed). `{armoryDuelStop}` gives the
+  armory back. Test: `/home/claude/rec/duel.py <locale> <w> <h>` (the frame alone, public/ served on 8798: menu, armory, a duel).
+- No Daily (a fixed mission list makes one a repeat).
 
 ## Street Football (playtest, 28 Nov 2026; Play + floating HUD 29 Nov 2026)
 `src/games/streetfootball/` (id `streetfootball`, `playtest: true`, genre sports). A 1v1 3D kickabout in a brick warehouse (Shoaib's playtest

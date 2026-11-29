@@ -1234,6 +1234,7 @@ const es: GuideSet = {
         ["¿Conservo las monedas si fallo una misión?", "Sí. Cada baja paga al momento y te la quedas, ganes o pierdas. Completar una misión añade un bonus y hasta tres estrellas."],
         ["¿Gana monedas mientras no juego?", "Sí. Tu estante sigue ganando a mitad de ritmo hasta dos horas con el juego cerrado."],
         ["¿Tengo que hacer clic para disparar?", "No. El arma dispara sola mientras la mira está sobre un objetivo, así que puedes centrarte en apuntar, buscar la cabeza y recargar."],
+        ["¿Puedo jugar contra un amigo?", "Sí. Desafía a un amigo os da a los dos los mismos enemigos y la misma arma prestada durante dos minutos; ganan las bajas, los tiros a la cabeza y terminar rápido y con vida."],
       ],
     },
     hardest: {

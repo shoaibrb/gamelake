@@ -54,6 +54,8 @@ export const BOARD_TABS: Record<string, BoardTab[]> = {
   starseed: [{ id: "solo", label: SOLO }],
   candycounter: [{ id: "solo", label: SOLO }],
   lanternnight: [{ id: "solo", label: SOLO }],
+  // Armory Range: missions cleared (the next mission minus one), recorded at each new mission cleared
+  armory: [{ id: "solo", label: { en: "🎯 Missions cleared", es: "🎯 Misiones superadas", pt: "🎯 Missões concluídas", tr: "🎯 Biten görevler", fr: "🎯 Missions réussies", de: "🎯 Geschaffte Missionen", pl: "🎯 Ukończone misje", it: "🎯 Missioni superate", nl: "🎯 Gehaalde missies", sv: "🎯 Klarade uppdrag", ja: "🎯 クリアしたミッション", ko: "🎯 깬 임무" } }],
   puddle: [{ id: "solo", label: { en: "💧 Widest lake (m)", es: "💧 Lago más ancho (m)", pt: "💧 Lago mais largo (m)", tr: "💧 En geniş göl (m)", fr: "💧 Lac le plus large (m)", de: "💧 Breitester See (m)", pl: "💧 Najszersze jezioro (m)", it: "💧 Lago più largo (m)", nl: "💧 Breedste meer (m)", sv: "💧 Bredast sjö (m)", ja: "💧 いちばん広い湖 (m)", ko: "💧 가장 넓은 호수 (m)" } }],
   // Endless: the most waves held in one game, any map
   towerdefense: [{ id: "stars", label: STARS }, { id: "endless", label: ENDLESS }],

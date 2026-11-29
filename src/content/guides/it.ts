@@ -1232,6 +1232,7 @@ const it: GuideSet = {
         ["Tengo le monete se fallisco una missione?", "Sì. Ogni uccisione paga subito e resta tua, che tu vinca o perda. Completare la missione aggiunge un bonus e fino a tre stelle."],
         ["Guadagno mentre non gioco?", "Sì. La rastrelliera continua a guadagnare a metà velocità fino a due ore con il gioco chiuso."],
         ["Devo cliccare per sparare?", "No. L'arma spara da sola finché il mirino è su un bersaglio, così puoi concentrarti su mira, testa e ricarica."],
+        ["Posso giocare contro un amico?", "Sì. Sfida un amico dà a entrambi gli stessi nemici e la stessa arma in prestito per due minuti; vincono abbattimenti, colpi alla testa e una fine rapida con tanta vita."],
       ],
     },
     hardest: {

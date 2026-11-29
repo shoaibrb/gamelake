@@ -511,6 +511,7 @@ const en: GuideSet = {
         ["Do I keep coins when I fail a mission?", "Yes. Every kill pays at once and you keep it, win or lose. Clearing a mission adds a bonus and up to three stars."],
         ["Does it earn while I'm away?", "Yes. Your rack keeps earning at half its rate for up to two hours while the game is closed."],
         ["Do I have to keep clicking to shoot?", "No. The gun fires on its own while the crosshair is on a target, so you can focus on aiming, headshots and reloading."],
+        ["Can I play against a friend?", "Yes. Challenge a friend gives you both the same crew and the same loaner gun for two minutes; kills, headshots and a fast, healthy clear decide who wins."],
       ],
     },
     hardest: {

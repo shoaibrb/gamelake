@@ -1233,6 +1233,7 @@ const tr: GuideSet = {
         ["Görevi kaybedersem paramı tutar mıyım?", "Evet. Her indirme anında ödenir ve kazansan da kaybetsen de sende kalır. Görevi bitirmek bir bonus ve en fazla üç yıldız ekler."],
         ["Oynamazken para kazanır mıyım?", "Evet. Oyun kapalıyken rafın iki saate kadar yarı hızda kazanmaya devam eder."],
         ["Ateş etmek için tıklamam gerekiyor mu?", "Hayır. Nişangâh bir hedefin üstündeyken silah kendiliğinden ateş eder; sen nişan almaya, kafaya ve şarjöre odaklanırsın."],
+        ["Bir arkadaşıma karşı oynayabilir miyim?", "Evet. Arkadaşına meydan oku ikinize de iki dakikalığına aynı düşmanları ve aynı ödünç silahı verir; indirmeler, kafadan vuruşlar ve hızlı, canlı bitirmek kazandırır."],
       ],
     },
     hardest: {

@@ -1233,6 +1233,7 @@ const pl: GuideSet = {
         ["Czy zachowuję monety, gdy przegram misję?", "Tak. Każde zabicie płaci od razu i zostaje u ciebie, czy wygrasz, czy przegrasz. Ukończenie misji dodaje premię i do trzech gwiazdek."],
         ["Czy zarabiam, kiedy nie gram?", "Tak. Stojak zarabia dalej z połową szybkości przez maksymalnie dwie godziny, gdy gra jest zamknięta."],
         ["Czy muszę klikać, żeby strzelać?", "Nie. Broń strzela sama, dopóki celownik jest na celu, więc możesz skupić się na celowaniu, głowach i przeładowaniu."],
+        ["Czy mogę zagrać przeciwko znajomemu?", "Tak. Rzuć wyzwanie znajomemu daje wam obojgu tych samych wrogów i tę samą pożyczoną broń na dwie minuty; decydują zabicia, strzały w głowę i szybkie ukończenie z dużą ilością zdrowia."],
       ],
     },
     hardest: {

@@ -663,7 +663,6 @@ export const games: Game[] = [
   },
   {
     id: "armory",
-    playtest: true,
     art: "armory",
     category: "arcade",
     // First-person range + armory where two guns of a tier make the next (29 Nov 2026, Shoaib's brief: like Poki's Stick Merge
@@ -671,11 +670,11 @@ export const games: Game[] = [
     // US gun games 21K KD 67 (title in gameSeo), TR silah oyunları 33K KD 0, BR jogo de arma 9.7K KD 1, JP 銃ゲーム 5.3K KD 1,
     // KR 총게임 3.8K KD 3, MX juegos de pistolas 2.9K KD 12, PL gry strzelanki 2.8K KD 0, IT giochi sparatutto 1.6K KD 0,
     // FR jeux de tir 1.5K KD 0; under 900: DE waffen spiele 700, NL schietspelletjes 90, SE skjutspel 200 ("merge gun" terms
-    // are all under 300 and named after other games). The game's own text is English only, so only en is indexed: when the
-    // game is translated, move tr/pt/ja/ko/es/pl/it/fr onto those terms (slugs, gameSeo titles, 301s) and add them to indexIn.
-    indexIn: ["en"],
+    // are all under 300 and named after other games). Translated 30 Nov 2026: tr/pt/es/fr/pl/it pages sit on their market's
+    // term (old armory-range addresses 301), ja/ko keep the English slug and carry the term in their titles (gameSeo).
+    indexIn: ["en", "tr", "pt", "ja", "ko", "es", "pl", "it", "fr"],
     name: { en: "Armory Range", es: "Armory Range", pt: "Armory Range", tr: "Armory Range", fr: "Armory Range", de: "Armory Range", it: "Armory Range", pl: "Armory Range", nl: "Armory Range", sv: "Armory Range", ja: "アーモリー・レンジ", ko: "아머리 레인지" },
-    slug: { en: "armory-range", es: "armory-range", pt: "armory-range", tr: "armory-range", fr: "armory-range", de: "armory-range", it: "armory-range", pl: "armory-range", nl: "armory-range", sv: "armory-range", ja: "armory-range", ko: "armory-range" },
+    slug: { en: "armory-range", es: "juego-de-pistolas", pt: "jogo-de-arma", tr: "silah-oyunu", fr: "jeu-de-tir", de: "armory-range", it: "gioco-sparatutto", pl: "strzelanka", nl: "armory-range", sv: "armory-range", ja: "armory-range", ko: "armory-range" },
     blurb: {
       en: "Upgrade guns in your armory, then clear the range. Every target warns before it fires, so pick who to drop first.",
       es: "Mejora armas en tu armería y limpia el campo de tiro. Cada objetivo avisa antes de disparar: elige a quién abatir primero.",

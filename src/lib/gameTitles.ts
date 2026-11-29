@@ -540,11 +540,44 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
   // 3.3K KD 67, hardest game 2.6K, hardest game in the world 2.2K; TR dünyanın en zor oyunu 7.0K KD 0; ES el juego mas dificil del mundo
   // 1.3K KD 19 (MX 1.2K); JP 世界一難しいゲーム 1.1K KD 0; BR jogo mais difícil do mundo 900 KD 0 (+ o jogo … 500). Every other market < 900.
   armory: {
-    // Ahrefs 29 Nov 2026: US gun games 21K KD 67 (+ gun game 8.3K KD 72): the name leads, the head term follows. The other
-    // markets' terms (games.ts) wait until the game's own text is translated.
+    // Ahrefs 29 Nov 2026 (Wojciech workspace): the name leads, each market's gun-game term follows: US gun games 21K KD 67,
+    // TR silah oyunları 33K KD 0, BR jogo de arma 9.7K KD 1, JP 銃ゲーム 5.3K KD 1, KR 총게임 3.8K KD 3, MX juegos de pistolas
+    // 2.9K KD 12, PL gry strzelanki 2.8K KD 0, IT giochi sparatutto 1.6K KD 0, FR jeux de tir 1.5K KD 0.
     en: {
       title: "Armory Range: Gun Game, Upgrade Guns and Shoot",
       description: "A free first-person gun game: buy guns, put two of the same gun together to make a better one, from a pistol to a minigun, and clear the range with headshots and perfect reloads. No download.",
+    },
+    tr: {
+      title: "Armory Range: Silah Oyunu, Silahları Yükselt ve Ateş Et",
+      description: "Ücretsiz birinci şahıs silah oyunu: silah al, iki aynı silahı birleştirip daha iyisini yap, tabancadan minigun'a çık ve atış alanını kafadan vuruşlarla temizle. İndirme yok.",
+    },
+    pt: {
+      title: "Armory Range: Jogo de Arma, Melhore Armas e Atire",
+      description: "Um jogo de tiro grátis em primeira pessoa: compre armas, junte duas iguais para criar uma melhor, da pistola à minigun, e limpe o estande com tiros na cabeça. Sem download.",
+    },
+    es: {
+      title: "Armory Range: Juego de Pistolas, Mejora Armas y Dispara",
+      description: "Un juego de disparos gratis en primera persona: compra armas, junta dos iguales para crear una mejor, de la pistola a la minigun, y limpia el campo con tiros a la cabeza. Sin descargas.",
+    },
+    fr: {
+      title: "Armory Range : Jeu de Tir, Améliore tes Armes",
+      description: "Un jeu de tir gratuit à la première personne : achète des armes, fusionne deux armes identiques pour en faire une meilleure, du pistolet au minigun, et nettoie le stand avec des tirs à la tête. Sans téléchargement.",
+    },
+    it: {
+      title: "Armory Range: Gioco Sparatutto, Potenzia le Armi",
+      description: "Uno sparatutto gratis in prima persona: compra armi, unisci due armi uguali per crearne una migliore, dalla pistola alla minigun, e ripulisci il poligono con colpi alla testa. Senza download.",
+    },
+    pl: {
+      title: "Armory Range: Strzelanka Online, Ulepszaj Broń",
+      description: "Darmowa strzelanka z perspektywy pierwszej osoby: kupuj broń, łącz dwie takie same w lepszą, od pistoletu po minigun, i oczyść strzelnicę strzałami w głowę. Bez pobierania.",
+    },
+    ja: {
+      title: "アーモリー・レンジ：無料の銃ゲーム、銃を強化して撃とう",
+      description: "無料で遊べる一人称の銃ゲーム。銃を買い、同じ銃を合体させて強化。ハンドガンからミニガンまで、ヘッドショットとリロードで射撃場を制圧しよう。ダウンロード不要。",
+    },
+    ko: {
+      title: "아머리 레인지: 무료 총게임, 총을 강화하고 쏴요",
+      description: "무료 1인칭 총게임. 총을 사고 같은 총을 합쳐 더 강하게, 권총부터 미니건까지 키워 헤드샷과 재장전으로 사격장을 정리해요. 다운로드 없음.",
     },
   },
   hardest: {
