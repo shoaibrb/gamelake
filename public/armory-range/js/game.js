@@ -88,12 +88,13 @@ function wantGuns() { // every gun you own and the next one up
   const have = new Set([S.hand, ...S.rack].filter(Boolean).map(artOf));
   have.add(artOf(Math.max(S.best, S.hand, ...S.rack) + 1));
   have.forEach((a) => img("g" + a));
+  new Set([S.hand, ...S.rack].filter(Boolean).map(artOf)).forEach((a) => img("v" + a)); // the first-person pictures of guns you own
 }
 async function loadAll() {
   META = await (await fetch("./meta.json")).json();
   // crew sheets: only the kinds this mission sends; the rest load in the background
   const kinds = new Set(["grunt", ...missionPlan(S.mission).map((p) => p.kind)]);
-  const names = ["range", "layer0", "layer1", "layer2", ...[...kinds].map((k) => "e_" + k), "box_locked", "box_ready", ...new Set([S.hand, ...S.rack].filter(Boolean).map((t) => "g" + artOf(t)))];
+  const names = ["range", "layer0", "layer1", "layer2", ...[...kinds].map((k) => "e_" + k), "box_locked", "box_ready", "v" + artOf(S.hand), ...new Set([S.hand, ...S.rack].filter(Boolean).map((t) => "g" + artOf(t)))];
   let done = 0;
   await Promise.all(names.map((n) => new Promise((res) => {
     const im = img(n);
@@ -170,51 +171,63 @@ function music() {
 let W = 0, H = 0, DPR = 1, L = {};
 let sheet = false; // phones: the armory is a sheet that opens on tap
 function layout() {
-  DPR = Math.min(window.devicePixelRatio || 1, matchMedia("(pointer: coarse)").matches ? 2 : 2);
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
   W = cv.clientWidth; H = cv.clientHeight;
   cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
   const bar = 50;
   const wide = W >= 700 && W > H * 1.1;
   const l = { bar, wide };
+  // the range always gets the whole screen; the armory slides in over it (from the right on computers, up from the
+  // bottom on phones) and only when asked for
   if (wide) {
-    const pw = Math.round(Math.min(460, Math.max(360, W * 0.34)));
-    l.range = { x: 0, y: bar, w: W - pw, h: H - bar };
+    l.range = { x: 0, y: bar, w: W, h: H - bar };
+    const pw = Math.round(Math.min(430, Math.max(360, W * 0.32)));
     l.panel = { x: W - pw, y: bar, w: pw, h: H - bar };
   } else {
-    const dock = 66;
+    const dock = 76;
     l.range = { x: 0, y: bar, w: W, h: H - bar - dock };
     l.dock = { x: 0, y: H - dock, w: W, h: dock };
-    const sh = Math.round(Math.min(H - bar - 40, Math.max(420, H * 0.7)));
+    const sh = Math.round(Math.min(H - bar - 30, Math.max(440, H * 0.68)));
     l.panel = { x: 0, y: H - sh, w: W, h: sh };
   }
   // panel parts
-  const p = l.panel, pad = 12;
-  const head = wide ? 34 : 44;
-  const rowH = wide ? Math.min(84, Math.max(66, p.h * 0.13)) : Math.min(78, Math.max(64, p.h * 0.13));
-  const handH = wide ? Math.min(86, Math.max(62, p.h * 0.15)) : Math.min(64, Math.max(50, p.h * 0.12));
-  l.hand = { x: p.x + pad, y: p.y + pad + head, w: p.w - pad * 2, h: handH };
-  const gy = l.hand.y + handH + 10;
-  const gh = p.y + p.h - pad - rowH - 10 - gy;
+  const p = l.panel, pad = 14;
+  const head = wide ? 60 : 56;
+  const rowH = wide ? Math.min(90, Math.max(74, p.h * 0.14)) : Math.min(84, Math.max(70, p.h * 0.13));
+  const handH = wide ? Math.min(92, Math.max(66, p.h * 0.15)) : Math.min(72, Math.max(56, p.h * 0.12));
+  l.hand = { x: p.x + pad, y: p.y + head, w: p.w - pad * 2, h: handH };
+  const gy = l.hand.y + handH + 12;
+  const gh = p.y + p.h - pad - rowH - 16 - gy;
   const cols = wide ? 3 : 4, rows = wide ? 4 : 3, gap = 8;
   const cw = (p.w - pad * 2 - gap * (cols - 1)) / cols;
-  const ch = Math.min(cw * (wide ? 0.8 : 0.95), (gh - gap * (rows - 1)) / rows);
+  const ch = Math.min(cw * (wide ? 0.72 : 0.78), (gh - gap * (rows - 1)) / rows);
   l.slots = [];
   for (let i = 0; i < SLOTS; i++) l.slots.push({ x: p.x + pad + (i % cols) * (cw + gap), y: gy + Math.floor(i / cols) * (ch + gap), w: cw, h: ch });
-  const by = p.y + p.h - pad - rowH;
-  const bw = Math.min(150, (p.w - pad * 2) * 0.36);
-  l.buy = { x: p.x + pad, y: by, w: p.w - pad * 3 - bw, h: rowH };
-  l.box = { x: p.x + p.w - pad - bw, y: by, w: bw, h: rowH };
-  l.close = wide ? null : { x: p.x + p.w - 52, y: p.y + 6, w: 44, h: 36 };
+  const by = p.y + p.h - pad - rowH - 4;
+  l.close = { x: p.x + p.w - pad - 36, y: p.y + 12, w: 36, h: 36 };
   // top bar buttons
   l.full = { x: W - 10 - 40, y: 5, w: 40, h: 40 };
   l.snd = { x: W - 10 - 40 - 8 - 40, y: 5, w: 40, h: 40 };
   l.sndCard = { x: Math.max(8, W - 236), y: bar + 6, w: 226, h: 120 };
+  if (wide) {
+    const bw = Math.min(96, (p.w - pad * 3) * 0.26);
+    l.buy = { x: p.x + pad, y: by, w: p.w - pad * 3 - bw, h: rowH };
+    l.box = { x: p.x + p.w - pad - bw, y: by, w: bw, h: rowH };
+    l.arm = { x: l.snd.x - 10 - 142, y: 5, w: 142, h: 40 };
+  } else {
+    l.buy = { x: p.x + pad, y: by, w: p.w - pad * 2, h: rowH };
+    const d = l.dock, bw = 92;
+    l.box = { x: d.x + d.w - 10 - bw, y: d.y + 9, w: bw, h: d.h - 18 };
+    l.arm = { x: d.x + 10, y: d.y + 9, w: d.w - 30 - bw, h: d.h - 18 };
+  }
   // range: the plate (16:9 below, headroom above) fitted to cover and held to the bottom
   const r = l.range, R = META.range;
   // computers see the 16:9 lower part; phones a taller slice, zoomed a little, with the bench tucked under the dock
   const s = wide ? Math.max(r.w / R.w, r.h / (R.h * 0.66)) : Math.max(r.w / (R.w * 0.42), r.h / (R.h * 0.9));
   l.img = { s, ox: r.x + (r.w - R.w * s) * 0.5, oy: r.y + r.h - R.h * s * (wide ? 0.97 : 0.94) };
   l.start = { x: r.x + r.w / 2 - 110, y: r.y + r.h * 0.5, w: 220, h: 58 };
+  // the gun's frame: the 16:9 screen its first-person picture was posed in, its bottom-right on the range's
+  l.G = wide ? Math.min(r.w * 0.74, r.h * 1.35) : Math.max(r.w * 1.1, r.h * 0.58);
   L = l;
 }
 // world → screen with the Blender camera (x right, y forward, z up, metres)
@@ -236,8 +249,8 @@ function visXRange(y) {
 
 // ---------------------------------------------------------------- game state
 let mode = "idle"; // idle | play | won | lost
-let enemies = [], plan = [], spawnT = 0, hp = 100, pot = 0, fx = [], floaters = [], hurtT = 0, cracks = [], shake = 0;
-let cross = { x: 0, y: 0, on: false }, firing = false, fireCd = 0, recoil = 0, flashT = 0, tracers = [], aimA = 0, aimX = 0;
+let enemies = [], plan = [], spawnT = 0, hp = 100, pot = 0, fx = [], floaters = [], hurtT = 0, shake = 0;
+let cross = { x: 0, y: 0, on: false }, firing = false, fireCd = 0, recoil = 0, flashT = 0, tracers = [], gunDX = 0, gunDY = 0, armK = 0;
 let drag = null, overlay = null, toast = null, pulseT = 0, sndOpen = false, flyer = null, boxAnim = 0, shakeClock = 0;
 let full = false;
 
@@ -268,7 +281,7 @@ function startMission(waited) {
   plan = missionPlan(S.mission);
   const need = [...new Set(plan.map((p) => "e_" + p.kind))].map(img);
   if (!waited && need.some((im) => !ready(im))) { toastMsg("Loading the crew…"); Promise.all(need.map((im) => im.decode().catch(() => {}))).then(() => startMission(true)); return; }
-  enemies = []; spawnT = 0.8; hp = 100; pot = 0; cracks = []; fx = []; hurtT = 0;
+  enemies = []; spawnT = 0.8; hp = 100; pot = 0; fx = []; hurtT = 0;
   mode = "play"; sheet = false;
   SFX.start();
 }
@@ -409,7 +422,8 @@ function openBox() {
   const t = buyTier() + (Math.random() < 0.2 ? 1 : 0);
   S.crateAt = Date.now() + BOX_S * 1000;
   boxAnim = 0.55; SFX.unlock();
-  const b = L.box, r = L.slots[i];
+  if (!sheet) sheet = true;
+  const b = L.wide ? L.box : { x: L.panel.x + L.panel.w / 2 - 40, y: L.panel.y + L.panel.h - 60, w: 80, h: 40 }, r = L.slots[i];
   flyer = { t, i, x0: b.x + b.w / 2, y0: b.y + b.h * 0.3, x1: r.x + r.w / 2, y1: r.y + r.h / 2, k: -0.35 };
   img("g" + artOf(t));
   save();
@@ -449,10 +463,13 @@ function toastMsg(s) { toast = { s, t: 2.2 }; }
 
 // ---------------------------------------------------------------- input
 const inR = (p, r) => r && p.x >= r.x && p.x <= r.x + r.w && p.y >= r.y && p.y <= r.y + r.h;
-const panelOn = () => L.wide || sheet;
+const panelOn = () => sheet;
+// on computers the range beside the open armory still plays; on phones the sheet covers it
+const rangeAt = (p) => inR(p, L.range) && !(sheet && (!L.wide || inR(p, L.panel)));
 const slotAt = (p) => { if (!panelOn()) return null; if (inR(p, L.hand)) return "hand"; const i = L.slots.findIndex((r) => inR(p, r)); return i >= 0 ? i : null; };
 function pos(e) { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
 let touchAim = false;
+function toggleArmory(v) { sheet = v === undefined ? !sheet : v; SFX.click(); }
 cv.addEventListener("pointerdown", (ev) => {
   const p = pos(ev);
   cv.setPointerCapture(ev.pointerId);
@@ -461,12 +478,17 @@ cv.addEventListener("pointerdown", (ev) => {
   if (inR(p, L.full)) { post({ armory: "full" }); return; }
   if (sndOpen) { sndTap(p); return; }
   if (overlay) { overlayTap(p); return; }
-  if (!L.wide) {
-    if (sheet) {
-      if (inR(p, L.close) || p.y < L.panel.y) { sheet = false; SFX.click(); return; }
-    } else if (inR(p, L.dock)) { sheet = true; SFX.click(); return; }
+  if (L.wide && inR(p, L.arm)) { toggleArmory(); return; }
+  if (!L.wide && !sheet) {
+    if (inR(p, L.arm)) { toggleArmory(true); return; }
+    if (inR(p, L.box)) { openBox(); return; }
   }
-  if (!sheet && inR(p, L.range)) {
+  if (sheet) {
+    if (inR(p, L.close)) { toggleArmory(false); return; }
+    if (!L.wide && p.y < L.panel.y) { toggleArmory(false); return; }
+  }
+  if (!sheet && L.prompt && inR(p, L.prompt)) { buy(); return; }
+  if (rangeAt(p)) {
     if (mode === "play") {
       touchAim = ev.pointerType !== "mouse";
       setCross(p); firing = true;
@@ -476,15 +498,15 @@ cv.addEventListener("pointerdown", (ev) => {
   }
   if (!panelOn()) return;
   if (inR(p, L.buy)) { buy(); return; }
-  if (inR(p, L.box)) { openBox(); return; }
+  if (L.wide && inR(p, L.box)) { openBox(); return; }
   const s = slotAt(p);
   if (s !== null && (s === "hand" || S.rack[s] > 0)) drag = { from: s, x: p.x, y: p.y, sx: p.x, sy: p.y, moved: false };
 });
 cv.addEventListener("pointermove", (ev) => {
   const p = pos(ev);
-  cv.classList.toggle("ui", !inR(p, L.range) || mode !== "play" || !!overlay || sheet || sndOpen);
+  cv.classList.toggle("ui", !rangeAt(p) || mode !== "play" || !!overlay || sndOpen || (L.prompt && !sheet && inR(p, L.prompt)));
   if (drag) { drag.x = p.x; drag.y = p.y; if (Math.hypot(p.x - drag.sx, p.y - drag.sy) > 8) drag.moved = true; return; }
-  if (!sheet && inR(p, L.range) && (ev.pointerType === "mouse" || firing)) { touchAim = ev.pointerType !== "mouse"; setCross(p); }
+  if (rangeAt(p) && (ev.pointerType === "mouse" || firing)) { touchAim = ev.pointerType !== "mouse"; setCross(p); }
   else if (ev.pointerType === "mouse") cross.on = false;
 });
 const up = (ev) => {
@@ -507,6 +529,7 @@ function setCross(p) {
 }
 addEventListener("keydown", (e) => {
   if (e.key === "Escape") { sndOpen = false; sheet = false; }
+  if ((e.key === "Tab" || e.key === "e" || e.key === "E") && !overlay) { toggleArmory(); e.preventDefault(); }
   if (e.key === " " || e.key === "Enter") { if (overlay) overlayTap(null); else if (mode !== "play") startMission(); e.preventDefault(); }
 });
 function sndTap(p) {
@@ -528,7 +551,7 @@ function overlayTap(p) {
     overlay = null; return;
   }
   if (o.k === "away") { overlay = null; return; }
-  if (o.k === "won" || o.k === "lost") { overlay = null; mode = "idle"; enemies = []; if (hitBtn.id === "go") startMission(); else if (!L.wide) sheet = true; }
+  if (o.k === "won" || o.k === "lost") { overlay = null; mode = "idle"; enemies = []; if (hitBtn.id === "go") startMission(); else sheet = true; }
 }
 
 // ---------------------------------------------------------------- parent page
@@ -551,14 +574,14 @@ function update(dt) {
   tracers = tracers.filter((tr) => (tr.t -= dt) > 0);
   fx = fx.filter((f) => (f.t += dt) < 0.4);
   floaters = floaters.filter((f) => (f.t += dt) < 0.9);
-  cracks = cracks.filter((c) => (c.t += dt) < 2.2);
-  // the view model eases toward the crosshair
-  const r = L.range, tx = cross.on ? cross.x : r.x + r.w * 0.55;
-  aimX += (tx - aimX) * Math.min(1, dt * 14);
+  // the gun follows the crosshair across the range, a few frames behind it, as if held
+  const r = L.range, gt = gunTarget();
+  gunDX += (gt.x - gunDX) * Math.min(1, dt * 15); gunDY += (gt.y - gunDY) * Math.min(1, dt * 15);
+  armK += ((sheet ? 1 : 0) - armK) * Math.min(1, dt * 14);
   music();
   if (mode !== "play") return;
   fireCd -= dt;
-  if (firing && fireCd <= 0 && !overlay && !sheet) { shoot(); fireCd += 1 / TIERS[S.hand].rate; if (fireCd < 0) fireCd = 0; }
+  if (firing && fireCd <= 0 && !overlay && !(sheet && !L.wide)) { shoot(); fireCd += 1 / TIERS[S.hand].rate; if (fireCd < 0) fireCd = 0; }
   spawnT -= dt;
   const alive = enemies.filter((e) => e.st !== "die").length;
   if (plan.length && spawnT <= 0 && alive < maxAlive(S.mission)) { spawn(plan.shift()); spawnT = 0.9 + Math.random() * 1.2; }
@@ -583,7 +606,6 @@ function update(dt) {
         e.shots--; e.shotT = 0.16;
         hp -= k.dmg; hurtT = 0.35; shake = 1; e.muzzle = 0.06;
         SFX.enemy(); setTimeout(SFX.hurt, 60);
-        cracks.push({ x: r.x + r.w * (0.2 + Math.random() * 0.6), y: r.y + r.h * (0.25 + Math.random() * 0.5), t: 0, seed: Math.random() * 1000 });
         if (hp <= 0) { hp = 0; endMission(false); return; }
       }
       if (e.shots <= 0 && e.shotT <= 0) {
@@ -684,10 +706,9 @@ function drawRange() {
     g.addColorStop(0, "rgba(180,20,20,0)"); g.addColorStop(1, `rgba(180,20,20,${hurtT * 1.4})`);
     ctx.fillStyle = g; ctx.fillRect(r.x, r.y, r.w, r.h);
   }
-  for (const c of cracks) drawCrack(c);
   ctx.restore();
   drawRangeHud();
-  if (mode === "play" && cross.on && !overlay && !sheet) drawCross();
+  if (mode === "play" && cross.on && !overlay && !(sheet && (!L.wide || cross.x > L.panel.x - (1 - armK) * L.panel.w))) drawCross();
 }
 function drawEnemy(e) {
   const m = META.enemies[e.kind];
@@ -728,52 +749,41 @@ function drawEnemyHud(e) {
     if (w > 0.7) { const p = 0.5 + 0.5 * Math.sin(performance.now() / 60); ctx.fillStyle = `rgba(255,90,60,${0.25 + p * 0.35})`; ctx.beginPath(); ctx.arc(cx, cy, rad * 0.55, 0, 7); ctx.fill(); }
   }
 }
-// the gun in hand: the armory render itself, held from the bottom right (mirrored, muzzle into the range) and turned so the muzzle
-// points at the crosshair
+// the gun in hand: a first-person render of it (seen from behind, low on the right). The whole frame it was posed in slides
+// with the crosshair, so the gun stays upright and its muzzle keeps pointing at the crosshair wherever it goes.
+function gunFrame() {
+  const r = L.range, G = L.G, Gh = G * 9 / 16;
+  return { G, Gh, left: r.x + r.w - G, top: r.y + r.h - Gh };
+}
+function gunTarget() {
+  const r = L.range, f = gunFrame(), m = META.view && META.view[artOf(S.hand)];
+  if (!m) return { x: 0, y: 0 };
+  const cx = f.left + f.G / 2, cy = f.top + f.Gh / 2;
+  // most of the way: the gun travels with the crosshair but stays the shooter's, low and to the side
+  let tx = cross.on ? (cross.x - cx) * 0.8 : 0, ty = cross.on ? (cross.y - cy) * 0.8 : 0;
+  // never so far that the picture's own edges come into view
+  const minX = r.x + r.w - (f.left + (m.x + m.w) * f.G), minY = r.y + r.h - (f.top + (m.y + m.h) * f.G);
+  tx = Math.max(Math.min(0, minX), Math.min(r.w * 0.1, tx)); ty = Math.max(Math.min(0, minY), Math.min(f.Gh * 0.12, ty));
+  return { x: tx, y: ty };
+}
 function gunPose() {
-  const r = L.range, t = S.hand, a = artOf(t);
-  const im = IMG["g" + a] || img("g" + a), m = META.icons[a];
-  const M = MODELS[modelOf(t)];
-  const dx0 = m.mz[0] - m.grip[0], dy0 = m.mz[1] - m.grip[1], len = Math.hypot(dx0, dy0);
-  const want = r.w * (L.wide ? 0.5 : 0.74) * M.len; // pistols sit small, long guns reach across
-  const s = Math.min(want / len, (r.h * 0.5) / m.h);
-  const tx = cross.on ? cross.x : aimX, ty = cross.on ? cross.y : r.y + r.h * 0.45;
-  const px = r.x + r.w * 0.8 + (aimX - (r.x + r.w / 2)) * 0.22, py = r.y + r.h * 0.96;
-  let ang = Math.atan2(ty - py, tx - px);
-  if (ang > 0) ang = ang > Math.PI / 2 ? -Math.PI + 0.05 : -0.05;
-  ang = Math.max(-Math.PI + 0.25, Math.min(-1.2, ang)) + recoil * 0.05;
-  const rest = Math.atan2(dy0, -dx0); // the mirrored image's own muzzle direction
-  const kick = recoil * len * s * 0.06, c = Math.cos(ang), sn = Math.sin(ang);
-  const gx = px - c * kick, gy = py - sn * kick;
-  return { im, px: gx, py: gy, rot: ang - rest, s, ox: -m.grip[0] * s, oy: -m.grip[1] * s, w: m.w * s, h: m.h * s, muzzle: { x: gx + c * len * s, y: gy + sn * len * s } };
+  const a = artOf(S.hand), m = META.view[a], im = IMG["v" + a] || img("v" + a), f = gunFrame();
+  const kick = recoil * f.G * 0.01;
+  const ox = f.left + gunDX + kick * 1.2, oy = f.top + gunDY + kick;
+  return { im, x: ox + m.x * f.G, y: oy + m.y * f.G, w: m.w * f.G, h: m.h * f.G, muzzle: { x: ox + m.mz[0] * f.G, y: oy + m.mz[1] * f.G } };
 }
 function drawGun() {
   const g = gunPose();
   if (!ready(g.im)) return;
-  ctx.save(); ctx.translate(g.px, g.py); ctx.rotate(g.rot); ctx.scale(-1, 1);
-  ctx.shadowColor = "rgba(0,0,0,.45)"; ctx.shadowBlur = 18; ctx.shadowOffsetY = -8;
-  ctx.drawImage(g.im, g.ox, g.oy, g.w, g.h);
-  ctx.restore();
+  ctx.drawImage(g.im, g.x, g.y, g.w, g.h);
   if (flashT > 0) {
     const plasma = seriesOf(S.hand) >= 2;
-    const R = 20 + MODELS[modelOf(S.hand)].len * 40;
+    const R = (14 + MODELS[modelOf(S.hand)].len * 26) * Math.max(0.7, L.G / 1100);
     const gr = ctx.createRadialGradient(g.muzzle.x, g.muzzle.y, 0, g.muzzle.x, g.muzzle.y, R);
     gr.addColorStop(0, plasma ? "rgba(200,255,255,1)" : "rgba(255,245,210,1)");
     gr.addColorStop(0.35, plasma ? "rgba(95,227,242,.85)" : "rgba(255,180,70,.85)");
     gr.addColorStop(1, "rgba(255,120,30,0)");
     ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(g.muzzle.x, g.muzzle.y, R, 0, 7); ctx.fill();
-  }
-}
-function drawCrack(c) {
-  const a = 1 - c.t / 2.2;
-  ctx.strokeStyle = `rgba(235,240,245,${a * 0.75})`; ctx.lineWidth = 1.5;
-  let s = c.seed;
-  const rnd = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
-  for (let i = 0; i < 7; i++) {
-    let x = c.x, y = c.y, ang = (i / 7) * Math.PI * 2 + rnd();
-    ctx.beginPath(); ctx.moveTo(x, y);
-    for (let j = 0; j < 4; j++) { const len = 14 + rnd() * 26; ang += (rnd() - 0.5) * 0.8; x += Math.cos(ang) * len; y += Math.sin(ang) * len; ctx.lineTo(x, y); }
-    ctx.stroke();
   }
 }
 function drawCross() {
@@ -800,9 +810,9 @@ function drawRangeHud() {
     text("Mission " + S.mission, r.x + r.w - mw, r.y + 25, 13, "#c9c4b8", "left", 600);
     text(left + " left", r.x + r.w - mw, r.y + 41, 16, "#f2efe8", "left", 800, "Saira Condensed");
     if (pot > 0) { coinIcon(r.x + r.w - 52, r.y + 41, 6); text(fmt(pot), r.x + r.w - 42, r.y + 41, 14, "#ffd36b", "left", 800, "Saira Condensed"); }
-  } else if (mode === "idle" && !overlay && !sheet) {
+  } else if (mode === "idle" && !overlay && !(sheet && !L.wide)) {
     const boss = S.mission % 10 === 0;
-    const pw = Math.min(300, r.w - 32), ph = 150, px = r.x + r.w / 2 - pw / 2, py = r.y + r.h * 0.42 - ph * 0.72;
+    const vw = sheet ? r.w - L.panel.w : r.w, pw = Math.min(300, vw - 32), ph = 150, px = r.x + vw / 2 - pw / 2, py = r.y + r.h * 0.42 - ph * 0.72;
     rr(px, py, pw, ph, 16); ctx.fillStyle = "rgba(14,15,17,.86)"; ctx.fill();
     ctx.strokeStyle = boss ? "#e0b65c" : "rgba(217,118,43,.8)"; ctx.lineWidth = 2; ctx.stroke();
     text(boss ? "Boss mission" : "Mission " + S.mission, px + pw / 2, py + 30, 15, boss ? "#e0b65c" : "#ffb27a", "center", 700);
@@ -823,7 +833,8 @@ function drawTop() {
   text(fmt(S.coins), 42, 19, 22, "#f2efe8", "left", 800, "Saira Condensed");
   const inc = rackIncome();
   text("+" + (inc < 10 ? inc.toFixed(1) : fmt(inc)) + " / sec", 42, 37, 12, "#c9c4b8", "left", 600);
-  if (W > 560) text("Armory Range", W / 2, 25, 22, "#f2efe8", "center", 800, "Saira Condensed");
+  if (W > 760) text("Armory Range", W / 2, 25, 22, "#f2efe8", "center", 800, "Saira Condensed");
+  if (L.wide) armButton(L.arm, 22);
   // one speaker button: opens a card with Music and Sound
   const s = L.snd;
   rr(s.x, s.y, s.w, s.h, 10); ctx.fillStyle = sndOpen ? "#33373e" : "#24262b"; ctx.fill();
@@ -854,68 +865,152 @@ function drawSoundCard() {
   row("Sound", S.sound, c.y + 70);
   text("Both start off. Your choice is kept.", c.x + 16, c.y + 104, 12, "#a9a397", "left", 600);
 }
-// phones: a slim dock under the range; the armory opens over the range as a sheet
+// things waiting in the armory: twins to upgrade, an open supply box, a gun you can afford
+function todo() {
+  const n = {}; let k = 0;
+  for (const t of [S.hand, ...S.rack]) if (t) { n[t] = (n[t] || 0) + 1; if (n[t] === 2) k++; }
+  if (boxReady()) k++;
+  if (S.coins >= price() && emptySlot() >= 0) k++;
+  return k;
+}
+function armButton(b, icon) {
+  const on = sheet;
+  rr(b.x, b.y, b.w, b.h, 10);
+  if (on) { const g = ctx.createLinearGradient(0, b.y, 0, b.y + b.h); g.addColorStop(0, "#e98a3a"); g.addColorStop(1, "#c9641f"); ctx.fillStyle = g; ctx.fill(); }
+  else { const g = ctx.createLinearGradient(0, b.y, 0, b.y + b.h); g.addColorStop(0, "#2d3038"); g.addColorStop(1, "#22252b"); ctx.fillStyle = g; ctx.fill(); ctx.strokeStyle = "#3d414b"; ctx.lineWidth = 1.5; ctx.stroke(); }
+  const im = img("g" + artOf(S.hand)), ih = Math.min(icon, b.h * 0.6);
+  let tx = b.x + b.w / 2;
+  if (ready(im)) { const iw = Math.min(b.w * 0.38, (im.width / im.height) * ih); const ih2 = (im.height / im.width) * iw; ctx.drawImage(im, b.x + 10, b.y + (b.h - ih2) / 2, iw, ih2); tx = b.x + 14 + iw + (b.w - 24 - iw) / 2; }
+  text("ARMORY", tx, b.y + b.h / 2 + 1, Math.min(20, b.h * 0.42), on ? "#1a1205" : "#f2efe8", "center", 800, "Saira Condensed");
+  const k = on ? 0 : todo();
+  if (k) {
+    const p = 1 + 0.08 * Math.sin(performance.now() / 180);
+    const cx = b.x + b.w - 3, cy = b.y + 3, r = 10 * p;
+    ctx.beginPath(); ctx.arc(cx, cy, r + 2, 0, 7); ctx.fillStyle = "#15171b"; ctx.fill();
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.fillStyle = "#ff5a3c"; ctx.fill();
+    text(String(k), cx, cy + 1, 13, "#fff", "center", 800, "Saira Condensed");
+  }
+}
+// phones: a dock under the range with the Armory button and the supply box; the armory opens over the range as a sheet
 function drawDock() {
   if (L.wide) return;
   const d = L.dock;
-  ctx.fillStyle = "#1c1e22"; ctx.fillRect(d.x, d.y, d.w, d.h);
-  ctx.fillStyle = "#d9762b"; ctx.fillRect(d.x, d.y, d.w, 2);
-  gunIcon(S.hand, { x: d.x + 6, y: d.y + 6, w: 96, h: d.h - 10 });
-  fitText(TIERS[S.hand].name, d.x + 108, d.y + 24, 18, d.w - 260, "#f2efe8", "left", 800, "Saira Condensed");
-  text(fmt(dps(S.hand)) + " dmg/s", d.x + 108, d.y + 45, 12, "#c9c4b8", "left", 600);
-  const b = { x: d.x + d.w - 136, y: d.y + 10, w: 124, h: d.h - 18 };
-  rr(b.x, b.y, b.w, b.h, 12); ctx.fillStyle = "#2e3239"; ctx.fill(); ctx.strokeStyle = "#d9762b"; ctx.lineWidth = 2; ctx.stroke();
-  text("Armory", b.x + b.w / 2 - 8, b.y + b.h / 2 + 1, 18, "#f2efe8", "center", 800, "Saira Condensed");
-  ctx.strokeStyle = "#f2efe8"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(b.x + b.w - 26, b.y + b.h / 2 + 3); ctx.lineTo(b.x + b.w - 20, b.y + b.h / 2 - 3); ctx.lineTo(b.x + b.w - 14, b.y + b.h / 2 + 3); ctx.stroke();
-  const news = boxReady() || hasPair() || (S.coins >= price() && emptySlot() >= 0);
-  if (news) { const p = 0.7 + 0.3 * Math.sin(performance.now() / 220); ctx.beginPath(); ctx.arc(b.x + b.w - 4, b.y + 4, 7, 0, 7); ctx.fillStyle = `rgba(255,180,60,${p})`; ctx.fill(); }
+  ctx.fillStyle = "#15171b"; ctx.fillRect(d.x, d.y, d.w, d.h);
+  ctx.fillStyle = "#c4652a"; ctx.fillRect(d.x, d.y, d.w, 2);
+  armButton(L.arm, 34);
+  drawBox();
 }
 function drawBox() {
   const b = L.box, rdy = boxReady();
-  rr(b.x, b.y + 4, b.w, b.h, 12); ctx.fillStyle = "#14161a"; ctx.fill();
-  rr(b.x, b.y, b.w, b.h, 12); ctx.fillStyle = rdy ? "#30371f" : "#26292e"; ctx.fill();
-  ctx.strokeStyle = rdy ? "#b7d06a" : "#41454c"; ctx.lineWidth = 2; ctx.stroke();
+  rr(b.x, b.y + 4, b.w, b.h, 14); ctx.fillStyle = "#0f1013"; ctx.fill();
+  rr(b.x, b.y, b.w, b.h, 14);
+  const g = ctx.createLinearGradient(0, b.y, 0, b.y + b.h); g.addColorStop(0, rdy ? "#38412a" : "#2e323b"); g.addColorStop(1, rdy ? "#283020" : "#23262d");
+  ctx.fillStyle = g; ctx.fill(); ctx.strokeStyle = rdy ? "#b7d06a" : "#3a3f49"; ctx.lineWidth = 1.5; ctx.stroke();
   const im = IMG[boxAnim > 0 ? "box_open" : rdy ? "box_ready" : "box_locked"];
-  const ih = b.h * 0.8;
+  const ih = Math.min(b.h * 0.62, b.w * 0.55);
   if (ready(im)) {
     const iw = (im.width / im.height) * ih;
-    const bx = b.x + Math.min(10, b.w * 0.06), by = b.y + (b.h - ih) / 2 + 2;
+    const bx = b.x + (b.w - iw) / 2, by = b.y + b.h * 0.1;
     ctx.save();
     if (rdy && !flyer) { // a shake every so often, like something inside wants out
       const ph = shakeClock;
       const k = ph < 0.5 ? Math.sin(ph * 46) * (1 - ph / 0.5) : 0;
       ctx.translate(bx + iw / 2, by + ih * 0.9); ctx.rotate(k * 0.09); ctx.translate(-(bx + iw / 2), -(by + ih * 0.9));
-      const g = ctx.createRadialGradient(bx + iw / 2, by + ih / 2, 4, bx + iw / 2, by + ih / 2, ih * 0.75);
-      g.addColorStop(0, "rgba(220,240,140,.32)"); g.addColorStop(1, "rgba(220,240,140,0)"); ctx.fillStyle = g; ctx.fillRect(bx - 10, by - 10, iw + 20, ih + 20);
+      const gg = ctx.createRadialGradient(bx + iw / 2, by + ih / 2, 4, bx + iw / 2, by + ih / 2, ih * 0.75);
+      gg.addColorStop(0, "rgba(220,240,140,.32)"); gg.addColorStop(1, "rgba(220,240,140,0)"); ctx.fillStyle = gg; ctx.fillRect(bx - 10, by - 10, iw + 20, ih + 20);
     }
-    if (!rdy && boxAnim <= 0) ctx.globalAlpha = 0.75;
+    if (!rdy && boxAnim <= 0) ctx.globalAlpha = 0.7;
     ctx.drawImage(im, bx, by, iw, ih);
     ctx.restore();
-    const tx = bx + iw + (b.x + b.w - bx - iw) / 2;
-    text(rdy ? "Open" : clock((S.crateAt - Date.now()) / 1000), tx, b.y + b.h * 0.42, rdy ? 18 : 16, rdy ? "#d7ee8a" : "#ffd36b", "center", 800, "Saira Condensed");
-    text("Supply", tx, b.y + b.h * 0.66, 11, "#a9a397", "center", 600);
   }
-  if (boxAnim > 0.3) { ctx.globalAlpha = (boxAnim - 0.3) / 0.25; const g = ctx.createRadialGradient(b.x + b.w * 0.35, b.y + b.h / 2, 0, b.x + b.w * 0.35, b.y + b.h / 2, b.h); g.addColorStop(0, "rgba(255,240,190,.9)"); g.addColorStop(1, "rgba(255,240,190,0)"); ctx.fillStyle = g; ctx.fillRect(b.x - b.h, b.y - b.h, b.w + b.h * 2, b.h * 3); ctx.globalAlpha = 1; }
+  text(rdy ? "OPEN" : clock((S.crateAt - Date.now()) / 1000), b.x + b.w / 2, b.y + b.h * 0.84, 14, rdy ? "#d7ee8a" : "#e0b55c", "center", 800, "Saira Condensed");
+  if (boxAnim > 0.3) { ctx.globalAlpha = (boxAnim - 0.3) / 0.25; const gl = ctx.createRadialGradient(b.x + b.w / 2, b.y + b.h / 2, 0, b.x + b.w / 2, b.y + b.h / 2, b.h); gl.addColorStop(0, "rgba(255,240,190,.9)"); gl.addColorStop(1, "rgba(255,240,190,0)"); ctx.fillStyle = gl; ctx.fillRect(b.x - b.h, b.y - b.h, b.w + b.h * 2, b.h * 3); ctx.globalAlpha = 1; }
+}
+// the Buy button: lit and pulsing when you can afford it, steel filling up while you save, and it says why it can't buy
+function drawBuy(r) {
+  const p = price(), t = buyTier(), full = emptySlot() < 0, can = S.coins >= p && !full;
+  const now = performance.now();
+  ctx.save();
+  if (can) { ctx.shadowColor = "rgba(255,150,60," + (0.35 + 0.25 * Math.sin(now / 260)) + ")"; ctx.shadowBlur = 22; }
+  rr(r.x, r.y + 5, r.w, r.h, 16); ctx.fillStyle = can ? "#8c4512" : "#121418"; ctx.fill();
+  ctx.restore();
+  rr(r.x, r.y, r.w, r.h, 16);
+  const g = ctx.createLinearGradient(0, r.y, 0, r.y + r.h);
+  if (can) { g.addColorStop(0, "#f7ad5c"); g.addColorStop(0.46, "#e8822f"); g.addColorStop(1, "#cf6519"); }
+  else { g.addColorStop(0, "#373b44"); g.addColorStop(1, "#2a2d34"); }
+  ctx.fillStyle = g; ctx.fill();
+  ctx.save(); rr(r.x, r.y, r.w, r.h, 16); ctx.clip();
+  ctx.strokeStyle = can ? "rgba(255,255,255,.07)" : "rgba(255,255,255,.035)"; ctx.lineWidth = 8;
+  for (let x = r.x - r.h; x < r.x + r.w; x += 16) { ctx.beginPath(); ctx.moveTo(x, r.y + r.h); ctx.lineTo(x + r.h, r.y); ctx.stroke(); }
+  if (can) { // a light sweeping across every few seconds
+    const k = (now / 2600) % 1;
+    if (k > 0.6) { const sx = r.x - r.w * 0.4 + ((k - 0.6) / 0.4) * r.w * 1.8; const sg = ctx.createLinearGradient(sx, 0, sx + r.w * 0.35, 0); sg.addColorStop(0, "rgba(255,255,255,0)"); sg.addColorStop(0.5, "rgba(255,255,255,.35)"); sg.addColorStop(1, "rgba(255,255,255,0)"); ctx.fillStyle = sg; ctx.fillRect(r.x, r.y, r.w, r.h); }
+    ctx.fillStyle = "rgba(255,255,255,.28)"; ctx.fillRect(r.x, r.y, r.w, 1.5);
+  } else if (!full) { ctx.fillStyle = "#e07a2c"; ctx.fillRect(r.x, r.y + r.h - 6, r.w * Math.min(1, S.coins / p), 6); }
+  ctx.restore();
+  // the gun you'll get, in a little crate with its tier
+  const cs = r.h - 20, cx = r.x + 10, cy = r.y + 10;
+  rr(cx, cy, cs * 1.12, cs, 12);
+  const cg = ctx.createRadialGradient(cx + cs * 0.56, cy + cs * 0.4, 2, cx + cs * 0.56, cy + cs * 0.4, cs); cg.addColorStop(0, can ? "#3a2a18" : "#2a2d33"); cg.addColorStop(1, can ? "#1d140a" : "#191b1f");
+  ctx.fillStyle = cg; ctx.fill();
+  gunIcon(t, { x: cx, y: cy, w: cs * 1.12, h: cs }, can ? 1 : 0.55);
+  tierBadge(t, cx + 2, cy + cs - 2);
+  // words and the price pill
+  const ink = can ? "#1a1205" : "#d8d3c8";
+  ctx.font = "800 19px 'Saira Condensed', system-ui"; const pw = ctx.measureText(fmt(p)).width + 46;
+  const px = r.x + r.w - pw - 12, ph = 34, py = r.y + r.h / 2 - ph / 2;
+  rr(px, py, pw, ph, 17); ctx.fillStyle = can ? "rgba(26,18,5,.85)" : "rgba(14,15,18,.6)"; ctx.fill();
+  ctx.strokeStyle = can ? "rgba(255,211,107,.4)" : "#444851"; ctx.lineWidth = 1.5; ctx.stroke();
+  coinIcon(px + 18, py + ph / 2, 10);
+  text(fmt(p), px + 33, py + ph / 2 + 1, 19, can ? "#ffd36b" : "#a9a49a", "left", 800, "Saira Condensed");
+  const lx = cx + cs * 1.12 + 12, lw = px - lx - 8;
+  fitText(full ? "RACK FULL" : "BUY", lx, r.y + r.h * 0.38, Math.min(28, r.h * 0.34), lw, ink, "left", 800, "Saira Condensed");
+  const sub = full ? "Upgrade a pair first" : can ? TIERS[t].name : fmt(p - S.coins) + " more coins";
+  fitText(sub, lx, r.y + r.h * 0.68, 13, lw, ink, "left", 700);
+}
+// over the range: a floating prompt when a new gun is affordable and the armory is shut
+function drawPrompt() {
+  L.prompt = null;
+  if (sheet || overlay || emptySlot() < 0 || S.coins < price()) return;
+  const r = L.range, t = buyTier(), name = TIERS[t].name;
+  const bob = Math.sin(performance.now() / 300) * 3;
+  ctx.font = "800 18px 'Saira Condensed', system-ui";
+  const label = "Buy " + name, w = Math.min(r.w - 24, Math.max(ctx.measureText(label).width, 70) + 64 + 76 + 26), h = 56;
+  const x = r.x + 12, y = r.y + r.h - h - 12 + bob;
+  L.prompt = { x, y, w, h };
+  ctx.save(); ctx.shadowColor = "rgba(224,122,44,.45)"; ctx.shadowBlur = 22;
+  rr(x, y, w, h, 14); const g = ctx.createLinearGradient(0, y, 0, y + h); g.addColorStop(0, "#232630"); g.addColorStop(1, "#191b21"); ctx.fillStyle = g; ctx.fill(); ctx.restore();
+  rr(x, y, w, h, 14); ctx.strokeStyle = "rgba(224,122,44,.9)"; ctx.lineWidth = 1.5; ctx.stroke();
+  rr(x + 8, y + 8, 58, 40, 9); ctx.fillStyle = "#2d3039"; ctx.fill();
+  gunIcon(t, { x: x + 8, y: y + 8, w: 58, h: 40 });
+  fitText(label, x + 76, y + 20, 18, w - 76 - 82, "#f2efe8", "left", 800, "Saira Condensed");
+  coinIcon(x + 83, y + 39, 6); text(fmt(price()), x + 93, y + 39, 13, "#e0b55c", "left", 700);
+  const b = { x: x + w - 72, y: y + 11, w: 62, h: 34 };
+  rr(b.x, b.y + 3, b.w, b.h, 9); ctx.fillStyle = "#8c4512"; ctx.fill();
+  rr(b.x, b.y, b.w, b.h, 9); const bg = ctx.createLinearGradient(0, b.y, 0, b.y + b.h); bg.addColorStop(0, "#f5a14c"); bg.addColorStop(0.55, "#e07a2c"); bg.addColorStop(1, "#c75f1a"); ctx.fillStyle = bg; ctx.fill();
+  text("BUY", b.x + b.w / 2, b.y + b.h / 2 + 1, 17, "#1a1205", "center", 800, "Saira Condensed");
 }
 function drawPanel() {
-  if (!panelOn()) return;
+  if (armK < 0.01) return;
   const p = L.panel;
-  if (!L.wide) { ctx.fillStyle = "rgba(8,9,11,.6)"; ctx.fillRect(0, L.bar, W, p.y - L.bar); }
+  if (!L.wide) { ctx.fillStyle = `rgba(8,9,11,${0.55 * armK})`; ctx.fillRect(0, L.bar, W, H - L.bar); }
+  ctx.save();
+  if (L.wide) ctx.translate((1 - armK) * (p.w + 30), 0); else ctx.translate(0, (1 - armK) * (p.h + 30));
+  ctx.shadowColor = "rgba(0,0,0,.5)"; ctx.shadowBlur = 40; ctx.shadowOffsetX = L.wide ? -12 : 0; ctx.shadowOffsetY = L.wide ? 0 : -12;
   const g = ctx.createLinearGradient(0, p.y, 0, p.y + p.h);
-  g.addColorStop(0, "#23262c"); g.addColorStop(1, "#1b1d21");
+  g.addColorStop(0, "rgba(24,26,31,.98)"); g.addColorStop(1, "rgba(18,20,24,.99)");
   ctx.fillStyle = g;
-  if (L.wide) ctx.fillRect(p.x, p.y, p.w, p.h); else { rr(p.x, p.y, p.w, p.h + 20, 18); ctx.fill(); }
-  if (L.wide) { ctx.fillStyle = "#d9762b"; ctx.fillRect(p.x, p.y, 3, p.h); }
-  ctx.fillStyle = "rgba(255,255,255,.035)";
-  for (let y = p.y + 10; y < p.y + p.h; y += 18) for (let x = p.x + 10 + ((y / 18) % 2) * 9; x < p.x + p.w; x += 18) { ctx.beginPath(); ctx.arc(x, y, 1.6, 0, 7); ctx.fill(); }
-  const ty = p.y + (L.wide ? 24 : 26);
+  if (L.wide) ctx.fillRect(p.x, p.y, p.w, p.h); else { rr(p.x, p.y, p.w, p.h + 20, 22); ctx.fill(); }
+  ctx.shadowColor = "transparent";
+  ctx.fillStyle = "#c4652a";
+  if (L.wide) ctx.fillRect(p.x, p.y, 2, p.h); else { rr(p.x, p.y, p.w, 2, 1); ctx.fill(); rr(p.x + p.w / 2 - 22, p.y + 8, 44, 5, 3); ctx.fillStyle = "#3a3e48"; ctx.fill(); }
+  const ty = p.y + (L.wide ? 24 : 30);
   text("Armory", p.x + 14, ty, 22, "#f2efe8", "left", 800, "Saira Condensed");
-  if (L.wide) text("Drop a gun on its twin to upgrade", p.x + p.w - 14, ty + 1, 12, "#a9a397", "right", 600);
-  else {
-    text("Drop a gun on its twin", p.x + 100, ty + 1, 12, "#a9a397", "left", 600);
-    const c = L.close; ctx.strokeStyle = "#f2efe8"; ctx.lineWidth = 2.5;
-    ctx.beginPath(); ctx.moveTo(c.x + 14, c.y + 13); ctx.lineTo(c.x + 22, c.y + 21); ctx.lineTo(c.x + 30, c.y + 13); ctx.stroke();
-  }
+  text("Drop a gun on its twin to upgrade", p.x + 14, ty + 19, 12, "#a9a397", "left", 600);
+  const c = L.close;
+  rr(c.x, c.y, c.w, c.h, 9); ctx.fillStyle = "#262930"; ctx.fill();
+  ctx.strokeStyle = "#cfc9bd"; ctx.lineWidth = 2.2; ctx.beginPath();
+  ctx.moveTo(c.x + 12, c.y + 12); ctx.lineTo(c.x + c.w - 12, c.y + c.h - 12); ctx.moveTo(c.x + c.w - 12, c.y + 12); ctx.lineTo(c.x + 12, c.y + c.h - 12); ctx.stroke();
   // hand
   const h = L.hand;
   rr(h.x, h.y, h.w, h.h, 12); ctx.fillStyle = "#2e3239"; ctx.fill(); ctx.strokeStyle = "#d9762b"; ctx.lineWidth = 2; ctx.stroke();
@@ -933,8 +1028,9 @@ function drawPanel() {
     const twin = drag && drag.moved && drag.from !== i && t === dragT;
     rr(r.x, r.y, r.w, r.h, 10);
     ctx.fillStyle = t ? "#2b2f35" : "rgba(14,15,17,.5)"; ctx.fill();
-    ctx.lineWidth = twin ? 3 : 1; ctx.setLineDash(t || twin ? [] : [4, 4]);
-    ctx.strokeStyle = twin ? (over === i ? "#ffd36b" : "rgba(255,211,107,.6)") : t ? "rgba(255,255,255,.08)" : "rgba(255,255,255,.12)"; ctx.stroke(); ctx.setLineDash([]);
+    const pair = !drag && t && (t === S.hand || S.rack.some((u, j) => j !== i && u === t));
+    ctx.lineWidth = twin || pair ? 2.5 : 1; ctx.setLineDash(t || twin ? [] : [4, 4]);
+    ctx.strokeStyle = twin ? (over === i ? "#ffd36b" : "rgba(255,211,107,.6)") : pair ? "rgba(143,209,106," + (0.65 + 0.3 * Math.sin(performance.now() / 300)) + ")" : t ? "rgba(255,255,255,.08)" : "rgba(255,255,255,.12)"; ctx.stroke(); ctx.setLineDash([]);
     if (t && !(drag && drag.moved && drag.from === i)) {
       ctx.save();
       if (b) { const k = 1 + b * 0.18; ctx.translate(r.x + r.w / 2, r.y + r.h / 2); ctx.scale(k, k); ctx.translate(-(r.x + r.w / 2), -(r.y + r.h / 2)); }
@@ -948,15 +1044,14 @@ function drawPanel() {
     const filled = S.rack.map((t, i) => (t ? i : -1)).filter((i) => i >= 0);
     if (filled.length) { const i = filled[Math.floor(Math.random() * filled.length)]; const r = L.slots[i]; floaters.push({ x: r.x + r.w / 2, y: r.y + r.h * 0.3, txt: "+" + fmt(income(S.rack[i]) * 2.5), col: "#ffd36b", t: 0, panel: true }); }
   }
-  const p2 = price();
-  const canBuy = S.coins >= p2 && emptySlot() >= 0;
-  btn(L.buy, "Buy " + TIERS[buyTier()].name, fmt(p2) + " coins", { disabled: !canBuy });
-  drawBox();
+  drawBuy(L.buy);
+  if (L.wide) drawBox();
   if (flyer) {
     const k = Math.max(0, flyer.k), e = 1 - Math.pow(1 - k, 3);
     const x = flyer.x0 + (flyer.x1 - flyer.x0) * e, y = flyer.y0 + (flyer.y1 - flyer.y0) * e - Math.sin(k * Math.PI) * 60;
     gunIcon(flyer.t, { x: x - 55, y: y - 36, w: 110, h: 72 });
   }
+  ctx.restore();
   if (drag && drag.moved) gunIcon(dragT, { x: drag.x - 60, y: drag.y - 40, w: 120, h: 80 }, 0.9);
 }
 function drawOverlay() {
@@ -1023,6 +1118,7 @@ function frame(now) {
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   ctx.clearRect(0, 0, W, H);
   drawRange();
+  drawPrompt();
   drawDock();
   drawPanel();
   drawTop();
@@ -1039,7 +1135,6 @@ function frame(now) {
   if (document.fonts) { try { await Promise.race([document.fonts.load("800 20px 'Saira Condensed'"), new Promise((r) => setTimeout(r, 1500))]); } catch { /* system font */ } }
   $("load").remove();
   layout();
-  aimX = L.range.x + L.range.w * 0.55;
   buildMasks();
   wantGuns();
   setTimeout(() => ["e_grunt", "e_runner", "e_shield", "e_heavy", "e_boss", "box_open"].forEach(img), 4000);

@@ -1869,9 +1869,23 @@ until the Ahrefs check. A static canvas game (plain JS module `js/game.js`, no b
   cover (`hiddenAt`, quarter-res alpha masks). Enemies live in metres (`x`, lane `y`: `LANE_Y` 6.0/9.4/17.6 between the cover rows) and are
   drawn with the Blender camera (`proj`, `meta.range`: f, 4° pitch, eye 1.75 m, shift). Side walls have doorways at every lane: the crew
   walks in through them when the wall is on screen. Computers see the 16:9 part, phones a taller, slightly zoomed slice.
-- The gun in hand: the same icon art, no hands or arms (they never looked right), held from the bottom right and turned so the muzzle
-  points at the crosshair (`gunPose`); tracers run straight from the muzzle to the crosshair; only Thumper and Breacher spread.
-- Phones: the armory is a sheet; a dock under the range shows the gun in hand and an Armory button with a dot when there's something to do.
+- The gun in hand (29 Nov 2026, Shoaib approved the mockup https://claude.ai/artifact/EEDRvfYwk7T1SBWoyEbX8e): a first-person render
+  per art tier (`img/v1–v48.webp`, `meta.view[n]` = {x, y, w, h, mz} in base widths from the top-left of the 16:9 frame the gun was
+  posed in: `render2.py` MODE=view frames the whole gun, overscan to 1.5 frames, rear kept in front of the eye). The game lays that
+  frame bottom-right on the range (`L.G` its width) and slides it with the crosshair (`gunTarget`: 80% of the way, eased in `update`,
+  clamped so the picture's cut edges never show), so the gun stays upright and its muzzle points at the crosshair; no hands, no
+  rotation. Tracers run from the muzzle to the crosshair; only Thumper and Breacher spread. No crack lines: a hit is the red edge only.
+- Optics and finish (29 Nov 2026, Shoaib: "scopes need to be actual scopes", better texture quality): `guns2.py` `scope()` = rubber
+  eyecup round a domed coated lens, knurled power ring, turret saddle with knurled caps and white index lines, hollow objective bell
+  with its lens set back, clamp rings with screws (`shell()` = open turned part, `lathe(ridge=)` = knurling); `reddot()` = an open
+  reflex tube with see-through glass (`glass()`, Cycles `film_transparent_glass`) and a glowing dot, holo = open hood, slanted windows,
+  red ring. Materials: bevel-shader edge wear (`_edge`, works on low-poly), scratches, AO cavity shade, tonal variation, orange peel
+  (`peel`), stippled polymer (`stipple`); a studio of glossy-only softboxes + gradient sky gives metal and glass something to reflect.
+- The armory is shut by default (Shoaib: more range on screen): computers open it from ARMORY in the top bar (or E / Tab) as a drawer
+  from the right (the range beside it still plays), phones from the dock's ARMORY button as a sheet; the red count (`todo()`) = pairs to
+  upgrade + a ready box + an affordable gun. When a gun is affordable and the armory is shut, a Buy prompt floats bottom-left over the
+  range (`drawPrompt`, `L.prompt`). The Buy button (`drawBuy`): lit orange with a sweep and pulse when affordable, steel with a fill bar
+  and "N more coins" while saving, "Rack full · Upgrade a pair first" when there's no slot.
 - Crew: grunt, runner, shield, heavy, boss, warning rings before every shot, headshots ×2, shields block body shots. Sheets `e_<kind>`
   (4 columns, ~2.7× the first sizes), loaded per mission (`startMission` waits for the kinds it sends).
 - Sound: ElevenLabs effects (22, `snd/*.mp3`, 214 KB) and two music loops (mission / armory, ~600 KB each, crossfaded ends), loaded only
