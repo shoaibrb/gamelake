@@ -1851,28 +1851,33 @@ until the Ahrefs check. A static canvas game (plain JS module `js/game.js`, no b
 `src/games/armory/Armory.tsx` inside GameShell (`edge noCoach noAudio noMusic hopInside hideModes stats={null}`), like Scribble Scuffle:
 `{armory:"full"}` → the frame's full screen, `{armory:"round", won, mission}` → `recordGame` as practice (no board yet); the page sends
 `{armoryFull}` back. Noindex + no-cache in public/_headers.
-- Guns: 24 tiers = 8 models (Pip, Six-Shot, Buzz, Thumper, Ranger, Longshot, Spinner, Ion Lancer) in three series (Field, Mk II black and
-  gold, Mk III gunmetal + carbon + lit accents; `MODELS`, `SERIES`, `modelOf`, `seriesOf`). Drop a gun on its twin = next tier; tap =
-  equip. Economy (29 Nov 2026, Shoaib: "t8 in 5 minutes and nothing to do"): dps 30·2^(t−1), income 0.12·1.5^(t−1), price
-  25·2.5^(bt−1)·1.1^S.bb (bt = best−3, `S.bb` counts buys since the last new top tier), missions hp ×1.26 and pay ×1.14 each. Tuned with
-  `/home/claude/tools/armory/econ.mjs` (a steady greedy player; prices must grow much faster than income per tier, or it runs away): top
-  Field gun ~30 min of play, t16 ~6 h, t24 ~14 h. Supply box (was the free crate): every 5 min (`BOX_S`), locked with a timer, shakes when
+- Guns: 16 models (Pip, Warden, Six-Shot, Buzz, Hornet, Wasp, Thumper, Breacher, Ranger, Marshal, Viper, Hawkeye, Longshot, Anvil,
+  Reaper, Spinner) × three series (Field, Mk II black + gold ring, Mk III gunmetal/carbon/lit + cyan ring) = 48 art tiers, then tiers go
+  on for ever with ★n stars on the Mk III art (`MODELS`, `SERIES`, `modelOf`, `seriesOf`, `starsOf`, `artOf`, cached `tier(t)`). Drop a
+  gun on its twin = next tier; tap = equip. Economy (29 Nov 2026, Shoaib: "t8 in 5 minutes and nothing to do"): dps 30·2^(t−1), income
+  0.12·1.5^(t−1), price 25·2.5^(bt−1)·1.1^S.bb (bt = best−3, `S.bb` counts buys since the last new top tier), missions hp ×1.26 and pay
+  ×1.14 each. Tuned with `econ.mjs` (a steady greedy player; prices must grow much faster than income per tier, or it runs away): t8
+  ~30 min, t16 ~6 h, t48 ~38 h, then stars. Supply box (was the free crate): every 5 min (`BOX_S`), locked with a timer, shakes when
   ready, a tap opens it and the gun flies into a free slot (buy tier, 20% one higher). Offline pay half rate, up to 2 h.
+- Gun art (29 Nov 2026, Shoaib: "looks like toy props", "skip hands"): built at real scale in metres from side profiles, turned parts
+  and boolean cuts (`guns2.py` + `models.py`: rails, slots, scopes with open lenses, brakes, mags; cutter meshes need recalculated
+  normals or EXACT booleans do nothing), rendered 3/4 by `render2.py` (constant light energy, exposure −0.35), packed by `pack2.py`
+  icons into `img/g1–g48.webp` + `meta.icons[n]` {w, h, mz muzzle, grip}.
 - Range: one plate (`img/range.webp`, 2048×1536: a 16:9 shot from the bench plus lens-shifted headroom for tall phones) and three cut-out
   layers (`layer0-2`: everything nearer than each lane, off the floor, below head height, cut with the render's world-position pass by
   `pack_range.py`), drawn far lane → its layer → next lane → … so the crew walks behind crates, barrels and door frames; shots stop on
   cover (`hiddenAt`, quarter-res alpha masks). Enemies live in metres (`x`, lane `y`: `LANE_Y` 6.0/9.4/17.6 between the cover rows) and are
   drawn with the Blender camera (`proj`, `meta.range`: f, 4° pitch, eye 1.75 m, shift). Side walls have doorways at every lane: the crew
   walks in through them when the wall is on screen. Computers see the 16:9 part, phones a taller, slightly zoomed slice.
-- The gun: first-person arm + gun renders (`img/fp1-24.webp`, `meta.fp[model]` with the muzzle point projected in Blender). The view model
-  slides toward the crosshair and turns so the muzzle points at it (`gunPose`); tracers run straight from the muzzle; only Thumper spreads.
+- The gun in hand: the same icon art, no hands or arms (they never looked right), held from the bottom right and turned so the muzzle
+  points at the crosshair (`gunPose`); tracers run straight from the muzzle to the crosshair; only Thumper and Breacher spread.
 - Phones: the armory is a sheet; a dock under the range shows the gun in hand and an Armory button with a dot when there's something to do.
 - Crew: grunt, runner, shield, heavy, boss, warning rings before every shot, headshots ×2, shields block body shots. Sheets `e_<kind>`
   (4 columns, ~2.7× the first sizes), loaded per mission (`startMission` waits for the kinds it sends).
 - Sound: ElevenLabs effects (22, `snd/*.mp3`, 214 KB) and two music loops (mission / armory, ~600 KB each, crossfaded ends), loaded only
   once switched on; one speaker button opens a card with Music and Sound (both start off). Sources in SOURCE.txt.
 - Art scripts (outside the repo, saved in the project docs as `claude/armory-blender-*.py` and `claude/armory-tools-2.md`): range2.py
-  (plate + position pass), fparm.py + fin.py (view models), icons.py, box.py, chars.py (crew), pack_range.py, pack2.py.
+  (plate + position pass), g2/guns2.py + models.py + render2.py (guns), box/box.py, chars.py (crew), pack_range.py, pack2.py, econ.mjs.
 - Save `gl-armory-v1` (localStorage only for now; cloudSave later). Test hooks with `?test=1` / `__GL_TEST__`: `window.__ar` (box, proj,
   gun, start, winNow, give, coins, sheet, boxNow). Tests `/home/claude/tests/armory/look.py pc|ph` (out of public/ on 8795), `play.py`,
   `shoot.py`, `merge.py`.
