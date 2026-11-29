@@ -193,3 +193,13 @@
   padding: 0 10px;
   font-size: 13px;
 }
+/* online: the waters' tag floats on the chart's corner, so the plates attach straight to the chart */
+.olStack .col {
+  position: relative;
+}
+.olStack .label {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 2;
+}

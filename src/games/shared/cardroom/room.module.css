@@ -331,6 +331,9 @@
   filter: blur(3px) brightness(0.7);
   pointer-events: none;
 }
+.dock:not(:has(> * > *)) {
+  display: none;
+}
 .dock {
   padding: 8px 12px 10px;
   background: linear-gradient(180deg, var(--wal-b), var(--wal-deep));
@@ -713,6 +716,15 @@
   width: 320px;
   margin-left: 10px;
   min-height: 0;
+  /* the chat in the bar's own colours, the accent for Send and your own lines (the approved mockups) */
+  --surface-raised: linear-gradient(180deg, var(--wal-a), var(--wal-b));
+  --surface: rgba(0, 0, 0, 0.25);
+  --accent: var(--splash);
+  --line: var(--brass-line);
+}
+.chatSlot > * {
+  border-left: 2px solid var(--splash);
+  border-radius: 0 14px 14px 0;
 }
 .chatSlot:empty {
   display: none;

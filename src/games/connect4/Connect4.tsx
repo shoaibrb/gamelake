@@ -344,8 +344,8 @@ export function Connect4({ locale }: { locale: Locale }) {
         ) : undefined
       }
     >
-      <div className={`${s.stage} ${online ? s.withPlates : ""}`}>
-        <PlateStack on={online} pin board={`.${s.frame}`} top={<SeatPlates table={table} locale={locale} colors={C4_SEATS} who="them" />} bottom={<SeatPlates table={table} locale={locale} colors={C4_SEATS} who="me" />}>
+      <div className={`${s.stage} ${online && table.phase === "live" ? s.withPlates : ""}`}>
+        <PlateStack on={online && table.phase === "live"} pin board={`.${s.frame}`} top={<SeatPlates table={table} locale={locale} colors={C4_SEATS} who="them" />} bottom={<SeatPlates table={table} locale={locale} colors={C4_SEATS} who="me" />}>
         <div className={s.wrap}>
           <div className={s.preview} aria-hidden="true">
             {Array.from({ length: COLS }, (_, col) => (

@@ -260,7 +260,7 @@
 .plates {
 }
 .wrap:has(.plates) {
-  width: min(100%, 560px, max(280px, calc(100dvh - 530px)));
+  width: min(100%, 560px, max(290px, calc(100dvh - 470px)));
 }
 :global(html.gl-full) [data-room-table] .wrap:has(.plates) {
   width: min(calc(var(--room-w, 560px) - 32px), calc(var(--room-h, 700px) - 170px));

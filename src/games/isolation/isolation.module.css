@@ -406,7 +406,7 @@
 }
 /* online: one column, the plates on the board's edges (PlateStack) */
 .layout.olLayout {
-  --bw: min(100cqw, 690px, max(280px, calc(100dvh - 440px)));
+  --bw: min(100cqw, 690px, max(300px, calc(100dvh - 330px)));
   grid-template-columns: var(--bw);
   justify-content: center;
   gap: 0;

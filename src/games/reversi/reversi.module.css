@@ -266,13 +266,13 @@
   --plates-w: 620px;
 }
 .withPlates {
-  width: min(100%, 620px, max(300px, calc(100dvh - 430px)));
+  width: min(100%, 760px, max(320px, calc(100dvh - 300px)));
 }
 :global(html.gl-full) [data-room-table] .withPlates {
   width: min(calc(var(--room-w, 600px) - 24px), calc(var(--room-h, 700px) - 190px));
 }
 @media (max-width: 640px) {
   .withPlates {
-    width: min(100%, max(300px, calc(100dvh - 520px)));
+    width: min(100%, max(320px, calc(100dvh - 400px)));
   }
 }

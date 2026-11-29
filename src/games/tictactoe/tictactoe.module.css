@@ -181,8 +181,12 @@
   --plates-w: 520px;
 }
 .board.withPlates {
-  width: min(100%, 440px, max(280px, calc(100dvh - 510px)));
+  width: min(100%, 460px, max(300px, calc(100dvh - 380px)));
 }
 :global(html.gl-full) [data-room-table] .board.withPlates {
   width: min(calc(var(--room-w, 480px) - 40px), calc(var(--room-h, 640px) - 200px), 640px);
+}
+/* online: the chalk tray would lie over your plate */
+.board.withPlates::after {
+  display: none;
 }

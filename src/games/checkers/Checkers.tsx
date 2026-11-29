@@ -742,10 +742,10 @@ export function Checkers({ locale }: { locale: Locale }) {
         )
       }
     >
-      <PlateStack on={online} top={<SeatPlates className={s.plates} table={table} locale={locale} colors={seatColors} who="them" stat={piecesLeft} />} bottom={<SeatPlates className={s.plates} table={table} locale={locale} colors={seatColors} who="me" stat={piecesLeft} />}>
+      <PlateStack on={online && table.phase === "live"} top={<SeatPlates className={s.plates} table={table} locale={locale} colors={seatColors} who="them" stat={piecesLeft} />} bottom={<SeatPlates className={s.plates} table={table} locale={locale} colors={seatColors} who="me" stat={piecesLeft} />}>
       <div
         ref={boardRef}
-        className={`${s.board} ${online ? s.withPlates : ""}`}
+        className={`${s.board} ${online && table.phase === "live" ? s.withPlates : ""}`}
         role="grid"
         aria-label={x.board}
         onPointerDown={onDown}

@@ -839,13 +839,13 @@ export function Morris({ locale }: { locale: Locale }) {
       <div className={s.wrap}>
         {!online && bar(topSide)}
         <PlateStack
-          on={online}
+          on={online && table.phase === "live"}
           top={<SeatPlates className={s.plates} table={table} locale={locale} colors={seatColors} who="them" piece={plateStone} stat={plateLeft} />}
           bottom={<SeatPlates className={s.plates} table={table} locale={locale} colors={seatColors} who="me" piece={plateStone} stat={plateLeft} />}
         >
         <div
           ref={boardRef}
-          className={`${s.board} ${online ? s.withPlates : ""} ${drag ? s.dragging : ""} ${removing ? s.removing : ""}`}
+          className={`${s.board} ${online && table.phase === "live" ? s.withPlates : ""} ${drag ? s.dragging : ""} ${removing ? s.removing : ""}`}
           role="group"
           aria-label={x.board}
           data-phase={dataPhase}

@@ -737,7 +737,7 @@ export function WordTiles({ locale }: { locale: Locale }) {
 
   const plated = (el: ReactNode) => (
     <PlateStack
-      on={online}
+      on={online && table.phase === "live"}
       top={<SeatPlates className={`${cz.plates} ${s.plates}`} table={table} locale={locale} colors={SEAT_COLS} who="them" stat={(i) => <b className={s.plateScore}>{g?.scores[i] ?? 0}</b>} />}
       bottom={<SeatPlates className={`${cz.plates} ${s.plates}`} table={table} locale={locale} colors={SEAT_COLS} who="me" stat={(i) => <b className={s.plateScore}>{g?.scores[i] ?? 0}</b>} />}
     >

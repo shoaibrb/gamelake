@@ -838,6 +838,57 @@ export function Dominoes({ locale }: { locale: Locale }) {
   const plateTile = () => <Tile a={0} b={0} vert back className={s.plateTile} />;
   const plateHand = (seat: number) => `× ${st.hands[seat === view?.you ? 0 : 1].length}`;
 
+  const topRow = (
+        <div className={`${s.topRow} ${online ? s.topRowOl : ""}`}>
+          {!online && (
+          <div
+            className={s.hopHand}
+            aria-label={online ? x.theirHand(oppName, st.hands[1].length) : x.hopHand(st.hands[1].length)}
+            role="img"
+          >
+            <div className={s.backs}>
+              {st.hands[1].map((t, i) => (
+                <span
+                  key={t}
+                  className={s.backSlot}
+                  style={{ "--i": i } as CSSProperties}
+                >
+                  <Tile a={0} b={0} vert back className={s.back} />
+                </span>
+              ))}
+            </div>
+            <b className={s.count}>{st.hands[1].length}</b>
+          </div>
+          )}
+          {!block ? (
+            <button
+              type="button"
+              className={`${s.bone} ${needDraw ? s.boneGo : ""} ${lesson?.bone ? s.boneTeach : ""}`}
+              onClick={() => {
+                unlock();
+                if (needDraw) doDraw(0);
+              }}
+              disabled={!needDraw}
+              aria-label={`${x.boneyard}: ${x.boneLeft(st.bone.length)}`}
+            >
+              <span className={s.pile} aria-hidden="true">
+                {st.bone.length > 0 && (
+                  <Tile a={0} b={0} back className={s.pileTile} />
+                )}
+                {st.bone.length > 1 && (
+                  <Tile a={0} b={0} back className={s.pileTile} />
+                )}
+              </span>
+              <span className={s.boneText}>
+                <small>{x.boneyard}</small>
+                <b>{st.bone.length}</b>
+              </span>
+            </button>
+          ) : (
+            <span className={s.blockTag}>{x.blockRules}</span>
+          )}
+        </div>
+  );
   return (
     <GameShell
       locale={locale}
@@ -1005,58 +1056,10 @@ export function Dominoes({ locale }: { locale: Locale }) {
       }
     >
       <div className={s.game}>
-        <div className={s.topRow}>
-          {!online && (
-          <div
-            className={s.hopHand}
-            aria-label={online ? x.theirHand(oppName, st.hands[1].length) : x.hopHand(st.hands[1].length)}
-            role="img"
-          >
-            <div className={s.backs}>
-              {st.hands[1].map((t, i) => (
-                <span
-                  key={t}
-                  className={s.backSlot}
-                  style={{ "--i": i } as CSSProperties}
-                >
-                  <Tile a={0} b={0} vert back className={s.back} />
-                </span>
-              ))}
-            </div>
-            <b className={s.count}>{st.hands[1].length}</b>
-          </div>
-          )}
-          {!block ? (
-            <button
-              type="button"
-              className={`${s.bone} ${needDraw ? s.boneGo : ""} ${lesson?.bone ? s.boneTeach : ""}`}
-              onClick={() => {
-                unlock();
-                if (needDraw) doDraw(0);
-              }}
-              disabled={!needDraw}
-              aria-label={`${x.boneyard}: ${x.boneLeft(st.bone.length)}`}
-            >
-              <span className={s.pile} aria-hidden="true">
-                {st.bone.length > 0 && (
-                  <Tile a={0} b={0} back className={s.pileTile} />
-                )}
-                {st.bone.length > 1 && (
-                  <Tile a={0} b={0} back className={s.pileTile} />
-                )}
-              </span>
-              <span className={s.boneText}>
-                <small>{x.boneyard}</small>
-                <b>{st.bone.length}</b>
-              </span>
-            </button>
-          ) : (
-            <span className={s.blockTag}>{x.blockRules}</span>
-          )}
-        </div>
 
+        {!online && topRow}
         <PlateStack
-          on={online}
+          on={online && table.phase === "live"}
           top={<SeatPlates className={s.plates} table={table} locale={locale} colors={["#C8F53B", "#FFB36B"]} who="them" piece={plateTile} stat={plateHand} />}
           bottom={<SeatPlates className={s.plates} table={table} locale={locale} colors={["#C8F53B", "#FFB36B"]} who="me" piece={plateTile} stat={plateHand} />}
           className={s.olStack}
@@ -1128,6 +1131,7 @@ export function Dominoes({ locale }: { locale: Locale }) {
             );
           })}
         </div>
+        {online && topRow}
         </PlateStack>
 
         <div ref={handRef} className={s.hand} role="group" aria-label={x.hand}>

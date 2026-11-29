@@ -321,8 +321,8 @@ export function TicTacToe({ locale }: { locale: Locale }) {
         ) : undefined
       }
     >
-      <PlateStack on={online} top={<SeatPlates className={s.plates} table={table} locale={locale} colors={TTT_SEATS} who="them" piece={plateMark} />} bottom={<SeatPlates className={s.plates} table={table} locale={locale} colors={TTT_SEATS} who="me" piece={plateMark} />}>
-      <div className={`${s.board} ${online ? s.withPlates : ""}`}>
+      <PlateStack on={online && table.phase === "live"} top={<SeatPlates className={s.plates} table={table} locale={locale} colors={TTT_SEATS} who="them" piece={plateMark} />} bottom={<SeatPlates className={s.plates} table={table} locale={locale} colors={TTT_SEATS} who="me" piece={plateMark} />}>
+      <div className={`${s.board} ${online && table.phase === "live" ? s.withPlates : ""}`}>
         <div className={s.cells} role="grid" aria-label={gameName("tictactoe", locale)}>
         <div className={s.grid} aria-hidden="true">
           {[1, 2].map((k) => (

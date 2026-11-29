@@ -1015,8 +1015,8 @@ export function Ludo({ locale }: { locale: Locale }) {
         ) : null
       }
     >
-      <PlateStack on={online && !!og} pin board={`.${s.board}`} extra={4} top={<SeatPlates className={s.plates} table={table} locale={locale} colors={COLORS} who="them" stat={tokensHome} />} bottom={<SeatPlates className={s.plates} table={table} locale={locale} colors={COLORS} who="me" stat={tokensHome} />}>
-      <div className={`${s.wrap} ${online ? s.withPlates : ""}`}>
+      <PlateStack on={table.phase === "live" && online && !!og} pin board={`.${s.board}`} extra={4} top={<SeatPlates className={s.plates} table={table} locale={locale} colors={COLORS} who="them" stat={tokensHome} />} bottom={<SeatPlates className={s.plates} table={table} locale={locale} colors={COLORS} who="me" stat={tokensHome} />}>
+      <div className={`${s.wrap} ${online && table.phase === "live" ? s.withPlates : ""}`}>
         <div ref={boardRef} className={s.board}>
           <Board players={bPlayers} />
           {/* the sponsor's logo in the home square, under the tokens */}

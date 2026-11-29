@@ -48,6 +48,16 @@
   flex: none;
   container-type: size;
 }
+.olBoard {
+  position: relative;
+  flex: none;
+}
+.olBoardIn {
+  position: absolute;
+}
+.olBoard .paper {
+  filter: none;
+}
 .paper {
   position: absolute;
   inset: 0;

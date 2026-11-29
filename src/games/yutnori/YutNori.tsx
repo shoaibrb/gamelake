@@ -848,12 +848,21 @@ export function YutNori({ locale }: { locale: Locale }) {
               {size.w > 0 && (
                 <>
                   <PlateStack
-                    on={online}
+                    on={online && table.phase === "live"}
                     top={<SeatPlates className={`${cz.plates} ${s.seatPlates}`} table={table} locale={locale} colors={COLORS} who="them" stat={plateStat} />}
                     bottom={<SeatPlates className={`${cz.plates} ${s.seatPlates}`} table={table} locale={locale} colors={COLORS} who="me" stat={plateStat} />}
                     flatten={false}
                   >
-                    {board}
+                    {online ? (
+                      /* the paper is drawn 2/112 inside the board's box: the plates attach to the paper, not the box */
+                      <div className={s.olBoard} style={{ width: (boardPx * 108) / 112, height: (boardPx * 108) / 112 }}>
+                        <div className={s.olBoardIn} style={{ left: (-boardPx * 2) / 112, top: (-boardPx * 2) / 112 }}>
+                          {board}
+                        </div>
+                      </div>
+                    ) : (
+                      board
+                    )}
                   </PlateStack>
                   {panel}
                 </>

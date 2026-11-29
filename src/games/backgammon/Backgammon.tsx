@@ -1310,10 +1310,10 @@ export function Backgammon({ locale }: { locale: Locale }) {
         </>
       }
     >
-      <PlateStack on={online} top={<SeatPlates className={s.plates} table={table} locale={locale} colors={seatColors} who="them" stat={pipsOf} />} bottom={<SeatPlates className={s.plates} table={table} locale={locale} colors={seatColors} who="me" stat={pipsOf} />}>
+      <PlateStack on={online && table.phase === "live"} top={<SeatPlates className={s.plates} table={table} locale={locale} colors={seatColors} who="them" stat={pipsOf} />} bottom={<SeatPlates className={s.plates} table={table} locale={locale} colors={seatColors} who="me" stat={pipsOf} />}>
       <div
         ref={wrapRef}
-        className={`${s.wrap} ${online ? s.withPlates : ""}`}
+        className={`${s.wrap} ${online && table.phase === "live" ? s.withPlates : ""}`}
         style={{ "--u": `${u}px` } as CSSProperties}
         role="group"
         aria-label={x.board}

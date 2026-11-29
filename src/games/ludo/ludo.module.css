@@ -453,14 +453,14 @@
   --plates-w: 720px;
 }
 .wrap.withPlates {
-  width: min(100%, 520px, max(280px, calc(100dvh - 560px)));
+  width: min(100%, 560px, max(290px, calc(100dvh - 440px)));
 }
 @media (min-width: 700px) {
   .wrap.withPlates {
     width: 100%;
   }
   .withPlates .board {
-    width: min(500px, calc(100% - 180px), max(300px, calc(100dvh - 520px)));
+    width: min(540px, calc(100% - 180px), max(320px, calc(100dvh - 400px)));
   }
 }
 :global(html.gl-full) [data-room-table] .wrap.withPlates {

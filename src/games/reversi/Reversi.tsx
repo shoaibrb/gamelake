@@ -586,8 +586,8 @@ export function Reversi({ locale }: { locale: Locale }) {
       }
     >
       <DiscDefs />
-      <PlateStack on={online} top={<SeatPlates className={s.plates} table={table} locale={locale} colors={[BLACK, WHITE]} who="them" piece={plateDisc} stat={plateCount} />} bottom={<SeatPlates className={s.plates} table={table} locale={locale} colors={[BLACK, WHITE]} who="me" piece={plateDisc} stat={plateCount} />}>
-      <div className={`${s.wrap} ${online ? s.withPlates : ""}`}>
+      <PlateStack on={online && table.phase === "live"} top={<SeatPlates className={s.plates} table={table} locale={locale} colors={[BLACK, WHITE]} who="them" piece={plateDisc} stat={plateCount} />} bottom={<SeatPlates className={s.plates} table={table} locale={locale} colors={[BLACK, WHITE]} who="me" piece={plateDisc} stat={plateCount} />}>
+      <div className={`${s.wrap} ${online && table.phase === "live" ? s.withPlates : ""}`}>
         <div
           ref={boardRef}
           className={s.board}

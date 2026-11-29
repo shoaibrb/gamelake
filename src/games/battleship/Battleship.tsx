@@ -479,8 +479,8 @@ export function Battleship({ locale }: { locale: Locale }) {
   const small = phone ? Math.max(120, Math.min(160, Math.floor(W * 0.4))) : 0;
   const bigSize = Math.floor(
     phone
-      ? Math.min(W - 12, size.avail - small - 270 - (online ? 104 : 0), full ? 720 : 420)
-      : Math.min((W - 40) / 2, size.avail - (full ? 220 : 300) - (online ? 104 : 0), full ? 900 : 440),
+      ? Math.min(W - 12, size.avail - small - 270 - (online && full ? 104 : 0), full ? 720 : 420)
+      : Math.min((W - 40) / 2, size.avail - (full ? 220 : 300) - (online && full ? 104 : 0), full ? 900 : 440),
   );
   const big = Math.max(250, bigSize);
   const mineSize = phone ? small : big;

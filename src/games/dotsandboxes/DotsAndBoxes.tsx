@@ -989,7 +989,7 @@ export function DotsAndBoxes({ locale }: { locale: Locale }) {
       }
     >
       <div className={s.wrap}>
-        <PlateStack on={online && showBoard} top={<SeatPlates className={s.plates} table={table} locale={locale} colors={COLORS} who="them" piece={plateLine} stat={(i) => <b>{boardScores[i]}</b>} />} bottom={<SeatPlates className={s.plates} table={table} locale={locale} colors={COLORS} who="me" piece={plateLine} stat={(i) => <b>{boardScores[i]}</b>} />}>
+        <PlateStack on={table.phase === "live" && online && showBoard} top={<SeatPlates className={s.plates} table={table} locale={locale} colors={COLORS} who="them" piece={plateLine} stat={(i) => <b>{boardScores[i]}</b>} />} bottom={<SeatPlates className={s.plates} table={table} locale={locale} colors={COLORS} who="me" piece={plateLine} stat={(i) => <b>{boardScores[i]}</b>} />}>
         {showBoard && !online && (
           <div className={`${s.bars} ${nPlayers > 2 ? s.barsMany : ""}`}>
             {Array.from({ length: nPlayers }, (_, i) => (

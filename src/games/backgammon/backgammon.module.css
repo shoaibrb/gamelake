@@ -198,15 +198,18 @@
   perspective: calc(var(--u) * 6);
   pointer-events: none;
   transition: opacity 0.25s;
+  /* the cube is sized from its own box, so two dice never overlap when the board is drawn narrow (online, with plates) */
+  container-type: size;
 }
 .used {
   opacity: 0.38;
 }
 .dieSpin {
   display: block;
-  --h: calc(var(--u) * 0.36);
-  width: calc(var(--u) * 0.72);
-  height: calc(var(--u) * 0.72);
+  --s: min(calc(var(--u) * 0.72), 82cqmin);
+  --h: calc(var(--s) / 2);
+  width: var(--s);
+  height: var(--s);
   transform-style: preserve-3d;
 }
 .spinning {
@@ -432,7 +435,7 @@
   --plates-w: 720px;
 }
 .wrap.withPlates {
-  width: min(100%, 820px, max(360px, calc((100dvh - 470px) * 1.328)));
+  width: min(100%, 860px, max(400px, calc((100dvh - 340px) * 1.328)));
 }
 :global(html.gl-full) [data-room-table] .wrap.withPlates {
   width: min(calc(var(--room-w, 860px) - 24px), calc((var(--room-h, 700px) - 170px) * 1.328));

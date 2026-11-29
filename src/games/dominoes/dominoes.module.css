@@ -21,6 +21,18 @@
   overflow: visible;
 }
 
+/* online: the boneyard floats in the table's corner (the plates attach straight to the table) */
+.topRowOl {
+  position: absolute;
+  top: 60px; /* under the top plate (52 px) */
+  left: 8px;
+  z-index: 3;
+  min-height: 0;
+  pointer-events: none;
+}
+.topRowOl > * {
+  pointer-events: auto;
+}
 /* ---------- top: Hops' hand and the boneyard ---------- */
 .topRow {
   display: flex;
@@ -484,6 +496,10 @@
 }
 .olStack .table {
   align-self: stretch;
+}
+/* the table has no height of its own: the stack's middle must grow */
+.olStack > :nth-child(2) {
+  flex: 1 1 auto;
 }
 .plates {
   --plate-r: 18px;

@@ -514,10 +514,10 @@ export function Isolation({ locale }: { locale: Locale }) {
       below={online ? <OnlineBar table={table} locale={locale} colors={[TURQ, COBALT]} plates /> : undefined}
     >
       <div className={s.wrap}>
-        <div className={`${s.layout} ${online ? s.olLayout : ""}`}>
+        <div className={`${s.layout} ${online && table.phase === "live" ? s.olLayout : ""}`}>
           {!online && <div className={s.top}>{plate(them)}</div>}
           <PlateStack
-            on={online}
+            on={online && table.phase === "live"}
             top={<SeatPlates className={s.plates} table={table} locale={locale} colors={[TURQ, COBALT]} who="them" piece={plateToken} stat={plateReach} />}
             bottom={<SeatPlates className={s.plates} table={table} locale={locale} colors={[TURQ, COBALT]} who="me" piece={plateToken} stat={plateReach} />}
           >

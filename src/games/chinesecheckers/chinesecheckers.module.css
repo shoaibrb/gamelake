@@ -335,7 +335,7 @@
   height: 100%;
 }
 .wrap.withPlates {
-  width: min(100%, 620px, max(280px, calc((100dvh - 530px) * 0.896)));
+  width: min(100%, 620px, max(300px, calc((100dvh - 430px) * 0.896)));
 }
 :global(html.gl-full) [data-room-table] .wrap.withPlates {
   width: min(calc(var(--room-w, 600px) - 24px), calc((var(--room-h, 700px) - 150px) * 0.896));

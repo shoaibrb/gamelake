@@ -762,7 +762,7 @@ export function Gomoku({ locale }: { locale: Locale }) {
         )}
 
         <PlateStack
-          on={online && phase === "play"}
+          on={table.phase === "live" && online && phase === "play"}
           pin
           room={false}
           board={`.${s.paper}`}

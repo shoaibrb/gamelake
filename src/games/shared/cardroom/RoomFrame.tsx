@@ -314,7 +314,7 @@ export function RoomFrame({
         {!showStart && stats ? <div className={r.stats}>{stats}</div> : null}
         {!showStart && room.barBelow && below ? <div className={r.acts}>{below}</div> : null}
         <div className={r.tools}>
-          {!showStart && <span ref={setToolsEl} className={r.online} data-room-online="" />}
+          <span ref={setToolsEl} className={r.online} data-room-online="" />
           <AudioMenu locale={locale} className={r.tool} track={t.tracks[room.id]} noMusic={roomQuiet(data)} />
           <DndEye locale={locale} className={r.tool} />
           <button type="button" className={`${r.tool} ${r.fullBtn}`} onClick={() => toggleFull(ctl.full, touch, room.landscape ? "landscape" : "portrait")} aria-label={ctl.full ? c.exitFull : c.full} title={ctl.full ? c.exitFull : c.full}>
@@ -465,7 +465,9 @@ export function RoomFrame({
         <aside ref={setChatEl} className={r.chatSlot} data-room-chat="" />
       </div>
 
-      {!room.barBelow && below ? <div className={r.dock}>{below}</div> : null}
+      {/* the dock holds the game's buttons under the table: never under the start card (Shoaib, 29 Nov 2026), and online only
+          while it has something to say (OnlineBar `plates` keeps only notices there) */}
+      {!room.barBelow && below && !showStart ? <div className={r.dock} data-room-dock>{below}</div> : null}
       {room.landscape && upright && (
         <TurnSideways
           locale={locale}

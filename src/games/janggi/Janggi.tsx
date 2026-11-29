@@ -646,7 +646,7 @@ export function Janggi({ locale }: { locale: Locale }) {
                 <div className={s.col} style={{ width: boardW }}>
                   {!online && plate(top)}
                   <PlateStack
-                    on={online}
+                    on={online && table.phase === "live"}
                     top={<SeatPlates className={cz.plates} table={table} locale={locale} colors={seatCols} who="them" piece={plateSeal} stat={plateTaken} />}
                     bottom={
                       <SeatPlates className={cz.plates} table={table} locale={locale} colors={seatCols} who="me" piece={plateSeal} stat={plateTaken}>

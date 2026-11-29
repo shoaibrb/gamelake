@@ -901,8 +901,8 @@ export function Mancala({ locale }: { locale: Locale }) {
         )
       }
     >
-      <div className={`${s.wrap} ${online ? s.withPlates : ""}`}>
-        <PlateStack on={online} top={<SeatPlates className={s.plates} table={table} locale={locale} colors={["#F0B44A", "#3FA9A1"]} who="them" piece={noPiece} stat={storeCount} />} bottom={<SeatPlates className={s.plates} table={table} locale={locale} colors={["#F0B44A", "#3FA9A1"]} who="me" piece={noPiece} stat={storeCount} />}>
+      <div className={`${s.wrap} ${online && table.phase === "live" ? s.withPlates : ""}`}>
+        <PlateStack on={online && table.phase === "live"} top={<SeatPlates className={s.plates} table={table} locale={locale} colors={["#F0B44A", "#3FA9A1"]} who="them" piece={noPiece} stat={storeCount} />} bottom={<SeatPlates className={s.plates} table={table} locale={locale} colors={["#F0B44A", "#3FA9A1"]} who="me" piece={noPiece} stat={storeCount} />}>
         <div
           ref={boardRef}
           className={s.board}

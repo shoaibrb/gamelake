@@ -1075,6 +1075,13 @@
   display: flex;
   width: 320px;
   min-height: 0;
+  --surface-raised: var(--cz-end);
+  --surface: color-mix(in srgb, var(--cz-ink) 8%, transparent);
+  --accent: var(--cz-accent);
+}
+.olChat > * {
+  border-left: 2px solid var(--cz-accent);
+  border-radius: 0 14px 14px 0;
 }
 .olChat:empty {
   display: none;

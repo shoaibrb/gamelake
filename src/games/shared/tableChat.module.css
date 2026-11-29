@@ -295,7 +295,7 @@
   border: 0;
   border-radius: var(--radius-full);
   background: var(--accent, #c8f53b);
-  color: #0d1420;
+  color: var(--on-splash, #0d1420);
   font: 800 14px var(--font-sans);
   cursor: pointer;
 }
