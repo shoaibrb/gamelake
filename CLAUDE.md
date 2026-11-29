@@ -4327,3 +4327,5 @@ Morning Paper game for every page except the Christmas and Valentine variants (t
   <grid index> <letters typed>` (38 4 now; covers.js `crosswordN` is the old newspaper art, not used). The guide diagram kind `crossword`
   draws the same look (GridDiagrams.tsx; `blocks` is ignored now, "#" is always a black square); the articles' "GameLake's crossword"
   section (how-to-do-a-crossword-puzzle, 10 languages) is written by `articles_cover/apply.py` from `texts.py`.
+- Home hover clip `public/previews/crossword.mp4` = the real game being typed (`articles_cover/preview/rec.py`: out/ on 8791,
+  frames of the grid while it types the across answers, then ffmpeg to 4 s 360²).
