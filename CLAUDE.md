@@ -1897,9 +1897,10 @@ until the Ahrefs check. A static canvas game (plain JS module `js/game.js`, no b
   walks in through them when the wall is on screen. Computers see the 16:9 part, phones a taller, slightly zoomed slice.
 - The gun in hand (29 Nov 2026, Shoaib approved the mockup https://claude.ai/artifact/EEDRvfYwk7T1SBWoyEbX8e): a first-person render
   per art tier (`img/v1–v48.webp`, `meta.view[n]` = {x, y, w, h, mz} in base widths from the top-left of the 16:9 frame the gun was
-  posed in: `render2.py` MODE=view frames the whole gun, overscan to 1.5 frames, rear kept in front of the eye). The game lays that
-  frame bottom-right on the range (`L.G` its width) and slides it with the crosshair (`gunTarget`: 80% of the way, eased in `update`,
-  clamped so the picture's cut edges never show), so the gun stays upright and its muzzle points at the crosshair; no hands, no
+  posed in: `render2.py` MODE=view frames the WHOLE gun (overscan up to 2.6 × 3.2 frames), posed just right of and below the
+  middle (env GY 0.15, GZ 0.26 of its distance) and aimed at the frame's middle 5 m out). HARD RULE (Shoaib asked three times): the
+  gun follows the crosshair ALL the way, anywhere on the range: `gunTarget` puts the frame's middle exactly ON the crosshair (no
+  factor, no clamp; eased in `update`), so the barrel always lines up with the aim point and bullets never look bent; no hands, no
   rotation. Tracers run from the muzzle to the crosshair; only Thumper and Breacher spread. No crack lines: a hit is the red edge only.
 - Optics and finish (29 Nov 2026, Shoaib: "scopes need to be actual scopes", better texture quality): `guns2.py` `scope()` = rubber
   eyecup round a domed coated lens, knurled power ring, turret saddle with knurled caps and white index lines, hollow objective bell

@@ -227,7 +227,7 @@ function layout() {
   l.img = { s, ox: r.x + (r.w - R.w * s) * 0.5, oy: r.y + r.h - R.h * s * (wide ? 0.97 : 0.94) };
   l.start = { x: r.x + r.w / 2 - 110, y: r.y + r.h * 0.5, w: 220, h: 58 };
   // the gun's frame: the 16:9 screen its first-person picture was posed in, its bottom-right on the range's
-  l.G = wide ? Math.min(r.w * 0.74, r.h * 1.35) : Math.max(r.w * 1.1, r.h * 0.58);
+  l.G = wide ? Math.min(r.w * 0.64, r.h * 1.2) : Math.max(r.w * 1.1, r.h * 0.58);
   L = l;
 }
 // world → screen with the Blender camera (x right, y forward, z up, metres)
@@ -576,7 +576,7 @@ function update(dt) {
   floaters = floaters.filter((f) => (f.t += dt) < 0.9);
   // the gun follows the crosshair across the range, a few frames behind it, as if held
   const r = L.range, gt = gunTarget();
-  gunDX += (gt.x - gunDX) * Math.min(1, dt * 15); gunDY += (gt.y - gunDY) * Math.min(1, dt * 15);
+  gunDX += (gt.x - gunDX) * Math.min(1, dt * 40); gunDY += (gt.y - gunDY) * Math.min(1, dt * 40);
   armK += ((sheet ? 1 : 0) - armK) * Math.min(1, dt * 14);
   music();
   if (mode !== "play") return;
@@ -756,15 +756,11 @@ function gunFrame() {
   return { G, Gh, left: r.x + r.w - G, top: r.y + r.h - Gh };
 }
 function gunTarget() {
-  const r = L.range, f = gunFrame(), m = META.view && META.view[artOf(S.hand)];
-  if (!m) return { x: 0, y: 0 };
-  const cx = f.left + f.G / 2, cy = f.top + f.Gh / 2;
-  // most of the way: the gun travels with the crosshair but stays the shooter's, low and to the side
-  let tx = cross.on ? (cross.x - cx) * 0.8 : 0, ty = cross.on ? (cross.y - cy) * 0.8 : 0;
-  // never so far that the picture's own edges come into view
-  const minX = r.x + r.w - (f.left + (m.x + m.w) * f.G), minY = r.y + r.h - (f.top + (m.y + m.h) * f.G);
-  tx = Math.max(Math.min(0, minX), Math.min(r.w * 0.1, tx)); ty = Math.max(Math.min(0, minY), Math.min(f.Gh * 0.12, ty));
-  return { x: tx, y: ty };
+  // the picture was posed aiming at its frame's middle: put that middle on the crosshair, so the gun follows it anywhere on
+  // the range, upright, muzzle on the aim point (the renders hold the whole gun, so no cut edge ever shows)
+  const r = L.range, f = gunFrame();
+  const ax = cross.on ? cross.x : r.x + r.w / 2, ay = cross.on ? cross.y : r.y + r.h * 0.45;
+  return { x: ax - (f.left + f.G / 2), y: ay - (f.top + f.Gh / 2) };
 }
 function gunPose() {
   const a = artOf(S.hand), m = META.view[a], im = IMG["v" + a] || img("v" + a), f = gunFrame();
