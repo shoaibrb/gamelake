@@ -1926,7 +1926,10 @@ until the Ahrefs check. A static canvas game (plain JS module `js/game.js`, no b
   drawn with the Blender camera (`proj`, `meta.range`: f, 4° pitch, eye 1.75 m, shift). Side walls have doorways at every lane: the crew
   walks in through them when the wall is on screen. Computers see the 16:9 part, phones a taller, slightly zoomed slice.
 - The gun in hand (29 Nov 2026, Shoaib approved the canvas https://claude.ai/artifact/Ab9sFeLjA8URahppPRPQp9 after the end-on
-  view looked squashed): big, a half view from the side, close to the eye. ONE pose per gun (Shoaib, 29 Nov 2026: the 7 × 3
+  view looked squashed): a half view from the side, close to the eye. Size: the gun is scaled about its grip by `GS` 0.56 in
+  pose.py (Shoaib, 29 Nov 2026: the full size "ate the entire screen"; shrinking the pictures in the game pushed long guns into
+  the corner and showed their cut edges, so size is set in the render). Reaper and Spinner feed from an ammo box under the gun
+  (a lathe drum turned on its side read as a side barrel). ONE pose per gun (Shoaib, 29 Nov 2026: the 7 × 3
   grid of turning poses blinked when aiming left/right; "it can stay at its angle and move with the crosshair"):
   `img/p/pc<art>_00.webp` (16:9 frame, spot u 0.5 v 0.3) and `ph<art>_00.webp` (1.841-tall frame, spot u 0.5 v 0.5); `meta.pose[pc|ph]`
   = {a, u, v, g: {art: {"00": {b: box, mz: muzzle}}}} in frame fractions. The pose: grip low-right of the spot, the barrel turned to
@@ -1935,7 +1938,7 @@ until the Ahrefs check. A static canvas game (plain JS module `js/game.js`, no b
   picture replaces the last one only once it has loaded (no blink). Renders run past the frame (`MR`/`MB` 0.6/0.45 pc, 0.75/0.45
   phone) so a slide never shows a cut edge. The crosshair can't go above the highest head any enemy shows (`aimTop`: every kind in
   every lane, 4% margin). The frame = the range's width, bottom-aligned. Rendered on Shoaib's PC (RTX 4060 Ti, OptiX):
-  `Documents\GameLake\armory\pose\` = pose.py + guns2.py + models.py + render2.py, `run7.bat` (background Blender, SAMP 24,
+  `Documents\GameLake\armory\pose\` = pose.py + guns2.py + models.py + render2.py, `run11.bat` (background Blender, SAMP 24, GS 0.56,
   ~2 s a gun, all 96 in ~3 min; Pillow from `EXTRA_PATH`), writes cropped WebPs + pose.json; the repo copy is built by
   `tools/armory/posemeta.py`. Re-render after any change to a gun. Never kill blender.exe by image name: it closes Shoaib's
   open Blender (and the MCP bridge) too.
