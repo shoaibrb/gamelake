@@ -2,7 +2,7 @@
 // bends a dive so his gloves meet the point you chose, and his body as capsules read from the skeleton for the ball to hit.
 import * as THREE from "three";
 import { Actor } from "./actor";
-import type { Act, Part, V3 } from "../engine";
+import { BALL_R, type Act, type Part, type V3 } from "../engine";
 
 export type Move = "catch" | "jump" | "scoop" | "dive" | "low";
 
@@ -188,10 +188,6 @@ export class Keeper {
   /** Back to the set position for the next shot (snaps the dive's travel back to his spot). */
   reset() {
     const a = this.a;
-    // where his body is now (after a dive he may be lying by the post): he gets up there and shuffles back, never pops to his spot
-    a.root.updateMatrixWorld(true);
-    const hips = a.boneWorld("Hips", new THREE.Vector3());
-    const wasDown = !!this.plan || this.act === "down";
     this.plan = null;
     this.holding = false;
     this.grip0 = null;
@@ -202,15 +198,10 @@ export class Keeper {
     a.aim.position.set(0, 0, 0);
     a.aim.rotation.set(0, 0, 0);
     // he faces -z: his root's +x is the world's -x
-    const x = wasDown && Number.isFinite(hips.x) ? THREE.MathUtils.clamp(hips.x + this.idleHip, -3.6, 3.6) : this.spot.x;
-    a.root.position.set(x, 0, this.spot.z);
-    a.play("idle", { loop: true, fade: wasDown ? 0.5 : 0 });
-    this.getUp = wasDown ? 0.55 : 0;
-    // while he gets up the idle fades in from the dive: the cancel keeps his hips where they were
-    if (wasDown) {
-      this.hips0 = this.idleHip;
-      this.settle = 0.7;
-    }
+    // every shot starts with him set on his spot (no walking back between shots)
+    a.root.position.set(this.spot.x, 0, this.spot.z);
+    a.play("idle", { loop: true, fade: 0 });
+    this.getUp = 0;
   }
   /** seconds he still needs to get up before he can shuffle */
   private getUp = 0;
@@ -340,42 +331,53 @@ export class Keeper {
     return out;
   }
 
-  /** The glove (or both) holding the ball, and where the ball sits in that glove's own frame: set by `grip` on the catch. */
-  private grip0: { bones: string[]; off: THREE.Vector3 } | null = null;
-  /** Take the ball where it is now: it stays at that spot in the glove(s) that took it, through the landing. */
-  grip(at: THREE.Vector3, side: 0 | 1 | undefined, both: boolean) {
+  /** How the ball is held: between both palms, or (a one-handed dive grab) in one glove's own frame. Set by `grip` on the catch. */
+  private grip0: { both: true; from: THREE.Vector3; t: number } | { both: false; bone: string; off: THREE.Vector3; from: THREE.Vector3; t: number } | null = null;
+  /** Take the ball: two hands near each other hold it between the palms; one glove alone keeps it where it touched. It eases in. */
+  grip(at: THREE.Vector3, side: 0 | 1 | undefined) {
     const a = this.a;
-    const bones = both || side === undefined ? ["LeftHand", "RightHand"] : [side === 0 ? "LeftHand" : "RightHand"];
-    const m = this.gripMatrix(bones);
-    // sit snugly in the glove: never further from the wrist(s) than the palm reaches
-    const wrist = new THREE.Vector3().setFromMatrixPosition(m);
-    const d = at.clone().sub(wrist);
-    if (d.length() > 0.24) d.setLength(0.24);
-    this.grip0 = { bones, off: wrist.add(d).applyMatrix4(m.invert()) };
-    void a;
-  }
-  private gripMatrix(bones: string[]) {
-    const a = this.a;
-    if (bones.length === 1) {
-      const b = a.bones[bones[0]];
-      b?.updateWorldMatrix(true, false);
-      return (b ?? a.body).matrixWorld.clone();
+    const l = this.palm("Left"), r = this.palm("Right");
+    if (l.distanceTo(r) < 0.55 || side === undefined) {
+      this.grip0 = { both: true, from: at.clone(), t: 0 };
+      return;
     }
-    // both gloves: a frame at their middle, turned with the body
-    const l = a.boneWorld("LeftHand", new THREE.Vector3()), r = a.boneWorld("RightHand", new THREE.Vector3());
-    const q = a.body.getWorldQuaternion(new THREE.Quaternion());
-    return new THREE.Matrix4().compose(l.add(r).multiplyScalar(0.5), q, new THREE.Vector3(1, 1, 1));
+    const bone = side === 0 ? "LeftHand" : "RightHand";
+    const b = a.bones[bone];
+    b.updateWorldMatrix(true, false);
+    const palm = side === 0 ? l : r;
+    // in the glove: the ball's centre a ball's width out from the palm, towards where it came from
+    const d = at.clone().sub(palm);
+    d.setLength(Math.min(d.length(), BALL_R + 0.03));
+    const off = palm.add(d).applyMatrix4(b.matrixWorld.clone().invert());
+    this.grip0 = { both: false, bone, off, from: at.clone(), t: 0 };
+  }
+  /** a palm's middle: the hand bone and its knuckles */
+  private palm(side: "Left" | "Right") {
+    const h = this.a.boneWorld(`${side}Hand`, new THREE.Vector3());
+    const k = this.a.boneWorld(`${side}HandIndex1`, new THREE.Vector3()).add(this.a.boneWorld(`${side}HandRing1`, new THREE.Vector3())).multiplyScalar(0.5);
+    return h.lerp(k, 0.65);
   }
 
   /** Where the ball sits in his gloves (world). */
-  hold(v: THREE.Vector3) {
+  hold(v: THREE.Vector3, dt = 1 / 60) {
     const a = this.a;
-    if (this.grip0) return v.copy(this.grip0.off).applyMatrix4(this.gripMatrix(this.grip0.bones));
-    const l = a.boneWorld("LeftHandIndex1", new THREE.Vector3());
-    const r = a.boneWorld("RightHandIndex1", new THREE.Vector3());
-    v.copy(l).add(r).multiplyScalar(0.5);
-    // a little in front of the palms, towards the pitch
-    const fwd = new THREE.Vector3(0, 0, 1).applyQuaternion(a.body.getWorldQuaternion(new THREE.Quaternion()));
-    return v.addScaledVector(fwd, 0.08);
+    const g = this.grip0;
+    if (g && !g.both) {
+      const b = a.bones[g.bone];
+      b.updateWorldMatrix(true, false);
+      v.copy(g.off).applyMatrix4(b.matrixWorld);
+    } else {
+      // between his palms, a little out in front of them
+      v.copy(this.palm("Left")).add(this.palm("Right")).multiplyScalar(0.5);
+      const fwd = new THREE.Vector3(0, 0, 1).applyQuaternion(a.body.getWorldQuaternion(new THREE.Quaternion()));
+      v.addScaledVector(fwd, 0.05);
+    }
+    // from where it touched to the gloves in a tenth of a second
+    if (g && g.t < 0.1) {
+      g.t += dt;
+      v.lerp(g.from, 1 - Math.min(1, g.t / 0.1));
+    }
+    return v;
   }
+
 }

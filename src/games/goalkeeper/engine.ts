@@ -175,6 +175,9 @@ export function shotFor(seed: string, n: number): Shot {
       back = 6;
       break;
   }
+  // every shot is taken from the penalty spot (Shoaib, 29 Nov 2026): the kinds differ in pace, spin, height and where they go
+  fx = 0;
+  fz = -11;
   const honestOdds = kind === "power" ? 0.78 : kind === "trick" ? 0.35 : kind === "place" ? 0.6 : 0.68;
   const honest = r() < honestOdds;
   const goesRight = ax > 0 ? 1 : -1;

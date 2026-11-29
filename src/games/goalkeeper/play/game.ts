@@ -194,7 +194,7 @@ export function mountGoalkeeper(canvas: HTMLCanvasElement, host: GkHost): GkApi 
     near = { d: 9, kind: "", t: 0, y: 0, z: 0 };
     // stand on the line where the shooter's angle is halved
     keeper.spot.z = HOME_Z;
-    keeper.toSpot(THREE.MathUtils.clamp(shot.from.x * 0.14, -1.1, 1.1));
+    keeper.toSpot(0, true);
     kicker.setup(shot);
     st = {
       shot, ball: ballFrom(shot), live: false, held: false, touched: null, best: null, lastTouch: -1, crossed: null, hitPost: false,
@@ -291,7 +291,7 @@ export function mountGoalkeeper(canvas: HTMLCanvasElement, host: GkHost): GkApi 
     const s = st;
     if (!s.live) return;
     if (s.held) {
-      keeper.hold(ballMesh.position);
+      keeper.hold(ballMesh.position, dt);
       return;
     }
     const n = Math.max(1, Math.round(dt / DT));
@@ -330,7 +330,7 @@ export function mountGoalkeeper(canvas: HTMLCanvasElement, host: GkHost): GkApi 
             } else {
               s.held = true;
               keeper.holding = true;
-              keeper.grip(new THREE.Vector3(b.p.x, b.p.y, b.p.z), tch.side, !!tch.both || tch.how !== "grab");
+              keeper.grip(new THREE.Vector3(b.p.x, b.p.y, b.p.z), tch.how === "grab" && !tch.both ? tch.side : undefined);
               decide("caught");
               break;
             }
