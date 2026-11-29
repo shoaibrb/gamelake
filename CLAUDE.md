@@ -1846,27 +1846,37 @@ pages dev (and a node sim for anything timed). Games that can't be played agains
 ## Armory Range (playtest, 29 Nov 2026)
 `public/armory-range/` (id `armory`, /games/armory-range/ in every language, `playtest: true`, `indexIn: ["en"]`, category arcade, new
 genre `shooting` (the FPS joins it later)). Shoaib's brief: a game like Poki's Stick Merge but our own (never the word "merge" or anything
-that sounds like a rip-off), first person with just the gun, an adult look (the toy/robot looks were rejected). Working name until the
-Ahrefs check. A static canvas game (plain JS module `js/game.js`, no build step) in a same-origin iframe from `src/games/armory/Armory.tsx`
-inside GameShell (`edge noCoach noAudio noMusic hopInside hideModes stats={null}`), like Scribble Scuffle: `{armory:"full"}` → the frame's
-full screen, `{armory:"round", won, mission}` → `recordGame` as practice (no board yet); the page sends `{armoryFull}` back. Noindex +
-no-cache in public/_headers.
-- Loop: the Armory (12 slots + In hand): Buy (tier max(1, best−3), price 18·1.6^(tier−1)·1.14^buys), drop a gun on its twin = next tier
-  (8 tiers: Pip, Six-Shot, Buzz, Thumper, Ranger, Longshot, Spinner, Ion Lancer; dps 30·2.2^(t−1)), tap = equip, a free crate every 90 s,
-  every gun on the rack + the hand pays income 0.5·2.35^(t−1)/s, half of it for up to 2 h away ("Welcome back"). Missions: seeded from
-  the mission number only (`missionPlan`, fair play), hp ×1.27 a mission, pay ×1.23, boss "The Warden" every 10th. Crew: grunt, runner
-  (crosses and leaves, never shoots), shield (body hits ×0.15, go for the head), heavy, boss (bursts of 3). Every shooter WARNS: a ring
-  fills round its head (red past 70%) before it fires; hits stagger and push the ring back. HP 100; losing costs only that run's kill
-  pay ("Pinned down"; coins, guns and income are never touched). Headshots ×2. Hold to fire on the range; touch aims 80 px above the finger.
-- Art: Blender renders baked to WebP (`img/`, ~640 KB in all; SOURCE.txt). Guns and range modelled for GameLake; the crew = Quaternius
-  CC0 base body + animation library with our own gear on top. Sprite sheets `e_<kind>.webp` (frames walk ×8 (runner 6), aim, hit ×2,
-  die ×5; walk frames face left, flipped for right) and `meta.json` (cell size, ground line, `pxm` px per metre, gun muzzle points).
-  World: lanes at 7.5/11/16 m, `K_IMG` 1197 image px per metre at 1 m, horizon 0.386 of the plate (from the Blender camera).
-  Regenerate with the scripts in the project docs (claude/armory-blender-*.py).
-- Sound synthesised (WebAudio), off until the speaker button turns it on (`gl-armory-v1.sound`). Save `gl-armory-v1` (localStorage only
-  for now; cloudSave later). Test hooks with `?test=1` / `__GL_TEST__`: `window.__ar`. Tests `/home/claude/tests/armory/play.py`,
-  `shoot.py "" pc|ph` (aims at the closest ring and clears mission 1), `merge.py` (drag a twin, equip from the card, buy).
-- Not yet: the 12-language in-game text (English canvas for the playtest), cloud save, online/Challenge, Daily, board, guide.
+that sounds like a rip-off), first person with just the gun and the hand, an adult look (the toy/robot looks were rejected). Working name
+until the Ahrefs check. A static canvas game (plain JS module `js/game.js`, no build step) in a same-origin iframe from
+`src/games/armory/Armory.tsx` inside GameShell (`edge noCoach noAudio noMusic hopInside hideModes stats={null}`), like Scribble Scuffle:
+`{armory:"full"}` → the frame's full screen, `{armory:"round", won, mission}` → `recordGame` as practice (no board yet); the page sends
+`{armoryFull}` back. Noindex + no-cache in public/_headers.
+- Guns: 24 tiers = 8 models (Pip, Six-Shot, Buzz, Thumper, Ranger, Longshot, Spinner, Ion Lancer) in three series (Field, Mk II black and
+  gold, Mk III gunmetal + carbon + lit accents; `MODELS`, `SERIES`, `modelOf`, `seriesOf`). Drop a gun on its twin = next tier; tap =
+  equip. Economy (29 Nov 2026, Shoaib: "t8 in 5 minutes and nothing to do"): dps 30·2^(t−1), income 0.12·1.5^(t−1), price
+  25·2.5^(bt−1)·1.1^S.bb (bt = best−3, `S.bb` counts buys since the last new top tier), missions hp ×1.26 and pay ×1.14 each. Tuned with
+  `/home/claude/tools/armory/econ.mjs` (a steady greedy player; prices must grow much faster than income per tier, or it runs away): top
+  Field gun ~30 min of play, t16 ~6 h, t24 ~14 h. Supply box (was the free crate): every 5 min (`BOX_S`), locked with a timer, shakes when
+  ready, a tap opens it and the gun flies into a free slot (buy tier, 20% one higher). Offline pay half rate, up to 2 h.
+- Range: one plate (`img/range.webp`, 2048×1536: a 16:9 shot from the bench plus lens-shifted headroom for tall phones) and three cut-out
+  layers (`layer0-2`: everything nearer than each lane, off the floor, below head height, cut with the render's world-position pass by
+  `pack_range.py`), drawn far lane → its layer → next lane → … so the crew walks behind crates, barrels and door frames; shots stop on
+  cover (`hiddenAt`, quarter-res alpha masks). Enemies live in metres (`x`, lane `y`: `LANE_Y` 6.0/9.4/17.6 between the cover rows) and are
+  drawn with the Blender camera (`proj`, `meta.range`: f, 4° pitch, eye 1.75 m, shift). Side walls have doorways at every lane: the crew
+  walks in through them when the wall is on screen. Computers see the 16:9 part, phones a taller, slightly zoomed slice.
+- The gun: first-person arm + gun renders (`img/fp1-24.webp`, `meta.fp[model]` with the muzzle point projected in Blender). The view model
+  slides toward the crosshair and turns so the muzzle points at it (`gunPose`); tracers run straight from the muzzle; only Thumper spreads.
+- Phones: the armory is a sheet; a dock under the range shows the gun in hand and an Armory button with a dot when there's something to do.
+- Crew: grunt, runner, shield, heavy, boss, warning rings before every shot, headshots ×2, shields block body shots. Sheets `e_<kind>`
+  (4 columns, ~2.7× the first sizes), loaded per mission (`startMission` waits for the kinds it sends).
+- Sound: ElevenLabs effects (22, `snd/*.mp3`, 214 KB) and two music loops (mission / armory, ~600 KB each, crossfaded ends), loaded only
+  once switched on; one speaker button opens a card with Music and Sound (both start off). Sources in SOURCE.txt.
+- Art scripts (outside the repo, saved in the project docs as `claude/armory-blender-*.py` and `claude/armory-tools-2.md`): range2.py
+  (plate + position pass), fparm.py + fin.py (view models), icons.py, box.py, chars.py (crew), pack_range.py, pack2.py.
+- Save `gl-armory-v1` (localStorage only for now; cloudSave later). Test hooks with `?test=1` / `__GL_TEST__`: `window.__ar` (box, proj,
+  gun, start, winNow, give, coins, sheet, boxNow). Tests `/home/claude/tests/armory/look.py pc|ph` (out of public/ on 8795), `play.py`,
+  `shoot.py`, `merge.py`.
+- Not yet: 12-language in-game text (English canvas for the playtest), cloud save, online/Challenge, Daily, board, guide.
 
 ## Street Football (playtest, 28 Nov 2026; Play + floating HUD 29 Nov 2026)
 `src/games/streetfootball/` (id `streetfootball`, `playtest: true`, genre sports). A 1v1 3D kickabout in a brick warehouse (Shoaib's playtest

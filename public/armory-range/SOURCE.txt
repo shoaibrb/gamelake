@@ -4,3 +4,10 @@ Armory Range art (internal note; nothing in the game names a maker).
 - The crew (img/e_*.webp sprite sheets): bodies and skeleton from Quaternius "Universal Base Characters" (Standard, CC0 1.0),
   poses from Quaternius "Universal Animation Library" (Standard, CC0 1.0); all clothing, armour, masks, helmets, shields and
   sidearms modelled for GameLake on top, own materials, rendered in the same Blender setup. CC0: no credit required.
+- First-person arms (in img/fp*.webp): the same CC0 base body, trimmed to the right forearm and hand, posed with the CC0
+  animation library's pistol aim, with our own sleeve and glove materials. Rendered with each gun in its three finishes.
+- The range layers (img/layer0-2.webp) are cut from the range render with its world-position pass; the supply box
+  (img/box_*.webp) is modelled for GameLake in the same Blender setup.
+- Sound effects (snd/g*, hit, head, block, enemy, hurt, coin, merge, unlock, shake, warn, down, click, start, win) and the two
+  music loops (snd/m_mission, m_armory): generated for GameLake with ElevenLabs (Sound Effects v3 and Music) on GameLake's
+  paid account, 29 Nov 2026; trimmed, levelled and looped here. Paid-plan output: commercial use allowed, no credit required.
