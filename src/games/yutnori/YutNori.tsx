@@ -1,70 +1,79 @@
 "use client";
 
 /**
- * Yut Nori (윷놀이, "Seollal Courtyard" from Shoaib's approved Korean set-2 mockup, 21 Nov 2026): the 29-spot board painted on
- * hanji over a straw mat, four wooden sticks thrown onto the mat and the throw called out (윷!), round lacquered pieces in the
- * four 오방색 colours. Modes: against Hops (Easy / Normal / Hard), 2–4 players on one device, and online 2–4 (the table throws
- * the sticks, Hops fills empty seats). Own frame (Cozy kit). Every change of the board goes through `present`, which animates
- * the throw or walks the piece spot by spot before the new state is shown, the same for local and online play.
+ * Yut Nori (윷놀이), "Madang mat" (Shoaib approved the canvas "Yut Nori: start, game, online and chat", 30 Nov 2026). The whole
+ * screen is a straw mat rolled out in a courtyard, as yut is played at Seollal: a straw rope runs across the top and every player
+ * hangs from it as a hanji tag (avatar, name, flag, level, their pieces: filled = waiting, ring = on the board, gold = home); the
+ * board is a hanji cloth with a red silk border; the sticks are thrown onto the mat beside the board (under it on phones), the
+ * throw is stamped in red brush, the throws still to use wait as hanji slips, and Throw is a red lacquer button holding the
+ * bundle of sticks. Buttons are black lacquer coins (the room's floating bar).
+ * Play finds the other players (2–4, a quick table: people first, fillers for the rest); with no table server (no internet, or an
+ * embed) the others are Hops, at Easy. Same device: 2–4 on one device, with Hops' hint. The end shows on the board: places on
+ * the tags and a red 승 seal, no end card. Every change goes through `present`, which tumbles the sticks or walks the piece spot by
+ * spot before the new state shows, for local and online play alike.
  */
 
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import type { Locale } from "@/lib/i18n";
-import { GameShell, type EndCard } from "../shared/GameShell";
-import { SeatPlates } from "../shared/SeatPlates";
-import { PlateStack } from "../shared/PlateStack";
-import { RoomSlotsContext, useSlotEls } from "../shared/roomSlots";
-import { CozyBar, CozyStart, CozyStat, cozyEnd, cz, COZY, Icon, ICONS, useBoxSize, useCozy, useMenuPeek, CozyPeek, type PeekProps } from "../shared/cozy/Cozy";
+import { FramedAvatar } from "@/components/Flair";
+import { parseFlair } from "@/lib/rewards";
+import { GameShell } from "../shared/GameShell";
 import type { Mood } from "../shared/Mascot";
-import { Particles, type ParticlesHandle } from "../shared/Particles";
-import { loadProfile, type Profile } from "../shared/profile";
-import { haptic, sfx, unlock } from "../shared/sfx";
+import { loadProfile, equippedOf, type Profile } from "../shared/profile";
+import { levelFromXp } from "../shared/level";
+import { haptic, unlock } from "../shared/sfx";
 import { useEmbed } from "../shared/EmbedContext";
-import { peekPlayLink } from "../shared/playLink";
-import { EmoteBubble, OnlineBar, OnlineOverlay, useOnlineClose } from "../shared/Online";
+import { OnlineBar, OnlineOverlay, useOnlineClose, useTick } from "../shared/Online";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
-import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
+import { useOnlineRound } from "../shared/useOnlineRound";
 import { finishVs } from "../shared/vs";
+import { hopsName } from "../shared/hopsRoom";
+import { HopFace } from "../shared/HopFace";
+import { chatOpen } from "../shared/roomSlots";
+import { addFontCss } from "../shared/fontLink";
+import { COZY } from "../shared/cozy/Cozy";
 import {
-  CENTRE,
   ROUTES,
   addThrow,
   hopsMove,
-  moveTo,
   movesFor,
   newGame,
   nextTurn,
+  placesOf,
   play as playMove,
-  spotXY,
+  resign as resignSeat,
   throwSticks,
   turnDone,
-  type Level,
   type Move,
   type Piece,
   type State,
   RULES,
   type Rules,
 } from "./engine";
+import { BoardCloth, Bundle, LACQUER, Mal, Slots, ThrowZone, BRUSH, at } from "./Art";
+import { YutStart } from "./YutStart";
+import { yutSfx } from "./sounds";
 import { ynStrings } from "./strings";
+import { yutUi } from "./ui";
 import s from "./yutnori.module.css";
 
-type Mode = Level | "2p" | "online";
-type Phase = "menu" | "play";
-/** What just happened, for the animation: a throw, or a piece (and whatever rides on it) walking. */
+const ID = "yutnori";
+type Mode = "local" | "2p" | "online";
+/** What just happened, for the animation: a throw, a piece (and whatever rides on it) walking, or a seat resigning. */
 type Ev =
   | { k: "throw"; seat: number; v: number; flat: boolean[]; n: number }
-  | { k: "move"; seat: number; piece: number; roll: number; from: Piece; to: Piece; caught: number; stacked: boolean; n: number };
-type Walk = { seat: number; count: number; path: number[]; i: number; from: number };
+  | { k: "move"; seat: number; piece: number; roll: number; from: Piece; to: Piece; caught: number; stacked: boolean; n: number }
+  | { k: "resign"; seat: number; n: number };
+type Walk = { seat: number; count: number; path: number[]; i: number; from: Piece };
+type Over = { winner: number; places: number[]; resigned?: boolean };
 
-/** 오방색 tokens: you blue, Hops (or player 2) red, then yellow and white. */
-const COLORS = ["#1f4f8f", "#c8302c", "#e0a91a", "#f4f0e6"];
-const INK = ["#fff", "#fff", "#2a1b0c", "#2a1b0c"];
-const PICK = "gl-yutnori-pick";
 const PLAYERS = "gl-yutnori-players";
 const RULES_KEY = "gl-yutnori-rules";
-const STEP_MS = 150;
-const TUMBLE_MS = 620;
+const STEP_MS = 160;
+const TUMBLE_MS = 680;
+/** Letter avatars in the players' colours (Same device). */
+const AV = ["#3f6fa9", "#b4472a", "#a77a14", "#3a7a5a"];
 
 function store<T>(k: string, v?: T): T | null {
   try {
@@ -96,23 +105,22 @@ function pathOf(p: Piece, n: number, to: Piece): number[] {
   return out;
 }
 const sameSpot = (a: Piece, b: Piece) => (a.at === -1 || b.at === -1 ? a.at === b.at : a.at === b.at && a.r === b.r && a.step === b.step);
+const CORNERS = new Set([5, 10, 22]);
 
 export function YutNori({ locale }: { locale: Locale }) {
   const t = ynStrings[locale];
-  const z = COZY[locale];
+  const u = yutUi[locale];
+  const c = COZY[locale];
   const o = onlineStrings[locale];
   const embedded = !!useEmbed();
-  const [phase, setPhase] = useState<Phase>("menu");
-  const [mode, setMode] = useState<Mode>("medium");
-  const [pick, setPick] = useState<Mode>("medium");
+  const [mode, setMode] = useState<Mode>("local");
+  const modeRef = useRef<Mode>("local");
+  modeRef.current = mode;
   const [players, setPlayers] = useState(2);
   const [rules, setRules] = useState<Rules>(RULES);
-  const setRule = (r: Rules) => {
-    setRules(r);
-    store(RULES_KEY, r);
-    sfx.tap();
-  };
   const [g, setG] = useState<State>(() => newGame(2));
+  const gref = useRef(g);
+  gref.current = g;
   const [walk, setWalk] = useState<Walk | null>(null);
   const [sticks, setSticks] = useState<{ flat: boolean[]; v: number; key: number; tumbling: boolean } | null>(null);
   const [roll, setRoll] = useState<number | null>(null);
@@ -121,27 +129,22 @@ export function YutNori({ locale }: { locale: Locale }) {
   const [toast, setToast] = useState<{ text: string; key: number } | null>(null);
   const [busy, setBusy] = useState(false);
   const [mood, setMood] = useState<Mood>("idle");
-  const [quip, setQuip] = useState(t.hop.start);
+  const [quip, setQuip] = useState("");
   const [profile, setProfile] = useState<Profile | null>(null);
-  const [end, setEnd] = useState<EndCard | null>(null);
-  const [emote, setEmote] = useState<{ text: string | null; mine: boolean; key: number } | null>(null);
-  const ctl = useCozy();
-  const { slots, setTools, setChat } = useSlotEls();
-  const stage = useRef<HTMLDivElement>(null);
-  const body = useRef<HTMLDivElement>(null);
-  const particles = useRef<ParticlesHandle>(null);
+  const [over, setOver] = useState<Over | null>(null);
+  const [finding, setFinding] = useState(false);
+  const [openStart, setOpenStart] = useState(0);
+  const [armedResign, setArmedResign] = useState(false);
+  /** Throws used this turn (shown as faded slips), and whose turn they belong to. */
+  const [used, setUsed] = useState<{ turn: number; rolls: number[] }>({ turn: -1, rolls: [] });
+  const [last, setLast] = useState<number | null>(null);
+  const [bubble, setBubble] = useState<{ seat: number; text: string; key: number } | null>(null);
   const rand = useRef(Math.random);
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
   const recorded = useRef(false);
-  const taught = useRef(false);
-  const emoteTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const size = useBoxSize(body, phase === "play");
-  const online = mode === "online";
-  const level: Level = mode === "easy" || mode === "hard" ? mode : "medium";
 
   const later = (fn: () => void, ms: number) => {
-    const id = setTimeout(fn, ms);
-    timers.current.push(id);
+    timers.current.push(setTimeout(fn, ms));
   };
   const clearTimers = () => {
     timers.current.forEach(clearTimeout);
@@ -157,85 +160,85 @@ export function YutNori({ locale }: { locale: Locale }) {
 
   // ---- online --------------------------------------------------------------------------------
   const table = useTable({
-    game: "yutnori",
+    game: ID,
     locale,
-    onNoOpponent: () => {
-      setPhase("play");
-      begin("medium");
-      setTimeout(() => say("happy", o.hopSits), 80);
-    },
     onEmote: (seat, id) => {
-      const mine = seat === table.view?.you;
-      setEmote({ text: o.emotes[id] ?? "", mine, key: Date.now() });
-      if (!mine) sfx.pop(4);
-      if (emoteTimer.current) clearTimeout(emoteTimer.current);
-      emoteTimer.current = setTimeout(() => setEmote(null), 2200);
+      if (seat === table.view?.you) return;
+      yutSfx.pick();
+      setBubble({ seat, text: o.emotes[id] ?? "", key: Date.now() });
     },
   });
-  const round = useOnlineRound({
+  const online = mode === "online";
+  useOnlineRound({
     table,
     locale,
-    game: "yutnori",
+    game: ID,
     active: online,
     profile,
     setProfile,
-    setEnd,
+    // the end shows on the board (places on the tags, the 승 seal): no card
+    setEnd: (e) => {
+      if (e) endOnline();
+    },
     say,
-    fireworks: () => particles.current?.fireworks(),
+    sounds: { won: yutSfx.won, lost: yutSfx.lost },
+    narrate: false,
   });
-  const view = round.view;
+  const view = online ? table.view : null;
   const tv = online ? (view?.g as { g: State; n: number; ev: Ev | null } | undefined) : undefined;
   const me = online ? (view?.you ?? 0) : 0;
 
-  /** Who sits where: names and whether the seat is a person on this device. */
-  const count = online ? (tv?.g.pieces.length ?? 2) : g.pieces.length;
+  // a line from someone else while the chat is shut: a bubble under their tag for a few seconds
+  const lastChat = table.chat[table.chat.length - 1];
+  useEffect(() => {
+    if (!online || !lastChat || lastChat.seat === view?.you || chatOpen.now || Date.now() - lastChat.at > 10_000) return;
+    setBubble({ seat: lastChat.seat, text: lastChat.text, key: lastChat.id });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lastChat]);
+  useEffect(() => {
+    if (!bubble) return;
+    const id = setTimeout(() => setBubble(null), 3800);
+    return () => clearTimeout(id);
+  }, [bubble]);
+
+  // ---- who sits where --------------------------------------------------------------------------
+  const count = g.pieces.length;
+  const eq = profile ? equippedOf(profile) : null;
+  const myLevel = profile ? levelFromXp(profile.xp).level : 1;
+  const isHops = (i: number) => mode === "local" && i !== 0;
   const nameOf = (i: number) => {
-    if (online) return i === me ? t.you : round.nameOf(i) || t.player(i + 1);
+    if (online) {
+      if (i === me) return o.you;
+      const sp = view?.seats[i];
+      return sp?.bot ? o.hop : sp?.name || t.player(i + 1);
+    }
     if (mode === "2p") return t.player(i + 1);
-    return i === 0 ? t.you : t.hops;
+    if (i === 0) return t.you;
+    return count > 2 ? `${hopsName(locale)} ${i}` : hopsName(locale);
   };
-  const isHops = (i: number) => !online && mode !== "2p" && i === 1;
   const mineToPlay = (st: State) => st.winner === null && (online ? st.turn === me : !isHops(st.turn));
 
-  // ---- the end of a game (offline; online games end through useOnlineRound) -----------------
-  const finish = useCallback(
-    (st: State) => {
-      if (recorded.current || online) return;
-      recorded.current = true;
-      const w = st.winner ?? 0;
-      const youWon = mode === "2p" || w === 0;
-      const r = finishVs("yutnori", mode === "2p" ? "2p" : level, mode === "2p" ? "won" : w === 0 ? "won" : "lost", profile, taught.current);
-      setProfile(r.profile);
-      if (youWon) {
-        particles.current?.fireworks();
-        sfx.win();
-        haptic([20, 40, 20, 40, 60]);
-      } else sfx.boom();
-      const title = mode === "2p" ? t.winner(nameOf(w)) : w === 0 ? t.won : t.lost;
-      const bodyText = mode === "2p" ? t.winnerBody : w === 0 ? t.wonBody : t.lostBody;
-      say(w === 0 || mode === "2p" ? "win" : "lost", title);
-      later(
-        () =>
-          setEnd({
-            result: youWon ? "won" : "lost",
-            title,
-            body: bodyText,
-            cells: [
-              { label: t.catches, value: String(st.caught[w]) },
-              { label: t.mos, value: String(st.mo[w]) },
-              { label: t.stacks, value: String(st.stacked[w]) },
-            ],
-            xp: r.xp,
-            hats: r.hats,
-            leveled: r.leveled,
-            primary: { label: t.next, onClick: () => begin(mode) },
-          }),
-        900,
-      );
-    },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [online, mode, level, profile, t, say],
-  );
+  // ---- the end -----------------------------------------------------------------------------------
+  const finishLocal = (st: State, resigned = false) => {
+    if (recorded.current) return;
+    recorded.current = true;
+    const w = st.winner ?? 0;
+    const m = modeRef.current;
+    const result = m === "2p" || (w === 0 && !resigned) ? "won" : "lost";
+    // no table server: Hops at Easy, practice (Shoaib, 30 Nov 2026)
+    const r = finishVs(ID, m === "2p" ? "2p" : "easy", result, profile, m !== "2p");
+    setProfile(r.profile);
+    if (result === "won") {
+      yutSfx.won();
+      haptic([20, 40, 20]);
+    } else yutSfx.lost();
+    later(() => setOver({ winner: w, places: placesOf(st), resigned }), 450);
+  };
+  function endOnline() {
+    const st = (table.view?.g as { g: State } | undefined)?.g;
+    if (!st) return;
+    setOver({ winner: st.winner ?? 0, places: placesOf(st) });
+  }
 
   /**
    * Show a change: tumble the sticks (a throw) or walk the piece spot by spot (a move), then show `next`. `done` runs once
@@ -246,18 +249,23 @@ export function YutNori({ locale }: { locale: Locale }) {
       setBusy(true);
       setArmed(null);
       setHint(null);
+      if (ev.k === "resign") {
+        setG(next);
+        setBusy(false);
+        done?.();
+        return;
+      }
       if (ev.k === "throw") {
         setSticks({ flat: ev.flat, v: ev.v, key: ev.n, tumbling: true });
-        sfx.tap();
+        yutSfx.throw();
         later(() => {
           setSticks({ flat: ev.flat, v: ev.v, key: ev.n, tumbling: false });
           setG(next);
           setRoll(null);
           if (ev.v === 4 || ev.v === 5) {
-            flash(t.again);
-            sfx.flag();
+            yutSfx.again();
             haptic(20);
-          } else sfx.pop(3);
+          } else yutSfx.land();
           if (!next.rolls.length && next.turn !== prev.turn) flash(t.noMove);
           setBusy(false);
           done?.();
@@ -266,25 +274,27 @@ export function YutNori({ locale }: { locale: Locale }) {
       }
       const count = prev.pieces[ev.seat].filter((p) => sameSpot(p, ev.from)).length || 1;
       const path = pathOf(ev.from, ev.roll, ev.to);
+      setUsed((uu) => ({ turn: prev.turn, rolls: uu.turn === prev.turn ? [...uu.rolls, ev.roll] : [ev.roll] }));
       const step = (i: number) => {
-        setWalk({ seat: ev.seat, count, path, i, from: ev.from.at });
-        sfx.pop(2 + (i % 3));
+        setWalk({ seat: ev.seat, count, path, i, from: ev.from });
+        yutSfx.step(i);
         if (i + 1 < path.length) later(() => step(i + 1), STEP_MS);
         else
           later(() => {
             setWalk(null);
             setG(next);
             setRoll(null);
+            setLast(ev.to.at >= 0 ? ev.to.at : null);
             if (ev.caught) {
               flash(t.caught);
-              sfx.boom();
+              yutSfx.caught();
               haptic([10, 30, 10]);
             } else if (ev.stacked) {
               flash(t.stacked);
-              sfx.flag();
+              yutSfx.stacked();
             } else if (ev.to.at === -2) {
               flash(t.home);
-              sfx.flag();
+              yutSfx.home();
             }
             setBusy(false);
             done?.();
@@ -292,81 +302,67 @@ export function YutNori({ locale }: { locale: Locale }) {
       };
       step(0);
     },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     [t],
   );
 
   /** A local action on the current game: work out the new state and the event, then present it. */
-  const act = useCallback(
-    (kind: "throw" | Move) => {
-      const prev = g;
-      const next = clone(prev);
-      let ev: Ev;
-      const n = Date.now();
-      if (kind === "throw") {
-        const th = throwSticks(rand.current, g.back !== false);
-        addThrow(next, th.value);
-        ev = { k: "throw", seat: prev.turn, v: th.value, flat: th.flat, n };
-      } else {
-        const from = prev.pieces[kind.player][kind.piece];
-        const r = playMove(next, kind);
-        ev = { k: "move", seat: kind.player, piece: kind.piece, roll: kind.roll, from, to: kind.to, caught: r.caught, stacked: r.stacked, n };
-      }
-      const passes = next.winner === null && turnDone(next);
-      if (passes) nextTurn(next);
-      present(prev, next, ev, () => {
-        if (next.winner !== null) finish(next);
-        else if (passes) {
-          const who = next.turn;
-          say(isHops(who) ? "think" : "idle", isHops(who) ? t.hop.thinking : mode === "2p" ? t.turnOf(nameOf(who)) : t.turnOf(t.you));
-        }
-      });
-    },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [g, present, finish, mode, t, say],
-  );
+  const act = (kind: "throw" | Move) => {
+    const prev = gref.current;
+    const next = clone(prev);
+    let ev: Ev;
+    const n = Date.now();
+    if (kind === "throw") {
+      const th = throwSticks(rand.current, prev.back !== false);
+      addThrow(next, th.value);
+      ev = { k: "throw", seat: prev.turn, v: th.value, flat: th.flat, n };
+    } else {
+      const from = prev.pieces[kind.player][kind.piece];
+      const r = playMove(next, kind);
+      ev = { k: "move", seat: kind.player, piece: kind.piece, roll: kind.roll, from, to: kind.to, caught: r.caught, stacked: r.stacked, n };
+    }
+    const passes = next.winner === null && turnDone(next);
+    if (passes) nextTurn(next);
+    present(prev, next, ev, () => {
+      if (next.winner !== null) finishLocal(next);
+    });
+  };
 
-  // Hops takes his turn (one action at a time, so every throw and walk is seen)
+  // Hops takes his seats' turns (one action at a time, so every throw and walk is seen), at Easy
   useEffect(() => {
-    if (online || phase !== "play" || busy || end || g.winner !== null || !isHops(g.turn)) return;
+    if (online || mode !== "local" || busy || over || finding || g.winner !== null || !isHops(g.turn)) return;
     const id = setTimeout(
       () => {
-        if (g.throws > 0) act("throw");
+        const st = gref.current;
+        if (st.throws > 0) act("throw");
         else {
-          const m = hopsMove(g, level, rand.current);
-          if (m) {
-            if (g.pieces[0].some((p) => p.at >= 0 && p.at === m.to.at)) say("happy", t.hop.nice[0]);
-            act(m);
-          }
+          const m = hopsMove(st, "easy", rand.current);
+          if (m) act(m);
         }
       },
-      g.throws > 0 ? 700 : 900,
+      g.throws > 0 ? 650 : 850,
     );
     return () => clearTimeout(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [online, phase, busy, end, g, level]);
+  }, [online, mode, busy, over, finding, g]);
 
-  const begin = useCallback(
-    (m: Mode) => {
-      clearTimers();
-      setMode(m);
-      setEnd(null);
-      setWalk(null);
-      setSticks(null);
-      setRoll(null);
-      setArmed(null);
-      setHint(null);
-      setBusy(false);
-      recorded.current = false;
-      taught.current = false;
-      if (m === "online") return;
-      const n = m === "2p" ? players : 2;
-      const st = newGame(n, rules);
-      setG(st);
-      say("idle", m === "2p" ? t.turnOf(t.player(1)) : t.hop.start);
-    },
-    [players, rules, t, say],
-  );
+  const freshGame = (n: number, r: Rules) => {
+    clearTimers();
+    setOver(null);
+    setWalk(null);
+    setSticks(null);
+    setRoll(null);
+    setArmed(null);
+    setHint(null);
+    setBusy(false);
+    setLast(null);
+    setToast(null);
+    setArmedResign(false);
+    setUsed({ turn: -1, rolls: [] });
+    recorded.current = false;
+    const st = newGame(n, r);
+    gref.current = st;
+    setG(st);
+  };
 
   // online: follow the table, animating each new throw or move in turn (a queue, so quick moves never overlap)
   const shownOnline = useRef<State | null>(null);
@@ -388,6 +384,13 @@ export function YutNori({ locale }: { locale: Locale }) {
     if (k.round === view.round && k.n === tv.n) return;
     const prev = shownOnline.current;
     const step = k.round === view.round && tv.n === k.n + 1 && prev && tv.ev;
+    if (k.round !== view.round) {
+      // a new round (a rematch): a clean board
+      setOver(null);
+      setLast(null);
+      setUsed({ turn: -1, rolls: [] });
+      setSticks(null);
+    }
     seen.current = { round: view.round, n: tv.n };
     shownOnline.current = tv.g;
     if (!step || !prev || !tv.ev) {
@@ -405,51 +408,103 @@ export function YutNori({ locale }: { locale: Locale }) {
   }, [online, tv?.n, view?.round]);
 
   useEffect(() => {
+    addFontCss("/fonts/yutnori.css");
     setProfile(loadProfile());
-    const saved = store<Mode>(PICK);
-    if (saved && ["easy", "medium", "hard", "2p"].includes(saved)) setPick(saved);
     const n = store<number>(PLAYERS);
     if (n && n >= 2 && n <= 4) setPlayers(n);
     const r = store<Rules>(RULES_KEY);
     if (r && typeof r === "object") setRules({ pieces: r.pieces === 2 ? 2 : 4, back: r.back !== false });
     const code = new URLSearchParams(window.location.search).get("table");
     if (code) {
-      setPhase("play");
-      begin("online");
+      setMode("online");
       void table.join(code.toUpperCase());
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-  // a link from Together (`?play=…`) skips the start card and opens the online step
-  useEffect(() => {
-    if (phase !== "menu" || !table.available || embedded) return;
-    if (peekPlayLink()) start("online");
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [table.available]);
 
-  const start = (m: Mode) => {
+  // ---- starting things -----------------------------------------------------------------------------
+  /** Play: the others at a quick table when the table server answers (fillers take the seats nobody comes for); with no
+   *  table server (no internet, or an embed) Hops takes the other seats here, at Easy, straight away (Shoaib, 30 Nov 2026). */
+  function startMatch() {
     unlock();
-    if (online && m !== "online") table.leave();
-    if (m === "online") table.setProblem(null);
-    setPhase("play");
-    begin(m);
-  };
-  const choose = (m: Mode) => {
-    setPick(m);
-    store(PICK, m);
-    sfx.tap();
-  };
-  const toMenu = () => {
-    if (online) table.leave();
-    clearTimers();
-    setPhase("menu");
-  };
-  // the online card's × goes back to this game's own start card
-  useOnlineClose(toMenu);
+    if (table.phase !== "idle") table.leave();
+    freshGame(players, rules);
+    if (!embedded && table.available !== false) {
+      setMode("online");
+      setFinding(true);
+      table.setProblem(null);
+      void table.quickMatch(false, players, { pieces: String(rules.pieces), backdo: rules.back ? "on" : "off" });
+    } else {
+      setMode("local");
+      setFinding(false);
+    }
+  }
+  function beginTwo() {
+    unlock();
+    if (table.phase !== "idle") table.leave();
+    setFinding(false);
+    setMode("2p");
+    freshGame(players, rules);
+  }
+  // the quick table started: the looking turns into the players' tags
+  useEffect(() => {
+    if (finding && view?.status === "playing") {
+      setFinding(false);
+      yutSfx.sat();
+    }
+  }, [finding, view?.status]);
+  // the table server stopped answering while looking: Hops plays here instead
+  useEffect(() => {
+    if (finding && table.problem && table.phase === "idle") {
+      setFinding(false);
+      setMode("local");
+      freshGame(players, rules);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [finding, table.problem, table.phase]);
+  // the table is gone (Leave, or it closed): back to the start screen
+  const wasAtTable = useRef(false);
+  useEffect(() => {
+    if (!online) return;
+    if (table.phase !== "idle") wasAtTable.current = true;
+    else if (wasAtTable.current && !finding) {
+      wasAtTable.current = false;
+      setOver(null);
+      setMode("local");
+      setOpenStart((k) => k + 1);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [online, table.phase]);
 
+  const toMenu = () => {
+    clearTimers();
+    if (online || table.phase !== "idle") table.leave();
+    setFinding(false);
+    setOver(null);
+    setMode("local");
+    setOpenStart((k) => k + 1);
+  };
+  // the online card's × goes back to the start screen
+  useOnlineClose(toMenu);
+  const cancelFind = () => {
+    if (finding) table.leave();
+    toMenu();
+  };
+  const again = () => {
+    unlock();
+    if (online) {
+      table.send({ t: "rematch" });
+      return;
+    }
+    freshGame(count, rules);
+  };
+  const newPlayers = () => {
+    if (online) table.leave();
+    startMatch();
+  };
 
   // ---- what the player can do now --------------------------------------------------------------
-  const live = phase === "play" && !end && (!online || (view?.status === "playing" && table.phase === "live"));
+  const live = !over && !finding && (!online || (view?.status === "playing" && table.phase === "live"));
   const canAct = live && !busy && mineToPlay(g);
   const canThrow = canAct && g.throws > 0;
   const allMoves = canAct && g.throws <= 0 ? movesFor(g) : [];
@@ -461,6 +516,10 @@ export function YutNori({ locale }: { locale: Locale }) {
     if (!p) return null;
     return moves.find((m) => sameSpot(g.pieces[g.turn][m.piece], p)) ?? null;
   };
+  // reset the faded slips when the turn passes
+  useEffect(() => {
+    setUsed((uu) => (uu.turn === g.turn ? uu : { turn: g.turn, rolls: [] }));
+  }, [g.turn]);
 
   const doThrow = () => {
     if (!canThrow) return;
@@ -474,23 +533,26 @@ export function YutNori({ locale }: { locale: Locale }) {
     if (online) table.send({ t: "move", m: { piece: m.piece, roll: m.roll } });
     else act(m);
   };
+  const fine = () => typeof window !== "undefined" && !!window.matchMedia?.("(hover: hover) and (pointer: fine)").matches;
   const tapPiece = (piece: number) => {
     const m = moveOf(piece);
     if (!m) return;
-    // a fine pointer (mouse) moves at once; a finger first shows where the piece lands
-    const fine = typeof window !== "undefined" && window.matchMedia?.("(pointer: fine)").matches;
-    if (fine || armed === m.piece) doMove(m);
+    // a mouse moves at once (pointing already showed the way); a finger first shows where the piece lands, then moves
+    if (fine() || armed === m.piece) doMove(m);
     else {
       setArmed(m.piece);
-      sfx.tap();
+      yutSfx.pick();
     }
+  };
+  const hover = (piece: number | null) => {
+    if (!fine()) return;
+    setArmed(piece !== null && moveOf(piece) ? piece : null);
   };
   // keys: Space/Enter throws, 1–4 move the piece of that number with the chosen throw
   useEffect(() => {
-    if (phase !== "play") return;
     const onKey = (e: KeyboardEvent) => {
       const el = e.target as HTMLElement | null;
-      if (el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.isContentEditable)) return;
+      if (el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.tagName === "BUTTON" || el.isContentEditable)) return;
       if ((e.key === " " || e.key === "Enter") && canThrow) {
         e.preventDefault();
         doThrow();
@@ -503,10 +565,10 @@ export function YutNori({ locale }: { locale: Locale }) {
     return () => window.removeEventListener("keydown", onKey);
   });
 
+  // Hops' hint (Same device only): the move he'd make
   const teach = () => {
-    if (!canAct || online) return;
+    if (!canAct || mode !== "2p") return;
     unlock();
-    taught.current = true;
     if (g.throws > 0) {
       say("think", t.teachThrow);
       return;
@@ -517,113 +579,144 @@ export function YutNori({ locale }: { locale: Locale }) {
     setHint({ piece: m.piece, roll: m.roll });
     setArmed(m.piece);
     say("think", t.teachMove(t.call[m.roll]));
-    sfx.flag();
+    yutSfx.pick();
   };
 
-  // Hops narrates the turn locally
-  useEffect(() => {
-    if (online || phase !== "play" || end || busy || g.winner !== null) return;
-    if (isHops(g.turn)) return;
-    if (g.throws > 0) setQuip(g.rolls.length ? t.again : mode === "2p" ? t.turnOf(nameOf(g.turn)) : t.throwSticks);
-    else if (rolls.length > 1) setQuip(t.pickThrow);
-    else if (rolls.length) setQuip(t.pickPiece);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [g, busy, phase, end, online]);
+  const resign = () => {
+    if (!armedResign) {
+      setArmedResign(true);
+      window.setTimeout(() => setArmedResign(false), 3000);
+      return;
+    }
+    setArmedResign(false);
+    if (online) {
+      table.send({ t: "act", d: { resign: true } });
+      return;
+    }
+    clearTimers();
+    setBusy(false);
+    setWalk(null);
+    const next = clone(gref.current);
+    // on this device a resign ends the game: the best of the others wins
+    resignSeat(next, 0);
+    if (next.winner === null) next.winner = placesOf(next).find((i) => i !== 0) ?? 1;
+    setG(next);
+    finishLocal(next, true);
+  };
 
   // ---- drawing -----------------------------------------------------------------------------------
-  const wide = size.w > size.h * 1.25;
-  // online the players' plates (52 px each) sit on the board's edges and leave the panel
-  const plateRoom = online ? 2 * 52 : 0;
-  const panelMin = wide ? 0 : online ? 150 : 236;
-  const boardPx = Math.max(200, Math.floor(wide ? Math.min(size.h - 8 - plateRoom, size.w * 0.6) : Math.min(size.w - 4, size.h - panelMin - plateRoom)));
+  useTick(online && view?.status === "playing", 500);
+  const clock = online && view?.status === "playing" && view.turnEnds ? Math.max(0, Math.ceil((table.local(view.turnEnds) - Date.now()) / 1000)) : null;
+  const waitingOf = (seat: number) => (g.pieces[seat]?.filter((p) => p.at === -1).length ?? 0) - (walk && walk.seat === seat && walk.from.at === -1 ? walk.count : 0);
+  const homeOf = (seat: number) => g.pieces[seat]?.filter((p) => p.at === -2).length ?? 0;
+  const onOf = (seat: number) => (g.pieces[seat]?.length ?? 0) - waitingOf(seat) - homeOf(seat);
+  const firstWaiting = (seat: number) => g.pieces[seat]?.findIndex((p) => p.at === -1) ?? -1;
 
   const walking = walk ? walk.path[walk.i] : null;
-  // pieces drawn on the board: every stack once, with its size; the walking stack follows its path
+  // pieces on the board: every stack once, with its size; the walking stack follows its path
   const stacks: { seat: number; piece: number; at: number; n: number }[] = [];
   g.pieces.forEach((ps, seat) => {
-    const seen = new Set<string>();
+    const done = new Set<number>();
     ps.forEach((p, k) => {
-      if (p.at < 0) return;
-      if (walk && walk.seat === seat && p.at === walk.from) return;
-      const key = `${p.at}`;
-      if (seen.has(key)) return;
-      seen.add(key);
+      if (p.at < 0 || done.has(p.at)) return;
+      if (walk && walk.seat === seat && walk.from.at >= 0 && sameSpot(p, walk.from)) return;
+      done.add(p.at);
       stacks.push({ seat, piece: k, at: p.at, n: ps.filter((q) => q.at === p.at).length });
     });
   });
-  const armedMove = armed !== null ? moveOf(armed) : null;
-  const ghostAt = armedMove && armedMove.to.at >= 0 ? armedMove.to.at : null;
   const movable = new Set(moves.map((m) => m.piece));
+  const armedMove = armed !== null ? moveOf(armed) : null;
+  const armedFrom = armedMove ? g.pieces[g.turn][armedMove.piece] : null;
+  const armedPath = armedMove && armedFrom ? pathOf(armedFrom, armedMove.roll, armedMove.to) : null;
+  const drawPath = armedPath && armedFrom ? [armedFrom.at >= 0 ? armedFrom.at : 0, ...armedPath.map((x) => (x === -2 ? 0 : x))] : null;
+  const ghostAt = armedMove ? (armedMove.to.at >= 0 ? armedMove.to.at : 0) : null;
+  const catchAt = armedMove && armedMove.to.at >= 0 && g.pieces.some((ps, o) => o !== g.turn && ps.some((p) => sameSpot(p, armedMove.to)));
+  const entry = canAct && g.throws <= 0 ? moveOf(firstWaiting(g.turn)) : null;
 
-  const modeLabel = online ? o.online : mode === "2p" ? `${t.local} · ${t.players(players)}` : t[mode];
-  const endSkin = useMemo(
-    () =>
-      cozyEnd({
-        kicker: modeLabel,
-        extra: () => (
-          <div className={s.endToks} aria-hidden="true">
-            {Array.from({ length: g.pieces[g.winner ?? 0]?.length ?? 4 }, (_, i) => (
-              <span key={i} className={s.tok} style={{ "--c": COLORS[g.winner ?? 0] } as CSSProperties} />
-            ))}
-          </div>
-        ),
-      }),
-    [modeLabel, g.winner, g.pieces],
+  const pos = (spot: number): CSSProperties => {
+    const [x, y] = at(spot);
+    return { left: `${x}%`, top: `${y}%` };
+  };
+  const tagSeat = (seat: number) => (
+    <Slots seat={seat} wait={Math.max(0, waitingOf(seat))} on={Math.max(0, onOf(seat))} home={homeOf(seat)} />
   );
-  const homeOf = (seat: number) => g.pieces[seat]?.filter((p) => p.at === -2).length ?? 0;
-  const waitingOf = (seat: number) =>
-    (g.pieces[seat]?.filter((p) => p.at === -1).length ?? 0) - (walk && walk.seat === seat && walk.from === -1 ? walk.count : 0);
-  const firstWaiting = (seat: number) => g.pieces[seat]?.findIndex((p) => p.at === -1) ?? -1;
-  const showSticks = sticks ?? { flat: [false, true, false, true], v: 0, key: 0, tumbling: false };
+
+  const winnerName = over ? nameOf(over.winner) : "";
+  const iWon = over ? (mode === "2p" ? true : over.winner === me && !over.resigned) : false;
+  const seal = over && (
+    <div className={s.seal} role="status">
+      <b>승</b>
+      <span>{mode !== "2p" && over.winner === me ? u.youWin : u.wins(winnerName)}</span>
+    </div>
+  );
 
   const board = (
-    <div className={s.board} style={{ width: boardPx, height: boardPx }}>
-      <svg viewBox="-6 -6 112 112" className={s.paper} aria-hidden="true">
-        <rect x="-4" y="-4" width="108" height="108" rx="4" fill="#fbf1da" />
-        <rect x="-4" y="-4" width="108" height="108" rx="4" fill="none" stroke="#b3261e" strokeWidth=".8" />
-        <rect x="-2" y="-2" width="104" height="104" rx="3" fill="none" stroke="#c9b48c" strokeWidth=".4" />
-        <path d="M8 8L92 92M92 8L8 92M8 8H92V92H8Z" fill="none" stroke="#3a2a17" strokeWidth=".7" strokeDasharray="1.2 1.4" />
-        {Array.from({ length: 29 }, (_, i) => {
-          const [x, y] = spotXY(i);
-          const big = i === 0 || i === 5 || i === 10 || i === 15 || i === CENTRE;
-          return (
-            <g key={i}>
-              <circle cx={x} cy={y} r={big ? 5.2 : 3.2} fill={big ? "#fff" : "#fbf1da"} stroke={big ? "#b3261e" : "#3a2a17"} strokeWidth={big ? 1.1 : 0.7} />
-              {big && <circle cx={x} cy={y} r="3.4" fill="none" stroke="#b3261e" strokeWidth=".4" />}
-            </g>
-          );
-        })}
-        <text x="92" y="102.5" textAnchor="middle" fontSize="4.4" fill="#b3261e" className={s.start}>
-          {locale === "ko" ? "출발" : locale === "ja" ? "スタート" : "START"}
-        </text>
-      </svg>
-      {ghostAt !== null && <span className={s.ghost} style={pos(ghostAt, COLORS[g.turn])} aria-hidden="true" />}
+    <div className={s.board} data-armed={armedMove ? "" : undefined}>
+      <BoardCloth uid="yg" path={drawPath} last={last} />
       {stacks.map((st) => {
-        const canTap = st.seat === g.turn && movable.has(st.piece);
+        const canTap = st.seat === g.turn && movable.has(st.piece) && !!moveOf(st.piece);
         const m = canTap ? moveOf(st.piece) : null;
         return (
           <button
             key={`${st.seat}-${st.at}`}
             type="button"
-            className={s.tok}
-            style={pos(st.at, COLORS[st.seat], INK[st.seat])}
+            className={s.mal}
+            style={pos(st.at)}
             data-can={canTap || undefined}
-            data-hint={(hint && canTap && moveOf(hint.piece)?.piece === m?.piece) || undefined}
+            data-hint={(hint && m && moveOf(hint.piece)?.piece === m.piece) || undefined}
             data-armed={(armedMove && m && armedMove.piece === m.piece) || undefined}
             disabled={!canTap}
             onClick={() => tapPiece(st.piece)}
-            aria-label={`${nameOf(st.seat)} ${st.n > 1 ? `×${st.n}` : ""}`}
+            onPointerEnter={() => hover(st.piece)}
+            onPointerLeave={() => hover(null)}
+            aria-label={`${nameOf(st.seat)}${st.n > 1 ? ` ×${st.n}` : ""}`}
           >
-            {st.n > 1 && <b>{st.n}</b>}
+            <Mal seat={st.seat} n={st.n} />
           </button>
         );
       })}
-      {walk && walking !== null && walking >= 0 && (
-        <span className={`${s.tok} ${s.walking}`} style={pos(walking, COLORS[walk.seat], INK[walk.seat])} aria-hidden="true">
-          {walk.count > 1 && <b>{walk.count}</b>}
+      {entry && (
+        <button
+          type="button"
+          className={`${s.mal} ${s.entry}`}
+          style={{ left: `${at(0)[0]}%`, top: "100%" }}
+          data-can=""
+          data-armed={(armedMove && armedMove.piece === entry.piece) || undefined}
+          data-hint={(hint && moveOf(hint.piece)?.piece === entry.piece) || undefined}
+          onClick={() => tapPiece(entry.piece)}
+          onPointerEnter={() => hover(entry.piece)}
+          onPointerLeave={() => hover(null)}
+          aria-label={`${t.waiting} ${waitingOf(g.turn)}`}
+        >
+          <Mal seat={g.turn} n={waitingOf(g.turn)} />
+        </button>
+      )}
+      {armedPath &&
+        drawPath &&
+        drawPath.slice(1, -1).map((spot, k) => (
+          <span key={`n${k}`} className={s.stepNo} style={pos(spot)} aria-hidden="true">
+            {k + 1}
+          </span>
+        ))}
+      {ghostAt !== null && (
+        <span className={s.ghost} style={pos(ghostAt)} aria-hidden="true">
+          <Mal seat={g.turn} ghost />
+          {catchAt && <b className={s.catchTag}>{u.catchTag}</b>}
         </span>
       )}
-      {toast && (
+      {walk && walking !== null && (
+        <span className={`${s.mal} ${s.walking}`} style={pos(walking === -2 ? 0 : walking)} aria-hidden="true">
+          <Mal seat={walk.seat} n={walk.count} />
+        </span>
+      )}
+      {finding && (
+        <div className={s.centreCard} role="status">
+          <b>{u.finding}</b>
+          <small>{u.seated(view?.seats.filter((p) => p && !p.bot).length || 1, players)}</small>
+        </div>
+      )}
+      {seal}
+      {toast && !over && (
         <span key={toast.key} className={s.toast} role="status">
           {toast.text}
         </span>
@@ -631,263 +724,307 @@ export function YutNori({ locale }: { locale: Locale }) {
     </div>
   );
 
-  const throwLabel = sticks && !sticks.tumbling && sticks.v !== 0 ? sticks.v : null;
-  const panel = (
-    <div className={s.panel} data-wide={wide || undefined}>
-      {!online && (
-      <div className={s.plates}>
-        {Array.from({ length: count }, (_, seat) => {
-          const waiting = waitingOf(seat);
-          const enter = seat === g.turn && canAct ? moveOf(firstWaiting(seat)) : null;
+  // ---- the tags on the rope ----
+  const tagCount = finding ? players : count;
+  const tags: ReactNode[] = [];
+  for (let seat = 0; seat < tagCount; seat++) {
+    const sp = online ? view?.seats[seat] : null;
+    if (finding && (!sp || (sp.bot && seat !== me))) {
+      tags.push(
+        <div key={seat} className={s.tag} data-wait="">
+          <span className={s.string} aria-hidden="true" />
+          <div className={s.card}>
+            <span className={s.av} data-wait="">
+              ?
+            </span>
+            <span className={s.who}>
+              <b>{u.looking}</b>
+            </span>
+          </div>
+        </div>,
+      );
+      continue;
+    }
+    let avatar: ReactNode;
+    let lv: string | null = null;
+    let cc: string | undefined;
+    if (online) {
+      const fl = sp && !sp.bot ? parseFlair(sp.hat) : null;
+      avatar = sp?.bot ? <HopFace mood="idle" size={32} /> : fl && sp ? <FramedAvatar name={sp.name} frame={fl.frame} avatar={fl.avatar} size="sm" /> : null;
+      lv = sp && !sp.bot ? `Lv ${sp.level ?? 1}` : null;
+      cc = sp && !sp.bot && sp.cc && /^[A-Z]{2}$/.test(sp.cc) ? sp.cc : undefined;
+    } else if (mode === "2p") avatar = null;
+    else if (seat === 0) {
+      avatar = <FramedAvatar name={t.you} frame={eq?.frame ?? "none"} avatar={eq?.avatar ?? "letter"} size="sm" />;
+      lv = `Lv ${myLevel}`;
+    } else avatar = <HopFace mood={seat === g.turn && !over ? "think" : "idle"} size={32} />;
+    if (!avatar)
+      avatar = (
+        <span className={s.av} style={{ background: AV[seat] }}>
+          {nameOf(seat).slice(0, 1).toUpperCase()}
+        </span>
+      );
+    const active = !over && !finding && g.winner === null && seat === g.turn;
+    const mine = online ? seat === me : mode === "2p" || seat === 0;
+    let sub = lv ?? "";
+    if (over) sub = homeOf(seat) === (g.pieces[seat]?.length ?? 4) ? u.allHome(homeOf(seat)) : u.someHome(homeOf(seat));
+    else if (active && mine) sub = lv && mode !== "2p" ? `${lv} · ${u.yourTurn}` : u.yourTurn;
+    else if (active) sub = clock !== null ? `${u.thinking} 0:${String(clock).padStart(2, "0")}` : u.thinking;
+    const place = over ? over.places.indexOf(seat) : -1;
+    tags.push(
+      <div key={seat} className={s.tag} data-active={active || undefined} style={{ "--pc": LACQUER[seat][0], "--pd": LACQUER[seat][1] } as CSSProperties}>
+        <span className={s.string} aria-hidden="true" />
+        <div className={s.card}>
+          {place >= 0 && <span className={s.place}>{u.places[place]}</span>}
+          <div className={s.cardTop}>
+            <span className={s.avWrap}>{avatar}</span>
+            <span className={s.who}>
+              <span className={s.nameRow}>
+                <b>{nameOf(seat)}</b>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                {cc && <img src={`/flags/${cc.toLowerCase()}.svg`} alt={cc} width={16} height={12} loading="lazy" />}
+              </span>
+              {sub && <small>{sub}</small>}
+            </span>
+          </div>
+          {tagSeat(seat)}
+        </div>
+        {bubble && bubble.seat === seat && (
+          <span key={bubble.key} className={s.bubble} role="status">
+            {bubble.text}
+          </span>
+        )}
+      </div>,
+    );
+  }
+
+  // ---- the line, slips and buttons ----
+  const turnName = nameOf(g.turn);
+  let lineT = "";
+  let lineS = "";
+  if (over) {
+    const thrown = g.thrown?.[over.winner] ?? 0;
+    lineT = over.resigned ? u.resigned : mode !== "2p" && over.winner === me ? u.winIn(thrown) : u.wonIn(winnerName, thrown);
+    lineS = u.endSub(g.caught[over.winner] ?? 0, g.mo[over.winner] ?? 0, g.stacked[over.winner] ?? 0);
+  } else if (finding) {
+    lineT = u.finding;
+  } else if (canThrow) {
+    const lastRoll = g.rolls[g.rolls.length - 1];
+    if (g.rolls.length && (lastRoll === 4 || lastRoll === 5)) {
+      lineT = u.lineAgain(t.call[lastRoll]);
+      lineS = mode === "2p" ? `${turnName} · ${u.lineAgainSub}` : u.lineAgainSub;
+    } else {
+      lineT = mode === "2p" ? `${t.turnOf(turnName)} · ${u.lineThrow}` : u.lineThrow;
+      lineS = u.lineThrowSub;
+    }
+  } else if (canAct && curRoll !== null) {
+    lineT = u.lineMove(curRoll);
+    if (armedMove) {
+      if (catchAt) {
+        const victim = g.pieces.findIndex((ps, o) => o !== g.turn && ps.some((p) => sameSpot(p, armedMove.to)));
+        lineS = u.subCatch(nameOf(victim));
+      } else if (armedMove.to.at === -2) lineS = u.subHome;
+      else if (g.pieces[g.turn].some((p, k) => k !== armedMove.piece && sameSpot(p, armedMove.to) && !sameSpot(p, g.pieces[g.turn][armedMove.piece]))) lineS = u.subStack;
+      else if (CORNERS.has(armedMove.to.at) && armedMove.to.r === 0) lineS = u.subCorner;
+      else lineS = u.subPlain;
+    } else lineS = u.subPlain;
+  } else if (live || busy) {
+    lineT = mineToPlay(g) ? (mode === "2p" ? t.turnOf(turnName) : o.yourTurn) : o.theirTurn(turnName);
+    lineS = online && clock !== null && !mineToPlay(g) ? u.toMove(clock) : isHops(g.turn) ? t.hop.thinking : "";
+  }
+
+  const slipsShown = !over && !finding && (g.rolls.length > 0 || (used.turn === g.turn && used.rolls.length > 0));
+  const slips = slipsShown ? (
+    <div className={s.slips}>
+      {mineToPlay(g) && g.rolls.length > 0 && <span className={s.slipsLabel}>{u.throws}</span>}
+      <div className={s.slipRow} role="group" aria-label={u.throws}>
+        {used.turn === g.turn &&
+          used.rolls.map((r, k) => (
+            <span key={`u${k}`} className={s.slip} data-used="">
+              <i>{BRUSH[r]}</i>
+              <span>
+                <b>{t.call[r]}</b>
+                <small>{u.thrown}</small>
+              </span>
+            </span>
+          ))}
+        {g.rolls.map((r, k) => {
+          const pickable = canAct && rolls.length > 1 && rolls.includes(r);
           return (
-            <div key={seat} className={s.plate} data-turn={(seat === g.turn && g.winner === null) || undefined}>
-              <span className={s.dot} style={{ background: COLORS[seat] }} />
-              <span className={s.pname}>{nameOf(seat)}</span>
-              <span className={s.home}>{t.homeOf(homeOf(seat), g.pieces[seat]?.length ?? 4)}</span>
-              <button
-                type="button"
-                className={s.tray}
-                disabled={!enter}
-                data-can={!!enter || undefined}
-                data-armed={(enter && armed === enter.piece) || undefined}
-                onClick={() => enter && tapPiece(enter.piece)}
-                aria-label={`${t.waiting} ${waiting}`}
-              >
-                {Array.from({ length: waiting }, (_, i) => (
-                  <i key={i} style={{ background: COLORS[seat] }} />
-                ))}
-              </button>
-            </div>
+            <button
+              key={`r${k}`}
+              type="button"
+              className={s.slip}
+              data-on={(canAct && r === curRoll) || undefined}
+              disabled={!pickable}
+              onClick={() => {
+                setRoll(r);
+                setArmed(null);
+                yutSfx.pick();
+              }}
+            >
+              <i>{BRUSH[r]}</i>
+              <span>
+                <b>{t.call[r]}</b>
+                <small>{t.steps(r)}</small>
+              </span>
+            </button>
           );
         })}
       </div>
-      )}
-      <button type="button" className={s.mat} onClick={doThrow} disabled={!canThrow} aria-label={t.throwSticks}>
-        <span className={s.sticks} data-tumble={showSticks.tumbling || undefined} key={showSticks.key}>
-          {showSticks.flat.map((f, i) => (
-            <i key={i} className={s.stick} data-flat={f || undefined} data-mark={(i === 0 && f) || undefined} style={{ "--r": `${[-12, 6, -4, 14][i]}deg` } as CSSProperties} />
-          ))}
+    </div>
+  ) : null;
+
+  const throwBtn = canThrow ? (
+    <div className={s.throwWrap}>
+      <button type="button" className={s.lacquer} data-small="" onClick={doThrow} aria-label={u.throwBtn}>
+        <Bundle />
+        <span className={s.sheen} aria-hidden="true" />
+      </button>
+      <span className={s.lacquerLabel}>{u.throwBtn}</span>
+    </div>
+  ) : null;
+
+  const shownSticks = sticks ?? { flat: [false, true, false, true], v: 0, key: 0, tumbling: false };
+  const zone = (
+    <div className={s.zone}>
+      <ThrowZone flat={shownSticks.flat} call={sticks && sticks.v !== 0 ? sticks.v : null} tumble={shownSticks.tumbling} back={g.back !== false} k={shownSticks.key} />
+      {sticks && !sticks.tumbling && sticks.v !== 0 && (
+        <span className={s.zoneSub}>
+          {t.call[sticks.v]} · {t.steps(sticks.v)}
         </span>
-        {throwLabel !== null && (
-          <span className={s.call} key={`c${showSticks.key}`}>
-            {t.call[throwLabel]}!<small>{t.steps(throwLabel)}</small>
-          </span>
-        )}
-      </button>
-      {rolls.length > 1 && (
-        <div className={s.rolls} role="group" aria-label={t.pickThrow}>
-          {rolls.map((r) => (
-            <button key={r} type="button" className={s.roll} data-on={r === curRoll || undefined} onClick={() => (setRoll(r), setArmed(null), sfx.tap())}>
-              {t.call[r]} <small>{t.steps(r)}</small>
-            </button>
-          ))}
-        </div>
       )}
-      {g.rolls.length > 0 && rolls.length <= 1 && (
-        <div className={s.rolls} aria-hidden="true">
-          {g.rolls.map((r, i) => (
-            <span key={i} className={s.roll} data-on>
-              {t.call[r]}
-            </span>
-          ))}
-        </div>
-      )}
-      <button type="button" className={s.throw} onClick={doThrow} disabled={!canThrow} data-newgame>
-        {canThrow ? (g.rolls.length ? t.again : t.throwSticks) : isHops(g.turn) ? t.hop.thinking : rolls.length ? t.pickPiece : online && g.turn !== me ? o.theirTurn(nameOf(g.turn)) : t.throwSticks}
-      </button>
     </div>
   );
 
-  // online: each seat's pieces home and the ones still waiting (yours can be tapped to bring one on), on its plate
-  const plateStat = (seat: number) => {
-    const waiting = waitingOf(seat);
-    const enter = seat === g.turn && canAct ? moveOf(firstWaiting(seat)) : null;
-    return (
-      <span className={s.plateStat}>
-        {t.homeOf(homeOf(seat), g.pieces[seat]?.length ?? 4)}
-        <button
-          type="button"
-          className={s.tray}
-          disabled={!enter}
-          data-can={!!enter || undefined}
-          data-armed={(enter && armed === enter.piece) || undefined}
-          onClick={() => enter && tapPiece(enter.piece)}
-          aria-label={`${t.waiting} ${waiting}`}
-        >
-          {Array.from({ length: waiting }, (_, i) => (
-            <i key={i} style={{ background: COLORS[seat] }} />
-          ))}
+  const buttons = over ? (
+    <div className={s.endBtns}>
+      <button type="button" className={s.redPill} onClick={again}>
+        {online ? o.rematch : mode === "2p" ? u.playAgain : u.rematch}
+      </button>
+      {mode !== "2p" && (
+        <button type="button" className={s.pill} onClick={newPlayers}>
+          {u.newPlayers}
         </button>
-      </span>
-    );
-  };
+      )}
+      <button type="button" className={s.pill} onClick={toMenu}>
+        {c.menu}
+      </button>
+    </div>
+  ) : finding ? (
+    <div className={s.actions}>
+      <button type="button" className={s.pill} onClick={cancelFind}>
+        {u.cancel}
+      </button>
+    </div>
+  ) : mode !== "2p" && live ? (
+    <div className={s.actions}>
+      <button type="button" className={s.pill} data-armed={armedResign || undefined} onClick={resign}>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M5 21V4M5 4h11l-2 4 2 4H5" />
+        </svg>
+        {armedResign ? u.resignSure : u.resign}
+      </button>
+    </div>
+  ) : null;
 
-  // Menu lays the start card over the game; ✕ / Escape go back to it (Shoaib, 22 Nov 2026)
-  const peek = useMenuPeek(phase === "play", toMenu);
-
-  const startCard = (pk: PeekProps = {}) => (
-    <CozyStart
-      {...pk}
-      locale={locale}
-      kicker={pick === "2p" ? t.local : t[pick === "online" ? "medium" : pick]}
-      title={t.title}
-      blurb={t.help}
-      hero={
-        <div className={s.hero} aria-hidden="true">
-          {[0, 1, 2, 3].map((i) => (
-            <i key={i} className={s.stick} data-flat={i !== 2 || undefined} style={{ "--r": `${[-8, 4, -3, 9][i]}deg` } as CSSProperties} />
-          ))}
-        </div>
-      }
-      diffs={[
-        { id: "easy", label: t.easy, sub: t.easySub },
-        { id: "medium", label: t.medium, sub: t.mediumSub },
-        { id: "hard", label: t.hard, sub: t.hardSub },
-      ]}
-      diff={pick === "2p" ? undefined : pick}
-      onDiff={(id) => choose(id as Mode)}
-      extra={
-        <>
-        <div className={s.localRow}>
-          <span>{t.local}</span>
-          {[2, 3, 4].map((n) => (
-            <button
-              key={n}
-              type="button"
-              className={s.seat}
-              data-on={(pick === "2p" && players === n) || undefined}
-              onClick={() => {
-                setPlayers(n);
-                store(PLAYERS, n);
-                choose("2p");
-              }}
-            >
-              {t.players(n)}
-            </button>
-          ))}
-        </div>
-        <div className={s.localRow}>
-          <span>{o.opt.pieces.label}</span>
-          {[4, 2].map((n) => (
-            <button key={n} type="button" className={s.seat} data-on={rules.pieces === n || undefined} onClick={() => setRule({ ...rules, pieces: n })}>
-              {n}
-            </button>
-          ))}
-          <span>{o.opt.backdo.label}</span>
-          {[true, false].map((b) => (
-            <button key={String(b)} type="button" className={s.seat} data-on={rules.back === b || undefined} onClick={() => setRule({ ...rules, back: b })}>
-              {o.opt.backdo.names[b ? "on" : "off"]}
-            </button>
-          ))}
-        </div>
-        </>
-      }
-      cards={
-        onlineMode(table, embedded, "online", o.online).length
-          ? [{ id: "online", icon: <Icon d={ICONS.users} />, title: o.online, sub: t.onlineSub, badge: "2–4", onClick: () => start("online") }]
-          : []
-      }
-      onPlay={() => start(pick)}
-    />
-  );
-
+  const hopsHere = mode === "2p";
+  const title = t.title;
+  const modeSub = mode === "2p" ? u.sameDevice : finding ? u.finding : online ? o.online : hopsName(locale);
   return (
-    <RoomSlotsContext.Provider value={slots}>
     <GameShell
       locale={locale}
+      room={{
+        id: ID,
+        title,
+        board: true,
+        flat: true,
+        floatBar: true,
+        hopInGame: !hopsHere,
+        modeSub,
+        ask: openStart || undefined,
+        onPlay: () => startMatch(),
+        startScreen: (api) => (
+          <YutStart
+            api={api}
+            locale={locale}
+            title={title}
+            lead={t.help}
+            table={table}
+            canOnline={!embedded && table.available !== false}
+            players={players}
+            onPlayers={(n) => {
+              setPlayers(n);
+              store(PLAYERS, n);
+              yutSfx.pick();
+            }}
+            rules={rules}
+            onRules={(r) => {
+              setRules(r);
+              store(RULES_KEY, r);
+              yutSfx.pick();
+            }}
+            onPlay={() => api.play()}
+            onSame={() => {
+              beginTwo();
+              api.close();
+            }}
+            onJoined={() => {
+              freshGame(players, rules);
+              setFinding(false);
+              setMode("online");
+              api.close();
+            }}
+          />
+        ),
+      }}
       scene="yutnori"
-      modes={[{ id: mode, label: modeLabel }]}
-      mode={mode}
-      onMode={() => {}}
-      hideModes
+      modes={[
+        { id: "play", label: "" },
+        { id: "online", label: o.online },
+      ]}
+      mode={online && !finding ? "online" : "play"}
+      onMode={(m) => {
+        if (m === "online") {
+          if (table.phase !== "idle") table.leave();
+          freshGame(players, rules);
+          setFinding(false);
+          setMode("online");
+        } else startMatch();
+      }}
       stats={null}
-      edge
-      noCoach
-      noAudio
-      hopInside
-      look={`${cz.look} ${s.look}`}
       mood={mood}
       quip={quip}
       profile={profile}
       onProfile={setProfile}
-      stageRef={stage}
-      end={end}
-      endSkin={endSkin}
+      end={null}
       help={t.help}
-      lesson={hint ? t.teachMove(t.call[hint.roll]) : null}
-      teach={phase === "play" && !online && mode !== "2p" ? { onClick: teach, disabled: !canAct } : null}
-      overlay={online && phase === "play" && !end && view?.status !== "playing" ? <OnlineOverlay table={table} locale={locale} game="yutnori" look={cz.online} /> : undefined}
+      lesson={hopsHere && hint ? t.teachMove(t.call[hint.roll]) : null}
+      teach={hopsHere ? { onClick: teach, disabled: !canAct } : null}
+      overlay={online && !finding && table.phase !== "live" && !table.isQuick ? <OnlineOverlay table={table} locale={locale} game={ID} /> : undefined}
+      below={online ? <OnlineBar table={table} locale={locale} colors={LACQUER.map((l) => l[0])} plates /> : undefined}
     >
-      <div {...ctl.rootProps} className={cz.root}>
-        <CozyBar
-          locale={locale}
-          title={t.title}
-          mode={phase === "play" ? modeLabel : undefined}
-          onMenu={phase === "play" ? peek.open : undefined}
-          ctl={ctl}
-          slot={online && phase === "play" ? setTools : undefined}
-          stats={
-            phase === "play" && !online ? (
-              <>
-                <CozyStat label={nameOf(online ? me : 0)} value={`${homeOf(online ? me : 0)}/${g.pieces[online ? me : 0]?.length ?? 4}`} />
-                {count === 2 && <CozyStat label={nameOf(online ? 1 - me : 1)} value={`${homeOf(online ? 1 - me : 1)}/${g.pieces[online ? 1 - me : 1]?.length ?? 4}`} />}
-              </>
-            ) : undefined
-          }
-        />
-        {peek.on && <CozyPeek>{startCard(peek.props)}</CozyPeek>}
-        {phase === "menu" ? (
-          <div className={cz.body}>
-            {startCard()}
-          </div>
-        ) : (
-          <>
-            <div className={cz.body}>
-            <div className={cz.olRow}>
-            <div ref={body} className={s.field} data-wide={wide || undefined}>
-              {size.w > 0 && (
-                <>
-                  <PlateStack
-                    on={online && table.phase === "live"}
-                    top={<SeatPlates className={`${cz.plates} ${s.seatPlates}`} table={table} locale={locale} colors={COLORS} who="them" stat={plateStat} />}
-                    bottom={<SeatPlates className={`${cz.plates} ${s.seatPlates}`} table={table} locale={locale} colors={COLORS} who="me" stat={plateStat} />}
-                    flatten={false}
-                  >
-                    {online ? (
-                      /* the paper is drawn 2/112 inside the board's box: the plates attach to the paper, not the box */
-                      <div className={s.olBoard} style={{ width: (boardPx * 108) / 112, height: (boardPx * 108) / 112 }}>
-                        <div className={s.olBoardIn} style={{ left: (-boardPx * 2) / 112, top: (-boardPx * 2) / 112 }}>
-                          {board}
-                        </div>
-                      </div>
-                    ) : (
-                      board
-                    )}
-                  </PlateStack>
-                  {panel}
-                </>
-              )}
-            </div>
-            {online && <aside ref={setChat} className={cz.olChat} />}
-            </div>
-            </div>
-            {online && (
-              <div className={cz.dock}>
-                <OnlineBar table={table} locale={locale} colors={COLORS} plates />
+      <div className={s.mat} data-mode={mode} data-over={over ? "" : undefined} data-won={over && iWon ? "" : undefined}>
+        <div className={s.rope} aria-hidden="true" />
+        <div className={s.tags} data-n={tagCount}>
+          {tags}
+        </div>
+        <div className={s.main}>
+          <div className={s.boardCell}>{board}</div>
+          <div className={s.side}>
+            {!over && !finding && zone}
+            {slips}
+            <div className={s.lineRow}>
+              <div className={s.line} role="status" aria-live="polite">
+                {lineT && <b>{lineT}</b>}
+                {lineS && <small>{lineS}</small>}
               </div>
-            )}
-          </>
-        )}
+              {throwBtn}
+            </div>
+            {buttons}
+          </div>
+        </div>
       </div>
-      {online && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
-      <Particles ref={particles} />
     </GameShell>
-    </RoomSlotsContext.Provider>
   );
-}
-
-function pos(at: number, c: string, ink = "#fff"): CSSProperties {
-  const [x, y] = spotXY(at);
-  // the svg's viewBox runs −6…106, so a spot at x sits at (x + 6) / 112 of the board
-  return { left: `${((x + 6) / 112) * 100}%`, top: `${((y + 6) / 112) * 100}%`, "--c": c, "--ink": ink } as CSSProperties;
 }

@@ -1,454 +1,1294 @@
-/* Seollal Courtyard (Shoaib approved the Korean set-2 mockup, 21 Nov 2026): a straw 멍석 mat, the board painted in ink on
-   hanji with red corner circles, wooden sticks with the back marks, round lacquered pieces in the four 오방색 colours. */
-.look {
-  --cz-ink: #2a1b0c;
-  --cz-sub: #43321c;
-  --cz-card: #fff6e3;
-  --cz-line: rgba(138, 106, 51, 0.28);
-  --cz-tool: #fff6e3;
-  --cz-btn: #1f4f8f;
-  --cz-btn-ink: #fff;
-  --cz-btn-shadow: 0 5px 0 #12305a;
-  --cz-on: #1f4f8f;
-  --cz-on-ink: #fff;
-  --cz-accent: #b3261e;
-  --cz-card-a: #b3261e;
-  --cz-card-b: #1f4f8f;
-  --cz-title: var(--font-display);
-  --cz-num: var(--font-display);
-  --cz-full-bg: #c49e57;
-  --cz-end: linear-gradient(180deg, #fff6e3, #f1e2c1);
-  --cz-end-shadow: 0 8px 0 #8a6a33, 0 24px 60px rgba(58, 37, 12, 0.4);
-  --cz-star: #b3261e;
-  --cz-star-off: rgba(42, 27, 12, 0.14);
-  --cz-go-radius: 14px;
+/* Yut Nori "Madang mat" (Shoaib approved the canvas "Yut Nori: start, game, online and chat", 30 Nov 2026). The whole screen is
+   a straw mat: a straw rope across the top with the players' hanji tags hanging from it, the board (hanji cloth, red silk
+   border) and, beside it on computers / under it on phones, the open mat where the sticks land, the slips and the line. The
+   game's own box is the size container `ym`: wide (≥ 700 px and wider than tall) = board left, column right. */
+.mat,
+.start {
+  --ink: #2b2118;
+  --dark: #3a2410;
+  --muted: #45300f;
+  --hanji: #f6eddb;
+  --red: #b3262b;
+  --red-d: #7a1418;
+  --gold: #d9a441;
   background:
-    repeating-linear-gradient(0deg, transparent 0 22px, rgba(122, 90, 38, 0.13) 22px 24px),
-    repeating-linear-gradient(90deg, #c9a45d 0 6px, #bf9a52 6px 12px),
-    #c49e57;
-  color: #2a1b0c;
+    radial-gradient(ellipse 70% 65% at 50% 45%, rgba(0, 0, 0, 0), rgba(60, 36, 10, 0.3)),
+    repeating-linear-gradient(90deg, transparent 0 58px, rgba(90, 58, 18, 0.2) 58px 61px),
+    repeating-linear-gradient(0deg, rgba(110, 72, 24, 0.14) 0 2px, rgba(255, 240, 200, 0.08) 2px 4px, transparent 4px 9px),
+    radial-gradient(ellipse 75% 70% at 50% 45%, #e6c384, #d4a862 60%, #b3874a);
+  color: var(--dark);
+  font-family: Figtree, system-ui, sans-serif;
+}
+.mat {
+  --gh: clamp(480px, calc(100dvh - 306px), 680px);
+  container: ym / size;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: var(--gh);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  overflow: hidden;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+@media (min-width: 1100px) {
+  .mat {
+    --t: calc((clamp(320px, 27vw, 408px) - 24px) / 3);
+    --gh: calc(max(250px, 2 * var(--t) + 12px) + 3 * var(--t) + 38px - 65px + var(--side-fix, 0px));
+  }
+}
+:global(html.gl-full) [data-room-table] .mat {
+  --gh: var(--room-h, 100dvh);
+}
+@media (max-width: 640px) {
+  :global(html:not(.gl-full)) .mat {
+    --gh: clamp(620px, calc(100svh - 132px), 820px);
+  }
 }
 
-.field {
+/* ---------------- the rope and the tags ---------------- */
+.rope {
+  position: absolute;
+  top: 14px;
+  left: -4px;
+  right: -4px;
+  height: 11px;
+  border-radius: 6px;
+  background:
+    repeating-linear-gradient(118deg, #d8ad64 0 6px, #a87a36 6px 8px, #c89a52 8px 13px, #7a5420 13px 14px),
+    #9a6e30;
+  box-shadow:
+    0 2px 0 rgba(90, 58, 18, 0.45),
+    0 5px 8px rgba(60, 36, 10, 0.25);
+  pointer-events: none;
+}
+.tags {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  padding: 22px 196px 0 90px;
+  min-width: 0;
+}
+.tag {
+  --pc: #8a6a3a;
+  --pd: #5a3a10;
+  position: relative;
+  flex: 0 1 170px;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 12px;
-  padding: 4px;
 }
-.field[data-wide] {
-  flex-direction: row;
-  gap: 24px;
+.string {
+  position: relative;
+  z-index: 1;
+  width: 2px;
+  height: 22px;
+  margin-bottom: -4px;
+  background: #7a5420;
+}
+.string::after {
+  content: "";
+  position: absolute;
+  left: -5px;
+  bottom: -4px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--pc);
+  box-shadow: 0 0 0 2px var(--pd);
+}
+.card {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 0;
+  padding: 11px 11px 9px;
+  border-radius: 6px;
+  border-top: 7px solid var(--pc);
+  background: var(--hanji);
+  box-shadow: 0 6px 12px rgba(60, 36, 10, 0.3);
+  transition: box-shadow 0.25s;
+}
+.tag[data-active] .card {
+  box-shadow:
+    0 0 0 2.5px var(--red),
+    0 0 22px rgba(179, 38, 43, 0.35),
+    0 8px 14px rgba(60, 36, 10, 0.35);
+}
+.tag[data-wait] .card {
+  border: 2px dashed rgba(58, 36, 16, 0.45);
+  background: rgba(246, 237, 219, 0.35);
+  box-shadow: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 11px;
+}
+.tag[data-wait] .card b {
+  font: 700 13px Figtree, system-ui, sans-serif;
+  color: var(--dark);
+}
+.tag[data-wait] .string::after {
+  background: rgba(58, 36, 16, 0.35);
+  box-shadow: none;
+}
+.cardTop {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.avWrap {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+}
+.avWrap > * {
+  max-width: 100%;
+  max-height: 100%;
+}
+.av {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font: 800 15px Figtree, system-ui, sans-serif;
+}
+.av[data-wait] {
+  width: 30px;
+  height: 30px;
+  background: rgba(58, 36, 16, 0.1);
+  color: var(--muted);
+}
+.who {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.nameRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.nameRow b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 700 16px/1.15 "Gowun Batang", Georgia, serif;
+  color: var(--dark);
+}
+.nameRow img {
+  flex: none;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15);
+}
+.who small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 700 11.5px Figtree, system-ui, sans-serif;
+  color: var(--muted);
+}
+.card :global(.ynSlots) {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  margin-top: 8px;
+}
+.card :global(.ynSlots) i {
+  width: 13px;
+  height: 13px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.card :global(.ynSlots) i[data-k="wait"] {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+.card :global(.ynSlots) i[data-k="on"] {
+  width: 12px;
+  height: 12px;
+  border: 2px dashed;
+}
+.card :global(.ynSlots) i[data-k="home"] {
+  background: var(--gold);
+}
+.card :global(.ynSlots) i svg {
+  width: 10px;
+  height: 10px;
+}
+.place {
+  position: absolute;
+  top: 8px;
+  right: -12px;
+  padding: 3px 10px;
+  border-radius: 4px;
+  background: var(--red);
+  color: #fff;
+  font: 700 14px "Gowun Batang", Georgia, serif;
+  transform: rotate(8deg);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
+  animation: ynStampIn 0.4s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+}
+.bubble {
+  position: absolute;
+  top: 100%;
+  left: 4px;
+  z-index: 3;
+  margin-top: 6px;
+  max-width: 220px;
+  padding: 7px 12px;
+  border-radius: 12px 12px 12px 3px;
+  background: #fff8ea;
+  color: var(--dark);
+  font: 600 14px/1.3 Figtree, system-ui, sans-serif;
+  box-shadow: 0 6px 14px rgba(60, 36, 10, 0.3);
+  animation: ynPop 0.25s ease-out both;
 }
 
-/* ---------- the board ---------- */
+/* ---------------- the board ---------------- */
+.main {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px 14px;
+}
+.boardCell {
+  --bs: max(220px, min(calc(100cqw - 28px), calc(100cqh - 400px)));
+  flex: none;
+  display: grid;
+  place-items: center;
+}
 .board {
   position: relative;
-  flex: none;
-  container-type: size;
+  width: var(--bs);
+  height: var(--bs);
+  border-radius: 6px;
+  box-shadow:
+    6px 12px 0 rgba(58, 36, 16, 0.35),
+    0 14px 24px rgba(60, 36, 10, 0.25);
 }
-.olBoard {
-  position: relative;
-  flex: none;
-}
-.olBoardIn {
-  position: absolute;
-}
-.olBoard .paper {
-  filter: none;
-}
-.paper {
+.board :global(.ynCloth) {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  filter: drop-shadow(0 6px 0 #7a5a26) drop-shadow(0 16px 24px rgba(58, 37, 12, 0.4));
+  border-radius: 6px;
 }
-.start {
-  font-family: var(--font-display);
-  font-weight: 800;
-}
-.tok {
+.mal {
   position: absolute;
-  width: 7.6%;
-  height: 7.6%;
-  margin: -3.8% 0 0 -3.8%;
-  padding: 0;
-  border: 2px solid #fff;
-  border-radius: 50%;
-  background: radial-gradient(circle at 34% 30%, rgba(255, 255, 255, 0.55) 0 14%, transparent 16%), var(--c);
-  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.22), 0 3px 0 rgba(0, 0, 0, 0.28);
-  color: var(--ink, #fff);
-  display: grid;
-  place-items: center;
-  transition: left 0.14s ease-out, top 0.14s ease-out, transform 0.15s;
-  cursor: default;
   z-index: 2;
+  width: calc(var(--bs) * 0.078);
+  height: calc(var(--bs) * 0.078);
+  padding: 0;
+  border: 0;
+  background: none;
+  transform: translate(-50%, -56%);
+  transition:
+    left 0.14s ease-out,
+    top 0.14s ease-out;
+  cursor: default;
+  -webkit-tap-highlight-color: transparent;
 }
-.tok:disabled {
-  opacity: 1;
+.mal :global(.ynMal) {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
 }
-.tok b {
-  font: 800 clamp(11px, 2.6cqmin, 18px) / 1 var(--font-display);
-}
-.tok[data-can] {
+.mal[data-can] {
   cursor: pointer;
-  animation: bob 1.2s ease-in-out infinite;
-  outline: 3px solid rgba(255, 246, 227, 0.9);
-  outline-offset: 2px;
 }
-.tok[data-armed] {
-  outline-color: #b3261e;
-  transform: scale(1.12);
+.mal[data-can]::before {
+  content: "";
+  position: absolute;
+  inset: -28%;
+  border: 3px solid var(--red);
+  border-radius: 50%;
+  animation: ynRing 1.4s ease-in-out infinite;
+}
+.mal[data-armed]::before,
+.mal[data-hint]::before {
+  inset: -32%;
   animation: none;
+  opacity: 1;
+  box-shadow: 0 0 0 6px rgba(179, 38, 43, 0.18);
 }
-.tok[data-hint] {
-  outline: 4px solid #e0a91a;
+.mal[data-hint]::before {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 6px rgba(217, 164, 65, 0.3);
+}
+.mal:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 6px;
+  border-radius: 50%;
 }
 .walking {
   z-index: 4;
-  transform: scale(1.14) translateY(-3px);
-  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.22), 0 8px 10px rgba(0, 0, 0, 0.3);
 }
-@keyframes bob {
-  50% {
-    transform: translateY(-3px);
-  }
+.entry {
+  transform: translate(-50%, -50%);
+}
+.stepNo {
+  position: absolute;
+  z-index: 3;
+  width: calc(var(--bs) * 0.042);
+  height: calc(var(--bs) * 0.042);
+  transform: translate(-50%, -50%);
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 2px solid var(--red);
+  background: var(--hanji);
+  color: var(--red);
+  font: 800 calc(var(--bs) * 0.024) / 1 Figtree, system-ui, sans-serif;
+  pointer-events: none;
 }
 .ghost {
   position: absolute;
-  width: 8%;
-  height: 8%;
-  margin: -4% 0 0 -4%;
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--c) 28%, transparent);
-  border: 2px dashed var(--c);
-  z-index: 1;
+  z-index: 3;
+  width: calc(var(--bs) * 0.078);
+  height: calc(var(--bs) * 0.078);
+  transform: translate(-50%, -56%);
   pointer-events: none;
 }
-.toast {
+.ghost::before {
+  content: "";
+  position: absolute;
+  inset: -32%;
+  border-radius: 50%;
+  border: 2.5px dashed var(--red);
+  background: rgba(179, 38, 43, 0.12);
+}
+.ghost :global(.ynMal) {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.catchTag {
+  position: absolute;
+  bottom: 135%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--red);
+  color: #fff;
+  font: 800 12px Figtree, system-ui, sans-serif;
+  white-space: nowrap;
+}
+.centreCard {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 5;
+  transform: translate(-50%, -50%);
+  min-width: 44%;
+  padding: 12px 18px;
+  box-sizing: border-box;
+  border-radius: 8px;
+  background: var(--hanji);
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+}
+.centreCard b {
+  font: 700 clamp(17px, calc(var(--bs) * 0.045), 22px) / 1.2 "Gowun Batang", Georgia, serif;
+  color: var(--dark);
+}
+.centreCard small {
+  font: 700 13px Figtree, system-ui, sans-serif;
+  color: var(--muted);
+}
+.seal {
   position: absolute;
   left: 50%;
   top: 50%;
   z-index: 6;
-  transform: translate(-50%, -50%);
-  padding: 8px 16px;
-  border-radius: 14px;
-  background: #b3261e;
+  width: calc(var(--bs) * 0.46);
+  aspect-ratio: 240 / 112;
+  box-sizing: border-box;
+  transform: translate(-50%, -50%) rotate(-8deg);
+  border-radius: 10px;
+  background: rgba(179, 38, 43, 0.96);
+  box-shadow:
+    inset 0 0 0 calc(var(--bs) * 0.016) rgba(179, 38, 43, 0.96),
+    inset 0 0 0 calc(var(--bs) * 0.019) rgba(255, 255, 255, 0.6),
+    0 10px 24px rgba(60, 36, 10, 0.4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   color: #fff;
-  box-shadow: 0 4px 0 #7a1712;
-  font: 800 clamp(16px, 4cqmin, 26px) / 1.1 var(--font-display);
-  white-space: nowrap;
-  pointer-events: none;
-  animation: toast 1.6s ease forwards;
+  animation: ynSeal 0.5s cubic-bezier(0.2, 1.5, 0.4, 1) both;
 }
-@keyframes toast {
+.seal b {
+  font: 400 calc(var(--bs) * 0.11) / 0.9 "Nanum Brush Script", cursive;
+}
+.seal span {
+  font: 700 calc(var(--bs) * 0.042) / 1.1 "Gowun Batang", Georgia, serif;
+  text-align: center;
+  padding: 0 8px;
+}
+.toast {
+  position: absolute;
+  left: 50%;
+  top: 34%;
+  z-index: 5;
+  transform: translate(-50%, -50%) rotate(-4deg);
+  padding: 8px 16px;
+  border-radius: 6px;
+  background: var(--red);
+  color: #fff;
+  font: 700 clamp(15px, calc(var(--bs) * 0.04), 20px) / 1.2 "Gowun Batang", Georgia, serif;
+  box-shadow: 0 8px 16px rgba(60, 36, 10, 0.35);
+  pointer-events: none;
+  white-space: nowrap;
+  animation: ynToast 1.6s ease-out both;
+}
+
+/* ---------------- the sticks, slips, line ---------------- */
+.side {
+  width: 100%;
+  max-width: 560px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.zone :global(.ynZone) {
+  width: min(100%, 300px);
+  height: auto;
+  max-height: 150px;
+  display: block;
+  overflow: visible;
+}
+.zone :global(.ynZone[data-tumble] .ynStick) {
+  animation: ynTumble 0.62s cubic-bezier(0.3, 1.2, 0.5, 1) both;
+}
+.zone :global(.ynZone[data-tumble] g:nth-of-type(2) .ynStick) {
+  animation-delay: 0.05s;
+}
+.zone :global(.ynZone[data-tumble] g:nth-of-type(3) .ynStick) {
+  animation-delay: 0.1s;
+}
+.zone :global(.ynZone[data-tumble] g:nth-of-type(4) .ynStick) {
+  animation-delay: 0.14s;
+}
+.zone :global(.ynStamp) {
+  animation: ynStampIn 0.35s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+}
+.zoneSub {
+  margin-top: -6px;
+  font: 700 18px/1.2 "Gowun Batang", Georgia, serif;
+  color: var(--dark);
+}
+.slips {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.slipsLabel {
+  font: 800 11.5px Figtree, system-ui, sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.slipRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.slip {
+  height: 46px;
+  padding: 0 14px 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--hanji);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(58, 36, 16, 0.35),
+    0 4px 8px rgba(60, 36, 10, 0.22);
+  color: var(--dark);
+  transition: transform 0.15s;
+}
+button.slip:not(:disabled) {
+  cursor: pointer;
+}
+.slip[data-on] {
+  box-shadow:
+    inset 0 0 0 2.5px var(--red),
+    0 6px 12px rgba(60, 36, 10, 0.3);
+  transform: translateY(-3px);
+}
+.slip[data-used] {
+  opacity: 0.45;
+}
+.slip:disabled {
+  color: var(--dark);
+}
+.slip i {
+  font: 400 30px/1 "Nanum Brush Script", cursive;
+  color: var(--red);
+  font-style: normal;
+}
+.slip > span {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.slip b {
+  font: 700 14px/1.1 "Gowun Batang", Georgia, serif;
+}
+.slip small {
+  font: 700 11.5px Figtree, system-ui, sans-serif;
+  color: var(--muted);
+}
+.slip:focus-visible {
+  outline: 3px solid var(--dark);
+  outline-offset: 2px;
+}
+.lineRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.line {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.line b {
+  font: 700 19px/1.15 "Gowun Batang", Georgia, serif;
+  color: var(--dark);
+}
+.line small {
+  font: 600 14px/1.4 Figtree, system-ui, sans-serif;
+  color: var(--muted);
+}
+.actions,
+.endBtns {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+/* ---------------- buttons ---------------- */
+/* The red lacquer button holding the bundle of sticks (Play on the start screen, Throw in the game): a slow sheen crosses it
+   and it bobs gently, so it reads as the thing to press (Shoaib, 30 Nov 2026: Play buttons stand out) */
+.lacquer {
+  --ls: 92px;
+  position: relative;
+  overflow: hidden;
+  width: var(--ls);
+  height: var(--ls);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  background: radial-gradient(circle at 38% 30%, #e0524c, var(--red) 55%, var(--red-d));
+  box-shadow:
+    inset 0 0 0 4px var(--gold),
+    inset 0 0 0 7px rgba(255, 220, 150, 0.25),
+    0 6px 0 #4a0a0c,
+    0 14px 24px rgba(60, 36, 10, 0.45);
+  animation: ynBob 2.8s ease-in-out infinite;
+  -webkit-tap-highlight-color: transparent;
+}
+.lacquer svg {
+  width: 62%;
+  height: 62%;
+}
+.lacquer:active {
+  transform: translateY(4px);
+  box-shadow:
+    inset 0 0 0 4px var(--gold),
+    0 2px 0 #4a0a0c,
+    0 6px 12px rgba(60, 36, 10, 0.45);
+}
+.lacquer:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 4px;
+}
+.sheen {
+  position: absolute;
+  inset: 7px;
+  border-radius: 50%;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.32) 48%, transparent 60%) no-repeat;
+  background-size: 260% 100%;
+  animation: ynSheen 3.4s ease-in-out infinite;
+  pointer-events: none;
+}
+.lacquerLabel {
+  font: 700 21px/1 "Gowun Batang", Georgia, serif;
+  color: var(--dark);
+}
+.throwWrap {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.pill,
+.redPill {
+  height: 46px;
+  padding: 0 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 23px;
+  cursor: pointer;
+  font: 700 15px "Gowun Batang", Georgia, serif;
+  white-space: nowrap;
+}
+.pill {
+  background: rgba(246, 237, 219, 0.86);
+  color: var(--dark);
+  box-shadow: inset 0 0 0 1.5px var(--dark);
+}
+.pill[data-armed] {
+  background: var(--red);
+  color: #fff;
+  box-shadow: inset 0 0 0 2px var(--gold);
+}
+.redPill {
+  height: 52px;
+  font-size: 19px;
+  color: #fff;
+  background: linear-gradient(180deg, #d8423f, var(--red) 55%, var(--red-d));
+  box-shadow:
+    inset 0 0 0 2px var(--gold),
+    0 3px 0 #4a0a0c,
+    0 10px 18px rgba(60, 36, 10, 0.4);
+}
+.pill:focus-visible,
+.redPill:focus-visible,
+.segBtn:focus-visible,
+.switch:focus-visible,
+.ringBtn:focus-visible,
+.inkBtn:focus-visible,
+.coin:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+.coin {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  color: var(--hanji);
+  background: radial-gradient(circle at 36% 28%, #4a3a32, #1c1410 60%, #0c0806);
+  box-shadow:
+    inset 0 0 0 2.5px #c9d6d0,
+    inset 0 0 0 4px rgba(180, 140, 200, 0.55),
+    0 4px 10px rgba(60, 36, 10, 0.45);
+}
+.coin svg {
+  width: 19px;
+  height: 19px;
+}
+
+/* ---------------- wide: board left, the column right ---------------- */
+@container ym (min-width: 700px) and (min-aspect-ratio: 23/20) {
+  .tags {
+    padding-top: 22px;
+  }
+  .string {
+    height: 18px;
+  }
+  .main {
+    flex-direction: row;
+    align-items: stretch;
+    gap: 34px;
+    padding: 14px 28px 22px 34px;
+  }
+  .boardCell {
+    --bs: max(260px, min(calc(100cqh - 160px), calc(100cqw - 410px)));
+    align-self: start;
+  }
+  .side {
+    flex: 1;
+    max-width: 340px;
+    gap: 14px;
+    padding-top: 6px;
+  }
+  .zone :global(.ynZone) {
+    max-height: 220px;
+  }
+  .zoneSub {
+    font-size: 20px;
+  }
+  .line b {
+    font-size: 21px;
+  }
+  .actions,
+  .endBtns {
+    margin-top: auto;
+  }
+  .mat[data-over] .side {
+    padding-top: 30px;
+    gap: 22px;
+  }
+  .mat[data-over] .endBtns {
+    margin-top: 10px;
+    flex-direction: column;
+    align-items: stretch;
+    width: 220px;
+  }
+}
+/* narrow (phones): the tags hang below the floating buttons, everything stacks */
+@container ym (max-width: 699px) {
+  .tags {
+    gap: 10px;
+    padding: 22px 10px 0;
+  }
+  .string {
+    height: 34px;
+  }
+  .tag {
+    flex: 1 1 0;
+    max-width: 156px;
+  }
+  .card {
+    padding: 8px 8px 7px;
+  }
+  .cardTop {
+    gap: 6px;
+  }
+  .avWrap,
+  .av {
+    width: 26px;
+    height: 26px;
+    font-size: 13px;
+  }
+  .nameRow b {
+    font-size: 14px;
+  }
+  .card :global(.ynSlots) {
+    margin-top: 6px;
+    gap: 3px;
+  }
+  .card :global(.ynSlots) i {
+    width: 11px;
+    height: 11px;
+  }
+  .card :global(.ynSlots) i[data-k="on"] {
+    width: 10px;
+    height: 10px;
+  }
+  .place {
+    font-size: 12px;
+    right: -6px;
+    padding: 2px 7px;
+  }
+  .zone :global(.ynZone) {
+    width: min(100%, 220px);
+    max-height: 104px;
+  }
+  .zoneSub {
+    margin-top: -2px;
+    font-size: 15px;
+  }
+  .lacquer[data-small] {
+    --ls: 76px;
+  }
+  .lacquerLabel {
+    font-size: 17px;
+  }
+  .side {
+    gap: 8px;
+  }
+  .endBtns {
+    justify-content: stretch;
+    flex-wrap: wrap;
+  }
+  .endBtns > * {
+    flex: 1;
+  }
+}
+/* very short phones / sideways tablets in the page: the zone gets smaller */
+@container ym (max-width: 699px) and (max-height: 700px) {
+  .boardCell {
+    --bs: max(220px, min(calc(100cqw - 28px), calc(100cqh - 360px)));
+  }
+  .zone :global(.ynZone) {
+    max-height: 86px;
+  }
+  .zoneSub {
+    display: none;
+  }
+}
+/* four tags across a phone: the names stay, the small lines go */
+@container ym (max-width: 499px) {
+  .tags[data-n="4"] .who small,
+  .tags[data-n="4"] .nameRow img {
+    display: none;
+  }
+  .tags[data-n="4"] .avWrap {
+    display: none;
+  }
+  .tags[data-n="4"] .tag[data-wait] .av {
+    display: none;
+  }
+}
+
+/* ---------------- the start screen ---------------- */
+.start {
+  container: yst / size;
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+}
+.startTools {
+  position: absolute;
+  top: 42px;
+  right: 16px;
+  z-index: 3;
+  display: flex;
+  gap: 8px;
+}
+.startIn {
+  position: relative;
+  box-sizing: border-box;
+  min-height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 350px) 1fr;
+  grid-template-rows: auto auto auto auto auto 1fr;
+  grid-template-areas:
+    "head board"
+    "opts board"
+    "switch board"
+    "ticket board"
+    "more board"
+    ". board";
+  column-gap: 40px;
+  row-gap: 22px;
+  padding: 80px 36px 26px 40px;
+}
+.startHead {
+  grid-area: head;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.brushName {
+  font: 400 46px/1 "Nanum Brush Script", cursive;
+  color: var(--red);
+}
+.brushInline {
+  display: none;
+}
+.startTitle {
+  margin: 0;
+  font: 700 clamp(40px, 6cqw, 58px) / 1 "Gowun Batang", Georgia, serif;
+  color: var(--dark);
+}
+.startLead {
+  margin: 0;
+  font: 600 15px/1.45 Figtree, system-ui, sans-serif;
+  color: var(--muted);
+}
+.startBoard {
+  grid-area: board;
+  container: ysb / size;
+  min-height: 300px;
+  display: grid;
+  place-items: center;
+}
+.startBoard .board {
+  --bs: min(100cqw, 100cqh - 14px);
+}
+.centreDisc {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 44%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--hanji);
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+}
+.centre {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 3;
+  transform: translate(-50%, -44%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.centre .lacquer {
+  --ls: max(84px, calc(var(--bs) * 0.27));
+}
+.startOpts {
+  grid-area: opts;
+  display: flex;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+.seg {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.segLabel {
+  font: 800 11.5px Figtree, system-ui, sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.segRow {
+  display: flex;
+  gap: 8px;
+}
+.segBtn {
+  min-width: 48px;
+  height: 42px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  font: 700 17px "Gowun Batang", Georgia, serif;
+  color: var(--dark);
+  background: rgba(246, 237, 219, 0.7);
+  box-shadow: inset 0 0 0 1.5px rgba(58, 36, 16, 0.4);
+}
+.segBtn[data-on] {
+  background: var(--ink);
+  color: var(--hanji);
+  box-shadow: none;
+}
+.switch {
+  grid-area: switch;
+  justify-self: start;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  text-align: left;
+  font: 700 14px/1.3 Figtree, system-ui, sans-serif;
+  color: var(--dark);
+}
+.knob {
+  position: relative;
+  flex: none;
+  width: 44px;
+  height: 26px;
+  border-radius: 13px;
+  background: rgba(58, 36, 16, 0.35);
+  transition: background 0.2s;
+}
+.knob i {
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--hanji);
+  transition: transform 0.2s;
+}
+.switch[aria-checked="true"] .knob {
+  background: var(--ink);
+}
+.switch[aria-checked="true"] .knob i {
+  transform: translateX(18px);
+}
+.switch [data-short] {
+  display: none;
+}
+.ticket {
+  grid-area: ticket;
+  position: relative;
+  box-sizing: border-box;
+  padding: 12px 16px;
+  border-radius: 6px;
+  background: var(--hanji);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(58, 36, 16, 0.3),
+    0 10px 20px rgba(60, 36, 10, 0.3);
+}
+.ticketSeal {
+  position: absolute;
+  right: 12px;
+  top: -10px;
+  width: 34px;
+  height: 34px;
+  border-radius: 4px;
+  background: var(--red);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font: 400 22px "Nanum Brush Script", cursive;
+  transform: rotate(8deg);
+}
+.ticketRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.ticketLeft {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.ticketLabel {
+  font: 800 11px Figtree, system-ui, sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.code {
+  font: 700 30px/1.05 "Gowun Batang", Georgia, serif;
+  letter-spacing: 0.12em;
+  color: var(--dark);
+}
+.codeNote {
+  font: 700 14px/1.3 Figtree, system-ui, sans-serif;
+  color: var(--dark);
+}
+.ticketBtns {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+  flex: none;
+}
+.ringBtn {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 22px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  color: var(--dark);
+  background: transparent;
+  box-shadow: inset 0 0 0 2px var(--dark);
+}
+.inkBtn {
+  height: 44px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  border-radius: 22px;
+  cursor: pointer;
+  background: var(--ink);
+  color: var(--hanji);
+  font: 800 14px Figtree, system-ui, sans-serif;
+}
+.ringBtn:disabled,
+.inkBtn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.ticketNote {
+  display: block;
+  margin-top: 4px;
+  font: 600 13px Figtree, system-ui, sans-serif;
+  color: var(--muted);
+}
+.startMore {
+  grid-area: more;
+}
+.start .rope {
+  top: 14px;
+}
+@container yst (max-width: 699px) {
+  .startTools {
+    top: 34px;
+    right: 14px;
+  }
+  .coin {
+    width: 40px;
+    height: 40px;
+  }
+  .startIn {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas: "head" "board" "opts" "switch" "ticket" "more";
+    row-gap: 18px;
+    padding: 92px 20px 24px;
+  }
+  .startHead {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 10px;
+  }
+  .brushName {
+    display: none;
+  }
+  .brushInline {
+    display: inline;
+    font: 400 30px/1 "Nanum Brush Script", cursive;
+    color: var(--red);
+  }
+  .startTitle {
+    font-size: 40px;
+  }
+  .startLead {
+    display: none;
+  }
+  .startBoard {
+    container: none;
+    min-height: 0;
+  }
+  .startBoard .board {
+    --bs: min(calc(100cqw - 40px), 420px);
+  }
+  .switch [data-long] {
+    display: none;
+  }
+  .switch [data-short] {
+    display: inline;
+  }
+  .ticket {
+    max-width: 420px;
+  }
+}
+
+/* ---------------- motion ---------------- */
+@keyframes ynRing {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+@keyframes ynBob {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -4px;
+  }
+}
+@keyframes ynSheen {
+  0%,
+  55% {
+    background-position: 130% 0;
+  }
+  100% {
+    background-position: -30% 0;
+  }
+}
+@keyframes ynTumble {
+  from {
+    transform: translate(-30px, -70px) rotate(-70deg) scale(1.15);
+    opacity: 0;
+  }
+  60% {
+    opacity: 1;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes ynStampIn {
+  from {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes ynSeal {
+  from {
+    transform: translate(-50%, -50%) rotate(-8deg) scale(1.7);
+    opacity: 0;
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(-8deg);
+    opacity: 1;
+  }
+}
+@keyframes ynToast {
   0% {
     opacity: 0;
-    transform: translate(-50%, -30%) scale(0.8);
+    transform: translate(-50%, -30%) rotate(-4deg) scale(0.9);
   }
   12%,
   75% {
     opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
+    transform: translate(-50%, -50%) rotate(-4deg);
   }
   100% {
     opacity: 0;
-    transform: translate(-50%, -70%) scale(1);
+    transform: translate(-50%, -60%) rotate(-4deg);
   }
 }
-
-/* ---------- the panel: players, the mat and the sticks ---------- */
-.panel {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  width: min(100%, 460px);
-}
-.panel[data-wide] {
-  width: min(40%, 340px);
-}
-.plates {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px;
-}
-.plate {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  grid-template-rows: auto auto;
-  align-items: center;
-  gap: 2px 6px;
-  padding: 6px 8px;
-  border-radius: 12px;
-  background: #fff6e3;
-  box-shadow: 0 3px 0 #8a6a33;
-  font: 700 12px var(--font-sans);
-}
-.plate[data-turn] {
-  box-shadow: 0 3px 0 #8a6a33, 0 0 0 2px #b3261e;
-}
-.dot {
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.2);
-}
-.pname {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.home {
-  color: #6b4f2c;
-  font-weight: 600;
-}
-.tray {
-  grid-column: 1 / -1;
-  display: flex;
-  gap: 4px;
-  min-height: 22px;
-  padding: 2px 4px;
-  border: 0;
-  border-radius: 8px;
-  background: rgba(138, 106, 51, 0.12);
-  cursor: default;
-}
-.tray i {
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  border: 1.5px solid #fff;
-  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.2), 0 1px 0 rgba(0, 0, 0, 0.25);
-}
-.tray[data-can] {
-  cursor: pointer;
-  background: rgba(31, 79, 143, 0.16);
-  box-shadow: inset 0 0 0 2px #1f4f8f;
-}
-.tray[data-armed] {
-  box-shadow: inset 0 0 0 2px #b3261e;
-}
-
-.mat {
-  position: relative;
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: center;
-  gap: 8px;
-  min-height: 112px;
-  padding: 10px 14px;
-  border: 0;
-  border-radius: 16px;
-  background: rgba(58, 37, 12, 0.12);
-  color: inherit;
-  cursor: pointer;
-}
-.mat:disabled {
-  cursor: default;
-}
-.sticks {
-  display: flex;
-  justify-content: center;
-  gap: 10px;
-  height: 92px;
-}
-.stick {
-  display: block;
-  width: 18px;
-  height: 100%;
-  border-radius: 40% / 8%;
-  background: linear-gradient(90deg, #e7c88f, #f6e3b8 45%, #d8b273);
-  box-shadow: inset 0 0 0 1.5px #8a6430, 0 4px 6px rgba(58, 37, 12, 0.33);
-  transform: rotate(var(--r));
-  position: relative;
-}
-/* flat side up: darker wood with the carved line; the marked stick shows its ✕ (alone it is 빽도) */
-.stick[data-flat] {
-  background: linear-gradient(90deg, #b98a4a, #cfa064 45%, #a87a3c);
-}
-.stick[data-flat]::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 18%;
-  bottom: 18%;
-  border-left: 2px solid #3a250c;
-  transform: translateX(-50%);
-}
-.stick[data-mark]::before {
-  content: "✕";
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  z-index: 1;
-  transform: translate(-50%, -50%);
-  color: #b3261e;
-  font: 900 13px/1 var(--font-sans);
-  background: #cfa064;
-}
-.sticks[data-tumble] .stick {
-  animation: tumble 0.62s cubic-bezier(0.3, 0.7, 0.4, 1);
-}
-.sticks[data-tumble] .stick:nth-child(2) {
-  animation-delay: 0.04s;
-}
-.sticks[data-tumble] .stick:nth-child(3) {
-  animation-delay: 0.08s;
-}
-.sticks[data-tumble] .stick:nth-child(4) {
-  animation-delay: 0.02s;
-}
-@keyframes tumble {
-  0% {
-    transform: translateY(0) rotate(var(--r));
-  }
-  35% {
-    transform: translateY(-46px) rotate(calc(var(--r) + 200deg)) scaleX(0.4);
-  }
-  70% {
-    transform: translateY(-12px) rotate(calc(var(--r) + 340deg)) scaleX(1);
-  }
-  100% {
-    transform: translateY(0) rotate(calc(var(--r) + 360deg));
-  }
-}
-.call {
-  display: grid;
-  justify-items: center;
-  min-width: 84px;
-  padding: 8px 12px;
-  border-radius: 14px;
-  background: #b3261e;
-  color: #fff;
-  box-shadow: 0 4px 0 #7a1712;
-  font: 800 26px/1 var(--font-display);
-  animation: pop 0.3s ease-out;
-}
-.call small {
-  margin-top: 4px;
-  font: 700 11px var(--font-sans);
-}
-@keyframes pop {
+@keyframes ynPop {
   from {
-    transform: scale(0.6);
     opacity: 0;
+    transform: translateY(-4px);
   }
 }
-.rolls {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 6px;
-}
-.roll {
-  min-height: 36px;
-  padding: 0 12px;
-  border: 0;
-  border-radius: 999px;
-  background: #f1e2c1;
-  color: #2a1b0c;
-  font: 800 14px var(--font-display);
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-.roll small {
-  font: 600 11px var(--font-sans);
-  opacity: 0.8;
-}
-.roll[data-on] {
-  background: #2a1b0c;
-  color: #fff6e3;
-}
-.throw {
-  min-height: 48px;
-  border: 0;
-  border-radius: 14px;
-  background: #1f4f8f;
-  color: #fff;
-  box-shadow: 0 5px 0 #12305a;
-  font: 800 17px var(--font-sans);
-  cursor: pointer;
-}
-.throw:disabled {
-  background: #f1e2c1;
-  color: #6b4f2c;
-  box-shadow: 0 5px 0 #8a6a33;
-  cursor: default;
-}
-
-/* ---------- start and end ---------- */
-.hero {
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-  height: 84px;
-  margin: 4px 0;
-}
-.hero .stick {
-  width: 16px;
-}
-.localRow {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  font: 700 13px var(--font-sans);
-  color: var(--cz-sub);
-}
-.seat {
-  min-height: 34px;
-  padding: 0 12px;
-  border: 0;
-  border-radius: 999px;
-  background: #f1e2c1;
-  color: #2a1b0c;
-  font: 700 13px var(--font-sans);
-  cursor: pointer;
-}
-.seat[data-on] {
-  background: #1f4f8f;
-  color: #fff;
-}
-.endToks {
-  position: relative;
-  display: flex;
-  justify-content: center;
-  gap: 10px;
-  margin: 8px 0;
-}
-.endToks .tok {
-  position: static;
-  width: 34px;
-  height: 34px;
-  margin: 0;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .tok[data-can],
-  .sticks[data-tumble] .stick,
-  .call,
+  .lacquer,
+  .sheen,
+  .mal[data-can]::before,
+  .zone :global(.ynStick),
+  .zone :global(.ynStamp),
+  .seal,
+  .place,
   .toast {
-    animation: none;
+    animation: none !important;
   }
-}
-/* online: the players' plates on the board's edges, with each seat's pieces home and waiting */
-.plateStat {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.plateStat .tray {
-  min-height: 20px;
-}
-.plateStat .tray i {
-  width: 12px;
-  height: 12px;
-}
-.seatPlates {
-  --plate-r: 8px;
+  .mal {
+    transition: none;
+  }
 }

@@ -1,4 +1,4 @@
-import { addThrow, hopsMove, moveTo, movesFor, newGame, nextTurn, play, throwSticks, turnDone, type Piece, type State } from "../../../src/games/yutnori/engine";
+import { addThrow, hopsMove, moveTo, movesFor, newGame, nextTurn, play, resign, throwSticks, turnDone, type Piece, type State } from "../../../src/games/yutnori/engine";
 import type { TurnPlugin, BotLevel } from "./types";
 
 /**
@@ -9,7 +9,8 @@ import type { TurnPlugin, BotLevel } from "./types";
  */
 export type YnEvent =
   | { k: "throw"; seat: number; v: number; flat: boolean[]; n: number }
-  | { k: "move"; seat: number; piece: number; roll: number; from: Piece; to: Piece; caught: number; stacked: boolean; n: number };
+  | { k: "move"; seat: number; piece: number; roll: number; from: Piece; to: Piece; caught: number; stacked: boolean; n: number }
+  | { k: "resign"; seat: number; n: number };
 type S = { g: State; n: number; ev: YnEvent | null };
 type M = { throw?: boolean; piece?: number; roll?: number };
 
@@ -53,6 +54,14 @@ export const yutnori: TurnPlugin<S, M> = {
     const r = play(g, { player: seat, piece, roll, to });
     settle(g);
     return { g, n, ev: { k: "move", seat, piece, roll, from, to, caught: r.caught, stacked: r.stacked, n } };
+  },
+  /** At any time: `{ resign: true }`. With two seats the other wins; with more, that seat's pieces leave and its turns are skipped. */
+  act(s, seat, d) {
+    if (s.g.winner !== null || (d as { resign?: unknown } | null)?.resign !== true) return null;
+    const g = clone(s.g);
+    if (!resign(g, seat)) return null;
+    const n = s.n + 1;
+    return { g, n, ev: { k: "resign", seat, n } };
   },
   result: (s) => (s.g.winner === null ? null : { winner: s.g.winner }),
   view: (s) => ({ g: s.g, n: s.n, ev: s.ev }),

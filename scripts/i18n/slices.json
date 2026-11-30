@@ -563,6 +563,9 @@
   "src/games/wordtiles/strings.ts": [
    "wtStrings"
   ],
+  "src/games/wordtiles/ui.ts": [
+   "wtUi"
+  ],
   "src/games/xmasquiz/nyStrings.ts": [
    "nyStrings"
   ],
@@ -574,6 +577,9 @@
   ],
   "src/games/yutnori/strings.ts": [
    "ynStrings"
+  ],
+  "src/games/yutnori/ui.ts": [
+   "yutUi"
   ],
   "src/lib/couplePackNames.ts": [
    "NAMES"

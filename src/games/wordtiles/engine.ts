@@ -82,6 +82,8 @@ export type State = {
   over: boolean;
   /** What each seat's leftover tiles did to its score at the end. */
   endAdj: number[] | null;
+  /** Seats that resigned: their turns are skipped and they can't win. */
+  out?: number[];
 };
 
 export type Dict = { has: (w: string) => boolean; common?: Set<string> };
@@ -266,7 +268,29 @@ export function apply(st: State, seat: number, m: Move, dict: Dict | null): Stat
     s.idle++;
   } else return null;
   if (s.idle >= SCORELESS_END) return finish(s, -1);
-  s.turn = (seat + 1) % s.n;
+  s.turn = nextSeat(s, seat);
+  return s;
+}
+
+/** The seat after `seat`, past any that resigned. */
+function nextSeat(s: State, seat: number): number {
+  let t = seat;
+  for (let k = 0; k < s.n; k++) {
+    t = (t + 1) % s.n;
+    if (!s.out?.includes(t)) break;
+  }
+  return t;
+}
+
+/** `seat` resigns: with two seats the other wins at once; with more, its turns are skipped and the game goes on. */
+export function resign(st: State, seat: number): State | null {
+  if (st.over || seat < 0 || seat >= st.n || st.out?.includes(seat)) return null;
+  const s: State = JSON.parse(JSON.stringify(st)) as State;
+  s.out = [...(s.out ?? []), seat];
+  s.last = { by: seat, kind: "pass", cells: [], words: [], pts: 0 };
+  const left = Array.from({ length: s.n }, (_, i) => i).filter((i) => !s.out!.includes(i));
+  if (left.length <= 1) return { ...s, over: true, endAdj: null };
+  if (s.turn === seat) s.turn = nextSeat(s, seat);
   return s;
 }
 
@@ -280,8 +304,9 @@ function finish(s: State, out: number): State {
 
 /** Seats with the top score once the game is over (a tie names several). */
 export function winners(st: State): number[] {
-  const top = Math.max(...st.scores);
-  return st.scores.map((v, i) => (v === top ? i : -1)).filter((i) => i >= 0);
+  const inGame = (i: number) => !st.out?.includes(i);
+  const top = Math.max(...st.scores.filter((_, i) => inGame(i)));
+  return st.scores.map((v, i) => (v === top && inGame(i) ? i : -1)).filter((i) => i >= 0);
 }
 
 /** A tiny hash for the plugin's view of other racks: how many tiles, never which. */

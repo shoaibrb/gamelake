@@ -11,7 +11,7 @@ export type RoomId =
   | "scopa" | "briscola" | "tressette" | "scala40" | "burraco" | "machiavelli" | "truco"
   | "klaverjassen" | "toepen" | "plump"
   | "chess" | "checkers" | "backgammon" | "ludo" | "reversi" | "connect4" | "battleship" | "dominoes" | "mancala"
-  | "chinesecheckers" | "morris" | "isolation" | "dotsandboxes" | "tictactoe"
+  | "chinesecheckers" | "morris" | "isolation" | "dotsandboxes" | "tictactoe" | "yutnori" | "wordtiles"
   | "yatzy" | "farkle" | "shutthebox" | "bingo" | "bingoXmas" | "bingoNy"
   | "crossword" | "crosswordXmas" | "crosswordVal" | "wordladder" | "wordquad" | "scramble" | "scrambleXmas" | "groups"
   | "minesweeper" | "sudoku" | "wordsearch" | "wordsearchXmas" | "wordsearchNy" | "wordsearchVal" | "memory" | "nonograms"
@@ -225,6 +225,19 @@ export const ROOMS: Record<RoomId, { felt: [string, string]; tune?: TableSpec; t
   tictactoe: {
     felt: ["#9c7650", "#4e3420"],
     theme: { bar: ["#3a2a1e", "#271b12"], line: "#e9c46a", ink: "#f4efe2", muted: "#cfc4b0", card: ["#3a2a1e", "#271b12"], serif: '"Bebas Neue", Impact, sans-serif', font: "/fonts/boardroom.css" },
+  },
+  // Yut Nori "Madang mat" (30 Nov 2026): a straw mat in a courtyard; the buttons float as black lacquer coins; keeps its own
+  // gameMusic track (ownMusic)
+  yutnori: {
+    felt: ["#e2bd7c", "#a77a3c"],
+    theme: { bar: ["#2b2118", "#1c1410"], line: "#b3262b", ink: "#3a2410", muted: "#4a3116", card: ["#f6eddb", "#efe2c6"], serif: "'Gowun Batang', Georgia, serif", font: "/fonts/yutnori.css", light: true },
+    ownMusic: true,
+  },
+  // Word Tiles "Print room" (30 Nov 2026): riso paper, the buttons float as white squares with a pink offset; a word game,
+  // so no music (its own quiet tile sounds)
+  wordtiles: {
+    felt: ["#f2ede0", "#e2dccb"],
+    theme: { bar: ["#f7f1e3", "#efe6d0"], line: "#0078bf", ink: "#1d2b4a", muted: "#4a5878", card: ["#ffffff", "#f7f1e3"], serif: "Unbounded, system-ui, sans-serif", font: "/fonts/wordtiles.css", light: true },
   },
   // dice and party games (Shoaib approved the "Dice and party games: own frame" canvas, 21 Nov 2026; Bingo = option A "Seaside Pier")
   yatzy: {

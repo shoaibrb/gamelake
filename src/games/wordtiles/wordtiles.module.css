@@ -1,567 +1,1237 @@
-/* Riso Print (Shoaib approved the Word Tiles mockup, 25 Nov 2026): cream paper with a blue riso dot grain, riso blue, fluorescent
-   pink and yellow, navy ink. Tiles are yellow with a pink offset shadow; the last move is pink. Unbounded titles, DM Mono numbers. */
-.look {
-  --wt-paper: #f7f3ea;
-  --wt-blue: #0072b5;
-  --wt-blue2: #1d63a8;
-  --wt-pink: #ff48b0;
-  --wt-yellow: #ffe800;
-  --wt-ink: #1d2a6b;
-  /* full screen paints the whole screen (status bar included) in the game's paper, not the kit's default */
-  --cz-full-bg: #f3ece0;
-  --cz-ink: var(--wt-ink);
-  --cz-sub: #4a5a8f;
-  --cz-card: #fffdf6;
-  --cz-line: rgba(29, 42, 107, 0.16);
-  --cz-tool: var(--wt-blue2);
-  --cz-btn: var(--wt-blue);
-  --cz-btn-ink: var(--wt-paper);
-  --cz-btn-shadow: 4px 4px 0 var(--wt-pink);
-  --cz-on: var(--wt-pink);
-  --cz-on-ink: #4b1534;
-  --cz-accent: #bf3684;
-  --cz-card-a: var(--wt-blue);
-  --cz-card-b: var(--wt-pink);
-  --cz-title: "Unbounded", var(--font-display);
-  --cz-num: "DM Mono", ui-monospace, monospace;
-  --cz-full-bg: var(--wt-paper);
-  --cz-end: var(--wt-paper);
-  --cz-end-shadow: 6px 6px 0 var(--wt-pink), 0 24px 60px rgba(29, 42, 107, 0.3);
-  --cz-star: var(--wt-pink);
-  --cz-star-off: rgba(29, 42, 107, 0.14);
-  --cz-go-radius: 14px;
-  --surface-raised: #fffdf6;
-  --ink: var(--wt-ink);
-  --ink-muted: #4a5a8f;
-  background-color: var(--wt-paper);
-  background-image: radial-gradient(rgba(0, 120, 191, 0.07) 1px, transparent 1.2px);
-  background-size: 5px 5px;
-  color: var(--wt-ink);
-  font-family: Figtree, var(--font-body, system-ui), sans-serif;
+/* Word Tiles "Print room" (Shoaib approved the canvas "Word Tiles: start, game, online and chat", 30 Nov 2026). Riso paper with
+   a blue dot grain, navy ink, riso blue, fluorescent pink and yellow tiles. Computers: score tickets and the bag left, the board
+   and the wooden composing stick in the middle, the proof of this move and the moves receipt right. Phones: tickets on top, the
+   board edge to edge, a proof line, the stick and the buttons. The game's own box is the size container `wt`. */
+.room,
+.start {
+  --paper: #f7f1e3;
+  --ink: #1d2b4a;
+  --muted: #4a5878;
+  --blue: #0078bf;
+  --pink: #ff48b0;
+  /* the pink that carries white text (the fluorescent one is too light for it) */
+  --pink-d: #d1157f;
+  --yellow: #ffe800;
+  background-color: #f2ede0;
+  background-image: radial-gradient(rgba(29, 43, 74, 0.1) 1px, transparent 1.3px);
+  background-size: 6px 6px;
+  color: var(--ink);
+  font-family: Figtree, system-ui, sans-serif;
 }
-/* the bar in riso blue with a pink rule */
-.look header[data-gl-bar] {
-  background: var(--wt-blue);
-  color: var(--wt-paper);
-  border-bottom: 4px solid var(--wt-pink);
-  --cz-sub: var(--wt-yellow);
-  /* edge to edge: the bar runs over the root's padding to both sides and the top (it sat as an inset box) */
-  margin: -10px calc(-1 * clamp(8px, 2vw, 18px)) 0;
-  padding: 8px clamp(8px, 2vw, 18px);
-}
-:global(html.gl-full) .look header[data-gl-bar] {
-  margin-top: calc(-1 * (env(safe-area-inset-top) + 10px));
-  padding-top: calc(env(safe-area-inset-top) + 8px);
-  margin-left: calc(-1 * max(10px, env(safe-area-inset-left)));
-  margin-right: calc(-1 * max(10px, env(safe-area-inset-right)));
-  padding-left: max(10px, env(safe-area-inset-left));
-  padding-right: max(10px, env(safe-area-inset-right));
-}
-
-.field {
+.room {
+  --gh: clamp(480px, calc(100dvh - 306px), 680px);
+  container: wt / size;
   position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  min-height: 0;
-  padding: 8px 10px 12px;
+  width: 100%;
+  height: var(--gh);
+  box-sizing: border-box;
+  overflow: hidden;
   user-select: none;
   -webkit-user-select: none;
+  touch-action: manipulation;
 }
-.field[data-wide] {
-  flex-direction: row;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 18px;
-  padding: 12px 16px;
+@media (min-width: 1100px) {
+  .room {
+    --t: calc((clamp(320px, 27vw, 408px) - 24px) / 3);
+    --gh: calc(max(250px, 2 * var(--t) + 12px) + 3 * var(--t) + 38px - 65px + var(--side-fix, 0px));
+  }
 }
-.part {
+:global(html.gl-full) [data-room-table] .room {
+  --gh: var(--room-h, 100dvh);
+}
+@media (max-width: 640px) {
+  :global(html:not(.gl-full)) .room {
+    --gh: clamp(620px, calc(100svh - 132px), 820px);
+  }
+}
+
+/* ---------------- the three columns (computers) ---------------- */
+/* (a container query never styles the container itself, so the grid lives one level in) */
+.layout {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 176px minmax(0, 1fr) 236px;
+  gap: 0 30px;
+  padding: 0 18px;
+  box-sizing: border-box;
+}
+.left,
+.right {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 84px 0 22px;
+}
+.left .bag {
+  margin-top: auto;
+}
+.right > :last-child:not(.receipt):not(.proof) {
+  margin-top: auto;
+}
+.centre {
+  --bs: max(240px, min(calc(100cqh - 178px), calc(100cqw - 176px - 236px - 110px)));
+  min-height: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
-  width: 100%;
-  flex: none;
+  gap: 12px;
+  padding: 16px 0 14px;
+}
+.room[data-over] .centre,
+.room:has(.findCard) .centre {
+  --bs: max(240px, min(calc(100cqh - 36px), calc(100cqw - 176px - 236px - 110px)));
+}
+.tickets {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
 }
 
-/* ---- board ---------------------------------------------------------------------------------------- */
-.board {
-  display: grid;
-  grid-template-columns: repeat(15, var(--c));
-  grid-auto-rows: var(--c);
-  gap: 1px;
-  padding: 3px;
-  background: var(--wt-ink);
+/* ---------------- tickets ---------------- */
+.ticketCard {
+  position: relative;
+  box-sizing: border-box;
+  padding: 12px 14px 12px;
+  border: 2px solid var(--ink);
+  background: #fff;
+  box-shadow: 5px 5px 0 var(--blue);
+  min-width: 0;
+}
+.ticketCard[data-wait] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 2px dashed var(--blue);
+  background: rgba(255, 255, 255, 0.4);
+  box-shadow: none;
+}
+.ticketCard[data-out] {
+  opacity: 0.55;
+}
+.waitName {
+  font: 700 13px Figtree, system-ui, sans-serif;
+  color: var(--ink);
+}
+.tkName {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.tkName b {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 800 15px/1.2 Unbounded, system-ui, sans-serif;
+}
+.tkName img {
+  position: relative;
+  z-index: 1;
   flex: none;
-  touch-action: manipulation;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.2);
+}
+/* whose turn: a yellow highlighter stroke across the name */
+.ticketCard[data-active] .tkName::before {
+  content: "";
+  position: absolute;
+  left: -18px;
+  right: -14px;
+  top: 2px;
+  bottom: 0;
+  background: var(--yellow);
+  transform: skewY(-3deg) rotate(-1deg);
+  clip-path: polygon(0 18%, 100% 0, 98% 82%, 2% 100%);
+  animation: wtMark 0.35s ease-out both;
+}
+.avWrap {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+}
+.avWrap > * {
+  max-width: 100%;
+  max-height: 100%;
+}
+.av {
+  width: 26px;
+  height: 26px;
+  flex: none;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font: 800 13px Figtree, system-ui, sans-serif;
+}
+.av[data-wait] {
+  background: rgba(0, 120, 191, 0.12);
+  color: var(--blue);
+}
+.big {
+  display: block;
+  margin-top: 6px;
+  font: 900 46px/1 Unbounded, system-ui, sans-serif;
+  color: var(--blue);
+  font-variant-numeric: tabular-nums;
+}
+.tkSub {
+  display: block;
+  margin-top: 8px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 500 12px "DM Mono", ui-monospace, monospace;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.room[data-over] .tkSub {
+  text-transform: none;
+}
+.place {
+  position: absolute;
+  top: -12px;
+  right: -8px;
+  z-index: 2;
+  padding: 2px 10px;
+  background: var(--pink);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  font: 900 13px Unbounded, system-ui, sans-serif;
+  transform: rotate(6deg);
+  animation: wtStamp 0.35s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+}
+.bubble {
+  position: absolute;
+  top: 100%;
+  left: 8px;
+  z-index: 4;
+  margin-top: 8px;
+  max-width: 200px;
+  padding: 7px 12px;
+  border: 2px solid var(--ink);
+  background: #fff;
+  color: var(--ink);
+  font: 600 14px/1.3 Figtree, system-ui, sans-serif;
+  box-shadow: 4px 4px 0 var(--pink);
+  animation: wtPop 0.25s ease-out both;
+}
+.bag {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.bag svg {
+  width: 42px;
+  height: 42px;
+}
+.bag span {
+  display: flex;
+  flex-direction: column;
+}
+.bag b {
+  font: 900 26px/1 Unbounded, system-ui, sans-serif;
+  color: var(--ink);
+}
+.bag small {
+  font: 700 12px Figtree, system-ui, sans-serif;
+  color: var(--muted);
+}
+
+/* ---------------- the board ---------------- */
+.boardWrap {
+  flex: none;
+}
+.board {
+  --cs: calc(var(--bs) / 15);
+  position: relative;
+  width: var(--bs);
+  height: var(--bs);
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(15, 1fr);
+  grid-template-rows: repeat(15, 1fr);
+  gap: 1px;
+  padding: 1px;
+  border: 3px solid var(--ink);
+  background: #c6ccd4;
+  box-shadow: 8px 8px 0 var(--blue);
 }
 .cell {
   all: unset;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--wt-paper);
-  color: var(--wt-ink);
-  font: 700 calc(var(--c) * 0.3) Figtree, sans-serif;
+  min-width: 0;
+  min-height: 0;
+  background: #fffbf0;
+  color: var(--ink);
+  font: 900 calc(var(--cs) * 0.3) / 1 Unbounded, system-ui, sans-serif;
   cursor: pointer;
-  line-height: 1;
 }
 .cell[data-p="1"] {
-  background: #8cc8ea;
+  background: #bfe3f7;
+  color: #005a8f;
 }
 .cell[data-p="2"] {
-  background: var(--wt-blue);
+  background: var(--blue);
   color: #fff;
 }
 .cell[data-p="3"] {
-  background: #ffb3dc;
+  background: #ffc6e3;
+  color: #9c0f5a;
 }
 .cell[data-p="4"] {
-  background: var(--wt-pink);
-  color: #fff;
+  background: var(--pink);
+  color: var(--ink);
 }
 .cell[data-p="5"] {
-  background: var(--wt-yellow);
-  color: var(--wt-pink);
-  font-size: calc(var(--c) * 0.55);
-}
-.cell:focus-visible,
-.tile:focus-visible,
-.rtile:focus-visible {
-  outline: 3px solid var(--wt-pink);
-  outline-offset: -2px;
+  background: var(--yellow);
+  color: var(--ink);
+  font-size: calc(var(--cs) * 0.55);
 }
 .cell[data-hint] {
-  background: color-mix(in srgb, var(--wt-yellow) 45%, var(--wt-paper));
-  box-shadow: inset 0 0 0 2px var(--wt-pink);
+  background: #fff6c2;
+  box-shadow: inset 0 0 0 2px var(--pink-d);
 }
 .hintL {
-  font: 900 calc(var(--c) * 0.5) Unbounded, sans-serif;
-  color: var(--wt-pink);
-  opacity: 0.8;
+  font: 900 calc(var(--cs) * 0.5) Unbounded, system-ui, sans-serif;
+  color: var(--pink-d);
 }
-.tile {
+.btile {
   all: unset;
   position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--wt-yellow);
-  color: var(--wt-ink);
+  min-width: 0;
+  min-height: 0;
+  margin: 1px;
+  border: 1.5px solid var(--ink);
   border-radius: 3px;
-  font: 900 calc(var(--c) * 0.52) Unbounded, sans-serif;
-  line-height: 1;
+  background: var(--yellow);
+  color: var(--ink);
+  box-shadow: 1.5px 1.5px 0 var(--pink);
+  font: 900 calc(var(--cs) * 0.5) / 1 Unbounded, system-ui, sans-serif;
 }
-.tile small {
+.btile small {
   position: absolute;
   right: 1px;
   bottom: 0;
-  font: 500 calc(var(--c) * 0.26) "DM Mono", monospace;
+  font: 500 calc(var(--cs) * 0.24) / 1 "DM Mono", ui-monospace, monospace;
 }
-.tile[data-fresh] {
-  background: var(--wt-pink);
-  color: #fff;
+.btile[data-fresh] {
+  background: #ffd6ec;
 }
-.tile[data-blank] {
-  color: var(--wt-blue);
+.btile[data-blank] {
+  color: var(--blue);
 }
-.tile[data-pend] {
+.btile[data-pend] {
   cursor: pointer;
-  background: #fff6a0;
-  box-shadow: inset 0 0 0 2px var(--wt-blue);
-  animation: drop 0.16s ease-out;
+  background: #ffd6ec;
+  box-shadow: none;
+  outline: 2px dashed var(--pink-d);
+  outline-offset: 1px;
+  animation: wtDrop 0.16s ease-out;
 }
-@keyframes drop {
-  from {
-    transform: scale(1.25);
-  }
+.cell:focus-visible,
+.btile:focus-visible,
+.rtile:focus-visible {
+  outline: 3px solid var(--pink-d);
+  outline-offset: -2px;
 }
-
-/* ---- scores, status ----------------------------------------------------------------------------------- */
-.scores {
+.findCard,
+.print {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 5;
+  transform: translate(-50%, -50%);
+}
+.findCard {
+  padding: 14px 22px;
+  border: 2px solid var(--ink);
+  background: #fff;
+  box-shadow: 6px 6px 0 var(--pink);
   display: flex;
-  gap: 8px;
-  width: 100%;
-  max-width: 560px;
-}
-.score {
-  flex: 1;
-  min-width: 0;
-  display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
+  gap: 4px;
+  text-align: center;
+}
+.findCard b {
+  font: 900 clamp(16px, calc(var(--bs) * 0.044), 24px) / 1.2 Unbounded, system-ui, sans-serif;
+}
+.findCard small {
+  font: 700 13px Figtree, system-ui, sans-serif;
+  color: var(--muted);
+}
+.print {
+  width: 62%;
+  padding: 3% 4%;
+  box-sizing: border-box;
+  border: 3px solid var(--ink);
+  background: var(--pink);
+  box-shadow: 8px 8px 0 var(--blue);
+  transform: translate(-50%, -50%) rotate(-6deg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   gap: 6px;
-  padding: 6px 10px;
-  border-radius: 12px;
-  border: 2px solid var(--wt-blue);
-  font-weight: 800;
+  text-align: center;
+  color: var(--ink);
+  animation: wtPrint 0.45s cubic-bezier(0.2, 1.5, 0.4, 1) both;
 }
-.score span {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-size: 14px;
+.print b {
+  font: 900 calc(var(--bs) * 0.085) / 1.05 Unbounded, system-ui, sans-serif;
+  text-transform: uppercase;
 }
-.score b {
-  font: 500 22px "DM Mono", monospace;
-}
-.score[data-turn] {
-  background: var(--wt-pink);
-  border-color: var(--wt-pink);
-  color: #fff;
-}
-.status {
-  margin: 0;
-  width: 100%;
-  max-width: 560px;
-  font-size: 13px;
-  line-height: 1.35;
-  min-height: 2.7em;
-}
-.status b {
-  color: var(--wt-pink);
+.print span {
+  font: 500 calc(var(--bs) * 0.03) "DM Mono", ui-monospace, monospace;
 }
 
-/* ---- rack and buttons ----------------------------------------------------------------------------------- */
-.rack {
+/* ---------------- the composing stick and the buttons ---------------- */
+.stick {
+  --ts: min(54px, calc((var(--bs) * 0.86 - 40px) / 7));
   display: flex;
-  justify-content: center;
   gap: 6px;
-  width: 100%;
-  touch-action: none;
+  padding: 7px 10px 9px;
+  border-radius: 6px;
+  border: 2px solid #4a2e14;
+  background: linear-gradient(180deg, #d9a66a, #b98348 55%, #8f5f30);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 230, 190, 0.5),
+    inset 0 -4px 0 rgba(60, 36, 10, 0.35),
+    0 4px 0 #5a3a1c;
 }
-.rtile,
 .slot,
-.dragTile {
-  width: calc(var(--rh) * 0.92);
-  height: var(--rh);
-  border-radius: 9px;
+.rtile {
+  width: var(--ts);
+  height: var(--ts);
   flex: none;
+  box-sizing: border-box;
+  border-radius: 4px;
 }
 .slot {
-  border: 2px dashed rgba(29, 42, 107, 0.2);
-  box-sizing: border-box;
+  background: rgba(60, 36, 10, 0.25);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.25);
 }
 .rtile {
   all: unset;
-  width: calc(var(--rh) * 0.92);
-  height: var(--rh);
-  border-radius: 9px;
   position: relative;
+  width: var(--ts);
+  height: var(--ts);
+  box-sizing: border-box;
+  border-radius: 4px;
+  border: 2px solid var(--ink);
+  background: var(--yellow);
+  color: var(--ink);
+  box-shadow: 3px 3px 0 var(--pink);
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--wt-yellow);
-  box-shadow: 3px 3px 0 var(--wt-pink);
-  color: var(--wt-ink);
-  font: 900 calc(var(--rh) * 0.44) Unbounded, sans-serif;
+  font: 900 calc(var(--ts) * 0.5) / 1 Unbounded, system-ui, sans-serif;
   cursor: grab;
   touch-action: none;
   transition: transform 0.12s;
 }
 .rtile small {
   position: absolute;
-  right: 4px;
-  bottom: 3px;
-  font: 500 calc(var(--rh) * 0.2) "DM Mono", monospace;
-}
-.rtile[data-sel] {
-  transform: translateY(-6px);
-  box-shadow: 3px 3px 0 var(--wt-pink), 0 0 0 3px var(--wt-blue);
-}
-.rtile[data-swap] {
-  transform: translateY(-6px);
-  background: #fff;
-  box-shadow: 3px 3px 0 var(--wt-blue);
-}
-.rtile[data-dragging] {
-  opacity: 0.3;
+  right: 3px;
+  bottom: 2px;
+  font: 500 calc(var(--ts) * 0.24) / 1 "DM Mono", ui-monospace, monospace;
 }
 .rtile:disabled {
   cursor: default;
-  filter: saturate(0.7);
+}
+.rtile[data-sel] {
+  transform: translateY(-6px);
+  box-shadow:
+    3px 3px 0 var(--pink),
+    0 0 0 3px var(--blue);
+}
+.rtile[data-swap] {
+  background: var(--ink);
+  color: var(--yellow);
+  transform: translateY(-4px);
+}
+.rtile[data-dragging] {
+  opacity: 0.35;
 }
 .dragTile {
   position: fixed;
   z-index: 50;
-  pointer-events: none;
-  transform: translate(-50%, -60%) rotate(-4deg);
+  width: 52px;
+  height: 52px;
+  margin: -26px 0 0 -26px;
+  border-radius: 4px;
+  border: 2px solid #1d2b4a;
+  background: #ffe800;
+  color: #1d2b4a;
+  box-shadow: 4px 4px 0 #ff48b0;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--wt-yellow);
-  box-shadow: 4px 4px 0 var(--wt-pink);
-  color: var(--wt-ink);
-  font: 900 calc(var(--rh) * 0.44) Unbounded, sans-serif;
+  font: 900 26px/1 Unbounded, system-ui, sans-serif;
+  pointer-events: none;
+  transform: rotate(-4deg);
 }
-
-.actions {
+.acts,
+.endBtns {
   display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
   justify-content: center;
-  gap: 8px;
-  width: 100%;
-  max-width: 420px;
 }
-.iconBtn,
-.ghostBtn,
-.go {
-  all: unset;
-  box-sizing: border-box;
-  height: 50px;
-  border-radius: 14px;
+.whiteBtn,
+.pinkBtn,
+.blueBtn {
+  height: 46px;
+  padding: 0 18px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 8px;
+  box-sizing: border-box;
+  border: 2px solid var(--blue);
+  border-radius: 10px;
   cursor: pointer;
+  font: 800 15px Unbounded, system-ui, sans-serif;
+  white-space: nowrap;
+  transition: transform 0.1s;
 }
-.iconBtn {
-  width: 50px;
-  border: 2px solid var(--wt-blue);
-  color: var(--wt-blue);
-}
-.iconBtn svg {
-  width: 22px;
-  height: 22px;
+.whiteBtn svg,
+.blueBtn svg {
+  width: 18px;
+  height: 18px;
   fill: none;
   stroke: currentColor;
-  stroke-width: 2.2;
+  stroke-width: 2.3;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.ghostBtn {
-  padding: 0 18px;
-  border: 2px solid var(--wt-blue);
-  color: var(--wt-blue);
-  font: 800 15px Figtree, sans-serif;
+.whiteBtn {
+  background: #fff;
+  color: var(--blue);
+  box-shadow: 4px 4px 0 var(--pink);
 }
-.go {
-  padding: 0 26px;
-  min-width: 120px;
-  gap: 8px;
-  background: var(--wt-blue);
-  color: var(--wt-paper);
-  font: 900 16px Unbounded, sans-serif;
-  text-transform: uppercase;
-  box-shadow: 4px 4px 0 var(--wt-pink);
+.whiteBtn[data-armed] {
+  background: var(--pink-d);
+  border-color: var(--ink);
+  color: #fff;
 }
-.go em {
-  font: 500 13px "DM Mono", monospace;
-  font-style: normal;
-  background: var(--wt-yellow);
-  color: var(--wt-ink);
-  border-radius: 6px;
-  padding: 2px 6px;
+.iconOnly {
+  width: 46px;
+  padding: 0;
 }
-.iconBtn:disabled,
-.ghostBtn:disabled,
-.go:disabled {
-  opacity: 0.45;
-  cursor: default;
+.pinkBtn {
+  position: relative;
+  overflow: hidden;
+  min-width: 150px;
+  background: var(--pink-d);
+  border-color: var(--ink);
+  color: #fff;
+  box-shadow: 4px 4px 0 var(--blue);
 }
-.go:not(:disabled):active {
+.pinkBtn[data-big] {
+  height: 54px;
+  font-size: 18px;
+}
+/* Play is ready (a legal word is down): the light sweeps across it */
+.pinkBtn[data-ready]::after,
+.pinkBtn[data-big]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.35) 50%, transparent 65%) no-repeat;
+  background-size: 260% 100%;
+  animation: wtSheen 2.8s ease-in-out infinite;
+  pointer-events: none;
+}
+.blueBtn {
+  background: var(--blue);
+  border-color: var(--ink);
+  color: #fff;
+  box-shadow: 3px 3px 0 var(--pink);
+}
+.whiteBtn:active,
+.pinkBtn:active,
+.blueBtn:active {
   transform: translate(2px, 2px);
-  box-shadow: 2px 2px 0 var(--wt-pink);
+}
+.whiteBtn:disabled,
+.pinkBtn:disabled,
+.blueBtn:disabled {
+  opacity: 0.5;
+  cursor: default;
+  transform: none;
+}
+.whiteBtn:focus-visible,
+.pinkBtn:focus-visible,
+.blueBtn:focus-visible,
+.sq:focus-visible,
+.sqBtn:focus-visible,
+.segBtn:focus-visible,
+.playTiles:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
 }
 
-/* ---- side column on wide frames ------------------------------------------------------------------------- */
-.side {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  width: 300px;
-  flex: none;
-  align-self: stretch;
-  min-height: 0;
+/* ---------------- the proof and the receipt ---------------- */
+.proof {
+  padding: 12px 14px;
+  border: 2px solid var(--ink);
+  background: #fff;
+  box-shadow: 5px 5px 0 var(--blue);
 }
-.log {
-  flex: 1;
-  min-height: 80px;
-  display: flex;
-  flex-direction: column;
-  border: 2px solid var(--wt-ink);
-  border-radius: 12px;
-  padding: 8px 10px;
-  background: #fffdf6;
-  overflow: hidden;
-}
-.log h3 {
-  margin: 0 0 4px;
-  font: 900 12px Unbounded, sans-serif;
+.proofLabel {
+  font: 500 11.5px "DM Mono", ui-monospace, monospace;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  color: var(--muted);
 }
-.log ol {
+.proofWord {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 4px;
+}
+.proofWord b {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font: 900 26px/1.1 Unbounded, system-ui, sans-serif;
+}
+.proofWord em {
+  flex: none;
+  padding: 3px 10px;
+  background: var(--pink-d);
+  color: #fff;
+  font: 900 20px/1.1 Unbounded, system-ui, sans-serif;
+  font-style: normal;
+  animation: wtStamp 0.3s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+}
+.proof p {
+  margin: 6px 0 0;
+  font: 600 13.5px/1.4 Figtree, system-ui, sans-serif;
+  color: var(--muted);
+}
+.receipt {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 12px 14px 18px;
+  border: 2px solid var(--ink);
+  border-bottom: 0;
+  background: #fff;
+  /* the torn edge of the till roll */
+  -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - 8px) no-repeat, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 12px 8px repeat-x;
+  mask: linear-gradient(#000 0 0) top / 100% calc(100% - 8px) no-repeat, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 12px 8px repeat-x;
+}
+.room[data-over] .receipt {
+  flex: none;
+}
+.receipt h3 {
+  margin: 0 0 8px;
+  text-align: center;
+  font: 500 13px "DM Mono", ui-monospace, monospace;
+  text-transform: uppercase;
+}
+.receipt ol {
   margin: 0;
   padding: 0;
   list-style: none;
-  overflow-y: auto;
-  flex: 1;
-  font-size: 13px;
 }
-.log li {
-  display: grid;
-  grid-template-columns: 1fr auto auto;
-  gap: 6px;
-  padding: 2px 0;
-  border-bottom: 1px dotted rgba(29, 42, 107, 0.2);
+.receipt li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px dashed rgba(29, 43, 74, 0.3);
+  font: 500 13px/1.25 "DM Mono", ui-monospace, monospace;
+  text-transform: uppercase;
 }
-.log li span {
+.receipt li span {
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  color: var(--cz-sub);
 }
-.log li b {
-  font-weight: 800;
+.receipt li b {
+  flex: none;
+  font-weight: 500;
 }
-.log li em {
-  font: 500 13px "DM Mono", monospace;
-  font-style: normal;
-  color: var(--wt-pink);
+.receipt [data-pink] {
+  color: var(--pink-d);
 }
-.log li[data-me] span {
-  color: var(--wt-blue);
-}
-.bag {
-  margin: 6px 0 0;
-  font-size: 13px;
-}
-.bag b {
-  font-family: "DM Mono", monospace;
-}
-.side .rack {
-  --rh: 46px !important;
+.room[data-over] .endBtns {
+  flex-direction: column;
+  align-items: stretch;
 }
 .note {
+  position: absolute;
+  left: 50%;
+  bottom: 2px;
+  transform: translateX(-50%);
   margin: 0;
-  font-size: 12px;
-  color: var(--cz-sub);
+  font: 600 11.5px Figtree, system-ui, sans-serif;
+  color: var(--muted);
+  white-space: nowrap;
 }
 
-/* ---- sheets (blank letter, pass the phone) ---------------------------------------------------------------- */
+/* ---------------- phone parts (hidden on computers) ---------------- */
+.phoneLine,
+.phoneEnd {
+  display: none;
+}
+.hintCard {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(var(--bs) + 10px);
+}
+.hintCard p {
+  margin: 0;
+  padding: 8px 12px;
+  border: 2px solid var(--ink);
+  background: #fff;
+  box-shadow: 4px 4px 0 var(--pink);
+  font: 600 14px/1.35 Figtree, system-ui, sans-serif;
+}
+
+/* ---------------- sheets ---------------- */
 .sheet {
   position: absolute;
   inset: 0;
   z-index: 20;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-  background: rgba(29, 42, 107, 0.4);
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgba(29, 43, 74, 0.45);
 }
 .sheetCard {
+  max-width: 380px;
+  padding: 18px;
+  border: 2px solid var(--ink);
+  background: #fff;
+  box-shadow: 6px 6px 0 var(--pink);
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 12px;
-  max-width: 380px;
-  padding: 18px;
-  border-radius: 16px;
-  background: var(--wt-paper);
-  box-shadow: 6px 6px 0 var(--wt-pink);
   text-align: center;
 }
 .sheetCard h3 {
   margin: 0;
-  font: 900 18px Unbounded, sans-serif;
+  font: 900 20px/1.2 Unbounded, system-ui, sans-serif;
 }
 .sheetCard p {
   margin: 0;
-  font-size: 14px;
+  font: 600 14px/1.4 Figtree, system-ui, sans-serif;
+  color: var(--muted);
 }
 .letters {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 5px;
+  gap: 6px;
 }
 .letters button {
-  all: unset;
   width: 38px;
-  height: 40px;
-  border-radius: 7px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--wt-yellow);
-  box-shadow: 2px 2px 0 var(--wt-pink);
-  font: 900 17px Unbounded, sans-serif;
+  height: 38px;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  background: var(--yellow);
+  color: var(--ink);
+  font: 900 17px Unbounded, system-ui, sans-serif;
   cursor: pointer;
 }
 
-/* ---- start card hero, end card ----------------------------------------------------------------------------- */
-.hero {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 5px;
-  padding: 6px 0;
-}
-.heroTile {
-  width: 34px;
-  height: 38px;
-  border-radius: 7px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--wt-yellow);
-  box-shadow: 3px 3px 0 var(--wt-pink);
-  color: var(--wt-ink);
-  font: 900 18px Unbounded, sans-serif;
-  transform: rotate(var(--r));
-}
-.endScores {
-  margin: 4px 0 8px;
-  padding: 0;
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  width: 100%;
-}
-.endScores li {
-  display: flex;
-  justify-content: space-between;
-  padding: 6px 10px;
-  border-radius: 10px;
-  border: 2px solid var(--wt-blue);
-  font-weight: 800;
-}
-.endScores li[data-me] {
-  background: var(--wt-pink);
-  border-color: var(--wt-pink);
-  color: #fff;
-}
-.endScores b {
-  font: 500 18px "DM Mono", monospace;
+/* ---------------- narrow frames (phones) ---------------- */
+@container wt (max-width: 759px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    padding: 0 10px;
+  }
+  .right {
+    display: none;
+  }
+  .left {
+    padding: 62px 0 0;
+  }
+  .left .bag {
+    display: none;
+  }
+  .tickets {
+    flex-direction: row;
+    gap: 10px;
+  }
+  .ticketCard {
+    flex: 1 1 0;
+    padding: 8px 10px;
+    box-shadow: 4px 4px 0 var(--blue);
+  }
+  .ticketCard[data-wait] {
+    padding: 10px;
+  }
+  .tkName b {
+    font-size: 13px;
+  }
+  .big {
+    margin-top: 4px;
+    font-size: 26px;
+  }
+  .tkSub {
+    display: none;
+  }
+  .room[data-over] .tkSub {
+    display: block;
+    margin-top: 4px;
+    font-size: 11px;
+  }
+  .centre {
+    --bs: max(240px, min(calc(100cqw - 16px), calc(100cqh - 300px)));
+    gap: 10px;
+    padding: 14px 0 10px;
+  }
+  .room[data-over] .centre,
+  .room:has(.findCard) .centre {
+    --bs: max(240px, min(calc(100cqw - 16px), calc(100cqh - 260px)));
+  }
+  .board {
+    box-shadow: 5px 5px 0 var(--blue);
+  }
+  .phoneLine {
+    width: var(--bs);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 26px;
+    font: 600 13px/1.3 Figtree, system-ui, sans-serif;
+    color: var(--muted);
+  }
+  .phoneLine > span:last-child {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+  .proofTag {
+    flex: none;
+    padding: 3px 10px;
+    background: var(--pink-d);
+    color: #fff;
+    font: 900 15px/1.2 Unbounded, system-ui, sans-serif;
+  }
+  .stick {
+    --ts: min(48px, calc((100cqw - 20px - 20px - 36px) / 7));
+  }
+  .acts {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+  .acts .whiteBtn,
+  .acts .pinkBtn {
+    padding: 0 12px;
+    font-size: 13px;
+  }
+  .acts .pinkBtn {
+    min-width: 0;
+    flex: 1;
+  }
+  .acts .iconOnly {
+    width: 46px;
+    padding: 0;
+  }
+  .phoneEnd {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+  }
+  .room[data-over] .phoneEnd .endBtns {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .phoneEnd .endBtns > * {
+    flex: 1 1 120px;
+  }
+  .place {
+    top: -10px;
+    font-size: 11px;
+    padding: 1px 7px;
+  }
+  .room[data-n="3"] .big,
+  .room[data-n="4"] .big {
+    font-size: 20px;
+  }
+  .room[data-n="4"] .tkName img,
+  .room[data-n="4"] .avWrap,
+  .room[data-n="4"] .ticketCard[data-wait] .av {
+    display: none;
+  }
 }
 
-.dots {
+/* ---------------- the start screen ---------------- */
+.start {
+  container: wts / size;
   position: absolute;
-  right: 14px;
-  top: 10px;
-  width: 30px;
-  height: 8px;
-  background: radial-gradient(circle, var(--wt-pink) 3px, transparent 3.5px) 0 0 / 10px 8px repeat-x;
-  animation: think 0.9s steps(3) infinite;
+  inset: 0;
+  overflow: auto;
 }
-@keyframes think {
-  to {
-    background-position: 30px 0;
+.startTools {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 3;
+  display: flex;
+  gap: 10px;
+}
+.sq,
+.sqBtn {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  border: 2px solid var(--blue);
+  border-radius: 10px;
+  cursor: pointer;
+  background: #fff;
+  color: var(--blue);
+  box-shadow: 3px 3px 0 var(--pink);
+}
+.sq svg {
+  width: 19px;
+  height: 19px;
+}
+.sqBtn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.startIn {
+  box-sizing: border-box;
+  min-height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 380px) 1fr;
+  grid-template-rows: auto auto auto auto auto 1fr;
+  grid-template-areas:
+    "head board"
+    "seg board"
+    "play board"
+    "ticket board"
+    "more board"
+    ". board";
+  column-gap: 40px;
+  row-gap: 22px;
+  padding: 62px 36px 26px 40px;
+}
+.startHead {
+  grid-area: head;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.startTitle {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+.titleWord {
+  display: flex;
+  gap: 3px;
+}
+.tile {
+  --ts: 36px;
+  position: relative;
+  width: var(--ts);
+  height: var(--ts);
+  box-sizing: border-box;
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+  background: var(--yellow);
+  color: var(--ink);
+  box-shadow: 2.5px 2.5px 0 var(--pink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font: 900 calc(var(--ts) * 0.5) / 1 Unbounded, system-ui, sans-serif;
+}
+.tile small {
+  position: absolute;
+  right: 2px;
+  bottom: 1px;
+  font: 500 calc(var(--ts) * 0.25) / 1 "DM Mono", ui-monospace, monospace;
+}
+.startLead {
+  margin: 0;
+  font: 600 15px/1.5 Figtree, system-ui, sans-serif;
+  color: var(--ink);
+}
+.seg {
+  grid-area: seg;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.segLabel {
+  font: 800 11.5px Figtree, system-ui, sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.segRow {
+  display: flex;
+  gap: 10px;
+}
+.segBtn {
+  width: 48px;
+  height: 44px;
+  box-sizing: border-box;
+  border: 2px solid var(--blue);
+  border-radius: 10px;
+  cursor: pointer;
+  background: #fff;
+  color: var(--blue);
+  font: 900 18px Unbounded, system-ui, sans-serif;
+}
+.segBtn[data-on] {
+  background: var(--blue);
+  color: #fff;
+  box-shadow: 3px 3px 0 var(--pink);
+}
+/* Play: the word PLAY set in pink tiles; they bob one after another and a light sweeps across them, so it reads as the
+   thing to press (Shoaib, 30 Nov 2026: Play buttons stand out). It fills while the word list is still on its way. */
+.playTiles {
+  grid-area: play;
+  position: relative;
+  justify-self: start;
+  display: flex;
+  gap: 8px;
+  padding: 6px 4px 10px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.playTiles .tile {
+  --ts: 62px;
+  background: #ffc6e3;
+  border-width: 2.5px;
+  box-shadow: 4px 4px 0 var(--pink-d);
+  animation: wtBob 2.4s ease-in-out infinite;
+  animation-delay: calc(var(--k, 0) * 0.12s);
+}
+.playTiles:hover .tile {
+  background: #ffd6ec;
+}
+.playTiles:active .tile {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--pink-d);
+}
+.playSheen {
+  position: absolute;
+  inset: 6px 4px 10px;
+  background: linear-gradient(110deg, transparent 38%, rgba(255, 255, 255, 0.55) 50%, transparent 62%) no-repeat;
+  background-size: 260% 100%;
+  mix-blend-mode: screen;
+  animation: wtSheen 3s ease-in-out infinite;
+  pointer-events: none;
+}
+.playTiles[data-loading]::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  bottom: 0;
+  height: 4px;
+  width: calc((100% - 8px) * var(--p, 0));
+  background: var(--pink-d);
+  transition: width 0.3s;
+}
+.ticket {
+  grid-area: ticket;
+  max-width: 380px;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border: 2px solid var(--ink);
+  background: #fff;
+  box-shadow: 5px 5px 0 var(--blue);
+}
+.ticketLeft {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.ticketLabel {
+  font: 800 11px Figtree, system-ui, sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.code {
+  font: 500 26px/1.1 "DM Mono", ui-monospace, monospace;
+  letter-spacing: 0.1em;
+  color: var(--ink);
+}
+.codeNote {
+  font: 700 14px/1.3 Figtree, system-ui, sans-serif;
+  color: var(--ink);
+}
+.ticketBtns {
+  display: flex;
+  gap: 8px;
+  flex: none;
+}
+.ticketBtns .blueBtn {
+  height: 44px;
+  padding: 0 14px;
+  font-size: 13px;
+}
+.startMore {
+  grid-area: more;
+}
+.startBoard {
+  grid-area: board;
+  container: wtb / size;
+  min-height: 300px;
+  display: grid;
+  place-items: center;
+}
+.startBoard .board {
+  --bs: min(100cqw - 16px, 100cqh - 16px);
+  transform: rotate(2deg);
+  pointer-events: none;
+}
+@container wts (max-width: 759px) {
+  .startTools {
+    top: 14px;
+    right: 14px;
+  }
+  .startIn {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: none;
+    grid-template-areas:
+      "head head"
+      "board board"
+      "seg play"
+      "ticket ticket"
+      "more more";
+    row-gap: 18px;
+    padding: 72px 18px 24px;
+  }
+  .tile {
+    --ts: 25px;
+  }
+  .startTitle {
+    gap: 6px 10px;
+  }
+  .titleWord {
+    gap: 2px;
+  }
+  .startLead {
+    font-size: 14px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .startBoard {
+    container: none;
+    min-height: 0;
+  }
+  .startBoard .board {
+    --bs: min(calc(100cqw - 56px), 420px);
+  }
+  .playTiles {
+    align-self: end;
+    justify-self: end;
+    gap: 5px;
+    padding: 4px 2px 8px;
+  }
+  .playTiles .tile {
+    --ts: 40px;
+  }
+  .ticket {
+    max-width: none;
+  }
+  .code {
+    font-size: 22px;
+  }
+}
+
+/* ---------------- motion ---------------- */
+@keyframes wtBob {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -4px;
+  }
+}
+@keyframes wtSheen {
+  0%,
+  50% {
+    background-position: 130% 0;
+  }
+  100% {
+    background-position: -30% 0;
+  }
+}
+@keyframes wtDrop {
+  from {
+    transform: scale(1.25);
+  }
+}
+@keyframes wtStamp {
+  from {
+    transform: scale(1.6) rotate(6deg);
+    opacity: 0;
+  }
+}
+@keyframes wtPrint {
+  from {
+    transform: translate(-50%, -50%) rotate(-6deg) scale(1.6);
+    opacity: 0;
+  }
+}
+@keyframes wtPop {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+@keyframes wtMark {
+  from {
+    clip-path: polygon(0 18%, 0 0, 2% 82%, 2% 100%);
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .tile[data-pend],
-  .dots {
-    animation: none;
+  .playTiles .tile,
+  .playSheen,
+  .pinkBtn::after,
+  .print,
+  .place,
+  .proofWord em,
+  .btile[data-pend],
+  .ticketCard[data-active] .tkName::before {
+    animation: none !important;
   }
-}
-/* online: the players' plates on the board's edges (PlateStack), each with its score */
-.plates {
-  --plate-r: 4px;
-}
-.plateScore {
-  color: var(--cz-ink);
-  font: 700 17px "Unbounded", var(--font-sans);
 }

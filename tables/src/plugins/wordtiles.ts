@@ -8,7 +8,7 @@ import pl from "../../../src/games/wordtiles/dict/pl.json";
 import pt from "../../../src/games/wordtiles/dict/pt.json";
 import sv from "../../../src/games/wordtiles/dict/sv.json";
 import tr from "../../../src/games/wordtiles/dict/tr.json";
-import { apply, newGame, winners, type DictLocale, type Move, type State } from "../../../src/games/wordtiles/engine";
+import { apply, newGame, resign, winners, type DictLocale, type Move, type State } from "../../../src/games/wordtiles/engine";
 import { hopsMove, makeLexicon, type Lexicon } from "../../../src/games/wordtiles/movegen";
 import type { TurnPlugin, BotLevel } from "./types";
 
@@ -64,6 +64,11 @@ export const wordtiles: TurnPlugin<State, Move> = {
     const clean: Move =
       m.kind === "play" ? { kind: "play", tiles: m.tiles.map((t) => (t.b ? { i: t.i, l: t.l, b: 1 as const } : { i: t.i, l: t.l })) } : m.kind === "swap" ? { kind: "swap", tiles: m.tiles.slice() } : { kind: "pass" };
     return apply(s, seat, clean, lexOf(s.locale).dict);
+  },
+  /** At any time: `{ resign: true }`. With two seats the other wins; with more, that seat's turns are skipped. */
+  act(s, seat, d) {
+    if ((d as { resign?: unknown } | null)?.resign !== true) return null;
+    return resign(s, seat);
   },
   onTimeout: (s, seat) => (s.over || seat !== s.turn ? null : apply(s, seat, { kind: "pass" }, null)),
   result: (s) => {

@@ -388,6 +388,25 @@ wrangler dev + pages dev, played to the end). Content: `/home/claude/tools/yut/c
 options (`pieces` 4/2, `backdo` on/off; labels in onlineStrings `opt.pieces`/`opt.backdo`, kept in `gl-yutnori-rules`; `newGame(n, rules)`,
 `State.back`, `throwSticks(rand, back)`). Not built from the mockup: teams.
 
+- "Madang mat" redesign (30 Nov 2026, Shoaib approved the canvas https://claude.ai/artifact/TTiM3Q8HWfvRXHZEZVN973; built as drawn):
+  the room frame (`ROOMS.yutnori`, `flat` + `floatBar`, buttons are black lacquer coins in room.module.css, `ownMusic` = gameMusic
+  `yutnori`), not the Cozy kit. The whole screen is a straw mat: a straw rope across the top with each player hanging from it as a
+  hanji tag (`.tag`: avatar, name, flag, Lv / your turn / thinking + clock, slots: filled = waiting, dashed ring = on the board, gold
+  tick = home; places stamped on them at the end), the board a hanji cloth with a red silk border (`Art.tsx` `BoardCloth`, pieces
+  `Mal` as HTML buttons over it; a waiting piece that may enter sits on the border under 출발), the sticks thrown onto the mat beside
+  the board (under it on phones) with the call stamped in red brush, throws to use as hanji slips (used ones faded), the line, and
+  Throw = the red lacquer bundle of sticks (Play on the start screen is the same button in the board's middle; both bob with a slow
+  sheen). Own start screen `YutStart.tsx` (Players 2/3/4 `gl-yutnori-players`, Pieces 4/2 + Back-do `gl-yutnori-rules`, hanji friend
+  code ticket via `useFriendCode`, Same device). NO difficulty: Play = `quickMatch(false, players, {pieces, backdo})` (fillers fill
+  the seats), no table server = Hops in every other seat at Easy (practice, `yutnori-easy`); Same device 2–4 with Hops' hint. The end
+  shows on the board (red 승 seal, "You win in n throws", Rematch / New players / Menu), no end card. A mouse previews the way on hover
+  and moves on click; a finger taps once (numbered path + ghost, "Catch!" pill) and again to move. Engine: `thrown[]` counts throws,
+  `out[]` + `resign()` (2 seats: the other wins; more: that seat's pieces leave and its turns are skipped), `placesOf()`; plugin takes
+  `act {resign: true}`. Boards: Online only (`BOARD_TABS.yutnori = []`). Fonts self-hosted `/fonts/yutnori.css` (Gowun Batang Latin;
+  Nanum Brush Script cut with pyftsubset to the 11 Hangul the stamps write: 윷 빽 놀 걸 승 출 발 도 개 모 이 — add a syllable there if a
+  new stamp needs one). Words `ui.ts` (12 locales), sounds `sounds.ts` (`yutSfx`: clatter, wooden steps, two knocks for a catch, a
+  bell home; a loss is two settling notes). The old Cozy start card, the Easy/Normal/Hard picker and the SeatPlates are gone.
+
 ## Janggi (장기, 21 Nov 2026)
 `src/games/janggi/` (id `janggi`, /games/janggi/ in every language; ja チャンギ, ko 장기; Ahrefs KR 장기 1.0K KD 40; "Honey Wood" look from the
 approved Korean set-2 mockup; own Cozy frame, dark-wood --cz colours). `engine.ts` (shared with the table and the bot worker): 9 × 10 points,
@@ -1627,6 +1646,20 @@ shadow, the last move pink; Unbounded + DM Mono self-hosted (`/fonts/wordtiles.c
   `net.py [pages port]` (two browsers on wrangler dev 8798 + pages dev 8799).
 - No music; its own quiet wooden-tile sounds (`audio.ts`, `wtSfx`). The bar runs edge to edge (it sat as an inset box in full screen) and
   full screen is painted in the game's paper (`--cz-full-bg`).
+
+- "Print room" redesign (30 Nov 2026, Shoaib approved the canvas https://claude.ai/artifact/8WevH4suUCPav13zHGyiRp; built as drawn): the
+  room frame (`ROOMS.wordtiles`, `flat` + `floatBar`, buttons are white squares with a blue rule and a pink offset; no music). Riso
+  paper; computers: score tickets left (big blue score, the last word under it, a yellow highlighter across whose turn it is) and
+  the bag, the board and a wooden composing stick in the middle with Undo / Swap / Shuffle / Play +n, the proof of this move (live:
+  the word, +points, across/down, other words made, or what's wrong) and a till-roll MOVES receipt right, Resign. Phones: tickets on
+  top, board edge to edge, a proof line, the stick, the buttons. The grid lives in `.layout` (a container query never styles its
+  container). Own start screen `WtStart.tsx`: the name set in tiles, Players 2/3/4 (`gl-wordtiles-players`), PLAY spelled in pink
+  tiles (they bob in turn with a sheen; fills while the word list loads), friend code ticket, Same device, a board from a game in
+  progress. NO difficulty: Play = `quickMatch(false, players)`, no table server = Hops at Easy in the other seats (practice,
+  `wordtiles-easy`); Same device 2–4 with Hops' hint (a card under the board). The end shows on the board (pink YOU WIN print with the
+  scores, places on the tickets with each one's best word, the YOUR GAME receipt, Rematch / New players / Menu). Engine `out[]` +
+  `resign()`, `winners` skips resigned seats; plugin takes `act {resign: true}`. Contrast: white text only on `--pink-d` #d1157f; 3W
+  squares carry ink text. Boards: Online only (`BOARD_TABS.wordtiles = []`). Words `ui.ts` (12 locales).
 
 ## Endless Lingle (contributed game, 25 Nov 2026)
 `src/games/lingle/` (id `lingle`, /games/endless-lingle/ in every language; ja エンドレス・リングル, ko 엔드리스 링글). Rebuilt for GameLake from Bastiaan

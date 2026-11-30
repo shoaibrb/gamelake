@@ -89,6 +89,9 @@ export const BOARD_TABS: Record<string, BoardTab[]> = {
   streetfootball: [],
   // Ludo: Play finds three opponents (people or fillers); only the Online board
   ludo: [],
+  // Yut Nori and Word Tiles: Play finds the other players (people or fillers); only the Online board
+  yutnori: [],
+  wordtiles: [],
   // Football Grid: the Daily (1000 minus rarity) and matches against opponents (the Online board)
   footballgrid: [{ id: "daily" }],
   guessfootballer: [{ id: "daily" }],

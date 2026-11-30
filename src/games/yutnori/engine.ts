@@ -38,6 +38,10 @@ export type State = {
   stacked: number[];
   /** House rules: false = 빽도 counts as 도 (the marked stick is just a stick). */
   back?: boolean;
+  /** Throws each player made (the end says "won in n throws"). */
+  thrown?: number[];
+  /** Players who resigned: their pieces are off the board and their turns are skipped. */
+  out?: number[];
 };
 
 export type Rules = { pieces: number; back: boolean };
@@ -54,6 +58,8 @@ export function newGame(players: number, rules: Rules = RULES): State {
     caught: Array(players).fill(0),
     mo: Array(players).fill(0),
     stacked: Array(players).fill(0),
+    thrown: Array(players).fill(0),
+    out: [],
   };
 }
 
@@ -172,6 +178,7 @@ export function addThrow(s: State, v: number) {
   s.throws--;
   if (again(v)) s.throws++;
   if (v === 5) s.mo[s.turn]++;
+  if (s.thrown) s.thrown[s.turn] = (s.thrown[s.turn] ?? 0) + 1;
   s.rolls.push(v);
 }
 
@@ -182,9 +189,41 @@ export function turnDone(s: State): boolean {
   return movesFor(s).length === 0;
 }
 export function nextTurn(s: State) {
-  s.turn = (s.turn + 1) % s.pieces.length;
+  const n = s.pieces.length;
+  let t = s.turn;
+  for (let k = 0; k < n; k++) {
+    t = (t + 1) % n;
+    if (!s.out?.includes(t)) break;
+  }
+  s.turn = t;
   s.rolls = [];
   s.throws = 1;
+}
+
+/** `seat` resigns: its pieces leave the board and its turns are skipped; the last one left wins. False if it can't. */
+export function resign(s: State, seat: number): boolean {
+  if (s.winner !== null || seat < 0 || seat >= s.pieces.length || s.out?.includes(seat)) return false;
+  s.out = [...(s.out ?? []), seat];
+  s.pieces[seat] = s.pieces[seat].map((p) => (p.at === -2 ? p : { at: -1, r: 0, step: 0 }));
+  const left = s.pieces.map((_, i) => i).filter((i) => !s.out!.includes(i));
+  if (left.length === 1) s.winner = left[0];
+  else if (s.turn === seat) nextTurn(s);
+  return true;
+}
+
+/** Places at the end: the winner, then by pieces home, then by how far the rest got; players who resigned last. */
+export function placesOf(s: State): number[] {
+  const left = (pl: number) => s.pieces[pl].reduce((a, p) => a + toGo(p), 0);
+  const home = (pl: number) => s.pieces[pl].filter((p) => p.at === -2).length;
+  return s.pieces
+    .map((_, i) => i)
+    .sort((a, b) => {
+      if (a === s.winner) return -1;
+      if (b === s.winner) return 1;
+      const oa = s.out?.includes(a) ? 1 : 0;
+      const ob = s.out?.includes(b) ? 1 : 0;
+      return oa - ob || home(b) - home(a) || left(a) - left(b) || a - b;
+    });
 }
 
 /** How far a piece still has to go (for Hops). */
