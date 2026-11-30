@@ -984,3 +984,11 @@
     justify-self: center;
   }
 }
+
+/* Ludo on a phone (its approved mockup): the Fast switch sits in the bar's one row beside the tools */
+@media (max-width: 640px) {
+  .room[data-room="ludo"] > .bar:not(:has(.online > *)) {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-areas: "brand stats tools";
+  }
+}

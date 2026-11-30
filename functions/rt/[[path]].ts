@@ -464,7 +464,10 @@ export const onRequest: PagesFunction<Env> = async ({ request: req, env }) => {
       const first = await lobbyAt((start + k) % shards).fetch("https://lobby/match", { method: "POST", body: JSON.stringify({ uid: user.id }) });
       if (first.ok) return json(await first.json());
     }
-    const fresh = await create();
+    // a quick table for more than two (Ludo's Play: four seats), within the game's own seat range
+    const seats = metaOf(game).seats;
+    const size = Number(b.size) || 0;
+    const fresh = await create(size >= seats.min && size <= seats.max ? size : undefined);
     if (!fresh) return json({ error: "tables_offline" }, 503);
     const r = await lobbyAt(start).fetch("https://lobby/match", {
       method: "POST",

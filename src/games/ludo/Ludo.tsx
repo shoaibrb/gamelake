@@ -9,21 +9,28 @@ import {
   type CSSProperties,
 } from "react";
 import type { Locale } from "@/lib/i18n";
-import { ROOM_STRINGS } from "../shared/cardroom/strings";
+import { createPortal } from "react-dom";
 import { gameName } from "@/lib/gameNames";
-import { GameShell, Stat, type EndCard } from "../shared/GameShell";
+import { GameShell, type EndCard } from "../shared/GameShell";
 import { chrome, vsStrings } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
+import type { ReactNode } from "react";
 import { loadProfile, type Profile } from "../shared/profile";
-import { haptic, sfx, unlock } from "../shared/sfx";
-import sh from "../shared/shell.module.css";
+import { haptic, unlock } from "../shared/sfx";
 import { finishVs, readTally, type AnyVsMode, type Tally, type VsMode } from "../shared/vs";
 import { useEmbed } from "../shared/EmbedContext";
-import { EmoteBubble, OnlineBar, OnlineOverlay } from "../shared/Online";
-import { SeatPlates } from "../shared/SeatPlates";
-import { PlateStack } from "../shared/PlateStack";
+import { EmoteBubble, OnlineBar, OnlineOverlay, useTick } from "../shared/Online";
 import { onlineStrings } from "../shared/onlineStrings";
+import { equippedOf } from "../shared/profile";
+import { levelFromXp } from "../shared/level";
+import { persona } from "../shared/persona";
+import { HopFace } from "../shared/HopFace";
+import { chatOpen } from "../shared/roomSlots";
+import { FramedAvatar, nameClass } from "@/components/Flair";
+import { FRAME_LOOK, parseFlair } from "@/lib/rewards";
+import { ludoSfx } from "./audio";
+import { FindingCard, LudoStart, SetupBoard, SetupFrame, type YardSeat } from "./LudoStart";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
 import {
@@ -62,9 +69,24 @@ type OnlineGame = {
   roll: { seat: number; die: number; n: number; then: "pick" | "none" | "three" } | null;
   last: { seat: number; token: number; from: number; to: number; caps: [number, number][]; n: number } | null;
 };
+/** A player sitting at your table in a 4-player game on this device (Play with no table server): looks like anyone else. */
+type Bot = { name: string; level: number; cc: string; frame: string; avatar: string };
+/** The country a page's language most likely plays from (one bot in three comes from there). Two letters a language, kept as one
+ *  string so the per-language text slicer leaves it alone. */
+const NEAR = new Map("es:ES pt:BR tr:TR fr:FR de:DE pl:PL it:IT nl:NL sv:SE ja:JP ko:KR".split(" ").map((x) => x.split(":") as [string, string]));
+const newBots = (locale: Locale): Bot[] => {
+  const taken: string[] = [];
+  return [0, 1, 2].map(() => {
+    const p = persona(Math.random, NEAR.get(locale) ?? null, taken);
+    taken.push(p.name);
+    const [frame = "none", , avatar = "letter"] = p.hat.split("~");
+    return { name: p.name, level: p.level, cc: p.cc, frame, avatar };
+  });
+};
 type Save = {
   mode: VsMode;
   count: number;
+  bots?: Bot[];
   game: State;
   caps: number[];
   sixes: number[];
@@ -172,7 +194,7 @@ export function Ludo({ locale }: { locale: Locale }) {
   const t = ludoStrings[locale];
   const o = onlineStrings[locale];
   const embedded = !!useEmbed();
-  const [mode, setMode] = useState<AnyVsMode>("easy");
+  const [mode, setMode] = useState<AnyVsMode>("medium");
   const [count, setCount] = useState(2);
   const [game, setGameState] = useState<State>(() =>
     newGame([
@@ -190,6 +212,8 @@ export function Ludo({ locale }: { locale: Locale }) {
     step: number;
   } | null>(null);
   const [lastMoved, setLastMoved] = useState<[number, number] | null>(null);
+  /** Each player's last roll, shown small on their seat. */
+  const [lastRolls, setLastRolls] = useState<number[]>([0, 0, 0, 0]);
   const [fast, setFast] = useState(false);
   const [teachOn, setTeachOn] = useState(false);
   const [hint, setHint] = useState<(Scored & { text: string }) | null>(null);
@@ -204,12 +228,23 @@ export function Ludo({ locale }: { locale: Locale }) {
 
   // the latest values, for timers
   const gameRef = useRef(game);
+  const finishRef = useRef<(g: State, w: number) => void>(() => {});
   const phaseRef = useRef<Phase>("setup");
   const movesRef = useRef<Move[]>([]);
   const dieRef = useRef(6);
   const fastRef = useRef(false);
   const teachRef = useRef(false);
-  const modeRef = useRef<AnyVsMode>("easy");
+  const modeRef = useRef<AnyVsMode>("medium");
+  const [bots, setBotsState] = useState<Bot[]>([]);
+  const botsRef = useRef<Bot[]>([]);
+  const setBots = (b: Bot[]) => {
+    botsRef.current = b;
+    setBotsState(b);
+  };
+  /** Play pressed: looking for three others (at a quick table, or the bots sitting down here). */
+  const [matching, setMatching] = useState<null | { local: boolean; at: number }>(null);
+  const matchingRef = useRef(matching);
+  matchingRef.current = matching;
   const countRef = useRef(2);
   const stats = useRef({ caps: [0, 0, 0, 0], sixes: [0, 0, 0, 0] });
   const timers = useRef<number[]>([]);
@@ -240,6 +275,7 @@ export function Ludo({ locale }: { locale: Locale }) {
   const nameOf = (g: State, pi: number) => {
     const p = g.players[pi];
     if (modeRef.current === "2p") return t.player(pi + 1);
+    if (pi > 0 && botsRef.current[pi - 1]) return botsRef.current[pi - 1].name;
     return t.names[p.char];
   };
   const level = (): Level =>
@@ -250,20 +286,12 @@ export function Ludo({ locale }: { locale: Locale }) {
   const table = useTable({
     game: "ludo",
     locale,
-    // quick match found nobody: a normal Medium game against Hops
-    onNoOpponent: () => {
-      countRef.current = 2;
-      setCount(2);
-      modeRef.current = "medium";
-      setMode("medium");
-      setTally(readTally("ludo-medium"));
-      begin();
-      say("happy", o.hopSits);
-    },
+    // Play found no table to sit at: the players sit down here instead
+    onNoOpponent: () => startLocalMatch(),
     onEmote: (seat, id) => {
       const mine = seat === table.view?.you;
       setEmote({ text: o.emotes[id] ?? "", mine, key: Date.now() });
-      if (!mine) sfx.pop(4);
+      if (!mine) ludoSfx.step(2);
       if (emoteTimer.current) clearTimeout(emoteTimer.current);
       emoteTimer.current = setTimeout(() => setEmote(null), 2200);
     },
@@ -286,9 +314,10 @@ export function Ludo({ locale }: { locale: Locale }) {
       return clearTimers;
     }
     const sv = store<Save>(SAVE);
-    if (sv && sv.game?.players?.length) {
+    if (sv && sv.game?.players?.length && (sv.mode === "2p" || sv.bots?.length)) {
       modeRef.current = sv.mode;
       countRef.current = sv.count;
+      setBots(sv.bots ?? []);
       setMode(sv.mode);
       setCount(sv.count);
       setTally(readTally(`ludo-${sv.mode}`));
@@ -298,7 +327,7 @@ export function Ludo({ locale }: { locale: Locale }) {
       };
       setGame(sv.game);
       startTurn(sv.game, true);
-    } else setTally(readTally("ludo-easy"));
+    } else setTally(readTally("ludo-medium"));
     return clearTimers;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -315,6 +344,7 @@ export function Ludo({ locale }: { locale: Locale }) {
     setHint(null);
     setLastMoved(null);
     store(SAVE, null);
+    if (m === "medium") countRef.current = 4;
     const n = countRef.current;
     setGame(
       newGame(
@@ -342,9 +372,40 @@ export function Ludo({ locale }: { locale: Locale }) {
     stats.current = { caps: [0, 0, 0, 0], sixes: [0, 0, 0, 0] };
     setEnd(null);
     setLastMoved(null);
-    sfx.flag();
+    setLastRolls([0, 0, 0, 0]);
+    ludoSfx.start();
     startTurn(newGame(players));
   };
+
+  /** Play: three others for a 4-player game, at a quick table when the table server answers (fillers take the seats nobody
+   *  comes for), else three players sit down here. Hops never plays in a match (Shoaib, 30 Nov 2026). */
+  function startMatch() {
+    unlock();
+    clearTimers();
+    setEnd(null);
+    if (!embedded && table.available !== false) {
+      modeRef.current = "online";
+      setMode("online");
+      setTally(readTally("ludo-online"));
+      table.setProblem(null);
+      setMatching({ local: false, at: Date.now() });
+      void table.quickMatch(false, 4);
+    } else startLocalMatch();
+  }
+  function startLocalMatch() {
+    clearTimers();
+    modeRef.current = "medium";
+    setMode("medium");
+    countRef.current = 4;
+    setCount(4);
+    setBots(newBots(locale));
+    setMatching({ local: true, at: Date.now() });
+  }
+  function cancelMatch() {
+    if (matchingRef.current && !matchingRef.current.local) table.leave();
+    setMatching(null);
+    toSetup("medium");
+  }
 
   const pointOf = (x: number, y: number) => {
     const b = boardRef.current?.getBoundingClientRect();
@@ -365,6 +426,7 @@ export function Ludo({ locale }: { locale: Locale }) {
     store<Save>(SAVE, {
       mode: modeRef.current as VsMode,
       count: countRef.current,
+      bots: botsRef.current,
       game: g,
       caps: stats.current.caps,
       sixes: stats.current.sixes,
@@ -384,11 +446,11 @@ export function Ludo({ locale }: { locale: Locale }) {
     setPhase("rolling");
     const g = gameRef.current;
     const d = 1 + Math.floor(Math.random() * 6);
-    sfx.tap();
+    ludoSfx.roll(fastRef.current);
     later("roll", () => {
       dieRef.current = d;
       setDie(d);
-      sfx.pop(d);
+      setLastRolls((r) => r.map((x, i) => (i === g.cur ? d : x)));
       if (g.players[g.cur].kind === "human") haptic(8);
       resolveRoll(g, d);
     });
@@ -404,7 +466,7 @@ export function Ludo({ locale }: { locale: Locale }) {
         setGame(g);
         setPhase("moving");
         say(human ? "nervous" : "think", t.threeSixes);
-        sfx.unflag();
+        ludoSfx.none();
         later("pause", () => startTurn(nextTurn(g)), 1.3);
         return;
       }
@@ -414,6 +476,7 @@ export function Ludo({ locale }: { locale: Locale }) {
     if (!ms.length) {
       setPhase("moving");
       if (human) say("think", t.noMove);
+      else say("think", t.onlineNoMove(nameOf(g, g.cur)));
       later(
         "pause",
         () => startTurn(d === 6 ? g : nextTurn(g)),
@@ -438,7 +501,7 @@ export function Ludo({ locale }: { locale: Locale }) {
       return;
     }
     if (teachRef.current) showHint(g, d);
-    else say("idle", t.pick);
+    else say("idle", `${t.youRolled(d)} ${t.pick}`);
   }
 
   function showHint(g: State, d: number) {
@@ -470,7 +533,7 @@ export function Ludo({ locale }: { locale: Locale }) {
         "step",
         () => {
           setAnim({ pi, token: m.token, pos, step: k });
-          sfx.pop(Math.min(8, k));
+          ludoSfx.step(k);
         },
         k,
       );
@@ -489,7 +552,7 @@ export function Ludo({ locale }: { locale: Locale }) {
         if (r.captured.length) {
           stats.current.caps[pi] += r.captured.length;
           particles.current?.splash(pt.x, pt.y, 18);
-          sfx.cascade(10);
+          ludoSfx.capture();
           haptic([20, 30, 20]);
           const vi = r.captured[0][0];
           const by = nameOf(g, pi);
@@ -508,8 +571,7 @@ export function Ludo({ locale }: { locale: Locale }) {
             );
           else say("think", t.captured(by, victim));
         } else if (r.home) {
-          particles.current?.burst(pt.x, pt.y);
-          sfx.flag();
+          ludoSfx.home();
           if (human) say("happy", t.home);
         }
         if (r.won) {
@@ -523,28 +585,33 @@ export function Ludo({ locale }: { locale: Locale }) {
     );
   }
 
+  // tests only: end the game on this device with a winner (the end card without playing a whole game)
+  useEffect(() => {
+    if (!(window as unknown as { __GL_TEST__?: unknown }).__GL_TEST__) return;
+    (window as unknown as { __ludoEnd?: (w: number) => void }).__ludoEnd = (w: number) => finishRef.current(gameRef.current, w);
+  }, []);
   function finish(g: State, winner: number) {
     setPhase("over");
     store(SAVE, null);
     const m = modeRef.current;
     const youWon = m === "2p" || winner === 0;
     const result: "won" | "lost" = youWon ? "won" : "lost";
-    const r = finishVs("ludo", m, result, null);
+    // a game on this device (no table server reached) is practice: wins count on the Online board only, at the table
+    const r = finishVs("ludo", m, result, null, m !== "2p");
     setProfile(r.profile);
     setTally(r.tally);
     const winName = nameOf(g, winner);
     if (youWon) {
       setTimeout(() => {
-        sfx.win();
-        haptic([20, 40, 20, 40, 60]);
-        particles.current?.fireworks();
+        ludoSfx.won();
+        haptic([20, 40, 20]);
       }, 300);
       say(
         m === "2p" ? "win" : "lost",
         m === "2p" ? t.wins(winName) : pick(v.hop.lost),
       );
     } else {
-      sfx.boom();
+      ludoSfx.lost();
       say(
         g.players[winner].char === 1 ? "win" : "think",
         g.players[winner].char === 1 ? pick(v.hop.win) : t.wins(winName),
@@ -564,7 +631,7 @@ export function Ludo({ locale }: { locale: Locale }) {
           result,
           title:
             m === "2p" ? t.wins(winName) : youWon ? v.youWin : t.wins(winName),
-          body: youWon ? (m === "2p" ? undefined : v.winBody) : v.loseBody,
+          body: undefined,
           stars: m === "2p" ? undefined : youWon ? stars : 0,
           cells: [
             { label: t.captures, value: String(stats.current.caps[who]) },
@@ -585,6 +652,7 @@ export function Ludo({ locale }: { locale: Locale }) {
       1400,
     );
   }
+  finishRef.current = finish;
 
   const tapToken = (pi: number, tok: number) => {
     if (modeRef.current === "online") return onlineAct.current.tap(pi, tok);
@@ -594,7 +662,7 @@ export function Ludo({ locale }: { locale: Locale }) {
     const pos = g.tokens[pi][tok];
     const m = movesRef.current.find((mm) => mm.from === pos);
     if (!m) {
-      sfx.unflag();
+      ludoSfx.nope();
       return;
     }
     unlock();
@@ -652,11 +720,10 @@ export function Ludo({ locale }: { locale: Locale }) {
     store(FAST, f);
   };
 
+  // no difficulty: Play finds three others (Shoaib, 30 Nov 2026: "it's a dice roll game")
   const modes: { id: AnyVsMode; label: string }[] = [
-    { id: "easy", label: c.easy },
-    { id: "medium", label: c.medium },
-    { id: "hard", label: c.hard },
-    { id: "2p", label: t.friends },
+    { id: "medium", label: t.fourPlayers },
+    { id: "2p", label: t.withFriends },
     ...(onlineMode(table, embedded, "online", o.online) as { id: AnyVsMode; label: string }[]),
   ];
 
@@ -673,7 +740,7 @@ export function Ludo({ locale }: { locale: Locale }) {
     },
     setEnd,
     say,
-    fireworks: () => particles.current?.fireworks(),
+    sounds: { won: ludoSfx.won, lost: ludoSfx.lost },
     // Hops narrates the rolls and moves himself, below
     narrate: false,
   });
@@ -739,7 +806,7 @@ export function Ludo({ locale }: { locale: Locale }) {
     if (!prev || prev.round !== view.round || og.n - prev.n > 1) {
       showTokens(og.tokens);
       setLastMoved(null);
-      if (playing && og.n === 0) sfx.flag();
+      if (playing && og.n === 0) ludoSfx.start();
       sayTurn();
       return;
     }
@@ -747,20 +814,20 @@ export function Ludo({ locale }: { locale: Locale }) {
       // a roll: the die spins for everyone
       showTokens(og.tokens);
       setORolling(true);
-      sfx.tap();
+      ludoSfx.roll();
       oLater(T.roll[0], () => {
         setORolling(false);
-        sfx.pop(R.die);
+        setLastRolls((r) => r.map((x, i) => (i === R.seat ? R.die : x)));
         if (R.seat === me) haptic(8);
         if (R.then !== "pick" && R.seat !== me && myTurnNow) sayTurn();
         else if (R.then === "three") {
-          sfx.unflag();
+          ludoSfx.none();
           say(R.seat === me ? "nervous" : "think", R.seat === me ? t.threeSixes : t.onlineThree(oName(R.seat)));
         } else if (R.then === "none") {
           if (R.seat === me && R.die !== 6) say("think", t.noMove);
           else if (R.seat !== me) say("think", t.onlineNoMove(oName(R.seat)));
           else sayTurn();
-        } else if (R.seat === me) say("idle", t.pick);
+        } else if (R.seat === me) say("idle", `${t.youRolled(R.die)} ${t.pick}`);
         else say("think", t.onlineRolled(oName(R.seat), R.die));
       });
       return;
@@ -776,7 +843,7 @@ export function Ludo({ locale }: { locale: Locale }) {
       steps.forEach((pos, k) =>
         oLater(k * step, () => {
           setAnim({ pi: L.seat, token: L.token, pos, step: k });
-          sfx.pop(Math.min(8, k));
+          ludoSfx.step(k);
         }),
       );
       oLater(steps.length * step, () => {
@@ -789,7 +856,7 @@ export function Ludo({ locale }: { locale: Locale }) {
         particles.current?.ripple(pt.x, pt.y, 30, COLORS[L.seat]);
         if (L.caps.length) {
           particles.current?.splash(pt.x, pt.y, 18);
-          sfx.cascade(10);
+          ludoSfx.capture();
           haptic([20, 30, 20]);
           const vi = L.caps[0][0];
           if (L.seat === me) say("happy", t.youCaptured(oName(vi)));
@@ -798,8 +865,7 @@ export function Ludo({ locale }: { locale: Locale }) {
           return;
         }
         if (L.to >= HOME) {
-          particles.current?.burst(pt.x, pt.y);
-          sfx.flag();
+          ludoSfx.home();
           if (L.seat === me) {
             say("happy", t.home);
             return;
@@ -816,19 +882,19 @@ export function Ludo({ locale }: { locale: Locale }) {
   useEffect(() => clearOTimers, []);
 
   // a player left mid-game and Hops took their seat: say so
-  const bots = view ? view.seats.map((p) => !!p?.bot) : [];
+  const seatBots = view ? view.seats.map((p) => !!p?.bot) : [];
   const botsSeen = useRef<string>("");
   useEffect(() => {
     if (!online || !view) return;
-    const key = `${view.round}:${bots.join()}`;
+    const key = `${view.round}:${seatBots.join()}`;
     const before = botsSeen.current;
     botsSeen.current = key;
     if (view.status !== "playing" || !before.startsWith(`${view.round}:`)) return;
     const was = before.slice(before.indexOf(":") + 1).split(",");
-    const i = bots.findIndex((b, k) => b && was[k] === "false");
+    const i = seatBots.findIndex((b, k) => b && was[k] === "false");
     if (i >= 0) say("happy", t.onlineHopTakes(view.seats[i]?.name ?? ""));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [online, view?.round, bots.join()]);
+  }, [online, view?.round, seatBots.join()]);
 
   const oMyTurn = !!og && round.myTurn && og.cur === me;
   const oCanRoll = oMyTurn && og.die === null && !oRolling && !oBusy;
@@ -851,7 +917,7 @@ export function Ludo({ locale }: { locale: Locale }) {
     tap: (pi, tok) => {
       if (!og || !oCanPick || (pi !== -1 && pi !== me)) return;
       if (!oMoves.some((m) => m.from === og.tokens[me][tok])) {
-        sfx.unflag();
+        ludoSfx.nope();
         return;
       }
       unlock();
@@ -871,20 +937,6 @@ export function Ludo({ locale }: { locale: Locale }) {
   const curColor = COLORS[cur.char];
   const humanTurn =
     cur.kind === "human" && phase !== "setup" && phase !== "over";
-  const turnLabel = online
-    ? og && view?.status === "playing"
-      ? og.cur === me
-        ? v.yourTurn
-        : o.theirTurn(round.nameOf(og.cur))
-      : "—"
-    : phase === "setup" || phase === "over"
-      ? "—"
-      : mode === "2p"
-        ? t.turnOf(nameOf(game, game.cur))
-        : cur.kind === "human"
-          ? v.yourTurn
-          : t.turnOf(t.names[cur.char]);
-
   // where each token is drawn; tokens sharing a square fan out a little
   const drawn: {
     pi: number;
@@ -921,16 +973,204 @@ export function Ludo({ locale }: { locale: Locale }) {
       d.small = true;
     });
   }
-  /** Online plates: how many of each player's tokens are home. */
-  const tokensHome = (seat: number) => (
-    <b>
-      {(online ? (oTokens ?? og?.tokens ?? []) : game.tokens)[seat]?.filter((p) => p >= HOME).length ?? 0}/4
-    </b>
-  );
   const movableFrom = new Set((online ? (oCanPick ? oMoves : []) : moves).map((m) => m.from));
   const hintTarget = hint
     ? tokenXY(game.players[game.cur].seat, hint.move.token, hint.move.to)
     : null;
+
+  // ---- the seats at the corners of the board (Shoaib approved the canvas, 30 Nov 2026): each player's card beside their own
+  // yard; whoever's turn it is has the die in their card ----
+  useTick(online && view?.status === "playing", 500);
+  const clock = online && view?.status === "playing" && view.turnEnds ? Math.max(0, Math.ceil((table.local(view.turnEnds) - Date.now()) / 1000)) : null;
+  const eq = profile ? equippedOf(profile) : null;
+  const myLevel = profile ? levelFromXp(profile.xp).level : 1;
+  const myAvatar = <FramedAvatar name={t.names[0]} frame={eq?.frame ?? "none"} avatar={eq?.avatar ?? "letter"} size="sm" />;
+  const playingNow = online ? view?.status === "playing" : phase !== "setup" && phase !== "over";
+  const curPi = online ? (og && view?.status === "playing" ? og.cur : -1) : playingNow ? game.cur : -1;
+  // a line from someone else while the chat is shut: a bubble over their seat for a few seconds
+  const lastChat = table.chat[table.chat.length - 1];
+  const [bubble, setBubble] = useState<{ seat: number; text: string; id: number } | null>(null);
+  useEffect(() => {
+    if (!online || !lastChat || lastChat.seat === view?.you || chatOpen.now || Date.now() - lastChat.at > 10_000) return;
+    setBubble({ seat: lastChat.seat, text: lastChat.text, id: lastChat.id });
+    const id = setTimeout(() => setBubble(null), 4000);
+    return () => clearTimeout(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lastChat]);
+  const CORNER = ["bl", "tl", "tr", "br"] as const;
+  type Pod = { pi: number; corner: (typeof CORNER)[number]; avatar: ReactNode; name: string; flag?: string; sub: string; color: string };
+  const letter = (pi: number) => (
+    <span className={s.letterAv} style={{ background: COLORS[bPlayers[pi]?.char ?? pi] }}>
+      {pi + 1}
+    </span>
+  );
+  const pods: Pod[] = bPlayers.map((p, pi) => {
+    const base = { pi, corner: CORNER[p.seat] ?? "bl", color: COLORS[p.char] };
+    if (online) {
+      const sp = view?.seats[pi];
+      const fl = sp && !sp.bot ? parseFlair(sp.hat) : null;
+      const cc = sp && !sp.bot && sp.cc && /^[A-Z]{2}$/.test(sp.cc) ? sp.cc : undefined;
+      return {
+        ...base,
+        avatar: sp?.bot ? <HopFace mood="idle" size={64} /> : fl && sp ? <FramedAvatar name={sp.name} frame={fl.frame} avatar={fl.avatar} size="sm" /> : letter(pi),
+        name: pi === me ? o.you : sp?.bot ? o.hop : (sp?.name ?? "…"),
+        flag: cc,
+        sub: sp?.bot ? "" : `Lv ${sp?.level ?? 1}`,
+      };
+    }
+    if (mode === "2p") return { ...base, avatar: letter(pi), name: t.player(pi + 1), sub: "" };
+    if (pi === 0) return { ...base, avatar: myAvatar, name: t.names[0], sub: `Lv ${myLevel}` };
+    const b = bots[pi - 1];
+    if (!b) return { ...base, avatar: letter(pi), name: nameOf(game, pi), sub: "" };
+    return {
+      ...base,
+      avatar: <FramedAvatar name={b.name} frame={b.frame} avatar={b.avatar} size="sm" />,
+      name: b.name,
+      flag: b.cc,
+      sub: `Lv ${b.level}`,
+    };
+  });
+  const dieFor = (color: string) =>
+    online ? (
+      <Die value={og?.roll?.die ?? 6} rolling={oRolling} color={color} live={oCanRoll} label={t.roll} onRoll={roll} />
+    ) : (
+      <Die value={die} rolling={phase === "rolling"} color={color} live={phase === "roll" && humanTurn} label={t.roll} onRoll={roll} />
+    );
+  const podEl = (p: Pod) => {
+    const active = p.pi === curPi;
+    const home = (bTokens[p.pi] ?? []).filter((x) => x >= HOME).length;
+    const last = lastRolls[p.pi];
+    return (
+      <section key={p.pi} className={`${s.pod} ${active ? s.podOn : ""}`} data-corner={p.corner} style={{ "--pc": p.color } as CSSProperties} aria-label={p.name}>
+        {online && bubble && bubble.seat === p.pi && (
+          <p key={bubble.id} className={s.bubble} role="status">
+            {bubble.text}
+          </p>
+        )}
+        {active && clock !== null && <span className={s.clock}>0:{String(clock).padStart(2, "0")}</span>}
+        <div className={s.podHead}>
+          <span className={s.podAv}>{p.avatar}</span>
+          <span className={s.podWho}>
+            <span className={s.podName}>
+              <b>
+                {p.name}
+              </b>
+              {p.flag && <img src={`/flags/${p.flag.toLowerCase()}.svg`} alt={p.flag} width={18} height={13} loading="lazy" />}
+            </span>
+            {p.sub && <small>{p.sub}</small>}
+            <span className={s.homeRow} aria-label={`${t.homeCount} ${home}/4`}>
+              <span className={s.homeLabel}>{t.homeCount}</span>
+              {[0, 1, 2, 3].map((k) => (
+                <i key={k} className={k < home ? s.homeIn : undefined} />
+              ))}
+            </span>
+          </span>
+          {!active && last > 0 && (
+            <span className={s.lastRoll} aria-label={t.rolledN(last)}>
+              <span className={s.miniDie} aria-hidden="true">
+                {Array.from({ length: 9 }, (_, k) => (
+                  <i key={k} className={PIPS[last].includes(k) ? s.miniPip : undefined} />
+                ))}
+              </span>
+              <span className={s.lastWord}>{t.rolledN(last)}</span>
+            </span>
+          )}
+          {active && <span className={s.dieSmall}>{dieFor(p.color)}</span>}
+        </div>
+        {active && (
+          <div className={s.podPlay}>
+            <span className={s.dieBig}>{dieFor(p.color)}</span>
+            <span className={s.podLine} aria-live="polite">
+              {quip}
+            </span>
+          </div>
+        )}
+      </section>
+    );
+  };
+  const byCorner = (c: Pod["corner"]) => pods.filter((p) => p.corner === c).map(podEl);
+
+  // ---- Play: players sit down one by one while the game looks for them ----
+  const others = useMemo(() => {
+    if (!matching) return [] as YardSeat[];
+    if (matching.local)
+      return bots.map((b) => ({ avatar: <FramedAvatar name={b.name} frame={b.frame} avatar={b.avatar} size="sm" />, name: b.name, sub: `Lv ${b.level}`, flag: b.cc }));
+    const v = view;
+    if (!v) return [];
+    const you = v.you;
+    return v.seats
+      .map((sp, i) => ({ sp, d: (i - you + 4) % 4 }))
+      .filter((x) => x.sp && x.d !== 0)
+      .sort((a, b) => a.d - b.d)
+      .map(({ sp }) => {
+        const fl = !sp!.bot ? parseFlair(sp!.hat) : null;
+        return {
+          avatar: fl ? <FramedAvatar name={sp!.name} frame={fl.frame} avatar={fl.avatar} size="sm" /> : <HopFace mood="idle" size={64} />,
+          name: sp!.bot ? o.hop : sp!.name,
+          sub: sp!.bot ? "" : `Lv ${sp!.level}`,
+          flag: sp!.cc && /^[A-Z]{2}$/.test(sp!.cc) ? sp!.cc : undefined,
+        };
+      });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [matching, bots, view?.seats]);
+  const [shown, setShown] = useState(0);
+  useEffect(() => {
+    if (!matching) {
+      setShown(0);
+      return;
+    }
+    if (shown >= others.length) return;
+    const id = window.setTimeout(() => setShown((n) => n + 1), matching.local ? 900 + Math.random() * 1400 : 650);
+    return () => clearTimeout(id);
+  }, [matching, shown, others.length]);
+  useEffect(() => {
+    if (!matching || shown < 3) return;
+    if (!matching.local && view?.status !== "playing") return;
+    const id = window.setTimeout(() => {
+      setMatching(null);
+      if (matching.local) begin();
+    }, 800);
+    return () => clearTimeout(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [matching, shown, view?.status]);
+  // no table server after all: the players sit down here
+  useEffect(() => {
+    if (matching && !matching.local && table.problem === "unavailable") {
+      table.setProblem(null);
+      startLocalMatch();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [matching, table.problem]);
+  const meSeat: YardSeat = { avatar: myAvatar, name: t.names[0], sub: `Lv ${myLevel}` };
+  // the finding screen covers the whole frame, bar included, like the start screen it follows
+  const layoutRef = useRef<HTMLDivElement>(null);
+  const [roomEl, setRoomEl] = useState<HTMLElement | null>(null);
+  useEffect(() => {
+    setRoomEl((layoutRef.current?.closest("[data-room]") as HTMLElement | null) ?? null);
+  }, []);
+  const finding =
+    matching && roomEl
+      ? createPortal(
+          <div className={s.findLayer}>
+            <SetupFrame
+              locale={locale}
+              title={gameName("ludo", locale)}
+              hint={t.findingHint}
+              hintShort={t.findingShort}
+              api={{ full: false, toggleFull: () => window.dispatchEvent(new Event("gl-want-full")), peek: false, close: () => {} }}
+              board={
+                <SetupBoard
+                  locale={locale}
+                  looking
+                  seats={[meSeat, ...[0, 1, 2].map((k) => (k < shown ? (others[k] ?? null) : null))]}
+                  centre={<FindingCard n={Math.min(3, shown)} locale={locale} onCancel={cancelMatch} />}
+                />
+              }
+            />
+          </div>,
+          roomEl,
+        )
+      : null;
 
   return (
     <GameShell
@@ -939,27 +1179,31 @@ export function Ludo({ locale }: { locale: Locale }) {
         id: "ludo",
         title: gameName("ludo", locale),
         board: true,
-        options: online
-          ? undefined
-          : [
-              {
-                label: ROOM_STRINGS[locale].players,
-                items: [2, 3, 4].map((n) => ({ id: String(n), label: String(n) })),
-                value: String(count),
-                onPick: (id) => {
-                  countRef.current = Number(id);
-                  setCount(Number(id));
-                },
-              },
-            ],
+        flat: true,
+        // Hops helps only when friends share one device; never in a match
+        hopInGame: mode !== "2p",
         onPlay: online
           ? undefined
           : (md) => {
+              if (md === "medium") return startMatch();
               toSetup(md as AnyVsMode);
               begin();
             },
         inPlay: phase !== "setup" && phase !== "over",
-        ask: phase === "setup" && !online,
+        ask: phase === "setup" && !online && !matching,
+        startScreen: (api) => (
+          <LudoStart
+            api={api}
+            locale={locale}
+            title={gameName("ludo", locale)}
+            me={meSeat}
+            onFriends={(n) => {
+              countRef.current = n;
+              setCount(n);
+              api.goTwo?.();
+            }}
+          />
+        ),
       }}
       scene="2048"
       modes={modes}
@@ -967,34 +1211,17 @@ export function Ludo({ locale }: { locale: Locale }) {
       onMode={(m) => {
         if (online && m !== "online") table.leave();
         if (m === "online") table.setProblem(null);
+        setMatching(null);
         toSetup(m as AnyVsMode);
       }}
       stats={
         online ? null : (
-        <>
-          <span className={sh.turn}>
-            <span
-              className={sh.turnDot}
-              style={{
-                background: online
-                  ? og && view?.status === "playing"
-                    ? COLORS[og.cur]
-                    : "var(--surface-raised)"
-                  : phase === "setup"
-                    ? "var(--surface-raised)"
-                    : curColor,
-              }}
-            />
-            {turnLabel}
-          </span>
-          {mode !== "2p" && (
-            <Stat label={`${v.wins} / ${v.losses}`}>
-              <span className={sh.score3}>
-                <b>{tally.w}</b>–<b>{tally.l}</b>
-              </span>
-            </Stat>
-          )}
-        </>
+          <button type="button" className={`${s.fast} ${fast ? s.fastOn : ""}`} aria-pressed={fast} onClick={toggleFast} title={t.fast}>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" aria-hidden="true">
+              <path d="M13 3L5 14h6l-1 7 8-11h-6z" />
+            </svg>
+            <span>{t.fast}</span>
+          </button>
         )
       }
       mood={mood}
@@ -1004,123 +1231,73 @@ export function Ludo({ locale }: { locale: Locale }) {
       stageRef={stage}
       end={end}
       help={t.help}
-      lesson={online ? null : (hint?.text ?? null)}
-      teach={!online ? { onClick: toggleTeach, on: teachOn } : null}
+      lesson={mode === "2p" ? (hint?.text ?? null) : null}
+      teach={mode === "2p" ? { onClick: toggleTeach, on: teachOn } : null}
       below={online ? <OnlineBar table={table} locale={locale} colors={COLORS} plates /> : undefined}
-      overlay={
-        online ? (
-          end ? null : (
-            <OnlineOverlay table={table} locale={locale} game="ludo" />
-          )
-        ) : null
-      }
+      overlay={online && !matching ? end ? null : <OnlineOverlay table={table} locale={locale} game="ludo" /> : null}
     >
-      <PlateStack on={table.phase === "live" && online && !!og} pin board={`.${s.board}`} extra={4} top={<SeatPlates className={s.plates} table={table} locale={locale} colors={COLORS} who="them" stat={tokensHome} />} bottom={<SeatPlates className={s.plates} table={table} locale={locale} colors={COLORS} who="me" stat={tokensHome} />}>
-      <div className={`${s.wrap} ${online && table.phase === "live" ? s.withPlates : ""}`}>
-        <div ref={boardRef} className={s.board}>
-          <Board players={bPlayers} />
-          {/* the sponsor's logo in the home square, under the tokens */}
-          {hintTarget && (
-            <span
-              className={s.target}
-              style={
-                {
-                  left: `${(hintTarget[0] / 15) * 100}%`,
-                  top: `${(hintTarget[1] / 15) * 100}%`,
-                  "--pc": curColor,
-                } as CSSProperties
-              }
-              aria-hidden="true"
-            />
-          )}
-          {drawn.map((d) => {
-            const p = bPlayers[d.pi];
-            const movable = online
-              ? d.pi === me && movableFrom.has(bTokens[d.pi][d.tok])
-              : phase === "pick" &&
-                d.pi === game.cur &&
-                p.kind === "human" &&
-                movableFrom.has(game.tokens[d.pi][d.tok]);
-            const hinted =
-              hint && d.pi === game.cur && d.tok === hint.move.token;
-            const hopping = anim && anim.pi === d.pi && anim.token === d.tok;
-            const place =
-              d.pos < 0
-                ? s.inBase
-                : d.pos >= HOME
-                  ? s.inHome
-                  : d.pos > LAST_MAIN
-                    ? s.inLane
-                    : "";
-            return (
-              <button
-                key={`${d.pi}-${d.tok}`}
-                type="button"
-                className={`${s.token} ${place} ${d.small ? s.stacked : ""} ${movable ? s.movable : ""} ${hinted ? s.hinted : ""} ${hopping ? s.moving : ""} ${
-                  lastMoved && lastMoved[0] === d.pi && lastMoved[1] === d.tok
-                    ? s.last
-                    : ""
-                }`}
+      <div ref={layoutRef} className={s.layout} data-players={pods.length}>
+        <div className={s.table}>
+          <div className={s.podRow} data-row="top">
+            {byCorner("tl")}
+            {byCorner("tr")}
+          </div>
+          <div ref={boardRef} className={s.board}>
+            <Board players={bPlayers} />
+            {hintTarget && (
+              <span
+                className={s.target}
                 style={
                   {
-                    left: `${(d.x / 15) * 100}%`,
-                    top: `${(d.y / 15) * 100}%`,
-                    "--pc": COLORS[p.char],
+                    left: `${(hintTarget[0] / 15) * 100}%`,
+                    top: `${(hintTarget[1] / 15) * 100}%`,
+                    "--pc": curColor,
                   } as CSSProperties
                 }
-                onClick={() => tapToken(d.pi, d.tok)}
-                tabIndex={movable ? 0 : -1}
-                aria-label={`${tokenName(d.pi)} ${d.tok + 1}`}
-                aria-disabled={!movable}
-              >
-                <span
-                  key={hopping && anim ? anim.step : "still"}
-                  className={hopping ? s.hop : s.rest}
+                aria-hidden="true"
+              />
+            )}
+            {drawn.map((d) => {
+              const p = bPlayers[d.pi];
+              const movable = online
+                ? d.pi === me && movableFrom.has(bTokens[d.pi][d.tok])
+                : phase === "pick" && d.pi === game.cur && p.kind === "human" && movableFrom.has(game.tokens[d.pi][d.tok]);
+              const hinted = hint && d.pi === game.cur && d.tok === hint.move.token;
+              const hopping = anim && anim.pi === d.pi && anim.token === d.tok;
+              const place = d.pos < 0 ? s.inBase : d.pos >= HOME ? s.inHome : d.pos > LAST_MAIN ? s.inLane : "";
+              return (
+                <button
+                  key={`${d.pi}-${d.tok}`}
+                  type="button"
+                  className={`${s.token} ${place} ${d.small ? s.stacked : ""} ${movable ? s.movable : ""} ${hinted ? s.hinted : ""} ${hopping ? s.moving : ""} ${
+                    lastMoved && lastMoved[0] === d.pi && lastMoved[1] === d.tok ? s.last : ""
+                  }`}
+                  style={
+                    {
+                      left: `${(d.x / 15) * 100}%`,
+                      top: `${(d.y / 15) * 100}%`,
+                      "--pc": COLORS[p.char],
+                    } as CSSProperties
+                  }
+                  onClick={() => tapToken(d.pi, d.tok)}
+                  tabIndex={movable ? 0 : -1}
+                  aria-label={`${tokenName(d.pi)} ${d.tok + 1}`}
+                  aria-disabled={!movable}
                 >
-                  <TokenArt char={p.char} />
-                </span>
-              </button>
-            );
-          })}
-        </div>
-        <div className={s.dock}>
-          <span />
-          {online ? (
-            // the table's die: the last roll, in the colour of whoever rolled it
-            <Die
-              value={og?.roll?.die ?? 6}
-              rolling={oRolling}
-              color={og ? COLORS[oRolling && og.roll ? og.roll.seat : og.cur] : "#3A6C79"}
-              live={oCanRoll}
-              label={t.roll}
-              onRoll={roll}
-            />
-          ) : (
-            <Die
-              value={die}
-              rolling={phase === "rolling"}
-              color={curColor}
-              live={phase === "roll" && humanTurn}
-              label={t.roll}
-              onRoll={roll}
-            />
-          )}
-          {online ? (
-            <span />
-          ) : (
-            <button
-              type="button"
-              className={`${s.side} ${fast ? s.sideOn : ""}`}
-              aria-pressed={fast}
-              onClick={toggleFast}
-            >
-              <span aria-hidden="true">⏩</span>
-              {t.fast}
-            </button>
-          )}
+                  <span key={hopping && anim ? anim.step : "still"} className={hopping ? s.hop : s.rest}>
+                    <TokenArt char={p.char} />
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+          <div className={s.podRow} data-row="bottom">
+            {byCorner("bl")}
+            {byCorner("br")}
+          </div>
         </div>
       </div>
-      </PlateStack>
+      {finding}
       {online && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
       <Particles ref={particles} />
     </GameShell>

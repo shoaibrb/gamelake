@@ -87,6 +87,8 @@ export const BOARD_TABS: Record<string, BoardTab[]> = {
   hopsketch: [],
   // Street Football: every match is against an opponent (a person or a rival), so only the Online board
   streetfootball: [],
+  // Ludo: Play finds three opponents (people or fillers); only the Online board
+  ludo: [],
   // Football Grid: the Daily (1000 minus rarity) and matches against opponents (the Online board)
   footballgrid: [{ id: "daily" }],
   guessfootballer: [{ id: "daily" }],

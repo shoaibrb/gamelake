@@ -177,7 +177,6 @@ export const ROOMS: Record<RoomId, { felt: [string, string]; tune?: TableSpec; t
   ludo: {
     felt: ["#8fd3f5", "#3f9ad8"],
     theme: { bar: ["#fff6e2", "#ffe9bd"], line: "#e5483c", ink: "#262636", muted: "#5b5a6e", card: ["#ffffff", "#fff3da"], serif: '"Lilita One", system-ui, sans-serif', font: "/fonts/applegame.css", light: true },
-    tune: { key: 55, prog: [[0, "maj"], [5, "maj"], [7, "7"], [0, "maj"]], bpm: 116, meter: 4, comp: "marimba", pat: "offbeat", bass: "pluck", groove: "pop", lead: "whistle", scale: MAJOR, seed: 313, busy: 0.55, gain: 1.91 },
   },
   reversi: {
     felt: ["#24533b", "#0b2216"],

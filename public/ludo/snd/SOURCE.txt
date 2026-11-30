@@ -1,0 +1,4 @@
+Ludo sound effects, generated for GameLake with ElevenLabs (Sound Effects v3) on GameLake's paid account, 30 Nov 2026.
+Picked from four takes each, cut, levelled and encoded (mono MP3) for the game.
+roll (a die shaken in the hand, then tumbling on a wooden board), step (a wooden token tapped down),
+capture (a token knocked aside and rattling away), home (a token dropped into a wooden bowl with a soft chime).

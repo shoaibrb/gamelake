@@ -528,6 +528,17 @@ Each has its own track (`rooms.ts` tunes, names in `ROOM_STRINGS.tracks`, RMS ~0
   it, `log` in the plugin), the pass card ("Hops has no move and passes", `passBy`; phones a line) and Undo / Resign / New game
   (online: Resign alone in the middle cell; the plugin takes `act {resign: true}`). Undo vs Hops goes back to before your last move,
   never on Hard. A placed disc's pop has no opacity (an opacity animation flattened the 3D and a new white disc showed black).
+- Ludo (30 Nov 2026, Shoaib approved the Ludo mockups on the board-games canvas: corner seats, the die in the active seat, the board
+  as the start screen, the Finding screens): room `flat` + `hopInGame` (no Hops in the bar), own start screen `LudoStart.tsx` (the
+  board IS the setup: your yard coloured, open seats with "?", a red PLAY die in the middle; "More ways to play": Play a friend,
+  Friends here = 2–4 on one device). NO difficulty levels (Shoaib: a dice game): Play = `table.quickMatch(false, 4)` (functions/rt
+  /match now takes `size`), a 4-seat quick table where real people sit first and fillers take the rest 5–9 s in; while it looks,
+  the Finding screen (`findLayer`, portalled into the room) shows players sitting down one by one. No table server (static, embeds)
+  = three personas on this device (`newBots`, practice). Seats are cards at the board's corners (`pod`, by display seat: you bottom
+  left), the one playing holds the die and the line; phones stack them above/below the board (yours wide). Teach me only in Friends
+  here. No music; ElevenLabs sounds in `public/ludo/snd/` (SOURCE.txt) through `audio.ts` (`ludoSfx`, synth until loaded). Board:
+  Online only (`BOARD_TABS.ludo = []`). Test hook `__ludoEnd(winner)` with `__GL_TEST__`. Tests `/home/claude/tests/ludo/look.py`,
+  `end.py pc|ph|pcfull|phfull` (out/ on 8791), `net.py` (wrangler dev 8788 + pages dev 8790: two browsers land on one table with 2 fillers).
 - 4 in a Row (30 Nov 2026, Shoaib approved the canvas "4 in a Row: start, game, online and chat",
   https://claude.ai/artifact/TBkbqW8yW7bNCJc3M7jZGm; a layout of its own, not Chess's strips + column): room `flat` + `floatBar`
   (new RoomSpec flag: no bar strip, the bar's round buttons float in the corners, the game's stats = a scoreboard plaque top middle,

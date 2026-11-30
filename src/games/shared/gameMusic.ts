@@ -135,7 +135,6 @@ const SPECS: Record<string, S> = {
   // the Christmas and New Year Bingo pages (the main page plays its room track, "Pier Pop")
   bingo: s("bright", 53, 108, "box", "whistle", "rim"),
   battleship: s("drive", 43, 86, "ep", "none", "rim", { pad: true, minor: true }),
-  ludo: s("bright", 55, 104, "piano", "flute", "shaker"),
   // Yut Nori: a light 풍물 groove under a bamboo flute (the mockup's note)
   yutnori: s("folk", 48, 100, "harp", "flute", "rim"),
   // Janggi: a slow plucked line like a geomungo over a low pad
