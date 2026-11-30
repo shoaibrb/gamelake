@@ -26,7 +26,7 @@ import { addFontCss } from "../shared/fontLink";
 import {
   BOOSTS, FINDS, GOOD_S, SHOP_ORDER, UPS, WORLDS, advise, buyMoon, buyUp, buyWorld, canBuyMoon, canBuyUp, canBuyWorld, canNova,
   catchComet, costOf, fmt, moonCost, newState, nova, offline, pairs, resonance, sanitize, seedMult, seedsFor, setOrbit,
-  snapOrbit, stage, stageAt, step, tap, tapValue, totalRate, tuned, upCost, fireBoost, wdef, SEED_BONUS, type Advice, type BoostId,
+  snapOrbit, stage, stageAt, step, tap, gift, owned, tapValue, totalRate, tuned, upCost, fireBoost, wdef, SEED_BONUS, type Advice, type BoostId,
   type FindId, type State, type UpId, type WorldId,
 } from "./engine";
 import { starSfx as sfx } from "./audio";
@@ -38,6 +38,7 @@ import { peekPlayLink } from "../shared/playLink";
 import { useEmbed } from "../shared/EmbedContext";
 import { RACE_S, COMET, TAP, apply, boostCode, clone, decodeLog, encodeAct, moonCode, orbitCode, upCode, worldCode, type Act } from "./race";
 import { starseedStrings, fill } from "./strings";
+import { FX } from "./fx";
 import type { System, Look } from "./system";
 import s from "./starseed.module.css";
 
@@ -55,6 +56,14 @@ const ICON: Record<WorldId | "moon", string> = {
 const STAGE_COL = ["#ff6a3d", "#ffbf5a", "#fff2d6", "#8fb4ff", "#ffffff"];
 
 type Pop = { id: number; x: number; y: number; n: string; big?: boolean };
+/** one effect on the fx layer, in the HUD's pixels: a sparkle flying to the counter, a burst, a ring, a "Lv n" */
+type Fx = { id: number; k: "fly" | "sp" | "ring" | "lv"; x: number; y: number; dx?: number; dy?: number; up?: number; d: number; end: number; delay?: number; gold?: boolean; w?: number; n?: string; landed?: boolean };
+type Shoot = { id: number; x: number; y: number; dx: number; dy: number; d: number; end: number };
+const SHOOT_FIRST: [number, number] = [20, 35];
+const SHOOT_GAP: [number, number] = [30, 50];
+const SHOOT_PAY_S = 20;
+const MAX_FX = 90;
+const rnd = (a: number, b: number) => a + Math.random() * (b - a);
 type Toast = { id: number; kind: "stage" | "life" | "boost" | "flare"; text: string; sub?: string };
 
 function load(): { st: State; at: number } | null {
@@ -138,6 +147,20 @@ export function Starseed({ locale }: { locale: Locale }) {
   const [mood, setMood] = useState<Mood>("idle");
   const [quip, setQuip] = useState(t.tagline);
   const queued = useRef(false);
+  const fx = FX[locale];
+  const fxList = useRef<Fx[]>([]);
+  const fxId = useRef(0);
+  const dustRef = useRef<HTMLDivElement>(null);
+  const shown = useRef(-1);
+  const [bump, setBump] = useState(0);
+  const combo = useRef({ v: 0, last: 0 });
+  const [shoot, setShoot] = useState<Shoot | null>(null);
+  const nextShoot = useRef(0);
+  const emitAt = useRef<Partial<Record<WorldId, number>>>({});
+  const tickSec = useRef(-1);
+  const [flash, setFlash] = useState(0);
+  const [stamp, setStamp] = useState<{ id: number; x: number } | null>(null);
+  const [cele, setCele] = useState<{ id: number; title: string; sub?: string } | null>(null);
   const popId = useRef(0);
   const lastStage = useRef(0);
   const lastFinds = useRef(0);
@@ -327,7 +350,12 @@ export function Starseed({ locale }: { locale: Locale }) {
   useEffect(() => {
     const w = window as unknown as { __GL_TEST__?: boolean; __ss?: unknown };
     if (!w.__GL_TEST__) return;
-    w.__ss = { at: (what: WorldId | "star" | "comet") => sys.current?.screenOf(what) ?? null, st: () => st.current };
+    w.__ss = {
+      at: (what: WorldId | "star" | "comet") => sys.current?.screenOf(what) ?? null,
+      st: () => st.current,
+      shoot: () => (nextShoot.current = 1),
+      perfect: () => perfectRef.current(),
+    };
   }, []);
 
   // keep the system centred between the HUD's top and its dock
@@ -388,12 +416,19 @@ export function Starseed({ locale }: { locale: Locale }) {
           lastStage.current = sg;
           sfx.grow();
           haptic(30);
+          const id = ++fxId.current;
           if (sg < 4) {
-            pushToast({ kind: "stage", text: t.newStage, sub: stName(sg) });
+            setCele({ id, title: t.newStage, sub: stName(sg) });
             say("win", stName(sg));
           } else {
-            pushToast({ kind: "stage", text: t.novaReady });
+            setCele({ id, title: t.novaReady });
             say("win", t.novaReady);
+          }
+          setTimeout(() => setCele((c) => (c?.id === id ? null : c)), 3600);
+          const sp = sys.current?.screenOf("star");
+          if (sp) {
+            for (let i = 0; i < 3; i++) ringAt(sp.x, sp.y, 260 + i * 120, 1.2, true, i * 0.2);
+            burst(sp.x, sp.y, 18, true, 120);
           }
         }
         if (g.found.length > lastFinds.current) {
@@ -406,6 +441,7 @@ export function Starseed({ locale }: { locale: Locale }) {
           save(g);
         }
       }
+      stepFxRef.current();
       if (++ticks % 10 === 0) fitRef.current();
       setCometAt(sys.current?.screenOf("comet") ?? null);
       setStarAt(sys.current?.screenOf("star") ?? null);
@@ -437,6 +473,135 @@ export function Starseed({ locale }: { locale: Locale }) {
     setPops((ps) => [...ps.slice(-14), { id, x, y, n, big }]);
     setTimeout(() => setPops((ps) => ps.filter((p) => p.id !== id)), 900);
   };
+  // ---- effects (30 Nov 2026, the approved "more happening" mockup): looks only, the stardust always comes from the engine
+  const addFx = (f: Omit<Fx, "id" | "end">, delay = 0) => {
+    const list = fxList.current;
+    if (list.length >= MAX_FX) list.splice(0, list.length - MAX_FX + 1);
+    list.push({ ...f, delay, id: ++fxId.current, end: performance.now() + (f.d + delay) * 1000 + 60 });
+  };
+  /** the counter's middle in the HUD's pixels */
+  const counterAt = () => {
+    const b = host.current?.getBoundingClientRect(), c = dustRef.current?.getBoundingClientRect();
+    if (!b || !c) return null;
+    return { x: c.left - b.left + Math.min(c.width, 90) / 2, y: c.top - b.top + c.height / 2 };
+  };
+  /** stardust leaves (x, y) and arcs into the counter */
+  const flyIn = (x: number, y: number, n: number, gold?: boolean, spread = 0) => {
+    const to = counterAt();
+    if (!to) return;
+    for (let i = 0; i < n; i++) {
+      const sx = x + (Math.random() - 0.5) * spread, sy = y + (Math.random() - 0.5) * spread;
+      const dx = to.x - sx, dy = to.y - sy;
+      addFx({ k: "fly", x: sx, y: sy, dx, dy, up: -Math.min(90, 30 + Math.abs(dx) * 0.18), d: rnd(0.8, 1.15), gold });
+    }
+  };
+  const burst = (x: number, y: number, n: number, gold?: boolean, far = 46) => {
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2 + Math.random() * 0.6, r = far * rnd(0.55, 1.1);
+      addFx({ k: "sp", x, y, dx: Math.cos(a) * r, dy: Math.sin(a) * r * 0.8 + 18, up: Math.sin(a) * r * 0.5 - 14, d: 0.6, gold });
+    }
+  };
+  const ringAt = (x: number, y: number, w: number, d = 0.7, gold?: boolean, delay = 0) => addFx({ k: "ring", x, y, w, d, gold }, delay);
+  const worldAt = (id: WorldId | "star") => sys.current?.screenOf(id) ?? null;
+  /** one step of the effects, from the 10 Hz clock */
+  const stepFx = () => {
+    const now = performance.now();
+    const g = st.current;
+    // what has landed: the counter bumps with a glassy tick
+    let landed = false;
+    for (const f of fxList.current) {
+      if (f.k === "fly" && !f.landed && now >= f.end - 60) {
+        f.landed = true;
+        landed = true;
+      }
+    }
+    if (landed) {
+      sfx.land();
+      setBump((b) => b + 1);
+    }
+    fxList.current = fxList.current.filter((f) => f.end > now);
+    // every world sends its stardust in: more levels, more often
+    const flare = g.alignLeft > 0 || g.flareLeft > 0;
+    for (const id of owned(g)) {
+      const at = emitAt.current[id] ?? now + rnd(0, 1500);
+      if (now < at) {
+        emitAt.current[id] = at;
+        continue;
+      }
+      emitAt.current[id] = now + Math.max(650, 2300 - Math.log2(1 + g.lv[id]) * 320) * (flare ? 0.6 : 1) * rnd(0.85, 1.15);
+      const p = worldAt(id);
+      if (!p) continue;
+      ringAt(p.x, p.y, Math.max(26, p.r * 3), 0.6, flare);
+      flyIn(p.x, p.y, 1 + (g.lv[id] >= 25 ? 1 : 0), flare, p.r);
+    }
+    // the last 3 s before an alignment tick
+    if (tuned(g) > 0 && g.alignLeft <= 0) {
+      const sec = Math.ceil(g.nextAlign - g.st);
+      if (sec >= 1 && sec <= 3 && sec !== tickSec.current) {
+        tickSec.current = sec;
+        sfx.tick(sec === 1);
+      }
+    }
+    // the counter rolls up to the stardust (and drops straight to it after a buy)
+    if (shown.current < 0 || g.dust < shown.current || g.dust - shown.current < 1) shown.current = g.dust;
+    else shown.current += (g.dust - shown.current) * 0.35;
+    if (raceRef.current) return;
+    // solo only: the tap combo cools down, shooting stars cross the sky
+    if (now - combo.current.last > 700) combo.current.v = Math.max(0, combo.current.v - 0.05);
+    if (!nextShoot.current) nextShoot.current = now + rnd(...SHOOT_FIRST) * 1000;
+    if (now >= nextShoot.current && !busy()) {
+      nextShoot.current = now + rnd(...SHOOT_GAP) * 1000;
+      const b = host.current?.getBoundingClientRect();
+      if (b) {
+        const ltr = Math.random() < 0.5, d = rnd(2.4, 3.2);
+        const x = ltr ? b.width * rnd(0.05, 0.25) : b.width * rnd(0.75, 0.95), y = b.height * rnd(0.16, 0.3);
+        setShoot({ id: ++fxId.current, x, y, dx: (ltr ? 1 : -1) * b.width * rnd(0.45, 0.6), dy: b.height * rnd(0.14, 0.24), d, end: now + d * 1000 });
+        sfx.shoot();
+      }
+    }
+    setShoot((sh) => (sh && now > sh.end ? null : sh));
+  };
+  const stepFxRef = useRef(stepFx);
+  stepFxRef.current = stepFx;
+  const onShoot = (e: { clientX: number; clientY: number }) => {
+    if (busy() || !shoot || raceRef.current) return;
+    unlock();
+    const b = host.current?.getBoundingClientRect();
+    setShoot(null);
+    const g = st.current;
+    const got = Math.max(totalRate(g) * SHOOT_PAY_S, tapValue(g) * 10);
+    gift(g, got);
+    show();
+    sfx.catchStar();
+    haptic(20);
+    if (b) {
+      const x = e.clientX - b.left, y = e.clientY - b.top;
+      burst(x, y, 12, true);
+      ringAt(x, y, 90, 0.7, true);
+      flyIn(x, y, 6, true, 30);
+      pop(x, y, "+" + fmt(got), true);
+      pop(x, y + 34, fill(fx.secs, { n: SHOOT_PAY_S }));
+    }
+  };
+  /** a perfect alignment: a flash, rings out of the star and round every world, the stamp */
+  const perfectFx = () => {
+    const sp = worldAt("star");
+    sfx.perfect();
+    setFlash((f) => f + 1);
+    setStamp({ id: ++fxId.current, x: st.current.alignX });
+    setTimeout(() => setStamp(null), 2600);
+    if (sp) {
+      const big = Math.max(host.current?.clientWidth ?? 800, 400) * 0.8;
+      for (let i = 0; i < 3; i++) ringAt(sp.x, sp.y, big, 1.4, false, i * 0.18);
+      burst(sp.x, sp.y, 14, true, 90);
+    }
+    for (const id of owned(st.current)) {
+      const p = worldAt(id);
+      if (p) ringAt(p.x, p.y, 80, 0.9, true);
+    }
+  };
+  const perfectRef = useRef(perfectFx);
+  perfectRef.current = perfectFx;
   const busy = () => phase !== "play" || menuOver || book || away !== null || novaCard || born !== null || (race && !raceLive);
 
   /** One action in the race: logged with its time and applied to what the log built (the table does the same). */
@@ -477,16 +642,32 @@ export function Starseed({ locale }: { locale: Locale }) {
       const r = tap(g0);
       got = r.got;
       flare = r.flare;
+      // the combo: quick taps climb ×2…×5 (solo only, paid through gift so a race keeps the engine's rules)
+      const c = combo.current;
+      c.v = Math.min(1, c.v + 0.09);
+      c.last = performance.now();
+      const mult = 1 + Math.floor(c.v * 4);
+      if (mult > 1) {
+        gift(g0, got * (mult - 1));
+        got *= mult;
+      }
     }
     sfx.tap();
     const box = host.current?.getBoundingClientRect();
-    if (box) pop(x - box.left, y - box.top, "+" + fmt(got), st.current.alignLeft > 0 || st.current.flareLeft > 0);
+    const hot = st.current.alignLeft > 0 || st.current.flareLeft > 0;
+    if (box) {
+      const px = x - box.left, py = y - box.top;
+      pop(px, py, "+" + fmt(got), hot || combo.current.v >= 0.25);
+      burst(px, py, 4, hot, 34);
+      flyIn(px, py, 3, hot, 20);
+    }
     sys.current?.pulse(x, y, flare !== undefined);
     if (flare !== undefined) {
       sfx.flare(flare === 0);
       sys.current?.beam(flare === 0);
       haptic(40);
-      pushToast({ kind: "flare", text: fill(t.flare, { x: st.current.alignX }), sub: flare === 0 ? t.perfect : t.close });
+      if (flare === 0) perfectFx();
+      else pushToast({ kind: "flare", text: fill(t.flare, { x: st.current.alignX }), sub: t.close });
       say("win", flare === 0 ? t.perfect : t.close);
       if (hint?.kind === "align") setHint(null);
     }
@@ -512,7 +693,11 @@ export function Starseed({ locale }: { locale: Locale }) {
     sfx.comet();
     haptic(20);
     const box = host.current?.getBoundingClientRect();
-    if (box) pop(x - box.left, y - box.top, "+" + fmt(got), true);
+    if (box) {
+      pop(x - box.left, y - box.top, "+" + fmt(got), true);
+      burst(x - box.left, y - box.top, 10, true);
+      flyIn(x - box.left, y - box.top, 5, true, 24);
+    }
     if (boost) {
       setTimeout(() => sfx.boost(), 250);
       pushToast({ kind: "boost", text: fill(t.boostGot, { x: t.boosts[boost][0] }) });
@@ -687,9 +872,27 @@ export function Starseed({ locale }: { locale: Locale }) {
     else ok = fireBoost(g, id as BoostId);
     if (ok) {
       if (kind === "boost") sfx.boost();
-      else sfx.buy();
+      else {
+        sfx.buy();
+        sfx.level();
+      }
       haptic(10);
       show();
+      // the world lights its orbit and bursts; "Lv n" rises over its card, in front of the dock
+      if (kind === "world" || kind === "moon") {
+        sys.current?.lightUp(id as WorldId);
+        const p = worldAt(id as WorldId);
+        if (p) {
+          burst(p.x, p.y, 10, true, 40);
+          ringAt(p.x, p.y, Math.max(60, p.r * 6), 0.8, true);
+        }
+      }
+      const b = host.current?.getBoundingClientRect();
+      const card = dockRef.current?.querySelector<HTMLElement>(`[data-ss-card="${kind === "moon" ? "moon-" : ""}${id}"]`)?.getBoundingClientRect();
+      if (b && card && kind !== "boost") {
+        const n = kind === "world" ? `Lv ${st.current.lv[id as WorldId]}` : kind === "moon" ? t.moon : `Lv ${st.current.up[id as UpId]}`;
+        addFx({ k: "lv", x: card.left - b.left + card.width / 2, y: card.top - b.top + 4, d: 1.1, n });
+      }
       if (hint && hint.kind === kind && "id" in hint && hint.id === id) setHint(null);
       setTick((k) => k + 1);
     } else sfx.nope();
@@ -757,6 +960,8 @@ export function Starseed({ locale }: { locale: Locale }) {
   const nextAt = sg < 4 ? stageAt(g, sg + 1) : null;
   const toAlign = g.nextAlign - g.st;
   const alignNow = nTuned > 0 && g.alignLeft <= 0 && Math.abs(toAlign) <= GOOD_S;
+  const urgent = nTuned > 0 && g.alignLeft <= 0 && toAlign > -GOOD_S && toAlign <= 3;
+  const comboX = race ? 1 : 1 + Math.floor(combo.current.v * 4);
   const endSkin = useMemo(() => cozyEnd({ kicker: t.tagline }), [t.tagline]);
   const showCard = phase === "menu" || menuOver;
   const raceOk = onlineMode(table, embedded, "race", o.race).length > 0;
@@ -841,7 +1046,14 @@ export function Starseed({ locale }: { locale: Locale }) {
                 </button>
                 <HopChip quiet className={s.hop} />
                 <div className={s.dust}>
-                  <div className={s.big}>{fmt(g.dust)}</div>
+                  <div ref={dustRef} className={`${s.big} ${bump ? (bump % 2 ? s.bumpA : s.bumpB) : ""}`}>
+                    {fmt(shown.current >= 0 ? shown.current : g.dust)}
+                    {comboX > 1 && (
+                      <span key={comboX} className={s.combo}>
+                        ×{comboX}
+                      </span>
+                    )}
+                  </div>
                   <div className={s.rate}>
                     <Dust /> <b>{t.dust}</b> <span>{fill(t.perSec, { n: fmt(totalRate(g)) })}</span>
                   </div>
@@ -906,7 +1118,7 @@ export function Starseed({ locale }: { locale: Locale }) {
               </div>
             )}
             {nTuned > 0 && (
-              <div className={`${s.panel} ${s.right} ${alignNow ? s.alignNow : ""}`} data-ss-low="">
+              <div className={`${s.panel} ${s.right} ${urgent ? s.alignNow : ""}`} data-ss-low="">
                 {g.alignLeft > 0 ? (
                   <>
                     <div className={s.k}>{fill(t.flare, { x: g.alignX })}</div>
@@ -918,17 +1130,18 @@ export function Starseed({ locale }: { locale: Locale }) {
                   <>
                     <div className={s.k}>{t.alignIn}</div>
                     <div className={s.clockBig}>{fmtSec(Math.max(0, toAlign))}</div>
+                    {urgent && <div className={s.tapNow}>{fx.tapNow}</div>}
                   </>
                 )}
               </div>
             )}
 
-            {starAt && g.taps < 20 && !alignNow && (
+            {starAt && g.taps < 20 && !urgent && (
               <div className={s.ring} style={{ left: starAt.x, top: starAt.y, width: Math.max(120, starAt.r * 3.4), height: Math.max(120, starAt.r * 3.4) }}>
                 <span className={s.ringLab}>{t.tapHint}</span>
               </div>
             )}
-            {alignNow && starAt && <div className={s.pulseRing} style={{ left: starAt.x, top: starAt.y, width: Math.max(120, starAt.r * 3.2), height: Math.max(120, starAt.r * 3.2) }} />}
+            {urgent && starAt && <div className={s.pulseRing} style={{ left: starAt.x, top: starAt.y, width: Math.max(120, starAt.r * 3.2), height: Math.max(120, starAt.r * 3.2) }} />}
             {cometAt && (
               <button type="button" className={`${s.comet} ${hint?.kind === "comet" ? s.hinted : ""}`} style={{ left: cometAt.x, top: cometAt.y }} onClick={(e) => onComet(e.clientX, e.clientY)}>
                 <span>{t.comet}</span>
@@ -945,6 +1158,53 @@ export function Starseed({ locale }: { locale: Locale }) {
               </span>
             ))}
 
+            <div className={s.fx} aria-hidden="true">
+              {fxList.current.map((f) =>
+                f.k === "fly" ? (
+                  <span key={f.id} className={s.fly} style={{ left: f.x, top: f.y, "--dx": `${f.dx}px`, "--dy": `${f.dy}px`, "--up": `${f.up}px`, "--d": `${f.d}s` } as CSSProperties}>
+                    <span className={f.gold ? s.sparkGold : s.spark} />
+                  </span>
+                ) : f.k === "sp" ? (
+                  <span key={f.id} className={s.sp} style={{ left: f.x, top: f.y, "--dx": `${f.dx}px`, "--dy": `${f.dy}px`, "--up": `${f.up}px` } as CSSProperties}>
+                    <span className={f.gold ? s.sparkGold : s.spark} />
+                  </span>
+                ) : f.k === "ring" ? (
+                  <span key={f.id} className={`${s.fxRing} ${f.gold ? s.fxRingGold : ""}`} style={{ left: f.x, top: f.y, width: f.w, height: f.w, "--d": `${f.d}s`, animationDelay: `${f.delay ?? 0}s` } as CSSProperties} />
+                ) : (
+                  <span key={f.id} className={s.lvPop} style={{ left: f.x, top: f.y }}>
+                    {f.n}
+                  </span>
+                ),
+              )}
+              {flash > 0 && <span key={flash} className={s.flash} />}
+              {stamp && (
+                <div key={stamp.id} className={s.stamp}>
+                  <b>{t.perfect}</b>
+                  <span>{fill(t.flare, { x: stamp.x })}</span>
+                </div>
+              )}
+              {cele && (
+                <div key={cele.id} className={s.cele}>
+                  <b>{cele.title}</b>
+                  {cele.sub && <span>{cele.sub}</span>}
+                </div>
+              )}
+            </div>
+            {shoot && (
+              <button
+                key={shoot.id}
+                type="button"
+                className={s.shoot}
+                style={{ left: shoot.x, top: shoot.y, "--dx": `${shoot.dx}px`, "--dy": `${shoot.dy}px`, "--d": `${shoot.d}s`, "--ang": `${(Math.atan2(shoot.dy, shoot.dx) * 180) / Math.PI}deg` } as CSSProperties}
+                aria-label={fx.shoot}
+                title={fx.shoot}
+                onClick={onShoot}
+              >
+                <span>
+                  <i />
+                </span>
+              </button>
+            )}
             <div className={s.toasts} role="status">
               {toasts.map((x) => (
                 <div key={x.id} className={`${s.toast} ${s["t_" + x.kind]}`}>
@@ -970,6 +1230,7 @@ export function Starseed({ locale }: { locale: Locale }) {
                     <div key={c.key} className={s.slot}>
                     <button
                       type="button"
+                      data-ss-card={c.key}
                       className={`${s.card} ${c.can ? s.can : ""} ${c.locked ? s.locked : ""} ${c.owned ? s.owned : ""} ${c.hinted ? s.hinted : ""}`}
                       disabled={!!c.locked || c.owned}
                       onClick={c.onBuy}
@@ -986,6 +1247,7 @@ export function Starseed({ locale }: { locale: Locale }) {
                     {c.moon && (
                       <button
                         type="button"
+                        data-ss-card={`moon-${c.key}`}
                         className={`${s.moonBtn} ${c.moon.can ? s.can : ""} ${c.moon.hinted ? s.hinted : ""}`}
                         disabled={!c.moon.can}
                         onClick={c.moon.onBuy}

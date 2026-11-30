@@ -5,7 +5,7 @@
  */
 import { osc, hiss } from "../shared/synth";
 
-let step = 0, lastTap = 0;
+let step = 0, lastTap = 0, landStep = 0, lastLand = 0;
 const PENT = [0, 2, 4, 7, 9, 12, 14, 16];
 const note = (base: number, semis: number) => base * Math.pow(2, semis / 12);
 
@@ -53,5 +53,37 @@ export const starSfx = {
     hiss({ f: 400, to: 120, q: 0.3, dur: 4, vol: 0.08, attack: 0.05 });
     osc({ type: "sine", f: 41, to: 30, dur: 3.5, vol: 0.1, attack: 0.02 });
     [130.8, 196, 261.6].forEach((f, i) => osc({ type: "sine", f, dur: 3, vol: 0.03, attack: 1.2, delay: 1.2 + i * 0.2 }));
+  },
+  /** a sparkle of stardust lands in the counter: a tiny glass tick, a little higher each time in a run */
+  land() {
+    const now = performance.now();
+    if (now - lastLand < 90) return;
+    landStep = now - lastLand > 900 ? 0 : (landStep + 1) % PENT.length;
+    lastLand = now;
+    osc({ type: "sine", f: note(1318.5, PENT[landStep]), dur: 0.07, vol: 0.012, attack: 0.002 });
+  },
+  /** a shooting star crosses the sky */
+  shoot() {
+    hiss({ f: 3800, to: 7000, q: 1.6, dur: 0.9, vol: 0.016, attack: 0.25 });
+    osc({ type: "sine", f: 1760, to: 2093, dur: 0.5, vol: 0.012, attack: 0.08, delay: 0.1 });
+  },
+  /** caught it: a quick bright run */
+  catchStar() {
+    [0, 4, 7, 12, 16].forEach((s, i) => osc({ type: "sine", f: note(880, s), dur: 0.28, vol: 0.026, attack: 0.002, delay: i * 0.045 }));
+    hiss({ f: 6000, to: 3000, q: 1, dur: 0.35, vol: 0.012, attack: 0.01 });
+  },
+  /** the last seconds before an alignment */
+  tick(last: boolean) {
+    osc({ type: "sine", f: last ? 1046.5 : 784, dur: 0.09, vol: 0.03, attack: 0.002 });
+  },
+  /** a perfect alignment: a low swell under the flare chord */
+  perfect() {
+    osc({ type: "sine", f: 110, to: 55, dur: 1.8, vol: 0.06, attack: 0.02 });
+    [0, 7, 12, 16, 19, 24].forEach((s, i) => osc({ type: "triangle", f: note(523.25, s), dur: 1.4, vol: 0.022, attack: 0.01, delay: 0.08 + i * 0.07, lp: 3200 }));
+  },
+  /** a level bought: a bell above the knock */
+  level() {
+    osc({ type: "sine", f: 1046.5, dur: 0.35, vol: 0.022, attack: 0.002, delay: 0.06 });
+    osc({ type: "sine", f: 1568, dur: 0.4, vol: 0.016, attack: 0.002, delay: 0.12 });
   },
 };

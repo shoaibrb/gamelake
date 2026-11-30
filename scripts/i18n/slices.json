@@ -449,6 +449,9 @@
   "src/games/starbattle/strings.ts": [
    "sbStrings"
   ],
+  "src/games/starseed/fx.ts": [
+   "FX"
+  ],
   "src/games/starseed/strings.ts": [
    "starseedStrings"
   ],

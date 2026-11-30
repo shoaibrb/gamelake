@@ -1094,3 +1094,303 @@
     font-size: 44px;
   }
 }
+
+/* ---- effects (30 Nov 2026, the approved "more happening" mockup): over the system and the dock, under the cards */
+.big {
+  position: relative;
+  align-self: flex-start;
+}
+.bumpA {
+  animation: ssBumpA 0.26s ease-out;
+}
+.bumpB {
+  animation: ssBumpB 0.26s ease-out;
+}
+@keyframes ssBumpA {
+  40% {
+    scale: 1.06;
+  }
+}
+@keyframes ssBumpB {
+  40% {
+    scale: 1.06;
+  }
+}
+.combo {
+  position: absolute;
+  left: 100%;
+  top: -4px;
+  margin-left: 10px;
+  padding: 2px 9px 1px;
+  border-radius: 999px;
+  background: #ffd58a;
+  color: #1b1206;
+  font-size: 16px;
+  letter-spacing: 0;
+  text-shadow: none;
+  white-space: nowrap;
+  animation: ssIn 0.3s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+@keyframes ssIn {
+  0% {
+    scale: 0.5;
+    opacity: 0;
+  }
+}
+.tapNow {
+  margin-top: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--gold);
+}
+.right.alignNow {
+  animation: ssUrg 0.5s ease-in-out infinite alternate;
+}
+@keyframes ssUrg {
+  to {
+    box-shadow: 0 0 44px rgba(255, 213, 138, 0.6);
+  }
+}
+.fx {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  overflow: hidden;
+}
+.spark,
+.sparkGold {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0 30%, #bcd6ff 55%, rgba(140, 180, 255, 0) 72%);
+  box-shadow: 0 0 8px 2px rgba(170, 200, 255, 0.7);
+}
+.sparkGold {
+  width: 9px;
+  height: 9px;
+  margin: -4.5px 0 0 -4.5px;
+  background: radial-gradient(circle, #fff 0 30%, #ffe3a6 55%, rgba(255, 200, 110, 0) 72%);
+  box-shadow: 0 0 10px 3px rgba(255, 205, 120, 0.8);
+}
+/* across in a straight line, up and down in an arc */
+.fly {
+  position: absolute;
+  animation: ssX var(--d) linear forwards;
+}
+.fly > span {
+  animation: ssY var(--d) cubic-bezier(0.3, 0, 0.7, 1) forwards;
+}
+@keyframes ssX {
+  to {
+    transform: translateX(var(--dx));
+  }
+}
+@keyframes ssY {
+  40% {
+    transform: translateY(var(--up));
+  }
+  100% {
+    transform: translateY(var(--dy)) scale(0.6);
+    opacity: 0.6;
+  }
+}
+.sp {
+  position: absolute;
+  animation: ssSp 0.6s cubic-bezier(0.2, 0.7, 0.4, 1) forwards;
+}
+@keyframes ssSp {
+  45% {
+    transform: translate(calc(var(--dx) * 0.6), var(--up));
+  }
+  100% {
+    transform: translate(var(--dx), var(--dy));
+    opacity: 0;
+  }
+}
+.fxRing {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid rgba(220, 232, 255, 0.85);
+  box-shadow: 0 0 18px rgba(190, 210, 255, 0.45);
+  translate: -50% -50%;
+  animation: ssRing var(--d) ease-out both;
+}
+.fxRingGold {
+  border-color: rgba(255, 213, 138, 0.9);
+  box-shadow: 0 0 22px rgba(255, 190, 100, 0.5);
+}
+@keyframes ssRing {
+  0% {
+    scale: 0.15;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  100% {
+    scale: 1;
+    opacity: 0;
+  }
+}
+.lvPop {
+  position: absolute;
+  translate: -50% -100%;
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  color: #ffd58a;
+  text-shadow: 0 2px 10px #000, 0 0 16px rgba(255, 200, 110, 0.6);
+  white-space: nowrap;
+  animation: ssLv 1.1s ease-out forwards;
+}
+@keyframes ssLv {
+  0% {
+    transform: translateY(6px) scale(0.7);
+    opacity: 0;
+  }
+  15% {
+    transform: none;
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-40px);
+    opacity: 0;
+  }
+}
+.flash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 45%, #fffaf0, rgba(255, 236, 200, 0.6) 45%, rgba(255, 220, 170, 0) 80%);
+  opacity: 0;
+  animation: ssFlash 0.7s ease-out;
+}
+@keyframes ssFlash {
+  10% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.stamp,
+.cele {
+  position: absolute;
+  left: 50%;
+  top: 30%;
+  translate: -50% -50%;
+  width: calc(100% - 40px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-weight: 700;
+  animation: ssStamp 2.6s ease forwards;
+}
+.stamp b,
+.cele b {
+  font-size: clamp(30px, 6vmin, 52px);
+  line-height: 1.05;
+  color: #fff;
+  text-shadow: 0 0 30px rgba(255, 214, 140, 0.9), 0 4px 20px rgba(0, 0, 0, 0.6);
+}
+.stamp span,
+.cele span {
+  margin-top: 6px;
+  font-size: clamp(20px, 3.6vmin, 32px);
+  color: #ffd58a;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.7);
+}
+.cele {
+  animation-duration: 3.6s;
+}
+@keyframes ssStamp {
+  0% {
+    scale: 1.8;
+    opacity: 0;
+  }
+  12% {
+    scale: 1;
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+/* a shooting star: a bright head with a tail, crossing the sky; tap it */
+.shoot {
+  position: absolute;
+  z-index: 5;
+  width: 72px;
+  height: 72px;
+  margin: -36px 0 0 -36px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
+  animation: ssShoot var(--d) linear forwards;
+}
+.shoot > span {
+  position: absolute;
+  inset: 0;
+}
+.shoot i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  margin: -7px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0 35%, #ffe9c0 60%, rgba(255, 220, 160, 0) 75%);
+  box-shadow: 0 0 14px 6px rgba(255, 230, 190, 0.8), 0 0 0 10px rgba(255, 230, 190, 0.12);
+}
+.shoot i::after {
+  content: "";
+  position: absolute;
+  right: 50%;
+  top: 50%;
+  width: 120px;
+  height: 3px;
+  margin-top: -1.5px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, rgba(255, 240, 210, 0), rgba(255, 240, 210, 0.95));
+  transform-origin: 100% 50%;
+  rotate: var(--ang);
+}
+@keyframes ssShoot {
+  0% {
+    transform: none;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--dx), var(--dy));
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fly,
+  .sp,
+  .flash,
+  .right.alignNow {
+    animation: none;
+  }
+  .fly,
+  .sp {
+    display: none;
+  }
+}

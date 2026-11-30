@@ -1918,6 +1918,14 @@ planet maps (27 Nov 2026, Shoaib: no art that needs a credit: Earth from NASA's 
 - Tests `/home/claude/tests/starseed/play.py pc|ph` (out/ on 8791), `late.py pc|ph` (a saved blue giant: drag into tune, Star tab,
   supernova, System 2), `net.py` (two browsers on wrangler dev 8788 + pages dev 8790 to both end cards). Guide how-to-play-starseed (en),
   page guides in 12 (`/home/claude/tools/starseed/guides.py`).
+- Juice (30 Nov 2026, Shoaib approved the mockup "Starseed: more happening"): every owned world sends stardust sparkles from where it
+  is NOW (`screenOf(id)` each tick, so they follow the orbits) into the counter, which rolls up and bumps (`stepFx` from the clock,
+  fx layer z-index 4 over the dock); a tap bursts and flies in, quick taps climb a combo ×2–×5 (solo, extra via `gift`); a shooting
+  star crosses the sky every 30–50 s (solo, tap = 20 s of stardust, `SHOOT_PAY_S`); the last 3 s before an alignment tick and the
+  panel and star pulse ("Tap the star now!"); a perfect alignment flashes, rings out of the star and round every world, and stamps
+  "Perfect alignment ×10 flare"; a buy lights the world's orbit (`System.lightUp`), bursts it and pops "Lv n" over its card; a new
+  stage is big words over the system. Words `fx.ts` (12 locales). Test hooks `__ss.shoot()`, `__ss.perfect()`; test
+  `/home/claude/tests/starseed/juice.py pc|ph` (out/ on 8791).
 
 ## Candy Counter (idle clicker 3, sweet shop, 27 Nov 2026)
 `src/games/candycounter/` (id `candycounter`, /games/candy-counter/ in every language, `indexIn: ["en"]`; genre `idle`). Shoaib approved the

@@ -49,6 +49,8 @@ export type System = {
   hint: (id: WorldId | null, r?: number) => void;
   /** the star explodes (the page swaps the look after) */
   nova: () => void;
+  /** a world just levelled up: its orbit lights up and the world swells for a moment */
+  lightUp: (id: WorldId) => void;
   zoom: (f: number) => void;
   /** free room at the top and bottom of the view (px), so the system centres between the HUD's bars */
   insets: (top: number, bottom: number, right?: number) => void;
@@ -203,7 +205,7 @@ export async function mountSystem(root: HTMLElement, host: Host, onProgress?: (p
   const starCol = new THREE.Color();
 
   // ---- planets, their rings, moons and orbits
-  type P = { id: WorldId; g: THREE.Group; body: THREE.Mesh; mat: THREE.ShaderMaterial; clouds?: THREE.Mesh; moon: THREE.Mesh; orbit: THREE.LineLoop; ang: number; r: number; on: boolean };
+  type P = { id: WorldId; g: THREE.Group; body: THREE.Mesh; mat: THREE.ShaderMaterial; clouds?: THREE.Mesh; moon: THREE.Mesh; orbit: THREE.LineLoop; ang: number; r: number; on: boolean; lit: number; baseOp: number; baseCol: THREE.Color };
   const sphere = new THREE.SphereGeometry(1, tier === 0 ? 32 : 56, tier === 0 ? 20 : 36);
   const planetMat = (map: THREE.Texture, id: WorldId | "moon", cloud = false) =>
     new THREE.ShaderMaterial({
@@ -225,6 +227,7 @@ export async function mountSystem(root: HTMLElement, host: Host, onProgress?: (p
     return new THREE.BufferGeometry().setFromPoints(pts);
   })();
   const planets = new Map<WorldId, P>();
+  const LIT = new THREE.Color(0xfff1c8);
   for (const w of WORLDS) {
     const g = new THREE.Group();
     const mat = planetMat(MAP[w.id], w.id);
@@ -258,7 +261,7 @@ export async function mountSystem(root: HTMLElement, host: Host, onProgress?: (p
     const orbit = new THREE.LineLoop(orbitGeo, new THREE.LineBasicMaterial({ color: 0x9fb4e0, transparent: true, opacity: 0.22, depthWrite: false }));
     g.visible = orbit.visible = false;
     scene.add(g, orbit);
-    planets.set(w.id, { id: w.id, g, body, mat, clouds, moon, orbit, ang: hash(5, w.r0 * 7) * Math.PI * 2, r: w.r0, on: false });
+    planets.set(w.id, { id: w.id, g, body, mat, clouds, moon, orbit, ang: hash(5, w.r0 * 7) * Math.PI * 2, r: w.r0, on: false, lit: 0, baseOp: 0.22, baseCol: new THREE.Color(0x9fb4e0) });
   }
 
   // ghost orbit (dragging) and Teach me's dashed orbit
@@ -370,8 +373,10 @@ export async function mountSystem(root: HTMLElement, host: Host, onProgress?: (p
       if (on) outer = Math.max(outer, l.r[w.id] + SIZE[w.id] * 2.6 * 1.6);
       const some = l.tuned.includes(w.id), all = some && (l.full ?? l.tuned).includes(w.id);
       const om = p.orbit.material as THREE.LineBasicMaterial;
-      om.color.set(all ? 0xffd58a : some ? 0xd9c8a8 : 0x9fb4e0);
-      om.opacity = all ? 0.55 : some ? 0.32 : 0.22;
+      p.baseCol.set(all ? 0xffd58a : some ? 0xd9c8a8 : 0x9fb4e0);
+      p.baseOp = all ? 0.55 : some ? 0.32 : 0.22;
+      om.color.copy(p.baseCol);
+      om.opacity = p.baseOp;
     }
     belt.visible = l.stage >= 2;
     // the belt may run off the edges: the worlds are what must fit
@@ -461,7 +466,13 @@ export async function mountSystem(root: HTMLElement, host: Host, onProgress?: (p
         const ma = st * 0.9 + n;
         p.moon.position.set(Math.cos(ma) * SIZE[id] * 2, Math.sin(ma) * SIZE[id] * 0.3, Math.sin(ma) * SIZE[id] * 2);
         p.orbit.scale.setScalar(p.r);
-        p.g.scale.setScalar(planetK());
+        if (p.lit > 0) {
+          p.lit = Math.max(0, p.lit - dt * 1.1);
+          const om = p.orbit.material as THREE.LineBasicMaterial;
+          om.opacity = p.baseOp + (1 - p.baseOp) * p.lit;
+          om.color.copy(p.baseCol).lerp(LIT, p.lit);
+        }
+        p.g.scale.setScalar(planetK() * (1 + 0.3 * p.lit * p.lit));
       }
     }
     belt.rotation.y = st * 0.01;
@@ -709,6 +720,10 @@ export async function mountSystem(root: HTMLElement, host: Host, onProgress?: (p
     },
     nova() {
       novaK = 1;
+    },
+    lightUp(id) {
+      const p = planets.get(id);
+      if (p) p.lit = 1;
     },
     zoom(f) {
       zoomTo = clampZoom(zoomTo * f);

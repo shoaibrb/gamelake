@@ -240,6 +240,8 @@ export function stage(s: State): Stage {
 /** starseeds a supernova would give now */
 export const seedsFor = (s: State) => (s.mass < stageAt(s, 4) ? 0 : Math.floor(3 * Math.pow(s.mass / stageAt(s, 4), 0.62) * Math.pow(1.6, s.systems) + 1e-9));
 
+/** Extra stardust from looks-only fun on this device (the tap combo, shooting stars): solo only, never in a race. */
+export const gift = (s: State, n: number) => gain(s, n);
 function gain(s: State, n: number) {
   s.dust += n;
   s.mass += n;
