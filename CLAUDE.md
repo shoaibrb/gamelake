@@ -1450,17 +1450,16 @@ last plug). Room frame (`ROOMS.isolation`, cobalt bar, gold line, Fraunces; no m
   Normal, `turnS` 40, first mover swaps by round, one set a round); seat 1 sees the board turned so its piece is at the bottom.
 - Guide how-to-play-isolation (en), page guides in 12. Cover `/home/claude/tools/isolation/cover/make.py`. Tests `/home/claude/tests/isolation/play.py
   pc|ph en|tr|ja` (out/ on 8791, a bot to the end card, Next set), `teach.py`, `net.py` (wrangler dev 8788 + pages dev 8790, both end cards).
-- "Tile frieze" redesign (30 Nov 2026, Shoaib approved the canvas https://claude.ai/artifact/3sGsWEBCQMPujnddU1bc91; built as drawn):
-  room `flat` + `floatBar` (glazed cobalt tile buttons, room.module.css), the Iznik board on a deep cobalt wall. A frieze of
-  border tiles across the top holds both medallions (face, flag, status, set dots, the clock online, a big "ways out") with the
-  two steps between them (1 Move · 2 Block, the current one gold) and one line; phones: their medallion, the board, yours,
-  the steps, the buttons. Own start screen `IsoStart.tsx` (the board with a turquoise glazed Play piece in its middle that bobs
-  with a glint, Match 1/3/5 `gl-isolation-sets`, friend code ticket, Same device). NO difficulty: Play = quick match (fillers)
-  or Hops at Easy without a table server; Same device = 2 with Undo and Hops' hint. The end shows on the board (the trapped
-  piece cracks, 1st/2nd on the medallions, a glazed plaque with Rematch / New opponent / Menu); a set won mid-match gets a
-  plaque with Next set. Online: one set a round, the dots show the table's score. Plugin takes `act {resign: true}`
-  (`State.resigned`). `Board.tsx` (tiles as buttons, pieces slide), words `ui.ts`, sounds `sounds.ts` (`isoSfx`).
-  Tests `/home/claude/t/iso/play.py pc|ph|ph_same` (out/ on 8791), `net.py` (wrangler dev 8788 + pages dev 8790).
+- "Stone & sunflower" look (1 Dec 2026, Shoaib approved the canvas https://claude.ai/artifact/3sGsWEBCQMPujnddU1bc91 after the cobalt
+  "Tile frieze" was too hard on the eyes; colour set C2 of four): pale stone floor, a stone tray of raised white tiles, a blocked tile
+  is a dark pit (their last block gets a sunflower ring), step dots are dark, Hops' hint is a dashed teal ring. YOUR piece is the
+  sunflower dome and the other side's teal, whatever the seat (`Board` prop `you`, `data-you`; Letter side 0 = you). Computers:
+  Move · Block steps on top, their card left of the board, yours right (vertical cards via `@container iso (min-width: 700px)`),
+  Resign bottom right; phones: their card, board, yours, steps, buttons. Room `flat` + `floatBar`, round white buttons and a paper chat
+  (room.module.css), room theme `light`. Everything else (start screen, Play = your piece bobbing with a glint, Match 1/3/5, friend
+  code, Same device, end on the board with a plaque, plugin `act {resign: true}`) as the Tile frieze had it. Words `ui.ts`, sounds
+  `sounds.ts` (`isoSfx`). Tests `/home/claude/t/iso/play.py pc|ph|ph_same` (out/ on 8791), `fs.py`, `net.py` (wrangler dev 8788 +
+  pages dev 8790). Page guides still describe Easy/Normal/Hard vs Hops (stale since the Tile frieze).
 
 ## Tower Defense (23 Nov 2026)
 `src/games/towerdefense/` (id `towerdefense`, /games/tower-defense/ in every language; ja タワーディフェンス, ko 타워 디펜스; Ahrefs in games.ts and the
