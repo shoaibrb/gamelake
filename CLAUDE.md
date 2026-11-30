@@ -609,6 +609,11 @@ Each has its own track (`rooms.ts` tunes, names in `ROOM_STRINGS.tracks`, RMS ~0
   Play = `quickMatch(false, players, {size})` (fillers fill the seats) or local personas without a table server; Same device = 2–4
   on one device with Undo and Hops' hint. The end is written on the score page (Final score, WIN stamp, Rematch / New opponent /
   Menu), no end card. Quiet sounds `audio.ts` (`dbSfx`), no music, no fireworks. Option `size` on the table (`dotsandboxes` meta).
+- Frame height on computers (30 Nov 2026, Shoaib: Chinese Checkers' and Morris' frames ended ~65 px above the covers column):
+  the board games' `--gh` formula (… `- 65px`) guesses the column's height; RoomFrame measures the miss and carries it in
+  `--side-fix` (added inside every formula), so the frame ends exactly where the column ends. A new game sized from that formula
+  adds `+ var(--side-fix, 0px)`. Floating bars (`floatBar`) sit under the notch in full screen (`top: env(safe-area-inset-top)`).
+  Chinese Checkers' top and bottom seat cards are mirror images placed from the point's geometry (`--tip-x`/`--tip-y`), one width on phones.
 - Friend code on the start screen (30 Nov 2026, Shoaib: "like couple games"): `useFriendCode` (`src/games/shared/friendCode.ts`, words
   `FRIEND_WORDS` 12 locales) makes a private table as the start screen shows (not for crawlers, not when the page came from a
   `?table=`/`?play=` link), sends option changes to it, remakes it when the seat count changes, after 50 min or when it closes, and

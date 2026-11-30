@@ -838,7 +838,7 @@ export function Morris({ locale }: { locale: Locale }) {
     lineT = big;
     lineS = over.resigned ?? over.reason;
   } else if (finding) {
-    lineT = u.finding;
+    // the board's middle square already says it; the line under the board stays empty (Cancel only)
   } else if (myTurn) {
     if (phase === "take") {
       lineT = u.lineTake;

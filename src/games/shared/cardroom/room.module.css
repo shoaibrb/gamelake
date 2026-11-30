@@ -904,7 +904,7 @@
 @media (min-width: 1100px) {
   :global(html:not(.gl-full)) .room:is([data-room="chess"], [data-room="checkers"], [data-room="reversi"]) .rail[data-flat]:has(> .chatSlot:not(:empty)) {
     --t: calc((clamp(320px, 27vw, 408px) - 24px) / 3);
-    --chat-bs: calc(max(250px, 2 * var(--t) + 12px) + 3 * var(--t) + 38px - 65px - 104px);
+    --chat-bs: calc(max(250px, 2 * var(--t) + 12px) + 3 * var(--t) + 38px - 65px + var(--side-fix, 0px) - 104px);
   }
 }
 
@@ -925,6 +925,11 @@
 }
 .bar[data-float] > * {
   pointer-events: auto;
+}
+/* full screen on a phone: the floating buttons sit under the status bar's notch, not behind it (the room's own
+   padding-top keeps the table clear; this bar is placed absolutely, so it needs the inset itself) */
+.room[data-gl-whole] > .bar[data-float] {
+  top: env(safe-area-inset-top);
 }
 .bar[data-float] .titles {
   position: absolute;

@@ -313,6 +313,49 @@ export function RoomFrame({
     return () => ro.disconnect();
   }, []);
 
+  // On a computer's game page the covers column stands beside the game: the board games size their box from a CSS guess
+  // of that column's height (`--gh` … - 65px), which misses by the bar strip (floating bars have none) and by every change
+  // to the column. --side-fix carries what's left over, measured, so the frame ends exactly where the column ends. It
+  // adds up the misses (each measure sees the box after the last fix), so it settles at 0 and never swings.
+  const rootRef = ctl.rootProps.ref;
+  useEffect(() => {
+    const box = rootRef.current;
+    const side = document.querySelector<HTMLElement>("[data-game-side]");
+    if (!box || !side || typeof ResizeObserver === "undefined") return;
+    let fix = 0;
+    let raf = 0;
+    const set = (v: number) => {
+      if (v === fix) return;
+      fix = v;
+      if (v) box.style.setProperty("--side-fix", `${v}px`);
+      else box.style.removeProperty("--side-fix");
+    };
+    const measure = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        if (document.documentElement.classList.contains("gl-full") || window.innerWidth < 1100) return set(0);
+        const a = box.getBoundingClientRect();
+        const b = side.getBoundingClientRect();
+        if (b.left < a.right - 1 || Math.abs(b.top - a.top) > 40) return set(0);
+        const d = Math.round(b.bottom - a.bottom);
+        if (Math.abs(d) >= 1) set(Math.max(-320, Math.min(320, fix + d)));
+      });
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(side);
+    ro.observe(box);
+    const mo = new MutationObserver(measure);
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    window.addEventListener("resize", measure);
+    return () => {
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+      mo.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, [rootRef]);
+
   // the online table's score, chat and menu in the bar, and its chat panel beside the table (OnlineBar `plates`)
   const [toolsEl, setToolsEl] = useState<HTMLElement | null>(null);
   const [chatEl, setChatEl] = useState<HTMLElement | null>(null);
