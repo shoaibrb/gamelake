@@ -75,6 +75,8 @@ export type GameMeta = {
    * found or opened by POST /rt/room (no quick match: you drop straight into a room near you).
    */
   dropIn?: boolean;
+  /** Typed chat at its quick-match tables too (same filter, account and age gates, reports): Ludo, whose Play is a 4-seat quick table. */
+  quickChat?: boolean;
 };
 
 /** Every game that can be played at an online table. */
@@ -126,7 +128,7 @@ export const TABLE_GAMES = {
   nonograms: { kind: "race", seats: { min: 2, max: 2 }, race: "first" },
   battleship: { kind: "turn", seats: { min: 2, max: 2 }, turnS: 30 },
   dominoes: { kind: "turn", seats: { min: 2, max: 2 } },
-  ludo: { kind: "turn", seats: { min: 2, max: 4 }, turnS: 20 },
+  ludo: { kind: "turn", seats: { min: 2, max: 4 }, turnS: 20, quickChat: true },
   watersort: { kind: "race", seats: { min: 2, max: 2 }, race: "first" },
   jigsaw: { kind: "race", seats: { min: 2, max: 2 }, race: "first" },
   "2048": { kind: "race", seats: { min: 2, max: 2 }, race: "score", duration: 180 },

@@ -580,6 +580,10 @@
   .table {
     --bs: calc(100cqw - 24px);
     height: auto;
+    /* on the page the frame is as tall as the start screen needs (title, the board across the width, the ways to play),
+       so the start and finding screens never squeeze the board; the game sits in the middle of it */
+    min-height: max(600px, calc(100svh - 230px));
+    justify-content: center;
     padding: 12px;
     display: flex;
     flex-direction: column;
@@ -1052,7 +1056,7 @@
 }
 
 /* upright or narrow: title, the board across the width, the ways to play under it */
-@container (max-aspect-ratio: 6/5), (max-width: 760px) {
+@container (max-aspect-ratio: 6/5) or (max-width: 760px) {
   .startIn {
     --sb: min(calc(100cqw - 24px), calc(100cqh - 300px));
     display: flex;

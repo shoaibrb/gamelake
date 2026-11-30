@@ -536,7 +536,9 @@ Each has its own track (`rooms.ts` tunes, names in `ROOM_STRINGS.tracks`, RMS ~0
   the Finding screen (`findLayer`, portalled into the room) shows players sitting down one by one. No table server (static, embeds)
   = three personas on this device (`newBots`, practice). Seats are cards at the board's corners (`pod`, by display seat: you bottom
   left), the one playing holds the die and the line; phones stack them above/below the board (yours wide). Teach me only in Friends
-  here. No music; ElevenLabs sounds in `public/ludo/snd/` (SOURCE.txt) through `audio.ts` (`ludoSfx`, synth until loaded). Board:
+  here. Typed chat at its quick tables too (`GameMeta.quickChat`, the approved mockup has it; same filter and gates as private
+  tables). Never use a comma list in `@container` (`(a), (b)`): Safari drops the whole rule (30 Nov 2026 it broke Ludo's phone
+  start screen on iPhones); write `(a) or (b)`. No music; ElevenLabs sounds in `public/ludo/snd/` (SOURCE.txt) through `audio.ts` (`ludoSfx`, synth until loaded). Board:
   Online only (`BOARD_TABS.ludo = []`). Test hook `__ludoEnd(winner)` with `__GL_TEST__`. Tests `/home/claude/tests/ludo/look.py`,
   `end.py pc|ph|pcfull|phfull` (out/ on 8791), `net.py` (wrangler dev 8788 + pages dev 8790: two browsers land on one table with 2 fillers).
 - 4 in a Row (30 Nov 2026, Shoaib approved the canvas "4 in a Row: start, game, online and chat",

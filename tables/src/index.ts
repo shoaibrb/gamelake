@@ -174,6 +174,11 @@ const json = (data: unknown, status = 200) =>
   new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json" } });
 const rand = () => Math.random();
 
+
+/** Typed chat: private tables, and the quick tables of games whose approved design has it (Ludo: Play is a 4-seat quick table). */
+function talks(s: Pick<State, "invite" | "game">) {
+  return !!s.invite || !!metaOf(s.game).quickChat;
+}
 export class Table extends DurableObject<Env> {
   private s: State | null = null;
   private lastEmote = new Map<string, number>();
@@ -496,7 +501,7 @@ export class Table extends DurableObject<Env> {
       p.ih = ih && /^[A-Za-z0-9_-]{24}$/.test(ih) ? ih : undefined;
       const cc = (req.headers.get("x-cc") ?? "").toUpperCase();
       p.cc = /^[A-Z]{2}$/.test(cc) && !NO_FLAG.has(cc) && cc !== "XX" && cc !== "T1" ? cc : undefined;
-      if (s.invite) await this.gate(p).catch(() => undefined);
+      if (talks(s)) await this.gate(p).catch(() => undefined);
     }
     // one live connection per player: a new tab replaces the old one
     for (const old of this.ctx.getWebSockets(uid)) {
@@ -525,7 +530,7 @@ export class Table extends DurableObject<Env> {
     else if (s.status === "waiting" && s.room) this.start(s);
     await this.save();
     this.broadcast();
-    if (s.invite && s.chat?.length) server.send(JSON.stringify({ t: "chatlog", items: s.chat } satisfies ServerMsg));
+    if (talks(s) && s.chat?.length) server.send(JSON.stringify({ t: "chatlog", items: s.chat } satisfies ServerMsg));
     return ok();
   }
 
@@ -1212,7 +1217,7 @@ export class Table extends DurableObject<Env> {
     const note = (n: ChatNote) => ws.send(JSON.stringify({ t: "chatnote", n } satisfies ServerMsg));
     const p = s.seats[seat];
     const db = this.env.DB;
-    if (!s.invite || !p || p.bot || !db) return;
+    if (!talks(s) || !p || p.bot || !db) return;
     const text = raw.replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]/g, " ").replace(/\s+/g, " ").trim();
     if (!text) return;
     if (text.length > CHAT_MAX) return note({ k: "long" });
@@ -1281,7 +1286,7 @@ export class Table extends DurableObject<Env> {
     const by = s.seats[seat];
     const them = s.seats[to];
     // only accounts report (guest accounts cost nothing to make, and two reports hold someone's chat)
-    if (!s.invite || !db || !by?.acct || !them || to === seat || them.bot || them.uid.startsWith("hop-")) return;
+    if (!talks(s) || !db || !by?.acct || !them || to === seat || them.bot || them.uid.startsWith("hop-")) return;
     if (!(REPORT_REASONS as readonly string[]).includes(reason)) return;
     await ensureChat(db);
     const at = Math.floor(Date.now() / 1000);
@@ -1491,7 +1496,7 @@ export class Table extends DurableObject<Env> {
       invite: s.invite,
       now: Date.now(),
     };
-    if (s.invite) v.chat = s.seats[you]?.chat ?? { can: "guest" };
+    if (talks(s)) v.chat = s.seats[you]?.chat ?? { can: "guest" };
     if (meta.kind === "turn" && s.round > 0 && s.g !== null) {
       const plug = this.turnPlugin(s);
       v.turn = plug.turn(s.g);
