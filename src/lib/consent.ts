@@ -197,7 +197,16 @@ export function openConsent() {
   if (cmpOn) {
     const w = window as unknown as { googlefc?: GoogleFc };
     w.googlefc = w.googlefc || {};
-    (w.googlefc.callbackQueue = w.googlefc.callbackQueue || []).push(() => w.googlefc?.showRevocationMessage?.());
+    let shown = false;
+    (w.googlefc.callbackQueue = w.googlefc.callbackQueue || []).push(() => {
+      if (!w.googlefc?.showRevocationMessage) return;
+      shown = true;
+      w.googlefc.showRevocationMessage();
+    });
+    // Google's script blocked (ad blockers) or slow: our own banner instead, so the link never does nothing
+    setTimeout(() => {
+      if (!shown) window.dispatchEvent(new Event(CONSENT_EVENT));
+    }, 1500);
     return;
   }
   window.dispatchEvent(new Event(CONSENT_EVENT));

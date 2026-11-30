@@ -127,7 +127,10 @@ export function ConsentBanner({ locale }: { locale: Locale }) {
   const t = TEXT[locale];
 
   useEffect(() => {
-    if (isIgnored()) return;
+    // the footer's "Cookie settings" reopens it for everyone, team browsers included; only the first ask skips them
+    const reopen = () => setOpen(true);
+    window.addEventListener(CONSENT_EVENT, reopen);
+    if (isIgnored()) return () => window.removeEventListener(CONSENT_EVENT, reopen);
     let alive = true;
     // EU/EEA, UK, Switzerland: Google's banner instead of this one once Admin › Ads switches it on (src/lib/adSettings.ts)
     Promise.all([region(), loadSiteConfig()]).then(([r, cfg]) => {
@@ -143,8 +146,6 @@ export function ConsentBanner({ locale }: { locale: Locale }) {
         else loadAnalytics(true);
       } else loadAnalytics();
     });
-    const reopen = () => setOpen(true);
-    window.addEventListener(CONSENT_EVENT, reopen);
     return () => {
       alive = false;
       window.removeEventListener(CONSENT_EVENT, reopen);
