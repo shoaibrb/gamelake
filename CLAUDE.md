@@ -2072,9 +2072,16 @@ The frame itself is noindex + no-cache in public/_headers.
 - Firing: the gun fires by itself while the crosshair is on a live target (`aimOnTarget`, 0.12 s grace); a mouse click/hold fires
 - Phones aim like a trackpad (30 Nov 2026, Shoaib: a finger on the range hid the enemies): a drag anywhere on the range
   moves the crosshair by the finger's travel × `PAD_SENS` 1.2 (`padStart`/`padMove`), with light aim assist (`assistTarget`:
-  within ~1.6 body widths of a head the crosshair moves at 0.55 and drifts toward the head). A touch player's first mission
-  shows the aim pad strip, a moving thumb and "Drag here to aim" (`drawPadTip`) until they have dragged 160 px; then `S.pad`
-  = 1 (saved, account too) and it never shows again. Mouse aiming is unchanged. The page pads the full-screen frame with the safe areas (notch, home bar).
+  within ~1.6 body widths of a head the crosshair moves at 0.55 and drifts toward the head). Mouse aiming is unchanged.
+  The page pads the full-screen frame with the safe areas (notch, home bar).
+- On-screen guide (30 Nov 2026, Shoaib approved the canvas https://claude.ai/artifact/KbYtXq55f7TgzTfhzEWcho, "a bit faster",
+  "always on first load and whenever weapons can be upgraded"): a drawn hand (`drawHand`, white with ink outline and an orange
+  cuff) taps or drags, with a card ("Step n of 5" the first time each step shows this visit, counted in the order met; Skip tips
+  ends it for the visit). `pickTip` decides from what's on screen: aim (until a kill or a 160 px pad drag this load; touch =
+  the dashed pad strip, mouse = the hand slides onto the nearest head), supply box, ARMORY (menu, end card, top bar or dock)
+  when a pair / box / affordable gun / ammo upgrade waits, inside the armory the drag from a gun to its twin, Buy, the Ammo tab
+  and its button, Back to guns. A tip left alone `TIP_SHOW` 12 s rests `TIP_REST` 25 s. Nothing saved: every load walks
+  through again. Timings `TAP_S` 1.15, `DRAG_S` 1.8. Test hook `__ar.guide`.
   too; a finger only aims (it never wastes rounds on walls). Phones' only action button is Reload.
 - Coins (29 Nov 2026, Shoaib: "shooting targets has no reward"): every kill pays at once (5 · 1.14^(m−1) · kind pay), ×2 headshot,
   × streak (`streakMult`: +0.25 every 3 kills without taking a hit, up to ×2.5); failing keeps every coin; clearing adds the bonus

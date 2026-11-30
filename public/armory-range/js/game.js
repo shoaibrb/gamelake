@@ -514,7 +514,7 @@ function kill(e, head, oneShot) {
   const base = duel ? 0 : 5 * payScale(curM) * KINDS[e.kind].pay;
   streak++;
   const sm = streakMult(), hm = head ? 2 : 1, pay = Math.round(base * hm * sm);
-  S.coins += pay; pot += pay; S.kills++;
+  S.coins += pay; pot += pay; S.kills++; G.kills++;
   if (run) {
     run.kills++; if (head) run.heads++;
     run.killPay += base; run.headPay += head ? base : 0; run.streakPay += base * hm * (sm - 1); run.coins += pay;
@@ -624,6 +624,7 @@ cv.addEventListener("pointerdown", (ev) => {
   const p = pos(ev);
   cv.setPointerCapture(ev.pointerId);
   if (S.sound || S.music) ac();
+  if (G.skip && inR(p, G.skip)) { G.off = true; SFX.click(); return; }
   if (inR(p, L.snd)) { sndOpen = !sndOpen; return; }
   if (inR(p, L.full)) { post({ armory: "full" }); return; }
   if (sndOpen) { sndTap(p); return; }
@@ -710,7 +711,7 @@ function padMove(p) {
     dx += ((t.x - cross.x) / t.d) * pull; dy += ((t.y - cross.y) / t.d) * pull;
   }
   setCross({ x: cross.x + dx, y: cross.y + dy });
-  if (!S.pad) { padTrip += moved; if (padTrip > 160) { S.pad = 1; tipFade = 1; save(); } }
+  G.drag += moved;
 }
 function assistTarget() { // the nearest head within reach of the crosshair
   let best = null;
@@ -721,33 +722,215 @@ function assistTarget() { // the nearest head within reach of the crosshair
   }
   return best;
 }
-// first time on a touch screen: show where the aim pad is, once, until the player has dragged with it
-let padTrip = 0, tipFade = 0, tipT = 0, touchSeen = false;
+let touchSeen = false;
 addEventListener("pointerdown", (e) => { if (e.pointerType === "touch") touchSeen = true; }, true);
-function drawPadTip(dt) {
-  if (S.pad && tipFade <= 0) return;
-  if (!touchSeen || mode !== "play" || paused || overlay || sheet || duel) return;
-  if (S.pad) tipFade = Math.max(0, tipFade - dt * 2);
-  tipT += dt;
-  const a = S.pad ? tipFade : Math.min(1, tipT * 2);
-  const r = L.range;
-  const feet = box({ kind: "grunt", x: 0, y: LANE_Y[0] }).gy;
-  const top = Math.max(r.y + r.h * 0.6, Math.min(feet + 14, r.y + r.h - 70)), bot = r.y + r.h - 8, h = bot - top;
-  ctx.save(); ctx.globalAlpha = a;
-  rr(r.x + 10, top, r.w - 20, h, 14); ctx.fillStyle = "rgba(240,160,80,.10)"; ctx.fill();
-  ctx.setLineDash([7, 6]); ctx.strokeStyle = "rgba(240,160,80,.75)"; ctx.lineWidth = 2; ctx.stroke(); ctx.setLineDash([]);
-  const cy = top + h / 2, k = (Math.sin(tipT * 2.2) + 1) / 2, x0 = r.x + r.w * 0.32, x1 = r.x + r.w * 0.62, tx = x0 + (x1 - x0) * k;
-  ctx.strokeStyle = "rgba(240,160,80,.9)"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x0, cy); ctx.lineTo(tx, cy); ctx.stroke();
-  ctx.beginPath(); ctx.ellipse(tx, cy, 17, 20, 0, 0, 7); ctx.fillStyle = "rgba(255,255,255,.28)"; ctx.fill();
-  ctx.strokeStyle = "#fff"; ctx.lineWidth = 2; ctx.stroke();
-  const s = lt("Drag here to aim"), s2 = lt("The gun fires by itself when you're on a target");
-  const ty = Math.max(top - 34, r.y + 70);
-  ctx.font = "800 17px Saira, system-ui"; const w1 = ctx.measureText(s).width;
-  ctx.font = "600 13px Saira, system-ui"; const w2 = Math.min(r.w - 40, ctx.measureText(s2).width);
-  const bw = Math.max(w1, w2) + 28;
-  rr(r.x + r.w / 2 - bw / 2, ty - 20, bw, 50, 12); ctx.fillStyle = "rgba(14,15,18,.85)"; ctx.fill();
-  text(s, r.x + r.w / 2, ty - 1, 17, "#f0a050", "center", 800);
-  text(s2, r.x + r.w / 2, ty + 18, 13, "#f2efe8", "center", 600);
+
+// ---------------------------------------------------------------- on-screen guide
+// A hand shows what to do next (Shoaib approved the mockup, 30 Nov 2026). Every load walks through aiming, the supply box,
+// the armory, upgrading a pair and buying; after that the same hand comes back whenever a pair can be upgraded, the box is
+// ready, or a gun or an ammo upgrade is affordable. A tip left alone for TIP_SHOW seconds rests for TIP_REST; Skip tips ends
+// them for this visit. Nothing is saved: the next visit starts with the walkthrough again.
+const TIP_SHOW = 12, TIP_REST = 25, TAP_S = 1.15, DRAG_S = 1.8, STEPS = ["aim", "box", "arm", "up", "buy"];
+const G = { off: false, seen: new Set(), first: false, num: 0, rest: {}, id: "", t: 0, kills: 0, drag: 0, skip: null };
+const coarse = () => touchSeen || (typeof matchMedia === "function" && matchMedia("(pointer: coarse)").matches);
+const mid = (r) => ({ x: r.x + r.w / 2, y: r.y + r.h / 2 });
+const fromMenu = (r) => { const k = L.mk; return { x: k.ox + r.x * k.k, y: k.oy + r.y * k.k, w: r.w * k.k, h: r.h * k.k }; };
+function pairOf() { // the first two of the same gun (the one in hand counts)
+  for (let i = 0; i < SLOTS; i++) {
+    const t = S.rack[i]; if (!t) continue;
+    if (t === S.hand) return { from: i, to: "hand", t };
+    for (let j = i + 1; j < SLOTS; j++) if (S.rack[j] === t) return { from: i, to: j, t };
+  }
+  return null;
+}
+const canBuy = () => S.coins >= price() && emptySlot() >= 0;
+const ammoReady = () => AMMO.find((a) => S.coins >= ammoCost(a) && !(a.max && lvl(a.id) >= a.max));
+const boxFree = () => boxReady() && emptySlot() >= 0;
+const aimDone = () => G.kills > 0 || G.drag > 160;
+function armWhy() { // what the armory button would open, best first
+  if (boxFree()) return "Your supply box is ready inside.";
+  if (pairOf()) return "Two of the same gun are ready to upgrade.";
+  if (canBuy()) return "You have the coins for a new gun.";
+  if (ammoReady()) return "You can upgrade your ammo.";
+  return "";
+}
+const handRect = () => { const h = L.hand; return { x: h.x + 6, y: h.y + 4, w: Math.min(150, h.w * 0.38), h: h.h - 8 }; };
+function pickTip() {
+  if (G.off || duel || sndOpen || !L.range) return null;
+  const tap = (id, r, title, body) => ({ id, kind: "tap", r, title, body });
+  if (overlay) {
+    if ((overlay.k !== "won" && overlay.k !== "lost") || !overlay.btns) return null;
+    const why = armWhy(), b = overlay.btns.find((x) => x.id === "rack");
+    return why && b ? tap("arm", b, "Open your armory", why) : null;
+  }
+  if (sheet) {
+    if (armK < 0.98) return null;
+    if (tab === "ammo") {
+      const a = ammoReady(), r = a && (L.ammoBtns || []).find((x) => x.id === a.id);
+      if (r) return tap("ammo", r, "Upgrade your ammo", "It works with every gun you own.");
+      return pairOf() || canBuy() || boxFree() ? tap("guns", L.tabs.guns, "Back to your guns", "Something is ready on the Guns tab.") : null;
+    }
+    if (boxFree() && L.wide) return tap("box", L.box, "Collect your supply box", "Tap it for a free gun. It fills up again every 5 minutes.");
+    const p = pairOf();
+    if (p) return { id: "up", kind: "drag", a: L.slots[p.from], b: p.to === "hand" ? handRect() : L.slots[p.to], gun: p.t, title: "Drag a gun onto its twin", body: "Two of the same gun make one better gun." };
+    if (canBuy()) return tap("buy", L.buy, "Buy a new gun", "Fill the rack, then drag twins together.");
+    if (ammoReady()) return tap("ammo", L.tabs.ammo, "Upgrade your ammo", "It works with every gun you own.");
+    return null;
+  }
+  if (menuOn()) {
+    if (!M.arm) return null;
+    if (boxFree() && M.box) return tap("box", fromMenu(M.box), "Your supply box is ready", "Tap it to collect a free gun.");
+    const why = armWhy();
+    return why ? tap("arm", fromMenu(M.arm), "Open your armory", why) : null;
+  }
+  if (mode !== "play") return null;
+  if (!aimDone()) {
+    return coarse() ? { id: "aim", kind: "aim", title: "Drag anywhere to aim", body: "Your finger moves the crosshair like a trackpad. The gun fires by itself." }
+      : { id: "aim", kind: "aim", title: "Aim at the crew", body: "Point at someone and your gun fires by itself. Headshots pay double." };
+  }
+  if (!L.wide && boxFree()) return tap("box", L.box, "Your supply box is ready", "Tap it to collect a free gun.");
+  const why = armWhy();
+  return why ? tap("arm", L.arm, "Open your armory", why) : null;
+}
+function aimTarget() { // the nearest head on screen
+  let best = null;
+  for (const e of enemies) {
+    if (e.st === "die" || Math.abs(e.x) > WALL_X) continue;
+    const b = box(e), d = Math.abs(b.gx - (L.range.x + L.range.w / 2));
+    if (!best || d < best.d) best = { x: b.gx, y: b.head, r: Math.max(16, b.w * 0.55), d };
+  }
+  return best;
+}
+// the hand, drawn in a 100 × 120 box with the fingertip at (26, 3)
+function handShapes(fill, line) {
+  const sh = (draw, f) => { ctx.beginPath(); draw(); ctx.fillStyle = f; ctx.fill(); if (line) ctx.stroke(); };
+  sh(() => ctx.roundRect(24, 90, 50, 26, 5), line ? "#e07a2c" : fill);
+  sh(() => ctx.roundRect(14, 44, 64, 54, 19), fill);
+  sh(() => ctx.roundRect(36, 38, 17, 26, 8.5), fill);
+  sh(() => ctx.roundRect(51, 42, 16, 25, 8), fill);
+  sh(() => ctx.roundRect(64, 48, 14, 22, 7), fill);
+  sh(() => ctx.roundRect(16, 1, 21, 62, 10.5), fill);
+  sh(() => ctx.ellipse(13, 70, 13, 8.5, -0.66, 0, 7), fill);
+}
+function drawHand(x, y, size, alpha, press = 0) {
+  if (alpha <= 0) return;
+  const k = (size / 100) * (1 - press * 0.08);
+  ctx.save(); ctx.globalAlpha *= alpha; ctx.translate(x, y); ctx.rotate(-0.17); ctx.scale(k, k); ctx.translate(-26, -3);
+  ctx.save(); ctx.translate(4, 8); ctx.filter = "blur(4px)"; handShapes("rgba(0,0,0,.4)", false); ctx.restore();
+  ctx.strokeStyle = "#15171b"; ctx.lineWidth = 3.5; ctx.lineJoin = "round";
+  handShapes("#fff", true);
+  ctx.beginPath(); ctx.moveTo(22, 14); ctx.lineTo(31, 14); ctx.strokeStyle = "#d8d4cc"; ctx.lineWidth = 2.5; ctx.lineCap = "round"; ctx.stroke();
+  ctx.restore();
+}
+const ease = (u) => (u < 0.5 ? 2 * u * u : 1 - (-2 * u + 2) ** 2 / 2);
+const lerp = (a, b, u) => a + (b - a) * u;
+function glowRing(r, a, pad = 4, rad = 12) {
+  ctx.save(); ctx.globalAlpha *= a; ctx.shadowColor = "rgba(224,122,44,.7)"; ctx.shadowBlur = 18;
+  rr(r.x - pad, r.y - pad, r.w + pad * 2, r.h + pad * 2, rad); ctx.strokeStyle = "#ffd36b"; ctx.lineWidth = 3; ctx.stroke(); ctx.restore();
+}
+function drawTap(tp, size) {
+  const k = (G.t % TAP_S) / TAP_S, c = mid(tp.r);
+  glowRing(tp.r, 0.75 + 0.25 * Math.sin(G.t * 7));
+  const off = k < 0.36 ? 1 - ease(k / 0.36) : k < 0.55 ? 0 : ease((k - 0.55) / 0.45) * 0.55;
+  const press = k > 0.36 && k < 0.55 ? Math.sin(((k - 0.36) / 0.19) * Math.PI) : 0;
+  const a = Math.min(1, k / 0.15) * (k > 0.85 ? (1 - k) / 0.15 : 1);
+  if (k > 0.42) { const u = (k - 0.42) / 0.58; ctx.save(); ctx.globalAlpha = 0.95 * (1 - u); ctx.beginPath(); ctx.arc(c.x, c.y, size * 0.45 * (0.3 + 1.2 * u), 0, 7); ctx.strokeStyle = "#ffd36b"; ctx.lineWidth = 3; ctx.stroke(); ctx.restore(); }
+  drawHand(c.x + off * size * 0.36, c.y + off * size * 0.42, size, a, press);
+}
+function drawDrag(tp, size) {
+  const k = (G.t % DRAG_S) / DRAG_S, A = mid(tp.a), B = mid(tp.b);
+  if (k > 0.45 && k < 0.85) glowRing(tp.b, Math.min(1, (k - 0.45) / 0.1) * Math.min(1, (0.85 - k) / 0.08), 3, 10);
+  const u = k < 0.22 ? 0 : k < 0.64 ? ease((k - 0.22) / 0.42) : 1;
+  const x = lerp(A.x, B.x, u), y = lerp(A.y, B.y, u);
+  const a = Math.min(1, k / 0.12) * (k > 0.8 ? Math.max(0, (0.92 - k) / 0.12) : 1);
+  if (k > 0.2 && k < 0.7) { const gw = tp.a.w, gh = tp.a.h; gunIcon(tp.gun, { x: x - gw * 0.53, y: y - gh * 0.62, w: gw * 1.06, h: gh * 1.06 }, 0.9 * Math.min(1, (k - 0.2) / 0.04) * Math.min(1, (0.7 - k) / 0.06)); }
+  drawHand(x + 12, y + 10, size, a, k > 0.12 && k < 0.64 ? 1 : 0);
+  if (k > 0.66) { const v = (k - 0.66) / 0.34; ctx.save(); ctx.globalAlpha = Math.min(1, v * 4) * (1 - v); ctx.shadowColor = "#000"; ctx.shadowBlur = 8; fitText(lt("UPGRADE!"), B.x, B.y - tp.b.h * 0.5 - 10 - v * 30, 24, 260, "#ffd36b", "center", 800, "Saira Condensed"); ctx.restore(); }
+}
+function drawAim(size) {
+  const r = L.range, h = aimTarget(), k = (G.t % DRAG_S) / DRAG_S;
+  if (h) { ctx.save(); ctx.globalAlpha = 0.6 + 0.4 * Math.sin(G.t * 6); ctx.beginPath(); ctx.arc(h.x, h.y, h.r, 0, 7); ctx.strokeStyle = "#ffd36b"; ctx.lineWidth = 3; ctx.stroke(); ctx.restore(); }
+  const a = Math.min(1, k / 0.12) * (k > 0.8 ? Math.max(0, (0.95 - k) / 0.15) : 1), u = k < 0.08 ? 0 : k < 0.66 ? ease((k - 0.08) / 0.58) : 1;
+  if (coarse()) { // the aim pad: a strip under the crew, the thumb slides across it
+    const feet = box({ kind: "grunt", x: 0, y: LANE_Y[0] }).gy;
+    const top = Math.max(r.y + r.h * 0.6, Math.min(feet + 14, r.y + r.h - 70)), bot = r.y + r.h - 8, hh = bot - top;
+    rr(r.x + 10, top, r.w - 20, hh, 14); ctx.fillStyle = "rgba(240,160,80,.10)"; ctx.fill();
+    ctx.setLineDash([7, 6]); ctx.strokeStyle = "rgba(240,160,80,.75)"; ctx.lineWidth = 2; ctx.stroke(); ctx.setLineDash([]);
+    const cy = top + hh / 2, x0 = r.x + r.w * 0.28, x1 = r.x + r.w * 0.62;
+    drawHand(lerp(x0, x1, u), cy - 6 * u, size, a, k > 0.06 && k < 0.7 ? 1 : 0);
+  } else if (h) { // the hand is the mouse: it slides onto a head
+    drawHand(lerp(h.x + size * 1.6, h.x + 10, u), lerp(h.y + size * 1.4, h.y + 12, u), size, a);
+  }
+}
+function wrapLines(s, maxW) {
+  const words = s.split(" "), out = []; let line = "";
+  for (const w of words) { const t = line ? line + " " + w : w; if (line && ctx.measureText(t).width > maxW) { out.push(line); line = w; } else line = t; }
+  if (line) out.push(line);
+  if (out.length === 1 && ctx.measureText(out[0]).width > maxW && !/ /.test(s)) { // no spaces (ja): break anywhere
+    out.length = 0; line = "";
+    for (const ch of s) { if (line && ctx.measureText(line + ch).width > maxW) { out.push(line); line = ch; } else line += ch; }
+    if (line) out.push(line);
+  }
+  return out;
+}
+function drawCard(tp) {
+  const phone = !L.wide, pad = 14, ts = phone ? 22 : 26, r = L.range;
+  let w = Math.min(phone ? 362 : 470, W - 24), x, y = null, side = false;
+  // where: the aim tip under the HP panels; armory tips over the range beside the drawer (above the sheet on phones);
+  // the rest beside what the hand points at on wide screens (narrowing to fit, never over the end card's other button),
+  // on phones over the menu's title, or below / above the target
+  if (tp.id === "aim") x = r.x + r.w / 2 - w / 2;
+  else if (sheet) x = L.wide ? Math.max(12, (L.panel.x - w) / 2) : W / 2 - w / 2;
+  else {
+    const t = tp.r, room = W - 12 - (t.x + t.w + 24);
+    if (L.wide && room >= 300) { w = Math.min(w, room); x = t.x + t.w + 24; side = true; }
+    else if (L.wide && !overlay && t.x - 36 >= 300) { w = Math.min(w, t.x - 36); x = t.x - 24 - w; side = true; }
+    else x = t.x + t.w / 2 - w / 2;
+  }
+  const title = lt(tp.title), body = lt(tp.body);
+  ctx.font = "600 15px Saira, system-ui"; const lines = wrapLines(body, w - pad * 2);
+  const h = pad + 22 + 6 + ts + 8 + lines.length * 20 + pad - 4;
+  if (tp.id === "aim") y = r.y + (phone ? 112 : 64);
+  else if (sheet) y = L.wide ? r.y + 64 : Math.max(L.bar + 8, L.panel.y - h - 12);
+  else if (side) y = tp.r.y + tp.r.h / 2 - h / 2;
+  else if (menuOn() && !overlay) y = L.bar + 8;
+  else {
+    const t = tp.r, below = t.y + t.h + 20;
+    y = overlay && below + h < H - 12 ? below : t.y + t.h / 2 > H / 2 ? t.y - h - 64 : t.y + t.h + 64;
+  }
+  x = Math.max(12, Math.min(W - w - 12, x)); y = Math.max(L.bar + 8, Math.min(H - h - 12, y));
+  ctx.save(); ctx.globalAlpha = Math.min(1, G.t * 4);
+  ctx.shadowColor = "rgba(0,0,0,.5)"; ctx.shadowBlur = 30; ctx.shadowOffsetY = 12;
+  rr(x, y, w, h, 16); ctx.fillStyle = "rgba(17,18,22,.94)"; ctx.fill(); ctx.shadowColor = "transparent";
+  ctx.strokeStyle = "rgba(224,122,44,.85)"; ctx.lineWidth = 1.5; ctx.stroke();
+  const ry = y + pad + 10, step = G.num - 1; // numbered in the order this visit meets them
+  if (G.first && STEPS.includes(tp.id)) {
+    const sl = lt("Step {n} of {m}", { n: G.num, m: STEPS.length });
+    text(sl, x + pad, ry, 13, "#f0a050", "left", 700);
+    ctx.font = "700 13px Saira, system-ui"; let dx = x + pad + ctx.measureText(sl).width + 10;
+    STEPS.forEach((_, i) => { const dw = i === step ? 18 : 7; rr(dx, ry - 3.5, dw, 7, 3.5); ctx.fillStyle = i === step ? "#e07a2c" : "#4a4e57"; ctx.fill(); dx += dw + 4; });
+  }
+  const sk = lt("Skip tips"); ctx.font = "600 13px Saira, system-ui"; const sw = ctx.measureText(sk).width;
+  text(sk, x + w - pad, ry, 13, "#c9c4b8", "right", 600);
+  G.skip = { x: x + w - pad - sw - 12, y: ry - 18, w: sw + 24, h: 36 };
+  fitText(title, x + pad, ry + 16 + ts / 2, ts, w - pad * 2, "#f2efe8", "left", 800, "Saira Condensed");
+  lines.forEach((ln, i) => text(ln, x + pad, ry + 16 + ts + 14 + i * 20, 15, "#d8d3c8", "left", 600));
+  ctx.restore();
+}
+function drawGuide(dt) {
+  G.skip = null;
+  let tp = pickTip();
+  const now = performance.now() / 1000;
+  if (tp && G.rest[tp.id] > now) tp = null;
+  const id = tp ? tp.id : "";
+  if (id !== G.id) { G.id = id; G.t = 0; G.first = !!id && !G.seen.has(id); if (id) G.seen.add(id); G.num = STEPS.filter((x) => G.seen.has(x)).length; }
+  if (!tp) return;
+  G.t += dt;
+  if (tp.id !== "aim" && G.t > TIP_SHOW) { G.rest[tp.id] = now + TIP_REST; return; }
+  const size = L.wide ? 68 : 60;
+  ctx.save();
+  if (tp.kind === "aim") drawAim(size); else if (tp.kind === "drag") drawDrag(tp, size); else drawTap(tp, size);
+  drawCard(tp);
   ctx.restore();
 }
 // the crosshair never goes above the highest head any enemy can show (nothing to hit up there, and a higher aim
@@ -994,7 +1177,6 @@ function drawRange() {
   }
   ctx.restore();
   drawRangeHud();
-  drawPadTip(dtDraw);
   if (mode === "play" && !paused && cross.on && !overlay && !(sheet && (!L.wide || cross.x > L.panel.x - (1 - armK) * L.panel.w))) { drawCross(); drawCrossRing(); }
 }
 function drawEnemy(e) {
@@ -1872,6 +2054,7 @@ function frame(now) {
   for (const f of floaters) if (f.panel && panelOn()) { ctx.globalAlpha = 1 - f.t / 0.9; text(f.txt, f.x, f.y - f.t * 30, 15, f.col, "center", 800, "Saira Condensed"); ctx.globalAlpha = 1; }
   drawToast();
   drawOverlay();
+  drawGuide(dtDraw);
   drawSoundCard();
   requestAnimationFrame(frame);
 }
@@ -1897,6 +2080,6 @@ function frame(now) {
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") { save(); if (AC) AC.suspend(); } else if (AC && (S.sound || S.music)) AC.resume(); });
   let framedTest = false;
   try { framedTest = !!parent.__GL_TEST__; } catch { /* another origin */ }
-  if (TEST || window.__GL_TEST__ || framedTest) window.__ar = { setCross(x, y) { cross = { x, y, on: true }; }, get cross() { return cross; }, get pad() { return S.pad; }, scope() { scopeT = SCOPE_S * 0.5; }, stampAt(x, y) { stamp = { t: 0.2, x, y }; }, reload: reloadPress, get st() { return { mag, relT, relDur, jamT, boost, streak, paused, curM, total, tab, run, scopeT, slowT, coins: S.coins }; }, pause(v) { paused = v; }, tab(v) { tab = v; }, buyAmmo, end: endMission, S, box: (e) => box(e), proj, rect: () => L, gun: () => gunPose(), get mode() { return mode; }, get enemies() { return enemies; }, start: startMission, winNow() { plan = []; enemies.forEach((e) => { e.st = "die"; e.t = 2; }); }, give(t) { const i = emptySlot(); if (i >= 0) S.rack[i] = t; }, coins(n) { S.coins = n; }, get overlay() { return overlay; }, close() { overlay = null; }, sheet(v) { sheet = v; }, boxNow() { S.crateAt = 0; } };
+  if (TEST || window.__GL_TEST__ || framedTest) window.__ar = { setCross(x, y) { cross = { x, y, on: true }; }, get cross() { return cross; }, guide: G, scope() { scopeT = SCOPE_S * 0.5; }, stampAt(x, y) { stamp = { t: 0.2, x, y }; }, reload: reloadPress, get st() { return { mag, relT, relDur, jamT, boost, streak, paused, curM, total, tab, run, scopeT, slowT, coins: S.coins }; }, pause(v) { paused = v; }, tab(v) { tab = v; }, buyAmmo, end: endMission, S, box: (e) => box(e), proj, rect: () => L, gun: () => gunPose(), get mode() { return mode; }, get enemies() { return enemies; }, start: startMission, winNow() { plan = []; enemies.forEach((e) => { e.st = "die"; e.t = 2; }); }, give(t) { const i = emptySlot(); if (i >= 0) S.rack[i] = t; }, coins(n) { S.coins = n; }, get overlay() { return overlay; }, close() { overlay = null; }, sheet(v) { sheet = v; }, boxNow() { S.crateAt = 0; } };
   requestAnimationFrame(frame);
 })();
