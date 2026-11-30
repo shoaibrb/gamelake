@@ -594,7 +594,7 @@ const es: GuideSet = {
         "Haz crecer también la nube: cada nivel hace que cada toque llueva más.",
         "En la pestaña Valle compra cosas para el valle: piedras, juncos, un embarcadero, patos, un bote y más. Cada una aparece en el valle y hace que toda la lluvia sea más fuerte.",
         "Cuando el botón de tormenta esté cargado, púlsalo (o S) para 30 segundos con cinco veces más lluvia.",
-        "La escalera de la izquierda muestra charco, estanque, lago, gran lago y mar. Acerca o aleja con + y −, la rueda o dos dedos, y arrastra para girar el valle.",
+        "La escalera de la izquierda muestra charco, estanque, lago, gran lago y mar. Acerca o aleja con + y −, la rueda o dos dedos.",
       ],
       tips: [
         "Compra pronto y a menudo: la lluvia que cae sola hace crecer el agua aunque no toques.",

@@ -592,7 +592,7 @@ const sv: GuideSet = {
         "Låt även molnet växa: varje nivå gör varje tryck starkare.",
         "Köp saker till dalen under fliken Dal: stenar, vass, en brygga, ankor, en roddbåt och mer. Allt syns i dalen och gör allt regn starkare.",
         "När stormknappen är laddad, tryck på den (eller S) för 30 sekunder med fem gånger så mycket regn.",
-        "Stegen till vänster visar pöl, damm, sjö, stor sjö och hav. Zooma med + och −, mushjulet eller två fingrar och dra för att vrida dalen.",
+        "Stegen till vänster visar pöl, damm, sjö, stor sjö och hav. Zooma med + och −, mushjulet eller två fingrar.",
       ],
       tips: [
         "Köp tidigt och ofta: regn som faller av sig självt får vattnet att växa även när du inte trycker.",

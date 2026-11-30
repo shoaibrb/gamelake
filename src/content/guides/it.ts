@@ -592,7 +592,7 @@ const it: GuideSet = {
         "Fai crescere anche la nuvola: ogni livello rende ogni tocco più forte.",
         "Nella scheda Valle compra cose per la valle: pietre, canne, un pontile, anatre, una barca e altro. Ognuna compare nella valle e rafforza tutta la pioggia.",
         "Quando il temporale è carico, premilo (o S) per 30 secondi di pioggia cinque volte più forte.",
-        "La scala a sinistra mostra pozzanghera, stagno, lago, grande lago e mare. Zooma con + e −, la rotella o due dita e trascina per girare la valle.",
+        "La scala a sinistra mostra pozzanghera, stagno, lago, grande lago e mare. Zooma con + e −, la rotella o due dita.",
       ],
       tips: [
         "Compra presto e spesso: la pioggia che cade da sola fa crescere l'acqua anche quando non tocchi.",

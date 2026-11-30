@@ -30,6 +30,7 @@ type T = {
   opensAt: string;
   owned: string;
   lv: string;
+  fx: { secs: string; golden: string; goldDrop: string; fish: string; catchTip: string; catchDrop: string; level: string };
   play: string;
   carryOn: string;
   loading: string;
@@ -99,6 +100,7 @@ const en: T = {
   opensAt: "opens at the {stage}",
   owned: "in the valley",
   lv: "lv",
+  fx: { secs: "+{n} s of rain", golden: "Golden rain!", goldDrop: "Golden raindrop: tap it", fish: "A fish jumped: tap to catch it", catchTip: "Catch the golden drops!", catchDrop: "Catch the drop", level: "Level {n}" },
   play: "Play",
   carryOn: "Carry on",
   loading: "Getting the valley ready…",
@@ -169,6 +171,7 @@ const es: T = {
   opensAt: "se abre en: {stage}",
   owned: "en el valle",
   lv: "nv",
+  fx: { secs: "+{n} s de lluvia", golden: "¡Lluvia dorada!", goldDrop: "Gota dorada: tócala", fish: "Un pez saltó: tócalo para atraparlo", catchTip: "¡Atrapa las gotas doradas!", catchDrop: "Atrapa la gota", level: "Nivel {n}" },
   play: "Jugar",
   carryOn: "Continuar",
   loading: "Preparando el valle…",
@@ -239,6 +242,7 @@ const pt: T = {
   opensAt: "abre em: {stage}",
   owned: "no vale",
   lv: "nv",
+  fx: { secs: "+{n} s de chuva", golden: "Chuva dourada!", goldDrop: "Gota dourada: toque nela", fish: "Um peixe pulou: toque para pegar", catchTip: "Pegue as gotas douradas!", catchDrop: "Pegue a gota", level: "Nível {n}" },
   play: "Jogar",
   carryOn: "Continuar",
   loading: "Preparando o vale…",
@@ -309,6 +313,7 @@ const tr: T = {
   opensAt: "{stage} olunca açılır",
   owned: "vadide",
   lv: "sv",
+  fx: { secs: "+{n} sn yağmur", golden: "Altın yağmur!", goldDrop: "Altın damla: dokun", fish: "Bir balık zıpladı: yakalamak için dokun", catchTip: "Altın damlaları yakala!", catchDrop: "Damlayı yakala", level: "Seviye {n}" },
   play: "Oyna",
   carryOn: "Devam et",
   loading: "Vadi hazırlanıyor…",
@@ -379,6 +384,7 @@ const fr: T = {
   opensAt: "s'ouvre au stade : {stage}",
   owned: "dans la vallée",
   lv: "niv",
+  fx: { secs: "+{n} s de pluie", golden: "Pluie dorée !", goldDrop: "Goutte dorée : touche-la", fish: "Un poisson a sauté : touche-le pour l’attraper", catchTip: "Attrape les gouttes dorées !", catchDrop: "Attrape la goutte", level: "Niveau {n}" },
   play: "Jouer",
   carryOn: "Continuer",
   loading: "La vallée se prépare…",
@@ -449,6 +455,7 @@ const de: T = {
   opensAt: "öffnet ab: {stage}",
   owned: "im Tal",
   lv: "St.",
+  fx: { secs: "+{n} s Regen", golden: "Goldregen!", goldDrop: "Goldener Tropfen: tippe ihn an", fish: "Ein Fisch springt: tippe ihn an", catchTip: "Fang die goldenen Tropfen!", catchDrop: "Fang den Tropfen", level: "Stufe {n}" },
   play: "Spielen",
   carryOn: "Weiterspielen",
   loading: "Das Tal wird vorbereitet…",
@@ -519,6 +526,7 @@ const it: T = {
   opensAt: "si apre a: {stage}",
   owned: "nella valle",
   lv: "liv",
+  fx: { secs: "+{n} s di pioggia", golden: "Pioggia d’oro!", goldDrop: "Goccia d’oro: toccala", fish: "Un pesce è saltato: toccalo per prenderlo", catchTip: "Prendi le gocce d’oro!", catchDrop: "Prendi la goccia", level: "Livello {n}" },
   play: "Gioca",
   carryOn: "Continua",
   loading: "Prepariamo la valle…",
@@ -589,6 +597,7 @@ const pl: T = {
   opensAt: "otworzy się na etapie: {stage}",
   owned: "w dolinie",
   lv: "poz.",
+  fx: { secs: "+{n} s deszczu", golden: "Złoty deszcz!", goldDrop: "Złota kropla: dotknij jej", fish: "Ryba wyskoczyła: dotknij, żeby ją złapać", catchTip: "Łap złote krople!", catchDrop: "Złap kroplę", level: "Poziom {n}" },
   play: "Graj",
   carryOn: "Graj dalej",
   loading: "Szykujemy dolinę…",
@@ -659,6 +668,7 @@ const nl: T = {
   opensAt: "gaat open bij: {stage}",
   owned: "in de vallei",
   lv: "nv",
+  fx: { secs: "+{n} s regen", golden: "Gouden regen!", goldDrop: "Gouden druppel: tik erop", fish: "Er springt een vis: tik om hem te vangen", catchTip: "Vang de gouden druppels!", catchDrop: "Vang de druppel", level: "Niveau {n}" },
   play: "Spelen",
   carryOn: "Verder spelen",
   loading: "De vallei wordt klaargezet…",
@@ -729,6 +739,7 @@ const sv: T = {
   opensAt: "öppnas vid: {stage}",
   owned: "i dalen",
   lv: "nv",
+  fx: { secs: "+{n} s regn", golden: "Guldregn!", goldDrop: "Gulddroppe: tryck på den", fish: "En fisk hoppade: tryck för att fånga den", catchTip: "Fånga guldropparna!", catchDrop: "Fånga droppen", level: "Nivå {n}" },
   play: "Spela",
   carryOn: "Fortsätt",
   loading: "Dalen görs i ordning…",
@@ -799,6 +810,7 @@ const ja: T = {
   opensAt: "{stage}になると開放",
   owned: "谷にあります",
   lv: "Lv",
+  fx: { secs: "+{n}秒分の雨", golden: "金の雨！", goldDrop: "金のしずく：タップ", fish: "魚がはねた：タップしてつかまえよう", catchTip: "金のしずくをつかまえよう！", catchDrop: "しずくをつかまえる", level: "レベル{n}" },
   play: "遊ぶ",
   carryOn: "つづける",
   loading: "谷を準備しています…",
@@ -869,6 +881,7 @@ const ko: T = {
   opensAt: "{stage}이 되면 열려요",
   owned: "골짜기에 있어요",
   lv: "Lv",
+  fx: { secs: "+{n}초 분량의 비", golden: "황금 비!", goldDrop: "황금 빗방울: 눌러요", fish: "물고기가 뛰어올랐어요: 눌러서 잡아요", catchTip: "황금 방울을 잡아요!", catchDrop: "방울 잡기", level: "레벨 {n}" },
   play: "시작",
   carryOn: "이어 하기",
   loading: "골짜기를 준비하고 있어요…",

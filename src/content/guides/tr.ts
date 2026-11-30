@@ -594,7 +594,7 @@ const tr: GuideSet = {
         "Bulutu da büyüt: her seviye dokunuşları güçlendirir.",
         "Vadi sekmesinden vadi süsleri al: taşlar, sazlar, iskele, ördekler, kayık ve daha fazlası. Her biri vadide görünür ve tüm yağmuru artırır.",
         "Fırtına düğmesi dolunca bas (ya da S) ve 30 saniye beş kat yağmur yağsın.",
-        "Soldaki merdiven su birikintisi, gölet, göl, büyük göl ve denizi gösterir. + ve − düğmeleri, fare tekerleği veya iki parmakla yakınlaştır; sürükleyerek vadiyi döndür.",
+        "Soldaki merdiven su birikintisi, gölet, göl, büyük göl ve denizi gösterir. + ve − düğmeleri, fare tekerleği veya iki parmakla yakınlaştır.",
       ],
       tips: [
         "Erken ve sık al: kendiliğinden yağan yağmur sen dokunmasan da suyu büyütür.",

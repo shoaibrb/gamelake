@@ -158,6 +158,17 @@ function gain(st: State, n: number) {
 }
 
 /** advance time (seconds) */
+/** drops that aren't from the clock or a tap (a combo's extra, a caught fish, the golden raindrop): solo play only, never in a Challenge */
+export function gift(st: State, n: number) {
+  if (n > 0 && isFinite(n)) gain(st, n);
+}
+/** a fish caught jumping goes in the valley book when one of this stage's fish is still missing */
+export function catchFish(st: State): FindDef | undefined {
+  const sg = stage(st);
+  const f = FINDS.find((x) => x.kind === "fish" && !x.rare && x.stage <= sg && !st.found.includes(x.id));
+  if (f) st.found.push(f.id);
+  return f;
+}
 export function step(st: State, dt: number) {
   if (dt <= 0) return;
   const stormT = Math.min(dt, st.stormLeft);

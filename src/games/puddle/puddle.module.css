@@ -312,6 +312,11 @@
   font-size: 34px;
   color: #ffd23f;
 }
+/* a level bought: above its button, small enough not to cover the next one */
+.popLv {
+  font-size: 20px;
+  color: #ffd23f;
+}
 @keyframes popUp {
   0% {
     transform: translate(-50%, -30%) scale(0.6);
@@ -348,10 +353,6 @@
   box-shadow: 0 5px 0 var(--ink);
   animation: toastIn 0.35s cubic-bezier(0.2, 1.6, 0.4, 1);
 }
-.toastStage {
-  padding: 8px 20px;
-  background: #ffd23f;
-}
 .toastIc {
   width: 44px;
   height: 44px;
@@ -373,9 +374,6 @@
   font-size: 11px;
   color: #e0803a;
   text-transform: uppercase;
-}
-.toastStage .toastTx small {
-  color: var(--ink);
 }
 .toastTx b {
   font-weight: 400;
@@ -1029,5 +1027,373 @@
   .rateBonus {
     display: inline;
     color: #ffd23f;
+  }
+}
+
+/* ---- effects (30 Nov 2026, the approved "more happening, more juice" mockup): above the HUD, below the cards */
+.fx {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  overflow: hidden;
+}
+.fx button {
+  pointer-events: auto;
+}
+.dropAt {
+  position: absolute;
+  left: 18px;
+  top: 30px;
+  width: 1px;
+  height: 1px;
+}
+.bumpA {
+  animation: pdBumpA 0.26s ease-out;
+}
+.bumpB {
+  animation: pdBumpB 0.26s ease-out;
+}
+@keyframes pdBumpA {
+  40% {
+    scale: 1.06;
+  }
+}
+@keyframes pdBumpB {
+  40% {
+    scale: 1.06;
+  }
+}
+.combo {
+  position: absolute;
+  right: -16px;
+  top: -14px;
+  padding: 1px 10px 0;
+  border-radius: 14px;
+  background: #ffd23f;
+  border: 3px solid var(--ink);
+  color: var(--ink);
+  font-size: 20px;
+  animation: pdIn 0.3s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+@keyframes pdIn {
+  0% {
+    scale: 0.5;
+    opacity: 0;
+  }
+}
+/* a raindrop: a teardrop pointing up, with a highlight */
+.dropI {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 0 50% 50% 50%;
+  transform: rotate(45deg);
+  background: radial-gradient(circle at 60% 60%, #fff 0 18%, #bff3ff 32%, #55c6e6 80%);
+  box-shadow: 0 0 6px rgba(191, 243, 255, 0.8);
+}
+.dropGold {
+  background: radial-gradient(circle at 60% 60%, #fff 0 18%, #ffe9a8 32%, #f2b52f 80%);
+  box-shadow: 0 0 10px rgba(255, 214, 90, 0.9);
+}
+.dropSmall {
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+}
+.streak {
+  position: absolute;
+  width: 2px;
+  height: 22px;
+  margin: -24px 0 0 -1px;
+  border-radius: 2px;
+  background: linear-gradient(rgba(220, 248, 255, 0), rgba(220, 248, 255, 0.95));
+}
+.fallAt {
+  position: absolute;
+}
+.fall {
+  position: absolute;
+  animation: pdFall var(--d) cubic-bezier(0.5, 0, 1, 1) forwards;
+}
+@keyframes pdFall {
+  from {
+    transform: translateY(var(--from));
+  }
+  to {
+    transform: none;
+  }
+}
+/* across in a straight line, up and down in an arc */
+.arc,
+.fly {
+  position: absolute;
+  animation: pdX var(--d) linear forwards;
+}
+.arc > span,
+.fly > span {
+  position: absolute;
+  animation: pdY var(--d) cubic-bezier(0.3, 0, 0.7, 1) forwards;
+}
+.fly > span {
+  animation-name: pdYFly;
+}
+@keyframes pdX {
+  to {
+    transform: translateX(var(--dx));
+  }
+}
+@keyframes pdY {
+  40% {
+    transform: translateY(var(--up));
+  }
+  100% {
+    transform: translateY(var(--dy));
+  }
+}
+@keyframes pdYFly {
+  40% {
+    transform: translateY(var(--up));
+  }
+  100% {
+    transform: translateY(var(--dy)) scale(0.6);
+    opacity: 0.6;
+  }
+}
+.sp {
+  position: absolute;
+  animation: pdSp 0.55s cubic-bezier(0.2, 0.7, 0.4, 1) forwards;
+}
+@keyframes pdSp {
+  45% {
+    transform: translate(calc(var(--dx) * 0.6), var(--up));
+  }
+  100% {
+    transform: translate(var(--dx), var(--dy));
+    opacity: 0;
+  }
+}
+.dot,
+.dotGold {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  margin: -2.5px;
+  border-radius: 50%;
+  background: #e6fbff;
+}
+.dotGold {
+  background: #ffe9a8;
+}
+/* a fish leaping out of the water: across in a line, up and down in an arc, its nose turning over */
+.fishX {
+  position: absolute;
+  width: 0;
+  height: 0;
+  animation: pdX var(--d) linear forwards;
+}
+.fish {
+  position: absolute;
+  left: -32px;
+  top: -21px;
+  width: 64px;
+  height: 42px;
+  padding: 10px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  animation: pdJump var(--d) linear forwards;
+}
+.fish svg {
+  display: block;
+  animation: pdTurn var(--d) linear forwards;
+}
+@keyframes pdJump {
+  0% {
+    transform: translateY(0);
+    animation-timing-function: cubic-bezier(0.2, 0.6, 0.5, 1);
+  }
+  50% {
+    transform: translateY(var(--up));
+    animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.4);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+@keyframes pdTurn {
+  from {
+    rotate: -35deg;
+  }
+  to {
+    rotate: 35deg;
+  }
+}
+/* the golden raindrop and the storm's golden drops: they fall to where they'll land */
+.golden,
+.catch {
+  position: absolute;
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.golden > span,
+.catch > span {
+  position: absolute;
+  inset: 0;
+  animation: pdFall var(--d) cubic-bezier(0.3, 0, 0.9, 1) forwards;
+}
+.golden > span {
+  animation-timing-function: linear;
+}
+.golden i,
+.catch i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 22px;
+  height: 22px;
+  margin: -11px;
+  border-radius: 0 50% 50% 50%;
+  transform: rotate(45deg);
+  background: radial-gradient(circle at 60% 60%, #fff 0 18%, #ffe9a8 32%, #f2b52f 80%);
+  box-shadow: 0 0 0 3px rgba(255, 233, 168, 0.35), 0 0 22px 6px rgba(255, 210, 63, 0.7);
+}
+.golden i {
+  width: 28px;
+  height: 28px;
+  margin: -14px;
+  animation: pdBob 1.6s ease-in-out infinite;
+}
+.catch i {
+  width: 18px;
+  height: 18px;
+  margin: -9px;
+}
+@keyframes pdBob {
+  50% {
+    translate: 10px 0;
+  }
+}
+/* the storm: a darker sky, rain streaks, lightning */
+.stormTint,
+.streaks,
+.flash {
+  position: absolute;
+  inset: 0;
+}
+.stormTint {
+  background: rgba(20, 32, 60, 0.3);
+}
+.streaks {
+  background: repeating-linear-gradient(104deg, transparent 0 22px, rgba(220, 240, 255, 0.24) 22px 23px, transparent 23px 47px);
+  background-size: 200px 200px;
+  animation: pdRain 0.35s linear infinite;
+}
+@keyframes pdRain {
+  to {
+    background-position: -40px 200px;
+  }
+}
+.flash {
+  background: #eef4ff;
+  opacity: 0;
+  animation: pdFlash 0.5s ease-out;
+}
+@keyframes pdFlash {
+  8% {
+    opacity: 0.7;
+  }
+  20% {
+    opacity: 0.12;
+  }
+  30% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.catchTip {
+  position: absolute;
+  left: 50%;
+  top: 26%;
+  transform: translateX(-50%);
+  padding: 4px 16px 2px;
+  border-radius: 20px;
+  background: #ffd23f;
+  border: 4px solid var(--ink);
+  color: var(--ink);
+  font-size: 20px;
+  white-space: nowrap;
+  animation: pdIn 0.35s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+/* a new stage: the words over the water while the camera pulls back */
+.cele {
+  position: absolute;
+  left: 50%;
+  top: 38%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: calc(100% - 32px);
+  animation: pdCele 3.6s ease forwards;
+}
+.cele b {
+  font-weight: 400;
+  font-size: clamp(44px, 9vmin, 84px);
+  line-height: 1;
+  color: #fff;
+  text-shadow: 0 4px 0 var(--ink), 0 -3px 0 var(--ink), 3px 0 0 var(--ink), -3px 0 0 var(--ink), 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+.cele span {
+  margin-top: 10px;
+  font-size: clamp(22px, 4vmin, 36px);
+  color: #bff3ff;
+  text-shadow: 0 3px 0 var(--ink), 0 -2px 0 var(--ink), 2px 0 0 var(--ink), -2px 0 0 var(--ink);
+}
+@keyframes pdCele {
+  0% {
+    scale: 0.6;
+    opacity: 0;
+  }
+  12% {
+    scale: 1.06;
+    opacity: 1;
+  }
+  20% {
+    scale: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+/* a buy you can afford breathes a gold glow */
+.can:not(.hinted) .orb {
+  animation: pdCan 1.4s ease-in-out infinite;
+}
+@keyframes pdCan {
+  50% {
+    box-shadow: inset 0 -8px 0 rgba(0, 0, 0, 0.18), inset 0 6px 0 rgba(255, 255, 255, 0.5), 0 5px 0 var(--ink), 0 0 0 3px #ffd23f, 0 0 18px 6px rgba(255, 210, 63, 0.55);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .streaks,
+  .can:not(.hinted) .orb,
+  .golden i {
+    animation: none;
+  }
+  .flash {
+    display: none;
   }
 }

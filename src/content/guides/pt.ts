@@ -594,7 +594,7 @@ const pt: GuideSet = {
         "Aumente também a nuvem: cada nível faz cada toque chover mais.",
         "Na aba Vale, compre coisas para o vale: pedras, juncos, um píer, patos, um barco e mais. Cada uma aparece no vale e deixa toda a chuva mais forte.",
         "Quando a tempestade estiver carregada, toque nela (ou S) para 30 segundos com cinco vezes mais chuva.",
-        "A escada à esquerda mostra poça, lagoa, lago, grande lago e mar. Aproxime ou afaste com + e −, a roda do mouse ou dois dedos, e arraste para girar o vale.",
+        "A escada à esquerda mostra poça, lagoa, lago, grande lago e mar. Aproxime ou afaste com + e −, a roda do mouse ou dois dedos.",
       ],
       tips: [
         "Compre cedo e sempre: a chuva que cai sozinha faz a água crescer mesmo sem você tocar.",

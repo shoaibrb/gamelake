@@ -593,7 +593,7 @@ const pl: GuideSet = {
         "Powiększaj też chmurę: każdy poziom sprawia, że dotknięcia dają więcej.",
         "W zakładce Dolina kupuj rzeczy do doliny: kamienie, trzciny, pomost, kaczki, łódkę i więcej. Każda pojawia się w dolinie i wzmacnia cały deszcz.",
         "Gdy burza jest naładowana, naciśnij ją (albo S): przez 30 sekund pada pięć razy mocniej.",
-        "Drabinka po lewej pokazuje kałużę, staw, jezioro, wielkie jezioro i morze. Przybliżaj przyciskami + i −, kółkiem myszy lub dwoma palcami, a przeciągaj, żeby obracać dolinę.",
+        "Drabinka po lewej pokazuje kałużę, staw, jezioro, wielkie jezioro i morze. Przybliżaj przyciskami + i −, kółkiem myszy lub dwoma palcami.",
       ],
       tips: [
         "Kupuj wcześnie i często: deszcz, który pada sam, powiększa wodę, nawet gdy nie dotykasz.",

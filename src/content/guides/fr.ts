@@ -594,7 +594,7 @@ const fr: GuideSet = {
         "Fais aussi grandir le nuage : chaque niveau rend chaque toucher plus fort.",
         "Dans l'onglet Vallée, achète des choses pour la vallée : pierres, roseaux, ponton, canards, barque et plus. Chacune apparaît dans la vallée et renforce toute la pluie.",
         "Quand le bouton d'orage est chargé, appuie dessus (ou S) pour 30 secondes de pluie cinq fois plus forte.",
-        "L'échelle à gauche montre flaque, mare, lac, grand lac et mer. Zoome avec + et −, la molette ou deux doigts, et fais glisser pour tourner la vallée.",
+        "L'échelle à gauche montre flaque, mare, lac, grand lac et mer. Zoome avec + et −, la molette ou deux doigts.",
       ],
       tips: [
         "Achète tôt et souvent : la pluie qui tombe toute seule fait grandir l'eau même quand tu ne touches pas.",

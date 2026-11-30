@@ -594,7 +594,7 @@ const de: GuideSet = {
         "Lass auch die Wolke wachsen: Jede Stufe macht jeden Tipp stärker.",
         "Im Reiter Tal kaufst du Dinge fürs Tal: Trittsteine, Schilf, einen Steg, Enten, ein Ruderboot und mehr. Alles erscheint im Tal und lässt den ganzen Regen stärker werden.",
         "Ist der Sturm geladen, drück darauf (oder S): 30 Sekunden lang regnet es fünfmal so stark.",
-        "Die Leiter links zeigt Pfütze, Teich, See, großen See und Meer. Zoome mit + und −, dem Mausrad oder zwei Fingern und ziehe, um das Tal zu drehen.",
+        "Die Leiter links zeigt Pfütze, Teich, See, großen See und Meer. Zoome mit + und −, dem Mausrad oder zwei Fingern.",
       ],
       tips: [
         "Kauf früh und oft: Regen, der von selbst fällt, lässt das Wasser wachsen, auch wenn du nicht tippst.",

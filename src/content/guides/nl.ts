@@ -593,7 +593,7 @@ const nl: GuideSet = {
         "Laat ook de wolk groeien: elk niveau maakt elke tik sterker.",
         "Koop in het tabblad Vallei dingen voor de vallei: stapstenen, riet, een steiger, eenden, een roeiboot en meer. Alles verschijnt in de vallei en maakt alle regen sterker.",
         "Is de storm opgeladen, druk erop (of S) voor 30 seconden vijf keer zoveel regen.",
-        "De ladder links toont plas, vijver, meer, groot meer en zee. Zoom met + en −, het muiswiel of twee vingers en sleep om de vallei te draaien.",
+        "De ladder links toont plas, vijver, meer, groot meer en zee. Zoom met + en −, het muiswiel of twee vingers.",
       ],
       tips: [
         "Koop vroeg en vaak: regen die vanzelf valt laat het water groeien, ook als je niet tikt.",

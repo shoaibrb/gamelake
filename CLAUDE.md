@@ -1839,6 +1839,16 @@ cards). Mockup canvas https://claude.ai/artifact/Eyo92XhKjEQQN8GXDeZ3iG (PuddleG
   valley (`State.born`), then more seas, then more water). Other games can use the same helper (add the id to `SAVE_GAMES`).
   Test `/home/claude/tests/puddle/sea.py` (pages dev 8790 with D1: account, sea card, new valley, the phone takes the valley).
 - Cover = a crop of the real Blender render. Guide how-to-play-puddle-to-sea (en), page guides in 12 (`/home/claude/tools/puddle/guides.py`).
+- Juice (30 Nov 2026, Shoaib approved the mockup https://claude.ai/artifact/QNPDJCdfCPhRUuwqXWVs7Y): every owned rain source rains where it
+  can be seen (`stepFx`: drops fall from the cloud, spill from the shore (`shoreSpot`) or well up, land on `waterSpot`, ring the water
+  (`ripple`) and fly up into the counter, which rolls up and bumps); a tap squashes the cloud (`poke`) and drops three; quick taps make a
+  combo ×2–×5 (tag on the counter, the extra via `gift`); a fish jumps every 25–45 s (tap it: 40 s of rain, and the stage's next missing
+  fish goes in the book, `catchFish`); a golden raindrop every 60–120 s (60 s of drops); a charged storm rumbles, a pouring one has
+  streaks, lightning and golden drops to catch (5 s each, at most 24); a buy sends a wave across the lake (`wave`, ripple slots 13–15)
+  and a small "Level n" over its button; a new stage = the words over the water. Combo, fish, golden drop and catching are solo only.
+  Effects live in `.fx` (z-index 4: above the dock, below the cards). No turning the valley any more (Shoaib: too much work for
+  players): pinch, wheel and + − zoom only. Test hook `__pd` (fish, gold, charge, give); tests `/home/claude/tests/puddle/juice.py pc|ph`
+  (out/ on 8791; screenshots are slow under swiftshader, so pops are checked in `lv.py` with stretched timers).
 
 ## Starseed (idle clicker 2, space, 26 Nov 2026)
 `src/games/starseed/` (id `starseed`, /games/starseed/ in every language, `indexIn: ["en"]`; genre `idle`). Shoaib approved the stage mockups on

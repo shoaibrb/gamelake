@@ -26,6 +26,7 @@ export type Host = {
   onTap: (screenX: number, screenY: number) => void;
   onSlow?: (t: Tier) => void;
 };
+export type Spot = { x: number; y: number; wx: number; wz: number };
 export type Valley = {
   /** lake width (m); `jump` skips the easing (first frame, a new game) */
   setWidth: (w: number, jump?: boolean) => void;
@@ -41,6 +42,16 @@ export type Valley = {
   setFinds: (ids: string[]) => void;
   /** zoom by a factor (wheel, pinch, + and −) */
   zoom: (f: number) => void;
+  /** a random spot of open water on screen (canvas px) for a drop to land on, and its ripple; null when none is in view */
+  waterSpot: () => Spot | null;
+  /** a spot on the shore on screen (canvas px): where dew and streams spill in from */
+  shoreSpot: () => Spot | null;
+  /** a ring on the water at a spot from waterSpot */
+  ripple: (sp: Spot, big?: boolean) => void;
+  /** the cloud squashes a little (a tap) */
+  poke: () => void;
+  /** rings spreading across the whole lake (a buy, a new stage) */
+  wave: () => void;
   /** screen position of the cloud's middle (for the tap ring) */
   cloudAt: () => { x: number; y: number; r: number };
   resize: () => void;
@@ -653,7 +664,9 @@ export async function mountValley(root: HTMLElement, host: Host, onProgress?: (p
   const life = makeCreatures(scene, { shoreAt, ground, seaAngle: SEA_ANGLE });
 
   // ---------------------------------------------------------------- state and loop
-  let W = 0.6, Wto = 0.6, zoomK = 1, zoomTo = 1, yaw = 0, rainRate = 0.3, stormOn = false, stormK = 0;
+  let W = 0.6, Wto = 0.6, zoomK = 1, zoomTo = 1, poked = -9;
+  const yaw = 0;
+  let rainRate = 0.3, stormOn = false, stormK = 0;
   let w = 0, h = 0;
   const raycaster = new THREE.Raycaster();
   let ripI = 0;
@@ -661,7 +674,7 @@ export async function mountValley(root: HTMLElement, host: Host, onProgress?: (p
   const t0 = now();
   function addRipple(x: number, z: number, big: boolean) {
     rip[ripI].set(x, z, now() - t0, (big ? 0.07 : 0.035) * Math.max(0.6, W) * (0.7 + Math.random() * 0.6));
-    ripI = (ripI + 1) % 16;
+    ripI = (ripI + 1) % 13; // the last three rings are the lake-wide wave's
   }
   // where each sight sits and how big it is, in lake widths
   const SIGHT: Record<SightId, { at: number; size: number; r: number; float?: boolean }> = {
@@ -739,7 +752,9 @@ export async function mountValley(root: HTMLElement, host: Host, onProgress?: (p
     // cloud over the lake, a little towards the back, growing with it
     const cs = Math.max(0.8, W * 0.34) * (1 + stormK * 0.3);
     cloud.position.set(-W * 0.05, L + cs * 0.75 + 0.3, -W * 0.1);
-    cloud.scale.set(cs, cs, cs);
+    // a tap squashes the cloud for a moment (a damped wobble)
+    const pe = t - poked, pk = pe < 0.6 ? Math.exp(-pe * 7) * Math.cos(pe * 22) : 0;
+    cloud.scale.set(cs * (1 + 0.06 * pk), cs * (1 - 0.09 * pk), cs * (1 + 0.06 * pk));
     cloud.children.forEach((c, i) => { (c as THREE.Sprite).material.color.setScalar(Math.min(1, c.userData.base) * (1 - stormK * 0.45)); c.position.x = PUFFS[i][0] + Math.sin(t * 0.3 + i) * 0.02; });
     U.uCloud.value.set(cloud.position.x, cloud.position.z, cs * 0.75);
     RU.uCloud.value.set(cloud.position.x, cloud.position.y - cs * 0.2, cloud.position.z, cs);
@@ -784,7 +799,7 @@ export async function mountValley(root: HTMLElement, host: Host, onProgress?: (p
   resize();
   const ro = new ResizeObserver(resize); ro.observe(root);
 
-  // input: tap = rain; drag turns the valley; wheel and pinch zoom
+  // input: tap = rain; wheel and pinch zoom (Shoaib, 30 Nov 2026: no turning the valley, it was too much work for players)
   const ptrs = new Map<number, { x: number; y: number; sx: number; sy: number; t: number }>();
   let pinch0 = 0, zoom0 = 1;
   const onDown = (e: PointerEvent) => {
@@ -794,9 +809,8 @@ export async function mountValley(root: HTMLElement, host: Host, onProgress?: (p
   };
   const onMove = (e: PointerEvent) => {
     const p = ptrs.get(e.pointerId); if (!p) return;
-    const dx = e.clientX - p.x; p.x = e.clientX; p.y = e.clientY;
-    if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y); if (pinch0 > 0) zoomTo = clampZoom(zoom0 * (pinch0 / d)); return; }
-    if (Math.hypot(e.clientX - p.sx, e.clientY - p.sy) > 10) yaw -= dx * 0.005;
+    p.x = e.clientX; p.y = e.clientY;
+    if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y); if (pinch0 > 0) zoomTo = clampZoom(zoom0 * (pinch0 / d)); }
   };
   const onUp = (e: PointerEvent) => {
     const p = ptrs.get(e.pointerId); ptrs.delete(e.pointerId);
@@ -819,7 +833,15 @@ export async function mountValley(root: HTMLElement, host: Host, onProgress?: (p
   raf = requestAnimationFrame(loop);
 
   const plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
-  const v2 = new THREE.Vector2(), hit = new THREE.Vector3();
+  const v2 = new THREE.Vector2(), hit = new THREE.Vector3(), pv = new THREE.Vector3();
+  /** open water under a canvas point, or null */
+  const waterUnder = (sx: number, sy: number): Spot | null => {
+    v2.set((sx / w) * 2 - 1, -(sy / h) * 2 + 1);
+    raycaster.setFromCamera(v2, camera);
+    plane.constant = -waterLevel(W);
+    if (!raycaster.ray.intersectPlane(plane, hit) || ground(hit.x, hit.z) > waterLevel(W) - 0.004 * W) return null;
+    return { x: sx, y: sy, wx: hit.x, wz: hit.z };
+  };
   return {
     setWidth(w2, jump) { Wto = w2; if (jump) W = w2; },
     splash(x, y, big) {
@@ -829,6 +851,31 @@ export async function mountValley(root: HTMLElement, host: Host, onProgress?: (p
       plane.constant = -waterLevel(W);
       if (raycaster.ray.intersectPlane(plane, hit) && ground(hit.x, hit.z) < waterLevel(W)) addRipple(hit.x, hit.z, !!big);
       else { const a = Math.random() * 6.28, d = Math.sqrt(Math.random()) * W * 0.25; addRipple(cloud.position.x + Math.cos(a) * d, cloud.position.z + Math.sin(a) * d, !!big); }
+    },
+    waterSpot() {
+      // random points on the screen's middle band; the dock covers the bottom and the counter the top
+      for (let i = 0; i < 14; i++) {
+        const sp = waterUnder(w * (0.12 + Math.random() * 0.76), h * (0.28 + Math.random() * 0.48));
+        if (sp) return sp;
+      }
+      return null;
+    },
+    shoreSpot() {
+      const L = waterLevel(W);
+      for (let i = 0; i < 10; i++) {
+        const a = Math.random() * Math.PI * 2, r = shoreAt(a, L) * 0.97;
+        pv.set(Math.cos(a) * r, L, Math.sin(a) * r).project(camera);
+        if (pv.z > 1) continue;
+        const x = (pv.x * 0.5 + 0.5) * w, y = (-pv.y * 0.5 + 0.5) * h;
+        if (x > w * 0.05 && x < w * 0.95 && y > h * 0.18 && y < h * 0.8) return { x, y, wx: Math.cos(a) * r, wz: Math.sin(a) * r };
+      }
+      return null;
+    },
+    ripple(sp, big) { addRipple(sp.wx, sp.wz, !!big); },
+    poke() { poked = now() - t0; },
+    wave() {
+      const t = now() - t0, s0 = Math.max(0.6, W) * 0.22;
+      for (let i = 0; i < 3; i++) rip[13 + i].set(0, -W * 0.05, t + i * 0.3, s0 * (1 + i * 0.25));
     },
     setRain(n) { rainRate = n; },
     setStorm(on) { stormOn = on; },

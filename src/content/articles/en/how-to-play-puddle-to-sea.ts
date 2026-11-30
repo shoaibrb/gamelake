@@ -49,7 +49,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "Each new stage opens more rain and sights, and the camera pulls back so the whole shore stays in view. You can always zoom with the **+ and −** buttons, the mouse wheel or two fingers, and drag to turn the valley round.",
+          text: "Each new stage opens more rain and sights, and the camera pulls back so the whole shore stays in view. You can always zoom with the **+ and −** buttons, the mouse wheel or two fingers.",
         },
       ],
     },
@@ -88,7 +88,7 @@ const article: Article = {
     ["Does spending drops make the water smaller?", "No. The water grows with every drop you have ever collected; the drops you hold only decide what you can buy."],
     ["Does the game keep going when I close it?", "Yes, at half speed for up to eight hours. A card tells you how much fell while you were away."],
     ["How long does it take to reach the sea?", "A steady player reaches the pond in a few minutes and the lake in about a quarter of an hour. The sea takes hours of rain, most of it while you are away."],
-    ["Can I play Puddle to Sea on my phone?", "Yes. Tap the cloud, pinch to zoom and drag to turn the valley. The buy bar sits at the bottom of the screen."],
+    ["Can I play Puddle to Sea on my phone?", "Yes. Tap the cloud and pinch to zoom. The buy bar sits at the bottom of the screen."],
     ["Is the game the same for everyone?", "Yes. Prices, rain and finds follow fixed rules; nothing changes based on how much or how often you play."],
   ],
   related: ["best-idle-games", "how-to-play-starseed", "how-to-play-candy-counter"],

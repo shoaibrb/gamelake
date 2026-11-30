@@ -25,7 +25,7 @@ import { addFontCss } from "../shared/fontLink";
 import { unlock, haptic } from "../shared/sfx";
 import {
   SOURCES, SIGHTS, FINDS, STAGE_AT, STORM_S, advise, buyCloud, buySight, buySource, cloudCost, costOf, fmt, fmtWidth, newState,
-  offline, rate, sanitize, newValley, canNewValley, seaMult, SEA_BONUS, stage, step, storm, tap, tapValue, width, baseRate, type Advice, type FindDef, type SightId, type SourceId, type State,
+  offline, rate, sanitize, newValley, gift, catchFish, canNewValley, seaMult, SEA_BONUS, stage, step, storm, tap, tapValue, width, baseRate, type Advice, type FindDef, type SightId, type SourceId, type State,
 } from "./engine";
 import { puddleSfx as sfx } from "./audio";
 import { EmoteBubble, OnlineOverlay, RaceCountdown, RaceStrip, useRaceClock, useOnlineClose } from "../shared/Online";
@@ -36,7 +36,7 @@ import { peekPlayLink } from "../shared/playLink";
 import { useEmbed } from "../shared/EmbedContext";
 import { RACE_S, CLOUD, STORM, TAP, apply, clone, decodeLog, encodeAct, sightCode, sourceCode, type Act } from "./race";
 import { puddleStrings, fill } from "./strings";
-import type { Valley } from "./valley";
+import type { Spot, Valley } from "./valley";
 import s from "./puddle.module.css";
 
 const SAVE = "gl-puddle";
@@ -45,8 +45,20 @@ const QUALITY = "gl-puddle-q";
 const ART = ["/puddle/imp.webp", "/puddle/grass.webp", "/puddle/mud.webp", "/puddle/sand.webp", "/puddle/canopy.webp", "/puddle/props.glb"];
 const ART_M = ["/puddle/imp_m.webp", "/puddle/grass_m.webp", "/puddle/mud_m.webp", "/puddle/sand_m.webp", "/puddle/canopy_m.webp", "/puddle/props_m.glb"];
 
-type Pop = { id: number; x: number; y: number; n: string; big?: boolean };
-type Toast = { id: number; kind: "find" | "stage"; find?: FindDef; stage?: number };
+type Pop = { id: number; x: number; y: number; n: string; big?: boolean; lv?: boolean };
+type Toast = { id: number; find: FindDef };
+/** effects in the HUD's top layer: a drop falling or spilling into the water, a drop flying up to the counter, a splash */
+type Fx = { id: number; k: "fall" | "arc" | "fly" | "sp"; x: number; y: number; dx: number; dy: number; up: number; d: number; born: number; gold?: boolean; landed?: boolean; spot?: Spot };
+type Catch = { id: number; x: number; y: number; from: number; born: number; spot: Spot };
+const secs = () => performance.now() / 1000;
+/** how each kind of rain reaches the water: from the sky, spilling in from the shore, or welling up */
+const HOW: Record<SourceId, "fall" | "arc" | "up"> = { drizzle: "fall", dew: "arc", stream: "arc", spring: "up", river: "arc", waterfall: "fall", glacier: "arc", monsoon: "fall", tide: "arc" };
+const FISH_S = 1.5;
+/** how high a jumping fish goes (px) */
+const FISH_UP = 90;
+const GOLD_S = 8;
+const CATCH_S = 2.4;
+const MAX_CATCHES = 24;
 
 function load(): { st: State; at: number } | null {
   try {
@@ -168,6 +180,29 @@ export function Puddle({ locale }: { locale: Locale }) {
   const [mood, setMood] = useState<Mood>("idle");
   const [quip, setQuip] = useState(t.tagline);
   const queued = useRef(false);
+  // ---- effects (30 Nov 2026, Shoaib approved the mockup "Puddle to Sea: more happening, more juice")
+  const fxRef = useRef<HTMLDivElement>(null);
+  const pillRef = useRef<HTMLSpanElement>(null);
+  const fxs = useRef<Fx[]>([]);
+  const fxId = useRef(0);
+  const emitAt = useRef<Partial<Record<SourceId, number>>>({});
+  const shown = useRef(0);
+  const bump = useRef({ n: 0, at: -9 });
+  const lastLand = useRef(0);
+  const combo = useRef({ v: 0, last: -9 });
+  const fish = useRef<{ id: number; x: number; y: number; dx: number; born: number } | null>(null);
+  const nextFish = useRef(0);
+  const gold = useRef<{ id: number; x: number; y: number; top: number; born: number; spot: Spot } | null>(null);
+  const nextGold = useRef(0);
+  const catches = useRef<Catch[]>([]);
+  const nextCatch = useRef(0);
+  const caught = useRef(0);
+  const stormAt = useRef(-9);
+  const flashAt = useRef(-9);
+  const nextFlash = useRef(0);
+  const wasReady = useRef(true);
+  const buyFrom = useRef<HTMLElement | null>(null);
+  const [cele, setCele] = useState<{ key: number; stage: number } | null>(null);
   const popId = useRef(0);
   const lastStage = useRef(0);
   const taughtUsed = useRef(false);
@@ -232,6 +267,7 @@ export function Puddle({ locale }: { locale: Locale }) {
     for (const x of acts) apply(raceBase.current, x);
     st.current = clone(raceBase.current);
     lastStage.current = 0;
+    shown.current = st.current.drops;
     valley.current?.setWidth(width(st.current), true);
     valley.current?.setSights([]);
     valley.current?.setStorm(false);
@@ -338,6 +374,7 @@ export function Puddle({ locale }: { locale: Locale }) {
         valley.current?.setRain(rate(v));
         valley.current?.setFinds(v.found);
         if (raceLiveRef.current) sendLog(at >= RACE_S - 0.3);
+        stepFxRef.current(dt, raceLiveRef.current, false);
         const c = valley.current?.cloudAt();
         if (c) setCloudAt(c);
         setTick((k) => (k + 1) % 1e9);
@@ -355,7 +392,10 @@ export function Puddle({ locale }: { locale: Locale }) {
         lastStage.current = sg;
         sfx.grow();
         haptic(30);
-        pushToast({ kind: "stage", stage: sg });
+        // the moment: rings across the water and the words, while the camera pulls back to the bigger water
+        valley.current?.wave();
+        setCele({ key: Date.now(), stage: sg });
+        setTimeout(() => setCele(null), 3600);
         setMood("win");
         setQuip(fill(t.grew, { stage: t.stages[sg].toLowerCase() }));
         record();
@@ -366,6 +406,7 @@ export function Puddle({ locale }: { locale: Locale }) {
         lastSave = now;
         save(g);
       }
+      stepFxRef.current(dt, !busyRef.current(), true);
       const c = valley.current?.cloudAt();
       if (c) setCloudAt(c);
       setTick((k) => (k + 1) % 1e9);
@@ -399,10 +440,226 @@ export function Puddle({ locale }: { locale: Locale }) {
     setToasts((ts) => [...ts.slice(-2), { ...x, id }]);
     setTimeout(() => setToasts((ts) => ts.filter((y) => y.id !== id)), 4200);
   };
-  const pop = (x: number, y: number, n: string, big?: boolean) => {
+  const pop = (x: number, y: number, n: string, big?: boolean, lv?: boolean) => {
     const id = ++popId.current;
-    setPops((ps) => [...ps.slice(-14), { id, x, y, n, big }]);
+    setPops((ps) => [...ps.slice(-14), { id, x, y, n, big, lv }]);
     setTimeout(() => setPops((ps) => ps.filter((p) => p.id !== id)), 900);
+  };
+
+  // ---- effects: everything here is in the effects layer's px (it covers the whole game)
+  const toFx = (cx: number, cy: number): [number, number] => {
+    const r = fxRef.current?.getBoundingClientRect();
+    return r ? [cx - r.left, cy - r.top] : [cx, cy];
+  };
+  /** a spot from the valley (canvas px) in effects px */
+  const spotXY = (sp: Spot): [number, number] => {
+    const h = host.current?.getBoundingClientRect();
+    return h ? toFx(h.left + sp.x, h.top + sp.y) : [sp.x, sp.y];
+  };
+  const counterXY = (): [number, number] => {
+    const r = pillRef.current?.getBoundingClientRect();
+    return r ? toFx(r.left + r.width / 2, r.top + r.height / 2) : [200, 40];
+  };
+  const add = (f: Omit<Fx, "id">) => {
+    if (fxs.current.length > 90) fxs.current.shift();
+    fxs.current.push({ ...f, id: ++fxId.current });
+  };
+  /** a drop that lands at `sp` (falling from the cloud, spilling from the shore or welling up), then flies to the counter */
+  const rainTo = (how: "fall" | "arc" | "up", sp: Spot, gold = false, delay = 0) => {
+    const [x, y] = spotXY(sp), born = secs() + delay;
+    if (how === "fall") {
+      const c = cloudAt;
+      const h = host.current?.getBoundingClientRect(), f = fxRef.current?.getBoundingClientRect();
+      const top = c && h && f ? h.top - f.top + c.y + c.r * 0.35 : y - 220;
+      add({ k: "fall", x, y, dx: 0, dy: Math.min(-40, top - y), up: 0, d: 0.42 + Math.random() * 0.12, born, gold, spot: sp });
+    } else if (how === "arc") {
+      const sh = valley.current?.shoreSpot();
+      if (!sh) return rainTo("fall", sp, gold, delay);
+      const [sx, sy] = spotXY(sh);
+      add({ k: "arc", x: sx, y: sy, dx: x - sx, dy: y - sy, up: -40 - Math.random() * 30, d: 0.75, born, gold, spot: sp });
+    } else add({ k: "arc", x, y, dx: (Math.random() - 0.5) * 24, dy: 0, up: -34, d: 0.6, born, gold, spot: sp });
+  };
+  const flyUp = (x: number, y: number, gold = false, delay = 0) => {
+    const [cx, cy] = counterXY();
+    add({ k: "fly", x, y, dx: cx - x, dy: cy - y, up: -30 - Math.random() * 40, d: 0.6 + Math.random() * 0.18, born: secs() + delay, gold });
+  };
+  const splashAt = (x: number, y: number, n: number, gold = false) => {
+    for (let i = 0; i < n; i++) {
+      const k = (Math.random() - 0.5) * 2;
+      add({ k: "sp", x, y, dx: k * (14 + Math.random() * 18), dy: 6, up: -12 - Math.random() * 22, d: 0.55, born: secs(), gold });
+    }
+  };
+  const busyRef = useRef<() => boolean>(() => false);
+  busyRef.current = () => phase !== "play" || menuOver || book || away !== null || !!race;
+  /**
+   * One step of the effects, with the clock. Every rain source the player owns rains where it can be seen (drops land, ring the
+   * water and fly up into the counter); the counter rolls up to the real number. Solo only (`solo`): the jumping fish, the golden
+   * raindrop and the storm's golden drops, which pay drops of their own, so a Challenge keeps the same rules for both players.
+   */
+  const stepFx = (dt: number, live: boolean, solo: boolean) => {
+    const now = secs(), g = st.current, v = valley.current;
+    const pouring = g.stormLeft > 0;
+    if (live && v) {
+      for (const src of SOURCES) {
+        if (!g.lv[src.id]) continue;
+        const at = emitAt.current[src.id];
+        if (at === undefined) emitAt.current[src.id] = now + Math.random();
+        else if (now >= at) {
+          emitAt.current[src.id] = now + (pouring ? 0.35 + Math.random() * 0.15 : 1 + Math.random() * 0.6);
+          const sp = v.waterSpot();
+          if (sp) rainTo(HOW[src.id], sp, pouring && Math.random() < 0.3);
+        }
+      }
+    }
+    for (const p of fxs.current) {
+      if (p.landed || now - p.born < p.d) continue;
+      p.landed = true;
+      if (p.k === "fly") bump.current = { n: bump.current.n + 1, at: now };
+      else if (p.k !== "sp") {
+        if (p.spot) v?.ripple(p.spot, p.gold);
+        splashAt(p.x + p.dx, p.y + p.dy, p.gold ? 4 : 2, p.gold);
+        flyUp(p.x + p.dx, p.y + p.dy - 4, p.gold);
+        if (now - lastLand.current > 0.08) {
+          lastLand.current = now;
+          sfx.land();
+        }
+      }
+    }
+    fxs.current = fxs.current.filter((p) => now - p.born < p.d + 0.1);
+    if (now - combo.current.last > 0.7) combo.current.v = Math.max(0, combo.current.v - dt * 0.5);
+    // the counter rolls up to the real number (and drops at once when drops are spent)
+    const real = g.drops;
+    shown.current = real < shown.current ? real : shown.current + (real - shown.current) * Math.min(1, dt * 7);
+    if (Math.abs(real - shown.current) < 0.5) shown.current = real;
+    // the storm: charged = a far rumble; pouring = lightning now and then, and golden drops to catch (solo)
+    const ready = g.charge >= 1 && !pouring;
+    if (ready && !wasReady.current && live) sfx.thunder(false);
+    wasReady.current = ready;
+    if (pouring && live) {
+      if (stormAt.current < 0) {
+        stormAt.current = now;
+        nextFlash.current = now + 1.2;
+        nextCatch.current = now + 0.8;
+        caught.current = 0;
+      }
+      if (now >= nextFlash.current) {
+        flashAt.current = now;
+        nextFlash.current = now + 2 + Math.random() * 2.5;
+        sfx.thunder(true);
+      }
+      if (solo && now >= nextCatch.current && caught.current < MAX_CATCHES && v) {
+        nextCatch.current = now + 0.6 + Math.random() * 0.4;
+        const sp = v.waterSpot();
+        if (sp) {
+          const [x, y] = spotXY(sp);
+          catches.current.push({ id: ++fxId.current, x, y, from: Math.min(-60, 40 - y), born: now, spot: sp });
+        }
+      }
+    } else stormAt.current = -9;
+    catches.current = catches.current.filter((c) => {
+      if (now - c.born < CATCH_S) return true;
+      v?.ripple(c.spot, true);
+      return false;
+    });
+    if (!solo || !live || !v) return;
+    // a fish jumps now and then: tap it in the air
+    if (!nextFish.current) nextFish.current = now + 15 + Math.random() * 10;
+    const f = fish.current;
+    if (f && now - f.born > FISH_S) {
+      const fr = fxRef.current?.getBoundingClientRect();
+      if (fr) v.splash(fr.left + f.x + f.dx, fr.top + f.y, true);
+      splashAt(f.x + f.dx, f.y, 4);
+      sfx.splash();
+      fish.current = null;
+    } else if (!f && now >= nextFish.current) {
+      nextFish.current = now + 25 + Math.random() * 20;
+      const sp = v.waterSpot();
+      if (sp) {
+        const [x, y] = spotXY(sp), wFx = fxRef.current?.clientWidth ?? 800;
+        const dir = x > wFx / 2 ? -1 : 1;
+        fish.current = { id: ++fxId.current, x, y, dx: dir * Math.min(100, Math.max(60, wFx * 0.07)), born: now };
+        v.ripple(sp, true);
+        splashAt(x, y, 5);
+        sfx.splash();
+      }
+    }
+    // the golden raindrop drifts down now and then
+    if (!nextGold.current) nextGold.current = now + 30 + Math.random() * 20;
+    const gd = gold.current;
+    if (gd && now - gd.born > GOLD_S) {
+      v.ripple(gd.spot, true);
+      gold.current = null;
+    } else if (!gd && now >= nextGold.current) {
+      nextGold.current = now + 60 + Math.random() * 60;
+      const sp = v.waterSpot();
+      if (sp) {
+        const [x, y] = spotXY(sp);
+        gold.current = { id: ++fxId.current, x, y, top: Math.max(70, y * 0.25), born: now, spot: sp };
+      }
+    }
+  };
+  // test runs only (window.__GL_TEST__): bring the fish, the golden raindrop or a charged storm on now
+  useEffect(() => {
+    const w = window as unknown as { __GL_TEST__?: boolean; __pd?: unknown };
+    if (!w.__GL_TEST__) return;
+    w.__pd = {
+      st: () => st.current,
+      fish: () => (nextFish.current = secs()),
+      gold: () => (nextGold.current = secs()),
+      charge: () => (st.current.charge = 1),
+      give: (n: number) => gift(st.current, n),
+    };
+  }, []);
+  const stepFxRef = useRef(stepFx);
+  stepFxRef.current = stepFx;
+  /** a payout of `n` drops seen as gold drops flying up from (x, y): solo only */
+  const payOut = (n: number, x: number, y: number, drops: number) => {
+    gift(st.current, n);
+    for (let i = 0; i < drops; i++) flyUp(x + (Math.random() - 0.5) * 30, y, true, i * 0.05);
+  };
+  const catchTheFish = () => {
+    const f = fish.current;
+    if (!f) return;
+    const k = Math.min(1, (secs() - f.born) / FISH_S), x = f.x + f.dx * k, y = f.y - FISH_UP * 4 * k * (1 - k);
+    fish.current = null;
+    nextFish.current = secs() + 25 + Math.random() * 20;
+    const g = st.current;
+    payOut(Math.max(rate(g) * 40, tapValue(g) * 10), x, y, 10);
+    splashAt(x, y, 6, true);
+    pop(x, y - 20, fill(t.fx.secs, { n: 40 }), true);
+    sfx.bloop();
+    haptic(15);
+    const found = catchFish(g);
+    if (found) {
+      valley.current?.setFinds(g.found);
+      setTimeout(() => sfx.find(), 160);
+      pushToast({ find: found });
+    }
+  };
+  const tapGold = () => {
+    const gd = gold.current;
+    if (!gd) return;
+    gold.current = null;
+    nextGold.current = secs() + 60 + Math.random() * 60;
+    const g = st.current, k = Math.min(1, (secs() - gd.born) / GOLD_S), y = gd.top + (gd.y - gd.top) * k;
+    gift(g, Math.max(rate(g) * 60, 50));
+    for (let i = 0; i < 14; i++) {
+      const sp = valley.current?.waterSpot();
+      if (sp) rainTo("fall", sp, true, i * 0.05);
+    }
+    pop(gd.x, y - 26, `${t.fx.golden} ${fill(t.fx.secs, { n: 60 })}`, true);
+    sfx.golden();
+    haptic(20);
+  };
+  const catchDrop = (c: Catch) => {
+    if (!catches.current.includes(c)) return;
+    catches.current = catches.current.filter((x) => x !== c);
+    const k = Math.min(1, (secs() - c.born) / CATCH_S), y = c.y + c.from * (1 - k);
+    caught.current++;
+    payOut(rate(st.current) * 5, c.x, y, 3);
+    splashAt(c.x, y, 4, true);
+    pop(c.x, y - 16, fill(t.fx.secs, { n: 5 }));
+    sfx.drop();
   };
 
   // ---- taps
@@ -411,13 +668,31 @@ export function Puddle({ locale }: { locale: Locale }) {
     if (race && !raceLive) return;
     unlock();
     const r = race ? raceAct(TAP) : tap(st.current);
+    // the combo: quick taps rain more (×2 … ×5), solo only; the extra is a gift, so a Challenge keeps the engine's rules
+    let got = r.got;
+    if (!race) {
+      const c = combo.current;
+      c.v = Math.min(1, c.v + 0.08);
+      c.last = secs();
+      const mult = 1 + Math.floor(c.v * 4);
+      if (mult > 1) {
+        gift(st.current, r.got * (mult - 1));
+        got = r.got * mult;
+      }
+    }
     sfx.drop();
-    const box = host.current?.getBoundingClientRect();
-    if (box) pop(x - box.left, y - box.top, "+" + fmt(r.got), st.current.stormLeft > 0);
+    valley.current?.poke();
+    const [px, py] = toFx(x, y);
+    pop(px, py, "+" + fmt(got), st.current.stormLeft > 0 || got > r.got);
     valley.current?.splash(x, y, st.current.stormLeft > 0);
+    // a few drops fall from the cloud for every tap
+    for (let i = 0; i < 3; i++) {
+      const sp = valley.current?.waterSpot();
+      if (sp) rainTo("fall", sp, false, i * 0.05);
+    }
     if (r.find) {
       sfx.find();
-      pushToast({ kind: "find", find: r.find });
+      pushToast({ find: r.find });
     }
     if (hint?.kind === "tap") setHint(null);
   };
@@ -461,6 +736,7 @@ export function Puddle({ locale }: { locale: Locale }) {
     }
     valley.current?.setWidth(width(st.current), true);
     setQuip(t.tapHint);
+    shown.current = st.current.drops;
   };
   /** back from a race to your own valley */
   const toSolo = () => {
@@ -472,6 +748,7 @@ export function Puddle({ locale }: { locale: Locale }) {
     valley.current?.setWidth(width(st.current), true);
     valley.current?.setSights(st.current.sights);
     valley.current?.setStorm(false);
+    shown.current = st.current.drops;
   };
   const startRace = () => {
     unlock();
@@ -532,6 +809,7 @@ export function Puddle({ locale }: { locale: Locale }) {
     st.current = newState((Math.random() * 2 ** 31) >>> 0);
     st.current.born = Date.now();
     lastStage.current = 0;
+    shown.current = st.current.drops;
     save(st.current);
     valley.current?.setWidth(width(st.current), true);
     valley.current?.setSights([]);
@@ -548,6 +826,7 @@ export function Puddle({ locale }: { locale: Locale }) {
     n.born = Date.now();
     st.current = n;
     lastStage.current = 0;
+    shown.current = st.current.drops;
     save(n);
     valley.current?.setWidth(width(n), true);
     valley.current?.setSights([]);
@@ -572,7 +851,15 @@ export function Puddle({ locale }: { locale: Locale }) {
     else ok = buySight(g, id as SightId);
     if (ok) {
       sfx.buy();
+      sfx.level();
       haptic(10);
+      valley.current?.wave();
+      const el = buyFrom.current;
+      if (el) {
+        const r = el.getBoundingClientRect(), [x, y] = toFx(r.left + r.width / 2, r.top);
+        const lv = kind === "cloud" ? g.cloud : kind === "source" ? g.lv[id as SourceId] : 0;
+        pop(x, y - 6, kind === "sight" ? t.sights[id as SightId] : fill(t.fx.level, { n: lv }), false, true);
+      }
       if (kind === "sight") {
         valley.current?.setSights(g.sights);
         if (!race) valley.current?.show(id as SightId);
@@ -719,12 +1006,14 @@ export function Puddle({ locale }: { locale: Locale }) {
 
             {/* top centre: drops */}
             <div className={s.counter}>
-              <div className={s.pill}>
+              <div className={`${s.pill} ${secs() - bump.current.at < 0.26 ? (bump.current.n % 2 ? s.bumpA : s.bumpB) : ""}`}>
+                <span ref={pillRef} className={s.dropAt} aria-hidden="true" />
                 <svg className={s.drop} width="70" height="84" viewBox="0 0 40 48" aria-hidden="true">
                   <path d="M20 3C20 3 36 21 36 31A16 16 0 0 1 4 31C4 21 20 3 20 3Z" fill="#9ee9ff" stroke={INK} strokeWidth="3.5" />
                   <path d="M12 30a8 8 0 0 0 6 8" stroke="#fff" strokeWidth="3.2" fill="none" strokeLinecap="round" />
                 </svg>
-                <span className={s.big}>{fmt(g.drops)}</span>
+                <span className={s.big}>{fmt(shown.current)}</span>
+                {!race && combo.current.v >= 0.25 && <span className={s.combo}>×{1 + Math.floor(combo.current.v * 4)}</span>}
               </div>
               <div className={s.rate}>
                 {fill(t.perSec, { n: fmt(rate(g)) })}
@@ -802,33 +1091,19 @@ export function Puddle({ locale }: { locale: Locale }) {
                 <span className={s.ringLab}>{t.tapHint}</span>
               </div>
             )}
-            {pops.map((p) => (
-              <span key={p.id} className={`${s.pop} ${p.big ? s.popBig : ""}`} style={{ left: p.x, top: p.y }} aria-hidden="true">
-                {p.n}
-              </span>
-            ))}
 
             {/* finds and new stages */}
             <div className={s.toasts} role="status">
-              {toasts.map((x) =>
-                x.kind === "find" && x.find ? (
-                  <div key={x.id} className={s.toast}>
-                    <span className={s.toastIc}>{KIND_ICON[x.find.kind]}</span>
-                    <span className={s.toastTx}>
-                      <small>{t.newFind}</small>
-                      <b>{t.finds[x.find.id]}</b>
-                    </span>
-                    {x.find.rare && <span className={s.rare}>{t.rare}</span>}
-                  </div>
-                ) : (
-                  <div key={x.id} className={`${s.toast} ${s.toastStage}`}>
-                    <span className={s.toastTx}>
-                      <small>{t.newStage}</small>
-                      <b>{t.stages[x.stage ?? 0]}</b>
-                    </span>
-                  </div>
-                ),
-              )}
+              {toasts.map((x) => (
+                <div key={x.id} className={s.toast}>
+                  <span className={s.toastIc}>{KIND_ICON[x.find.kind]}</span>
+                  <span className={s.toastTx}>
+                    <small>{t.newFind}</small>
+                    <b>{t.finds[x.find.id]}</b>
+                  </span>
+                  {x.find.rare && <span className={s.rare}>{t.rare}</span>}
+                </div>
+              ))}
             </div>
 
             {/* bottom: the upgrade bar */}
@@ -848,7 +1123,10 @@ export function Puddle({ locale }: { locale: Locale }) {
                     type="button"
                     className={`${s.slot} ${sl.can ? s.can : ""} ${sl.locked ? s.locked : ""} ${sl.owned ? s.owned : ""} ${sl.hinted ? s.hinted : ""}`}
                     disabled={!!sl.locked || (sl.owned && !sl.onShow)}
-                    onClick={sl.owned ? sl.onShow : sl.onBuy}
+                    onClick={(e) => {
+                      buyFrom.current = e.currentTarget;
+                      (sl.owned ? sl.onShow : sl.onBuy)?.();
+                    }}
                     title={sl.locked ?? (sl.key === "cloud" ? fill(t.aTap, { n: fmt(tapValue(g)) }) : sl.name)}
                   >
                     <span className={s.orb}>
@@ -887,6 +1165,84 @@ export function Puddle({ locale }: { locale: Locale }) {
           </div>
         )}
 
+        {/* effects: drops in flight, splashes, the jumping fish, the golden raindrop, the storm's drops, pop-ups, a new stage */}
+        {phase === "play" && !showCard && (
+          <div ref={fxRef} className={s.fx}>
+            {g.stormLeft > 0 && (
+              <>
+                <span className={s.stormTint} />
+                <span className={s.streaks} />
+              </>
+            )}
+            {secs() - flashAt.current < 0.5 && <span key={flashAt.current} className={s.flash} />}
+            {fxs.current.map((p) => {
+              if (secs() < p.born) return null;
+              const drop = `${s.dropI} ${p.gold ? s.dropGold : ""}`;
+              if (p.k === "sp") return <span key={p.id} className={s.sp} style={{ left: p.x, top: p.y, "--dx": `${p.dx}px`, "--dy": `${p.dy}px`, "--up": `${p.up}px` } as CSSProperties}><i className={p.gold ? s.dotGold : s.dot} /></span>;
+              if (p.k === "fall")
+                return (
+                  <span key={p.id} className={s.fallAt} style={{ left: p.x, top: p.y }}>
+                    <span className={s.fall} style={{ "--from": `${p.dy}px`, "--d": `${p.d}s` } as CSSProperties}>
+                      {!p.gold && <i className={s.streak} />}
+                      <i className={drop} />
+                    </span>
+                  </span>
+                );
+              return (
+                <span key={p.id} className={p.k === "fly" ? s.fly : s.arc} style={{ left: p.x, top: p.y, "--dx": `${p.dx}px`, "--dy": `${p.dy}px`, "--up": `${p.up}px`, "--d": `${p.d}s` } as CSSProperties}>
+                  <span>
+                    <i className={`${drop} ${p.k === "fly" ? s.dropSmall : ""}`} />
+                  </span>
+                </span>
+              );
+            })}
+            {fish.current && (
+              <span key={fish.current.id} className={s.fishX} style={{ left: fish.current.x, top: fish.current.y, "--dx": `${fish.current.dx}px`, "--up": `${-FISH_UP}px`, "--d": `${FISH_S}s` } as CSSProperties}>
+                <button type="button" className={s.fish} onClick={catchTheFish} aria-label={t.fx.fish} title={t.fx.fish}>
+                  <svg width="44" height="22" viewBox="0 0 44 22" aria-hidden="true" style={fish.current.dx < 0 ? { transform: "scaleX(-1)" } : undefined}>
+                    <path d="M3 11c6-8 18-10 27-5l10-5-3 10 3 10-10-5C21 21 9 19 3 11z" fill="#b8c7c4" stroke="#3a524d" strokeWidth="1.6" strokeLinejoin="round" />
+                    <path d="M10 9c6-3 13-3 18 0" stroke="#e9f2ef" strokeWidth="2" fill="none" strokeLinecap="round" />
+                    <circle cx="9" cy="10" r="1.4" fill="#22322f" />
+                  </svg>
+                </button>
+              </span>
+            )}
+            {gold.current && (
+              <button
+                key={gold.current.id}
+                type="button"
+                className={s.golden}
+                style={{ left: gold.current.x, top: gold.current.y, "--from": `${gold.current.top - gold.current.y}px`, "--d": `${GOLD_S}s` } as CSSProperties}
+                onClick={tapGold}
+                aria-label={t.fx.goldDrop}
+                title={t.fx.goldDrop}
+              >
+                <span>
+                  <i />
+                </span>
+              </button>
+            )}
+            {catches.current.map((c) => (
+              <button key={c.id} type="button" className={s.catch} style={{ left: c.x, top: c.y, "--from": `${c.from}px`, "--d": `${CATCH_S}s` } as CSSProperties} onClick={() => catchDrop(c)} aria-label={t.fx.catchDrop}>
+                <span>
+                  <i />
+                </span>
+              </button>
+            ))}
+            {!race && g.stormLeft > 0 && secs() - stormAt.current < 3.5 && <span className={s.catchTip}>{t.fx.catchTip}</span>}
+            {pops.map((p) => (
+              <span key={p.id} className={`${s.pop} ${p.big ? s.popBig : ""} ${p.lv ? s.popLv : ""}`} style={{ left: p.x, top: p.y }} aria-hidden="true">
+                {p.n}
+              </span>
+            ))}
+            {cele && (
+              <div key={cele.key} className={s.cele} role="status">
+                <b>{t.newStage}</b>
+                <span>{fill(t.grew, { stage: t.stages[cele.stage].toLowerCase() })}</span>
+              </div>
+            )}
+          </div>
+        )}
         {race && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
 
         {/* welcome back */}

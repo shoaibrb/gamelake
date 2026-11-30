@@ -691,7 +691,7 @@ const en: GuideSet = {
         "Grow the rain cloud too: every level makes each tap rain more.",
         "Open the Valley tab for sights: stepping stones, reeds, a jetty, ducks, a rowboat and more. Each one appears in the valley and makes all of the rain stronger.",
         "When the storm button is charged, press it (or S) for 30 seconds of five times the rain.",
-        "Watch the ladder on the left: puddle, pond, lake, big lake, sea. Each step widens the view. Zoom with the + and − buttons, the mouse wheel or two fingers, and drag to turn the valley.",
+        "Watch the ladder on the left: puddle, pond, lake, big lake, sea. Each step widens the view. Zoom with the + and − buttons, the mouse wheel or two fingers.",
       ],
       tips: [
         "Buy early and often: rain that falls by itself is what makes the water grow while you are busy elsewhere.",

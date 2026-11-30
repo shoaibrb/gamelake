@@ -33,8 +33,39 @@ export const puddleSfx = {
     osc({ type: "sine", f: 1046.5, dur: 0.18, vol: 0.04, attack: 0.002 });
     osc({ type: "sine", f: 1568, dur: 0.3, vol: 0.035, attack: 0.002, delay: 0.12 });
   },
+  /** a drop landing on the water: a tiny, quiet plink (rate-limited by the caller) */
+  land() {
+    const f = 1500 + Math.random() * 700;
+    osc({ type: "sine", f, to: f * 1.5, dur: 0.06, vol: 0.016, attack: 0.002 });
+  },
+  /** a fish leaping out, and back in */
+  splash() {
+    hiss({ f: 2600, to: 700, q: 0.7, dur: 0.32, vol: 0.03, attack: 0.01 });
+    osc({ type: "sine", f: 240, to: 480, dur: 0.18, vol: 0.025, attack: 0.004 });
+  },
+  /** a fish caught: a round bubble going up */
+  bloop() {
+    osc({ type: "sine", f: 330, to: 880, dur: 0.18, vol: 0.06, attack: 0.004 });
+    osc({ type: "sine", f: 990, to: 1320, dur: 0.24, vol: 0.03, attack: 0.004, delay: 0.09 });
+  },
+  /** the golden raindrop: a bright run up the scale */
+  golden() {
+    [0, 4, 7, 11, 14, 19].forEach((s2, i) => osc({ type: "sine", f: note(784, s2), dur: 0.5, vol: 0.035, attack: 0.004, delay: i * 0.06 }));
+  },
+  /** a level bought: a small shimmer over the buy's knock */
+  level() {
+    osc({ type: "sine", f: 1318.5, dur: 0.25, vol: 0.022, attack: 0.003, delay: 0.1 });
+    osc({ type: "sine", f: 1760, dur: 0.3, vol: 0.018, attack: 0.003, delay: 0.16 });
+  },
+  /** far thunder: the storm is charged (quiet), or lightning while it pours */
+  thunder(loud = false) {
+    hiss({ f: 320, to: 80, q: 0.5, dur: loud ? 2 : 1.4, vol: loud ? 0.07 : 0.035, attack: 0.04 });
+    osc({ type: "sine", f: 52, to: 38, dur: loud ? 1.5 : 1, vol: loud ? 0.07 : 0.035, attack: 0.05 });
+  },
   grow() {
-    [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => osc({ type: "sine", f, dur: 0.6, vol: 0.035, attack: 0.02, delay: i * 0.11 }));
+    // a harp run up two octaves over a low note
+    [0, 4, 7, 12, 16, 19, 24].forEach((s2, i) => osc({ type: "triangle", f: note(392, s2), dur: 1.1, vol: 0.035, attack: 0.004, delay: i * 0.085, lp: 3200 }));
+    osc({ type: "sine", f: 98, dur: 1.8, vol: 0.05, attack: 0.05 });
     hiss({ f: 2400, q: 0.6, dur: 1.2, vol: 0.02, attack: 0.3 });
   },
 };
