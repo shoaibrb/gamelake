@@ -32,7 +32,8 @@ import { chatOpen } from "../shared/roomSlots";
 import { FramedAvatar } from "@/components/Flair";
 import { parseFlair } from "@/lib/rewards";
 import { addFontCss } from "../shared/fontLink";
-import { newRival, findMs, type Rival } from "../streetfootball/rivals";
+import type { Rival } from "../streetfootball/rivals";
+import { hopsRival } from "../shared/hopsRoom";
 import {
   apply,
   botMove,
@@ -343,15 +344,10 @@ export function Morris({ locale }: { locale: Locale }) {
       table.setProblem(null);
       void table.quickMatch(false, 2);
     } else {
+      // no table server (no internet, or an embed): Hops plays, at Easy, straight away
       setMode("local");
-      setRival(null);
-      setFinding({ local: true });
-      const r = newRival(locale, rival?.name, ID);
-      later(() => {
-        setRival(r);
-        setFinding(null);
-        morrisSfx.knock();
-      }, findMs());
+      setFinding(null);
+      setRival(hopsRival(locale));
     }
   }
   function beginTwo() {
@@ -389,7 +385,7 @@ export function Morris({ locale }: { locale: Locale }) {
     const m = modeRef.current;
     const w = out.winner;
     const result: "won" | "lost" | "draw" = w === 0 ? "draw" : m === "2p" ? "won" : w === 1 ? "won" : "lost";
-    const r = finishVs(ID, m === "2p" ? "2p" : "medium", result, profile);
+    const r = finishVs(ID, m === "2p" ? "2p" : "easy", result, profile);
     setProfile(r.profile);
     if (result === "lost") morrisSfx.lost();
     else morrisSfx.won();
@@ -539,8 +535,8 @@ export function Morris({ locale }: { locale: Locale }) {
         }
       };
       w.addEventListener("message", onMsg);
-      w.postMessage({ id, kind: "bot", state: st0, hist: hist0, level: "medium" });
-    } else later(() => done(botMove(st0, "medium", hist0)), 50);
+      w.postMessage({ id, kind: "bot", state: st0, hist: hist0, level: "easy" });
+    } else later(() => done(botMove(st0, "easy", hist0)), 50);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [game, mode, over, busy, rival, finding]);
 

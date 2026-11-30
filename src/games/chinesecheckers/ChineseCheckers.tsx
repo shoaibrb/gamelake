@@ -33,7 +33,8 @@ import { FramedAvatar } from "@/components/Flair";
 import { parseFlair } from "@/lib/rewards";
 import { addFontCss } from "../shared/fontLink";
 import { byBand } from "../shared/rivalSkill";
-import { newRival, findMs, type Rival } from "../streetfootball/rivals";
+import type { Rival } from "../streetfootball/rivals";
+import { hopsRival } from "../shared/hopsRoom";
 import {
   applyMove,
   advance,
@@ -426,7 +427,7 @@ export function ChineseCheckers({ locale }: { locale: Locale }) {
     const m = modeRef.current;
     const youWon = m === "2p" || winner === 0;
     const result: "won" | "lost" = youWon ? "won" : "lost";
-    const r = finishVs(ID, m === "2p" ? "2p" : "medium", result, profile);
+    const r = finishVs(ID, m === "2p" ? "2p" : "easy", result, profile);
     setProfile(r.profile);
     if (youWon) ccSfx.won();
     else ccSfx.lost();
@@ -518,28 +519,12 @@ export function ChineseCheckers({ locale }: { locale: Locale }) {
     }
     setMode("local");
     freshBoard(n);
-    setRivals([]);
-    setFinding({ local: true, seated: 1 });
-    const taken: string[] = [];
-    const list: Rival[] = [];
-    for (let k = 1; k < n; k++) {
-      const r = newRival(locale, taken[taken.length - 1], ID);
-      taken.push(r.name);
-      list.push(r);
-    }
-    let at = 0;
-    list.forEach((r, k) => {
-      at += findMs() * (k === 0 ? 1 : 0.45);
-      later(() => {
-        setRivals(list.slice(0, k + 1));
-        setFinding({ local: true, seated: k + 2 });
-        ccSfx.knock();
-      }, at);
-    });
+    // no table server (no internet, or an embed): Hops takes every other seat, at Easy, straight away
+    setFinding(null);
+    setRivals(Array.from({ length: n - 1 }, (_, k) => hopsRival(locale, k + 1)));
     later(() => {
-      setFinding(null);
-      if (gameRef.current.players[gameRef.current.cur].kind === "bot") later(() => botTurn(), 500);
-    }, at + 500);
+      if (gameRef.current.players[gameRef.current.cur].kind === "bot") botTurn();
+    }, 500);
   }
   function beginTwo(n = countRef.current) {
     unlock();
