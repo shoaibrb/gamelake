@@ -1422,7 +1422,7 @@ function drawPrompt() {
   const b = { x: x + w - 72, y: y + 11, w: 62, h: 34 };
   rr(b.x, b.y + 3, b.w, b.h, 9); ctx.fillStyle = "#8c4512"; ctx.fill();
   rr(b.x, b.y, b.w, b.h, 9); const bg = ctx.createLinearGradient(0, b.y, 0, b.y + b.h); bg.addColorStop(0, "#f5a14c"); bg.addColorStop(0.55, "#e07a2c"); bg.addColorStop(1, "#c75f1a"); ctx.fillStyle = bg; ctx.fill();
-  fitText(lt("BUY"), b.x + b.w / 2, b.y + b.h / 2 + 1, 17, "#1a1205", "center", 800, "Saira Condensed");
+  fitText(lt("BUY"), b.x + b.w / 2, b.y + b.h / 2 + 1, 17, b.w - 10, "#1a1205", "center", 800, "Saira Condensed");
 }
 function drawPanel() {
   if (armK < 0.01) return;
