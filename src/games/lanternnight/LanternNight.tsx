@@ -27,7 +27,7 @@ import { addFontCss } from "../shared/fontLink";
 import {
   BOOK_N, KIND, KINDS, MAX_HELPERS, SKY_GOAL, TOWNS, TOWN_BONUS, UPS, advise, buy as buyKind, buyUp, canBuy, canHire, canUp, chainFrom, tapFrom,
   chainK, costOf, festivalDone, fmt, further, helpGap, helperCost, hire, isLit, litFor, moveOn, newState, offline, opened, ownedSpots,
-  room, sanitize, skyCount, skyShare, step, tap, upCost, type Advice, type Chain, type HelperTap, type Kind, type State, type TownId,
+  gift, room, sanitize, skyCount, skyShare, step, tap, upCost, type Advice, type Chain, type HelperTap, type Kind, type State, type TownId,
   type UpId,
 } from "./engine";
 import { town as townOf } from "./towns";
@@ -40,6 +40,7 @@ import { peekPlayLink } from "../shared/playLink";
 import { useEmbed } from "../shared/EmbedContext";
 import { RACE_S, TAP, HIRE, apply, buyCode, clone, decodeLog, encodeAct, upCode, type Act } from "./race";
 import { lanternStrings, fill } from "./strings";
+import { FX } from "./fx";
 import type { Scene2D } from "./town2d";
 import s from "./lanternnight.module.css";
 
@@ -54,6 +55,19 @@ const HELP_UPS: UpId[] = ["quick", "night"];
 
 type Pop = { id: number; x: number; y: number; n: number; got: string };
 type Toast = { id: number; kind: "sky" | "find" | "fest"; text: string; sub?: string };
+/** one effect on the fx layer, in the game box's pixels: a flame flying to the counter, a spark, a ring, a "Lv n", a sky
+ *  lantern rising, a firework spark, a lamplighter's torch */
+type Fx = { id: number; k: "fly" | "sp" | "ring" | "lv" | "sky" | "fw" | "torch"; x: number; y: number; dx?: number; dy?: number; up?: number; d: number; end: number; delay: number; gold?: boolean; w?: number; n?: string; c?: string; landed?: boolean };
+type Firefly = { id: number; x: number; y: number; dx: number; d: number; end: number };
+const MAX_FX = 110;
+/** a golden firefly: the first one 30–50 s into play, then every 60–120 s; it pays FF_PAY_S seconds of light (solo only) */
+const FF_FIRST: [number, number] = [30, 50];
+const FF_GAP: [number, number] = [60, 120];
+const FF_PAY_S = 60;
+const STEP_S = 0.085; // town2d's gap between one lantern and the next in a chain
+const TORCH_S = 0.5; // a lamplighter's flame flies this long before the chain starts
+const FW_COLS = ["#ff6a4a", "#ffcf86", "#7fe0d0", "#ff8ac0", "#ffe27a", "#a8b8ff"];
+const rnd = (a: number, b: number) => a + Math.random() * (b - a);
 
 function load(): { st: State; at: number } | null {
   try {
@@ -147,6 +161,20 @@ export function LanternNight({ locale }: { locale: Locale }) {
   const [profile, setProfile] = useState<Profile | null>(null);
   const [mood, setMood] = useState<Mood>("idle");
   const [quip, setQuip] = useState(t.tagline);
+  const fx = FX[locale];
+  const fxList = useRef<Fx[]>([]);
+  const fxId = useRef(0);
+  const lightRef = useRef<HTMLSpanElement>(null);
+  const meterRef = useRef<HTMLDivElement>(null);
+  const helpRef = useRef<HTMLDivElement>(null);
+  const shown = useRef(-1);
+  const [bump, setBump] = useState(0);
+  const combo = useRef({ v: 0, last: 0 });
+  const [ff, setFF] = useState<Firefly | null>(null);
+  const nextFF = useRef(0);
+  const [flash, setFlash] = useState(0);
+  const [stamp, setStamp] = useState(0);
+  const [glint, setGlint] = useState(0);
   const queued = useRef(false);
   const popId = useRef(0);
   const lastFinds = useRef(0);
@@ -259,10 +287,16 @@ export function LanternNight({ locale }: { locale: Locale }) {
     for (const h of out) {
       if (h.at <= helpSeen.current) continue;
       helpSeen.current = h.at;
-      sc.current?.fire(h.chain.order, h.chain.depth, h.at, h.at + litFor(st.current));
+      // the lamplighter's flame arcs to the lantern first, then the wave runs (looks only: the light is already counted)
+      sc.current?.fire(h.chain.order, h.chain.depth, h.at + TORCH_S, h.at + TORCH_S + litFor(st.current));
+      torchTo(h.spot);
+      chainFx(h.chain, TORCH_S);
       any = true;
     }
-    if (any) sfx.helper();
+    if (any) {
+      sfx.match();
+      setTimeout(() => sfx.helper(), TORCH_S * 1000);
+    }
   };
 
   useEffect(() => {
@@ -369,6 +403,8 @@ export function LanternNight({ locale }: { locale: Locale }) {
       at: (spot: number) => sc.current?.screenOf(spot) ?? null,
       st: () => st.current,
       owned: () => ownedSpots(st.current),
+      ff: () => (nextFF.current = 1),
+      fest: () => festRef.current(),
       give: (n: number) => {
         st.current.light += n;
         st.current.total += n;
@@ -425,6 +461,7 @@ export function LanternNight({ locale }: { locale: Locale }) {
         }
         if (!festSeen.current && festivalDone(g)) {
           festSeen.current = true;
+          festFx();
           sfx.festival();
           haptic(40);
           pushToast({ kind: "fest", text: t.festDone, sub: t.skyFull });
@@ -440,6 +477,7 @@ export function LanternNight({ locale }: { locale: Locale }) {
       sm.push([now, st.current.total]);
       while (sm.length > 2 && now - sm[0][0] > 10000) sm.shift();
       if (++ticks % 10 === 0) fitRef.current();
+      stepFxRef.current();
       if (hintRef.current?.kind === "tap") setHintAt(spotAt(hintRef.current.spot));
       if (st.current.taps === 0 && !raceRef.current) {
         const first = ownedSpots(st.current).find((j) => !isLit(st.current, j));
@@ -469,6 +507,152 @@ export function LanternNight({ locale }: { locale: Locale }) {
     setTimeout(() => setToasts((ts) => ts.filter((y) => y.id !== id)), 4200);
   };
   const busy = () => phase !== "play" || menuOver || book || away !== null || festCard || (race && !raceLive);
+
+  // ---- effects (30 Nov 2026, the approved "more happening" mockup): looks only, the light always comes from the engine
+  const addFx = (f: Omit<Fx, "id" | "end" | "delay">, delay = 0) => {
+    const list = fxList.current;
+    if (list.length >= MAX_FX) list.splice(0, list.length - MAX_FX + 1);
+    list.push({ ...f, delay, id: ++fxId.current, end: performance.now() + (f.d + delay) * 1000 + 60 });
+  };
+  const boxAt = (el: HTMLElement | null) => {
+    const b = host.current?.getBoundingClientRect(), c = el?.getBoundingClientRect();
+    return b && c ? { x: c.left - b.left + c.width / 2, y: c.top - b.top + c.height / 2 } : null;
+  };
+  /** a flame leaves (x, y) after `delay` and arcs into the light counter */
+  const flyIn = (x: number, y: number, n: number, gold?: boolean, spread = 0, delay = 0) => {
+    const to = boxAt(lightRef.current);
+    if (!to) return;
+    for (let i = 0; i < n; i++) {
+      const sx = x + (Math.random() - 0.5) * spread, sy = y + (Math.random() - 0.5) * spread;
+      const dx = to.x - sx, dy = to.y - sy;
+      addFx({ k: "fly", x: sx, y: sy, dx, dy, up: -Math.min(90, 30 + Math.abs(dx) * 0.15), d: rnd(0.75, 1.05), gold }, delay + i * 0.04);
+    }
+  };
+  const burst = (x: number, y: number, n: number, gold?: boolean, far = 30, delay = 0) => {
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2 + Math.random() * 0.6, r = far * rnd(0.55, 1.1);
+      addFx({ k: "sp", x, y, dx: Math.cos(a) * r, dy: Math.sin(a) * r * 0.8 + 14, up: Math.sin(a) * r * 0.5 - 12, d: 0.6, gold }, delay);
+    }
+  };
+  const ringAt = (x: number, y: number, w: number, d = 0.7, gold?: boolean, delay = 0) => addFx({ k: "ring", x, y, w, d, gold }, delay);
+  const textAt = (x: number, y: number, n: string, gold?: boolean, delay = 0) => addFx({ k: "lv", x, y, n, d: 1.2, gold }, delay);
+  /** a chain's wave: each lantern throws a flame into the counter as it lights; a long one sends a sky lantern up */
+  const chainFx = (c: Chain, delay = 0) => {
+    const n = c.order.length, every = Math.max(1, Math.ceil(n / 36));
+    let lastP: { x: number; y: number } | null = null, deep = 0;
+    c.order.forEach((j, k) => {
+      const p = spotAt(j);
+      if (!p) return;
+      const d0 = delay + c.depth[k] * STEP_S;
+      if (c.depth[k] >= deep) {
+        deep = c.depth[k];
+        lastP = p;
+      }
+      if (k === 0) ringAt(p.x, p.y, 56, 0.6, false, d0);
+      if (k % every) return;
+      burst(p.x, p.y, k === 0 ? 6 : 2, false, 22, d0);
+      flyIn(p.x, p.y, 1, false, 0, d0 + 0.05);
+    });
+    const lp = lastP as { x: number; y: number } | null;
+    if (c.sky && lp) {
+      const m = boxAt(meterRef.current), at = delay + deep * STEP_S + 0.15;
+      const to = m ?? { x: lp.x, y: 30 };
+      addFx({ k: "sky", x: lp.x, y: lp.y, dx: to.x - lp.x, dy: to.y - lp.y, d: 3.4 }, at);
+      setTimeout(() => {
+        setGlint((v) => v + 1);
+        if (m) ringAt(m.x, m.y, 70, 0.6, true);
+      }, (at + 3.2) * 1000);
+    }
+  };
+  /** a lamplighter's match: a flame arcs from the Lamplighters card (or the town's edge) to the lantern */
+  const torchTo = (spot: number) => {
+    const p = spotAt(spot);
+    if (!p) return;
+    const o = boxAt(helpRef.current) ?? { x: 0, y: p.y - 60 };
+    addFx({ k: "torch", x: o.x, y: o.y, dx: p.x - o.x, dy: p.y - o.y, up: -50, d: TORCH_S });
+    ringAt(p.x, p.y, 48, 0.6, false, TORCH_S);
+  };
+  /** the festival is complete: fireworks over the town, every lantern lights, the stamp */
+  const festFx = () => {
+    const b = host.current?.getBoundingClientRect();
+    setFlash((f) => f + 1);
+    setStamp((v) => v + 1);
+    setTimeout(() => setStamp(0), 3200);
+    const g = st.current;
+    sc.current?.fire(ownedSpots(g), ownedSpots(g).map(() => 0), g.st, g.st + 4);
+    if (!b) return;
+    for (let k = 0; k < 6; k++) {
+      const x = b.width * rnd(0.15, 0.85), y = b.height * rnd(0.12, 0.34), c = FW_COLS[k], far = Math.min(150, b.width * 0.14), at = k * 0.45;
+      for (let i = 0; i < 24; i++) {
+        const a = (i / 24) * Math.PI * 2, r = far * rnd(0.6, 1);
+        addFx({ k: "fw", x, y, dx: Math.cos(a) * r, dy: Math.sin(a) * r, d: 1.5, c }, at);
+      }
+      ringAt(x, y, far * 2.2, 0.9, true, at);
+      setTimeout(() => sfx.boom(), at * 1000);
+    }
+  };
+  /** one step of the effects, from the 10 Hz clock */
+  const stepFx = () => {
+    const now = performance.now();
+    const g = st.current;
+    let landed = false;
+    for (const f of fxList.current) {
+      if (f.k === "fly" && !f.landed && now >= f.end - 60) {
+        f.landed = true;
+        landed = true;
+      }
+    }
+    if (landed) {
+      sfx.land();
+      setBump((v) => v + 1);
+    }
+    fxList.current = fxList.current.filter((f) => f.end > now);
+    // the counter rolls up to the light (and drops straight to it after a buy)
+    if (shown.current < 0 || g.light < shown.current || g.light - shown.current < 1) shown.current = g.light;
+    else shown.current += (g.light - shown.current) * 0.35;
+    if (raceRef.current) return;
+    // solo only: the tap combo cools down, a golden firefly drifts along the water now and then
+    if (now - combo.current.last > 800) combo.current.v = Math.max(0, combo.current.v - 0.05);
+    if (!nextFF.current) nextFF.current = now + rnd(...FF_FIRST) * 1000;
+    if (now >= nextFF.current && !busy()) {
+      nextFF.current = now + rnd(...FF_GAP) * 1000;
+      const b = host.current?.getBoundingClientRect();
+      const ys = ownedSpots(g).map((j) => spotAt(j)?.y).filter((y): y is number => y !== undefined);
+      if (b && ys.length) {
+        const ltr = Math.random() < 0.5, d = rnd(7, 9);
+        const y = Math.max(90, Math.min(b.height - 220, ys.reduce((a, v) => a + v, 0) / ys.length - 16));
+        setFF({ id: ++fxId.current, x: ltr ? -30 : b.width + 30, y, dx: (ltr ? 1 : -1) * (b.width + 60), d, end: now + d * 1000 });
+        sfx.firefly();
+      }
+    }
+    setFF((f) => (f && now > f.end ? null : f));
+  };
+  const festRef = useRef(festFx);
+  festRef.current = festFx;
+  const stepFxRef = useRef(stepFx);
+  stepFxRef.current = stepFx;
+  const onFirefly = (e: { clientX: number; clientY: number }) => {
+    if (busy() || !ff || raceRef.current) return;
+    unlock();
+    setFF(null);
+    const g = st.current;
+    const sm = samples.current;
+    const perS = sm.length > 1 ? Math.max(0, (sm[sm.length - 1][1] - sm[0][1]) / Math.max(1, (sm[sm.length - 1][0] - sm[0][0]) / 1000)) : 0;
+    const got = Math.max(perS * FF_PAY_S, 30);
+    gift(g, got);
+    show();
+    sfx.catchFly();
+    haptic(20);
+    const b = host.current?.getBoundingClientRect();
+    if (b) {
+      const x = e.clientX - b.left, y = e.clientY - b.top;
+      burst(x, y, 14, true, 44);
+      ringAt(x, y, 90, 0.8, true);
+      flyIn(x, y, 10, true, 28);
+      textAt(x, y - 14, "+" + fmt(got), true);
+      textAt(x, y + 18, fill(fx.secs, { n: FF_PAY_S }));
+    }
+  };
 
   /** One action in the race: logged with its time and applied to what the log built (the table does the same). */
   const raceAct = (code: number, val?: number): boolean => {
@@ -507,12 +691,26 @@ export function LanternNight({ locale }: { locale: Locale }) {
     } else {
       c = tap(st.current, spot);
       if (!c) return;
+      // the combo: quick taps climb ×2…×5 (solo only, paid through gift so a Challenge keeps the engine's rules)
+      const cb = combo.current;
+      cb.v = Math.min(1, cb.v + 0.08);
+      cb.last = performance.now();
+      const mult = 1 + Math.floor(cb.v * 4);
+      if (mult > 1) {
+        gift(st.current, c.got * (mult - 1));
+        c = { ...c, got: c.got * mult };
+      }
     }
     const g = st.current;
+    const at0 = spotAt(spot);
     if (c.spark) {
       // a tap on a lit lantern: a small spark of its own (every tap pays; chains still start from dark ones)
       sc.current?.fire([spot], [0], g.st, g.lit[spot] > g.st ? g.lit[spot] : g.st + litFor(g));
-      sfx.spark();
+      sfx.spark(Math.floor(combo.current.v * 8));
+      if (at0) {
+        burst(at0.x, at0.y, 6, true, 22);
+        flyIn(at0.x, at0.y, 1);
+      }
       const box = host.current?.getBoundingClientRect();
       if (box) {
         const id = ++popId.current;
@@ -522,7 +720,8 @@ export function LanternNight({ locale }: { locale: Locale }) {
       return;
     }
     sc.current?.fire(c.order, c.depth, g.st, g.lit[spot] > g.st ? g.lit[spot] : g.st + litFor(g));
-    sfx.chain(c.fresh, 0.085);
+    sfx.chain(c.depth, STEP_S);
+    chainFx(c);
     if (c.fresh >= 8) haptic(15);
     setLast({ n: c.fresh, x: 1 + chainK(g) * Math.max(0, c.fresh - 1) });
     const box = host.current?.getBoundingClientRect();
@@ -532,7 +731,7 @@ export function LanternNight({ locale }: { locale: Locale }) {
       setTimeout(() => setPops((ps) => ps.filter((p) => p.id !== id)), 2300);
     }
     if (c.sky) {
-      setTimeout(() => sfx.sky(), 300 + c.depth[c.depth.length - 1] * 85);
+      setTimeout(() => sfx.sky(), 150 + c.depth[c.depth.length - 1] * 85);
       pushToast({ kind: "sky", text: t.skyUp, sub: fill(t.chain, { n: c.fresh }) });
     }
     if (hint?.kind === "tap") {
@@ -674,6 +873,7 @@ export function LanternNight({ locale }: { locale: Locale }) {
     if (busy()) return;
     let ok = false;
     const g = st.current;
+    const had = new Set(ownedSpots(g));
     if (race) {
       const code = kind === "kind" ? buyCode(KINDS.indexOf(id as Kind)) : kind === "up" ? upCode(UPS.findIndex((u) => u.id === id)) : HIRE;
       ok = raceAct(code);
@@ -684,6 +884,24 @@ export function LanternNight({ locale }: { locale: Locale }) {
       sfx.buy();
       haptic(10);
       show();
+      // the new lantern hangs on the string with a ring and a glint; "Lv n" rises over its card, in front of the dock
+      const n = st.current;
+      if (kind === "kind")
+        for (const j of ownedSpots(n)) {
+          if (had.has(j)) continue;
+          const p = spotAt(j);
+          if (p) {
+            ringAt(p.x, p.y, 64, 0.8, true, 0.25);
+            burst(p.x, p.y, 8, true, 26, 0.25);
+          }
+          if (!isLit(n, j)) sc.current?.fire([j], [0], n.st + 0.25, n.st + 1.1);
+        }
+      const b = host.current?.getBoundingClientRect();
+      const card = dockRef.current?.querySelector<HTMLElement>(`[data-ln-card="${kind === "hire" ? "hire" : id}"]`)?.getBoundingClientRect();
+      if (b && card) {
+        const lv = kind === "kind" ? n.lv[id as Kind] : kind === "up" ? n.up[id as UpId] : n.helpers;
+        textAt(card.left - b.left + card.width / 2, card.top - b.top + 4, `Lv ${lv}`, true);
+      }
       if (hint && (hint.kind === "hire" ? kind === "hire" : hint.kind === "buy" ? kind === "kind" && hint.k === id : hint.kind === "up" && kind === "up" && hint.id === id)) setHint(null);
       setTick((k) => k + 1);
     } else sfx.nope();
@@ -740,6 +958,7 @@ export function LanternNight({ locale }: { locale: Locale }) {
   const share = skyShare(g);
   const done = festivalDone(g);
   const sm = samples.current;
+  const comboX = race ? 1 : 1 + Math.floor(combo.current.v * 4);
   const rate = sm.length > 1 ? Math.max(0, (sm[sm.length - 1][1] - sm[0][1]) / Math.max(1, (sm[sm.length - 1][0] - sm[0][0]) / 1000)) : 0;
   const endSkin = useMemo(() => cozyEnd({ kicker: t.tagline }), [t.tagline]);
   const showCard = phase === "menu" || menuOver;
@@ -829,7 +1048,14 @@ export function LanternNight({ locale }: { locale: Locale }) {
                 <div className={`${s.dust} ${s.lightBox}`} data-ln-top="">
                   <div className={s.lightRow}>
                     <Flame size={22} />
-                    <span className={s.big}>{fmt(g.light)}</span>
+                    <span ref={lightRef} className={`${s.big} ${bump ? (bump % 2 ? s.bumpA : s.bumpB) : ""}`}>
+                      {fmt(shown.current >= 0 ? shown.current : g.light)}
+                      {comboX > 1 && (
+                        <span key={comboX} className={s.combo}>
+                          ×{comboX}
+                        </span>
+                      )}
+                    </span>
                   </div>
                   <div className={s.rate}>
                     <b>{t.light}</b> <span>{fill(t.perSec, { n: fmt(rate) })}</span>
@@ -853,8 +1079,8 @@ export function LanternNight({ locale }: { locale: Locale }) {
                 {g.towns > 0 && <> · {fill(t.festN, { n: g.towns + 1 })}</>}
               </div>
               <div className={s.festT}>{sky > 0 ? fill(t.sky, { n: sky, m: SKY_GOAL }) : fill(t.lit, { n: litNow, m: own.length })}</div>
-              <div className={s.meter}>
-                <i style={{ width: `${Math.max(2, share * 100)}%` }} />
+              <div ref={meterRef} className={s.meter}>
+                <i key={glint} className={glint ? s.glint : ""} style={{ width: `${Math.max(2, share * 100)}%` }} />
               </div>
               {race && (
                 <div className={s.raceBox}>
@@ -864,7 +1090,7 @@ export function LanternNight({ locale }: { locale: Locale }) {
             </div>
 
             {g.helpers > 0 && (
-              <div className={`${s.panel} ${s.left} ${s.helpers}`}>
+              <div ref={helpRef} className={`${s.panel} ${s.left} ${s.helpers}`}>
                 <div className={s.k}>{t.helpers}</div>
                 <div className={s.hrow}>
                   {Array.from({ length: Math.min(g.helpers, 8) }, (_, i) => <span key={i} className={s.hdot} />)}
@@ -934,6 +1160,7 @@ export function LanternNight({ locale }: { locale: Locale }) {
                 {cards.map((c) => (
                   <button
                     key={c.key}
+                    data-ln-card={c.key}
                     type="button"
                     className={`${s.card} ${c.can ? s.can : ""} ${c.locked ? s.locked : ""} ${c.owned ? s.owned : ""} ${c.hinted ? s.hinted : ""}`}
                     disabled={!!c.locked || c.owned}
@@ -957,6 +1184,55 @@ export function LanternNight({ locale }: { locale: Locale }) {
                 </button>
               )}
             </div>
+
+            <div className={s.fx} aria-hidden="true">
+              {fxList.current.map((f) => {
+                const base = { left: f.x, top: f.y, "--dx": `${f.dx ?? 0}px`, "--dy": `${f.dy ?? 0}px`, "--up": `${f.up ?? 0}px`, "--d": `${f.d}s`, animationDelay: `${f.delay}s` } as CSSProperties;
+                const inner = { animationDelay: `${f.delay}s` };
+                if (f.k === "fly" || f.k === "torch")
+                  return (
+                    <span key={f.id} className={s.fly} style={base}>
+                      <span style={inner}>
+                        <span className={f.k === "torch" ? s.torch : f.gold ? s.flameGold : s.flame2} />
+                      </span>
+                    </span>
+                  );
+                if (f.k === "sp" || f.k === "fw")
+                  return (
+                    <span key={f.id} className={f.k === "fw" ? s.fw : s.sp} style={base}>
+                      <span className={s.ember} style={f.c ? ({ "--c": f.c } as CSSProperties) : f.gold ? ({ "--c": "#ffe27a" } as CSSProperties) : undefined} />
+                    </span>
+                  );
+                if (f.k === "ring") return <span key={f.id} className={`${s.fxRing} ${f.gold ? s.fxRingGold : ""}`} style={{ ...base, width: f.w, height: f.w }} />;
+                if (f.k === "sky")
+                  return (
+                    <span key={f.id} className={s.skyUp} style={base}>
+                      <span className={s.skyLamp} />
+                    </span>
+                  );
+                return (
+                  <span key={f.id} className={`${s.lvPop} ${f.gold ? s.lvGold : ""}`} style={base}>
+                    {f.n}
+                  </span>
+                );
+              })}
+              {flash > 0 && <span key={flash} className={s.flash} />}
+              {stamp > 0 && (
+                <div key={stamp} className={s.stamp}>
+                  <b>{t.festDone}</b>
+                  <span>{t.skyFull}</span>
+                </div>
+              )}
+            </div>
+            {ff && !race && (
+              <span key={ff.id} className={s.ffWrap} style={{ left: ff.x, top: ff.y, "--dx": `${ff.dx}px`, "--d": `${ff.d}s` } as CSSProperties}>
+                <span className={s.ffBob}>
+                  <button type="button" className={s.ff} aria-label={fx.firefly} title={fx.firefly} onClick={onFirefly}>
+                    <i />
+                  </button>
+                </span>
+              </span>
+            )}
           </div>
         )}
 

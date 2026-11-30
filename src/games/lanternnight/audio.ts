@@ -8,29 +8,59 @@ import { osc, hiss } from "../shared/synth";
 
 const PENT = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21];
 const note = (base: number, semis: number) => base * Math.pow(2, semis / 12);
-let lastChain = 0;
+let lastChain = 0, lastLand = 0;
 
 export const lanternSfx = {
-  /** a chain of n lanterns, one every `gap` seconds (the first few chime, then a soft hush for the rest) */
-  chain(n: number, gap: number) {
+  /** a chain: each lantern a warm pluck as it lights, one step up a pentatonic scale per hop (the first 14 hops; a soft hush
+   *  carries the rest), and a paper "fwump" at the start */
+  chain(depth: number[], gap: number) {
     const now = performance.now();
     if (now - lastChain < 60) return;
     lastChain = now;
     hiss({ f: 900, to: 500, q: 0.6, dur: 0.18, vol: 0.03, attack: 0.004 });
-    const chimes = Math.min(n, 8);
-    for (let i = 0; i < chimes; i++) {
-      const f = note(523.25, PENT[i % PENT.length]);
-      osc({ type: "sine", f, dur: 0.5, vol: 0.022, attack: 0.004, delay: i * Math.max(0.06, gap) });
-      osc({ type: "sine", f: f * 2.76, dur: 0.18, vol: 0.006, attack: 0.002, delay: i * Math.max(0.06, gap) });
+    const hops = depth.length ? depth[depth.length - 1] : 0;
+    const plucks = Math.min(hops, 13);
+    for (let i = 0; i <= plucks; i++) {
+      const f = note(392, PENT[Math.min(i, PENT.length - 1)] + (i >= PENT.length ? 12 : 0));
+      osc({ type: "triangle", f, dur: 0.45, vol: 0.024, attack: 0.004, lp: 3200, delay: i * gap });
+      osc({ type: "sine", f: f * 2, dur: 0.22, vol: 0.007, attack: 0.003, delay: i * gap + 0.004 });
     }
-    if (n > 8) hiss({ f: 2400, to: 1400, q: 0.8, dur: Math.min(2.4, n * gap * 0.6), vol: 0.012, attack: 0.3, delay: chimes * gap });
+    if (hops > 13) hiss({ f: 2400, to: 1400, q: 0.8, dur: Math.min(2.4, (hops - 13) * gap + 0.4), vol: 0.012, attack: 0.2, delay: 13 * gap });
+    if (depth.length >= 6) [0, 4, 7, 12].forEach((s, i) => osc({ type: "triangle", f: note(262, s), dur: 1.3, vol: 0.012, attack: 0.04, delay: hops * gap + 0.1 + i * 0.03 }));
   },
-  /** a tap on a lantern that is still lit: one small, quiet chime */
-  spark() {
+  /** a tap on a lantern that is still lit: a tiny crackle and a small chime, higher with the combo */
+  spark(step = 0) {
     const now = performance.now();
     if (now - lastChain < 45) return;
     lastChain = now;
-    osc({ type: "sine", f: note(1046.5, PENT[Math.floor(Math.random() * 5)]), dur: 0.22, vol: 0.012, attack: 0.003 });
+    hiss({ f: 5200, to: 7000, q: 0.7, dur: 0.06, vol: 0.012, attack: 0.002 });
+    osc({ type: "sine", f: note(1046.5, PENT[Math.min(step, 8)]), dur: 0.2, vol: 0.014, attack: 0.003 });
+  },
+  /** a flame lands in the counter: a soft high tick (at most one every 80 ms) */
+  land() {
+    const now = performance.now();
+    if (now - lastLand < 80) return;
+    lastLand = now;
+    osc({ type: "sine", f: 1900 + Math.random() * 600, dur: 0.05, vol: 0.008, attack: 0.002 });
+  },
+  /** a lamplighter strikes a match */
+  match() {
+    hiss({ f: 3200, to: 1400, q: 0.7, dur: 0.18, vol: 0.022, attack: 0.003 });
+  },
+  /** a golden firefly appears */
+  firefly() {
+    osc({ type: "sine", f: 2637, dur: 0.22, vol: 0.01, attack: 0.004 });
+    osc({ type: "sine", f: 3136, dur: 0.28, vol: 0.008, attack: 0.004, delay: 0.12 });
+  },
+  /** caught it: a bright little run */
+  catchFly() {
+    [0, 4, 7, 12, 16, 19].forEach((s, i) => osc({ type: "triangle", f: note(784, s), dur: 0.5, vol: 0.02, attack: 0.004, lp: 4000, delay: i * 0.05 }));
+  },
+  /** a firework over the town: a soft low thump and a far crackle */
+  boom() {
+    osc({ type: "sine", f: 90, to: 40, dur: 0.9, vol: 0.05, attack: 0.004 });
+    hiss({ f: 700, to: 140, q: 0.5, dur: 0.7, vol: 0.025, attack: 0.004 });
+    for (let i = 0; i < 6; i++) hiss({ f: 4200, to: 5600, q: 0.8, dur: 0.05, vol: 0.008, attack: 0.002, delay: 0.35 + i * 0.07 + Math.random() * 0.04 });
   },
   helper() {
     osc({ type: "sine", f: 98, to: 70, dur: 0.22, vol: 0.035, attack: 0.004 });

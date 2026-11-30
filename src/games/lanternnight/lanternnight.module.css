@@ -1383,3 +1383,382 @@
     font-size: 18px;
   }
 }
+
+/* ---- effects (30 Nov 2026, the approved "more happening" mockup) */
+.bumpA {
+  animation: lnBumpA 0.26s ease-out;
+}
+.bumpB {
+  animation: lnBumpB 0.26s ease-out;
+}
+@keyframes lnBumpA {
+  40% {
+    scale: 1.07;
+  }
+}
+@keyframes lnBumpB {
+  40% {
+    scale: 1.07;
+  }
+}
+.big {
+  position: relative;
+  display: inline-block;
+}
+.combo {
+  position: absolute;
+  left: 100%;
+  top: -6px;
+  margin-left: 8px;
+  padding: 2px 9px 1px;
+  border-radius: 999px;
+  background: #ffb54a;
+  color: #26160a;
+  font-family: system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0;
+  white-space: nowrap;
+  animation: lnIn 0.3s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+@keyframes lnIn {
+  0% {
+    scale: 0.5;
+    opacity: 0;
+  }
+}
+.glint {
+  animation: lnGlint 0.8s ease-out;
+}
+@keyframes lnGlint {
+  0% {
+    filter: brightness(2.3);
+    box-shadow: 0 0 14px #ffcf86;
+  }
+}
+.fx {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  overflow: hidden;
+}
+/* a little flame: paper-lantern amber, a white heart */
+.flame2,
+.flameGold,
+.torch {
+  position: absolute;
+  width: 8px;
+  height: 11px;
+  margin: -6px 0 0 -4px;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background: radial-gradient(circle at 50% 65%, #fff6dc 0 30%, #ffb54a 60%, #ff7a2a);
+  box-shadow: 0 0 8px 2px rgba(255, 170, 80, 0.65);
+}
+.flameGold {
+  width: 10px;
+  height: 13px;
+  margin: -7px 0 0 -5px;
+  background: radial-gradient(circle at 50% 60%, #fff 0 25%, #ffe27a 55%, #e0a020);
+  box-shadow: 0 0 10px 3px rgba(255, 226, 122, 0.75);
+}
+.torch {
+  width: 12px;
+  height: 16px;
+  margin: -8px 0 0 -6px;
+  box-shadow: 0 0 16px 5px rgba(255, 150, 60, 0.6);
+}
+.fly {
+  position: absolute;
+  animation: lnX var(--d) linear both;
+}
+.fly > span {
+  display: block;
+  animation: lnY var(--d) cubic-bezier(0.3, 0, 0.7, 1) both;
+}
+@keyframes lnX {
+  to {
+    transform: translateX(var(--dx));
+  }
+}
+@keyframes lnY {
+  0% {
+    opacity: 0;
+  }
+  4% {
+    opacity: 1;
+  }
+  40% {
+    transform: translateY(var(--up));
+  }
+  100% {
+    transform: translateY(var(--dy)) scale(0.6);
+    opacity: 0.7;
+  }
+}
+.sp,
+.fw {
+  position: absolute;
+  animation: lnSp 0.6s cubic-bezier(0.2, 0.7, 0.4, 1) both;
+}
+.fw {
+  animation: lnFw var(--d) cubic-bezier(0.15, 0.8, 0.3, 1) both;
+}
+.ember {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  margin: -2px 0 0 -2px;
+  border-radius: 50%;
+  background: var(--c, #ffcf86);
+  box-shadow: 0 0 6px var(--c, #ffb54a);
+}
+.fw .ember {
+  width: 5px;
+  height: 5px;
+}
+@keyframes lnSp {
+  0% {
+    opacity: 0;
+  }
+  5% {
+    opacity: 1;
+  }
+  45% {
+    transform: translate(calc(var(--dx) * 0.6), var(--up));
+  }
+  100% {
+    transform: translate(var(--dx), var(--dy));
+    opacity: 0;
+  }
+}
+@keyframes lnFw {
+  0% {
+    opacity: 0;
+  }
+  4% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--dx), calc(var(--dy) + 40px));
+    opacity: 0;
+  }
+}
+.fxRing {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 207, 134, 0.9);
+  box-shadow: 0 0 14px rgba(255, 181, 74, 0.55);
+  translate: -50% -50%;
+  animation: lnRing var(--d) ease-out both;
+}
+.fxRingGold {
+  border-color: rgba(255, 226, 122, 0.95);
+  box-shadow: 0 0 20px rgba(255, 226, 122, 0.6);
+}
+@keyframes lnRing {
+  0% {
+    scale: 0.2;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    scale: 1;
+    opacity: 0;
+  }
+}
+/* a sky lantern leaves the chain's end and floats up to the festival meter */
+.skyUp {
+  position: absolute;
+  animation: lnSky var(--d) cubic-bezier(0.35, 0, 0.6, 1) both;
+}
+.skyLamp {
+  position: absolute;
+  left: -11px;
+  top: -14px;
+  width: 22px;
+  height: 28px;
+  border-radius: 7px 7px 5px 5px;
+  background: linear-gradient(180deg, #fff0c8, #ffb054 70%, #e0702a);
+  box-shadow: 0 0 22px 8px rgba(255, 170, 80, 0.55);
+  animation: lnSway 1.2s ease-in-out infinite alternate;
+}
+@keyframes lnSky {
+  0% {
+    transform: translate(0, 0) scale(0.7);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--dx), var(--dy)) scale(0.4);
+    opacity: 0.25;
+  }
+}
+@keyframes lnSway {
+  from {
+    transform: translateX(-5px) rotate(-6deg);
+  }
+  to {
+    transform: translateX(5px) rotate(6deg);
+  }
+}
+.lvPop {
+  position: absolute;
+  translate: -50% -100%;
+  font-weight: 800;
+  font-size: 19px;
+  color: #fff1d6;
+  text-shadow: 0 2px 10px #000, 0 0 14px rgba(255, 170, 80, 0.6);
+  white-space: nowrap;
+  animation: lnLv 1.2s ease-out both;
+}
+.lvGold {
+  color: #ffcf86;
+}
+@keyframes lnLv {
+  0% {
+    transform: translateY(6px) scale(0.7);
+    opacity: 0;
+  }
+  15% {
+    transform: none;
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-40px);
+    opacity: 0;
+  }
+}
+.flash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 30%, #ffd9a0, rgba(255, 170, 90, 0) 70%);
+  opacity: 0;
+  animation: lnFlash 0.8s ease-out;
+}
+@keyframes lnFlash {
+  12% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.stamp {
+  position: absolute;
+  left: 50%;
+  top: 34%;
+  translate: -50% -50%;
+  width: calc(100% - 40px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  animation: lnStamp 3s ease forwards;
+}
+.stamp b {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: clamp(32px, 7vmin, 58px);
+  line-height: 1.05;
+  color: #fff1d6;
+  text-shadow: 0 0 30px rgba(255, 170, 80, 0.9), 0 4px 20px rgba(0, 0, 0, 0.7);
+}
+.stamp span {
+  margin-top: 6px;
+  font-size: clamp(16px, 3vmin, 22px);
+  font-weight: 700;
+  color: #ffcf86;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.8);
+}
+@keyframes lnStamp {
+  0% {
+    scale: 1.8;
+    opacity: 0;
+  }
+  10% {
+    scale: 1;
+    opacity: 1;
+  }
+  82% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+/* the golden firefly: drifts across the water, bobbing; tap it */
+.ffWrap {
+  position: absolute;
+  z-index: 5;
+  animation: lnFF var(--d) linear forwards;
+}
+@keyframes lnFF {
+  to {
+    transform: translateX(var(--dx));
+  }
+}
+.ffBob {
+  display: block;
+  animation: lnFFy 1.3s ease-in-out infinite alternate;
+}
+@keyframes lnFFy {
+  from {
+    transform: translateY(-14px);
+  }
+  to {
+    transform: translateY(14px);
+  }
+}
+.hud .ff {
+  position: absolute;
+  left: -28px;
+  top: -28px;
+  width: 56px;
+  height: 56px;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.ff i {
+  position: absolute;
+  left: 18px;
+  top: 18px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0 18%, #ffe27a 38%, rgba(255, 200, 60, 0.35) 60%, rgba(255, 200, 60, 0) 72%);
+  box-shadow: 0 0 26px 10px rgba(255, 226, 122, 0.45);
+  animation: lnTwk 0.5s ease-in-out infinite alternate;
+}
+@keyframes lnTwk {
+  from {
+    opacity: 0.65;
+    scale: 0.85;
+  }
+  to {
+    opacity: 1;
+    scale: 1.1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bumpA,
+  .bumpB,
+  .glint,
+  .skyLamp,
+  .ffBob,
+  .ff i {
+    animation: none;
+  }
+  .flash {
+    display: none;
+  }
+}

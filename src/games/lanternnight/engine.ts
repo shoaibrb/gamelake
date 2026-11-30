@@ -197,6 +197,8 @@ function gain(s: State, n: number) {
   s.total += n;
   s.life += n;
 }
+/** light given outside the rules both players share (the solo combo and golden firefly; never in a Challenge) */
+export const gift = (s: State, n: number) => gain(s, n);
 
 /** light the chain from spot i now (a person's tap or a lamplighter's); null when it was lit already or isn't owned */
 function fire(s: State, i: number, at: number): Chain | null {

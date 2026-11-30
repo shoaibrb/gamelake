@@ -254,6 +254,9 @@
   "src/games/koikoi/strings.ts": [
    "koiStrings"
   ],
+  "src/games/lanternnight/fx.ts": [
+   "FX"
+  ],
   "src/games/lanternnight/strings.ts": [
    "lanternStrings"
   ],

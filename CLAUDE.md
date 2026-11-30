@@ -2002,6 +2002,14 @@ amber light, vermilion festival meter, Fraunces (`/fonts/letterpress.css`). The 
 - Tests `/home/claude/tests/lantern/play.py pc|ph` (out/ on 8791: taps, buys, Teach me, festival card, next town), `net.py` (wrangler dev
   8788 + pages dev 8790, both end cards). Cover = a crop of the approved Blender render (`Documents\GameLake\starseed\lantern\`).
   Guides: page guides in 12 (`/home/claude/tools/lantern/guides.py`), how-to-play-lantern-night (en), best-idle-games lists it.
+- Juice (30 Nov 2026, Shoaib approved the mockup https://claude.ai/artifact/Wbt5WWA528b4Jctf6WsJb2): every lantern a chain lights throws
+  a little flame into the light counter as the wave reaches it (`chainFx`, timed by town2d's 0.085 s `STEP`; long chains send every
+  n-th), the counter rolls up and bumps, a pluck per hop climbs a pentatonic scale (`sfx.chain(depth, gap)`); a chain with a sky
+  lantern sends one floating up to the festival meter, which glints; a tap on a lit lantern sparkles; quick taps build a combo
+  ×2–×5 (solo, via engine `gift`); a lamplighter's match arcs from the Lamplighters card and the wave starts `TORCH_S` later (looks
+  only); a golden firefly drifts along the water every 60–120 s (solo, 60 s of light, `fx.ts` 12 locales); a buy rings and glints
+  the new lantern and pops "Lv n" over its card; a finished festival gets fireworks, every lantern lit and the stamp. Fx layer
+  z-index 4 (above the dock). Test hooks `__ln.ff()`, `__ln.fest()`; test `/home/claude/tests/lantern/juice.py pc|ph` (out/ on 8791).
 
 ## Football games hub (29 Nov 2026)
 Shoaib approved the canvas "GameLake football games hub" (https://claude.ai/artifact/3tVKyWyoRqWotmVSgLe9o5) and asked for "football first,
