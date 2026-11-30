@@ -275,6 +275,9 @@
   "src/games/mancala/strings.ts": [
    "mcStrings"
   ],
+  "src/games/mancala/ui.ts": [
+   "mcUi"
+  ],
   "src/games/mapquiz/engine.ts": [
    "HOME"
   ],

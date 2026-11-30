@@ -1165,3 +1165,35 @@
 .room[data-room="dotsandboxes"] .chatSlot > * {
   border-left: 0;
 }
+
+/* Mancala "Village Rain on the mat" (approved canvas, 30 Nov 2026): the bar is the board's lid, round wooden pegs on it; the chat
+   is in the board's wood: cream lines and input, a cream ✕ on a brass ring, the brass Send */
+.room[data-room="mancala"] > .bar .tool,
+.room[data-room="mancala"] > .bar .online :global([class*="barTool"]) {
+  border-radius: 50%;
+  color: #fbeedc;
+  background: radial-gradient(circle at 35% 30%, #b06d34, #5e3214);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 230, 190, 0.5),
+    0 0 0 1.5px #3e1e0a,
+    0 3px 6px rgba(0, 0, 0, 0.45);
+}
+.room[data-room="mancala"] > .bar .title {
+  font-size: 24px;
+}
+.room[data-room="mancala"] .chatSlot {
+  --surface-raised: linear-gradient(180deg, #4a1e14, #2a1008);
+  --surface: rgba(251, 238, 220, 0.14);
+  --ink: #fbeedc;
+  --ink-muted: #e6c6a8;
+  --splash: #f0b44a;
+  --accent: #f0b44a;
+  --on-splash: #2a1206;
+  --line: rgba(240, 180, 74, 0.7);
+  --chat-line-bg: #fbeedc;
+  --chat-line-ink: #2a1206;
+  --chat-mine-bg: linear-gradient(180deg, #ffd27a, #f0b44a);
+  --chat-mine-ink: #2a1206;
+  --chat-input-bg: #fbeedc;
+  --chat-input-ink: #2a1206;
+}

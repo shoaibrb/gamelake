@@ -31,6 +31,10 @@ type S = {
     sweep: Sweep[];
   } | null;
   over: number | "draw" | null;
+  /** Per side: the biggest capture and the free turns earned (the end line under the board). */
+  st?: [number, number][];
+  /** A seat resigned. */
+  resigned?: number;
 };
 
 export const mancala: TurnPlugin<S, { pit: number }> = {
@@ -41,6 +45,10 @@ export const mancala: TurnPlugin<S, { pit: number }> = {
     n: 0,
     last: null,
     over: null,
+    st: [
+      [0, 0],
+      [0, 0],
+    ],
   }),
   turn: (s) => (s.over === null ? s.turn : null),
   move(s, seat, m) {
@@ -48,7 +56,11 @@ export const mancala: TurnPlugin<S, { pit: number }> = {
     const pit = Number(m?.pit);
     if (!isLegal(s.board, s.turn, pit)) return null;
     const st = sow(s.board, s.turn, pit);
+    const stats = (s.st ?? [[0, 0], [0, 0]]).map((x, k) =>
+      k === s.turn ? [Math.max(x[0], st.capture?.n ?? 0), x[1] + (st.extra ? 1 : 0)] : x,
+    ) as [number, number][];
     return {
+      st: stats,
       board: st.board,
       turn: st.next,
       n: s.n + 1,
@@ -63,8 +75,13 @@ export const mancala: TurnPlugin<S, { pit: number }> = {
       over: st.over ? winner(st.board) : null,
     };
   },
+  /** At any time: `{ resign: true }` ends the game, the other seat wins. */
+  act(s, seat, d) {
+    if (s.over !== null || (d as { resign?: unknown } | null)?.resign !== true) return null;
+    return { ...s, over: seat === 0 ? 1 : 0, resigned: seat };
+  },
   result: (s) => (s.over === null ? null : { winner: s.over }),
-  view: (s) => ({ board: s.board, n: s.n, last: s.last }),
+  view: (s) => ({ board: s.board, n: s.n, last: s.last, st: s.st ?? null, resigned: s.resigned ?? null }),
   bot: (s, seat, _rand, lv: BotLevel = "medium") =>
     s.over === null && seat === s.turn
       ? { pit: botMove(s.board, s.turn, lv) }

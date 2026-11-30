@@ -1,365 +1,783 @@
-/* "Village Rain" (approved board-games canvas, 21 Nov 2026): a carved warm-wood board with a brass line on a plum desk,
-   dark carved pits and big glass stones in three colours. */
-.wrap {
+/* Mancala "Village Rain on the mat" (Shoaib approved the canvas "Mancala: start, game, online and chat", 30 Nov 2026). The
+   carved board on a woven mat on the plum desk; their carved plaque top left, yours bottom right beside your store, the turn line
+   and the buttons under the mat. Computers: the frame as tall as the cover column (like Chess). Phones (the game's own box under
+   700 px): the board stands upright, no mat, the plaques full width with the store's number on the right. */
+.desk {
+  --gh: clamp(480px, calc(100dvh - 306px), 680px);
+  --brass: #f0b44a;
+  --brass-l: #ffd27a;
+  --brass-d: #8a5a14;
+  --cream: #fbeedc;
+  --muted: #e6c6a8;
+  --wood: #8e4f22;
+  --ink: #3e1e0a;
+  container: mc / inline-size;
   position: relative;
   z-index: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  width: min(100%, 860px);
-  min-height: 470px;
-  margin: auto;
-  padding: 6px 0;
-  touch-action: manipulation;
-}
-.board {
-  --wood: #8e4f22;
-  --wood-d: #5e3214;
-  --wood-l: #b06d34;
-  --rim: #3e1e0a;
-  --bowl-a: #3a1c08;
-  --bowl-b: #6a3a18;
-  --grain: rgba(60, 28, 8, 0.2);
-  position: relative;
   width: 100%;
-  aspect-ratio: 100 / 40;
-  border-radius: 999px / 46%;
-  background:
-    radial-gradient(
-      120% 70% at 50% 0%,
-      rgba(255, 240, 210, 0.45),
-      transparent 60%
-    ),
-    repeating-linear-gradient(
-      176deg,
-      transparent 0 7px,
-      var(--grain) 7px 8px,
-      transparent 8px 15px
-    ),
-    repeating-linear-gradient(
-      183deg,
-      transparent 0 21px,
-      rgba(255, 235, 200, 0.12) 21px 23px
-    ),
-    linear-gradient(180deg, var(--wood-l), var(--wood) 45%, var(--wood-d));
-  box-shadow:
-    inset 0 3px 0 rgba(255, 238, 205, 0.55),
-    inset 0 -6px 0 rgba(80, 45, 15, 0.35),
-    inset 0 0 0 7px transparent,
-    inset 0 0 0 8.5px color-mix(in srgb, #f0b44a 45%, transparent),
-    0 0 0 3px var(--rim),
-    0 12px 0 3px #2e1406,
-    0 22px 34px rgba(10, 2, 8, 0.55);
+  height: var(--gh);
+  color: var(--cream);
+  font-family: Figtree, system-ui, sans-serif;
+  background: radial-gradient(ellipse 70% 60% at 50% 45%, #5a2a3a, #3a1828 60%, #1e0e18);
+  overflow: hidden;
+  touch-action: manipulation;
   user-select: none;
   -webkit-user-select: none;
 }
-.carving {
-  position: absolute;
-  inset: 0;
+@media (min-width: 1100px) {
+  .desk {
+    --t: calc((clamp(320px, 27vw, 408px) - 24px) / 3);
+    --gh: calc(max(250px, 2 * var(--t) + 12px) + 3 * var(--t) + 38px - 65px);
+  }
+}
+:global(html.gl-full) [data-room-table] .desk {
+  --gh: var(--room-h, 100dvh);
+}
+/* phones: the upright board needs the height of the screen */
+@media (max-width: 640px) {
+  :global(html:not(.gl-full)) .desk {
+    --gh: clamp(560px, calc(100svh - 132px), 760px);
+  }
+}
+.desk [data-long],
+.start [data-long] {
+  display: contents;
+}
+.desk [data-short],
+.start [data-short] {
+  display: none;
+}
+@container mc (max-width: 699px) {
+  .desk [data-long] {
+    display: none;
+  }
+  .desk [data-short] {
+    display: contents;
+  }
+}
+
+/* ---------------- the board (art.tsx draws it; its classes are plain strings) ---------------- */
+.desk :global(.mcBoard),
+.start :global(.mcBoard) {
+  display: block;
   width: 100%;
   height: 100%;
-  color: rgba(90, 52, 20, 0.45);
+  overflow: visible;
+}
+.desk :global(.mcPit) {
+  outline: none;
+}
+.desk :global(.mcPath),
+.desk :global(.mcHand),
+.desk :global(.mcTag) {
   pointer-events: none;
 }
-/* ---- pits and stores: bowls carved into the wood ---- */
-.bowl {
+.desk :global(.mcPit[data-can]) {
+  cursor: pointer;
+}
+.desk :global(.mcPit:focus-visible) > ellipse:last-child {
+  stroke: #fff6d6;
+  stroke-width: 4;
+}
+.desk :global(.mcDrop) {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mcDrop 0.22s ease-out;
+}
+@keyframes mcDrop {
+  from {
+    transform: translateY(-14px);
+    opacity: 0;
+  }
+}
+.desk :global(.mcPath) {
+  animation: mcFade 0.15s ease-out;
+}
+@keyframes mcFade {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .desk :global(.mcDrop),
+  .desk :global(.mcPath) {
+    animation: none;
+  }
+}
+
+/* ---------------- the match ---------------- */
+.game {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 14px;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 20px 28px 22px;
+}
+.topRow {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+.topRow > .plaque {
+  width: 300px;
+  max-width: 100%;
+}
+.mat {
+  position: relative;
+  min-height: 0;
+  border-radius: 26px;
+  background:
+    repeating-linear-gradient(45deg, rgba(255, 230, 180, 0.07) 0 6px, transparent 6px 12px),
+    repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.12) 0 6px, transparent 6px 12px),
+    linear-gradient(180deg, #b58a52, #8e6534);
+  box-shadow:
+    inset 0 0 0 6px rgba(80, 50, 20, 0.35),
+    inset 0 0 40px rgba(40, 20, 5, 0.45),
+    0 16px 30px rgba(10, 2, 8, 0.5);
+}
+.matIn {
   position: absolute;
+  inset: 18px 34px 14px;
+}
+.boardH,
+.boardV {
+  position: absolute;
+  inset: 0;
+}
+.boardV {
+  display: none;
+}
+.game[data-finding] .matIn {
+  opacity: 0.55;
+}
+.findPanel {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 16px 26px 18px;
+  border-radius: 16px;
+  text-align: center;
+  background: rgba(30, 14, 24, 0.86);
+  box-shadow: inset 0 0 0 1.5px var(--brass);
+}
+.findPanel b {
+  font: 400 26px/1.1 Marcellus, Georgia, serif;
+  color: var(--cream);
+}
+.findPanel small {
+  font: 600 14px/1.35 Figtree, system-ui, sans-serif;
+  color: var(--muted);
+  max-width: 280px;
+}
+.findPanel .ghost {
+  margin-top: 8px;
+}
+.lower {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  grid-template-areas:
+    "line me"
+    "btns .";
+  column-gap: 24px;
+  row-gap: 14px;
+  align-items: start;
+}
+.line {
+  grid-area: line;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  min-height: 52px;
+}
+.line b {
+  font: 400 26px/1.1 Marcellus, Georgia, serif;
+  color: var(--cream);
+}
+.line small {
+  font: 600 14px/1.35 Figtree, system-ui, sans-serif;
+  color: var(--muted);
+}
+.lower > .plaque {
+  grid-area: me;
+}
+.btns {
+  grid-area: btns;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ---------------- plaques ---------------- */
+.plaque {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 8px 14px 8px 8px;
+  border-radius: 14px;
+  background:
+    repeating-linear-gradient(178deg, rgba(60, 28, 8, 0.18) 0 2px, transparent 2px 9px),
+    linear-gradient(180deg, #a5622e, #6e3a16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 230, 190, 0.45),
+    inset 0 -2px 0 rgba(40, 16, 4, 0.4),
+    0 6px 14px rgba(10, 2, 8, 0.45);
+  transition: box-shadow 0.25s;
+}
+.plaque[data-active] {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 230, 190, 0.45),
+    inset 0 -2px 0 rgba(40, 16, 4, 0.4),
+    0 6px 14px rgba(10, 2, 8, 0.45),
+    0 0 0 2px var(--brass),
+    0 0 22px rgba(240, 180, 74, 0.45);
+}
+.face {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+}
+.letter {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font: 800 16px Figtree, system-ui, sans-serif;
+  color: #fff;
+  background: radial-gradient(circle at 35% 30%, #b4472a, #2a1206 140%);
+  box-shadow:
+    0 0 0 2px var(--brass),
+    0 2px 4px rgba(0, 0, 0, 0.4);
+}
+.letter[data-tone="me"] {
+  background: radial-gradient(circle at 35% 30%, #2f8f88, #2a1206 140%);
+}
+.letter[data-tone="wait"] {
+  background: radial-gradient(circle at 35% 30%, #7a5a4a, #2a1206 140%);
+}
+.who {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+.name {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+.name b {
+  font: 400 19px/1.1 Marcellus, Georgia, serif;
+  color: var(--cream);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.flag {
+  flex: none;
+  width: 18px;
+  height: 13px;
+  border-radius: 2px;
+  object-fit: cover;
+}
+.who small {
+  font: 600 12.5px/1.3 Figtree, system-ui, sans-serif;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.storeN {
+  display: none;
+  font: 400 30px/1 Marcellus, Georgia, serif;
+  color: var(--cream);
+  padding-left: 6px;
+}
+.plaque[data-active] .storeN {
+  color: var(--brass);
+}
+.stamp {
+  flex: none;
+  padding: 3px 10px;
+  border-radius: 8px;
+  border: 2px solid var(--brass);
+  color: var(--brass);
+  font: 400 16px/1.2 Marcellus, Georgia, serif;
+  transform: rotate(-6deg);
+}
+.dots {
+  display: inline-flex;
+  gap: 5px;
+}
+.dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--brass);
+  animation: mcDot 1.2s infinite;
+}
+.dots i:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.dots i:nth-child(3) {
+  animation-delay: 0.4s;
+}
+@keyframes mcDot {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+.bubble {
+  margin: 0;
+  max-width: 220px;
+  padding: 7px 12px;
+  border-radius: 14px 14px 14px 4px;
+  background: #fbeedc;
+  color: #2a1206;
+  font: 600 14px/1.35 Figtree, system-ui, sans-serif;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
+  animation: mcFade 0.2s ease-out;
+}
+
+/* ---------------- buttons ---------------- */
+.brass,
+.ghost {
+  height: 46px;
+  padding: 0 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 23px;
+  cursor: pointer;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+}
+.brass {
+  background: linear-gradient(180deg, var(--brass-l), var(--brass) 55%, #c98a2a);
+  color: #2a1206;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 3px 0 var(--brass-d),
+    0 10px 18px rgba(10, 2, 8, 0.45);
+  font: 400 20px/1 Marcellus, Georgia, serif;
+}
+.brass.big {
+  min-width: 180px;
+}
+.brass:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 1px 0 var(--brass-d),
+    0 6px 12px rgba(10, 2, 8, 0.45);
+}
+.ghost {
+  background: rgba(251, 238, 220, 0.08);
+  color: var(--cream);
+  box-shadow: inset 0 0 0 1.5px rgba(251, 238, 220, 0.4);
+  font: 800 15px Figtree, system-ui, sans-serif;
+}
+.ghost:hover:not(:disabled) {
+  background: rgba(251, 238, 220, 0.14);
+}
+.ghost:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.ghost[data-armed] {
+  box-shadow: inset 0 0 0 2px var(--brass);
+  color: var(--brass-l);
+}
+.ghost[data-done] svg {
+  color: var(--brass);
+}
+.brass:focus-visible,
+.ghost:focus-visible,
+.peg:focus-visible,
+.inkBtn:focus-visible,
+.inkGhost:focus-visible {
+  outline: 3px solid #fff6d6;
+  outline-offset: 2px;
+}
+
+/* ---------------- phones: the board stands up ---------------- */
+@container mc (max-width: 699px) {
+  .game {
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: 10px;
+    padding: 10px 12px 14px;
+  }
+  .topRow > .plaque {
+    width: 100%;
+  }
+  .storeN {
+    display: block;
+  }
+  .stamp + .storeN,
+  .plaque .stamp {
+    margin-left: 4px;
+  }
+  .bubble {
+    position: absolute;
+    left: 150px;
+    top: calc(100% + 4px);
+    z-index: 3;
+  }
+  .mat {
+    background: none;
+    box-shadow: none;
+    border-radius: 0;
+  }
+  .matIn {
+    inset: 0;
+  }
+  .boardH {
+    display: none;
+  }
+  .boardV {
+    display: block;
+  }
+  .lower {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "me"
+      "line"
+      "btns";
+    row-gap: 10px;
+  }
+  .line {
+    min-height: 0;
+  }
+  .line b {
+    font-size: 24px;
+  }
+  .line small {
+    font-size: 13.5px;
+  }
+  .game[data-over] .btns .brass.big {
+    min-width: 0;
+    flex: 1;
+  }
+}
+@container mc (max-height: 560px) {
+  .line b {
+    font-size: 21px;
+  }
+}
+
+/* ---------------- the start screen ---------------- */
+.start {
+  container: mcstart / size;
+  position: absolute;
+  inset: 0;
+  color: var(--cream);
+  font-family: Figtree, system-ui, sans-serif;
+  background: radial-gradient(ellipse 70% 60% at 50% 45%, #5a2a3a, #3a1828 60%, #1e0e18);
+  overflow: auto;
+  --brass: #f0b44a;
+  --brass-l: #ffd27a;
+  --brass-d: #8a5a14;
+  --cream: #fbeedc;
+  --muted: #e6c6a8;
+}
+.startTools {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  z-index: 2;
+  display: flex;
+  gap: 8px;
+}
+.peg {
+  position: relative;
+  width: 40px;
+  height: 40px;
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background:
-    radial-gradient(90% 90% at 50% 40%, var(--bowl-a), var(--bowl-b));
-  box-shadow:
-    inset 0 6px 10px rgba(20, 6, 0, 0.7),
-    inset 0 -2px 0 rgba(255, 200, 140, 0.22),
-    0 1px 0 rgba(255, 210, 150, 0.45),
-    0 -1px 0 rgba(30, 12, 2, 0.5);
-  cursor: default;
-  -webkit-tap-highlight-color: transparent;
-  touch-action: manipulation;
-  transition:
-    transform 0.15s,
-    box-shadow 0.2s;
-}
-.store {
-  border-radius: 999px;
-}
-.legal {
-  cursor: pointer;
-  box-shadow:
-    inset 0 5px 8px rgba(20, 6, 0, 0.7),
-    0 0 0 2.5px rgba(255, 246, 214, 0.85),
-    0 0 10px rgba(255, 246, 214, 0.35);
-}
-@media (hover: hover) {
-  .legal:hover {
-    transform: translateY(-2px) scale(1.04);
-  }
-}
-.bowl:focus-visible {
-  outline: 3px solid #f0b44a;
-  outline-offset: 2px;
-  z-index: 5;
-}
-.storeOn {
-  box-shadow:
-    inset 0 5px 8px rgba(20, 6, 0, 0.7),
-    0 0 0 3px rgba(255, 246, 214, 0.8);
-}
-.last::before {
-  content: "";
-  position: absolute;
-  inset: -5px;
-  border-radius: inherit;
-  border: 2px dashed rgba(255, 246, 214, 0.75);
-  pointer-events: none;
-}
-.hot {
-  animation: hot 0.45s ease-in-out infinite alternate;
-  z-index: 3;
-}
-@keyframes hot {
-  from {
-    box-shadow:
-      inset 0 5px 8px rgba(20, 6, 0, 0.7),
-      0 0 0 3px #f0b44a;
-  }
-  to {
-    box-shadow:
-      inset 0 5px 8px rgba(20, 6, 0, 0.7),
-      0 0 0 5px #ffd27a,
-      0 0 22px #f0b44a;
-  }
-}
-
-/* "Teach me": a gold pulse on the pit to play, a teal ring on the stones it's about */
-.teachGo::after,
-.teachMark::after {
-  content: "";
-  position: absolute;
-  inset: -7px;
-  border-radius: inherit;
-  pointer-events: none;
-  animation: glow 0.8s ease-in-out infinite alternate;
-}
-.teachGo {
-  z-index: 4;
-}
-.teachGo::after {
-  box-shadow:
-    0 0 0 4px #ffd27a,
-    0 0 20px 4px rgba(240, 180, 74, 0.85);
-}
-.teachMark::after {
-  box-shadow:
-    0 0 0 3px #5fd0c6,
-    0 0 16px 2px rgba(63, 169, 161, 0.7);
-}
-@keyframes glow {
-  from {
-    opacity: 0.55;
-    transform: scale(0.97);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1.04);
-  }
-}
-
-/* ---- stones: shiny pearls ---- */
-.stones {
-  position: absolute;
-  inset: 16% 18%;
-  pointer-events: none;
-}
-.stone {
-  position: absolute;
-  --sz: clamp(11px, 3.5vw, 30px);
-  width: var(--sz);
-  aspect-ratio: 1;
-  margin: calc(var(--sz) / -2) 0 0 calc(var(--sz) / -2);
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 34% 30%, #fff 0 14%, transparent 34%),
-    radial-gradient(
-      circle at 60% 70%,
-      rgba(255, 255, 255, 0.45),
-      transparent 40%
-    ),
-    radial-gradient(
-      circle at 45% 40%,
-      var(--c) 0 55%,
-      color-mix(in srgb, var(--c) 62%, #2a1206) 100%
-    );
-  box-shadow:
-    0 2px 3px rgba(20, 6, 0, 0.6),
-    inset 0 -2px 3px rgba(40, 14, 2, 0.35);
-}
-.dropIn {
-  animation: drop 0.28s cubic-bezier(0.3, 1.5, 0.5, 1) both;
-}
-@keyframes drop {
-  0% {
-    transform: translateY(-180%) scale(1.25);
-    opacity: 0;
-  }
-  60% {
-    transform: translateY(8%) scale(0.92, 1.08);
-    opacity: 1;
-  }
-  100% {
-    transform: none;
-  }
-}
-
-/* ---- counts: big cream labels on the rim ---- */
-.count {
-  position: absolute;
-  left: 50%;
-  min-width: 1.9em;
-  padding: 0.05em 0.35em;
-  border-radius: 999px;
-  background: #fbeedc;
-  color: #3a1a0a;
-  font-size: clamp(12px, 2.3vw, 18px);
-  font-weight: 900;
-  line-height: 1.35;
-  text-align: center;
-  font-variant-numeric: tabular-nums;
-  box-shadow:
-    0 0 0 2px #5e3214,
-    0 2px 0 2px #2e1406;
-  transform: translateX(-50%);
-  pointer-events: none;
-  z-index: 60;
-}
-.top .count {
-  top: -0.9em;
-}
-.bottom .count {
-  bottom: -0.9em;
-}
-.store .count {
-  font-size: clamp(14px, 2.8vw, 22px);
-  top: auto;
-  bottom: 5%;
-  background: rgba(251, 238, 220, 0.94);
-}
-.zero {
-  opacity: 0.6;
-}
-
-/* the stones still in hand while sowing */
-.hand {
-  position: absolute;
-  z-index: 80;
   display: grid;
   place-items: center;
-  width: clamp(26px, 5vw, 38px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: #f0b44a;
-  color: #3a1a0a;
-  font-weight: 900;
-  font-size: clamp(13px, 2.4vw, 18px);
+  cursor: pointer;
+  color: var(--cream);
+  background: radial-gradient(circle at 35% 30%, #b06d34, #5e3214);
   box-shadow:
-    0 0 0 3px #fff,
-    0 6px 12px rgba(0, 0, 0, 0.35);
-  transform: translate(-50%, -50%);
-  transition:
-    left 0.14s ease-out,
-    top 0.14s ease-out;
-  pointer-events: none;
+    inset 0 1px 0 rgba(255, 230, 190, 0.5),
+    0 0 0 1.5px #3e1e0a,
+    0 3px 6px rgba(0, 0, 0, 0.45);
 }
-
-.sideNote {
-  margin: 14px 0 0;
-  text-align: center;
-  font-size: 13px;
-  font-weight: 700;
-  color: rgba(255, 255, 255, 0.85);
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+.peg svg {
+  width: 19px;
+  height: 19px;
 }
-
-/* ---- stats ---- */
-.chip {
+.startIn {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 430px);
+  grid-template-rows: auto minmax(160px, 1fr) auto auto;
+  grid-template-areas:
+    "head head"
+    "mat mat"
+    "play ticket"
+    "more ticket";
+  column-gap: 30px;
+  row-gap: 18px;
+  min-height: 100%;
+  box-sizing: border-box;
+  padding: 26px 40px 26px;
+}
+.startHead {
+  grid-area: head;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 10px;
+}
+.kicker {
+  font: 700 13px Figtree, system-ui, sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+.startTitle {
+  margin: 0;
+  font: 400 clamp(54px, 9cqw, 84px) / 1 Marcellus, Georgia, serif;
+  color: var(--cream);
+  text-shadow: 0 4px 0 #1e0e18;
+}
+.startMat {
+  grid-area: mat;
+  position: relative;
+  min-height: 0;
+  border-radius: 26px;
+  background:
+    repeating-linear-gradient(45deg, rgba(255, 230, 180, 0.07) 0 6px, transparent 6px 12px),
+    repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.12) 0 6px, transparent 6px 12px),
+    linear-gradient(180deg, #b58a52, #8e6534);
+  box-shadow:
+    inset 0 0 0 6px rgba(80, 50, 20, 0.35),
+    inset 0 0 40px rgba(40, 20, 5, 0.45),
+    0 16px 30px rgba(10, 2, 8, 0.5);
+}
+.startMat .matIn {
+  inset: 12px 34px 10px;
+}
+.startLead {
+  display: none;
+  margin: 0;
+  font: 600 15px/1.45 Figtree, system-ui, sans-serif;
+  color: var(--cream);
+}
+.startPlay {
+  grid-area: play;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.play {
+  width: 220px;
+  height: 66px;
+  border-radius: 33px;
+  font-size: 32px;
+}
+.startPlay small {
+  max-width: 150px;
+  font: 600 14px/1.35 Figtree, system-ui, sans-serif;
+  color: var(--muted);
+}
+.startMore {
+  grid-area: more;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.ticket {
+  grid-area: ticket;
+  align-self: start;
+  box-sizing: border-box;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: #fbeedc;
+  color: #3e1e0a;
+  box-shadow: 0 8px 18px rgba(10, 2, 8, 0.45);
+}
+.ticketHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.ticketLeft {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.ticketLabel {
+  font: 800 11.5px Figtree, system-ui, sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #7a4a2c;
+}
+.code {
+  font: 400 34px/1.05 Marcellus, Georgia, serif;
+  letter-spacing: 0.1em;
+  color: #3e1e0a;
+}
+.codeNote {
+  font: 700 15px/1.6 Figtree, system-ui, sans-serif;
+  color: #3e1e0a;
+}
+.ticketBtns {
+  display: flex;
+  gap: 8px;
+  flex: none;
+}
+.inkBtn,
+.inkGhost {
+  height: 42px;
+  padding: 0 14px;
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 3px 9px;
-  border-radius: 999px;
-  box-shadow: inset 0 0 0 2px transparent;
-  transition: box-shadow 0.2s;
-}
-.chipOn {
-  box-shadow: inset 0 0 0 2px var(--splash);
-}
-.chipName {
-  max-width: 7em;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  border: 0;
+  border-radius: 21px;
+  cursor: pointer;
+  font: 800 14px Figtree, system-ui, sans-serif;
   white-space: nowrap;
-  font-size: 0.85em;
-  opacity: 0.85;
 }
-.tally {
-  display: contents;
+.inkBtn {
+  background: #5a2410;
+  color: #fbeedc;
 }
-
-/* ---- phones: taller board, so the pits are bigger ovals ---- */
-@media (max-width: 640px) {
-  .wrap {
-    min-height: 0;
-    padding: 14px 0 10px;
-  }
-  .board {
-    aspect-ratio: 100 / 58;
-    border-radius: 34px;
-  }
-  .stone {
-    width: clamp(8px, 3.1vw, 14px);
-    margin: calc(clamp(8px, 3.1vw, 14px) / -2) 0 0
-      calc(clamp(8px, 3.1vw, 14px) / -2);
-  }
-  .count {
-    font-size: 13px;
-  }
-  .store .count {
-    font-size: 15px;
-  }
-  .tally {
+.inkGhost {
+  background: transparent;
+  color: #3e1e0a;
+  box-shadow: inset 0 0 0 2px #3e1e0a;
+}
+.inkBtn:disabled,
+.inkGhost:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.ticketSub {
+  display: block;
+  margin-top: 4px;
+  font: 600 13px Figtree, system-ui, sans-serif;
+  color: #7a4a2c;
+}
+@container mcstart (max-width: 699px) {
+  .start [data-long] {
     display: none;
   }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .dropIn,
-  .hot,
-  .teachGo::after,
-  .teachMark::after {
-    animation: none;
+  .start [data-short] {
+    display: contents;
   }
-  .hand {
-    transition: none;
+  .startTools {
+    top: 12px;
+    right: 12px;
+  }
+  .peg {
+    width: 38px;
+    height: 38px;
+  }
+  .startIn {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto auto auto;
+    grid-template-areas:
+      "head"
+      "mat"
+      "lead"
+      "play"
+      "ticket"
+      "more";
+    row-gap: 18px;
+    padding: 52px 22px 22px;
+    align-content: start;
+  }
+  .startHead {
+    padding-top: 0;
+    gap: 2px;
+  }
+  .kicker {
+    font-size: 11.5px;
+    letter-spacing: 0.14em;
+  }
+  .startTitle {
+    font-size: 62px;
+  }
+  .startMat {
+    aspect-ratio: 362 / 170;
+    margin: 0 -8px;
+  }
+  .startMat .matIn {
+    inset: 10px 12px 8px;
+  }
+  .startLead {
+    display: block;
+    grid-area: lead;
+  }
+  .startPlay {
+    flex-direction: column;
+    gap: 6px;
+  }
+  .play {
+    width: 100%;
+    height: 64px;
+  }
+  .startPlay small {
+    max-width: none;
+    font-size: 13px;
+  }
+  .ticket {
+    padding: 12px 14px;
+  }
+  .code {
+    font-size: 30px;
+  }
+  .ticketSub {
+    display: none;
+  }
+  .inkGhost {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    justify-content: center;
+    border-radius: 22px;
+  }
+  .inkBtn {
+    height: 44px;
+    border-radius: 22px;
+  }
+  .startMore > .ghost {
+    flex: 1;
   }
 }
-
-/* Full screen: the board takes the room the frame actually has (--room-w / --room-h, measured by RoomFrame on the table). */
-:global(html.gl-full) [data-room-table] .wrap {
-  --mw: min(calc(var(--room-w, 860px) - 32px), calc((var(--room-h, 600px) - 150px) * 2.5));
-  width: var(--mw);
-}
-:global(html.gl-full) [data-room-table] .stone {
-  --sz: max(11px, calc(var(--mw) * 0.035));
-}
-/* online: the players' plates above and below the board */
-.withPlates {
-  gap: 12px;
-  min-height: 0;
-}
-.plates {
-  --plates-w: 760px;
-}
-:global(html.gl-full) [data-room-table] .withPlates {
-  --mw: min(calc(var(--room-w, 860px) - 32px), calc((var(--room-h, 600px) - 280px) * 2.5));
+@container mcstart (max-height: 620px) and (min-width: 700px) {
+  .startTitle {
+    font-size: 54px;
+  }
+  .startIn {
+    row-gap: 12px;
+    padding-top: 18px;
+    padding-bottom: 18px;
+  }
 }
