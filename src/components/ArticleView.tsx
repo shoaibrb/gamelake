@@ -3,6 +3,7 @@ import { ORG_ID, orgRef } from "@/lib/orgSchema";
 import { Fragment, type ReactNode } from "react";
 import { gameOf } from "@/content/articles";
 import { creditsFor, type Credits, type Person } from "@/content/authors";
+import { BYLINE_LABEL, bylineParts } from "@/lib/authorsData";
 import type { Block } from "@/content/articles/types";
 import { coverUrl, coverAlt } from "@/lib/gameCovers";
 import { guideStrings } from "@/lib/guideStrings";
@@ -222,21 +223,14 @@ function Names({ people }: { people: Person[] }) {
   ));
 }
 
-/** "Written by … · Reviewed by … · Edited by … · Translated by …"; the team line when nobody is named. */
+/** "Written by … · Reviewed and playtested by … · Translated by …"; the team line when nobody is named. */
 function Credits({ credit, t }: { credit: Credits; t: (typeof guideStrings)[Locale] }) {
-  const parts = (
-    [
-      [t.writtenBy, credit.written],
-      [t.reviewedBy, credit.reviewed],
-      [t.editedBy, credit.edited],
-      [t.translatedBy, credit.translated],
-    ] as const
-  ).filter(([, p]) => p.length > 0);
+  const parts = bylineParts(credit, (p) => p.author.playtests);
   if (!parts.length) return <>{t.byTeam}</>;
-  return parts.map(([label, people], i) => (
-    <span key={label}>
+  return parts.map(({ key, people }, i) => (
+    <span key={key}>
       {i > 0 && " · "}
-      {label} <Names people={people} />
+      {t[BYLINE_LABEL[key]]} <Names people={people} />
     </span>
   ));
 }
@@ -284,7 +278,6 @@ export function ArticleView({ article }: { article: LocalizedArticle }) {
       author: credit.written.length
         ? credit.written.map(person)
         : orgRef,
-      ...(credit.edited.length ? { editor: credit.edited.map(person) } : {}),
       ...(credit.translated.length ? { translator: credit.translated.map(person) } : {}),
       publisher,
       ...(cover ? { image: `${siteUrl}${cover}` } : {}),

@@ -8,7 +8,10 @@ import { guideStrings, listFormat } from "@/lib/guideStrings";
 import { useSwipeDown } from "@/lib/useSwipeDown";
 import {
   AUTHOR_LIMITS,
+  BYLINE_LABEL,
+  ROLES,
   authorIdFor,
+  bylineParts,
   authorPath,
   cleanUrl,
   emptyCredit,
@@ -27,7 +30,7 @@ import x from "./authors.module.css";
  * Admin › Authors (perm "seo"), built to Shoaib's approved mockup (canvas "Admin › Authors", 27 Nov 2026).
  * People: each person's page on GameLake (/authors/<id>/), photo, bio, links (sameAs) and subjects.
  * Guides: one language at a time (the language tiles), 25 a page; a guide opens to its people: who wrote, reviewed or
- * edited it (every language) and who translated this language's page. Several picked guides take a person at once.
+ * reviewed it (every language) and who translated this language's page. Several picked guides take a person at once.
  * Saved in D1 (server/authors.ts); the site rebuilds by itself to show it.
  */
 type GuideRow = { s: string; g: string; t: Partial<Record<Locale, string>> };
@@ -36,10 +39,9 @@ type Tab = "people" | "guides";
 type SharedRow = { id: string; role: Role };
 
 const PER_PAGE = 25;
-const ROLE_LABEL: Record<Role, string> = { written: "Wrote", reviewed: "Reviewed", edited: "Edited" };
-const ROLE_COUNT: Record<Role | "translated", string> = { written: "written", reviewed: "reviewed", edited: "edited", translated: "translated" };
-const ROLE_PERSON: Record<Role | "translated", string> = { written: "writer", reviewed: "reviewer", edited: "editor", translated: "translator" };
-const BYLINE: Record<Role, string> = { written: "Written by", reviewed: "Reviewed by", edited: "Edited by" };
+const ROLE_LABEL: Record<Role, string> = { written: "Wrote", reviewed: "Reviewed" };
+const ROLE_COUNT: Record<Role | "translated", string> = { written: "written", reviewed: "reviewed", translated: "translated" };
+const ROLE_PERSON: Record<Role | "translated", string> = { written: "writer", reviewed: "reviewer", translated: "translator" };
 /** English names of the page languages ("Translated into Spanish"). */
 const LANG_EN: Record<Locale, string> = {
   en: "English", es: "Spanish", pt: "Portuguese", tr: "Turkish", fr: "French", de: "German", pl: "Polish", it: "Italian", nl: "Dutch", sv: "Swedish", ja: "Japanese", ko: "Korean",
@@ -48,7 +50,7 @@ const FACE_COLOURS = ["#3d7fbf", "#8a5cd6", "#c46a2b", "#2f8f83", "#b8456b", "#5
 const ERR: Record<string, string> = { need_one_author: "Keep at least one author.", bad_image: "That picture couldn't be used (PNG, JPG or WebP)." };
 const errText = (e: unknown) => (e instanceof ApiError && ERR[e.code]) || "Couldn't save. Check your connection.";
 
-const blankAuthor = (): Author => ({ name: "", role: "", bio: "", photo: "", links: { website: "", linkedin: "", x: "", other: [] }, knows: [] });
+const blankAuthor = (): Author => ({ name: "", role: "", bio: "", photo: "", links: { website: "", linkedin: "", x: "", other: [] }, knows: [], playtests: false });
 const initials = (n: string) =>
   n
     .split(/\s+/)
@@ -58,9 +60,9 @@ const initials = (n: string) =>
     .join("") || "?";
 const colourOf = (id: string) => FACE_COLOURS[[...id].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % FACE_COLOURS.length];
 const isTr = (l: Locale): l is TranslationLocale => l !== "en";
-const copyCredit = (c: Credit): Credit => ({ written: [...c.written], reviewed: [...c.reviewed], edited: [...c.edited], translated: Object.fromEntries(Object.entries(c.translated).map(([k, v]) => [k, [...(v ?? [])]])) });
+const copyCredit = (c: Credit): Credit => ({ written: [...c.written], reviewed: [...c.reviewed], translated: Object.fromEntries(Object.entries(c.translated).map(([k, v]) => [k, [...(v ?? [])]])) });
 /** Anyone named on this guide for this language: the shared roles, or a translator of this page. */
-const namedIn = (c: Credit | undefined, l: Locale) => !!c && (c.written.length > 0 || c.reviewed.length > 0 || c.edited.length > 0 || (isTr(l) && !!c.translated[l]?.length));
+const namedIn = (c: Credit | undefined, l: Locale) => !!c && (c.written.length > 0 || c.reviewed.length > 0 || (isTr(l) && !!c.translated[l]?.length));
 
 /** Crop to a square in the middle and shrink to 400 × 400 WebP: small, sharp on any screen. */
 async function squarePhoto(file: File): Promise<string> {
@@ -123,31 +125,18 @@ function LinkField({ kind, label, value, placeholder, problem, onChange }: { kin
   );
 }
 
+/** A byline for a page in language `l`, in the words of `words` (the page's own, or English for the admin's lists). */
+function bylineText(c: Credit, l: Locale, words: Locale, nameOf: (id: string) => string, playtests: (id: string) => boolean): string {
+  const t = guideStrings[words];
+  const parts = bylineParts({ ...c, translated: isTr(l) ? (c.translated[l] ?? []) : [] }, playtests);
+  return parts.length ? parts.map(({ key, people }) => `${t[BYLINE_LABEL[key]]} ${listFormat(words, people.map(nameOf))}`).join(" · ") : t.byTeam;
+}
 /** The byline as that language's page shows it ("Escrito por …"). */
-function bylineIn(c: Credit, l: Locale, nameOf: (id: string) => string): string {
-  const t = guideStrings[l];
-  const names = (ids: string[]) => listFormat(l, ids.map(nameOf));
-  const parts = (
-    [
-      [t.writtenBy, c.written],
-      [t.reviewedBy, c.reviewed],
-      [t.editedBy, c.edited],
-      [t.translatedBy, isTr(l) ? (c.translated[l] ?? []) : []],
-    ] as const
-  )
-    .filter(([, ids]) => ids.length)
-    .map(([label, ids]) => `${label} ${names(ids)}`);
-  return parts.length ? parts.join(" · ") : t.byTeam;
-}
+const bylineIn = (c: Credit, l: Locale, nameOf: (id: string) => string, playtests: (id: string) => boolean) => bylineText(c, l, l, nameOf, playtests);
+/** The credit in English words for the lists ("Written by Shoaib Anjum"). */
+const creditLine = (c: Credit, l: Locale, nameOf: (id: string) => string, playtests: (id: string) => boolean) => bylineText(c, l, "en", nameOf, playtests);
 
-/** The credit in English words for the lists ("Edited by Shoaib Anjum"). */
-function creditLine(c: Credit, l: Locale, nameOf: (id: string) => string): string {
-  const parts = (["written", "reviewed", "edited"] as const).filter((k) => c[k].length).map((k) => `${BYLINE[k]} ${c[k].map(nameOf).join(", ")}`);
-  if (isTr(l) && c.translated[l]?.length) parts.push(`Translated by ${c.translated[l]!.map(nameOf).join(", ")}`);
-  return parts.join(" · ") || "By the GameLake team";
-}
-
-const sharedRowsOf = (c: Credit): SharedRow[] => (["written", "reviewed", "edited"] as const).flatMap((role) => c[role].map((id) => ({ id, role })));
+const sharedRowsOf = (c: Credit): SharedRow[] => ROLES.flatMap((role) => c[role].map((id) => ({ id, role })));
 
 /**
  * The people on one guide (or on the default): the shared roles in one box, this language's translators in another.
@@ -193,7 +182,8 @@ function CreditEditor({
     setTr(t);
     emit(rows, t);
   };
-  const freeRole = (id: string) => (["written", "reviewed", "edited"] as const).find((k) => !rows.some((r) => r.id === id && r.role === k));
+  const playtests = (id: string) => !!people[id]?.playtests;
+  const freeRole = (id: string) => ROLES.find((k) => !rows.some((r) => r.id === id && r.role === k));
   const ids = Object.keys(people);
   return (
     <div className={x.editor} data-one={isTr(lang) ? undefined : ""}>
@@ -210,7 +200,7 @@ function CreditEditor({
                 {p.name}
               </span>
               <span className={x.seg} role="radiogroup" aria-label={`What ${p.name} did`}>
-                {(["written", "reviewed", "edited"] as const).map((k) => (
+                {ROLES.map((k) => (
                   <button
                     key={k}
                     type="button"
@@ -285,7 +275,7 @@ function CreditEditor({
           {!stack && (
             <p className={x.boxNote}>
               Shows only on the {LANG_EN[lang]} page. Byline there:{" "}
-              <span>{bylineIn({ ...emptyCredit(), ...Object.fromEntries((["written", "reviewed", "edited"] as const).map((k) => [k, [...new Set(rows.filter((r) => r.role === k).map((r) => r.id))]])), translated: { [lang]: mineTr } }, lang, nameOf)}</span>
+              <span>{bylineIn({ ...emptyCredit(), ...Object.fromEntries(ROLES.map((k) => [k, [...new Set(rows.filter((r) => r.role === k).map((r) => r.id))]])), translated: { [lang]: mineTr } }, lang, nameOf, playtests)}</span>
             </p>
           )}
           {stack && <p className={x.boxNote}>Shows only on the {LANG_EN[lang]} page.</p>}
@@ -412,6 +402,7 @@ export function AuthorsPanel() {
 
   const people = data?.people ?? {};
   const nameOf = (i: string) => people[i]?.name ?? i;
+  const playtests = (i: string) => !!people[i]?.playtests;
   const own = (slug: string): Credit | undefined => data?.credits[slug];
   const effective = (slug: string): Credit => own(slug) ?? data?.defaults ?? emptyCredit();
   const games = useMemo(() => [...new Set(guides.map((g) => g.g))].sort(), [guides]);
@@ -428,7 +419,7 @@ export function AuthorsPanel() {
       if (who) {
         const c = data?.credits[g.s] ?? data?.defaults;
         if (!c) return false;
-        const inShared = c.written.includes(who) || c.reviewed.includes(who) || c.edited.includes(who);
+        const inShared = c.written.includes(who) || c.reviewed.includes(who);
         if (!inShared && !(isTr(lang) && c.translated[lang]?.includes(who))) return false;
       }
       return true;
@@ -463,11 +454,11 @@ export function AuthorsPanel() {
 
   /** What a person did across every guide (a guide with nobody named counts its default). */
   const statsOf = (pid: string) => {
-    const n = { written: 0, reviewed: 0, edited: 0, translated: 0 };
+    const n = { written: 0, reviewed: 0, translated: 0 };
     const trLangs = new Set<string>();
     for (const g of guides) {
       const c = effective(g.s);
-      for (const k of ["written", "reviewed", "edited"] as const) if (c[k].includes(pid)) n[k]++;
+      for (const k of ROLES) if (c[k].includes(pid)) n[k]++;
       for (const [l, v] of Object.entries(c.translated)) if (v?.includes(pid) && g.t[l as Locale]) {
           n.translated++;
           trLangs.add(l.toUpperCase());
@@ -476,7 +467,7 @@ export function AuthorsPanel() {
     return { n, trLangs: [...trLangs] };
   };
   const inDefault = (pid: string): (Role | "translated")[] => [
-    ...(["written", "reviewed", "edited"] as const).filter((k) => data.defaults[k].includes(pid)),
+    ...ROLES.filter((k) => data.defaults[k].includes(pid)),
     ...(Object.values(data.defaults.translated).some((v) => v?.includes(pid)) ? (["translated"] as const) : []),
   ];
 
@@ -510,7 +501,6 @@ export function AuthorsPanel() {
     const strip = (c: Credit): Credit => ({
       written: c.written.filter((i) => i !== sel),
       reviewed: c.reviewed.filter((i) => i !== sel),
-      edited: c.edited.filter((i) => i !== sel),
       translated: Object.fromEntries(Object.entries(c.translated).map(([l, v]) => [l, (v ?? []).filter((i) => i !== sel)]).filter(([, v]) => v.length)),
     });
     setData((d) => {
@@ -630,7 +620,7 @@ export function AuthorsPanel() {
         .map((pid) => {
           const p = people[pid]!;
           const { n, trLangs } = statsOf(pid);
-          const parts = (["edited", "written", "reviewed"] as const).filter((k) => n[k]).map((k) => `${n[k]} ${ROLE_COUNT[k]}`);
+          const parts = ROLES.filter((k) => n[k]).map((k) => `${n[k]} ${ROLE_COUNT[k]}`);
           if (n.translated) parts.push(`${n.translated} translated${trLangs.length ? ` (${trLangs.join(", ")})` : ""}`);
           const dflt = inDefault(pid);
           return (
@@ -728,6 +718,13 @@ export function AuthorsPanel() {
             {a.bio.length} / {AUTHOR_LIMITS.bio}
           </span>
         </label>
+        <label className={x.check}>
+          <input type="checkbox" checked={a.playtests} onChange={(e) => setA({ playtests: e.target.checked })} />
+          <span>
+            Playtests the games
+            <span className={x.hint}>Their reviews read &ldquo;Reviewed and playtested by&rdquo;. Tick only if they play each game they review.</span>
+          </span>
+        </label>
       </div>
 
       <div className={x.card}>
@@ -808,7 +805,7 @@ export function AuthorsPanel() {
               </button>
             </div>
             <div className={x.stats}>
-              {(["written", "reviewed", "edited", "translated"] as const).map((k) => (
+              {([...ROLES, "translated"] as const).map((k) => (
                 <span key={k}>
                   <b>{n[k]}</b> {ROLE_COUNT[k]}
                   {dflt.includes(k) && <em> (the default)</em>}
@@ -817,7 +814,7 @@ export function AuthorsPanel() {
             </div>
             {sample && (
               <p className={x.sample}>
-                A byline reads: <span>{creditLine(effective(sample.s), "en", nameOf)}</span>
+                A byline reads: <span>{creditLine(effective(sample.s), "en", nameOf, playtests)}</span>
               </p>
             )}
           </div>
@@ -848,7 +845,7 @@ export function AuthorsPanel() {
     });
   const tags = (c: Credit) => (
     <span className={x.tags}>
-      {(["written", "reviewed", "edited"] as const).flatMap((k) =>
+      {ROLES.flatMap((k) =>
         c[k].map((id) =>
           people[id] ? (
             <span key={`${k}${id}`} className={x.tag}>
@@ -869,7 +866,7 @@ export function AuthorsPanel() {
         )}
     </span>
   );
-  const peopleCell = (slug: string) => (named(slug) ? tags(own(slug)!) : <span className={x.dflt}>Default · {creditLine(data.defaults, lang, nameOf)}</span>);
+  const peopleCell = (slug: string) => (named(slug) ? tags(own(slug)!) : <span className={x.dflt}>Default · {creditLine(data.defaults, lang, nameOf, playtests)}</span>);
   const editorFor = (slug: string, stack?: boolean) => (
     <CreditEditor
       key={`${slug}-${lang}-${rev}`}
@@ -922,7 +919,7 @@ export function AuthorsPanel() {
       <div className={x.defaultBar}>
         <div>
           <span>Guides with nobody named show </span>
-          <b>{creditLine(data.defaults, lang, nameOf)}</b>
+          <b>{creditLine(data.defaults, lang, nameOf, playtests)}</b>
         </div>
         <button type="button" className={x.btn} data-small="" aria-expanded={editDefault} onClick={() => setEditDefault((v) => !v)}>
           {editDefault ? "Done" : "Change default"}
@@ -1005,7 +1002,7 @@ export function AuthorsPanel() {
                   <b>{g.t[lang]}</b>
                   <small>
                     {g.g}
-                    {!named(g.s) && ` · Default: ${creditLine(data.defaults, lang, nameOf)}`}
+                    {!named(g.s) && ` · Default: ${creditLine(data.defaults, lang, nameOf, playtests)}`}
                   </small>
                   {named(g.s) && tags(own(g.s)!)}
                 </span>
@@ -1070,7 +1067,7 @@ export function AuthorsPanel() {
                       <div className={x.expandFoot}>
                         {!isTr(lang) && (
                           <p className={x.boxNote}>
-                            Byline on this page: <span>{bylineIn(effective(g.s), lang, nameOf)}</span>
+                            Byline on this page: <span>{bylineIn(effective(g.s), lang, nameOf, playtests)}</span>
                           </p>
                         )}
                         {own(g.s) && (
@@ -1131,7 +1128,6 @@ export function AuthorsPanel() {
               <select className={x.in} aria-label="Role" value={bulkRole === "translated" && !isTr(lang) ? "written" : bulkRole} onChange={(e) => setBulkRole(e.target.value as Role | "translated")}>
                 <option value="written">Writer</option>
                 <option value="reviewed">Reviewer</option>
-                <option value="edited">Editor</option>
                 {isTr(lang) && <option value="translated">Translated into {LANG_EN[lang]}</option>}
               </select>
               <button type="button" className={x.primary} data-small="" disabled={!bulkWho} onClick={applyBulk}>
@@ -1168,7 +1164,7 @@ export function AuthorsPanel() {
           {editorFor(sheetGuide.s, true)}
           <div className={x.preview}>
             <span>Byline on this page: </span>
-            {bylineIn(effective(sheetGuide.s), lang, nameOf)}
+            {bylineIn(effective(sheetGuide.s), lang, nameOf, playtests)}
           </div>
         </GuideSheet>
       )}

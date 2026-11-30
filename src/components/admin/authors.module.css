@@ -21,6 +21,9 @@ select.in { cursor: pointer; }
 .lab { display: flex; flex-direction: column; gap: 6px; min-width: 0; font-size: 13px; font-weight: 700; color: #c4d0df; }
 .hint { font-size: 12px; font-weight: 400; color: #8fa1b8; }
 .hint[data-end] { align-self: flex-end; }
+.check { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; font-weight: 700; color: #c4d0df; cursor: pointer; }
+.check > span { display: flex; flex-direction: column; gap: 4px; }
+.check input { width: 18px; height: 18px; margin: 1px 0 0; accent-color: var(--splash, #c8f04a); flex: none; }
 .btns { display: flex; flex-wrap: wrap; gap: 8px; }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 0 16px; border: 1px solid #26364d;

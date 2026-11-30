@@ -12,7 +12,7 @@ import a from "./author.module.css";
 
 /**
  * An author's page (/authors/<id>/, English): who they are, where else to find them (their site and profiles, rel="me" and
- * schema.org sameAs) and the guides they wrote, reviewed, edited or translated. Bylines on every guide link here (src/content/authors.ts).
+ * schema.org sameAs) and the guides they wrote, reviewed or translated. Bylines on every guide link here (src/content/authors.ts).
  */
 
 /** One entry per guide (English, or the first language it exists in for guides written only for another market). */
@@ -29,20 +29,19 @@ function allGuides(): LocalizedArticle[] {
   return out;
 }
 
-type Done = { written: LocalizedArticle[]; reviewed: LocalizedArticle[]; edited: LocalizedArticle[]; translated: LocalizedArticle[] };
+type Done = { written: LocalizedArticle[]; reviewed: LocalizedArticle[]; translated: LocalizedArticle[] };
 
 /**
- * What a person did: each guide once under their biggest role on it (wrote > reviewed > edited), and every translated page
+ * What a person did: each guide once under their biggest role on it (wrote > reviewed), and every translated page
  * they're named as translator on (in its own language).
  */
 export function guidesOf(id: string): Done {
-  const out: Done = { written: [], reviewed: [], edited: [], translated: [] };
+  const out: Done = { written: [], reviewed: [], translated: [] };
   const has = (ps: Person[]) => ps.some((p) => p.id === id);
   for (const g of allGuides()) {
     const c = creditsFor(g.source);
     if (has(c.written)) out.written.push(g);
     else if (has(c.reviewed)) out.reviewed.push(g);
-    else if (has(c.edited)) out.edited.push(g);
   }
   for (const l of locales) {
     if (l === "en") continue;
@@ -53,7 +52,7 @@ export function guidesOf(id: string): Done {
   return out;
 }
 
-const doneCount = (d: Done) => d.written.length + d.reviewed.length + d.edited.length + d.translated.length;
+const doneCount = (d: Done) => d.written.length + d.reviewed.length + d.translated.length;
 
 function initials(name: string) {
   return name
@@ -118,8 +117,7 @@ export function AuthorView({ person }: { person: Person }) {
   const links = profileLinks(p.links);
   const sections: [keyof Done, string][] = [
     ["written", `Guides written by ${p.name}`],
-    ["reviewed", `Guides reviewed by ${p.name}`],
-    ["edited", `Guides edited by ${p.name}`],
+    ["reviewed", p.playtests ? `Guides reviewed and playtested by ${p.name}` : `Guides reviewed by ${p.name}`],
     ["translated", `Guides translated by ${p.name}`],
   ];
 

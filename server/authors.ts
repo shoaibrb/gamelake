@@ -1,5 +1,5 @@
 /**
- * Admin › Authors (perm "seo"): guide authors and which guides each wrote or edited, kept in D1 `settings` key `authors`
+ * Admin › Authors (perm "seo"): guide authors and which guides each wrote, reviewed or translated, kept in D1 `settings` key `authors`
  * (shape and cleaning in src/lib/authorsData.ts). The site reads them at build time through /api/sitedata, so a save asks
  * for a rebuild (server/indexWatch.ts `wantRebuild`; the tables Worker's cron starts it).
  * Photos are stored like sponsor art (`sponsor_art`, key "author:<id>") and served at /api/author-photo/<id>.

@@ -1139,7 +1139,7 @@ person to their profiles through sameAs and rel="me"). People, links (website, L
 in `sponsor_art` key `author:<id>`, served at /api/author-photo/<id>?v=…), "knows about", and who wrote/edited each guide
 (by English slug; defaults for the rest) are edited in Admin › Authors (perm `seo`, D1 `settings` key `authors`, cleaned by
 `src/lib/authorsData.ts` on both sides) and baked in at build (src/data/authors.json via pull.mjs; a save asks for a rebuild).
-Article JSON-LD `author`/`editor` point at the author page's `#person`. `/admin/guides.json` (static, team only) feeds the picker.
+Article JSON-LD `author` points at the author page's `#person`. `/admin/guides.json` (static, team only) feeds the picker.
 An author with no guides gets a noindex page and stays out of the sitemap.
 Admin › Authors page (27 Nov 2026, built to Shoaib's approved mockup https://claude.ai/artifact/R9euQkVesopFX1GRmRcAdG):
 tabs People (list + Profile / Links / Knows about / On guides cards; phones: list, then the person with a back button) and
@@ -1148,11 +1148,14 @@ a row opens to "On every language of this guide" (wrote/reviewed/edited) and "Tr
 person in one role at once from the sticky bar; phones open a guide in a bottom sheet). Save sits in the admin header slot.
 /admin/guides.json rows are {s, g, t: {locale: title}} (only languages with a live, unmerged page).
 
-Roles (27 Nov 2026, Shoaib): each guide names people as Written by, Reviewed by, Edited by and Translated by (per language:
+Roles (27 Nov 2026, Shoaib; Editor dropped 30 Nov 2026: order Written by > Reviewed by > Translated by, old `edited` data
+reads as `written` in `cleanCredit`): each guide names people as Written by, Reviewed by and Translated by (per language:
 `Credit.translated[locale]`, shown only on that language's page). Admin › Authors › Guides: open a guide, add people, pick
 each one's role (and the language for a translator); several picked guides take the same people at once; a guide with
-nobody named uses the default. Byline labels `reviewedBy`/`translatedBy` in guideStrings (12 locales). JSON-LD: `author`,
-`editor`, `translator` on the Article, `reviewedBy` on its WebPage (`mainEntityOfPage`). Links show as icons
+nobody named uses the default. Byline labels `writtenBy`/`reviewedBy`/`reviewedPlaytestedBy`/`translatedBy` in guideStrings (12 locales), built by
+`bylineParts` (authorsData.ts) for the page and the admin preview alike. A person with "Playtests the games" ticked (`Author.playtests`)
+is credited "Reviewed and playtested by" (Shoaib, 30 Nov 2026); only tick it for people who play each game they review. JSON-LD: `author`,
+`translator` on the Article, `reviewedBy` on its WebPage (`mainEntityOfPage`). Links show as icons
 (`src/components/ProfileIcons.tsx`: globe, LinkedIn, X, link) on author pages and in the admin; each icon link has an
 aria-label. /admin/guides.json lists each guide's translated languages (`l`).
 ## About page, and no Contribute page (27 Nov 2026)

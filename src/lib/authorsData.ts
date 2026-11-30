@@ -16,19 +16,24 @@ export type Author = {
   links: AuthorLinks;
   /** What they know well (schema.org knowsAbout), a few words each. */
   knows: string[];
+  /** Plays the games through when reviewing: their reviews read "Reviewed and playtested by" (Shoaib, 30 Nov 2026). */
+  playtests: boolean;
 };
-/** The roles on a guide. `translated` is per page language (the English guide has none). */
-export type Role = "written" | "reviewed" | "edited";
-export const ROLES: Role[] = ["written", "reviewed", "edited"];
+/**
+ * The roles on a guide, in byline order: Written by > Reviewed by > Translated by. `translated` is per page language (the English
+ * guide has none). There is no Editor role (Shoaib, 30 Nov 2026: it adds the least trust and nobody holds it).
+ */
+export type Role = "written" | "reviewed";
+export const ROLES: Role[] = ["written", "reviewed"];
 /** The languages a guide can be translated into (all but English; kept in step with src/lib/i18n.ts). */
 export const TRANSLATION_LOCALES = ["es", "pt", "tr", "fr", "de", "it", "pl", "nl", "sv", "ja", "ko"] as const;
 export type TranslationLocale = (typeof TRANSLATION_LOCALES)[number];
-export type Credit = { written: string[]; reviewed: string[]; edited: string[]; translated: Partial<Record<TranslationLocale, string[]>> };
-export const emptyCredit = (): Credit => ({ written: [], reviewed: [], edited: [], translated: {} });
+export type Credit = { written: string[]; reviewed: string[]; translated: Partial<Record<TranslationLocale, string[]>> };
+export const emptyCredit = (): Credit => ({ written: [], reviewed: [], translated: {} });
 /** Nobody named in any role. */
-export const isEmptyCredit = (c: Credit) => !c.written.length && !c.reviewed.length && !c.edited.length && !Object.values(c.translated).some((v) => v?.length);
+export const isEmptyCredit = (c: Credit) => !c.written.length && !c.reviewed.length && !Object.values(c.translated).some((v) => v?.length);
 /** Every person named anywhere in a credit. */
-export const peopleIn = (c: Credit) => [...new Set([...c.written, ...c.reviewed, ...c.edited, ...Object.values(c.translated).flatMap((v) => v ?? [])])];
+export const peopleIn = (c: Credit) => [...new Set([...c.written, ...c.reviewed, ...Object.values(c.translated).flatMap((v) => v ?? [])])];
 export type AuthorsData = {
   v: 1;
   people: Record<string, Author>;
@@ -102,6 +107,7 @@ export function cleanAuthor(raw: unknown): Author | null {
       other: [...new Set(other)],
     },
     knows: Array.isArray(a.knows) ? [...new Set(a.knows.map((k) => text(k, AUTHOR_LIMITS.know)).filter(Boolean))].slice(0, AUTHOR_LIMITS.knows) : [],
+    playtests: a.playtests === true,
   };
 }
 
@@ -114,7 +120,9 @@ function cleanCredit(raw: unknown, people: Record<string, Author>): Credit {
     const v = ids(tr[l]);
     if (v.length) translated[l] = v;
   }
-  return { written: ids(c.written), reviewed: ids(c.reviewed), edited: ids(c.edited), translated };
+  // Data saved before the Editor role went (30 Nov 2026) may still name editors: they count as writers.
+  const list = (x: unknown) => (Array.isArray(x) ? x : []);
+  return { written: ids([...list(c.written), ...list(c.edited)]), reviewed: ids(c.reviewed), translated };
 }
 
 /** Anything (the API's PUT body, the pulled JSON) → valid data; unknown people and guides are dropped. */
@@ -137,7 +145,7 @@ export function cleanAuthors(raw: unknown): AuthorsData {
   return { v: 1, people, credits, defaults: cleanCredit(r.defaults, people) };
 }
 
-/** Who wrote, reviewed, edited and translated a guide (its English slug): its own entry, else the defaults. */
+/** Who wrote, reviewed and translated a guide (its English slug): its own entry, else the defaults. */
 export function creditOf(data: AuthorsData, englishSlug: string): Credit {
   return data.credits[englishSlug] ?? data.defaults;
 }
@@ -148,3 +156,18 @@ export function sameAsOf(a: Author): string[] {
 }
 
 export const authorPath = (id: string) => `/authors/${id}/`;
+
+/** One part of a byline; `playtested` = reviewers who also play the game through. */
+export type BylineKey = "written" | "playtested" | "reviewed" | "translated";
+export const BYLINE_LABEL = { written: "writtenBy", playtested: "reviewedPlaytestedBy", reviewed: "reviewedBy", translated: "translatedBy" } as const;
+
+/** A page's byline in order (Written by > Reviewed by > Translated by), empty parts left out. Shared by the guide page and the admin preview. */
+export function bylineParts<T>(c: { written: T[]; reviewed: T[]; translated: T[] }, playtests: (who: T) => boolean): { key: BylineKey; people: T[] }[] {
+  const parts: { key: BylineKey; people: T[] }[] = [
+    { key: "written", people: c.written },
+    { key: "playtested", people: c.reviewed.filter(playtests) },
+    { key: "reviewed", people: c.reviewed.filter((p) => !playtests(p)) },
+    { key: "translated", people: c.translated },
+  ];
+  return parts.filter((p) => p.people.length > 0);
+}
