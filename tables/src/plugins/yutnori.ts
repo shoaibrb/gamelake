@@ -1,5 +1,5 @@
 import { addThrow, hopsMove, moveTo, movesFor, newGame, nextTurn, play, throwSticks, turnDone, type Piece, type State } from "../../../src/games/yutnori/engine";
-import type { TurnPlugin } from "./types";
+import type { TurnPlugin, BotLevel } from "./types";
 
 /**
  * Yut Nori for 2–4 seats (table seat i = engine player i). The sticks are thrown here, never in the browser: a turn is
@@ -58,10 +58,10 @@ export const yutnori: TurnPlugin<S, M> = {
   view: (s) => ({ g: s.g, n: s.n, ev: s.ev }),
   midTurn: (s) => s.g.winner === null && (s.g.throws > 0 || s.g.rolls.length > 0),
   // Hops plays like the Normal bot: throws while he owes throws, then moves
-  bot(s, seat, rand) {
+  bot(s, seat, rand, lv: BotLevel = "medium") {
     if (s.g.winner !== null || seat !== s.g.turn) return null;
     if (s.g.throws > 0) return { throw: true };
-    const mv = hopsMove(s.g, "medium", rand);
+    const mv = hopsMove(s.g, lv, rand);
     return mv ? { piece: mv.piece, roll: mv.roll } : null;
   },
 };

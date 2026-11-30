@@ -14,7 +14,7 @@ import {
   type Mind,
   type SizeId,
 } from "../../../src/games/memory/engine";
-import type { TurnPlugin } from "./types";
+import type { TurnPlugin, BotLevel } from "./types";
 
 /**
  * Memory Match for 2–4 seats. Table seat i is player i. The layout never leaves the server: a seat
@@ -105,8 +105,8 @@ export const memory: TurnPlugin<S, M> = {
   },
   // the first card is up: the turn isn't finished until the second one is turned
   midTurn: (s) => s.g.open.length === 1 && !isOver(s.g),
-  bot(s, seat, rand) {
+  bot(s, seat, rand, lv: BotLevel = "medium") {
     if (isOver(s.g) || seat !== s.g.cur) return null;
-    return { flip: botPick(s.g, s.mind, "medium", rand) };
+    return { flip: botPick(s.g, s.mind, lv, rand) };
   },
 };

@@ -1,5 +1,5 @@
 import { HAND_SIZE, actor, bid, botBid, botCall, botDiscard, botPlay, botStep, callCard, deal, discard, playCard, type Game } from "../../../src/games/tarot/engine";
-import type { TurnPlugin } from "./types";
+import type { TurnPlugin, BotLevel } from "./types";
 
 /**
  * French Tarot for 2–5 people: the table's seats are the engine's (a table of two plays the three-player game, Hops in the third
@@ -106,15 +106,15 @@ export const tarot: TurnPlugin<S, M> = {
     };
     return { g: view, seat, size: s.size, n: s.n, deal: s.deal, total: s.total, scores: s.scores, hist: s.hist, ready: s.ready, over: s.over, k: s.k, hand: HAND_SIZE[s.n] };
   },
-  bot(s, seat, rand) {
+  bot(s, seat, rand, lv: BotLevel = "medium") {
     if (s.over) return null;
     const g = s.g;
     if (g.phase === "done") return s.ready[seat] ? null : { next: true };
     if (actor(g) !== seat) return null;
-    if (g.phase === "bid") return { bid: botBid(g, seat, "medium", rand) };
+    if (g.phase === "bid") return { bid: botBid(g, seat, lv, rand) };
     if (g.phase === "call") return { call: botCall(g) };
     if (g.phase === "dog") return { discard: botDiscard(g) };
-    const p = botPlay(g, seat, "medium", rand);
+    const p = botPlay(g, seat, lv, rand);
     return { card: p.c, show: p.show };
   },
 };

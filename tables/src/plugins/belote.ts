@@ -1,5 +1,5 @@
 import { bid, botBid, botPlay, nextHand, newMatch, play, type Match } from "../../../src/games/belote/engine";
-import type { TurnPlugin } from "./types";
+import type { TurnPlugin, BotLevel } from "./types";
 
 /** Points to win an online game (a shorter game than the 1000 offline, so a table plays in about 20 minutes). */
 export const BELOTE_ONLINE_TARGET = 500;
@@ -98,15 +98,15 @@ export const belote: TurnPlugin<S, M> = {
       n: s.n,
     };
   },
-  bot(s, seat, rand) {
+  bot(s, seat, rand, lv: BotLevel = "medium") {
     const m = s.m;
     if (m.phase === "between") return s.ready[seat] ? null : { next: true };
     if (m.turn !== seat) return null;
     if (m.phase === "bid") {
-      const b = botBid(m, seat, "medium", rand).suit;
+      const b = botBid(m, seat, lv, rand).suit;
       return b === null ? { pass: true } : { take: b };
     }
-    if (m.phase === "play") return { card: botPlay(m, seat, "medium", rand).c };
+    if (m.phase === "play") return { card: botPlay(m, seat, lv, rand).c };
     return null;
   },
 };

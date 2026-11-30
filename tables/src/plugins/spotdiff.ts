@@ -1,6 +1,7 @@
 import { hit, onlineLevel, onlineScene, TAP_PAD, type Level } from "../../../src/games/spotdiff/engine";
 import { H, W } from "../../../src/games/spotdiff/art/types";
 import type { LivePlugin, Rand, TableCtx } from "./types";
+import { paceOf } from "./botLevel";
 
 /**
  * Spot the Difference online: 2–4 people on ONE Normal level (engine in src/games/spotdiff/engine.ts). Every tap goes to the
@@ -86,7 +87,7 @@ export const spotdiff: LivePlugin<S> = {
       rng: Math.floor(rand() * 2 ** 31),
       done: false,
     };
-    s.botAt = s.bots.map((b) => (b ? s.startAt + BOT_MIN + r01(s) * BOT_SPAN : 0));
+    s.botAt = s.bots.map((b, i) => (b ? s.startAt + (BOT_MIN + r01(s) * BOT_SPAN) * paceOf(ctx, i) : 0));
     return s;
   },
   input(s, seat, d, now) {
@@ -119,7 +120,7 @@ export const spotdiff: LivePlugin<S> = {
     if (ctx?.bots) {
       ctx.bots.forEach((b, i) => {
         if (i >= s.bots.length) return;
-        if (b && !s.bots[i]) s.botAt[i] = Math.max(now, s.startAt) + BOT_MIN + r01(s) * BOT_SPAN;
+        if (b && !s.bots[i]) s.botAt[i] = Math.max(now, s.startAt) + (BOT_MIN + r01(s) * BOT_SPAN) * paceOf(ctx, i);
         if (!b) s.botAt[i] = 0;
         s.bots[i] = b;
       });
@@ -137,7 +138,7 @@ export const spotdiff: LivePlugin<S> = {
         s.last = { seat, i, x: Math.round((b[0] + b[2]) / 2), y: Math.round((b[1] + b[3]) / 2), n: s.n };
         changed = true;
       }
-      s.botAt[seat] = now + BOT_MIN + r01(s) * BOT_SPAN;
+      s.botAt[seat] = now + (BOT_MIN + r01(s) * BOT_SPAN) * paceOf(ctx, seat);
     });
     const was = s.done;
     finishIfDone(s, now);

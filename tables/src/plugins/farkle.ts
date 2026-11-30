@@ -1,5 +1,5 @@
 import { decide, keep, newGame, randomDice, roll, type State } from "../../../src/games/farkle/engine";
-import type { TurnPlugin } from "./types";
+import type { TurnPlugin, BotLevel } from "./types";
 
 /**
  * Farkle for 2–4 seats. Table seat i is engine player i. The dice are rolled here, never in the
@@ -78,11 +78,11 @@ export const farkle: TurnPlugin<S, M> = {
   }),
   midTurn: (s) => !s.g.over && s.g.dice.length > 0,
   // Hops plays like the Medium bot: rolls, then keeps the dice worth the most points on average
-  bot(s, seat, rand) {
+  bot(s, seat, rand, lv: BotLevel = "medium") {
     const g = s.g;
     if (g.over || seat !== g.cur) return null;
     if (!g.dice.length) return { act: "roll" };
-    const d = decide(g, "medium", rand);
+    const d = decide(g, lv, rand);
     return d ? { keep: d.keep, act: d.act } : null;
   },
 };

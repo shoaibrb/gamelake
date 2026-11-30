@@ -28,6 +28,7 @@ import { unlock } from "../shared/sfx";
 import { TEXT, fill } from "./strings";
 import { findMs, newRival, type Rival } from "./rivals";
 import s from "./street.module.css";
+import { byBand } from "../shared/rivalSkill";
 
 type Api = {
   start: (o: Record<string, unknown>) => void;
@@ -165,7 +166,7 @@ export function StreetFootball({ locale }: { locale: Locale }) {
     setEnd(null);
     setPhase("play");
     api.current?.pause(false);
-    api.current?.start({ role: "local", diff: 1, len: 90, names: [t.you, r.name], flags: [null, r.cc] });
+    api.current?.start({ role: "local", diff: byBand(r.level, [0, 0.5, 1, 1.5, 2]), len: 90, names: [t.you, r.name], flags: [null, r.cc] });
   };
   // Play: a new opponent every time (a rematch keeps the one you just played)
   const play = () => {
@@ -175,7 +176,7 @@ export function StreetFootball({ locale }: { locale: Locale }) {
     setEnd(null);
     api.current?.pause(false);
     api.current?.menu();
-    const r = newRival(locale, rival?.name);
+    const r = newRival(locale, rival?.name, "streetfootball");
     setRival(r);
     setPhase("finding");
     timers.current.push(window.setTimeout(() => setPhase((p) => (p === "finding" ? "found" : p)), findMs()));

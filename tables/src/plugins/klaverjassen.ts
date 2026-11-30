@@ -1,6 +1,6 @@
 import { bid, botBid, botPlay, nextHand, newMatch, play, type Match, type Rules } from "../../../src/games/klaverjassen/engine";
 import type { TableOptions } from "../../../src/games/shared/tableProtocol";
-import type { TurnPlugin } from "./types";
+import type { TurnPlugin, BotLevel } from "./types";
 
 /**
  * Klaverjassen for 2–4 people. Engine seat i is table seat i; partners sit across (0 + 2 against 1 + 3).
@@ -97,15 +97,15 @@ export const klaverjassen: TurnPlugin<S, M> = {
       n: s.n,
     };
   },
-  bot(s, seat, rand) {
+  bot(s, seat, rand, lv: BotLevel = "medium") {
     const m = s.m;
     if (m.phase === "between") return s.ready[seat] ? null : { next: true };
     if (m.turn !== seat) return null;
     if (m.phase === "bid") {
-      const b = botBid(m, seat, "medium", rand).suit;
+      const b = botBid(m, seat, lv, rand).suit;
       return b === null ? { pass: true } : { take: b };
     }
-    if (m.phase === "play") return { card: botPlay(m, seat, "medium", rand).c };
+    if (m.phase === "play") return { card: botPlay(m, seat, lv, rand).c };
     return null;
   },
 };

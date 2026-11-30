@@ -14,7 +14,7 @@ import {
   type Hand,
   type Play,
 } from "../../../src/games/hearts/engine";
-import type { TurnPlugin } from "./types";
+import type { TurnPlugin, BotLevel } from "./types";
 
 /**
  * Hearts for 2–4 people. Hearts always needs four hands: table seat i sits at position POS[size][i]
@@ -202,7 +202,7 @@ export const hearts: TurnPlugin<S, M> = {
       ev: s.ev,
     };
   },
-  bot(s, seat, rand) {
+  bot(s, seat, rand, lv: BotLevel = "medium") {
     const pos = POS[s.size][seat];
     if (s.g.over) return null;
     if (s.done) return s.ready[seat] ? null : { next: true };
@@ -210,9 +210,9 @@ export const hearts: TurnPlugin<S, M> = {
     if (h.phase === "pass")
       return h.pass[pos]
         ? null
-        : { pass: botPass(h.hands[pos], "medium", rand) };
+        : { pass: botPass(h.hands[pos], lv, rand) };
     if (h.phase === "play" && h.turn === pos)
-      return { card: botPlay(h, pos, "medium", rand) };
+      return { card: botPlay(h, pos, lv, rand) };
     return null;
   },
 };

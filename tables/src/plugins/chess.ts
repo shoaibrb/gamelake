@@ -1,6 +1,6 @@
 import { assess, botMove, fromFEN, inCheck, key, legal, make, outcome, START, type Color, type Move, type State } from "../../../src/games/chess/engine";
 import { parseTc } from "../../../src/games/shared/tableProtocol";
-import type { TurnPlugin } from "./types";
+import type { TurnPlugin, BotLevel } from "./types";
 
 type Reason = "checkmate" | "stalemate" | "fifty" | "material" | "repetition" | "resign" | "agreed" | "time";
 /** The table's time control (option `tc`, e.g. "5+0"); quick match plays 10 minutes each plus 5 seconds a move. */
@@ -139,9 +139,9 @@ export const chess: TurnPlugin<S, { from: number; to: number; promo?: string }> 
       draw: typeof st.draw !== "number" ? null : st.draw === seat ? "mine" : "theirs",
     };
   },
-  bot: (st, seat) => {
+  bot: (st, seat, _rand, lv: BotLevel = "medium") => {
     if (st.end || seatOf(st, st.s.turn) !== seat) return null;
-    const mv = botMove(st.s, "medium");
+    const mv = botMove(st.s, lv);
     return { from: mv.from, to: mv.to, promo: mv.promo };
   },
 };

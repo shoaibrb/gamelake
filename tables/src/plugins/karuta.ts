@@ -1,5 +1,6 @@
 import { AFTER_MS, close, current, deal, decidedAt, hopsAt, next, onTable, poems, readLength, touch, type Game, type Who } from "../../../src/games/karuta/engine";
 import type { LivePlugin, Rand, TableCtx } from "./types";
+import { levelOfBand, seatBand } from "./botLevel";
 
 /**
  * Hyakunin Isshu karuta for two people (engine in src/games/karuta/engine.ts; seat 0 = side 0). The table deals, reads
@@ -13,6 +14,8 @@ import type { LivePlugin, Rand, TableCtx } from "./types";
 type Claim = { seat: number; card: number; e: number };
 type S = {
   g: Game;
+  /** Each seat's bot strength (botLevel.ts seatBand), copied from the table on every tick. */
+  band?: number[];
   /** Table time the current poem's reading started; when closed, when the next one starts. */
   readAt: number;
   nextAt: number;
@@ -45,7 +48,7 @@ function startRead(s: S, now: number) {
   const p = poems[poem];
   // Hops grabs in an empty seat at Normal speed
   const bot = s.bots.findIndex(Boolean);
-  if (bot >= 0 && onTable(s.g, poem)) s.botAt = now + hopsAt(p, "medium", r01(s));
+  if (bot >= 0 && onTable(s.g, poem)) s.botAt = now + hopsAt(p, levelOfBand(s.band?.[bot], () => r01(s)), r01(s));
 }
 
 function closed(s: S, now: number) {
@@ -93,6 +96,7 @@ export const karuta: LivePlugin<S> = {
   },
   tick(s, now, _rand, ctx) {
     if (ctx?.bots) s.bots = [0, 1].map((i) => !!ctx.bots[i]);
+    if (ctx?.bots) s.band = [0, 1].map((i) => seatBand(ctx, i));
     let changed = false;
     const g = s.g;
     if (g.done) return false;

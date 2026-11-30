@@ -1,4 +1,5 @@
 import { loadProfile, recordGame, type Profile } from "./profile";
+import { noteRival } from "./rivalSkill";
 
 export type VsMode = "easy" | "medium" | "hard" | "2p";
 /** A vs game played at an online table against another person. */
@@ -31,6 +32,8 @@ const MULT: Record<AnyVsMode, number> = { easy: 1, medium: 2, hard: 4, "2p": 1, 
  */
 export function finishVs(game: string, mode: AnyVsMode, result: "won" | "lost" | "draw", profile: Profile | null, practice = false) {
   const p = profile ?? loadProfile();
+  // online results pick the level of the next rival or filler-like opponent this browser shows (rivalSkill.ts)
+  if (mode === "online" && !practice) noteRival(game, result);
   const score = result === "won" ? 300 * MULT[mode] : result === "draw" ? 80 * MULT[mode] : 0;
   // A 2-player game still earns a little XP, but doesn't count as a win against Hops.
   const r = recordGame(p, { won: result === "won" || (mode === "2p" && result !== "draw"), score, difficulty: `${game}-${mode}`, practice });

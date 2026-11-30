@@ -1,5 +1,5 @@
 import { botLine, geo, isOver, newGame, play, winners, type State } from "../../../src/games/dotsandboxes/engine";
-import type { TurnPlugin } from "./types";
+import type { TurnPlugin, BotLevel } from "./types";
 
 /**
  * Dots and Boxes for 2–4 seats on a 3×3, 5×5 or 7×7 grid (option `size`, 5 by default). Table seat i is engine player i. A move is `{ line }`:
@@ -54,8 +54,8 @@ export const dotsandboxes: TurnPlugin<S, M> = {
     last: s.last,
   }),
   // Hops (and his friends in the empty seats) play like the Medium bot
-  bot(s, seat, rand) {
+  bot(s, seat, rand, lv: BotLevel = "medium") {
     if (s.over || seat !== s.g.cur) return null;
-    return { line: botLine(s.g, "medium", rand) };
+    return { line: botLine(s.g, lv, rand) };
   },
 };

@@ -1,5 +1,6 @@
 import { botTurn, clone, draw, newMatch, play, type Match } from "../../../src/games/machiavelli/engine";
 import type { TurnPlugin } from "./types";
+import { seatLevel } from "./botLevel";
 
 /**
  * Machiavelli for 2–4 people. Engine seat i is table seat i; seats nobody took are filled by the table's own Hops,
@@ -37,12 +38,12 @@ export const machiavelli: TurnPlugin<S, M> = {
     return { m: newMatch(seed, n, (round + n - 1) % n), size: n, last: null, n: 0 };
   },
   turn: (s) => (s.m.phase === "play" ? s.m.turn : null),
-  move(s, seat, mv) {
+  move(s, seat, mv, rand, ctx) {
     const m0 = s.m;
     if (!mv || m0.phase !== "play" || seat !== m0.turn) return null;
     const m = clone(m0);
     let played = 0;
-    if (mv.auto) played = botTurn(m, "medium").added;
+    if (mv.auto) played = botTurn(m, seatLevel(ctx, seat, rand)).added;
     else if (mv.play !== undefined) {
       const g = groupsOf(mv.play);
       const before = m.hands[seat].length;

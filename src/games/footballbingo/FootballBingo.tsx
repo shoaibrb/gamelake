@@ -30,6 +30,7 @@ import {
 import { HOME, TEXT, fill, type T } from "./strings";
 import { fbSfx } from "./audio";
 import s from "./footballbingo.module.css";
+import { byBand } from "../shared/rivalSkill";
 
 const DATA = "/guessfootballer/players.json?v=1";
 const FEATS = "/footballbingo/feats.json?v=1";
@@ -447,7 +448,7 @@ export function FootballBingo({ locale }: { locale: Locale }) {
     clearTimers();
     setEnd(null);
     setNote(null);
-    const r = keep && rival ? rival : newRival(locale, rival?.name);
+    const r = keep && rival ? rival : newRival(locale, rival?.name, "footballbingo");
     setRival(r);
     const d = deal(pre, Math.floor(Math.random() * 2 ** 31));
     const mine = begin(d);
@@ -483,7 +484,7 @@ export function FootballBingo({ locale }: { locale: Locale }) {
     const id = window.setTimeout(() => {
       const cur2 = themRef.current;
       if (!cur2 || cur2.run.done) return;
-      const out = step(pre, cur2.run, botStep(pre, cur2.run, Math.random, 0.86));
+      const out = step(pre, cur2.run, botStep(pre, cur2.run, Math.random, byBand(rival?.level ?? 13, [0.7, 0.79, 0.86, 0.91, 0.95])));
       if (!out) return;
       setThem({ run: out.run, at: out.run.won ? Date.now() - started.current : 0 });
       if (out.ok) fbSfx("them");

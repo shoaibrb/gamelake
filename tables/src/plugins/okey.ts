@@ -14,7 +14,7 @@ import {
   type Match,
   type Tile,
 } from "../../../src/games/okey/engine";
-import type { TurnPlugin } from "./types";
+import type { TurnPlugin, BotLevel } from "./types";
 
 /** Points everyone starts an online game with (the short game, so a table plays in about a quarter of an hour). */
 export const OKEY_ONLINE_POINTS = 10;
@@ -178,11 +178,11 @@ export const okey: TurnPlugin<S, M> = {
       ev: s.ev.map((e) => (e.k === "draw" && e.from === "stack" && e.pos !== pos ? { n: e.n, k: e.k, pos: e.pos, from: e.from } : e)),
     };
   },
-  bot(s, seat, rand) {
+  bot(s, seat, rand, lv: BotLevel = "medium") {
     if (s.m.over) return null;
     const pos = POS[s.size][seat];
     if (s.m.hand.phase === "over") return s.ready[seat] ? null : { next: true };
     if (s.m.hand.turn !== pos) return null;
-    return botStep(s.m.hand, pos, "medium", rand);
+    return botStep(s.m.hand, pos, lv, rand);
   },
 };

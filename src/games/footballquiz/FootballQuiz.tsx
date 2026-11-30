@@ -30,6 +30,7 @@ import {
 import { HOME, TEXT, fill, type T } from "./strings";
 import { fqSfx } from "./audio";
 import s from "./footballquiz.module.css";
+import { byBand } from "../shared/rivalSkill";
 
 const DATA = "/guessfootballer/players.json?v=1";
 const FEATS = "/footballbingo/feats.json?v=1";
@@ -87,6 +88,9 @@ export function FootballQuiz({ locale }: { locale: Locale }) {
   const [phase, setPhase] = useState<Phase>("daily");
   const [online, setOnline] = useState(false);
   const [rival, setRival] = useState<Rival | null>(null);
+  // read inside startKick (made once): the rival of the match in play
+  const rivalRef = useRef<Rival | null>(null);
+  rivalRef.current = rival;
   const [count, setCount] = useState(3);
   const [qs, setQs] = useState<(Q | PubQ)[]>([]);
   /** your picks so far (daily / practice / online), -1 = too slow */
@@ -208,7 +212,7 @@ export function FootballQuiz({ locale }: { locale: Locale }) {
     (i: number, by: 0 | 1, list: (Q | PubQ)[]) => {
       const q = list[i];
       if (!q) return;
-      const bot = by === 1 && "right" in q ? botAnswer(q as Q, Math.random) : undefined;
+      const bot = by === 1 && "right" in q ? botAnswer(q as Q, Math.random, byBand(rivalRef.current?.level ?? 13, [0.7, 0.85, 1, 1.12, 1.25])) : undefined;
       setCur({ i, by, t0: Date.now(), pick: -1, pickAt: 0, bot, res: null });
     },
     [],
@@ -412,7 +416,7 @@ export function FootballQuiz({ locale }: { locale: Locale }) {
     clearTimers();
     setEnd(null);
     setCur(null);
-    const r = keep && rival ? rival : newRival(locale, rival?.name);
+    const r = keep && rival ? rival : newRival(locale, rival?.name, "footballquiz");
     setRival(r);
     setQs(questions(pre, Math.floor(Math.random() * 2 ** 31), 2 * (KICKS + 10)));
     setShoot(newShoot());

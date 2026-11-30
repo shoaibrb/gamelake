@@ -6,7 +6,7 @@
 import { MAX_SPEED, MAX_TIP, clone, simulate, strike, type Ball } from "../../../src/games/pool/engine";
 import { apply, judge, newMatch, placeOk, type Match } from "../../../src/games/pool/rules";
 import { decide } from "../../../src/games/pool/ai";
-import type { TurnPlugin } from "./types";
+import type { TurnPlugin, BotLevel } from "./types";
 
 export type PoolShot = { dx: number; dy: number; v: number; side: number; top: number; call: number; place?: { x: number; y: number }; at?: number };
 type S = { m: Match; seq: number; last: null | { seat: number; shot: PoolShot; before: Match } };
@@ -72,9 +72,9 @@ export const pool: TurnPlugin<S, PoolShot> = {
   },
   result: (s) => (s.m.over ? { winner: s.m.over.winner } : null),
   view: (s) => s,
-  bot(s, seat, rand) {
+  bot(s, seat, rand, lv: BotLevel = "medium") {
     if (s.m.over || seat !== s.m.turn) return null;
-    const d = decide(s.m, "medium", Math.floor(rand() * 1e9), 250);
+    const d = decide(s.m, lv, Math.floor(rand() * 1e9), 250);
     return { dx: d.strike.dx, dy: d.strike.dy, v: d.strike.v, side: d.strike.side, top: d.strike.top, call: d.call, place: d.place };
   },
 };

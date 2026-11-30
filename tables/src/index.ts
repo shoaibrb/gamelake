@@ -46,6 +46,8 @@ import { cleanMail, receiveMail, sendWithBinding, type OutMail } from "../../ser
 import { parseMail } from "../../server/mailParse";
 import { PLUGINS } from "./plugins";
 import { botBoard, FILL_EMOTES, fillable, persona } from "./persona";
+import { bandOfLevel, levelForPick, MEDIUM_BAND, moveLevel, type Band } from "../../src/games/shared/persona";
+import { bandFor, type FillPick } from "./skill";
 import type { LivePlugin, RacePlugin, TableCtx, TurnPlugin } from "./plugins/types";
 
 export interface Env {
@@ -94,6 +96,17 @@ type Player = {
 
 /** Countries whose flag a seat never shows (content rule). */
 const NO_FLAG = new Set(["IL"]);
+/**
+ * A race filler's pace by its band (Medium is the pace fillers always had). "first" races: its time as a share of the
+ * person's (over 1 = slower); score races: its score as a share of the person's.
+ */
+function racePace(band: Band, score: boolean, r: () => number): number {
+  const span = (lo: number, hi: number) => lo + r() * (hi - lo);
+  if (score) return [span(0.45, 0.8), span(0.6, 0.95), span(0.6, 1.2), span(0.85, 1.25), span(1, 1.4)][band];
+  if (band === 2) return r() < 0.2 ? span(0.8, 1) : span(1.02, 1.42);
+  return [span(1.35, 1.8), span(1.12, 1.45), 1, span(0.88, 1.15), span(0.72, 0.95)][band];
+}
+
 /** A filler that hasn't found the table's person here keeps trying this long (a host who parked to play Hops comes back). */
 /** An alarm can fire a moment before its time: a filler this close to due sits down. */
 const FILL_SLACK_MS = 250;
@@ -167,6 +180,8 @@ type State = {
   fillAt?: number | null;
   fillQueue?: string;
   fillCh?: boolean;
+  /** Which fillers this table seats (tables/src/skill.ts): looked up from the person's record just before they sit. */
+  fillPick?: FillPick;
   fillUntil?: number;
 };
 
@@ -269,7 +284,16 @@ export class Table extends DurableObject<Env> {
 
   /** What a turn game is told about the table. */
   private ctxOf(s: State): TableCtx {
-    return { bots: s.seats.map((p) => !!p?.bot), rand, host: s.host, options: s.options, invite: !!s.invite, locale: s.locale, names: s.seats.map((p) => p?.name ?? "Hops") };
+    return {
+      bots: s.seats.map((p) => !!p?.bot),
+      rand,
+      host: s.host,
+      options: s.options,
+      invite: !!s.invite,
+      locale: s.locale,
+      names: s.seats.map((p) => p?.name ?? "Hops"),
+      band: s.seats.map((p) => this.bandOfSeat(p)),
+    };
   }
 
   private turnPlugin(s: State) {
@@ -417,8 +441,9 @@ export class Table extends DurableObject<Env> {
     // A filler's own open challenge was taken (Lobby /ch-take): the filler waits here for the one who took it
     if (url.pathname === "/host-filler" && req.method === "POST") {
       const s = await this.load();
-      const b = (await req.json().catch(() => ({}))) as { near?: string };
+      const b = (await req.json().catch(() => ({}))) as { near?: string; uid?: string | null };
       if (!s || s.status !== "waiting" || !this.canFill(s) || s.seats.some((p) => p)) return json({ ok: false });
+      await this.pickFillers(s, typeof b.uid === "string" && b.uid.length < 80 ? b.uid : null);
       this.seatFillers(s, typeof b.near === "string" ? b.near : null, s.size - 1);
       s.host = 0;
       await this.save();
@@ -544,12 +569,30 @@ export class Table extends DurableObject<Env> {
     return true;
   }
 
+  /** How a seat's bot plays: a filler by the level on its badge, Hops himself (empty seats, timeouts) at Medium. */
+  private bandOfSeat(p: Player | null | undefined): Band {
+    return p?.fill ? bandOfLevel(p.level) : MEDIUM_BAND;
+  }
+
+  /** The level of a new filler: from the person's record in this game (`fillPick`), Lv 1–8 when they're new to it. */
+  private fillerLevel(s: State): number {
+    return levelForPick(rand, s.fillPick ?? "new");
+  }
+
+  /** Looks up the record of the first person seated (one query), once per table. */
+  private async pickFillers(s: State, uid?: string | null) {
+    if (s.fillPick !== undefined) return;
+    const p = uid !== undefined ? null : s.seats.find((x): x is Player => !!x && !x.bot && !x.gone);
+    const who = uid !== undefined ? uid : p?.acct ? p.uid : null;
+    s.fillPick = await bandFor(this.env.DB, who, s.game);
+  }
+
   /** Puts `n` fillers in the empty seats (at most), dressed near the country of the table's first person. */
   private seatFillers(s: State, near: string | null, n = s.size) {
     const taken = s.seats.map((p) => p?.name ?? "");
     for (let i = 0; i < s.size && n > 0; i++) {
       if (s.seats[i]) continue;
-      const f = persona(rand, near, taken);
+      const f = persona(rand, near, taken, this.fillerLevel(s));
       taken.push(f.name);
       s.seats[i] = { uid: `hop-${i}`, name: f.name, hat: f.hat, level: f.level, cc: f.cc, awaySince: null, bot: true, fill: true };
       n--;
@@ -691,7 +734,7 @@ export class Table extends DurableObject<Env> {
         startsAt,
         endsAt: meta.race === "score" ? startsAt + (meta.duration ?? 180) * 1000 : null,
         // mostly a little slower than the person, now and then quicker (easy-medium with a few hard)
-        pace: s.seats.map((p) => (p?.fill ? (meta.race === "score" ? 0.6 + rand() * 0.6 : rand() < 0.2 ? 0.8 + rand() * 0.2 : 1.02 + rand() * 0.4) : null)),
+        pace: s.seats.map((p) => (p?.fill ? racePace(bandOfLevel(p.level), meta.race === "score", rand) : null)),
         aim: s.seats.map(() => null),
       };
     }
@@ -814,7 +857,7 @@ export class Table extends DurableObject<Env> {
   /** Hops plays `seat`'s turn. Returns false if the plug-in has no move for him. */
   private botPlays(s: State, seat: number): boolean {
     const plug = this.turnPlugin(s);
-    const m = plug.bot?.(s.g, seat, rand);
+    const m = plug.bot?.(s.g, seat, rand, moveLevel(this.bandOfSeat(s.seats[seat]), rand));
     if (m === undefined || m === null) return false;
     const next = plug.move(s.g, seat, m, rand, this.ctxOf(s));
     if (!next) return false;
@@ -1446,7 +1489,11 @@ export class Table extends DurableObject<Env> {
       return;
     }
     // an alarm may wake a few ms early: a filler due now sits down now (the strict check left tables waiting for good)
-    if (s.status === "waiting" && s.fillAt && now >= s.fillAt - FILL_SLACK_MS) this.fillNow(s);
+    if (s.status === "waiting" && s.fillAt && now >= s.fillAt - FILL_SLACK_MS) {
+      await this.pickFillers(s);
+      // the lookup lets other requests in: someone may have sat down or left meanwhile
+      if ((s.status as State["status"]) === "waiting" && s.fillAt) this.fillNow(s);
+    }
     if ((s.status as State["status"]) === "playing") {
       await this.save();
       this.broadcast();

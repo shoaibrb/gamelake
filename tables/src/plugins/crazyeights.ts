@@ -12,7 +12,7 @@ import {
   type Move,
   type RuleId,
 } from "../../../src/games/crazyeights/engine";
-import type { TurnPlugin } from "./types";
+import type { TurnPlugin, BotLevel } from "./types";
 
 /**
  * Crazy Eights (and Mau Mau, Makao, Action rules) for 2–4 people. The game always has four hands:
@@ -139,9 +139,9 @@ export const crazyeights: TurnPlugin<S, unknown> = {
       ev: s.ev,
     };
   },
-  bot(s, seat, rand) {
+  bot(s, seat, rand, lv: BotLevel = "medium") {
     const pos = POS[s.size][seat];
     if (s.h.winner >= 0 || s.h.turn !== pos) return null;
-    return choose(s.h, pos, "medium", rand).m;
+    return choose(s.h, pos, lv, rand).m;
   },
 };

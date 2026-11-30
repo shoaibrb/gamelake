@@ -1,5 +1,8 @@
 import { apply, bestMove, legalMoves, newGame, resign, type Side, type State } from "../../../src/games/shogi/engine";
-import type { TurnPlugin } from "./types";
+import type { TurnPlugin, BotLevel } from "./types";
+
+/** Positions Hops may look at a move: the Worker's clock stands still while it searches, so a time limit never ends. */
+const SERVER_NODES = 120_000;
 
 /**
  * Shogi 1v1. Seats take turns playing sente (moves first) round by round: `sente` is the seat playing it. A move is
@@ -32,9 +35,9 @@ export const shogi: TurnPlugin<S, M> = {
   result: (s) => (s.g.over ? { winner: s.g.over.winner === "draw" ? "draw" : seatOfSide(s, s.g.over.winner) } : null),
   view: (s) => ({ g: s.g, sente: s.sente }),
   // Hops plays like Normal, within a fifth of a second so the table stays quick
-  bot(s, seat, rand) {
+  bot(s, seat, rand, lv: BotLevel = "medium") {
     if (s.g.over || sideOfSeat(s, seat) !== s.g.turn) return null;
-    const m = bestMove(s.g, "medium", rand, 200);
+    const m = bestMove(s.g, lv, rand, 200, SERVER_NODES);
     return m ? { from: m.from, to: m.to, promo: !!m.promo, drop: m.drop ?? 0 } : null;
   },
 };

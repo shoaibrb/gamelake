@@ -63,17 +63,60 @@ export type Persona = { name: string; hat: string; level: number; cc: string };
  * A new filler. `near`: the country of the person they'll play (a filler from there one time in three, the second
  * priority Shoaib asked for); `taken`: names already at the table.
  */
-export function persona(rand: Rand, near?: string | null, taken: string[] = []): Persona {
+export function persona(rand: Rand, near?: string | null, taken: string[] = [], lv?: number): Persona {
   const home = near && !NO_FLAG.has(near) && /^[A-Z]{2}$/.test(near) && rand() < 0.33 ? near : pickW(rand, FLAGS);
   const pool = ENGLISH.has(home) || !NAMES[home] ? NAMES.en : rand() < 0.75 ? NAMES[home] : NAMES.en;
   let name = pick(rand, pool);
   for (let k = 0; k < 6 && taken.includes(name); k++) name = pick(rand, pool);
   if (taken.includes(name)) name = `${name}${2 + Math.floor(rand() * 97)}`;
   // most people at a table are early levels; a few have played a lot
-  const level = Math.max(1, Math.min(34, Math.round(1 + rand() * rand() * 30 + (rand() < 0.08 ? 12 : 0))));
+  const level = lv ?? Math.max(1, Math.min(34, Math.round(1 + rand() * rand() * 30 + (rand() < 0.08 ? 12 : 0))));
   // what they could have unlocked by that level (src/lib/rewards.ts, by level only; kept here so the Worker doesn't load it)
   const can = (list: [string, number][]) => list.filter(([, lv]) => lv <= level).map(([id]) => id);
   const avatar = rand() < 0.35 ? "letter" : pick(rand, can(AVATARS));
   const frame = rand() < 0.45 ? "none" : pick(rand, can(FRAMES));
   return { name, hat: `${frame}~none~${avatar}`, level, cc: home };
 }
+
+/**
+ * How well a filler plays follows the level on its badge (Shoaib approved the scale, 30 Nov 2026), so a beginner-looking
+ * opponent plays like one. Bands: 0 Easy (Lv 1–5), 1 Easy+ (6–12), 2 Medium (13–20), 3 Medium+ (21–30), 4 Hard (31+).
+ * Which band someone meets comes from their own record in that game (tables/src/skill.ts), never from the game in play.
+ */
+export type Band = 0 | 1 | 2 | 3 | 4;
+export const BAND_LEVELS: readonly [number, number][] = [[1, 5], [6, 12], [13, 20], [21, 30], [31, 40]];
+export const MEDIUM_BAND: Band = 2;
+
+export function bandOfLevel(level: number): Band {
+  for (let b = BAND_LEVELS.length - 1; b > 0; b--) if (level >= BAND_LEVELS[b][0]) return b as Band;
+  return 0;
+}
+
+/** A level inside `band` (new players: `lo`/`hi` narrow it, e.g. 1–8). */
+export function levelIn(rand: Rand, band: Band, lo?: number, hi?: number): number {
+  const [a, b] = [lo ?? BAND_LEVELS[band][0], hi ?? BAND_LEVELS[band][1]];
+  return a + Math.floor(rand() * (b - a + 1));
+}
+
+/** The game's own Easy/Medium/Hard for one move of a filler in `band`: the in-between bands mix their neighbours. */
+export function moveLevel(band: Band, rand: Rand): "easy" | "medium" | "hard" {
+  if (band <= 0) return "easy";
+  if (band === 1) return rand() < 0.4 ? "easy" : "medium";
+  if (band === 2) return "medium";
+  if (band === 3) return rand() < 0.5 ? "hard" : "medium";
+  return "hard";
+}
+
+/** Which band someone meets: "new" (Lv 1–8) under 3 games, else by win rate over their last 10 (newest first: 1 a
+ *  win, 0.5 a draw, 0 a loss), one band lower after three losses in a row. Shared by the tables and the browser. */
+export type FillPick = Band | "new";
+export function bandOf(res: number[]): FillPick {
+  if (res.length < 3) return "new";
+  const w = res.reduce((a, b) => a + b, 0) / res.length;
+  let b = w >= 0.8 ? 4 : w >= 0.6 ? 3 : w >= 0.4 ? 2 : w >= 0.2 ? 1 : 0;
+  if (res[0] === 0 && res[1] === 0 && res[2] === 0) b = Math.max(0, b - 1);
+  return b as Band;
+}
+
+/** A filler's level for a pick: Lv 1–8 when new, else anywhere in the band. */
+export const levelForPick = (rand: Rand, pick: FillPick) => (pick === "new" ? levelIn(rand, 0, 1, 8) : levelIn(rand, pick));

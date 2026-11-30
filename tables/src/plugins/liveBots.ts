@@ -14,6 +14,17 @@ import type { Rand } from "./types";
 
 const clamp = (v: number, a: number, b: number) => (v < a ? a : v > b ? b : v);
 
+/** A seat's band (0 Easy … 4 Hard; fillers by their badge, botLevel.ts seatBand), Medium when not given. */
+const bandAt = (band: number[] | undefined, seat: number) => {
+  const b = band?.[seat];
+  return typeof b === "number" && b >= 0 && b <= 4 ? b : 2;
+};
+/** Medium (band 2) is how Hops always played here; the other bands react slower or quicker and miss more or less. */
+const AH_SLOW = [0.45, 0.33, 0.22, 0.15, 0.09];
+const AH_PACE = [0.8, 0.9, 1, 1.06, 1.12];
+const PP_MISS: [number, number][] = [[0.16, 0.45], [0.1, 0.38], [0.06, 0.32], [0.04, 0.26], [0.025, 0.2]];
+const TT_MISS: [number, number][] = [[0.17, 0.45], [0.11, 0.37], [0.07, 0.3], [0.045, 0.24], [0.03, 0.18]];
+
 /* ================================ Air Hockey ================================ */
 
 type AhBot = { t: number; x: number; y: number; px: number; py: number; cool: number; jx: number; jt: number; mine: boolean; go: number };
@@ -23,7 +34,7 @@ type AhWithBot = AhMatch & { hb?: (AhBot | null)[] };
 const AH_SPEED = 1250;
 const AH_SHOT: [number, number] = [650, 1150];
 
-export function airhockeyBots(m: AhWithBot, now: number, bots: boolean[], rand: Rand) {
+export function airhockeyBots(m: AhWithBot, now: number, bots: boolean[], rand: Rand, band?: number[]) {
   if (!bots[0] && !bots[1]) return;
   m.hb ??= [null, null];
   for (const seat of [0, 1] as const) {
@@ -45,7 +56,7 @@ export function airhockeyBots(m: AhWithBot, now: number, bots: boolean[], rand: 
     const gone = seat === 1 ? p.y < PUCK_R * 0.6 : p.y > H - PUCK_R * 0.6;
     if (onMine && !b.mine) {
       // the puck just came over: he needs a moment to react, sometimes a long one (that's when he lets one in)
-      b.go = now + (rand() < 0.22 ? 420 + rand() * 300 : 150 + rand() * 170);
+      b.go = now + (rand() < AH_SLOW[bandAt(band, seat)] ? 420 + rand() * 300 : 150 + rand() * 170);
     }
     b.mine = onMine;
     if (now > b.jt) {
@@ -77,7 +88,7 @@ export function airhockeyBots(m: AhWithBot, now: number, bots: boolean[], rand: 
     const dx = tx - b.x;
     const dy = ty - b.y;
     const d = Math.hypot(dx, dy);
-    const step = AH_SPEED * dt;
+    const step = AH_SPEED * AH_PACE[bandAt(band, seat)] * dt;
     const ox = b.x;
     const oy = b.y;
     if (d > 0) {
@@ -133,7 +144,7 @@ export function airhockeyBots(m: AhWithBot, now: number, bots: boolean[], rand: 
 type PpBot = { seq: number; x: number; aim: number; t: number };
 type PpWithBot = PpMatch & { hb?: (PpBot | null)[] };
 
-export function pingpongBots(m: PpWithBot, now: number, bots: boolean[], rand: Rand) {
+export function pingpongBots(m: PpWithBot, now: number, bots: boolean[], rand: Rand, band?: number[]) {
   if (!bots[0] && !bots[1]) return;
   m.hb ??= [null, null];
   for (const seat of [0, 1] as const) {
@@ -153,7 +164,8 @@ export function pingpongBots(m: PpWithBot, now: number, bots: boolean[], rand: R
     } else if (m.phase === "rally" && c && c.side === seat && b.seq !== m.seq) {
       // a new ball coming his way: he decides where his paddle will be when it gets here
       b.seq = m.seq;
-      const miss = rand() < Math.min(0.32, 0.06 + m.rally * 0.012);
+      const [m0, cap] = PP_MISS[bandAt(band, seat)];
+      const miss = rand() < Math.min(cap, m0 + m.rally * 0.012);
       const off = miss ? (w / 2 + 14 + rand() * 50) * (rand() < 0.5 ? -1 : 1) : (rand() - 0.5) * w * 0.7;
       b.aim = clamp(c.at.x + off, 0, PW);
       m.touch[seat] = { t: c.T, x: b.aim, v: (rand() - 0.5) * 900, c: m.seq };
@@ -181,7 +193,7 @@ function ttAim(b: Ball, seat: TSide, rand: Rand) {
   aimAt(b, tx, tz, 0.85 + rand() * 0.2, 0, (rand() - 0.3) * 0.5);
 }
 
-export function tabletennisBots(m: TtWithBot, now: number, bots: boolean[], rand: Rand) {
+export function tabletennisBots(m: TtWithBot, now: number, bots: boolean[], rand: Rand, band?: number[]) {
   if (!bots[0] && !bots[1]) return;
   m.hb ??= [null, null];
   for (const seat of [0, 1] as const) {
@@ -207,7 +219,7 @@ export function tabletennisBots(m: TtWithBot, now: number, bots: boolean[], rand
       if (b.key !== s.n) {
         b.key = s.n;
         const f = flight(s.b, s.by);
-        b.miss = !f.ok || f.from < 0 || rand() < Math.min(0.3, 0.07 + m.rally * 0.01);
+        b.miss = !f.ok || f.from < 0 || rand() < Math.min(TT_MISS[bandAt(band, seat)][1], TT_MISS[bandAt(band, seat)][0] + m.rally * 0.01);
         b.secs = f.from < 0 ? 0 : Math.min(f.from + 0.1 + rand() * 0.12, f.at - 0.03);
         b.at = s.t + b.secs * 1000;
       } else if (!b.miss && now >= b.at && b.at > 0) {

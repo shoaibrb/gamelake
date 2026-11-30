@@ -256,6 +256,8 @@ type Ctx = {
   maxPly: number;
   noise: number;
   rng: () => number;
+  /** Positions to look at, at most (the tables Worker's clock stands still while it searches). */
+  maxNodes: number;
 };
 class Timeout extends Error {}
 
@@ -267,7 +269,7 @@ function negamax(
   ply: number,
   ctx: Ctx,
 ): number {
-  if ((++ctx.nodes & 1023) === 0 && Date.now() > ctx.deadline)
+  if ((++ctx.nodes & 1023) === 0 && (Date.now() > ctx.deadline || ctx.nodes > ctx.maxNodes))
     throw new Timeout();
   const moves = legal(s);
   if (!moves.length) return -WIN + ply;
@@ -297,6 +299,7 @@ export function analyse(
   ms: number,
   noise = 0,
   rng: () => number = Math.random,
+  maxNodes = Infinity,
 ): { move: Move; score: number }[] {
   const moves = legal(s);
   const ctx: Ctx = {
@@ -305,6 +308,7 @@ export function analyse(
     maxPly: maxDepth + 10,
     noise,
     rng,
+    maxNodes,
   };
   let scored = moves.map((move) => ({ move, score: 0 }));
   for (let d = 1; d <= maxDepth; d++) {
@@ -338,12 +342,13 @@ export function botMove(
   s: State,
   level: Level,
   rng: () => number = Math.random,
+  maxNodes = Infinity,
 ): Move {
   const moves = legal(s);
   if (moves.length === 1) return moves[0];
   const cfg = LEVELS[level];
   if (rng() < cfg.slip) return moves[Math.floor(rng() * moves.length)];
-  const scored = analyse(s, cfg.depth, cfg.ms, cfg.noise, rng);
+  const scored = analyse(s, cfg.depth, cfg.ms, cfg.noise, rng, maxNodes);
   const top = scored.filter(
     (x) => x.score >= scored[0].score - (level === "hard" ? 0 : 2),
   );

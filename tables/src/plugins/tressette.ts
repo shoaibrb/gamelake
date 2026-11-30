@@ -1,5 +1,6 @@
 import { botMove, clone, newMatch, nextDeal, playCard, resolve, type DealScore, type Match, type Play } from "../../../src/games/tressette/engine";
 import type { TurnPlugin } from "./types";
+import { seatLevel } from "./botLevel";
 
 /**
  * Tressette for 2 people, or 4 in partners (seats 0 + 2 against 1 + 3), played to 21 over as many deals as it takes. Engine seat i is
@@ -36,12 +37,12 @@ export const tressette: TurnPlugin<S, M> = {
     return { m: newMatch(seed, n, (round + n - 1) % n), size: n, last: null, sum: null, n: 0 };
   },
   turn: (s) => (s.m.phase === "play" ? s.m.turn : null),
-  move(s, seat, mv) {
+  move(s, seat, mv, rand, ctx) {
     const m0 = s.m;
     if (!mv || m0.phase !== "play" || seat !== m0.turn) return null;
     const m = clone(m0);
     if (mv.auto) {
-      if (!botMove(m, "medium")) return null;
+      if (!botMove(m, seatLevel(ctx, seat, rand))) return null;
     } else if (typeof mv.play === "number" && Number.isInteger(mv.play)) {
       if (!playCard(m, mv.play)) return null;
     } else return null;

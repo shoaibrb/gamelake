@@ -1,5 +1,5 @@
 import { botMove, CELLS, full, lineThrough, type Grid } from "../../../src/games/gomoku/engine";
-import type { TurnPlugin } from "./types";
+import type { TurnPlugin, BotLevel } from "./types";
 
 /** Seat 0 plays Black (1), seat 1 White (2); Black moves first and the first mover swaps every round. */
 type S = { grid: Grid; turn: 0 | 1; first: 0 | 1; last: number | null; line: number[] | null; over: number | "draw" | null };
@@ -21,8 +21,8 @@ export const gomoku: TurnPlugin<S, { i: number }> = {
     return { ...s, grid, last: i, line, turn: seat === 0 ? 1 : 0, over: line ? seat : full(grid) ? "draw" : null };
   },
   // Hops covers a missed turn or a leaver: Medium is a few milliseconds, so the table step stays small
-  bot: (s, seat, rand) => {
-    const i = botMove(s.grid, seat === s.first ? 1 : 2, "medium", rand);
+  bot: (s, seat, rand, lv: BotLevel = "medium") => {
+    const i = botMove(s.grid, seat === s.first ? 1 : 2, lv, rand);
     return i >= 0 ? { i } : null;
   },
   result: (s) => (s.over === null ? null : { winner: s.over }),

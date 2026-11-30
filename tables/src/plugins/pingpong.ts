@@ -17,7 +17,7 @@ export const pingpong: LivePlugin<LiveMatch> = {
   init: (_n, rand, round, now) => liveInit(now, round, rand),
   input: (s, seat, d, now) => liveInput(s, seat as Side, d, now),
   tick: (s, now, rand, ctx) => {
-    if (ctx) pingpongBots(s, now, ctx.bots, rand);
+    if (ctx) pingpongBots(s, now, ctx.bots, rand, ctx.band);
     return liveTick(s, now, rand);
   },
   snap: (s, _seat, now) => liveSnap(s, now),

@@ -1,5 +1,8 @@
 import { apply, bestMove, canPass, legalMoves, newGame, SETUPS, type Setup, type Side, type State } from "../../../src/games/janggi/engine";
-import type { TurnPlugin } from "./types";
+import type { TurnPlugin, BotLevel } from "./types";
+
+/** Positions Hops may look at a move: the Worker's clock stands still while it searches, so a time limit never ends. */
+const SERVER_NODES = 60_000;
 
 /**
  * Janggi 1v1. Seats take turns playing 초 (green, moves first) round by round: `cho` is the seat playing 초. A move is
@@ -32,9 +35,9 @@ export const janggi: TurnPlugin<S, M> = {
   result: (s) => (s.g.over ? { winner: seatOfSide(s, s.g.over.winner) } : null),
   view: (s) => ({ g: s.g, cho: s.cho }),
   // Hops plays like Normal: two plies, within a fifth of a second so the table stays quick
-  bot(s, seat, rand) {
+  bot(s, seat, rand, lv: BotLevel = "medium") {
     if (s.g.over || sideOfSeat(s, seat) !== s.g.turn) return null;
-    const m = bestMove(s.g, "medium", rand, 200);
+    const m = bestMove(s.g, lv, rand, 200, SERVER_NODES);
     return m ? { from: m.from, to: m.to } : canPass(s.g) ? { pass: true } : null;
   },
 };

@@ -1,5 +1,5 @@
 import { bid, botBid, botPlay, botTrump, chooseTrump, leaders, nextHand, newMatch, play, type Match } from "../../../src/games/batak/engine";
-import type { TurnPlugin } from "./types";
+import type { TurnPlugin, BotLevel } from "./types";
 
 /** Hands in an online game (about a quarter of an hour at a full table). */
 export const BATAK_ONLINE_HANDS = 5;
@@ -112,13 +112,13 @@ export const batak: TurnPlugin<S, M> = {
       n: s.n,
     };
   },
-  bot(s, seat, rand) {
+  bot(s, seat, rand, lv: BotLevel = "medium") {
     const m = s.m;
     if (m.phase === "between") return s.ready[seat] ? null : { next: true };
     if (m.turn !== seat) return null;
-    if (m.phase === "bid") return { bid: botBid(m, seat, "medium", rand).b };
-    if (m.phase === "trump") return { trump: botTrump(m, seat, "medium").suit };
-    if (m.phase === "play") return { card: botPlay(m, seat, "medium", rand).c };
+    if (m.phase === "bid") return { bid: botBid(m, seat, lv, rand).b };
+    if (m.phase === "trump") return { trump: botTrump(m, seat, lv).suit };
+    if (m.phase === "play") return { card: botPlay(m, seat, lv, rand).c };
     return null;
   },
 };

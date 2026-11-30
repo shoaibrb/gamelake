@@ -11,7 +11,7 @@ import {
   type Match,
   type Move,
 } from "../../../src/games/truco/engine";
-import type { TurnPlugin } from "./types";
+import type { TurnPlugin, BotLevel } from "./types";
 
 /**
  * Truco for two. One round is a whole match (to 15 or 30, the host's choice). The engine's seats are the table's
@@ -79,5 +79,5 @@ export const truco: TurnPlugin<S, Move> = {
       last: st.last,
     };
   },
-  bot: (st, seat, rand) => (actor(st.m) === seat ? botMove(st.m, seat, "medium", rand) : null),
+  bot: (st, seat, rand, lv: BotLevel = "medium") => (actor(st.m) === seat ? botMove(st.m, seat, lv, rand) : null),
 };

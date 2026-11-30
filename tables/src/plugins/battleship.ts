@@ -1,5 +1,5 @@
 import { aim, allSunk, boatAt, fire, isSunk, N, randomFleet, validFleet, type Board } from "../../../src/games/battleship/engine";
-import type { TurnPlugin } from "./types";
+import type { TurnPlugin, BotLevel } from "./types";
 
 /**
  * Sea Battle. Both seats hide their fleet at the same time (turn is null, `pending` lists who hasn't
@@ -83,10 +83,10 @@ export const battleship: TurnPlugin<S, M> = {
       last: s.phase === "fire" ? s.last : null,
     };
   },
-  bot(s, seat, rand) {
+  bot(s, seat, rand, lv: BotLevel = "medium") {
     // a placement that ran out of time gets a random fleet
     if (s.phase === "place") return s.boards[seat] ? null : { boats: randomFleet(rand) };
     const target = s.boards[1 - seat];
-    return target ? { cell: aim(target, "medium", rand) } : null;
+    return target ? { cell: aim(target, lv, rand) } : null;
   },
 };

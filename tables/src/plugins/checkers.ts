@@ -1,5 +1,8 @@
 import { botMove, initial, key, legal, make, notation, outcome, type Move, type Side, type State } from "../../../src/games/checkers/engine";
-import type { TurnPlugin } from "./types";
+import type { TurnPlugin, BotLevel } from "./types";
+
+/** Positions Hops may look at a move: the Worker's clock stands still while it searches, so a time limit never ends. */
+const SERVER_NODES = 150_000;
 
 /**
  * Seat `first` plays black (side 1, moves first); seats swap each round.
@@ -66,9 +69,9 @@ export const checkers: TurnPlugin<S, { from: number; path: number[] }> = {
     end: st.end?.reason ?? null,
     by: st.end?.reason === "resign" ? (st.end.winner === 0 ? 1 : 0) : null,
   }),
-  bot: (st, seat) => {
+  bot: (st, seat, _rand, lv: BotLevel = "medium") => {
     if (st.end || seatOf(st, st.s.turn) !== seat) return null;
-    const mv = botMove(st.s, "medium");
+    const mv = botMove(st.s, lv, Math.random, SERVER_NODES);
     return { from: mv.from, path: mv.path };
   },
 };

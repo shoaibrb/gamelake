@@ -406,10 +406,12 @@ function ordered(b: number[], ms: Move[]): Move[] {
     .map((x) => x.m);
 }
 
-type Ctx = { nodes: number; stop: number; aborted: boolean };
+/** `max`: positions to look at, at most (the tables Worker's clock stands still while it searches). */
+type Ctx = { nodes: number; stop: number; aborted: boolean; max: number; q: number };
 const MATE = 100000;
 
 function quiesce(b: number[], hand: [number[], number[]], side: Side, alpha: number, beta: number, ctx: Ctx, depth: number): number {
+  ctx.q++;
   const stand = evaluate(b, hand, side);
   if (stand >= beta || depth <= 0) return stand;
   if (stand > alpha) alpha = stand;
@@ -428,6 +430,7 @@ function quiesce(b: number[], hand: [number[], number[]], side: Side, alpha: num
 
 function search(b: number[], hand: [number[], number[]], side: Side, depth: number, alpha: number, beta: number, ctx: Ctx): number {
   if (++ctx.nodes % 1024 === 0 && Date.now() > ctx.stop) ctx.aborted = true;
+  if (ctx.nodes + ctx.q > ctx.max) ctx.aborted = true;
   if (ctx.aborted) return 0;
   if (depth <= 0) return quiesce(b, hand, side, alpha, beta, ctx, 4);
   const ms = ordered(b, pseudoMoves(b, hand[side], side));
@@ -459,13 +462,13 @@ const TIME: Record<Level, number> = { easy: 250, medium: 700, hard: 1800 };
  * two plies, Hard deepens up to four within its time. Every level searches captures to the end, so it doesn't hang pieces in
  * one move; only legal moves are considered at the root.
  */
-export function bestMove(s: State, level: Level, rand: () => number = Math.random, timeMs = TIME[level]): Move | null {
+export function bestMove(s: State, level: Level, rand: () => number = Math.random, timeMs = TIME[level], maxNodes = Infinity): Move | null {
   const ms = legalMoves(s);
   if (!ms.length) return null;
   const b = s.b.slice();
   const hand: [number[], number[]] = [s.hand[0].slice(), s.hand[1].slice()];
   const side = s.turn;
-  const ctx: Ctx = { nodes: 0, stop: Date.now() + timeMs, aborted: false };
+  const ctx: Ctx = { nodes: 0, stop: Date.now() + timeMs, aborted: false, max: maxNodes, q: 0 };
   const noise = level === "easy" ? 260 : level === "medium" ? 30 : 4;
   let best = ms[0];
   let scored = ordered(b, ms).map((m) => ({ m, sc: 0 }));

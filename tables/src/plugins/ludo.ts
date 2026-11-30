@@ -1,5 +1,5 @@
 import { applyMove, botMove, legalMoves, newGame, nextTurn, SEATS, TOKENS, type State } from "../../../src/games/ludo/engine";
-import type { TurnPlugin } from "./types";
+import type { TurnPlugin, BotLevel } from "./types";
 
 /**
  * Ludo for 2–4 seats. Table seat i is engine player i, sitting at board seat SEATS[size][i].
@@ -77,10 +77,10 @@ export const ludo: TurnPlugin<S, M> = {
   }),
   midTurn: (s) => s.die !== null && s.over === null,
   // Hops plays like the Medium bot: rolls, then picks a token
-  bot(s, seat, rand) {
+  bot(s, seat, rand, lv: BotLevel = "medium") {
     if (s.over !== null || seat !== s.g.cur) return null;
     if (s.die === null) return { roll: true };
-    const mv = botMove(s.g, s.die, "medium", rand);
+    const mv = botMove(s.g, s.die, lv, rand);
     return mv ? { token: mv.token } : null;
   },
 };

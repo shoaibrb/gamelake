@@ -277,7 +277,7 @@ export function Goalkeeper({ locale }: { locale: Locale }) {
     setPeek(false);
     setEnd(null);
     setOnline(false);
-    const r = keep && rival ? rival : newRival(locale, rival?.name);
+    const r = keep && rival ? rival : newRival(locale, rival?.name, "goalkeeper");
     setRival(r);
     const seed = `gk-m-${Date.now().toString(36)}-${Math.floor(Math.random() * 1e6)}`;
     // he faces the same shots; how good he is comes from his level, so the scoreboard is fair from shot one

@@ -1,5 +1,5 @@
 import { bid, botBid, botPlay, nextHand, newMatch, play, type Match } from "../../../src/games/spades/engine";
-import type { TurnPlugin } from "./types";
+import type { TurnPlugin, BotLevel } from "./types";
 
 /** Points to win an online game (the short game, so a table plays in about a quarter of an hour). */
 export const SPADES_ONLINE_TARGET = 250;
@@ -94,12 +94,12 @@ export const spades: TurnPlugin<S, M> = {
       n: s.n,
     };
   },
-  bot(s, seat, rand) {
+  bot(s, seat, rand, lv: BotLevel = "medium") {
     const m = s.m;
     if (m.phase === "between") return s.ready[seat] ? null : { next: true };
     if (m.turn !== seat) return null;
-    if (m.phase === "bid") return { bid: botBid(m, seat, "medium", rand).b };
-    if (m.phase === "play") return { card: botPlay(m, seat, "medium", rand).c };
+    if (m.phase === "bid") return { bid: botBid(m, seat, lv, rand).b };
+    if (m.phase === "play") return { card: botPlay(m, seat, lv, rand).c };
     return null;
   },
 };

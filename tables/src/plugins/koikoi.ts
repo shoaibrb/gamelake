@@ -1,5 +1,5 @@
 import { botKoi, botMove, botPick, deal, decide, pick, play, yakuOf, type Round, type Side } from "../../../src/games/koikoi/engine";
-import type { TurnPlugin } from "./types";
+import type { TurnPlugin, BotLevel } from "./types";
 
 /**
  * Koi-Koi 1v1. Engine side i is table seat i. A match is `length` months (3 / 6 / 12, option); the winner of a month deals the
@@ -81,17 +81,17 @@ export const koikoi: TurnPlugin<S, M> = {
     return { r: mine, month: s.month, total: s.total, score: flip(s.score), won: flip(s.won), ready: flip(s.ready), over: s.over, n: s.n, yaku: [yakuOf(r.caps[me]).length, yakuOf(r.caps[ot]).length] };
   },
   // Hops plays like Medium
-  bot(s, seat, rand) {
+  bot(s, seat, rand, lv: BotLevel = "medium") {
     const r = s.r;
     if (s.over) return null;
     if (r.step === "done") return s.ready[seat] ? null : { next: true };
     if (r.turn !== seat) return null;
     if (r.step === "play") {
-      const b = botMove(r, "medium", rand);
+      const b = botMove(r, lv, rand);
       return { card: b.card, choice: b.choice };
     }
     if (r.step === "pickHand" || r.step === "pickDraw") return { pick: botPick(r) };
-    if (r.step === "decide") return { koi: botKoi(r, "medium", rand) };
+    if (r.step === "decide") return { koi: botKoi(r, lv, rand) };
     return null;
   },
   midTurn: (s) => !s.over && (s.r.step === "pickDraw" || s.r.step === "decide"),

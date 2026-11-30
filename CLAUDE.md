@@ -4684,8 +4684,7 @@ functions/rt, `SeatInfo.cc`, `.flag` in Online.tsx), so fillers don't stand out.
   in HopChip.tsx, 12 locales; Gomoku's and Penalty's own faces too).
 - Friends › Play again: a row whose player has no account (a filler) answers Rematch with "{name} is busy right now" or "… is offline"
   (`busyNow`/`offlineNow` in togetherStrings) instead of opening a new table.
-- Difficulty: fillers play each game's Hops move (`plugin.bot`), mostly Normal strength. Easy/Hard per filler would need a level in
-  each plug-in's `bot`.
+- Difficulty: see "Filler strength follows the badge" below (30 Nov 2026).
 - io finding cards no longer say "You're the first one here" (the people line is left out at 0).
 - Posting a challenge asks only "How many players?" for games with a choice (`posting` in Online.tsx, `post(n)`; options are the
   last ones used, else the defaults), and fillers take every seat nobody takes (29 Nov 2026, Shoaib).
@@ -4702,6 +4701,34 @@ functions/rt, `SeatInfo.cc`, `.flag` in Online.tsx), so fillers don't stand out.
   Tests `/home/claude/tests/fill/takeall.py <list>` (every game), `stale.py` (host left).
 - Test `/home/claude/tests/fill/run.py` (wrangler dev 8788 + pages dev 8790: quick match, take a filler's challenge, a public challenge);
   clear D1 `attempts` in .wrangler between many runs (register is rate-limited).
+
+## Filler strength follows the badge (30 Nov 2026)
+Shoaib approved the scale: a filler plays as well as the level on its badge, and which filler you meet comes from YOUR record in
+that game (never the game in play). Bands (`src/games/shared/persona.ts`): 0 Easy Lv 1–5, 1 Easy+ 6–12 (40% Easy moves, 60%
+Medium), 2 Medium 13–20 (what fillers always played), 3 Medium+ 21–30 (half Hard), 4 Hard 31–40; `moveLevel(band, rand)` picks each
+move's level. Pick (`bandOf`, shared): under 3 online games in that game, or a guest = "new" (Lv 1–8); else win rate over the last 10
+(draw = 0.5): ≥80% → 4, ≥60% → 3, ≥40% → 2, ≥20% → 1, else 0; three losses in a row = one band lower. Hops himself (empty seats,
+timeouts, a person's `auto` turn) stays Medium.
+- Tables: `tables/src/skill.ts` `bandFor` (one indexed query on scores_user, last 90 days, mode online) runs in the alarm just before
+  `fillNow` (`pickFillers`, stored as `State.fillPick`) and in `/host-filler` (functions/rt passes the taker's account id). The level
+  goes into `persona(..., lv)`; `ctxOf` gives plugins `ctx.band` per seat. Turn plugins: `bot(s, seat, rand, lv: BotLevel = "medium")`
+  (the table passes `moveLevel(bandOfSeat)`); plugins that play `{auto: true}` themselves use `seatLevel(ctx, seat, rand)`
+  (`plugins/botLevel.ts`: never read a level from a message). Real-time/timed bots: `liveBots.ts` (Air Hockey reaction/speed, Ping
+  Pong and Table Tennis misses), `paceOf` (Spot the Difference, Hidden Objects, the crossword race), `s.band` copied in each tick
+  (Karuta, Penalty, Stop!), `racePace` in index.ts (race fillers' pace). Engine seats with no table seat (card games' extra hands)
+  stay Medium. A new turn plugin with a `bot` passes `lv` to its engine; a new live plugin scales by `ctx.band`.
+- Frozen clock (HARD RULE): inside the Worker `Date.now()` does not move while code runs, so a time-limited search NEVER ends
+  (30 Nov 2026: Go fillers never moved and the table was reset; Checkers and Isolation Hard hung the same way). Server searches are
+  capped by work, not time: Go play-outs `RUNS × RUN_X`, `SERVER_NODES` in checkers/isolation/janggi/shogi plugins (engines take
+  `maxNodes`, default Infinity, so the browser games are unchanged; Janggi/Shogi count quiescence nodes too). Check any new or changed
+  server bot with the frozen-clock sim (project doc `claude/filler-skill-tools.md`: cpu.ts, vs.ts, live.ts): every level must finish,
+  ~0.5 s a move at most alone, and Easy < Medium < Hard in vs.ts.
+- Browser rivals ("PLAY A MATCH": Street Football, Football Grid, Guess the Footballer, Football Bingo, Football Quiz, Goalkeeper,
+  General Knowledge Quiz): `src/games/shared/rivalSkill.ts` keeps this browser's last 10 online results per game (`noteRival` from
+  `finishVs(…, "online")`), `newRival(locale, last, game)` picks the level, each game scales its knob with `byBand(level, [...])`
+  (Medium = the old value; Street Football blends its AIL rows, `ailAt`; Goalkeeper already scaled with level).
+- Tests (30 Nov 2026): the sims above; browser `/home/claude/tests/skill/ttt.py` (guest → Lv 1–8), `acct.py` + `take2.py` (pages dev 8790
+  + tables 8788; seeds the tables Worker's local D1: 10 wins → Lv 31+, 10 losses → Lv 1–5, quick match and taking a challenge).
 
 ## Domain lock: copies of our files don't run (28 Nov 2026)
 `isCopiedHost()` in `src/lib/copySeen.ts` = an http(s) page that isn't one of our hosts, a local run, or a translation/cache

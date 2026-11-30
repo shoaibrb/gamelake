@@ -12,6 +12,7 @@ import sv from "../../../src/games/crossword/lib/sv.json";
 import tr from "../../../src/games/crossword/lib/tr.json";
 import type { Locale } from "../../../src/lib/i18n";
 import type { LivePlugin, Rand, TableCtx } from "./types";
+import { paceOf } from "./botLevel";
 
 /**
  * Crossword online (29 Nov 2026, the approved "Highlighter" canvas): two people on one full 9 × 9 grid from the
@@ -43,6 +44,8 @@ type S = {
   winner: number | "draw" | null;
   bots: boolean[];
   botAt: number[];
+  /** How long each seat's bot waits between squares, as a share of BOT_MS (fillers by band, botLevel.ts paceOf). */
+  pace?: number[];
   hops: boolean;
   cur: number[];
   /** Per seat: the other's cursor still to send. */
@@ -93,7 +96,7 @@ function maybeStart(s: S, now: number) {
   if (s.phase === "ready" && s.ready.every((r, i) => r || s.bots[i])) {
     s.phase = "play";
     s.startAt = now;
-    s.botAt = s.bots.map((b) => (b && s.hops ? now + BOT_MS[s.d] * (0.7 + r01(s) * 0.6) : 0));
+    s.botAt = s.bots.map((b, i) => (b && s.hops ? now + BOT_MS[s.d] * (0.7 + r01(s) * 0.6) * (s.pace?.[i] ?? 1) : 0));
     s.dirty = true;
   }
 }
@@ -153,12 +156,13 @@ export const crossword: LivePlugin<S> = {
     return null;
   },
   tick(s, now, _rand, ctx) {
+    if (ctx?.bots) s.pace = ctx.bots.map((_, i) => paceOf(ctx, i));
     if (ctx?.bots)
       ctx.bots.forEach((on, i) => {
         if (i >= s.bots.length) return;
         if (on && !s.bots[i]) {
           s.ready[i] = true;
-          if (s.phase === "play" && s.hops) s.botAt[i] = now + BOT_MS[s.d];
+          if (s.phase === "play" && s.hops) s.botAt[i] = now + BOT_MS[s.d] * (s.pace?.[i] ?? 1);
         }
         if (!on) s.botAt[i] = 0;
         s.bots[i] = on;
@@ -174,7 +178,7 @@ export const crossword: LivePlugin<S> = {
           put(s, seat, i, s.sol[i]!, now);
           if (s.mode === "together") s.curQ.forEach((_, to) => to !== seat && (s.curQ[to] = i));
         }
-        s.botAt[seat] = now + BOT_MS[s.d] * (0.7 + r01(s) * 0.6);
+        s.botAt[seat] = now + BOT_MS[s.d] * (0.7 + r01(s) * 0.6) * (s.pace?.[seat] ?? 1);
       });
     const changed = s.dirty;
     s.dirty = false;

@@ -10,7 +10,7 @@ export const tabletennis: LivePlugin<LiveMatch> = {
   init: (_n, _rand, round, now) => liveInit(now, round),
   input: (s, seat, d, now) => liveInput(s, seat as Side, d, now),
   tick: (s, now, rand, ctx) => {
-    if (ctx) tabletennisBots(s, now, ctx.bots, rand);
+    if (ctx) tabletennisBots(s, now, ctx.bots, rand, ctx.band);
     return liveTick(s, now);
   },
   snap: (s, _seat, now) => liveSnap(s, now),

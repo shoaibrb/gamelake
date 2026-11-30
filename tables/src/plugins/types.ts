@@ -22,7 +22,12 @@ export type TableCtx = {
   invite?: boolean;
   /** The players' names, per seat ("Hops" for his seats). */
   names?: string[];
+  /** How well each seat's bot plays (0 Easy … 4 Hard; 2 = Medium, Hops himself): fillers by their badge's level. */
+  band?: number[];
 };
+
+/** A bot's strength for one move, picked by the table from the seat's band (src/games/shared/persona.ts moveLevel). */
+export type BotLevel = "easy" | "medium" | "hard";
 
 /** Players take turns on one shared game. */
 export interface TurnPlugin<S = unknown, M = unknown> {
@@ -41,7 +46,7 @@ export interface TurnPlugin<S = unknown, M = unknown> {
   /** The game as `seat` may see it (hide other seats' secrets here). */
   view(s: S, seat: number): unknown;
   /** Hops' move for `seat`: used for empty seats Hops fills, and for timeouts at bigger tables. */
-  bot?(s: S, seat: number, rand: Rand): M | null;
+  bot?(s: S, seat: number, rand: Rand, lv?: BotLevel): M | null;
   /** The seat to move is partway through a turn of several moves (Ludo: rolled, still has to pick a
    * token). When Hops plays a timed-out turn he keeps going until this is false. */
   midTurn?(s: S): boolean;

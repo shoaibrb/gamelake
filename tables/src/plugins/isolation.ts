@@ -1,5 +1,8 @@
 import { botStep, CELLS, newState, stepBlock, stepMove, type State } from "../../../src/games/isolation/engine";
-import type { TurnPlugin } from "./types";
+import type { TurnPlugin, BotLevel } from "./types";
+
+/** Positions Hops may look at a move: the Worker's clock stands still while it searches, so a time limit never ends. */
+const SERVER_NODES = 500;
 
 /**
  * Isolation (Abluka). Seat 0 is engine side 0 (the turquoise piece, bottom), seat 1 side 1 (cobalt, top); the first mover
@@ -23,7 +26,7 @@ export const isolation: TurnPlugin<State, M> = {
     return b >= 0 && b < CELLS ? stepBlock(s, b) : null;
   },
   // a missed turn or a leaver: Normal, a few milliseconds a step
-  bot: (s, _seat, rand) => botStep(s, "medium", rand),
+  bot: (s, _seat, rand, lv: BotLevel = "medium") => botStep(s, lv, rand, SERVER_NODES),
   result: (s) => (s.winner === null ? null : { winner: s.winner }),
   view: (s) => s,
 };

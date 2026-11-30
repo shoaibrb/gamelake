@@ -1,5 +1,5 @@
 import { botMove, empty, full, winner, type Cell } from "../../../src/games/tictactoe/engine";
-import type { TurnPlugin } from "./types";
+import type { TurnPlugin, BotLevel } from "./types";
 
 /** Seat 0 chalks the X, seat 1 the O; the seats take turns going first. `{ resign: true }` (act) gives up the match:
  *  `resigned` = that seat (the pages end the first-to-3 match there). */
@@ -29,9 +29,9 @@ export const tictactoe: TurnPlugin<S, { i: number }> = {
     if (s.over !== null || (d as { resign?: unknown } | null)?.resign !== true) return null;
     return { ...s, over: seat === 0 ? 1 : 0, resigned: seat };
   },
-  bot: (s, seat, rand) => {
+  bot: (s, seat, rand, lv: BotLevel = "medium") => {
     if (s.over !== null || s.turn !== seat) return null;
-    const i = botMove(s.board, seat === 0 ? "X" : "O", "medium", rand);
+    const i = botMove(s.board, seat === 0 ? "X" : "O", lv, rand);
     return i >= 0 ? { i } : null;
   },
   result: (s) => (s.over === null ? null : { winner: s.over }),

@@ -1,5 +1,5 @@
 import { canOneDie, decide, endRound, isStuck, newGame, randomDice, roll, shut, type State } from "../../../src/games/shutthebox/engine";
-import type { TurnPlugin } from "./types";
+import type { TurnPlugin, BotLevel } from "./types";
 
 /**
  * Shut the Box for 2–4 seats (tiles 1–9). Table seat i is engine player i; each seat plays one full round in turn.
@@ -71,10 +71,10 @@ export const shutthebox: TurnPlugin<S, M> = {
   // a round is many rolls; a timed-out seat only needs Hops to shut tiles for the dice already on the table
   midTurn: (s) => !s.g.over && s.g.dice.length > 0,
   // Hops plays like the Medium bot: shuts the highest tiles, one die once he may
-  bot(s, seat, rand) {
+  bot(s, seat, rand, lv: BotLevel = "medium") {
     const g = s.g;
     if (g.over || seat !== g.cur) return null;
-    const p = decide(g, "medium", rand);
+    const p = decide(g, lv, rand);
     if (!p) return null;
     return p.kind === "roll" ? { act: "roll", one: p.one } : { act: "shut", mask: p.mask };
   },

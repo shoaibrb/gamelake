@@ -1,6 +1,6 @@
 import { bid, botBid, botPlay, newMatch, nextRound, play, type Match, type Rules } from "../../../src/games/plump/engine";
 import type { TableOptions } from "../../../src/games/shared/tableProtocol";
-import type { TurnPlugin } from "./types";
+import type { TurnPlugin, BotLevel } from "./types";
 
 /**
  * Plump / Oh Hell / Boerenbridge for 2–4 people (everyone for themselves). Engine seat i is table seat i; engine seats without
@@ -61,12 +61,12 @@ export const plump: TurnPlugin<S, M> = {
     const { hands, ...pub } = s.m;
     return { ...pub, hand: hands[seat] ?? [], counts: hands.map((h) => h.length), size: s.size, ready: s.ready.slice(0, s.size), n: s.n };
   },
-  bot(s, seat, rand) {
+  bot(s, seat, rand, lv: BotLevel = "medium") {
     const m = s.m;
     if (m.phase === "between") return s.ready[seat] ? null : { next: true };
     if (m.turn !== seat) return null;
-    if (m.phase === "bid") return { bid: botBid(m, seat, "medium", rand).n };
-    if (m.phase === "play") return { card: botPlay(m, seat, "medium", rand).c };
+    if (m.phase === "bid") return { bid: botBid(m, seat, lv, rand).n };
+    if (m.phase === "play") return { card: botPlay(m, seat, lv, rand).c };
     return null;
   },
 };

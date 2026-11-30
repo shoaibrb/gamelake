@@ -27,6 +27,7 @@ import { CATS, Q_MS, ROUND, botAnswer, catOf, crossOut, dailyRound, points, quiz
 import { TEXT, fill, type T } from "./strings";
 import { gkSfx } from "./audio";
 import s from "./gkquiz.module.css";
+import { byBand } from "../shared/rivalSkill";
 
 const BANKS: Record<Locale, () => Promise<{ default: unknown }>> = {
   en: () => import("./bank/en.json"),
@@ -211,7 +212,7 @@ export function GkQuiz({ locale }: { locale: Locale }) {
     const q = list[n];
     if (!q) return;
     gkSfx("turn");
-    const bot = m === "match" ? botAnswer(q, Math.random) : undefined;
+    const bot = m === "match" ? botAnswer(q, Math.random, byBand(rival?.level ?? 13, [0.7, 0.85, 1, 1.12, 1.25])) : undefined;
     setCur({ n, t0: Date.now(), pick: -1, gone: [], bot, res: null });
     if (m === "daily") {
       // the question counts as missed until it's answered, so leaving to look it up doesn't help
@@ -461,7 +462,7 @@ export function GkQuiz({ locale }: { locale: Locale }) {
     clearTimers();
     setEnd(null);
     setCur(null);
-    const r = keep && rival ? rival : newRival(locale, rival?.name);
+    const r = keep && rival ? rival : newRival(locale, rival?.name, "gkquiz");
     setRival(r);
     const list = seededRound(Math.floor(Math.random() * 2 ** 31));
     setQs(list);

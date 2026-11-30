@@ -10,7 +10,7 @@ import {
   type Game,
   type Seat,
 } from "../../../src/games/cribbage/engine";
-import type { TurnPlugin } from "./types";
+import type { TurnPlugin, BotLevel } from "./types";
 
 /**
  * Cribbage for two people, a game to 121 per round. The deck is shuffled here and nobody's cards leave
@@ -78,12 +78,12 @@ export const cribbage: TurnPlugin<S, M> = {
     return { ...viewOf(s.g, (seat === 1 ? 1 : 0) as Seat), ready: s.ready };
   },
   // Hops plays an empty seat (or a seat whose time ran out) like the Medium bot
-  bot(s, seat, rand) {
+  bot(s, seat, rand, lv: BotLevel = "medium") {
     if (s.g.over) return null;
     const p = seat as Seat;
     const h = s.g.hand;
-    if (h.phase === "discard") return h.thrown[p] ? null : { discard: botDiscard(h.hands[p], h.dealer === p, "medium", rand) };
-    if (h.phase === "peg") return h.turn === p ? { card: botPeg(h, p, "medium", rand) } : null;
+    if (h.phase === "discard") return h.thrown[p] ? null : { discard: botDiscard(h.hands[p], h.dealer === p, lv, rand) };
+    if (h.phase === "peg") return h.turn === p ? { card: botPeg(h, p, lv, rand) } : null;
     return s.ready[p] ? null : { next: true };
   },
 };

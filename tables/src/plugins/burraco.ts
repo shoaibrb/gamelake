@@ -12,6 +12,7 @@ import {
   type Match,
 } from "../../../src/games/burraco/engine";
 import type { TurnPlugin } from "./types";
+import { seatLevel } from "./botLevel";
 
 /** Points to win an online game (the quick game of 1005: a table plays in about twenty minutes). */
 export const BURRACO_ONLINE_TARGET = 1005;
@@ -65,7 +66,7 @@ export const burraco: TurnPlugin<S, M> = {
   turn: (s) => (acting(s.m) ? s.m.turn : null),
   pending: (s) => (s.m.phase === "handEnd" ? Array.from({ length: s.size }, (_, i) => i).filter((i) => !s.ready[i]) : []),
   midTurn: (s) => s.m.phase === "play",
-  move(s, seat, mv) {
+  move(s, seat, mv, rand, ctx) {
     const m0 = s.m;
     if (!mv || m0.phase === "over") return null;
     if (m0.phase === "handEnd") {
@@ -79,7 +80,7 @@ export const burraco: TurnPlugin<S, M> = {
     const m = clone(m0);
     const ev: string[] = [];
     if (mv.auto) {
-      ev.push(...botTurn(m, "medium").events);
+      ev.push(...botTurn(m, seatLevel(ctx, seat, rand)).events);
     } else if (mv.draw) {
       if (m.phase !== "draw" || !drawStock(m)) {
         // an empty stock with nothing to take ends the hand

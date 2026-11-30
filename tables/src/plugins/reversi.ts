@@ -1,5 +1,5 @@
 import { botMove, count, flipsFor, legalMoves, play, start, type Board, type Side } from "../../../src/games/reversi/engine";
-import type { TurnPlugin } from "./types";
+import type { TurnPlugin, BotLevel } from "./types";
 
 /**
  * Seat 0 plays black (side 1), seat 1 white (side 2); the seats take turns going first.
@@ -53,9 +53,9 @@ export const reversi: TurnPlugin<S, { i: number }> = {
     const c = count(board);
     return { ...base, log: log.slice(-200), turn: next, passed: null, over: c[1] === c[2] ? "draw" : c[1] > c[2] ? 0 : 1 };
   },
-  bot: (s, seat, rand) => {
+  bot: (s, seat, rand, lv: BotLevel = "medium") => {
     if (s.over !== null || s.turn !== seat || !legalMoves(s.board, side(seat)).length) return null;
-    const i = botMove(s.board, side(seat), "medium", rand);
+    const i = botMove(s.board, side(seat), lv, rand);
     return i >= 0 ? { i } : null;
   },
   /** At any time: `{ resign: true }` ends the game, the other seat wins. */

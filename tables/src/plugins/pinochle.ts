@@ -1,5 +1,5 @@
 import { bid, botBid, botPlay, botTrump, chooseTrump, nextHand, newMatch, play, startPlay, type Match } from "../../../src/games/pinochle/engine";
-import type { TurnPlugin } from "./types";
+import type { TurnPlugin, BotLevel } from "./types";
 
 /** Points to win an online game (shorter than the 1500 of a game with Hops, so a table plays in about twenty minutes). */
 export const PINOCHLE_ONLINE_TARGET = 1000;
@@ -112,14 +112,14 @@ export const pinochle: TurnPlugin<S, M> = {
       n: s.n,
     };
   },
-  bot(s, seat, rand) {
+  bot(s, seat, rand, lv: BotLevel = "medium") {
     const m = s.m;
     if (m.phase === "meld") return s.ready[seat] ? null : { ready: true };
     if (m.phase === "between") return s.ready[seat] ? null : { next: true };
     if (m.turn !== seat) return null;
-    if (m.phase === "bid") return { bid: botBid(m, seat, "medium", rand).b };
-    if (m.phase === "trump") return { trump: botTrump(m, seat, "medium").suit };
-    if (m.phase === "play") return { card: botPlay(m, seat, "medium", rand).c };
+    if (m.phase === "bid") return { bid: botBid(m, seat, lv, rand).b };
+    if (m.phase === "trump") return { trump: botTrump(m, seat, lv).suit };
+    if (m.phase === "play") return { card: botPlay(m, seat, lv, rand).c };
     return null;
   },
 };

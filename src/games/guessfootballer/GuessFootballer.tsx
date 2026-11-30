@@ -31,6 +31,7 @@ import {
 import { HOME, TEXT, fill, type T } from "./strings";
 import { gfSfx } from "./audio";
 import s from "./guessfootballer.module.css";
+import { byBand } from "../shared/rivalSkill";
 
 const DATA = "/guessfootballer/players.json?v=1";
 const LOCAL: Partial<Record<Locale, string>> = { ja: "/guessfootballer/names.ja.json?v=1", ko: "/guessfootballer/names.ko.json?v=1" };
@@ -310,7 +311,7 @@ export function GuessFootballer({ locale }: { locale: Locale }) {
     setQ("");
     setHintText([]);
     setFresh(-1);
-    const r = keep && rival ? rival : newRival(locale, rival?.name);
+    const r = keep && rival ? rival : newRival(locale, rival?.name, "guessfootballer");
     setRival(r);
     const a = seededAnswer(pre, `gtf-m-${Date.now()}-${Math.random()}`);
     setMe({ run: newRun(a), at: 0 });
@@ -360,7 +361,7 @@ export function GuessFootballer({ locale }: { locale: Locale }) {
     const id = window.setTimeout(() => {
       const cur = themRef.current;
       if (!cur || cur.run.done) return;
-      const p = botGuess(pre, cur.run, Math.random, 0.72);
+      const p = botGuess(pre, cur.run, Math.random, byBand(rival?.level ?? 13, [0.5, 0.62, 0.72, 0.8, 0.88]));
       const next = guess(pre, cur.run, p);
       if (!next) return;
       setThem({ run: next, at: next.won ? Date.now() - started.current : 0 });

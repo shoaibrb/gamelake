@@ -414,8 +414,16 @@ export function mountStreet(root, host) {
     for (let s = 0; s < 1.2; s += 1 / 30) { vy -= G_B / 30; x += vx / 30; y += vy / 30; if (y < 1.2 && vy < 0) return { x, t: s }; }
     return { x, t: 1.2 };
   }
+  // the in-between strengths (a rival's band, src/games/shared/persona.ts) blend two rows: diff 0.5 = Easy-to-Normal
+  function ailAt(d) {
+    const i = Math.max(0, Math.min(AIL.length - 1, d)), lo = Math.floor(i), hi = Math.min(AIL.length - 1, lo + 1), k = i - lo;
+    if (!k) return AIL[lo];
+    const out = {};
+    for (const key of Object.keys(AIL[lo])) out[key] = AIL[lo][key] + (AIL[hi][key] - AIL[lo][key]) * k;
+    return out;
+  }
   function hops(p, dt) {
-    const c = AIL[opt.diff];
+    const c = ailAt(opt.diff);
     p.think -= dt;
     if (p.think > 0) return;
     p.think = c.react * (0.7 + Math.random() * 0.6);

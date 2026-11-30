@@ -14,6 +14,7 @@ import {
   type Match,
 } from "../../../src/games/scala40/engine";
 import type { TurnPlugin } from "./types";
+import { seatLevel } from "./botLevel";
 
 /**
  * Scala 40 for 2–4 people. Engine seat i is table seat i; seats nobody took are filled by the table's own Hops, who
@@ -59,7 +60,7 @@ export const scala40: TurnPlugin<S, M> = {
   turn: (s) => (acting(s.m) ? s.m.turn : null),
   pending: (s) => (s.m.phase === "handEnd" ? Array.from({ length: s.size }, (_, i) => i).filter((i) => !s.m.out[i] && !s.ready[i]) : []),
   midTurn: (s) => s.m.phase === "play",
-  move(s, seat, mv) {
+  move(s, seat, mv, rand, ctx) {
     const m0 = s.m;
     if (!mv || m0.phase === "over") return null;
     if (m0.phase === "handEnd") {
@@ -74,7 +75,7 @@ export const scala40: TurnPlugin<S, M> = {
     const m = clone(m0);
     const ev: string[] = [];
     if (mv.auto) {
-      ev.push(...botTurn(m, "medium").events);
+      ev.push(...botTurn(m, seatLevel(ctx, seat, rand)).events);
     } else if (mv.draw) {
       if (m.phase !== "draw" || !drawStock(m)) {
         if (m.phase === "draw") endStuck(m);

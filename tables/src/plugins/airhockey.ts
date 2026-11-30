@@ -16,7 +16,7 @@ export const airhockey: LivePlugin<LiveMatch> = {
   init: (_n, _rand, round, now) => liveInit(now, round),
   input: (s, seat, d, now) => liveInput(s, seat as 0 | 1, d, now),
   tick: (s, now, rand, ctx) => {
-    if (ctx) airhockeyBots(s, now, ctx.bots, rand);
+    if (ctx) airhockeyBots(s, now, ctx.bots, rand, ctx.band);
     return liveTick(s, now);
   },
   snap: (s, _seat, now) => liveSnap(s, now),

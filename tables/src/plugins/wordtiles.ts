@@ -10,7 +10,7 @@ import sv from "../../../src/games/wordtiles/dict/sv.json";
 import tr from "../../../src/games/wordtiles/dict/tr.json";
 import { apply, newGame, winners, type DictLocale, type Move, type State } from "../../../src/games/wordtiles/engine";
 import { hopsMove, makeLexicon, type Lexicon } from "../../../src/games/wordtiles/movegen";
-import type { TurnPlugin } from "./types";
+import type { TurnPlugin, BotLevel } from "./types";
 
 /**
  * Word Tiles for 2–4 people. The table holds the bag and every rack: each seat sees only its own tiles (the others as
@@ -75,8 +75,8 @@ export const wordtiles: TurnPlugin<State, Move> = {
     const { bag, racks, ...rest } = s;
     return { ...rest, racks: racks.map((r, i) => (i === seat ? r : r.map(() => ""))), bagN: bag.length };
   },
-  bot(s, seat, rand) {
+  bot(s, seat, rand, lv: BotLevel = "medium") {
     if (s.over || seat !== s.turn) return null;
-    return hopsMove(s, seat, lexOf(s.locale), "medium", rand);
+    return hopsMove(s, seat, lexOf(s.locale), lv, rand);
   },
 };

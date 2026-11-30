@@ -1,5 +1,5 @@
 import { BOXES, canRoll, decide, newGame, randomDice, roll, score, type Box, type State } from "../../../src/games/yatzy/engine";
-import type { TurnPlugin } from "./types";
+import type { TurnPlugin, BotLevel } from "./types";
 
 /**
  * Yatzy for 2–4 seats (classic sheet). Table seat i is engine player i. The dice are rolled here, never
@@ -69,11 +69,11 @@ export const yatzy: TurnPlugin<S, M> = {
   // a turn is up to three rolls and a score
   midTurn: (s) => !s.g.over && s.g.rolls > 0,
   // Hops plays like the Medium bot: rolls, keeps by expected value, then scores
-  bot(s, seat, rand) {
+  bot(s, seat, rand, lv: BotLevel = "medium") {
     const g = s.g;
     if (g.over || seat !== g.cur) return null;
     if (g.rolls === 0) return { act: "roll", held: [false, false, false, false, false] };
-    const d = decide(g, "medium", rand);
+    const d = decide(g, lv, rand);
     if (!d) return null;
     return d.kind === "roll" ? { act: "roll", held: d.held } : { act: "score", box: d.box };
   },

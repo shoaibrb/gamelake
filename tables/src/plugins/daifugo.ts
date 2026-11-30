@@ -1,5 +1,5 @@
 import { botMove, deal, giveBack, pass, placePoints, play, playFrom, weakest, type Game, type Seat } from "../../../src/games/daifugo/engine";
-import type { TurnPlugin } from "./types";
+import type { TurnPlugin, BotLevel } from "./types";
 
 /**
  * Daifugō / President for 2–4 people. The engine always has four seats: engine seat i is table seat i, and engine seats without a
@@ -115,7 +115,7 @@ export const daifugo: TurnPlugin<S, M> = {
       n: s.n,
     };
   },
-  bot(s, seat, rand) {
+  bot(s, seat, rand, lv: BotLevel = "medium") {
     const g = s.g;
     if (s.over) return null;
     if (g.phase === "done") return s.ready[seat] ? null : { next: true };
@@ -124,7 +124,7 @@ export const daifugo: TurnPlugin<S, M> = {
       return o ? { give: weakest(g.hands[seat], o.n) } : null;
     }
     if (g.turn !== seat) return null;
-    const p = botMove(g, "medium", rand);
+    const p = botMove(g, lv, rand);
     return p ? { cards: p.cards } : { pass: true };
   },
 };

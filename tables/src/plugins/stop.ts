@@ -13,6 +13,7 @@ import tr from "../../../src/games/stop/banks/tr.json";
 import { counts, hopsPlan, isKnown, makeBank, planRounds, PENS_MS, PER_ROUND, rng, scoreRound, startsOk, WRITE_MS, type Bank, type BankFile, type HopsPlan, type Mark, type Round } from "../../../src/games/stop/engine";
 import type { Locale } from "../../../src/lib/i18n";
 import type { LivePlugin, Rand, TableCtx } from "./types";
+import { levelOfBand, seatBand } from "./botLevel";
 
 /**
  * Stop! online for 2–8 people (engine: src/games/stop/engine.ts). The table draws the letters, keeps everyone's answers and
@@ -40,6 +41,8 @@ const SEND_GAP_MS = 150;
 export type StopPhase = "count" | "write" | "pens" | "review" | "done";
 type S = {
   n: number;
+  /** Each seat's bot strength (botLevel.ts seatBand), copied from the table on every tick. */
+  band?: number[];
   locale: Locale;
   rounds: Round[];
   r: number;
@@ -85,12 +88,12 @@ function startRound(s: S, now: number) {
   s.known = Array.from({ length: s.n }, () => new Array<boolean>(PER_ROUND).fill(false));
   s.ready = new Array<boolean>(s.n).fill(false);
   s.done = new Array<number>(s.n).fill(0);
-  s.plans = s.bots.map((b) => (b ? planFor(s) : null));
+  s.plans = s.bots.map((b, i) => (b ? planFor(s, i) : null));
 }
 
-function planFor(s: S): HopsPlan {
+function planFor(s: S, seat: number): HopsPlan {
   const seed = Math.floor(r01(s) * 2 ** 31);
-  return hopsPlan(bankOf(s.locale), round(s), "medium", rng(seed));
+  return hopsPlan(bankOf(s.locale), round(s), levelOfBand(s.band?.[seat], () => r01(s)), rng(seed));
 }
 
 /** Pens down: work out which answers the bank knows, open the review. */
@@ -202,10 +205,16 @@ export const stop: LivePlugin<S> = {
     let changed = !!s.dirty;
     s.dirty = false;
     if (ctx?.bots) {
+      const first = !s.band;
+      s.band = ctx.bots.map((_, i) => seatBand(ctx, i));
+      // the round's plans were made before the table told us the fillers' strength: make them again
+      if (first && (s.phase === "count" || s.phase === "write")) s.plans = s.bots.map((on, i) => (on ? planFor(s, i) : null));
+    }
+    if (ctx?.bots) {
       ctx.bots.forEach((b, i) => {
         if (i >= s.n || b === s.bots[i]) return;
         s.bots[i] = b;
-        s.plans[i] = b && (s.phase === "count" || s.phase === "write") ? planFor(s) : null;
+        s.plans[i] = b && (s.phase === "count" || s.phase === "write") ? planFor(s, i) : null;
         s.done[i] = 0;
         if (b && s.phase === "review") s.ready[i] = true;
         changed = true;

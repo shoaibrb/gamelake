@@ -10,7 +10,7 @@ import {
   SEATS,
   type State,
 } from "../../../src/games/chinesecheckers/engine";
-import type { TurnPlugin } from "./types";
+import type { TurnPlugin, BotLevel } from "./types";
 
 /**
  * Chinese Checkers for 2, 3, 4 or 6 seats. Table seat i is engine player i, starting in camp SEATS[size][i].
@@ -62,9 +62,9 @@ export const chinesecheckers: TurnPlugin<S, M> = {
     end: s.over?.reason ?? null,
   }),
   // Hops (and his friends in the empty seats) play like the Medium bot
-  bot(s, seat, rand) {
+  bot(s, seat, rand, lv: BotLevel = "medium") {
     if (s.over || seat !== s.g.cur) return null;
-    const mv = botMove(s.g, "medium", rand);
+    const mv = botMove(s.g, lv, rand);
     return mv ? { from: mv.from, to: mv.to } : null;
   },
 };

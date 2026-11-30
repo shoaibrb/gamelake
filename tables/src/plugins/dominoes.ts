@@ -1,5 +1,5 @@
 import { botMove, deal, draw, legal, mustDraw, pass, play, type Move, type Result, type State } from "../../../src/games/dominoes/engine";
-import type { TurnPlugin } from "./types";
+import type { TurnPlugin, BotLevel } from "./types";
 
 /** Points to win the match (the single-player Medium / Hard target). */
 export const DOMINO_TARGET = 100;
@@ -137,10 +137,10 @@ export const dominoes: TurnPlugin<S, M> = {
       recap: s.phase === "between" ? s.recap : null,
     };
   },
-  bot(s, seat, rand) {
+  bot(s, seat, rand, lv: BotLevel = "medium") {
     if (s.phase === "between") return s.ready[seat] ? null : { next: true };
     if (s.g.turn !== seat) return null;
-    const m = botMove(s.g, "medium", rand);
+    const m = botMove(s.g, lv, rand);
     if (m) return { play: m };
     return mustDraw(s.g) ? { draw: true } : { pass: true };
   },

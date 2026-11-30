@@ -324,7 +324,7 @@ export const onRequest: PagesFunction<Env> = async ({ request: req, env }) => {
         if (!init.ok || init.existed) continue;
         const cc = (req as unknown as { cf?: { country?: string } }).cf?.country ?? null;
         const sat = (await stub
-          .fetch("https://table/host-filler", { method: "POST", body: JSON.stringify({ near: cc }) })
+          .fetch("https://table/host-filler", { method: "POST", body: JSON.stringify({ near: cc, uid: user.username ? user.id : null }) })
           .then((x) => x.json())
           .catch(() => ({}))) as { ok?: boolean };
         if (sat.ok) return c;

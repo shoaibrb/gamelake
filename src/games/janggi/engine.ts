@@ -325,9 +325,11 @@ function ordered(b: number[], ms: Move[]): Move[] {
     .map((x) => x.m);
 }
 
-type Ctx = { nodes: number; stop: number; aborted: boolean };
+/** `max`: positions to look at, at most (the tables Worker's clock stands still while it searches). */
+type Ctx = { nodes: number; stop: number; aborted: boolean; max: number; q: number };
 
 function quiesce(b: number[], side: Side, alpha: number, beta: number, ctx: Ctx, depth: number): number {
+  ctx.q++;
   const stand = evaluate(b, side);
   if (stand >= beta || depth <= 0) return stand;
   if (stand > alpha) alpha = stand;
@@ -348,6 +350,7 @@ function quiesce(b: number[], side: Side, alpha: number, beta: number, ctx: Ctx,
 
 function search(b: number[], side: Side, depth: number, alpha: number, beta: number, ctx: Ctx): number {
   if (++ctx.nodes % 2048 === 0 && Date.now() > ctx.stop) ctx.aborted = true;
+  if (ctx.nodes + ctx.q > ctx.max) ctx.aborted = true;
   if (ctx.aborted) return 0;
   if (depth <= 0) return quiesce(b, side, alpha, beta, ctx, 3);
   const ms = ordered(b, pseudoMoves(b, side));
@@ -376,12 +379,12 @@ const TIME: Record<Level, number> = { easy: 200, medium: 600, hard: 1500 };
  * Hops' move for the side to move (null = pass). Easy looks one move ahead with a wide random wobble, Normal two, Hard deepens
  * up to four plies within its time. Only legal moves are considered at the root.
  */
-export function bestMove(s: State, level: Level, rand: () => number = Math.random, timeMs = TIME[level]): Move | null {
+export function bestMove(s: State, level: Level, rand: () => number = Math.random, timeMs = TIME[level], maxNodes = Infinity): Move | null {
   const ms = legalMoves(s);
   if (!ms.length) return null;
   const b = s.b.slice();
   const side = s.turn;
-  const ctx: Ctx = { nodes: 0, stop: Date.now() + timeMs, aborted: false };
+  const ctx: Ctx = { nodes: 0, stop: Date.now() + timeMs, aborted: false, max: maxNodes, q: 0 };
   const noise = level === "easy" ? 220 : level === "medium" ? 30 : 4;
   let best = ms[0];
   let scored = ordered(b, ms).map((m) => ({ m, sc: 0 }));

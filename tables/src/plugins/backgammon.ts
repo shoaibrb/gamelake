@@ -15,7 +15,7 @@ import {
   type MatchInfo,
   type Side,
 } from "../../../src/games/backgammon/engine";
-import type { Rand, TurnPlugin } from "./types";
+import type { Rand, TurnPlugin, BotLevel } from "./types";
 
 /**
  * Backgammon: one table round is a whole match to MATCH_TO points, with the doubling cube and the
@@ -187,16 +187,16 @@ export const backgammon: TurnPlugin<S, M> = {
     };
   },
   // Hops plays like the Medium bot, cube and all
-  bot(s, seat, rand) {
+  bot(s, seat, rand, lv: BotLevel = "medium") {
     if (s.over !== null) return null;
     const side = seat as Side;
     const me = s.b[side];
     const op = s.b[other(side)];
-    if (s.phase === "cube") return seat === other(s.turn) ? (botTakes(me, op, matchOf(s), s.cube, side, "medium") ? { take: true } : { drop: true }) : null;
+    if (s.phase === "cube") return seat === other(s.turn) ? (botTakes(me, op, matchOf(s), s.cube, side, lv) ? { take: true } : { drop: true }) : null;
     if (seat !== s.turn) return null;
-    if (s.phase === "roll") return botDoubles(me, op, matchOf(s), s.cube, side, "medium") ? { double: true } : { roll: true };
+    if (s.phase === "roll") return botDoubles(me, op, matchOf(s), s.cube, side, lv) ? { double: true } : { roll: true };
     if (!s.dice) return null;
-    const steps = botPlay(me, op, diceOf(s.dice[0], s.dice[1]), "medium", rand);
+    const steps = botPlay(me, op, diceOf(s.dice[0], s.dice[1]), lv, rand);
     return { steps: steps.map((x) => [x.from, x.to, x.die]) };
   },
 };

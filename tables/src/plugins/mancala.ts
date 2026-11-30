@@ -9,7 +9,7 @@ import {
   type Side,
   type Sweep,
 } from "../../../src/games/mancala/engine";
-import type { TurnPlugin } from "./types";
+import type { TurnPlugin, BotLevel } from "./types";
 
 /**
  * Seat 0 plays side 0 (pits 0–5, store 6), seat 1 side 1 (pits 7–12, store 13); the seats take turns
@@ -65,8 +65,8 @@ export const mancala: TurnPlugin<S, { pit: number }> = {
   },
   result: (s) => (s.over === null ? null : { winner: s.over }),
   view: (s) => ({ board: s.board, n: s.n, last: s.last }),
-  bot: (s, seat) =>
+  bot: (s, seat, _rand, lv: BotLevel = "medium") =>
     s.over === null && seat === s.turn
-      ? { pit: botMove(s.board, s.turn, "medium") }
+      ? { pit: botMove(s.board, s.turn, lv) }
       : null,
 };

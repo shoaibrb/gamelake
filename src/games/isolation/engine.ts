@@ -171,11 +171,13 @@ function quick(s: State, a: Action): number {
   return evaluate(apply(s, a), me);
 }
 
-function negamax(s: State, depth: number, alpha: number, beta: number, deadline: number, stop: { hit: boolean }): number {
+/** `stop.n` counts positions across the whole search; `stop.max` caps them (the tables Worker's clock stands still). */
+type Stop = { hit: boolean; n: number; max: number };
+function negamax(s: State, depth: number, alpha: number, beta: number, deadline: number, stop: Stop): number {
   const me = s.turn;
   if (s.winner !== null) return s.winner === me ? 10000 - s.plies : -10000 + s.plies;
   if (depth === 0) return evaluate(s, me); // the side to play's view
-  if (Date.now() > deadline) {
+  if (++stop.n > stop.max || Date.now() > deadline) {
     stop.hit = true;
     return evaluate(s, me);
   }
@@ -195,7 +197,7 @@ function negamax(s: State, depth: number, alpha: number, beta: number, deadline:
 }
 
 /** Hops' whole turn. Easy wanders, Normal looks one turn ahead, Hard searches ahead for `ms`. */
-export function botAction(s: State, level: Level, rand: Rand = Math.random, ms = 700): Action | null {
+export function botAction(s: State, level: Level, rand: Rand = Math.random, ms = 700, maxNodes = Infinity): Action | null {
   const acts = actions(s);
   if (!acts.length) return null;
   if (level === "easy") {
@@ -214,8 +216,9 @@ export function botAction(s: State, level: Level, rand: Rand = Math.random, ms =
   // Hard: deepen while there's time
   const deadline = Date.now() + ms;
   let best = scored[0].a;
+  let used = 0;
   for (let depth = 2; depth <= 8; depth++) {
-    const stop = { hit: false };
+    const stop: Stop = { hit: false, n: used, max: maxNodes };
     let bestHere: Action | null = null;
     let alpha = -Infinity;
     for (const { a } of scored.slice(0, 40)) {
@@ -226,6 +229,7 @@ export function botAction(s: State, level: Level, rand: Rand = Math.random, ms =
         bestHere = a;
       }
     }
+    used = stop.n;
     if (stop.hit) break;
     if (bestHere) best = bestHere;
     if (alpha > 9000) break; // a forced win found
@@ -254,10 +258,10 @@ export function teach(s: State): Lesson | null {
 export const squareName = (i: number) => `${String.fromCharCode(97 + (i % N))}${N - Math.floor(i / N)}`;
 
 /** One step of Hops' turn (the table plays turns step by step): where to go, or what to block now. */
-export function botStep(s: State, level: Level, rand: Rand = Math.random): { to: number } | { b: number } | null {
+export function botStep(s: State, level: Level, rand: Rand = Math.random, maxNodes = Infinity): { to: number } | { b: number } | null {
   if (s.winner !== null) return null;
   if (s.phase === "move") {
-    const a = botAction(s, level, rand, 300);
+    const a = botAction(s, level, rand, 300, maxNodes);
     return a ? { to: a.to } : null;
   }
   const foe = other(s.turn);

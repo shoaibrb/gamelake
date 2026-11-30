@@ -1,5 +1,5 @@
 import { apply, botStep, leaders, newMatch, nextHand, step, type Match, type Move, type Tile } from "../../../src/games/okey101/engine";
-import type { TurnPlugin } from "./types";
+import type { TurnPlugin, BotLevel } from "./types";
 
 /**
  * 101 Okey for 2–4 people. The game always has four racks: table seat i sits at position posOf(...)[i] and
@@ -162,11 +162,11 @@ export const okey101: TurnPlugin<S, M> = {
       ev: s.ev.map((e) => (e.k === "draw" && e.from === "stack" && e.pos !== pos ? { n: e.n, k: e.k, pos: e.pos, from: e.from } : e)),
     };
   },
-  bot(s, seat, rand) {
+  bot(s, seat, rand, lv: BotLevel = "medium") {
     if (s.m.over) return null;
     const pos = s.pos[seat];
     if (s.m.hand.phase === "over") return s.ready[seat] ? null : { next: true };
     if (s.m.hand.turn !== pos) return null;
-    return botStep(s.m.hand, pos, "medium", rand);
+    return botStep(s.m.hand, pos, lv, rand);
   },
 };

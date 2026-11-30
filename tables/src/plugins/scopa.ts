@@ -1,5 +1,6 @@
 import { botMove, clone, newMatch, nextDeal, playCard, type DealScore, type Match } from "../../../src/games/scopa/engine";
 import type { TurnPlugin } from "./types";
+import { seatLevel } from "./botLevel";
 
 /**
  * Scopa for 2 people, or 4 in partners (seats 0 + 2 against 1 + 3), played to 11 over as many deals as it takes. Engine seat i is
@@ -33,12 +34,12 @@ export const scopa: TurnPlugin<S, M> = {
     return { m: newMatch(seed, n, (round + n - 1) % n), size: n, sum: null, n: 0 };
   },
   turn: (s) => (s.m.phase === "play" ? s.m.turn : null),
-  move(s, seat, mv) {
+  move(s, seat, mv, rand, ctx) {
     const m0 = s.m;
     if (!mv || m0.phase !== "play" || seat !== m0.turn) return null;
     const m = clone(m0);
     if (mv.auto) {
-      if (!botMove(m, "medium")) return null;
+      if (!botMove(m, seatLevel(ctx, seat, rand))) return null;
     } else if (typeof mv.play === "number" && Number.isInteger(mv.play)) {
       const take = Array.isArray(mv.take) ? mv.take.filter((c) => Number.isInteger(c)) : undefined;
       if (!playCard(m, mv.play, take)) return null;

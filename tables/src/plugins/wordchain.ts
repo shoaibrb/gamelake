@@ -12,7 +12,7 @@ import sv from "../../../src/games/wordchain/words/sv.json";
 import tr from "../../../src/games/wordchain/words/tr.json";
 import { hopsWord, judge, loses, makeDict, normalize, wordKey, type Dict } from "../../../src/games/wordchain/engine";
 import type { Locale } from "../../../src/lib/i18n";
-import type { TurnPlugin } from "./types";
+import type { TurnPlugin, BotLevel } from "./types";
 
 /**
  * Word Chain (끝말잇기 / しりとり) for 2–4 people. The table judges every word with the game's own dictionary in the table's
@@ -86,9 +86,9 @@ export const wordchain: TurnPlugin<WcState, M> = {
   onTimeout: (s, seat) => (s.winner === null && seat === s.turn ? knockOut(s, seat, "time") : null),
   result: (s) => (s.winner !== null ? { winner: s.winner } : null),
   view: (s) => s,
-  bot(s, seat, rand) {
+  bot(s, seat, rand, lv: BotLevel = "medium") {
     if (s.winner !== null || seat !== s.turn) return null;
-    const w = hopsWord(s.locale, dictOf(s.locale), usedOf(s), prevOf(s), "medium", rand);
+    const w = hopsWord(s.locale, dictOf(s.locale), usedOf(s), prevOf(s), lv, rand);
     return w ? { word: w } : { give: true };
   },
 };

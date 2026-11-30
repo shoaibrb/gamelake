@@ -1,5 +1,6 @@
 import { botKeeper, botShooter, clampDive, clampShot, emptyHist, fly, goalsOf, newMatch, pushHist, shooterOf, winnerOf, type Dive, type Hist, type Kick, type Match, type RunUp, type Shot } from "../../../src/games/penalty/engine";
 import type { LivePlugin, Rand, TableCtx } from "./types";
+import { levelOfBand, seatBand } from "./botLevel";
 
 /**
  * Penalty Shootout 1v1, played live (Shoaib, 23 Nov 2026: "both see the updates in real time"). Seat i is side i; seat 0 kicks
@@ -14,8 +15,16 @@ import type { LivePlugin, Rand, TableCtx } from "./types";
  *    engine and sends the kick; `AFTER_MS` later the next kick starts by itself, or the match ends.
  * Hops (Normal) plays a seat with nobody in it, or one whose person left. Clockless: the table wakes for each step.
  */
+/** The engine's easy / normal / hard for this seat's bot (fillers by band). */
+function pkLevel(s: S, seat: number): "easy" | "normal" | "hard" {
+  const l = levelOfBand(s.band?.[seat], () => r01(s));
+  return l === "medium" ? "normal" : l;
+}
+
 type S = {
   m: Match;
+  /** Each seat's bot strength (botLevel.ts seatBand), copied from the table on every tick. */
+  band?: number[];
   phase: "aim" | "run" | "after";
   /** Table time the current step ends: aim's clock, the judging moment, or the next kick. */
   until: number;
@@ -104,7 +113,7 @@ function takeShot(s: S, shot: Shot, run: RunUp, now: number) {
   const k = keeperSeat(s);
   if (s.bots[k]) {
     const r = () => r01(s);
-    s.dive = clampDive(botKeeper("normal", s.shot, shotHist(s.m, shooterSeat(s)), r));
+    s.dive = clampDive(botKeeper(pkLevel(s, k), s.shot, shotHist(s.m, shooterSeat(s)), r));
     s.out[shooterSeat(s)].push({ k: "dive", i: s.m.kicks.length, x: s.dive.x, y: s.dive.y, at: s.dive.at });
   }
 }
@@ -165,6 +174,7 @@ export const penalty: LivePlugin<S> = {
   },
   tick(s, now, _rand, ctx) {
     if (ctx?.bots) s.bots = [0, 1].map((i) => !!ctx.bots[i]);
+    if (ctx?.bots) s.band = [0, 1].map((i) => seatBand(ctx, i));
     if (s.over) return false;
     const was = s.dirty;
     s.dirty = false;
@@ -173,7 +183,7 @@ export const penalty: LivePlugin<S> = {
       if (s.bots[shooter] && !s.botShotAt) s.botShotAt = now + 1200;
       if ((s.botShotAt && now >= s.botShotAt) || now >= s.until) {
         // Hops' shot, or the clock ran out: Hops shoots for that seat
-        const b = botShooter("normal", keeperSides(s.m, shooter), () => r01(s));
+        const b = botShooter(pkLevel(s, shooter), keeperSides(s.m, shooter), () => r01(s));
         takeShot(s, b.shot, s.bots[shooter] ? b.run : HUMAN_RUN, now);
         return true;
       }

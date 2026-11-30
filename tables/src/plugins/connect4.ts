@@ -1,5 +1,5 @@
 import { at, botMove, COLS, dropRow, full, winLine, type Grid } from "../../../src/games/connect4/engine";
-import type { TurnPlugin } from "./types";
+import type { TurnPlugin, BotLevel } from "./types";
 
 /** Seat 0 plays disc 1, seat 1 plays disc 2. `{ resign: true }` (act) ends it at any time; `resigned` = that seat. */
 type S = { grid: Grid; turn: 0 | 1; last: number | null; line: number[] | null; over: number | "draw" | null; resigned?: number | null };
@@ -27,9 +27,9 @@ export const connect4: TurnPlugin<S, { col: number }> = {
     };
   },
   // fillers and Hops in a seat: the same Medium move as the game against Hops
-  bot: (s, seat) => {
+  bot: (s, seat, _rand, lv: BotLevel = "medium") => {
     if (s.over !== null || s.turn !== seat) return null;
-    const col = botMove(s.grid, seat === 0 ? 1 : 2, "medium");
+    const col = botMove(s.grid, seat === 0 ? 1 : 2, lv);
     return col >= 0 ? { col } : null;
   },
   /** At any time: `{ resign: true }` ends the game, the other seat wins. */

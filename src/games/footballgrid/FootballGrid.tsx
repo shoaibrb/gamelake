@@ -31,6 +31,7 @@ import { catView, countryName, type CatView } from "./kits";
 import { TEXT, fill, type T } from "./strings";
 import { fgSfx } from "./audio";
 import s from "./footballgrid.module.css";
+import { byBand } from "../shared/rivalSkill";
 
 const DATA = "/footballgrid/players.json?v=1";
 const LOCAL: Partial<Record<Locale, string>> = { ja: "/footballgrid/names.ja.json?v=1", ko: "/footballgrid/names.ko.json?v=1" };
@@ -352,7 +353,7 @@ export function FootballGrid({ locale }: { locale: Locale }) {
     setEnd(null);
     setPop(null);
     setNote(null);
-    const r = keep && rival ? rival : newRival(locale, rival?.name);
+    const r = keep && rival ? rival : newRival(locale, rival?.name, "footballgrid");
     setRival(r);
     const m = newMatch(makeGrid(pre, `fgm-${Date.now()}-${Math.random()}`), Math.random() < 0.5 ? 0 : 1);
     setMatch(m);
@@ -410,7 +411,7 @@ export function FootballGrid({ locale }: { locale: Locale }) {
     const id = window.setTimeout(() => {
       const cur = matchRef.current;
       if (!cur || cur.turn !== 1 || cur.winner !== null) return;
-      const g = botGuess(pre, cur, 1, Math.random, 0.78);
+      const g = botGuess(pre, cur, 1, Math.random, byBand(rival?.level ?? 13, [0.55, 0.68, 0.78, 0.86, 0.93]));
       const nm = matchGuess(pre, cur, 1, g.cell, g.p) ?? matchGuess(pre, cur, 1, -1, -1);
       if (!nm) return;
       setMatch(nm);
