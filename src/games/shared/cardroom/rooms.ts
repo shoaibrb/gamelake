@@ -182,11 +182,11 @@ export const ROOMS: Record<RoomId, { felt: [string, string]; tune?: TableSpec; t
     felt: ["#24533b", "#0b2216"],
     theme: { bar: ["#173a2a", "#0c2218"], line: "#d9b45a", ink: "#f4ecd6", muted: "#c9d6c4", card: ["#1d4632", "#0f281b"], serif: '"Playfair Display", Georgia, serif', font: "/fonts/boardroom.css" },
   },
-  // Isolation (Abluka) "Tile frieze" (approved canvas, 30 Nov 2026) on the Iznik tiles: a deep cobalt wall, gold line. No music: a
-  // thinking game.
+  // Isolation (Abluka) "Stone & sunflower" (approved canvas, 1 Dec 2026): a pale stone floor, white tiles, a sunflower and a teal
+  // piece. No music: a thinking game.
   isolation: {
-    felt: ["#1c3a8c", "#0b1a44"],
-    theme: { bar: ["#173a7a", "#0e2550"], line: "#e3b04b", ink: "#fbf3e2", muted: "#c9d4ec", card: ["#173a7a", "#0e2550"], serif: "Fraunces, Georgia, serif", font: "/fonts/letterpress.css" },
+    felt: ["#eeece7", "#e5e2dc"],
+    theme: { bar: ["#fbfaf7", "#eeece7"], line: "#f2ae00", ink: "#1f1e1c", muted: "#5d5a54", card: ["#fbfaf7", "#eeece7"], serif: "Fraunces, Georgia, serif", font: "/fonts/letterpress.css", light: true },
   },
   connect4: {
     felt: ["#ffd76f", "#f2a52a"],

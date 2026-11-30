@@ -36,7 +36,7 @@ const article: Article = {
         {
           type: "ul",
           items: [
-            "**Move.** Step your piece one square across, up, down or diagonally onto an open square. On GameLake the squares you can reach show a turquoise ring.",
+            "**Move.** Step your piece one square across, up, down or diagonally onto an open square. On GameLake the squares you can reach show a dark dot.",
             "**Block.** Then pick any empty square anywhere on the board and block it. It doesn't have to be next to anyone.",
             "**Lose.** If it's your turn and every square around your piece is blocked, off the board or taken by the other piece, you're boxed in and lose the set.",
             "If a single turn shuts **both** pieces in, the player who made it wins: it's the other player who can't move next.",

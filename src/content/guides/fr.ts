@@ -2148,16 +2148,16 @@ const fr: GuideSet = {
       intro:
         "Joue gratuitement à l'Isolation en ligne, le jeu de plateau que la Turquie appelle Abluka. Chaque tour a deux étapes : déplace ton pion d'une case dans l'une des huit directions, puis bloque une case vide pour le reste de la partie. Le plateau rétrécit à chaque tour, et celui qui ne peut plus bouger quand vient son tour perd. Affronte Hops en Facile, Normal ou Difficile, joue à deux sur le même écran ou en ligne avec un lien. Un match se joue en une manche ou au meilleur des trois ou cinq.",
       howTo: [
-        "Le plateau compte 7 × 7 carreaux émaillés. Ton pion turquoise part du milieu de la rangée du bas, le pion cobalt du milieu de la rangée du haut.",
-        "À ton tour, touche l'un des anneaux turquoise pour avancer ton pion d'une case : en ligne, en colonne ou en diagonale, sur une case libre où l'autre pion n'est pas.",
-        "Touche ensuite n'importe quelle case vide du plateau pour la bloquer. Un bouchon en terre cuite la remplit et personne ne pourra plus y aller.",
+        "Le plateau compte 7 × 7 carreaux blancs dans un plateau de pierre. Ton pion jaune tournesol part du milieu de la rangée du bas, le pion bleu-vert du milieu de la rangée du haut.",
+        "À ton tour, touche l'un des points foncés pour avancer ton pion d'une case : en ligne, en colonne ou en diagonale, sur une case libre où l'autre pion n'est pas.",
+        "Touche ensuite n'importe quelle case vide du plateau pour la bloquer. Le carreau disparaît dans un trou sombre et personne ne pourra plus y aller.",
         "Si le joueur dont c'est le tour n'a plus aucune case libre à côté de son pion, il est encerclé et perd la manche. Gagne assez de manches pour remporter le match.",
       ],
       tips: [
         "Reste près du centre au début. En terrain dégagé tu as jusqu'à huit sorties ; au bord, cinq ; dans un coin, trois seulement.",
         "Bloque là où ça fait mal : la meilleure case est souvent juste à côté de l'autre pion, une case dont il aurait besoin pour s'échapper.",
         "Compte les sorties des deux côtés. Avant de jouer, regarde combien tu en gardes et combien il en restera à ton adversaire après ton blocage.",
-        "Méfie-toi des murs. Quand les bouchons coupent le plateau en deux, celui qui se retrouve dans la plus grande zone gagne souvent.",
+        "Méfie-toi des murs. Quand les trous coupent le plateau en deux, celui qui se retrouve dans la plus grande zone gagne souvent.",
       ],
       faq: [
         ["Qu'est-ce que l'Abluka ?", "Abluka est le nom turc de ce jeu, vendu pendant des années comme jeu de plateau en bois : deux pions sur un petit plateau, un pas et un blocage par tour, jusqu'à ce que l'un soit encerclé. On l'appelle aussi Isolation."],

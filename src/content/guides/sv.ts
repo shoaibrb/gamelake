@@ -2138,16 +2138,16 @@ const sv: GuideSet = {
       intro:
         "Spela Isolering gratis online, brädspelet som i Turkiet heter Abluka. Varje tur har två steg: flytta din pjäs en ruta åt något av de åtta hållen och spärra sedan en tom ruta resten av spelet. Brädet krymper för varje tur, och den som inte kan flytta när det är dennes tur förlorar. Spela mot Hops på Lätt, Normal eller Svår, två på samma skärm eller online via en länk. En match är ett set eller bäst av tre eller fem.",
       howTo: [
-        "Brädet har 7 × 7 glaserade plattor. Din turkosa pjäs börjar mitt på nedersta raden, den koboltblå mitt på översta.",
-        "När det är din tur trycker du på en av de turkosa ringarna för att flytta pjäsen en ruta: åt sidan, framåt, bakåt eller diagonalt, till en fri ruta utan den andra pjäsen.",
-        "Tryck sedan på valfri tom ruta för att spärra den. En propp av terrakotta fyller den och ingen kan stå där igen.",
+        "Brädet har 7 × 7 vita plattor i en stenbricka. Din solrosgula pjäs börjar mitt på nedersta raden, den blågröna mitt på översta.",
+        "När det är din tur trycker du på en av de mörka prickarna för att flytta pjäsen en ruta: åt sidan, framåt, bakåt eller diagonalt, till en fri ruta utan den andra pjäsen.",
+        "Tryck sedan på valfri tom ruta för att spärra den. Plattan sjunker ner i en mörk grop och ingen kan stå där igen.",
         "Har spelaren som står på tur ingen fri ruta bredvid sin pjäs är den instängd och förlorar setet. Vinn tillräckligt många set för att ta matchen.",
       ],
       tips: [
         "Håll dig nära mitten i början. På öppen yta har du upp till åtta vägar ut, vid kanten fem och i ett hörn bara tre.",
         "Spärra där det svider: den bästa rutan ligger oftast precis bredvid den andra pjäsen, en ruta den skulle behöva för att fly.",
         "Räkna för båda. Innan du flyttar, se hur många vägar ut du behåller och hur många motståndaren har kvar efter din spärr.",
-        "Se upp för murar. När propparna delar brädet i två vinner oftast den som hamnar i den större delen.",
+        "Se upp för murar. När groparna delar brädet i två vinner oftast den som hamnar i den större delen.",
       ],
       faq: [
         ["Vad är Abluka?", "Abluka är det turkiska namnet på spelet, som i många år sålts som brädspel i trä: två pjäser på ett litet bräde, ett steg och en spärr per tur, tills någon är omringad. Det kallas också Isolation."],

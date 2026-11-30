@@ -2144,16 +2144,16 @@ const de: GuideSet = {
       intro:
         "Spiel Isolation kostenlos online, das Brettspiel, das man in der Türkei als Abluka kennt. Jeder Zug hat zwei Schritte: Zieh deine Figur ein Feld in eine der acht Richtungen und sperre dann ein leeres Feld für den Rest des Spiels. Das Brett wird mit jedem Zug kleiner, und wer am Zug nicht mehr ziehen kann, verliert. Spiel gegen Hops auf Leicht, Normal oder Schwer, zu zweit am selben Bildschirm oder online per Link. Ein Match geht über einen Satz oder Best of 3 oder 5.",
       howTo: [
-        "Das Brett hat 7 × 7 glasierte Fliesen. Deine türkise Figur startet in der Mitte der unteren Reihe, die kobaltblaue in der Mitte der oberen.",
-        "Wenn du dran bist, tippe auf einen der türkisen Ringe, um deine Figur ein Feld zu ziehen: waagerecht, senkrecht oder diagonal auf ein freies Feld ohne die andere Figur.",
-        "Tippe dann auf ein beliebiges leeres Feld, um es zu sperren. Ein Terrakotta-Stopfen füllt es, und niemand kann es mehr betreten.",
+        "Das Brett hat 7 × 7 weiße Fliesen in einer Steinschale. Deine sonnenblumengelbe Figur startet in der Mitte der unteren Reihe, die petrolgrüne in der Mitte der oberen.",
+        "Wenn du dran bist, tippe auf einen der dunklen Punkte, um deine Figur ein Feld zu ziehen: waagerecht, senkrecht oder diagonal auf ein freies Feld ohne die andere Figur.",
+        "Tippe dann auf ein beliebiges leeres Feld, um es zu sperren. Die Fliese fällt weg, ein dunkles Loch bleibt, und niemand kann es mehr betreten.",
         "Hat der Spieler am Zug kein freies Feld mehr neben seiner Figur, ist er eingesperrt und verliert den Satz. Gewinne genug Sätze für das Match.",
       ],
       tips: [
         "Bleib am Anfang nah an der Mitte. Im offenen Feld hast du bis zu acht Auswege, am Rand fünf, in einer Ecke nur drei.",
         "Sperre dort, wo es wehtut: Das beste Feld liegt meist direkt neben der anderen Figur, eines, das sie zur Flucht bräuchte.",
         "Zähl für beide Seiten. Schau vor dem Zug, wie viele Auswege dir bleiben und wie viele dein Gegner nach deiner Sperre noch hat.",
-        "Achte auf Mauern. Wenn die Stopfen das Brett in zwei Teile trennen, gewinnt meist, wer im größeren Teil steht.",
+        "Achte auf Mauern. Wenn die Löcher das Brett in zwei Teile trennen, gewinnt meist, wer im größeren Teil steht.",
       ],
       faq: [
         ["Was ist Abluka?", "Abluka ist der türkische Name dieses Spiels, jahrelang als Holzbrettspiel verkauft: zwei Figuren auf einem kleinen Brett, ein Schritt und eine Sperre pro Zug, bis einer umzingelt ist. Bekannt ist es auch als Isolation."],

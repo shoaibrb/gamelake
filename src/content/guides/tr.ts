@@ -2142,16 +2142,16 @@ const tr: GuideSet = {
       intro:
         "Abluka oyununu ücretsiz online oyna. Her hamle iki adımdır: taşını sekiz yönden birine bir kare oynat, sonra boş bir kareyi oyunun sonuna kadar kapat. Tahta her hamlede daralır ve sırası geldiğinde hareket edemeyen kaybeder. Hops'a karşı Kolay, Normal ya da Zor seviyede oyna, arkadaşınla aynı ekranda oyna ya da bir bağlantı gönderip online oyna. Maç tek set, 3 set ya da 5 set üzerinden olabilir.",
       howTo: [
-        "Tahtada 7 × 7 çini kare var. Turkuaz taşın alt sıranın ortasından, kobalt taş üst sıranın ortasından başlar.",
-        "Sıran geldiğinde turkuaz halkalardan birine dokunup taşını bir kare oynat: yana, ileri, geri ya da çapraz; diğer taşın olmadığı açık bir kareye.",
-        "Sonra tahtada istediğin boş kareye dokunup onu kapat. Kareye pişmiş toprak bir tıkaç oturur ve oraya bir daha kimse basamaz.",
+        "Tahtada taş bir tepside 7 × 7 beyaz kare var. Ayçiçeği sarısı taşın alt sıranın ortasından, deniz yeşili taş üst sıranın ortasından başlar.",
+        "Sıran geldiğinde koyu noktalardan birine dokunup taşını bir kare oynat: yana, ileri, geri ya da çapraz; diğer taşın olmadığı açık bir kareye.",
+        "Sonra tahtada istediğin boş kareye dokunup onu kapat. Kare koyu bir çukura düşer ve oraya bir daha kimse basamaz.",
         "Sırası gelen oyuncunun taşının yanında hiç açık kare kalmadıysa abluka altındadır ve seti kaybeder. Yeterince set alan maçı kazanır.",
       ],
       tips: [
         "Başta ortada kal. Açık alanda sekiz çıkışın olur; kenarda beş, köşede yalnızca üç.",
         "Can alıcı yeri kapat: en iyi kare genelde rakip taşın hemen yanında, kaçmak için ihtiyaç duyacağı karedir, uzaktaki bir kare değil.",
         "İki tarafı da say. Oynamadan önce kaç çıkışın kalacağına ve kapatmandan sonra rakibin kaç çıkışı olacağına bak.",
-        "Duvarlara dikkat et. Tıkaçlar tahtayı ikiye böldüğünde genelde büyük tarafta kalan kazanır; büyük taraf için savaş.",
+        "Duvarlara dikkat et. Çukurlar tahtayı ikiye böldüğünde genelde büyük tarafta kalan kazanır; büyük taraf için savaş.",
       ],
       faq: [
         ["Abluka nedir?", "Abluka, yıllarca ahşap kutu oyunu olarak satılan bu oyunun Türkçe adıdır: küçük bir tahtada iki taş, her hamlede bir adım ve bir kapatma, ta ki biri kuşatılana dek. Dünyada Isolation adıyla da bilinir."],

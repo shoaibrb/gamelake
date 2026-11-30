@@ -2141,16 +2141,16 @@ const nl: GuideSet = {
       intro:
         "Speel Isolatie gratis online, het bordspel dat ze in Turkije Abluka noemen. Elke beurt heeft twee stappen: zet je stuk één vakje in een van de acht richtingen en blokkeer daarna een leeg vakje voor de rest van het spel. Het bord wordt elke beurt kleiner, en wie aan de beurt is en niet meer kan zetten, verliest. Speel tegen Hops op Makkelijk, Normaal of Moeilijk, met z'n tweeën op één scherm of online via een link. Een wedstrijd is één set of best of drie of vijf.",
       howTo: [
-        "Het bord heeft 7 × 7 geglazuurde tegels. Je turquoise stuk begint in het midden van de onderste rij, het kobaltblauwe in het midden van de bovenste.",
-        "Tik als je aan de beurt bent op een van de turquoise ringen om je stuk één vakje te zetten: opzij, vooruit, achteruit of schuin, naar een vrij vakje zonder het andere stuk.",
-        "Tik daarna op een willekeurig leeg vakje om het te blokkeren. Een terracotta stop vult het en niemand kan er meer staan.",
+        "Het bord heeft 7 × 7 witte tegels in een stenen bak. Je zonnebloemgele stuk begint in het midden van de onderste rij, het blauwgroene in het midden van de bovenste.",
+        "Tik als je aan de beurt bent op een van de donkere stippen om je stuk één vakje te zetten: opzij, vooruit, achteruit of schuin, naar een vrij vakje zonder het andere stuk.",
+        "Tik daarna op een willekeurig leeg vakje om het te blokkeren. De tegel zakt weg in een donker gat en niemand kan er meer staan.",
         "Heeft de speler die aan de beurt is geen vrij vakje meer naast zijn stuk, dan zit hij opgesloten en verliest hij de set. Win genoeg sets voor de wedstrijd.",
       ],
       tips: [
         "Blijf in het begin dicht bij het midden. In het open veld heb je tot acht uitwegen, aan de rand vijf, in een hoek maar drie.",
         "Blokkeer waar het pijn doet: het beste vakje ligt meestal naast het andere stuk, een vakje dat het nodig heeft om te ontsnappen.",
         "Tel voor allebei. Kijk voor je zet hoeveel uitwegen jij houdt en hoeveel je tegenstander er na jouw blokkade nog heeft.",
-        "Let op muren. Als de stoppen het bord in tweeën delen, wint meestal wie in het grootste deel staat.",
+        "Let op muren. Als de gaten het bord in tweeën delen, wint meestal wie in het grootste deel staat.",
       ],
       faq: [
         ["Wat is Abluka?", "Abluka is de Turkse naam van dit spel, jarenlang verkocht als houten bordspel: twee stukken op een klein bord, één stap en één blokkade per beurt, tot iemand ingesloten is. Het heet ook wel Isolation."],

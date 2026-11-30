@@ -2139,16 +2139,16 @@ const pl: GuideSet = {
       intro:
         "Zagraj za darmo w Izolację online, grę planszową znaną w Turcji jako Abluka. Każda tura ma dwa kroki: przesuń pionek o jedno pole w jednym z ośmiu kierunków, a potem zablokuj puste pole do końca gry. Plansza kurczy się z każdą turą, a kto w swojej turze nie może się ruszyć, przegrywa. Graj z Hopsem na poziomie Łatwym, Normalnym lub Trudnym, we dwoje na jednym ekranie albo online przez link. Mecz może mieć jeden set albo trwać do dwóch lub trzech wygranych.",
       howTo: [
-        "Plansza ma 7 × 7 glazurowanych płytek. Twój turkusowy pionek zaczyna na środku dolnego rzędu, kobaltowy na środku górnego.",
-        "W swojej turze dotknij jednego z turkusowych pierścieni, by przesunąć pionek o jedno pole: w poziomie, w pionie lub po skosie, na wolne pole bez drugiego pionka.",
-        "Potem dotknij dowolnego pustego pola, by je zablokować. Zatyczka z terakoty wypełnia je i nikt już tam nie stanie.",
+        "Plansza ma 7 × 7 białych płytek w kamiennej tacy. Twój słonecznikowożółty pionek zaczyna na środku dolnego rzędu, morski na środku górnego.",
+        "W swojej turze dotknij jednej z ciemnych kropek, by przesunąć pionek o jedno pole: w poziomie, w pionie lub po skosie, na wolne pole bez drugiego pionka.",
+        "Potem dotknij dowolnego pustego pola, by je zablokować. Płytka zapada się w ciemny dołek i nikt już tam nie stanie.",
         "Jeśli gracz, który ma ruch, nie ma wolnego pola obok pionka, jest otoczony i przegrywa seta. Wygraj dość setów, by zdobyć mecz.",
       ],
       tips: [
         "Na początku trzymaj się środka. Na otwartej przestrzeni masz do ośmiu wyjść, przy krawędzi pięć, w rogu tylko trzy.",
         "Blokuj tam, gdzie boli: najlepsze pole zwykle leży tuż obok drugiego pionka, takie, którego potrzebowałby do ucieczki.",
         "Licz wyjścia obu stron. Zanim się ruszysz, sprawdź, ile ich zostanie tobie, a ile rywalowi po twojej blokadzie.",
-        "Uważaj na mury. Gdy zatyczki dzielą planszę na dwie części, zwykle wygrywa ten, kto zostanie w większej.",
+        "Uważaj na mury. Gdy dołki dzielą planszę na dwie części, zwykle wygrywa ten, kto zostanie w większej.",
       ],
       faq: [
         ["Co to jest Abluka?", "Abluka to turecka nazwa tej gry, przez lata sprzedawanej jako drewniana gra planszowa: dwa pionki na małej planszy, jeden krok i jedna blokada na turę, aż ktoś zostanie otoczony. Znana jest też jako Isolation."],

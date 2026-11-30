@@ -2180,16 +2180,16 @@ const en: GuideSet = {
       intro:
         "Play Isolation free online, the board game Turkey knows as Abluka. Each turn has two steps: move your piece one square in any of the eight directions, then block any empty square for the rest of the game. The board shrinks with every turn, and whoever can't move when their turn comes loses. Play Hops at Easy, Normal or Hard, play a friend on the same screen, or send a link and play online. A match can be one set or the best of three or five.",
       howTo: [
-        "The board has 7 × 7 glazed tiles. Your turquoise piece starts in the middle of the bottom row, the cobalt piece in the middle of the top row.",
-        "On your turn, tap one of the turquoise rings to move your piece one square: across, up, down or diagonally, onto an open square the other piece isn't standing on.",
-        "Then tap any empty square anywhere on the board to block it. A terracotta plug fills it, and nobody can stand there again.",
+        "The board has 7 × 7 white tiles in a stone tray. Your sunflower-yellow piece starts in the middle of the bottom row, the teal piece in the middle of the top row.",
+        "On your turn, tap one of the dark dots to move your piece one square: across, up, down or diagonally, onto an open square the other piece isn't standing on.",
+        "Then tap any empty square anywhere on the board to block it. The tile drops away into a dark pit, and nobody can stand there again.",
         "If the player to move has no open square next to their piece, they're boxed in and lose the set. Win enough sets to take the match.",
       ],
       tips: [
         "Stay near the middle early on. A piece in the open has up to eight ways out; a piece by the edge has five, in a corner only three.",
         "Block where it hurts: the best square is usually one next to the other piece that it would need to escape, not one far away.",
         "Count both sides. Before you move, look at how many ways out you'll keep and how many your opponent will have after your block.",
-        "Watch for walls. When the plugs split the board in two, whoever ends up in the bigger area usually wins, so fight for the larger side.",
+        "Watch for walls. When the pits split the board in two, whoever ends up in the bigger area usually wins, so fight for the larger side.",
       ],
       faq: [
         ["What is Abluka?", "Abluka is the Turkish name of this game, sold for years as a wooden board game: two pieces on a small board, one step and one block a turn, until someone is surrounded. It's also known as Isolation."],

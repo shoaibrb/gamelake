@@ -1,8 +1,8 @@
 "use client";
 
 /**
- * Isolation start screen (the approved "Tile frieze" canvas, 30 Nov 2026): the board is the setup, Play is a turquoise glazed
- * piece in its middle (a slow bob, a glint runs across it); beside it the name, the match length, a glazed ticket with a friend
+ * Isolation start screen (the approved "Stone & sunflower" canvas, 1 Dec 2026): the board is the setup, Play is your sunflower
+ * piece in its middle (a slow bob, a glint runs across it); beside it the name, the match length, a ticket with a friend
  * code made as the screen opens, and Same device.
  */
 
@@ -100,7 +100,6 @@ export function IsoStart({
       </div>
       <div className={s.startIn}>
         <div className={s.startHead}>
-          <span className={s.kicker}>Abluka</span>
           <h2 className={s.startTitle}>{title}</h2>
           <p className={s.startLead}>{u.lead}</p>
         </div>

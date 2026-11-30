@@ -1,9 +1,8 @@
 "use client";
 
 /**
- * The Iznik tile board (the look Shoaib approved on 23 Nov 2026, kept for the "Tile frieze" redesign of 30 Nov 2026): white-glazed
- * tiles whose cobalt corners meet as flowers, in a cedar edge with a gold line; blocked tiles take a terracotta octagon plug,
- * the turquoise piece is side 0, the cobalt one side 1. Tiles are real buttons; the pieces sit on a layer above and slide.
+ * The stone tray of the "Stone & sunflower" look (approved 1 Dec 2026): raised white tiles, a blocked tile is a dark pit; your
+ * piece is a glossy sunflower dome, the other side's a teal one. Tiles are real buttons; the pieces sit on a layer above and slide.
  */
 
 import type { CSSProperties, ReactNode } from "react";
@@ -26,6 +25,7 @@ export function Board({
   boardRef,
   children,
   dim,
+  you = 0,
 }: {
   cells: number[];
   pos: [number, number] | null;
@@ -42,6 +42,8 @@ export function Board({
   boardRef?: React.Ref<HTMLDivElement>;
   children?: ReactNode;
   dim?: boolean;
+  /** Your side: its piece is the sunflower one, the other side's teal. */
+  you?: 0 | 1;
 }) {
   const at = (i: number) => (flip ? CELLS - 1 - i : i);
   return (
@@ -80,6 +82,7 @@ export function Board({
                 key={side}
                 className={s.piece}
                 data-side={side}
+                data-you={side === you || undefined}
                 data-on={active === side || undefined}
                 data-trapped={trapped === side || undefined}
                 style={{ "--c": p % N, "--r": Math.floor(p / N) } as CSSProperties}

@@ -2144,16 +2144,16 @@ const pt: GuideSet = {
       intro:
         "Jogue Isolamento grátis online, o jogo de tabuleiro que na Turquia se chama Abluka. Cada turno tem dois passos: mova sua peça uma casa em qualquer uma das oito direções e depois bloqueie uma casa vazia até o fim da partida. O tabuleiro encolhe a cada turno, e perde quem não puder se mover na sua vez. Jogue contra o Hops no Fácil, Normal ou Difícil, com um amigo na mesma tela ou online por um link. Uma partida pode ter um set ou ser melhor de três ou cinco.",
       howTo: [
-        "O tabuleiro tem 7 × 7 azulejos. Sua peça turquesa começa no meio da fileira de baixo, e a peça cobalto no meio da fileira de cima.",
-        "Na sua vez, toque num dos anéis turquesa para mover sua peça uma casa: na horizontal, na vertical ou na diagonal, para uma casa livre sem a outra peça.",
-        "Depois toque em qualquer casa vazia do tabuleiro para bloqueá-la. Uma tampa de terracota a preenche, e ninguém pode pisar ali de novo.",
+        "O tabuleiro tem 7 × 7 ladrilhos brancos numa bandeja de pedra. Sua peça amarelo-girassol começa no meio da fileira de baixo, e a peça verde-azulada no meio da fileira de cima.",
+        "Na sua vez, toque num dos pontos escuros para mover sua peça uma casa: na horizontal, na vertical ou na diagonal, para uma casa livre sem a outra peça.",
+        "Depois toque em qualquer casa vazia do tabuleiro para bloqueá-la. O ladrilho cai num buraco escuro, e ninguém pode pisar ali de novo.",
         "Se quem tem a vez não tiver nenhuma casa livre ao lado da peça, fica cercado e perde o set. Vença sets suficientes para levar a partida.",
       ],
       tips: [
         "No começo, fique perto do centro. Em campo aberto você tem até oito saídas; na borda, cinco; num canto, só três.",
         "Bloqueie onde dói: a melhor casa costuma ser uma ao lado da outra peça, que ela precisaria para fugir, não uma lá longe.",
         "Conte as saídas dos dois. Antes de mover, veja quantas você mantém e quantas o rival terá depois do seu bloqueio.",
-        "Cuidado com os muros. Quando as tampas dividem o tabuleiro em dois, quem fica na área maior costuma vencer, então dispute o lado maior.",
+        "Cuidado com os muros. Quando os buracos dividem o tabuleiro em dois, quem fica na área maior costuma vencer, então dispute o lado maior.",
       ],
       faq: [
         ["O que é Abluka?", "Abluka é o nome turco deste jogo, vendido por anos como jogo de tabuleiro de madeira: duas peças num tabuleiro pequeno, um passo e um bloqueio por turno, até alguém ficar cercado. Também é conhecido como Isolation."],

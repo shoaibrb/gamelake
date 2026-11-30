@@ -1,11 +1,11 @@
 "use client";
 
 /**
- * Isolation (Abluka) "Tile frieze" (Shoaib approved the canvas "Isolation: start, game, online and chat", 30 Nov 2026). The Iznik
- * tile board on a deep cobalt wall; a frieze of glazed border tiles across the top holds both players (a big "ways out" number,
- * set dots, flag, the clock online) with the two steps of a turn between them (1 Move · 2 Block, the current one gold) and one
- * line saying what to do. Phones stack: their medallion on the board's top edge, yours under it, then the steps. The end shows
- * on the board: the trapped piece cracks, places on the medallions, a glazed plaque with the result (no end card).
+ * Isolation (Abluka) "Stone & sunflower" (Shoaib approved the canvas "Isolation: Stone & sunflower", 1 Dec 2026, replacing the cobalt
+ * "Tile frieze"). A pale stone floor; the board is a stone tray of white tiles, a blocked tile a dark pit; your piece is a sunflower
+ * dome, the other side's teal. Computers: the two steps of a turn on top (1 Move · 2 Block), their card left of the board, yours
+ * right (a big "ways out" number, set dots, flag, the clock online). Phones stack: their card, the board, yours, the steps. The end
+ * shows on the board: the trapped piece cracks, places stamped on the cards, a plaque with the result (no end card).
  *
  * Play finds an opponent (a quick table; a filler takes the seat if nobody comes; without a table server Hops plays here at
  * Easy). A friend code is ready on the start screen. Same device = two people on one device, with Hops' hint and Undo. No
@@ -356,7 +356,7 @@ export function Isolation({ locale }: { locale: Locale }) {
     }
   };
 
-  // Hops plays the cobalt piece (no table server only)
+  // Hops plays the other piece (no table server only)
   useEffect(() => {
     if (mode !== "local" || !rival || finding || g.turn !== 1 || g.phase !== "move" || g.winner !== null || over || setWon !== null || busy) return;
     setThinking(true);
@@ -599,13 +599,13 @@ export function Isolation({ locale }: { locale: Locale }) {
   ) : mode === "local" && rival ? (
     <FramedAvatar name={rival.name} frame={rival.frame} avatar={rival.avatar} size="sm" />
   ) : (
-    <Letter ch={mode === "2p" ? "2" : themName} side={topSide} />
+    <Letter ch={mode === "2p" ? "2" : themName} side={1} />
   );
   const themCc = online ? (themSeat?.cc && /^[A-Z]{2}$/.test(themSeat.cc) ? themSeat.cc : undefined) : undefined;
   const mySeat = online && view ? view.seats[view.you] : null;
   const myFlair = mySeat ? parseFlair(mySeat.hat) : null;
   const myName = mode === "2p" ? r.p1 : r.you;
-  const myFace: ReactNode = myFlair ? <FramedAvatar name={mySeat?.name ?? myName} frame={myFlair.frame} avatar={myFlair.avatar} size="sm" /> : <Letter ch={mode === "2p" ? "1" : myName} side={botSide} />;
+  const myFace: ReactNode = myFlair ? <FramedAvatar name={mySeat?.name ?? myName} frame={myFlair.frame} avatar={myFlair.avatar} size="sm" /> : <Letter ch={mode === "2p" ? "1" : myName} side={0} />;
   const myCc = mySeat?.cc && /^[A-Z]{2}$/.test(mySeat.cc) ? mySeat.cc : undefined;
   const themLv = online ? (themSeat?.level ?? 1) : (rival?.level ?? 1);
   const myLv = online ? (mySeat?.level ?? 1) : profile ? levelFromXp(profile.xp ?? 0).level : 1;
@@ -710,6 +710,7 @@ export function Isolation({ locale }: { locale: Locale }) {
         active={turnSide}
         trapped={trapped}
         dim={!!over || setWon !== null}
+        you={botSide}
         label={r.help}
         labelOf={(i) => `${squareName(i)}${cells[i] === 1 ? ` ${r.blocked}` : st?.pos[0] === i ? ` ${nameOfSide(0)}` : st?.pos[1] === i ? ` ${nameOfSide(1)}` : ""}`}
         onTap={tap}
@@ -806,7 +807,7 @@ export function Isolation({ locale }: { locale: Locale }) {
       lesson={hopsHere ? (lesson?.text ?? null) : null}
       teach={hopsHere ? { onClick: useTeach, disabled: !canTeach || teaching, busy: teaching } : null}
       overlay={online && !finding && table.phase !== "live" && !table.isQuick ? <OnlineOverlay table={table} locale={locale} game={ID} /> : undefined}
-      below={online ? <OnlineBar table={table} locale={locale} colors={me === 0 ? ["#16a9a0", "#1c3a8c"] : ["#1c3a8c", "#16a9a0"]} plates /> : undefined}
+      below={online ? <OnlineBar table={table} locale={locale} colors={me === 0 ? ["#f2ae00", "#0f6e6a"] : ["#0f6e6a", "#f2ae00"]} plates /> : undefined}
     >
       <div className={s.desk} data-mode={mode}>
         <div className={s.game}>

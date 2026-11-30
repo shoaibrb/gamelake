@@ -2148,16 +2148,16 @@ const es: GuideSet = {
       intro:
         "Juega gratis al Aislamiento, el juego de mesa que en Turquía se conoce como Abluka. Cada turno tiene dos pasos: mueve tu ficha una casilla en cualquiera de las ocho direcciones y luego bloquea una casilla vacía para el resto de la partida. El tablero se encoge en cada turno y pierde quien no pueda moverse cuando le toca. Juega contra Hops en Fácil, Normal o Difícil, con un amigo en la misma pantalla u online con un enlace. Una partida puede ser de un set o al mejor de tres o cinco.",
       howTo: [
-        "El tablero tiene 7 × 7 azulejos. Tu ficha turquesa empieza en el centro de la fila de abajo y la ficha cobalto en el centro de la de arriba.",
-        "En tu turno, toca uno de los anillos turquesa para mover tu ficha una casilla: en horizontal, en vertical o en diagonal, a una casilla libre donde no esté la otra ficha.",
-        "Después toca cualquier casilla vacía del tablero para bloquearla. Un tapón de terracota la llena y nadie podrá volver a pisarla.",
+        "El tablero tiene 7 × 7 baldosas blancas en una bandeja de piedra. Tu ficha amarillo girasol empieza en el centro de la fila de abajo y la ficha verde azulado en el centro de la de arriba.",
+        "En tu turno, toca uno de los puntos oscuros para mover tu ficha una casilla: en horizontal, en vertical o en diagonal, a una casilla libre donde no esté la otra ficha.",
+        "Después toca cualquier casilla vacía del tablero para bloquearla. La baldosa se hunde en un hoyo oscuro y nadie podrá volver a pisarla.",
         "Si quien tiene el turno no tiene ninguna casilla libre junto a su ficha, queda encerrado y pierde el set. Gana suficientes sets para llevarte la partida.",
       ],
       tips: [
         "Al principio quédate cerca del centro. En campo abierto tienes hasta ocho salidas; junto al borde, cinco, y en una esquina solo tres.",
         "Bloquea donde duele: la mejor casilla suele estar junto a la otra ficha, una que necesitaría para escapar, no una lejana.",
         "Cuenta las salidas de los dos. Antes de mover, mira cuántas te quedarán y cuántas tendrá tu rival después de tu bloqueo.",
-        "Ojo con los muros. Cuando los tapones parten el tablero en dos, suele ganar quien queda en la zona más grande, así que pelea por ella.",
+        "Ojo con los muros. Cuando los hoyos parten el tablero en dos, suele ganar quien queda en la zona más grande, así que pelea por ella.",
       ],
       faq: [
         ["¿Qué es Abluka?", "Abluka es el nombre turco de este juego, vendido durante años como juego de mesa de madera: dos fichas en un tablero pequeño, un paso y un bloqueo por turno, hasta que alguien queda rodeado. También se conoce como Isolation."],

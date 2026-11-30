@@ -2141,16 +2141,16 @@ const it: GuideSet = {
       intro:
         "Gioca gratis a Isolamento online, il gioco da tavolo che in Turchia si chiama Abluka. Ogni turno ha due passi: muovi la tua pedina di una casella in una delle otto direzioni, poi blocca una casella vuota per il resto della partita. Il tabellone si restringe a ogni turno e perde chi non può muoversi quando tocca a lui. Sfida Hops in Facile, Normale o Difficile, gioca con un amico sullo stesso schermo oppure online con un link. Una partita può essere di un set o al meglio dei tre o dei cinque.",
       howTo: [
-        "Il tabellone ha 7 × 7 piastrelle smaltate. La tua pedina turchese parte dal centro della riga in basso, quella cobalto dal centro della riga in alto.",
+        "Il tabellone ha 7 × 7 piastrelle bianche in un vassoio di pietra. La tua pedina giallo girasole parte dal centro della riga in basso, quella verde petrolio dal centro della riga in alto.",
         "Al tuo turno tocca uno degli anelli turchesi per muovere la pedina di una casella: in orizzontale, in verticale o in diagonale, su una casella libera senza l'altra pedina.",
-        "Poi tocca una casella vuota qualsiasi per bloccarla. Un tappo di terracotta la riempie e nessuno potrà più andarci.",
+        "Poi tocca una casella vuota qualsiasi per bloccarla. La piastrella sprofonda in un buco scuro e nessuno potrà più andarci.",
         "Se chi deve muovere non ha più caselle libere accanto alla pedina, è bloccato e perde il set. Vinci abbastanza set per prenderti la partita.",
       ],
       tips: [
         "All'inizio resta vicino al centro. In campo aperto hai fino a otto uscite; sul bordo cinque, in un angolo solo tre.",
         "Blocca dove fa male: la casella migliore di solito è accanto all'altra pedina, una che le servirebbe per scappare.",
         "Conta le uscite di entrambi. Prima di muovere, guarda quante ne tieni e quante ne restano all'avversario dopo il tuo blocco.",
-        "Attento ai muri. Quando i tappi dividono il tabellone in due, di solito vince chi resta nella zona più grande.",
+        "Attento ai muri. Quando i buchi dividono il tabellone in due, di solito vince chi resta nella zona più grande.",
       ],
       faq: [
         ["Che cos'è l'Abluka?", "Abluka è il nome turco di questo gioco, venduto per anni come gioco da tavolo in legno: due pedine su un tabellone piccolo, un passo e un blocco a turno, finché qualcuno resta circondato. È noto anche come Isolation."],

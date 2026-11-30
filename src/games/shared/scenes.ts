@@ -1006,10 +1006,10 @@ export const SCENES: Record<string, Scene> = {
       ["rings", 96, 92, 110, 0, 0.05],
     ],
   },
-  // Isolation: warm Iznik glaze, faint cobalt rings in two corners
+  // Isolation: pale stone, faint teal rings in two corners
   isolation: {
-    c: ["#f1e5c9", "#e5d2ad", "#d9c39a"],
-    ink: "#1c3a8c",
+    c: ["#eeece7", "#e5e2dc", "#d8d4cb"],
+    ink: "#0f6e6a",
     a: 0.06,
     marks: [
       ["rings", 4, 6, 130, 0],
