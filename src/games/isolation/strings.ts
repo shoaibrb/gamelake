@@ -24,6 +24,7 @@ export type IsoStrings = {
   time: string;
   teach: (mine: number, theirs: number) => string;
   teachWin: string;
+  teachBlock: (m: number, t: number) => string;
   nextSet: string;
   blocked: string;
 };
@@ -43,6 +44,7 @@ export const isoStrings: Record<Locale, IsoStrings> = {
     score: "Sets", turns: "Turns", time: "Time",
     teach: (m, t) => `Step to the gold ring and block the marked square: you keep ${m} ways out, they're left with ${t}.`,
     teachWin: "Step to the gold ring and block the marked square: they can't move at all.",
+    teachBlock: (m, t) => `Block the marked square: you keep ${m} ways out, they're left with ${t}.`,
     nextSet: "Next set", blocked: "blocked",
   },
   es: {
@@ -57,6 +59,7 @@ export const isoStrings: Record<Locale, IsoStrings> = {
     score: "Sets", turns: "Turnos", time: "Tiempo",
     teach: (m, t) => `Ve al anillo dorado y bloquea la casilla marcada: te quedan ${m} salidas y a tu rival ${t}.`,
     teachWin: "Ve al anillo dorado y bloquea la casilla marcada: tu rival ya no podrá moverse.",
+    teachBlock: (m, t) => `Bloquea la casilla marcada: te quedan ${m} salidas y a tu rival ${t}.`,
     nextSet: "Siguiente set", blocked: "bloqueada",
   },
   pt: {
@@ -71,6 +74,7 @@ export const isoStrings: Record<Locale, IsoStrings> = {
     score: "Sets", turns: "Turnos", time: "Tempo",
     teach: (m, t) => `Vá até o anel dourado e bloqueie a casa marcada: você fica com ${m} saídas e o rival com ${t}.`,
     teachWin: "Vá até o anel dourado e bloqueie a casa marcada: o rival não poderá mais se mover.",
+    teachBlock: (m, t) => `Bloqueie a casa marcada: você fica com ${m} saídas e o rival com ${t}.`,
     nextSet: "Próximo set", blocked: "bloqueada",
   },
   tr: {
@@ -85,6 +89,7 @@ export const isoStrings: Record<Locale, IsoStrings> = {
     score: "Setler", turns: "Hamle", time: "Süre",
     teach: (m, t) => `Altın halkaya git ve işaretli kareyi kapat: senin ${m} çıkışın kalır, rakibinin ${t}.`,
     teachWin: "Altın halkaya git ve işaretli kareyi kapat: rakibin artık hiç hareket edemez.",
+    teachBlock: (m, t) => `İşaretli kareyi kapat: sana ${m} çıkış kalır, rakibine ${t}.`,
     nextSet: "Sonraki set", blocked: "kapalı",
   },
   fr: {
@@ -99,6 +104,7 @@ export const isoStrings: Record<Locale, IsoStrings> = {
     score: "Manches", turns: "Tours", time: "Temps",
     teach: (m, t) => `Va sur l'anneau doré et bloque la case marquée : tu gardes ${m} sorties, il en reste ${t} à ton adversaire.`,
     teachWin: "Va sur l'anneau doré et bloque la case marquée : ton adversaire ne pourra plus bouger.",
+    teachBlock: (m, t) => `Bloque la case marquée : il te reste ${m} sorties, à ton adversaire ${t}.`,
     nextSet: "Manche suivante", blocked: "bloquée",
   },
   de: {
@@ -113,6 +119,7 @@ export const isoStrings: Record<Locale, IsoStrings> = {
     score: "Sätze", turns: "Züge", time: "Zeit",
     teach: (m, t) => `Zieh auf den goldenen Ring und sperre das markierte Feld: Dir bleiben ${m} Auswege, deinem Gegner ${t}.`,
     teachWin: "Zieh auf den goldenen Ring und sperre das markierte Feld: Dein Gegner kann nicht mehr ziehen.",
+    teachBlock: (m, t) => `Sperre das markierte Feld: Dir bleiben ${m} Auswege, deinem Gegner ${t}.`,
     nextSet: "Nächster Satz", blocked: "gesperrt",
   },
   pl: {
@@ -127,6 +134,7 @@ export const isoStrings: Record<Locale, IsoStrings> = {
     score: "Sety", turns: "Tury", time: "Czas",
     teach: (m, t) => `Idź na złoty pierścień i zablokuj zaznaczone pole: twoje wyjścia: ${m}, rywala: ${t}.`,
     teachWin: "Idź na złoty pierścień i zablokuj zaznaczone pole: rywal nie będzie mógł się ruszyć.",
+    teachBlock: (m, t) => `Zablokuj zaznaczone pole: zostaje ci ${m} wyjść, rywalowi ${t}.`,
     nextSet: "Następny set", blocked: "zablokowane",
   },
   it: {
@@ -141,6 +149,7 @@ export const isoStrings: Record<Locale, IsoStrings> = {
     score: "Set", turns: "Turni", time: "Tempo",
     teach: (m, t) => `Vai sull'anello dorato e blocca la casella segnata: a te restano ${m} uscite, all'avversario ${t}.`,
     teachWin: "Vai sull'anello dorato e blocca la casella segnata: l'avversario non potrà più muoversi.",
+    teachBlock: (m, t) => `Blocca la casella segnata: a te restano ${m} uscite, all'avversario ${t}.`,
     nextSet: "Set successivo", blocked: "bloccata",
   },
   nl: {
@@ -155,6 +164,7 @@ export const isoStrings: Record<Locale, IsoStrings> = {
     score: "Sets", turns: "Beurten", time: "Tijd",
     teach: (m, t) => `Ga naar de gouden ring en blokkeer het gemarkeerde vakje: jij houdt ${m} uitwegen, je tegenstander ${t}.`,
     teachWin: "Ga naar de gouden ring en blokkeer het gemarkeerde vakje: je tegenstander kan dan niet meer zetten.",
+    teachBlock: (m, t) => `Blokkeer het gemarkeerde vakje: jij houdt ${m} uitwegen, je tegenstander ${t}.`,
     nextSet: "Volgende set", blocked: "geblokkeerd",
   },
   sv: {
@@ -169,6 +179,7 @@ export const isoStrings: Record<Locale, IsoStrings> = {
     score: "Set", turns: "Drag", time: "Tid",
     teach: (m, t) => `Gå till den gyllene ringen och spärra den markerade rutan: du har ${m} vägar ut kvar, motståndaren ${t}.`,
     teachWin: "Gå till den gyllene ringen och spärra den markerade rutan: motståndaren kan inte flytta alls.",
+    teachBlock: (m, t) => `Spärra den markerade rutan: du har ${m} vägar ut kvar, motståndaren ${t}.`,
     nextSet: "Nästa set", blocked: "spärrad",
   },
   ja: {
@@ -183,6 +194,7 @@ export const isoStrings: Record<Locale, IsoStrings> = {
     score: "セット", turns: "手数", time: "時間",
     teach: (m, t) => `金の輪へ動かし、印のマスをふさぎましょう。あなたの逃げ道は${m}、相手は${t}になります。`,
     teachWin: "金の輪へ動かし、印のマスをふさぎましょう。相手はもう動けません。",
+    teachBlock: (m, t) => `印のマスをふさぎましょう。逃げ道はあなたが${m}、相手が${t}になります。`,
     nextSet: "次のセット", blocked: "ふさがれたマス",
   },
   ko: {
@@ -197,6 +209,7 @@ export const isoStrings: Record<Locale, IsoStrings> = {
     score: "세트", turns: "턴", time: "시간",
     teach: (m, t) => `금색 고리로 옮기고 표시된 칸을 막아요. 내 출구는 ${m}개, 상대는 ${t}개가 남아요.`,
     teachWin: "금색 고리로 옮기고 표시된 칸을 막아요. 상대는 더 이상 움직일 수 없어요.",
+    teachBlock: (m, t) => `표시된 칸을 막아요. 빠져나갈 길이 나는 ${m}개, 상대는 ${t}개 남아요.`,
     nextSet: "다음 세트", blocked: "막힌 칸",
   },
 };

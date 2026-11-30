@@ -563,7 +563,7 @@ export function Isolation({ locale }: { locale: Locale }) {
     const show = (l: Lesson | null) => {
       setTeaching(false);
       if (!l || id !== reqId.current) return;
-      const text = l.win ? r.teachWin : r.teach(l.mine, l.theirs);
+      const text = l.win ? r.teachWin : st0.phase === "block" ? r.teachBlock(l.mine, l.theirs) : r.teach(l.mine, l.theirs);
       setLesson({ ...l, text });
       say("think", text);
       sfx.flag();
